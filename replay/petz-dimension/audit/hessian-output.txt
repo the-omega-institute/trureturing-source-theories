@@ -1,0 +1,2 @@
+Cubic coefficient -9/4; fourth-order bound 243/2; strict obstruction at t=1/100.
+Sharp cyclic witnesses: d=2,...,11, including odd dimensions; all exact checks passed.

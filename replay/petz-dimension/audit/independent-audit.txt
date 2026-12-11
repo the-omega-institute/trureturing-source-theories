@@ -1,0 +1,129 @@
+Independent publication audit: higher retained dimension, ordinary Petz
+2026-12-11; fixed Theory pin 354387b7e9f2f994d6df26a5a2bc07b94e7ed625
+
+Verdict: PASS in the stated hypotheses, with the exact scope and prior
+credit incorporated into theory-volume.txt. No Lean/kernel acceptance.
+
+Inputs: ../controlled-orbit/proof.txt, exact_gap.py, and
+../controlled-hessian/proof.txt. Their original bytes are preserved.
+source-pin-audit.json binds the pinned manuscripts and the complete-proof
+atom of XXI Lemma 1145.3, SHA256
+7b69a1ae08e224557ee7d65b13c0dfe338be85cee30407a00973114c1a419050.
+
+1. Existing orbit reviewer evidence reused, not recommissioned.
+The separate reviewer was given older pin 09c8d757..., before #1183.
+Its mathematical report was overwritten by its runner's final-output
+file. The full report was recovered from the successful item_46 command
+and the two item_49 string replacements in review-runner.log, without
+executing any logged command. orbit-review-evidence.txt is that report.
+orbit_review_replay.py and orbit-review-output.txt are the unchanged
+successful item_43 original-frame executable and output, also recovered
+without execution. No new interval calculation was commissioned or run.
+The orbit proof and exact_gap.py hashes match the reviewer's recorded
+2858531b161e135a7afbb1430bbadce9dc5a18b7e2a9b525b2fda5353e2ad3c2
+and 2f4acb24bf00f168fe997a5491a586a6ffefce4a6947af23c3e97731c7108edb.
+The reviewer already replayed the exact rational certificate successfully.
+
+2. Resolving the older review's conditional graph verdict.
+That review correctly found its older pin lacked the general matched
+two-retained-block coefficient two. The requested #1183 pin explicitly
+contains this result as XXI Lemma 1145.3, with full proof and exact
+singular-support treatment. I read its statement/proof at the fixed pin
+and checked the complete-proof atom hash. It allows arbitrary complex
+off-diagonal blocks, unequal populations and environmental spectra,
+singular states and no conditional commutation, exactly as required by
+each normalized graph pair. Thus this dependency is now supplied; no
+orbit-only theorem is substituted. The old report remains unchanged as
+historical evidence and its conditional verdict is explained in the app.
+
+3. Conditional commutation and common receiver.
+Direct block tracing shows Tr_E M=I, so the cancelled ordinary Petz map
+is CPTP. Positive q cancels from recovery and true loss. With [rho,M]=0,
+the joint eigenbasis weights have mass one; positivity puts supp rho
+inside supp P tensor E, so positive weights never see log zero. The
+two square-root amplitudes have row states rho and the actual Y and
+Jensen overlap at least exp(-Delta/2). Tensoring those same amplitudes
+gives the n-copy bound; using one fixed reference for every label gives
+one common reverse channel. Effect expectations use half the full norm,
+giving the risk factor as stated. This uses the original marginals,
+not the false statement Tr_E Y=P. The additional [M,P tensor I]=0
+does give D(rho||Y)=Delta on supports. Normalizing M/d shows the main
+commuting bound is already a specialization of V Theorem 462.1, which
+retains credit along with its published tensor/decision corollaries.
+
+4. Physical orbit entropy obstruction.
+The orbit block and marginal orders U_i*U_j versus U_j*U_i are correct.
+The source commutes with M because both are conjugates of Z tensor omega
+and I tensor omega. The loss is exactly H(P)-H(Z). The pure-environment
+Schur adjoint is unital, allowing log Jensen on the actual return.
+For the mixed rational witness, the existing exact and independent ball
+certifications compute D(rho||Y)-Delta, not a surrogate loss. Positive
+Schur pivots certify X>I/32 and the 320-term negative logarithm tails
+have the signs used in the rational bounds. All trace weights are PSD
+and normalized, so a noncommuting weight causes no gap in this argument.
+The independently enclosed gap is 0.003500049205971701523442636858948...
+Choosing q=diag Z also matches the original environment marginals.
+This refutes only the stronger entropy shortcut, not trace coefficient
+two. The general entropy obstruction was already known at VIII §653;
+the current witness is specifically inside the common-spectrum orbit.
+
+5. Graph transfer and CMI chain.
+Coherent copying gives S(CR)=H(P), S(RE)=H(p)+sum p_i H(sigma_i),
+S(R)=H(p), S(CRE)=H(rho). Thus I(C:E|R)=g exactly. The pair/singleton
+instrument is complete because its Kraus squares sum to I. Conditional
+mutual information decreases on C, and chain rule plus nonnegativity
+gives g>=sum_e t_e p_e g_e. Normalized projections have the actual
+restricted pair marginal and conditionals. Edge residual summation and
+weighted Cauchy give exactly K=2 inf sum p_e/t_e. t_e=1/k yields
+2k sum p_i deg(i)<=2k^2; a matching has sum p_e<=1. The unmatched
+square-root amplitudes have overlap sum p_i Tr sqrt(sigma_i)sqrt(tau_i),
+at least exp(-d0/2); the true loss splits exactly into g+d0. Triangle
+and scalar Cauchy yield K+4, including empty graph and support limits.
+III §229 keeps the prior mass-weighted pair/matching credit.
+
+6. Balanced Hessian, arbitrary witnesses and the global row identity.
+I independently rederived the quadratic coefficient from the BKM
+Hessian. The unordered-pair coefficient has no extra 1/2; the ordered
+pair terms cancel Taylor's factor. The marginal at the base is I/d,
+so its pair coefficient is |Tr C_ij|^2/(1/d). Diagonal blocks and their
+conditionals stay fixed, making the return affine and the residual tX.
+At equal populations the scalar input simplifies to G<=M<=(J+G)/2,
+or 0<=M-G<=J-M, with J the arithmetic superoperator. It follows from
+2 tanh(u/2)<=u. This gives the needed quadratic dual for every matrix
+witness, not just unitaries. The full inverse formula retains the
+-ell|alpha|^2 term, and the s=ell case follows from BI=HI=0 and
+K M b=b. No singular inverse is silently used there.
+For one global Hermitian unitary sign(X), the block J sum equals
+(1/2)sum_i Tr A_i sum_{j!=i} U_ij U_ij*, at most 1/2. Pair duality
+contributes a factor four, so the final coefficient is exactly two.
+This avoids the weaker edge-by-edge trace-norm summation.
+For each fixed d, the environment-first cyclic Hermitian unitary has
+zero retained diagonal blocks and zero partial trace; Q=2d^2 and
+the squared trace coefficient is 4d^2, including odd d. The analytic
+proof covers every d; hessian_check.py checks d=2,...,11 exactly.
+
+7. Cubic obstruction, explicitly finite.
+The flagged retained states have average I/3 and identical diagonal
+environment laws. Exact traces H^2=6, H^3=6, H^4=18 give Delta(t)=
+(9/2)t^2-(9/4)t^3+O(t^4). On t in (0,1/100], all eigenvalues are in
+[1/6,1/2], where |(x log x)''''|<=432. The weighted remainder is
+at most (243/2)t^4, strictly below (9/4)t^3 throughout that interval.
+Thus Delta(t)<t^2 Q(C) there. hessian_check.py independently checks
+these rational constants and the positive interval. The finite trace
+coefficient two still holds in this example by product Pinsker.
+The balanced Hessian alone therefore cannot supply a finite nonlinear
+bound; the cubic counterexample does not refute such a trace bound.
+
+8. Delivery scope.
+The orbit trace coefficient two at d>=3 remains open. The graph theorem
+does give a controlled-reference constant at fixed degree/d, but does
+not cover unrestricted joint-reference C(d). The original prose inputs
+and prior source attribution are preserved. A linked continuation XXII
+is used because XXI has 4,833 lines and the full proofs exceed its
+remaining native capacity. No existing manuscript is rewritten.
+
+Only the exact Hessian supplement was newly executed for this audit;
+the orbit certificate/reviewer results reuse existing successful evidence.
+Original research inputs and unique verification/acceptance receipts
+remain durable. Publication worktree retirement is recorded separately
+in the delivery receipt after genuine remote acceptance.

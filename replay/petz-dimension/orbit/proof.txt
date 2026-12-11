@@ -1,0 +1,143 @@
+Tensorizable ordinary Petz bound at every retained dimension under a
+controlled-reference commutation hypothesis
+
+Let the retained basis have arbitrary finite cardinality d, and let E
+be an arbitrary finite-dimensional environment. Let the actual joint
+reference be B=diag(q_i tau_i), where every q_i>0 and each tau_i is an
+environmental density. Put M=diag(tau_i), Q=Tr_E B, and assume the actual
+source rho commutes with M. Write P=Tr_E rho and D0=P tensor I_E. With
+natural logarithms the actual ordinary Petz output and loss are
+  Y=sqrt(M) D0 sqrt(M),   Delta=D(rho||B)-D(P||Q).
+The q_i cancel from both formulas. For the loss this follows from
+log B=log M+(log Q) tensor I on the support. The argument uses the
+actual P, including every retained phase, and the actual joint states.
+
+For faithful inputs define A=M^(-1/2) rho M^(-1/2). Then A,M commute,
+Tr MA=Tr M D0=1, and
+  Delta=Tr MA (log A-log D0).
+Choose simultaneous eigenvectors v_i for A,M with eigenvalues a_i,m_i
+and eigenvectors u_j for D0 with eigenvalues b_j. The numbers
+  w_ij=m_i a_i |<v_i,u_j>|^2
+sum to one. Jensen's inequality for the exponential gives
+  Tr M sqrt(A) sqrt(D0)
+   = sum_ij w_ij exp(-(log a_i-log b_j)/2)
+   >= exp(-Delta/2).
+The trace is real, as the joint eigenbasis calculation shows.
+The amplitudes sqrt(M)sqrt(A) and sqrt(M)sqrt(D0) are unit Hilbert–Schmidt
+purifications of rho and the actual Y. Their overlap is this trace.
+Contraction of pure-state trace distance gives
+  ||rho-Y||_1 <= 2 sqrt(1-exp(-Delta)).
+The same argument permits singular rho and P. If a_i>0 on the support
+of M, then v_i is in the support of rho, which is contained in supp(P)
+tensor E by positivity and the definition of partial trace. Thus b_j=0
+causes no mass with positive w_ij. Finite reference loss makes rho
+supported on M. Define A by the inverse on that support and set a_i=0
+on its orthogonal complement. The weighted proof extends unchanged.
+An absent q_i can use the exact supported retained domain.
+
+Consequently, for any number n of independent replicas, the same two
+purifications tensorize and
+  ||rho^tensor n - Y^tensor n||_1 <= 2 sqrt(1-exp(-n Delta)).
+For an arbitrary labelled finite experiment with a fixed controlled
+reference satisfying [rho_j,M]=0 for every source label, Tr_E gives
+one exact simulation. The ordinary Petz channel of that same fixed
+reference gives a single reverse simulation on n copies with maximum
+full trace-norm error bounded above by
+  2 sqrt(1-exp(-n max_j Delta_j)).
+Thus every collective decision with losses in [0,1], for every prior,
+has reverse risk cost at most sqrt(1-exp(-n max_j Delta_j)). This
+bound applies to arbitrary numbers of labels and keeps all original
+marginals. When [M,D0]=0 as well, the actual relative entropy to Y
+equals Delta by taking logs on the support. Pinsker then gives
+the single-copy coefficient two.
+
+A physical subclass is rho=W(Z tensor omega)W* with controlled unitary
+W=diag(U_i), retained density Z and arbitrary environment density omega.
+The controlled conditional reference tau_i=U_i omega U_i* gives
+M=W(I tensor omega)W*, so rho commutes with M even if the original
+conditional blocks for distinct i fail to commute. Its retained
+marginal is P_ij=Z_ij Tr(omega U_j*U_i), and Delta=H(P)-H(Z).
+The same W and omega suffice for all retained input matrices Z in a
+joint experiment. The argument above also allows references unrelated
+to this orbit construction and environments with several spectral
+sectors, provided the source commutes with the conditional matrix M.
+
+For a pure omega in the orbit subclass, put G_ij=Tr(omega U_j*U_i).
+The embedding |i> -> |i> tensor U_i|omega> identifies rho with Z and
+Y with Phi*(Phi(Z)) for the unital trace-preserving Schur channel
+Phi(Z)=Z circle G. Operator Jensen for log under the unital Phi* gives
+D(rho||Y)<=H(P)-H(Z). Coefficient two follows in this pure subcase.
+The general higher-dimensional coefficient two for the mixed orbit
+is a separate unresolved inequality.
+
+Exact obstruction to the stronger relative-entropy inequality
+
+Even in the mixed controlled-unitary orbit there are faithful states
+with D(rho||Y)>Delta. This can occur on a qutrit and a qubit, with real
+rational data and no approximation in the certificate. Put
+  T=[[-2,-1,3],[-3,-4,1],[-3,-3,2]], Z=(T T^t+2 I)/68,
+  sqrt(omega)=diag(8/17,15/17),
+  U_0=I,
+  U_1=[[20,21],[-21,20]]/29,
+  U_2=[[5,12],[12,-5]]/13.
+Take any strictly positive q, for example q_i=1/3. Use the original
+W, rho, reference and loss defined above. The trace-norm estimate in
+the first part applies even though the relative-entropy comparison fails.
+In the W* frame put Ytilde=W* Y W and R=Z tensor omega. The quantity
+being tested is exactly
+  D(rho||Y)-Delta = Tr P log P + Tr omega log omega - Tr R log Ytilde.
+For each X in {P, omega, Ytilde}, the exact pivot test in exact_gap.py
+proves X>I/32. All have trace one so 0<=I-X<=31 I/32. Thus truncating
+log X=-sum_(k>=1) (I-X)^k/k at k=320 leaves an operator tail between
+-32(31/32)^321 I/321 and zero. The exact rational trace sums with this
+tail give 349/100000 < D(rho||Y)-Delta < 351/100000.
+This certifies failure of the entropy shortcut in the stated mixed
+orbit. The (d>=3) sharp trace-norm coefficient for the orbit remains open.
+
+Extension from two retained labels to a sparse coherence graph
+
+The proved retained-qubit theorem also gives an arbitrary-dimensional
+bound when the source has sparse retained coherences. No commutation
+of rho and M is required in this result. In the controlled basis
+let E_G be the set of unordered pairs {i,j} with rho_ij nonzero, let
+p_i=Tr rho_ii, and let sigma_i=rho_ii/p_i at positive populations. Zero
+populations have no incident edges by block positivity. Write Y_* for
+the actual controlled Petz reconstruction using sigma_i, and put
+  g=H(P)+sum_i p_i H(sigma_i)-H(rho).
+The true loss of any other controlled reference with conditionals tau_i
+is Delta=g+d_0 for d_0=sum_i p_i D(sigma_i||tau_i).
+
+For each edge e={i,j} put p_e=p_i+p_j. Let g_e and error e_e be the
+matched coherence loss and full trace-norm Petz error of the normalized
+pair projection of rho, using its actual retained pair marginal.
+The general controlled-qubit result gives e_e^2<=2 g_e. The block
+residual of the full matched reconstruction on that pair is exactly
+p_e times the pair residual. Thus ||rho-Y_*||_1 <= sum_e p_e e_e.
+
+To control the local entropy budgets, coherently copy the retained
+basis by the isometry |i>_R -> |i>_C |i>_R. The resulting state has
+I(C:E|R)=g, by its four marginal entropies. On C apply the instrument
+whose pair Kraus operators are sqrt(t_e) times the orthogonal projection
+to span{i,j}, where t_e>0 and sum_{e incident to i} t_e <= 1. Add one
+singleton outcome per i with the remaining weight, giving a complete
+instrument. Retain the classical flags F and the post-instrument C'.
+Conditional mutual information decreases under channels on C. Its
+chain rule gives I(C'F:E|R) >= I(C':E|RF). In a pair branch the copied
+state is exactly the copied normalized pair projection, of probability
+t_e p_e, and the singleton loss is zero. Hence sum_e t_e p_e g_e <= g.
+Weighted Cauchy–Schwarz now gives the matched estimate
+  ||rho-Y_*||_1^2 <= 2 g sum_e p_e/t_e.
+For a graph of positive maximum degree k, choose t_e=1/k. This yields
+  ||rho-Y_*||_1^2 <= 2 k (sum_i p_i deg(i)) g <= 2 k^2 g.
+An empty graph has zero matched error. The pair projections preserve
+the actual conditional matrices on their two vertices.
+
+For a fixed unmatched controlled reference, purify Y_* and Y using a
+common purification of P and the conditional square-root amplitudes.
+Their overlap is sum_i p_i Tr sqrt(sigma_i)sqrt(tau_i)>=exp(-d_0/2).
+Thus the full error is at most sqrt(K g)+2 sqrt(1-exp(-d_0)), where
+K=2 inf_t sum_e p_e/t_e over the displayed incident constraints.
+In particular ||rho-Y||_1^2 <= (K+4) Delta. This gives a bound uniform
+over all retained and environmental dimensions at fixed degree k.
+For a matching, t_e=1 gives K<=2 and hence coefficient six, even when
+the retained dimension is unbounded.

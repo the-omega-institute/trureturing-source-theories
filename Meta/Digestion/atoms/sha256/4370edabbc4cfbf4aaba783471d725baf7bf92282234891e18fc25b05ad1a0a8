@@ -1,0 +1,50 @@
+**Proposition 1147.2 (A faithful physical mixed-orbit entropy obstruction).**
+Inside the $d=3$, $\dim E=2$ orbit above there are faithful states with
+
+$$
+\frac{349}{100000}<D(\rho\Vert Y)-\Delta<\frac{351}{100000}. \tag{1147.3}
+$$
+
+**Proof.** Put $Z=(TT^{\mathsf t}+2I_3)/68$ and use
+
+$$
+T=\begin{pmatrix}-2&-1&3\\-3&-4&1\\-3&-3&2\end{pmatrix},\quad
+\sqrt\omega=\operatorname{diag}(8/17,15/17),\quad U_0=I_2,
+\quad U_1=\frac1{29}\begin{pmatrix}20&21\\-21&20\end{pmatrix},\quad
+U_2=\frac1{13}\begin{pmatrix}5&12\\12&-5\end{pmatrix}.
+$$
+
+The matrices $U_i$ are exactly orthogonal. $Z,\omega$ are positive
+densities, and any positive $q$ gives a faithful physical reference.
+Choosing $q=(4,7,6)/17=\operatorname{diag}Z$ also makes the source and
+reference environment marginals identical, without changing $Y$ or $\Delta$.
+In the $W^*$ frame set $R=Z\otimes\omega$ and
+$\widetilde Y_{ij}=P_{ij}\sqrt\omega U_i^*U_j\sqrt\omega$.
+Cancellation of $\operatorname{Tr}Z\log Z$ gives exactly
+
+$$
+D(\rho\Vert Y)-\Delta
+=\operatorname{Tr}P\log P+\operatorname{Tr}\omega\log\omega
+-\operatorname{Tr}R\log\widetilde Y.
+$$
+
+The supplied [exact rational certificate](../../../replay/petz-dimension/orbit/exact_gap.py)
+constructs these matrices without floating point. Exact positive
+Schur pivots certify trace one and positivity, and certify $X>I/32$
+for $X=P,\omega,\widetilde Y$. Hence $0\preceq I-X\preceq31I/32$.
+Truncating $\log X=-\sum_{k\ge1}(I-X)^k/k$ at $k=320$ leaves a tail
+between $-32(31/32)^{321}I/321$ and zero. All three trace weights are
+positive and trace one, so the same scalar bounds apply without
+commutation. The exact fractions in the certificate satisfy (1147.3).
+The existing independent review reconstructs the original-frame
+$\rho,M,B,P,Y$ exactly and certifies the gap by 192-bit outward
+spectral-projector balls, enclosing it strictly between
+$0.003500049205971701523442636858948443577879007804$ and
+$0.003500049205971701523442636858948443577879007805$. $\square$
+
+VIII Proposition 653.1 already obstructs the entropy shortcut for
+general controlled references. Here the obstruction is inside the
+common-spectrum mixed controlled-unitary orbit. It does not refute
+the orbit trace-norm coefficient two, which remains open at $d\ge3$.
+The $d=2$ orbit result retains XVIII Theorem 1077.3 credit.
+

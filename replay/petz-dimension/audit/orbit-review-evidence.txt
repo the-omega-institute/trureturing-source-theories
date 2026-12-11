@@ -1,0 +1,451 @@
+Independent audit of proof.txt and exact_gap.py
+Date: 2026-12-11
+
+Audited input bytes
+  proof.txt: 8062 bytes
+  SHA-256 2858531b161e135a7afbb1430bbadce9dc5a18b7e2a9b525b2fda5353e2ad3c2
+  exact_gap.py: 2836 bytes
+  SHA-256 2f4acb24bf00f168fe997a5491a586a6ffefce4a6947af23c3e97731c7108edb
+
+Theory source: /Users/macstudio/omega/trureturing-source-theories
+Fixed revision: 09c8d757e653656ade1402a163469f97f895b2de
+All Theory content used below was read with explicit git show/git grep at
+that revision. This audit did not change, pull, build or write the checkout.
+No new worktree, Lean build, external post, or repository write was made.
+The research folder's pre-existing independent-audit.txt was empty.
+The supplied oracle answer was not used as an audit authority.
+At intake the shared HEAD equalled the fixed revision. A final metadata-only
+check observed HEAD 354387b7e9f2f994d6df26a5a2bc07b94e7ed625 and a changed
+Continuation XXI path; no content from that later revision was read. The
+audit results and source line references remain pinned to the requested SHA.
+
+VERDICT
+
+PASS: the controlled-reference commutation bound, its singular-support
+extension, tensor powers and arbitrary finite labelled experiment claim;
+the orbit formulas and pure-environment entropy comparison; and the
+faithful rational 3x2 counterexample and its asserted interval.
+
+PASS as an implication: the coherent-copy CMI identity, weighted pair
+instrument, entropy budget, residual slicing, Cauchy-Schwarz factors,
+degree bounds and unmatched-reference comparison in the graph section.
+
+ONE UNRESOLVED PROOF DEPENDENCY: proof.txt:99 and 113 invoke a general
+matched controlled-qubit theorem e_e^2 <= 2 g_e, without a statement,
+proof or exact citation. I did not locate this full-strength theorem in
+the pinned Theory sources searched. Consequently the graph section's
+numerical constants are certified CONDITIONAL ON THAT INPUT, rather than
+an independently established unconditional theorem from the supplied
+material. This is a dependency gap, not a demonstrated counterexample
+to the qubit inequality. The existing orbit-qubit theorem and supported
+commutation theorem cited below have extra hypotheses and do not fill it.
+
+ONE WORDING QUALIFICATION: "keeps all original marginals" at lines 49-50
+must mean that the actual input marginals are used without substitution.
+It cannot mean Tr_E Y = P, or preservation of every marginal by recovery.
+The latter assertion is false in general, as explained below.
+
+1. Controlled-reference cancellation and singular-support weighting
+
+Let N=Tr_E, D0=P tensor I, and S=supp M. Since each tau_i has trace one,
+Tr[M(X tensor I)]=Tr X for every retained X. Thus
+  R_B(X)=sqrt(M)(X tensor I)sqrt(M)
+is CP and trace preserving on the full retained algebra when q_i>0,
+including singular tau_i. Its output on the actual P is normalized.
+The q_i cancellation in the Petz sandwich is exact. On the relevant
+support, log B = log M + (log Q) tensor I, so also
+  Delta=Tr rho(log rho-log M)-Tr P log P.
+Changing positive q_i changes neither this loss nor this recovery map.
+
+When [rho,M]=0, define A=M^{-1/2}rho M^{-1/2} on S and zero on S-perp.
+The commutation ensures A commutes with M, rho=MA, and, on supp rho,
+log rho-log M=log A. Also
+  Delta=Tr rho log A-Tr rho log D0.
+Choose a joint eigenbasis for M,A. The weights
+  w_ij=m_i a_i |<v_i,u_j>|^2
+are nonnegative and sum to Tr rho=1. Their weighted mean of
+log a_i-log b_j is exactly Delta.
+
+The singular-support point is valid. For any x in ker P,
+  sum_alpha <x,alpha|rho|x,alpha>=<x|P|x>=0.
+Every summand is nonnegative; hence rho^{1/2} kills all these vectors.
+Therefore supp rho is contained in supp P tensor E. A positive-weight
+v_i has m_i a_i>0 and lies in supp rho, so it is orthogonal to every
+zero-eigenvalue u_j of D0. No positive w_ij sees log 0. Terms with zero
+weight are omitted, rather than assigned an undefined 0 times infinity.
+For positive q_i, D(P||Q) is finite; finite Delta is equivalent here to
+finite D(rho||B), and forces supp rho contained in S.
+
+Consequently the overlap is the real nonnegative quantity
+  c=Tr[M sqrt(A)sqrt(D0)]
+   =sum_{w_ij>0} w_ij sqrt(b_j/a_i) >= exp(-Delta/2).
+The two amplitudes U=sqrt(M)sqrt(A) and V=sqrt(M)sqrt(D0) have UU*=rho,
+VV*=Y and Hilbert-Schmidt norms one. Their inner product is c by cyclicity
+and [M,A]=0. In particular c<=1. Vectorization, pure-state trace distance
+and partial-trace contraction give precisely
+  ||rho-Y||_1 <= 2 sqrt(1-c^2) <= 2 sqrt(1-exp(-Delta)).
+No commutation of M and D0 was used. Singular M, rho and P are all covered.
+If Delta is infinite the trace bound is the trivial bound two.
+
+The sentence about absent q_i is valid only on the common supported
+retained domain: finite loss makes every source row and column at such
+an index vanish. A fixed reset supplies an ambient CPTP extension if
+needed. One may not remove a zero-reference index carrying source mass
+while still asserting a finite original loss.
+
+If [M,D0]=0 additionally, supported product logarithms do give
+D(rho||Y)=Delta. Pinsker then gives ||rho-Y||_1^2<=2 Delta, with natural
+logs and the full, unhalved trace norm as claimed.
+
+2. Tensor powers and arbitrary labelled experiments
+
+Tensoring the same amplitudes gives overlap c_j^n for source label j.
+The single fixed channel R_B^{tensor n} sends P_j^{tensor n} to
+Y_j^{tensor n}; it does not depend on the label, prior, measurement,
+loss function or copy count except for tensoring. Thus, writing
+  epsilon_n=sqrt(1-exp(-n max_j Delta_j)),
+the maximum full trace-norm error is at most 2 epsilon_n. The channel
+N^{tensor n} gives the exact forward simulation for every label.
+
+For any original collective POVM and a loss in [0,1], its loss operator
+for each true label is an effect between zero and identity. Its
+expectation changes by at most half the full trace norm. Pullback through
+the common reverse channel therefore proves, for every prior,
+  0 <= optimal retained risk - optimal joint risk <= epsilon_n.
+A prior-weighted average of the label-specific errors is also possible.
+There is no two-label restriction. A family with growing finite label
+count is covered when a common reference and the uniform maximum-loss
+bound hold at each experiment. Label-dependent recovery maps would not
+suffice, but none are used here.
+
+Marginal wording: in general
+  (Tr_E Y)_ij=P_ij Tr[sqrt(tau_i)sqrt(tau_j)].
+Thus recovery generally changes retained off-diagonal entries. For an
+explicit example inside the stated pure orbit subclass, take
+  omega=|0><0|, U_0=I, U_1=[[1,-1],[1,1]]/sqrt(2),
+  Z=|+><+|, q=(1/2,1/2).
+Then P_01=1/(2 sqrt(2)) whereas (Tr_E Y)_01=1/(4 sqrt(2)).
+This does not invalidate the simulation or risk bounds. The text should
+say it uses the original marginals, rather than imply the returned state
+has them exactly.
+
+3. Orbit subclass and pure-environment comparison
+
+For rho=W(Z tensor omega)W*,
+  M=W(I tensor omega)W*,
+so the asserted commutation is immediate, without pairwise commutation
+of the tau_i. Blockwise partial trace gives exactly
+  P_ij=Z_ij Tr(omega U_j*U_i).
+Moreover Tr rho log M=Tr omega log omega, while
+H(rho)=H(Z)+H(omega), giving Delta=H(P)-H(Z). The same W, omega and
+controlled reference work for all source matrices Z in one experiment.
+
+For pure omega let V|i>=|i> tensor U_i|omega>. These vectors are
+orthonormal because of their retained labels, even when their environment
+vectors overlap. With Phi(Z)=Z circle G, one has
+  rho=V Z V*, P=Phi(Z), Y=V Phi*(P) V*.
+Here Phi and its Hilbert-Schmidt adjoint are both unital CPTP maps.
+Operator Jensen gives log Phi*(P)>=Phi*(log P) in the faithful case.
+Tracing against Z proves
+  D(Z||Phi*(P)) <= Tr Z log Z-Tr P log P = H(P)-H(Z).
+Regularizing the input by the identity and taking the finite-dimensional
+supported limit covers singular inputs. This establishes the stated
+pure-environment coefficient two. It does not establish it for a mixed
+environment and d>=3. No attempt to settle that sharper claim was made.
+
+4. Faithful rational 3x2 witness and exact certificate
+
+The matrices in exact_gap.py match the proposed witness. The code's
+variable rho is R=Z tensor omega in the W* frame, and its variable y is
+Ytilde=W* Y W; neither naming choice changes the computed quantity.
+Specifically,
+  Ytilde_ij=P_ij sqrt(omega) U_i*U_j sqrt(omega),
+which is exactly the code's cross-matrix formula. Both the order U_i*U_j
+and the marginal's order U_j*U_i are correct.
+
+The integer matrix T has squared Frobenius norm 62, so
+Tr(TT^t+2I)=68. Z is positive definite, with Z>=I/34. Its diagonal is
+(4,7,6)/17. Omega=diag(64,225)/289 is faithful and normalized. The two
+nontrivial U_i are real orthogonal because 20^2+21^2=29^2 and
+5^2+12^2=13^2, with orthogonal rows. Hence the original joint rho and
+B are faithful for every strictly positive q. The code also certifies
+positive definiteness and trace one of Z,P,R,Ytilde,omega. In particular
+the witness has a faithful retained marginal and faithful Petz output.
+If an application additionally wants the source and reference environment
+marginals equal, q=(4,7,6)/17 achieves that without changing Y or Delta.
+Uniform q is not generally subject to that extra equality requirement.
+
+The identity tested is correct:
+  D(rho||Y)-Delta
+   =Tr P log P+Tr omega log omega-Tr R log Ytilde.
+The Tr Z log Z terms cancel exactly. The code does not compare unrelated
+states or replace a marginal.
+
+The function determinant_positive is an exact rational LDL/Schur-pivot
+test on the current trailing principal block. All pivots being strictly
+positive proves positive definiteness for these symmetric inputs. It
+need not explicitly overwrite already-eliminated columns. Symmetry and
+trace one are separately asserted for the five fixed matrices. Applied
+to X-I/32 for X=P,omega,Ytilde, the same test proves X>I/32.
+
+For a positive trace-one X, X<=I. Therefore C=I-X obeys
+0<=C<=(31/32)I. The logarithm series has a negative operator tail
+  -sum_{k=321}^infinity C^k/k,
+bounded below by -T0 I and above by zero, where
+  T0=32(31/32)^321/321.
+Every weight used by logtrace_bounds is PSD and trace one. Thus the
+same scalar tail bounds the weighted trace even when the weight and X
+do not commute. All powers and partial traces are computed with exact
+integers and fractions. The sign choices pl+ol-yu and pu+ou-yl correctly
+subtract the Ytilde term.
+
+Replay, with assertions enabled and PYTHONOPTIMIZE unset:
+  python3 exact_gap.py
+Exit status: 0
+Output:
+  All exact rational checks passed.
+  349/100000 < D(rho || Y) - Delta < 351/100000.
+
+5. Independent rigorous interval method
+
+I also rebuilt W,rho,M,B,P,Y directly in the ORIGINAL frame using
+python-flint 0.6.0 exact fmpq_mat arithmetic, rather than importing
+exact_gap.py. I checked exactly that the U_i are orthogonal, all state
+traces are one, rho M=M rho, and
+  B=W[(I_3/3) tensor omega]W*.
+I formed P by block partial trace of the original rho, and formed Y as
+sqrt(M)(P tensor I_2)sqrt(M). Thus the reconstruction independently
+checks the frame change and recovery formula.
+
+The interval computation used outward Arb/Acb balls at 192 bits. Verified
+Rump eigenvalue isolation, with no approximate/nonstop mode, isolated all
+simple eigenvalues of P and Y in disjoint positive disks. I then evaluated
+their logarithms by the finite spectral-projector identity
+  log X=sum_i log(lambda_i) prod_{j!=i}(X-lambda_j I)/(lambda_i-lambda_j).
+Every subtraction, inverse scalar and matrix multiplication used ball
+arithmetic; disjoint eigenvalue enclosures certified nonzero denominators.
+This method does not use the logarithm Taylor truncation or its 1/32 tail.
+For B its known block diagonalization gives log B directly from the two
+positive eigenvalues of omega and log 3, avoiding repeated-root issues.
+The independently evaluated expression was
+  Tr rho(log B-log Y)+Tr P log P+log 3,
+which equals D(rho||Y)-Delta for Q=I_3/3.
+
+Observed certified output:
+  [0.0035000492059717015234426368589484435778790078042071
+     +/- 4.20e-53] + [+/- 6.80e-54]j.
+The quantity is mathematically real, and zero is contained in the
+imaginary ball. Direct ball comparisons also certified containment in
+this rational decimal interval:
+  0.003500049205971701523442636858948443577879007804
+  < gap <
+  0.003500049205971701523442636858948443577879007805.
+Both endpoints lie strictly inside (349/100000,351/100000).
+A separate verified left/right Rump diagonalization in the W* frame
+also gave the same value, with real-ball error below 9.70e-55.
+
+For orientation, the independently enclosed smallest eigenvalues were
+  P:       0.1363981582096918802...
+  omega:   0.2214532871972318339...
+  Ytilde:  0.0341024251869173348... > 1/32.
+The displayed decimals are supplemental to the exact and ball checks.
+
+The witness refutes precisely D(rho||Y)<=Delta in this faithful mixed
+orbit. A positive relative-entropy gap does not refute a trace-norm
+coefficient two and does not settle its optimum.
+
+6. Coherent copy and weighted edge slicing
+
+All of the following is independently checked without the missing local
+qubit estimate. Let rho^d be retained dephasing. Block positivity implies
+rho is supported on the direct sum of the supports of rho_ii. Zero p_i
+has a zero source row and column, hence no incident graph edge. With
+sigma_i=rho_ii/p_i and arbitrary choices at zero populations,
+  g=D(rho||rho^d)-D(P||P^d)
+   =H(P)+sum_i p_i H(sigma_i)-H(rho)>=0,
+and direct-sum logarithms give exactly Delta=g+d0, where
+  d0=sum_i p_i D(sigma_i||tau_i).
+These identities do not require [rho,M]=0.
+
+For the coherently copied state V rho V*, V|i>=|i>_C|i>_R,
+its four relevant entropies are
+  H(CR)=H(P),
+  H(RE)=H(p)+sum_i p_i H(sigma_i),
+  H(R)=H(p), H(CRE)=H(rho).
+Thus I(C:E|R)=g with the conditioning register R exactly as stated.
+This is an isometry on basis labels, not a claim of cloning an unknown
+quantum state into two independent copies.
+
+For an edge e={i,j}, let Pi_e project the copied C register onto that
+pair, and use K_e=sqrt(t_e)Pi_e. Add the singleton Kraus operators
+  K_i=sqrt(1-sum_{e incident to i}t_e)|i><i|.
+The incident constraints are exactly Kraus completeness. Each pair
+branch has probability t_e(p_i+p_j), not t_e alone and not p_e^2.
+Its normalized joint state is the coherent copy of Pi_e rho Pi_e/p_e;
+its retained marginal is the actual Pi_e P Pi_e/p_e. Its CMI is g_e.
+A singleton branch has constant C and zero such CMI. Zero-probability
+branches contribute zero.
+
+The channel acts on C alone; hence CMI data processing and the chain
+rule yield
+  g >= I(C'F:E|R)
+    = I(F:E|R)+I(C':E|RF)
+    >= sum_e t_e p_e g_e.
+Keeping both the outcome flag and the post-instrument C' is important.
+No sum of overlapping pair losses was assumed without a common channel.
+
+The matched return has blocks
+  (Y_*)_ij=P_ij sqrt(sigma_i)sqrt(sigma_j),
+with (Y_*)_ii=rho_ii. A missing full source block rho_ij makes P_ij=0
+and hence also (Y_*)_ij=0. The graph must therefore be built from the
+full blocks rho_ij, as the manuscript does, rather than just from P_ij.
+After normalizing a pair, its residual multiplied by p_e equals the
+full residual on that pair. Embedding each zero-diagonal pair residual
+and summing recovers rho-Y_* exactly. Thus
+  ||rho-Y_*||_1 <= sum_e p_e e_e.
+
+IF the claimed qubit input e_e^2<=2g_e holds in its required full scope,
+weighted Cauchy-Schwarz gives
+  (sum_e p_e e_e)^2
+   <= (sum_e t_e p_e e_e^2)(sum_e p_e/t_e)
+   <= 2g sum_e p_e/t_e.
+The factors p_e and t_e in the proposed estimate are correct. Choosing
+t_e=1/k gives
+  sum_e p_e=sum_i p_i deg(i),
+and consequently the two displayed degree bounds are correct. Empty
+graphs give zero matched error directly. All edge masses are positive;
+for a nonempty finite graph the objective tends to infinity if an edge
+t_e tends to zero, so its infimum can be attained within the positive
+feasible set. No issue arises when taking the displayed infimum K.
+
+7. Unmatched-reference comparison and missing local input
+
+The amplitudes
+  U_*=diag_i(sqrt(sigma_i)) sqrt(P tensor I),
+  U =diag_i(sqrt(tau_i)) sqrt(P tensor I)
+have row states Y_* and Y and norm one. Their overlap is exactly
+  sum_i p_i Tr sqrt(sigma_i)sqrt(tau_i).
+For each occupied i the spectral-weight Jensen inequality gives affinity
+at least exp(-D(sigma_i||tau_i)/2). Scalar Jensen across i then gives
+at least exp(-d0/2). This proof also covers singular compatible supports.
+Thus unconditionally
+  ||Y_*-Y||_1 <= 2 sqrt(1-exp(-d0)).
+Combining it with the matched graph estimate, CONDITIONAL on the local
+qubit bound, proves all the manuscript's remaining constants:
+  ||rho-Y||_1 <= sqrt(Kg)+2 sqrt(1-exp(-d0)),
+  ||rho-Y||_1^2 <= (K+4)(g+d0)=(K+4)Delta.
+The last step uses 1-exp(-d0)<=d0 and scalar Cauchy-Schwarz. At fixed
+degree k this gives coefficient at most 2k^2+4. A matching has K<=2
+since its edge masses sum to at most one, giving six. These conclusions
+include isolated vertices and arbitrary finite environment dimension.
+
+The precise missing input is:
+  For EVERY two-retained-coordinate density eta on C^2 tensor E,
+  with arbitrary compatible conditional densities s_0,s_1 obtained
+  from its diagonal blocks, and its ACTUAL marginal p=Tr_E eta,
+  ||eta-diag(sqrt(s_i))(p tensor I)diag(sqrt(s_i))||_1^2
+   <=2[H(p)+sum_i p_ii H(s_i)-H(eta)].
+It must allow arbitrary complex off-diagonal blocks, singular states,
+unequal conditional spectra and ranks, and no source-reference
+commutation. The first part of proof.txt gives coefficient four only
+under a commutation assumption and does not establish this assertion.
+To make the graph theorem self-contained and unconditionally auditable,
+supply this lemma's proof or an exact already-proved source with all
+these hypotheses. The CMI slicing argument itself needs no repair.
+
+8. Existing Theory analogues and exact scope at the fixed revision
+
+Paths below are relative to docs/develop/theory/. Section and line
+references refer only to revision 09c8d757e653656ade1402a163469f97f895b2de.
+
+A. ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_V.md,
+   Theorem 462.1, lines 4803-4874.
+   This already proves the exact fidelity and nonlinear full trace-norm
+   bound 4(1-exp(-a)) for arbitrary supported commuting input densities
+   and any finite-dimensional CPTP map, with singular inputs/references
+   handled explicitly. Taking the normalized reference B0=M/d makes
+   [rho,B0]=0; its retained reference is I/d, and cancellation of q gives
+   exactly the same Y and Delta as the proposed theorem. Therefore the
+   main controlled-reference commutation result is a direct specialization
+   of this existing theorem, even when the original nonuniform B does not
+   commute with rho. The direct spectral-weight proof in proof.txt is
+   valid, but the bound itself is not absent from existing Theory.
+
+B. Same volume, Corollary 465.1, lines 4960-4979; Continuation VI,
+   Corollary 474.1, lines 722-747.
+   These already tensorize the ordinary decoder and the exponential
+   bound, and transfer it to collective [0,1]-loss decisions. Their
+   written physical comparison is a two-label source/benchmark
+   experiment. The current arbitrary-finite-label formulation follows
+   directly by using one common reference and maximizing the per-label
+   bound; no distinct multi-label inequality is needed.
+
+C. ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_VI.md,
+   Theorem 470.1, lines 367-412, and section 493, beginning at line 2551.
+   These contain coefficient-two entropy/trace sectors under additional
+   commutations. Theorem 470.1 uses the actual adjoint likelihood C
+   commuting with BOTH source and reference; it is a different hypothesis
+   from merely [rho,M]=0. The new text's additional [M,D0]=0 supported
+   logarithm calculation is correct. These restricted sectors do not
+   imply the missing arbitrary matched-qubit input.
+
+D. ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XVIII.md,
+   Theorem 1077.3, lines 4211-4232.
+   This already proves the sharp coefficient two for the retained-QUBIT
+   controlled-unitary orbit with diagonal retained reference, arbitrary
+   source rank and coherent/mixed environment. A common environmental
+   conjugation reduces U_0,U_1 to I,U_0*U_1, so it applies to the qubit
+   orbit subclass here. It does not cover an arbitrary two-block joint
+   source with unrelated conditional spectra. In particular it cannot
+   simply be applied to every pair in the graph theorem.
+
+E. ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_VIII.md,
+   Theorem 651.1 and Proposition 652.1, lines 2921-3053.
+   These already give D(rho||Y_s)<=g and a strict coefficient-six
+   unmatched bound in arbitrary finite retained dimension under the
+   precise SUPPORTED compression commutation [Z,J*(P tensor I)J]=0.
+   This condition is different from [rho,M]=0 and need not hold for
+   general graph edges. Rank-one conditional densities automatically
+   make Z the identity on their direct-sum active support, so the pure
+   environment entropy comparison also has this existing antecedent.
+
+F. Same volume, Proposition 653.1, lines 3055-3096.
+   This already shows D(rho||Y_s)>g for faithful retained-diagonal
+   references and faithful sources, using a retained qubit and two
+   classical environmental flags. Its conditionals have incompatible
+   overlapping spectra. Thus failure of the general intermediate
+   entropy shortcut is already known in Theory. The audited 3x2 witness
+   is more specific: it gives an exact rational certificate INSIDE the
+   mixed controlled-unitary orbit, with all conditionals unitarily
+   equivalent and [rho,M]=0. The earlier example does not establish that
+   narrower obstruction by itself.
+
+G. ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_III.md,
+   Theorem 229.1 and its proof, lines 2544-2596; also Continuation XVI,
+   the physical pair reduction near line 4674.
+   These already use normalized retained-pair projections, preservation
+   of actual pair marginals/conditional profiles, source-mass-weighted
+   entropy budgets and decomposition into matchings. Theorem 229.1
+   concerns references diagonal in a COMMON physical product basis and
+   gives a dimension-dependent recovery constant. It does not contain
+   the proposed general quantum-conditional CMI instrument budget or
+   its optimized incident weights. It is a direct antecedent for pair
+   slicing, not an exact prior theorem with the new graph hypotheses
+   and constants.
+
+Search scope: I searched the fixed revision's Library and docs, examined
+relevant results across the Ordinary Petz main manuscript and its
+continuations I-XXI, searched all docs/develop/theory Markdown texts for
+coherent-copy/sparse-coherence/fractional-matching and witness-specific
+phrases, and examined the diagonal-reference pair-reduction research
+notes at that revision. No exact prior copy of this rational orbit
+witness or the proposed quantum sparse-graph theorem was located.
+This is a repository comparison at the requested revision; it is not an
+external-literature novelty determination or a Lean acceptance claim.
+
+Completion and cleanup
+
+Only independent-audit.txt was written by this audit. proof.txt and
+exact_gap.py were left unchanged. No temporary source copy, worktree,
+package download, build tree or background job remains from this audit.
+No sharper coefficient beyond the stated claims was pursued.

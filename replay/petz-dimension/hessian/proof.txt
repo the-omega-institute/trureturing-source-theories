@@ -1,0 +1,81 @@
+Sharp Hessian bound for matched controlled references with any number
+of equally populated retained labels, and failure of its finite extension
+
+Work with a faithful block-diagonal source R_0=diag(A_i) on R tensor E,
+where Tr A_i=1/d for every retained label. Let C be any Hermitian
+retained-off-diagonal perturbation, so R(t)=R_0+tC is positive for
+sufficiently small t. The conditional matrices of its diagonal blocks
+are sigma_i=d A_i. Match the controlled reference to these matrices,
+with arbitrary positive retained populations q_i. Let Y(t) be the
+ordinary Petz return from P(t)=Tr_E R(t).
+
+For each pair i<j let M_ij be the log-mean superoperator L(L_Ai,R_Aj),
+ell=LM(1/d,1/d)=1/d, and S_ij=sqrt(sigma_i)sqrt(sigma_j).
+The actual offdiagonal error, divided by t, is
+  X_ij=C_ij-(Tr C_ij)S_ij.
+Its diagonal is zero. The order-two coefficient of the true entropy loss is
+  Q(C)=sum_(i<j) [<C_ij,M_ij^-1 C_ij>-|Tr C_ij|^2/ell].
+This follows from the BKM second derivative at a block-diagonal state
+and its actual retained marginal. Linear terms vanish because the
+perturbations are offdiagonal. Use the Hilbert–Schmidt convention
+conjugate-linear in the first entry.
+
+The matched qubit proof gives more than its scalar trace-norm bound.
+For an arbitrary matrix witness U_ij, set alpha=<U_ij,S_ij> and
+b=U_ij-conj(alpha) I. The very same log-mean operator inequality and
+quadratic-dual identity prove
+  <b,K_ij^dagger b> <= <U_ij,J_ij U_ij>,
+where K_ij=M_ij^-1-|I><I|/ell and J_ij=(L_Ai+R_Aj)/2.
+One does not need U_ij to be unitary: the proof at equal populations
+uses T_ij=(L_Ai+R_Aj)/2 and the scalar inequality
+(M_ij-G_ij)^2 <= (T_ij-M_ij)(J_ij-M_ij).
+Cauchy–Schwarz with I and U_ij bounds the dual correction by
+<U_ij,(J_ij-M_ij)U_ij>; it uses <I,T_ij I>=ell.
+Subtracting ell |alpha|^2 only improves the bound. At the singular
+rank-one-update seam the same range calculation shows b is in
+the range of K_ij and gives the inequality by quadratic Cauchy.
+
+Take a Hermitian unitary U on the full joint space with Tr U X=||X||_1
+(sign on the support and +1 on the kernel). Pair summation and Cauchy
+on the direct sum of quadratic spaces give
+  ||X||_1^2 <= 4 Q(C) sum_(i<j) <U_ij,J_ij U_ij>.
+Since U_ji=U_ij^*, and sum_j U_ij U_ij^*=I, the sum is at most
+(1/2) sum_i Tr A_i=1/2. This proves ||X||_1^2<=2 Q(C), with no dependence
+on either dimension or on mutual commutation of the environmental
+conditionals. It uses a single global dual witness, whose block row
+normalization avoids summing edgewise trace-norm costs. The coefficient
+two is attained at the quadratic order when d=2 by the matched example
+of Theory XXI §1145, so it is sharp as a uniform statement.
+
+The key finite-to-quadratic reduction at retained dimension two cannot
+be carried over to general d. At d=3 take a two-point classical
+environment with masses 1/3,2/3. Conditioned on the flags let the retained
+states be Z_1=I/3+t H, Z_2=I/3-(t/2)H, where H=J_3-I_3 has zero
+diagonal and eigenvalues 2,-1,-1. All states are faithful for 0<t<1/3.
+Their actual retained marginal is I/3, and the matched reference
+conditional states are the common environment law. Consequently
+the ordinary Petz output is I/3 tensor diag(1/3,2/3), and the true
+matched loss is (1/3)D(Z_1||I/3)+(2/3)D(Z_2||I/3).
+Taylor expansion of x log x at 1/3 gives exactly
+  Delta(t)=(9/2)t^2-(9/4)t^3+O(t^4).
+Indeed Tr H^2=Tr H^3=6. Hence Delta(t)<t^2 Q(C) for all sufficiently
+small t>0, even for commuting conditional matrices. The finite bound
+with coefficient two still follows here from Pinsker for the displayed
+product reference. The obstruction concerns the globally quadratic
+intermediate estimate, which was exact for the two-block decomposition.
+
+In fact the same coefficient is sharp at each fixed d>=2. Take E of
+dimension two and matched product base I/(2d). In environment-first
+notation let S be a cyclic permutation on the d retained labels and
+take C=[[0,S],[S*,0]]. It is a Hermitian unitary, has no retained
+diagonal blocks, and has zero retained marginal. The actual Y stays
+I/(2d), the squared error is 4 d^2 t^2, and the relative entropy loss
+has leading coefficient 2 d^2. This construction includes odd d.
+
+The cubic obstruction has a simple explicit positive range. For
+0<t<=1/100, the eigenvalue shifts of Z_1,Z_2 have absolute value <=2t.
+On [1/6,1/2], the fourth derivative of x log x is bounded by 432.
+The fourth-order Taylor remainder after weighting by the two flag
+probabilities is at most 18 Tr(H^4) (1/3+(2/3)/16) t^4= (243/2)t^4.
+This is less than (9/4)t^3 in the displayed range. It gives the
+strict finite Hessian comparison failure, including t=1/100.

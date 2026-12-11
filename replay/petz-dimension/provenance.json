@@ -1,0 +1,58 @@
+{
+  "source_pin": "354387b7e9f2f994d6df26a5a2bc07b94e7ed625",
+  "native_source": "ordinary-petz-marginal-noise-and-boundary-testing-continuation-xxii",
+  "sections": [
+    1147,
+    1148,
+    1149,
+    1150
+  ],
+  "portable_files": {
+    "orbit/proof.txt": "2858531b161e135a7afbb1430bbadce9dc5a18b7e2a9b525b2fda5353e2ad3c2",
+    "orbit/exact_gap.py": "2f4acb24bf00f168fe997a5491a586a6ffefce4a6947af23c3e97731c7108edb",
+    "orbit/exact-output.txt": "2d5f0caff86f1c1f755744997e1a51b93d25681af9e3df1ea310b089a5315357",
+    "hessian/proof.txt": "615c1575b606dc00242ca66075932ed9f3baf00dfdd6c56468f38d026210f5bc",
+    "audit/orbit-review-evidence.txt": "919ab8c2bf0f273fef5b81cf89c5c2b458cdb52954bf19e83e25e500ae884ef9",
+    "audit/orbit_review_replay.py": "b11bcaa496ac421daa12d3731e0172ed3f0235a0a7e1745143f2ad46088ddcd0",
+    "audit/orbit-review-output.txt": "5a62ef85ce89ca37d2fcb57d4bf8ec467211fcdf1a59c335b122f60b8a7f5910",
+    "audit/independent-audit.txt": "ba371ac169bc27264dc2081f3ceee0685eac4d160b1ad4235e03e215ebdba886",
+    "audit/hessian_check.py": "cddfdd39688b5f823c093f9a5982f698ec58fa3a5f1be86e7c15f4ee54d0196b",
+    "audit/hessian-output.txt": "9392c439f9491a4059aeb4b8d04680de90a9e5e6fe5d1e6242fe1bbd5ffea966",
+    "audit/source-pin-audit.json": "f53903f622828a3ad907f3333c8ab9d2985de1ef5edc527322c53bd58f49eebe"
+  },
+  "sequential_predecessors": {
+    "delivery-controlled": {
+      "receipt_sha256": "34dbe72d4ced1151087489d82070970b93073dfc0535382e8edc10bc338906d4",
+      "merge": "354387b7e9f2f994d6df26a5a2bc07b94e7ed625",
+      "request_comment": "https://github.com/the-omega-institute/trureturing-requests/issues/1751#issuecomment-7604387568",
+      "first_dev_accepted": true,
+      "worktree_removed": true
+    },
+    "delivery-q61-207": {
+      "receipt_sha256": "26970772f11d9764d6717592e36ae6c29c7176172d11f0dc7d0de6c29ad463ba",
+      "merge": "54ff6d630793348fef98301f08ee10ec8e7593bb",
+      "request_comment": "https://github.com/the-omega-institute/trureturing-requests/issues/1930#issuecomment-7604750838",
+      "first_dev_accepted": true,
+      "worktree_removed": true
+    }
+  },
+  "requirements": {
+    "exact_orbit": "Python 3 standard library, assertions enabled",
+    "existing_independent_orbit": "Python 3 with python-flint 0.6.0, 192-bit verified balls",
+    "exact_hessian": "Python 3 standard library, assertions enabled"
+  },
+  "commands": [
+    "python3 -B orbit/exact_gap.py",
+    "python3 -B audit/orbit_review_replay.py",
+    "python3 -B audit/hessian_check.py"
+  ],
+  "evidence_reuse": {
+    "orbit": "Original exact certificate and separate reviewer original-frame exact/ball output reused; no duplicate audit commissioned.",
+    "recovered_report": "Original reviewer report recovered from completed item_46 and item_49 commands; final runner output had overwritten its report path.",
+    "recovered_executable": "Unchanged successful original-frame item_43 executable/output recovered from review-runner.log without execution.",
+    "original_review_run_sha256": "45bea779846798eb01750e94894ef060529bb45612aa66862d35d5dd467e5a1a"
+  },
+  "dependency_resolution": "The old review used 09c8d757; requested #1183 pin supplies its missing general matched-qubit theorem as XXI Lemma 1145.3.",
+  "authorship": "Root research author supplied orbit/graph/Hessian proofs and rational witness; separate Codex reviewer supplied reused orbit certificate; publication owner checked pinned dependency and independently derived the balanced arbitrary-witness dual.",
+  "scope": "Mixed-orbit trace coefficient two remains open for d>=3. Balanced Hessian alone does not imply finite nonlinear C(d). Graph constants cover controlled references, not unrestricted joint-reference C(d). No Lean/kernel/frozen acceptance."
+}

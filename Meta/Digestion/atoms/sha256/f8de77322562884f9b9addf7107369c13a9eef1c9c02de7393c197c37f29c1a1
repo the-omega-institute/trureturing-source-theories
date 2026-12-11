@@ -1,0 +1,19 @@
+## 1147. Conditional commutation, a common receiver, and an orbit obstruction
+
+Let $R$ have a fixed basis of size $d$ and let $E$ be an environment.
+Write $N=\operatorname{Tr}_E$. A controlled reference is
+$B=\operatorname{diag}_i(q_i\tau_i)$, with $q_i>0$, $\sum_iq_i=1$,
+and environmental densities $\tau_i$. Set $M=\operatorname{diag}_i\tau_i$,
+$Q=N(B)$, $P=N(\rho)$ and $D_0=P\otimes I_E$. The actual ordinary
+Petz return and true data-processing loss are
+
+$$
+Y=\mathcal R_B(P)=\sqrt M D_0\sqrt M,\qquad
+\Delta=D(\rho\Vert B)-D(P\Vert Q).
+$$
+
+The map $\mathcal R_B(X)=\sqrt M(X\otimes I_E)\sqrt M$ is CPTP,
+since $\operatorname{Tr}_E M=I_R$. Both formulas are independent of
+the positive $q_i$: on the reference support,
+$\log B=\log M+(\log Q)\otimes I_E$.
+

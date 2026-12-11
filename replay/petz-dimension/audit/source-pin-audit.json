@@ -1,0 +1,45 @@
+{
+  "pin": "354387b7e9f2f994d6df26a5a2bc07b94e7ed625",
+  "files": {
+    "AGENTS.md": {
+      "sha256": "7cdca83b3675b8f2dde9e21f1bdbebd8f6bf072945e812b373de2672c62b4d0f",
+      "bytes": 566,
+      "lines": 5,
+      "read_local_bytes_equal": true
+    },
+    "README.md": {
+      "sha256": "6b3c9fd803cfe1701379d2c0d045cce126c9cf85faa4dd506848bca9705d6d5a",
+      "bytes": 6880,
+      "lines": 68,
+      "read_local_bytes_equal": true
+    },
+    "skills/theory-volume-template/SKILL.md": {
+      "sha256": "bfe72fd7fcdc2b0d086bf91dedc7e3982f228169fda36de43d8addf0de081dbe",
+      "bytes": 11083,
+      "lines": 177,
+      "read_local_bytes_equal": true
+    },
+    "skills/codex-theory-ingest/SKILL.md": {
+      "sha256": "67cbfe92b19a000764f41f6af54d0ee0011d4d62e80df65ec4940a3bab17d221",
+      "bytes": 1224,
+      "lines": 14,
+      "read_local_bytes_equal": true
+    },
+    "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XXI.md": {
+      "sha256": "dcb7be2be49625970396b677a76aca598c0dd5db1c96e696dc6ccbb0a97e1f47",
+      "bytes": 216184,
+      "lines": 4833,
+      "read_local_bytes_equal": true
+    },
+    "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_V.md": {
+      "sha256": "03a191f9a8420c80f75ee6f9b89c41348f65b8a2d529c2445fcb567b03c8fa47",
+      "bytes": 326887,
+      "lines": 4985,
+      "read_local_bytes_equal": true
+    }
+  },
+  "matched_dependency": {
+    "claim": "Lemma 1145.3",
+    "complete_proof_atom": "7b69a1ae08e224557ee7d65b13c0dfe338be85cee30407a00973114c1a419050"
+  }
+}

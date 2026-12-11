@@ -1,0 +1,77 @@
+**Theorem 1148.1 (Weighted sparse-graph transfer).**
+For an arbitrary joint density $\rho$, let $p_i=\operatorname{Tr}\rho_{ii}$
+and $\sigma_i=\rho_{ii}/p_i$ at occupied vertices. Let $G$ have an edge
+$e=\{i,j\}$ precisely when $\rho_{ij}\ne0$, and put $p_e=p_i+p_j$.
+Set $Y_*=\operatorname{diag}(\sqrt{\sigma_i})(P\otimes I)
+\operatorname{diag}(\sqrt{\sigma_i})$ and
+$g=H(P)+\sum_i p_iH(\sigma_i)-H(\rho)$. For positive incident weights
+$t_e$ satisfying $\sum_{e\ni i}t_e\le1$, put
+$K=2\inf_t\sum_e p_e/t_e$. For an empty graph set $K=0$.
+Then
+
+$$
+\|\rho-Y_*\|_1^2\le Kg.
+$$
+
+For any fixed controlled reference with conditionals $\tau_i$ and
+finite $d_0=\sum_i p_iD(\sigma_i\Vert\tau_i)$, its actual return $Y$
+and true loss $\Delta=g+d_0$ satisfy
+
+$$
+\|\rho-Y\|_1\le\sqrt{Kg}+2\sqrt{1-e^{-d_0}},\qquad
+\|\rho-Y\|_1^2\le(K+4)\Delta. \tag{1148.1}
+$$
+
+At positive maximum degree $k$, $K\le2k\sum_ip_i\deg(i)\le2k^2$.
+A matching has $K\le2$, so coefficient six is uniform even as $d$ grows.
+No commutation of $\rho,M$ or of the conditionals is assumed here.
+
+**Proof.** Zero populations have no incident edges by block positivity.
+For each occupied pair, normalize its retained projection by $p_e$.
+Its actual pair marginal and conditional matrices are the restrictions
+of $P$ and $\sigma_i$. Write $g_e,e_e$ for its matched entropy gap and
+full trace-norm error. The exact finite matched result, XXI Lemma 1145.3
+at the stated pin, gives $e_e^2\le2g_e$, including unequal populations,
+complex coherences and singular blocks. The full residual's diagonal
+vanishes. Each edge-supported residual is $p_e$ times the normalized
+pair residual, so $\|\rho-Y_*\|_1\le\sum_ep_ee_e$.
+
+Coherently copy the retained basis by $|i\rangle_R\mapsto|i\rangle_C|i\rangle_R$.
+For the resulting $CRE$ state, the four marginal entropies give
+
+$$
+I(C:E\mid R)=H(P)+\sum_ip_iH(\sigma_i)-H(\rho)=g.
+$$
+
+On $C$, apply the instrument with pair Kraus operators
+$\sqrt{t_e}\Pi_e$ and singleton Kraus operators
+$\sqrt{1-\sum_{e\ni i}t_e}\,|i\rangle\langle i|$.
+Keep the post-instrument register $C'$ and classical flag $F$.
+Data processing on $C$ and the CMI chain rule imply
+$g\ge I(C'F:E\mid R)\ge I(C':E\mid RF)$.
+The pair branch has probability $t_ep_e$ and is the copied normalized
+pair state; a singleton has zero CMI. Therefore
+$\sum_et_ep_eg_e\le g$. Weighted Cauchy now gives
+
+$$
+(\sum_ep_ee_e)^2\le2(\sum_ep_e\sqrt{g_e})^2
+\le2(\sum_ep_e/t_e)(\sum_et_ep_eg_e)\le2g\sum_ep_e/t_e.
+$$
+
+Choose $t_e=1/k$ for the degree estimate and $t_e=1$ for a matching.
+The empty graph recovers exactly. Finally the two amplitudes
+$\operatorname{diag}(\sqrt{\sigma_i})\sqrt{P\otimes I}$ and
+$\operatorname{diag}(\sqrt{\tau_i})\sqrt{P\otimes I}$ have row states
+$Y_*,Y$ and overlap $\sum_ip_i\operatorname{Tr}\sqrt{\sigma_i}\sqrt{\tau_i}$.
+Spectral-weight Jensen in each block, then scalar Jensen across $i$,
+bounds this overlap below by $e^{-d_0/2}$. Pure-state contraction gives
+$\|Y_*-Y\|_1\le2\sqrt{1-e^{-d_0}}$ also on compatible singular supports.
+Entropy expansion gives the exact $\Delta=g+d_0$. The triangle inequality,
+$1-e^{-d_0}\le d_0$ and scalar Cauchy prove (1148.1). $\square$
+
+III Theorem 229.1 already uses mass-weighted pair projections and
+matching decompositions for product-basis references. The quantum
+conditional CMI instrument above supplies the stated incident-weight
+budget. Its local input is the stronger XXI Lemma 1145.3, rather than
+an orbit-only qubit theorem.
+
