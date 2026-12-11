@@ -1,0 +1,83 @@
+### 24.2. Full physical Fourier law and a uniform remainder
+
+Let $M_h(t,y;x)$ be the exact normalized Gaussian periodization (23.2),
+equivalently (15.7), with $C_h=\Sigma+hKJ$. Its first marginal $f(t)>0$
+is common to both arms and action independent. For a measurable feedback
+action $x(t)$ the actual density is $M_h(t,y;x(t))$: integrating in $y$
+gives $f(t)$, so this selected density is normalized. There is no extra
+likelihood for a deterministic function of an already observed window.
+The independent initial Haar readout adds no likelihood.
+
+At row 1 the exact integer change of coordinates is
+
+$$
+(m,n)=(a-2d,\,2a-5d),\qquad (a,d)\in\mathbb Z^2.
+\tag{24.7}
+$$
+
+Its determinant is $-1$. The covariance form (3), or (21.4)–(21.6),
+gives the complete Fourier coefficients
+
+$$
+\widehat M_0(m,n)=A^{a^2+d^2},\qquad
+\widehat M_1(m,n;x)=A^{a^2+d^2}
+ e^{-gKmn}e^{-2\pi i n\sqrt Kx}.
+\tag{24.8}
+$$
+
+The leading frequencies are $(1,2)$ and $(-2,-5)$. Put
+
+$$
+\begin{aligned}
+u&=e^{-2gK}=e^{-16\log2/L^3},&v&=e^{-10gK}=u^5,\\
+a_0(x)&=u e^{-4\pi i\sqrt Kx}-1,&
+a_1(x)&=v e^{10\pi i\sqrt Kx}-1,\\
+G_x(t,y)&=\operatorname{Re}\{a_0(x)e^{2\pi i(t+2y)}
+                         +a_1(x)e^{2\pi i(-2t-5y)}\}.
+\end{aligned}
+$$
+
+Then exactly
+
+$$
+M_1(t,y;x)-M_0(t,y;0)=2A G_x(t,y)+R_x(t,y).
+\tag{24.9}
+$$
+
+Here is a bound for every omitted lattice point and every allowed action.
+Writing $q=a^2+d^2$, one has
+
+$$
+|mn|\le2a^2+9|ad|+10d^2\le15q,\qquad gK<\frac25,
+\qquad e^{-gKmn}<1024^q\quad(q>0).
+$$
+
+For $0<r\le1/100$,
+
+$$
+\sum_{a^2+d^2\ge2}r^{a^2+d^2}<10r^2.
+\tag{24.10}
+$$
+
+Indeed $\sum_a r^{a^2}\le1+2r+2r^4/(1-r)$, since
+$a^2\ge4+(a-2)$ for integers $a\ge2$. Square this bound and subtract
+$1+4r$. After division by $r^2$ the resulting positive-power expression
+is increasing and is strictly less than $10$ at $r=1/100$.
+A positive partial sum of $e^{4\pi^2\sqrt2}$ certifies $A<10^{-24}$.
+Applying (24.10) to $A$ and $1024A$ gives
+
+$$
+\|R_x\|_\infty\le10(1+1024^2)A^2,
+\qquad \frac{\|R_x\|_\infty}{4A}<\epsilon:=10^{-16}.
+\tag{24.11}
+$$
+
+The bound is uniform in $t,y,x$, hence remains valid at $x=x(t)$.
+For equal priors, a fixed decoder's improvement is one quarter of
+the integral of its signed decision times the density difference.
+The Bayes improvement is one quarter of its absolute integral.
+Thus either improvement differs from its leading calculation, after
+division by $A$, by less than $\epsilon$. Normalized Haar integration
+here is the integration coordinate for the full density, not a
+replacement of the actual first-window law by independent Haar.
+

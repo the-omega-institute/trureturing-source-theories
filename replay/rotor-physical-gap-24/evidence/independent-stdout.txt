@@ -1,0 +1,8 @@
+PASS independent exact covariance, lattice, cap phase, decoder indices and sine projection
+PASS independent OU/noise, actual sine-tail constants, full-tail and strict gap arithmetic
+EXACT certified normalized risk margin > 4280149/100000000000 > 1/25000
+PASS 16464 rational all-prior decrement cases and 677 adaptive purchase trees
+PASS exact unbounded adaptive stopping with infinite prescribed alternating schedule
+PASS both separate means under seed thinning down to m=10^-40; signed cancellation implication
+LIMIT: probability illustrations supplement the analytic all-integrable physical proof
+ALL INDEPENDENT RATIONAL REPLAY CHECKS PASSED

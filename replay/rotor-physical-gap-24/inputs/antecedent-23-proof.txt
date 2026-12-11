@@ -1,0 +1,610 @@
+VANISHING OPPORTUNITY IN THE ORIGINAL DOUBLE-ROTOR EXPERIMENT
+Exact physical risks, uniform two-character evaluation, and a strict
+attainment/obstruction interval for actual chance equalities
+2026-12-11
+
+0. RESULT, SOURCE IDENTITY, AND SCOPE
+
+Theory was read at exactly
+  0fda9b61434d7c9fd95b88c2aa70e87eb6427fdf.
+Both working files were checked byte-for-byte against that commit:
+  docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK.md
+    SHA256 7a50409297df96e9097609f2e858666c8291cec61c14ff5a5366e50920619a91
+  docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK_CONTINUATION_I.md
+    SHA256 f2287f45b5e7f30b9e9d250f6585c06113d77cc95c08a1b3d3cbaa3b5a7fd7bc
+The supplied December 10 proof was read in full. Its passive-price and
+cubic conclusions are already in the pinned continuation, Section 22.
+They are inputs, not a new result here. The main trureturing repository
+was not needed for the proof; no mathematical files there were read.
+
+This continuation resolves a different, previously unquantified joint
+sector: U=m A_j^2, 0<m<=1, with enough chance budget to make the chance
+inequalities inactive. It proves exact optimal risks against ALL of the
+original integrable stopping policies, not just one-run competitors.
+It also gives an exact signed-work chance feasibility frontier in this
+opportunity sector, and a strict feedback-attaining / independent-
+impossible interval when BOTH chance equalities are required.
+
+The exact risks use the complete wrapped physical density (15.7).
+For all physically admissible rows, write w=A_j^2 and define rho_0j,
+rho_Ij,rho_Fj from that density as in Section 2 below. Write p_I=Phi(a),
+a=sqrt(b)/2, and define the exact p_Fj in Section 3. Then:
+
+THEOREM A (exact optimal risk under rare acquisition).
+For EVERY such row, EVERY 0<=m<=1, and EVERY alpha in [0,1],
+
+  R_j(mw) = 1/2 - m rho_0j;                                  (0.1)
+
+  I_j(mw,alpha) = 1/2 - m rho_Ij     if alpha >= m p_I;          (0.2)
+  F_j(mw,alpha) = 1/2 - m rho_Fj     if alpha >= m p_Fj.         (0.3)
+
+These are the original chance-INEQUALITY classes and separate original-
+arm mean caps. The infima in (0.1)-(0.3) are attained by disclosed seed
+mixing between tau=0 and tau=1, with coin probability m. The converse
+does not restrict tau to those values, to a deterministic cap, or to
+any exponential moment. For all large rows, uniformly in m and alpha
+in the common sector alpha>=m p_Fj,
+
+  R_j(mw)-V_j(mw,alpha)
+       =m A_j [J_j+O(e^{-lambda j}+(j+1)L^{-j})],             (0.4)
+  0<=I_j-F_j<=K m A_j[e^{-lambda j}+(j+1)L^{-j}],             (0.5)
+  R_j(mw)-V_j(mw,alpha)>=m A_j/16,                           (0.6)
+
+for V_j=I_j or F_j. Here lambda>0, K and the row threshold are
+independent of m and alpha. The finite-row coefficient J_j is an
+explicit two-phase integral in Section 5; its maximization uses one
+common physical action. In particular (0.4) is uniform even if m_j
+tends to zero arbitrarily faster than A_j or any of its powers.
+The exact assertions (0.1)-(0.3), rather than a limiting experiment,
+provide the control of every physical stopping path.
+
+THEOREM B (exact frontier for actual positive work).
+For EVERY physically admissible row and 0<=m<=1, the maximal possible
+P_h(W>0) subject to both E_h tau<=m equals m p_I in class I and m p_Fj
+in class F. Each maximum is attained simultaneously under h=0,1.
+Consequently, both exact common chance equalities at level alpha are
+feasible if and only if 0<=alpha<=m p_C, for C=I,F respectively.
+
+For every sufficiently large physically admissible row,
+
+  p_Fj > p_I.                                                (0.7)
+
+For EVERY 0<m<=1 and EVERY
+
+             m p_I < alpha <= m p_Fj,                        (0.8)
+
+a measurable original feedback policy attains BOTH chances exactly,
+within BOTH original mean caps, whereas NO original independent
+schedule, with arbitrary adaptive acquisition and finite armwise
+means, can do so. This is a feasibility separation for the equality
+classes. It is not asserted to be a positive optimal-risk separation
+for the chance-inequality classes.
+
+The strict width in (0.8) is positive but extremely small. Put
+
+  s_j=j[L^{2j+3}+L^{-2j-3}], K_j=kappa L^{-2j},
+  k_j=2pi sqrt(K_j), v_j=2pi^2(s_j-K_j), r_j=exp(-v_j),
+  phi(z)=(2pi)^(-1/2)exp(-z^2/2).
+
+Whenever j>=1 and the physical covariances are valid,
+
+  p_Fj-p_I >= (3/4) k_j phi(a) r_j >0.                       (0.9)
+
+In fact, in the same exact model,
+
+  p_Fj-p_I=(4/pi) k_j phi(a) r_j[1+O(K_j+r_j^3)].             (0.10)
+
+The comparison constants in (0.10) depend only on the fixed b. No
+first-window Haar approximation may replace this positive width.
+
+COUNTERCHECK TO A NONUNIFORM EXTENSION OF THE OLD LAW.
+For EVERY positive sequence m_j->0, take U_j=m_j A_j^2 and
+alpha_j=m_j p_Fj. For BOTH original inequality values,
+
+  [R_j(U_j)-V_j(U_j,alpha_j)]/[alpha_j C_j(U_j)] -> infinity. (0.11)
+
+Here C_j is precisely the finite-row expression (20.3), evaluated at
+U_j. Thus the fixed-positive-U rare-work slope cannot be extrapolated
+to this joint corner. There is no contradiction with Sections 17-22:
+their constants are uniform only on compact positive exposure sets.
+
+The open fixed-U scale alpha=O(A_j^2[1+log(1/A_j)]), removal or
+sharpness of that logarithm, and a positive fixed-U optimal feedback
+gap are NOT resolved. No such conclusion is inferred from (0.4).
+
+1. EXACT MODEL AND THE PRESERVED BUDGET
+
+All notation is the exact tie in (18.1)/(20.1):
+
+  L=1+sqrt(2), g=4pi^2, mu=2sqrt(2),
+  kappa=8 log(2)/(gL), B=327/100, b=B^2/[L log(2)],
+  A_j=exp(-g mu j/2), w_j=A_j^2, K_j=kappa L^{-2j}.
+
+Retain separately under h=0,1
+
+  E_h(w tau)<=U, E_h tau<infinity,
+  P_h(W>0)<=alpha, W=sum_{i<=tau}(x_i^2+2x_i Z_i),
+  |x_i|<=sqrt(b).                                           (1.1)
+
+An equality superscript replaces both chance inequalities by actual
+equalities, not the mean inequalities. Purchase is before the fresh
+run, its kick may use its actual current first wrapped window, and
+stopping is after completed runs, allowing tau=0. The unknown arm
+is fixed. In I the entire action sequence is prescribed by a seed
+independent of the physical data; acquisition and decoding are still
+adaptive. The seed is disclosed. Only wrapped positions, acquired
+length, and the controller's seed/actions are observed. No latent
+momentum, work, real lift, or future data are disclosed.
+
+In particular all negative work and every later cancellation stay in
+(1.1). We do not use charge as a substitute for the event W>0.
+
+Let M_h(t,y;x) be the exact normalized density (15.7), t,y in T:
+
+ M_h(t,y;x)=sum_{n in Z^2}
+  exp[-r_n^T C_h^{-1}r_n/2]/[2pi sqrt(det C_h)],
+ r_n=(t,y)^T+n-h sqrt(K_j)x e_2,
+ C_h=Sigma_j+hK_j J.                                       (1.2)
+
+Its first marginal f_j(t)>0 is common to the arms and independent of
+x. Define P_h^x(y|t)=M_h(t,y;x)/f_j(t). The common independent Haar
+initial readout can be ignored or used as extra randomization. All
+densities in (1.2) are positive and continuous in their displayed
+arguments, with convergent Gaussian/Fourier series. Arm 0's density
+is independent of x; arm 1 has the physical shift sqrt(K_j)x.
+
+Fresh preparations and the finite-stratum identity (13.11)-(13.12)
+identify the true posterior, including seed and acquired length.
+The current first window has common law f_j and leaves that posterior
+unchanged. These facts justify the conditional argument below even
+for policies whose later acquisition depends arbitrarily on the data.
+
+2. THE EXACT ONE-RUN COEFFICIENTS AND THE ALL-POLICY RISK BOUND
+
+Define the conditional equal-prior Bayes improvement
+
+  rho_j(t,x)=(1/4) int_T |P_1^x(y|t)-P_0^0(y|t)|dy,           (2.1)
+  rho_0j=int f_j(t)rho_j(t,0)dt,
+  rho_Ij=max_{|x|<=sqrt(b)} int f_j(t)rho_j(t,x)dt,
+  rho_Fj=int f_j(t) max_{|x|<=sqrt(b)}rho_j(t,x)dt.            (2.2)
+
+These are exact physical quantities. In particular rho_Ij is not
+defined by maximizing the squared information rate F_j. Continuity
+and compactness give a constant maximizer for rho_Ij and a Borel
+maximizing selector x_F(t) for rho_Fj. For example take the smallest
+point of the compact argmax; the measurable maximum theorem applies.
+Its decision is the Bayes comparison of the two densities in (1.2),
+using the actual selected action. Randomizing over actions conditional
+on t cannot improve (2.2), since the seed/action is observed and the
+conditional improvement then averages the deterministic improvements.
+
+Here is the elementary bound that supplies UNRESTRICTED path control.
+For ANY two probability densities q_0,q_1 and ANY prior p in [0,1],
+put g(p)=min(p,1-p) and
+
+  delta(p)=g(p)-int min((1-p)q_0,pq_1).
+
+If p<=1/2, then
+
+  delta(p)=int[pq_1-(1-p)q_0]_+
+          <=p int(q_1-q_0)_+.
+
+If p>=1/2, exchange the arms. Since the two signed integrals have
+the same positive part mass TV(q_0,q_1), we obtain
+
+  0<=delta(p)<=min(p,1-p) TV(q_0,q_1)
+              <=(1/2)TV(q_0,q_1).                          (2.3)
+
+At p=1/2 the last bound is equality. Apply (2.3) after every purchased
+first window. Its right side is rho_j(t,x). Conditional on the history
+BEFORE purchase, the first window is fresh with density f_j and does
+not change p. Thus a feedback policy's conditional expected one-run
+decrement of Bayes loss is at most rho_Fj. In I the current x_i is
+fixed by the disclosed seed and run index, independently of this
+fresh first window, so its decrement is at most rho_Ij. This remains
+true when the history-dependent decision to acquire run i is arbitrary.
+For a passive policy use rho_0j.
+
+For any finite-mean policy, telescope the bounded posterior loss
+through tau wedge n. Tonelli for the nonnegative decrements and
+bounded convergence for the terminal loss give
+
+  1/2-r <=rho_Cj E_mix tau
+          =rho_Cj [E_0 tau+E_1 tau]/2<=m rho_Cj,             (2.4)
+
+where r is its risk (a non-Bayes decoder only increases it) and C is
+the relevant class. Thus no exponential stopping moment, bounded
+horizon, or weak convergence at a random time is used.
+
+Toss a disclosed seed coin of probability m. At failure stop at zero;
+at success acquire exactly one run, with x=0, a constant maximizer
+in (2.2), or the Borel selector x_F(t), respectively. The Bayes risks
+are exactly 1/2-m rho_Cj and BOTH mean run counts equal m. Section 3
+shows that their actual work chances are at most m p_C and, indeed,
+that this bound holds for every admissible policy. This proves
+(0.1)-(0.3), including attainment. At m=0 immediate stopping gives
+risk 1/2; all formulas have their stated trivial interpretation.
+
+3. THE EXACT CHANCE FRONTIER: NO DELETION OF NEGATIVE WORK
+
+The joint law of Z and the current first window is common to both
+arms, independently of all previously acquired runs. It has density
+
+  phi(z) k_j(t|z),
+  k_j(t|z)=wrapped N(sqrt(K_j)z,s_j-K_j)(t),                  (3.1)
+
+as in (14.4). Let a=sqrt(b)/2 and set
+
+  u_+(t)=P(Z>-a|Y_1=t), u_-(t)=P(Z<a|Y_1=t),
+  d_j(t)=int [1_{z>=a}-1_{z<=-a}]phi(z)k_j(t|z)dz,
+  p_Fj=int f_j(t)max(u_+(t),u_-(t))dt.                     (3.2)
+
+For positive x, {x^2+2xZ>0}={Z>-x/2}; its probability increases
+with x. For negative x, it is {Z<|x|/2}, increasing with |x|.
+Thus the best action for this one-run probability has magnitude
+sqrt(b), choosing the sign according to u_+(t)>=u_-(t), equivalently
+d_j(t)>=0. This is a Borel rule using only the actual first window.
+At x=0 the strict positive-work probability is zero.
+
+The unconditional probabilities for the two constant cap signs are
+both p_I=Phi(a). Also u_+(t)-u_-(t)=d_j(t)/f_j(t). Hence exactly
+
+  p_Fj=p_I+(1/2)int_T |d_j(t)|dt.                          (3.3)
+
+This expression is arm independent. For a seed-prescribed action,
+conditional on its acquisition the fresh Z is standard normal, so
+its chance is Phi(|x|/2)<=p_I, without a first-window approximation.
+
+For EVERY finite stopped physical path,
+
+  1_{W>0} <= sum_{i<=tau} 1_{x_i^2+2x_iZ_i>0}.             (3.4)
+
+This implication is valid with all negative work and cancellations
+included. Purchase before the fresh run makes {tau>=i} measurable
+before its fresh Z and first window. Conditioning at purchase and
+using the preceding one-run bounds in (3.4) yields, separately in
+EACH original arm and for arbitrary stopping,
+
+  P_h(W>0)<=p_C E_h tau, C=I,F.                            (3.5)
+
+Tonelli justifies the sum, whose expectation is finite. We make no
+claim that (3.4) is an equality for a general multirun policy.
+
+The same zero/one-run mixture with cap action, and with adaptive cap
+sign in F, makes (3.5) equality simultaneously for both arms. Thus
+the maximal common chance at mean cap m<=1 is exactly m p_C.
+For any 0<=alpha<=m p_C, instead use seed probability alpha/p_C.
+Both chances then equal alpha, both mean counts equal alpha/p_C<=m,
+and termination is after zero or one completed run. Necessity follows
+from (3.5) separately in either arm. This proves Theorem B except
+strictness, which is established without numerical underflow next.
+
+4. A STRICT, QUANTIFIED PHYSICAL FIRST-WINDOW ADVANTAGE
+
+Use the Fourier convention hat d(n)=int d(t)e^{-2pi int}dt. By
+(3.1), Gaussian periodization, and oddness of the signed tail,
+
+  hat d_j(n)=-2i exp(-n^2 v_j) I(n k_j), n>=1,
+  I(k)=int_a^infinity sin(kz)phi(z)dz,                      (4.1)
+
+with hat d(0)=0 and negative coefficients their conjugates. This
+calculation integrates the EXACT first-window law. For k>=0,
+sin(kz)>=kz-(kz)^3/6 and |sin(kz)|<=kz on z>=a>0. Elementary Gaussian
+tail integration gives
+
+  int_a^infinity z phi(z)dz=phi(a),
+  int_a^infinity z^3 phi(z)dz=(a^2+2)phi(a).
+
+Consequently
+
+  I(k)>=k phi(a)[1-k^2(a^2+2)/6],
+  |I(k)|<=k phi(a).                                       (4.2)
+
+Since ||d||_1>=|hat d(1)|, (3.3) and (4.1)-(4.2) give
+
+ p_Fj-p_I>=exp(-v_j)k_j phi(a)[1-k_j^2(a^2+2)/6].          (4.3)
+
+For the exact constants of Section 1, k_j^2=8 log(2)L^{-2j-1}.
+The rational bounds L>12/5 and 2/3<log(2)<7/10 imply for j>=1
+
+  k_j^2<175/432,
+  a^2<106929/64000,
+  (175/432)(106929/64000+2)<3/2.                            (4.4)
+
+Thus the bracket in (4.3) exceeds 3/4, proving (0.9). This holds
+whenever the physical covariances are admissible; it does not pretend
+that all small rows already satisfy the model's covariance conditions.
+It proves strictness even though exp(-v_j) cannot be represented by
+ordinary floating point for large j. Positivity is not inferred from
+a floating point subtraction of p_Fj and p_I.
+
+There is a sharp evaluation of this particular width. The n=1 pair
+in (4.1) is 4 exp(-v_j)I(k_j) sin(2pi t), whose L1 norm is
+8 exp(-v_j)I(k_j)/pi. The total absolute contribution of n>=2 is
+at most 4 k_j phi(a)sum_{n>=2} n exp(-n^2 v_j). For v_j>=1,
+the sum is O(exp(-4v_j)); this follows by n^2>=4+(n-2) and the
+convergent geometric derivative series. The reverse triangle inequality
+therefore shows
+
+ (1/2)||d_j||_1=(4/pi)exp(-v_j)I(k_j)
+                       +O(k_j phi(a)exp(-4v_j)).           (4.5)
+
+Equation (4.2) and |sin x-x|<=|x|^3/6 imply
+I(k_j)=k_j phi(a)[1+O(K_j)]. Dividing (4.5) proves (0.10).
+These absolute bounds control the full physical Fourier tail.
+
+For a concrete strict pair at any large valid row and any m in (0,1],
+choose alpha=m(p_I+p_Fj)/2. The feedback controller uses seed
+probability alpha/p_Fj<m, and on acquisition uses the sign rule
+in (3.2), then stops. Its mean counts and chances are exact as in
+Section 3. Every independent schedule is excluded by (3.5), even
+if it uses arbitrarily many runs on rare branches and adapts its
+acquisition/decision to all its measured data.
+
+5. UNIFORM TWO-CHARACTER EVALUATION OF THE EXACT RISKS
+
+This section gives a checkable leading coefficient for (0.1)-(0.3).
+It does not change their exact optimization objective.
+
+Let xi_k=(m_k,n_k), k=0,-1, be the two finite-row frequencies in
+(20.1), determined by (-L)^j(n_k-m_kL)=L^k. They form an integer
+basis of Z^2: multiplication by the unit (-L)^j is an integral
+unimodular map, and {1,L^{-1}}={1,L-2} is an integral basis of
+Z[sqrt(2)]. Thus det(xi_0,xi_{-1})=+/-1 and gcd(n_0,n_{-1})=1.
+The inverse formulas in Section 2 of the source give
+
+  c_* L^j<=N_j:=min(|n_0|,|n_{-1}|)<=C_* L^j               (5.1)
+
+for all large j. The signs of n_k are retained in the exact phases.
+
+Put
+
+  a_{j,k}(x)=eta_{j,k}exp(-2pi i n_k sqrt(K_j)x)-1,
+  r_{j,k}(x)=|a_{j,k}(x)|,
+  Z_j(x)=(1/2)int_{T^2}|r_{j,0}(x)cos(2pi u)
+                              +r_{j,-1}(x)cos(2pi v)|du dv,
+  J_j=max_{|x|<=sqrt(b)} Z_j(x)-Z_j(0).                    (5.2)
+
+One common physical x enters BOTH terms. This is a total-variation
+coefficient, not the quadratic-rate maximization used for the
+fixed-positive-exposure problem. No equality of their maximizers
+is assumed.
+
+The pinned physical Fourier estimate (Lemma 2.2 and its proof),
+retaining the EXACT two coefficients, gives uniformly in t,y,x
+
+ M_1(t,y;x)-M_0(t,y;0)
+   =2A Re sum_{k=0,-1} a_{j,k}(x)e^{2pi i(m_kt+n_ky)}
+                          +O(A e^{-lambda j}).             (5.3)
+
+The same estimate applies after division by f_j(t)=1+o(1), reducing
+lambda if necessary. The covariance corrections and all other lattice
+points are included in the stated uniform remainder, as proved in
+the cited source. Exact eta and phases avoid any unmultiplied Pell
+error here. Integrating over BOTH t,y and using the integer basis
+in (5.1) makes the two leading phases exactly independent Haar.
+The elementary inequality ||u|-|v||<=|u-v| then yields
+
+  rho_0j=A Z_j(0)+O(A e^{-lambda j}),
+  rho_Ij=A max_x Z_j(x)+O(A e^{-lambda j}).                  (5.4)
+
+For rho_Fj it is essential to control the current t UNIFORMLY before
+taking its maximizing selector. An averaged argument would be invalid.
+Here is that missing control, with a rate.
+
+For 0<=r_0,r_1<=2, the functions
+G_r(u,v)=|r_0 cos(2pi u)+r_1 cos(2pi v)| have a common Lipschitz
+constant in each coordinate. Convolve with the product of normalized
+Fejer kernels of degree N-1. The resulting trigonometric polynomial
+P_{N,r} preserves the torus mean and satisfies uniformly in r
+
+  ||P_{N,r}-G_r||_infinity <= K log(2N)/N, N>=2.             (5.5)
+
+Indeed F_N(t)<=min(N,1/(4N||t||^2)) on the circle, and splitting
+its first distance moment at 1/N gives O(log(2N)/N). Convolution
+and the common Lipschitz bound prove (5.5), including r_k=0.
+
+Take N=N_j. The only possible nonzero integer resonances
+q_0 n_0+q_1 n_{-1}=0 are multiples of (n_{-1},-n_0). At least
+one coordinate then has magnitude >=N_j, while P_N has degree
+at most N_j-1 in each coordinate. Therefore for EVERY pair of phase
+offsets theta_0,theta_1,
+
+ int_T P_{N_j,r}(theta_0+n_0y,theta_1+n_{-1}y)dy
+                     =int_{T^2}G_r.                       (5.6)
+
+Combine (5.5)-(5.6) with the uniform physical remainder (5.3):
+
+ sup_{t,x}|rho_j(t,x)/A-Z_j(x)|
+       <=K[e^{-lambda j}+(j+1)L^{-j}].                     (5.7)
+
+The phase offsets may depend arbitrarily on t and x; this is why
+(5.7) survives measurable maximization over the actual current
+window. Integrating f_j and maximizing yields
+
+ rho_Fj=A max_x Z_j(x)
+                   +O(A[e^{-lambda j}+(j+1)L^{-j}]).        (5.8)
+
+Equations (0.1)-(0.3), (5.4) and (5.8) prove (0.4)-(0.5).
+Every error in the value is multiplied by m, uniformly for arbitrarily
+small positive m. The proof never approximates an uncontrolled long
+physical path by a limiting path.
+
+To certify a nonzero gain, use x_pi,j=pi/(2pi sqrt(K_j)|n_0|).
+It is allowed for all large j since its limiting phase pi is below
+B=3.27. Then r_{j,0}(x_pi,j)=1+eta_{j,0}. Jensen in the other
+Haar phase gives
+
+  Z_j(x_pi,j)>=(1+eta_{j,0})/pi.
+
+Cauchy--Schwarz gives Z_j(0)<=sqrt(c_j)/4, with BOTH harmonics
+included in c_j=2sum_k(1-eta_{j,k})^2. The pinned exact frequencies
+give eta_{j,0}->1/2 and c_j->1/2+2(1-2^{-L^2})^2<5/2.
+Eventually eta_{j,0}>49/100 and c_j<5/2<(8/5)^2. Using pi<22/7,
+
+  J_j>=(149/100)(7/22)-2/5
+          =163/2200>1/16.                                 (5.9)
+
+There is a fixed positive slack in the last inequality. The uniform
+o(1) error in (5.4) is eventually smaller than that slack. This proves
+the actual, finite-row risk bound (0.6) for I; F is at least as good.
+It is not a feedback-vs-independent gap assertion.
+
+6. A SHARP COUNTERCHECK AT COALESCING OPPORTUNITY
+
+The exact law (0.1) says the passive value is linear on 0<=U<=w.
+An extrapolation f_c(U)~1/2-sqrt(cU)/4 would instead predict a
+sqrt(U) gain there. It fails because the coin for acquiring a fresh
+run, not a continuous-exposure exit, sets the small-opportunity cost.
+
+More directly for the old rare-work coefficient, let c=c_j,d=d_j.
+They remain in fixed compact positive sets with d-c bounded below.
+Using H(t)=t^2/2+O(t^4), q_0(t)=1/2-t/4+O(t^3) and (20.3),
+uniformly for small s>0,
+
+ ell=sqrt(cs)[1+O(s)],
+ lambda=sqrt(c)/(8sqrt(s))[1+O(s)],
+ t_d=(d/sqrt(c))sqrt(s)[1+O(s)],
+ v=(d/c)s[1+O(s)],
+ C_j(s)=(d-c)/(8sqrt(c))sqrt(s)+O(s^{3/2}).                (6.1)
+
+The coefficient is positive. For ANY m_j->0, take the actual finite
+budgets U_j=m_jw_j and alpha_j=m_jp_Fj. The exact-risk sector applies
+to both original inequality classes. By (0.6) and (6.1),
+
+  R_j(U_j)-V_j(U_j,alpha_j)>=m_j A_j/16,
+  0<alpha_j C_j(U_j)<=K A_j m_j^{3/2}.                    (6.2)
+
+Dividing proves (0.11). No constraint on the relative decay of m_j
+and A_j is used. The same argument works with alpha_j=m_j, since
+that also lies in the inactive-chance sector. It is not an allegation
+against the pinned fixed-U theorems; it identifies their nonuniform
+boundary and supplies the correct exact solution in this sector.
+
+7. PUBLISHED ANTECEDENTS AND THE LIMITED NOVELTY CLAIM
+
+This is a repo-derived application and extension, not a claim of a
+new general Bayes-risk, renewal, Fourier, or feedback principle.
+Concrete antecedents checked on 2026-12-11 include:
+
+(a) M. D. Reid and R. C. Williamson, "Information, Divergence and Risk
+    for Binary Experiments," JMLR 12(22) (2011), 731-817.
+    https://www.jmlr.org/papers/v12/reid11a.html
+    Publisher abstract and PDF inspected, including the prior/posterior
+    Bayes-risk and statistical-information relations in Figure 1,
+    printed page 734. Its binary decision risk, statistical
+    information and variational divergence are the classical context
+    for (2.1)-(2.3). The equal-prior TV identity is not new. Here the
+    fresh-run purchase convention allows its elementary per-run bound
+    to be integrated through ALL finite-mean physical controls, and
+    a one-run coin attains that bound under the ORIGINAL two caps.
+
+(b) S. Nitinawarat, G. K. Atia and V. V. Veeravalli, "Controlled
+    Sensing for Multihypothesis Testing," IEEE Transactions on
+    Automatic Control 58(10) (2013), 2451-2464.
+    Author manuscript: https://arxiv.org/abs/1205.0858
+    The author abstract and PDF were inspected, including Section IV's
+    expected-sample-size/error tradeoff (PDF page 5). It treats testing in
+    fixed-sample and sequential settings, including asymptotic binary
+    error exponents and sequential decision risk. These are antecedents
+    for the open-loop/causal distinction and adaptive acquisition;
+    they do not identify this rotor's latent signed-work chance frontier
+    or its zero/one-run physical opportunity sector. We do not claim a
+    new general advantage of causal control over open-loop control.
+
+(c) T. Sagawa and M. Ueda, "Generalized Jarzynski Equality under
+    Nonequilibrium Feedback Control," Physical Review Letters 104
+    (2010), 090602, DOI 10.1103/PhysRevLett.104.090602.
+    Author manuscript: https://arxiv.org/abs/0907.4914
+    Author abstract inspected; DOI/title/year checked via Crossref.
+    Its feedback-dependent fluctuation relation and information ratchet
+    are established feedback thermodynamics. We do not claim that
+    exploiting measurement/work correlation is new. The present exact
+    object is the probability of strict positive TOTAL impulse work,
+    with separate armwise constraints and only wrapped noisy positions.
+
+(d) D. Abreu and U. Seifert, "Extracting work from a single heat bath
+    through feedback," EPL 94 (2011), 10001,
+    DOI 10.1209/0295-5075/94/10001.
+    https://arxiv.org/abs/1102.3826
+    Author abstract and Crossref abstract inspected. It optimizes mean
+    extracted work for a measured Brownian particle in a controlled
+    harmonic potential. Our exact chance-feasibility separation is not
+    a replacement of that mean-work optimization by a new general law.
+    It depends specifically on the wrapped first-window kernel (3.1),
+    the signed-work event, and the fresh-run mean opportunity caps.
+
+The primary bibliographic records of DeGroot (1962), "Uncertainty,
+Information, and Sequential Experiments," DOI 10.1214/aoms/1177704567;
+Blackwell (1953), "Equivalent Comparisons of Experiments," DOI
+10.1214/aoms/1177729032; and Chernoff (1959), "Sequential Design of
+Experiments," DOI 10.1214/aoms/1177706205, were also checked using
+Crossref. Their Project Euclid pages returned anti-bot incident pages,
+despite HTTP 200. Those responses are recorded as failed access in
+literature-check.txt; they are NOT treated as having read the papers.
+No broad literature-priority claim is supported by these bounded checks.
+
+Against the concrete pinned rotor antecedent, Sections 12-22 concern
+fixed positive exposure or compacts inside (0,infinity); none supplies
+(0.1)-(0.11). The new content is the exact vanishing-opportunity
+optimization, uniform-in-current-window two-mode evaluation before
+causal maximization, original-budget nonuniformity countercheck, and
+the strict full-kernel equality-feasibility interval. The rotor model,
+physical covariance, Fourier estimates, and source authorship remain
+those of Definition 1.1, Section 6, (13.11)-(13.12), (14.4), (15.7)
+and (20.1)-(20.3) at the stated pin.
+
+8. COUNTERCHECKS, REPLAY, AND DELIVERABLE BOUNDARIES
+
+* Acquisition must precede the fresh run. Free previews followed by
+  a purchase decision would invalidate the conditional f_j averaging
+  in BOTH (2.4) and (3.5). Such previews are not allowed here.
+* The seed is independent of physical data and is disclosed. It does
+  not let I choose a current action from the actual current t. Adaptive
+  acquisition alone does not remove the upper bound p_I E_h tau.
+* Work is summed BEFORE its sign is tested. Inequality (3.4), not an
+  identification of final positive work with a positive individual
+  contribution, is used in the obstruction. The attaining paths have
+  at most one contribution, so there the inequality becomes equality.
+* The full stopped-record posterior is used. No extra likelihood for
+  the length is appended, and no unproved stopped martingale identity
+  for an unbounded likelihood is invoked.
+* Both mean constraints are inequalities throughout. The risk-optimal
+  one-run mixture happens to saturate both; the exact-chance attaining
+  policy in (0.8) may leave both strictly slack, as permitted.
+* If the first window were replaced by an independent Haar variable,
+  d_j would vanish, p_Fj=p_I, and the strict feasibility pair would
+  disappear. Formula (4.3) retains the actual tiny correlation.
+* The equality-feasibility separation does not imply a risk gap under
+  chance inequalities. Equations (0.2)-(0.5) give exactly what is proved
+  about those risks; no sign for rho_Fj-rho_Ij beyond nonnegativity and
+  no matching positive lower bound for that difference is claimed.
+* Outside 0<=m<=1 the lower bounds (2.4),(3.5) remain valid, but their
+  one-run attaining mixtures need not be available. For alpha<m p_C
+  the risk identities (0.2),(0.3) are NOT asserted. They are not a full
+  solution of every U->0 scaling.
+* At alpha=0, positive conditional momentum densities on each finite
+  stopped stratum force Q=0 almost surely, consistent with the pinned
+  zero-budget theorem. There is no discontinuous free kick here.
+
+One exact standard-library replay is supplied as replay.py and its
+single completed run is recorded in replay-output.txt. Its exact
+rational checks cover the all-prior binary decrement inequality,
+finite adaptive stopping instances and the one-run attaining bound,
+pathwise signed-work implication, the strict Gaussian sine certificate,
+adjacent Pell basis/nonresonance, and the positive two-mode gain slack.
+It verifies both pinned source blob hashes. It does not numerically
+subtract the super-exponentially close p_Fj,p_I, simulate an uncontrolled
+physical stopping path, compute exact physical TV maximizers, or
+replace the analytic measurable-selection and Fourier-tail proofs.
+No Lean/kernel check, independent reviewer, or official acceptance is
+claimed. The replay certifies the stated finite arithmetic/algebraic
+checks; the mathematical proof is the argument above relative to the
+identified exact physical source inputs.
+
+All new writes are inside the authorized rotor research directory.
+No worktree, Lean build, git/index/remote mutation, donor/cache copy,
+or temporary source tree was created. No PDF/download payload was
+retained. The source hashes, fetched literature excerpts, mathematical
+proof and one replay are persistent evidence. Existing caller-owned
+brief.txt and runner.log are left in place.

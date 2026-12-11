@@ -1,0 +1,82 @@
+### 24.5. Exact signed mechanical work for this same controller
+
+Write $a=c/2$, $k=2\pi\sqrt K$, $s_1=L^5+L^{-5}$,
+$v_{\rm work}=2\pi^2(s_1-K)$ and
+$I(\zeta)=\int_a^\infty\sin(\zeta z)\phi(z)\,dz$.
+The original common-arm law (14.4)/(23.4) is exactly
+
+$$
+(Z,t)\ \text{has density}\quad
+\phi(z)\operatorname{wrapped}N(\sqrt Kz,s_1-K)(t).
+\tag{24.21}
+$$
+
+For $x=+c$ the impulse work is positive exactly when $Z>-a$;
+for $x=-c$ it is positive exactly when $Z<a$. Let $q_s$ be that
+strict-positive-work probability under (24.16). In the notation of
+(23.4), exact Fourier transformation gives
+
+$$
+\mathfrak d_1(t)=4\sum_{n\ge1}e^{-n^2v_{\rm work}}I(nk)\sin(2\pi nt).
+$$
+
+The series is absolutely convergent. Moreover,
+$\int s(t)\sin(2\pi nt)\,dt=2/(\pi\ell)$ for $n=2\ell$ with
+$\ell$ odd, and is zero otherwise. Consequently
+
+$$
+q_s=p_I+\frac12\int s(t)\mathfrak d_1(t)\,dt
+   =p_I+\frac4\pi\sum_{\substack{\ell\ge1\\\ell\ {\rm odd}}}
+          \frac{e^{-4\ell^2v_{\rm work}}I(2\ell k)}{\ell}.
+\tag{24.22}
+$$
+
+The following strict inequality is analytic, not a subtraction of nearly
+equal floating-point probabilities:
+
+$$
+0<q_s-p_I<10^{-20},\qquad \frac{p_I}{q_s}>1-2\cdot10^{-20}.
+\tag{24.23}
+$$
+
+For $z\ge a>0$, $\sin(\zeta z)\ge\zeta z-(\zeta z)^3/6$ and
+$|\sin(\zeta z)|\le\zeta z$ when $\zeta\ge0$. Gaussian tail
+integration gives
+
+$$
+I(2k)\ge2k\phi(a)\left[1-\frac{4k^2(a^2+2)}6\right],\qquad
+|I(2\ell k)|\le2\ell k\phi(a).
+$$
+
+The exact row bounds $k^2<175/432$ and $a^2<106929/64000$, proved in
+§23 and checked independently here against (24.1), give
+
+$$
+1-\frac{4(175/432)(106929/64000+2)}6
+=\frac{14377}{1658880}>\frac1{128}.
+$$
+
+For $v=v_{\rm work}>1$, the later odd harmonics relative to the first
+exponential satisfy
+
+$$
+\sum_{\substack{\ell\ge3\\\ell\ {\rm odd}}}e^{-4(\ell^2-1)v}
+\le\frac{e^{-32v}}{1-e^{-4v}}
+<\frac{2^{-32}}{1-2^{-4}}<\frac1{128}.
+$$
+
+This proves positivity. In fact $v_{\rm work}>20$, $k<1$, $\phi(a)<1$
+and $\pi>3$. Summing a larger geometric series in (24.22) gives
+
+$$
+|q_s-p_I|\le\frac83\frac{e^{-4v_{\rm work}}}{1-e^{-4v_{\rm work}}}
+<\frac83\frac{2^{-80}}{1-2^{-80}}<10^{-20}.
+$$
+
+Since $p_I>1/2$, this also proves the ratio in (24.23). The exact
+first-window/momentum correlation has been retained. The event is
+$W>0$ for the physical impulse, not positive charge or an independent
+Gaussian proxy. The attaining policy has at most one impulse, so this
+is its actual total-work event. No such restriction is made on a
+competitor.
+

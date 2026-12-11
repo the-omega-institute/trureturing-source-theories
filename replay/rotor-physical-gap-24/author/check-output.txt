@@ -1,0 +1,21 @@
+EXACT ROW-1 PHYSICAL FEEDBACK CERTIFICATE; STANDARD LIBRARY ONLY
+SOURCE 128731aaafb1d3cf8100a0767498d4d5475dc534 ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK.md 221909 7a50409297df96e9097609f2e858666c8291cec61c14ff5a5366e50920619a91
+SOURCE 128731aaafb1d3cf8100a0767498d4d5475dc534 ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK_CONTINUATION_I.md 162265 abfa621b8919cefa5ce445710aa7382d9baa58539d4bceb2d75870ae9e2fa857
+ANTECEDENT proof.txt SHA256 9965f2cdb03024fc6ab0f6298737c0b036e28ee68d93992203fad35c20fde262
+PASS exact read-only source identity
+PASS physical OU/noise and both conditional covariances at row 1
+PASS exact original common-action phases and attenuation factors
+PASS every independent physical action: leading gain/A < 519802/1000000
+PASS explicit sin(4 pi Y1) cap feedback and finite decoder: 4194304 cells
+PASS leading achieved gain/A > 519850/1000000
+EXACT decoder-cell correction < 7/1000000: True
+PASS full exact wrapped Fourier remainder: gain/A error < 1/10^16
+PASS actual total signed-work chance q_s > Phi(sqrt(b)/2), both arms
+PASS 0 < q_s-Phi(sqrt(b)/2) < 1/10^20, without subtracting close floats
+EXACT sine-tail bracket = 14377/1658880
+PASS feedback/passive/zero seed mixture: both means=m, both chances=alpha
+PASS achieved original feedback risk is below EVERY original independent
+     integrable stopping policy by at least m A_1/25000, all 0<m<=1
+     whenever (99999/100000)m p_I <= alpha <= m p_I
+ALL EXACT CHECKS PASSED
+LIMIT: analytic stopping converse is in proof.txt; no Lean or official acceptance

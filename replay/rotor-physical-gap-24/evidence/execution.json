@@ -1,0 +1,39 @@
+{
+  "started_utc": "2026-12-11T02:57:33.818810+00:00",
+  "finished_utc": "2026-12-11T02:57:39.902607+00:00",
+  "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+  "original": {
+    "exit_code": 0,
+    "command": "PYTHONOPTIMIZE=0 python3 -u ../rotor/check_exact.py",
+    "assertions_enabled": true,
+    "stderr_bytes": 0,
+    "stdout_matches_supplied": true
+  },
+  "portable": {
+    "command": [
+      "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "-B",
+      "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-original-wave-dec11/delivery-rotor/replay/rotor-physical-gap-24/check_exact.py"
+    ],
+    "working_directory": "/",
+    "exit_code": 0,
+    "assertions_enabled": true,
+    "stderr_bytes": 0,
+    "stdout_matches_supplied": true
+  },
+  "independent": {
+    "command": "PYTHONOPTIMIZE=0 python3 -B -u replay/rotor-physical-gap-24/independent_replay.py",
+    "exit_code": 0,
+    "assertions_enabled": true,
+    "stderr_bytes": 0
+  },
+  "optimized_python_refusal": {
+    "exit_code": 1,
+    "message": "Assertions are required; remove -O/-OO and PYTHONOPTIMIZE."
+  },
+  "evidence_sha256": {
+    "independent-stdout.txt": "90550da1c5ac15b71a5557f5eeec3d61cf410174813326f31c9156c76e5cb359",
+    "original-stdout.txt": "9335629a5bfc302825cd87f0bed94b33dc886a0953e5402b4d0113df1d191210",
+    "portable-stdout.txt": "9335629a5bfc302825cd87f0bed94b33dc886a0953e5402b4d0113df1d191210"
+  }
+}

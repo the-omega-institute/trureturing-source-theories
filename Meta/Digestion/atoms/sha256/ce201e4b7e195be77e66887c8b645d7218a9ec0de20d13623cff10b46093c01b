@@ -1,0 +1,36 @@
+### 24.1. Statement, original constraints and a physical realization
+
+Use exactly (18.1), (18.2), (20.2) and (23.1). In particular, put
+
+$$
+L=1+\sqrt2,\quad g=4\pi^2,\quad
+\kappa=\frac{8\log2}{gL},\quad B=\frac{327}{100},\quad
+b=\frac{B^2}{L\log2},\quad
+K=K_1=\kappa L^{-2},\quad
+A=A_1=e^{-4\pi^2\sqrt2},\quad w=A^2,
+\quad c=\sqrt b,\quad p_I=\Phi(c/2).
+\tag{24.1}
+$$
+
+Here $c$ denotes the kick cap, not the limiting passive information rate
+of earlier sections. The unknown arm has equal prior. A purchase precedes
+the fresh run; a kick may use its current first wrapped window; stopping
+follows completed runs and permits zero acquisitions. The disclosed seed,
+acquired wrapped positions, actions and acquired length are observed.
+Momentum, real lifts, realized work and future observations remain latent.
+The classes $\mathcal I_1$ and $\mathcal F_1$ are precisely the original
+infima with, separately for $h=0,1$,
+
+$$
+\mathbb E_h[w\tau]\le U,\qquad \mathbb E_h\tau<\infty,
+\qquad \mathbb P_h(W>0)\le\alpha,\qquad
+W=\sum_{i=1}^{\tau}(x_i^2+2x_iZ_i).
+\tag{24.2}
+$$
+
+In $\mathcal I_1$ the independent seed prescribes the entire infinite
+action sequence. Its acquisition and decoding can still adapt arbitrarily
+to completed observations. In $\mathcal F_1$ actions may also use all
+available history and the actual current first window. There is no
+deterministic horizon or exponential stopping-moment assumption.
+
