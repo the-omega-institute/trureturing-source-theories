@@ -1,0 +1,29 @@
+**Corollary 106.5 (Quadratic-recentering obstruction and exact-center restoration).** If $k_m=\sqrt m h_m^4\to\infty$, then for **every finite real** $x$,
+
+$$
+\pi_{\rm PVM,m}\big(mI-\delta A_*mh_m^2+\sqrt m x,
+                        mI-\delta A_*mh_m^2+\sqrt m x\big)\longrightarrow1.
+\tag{106.34}
+$$
+
+For example $h_m=m^{-1/10}$ satisfies the original supercritical angle condition. Keeping the exact center instead yields
+
+$$
+\begin{gathered}
+\pi_{\rm PVM,m}(md_1(h_m)+\sqrt m x,md_1(h_m)+\sqrt m x)
+\longrightarrow\Phi(x/\sigma_1),\\
+H_{\rm PVM,m}^{\varepsilon}=md_1(h_m)+\sqrt m\,\sigma_1\Phi^{-1}(\varepsilon)+o(\sqrt m).
+\end{gathered}\tag{106.35}
+$$
+
+*Proof.* At the quadratic center, the first normalized argument of (106.20) is $x+\delta Q_1k_m[1+O(h_m^2)]\to+\infty$ and the second is $x+\delta Q_2k_m[1+O(h_m^2)]\to-\infty$. The uniform-in-threshold theorem gives (106.34). This uses the exact-center theorem and sign-stable relative expansion, rather than substituting $k=\infty$ into a finite-$k$ limit. Also
+
+$$
+\sqrt m(d_2-d_1)=\delta(Q_1-Q_2)k_m[1+O(h_m^2)]\longrightarrow+\infty.
+\tag{106.36}
+$$
+
+Relative to $md_1$ the second Gaussian boundary therefore escapes to $-\infty$, proving (106.35) and its strict single-coordinate crossing. $\square$
+
+An order-$mh_m^2$ formula with an unspecified $o(mh_m^2)$ remainder cannot establish the quadratic-centered $\sqrt m$ window, even with exact quantum entropy calibration. A stricter angle window or the exact analytic center is necessary **for this readout**. If higher normalized powers also diverge, retain the exact roots and logarithm in (106.9), rather than a quartic truncation. The obstruction does not establish failure of unrestricted coherent effects.
+

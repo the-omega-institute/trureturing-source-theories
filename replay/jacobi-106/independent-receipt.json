@@ -1,0 +1,14 @@
+{
+  "exit_code": 0,
+  "seconds": 0.5452381249999999,
+  "checks_passed": 737,
+  "exact_rational_checks": 725,
+  "decimal_checks": 12,
+  "byte_identical_replay": true,
+  "all_output_fields_equal_to_supplied": true,
+  "reference_sha256": "8bc5614816f2768ed0288123acb8e63f4afda93bf29af9edff146ac2aa41e48b",
+  "thread_limits": 1,
+  "precision": 100,
+  "imports_author_code": false,
+  "limitations": "No inverse-chart radius certificate, no directed intervals, no finite sampling proof of the continuum or asymptotic theorem."
+}

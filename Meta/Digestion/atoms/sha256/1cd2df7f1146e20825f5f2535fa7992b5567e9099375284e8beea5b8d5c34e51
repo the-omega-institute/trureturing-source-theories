@@ -1,0 +1,37 @@
+### 106.3. Joint Gaussian law and a matching measured-risk theorem
+
+Uniform analyticity in $h^2$ gives $f_{j,c,h}-f_{j,S,h}=O(h^2)$. Consequently, for
+
+$$
+W_{j,m}=m^{-1/2}\sum_v(N_v-mP_v)f_{j,S,h_m}(v),
+\tag{106.16}
+$$
+
+the supremum over $c$ of the difference from the centered $c$-score is bounded by $K h_m^2\|(N-mP)/\sqrt m\|$. The norm has bounded expectation. This difference is $o_{P_m}(1)$ for every $h_m\to0$, even when the deterministic differences of means exceed $\sqrt m$.
+
+At $h=0$ the two centered scores are $-a(X_L-p)$ and $-b(X_H+X_L-1)$, with independent Bernoulli orbital occupations of means $p$ and $1-p$. Thus
+
+$$
+W_m\Longrightarrow Z\sim N(0,\Sigma),\qquad
+\Sigma=V\begin{pmatrix}a^2&ab\\ab&2b^2\end{pmatrix},\qquad
+\det\Sigma=V^2a^2b^2>0.
+\tag{106.17}
+$$
+
+These are ordinary joint scores on the common normalized PVM outcome space. No joint diagonalization of noncommuting quantum log densities is asserted. Bounded four-point scores, a covariance floor and the two-dimensional convex-set Berry–Esseen bound give rectangle error $O(m^{-1/2})$ relative to the moving covariance $\Sigma_m$. Since $\Sigma_m=\Sigma+O(h_m^2)$, its Gaussian law differs in total variation from $N(0,\Sigma)$ by $O(h_m^2)$.
+
+Allow two separate branch budgets $R_1,R_2\in\mathbb R$. Define $\pi_{\rm PVM,m}(R_1,R_2)$ as the infimum, over (106.6) satisfying
+
+$$
+\operatorname{Tr}\widehat\tau_{j,c,m}^{\otimes m}T_m(t)\le e^{-R_j}
+\quad\text{for every }j,c,
+\tag{106.18}
+$$
+
+of $\sup_\lambda\operatorname{Tr}\widehat\rho_{\lambda,m}^{\otimes m}(I-T_m(t))$. Write
+
+$$
+\Gamma(x_1,x_2)=\Pr\{Z_1\le x_1\ \text{or}\ Z_2\le x_2\}.
+\tag{106.19}
+$$
+

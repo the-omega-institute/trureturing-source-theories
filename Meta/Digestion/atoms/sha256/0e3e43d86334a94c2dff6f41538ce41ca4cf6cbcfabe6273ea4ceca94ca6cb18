@@ -1,0 +1,11 @@
+### 106.5. The finite-quartic common error and marginal binary switch
+
+Retain $h_m\to0$ and the supercritical condition $\sqrt m h_m^2\to\infty$ of the original comparison problem. Suppose $k_m=\sqrt m h_m^4\to k<\infty$. At the common threshold
+
+$$
+R_m=mI-\delta A_*mh_m^2+\sqrt m\,x,
+\tag{106.29}
+$$
+
+(106.20) and (106.26) have remaining normalized error $O(k_mh_m^2)\to0$.
+

@@ -1,0 +1,42 @@
+[
+  {
+    "author": "Han--Nomura",
+    "url": "https://arxiv.org/html/1703.06279v2",
+    "status": 200,
+    "final_url": "https://arxiv.org/html/1703.06279v2",
+    "bytes": 785456,
+    "sha256": "e1437767dba68895fa24b9e87174ef46def49687daf220c5d6eb45c7076a986b",
+    "extracts": {
+      "Theorem II.2": 3,
+      "Corollary VI.1": 1,
+      "second-order": 31
+    }
+  },
+  {
+    "author": "Swingle--Wang",
+    "url": "https://arxiv.org/html/1811.04956v3",
+    "status": 200,
+    "final_url": "https://arxiv.org/html/1811.04956v3",
+    "bytes": 608640,
+    "sha256": "41848f944b6800f3910eab0043868893c01fe54949ba1e583de6bd5689a87b8a",
+    "equation_7_anchor_found": true,
+    "extracts": {
+      "Petz": 34,
+      "Gaussian channel": 17,
+      "recovery map": 43
+    }
+  },
+  {
+    "author": "Keyl--Werner",
+    "url": "https://arxiv.org/abs/quant-ph/0102027v1",
+    "status": 200,
+    "final_url": "https://arxiv.org/abs/quant-ph/0102027v1",
+    "bytes": 39719,
+    "sha256": "a4b1847d177edb0787ab1263aca4793f59ae98c8f4b2d0c8997537fe5ab85b9d",
+    "extracts": {
+      "Estimating the spectrum": 4,
+      "Young": 1,
+      "spectrum": 5
+    }
+  }
+]

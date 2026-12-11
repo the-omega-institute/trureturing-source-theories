@@ -1,0 +1,14 @@
+### 106.4. An admissible tied quadratic loss with a strict quartic split
+
+Write $\kappa(g)=g-1+e^{-g}>0$. Choose a sufficiently small positive physical $a$ and its exactly entropy-tied $b$, then set **once, before the copy limit**,
+
+$$
+\begin{gathered}
+S=\frac{\sqrt{\kappa(g_2)}}{\sqrt{\kappa(g_2)}-\sqrt{\kappa(g_1)}},\qquad
+D=1,\quad C=S-1,\\
+A_*=\kappa(g_1)S^2=\kappa(g_2)(S-1)^2.
+\end{gathered}\tag{106.24}
+$$
+
+At fixed physical $p$, $S\sim2\kappa(\xi)/[K(\xi)a]\to\infty$ as $a\downarrow0$. Thus $C>2$ and any fixed finite lower bound on $C$ can be met. The chosen $S$ is finite, $S h_m\to0$, and every preparation eventually stays in the same physical chart. This is a genuinely positive fixed width. It uses neither a simultaneous $a_m\to0,C_m\to\infty$ limit nor a growing width, and it does not impose §105's separate sufficiently-large-$C$ optimization for the strict tree comparison.
+

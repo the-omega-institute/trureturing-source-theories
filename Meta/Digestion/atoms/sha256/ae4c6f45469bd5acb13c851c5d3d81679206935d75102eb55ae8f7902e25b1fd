@@ -1,0 +1,33 @@
+### 106.2. The literal PVM and its exact analytic centers
+
+Use the null-axis Schur occupation PVM of §92.4, equivalently the $q=0$ specialization of Theorem 103.2. First measure vacuum/single/double patterns. On the $l$ single slots measure the Schur label $r$, degree $d=l-2r$, and the null-axis excitation $k=0,\ldots,d$ on $\operatorname{Sym}^d(\mathbb C^2)$, retaining all multiplicities
+
+$$
+v_{l,r}=\binom lr-\binom l{r-1},\qquad 0\le r\le\lfloor l/2\rfloor.
+\tag{106.5}
+$$
+
+These physical collective projections $\Pi_{m,y}$, including entangled spin sectors, act on the original Fock tensor power. The sequence of PVMs depends on $\rho,m$ alone, independently of $h,c,j$, threshold and error level. The allowed accepting effects in this section are exactly
+
+$$
+T_m(t)=\sum_y t(y)\Pi_{m,y},\qquad 0\le t(y)\le1.
+\tag{106.6}
+$$
+
+For a return write its vacuum/double masses as $u,w$, middle eigenvalues as $B>A>0$, middle matrix as $M=\left(\begin{smallmatrix}b'&x\\\overline x&a'\end{smallmatrix}\right)$, and $g=\log(B/A)$. With $z=\sin^2(s_j(c)h)$ and $K(g)=1-e^{-g}$,
+
+$$
+b'=B[1-K(g)z],\qquad \det M=AB=uw,\qquad
+G(g,z)=gz+\log[1-K(g)z].\tag{106.7}
+$$
+
+Define four positive numbers and score coefficients
+
+$$
+q^\sharp=(u,b',AB/b',w),\quad P=(V,\beta,\alpha,V),\quad
+f_{j,c,h}(v)=\log\frac{P(v)}{q^\sharp_{j,c,h}(v)}.
+\tag{106.8}
+$$
+
+This $q^\sharp$ is only an algebraic score device. Its sum is $1-|x|^2/b'$, generally less than one; it is neither a physical density nor a measured alternative outcome law. All testing below uses the normalized PVM laws.
+

@@ -1,0 +1,7281 @@
+{
+  "pin": "69a89706fff14ae184c2e42d11af1789b3400ea7",
+  "source_reads": "Immutable git show at the exact pin, with lazy fetch and optional locks disabled",
+  "scope": "One fixed null-axis Schur PVM; all postprocessings and all original continuum costs",
+  "fixture_is_not_a_physical_inverse_radius_certificate": true,
+  "arithmetic": "Exact rational checks and 75-digit mpmath; no directed intervals",
+  "source_receipts": [
+    {
+      "path": "docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md",
+      "commit": "69a89706fff14ae184c2e42d11af1789b3400ea7",
+      "bytes": 413905,
+      "sha256": "944cd02c9147a44e832ebb00db9048704279df68827d665a9be04edb8d98d077"
+    },
+    {
+      "path": "docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF_CONTINUATION_I.md",
+      "commit": "69a89706fff14ae184c2e42d11af1789b3400ea7",
+      "bytes": 307185,
+      "sha256": "e91c5a97a27c54b8fe530a37f303e1d24a0ddcf79a17dd025ef4b12647704d6b"
+    },
+    {
+      "path": "docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF_CONTINUATION_II.md",
+      "commit": "69a89706fff14ae184c2e42d11af1789b3400ea7",
+      "bytes": 21658,
+      "sha256": "9949dc1fa567924c0bce74e58d13ba8c031daaea6dc8da595465818f7c3dbaf2"
+    },
+    {
+      "path": "replay/jacobi-105/audit.txt",
+      "commit": "69a89706fff14ae184c2e42d11af1789b3400ea7",
+      "bytes": 23579,
+      "sha256": "2a0985064a663662e8acecfa369d772e581f226c3b7d92828791e610e4c3cc0d"
+    },
+    {
+      "path": "replay/jacobi-105/correction.txt",
+      "commit": "69a89706fff14ae184c2e42d11af1789b3400ea7",
+      "bytes": 1621,
+      "sha256": "43b9b868f45bd9715b657bd3e40d875bba18a27f4503ff82ebe4c8e27565be0c"
+    },
+    {
+      "path": "replay/jacobi-105/proof.txt",
+      "commit": "69a89706fff14ae184c2e42d11af1789b3400ea7",
+      "bytes": 22975,
+      "sha256": "7748c24c2396e4376cd046fb8bc8f721433d552cae56d043237f2b761fbc34be"
+    }
+  ],
+  "fixture": {
+    "p": "0.4",
+    "a": "0.02",
+    "b": "0.0141515085384279017674798910426254505857",
+    "C": "44.83513352445718343407158603896208610902",
+    "D": "1.0",
+    "S": "45.83513352445718343407158603896208610902",
+    "I": "0.00004806329360887843257959511697676583446218",
+    "Astar": "513.3513843430158840029728028289293981719",
+    "J1": "17.74643443634218811620993903629452666509",
+    "J2": "-0.2394458745412453904544778794453685601838",
+    "Q1": "78325849.23342507997632495748682628072273",
+    "Q2": "-967567.4032312427271877734107293758080176",
+    "sigma1": "0.009797958971132712392789136298823565567864",
+    "sigma2": "0.009804452716920763857740673710075308293472"
+  },
+  "quartic_checks": [
+    {
+      "j": 1,
+      "h": "0.000001",
+      "coefficient": "78325995.58416157802286153178806245801863",
+      "predicted": "78325849.23342507997632495748682628072273",
+      "relative_error": "0.000001868485792753999908332584659675782239963"
+    },
+    {
+      "j": 1,
+      "h": "0.0000005",
+      "coefficient": "78325885.82101186242343765531935023762532",
+      "predicted": "78325849.23342507997632495748682628072273",
+      "relative_error": "0.0000004671202054051088727118379994471605451942"
+    },
+    {
+      "j": 2,
+      "h": "0.000001",
+      "coefficient": "-967567.4027676307900472350761058153034042",
+      "predicted": "-967567.4032312427271877734107293758080176",
+      "relative_error": "0.0000000004791520834541155993324913748487490360186"
+    },
+    {
+      "j": 2,
+      "h": "0.0000005",
+      "coefficient": "-967567.4031153397429077395921057505508842",
+      "predicted": "-967567.4032312427271877734107293758080176",
+      "relative_error": "0.0000000001197880208582571585412701073436456714485"
+    }
+  ],
+  "finite_full_density_checks": [
+    {
+      "j": 1,
+      "m": 2,
+      "null_mass": "1.0",
+      "alternative_mass": "1.0",
+      "maximum_identity_error": "3.082032653099329925684754321036892596942e-76",
+      "measured_entropy": "0.00008963244016922673665109475702751673133018",
+      "analytic_entropy_center": "0.00009406998793288060747168399338025732931503",
+      "mean_logarithmic_remainder": "-0.000004437547763653870820589236352740597984851"
+    },
+    {
+      "j": 1,
+      "m": 4,
+      "null_mass": "1.0",
+      "alternative_mass": "1.0",
+      "maximum_identity_error": "6.34758388799441679965896861915829368477e-76",
+      "measured_entropy": "0.0001792649246440391338502933432791495377754",
+      "analytic_entropy_center": "0.0001881399758657612149433679867605146586301",
+      "mean_logarithmic_remainder": "-0.000008875051221722081093074643481365120854631"
+    },
+    {
+      "j": 1,
+      "m": 6,
+      "null_mass": "1.0",
+      "alternative_mass": "1.0",
+      "maximum_identity_error": "8.549806869543500179132488344172395575405e-76",
+      "measured_entropy": "0.0002688974534231593071441101303676711099308",
+      "analytic_entropy_center": "0.0002822099637986418224150519801407719879451",
+      "mean_logarithmic_remainder": "-0.00001331251037548251527094184977310087801426"
+    },
+    {
+      "j": 2,
+      "m": 2,
+      "null_mass": "1.0",
+      "alternative_mass": "1.0",
+      "maximum_identity_error": "3.90786627118023619298732421791718080593e-76",
+      "measured_entropy": "0.00008960629540501841817521346458222917453256",
+      "analytic_entropy_center": "0.00009407322038289548598922566504966557465759",
+      "mean_logarithmic_remainder": "-0.000004466924977877067814012200467436400125027"
+    },
+    {
+      "j": 2,
+      "m": 4,
+      "null_mass": "1.0",
+      "alternative_mass": "1.0",
+      "maximum_identity_error": "5.872594617464222345262719266704271708359e-76",
+      "measured_entropy": "0.0001792126357041762187522892646484641929934",
+      "analytic_entropy_center": "0.0001881464407657909719784513300993311493152",
+      "mean_logarithmic_remainder": "-0.000008933805061614753226162065450866956321744"
+    },
+    {
+      "j": 2,
+      "m": 6,
+      "null_mass": "1.0",
+      "alternative_mass": "1.0",
+      "maximum_identity_error": "7.945275070686889055355443713776367605427e-76",
+      "measured_entropy": "0.0002688190208961699702107209945254782572909",
+      "analytic_entropy_center": "0.0002822196611486864579676769951489967239728",
+      "mean_logarithmic_remainder": "-0.00001340064025251648775695600062351846668185"
+    }
+  ],
+  "gaussian_switch": {
+    "k": "4.094757209042679918141740776859526292795e-13",
+    "critical_epsilon": "0.1586552539314570514147674543679620775221",
+    "records": [
+      {
+        "epsilon": "0.1",
+        "binary1": "-0.01256300416531294956887417334217468336155",
+        "binary2": "-0.01256483248960582411412034685019389229554",
+        "common": "-0.01496901085564963979339522584978587235744",
+        "binary_gap": "0.002404178366043815679274878999591980061896"
+      },
+      {
+        "epsilon": "0.1586552539314570514147674543679620775221",
+        "binary1": "-0.009804373477848771541005698760443302792453",
+        "binary2": "-0.009804373477848771541005698760443302792453",
+        "common": "-0.01232678534613623279250539711814105000073",
+        "binary_gap": "0.002522411868287461251499698357697747208277"
+      },
+      {
+        "epsilon": "0.3",
+        "binary1": "-0.005144469214670401298839726931026051817213",
+        "binary2": "-0.005141380792502999702450243091641621831614",
+        "common": "-0.007872575962673691982652632930544946671777",
+        "binary_gap": "0.002728106748003290683812905999518894854564"
+      }
+    ],
+    "obstruction_scalar_rows": [
+      {
+        "m": "1.0e+40",
+        "h": "0.0001",
+        "normalized_shift1": "159687375209.7075747174680979311008320315",
+        "normalized_shift2": "-1935125534.218302366115372481166296073894"
+      },
+      {
+        "m": "1.0e+60",
+        "h": "0.000001",
+        "normalized_shift1": "15665199116832.31560457230635761249160373",
+        "normalized_shift2": "-193513480553.5261580094470152211630606808"
+      },
+      {
+        "m": "1.0e+80",
+        "h": "0.00000001",
+        "normalized_shift1": "1566516984961202.03431221837819735680821",
+        "normalized_shift2": "-19351348064623.92731988124154063779577878"
+      }
+    ]
+  },
+  "checks_passed": 1415,
+  "checks": [
+    {
+      "name": "requested exact Theory pin",
+      "passed": true,
+      "detail": "69a89706fff14ae184c2e42d11af1789b3400ea7"
+    },
+    {
+      "name": "fixed source bytes docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md",
+      "passed": true,
+      "detail": "944cd02c9147a44e832ebb00db9048704279df68827d665a9be04edb8d98d077"
+    },
+    {
+      "name": "fixed source bytes docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF_CONTINUATION_I.md",
+      "passed": true,
+      "detail": "e91c5a97a27c54b8fe530a37f303e1d24a0ddcf79a17dd025ef4b12647704d6b"
+    },
+    {
+      "name": "fixed source bytes docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF_CONTINUATION_II.md",
+      "passed": true,
+      "detail": "9949dc1fa567924c0bce74e58d13ba8c031daaea6dc8da595465818f7c3dbaf2"
+    },
+    {
+      "name": "fixed source bytes replay/jacobi-105/audit.txt",
+      "passed": true,
+      "detail": "2a0985064a663662e8acecfa369d772e581f226c3b7d92828791e610e4c3cc0d"
+    },
+    {
+      "name": "fixed source bytes replay/jacobi-105/correction.txt",
+      "passed": true,
+      "detail": "43b9b868f45bd9715b657bd3e40d875bba18a27f4503ff82ebe4c8e27565be0c"
+    },
+    {
+      "name": "original supplied author proof bytes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=1 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=1 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=1 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=1 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact total dimension m=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact full Fock null mass m=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=1 counts=(0, 1, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=1 counts=(0, 0, 1, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=1 counts=(0, 0, 0, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=1 counts=(1, 0, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=2 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=2 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=2 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=2 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=2 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=2 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=2 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=2 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=2 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=2 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=2 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact total dimension m=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact full Fock null mass m=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=2 counts=(0, 2, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=2 counts=(0, 1, 1, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=2 counts=(0, 0, 2, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=2 counts=(0, 1, 0, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=2 counts=(0, 0, 1, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=2 counts=(0, 0, 0, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=2 counts=(1, 1, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=2 counts=(1, 0, 1, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=2 counts=(1, 0, 0, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=2 counts=(2, 0, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=3 d=3 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=3 d=3 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=3 d=3 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=3 d=3 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=3 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=3 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=3 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=3 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=3 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=3 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=3 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=3 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=3 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=3 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=3 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=3 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=3 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=3 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=3 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=3 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=3 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=3 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=3 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=3 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact total dimension m=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact full Fock null mass m=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=3 counts=(0, 3, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=3 counts=(0, 2, 1, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=3 counts=(0, 1, 2, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=3 counts=(0, 0, 3, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=3 counts=(0, 2, 0, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=3 counts=(0, 1, 1, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=3 counts=(0, 0, 2, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=3 counts=(0, 1, 0, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=3 counts=(0, 0, 1, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=3 counts=(0, 0, 0, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=3 counts=(1, 2, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=3 counts=(1, 1, 1, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=3 counts=(1, 0, 2, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=3 counts=(1, 1, 0, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=3 counts=(1, 0, 1, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=3 counts=(1, 0, 0, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=3 counts=(2, 1, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=3 counts=(2, 0, 1, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=3 counts=(2, 0, 0, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=3 counts=(3, 0, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=4 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=4 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=4 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=4 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=3 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=3 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=3 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=3 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=3 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=3 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=3 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=3 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=4 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact total dimension m=4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact full Fock null mass m=4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=4 counts=(0, 4, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=4 counts=(0, 3, 1, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=4 counts=(0, 2, 2, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=4 counts=(0, 1, 3, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=4 counts=(0, 0, 4, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=4 counts=(0, 3, 0, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=4 counts=(0, 2, 1, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=4 counts=(0, 1, 2, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=4 counts=(0, 0, 3, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=4 counts=(0, 2, 0, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=4 counts=(0, 1, 1, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=4 counts=(0, 0, 2, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=4 counts=(0, 1, 0, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=4 counts=(0, 0, 1, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=4 counts=(0, 0, 0, 4)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=4 counts=(1, 3, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=4 counts=(1, 2, 1, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=4 counts=(1, 1, 2, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=4 counts=(1, 0, 3, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=4 counts=(1, 2, 0, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=4 counts=(1, 1, 1, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=4 counts=(1, 0, 2, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=4 counts=(1, 1, 0, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=4 counts=(1, 0, 1, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=4 counts=(1, 0, 0, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=4 counts=(2, 2, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=4 counts=(2, 1, 1, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=4 counts=(2, 0, 2, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=4 counts=(2, 1, 0, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=4 counts=(2, 0, 1, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=4 counts=(2, 0, 0, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=4 counts=(3, 1, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=4 counts=(3, 0, 1, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=4 counts=(3, 0, 0, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=4 counts=(4, 0, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=5 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=5 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=5 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=5 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=3 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=3 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=3 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=3 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=4 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=4 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=4 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=4 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=3 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=3 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=3 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=3 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=4 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=4 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=4 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=4 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=3 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=3 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=3 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=3 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=3 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=3 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=3 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=3 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=5 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact total dimension m=5",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact full Fock null mass m=5",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(0, 5, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(0, 4, 1, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(0, 3, 2, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(0, 2, 3, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(0, 1, 4, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(0, 0, 5, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(0, 4, 0, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(0, 3, 1, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(0, 2, 2, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(0, 1, 3, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(0, 0, 4, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(0, 3, 0, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(0, 2, 1, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(0, 1, 2, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(0, 0, 3, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(0, 2, 0, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(0, 1, 1, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(0, 0, 2, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(0, 1, 0, 4)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(0, 0, 1, 4)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(0, 0, 0, 5)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(1, 4, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(1, 3, 1, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(1, 2, 2, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(1, 1, 3, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(1, 0, 4, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(1, 3, 0, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(1, 2, 1, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(1, 1, 2, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(1, 0, 3, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(1, 2, 0, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(1, 1, 1, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(1, 0, 2, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(1, 1, 0, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(1, 0, 1, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(1, 0, 0, 4)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(2, 3, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(2, 2, 1, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(2, 1, 2, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(2, 0, 3, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(2, 2, 0, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(2, 1, 1, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(2, 0, 2, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(2, 1, 0, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(2, 0, 1, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(2, 0, 0, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(3, 2, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(3, 1, 1, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(3, 0, 2, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(3, 1, 0, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(3, 0, 1, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(3, 0, 0, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(4, 1, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(4, 0, 1, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(4, 0, 0, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=5 counts=(5, 0, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=6 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=6 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=6 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=6 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=4 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=4 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=4 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=4 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=5 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=5 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=5 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=5 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=3 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=3 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=3 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=3 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=4 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=4 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=4 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=4 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=3 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=3 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=3 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=3 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=5 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=5 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=5 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=5 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=3 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=3 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=3 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=3 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=4 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=4 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=4 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=4 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=3 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=3 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=3 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=3 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=4 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=4 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=4 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=4 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=3 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=3 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=3 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=3 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=3 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=3 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=3 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=3 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=6 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact total dimension m=6",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact full Fock null mass m=6",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(0, 6, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(0, 5, 1, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(0, 4, 2, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(0, 3, 3, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(0, 2, 4, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(0, 1, 5, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(0, 0, 6, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(0, 5, 0, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(0, 4, 1, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(0, 3, 2, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(0, 2, 3, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(0, 1, 4, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(0, 0, 5, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(0, 4, 0, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(0, 3, 1, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(0, 2, 2, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(0, 1, 3, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(0, 0, 4, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(0, 3, 0, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(0, 2, 1, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(0, 1, 2, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(0, 0, 3, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(0, 2, 0, 4)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(0, 1, 1, 4)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(0, 0, 2, 4)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(0, 1, 0, 5)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(0, 0, 1, 5)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(0, 0, 0, 6)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(1, 5, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(1, 4, 1, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(1, 3, 2, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(1, 2, 3, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(1, 1, 4, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(1, 0, 5, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(1, 4, 0, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(1, 3, 1, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(1, 2, 2, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(1, 1, 3, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(1, 0, 4, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(1, 3, 0, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(1, 2, 1, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(1, 1, 2, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(1, 0, 3, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(1, 2, 0, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(1, 1, 1, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(1, 0, 2, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(1, 1, 0, 4)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(1, 0, 1, 4)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(1, 0, 0, 5)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(2, 4, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(2, 3, 1, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(2, 2, 2, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(2, 1, 3, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(2, 0, 4, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(2, 3, 0, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(2, 2, 1, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(2, 1, 2, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(2, 0, 3, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(2, 2, 0, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(2, 1, 1, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(2, 0, 2, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(2, 1, 0, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(2, 0, 1, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(2, 0, 0, 4)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(3, 3, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(3, 2, 1, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(3, 1, 2, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(3, 0, 3, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(3, 2, 0, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(3, 1, 1, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(3, 0, 2, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(3, 1, 0, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(3, 0, 1, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(3, 0, 0, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(4, 2, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(4, 1, 1, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(4, 0, 2, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(4, 1, 0, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(4, 0, 1, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(4, 0, 0, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(5, 1, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(5, 0, 1, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(5, 0, 0, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=6 counts=(6, 0, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=7 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=7 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=7 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=7 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=5 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=5 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=5 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=5 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=3 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=3 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=3 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=3 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=6 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=6 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=6 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=6 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=4 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=4 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=4 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=4 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=5 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=5 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=5 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=5 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=3 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=3 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=3 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=3 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=4 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=4 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=4 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=4 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=3 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=3 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=3 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=3 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=6 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=6 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=6 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=6 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=4 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=4 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=4 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=4 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=5 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=5 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=5 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=5 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=3 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=3 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=3 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=3 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=4 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=4 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=4 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=4 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=3 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=3 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=3 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=3 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=5 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=5 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=5 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=5 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=3 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=3 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=3 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=3 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=4 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=4 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=4 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=4 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=3 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=3 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=3 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=3 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=4 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=4 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=4 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=4 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=3 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=3 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=3 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=3 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=3 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=3 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=3 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=3 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=7 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact total dimension m=7",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact full Fock null mass m=7",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(0, 7, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(0, 6, 1, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(0, 5, 2, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(0, 4, 3, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(0, 3, 4, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(0, 2, 5, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(0, 1, 6, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(0, 0, 7, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(0, 6, 0, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(0, 5, 1, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(0, 4, 2, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(0, 3, 3, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(0, 2, 4, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(0, 1, 5, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(0, 0, 6, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(0, 5, 0, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(0, 4, 1, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(0, 3, 2, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(0, 2, 3, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(0, 1, 4, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(0, 0, 5, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(0, 4, 0, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(0, 3, 1, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(0, 2, 2, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(0, 1, 3, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(0, 0, 4, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(0, 3, 0, 4)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(0, 2, 1, 4)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(0, 1, 2, 4)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(0, 0, 3, 4)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(0, 2, 0, 5)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(0, 1, 1, 5)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(0, 0, 2, 5)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(0, 1, 0, 6)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(0, 0, 1, 6)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(0, 0, 0, 7)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(1, 6, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(1, 5, 1, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(1, 4, 2, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(1, 3, 3, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(1, 2, 4, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(1, 1, 5, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(1, 0, 6, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(1, 5, 0, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(1, 4, 1, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(1, 3, 2, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(1, 2, 3, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(1, 1, 4, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(1, 0, 5, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(1, 4, 0, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(1, 3, 1, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(1, 2, 2, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(1, 1, 3, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(1, 0, 4, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(1, 3, 0, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(1, 2, 1, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(1, 1, 2, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(1, 0, 3, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(1, 2, 0, 4)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(1, 1, 1, 4)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(1, 0, 2, 4)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(1, 1, 0, 5)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(1, 0, 1, 5)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(1, 0, 0, 6)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(2, 5, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(2, 4, 1, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(2, 3, 2, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(2, 2, 3, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(2, 1, 4, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(2, 0, 5, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(2, 4, 0, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(2, 3, 1, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(2, 2, 2, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(2, 1, 3, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(2, 0, 4, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(2, 3, 0, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(2, 2, 1, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(2, 1, 2, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(2, 0, 3, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(2, 2, 0, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(2, 1, 1, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(2, 0, 2, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(2, 1, 0, 4)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(2, 0, 1, 4)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(2, 0, 0, 5)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(3, 4, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(3, 3, 1, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(3, 2, 2, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(3, 1, 3, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(3, 0, 4, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(3, 3, 0, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(3, 2, 1, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(3, 1, 2, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(3, 0, 3, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(3, 2, 0, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(3, 1, 1, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(3, 0, 2, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(3, 1, 0, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(3, 0, 1, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(3, 0, 0, 4)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(4, 3, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(4, 2, 1, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(4, 1, 2, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(4, 0, 3, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(4, 2, 0, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(4, 1, 1, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(4, 0, 2, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(4, 1, 0, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(4, 0, 1, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(4, 0, 0, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(5, 2, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(5, 1, 1, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(5, 0, 2, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(5, 1, 0, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(5, 0, 1, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(5, 0, 0, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(6, 1, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(6, 0, 1, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(6, 0, 0, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=7 counts=(7, 0, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=8 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=8 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=8 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=8 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=6 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=6 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=6 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=6 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=4 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=4 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=4 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=4 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=7 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=7 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=7 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=7 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=5 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=5 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=5 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=5 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=6 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=6 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=6 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=6 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=4 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=4 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=4 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=4 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=5 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=5 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=5 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=5 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=4 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=4 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=4 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=4 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=7 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=7 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=7 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=7 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=5 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=5 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=5 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=5 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=6 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=6 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=6 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=6 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=4 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=4 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=4 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=4 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=5 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=5 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=5 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=5 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=4 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=4 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=4 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=4 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=6 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=6 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=6 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=6 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=4 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=4 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=4 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=4 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=5 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=5 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=5 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=5 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=4 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=4 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=4 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=4 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=5 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=5 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=5 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=5 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=4 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=4 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=4 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=4 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=4 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=4 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=4 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=4 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=3 L=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=2 L=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=1 L=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational thermal tail m=8 d=0 L=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact total dimension m=8",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact full Fock null mass m=8",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 8, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 7, 1, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 6, 2, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 5, 3, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 4, 4, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 3, 5, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 2, 6, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 1, 7, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 0, 8, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 7, 0, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 6, 1, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 5, 2, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 4, 3, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 3, 4, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 2, 5, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 1, 6, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 0, 7, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 6, 0, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 5, 1, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 4, 2, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 3, 3, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 2, 4, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 1, 5, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 0, 6, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 5, 0, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 4, 1, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 3, 2, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 2, 3, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 1, 4, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 0, 5, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 4, 0, 4)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 3, 1, 4)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 2, 2, 4)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 1, 3, 4)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 0, 4, 4)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 3, 0, 5)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 2, 1, 5)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 1, 2, 5)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 0, 3, 5)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 2, 0, 6)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 1, 1, 6)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 0, 2, 6)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 1, 0, 7)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 0, 1, 7)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(0, 0, 0, 8)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(1, 7, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(1, 6, 1, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(1, 5, 2, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(1, 4, 3, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(1, 3, 4, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(1, 2, 5, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(1, 1, 6, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(1, 0, 7, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(1, 6, 0, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(1, 5, 1, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(1, 4, 2, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(1, 3, 3, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(1, 2, 4, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(1, 1, 5, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(1, 0, 6, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(1, 5, 0, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(1, 4, 1, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(1, 3, 2, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(1, 2, 3, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(1, 1, 4, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(1, 0, 5, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(1, 4, 0, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(1, 3, 1, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(1, 2, 2, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(1, 1, 3, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(1, 0, 4, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(1, 3, 0, 4)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(1, 2, 1, 4)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(1, 1, 2, 4)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(1, 0, 3, 4)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(1, 2, 0, 5)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(1, 1, 1, 5)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(1, 0, 2, 5)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(1, 1, 0, 6)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(1, 0, 1, 6)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(1, 0, 0, 7)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(2, 6, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(2, 5, 1, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(2, 4, 2, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(2, 3, 3, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(2, 2, 4, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(2, 1, 5, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(2, 0, 6, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(2, 5, 0, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(2, 4, 1, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(2, 3, 2, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(2, 2, 3, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(2, 1, 4, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(2, 0, 5, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(2, 4, 0, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(2, 3, 1, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(2, 2, 2, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(2, 1, 3, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(2, 0, 4, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(2, 3, 0, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(2, 2, 1, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(2, 1, 2, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(2, 0, 3, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(2, 2, 0, 4)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(2, 1, 1, 4)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(2, 0, 2, 4)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(2, 1, 0, 5)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(2, 0, 1, 5)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(2, 0, 0, 6)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(3, 5, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(3, 4, 1, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(3, 3, 2, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(3, 2, 3, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(3, 1, 4, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(3, 0, 5, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(3, 4, 0, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(3, 3, 1, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(3, 2, 2, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(3, 1, 3, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(3, 0, 4, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(3, 3, 0, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(3, 2, 1, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(3, 1, 2, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(3, 0, 3, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(3, 2, 0, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(3, 1, 1, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(3, 0, 2, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(3, 1, 0, 4)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(3, 0, 1, 4)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(3, 0, 0, 5)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(4, 4, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(4, 3, 1, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(4, 2, 2, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(4, 1, 3, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(4, 0, 4, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(4, 3, 0, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(4, 2, 1, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(4, 1, 2, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(4, 0, 3, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(4, 2, 0, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(4, 1, 1, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(4, 0, 2, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(4, 1, 0, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(4, 0, 1, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(4, 0, 0, 4)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(5, 3, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(5, 2, 1, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(5, 1, 2, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(5, 0, 3, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(5, 2, 0, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(5, 1, 1, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(5, 0, 2, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(5, 1, 0, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(5, 0, 1, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(5, 0, 0, 3)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(6, 2, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(6, 1, 1, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(6, 0, 2, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(6, 1, 0, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(6, 0, 1, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(6, 0, 0, 2)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(7, 1, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(7, 0, 1, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(7, 0, 0, 1)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact multinomial coupling m=8 counts=(8, 0, 0, 0)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact rational full density mass",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact rational quasi-free determinant",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact determinant under rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "surrogate normalization defect exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational symmetric tensor diagonal d=0 k=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact symmetric carrier trace d=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational symmetric tensor diagonal d=1 k=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational symmetric tensor diagonal d=1 k=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact symmetric carrier trace d=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational symmetric tensor diagonal d=2 k=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational symmetric tensor diagonal d=2 k=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational symmetric tensor diagonal d=2 k=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact symmetric carrier trace d=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational symmetric tensor diagonal d=3 k=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational symmetric tensor diagonal d=3 k=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational symmetric tensor diagonal d=3 k=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational symmetric tensor diagonal d=3 k=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact symmetric carrier trace d=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational symmetric tensor diagonal d=4 k=0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational symmetric tensor diagonal d=4 k=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational symmetric tensor diagonal d=4 k=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational symmetric tensor diagonal d=4 k=3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "rational symmetric tensor diagonal d=4 k=4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact symmetric carrier trace d=4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact symmetric carrier trace d=5",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact symmetric carrier trace d=6",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact formal quartic identity 7",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact formal quartic identity 11/3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact rational gap bound ensures a<xi/2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "certified rational lower bound on quartic J1",
+      "passed": true,
+      "detail": "341/78"
+    },
+    {
+      "name": "fixture S>3",
+      "passed": true,
+      "detail": "45.83513352445718343407158603896208610902"
+    },
+    {
+      "name": "quadratic loss tie",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "opposite quartic signs",
+      "passed": true,
+      "detail": [
+        "78325849.23342507997632495748682628072273",
+        "-967567.4032312427271877734107293758080176"
+      ]
+    },
+    {
+      "name": "positive covariance determinant",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "distinct marginal deviations",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full-density faithfulness 0.000001 1 44.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full-density normalization 0.000001 1 44.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual full entropy exact root 0.000001 1 44.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": "1.236051624447892387008421610363307188616e-76"
+    },
+    {
+      "name": "exact analytic center 0.000001 1 44.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "surrogate unnormalized exactly 0.000001 1 44.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "center endpoint lower 0.000001 1 44.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full-density faithfulness 0.000001 1 45.33513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full-density normalization 0.000001 1 45.33513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual full entropy exact root 0.000001 1 45.33513352445718343407158603896208610902",
+      "passed": true,
+      "detail": "-1.538317523876197948896943925561321173605e-76"
+    },
+    {
+      "name": "exact analytic center 0.000001 1 45.33513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "surrogate unnormalized exactly 0.000001 1 45.33513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "center endpoint lower 0.000001 1 45.33513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full-density faithfulness 0.000001 1 45.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full-density normalization 0.000001 1 45.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual full entropy exact root 0.000001 1 45.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": "-7.556647485707639047213057879950349624727e-77"
+    },
+    {
+      "name": "exact analytic center 0.000001 1 45.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "surrogate unnormalized exactly 0.000001 1 45.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "center endpoint lower 0.000001 1 45.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full-density faithfulness 0.000001 2 44.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full-density normalization 0.000001 2 44.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual full entropy exact root 0.000001 2 44.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": "2.229211008283753518927852074585353139294e-76"
+    },
+    {
+      "name": "exact analytic center 0.000001 2 44.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "surrogate unnormalized exactly 0.000001 2 44.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "center endpoint lower 0.000001 2 44.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full-density faithfulness 0.000001 2 45.33513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full-density normalization 0.000001 2 45.33513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual full entropy exact root 0.000001 2 45.33513352445718343407158603896208610902",
+      "passed": true,
+      "detail": "2.159042138773611156346587965700099892779e-78"
+    },
+    {
+      "name": "exact analytic center 0.000001 2 45.33513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "surrogate unnormalized exactly 0.000001 2 45.33513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "center endpoint lower 0.000001 2 45.33513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full-density faithfulness 0.000001 2 45.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full-density normalization 0.000001 2 45.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual full entropy exact root 0.000001 2 45.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": "4.328879488241090368474908871228700285022e-76"
+    },
+    {
+      "name": "exact analytic center 0.000001 2 45.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "surrogate unnormalized exactly 0.000001 2 45.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "center endpoint lower 0.000001 2 45.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full-density faithfulness 0.0000005 1 44.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full-density normalization 0.0000005 1 44.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual full entropy exact root 0.0000005 1 44.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": "-8.636168555094444625386351862800399571116e-78"
+    },
+    {
+      "name": "exact analytic center 0.0000005 1 44.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "surrogate unnormalized exactly 0.0000005 1 44.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "center endpoint lower 0.0000005 1 44.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full-density faithfulness 0.0000005 1 45.33513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full-density normalization 0.0000005 1 45.33513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual full entropy exact root 0.0000005 1 45.33513352445718343407158603896208610902",
+      "passed": true,
+      "detail": "2.482898459589652829798576160555114876696e-77"
+    },
+    {
+      "name": "exact analytic center 0.0000005 1 45.33513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "surrogate unnormalized exactly 0.0000005 1 45.33513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "center endpoint lower 0.0000005 1 45.33513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full-density faithfulness 0.0000005 1 45.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full-density normalization 0.0000005 1 45.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual full entropy exact root 0.0000005 1 45.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": "3.616395582445798686880534842547667320405e-77"
+    },
+    {
+      "name": "exact analytic center 0.0000005 1 45.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "surrogate unnormalized exactly 0.0000005 1 45.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "center endpoint lower 0.0000005 1 45.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full-density faithfulness 0.0000005 2 44.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full-density normalization 0.0000005 2 44.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual full entropy exact root 0.0000005 2 44.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": "2.677212252079277833869769077468123867046e-76"
+    },
+    {
+      "name": "exact analytic center 0.0000005 2 44.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "surrogate unnormalized exactly 0.0000005 2 44.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "center endpoint lower 0.0000005 2 44.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full-density faithfulness 0.0000005 2 45.33513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full-density normalization 0.0000005 2 45.33513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual full entropy exact root 0.0000005 2 45.33513352445718343407158603896208610902",
+      "passed": true,
+      "detail": "1.894559476773843789694130939901837655914e-76"
+    },
+    {
+      "name": "exact analytic center 0.0000005 2 45.33513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "surrogate unnormalized exactly 0.0000005 2 45.33513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "center endpoint lower 0.0000005 2 45.33513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full-density faithfulness 0.0000005 2 45.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full-density normalization 0.0000005 2 45.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual full entropy exact root 0.0000005 2 45.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": "3.508443475507118129063205444262662325766e-77"
+    },
+    {
+      "name": "exact analytic center 0.0000005 2 45.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "surrogate unnormalized exactly 0.0000005 2 45.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "center endpoint lower 0.0000005 2 45.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full-density faithfulness -0.0000005 1 44.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full-density normalization -0.0000005 1 44.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual full entropy exact root -0.0000005 1 44.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": "-8.636168555094444625386351862800399571116e-78"
+    },
+    {
+      "name": "exact analytic center -0.0000005 1 44.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "surrogate unnormalized exactly -0.0000005 1 44.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "center endpoint lower -0.0000005 1 44.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full-density faithfulness -0.0000005 1 45.33513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full-density normalization -0.0000005 1 45.33513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual full entropy exact root -0.0000005 1 45.33513352445718343407158603896208610902",
+      "passed": true,
+      "detail": "2.482898459589652829798576160555114876696e-77"
+    },
+    {
+      "name": "exact analytic center -0.0000005 1 45.33513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "surrogate unnormalized exactly -0.0000005 1 45.33513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "center endpoint lower -0.0000005 1 45.33513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full-density faithfulness -0.0000005 1 45.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full-density normalization -0.0000005 1 45.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual full entropy exact root -0.0000005 1 45.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": "3.616395582445798686880534842547667320405e-77"
+    },
+    {
+      "name": "exact analytic center -0.0000005 1 45.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "surrogate unnormalized exactly -0.0000005 1 45.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "center endpoint lower -0.0000005 1 45.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full-density faithfulness -0.0000005 2 44.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full-density normalization -0.0000005 2 44.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual full entropy exact root -0.0000005 2 44.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": "2.677212252079277833869769077468123867046e-76"
+    },
+    {
+      "name": "exact analytic center -0.0000005 2 44.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "surrogate unnormalized exactly -0.0000005 2 44.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "center endpoint lower -0.0000005 2 44.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full-density faithfulness -0.0000005 2 45.33513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full-density normalization -0.0000005 2 45.33513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual full entropy exact root -0.0000005 2 45.33513352445718343407158603896208610902",
+      "passed": true,
+      "detail": "1.894559476773843789694130939901837655914e-76"
+    },
+    {
+      "name": "exact analytic center -0.0000005 2 45.33513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "surrogate unnormalized exactly -0.0000005 2 45.33513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "center endpoint lower -0.0000005 2 45.33513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full-density faithfulness -0.0000005 2 45.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full-density normalization -0.0000005 2 45.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual full entropy exact root -0.0000005 2 45.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": "3.508443475507118129063205444262662325766e-77"
+    },
+    {
+      "name": "exact analytic center -0.0000005 2 45.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "surrogate unnormalized exactly -0.0000005 2 45.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "center endpoint lower -0.0000005 2 45.83513352445718343407158603896208610902",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "quartic coefficient sign j=1 h=0.000001",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "quartic numeric accuracy j=1 h=0.000001",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "quartic coefficient sign j=1 h=0.0000005",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "quartic numeric accuracy j=1 h=0.0000005",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "quartic remainder ratio j=1",
+      "passed": true,
+      "detail": "4.000010642086355708551775872686791594268"
+    },
+    {
+      "name": "angle parity j=1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "quartic coefficient sign j=2 h=0.000001",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "quartic numeric accuracy j=2 h=0.000001",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "quartic coefficient sign j=2 h=0.0000005",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "quartic numeric accuracy j=2 h=0.0000005",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "quartic remainder ratio j=2",
+      "passed": true,
+      "detail": "4.000000000176035675490145565692636968523"
+    },
+    {
+      "name": "angle parity j=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite Fock normalized P j=1 m=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite Fock normalized Q j=1 m=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite exact likelihood remainder j=1 m=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual unconditioned measured entropy identity j=1 m=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite Fock normalized P j=1 m=4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite Fock normalized Q j=1 m=4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite exact likelihood remainder j=1 m=4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual unconditioned measured entropy identity j=1 m=4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite Fock normalized P j=1 m=6",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite Fock normalized Q j=1 m=6",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite exact likelihood remainder j=1 m=6",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual unconditioned measured entropy identity j=1 m=6",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite Fock normalized P j=2 m=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite Fock normalized Q j=2 m=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite exact likelihood remainder j=2 m=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual unconditioned measured entropy identity j=2 m=2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite Fock normalized P j=2 m=4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite Fock normalized Q j=2 m=4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite exact likelihood remainder j=2 m=4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual unconditioned measured entropy identity j=2 m=4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite Fock normalized P j=2 m=6",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite Fock normalized Q j=2 m=6",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite exact likelihood remainder j=2 m=6",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual unconditioned measured entropy identity j=2 m=6",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Gaussian crossing residual epsilon=0.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "strict common error gap epsilon=0.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "independent Gaussian conditional integral epsilon=0.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "branch 2 marginally worse below switch",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Gaussian crossing residual epsilon=0.1586552539314570514147674543679620775221",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "strict common error gap epsilon=0.1586552539314570514147674543679620775221",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "independent Gaussian conditional integral epsilon=0.1586552539314570514147674543679620775221",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact Gaussian binary tie at switch",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Gaussian crossing residual epsilon=0.3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "strict common error gap epsilon=0.3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "independent Gaussian conditional integral epsilon=0.3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "branch 1 marginally worse above switch",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "opposite divergent centered shifts m=1.0e+40",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "opposite divergent centered shifts m=1.0e+60",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "opposite divergent centered shifts m=1.0e+80",
+      "passed": true,
+      "detail": null
+    }
+  ]
+}
