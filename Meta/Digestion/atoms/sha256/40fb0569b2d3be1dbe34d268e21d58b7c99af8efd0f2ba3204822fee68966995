@@ -1,0 +1,33 @@
+### 85.3. One positive Gaussian rule for all high moments
+
+Set
+
+$$
+a_m=\frac{B+c}{2m},\qquad r_m=\frac{B-c}{2m},\qquad
+\rho=\frac{B}{B-c}>1.
+\tag{85.10}
+$$
+
+The disk $t=a_m+r_m z$, $|z|\leq\rho$, has $\Re t\geq c/(2m)>0$. For every useful $k$, the function $F_U(a_m+r_m z)e^{-k^2(a_m+r_m z)}$ is holomorphic on a neighborhood of this disk and bounded by two. Its degree-$(2D-1)$ Taylor polynomial has error on $[-1,1]$ at most
+
+$$
+e_D=\frac{2\rho^{-2D}}{1-1/\rho}.
+\tag{85.11}
+$$
+
+Use the $D$-node Gauss–Legendre rule with distinct $z_i\in(-1,1)$, weights $w_i>0$ and $\sum_iw_i=2$. It integrates that polynomial exactly. For completeness, orthogonality gives the simple interior roots of the degree-$D$ Legendre polynomial, and division by it proves exactness through degree $2D-1$. If $l_i$ is the cardinal polynomial, exactness for $l_i^2$ gives $w_i=\int_{-1}^1l_i(x)^2dx>0$. The integral and quadrature residuals are each at most $2e_D$. Thus the physical truncated Abel error is at most
+
+$$
+4k^2r_me_D\leq\frac{4H^2(B-c)}{1-1/\rho}\,m\rho^{-2D}.
+\tag{85.12}
+$$
+
+Take $D=\lceil C_3m\rceil$, $C_3=(C_2+2)/(2\log\rho)$. Equation (85.12) is $O(m e^{-(C_2+2)m})=O(e^{-(C_2+1)m})$. Combined with (85.9), this is the uniform bias order for every coordinate in (85.6). The same nodes
+
+$$
+t_i=a_m+r_mz_i\in(c/m,B/m),\qquad i=1,\ldots,D,
+\tag{85.13}
+$$
+
+serve all $k$ and all $U$. The ratio $B/c$ and $\rho$ are fixed class constants, however large they may be. Only right-half-plane holomorphy was used; no complex-time off-diagonal estimate or approximate heat kernel is assumed.
+

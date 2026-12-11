@@ -1,0 +1,51 @@
+{
+  "status": "pass",
+  "arithmetic": "Python standard-library Fraction/integer arithmetic only",
+  "inputs": {
+    "theory": {
+      "commit": "69a89706fff14ae184c2e42d11af1789b3400ea7",
+      "path": "docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_II.md",
+      "sha256": "9d91e6846b9c988da344b9d21bc348a18dd1e4fab38af3c5fdc818954f9d9b87",
+      "source": "immutable pinned Git blob",
+      "sections_82_83_sha256": "f03084860de661addd4824e47cb8e20fed6bfc62af74af9e6fa1cd05308f64c9"
+    },
+    "candidate": {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/heat-linear-distinct-ages.txt",
+      "bytes": 5728,
+      "sha256": "7879ef859806f75329e36bc5c3ef95df6feb3b45e1018f2b98c2069e0855c04c"
+    },
+    "approved_age_proof": {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/heat-joint-maximum-age-audit/appendix-ready-proof.txt",
+      "bytes": 17575,
+      "sha256": "064f06d6afacf5502fa48810e29aa85edb7bbac35ddd8ce71cdfbab3a289ef5e"
+    }
+  },
+  "packet": {
+    "norm_squared": "1",
+    "form_energy": "640"
+  },
+  "legendre": {
+    "degrees": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "orthogonality_cases": 36,
+    "division_exactness_cases": 72
+  },
+  "explicit_positive_gauss_rules": {
+    "degrees": [
+      2,
+      3
+    ],
+    "moment_cases": 10
+  },
+  "tail_disk_parameter_cases": 12,
+  "high_moment_filter_cases": 78,
+  "boundary": "Finite exact certificates only; analytic bounds and the Borsuk-Ulam/statistical argument are proved in audit.txt. No Lean/kernel validation, build, remote access, Pro, or delegation."
+}

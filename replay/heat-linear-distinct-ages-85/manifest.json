@@ -1,0 +1,89 @@
+{
+  "format": "heat-linear-distinct-ages-85-v1",
+  "request": "Requests #1943",
+  "theory": {
+    "repository": "the-omega-institute/trureturing-source-theories",
+    "commit": "a36fdd760dba9458bbd39c3771ded76fbad61d3f",
+    "path": "docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_II.md",
+    "git_blob": "00cd309f82add2362713dc2a7b7bf01f8ccfa8e2",
+    "sha256": "a372da8134b134a19adc74afabc982e174d48a7ce0ce1772669bed564ac43860",
+    "sections_82_83_sha256": "f03084860de661addd4824e47cb8e20fed6bfc62af74af9e6fa1cd05308f64c9",
+    "section_84_sha256": "3f2224c2ec504cd94441815587d83a8bbcdb0458c8d070343ced6b4f0e5a37e8",
+    "source_id": "zero-net-control-and-heat-spectral-inversion-continuation-ii",
+    "atomizer": "generic-v1",
+    "last_existing_section": 84,
+    "prepared_section": 85
+  },
+  "attribution": {
+    "author": "The Omega Institute",
+    "license": "CC-BY-4.0",
+    "independent_audit": "Supplied APPROVE; no new independent review verdict",
+    "preparation": "Serial Codex rendering and finite replay; repo-derived refinement"
+  },
+  "replay_adapter": "Runs unchanged pure arithmetic functions and body from the supplied checker, omitting its old machine-specific Git/input/output bindings. Rebinds source identity to the requested actual section 84 and verifies the unchanged 82--83 audit antecedent. No scientific code edits.",
+  "files": [
+    {
+      "path": "README.txt",
+      "bytes": 1872,
+      "sha256": "c5efb38f76fbba6f065791014e6f95669a153519d60011364b3a88a567ccfd8f"
+    },
+    {
+      "path": "pinned/source.toml",
+      "bytes": 254,
+      "sha256": "1f261866e0a7a4d6643b68eb4e80c4ecad8220f6bee371d62cad6551b8f8a3d7"
+    },
+    {
+      "path": "pinned/theory-volume.md.gz",
+      "bytes": 70839,
+      "sha256": "735134c40e6cba5d3db506600f68007b5924bbf1d1f919758567bd4fc5a6d78e"
+    },
+    {
+      "path": "pinned/theory_capacity.py",
+      "bytes": 1628,
+      "sha256": "7a39074f363b1b5cc72158d668a7206e3b0cf18ea026fb7cea80924a4b676442"
+    },
+    {
+      "path": "publication/theory-append.md",
+      "bytes": 15252,
+      "sha256": "d2c0fb3a40423d6dd9161eeab0b8bee4f408d48e46056273ac5378c1e14039db"
+    },
+    {
+      "path": "publication/theory-append.patch",
+      "bytes": 16456,
+      "sha256": "653a053611c471367c6da8d42ab3883720047e9ad2a830d6c53265f2e8c1510e"
+    },
+    {
+      "path": "supplied/audit.txt",
+      "bytes": 14557,
+      "sha256": "aad7a1ab7cb817b822049f64f7ae4f49d2bb228447b591aed1530ae3e1db9a16",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/heat-linear-distinct-ages-audit/audit.txt",
+      "preserved_verbatim": true
+    },
+    {
+      "path": "supplied/exact-checks.json",
+      "bytes": 1760,
+      "sha256": "3fbedb7fc820b97f1f8815f51976277f231cc7d4d0700ad6149eb0720d50395d",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/heat-linear-distinct-ages-audit/exact-checks.json",
+      "preserved_verbatim": true
+    },
+    {
+      "path": "supplied/exact-checks.py",
+      "bytes": 6522,
+      "sha256": "ecef5527703080fe0ce018944cc5d13f814819b4c3e6a72aa6eabe6ce7ce4285",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/heat-linear-distinct-ages-audit/exact-checks.py",
+      "preserved_verbatim": true
+    },
+    {
+      "path": "supplied/proof.txt",
+      "bytes": 5728,
+      "sha256": "7879ef859806f75329e36bc5c3ef95df6feb3b45e1018f2b98c2069e0855c04c",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/heat-linear-distinct-ages.txt",
+      "preserved_verbatim": true
+    },
+    {
+      "path": "verify.py",
+      "bytes": 10230,
+      "sha256": "e9ac97c455efe81b61b9f677d6012de671450d80957d79cdc72e3b6f67363155"
+    }
+  ]
+}

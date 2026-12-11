@@ -1,0 +1,42 @@
+### 85.2. The physical comparator and a common truncated Abel interval
+
+Proof of Theorem 85.1. Fix the single physical reference $U_*=1$ on $p_1$, with zero potentials on the other three edges. It belongs to $\mathcal C$. Its forward probabilities and full Abel coordinates are known reference numbers computable offline, with no reference shots. Put $F_U(t)=p_U(t)-p_*(t)$ and retain the true coordinates
+
+$$
+Q_U(k)=k^2\langle f,(A_U+k^2)^{-1}f\rangle,\qquad
+Q_U(k)-Q_*(k)=\int_0^\infty k^2e^{-k^2t}F_U(t)\,dt.
+\tag{85.6}
+$$
+
+The same-graph Davies–Gaffney/Duhamel proof (84.32)–(84.33), applied to $U,U_*$, gives
+
+$$
+|F_U(t)|\leq\|U-1\|_\infty t e^{-d^2/t}
+\leq\tfrac12t e^{-d^2/t},\qquad d=\tfrac14,\quad t>0.
+\tag{85.7}
+$$
+
+Both heat factors cross the fixed separation from $K$ to the whole calibrated arc. Spectral calculus also gives holomorphy on $\Re t>0$ and $|p_U(t)|\leq1$, hence $|F_U(t)|\leq2$ there. Centering is a numerical subtraction after observing the original binary effect, not a new physical effect or a resolvent oracle.
+
+Use exactly the moments of Proposition 84.5: $k=k_0+j$, $K_m=\lfloor y_*m/4\rfloor\leq j\leq3m$. Above a fixed threshold, $hm\leq k\leq Hm$ for fixed $h,H>0$. Lemma 84.3 supplies
+
+$$
+\|U-V\|_\infty\leq C_0\left[m^{-\gamma}
++m e^{\beta m}\max_k|Q_U(k)-Q_V(k)|\right].
+\tag{85.8}
+$$
+
+Fix $C_2>\beta+3$. Choose fixed $c>0$ small and $B>c$ large so that $d^2/c\geq C_2+2$ and $h^2B\geq C_2+2$. Positivity and mass at most one of the Abel weight, together with the monotonicity of $t e^{-d^2/t}$, give
+
+$$
+\begin{aligned}
+\left|\int_0^{c/m}k^2e^{-k^2t}F_U(t)\,dt\right|
+&\leq\frac{c}{2m}e^{-d^2m/c},\\
+\left|\int_{B/m}^\infty k^2e^{-k^2t}F_U(t)\,dt\right|
+&\leq2e^{-k^2B/m}\leq2e^{-h^2Bm}.
+\end{aligned}
+\tag{85.9}
+$$
+
+Both tails are $O(e^{-(C_2+2)m})$ uniformly. The early tail is discarded only after comparison with the fixed physical baseline; the full $Q_*(k)$ will be restored. No uncentered early-tail estimate is used.
+

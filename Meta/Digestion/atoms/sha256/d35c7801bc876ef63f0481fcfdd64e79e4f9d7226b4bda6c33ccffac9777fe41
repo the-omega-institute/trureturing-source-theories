@@ -1,0 +1,28 @@
+### 85.5. A topological lower for deterministic fixed age settings
+
+Proof of Proposition 85.2. Fix $A>0$ and the deterministic list before selecting alternatives. Put $n_0=D+1$ and use the disjoint height-one scaled smooth bumps of Proposition 82.7, with one fixed $b>0$ satisfying $b\leq1/2$ and $bC_{\psi,\gamma}\leq M$:
+
+$$
+U_x=1+b n_0^{-\gamma}\sum_{j=1}^{n_0}x_j\psi_{j,n_0},
+\qquad x\in[-1,1]^{n_0}.
+\tag{85.19}
+$$
+
+The within-support, zero-extension and between-support estimates there apply to signed coefficients, including $\gamma=1$, for every $n_0\geq1$. Every $U_x$ belongs to the full literal class (85.1). Duhamel and the common operator floor give, for every finite $t$,
+
+$$
+|p_U(t)-p_V(t)|\leq t e^{-gt}\|U-V\|_\infty,
+\tag{85.20}
+$$
+
+with zero difference at $t=0$. For $D\geq1$, the continuous map $x\mapsto(p_{U_x}(t_i))_{i=1}^D$ on the cube boundary, composed with the odd homeomorphism $v\mapsto v/\|v\|_\infty$ from $S^D$, has an antipodal coincidence by Borsuk–Ulam. The resulting $x,-x$ have identical exact probability vectors and
+
+$$
+\|U_x-U_{-x}\|_\infty=2b(D+1)^{-\gamma}.
+\tag{85.21}
+$$
+
+The pair may depend on the deterministic age list, but is fixed before drawing any estimator seed or replies. Every repetition experiment at those settings, and every privately randomized estimator thereof, has the same law under the pair; even exact noiseless readings coincide. If $\varepsilon<b(D+1)^{-\gamma}$, the two closed $\varepsilon$-balls are disjoint. Under the common output law their success probabilities sum to at most one, so at least one failure probability is at least $1/2$. This contradicts the prescribed risk and proves (85.5). For $D=0$ the two endpoints of the one-bump cube have the same empty data and give the identical argument. The strict-separation proof makes no assertion at equality beyond the necessary weak inequality (85.5).
+
+The bound is uniform over finite deterministic lists within each fixed $[0,A]$. At fixed $A$, $R_0\asymp\varepsilon^{-1/\gamma}$ for small $\varepsilon$, so Theorem 85.1 matches its order. The proof does not supply a pair fixed before a randomized age design, does not treat adaptive selection of new ages, and does not count additional independent packet coordinates as a single scalar reading. It gives no distinct-age lower proportional to $A^{-1}$. $\square$
+

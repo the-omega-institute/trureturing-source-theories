@@ -1,0 +1,21 @@
+### 85.1. Literal experiment and the two resource conclusions
+
+Retain exactly Definition 84.1. The two unit ring arcs join $v_0,v_1$; $e_0$ is the calibrated arc. The clean pendant at $v_0$ has length $\sqrt2$, and the varying pendant $p_1$ at $v_1$ has length one. Both leaves are Dirichlet; junctions are continuous Kirchhoff, and conductivities, densities and derivative coefficients are one. The other three edge potentials are zero. On $p_1$ the entire target class is
+
+$$
+\mathcal C=\{U\in C([0,1]):\tfrac12\leq U\leq\tfrac32,\quad
+U=1\text{ off }K,\quad [U]_\gamma\leq M\},\qquad
+K=[\tfrac14,\tfrac34],\quad 0<\gamma\leq1,\ M>0.
+\tag{85.1}
+$$
+
+The seminorm is the global one in (84.1). Use the common form and operator $A_U$ of (84.2), with $A_U\geq gI$, $g=(3+\sqrt2)^{-2}$, and exactly the normalized real nonnegative packet
+
+$$
+f(x)=\sqrt{30}\,w^{-5/2}(x-\tfrac14)(\tfrac38-x)\mathbf1_I(x),
+\qquad w=\tfrac18,\quad I=[\tfrac14,\tfrac38]\subset e_0,
+\tag{85.2}
+$$
+
+zero on the other edges. Each actual observation is a fresh Bernoulli shot of mean $p_U(t)=\langle f,e^{-tA_U}f\rangle$ at age $t\in[0,A]$. The risk is exactly (84.5), with fixed $0<\alpha<1/2$. For the separate shot minimax comparison, keep both families $\mathcal F_f,\mathcal F_{\rm all}$ and both expected/cap budgets of Definition 84.1, including private causal packets, ages and stopping in the larger family.
+

@@ -1,0 +1,15 @@
+**Theorem 85.1 (Common linear-age design and retained joint shot scale).** There are fixed positive $c,B,L,C,\varepsilon_0$, with $L>B>c$, such that for every $A>0$ and $0<\varepsilon<\varepsilon_0$, put
+
+$$
+R_0=\max\{\varepsilon^{-1/\gamma},A^{-1}\},\qquad m=\lceil LR_0\rceil.
+\tag{85.3}
+$$
+
+A deterministic nonadaptive design using only (85.2) and a Borel estimator valued in the entire $\mathcal C$ attains (84.5) with $D\leq Cm$ distinct ages, all in the fixed-ratio interval $[c/m,B/m]\subset(0,A)$, and a deterministic total of at most $\exp(Cm)$ fresh binary shots. The same $D$ ages are reused for every required high Abel moment. Constants and the small-$\varepsilon$ threshold are independent of $A$. Consequently, with possibly changed fixed $c_s,C_s>0$, for each $\mathcal F\in\{\mathcal F_f,\mathcal F_{\rm all}\}$,
+
+$$
+e^{c_sR_0}\leq N_{\rm exp}^{\mathcal F}(\varepsilon,A)
+\leq N_{\rm cap}^{\mathcal F}(\varepsilon,A)\leq e^{C_sR_0}.
+\tag{85.4}
+$$
+

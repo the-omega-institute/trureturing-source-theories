@@ -1,0 +1,46 @@
+### 85.4. Shots, uniform age cap and Borel reconstruction
+
+Set $\eta=e^{-(C_2+2)m}$. At each of these $D$ ages take
+
+$$
+n=\left\lceil\frac{\log(2D/\alpha)}{2\eta^2}\right\rceil
+\tag{85.14}
+$$
+
+fresh independent binary shots, with empirical mean $\widehat p_i$. Hoeffding and a union bound give $\max_i|\widehat p_i-p_U(t_i)|\leq\eta$ with probability at least $1-\alpha$, uniformly over $U$. Evaluate $\widetilde p_*(t_i)$ and $\widetilde Q_*(k)$ offline with absolute errors at most $\eta$, and use
+
+$$
+\begin{aligned}
+z_k&=\widetilde Q_*(k)+\sum_{i=1}^D a_{ki}
+       (\widehat p_i-\widetilde p_*(t_i)),\\
+a_{ki}&=k^2r_mw_i e^{-k^2t_i}\geq0,\qquad
+\sum_i a_{ki}\leq2k^2r_m\leq H^2(B-c)m.
+\end{aligned}
+\tag{85.15}
+$$
+
+All moments reuse the same observed means. Their errors may be correlated; the simultaneous bound over ages already controls them. Equations (85.9), (85.12) and (85.15) give, on this event and above a fixed threshold,
+
+$$
+\max_k|z_k-Q_U(k)|\leq C e^{-(C_2+1)m}\leq\delta:=e^{-C_2m}.
+\tag{85.16}
+$$
+
+The factor $m$ in the weight sum is absorbed by the stated exponent margin. Use the dense-sequence first-index Borel fit of Proposition 84.5: with a fixed dense sequence $(U_s)$ in the compact $\mathcal C$, choose the first $s$ satisfying $\|\mathcal Q_m(U_s)-z\|_\infty<\operatorname{dist}_\infty(z,\mathcal Q_m(\mathcal C))+\delta$. Continuity of the true moment map gives existence and Borel measurability. On (85.16), the discrepancy from $\mathcal Q_m(U)$ is less than $3\delta$, so (85.8) yields
+
+$$
+\|\widehat U-U\|_\infty\leq C_0m^{-\gamma}
++3C_0m e^{-(C_2-\beta)m}\leq4C_0m^{-\gamma}.
+\tag{85.17}
+$$
+
+Here $\gamma\leq1$, $C_2-\beta>3$ and $m^{\gamma+1}e^{-3m}\leq1$ for $m\geq1$. Choose $L>B$, $L\geq1$ and $4C_0L^{-\gamma}\leq1$ before $A,\varepsilon$. Then (85.3) makes (85.17) at most $\varepsilon$, and $mA\geq L>B$ makes the whole interval $[c/m,B/m]$ strictly contained in $(0,A)$. One $A$-independent small-$\varepsilon$ threshold ensures all fixed lower bounds on $m$. Finally
+
+$$
+Dn\leq C_\alpha m e^{2(C_2+2)m}\log(C_\alpha m)
+\leq e^{C_\alpha' m},\qquad m\asymp R_0.
+\tag{85.18}
+$$
+
+This proves the design and the cap upper. Theorem 84.2 retains the lower for full calibrated-arc private causal policies with stopping and worst expected cost, hence also for the restricted family and both caps. Together these prove (85.4), with the same uniformity in $A$. $\square$
+

@@ -1,0 +1,310 @@
+INDEPENDENT VERDICT: APPROVE
+
+The candidate heat-linear-distinct-ages.txt is mathematically sound on its
+stated class and experiment. No limited mathematical flaw requiring a
+correction was found. The choices and quantifiers below make explicit
+details that are compressed in the candidate. In particular the lower is
+only a lower for deterministic, fixed, nonadaptive single-packet settings;
+the original much broader shot-count lower is retained separately.
+
+SOURCE AND SCOPE
+
+Read-only Theory source: trureturing-source-theories commit
+69a89706fff14ae184c2e42d11af1789b3400ea7, manuscript
+docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_II.md.
+The exact pinned blob and the shared working manuscript were byte-equal
+at the initial check. Its SHA-256 is
+9d91e6846b9c988da344b9d21bc348a18dd1e4fab38af3c5fdc818954f9d9b87.
+The shared checkout advanced during the audit. A subsequent read-only
+comparison confirmed that the pinned sections 82--83 remained verbatim
+in the shared manuscript; their SHA-256 is
+f03084860de661addd4824e47cb8e20fed6bfc62af74af9e6fa1cd05308f64c9.
+The final replay reads the immutable Git blob and checks these hashes,
+so subsequent shared-checkout updates cannot change the audited source.
+Sections 82 and 83 were read directly, including Definition 83.1,
+Proposition 82.7, Theorem 82.1 and Proposition 82.8, and Lemmas 83.3--83.8.
+No linked advisory or other review was used as independent evidence.
+
+Candidate SHA-256:
+7879ef859806f75329e36bc5c3ef95df6feb3b45e1018f2b98c2069e0855c04c.
+The separately supplied, independently approved age proof at
+heat-joint-maximum-age-audit/appendix-ready-proof.txt has SHA-256
+064f06d6afacf5502fa48810e29aa85edb7bbac35ddd8ce71cdfbab3a289ef5e.
+That supplied theorem is an approved antecedent, not a claim that section
+84 is already present in the pinned manuscript, which ends at section 83.
+The source convention inside that antecedent is retained. The actual
+class and lemmas needed here were reconciled with the requested pin.
+
+Throughout, fix 0<gamma<=1, M>0 and 0<alpha<1/2. The class remains exactly
+
+ C={U in C([0,1]): 1/2<=U<=3/2, U=1 off [1/4,3/4], [U]_gamma<=M}.
+
+The two ring arcs have length one, the clean pendant at v_0 length
+sqrt(2), and the varying pendant at v_1 length one. All three other
+potentials are zero; unit coefficients, Kirchhoff junctions and Dirichlet
+leaves remain literal. Use precisely the fixed normalized nonnegative
+packet f from Definition 83.1 on I=[1/4,3/8] of e_0:
+
+ f(x)=sqrt(30) w^(-5/2)(x-1/4)(3/8-x) 1_I(x), w=1/8.
+
+Each actual observation is a fresh Bernoulli shot of mean
+p_U(t)=<f,exp(-t A_U)f>. It is not a resolvent measurement or a new
+centered physical effect. No class enlargement, packet substitution,
+leaf removal, renormalization or geometry change is made.
+
+1. ONE FIXED REFERENCE AND BOTH ABEL TAILS
+
+Take U_*=1 on the varied pendant and zero on the other three edges.
+This single reference belongs to C for every permitted M. Its forward
+values are known and can be evaluated offline; no reference shot is
+charged or needed. Put F_U(t)=p_U(t)-p_*(t).
+
+The actual graph distance from K to the entire calibrated arc is d=1/4.
+Applying the same-graph Davies--Gaffney estimate and bounded-perturbation
+Duhamel argument in steps 5--6 of the approved age proof to U and U_*
+gives, for all real t>0,
+
+ |F_U(t)| <= ||U-1||_infty t exp(-d^2/t)
+          <= (1/2)t exp(-d^2/t).
+
+Both heat factors cross the same separation; the integrand exponent is
+-d^2/(4s)-d^2/(4(t-s)) <= -d^2/t. This is an estimate on the actual
+Kirchhoff graph form, uniformly over C. The reference is independent of
+U, k, m, A and epsilon. In the open right half-plane spectral calculus
+gives holomorphy and |p_U(z)|<=1, since A_U>=gI>0; hence |F_U(z)|<=2.
+
+For the approved high moments let k=k_0+j with
+floor(y_*m/4)<=j<=3m. For all m above one fixed threshold, there are
+fixed h,H>0 such that hm<=k<=Hm. Retain exactly these true coordinates:
+
+ Q_U(k)-Q_*(k)=integral_0^infty k^2 exp(-k^2t) F_U(t) dt.
+
+Write the approved high-moment stability estimate as
+
+ ||U-V||_infty <= C_0[m^(-gamma)+m exp(C_1 m)
+                     max_k |Q_U(k)-Q_V(k)|].                 (1)
+
+Choose C_2>C_1+3, c>0 small and B>c large with
+d^2/c>=C_2+2 and h^2 B>=C_2+2. Monotonicity of t exp(-d^2/t)
+and mass at most one of the positive Abel weight imply
+
+ |integral_0^(c/m) k^2 exp(-k^2t) F_U(t)dt|
+ <= (c/(2m)) exp(-d^2 m/c).
+
+For the other tail the half-plane bound, restricted to the real axis,
+gives
+
+ |integral_(B/m)^infty k^2 exp(-k^2t) F_U(t)dt|
+ <= 2 exp(-k^2 B/m) <= 2 exp(-h^2 Bm).
+
+Both discarded centered tails therefore have the claimed exponential
+order, without observations at either tail. Centering before discarding
+the early tail is essential: that assertion about exponentially small
+early data would be false for uncentered p_U. The candidate does center
+first, and then adds back the full, fixed Q_*(k), not a truncated
+reference. It does not modify the true moment or its reflection data.
+
+2. ANALYTIC DISK AND ONE POSITIVE QUADRATURE FOR EVERY MOMENT
+
+Let a_m=(B+c)/(2m), r_m=(B-c)/(2m), and t=a_m+r_m z.
+Any fixed 1<R<(B+c)/(B-c) places the entire closed disk |z|<=R
+strictly in Re t>0. An explicit convenient choice is
+
+ R=B/(B-c)>1,    min_(|z|<=R) Re t = c/(2m)>0.               (2)
+
+For every useful k the same transformed function
+g_(U,k,m)(z)=F_U(a_m+r_m z) exp(-k^2(a_m+r_m z))
+is holomorphic on a neighborhood of that closed disk and bounded by 2.
+No complex-time separation bound is required. A radius depending on m
+is not being silently used: R is a fixed number once c and B are fixed.
+
+Its degree-(2D-1) Taylor truncation has uniform error on [-1,1]
+
+ e_D <= 2 R^(-2D)/(1-1/R).                                  (3)
+
+Use the D-node Gauss--Legendre rule with nodes z_i in (-1,1), positive
+weights w_i and sum w_i=2. Its exactness through degree 2D-1 and
+positivity bound the integral error for g by 4 e_D: both the integral
+and quadrature of the residual are at most 2 e_D. In physical units
+the centered truncated Abel error is consequently at most
+
+ 8 k^2 r_m R^(-2D)/(1-1/R)
+ <= [4 H^2(B-c)/(1-1/R)] m R^(-2D).                         (4)
+
+The usual positivity property can also be seen directly: if l_i is
+the cardinal polynomial of degree D-1, exactness applied to l_i^2
+gives w_i=integral_(-1)^1 l_i(x)^2 dx>0. The Legendre roots are
+simple interior roots by orthogonality with the positive Lebesgue
+measure. These are ordinary Gaussian quadrature facts, without a
+numerical stability assumption.
+
+For example take
+
+ C_3=(C_2+2)/(2 log R),   D=ceil(C_3 m).
+
+Then (4) is at most C m exp(-(C_2+2)m), and hence at most
+C exp(-(C_2+1)m). A slightly larger fixed C_3 is also permissible.
+The nodes t_i=a_m+r_m z_i are distinct, all in (c/m,B/m), and are
+identical for all moments and all U. Thus there are D=O(m) distinct
+physical ages, not O(m) ages separately for each moment. The possibly
+large constants when B/c is large are fixed class constants.
+
+3. UNIFORM AGE CAP, SHOTS AND RECONSTRUCTION
+
+Let E=epsilon^(-1/gamma), R_0=max(E,A^(-1)) and m=ceil(L R_0),
+where L is fixed before A and epsilon. Choose L>B. Then mA>=L>B,
+so even B/m<A strictly. The complete interval [c/m,B/m] is contained
+in (0,A), for every A>0. A single small-epsilon threshold can ensure
+the required lower bound on m independently of A.
+
+Put eta=exp(-(C_2+2)m). At each of the same D ages take
+
+ n=ceil(log(2D/alpha)/(2 eta^2))
+
+fresh independent binary shots, and call their mean p_hat_i. Hoeffding
+and a union bound over ages give, uniformly in U,
+
+ P_U(max_i |p_hat_i-p_U(t_i)|>eta)<=alpha.                   (5)
+
+Evaluate p_*(t_i) and Q_*(k) offline to absolute error at most eta.
+Use the estimator
+
+ z_k=Q_tilde_*(k)+sum_i a_(k,i)(p_hat_i-p_tilde_*(t_i)),
+ a_(k,i)=k^2 r_m w_i exp(-k^2 t_i)>=0.
+
+The same observed means are reused for every k. Their errors may be
+correlated across k; (5) controls all coordinates without requiring
+independence between those coordinates. The weight sum obeys
+
+ sum_i a_(k,i)<=2k^2 r_m<=H^2(B-c)m.                        (6)
+
+Combining reference errors, (5), (6), the two centered tails and (4)
+gives on that event
+
+ max_k |z_k-Q_U(k)|<=K_0 exp(-(C_2+1)m)
+                    <=delta:=exp(-C_2 m)                  (7)
+
+once m exceeds a fixed threshold. The polynomial m loss has therefore
+not been omitted. This threshold and K_0 are independent of A and U.
+
+Use exactly the dense-subset Borel fit of the approved theorem, with
+these same true moment coordinates and fitting tolerance delta.
+Compactness and continuity are unchanged. On (7), its moment discrepancy
+from U is less than 3delta. Equation (1) gives
+
+ ||U_hat-U||_infty
+ <=C_0 m^(-gamma)+3C_0 m exp(-(C_2-C_1)m)
+ <=4 C_0 m^(-gamma).
+
+Here gamma<=1 and C_2-C_1>3 imply
+m^(gamma+1) exp(-(C_2-C_1)m)<=m^2 exp(-3m)<=1 for m>=1.
+Increasing L also to satisfy 4C_0 L^(-gamma)<=1 proves the required
+epsilon accuracy at risk at most alpha. The epsilon threshold used
+above is still independent of A.
+
+The deterministic cap is exactly Dn for this design, and satisfies
+
+ Dn<=C m exp(2(C_2+2)m) log(Cm/alpha)<=exp(C_alpha m).
+
+As m is comparable to R_0, this is exp(O(max(E,A^(-1)))), with no
+extra log(1/epsilon) or log(1/A) in the exponent. It preserves the
+approved joint maximum-age/precision shot scale, with possibly changed
+fixed constants, and gives the same worst expected-count upper.
+The approved lower exp(c max(E,A^(-1))) for general private causal
+policies and all calibrated-arc packets remains in force. Nothing in
+this refinement narrows or attempts to replace that shot-count lower.
+
+All asserted uniformity is in A>0, U in C and sufficiently small
+epsilon. Constants may depend on the fixed gamma, M, alpha, graph,
+packet and high-moment modulus. No computational efficiency, arithmetic
+precision, wall-clock or total-evolution-time bound is claimed.
+
+4. LOWER FOR DETERMINISTIC FIXED SETTINGS: EXACT QUANTIFIERS
+
+For EVERY integer D>=1 and EVERY deterministic finite age list
+(t_1,...,t_D), chosen independently of the unknown potential (and
+possibly depending on epsilon, A, alpha and the known class), put n=D+1.
+The list may lie in [0,A]; the proof does not require that restriction.
+Use precisely the disjoint scaled smooth bumps of Proposition 82.7:
+
+ U_x=1+b n^(-gamma) sum_(j=1)^n x_j psi_(j,n),
+ x in [-1,1]^n.
+
+A single b>0 works for every n: choose b<=1/2 and
+b C_(psi,gamma)<=M. The source's within-support/global-zero-extension
+and between-support estimates verify this for signed coefficients as
+well as nonnegative ones, including gamma=1. Every U_x belongs to the
+literal full class C. This small cube is used only to prove a lower
+on C; it does not restrict the upper or change the target class.
+
+For each finite t, Duhamel gives
+
+ |p_U(t)-p_V(t)|<=t exp(-gt)||U-V||_infty,
+
+with the difference zero at t=0. Thus the exact-probability map
+x -> (p_(U_x)(t_1),...,p_(U_x)(t_D)) is continuous. Compose its
+restriction to the cube boundary with the odd homeomorphism
+v -> v/||v||_infty from S^(n-1)=S^D. Borsuk--Ulam yields x on that
+boundary with the same exact vector for x and -x. Since at least one
+coefficient has absolute value one and the bumps have disjoint supports
+and height one,
+
+ ||U_x-U_(-x)||_infty=2b(D+1)^(-gamma).                     (8)
+
+These alternatives are allowed to depend on the deterministic age
+list. They are fixed BEFORE drawing any estimator seed or physical
+replies. Given the list, their probability vectors are identical.
+Consequently their laws for any number of fresh repetitions and any
+measurable estimator using those repetitions are identical, including
+private estimator randomization. Even exact noiseless probability
+readings give exactly the same vector. The same observation also covers
+random stopping or reuse restricted to an already fixed finite age set;
+it is not needed for the stated deterministic nonadaptive claim.
+
+If epsilon<b(D+1)^(-gamma), the two closed epsilon balls are disjoint.
+Under the common output law their two success probabilities have sum
+at most one, so at least one failure probability is at least 1/2.
+Hence, for every uniformly accurate estimator of risk alpha<1/2,
+
+ D+1 >= (b/epsilon)^(1/gamma),
+ D >= b^(1/gamma) epsilon^(-1/gamma)-1.                     (9)
+
+For D=0 the same argument uses the two constant coefficient choices
+of a one-bump cube and the empty data vector. Equality at the boundary
+epsilon=b(D+1)^(-gamma) is correctly left open by the strict separation
+argument. Formula (9), with a harmless rounding if desired, is the
+candidate's lower. It is uniform over finite deterministic lists and
+also over A; the upper matches its order for each fixed A as epsilon
+tends to zero.
+
+This proof DOES NOT interchange the quantifiers to produce one pair
+working for a randomized age list drawn after the pair is chosen. It
+therefore proves no setting-count lower for randomized designs or for
+adaptive selection of new ages. It also proves no age-only lower when
+different independently chosen packets supply more than one scalar
+coordinate at each age. No lower proportional to A^(-1) on the number
+of ages follows from this argument. These exclusions are already
+correctly stated in the candidate. They do not limit the separate
+original shot lower, whose fixed-pair coupling handles causal queries
+and private randomness.
+
+5. CHECKS, STATUS AND OUTPUTS
+
+exact-checks.py uses only standard-library rational/integer arithmetic
+and read-only pinned Git access. It verifies the literal packet's unit
+norm and energy 640; Legendre orthogonality and polynomial-division
+exactness certificates through D=8; the explicit positive two- and
+three-node rules; representative exact tail/disk parameter identities;
+and small exact high-pass-filter coefficient identities from the
+approved age proof. The general analytic, Gaussian and topological
+arguments are supplied above. The finite checks do not stand in for
+those proofs. Their result and input hashes are in exact-checks.json.
+
+This is an independent mathematical audit, not Lean/kernel verification,
+an experiment or a new official acceptance. No build, worktree,
+repository modification, remote write, Pro call or delegation was made.
+Only this authorized persistent output directory and the explicitly
+required runner attempt artifacts were written. No worktree or temporary
+source copy was created; there is none to clean up. Audit evidence and
+the small replayable checks are intentionally retained in the requested
+output directory. Existing runner-owned inputs and logs are untouched.
