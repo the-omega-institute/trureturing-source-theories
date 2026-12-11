@@ -1,0 +1,122 @@
+**Lemma 84.3 (Uniform high-moment-only modulus).** There are fixed $k_0\in\mathbb N$, $C_0\geq1$, $\beta>0$, $y_*\in(0,1)$ and $m_0$ such that, for every integer $m\geq m_0$, every integer $1\leq K_m\leq my_*/2$ and every $U,V\in\mathcal C$,
+
+$$
+\|U-V\|_\infty\leq C_0\left[m^{-\gamma}
++m e^{\beta m}\max_{K_m\leq j\leq3m}|Q_U(k_0+j)-Q_V(k_0+j)|\right],
+\qquad Q_U(k)=k^2\langle f,(A_U+k^2)^{-1}f\rangle.
+\tag{84.7}
+$$
+
+The constants do not depend on the admissible cutoff. In particular the lemma permits a cutoff proportional to $m$.
+
+Proof. Fix the same $k_0$ as Lemma 83.4, once for the whole class; $k_0=3$ is permitted there. Let $\nu_U$ be its genuine signed reflection measure, including the finite Dirichlet leaf, and put
+
+$$
+G_U(k)=\int_0^\infty e^{-2kt}\,d\nu_U(t).
+$$
+
+Lemmas 83.3–83.4 give fixed $C_a,a>0$ such that
+
+$$
+|G_U(k)-G_V(k)|\leq4C_a e^{ak}|Q_U(k)-Q_V(k)|,\qquad k\geq k_0.
+\tag{84.8}
+$$
+
+Weight $\nu_U$ by $e^{-2k_0t}$ and push it forward by $y=e^{-2t}$ to obtain $\rho_U$ on $[0,1]$, with no assigned mass at zero. Its even angular lift $\eta_U$ splits each mass equally between $\phi=\arccos(2y-1)$ and $-\phi$. For a fixed $W$,
+
+$$
+\|\rho_U\|_{\rm TV},\ \|\eta_U\|_{\rm TV}\leq W,
+\qquad \int y^j\,d\rho_U(y)=G_U(k_0+j),\quad j\geq0.
+\tag{84.9}
+$$
+
+By Lemma 83.5 and (83.35), on the positive pre-reflection arc the density is
+
+$$
+\begin{aligned}
+b_U(\phi)&=\lambda(\phi)B_U(t(\phi)),\\
+t(\phi)&=-\log\cos(\phi/2),\qquad
+\lambda(\phi)=\tfrac12 e^{-2k_0t(\phi)}t'(\phi).
+\end{aligned}
+\tag{84.10}
+$$
+
+Here $\lambda$ is the smooth factor denoted $a_0$ in (83.35). On a fixed neighborhood $O$ of $E=\{\phi\in(0,\pi):t(\phi)\in K\}$, with closure inside the arc for $t\in(1/8,7/8)$, these densities have a uniform supremum and $\gamma$-Hölder bound. The factor $\lambda$ is strictly positive on $E$, and the triangular inverse (83.22) gives
+
+$$
+\|U-V\|_\infty\leq C_K\|B_U-B_V\|_{L^\infty(K)}.
+\tag{84.11}
+$$
+
+Fix $r>0$ such that every circular ball of radius $r$ around $E$ lies in $O$. Choose $y_*>0$ such that $y(\phi)=(1+\cos\phi)/2\geq y_*$ on those balls. Define
+
+$$
+P_m(y)=\sum_{h=K_m}^m\binom mh y^h(1-y)^{m-h}.
+\tag{84.12}
+$$
+
+Its coefficient at $y^q$, for $K_m\leq q\leq m$, is exactly
+
+$$
+[y^q]P_m=(-1)^{q-K_m}\binom mq\binom{q-1}{K_m-1}.
+\tag{84.13}
+$$
+
+Indeed expansion gives $\binom mq\sum_{h=K_m}^q(-1)^{q-h}\binom qh$, whose alternating partial sum is the displayed expression. Thus the degree is exactly $m$, the least monomial degree is exactly $K_m$, and
+
+$$
+\|P_m\|_{{\rm coef},1}
+\leq\sum_{h=K_m}^m\binom mh2^{m-h}\leq3^m.
+\tag{84.14}
+$$
+
+These are ordinary monomial coefficients. As a binomial tail, $0\leq P_m\leq1$ on $[0,1]$. For $y\geq y_*$, let $X\sim\operatorname{Bin}(m,y)$ and $\mu=my$. The hypothesis on $K_m$ implies $\{X<K_m\}\subset\{X\leq\mu/2\}$. Exponential Markov at $s=\log2$ gives
+
+$$
+\mathbb P(X\leq\mu/2)
+\leq\exp\bigl(-\mu(1-\log2)/2\bigr)\leq e^{-my_*/8}.
+\tag{84.15}
+$$
+
+Use the positive normalized degree-$2m$ Jackson kernel $J_m$ of Lemma 83.6 and set
+
+$$
+F_{m,U}(\theta)=\int J_m(\theta-\phi)P_m(y(\phi))\,d\eta_U(\phi),\qquad\theta\in E.
+$$
+
+Compare it with $J_m*\eta_U$. On the radius-$r$ ball the density has supremum at most a fixed $H$, so positivity, normalization and (84.15) bound the difference by $He^{-my_*/8}$. Outside that ball, $J_m\leq C_rm^{-3}$ and $|1-P_m|\leq1$, so the difference is at most $C_rWm^{-3}$. Lemma 83.6 therefore yields, uniformly in the admissible cutoff,
+
+$$
+\sup_{\theta\in E}|F_{m,U}(\theta)-b_U(\theta)|\leq C m^{-\gamma}.
+\tag{84.16}
+$$
+
+This uses the unmodified global measure, which may have signed or singular mass outside $O$. It requires no global density or derivative bound on the filter.
+
+In the convention $\widehat J_m(\ell)=\int e^{-i\ell\phi}J_m(\phi)\,d\phi$, one has $|\widehat J_m(\ell)|\leq1$. Evenness eliminates the integrated sine terms. Hence $F_{m,U}(\theta)$ is the integral against $\rho_U$ of
+
+$$
+R_{m,\theta}(y)=\frac{P_m(y)}{2\pi}
+\left[\widehat J_m(0)+2\sum_{\ell=1}^{2m}\widehat J_m(\ell)
+\cos(\ell\theta)T_\ell(2y-1)\right].
+\tag{84.17}
+$$
+
+The recurrence $T_{\ell+1}(2y-1)=(4y-2)T_\ell(2y-1)-T_{\ell-1}(2y-1)$ gives coefficient norms $a_{\ell+1}\leq6a_\ell+a_{\ell-1}$, with $a_0=1,a_1=3$, and thus $a_\ell\leq7^\ell$. Consequently
+
+$$
+\deg R_{m,\theta}\leq3m,\qquad
+[y^j]R_{m,\theta}=0\ (j<K_m),\qquad
+\|R_{m,\theta}\|_{{\rm coef},1}\leq C m3^m7^{2m}.
+\tag{84.18}
+$$
+
+Writing $d_Q$ for the maximum in (84.7), equations (84.8)–(84.9) now give
+
+$$
+|F_{m,U}(\theta)-F_{m,V}(\theta)|
+\leq C m3^m7^{2m}e^{a(k_0+3m)}d_Q.
+$$
+
+Combine this with (84.16), divide by the positive minimum of $\lambda$ on $E$, and use (84.11). This proves (84.7), for example with $\beta=\log3+2\log7+3a$, after increasing $C_0$. The fixed $k_0$ has never moved with $m$, $A$ or $\varepsilon$; its density factor and inverse remain uniformly bounded on the target. No condition $K_m/m\to0$ was used. $\square$
+

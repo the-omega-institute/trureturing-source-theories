@@ -1,0 +1,81 @@
+**Proposition 84.5 (Deterministic single-packet upper bound).** With constants depending only on the fixed parameters of Theorem 84.2, for every $A>0$ and every sufficiently small $\varepsilon>0$ there is a Borel estimator satisfying (84.5) on the whole class $\mathcal C$, using only $f$, deterministic ages in $(0,A)$ and a deterministic shot count at most $\exp(C_*R)$. The small-accuracy threshold is independent of $A$.
+
+Proof. All constants in Lemma 84.3 are fixed first. Put $q=y_*/8$ and increase $m_0$ so that, for all $m\geq m_0$,
+
+$$
+K_m=\lfloor y_*m/4\rfloor\quad\text{satisfies}\quad
+1\leq K_m\leq my_*/2,\qquad K_m\geq qm.
+$$
+
+Set $D=\beta+3$ and $B=8C_0$. Choose a fixed $L\geq1$ with
+
+$$
+q^2L\geq D,\qquad BL^{-\gamma}\leq1.
+\tag{84.22}
+$$
+
+For $\varepsilon$ sufficiently small that $E_\varepsilon=\varepsilon^{-1/\gamma}\geq1$ and $LE_\varepsilon\geq m_0$, define
+
+$$
+R=\max\{E_\varepsilon,A^{-1}\},\qquad
+m=\lceil LR\rceil,\qquad \delta=e^{-Dm}.
+\tag{84.23}
+$$
+
+These threshold conditions are independent of $A$. Since $mA\geq L$, every used $k=k_0+j$, $K_m\leq j\leq3m$, obeys
+
+$$
+k^2A\geq q^2m^2A\geq q^2Lm\geq Dm.
+\tag{84.24}
+$$
+
+There are $\ell=3m-K_m+1\leq3m+1$ groups. In each group use the ages of Lemma 84.4 with
+
+$$
+n=\left\lceil\delta^{-2}\log\frac{2(3m+1)}{\alpha}\right\rceil.
+\tag{84.25}
+$$
+
+Then $1/n\leq\delta$, and all omitted Abel tails are at most $\delta$. By (84.20) and a union bound, with probability at least $1-\alpha$,
+
+$$
+\max_{K_m\leq j\leq3m}|z_{k_0+j}-Q_U(k_0+j)|\leq3\delta.
+\tag{84.26}
+$$
+
+Indeed the union probability is at most $2\ell e^{-2n\delta^2}\leq2\ell[\alpha/(2(3m+1))]^2\leq\alpha$.
+
+The class $\mathcal C$ is compact by Arzelà–Ascoli and closedness of every condition in (84.1). Choose a fixed dense sequence $(U_s)_{s\geq1}$ in it. For the current finite vector, write $\mathcal Q_m(U)=(Q_U(k))_k$. The resolvent identity and common operator floor imply
+
+$$
+|Q_U(k)-Q_V(k)|\leq k^2(g+k^2)^{-2}\|U-V\|_\infty.
+$$
+
+Thus $\mathcal Q_m$ is continuous, $S_m=\mathcal Q_m(\mathcal C)$ is compact, and $d_m(z)=\operatorname{dist}_\infty(z,S_m)$ is continuous. For every data vector $z$, return the first $U_s$ such that
+
+$$
+\|\mathcal Q_m(U_s)-z\|_\infty<d_m(z)+\delta.
+\tag{84.27}
+$$
+
+Density guarantees existence; the inequalities define Borel sets, so the first-index rule is Borel. On (84.26), $d_m(z)\leq3\delta$ and $\|\mathcal Q_m(U_s)-\mathcal Q_m(U)\|_\infty<7\delta$. Lemma 84.3 gives
+
+$$
+\begin{aligned}
+\|U_s-U\|_\infty
+&\leq C_0m^{-\gamma}+7C_0m e^{-(D-\beta)m}\\
+&\leq8C_0m^{-\gamma}=Bm^{-\gamma}\leq\varepsilon.
+\end{aligned}
+\tag{84.28}
+$$
+
+Here $m^{\gamma+1}e^{-3m}\leq m^2e^{-3m}\leq1$ for $m\geq1$, and (84.22)–(84.23) give the last inequality. This proves the uniform risk bound. The total shot count is the deterministic integer $\ell n$, with
+
+$$
+\ell n\leq C_\alpha m e^{2Dm}\log(C_\alpha m)\leq e^{C'_\alpha m},
+\qquad m\leq2LR.
+\tag{84.29}
+$$
+
+This proves the required cap, with constants independent of $A$ and $\varepsilon$. Every age was fixed before observations and lies strictly below $A$. The unrestricted fitting rule and exact ages are used only to establish shot complexity. $\square$
+

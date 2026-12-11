@@ -1,0 +1,68 @@
+{
+  "supplied/appendix-ready-proof.txt": {
+    "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/heat-joint-maximum-age-audit/appendix-ready-proof.txt",
+    "bytes": 17575,
+    "sha256": "064f06d6afacf5502fa48810e29aa85edb7bbac35ddd8ce71cdfbab3a289ef5e"
+  },
+  "supplied/audit.txt": {
+    "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/heat-joint-maximum-age-audit/audit.txt",
+    "bytes": 11158,
+    "sha256": "271fc8361986a48e49fd111afb7d527d02be337b2b8ba78ada710c6529917c9e"
+  },
+  "supplied/source-identities.json": {
+    "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/heat-joint-maximum-age-audit/source-identities.json",
+    "bytes": 1759,
+    "sha256": "255d301c247b1f49c2052f8579a477c52043b90fe0e93568daf3b5dd35e8c850"
+  },
+  "supplied/verification.json": {
+    "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/heat-joint-maximum-age-audit/verification.json",
+    "bytes": 476,
+    "sha256": "907a1fc970d2500fda76838cef92c05b38e084b20362bc00f7d4d1e7d6b2eaf9"
+  },
+  "supplied/pinned-sections-82-83.txt": {
+    "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/heat-joint-maximum-age-audit/pinned-sections-82-83.txt",
+    "bytes": 63960,
+    "sha256": "b17d8b7bd792cfa51136277dcf539d4b42da440a07cbee20f2a227f7a6222d68"
+  },
+  "attributed/heat-joint-maximum-age-minimax.txt": {
+    "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/heat-joint-maximum-age-minimax.txt",
+    "bytes": 4523,
+    "sha256": "1e8fe4b7797a726ded55f1a73da38b78a7a3afd54f48e77fa0d05e4d69e88c00"
+  },
+  "attributed/heat-fixed-maximum-age-upper.txt": {
+    "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/heat-fixed-maximum-age-upper.txt",
+    "bytes": 6781,
+    "sha256": "4bf0d88dc837ef7dcf08f13a3aefdcfccf4cbd93e4b9ecea5074ed61e0e01749"
+  },
+  "framing/theory-volume-template/SKILL.md": {
+    "origin": "/Users/macstudio/omega/trureturing-source-theories/skills/theory-volume-template/SKILL.md",
+    "commit": "ba770bc4521b82e020a0b5950444d17f916e9ef3",
+    "bytes": 11083,
+    "sha256": "bfe72fd7fcdc2b0d086bf91dedc7e3982f228169fda36de43d8addf0de081dbe"
+  },
+  "framing/theory-volume-template/APPEND.md": {
+    "origin": "/Users/macstudio/omega/trureturing-source-theories/skills/theory-volume-template/APPEND.md",
+    "commit": "ba770bc4521b82e020a0b5950444d17f916e9ef3",
+    "bytes": 2810,
+    "sha256": "877b0871a06af1a5a5ab69c833ff3615454414685f13b746a4c6139331a06336"
+  },
+  "framing/theory-volume-template/TEMPLATE.md": {
+    "origin": "/Users/macstudio/omega/trureturing-source-theories/skills/theory-volume-template/TEMPLATE.md",
+    "commit": "ba770bc4521b82e020a0b5950444d17f916e9ef3",
+    "bytes": 3918,
+    "sha256": "e10b6c593bca364fe2720211fdea3db131a2119f5b322bc9e8d0d40ad92acb7a"
+  },
+  "framing/codex-theory-ingest/SKILL.md": {
+    "origin": "/Users/macstudio/omega/trureturing-source-theories/skills/codex-theory-ingest/SKILL.md",
+    "commit": "ba770bc4521b82e020a0b5950444d17f916e9ef3",
+    "bytes": 1224,
+    "sha256": "67cbfe92b19a000764f41f6af54d0ee0011d4d62e80df65ec4940a3bab17d221"
+  },
+  "pinned/source.toml": {
+    "origin": "/Users/macstudio/omega/trureturing-source-theories/Meta/Digestion/backfill/zero-net-control-and-heat-spectral-inversion-continuation-ii/source.toml",
+    "commit": "ba770bc4521b82e020a0b5950444d17f916e9ef3",
+    "bytes": 254,
+    "lines": 5,
+    "sha256": "1f261866e0a7a4d6643b68eb4e80c4ecad8220f6bee371d62cad6551b8f8a3d7"
+  }
+}

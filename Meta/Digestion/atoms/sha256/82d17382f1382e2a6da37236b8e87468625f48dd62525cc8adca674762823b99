@@ -1,0 +1,37 @@
+**Lemma 84.4 (Weighted conditional-exponential quantiles).** For any $A>0$, $k\geq k_0$ and integer $n\geq1$, put
+
+$$
+\begin{aligned}
+w_k&=1-e^{-k^2A},\qquad u_i=(i-\tfrac12)/n,\\
+t_{k,i}&=-k^{-2}\log(1-w_ku_i),\qquad i=1,\ldots,n.
+\end{aligned}
+\tag{84.19}
+$$
+
+Every $t_{k,i}$ lies strictly in $(0,A)$. Take one fresh binary shot with packet $f$ at each of these deterministic ages, and let
+
+$$
+z_k=\frac{w_k}{n}\sum_{i=1}^nX_{k,i}.
+$$
+
+Uniformly over $U\in\mathcal C$,
+
+$$
+\begin{aligned}
+|\mathbb E_Uz_k-Q_U(k)|&\leq n^{-1}+e^{-k^2A},\\
+\mathbb P_U\{|z_k-\mathbb E_Uz_k|>\delta\}&\leq2e^{-2n\delta^2},\qquad\delta>0.
+\end{aligned}
+\tag{84.20}
+$$
+
+Proof. The ages are midpoint quantiles of $\operatorname{Exp}(k^2)$ conditioned on $T\leq A$, whose distribution function is $(1-e^{-k^2t})/w_k$. Since $e^{-k^2A}<1-w_ku_i<1$, the strict age assertion follows. Spectral calculus for $A_U\geq0$ shows that $p_U(t,f)$ is nonincreasing and lies in $[0,1]$. Its composition with the conditional quantile has total variation at most one. Its integral on $(0,1)$ and midpoint average lie between the left and right uniform sums, whose difference is at most $1/n$. After multiplication by $w_k$, the quadrature bias is still at most $1/n$.
+
+The full Abel mean is exactly
+
+$$
+Q_U(k)=\int_0^\infty k^2e^{-k^2t}p_U(t,f)\,dt.
+\tag{84.21}
+$$
+
+The unobserved part after $A$ has absolute value at most $e^{-k^2A}$, proving the bias bound. Fresh outcomes are independent, though their means need not agree. Hoeffding for independent bounded variables, together with $w_k\leq1$, proves the second inequality. Only actual binary observations at (84.19) are supplied to the statistic; the resolvent in $Q_U$ is an analytic identity. $\square$
+

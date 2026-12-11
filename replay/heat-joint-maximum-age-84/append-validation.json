@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "manifest_files_verified": 18,
+  "theory_pin": "ba770bc4521b82e020a0b5950444d17f916e9ef3",
+  "git_blob_sha1": "56130825dd6794bc5aa587b344bfd7cf8c913a73",
+  "base": {
+    "bytes": 168401,
+    "lines": 3698,
+    "sha256": "9d91e6846b9c988da344b9d21bc348a18dd1e4fab38af3c5fdc818954f9d9b87"
+  },
+  "append": {
+    "bytes": 25545,
+    "lines": 448,
+    "sha256": "e6e548ec36447f920f7220a93ba6f04eaf2302d85b9dcd9919388054697bf6c0"
+  },
+  "after_append": {
+    "bytes": 193946,
+    "lines": 4146,
+    "sha256": "a372da8134b134a19adc74afabc982e174d48a7ce0ce1772669bed564ac43860"
+  },
+  "line_limit": 5000,
+  "remaining_lines": 854,
+  "exact_excerpt_and_audit_identity": true,
+  "all_existing_prefix_bytes_preserved": true,
+  "both_final_anchors_retained": true,
+  "addition_only_patch_roundtrip": true,
+  "canonical_ingestion_run": false,
+  "official_capacity_check_run": false,
+  "scope": "Byte identity and in-memory append checks only; no mathematical or kernel verification.",
+  "original_input_files_unchanged": true,
+  "exact_local_pin_equivalence_verified": true,
+  "source_metadata_and_ledger_written": false,
+  "worktrees_created": 0,
+  "lean_invocations": 0,
+  "pro_calls": 0,
+  "delegation": 0,
+  "external_mutations": 0,
+  "portable_zip_crc_and_all_members_verified": true,
+  "archive_members": 19
+}

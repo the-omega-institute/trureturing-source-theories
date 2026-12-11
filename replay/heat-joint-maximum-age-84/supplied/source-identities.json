@@ -1,0 +1,43 @@
+{
+  "theory_commit": "54c867f2c750996f34b751b073f30c39212cb8a3",
+  "repository": "/Users/macstudio/omega/trureturing-source-theories",
+  "manuscript_path": "docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_II.md",
+  "git_blob_sha1": "56130825dd6794bc5aa587b344bfd7cf8c913a73",
+  "manuscript_bytes": 168401,
+  "manuscript_sha256": "9d91e6846b9c988da344b9d21bc348a18dd1e4fab38af3c5fdc818954f9d9b87",
+  "saved_excerpt": {
+    "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/heat-joint-maximum-age-audit/pinned-sections-82-83.txt",
+    "original_first_line": 2340,
+    "original_last_line": 3698,
+    "sha256": "b17d8b7bd792cfa51136277dcf539d4b42da440a07cbee20f2a227f7a6222d68"
+  },
+  "primary_sections_read": [
+    "81.1",
+    "81.2",
+    "82.1",
+    "82.2",
+    "82.6",
+    "82.7",
+    "82.8",
+    "83.1",
+    "83.2",
+    "83.3",
+    "83.4",
+    "83.5",
+    "83.6",
+    "83.7"
+  ],
+  "inputs": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/heat-joint-maximum-age-minimax.txt",
+      "bytes": 4523,
+      "sha256": "1e8fe4b7797a726ded55f1a73da38b78a7a3afd54f48e77fa0d05e4d69e88c00"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/heat-fixed-maximum-age-upper.txt",
+      "bytes": 6781,
+      "sha256": "4bf0d88dc837ef7dcf08f13a3aefdcfccf4cbd93e4b9ecea5074ed61e0e01749"
+    }
+  ],
+  "method": "Independent ordinary mathematical audit of supplied candidate proofs against exact local Git objects. No Pro answers, delegation, Lean, build, worktree, network request, or external mutation."
+}
