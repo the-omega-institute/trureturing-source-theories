@@ -1,0 +1,67 @@
+**Proposition 1180.1 (VI 491 plus VI Theorem 525.1).** Group the head by
+trace sign and erase the whole tail into a distinct third flag. This
+environmental CPTP map has dimension at most three and satisfies
+
+$$
+e_T\ge e-C_H-\ell_U=\sum_{i\in H}|\tau_i|+z_U\ge0,
+\qquad \delta\ge\delta_U\ge0. \tag{1180.1}
+$$
+
+Proof. The head bound is (1178.1); the output tail is exactly
+$(a p_U,b q_U)$ with the displayed recomputed return. Direct-sum logarithms give
+
+$$
+\begin{aligned}
+D(A_U\Vert B_U)&=aD(A_U/a\Vert B_U/b)+a\log(a/b),\\
+D(a p_U\Vert b q_U)&=aD(p_U\Vert q_U)+a\log(a/b).
+\end{aligned}
+$$
+
+The tail removes exactly $\delta_U$, and head groups add nonnegative DPI
+defects as in (1179.3). This is precisely the unequal-weight cancellation
+of VI 525.1, combined with VI's binary head record. $\square$
+
+For the strict input of Corollary 1179.1, its conclusion follows if
+
+$$
+\frac{C_H+\ell_U}{\sqrt\Delta}
+\le\sqrt{6+\eta}-\sqrt{s}\sqrt{1-\delta/\Delta}. \tag{1180.2}
+$$
+
+The signed $\ell_U$, and hence $C_H+\ell_U$, can be negative; VI
+Proposition 526.1 already exhibits this phenomenon. For a simpler bound,
+let $y_U=\operatorname{Tr}[(L\otimes I)B_U]$ and let $\mathcal R_U$ be
+the ordinary Petz channel of the normalized reference $B_U/b$, completed
+off $\operatorname{supp}q_U$ by a reset. Set
+$q_{\rm err}=\|A_U/a-\mathcal R_U(p_U)\|_1$. Then
+
+$$
+\ell_U\le b_U:=\min\{f_U,\ a q_{\rm err},\ 2\min(a,y_U)\},
+\qquad 0\le C_H+b_U\le e. \tag{1180.3}
+$$
+
+Indeed $z_U\ge0$ and $f_U\le a+y_U$, $z_U\ge|a-y_U|$ give two bounds.
+For the decoder bound, $B_U$ is supported on
+$\operatorname{supp}q_U\otimes E_U$. Supported root cancellation gives
+
+$$
+\mathcal R_U(b\sqrt{q_U}L\sqrt{q_U})=\bigoplus_{i\in U}Y_i.
+$$
+
+It also maps $a p_U$ to $a\mathcal R_U(p_U)$, so contraction and the
+triangle inequality give $f_U\le z_U+a q_{\rm err}$. This reuses exactly
+VI 525.1's local decoder argument and imposes no decoder condition on the
+head. Since $b_U\le f_U$ and $C_H\le e-f_U$, (1180.3) follows.
+Consequently the fully explicit sufficient test
+
+$$
+\frac{C_H+b_U}{\sqrt\Delta}
+\le\sqrt{6+\eta}-\sqrt{s}\sqrt{1-\delta_U/\Delta} \tag{1180.4}
+$$
+
+spends just the known tail debit. No theorem says every strict pair admits
+such a split. If $a=0<b$, keep the reference-only tail in the physical
+pair: its old and new residuals are negative semidefinite with the same
+trace, so $\ell_U=\delta_U=0$, without defining $p_U$. If $b=0$, support
+containment also gives $a=0$ and that whole sector may be omitted.
+

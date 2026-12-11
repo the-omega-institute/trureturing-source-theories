@@ -1,0 +1,31 @@
+## 1179. Two flags with the actual entropy debit
+
+VI Lemma 521.1 gives, for any target $s>0$ and signed $\ell=e-e_T$,
+
+$$
+(e_T^2-s\Delta_T)-(e^2-s\Delta)=s\delta-2e\ell+\ell^2.
+\tag{1179.1}
+$$
+
+For a bound $e_T\ge e-h\ge0$, its guaranteed surplus satisfies
+
+$$
+e_T^2-s\Delta_T\ge e^2-s\Delta+s\delta-2eh+h^2.
+\tag{1179.2}
+$$
+
+This lower bound can be less conservative than a threshold based only on
+a prescribed input margin. Those two sufficient tests are not asserted to
+be equivalent. In particular, with $h=C$, (1179.2) applies since $C\le e$.
+For the two-flag channel its debit is the exact quantity
+
+$$
+\delta=\sum_g\left[\sum_{i\in g}D(A_i\Vert B_i)-D(A_g\Vert B_g)\right]\ge0.
+\tag{1179.3}
+$$
+
+For each group, normalize its entire input and output by their respective
+total source and reference masses. DPI applies to this normalized pair;
+the unequal scalar mass terms cancel. Thus (1179.3) never uses DPI on an
+incorrectly normalized subdensity pair.
+

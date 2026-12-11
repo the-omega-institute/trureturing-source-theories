@@ -1,0 +1,58 @@
+{
+  "title": "Ordinary Petz block defects, actual entropy debit and source/return separation",
+  "sections": "XXII 1177–1183",
+  "base_commit": "2b72a7ee524375cf8f0540b9518b004012c694d9",
+  "source_id": "ordinary-petz-marginal-noise-and-boundary-testing-continuation-xxii",
+  "manuscript": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XXII.md",
+  "appendix_sha256": "4eb25102007c02d3a6cd224562c6658b4dbb46a34fa1299e413c7c98e974e048",
+  "inputs": {
+    "petz-score-only/proof.txt": {
+      "sha256": "e2c5c844b888c84b358b73e1d6fd98e7e24fa106b496e3b6f71f895f9558200b",
+      "bytes": 24070
+    },
+    "petz-score-only/replay.py": {
+      "sha256": "ae2907e8d17c4ad5a82b5ae717aa499bae948588dc0c68dca3d3179d75417c50",
+      "bytes": 5094
+    },
+    "petz-score-audit/review.txt": {
+      "sha256": "697e168af3f7ffbfbd215c62acdb6f216d6d2f41f3e23f507b266704264e1690",
+      "bytes": 19493
+    },
+    "petz-score-audit/replay.py": {
+      "sha256": "e66165252be116f94691a2010d87a1dca8290c0dd2a373e6a4bbf1a51b4248b7",
+      "bytes": 13543
+    },
+    "petz-publication-prep/appendix.md": {
+      "sha256": "4eb25102007c02d3a6cd224562c6658b4dbb46a34fa1299e413c7c98e974e048",
+      "bytes": 21405
+    },
+    "petz-publication-prep/replay.py": {
+      "sha256": "d6e3f695cbc86b93d406b8480a4f496c479cd166ecff67c649a589f7a03d05a4",
+      "bytes": 12288
+    }
+  },
+  "roles": {
+    "physical_fixture": "petz-score-only author",
+    "independent_mathematical_and_prior_overlap_audit": "petz-score-audit reviewer",
+    "attribution_corrected_appendix_and_portable_replay": "petz-publication-prep author",
+    "publication_and_native_validation": "single publication owner"
+  },
+  "antecedents": {
+    "VI 491.1–491.2": "basic binary trace cut, arbitrary block dimensions and supported singular data",
+    "VI 521.1": "signed surplus identity",
+    "VI 525.1": "unequal-mass correlated-tail debit and local decoder bound",
+    "IV 366–370": "score/recovery distinction and reverse benchmark transport"
+  },
+  "replay": {
+    "command": "python3 -B replay.py",
+    "dependencies": [
+      "sympy",
+      "python-flint"
+    ],
+    "assertions_required": true,
+    "precision_bits": 256,
+    "network": false,
+    "file_writes": false
+  },
+  "scope": "Inherited cap-two corollary; sharp coefficient for the specified sign encoder; conditional two/three-flag actual-debit criteria; fixed-encoder source/actual-return reverse-deficiency lower bound. No general above-six seed, no uniform strict-excess compression, no all-encoder obstruction, no Lean or official acceptance."
+}

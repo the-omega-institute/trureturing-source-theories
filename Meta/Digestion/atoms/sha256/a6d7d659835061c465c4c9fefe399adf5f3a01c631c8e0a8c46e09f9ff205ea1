@@ -1,0 +1,11 @@
+## 1178. The inherited two-flag bound and its sharp defect fixture
+
+Suppose $E=\bigoplus_iE_i$, $\rho=\bigoplus_iA_i$ and
+$\sigma=\bigoplus_iB_i$, with arbitrary finite block dimensions. Define
+
+$$
+Y_i=\sqrt{B_i}(L\otimes I_{E_i})\sqrt{B_i},\quad F_i=A_i-Y_i,\quad
+\tau_i=\operatorname{Tr}F_i,\quad
+c_i=\|F_i\|_1-|\tau_i|,\quad C=\sum_i c_i.
+$$
+

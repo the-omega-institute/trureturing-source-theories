@@ -1,0 +1,12 @@
+## 1182. Qualified near-flag stability
+
+Let $\Pi$ pinch an arbitrary physical pair in an environmental orthogonal
+decomposition, and put $\bar\rho=\Pi\rho$, $\bar\sigma=\Pi\sigma$.
+They have the same actual $P,Q,L$, and support domination survives
+pinching. Define $\bar Y,\bar e,\bar C$ from this pair and set
+
+$$
+a_0=\|(\sqrt\sigma-\sqrt{\bar\sigma})\sqrt W\|_2,\qquad
+\xi=\|\rho-\bar\rho\|_1+2a_0.
+$$
+
