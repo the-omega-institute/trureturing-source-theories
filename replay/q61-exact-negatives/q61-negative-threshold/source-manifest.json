@@ -1,0 +1,92 @@
+{
+  "theory_pin": "18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5",
+  "source_checks": [
+    {
+      "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md",
+      "bytes": 374282,
+      "sha256": "70ea8b7ef25bdcb8397f6a369b430d0ef380583718a09582b3857ba3666f91e9"
+    },
+    {
+      "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_IV.md",
+      "bytes": 320725,
+      "sha256": "f86cb5c9fb1a7b2188d387e5b2709f48b43d05c4881bdafc48f659e8d830e194"
+    },
+    {
+      "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_V.md",
+      "bytes": 162147,
+      "sha256": "192e15c023052320b60d27f7bc501694f4ac5cfe56600fe51b89a6fa1b4d2031"
+    },
+    {
+      "path": "replay/q61-206/arxiv-v1.html",
+      "bytes": 676204,
+      "sha256": "584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543"
+    }
+  ],
+  "original_q61_html_text": "id=\"S6.Thmlemma1\" class=\"ltx_theorem ltx_theorem_quest\"> Question 6.1 . Does there exist an algorithm that takes as input two primitive graphs G , H G,H , and a payoff function P : \u2130 G \u00d7 \u2130 H \u2192 \u211a \u2061 ( 2 ) P:\\mathcal{E}_{G}\\times\\mathcal{E}_{H}\\to\\mathbb{Q}(\\sqrt{2}) , and outputs an \u201cexact value\u201d for V \u2061 ( G , H , P ) V(G,H,P) in finite time? Is V \u2061 ( G , H , P ) \u2208 \u211a \u2061 ( 2 ) V(G,H,P)\\in\\mathbb{Q}(\\sqrt{2}) ? ",
+  "predecessor": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-unrestricted/proof.txt",
+      "sha256": "e19b32248c0813391f7e38edeaf43038572ee71c697a96b365edbdbefd60a446",
+      "bytes": 27104
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-unrestricted/replay.py",
+      "sha256": "189ca8839ef7fcac9cb83b5319b602951c5588aaa9aa3476b08e4c14e7f981a2",
+      "bytes": 12721
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-cap-audit/audit.txt",
+      "sha256": "c7c914f91b78d058c5159582695ca6fa4390d1d80667c577395686b20bec679a",
+      "bytes": 16754
+    }
+  ],
+  "authorship": "Current worker derived the certificates and proofs; same-worker exact replay, not an independent review.",
+  "precedents": [
+    "Meyerovitch and Young arXiv:2603.21449v1: original offline game and Question 6.1; rational-payoff theorem is already in that paper.",
+    "Theory 203,206,208: actual row maps, preparation/loop/start transfer",
+    "Theory 213: original strict chamber and both-index Y convention",
+    "Theory 214-215: affine-column universal Bellman method and 46-edge Y word",
+    "q61-unrestricted and q61-cap-audit: all-toll closed-zero-cap criterion; high-toll negative bracket and all-endpoint word product"
+  ],
+  "scope": "New exact negative threshold/value subfamilies, including the prior high-toll native witness. Original unrestricted Q6.1 remains open here.",
+  "external_priority_claim": false,
+  "live_version_claim": false,
+  "pro_invocations": 0,
+  "delegations": 0,
+  "lean_builds": 0,
+  "repository_writes": 0,
+  "artifacts": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-negative-threshold/proof.txt",
+      "sha256": "02e2a30ed91c2798b45bc29b06a70575b4877914f2a2ddce36ad9f56bca9162f",
+      "bytes": 23362
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-negative-threshold/verify.py",
+      "sha256": "681f2bb22d70946c154b45d4310471f5745f9be087cecf45a3b9f2ab107c30df",
+      "bytes": 15644
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-negative-threshold/native-certificate.json",
+      "sha256": "fb3ceec5112d18f24d3c3d1972173f86d33cffb30a6f66cd23aebd059e02c94d",
+      "bytes": 161811
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-negative-threshold/six-edge-certificate.json",
+      "sha256": "5c1c8667463b512b21db726a2d60407f92fe297b187a861cd75e6bb3bed120cc",
+      "bytes": 28723
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-negative-threshold/replay-output.json",
+      "sha256": "46b495bf6f968ffc1deae12b03f780b2053a253d4935996fd64b41572bba3b72",
+      "bytes": 11866
+    }
+  ],
+  "verification": {
+    "command": "python3 -B verify.py",
+    "exit_code": 0,
+    "repeat_from_different_cwd": "byte-identical stdout",
+    "same_worker_not_independent_review": true
+  },
+  "cleanup": "Removed seven exploratory scripts/output files; no worktree or Python bytecode created. Retained final proof, static certificates, standalone verifier, observed replay and source hashes."
+}

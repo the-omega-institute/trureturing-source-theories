@@ -1,0 +1,116 @@
+{
+  "format": "q61-exact-negatives-essential-packet-v1",
+  "files": [
+    {
+      "path": "q61-negative-threshold/proof.txt",
+      "bytes": 23362,
+      "sha256": "02e2a30ed91c2798b45bc29b06a70575b4877914f2a2ddce36ad9f56bca9162f",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-negative-threshold/proof.txt",
+      "unchanged": true
+    },
+    {
+      "path": "q61-negative-threshold/verify.py",
+      "bytes": 15644,
+      "sha256": "681f2bb22d70946c154b45d4310471f5745f9be087cecf45a3b9f2ab107c30df",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-negative-threshold/verify.py",
+      "unchanged": true
+    },
+    {
+      "path": "q61-negative-threshold/native-certificate.json",
+      "bytes": 161811,
+      "sha256": "fb3ceec5112d18f24d3c3d1972173f86d33cffb30a6f66cd23aebd059e02c94d",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-negative-threshold/native-certificate.json",
+      "unchanged": true
+    },
+    {
+      "path": "q61-negative-threshold/six-edge-certificate.json",
+      "bytes": 28723,
+      "sha256": "5c1c8667463b512b21db726a2d60407f92fe297b187a861cd75e6bb3bed120cc",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-negative-threshold/six-edge-certificate.json",
+      "unchanged": true
+    },
+    {
+      "path": "q61-negative-threshold/replay-output.json",
+      "bytes": 11866,
+      "sha256": "46b495bf6f968ffc1deae12b03f780b2053a253d4935996fd64b41572bba3b72",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-negative-threshold/replay-output.json",
+      "unchanged": true
+    },
+    {
+      "path": "q61-negative-threshold/source-manifest.json",
+      "bytes": 5092,
+      "sha256": "5d14c8c70d927d808fd3df6eca1923e7845e28c689bf6c96d218bedd921cb306",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-negative-threshold/source-manifest.json",
+      "unchanged": true
+    },
+    {
+      "path": "q61-negative-audit/audit.txt",
+      "bytes": 15953,
+      "sha256": "30493c3eb9b9e831d973391d013967f36f8f414c12b9cb59f0c9438effa36efa",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-negative-audit/audit.txt",
+      "unchanged": true
+    },
+    {
+      "path": "q61-negative-audit/independent_check.py",
+      "bytes": 17763,
+      "sha256": "e3912ec7c2e9150c0e138168d1d3b6db38a67ff9ece546bfa63b363ce3bd0e9d",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-negative-audit/independent_check.py",
+      "unchanged": true
+    },
+    {
+      "path": "q61-negative-audit/independent-replay.json",
+      "bytes": 262692,
+      "sha256": "dd7260f295ea3f55603e25ebcec5473cd2eb5d2dbd0b49f84ad2e51e6dc2bb0d",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-negative-audit/independent-replay.json",
+      "unchanged": true
+    },
+    {
+      "path": "q61-negative-audit/evidence-manifest.json",
+      "bytes": 5140,
+      "sha256": "53f0b83b400657cf3f58a0769f0d707d6e8e64b3154ce4000f047cbf901fea03",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-negative-audit/evidence-manifest.json",
+      "unchanged": true
+    },
+    {
+      "path": "q61-negative-audit/immutable-sources.json",
+      "bytes": 996,
+      "sha256": "75f6377ad21cc9152f310daeaea65c2eccbf7aa319cb66245363efd8bbd1c805",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-negative-audit/immutable-sources.json",
+      "unchanged": true
+    },
+    {
+      "path": "q61-negative-audit/immutable-source-extracts.txt",
+      "bytes": 40899,
+      "sha256": "f0ebc7694ebcdfe6fa6ad7832ba8ec879de049036725b00625d9af47a5baac4a",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-negative-audit/immutable-source-extracts.txt",
+      "unchanged": true
+    }
+  ],
+  "omitted_duplicates": [
+    {
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-negative-audit/author-replay.json",
+      "same_as": "q61-negative-threshold/replay-output.json",
+      "sha256": "46b495bf6f968ffc1deae12b03f780b2053a253d4935996fd64b41572bba3b72"
+    }
+  ],
+  "additional_preparation_files": [
+    "source-receipt.json",
+    "accepted-source-extracts.txt"
+  ],
+  "portable_layout": "The two original sibling directory names preserve independent_check.py relative inputs without any code edits.",
+  "historical_receipts": "Original manifests retain historical absolute paths; this manifest lists actual included files.",
+  "publication_destination": "replay/q61-exact-negatives/",
+  "no_discovery_code": true,
+  "preparation_files": [
+    {
+      "path": "source-receipt.json",
+      "bytes": 4811,
+      "sha256": "1c121439420c323b8abe8bb43f7eb89138166cf1fd66ef6047bdc3026f5c28f2"
+    },
+    {
+      "path": "accepted-source-extracts.txt",
+      "bytes": 22977,
+      "sha256": "f6dbaf31a1b9c3cd14b8861285674b3ec19386ef936d29bf296dd89877583383"
+    }
+  ]
+}

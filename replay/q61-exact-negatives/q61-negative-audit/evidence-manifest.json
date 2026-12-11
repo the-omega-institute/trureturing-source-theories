@@ -1,0 +1,109 @@
+{
+  "PASS": true,
+  "theory_pin": "18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5",
+  "inputs": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-negative-threshold/proof.txt",
+      "bytes": 23362,
+      "sha256": "02e2a30ed91c2798b45bc29b06a70575b4877914f2a2ddce36ad9f56bca9162f"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-negative-threshold/verify.py",
+      "bytes": 15644,
+      "sha256": "681f2bb22d70946c154b45d4310471f5745f9be087cecf45a3b9f2ab107c30df"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-negative-threshold/native-certificate.json",
+      "bytes": 161811,
+      "sha256": "fb3ceec5112d18f24d3c3d1972173f86d33cffb30a6f66cd23aebd059e02c94d"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-negative-threshold/six-edge-certificate.json",
+      "bytes": 28723,
+      "sha256": "5c1c8667463b512b21db726a2d60407f92fe297b187a861cd75e6bb3bed120cc"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-negative-threshold/replay-output.json",
+      "bytes": 11866,
+      "sha256": "46b495bf6f968ffc1deae12b03f780b2053a253d4935996fd64b41572bba3b72"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-unrestricted/proof.txt",
+      "bytes": 27104,
+      "sha256": "e19b32248c0813391f7e38edeaf43038572ee71c697a96b365edbdbefd60a446"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-unrestricted/replay.py",
+      "bytes": 12721,
+      "sha256": "189ca8839ef7fcac9cb83b5319b602951c5588aaa9aa3476b08e4c14e7f981a2"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-cap-audit/audit.txt",
+      "bytes": 16754,
+      "sha256": "c7c914f91b78d058c5159582695ca6fa4390d1d80667c577395686b20bec679a"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-negative-audit/audit.txt",
+      "bytes": 15953,
+      "sha256": "30493c3eb9b9e831d973391d013967f36f8f414c12b9cb59f0c9438effa36efa"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-negative-audit/independent_check.py",
+      "bytes": 17763,
+      "sha256": "e3912ec7c2e9150c0e138168d1d3b6db38a67ff9ece546bfa63b363ce3bd0e9d"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-negative-audit/independent-replay.json",
+      "bytes": 262692,
+      "sha256": "dd7260f295ea3f55603e25ebcec5473cd2eb5d2dbd0b49f84ad2e51e6dc2bb0d"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-negative-audit/author-replay.json",
+      "bytes": 11866,
+      "sha256": "46b495bf6f968ffc1deae12b03f780b2053a253d4935996fd64b41572bba3b72"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-negative-audit/immutable-sources.json",
+      "bytes": 996,
+      "sha256": "75f6377ad21cc9152f310daeaea65c2eccbf7aa319cb66245363efd8bbd1c805"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-negative-audit/immutable-source-extracts.txt",
+      "bytes": 40899,
+      "sha256": "f0ebc7694ebcdfe6fa6ad7832ba8ec879de049036725b00625d9af47a5baac4a"
+    }
+  ],
+  "runs": [
+    {
+      "command": "python3 -B /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-negative-threshold/verify.py > author-replay.json",
+      "exit_code": 0,
+      "byte_identical_to_author_replay": true
+    },
+    {
+      "command": "python3 -B independent_check.py > independent-replay.json",
+      "exit_code": 0
+    }
+  ],
+  "exact_cross_comparisons_passed": true,
+  "all_twelve_starts_checked": true,
+  "artifacts_unchanged": true,
+  "cleanup": {
+    "removed_temporary_source_snapshots": [
+      "MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.txt",
+      "MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_IV.txt",
+      "MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_V.txt",
+      "arxiv-v1.html"
+    ],
+    "new_worktrees": 0,
+    "python_bytecode_created": false
+  },
+  "constraints": {
+    "remote_writes": 0,
+    "lean_runs": 0,
+    "Pro_invocations": 0,
+    "delegations": 0,
+    "author_code_imports_in_independent_checker": 0
+  }
+}

@@ -1,0 +1,298 @@
+INDEPENDENT REVIEW: APPROVE BOTH RESTRICTED EXACT-NEGATIVE FAMILIES
+
+Reviewed object:
+  ../q61-negative-threshold/proof.txt
+  SHA256 02e2a30ed91c2798b45bc29b06a70575b4877914f2a2ddce36ad9f56bca9162f
+Theory source pin:
+  18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5
+
+Verdict
+
+YES. On BOTH displayed closed domains, the original eleven-edge primitive
+game has the claimed exact negative ASYMPTOTIC optimized value. Alice's
+periodic tails attain that value against Bob's whole legal responding walk,
+with all nine Bob transitions, all twelve independent prescribed/free
+start conventions, both endpoints free, and every edge charged duration one.
+The proof gives the stated nV-3 <= H_n <= nV+1 for every integer n>=0.
+This does not assert H_n=nV, or optimality of every finite period prefix.
+No material mathematical defect or required correction was found.
+
+Write s=sqrt(2)>0, t_c=1/4+2s/15 and r_c=1/5. The approved domains are:
+
+ N: |t-t_c|,|r-r_c| <= 1/10000; b=18/23;
+    99/2000 <= v <= 21/400.
+    V_N=(1/23-v)/46, with exact range
+    [-83/423200, -277/2116000].
+    At v=1/20, V_N=-3/21160. Thus the LOWER endpoint of the earlier
+    strict-negative bracket is indeed the exact optimized value.
+
+ S: 199/300 <= t <= 2/3; 7/15 <= r <= 19/40;
+    149/200 <= b <= 151/200; 33/50 <= v <= 67/100.
+    V_S=(t-r-1/3)/6, with exact range [-29/1200,-1/45].
+
+All tolls are positive and strictly below their own angles on both domains.
+All 23 strict comparisons in source (213.3), at ell=1/3, hold throughout N.
+S is a box for the same literal game, not a box inside that rotation chart:
+throughout S, t-r<=1/5<33/50<=v, violating its condition v<t-r.
+The author's explicit qualification about (213.3) is necessary and correct.
+
+Independent method and actual replay
+
+1. I inspected verify.py, then ran it with ordinary Python and assertions
+   enabled, with -B and cwd set to THIS audit directory. Exit status: 0.
+   Its stdout is author-replay.json, byte-identical to the author's
+   replay-output.json, SHA256
+   46b495bf6f968ffc1deae12b03f780b2053a253d4935996fd64b41572bba3b72.
+
+2. I wrote independent_check.py without importing verify.py, any discovery
+   code, or any precursor checker. It independently reconstructs every
+   physical matrix from the displayed local formula and both-index Y
+   permutation. Quad.sign uses integer isqrt on cleared-denominator
+   coefficients; it does not reuse the author's rational-square order code.
+   All arithmetic is Fraction/integer arithmetic in the positive real
+   embedding of Q(sqrt(2)); there are no floating-point decisions.
+
+3. For EACH affine form checked, the independent program evaluates ALL 16
+   endpoint combinations of the four coordinates (N's fixed b produces
+   duplicate vertices), takes their exact min and max, and cross-checks
+   against coefficient-sign extrema. An affine form attains its extrema at
+   a vertex of a real box, so these checks prove whole-domain inequalities;
+   they are not trajectory samples substituted for a universal proof.
+   The program checks every stored slack coefficient and minimum, every
+   column, every record, and the exact domain/rate against the written
+   theorem, as well as the origin recipes and every Appendix A dominator
+   and path. It independently searches for lower-period predecessors that
+   dominate all other predecessors on the whole box, without trusting a
+   construction seed for those comparisons.
+
+4. Command:
+     python3 -B independent_check.py > independent-replay.json
+   Exit status: 0. PASS=true. This output records all 552 upper slacks,
+   their exact minimum/maximum, all raw physical prefix rows and their
+   predecessors, period identities, exact threshold contacts, the native
+   product/cycles/closed path, and supplementary finite-horizon checks.
+   The supplementary checks exhaust all eleven Alice letters for n=0..6
+   at the native point and the all-irrational S example, for ALL twelve
+   starts. These checks support implementation consistency; the universal
+   theorem is justified by the argument below, not by those finite horizons.
+
+Why the certificate bounds the OPTIMIZED original game
+
+References: proof.txt lines 59-137, 182-221; independent_check.py functions
+critical, extrema, family; pinned source (214.9)-(214.15), (215.4)-(215.5).
+
+The conditional row update T_e(S)_j=min_i(S_i+M_e(i,j)) is exactly the
+dynamic program for a WHOLE Bob walk. Intermediate coordinates represent
+every possible current Bob endpoint. Alice's word is fixed before this
+minimization. Taking a minimum over final j implements the required free
+Bob terminal; Alice's outer maximum is taken only after this evaluation.
+Singular starts have one finite zero and two infinities; free start is the
+zero row. No update observes or restarts Bob's realized state.
+
+For every column j and critical letter e, the listed D_e(j) is ONE column
+valid simultaneously for all three incoming indices i. A listed path
+i->k->l has cost M_e(i,k)+R(k,l)+c_j(l) <= lambda+c_D(i).
+Since A_e c_j is the MINIMUM over all such paths, the implication is
+
+  A_e c_j <= listed path cost <= lambda*1+c_D.
+
+This is the correct UPPER direction. The paths need not minimize. Minima
+are associated with the SAME incoming Bob coordinate, giving
+
+  Phi(T_eR S)=max_j min_i(S_i+(A_e c_j)_i)
+             <= lambda+max_j min_i(S_i+c_D_e(j)(i))
+             <= lambda+Phi(S),
+  Phi(S)=max_j min_i(S_i+c_j(i)).
+
+The zero column and coordinate upper bound 1/3 give
+min S<=Phi(S)<=min S+1/3, also at singular starts. Iteration therefore
+bounds EVERY critical-pair word, with one boundary constant. There is no
+interchange of max/min, coordinate-specific dominator, finite-reachability
+assumption, or inference that these columns preserve exact scores of all
+words. The all-word upper bound supplies the part a selected period alone
+could not prove.
+
+The original matrices have exactly four critical and five preparation
+A->B edges, one R:B->A, one L:A->A. The original Alice adjacency is
+[[1,9],[1,0]], with positive square [[10,9],[1,9]]; Bob's 3x3 adjacency is
+all ones. All 99 payoffs remain. Each preparation has every entry <=-7
+(in fact the exact maximum is -195/23 on N and -2549/300 on S).
+Hence U<=L, and UR<=LL: for an upper bound on the pair minimum, the
+legal path through k=j with R(j,j)=0 already suffices. Replacing an
+internal UR by LL preserves length two and Alice endpoints; replacing a
+last unmatched U by L preserves length one and uses the free terminal.
+Every original word is dominated by a core word at the SAME horizon and
+initial states. Reverse word inclusion proves equality of optimized scores.
+
+For the opposite comparison L<=M_X- R, a single expensive path would be
+invalid. BOTH checkers instead check ALL 27 paths, each with cost >=-1.
+Replacing q loops by X-R therefore raises every conditional endpoint
+score while adding q physical edges. If Alice starts at B, process her
+initial R into S' (delta=1); otherwise S'=S and delta=0. It is important
+to retain this actual row, not replace it by zero; min S'=0 suffices.
+Complete a final unmatched critical letter by R if necessary (eta=1).
+R preserves the final minimum, including at singular starts. The final
+pair word has 2k=n-delta+eta+q and starts from S'. With lambda=2V<0,
+
+ F(w) <= k lambda+1/3
+      = (n-delta+eta+q)V+1/3
+      <= nV-V+1/3 < nV+1,
+
+since -1/4<V<0 on both boxes. The constant does not grow with the loop
+count. For n=0, H_0=0 directly. R has never been assigned zero duration.
+
+Exact finite arithmetic results
+
+References: proof.txt lines 139-180, 192-199; JSON keys native/six_edge in
+independent-replay.json. The two certificate hashes are respectively
+ fb3ceec5112d18f24d3c3d1972173f86d33cffb30a6f66cd23aebd059e02c94d
+ 5c1c8667463b512b21db726a2d60407f92fe297b187a861cd75e6bb3bed120cc.
+
+ N: 39 columns; 156 distinct (column,letter) records; 468 inequalities.
+    116 exact zero minima; 352 strictly positive minima.
+    Least positive minimum: 2s/45-62294/991875.
+ S: 7 columns; 28 records; 84 inequalities.
+    21 exact zero minima; 63 strictly positive minima.
+    Least positive minimum: 11/900.
+
+Both column sets have exact maximum coordinate 1/3. The N positive
+minimum has the claimed rational-square certificate:
+  8*991875^2-2025*62294^2=12429692100>0.
+No zero or tie is discarded. The least of the 27 loop-path margins is
+1799/6000+4s/45 on N and 541/1800 on S. All 99 payoffs are in [-12,12].
+The independent and author outputs agree on all these statistics and on
+every one of the 23 whole-N chamber minima.
+
+Attainment by actual words and every physical horizon
+
+References: proof.txt lines 223-280 and 301-334; independent_check.py
+affine_step, family, period_details, short_horizons; independent-replay.json
+native.physical_rows, six_edge.physical_rows, concrete_native.
+
+On N, the same 23-pair word already in source (215.6),
+ +---+----+---+----+----,
+uses literal Y-sign/R pairs and has duration D=46. Full three-column
+physical propagation proves T_Q(0,1,0)=(0,1,0)+(1/23-v)*1 on ALL of N.
+There are 414 predecessor-competitor inequalities, including the selected
+branches themselves; 187 have zero minima. The least raw prefix entry,
+including the empty prefix, is -22/69>-1.
+
+On S, Q=(X+R)(X-R)(X-R) has D=6. The independently propagated raw rows
+agree coefficient by coefficient with ALL six rows in proof (20), and
+T_Q(0,0,1)=(0,0,1)+(t-r-1/3)*1 throughout S. All 54 competitors are
+checked; 27 have zero minima. The least raw prefix entry is -2/9>-1.
+The final R genuinely clips the third coordinate as stated.
+
+Each comparison eigenrow E is in {0,1}^3. It need not be physically
+prepared. Actual L from Alice A, or RL from B, sends EVERY allowed Bob
+start to -1*1, at prefix length p=1 or 2, retaining that real cost. Thus
+ E-2*1 <= -1*1 <= E-1*1.
+Monotonicity and additive equivariance propagate this through Q^k and any
+physical prefix Q[1:h]. At n=p+kD+h, 0<=h<D,
+ F(actual prefix Q^k Q[1:h]) >= kG+min T_Q[1:h](E)-2
+                            >= kG-3 >= nV-3,
+because G=DV and V<0. The cases n<p are the empty word or initial R,
+of score zero. Free Alice start takes the maximum of the A/B optima, so
+all twelve conventions follow. These specified eventually periodic words
+attain V as a limiting rate, with no imposed Bob boundary state.
+
+At (t_c,r_c,18/23,1/20), independent singular-start multiplication gives
+  Q=(1/460)*[[-3,457,-3],[-463,-3,-463],[-3,457,-3]].
+All eight simple period-cycle means equal -3/460. The replay reconstructs
+and resums a legal closed 46-edge Bob path of that cost. All three
+constant-state physical responses instead cost zero; period diagonals
+are minima over internal paths, not constant-state response costs. This
+matches the earlier cap audit and confirms why whole Bob is essential.
+
+Closed negative thresholds and genuine field inputs
+
+References: proof.txt lines 282-340; independent-replay.json
+closed_negative_threshold_checks. For represented K inputs, domain tests,
+the two output coefficients, and threshold comparisons all terminate.
+
+ N: V>=z iff 1/23-v>=46z.
+    If v=v_0+v_1*s, output ((1/23-v_0)/46,-v_1/46).
+ S: V>=z iff t-r-1/3>=6z.
+    If t=t_0+t_1*s, r=r_0+r_1*s, output
+    ((t_0-r_0-1/3)/6,(t_1-r_1)/6).
+
+The multipliers 46 and 6 are positive; neither inequality reverses.
+The reverse closed comparison V<=z is obtained with <= on the right.
+Equality returns true for both closed comparisons, including negative z.
+No artificial shift of all 99 payoffs or arbitrary new zero threshold is
+used. I checked equality and strict thresholds on both sides at the two
+irrational examples, as well as the exact closed-domain extrema.
+
+The examples in (25)-(26) are correct and lie in their stated domains:
+ N: v=1/20+(s-1)/10000 gives V=-1477/10580000-s/460000<0.
+ S: t=2/3-(s-1)/1000, r=s/3, b=3/4+(s-1)/1000,
+    v=2/3+(s-1)/1000 are all irrational and strictly interior, with
+    V=(1003/18000)(1-s)<0.
+Thus the result genuinely includes irrational payoffs and values; it is
+not merely an application of the original rational-payoff scaling theorem.
+
+Source novelty, provenance, and limits of approval
+
+Theory objects were obtained ONLY by immutable git show PIN:path in the
+shared read-only checkout, with GIT_NO_LAZY_FETCH=1 and
+GIT_OPTIONAL_LOCKS=0. No branch advancement or mutable checkout content
+was used as source authority. The three volumes and pinned v1 HTML exactly
+match the submitted byte lengths and hashes. immutable-sources.json lists
+the full git specifications and SHA256s; immutable-source-extracts.txt
+retains the inspected passages with their ORIGINAL source line numbers.
+
+Continuation V lines 1890-1904, source (214.3)-(214.4), put v near 1/25,
+with largest radius 1/16000. Lines 2096-2107, source (215.1), use the same
+v center with radius 10^-7. N's least v exceeds 1/25+1/16000 by the exact
+positive amount 151/16000. S is farther away. Neither new domain is covered
+by those theorems. Their b-only formulas are NOT valid extrapolations in v.
+
+The universal affine-column method, one-dominator rule, physical-clock
+reductions, actual L/RL entry, and 46-edge word are inherited from the
+cited source, especially (214.9)-(214.17) and (215.4)-(215.7). The new N
+content is the 39-column certificate at the different toll slab, matching
+the previously known word rate and thereby upgrading the former bracket
+to an exact optimized value. The native product at v=1/20 and its mixed
+Bob response were already explicitly in q61-cap-audit/audit.txt lines
+183-207; rediscovering that finite product is not the new theorem.
+
+The new S content is the seven-column whole-game certificate and its
+uniform full box, with the six-edge X period and all-horizon bounds.
+Short single-axis cycles, including three-pair words, are already source
+techniques (for example Continuation IV section 203 and Continuation V
+section 209). I approve the new certified domain/value, not a claim that
+finite periods or affine potentials are new methods. The author makes
+appropriate source-derived attribution and no external priority claim.
+
+The pinned Meyerovitch-Young arXiv:2603.21449v1 HTML, lines 778-795,
+has the whole-Alice/whole-Bob displayed formula (Alice in H, Bob in G);
+the adjacent H/H prose typo does not change it. Lines 807-808 give
+Theorem C for integer payoffs, and line 2226 extends it by rational
+scaling. Lines 2229-2231 ask Q6.1 for ARBITRARY primitive graphs and K
+payoffs. These two restricted-domain results do not answer that general
+algorithm or universal field-membership question. A periodic attaining
+tail also does not identify the particular shift in Q6.2 or prove it
+sofic. I made no live-version or exhaustive external-literature claim.
+
+This is an independent, context-informed ordinary mathematical review
+with a separately written exact checker. It is not Lean/kernel acceptance,
+formal freezing, or an external priority certification. No Pro, delegation,
+remote write, Lean execution, or new worktree was used.
+
+Delivery and cleanup
+
+Durable files in this authorized audit directory:
+ audit.txt                      independent verdict and analytic proof audit
+ independent_check.py           standalone independent exact verifier
+ independent-replay.json        observed PASS result and exact certificates
+ author-replay.json              observed supplied verify.py stdout
+ immutable-sources.json          immutable git object specifications/hashes
+ immutable-source-extracts.txt   relevant pinned passages with source lines
+ evidence-manifest.json          input/output hashes and actual exit results
+
+Full temporary source snapshots used for inspection have been removed
+after retaining hashes and relevant exact extracts. No worktree was created,
+no Python bytecode was generated, and no author/source file was changed.
+Only these authorized durable audit artifacts and the required worker-owned
+atomic result.json/completion.sentinel in the assigned sshx attempt directory
+are published. The runner envelope points directly to this audit.

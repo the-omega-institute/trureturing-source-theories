@@ -1,0 +1,27 @@
+### 217.1. Literal matrices, domains and all-horizon optimized bounds
+
+Write $s=\sqrt2>0$, $K=\mathbb Q(s)$ in its positive real embedding, $t_c=1/4+2s/15$, and $r_c=1/5$. Retain exactly four critical Alice edges $X_+,X_-,Y_+,Y_-:A\to B$, five preparations $A\to B$, the forced return $R:B\to A$, and $L:A\to A$, each of duration one. Bob has all nine directed transitions on $0,1,2$, including loops. In local order $(0,\mathrm{active},\mathrm{parked})$, for angle $\theta$, toll $u$ and $\delta=\theta$ or $\theta-1$, the physical formulas are
+
+$$
+\begin{gathered}
+C_u(\delta)=\begin{pmatrix}0&\min(1,1-\delta)&1\\-\max(0,-\delta)&0&1\\0&-u&0\end{pmatrix},\qquad
+d(\delta)=\tfrac13(-\delta,2\delta,-\delta),\\
+M_u(\delta)_{ij}=C_u(\delta)_{ij}+d(\delta)_j,\qquad
+R=\begin{pmatrix}0&1&1\\0&0&1\\0&1&0\end{pmatrix},\qquad L_{ij}=-1.
+\end{gathered}
+\tag{217.1}
+$$
+
+Both $X$ signs use $(\theta,u)=(t,r)$ and both $Y$ signs use $(b,v)$. For Y exchange coordinates 1 and 2 in BOTH matrix indices, including the column shift. Four preparations replace $-u$ by 1 before subtracting 10 from EVERY entry and retain the shifts; the fifth is $R-10$. All 99 original payoffs remain. Alice's adjacency is $\left(\begin{smallmatrix}1&9\\1&0\end{smallmatrix}\right)$, whose square is positive; Bob's adjacency is all ones. Thus these are primitive original instances, including outside the auxiliary chamber.
+
+For a conditional score row $S$ with at least one finite entry define
+
+$$
+(T_eS)_j=\min_i(S_i+M_e(i,j)),\qquad
+F(w;S)=\min_j(T_wS)_j,\qquad
+H_n=\max_{w\text{ legal},\ |w|=n}F(w;S_{\mathrm{initial}}).
+\tag{217.2}
+$$
+
+Free Bob start means the zero row; a prescribed start has zero at that vertex and infinity elsewhere. Independently, Alice starts at A, B or freely. Splitting a WHOLE Bob path at its final edge proves the recurrence, retaining all intermediate Bob endpoints. Both terminal vertices are free throughout this append. The twelve start conventions refer to the independent three Alice and four Bob choices. Alice specifies her entire word before this minimization and does not observe Bob's realized state.
+

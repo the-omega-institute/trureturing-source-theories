@@ -1,0 +1,105 @@
+{
+  "read_only": true,
+  "repository": "the-omega-institute/trureturing-source-theories",
+  "checkout": "/Users/macstudio/omega/trureturing-source-theories",
+  "pin": "e0db3410cc04388b8cc6a4e60d441ad438227eac",
+  "accepted_section_216_pin": "88a0f6fefcc0336b510499074308610a5435762b",
+  "target_volume_equal_at_both_pins": true,
+  "volume": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_V.md",
+  "source_id": "meyerovitch-young-assignment-threshold-and-coupled-rotation-continuation-v",
+  "atomizer": "generic-v1",
+  "base": {
+    "bytes": 183914,
+    "sha256": "a824d6332fc32395b819462a0048f65334b5f6e98efd709c72bce39d75f9354c",
+    "lines": 2392,
+    "terminal_anchor": true
+  },
+  "source_metadata": {
+    "path": "Meta/Digestion/backfill/meyerovitch-young-assignment-threshold-and-coupled-rotation-continuation-v/source.toml",
+    "bytes": 282,
+    "sha256": "4de5b62609f5a7031a056c1561b2269fa6dab7ae13dc9532173b1c66fedcf02e",
+    "text": "source_id = \"meyerovitch-young-assignment-threshold-and-coupled-rotation-continuation-v\"\npath = \"docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_V.md\"\natomizer = \"generic-v1\"\ngenre_registry_check = \"no-registry\"\nunregistered_genres = []\n"
+  },
+  "latest_sections": [
+    {
+      "line": 1866,
+      "title": "214. Exact optimization in the original two-below-angle family, including a closed zero-rate face"
+    },
+    {
+      "line": 2083,
+      "title": "215. The original two-below game's closed left slab and two-sided zero-rate contact"
+    },
+    {
+      "line": 2202,
+      "title": "216. The literal eleven-edge game's all-toll natural diagonal-cap comparison"
+    }
+  ],
+  "reviewed_historic_sources": [
+    {
+      "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md",
+      "historic_pin": "18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5",
+      "bytes": 374282,
+      "sha256": "70ea8b7ef25bdcb8397f6a369b430d0ef380583718a09582b3857ba3666f91e9",
+      "preparation_pin": "e0db3410cc04388b8cc6a4e60d441ad438227eac",
+      "preparation_blob": {
+        "bytes": 374282,
+        "sha256": "70ea8b7ef25bdcb8397f6a369b430d0ef380583718a09582b3857ba3666f91e9"
+      },
+      "relation": "byte-identical"
+    },
+    {
+      "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_IV.md",
+      "historic_pin": "18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5",
+      "bytes": 320725,
+      "sha256": "f86cb5c9fb1a7b2188d387e5b2709f48b43d05c4881bdafc48f659e8d830e194",
+      "preparation_pin": "e0db3410cc04388b8cc6a4e60d441ad438227eac",
+      "preparation_blob": {
+        "bytes": 320725,
+        "sha256": "f86cb5c9fb1a7b2188d387e5b2709f48b43d05c4881bdafc48f659e8d830e194"
+      },
+      "relation": "byte-identical"
+    },
+    {
+      "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_V.md",
+      "historic_pin": "18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5",
+      "bytes": 162147,
+      "sha256": "192e15c023052320b60d27f7bc501694f4ac5cfe56600fe51b89a6fa1b4d2031",
+      "preparation_pin": "e0db3410cc04388b8cc6a4e60d441ad438227eac",
+      "preparation_blob": {
+        "bytes": 183914,
+        "sha256": "a824d6332fc32395b819462a0048f65334b5f6e98efd709c72bce39d75f9354c"
+      },
+      "relation": "unchanged historic prefix; accepted section 216 appended"
+    },
+    {
+      "path": "replay/q61-206/arxiv-v1.html",
+      "historic_pin": "18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5",
+      "bytes": 676204,
+      "sha256": "584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543",
+      "preparation_pin": "e0db3410cc04388b8cc6a4e60d441ad438227eac",
+      "preparation_blob": {
+        "bytes": 676204,
+        "sha256": "584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543"
+      },
+      "relation": "byte-identical"
+    }
+  ],
+  "skills": [
+    {
+      "git_spec": "e0db3410cc04388b8cc6a4e60d441ad438227eac:skills/theory-volume-template/SKILL.md",
+      "bytes": 11083,
+      "sha256": "bfe72fd7fcdc2b0d086bf91dedc7e3982f228169fda36de43d8addf0de081dbe"
+    },
+    {
+      "git_spec": "e0db3410cc04388b8cc6a4e60d441ad438227eac:skills/theory-volume-template/APPEND.md",
+      "bytes": 2810,
+      "sha256": "877b0871a06af1a5a5ab69c833ff3615454414685f13b746a4c6139331a06336"
+    },
+    {
+      "git_spec": "e0db3410cc04388b8cc6a4e60d441ad438227eac:skills/codex-theory-ingest/SKILL.md",
+      "bytes": 1224,
+      "sha256": "67cbfe92b19a000764f41f6af54d0ee0011d4d62e80df65ec4940a3bab17d221"
+    }
+  ],
+  "provenance": "Original question/paper: Tom Meyerovitch and Aidan Young, arXiv:2603.21449v1, CC BY 4.0. Repository additions follow Apache-2.0. Author and independent audit evidence retained verbatim."
+}

@@ -1,0 +1,11 @@
+**Corollary 217.3 (The native bracket's lower endpoint is exact).** At $(t,r,b,v)=(t_c,r_c,18/23,1/20)$ the full optimized physical value, with all starts and free terminals, is exactly $V=-3/21160$. Thus the LOWER endpoint of (216.13) is the value, with the all-horizon bounds of (217.4).
+
+Proof. This point lies in $\mathcal N$; substitute $v=1/20$ in (217.4). The already known full endpoint product (216.14), reproduced by both supplied checkers, is
+
+$$
+Q_{\mathcal N}=\frac1{460}\begin{pmatrix}-3&457&-3\\-463&-3&-463\\-3&457&-3\end{pmatrix}.
+\tag{217.23}
+$$
+
+All eight simple period-cycle means equal $-3/460$; the exact replay reconstructs and resums a closed 46-edge Bob path of that cost. It changes states within the physical period, whereas all three constant-state physical responses cost zero. This product and mixed Bob diagnosis are inherited from Corollary 216.3 and its earlier cap audit. A period alone supplies a lower witness for Alice's optimum. The new 39-column ALL-word upper certificate, with actual clock/start/preparation/loop transfer, is what upgrades that witness to an exact optimized value. Whole-path Bob minimization remains essential. $\square$
+

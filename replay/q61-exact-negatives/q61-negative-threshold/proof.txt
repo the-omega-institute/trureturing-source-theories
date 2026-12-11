@@ -1,0 +1,536 @@
+EXACT NEGATIVE THRESHOLDS ON TWO NATIVE TWO-BELOW FAMILIES
+
+Thinking verdict: PROPOSE.
+Theory reference: 18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5.
+This is an ordinary mathematical derivation and same-worker exact replay.
+It is not an independent audit, Lean/kernel acceptance, or a priority claim.
+
+RESULT
+
+Keep EXACTLY the original eleven duration-one Alice edges and all nine Bob
+transitions of Theory 213--215. Both terminals are free. Either player's
+start may independently be prescribed or free. Put s=sqrt(2)>0 and
+
+  t0=1/4+2s/15, r0=1/5.
+
+On the closed real three-parameter slab
+
+  |t-t0| <= 1/10000,   |r-r0| <= 1/10000,
+  b=18/23,             99/2000 <= v <= 21/400,                    (N)
+
+the exact optimized physical value is
+
+  V = (1/23-v)/46.                                                (1)
+
+Every point of (N) satisfies ALL the strict native chamber inequalities
+(213.3), with ell=1/3; both tolls are strictly below their angles. The slab
+is outside the v range certified in 214--215. In particular their original
+v0=1/25 and neighborhoods of radius at most 1/16000 cannot meet (N).
+The independently approved cap proof and its audit had established only
+
+  -3/21160 <= V <= -1/2561280 < 0
+
+at (t,r,b,v)=(t0,r0,18/23,1/20). We now prove that its LOWER endpoint is
+exact: V=-3/21160. This is an exact negative value for the full optimized
+game, not merely the rate of a selected Alice itinerary.
+
+There is a second, full four-dimensional closed box
+
+  199/300 <= t <= 2/3,        7/15 <= r <= 19/40,
+  149/200 <= b <= 151/200,    33/50 <= v <= 67/100.                 (S)
+
+On this box the same literal eleven-edge game has exact negative value
+
+  V = (t-r-1/3)/6.                                                (2)
+
+Both tolls are below their angles throughout (S); (S) need not satisfy the
+additional rotation-chart inequalities (213.3). It is outside 214--215.
+Both conclusions hold for every real parameter point of their domains.
+For represented Q(sqrt(2)) parameters they give terminating exact field
+output and closed comparisons with every represented negative threshold.
+Indeed, on EITHER domain, at EVERY physical integer horizon n>=0,
+
+  nV-3 <= H_n <= nV+1                                             (3)
+
+for all twelve independently prescribed/free start conventions, with both
+terminal states free. Thus the existence and value of the limit follow
+from an explicit all-horizon bound; no external limit theorem is needed.
+
+1. LITERAL GAME, SCALAR AND LEGAL BOB
+
+Let K=Q(sqrt(2)) in its positive real embedding. In local indices
+(0,active,parked), angle theta, toll u, and delta=theta or theta-1, set
+
+  C_u(delta) = [0          min(1,1-delta)   1]
+               [-max(0,-delta)     0       1]
+               [0                -u       0],
+
+  d(delta)=(-delta,2delta,-delta)/3,
+  M(delta)_(i,j)=C_u(delta)_(i,j)+d(delta)_j.                       (4)
+
+X uses (theta,u)=(t,r). Y uses (b,v) and exchanges coordinates 1 and 2
+in BOTH rows AND columns, including d. Keep literally
+
+  R=[0 1 1; 0 0 1; 0 1 0],        L_(i,j)=-1.                    (5)
+
+The four critical letters go A->B, R goes B->A and L goes A->A. Four
+preparations A->B replace the -u entry in (4) by 1, retaining the column
+shift, and subtract 10 from EVERY entry. The fifth is R-10:A->B. There
+are precisely eleven physical letters, all duration one, and 99 payoffs.
+Alice's adjacency is [1 9;1 0], with positive square; Bob's complete
+three-vertex graph is positive. These are primitive original game instances.
+
+For an incoming score row S with at least one finite entry, write
+
+  (T_e S)_j=min_i(S_i+M_e(i,j)),     F(w;S)=min_j(T_w S)_j.          (6)
+
+The free Bob start is zero; a prescribed start is zero at its chosen
+vertex and infinity elsewhere. Splitting a WHOLE Bob path at its final
+edge proves (6); it retains all Bob endpoints at every intermediate time.
+Alice chooses her entire word first. H_n is the maximum of (6) over
+legal length-n Alice words, with her specified/free start and both final
+vertices free. Nothing in this proof lets Alice see Bob's state.
+
+All T_e are monotone and commute with addition of a common scalar. For
+finite rows they are sup-norm nonexpansive. R has row minima zero, so
+
+  min(T_R S)=min S,
+  T_R S = min(S)*1+(0,x,y),    0<=x,y<=1.                         (7)
+
+R does not reset Bob. L does: T_L S=(min S-1)*1. Its scalar cost is retained.
+
+2. A FINITE AFFINE CERTIFICATE WITH AN ALL-WORD QUANTIFIER
+
+Let A_e=M_e tensor R denote the actual min-plus TWO-edge product for one
+of e=X+,X-,Y+,Y-. For a finite column c, A_e c is the column whose i-th
+entry is min_(k,l)(M_e(i,k)+R(k,l)+c_l). A finite list of columns c_j,
+including c_0=0, and one dominator D_e(j) for EACH whole column satisfy
+
+  A_e c_j <= lambda*1+c_(D_e(j))       componentwise.              (8)
+
+A single dominator must work for ALL three incoming Bob indices. To
+certify (8), it suffices to exhibit for each incoming i a legal two-edge
+path i->k->l with
+
+  M_e(i,k)+R(k,l)+c_j(l) <= lambda+c_(D_e(j))(i).                   (9)
+
+These paths may depend on i. All are legal since Bob is complete. The
+actual minimum is at most their costs. This does not lower-bound a
+minimum by one expensive path, and it does not restart a response.
+
+Define the real potential
+
+  Phi(S)=max_j min_i(S_i+c_j(i)).
+
+If every column entry is <=1/3, c_0=0 gives, even on singular starts,
+
+  min S <= Phi(S) <= min S+1/3.                                  (10)
+
+Associating the same incoming index on both sides of (9) gives
+
+  Phi(T_(eR)S) <= lambda+Phi(S).                                 (11)
+
+Indeed min_l((T_(eR)S)_l+c_j(l))=min_i(S_i+(A_ec_j)_i), then use
+(8) and maximize over j. Iteration proves a bound on EVERY requested
+critical-pair word, from EVERY allowed incoming row, at EVERY length.
+The columns are a universal upper potential; they are not claimed to be
+a finite quotient preserving every word's exact score.
+
+For (N), take
+
+  lambda_N=1/529-v/23,     39 columns, 156 column/letter records.   (12)
+
+For (S), take
+
+  lambda_S=(t-r-1/3)/3,     7 columns, 28 records.                 (13)
+
+The complete finite algebraic specifications are in Appendix A below
+and the attached static native-certificate.json and six-edge-certificate.json.
+All coordinates are rational affine forms in (1,t,r,b,v). Every path,
+dominator and affine slack is explicit. There is no unbounded search or
+fixed-point stopping criterion in verification of these certificates.
+
+For an affine form f=f0+ft*t+fr*r+fb*b+fv*v and a box with endpoints
+(L_i,U_i), its EXACT minimum is
+
+  f0+sum_i f_i*(L_i if f_i>=0 else U_i).                          (14)
+
+Here the fixed b in (N) is a degenerate interval. Its t endpoints lie in
+K; every minimum in (14) lies in K. Exact sign of a+bs is determined by
+rational signs and, when opposite, by a^2 versus 2b^2. No floating-point
+comparison is used, including at ties.
+
+Applying (14) to EVERY slack in (9) yields:
+
+  domain   inequalities  zero minima  least strictly positive minimum
+  (N)          468           116       2s/45-62294/991875
+  (S)           84            21       11/900.
+
+The first minimum is positive: after multiplying its comparison by
+45*991875, squaring gives
+
+  8*991875^2 - 2025*62294^2 = 12429692100 > 0.
+
+Every other minimum is at least the listed one or zero. The zero minima
+are retained without discarding contacts. All column entries are at most
+1/3, and c_0=0, on both entire boxes. Thus (10)--(11) hold universally.
+These are finite identities and linear optimization on domains, not a
+finite sample of game trajectories used to infer an infinite theorem.
+The verifier reconstructs (4) independently of the discovery code and
+checks the specifications directly with rational-pair arithmetic.
+
+3. PREPARATIONS, LOOPS AND THE ORIGINAL PHYSICAL CLOCK
+
+On both boxes every preparation entry is <=-7. Thus U<=L entrywise. Also
+UR<=LL since every column of R has a zero entry and LL is constant -2.
+Replacing an internal preparation/return by LL preserves two physical
+edges and raises every Bob endpoint score. Replacing an unmatched last
+preparation by L also raises the row; Alice's terminal is free. These
+replacements prove equality of original/core OPTIMIZED horizon scores.
+They are not individual word-score identities or a changed graph.
+
+On both boxes L<=M_(X-)R entrywise. This is a lower bound on the actual
+minimum, so check ALL 27 paths (i,k,j), each with
+
+  M_(X-)(i,k)+R(k,j) >= -1.                                      (15)
+
+The least margins above -1 on the two domains are, respectively,
+
+  1799/6000+4s/45 >0,     541/1800 >0.
+
+Now take ANY physical core word of length n. If its Alice start is B,
+remove its initial R (delta=1); otherwise delta=0. This preserves the
+minimum and gives initial row with min zero, including singular starts
+when delta=0. Complete a trailing unmatched critical edge by its literal
+R, if any, using eta in {0,1}. By (7) this preserves the actual final
+minimum. Replace each of its q loops by X-R. By (15), propagated through
+every prefix/suffix, this raises the final score. The resulting word is
+k complete critical pairs, where
+
+  2k=n-delta+eta+q.
+
+Apply (10)--(11). Since lambda=2V<0, and V>-1/4 on both boxes,
+
+  F(original word) <= k*lambda+1/3
+                   = (n-delta+eta+q)*V+1/3
+                   <= nV-V+1/3 < nV+1.                         (16)
+
+This holds for every word and every Bob initial convention. The length
+zero case is immediate. In particular arbitrarily many loops incur no
+unpaid error term. We did not give R duration zero, charge a period as
+one physical edge, or discard the common scalar in normalization.
+
+4. MATCHING ACTUAL ALICE WORDS, WITH FREE BOB TERMINALS
+
+On (N), let Q_N be the original 23-pair word from 215:
+
+  Q_N=[Y+][Y-]^3[Y+][Y-]^4[Y+][Y-]^3[Y+][Y-]^4[Y+][Y-]^4,
+  spelling +---+----+---+----+----,    E_N=(0,1,0).                (17)
+
+Every bracket means its critical edge followed by its physical R. Thus
+D_N=46. Multiplying the literal matrices, retaining all three Bob column
+competitors at each of the 46 physical steps, gives on the ENTIRE slab
+
+  T_Q_N(E_N)=E_N+G_N*1,       G_N=1/23-v=23*lambda_N.              (18)
+
+The verifier represents each actual raw row entry as an affine form.
+For each step it exhibits a minimizing predecessor and proves it beats
+ALL three candidates throughout (N) using (14). There are 414 such
+competitor inequalities. The minimum of every raw coordinate at any
+physical prefix, including the empty prefix, is at least -22/69>-1.
+This checks all boundary ties and raw scalar shifts, without a fictitious
+Bob phase reset or circle identification.
+
+On (S), take
+
+  Q_S=[X+][X-][X-],          E_S=(0,0,1),       D_S=6.             (19)
+
+Writing q=1-t and G_S=t-r-1/3=3*lambda_S, the actual raw rows are
+
+  after X+ and after R:
+       (-t/3, 2t/3, 1-t/3);
+  after first X- and after R:
+       (1/3-2t/3, 1/3+t/3-r, 4/3-2t/3);
+  after second X-:
+       (G_S, G_S, 5/3-t);
+  after last R:
+       (G_S, G_S, 1+G_S).                                      (20)
+
+All these are literal three-column minima; the last R clips the third
+coordinate. The six-step replay checks every candidate on the WHOLE
+box (54 inequalities). Every raw prefix coordinate is at least -2/9>-1.
+In particular T_Q_S(E_S)=E_S+G_S*1.
+
+No comparison E has to be physically prepared. From Alice A use actual
+L, and from B use actual RL. For EVERY prescribed/free Bob start the
+result is exactly -1*1, with prefix length p=1 or 2 and the cost -1.
+For either E, since its coordinates are zero or one,
+
+  E-2*1 <= -1*1 <= E-1*1.
+
+Monotonicity and common-additive equivariance propagate this inequality
+through repeated Q and every final physical fragment. At n=p+kD+h,
+0<=h<D, the score of this one specified Alice word is at least
+
+  kG + min(T_(first h letters of Q) E) - 2 >= kG-3 >= nV-3,       (21)
+
+because V<0. For n<p the available empty word or initial R has score
+zero. This proves the lower bound of (3) for every n, independently of
+Bob's realized endpoints. Together (16) and (21) prove (1)--(3).
+Every word in (17) or (19) is specified before Bob chooses his whole walk.
+
+5. EXACT NEGATIVE THRESHOLD CONSUMERS AND GENUINE K VALUES
+
+For any represented field point in (N) and any represented z in K,
+including a negative z with equality allowed, the algorithm is simply
+
+  V>=z iff 1/23-v >= 46z.                                       (22)
+
+It returns the exact two rational coefficients
+
+  V0=(1/23-v0)/46,      V1=-v1/46,     if v=v0+v1*s.
+
+For (S), it returns
+
+  V0=(t0-r0-1/3)/6,     V1=(t1-r1)/6,
+  V>=z iff t-r-1/3>=6z.                                         (23)
+
+Domain membership and every comparison use exact field order. Endpoints
+of both domains and exact equality to V cause no semidecision ambiguity.
+
+At the native audited point v=1/20, the actual full-period endpoint
+matrix is
+
+  (1/460)*[ -3    457   -3
+            -463  -3  -463
+             -3   457   -3 ].                                  (24)
+
+All eight simple period-cycle means equal -3/460; this agrees with (18).
+The old audit had already computed (24). Its NEW role here is a matching
+lower witness for the now certified universal upper rate. The replay
+also returns a concrete closed 46-edge Bob path of cost -3/460. This
+path changes states; all three constant-state Bob paths instead cost
+zero. Legal whole-path minimization, rather than constant responses,
+is indispensable. The new theorem is the all-word Bellman upper bound,
+not rediscovery of the old finite product.
+
+This result genuinely retains K rather than reducing the entire question
+to rational payoffs. For example, keep t=t0,r=r0,b=18/23 and choose
+
+  v=1/20+(s-1)/10000.
+
+This is inside (N), and the exact value is
+
+  V=-1477/10580000-s/460000 <0.                                  (25)
+
+The native X matrices already have irrational angle entries. Alternatively
+a point strictly inside the full box (S) has ALL FOUR parameters irrational:
+
+  t=2/3-(s-1)/1000, r=s/3,
+  b=3/4+(s-1)/1000, v=2/3+(s-1)/1000,
+
+with exact negative value
+
+  V=(1003/18000)*(1-s).                                         (26)
+
+Thus rationality of the angles, phase-grid finiteness, or rational payoff
+scaling is not a hypothesis of the full-box theorem. The experiments
+began from a rational-angle reduction; the final result is the uniform
+real-domain certificate just proved. Neither theorem asserts a finite
+state evaluator for every native word.
+
+The cap criterion remains consistent: throughout (N), b has reduced
+denominator 23 and v>1/23, and r is positive. The proof above also covers
+rational t values in the t interval; none create a zero face since their
+rotation spacing is below r, as also follows from the now negative value.
+No claim extends (22) to parameters outside (N), or (23) outside (S).
+
+6. SOURCE, ATTRIBUTION AND REMAINING Q6.1
+
+Meyerovitch and Young, Rationality and computability of the covering radius
+for sofic shifts, arXiv:2603.21449v1 (22 March 2026), own the original
+offline game preceding §4 equation (6) and Question 6.1. Its exact question
+is whether there exists an algorithm taking arbitrary primitive G,H and
+P:E_G x E_H -> Q(sqrt(2)) and outputting an "exact value" for V(G,H,P)
+in finite time, and whether V(G,H,P) belongs to Q(sqrt(2)). The rational
+payoff case is already covered by their integer-payoff theorem and scaling.
+Our two native domain theorems do NOT solve that arbitrary-input question.
+They do not resolve the specific shift/soficity Question 6.2.
+
+We read the pinned local v1 HTML, not a newly retrieved paper; no assertion
+of the newest available version or exhaustive later-literature search is
+made. Its hash and the exact Q6.1 excerpt are in source-manifest.json.
+The relevant three Theory volumes were read from the supplied shared tree;
+their complete byte hashes match the immutable pin's hashes from the
+approved proof/audit. No Git operation was required.
+
+Antecedents retained with attribution:
+
+* Theory 203,206,208: actual native conditional maps, physical starts,
+  preparation and loop transfer, distinction from every-word finite scoring.
+* Theory 213: both-index Y, eleven-edge strict chamber and residuals.
+* Theory 214--215: finite affine-column universal upper method, actual
+  46-edge Y word and full-endpoint Bob diagnosis on their prior slabs.
+* q61-unrestricted and q61-cap-audit: approved all-toll zero-cap criterion,
+  native v=1/20 strict-negative bracket, product (24), and warning that its
+  lower witness was not then an exact global value.
+
+The present worker supplies the new 39-column certificate and native slab
+(1), and the seven-column certificate and independent full box (2), with
+all-horizon constants, exact negative thresholds and self-contained replay.
+The method is adapted from those sources; no new external priority is claimed.
+The verifier is a separate implementation from the exploratory constructor,
+but BOTH were written by this worker. This is not an independent-person,
+independent-model, sshx-review-stage, Pro or Lean verification claim.
+
+7. REPLAY, DELIVERY AND CLEANUP
+
+Run, with assertions enabled and only the standard Python library:
+
+  python3 -B verify.py
+
+The program reads only its two adjacent static certificate JSON files and
+writes JSON to stdout. replay-output.json is the observed successful run.
+It imports no exploratory or precursor code. It reconstructs all physical
+matrices, both-index Y, all affine slack minima, the 23 strict chamber
+inequalities on (N), both period identities over whole domains, all actual
+prefixes, all 45 preparation entries, all 27 loop replacement paths, the
+native product's eight Bob cycle means, a closed Bob path and actual start
+entries. These finite algebraic verifications certify the universal proof
+in sections 2--4; they are not a sampled-horizon substitute for that proof.
+
+All durable proof/certificate/replay/source evidence is in the authorized
+q61-negative-threshold directory. Exploratory scripts and duplicate probe
+outputs have been removed after preserving their complete final certificates.
+No worktree, Git/GitHub write, Lean build, external message, Pro invocation
+or delegation was used. Only the required atomic result envelope and
+sentinel are written in the separately authorized sshx attempt directory.
+
+APPENDIX A: COMPLETE FINITE CERTIFICATE SPECIFICATION
+
+Read each five-entry vector as coefficients of (1,t,r,b,v). The following
+finite recipe defines every column without referring to other proofs.
+Let H_e(c) be the three-component list whose incoming component i is
+
+  H_e(c)_i = M_e(i,k_i)+R(k_i,l_i)+c(l_i)-lambda,
+
+where (k_i,l_i) is the lexicographically first pair minimizing its value
+AT the displayed construction seed among the nine ordered pairs 0<=k,l<=2.
+This is only a finite definition of rational affine forms. It does NOT
+assert that this path minimizes elsewhere in the parameter box. The
+universal inequality uses its separately listed dominator/path table.
+Starting c_0=(0,0,0), each origin entry (j,e) below means c_new=H_e(c_j).
+The edge indices are 0=X+, 1=X-, 2=Y+, 3=Y-. All seeds are exact K values.
+
+The domination table following each recipe gives D_e(j) for e=0,1,2,3.
+For each of those four records, three two-digit pairs list its paths,
+with each incoming i represented by two digits k_i l_i. All digits are
+in {0,1,2}. The exact nonnegative minima can be reproduced by (14) from
+these finite forms and paths. The machine-readable copies additionally
+list EVERY affine slack and EVERY exact minimum, with no omitted records.
+
+NATIVE SLAB (N)
+lambda coefficients: 1/529, 0, 0, 0, -1/23
+construction seed (t,r,b,v), as rational pairs A+B*sqrt(2):
+  [['1/4', '2/15'], ['1/5', '0'], ['18/23', '0'], ['1/20', '0']]
+origins: column 0 is zero; subsequent column: (parent,edge)
+  1: (0,1)
+  2: (0,3)
+  3: (1,0)
+  4: (1,1)
+  5: (1,3)
+  6: (2,1)
+  7: (2,3)
+  8: (3,1)
+  9: (6,0)
+  10: (7,1)
+  11: (7,3)
+  12: (8,0)
+  13: (9,1)
+  14: (11,0)
+  15: (11,3)
+  16: (12,1)
+  17: (15,0)
+  18: (15,2)
+  19: (16,0)
+  20: (18,3)
+  21: (19,1)
+  22: (20,3)
+  23: (22,3)
+  24: (23,3)
+  25: (24,2)
+  26: (25,3)
+  27: (26,3)
+  28: (27,3)
+  29: (28,2)
+  30: (29,3)
+  31: (30,3)
+  32: (31,3)
+  33: (32,3)
+  34: (33,2)
+  35: (34,3)
+  36: (35,3)
+  37: (36,3)
+  38: (37,3)
+j | D0 D1 D2 D3 | paths for e=0 / e=1 / e=2 / e=3
+ 0 | 0 1 0 2 | 00 00 00 / 00 00 10 / 00 00 00 / 00 20 00
+ 1 | 3 4 0 5 | 00 11 22 / 11 11 11 / 00 11 00 / 00 22 22
+ 2 | 0 6 0 7 | 00 00 22 / 00 11 11 / 00 11 00 / 00 22 22
+ 3 | 0 8 0 1 | 00 00 22 / 00 11 11 / 00 11 00 / 00 22 22
+ 4 | 0 0 0 0 | 02 11 22 / 11 11 11 / 02 11 22 / 22 22 22
+ 5 | 1 0 0 1 | 01 11 22 / 11 11 11 / 01 11 22 / 22 22 22
+ 6 | 9 1 0 1 | 02 11 22 / 11 11 11 / 02 11 22 / 22 22 22
+ 7 | 0 10 0 11 | 00 11 22 / 11 11 11 / 00 11 00 / 00 22 22
+ 8 | 12 1 0 5 | 00 11 22 / 11 11 11 / 00 11 22 / 22 22 22
+ 9 | 0 13 0 0 | 00 00 22 / 00 11 11 / 00 11 22 / 22 22 22
+10 | 0 0 0 0 | 02 11 22 / 11 11 11 / 02 11 22 / 22 22 22
+11 | 14 1 0 15 | 00 11 22 / 11 11 11 / 00 11 00 / 00 22 22
+12 | 0 16 0 1 | 00 00 22 / 00 11 11 / 00 11 22 / 22 22 22
+13 | 2 0 0 1 | 02 11 22 / 11 11 11 / 02 11 22 / 22 22 22
+14 | 0 16 0 1 | 00 00 22 / 00 11 11 / 00 11 00 / 00 22 22
+15 | 17 0 18 15 | 00 11 22 / 11 11 11 / 00 11 22 / 22 22 22
+16 | 19 1 2 1 | 02 11 22 / 11 11 11 / 02 11 22 / 22 22 22
+17 | 0 15 0 1 | 00 11 22 / 11 11 11 / 00 11 22 / 22 22 22
+18 | 0 0 0 20 | 00 11 11 / 11 11 11 / 00 11 00 / 00 11 22
+19 | 0 21 0 0 | 00 00 22 / 00 11 11 / 00 11 22 / 22 22 22
+20 | 0 0 0 22 | 00 11 11 / 11 11 11 / 00 11 00 / 00 11 22
+21 | 2 1 0 1 | 02 11 22 / 11 11 11 / 02 11 22 / 22 22 22
+22 | 1 0 0 23 | 00 11 11 / 11 11 11 / 00 11 00 / 00 11 22
+23 | 1 0 0 24 | 00 11 22 / 11 11 11 / 00 11 00 / 00 22 22
+24 | 1 0 25 5 | 01 11 22 / 11 11 11 / 01 11 22 / 22 22 22
+25 | 0 0 0 26 | 00 11 11 / 11 11 11 / 00 11 00 / 00 11 22
+26 | 0 0 0 27 | 00 11 11 / 11 11 11 / 00 11 00 / 00 11 22
+27 | 1 0 0 28 | 00 11 11 / 11 11 11 / 00 11 00 / 00 11 22
+28 | 1 0 29 24 | 00 11 22 / 11 11 11 / 00 11 22 / 22 22 22
+29 | 0 0 0 30 | 00 11 11 / 11 11 11 / 00 11 00 / 00 11 22
+30 | 0 0 0 31 | 00 11 11 / 11 11 11 / 00 11 00 / 00 11 22
+31 | 1 0 0 32 | 00 11 11 / 11 11 11 / 00 11 00 / 00 11 22
+32 | 1 0 0 33 | 00 11 11 / 11 11 11 / 00 11 00 / 00 11 22
+33 | 1 0 34 5 | 00 11 22 / 11 11 11 / 00 11 22 / 22 22 22
+34 | 0 0 0 35 | 00 11 11 / 11 11 11 / 00 11 00 / 00 11 22
+35 | 0 0 0 36 | 00 11 11 / 11 11 11 / 00 11 00 / 00 11 22
+36 | 1 0 0 37 | 00 11 11 / 11 11 11 / 00 11 00 / 00 11 22
+37 | 1 0 0 38 | 00 11 22 / 11 11 11 / 00 11 00 / 00 22 22
+38 | 1 0 18 5 | 01 11 22 / 11 11 11 / 01 11 22 / 22 22 22
+
+SIX-EDGE BOX (S)
+lambda coefficients: -1/9, 1/3, -1/3, 0, 0
+construction seed (t,r,b,v), as rational pairs A+B*sqrt(2):
+  [['2/3', '0'], ['0', '1/3'], ['3/4', '0'], ['2/3', '0']]
+origins: column 0 is zero; subsequent column: (parent,edge)
+  1: (0,1)
+  2: (0,3)
+  3: (1,1)
+  4: (1,3)
+  5: (2,3)
+  6: (3,1)
+j | D0 D1 D2 D3 | paths for e=0 / e=1 / e=2 / e=3
+ 0 | 0 1 0 2 | 00 00 00 / 00 00 10 / 00 00 00 / 00 20 00
+ 1 | 0 3 0 4 | 00 00 22 / 00 11 11 / 00 22 22 / 22 22 22
+ 2 | 0 1 0 5 | 00 11 11 / 11 11 11 / 00 11 00 / 00 22 22
+ 3 | 0 6 0 1 | 02 02 22 / 02 11 11 / 02 22 22 / 22 22 22
+ 4 | 0 0 0 0 | 01 11 11 / 11 11 11 / 01 11 01 / 01 22 22
+ 5 | 0 0 0 5 | 01 11 11 / 11 11 11 / 01 11 01 / 01 22 22
+ 6 | 0 1 0 0 | 02 02 22 / 02 11 11 / 02 22 22 / 22 22 22
+
+END OF PROOF AND COMPLETE FINITE CERTIFICATE RECIPE.
