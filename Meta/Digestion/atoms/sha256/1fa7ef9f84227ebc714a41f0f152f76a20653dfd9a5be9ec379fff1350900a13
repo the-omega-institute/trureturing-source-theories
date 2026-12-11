@@ -1,0 +1,18 @@
+**Corollary 59.7 (Unbounded separation at source degree three).**
+Attach $c-v_1-\cdots-v_{2q}$, $q\ge0$, to the core. On its unchanged
+complex the two nonconstant-target caps of Corollary 59.6 are
+
+$$
+56+21q\quad\text{and}\quad55+20q,
+\tag{59.9}
+$$
+
+with exact gap $q+1$ and maximum source degree three.
+
+**Proof.** Here $m=5+2q$. The matching consisting of $ac,db$ and
+$v_{2j-1}v_{2j}$, $1\le j\le q$, has size $q+2$. The set
+$\{a,b\}\cup\{v_1,v_3,\ldots,v_{2q-1}\}$ covers all rows and
+has that size. Thus $\nu=q+2$ without any bipartiteness assumption.
+Substitute in Corollary 59.6. The first new example, $q=1$, gives
+$77$ versus $75$ on the original $132$-edge mask. $\square$
+

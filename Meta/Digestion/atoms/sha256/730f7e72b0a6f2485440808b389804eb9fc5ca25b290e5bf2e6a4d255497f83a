@@ -1,0 +1,62 @@
+**Proposition 59.4 (Marked completion).** If $k\ge1$ initial pairs
+are marked, full-current continuation after the $8m$ reads has caps
+$13,11,10,12$ for $k=1,2,3,4$, respectively.
+
+**Proof.** Complete only the marked paths, using at most $3k$ further
+segments. Let $m_i$ be their minimum full-path mismatch counts and
+$M=\sum_i m_i$. Each mark costs at least one, so $k\le4$; $M>4$
+is illegal. A changed unmarked coefficient costs two. Since $M\ge1$,
+at most one unmarked path can change. Enumerating all actual costs
+at most four and imposing (59.1) gives exactly the compatible currents.
+
+A length-four or length-five path of minimum one has a unique mode;
+every alternative costs at least three. Only a length-four minority
+can cost three in that case. A path of minimum two has at most two
+modal values. These are observed multiplicity facts, not assertions
+that any mode is honest.
+
+For $k=4$, $M=4$ forces four unique modes and no unmarked change:
+one current, at most twelve completion reads. For $k=3$ no unmarked
+change fits. At $M=3$ all unique modes are forced, since a replacement
+adds at least two. At $M=4$ at most one path has minimum two and
+at most two modal choices, all saturated. One weighted read finishes:
+at most $9+1=10$ additional queries.
+
+For $k=2,M\ge3$, no unmarked change fits. At $M=3$ the minima are
+$1,2$ and the first mode is forced. On the other path only costs two
+and three are allowed. At length four its multiplicities are $2+2$
+or $2+1+1$, with total weight at most four; at length five the
+multiplicities have maximum three and total weight at most three.
+At $M=4$ the minima are $1,3$ or $2,2$ and only modes fit, at most
+four saturated choices. Conservation only removes choices. Three
+weighted reads suffice after at most six completion reads.
+
+For $k=2,M=2$, form the report from the two unique modes and all
+unmarked reports. If it conserves, it is the only candidate: a single
+path change cannot conserve, and two nonmodal replacements cost at
+least six. Otherwise a candidate changes either one unmarked path
+at cost $1+1+2=4$, or one marked mode to a cost-three minority at
+cost $3+1=4$. Simplicity makes a nonzero column syndrome identify
+a unique unmarked row and amplitude, giving at most four path
+choices. There are at most two minority alternatives. Hence at most
+six saturated currents remain, giving excess at most $6+5=11$.
+
+For $k=1$ there is at most one no-unmarked-change current: conservation
+fixes the marked coefficient by a unit incidence entry. An unmarked
+change requires marked cost at most two. For each such marked value,
+its syndrome identifies a unique changed unmarked row and amplitude,
+if any, and at most four path choices. If the marked minimum is at
+least two, at most two values cost two, giving at most eight saturated
+currents plus the unique no-change current of weight at most three.
+Thus $W\le11$. If the minimum is one, only the unique mode costs
+at most two. It gives at most four cost-three currents of weight two.
+A no-change current at that mode excludes all of them; at another
+marked value it costs at least three and has weight at most two.
+Thus $W\le10$ in the mixed case, or $W\le4$ alone. The excess
+is at most $3+(11-1)=13$.
+
+These are precisely the §57.4 mechanisms with source simplicity
+checked on $J$; no bound on the number of source rows is used.
+Completed paths have zero remaining capacity. Lemma 59.1 supplies
+unused separators elsewhere and charges every later mismatch. $\square$
+

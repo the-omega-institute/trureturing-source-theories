@@ -1,0 +1,41 @@
+**Proposition 59.3 (Other unanimous continuations).** Every legal
+unanimous prefix with $\sigma\ne0$ finishes in at most sixteen fresh
+physical queries. For $\sigma=\delta D_e\ne0$, thirteen suffice on
+a peripheral core row and nine on a forest row.
+
+**Proof.** First suppose $\sigma=\delta D_e\ne0$. Decrease reported
+$U_e$ by $\delta$ to obtain a known conserved comparison current $C$,
+and subtract $C$ at the actual queried coordinate. Reports now equal
+$\delta U_e$. The list consists of the four cost-two currents
+
+$$
+Z=0,\quad A=\delta(U_e-P_e),\quad
+B=\delta(U_e-L_e),\quad E=\delta(U_e-Q_e),
+\tag{59.4}
+$$
+
+cost-four same-row splits, and cost-four two-row triangular detours
+around $e$, each with its forced actual verticals. Two distinct changed
+rows cannot include $e$, by an exclusive endpoint equation. Otherwise
+their union with $e$ has no leaf, so those three rows form a triangle.
+A forest adds no triangle: $ab$ has two detours, another core row one,
+and a forest row none. Thus the normalized list is the §57.2 list or
+a sublist, irrespective of nonzero forest coefficients in $C$.
+
+Read the actual tail and head verticals of $e$, giving $a,b$. The
+predictions of $(Z,A,B,E)$ there are $(0,0),(0,0),
+$(\delta,-\delta),(\delta,-\delta)$. If $a\notin\{0,\delta\}$,
+only four saturated cross-layer same-row splits can survive, requiring
+$b=-a$. The four low-cost currents each cost three after the first
+endpoint. After both reads $W\le8$, so total excess is at most nine.
+If $a$ is ordinary but $b\notin\{0,-\delta\}$, no saturated current
+survives and $W=6$.
+
+For ordinary replies the low-cost weights are
+
+| endpoint replies | weights of $(Z,A,B,E)$ |
+| --- | --- |
+| $(0,0)$ | $(3,3,1,1)$ |
+| $(0,-\delta)$ | $(2,2,2,2)$ |
+| $(\delta,0)$ | $(2,2,2,2)$ |
+| $(\delta,-\delta)$ | $(1,1,3,3)$ |

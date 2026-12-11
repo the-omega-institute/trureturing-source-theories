@@ -1,0 +1,89 @@
+{
+  "status": "APPROVE",
+  "date": "2026-12-11",
+  "theory_sha": "013b719c03379627d4afb6152c666f40ed6ed67f",
+  "audited_input": {
+    "path": "../smith/forest-proof.txt",
+    "sha256": "6a6d71091a9a2d85d0f984f73729ebfaaba25a7e3562e969a400e1a31141a983",
+    "snapshot": "author-forest-proof.txt",
+    "unchanged_at_audit_finish": true
+  },
+  "mathematical_correction_required": false,
+  "approved": {
+    "source_class": "Native five-edge double triangle with finite rooted forest attachments, no extra source cycles; original (4,5,4,5) paths and one shared vertical per source vertex.",
+    "error_model": "At most four substitutions in the full finite ambient word, fixed with integral input before private seed. Distinct physical coordinate queries.",
+    "current": {
+      "reply_moduli": "All d>=2",
+      "exact_cap": "10m+nu(J)+4",
+      "deterministic_and_private_zero_error": true
+    },
+    "hodge": {
+      "reply_moduli": "p^k for every prime p and k>=1",
+      "operator": "I+p(B_1^T B_1+B_2 B_2^T)",
+      "output": "Entire original ambient response on the retained complex; same input-coordinate oracle",
+      "exact_cap": "10m+nu(J)+4"
+    },
+    "css": {
+      "realization": "H_1(X_t;Z)=Z/p^k[u], i_*z=p^(k-1)H(z)[u]",
+      "physical_reply_modulus": "p^k",
+      "qudit_dimension": "p^a",
+      "label_and_zero_test_cap_when_a_ge_k": "10m+5",
+      "label_and_zero_test_cap_when_a_lt_k": 0,
+      "gap_when_nonconstant": "nu(J)-1"
+    },
+    "bounded_degree_family": {
+      "attachment": "c-v_1-...-v_(2q)",
+      "m": "5+2q",
+      "nu": "q+2",
+      "current_response_cap": "56+21q",
+      "nonconstant_label_cap": "55+20q",
+      "gap": "q+1",
+      "maximum_source_degree": 3
+    }
+  },
+  "verification": {
+    "fixture_exit_code": 0,
+    "independent_exit_code": 0,
+    "fixture_result_exact_after_removing_elapsed_seconds": true,
+    "witness_bytes_identical": true,
+    "fixture_counters": {
+      "sparse_error_patterns": 476042,
+      "complete_unanimous_fibres": 22858,
+      "other_syndrome_fibres": 21464,
+      "exhaustive_zero_prelude_leaves": 11196,
+      "static_words_replayed": 86460,
+      "unanimous_zero": 3721,
+      "maximum_query_count": 98,
+      "maximum_excess_over_10m": 8,
+      "exhaustive_column_prelude_leaves": 105864,
+      "unanimous_column": 54874,
+      "column_cases_all_replies": 1352,
+      "unanimous_other": 23458,
+      "marked_independent_recursions": 911,
+      "marked_1": 2264,
+      "marked_2": 1374,
+      "marked_3": 574,
+      "marked_4": 195
+    },
+    "independent_counters": {
+      "marked_histogram_combinations": 116,
+      "minimum_cover_order_ring_cases": 366,
+      "cover_search_leaves": 135510,
+      "maximum_prelude_plus_weight_minus_one": 26,
+      "nonunit_first_vertical_branches": 2904,
+      "order_two_first_vertical_branches": 968
+    }
+  },
+  "execution_adjustment": "Only the copied fixture AUTHORIZED output-directory assignment was changed to HERE. Original source preserved byte for byte. Mathematical code, seeds and parameters unchanged.",
+  "not_approved": [
+    "Claims in sibling native-label-obstruction.txt",
+    "New source cycles or arbitrary simple-source extensions",
+    "Other substitution budgets or response operators",
+    "Efficient bit complexity",
+    "Real scalar heat acquisition or adaptive quantum recovery",
+    "Lean/kernel verification, publication, frozen coverage or official acceptance"
+  ],
+  "full_receipt": "audit.txt",
+  "write_scope": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/crossdomain-next-dec11/smith-audit",
+  "cleanup": "No worktree, build, download or bytecode caches created. Both verification jobs exited zero. Audit snapshots, replays and receipts retained here as evidence."
+}
