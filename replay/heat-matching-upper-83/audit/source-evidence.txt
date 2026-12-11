@@ -1,0 +1,27 @@
+Read-only mathematical review source evidence
+
+Requested base and explicit supplementary section 82 read:
+18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5 docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_II.md
+bytes=104440 sha256=5b2009fa18ce6dd216ad3c863251357f3114fae2070822b63d578c035e0245b2
+2b689aa92caf58d941b09ddddc24faf96f330b46 docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_II.md
+bytes=132865 sha256=b7e5f4bfc9a422c5426039950077200c7cd2674886f59c26463364589b5a59ff
+section82_bytes=28424 section82_sha256=d8d3bd8254f68796b4e0ddb10d62a69c40b3ecf027c9015d6ba6c35bbb1c01c2
+
+Authorized candidate/advisory identities:
+/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/heat-matching-upper-coordinator.txt
+bytes=11727 sha256=b88316142df77f026a90bcbb4e905b367efc08d8aef1b229316bc8cfd0e4b220
+/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/heat-abel-impedance-access.txt
+bytes=4215 sha256=cf1e126cbe3eceefb55eedcac2a4d77770b92ff5fbe5a3330fa12b5307b1ae5a
+/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/heat-matching-upper-pro/answer.txt
+bytes=20511 sha256=09ceb3f0ed85e512f75be134d22f3225038c72c68d0de65aac24694cdd022cea
+
+Final worker-owned artifact identities:
+/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/heat-matching-upper-audit/audit.txt
+bytes=8049 sha256=ff798a2b3b9de74e27148af828ccdfb3fba383d2b374c48d3bb1435c2526f5e9
+/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/heat-matching-upper-audit/append-ready-proof.txt
+bytes=33694 sha256=79d9385026b0dc8d9f99a771d8fb4968c53d6c4cf8969d35fbb7da8f504cfc3b
+
+Checks: exact same-class identity with published section 82; exact expected-cost lower statement; independent equation/inequality review completed; proof claim numbering and complete append boundary checked. These are read-only proof/artifact checks, not builds or formal kernel verification.
+No repository mutation, delegation, Pro query, downloads, builds, or other-worker linked-output reads were performed.
+Only persistent authorized audit outputs and runner-required attempt artifacts were written. No worktree or disposable build/temporary materials were created.
+The shared checkout advanced externally during review. Both immutable reads are identified above; no assumption of stable live HEAD was used for final provenance.

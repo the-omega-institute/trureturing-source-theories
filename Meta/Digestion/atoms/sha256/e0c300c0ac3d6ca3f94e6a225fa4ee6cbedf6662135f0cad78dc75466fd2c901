@@ -1,0 +1,113 @@
+**Lemma 83.8 (Full finite-data modulus).** There are fixed $C_0\geq1$ and $\beta>0$ such that
+
+$$
+\|U-V\|_\infty\leq C_0\left[m^{-\gamma} +m e^{\beta m}\max_{0\leq j\leq2m}|Q_U(k_0+j)-Q_V(k_0+j)|\right]
+\tag{83.36}
+$$
+
+for all $m\geq1$ and $U,V$ in (83.1). One may take $\beta=2a+2\log7$, where $a$ is the exponential access constant in (83.5), after enlarging $C_0$ to absorb all fixed factors.
+
+*Proof.* If the maximum data discrepancy in (83.36) is $d_Q$, (83.5) and (83.15) give
+
+$$
+\delta_G:=\max_{0\leq j\leq2m}|\Delta G(k_0+j)| \leq4C_Ae^{a(k_0+2m)}d_Q.
+$$
+
+Substitute this exact moment error into (83.31) and then (83.22). The result is
+
+$$
+\|U-V\|_\infty \leq C\left[m^{-\gamma}+m7^{2m}4C_Ae^{ak_0+2am}d_Q\right].
+$$
+
+Absorbing $4C_Ae^{ak_0}$ into $C_0$ proves (83.36). In particular the amplification is exponential in $m$, with no factor $e^{c m\log m}$. $\square$
+
+*Proof of Theorem 83.2.* The class (83.1) is nonempty (it contains $U\equiv1$), uniformly bounded and equicontinuous. It is closed in $C([0,1])$ in sup norm: pointwise bounds, equality to 1 off $K$, and each inequality $|U(x)-U(y)|\leq M|x-y|^\gamma$ persist under uniform limits. Arzelà–Ascoli makes it a compact metric space, hence separable. Fix a dense sequence $(U_\ell)_{\ell\geq1}$ in this exact class once and for all.
+
+For each $m\geq1$ write $L=2m+1$ and
+
+$$
+F_m(U)=(Q_U(k_0),\ldots,Q_U(k_0+2m))\in[0,1]^L.
+$$
+
+It is continuous. For example bounded multiplication by $U-V$ preserves the common operator domain, and the resolvent identity gives
+
+$$
+|Q_U(k)-Q_V(k)| \leq\frac{k^2}{(g+k^2)^2}\|U-V\|_\infty.
+\tag{83.37}
+$$
+
+Thus $S_m=F_m(\mathcal U_{\gamma,M})$ is compact, and the image of the chosen sequence is dense in $S_m$. For every empirical vector $z\in\mathbb R^L$ let
+
+$$
+d_m(z)=\operatorname{dist}_{\ell^\infty}(z,S_m) =\inf_{\ell\geq1}\|z-F_m(U_\ell)\|_\infty.
+$$
+
+This is a finite continuous 1-Lipschitz function. For any fixed $\delta_Q>0$ define
+
+$$
+\begin{aligned}
+\ell_m(z)&=\min\{\ell\geq1:\|z-F_m(U_\ell)\|_\infty<d_m(z)+\delta_Q\},\\
+\qquad\widehat U(z)&=U_{\ell_m(z)}.
+\end{aligned}
+\tag{83.38}
+$$
+
+Density ensures the set is nonempty for every $z$, including empirical vectors far from $S_m$. Each condition in the set is Borel (in fact open); the event that $\ell$ is its first satisfying index is its intersection with the complements of the finitely many preceding conditions. Hence $\ell_m$ and the countably valued estimator into $C([0,1])$ are Borel. This supplies an everywhere-defined deterministic fitting rule without invoking an unspecified argmin selection.
+
+Take
+
+$$
+\begin{aligned}
+c_*&=(3C_0)^{-1},\qquad\\
+\delta_Q&=c_*e^{-(\beta+2)m},\qquad\\
+n&=\left\lceil\frac{\log(2L/\alpha)}{2\delta_Q^2}\right\rceil.
+\end{aligned}
+\tag{83.39}
+$$
+
+For each $j=0,\ldots,2m$, perform exactly $n$ independent shots with the single packet $f$ and independently sampled ages $\operatorname{Exp}((k_0+j)^2)$. The design is nonadaptive; it uses $N=Ln$ shots in every outcome. Every sampled age is finite almost surely, so finitely many shots produce a finite maximum age almost surely. Let $\widehat Q_j$ be the average of the binary outcomes in that group and $z=(\widehat Q_j)_j$. By (83.10) these are averages of independent Bernoulli variables of means $Q_U(k_0+j)$; the ages may be discarded after performing the shots. Hoeffding and a union bound give the uniform event
+
+$$
+\mathbb P_U\{\|z-F_m(U)\|_\infty>\delta_Q\} \leq2L e^{-2n\delta_Q^2}\leq\alpha.
+\tag{83.40}
+$$
+
+On its complement, $d_m(z)\leq\delta_Q$. The selected member in (83.38) therefore has $\|F_m(\widehat U)-z\|_\infty<2\delta_Q$, and
+
+$$
+\|F_m(\widehat U)-F_m(U)\|_\infty<3\delta_Q.
+$$
+
+Equation (83.36) now gives
+
+$$
+\begin{aligned}
+\|\widehat U-U\|_\infty\\
+&\leq C_0m^{-\gamma}+3C_0c_*m e^{-2m}\\
+&\leq(C_0+1)m^{-\gamma}.
+\end{aligned}
+\tag{83.41}
+$$
+
+For the last inequality, $m^{\gamma+1}e^{-2m}\leq m^2e^{-2m}\leq1$ for $m\geq1$. Set $D=C_0+1$ and choose
+
+$$
+m=\max\{1,\lceil(D/\varepsilon)^{1/\gamma}\rceil\}.
+\tag{83.42}
+$$
+
+Then (83.40)–(83.41) prove the required uniform error probability. The deterministic integer cap is explicitly
+
+$$
+N=(2m+1) \left\lceil\frac{9C_0^2}{2}e^{2(\beta+2)m} \log\frac{2(2m+1)}{\alpha}\right\rceil.
+\tag{83.43}
+$$
+
+In particular, uniformly for $m\geq1$,
+
+$$
+N\leq C m e^{2(\beta+2)m}\log\frac{C m}{\alpha}.
+$$
+
+At fixed confidence $\alpha$, taking logarithms bounds this by $\log N\leq C_\alpha m$. For sufficiently small $\varepsilon$, (83.42) gives $m\leq C\varepsilon^{-1/\gamma}$ and therefore (83.4). This establishes a multiplicative upper bound on $N$ of exponential order, rather than a weaker assertion with an extra $\log(1/\varepsilon)$ in its exponent. The cap also gives $\sup_U\mathbb E_U N=N$. All statistical randomness has been realized by legal physical ages and the actual fresh binary shots. $\square$
+

@@ -1,0 +1,44 @@
+**Lemma 83.6 (Local Hölder plus global-TV Jackson lemma).** Let $E$ be a compact subset of the circle $\mathbb T=\mathbb R/(2\pi\mathbb Z)$ and let $O$ be a fixed open neighborhood of $E$, with $\operatorname{dist}(E,O^c)>0$. Suppose a finite real signed Borel measure $\eta$ has total variation at most $W$ and on $O$ has a density $b$ with $\|b\|_\infty+[b]_\gamma\leq H$, in circular distance. Let
+
+$$
+\begin{aligned}
+J_m(\theta)&=c_m\left(\frac{\sin((m+1)\theta/2)}{\sin(\theta/2)}\right)^4,\\
+\qquad\int_{-\pi}^{\pi}J_m(\theta)d\theta&=1,\qquad m\geq1.
+\end{aligned}
+\tag{83.28}
+$$
+
+Then $J_m$ is a nonnegative trigonometric polynomial of degree $2m$, its Fourier coefficients in the convention $\widehat J_m(j)=\int e^{-ij\theta}J_m(\theta)d\theta$ satisfy $|\widehat J_m(j)|\leq1$, and
+
+$$
+\sup_{\theta\in E}|(J_m*\eta)(\theta)-b(\theta)|\leq C m^{-\gamma}.
+\tag{83.29}
+$$
+
+The constant depends only on $W,H,\gamma$ and the separation. Singular signed mass is allowed everywhere outside $O$.
+
+*Proof.* The squared sine ratio is the modulus square of $\sum_{r=0}^m e^{ir\theta}$; its square has degree $2m$ and is nonnegative. For $|\theta|\leq\pi$ the absolute ratio is at most $C\min(m+1,|\theta|^{-1})$. Integration of the fourth power gives an upper bound $C(m+1)^3$ for its normalizing integral. On $|\theta|\leq1/(m+1)$ the ratio is at least $c(m+1)$, giving the matching lower bound. Therefore
+
+$$
+\begin{aligned}
+J_m(\theta)&\leq C\min\{m,m^{-3}|\theta|^{-4}\},\qquad\\
+\int_{-\pi}^{\pi}|\theta|^\gamma J_m(\theta)d\theta&\leq C_\gamma m^{-\gamma}.
+\end{aligned}
+\tag{83.30}
+$$
+
+The last inequality follows by splitting at $1/m$; $0<\gamma\leq1<3$ ensures that the outer integral has the same bound. Positivity and normalization imply the Fourier coefficient bound.
+
+Choose $r>0$ smaller than half the separation in the statement. At $\theta\in E$ write exactly
+
+$$
+\begin{aligned}
+J_m*\eta(\theta)-b(\theta)
+={}&\int_{d(s,\theta)<r}J_m(\theta-s)(b(s)-b(\theta))ds\\
+&+\int_{d(s,\theta)\geq r}J_m(\theta-s)d\eta(s)
+-b(\theta)\int_{d(s,\theta)\geq r}J_m(\theta-s)ds.
+\end{aligned}
+$$
+
+The first term is at most $H C_\gamma m^{-\gamma}$. The second is at most $C_r Wm^{-3}$ by global variation, and the third at most $C_r Hm^{-3}$. This last term accounts for the omitted constant-density mass. Since $m^{-3}\leq m^{-\gamma}$, (83.29) follows. $\square$
+

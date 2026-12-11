@@ -1,0 +1,53 @@
+{
+  "conclusion": {
+    "status": "prepared_for_publication",
+    "section": 83,
+    "rendered_append": {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/heat-upper-publication/section-83-append.md",
+      "bytes": 35535,
+      "sha256": "267bd307e88d47e24a8021b05365d7cc7b93252115335381a8bf5b4065a2e965"
+    },
+    "envelope_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/heat-upper-publication/publication-envelope.json",
+    "immutable_theory_source": {
+      "repository": "/Users/macstudio/omega/trureturing-source-theories",
+      "revision": "2b689aa92caf58d941b09ddddc24faf96f330b46",
+      "path": "docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_II.md",
+      "sha256": "b7e5f4bfc9a422c5426039950077200c7cd2674886f59c26463364589b5a59ff"
+    },
+    "approved_proof": {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/heat-matching-upper-audit/append-ready-proof.txt",
+      "bytes": 33694,
+      "sha256": "79d9385026b0dc8d9f99a771d8fb4968c53d6c4cf8969d35fbb7da8f504cfc3b"
+    },
+    "independent_audit": {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/heat-matching-upper-audit/audit.txt",
+      "bytes": 8049,
+      "sha256": "ff798a2b3b9de74e27148af828ccdfb3fba383d2b374c48d3bb1435c2526f5e9",
+      "supplied_verdict": "APPROVE"
+    },
+    "source_reconciliation_evidence": {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/heat-matching-upper-audit/source-evidence.txt",
+      "bytes": 2598,
+      "sha256": "d3bbbc6627fc21a32abd3ba33db8da78510265ba1399ead64e5c9755ca1c3613"
+    },
+    "same_class": "Exactly section 82 K_(gamma,M): fixed ring arcs 1,1; pendant lengths sqrt(2),1; other three potentials zero; 1/2 <= U <= 3/2, U=1 off K=[1/4,3/4], [U]_gamma <= M, fixed 0<gamma<=1 and M>0; unit Kirchhoff coefficients, Dirichlet leaves and absolute binary normalization.",
+    "experiment": "Single normalized phi_[1/4,3/8] packet on e0. For j=0,...,2m, independent fresh binary heat shots at independently sampled Exp(rate=(k0+j)^2) ages, k0=3. Every age is finite almost surely; N is deterministic. No deterministic-age substitution.",
+    "upper_bound": "Theorem 83.2: at every fixed 0<alpha<1 and sufficiently small epsilon, a Borel estimator is uniformly epsilon-accurate with probability >=1-alpha and deterministic shot cap N <= exp(C_alpha epsilon^(-1/gamma)); this also bounds worst expected count.",
+    "section82_lower_bound": "Theorem 82.1/(82.2): at every fixed 0<=alpha<1/2, every uniformly epsilon-accurate estimator in the full private causal experiment satisfies sup_U E_U N >= exp(c_alpha epsilon^(-1/gamma)) for sufficiently small epsilon. Policies allow arbitrary unit complex calibrated-arc packets and arbitrary finite ages. The bound also applies to deterministic uniform caps and to the single-packet restriction.",
+    "sample_complexity": "Corollary 83.9: for fixed 0<alpha<1/2 and small epsilon, exp(c_alpha epsilon^(-1/gamma)) <= N_*(epsilon,alpha) <= exp(C_alpha epsilon^(-1/gamma)), separately for each of the two costs (minimax worst expected count; minimax deterministic uniform cap) and each of the two policy classes (full section 82 private causal queries; the single fixed packet).",
+    "preservation_checks": {
+      "all_approved_proof_prose_retained": true,
+      "all_mathematical_tokens_retained_modulo_layout": true,
+      "display_blocks": 74,
+      "numbered_claims": 9,
+      "equation_tags": 44,
+      "final_append_anchor_retained": true,
+      "combined_volume_lines_at_pin": 3698,
+      "template": "skills/theory-volume-template/SKILL.md",
+      "additional_content": "One provenance paragraph; mathematical layout only otherwise."
+    },
+    "publication_state": "Prepared artifact only. No repository writes, worktree, ingestion, Lean invocation, Pro call, PR, or delegation. Q6.1 retains the lone Theory writing slot; this preparation does not claim release or publication acceptance.",
+    "cleanup": "No worktree, build products, downloads or disposable research copies were created. The append, envelope and reproducible renderer are intentionally retained in the authorized persistent output directory; runner result and sentinel are retained in the authorized attempt directory."
+  },
+  "log_ref": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/rh-continuation-dec12-heat-upper-prep-01a1da1d/attempt-1/worker.stdout.log"
+}

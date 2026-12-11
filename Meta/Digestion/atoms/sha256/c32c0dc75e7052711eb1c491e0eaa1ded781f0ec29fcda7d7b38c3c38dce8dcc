@@ -1,0 +1,57 @@
+**Lemma 83.7 (Moment stability for the actual reflection measure).** There is a fixed $C$ such that for all $U,V\in\mathcal U_{\gamma,M}$, $m\geq1$ and $\delta\geq0$,
+
+$$
+\begin{aligned}
+\max_{0\leq j\leq2m}|G_U(k_0+j)-G_V(k_0+j)|&\leq\delta\\
+\quad\Longrightarrow\quad\|B_U-B_V\|_{L^\infty(K)}&\leq C[m^{-\gamma}+m7^{2m}\delta].
+\end{aligned}
+\tag{83.31}
+$$
+
+*Proof.* First weight $\nu_U$ to obtain the finite signed measure $e^{-2k_0t}d\nu_U(t)$, then push it forward by $y=e^{-2t}$ to a signed measure $\rho_U$ on $[0,1]$ (with zero mass assigned at $y=0$). Its TV is at most $W=9M_0/(2k_0)$, and
+
+$$
+\int_0^1 y^j d\rho_U(y)=G_U(k_0+j),\qquad j=0,1,\ldots.
+\tag{83.32}
+$$
+
+Let $\theta=\arccos(2y-1)\in[0,\pi]$ and define an even circle measure $\eta_U$ by splitting each mass of $\rho_U$ equally between $\theta$ and $-\theta$. At the endpoints the two copies coincide and still have the same total mass. This Borel pushforward has TV at most $W$. In the convention $\widehat\eta_U(j)=\int e^{-ij\theta}d\eta_U(\theta)$,
+
+$$
+\widehat\eta_U(j)=\int T_{|j|}(2y-1)d\rho_U(y).
+\tag{83.33}
+$$
+
+Write $P_j(y)=T_j(2y-1)$ and let $a_j$ be the sum of the absolute values of its monomial coefficients. The recurrence $P_{j+1}=(4y-2)P_j-P_{j-1}$ gives $a_{j+1}\leq6a_j+a_{j-1}$, with $a_0=1,a_1=3$. Induction gives $a_j\leq7^j$. Thus (83.32) and the hypothesis imply
+
+$$
+|\widehat\eta_U(j)-\widehat\eta_V(j)|\leq7^{|j|}\delta, \qquad |j|\leq2m.
+\tag{83.34}
+$$
+
+On the positive arc corresponding to $0<t<1$, the inverse map is
+
+$$
+t(\theta)=-\log\cos(\theta/2),\qquad \frac{dt}{d\theta}=\frac12\tan(\theta/2).
+$$
+
+Lemma 83.5 and change of variables give the exact local density
+
+$$
+\begin{aligned}
+b_U(\theta)&=a_0(\theta)B_U(t(\theta)),\qquad\\
+a_0(\theta)&=\tfrac12e^{-2k_0t(\theta)}\frac{dt}{d\theta}.
+\end{aligned}
+\tag{83.35}
+$$
+
+The negative arc has the even reflection. On the fixed open arc corresponding to $t\in(1/8,7/8)$ the factor is smooth and strictly positive, and both it and its reciprocal are bounded on any fixed closed neighborhood of the image of $K$. There the densities $b_U$ have a uniform Hölder bound. The global measures may be signed or singular elsewhere, including at and after the actual leaf reflection; they still satisfy the uniform TV bound.
+
+Apply Lemma 83.6 to $\eta_U-\eta_V$ on the compact positive arc $E$ corresponding to $K$, with a slightly smaller fixed neighborhood than the preceding open arc. Its local density is $b_U-b_V$, its local Hölder bound is uniform, and its TV is at most $2W$. Fourier inversion for the finite trigonometric polynomial $J_m$ gives
+
+$$
+J_m*(\eta_U-\eta_V)(\theta) =\frac1{2\pi}\sum_{|j|\leq2m}\widehat J_m(j) (\widehat\eta_U(j)-\widehat\eta_V(j))e^{ij\theta}.
+$$
+
+Its absolute value is at most $(4m+1)7^{2m}\delta/(2\pi)$. Combining with (83.29), then dividing by the positive minimum of $a_0$ on $E$, proves (83.31). Reflection terms have been controlled through their global TV, never removed from the moments. $\square$
+
