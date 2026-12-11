@@ -1,0 +1,213 @@
+{
+  "status": "prepared-only",
+  "official_source": {
+    "id": "scalar-euclidean-neumann-finite-data-alias",
+    "path": "docs/develop/theory/SCALAR_EUCLIDEAN_NEUMANN_FINITE_DATA_ALIAS.md",
+    "revision": "8b33d16d96088953a18f8bce39f53decf03b475a"
+  },
+  "archive": "packet.zip",
+  "archive_bytes": 111496,
+  "archive_sha256": "bcae17d9ea53550f9f414ddd4c9db24cbb94a3cb507024b0cdc036ffa8743775",
+  "members": [
+    {
+      "member": "accepted/atoms/762c368926fd1c8bac37b779d945bdc1f476a57fd954e1f6177794690c85386c",
+      "bytes": 5285,
+      "sha256": "762c368926fd1c8bac37b779d945bdc1f476a57fd954e1f6177794690c85386c",
+      "origin": {
+        "repository": "the-omega-institute/trureturing-source-theories",
+        "revision": "8b33d16d96088953a18f8bce39f53decf03b475a",
+        "path": "Meta/Digestion/atoms/sha256/762c368926fd1c8bac37b779d945bdc1f476a57fd954e1f6177794690c85386c"
+      }
+    },
+    {
+      "member": "accepted/atoms/7e696159ed3784f82821b5b235952b368bdf4ca900c65c6e6567eaa66aaceb9d",
+      "bytes": 3603,
+      "sha256": "7e696159ed3784f82821b5b235952b368bdf4ca900c65c6e6567eaa66aaceb9d",
+      "origin": {
+        "repository": "the-omega-institute/trureturing-source-theories",
+        "revision": "8b33d16d96088953a18f8bce39f53decf03b475a",
+        "path": "Meta/Digestion/atoms/sha256/7e696159ed3784f82821b5b235952b368bdf4ca900c65c6e6567eaa66aaceb9d"
+      }
+    },
+    {
+      "member": "accepted/atoms/ae3ac313f3d280f368675104246a89fb0292ff0ca2dbd3f1dc67a7cbf675878d",
+      "bytes": 11589,
+      "sha256": "ae3ac313f3d280f368675104246a89fb0292ff0ca2dbd3f1dc67a7cbf675878d",
+      "origin": {
+        "repository": "the-omega-institute/trureturing-source-theories",
+        "revision": "8b33d16d96088953a18f8bce39f53decf03b475a",
+        "path": "Meta/Digestion/atoms/sha256/ae3ac313f3d280f368675104246a89fb0292ff0ca2dbd3f1dc67a7cbf675878d"
+      }
+    },
+    {
+      "member": "accepted/atoms/cbb231aa5287c488c0a185cc534a2bf5debfd4c9a843a11322b763cb0bb61a19",
+      "bytes": 2155,
+      "sha256": "cbb231aa5287c488c0a185cc534a2bf5debfd4c9a843a11322b763cb0bb61a19",
+      "origin": {
+        "repository": "the-omega-institute/trureturing-source-theories",
+        "revision": "8b33d16d96088953a18f8bce39f53decf03b475a",
+        "path": "Meta/Digestion/atoms/sha256/cbb231aa5287c488c0a185cc534a2bf5debfd4c9a843a11322b763cb0bb61a19"
+      }
+    },
+    {
+      "member": "accepted/atoms/d65018aeda68a2d01b57b2a7c3ef0b87f0193603b916c00eda6fabd8076ae7ea",
+      "bytes": 2083,
+      "sha256": "d65018aeda68a2d01b57b2a7c3ef0b87f0193603b916c00eda6fabd8076ae7ea",
+      "origin": {
+        "repository": "the-omega-institute/trureturing-source-theories",
+        "revision": "8b33d16d96088953a18f8bce39f53decf03b475a",
+        "path": "Meta/Digestion/atoms/sha256/d65018aeda68a2d01b57b2a7c3ef0b87f0193603b916c00eda6fabd8076ae7ea"
+      }
+    },
+    {
+      "member": "accepted/atoms/e8d829a015b396966c3441fa6ccc9a3739cb2feb327bb92f3d8213aad62215d6",
+      "bytes": 2570,
+      "sha256": "e8d829a015b396966c3441fa6ccc9a3739cb2feb327bb92f3d8213aad62215d6",
+      "origin": {
+        "repository": "the-omega-institute/trureturing-source-theories",
+        "revision": "8b33d16d96088953a18f8bce39f53decf03b475a",
+        "path": "Meta/Digestion/atoms/sha256/e8d829a015b396966c3441fa6ccc9a3739cb2feb327bb92f3d8213aad62215d6"
+      }
+    },
+    {
+      "member": "accepted/native-targets.json",
+      "bytes": 8885,
+      "sha256": "b0d8e66d1c0366292e5a2caaa95f22cd2e78651afc9612ed660b85d05cd2618d",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-calderon-publication/native-targets.json"
+    },
+    {
+      "member": "accepted/publication-receipt.json",
+      "bytes": 11245,
+      "sha256": "b030c9fada2da1826f662fe6782b8b8084c36deac37313d9c6e367642d36dfd9",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-calderon-publication/publication-receipt.json"
+    },
+    {
+      "member": "accepted/request-body.txt",
+      "bytes": 6037,
+      "sha256": "0d1258abc5f5d37c7e32757f85e6e2cba69198716de153d2d0d474853a7a0aed",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-calderon-publication/request-body.txt"
+    },
+    {
+      "member": "accepted/source.txt",
+      "bytes": 98710,
+      "sha256": "0375c07eb584afcd58413231d635ee2c310ca124a87502f1cf8b1f9ae884b35f",
+      "origin": {
+        "repository": "the-omega-institute/trureturing-source-theories",
+        "revision": "8b33d16d96088953a18f8bce39f53decf03b475a",
+        "path": "docs/develop/theory/SCALAR_EUCLIDEAN_NEUMANN_FINITE_DATA_ALIAS.md"
+      }
+    },
+    {
+      "member": "author/finite-boundary-bandwidth.txt",
+      "bytes": 5827,
+      "sha256": "705f31101f839605e4c3aa5f7822dd17e0255a16f5217f086da44528d41ba20a",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/ntd-infinite-rank-cgo/finite-boundary-bandwidth.txt"
+    },
+    {
+      "member": "author/gaussian-confidence-no-log.txt",
+      "bytes": 2467,
+      "sha256": "6e9a0cabfec7197ef8c7815e89eed6c187b7382d790a469941b25138df8897a7",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/ntd-infinite-rank-cgo/gaussian-confidence-no-log.txt"
+    },
+    {
+      "member": "author/single-current-quantitative-probability.txt",
+      "bytes": 5780,
+      "sha256": "d1cacfcca8b309969cda9a09aed0134c7701ae7d6acc8f9928edc7407f1a8a9b",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/ntd-infinite-rank-cgo/single-current-quantitative-probability.txt"
+    },
+    {
+      "member": "finite-band-audit/audit.txt",
+      "bytes": 24194,
+      "sha256": "c892668c41833ccc6b3073b01df540eb82eaffb007c9491ab833f79b1b11795d",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/finite-boundary-bandwidth-audit/audit.txt"
+    },
+    {
+      "member": "finite-band-audit/input-manifest.json",
+      "bytes": 5471,
+      "sha256": "3202e8890a76994f10f70127abe45798762101d731be1c839f999d63e0750785",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/finite-boundary-bandwidth-audit/input-manifest.json"
+    },
+    {
+      "member": "finite-band-audit/verification.json",
+      "bytes": 3075,
+      "sha256": "709a700f8c40bb3caa75e2a688255e5929c3aa8a56e8fa5366e9cbaeda8ef139",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/finite-boundary-bandwidth-audit/verification.json"
+    },
+    {
+      "member": "primary/apss-v2-excerpts.txt",
+      "bytes": 25181,
+      "sha256": "8197ded80e377d825c850b8f7afd575e32b3181de4bbe0bd9a1746e9cb02fcc1",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/finite-boundary-bandwidth-audit/sources/apss-v2-excerpts.txt"
+    },
+    {
+      "member": "primary/harrach-v1-primary-text.txt",
+      "bytes": 22570,
+      "sha256": "8a6410ae8202523dbbeaf26c5ebc6bfb062038413296d8565278d4b38c949a7b",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-quantitative-probability-audit/sources/harrach-v1-primary-text.txt"
+    },
+    {
+      "member": "quantitative-audit/audit.txt",
+      "bytes": 19132,
+      "sha256": "c19552ccb1d0c179b0830cb71af1f8a0153ca751dc71f276ecdca2f69a8c1e5c",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-quantitative-probability-audit/audit.txt"
+    },
+    {
+      "member": "quantitative-audit/input-manifest.json",
+      "bytes": 6764,
+      "sha256": "d0c9f760e4b985b79604b08b1c7616b26dffa999e157393b11ce96ed57acda7b",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-quantitative-probability-audit/input-manifest.json"
+    },
+    {
+      "member": "quantitative-audit/validated-bound.txt",
+      "bytes": 6769,
+      "sha256": "e12015d1e516b2ba20e24e62c1391390cf6d261215b1c0fa7eba9dea3419a12b",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-quantitative-probability-audit/validated-bound.txt"
+    },
+    {
+      "member": "quantitative-audit/verification.json",
+      "bytes": 2908,
+      "sha256": "7d535b628d9977743e032e90398bcb2756d9c689b2b1d54cb005c67c3896be1d",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-quantitative-probability-audit/verification.json"
+    },
+    {
+      "member": "quantitative-audit/verify-artifacts.py",
+      "bytes": 3843,
+      "sha256": "bf92aff7f02d30b8beb7da48edf71ed496688108abe66da2e9614c35e0da96a4",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-quantitative-probability-audit/verify-artifacts.py"
+    }
+  ],
+  "files": {
+    "theory-append.txt": {
+      "bytes": 16102,
+      "sha256": "8d2ef5f27e39f09c660101f73580d773c4557b92e2ccab1949363985abf87a71"
+    },
+    "theory-append.patch": {
+      "bytes": 16496,
+      "sha256": "b66feef32b9e03da2cf23ad6e2954257d5b7ad2820279f4d38dde6239a60cd7f"
+    },
+    "requests-targets.json": {
+      "bytes": 1336,
+      "sha256": "2c654352e70c7ee5828190a92de3a1b1262ce75654fbc4b2dfb16800d59f2fd4"
+    },
+    "requests-supplement.txt": {
+      "bytes": 3234,
+      "sha256": "98130e47f003b748c8fc1fbdebe7df0f356699cae01ecc933e80d0e14a017fa5"
+    },
+    "source-receipt.json": {
+      "bytes": 2838,
+      "sha256": "a677f52cb7f8fce7428dbf15bb451812a3bafe7e60e0b51dcf085a4124a4b886"
+    },
+    "verify.py": {
+      "bytes": 6150,
+      "sha256": "ad23c030738edccaf5b4ba80408c45f289d1b70d5a26ef9c8f5c1d61321976c2"
+    }
+  },
+  "scope": "Addition-only manuscript and local Requests supplement. No publication, ingestion, build, new atoms or formal coverage.",
+  "cleanup": {
+    "worktrees_created": 0,
+    "temporary_extractions": 0,
+    "downloads": 0,
+    "background_jobs": 0,
+    "retained": "Only compact deliverable, pinned prior source/Requests and audited evidence."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "PASS": true,
+  "number": 1994,
+  "url": "https://github.com/the-omega-institute/trureturing-requests/issues/1994",
+  "state": "open",
+  "title": "[Formalization] One-current Calder\u00f3n recovery, CGO rank and smooth collar-free stability",
+  "exact_body_readback": true,
+  "body_sha256": "0d1258abc5f5d37c7e32757f85e6e2cba69198716de153d2d0d474853a7a0aed",
+  "accepted_revision": "8b33d16d96088953a18f8bce39f53decf03b475a",
+  "publication_pr": 1271,
+  "immutable_atoms": {
+    "theorem/12.1": "e8d829a015b396966c3441fa6ccc9a3739cb2feb327bb92f3d8213aad62215d6",
+    "theorem/12.2": "d65018aeda68a2d01b57b2a7c3ef0b87f0193603b916c00eda6fabd8076ae7ea",
+    "theorem/13.1": "762c368926fd1c8bac37b779d945bdc1f476a57fd954e1f6177794690c85386c",
+    "proposition/13.2": "cbb231aa5287c488c0a185cc534a2bf5debfd4c9a843a11322b763cb0bb61a19",
+    "theorem/14.1": "7e696159ed3784f82821b5b235952b368bdf4ca900c65c6e6567eaa66aaceb9d",
+    "theorem/16.1": "ae3ac313f3d280f368675104246a89fb0292ff0ca2dbd3f1dc67a7cbf675878d"
+  },
+  "cross_links": [
+    1146,
+    1139
+  ],
+  "scope": "Sections 12\u201316 including distinct smooth collar-free tangent rank and stability; original parameter and spatial regularities preserved",
+  "dedup": "request-dedup.json",
+  "no_existing_request_modified": true,
+  "no_formal_completion_or_coverage_claim": true
+}

@@ -1,0 +1,67 @@
+**Theorem 17.1 (Model-dependent finite-band one-current design).** Let $\Omega\subset\mathbb R^n$ be bounded, connected and $C^\infty$, $n\ge3$, with access to its entire boundary $\Gamma$. Let $O\subset\mathbb R^d$ be open, $d\ge1$, and $K\subset O$ nonempty and compact. Let $p\mapsto\sigma_p$ be a strictly positive injective immersion in $C^2(O;C^2(\overline\Omega))$. Assume either:
+
+- all $\sigma_p$ agree with one fixed smooth positive coefficient on one fixed collar of the entire boundary, as in Theorem 14.1; or
+- both $\sigma_p$ and every first parameter tangent $D\sigma_p[v]$ belong to $C^\infty(\overline\Omega)$, as in Theorem 16.1, without common boundary jets or collars.
+
+The second regime does not assume spatial smoothness of second parameter tangents or uniform bounds on all spatial seminorms. Arbitrary collar-free spatial $C^2$ coefficients are outside this statement. Put $H=L^2_0(\Gamma,dS;\mathbb R)$, with one total-zero-current constraint and one global mean-zero voltage gauge, and $N(p)=N_{\sigma_p}$. Let $H_L$ be nested finite-dimensional spaces of smooth boundary functions with dense union in $H$, and $P_L$ their orthogonal projections. Set $r=2d+1$.
+
+There is a deterministic finite $L_0$, depending on the model, $K$ and the exhaustion, such that for every fixed $L\ge L_0$ almost every joint design $(f,g_1,\ldots,g_r)\in H_L^{r+1}$ makes
+
+$$
+T_{f,G}(p)=\big(\langle g_i,N(p)f\rangle_H\big)_{i=1}^r
+          =G P_L N(p)f
+$$
+
+injective on $K$, with injective parameter differential at each $p\in K$, and some $b(f,G)>0$ satisfying
+
+$$
+\|T_{f,G}(p)-T_{f,G}(q)\|_2\ge b(f,G)|p-q|,\qquad
+\|DT_{f,G}(p)[v]\|_2\ge b(f,G)|v|
+$$
+
+for all $p,q\in K$ and $v\in\mathbb R^d$. Here $G:H_L\to\mathbb R^r$ has rows $g_i$. These are $r$ actual scalar linear functionals of the **same whole physical voltage from one applied current** $f$. The voltage need not itself lie in $H_L$. The good joint designs are open, dense and conull for finite-dimensional Lebesgue measure, hence conull under every joint absolutely continuous design law. The whole projected voltage $p\mapsto P_LN(p)f$ has the same properties for almost every $f$, with its own lower constant.
+
+For literal finite spatial bandwidth take $H_L$ to be the full-boundary Laplace–Beltrami spectral exhaustion, removing only the one global constant. If $\Gamma$ is disconnected, retain the other componentwise-constant zero modes allowed by total mean zero. General smooth finite spans give finite-dimensional profiles; spectral spans give band-limited $f$ and $g_i$.
+
+Proof. APSS [arXiv:2608.14324v2, Proposition 5.1](https://arxiv.org/html/2608.14324v2#S5.Thmtheorem1) gives analytic coefficient dependence of the physical NtD into the compact operators on $H$. Thus $N$ is $C^2$ in operator norm, with compact first derivatives. Define the parameter-normalized secant/tangent set
+
+$$
+\mathcal C=\overline{\{(N(p)-N(q))/|p-q|:p,q\in K,\ p\ne q\}}
+ \ \cup\ \{DN(p)[v]:p\in K,\ |v|=1\}.
+$$
+
+This set is norm compact. A convergent subsequence of parameter pairs either has distinct limiting endpoints, or its normalized difference tends, by the fundamental theorem of calculus on short segments in $O$, to $DN(p)[v]$ for a limiting unit direction. The tangent set is compact too. Every element is an actual normalized secant or a tangent; §§13–14 and 16 give infinite rank in the respective regimes. Infinite rank is not being asserted to be closed under norm limits.
+
+For every finite integer $k$, compactness and singular-value continuity give
+
+$$
+\kappa_k=\min_{A\in\mathcal C}s_k(A)>0.
+$$
+
+Since each $A$ is compact and $P_L\to I$ strongly,
+$\|A-P_LAP_L\|\to0$. This convergence is uniform over the compact set $\mathcal C$: the compression maps are contractions, so a finite operator-norm net reduces it to finitely many compact operators. Consequently, for every sufficiently large $L$,
+
+$$
+\min_{A\in\mathcal C}s_k(B_A)\ge\kappa_k/2>0,
+\qquad B_A=P_LA|_{H_L}.
+$$
+
+This is a simultaneous finite **input and output** rank witness. We choose $k=r+1=2d+2$ to support the quantitative theorem below; rank $r$ already suffices for qualitative genericity. The compact-set and compression devices have explicit antecedents in APSS Lemma 5.2, Proposition 5.3 and the proof of Theorem 3.4.
+
+We also need the covering bound
+$\mathcal N(\mathcal C,\|\cdot\|,\delta)\le M\delta^{-\nu}$ for $0<\delta\le1$, where $\nu=2d$ and centers lie in $\mathcal C$. Choose $\rho>0$ with the closed $\rho$-neighborhood of $K$ compact in $O$. Near secants and tangents are exactly the image of the compact set
+
+$$
+\{(p,v,t):p\in K,\ v\in S^{d-1},\ 0\le t\le\rho/4,\ p-tv\in K\}
+$$
+
+under $(p,v,t)\mapsto\int_0^1DN(p-utv)[v]\,du$. Bounded $DN,D^2N$ on that neighborhood make this map uniformly locally Lipschitz. Its parameter covering exponent is $d+(d-1)+1=2d$; for $d=1$ the sphere has two points. Far secants, $|p-q|\ge\rho/4$, are a locally Lipschitz image of a compact subset of $K^2$, with the same exponent. Representatives of occupied parameter cells give centers in the true operator set. This proves the covering bound for arbitrary compact $K$, without convexity, analyticity or a manifold assumption on $K$.
+
+Define the continuous joint-design modulus
+
+$$
+b(f,G)=\min_{A\in\mathcal C}\|GB_Af\|_2.
+$$
+
+Theorem 18.1 proves $b>0$ almost surely for one Gaussian joint law having an everywhere positive density, hence outside a Lebesgue-null set. Continuity makes $\{b>0\}$ open, and conullness makes it dense. Every absolutely continuous joint law therefore has the same qualitative conclusion; positive marginal densities alone would not suffice for a singular joint law. Normalized secants and tangents give the displayed bounds. Finally $b\le\|G\|_{\mathrm{op}}\min_A\|B_Af\|$, so Fubini gives the whole-projected-voltage assertion for almost every $f$. A singleton $K$ retains the tangent assertion; empty $K$ or a zero-dimensional parameter model has only the corresponding vacuous assertions. No numerical $L_0$ or conditioning estimate follows from infinite rank alone.
+

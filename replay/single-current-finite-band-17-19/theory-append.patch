@@ -1,0 +1,190 @@
+--- a/docs/develop/theory/SCALAR_EUCLIDEAN_NEUMANN_FINITE_DATA_ALIAS.md
++++ b/docs/develop/theory/SCALAR_EUCLIDEAN_NEUMANN_FINITE_DATA_ALIAS.md
+@@ -591 +591,187 @@
+ ## 追加锚（本行以下为增补区）
++
++## 17. One finite-band current and a common finite voltage recorder
++
++This continuation uses the actual full-boundary NtD operator and the two physical rank regimes proved in §§13–16. It concerns a **fixed compact parameter family**, with the spatial cutoff selected after that family. The earlier finite-data aliases retain their quantifiers.
++
++**Theorem 17.1 (Model-dependent finite-band one-current design).** Let $\Omega\subset\mathbb R^n$ be bounded, connected and $C^\infty$, $n\ge3$, with access to its entire boundary $\Gamma$. Let $O\subset\mathbb R^d$ be open, $d\ge1$, and $K\subset O$ nonempty and compact. Let $p\mapsto\sigma_p$ be a strictly positive injective immersion in $C^2(O;C^2(\overline\Omega))$. Assume either:
++
++- all $\sigma_p$ agree with one fixed smooth positive coefficient on one fixed collar of the entire boundary, as in Theorem 14.1; or
++- both $\sigma_p$ and every first parameter tangent $D\sigma_p[v]$ belong to $C^\infty(\overline\Omega)$, as in Theorem 16.1, without common boundary jets or collars.
++
++The second regime does not assume spatial smoothness of second parameter tangents or uniform bounds on all spatial seminorms. Arbitrary collar-free spatial $C^2$ coefficients are outside this statement. Put $H=L^2_0(\Gamma,dS;\mathbb R)$, with one total-zero-current constraint and one global mean-zero voltage gauge, and $N(p)=N_{\sigma_p}$. Let $H_L$ be nested finite-dimensional spaces of smooth boundary functions with dense union in $H$, and $P_L$ their orthogonal projections. Set $r=2d+1$.
++
++There is a deterministic finite $L_0$, depending on the model, $K$ and the exhaustion, such that for every fixed $L\ge L_0$ almost every joint design $(f,g_1,\ldots,g_r)\in H_L^{r+1}$ makes
++
++$$
++T_{f,G}(p)=\big(\langle g_i,N(p)f\rangle_H\big)_{i=1}^r
++          =G P_L N(p)f
++$$
++
++injective on $K$, with injective parameter differential at each $p\in K$, and some $b(f,G)>0$ satisfying
++
++$$
++\|T_{f,G}(p)-T_{f,G}(q)\|_2\ge b(f,G)|p-q|,\qquad
++\|DT_{f,G}(p)[v]\|_2\ge b(f,G)|v|
++$$
++
++for all $p,q\in K$ and $v\in\mathbb R^d$. Here $G:H_L\to\mathbb R^r$ has rows $g_i$. These are $r$ actual scalar linear functionals of the **same whole physical voltage from one applied current** $f$. The voltage need not itself lie in $H_L$. The good joint designs are open, dense and conull for finite-dimensional Lebesgue measure, hence conull under every joint absolutely continuous design law. The whole projected voltage $p\mapsto P_LN(p)f$ has the same properties for almost every $f$, with its own lower constant.
++
++For literal finite spatial bandwidth take $H_L$ to be the full-boundary Laplace–Beltrami spectral exhaustion, removing only the one global constant. If $\Gamma$ is disconnected, retain the other componentwise-constant zero modes allowed by total mean zero. General smooth finite spans give finite-dimensional profiles; spectral spans give band-limited $f$ and $g_i$.
++
++Proof. APSS [arXiv:2608.14324v2, Proposition 5.1](https://arxiv.org/html/2608.14324v2#S5.Thmtheorem1) gives analytic coefficient dependence of the physical NtD into the compact operators on $H$. Thus $N$ is $C^2$ in operator norm, with compact first derivatives. Define the parameter-normalized secant/tangent set
++
++$$
++\mathcal C=\overline{\{(N(p)-N(q))/|p-q|:p,q\in K,\ p\ne q\}}
++ \ \cup\ \{DN(p)[v]:p\in K,\ |v|=1\}.
++$$
++
++This set is norm compact. A convergent subsequence of parameter pairs either has distinct limiting endpoints, or its normalized difference tends, by the fundamental theorem of calculus on short segments in $O$, to $DN(p)[v]$ for a limiting unit direction. The tangent set is compact too. Every element is an actual normalized secant or a tangent; §§13–14 and 16 give infinite rank in the respective regimes. Infinite rank is not being asserted to be closed under norm limits.
++
++For every finite integer $k$, compactness and singular-value continuity give
++
++$$
++\kappa_k=\min_{A\in\mathcal C}s_k(A)>0.
++$$
++
++Since each $A$ is compact and $P_L\to I$ strongly,
++$\|A-P_LAP_L\|\to0$. This convergence is uniform over the compact set $\mathcal C$: the compression maps are contractions, so a finite operator-norm net reduces it to finitely many compact operators. Consequently, for every sufficiently large $L$,
++
++$$
++\min_{A\in\mathcal C}s_k(B_A)\ge\kappa_k/2>0,
++\qquad B_A=P_LA|_{H_L}.
++$$
++
++This is a simultaneous finite **input and output** rank witness. We choose $k=r+1=2d+2$ to support the quantitative theorem below; rank $r$ already suffices for qualitative genericity. The compact-set and compression devices have explicit antecedents in APSS Lemma 5.2, Proposition 5.3 and the proof of Theorem 3.4.
++
++We also need the covering bound
++$\mathcal N(\mathcal C,\|\cdot\|,\delta)\le M\delta^{-\nu}$ for $0<\delta\le1$, where $\nu=2d$ and centers lie in $\mathcal C$. Choose $\rho>0$ with the closed $\rho$-neighborhood of $K$ compact in $O$. Near secants and tangents are exactly the image of the compact set
++
++$$
++\{(p,v,t):p\in K,\ v\in S^{d-1},\ 0\le t\le\rho/4,\ p-tv\in K\}
++$$
++
++under $(p,v,t)\mapsto\int_0^1DN(p-utv)[v]\,du$. Bounded $DN,D^2N$ on that neighborhood make this map uniformly locally Lipschitz. Its parameter covering exponent is $d+(d-1)+1=2d$; for $d=1$ the sphere has two points. Far secants, $|p-q|\ge\rho/4$, are a locally Lipschitz image of a compact subset of $K^2$, with the same exponent. Representatives of occupied parameter cells give centers in the true operator set. This proves the covering bound for arbitrary compact $K$, without convexity, analyticity or a manifold assumption on $K$.
++
++Define the continuous joint-design modulus
++
++$$
++b(f,G)=\min_{A\in\mathcal C}\|GB_Af\|_2.
++$$
++
++Theorem 18.1 proves $b>0$ almost surely for one Gaussian joint law having an everywhere positive density, hence outside a Lebesgue-null set. Continuity makes $\{b>0\}$ open, and conullness makes it dense. Every absolutely continuous joint law therefore has the same qualitative conclusion; positive marginal densities alone would not suffice for a singular joint law. Normalized secants and tangents give the displayed bounds. Finally $b\le\|G\|_{\mathrm{op}}\min_A\|B_Af\|$, so Fubini gives the whole-projected-voltage assertion for almost every $f$. A singleton $K$ retains the tangent assertion; empty $K$ or a zero-dimensional parameter model has only the corresponding vacuous assertions. No numerical $L_0$ or conditioning estimate follows from infinite rank alone.
++
++## 18. Linear Gaussian confidence tail without a logarithmic loss
++
++**Theorem 18.1 (Quantitative common-current confidence).** Use Theorem 17.1's compact operator family, covering constant $M$, $\nu=2d$, $r=\nu+1$, and a fixed adequate band $H_L$ of dimension $m$. Write
++
++$$
++k=r+1,\quad s=\min_{A\in\mathcal C}s_k(B_A)>0,\quad
++f=Qx,\quad x\sim N(0,I_m),
++$$
++
++where $Q$ is a fixed positive-definite covariance square root on $H_L$. Let $G$ have independent $N(0,1)$ matrix entries, independently of $x$, in an $H$-orthonormal basis of $H_L$. Thus its $r$ rows are independent standard Gaussian physical test functions, all applied to the single response to $f$. Set
++
++$$
++\begin{aligned}
++q_-&=s_{\min}(Q)>0,&\beta&=\max(1,\|Q\|_{\mathrm{op}}),&D&=(r+1)m,\\
++v_r&=\frac1{2^{r/2}\Gamma(r/2+1)},&
++\mu_{k,r}&=2^{-r/2}\frac{\Gamma((k-r)/2)}{\Gamma(k/2)},&
++C_*&=v_r(sq_-)^{-r}\mu_{k,r},\\
++S_\nu&=\sum_{j=1}^{\infty}4^{j\nu}e^{-4^{j-2}},&&
++C_{\rm lin}&=M\beta^\nu C_*\big[2^r+2^{D/2}S_\nu\big].
++\end{aligned}
++$$
++
++Then, for $0<\varepsilon\le1/2$,
++
++$$
++\mathbb P\{b(f,G)\le\varepsilon\}\le C_{\rm lin}\varepsilon.
++$$
++
++In particular, for any prescribed failure probability $0<\xi<1$, the deterministic choice
++
++$$
++c_\xi=\min\{1/2,\ \xi/\max(1,C_{\rm lin})\}
++$$
++
++gives, with probability at least $1-\xi$, simultaneously for all $p,q\in K$ and $v\in\mathbb R^d$,
++
++$$
++|p-q|\le c_\xi^{-1}\|T_{f,G}(p)-T_{f,G}(q)\|_2,\qquad
++\|DT_{f,G}(p)[v]\|_2\ge c_\xi|v|.
++$$
++
++For conductivity $L^\infty$ loss multiply the inverse constant by the finite model factor $L_K$ satisfying $\|\sigma_p-\sigma_q\|_\infty\le L_K|p-q|$. All constants are fixed before sampling. They depend on the compact model, band, exhaustion and Gaussian covariance; their functional dependence on $\xi$ is explicit, while numerical values require separate geometry and spectral estimates.
++
++Proof. The first $k$ singular values of $B_AQ$ are at least $sq_-$, so $\|B_AQx\|$ stochastically dominates $sq_-\chi_k$. Direct integration of the chi density gives
++$\mathbb E\chi_k^{-r}=\mu_{k,r}<\infty$ because $k>r$. For deterministic nonzero $u$, $Gu$ has law $\|u\|Z_r$. Integrating the maximum Gaussian density over the radius-$t$ ball gives $\mathbb P\{\|Gu\|\le t\}\le v_rt^r\|u\|^{-r}$. Conditioning on the **one common** $x$ therefore proves, uniformly in $A$,
++
++$$
++\mathbb P(E_A(t))\le C_*t^r,\qquad E_A(t)=\{\|GB_AQx\|\le t\}.
++$$
++
++The extra rank $k=r+1$ is essential to this inverse-moment argument: at $k=r$ that moment diverges. No independence between operators or parameter pairs is used.
++
++Stack $z=(x,\operatorname{vec}G)\sim N(0,I_D)$ and put $W=\|z\|$. The exact Gaussian density identity
++
++$$
++e^{W^2/4}\,d\gamma_{I_D}(z)=2^{D/2}\,d\gamma_{2I_D}(z)
++$$
++
++doubles the covariance of both independent factors. Their bilinear product is multiplied by two in law. Hence the joint weighted small-ball estimate is
++
++$$
++\mathbb E\big[e^{W^2/4}{\bf1}_{E_A(t)}\big]
++ \le2^{D/2}C_*(t/2)^r.
++$$
++
++Partition into $S_0=\{W\le1\}$ and $S_j=\{2^{j-1}<W\le2^j\}$, $j\ge1$. On $S_j$, including $j=0$,
++
++$$
++\|G(B_A-B_{A'})Qx\|
++ \le\tfrac12\|Q\|_{\mathrm{op}}W^2\|A-A'\|
++ \le\beta4^j\|A-A'\|.
++$$
++
++Choose, before sampling, a deterministic net of mesh $\delta_j=\varepsilon/(\beta4^j)$ in $\mathcal C$, of size at most $M\beta^\nu4^{j\nu}\varepsilon^{-\nu}$. A minimizer with value at most $\varepsilon$ has a net representative of value at most $2\varepsilon$. On $S_0$ the ordinary small-ball bound and union bound give $M\beta^\nu C_*2^r\varepsilon^{r-\nu}$. On $S_j$, $j\ge1$, the weighted estimate gives for each net center
++
++$$
++\mathbb P(E_A(2\varepsilon)\cap S_j)
++ \le e^{-4^{j-2}}\mathbb E[e^{W^2/4}{\bf1}_{E_A(2\varepsilon)}]
++ \le e^{-4^{j-2}}2^{D/2}C_*\varepsilon^r.
++$$
++
++Summing the deterministic nets and shells proves the stated constant, since $r-\nu=1$. The series converges: its successive-term ratio is $4^\nu e^{-3\cdot4^{j-2}}\to0$. Once that ratio is at most $1/2$ at $j=J$, the tail from $J$ is at most twice its first term. Thus the displayed constant is evaluable from the fixed model constants without any hidden $\varepsilon$ dependence. The shell and small-ball event are dependent; their joint bound comes from the density identity, not a product of marginal probabilities. The tilt is an integration device and does not change the physical sampling law. Letting $\varepsilon\downarrow0$ proves the almost-sure positivity used in Theorem 17.1. Substitution of $c_\xi$ proves the confidence claim.
++
++**Corollary 18.2 (Optional whole-band powers).** For any integer $k>\nu$, choose an adequate finite $L$ with $s_k=\min_A s_k(B_A)>0$, and retain the complete projected voltage from the same one current $f=Qx$. Put
++
++$$
++a_L(f)=\min_{A\in\mathcal C}\|B_Af\|,\qquad
++D_k=\frac{(s_kq_-)^{-k}}{2^{k/2}\Gamma(k/2+1)}.
++$$
++
++Then
++
++$$
++\begin{aligned}
++\mathbb P\{a_L(f)\le\varepsilon\}&\le C_{{\rm whole},k}\varepsilon^{k-\nu},\\
++C_{{\rm whole},k}&=M\beta^\nu D_k\left[2^k+
++2^{(m+k)/2}\sum_{j=1}^\infty2^{j\nu}e^{-4^{j-2}}\right],
++\qquad 0<\varepsilon\le1/2.
++\end{aligned}
++$$
++
++Indeed chi domination gives $\mathbb P\{\|B_AQx\|\le t\}\le D_kt^k$. Tilting only $x$ gives weighted bound $2^{m/2}D_k(t/\sqrt2)^k$. On its dyadic norm shells the Lipschitz constant is at most $\beta2^j$; nets of mesh $\varepsilon/(\beta2^j)$ give the displayed sum exactly as above. Thus any fixed desired power $a>0$ follows by choosing an integer $k\ge\nu+a$, with $L$ and constants allowed to depend on $k$. This does not give arbitrary powers for the fixed $r=2d+1$ scalar recorder, whose established bound is linear. Nor does one fixed finite band have arbitrarily large rank. The full physical voltage dominates its projection and inherits any such fixed-band lower bound.
++
++## 19. Attribution, scope and audit provenance for §§17–18
++
++Bastian Harrach, *Identifying piecewise polynomial conductivities with a single boundary measurement*, [arXiv:2612.09272v1](https://arxiv.org/pdf/2612.09272v1), **Lemma 1** supplies the Hölder operator-family rank-versus-dimension mechanism, with the Sauer–Yorke–Casdagli antecedents it cites. **Lemma 3** already proves both secant and directional-derivative infinite rank for its piecewise polynomial class. **Theorem 1 and Corollary 1** already give one generic current identifying that entire class with local boundary access in dimension at least two, without a prescribed bound on subdivisions or polynomial degree. Its nondegenerate infinite-dimensional Gaussian statement does not directly apply to a Gaussian supported in $H_L$; the compact-family restricted-rank witness above supplies that separate step. The present result is a quantitative, model-dependent full-boundary theorem, not a first generic single-current theorem or a replacement for Harrach's stronger universal/local scope.
++
++Giovanni S. Alberti, Damiano Poletti, Simone Sanna and Matteo Santacesaria, *Analytic inverse problems with finitely many random measurements*, [arXiv:2608.14324v2](https://arxiv.org/html/2608.14324v2), **§1.5** asks about one generic input with whole response and confidence-dependent stability. **Theorems 3.2 and 3.4** already use $2d+1$ independent current/test pairs, including a deterministic finite-band existence result on compact analytic models in Theorem 3.4. The present recorder shares one current across all rows and uses the stronger physical infinite-rank inputs in the specified $C^2$ immersed regimes. Their **Lemma 5.2, Proposition 5.3 and proof of Theorem 3.4** are antecedents for compact normalized secants/tangents and simultaneous input/output compression, and **Proposition 5.1** supplies the analytic physical operator map. The free row count has the classical Whitney/general-position antecedents discussed in APSS §1.4; compact inverse stability also has the Bourgeois/AAS antecedents credited in §16. These mechanisms are not claimed new here, and no exhaustive priority claim is made.
++
++The order of quantifiers is essential: fix the compact model and $K$, then select a sufficiently rich finite spatial band and sample its current and voltage rows. No cutoff or confidence constant uniform over all models, all bands or all nondegenerate covariances is asserted. In particular this does not contradict Theorem 12.2, which fixes a cutoff first and then constructs an aliased family. This theorem uses the **whole boundary** with actual surface measure; it establishes no partial-access, finite-electrode or point-voltage equivalence. The randomness describes the experimental design, not a prior on the unknown, a posterior guarantee, a minimax theorem or a reconstruction algorithm. The explicit confidence rate does not numerically determine the bandwidth or singular margin.
++
++The author inputs are `finite-boundary-bandwidth.txt`, `single-current-quantitative-probability.txt` and `gaussian-confidence-no-log.txt`. The finite-band audit approves the bridge and supplies the compact-operator singular-value witness. The quantitative audit approves the earlier logarithmic estimate and independently proves the sharper dyadic Gaussian-tilt estimate in `validated-bound.txt`; Theorem 18.1 and Corollary 18.2 use that audited strengthening. Both audits' Theory comparisons used `d340c9075fd104beb6d5715450a3c86f501b9bb0`; this continuation is prepared after accepted #1271 at `8b33d16d96088953a18f8bce39f53decf03b475a`, using the accepted §§13–16 as its PDE inputs. Exact input bytes, audit conclusions, algebra-only verification and the accepted source/Requests identities are retained in the accompanying continuation packet. No new PDE audit, Lean/kernel proof, ingestion, claim atom, frozen coverage or official acceptance of this continuation is asserted.
++
++## 追加锚（本行以下为增补区）
