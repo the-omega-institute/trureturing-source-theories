@@ -1,0 +1,82 @@
+**Proposition 84.6 (Same-graph maximum-age lower bound with private stopping).** There is a fixed $h>0$, depending only on $\gamma,M$, such that for every $A>0$ and $0<\varepsilon<h/3$, every policy in $\mathcal F_{\rm all}$ satisfying (84.5) obeys
+
+$$
+\sup_{U\in\mathcal C}\mathbb E_UN
+\geq\frac{1-2\alpha}{hA}\exp\!\left(\frac{d^2}{A}\right),
+\qquad d=\operatorname{dist}(K,\overline{e_0})=\tfrac14.
+\tag{84.30}
+$$
+
+The same necessary lower bound holds for every deterministic uniform cap and for the single-packet family.
+
+Proof. First derive a heat off-diagonal bound on the actual Kirchhoff graph. Let $\rho=\min\{d,\operatorname{dist}(\cdot,\overline{e_0})\}$. It is globally continuous and edgewise Lipschitz, with $|\rho'|\leq1$, zero on $e_0$ and equal to $d$ on $K$. Multiplication by $M_\xi=e^{\xi\rho}$ and its inverse preserve the common form domain (84.2): continuity at junctions and zero leaf traces persist. We use only form-domain preservation.
+
+For real $\xi$ and $z\in\mathcal D$, the conjugated form is
+
+$$
+\begin{aligned}
+h_U(M_\xi z,M_\xi^{-1}z)
+=\sum_e\int_e\bigl[|z'|^2+V_{U,e}|z|^2
+-\xi^2(\rho')^2|z|^2
++\xi\rho'(\overline z z'-\overline{z'}z)\bigr].
+\end{aligned}
+\tag{84.31}
+$$
+
+Its real part is at least $-\xi^2\|z\|_2^2$, because all actual potentials are nonnegative and the last term is purely imaginary. The differential norm inequality on the generator domain, followed by density, gives
+
+$$
+\|M_\xi e^{-sA_U}M_\xi^{-1}\|\leq e^{\xi^2s},\qquad s\geq0.
+$$
+
+Since $\rho=0$ on $e_0$ and $\rho=d$ on $K$, optimization over $\xi\geq0$ at $\xi=d/(2s)$ yields
+
+$$
+\|\mathbf1_K e^{-sA_U}P\|
+\leq e^{-\xi d+\xi^2s}\leq e^{-d^2/(4s)},\qquad s>0.
+\tag{84.32}
+$$
+
+Self-adjointness gives the reverse-direction estimate. This proves the required form of the Davies–Gaffney bound on the connected graph with its original vertex conditions.
+
+Choose a fixed smooth real bump $\psi$, supported strictly inside $K$ and extended by zero to $[0,1]$, with $0\leq\psi\leq1$ and $\max\psi=1$. Fix $h>0$ so that $h\leq1/2$ and $h[\psi]_\gamma\leq M$, and set $U_0=1$, $U_1=1+h\psi$ on $p_1$. Both belong to the exact class $\mathcal C$ and have separation $h$. The other three edge potentials remain zero. Their operator difference is bounded multiplication of norm $h$ supported in $K$. Bounded-perturbation Duhamel and (84.32) give, for $t>0$,
+
+$$
+\begin{aligned}
+\|P(e^{-tA_{U_1}}-e^{-tA_{U_0}})P\|
+&\leq h\int_0^t
+\exp\!\left[-\frac{d^2}{4(t-s)}-\frac{d^2}{4s}\right]ds\\
+&\leq ht e^{-d^2/t}.
+\end{aligned}
+\tag{84.33}
+$$
+
+The last step uses $1/s+1/(t-s)\geq4/t$. At $t=0$ the difference is zero. Since $te^{-d^2/t}$ increases on $(0,\infty)$, every unit complex packet on the whole calibrated arc and every allowed age satisfy
+
+$$
+|p_{U_1}(t,u)-p_{U_0}(t,u)|\leq q_A:=hA e^{-d^2/A},
+\qquad u\in P\mathcal H,\quad\|u\|_2=1,\quad 0\leq t\leq A.
+\tag{84.34}
+$$
+
+Fix this pair before drawing any private seed. Couple the seeds identically and maximally couple the Bernoulli replies as long as active histories match. Queries and stopping decisions then agree until the first mismatch. In the coupling, let $N_0$ be the count in the $U_0$ marginal. For every $j\geq1$,
+
+$$
+\begin{aligned}
+\mathbb P(\text{first mismatch at shot }j)
+&\leq q_A\mathbb P(\text{histories match before }j,\ N_0\geq j)\\
+&\leq q_A\mathbb P_{U_0}(N\geq j).
+\end{aligned}
+$$
+
+If the worst expected count is infinite, (84.30) is immediate. Otherwise both counts are almost surely finite. Without a mismatch the entire stopped transcripts, including the terminal estimates and seed if recorded, agree. The coupling inequality and monotone tail summation therefore imply
+
+$$
+\operatorname{TV}(\mathbb P_0,\mathbb P_1)
+\leq q_A\sum_{j\geq1}\mathbb P_{U_0}(N\geq j)
+=q_A\mathbb E_{U_0}N.
+\tag{84.35}
+$$
+
+This treats private stopping and expected cost directly. For $\varepsilon<h/3$, assign each reported estimate to the nearer member of the fixed pair, with a fixed tie rule. The two $\varepsilon$-balls are disjoint; uniform accuracy makes both testing errors at most $\alpha$. Thus $\operatorname{TV}(\mathbb P_0,\mathbb P_1)\geq1-2\alpha$. Combining with (84.35) proves (84.30). A deterministic cap bounds worst expected count, and restricting packets to $f$ restricts the policy family, so the other stated lower bounds follow. $\square$
+

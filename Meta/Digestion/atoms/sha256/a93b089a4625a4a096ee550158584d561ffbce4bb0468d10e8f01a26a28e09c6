@@ -1,0 +1,20 @@
+### 84.7. Completion of the joint theorem with uniform quantifiers
+
+Proof of Theorem 84.2, completed. Let
+
+$$
+A_0=\min\{1,(1-2\alpha)/h\}>0,
+\qquad c=\min\{c_p,d^2\}>0.
+\tag{84.37}
+$$
+
+For $0<A\leq A_0$, the prefactor in (84.30) is at least one. Combining (84.30) and (84.36) gives
+
+$$
+\sup_{U\in\mathcal C}\mathbb E_UN
+\geq\max\{e^{c_p\varepsilon^{-1/\gamma}},e^{d^2/A}\}
+\geq e^{c\max\{\varepsilon^{-1/\gamma},A^{-1}\}}.
+$$
+
+Choose $\varepsilon_0>0$ once, independently of $A$, small enough that for all $0<\varepsilon<\varepsilon_0$ the requirements of Proposition 84.5 hold, $\varepsilon<h/3$, $\varepsilon<\varepsilon_p$, and $\varepsilon^{-1/\gamma}\geq A_0^{-1}$. For $A>A_0$, the last condition gives $R=\varepsilon^{-1/\gamma}$, so (84.36) alone proves the same lower bound. Taking the infimum over all full-packet policies proves the lower for $N_{\rm exp}^{\mathcal F_{\rm all}}$. It therefore also holds for restricted-packet expected count and for both caps. Proposition 84.5 supplies one policy in the smallest family with deterministic cap $e^{C_*R}$, establishing all the upper bounds. Finally $N_{\rm exp}^{\mathcal F}\leq N_{\rm cap}^{\mathcal F}$ for either family. This proves (84.6) and its logarithmic formulation. $\square$
+

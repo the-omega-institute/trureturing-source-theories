@@ -1,0 +1,50 @@
+{
+  "status": "Publication-ready preparation; not ingested or published",
+  "request": "Requests #1943",
+  "section": 84,
+  "theory_pin": "ba770bc4521b82e020a0b5950444d17f916e9ef3",
+  "target": "docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_II.md",
+  "source_id": "zero-net-control-and-heat-spectral-inversion-continuation-ii",
+  "atomizer": "generic-v1",
+  "claim": "For each packet family, exp(cR)<=N_expected(eps,A)<=N_cap(eps,A)<=exp(CR), R=max(eps^(-1/gamma),A^(-1)); every A>0 and every 0<eps<eps_0 with constants and eps_0 independent of A at fixed gamma,M,alpha.",
+  "scope": "Exact localized graph, global Holder class and literal packet of sections 82-83. Deterministic single-packet upper with all ages in (0,A); causal full-calibrated-arc worst expected lower with private stopping.",
+  "artifacts": {
+    "rendered_append": {
+      "path": "theory-append.md",
+      "bytes": 25545,
+      "sha256": "e6e548ec36447f920f7220a93ba6f04eaf2302d85b9dcd9919388054697bf6c0"
+    },
+    "addition_only_patch": {
+      "path": "theory-append.patch",
+      "bytes": 27025,
+      "sha256": "6f52e5b4528e414a480ba5fb72f03a65dc16d145b0ae7278eaa6523280522d62"
+    },
+    "portability_packet": {
+      "path": "heat-joint-maximum-age-84-packet.zip",
+      "bytes": 150169,
+      "sha256": "8e4361786397d605a6a02165405027f915f5a665c57a680e15dc4529342782d9"
+    },
+    "packet_manifest": {
+      "path": "replay/heat-joint-maximum-age-84/manifest.json",
+      "bytes": 5832,
+      "sha256": "71101a97cd3d8bea8e23e52fcd67798b6afa152aa3e81442919fff473db59811"
+    },
+    "verification": {
+      "path": "append-validation.json",
+      "bytes": 1326,
+      "sha256": "b26b9ff9c39bb7f2d8fe976097557f38e2450e9a9835cf2009c5a9e4f9bbc0f1"
+    }
+  },
+  "capacity": {
+    "before_lines": 3698,
+    "append_lines": 448,
+    "after_lines": 4146,
+    "limit": 5000,
+    "remaining_lines": 854,
+    "all_prior_bytes_preserved": true
+  },
+  "publisher_handoff": "Verify exact base; append only and copy packet to replay/heat-joint-maximum-age-84/. Run make ingest SOURCE=zero-net-control-and-heat-spectral-inversion-continuation-ii; require exit 0 and coarse_fallbacks=0, inspect new atoms and writer additions, complete normal publication checks, then attach immutable references to Requests #1943. No atom or acceptance IDs are asserted here.",
+  "attribution": "Supplied completed proof and independent APPROVE audit preserved byte-exact. This serial rendering adds no review seat or novelty claim; The Omega Institute / CC-BY-4.0 retained.",
+  "execution": "No source or ledger writes, GitHub, worktrees, Lean, Pro or delegation. Read-only local Git-object access and offline byte verification only.",
+  "cleanup": "No worktree, download, build cache, extraction or disposable staging remains. Only requested preparation/portability evidence and required runner artifacts are retained."
+}

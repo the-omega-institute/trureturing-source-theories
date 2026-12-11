@@ -1,0 +1,15 @@
+**Theorem 84.2 (Joint maximum-age and precision minimax scale).** There are $c,C_*,\varepsilon_0>0$, depending only on the fixed $\gamma,M,\alpha$, graph and packet, such that for every $A>0$, every $0<\varepsilon<\varepsilon_0$ and each $\mathcal F\in\{\mathcal F_{\rm all},\mathcal F_f\}$,
+
+$$
+\begin{aligned}
+\exp(cR)&\leq N_{\rm exp}^{\mathcal F}(\varepsilon,A)
+\leq N_{\rm cap}^{\mathcal F}(\varepsilon,A)\leq\exp(C_*R),\\
+R&=\max\{\varepsilon^{-1/\gamma},A^{-1}\}.
+\end{aligned}
+\tag{84.6}
+$$
+
+The same constants and small-accuracy threshold work for all $A$. The upper bound uses only the single packet (84.3), a deterministic nonadaptive sequence of ages strictly in $(0,A)$, a deterministic number of shots, and a Borel estimator valued in the entire class $\mathcal C$. The lower bound allows every unit complex packet on the whole calibrated arc, arbitrary private causal choices and private stopping, and directly bounds worst expected count. Thus the logarithm of either minimax shot budget is $\Theta(R)$ in both policy families.
+
+Proof. Lemma 84.3 establishes the high-moment-only stability estimate for the actual signed reflection measure. Lemma 84.4 supplies its moments to the required precision using deterministic physical ages below $A$. Proposition 84.5 combines them into the stated single-packet cap. Proposition 84.6 supplies the age obstruction on the same graph for full causal expected cost. The final combination with Theorem 82.1 and Proposition 82.8, including an $A$-independent accuracy threshold, is given in §84.7.
+

@@ -1,0 +1,12 @@
+### 84.6. Precision obstruction retained from the exact antecedent
+
+Theorem 82.1 and Proposition 82.8 give fixed $c_p,\varepsilon_p>0$ such that every uniformly accurate policy on $\mathcal C$ in the unrestricted-age experiment has
+
+$$
+\sup_{U\in\mathcal C}\mathbb E_UN
+\geq\exp(c_p\varepsilon^{-1/\gamma}),\qquad0<\varepsilon<\varepsilon_p.
+\tag{84.36}
+$$
+
+The class in (84.1) is exactly that antecedent's localized class. Every policy with ages in $[0,A]$ is a permitted unrestricted-age policy. Consequently (84.36) holds for every $A>0$, with the same constants, including arbitrary private causal packet selection and private stopping. The smooth pair used for (84.30) is only a subexperiment for a lower bound; it does not replace or shrink the class in Theorem 84.2.
+

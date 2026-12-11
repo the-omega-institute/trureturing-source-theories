@@ -1,0 +1,423 @@
+JOINT MAXIMUM-AGE/PRECISION MINIMAX THEOREM ON THE LOCALIZED KIRCHHOFF CLASS
+
+Source convention. All numbered section/lemma references below refer to
+ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_II.md at Theory
+commit 54c867f2c750996f34b751b073f30c39212cb8a3. This proof establishes the
+new bounded-age extension using published Theorem 82.1, Proposition 82.8,
+and Lemmas 83.3--83.6. It also repeats the needed moment and statistical
+arguments, rather than assuming that the original low-moment modulus
+already applies to a high-moment-only vector.
+
+THEOREM.
+
+Fix 0<gamma<=1, M>0 and 0<alpha<1/2. Use the literal four-edge graph of
+Definition 83.1: two unit arcs join v_0 to v_1, the Dirichlet pendant at
+v_0 has length sqrt(2), and the Dirichlet pendant at v_1 has length one
+and coordinate x in [0,1] starting at v_1. All derivative, density and
+conductivity coefficients are one. The other three edge potentials are
+zero. Only U on pendant 1 varies in
+
+ C={U in C([0,1]): 1/2<=U<=3/2, U=1 off K, [U]_gamma<=M},
+ K=[1/4,3/4].                                                   (1)
+
+The inner products, continuous Kirchhoff conditions and common form
+domain are those of Definition 83.1. In particular A_U>=gI>0 uniformly.
+A fresh shot with unit packet u supported on the calibrated arc e_0
+and age t is Bernoulli with parameter <u,exp(-tA_U)u>.
+
+For A>0 restrict every actual shot to an age in [0,A]. Let N_exp be the
+infimum of sup_{U in C} E_U N over measurable private causal policies
+and estimators with uniform sup-norm eps accuracy of risk at most alpha.
+Let N_cap be the infimum of their deterministic uniform shot caps.
+Then there are c,C_*,eps_0>0, independent of A,eps, such that
+
+ exp(c R)<=N_exp(eps,A)<=N_cap(eps,A)<=exp(C_*R),
+ R=max(eps^(-1/gamma),A^(-1)),  A>0,  0<eps<eps_0.               (2)
+
+Each of these complexities also has the same two-sided order if the
+allowed policies are restricted to the single fixed packet of section
+83. The achieved upper uses this packet, a deterministic nonadaptive
+sequence of ages strictly in (0,A), and a deterministic number of fresh
+binary shots. No change of geometry, class, physical effect, support
+condition or exact-curve uniqueness hypotheses is made.
+
+PROOF OF THE UPPER BOUND.
+
+1. The fixed physical forward measure and its local density.
+
+Use the same k_0 as Lemma 83.4, fixed once for the whole class; k_0=3
+is permitted by that lemma. Let nu_U be its actual signed reflection
+measure, including the finite Dirichlet leaf. Define
+
+ Q_U(k)=k^2<f,(A_U+k^2)^(-1)f>,
+ G_U(k)=integral_0^infty exp(-2kt) d nu_U(t).
+
+Here f is exactly the normalized nonnegative packet in Definition 83.1,
+supported on I=[1/4,3/8] in e_0. Lemmas 83.3--83.4 give fixed constants
+C_a,a>0 such that, for k>=k_0 and U,V in C,
+
+ |G_U(k)-G_V(k)|<=4C_a exp(ak)|Q_U(k)-Q_V(k)|.                  (3)
+
+Weight nu_U by exp(-2k_0t) and push it forward by y=exp(-2t) to get
+a finite signed measure rho_U on [0,1], with no assigned mass at 0.
+Then, with a fixed W,
+
+ ||rho_U||_TV<=W,
+ integral y^j d rho_U(y)=G_U(k_0+j), j>=0.                      (4)
+
+Lift rho_U evenly to the circle by splitting each mass at y equally
+between phi=arccos(2y-1) and -phi. Call the result eta_U. Its TV is at
+most W. On the positive pre-reflection arc the density is
+
+ b_U(phi)=a_0(phi)B_U(t(phi)),
+ t(phi)=-log cos(phi/2),
+ a_0(phi)=(1/2)exp(-2k_0t(phi)) t'(phi).                        (5)
+
+The notation a_0(phi) in (5) denotes the smooth density factor, not the
+scalar bump height used later. Lemma 83.5 gives uniform gamma-Holder
+control for B_U on [1/8,7/8]. Thus on a fixed neighborhood O of the
+compact target arc E={phi: t(phi) in K}, b_U has uniform sup norm and
+Holder seminorm. Choose O with closure strictly inside the arc for
+t in (1/8,7/8). The factor a_0 is smooth and has a strictly positive
+minimum on E. Lemma 83.5 also gives a fixed triangular inverse constant:
+
+ ||U-V||_infty<=C_K ||B_U-B_V||_{L^infty(K)}.                   (6)
+
+There is no global absolute-continuity assertion: the rest of eta_U
+may be signed or singular. All of it remains in (4).
+
+2. Filtering away all moments below a linear cutoff.
+
+Fix r>0 so that every circular ball of radius r around E lies in O.
+Choose a fixed y_*>0 such that
+
+ y(phi)=(1+cos(phi))/2 >= y_*
+
+throughout those balls. For integers 1<=K_m<=m y_*/2 set
+
+ P_m(y)=sum_{h=K_m}^m binom(m,h)y^h(1-y)^(m-h).                (7)
+
+The polynomial P_m has degree m and is divisible by y^{K_m}. In fact
+its coefficient at y^q, for K_m<=q<=m, is
+
+ (-1)^(q-K_m) binom(m,q) binom(q-1,K_m-1).                     (8)
+
+For example (8) follows by expanding (1-y)^{m-h}, using
+binom(m,h)binom(m-h,q-h)=binom(m,q)binom(q,h), and summing the
+alternating partial binomial sum. The coefficient at y^{K_m} is
+binom(m,K_m)>0; the leading coefficient is nonzero. Directly from
+(7), its monomial coefficient l1 norm satisfies
+
+ ||P_m||_coef,1 <= sum_{h=K_m}^m binom(m,h)2^(m-h) <= 3^m.       (9)
+
+For y in [0,1] this is the probability of at least K_m successes in
+Bin(m,y), hence 0<=P_m(y)<=1. For y>=y_*, the missing event lies in
+{Bin(m,y)<=my/2}, and the elementary binomial Chernoff bound gives
+
+ 0<=1-P_m(y)<=exp(-m y_*/8).                                 (10)
+
+For completeness the latter bound follows from exponential Markov:
+for X of mean mu=my, E exp(-sX)=(1-y+y exp(-s))^m
+<=exp(mu(exp(-s)-1)). At s=log 2 and X<=mu/2 the resulting bound is
+exp(-mu(1-log(2))/2)<=exp(-mu/8). Condition K_m<=my_*/2 ensures
+{X<K_m} is contained in this event. No limiting hypothesis K_m/m->0
+is used anywhere.
+
+Use the positive normalized degree-2m Jackson kernel J_m of Lemma
+83.6 and define, for theta in E,
+
+ F_{m,U}(theta)=integral J_m(theta-phi)P_m(y(phi))d eta_U(phi).
+
+The difference from J_m*eta_U is split at circular distance r from
+theta. On the near part the measure has density b_U of sup norm at
+most H, so positivity, normalization and (10) bound the difference
+by H exp(-m y_*/8). On the far part Lemma 83.6 gives
+sup J_m<=C_r m^(-3), while |1-P_m|<=1, so total variation bounds
+the difference by C_r W m^(-3). Therefore Lemma 83.6 gives
+
+ sup_{theta in E}|F_{m,U}(theta)-b_U(theta)|<=C m^(-gamma).     (11)
+
+This argument applies to the unmodified signed global measure. Its
+constants are independent of K_m within the displayed admissible
+range. In particular no Holder seminorm of P_m b_U is needed.
+
+Let hat J_m(l)=integral exp(-ilphi)J_m(phi)dphi. The kernel is real
+and even, with |hat J_m(l)|<=1. Since eta_U and P_m(y(phi)) are even,
+the sine terms integrate to zero. Consequently F_{m,U}(theta) is
+the integral against rho_U of the polynomial
+
+ R_{m,theta}(y)=P_m(y)/(2pi) *
+ [hat J_m(0)+2 sum_{l=1}^{2m}hat J_m(l)cos(ltheta)T_l(2y-1)].   (12)
+
+The recurrence for T_l(2y-1) gives coefficient l1 norm at most 7^l:
+a_{l+1}<=6a_l+a_{l-1}, a_0=1,a_1=3. Thus (9) implies
+
+ deg R_{m,theta}<=3m,
+ [y^j]R_{m,theta}=0 for j<K_m,
+ ||R_{m,theta}||_coef,1<=C m 3^m 7^(2m).                     (13)
+
+For two class members put d_Q=max_{K_m<=j<=3m}|Delta Q(k_0+j)|.
+Equations (3)--(4) and (12)--(13) give
+
+ |F_{m,U}(theta)-F_{m,V}(theta)|
+ <=C m 3^m 7^(2m) exp(a(k_0+3m)) d_Q.
+
+Use (11), divide by the positive minimum of the fixed factor in
+(5), and apply (6). There are fixed C_0>=1 and beta>0 such that
+
+ ||U-V||_infty<=C_0[m^(-gamma)+m exp(beta m)d_Q].              (14)
+
+For instance beta=log(3)+2log(7)+3a works after absorbing fixed
+factors into C_0. This proves the required high-moment-only modulus.
+All constants were chosen before A and eps, and k_0 never changes.
+
+3. Exact deterministic physical access below A.
+
+For k>=k_0 set w_k=1-exp(-k^2 A), which lies strictly in (0,1).
+Let H_k denote Exp(k^2) conditioned on T<=A. Its distribution
+function on [0,A] is (1-exp(-k^2t))/w_k. For n>=1 use the fixed ages
+
+ u_i=(i-1/2)/n,
+ t_{k,i}=-k^(-2)log(1-w_k u_i), i=1,...,n.                    (15)
+
+Since exp(-k^2 A)<1-w_k u_i<1, every one of these finite ages is
+strictly between zero and A. At each take one fresh physical binary
+shot with packet f, with reply X_{k,i}. The statistic is
+
+ z_k=(w_k/n)sum_i X_{k,i}.                                   (16)
+
+By spectral calculus p_U(t)=<f,exp(-tA_U)f> is nonincreasing in
+[0,1]. The composition with the H_k quantile is also nonincreasing
+and has total variation at most one. The integral on (0,1) and its
+midpoint average both lie between the left and right uniform sums,
+whose difference is at most 1/n. Values at the endpoints can be
+defined by p_U(0),p_U(A). Hence the quadrature bias after multiplication
+by w_k is at most 1/n. The full Abel mean has exact representation
+
+ Q_U(k)=integral_0^infty k^2 exp(-k^2t)p_U(t)dt.
+
+The omitted part after A has absolute value at most exp(-k^2 A).
+It follows that
+
+ |E_U z_k-Q_U(k)|<=1/n+exp(-k^2 A).                           (17)
+
+The outcomes within a group need not have equal means. They are
+independent bounded random variables. Hoeffding, and w_k<=1, imply
+
+ P_U(|z_k-E_U z_k|>delta)<=2exp(-2n delta^2).                 (18)
+
+This does not treat a resolvent as a physical shot or assume a
+measured tail. The known weight w_k is part of the estimator.
+
+4. Uniform choice of parameters and Borel reconstruction.
+
+Set q=y_*/8 and choose an integer m_0 large enough that for all
+m>=m_0,
+
+ K_m=floor(y_*m/4) satisfies 1<=K_m<=m y_*/2 and K_m>=q m.
+
+The modulus (14) holds with this cutoff. Fix
+
+ D=beta+3,  B=8C_0.
+
+Choose a fixed L>=1 so that
+
+ q^2 L>=D,  B L^(-gamma)<=1.                                (19)
+
+For eps small enough that E=eps^(-1/gamma)>=1 and L E>=m_0, set
+
+ R=max(E,A^(-1)), m=ceil(L R), delta=exp(-D m).                (20)
+
+These small-eps requirements are independent of A. Moreover
+mA>=L, and for every k=k_0+j with K_m<=j<=3m,
+
+ k^2 A>=q^2 m^2 A>=q^2 L m>=D m.                            (21)
+
+Thus every omitted Abel tail is at most delta. Let ell=3m-K_m+1
+be the number of groups, and take in each group
+
+ n=ceil(delta^(-2) log(2(3m+1)/alpha)).                       (22)
+
+In particular 1/n<=delta, and the union of (18) over all groups
+has failure probability at most alpha. One can see this directly:
+2ell exp(-2n delta^2)<=2ell(alpha/(2(3m+1)))^2<=alpha.
+On the complementary event, (17) and (21) give
+
+ max_k |z_k-Q_U(k)|<=3delta.                                 (23)
+
+For completeness define the fit on every possible data vector.
+The class C is compact by Arzela--Ascoli and closedness of all
+conditions in (1). Choose a fixed dense sequence (U_l) in C.
+For the current finite vector define F_m(U)=(Q_U(k))_k. The actual
+resolvent identity and common floor imply
+
+ |Q_U(k)-Q_V(k)|<=k^2(g+k^2)^(-2)||U-V||_infty,
+
+so F_m is continuous and S_m=F_m(C) is compact. Put
+d_m(z)=dist_infty(z,S_m), a continuous function. Choose the first
+index l satisfying
+
+ ||F_m(U_l)-z||_infty<d_m(z)+delta,
+
+and return U_l. Such an index exists by density. Each inequality
+defines a Borel set, and a first-index rule is Borel. On (23),
+d_m(z)<=3delta and the fitted candidate satisfies
+
+ ||F_m(U_l)-F_m(U)||_infty<7delta.                            (24)
+
+Apply (14):
+
+ ||U_l-U||_infty
+ <=C_0m^(-gamma)+7C_0m exp(-(D-beta)m)
+ <=8C_0m^(-gamma)=B m^(-gamma)<=eps.                         (25)
+
+Here m^(gamma+1)exp(-3m)<=m^2exp(-3m)<=1 for m>=1, and the last
+inequality follows from (19)--(20). Thus the error probability is
+at most alpha uniformly over the entire class C.
+
+The total shot count is the deterministic integer ell n, bounded by
+
+ C_alpha m exp(2Dm)log(C_alpha m)<=exp(C'_alpha m).
+
+For R>=1 and L>=1, m=ceil(LR)<=2LR. This yields the upper in (2)
+with a constant independent of A and eps. The exact ages (15)
+are deterministic before any observations and strictly below A.
+Their arithmetic precision and the unrestricted fit are not
+claimed to be computationally efficient. A hard cap also bounds
+the worst expected count.
+
+PROOF OF THE LOWER BOUND.
+
+5. Same-graph Davies--Gaffney bound on the full calibrated arc.
+
+Let P project onto all of L2(e_0), not merely the fixed packet
+interval I. Let d=dist(K,e_0)=1/4 in the actual graph metric, and
+let rho be min(d,dist(.,closure(e_0))). This function is globally
+continuous on the graph and edgewise Lipschitz with |rho'|<=1.
+It vanishes on e_0 and equals d on K. For every real xi, both
+exp(xi rho) and its inverse preserve the common FORM domain:
+continuity at vertices and zero Dirichlet leaf values persist.
+No assertion that these multipliers preserve the Kirchhoff
+operator domain is needed.
+
+For M_xi=exp(xi rho), the conjugated generator is M_xi A_U M_xi^(-1).
+Its diagonal form on z in the common form domain is
+
+ h_U(M_xi z,M_xi^(-1)z)
+ =sum_e integral [|z'|^2+V_{U,e}|z|^2-xi^2(rho')^2|z|^2
+                 +xi rho'(conj(z)z'-conj(z')z)].
+
+The last term has zero real part. All V_{U,e} are nonnegative, so
+the real part is at least -xi^2||z||_2^2. Equivalently, applying
+the differential norm inequality first on the generator domain
+and extending by density gives
+
+ ||M_xi exp(-sA_U) M_xi^(-1)||<=exp(xi^2 s), s>=0.
+
+Since rho is zero on e_0 and d on K, for xi>=0,
+
+ ||1_K exp(-sA_U)P||<=exp(-xi d+xi^2s).
+
+Optimizing at xi=d/(2s) proves the same-graph estimate
+
+ ||1_K exp(-sA_U)P||<=exp(-d^2/(4s)), s>0.                  (26)
+
+The reverse-direction estimate follows by self-adjointness. This
+derivation explicitly handles the original Kirchhoff form; it
+does not replace the graph by disconnected edge semigroups.
+
+6. A fixed separated bump pair and private-stopping testing.
+
+Choose a fixed real smooth psi supported in the interior of K,
+with 0<=psi<=1 and max psi=1, extending it by zero on [0,1].
+Choose a fixed scalar h>0 such that
+
+ h<=1/2,  h[psi]_gamma<=M.
+
+Set U_0=1 and U_1=1+h psi on pendant 1, with the unchanged zero
+potentials on the other three edges. Both are in exactly C, and
+their sup separation is h. Their difference is bounded
+multiplication, of norm h and supported in K. Bounded perturbation
+Duhamel together with (26) therefore yields, for every t>0,
+
+ ||P(exp(-tA_1)-exp(-tA_0))P||
+ <=h integral_0^t exp[-d^2/(4(t-s))-d^2/(4s)]ds
+ <=h t exp(-d^2/t).                                         (27)
+
+The second inequality uses 1/s+1/(t-s)>=4/t for 0<s<t.
+At t=0 the difference is zero. Since t exp(-d^2/t) is increasing
+for t>0, every age in [0,A] and every unit complex u in P H obey
+
+ |p_1(t,u)-p_0(t,u)|<=q_A:=h A exp(-d^2/A).                  (28)
+
+Fix this pair BEFORE any private seed is drawn. Couple the two
+seeds identically and use maximal Bernoulli couplings at every
+matching active history. Until the first different reply, the
+histories agree, hence the chosen packets, ages, and stopping
+decisions agree. If N_0 is the shot count in the U_0 marginal,
+
+ P(first mismatch at shot j)
+ <=q_A P(histories match before j, N_0>=j)
+ <=q_A P_{U_0}(N>=j).
+
+If a worst expected count is infinite the needed lower is
+automatic. Otherwise counts are finite almost surely in both
+marginals. Without a mismatch the entire stopped transcripts,
+including terminal estimates and any included seed, agree.
+The coupling inequality and monotone tail summation imply
+
+ TV(P_0,P_1)<=q_A sum_{j>=1}P_{U_0}(N>=j)
+             =q_A E_{U_0}N.                                (29)
+
+This includes private stopping and expected cost directly;
+there is no Markov truncation loss or substitution of a cap.
+
+For eps<h/3 the two eps balls are disjoint. Assign a reported
+estimate to the nearer candidate, with a fixed tie rule. Uniform
+accuracy at risk alpha makes both testing errors at most alpha,
+so TV(P_0,P_1)>=1-2alpha. Equation (29) yields
+
+ sup_{U in C} E_U N >= (1-2alpha)exp(d^2/A)/(h A).             (30)
+
+Every deterministic uniform cap bounds this expected count and
+therefore has the same necessary lower. This argument covered
+all allowed complex calibrated-arc packets, not just f.
+
+7. Combining the precision and age obstructions uniformly.
+
+Theorem 82.1 and Proposition 82.8, on the identical class C,
+give fixed c_p,eps_p>0 such that every uniformly accurate policy
+in the unrestricted-age experiment satisfies
+
+ sup_{U in C} E_U N>=exp(c_p eps^(-1/gamma)), eps<eps_p.       (31)
+
+An age-bounded policy is a permitted policy in that experiment,
+so (31) holds for every A without a new constant. Let
+
+ A_0=min(1,(1-2alpha)/h)>0.
+
+For 0<A<=A_0 the prefactor in (30) is at least one, and (30)
+gives exp(d^2/A). Combining with (31) gives exp(cR), with
+c=min(c_p,d^2)>0. For A>A_0, shrink eps_0 independently of A
+so that eps^(-1/gamma)>=A_0^(-1), in addition to eps<h/3,
+eps<eps_p and all the upper-bound requirements. Then R equals
+eps^(-1/gamma), so (31) alone proves the same bound.
+
+This proves the lower in (2) with an A-independent small-eps
+threshold. It holds for the full-policy expected count, hence
+also for full-policy caps and either budget under single-packet
+restrictions. The constructed upper belongs to the smallest
+policy family under consideration and is a deterministic cap.
+All claimed versions follow. Taking logarithms proves
+Theta(max(eps^(-1/gamma),A^(-1))) in both budget conventions.
+
+Scope. Constants depend on the fixed gamma,M,alpha, graph and
+packet; uniformity is in A>0 and 0<eps<eps_0, not in M->0,
+gamma->0, confidence->0, or varying geometry. The proof counts
+fresh binary observations and imposes only a maximum age per
+shot. It does not assert a bound on total evolution time,
+computational effort, numerical representation length, or a
+larger unlocalized potential class. It preserves the original
+physical finite-leaf reflections and the exact clean-pendant
+uniqueness hypotheses. This is ordinary mathematical proof,
+not a new formal or experimental verification.

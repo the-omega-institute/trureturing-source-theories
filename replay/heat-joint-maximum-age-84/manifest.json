@@ -1,0 +1,141 @@
+{
+  "packet": "heat-joint-maximum-age-84",
+  "format_version": 1,
+  "request": "Requests #1943",
+  "theory_pin": "ba770bc4521b82e020a0b5950444d17f916e9ef3",
+  "audit_theory_pin": "54c867f2c750996f34b751b073f30c39212cb8a3",
+  "target": "docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_II.md",
+  "source_id": "zero-net-control-and-heat-spectral-inversion-continuation-ii",
+  "atomizer": "generic-v1",
+  "section": 84,
+  "git_blob_sha1": "56130825dd6794bc5aa587b344bfd7cf8c913a73",
+  "pin_equivalence": "Both immutable commits were read as exact local Git objects and yielded the identical manuscript blob and bytes.",
+  "base": {
+    "bytes": 168401,
+    "lines": 3698,
+    "sha256": "9d91e6846b9c988da344b9d21bc348a18dd1e4fab38af3c5fdc818954f9d9b87"
+  },
+  "append": {
+    "bytes": 25545,
+    "lines": 448,
+    "sha256": "e6e548ec36447f920f7220a93ba6f04eaf2302d85b9dcd9919388054697bf6c0"
+  },
+  "after_append": {
+    "bytes": 193946,
+    "lines": 4146,
+    "sha256": "a372da8134b134a19adc74afabc982e174d48a7ce0ce1772669bed564ac43860"
+  },
+  "capacity_limit": 5000,
+  "remaining_lines": 854,
+  "class": "Exact localized K_{gamma,M}=U_{gamma,M}: 1/2<=U<=3/2, U=1 off [1/4,3/4], global Holder seminorm <=M; original graph and literal packet.",
+  "theorem": "At fixed 0<gamma<=1, M>0 and 0<alpha<1/2, for every A>0 and every 0<eps<eps_0 with eps_0 independent of A: exp(cR)<=N_exp<=N_cap<=exp(CR), R=max(eps^(-1/gamma),A^(-1)), separately for all packets and the single fixed packet.",
+  "new_claim_leads": [
+    "Definition 84.1",
+    "Theorem 84.2",
+    "Lemma 84.3",
+    "Lemma 84.4",
+    "Proposition 84.5",
+    "Proposition 84.6"
+  ],
+  "roles": {
+    "scientific_input": "Supplied completed ordinary proof and supplied independent APPROVE audit, preserved unchanged.",
+    "earlier_notes": "Attributed constructions, not replacement proofs or additional reviews.",
+    "preparation": "Serial Codex rendering, local-object source reconciliation and append-integrity verification; no new independent review seat or scientific verdict.",
+    "production": "Requested consensus-rnd:sshx implementation carrier; no new carrier launch, Pro call, delegation or model-vote aggregation.",
+    "authorship_license": "The Omega Institute; CC-BY-4.0 as retained in the exact base; input roles and origins preserved."
+  },
+  "verification_scope": "Read-only byte identities, exact source excerpt, addition-only patch reconstruction in memory and the same line-count convention as scripts/theory_capacity.py. Not canonical ingestion, analytic theorem certification, Lean/kernel verification or official acceptance.",
+  "manifest_integrity": "This manifest excludes itself; the external publication envelope hashes it and the complete zip.",
+  "files": {
+    "README.txt": {
+      "bytes": 4060,
+      "lines": 63,
+      "sha256": "d9c110f1adff8d42b050bfed97d5bf8c635a7d7f8a0304a3c034410d7daef49a"
+    },
+    "attributed/heat-fixed-maximum-age-upper.txt": {
+      "bytes": 6781,
+      "lines": 31,
+      "sha256": "4bf0d88dc837ef7dcf08f13a3aefdcfccf4cbd93e4b9ecea5074ed61e0e01749"
+    },
+    "attributed/heat-joint-maximum-age-minimax.txt": {
+      "bytes": 4523,
+      "lines": 19,
+      "sha256": "1e8fe4b7797a726ded55f1a73da38b78a7a3afd54f48e77fa0d05e4d69e88c00"
+    },
+    "framing/codex-theory-ingest/SKILL.md": {
+      "bytes": 1224,
+      "lines": 14,
+      "sha256": "67cbfe92b19a000764f41f6af54d0ee0011d4d62e80df65ec4940a3bab17d221"
+    },
+    "framing/theory-volume-template/APPEND.md": {
+      "bytes": 2810,
+      "lines": 59,
+      "sha256": "877b0871a06af1a5a5ab69c833ff3615454414685f13b746a4c6139331a06336"
+    },
+    "framing/theory-volume-template/SKILL.md": {
+      "bytes": 11083,
+      "lines": 177,
+      "sha256": "bfe72fd7fcdc2b0d086bf91dedc7e3982f228169fda36de43d8addf0de081dbe"
+    },
+    "framing/theory-volume-template/TEMPLATE.md": {
+      "bytes": 3918,
+      "lines": 79,
+      "sha256": "e10b6c593bca364fe2720211fdea3db131a2119f5b322bc9e8d0d40ad92acb7a"
+    },
+    "input-origins.json": {
+      "bytes": 3863,
+      "lines": 68,
+      "sha256": "ff87b75fd4cba03c92547b68865222467f4c0808b3fce759d0a1a08285d0f52e"
+    },
+    "pinned/base-volume.md": {
+      "bytes": 168401,
+      "lines": 3698,
+      "sha256": "9d91e6846b9c988da344b9d21bc348a18dd1e4fab38af3c5fdc818954f9d9b87"
+    },
+    "pinned/source.toml": {
+      "bytes": 254,
+      "lines": 5,
+      "sha256": "1f261866e0a7a4d6643b68eb4e80c4ecad8220f6bee371d62cad6551b8f8a3d7"
+    },
+    "publication/theory-append.md": {
+      "bytes": 25545,
+      "lines": 448,
+      "sha256": "e6e548ec36447f920f7220a93ba6f04eaf2302d85b9dcd9919388054697bf6c0"
+    },
+    "publication/theory-append.patch": {
+      "bytes": 27025,
+      "lines": 454,
+      "sha256": "6f52e5b4528e414a480ba5fb72f03a65dc16d145b0ae7278eaa6523280522d62"
+    },
+    "supplied/appendix-ready-proof.txt": {
+      "bytes": 17575,
+      "lines": 423,
+      "sha256": "064f06d6afacf5502fa48810e29aa85edb7bbac35ddd8ce71cdfbab3a289ef5e"
+    },
+    "supplied/audit.txt": {
+      "bytes": 11158,
+      "lines": 80,
+      "sha256": "271fc8361986a48e49fd111afb7d527d02be337b2b8ba78ada710c6529917c9e"
+    },
+    "supplied/pinned-sections-82-83.txt": {
+      "bytes": 63960,
+      "lines": 1359,
+      "sha256": "b17d8b7bd792cfa51136277dcf539d4b42da440a07cbee20f2a227f7a6222d68"
+    },
+    "supplied/source-identities.json": {
+      "bytes": 1759,
+      "lines": 43,
+      "sha256": "255d301c247b1f49c2052f8579a477c52043b90fe0e93568daf3b5dd35e8c850"
+    },
+    "supplied/verification.json": {
+      "bytes": 476,
+      "lines": 17,
+      "sha256": "907a1fc970d2500fda76838cef92c05b38e084b20362bc00f7d4d1e7d6b2eaf9"
+    },
+    "verify.py": {
+      "bytes": 5348,
+      "lines": 117,
+      "sha256": "0aaaafcc83e8331b2add2b69a16746f599faad85df84135d7a1624f719bab093"
+    }
+  }
+}

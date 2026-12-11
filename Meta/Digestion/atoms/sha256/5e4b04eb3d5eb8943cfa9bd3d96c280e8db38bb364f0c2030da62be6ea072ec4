@@ -1,0 +1,49 @@
+**Definition 84.1 (Maximum-age experiment and minimax budgets).** Fix $0<\gamma\leq1$, $M>0$ and $0<\alpha<1/2$. The vertices $v_0,v_1$ are joined by the calibrated arc $e_0$ and the other ring arc, each of length one. Pendant $p_0$ starts at $v_0$ and has length $\sqrt2$; pendant $p_1$ starts at $v_1$ and has coordinate $x\in[0,1]$. Both pendant leaves are Dirichlet. All conductivities, densities and derivative coefficients are one, and the potentials on $e_0$, the other arc and $p_0$ are zero. Only $U$ on $p_1$ varies in the exact class of Definition 83.1 and §82.1:
+
+$$
+\begin{aligned}
+\mathcal C=\mathcal U_{\gamma,M}=\mathcal K_{\gamma,M}
+&=\{U\in C([0,1]):\tfrac12\leq U\leq\tfrac32,\ U=1\text{ off }K,\ [U]_\gamma\leq M\},\\
+K&=[\tfrac14,\tfrac34],\qquad
+[U]_\gamma=\sup_{x\ne y\in[0,1]}\frac{|U(x)-U(y)|}{|x-y|^\gamma}.
+\end{aligned}
+\tag{84.1}
+$$
+
+On $\mathcal H=\bigoplus_e L^2(e)$, with arclength measure and inner products antilinear in the first entry, use the common form
+
+$$
+\begin{aligned}
+h_U(\phi,u)&=\sum_e\int_e\bigl(\overline{\phi'}u'+V_{U,e}\overline\phi u\bigr),\\
+\mathcal D&=\{u\in\bigoplus_e H^1(e):u\text{ is continuous at }v_0,v_1
+\text{ and zero at both leaves}\}.
+\end{aligned}
+\tag{84.2}
+$$
+
+Its operator $A_U$ has the original continuous Kirchhoff conditions, with no vertex masses, additional loads or other couplings. As in (83.2), $A_U\geq gI$ with $g=(3+\sqrt2)^{-2}$. Potential continuity is edgewise. Let $P$ project onto the whole calibrated-arc space $L^2(e_0)$. The fixed packet is literally
+
+$$
+f(x)=\sqrt{30}\,w^{-5/2}(x-\tfrac14)(\tfrac38-x)\mathbf1_I(x),
+\qquad w=\tfrac18,\quad I=[\tfrac14,\tfrac38],
+\tag{84.3}
+$$
+
+on $e_0$, and zero elsewhere. It has $\|f\|_2=1$. In particular $I$ denotes this smaller support interval; $P$ always denotes the whole arc.
+
+For $A>0$, each active shot chooses a unit complex packet $u\in P\mathcal H$ and an age $t\in[0,A]$ and obtains a fresh Bernoulli reply of parameter
+
+$$
+p_U(t,u)=\langle u,e^{-tA_U}u\rangle\in[0,1].
+\tag{84.4}
+$$
+
+Packets, ages and stopping decisions may be measurable functions of a private seed and preceding replies. All later private coins may be included in the seed. Let $\mathcal F_{\rm all}$ allow all such packets and let $\mathcal F_f$ allow only $u=f$. For either family $\mathcal F$, admissibility of a policy and estimator means
+
+$$
+\sup_{U\in\mathcal C}\mathbb P_U\{\|\widehat U-U\|_\infty>\varepsilon\}\leq\alpha.
+\tag{84.5}
+$$
+
+Define $N_{\rm exp}^{\mathcal F}(\varepsilon,A)$ as the infimum of $\sup_{U\in\mathcal C}\mathbb E_U N$ over admissible policies in $\mathcal F$. Define $N_{\rm cap}^{\mathcal F}(\varepsilon,A)$ as the infimum of integers $n$ for which such a policy has $N\leq n$ almost surely for every $U\in\mathcal C$. Expectations include the private seed and replies. There is no survival conditioning, heat-trace normalization or total-evolution-time budget.
+

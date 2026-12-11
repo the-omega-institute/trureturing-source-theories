@@ -1,0 +1,80 @@
+INDEPENDENT AUDIT: JOINT PRECISION AND MAXIMUM HEAT AGE
+
+Verdict: APPROVE the mathematical joint scale, with the explicit proof details and notation clarifications below. No substantive obstruction was found. The accompanying appendix-ready-proof.txt supplies a complete derivation of the new extension, using the identified published lemmas as antecedents.
+
+For fixed 0<gamma<=1, M>0 and 0<alpha<1/2 there are c,C,eps_0>0, depending only on these fixed quantities and the fixed physical graph and packet, such that for EVERY A>0 and EVERY 0<eps<eps_0,
+
+ exp(c R) <= N_expected(eps,A) <= N_cap(eps,A) <= exp(C R),
+ R = max(eps^(-1/gamma), A^(-1)).
+
+The same two-sided order holds separately when policies may use every unit complex packet on the calibrated arc, and when they use only the literal fixed packet of published Definition 83.1. The achieved upper has a deterministic nonadaptive age sequence and deterministic shot count, and every age is strictly between 0 and A. Thus log minimax shot count is Theta(R) for both worst-case expected count and deterministic uniform cap. The assertion concerns shot count, not total evolution time, computation time, or numerical bit complexity.
+
+SOURCE AUTHENTICATION AND INDEPENDENCE
+
+The primary source was read from the exact local Git object at Theory commit 54c867f2c750996f34b751b073f30c39212cb8a3, not inferred from a moving checkout or a publication receipt:
+ docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_II.md
+ Git blob: 56130825dd6794bc5aa587b344bfd7cf8c913a73
+ SHA-256: 9d91e6846b9c988da344b9d21bc348a18dd1e4fab38af3c5fdc818954f9d9b87
+ Original lines 2340--3698 are saved verbatim in pinned-sections-82-83.txt.
+
+The class and full-policy lower were checked directly in section 82.1 and Proposition 82.8. The scalar access, genuine signed reflection representation, strict pre-reflection density and triangular inverse, local Jackson lemma, moment conversion, and measurable fitting construction were checked directly in Lemmas 83.3--83.8 and the proof of Theorem 83.2. Relevant parts of section 81 were also read. Source/input byte identities and the precise dependency boundary are recorded in source-identities.json. No prior Pro proof, prior audit conclusion, or delegated mathematical judgment was used. This is an independent ordinary mathematical audit; it does not claim a new Lean/kernel verification or a complete new audit of every earlier theorem in the source volumes.
+
+EXACT CLASS AND PHYSICAL SCOPE
+
+The class is literally
+ C = {U in C([0,1]): 1/2<=U<=3/2, U=1 off K, [U]_gamma<=M},
+ K=[1/4,3/4],
+with the seminorm on all of [0,1]. It is the class K_{gamma,M} of section 82 and U_{gamma,M} of section 83, not the larger class of section 81. Both ring arcs have length one; pendant 0 has length sqrt(2); pendant 1 has length one and coordinate starting at v_1. The other three edge potentials are zero, all conductivities/densities/derivative coefficients are one, both leaves are Dirichlet, and junctions are continuous Kirchhoff junctions with no extra loads. The common form domain and nonnegative operator floor are unchanged. The two clean DD spectra remain disjoint as in the published uniqueness setting. No new exclusion concerning collisions with the varying pendant is needed.
+
+The upper treats the ENTIRE class C. Its packet is exactly
+ sqrt(30) w^(-5/2)(x-1/4)(3/8-x) 1_[1/4,3/8](x), w=1/8,
+on the calibrated arc, zero elsewhere. The lower permits all unit complex L2 packets on the WHOLE calibrated arc, with arbitrary private causal choice and private stopping, and ages in [0,A]. Its fixed smooth two-point subexperiment lies inside C; this does not shrink the class in the minimax theorem.
+
+HIGH-MOMENT FILTER CHECK
+
+1. With 1<=K_m<=m, P_m(y)=sum_{h=K_m}^m binom(m,h)y^h(1-y)^(m-h) has no monomial below K_m, has degree exactly m, and its coefficient at y^r is
+ (-1)^(r-K_m) binom(m,r) binom(r-1,K_m-1), K_m<=r<=m.
+In particular the least degree of P_m itself is exactly K_m. Multiplying by the cosine polynomial can only increase the least degree, never introduce a lower power. Its monomial coefficient l1 norm is at most sum_h binom(m,h)2^(m-h)<=3^m. These are ordinary monomial coefficients, not just Bernstein coefficients.
+
+2. P_m is a binomial tail, so 0<=P_m<=1 on [0,1]. Fix a compact angular neighborhood of the target K strictly within the positive pre-reflection arc. There is a y_*>0 there. If K_m<=m y_*/2, then 1-P_m(y)<=exp(-m y_*/8) for y>=y_*. Hence K_m/m need NOT tend to zero. The joint note's K_m=floor(y_*m/4) is legitimate once m is large enough; K_m>=y_*m/8 then holds. The companion note's sublinear cutoff is sufficient for fixed A but is not a needed hypothesis of the filtering lemma. It must not be retained as a supposed restriction on the joint extension.
+
+3. The original physical measure is retained. Write rho_U for the fixed-k_0 weighted forward measure and eta_U for its even angular lift (the companion's zeta is just a different name for rho). Its uniform TV and local Holder density are exactly those of section 83. For the filtered observable, compare to J_m*eta_U. In a fixed radius around the target the difference is at most H exp(-m y_*/8). Outside that radius it is at most C_r W m^(-3), using |1-P_m|<=1 and total variation. This is valid for signed and singular remote mass. Together with Lemma 83.6 this gives uniform O(m^(-gamma)) local error. No global density, positivity of the physical measure, derivative bound for P_m, or deletion of reflected mass is assumed.
+
+4. Evenness removes the integrated sine terms. The remaining polynomial in y has degree at most 3m, no powers below K_m, and coefficient l1 norm at most C m 3^m 7^(2m). Using Lemmas 83.3--83.5 gives, uniformly in every admissible K_m,
+ ||U-V||_infty <= C_0 [m^(-gamma)+m exp(beta m)
+          max_{K_m<=j<=3m}|Q_U(k_0+j)-Q_V(k_0+j)|].
+For example beta=log(3)+2log(7)+3a suffices, where a is the fixed access exponent in (83.5). All other constants are fixed before A and eps are chosen. In particular k_0 is NOT moved with m or A; the density multiplier and its reciprocal therefore stay uniformly bounded on the fixed target arc.
+
+ACTUAL BOUNDED-AGE ACCESS AND UNIFORM CONSTANTS
+
+For k=k_0+j, let w_k=1-exp(-k^2 A). With n shots in that group use the actual deterministic ages
+ t_{k,i}=-k^(-2)log(1-w_k(i-1/2)/n), i=1,...,n.
+These are the midpoint quantiles of the conditional Exp(k^2) law below A, and 0<t_{k,i}<A exactly. The statistic is w_k times the average of the n fresh physical binary replies. It estimates the FULL Q_U(k), with deterministic bias at most 1/n+exp(-k^2 A). Monotonicity of p_U(t) follows from spectral calculus for A_U>=0. The uniform quantile Riemann-sum error is at most 1/n. Hoeffding is applied to independent bounded, possibly nonidentically distributed, outcomes. No resolvent is queried and no unobserved high-age signal is supplied to the fit.
+
+Choose D=beta+3; then choose a fixed L large enough for approximation and y_*^2 L/64>=D. Set m=ceil(L max(eps^(-1/gamma), A^(-1))) and shrink eps_0 independently of A to ensure all fixed thresholds. With K_m=floor(y_*m/4), every used k obeys k^2 A>=D m. Thus the tail is at most delta=exp(-D m) uniformly for ALL A>0. There are at most 3m+1 groups. Taking
+ n=ceil(delta^(-2) log(2(3m+1)/alpha))
+is sufficient for a 3delta vector error event of probability at least 1-alpha, including both biases. A first-index fit over a fixed dense sequence in C is Borel and gives at most 7delta discrepancy between its actual Q-vector and the true one. The displayed modulus then gives error at most 8C_0 m^(-gamma). Increasing L achieves eps accuracy, while total shots are at most exp(Cm), and m<=2L max(eps^(-1/gamma),A^(-1)) for the chosen small-eps range. Neither constants nor the eps threshold depend on A.
+
+SAME-GRAPH AGE LOWER, INCLUDING PRIVATE STOPPING
+
+Use a fixed smooth nonnegative bump psi with maximum one, supported strictly inside K. Choose a_0>0 sufficiently small that a_0<=1/2 and a_0[psi]_gamma<=M, and let U_0=1, U_1=1+a_0 psi. Both belong to C and have separation a_0 independent of A and eps. For eps<a_0/3 they are a valid testing pair.
+
+The graph distance from K to the WHOLE calibrated arc is d=1/4. Multiplication by exp(xi rho), with rho the d-truncated graph distance from that arc, preserves the actual continuous Kirchhoff FORM domain and Dirichlet leaf traces. The real conjugated form is bounded below by -xi^2||u||^2, since the potentials are nonnegative and |rho'|<=1. Consequently
+ ||1_K exp(-s A_U) P|| <= exp(-d^2/(4s)), s>0,
+where P projects onto the whole calibrated arc. Self-adjointness gives the reverse-direction bound. Bounded perturbation Duhamel therefore gives
+ ||P(exp(-t A_1)-exp(-t A_0))P||
+ <=a_0 integral_0^t exp[-d^2/(4s)-d^2/(4(t-s))] ds
+ <=a_0 t exp(-d^2/t).
+At t=0 the difference is zero. Thus every unit complex calibrated-arc packet and every age t<=A have one-shot parameter difference at most q_A=a_0 A exp(-d^2/A).
+
+Couple the private seeds identically and replies maximally as long as the histories match. Queries AND stopping decisions agree until the first mismatch. Its probability at shot j is at most q_A P_{U_0}(N>=j). Summation gives stopped-transcript TV <=q_A E_{U_0}N, with no deterministic-cap substitution and no shared-seed choice of alternatives. The two-point test has TV>=1-2alpha. Therefore
+ sup_U E_U N >= (1-2alpha) exp(d^2/A)/(a_0 A).
+The same inequality bounds every uniform hard cap. In the proposal the notation 1_I in this part should be replaced explicitly by P (or 1_{e_0}); I elsewhere denotes the smaller fixed-packet interval. A proof only on that smaller interval would not on its own cover all packets. The form proof above establishes the required whole-arc version on the same graph.
+
+Finally the all-age section 82 lower remains valid after restricting policies to t<=A. For small A the preceding fixed-pair inequality supplies exp(c/A); for A bounded below the section 82 precision lower supplies the whole claimed rate. An explicit A-independent threshold argument is in the appendix. There is no multiplication of the two exponents and no missing log(1/A) or log(1/eps) factor in the final logarithmic order.
+
+LIMITS AND DISPOSITION
+
+The two proposed notes contain a sound extension. The companion alone establishes only its announced fixed-A scope; the linear cutoff and the explicit uniform parameter order in the joint note are what give the joint result. Before publication, spell out the whole-arc compression in the age lower, the exact quantile/weight statistic, the first-index fit and the fixed order of choosing constants. These are proof completions and a notation clarification, not a change of class or a weakened theorem.
+
+The appended proof is ready to be used as a mathematical appendix with references to the exact pinned sections. This audit did not append or publish anything, mutate any external service or repository, create a worktree, invoke Lean, call Pro, or delegate. There are no owned worktrees or build/download temporaries to clean. Only the requested durable audit/source evidence and runner result artifacts are retained.
