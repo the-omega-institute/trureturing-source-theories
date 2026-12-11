@@ -1,0 +1,418 @@
+Sharp small-modulus tails for one physical finite-band current
+
+RESULT AND QUANTIFIERS
+
+Fix n>=3 and d>=1, and put k=2d and m=2d+1. There is ONE real-analytic
+embedded d-parameter family p -> sigma_p of positive smooth radial scalar
+conductivities on the unit ball B^n, equal to 1 on a fixed boundary collar,
+and one compact cube K in its parameter domain, with the following properties.
+The family and K are chosen before any current or voltage rows are sampled.
+Let H_L be all real spherical harmonics of degrees 1,...,L, with physical
+surface-measure L2 inner product. In particular, include every multiplicity,
+not just the harmonics used to construct the witness. Let N=dim H_L.
+
+For one actual current f in H_L and independent Gaussian rows g_i in H_L,
+the actual scalar data and their inverse modulus are
+
+ D_(f,G)(p) = (<g_i,N_(sigma_p) f>_(L2(S^(n-1))))_(i=1)^r,
+ kappa(f,G) = inf_(p,q in K, p!=q) |D_(f,G)(p)-D_(f,G)(q)| / |p-q|.
+
+N_sigma is the physical NtD map with total-zero current and boundary-mean-zero
+voltage gauge. Each row is applied to the SAME complete voltage. Radial
+symmetry implies N_sigma H_L subset H_L, so here even the entire voltage of
+the band-limited input is in H_L. No truncation error is being suppressed.
+
+(A) For every L>=m there is a deterministic f0 in H_L and a fixed open
+neighborhood V of f0 such that, for every r>k and standard independent
+Gaussian voltage rows, there are c,C,epsilon0>0, independent of epsilon and
+uniform for f in a sufficiently small closed neighborhood inside V, with
+
+ c epsilon^(r-k) <= P_G{kappa(f,G)<=epsilon} <= C epsilon^(r-k)
+                    (0<epsilon<=epsilon0).
+
+In particular this holds with the one fixed current f=f0. For every
+1<=r<=k, the same fixed family has positive probability of an EXACT alias
+at two separated interior parameters, also for f=f0 and uniformly nearby f.
+For r=0 the assertion is trivial.
+
+(B) Draw f as a genuine standard Gaussian in ALL N coordinates, independently
+of the r genuine standard Gaussian rows. For every L>=m and r>k,
+
+ P_(f,G){kappa(f,G)<=epsilon} >= c_(d,n,L,r) epsilon^(r-k),
+
+for 0<epsilon<=epsilon0; for r<=k there is positive exact-alias probability.
+For EACH r>k one can choose a deterministic finite L_r>=m, before sampling,
+such that the matching JOINT upper bound also holds:
+
+ c_r epsilon^(r-2d) <= P_(f,G){kappa(f,G)<=epsilon}
+                       <= C_r epsilon^(r-2d).
+
+The conductivity family and K are unchanged as r or L_r change. The last
+upper bound uses the prior physical infinite-rank theorem and its uniform
+finite-band rank witness. It is not a claim that one fixed finite band gives
+this joint two-sided exponent for arbitrarily large r. The lower bound alone
+needs only L>=m. The lower arguments also apply to any fixed independent
+nonsingular Gaussian laws (arbitrary fixed means and covariances), since they
+only use a positive lower density on a compact box. All constants may depend
+on those laws. The displayed two-sided main statements use standard laws.
+
+1. AN EXACT PHYSICAL MOMENT CHART
+
+Choose 0<a<b<1 and real L2-normalized spherical harmonics Y_l of degrees
+l=1,...,m, one per degree. For radial sigma, separation of variables gives
+N_sigma Y_l = lambda_l(sigma) Y_l. At sigma=1 the Neumann solution for
+current Y_l is u_l(rho,theta)=rho^l Y_l(theta)/l, with lambda_l(1)=1/l.
+For a smooth radial perturbation h supported in (a,b), variational
+differentiation gives
+
+ D lambda_l(1)[h] = - integral_(B^n) h |grad u_l|^2 dx
+   = -(2l+n-2)/l * integral_a^b h(rho) rho^(2l+n-3) d rho.       (1)
+
+Indeed integral |Y_l|^2=1 and integral |grad_S Y_l|^2=l(l+n-2).
+The radial and angular gradient terms contribute l^2 and l(l+n-2),
+respectively, followed by the factor l^-2 from the Neumann normalization.
+This checks the sign, physical normalization and nonzero factor in (1).
+
+Take distinct radii rho_j in (a,b), j=1,...,m, and smooth nonnegative bumps
+h_j supported in disjoint small neighborhoods of rho_j, with integral
+h_j(rho) d rho=1. As their supports shrink, their moment matrix tends to
+
+ [rho_j^(2l+n-3)]_(l,j=1)^m.
+
+Its determinant is
+ (product_j rho_j^(n-1)) product_(i<j)(rho_j^2-rho_i^2),
+which is nonzero. Fix sufficiently small supports, so the smooth-bump moment
+matrix, and hence (1), is nonsingular. No delta functions enter the family.
+
+Put sigma_A=1+sum_(j=1)^m A_j h_j(|x|), for A in a small open ball about 0.
+Keep 1/2<sigma_A<3/2. The h_j vanish near both the origin and the boundary;
+thus sigma_A is smooth on the closed ball and equals 1 on a fixed collar.
+The variational inverse is real analytic in A. Consequently
+
+ Psi(A)=(lambda_l(sigma_A)-1/l)_(l=1)^m
+
+is a real-analytic local diffeomorphism at A=0. Write chi for its local
+inverse near 0. This is an exact inverse-function chart, not a linearized
+approximation to the physical eigenvalues.
+
+2. ONE FIXED EMBEDDED CONDUCTIVITY MODEL
+
+For p=(t,z) in O=(-2,2)^d, z in R^(d-1), define
+
+ F(t,z)=(t,z,t^2,t^3,t z) in R^m.                            (2)
+
+When d=1 omit z and t z. The first d coordinates are p itself, so F is an
+embedding and DF is injective everywhere. Choose a fixed eta>0 so small that
+eta F([-2,2]^d) is inside the domain of chi and all resulting coefficients
+remain between 1/2 and 3/2. Set
+
+ A(p)=chi(eta F(p)),  sigma_p=1+sum_j A_j(p)h_j,
+ K=[-3/2,3/2]^d,      f0=sum_(l=1)^m Y_l.                    (3)
+
+This is a real-analytic embedding into smooth conductivities. Injectivity,
+injective differential and a continuous inverse on its image follow by
+applying Psi, then projecting to the first d coordinates and dividing by eta.
+These maps are continuous in the coefficient norm; the variational NtD map
+is continuous there. Most crucially, the WHOLE physical voltage for f0 is
+exactly, in the selected harmonic coordinates,
+
+ N_(sigma_p) f0 = (1/l)_(l=1)^m + eta F(p).                 (4)
+
+Its other harmonic coordinates are zero. Neither the model in (3), eta,
+nor f0 depends on any sampled row or on epsilon.
+
+3. SECANT AND ENDPOINT TANGENT INDEPENDENCE, INCLUDING d=1
+
+Let p+=(1,0), p-=(-1,0), both in the interior of K. Suppress eta for this
+first raw calculation. The increment and endpoint t-tangents of F, in the
+(t,t^2,t^3) coordinates, are
+
+ Delta=(2,0,2),  T_-=(1,-2,3),  T_+=(1,2,3).
+
+The determinant of these three columns is -16. In each pair of (z_j,t z_j)
+coordinates the two endpoint z-tangents form [[1,1],[-1,1]], determinant 2.
+Thus the secant and all 2d endpoint tangents are independent in R^(2d+1).
+For d=1 just the nonzero three-by-three determinant remains.
+
+For the normalized secant put, on disjoint small parameter neighborhoods,
+
+ v(f,p,q)=(N_(sigma_p)-N_(sigma_q))f / |p-q| in H_L,
+ x=(p_t,q_t,p_z1,q_z1,...,p_z(d-1),q_z(d-1)).
+
+At (f0,p+,p-) write v0=v(f0,p+,p-). Its (t,z,t^2,t^3,tz) coordinates are
+v0=eta(1,0,0,1,0). Direct differentiation INCLUDING the denominator gives
+
+ w_pt = eta(0,0,1,1,0),  w_qt = eta(0,0,1,-1,0),
+ w_pzj = (eta/2)(0,e_j,0,0,e_j),
+ w_qzj = (eta/2)(0,-e_j,0,0,e_j).                           (5)
+
+The absolute determinant of [v0,w_pt,w_qt,w_pz1,w_qz1,...] is
+2^(2-d) eta^(2d+1)>0. Normalization has preserved independence; alternatively,
+its derivative only adds multiples of the increment to the tangent columns.
+
+Here are explicit physical voltage rows dual to (5), all annihilating v0.
+For a vector u with the same coordinate labels set
+
+ ell_pt(u)=(u_(t^2)+u_(t^3)-u_t)/(2 eta),
+ ell_qt(u)=(u_(t^2)-u_(t^3)+u_t)/(2 eta),
+ ell_pzj(u)=(u_zj+u_(tzj))/eta,
+ ell_qzj(u)=(u_(tzj)-u_zj)/eta.                             (6)
+
+Extend these functionals by zero to the other coordinates of H_L. Their
+representing vectors are smooth genuine boundary test functions. Stack them
+as X0, in the x order above. Then
+
+ X0 v0=0,             D_x[X0 v(f0,x)]_(x=x0)=I_k.          (7)
+
+For r>=k choose G0 with first k rows X0 and remaining rows zero. It annihilates
+the increment and its measured secant derivative has maximal possible rank k.
+For r<k take its first r rows; their derivative in the first r x variables
+is I_r. Zero or specially supported rows occur only at this deterministic
+center for the proof, never as a change to the Gaussian sampling law.
+
+4. A UNIFORM LOCAL IMPLICIT-FUNCTION ARGUMENT AND LOWER DENSITY BOX
+
+First suppose r>=k and write G=(X;Y) with X having k rows and Y having
+s=r-k rows. Apply the parameter-dependent implicit function theorem to
+
+ H(f,X,x)=X v(f,x)=0
+
+at (f0,X0,x0), using (7). There are fixed positive-volume compact coordinate
+boxes B_f and B_X, with f0 and X0 in their interiors, and a C1 map
+x=phi(f,X) defined on a neighborhood of their product such that
+
+ X v(f,phi(f,X))=0.                                       (8)
+
+Choose the boxes small enough that phi stays inside disjoint neighborhoods
+of p+ and p- contained in int K. In particular the resulting two parameters
+have separation in [3/2,5/2]. All these choices are independent of epsilon.
+Put vbar(f,X)=v(f,phi(f,X)) and e=v0/|v0|. By shrinking once more,
+
+ 0<b0<= beta(f,X):=<e,vbar(f,X)> <=B0,
+ sup_(B_f x B_X) |vbar(f,X)| < infinity.                    (9)
+
+These are uniform estimates on a fixed compact set, not a pointwise IFT
+with an uncontrolled random neighborhood.
+
+For s>=1 use orthonormal coordinates y_i=a_i e+b_i, b_i in e-perp, for
+each of the last s rows. These are coordinates on the FULL H_L, of dimension
+N; every original coordinate is retained. Choose delta>0 so small that,
+for every b_i in [-delta,delta]^(N-1) and every (f,X) in B_f x B_X,
+
+ |a_i^*(f,X,b_i)| <=1/2,
+ a_i^*=-<b_i,vbar(f,X)>/beta(f,X).
+
+For 0<epsilon<=epsilon0:=min(1/2,b0 sqrt(s)/2), impose
+
+ |a_i-a_i^*| <= epsilon/(sqrt(s) beta(f,X)).                (10)
+
+The intervals in (10) stay in [-1,1], have length at least
+2 epsilon/(sqrt(s) B0), and ensure |<y_i,vbar>|<=epsilon/sqrt(s).
+Together with (8) they ensure |G vbar|<=epsilon, hence kappa<=epsilon.
+The two parameters remain separated by at least 3/2 even as epsilon -> 0.
+
+Let D=(r+1)N and let gamma_Q>0 be the infimum of the joint Gaussian density
+on the fixed compact product box
+
+ Q=B_f x B_X x product_(i=1)^s([-1,1] x [-delta,delta]^(N-1)).
+
+For standard laws this infimum is exactly
+(2 pi)^(-D/2) exp(-sup_(Q) |(f,G)|^2/2)>0. For arbitrary fixed independent
+nonsingular Gaussian laws it is also strictly positive. The orthonormal
+change of coordinates for each y_i has absolute Jacobian one. Fubini and
+(10) therefore give the explicit valid lower constant
+
+ P{kappa<=epsilon} >= c epsilon^s,
+ c=gamma_Q Leb(B_f x B_X) (2 delta)^(s(N-1))
+                              [2/(sqrt(s) B0)]^s >0.      (11)
+
+This integrates a moving thin interval inside a FIXED lower-density box;
+it does not condition a Gaussian row to be exactly zero on the increment.
+Every coordinate of f and every coordinate of every row has its original
+Gaussian law. Aliasing parameters may be chosen after the data design;
+the physical family, K and law were all fixed before it.
+
+For a fixed f in B_f, omit the f integration and use the Gaussian G density.
+The same compact-box argument gives a uniform c>0 over B_f. This proves the
+lower assertion in (A), not just its joint counterpart in (B).
+
+If r=k then s=0 and (8) itself produces an exact alias on B_f x B_X, a
+positive-probability open event. If 1<=r<k, freeze the last k-r x variables
+at their x0 values and solve the r equations in the first r variables.
+The derivative is I_r by (7). Its IFT again holds on full-dimensional fixed
+boxes in f and ALL rN matrix coordinates, producing separated exact aliases
+with positive probability, and uniformly for f near f0. A finite shrinking
+of the f neighborhood covers all the finitely many r<=k if desired.
+No Sard or uncountable-union argument is needed for these lower bounds.
+
+5. MATCHING UPPER BOUNDS AND THEIR PRECISE BANDWIDTH REQUIREMENT
+
+For the deterministic current f0, (4) and the identity first coordinates of
+F imply |v(f0,p,q)|>=eta for all distinct p,q, and the same lower bound for
+unit tangents. For nearby f, the selected harmonic coefficients f_l stay,
+say, in [1/2,3/2]. Projection onto the selected harmonics gives
+
+ |v(f,p,q)| >= eta/2,
+
+uniformly over all distinct p,q in K and over such f, regardless of the
+other coordinates of f. The voltage normalized-secant/tangent set is compact
+and has covering number <=M delta^-k, uniformly for f in a fixed compact
+neighborhood: the usual blown-up secant parametrization uses p, a unit
+direction and a length, dimensions d+(d-1)+1=k, and the forward map is C2.
+
+For a fixed nonzero voltage vector u the standard row law is
+Gu=|u| Z_r. Thus P{|Gu|<=a}<=v_r a^r |u|^-r, where
+v_r=1/[2^(r/2) Gamma(r/2+1)]. This is uniformly O(a^r) on the preceding
+voltage set. To union over its nets without a logarithmic loss, use the
+shells |G|_F<=1 and 2^(j-1)<|G|_F<=2^j. The latter shell uses a net of
+mesh epsilon/2^j, containing O(epsilon^-k 2^(jk)) centers. The exact Gaussian
+density tilt from variance 1 to variance 2 bounds the restricted small-ball
+event at each center by O(epsilon^r exp(-4^(j-2))). Summing the convergent
+series proves the upper bound C epsilon^(r-k) in (A). All constants can be
+uniform over the compact f neighborhood. Only G is tilted in this argument.
+
+For the joint Gaussian current experiment, invoke the already established
+physical infinite secant and tangent ranks at pinned Theory 8b33d16, Theorems
+13.1 and 14.1. They apply to (3): every conductivity difference and every
+nonzero parameter tangent is smooth, compactly supported away from the
+boundary, and nonzero. The operator normalized-secant/tangent set C is
+compact. Its covering number is <=M delta^-k in operator norm by the same
+blown-up secant parametrization. Every member has infinite rank; limits at
+the diagonal are actual nonzero directional derivatives.
+
+For each fixed r>k, the increasing full-harmonic exhaustion therefore gives
+a finite L_r>=m such that, for B_A=Pi_(L_r) A|_(H_(L_r)),
+
+ s_*:=min_(A in C) s_(r+1)(B_A)>0.                         (12)
+
+Indeed independent input/output witnesses approximate into the exhaustion,
+nonzero minors persist on an operator neighborhood, and a finite subcover
+of C supplies one L_r. Continuity of finite singular values gives s_*>0.
+The family is not reconstructed after making this bandwidth choice.
+
+Here is the full quantitative upper step, as in the already audited sibling
+validated-bound.txt and gaussian-confidence-no-log.txt. For standard f,
+
+ sup_A E|B_A f|^-r <= s_*^-r mu,
+ mu=2^(-r/2) Gamma(1/2)/Gamma((r+1)/2)<infinity.
+
+Conditioning on f and using the row small-ball density gives
+P{|G B_A f|<=a}<=C_* a^r, with C_*=v_r s_*^-r mu. Stack f and G into
+z in R^D, D=(r+1)N. The exact density identity and bilinear scaling give
+
+ E[exp(|z|^2/4) 1_(|G B_A f|<=a)]
+                  <=2^(D/2) C_* (a/2)^r.                 (13)
+
+On the shell |z|<=1 or 2^(j-1)<|z|<=2^j, the Lipschitz factor from the
+operator set to the data is at most 4^j, because |G|_F |f|<=|z|^2/2.
+Use deterministic operator nets of mesh epsilon/4^j. Their sizes are at
+most M epsilon^-k 4^(jk). A kappa<=epsilon event has a net witness at
+threshold 2epsilon. Formula (13) bounds its j>=1 shell probability by
+2^(D/2) C_* epsilon^r exp(-4^(j-2)) per center; the j=0 bound is
+C_* (2epsilon)^r. Consequently one explicit permissible upper constant is
+
+ C_r=M C_* [2^r+2^(D/2) sum_(j>=1) 4^(jk) exp(-4^(j-2))].  (14)
+
+The series converges, since the ratio of successive summands is
+4^k exp(-3*4^(j-2)) -> 0. This proves (B)'s matching upper bound, even
+for the stronger failure event obtained by including all unit tangents.
+The lower bound already proved at this SAME L_r concerns distinct pairs,
+so it matches both inverse-modulus versions. This is the log-free exponent
+r-2d, in particular a linear lower AND upper tail when r=2d+1.
+
+The distinction between (A) and (B) matters: with all f coordinates random
+in a fixed N-dimensional band, a small-current event alone prevents a
+uniform joint upper exponent greater than N. Enlarging L_r for (12) avoids
+that obstruction. No single band is asserted to meet (12) for all r.
+
+6. NORMALIZATION, CONSTANTS AND SAME-OBJECT USE
+
+The modulus above normalizes by the ORIGINAL parameter distance |p-q|,
+not by a sample-dependent output or secant length. The model also satisfies
+a|p-q|<=||sigma_p-sigma_q||_infinity<=b|p-q| on K, for fixed 0<a<=b<infinity.
+For the upper bound use the bounded model derivative on the convex cube K.
+For the lower bound, the first d coordinates of Psi(A(p)) equal eta p;
+Psi is Lipschitz on a fixed small coefficient ball, and the independent h_j
+give equivalence of coefficient norm and the function L-infinity norm.
+Thus replacing the denominator by the conductivity L-infinity distance only
+changes constants. It preserves both the exponent and exact-alias event.
+
+The constants in the lower bound are determined by n,d, the chosen radii
+and bump functions, the inverse chart chi, eta, K, L, r, the uniform IFT
+boxes, beta bounds and Gaussian density infimum. They are strictly positive
+and independent of epsilon. Formula (11) makes the dependence concrete;
+no numerical conditioning or model-independent constant is claimed.
+The upper constants additionally use the fixed covering constant and either
+eta (fixed-current version) or the singular margin (12) (joint version).
+
+The direct rank-limited design consequence uses the very same physical
+family and data, with no surrogate problem. For r>2d, its high-confidence
+inverse margin has order xi^(1/(r-2d)) as xi -> 0: the upper tail supplies
+such a margin at confidence 1-xi, while the lower tail forbids a larger
+order (apply it at half any proposed margin to avoid endpoint/atom issues).
+At r=2d+1 the linear confidence deterioration is therefore sharp. For
+r<=2d, this Gaussian row design cannot have almost-sure uniform recovery
+over all fixed smooth d-parameter models, because this one has a positive
+probability of separated exact aliases. Those aliases also give a
+nonvanishing parameter ambiguity on that event for every reconstruction
+method fed these exact data. Approximate aliases in (10) remain a fixed
+distance apart and have data distance <=(5/2)epsilon; bounded data error
+of radius (5/4)epsilon can therefore make their observations identical.
+
+These are statements about this Gaussian design law, not an impossibility
+for optimized deterministic rows. Indeed, for f0, the first d selected
+voltage coordinates of (4) already give eta p plus a known constant.
+The result shows why a guarantee based only on parameter dimension and
+random recorder rank needs the 2d+1 threshold and the stated confidence
+power; additional structure or optimized measurements can improve it.
+
+7. PINNED DEPENDENCIES, ATTRIBUTION AND VALIDATION BOUNDARY
+
+The shared Theory checkout was read only via
+ GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0 git show
+ 8b33d16d96088953a18f8bce39f53decf03b475a:
+ docs/develop/theory/SCALAR_EUCLIDEAN_NEUMANN_FINITE_DATA_ALIAS.md
+(the revision:path argument is one shell argument in the actual command).
+The manuscript has 591 lines and SHA256
+0375c07eb584afcd58413231d635ee2c310ca124a87502f1cf8b1f9ae884b35f.
+Its Theorem 10.1 is the earlier degree-zero annulus alias theorem, not a
+premise identifying the full-voltage experiment with window averages.
+Theorems 13.1/14.1, lines 456-514, supply the rank input used only for the
+joint upper comparison in section 5. The new lower proof is sections 1-4.
+
+Read sibling ntd-infinite-rank-cgo/finite-boundary-bandwidth.txt,
+gaussian-confidence-no-log.txt and single-current-quantitative-probability.txt;
+also the quantitative audit's validated-bound.txt/verification.json and
+finite-boundary-bandwidth-audit/verification.json. These contain the upper
+tail and its existing independent audits, not an independent audit of this
+new lower-bound proof. No additional independent-review seat is claimed.
+
+APSS (Alberti-Poletti-Sanna-Santacesaria), arXiv:2608.14324v2, section 1.5,
+asks about one physical input and whole voltage and about quantitative
+stability. Its Theorem 3.2 uses independent scalar CURRENT/TEST PAIRS,
+which are not the shared-current experiment here. Proposition 5.1 gives
+the analytic NtD map and variational derivative used in (1). These exact
+passages were checked in retained primary-source excerpts in
+single-current-quantitative-probability-audit/sources/
+apss-v2-primary-excerpts.txt (original HTML SHA256
+26da05eeaeacdb3c22825f582250c2da3ecf2fae902353a4cec8c7091008265a).
+
+Harrach, Identifying piecewise polynomial conductivities with a single
+boundary measurement, arXiv:2612.09272v1, Lemma 1 is the credited incidence
+criterion; Lemma 3, Theorem 1 and Corollary 1 already establish the respective
+piecewise-polynomial infinite ranks and common generic current, including
+local boundary access in dimension at least two. Checked retained primary
+PDF text at finite-boundary-bandwidth-audit/sources/harrach-2612.09272v1.txt,
+including pages 1-4, and the existing attribution update. None of those prior
+results is reattributed to this proof. APSS section 1.4 itself credits
+Whitney/Mane/Takens/Sauer-Yorke-Casdagli and Sontag dimension arguments.
+The local transversality/volume mechanism is classical; this proposal's
+specific result is its exact radial-conductivity realization and matching
+tail on the same physical experiment. No external priority claim is made.
+
+An exact rational calculation checked the normalized determinant and all
+dual identities (5)-(7) for d=1,...,8; the displayed block calculation proves
+them for every d. The proof is ordinary mathematics, not Lean/kernel or
+official acceptance. No builds, external writes, oracle, extra checkout,
+worktree or delegation were used. Only this isolated target and required
+runner terminal files are written. No temporary package or tree was created.
