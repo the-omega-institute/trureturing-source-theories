@@ -1,0 +1,492 @@
+{
+  "source_id": "shared-edge-theta-smith-readouts-continuation-i",
+  "source_version": "sha256:c538434a7f1cee7c0b9c6c03c2e5af96aa6d4549935e2552d0fcc225603765cd",
+  "source_path": "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_I.md",
+  "append": {
+    "bytes": 13876,
+    "sha256": "8d171f50ff2e19c86780177de30bb185a699a4e6b7ef9235acf15814bcac9e2f"
+  },
+  "lines": 4931,
+  "coarse_fallbacks": 0,
+  "new_records": 14,
+  "repeat_ingestion_byte_idempotent": true,
+  "previous_atoms_and_ledger_records_unchanged": true,
+  "previous_context_versions_preserved": true,
+  "scope": "Ordinary quantified proof with bounded exact replay; Lean/kernel verification and freezing outstanding.",
+  "atoms": [
+    {
+      "atom_id": "01340494d0bddc17c5b90e4a78c2845b63f31aec5191c3a3ea4bfb7da80d8e44",
+      "lead": "### 61.2. Four-query policy",
+      "bytes": 1370,
+      "occurrences": [
+        {
+          "OccurrenceIndex": 1,
+          "StreamIndex": 98,
+          "StreamCount": 104,
+          "PreviousAtomId": "3165952acd0c2d6834abd98428d92f2ab45c4823ebb2107a1896c37bc07bbcf4",
+          "NextAtomId": "220505cfff040e0825b2bd920cc44e3b13f94c3ea5e850041d1f518f941b868b",
+          "StartByte": 281862,
+          "EndByte": 283232,
+          "PreviousStartByte": 278829,
+          "NextStartByte": 283232,
+          "GoverningContext": [
+            {
+              "Relation": "heading",
+              "AtomId": "d26ad1475e70623f1207758cc6a97cef0247cfb49c76c5ebf6f365cb705f84a2"
+            },
+            {
+              "Relation": "heading",
+              "AtomId": "fd90c020cfe8446726b0cfa78e81600acb414bdca6aad86ea17a267a619068e6"
+            },
+            {
+              "Relation": "heading",
+              "AtomId": "83c215a9e53d1b4f2971c743fadc3cbd222fe5d24be2c3a596f54794ffdf2ee9"
+            },
+            {
+              "Relation": "enclosing-scope",
+              "AtomId": "92c91047b8c46c61d26b84679aab5168b907aabec12cada0f45aef7ebc88832e"
+            }
+          ]
+        }
+      ],
+      "native_readback": true
+    },
+    {
+      "atom_id": "220505cfff040e0825b2bd920cc44e3b13f94c3ea5e850041d1f518f941b868b",
+      "lead": "### 61.3. Static lower bound and private seeds",
+      "bytes": 2236,
+      "occurrences": [
+        {
+          "OccurrenceIndex": 1,
+          "StreamIndex": 99,
+          "StreamCount": 104,
+          "PreviousAtomId": "01340494d0bddc17c5b90e4a78c2845b63f31aec5191c3a3ea4bfb7da80d8e44",
+          "NextAtomId": "797718772314e8811a467fba79318dbf699ef79b4e37fef674958da7c0c33e3f",
+          "StartByte": 283232,
+          "EndByte": 285468,
+          "PreviousStartByte": 281862,
+          "NextStartByte": 285468,
+          "GoverningContext": [
+            {
+              "Relation": "heading",
+              "AtomId": "d26ad1475e70623f1207758cc6a97cef0247cfb49c76c5ebf6f365cb705f84a2"
+            },
+            {
+              "Relation": "heading",
+              "AtomId": "fd90c020cfe8446726b0cfa78e81600acb414bdca6aad86ea17a267a619068e6"
+            },
+            {
+              "Relation": "heading",
+              "AtomId": "b21d3c8a12ff3adbc918e5c47bf8e8b90b78bda54b62b4a27571087fadb98da5"
+            },
+            {
+              "Relation": "enclosing-scope",
+              "AtomId": "92c91047b8c46c61d26b84679aab5168b907aabec12cada0f45aef7ebc88832e"
+            }
+          ]
+        }
+      ],
+      "native_readback": true
+    },
+    {
+      "atom_id": "3165952acd0c2d6834abd98428d92f2ab45c4823ebb2107a1896c37bc07bbcf4",
+      "lead": "### 61.1. The complete fibre and the actual precision law",
+      "bytes": 3033,
+      "occurrences": [
+        {
+          "OccurrenceIndex": 1,
+          "StreamIndex": 97,
+          "StreamCount": 104,
+          "PreviousAtomId": "af9172b5c290bc80d8ae6619f5d41d285b996c63a538ef73171f8a9508377eb0",
+          "NextAtomId": "01340494d0bddc17c5b90e4a78c2845b63f31aec5191c3a3ea4bfb7da80d8e44",
+          "StartByte": 278829,
+          "EndByte": 281862,
+          "PreviousStartByte": 276290,
+          "NextStartByte": 281862,
+          "GoverningContext": [
+            {
+              "Relation": "heading",
+              "AtomId": "d26ad1475e70623f1207758cc6a97cef0247cfb49c76c5ebf6f365cb705f84a2"
+            },
+            {
+              "Relation": "heading",
+              "AtomId": "fd90c020cfe8446726b0cfa78e81600acb414bdca6aad86ea17a267a619068e6"
+            },
+            {
+              "Relation": "heading",
+              "AtomId": "7ca40f39cb056170e0afd4df3cff716e5b7291fdc317f1047e0916013ddb508b"
+            },
+            {
+              "Relation": "governed-list",
+              "AtomId": "787708a626d187c22dedc4e15e611e2ccd38bdae3cdddaa69b798def27c0b847"
+            },
+            {
+              "Relation": "enclosing-scope",
+              "AtomId": "92c91047b8c46c61d26b84679aab5168b907aabec12cada0f45aef7ebc88832e"
+            }
+          ]
+        }
+      ],
+      "native_readback": true
+    },
+    {
+      "atom_id": "5dd1a5b4aa351379d10076a0bf9bb867699ea9104e6a668d2e55b76a5647aac5",
+      "lead": "**本批导航。** This repo-derived append is prepared against Theory pin `8b9e42838d2f5511ccfb5bfa266de8257502de63`, whose two volume blobs are preserved byte-for-byte. It adds the exact supported CSS label cost on the literal §55 fibre and compares it with the already published eleven-query full-current result; it does not change §§55–60.",
+      "bytes": 351,
+      "occurrences": [
+        {
+          "OccurrenceIndex": 1,
+          "StreamIndex": 95,
+          "StreamCount": 104,
+          "PreviousAtomId": "e341828549088eec6ac8b89baab963337832f93418dc14c58c81d7be8188bce7",
+          "NextAtomId": "af9172b5c290bc80d8ae6619f5d41d285b996c63a538ef73171f8a9508377eb0",
+          "StartByte": 275939,
+          "EndByte": 276290,
+          "PreviousStartByte": 275847,
+          "NextStartByte": 276290,
+          "GoverningContext": [
+            {
+              "Relation": "heading",
+              "AtomId": "d26ad1475e70623f1207758cc6a97cef0247cfb49c76c5ebf6f365cb705f84a2"
+            },
+            {
+              "Relation": "heading",
+              "AtomId": "fd90c020cfe8446726b0cfa78e81600acb414bdca6aad86ea17a267a619068e6"
+            },
+            {
+              "Relation": "enclosing-scope",
+              "AtomId": "78ee0e6b45fb69a001856dccae9502f750b72434cedcfbb4705afe63280e1615"
+            }
+          ]
+        }
+      ],
+      "native_readback": true
+    },
+    {
+      "atom_id": "78ee0e6b45fb69a001856dccae9502f750b72434cedcfbb4705afe63280e1615",
+      "lead": "## 61. Exact four-query supported-label acquisition on the nonconserved eleven-query fibre",
+      "bytes": 443,
+      "occurrences": [
+        {
+          "OccurrenceIndex": 1,
+          "StreamIndex": 94,
+          "StreamCount": 103,
+          "PreviousAtomId": "bff85579369b26f4c5feaeaf2d9707a1c0f5a1de1718bb1d1c19b3641abf4014",
+          "NextAtomId": "af9172b5c290bc80d8ae6619f5d41d285b996c63a538ef73171f8a9508377eb0",
+          "StartByte": 275847,
+          "EndByte": 276290,
+          "PreviousStartByte": 271713,
+          "NextStartByte": 276290,
+          "GoverningContext": [
+            {
+              "Relation": "heading",
+              "AtomId": "d26ad1475e70623f1207758cc6a97cef0247cfb49c76c5ebf6f365cb705f84a2"
+            },
+            {
+              "Relation": "heading",
+              "AtomId": "fd90c020cfe8446726b0cfa78e81600acb414bdca6aad86ea17a267a619068e6"
+            }
+          ]
+        }
+      ],
+      "native_readback": true
+    },
+    {
+      "atom_id": "797718772314e8811a467fba79318dbf699ef79b4e37fef674958da7c0c33e3f",
+      "lead": "### 61.4. Same-complex Bockstein and full modular response",
+      "bytes": 1166,
+      "occurrences": [
+        {
+          "OccurrenceIndex": 1,
+          "StreamIndex": 100,
+          "StreamCount": 104,
+          "PreviousAtomId": "220505cfff040e0825b2bd920cc44e3b13f94c3ea5e850041d1f518f941b868b",
+          "NextAtomId": "f4fd155a824464007e118f63b2c610cd588ad0406e03fff168560bedc1a4ee4d",
+          "StartByte": 285468,
+          "EndByte": 286634,
+          "PreviousStartByte": 283232,
+          "NextStartByte": 286634,
+          "GoverningContext": [
+            {
+              "Relation": "heading",
+              "AtomId": "d26ad1475e70623f1207758cc6a97cef0247cfb49c76c5ebf6f365cb705f84a2"
+            },
+            {
+              "Relation": "heading",
+              "AtomId": "fd90c020cfe8446726b0cfa78e81600acb414bdca6aad86ea17a267a619068e6"
+            },
+            {
+              "Relation": "heading",
+              "AtomId": "4daf7627cf627e6000e0275cbb64436a19d48e36c0069c5ec2a64342fc5aa452"
+            },
+            {
+              "Relation": "enclosing-scope",
+              "AtomId": "92c91047b8c46c61d26b84679aab5168b907aabec12cada0f45aef7ebc88832e"
+            }
+          ]
+        }
+      ],
+      "native_readback": true
+    },
+    {
+      "atom_id": "900b84d0cfecc5d29f9c1880543b971a1d50681ccedf29322934562813073ed5",
+      "lead": "## 62. Sources, exact replay and scope of the four-query label result",
+      "bytes": 3045,
+      "occurrences": [
+        {
+          "OccurrenceIndex": 1,
+          "StreamIndex": 101,
+          "StreamCount": 101,
+          "PreviousAtomId": "797718772314e8811a467fba79318dbf699ef79b4e37fef674958da7c0c33e3f",
+          "NextAtomId": null,
+          "StartByte": 286634,
+          "EndByte": 289679,
+          "PreviousStartByte": 285468,
+          "NextStartByte": null,
+          "GoverningContext": [
+            {
+              "Relation": "heading",
+              "AtomId": "d26ad1475e70623f1207758cc6a97cef0247cfb49c76c5ebf6f365cb705f84a2"
+            },
+            {
+              "Relation": "heading",
+              "AtomId": "d2e3e03df5b43620aec18d8871c5fec2347719decbe919cec254d641d3ba6660"
+            }
+          ]
+        }
+      ],
+      "native_readback": true
+    },
+    {
+      "atom_id": "92c91047b8c46c61d26b84679aab5168b907aabec12cada0f45aef7ebc88832e",
+      "lead": "**Theorem 61.1 (Four versus eleven at every prime power).** Let $p$ be prime, $k\\ge2$, $d=p^k$, and $0\\ne\\delta\\in pR$ for $R=\\mathbb Z/d$. Retain the native graph with oriented source rows $(ab,ac,cb,ad,db)$. For $e:v\\to w$, its internally private paths $U_e,P_e:v^+\\to w^+$ and $L_e,Q_e:v^-\\to w^-$ have lengths $(4,5,4,5)$; each source vertex has just its original vertical $v^-\\to v^+$. Every segment is a distinct physical coordinate: this is the full $78$-vertex, $94$-edge mask. Retain the same simplicial complex $X$, integer boundaries $B_1,B_2$, flat connection and conductances. An integral mask circulation, extended by zero to the fixed finite ambient edge set, is received with at most four actual substitutions; the input and the complete received word are fixed before any private seed, and every query reads a fresh original coordinate modulo $d$, normalized by its known orientation sign. Here $D$ is the head-positive source incidence.",
+      "bytes": 10344,
+      "occurrences": [
+        {
+          "OccurrenceIndex": 1,
+          "StreamIndex": 96,
+          "StreamCount": 100,
+          "PreviousAtomId": "5dd1a5b4aa351379d10076a0bf9bb867699ea9104e6a668d2e55b76a5647aac5",
+          "NextAtomId": "f4fd155a824464007e118f63b2c610cd588ad0406e03fff168560bedc1a4ee4d",
+          "StartByte": 276290,
+          "EndByte": 286634,
+          "PreviousStartByte": 275939,
+          "NextStartByte": 286634,
+          "GoverningContext": [
+            {
+              "Relation": "heading",
+              "AtomId": "d26ad1475e70623f1207758cc6a97cef0247cfb49c76c5ebf6f365cb705f84a2"
+            },
+            {
+              "Relation": "heading",
+              "AtomId": "fd90c020cfe8446726b0cfa78e81600acb414bdca6aad86ea17a267a619068e6"
+            },
+            {
+              "Relation": "governed-list",
+              "AtomId": "787708a626d187c22dedc4e15e611e2ccd38bdae3cdddaa69b798def27c0b847"
+            }
+          ]
+        }
+      ],
+      "native_readback": true
+    },
+    {
+      "atom_id": "a7e10f299f30b375fe4b1231ec866b2e174d1914c071edd91796630fa252e674",
+      "lead": "**文献表态。** This is `repo-derived` ordinary mathematics. Section 55 (Theory PR 1157) supplies the full fibre and eleven-query cap; the preceding volume's §§5, 15 and 30.2 supply the actual simplicial/CSS inclusion. The earlier sibling `native-label-obstruction.txt` supplies the label counts and baseline-label eleven observation; these are antecedents. Sections 57–60 supply the later unrestricted native and forest current results. The new contribution is the four-query tree, direct static three-query lower bound, absolute zero test, and resulting conditional gap.",
+      "bytes": 582,
+      "occurrences": [
+        {
+          "OccurrenceIndex": 1,
+          "StreamIndex": 102,
+          "StreamCount": 104,
+          "PreviousAtomId": "f4fd155a824464007e118f63b2c610cd588ad0406e03fff168560bedc1a4ee4d",
+          "NextAtomId": "f37eba72eba56c7345d0b147ec11f5995ef54fd987051c287473201f1228eccf",
+          "StartByte": 286705,
+          "EndByte": 287287,
+          "PreviousStartByte": 286634,
+          "NextStartByte": 287287,
+          "GoverningContext": [
+            {
+              "Relation": "heading",
+              "AtomId": "d26ad1475e70623f1207758cc6a97cef0247cfb49c76c5ebf6f365cb705f84a2"
+            },
+            {
+              "Relation": "heading",
+              "AtomId": "d2e3e03df5b43620aec18d8871c5fec2347719decbe919cec254d641d3ba6660"
+            },
+            {
+              "Relation": "enclosing-scope",
+              "AtomId": "900b84d0cfecc5d29f9c1880543b971a1d50681ccedf29322934562813073ed5"
+            }
+          ]
+        }
+      ],
+      "native_readback": true
+    },
+    {
+      "atom_id": "af9172b5c290bc80d8ae6619f5d41d285b996c63a538ef73171f8a9508377eb0",
+      "lead": "**Theorem 61.1 (Four versus eleven at every prime power).** Let $p$ be prime, $k\\ge2$, $d=p^k$, and $0\\ne\\delta\\in pR$ for $R=\\mathbb Z/d$. Retain the native graph with oriented source rows $(ab,ac,cb,ad,db)$. For $e:v\\to w$, its internally private paths $U_e,P_e:v^+\\to w^+$ and $L_e,Q_e:v^-\\to w^-$ have lengths $(4,5,4,5)$; each source vertex has just its original vertical $v^-\\to v^+$. Every segment is a distinct physical coordinate: this is the full $78$-vertex, $94$-edge mask. Retain the same simplicial complex $X$, integer boundaries $B_1,B_2$, flat connection and conductances. An integral mask circulation, extended by zero to the fixed finite ambient edge set, is received with at most four actual substitutions; the input and the complete received word are fixed before any private seed, and every query reads a fresh original coordinate modulo $d$, normalized by its known orientation sign. Here $D$ is the head-positive source incidence.",
+      "bytes": 2539,
+      "occurrences": [
+        {
+          "OccurrenceIndex": 1,
+          "StreamIndex": 96,
+          "StreamCount": 104,
+          "PreviousAtomId": "5dd1a5b4aa351379d10076a0bf9bb867699ea9104e6a668d2e55b76a5647aac5",
+          "NextAtomId": "3165952acd0c2d6834abd98428d92f2ab45c4823ebb2107a1896c37bc07bbcf4",
+          "StartByte": 276290,
+          "EndByte": 278829,
+          "PreviousStartByte": 275939,
+          "NextStartByte": 278829,
+          "GoverningContext": [
+            {
+              "Relation": "heading",
+              "AtomId": "d26ad1475e70623f1207758cc6a97cef0247cfb49c76c5ebf6f365cb705f84a2"
+            },
+            {
+              "Relation": "heading",
+              "AtomId": "fd90c020cfe8446726b0cfa78e81600acb414bdca6aad86ea17a267a619068e6"
+            },
+            {
+              "Relation": "enclosing-scope",
+              "AtomId": "92c91047b8c46c61d26b84679aab5168b907aabec12cada0f45aef7ebc88832e"
+            }
+          ]
+        }
+      ],
+      "native_readback": true
+    },
+    {
+      "atom_id": "e341828549088eec6ac8b89baab963337832f93418dc14c58c81d7be8188bce7",
+      "lead": "## 61. Exact four-query supported-label acquisition on the nonconserved eleven-query fibre",
+      "bytes": 92,
+      "occurrences": [
+        {
+          "OccurrenceIndex": 1,
+          "StreamIndex": 94,
+          "StreamCount": 104,
+          "PreviousAtomId": "bff85579369b26f4c5feaeaf2d9707a1c0f5a1de1718bb1d1c19b3641abf4014",
+          "NextAtomId": "5dd1a5b4aa351379d10076a0bf9bb867699ea9104e6a668d2e55b76a5647aac5",
+          "StartByte": 275847,
+          "EndByte": 275939,
+          "PreviousStartByte": 271713,
+          "NextStartByte": 275939,
+          "GoverningContext": [
+            {
+              "Relation": "heading",
+              "AtomId": "d26ad1475e70623f1207758cc6a97cef0247cfb49c76c5ebf6f365cb705f84a2"
+            },
+            {
+              "Relation": "heading",
+              "AtomId": "fd90c020cfe8446726b0cfa78e81600acb414bdca6aad86ea17a267a619068e6"
+            },
+            {
+              "Relation": "enclosing-scope",
+              "AtomId": "78ee0e6b45fb69a001856dccae9502f750b72434cedcfbb4705afe63280e1615"
+            }
+          ]
+        }
+      ],
+      "native_readback": true
+    },
+    {
+      "atom_id": "e5e80368cd880417c574558e6aba13a624a67fe1c8dc358783fe8b659b7eb5eb",
+      "lead": "**本批不主张的。** This conditional order-$p$ label result supplies no unit-syndrome or arbitrary-prefix optimum, higher target $H\\bmod p^j$ for $j>1$, adaptive quantum recovery, Lean/kernel verification, frozen coverage, official acceptance or literature-wide priority. Exact real finite-time full-vector heat has a different precision obstruction: integral inputs $z$ and $z+p^kW$ have identical residue observations but different real heat vectors for nonzero integral connector $W$, since the finite matrix exponential is invertible. Fixed-connection heat returns are a separate current-independent target. Formalization remains outstanding on existing request #1067, with inherited scalar/CSS context at #1298; this preparation changes neither request nor any external resource.",
+      "bytes": 792,
+      "occurrences": [
+        {
+          "OccurrenceIndex": 1,
+          "StreamIndex": 104,
+          "StreamCount": 104,
+          "PreviousAtomId": "f37eba72eba56c7345d0b147ec11f5995ef54fd987051c287473201f1228eccf",
+          "NextAtomId": null,
+          "StartByte": 288887,
+          "EndByte": 289679,
+          "PreviousStartByte": 287287,
+          "NextStartByte": null,
+          "GoverningContext": [
+            {
+              "Relation": "heading",
+              "AtomId": "d26ad1475e70623f1207758cc6a97cef0247cfb49c76c5ebf6f365cb705f84a2"
+            },
+            {
+              "Relation": "heading",
+              "AtomId": "d2e3e03df5b43620aec18d8871c5fec2347719decbe919cec254d641d3ba6660"
+            },
+            {
+              "Relation": "enclosing-scope",
+              "AtomId": "900b84d0cfecc5d29f9c1880543b971a1d50681ccedf29322934562813073ed5"
+            }
+          ]
+        }
+      ],
+      "native_readback": true
+    },
+    {
+      "atom_id": "f37eba72eba56c7345d0b147ec11f5995ef54fd987051c287473201f1228eccf",
+      "lead": "**产地。** The Codex author supplied `smith-css-label-cost/proof.txt`, SHA-256 `48fa524c7990929f975b5a17f7c44a5b0a5ec00992bb634d33b5a9d1d40f372c`, and its exact replay. A separate serial audit in `smith-css-label-audit/audit.txt` approved this proof, independently reconstructed the graph and ordered prefix, checked incidence and integral lifts, and enumerated complete sparse fibres and full-residue lower transcripts. This preparation uses those preserved inputs and the local Theory append template. No Pro seat or model consensus is asserted.",
+      "bytes": 1600,
+      "occurrences": [
+        {
+          "OccurrenceIndex": 1,
+          "StreamIndex": 103,
+          "StreamCount": 104,
+          "PreviousAtomId": "a7e10f299f30b375fe4b1231ec866b2e174d1914c071edd91796630fa252e674",
+          "NextAtomId": "e5e80368cd880417c574558e6aba13a624a67fe1c8dc358783fe8b659b7eb5eb",
+          "StartByte": 287287,
+          "EndByte": 288887,
+          "PreviousStartByte": 286705,
+          "NextStartByte": 288887,
+          "GoverningContext": [
+            {
+              "Relation": "heading",
+              "AtomId": "d26ad1475e70623f1207758cc6a97cef0247cfb49c76c5ebf6f365cb705f84a2"
+            },
+            {
+              "Relation": "heading",
+              "AtomId": "d2e3e03df5b43620aec18d8871c5fec2347719decbe919cec254d641d3ba6660"
+            },
+            {
+              "Relation": "enclosing-scope",
+              "AtomId": "900b84d0cfecc5d29f9c1880543b971a1d50681ccedf29322934562813073ed5"
+            }
+          ]
+        }
+      ],
+      "native_readback": true
+    },
+    {
+      "atom_id": "f4fd155a824464007e118f63b2c610cd588ad0406e03fff168560bedc1a4ee4d",
+      "lead": "## 62. Sources, exact replay and scope of the four-query label result",
+      "bytes": 71,
+      "occurrences": [
+        {
+          "OccurrenceIndex": 1,
+          "StreamIndex": 101,
+          "StreamCount": 104,
+          "PreviousAtomId": "797718772314e8811a467fba79318dbf699ef79b4e37fef674958da7c0c33e3f",
+          "NextAtomId": "a7e10f299f30b375fe4b1231ec866b2e174d1914c071edd91796630fa252e674",
+          "StartByte": 286634,
+          "EndByte": 286705,
+          "PreviousStartByte": 285468,
+          "NextStartByte": 286705,
+          "GoverningContext": [
+            {
+              "Relation": "heading",
+              "AtomId": "d26ad1475e70623f1207758cc6a97cef0247cfb49c76c5ebf6f365cb705f84a2"
+            },
+            {
+              "Relation": "heading",
+              "AtomId": "d2e3e03df5b43620aec18d8871c5fec2347719decbe919cec254d641d3ba6660"
+            },
+            {
+              "Relation": "enclosing-scope",
+              "AtomId": "900b84d0cfecc5d29f9c1880543b971a1d50681ccedf29322934562813073ed5"
+            }
+          ]
+        }
+      ],
+      "native_readback": true
+    }
+  ]
+}

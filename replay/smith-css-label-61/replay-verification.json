@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "theory_pin": "8b9e42838d2f5511ccfb5bfa266de8257502de63",
+  "label_extra_exact": 4,
+  "inherited_current_and_modular_response_extra_exact": 11,
+  "author_counters": {
+    "all_fibre_static_honest_suffix_words": 6348,
+    "nonzero_translation_static_words": 6348,
+    "low_cost_static_observable_error_words": 67892
+  },
+  "independent_counters": {
+    "honest_suffix_words": 6348,
+    "observable_error_words": 67892
+  },
+  "independent_static_lower_transcripts": 455400,
+  "inherited_certificate": {
+    "nodes": 13843,
+    "sphere_leaves": 9909,
+    "horizons": {
+      "1": 25,
+      "2": 410,
+      "3": 1678,
+      "4": 4082,
+      "5": 4667,
+      "6": 2222,
+      "7": 618,
+      "8": 124,
+      "9": 16,
+      "10": 1
+    }
+  },
+  "writes": 0
+}

@@ -4852,3 +4852,80 @@ inputs, as in the preceding volume's §§39 and 43.5. The full modular
 vector in (59.8) retains its distinct access and output model.
 
 ## 追加锚（本行以下为增补区）
+
+## 61. Exact four-query supported-label acquisition on the nonconserved eleven-query fibre
+
+**本批导航。** This repo-derived append is prepared against Theory pin `8b9e42838d2f5511ccfb5bfa266de8257502de63`, whose two volume blobs are preserved byte-for-byte. It adds the exact supported CSS label cost on the literal §55 fibre and compares it with the already published eleven-query full-current result; it does not change §§55–60.
+
+**Theorem 61.1 (Four versus eleven at every prime power).** Let $p$ be prime, $k\ge2$, $d=p^k$, and $0\ne\delta\in pR$ for $R=\mathbb Z/d$. Retain the native graph with oriented source rows $(ab,ac,cb,ad,db)$. For $e:v\to w$, its internally private paths $U_e,P_e:v^+\to w^+$ and $L_e,Q_e:v^-\to w^-$ have lengths $(4,5,4,5)$; each source vertex has just its original vertical $v^-\to v^+$. Every segment is a distinct physical coordinate: this is the full $78$-vertex, $94$-edge mask. Retain the same simplicial complex $X$, integer boundaries $B_1,B_2$, flat connection and conductances. An integral mask circulation, extended by zero to the fixed finite ambient edge set, is received with at most four actual substitutions; the input and the complete received word are fixed before any private seed, and every query reads a fresh original coordinate modulo $d$, normalized by its known orientation sign. Here $D$ is the head-positive source incidence.
+
+Condition on the literal §55 unanimous prefix: all twenty first horizontal-path segments, followed on each row by the remaining occurrences `ULQUPQ` of `UPLQULQUPQ`, omitting the third $U_{ab}$ and third $Q_{ab}$ reads. Each path read uses its next distinct original segment. Thus the multiplicities are $(2,2,2,2)$ on $ab$ and $(3,2,2,3)$ on each other row, no vertical is read, and the reported row totals satisfy $DF=\delta D_{ab}$. No true totals, candidate identity, or actual label is supplied. For every such prefix, acquisition of the actual supported logical-$Z$ label at edge-qudit precision $a\ge k$, and its absolute zero test, has exact additional adaptive deterministic cap $4$. The same pointwise almost-sure zero-error cap holds for private randomization with one uniform almost-sure hard cap. At every precision $1\le a<k$ the supported label is identically zero and both tasks have cap $0$. These label minima hold also when the received word must have exactly four substitutions. For $k=1$ there is no nonzero p-divisible syndrome, so the syndrome hypothesis is empty.
+
+On this identical fibre, the full residue current and the entire ambient modular response have the attributed exact additional cap $11$ from §55, also for exactly four substitutions. Thus for $a\ge k$ the fixed-prefix totals are respectively $48+4=52$ and $48+11=59$, with gap $7$. The eleven-query assertion is antecedent attribution. These are conditional optima from the common prefix, not unrestricted optima or a guarantee that every optimal label tree upgrades in exactly seven reads.
+
+### 61.1. The complete fibre and the actual precision law
+
+Use the unchanged equations
+
+$$
+T=U+P+L+Q,\qquad DT=0,\qquad V=-D(U+P),\qquad H=\sum_e(U_e+Q_e).
+\tag{61.1}
+$$
+
+Subtracting $\delta$ from the reported $U_{ab}$ gives a known conserved comparison circulation $b$ with forced verticals. Every residue solution lifts to an integral one: write $T=(-x-y,x,x,y,y)$, lift $x,y,U,P,L$, then set $Q=T-U-P-L$ and $V=-D(U+P)$ over $\mathbb Z$. Subtract $b$ at each original coordinate, obtaining normalized report $r^0=\delta U_{ab}$. Write $\varepsilon=r^0-h$ for its path discrepancies from a candidate $h$.
+
+A nonzero path discrepancy costs all its two or three sampled physical segments, so at most two paths change and their incidences sum to $\delta D_{ab}$. A single changed row must be $ab$. Two distinct changed rows cannot include $ab$; adjoining $ab$, a source leaf would force a nonzero coefficient to vanish with a unit incidence sign, so the rows must complete one of the two triangles. Their coefficients must both equal $\delta$, and the budget allows only $P,L$. Two changes on one row lie on $ab$ and sum to $\delta$. This is the division-free §55 exhaustion, giving exactly:
+
+- Four cost-two currents $0,\delta(U-P),\delta(U-L),\delta(U-Q)$ on $ab$.
+- For each unordered pair $i,j$ of $ab$ paths, $h=r^0-\alpha i-(\delta-\alpha)j$, $\alpha\notin\{0,\delta\}$: $6(d-2)$ cost-four currents.
+- $h=r^0-\delta i-\delta j$ on row pairs $(ac,cb)$ or $(ad,db)$ with both paths in $\{P,L\}$: eight cost-four currents.
+
+Every current has its actual forced verticals. Distinct error vectors give distinct currents: this is the whole $6d$ fibre, including nonunit and order-two syndromes. The split $\alpha$ need not be divisible by $p$.
+
+Reduce normalized replies modulo $p$. The four cost-two candidates reduce to zero and retain at most two future substitutions. Every cost-four candidate has an honest suffix; its reduction is either zero or one honest same-row connector $\beta(i-j)$ on $ab$, with $\beta\ne0$ in $\mathbb F_p$. Hence every reduced continuation belongs to: zero with at most two nonzero replies, or an honest two-path connector. The relative gain is $g=H(h)\bmod p$. Restoring $b$, the actual supported label on the retained complex is
+
+$$
+\ell_a(z)=p^{k-1}H(z)[u]\in\mathbb Z/p^{\min(k,a)}[u],
+\qquad \ell_a(b+h)=\ell_a(b)+p^{k-1}g[u].
+\tag{61.2}
+$$
+
+The retained scalar mixed-relator realization of the preceding volume's Theorem 5, Theorem 15.1 and Proposition 30.2 uses its original digit-stage relations, graph cylinder and private triangle word discs. Its integer inclusion gives $H_1(X;\mathbb Z)=\mathbb Z/p^k[u]$ and $i_*[z]=p^{k-1}H(z)[u]$. Thus (61.2) is the actual same-complex supported label: it is zero for $a<k$, and its supported image has order $p$ for $a\ge k$. The relative increment is nonzero precisely when $g\ne0$. The supported logical-$X$ quotient remains trivial by the retained off-mask survivor argument. No change of faces, checks, frames, connection or conductances is made.
+
+### 61.2. Four-query policy
+
+Subtract $b$ and reduce each reply modulo $p$. Segment numbers start at one. Query fresh $U_{ab}[3]$, calling its reply $x$. If $x=0$, query $Q_{ab}[3]$, calling it $y$; return $0$ if $y=0$, otherwise query $Q_{ab}[4]$ and return $0$ on a mismatch, then query $Q_{ab}[5]$ and return $y$ on a match and $0$ otherwise. If $x\ne0$, query $P_{ab}[3]$, calling it $s$; if $s=-x$, query $U_{ab}[4]$ and return $x$ on a match and $0$ otherwise; if $s\notin\{0,-x\}$ return $0$; if $s=0$, query $L_{ab}[3]$, calling it $t$, return $0$ when $t\ne-x$, and otherwise query $L_{ab}[4]$ and return $x$ when its reply is $-x$ and $0$ otherwise. The eight possible coordinates $U[3],U[4],P[3],L[3],L[4],Q[3],Q[4],Q[5]$ on $ab$ were all unread. Every branch uses at most four original edges.
+
+For a truthful connector, $x=0,y\ne0$ gives $QP$ or $QL$ with gain $y$, while $x=y=0$ gives $PL$ with gain zero. If $x\ne0$, $P=-x$ gives $UP$ with gain $x$, while $P=0$ leaves $UL$ or $UQ$, separated by $L=-x$ or $L=0$ with gains $x$ or $0$. For a reduced-zero current, a nonzero return would require three nonzero replies (one of $Q,Q,Q$, $U,P,U$, or $U,L,L$), impossible with at most two substitutions. This proves the upper bound in every characteristic, including $p=2$, without division. Return the absolute class (61.2), then test it for zero if required.
+
+### 61.3. Static lower bound and private seeds
+
+Fix a deterministic policy claiming three queries and choose a unit $\beta\in R$ modulo $p$. The two possible pairs of normalized integral currents are
+
+$$
+(h_0,h_1)=(0,\,\beta(U-P)),\qquad
+(h_0,h_1)=(\delta(U-L),\,\delta U-\beta L+(\beta-\delta)Q),
+\tag{61.3}
+$$
+
+all on $ab$ with their forced verticals. Each $h_0$ has prefix cost $2$ and relative label zero; each $h_1$ has prefix cost $4$ and relative label $\beta\bmod p$. The differences have the disjoint original supports $U\cup P$ and $L\cup Q$, respectively, since $\beta$ and $\delta-\beta$ are units; both vertical differences vanish. Stopping before a query already confuses a pair. Every first fresh query, including a vertical or off-mask coordinate, misses at least one support. Select that pair. Fix the entire word $w_1$ by imposing the prefix on $h_1$ and taking honest values everywhere else: it has exactly four errors. Simulate the policy on $w_1$ through its stopping time, at most three new reads. Fix $w_0$ by imposing the same prefix and entire queried transcript on $h_0$, honest elsewhere. The first read agrees honestly, so $w_0$ has at most $2+2=4$ errors. Induction on adaptive decisions gives the same transcript. For exactly four errors, pad $w_0$ with nonzero substitutions on unqueried mask coordinates; at least $94-48-3=43$ remain. Translate both inputs and complete words by $b$. The integral lifts and distinct labels remain valid. This constructs static words for a fixed deterministic policy.
+
+For a randomized policy, choose one integral representative of each residue current. The finite ambient set gives finitely many legal residue input/word pairs with this prefix, under either error-count convention. Intersect their probability-one correctness and uniform three-query-cap events. A seed in this intersection gives one deterministic policy correct on all pairs, contradicted by (61.3). This does not choose an experimental word after seeing its private seed. Write $\ell_a(b)=p^{k-1}h_b[u]$. For the absolute zero-test lower bound, take $\beta\bmod p=1$ if $h_b=0$, and $-h_b$ otherwise: exactly one of the two absolute labels is zero. This proves both minima for every translated prefix.
+
+### 61.4. Same-complex Bockstein and full modular response
+
+Since $[u]$ has exact order $p^k$, an integral chain $F$ of original triangles satisfies $B_2F=p^ku$. For $0\to\mathbb Z\xrightarrow{p}\mathbb Z\to\mathbb F_p\to0$, the connecting map satisfies $\beta_p([F\bmod p])=p^{k-1}[u]$. Thus $i_*[z]=\beta_p((H(z)\bmod p)[F\bmod p])$ is the actual Bockstein image on this $X$. Coefficient reduction gives precisely (61.2). No extra filling or observation is introduced.
+
+The eleven-query current cap and lower certificate are Theorem 55.1 and §§55.2–55.5. Put $\Delta_1=B_1^TB_1+B_2B_2^T$, $A=I+p\Delta_1$, $G=\sum_{j=0}^{k-1}(-p\Delta_1)^j$. Then $GA=AG=I$ modulo $p^k$; for an input cycle $x=i(z)$, $Ax-x=B_2(pB_2^Tx)$. Thus full current and the entire ambient modular vector $Ai(z)$, including off-mask outputs, are inverse output postprocessings under the same original input-coordinate oracle, as in §45.8. The exact eleven cap transfers. Its static lower words can be padded to exactly four errors outside the at most ten continuation reads, leaving at least $36$ unused mask coordinates. This preserves its lower bound under the exact-four convention.
+
+## 62. Sources, exact replay and scope of the four-query label result
+
+**文献表态。** This is `repo-derived` ordinary mathematics. Section 55 (Theory PR 1157) supplies the full fibre and eleven-query cap; the preceding volume's §§5, 15 and 30.2 supply the actual simplicial/CSS inclusion. The earlier sibling `native-label-obstruction.txt` supplies the label counts and baseline-label eleven observation; these are antecedents. Sections 57–60 supply the later unrestricted native and forest current results. The new contribution is the four-query tree, direct static three-query lower bound, absolute zero test, and resulting conditional gap.
+
+**产地。** The Codex author supplied `smith-css-label-cost/proof.txt`, SHA-256 `48fa524c7990929f975b5a17f7c44a5b0a5ec00992bb634d33b5a9d1d40f372c`, and its exact replay. A separate serial audit in `smith-css-label-audit/audit.txt` approved this proof, independently reconstructed the graph and ordered prefix, checked incidence and integral lifts, and enumerated complete sparse fibres and full-residue lower transcripts. This preparation uses those preserved inputs and the local Theory append template. No Pro seat or model consensus is asserted.
+
+The portable standard-library runner is prepared for `replay/smith-css-label-61/replay.py`; run `python3 -I -B replay/smith-css-label-61/replay.py` with the appropriate path from any directory. It checks hashes, executes the exact author program and independent constructor/checker in memory, and reuses the byte-identical original §55.5 program. Only path bindings and final output writes are adapted; it writes no files. Saved results match after removing elapsed time and relocating the recorded source pathname; static witnesses match byte-for-byte. The 33 bounded prime-power/nonunit cases check $6{,}348$ honest suffixes, $6{,}348$ nonzero translations and $67{,}892$ observable error words; the author checks $138$ lower witnesses and the independent audit checks $455{,}400$ full-residue lower transcripts. The attributed eleven certificate has $13{,}843$ nodes and $9{,}909$ volume leaves. Finite checks corroborate the quantified proof; they are not enumeration of all ambient words or numerical ambient boundary-matrix reconstruction.
+
+**本批不主张的。** This conditional order-$p$ label result supplies no unit-syndrome or arbitrary-prefix optimum, higher target $H\bmod p^j$ for $j>1$, adaptive quantum recovery, Lean/kernel verification, frozen coverage, official acceptance or literature-wide priority. Exact real finite-time full-vector heat has a different precision obstruction: integral inputs $z$ and $z+p^kW$ have identical residue observations but different real heat vectors for nonzero integral connector $W$, since the finite matrix exponential is invertible. Fixed-connection heat returns are a separate current-independent target. Formalization remains outstanding on existing request #1067, with inherited scalar/CSS context at #1298; this preparation changes neither request nor any external resource.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,6 @@
+### 61.2. Four-query policy
+
+Subtract $b$ and reduce each reply modulo $p$. Segment numbers start at one. Query fresh $U_{ab}[3]$, calling its reply $x$. If $x=0$, query $Q_{ab}[3]$, calling it $y$; return $0$ if $y=0$, otherwise query $Q_{ab}[4]$ and return $0$ on a mismatch, then query $Q_{ab}[5]$ and return $y$ on a match and $0$ otherwise. If $x\ne0$, query $P_{ab}[3]$, calling it $s$; if $s=-x$, query $U_{ab}[4]$ and return $x$ on a match and $0$ otherwise; if $s\notin\{0,-x\}$ return $0$; if $s=0$, query $L_{ab}[3]$, calling it $t$, return $0$ when $t\ne-x$, and otherwise query $L_{ab}[4]$ and return $x$ when its reply is $-x$ and $0$ otherwise. The eight possible coordinates $U[3],U[4],P[3],L[3],L[4],Q[3],Q[4],Q[5]$ on $ab$ were all unread. Every branch uses at most four original edges.
+
+For a truthful connector, $x=0,y\ne0$ gives $QP$ or $QL$ with gain $y$, while $x=y=0$ gives $PL$ with gain zero. If $x\ne0$, $P=-x$ gives $UP$ with gain $x$, while $P=0$ leaves $UL$ or $UQ$, separated by $L=-x$ or $L=0$ with gains $x$ or $0$. For a reduced-zero current, a nonzero return would require three nonzero replies (one of $Q,Q,Q$, $U,P,U$, or $U,L,L$), impossible with at most two substitutions. This proves the upper bound in every characteristic, including $p=2$, without division. Return the absolute class (61.2), then test it for zero if required.
+

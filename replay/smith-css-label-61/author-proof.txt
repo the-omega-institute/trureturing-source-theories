@@ -1,0 +1,304 @@
+EXACT FOUR-QUERY NATIVE CSS LABEL ACQUISITION
+Same 94-edge mask, same nonunit source prefix, same integral torsion map
+11 December 2026. Ordinary mathematical proof; no Lean/kernel acceptance.
+
+1. PIN, PREDECESSORS, AND NOVELTY
+
+All manuscript references are to Theory pin
+8b9e42838d2f5511ccfb5bfa266de8257502de63, verified as the shared checkout's
+HEAD before research. M denotes SHARED_EDGE_THETA_SMITH_READOUTS.md; C denotes
+SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_I.md in docs/develop/theory/.
+
+C 55.1 supplies the exact complete 6d-current fibre below, C 55.2 its physical
+eleven-query upper policy, and C 55.3-55.4 its all-modulus lower certificate
+and static/private-seed quantifiers. These are existing results, published
+in Theory PR 1157. C 57-58 already close unrestricted native current recovery
+at 56; C 59-60 extend unrestricted recovery to attached forests. The forest
+result was published in PR 1223, merged at
+3138638b2f2c3a864c4661ccb24af08716c48347; its three first-dev success receipts
+are retained in the sibling smith-audit/publication directory. Live read-only
+GitHub checks confirmed that merge and that requests 1067 and 1298 remain
+OPEN. The latest four comments on request 1067 concern C 55, 56, 57-58 and
+59-60 respectively. The forest follow-up explicitly excludes the native
+baseline-label obstruction. The pinned continuation ends at 60. Recent PR
+and label/prefix searches supplied no solved instance of the theorem here.
+This is a scoped prior-art check, not a claim of literature-wide priority.
+
+Read first, with attribution:
+  sibling crossdomain-next-dec11/smith/native-label-obstruction.txt,
+  sibling crossdomain-next-dec11/smith/forest-proof.txt,
+  their original nonconserved_replay.py antecedent, and C's embedded copy.
+The sibling obstruction proves exact label counts on this whole fibre, and
+that supplying the actual baseline label still leaves full-current cap 11
+when p divides delta. It does NOT give the label-acquisition optimum. The
+forest theorem is now published as C 59-60; its proof is not a new result here.
+
+NEW: the exact label-only conditional cap is FOUR at every prime and every
+nonzero nonunit delta, with a four-query decision tree and a direct static
+lower bound. The exact gap from full current/full modular response on this
+identical fibre is SEVEN. Neither a different erasure fibre nor the earlier
+three-substitution two-omission theorem C 53 is substituted for this fibre.
+
+2. THE EXACT OBJECT AND THEOREM
+
+Fix any prime p, integer k>=2, d=p^k, and 0!=delta in R=Z/d with p|delta.
+Keep the literal native mask with source rows (ab,ac,cb,ad,db), paths
+(U,P,L,Q) of lengths (4,5,4,5) on each row, and one original vertical at
+each of a,b,c,d. It has 94 physical edges and 78 vertices. Keep the SAME
+scalar mixed-relator simplicial complex X of M 5,15,30.2, with original
+integer boundary matrices B1,B2, off-mask survivor u, and
+
+  B1 B2=0,  H1(X;Z)=Z/p^k [u],  i_*[z]=p^(k-1) H(z)[u].       (1)
+
+No face, edge, coefficient relation, check, connection or conductance changes.
+The current is the reduction of an integral mask circulation, extended by
+zero on X's fixed finite ambient edge set. Fix that integral input AND one
+whole received word before the private seed. At most four distinct actual
+edge coordinates are substituted, including any off-mask substitutions.
+Every query reads a fresh original physical coordinate modulo d.
+
+Condition on precisely C 55's prescribed unanimous 48-read prefix: path
+multiplicities (2,2,2,2) on ab and (3,2,2,3) on each other row, no vertical
+queried, and observed totals F with DF=delta D_ab. Here D is head-positive
+incidence. No true totals, actual CSS label or honest-reply oracle is supplied.
+
+THEOREM. For every such prefix and every a>=k, acquisition of the actual
+supported logical-Z label on p^a-level edge qudits has exact additional
+adaptive hard cap 4. The same is true of its absolute zero test. This holds
+deterministically and for pointwise almost-sure zero-error private policies
+with a uniform almost-sure hard cap. If a<k the label is constant zero and
+its cap is 0. On the identical prefix fibre, full residue current and the
+entire modular response (I+p Delta1)i(z) have exact additional cap 11.
+Thus the conditional totals are 52 versus 59 and the gap is exactly 7.
+
+The theorem remains true if the substitution count is required to be
+EXACTLY four; the lower proof below completes static words to that count.
+These totals do not assert new unrestricted 52-versus-59 optima.
+
+3. THE COMPLETE FIBRE AND ITS REDUCTION
+
+The original physical equations are
+  T=U+P+L+Q, DT=0, V=-D(U+P).
+Decrease the reported U_ab by delta, obtaining a known conserved comparison
+current b with its forced verticals. Every residue solution lifts integrally:
+lift x,y,U,P,L arbitrarily, with T=(-x-y,x,x,y,y), then set Q=T-U-P-L and
+V=-D(U+P) over Z. Thus b and all candidates are genuine integral inputs.
+Subtract b at each physical coordinate. The normalized prefix reports are
+r0=delta U_ab. By C 55.1 the entire normalized fibre is exactly:
+
+  I. Four cost-2 currents: 0, delta(U-P), delta(U-L), delta(U-Q), on ab.
+ II. For each unordered ab path pair i,j, h=r0-alpha i-(delta-alpha)j,
+     alpha not in {0,delta}. There are 6(d-2); each has prefix cost 4.
+III. Eight detours: r0-delta i-delta j, one path P or L on each row of
+     (ac,cb) or (ad,db). Each has prefix cost 4.
+
+All verticals are the actual forced values. Each nonzero path error consumes
+its actual two or three sampled segments, so this is not an abstract symbol
+error model. Exhaustion follows from two changed paths at most: their
+incidence must equal delta D_ab; two distinct changed rows must be one of
+the two core triangles, and the prefix multiplicities permit only P,L there.
+
+Apply pi:R->Fp to NORMALIZED replies, after subtracting b. Since pi(delta)=0:
+
+  * Every type-I current reduces to zero everywhere and has at most TWO
+    future substituted coordinates. Its reduced replies can therefore be
+    nonzero at at most two future queries.
+  * Types II,III are saturated: all future replies are honest. Type III
+    reduces to zero. Type II reduces either to zero or to a single ab
+    two-path connector beta(i-j), beta!=0 in Fp, with genuine verticals.
+
+Consequently every legal reduced continuation lies in this simple union:
+  (A) zero current, with at most two nonzero replies;
+  (B) one of six same-row pair families beta(i-j), with NO future errors.
+Case (A) is a relaxation of the full R-transcript model; proving an upper
+policy on this union is valid. The lower proof retains full R replies.
+
+With M's native gain conventions H=sum_rows(U+Q), the relative label
+coordinate is g=H(h) mod p. For case B it is U_ab+Q_ab. The two pairs UQ
+and PL have g=0; the other four pairs carry a nonzero g. In case A, g=0.
+For detours all gains are multiples of delta, hence their reduced gain is
+zero too. Restoring the comparison gives the ACTUAL label
+
+                 ell(b)+p^(k-1) g[u].                       (2)
+
+This uses the inclusion (1), not just abstract Smith invariant factors.
+
+4. AN EXPLICIT FOUR-QUERY PHYSICAL TREE
+
+Number paths' segments in order from 1. All replies below mean subtract b
+on that physical edge, then reduce modulo p. Return g as follows:
+
+  Query U_ab, segment 3; call its reply x.
+
+  If x=0:
+    Query Q_ab, segment 3; call its reply y.
+    If y=0, return 0.
+    Query Q_ab, segment 4. If its reply differs from y, return 0.
+    Query Q_ab, segment 5. Return y if its reply equals y, else 0.
+
+  If x!=0:
+    Query P_ab, segment 3; call its reply s.
+    If s=-x:
+      Query U_ab, segment 4; return x if its reply equals x, else 0.
+    If s is neither -x nor 0, return 0.
+    If s=0:
+      Query L_ab, segment 3; call its reply t.
+      If t!=-x, return 0.
+      Query L_ab, segment 4; return x if its reply equals -x, else 0.
+
+All eight potentially used physical coordinates were unread: two U, one P,
+two L and three Q segments remain available. Any branch uses at most four;
+no vertical, contracted coordinate, repeated edge or transformed oracle is
+used. The symbols 0,-x are distinct even for p=2; no division occurs.
+
+Proof of correctness. In case A a nonzero return requires three nonzero
+replies: either Q,Q,Q; U,P,U; or U,L,L. Two substitutions cannot cause it.
+In a truthful nonzero pair, if x=0 and y!=0, the pair is QP or QL, its gain
+is y and all Q readings equal y. If x=y=0 the possible pair is PL, gain 0.
+If x!=0, the pair contains U. P=-x identifies UP with gain x. P=0 leaves
+UL or UQ; L=-x identifies UL with gain x, and L=0 identifies UQ with gain
+0. Every other reply is inconsistent with case B and leaves only case A.
+This proves correctness on the entire union, including truthful zero-gain
+pairs. Output (2). The absolute zero test follows from that acquisition.
+
+5. THREE QUERIES CANNOT SUFFICE: FULL STATIC TRANSCRIPTS
+
+Work first with any fixed deterministic policy. Let its first fresh query
+be q; stopping without one is already impossible. Let beta be any residue
+with beta mod p!=0. Consider the following two possible pairs of inputs,
+always completed with their actual verticals:
+
+  Upper pair: h0=0, h1=beta(U-P) on ab.
+  Lower pair: h0=delta(U-L) on ab,
+              h1=delta U-beta L+(beta-delta)Q on ab.        (3)
+
+Both h0 have prefix cost 2 and relative label 0. Both h1 have prefix cost
+4 and relative label beta mod p. The differences h1-h0 are respectively
+beta(U-P) and (delta-beta)(L-Q). Both coefficients are units: beta and
+delta-beta are nonzero modulo p. The support differences are EXACTLY the
+UP horizontal paths and the LQ horizontal paths, respectively, with no
+vertical differences and no off-mask differences. These supports are
+disjoint in the original mask. Thus q misses the support of at least one
+pair. Choose that pair.
+
+Construct the whole word w1 for h1 NOW: impose the prescribed normalized
+prefix and use h1's honest values at every unused ambient coordinate. It
+has exactly four substitutions. Simulate the deterministic policy on w1
+through its putative stopping time <=3. The first query has identical
+honest values under h0 and h1; at most the other two queries differ.
+Construct w0: prescribe the same prefix and the same complete queried
+transcript, and use h0's honest values at all other coordinates. This word
+has at most 2+2=4 substitutions and produces exactly that same transcript.
+If necessary, put additional nonzero substitutions at unqueried unused
+mask coordinates to make its count exactly four. At least 43 unqueried
+mask coordinates remain, so this padding is possible and changes no query.
+Translate both inputs/words by b. Both inputs have integral lifts and both
+words are now complete static ambient words with exactly four errors.
+Their actual labels differ by p^(k-1)beta[u]!=0. Therefore the common
+transcript cannot support a correct label output. This proves cap >=4.
+
+This constructs static indistinguishable worlds; it never changes a word
+during its experimental execution. Dependence of a lower witness on a
+deterministic policy is permitted. It is not permission to see its private
+seed. For private policies, fix canonical integral representatives of the
+finite residue inputs. There are finitely many legal whole R-words on the
+fixed finite ambient edge set. Intersect correctness and uniform-cap
+probability-one events for ALL fixed input/word pairs having this prefix.
+A seed in this finite intersection would give a deterministic three-query
+policy valid for all of them, contradicted by (3). Hence the bound holds
+for the original source-and-word-before-private-seed experiment.
+
+For the ABSOLUTE zero test, write ell(b)=p^(k-1)h_b[u]. Choose beta mod p=1
+if h_b=0, and beta mod p=-h_b otherwise. In each pair (3), exactly one of
+the two labels is zero. The identical lower proof therefore proves its
+four-query minimum for every translated prefix, not only ell(b)=0.
+
+6. SMITH, BOCKSTEIN, AND THE ACTUAL CSS TARGET ON THIS X
+
+Let u denote the actual off-mask integral survivor cycle. From its exact
+order p^k there is an integral 2-chain F in C2(X;Z), consisting of original
+oriented triangles, with boundary F=p^k u. No new filling is attached.
+For the coefficient sequence 0->Z --p--> Z ->Fp->0, the homology connecting
+map is the integral Bockstein
+
+  beta_p:H2(X;Fp)->H1(X;Z),
+  beta_p([F mod p])=[(boundary F)/p]=p^(k-1)[u].              (4)
+
+The one-dimensional span of [F mod p] maps isomorphically to H1(X;Z)[p].
+Indeed its displayed image is nonzero of order p. Consequently (1) is
+precisely beta_p((H(z) mod p)[F mod p]); the acquired relative label in
+(2) is this ACTUAL Bockstein image. Reducing that integral class to
+H1(X;Z/p^a) preserves it iff a>=k and kills it iff a<k, by M 30.2.
+Thus both its Smith order-p mark and supported CSS logical-Z class have
+the proved cap 4 under the precision hypothesis. No abstract replacement
+chain complex or unproved numeric Smith computation is needed.
+
+More generally beta_(p^j)([F mod p^j])=p^(k-j)[u] for 1<=j<=k. This is
+an exact same-complex relation, but for j>1 the target uses H mod p^j;
+the four-query theorem does NOT silently give those higher-order targets.
+The supported logical-X quotient is trivial by M 30.2's off-mask survivor
+argument. This theorem is acquisition of a classical logical-Z label,
+not a quantum recovery channel.
+
+7. EXACT SAME-FIBRE CURRENT/RESPONSE COMPARISON
+
+C 55 gives exact extra cap 11 for the full residue current on this entire
+6d-current fibre. The sibling native-label-obstruction theorem N2 further
+shows cap 11 even if the ACTUAL clean label ell(b) is supplied: all ten
+existing lower-game currents are delta times their integer shapes, hence
+have relative gain zero modulo p. The original 13,843-node certificate and
+eleven-query upper policy apply; these are attributed antecedents here.
+Its lower-game static completions can also be padded to exactly four errors
+outside the at most ten continuation queries: at least 36 mask coordinates
+remain unread. Thus the exact-four version of the full-current cap persists.
+Giving ell(b) as the true label is side information restricting that other
+task's input fibre. It is not given to our label-acquisition task.
+
+On the original ambient edges, put
+  Delta1=B1^T B1+B2 B2^T, A=I+p Delta1,
+  G=sum_(j=0)^(k-1) (-p Delta1)^j.
+Then GA=AG=I modulo p^k and for a cycle x=i(z),
+  Ax-x=B2(p B2^T x).
+Thus full current and ENTIRE ambient modular response are inverse output
+postprocessings, with every off-mask output retained and no extra probes.
+They preserve X, prefix, integral source, complete word and seed. Therefore
+the exact conditional comparison is label 4 versus current/response 11.
+It is a comparison of optimal caps from the same 48-prefix, not a claim
+that an optimal label policy always upgrades by exactly seven further reads.
+
+If 'continuous response' instead means the exact REAL full-vector heat
+e^(-s Delta1)i(z_tilde), at any fixed finite real s>=0, of the integral input,
+modulo-d edge observations
+cannot recover it at ANY finite query cap without an integral-lift promise.
+Take an original integral connector W and z_tilde versus z_tilde+dW. Their
+residue currents, prescribed prefix and every physical residue observation
+are identical; the two full real heat vectors differ because the finite
+matrix exponential is invertible. They even have the same actual CSS
+label. This is a precision obstruction, not an asserted finite 11-query
+real-heat theorem. Fixed-connection heat RETURNS, with connection and
+conductances held fixed, are a different existing current-independent
+target and do not acquire this nonconstant logical label.
+
+8. EVIDENCE, PUBLICATION, AND REMAINING SCOPE
+
+replay.py reconstructs the original 94 physical coordinates independently,
+enumerates all 6d currents, checks the reduced classification and literal
+four-query policy, and tests complete static received words. It exhausts
+all observable up-to-two reduced substitutions on the policy's eight
+possible physical coordinates for every low-cost candidate; invisible
+mod-p errors and errors elsewhere cannot change the tree and only reduce
+its remaining allowance. Saturated candidates are tested with their only
+legal honest suffix. Explicit same-prefix, exactly-four-error lower words
+are saved. Tests corroborate the universal elementary proof above.
+
+New research is confined to this assigned attempt directory. The shared
+checkout stays read-only; no build, worktree, remote write or delegation
+is used. No private packet is described as published or officially accepted.
+Only necessary proof, executable replay, exact evidence and envelope are
+retained; no disposable downloads or build products were created.
+
+Remaining: unit-delta and arbitrary-prefix optima; higher-order Bockstein
+targets H mod p^j for j>1; new substitution budgets on the native geometry;
+arbitrary new source cycles; adaptive quantum recovery; and real scalar
+heat acquisition under a specified current-dependent observation model.
+Those are not required to make the four-versus-eleven result exact.

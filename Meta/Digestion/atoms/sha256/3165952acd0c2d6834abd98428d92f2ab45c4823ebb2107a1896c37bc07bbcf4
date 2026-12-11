@@ -1,0 +1,29 @@
+### 61.1. The complete fibre and the actual precision law
+
+Use the unchanged equations
+
+$$
+T=U+P+L+Q,\qquad DT=0,\qquad V=-D(U+P),\qquad H=\sum_e(U_e+Q_e).
+\tag{61.1}
+$$
+
+Subtracting $\delta$ from the reported $U_{ab}$ gives a known conserved comparison circulation $b$ with forced verticals. Every residue solution lifts to an integral one: write $T=(-x-y,x,x,y,y)$, lift $x,y,U,P,L$, then set $Q=T-U-P-L$ and $V=-D(U+P)$ over $\mathbb Z$. Subtract $b$ at each original coordinate, obtaining normalized report $r^0=\delta U_{ab}$. Write $\varepsilon=r^0-h$ for its path discrepancies from a candidate $h$.
+
+A nonzero path discrepancy costs all its two or three sampled physical segments, so at most two paths change and their incidences sum to $\delta D_{ab}$. A single changed row must be $ab$. Two distinct changed rows cannot include $ab$; adjoining $ab$, a source leaf would force a nonzero coefficient to vanish with a unit incidence sign, so the rows must complete one of the two triangles. Their coefficients must both equal $\delta$, and the budget allows only $P,L$. Two changes on one row lie on $ab$ and sum to $\delta$. This is the division-free §55 exhaustion, giving exactly:
+
+- Four cost-two currents $0,\delta(U-P),\delta(U-L),\delta(U-Q)$ on $ab$.
+- For each unordered pair $i,j$ of $ab$ paths, $h=r^0-\alpha i-(\delta-\alpha)j$, $\alpha\notin\{0,\delta\}$: $6(d-2)$ cost-four currents.
+- $h=r^0-\delta i-\delta j$ on row pairs $(ac,cb)$ or $(ad,db)$ with both paths in $\{P,L\}$: eight cost-four currents.
+
+Every current has its actual forced verticals. Distinct error vectors give distinct currents: this is the whole $6d$ fibre, including nonunit and order-two syndromes. The split $\alpha$ need not be divisible by $p$.
+
+Reduce normalized replies modulo $p$. The four cost-two candidates reduce to zero and retain at most two future substitutions. Every cost-four candidate has an honest suffix; its reduction is either zero or one honest same-row connector $\beta(i-j)$ on $ab$, with $\beta\ne0$ in $\mathbb F_p$. Hence every reduced continuation belongs to: zero with at most two nonzero replies, or an honest two-path connector. The relative gain is $g=H(h)\bmod p$. Restoring $b$, the actual supported label on the retained complex is
+
+$$
+\ell_a(z)=p^{k-1}H(z)[u]\in\mathbb Z/p^{\min(k,a)}[u],
+\qquad \ell_a(b+h)=\ell_a(b)+p^{k-1}g[u].
+\tag{61.2}
+$$
+
+The retained scalar mixed-relator realization of the preceding volume's Theorem 5, Theorem 15.1 and Proposition 30.2 uses its original digit-stage relations, graph cylinder and private triangle word discs. Its integer inclusion gives $H_1(X;\mathbb Z)=\mathbb Z/p^k[u]$ and $i_*[z]=p^{k-1}H(z)[u]$. Thus (61.2) is the actual same-complex supported label: it is zero for $a<k$, and its supported image has order $p$ for $a\ge k$. The relative increment is nonzero precisely when $g\ne0$. The supported logical-$X$ quotient remains trivial by the retained off-mask survivor argument. No change of faces, checks, frames, connection or conductances is made.
+

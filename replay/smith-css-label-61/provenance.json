@@ -1,0 +1,87 @@
+{
+  "theory_pin": "8b9e42838d2f5511ccfb5bfa266de8257502de63",
+  "files": [
+    {
+      "file": "author-proof.txt",
+      "sha256": "48fa524c7990929f975b5a17f7c44a5b0a5ec00992bb634d33b5a9d1d40f372c",
+      "bytes": 17057,
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/smith-css-label-cost/proof.txt"
+    },
+    {
+      "file": "author-replay.py",
+      "sha256": "1325c4484c950036e15914f62edc2e420a3523612261bf7d7ea28c5866b8ee93",
+      "bytes": 11156,
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/smith-css-label-cost/replay.py"
+    },
+    {
+      "file": "author-expected.json",
+      "sha256": "9417eae25b7038abe8c087666295cd0935a0f19c9e663511e45a823d890c693c",
+      "bytes": 15046,
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/smith-css-label-cost/verification.json"
+    },
+    {
+      "file": "static-witnesses.json",
+      "sha256": "ceab05cbd1c07d6ca6887c29a70dd83281875a791356179e04a8d7af406048fd",
+      "bytes": 7739,
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/smith-css-label-cost/static-witnesses.json"
+    },
+    {
+      "file": "audit.txt",
+      "sha256": "c8260489a5ae08693503391956f2093389e472931286bf27099faeb755452b6e",
+      "bytes": 19056,
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/smith-css-label-audit/audit.txt"
+    },
+    {
+      "file": "independent_replay.py",
+      "sha256": "a615946d5d7f6a62c5be9ab2647ac15038dd285ccfd4f5d7c2b0f0bf3e7e311e",
+      "bytes": 10414,
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/smith-css-label-audit/independent_replay.py"
+    },
+    {
+      "file": "independent-expected.json",
+      "sha256": "8a09d9e9047392c98074eb6b0ddf85832b200daa9f0c6a926a9a2c1f3eb3601e",
+      "bytes": 14294,
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/smith-css-label-audit/independent-verification.json"
+    },
+    {
+      "file": "nonconserved_replay.py",
+      "sha256": "06094a96d392f7aaa25305eef74e29c947d8a315eaa5f54cd2db7064a0a795e4",
+      "bytes": 12380,
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-smith-jacobi-dec11/smith/nonconserved_replay.py"
+    }
+  ],
+  "published_55_5_code_byte_identical_to_original": true,
+  "placement": {
+    "append_target": "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_I.md",
+    "append_mode": "Concatenate append.txt after the existing final anchor, preserving every base byte.",
+    "replay_target_directory": "replay/smith-css-label-61",
+    "packet_files": [
+      "replay.py",
+      "author-proof.txt",
+      "author-replay.py",
+      "author-expected.json",
+      "static-witnesses.json",
+      "audit.txt",
+      "independent_replay.py",
+      "independent-expected.json",
+      "nonconserved_replay.py"
+    ],
+    "new_continuation_required": false
+  },
+  "pinned_volumes": [
+    {
+      "path": "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS.md",
+      "bytes": 361960,
+      "lines": 4879,
+      "sha256": "474937a9343222180168a826ffcc479e86db0c1050de3de7e0723675a7a30717",
+      "matches_pinned_blob": true
+    },
+    {
+      "path": "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_I.md",
+      "bytes": 275846,
+      "lines": 4854,
+      "sha256": "a7f708e6250770c0fc9569b43ac03b917caff57ab8f9d2640411a408f1cc4231",
+      "matches_pinned_blob": true
+    }
+  ]
+}
