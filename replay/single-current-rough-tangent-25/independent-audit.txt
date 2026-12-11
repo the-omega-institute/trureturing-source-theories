@@ -1,0 +1,190 @@
+Independent audit, 12 December 2026 — APPROVE
+
+Target: ../rough-tangent-constant-conductivity.txt, SHA256
+7896f9bb82a22e06ef3d07fa2da147cd198abce3d29d81da8ddaf7a107a9d84b.
+The infinite-rank assertion and its fixed-model small-contrast consequence are
+correct. No mathematical obstruction was found within their stated scope.
+
+1. Primary theorem and physical moment reduction.
+
+I read the preserved original ../single-current-low-regularity-pro/
+alexandrov-rozenblum-0805.2693.pdf (arXiv:0805.2693v1, 17 May 2008;
+SHA256 f55f730206fbd8888b492dbb43e205434f7889be6931ed62896e77d4d0528050).
+Theorem 4.1, PDF p.8, states precisely: for F in E'(C^m), finite rank r of
+[<F,z^alpha conjugate(z)^beta>] implies card(supp F)<=r; F is a finite sum
+of differential operators applied to point masses. It allows arbitrary
+compactly supported distributions, without positivity, measure regularity,
+or an additional weighted-moment hypothesis. The even-dimensional harmonic
+application also appears explicitly as Theorem 5.1, PDF pp.10–11.
+
+Write h~ for the zero extension, F=Delta h~/2. This is a compactly supported
+distribution even if h has arbitrary boundary jumps. With a smooth cutoff
+equal to one near supp(h~), and harmonic polynomials u,v,
+
+  <F,uv> = (1/2) integral h~ Delta(uv)
+         = integral_Omega h grad u dot grad v.
+
+All derivatives of h, including its boundary contributions, are retained.
+Complexification is bilinear; no sesquilinear sign or conjugation is lost.
+For n=2m, u=z^alpha and v=conjugate(z)^beta are harmonic, so the full
+matrix in Theorem 4.1 has rank at most the assumed physical derivative rank.
+
+The Sobolev density/finite-dimensional-closure and inverse-derivative argument
+in the target is valid: invert DtN only between H^(1/2)/R and H^(-1/2)_0,
+not on L²_0. There is also a direct independent check at this background.
+For every harmonic polynomial u, j_u=partial_nu u belongs to L-infinity of
+the Lipschitz boundary, has total integral zero, and its Neumann solution is
+u modulo a constant. Thus, with T_h=DN_1[h] on physical H=L²_0,
+
+  <F,uv> = -<j_v,T_h j_u>_bilinear.
+
+Every such matrix therefore factors through the same finite-dimensional
+range if T_h has finite rank. This directly verifies the physical-to-moment
+step, without any boundary smoothness beyond Lipschitz.
+
+2. Finite support, odd dimensions, and unique continuation.
+
+If supp(Delta h~) is contained in a finite set S, Weyl's lemma makes h~
+smooth harmonic on R^n\S. This complement is connected for n>=2. The
+nonempty exterior open set where h~=0 and harmonic unique continuation give
+h~=0 off S. Since h~ is an L-infinity function and S is null, h~=0 a.e.
+This argument is on all of R^n, including across the original boundary;
+holes or disconnected boundary components cause no problem.
+
+For odd n>=3 and orthogonal projection P onto any (n-1)-dimensional
+hyperplane E, choose a ball containing supp(h~). Its bounded fiber length
+gives h_E(y)=integral h~(y+te)dt in L-infinity_c(E). For tests pulled back
+under P, a cutoff equal to one near supp(h~) gives exactly
+
+  P_*F = Delta_E h_E/2.
+
+The normal derivatives of the cutoff vanish where h~ is supported. Harmonic
+polynomials on E pull back to harmonic polynomials on R^n, preserving the
+rank bound. The even-dimensional argument gives h_E=0, for every E.
+Fubini yields hat(h_E)(xi)=hat(h~)(xi) for xi in E. Every real frequency lies
+in such an E; Fourier injectivity on L¹ finishes the proof.
+
+Do not cite the original paper as proving the unrestricted odd-dimensional
+distributional harmonic theorem. Its §5 restricts that result to measures
+and explains the projection difficulty. Rozenblum, arXiv:0904.0171v1,
+§6.1/Theorem 6.3, likewise retains that restriction. The target legitimately
+avoids it using the special structure F=Delta h~/2: each even-dimensional
+projection is forced to vanish, rather than merely have finite support.
+
+3. A genuinely positive small-contrast radius.
+
+Fix V, dim V=d>=1, and k>2d+1. The L-infinity unit sphere of V is compact;
+h↦T_h is bounded linear. Each T_h is compact on H and has infinite rank.
+For nested finite-dimensional dense H_L with projections P_L, compactness
+gives uniform norm convergence P_LT_hP_L→T_h over this sphere. Consequently
+some finite L and s>0 satisfy
+
+  min_{h in V, ||h||infinity=1} s_k(P_LT_h|H_L) >= s.
+
+Analyticity here needs no spatial regularity. On X=H¹(Omega)/R with gradient
+norm, let gamma:X→H be the mean-zero boundary trace, C_Omega=||gamma||²,
+and A_(1+v)=I+B_v the variational operator, ||B_v||<=||v||infinity. Then
+N_(1+v)=gamma A_(1+v)^(-1) gamma*, and its inverse series proves analyticity
+on a neighborhood of zero in L-infinity. For ||v||infinity<=delta<1,
+
+  ||DN_(1+v)-DN_1||_{L(L-infinity,B(H))}
+      <= 2 C_Omega delta/(1-delta)^2.
+
+For example any 0<delta<min(1/2,s/(16 C_Omega)) makes this error <s/2.
+This is a strictly positive radius, chosen after V,k,L,s. For v,w in the
+closed delta-ball in V, the entire chord stays in that ball. Its normalized
+secant is within s/2 of T_((v-w)/||v-w||infinity). Weyl's singular-value
+inequality gives the same compressed kth singular value >=s/2 for secants
+and unit V-tangents. No cancellation of averaged derivatives is being
+excluded by a rank argument alone; the norm comparison excludes it.
+
+In coordinates on V, the compact secant/tangent family has covering number
+O(eta^(-2d)): parametrize near-diagonal secants by base point, unit direction
+and chord length, and use bounded first and second derivatives on a slightly
+larger positive neighborhood. Equivalence of finite-dimensional norms
+handles the L-infinity normalization. Hence the existing Gaussian argument
+applies with r=2d+1 rows and k>=r+1: for one centered nondegenerate Gaussian
+current f in H_L and independent standard Gaussian rows g_i in H_L,
+
+  T(v)=(<g_i,N_(1+v)f>)_{i=1}^r,
+  b=inf_{v!=w} ||T(v)-T(w)||_2 / ||v-w||infinity,
+  P{b<=epsilon} <= C epsilon
+
+for small epsilon, with model/band/covariance-dependent C. The tangent
+lower bound follows too. Conditioning first on the common current uses
+the finite inverse moment E chi_k^(-r); the 2d-dimensional net and dyadic
+Gaussian tilt give the linear tail. All rows read the same actual voltage.
+As g_i lies in H_L, <g_i,P_LNf>=<g_i,Nf>; this is no surrogate PDE.
+
+Editorial clarification: the earlier Theorem 17.1 has smoother spatial
+hypotheses, so it cannot be invoked verbatim. Reuse its abstract compact
+operator-family/probability proof, whose hypotheses are verified above.
+
+4. Exact antecedents and limited novelty.
+
+I read Theory at the required immutable SHA
+59becf5ca66dc6364ed0b70ea2398349f15722b8, using read-only Git without lazy
+fetch. The exact source docs/develop/theory/
+SCALAR_EUCLIDEAN_NEUMANN_FINITE_DATA_ALIAS.md is 114812 bytes, SHA256
+8b1c08f4fc464a084a7e3f9199f4ce83662adf11d5a8e4526e3a7788aa42fb08.
+Its §§13–14 and 16 give smoother coefficient/tangent infinite rank; §15,
+line 531, already credits Alexandrov–Rozenblum and related Toeplitz results.
+Theorem 17.1 (line 597) already gives fixed-model common-current finite-band
+recovery; Theorem 18.1 (line 666) already gives the O(epsilon) Gaussian
+tail; §19 records attribution and the order of quantifiers. Repository-wide
+fixed-SHA searches of theory manuscripts found no exact arbitrary bounded
+constant-background tangent theorem or this rough small-contrast corollary.
+
+Primary antecedents checked, with latest arXiv versions confirmed by live
+metadata on 12 December 2026:
+
+* Alexandrov–Rozenblum, 0805.2693v1, Theorem 4.1: the decisive rigidity
+  theorem; even-dimensional harmonic reduction and projection ideas are
+  already in that paper. This is a substantial direct application of it.
+* Alberti–Poletti–Sanna–Santacesaria, 2608.14324v2, Proposition 5.1,
+  Lemma 5.2 and Proposition 5.3: analytic physical NtD on the positive
+  L-infinity cone, compact secants/tangents and truncation. Their Theorem
+  3.4 uses separate current/test pairs, rather than one shared current.
+* Alberti–Sanna–Santacesaria, 2612.13517v1, Proposition 6.7(ii), PDF p.23:
+  infinite derivative rank for W^(2,infinity) backgrounds and directions,
+  n>=3, C^(1,1) boundary. Theorems 3.1–3.2 and, decisively, Theorem A.4,
+  PDF pp.36–37, already establish one-current finite-dimensional sampling
+  and 2d+1 common-voltage rows with compact inverse Lipschitz stability.
+  Appendix A.1/Lemma A.2 already proves rank survival under truncation and
+  small perturbations. None of these mechanisms is new here.
+* Harrach, 2612.09272v1, Lemma 3: secant and tangent infinite rank for
+  piecewise-polynomial coefficients, on Lipschitz domains in n>=2, with
+  local boundary access; Theorem 1/Corollary 1 give generic one-current
+  recovery. Those hypotheses do not cover arbitrary bounded tangents.
+* Garde–Hyvönen, 2612.07951v1, Theorems 1.1–1.2 and §5 (primary PDF
+  read): sharp unit-background linearized stability on polyharmonic disk
+  subspaces and conformal extensions. Its finite Fourier theorem uses
+  multiple current patterns and a restricted tangent space; it does not
+  state the present arbitrary-tangent/common-current nonlinear result.
+
+Fresh arXiv metadata searches also inspected recent harmonic Toeplitz
+product/commutator papers 2611.32007v1 and 2611.08988v2, and radial
+linearized EIT paper 2510.05966v2. Their stated settings are different;
+these exclusions are based on abstracts, not full-primary verification.
+Metadata searches are not exhaustive full-text priority searches.
+
+The precise extension relative to the inspected theorem statements is:
+arbitrary real L-infinity tangent directions at a constant scalar background
+on any bounded connected Lipschitz Euclidean domain, n>=2; then a sufficiently
+small positive coefficient ball in each fixed finite-dimensional L-infinity
+space has a finite uniform rank margin and the inherited common-current
+finite-recorder conclusions. Scaling gives any positive constant background.
+No claim of first historical discovery is justified by these searches.
+
+Infinite rank throughout a nonconstant L-infinity neighborhood is not proved:
+only the selected finite k margin persists. Neither a universal cutoff nor
+a uniform radius over all V is supplied. A fixed finite recorder cannot have
+a positive inverse Lipschitz modulus on all L-infinity directions: its
+linearized map L-infinity→R^(2d+1) has a nontrivial kernel. This is an actual
+obstruction to such an enlarged claim, not to the fixed-model result.
+
+This was an independent mathematical/source audit, without builds, Oracle,
+delegation, worktrees or remote writes. All audit-created temporary source
+extractions/search payloads were removed after checking; audit.txt and the
+required runner result/sentinel are the retained deliverables. No worktree
+was created or requires retirement.

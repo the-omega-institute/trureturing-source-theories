@@ -1,0 +1,34 @@
+{
+  "section": 25,
+  "source_id": "scalar-euclidean-neumann-finite-data-alias",
+  "source_path": "docs/develop/theory/SCALAR_EUCLIDEAN_NEUMANN_FINITE_DATA_ALIAS.md",
+  "predecessor_revision": "f7e06d798739b169d2e6bd1f4b5e236d68bf30e2",
+  "append_bytes": 11738,
+  "append_sha256": "35a1c84ac30ed3d2dbfb0d108619917927eb8b3b00de5f8a83c738372c267e06",
+  "inputs": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-rough-tangent-prep/theory-append.txt",
+      "bytes": 11738,
+      "sha256": "35a1c84ac30ed3d2dbfb0d108619917927eb8b3b00de5f8a83c738372c267e06"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-rough-tangent-prep/requests-supplement.txt",
+      "bytes": 4583,
+      "sha256": "bd7bffdbb869d223e6d30429d6f49ba732d9f4052ec1b992bbbaaec2f991851c"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-rough-tangent-audit/audit.txt",
+      "bytes": 10819,
+      "sha256": "bcf1586e32d18dc137ab9cda0e5cc9cdd95a7d46ae21222e5de2d93958dd44a6"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/rough-tangent-constant-conductivity.txt",
+      "bytes": 4530,
+      "sha256": "7896f9bb82a22e06ef3d07fa2da147cd198abce3d29d81da8ddaf7a107a9d84b"
+    }
+  ],
+  "attribution": "Existing manuscript authorship retained. Author derivation and independent audit preserved verbatim; Alexandrov–Rozenblum Theorem 4.1 is the decisive primary rank theorem.",
+  "scope": "Physical full-boundary NtD derivative at every positive constant; nonzero bounded real directions; bounded connected Lipschitz Euclidean domain n>=2. Fixed finite-dimensional small-contrast corollary.",
+  "formal_coverage": false,
+  "local_current_transfer_included": false
+}

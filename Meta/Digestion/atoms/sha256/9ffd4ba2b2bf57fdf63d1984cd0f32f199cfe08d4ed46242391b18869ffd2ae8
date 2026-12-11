@@ -1,0 +1,41 @@
+**Theorem 25.1 (Infinite physical tangent rank at every positive constant).** For every constant $c>0$ and every nonzero real $h\in L^\infty(\Omega)$,
+
+$$
+\operatorname{rank}DN_c[h]=\infty.
+$$
+
+Proof. Scaling gives $DN_c[h]=c^{-2}DN_1[h]$, so write $T_h=DN_1[h]$. The variational Neumann equation gives
+
+$$
+\langle g,T_hf\rangle_H=-\int_\Omega h\nabla u_f\cdot\nabla u_g,
+$$
+
+where $u_f,u_g$ are the harmonic Neumann solutions modulo constants. Complexify this identity bilinearly. For every entire harmonic polynomial $u$, the almost-everywhere normal flux $j_u=\nu\cdot\nabla u$ belongs to $L^\infty(\Gamma)$, has total integral zero by the Lipschitz-domain divergence theorem, and its Neumann solution is $u$ modulo a constant. Extend $h$ by zero to $\widetilde h$ on $\mathbb R^n$, and set $F=\Delta\widetilde h/2\in\mathcal E'(\mathbb R^n)$. For harmonic polynomials $u,v$,
+
+$$
+\langle F,uv\rangle
+=\frac12\int_{\mathbb R^n}\widetilde h\,\Delta(uv)
+=\int_\Omega h\nabla u\cdot\nabla v
+=-\langle j_v,T_hj_u\rangle_{\rm bil}.
+$$
+
+All distributional pairings with polynomials use a smooth compact cutoff equal to one near $\operatorname{supp}\widetilde h$. In particular the zero extension retains every boundary contribution to $\Delta\widetilde h$. If $T_h$ had finite rank $R$, every matrix of these pairings would have rank at most $R$.
+
+We use exactly the following adapted statement of Alexandrov–Rozenblum, *Finite rank Toeplitz operators: some extensions of D. Luecking's theorem*, [arXiv:0805.2693v1, Theorem 4.1, PDF p.8](https://arxiv.org/pdf/0805.2693v1#page=8): for any compactly supported distribution $F\in\mathcal E'(\mathbb C^m)$, if
+
+$$
+\operatorname{rank}[\langle F,z^\alpha\overline z^{\,\beta}\rangle]_{\alpha,\beta\in\mathbb N_0^m}\le R<\infty,
+$$
+
+then $\#\operatorname{supp}F\le R$ and $F$ is a finite sum of differential operators applied to point masses. This statement permits distributions of arbitrary finite order and complex sign.
+
+If $n=2m$, identify $\mathbb R^n=\mathbb C^m$. Both $z^\alpha$ and $\overline z^{\,\beta}$ are harmonic, so the preceding flux identity supplies this full moment-matrix rank bound. Thus $\operatorname{supp}\Delta\widetilde h$ lies in a finite set $S$. Weyl's lemma makes $\widetilde h$ harmonic on the connected open set $\mathbb R^n\setminus S$. It vanishes on an exterior open set by compact support, hence everywhere off $S$ by harmonic unique continuation. Since $S$ is null and $\widetilde h$ is bounded, $h=0$ almost everywhere.
+
+For odd $n\ge3$, let $P$ be any orthogonal projection onto a hyperplane $E$, whose dimension $n-1$ is even, and write
+
+$$
+h_E(y)=\int_{\mathbb R}\widetilde h(y+te)\,dt,\qquad e\perp E,\quad |e|=1.
+$$
+
+A ball containing $\operatorname{supp}\widetilde h$ bounds the fiber lengths, so $h_E\in L^\infty_c(E)$. Testing with pullbacks and a cutoff equal to one near that support gives $P_*F=\Delta_Eh_E/2$. Harmonic polynomials on $E$ pull back to harmonic polynomials on $\mathbb R^n$, so their moment matrices still have rank at most $R$. The even-dimensional argument just proved yields $h_E=0$. Fubini gives $\widehat h_E(\xi)=\widehat{\widetilde h}(\xi)$ for $\xi\in E$. Every real frequency lies in some such hyperplane; Fourier injectivity on $L^1$ yields $h=0$, the desired contradiction. This uses the special structure $F=\Delta\widetilde h/2$. The unrestricted odd-dimensional distributional harmonic-rank theorem is not being invoked: Alexandrov–Rozenblum §5, pp.10–11, restricts its odd-dimensional result to measures. $\square$
+
