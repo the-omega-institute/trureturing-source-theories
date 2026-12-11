@@ -21,3 +21,11 @@ test('local fragments, images, escaped filenames, source code and external links
   assert.equal(resolveLink('figure.png', input, site, new Set([media]), true), sourceUrl(theories, media, true))
   assert.equal(validPath('../other.md'), false)
 })
+
+test('published CFMP supplement references open the source pinned by the library note', () => {
+  const manuscript = { repo: theories, path: 'docs/develop/theory/CFMP_GEOMETRIC_REALIZATION_OBSERVATION_DYNAMICS.md' }
+  const path = 'tools/scripts/agent/cfmp/cfmp_fibonacci_ramification_check.py'
+  const url = 'https://github.com/the-omega-institute/trureturing-tools/blob/f2cb19194353ed36282c05c164c9c52d3816befd/' + path
+  assert.equal(resolveLink('../../../' + path + '#L14', manuscript, site, files), url + '#L14')
+  assert.equal(resolveLink(url, note, site, files), url)
+})

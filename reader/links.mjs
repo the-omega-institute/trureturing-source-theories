@@ -2,6 +2,8 @@ export const main = 'trureturing'
 export const theories = 'trureturing-source-theories'
 const organization = 'the-omega-institute'
 const local = 'https://repository.invalid'
+// The Fibonacci library note cites this source revision for its finite checks.
+const cfmpSource = 'https://github.com/the-omega-institute/trureturing-tools/blob/f2cb19194353ed36282c05c164c9c52d3816befd/'
 
 export const isManuscript = path => /^docs\/develop\/(?:archive\/)?theory\/.+\.md$/i.test(path)
 export const isLibraryNote = path => /^Library\/.+\.md$/i.test(path)
@@ -38,6 +40,9 @@ export function resolveLink(href, current, site, sourceFiles, image = false) {
   if (url.origin !== local) return href
   const path = decodeURIComponent(url.pathname.slice(1)).replace(/\/$/, '')
   if (!validPath(path)) return href
+  if (!image && /^tools\/scripts\/agent\/cfmp\/cfmp_[a-z_]+_check\.py$/.test(path)) {
+    return cfmpSource + encodePath(path) + url.search + url.hash
+  }
   const repo = owner(path, sourceFiles, current.repo)
   if (!image && /\.md$/i.test(path)) return readerUrl(site, path, repo) + url.hash
   return sourceUrl(repo, path, image, url.pathname.endsWith('/')) + url.search + url.hash
