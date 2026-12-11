@@ -1,0 +1,47 @@
+Infinite distinguishable physically reachable rows on the mixed toll seam
+
+Use the literal core of §206, without any preparations. Let
+0<r_X<theta_X<1 and d=theta_X-r_X be irrational. Put r_Y=theta_Y with
+d<=theta_Y<1 and theta_Y distinct from theta_X. All these numbers can
+lie in Q(sqrt(2)), for example theta_X=sqrt(2)/2, r_X=sqrt(2)/4 and
+theta_Y=r_Y=sqrt(2)/3.
+
+The free-start diagonal row (0,x,x) with x=0 is an actual A-phase.
+Let X+ R Y+ R and X- R Y+ R be the two literal four-edge words.
+At a general diagonal input their following branches are exact.
+
+For x<=1-d, X+ R has new coordinates (x+d,x) and minimum gain
+-theta_X/3. The following Y+ R sees parked x+d and active x.
+Because theta_Y>=d and its excess toll a_Y is zero, its active cap
+wins. Thus the output is diagonal (x+d,x+d) and the Y pair gain
+is -theta_Y/3.
+
+For x>=1-d, the X- R step has u=x-r_X>=q_X. It leaves its parked
+value x and moves its active value to x+d-1. Its gain is q_X/3.
+The Y+ R step sees parked x+d-1<=x, again saturates, and returns the
+diagonal (x+d-1,x+d-1) with gain -theta_Y/3. Both literal branches
+are allowed at equality, producing 1 and 0 respectively.
+
+Choose the displayed plus word below 1-d and the minus word at and
+above 1-d. Starting from zero the resulting diagonal phases are the
+fractional parts of k d. They are dense by irrational rotation.
+The accumulated gain after k words is
+  -k(theta_X+theta_Y)/3 + floor(k d)/3.
+This yields an actual critical-word rate -(r_X+theta_Y)/12 per physical
+edge. Each word uses only the original positive-toll critical core and
+compulsory return. Its branching depends on the conditional score row,
+which Alice can compute from the fixed chosen prefix before Bob moves.
+
+The normalized finite-word score functions on these reachable rows
+are pairwise distinct on infinitely many of them. On the strict open
+interval 0<x<1-d, the legal common continuation X- R has minimum gain
+  q_X/3 - (1-d-x),
+a strictly increasing function of x. A deterministic finite weighted
+quotient that preserves the score of every word cannot merge any two
+of those A-phases. Indeed the empty suffix fixes the residual
+additive constant between their normalized continuations, and then
+X- R distinguishes them. This is an obstruction to finite quotients
+preserving all word scores on this mixed seam. Maximum-value
+computation may discard some of these continuations and is a
+different question. The example also leaves the finite-horizon
+algorithm in the above-angle quadrant intact.

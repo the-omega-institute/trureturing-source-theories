@@ -1,0 +1,82 @@
+Publication-owner mathematical audit, 11 December 2026
+
+Fixed Theory source: 54ff6d630793348fef98301f08ee10ec8e7593bb.
+Its continuation IV is 4,817 lines and has SHA-256
+f86cb5c9fb1a7b2188d387e5b2709f48b43d05c4881bdafc48f659e8d830e194.
+The complete old reviewer baseline at 09c8d757 is an exact byte prefix.
+Thus the separately audited sections 203 and 206 remain unchanged, with
+section 207 supplying the subsequently delivered above-angle antecedent.
+
+The separate mixed review is reused with explicit credit. It originates
+the stronger finite class a_Y >= theta_X-r_X and correctly restricts the
+finite graph to the core, transferring only optimized horizons to the
+full original eleven-edge preparation game. I checked the universal
+single-axis last-cut argument, the finite reset list, the decrement/floor
+map, its identity at equality, and physical/singular-start realization.
+The positive strip is NOT within the scope of that earlier review.
+
+I independently checked the later positive-strip proof from the physical
+matrices. The short branch has duration 4 and phase advance e; the long
+branch has duration 6 and phase advance e-q. The latter includes the extra
+uncut X-plus, whose gain must be retained. Its inputs after X-minus are in
+[0,e], below q because e<q. The Y coupling comparison uses theta_Y>=e,
+including equality. At z=1-e the two actual outputs are 1 and theta_X;
+they are not the same physical point or two equal-score words.
+
+From the actual Y-plus image L_a(a), the entry time is exactly
+ceil((theta_X-a)/e). Once in [theta_X,1), the branch count is
+floor(eta+k*e/q). Hence the true physical duration is 4k+2N_k,
+not 4k or 6k, and the physical rate is
+-(theta_X+theta_Y-e)/(3*(4+2e/q)). The discrepancy is uniformly bounded.
+At all intervening horizons there are at most five additional edges.
+
+The residual argument is for ONE finite deterministic additive evaluator
+valid at all horizons. The empty suffix fixes additive offsets, including
+state final outputs or potentials. The common X-minus/return suffix is
+strictly increasing on the interval of length q-e. Uniform absolute
+word error eps yields residual error 2eps per prefix and phase diameter
+4eps per automaton state, giving the stated ceil((q-e)/(4eps)) lower bound.
+This says nothing against the already finite nondeterministic Bob machine,
+optimized-horizon reductions, exact value computation or field membership.
+
+The pressure is explicitly for the rotation itinerary language, evaluated
+at associated native phases, with supremum over multiple associated
+phases. It is not the optimized game's pressure. Circle partition cuts
+give O(k) macro words. Summing over O(n) possible macro counts and bounded
+edge cut offsets gives O(n^2) physical words. The discrepancy bound holds
+uniformly over phases and physical cut offsets, so signed temperature b
+gives pressure b*lambda and zero entropy, including b<0 and b=0.
+
+For reachability I compare closures of normalized A-phase CORE rows from
+the same fixed free start. At a=d it is finite by the finite-band theorem.
+Below d the dense segment closure contains points a positive distance
+from that fixed finite set, giving a Hausdorff gap. Finitely many fixed
+words depend continuously on parameters, so bounded-horizon reachability
+does converge. The entry delay is asymptotic to r_X/e; no limit in time
+is interchanged with the parameter limit.
+
+The original preparation closure remains the full square when both angles
+are irrational, throughout these toll regions. Its actual row set is
+countable. The finite core theorem therefore does not collapse original
+physical reachability. Even in that finite class, varying only the X
+preparation count gives infinitely many residuals via Y-plus on x<a.
+
+Exact replay results:
+  * Author mixed_checks.py and positive_excess_check.py both exit 0;
+    their captured outputs reproduce the original outputs byte for byte.
+  * The separate independent_check.py exits 0; its output and exact JSON
+    reproduce the original reviewer bytes, including 1,284 pair checks,
+    5 finite graphs, cycle certificates, all starts and literal horizons,
+    64 whole-response comparisons and the 49-row preparation grid.
+  * New mixed_positive_check.py imports neither earlier checker. Its
+    independently expanded matrices and rational-pair arithmetic check
+    384 actual macros in each of 4 field fixtures, with 85,85,309,366
+    distinct suffix scores, respectively; angular equality and branch
+    contacts; exact floor counts, lengths and bounded rate discrepancy;
+    all 2,187 whole Bob paths of a six-edge contact; and a pure-X
+    eigenperiod with rate strictly exceeding the strip witness.
+
+The universal proofs establish the claims; bounded tests supplement them.
+The new checker is my independent implementation after reading the supplied
+proofs, not another blind reviewing agent. No Lean, clone, shared checkout
+edit or official kernel/frozen acceptance is involved.

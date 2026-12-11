@@ -1,0 +1,47 @@
+**Theorem 208.2 (Finite optimized-horizon class at and above the mixed balance seam).** Suppose
+
+$$
+0<r_X<\theta_X<1,\quad \theta_X\text{ irrational},\quad
+d=\theta_X-r_X>0,\quad0<\theta_Y<1,\quad
+a=r_Y-\theta_Y\ge d.
+\tag{208.5}
+$$
+
+From every independently prescribed/free pair of starts the six-edge core has finitely many actual normalized physical row states. Its finite duration-one weighted graph preserves every core word score and computes every original eleven-edge optimized horizon score, with both terminals free. For $K$ inputs this graph is constructible in finite time; its maximum reachable cycle mean is the original value in $K$, with an attaining eventual periodic Alice word and terminating closed $K$-threshold comparisons. No angular hypothesis $\theta_Y\ge d$ is needed.
+
+**Proof.** If $a\ge1$, both $Y$ pairs reset to $C_Y=(0,1,0)$ by (208.3), including equality. Their gains, with incoming local parked value $v$, are $v-a-\theta_Y/3$ and that quantity minus $2/3$. Between these resets and $L$ there is only $X$, covered by Lemma 208.1 from finitely many seeds.
+
+Now let $d\le a\le1$. Every $Y_-$ resets to $C_Y$ because $a\ge0$. After any $Y_+$ write the global phase as $(0,v,u)$. Formula (208.3), equivalently (207.1), gives
+
+$$
+v\ge a,\qquad 0\le u\le v-a\le1-a.
+\tag{208.6}
+$$
+
+An $X_+$ pair has cap $u+d\le u+a\le v$ and $u+d\le1$, hence produces $(0,u+d,u)$ with gain $-\theta_X/3$. Further $X_+$ pairs fix it. An $X_-$ from either phase has $u_X=u-r_X\le1-d-r_X=1-\theta_X=q_X$, and produces the fixed seed $S_X=(0,0,1-d)$. At $a=d,u=1-d$ this includes the zero-normalization contact $u_X=q_X$.
+
+After such an $X_+$ run the next $Y_+$ has its coupling cap winning since $u+d-a\le u<u+\theta_Y$. It produces
+
+$$
+P_a(z)=(0,z,z-a),\quad z=\max(u+d,a).
+$$
+
+It is fixed by further $Y_+$. From $P_a(z)$, an $X_+$ run and a $Y_+$ run therefore implement
+
+$$
+z\longmapsto\max(z-a+d,a),\qquad a\le z\le1.
+\tag{208.7}
+$$
+
+For $a>d$ this subtracts $a-d$ until reaching $a$, with at most $\lceil(z-a)/(a-d)\rceil$ changing switch pairs. At $a=d$ it is the identity. Every such alternating plus segment is finite, including the closed boundary.
+
+For completeness take zero, $C_Y,S_X$ and the finitely many literal square start seeds. Before the first $Y$ action, all $X$-only prefixes are finite by Lemma 208.1. Their first $Y_+$ images are finite. A same-axis $Y_+$ run holds its parked coordinate fixed after its first action and advances its active coordinate by $\theta_Y$ until the cap, so has finitely many phases. Once $X$ occurs, (208.6)–(208.7) apply. A $Y_-$, an $L$, or an $X_-$ following a $Y_+$ resets to the fixed seed list. This exhausts arbitrary core words and proves finite square reachability from every fixed finite seed list.
+
+For an initial prescribed Bob vertex at Alice $A$, keep each first critical edge and its return literal; they supply finitely many square seeds. From Alice $B$, first apply its literal $R$. An initial $L$ resets immediately. Put a state at each actual normalized $A$ row and at each actual intermediate $B$ row. Each physical edge has duration one and weight equal to its native minimum increment. All states are legal terminals. The conditional recursion (208.2) proves, by induction, equality of graph path weight with the minimum over whole Bob paths for that exact core word, including singular starts and unmatched final critical edges. Free Alice start maximizes over the two roots.
+
+Lemma 206.1 gives same-horizon preparation elimination. A charged preparation followed by $R$ is entrywise dominated by $LL$; a last unmatched preparation is dominated by $L$. The sufficient fee $3+\max_i(1-\theta_i)/3$ is below ten. Replacements preserve duration and initial vertices; only the final single replacement can change the free Alice terminal. Entrywise order propagates through arbitrary prefixes and suffixes, including singular rows. Original and core optimized scores are therefore equal at every horizon. This equality does not preserve each discarded word's score.
+
+Let $\lambda$ be the maximum reachable cycle mean of the finite graph. Deleting cycles bounds any length-$n$ path by $n\lambda+O(1)$; a path to an attaining cycle and repetitions with a partial final cycle give the reverse bound at every sufficiently large $n$. All states being terminals removes any horizon congruence issue. Its attaining cycle spells one ordinary repeated Alice word. For finite square starts the score of every common suffix differs by at most their sup-norm distance, by monotonicity and additive equivariance. After finite singular prefixes, this and the legal common resets $L$ or $RL$ give the same asymptotic value at every start, as in Lemma 206.2. Fixed transients and partial periods cost $O(1)$.
+
+Every row coordinate and edge gain stays in $K$ at field inputs. Exact forward expansion terminates by the finiteness proof, and finite cycle means and comparisons are exact field operations. Thus $V=\lambda\in K$, $V_n=nV+O(1)$, and closed thresholds terminate, including equality. The region is equivalently $r_X+r_Y\ge\theta_X+\theta_Y$ in this mixed quadrant; no general mixed no-mixing formula is asserted. $\square$
+

@@ -1,0 +1,21 @@
+Independent exact audit; Theory 09c8d757e653656ade1402a163469f97f895b2de
+FORMULAS: 1284 exact physical pair checks PASS
+SEAM theta_Y=0 + (1/3)*sqrt(2): 256 macros, 166 distinct suffix scores; ties PASS
+SEAM theta_Y=0 + (1/4)*sqrt(2): 256 macros, 166 distinct suffix scores; ties PASS
+EXTENSION a_Y=0 + (1/4)*sqrt(2), theta_Y=0 + (1/3)*sqrt(2): decrement/floor and minus-reset contacts PASS
+EXTENSION a_Y=1/12 + (1/4)*sqrt(2), theta_Y=0 + (1/3)*sqrt(2): decrement/floor and minus-reset contacts PASS
+EXTENSION a_Y=1, theta_Y=0 + (1/3)*sqrt(2): decrement/floor and minus-reset contacts PASS
+FINITE a_Y=0 + (1/4)*sqrt(2), theta_Y=0 + (1/3)*sqrt(2): 65 states, 157 physical arcs; V=1/9 + (-1/12)*sqrt(2)
+  tight cycle: R X- R X+ R X-
+FINITE a_Y=1/12 + (1/4)*sqrt(2), theta_Y=0 + (1/3)*sqrt(2): 168 states, 416 physical arcs; V=1/9 + (-1/12)*sqrt(2)
+  tight cycle: R X- R X+ R X-
+FINITE a_Y=1, theta_Y=0 + (1/3)*sqrt(2): 65 states, 149 physical arcs; V=1/9 + (-1/12)*sqrt(2)
+  tight cycle: R X- R X+ R X-
+FINITE a_Y=4/3, theta_Y=0 + (1/3)*sqrt(2): 65 states, 149 physical arcs; V=1/9 + (-1/12)*sqrt(2)
+  tight cycle: R X- R X+ R X-
+EXTENSION a_Y=0 + (1/4)*sqrt(2), theta_Y=0 + (1/10)*sqrt(2): decrement/floor and minus-reset contacts PASS
+FINITE a_Y=0 + (1/4)*sqrt(2), theta_Y=0 + (1/10)*sqrt(2): 85 states, 201 physical arcs; V=1/9 + (-1/12)*sqrt(2)
+  tight cycle: R X- R X+ R X-
+OFFLINE: 64 comparisons with exhaustive whole Bob paths PASS
+PREPARATIONS: 49 distinct physical square-grid rows at horizon 25; high-Y suffix distinguishes X phases PASS
+PASS. Exact states, weights, potentials, tight cycles and horizon scores saved in independent-results.json

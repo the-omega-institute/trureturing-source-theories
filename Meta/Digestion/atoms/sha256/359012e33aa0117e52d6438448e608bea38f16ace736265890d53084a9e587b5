@@ -1,0 +1,4 @@
+### 208.2. Dense physical core rows and deterministic word-score obstructions
+
+For a word prefix $u$ from the actual free-start zero row, put $F(u)=\min T_u(0)$ and $G_u(w)=F(uw)-F(u)$ for legal continuations, including the empty suffix. We consider a single deterministic additive weighted automaton valid at all horizons, with actual Alice legality recorded. It may have state final outputs and arbitrary state potentials. Prefixes at the same state have the same normalized predicted residual, because their accumulated weights cancel. Exact preservation therefore permits only finitely many functions $G_u$. This restriction is stronger than preserving optimized horizons.
+

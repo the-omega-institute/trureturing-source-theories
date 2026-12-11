@@ -1,0 +1,46 @@
+### 208.1. Physical definition and the finite mixed class
+
+Keep all eleven duration-one edges of §206.1. Four critical edges $X_+,X_-,Y_+,Y_-$ go $A\to B$; $R$ is the compulsory $B\to A$ return; $L:A\to A$ has every cost $-1$. Bob has all nine directed edges on $0,1,2$. In local indices $(0,\mathrm{active},\mathrm{parked})$, for angle $t$, toll $r$ and $h=t$ or $t-1$, the critical matrix is
+
+$$
+C_r(h)=\begin{pmatrix}0&\min(1,1-h)&1\\-\max(0,-h)&0&1\\0&-r&0\end{pmatrix},\qquad
+M(h)_{ij}=C_r(h)_{ij}+(-h,2h,-h)_j/3.
+\tag{208.1}
+$$
+
+Use $t=\theta_X,r=r_X$ for $X$. For $Y$ use its own parameters and exchange indices $1,2$ in BOTH rows and columns, including the column shift. The other matrices are
+
+$$
+R=\begin{pmatrix}0&1&1\\0&0&1\\0&1&0\end{pmatrix},\qquad L_{ij}=-1.
+$$
+
+Each of four preparations replaces $-r$ in (208.1) by $1$ and subtracts $10$ from every entry. The fifth is $U_I=R-10:A\to B$. Alice's core and original adjacency matrices are respectively $\begin{pmatrix}1&4\\1&0\end{pmatrix}$ and $\begin{pmatrix}1&9\\1&0\end{pmatrix}$. Their squares and Bob's adjacency are positive, so these remain actual primitive graph instances.
+
+For each physical Alice word use
+
+$$
+T_e(S)_j=\min_i(S_i+M_e(i,j)),\qquad F(w;S)=\min_jT_w(S)_j.
+\tag{208.2}
+$$
+
+A free Bob start is $S=(0,0,0)$; a prescribed start $h$ has $S_h=0$ and other entries $+\infty$. A whole Bob path split at its last edge proves (208.2). No Bob endpoint is observed or restarted. Alice's start may independently be free or prescribed. A finite prefix determines its conditional row before Bob chooses any response.
+
+The return preserves the minimum and sends every nonempty finite or singular row to $s\mathbf1+(0,x,y)$, $0\le x,y\le1$. Indeed its columns give
+
+$$
+T_R(S)=(s,\min(S_0+1,S_1,S_2+1),\min(S_0+1,S_1+1,S_2)),\quad s=\min S.
+$$
+
+The loop sends it to $(\min S-1)\mathbf1$. For a local square row, put $q=1-t$, $z=\min(x+t,1,y+t-r)$, $\alpha=(-z)_+$, $u=\min(x,y-r)$ and $\beta=(q-u)_+$. Native critical-return updates, retaining all ties, are
+
+$$
+\begin{array}{c|c|c|c}
+&g&x'&y'\\\hline
++&-t/3-\alpha&\max(z,0)&\min(1,y+\alpha)\\
+-&q/3-\beta&\max(u-q,0)&\min(1,y+\beta).
+\end{array}
+\tag{208.3}
+$$
+
+These are the three column minima of (208.1), followed by $R$, as in (206.16). The scalar gain $g$ is already the actual one-edge minimum, since $R$ preserves minima. Extending the below-angle plus gain to $z<0$ without $-\alpha$ would be incorrect.
+

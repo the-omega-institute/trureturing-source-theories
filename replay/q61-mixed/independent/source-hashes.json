@@ -1,0 +1,18 @@
+{
+  "../q61-above-angle/mixed-reset-axis.txt": {
+    "sha256": "aef41bfab32ddc2c5658093dfc17cf93e103dfa3943e0a409f43a808908b0956",
+    "bytes": 3947
+  },
+  "../q61-above-angle/mixed-seam-rotation.txt": {
+    "sha256": "199d7bf93bd1bc3445d4bfbf2ec016561d1758bbfaa47e31067b01f91e88e10a",
+    "bytes": 2511
+  },
+  "../q61-above-angle/mixed_checks.py": {
+    "sha256": "de88901ad197ea0a96fd3af9f2f9b18c2f22dec97daf6273f2dbc4891f4dd768",
+    "bytes": 2146
+  },
+  "../q61-above-angle/replay.py": {
+    "sha256": "93c62321da49ea013c788137c4000cc6a9b797b025e8f89ac27be2c82081fd72",
+    "bytes": 15814
+  }
+}

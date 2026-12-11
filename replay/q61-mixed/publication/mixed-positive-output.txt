@@ -1,0 +1,6 @@
+PASS: 384 physical macros; 85 distinct suffix gains; exact duration/rate discrepancy and contacts
+PASS: 384 physical macros; 85 distinct suffix gains; exact duration/rate discrepancy and contacts
+PASS: 384 physical macros; 309 distinct suffix gains; exact duration/rate discrepancy and contacts
+PASS: 384 physical macros; 366 distinct suffix gains; exact duration/rate discrepancy and contacts
+PASS: exhaustive 3^7 whole offline Bob responses for six-edge contact
+PASS: exact pure-X eigenperiod rate strictly exceeds the positive-strip witness

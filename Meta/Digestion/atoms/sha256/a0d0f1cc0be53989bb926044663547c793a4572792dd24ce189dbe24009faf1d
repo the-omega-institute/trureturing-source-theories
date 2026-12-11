@@ -1,0 +1,33 @@
+**Theorem 208.3 (Mixed-seam rotation and exact word-score obstruction).** Suppose $0<r_X<\theta_X<1$, $d=\theta_X-r_X$ is irrational, $a=r_Y-\theta_Y=0$ and $d\le\theta_Y<1$. From the actual free-start zero row, critical-return words reach a dense diagonal set $(0,x,x)$, $0\le x\le1$. There is no finite deterministic additive weighted automaton preserving every legal core word score. An actual infinite Alice word has physical rate $-(r_X+\theta_Y)/12$.
+
+**Proof.** For diagonal input $(0,x,x)$, (208.3) gives
+
+$$
+\begin{array}{c|c|c}
+\text{domain}&\text{literal word and output phase}&\text{gain}\\\hline
+x\le1-d&X_+RY_+R:\ (0,x+d,x+d)&-(\theta_X+\theta_Y)/3\\
+x\ge1-d&X_-RY_+R:\ (0,x+d-1,x+d-1)&(1-\theta_X-\theta_Y)/3.
+\end{array}
+\tag{208.8}
+$$
+
+For plus, $X$ caps at $x+d$ and $Y$ caps at its new parked value because $\theta_Y\ge d$. For minus, $u=x-r_X\ge q_X$, so $X$ gives $x+d-1$ without normalization loss and $Y$ caps there. Both requested words remain valid at $x=1-d$: their physical outputs are one and zero, respectively, with their distinct displayed scores.
+
+Choose plus below $1-d$ and minus at or above it. From $x=0$ the phase is $\{kd\}$ after $k$ macros and the minus count is $\lfloor kd\rfloor$. The accumulated raw minimum is
+
+$$
+-k(\theta_X+\theta_Y)/3+\lfloor kd\rfloor/3.
+\tag{208.9}
+$$
+
+Irrational rotation gives density. Each macro has four physical edges, so the rate is $-(\theta_X+\theta_Y-d)/12=-(r_X+\theta_Y)/12$. Partial macros have bounded cost, giving the same rate at every physical horizon. This recursively described itinerary specifies one whole infinite Alice word using its computable prefix rows; it observes no realized Bob walk.
+
+For infinitely many reachable $0<x<1-d$, the common two-edge suffix $X_-R$ has normalized score
+
+$$
+q_X/3-(1-d-x).
+\tag{208.10}
+$$
+
+It is strictly increasing in $x$. The empty suffix fixes any residual offset, and (208.10) distinguishes these infinitely many functions $G_u$. Thus a finite deterministic automaton cannot preserve all core word scores. $\square$
+

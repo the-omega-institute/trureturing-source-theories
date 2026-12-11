@@ -1,0 +1,6 @@
+## 208. Finite mixed optimized-horizon cores and physical irrational-rotation obstructions
+
+This section follows delivered §207, [Theory PR #1184](https://github.com/the-omega-institute/trureturing-source-theories/pull/1184), at fixed Theory revision `54ff6d630793348fef98301f08ee10ec8e7593bb`. It gives a finite optimized-horizon algorithm on a mixed quadrant, and dense actual core rows on the mixed seam and a strict positive strip. The latter obstruct deterministic preservation of every word score; they do not obstruct computation of an optimized value.
+
+Meyerovitch and Young, *Rationality and computability of the covering radius for sofic shifts*, [arXiv:2603.21449v1, §4, displayed game before (6)](https://arxiv.org/html/2603.21449v1#S4.E6), define Alice's whole walk followed by Bob's whole responding walk. We follow the displayed formula with Bob in $G$, Alice in $H$, and free terminals. Their [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1) concerns exact value computation and membership in $K=\mathbb Q(\sqrt2)$ for arbitrary primitive graph pairs. The mixed results below do not resolve that unrestricted question or Question 6.2.
+
