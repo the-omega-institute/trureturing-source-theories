@@ -1,0 +1,472 @@
+INDEPENDENT AUDIT -- CENTERED FULL-FEEDBACK ROTOR
+2026-12-12. Review only. Publication remains the owner's decision.
+
+Verdict: COMMENT.
+
+Theorem A and Corollary A1 are analytically sound relative to the pinned
+physical continuation and Fourier estimates. Theorem B's displayed exact
+identities, fixed-finite-source limit, positive-measure lower bound, and
+conditional mass-escape equivalence also check out. They do not prove the
+unrestricted microscopic upper.
+
+There is one material additional limitation: for the explicitly suggested
+CONSTANT kick a_*=theta_*/sqrt(L log 2), the physical centered mass in
+(4.12) divided by w actually diverges to infinity. Finite-row deterministic
+detuning already causes this, before any difficult feedback-tail effect.
+Thus the proposed tail condition is false for that reference, not merely
+an outstanding estimate which might establish the desired upper with that
+reference unchanged. This does not falsify the conditional equivalence;
+it limits its proposed use. A suitably recentered finite-row reference is
+needed before treating tail vanishing as a possible route to the sharp
+physical coefficient. Details and a positive asymptotic constant are below.
+
+Two minor corrections: proof.txt lines 290--291 omit a factor 1/2 in the
+prose explaining the conjugation, although (4.3) itself is correct; (A5)
+should specify 1<=n<=M, or explicitly extend Q_n=Q_M beyond the cap.
+
+1. INPUT IDENTITY AND REVIEW BOUNDARY
+
+Read the proposed proof.txt in full, its check.py, the main manuscript's
+physical definitions and relevant §§7--11, accepted continuation §26, the
+preserved fixed-depth input, and the predecessor growing-depth author and
+audit proofs. The pinned Theory revision is
+  108d29641ac1d238cd89029acfcb62ea00e6d085.
+All historical reads used existing local objects with lazy fetch disabled
+and optional locks disabled. No branch state or moving HEAD is an input.
+
+Independently verified SHA256:
+  main manuscript:
+  7a50409297df96e9097609f2e858666c8291cec61c14ff5a5366e50920619a91
+  continuation:
+  df9e3fb7050fac41433a7abbc84d46b85479667bd889ff5868060f914b5f3d64
+  published §26 author proof:
+  18db6a562c685eb36974d65e34199a16fe6e262f4e86b31d65c918289f590293
+  published §26 independent review:
+  5ac0a48c2b8f52b2de8a6c0791f9b9ca06d8f73224526d0c48d94730093d89f6
+  present proposed proof:
+  9b6006df0d3ae99fec38d808a26fbe4730820d135abe23121d90a47b3ebe9d79
+
+This audit takes the explicitly cited uniform physical Fourier/moment and
+continuation inputs as established in the accepted sources. It checks
+their actual hypotheses and their use here; it is not a fresh formalization
+of the whole source family or a new verification of an infinite policy
+supremum by finite computation. The independent replay imports no author
+code. No external literature-priority determination is made.
+
+2. THE PHYSICAL EXPERIMENT AND ACTUAL COST
+
+The model matches accepted §26.1--26.2: exactly M=floor(U/w) fresh runs,
+all wrapped records including passive second windows, the actual current
+first window before the kick, disclosed independent randomization, and
+latent momentum and work. In both arms the impulse occurs before the
+arm-0 Gibbs reset. Thus its energy change divided by sigma^2 is exactly
+  W_i=x_i^2+2 x_i Z_i,
+and the two separate constraints concern P_h(sum W_i>0), not expected
+charge, number of kicks, positive work per run, a posterior cost cap, or
+activation probability. At Q=0 work is identically zero.
+
+For a deterministic schedule, the pre-impulse Z_i are independent standard
+Gaussians in either arm. Hence its unconditional work is exactly N(Q,4Q)
+when Q>0, with chance Phi(sqrt(Q)/2). This justifies the exact independent
+ratio gamma_j and alpha gamma_j gain, for inequalities and equalities.
+For an adaptive schedule, that Gaussian statement is a REFERENCE law after
+fixing the complete observed record, not the true conditional law.
+
+The true conditional density of the latent vector is the product of
+mean-one wrapped-kernel ratios. Uniform 1+O(A) factors yield both
+  integral D_h^2 dnu <= C_*,   integral D_h^{-1} dnu <= C_*.
+This remains true when the current first window chooses the action: its
+conditional first-window kernel is action independent, and the sequential
+physical density is precisely the product being normalized. Action graphs
+and the independent seed introduce no extra likelihood factor.
+
+For every event B of reference probability v, Cauchy--Schwarz gives
+  v^2/C_* <= P_h(B | record) <= sqrt(C_* v).
+Reference positive work has probability at least 1/2; reference nonpositive
+work is at most exp(-Q/8). Consequently admissible constants are
+  c_work=1/(4 C_*),   C_tail=sqrt(C_*),
+  P_h(W>0 | record)>=c_work on Q>0,
+  P_h(W<=0 | record)<=C_tail exp(-Q/16) on Q>0.
+These are uniform over complete records and both arms. They retain signed
+cancellation and first-window/momentum dependence. In particular P_h(E)
+is at most h_h/c_work, without any lower bound on h_h or alpha.
+
+The auxiliary exact-equality mechanism in accepted §26 is consistent with
+this model. Its last trigger uses completed passive-prefix odds and ignores
+the last first window for the trigger, while still recording that window.
+Fresh last momentum then gives F_h=P_h(trigger)Phi(|x_0|/2). The fixed odds
+margin prevents the bounded last likelihood increment from changing the
+terminal decision. The two-arm mixture solves both actual cost equalities;
+an alpha-independent additive error is not introduced. None of this makes
+work observable to the controller.
+
+3. THEOREM A: RARE-EVENT SCALING AND LOCALIZATION
+
+3a. Erasure really preserves the rare factor.
+
+Use common raw observation and seed coordinates; reconstruct original
+virtual actions on these coordinates, even in the erased experiment.
+The first nonzero virtual request is determined before the first possible
+change in any second-window observation kernel. Thus E has exactly the
+same arm-h probability p_h under P_h and Ptilde_h, and the two measures
+agree on E^c. It is not necessary that they agree conditional on E.
+
+The sum of suppressed virtual squared actions is at most H 1_E. The
+crossing request is executed. The physical conditional entropy bound gives
+  KL(P_h || Ptilde_h) <= C w H p_h.
+Because the E masses agree and the laws coincide on E^c, this equals
+  p_h KL(P_h(.|E) || Ptilde_h(.|E)).
+Conditional Pinsker therefore gives
+  TV(P_h,Ptilde_h) <= C p_h A sqrt(H)
+                         <= C h_h A sqrt(H).
+This is valid for arbitrarily small p_h; p_h=0 is handled exactly.
+Global Pinsker would give a sqrt(p_h) loss and would not prove the theorem.
+The independent finite replay includes exact masses down to 10^-5000;
+the policy-uniform assertion is supplied by the analytic argument above.
+
+Stopping and restricting to C_H are measurable maps of the common
+coordinate record, so their armwise TV errors have the same bound. No
+division by the trigger probability is subsequently made.
+
+3b. The small-charge penalty has the correct sign and scale.
+
+Set q=P_mix(Q>H), p=P_mix(0<Q<=H), r_H=C_tail exp(-H/16).
+Choose H0>=1 sufficiently large that r_H<=1/2. The actual costs give
+  h >= (1-r_H)q + c_work p.
+Thus, with delta the average arm TV error,
+  qtilde <= q+delta
+         <= h-c_work p + 2 r_H h + delta
+         <= h-c_work p + C h[exp(-H/16)+A sqrt(H)].
+The negative p term must be retained. Merely replacing activation by cost
+up to a constant would lose the claimed stability. This argument controls
+actual small total charge; it never calls positive charge a charged work
+event. Armwise costs need not be equal.
+
+3c. The strict opportunity deficit is valid for fixed 0<U<T.
+
+On (0,U_j], G_j' is positive, has a positive uniform infimum for large j,
+and diverges positively at zero. Hence
+  G_j(U_j)-G_j(u) >= k_time (U_j-u).
+Also the physical Gaussian comparison satisfies
+  H_j(u,l) <= G_j(U_j) exp[-l^2/(2 d_j U_j)]/cosh(l/2).
+Since G_j(U_j) stays positive and d_j U_j is bounded, this gives a positive
+uniform multiple of min(l^2,1). Half the sum of the two deficits proves
+(2.3). The constants depend on fixed U and design; they are not asserted
+uniformly as U rises to T. Near the critical horizon the time loss has a
+different order, as the earlier sources already show.
+
+At the trigger, the erased experiment has been physically passive through
+the current first window. That first window does not change arm odds.
+The remaining run count is M-tau+1, INCLUDING the crossing run, so the
+lost exposure is exactly (tau-1)w. Splicing the same passive continuation
+at this stopping time is valid. The no-trigger branch has no discrepancy
+from passivity. The cited posterior-uniform continuation bound includes
+the already read first window and costs CA times qtilde, not an unweighted
+CA error. Since qtilde<=C h and gamma_j=G_j(U_j)+O(A), all remainder terms
+are bounded by C h epsilon_j(H).
+
+3d. Transporting imbalance to the actual posterior is valid.
+
+The actual and erased odds need not agree. The proof correctly avoids a
+Lipschitz assertion for log odds at tiny densities. For the two stopped
+arm densities a,b, put
+  F(a,b)=(a-b)^2/[2(a+b)],  z=(a-b)/(a+b).
+Its derivatives are z-z^2/2 and -z-z^2/2, both in [-3/2,1/2]. The integral
+is therefore Lipschitz in the arm density L1 distances, including at zero
+by continuous extension. Moreover
+  F=(a+b)tanh(l/2)^2/2,
+  tanh(1/2)^2 min(l^2,1) <= tanh(l/2)^2 <= min(l^2,1).
+The bounded delay expectation transports in TV as well. Hence
+  L_H <= C_L Ltilde + C delta.
+At the stopped record the density ratio really is exp(ell_tau); neither
+the deterministic trigger nor the seed adds a likelihood term.
+
+For example choose gamma_min>0 as a uniform lower bound on gamma_j, use
+any b1<=gamma_min c_work in (3.5), and take the final time/imbalance
+coefficient smaller than k/C_L. This proves existence of the positive
+constants in (A1), independent of alpha or any seed-branch probability.
+The displayed b0 is a penalty constant, not the physical charge cap b.
+At h=0 the work bound forces E null, so all terms vanish exactly.
+
+3e. The corollaries use BOTH original armwise constraints.
+
+Under h_0,h_1<=alpha, h<=alpha and
+  alpha-h_h <= 2(alpha-h).
+Substitution of g>=alpha gamma_j-alpha r into (A1) proves (A2), after
+using the positive lower bounds on its coefficients. For each arm,
+  (1-r_H)P_h(C_H) <= h_h <= P_h(C_H)+P_h(0<Q<=H),
+and P_h(0<Q<=H)<=2p_H. These inequalities prove (A3), including the
+two-sided closeness of activation and of the actual positive-work chance
+to alpha. Subtracting h_h from P_h(E) proves (A3a), since W>0 implies E.
+An average budget alone would not prove these individual saturation
+claims. Their derivation from the two separate budgets is correct.
+
+Markov on L_H gives (A4). On E with Q_n<=H, either total Q<=H or tau>n;
+then (tau-1)w>=nw. This proves (A5) for 1<=n<=M. The unrestricted wording
+"every deterministic n>=1" only needs a stated zero-padding convention
+beyond the cap, or the natural restriction n<=M.
+
+For H=32 log(1/A), exp(-H/16)=A^2 and
+epsilon=O(A sqrt(log(1/A))). Taking the time cutoff sqrt(epsilon_bar)
+and odds cutoff epsilon_bar^(1/4) in (A4) gives exceptional mass
+O(alpha sqrt(epsilon_bar)), as claimed. At a fixed positive exposure,+(A5) bounds small-prefix-charge activation by O(alpha epsilon_bar).
+This is relative to alpha even when alpha shrinks faster than every
+power of A. It remains much too large to discard at order alpha w.
+The existing growing-depth feasible construction makes the r=0 class
+nonempty. No existence of an optimizing full-feedback policy is required.
+
+4. THEOREM B: EXACT CONJUGATION AND PHYSICAL SOURCES
+
+4a. Correct operator and factor of two.
+
+Write X=log(p_1^x/p_0^x). The exact predictive density at odds ell is
+  q_ell(y)=[p_0^x(y)+exp(ell)p_1^x(y)]/[1+exp(ell)].
+The identity needed for induction is EXACTLY
+  q_ell(y)/[2 cosh((ell+X)/2)]
+       = sqrt(p_0^x(y)p_1^x(y))/[2 cosh(ell/2)].
+Thus (4.3), rho_0=exp(-|ell|/2), and rho_n=T_j rho_{n-1} are correct.
+In proof.txt lines 290--291, the factor after the stated cancellation
+should have the denominator 2 cosh(ell/2), multiplying rho_{n-1}.
+The displayed formulas and the subsequent source normalization already
+use that factor correctly; it is a prose correction, not a factor-two
+error in the theorem's coefficients.
+
+The Hellinger weight is the original physical m1_j(t)sqrt(p_0^x p_1^x).
+The infimum is INSIDE the first-window integral and OUTSIDE the second-
+window integral. Those placements preserve acting after t and before y.
+An infimum outside the t average would describe a different controller;
+one inside the y integral would give the controller unavailable data.
+Hellinger mass is subprobability mass, not a physical observation or an
+additional independent randomization. Exponential harmonics integrate
+to exp(ell/2) and exp(-ell/2) by integrating p_1 and p_0 respectively.
+Although initially defined for bounded f, these particular unbounded
+harmonics also have finite integrals because the likelihood increments
+are bounded. The observation-only state reduction is justified by fresh
+runs; it is not a reduction of the work-constrained state to odds alone.
+
+The independent replay uses asymmetric three-outcome channels with exact
+rational square-root likelihoods, and two common first-window values.
+It checks risk conjugation, both harmonics, positive sources and the full
+Duhamel identity at 24 posterior/horizon instances. It also exhibits two
+strict inequalities between acting after and before the first-window
+readout. The reference Hellinger mass there is 11/14, not one.
+
+4b. Exact positive decomposition and finite-source limit.
+
+The reference P_j in (4.4) is an exact physical convolution operator.
+It is neither the ideal P_* nor a Gaussian semigroup. Since its kick is
+one of the admissible choices,
+  e_{j,k}=P_j rho_{k-1}-T_j rho_{k-1}>=0.
+Subtracting recursions gives
+  delta_M=sum_{k=1}^M P_j^{M-k} e_{j,k}.
+Translation invariance and Tonelli give the integrated identity with
+the physical mass factor m_j^{M-k}. All finite-row sources are continuous
+and supported in |ell|<=k C_X A. Outside this band no possible k-run
+likelihood path can change decision sign, and the harmonic identities
+make every action give the same risk. This support assertion is about
+the sources and centered value, not the positive uncentered rho itself.
+
+At ell=A s and fixed k, the accepted local Bellman input gives
+  rho_0(A s)-rho_k(A s)=A V_k(s)+o_k(A),
+not A V_k/2. The latter is the RISK gain. Consequently
+  e_{j,k}(A s)/A -> V_k-r_*-P_*V_{k-1}=e_k,
+and the shrinking-support source mass divided by w tends to
+  integral e_k=J_k-J_{k-1}.
+Uniformity in the actual first window is inherited from the conditional
+two-character limit. Haar phases appear only in that limit, not as a
+replacement for the finite-row observation kernel.
+
+Under the normalized physical Hellinger increment law, the signed moment
+estimates of main (8.3) give
+  m_j=1-w F_j(a_*^2)/8+O(w^2),
+  E X=O(w^2),  E X^2=w F_j(a_*^2)+O(w^2),  |X|<=C A.
+For example E_0[X exp(X/2)]=E_0 X+E_0 X^2/2+O(w^2).
+The cancellation uses the signed third-moment estimate. The normalized
+law is not asserted exactly symmetric or exactly mean zero at finite j.
+For fixed k, M-k steps therefore converge to variance dU, mean zero,+and total mass exp(-dU/8). The operator's reflection when propagating a
+source measure has no effect on the limiting centered Gaussian.
+
+This proves (4.7) for each fixed r. Positivity then gives (4.8), taking
+j to infinity first and r to infinity second. This is a lower inequality
+against bounded nonnegative continuous TESTS, not a pointwise density
+lower bound. No growing-depth error bound has been substituted into a
+fixed-depth expansion.
+
+4c. The mass-escape iff is literally correct, and conditional.
+
+Let S_j=integral delta_M/w and let S_{j,r} be its first r source terms.
+The exact integrated identity says S_j=S_{j,r}+T_{j,r}, with T>=0;
+the finite-source limit says S_{j,r}->exp(-dU/8)J_r. If
+S_j->exp(-dU/8)J_infinity, then, for fixed r,
+  limsup_j T_{j,r}=exp(-dU/8)(J_infinity-J_r).
+Conversely vanishing iterated limsup tails plus these partial-mass limits
+force the stated total-mass limit. The same tails bound each omitted
+integral against a bounded test by its sup norm times T_{j,r}, proving
+weak convergence of the full measures when the condition holds.
+
+The norm identity in (4.13) follows from accepted §26.1 by setting
+ell=A sqrt(M) z. The factor A sqrt(M) tends to sqrt(U), yielding exactly
+exp(-dU/8)J_infinity phi_{dU}, with no extra variance or mixture factor.
+This comparator remains analytic, not a physical approximation theorem.
+
+Even total-mass convergence plus weak convergence cannot evaluate the
+density at ell=0. Continuous narrow bumps can have vanishing mass and
+a nonvanishing value at zero. The conversion of a pointwise centered
+rho profile to risk would divide by 2 cosh(ell/2), giving at zero
+  exp(-dU/8)J_infinity/[2 sqrt(2 pi dU)]=K_infinity(U).
+The required local smoothing/equicontinuity and work-cost transfer are
+indeed absent and are explicitly disclaimed. For the constant reference
+below there is an earlier centering obstruction as well.
+
+5. MATERIAL FINDING: THE CONSTANT LIMITING KICK IS NOT A MICROSCOPIC CENTER
+
+This finding concerns proof.txt lines 297--298 and the discussion of what
+would identify delta_M with (4.13). It does not replace P_j by an ideal
+operator or assume a physical tail estimate.
+
+Use the exact tie specified in §26 and write
+  eps_j=(-1)^j L^{-2j},   theta=sqrt(L log 2) x,
+  I_j(theta)=F_j(theta^2/(L log 2)),   eta=2^{-L^2}.
+The original integer-frequency formula in main (7.1), with reset amplitudes
+one for both retained pairs, gives the following EXACT attenuations and
+phases for large j:
+  eta_{j,0}=(1/2) exp[(2 log 2/L)eps_j+(log 2/L^2)eps_j^2],
+  eta_{j,-1}=eta exp[-(2 log 2/L)eps_j+(log 2/L^4)eps_j^2],
+  phase_0=theta(1+eps_j/L^2),
+  phase_{-1}=L theta(1-eps_j/L^4).
+One can obtain these directly from
+  m=(v_old-u_old)/(L-L'), n=(L v_old-L' u_old)/(L-L'),
+  u_old=(-L)^{-j}L^k, v_old=L^j(L')^k, k=0,-1.
+The replay separately reconstructs the INTEGER m,n and checks these
+expressions against them; it does not assume independently chosen modes.
+
+Uniformly in a neighborhood of theta_*,
+  I_j(theta)=I(theta)+eps_j beta(theta)+O(eps_j^2),
+with the differentiated expansion valid as well. Differentiating at
+theta_* gives
+  beta'(theta_*)=4[(log 2/L)sin(theta_*)
+    +(sin(theta_*)+theta_*cos(theta_*))/(2 L^2)
+    -2 log 2 eta sin(L theta_*)
+    -(eta/L^3)(sin(L theta_*)+L theta_*cos(L theta_*))].
+Every displayed term inside this bracket is strictly NEGATIVE:
+theta_* lies between pi and 3pi/2, while L theta_* lies between 2pi
+and 5pi/2, using the accepted enclosure (3.22648,3.22650). Therefore
+beta' is nonzero, with no numerical-sign inference needed. Also
+I''(theta_*)<-1.57. The implicit-function theorem and Taylor expansion
+at the strict interior maximum now give
+  theta_j=theta_*-eps_j beta'(theta_*)/I''(theta_*)+O(eps_j^2),
+  D_j:=max_theta I_j(theta)-I_j(theta_*)
+     =C_det eps_j^2+O(|eps_j|^3),
+  C_det=-beta'(theta_*)^2/[2 I''(theta_*)]>0.
+In particular D_j is asymptotic to a positive multiple of L^{-4j}.
+Independent Decimal diagnostics give
+  theta_*=3.226489345077549900,
+  I''=-1.966332822514668860,
+  beta'=-1.334535364479091917,
+  C_det=0.452869580025549451.
+At rows 4,8,12 the computed D_j/L^{-4j} values are respectively
+0.453064125167, 0.452869748598, 0.452869580172. These are diagnostics;
+the sign and order follow from the preceding analytic argument.
+
+Now retain the EXACT physical Hellinger operators. Let a_{j,best} be the
+admissible constant kick corresponding to theta_j. Let m_ref be the mass
+of the proposed fixed-kick P_j and m_best the mass for a_{j,best}.
+Main (8.3) gives uniformly in those kicks
+  m_ref=1-w I_j(theta_*)/8+O(w^2),
+  m_best=1-w max I_j/8+O(w^2).
+Since integral rho_0=4 and the observation-optimal rho_M is no larger
+pointwise than the constant-best reference value,
+  integral delta_M
+   >=4(m_ref^M-m_best^M)
+    = (U/2) exp(-dU/8) D_j + o(D_j).
+Here M w=U+O(w), and the accumulated O(w^2) mass error is O(w), which
+is negligible relative to D_j. Since w=exp(-8 sqrt(2)pi^2 j),
+  L^{-4j}/w -> infinity.
+It follows that integral delta_M/w -> infinity for the explicitly
+suggested constant a_*. Each fixed-r partial mass has the finite limit
+proved in (4.7), so T_{j,r}->infinity for EVERY fixed r. The tail condition
+in (4.12) is therefore false for this reference.
+
+There is also a pointwise version of the same obstruction: the cited
+uniform physical continuation approximation has error O(A), whereas
+D_j is much larger than A. Comparing the two deterministic kicks at
+ell=0 already gives delta_M(0)>=c D_j for large j, with c>0. Thus a
+putative w K_infinity pointwise profile for this fixed reference is
+impossible even before weak-versus-pointwise issues are addressed.
+
+The literal positive decomposition, finite-source lower limit and iff
+survive this finding. They say correctly that the equality of masses
+holds if and only if the tails vanish; here both properties fail. The
+missing statement is that this failure is forced by the selected center.
+It should be disclosed in any publication of the current formulation.
+
+A reference kick allowed to vary with j and optimized at the finite row
+can remove this particular deterministic rate defect while preserving
+the exact physical-operator method and fixed-k limits. Merely having
+its phase converge to theta_* does not suffice; the constant example
+already does so. An exact Hellinger-mass optimizer is a natural center
+for the integrated comparison, while comparison with exact independent
+Bayes risk/gamma_j needs its own justification. Neither choosing a rate
+maximizer nor this audit proves feedback-tail vanishing, local smoothing,+or the work-constrained microscopic upper. If the reference is a varying
+independent schedule, its exact propagator product must replace powers
+of one operator as appropriate. Do not erase these distinctions by
+calling all these references the independent optimum.
+
+6. EXPECTED PHYSICAL LIMITS AND PRIOR OVERLAP
+
+The normalized reference Hellinger motion has variance d per unit
+exposure and the UNnormalized operator has killing d/8. Therefore its
+first-order limit on rho_0 is
+  exp(-dU/8) E exp(-|ell+sqrt(dU)N|/2).
+At ell=0 this equals 2 Phi(-sqrt(dU)/2); division by 2 cosh(0) gives
+the expected physical risk Phi(-sqrt(dU)/2). Active gain over immediate
+decision at equal prior is Phi(sqrt(dU)/2)-1/2. This confirms the killing,
+variance and risk factor in B, and agrees with accepted Proposition 26.3.
+The raw ideal full-depth gain instead tends to sqrt(dU)/(2sqrt(2pi));
+the strict discrepancy is already published. It is not a new obstruction
+or a new result of this proposal.
+
+Theorem A uses the erasure, conditional Pinsker and work-tail machinery
+already in main §§3,7,8.2 and 11.2. Its added content is retaining the
+small-charge cost loss and the strict fixed-subcritical time/odds loss,+then transporting that loss to the ACTUAL stopped odds and deriving
+alpha-relative armwise saturation and adapted-prefix corollaries. Earlier
+§10 already studies opportunity loss near the critical horizon; the
+present linear delay penalty at fixed U<T and budget-uniform conclusions
+are different assertions. Do not present conditional Pinsker or the
+latent-momentum comparison as newly discovered here.
+
+Theorem B's positive Duhamel mechanism is the physical counterpart of
+the ideal identity already in (26.13). The finite J_infinity, ideal L1
+profile and growing-depth physical lower construction are accepted §26
+inputs. The Hellinger conjugation and positive convolution bookkeeping
+are standard structural identities. The added model-specific statement
+is finite-source propagation through the exact physical full horizon
+and the explicit physical tail condition, subject to the reference
+limitation proved above. It is an integrated observation-only reduction,+not a completed full-feedback converse or a new K_infinity upper.
+
+The row-1 completed-run mean-acquisition results in §§23--25 concern a
+different acquisition constraint and do not establish this converse.
+No scalar rotor readout was identified with matrix holonomy. No separate
+cross-domain physical model satisfying all of these hypotheses was
+verified. The modest dependency claims in Section 5 should remain so.
+
+7. REPLAY, REQUIRED ACTIONS AND HYGIENE
+
+Ran python3 -B independent_check.py; exit 0. Its complete output is
+independent_check.json in this directory. It checks pinned source hashes,+exact asymmetric finite-channel conjugation and source identities,+first-window action timing, exact rare-event scaling and cost algebra,+and finite-row detuning using the original integer frequencies. It does
+not simulate the astronomical physical horizon or use a finite grid to
+certify an analytic supremum. No author program was imported or modified.
+
+Before publishing this proposal, address the material fixed-reference
+limitation, fix the explanatory factor 1/2, and clarify the range of n
+in (A5). Theorem A and B's literal conditional mathematical results may
+be retained with the scope above. The owner decides whether to publish
+that limited intermediate result or to revise the reference first.
+This audit does not claim any new official acceptance or formal coverage.
+
+Only this authorized persistent audit directory and runner-required
+artifact paths were written. No worktrees, builds, Git writes, external
+posts, Pro, delegation, downloads or disposable build products were used.
+The replay finished; no background task remains. Audit and essential
+replay evidence are retained as requested. No worktree was created and
+none requires removal.

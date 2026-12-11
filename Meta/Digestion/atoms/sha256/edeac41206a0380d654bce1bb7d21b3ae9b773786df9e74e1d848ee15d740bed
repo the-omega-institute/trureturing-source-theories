@@ -1,0 +1,11 @@
+## 27. Cost-relative localization and a finite-row physical center
+
+The finite ideal mass and growing-depth physical lower in §26 remain the
+inputs. This section retains the audited signed-work localization,
+exhibits the exact deterministic obstruction to centering at the limiting
+kick, and removes that obstruction by minimizing actual finite-row
+Hellinger mass. A uniform first Edgeworth correction then compares this
+center with the exact independent signed-work benchmark to order $w_j^2$.
+The remaining adaptive source-tail and microscopic work-transfer questions
+are stated separately in §27.7.
+

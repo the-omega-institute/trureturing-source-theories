@@ -1,0 +1,91 @@
+**theorem 27.6 (Physical finite-source limit and exact tail iff).** For
+each fixed $r$, as $j\to\infty$,
+
+$$
+\nu_{j,r}(d\ell):=\frac1w\sum_{k=1}^r\widehat P^{M-k}e_{j,k}(\ell)d\ell
+ \ \Longrightarrow\ e^{-dU/8}J_r\phi_{dU}(\ell)d\ell.
+\tag{27.21}
+$$
+
+The convergence is finite-measure narrow convergence on $C_b(\mathbb R)$,
+including the test $1$. Define the nonnegative discounted source tail
+
+$$
+\mathcal T_{j,r}=\frac1w\sum_{k=r+1}^M
+ \widehat m_j^{M-k}\|e_{j,k}\|_1.
+\tag{27.22}
+$$
+
+The following are equivalent, without asserting that they hold:
+
+$$
+\begin{aligned}
+&\lim_{r\to\infty}\limsup_{j\to\infty}\mathcal T_{j,r}=0;\\
+&\int\delta_M/w\longrightarrow e^{-dU/8}J_\infty;\\
+&\delta_M(\ell)d\ell/w\Longrightarrow
+ e^{-dU/8}J_\infty\phi_{dU}(\ell)d\ell\quad\text{on }C_b(\mathbb R).
+\end{aligned}
+\tag{27.23}
+$$
+
+Unconditionally, for every bounded nonnegative continuous $\psi$,
+
+$$
+\liminf_j\int\psi\,\delta_M/w
+ \ge e^{-dU/8}J_\infty\int\psi\phi_{dU}.
+\tag{27.24}
+$$
+
+Proof. At a fixed first window the actual second frequencies obey
+$n_{-1}/n_0\to-L$. Every fixed nonzero integer combination
+$a n_0+b n_{-1}$ is eventually nonzero. Finite Fourier approximation
+makes the leading two phases asymptotically Haar, uniformly in the
+first-window translation and compact continuous test families. Divide
+the joint density by its common first marginal; omitted scaled terms
+tend uniformly to zero. This is the conditional fixed-depth argument,
+distinct from a joint torus change of variables. With
+$\widehat\theta_j\to\theta_*$ it yields for each fixed $k$
+
+$$
+\rho_0(As)-\rho_k(As)=AV_k(s)+o_k(A),\quad
+e_{j,k}(As)/A\to e_k(s),\quad
+\|e_{j,k}\|_1/w\to J_k-J_{k-1}.
+\tag{27.25}
+$$
+
+The errors are uniform on common compact scaled supports for fixed $k$.
+The factor is $A$, not $A/2$; the half belongs to risk in (27.20).
+Under normalized $\widehat P$, the signed physical moment expansion gives
+
+$$
+\widehat m_j=1-wI_j(\widehat\theta_j)/8+O(w^2),\quad
+\mathbb EX=O(w^2),\quad
+\mathbb EX^2=wI_j(\widehat\theta_j)+O(w^2),\quad |X|\le C_XA.
+\tag{27.26}
+$$
+
+Tilting by $e^{X/2}$ cancels the leading drift; this uses the signed
+third-moment cancellation. The finite-row law need not be symmetric or
+exactly centered. Bounded triangular-array increments give the actual
+$(M-k)$-step normalized sum limit $N(0,dU)$ and
+$\widehat m_j^{M-k}\to e^{-dU/8}$. Propagating densities as measures
+reflects increments; the centered Gaussian is unchanged. The scaled
+source concentrates at zero, proving (27.21) with the actual physical
+long propagator. No ideal operator has been iterated for $M$ steps.
+By (27.19), total mass is exactly first-$r$ mass plus $\mathcal T_{j,r}$.
+The first part converges to $e^{-dU/8}J_r$. This proves the equivalence
+of tail vanishing and total mass convergence. Omitted test integrals
+are bounded by $\|\psi\|_\infty\mathcal T_{j,r}$, proving narrow
+convergence; conversely use test $1$. Vague convergence alone would not
+suffice. Positivity proves (27.24), taking $j\to\infty$ at fixed $r$
+and only then $r\to\infty$.
+
+The accepted ideal comparator
+$C_j(\ell)=Ae^{-dMw/8}[V_M(\ell/A)-V_M^*(\ell/A)]$ still satisfies
+$C_j/w\to e^{-dU/8}J_\infty\phi_{dU}$ in $L^1(d\ell)$, by setting
+$\ell=A\sqrt M z$ in (26.4). It remains an analytic comparator.
+Even (27.23) cannot evaluate a density at zero: a continuous bump can
+have vanishing mass and nonvanishing height. A separate physical local
+limit would convert by (27.20) to
+$K_\infty(U)=e^{-dU/8}J_\infty/[2\sqrt{2\pi dU}]$ at the equal prior.
+

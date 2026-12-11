@@ -1,0 +1,69 @@
+**proposition 27.3 (The limiting constant kick has a deterministic defect).**
+Keep the original integer frequencies, for $k=0,-1$,
+
+$$
+u_k=(-L)^{-j}L^k,\quad v_k=L^j(L')^k,\quad
+m_k=(v_k-u_k)/\Delta,\quad n_k=(Lv_k-L'u_k)/\Delta.
+\tag{27.12}
+$$
+
+Let $I_j(\theta)=F_j(\theta^2/(L\log2))$, $d_j=\max I_j$,
+and let $\theta_j$ maximize $I_j$ on $[0,B]$ for large $j$. With
+$\varepsilon_j=(-1)^jL^{-2j}$, $\eta=2^{-L^2}$, the exact attenuations
+and phase magnitudes from main (7.1) are
+
+$$
+\begin{aligned}
+\eta_{j,0}&=\tfrac12 e^{(2\log2/L)\varepsilon_j+(\log2/L^2)\varepsilon_j^2},&
+\varphi_{j,0}&=\theta(1+\varepsilon_j/L^2),\\
+\eta_{j,-1}&=\eta e^{-(2\log2/L)\varepsilon_j+(\log2/L^4)\varepsilon_j^2},&
+\varphi_{j,-1}&=L\theta(1-\varepsilon_j/L^4).
+\end{aligned}
+\tag{27.13}
+$$
+
+The reset amplitudes are one for both pairs, and
+$I_j=2\sum_{k=0,-1}(1+\eta_{j,k}^2-2\eta_{j,k}\cos\varphi_{j,k})$.
+If $I=\lim I_j$ and $\theta_*$ is its certified maximizer, then
+
+$$
+\begin{gathered}
+\theta_j=\theta_*-\varepsilon_j\beta'(\theta_*)/I''(\theta_*)+O(\varepsilon_j^2),\\
+d_j-I_j(\theta_*)=C_{\rm det}\varepsilon_j^2+O(|\varepsilon_j|^3),\qquad
+C_{\rm det}=-\frac{\beta'(\theta_*)^2}{2I''(\theta_*)}>0,\\
+\beta'(\theta_*)=4\left[\frac{\log2}{L}\sin\theta_*
+ +\frac{\sin\theta_*+\theta_*\cos\theta_*}{2L^2}
+ -2\log2\,\eta\sin(L\theta_*)
+ -\frac\eta{L^3}(\sin(L\theta_*)+L\theta_*\cos(L\theta_*))\right].
+\end{gathered}
+\tag{27.14}
+$$
+
+Proof. Expand the exact expressions (27.13) as
+$I_j=I+\varepsilon_j\beta+O_{C^2}(\varepsilon_j^2)$ and use the strict
+interior maximum. The enclosure $3.22648<\theta_*<3.22650$ puts
+$\theta_*\in(\pi,3\pi/2)$ and $L\theta_*\in(2\pi,5\pi/2)$.
+Each of the four terms in brackets is negative; $I''(\theta_*)<-1.57$.
+This proves the sign analytically. Diagnostics give
+$C_{\rm det}=0.452869580025549451\ldots$.
+For $P_{\rm old}$, the physical constant-action Hellinger operator at
+$\theta_*$, and $P_{\theta_j}$ at $\theta_j$, convolution and
+$\int e^{-|\ell|/2}\,d\ell=4$ give
+
+$$
+\int (P_{\rm old}^M-P_{\theta_j}^M)\rho_0
+ =\frac U2e^{-dU/8}C_{\rm det}L^{-4j}+o(L^{-4j}),
+\qquad \frac{L^{-4j}}w\longrightarrow\infty.
+\tag{27.15}
+$$
+
+Indeed $m_j(\theta)=1-wI_j(\theta)/8+O(w^2)$; after $M$ steps the
+remainder is $O(w)=o(L^{-4j})$. The observation-optimal risk is no larger
+than the competing constant-action risk, so the old centered integrated
+difference divided by $w$ diverges. Every fixed finite source block has
+a finite limit, hence every fixed-$r$ old discounted tail diverges as
+well. At the equal prior the deterministic risk defect is also at least
+$cL^{-4j}$: the physical continuation error $O(A)$ is negligible relative
+to this rate deficit. Thus the old tail condition is false for that
+center. This preserves the preceding audit's material finding.
+

@@ -1,0 +1,9 @@
+# Finite-row Hellinger centers and physical rotor feedback sources
+
+This second continuation follows [Continuation I, §26](https://github.com/the-omega-institute/trureturing-source-theories/blob/d5ef7edc52fdf894dd1efe387d4a63070d76acb4/docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK_CONTINUATION_I.md#26-finite-total-feedback-mass-and-a-physical-growing-depth-coefficient).
+All main-manuscript and Continuation I inputs are fixed at Theory revision
+`d5ef7edc52fdf894dd1efe387d4a63070d76acb4`. Earlier numbering, authorship,
+source licenses and manuscript bytes are preserved. New mathematical
+claims have ordinary analytic proofs; their formalization remains outstanding.
+This volume uses `generic-v1` and retains its final append anchor.
+

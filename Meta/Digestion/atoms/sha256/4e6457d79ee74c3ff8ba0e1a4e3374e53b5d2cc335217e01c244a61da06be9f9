@@ -1,0 +1,47 @@
+### 27.1. The unchanged experiment and benchmark
+
+Use main Definitions 1.1–1.2 and exactly Continuation I (26.1)–(26.3).
+Write $L=1+\sqrt2$, $L'=1-\sqrt2$, $\Delta=L-L'$, $g=4\pi^2$,
+$\mu=2\sqrt2$, $r_j=L$, $\kappa=\Delta^2\log2/(gL)$,
+$K_j=\kappa L^{-2j}$, $B=3.27$, $b=B^2/(L\log2)$, and
+
+$$
+A=A_j=e^{-4\sqrt2\pi^2j},\quad w=A^2,\quad
+M=\lfloor U/w\rfloor,\quad U_j=Mw,\quad 0<U<T.
+\tag{27.1}
+$$
+
+The horizon $U$ is fixed independently of $j$. Every branch executes all
+$M$ fresh physical runs. Both actual wrapped windows, including passive
+second windows, reach the decoder. The current first window is read before
+choosing $|x_i|\le\sqrt b$. The independent seed is disclosed. Momentum,
+unwrapped trajectories and realized work stay latent. In both arms work
+is counted before the reset, with all signs and cancellations:
+
+$$
+W=\sum_{i=1}^M(x_i^2+2x_iZ_i),\quad Q=\sum_{i=1}^Mx_i^2,\qquad
+\mathbb P_0(W>0)\le\alpha,\quad\mathbb P_1(W>0)\le\alpha,
+\quad 0<\alpha\le\tfrac12.
+\tag{27.2}
+$$
+
+At $Q=0$, $W=0$ is uncharged. Equality variants require both chances to
+equal $\alpha$. These are deterministic-cap policies, distinct from the
+completed-run mean-acquisition class of §§23–25.
+
+Let $R_{\rm pass}$ be the exact passive risk. For a deterministic schedule
+$a=(x_1,\ldots,x_M)$, the momenta are unconditionally fresh standard normals
+in each arm, so $W\sim N(Q(a),4Q(a))$ if $Q(a)>0$. Put
+
+$$
+p(Q)=\Phi(\sqrt Q/2)\quad(Q>0),\qquad
+\gamma_j=\max_{Q(a)>0}\frac{R_{\rm pass}-R(a)}{p(Q(a))}.
+\tag{27.3}
+$$
+
+Main (11.3) gives the exact independent optimum
+$R_j^{\rm ind}=R_{\rm pass}-\alpha\gamma_j$ in both budget classes,
+and $\gamma_j=G_j(U_j)+O(A)$, bounded above and away from zero. Gaussian
+work after fixing an adaptive transcript will be used only as a reference
+law, never as the true conditional latent law.
+

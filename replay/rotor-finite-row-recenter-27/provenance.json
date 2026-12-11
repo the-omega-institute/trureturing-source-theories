@@ -1,0 +1,100 @@
+{
+  "theory_pin": "d5ef7edc52fdf894dd1efe387d4a63070d76acb4",
+  "repository": "the-omega-institute/trureturing-source-theories",
+  "source_blob_authority": "Explicit pinned blobs, never moving HEAD.",
+  "source_inputs": {
+    "docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK.md": {
+      "sha256": "7a50409297df96e9097609f2e858666c8291cec61c14ff5a5366e50920619a91",
+      "blob_oid": "f4832e1022606136276e7b620221dbb28c0fd690"
+    },
+    "docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK_CONTINUATION_I.md": {
+      "sha256": "df9e3fb7050fac41433a7abbc84d46b85479667bd889ff5868060f914b5f3d64",
+      "blob_oid": "2568b5be50d619690991eb8ca57a5ce3d9a4c429"
+    },
+    "replay/rotor-growing-depth-26/author/proof.txt": {
+      "sha256": "18db6a562c685eb36974d65e34199a16fe6e262f4e86b31d65c918289f590293",
+      "blob_oid": "8156a83b34294f72b521eedc02fce3a96c1da28a"
+    },
+    "replay/rotor-growing-depth-26/audit/review.txt": {
+      "sha256": "5ac0a48c2b8f52b2de8a6c0791f9b9ca06d8f73224526d0c48d94730093d89f6",
+      "blob_oid": "f26dc3fe834f75b4e1e8b5148c109922e88bd142"
+    },
+    "replay/rotor-growing-depth-26/inputs/fixed-depth-proof.txt": {
+      "sha256": "73519f15a6b727f9b4e4efadb094a1dc5adce39ebfd50cbac33f159471f1c52a",
+      "blob_oid": "91663d44dc9f0a324c99649938e4aaa176162518"
+    },
+    "skills/theory-volume-template/SKILL.md": {
+      "sha256": "bfe72fd7fcdc2b0d086bf91dedc7e3982f228169fda36de43d8addf0de081dbe",
+      "blob_oid": "5b5d7b02ae0065c773c58d8dc74e3e038002e88e"
+    },
+    "skills/theory-volume-template/APPEND.md": {
+      "sha256": "877b0871a06af1a5a5ab69c833ff3615454414685f13b746a4c6139331a06336",
+      "blob_oid": "9a01d6cc526aa46e1fb8c01050ccd02049d08049"
+    },
+    "skills/theory-volume-template/TEMPLATE.md": {
+      "sha256": "e10b6c593bca364fe2720211fdea3db131a2119f5b322bc9e8d0d40ad92acb7a",
+      "blob_oid": "656da526cfba95853485c64d5b31c9fb10d0e83f"
+    }
+  },
+  "preserved_payload": {
+    "author/proof.txt": {
+      "sha256": "472f0974672bbf05cb099e2f0e0f2c243057a178aadb1c8a84725edac6a08311",
+      "source": "rotor-finite-row-recenter/proof.txt",
+      "preserved_byte_identical": true
+    },
+    "author/check.py": {
+      "sha256": "ec487fee87cf9483ee46ede26c5d52afd46ab66942d6cb215d0304480c3869c5",
+      "source": "rotor-finite-row-recenter/check.py",
+      "preserved_byte_identical": true
+    },
+    "author/original-verification.json": {
+      "sha256": "ecabb0298a11d44c2b23e9bfb90b6210cef74fe703484d18f803232bc5f86862",
+      "source": "rotor-finite-row-recenter/verification.json",
+      "preserved_byte_identical": true
+    },
+    "audit/review.txt": {
+      "sha256": "5f17ef148301cceaf9d1baff3f6bb62128acbaf893efe1edffd5382e5fc723f9",
+      "source": "rotor-finite-row-recenter-audit/audit.txt",
+      "preserved_byte_identical": true
+    },
+    "audit/independent_check.py": {
+      "sha256": "884186cdea951949520cd0a6d97c421e89cc4717e8d36f9fb81c5eb4b41de04d",
+      "source": "rotor-finite-row-recenter-audit/independent_check.py",
+      "preserved_byte_identical": true
+    },
+    "audit/original-verification.json": {
+      "sha256": "f8fddfaf5ae45618bb9c3bc66a3fe55eb8d1703f8087dbb316b34738e102a3a1",
+      "source": "rotor-finite-row-recenter-audit/independent_check.json",
+      "preserved_byte_identical": true
+    },
+    "attributed/localization-proof.txt": {
+      "sha256": "9b6006df0d3ae99fec38d808a26fbe4730820d135abe23121d90a47b3ebe9d79",
+      "source": "rotor-centered-full-feedback/proof.txt",
+      "preserved_byte_identical": true
+    },
+    "attributed/localization-audit.txt": {
+      "sha256": "67dcf215543e569d55bbae7b76bec23dddc023e0a249e909069e2a242cddbfc5",
+      "source": "rotor-centered-full-feedback-audit/audit.txt",
+      "preserved_byte_identical": true
+    }
+  },
+  "approval": {
+    "review_file": "audit/review.txt",
+    "recommendation": "APPROVE within explicit scope; owner decides acceptance",
+    "accepted_subsets": [
+      "A: finite-row actual mass center, differentiated remainder and exact deterministic cancellation",
+      "B: exact observation-only conjugation and positive source equation with actual action timing",
+      "C: fixed-r physical source limit, measure lower inequality and conditional tail/total-mass/narrow iff",
+      "D: uniform first risk correction and O(w^2) independent equal-prior ratio gap for fixed U>0",
+      "E: retained prior localization with 1<=n<=M and the predictive 2cosh correction"
+    ],
+    "not_proved": [
+      "adaptive source-tail vanishing",
+      "full physical local density limit",
+      "unrestricted microscopic signed-work upper"
+    ],
+    "new_review_votes_in_preparation": 0
+  },
+  "transport_adapter": "check_exact.py executes preserved modules under non-main names. It overrides only repository and source pin globals for author source_checks. Separate manifest checks replace their local-path provenance functions. All mathematical functions run unchanged.",
+  "replay_scope": "Finite exact algebra and labeled high-precision diagnostics, not simulation of the physical full horizon or certification of uniform estimates."
+}

@@ -1,0 +1,165 @@
+**theorem 27.7 (Independent benchmark error).** For fixed $0<U<T$,
+there are constants $C,c,j_0>0$ such that for $j\ge j_0$,
+
+$$
+\inf_{a\ {\rm deterministic}}R(a)\ge R_H-Cw^2,\qquad
+0\le\gamma_j-\gamma_H\le Cw^2+Ce^{-c/w}\le C'w^2.
+\tag{27.27}
+$$
+
+Thus the center/passive mixture is within $C\alpha w^2=o(\alpha w)$
+of the exact independent optimum in both budget classes, uniformly in
+$0<\alpha\le1/2$. This comparison is at the equal prior, for independent
+schedules, and does not assert literal finite-row optimality of the center.
+
+Proof. We give the uniform Fourier and Edgeworth details because the
+published $O(A)$ continuation estimate cannot yield (27.27).
+The two integer vectors in (27.12) have determinant $\pm1$: the elements
+$1,L^{-1}$ form a $\mathbb Z$-basis and multiplication by $(-L)^j$ is
+unimodular. Hence $(u,v)=(m_0t+n_0y,m_{-1}t+n_{-1}y)\bmod1$ is an exact
+Haar-preserving change in the physical joint integral. It is not
+independent Haar resampling conditional on $t$. All nonretained Fourier
+terms stay in that integral.
+Under normalized frozen-action Hellinger probability, $Y=X/A$ satisfies
+
+$$
+Y=2a_{j,0}(\theta)\cos(2\pi u+\zeta_0)
+ +2a_{j,1}(\theta)\cos(2\pi v+\zeta_1)+O_{C^k}(A),\qquad
+\text{density}=1+O_{C^k}(A),
+\tag{27.28}
+$$
+
+where $a_{j,k}^2=1+\eta_{j,k}^2-2\eta_{j,k}\cos\varphi_{j,k}$.
+The weighted shell proof of (27.16) gives every fixed required $C^k$
+bound in the transformed coordinates, without treating the large original
+frequencies as bounded. Both amplitudes are bounded away from zero,
+uniformly over the entire action interval, including zero: their limiting
+attenuations are $1/2$ and $\eta<1$. Thus $\min_\theta I_j(\theta)>c>0$.
+Small charge is not small per-run information here.
+The leading phase function has exactly four nondegenerate critical
+points with uniformly invertible Hessians. A small $C^k$ perturbation
+preserves this. A partition into Morse neighborhoods and the region of
+nonzero gradient, stationary phase in the former and integration by parts
+in the latter, yields $|\mathbb E e^{isY}|\le C/(1+|s|)$ uniformly.
+Saddles, even with coincident critical values, remain nondegenerate.
+For any $\delta>0$, compactness on $\delta\le|s|\le K$ gives a strict
+modulus bound below one: equality would force $e^{isY}$ constant on an
+interval of values. Choose $K$ large by the decay estimate. Positive
+uniform variance and bounded $Y$ give the small-frequency bound. Therefore
+
+$$
+\sup_{\theta,|s|\ge\delta}|\mathbb E e^{isY}|\le\rho_\delta<1,\qquad
+|\mathbb E e^{itX}|\le e^{-cw t^2}\quad(|At|\le\delta\text{ small}).
+\tag{27.29}
+$$
+
+These statements concern independent frozen-action increments only.
+They exclude a missing lattice continuity correction; moment estimates
+alone would not do so. No symmetry of the finite-row law is assumed.
+
+Let $\kappa_q(\theta)$ be the cumulants of normalized Hellinger $X$.
+Define exact coefficient functions, with notation distinct from the
+source's minimum/maximum rates and from $e_{j,k}$,
+
+$$
+\begin{aligned}
+\mathfrak a&=(\log m_j+wI_j/8)/w^2,&
+\mathfrak b&=\kappa_1/w^2,&
+\mathfrak c&=(\kappa_2-wI_j)/w^2,\\
+\mathfrak d&=\kappa_3/w^2,&
+\mathfrak e&=\kappa_4/w^2,&
+|\kappa_5|+|\mathbb EX^5|&\le Cw^3,\quad\mathbb E|X|^6\le Cw^3.
+\end{aligned}
+\tag{27.30}
+$$
+
+All five functions and their first action derivatives are bounded
+uniformly. The shell cancellations above, the signed moment estimates
+in main (8.3) and the tilt $e^{X/2}$ prove this. In particular the possible
+$A^5$ term of the fifth signed moment is $\int(L_1-L_0)^5=0$: five unit
+vectors cannot sum to zero. The remaining terms, normalization, tilt and
+cumulant products are $O(A^6)=O(w^3)$. The absolute sixth moment follows
+from $|X|\le CA$. This improvement, also valid after differentiation,
+is essential; an absolute fifth-moment bound would not give the remainder.
+
+For an arbitrary deterministic schedule put $V=w\sum_iI_j(\theta_i)$,
+and bar the arithmetic averages of these exact coefficients. Uniformly
+over all such schedules $V$ lies in a fixed compact subset of $(0,\infty)$,
+since $Mw\to U>0$ and $\min I_j>0$. For
+$k(s)=e^{-|s|/2}$, $G(V)=\mathbb Ek(\sqrt V N)$ and $S=\sum_iX_i$,
+the exact risk is $(\prod_i m_j(\theta_i))\mathbb Ek(S)/2$. Fourier inversion
+$k(s)=(2\pi)^{-1}\int e^{its}(t^2+1/4)^{-1}\,dt$ gives the uniform expansion
+
+$$
+\begin{gathered}
+R(a)=\mathcal R(V)+w\Psi_j(V,\overline{\mathfrak a},
+ \overline{\mathfrak c},\overline{\mathfrak e})+O(w^2),\qquad
+\mathcal R(V)=\Phi(-\sqrt V/2),\\
+\Psi_j=\frac{U_je^{-V/8}}2
+ [\overline{\mathfrak a}G(V)+\overline{\mathfrak c}G'(V)
+       +(\overline{\mathfrak e}/6)G''(V)].
+\end{gathered}
+\tag{27.31}
+$$
+
+To justify the remainder despite the kink of $k$ at zero, on
+$|t|\le w^{-1/20}$ the cumulant exponent is
+
+$$
+\log\mathbb Ee^{itS}=-Vt^2/2+wU_j[
+ i\overline{\mathfrak b}t-\overline{\mathfrak c}t^2/2
+ -i\overline{\mathfrak d}t^3/6+\overline{\mathfrak e}t^4/24]
+ +O(w^2\operatorname{poly}(|t|)).
+\tag{27.32}
+$$
+
+Use (27.30) through the fifth cumulant and the absolute sixth remainder.
+Expand the exponential once; (27.29) bounds the integrated error by
+$Cw^2\operatorname{poly}(|t|)e^{-c_Ut^2}$. The odd imaginary terms integrate
+to zero at the equal prior. The mass product is
+$e^{-V/8}[1+wU_j\overline{\mathfrak a}+O(w^2)]$.
+From $w^{-1/20}$ to $\delta/A$, (27.29) makes the tails smaller than
+every power of $w$. Beyond $\delta/A$, the physical Fourier integral is
+at most $CA\rho_\delta^M$ because $(t^2+1/4)^{-1}$ is integrable; the
+Gaussian comparison tail is negligible. This proves (27.31) with a
+schedule-uniform $O(w^2)$ error. The coefficient $1/6$ follows because
+two $V$ derivatives insert $t^4/4$, whereas the fourth cumulant inserts
+$t^4/24$. The mass term contributes $\overline{\mathfrak a}G$.
+All needed derivatives of $G$ and $\Psi_j$ are bounded on the positive
+variance interval. Constants depend on fixed $U$; no uniformity as
+$U\downarrow0$ is asserted.
+
+Put $z^2=M^{-1}\sum_i|\theta_i-\theta_j|^2$ after reflecting negative
+actions. By (27.16), $U_jd_j-V$ is comparable to $z^2$, while
+$U_jd_j-V_H=O(w^2)$. Since $\mathcal R'$ is negative and bounded away
+from zero there, and the coefficient functions are uniformly $C^1$,
+
+$$
+R(a)-R_H\ge cz^2-Cwz-Cw^2\ge-C'w^2.
+\tag{27.33}
+$$
+
+Cauchy–Schwarz bounds coefficient-average differences by $C(z+w)$;
+variance differences contribute $O(z^2+w^2)$, absorbed because $z$ is
+bounded. This permits heterogeneous schedules and exceptional actions,
+rather than assuming every action close to the center.
+For the ratio, product KL to passivity and Pinsker give
+$|R_{\rm pass}-R(a)|\le C\sqrt{wQ(a)}$. The center has positive limiting
+gain and $Q_H\ge c/w$, so every schedule with ratio at least $\gamma_H$
+also has $Q\ge c/w$, using $p(Q)\ge1/2$. Thus small or zero actions
+create no omitted maximizing regime. The ratio extends continuously
+by zero at $Q=0$ and has a positive maximizer on the compact schedule set.
+For both that maximizer and the center,
+$1-p(Q)\le Ce^{-c/w}$. Combine with (27.33) to obtain (27.27).
+Since $\alpha/p(Q_H)\le1$, the feasible mixture saturates both chances
+with no $\alpha$-independent additive error.
+
+Minimizing mass alone would not prove this comparison. For example,
+the auxiliary three-outcome channels
+$p_0^A=(81,9,10)/100$, $p_1^A=(9,81,10)/100$ and
+$p_0^B=(64,1,35)/100$, $p_1^B=(1,64,35)/100$ have masses $.64,.51$ but
+equal-prior risks $.14,.185$. Give both actions $Q=1$ and independent
+latent work $1+2Z$; their work denominators coincide. This is a finite
+positive-channel warning, not a rotor counterexample or a strict rotor
+gap coefficient. The physical estimate (27.27) supplies the required link.
+

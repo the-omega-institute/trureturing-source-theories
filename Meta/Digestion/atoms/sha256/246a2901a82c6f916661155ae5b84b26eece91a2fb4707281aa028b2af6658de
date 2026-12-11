@@ -1,0 +1,7 @@
+### 27.6. An auditable independent comparison through the first correction
+
+Let $a_H$ repeat $\widehat x_j$, and write $Q_H=M\widehat x_j^2$,
+$R_H=R(a_H)$ and $\gamma_H=(R_{\rm pass}-R_H)/p(Q_H)$.
+The disclosed mixture of $a_H$ and passivity with mass $\alpha/p(Q_H)$
+is physically feasible and saturates both actual work chances exactly.
+

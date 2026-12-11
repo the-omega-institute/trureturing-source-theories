@@ -1,0 +1,158 @@
+{
+  "PASS": true,
+  "exact_shell_algebra": {
+    "fractional_power_cases": [
+      {
+        "A2": "125/48",
+        "A4": "2375917/2257920",
+        "mgf_argument": "-2"
+      },
+      {
+        "A2": "25/48",
+        "A4": "12052811/33868800",
+        "mgf_argument": "-1"
+      },
+      {
+        "A2": "0",
+        "A4": "0",
+        "mgf_argument": "-1/2"
+      },
+      {
+        "A2": "-25/144",
+        "A4": "-8641757/33868800",
+        "mgf_argument": "0"
+      },
+      {
+        "A2": "-125/1296",
+        "A4": "-292839619/1646023680",
+        "mgf_argument": "1/3"
+      },
+      {
+        "A2": "0",
+        "A4": "0",
+        "mgf_argument": "1/2"
+      },
+      {
+        "A2": "25/48",
+        "A4": "16248377/11289600",
+        "mgf_argument": "1"
+      },
+      {
+        "A2": "125/48",
+        "A4": "80512391/6773760",
+        "mgf_argument": "2"
+      }
+    ],
+    "odd_Haar_moments_zero": [
+      1,
+      3,
+      5
+    ],
+    "scope": "Exact rational shell algebra; no author code and no physical-channel replacement.",
+    "variance": "25/18"
+  },
+  "input_sha256": {
+    "docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK.md": "7a50409297df96e9097609f2e858666c8291cec61c14ff5a5366e50920619a91",
+    "docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK_CONTINUATION_I.md": "df9e3fb7050fac41433a7abbc84d46b85479667bd889ff5868060f914b5f3d64",
+    "replay/rotor-growing-depth-26/audit/review.txt": "5ac0a48c2b8f52b2de8a6c0791f9b9ca06d8f73224526d0c48d94730093d89f6",
+    "replay/rotor-growing-depth-26/author/proof.txt": "18db6a562c685eb36974d65e34199a16fe6e262f4e86b31d65c918289f590293",
+    "replay/rotor-growing-depth-26/inputs/fixed-depth-proof.txt": "73519f15a6b727f9b4e4efadb094a1dc5adce39ebfd50cbac33f159471f1c52a",
+    "rotor-centered-full-feedback-audit/audit.txt": "67dcf215543e569d55bbae7b76bec23dddc023e0a249e909069e2a242cddbfc5",
+    "rotor-finite-row-recenter/proof.txt": "472f0974672bbf05cb099e2f0e0f2c243057a178aadb1c8a84725edac6a08311"
+  },
+  "integer_detuning": {
+    "C_det": "0.4528695800255494507086793",
+    "I_second": "-1.96633282251466886025773",
+    "beta_prime": "-1.334535364479091917113805",
+    "detuning": [
+      {
+        "j": 4,
+        "rate_deficit_over_eps_squared": "0.453064125167108678252"
+      },
+      {
+        "j": 5,
+        "rate_deficit_over_eps_squared": "0.452836203870416645646"
+      },
+      {
+        "j": 8,
+        "rate_deficit_over_eps_squared": "0.4528697485981546607093"
+      },
+      {
+        "j": 9,
+        "rate_deficit_over_eps_squared": "0.4528695511030647705492"
+      },
+      {
+        "j": 12,
+        "rate_deficit_over_eps_squared": "0.452869580171626333226"
+      }
+    ],
+    "integer_bases_checked": 20,
+    "theta_star": "3.226489345077549900301775"
+  },
+  "limitations": [
+    "Finite diagnostics do not prove the uniform Morse/Fourier estimates; audit.txt gives the analytic derivation.",
+    "No policy supremum, full-row experiment, feedback-tail vanishing, or local full-feedback density limit is computed.",
+    "No repository mutation, Lean, external post, Pro query, or delegation."
+  ],
+  "physical_mass": {
+    "A": "3.20541754932079776e-49",
+    "Newton_shift_over_w": "-0.5891917824191383876647",
+    "cases": [
+      {
+        "mass_C2_residuals_over_w2": [
+          "-0.308793813737605313",
+          "-1.35032425010598386e-258",
+          "-0.0314580423080810742"
+        ],
+        "theta": "0.0"
+      },
+      {
+        "mass_C2_residuals_over_w2": [
+          "-0.465071681467335543",
+          "0.147311558833671493",
+          "0.0661750859195194255"
+        ],
+        "theta": "3.206562005603346438366"
+      },
+      {
+        "mass_C2_residuals_over_w2": [
+          "-0.455614919468464648",
+          "0.150490376428009515",
+          "0.0340301567606698156"
+        ],
+        "theta": "3.27"
+      }
+    ],
+    "mass_improvement_over_w3": "0.04339737996007633895366",
+    "physical_j": 2,
+    "retained_squared_lengths": [
+      1,
+      2,
+      4
+    ],
+    "scope": "High precision finite Fourier/quadrature diagnostics, not a certified exact argmin or full physical-horizon simulation.",
+    "torus_grid": [
+      16,
+      16
+    ]
+  },
+  "risk_correction": {
+    "Gaussian_exact_normalization": true,
+    "diagnostics": [
+      {
+        "risk_remainder_over_w2": "0.00011260264073399126866",
+        "w": "0.01"
+      },
+      {
+        "risk_remainder_over_w2": "0.00011257990586937228721",
+        "w": "0.001"
+      },
+      {
+        "risk_remainder_over_w2": "0.00011257763299958384362",
+        "w": "0.0001"
+      }
+    ],
+    "square_completion": true
+  },
+  "theory_pin": "d5ef7edc52fdf894dd1efe387d4a63070d76acb4"
+}

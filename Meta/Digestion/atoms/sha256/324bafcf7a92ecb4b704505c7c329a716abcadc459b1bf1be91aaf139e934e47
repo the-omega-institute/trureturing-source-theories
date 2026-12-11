@@ -1,0 +1,35 @@
+**proposition 27.5 (Conjugation and positive physical source equation).**
+Set $\rho_0(\ell)=e^{-|\ell|/2}$, $\rho_n=T_j\rho_{n-1}$,
+$\widehat\rho_n=\widehat P^n\rho_0$,
+$\delta_n=\widehat\rho_n-\rho_n$ and
+$e_{j,k}=\widehat P\rho_{k-1}-T_j\rho_{k-1}\ge0$. Then the exact
+observation-only Bayes risk with $n$ runs left is
+$\rho_n(\ell)/[2\cosh(\ell/2)]$, and at every finite row and horizon
+
+$$
+\delta_M=\sum_{k=1}^M\widehat P^{M-k}e_{j,k},\qquad
+\int\delta_M\,d\ell=
+ \sum_{k=1}^M\widehat m_j^{M-k}\|e_{j,k}\|_1.
+\tag{27.19}
+$$
+
+Proof. With $q_\ell=(p_0+e^\ell p_1)/(1+e^\ell)$, the exact predictive
+identity, including the audit's factor of two, is
+
+$$
+\frac{q_\ell(y)}{2\cosh((\ell+X)/2)}
+ =\frac{\sqrt{p_0(y)p_1(y)}}{2\cosh(\ell/2)}.
+\tag{27.20}
+$$
+
+Freshness reduces this observation-only problem to posterior odds; it
+does not reduce the priced-work state to odds alone. Compact continuous
+kernels give measurable minimizers or dense-menu limits. The action
+selection graph introduces no likelihood factor. Every conditional $H$
+preserves $e^{\ell/2}$ and $e^{-\ell/2}$. Since $|X|\le C_XA$, beyond
+$|\ell|\le nC_XA$ no $n$-step path changes decision sign, and the harmonics
+make every action give $\rho_0$ there. Thus $\delta_n$ and $e_{j,n}$ are
+continuous, integrable, supported in this band. Subtraction gives
+$\delta_n=\widehat P\delta_{n-1}+e_{j,n}$; iterate and apply Tonelli and
+the mass identity. No fixed-depth approximation enters (27.19).
+

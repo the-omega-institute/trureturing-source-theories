@@ -1,0 +1,412 @@
+INDEPENDENT REVIEW: FINITE-ROW PHYSICAL ROTOR RECENTERING
+2026-12-12. Review recommendation: APPROVE, within the explicit scope below.
+The owner decides acceptance. No publication or formal acceptance is made here.
+
+The proposed proof's recentering, uniform equal-prior deterministic risk
+expansion, and O(w^2) independent gain/cost-ratio comparison check out.
+In particular, I find no missing small-action or lattice qualification in
+Theorem 5.1 for this fixed-positive-U, exact-tie, two-window experiment.
+This recommendation does not accept feedback-tail vanishing, a local limit
+for the complete feedback difference, or an unrestricted microscopic
+signed-work upper; the author explicitly leaves all three outstanding.
+
+1. IMMUTABLE INPUTS AND EXPLICIT ACCEPTANCE SUBSETS
+
+The authoritative Theory revision for this review is exactly
+  d5ef7edc52fdf894dd1efe387d4a63070d76acb4.
+All repository blob reads used this revision, GIT_NO_LAZY_FETCH=1 and
+GIT_OPTIONAL_LOCKS=0. The author's older pin 432baf5... is not this
+review's authority. Its four cited Theory input hashes agree with the
+corresponding blobs at the requested d5ef7ed... pin:
+  Main ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK.md:
+    7a50409297df96e9097609f2e858666c8291cec61c14ff5a5366e50920619a91
+  Continuation ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK_CONTINUATION_I.md:
+    df9e3fb7050fac41433a7abbc84d46b85479667bd889ff5868060f914b5f3d64
+  replay/rotor-growing-depth-26/author/proof.txt:
+    18db6a562c685eb36974d65e34199a16fe6e262f4e86b31d65c918289f590293
+  replay/rotor-growing-depth-26/audit/review.txt:
+    5ac0a48c2b8f52b2de8a6c0791f9b9ca06d8f73224526d0c48d94730093d89f6
+The preserved fixed-depth input has SHA256
+    73519f15a6b727f9b4e4efadb094a1dc5adce39ebfd50cbac33f159471f1c52a.
+Reviewed sibling proof.txt SHA256:
+    472f0974672bbf05cb099e2f0e0f2c243057a178aadb1c8a84725edac6a08311.
+Prior rotor-centered-full-feedback-audit/audit.txt SHA256:
+    67dcf215543e569d55bbae7b76bec23dddc023e0a249e909069e2a242cddbfc5.
+
+The following are separately identifiable acceptance subsets; no proof
+failure forces their separation in this review:
+  A. proof.txt 64-145, 183-203: actual finite-row mass minimizer,
+     differentiated O_C2(w^2) estimate, detuning calculation and exact
+     integrated cancellation/optimality among independent schedules.
+  B. 147-181: exact observation-only conjugation and positive source
+     decomposition, with the infimum after the actual first window.
+  C. 205-269: fixed-r physical propagated-source limit, measure lower
+     inequality, and conditional equivalence of tail vanishing, total
+     mass convergence and finite-measure narrow convergence.
+  D. 271-445: uniform first risk correction and Theorem 5.1, including
+     the O(w^2) ratio gap and O(alpha w^2) feasible independent gap,
+     for fixed U>0 and 0<alpha<=1/2, in both budget classes.
+  E. 447-544: retained localization, relative to the already audited
+     physical continuation/work inputs, with 1<=n<=M in (A5).
+Subset E is retained prior work, not a new localization theorem here.
+Subset C asserts an iff, not that any of its equivalent conditions holds.
+Subset D compares independent schedules at the equal prior only. None of
+these subsets states that the mass minimizer is the exact Bayes/work
+optimizer, or proves the unrestricted feedback upper.
+
+2. RE-DERIVATION OF THE DIFFERENTIATED PHYSICAL FOURIER REMAINDER
+
+Use the original lattice map z=(-L)^j(n-mL), and write
+  z=a+b' L^(-1),  r=a^2+(b')^2.
+At the exact tie q_L(z)=mu r. For each physical integer frequency the
+joint frozen-action Fourier coefficient is exactly
+  A^r exp[-g h K_j m n - 2 pi i h sqrt(K_j) n x].             (R1)
+Here the reset coefficient has no additional factor. The inverse map
+gives sqrt(K_j)(|m|+|n|)<=C sqrt(r), uniformly in j. Consequently any
+fixed number of action derivatives contributes at most a polynomial
+in r, and the cross-covariance correction is bounded by exp(Cr).
+The same holds for derivatives in the two retained phase coordinates.
+Summing (CA)^r with these weights gives uniformly
+  f_h=1+A L_h+A^2 S_h+O_Ck(A^4),                            (R2)
+where L_h uses the four unit vectors and S_h the four diagonals.
+For this paragraph Ck can include action and torus derivatives of any
+fixed required order. There is no squared-length-three shell.
+
+All densities are bounded away from zero for large j. Composition with
+the logarithm and square root therefore preserves these estimates.
+Put D=L_1-L_0 and use normalized joint Haar integration. Normalization
+eliminates all integrated terms linear in f_h-1. Direct expansion yields
+  integral sqrt(f_0 f_1)=1-A^2 integral D^2/8+O_C2(A^4).
+The possible order-A^3 terms have Fourier supports consisting of three
+unit vectors, or one unit and one diagonal. Neither can sum to zero.
+Their zero integrals remain zero under action differentiation: derivatives
+change coefficients, not supports. Parseval gives integral D^2=I_j(theta)
+with exactly the finite-row attenuations and phases in (7.1). Thus
+  m_j(theta)=1-w I_j(theta)/8+O_C2(w^2).                    (R3)
+The differentiated remainder used in the proposed proof is justified;
+it is stronger than merely differentiating an undifferentiated big-O.
+
+For a constant action, p_1^x/p_0^x=f_1^x/f_0^x since the common first
+marginal cancels. Also m1(t)sqrt(p_0^x p_1^x)=sqrt(f_0^x f_1^x).
+Thus (R1)-(R3) concern the actual wrapped observation channel. No first
+window has been discarded. The unimodular torus change below is used
+only in joint frozen-action integrals, not in the feedback conditional
+kernel at a fixed first-window value.
+
+3. ACTUAL MASS CENTER AND THE OLD DETERMINISTIC OBSTRUCTION
+
+The physical action interval is compact; m_j is positive, continuous and
+even under (t,y,x)->(-t,-y,-x). Minimizers exist. The same reflection
+preserves the entire normalized Hellinger likelihood-increment law.
+
+The pinned limiting variance certificate supplies a unique positive
+interior theta_* and strict negative curvature there, with a global
+gap away from it. The exact finite-row rate converges in C^2, so it has
+a unique nonnegative maximizer theta_j for all sufficiently large j,
+and uniformly on [0,B]
+  c|theta-theta_j|^2 <= d_j-I_j(theta)
+                         <= C|theta-theta_j|^2.             (R4)
+The lower bound uses local curvature and compactness away from theta_j;
+the upper bound uses the interior critical point and bounded curvature.
+
+Equation (R3) first localizes every mass minimizer near theta_* and then
+gives m_j''>=c w there. It proves eventual uniqueness on [0,B] and
+  thetahat_j-theta_j=O(w),
+  d_j-I_j(thetahat_j)=O(w^2),
+  0<=m_j(theta_j)-m_j(thetahat_j)<=Cw^3.                    (R5)
+Only the two signs remain on the original symmetric action interval.
+The definition is an actual finite-row argmin, not a rate surrogate.
+
+Independent reconstruction of the original integer frequencies confirms
+the two exact attenuation/phase formulas in proof.txt 85-89. Expanding
+them in eps=(-1)^j L^(-2j) gives the stated beta', with all four terms
+negative at the certified theta_* enclosure. Thus
+  C_det=-beta'(theta_*)^2/[2I''(theta_*)]>0,
+  d_j-I_j(theta_*)=C_det eps^2+O(|eps|^3).
+The independently recomputed values agree:
+  theta_* = 3.226489345077549900...,
+  beta'   = -1.334535364479091917...,
+  I''     = -1.966332822514668860...,
+  C_det   = 0.452869580025549451....
+
+For every deterministic schedule, convolution and integral rho_0=4 give
+  integral P_{x_1}...P_{x_M}rho_0 =4 product_i m_j(x_i)
+                                  >=4 mhat_j^M.            (R6)
+Disclosed mixtures preserve this integrated inequality. It does not
+order risks pointwise or select the exact optimizer at a fixed prior.
+
+For the old constant theta_* center, w=o(eps^2), and (R3)-(R5) imply
+  4(mold^M-mhat^M)
+   =(U/2)e^(-dU/8) C_det eps^2+o(eps^2).                   (R7)
+The accumulated O(w^2) one-step error is O(w), negligible here. Equation
+(R7) agrees with the prior audit's positive obstruction and with (3.3).
+The correction removes that obstruction without altering the prior
+finding or claiming that all remaining feedback tails vanish.
+
+4. UNIFORM NONLATTICE ESTIMATES, INCLUDING ZERO AND SMALL ACTIONS
+
+The two retained frequencies form a Z-basis: multiplication by the
+quadratic unit and the map (m,n)->n-mL are unimodular. Their determinant
+is +/-1. Consequently (u,v)=(m_0t+n_0y,m_-1t+n_-1y) mod 1 is an EXACT
+Haar-preserving torus automorphism for joint integrals.
+
+For Y=X/A under normalized joint Hellinger probability, (R2) yields
+  Y=D_j(theta,u,v)+O_Ck(A),  density=1+O_Ck(A),              (R8)
+  D_j=2a_0 cos(2pi u+zeta_0)+2a_1 cos(2pi v+zeta_1),
+  a_k=|eta_{j,k} exp(-i phase_{j,k})-1|.
+Both a_k have a positive lower bound uniformly for ALL allowed actions,
+including theta=0: a_k>=1-eta_{j,k}, and the attenuations tend to 1/2
+and 2^(-L^2), strictly below one. This is covariance discrimination even
+without a kick. In particular min I_j stays positive. Small charge is
+not small per-run information in this experiment.
+
+The leading D_j has exactly four critical points; their Hessians have
+uniformly nonzero eigenvalues. Uniform Ck perturbation in (R8) preserves
+this structure. A partition into Morse neighborhoods and a region of
+uniformly nonzero gradient gives stationary-phase decay in dimension two,
+  |E exp(isY)|<=C/(1+|s|).                                 (R9)
+Saddles cause no missing logarithmic factor in this oscillatory bound.
+Even when the two saddle values coincide, their individual Hessians stay
+nondegenerate; distinct critical VALUES are unnecessary.
+
+On delta<=|s|<=K the limiting characteristic function is continuous in
+(theta,s) and has modulus <1, since D_theta has interval support. Compactness,
+uniform convergence from (R8), and (R9) then give
+  sup_theta sup_|s|>=delta |E exp(isY)|<=rho_delta<1.        (R10)
+The positive uniform variance and bounded Y also give for small delta
+  |E exp(itX)|<=exp(-c w t^2), |At|<=delta.                 (R11)
+One can derive this from |chi(s)|^2=E cos(s(Y-Y')) directly, without
+assuming the finite-row Hellinger law is symmetric or centered.
+
+These are bounds for independent frozen-action increments. They are not
+asserted for a feedback path after conditioning on its first windows.
+The proof uses them only where independence is valid. The irrational
+two-mode ratio at fixed first window has a separate fixed-depth role
+explained in section 7 below.
+
+5. THE UNIFORM FIRST RISK CORRECTION
+
+Let k(s)=exp(-|s|/2). Under normalized one-step Hellinger probability,
+the physical shell expansion and normalization imply, with first action
+derivatives controlled,
+  log m=-wI_j/8+O(w^2),
+  kappa_1=O(w^2),  kappa_2=wI_j+O(w^2),
+  kappa_3=O(w^2),  kappa_4=O(w^2),
+  kappa_5=O(w^3),  E|X|^6=O(w^3).                         (R12)
+For example the A^2 terms in integral sqrt(f0 f1) log(f1/f0)
+cancel algebraically; all possible A^3 integrals vanish by the same
+supports as in (R3). The A^5 term of the fifth signed moment is
+integral D^5=0. Five unit vectors cannot sum to zero. The remaining
+terms are O(A^6), including normalization, tilting and cumulant products.
+This supplies the fifth-cumulant improvement needed for a second-order
+remainder after M=O(1/w) steps. An absolute fifth-moment estimate alone
+would not suffice.
+
+Use the proof's exact bounded C^1 coefficients a,b,c,d,e for these
+cumulants; in this paragraph c and d are coefficients, not the source's
+minimum and maximum information rates. For an arbitrary deterministic
+schedule define V=w sum I_j(theta_i). Since min I_j>0 and Mw->U>0,
+V stays in a fixed compact subset of (0,infinity), independently of the
+schedule, its charge and its small or zero actions.
+
+The exact equal-prior risk is
+  (product m_i)/2 * E k(sum X_i),
+where the X_i are independent normalized Hellinger increments. The
+Fourier transform of k is 1/(t^2+1/4). Summing the cumulants in (R12)
+gives on |t|<=w^(-1/20)
+  log E exp(it sum X_i)
+   =-Vt^2/2+wU_j[i bbar t-cbar t^2/2-i dbar t^3/6
+                              +ebar t^4/24]+O(w^2 poly(|t|)).
+The remainder uses kappa_5 and the absolute sixth moment in (R12).
+Expanding the exponential once is legitimate on this range; the error
+is bounded by Cw^2 poly(|t|) exp(-c_U t^2), using (R11).
+Between w^(-1/20) and delta/A, (R11) makes the integrals smaller than
+every power of w. Beyond delta/A, (R10) bounds the physical Fourier
+integral by C A rho_delta^M. The Gaussian comparison tail is negligible.
+Thus the non-smoothness of k at zero causes no lost order: its exact
+integrable Fourier representation is used throughout.
+
+The terms containing bbar and dbar are odd imaginary functions; they
+integrate to zero at the equal prior. For G(V)=E k(sqrt(V)N),
+  R(a)=Phi(-sqrt(V)/2)+w Psi_j(V,abar,cbar,ebar)+O(w^2),
+  Psi_j=U_j e^(-V/8)/2
+          [abar G(V)+cbar G'(V)+(ebar/6)G''(V)].            (R13)
+The factor 1/6 is correct: differentiating twice in V inserts t^4/4,
+whereas the fourth cumulant inserts t^4/24. The mass factor contributes
+abar G. All estimates are uniform over the schedules of this row;
+the constants depend on the fixed positive horizon and design.
+No assertion uniform as U tends to zero is justified or needed.
+
+6. OPTIMIZATION AND THE ACTUAL SIGNED-WORK RATIO
+
+Put z^2=M^(-1)sum |theta_i-theta_j|^2. By (R4)-(R5), the variance
+deficit relative to U_j d_j is comparable to z^2, and the center loses
+only O(w^2) variance. R'(V) is negative and bounded away from zero on
+the relevant compact interval. The exact coefficient functions in
+(R13) have uniformly bounded first derivatives, so Cauchy--Schwarz gives
+  R(a)-R_H >= c z^2-Cw z-Cw^2 >=-C' w^2.                  (R14)
+The estimates for Psi also contain O(z^2+w^2); since z is uniformly
+bounded, this is absorbed by O(z+w). Reflection handles all negative
+actions. This argument permits heterogeneous schedules and exceptional
+actions; it does not assume beforehand that every action is near the
+center. This proves the first inequality in (5.1).
+
+For a deterministic schedule and Q>0, the physical pre-impulse momenta
+are fresh standard normals and actions are fixed without reading them
+or their correlated first windows. UNCONDITIONALLY in each arm,
+  W~N(Q,4Q),  p(Q)=Phi(sqrt(Q)/2).
+This is valid with all observations retained and work counted before
+the reset. It is not a conditional statement given those observations.
+At Q=0, W=0 and the schedule is genuinely passive.
+
+Product KL to passivity and Pinsker give |Rpass-R(a)|<=C sqrt(wQ).
+The repeated center has a fixed positive limiting gain G(U), and its
+Q_H>=c/w. Since p(Q)>=1/2 for Q>0, every ratio maximizer with a ratio
+at least gamma_H must also have Q>=c/w. Thus very small actions do not
+create an omitted maximizing-ratio regime. The gain/cost ratio tends
+to zero as Q decreases to zero, despite the discontinuity between
+p(0)=0 and lim_{Q down to 0}p(Q)=1/2. Extending that ratio by zero
+makes it continuous there and gives a positive maximizer on the compact
+schedule set.
+
+For the maximizer and for the center, 1-p(Q)<=C exp(-c/w). Applying
+(R14) and comparing the two denominators yields exactly
+  0<=gamma_j-gamma_H<=Cw^2+C exp(-c/w)<=C' w^2.             (R15)
+The center/passive disclosed mixture of mass alpha/p(Q_H) is feasible
+for every 0<alpha<=1/2 and has BOTH actual work chances exactly alpha.
+Its risk minus the exact independent optimum is
+  alpha(gamma_j-gamma_H)<=C alpha w^2=o(alpha w).
+The same ratio argument gives the independent optimum for inequalities
+and equalities. No alpha-independent additive error has entered.
+
+The auxiliary finite-channel warning in proof.txt 424-445 is correct:
+m_A=.64, m_B=.51 but R_A=.14<R_B=.185, with equal work denominators.
+It refutes a general structural equality claim; it does not contradict
+the rotor-specific bound (R15). Literal finite-row equality of gamma_H
+and gamma_j is neither proved nor required.
+
+7. FINITE-r PHYSICAL SOURCES AND THE EXACT TAIL STATEMENTS
+
+The common first marginal cancels from the likelihood ratio. The exact
+predictive conjugation is
+  q_ell(y)/(2cosh((ell+X)/2))
+       =sqrt(p0 p1)/(2cosh(ell/2)).
+With rho_0=exp(-|ell|/2), the Bayes risk is rho_n/(2cosh(ell/2)).
+The infimum in T is inside the first-window average and outside the
+second-window integral, as required by the actual timing of the kick.
+Both exponential harmonics are preserved by every conditional H kernel.
+
+Because the repeated center is an available action,
+  e_jk=Phat rho_(k-1)-T rho_(k-1)>=0,
+  delta_M=sum_{k=1}^M Phat^(M-k)e_jk,
+  integral delta_M=sum mhat^(M-k)||e_jk||_1.                (R16)
+These are exact finite-row identities. The sources are continuous and
+supported in |ell|<=k C_X A: beyond this interval no admissible likelihood
+path changes the decision sign, and the harmonics make every action
+give the same rho_0. Positivity justifies the integrated sum by Tonelli.
+
+For fixed k, the CONDITIONAL phase limit is needed, not just the joint
+torus automorphism. The actual second frequencies satisfy
+n_-1/n_0->-L. Every fixed nonzero integer combination a n_0+b n_-1
+is eventually nonzero. Finite Fourier approximation therefore makes
+the leading two phases asymptotically Haar at every fixed first window,
+uniformly in its translation and in compact continuous test families.
+The physical conditional density is the joint density divided by its
+common first marginal; all omitted terms tend uniformly to zero after
+scaling X by A. This justifies the cited fixed-depth Bellman induction
+with the original after-first-window control timing.
+
+As thetahat_j->theta_*, that induction gives
+  rho_0(As)-rho_k(As)=A V_k(s)+o_k(A),
+  e_jk(As)/A -> e_k(s),  ||e_jk||_1/w -> J_k-J_(k-1).       (R17)
+The error is uniform on a common compact support for each FIXED k.
+The factor is A, not A/2: the latter belongs to risk. No convergence
+rate for the center relative to A is needed at this fixed depth.
+
+Under normalized Phat, mean X=O(w^2), variance X=wI_j(thetahat_j)+O(w^2),
+and |X|<=C A. For each fixed k, bounded triangular-array increments
+give sum_{i=1}^{M-k} X_i=>N(0,dU), while
+mhat^(M-k)->exp(-dU/8). Propagating source DENSITIES as measures reflects
+the increments. The limiting Gaussian is centered, so its reflection
+is identical. The scaled source in (R17) concentrates at ell=0.
+Combining these facts against bounded continuous tests, including 1,
+gives for every fixed r
+  (1/w)sum_{k=1}^r Phat^(M-k)e_jk(ell)dell
+     => exp(-dU/8)J_r phi_{dU}(ell)dell.                    (R18)
+This is an actual physical long propagator applied to fixed sources;
+no ideal kernel is iterated for M steps.
+
+For the nonnegative discounted tail T_jr in the proof, (R16) is exactly
+  S_j=S_jr+T_jr, with S_jr->exp(-dU/8)J_r.
+It follows that the following three assertions are equivalent:
+  lim_{r->infinity}limsup_{j->infinity}T_jr=0;
+  S_j->exp(-dU/8)J_infinity;
+  delta_M(ell)dell/w converges narrowly on C_b(R) to
+       exp(-dU/8)J_infinity phi_{dU}(ell)dell.
+The last implication to total mass uses the test 1. For the converse,
+the omitted bounded-test integral is at most ||psi||_infinity T_jr.
+Vague convergence alone would not suffice. Positivity and (R18) also
+give the displayed liminf measure inequality, by taking j to infinity
+at fixed r before taking r to infinity.
+
+None of these arguments proves tail vanishing. Even narrow convergence
+with the correct total mass does not evaluate a density at zero: a
+continuous bump with vanishing mass can retain positive height there.
+The ideal comparator's L1 profile survives the change ell=A sqrt(M)z,
+but it remains an analytic comparator. If a separate full physical
+local limit were proved, the conversion at zero would divide by two,
+giving exp(-dU/8)J_infinity/[2sqrt(2pi dU)]=K_infinity(U).
+
+8. RETAINED LOCALIZATION AND REMAINING BOUNDARY
+
+The prior audit's localization is retained with its two editorial
+corrections: the predictive denominator contains 2cosh, and (A5) uses
+1<=n<=M. I checked that the new mass center does not enter that argument:
+it continues to use the exact gamma_j and the original two arm costs.
+The conditional Gaussian work is a reference law only; the physical
+latent product tilt retains the current first-window dependence.
+The erasure event E has equal armwise mass under original and erased
+laws and the laws agree on E^c, preserving the linear rare factor in
+conditional Pinsker. The small-charge negative term is retained.
+The strict opportunity deficit uses fixed U<T. Odds imbalance is
+transported through the Lipschitz two-density expression, not through
+log odds at small densities. Both armwise constraints are used in the
+saturation corollaries. These aspects agree with the prior audit.
+
+Localization errors of order alpha A sqrt(log(1/A)) and its exceptional
+mass remain much larger than alpha w. The new O(alpha w^2) INDEPENDENT
+benchmark correction cannot repair an arbitrary-feedback work transfer.
+No claimed physical cross-domain conclusion beyond the rotor follows.
+
+9. INDEPENDENT CHECKS, EVIDENCE LIMITS, AND HYGIENE
+
+independent_check.py was newly written here and executed with python3 -B.
+It imports or executes no author program. independent_check.json records
+the actual successful output, including:
+  * exact integer bases and exact-frequency/closed-form comparisons for
+    rows 1-20; detuning diagnostics on both parities;
+  * exact rational fractional-power Fourier-shell algebra through degree
+    six, verifying odd cancellations and the leading Hellinger mgf;
+  * 350-digit diagnostics using ACTUAL row-2 Fourier coefficients with
+    squared-length shells 1,2,4 and a 16x16 torus quadrature;
+  * Gaussian exact-risk normalization for (R13) and rational square
+    completion for (R14).
+The row-2 mass derivative diagnostics give bounded C2 residuals divided
+by w^2 at zero, the rate stationary point and the action cap. At the
+rate maximizer theta_2=3.206562005603346438..., they give
+  proposed Newton displacement / w = -0.589191782419138387...,
+  mass improvement / w^3 = 0.043397379960076339....
+These are finite Fourier/quadrature diagnostics, not certified exact
+physical argmin values. Infinite-series bounds, stationary phase,
+uniform risk expansion and the optimization over all schedules are
+analytic arguments in this audit, not conclusions inferred from a grid.
+No astronomical physical horizon or policy supremum was simulated.
+
+No worktree was created; no repository files or Git state were edited;
+no Lean/build, download, external post, Pro query, or delegation was used.
+Writes are confined to this authorized audit directory and the explicit
+runner attempt files. No background job or disposable build product is
+left running. The audit, checker and successful output are retained as
+requested evidence; no source/evidence files were removed. The runner's
+result envelope and sentinel are published by temporary-file atomic
+renames after the durable evidence is complete.

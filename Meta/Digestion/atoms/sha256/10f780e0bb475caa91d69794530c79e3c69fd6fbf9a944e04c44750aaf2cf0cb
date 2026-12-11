@@ -1,0 +1,18 @@
+### 27.4. Exact all-horizon physical sources
+
+For bounded $f$ define the original conditional and averaged operators
+
+$$
+\begin{aligned}
+H_j^{t,x}f(\ell)&=\int\sqrt{p_0^xp_1^x}\,
+ f(\ell+X)\,dy,\quad X=\log(p_1^x/p_0^x),\\
+T_jf(\ell)&=\int m_{1,j}(t)\inf_{|x|\le\sqrt b}H_j^{t,x}f(\ell)\,dt,
+&\widehat P f(\ell)&=\int m_{1,j}(t)H_j^{t,\widehat x_j}f(\ell)\,dt.
+\end{aligned}
+\tag{27.18}
+$$
+
+The infimum is after $t$ and before $y$. The translation-invariant
+$\widehat P$ has mass $\widehat m_j$, not one. It is the exact physical
+subprobability operator; it adds no observation or Gaussian replacement.
+
