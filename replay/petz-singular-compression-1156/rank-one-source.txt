@@ -1,0 +1,88 @@
+Physical obstruction to the span of the nonzero weighted singular vectors
+
+Let R have basis |b>,|r>. Decompose the environment as Ce_0 plus a
+finite-dimensional space H. Choose a positive definite A on E that
+preserves Ce_0 and H, a nonzero u in H and c>0. Put
+
+    H_t = [[A, t u e_0*], [t e_0 u*, t c e_0 e_0*]],
+    sigma_t = H_t^2/Z_t,  Z_t=Tr H_t^2,
+    rho = |r,e_0><r,e_0|,  M=||u||^2+c^2.
+
+The Schur condition c>t<u,A^(-1)u> makes H_t positive on its
+support for all sufficiently small t>0. Its kernel is confined to
+the rare copy of H, so the physical pure source is supported.
+The off-diagonal retained marginal of sigma_t is zero because
+<e_0,u>=<e_0,A u>=0. Its rare population is t^2 M/Z_t.
+Therefore W=(Z_t/(t^2 M)) |r><r| tensor I, and the weighted amplitude
+S=W^(1/2)sqrt(sigma_t) has exactly one nonzero singular value, one.
+Its left and right directions are, respectively,
+
+    |r,e_0>,  v=(|b,u>+c|r,e_0>)/sqrt(M).
+
+The ordinary Petz return is |v><v| and e=2||u||/sqrt(M).
+The positive Helstrom vector lies in the span of these two vectors.
+The environmental coefficients of the source, the Helstrom vector,
+and all nonzero left and right singular vectors together span
+exactly K=span{e_0,u}. Use the physical keep-plus-flag channel preserving
+K and compressing its complement to a separate flag by partial trace.
+Both retained marginals are unchanged and 0<=Delta_T<=Delta by data
+processing. The flag has zero rare population and contributes zero
+to the actual return after the channel.
+
+Write uhat=u/||u||. The nontrivial kept block of Z_t sigma_T on
+(|b,uhat>,|r,e_0>) is
+
+    [[<uhat,A^2 uhat>+t^2||u||^2,
+      t<uhat,A u>+t^2 c||u||],
+     [t<uhat,A u>+t^2 c||u||, t^2 M]].
+
+The orthogonal bright e_0 component decouples. For a positive 2x2
+matrix N, its root is (N+sqrt(det(N))I)/sqrt(Tr(N)+2sqrt(det(N))).
+Hence the bright amplitude of the recomputed pure return tends to
+gamma/sqrt(M), where
+
+    gamma=<uhat,A u>/sqrt(<uhat,A^2 uhat>).
+
+The recomputed full trace residual tends to 2 gamma/sqrt(M). Strict
+Cauchy–Schwarz gives gamma<||u|| when u is not an eigenvector of A.
+For example take A=diag(1,1,2) on (e_0,e_1,e_2), u=e_1+e_2 and c=1.
+Then the original residual is 2sqrt(2/3) and the compressed residual
+tends to 2sqrt(3/5), with a strictly positive difference.
+
+The actual entropy loss has positive finite limit. The one small
+positive eigenvalue of H_t is tc+O(t^2) by the Schur complement.
+Its normalized eigenvector differs from |r,e_0> by O(t), since the
+bright block is bounded below. The remaining positive eigenvalues
+stay bounded away from zero. In the source expectation of log(H_t),
+the mass on these remaining eigenvalues is O(t^2). Thus
+
+    D(rho||sigma_t)=-2log(tc)+log(Z_t)+o(1),
+    D(P||Q_t)=-2log(t)-log(M)+log(Z_t),
+    Delta -> log(M/c^2)>0.
+
+The Gram-matching projection preserves the full nonzero weighted
+singular data and the actual signed test coefficients. Recomputing
+the positive root alone is responsible for the residual loss.
+
+An inverse-direction repair in the same rank-one family
+
+Let an environmental subspace K' contain e_0 and u, and put
+J_b=Pi_{K' intersect H}. The restricted bright block at t=0 is
+T=J_b A^2 J_b on K' intersect H and is positive definite. The
+bright-to-rare block is t J_b A u+O(t^2). In the square root the
+corresponding block X_t has norm O(t), since the square norm of its
+rare column in the full root is t^2 M. Its bright diagonal block
+converges to sqrt(T), while the rare diagonal is O(t). The block
+square equation thus gives X_t/t -> T^(-1/2) J_b A u. The squared
+norm of this vector is ||Pi_{A(K' intersect H)} u||^2, using the
+orthogonal range projection of the injective map A J_b. In
+particular taking K'=span{e_0,u,A^(-1)u} yields the original residual
+in the limit with kept dimension at most three plus the flag. This
+proof is pointwise in A and does not assert uniformity in A.
+
+The example treats rank-one retained likelihood and the specific
+selection of all its nonzero singular directions without additional
+inverse directions. It applies even when all weighted singular mass
+is retained. The unrestricted compression conjecture, and the
+strict above-six class, remain open. The limiting input score here
+is 4(1-c^2/M)/log(M/c^2)<4.

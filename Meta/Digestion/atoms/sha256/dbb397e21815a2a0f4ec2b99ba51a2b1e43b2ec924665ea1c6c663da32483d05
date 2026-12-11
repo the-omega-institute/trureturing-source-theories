@@ -1,0 +1,28 @@
+**Corollary 1158.1 (One-copy and fixed-copy operational gaps).**
+The increase in optimal equal-prior Bayes risk is $(e-e_T)/4$,
+and $\delta_{\mathrm{rev}}\ge(e-e_T)/4>1/128$ in Theorem 1157.2.
+For every fixed positive integer $N$, the refined sequence in (1157.8)
+has limiting $N$-copy Bayes-risk increase
+
+$$
+\frac{\sqrt{1-2^{-N}}-
+\sqrt{1-((1+L)/2)^N}}2>0,
+\tag{1158.1}
+$$
+
+and this is a lower bound on the liminf of its reverse deficiency.
+
+Proof. Helstrom's formula for a density pair is $R^*=1/2-e/4$.
+Contraction and two triangle inequalities give
+$e\le e_T+2h(D\rho_T,\rho)+2h(DY_T,Y)$ for every common $D$.
+These statements concern the pair $(\rho,Y)$ and its actual recomputed
+pair, not $(\rho,\sigma)$ testing. The pure comparison squared overlaps
+are $1/2$ initially and $(1+L)/2$ after the successive limits.
+For unit vectors of squared overlap $a$, the $N$-copy full trace norm
+is $2\sqrt{1-a^N}$: their projector difference has trace zero,
+rank at most two, and squared trace norm determined by
+$\operatorname{Tr}(P-Q)^2=2(1-a^N)$. Tensor telescoping changes each experiment's trace separation
+from its pure comparison by at most $2N(\sqrt p+p)$.
+This vanishes for fixed $N$, proving (1158.1). Apply the same contraction
+argument at each $N$ to obtain the deficiency liminf. $\square$
+

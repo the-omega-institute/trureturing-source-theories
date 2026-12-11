@@ -1,0 +1,331 @@
+Mathematical reviewWith the tensor-factor convention you have explicitly specified, I find that the construction is substantially correct. In particular, the distinction between the retained system  $R=\mathbb C^2$  and the environment  $E$  resolves the apparent marginal and block-matrix issues: the construction does not require  $G_t$  to act on  $E$  alone.I checked the principal steps independently:Positivity and support of the physical reference.The actual retained marginals and likelihood operator.The singular-value ordering and the selected environmental span.The positive Helstrom eigendirection.The Schur complement of the compressed reference, rather than the compression of its square root.The recomputed Petz return and its trace residual.The actual relative entropy after the channel.The order of limits and the dimension-reduction extension.I do not find a fatal flaw in the proposed theorem. There are, however, some distinctions and qualifications worth making explicit, especially concerning the meaning of the output entropy calculation and the singular subspace.1. Physical matrix and marginal calculationsWrite the joint Hilbert space as
+$$(R\otimes E)=(|b\rangle\otimes E)\oplus
+(|r\rangle\otimes E).$$
+On the active five-dimensional space, in the order
+$$(|b\rangle\otimes H)\oplus\mathbb C|r,e_0\rangle,$$
+the matrix is exactly
+$$G_t^{\rm act}=
+\begin{pmatrix}
+sA_0&tu\\
+tu^*&t
+\end{pmatrix}.$$
+The Schur complement of  $sA_0$  is
+$$t-t^2u^*(sA_0)^{-1}u.$$
+Thus the stated condition
+$$1>t\,u^*(sA_0)^{-1}u$$
+is sufficient for strict positivity of this active block. The  $F$ -block is positive definite, and the remaining joint subspace is a kernel.Importantly, the fact that the full reference is not faithful on the entire joint space does not invalidate the construction. The required conditions are faithful retained marginals and support inclusion of the source.Squaring the block matrix gives
+$$(G_t^2)_{bb}=A^2+t^2uu^*,$$
+
+$$(G_t^2)_{rr}=2t^2e_0e_0^*,$$
+and
+$$(G_t^2)_{br}=t(Au+tu)e_0^*.$$
+Consequently,
+$$\operatorname{Tr}_E(G_t^2)_{br}
+=t\langle e_0,Au+tu\rangle=0,$$
+because  $Au,u\in H\perp e_0$ .This verifies the particularly important point in your clarification: the off-diagonal retained marginal vanishes even though the joint off-diagonal block is nonzero.The marginals are indeed
+$$P=\begin{pmatrix}p&0\\0&1-p\end{pmatrix},
+\qquad
+Q=\frac1{Z_t}
+\begin{pmatrix}B_t&0\\0&2t^2\end{pmatrix},$$
+where
+$$B_t=1+s^2\operatorname{Tr}(A_0^2)+t^2.$$
+Notice that
+$$Z_t=B_t+2t^2
+=1+s^2\operatorname{Tr}(A_0^2)+3t^2.$$
+Both  $P,Q$  are faithful for  $p,t>0$ . The likelihood operator in the question is therefore correct:
+$$W= P Q^{-1}
+=\operatorname{diag}\left(
+\frac{pZ_t}{B_t},
+\frac{(1-p)Z_t}{2t^2}
+\right).$$
+In particular, the large condition number as  $t\downarrow0$  is genuine, not an artifact of using the wrong partial trace.2. Weighted root and singular-value orderingSince  $G_t\geq0$ ,
+$$\sqrt{\sigma_t}=\frac{G_t}{\sqrt{Z_t}}.$$
+Therefore
+$$S_t=\sqrt W\sqrt{\sigma_t}$$
+has precisely the displayed active matrix
+$$S_t^{\rm act}=
+\begin{pmatrix}
+\beta_t sA_0&\beta_t t u\\
+\gamma u^*&\gamma
+\end{pmatrix},$$
+with
+$$\beta_t=\sqrt{\frac p{B_t}},
+\qquad
+\gamma=\sqrt{\frac{1-p}{2}}.$$
+The  $F$ -block is
+$$\frac{\beta_t}{\sqrt{k-1}}I_F.$$
+The normalization is also correct:
+$$\|S_t\|_{\rm HS}^2
+=\operatorname{Tr}(W\sigma_t)
+=\operatorname{Tr}(PQ^{-1}Q)=1.$$
+At  $t=0$ , the right Gram matrix on the active block is
+$$Y_0=S_0^*S_0
+=
+\begin{pmatrix}D&0\\0&0\end{pmatrix}
++\gamma^2ww^*,
+\qquad
+w=(u,1),$$
+where
+$$D=\beta^2s^2A_0^2.$$
+This is an important orientation check: the displayed  $Y_0$  is  $S_0^*S_0$ , not  $S_0S_0^*$ . The claimed formula for  $x_1$  is consequently the correct right-singular-vector formula.The rank-one min-max argument gives
+$$\lambda_2(Y_0^{\rm act})\leq\|D\|.$$
+The largest eigenvalue satisfies
+$$\lambda_1(Y_0^{\rm act})\geq
+\gamma^2\|w\|^2=1-p.$$
+The spectator eigenvalues are
+$$\frac{\beta^2}{k-1},$$
+with multiplicity  $k-1$ .Thus, if
+$$4096s^2<\frac1{k-1},$$
+then
+$$\lambda_2(Y_0^{\rm act})
+<
+\frac{\beta^2}{k-1}
+<
+\lambda_1(Y_0^{\rm act}).$$
+The top  $k$  singular directions are exactly:one simple active singular direction;the entire  $(k-1)$ -dimensional spectator  $F$ .There is a genuine strict spectral gap below the selected cluster. The degeneracy within  $F$  is harmless because the entire degenerate eigenspace is selected.For sufficiently small positive  $t$ , the strict gap persists by spectral continuity.This part of the argument does not rely on choosing a favorable singular basis in  $F$ .3. The singular environmental spanThis is the most delicate geometric part of the proof. I find the proposed three-dimensional limiting span correct.At  $t=0$ , the top right singular vector has active coordinates
+$$(x_1,\alpha_1),\qquad
+x_1=(\lambda I-D)^{-1}u.$$
+The corresponding left singular vector has bright component proportional to
+$$x_2=A_0x_1.$$
+The proportionality factor  $\beta s$  is nonzero and therefore irrelevant to the span.For the Helstrom direction, consider the positive eigenvector of
+$$\rho-Y_0$$
+with eigenvalue  $\mu>0$ . On the active block, the source is
+$$(1-p)|r,e_0\rangle\langle r,e_0|.$$
+The eigenvalue equation gives
+$$v\propto(Y_0+\mu I)^{-1}|r,e_0\rangle.$$
+The bright component is proportional to
+$$x_3=(D+\mu I)^{-1}u.$$
+The coefficient is nonzero: otherwise the eigenvector would be supported only on the rare coordinate, which is incompatible with the rank-one coupling through  $w=(u,1)$ .The spectator  $F$  is already included in the selected singular subspace. The source coefficient  $e_0$  is included through the active singular vectors, and its other environmental coefficient  $e_*$  belongs to  $F$ .Hence the limiting keep space is indeed
+$$K(s)=\mathbb Ce_0\oplus F\oplus
+\operatorname{span}\{x_1,x_2,x_3\}.$$
+There is no missing fourth active environmental direction.The small- $s$  limitPut  $h=\beta^2s^2$ . Since
+$$D=hA_0^2,$$
+the expansions are
+$$\lambda x_1
+=u+\frac h\lambda A_0^2u+O(h^2),$$
+
+$$\mu x_3
+=u-\frac h\mu A_0^2u+O(h^2),$$
+and
+$$\lambda x_2=A_0u+O(h).$$
+Therefore
+$$\frac{\lambda x_1-\mu x_3}
+{h(1/\lambda+1/\mu)}
+\longrightarrow A_0^2u.$$
+The three limiting directions are
+$$u,\quad A_0u,\quad A_0^2u.$$
+They are linearly independent because  $A_0$  has four distinct diagonal entries and all coordinates of  $u$  are nonzero. Thus the limiting bright keep space is
+$$K_0=\operatorname{span}\{u,A_0u,A_0^2u\}.$$
+One subtle point deserves emphasis: the three original directions become nearly collinear as  $s\to0$ . It is not sufficient merely to take limits of their normalized vectors individually. Your difference quotient is necessary. It correctly captures the limiting three-dimensional subspace.For fixed  $s>0$ , simplicity of the active top singular value and of  $\mu$  gives continuity as  $t\to0$ . Thus the correct order is
+$$t\longrightarrow0
+\quad\text{first, then}\quad
+s\longrightarrow0.$$
+The argument establishes the subspace limit in this order.4. The interpolation obstruction and the strict residual gapLet  $J$  denote the limiting bright keep projection. The recomputed rare-row contribution depends on
+$$q(J)=\|\Pi_{A_0\operatorname{ran}J}u\|^2.$$
+For
+$$J=\Pi_{K_0},$$
+we have
+$$A_0K_0
+=\operatorname{span}\{A_0u,A_0^2u,A_0^3u\}.$$
+Its orthogonal complement is one-dimensional.The interpolation weights
+$$w_i=\prod_{j\ne i}\frac{-a_j}{a_i-a_j},
+\qquad
+(a_1,a_2,a_3,a_4)=(1,4,16,64),$$
+satisfy
+$$\sum_i w_i a_i^m=0,
+\qquad m=1,2,3,$$
+and
+$$\sum_iw_i=1.$$
+Thus  $w$  spans  $(A_0K_0)^\perp$ , and
+$$L=\|\Pi_{(A_0K_0)^\perp}u\|^2
+=\frac1{4\|w\|^2}.$$
+In particular,
+$$L>0,
+\qquad
+q(K_0)=1-L.$$
+The elementary interpolation argument is a particularly clean way to establish strictness. Equivalently, if  $u\in A_0K_0$ , then  $1/a_i$  would agree at four distinct positive nodes with a polynomial of degree at most two, which is impossible.The numerical rational value quoted in the question is consistent with this formula:
+$$L=\frac{8037225}{74362436}.$$
+Why the residual comparison is legitimateFor the uncompressed problem, the rare weighted-row Gram is exactly
+$$(1-p)\frac{|w\rangle\langle w|}{2}.$$
+The bright weighted-row Gram has trace  $p$ . The source differs in trace norm by  $2\sqrt p$  from the pure rare source. Consequently,
+$$\left|
+\|\rho-Y_t\|_1-\sqrt2
+\right|
+\leq 2\sqrt p+2p.$$
+Here the pure-state comparison is between  $|r,e_0\rangle$  and  $w/\sqrt2$ , whose overlap has squared modulus  $1/2$ .For the compressed problem, the rare row is again a single rank-one Gram contribution. The square-root calculation gives its normalized bright component squared norm  $q(J)/2$ , and its rare component squared norm  $(2-q(J))/2$ .Its overlap squared with the rare source is therefore
+$$1-\frac{q(J)}2.$$
+The pure-state trace distance is
+$$2\sqrt{\frac{q(J)}2}=\sqrt{2q(J)}.$$
+The remaining bright weighted-row contribution has trace  $p$ , so the corresponding estimate is
+$$\left|
+\|\rho_T-Y_T\|_1-\sqrt{2q(J)}
+\right|
+\leq 2\sqrt p+2p.$$
+Here  $Y_T$  is the actual recomputed Petz return, not the compression of  $Y_t$ .It follows that in the successive limits,
+$$e\longrightarrow\sqrt2,
+\qquad
+e_T\longrightarrow\sqrt{2(1-L)}.$$
+In particular,
+$$\boxed{
+e-e_T\longrightarrow
+\sqrt2\bigl(1-\sqrt{1-L}\bigr)>0.
+}$$
+The factor  $1/2$  in the proposed lower-bound statement is simply a conservative allowance for finite-parameter errors. It does not conceal a missing factor in the pure-state trace-distance calculation.5. The compressed reference: checking the square-root calculationThis is another important point where it would be easy to make an invalid argument.The channel must first be applied to  $\sigma_t$ , and then the square root of the resulting state must be taken. In general,
+$$\sqrt{\Phi(\sigma_t)}
+\ne\Phi(\sqrt{\sigma_t}).$$
+Your calculation uses the correct order.Let  $J_b(t)$  be the actual kept bright subspace. Before division by  $Z_t$ , the kept active reference has the form
+$$M_t=
+\begin{pmatrix}
+s^2J_b(t)A_0^2J_b(t)+t^2J_b(t)uu^*J_b(t)
+&
+tJ_b(t)(sA_0u+tu)
+\\
+t(su^*A_0+t u^*)J_b(t)&2t^2
+\end{pmatrix}.$$
+The flag sector is separate and has no rare-coordinate component.Fix  $s>0$ , and identify the moving kept spaces using orthonormal frames. The bright block of the positive square root converges to
+$$s(J_bA_0^2J_b)^{1/2}.$$
+Writing the square root in block form, its off-diagonal equation yields
+$$\frac{X_t}{t}\longrightarrow
+(J_bA_0^2J_b)^{-1/2}J_bA_0u.$$
+There is no missing factor  $s$ : the factor  $s$  in the original off-diagonal block cancels the factor  $s$  in the bright square root.Furthermore, setting  $C=A_0J_b$ ,
+$$\begin{aligned}
+\lim_{t\to0}\frac{\|X_t\|^2}{t^2}
+&=u^*C(C^*C)^{-1}C^*u\\
+&=\|\Pi_{\operatorname{ran}C}u\|^2\\
+&=\|\Pi_{A_0\operatorname{ran}(J_b)}u\|^2.
+\end{aligned}$$
+This is exactly the orthogonal projection formula needed for the residual calculation.The invertibility here is on the kept range, not on all of  $H$ . That distinction matters, but the stated expression is well-defined because  $A_0$  is invertible and the restriction to  $J_b$  is positive definite.6. Actual output entropy limitI independently checked the entropy cancellation. The stated limit is correct, including the contribution from the bright source component.For the original reference,
+$$D(\rho\Vert\sigma_t)
+=-\langle\psi,\log\sigma_t\,\psi\rangle.$$
+At fixed  $k,s$ , the small active eigenvalue of  $G_t$  is
+$$t+O(t^2),$$
+and its eigenvector differs from the rare basis vector by  $O(t)$ . Hence the small eigenvalue of  $\sigma_t$  is
+$$\frac{t^2}{Z_t}(1+O(t)).$$
+The rare source contribution is therefore
+$$(1-p)\bigl(-2\log t+\log Z_t+o(1)\bigr).$$
+The bright source vector  $|b,e_*\rangle$  is an exact spectator eigenvector, with eigenvalue
+$$\frac1{(k-1)Z_t}.$$
+Thus its contribution is
+$$p\bigl(\log(k-1)+\log Z_t\bigr).$$
+Meanwhile,
+$$D(P\Vert Q)
+=
+p\log\frac{pZ_t}{B_t}
++(1-p)\log\frac{(1-p)Z_t}{2t^2}.$$
+Subtracting gives
+$$\boxed{
+\lim_{t\downarrow0}\Delta
+=(1-p)\log2+H_2(p)
++p\log((k-1)B_0),
+}$$
+where
+$$B_0=1+s^2\operatorname{Tr}(A_0^2).$$
+There is no missing normalization term: the  $\log Z_t$  contributions cancel.Output entropyFor the actual output reference, the rare Schur complement is
+$$t^2\left(
+2-\|\Pi_{A_0\operatorname{ran}J_b}u\|^2
+\right)+o(t^2).$$
+Writing
+$$q_s=\|\Pi_{A_0\operatorname{ran}J_b}u\|^2,$$
+the small output eigenvalue is
+$$\frac{t^2(2-q_s)}{Z_0}(1+o(1)).$$
+The rare source eigenvector has overlap squared  $1-O(t^2)$  with the corresponding small-eigenvalue eigenvector. Thus the error incurred by replacing the source expectation of the logarithm with the small-eigenvalue logarithm is  $o(1)$ , since
+$$t^2|\log t|\longrightarrow0.$$
+The bright source spectator remains unchanged.Consequently,
+$$\boxed{
+\lim_{t\downarrow0}\Delta_T
+=(1-p)\log\frac{2}{2-q_s}
++H_2(p)+p\log((k-1)B_0).
+}$$
+This is the actual output entropy calculation. It is not obtained by applying the channel to the original Petz return.Taking  $s\downarrow0$ , then  $k\to\infty$ , gives
+$$q_s\longrightarrow1-L,$$
+and
+$$p\longrightarrow0,\qquad
+p\log((k-1)B_0)\longrightarrow0.$$
+Therefore
+$$\boxed{
+\Delta\longrightarrow\log2,
+\qquad
+\Delta_T\longrightarrow
+\log\frac{2}{1+L}.
+}$$
+Since  $L>0$ , the output loss is strictly positive and strictly smaller than the original loss.Numerically, the limiting output loss is approximately  $0.577$ , whereas the original loss is approximately  $0.693$ .The difference is not an artifact of the singular limit or an unaccounted-for flag eigenvalue. The source has no flag component, and the flag block does not contribute to its logarithmic expectation.7. Sequential limits and existence of physical examplesThe proof uses three parameters, and the order of limits is essential.The correct order is:Fix  $k$ , hence fix  $p=(k+10)^{-2}$ .Choose  $s>0$  sufficiently small to ensure the strict singular-value separation and make the bright subspace close to  $K_0$ .For that fixed  $k,s$ , choose  $t>0$  sufficiently small to ensure positivity, preserve the spectral gap, and approximate the limiting residual and entropy calculations.There is no need to take a physical state at  $t=0$ . In fact, doing so would destroy faithfulness of  $Q$ .For every fixed  $k,s$ , all the relevant limits as  $t\downarrow0$  are taken through strictly positive  $t$ . The estimates then allow a sufficiently small positive  $t_k$  to be selected.Next, the  $s\downarrow0$  asymptotics can be used to choose  $s_k$ , and finally  $t_k$  can be chosen after  $s_k$ .This is a standard diagonal existence argument. It proves the existence of actual physical examples for arbitrarily large  $k$ .The condition number also behaves as claimed. In particular,
+$$\frac{W_{rr}}{W_{bb}}
+=\frac{(1-p)B_t}{2pt^2}
+\longrightarrow\infty.$$
+The entropy window is stable because
+$$p\log((k-1)B_0)\longrightarrow0,
+\qquad
+H_2(p)\longrightarrow0.$$
+Thus, for all sufficiently large  $k$ , the parameters can be chosen to satisfy
+$$\frac{\log2}{2}\leq\Delta\leq2\log2.$$
+There is no conflict between a residual gap bounded away from zero and an entropy loss bounded away from zero.8. Data processing and the binary-testing consequenceFor the channel  $\Phi$  acting on the environment,
+$$\rho_T=(\operatorname{id}_R\otimes\Phi)(\rho),
+\qquad
+\sigma_T=(\operatorname{id}_R\otimes\Phi)(\sigma).$$
+The source is preserved exactly because both  $e_0$  and  $e_*$  belong to the keep space.The retained marginals are preserved because  $\Phi$  is trace preserving:
+$$P_T=P,\qquad Q_T=Q.$$
+Data processing gives
+$$0\leq
+D(\rho_T\Vert\sigma_T)-D(P\Vert Q)
+\leq
+D(\rho\Vert\sigma)-D(P\Vert Q).$$
+Hence
+$$0\leq\Delta_T\leq\Delta.$$
+For equal-prior binary testing, the optimal error is
+$$P_{\rm err}=\frac12-\frac14\|\rho-\sigma\|_1.$$
+Therefore the increase in optimal error is exactly
+$$P_{{\rm err},T}-P_{\rm err}
+=\frac{e-e_T}{4}.$$
+If a common channel is supposed to reconstruct the original pair from the compressed pair, with maximum half-trace error  $\varepsilon$ , contractivity and the triangle inequality imply
+$$e\leq e_T+4\varepsilon.$$
+Thus
+$$\varepsilon\geq\frac{e-e_T}{4}.$$
+This consequence uses the actual recomputed compressed pair, as required.9. Arbitrarily large environmental dimensionThe appended  $F'$  construction also works.With  $\dim F'=n>k-1$ , the additional spectator singular values are
+$$\frac{\beta_t}{\sqrt n},$$
+strictly below the retained  $F$ -spectator singular values
+$$\frac{\beta_t}{\sqrt{k-1}}.$$
+The selected top- $k$  cluster therefore remains unchanged.The environmental dimensions are:QuantityDimensionOriginal  $E$  $k+4+n$ Kept subspace $k+3$ Flag $1$ Output environment $k+4$ The discarded  $F'$  block has reference trace
+$$\frac1{Z_t}\longrightarrow\frac12$$
+as  $s,t\downarrow0$ .It is therefore not a dimension reduction obtained by discarding a negligible component. A fixed positive amount of reference mass is sent to the flag.The additional contribution changes  $B_0$  from
+$$1+s^2\operatorname{Tr}(A_0^2)$$
+to
+$$2+s^2\operatorname{Tr}(A_0^2).$$
+Since
+$$p\log((k-1)B_0)\longrightarrow0,$$
+the entropy conclusions remain unchanged.This extension is valid.10. What I would tighten in the theorem statementI find three presentational qualifications, rather than mathematical counterexamples.A. Full rank should be qualified.The joint reference  $\sigma_t$  is not full rank on  $R\otimes E$ . The kernel is intentional. What is established is: $P,Q$  are faithful;both source components belong to  $\operatorname{supp}\sigma_t$ ;the relative entropies are finite.I would call this a faithful-marginal physical counterexample, rather than a full-rank joint-reference counterexample.B. Distinguish the positive Helstrom eigenspace from its largest positive eigenvector.The full residual can have another positive eigenvalue on the  $e_*$  spectator direction. The construction remains correct because that direction already belongs to  $F$ , which is entirely selected. Nevertheless, the theorem should say explicitly that it includes the principal positive Helstrom eigenvector, with the remaining positive direction already covered by the spectator space.C. State the compression channel explicitly.A convenient definition is
+$$\Phi(X)=P_KXP_K+
+\operatorname{Tr}(P_{K^\perp}X)|f\rangle\langle f|.$$
+This makes clear that the channel preserves the retained marginals, keeps the source exactly, and erases coherences between the kept space and its complement. It also makes clear why the output reference must be square-rooted again.These clarifications would make the theorem considerably harder to misinterpret.11. Final assessmentMain construction survives reviewThe central chain of reasoning is sound:
+$$\begin{aligned}
+\text{faithful retained marginals}
+&\longrightarrow \text{correct weighted root}\\
+&\longrightarrow \text{strict top-}k\text{ spectral selection}\\
+&\longrightarrow \mathbb Ce_0\oplus F\oplus K_0\\
+&\longrightarrow \text{strict interpolation obstruction }L>0\\
+&\longrightarrow \text{recomputed residual loss}\\
+&\longrightarrow \text{actual output entropy limit}.
+\end{aligned}$$
+The two decisive limiting quantities are
+$$\boxed{
+e-e_T\longrightarrow
+\sqrt2(1-\sqrt{1-L})>0
+}$$
+and
+$$\boxed{
+(\Delta,\Delta_T)
+\longrightarrow
+\left(\log2,\log\frac2{1+L}\right).
+}$$
+For reference,  $L\approx0.1081$ , so the second limit is approximately
+$$(\Delta,\Delta_T)\approx(0.6931,0.590).$$
+The construction thus establishes a genuine failure of the specified top- $k$  environmental-coefficient selection rule, even when both singular spaces, the source, and the principal Helstrom direction are included.My conclusion: I find no independent mathematical flaw invalidating the theorem. In particular, the singular-span argument, strict spectral separation, output Schur complement, entropy cancellation, and successive-limit construction all survive the matrix-level review. The theorem does not establish failure of arbitrary adaptive compressions or arbitrary CPTP dimension reductions; its conclusion is properly restricted to the prescribed selection rule.The strongest next improvement would be to package the compressed square-root and entropy calculation into a standalone lemma for a general positive block matrix
+$$M_t=
+\begin{pmatrix}
+B+O(t^2)&t c+O(t^2)\\
+t c^*+O(t^2)&t^2m
+\end{pmatrix},
+\qquad B>0.$$
+Its universal conclusions are
+$$\lambda_{\min}(M_t)
+=t^2(m-c^*B^{-1}c)+o(t^2)$$
+and the corresponding logarithmic expectation asymptotic. This would isolate the most reusable analytic ingredient and make the dependence on the actual output root completely transparent.

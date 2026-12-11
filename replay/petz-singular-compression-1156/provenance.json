@@ -1,0 +1,59 @@
+{
+  "kind": "ordinary-proof-and-portable-replay",
+  "research_theory_pin": "c13819a851b589e65a6fff633c57f36d07c76b61",
+  "publication_base": "cb798ea16b683bf3a20e8de0a91b48eb1a8d4084",
+  "source": "ordinary-petz-marginal-noise-and-boundary-testing-continuation-xxii",
+  "sections": "1156-1160",
+  "authorship": {
+    "root_research_author": "supplied both constructions and small-loss extension",
+    "publication_owner": "independent physical/matrix audit, both replay scripts, explicit positive-cut proof, quantified gap, exact decoder and publication prose",
+    "pro": "CLI-brokered physical rereview; advisory, with two qualifications corrected in manuscript; not attributed the later small-loss extension"
+  },
+  "replay_commands": [
+    "python3 -B independent_exact_replay.py",
+    "python3 -B full_rank_physical_replay.py"
+  ],
+  "requirements": {
+    "independent_exact_replay.py": "Python 3 standard library",
+    "full_rank_physical_replay.py": "Python 3 and mpmath (audited with 1.3.0)"
+  },
+  "scope": "specified original top-k coefficient rule only; no all-compressor impossibility, no above-six or formal acceptance claim",
+  "files": {
+    "full-rank-source.txt": {
+      "sha256": "7a73dce873182ea21502142f22da5346408a4177057494cc7447f11a0e88d45f",
+      "preserved_source_bytes": "full-rank-singular-space-obstruction.txt"
+    },
+    "rank-one-source.txt": {
+      "sha256": "b9c8571907b15811a702884bde55c203957738673704d6ae44e143609f605b45",
+      "preserved_source_bytes": "weighted-singular-compression-obstruction.txt"
+    },
+    "pro-physical-review.txt": {
+      "sha256": "04608da0610a1732cd4b0a40eece90627a239ae542cdb0ee6b9c634111e5bb04",
+      "preserved_source_bytes": "oracle-physical-rereview-answer.txt"
+    },
+    "pro-physical-review-receipt.json": {
+      "sha256": "71d498d0422feab7ea5e3c608f98ef603c969c1be6a179dde4f6ba5e1db8d862",
+      "preserved_source_bytes": "oracle-physical-rereview-receipt.json"
+    },
+    "independent-appendix.txt": {
+      "sha256": "31e7d1f75037b1fe218f41c1e1fa2a0377f3a8e5be7ac475eda5febe7a0dc5b7",
+      "preserved_source_bytes": "independent-appendix.txt"
+    },
+    "independent_exact_replay.py": {
+      "sha256": "b1d273ac573e276b72883fb90ed9421d9aeb5340754f554905ba5373cd4b294b",
+      "preserved_source_bytes": "independent_exact_replay.py"
+    },
+    "independent-replay-output.txt": {
+      "sha256": "6384525cbf285a3bea6ce052f33ad14ef5ac35e3444e97dae0325b7d28fd4165",
+      "preserved_source_bytes": "independent-replay-output.txt"
+    },
+    "full_rank_physical_replay.py": {
+      "sha256": "1e73a7cc262303bd736e34f9dbd2341517e7901b5aba1770cf86aca47196f49a",
+      "preserved_source_bytes": "full_rank_physical_replay.py"
+    },
+    "full-rank-replay-output.txt": {
+      "sha256": "695a9aed3954c1f09baff27a864a1ccc3049b165c07b9238702aac269e87f5df",
+      "preserved_source_bytes": "full-rank-replay-output.txt"
+    }
+  }
+}

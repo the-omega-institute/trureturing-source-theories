@@ -1,0 +1,288 @@
+Full-rank physical failure of keeping the top k weighted singular pairs
+
+For arbitrarily large integers k, there are actual retained-qubit data
+with a pure entangled joint source, faithful P,Q and strictly positive
+entropy loss bounded away from zero, on which the following prescribed
+channel loses a fixed positive part of the ordinary Petz trace residual.
+Its keep space is the span of the environmental coefficients of the
+largest k left and right singular vectors of the actual weighted root,
+the source vector, and the positive Helstrom vector. The unused space
+goes to one separate flag. The gap persists as k increases. The proof
+concerns this specified rule, and the physical source/reference are
+allowed to depend on k. Entropy loss below is the actual relative entropy
+difference, and the return after the channel uses the actual output root.
+
+Construction. Fix u=(1,1,1,1)/2, A0=diag(1,4,16,64) on H=C^4.
+Let E=Ce_0 plus H plus F, where dim F=k-1 and e_* is a fixed unit
+vector in F. The retained basis is |b>,|r>. With s,t>0, let A act by
+zero on Ce_0, s A0 on H and (k-1)^(-1/2) I_F on F. Define
+
+    G_t = [[A, t u e_0*], [t e_0 u*, t e_0 e_0*]],
+    sigma_t=G_t^2/Z_t, Z_t=Tr G_t^2,
+    psi=sqrt(1-p)|r,e_0>+sqrt(p)|b,e_*>, rho=|psi><psi|.
+
+The displayed G_t acts on R tensor E = (|b> tensor E) plus
+(|r> tensor E). Each displayed entry is an operator on E. The
+five-dimensional active block below is the joint subspace
+(|b> tensor H) plus C|r,e_0>. The reference also acts on
+|b> tensor F and vanishes on the remaining joint subspace.
+The amplitudes, returns and Helstrom operators are joint operators.
+The environmental coefficients of a joint vector are its two
+E-valued entries in this retained basis.
+
+Take k>=2 and p=(k+10)^(-2). On the active block consisting of bright H
+and rare e_0, the Schur condition is 1>t<u,(s A0)^(-1)u>. This makes
+G_t positive on that block for fixed s and all sufficiently small t.
+The other nonzero block is positive on bright F. Both coordinates in
+psi therefore lie in the support of sigma_t. In Q=Tr_E(sigma_t), the
+b,r entry is the trace over E of the b,r block of sigma_t. The latter
+is t(Au+tu)e_0*/Z_t. It is nonzero and its trace is
+t<e_0,Au+tu>/Z_t=0.
+The actual marginals and likelihood are
+
+    P=diag(p,1-p),
+    Q=diag(B_t, 2t^2)/Z_t, B_t=1+s^2 Tr A0^2+t^2,
+    W=diag(p Z_t/B_t, (1-p)Z_t/(2t^2)) tensor I_E.
+
+Thus W is positive definite and unboundedly conditioned as t decreases.
+Write beta_t=sqrt(p/B_t), gamma=sqrt((1-p)/2), w=(u,1). On the active
+block the actual weighted root S_t=sqrt(W)sqrt(sigma_t) is
+
+    [[beta_t s A0, beta_t t u], [gamma u*, gamma]].
+
+On bright F it is beta_t/sqrt(k-1) times the identity, and it vanishes
+elsewhere. The weighted root has Hilbert–Schmidt norm one. Fix k,p,
+then s, and take t to zero through supported states. Put beta=beta_0,
+D=beta^2 s^2 A0^2. The limiting active benchmark is
+
+    Y_0=diag(D,0)+gamma^2 w w*.
+
+It has a simple top eigenvalue lambda>=1-p when s is small, above the
+spectator eigenvalue beta^2/(k-1). The other active eigenvalues are
+at most ||D|| by the rank-one min–max principle. For sufficiently
+small s, ||D||<beta^2/(k-1), so the k selected singular directions
+are exactly the simple active top pair and all of bright F. These
+strict comparisons persist for sufficiently small positive t.
+
+Shape of the retained environment subspace. Write mu for the positive
+eigenvalue of rho-Y_0, where Y_0 now includes the spectator block.
+The positive subspace has dimension at most one. A two-dimensional
+positive subspace would intersect psi-perp, where the quadratic form
+of rho-Y_0 is nonpositive. The same argument applies at positive t.
+The eigenvalue mu is bounded below for p tending to zero. In fact, for
+every t, split the return into its rare and bright weighted-row Gram
+contributions of traces 1-p and p. The normalized rare Gram is the
+fixed pure state |w><w|/2 on the active block. Replacing the source by
+|r,e_0><r,e_0| costs 2sqrt(p) in trace norm. Replacing the full return
+by that normalized rare Gram costs at most 2p. The resulting pure
+trace residual is sqrt(2), so the actual one stays at least
+sqrt(2)-2sqrt(p)-2p. Thus mu, equal to half the residual, is positive
+also at t=0. This lower bound uses the exact physical full trace norm.
+
+At fixed small s and t=0, the H component of the top right singular
+vector is proportional to x1=(lambda I-D)^(-1)u. This follows from
+the rank-one eigenvalue equation and its coefficient is nonzero.
+The H component of the left singular vector is proportional to
+x2=A0 x1, by applying S_0. The H component of the Helstrom vector
+is proportional to x3=(D+mu I)^(-1)u, since that vector is proportional
+to (Y_0+mu I)^(-1)psi. Its coefficient is nonzero. Otherwise its
+inner product with w would vanish, making its active component equal
+to a nonzero multiple of the rare basis vector, which has nonzero
+inner product with w. The other coefficients of these vectors lie
+in Ce_0 and F, and the pure source and spectator directions include
+all of Ce_0 plus F. Consequently the limiting keep space is
+
+    Ce_0 plus F plus span{x1,x2,x3}.
+
+The top active singular pair already has a nonzero rare e_0
+coefficient, and the spectator cluster includes all of F. These
+directions retain the source coefficients even when they are omitted
+from the explicit selection rule.
+
+To justify this as an actual subspace limit, normalize x1 by lambda
+and x3 by mu, writing h=beta^2 s^2. As s decreases at fixed k,p,
+
+    lambda x1 = u+(h/lambda) A0^2 u+O(h^2),
+    mu x3 = u-(h/mu) A0^2 u+O(h^2),
+    lambda x2 = A0 u+O(h).
+
+The difference of the first two vectors divided by
+h(1/lambda+1/mu) tends to A0^2 u. The three limiting vectors are
+independent, so the three original H components are independent
+for sufficiently small s. Simplicity of lambda and mu gives continuity
+of their eigenvectors as t decreases at fixed small s. Both left and
+right active vectors have only one bright H coefficient and one rare
+e_0 coefficient. The same holds for the active part of the Helstrom
+vector. No further hidden direction enters the span at positive t.
+Its projection on H thus first tends to the projection on the stated
+three vectors and then, as s decreases, to Pi_{K0}, with
+
+    K0=span{u,A0u,A0^2 u}.
+
+Recomputed residual. For a kept H subspace J_b(t) tending to J_b,
+the actual kept reference before dividing by Z_t has limiting bright
+block J_b(s A0)^2 J_b on its range, positive definite there. Its active
+rare diagonal is 2t^2 and its offdiagonal is t J_b(t)s A0 u+O(t^2).
+Identify the kept spaces by orthonormal frames tending to a frame of
+J_b. For their positive roots, the offdiagonal block X_t is O(t)
+since the square norm of the rare column is 2t^2. The bright root
+block converges to the square root of J_b(s A0)^2 J_b and the rare
+root diagonal is O(t). The offdiagonal block square equation gives
+
+    X_t/t -> (J_b A0^2 J_b)^(-1/2) J_b A0 u.
+
+Its squared norm is ||Pi_{A0 ran(J_b)}u||^2, by the orthogonal
+range-projection formula. The rare row still has only one nonzero
+environment coefficient, since the complement flag has zero rare
+weight. The normalized rare contribution to the recomputed return is
+pure, and comparison with the rare source basis vector has trace
+norm sqrt(2) ||Pi_{A0 ran(J_b)}u|| in the t limit. The other return
+rows have total trace p by actual preservation of Q. The retained
+source is exact under this keep-plus-flag channel, so the difference
+between the actual compressed trace norm and this pure comparison
+is at most 2sqrt(p)+2p, also after recomputation. Data processing
+gives 0<=Delta_T<=Delta for the physical map.
+
+In the successive t then s limits, the squared projection norm tends
+to 1-L, where L=||Pi_{(A0 K0)^perp}u||^2>0. The strict inequality
+follows since 1/a on four distinct positive nodes cannot agree with
+a polynomial of degree at most two. More explicitly let
+w_i=product_{j != i} (-a_j)/(a_i-a_j) for a=(1,4,16,64).
+Then w is orthogonal to A0 K0 by exact interpolation, its sum is one,
+and L=1/(4||w||^2)=8037225/74362436. The full original trace residual
+is within 2sqrt(p)+2p of sqrt(2). Thus for k large the prescribed
+compression loses a fixed positive residual, for example any fixed
+number less than sqrt(2)(1-sqrt(1-L))/2, by choosing s sufficiently
+small and then t sufficiently small for each k. This is an existence
+argument by separated limits, with each input strictly physical.
+
+Actual entropy window. At fixed k,s the small positive eigenvalue of
+G_t on the active block is t+O(t^2), with eigenvector differing from
+the rare basis vector by O(t). All other active eigenvalues stay
+positive at fixed s. It follows that the rare source contribution
+to -<psi,log sigma_t psi> is (1-p)(-2 log t+log Z_t+o(1)). The
+bright contribution is p(-log(1/(k-1))+log Z_t), and the cross term
+vanishes because the two vectors are in distinct invariant blocks.
+Using the actual diagonal P,Q, cancellation gives
+
+    lim_{t->0} Delta=(1-p)log 2+H_2(p)+p log((k-1) B_0),
+
+where H_2(p)=-p log p-(1-p)log(1-p). This limit tends to log 2 under
+s->0 and k->infinity. The parameters chosen for the trace gap can also
+enforce, for instance, log 2/2 <= Delta <= 2 log 2 for all large k.
+
+The output entropy limit follows from the same kept block. At fixed
+k,s, its rare Schur complement divided by t^2 tends to
+M-||Pi_{A0 ran(J_b)}u||^2 with M=2, and its rare eigenvector has
+overlap squared 1-O(t^2) with the pure rare source. The bright
+source spectator stays invariant with exactly its original eigenvalue.
+The output loss therefore replaces log 2 in the first term of the
+previous formula by log(2/(2-||Pi_{A0 ran(J_b)}u||^2)). In the
+joint limit this gives Delta_T -> log(2/(1+L)). Indeed the lowest
+active eigenvalue divided by t^2 has the Schur-complement limit
+because its own shift in the uniformly positive bright inverse is
+o(1). The conditional loss and the residual both decrease. The
+limiting squared-residual score increases, since x/(-log(1-x)) is
+decreasing on 0<x<1, and the corresponding x changes from 1/2 to
+(1-L)/2. The construction tests residual preservation and binary
+experiment simulation within a fixed positive loss window.
+
+Binary testing consequence. Under equal priors the compressed optimal
+Bayes error is larger by (e-e_T)/4. Any common channel attempting to
+simulate the original two states from their actual recomputed pair
+has maximum half-trace error at least (e-e_T)/4 by trace-norm
+contractivity and the two triangle inequalities. This uses the same
+families and the physical benchmark on each carrier.
+
+For every fixed number N of copies the same limiting experiment gives
+an exact collective gap. The squared overlaps in the pure comparison
+are 1/2 before compression and (1+L)/2 after recomputation. Squared
+overlaps multiply under tensor powers. The trace-norm perturbation
+bound for replacing the true source and reference return by the pure
+comparisons is at most 2N(sqrt(p)+p) in each experiment, by telescoping.
+Thus the limiting increase in equal-prior collective Bayes error is
+
+    [sqrt(1-2^(-N))-sqrt(1-((1+L)/2)^N)]/2 > 0.
+
+The same number lower bounds the limiting reverse simulation error
+of any common N-copy channel between the recomputed and initial pairs.
+
+This settles the proposed top-k rule at unbounded conditioning, even
+with both singular spaces, the source and the optimizing test kept.
+The conclusions hold independently of the singular bases chosen in F.
+Other adaptive directions or other CPTP compressions may behave
+differently. In the displayed limit the source score tends to 2/log 2,
+below six. The unrestricted strict-score problem remains open.
+
+Arbitrarily large occupied input environments. One may also append a
+bright environmental block F' of any dimension n>k-1, with A equal to
+n^(-1/2) I on that block and no source component. The only changes to
+the proof are replacing the constant 1 in B_t by 2 and adding lower
+spectator singular values beta_t/sqrt(n), strictly below those of F.
+The kept space and all limiting active calculations have the same
+form. The omitted block has reference trace bounded away from zero
+as t and s decrease, and is sent to the flag. The output dimension
+is k+4 while the input reference occupies environmental dimension
+k+4+n. The entropy limit still tends to log 2 because its only change
+is a term bounded by p log 2. Thus the construction also tests actual
+dimension reduction by arbitrarily large factors.
+
+This family also has a bounded exact score-preserving record. Keep
+Ce_0 plus H plus Ce_* in E, and send its complement to the flag. The
+kept joint block reduces the reference and contains the entire source.
+The discarded joint block is supported in the bright retained sector,
+where W is a scalar, and carries no source mass. Its benchmark before
+and after flagging has the same trace, since the benchmark on that block
+is just the reference times its bright likelihood. Consequently its
+negative contribution to the trace residual has the same norm, and the
+kept contribution is identical. The source log expectation is also
+identical on the kept reducing block, so the actual entropy loss and
+the ratio are preserved exactly using at most seven output environment
+dimensions. This gives a physical success and failure on the same
+inputs under two specified choices of kept space.
+
+Small-loss collective window with the same reference construction
+
+For k large put theta=1/k, replace u by theta u with u the unit vector
+above, and now take p=k^(-10). The pure rare comparison has squared
+bright norm theta^2/(1+theta^2). Every preceding fixed-k argument
+works with M=1+theta^2 and gamma=sqrt((1-p)/M). In particular the top
+active singular eigenvalue is at least 1-p, and the positive Helstrom
+eigenvalue is bounded below for each fixed k by
+theta/sqrt(M)-sqrt(p)-p>0. The sequential subspace calculation still
+gives the same K0 because theta is held fixed throughout t then s.
+The recomputed rare comparison has limiting squared bright norm
+(1-L)theta^2/(1+theta^2). Its limiting rare Schur coefficient is
+1+L theta^2. This uses the same projection on A0 K0 and no change
+to the construction of E or the channel. Select s then t so both
+entropy limits and the compressed squared overlap hold within
+o(theta^2), which is possible for each k by the successive limits.
+
+The exact marginal entropy cancels as before, giving
+
+    Delta/theta^2 -> 1,  Delta_T/theta^2 -> 1-L,
+    e/theta -> 2,        e_T/theta -> 2sqrt(1-L).
+
+For the entropy limits, the input rare term is log(1+theta^2), and
+the output rare term is log((1+theta^2)/(1+L theta^2)). The other
+terms H_2(p) and p log((k-1)B_0) are o(theta^2). The pure comparison
+trace-norm errors O(sqrt(p)+p) are o(theta^2) as well. Thus the actual
+loss in e has a strictly positive leading coefficient on the scale
+sqrt(Delta), while both limiting squared-residual scores equal four.
+
+For any integers N_k with N_k Delta -> lambda in (0,infinity), the
+comparison errors after N_k copies vanish by the same telescoping
+bound, since N_k=O(theta^(-2)) and sqrt(p)=o(theta^2). Let a_k and
+b_k be the actual squared pure-comparison overlaps before and after
+compression. Then 1-a_k=theta^2+o(theta^2) and
+1-b_k=(1-L)theta^2+o(theta^2). The corresponding powers converge
+to exp(-lambda) and exp(-(1-L)lambda). The true limiting increase
+in equal-prior collective Bayes error is exactly
+
+    [sqrt(1-exp(-lambda))-sqrt(1-exp(-(1-L)lambda))]/2 > 0.
+
+It lower bounds the limiting reverse error for any common channel
+simulating the initial pair from the recomputed pair at those sample
+sizes. Consequently the same physical family separates relative
+residual retention and collective experiment simulation on the
+N Delta window, with an exact bounded record available as above.

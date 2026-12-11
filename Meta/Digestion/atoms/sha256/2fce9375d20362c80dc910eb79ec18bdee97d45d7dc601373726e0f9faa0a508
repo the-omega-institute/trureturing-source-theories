@@ -1,0 +1,87 @@
+## 1160. Antecedents, bibliography, independent checks and scope
+
+At the fixed research pin, VI §§489–490 already preserve an actual signed
+cut by adding reference resolvent directions. VI §§496–497 require a
+reference-reducing corner; VI §498 gives a square-root-tail obstruction
+for a different prescribed map with vanishing residual. VI §§504–505,510,
+IX §§699,703,715 and XII §§921–930 retain explicit reference-root,
+resolvent or corner hypotheses. XII §928 has a different isometric-decoder
+rank quantifier. They retain their attribution and are not contradicted.
+In (1159.3), the left Gram projection onto $r,e_0$ does not reduce the
+reference: its weighted $\sigma$ tail is zero while its actual $Y$ tail
+is $U^2/M$. Applying a reducing-corner identity there would violate its
+hypothesis. The current result instead proves failure of the specific
+original finite-$t$ top-$k$/source/positive-cut rule, at faithful retained
+marginals, positive entropy and arbitrarily large occupied inputs.
+No exhaustive external-priority claim is made.
+
+The external ingredients and their precise uses are standard:
+
+| Reference | Use here |
+| --- | --- |
+| G. Lindblad, “Completely positive maps and entropy inequalities,” *Communications in Mathematical Physics* 40 (1975), 147–151, [DOI 10.1007/BF01609396](https://doi.org/10.1007/BF01609396) | Finite CPTP relative-entropy data processing in Lemma 1156.1. |
+| C. W. Helstrom, “Quantum detection and estimation theory,” *Journal of Statistical Physics* 1 (1969), 231–252, [DOI 10.1007/BF01007479](https://doi.org/10.1007/BF01007479) | The equal-prior binary-risk identity; the pure rank-two norm and simulation inequalities are explicitly proved here. |
+| Finite spectral calculus, rank-one min–max interlacing, Schur complements and Lagrange interpolation | The elementary matrix steps displayed in §§1156–1159; these standard tools are not novelty claims. |
+
+The two DOI bibliographic records were checked against Crossref at
+publication. The supplied root research manuscripts are preserved unchanged
+as [the full-rank proof](../../../replay/petz-singular-compression-1156/full-rank-source.txt)
+and [rank-one source](../../../replay/petz-singular-compression-1156/rank-one-source.txt).
+The independent publication owner rederived the physical tensor trace,
+rank-one positive cut, finite singular spaces, moving-span limit, output
+root/entropy, exact interpolation constant, quantified deficiency and
+collective limits; its [combined audit](../../../replay/petz-singular-compression-1156/independent-appendix.txt)
+preserves the audit-stage provenance.
+
+The [CLI-brokered Pro rereview](../../../replay/petz-singular-compression-1156/pro-physical-review.txt)
+and its [receipt](../../../replay/petz-singular-compression-1156/pro-physical-review-receipt.json)
+checked the main physical chain after correcting an earlier interpretation
+of the joint operator as environmental. Its suggestion of a second positive
+spectator eigenvalue is not used: Lemma 1156.1 proves the opposite for a pure
+source. Its isolated numerical output-entropy approximation is replaced by
+the exact formula (1157.8), approximately $0.590516779595457$.
+The later small-loss collective addendum is independently derived here;
+the supplied rereview is not represented as reviewing that later addendum.
+The earlier polar response was advisory and did not derive either obstruction.
+Its conditioned Gram bound can be sharpened: fixing top left singulars gives
+$G-JGJ=R-JRJ$, $0\le R\le s_{k+1}^2I$, so
+$\|G-JGJ\|\le s_{k+1}^2$, without right-singular retention.
+This does not remove the present unbounded likelihood conditioning.
+
+Run the unchanged [standard-library exact replay](../../../replay/petz-singular-compression-1156/independent_exact_replay.py)
+and [finite physical replay](../../../replay/petz-singular-compression-1156/full_rank_physical_replay.py)
+with assertions enabled, using Python 3 and mpmath for the latter.
+The [exact output](../../../replay/petz-singular-compression-1156/independent-replay-output.txt)
+certifies the rational witness, Kraus completeness, every matrix-unit partial
+trace, actual positive root, signed cut, null-support repair and rational
+logarithm enclosures. The [physical output](../../../replay/petz-singular-compression-1156/full-rank-replay-output.txt)
+uses 140–260 decimal digits and populates up to 5,260 ORIGINAL occupied
+environmental modes on a 10,520-dimensional joint carrier. It computes the
+actual finite singular/Helstrom coefficients before compression and then
+recomputes the positive root and supported entropies. It obtains at
+$k=256,n=5000,s=10^{-6},t=10^{-40}$ the residual gap
+$0.07860788133826048\ldots$, actual losses
+$0.6933974526089353\ldots$ and $0.5907685021278122\ldots$.
+For the small-loss case with $t=10^{-60}$, $N=65536$, the evaluated
+pure-comparison risk gap is $0.01343017943865734\ldots$, with analytic
+risk-gap error at most $N(\sqrt p+p)<5.961\cdot10^{-8}$.
+These are high-precision diagnostics, not interval-certified general
+matrix theorems. Universal assertions and limits are proved above.
+The [provenance manifest](../../../replay/petz-singular-compression-1156/provenance.json)
+records exact input and replay hashes and distinguishes the supplied root
+proof, independent CLI audit and Pro's limited review role.
+
+The mathematical status is `repo-derived` ordinary proof. The reverse
+lower bounds quantify over every common simulator of the prescribed output
+experiment; they do not quantify over every original compression rule.
+Proposition 1159.1 supplies an exact bounded alternative. No general
+correlated-source $C(2)=6$, strict-above-six obstruction, Lean/kernel
+acceptance or frozen coverage is asserted. Formalization of these exact
+scoped statements remains pending. The existing [request #1751](https://github.com/the-omega-institute/trureturing-requests/issues/1751)
+has an original uniform-coefficient target and later actual-compression
+supplements. The binary small-loss [request #1152](https://github.com/the-omega-institute/trureturing-requests/issues/1152)
+targets the distinct Gibbs family of I Theorem 89.1, including arbitrary
+copywise caps and a collective decoder. The present prescribed-encoder
+corollary is a related scoped formalization supplement; it neither replaces
+that all-encoder theorem nor completes either request.
+

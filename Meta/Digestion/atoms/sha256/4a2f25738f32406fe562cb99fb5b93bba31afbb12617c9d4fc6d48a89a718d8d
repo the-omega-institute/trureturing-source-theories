@@ -1,0 +1,60 @@
+**Proposition 1156.2 (Actual marginals, likelihood and ranks).**
+If $1>t\langle v,(sA_0)^{-1}v\rangle$, then (1156.3) is supported
+physical data, with pure entangled source and faithful $P,Q$. Precisely,
+
+$$
+\begin{aligned}
+b_t&=2+s^2\operatorname{Tr}A_0^2+t^2\theta^2,&
+Z_t&=2+s^2\operatorname{Tr}A_0^2+t^2(1+2\theta^2),\\
+P&=\operatorname{diag}(p,1-p),&
+Q&=Z_t^{-1}\operatorname{diag}(b_t,t^2M),\\
+W&=\operatorname{diag}\left(\frac{pZ_t}{b_t},
+\frac{(1-p)Z_t}{t^2M}\right)\otimes I_E.
+\end{aligned}
+\tag{1156.4}
+$$
+
+Writing $m=k+4+n$, the input environment has dimension $m$,
+$\operatorname{rank}\sigma_t=\operatorname{rank}S_t=
+\operatorname{rank}Y_t=m$, and $\operatorname{rank}W=2m$.
+The source has rank one and Schmidt rank two; both retained marginals
+have rank two. The environmental marginal of $\sigma_t$ has rank $m$.
+
+Proof. The active block has Schur complement
+$t-t^2\langle v,(sA_0)^{-1}v\rangle>0$. The bright $F,F'$ blocks
+are positive, and all remaining joint directions are null. Both source
+coordinates lie in this support. Squaring gives
+
+$$
+(G_t^2)_{br}=t(sA_0v+tv)e_0^*\ne0,\qquad
+\operatorname{Tr}_E(G_t^2)_{br}
+=t\langle e_0,sA_0v+tv\rangle=0.
+\tag{1156.5}
+$$
+
+Thus nonzero physical coherence does not give an off-diagonal retained
+marginal. The source coherence likewise has distinct environmental
+endpoints $e_0,e_*$. The diagonal traces give (1156.4). Since $G_t\ge0$,
+$\sqrt{\sigma_t}=G_t/\sqrt{Z_t}$. On the active joint block the actual
+weighted root, with $\beta_t=\sqrt{p/b_t}$ and
+$\gamma=\sqrt{(1-p)/M}$, is
+
+$$
+S_t^{\mathrm{act}}=
+\begin{pmatrix}\beta_t sA_0&\beta_t tv\\\gamma v^*&\gamma\end{pmatrix}.
+\tag{1156.6}
+$$
+
+Its bright spectator blocks are $\beta_t I_F/\sqrt f$ and
+$\beta_t I_{F'}/\sqrt n$, and it is zero elsewhere.
+$\|S_t\|_2^2=\operatorname{Tr}(W\sigma_t)=\operatorname{Tr}P=1$.
+The positive support has dimensions $5+f+n=m$; invertibility of $W$
+preserves this rank. The rare $e_0$ population and positive bright
+populations on $H,F,F'$ prove full environmental occupation.
+The intentional joint kernel has dimension $m$. $\square$
+
+The prescribed rule keeps the environmental coefficients of the largest
+$k$ left and right singular vectors of the actual $S_t$, the source
+vector, and the entire positive cut of $\rho-Y_t$. By Lemma 1156.1 the
+last cut is a single vector. No limiting surrogate is used for selection.
+

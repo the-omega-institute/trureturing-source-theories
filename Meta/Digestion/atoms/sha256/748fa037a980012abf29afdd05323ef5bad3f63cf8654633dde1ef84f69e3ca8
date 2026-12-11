@@ -1,0 +1,90 @@
+**Lemma 1156.3 (Three actual coefficients and their successive span).**
+Fix $k,p,\theta$ with $p$ sufficiently small that
+$\theta/\sqrt M>\sqrt p+p$. For every sufficiently small $s>0$,
+and then sufficiently small $t>0$, the selected singular space consists
+of one simple active pair and all $F$. Its kept environment is
+
+$$
+K_{s,t}=\mathbb Ce_0\oplus F\oplus L_{s,t},\quad \dim L_{s,t}=3,
+\qquad
+\lim_{s\downarrow0}\lim_{t\downarrow0}\Pi_{L_{s,t}}
+=\Pi_{K_0},\quad K_0=\operatorname{span}(\nu,A_0\nu,A_0^2\nu).
+\tag{1156.7}
+$$
+
+The conclusion is independent of the chosen singular basis within $F$.
+
+Proof. At fixed $s$, let $t\downarrow0$ in (1156.6), put
+$\beta=\beta_0$, $h=\beta^2s^2$ and $D=hA_0^2$. Its right Gram is
+
+$$
+Y_0^{\mathrm{act}}=\operatorname{diag}(D,0)
++\gamma^2(v,1)(v,1)^*.
+\tag{1156.8}
+$$
+
+Its top eigenvalue $\lambda\ge1-p$ is simple once
+$\|D\|<1-p$, since rank-one interlacing bounds every other active
+eigenvalue by $\|D\|$. Choose $4096s^2<1/f$. Then these eigenvalues
+are below $\beta^2/f$, whereas $\beta^2/n<\beta^2/f$.
+For small $p$ the latter cluster is below $\lambda$. These strict
+inequalities persist for positive small $t$, and exactly the full
+$f$-dimensional cluster is selected.
+
+Split $Y_t$ into the rare and bright weighted-row Grams, of traces
+$1-p$ and $p$. The normalized rare Gram is the fixed pure state of
+$(v,1)/\sqrt M$ on the active block. Replacing the source by
+$|r,e_0\rangle\langle r,e_0|$ costs $2\sqrt p$ in trace norm,
+and replacing $Y_t$ by this pure rare Gram costs at most $2p$.
+Therefore, at every physical $t$ and also in the limit,
+
+$$
+\left|e-\frac{2\theta}{\sqrt M}\right|
+\le\epsilon_p:=2\sqrt p+2p.
+\tag{1156.9}
+$$
+
+In particular the positive eigenvalue $\mu=e/2$ stays positive.
+On the active block, the limiting right singular vector, its left partner,
+and the Helstrom vector have nonzero bright $H$ coefficients proportional
+to, respectively,
+
+$$
+x_1=(\lambda I-D)^{-1}\nu,\quad x_2=A_0x_1,
+\quad x_3=(D+\mu I)^{-1}\nu.
+\tag{1156.10}
+$$
+
+The first follows from the rank-one eigenvalue equation; applying $S_0$
+gives the second, with nonzero factor $\beta s$. For the third use
+$f_+\propto(Y_0+\mu I)^{-1}\psi$. If its active inner product with
+$(v,1)$ were zero, its active part would be a nonzero rare vector,
+contradicting that zero inner product. Thus its bright coefficient is
+nonzero. Its possible $e_*$ component is already in $F$.
+The source supplies $e_0,e_*$, and the cluster supplies all $F$.
+Each active singular vector has only a bright $H$ coefficient and a rare
+$e_0$ coefficient; the Helstrom vector has that same pattern plus $e_*$.
+Their finite-$t$ supports have the same pattern. Hence there are at most
+three $H$ directions, with no hidden fourth coefficient.
+
+As $s\downarrow0$, $\lambda,\mu$ have positive fixed-parameter floors,
+and the convergent resolvent expansions give
+
+$$
+\lambda x_1=\nu+(h/\lambda)A_0^2\nu+O(h^2),\quad
+\mu x_3=\nu-(h/\mu)A_0^2\nu+O(h^2),\quad
+\lambda x_2=A_0\nu+O(h).
+\tag{1156.11}
+$$
+
+The difference of the first two vectors divided by
+$h(1/\lambda+1/\mu)$ tends to $A_0^2\nu$. Together with the other
+two columns this gives the independent limits
+$\nu,A_0\nu,A_0^2\nu$, by the four distinct nodes.
+Thus the three directions have rank three for all sufficiently small
+positive $s$. Their projection tends to $\Pi_{K_0}$; merely taking
+individual column limits would miss this assertion.
+At each such fixed $s$, simplicity and rank-three continuity give the
+finite-$t$ projection limit in (1156.7). This proves the stated order
+of limits through physical $t>0$. $\square$
+
