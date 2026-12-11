@@ -27,3 +27,7 @@ erdos699-prime-gap: Meta/erdos699-prime-gap/mise.toml
 .PHONY: figure-eight-f9
 figure-eight-f9: Meta/figure-eight-f9/mise.toml
 	@mise -C Meta/figure-eight-f9 exec http:trureturing-figure-eight-f9 -- trureturing-figure-eight-f9
+
+.PHONY: kneser-embeddings
+kneser-embeddings: Meta/kneser-embeddings/mise.toml
+	@mise -C Meta/kneser-embeddings exec http:trureturing-kneser-embeddings -- trureturing-kneser-embeddings
