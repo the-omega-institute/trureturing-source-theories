@@ -1,0 +1,194 @@
+{
+  "status": "all independent exact assertions passed",
+  "pin": "a36fdd760dba9458bbd39c3771ded76fbad61d3f",
+  "constants": {
+    "B0": {
+      "exact": "2009552547934699/2009613929280000",
+      "decimal": "0.999969456150553757570937"
+    },
+    "a1": {
+      "exact": "-12346654699/100480696464",
+      "decimal": "-0.122875886946340304578484"
+    },
+    "a3": {
+      "exact": "3276800/2093347843",
+      "decimal": "0.00156533946852520295643957"
+    },
+    "b": {
+      "exact": "104857600/2093347843",
+      "decimal": "0.0500908629928064946060663"
+    },
+    "k4": {
+      "exact": "-4456982046460854859959799/17262452207687313653760000",
+      "decimal": "-0.258189392378220286609958"
+    },
+    "K": {
+      "exact": "4456982046460854859959799/11027928800614265764026777600",
+      "decimal": "0.000404154046244168430427218"
+    },
+    "d4": {
+      "exact": "4456982046460854859959799/4419187765167952295362560000",
+      "decimal": "0.00100855231397742299457015"
+    },
+    "h41": {
+      "exact": "1146391813892147697399799/1726245220768731365376",
+      "decimal": "664.095575819544687086739"
+    },
+    "h43": {
+      "exact": "-3269107463694429/274379288477696",
+      "decimal": "-11.9145562401302431483631"
+    },
+    "r": {
+      "exact": "2093271043/4186695686",
+      "decimal": "0.499981656178103220277854"
+    },
+    "s": {
+      "exact": "-6279813129/4186695686",
+      "decimal": "-1.49994496853430966083356"
+    },
+    "r4": {
+      "exact": "-3448531492259069961/71926884198697140224",
+      "decimal": "-0.0479449586990664544753211"
+    },
+    "s4": {
+      "exact": "10345594476777209883/71926884198697140224",
+      "decimal": "0.143834876097199363425963"
+    },
+    "C_F": {
+      "exact": "1146391813892147697399799/212113912588838895616",
+      "decimal": "5404.60453489588335832721"
+    },
+    "gamma0": {
+      "exact": "22351293003317541/200324514789859609280000",
+      "decimal": "0.000000111575425637566348473268"
+    },
+    "cap3_gap_star": {
+      "exact": "262144/52333696075",
+      "decimal": "0.00000500908629928064946060663"
+    },
+    "contact_jacobian_det": {
+      "exact": "-81/2",
+      "decimal": "-40.5000000000000000000000"
+    }
+  },
+  "zref": [
+    "224231427/669871309760000",
+    "119399219197/2009613929280000",
+    "-224231427/669871309760000",
+    "-84609066084987/54875857695539200"
+  ],
+  "closed_window_margins": [
+    {
+      "c": "0",
+      "minimum_stated_slack": "224231427/669871309760000"
+    },
+    {
+      "c": "1/10000",
+      "minimum_stated_slack": "626884611/669871309760000"
+    },
+    {
+      "c": "1/5000",
+      "minimum_stated_slack": "205907559/133974261952000"
+    }
+  ],
+  "quartic_forcing_variation": [
+    "0",
+    "-3/16",
+    "19/16",
+    "-2",
+    "1/512",
+    "1/512"
+  ],
+  "quartic_extraction_weights": [
+    "16",
+    "-32",
+    "32",
+    "-32",
+    "16"
+  ],
+  "native_component_bounds": [
+    {
+      "component": "++",
+      "bound": "(100663296000000*c + 2009552547934699)/2009613929280000",
+      "gaps": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "component": "+-",
+      "bound": "(100663296000000*c + 1339705814174699)/2009613929280000",
+      "gaps": [
+        "2093271043/6280043529",
+        "2093271043/6280043529"
+      ]
+    },
+    {
+      "component": "-+",
+      "bound": "(5959267123200*c + 53589755728487)/80377243353600",
+      "gaps": [
+        "350439938792409386101349/1051609556253404039280000",
+        "350437409633568425421413/1051609556253404039280000"
+      ]
+    },
+    {
+      "component": "--",
+      "bound": "(12079595520000*c + 251193671835197)/251201372520000",
+      "gaps": [
+        "22351293003317541/200324514789859609280000",
+        "437413134502873091/1402271603529017264960000"
+      ]
+    }
+  ],
+  "pinned_sources": [
+    {
+      "path": "docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md",
+      "sha256": "ecbe6350a811aebee89cb9abf7c34f164fd1b29f26fe7d1f0eaed999bb13ac71",
+      "bytes": 471423
+    },
+    {
+      "path": "docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION.md",
+      "sha256": "c86fdb74a2fb715d17c34e9eb18ffcfae5b60491ad16a1016f1413ce62d3bdd4",
+      "bytes": 609305
+    },
+    {
+      "path": "docs/develop/theory/FOUR_VERTEX_BOUNDARY_CONTROL_MASS_WINDOWS.md",
+      "sha256": "6a626a77e6a63d0d048c3bdacb0709dc9037aeef289f6f05bb0f53172dde69b8",
+      "bytes": 91246
+    },
+    {
+      "path": "docs/develop/theory/VANISHING_CENTER_MASS_STAR_TRANSPORT.md",
+      "sha256": "eb3773b7cbe6dca9103b22d2fdd8950ffe830981562557b856ff0ef2229a3661",
+      "bytes": 234966
+    },
+    {
+      "path": "docs/develop/four-vertex-exact-positivity-face-20261211/author/proof.txt",
+      "sha256": "a72b0bfb265cdd27f366012ae86650c8d967120f864e8b608fdacff86cee8af9",
+      "bytes": 25500
+    },
+    {
+      "path": "docs/develop/four-vertex-exact-positivity-face-20261211/audit.txt",
+      "sha256": "552baf2284e8b260a736f9515f4f3571f11cfd1b165d56c0845e5add8f966977",
+      "bytes": 9582
+    }
+  ],
+  "audited_inputs": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/four-vertex-mass-windows/brief.txt",
+      "sha256": "6702d5faa8a72855071a3f9c716b0732fb3eb4308bac29b2c8e16f83b28fd5d0"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/four-vertex-mass-windows/proof.txt",
+      "sha256": "7134cf4de797197e7f9905f3b266b6fdba00bcbca677ce0d23ef0fca49d68ce6"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/four-vertex-mass-windows/verify_exact.py",
+      "sha256": "f3e3386a39e20ebfe924021abb040bd6e1a51708001497e5cf7650a2784fb1d3"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/four-vertex-mass-windows/verification.json",
+      "sha256": "78080471c3b31d7917f25c29447467cbbb9b006d60b11f9b7cd394dd68f5ff2c"
+    }
+  ],
+  "limits": "Exact finite algebra only; continuum, uniformity and causal arguments are proved in audit.txt. No numerical horizon certification."
+}

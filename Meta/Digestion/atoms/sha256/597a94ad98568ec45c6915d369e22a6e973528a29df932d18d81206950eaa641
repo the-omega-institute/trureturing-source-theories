@@ -1,0 +1,94 @@
+**Proposition 24.2 (Uniform deficit and causal separation).** Put
+
+$$
+\begin{aligned}
+h&=\frac{1146391813892147697399799}{1726245220768731365376}>0,&
+r_4&=-\frac{3448531492259069961}{71926884198697140224},\\
+s_4&=-3r_4,& C_F&=\frac{h}{-a_1}
+=\frac{1146391813892147697399799}{212113912588838895616},\\
+\mathfrak h(d)&=\min\!\left\{\gamma_0,
+\frac{|k_4|-256d}{2C_F}\right\},&&0\le d\le d_4.
+\end{aligned}
+\tag{24.2}
+$$
+
+For known plus the minimum with $\gamma_0$ may be omitted. Uniformly
+over this $d$ interval and every $m_0(T)$,
+
+$$
+\begin{aligned}
+\sqrt{14}R_5(T,dT^4)&\le B_0-\mathfrak h(d)+CT,\\
+\sqrt{14}R_4(T,\delta)&\ge B_0-C\sqrt T\quad(\delta\ge0),\\
+R_4-R_\infty&\ge\mathfrak h(d)/\sqrt{14}-C\sqrt T,\\
+R_4-R_5&\ge\mathfrak h(d)/\sqrt{14}-C\sqrt T.
+\end{aligned}
+\tag{24.3}
+$$
+
+Here $\mathfrak h(d)=\gamma_0$ for unknown label on $[0,d_4/2]$.
+At $d=0$ these are separations from a particular five-read estimator;
+five-read equality with the whole record is not asserted.
+
+Proof. The residual row of $\ell_4-h\ell_1-h_{43}\ell_3$ is
+$(r_4,s_4,r_4,r_4)$ with slope coefficient $-h$. For a $++$ chord
+let $m,n$ be its masses, $a,b_-$ its slopes,
+$S=\epsilon m-a\ge0$, $Z=p_{H,1}+p_{L,0}+p_{L,2}+p_{L,3}\ge0$.
+The exact identities are
+
+$$
+\begin{aligned}
+L_0&=2B_0-X^*+a_1\ell_1+a_3\ell_3\\
+&=(r-\epsilon a_1)(1-m)+3r(1-n)-a_1(S+b_-)+4rZ,\\
+E_4&=k_4-\ell_4+h\ell_1+h_{43}\ell_3\\
+&=(r_4-\epsilon h)(1-m)-s_4(1-n)-h(S+b_-)+(r_4-s_4)Z.
+\end{aligned}
+\tag{24.4}
+$$
+
+The largest ratio of absolute coefficients of $E_4$ to coefficients
+of $L_0$ is exactly $C_F$, attained by the slope-slack coefficient.
+Thus $|E_4|\le C_FL_0$. The first-four-jet kernel and
+$|\ell_4|\le256d$ give a $++$ half-gap deficit at least
+$(|k_4|-256d)/(2C_F)$; apply (23.5) to the other components.
+At the five fixed quartic extrema, interpolation gives
+$\ell_j=O(T^{4-j})$, $j<4$, and $|\ell_4|\le256d+O(T)$ uniformly
+even at $d=0$. Apply (24.4) and the component duals, and take the Borel
+compatible-range midpoint. This proves the first bound. Exact arithmetic
+also gives $|k_4|/(4C_F)>\gamma_0$.
+
+For the second bound use the rank-four prior method already proved in
+**this volume §§5 and 9 for the distinct earlier fixture**
+($q=\sqrt3/512$, $\epsilon_0=\epsilon_1=10^{-6}$). Its numerical
+constants are not transferred. Here start from $g_{\rm ref}$'s mass-one
+pair, contract both complete parameters by $\eta_p$ toward the common
+uniform mass-one state and midpoint gains, and perturb each with
+$\sum_{j=0}^3Z_jH_j$, where $Z\sim N(0,b_p^2I_4)$ conditioned on
+$\|Z\|\le b_p$, $b_p=k\eta_p$. The temperature directions have zero
+mass; small fixed $k$ keeps every draw native. Set the entire error to
+zero. These two complete input laws are fixed before and independently
+of the seed; symmetry preserves their mean target half-gap
+$(1-\eta_p)B_0/\sqrt{14}$.
+
+For clarity, the statistical comparison does not choose an adversary
+after the ages. Newton divided differences bound the minimum-norm shift
+interpolating the $O(T^4)$ base contrast at any at-most-four ages by
+$CT$, uniformly for clustered nodes; repeats add no equation. At a
+frozen seed and numerical prefix the unconditioned Gaussian conditional
+law has mean $A^\dagger(y-f_i)$ and covariance $b_p^2P_{\ker A}$.
+All prefix shifts are projections of the terminal shift. Normalized
+innovation rows are orthonormal, so the conditional entropy-chain sum
+is at most $C T^2/b_p^2$; dependent rows predict identical point masses.
+Stopping is padded by dummy symbols. Pinsker gives transcript variation
+$O(T/b_p)$. Append an independent Gaussian and reconstruct coefficients
+using their posterior mean and null-space covariance. At a common
+augmented transcript the reconstructions differ by $O(T)$; their cutoff
+indicators differ only in a radial shell of probability $O(T/b_p)$.
+Division by the same fixed positive cutoff probability preserves this
+variation bound for the physical conditioned priors. Clip estimates to
+the physical target interval and average the two signed lower bounds
+on absolute loss. The result is
+$(1-\eta_p)B_0/\sqrt{14}-CT/\eta_p$. Taking $\eta_p=\sqrt T$ proves
+the bound for every private randomized Borel policy, including repeats
+and stopping. All masses are one and zero error is admissible for
+every $\delta$. Subtraction proves the remaining inequalities.
+

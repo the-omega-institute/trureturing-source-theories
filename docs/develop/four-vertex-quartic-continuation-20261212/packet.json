@@ -1,0 +1,70 @@
+{
+  "schema": "four-vertex-quartic-proof-packet-v1",
+  "base": "307658b0a57b45aeb397a3619837766bea533645",
+  "immutable_preparation_pin": "1cfb207a24cbc172890aef5009f46c164ccecaff",
+  "files": {
+    "preparation-envelope.json": {
+      "bytes": 10412,
+      "sha256": "435ad65afb8b9702362d02b668d9dc76798bad9859574a961b5f07a121c886c7",
+      "supplied_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/four-vertex-quartic-prep/publication-envelope.json"
+    },
+    "theory-append.md": {
+      "bytes": 23276,
+      "sha256": "e7a0a6704bd4402319d0048d94611885f20d8a3db3318bb546bb5a6e1c9d5a18",
+      "supplied_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/four-vertex-quartic-prep/theory-append.md"
+    },
+    "audit.txt": {
+      "bytes": 15063,
+      "sha256": "23761fe0a12b887a9d269b060df05c1ea3638dd49fbf973459b7a93a8a4ae380",
+      "supplied_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/four-vertex-quartic-prep/audit.txt"
+    },
+    "replay.py": {
+      "bytes": 7986,
+      "sha256": "f65b7ac70548b30138b576e1ffe0eabc6a2fa43e39ad01efc98fbd87ee7e468d",
+      "supplied_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/four-vertex-quartic-prep/replay.py"
+    },
+    "author/mass-windows-proof.txt": {
+      "bytes": 29583,
+      "sha256": "7134cf4de797197e7f9905f3b266b6fdba00bcbca677ce0d23ef0fca49d68ce6",
+      "supplied_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/four-vertex-mass-windows/proof.txt"
+    },
+    "author/verify_exact.py": {
+      "bytes": 7493,
+      "sha256": "f3e3386a39e20ebfe924021abb040bd6e1a51708001497e5cf7650a2784fb1d3",
+      "supplied_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/four-vertex-mass-windows/verify_exact.py"
+    },
+    "author/verification.json": {
+      "bytes": 5839,
+      "sha256": "78080471c3b31d7917f25c29447467cbbb9b006d60b11f9b7cd394dd68f5ff2c",
+      "supplied_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/four-vertex-mass-windows/verification.json"
+    },
+    "antecedent-audit/audit.txt": {
+      "bytes": 31549,
+      "sha256": "8d95a6d125413fe925911317690bbaba654d0540e17453feaf20047fb10240e9",
+      "supplied_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/four-vertex-mass-windows-audit/audit.txt"
+    },
+    "antecedent-audit/replay.py": {
+      "bytes": 8322,
+      "sha256": "7c9852db551a49499bfff8483d8a877a3e9ca8da346ed1ce85aeede9206b1383",
+      "supplied_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/four-vertex-mass-windows-audit/replay.py"
+    },
+    "antecedent-audit/verification.json": {
+      "bytes": 6183,
+      "sha256": "f13f0d770bb0cf6e831c88dac1987a84c332f63b916836b3e0f3be738a4f71f6",
+      "supplied_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/four-vertex-mass-windows-audit/verification.json"
+    },
+    "author/finite-quartic-proof.txt": {
+      "bytes": 8620,
+      "sha256": "838225e95d79ca655278f0ef93ba4c01c07645319ca1eb259516201d293bc927",
+      "supplied_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/four-vertex-finite-quartic/proof.txt"
+    }
+  },
+  "replay": "python3 -B replay.py (Python and SymPy; exact premises only)",
+  "source_replay": "python3 -B replay.py --source-root ROOT before appending; immutable preparation pin checked against ROOT",
+  "analytic_proofs": [
+    "../theory/FOUR_VERTEX_BOUNDARY_CONTROL_MASS_WINDOWS.md \u00a7\u00a723\u201326",
+    "audit.txt",
+    "antecedent-audit/audit.txt"
+  ],
+  "new_formal_coverage": false
+}

@@ -1,0 +1,53 @@
+**Theorem 24.1 (Quartic saturation, including limiting equality).** Let
+$F$ be the closed four-dimensional face (18.2), with fixed slope
+difference $\epsilon$, and let $\delta_F(T)=\tfrac12\min_{g\in F}\|g\|_\infty$.
+Then
+
+$$
+\delta_F(T)=d_4T^4+O(T^5),\qquad
+d_4=\frac{|k_4|}{256}
+=\frac{4456982046460854859959799}{4419187765167952295362560000}.
+\tag{24.1}
+$$
+
+For a fixed mass interval, define $W_4(d)$ as the largest starred
+half-target over its actual ordered native chord components with
+$\ell_0=\cdots=\ell_3=0$, $|\ell_4|\le256d$. For known plus retain
+only $++$. For every fixed $d>0$, this is the whole-record and
+cap-$N$, $N\ge5$, leading value. In both label conventions,
+$W_4(d)=B_0$ if and only if $d\ge d_4$. The minimum leading cap is
+five for $0<d<d_4$ and four for $d\ge d_4$.
+
+Proof. Since $g_{\rm ref}\in\operatorname{relint}F$, change its lower
+four jets by $O(T)$ native corrections to match
+$k_4T^4 C_4(2s-1)/128$. Its fourth jet changes by $O(T)$, giving the
+upper bound in (24.1). For a minimizing signal, fixed-node interpolation
+forces $\ell_j=O(T^{4-j})$, $j<4$; invertibility of $A$ then gives
+$z=z_{\rm ref}+O(T)$ and $\ell_4=k_4+O(T)$. Leading-coefficient
+extraction at the five quartic extrema has weights
+$(16,-32,32,-32,16)$, of absolute sum $128$. The fifth-order remainder
+gives the matching lower norm bound; the two-error band supplies the
+additional factor two in $256$.
+
+The leading LP identification is the existing finite-jet/Chebyshev
+argument of the parent volume §§28–29. Explicitly, five-node interpolation
+gives its upper bound by compactness. For the lower bound contract an
+optimizing pair a fixed small fraction toward a common admissible state
+with interior temperatures and gains, then use the existing zero-mass six-jet
+right inverse to set the lower four Chebyshev jets, preserving the fourth
+and fifth. This costs $O(T)$ and fits inside the contraction slack and
+strict band margin for fixed $d>0$. Opposite analytic errors agree on
+the whole record before the seed. First let $T\to0$, then let the
+contraction fraction tend to zero. This also works at mass exactly one.
+
+On the four-jet kernel the $++$ normal bounds the half-target by $B_0$;
+equality forces $F$. Its only zero-lower-jet signal is $g_{\rm ref}$.
+Other label components are at most $B_0-\gamma_0$. Therefore equality
+in the LP occurs precisely when $|k_4|\le256d$. At $d=d_4$, contract
+the mass-one $g_{\rm ref}$ pair first to create a strict band margin
+before the $O(T)$ repair. This proves limiting equality, irrespective
+of the unknown sign of the $O(T^5)$ term in (24.1). No finite-time
+endpoint attainment follows. Four-node upper bounds tend to $B_0$ at
+fixed $d$, and the cap-three prior of §23 supplies their strict gap.
+The next proposition supplies the strict cap-four gap below threshold.
+

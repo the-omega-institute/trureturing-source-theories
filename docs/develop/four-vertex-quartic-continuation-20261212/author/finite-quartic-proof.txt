@@ -1,0 +1,154 @@
+Exact five-read finite-time attainment on the first sub-saturation quartic face
+
+Candidate ordinary proof. The native experiment and constants are taken from
+the sibling four-vertex-mass-windows/proof.txt, equations (1), (2), (9)-(14),
+(23)-(24), and (30)-(35). The port is exactly the positive graph and tip
+sensor of Theory #1224 and the cited metric lift. Preserve both physical
+labels, the full pre-seed Borel error curve, and every mass window [m0(T),1].
+Write all target gaps below in starred units sqrt(14), and d=delta/T^4.
+
+Put h=h41>0 and let
+    u_* = 24914603/3525946030000,
+    d_* = (|k4|-h u_*)/256
+        = 2303346771004751875/2326091195337374957568.
+For every closed interval J contained in (d_*,d4) there is T0(J)>0 such
+that, uniformly in d∈J and m0(T)∈[0,1], five fixed reads exactly attain
+the finite-time whole-record minimax risk at delta=d T^4. For the known plus label this covers all such J. For the unknown
+label the same result holds for every closed J contained in (d_mix,d4),
+where
+    u_mix = 2 gamma0/(-a1) = 67053879009952623/36922578647848898470000,
+    d_mix = (|k4|-h u_mix)/256.
+The exact risk is the half-gap of the analytic contact chord constructed
+below, divided by sqrt(14). Its leading value in starred units is
+    W4(d) = B0 + (a1/(2h)) (|k4|-256d).
+The leading formula extends to the closed endpoints of each
+respective interval. For each
+compact J the positive gap to every causal policy with cap four follows
+from the existing pre-seed lower bound (34) in the sibling proof. The
+five-read finite-time claim is confined to compact interior intervals.
+
+1. The enlarged physical face and its quartic leading value
+
+Keep the low spatial endpoint e1 and the high spatial endpoint
+(z0,0,z2,1-z0-z2), both of mass 1. Allow all calibration differences
+D0,D1,D2, instead of fixing D1=epsilon. Set u=epsilon-D1. Solving
+ell0=ell1=ell2=ell3=0 in these coordinates gives
+    z0 = 224231427/669871309760000 - 3173351427*u/66987130976,
+    z2 = 119399219197/2009613929280000 + 72293580803*u/200961392928,
+    D0 = -z0,
+    D2 = -84609066084987/54875857695539200
+          + 1086730885404675*u/137189644238848,
+    ell4 = k4+h*u.
+These are direct solutions of the literal Taylor rows in the sibling
+proof. The first coordinate is positive for 0≤u<u_* and zero at u_*,
+and both other used coordinates stay positive at both ends. At both
+ends |D0|<1/20 and |D2|<1/10, hence throughout by affinity. Choose
+alpha0±=1/40±D0/2, alpha1±=epsilon/2±D1/2, alpha2±=±D2/2.
+The slope gains are strictly interior for 0<u≤u_*, since u_*<epsilon.
+This realizes native endpoints for u=(|k4|-256d)/h in [0,u_*].
+The starred half-gap follows from (31), with Z=0 and m=n=1, namely
+B0+a1*u/2. Conversely (31), restricted to exact vanishing lower jets,
+implies that any ++ chord with |ell4|≤256d loses at least
+(|k4|-256d)/(2 C_F). Here C_F=h/(-a1), and this bound is attained.
+Every other label pair is bounded by B0−gamma0 at the four-jet
+kernel. It follows that the formula also holds for the unknown
+label whenever u≤u_mix, and the finite-time argument for that label
+uses a compact subset of u<u_mix. Here u_mix≈1.82e-6 is strictly
+below u_*≈7.07e-6. Both mass-one endpoints exist for every allowed
+m0, and every upper bound holds for the largest permitted mass window.
+
+2. Five exact contacts
+
+Use affine coordinates (z0,z2,D0,D1,D2) on the enlarged face above,
+temporarily allowing real coordinates without the inequalities.
+The linear five-jet map on its tangent is invertible. Indeed fixing
+ell0 through ell3 determines (z0,z2,D0,D2) after D1 is specified,
+by the cited four-by-four determinant. Changing D1 on that line
+changes ell4 with nonzero slope -h. Let H_j, 0≤j≤4, be the tangent
+signals with their first five jets equal to the j-th coordinate
+vector. Then H_j(t)=t^j+O(t^5). Let g_base be the unique affine
+signal with zero first five jets, which need not be a physical
+endpoint difference. Near T=0 consider the normalized expression
+    F(s)=g_base(Ts)/(2d T^4)+sum_j q_j T^(-j) H_j(Ts).
+The right hand side is smooth at T=0, uniformly for d in J in
+each fixed C^k[0,1] norm. At T=0 it is a polynomial with
+coefficients q_j. Set its five contact values at endpoints and
+three interior nodes to (-1,1,-1,1,-1), and set its derivatives
+at the three interior nodes to zero. At T=0 use -C4(2s-1) and
+its interior extrema. The Jacobian has invertible Vandermonde
+value block, zero node derivative in that block, and nonzero
+diagonal of second derivatives in the derivative block. By the
+implicit function theorem the exact contact solution is smooth
+for small T, uniformly on J. Uniformity follows by covering J
+with finitely many local neighborhoods, with the nearby solutions
+agreeing by uniqueness. The derivative is bounded away from zero
+away from the three limiting stationary points and is strictly
+monotone in their neighborhoods. Thus there are no other extrema,
+and |F|≤1 on the whole interval.
+
+The actual contrast is g_T=g_base+2d sum_j T^(4-j) q_j H_j. Its
+jets tend to (0,0,0,0,-256d) with error O(T), uniformly on J,
+so its affine coordinates tend to the physical pair just computed.
+All three used spatial coordinates and all calibrations have
+strict reserve there, uniformly on J. The complementary zero
+spatial coordinates and exact masses are unchanged by the chart.
+The corresponding actual endpoint and entire opposite errors
+∓g_T/2 are therefore feasible before observing any seed. Their
+entire records agree. Half their target gap is a lower bound
+even for arbitrary causal procedures or whole-record access.
+
+3. Reaching the pair with a five-point dual certificate
+
+At these five ages t_i=T s_i let nu_i be the unique weights such
+that the map g↦sum_i nu_i g(t_i) equals the starred target
+differential on the enlarged affine face. This amounts to exactness
+on all five tangent signals H_j. In terms of the native physical
+jets the exact tangent differential is
+    (a1/h) ell4 + (a3-a1*h43/h) ell3.
+Indeed, on the originally fixed-slope tangent ell4=h ell1+h43 ell3,
+and both sides vanish on a pure slope calibration direction. The
+H_j Vandermonde shows T^4 nu_i tends to (a1/h) times the leading
+coefficient extraction weights at the five degree-four extrema.
+These limiting weights are nonzero with signs (-,+,-,+,-).
+In particular ||nu||_1=O(T^-4), and their signs agree with the
+true five contacts.
+
+The residual target row after subtracting this linear sample
+functional has exactly zero calibration coefficients, since all
+three calibration differences lie in the tangent. Its coefficients
+on spatial vertices 0,2,3 are exactly equal, by the two spatial
+tangent directions, and we write them as r_T with vertex 1 as
+s_T. For any native parameter row with jets ell_j, the difference
+between the sample function and its leading jet expression is
+O(T) times the row norm. To verify this, subtract sum_{j≤4}ell_j H_j
+from its signal, use its uniform O(t^5) remainder, and multiply by
+||nu||_1=O(T^-4). By (31),
+    r_T -> r'=r-(a1/h)r4,  s_T -> -3r',
+where r'>0 directly (r>0.49 and |a1*r4/h|<0.001).
+Thus the support range over all mass windows is exactly [s_T,r_T].
+Both extremizers are the physical pair in step 2. The affine
+estimator combining nu with the midpoint of that residual range
+has worst error at most delta||nu||_1+(r_T-s_T)/2 in starred units.
+Because each contact sign matches nu, this is exactly the physical
+pair half-gap. This proves equality for the known plus label.
+
+For the unknown label let J be compact in (d_mix,d4). Consider any
+compatible finite-data pair of distinct labels or two minus endpoints. Interpolation at the five
+ages and the uniform fifth-order remainder give ell_j=O(T^(4-j))
+for j<4, independently of the mass window. Apply (23) at c=0
+using these vanishing lower jets, to bound its starred half-gap
+by B0−gamma0+O(T). The plus pair attains B0+a1*u/2+O(T), strictly
+larger uniformly on J. Thus the midpoint of the full compatible
+target range over the two compact native label sets attains the
+same exact value. It is Borel by the compact finite-data
+semicontinuity argument in the sibling proof.
+
+4. Consequence for the minimum cap
+
+At fixed J compact inside (d_*,d4), the positive gap between B0
+and W4(d) has an infimum strictly greater than zero. The prior
+in the sibling proof gives R_4≥(B0-O(sqrt(T)))/sqrt(14), with all
+endpoint laws fixed before the independent seed. Thus five is the
+exact minimum cap in this nonempty quartic window. This uses that
+earlier proof only for the causal separation, not for the
+five-point exact finite-time upper or whole-record lower above.

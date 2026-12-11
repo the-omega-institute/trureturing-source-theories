@@ -1,0 +1,183 @@
+**Theorem 25.1 (Interior finite-time five-read attainment).** Define
+
+$$
+\begin{aligned}
+u_*&=\frac{24914603}{3525946030000},&
+d_*&=\frac{|k_4|-hu_*}{256}
+=\frac{2303346771004751875}{2326091195337374957568},\\
+u_{\rm mix}&=\frac{2\gamma_0}{-a_1}
+=\frac{67053879009952623}{36922578647848898470000},&
+d_{\rm mix}&=\frac{|k_4|-hu_{\rm mix}}{256}.
+\end{aligned}
+\tag{25.1}
+$$
+
+Then $0<d_*<d_{\rm mix}<d_4$. For every compact interval
+$J\subset(d_*,d_4)$ there is $T_0(J)>0$ such that, uniformly in
+$d\in J$, $m_0(T)\in[0,1]$ and $0<T<T_0(J)$, five fixed ages attain
+the **known-plus** exact finite-time whole-record minimax value at
+$\delta=dT^4$. Five is the minimum hard cap attaining it. The same
+assertions hold for **unknown label only on compact intervals**
+$J\subset(d_{\rm mix},d_4)$. In either applicable window, for $N\ge5$,
+
+$$
+R_N=R_\infty=r_5(T,d),\qquad
+\sqrt{14}\,r_5(T,d)=W_4(d)+O(T),\qquad
+W_4(d)=B_0+\frac{a_1}{2h}(|k_4|-256d).
+\tag{25.2}
+$$
+
+The leading formula holds also on $[d_*,d_4]$ for known plus and
+$[d_{\rm mix},d_4]$ for unknown label. These closed-endpoint statements
+concern leading values only. No exact finite-time assertion is made
+at $d_*$, $d_{\rm mix}$ or $d_4$.
+
+Proof. Enlarge (18.2) by freeing the slope difference $D_1$ and write
+$u=\epsilon-D_1$. Solving the lower four zero-jet equations gives
+
+$$
+\begin{aligned}
+z_0&=\frac{224231427}{669871309760000}
+     -\frac{3173351427}{66987130976}u,\\
+z_2&=\frac{119399219197}{2009613929280000}
+     +\frac{72293580803}{200961392928}u,\qquad D_0=-z_0,\\
+D_2&=-\frac{84609066084987}{54875857695539200}
+     +\frac{1086730885404675}{137189644238848}u,\qquad
+\ell_4=k_4+hu.
+\end{aligned}
+\tag{25.3}
+$$
+
+Here $z_0>0$ for $0\le u<u_*$ and vanishes at $u_*$. At both ends
+of $[0,u_*]$, $z_2,1-z_0-z_2>0$, $|D_0|<1/20$, $|D_2|<1/10$;
+affinity proves these inequalities throughout. Also $0<u_*<\epsilon$.
+Take $p_H=(z_0,0,z_2,1-z_0-z_2)$, $p_L=e_1$ and
+$\alpha_0^{H,L}=1/40\pm D_0/2$,
+$\alpha_1^{H,L}=\epsilon/2\pm D_1/2$,
+$\alpha_2^{H,L}=\pm D_2/2$. These are native mass-one endpoints,
+with all gains strictly interior for $0<u\le u_*$. Their half-target
+is $B_0+a_1u/2$. With $u=(|k_4|-256d)/h$, (24.4) gives the matching
+global $++$ upper bound since $C_F=h/(-a_1)$. Other components are
+bounded by $B_0-\gamma_0$; thus the same leading formula holds for
+$u\le u_{\rm mix}<u_*$. This establishes the claimed closed LP formulas.
+
+In coordinates $(z_0,z_2,D_0,D_1,D_2)$ the lower-five-jet tangent matrix
+$A_5$ has rows
+$((b_j)_0-(b_j)_3,(b_j)_2-(b_j)_3,\mathbf1_{j=0},
+\mathbf1_{j=1},\mathbf1_{j=2})$, where $b_j=e_0^\top(-L_+)^j/j!$.
+Direct calculation gives
+
+$$
+\det A_5=-\frac{1146391813892147697399799}{108086391056891904}\ne0.
+\tag{25.4}
+$$
+
+Let $\widetilde H_j$, $0\le j\le4$, be the tangent signals with
+these five jets $e_j$. They satisfy $\widetilde H_j=t^j+O(t^5)$;
+the first three are exactly $1,t,t^2$. Let $g_{\rm base}$ be the
+unique affine signal with its first five jets zero, without imposing
+physical inequalities. The expression
+
+$$
+F(T,d,s)=\frac{g_{\rm base}(Ts)}{2dT^4}
+       +\sum_{j=0}^4q_jT^{-j}\widetilde H_j(Ts)
+\tag{25.5}
+$$
+
+is smooth at $T=0$ in every fixed $C^k$ norm, uniformly for $d\in J$.
+Impose values $(-1,1,-1,1,-1)$ at the two endpoints and three interior
+nodes, and zero derivatives at the latter. At $T=0$ the solution is
+$-C_4(2s-1)=-128s^4+256s^3-160s^2+32s-1$, with nodes
+$0,(1-1/\sqrt2)/2,1/2,(1+1/\sqrt2)/2,1$.
+The value block is Vandermonde, its node block vanishes, and the
+derivative/node diagonal is $(-128,64,-128)$. In this row/variable
+ordering the full determinant is $256\sqrt2\ne0$. The implicit
+function theorem gives uniform $O(T)$ perturbations on $J$; local
+branches agree by uniqueness. Uniform $C^2$ control proves there are
+exactly three interior stationary points and the entire norm is one.
+
+The actual signal
+$g_T=g_{\rm base}+2d\sum_{j=0}^4T^{4-j}q_j\widetilde H_j$
+has jets $(0,0,0,0,-256d)+O(T)$. Inverting $A_5$ puts its native
+coordinates within $O(T)$ of (25.3). A compact $J\subset(d_*,d_4)$
+keeps $0<u<u_*$, giving uniform strict spatial and gain reserves.
+The prescribed zero spatial coordinates and exact endpoint masses are
+unchanged. Hence it is a physical chord of norm $2dT^4$ whose opposite
+analytic errors give identical whole records before any private seed.
+
+It remains to prove a matching finite-time upper bound, rather than
+infer it from leading interpolation. On the enlarged tangent, the
+starred target differential is exactly
+
+$$
+\beta_4\ell_4+\beta_3\ell_3,
+\qquad\beta_4=\frac{a_1}{h}<0,\quad
+\beta_3=a_3-\frac{a_1h_{43}}h.
+\tag{25.6}
+$$
+
+For the original fixed-slope tangent this follows from
+$\ell_4=h\ell_1+h_{43}\ell_3$; both sides also vanish on pure slope
+calibration. Define the unique weights $\nu_i$ at the five exact ages
+to represent (25.6) on every $\widetilde H_j$. Vandermonde scaling gives
+
+$$
+T^4\nu\longrightarrow\frac{a_1}{h}(16,-32,32,-32,16),
+\qquad \|\nu\|_1=O(T^{-4}).
+\tag{25.7}
+$$
+
+Every limiting weight is nonzero and its sign is the contact sign.
+All three calibration moments vanish **exactly**, since $1,t,t^2$
+are tangent signals with zero target differential. The residual target
+has spatial row $(r_T,s_T,r_T,r_T)$ by the two spatial tangent directions.
+For any full native row, subtract $\sum_{j=0}^4\ell_j\widetilde H_j$.
+Its signal remainder is $O(t^5)$ times the row norm, so integration
+against $\nu$ is $O(T^5)O(T^{-4})=O(T)$ in the full dual. Consequently
+
+$$
+r_T\to r'=r-\frac{a_1r_4}{h}
+=\frac{573164707946037315623963}{1146391813892147697399799}>0,
+\qquad s_T=-3r_T<0.
+\tag{25.8}
+$$
+
+The identity for $s_T$ is exact: the residual annihilates the constant
+spatial vector because $\sum\nu_i=0$. Its exact native support range
+on every mass window is $[s_T,r_T]$, attained by the constructed
+mass-one endpoints. The affine known-plus estimator is
+$[\sum\nu_iY(t_i)+(r_T+s_T)/2]/\sqrt{14}$. Its radius is
+
+$$
+r_5(T,d)=\frac{dT^4\|\nu\|_1+(r_T-s_T)/2}{\sqrt{14}}
+=\frac{2-5(z_T)_0-(z_T)_2}{2\sqrt{14}}.
+\tag{25.9}
+$$
+
+Indeed the contact signs give equality with the physical chord
+half-gap. The residual support certificate may also be written using
+positive native multipliers: high $r_T\nabla(m-1)+(r_T-s_T)\nabla(-p_1)$,
+low $(-s_T)\nabla(m-1)+(r_T-s_T)\sum_{j=0,2,3}\nabla(-p_j)$.
+No gain-bound multiplier is needed. This proves exact known-plus
+equality with whole-record access, including randomized causal policies.
+
+For unknown label restrict $J\subset(d_{\rm mix},d_4)$. Any compatible
+chord of other ordered labels at these five ages has
+$\ell_j=O(T^{4-j})$, $j<4$, by bounded fifth-order heat remainder
+and uniformly separated normalized nodes. The native component duals
+of §20 therefore bound its starred half-target by
+$B_0-\gamma_0+O(T)$. The plus value is
+$B_0+a_1u/2+O(T)$, larger by a uniform positive amount since
+$u<u_{\rm mix}$. The midpoint of the compatible target range over
+both compact native label sets is Borel: the feasible data set is
+closed and its extrema are semicontinuous. This gives the same exact
+unknown-label value. The plus affine estimator alone is not asserted
+to work for both labels. Every upper bound used the largest window
+$[0,1]$, and every lower pair used mass one, proving uniformity in
+arbitrary $m_0(T)$ for these particular formulas.
+
+Finally $B_0-W_4(d)$ has a strictly positive infimum on each applicable
+$J$. The pre-seed cap-four bound (24.3) and (25.2) imply a strict
+$R_4-r_5$ gap for small $T$, uniformly on $J$. Hence five is the
+minimum hard cap attaining the exact whole-record value there.
+
