@@ -1,0 +1,11 @@
+### 105.5. Strict improvement over all single two-label means
+
+Let $w_*\in(0,1/2)$ be the unique maximizer of $P_w$ from (104.6), characterized by $f'(u+w_*d)=(f(v)-f(u))/d$, and set $P_*=P_{w_*}$. Choose a fixed integer $n$ satisfying (105.9) at $w=w_*$. The optimized pair envelope is exactly
+
+$$
+K_{\rm pair}(C,D)=\max_{0\le w\le1}\{(C+D)(D+1)P_w+(D+1)^2Q_w\}
+=C(D+1)P_*+O_D(1).\tag{105.14}
+$$
+
+This is Theorem 104.1's maximum over both original label coordinates and all weights, not merely the midpoint or the fixed weight $w_*$. For completeness its global coordinate step uses the continuous endpoint extension of $Q_w/P_w$. With $K_0=\max_{[0,1]}|Q_w/P_w|$, $C>D+1+2K_0(D+1)$ makes $F_w(s,t)=P_ws(s-t)+Q_w(s-t)^2$ strictly increasing in $s$ and decreasing in $t$ on $[C,C+D]\times[C-1,C+D-1]$, uniformly in interior $w$. Same-branch coefficients are nonpositive. Strict concavity of $P_w$ and bounded $Q''_w$ give the optimized weight and expansion (104.6).
+

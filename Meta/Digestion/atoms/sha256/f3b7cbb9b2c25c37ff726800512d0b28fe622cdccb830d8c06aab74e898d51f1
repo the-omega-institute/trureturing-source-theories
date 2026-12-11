@@ -1,0 +1,52 @@
+### 105.1. Literal physical family and fixed-parameter limits
+
+Retain [preceding-volume Proposition 2.1](JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md) and every smallness, positive-bond inverse-chart and faithful-collar hypothesis of (104.1)–(104.3). At inverse temperature one, $H_0$ is the connected zero-onsite Jacobi half-line, with hopping $t_{\rm ref}>0$ except $0<s_{\rm ref}<t_{\rm ref}$ on $(4,5)$. The retained inclusion $E$ starts at physical site $2$, and $O$ observes physical sites $1,2$. The fixed reference and actual ordinary Petz map are
+
+$$
+\begin{gathered}
+D_0=f_0(H_0),\quad B_0=E^*D_0E,\quad A_0=g_0(D_0)E g_0(B_0)^{-1},\\
+C_W=f_0(H_0+W),\quad R_W=D_0+A_0(E^*C_WE-B_0)A_0^*,\quad
+\mathcal F(W)=(O^*C_WO,O^*R_WO),\\
+f_0(x)=(1+e^x)^{-1},\qquad g_0(x)=\sqrt{x(1-x)}.
+\end{gathered}\tag{105.1}
+$$
+
+All preparations use this one fixed $\mathcal F^{-1}$, with four onsite and first-two-bond coordinates, on a compact faithful interior subchart. In the fixed $(H,L)$ orbital order put
+
+$$
+\begin{gathered}
+V=p(1-p),\quad \delta=1-2p>0,\quad \theta=\log\frac p{1-p},\quad
+\xi=-2\theta,\quad \rho=\operatorname{diag}(V,(1-p)^2,p^2,V),\\
+I_1(t)=\log(1-p+pe^t)-pt,\quad I_2(t)=\log(1+2V(\cosh t-1)),\\
+I_1(a)=I_2(b)=I>0,\quad 0<a<\xi,\quad u=(\xi-a)/2,\quad v=\xi/2,\quad d=v-u>0.
+\end{gathered}\tag{105.2}
+$$
+
+Fix finite $D>0$ and sufficiently large finite $C>2$ before $m\to\infty$. Write $\Lambda=\{1,2\}\times[C,C+D]$, $s_1(c)=c$, $s_2(c)=c-1$. Assume $h_m\to0$, $\sqrt m\,h_m^2\to\infty$, and set $M_m=mh_m^2$. Either sign of $h_m$ is allowed. For each original label use the unique nearby **exact** roots
+
+$$
+\begin{gathered}
+I_1(t_1)+\delta(\xi-t_1)\sin^2(ch_m)=I,\qquad
+I_2(t_2)+\delta\xi\sin^2((c-1)h_m)=I,\\
+q_1(t)=(1-p,(1+e^{-\theta-t})^{-1}),\quad
+q_2(t)=((1+e^{\theta-t})^{-1},(1+e^{-\theta-t})^{-1}),\\
+L_{j,c,m}=\operatorname{Rot}(-s_j(c)h_m)\operatorname{diag}q_j(t_j)
+\operatorname{Rot}(-s_j(c)h_m)^{\mathsf T},\\
+W_{j,c,m}=\mathcal F^{-1}(\operatorname{diag}(1-p,p),L_{j,c,m}),\quad
+\tau_{j,c,m}=\operatorname{Dens}(L_{j,c,m}),\\
+\operatorname{Dens}(L)=\det(I-L)\oplus[L-\det(L)I_2]\oplus\det L.
+\end{gathered}\tag{105.3}
+$$
+
+The common uncut null is $\rho$ and every full-density center is exactly $D(\rho\Vert\tau_{j,c,m})=I$. The first branch has middle half-gap $u+O_{C,D}(h_m^2)$; the second has exactly $v$. All four Fock sectors and positive preparation bonds remain present. Arbitrarily large finite $C$ is compatible with the fixed chart because its angles still tend to zero. This does not assert a physical realization of arbitrary numerical $u,v$ outside the inherited chart.
+
+Choose one physical cut $N_m$ for the reference and every preparation, delete $(N_m,N_m+1)$, and recompute (105.1) with that cut reference and its retained compression. Denote the actual cut states by $\widehat\rho_{\lambda,m},\widehat\tau_{\lambda,m}$. The inherited uniform bounds are
+
+$$
+e^{-K B_m}\tau_{\lambda,m}\preceq\widehat\tau_{\lambda,m}\preceq e^{K B_m}\tau_{\lambda,m},\qquad
+\sup_\lambda D_{\rm tr}(\widehat\rho_{\lambda,m}^{\otimes m},\rho^{\otimes m})
+\le K\sqrt m B_m=o(1),\quad B_m=o(m^{-1/2}).\tag{105.4}
+$$
+
+One sufficient choice is $N_m-4-(\log m)/(2\kappa)\to\infty$ for the contour rate $B_m\le C_0e^{-\kappa(N_m-4)}$. Cut nulls need not coincide. Define $H_m^\varepsilon(C,D)$ exactly as in §104: the largest $R$ attainable by a physical effect $0\preceq T\preceq I$ with every separate cost $\operatorname{Tr}\widehat\tau_{\lambda,m}^{\otimes m}T\le e^{-R}$ and worst cut-null rejection at most $\varepsilon$. One original label is chosen for the entire tensor row.
+

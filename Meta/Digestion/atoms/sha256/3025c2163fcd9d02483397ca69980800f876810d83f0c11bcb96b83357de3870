@@ -1,0 +1,17 @@
+**Lemma 105.1 (Three whole-row costs).** For every integer $n\ge0$, every row and every integer $\ell\ge1$,
+
+$$
+S_{n,m}^{\otimes\ell}\preceq(1-w)A_m^{\otimes\ell}
++w(1-r^n)(B_m^{\rm lab})^{\otimes\ell}+wr^n(E_m^{\rm lab})^{\otimes\ell}.\tag{105.6}
+$$
+
+*Proof.* The mean respects direct sums and tensor powers, is monotone, and satisfies $X\#_tY\preceq(1-t)X+tY$. Apply this arithmetic bound at every node directly on the $\ell$-copy carrier. One cycle multiplies the previous leaf coefficients by $r=(1-\beta)/2$ and adds $(r,\beta,0)$. Starting from $(1-w,0,w)$, the identities $r(1-w)+r=1-w$ and $rw+\beta=w$ give (105.6). Its right side consists of whole powers of the three true preparations. Tracing against any positive effect transfers their separate equal budgets to $S_{n,m}^{\otimes m}$ without a prefactor or any commutation assumption. The synthetic mean is not normalized or asserted to be a physical return. $\square$
+
+If $E_m^{\rm lab}=B_m^{\rm lab}$ then every cycle equals $A_m\#_wB_m^{\rm lab}$ exactly. Indeed, with $G_t=A\#_tB$,
+
+$$
+G_s\#_qG_t=G_{(1-q)s+qt},\qquad (1-\beta)w/2+\beta=w.\tag{105.7}
+$$
+
+Congruence reduction to powers of $A^{-1/2}BA^{-1/2}$ proves the geodesic identity even for noncommuting $A,B$.
+

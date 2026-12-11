@@ -1,0 +1,79 @@
+{
+  "request": {
+    "repository": "the-omega-institute/trureturing-requests",
+    "number": 1126
+  },
+  "review_pin": "013b719c03379627d4afb6152c666f40ed6ed67f",
+  "publication_base": "3138638b2f2c3a864c4661ccb24af08716c48347",
+  "original_inputs": {
+    "crossdomain-next-dec11/jacobi/proof.txt": {
+      "bytes": 22975,
+      "sha256": "7748c24c2396e4376cd046fb8bc8f721433d552cae56d043237f2b761fbc34be"
+    },
+    "crossdomain-next-dec11/jacobi-audit/audit.txt": {
+      "bytes": 23579,
+      "sha256": "2a0985064a663662e8acecfa369d772e581f226c3b7d92828791e610e4c3cc0d"
+    },
+    "crossdomain-next-dec11/jacobi-audit/correction.txt": {
+      "bytes": 1621,
+      "sha256": "43b9b868f45bd9715b657bd3e40d875bba18a27f4503ff82ebe4c8e27565be0c"
+    },
+    "crossdomain-next-dec11/jacobi-audit/finite_petz_check.py": {
+      "bytes": 4569,
+      "sha256": "acba781eff10fde2fe7af3be2ea5c48ea4b31b483bb91adbc139c8f0971762ca"
+    },
+    "crossdomain-next-dec11/jacobi/citation-check.txt": {
+      "bytes": 19418,
+      "sha256": "b577e3da96807c8a4525879b668769bd19a659337f73381597c3d573f486e800"
+    },
+    "crossdomain-next-dec11/jacobi-audit/citation-receipts.json": {
+      "bytes": 1105,
+      "sha256": "18da5acb8b51f510b168c4af6d038c859dba8bcae456020cf8ec319e3ba97fa3"
+    },
+    "crossdomain-next-dec11/jacobi/verify.py": {
+      "bytes": 11227,
+      "sha256": "eb366bc83805e3dcca5446970d4eda154280042ba3f6d9972d3786b2ada2f7be"
+    },
+    "crossdomain-next-dec11/jacobi-audit/audit_check.py": {
+      "bytes": 13532,
+      "sha256": "987c7936ab4a4bf82b40eb5f83bb331a48525a7279b9a09ceabac4f606422119"
+    }
+  },
+  "pinned_predecessors": [
+    {
+      "path": "docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md",
+      "bytes": 413905,
+      "sha256": "944cd02c9147a44e832ebb00db9048704279df68827d665a9be04edb8d98d077",
+      "matches_pinned_blob": true
+    },
+    {
+      "path": "docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF_CONTINUATION_I.md",
+      "bytes": 307185,
+      "sha256": "e91c5a97a27c54b8fe530a37f303e1d24a0ddcf79a17dd025ef4b12647704d6b",
+      "matches_pinned_blob": true
+    }
+  ],
+  "publication_changes": [
+    "New linked Continuation II section 105; both predecessor manuscripts remain byte-identical.",
+    "Original author proof and independent audit/correction are copied unchanged.",
+    "Portable replay roots replace machine-specific paths; output filenames are distinct.",
+    "The independent historical-HEAD assertion is replaced by an exact original-proof hash check; predecessor source byte/hash assertions remain.",
+    "Independent reporting is compact; every mathematical check remains enabled.",
+    "Section 105 corrects the first illustrative normalized error to 1.6933e-9 without editing original source bytes."
+  ],
+  "mathematical_scope": "Parameter-dependent fixed finite depth, every admissible 0<u<v and fixed D>0, sufficiently large fixed C before m limit; exact full Fock entropy roots and common physical cut; separate whole-row costs and arbitrary coherent effects.",
+  "attribution": "Original Codex construction; sequential independent Codex audit of the same model family. Established operator-mean/testing and Gaussian Petz antecedents retain manuscript citations. No worldwide priority claim.",
+  "verification": {
+    "author_checks": 97,
+    "independent_checks": 336,
+    "finite_petz_checks": 13,
+    "half_line_inverse_radius_certified": false,
+    "Lean_kernel_coverage": "outstanding"
+  },
+  "open": [
+    "Sharp unrestricted coefficient/existence for each C,D",
+    "Matching achievability",
+    "Optimal depth and multivariate witness",
+    "Least-favorable whole-power mixture support"
+  ]
+}

@@ -1,0 +1,40 @@
+[
+  {
+    "key": "MSW-v2",
+    "url": "https://arxiv.org/html/2011.04645v2",
+    "final_url": "https://arxiv.org/html/2011.04645v2",
+    "status": 200,
+    "bytes": 2065526,
+    "sha256": "37613f69a9659d5b48a6b017dccd9e883aca7f1bb502d1c934f945279f504114",
+    "terms_found": {
+      "arXiv:2011.04645v2": true,
+      "IV.95": true,
+      "Lemma IV.1": true
+    }
+  },
+  {
+    "key": "FMVW-v5",
+    "url": "https://arxiv.org/html/2503.13379v5",
+    "final_url": "https://arxiv.org/html/2503.13379v5",
+    "status": 200,
+    "bytes": 2208259,
+    "sha256": "8af37e7efd8f1addf70719d6015a73c42cf68c7ffefd28f0a9df6a929fa8cf77",
+    "terms_found": {
+      "arXiv:2503.13379v5": true,
+      "Theorem V.2": true,
+      "For more than two operators": true
+    }
+  },
+  {
+    "key": "FMVW-abstract",
+    "url": "https://arxiv.org/abs/2503.13379",
+    "final_url": "https://arxiv.org/abs/2503.13379",
+    "status": 200,
+    "bytes": 45837,
+    "sha256": "3bb69984e31bd2a85b464df38a87ae3277acf945f24ea78d27528d00b79ae806",
+    "terms_found": {
+      "Submitted on": true,
+      "Submission history": true
+    }
+  }
+]

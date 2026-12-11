@@ -1,0 +1,547 @@
+INDEPENDENT AUDIT: THE ACTUAL ORIGINAL THREE-LABEL JACOBI CONVERSE
+11 December 2026. Theory pin 013b719c03379627d4afb6152c666f40ed6ed67f.
+
+VERDICT
+
+The theorem in ../jacobi/proof.txt is valid under the inherited physical
+inverse-chart, faithfulness and common-cut hypotheses. Its conclusion is
+a strict improvement over the universal optimized SINGLE TWO-LABEL
+geometric-mean coefficient for every positive fixed width and every
+admissible physical pair 0<u<v, at sufficiently large fixed C. The tree
+depth depends on u,v and is fixed before the copy limit. This does not
+evaluate the unrestricted testing optimum or supply matching attainment.
+
+No substantive mathematical correction is needed. One decimal rounding
+typo is identified in correction.txt. The precise finite-depth sign
+classification, the quantifiers and the numerical/physical limits below
+are essential to the accepted statement.
+
+This audit independently derives the matrix coefficient using trace and
+determinant jets, rather than importing or running the author's replay.
+The independent replay passes 336 checks at 100 digits, and the additional
+finite Petz/common-cut replay passes 13 checks at 65 digits. Primary paper
+versions were independently fetched and their relevant statements read.
+All new files and all process outputs written by this audit are here.
+
+1. FIXED SOURCES AND PHYSICAL CONSTRAINTS
+
+P = docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md
+413905 bytes; SHA256
+944cd02c9147a44e832ebb00db9048704279df68827d665a9be04edb8d98d077.
+
+Q = docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF_CONTINUATION_I.md
+307185 bytes; SHA256
+e91c5a97a27c54b8fe530a37f303e1d24a0ddcf79a17dd025ef4b12647704d6b.
+
+The audited original proof is 22975 bytes; SHA256
+7748c24c2396e4376cd046fb8bc8f721433d552cae56d043237f2b761fbc34be.
+
+P Proposition 2.1 gives the fixed six-coordinate collar inverse for the
+connected zero-onsite half-line Jacobi reference, temperature one,
+positive hoppings t except 0<s<t on (4,5), erasure of physical site 1,
+and observation on physical sites 1,2. For fixed retained inclusion E,
+
+ D=f(H0), B=E*DE, A=g(D) E g(B)^(-1),
+ C_W=f(H0+W), R_W=D+A(E*C_WE-B)A*,
+ F(W)=(O*C_WO,O*R_WO),
+ f(x)=(1+exp x)^(-1), g(x)=sqrt(x(1-x)).
+
+The retained symbol B is a compression of D, and is not replaced by
+f(E*H0E). Each preparation uses the same fixed F and its local inverse;
+there is no independently fitted recovery map. All inherited smallness
+conditions, positive preparation bonds, and a compact faithful interior
+subchart are retained. These are analytic hypotheses, not a numerical
+inverse-radius certificate for the illustrative p=.4,a=.2 fixture.
+
+Q (104.2) is the literal preparation family, with full Fock density
+
+ Dens(L)=det(I-L) direct-sum [L-det(L)I_2] direct-sum det(L).
+
+In its fixed (H,L) orbital order,
+
+ rho=diag(V,(1-p)^2,p^2,V), V=p(1-p), delta=1-2p>0,
+ xi=2 log((1-p)/p), theta=log(p/(1-p)),
+ u=(xi-a)/2, v=xi/2, 0<u<v,
+ I1(t)=log(1-p+p exp t)-pt,
+ I2(t)=log(1+2V(cosh t-1)), I1(a)=I2(b)=I>0.
+
+The two exact root equations are
+
+ I1(t1)+delta(xi-t1)sin^2(c h)=I,
+ I2(t2)+delta xi sin^2((c-1)h)=I.
+
+Their derivatives in t at h=0 are positive. The implicit function
+theorem is uniform over each fixed compact [C,C+D]; t1=a+O(h^2),
+t2=b+O(h^2). Thus D(rho||tau_lambda)=I exactly, and the actual middle
+half-gaps are u+O(h^2) and exactly v. The branch-2 tilt changes its
+scalar middle mass but not its middle half-gap. Vacuum and double
+occupation are retained throughout.
+
+Every finite C,D and every finite chosen tree depth fit into the same
+chart for all sufficiently large m, since all angles tend to zero.
+This does not assert that arbitrary numerical u,v can be physically
+realized in a particular fixed collar. The angular algebra itself is
+valid for all real 0<u<v; physical statements quantify only over the
+source-admissible parameters.
+
+2. THE EXACT OPERATOR INEQUALITY AND THE ORIGINAL COSTS
+
+Fix w in (0,1), beta=w/(2-w), r=(1-w)/(2-w). With the actual original
+uncut densities
+
+ A=tau_(1,C+D), B=tau_(2,C), E0=tau_(2,C+D),
+ S0=A#_w E0, S_(n+1)=(S_n#_(1/2) A)#_beta B,
+
+the following is an exact operator inequality for EVERY integer ell>=1:
+
+ S_n^(tensor ell) <= (1-w)A^(tensor ell)
+             +w(1-r^n)B^(tensor ell)+w r^n E0^(tensor ell).       (A)
+
+Proof. Weighted means are tensor multiplicative by their defining
+functional calculus. Apply X#_tY<=(1-t)X+tY directly on the ell-copy
+carrier at each node. One full cycle gives coefficients r times the
+previous vector plus (r,beta,0). The identities
+
+ r(1-w)+r=1-w, r w+beta=w
+
+give the displayed coefficients by induction, starting at (1-w,0,w).
+This does not take a tensor power of a one-copy operator inequality:
+the induction takes place on the full ell-copy carrier itself.
+
+All coefficients are nonnegative and sum to one. Tracing (A) against
+ANY positive effect, without commutation assumptions, transfers the
+three separate equal budgets to S_n^(tensor m) with no prefactor. The
+right side consists of three whole-row powers of true original labels.
+No product selecting a different label on each copy occurs. The mean
+is an unnormalized positive comparison and need not be a physical
+Petz return. Renormalizing it would change the entropy coefficient.
+
+For E0=B, S_n=A#_w B exactly at every depth. Indeed
+
+ (A#_s B)#_q(A#_t B)=A#_((1-q)s+qt) B,
+
+by congruence reduction to powers of A^(-1/2)BA^(-1/2). The cycle sends
+w to (1-beta)w/2+beta=w. This holds for noncommuting full densities.
+
+3. ANGULAR ATTENUATION AND THE EXACT SIGN OF e_n
+
+Let d=v-u>0, H=u+wd and J=u+wd/2. For determinant-one middle blocks,
+the first-order output axis of a weighted mean with input half-gaps
+x,y and axes s,q is (1-z)s+zq, where
+
+ z=sinh(t(y-x))/sinh(y-x) * sinh(y)/sinh((1-t)x+ty).
+
+This follows from the exact 2x2 identity
+
+ X#_tY = sinh((1-t)ell)/sinh(ell) X
+                   +sinh(t ell)/sinh(ell) Y,
+ cosh(ell)=tr(X^(-1)Y)/2.
+
+Coincident-gap singularities are removable. Put
+
+ z=sinh(wd)/sinh(d) * sinh(v)/sinh(H),
+ chi=sinh(wd/2)/sinh(wd)
+                   *sinh((1-w)d)/sinh((1-w/2)d).
+
+The base gaps in a cycle are H -> J -> H. The factors sinh(H)/sinh(J)
+and its inverse cancel in its retained angular response. Hence E0's
+axis response after n cycles is z chi^n, while its arithmetic budget
+weight is w r^n.
+
+Strict convexity of sinh on (0,infinity), with sinh(0)=0, gives
+
+ 0<chi < (1/2)*(1-w)/(1-w/2)=r<1.                         (B)
+
+This proof is valid for every 0<u<v and every 0<w<1, not just a grid.
+Let f(x)=x coth x and R=sinh(u)sinh(v)/sinh(d). Then
+
+ Hz-wv=R[(1-w)f(u)+w f(v)-f(H)]>0,
+ f''(x)=2 csch^2(x)(x coth x-1)>0.
+
+Consequently set
+
+ Acal=Hz/(wv)>1, kappa_loop=log(r/chi)>0,
+ theta_depth=log(Acal)/kappa_loop.
+
+The exact identity and complete sign classification are
+
+ e_n=wv r^n-Hz chi^n
+    =wv r^n[1-exp(log(Acal)-n kappa_loop)],
+ e_n<0 for n<theta_depth,
+ e_n=0 for n=theta_depth if this is an integer,
+ e_n>0 for n>theta_depth.                                (C)
+
+The minimal strictly positive integer depth is floor(theta_depth)+1.
+In particular e_0<0, and e_n/(wv r^n)->1. Once positive it remains
+positive, but it tends to zero as n tends to infinity. Arbitrarily
+deep trees are not asserted to maximize the improvement.
+
+There is no universal finite depth independent of u,v. For fixed u>0
+and fixed w in (0,1), as d decreases to zero,
+
+ log(chi/r)=-w d^2/6+O(d^4),
+ log(Acal)=(1-w)(coth(u)-1/u)d+O(d^2),
+ theta_depth=6(1-w)(coth(u)-1/u)/(w d)+O(1).
+
+Thus every fixed depth eventually has negative e_n in this limit.
+This is consistent with, and clarifies, the original theorem's
+parameter-dependent sufficiently large finite depth.
+
+An exact algebraic fixture is u=log R0, v=3 log R0, w=1/2, R0>1:
+
+ r=1/3, chi=R0/(R0^2+R0+1),
+ z=1-R0^2/(R0^2+1)^2,
+ e_1/u=(R0-1)^4/[2(R0^2+1)^2]>0.
+
+For R0=2 this gives z=21/25, chi=2/7 and e_1=log(2)/50.
+The rational/polynomial identities were reproduced exactly. This
+fixture alone is not a certified physical collar example.
+
+4. FULL FOCK EXPANSION AND AN INDEPENDENT COEFFICIENT DERIVATION
+
+For a finite tree with aggregate weights alpha_i, direct-sum
+compatibility makes the vacuum and double log defects zero exactly.
+Determinant multiplicativity makes the middle defect traceless:
+
+ Delta=log(S)-sum_i alpha_i log(tau_i),
+ I-D(rho||S)=Tr(rho Delta)=delta Delta_HH.                 (D)
+
+The middle scalar log masses cancel, rather than being discarded by
+conditioning on one particle. Exact individual entropy calibration
+is used in the first equality in (D).
+
+For independent verification, write a determinant-one real middle
+matrix as a(h)I+z(h)sigma_z+x(h)sigma_x and store
+
+ a=cosh(x0)+a2 h^2+O(h^4),
+ z=sinh(x0)+z2 h^2+O(h^4), x=x1 h+O(h^3).
+
+A leaf of gap x0 and axis s has
+(a2,z2,x1)=(0,-2s^2 sinh(x0),-2s sinh(x0)). For two subtrees X,Y,
+the coefficient of h^2 in tr(X^(-1)Y)/2 is
+
+ c2=a2_X cosh(y0)+cosh(x0)a2_Y
+                    -z2_X sinh(y0)-sinh(x0)z2_Y-x1_X x1_Y.
+
+The base relative gap is ell0=abs(y0-x0), with ell2=c2/sinh(ell0).
+Differentiate the two hyperbolic interpolation coefficients at ell0,
+then combine their scalar and Pauli coefficients linearly. At ell0=0,
+use sinh(t ell)/sinh(ell)=t[1+(t^2-1)ell^2/6+O(ell^4)] and
+ell^2=2c2 h^2+O(h^4). These formulas avoid the original P,Q recurrence.
+
+For the resulting tree with base gap H,
+
+ [log(S)]_HH at order h^2
+      =H z2/sinh(H)+a2/sinh(H)[1-H coth(H)].
+
+Subtract the weighted leaf log coefficients -2 sum_i alpha_i x_i s_i^2
+to obtain K_n. This trace-invariant derivation reproduces exactly
+the coefficient given by the original proof's recurrence (17)--(18).
+For a single join its incremental coefficient is
+
+ P_(x,y;t) s(s-q)+Q_(x,y;t)(s-q)^2,
+
+including the removable equal-gap value
+P=0, Q=2t(1-t)(x-sinh(x)cosh(x)). Telescoping the subtree log defects
+adds their weighted existing K coefficients, as in (18). The signed
+gap continuation for reversed x,y is legitimate; the mean is analytic
+at coincident positive matrices.
+
+All aligned matrices commute, so their log defect vanishes identically
+for arbitrary gaps and scalar masses. Its diagonal angular defect
+starts at h^2, and conjugating by diag(1,-1) reverses all angles.
+The exact moving roots are analytic and even. Therefore replacing
+their gap shifts O(h^2) by the base gaps changes this diagonal
+defect by O(h^4), not by O(h^2). For every fixed C,D,n,w,
+
+ I-D(rho||S_(n,m))=delta K_n(C,D;w)h_m^2
+                                      +O_(C,D,n,w)(h_m^4).       (E)
+
+This is a full four-dimensional density statement, uniform on the
+fixed compact original label interval. It uses exact roots, not a
+truncated entropy compensation. Both signs of h_m are covered.
+
+5. COMPARISON AGAINST THE UNIVERSAL OPTIMIZED TWO-LABEL COEFFICIENT
+
+This audit checks optimization over both original coordinates and
+over the weight, not merely the midpoint or the weight w_*.
+For a cross-branch pair set s=c1, t=c2-1. Its coefficient is
+
+ F_w(s,t)=P_w s(s-t)+Q_w(s-t)^2,
+ P_w=4(Hz_w-wv)=4R[(1-w)f(u)+w f(v)-f(u+wd)].
+
+The same-branch coefficient is
+2w(1-w)(x-sinh(x)cosh(x))(s-t)^2<=0. The source's Q_w is analytic,
+vanishes at w=0,1, and agrees with the independently derived single
+join coefficient above. P'_0>0 and P'_1<0 by strict convexity, so
+Q_w/P_w extends continuously to both endpoints. Let
+
+ K0=max_(0<=w<=1)|Q_w/P_w|<infinity.
+
+If C>D+1+2K0(D+1), then throughout the coordinate rectangle
+[C,C+D] x [C-1,C+D-1], for every interior weight,
+
+ partial_s F=P_w(2s-t)+2Q_w(s-t)>0,
+ partial_t F=-P_w s-2Q_w(s-t)<0.
+
+Thus the globally maximizing pair is (1,C+D),(2,C). No unexamined
+coordinate choice or same-branch pair can yield a larger positive
+coefficient. The exact maximum is
+
+ K_pair(C,D)=max_(0<=w<=1)[(C+D)(D+1)P_w+(D+1)^2 Q_w].     (F)
+
+P''_w=-4R d^2 f''(u+wd)<0, uniformly bounded away from zero for fixed
+u,v. Its unique maximizer w_* satisfies
+
+ f'(u+w_*d)=(f(v)-f(u))/d.
+
+The strict concavity of f' gives w_*<1/2. Bounded Q'' makes the
+finite-C objective strictly concave for large C, yielding its unique
+weight w_(C,D), with w_(C,D)=w_*+O_D(1/C). Hence
+
+ K_pair=C(D+1)P_*+D(D+1)P_*+(D+1)^2Q_*+O_D(1/C).          (G)
+
+At w=w_*, choose n with e_n>0 as in (C). Remove the common rotation
+-C h from the tree and write the remaining offsets as
+q_A=D, q_B=-1, q_E=D-1. The first off-diagonal log defect is
+
+ 2[sum_i alpha_i x_i q_i-H s_out]h.
+
+Rotating back adds 4C[sum alpha_i x_i q_i-H s_out]h^2 to its HH
+entry. There is no C^2 term because the defect at h=0 is zero.
+With E0=B the exact geodesic fixed point gives
+sum alpha_i x_i q_i-Hs_out=(Hz-wv)(D+1).
+Increasing only E0's offset by D changes this by
+D[wv r^n-Hz chi^n]=D e_n. Thus, exactly at coefficient level,
+
+ K_n(C,D;w_*)=C[(D+1)P_*+4D e_n]+b_n(D;w_*),
+ K_n-K_pair=4D e_n C+O_(u,v,D,n)(1)>0                    (H)
+
+for every sufficiently large finite C. This compares to the FULL
+weight optimum (F), including its O(1/C) improvement over w_*.
+
+For an explicit sufficient finite bound, the original crude bound
+
+ Qbar=4v+4 sinh(v)cosh(d)(cosh(u)+cosh(v))/sinh(d)^2
+
+is valid: 0<=z_w<=1 and each interpolation derivative has absolute
+value at most 2 cosh(d)/sinh(d). Consequently |Q_w|<=Qbar. With
+
+ Bpair=D(D+1)P_*+(D+1)^2 Qbar,
+
+it suffices to take
+
+ C>max{2, D+1+2K0(D+1), (Bpair-b_n)/(4D e_n)}.            (I)
+
+The bound can be very crude. It proves existence without using
+numerical optimization or a claimed uniform depth across parameters.
+At D=0 the third label equals B, all cycles collapse to the pair,
+and there is no gain. No conclusion for simultaneous C=C_m growth,
+D=D_m growth or depth n=n_m follows from the fixed-parameter proof.
+
+6. COMMON PHYSICAL CUT AND ALL-EFFECTS CONSEQUENCE
+
+Distinguish the fixed iteration depth n from the physical cut position
+N_m, which tends to infinity. At each row delete the SAME bond
+(N_m,N_m+1) in H0 and EVERY prepared Hamiltonian, then recompute
+D_cut, B_cut=E*D_cut E, A_cut and ordinary Petz with that reference.
+The common tail decouples. Cut nulls are not assumed equal.
+
+The pinned uniform faithful-chart estimates Q (103.4),(104.3) give
+
+ exp(-K B_m)tau_lambda <= hattau_lambda <= exp(K B_m)tau_lambda,
+ sup_lambda D_tr(hatrho_lambda^(tensor m),rho^(tensor m))
+                                    <=K sqrt(m)B_m=o(1),
+ B_m=o(m^(-1/2)), B_m<=C0 exp(-kappa(N_m-4)).              (J)
+
+A sufficient depth condition is
+N_m-4-log(m)/(2kappa)->infinity. Necessity is not asserted. Uniformity
+comes from the single compact physical chart and exact root equations.
+These analytic estimates, not the finite examples below, justify the
+half-line/common-cut conclusion.
+
+An actual-cut feasible effect at threshold R has each of the three
+uncut costs at threshold R-KmB_m, by tensorizing the Loewner sandwich.
+Apply (A). The synthetic mean has a uniform positive floor gamma I
+by monotonicity and is at most I by the arithmetic bound. Thus the
+spectral law for rho versus S has bounded one-copy log ratios and
+variance. It remains a probability law when S is unnormalized.
+
+For every effect at cost exp(-R'), the Hilbert--Schmidt triangle bound is
+
+ sqrt Pr{L_m<=R'-g}
+       <=sqrt Tr rho^(tensor m)(I-T)+exp(-g/2).           (K)
+
+Its mean is mD(rho||S) and variance O(m). With M_m=m h_m^2,
+h_m->0 and sqrt(m)h_m^2->infinity, take
+R=mI-kM_m+o(M_m), k<delta K_n, R'=R-KmB_m, and g a smaller fixed
+positive multiple of M_m than the mean-to-threshold separation.
+Chebyshev gives probability tending to one in (K), since
+
+ m/M_m^2=1/(m h_m^4)->0.
+
+Therefore rejection tends to one for every feasible coherent effect.
+Transport each actual null separately using (J). The conclusion is
+uniform over all cut nulls and all feasible effects.
+
+In particular, for every fixed epsilon in (0,1),
+
+ H_m^epsilon(C,D)
+   <=mI-delta K_n(C,D;w_*)M_m
+                   +O(m h_m^4)+O_epsilon(sqrt(m))+O(mB_m)
+   =mI-delta K_n(C,D;w_*)M_m+o(M_m),
+ K_n(C,D;w_*)>K_pair(C,D),                               (L)
+
+for n,C chosen as above. Constants depend on the fixed chart and
+fixed parameters; null transport is eventually absorbed into the
+fixed-epsilon O(sqrt(m)) bound. The quantitative risk-one argument
+does not require a Berry--Esseen refinement or positive variance.
+
+The order bookkeeping is essential:
+
+ mB_m=o(sqrt(m))=o(M_m),
+ sqrt(m)B_m=o(1), B_m=o(|h_m|),
+ m h_m^4=o(M_m), sqrt(m)=o(M_m).
+
+Neither mB_m=o(1) nor m h_m^4=o(sqrt(m)) is needed. For example
+h_m=m^(-1/10), B_m=m^(-1) meets the assumptions while m h_m^4=m^(3/5)
+exceeds sqrt(m). Exact entropy centers must be kept for any finer
+sqrt(m) expansion. Leading order-|h_m| commutators survive since
+B_m=o(|h_m|). No shared classical eigenbasis or continuum error union
+is introduced.
+
+Combining only with the independently inherited attainable readout
+Q Theorem 103.2 gives the tight scope of the proven loss bracket:
+
+ delta K_n <=liminf (mI-H_m^epsilon)/M_m
+          <=limsup (mI-H_m^epsilon)/M_m
+          <=delta inf_q L_D(C,q).
+
+This is a strict converse improvement, not an equality assertion.
+
+7. INDEPENDENT REPRODUCTION AND ITS LIMITS
+
+Run one script at a time, in this directory:
+
+ PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+ VECLIB_MAXIMUM_THREADS=1 python3 -B audit_check.py
+
+ PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+ VECLIB_MAXIMUM_THREADS=1 python3 -B finite_petz_check.py
+
+ PYTHONDONTWRITEBYTECODE=1 python3 -B check_citations.py
+
+audit_check.py imports no author code. It uses Fraction/SymPy exact
+identities, independent matrix jets, and trace-invariant 2x2 means/logs
+in the full four-dimensional densities. A direct independently
+diagonalized 16x16 tensor calculation checks the nested mean itself.
+It also checks a noncommuting complex coherent effect, exact roots,
+all scalar cancellations, both signs of h, affine C dependence and
+the full optimized pair objective. Its 64 parameter combinations
+cover small/large gaps and near-endpoint weights as numerical support
+for the analytic all-parameter sign proof (B)--(C), not its substitute.
+
+For p=.4,a=.2,C=100,D=3 the independently reproduced values are
+
+ b=0.1423074799715967791556280523245045900...,
+ w_*=0.4988267956621368415299186826465307198...,
+ w_(C,D)=0.4989236278587704704641170797078599858...,
+ min positive n=7; chosen n=8,
+ r=0.3338543499775033776300380223081220902...,
+ chi=0.3335769640291862979557589137357923921...,
+ e_8=0.0000000501159906026293677733741516581599167...,
+ K_pair=1.4119851911097918906856864004052524844...,
+ K_three=1.4120187496403898637040059083240187012...,
+ difference=0.00003355853059797301831950791876621685...,
+ C-slope gain=0.0000006013918872315524132804898198979190... .
+
+The measured normalized coefficient errors at h=10^-7,5*10^-8 are
+1.693311750019142135...*10^-9 and 4.233279370188332071...*10^-10.
+Their ratio tends to four, as the proved O(h^4) density expansion
+requires. The positive/negative h results agree. Our separate tensor
+test at h=10^-4 has minimum slack eigenvalue
+2.887764903779976961...*10^-6 and direct tensor-mean discrepancy
+1.160846569271060529...*10^-101. Its h and complex effect differ from
+the author's tensor fixture, so their slack/cost decimals need not match.
+
+finite_petz_check.py independently constructs full fermionic densities
+by exterior-power minors, including all particle sectors. On five
+one-particle modes (32-dimensional Fock space), the actual Petz
+sandwich agrees with the covariance formula to 1.2*10^-66 before and
+after deleting (4,5). The cut calculation agrees with discarding the
+decoupled tail. Deliberately reusing the uncut reference changes the
+observed return by 2.8237442444...*10^-13. A separate 16-mode finite
+comparison gives observed symbol cut errors at positions 6,8,10,12 of
+approximately 2.72*10^-17,5.77*10^-23,1.22*10^-28,2.58*10^-34.
+
+These finite Petz fixtures use arbitrary small collar perturbations,
+not an independently certified inverse image of the entropy-tied
+family. They verify physical algebra and same-cut handling, not the
+infinite inverse radius or an asymptotic contour constant. Decimal
+computations are high precision, not certified interval arithmetic.
+The general strict theorem is proved analytically above. The audit
+does not claim to certify the unrestricted optimum numerically.
+
+8. NOVELTY AND SOURCE ATTRIBUTION
+
+The independently retrieved primary versions are
+
+ Mosonyi--Szilagyi--Weiner, arXiv:2011.04645v2, 12 May 2021,
+ https://arxiv.org/html/2011.04645v2,
+ section IV.A, (IV.95)--(IV.97), Lemma IV.1.
+
+ Frenkel--Mosonyi--Vrana--Weiner, arXiv:2503.13379v5,
+ https://arxiv.org/html/2503.13379v5,
+ Theorem V.2 and section IX.
+
+The current abstract/version history independently confirms v5 was
+revised 6 October 2026. All three fetches returned HTTP 200; their raw
+hashes exactly match the author's receipts. Only extracts and receipts
+are retained here, with no full-paper temporary downloads on disk.
+
+Geometric-mean composite-testing comparisons, unnormalized synthetic
+operators, tensor multiplicativity and multivariate AM-GM comparisons
+are established antecedents. They are not new general results here.
+FMVW section IX explicitly notes the many multivariate means satisfying
+these properties and leaves the general description open for three
+operators. Theorem V.2 really does imply that any positive X satisfying
+the all-tensor, all-positive-effect comparison to only A,B is dominated
+by A#_t B for some t. Operator monotonicity of log then prevents an
+entropy improvement beyond the best pair in that class. The theorem
+does not characterize the unrestricted physical testing optimum or
+operators admissible only at a single current tensor length.
+
+Relative to the inspected fixed-pin sources, the verified addition is
+the particular stationary cycle with retained axis attenuation chi<r,
+its exact eventual third-label gain e_n, its full-Fock coefficient and
+the strict improvement over (104.5) on the original physical continuum.
+The physical inverse, ordinary Gaussian Petz formula, contour/cut
+estimates, full Fock calculus, spectral triangle and attainable readout
+belong to P/Q and their cited antecedents. Gaussian ordinary Petz keeps
+the Swingle--Wang attribution, arXiv:1811.04956v3, Eq. (7), section III.
+The new author's construction is not attributed to this independent
+audit. No worldwide priority conclusion is established by this review.
+
+For D>0 these three labels are sufficient finite witnesses, not an
+identified least-favorable mixture support. Deleting finitely many
+point labels leaves a dense continuum of continuous costs/null risks
+and hence the same feasible set. Endpoint witnesses are not asserted
+individually necessary in the point-deletion sense. At D=0 all binary
+mean trees collapse to a single weighted mean; the broader comparison
+obstruction is the published FMVW result just attributed.
+
+The sharp unrestricted coefficient, existence at every fixed C,D,
+matching achievability, optimal depth, optimal multivariate comparison
+and unrestricted least-favorable mixture remain open.
+
+9. PRESERVATION AND CLEANUP
+
+The shared checkout and ../jacobi were read only. No worktree, Git
+mutation, remote edit, CI, Lean or build was used. No subagent or other
+owner's process was used. All mathematical processes were lightweight
+and single threaded, one at a time. All writes were confined to this
+audit directory. No full-paper download or disposable build/test copy
+was created; no temporary cache remains to retire. The retained scripts,
+verification JSON, citation extracts, provenance, correction and final
+answer are the requested reproducible audit evidence. Pre-existing
+brief.txt and runner.log were not edited by this audit.

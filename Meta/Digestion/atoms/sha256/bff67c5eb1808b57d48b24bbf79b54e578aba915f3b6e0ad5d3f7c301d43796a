@@ -1,0 +1,48 @@
+**Theorem 105.4 (Strict three-label physical converse).** For every source-admissible pair $0<u<v$ and every fixed finite $D>0$, the finite depth just chosen has, for every sufficiently large fixed finite $C$,
+
+$$
+K_3:=K_n(C,D;w_*)>K_{\rm pair}(C,D),\qquad
+K_3-K_{\rm pair}=4De_n C+O_D(1),\quad e_n>0.\tag{105.15}
+$$
+
+With the original exact entropy roots, full Fock states and physical common cuts, for every fixed $0<\varepsilon<1$,
+
+$$
+H_m^\varepsilon(C,D)\le mI-\delta K_3M_m+o(M_m).\tag{105.16}
+$$
+
+More strongly, if $R_m=mI-kM_m+o(M_m)$ with $k<\delta K_3$, the rejection of every family-feasible collective effect tends to one under every actual cut null, uniformly over labels and effects. All parameters $u,v,D,n,C$ are fixed before the copy limit; the successive large-$C$ comparison holds $D$ fixed.
+
+*Proof.* Proposition 105.3 and (105.14) give the positive slope gain (105.15), including optimization of the finite-$C$ pair weight. An explicit sufficient bound can be given. Put
+
+$$
+\overline Q=4v+\frac{4\sinh v\cosh d(\cosh u+\cosh v)}{\sinh^2d},\quad
+B_{\rm pair}=D(D+1)P_*+(D+1)^2\overline Q.
+$$
+
+The positive interpolation coefficients give $0\le z_w\le1$; their derivatives in (104.4) have absolute value at most $2\cosh d/\sinh d$. Hence $|Q_w|\le\overline Q$, and $K_{\rm pair}\le C(D+1)P_*+B_{\rm pair}$. In addition to the coordinate threshold above and $C>2$, it suffices to take $C>(B_{\rm pair}-b_n)/(4De_n)$.
+
+For the physical converse, an actual-cut feasible effect has all three uncut costs at threshold $R'_m=R_m-KmB_m$ by (105.4). Lemma 105.1 supplies that cost for $S_{n,m}^{\otimes m}$. If the true densities are at least $\gamma I$, monotonicity gives $S_{n,m}\succeq\gamma I$, and the arithmetic bound gives $S_{n,m}\preceq I$. Its spectral log-ratio law against $\rho$ has mean $mD(\rho\Vert S_{n,m})$ and variance $O(m)$, including when $S_{n,m}$ is unnormalized. Equation (104.14) applies to every effect:
+
+$$
+\sqrt{\Pr\{L_m\le R'_m-g\}}\le
+\sqrt{\operatorname{Tr}\rho^{\otimes m}(I-T)}+e^{-g/2}.
+$$
+
+By (105.12), $R'_m-mD(\rho\Vert S_{n,m})=(\delta K_3-k)M_m+o(M_m)$. Choose $g$ a fixed smaller positive multiple of $M_m$. Chebyshev makes the probability tend to one since $m/M_m^2=1/(mh_m^4)\to0$. Rejection under $\rho^{\otimes m}$ tends to one, and (105.4) transfers this uniformly to every actual cut null. At fixed $\varepsilon$, the quantitative threshold bound is
+
+$$
+H_m^\varepsilon\le mI-\delta K_3M_m
++O(mh_m^4)+O_\varepsilon(\sqrt m)+O(mB_m).
+$$
+
+Every error is $o(M_m)$: $mB_m=o(\sqrt m)=o(M_m)$ and $mh_m^4=o(M_m)$. Neither $mB_m=o(1)$ nor $mh_m^4=o(\sqrt m)$ is required. The exact entropy must remain the center of any finer $\sqrt m$ expansion. The physical common-cut commutators survive because $B_m=o(|h_m|)$. $\square$
+
+The independently attainable readout of Theorem 103.2 therefore strengthens (104.15) to
+
+$$
+\delta K_3\le\liminf_m\frac{mI-H_m^\varepsilon}{M_m}
+\le\limsup_m\frac{mI-H_m^\varepsilon}{M_m}
+\le\delta\inf_q L_D(C,q),\qquad K_3>K_{\rm pair}.\tag{105.17}
+$$
+

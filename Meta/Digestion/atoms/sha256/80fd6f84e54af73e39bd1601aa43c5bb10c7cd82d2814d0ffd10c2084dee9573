@@ -1,0 +1,4 @@
+# Jacobi KMS active-label cutoff — Continuation II
+
+This append-only successor continues [Continuation I, §§91–104](JACOBI_KMS_ACTIVE_LABEL_CUTOFF_CONTINUATION_I.md), whose 4,962 lines leave insufficient capacity for this proof. Existing numbering, manuscript bytes and source attribution are retained. The atomizer is `generic-v1`; corrections and further results belong after the terminal append anchor. These are ordinary mathematical proofs and finite supporting checks. Lean/kernel coverage and frozen acceptance remain outstanding.
+

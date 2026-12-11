@@ -1,0 +1,20 @@
+**Proposition 105.3 (Full Fock expansion and affine displacement).** For the exact family (105.3),
+
+$$
+I-D(\rho\Vert S_{n,m})=\delta K_n(C,D;w)h_m^2+O_{C,D,n,w}(h_m^4),\qquad
+K_n(C,D;w)=C[(D+1)P_w+4De_n]+b_n(D;w),\tag{105.12}
+$$
+
+where $P_w=P_{u,v;w}$ and $b_n$ is the recurrence (105.11) with the polynomial offsets $(D,-1,D-1)$, equivalently its value at $C=0$.
+
+*Proof.* Let $\alpha=(1-w,w(1-r^n),wr^n)$. Direct-sum compatibility makes the vacuum and double-sector logarithms the exact weighted scalar logs. The identity $\det(X\#_tY)=(\det X)^{1-t}(\det Y)^t$ makes the middle logarithmic defect traceless. Therefore, on the complete Fock carrier,
+
+$$
+\Delta=\log S_{n,m}-\sum_i\alpha_i\log\tau_i,\qquad
+I-D(\rho\Vert S_{n,m})=\operatorname{Tr}\rho\Delta=\delta\Delta_{HH}.\tag{105.13}
+$$
+
+Scalar middle masses cancel; no conditioning on one particle occurs. The single-join angular expansion (104.9) supplies the last two terms of (105.11), and telescoping the subtree defects supplies the weighted prior coefficients. At aligned axes the defect vanishes identically for arbitrary gaps and scalar masses. Analyticity on the faithful chart, simultaneous angle reversal and the even exact roots imply that inserting their $O(h_m^2)$ gap shifts affects this diagonal defect only at order $h_m^4$. This proves the first expansion uniformly on the fixed compact label interval, including coincident or reversed intermediate gaps.
+
+For the affine assertion remove the common rotation $-Ch_m$ and let $q_i$ be the three remaining offsets and $s_{\rm out}$ the output axis. The first off-diagonal logarithmic defect is $2[\sum_i\alpha_i x_iq_i-Hs_{\rm out}]h_m$. Rotating back contributes $4C[\sum_i\alpha_i x_iq_i-Hs_{\rm out}]h_m^2$ to its $HH$ entry. There is no $C^2$ term because the zeroth-order defect vanishes. When the third leaf equals $B_m^{\rm lab}$, (105.7) gives the bracket $(Hz-wv)(D+1)$. Raising only its offset by $D$ changes the weighted sum by $wv r^nD$ and the output term by $Hz\chi^nD$. Since $P_w=4(Hz-wv)$, (105.12) follows. These offset coordinates do not assert a physical experiment at $C=0$. $\square$
+

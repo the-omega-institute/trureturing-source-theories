@@ -1,0 +1,28 @@
+### 105.7. Exact and numerical support, provenance and remaining work
+
+For the exact analytic fixture $u=\log R$, $v=3\log R$, $w=1/2$, $R>1$,
+
+$$
+r=\tfrac13,\qquad \chi=\frac R{R^2+R+1},\qquad
+z=1-\frac{R^2}{(R^2+1)^2},\qquad
+\frac{e_1}{u}=\frac{(R-1)^4}{2(R^2+1)^2}>0.
+$$
+
+At $R=2$, $z=21/25$, $\chi=2/7$, $e_1=\log2/50$. These rational and polynomial identities are exact; this fixture is not a certified physical chart instance.
+
+The separate full-density illustration takes $p=.4$, $a=.2$, the exact tied $b=0.142307479971596779\ldots$, $C=100$, $D=3$, $w_*=0.4988267956621368415\ldots$, and $n=8$. The first positive-slope depth is $7$, $e_8=5.011599060262936777\ldots\times10^{-8}$, and
+
+$$
+K_{\rm pair}=1.4119851911097918906856864004\ldots,\quad
+K_3=1.4120187496403898637040059083\ldots,\quad
+K_3-K_{\rm pair}=0.0000335585305979730183195079\ldots .
+$$
+
+All four density sectors and exact entropy roots are used. The normalized coefficient errors at $h=10^{-7}$ and $h=5\times10^{-8}$ are $1.693311750019142135\ldots\times10^{-9}$ and $4.233279370188332071\ldots\times10^{-10}$, with the same value for negative $h$. Thus the original proof's first rounded error should read $1.6933\times10^{-9}$, rather than $1.6934\times10^{-9}$; its original bytes are preserved and the correction is linked above.
+
+The portable [author replay](../../../replay/jacobi-105/replay.py) retains all 97 checks. The separately derived [independent replay](../../../replay/jacobi-105/independent_check.py) retains all 336 checks using determinant/trace matrix jets instead of the author's logarithmic-jet recurrence; it checks exact loop weights, the sign threshold, complete densities, optimized pair weight, scalar cancellation, fourth-order errors and a direct 16-dimensional tensor inequality with a complex noncommuting effect. The [finite Petz replay](../../../replay/jacobi-105/finite_petz_check.py) has 13 checks including the full 32-dimensional ordinary Petz sandwich before and after one common deletion and the effect of incorrectly reusing the uncut reference. Its small arbitrary perturbations are not a certified inverse image of the exact tied family. Decimal calculations are high precision, not directed interval certificates or an infinite-half-line inverse-radius certification. The analytic hypotheses and proofs above supply the general physical theorem.
+
+The [provenance receipt](../../../replay/jacobi-105/provenance.json) records the immutable source and original author/audit hashes, versioned paper checks and the publication-only replay changes. Author construction and independent audit were sequential separate Codex executions of the same model family; this is not a model-diversity or consensus claim. The writing and intake skills organize publication and do not supply the mathematical proof. Raw author proof, attribution and existing manuscript bytes are retained.
+
+The sharp unrestricted coefficient and its existence for every fixed $C,D$, matching achievability, optimal depth or multivariate witness, and unrestricted least-favorable mixture support remain open. The result does not exchange the $m,C$ limits or allow growing depth or width. Formalization and Lean/kernel coverage are outstanding on request #1126; no acceptance or closure of that request is claimed.
+

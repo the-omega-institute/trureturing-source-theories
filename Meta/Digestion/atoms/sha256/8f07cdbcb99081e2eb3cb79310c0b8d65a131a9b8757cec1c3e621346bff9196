@@ -1,0 +1,11 @@
+### 105.3. Angular attenuation and the exact sign threshold
+
+Put $H=u+wd$, $J=u+wd/2$ and
+
+$$
+z=\frac{\sinh(wd)}{\sinh d}\frac{\sinh v}{\sinh H},\qquad
+\chi=\frac{\sinh(wd/2)}{\sinh(wd)}
+\frac{\sinh((1-w)d)}{\sinh((1-w/2)d)},\qquad
+e_n=wv r^n-Hz\chi^n.\tag{105.8}
+$$
+

@@ -1,0 +1,30 @@
+CORRECTION / PRECISION NOTE FOR ../jacobi/proof.txt
+
+No substantive mathematical correction is required. The exact operator
+inequality, eventual positive gain for every admissible 0<u<v, comparison
+to the universal optimized two-label coefficient, and common-cut
+all-effects converse are valid under the pinned inherited hypotheses.
+
+One minor decimal typo occurs in section 9: the coefficient error at
+h=10^-7 is written as 1.6934*10^-9. Both the author's saved JSON and
+this independent computation give
+  1.6933117500191421351823010207701871158...*10^-9,
+which rounds to 1.6933*10^-9 at five significant figures. No inequality,
+coefficient gain or remainder conclusion changes.
+
+Useful precision for future quotation: writing Acal=Hz/(wv)>1 and
+kappa=log(r/chi)>0, the minimal depth with strictly positive e_n is
+  floor(log(Acal)/kappa)+1.
+e_n is negative below this real threshold and zero at an integer
+threshold. There is no uniform finite depth near u=v, and n remains
+fixed before m tends to infinity. The original proof already has the
+correct sufficiently-large-depth quantifier; this is a clarification.
+
+Physical universality is restricted to the inherited admissible collar.
+The p=.4,a=.2 decimal fixture is not a certified inverse-chart example.
+Finite Petz checks do not certify an infinite inverse radius. The new
+coefficient is a strict converse bound, without unrestricted optimality,
+matching achievability or a least-favorable-support identification.
+
+The original manuscript and proof were not edited. This file records the
+minor correction and the precise scope for any later author-approved edit.

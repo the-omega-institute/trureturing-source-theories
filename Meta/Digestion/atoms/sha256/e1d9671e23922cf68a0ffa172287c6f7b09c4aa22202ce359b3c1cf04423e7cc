@@ -1,0 +1,25 @@
+**Lemma 105.2 (Strict attenuation and eventual gain).** For every $0<u<v$ and $0<w<1$, $0<\chi<r<1$ and $Hz>wv$. The influence of the third label's axis on $S_{n,m}$ to first order in $h_m$ is $z\chi^n$. Writing $\mathcal A=Hz/(wv)>1$ and $\kappa_{\rm loop}=\log(r/\chi)>0$, one has exactly
+
+$$
+e_n=wv r^n[1-\exp(\log\mathcal A-n\kappa_{\rm loop})],\qquad
+e_n>0\ \Longleftrightarrow\ n>\frac{\log\mathcal A}{\kappa_{\rm loop}}.\tag{105.9}
+$$
+
+Equality and the opposite strict inequality hold at and below the real threshold respectively. The minimal strictly positive integer depth is its floor plus one.
+
+*Proof.* On determinant-one middle matrices, (104.8) gives the first-order output axis for gaps $x,y$ and axes $s,q$ as $(1-z_0)s+z_0q$, where
+
+$$
+z_0=\frac{\sinh(t(y-x))}{\sinh(y-x)}\frac{\sinh y}{\sinh((1-t)x+ty)}.
+$$
+
+The base gaps in one cycle are $H\to J\to H$. The two retained-axis factors have product $\chi$; the intermediate $\sinh H/\sinh J$ cancels its inverse. The initial third-label response is $z$. Strict convexity of $\sinh$ and $\sinh0=0$ make the first factor of $\chi$ strictly smaller than $1/2$ and the second strictly smaller than $(1-w)/(1-w/2)$. Their product is less than $r$. For $f(x)=x\coth x$ and $\mathcal R=\sinh u\sinh v/\sinh d$, the identity from (104.4) gives
+
+$$
+Hz-wv=\mathcal R[(1-w)f(u)+wf(v)-f(H)]>0,
+$$
+
+since $f''(x)=2\operatorname{csch}^2x(x\coth x-1)>0$. Factoring $e_n$ proves every sign assertion. $\square$
+
+There is no depth uniform over near-coincident gaps. For fixed $u>0,w\in(0,1)$ and $d\downarrow0$, $\log(\chi/r)=-wd^2/6+O(d^4)$ and $\log\mathcal A=(1-w)(\coth u-1/u)d+O(d^2)$, so the threshold is $6(1-w)(\coth u-1/u)/(wd)+O(1)$. After becoming positive, $e_n/(wv r^n)\to1$ while $e_n\to0$; optimal depth is not evaluated.
+
