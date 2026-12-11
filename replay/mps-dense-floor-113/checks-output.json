@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "assertions": 3077,
+  "exact_scope": "all positive-length compositions through T=8, four rational parameters; coefficient, stationary endpoint-mass and full-floor identities",
+  "numerical_scope": "branch diagnostics and 72 full harmonic log-sum comparisons at T=512; written proof establishes asymptotics",
+  "branch_diagnostics": [
+    {
+      "F": 0.060000000000000005,
+      "J_at_Lp": 4.969813299576001,
+      "endpoint_exponent": 12.596634733096073
+    },
+    {
+      "F": 0.49,
+      "J_at_Lp": 9.169934957341143,
+      "endpoint_exponent": 12.596634733096073
+    },
+    {
+      "F": 0.5,
+      "J_at_Lp": 9.210340371976184,
+      "endpoint_exponent": 12.596634733096073
+    },
+    {
+      "F": 0.76,
+      "J_at_Lp": 10.047761041692553,
+      "endpoint_exponent": 12.596634733096073
+    }
+  ],
+  "finite_diagnostic_cases": 72,
+  "maximum_finite_exponent_difference": 0.010652081819802817
+}

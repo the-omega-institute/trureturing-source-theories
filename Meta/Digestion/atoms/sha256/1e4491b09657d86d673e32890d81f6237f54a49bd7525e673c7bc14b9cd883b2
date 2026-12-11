@@ -1,0 +1,28 @@
+**Proposition 113.2 (Closed formula and the endpoint branch).**
+Put $L_p=I_p(1)=\log(2/p)=\log200$. The function in (113.2) is
+$$
+J(u)=\begin{cases}
+0,&u\le0,\\
+2I_c(x_u),&0<u<L_p,\quad I_p(x_u)=u,\quad 0<x_u<1,\\
+2I_c(1)+2(u-L_p),&u\ge L_p.
+\end{cases}
+\tag{113.7}
+$$
+The inverse $x_u$ is unique. The formulas agree at $u=0$ and $u=L_p$.
+In particular the full exponent in (113.3) is
+$\zeta+E_{\rm pair}$ for $s\le\zeta$, and exactly $2s-\zeta$ for
+$s\ge\zeta+\log200$.
+
+Proof. For $0<q<1$, the tilted mean is
+$\mu_q(t)=q\sinh t/(1-q+q\cosh t)$. It increases strictly in $t$,
+maps $(0,\infty)$ onto $(0,1)$, and
+$\partial_q\mu_q(t)=\sinh t/(1-q+q\cosh t)^2>0$ for $t>0$.
+Therefore $I_c'(x)<I_p'(x)$ for $0<x<1$, while both derivatives are
+positive. If $0<u<L_p$, on $x<x_u$ the objective has derivative
+$2(I_c'-I_p')<0$; on $x>x_u$ its derivative is $2I_c'>0$.
+For $u\ge L_p$ it decreases up to the endpoint, and for $u\le0$
+its minimum is zero at $x=0$. Continuity gives both junctions.
+Since $I_c(1)=\log(2F/p)=L_p+\log F$, substitution proves the
+endpoint exponent $2s-\zeta$, including equality at the junction.
+$\square$
+
