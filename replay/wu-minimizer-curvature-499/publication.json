@@ -1,0 +1,316 @@
+{
+  "kind": "theory_append_publication_evidence",
+  "base_commit": "d35d051981b80385436547aebbb13f3040d42715",
+  "source_id": "wu-cubic-signed-cold-spectral-transfer-continuation-x",
+  "manuscript": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md",
+  "base_bytes": 221746,
+  "base_sha256": "1c07e0794c2b0385c9d74ae01c97468ee5ca031c0017040df73d397408ba2ceb",
+  "prepared_append_prefix_preserved_except_relocated_terminal_anchor": true,
+  "prepared_append_sha256": "78b93af6edbe4a937e18a97dbebb4cd1ed652eb28cd537efc401a25addef3a24",
+  "final_append_bytes": 35623,
+  "final_append_sha256": "207fa344453ec550c77505e62555a482ece4200b49ea0e5be6894fb2a6cdd5e6",
+  "final_manuscript_bytes": 257369,
+  "final_manuscript_sha256": "5838118e419fd5f3adc8336a6561496c1b0468896eb27e5b87099fc0ff7bf0c5",
+  "final_lines": 4347,
+  "results": [
+    "499.1",
+    "499.2",
+    "499.3",
+    "499.4",
+    "499.5",
+    "499.6"
+  ],
+  "source_bridge": {
+    "base_commit": "d35d051981b80385436547aebbb13f3040d42715",
+    "git_common_dir": "/Users/macstudio/omega/trureturing-source-theories/.git",
+    "prepared_append": {
+      "path": "append.md",
+      "bytes": 27601,
+      "sha256": "78b93af6edbe4a937e18a97dbebb4cd1ed652eb28cd537efc401a25addef3a24",
+      "section": 499,
+      "theorems": [
+        "499.1",
+        "499.2",
+        "499.3"
+      ]
+    },
+    "reviewed_source_byte_bridge": [
+      {
+        "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md",
+        "bytes": 221746,
+        "sha256": "1c07e0794c2b0385c9d74ae01c97468ee5ca031c0017040df73d397408ba2ceb"
+      },
+      {
+        "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md",
+        "bytes": 75867,
+        "sha256": "a5663347c8d36839c3ab93d2613a83d40563b8687ba7f778a8933f8bf8bbfa43"
+      },
+      {
+        "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md",
+        "bytes": 440207,
+        "sha256": "d2047bbd334c0595677f9f6f2077ecd32a7d8542b64fe18eb852a3dcb6a92511"
+      },
+      {
+        "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IX.md",
+        "bytes": 210570,
+        "sha256": "873ab9806d807ea3766b2bf2ea871bffd402485bb5ec140783e25fc96caf1dc7"
+      }
+    ],
+    "warm_execution_adaptation": {
+      "original_preserved": true,
+      "changes": [
+        "ROOT: shared checkout \u2192 single linked publication worktree",
+        "PIN: historical read pin \u2192 current d35d051981b80385436547aebbb13f3040d42715, with identical two manuscript bytes"
+      ],
+      "mathematical_code_unchanged": true,
+      "original_sha256": "b395106cd00cfffeb9547dae4183e14c47649244e133e51ffee2295c69f7f43a",
+      "execution_sha256": "880e31e8350cdf1c303f85548897baed7aa9d2a75f05fd0673c2f6e17f7e109f"
+    }
+  },
+  "fresh_replays": {
+    "author": 35,
+    "curvature_independent": 57,
+    "warm_context_adapted": 69,
+    "sharp_mass_publication_support": 20
+  },
+  "acceptance": "ordinary analytic proof publication and supporting exact arithmetic; no Lean/kernel, frozen or official mathematical acceptance",
+  "remaining_open": [
+    "Wu arXiv:2610.33686v1 Conjecture 3.14",
+    "Wu (3.54), unrestricted signs, fields, finite systems and real s>1",
+    "global sign and equality on all remaining full-matrix stationary PSD-Hessian candidates"
+  ],
+  "evidence_files": [
+    {
+      "path": "wu-minimal-sign/proof.txt",
+      "bytes": 20233,
+      "sha256": "6a6f6257ee8e2d0ad68205248c77f44cb1e11cbc4c941adf9e6852ff189f8374",
+      "origin": "unchanged supplied evidence"
+    },
+    {
+      "path": "wu-minimal-sign/replay.py",
+      "bytes": 7098,
+      "sha256": "5059b1301ff77e2d7d166b9030f1e308188fbab91bd75784556bcab23502aa0b",
+      "origin": "unchanged supplied evidence"
+    },
+    {
+      "path": "wu-minimal-sign/replay-result.json",
+      "bytes": 2392,
+      "sha256": "f1f0a43b95692ee8e4d9291738bbff38987b1c88b66455e4aaacb658f9e04b3a",
+      "origin": "unchanged supplied evidence"
+    },
+    {
+      "path": "wu-minimal-sign/source-evidence.json",
+      "bytes": 3967,
+      "sha256": "7dbe70ca3b4237c9c7e1988525adb3324e0e5a377608ad89f5b9e2118520bc36",
+      "origin": "unchanged supplied evidence"
+    },
+    {
+      "path": "wu-curvature-audit/audit.txt",
+      "bytes": 16415,
+      "sha256": "5954fa25938927ff4e564e06e262083268b77f25e0594b8531faf85efbedde02",
+      "origin": "unchanged supplied evidence"
+    },
+    {
+      "path": "wu-curvature-audit/candidate-proof.txt",
+      "bytes": 20233,
+      "sha256": "6a6f6257ee8e2d0ad68205248c77f44cb1e11cbc4c941adf9e6852ff189f8374",
+      "origin": "unchanged supplied evidence"
+    },
+    {
+      "path": "wu-curvature-audit/candidate_replay.py",
+      "bytes": 7098,
+      "sha256": "5059b1301ff77e2d7d166b9030f1e308188fbab91bd75784556bcab23502aa0b",
+      "origin": "unchanged supplied evidence"
+    },
+    {
+      "path": "wu-curvature-audit/replay-result.json",
+      "bytes": 2392,
+      "sha256": "f1f0a43b95692ee8e4d9291738bbff38987b1c88b66455e4aaacb658f9e04b3a",
+      "origin": "unchanged supplied evidence"
+    },
+    {
+      "path": "wu-curvature-audit/independent_replay.py",
+      "bytes": 8140,
+      "sha256": "b5d5e232a67e3f4e1ea16c5f6356a64ee22b421b9010f60a566e4190aa344296",
+      "origin": "unchanged supplied evidence"
+    },
+    {
+      "path": "wu-curvature-audit/independent-result.json",
+      "bytes": 5019,
+      "sha256": "5e7635be60073775543f6f751430d92e7b197a7f507933de6be8b5ee52b4a99f",
+      "origin": "unchanged supplied evidence"
+    },
+    {
+      "path": "wu-curvature-audit/source-receipts.json",
+      "bytes": 2011,
+      "sha256": "bc41a6ec7f76eabd519a201c310fa199a8eef17c2d77edaaf8e6f8912095c08a",
+      "origin": "unchanged supplied evidence"
+    },
+    {
+      "path": "wu-warm-commutant-cut.txt",
+      "bytes": 3039,
+      "sha256": "c4152fa59e40825585f71ded39b5b4edee501a3318721eb8b5891bcf082d043a",
+      "origin": "unchanged supplied evidence"
+    },
+    {
+      "path": "wu-sharp-mass-factor.txt",
+      "bytes": 1549,
+      "sha256": "cb86c76de6a338631566b462d7a9c169db2575b5f213035d9d277a3d37bbb82e",
+      "origin": "unchanged supplied evidence"
+    },
+    {
+      "path": "wu-warm-commutant-audit/candidate-proof.txt",
+      "bytes": 3039,
+      "sha256": "c4152fa59e40825585f71ded39b5b4edee501a3318721eb8b5891bcf082d043a",
+      "origin": "unchanged supplied evidence"
+    },
+    {
+      "path": "wu-warm-commutant-audit/independent_replay.py",
+      "bytes": 13560,
+      "sha256": "b395106cd00cfffeb9547dae4183e14c47649244e133e51ffee2295c69f7f43a",
+      "origin": "unchanged supplied evidence"
+    },
+    {
+      "path": "wu-warm-commutant-audit/audit.txt",
+      "bytes": 15494,
+      "sha256": "7a57961b140718da30b9b854e01b27c9e06a5550f187705415651fd7122a00f8",
+      "origin": "unchanged supplied evidence"
+    },
+    {
+      "path": "wu-warm-commutant-audit/replay-result.json",
+      "bytes": 6341,
+      "sha256": "bd19b1a8c79f622a93899d3afebb909f56c6ece684c83aa91d393c30b818533c",
+      "origin": "unchanged supplied evidence"
+    },
+    {
+      "path": "wu-warm-commutant-audit/final-source-verification.json",
+      "bytes": 636,
+      "sha256": "a0af5b895b96ca4b7675a75bbce0e66d4dc072f70afd92a7e5153a4a6ed6c50d",
+      "origin": "unchanged supplied evidence"
+    },
+    {
+      "path": "wu-sharp-mass-audit/audit.txt",
+      "bytes": 5661,
+      "sha256": "396f8baeb328206ff2df452fb32f7bb04b4581d18a12348981761e3c0193368d",
+      "origin": "unchanged supplied evidence"
+    },
+    {
+      "path": "wu-theory-prep/append.md",
+      "bytes": 27601,
+      "sha256": "78b93af6edbe4a937e18a97dbebb4cd1ed652eb28cd537efc401a25addef3a24",
+      "origin": "unchanged supplied evidence"
+    },
+    {
+      "path": "wu-theory-prep/publication.json",
+      "bytes": 6766,
+      "sha256": "b955a2f603e3941065d65cb5ae8d6f7f8fe9a99d915c44f88a685fc92c456d47",
+      "origin": "unchanged supplied evidence"
+    },
+    {
+      "path": "fresh/author-result.json",
+      "bytes": 2392,
+      "sha256": "f1f0a43b95692ee8e4d9291738bbff38987b1c88b66455e4aaacb658f9e04b3a",
+      "origin": "publication replay support or fresh result"
+    },
+    {
+      "path": "fresh/curvature-result.json",
+      "bytes": 4941,
+      "sha256": "6b5bf6e69c351c3f27e4b2d6d200e420124c20e0368d30aa5a171d9354704ae1",
+      "origin": "publication replay support or fresh result"
+    },
+    {
+      "path": "fresh/warm-result.json",
+      "bytes": 6185,
+      "sha256": "93d8ec2ff387b1c85df2406eafe0fd38749afe65aa0988ccc5779d2cf7ea3f36",
+      "origin": "publication replay support or fresh result"
+    },
+    {
+      "path": "fresh/warm-execution-replay.py",
+      "bytes": 13555,
+      "sha256": "880e31e8350cdf1c303f85548897baed7aa9d2a75f05fd0673c2f6e17f7e109f",
+      "origin": "publication replay support or fresh result"
+    },
+    {
+      "path": "sharp_mass_replay.py",
+      "bytes": 3234,
+      "sha256": "06be36e2d021d80869cdd80599d00f750b321d16cd77c723ef324eb76a1bd5fb",
+      "origin": "publication replay support or fresh result"
+    },
+    {
+      "path": "fresh/sharp-mass-result.json",
+      "bytes": 1304,
+      "sha256": "5399a6261cf4099e4cd397019e3f057daa5953f3c733cda5dbf24e23bf4f5429",
+      "origin": "publication replay support or fresh result"
+    }
+  ],
+  "native_ingestion": {
+    "ingest_first": "residual_open_added=12 skipped_existing=59 coarse_fallbacks=0 open_genres=0 cas_objects_written=19 ledger_changed=true",
+    "ingest_second": "INGEST residual_open_added=0 skipped_existing=71 coarse_fallbacks=0 open_genres=0 cas_objects_written=0 ledger_changed=false",
+    "repeat_writes_nothing": true,
+    "fixed_records_and_CAS_preserved": 186,
+    "old_context_indexes_preserved": 67,
+    "old_context_versions_preserved": 382
+  },
+  "result_atoms": [
+    {
+      "number": "499.1",
+      "atom_id": "50ab0dba67feeb9a27bd25a58ee5d90cdd9edbdb80a14265041e05a834949467",
+      "ledger_path": "Meta/Digestion/backfill/wu-cubic-signed-cold-spectral-transfer-continuation-x/residual-open/50ab0dba67feeb9a27bd25a58ee5d90cdd9edbdb80a14265041e05a834949467.yaml",
+      "bytes": 2429,
+      "start_byte": 227722,
+      "end_byte": 230151,
+      "contains_proof": true,
+      "contains_qed": true
+    },
+    {
+      "number": "499.2",
+      "atom_id": "00585137881fccce8287ab9417de4455fbac3a7ab7f92a29adcfe018025b4539",
+      "ledger_path": "Meta/Digestion/backfill/wu-cubic-signed-cold-spectral-transfer-continuation-x/residual-open/00585137881fccce8287ab9417de4455fbac3a7ab7f92a29adcfe018025b4539.yaml",
+      "bytes": 3950,
+      "start_byte": 230151,
+      "end_byte": 234101,
+      "contains_proof": true,
+      "contains_qed": true
+    },
+    {
+      "number": "499.3",
+      "atom_id": "4e106852d88ade15799d3d494be2a35c0bd0405ac121ef2795df3aabbdbaf697",
+      "ledger_path": "Meta/Digestion/backfill/wu-cubic-signed-cold-spectral-transfer-continuation-x/residual-open/4e106852d88ade15799d3d494be2a35c0bd0405ac121ef2795df3aabbdbaf697.yaml",
+      "bytes": 3862,
+      "start_byte": 234783,
+      "end_byte": 238645,
+      "contains_proof": true,
+      "contains_qed": true
+    },
+    {
+      "number": "499.4",
+      "atom_id": "431842ad1b3cf67a7cf94530764ed6e803b5f5621ec1c3172e64b9089e2eb5f6",
+      "ledger_path": "Meta/Digestion/backfill/wu-cubic-signed-cold-spectral-transfer-continuation-x/residual-open/431842ad1b3cf67a7cf94530764ed6e803b5f5621ec1c3172e64b9089e2eb5f6.yaml",
+      "bytes": 2992,
+      "start_byte": 249723,
+      "end_byte": 252715,
+      "contains_proof": true,
+      "contains_qed": true
+    },
+    {
+      "number": "499.5",
+      "atom_id": "80267910e40fcad6e5a2b74a129bae43172b3d6d671f163183f89b3cb6477506",
+      "ledger_path": "Meta/Digestion/backfill/wu-cubic-signed-cold-spectral-transfer-continuation-x/residual-open/80267910e40fcad6e5a2b74a129bae43172b3d6d671f163183f89b3cb6477506.yaml",
+      "bytes": 1248,
+      "start_byte": 252715,
+      "end_byte": 253963,
+      "contains_proof": true,
+      "contains_qed": true
+    },
+    {
+      "number": "499.6",
+      "atom_id": "982904ebc0bda3b21f134c417b24adf8a8153ac0af02a6f4a57ab7f2fac07c2f",
+      "ledger_path": "Meta/Digestion/backfill/wu-cubic-signed-cold-spectral-transfer-continuation-x/residual-open/982904ebc0bda3b21f134c417b24adf8a8153ac0af02a6f4a57ab7f2fac07c2f.yaml",
+      "bytes": 3363,
+      "start_byte": 253963,
+      "end_byte": 257326,
+      "contains_proof": true,
+      "contains_qed": true
+    }
+  ]
+}

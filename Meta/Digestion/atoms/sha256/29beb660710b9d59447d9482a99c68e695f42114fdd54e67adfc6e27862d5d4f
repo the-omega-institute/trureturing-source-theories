@@ -1,0 +1,171 @@
+### 499.D. Exact fixtures, replay and descent at the unchanged clock
+
+The first-order fixed-frame equation used for §498's floor alone does
+not imply the new cut condition. Let
+$H_2=2^{-1/2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$ and
+$U_0=H_2\otimes H_2$. At $\rho=I/4$ in this frame, every jump has
+row and column squared norms $1/2$ and every diagonal occupation is
+$1/2$. All mixed-reward partial derivatives and occupation contributions
+are therefore constant across labels, giving the exact first-order
+spectral equation for every $s>1$. The cold Hadamard-zero columns
+give $P_0$, and Theorem 499.3 gives a negative Hessian direction on
+$[3,6]$. This point fails full matrix stationarity (499.9); no
+strictness relative to that full condition alone is claimed.
+
+For completeness, its cold occupation coefficient at every $s>1$ is
+strictly negative. With $z=4096$, $x=z^\theta$, $y=z^{1-\theta}$,
+$A_\theta=1+\theta(z-1)$, $B_\theta=z-\theta(z-1)$, and
+$\gamma=K/[2(1+z)]$, that coefficient is
+
+$$
+-\gamma(z-1)+(1-2\theta)\gamma(y-x)+\alpha\beta
+=\gamma\frac{2z}{z-1}
+\left(2-\frac{A_\theta}{x}-\frac{B_\theta}{y}\right)<0.
+$$
+
+Indeed $xy=z$ and
+$A_\theta B_\theta=z+\theta(1-\theta)(z-1)^2>z$; AM–GM proves the
+strict sign. Thus spectral stationarity has not been promoted to
+matrix stationarity.
+
+A genuinely complex, noncommuting, four-distinct-root fixture is
+
+$$
+\begin{aligned}
+v&=\tfrac12(1,1,1,i)^\top,\qquad
+\zeta=\frac{999999-2000i}{1000001},\\
+V&=I+(\zeta-1)vv^*,\qquad U=VU_0,\\
+T_0&=40^6+39^6+38^6+37^6=13191406554,\\
+p&=(40^6,39^6,38^6,37^6)/T_0,\\
+\rho&=U\operatorname{diag}(p)U^*,\qquad
+P=U\operatorname{diag}(1,0,1,0)U^*.
+\end{aligned}
+\tag{499.15}
+$$
+
+$U_0$ has rational entries $\pm1/2$, and $|\zeta|=1$ makes $V,U$
+exactly unitary. The masses are positive and distinct, with ratio
+$(37/40)^6>1/2$. Since
+$U_0\operatorname{diag}(1,0,1,0)U_0^*=P_0$,
+
+$$
+\|P-P_0\|_{\mathrm{HS}}^2
+\le8|\zeta-1|^2=\frac{32}{1000001}<\frac1{10000}.
+$$
+
+Exact matrix calculation gives the sharper value $3/2000002$, a nonzero
+imaginary entry of $\rho$, and $[\rho,D]\ne0$. Positivity and physical
+attainability follow from the displayed diagonalization and Gibbs
+congruence. For the band $[3,6]$, the inherited constants give
+$E>\log2$, so $q<1/2$. Thus this fixture belongs to $\mathcal C_q$,
+and an actual neighborhood, continuing the separated spectral cut,
+has distinct complex roots and satisfies the strict hypotheses. The
+excluded region is far from the Gibbs ratio $1/32768$. Some points may
+already lie in earlier positivity sectors; no disjointness or new
+all-state positivity assertion is made.
+
+The unchanged author `replay.py` has 35 exact checks; the supplied
+independent `independent_replay.py` has 57. The audit reran the author
+code from a byte-identical copy and obtained exactly the saved JSON.
+The independent calculation uses the literal signed generator and
+Gibbs sandwich at $s=3$, where $G$ up to its cancelling scalar is
+$\operatorname{diag}(1,4,\sqrt2,4\sqrt2)$, and compares (499.9)'s energy
+gradient in all 15 trace-zero Hermitian directions, including all six
+imaginary off-diagonal directions. Both calculations give the exact
+fixture energy curvature and cut variance
+
+$$
+\frac{1770083648601058235871971}{216181202968709394674606952},
+\qquad
+\frac{10810485607133916320}{43503301718228538729},
+$$
+
+and, using $\alpha_3>1/4$, the strict upper bound for $\Phi_3''$
+
+$$
+-\frac{76906349705539904883756909393177113}
+{1425867068846518682915991421993381704}<-\frac1{400}.
+$$
+
+The replay arithmetic is rational, Gaussian-rational and exact radical
+algebra, with rational logarithm enclosures; no floating-point assertion
+certifies these signs. For $y=(u-1)/(u+1)$, $u\ge1$, the enclosure used is
+
+$$
+L_n=2\sum_{k=0}^{n-1}\frac{y^{2k+1}}{2k+1}
+\le\log u\le
+L_n+\frac{2y^{2n+1}}{(2n+1)(1-y^2)}.
+$$
+
+At $u=2$, the author's $n=16$ enclosure is exactly
+
+$$
+\frac{10222343103897452720952704}{14747723702258348925112275}
+\le\log2\le
+\frac{122668117246769434822000523}{176972684427100187101347300}
+<\frac7{10}.
+$$
+
+The finite checks support the analytic continuum proof; replay at
+$s=3$ is not a replacement for that proof. To reproduce without changing
+the preserved evidence, run byte-identical copies of `replay.py` and
+`independent_replay.py` using `python3 -B` in a writable replay directory.
+The independent script expects the preserved `wu-minimal-sign/proof.txt`
+and `replay.py` in its sibling directory; retain that layout or provide
+those exact bytes when replaying. The publication envelope records the
+original paths, hashes, and the layout to preserve, including both
+saved outputs. This rendering stage does not rerun or modify them.
+
+Negative curvature does not assert a negative value of the deficit.
+At the same fields, $s=3$, $\rho=I/4$, $P=P_0$, direct evaluation gives
+
+$$
+\begin{aligned}
+E_3/T&=\frac38+\frac98\frac{3825}{4097},\\
+H_D/T&=2\log3+\frac52\log2+\log(4097/4096),\\
+\Phi_3''&=\frac{34}{4097}-\frac{\alpha_3}{4}<-\frac1{20},
+\qquad \Phi_3>\frac{43}{100}>0.
+\end{aligned}
+$$
+
+The independent replay certifies both strict inequalities by rational
+logarithm enclosures. This is an actual positive native deficit with a
+negative second variation, not a counterexample to (3.54).
+
+There is nevertheless an exact descent transfer. For every state of
+Theorem 499.3, $\rho(t)=\rho+t\rho(P-aI)$ has trace one and remains
+positive for $|t|<1$, since its mass factors are $1+t(1-a)$ on $P$
+and $1-ta$ on $I-P$. By (499.12) and Taylor's theorem, for sufficiently
+small positive $t$,
+
+$$
+\frac{\Phi_s(\rho(t))+\Phi_s(\rho(-t))}{2}<\Phi_s(\rho).
+$$
+
+At least one endpoint descends; if the central value is negative, that
+endpoint is also negative. Both endpoints are physically realized by
+$X(t)=G^{-1}\rho(t)^{1/s}G^{-1}$ with the same fields, signs, exponent
+and generator. This is an affine density path and generally a nonlinear
+observable path. No uniform step size or invariance of the cut tube is
+asserted, and the existence of a negative central value is not proved.
+
+The original norm and clock remain exactly
+
+$$
+\begin{aligned}
+N_s(X)&=\|D^{1/(2s)}XD^{1/(2s)}\|_s,\\
+B_s(\beta)&=\frac{\sinh((1-1/s)\beta/2)}{\sinh(\beta/(2s))},
+\quad B_s(0)=s-1,\\
+\tau(s,r,\beta)&=\tfrac12\log[B_r(\beta)/B_s(\beta)],\\
+\left.\frac{d}{d\eta}\log
+N_{s+\eta}(e^{-\tau(s,s+\eta,\beta)L}X)\right|_{\eta=0}
+&=-\frac{\Phi_s(\rho)}{s^2\alpha_s}.
+\end{aligned}
+\tag{499.16}
+$$
+
+The differential identity concerns the value of the deficit, not its
+curvature. Nonnegativity on $\mathcal K_q$ for every intervening exponent
+would, by (499.8), recover the all-state inequalities and the original
+positive-input norm integration at this unchanged clock.
+

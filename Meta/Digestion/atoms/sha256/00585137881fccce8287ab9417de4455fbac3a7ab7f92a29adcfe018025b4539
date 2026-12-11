@@ -1,0 +1,105 @@
+**Theorem 499.2 (stationarity/curvature reduction of the exact global minimum).**
+Fix any original finite system and any closed exponent band
+$1<a\le s\le b<\infty$, with $0\le\beta_j\le\beta\le B<\infty$.
+Use exactly the floor of Theorem 498.2:
+
+$$
+\begin{aligned}
+K_*&=\max\{a^2/(a-1),b^2/(b-1)\},\qquad g_*=(\cosh(B/2))^{-1},\\
+M_*&=m[K_*(1+\tanh(B/2))/4+\tanh(B/2)]+\tfrac12\log d,\\
+t_*&=\lceil2m\log(2d)\rceil,\qquad A_*=2t_*,\\
+B_0&=1+\frac{M_*+1}{2mg_*},\qquad
+E=2A_*\log(2eA_*B_0),\qquad q=e^{-E}.
+\end{aligned}
+\tag{499.6}
+$$
+
+Here $e$ inside the logarithm is Euler's number. Put
+
+$$
+\mathcal C_q=\{\rho\succeq0:\operatorname{Tr}\rho=1,\
+\lambda_{\min}(\rho)/\lambda_{\max}(\rho)\ge q\}.
+$$
+
+Define $\mathcal K_q\subseteq\mathcal C_q$ by the two full constrained
+conditions
+
+$$
+\begin{gathered}
+D\Phi_s(\rho)[H]=0
+\quad\text{for every }H=H^*,\ \operatorname{Tr}H=0,\\
+D^2\Phi_s(\rho)[H,H]\ge0
+\quad\text{for every }H=H^*,\ \operatorname{Tr}H=0.
+\end{gathered}
+\tag{499.7}
+$$
+
+Then $\mathcal K_q$ is nonempty and compact, and exactly
+
+$$
+\min_{\rho\succeq0,\,\operatorname{Tr}\rho=1}\Phi_s(\rho)
+=\min_{\rho\in\mathcal K_q}\Phi_s(\rho).
+\tag{499.8}
+$$
+
+Every member satisfies (499.4)–(499.5) in every eigenframe. Global
+nonnegativity is equivalent to nonnegativity on $\mathcal K_q$.
+If the latter has equality only at $D$, the same holds globally;
+the only nonzero equality inputs are $X=cI$, $c>0$, and all nonzero
+singular inputs have strictly positive deficit. These sign and equality
+premises are conditional and are not established here.
+
+Proof. By Theorem 498.2, every global minimum exists, is faithful, and
+has the floor (499.6). It is an interior constrained critical point
+with nonnegative full constrained Hessian. Thus every global minimizer
+belongs to $\mathcal K_q$, proving nonemptiness and one inequality of
+(499.8); the inclusion $\mathcal K_q\subseteq\{\text{all densities}\}$
+proves the other. This does not assert that every member is a minimum.
+
+On $\mathcal C_q$, $\rho\succeq(q/d)I$, so full first and second
+derivatives are continuous. The scalar-gradient condition and full
+Hessian positive semidefiniteness are closed conditions in a fixed real
+basis of Hermitian trace-zero matrices. Hence $\mathcal K_q$ is compact,
+including ties, without continuously choosing eigenframes. Restriction
+to commuting variations gives Theorem 499.1 in every frame. Under
+nonnegativity, any zero is a global minimum and hence belongs to
+$\mathcal K_q$; inherited whole-kernel descent excludes singular zeros.
+$\rho=D$ corresponds to $X=I$ at $T=1$ and to its positive scalar ray
+under homogeneous rescaling. The zero input is a separate trivial
+homogeneous equality. $\square$
+
+The first condition in (499.7) keeps all off-diagonal, including
+imaginary, matrix variations. Explicitly, let
+$\mathcal P_{r,\rho}(A)=D(\rho^r)[A]$ for $0<r<1$.
+In a $\rho$-eigenframe it is the Schur multiplier
+
+$$
+\frac{p_i^r-p_l^r}{p_i-p_l},\qquad
+\text{with tie limit }rp_i^{r-1}.
+$$
+
+It is self-adjoint for the real trace pairing. Put
+$C_0=\sum_j\gamma_j(z_jQ_j+N_j)+\alpha\log D$. A representative
+matrix gradient on the trace-one affine space is
+
+$$
+\begin{aligned}
+\nabla\Phi_s={}&C_0-\alpha(\log\rho+I)\\
+&-\sum_jU_j\bigl\{
+\mathcal P_{1-\theta,\rho}(J_j\rho^\theta J_j^*)
++\mathcal P_{\theta,\rho}(J_j^*\rho^{1-\theta}J_j)\bigr\}\\
+&-\sum_jV_j\bigl\{
+\mathcal P_{\theta,\rho}(J_j\rho^{1-\theta}J_j^*)
++\mathcal P_{1-\theta,\rho}(J_j^*\rho^\theta J_j)\bigr\}.
+\end{aligned}
+\tag{499.9}
+$$
+
+The chain rule, cyclic trace and self-adjointness of $\mathcal P$ give
+this formula directly; changing an ambient extension can add a scalar
+multiple of $I$, immaterial to the condition
+$\nabla\Phi_s=\lambda I$. The diagonal equation is §498's spectral
+stationarity equation, while off-diagonal entries impose eigenframe
+stationarity. Differentiating (499.9) computes the full Hessian.
+Neither condition in (499.7) is replaced by a fixed-frame test.
+

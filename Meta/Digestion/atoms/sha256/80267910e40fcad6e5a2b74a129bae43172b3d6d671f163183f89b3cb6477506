@@ -1,0 +1,35 @@
+**Lemma 499.5 (optimal four-mass factor, for every spectral ratio).**
+Let $p_1,\ldots,p_4>0$, $\sum_i p_i=1$,
+$M=\max_i p_i$ and $\min_i p_i\ge rM$, for every $0<r\le1$.
+For every split into two pairs, let $a$ be the smaller pair mass. Then
+
+$$
+\frac{M}{a(1-a)}\le C(r):=\frac{1+3r}{2r(1+r)}.
+\tag{499.19}
+$$
+
+The constant is sharp for every stated $r$: equality is attained by
+$(M,rM,rM,rM)$, $M=1/(1+3r)$, with two small masses on one side.
+For $r<1$ this is the only equality pattern up to permutation and choice
+of the pair; for $r=1$ every pair split of the uniform masses attains it.
+
+Proof. One has $M\le1/(1+3r)$, $a\le1/2$ and
+$a\ge\max\{2rM,1-2M\}$. The function $x(1-x)$ increases on $[0,1/2]$.
+If $M\le1/[2(1+r)]$, substituting $a\ge1-2M$ gives
+
+$$
+\frac{M}{a(1-a)}\le\frac1{2(1-2M)}\le\frac{1+r}{2r}.
+$$
+
+If $M\ge1/[2(1+r)]$, substituting $a\ge2rM$ gives
+
+$$
+\frac{M}{a(1-a)}\le\frac1{2r(1-2rM)}\le C(r).
+$$
+
+Both substituted lower bounds lie in $[0,1/2]$ on their respective
+branches. The last rational expressions increase with $M$, and
+$C(r)-(1+r)/(2r)=(1-r)/[2(1+r)]\ge0$. At the displayed extremizer
+$a=2r/(1+3r)$, giving equality. For $r<1$, equality forces the upper
+branch and maximal $M$, hence the stated pattern. $\square$
+

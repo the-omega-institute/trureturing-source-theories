@@ -1,0 +1,111 @@
+INDEPENDENT READ-ONLY AUDIT — APPROVE
+
+The sharp four-mass factor, exact attainment and strengthened w<=1/25
+physical cut exclusion on s in [3,4] are correct. No correction required.
+This is an analytic audit with exact arithmetic, not Lean/official
+acceptance or a proof of the original all-state inequality.
+
+1. All-r sharp factor.
+Let p_i>0, sum p_i=1, M=max p_i, min p_i>=rM, 0<r<=1. For the smaller
+mass a of any two-versus-two split,
+  M<=1/(1+3r),  0<a<=1/2,  a>=max(2rM,1-2M).
+The last term bounds the complementary pair by 2M. Since x(1-x)
+increases on [0,1/2], split at T=1/[2(1+r)]:
+  M<=T: M/[a(1-a)]<=1/[2(1-2M)]<=(1+r)/(2r);
+  M>=T: M/[a(1-a)]<=1/[2r(1-2rM)]
+                          <=(1+3r)/[2r(1+r)]=C(r).
+Both lower bounds substituted for a lie in [0,1/2]; each displayed
+expression increases with M. The comparison is exactly
+  C(r)-(1+r)/(2r)=(1-r)/[2(1+r)]>=0.
+Equality is attained by (M,rM,rM,rM), M=1/(1+3r), with two small entries
+on one side: a=2r/(1+3r), M/[a(1-a)]=C(r). For r<1 equality forces
+M to its maximum and hence this pattern up to permutation. At r=1 all
+masses equal 1/4 and every pair split attains equality. Thus C is sharp
+for every stated r, and C(1/2)=5/3. No joint attainment of the subsequent
+energy estimates is asserted or needed.
+
+2. Actual rank-two cut, including ties.
+Retain ordinary unnormalized HS norm and the literal physical jumps
+J_w=e tensor I, J_c=Z tensor e=E_01-E_23. For an orthogonal rank-two
+P commuting with faithful rho, put a0=Tr(rho P), H=rho(P-a0 I).
+H is nonzero, Hermitian, trace zero and commutes with rho. Simultaneously
+diagonalizing P,rho gives f_i=1_A(i)-a0 and the genuine path
+  rho(t)=rho+tH=U diag(p_i(1+t f_i))U*,
+faithful for |t|<1. It realizes positive physical inputs
+X(t)=G^-1 rho(t)^(1/s) G^-1 at the original D,L,s. Ties cause no
+exception; no eigenvector differentiation is needed. Complementing P
+reverses H without changing the second derivative, so a=min(a0,1-a0).
+
+The approved warm audit, sections 2--6, supplies the native identity
+  Phi_s''(0)=E_cut-alpha_s a(1-a),
+  E_cut=sum_(j,i,l) [z_j^(1-theta)p_i^(1-theta)p_l^theta
+                  +z_j^theta p_i^theta p_l^(1-theta)]
+          |(U*J_j U)_il|^2(f_i-f_l)^2/[2(1+z_j)]
+       <=M sum_j h_j ||[P,J_j]||_HS^2,
+  h_j=(z_j^theta+z_j^(1-theta))/[2(1+z_j)].
+Independently, twice differentiating the mixed monomial contributes
+-theta(1-theta)p_i^(1-theta)p_l^theta(f_i-f_l)^2 and
+K theta(1-theta)=1. The entropy contributes -alpha_s a(1-a).
+The directed crossing sum equals ||[P,J_j]||_HS^2 exactly: no factor
+of two is lost.
+
+The approved rounding proof has no dependence on the old 1/100 cap.
+For P=[A B;B* D], N=(A+D)/2, w=||[P,J_w]||_HS and larger eigenvalue
+beta>=1/2 of N,
+  delta^2=||P-I tensor N||_HS^2
+         =||A-D||_HS^2/2+2||B||_HS^2<=w^2,
+  delta^2=4beta(1-beta),
+  ||P-I tensor q||_HS^2=4(1-beta)<=2delta^2.
+Here q is a largest-eigenvalue rank-one projection and the equality uses
+HS orthogonality. For every complex cold q,
+||[q,e]||_HS^2=(1+z_q^2)/2<=1. Since ||J_c||op=1, the actual Z factor
+and the commutator triangle inequality give
+  ||[P,J_c]||_HS<=sqrt(2)(1+2w).
+The comparison q is never substituted for P in the physical variation.
+
+3. Real interval and exact final margin.
+At fields (3 log 2,12 log 2), theta=1/s in [1/4,1/3],
+  h_w<=1/2,  h_c<=260/4097,  alpha_s>=alpha_3>1/4.
+For cold z=4096, z^theta+z^(1-theta) decreases below theta=1/2; its
+maximum here is 8+512 at theta=1/4. For the actual entropy coefficient,
+alpha_3=255/(1456 log 2). With b=6 log 2, its log derivative in theta is
+g(theta)-g(1-theta), where g(t)=b coth(bt)-1/t and
+  g'(t)=1/t^2-b^2/sinh(bt)^2>0.
+Thus alpha decreases with theta<1/2. The atanh series gives
+log 2<25/36<7/10, hence alpha_3>1275/5096>1/4. This proves the real
+interval, including both endpoints, without grid sampling.
+
+For min p_i>=M/2, a>=max(M,1-2M)>=1/3, so a(1-a)>=2/9. Therefore
+  E_cut/[a(1-a)]<=(5/3)[(260/4097)2(1+2w)^2+w^2/2].
+This increases for w>=0. Exact rational evaluation at w=1/25 yields
+  U=762257/3072750,
+  1/4-U=11861/6145500>0,
+  Phi_s''(0)<-a(1-a)(1/4-U)
+            <=-11861/27654750
+             =-1/2500-7991/276547500
+             <-1/2500.
+All fractions were independently recomputed with exact rational arithmetic;
+the branch/equality identities, monomial derivative and entropy
+normalization were independently checked symbolically. The threshold is
+exactly four times 1/100, at unchanged spectral ratio >=1/2 and [3,4].
+Negative curvature excludes an unconstrained local minimum of the native
+deficit; it does not establish the value/sign of that deficit.
+
+4. Provenance and boundaries.
+Theory was read at the explicit immutable commit
+1105aa3e4ac98693e9ed570ce4c927d17914d563 using git show, with lazy fetch
+and optional locks disabled: continuation X (497.1), (497.3),
+(498.1)--(498.3), and all-real (2.2)--(2.3), Lemma 3.2, (15.2).
+The two manuscript SHA-256s match the approved warm audit:
+  1c07e0794c2b0385c9d74ae01c97468ee5ca031c0017040df73d397408ba2ceb
+  a5663347c8d36839c3ab93d2613a83d40563b8687ba7f778a8933f8bf8bbfa43.
+Candidate SHA-256:
+  cb86c76de6a338631566b462d7a9c169db2575b5f213035d9d277a3d37bbb82e.
+Approved warm audit SHA-256:
+  7a57961b140718da30b9b854e01b27c9e06a5550f187705415651fd7122a00f8.
+All four reviewed external inputs were unchanged on final reread; shared
+Theory HEAD remained the requested pin and status clean. No source edits,
+worktree, Lean, external operation, Pro, delegation, download or disposable
+build artifacts. Nothing requires cleanup. Only this durable audit and the
+required runner envelope/sentinel are written; publication temporaries are
+removed by atomic rename.

@@ -1,0 +1,22 @@
+Near-commuting warm cuts force negative curvature in the literal two-CAR problem
+
+Candidate supplement to the already independently audited native entropy–spectral-cut Hessian. Use the actual fields (3 log 2,12 log 2), warm jump J_w=e⊗I, cold jump J_c=Z⊗e, and source and normalized deficit Φ_s as in wu-minimal-sign/proof.txt. The conditional spectral transform and Gibbs weight are unchanged. New conclusion holds for every cold orientation of the rank-two cut.
+
+Fix s∈[3,4], and let ρ be any faithful density on the four-dimensional physical space with λ_min(ρ)/λ_max(ρ)≥1/2. If a rank-two spectral projection P (including a choice inside a degenerate eigenspace) satisfies ||[P,J_w]||_HS≤1/100, then the genuine trace-zero commuting variation ρ(P−Tr(ρP)I) has Φ_s''(0)<−1/400. Thus ρ is excluded from all local minima in the physical family under this condition. The band [3,4] now covers every rank-one cold direction paired with the warm factor, with an explicit stability neighborhood measured by the warm commutator.
+
+Proof. Use the exact eigenlabel Hessian and the cut estimate (8) of the prior note. The mass conditions imply p_max≤2/5 and a(1−a)≥2/9 for a=Tr(ρP). The physical entropy coefficient α_s>1/4 on this band by the same exact bound from the prior note. Warm h_w≤1/2. For cold z=4096 and θ=1/s∈[1/4,1/3], convexity and symmetry of z^θ+z^(1−θ) give h_c≤(8+512)/(2(4097))=260/4097.
+
+It remains to control the actual cold commutator. Write P as a 2×2 warm block matrix with diagonal blocks A,D and off-diagonal block B. For e upper off-diagonal, directly
+   ||[P,e⊗I]||_HS² = ||A−D||_HS²+2||B||_HS² .
+The Hilbert–Schmidt orthogonal projection E onto I⊗M_2 is E(P)=I⊗N, N=(A+D)/2. Therefore
+   ||P−E(P)||_HS² = (1/2)||A−D||_HS²+2||B||_HS² ≤ ||[P,J_w]||_HS² .
+Here N is a positive contraction with trace 1. Let β≥1/2 be its larger eigenvalue and let q be any corresponding rank-one orthogonal projection. Since P²=P and Tr P=2, the left side equals 2−2 Tr(N²)=4β(1−β). Orthogonality of P−E(P) and E(P)−I⊗q gives
+   ||P−I⊗q||_HS² = 4β(1−β)+4(1−β)² = 4(1−β) ≤ 2||[P,J_w]||_HS² .
+For any rank-one q, in its 2×2 ambient coordinate basis with q_00−q_11=z_q, one has
+   ||[q,e]||_HS² = 2|q_01|²+z_q²=(1+z_q²)/2 ≤1 .
+Consequently ||[I⊗q,J_c]||_HS≤sqrt(2), directly using the actual anticommuting Z factor. The commutator Lipschitz estimate with ||J_c||op=1 and the preceding projection inequality give
+   ||[P,J_c]||_HS ≤ sqrt(2)(1+2||[P,J_w]||_HS).
+Substitute into the genuine curvature bound:
+   Φ_s''(0) < (2/5)[(260/4097) 2(51/50)^2 + 1/20000] − 1/18 < −1/400 .
+The final inequality is rational. This exclusion depends on the actual warm operator, so it tests every spectral projection of the input without a preselected cold basis. No sign of the deficit is inferred from the sign of this derivative. The original conjecture and arbitrary signs/fields beyond the standard frame transfer remain open.
+

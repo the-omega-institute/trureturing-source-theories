@@ -1,0 +1,8 @@
+### 499.F. All cold directions and the sharp four-mass refinement
+
+The following separately reviewed refinements use the same native deficit,
+ordinary trace and Hilbert–Schmidt norm, and the literal fields and signed
+jumps (499.10). They add cold orientations on $[3,4]$ to the preceding
+$[3,6]$ neighborhood result. They do not change any original quantifier in
+499.A, or extend the all-Bloch assertion to $(4,6]$.
+

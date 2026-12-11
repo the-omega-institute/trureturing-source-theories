@@ -1,0 +1,20 @@
+### 499.C. A negative second variation at the actual unequal two-CAR fields
+
+Use exactly two CAR modes in order $00,01,10,11$, warm coordinate first:
+
+$$
+\begin{gathered}
+J_w=e\otimes I,\qquad J_c=Z\otimes e,\qquad
+(\beta_w,\beta_c)=(3\log2,12\log2),\qquad\beta=12\log2,\\
+(z_w,z_c)=(8,4096),\qquad
+D=\operatorname{diag}(1,4096,8,32768)/36873,\\
+P_0=I\otimes\frac{I+e+e^*}{2}.
+\end{gathered}
+\tag{499.10}
+$$
+
+The cold jump retains its minus sign on the warm-occupied block.
+The backward Wick jumps $e\otimes Z,I\otimes e$ are transported to
+(499.10) by $C=\operatorname{diag}(1,1,1,-1)$, which commutes with $D$.
+These are physical fields, not auxiliary temperatures or root odds.
+

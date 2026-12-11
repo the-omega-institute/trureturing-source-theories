@@ -1,0 +1,315 @@
+TERMINAL INDEPENDENT MATHEMATICAL REVIEW
+Verdict: APPROVE within the explicitly limited scope of Theorems 1--3.
+This is an ordinary analytic review, not a formal/kernel or official acceptance.
+
+Reviewed candidate: ../wu-minimal-sign/proof.txt
+SHA-256: 6a6f6257ee8e2d0ad68205248c77f44cb1e11cbc4c941adf9e6852ff189f8374
+Reviewed replay SHA-256:
+5059b1301ff77e2d7d166b9030f1e308188fbab91bd75784556bcab23502aa0b
+The exact reviewed proof bytes are preserved as candidate-proof.txt.
+
+0. Source boundary and verification
+
+I used only Theory revision 18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5
+and the original Wu arXiv:2610.33686v1, in addition to the candidate and its
+replay. All Theory text was obtained by explicit git show at that revision
+in trureturing-source-theories, with lazy fetch and optional locks disabled.
+The similarly named main trureturing checkout did not contain that tree;
+no fallback to another revision, fetch, or mutation was performed.
+
+The retrieved original https://arxiv.org/html/2610.33686v1 has 1000582
+bytes and SHA-256
+c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892.
+I checked its (2.1), (2.4), (3.20)--(3.27), and (3.53)--(3.55).
+They confirm ordinary trace, both entropy subtractions, ss'/4 in the
+energy, the Gibbs occupation convention, the rate-one coherence/rate-two
+population normalization, and the conjectural status of the general
+all-signed-spin statement. Remark 3.15 is a sufficient program, not an
+established arbitrary-sign theorem.
+
+At the fixed Theory revision I checked continuation X, especially
+497.1--497.3 and 498.1--498.3; all-real Lemmas 3.1--3.2 and (15.2);
+IX.474.4--475; and the scope of equal-actual-odds cubic Theorem 33.1.
+The four manuscript hashes agree with the candidate's source receipts.
+Source-receipts.json records the precise source and candidate hashes.
+I did not use another worker's mathematical review as evidence.
+
+The author's replay was run unchanged from an audit-local byte copy.
+All 35 checks passed, and the resulting JSON equals the author's saved
+replay-result.json exactly, including the fixture fractions. Independent
+code in independent_replay.py passed 57 checks. Its checks use rational,
+Gaussian-rational, and exact radical algebra, with rational logarithm
+enclosures; there are no floating-point assertions. This finite replay
+supports, but does not replace, the analytic continuum argument below.
+
+1. Literal physical object and reward formula
+
+The forward jumps, Gibbs density and rate factors in the candidate agree
+with pinned 498.1. In the requested two-CAR model they are literally
+J_w=e tensor I, J_c=Z tensor e, z_w=8, z_c=4096, and
+D=diag(1,4096,8,32768)/36873. In particular the minus sign in J_c is
+retained. The diagonal C=diag(1,1,1,-1) sends the backward Wick jumps
+e tensor Z and I tensor e to these forward jumps and commutes with D.
+The general sign-matrix version is precisely all-real (15.2), not a
+replacement of signed jumps by unsigned ones at the same input.
+
+For arbitrary real s>1 write theta=1/s and t_j=z_j^theta. The modular
+relation GJ_jG^{-1}=t_j^{-1/2}J_j gives the actual transformed generator
+
+  B_j(M)=a_j{N_j,M}+b_j{I-N_j,M}
+          -2a_j t_j J_j* M J_j-2a_j t_j^(s-1) J_j M J_j*,
+  a_j=1/(1+z_j), b_j=z_j/(1+z_j).
+
+Contracting (K/4)Tr M^(s-1)B_j(M), in an arbitrary complex frame,
+gives the directed energy cell
+
+  gamma_j[z_j p_i+p_l-z_j^(1-theta)p_i^(1-theta)p_l^theta
+                     -z_j^theta p_i^theta p_l^(1-theta)]w^j_il.
+
+The target index is i. The row and column sums of w are respectively
+<v_i,(I-N_j)v_i> and <v_l,N_j v_l>. Substitution of log D then gives
+exactly candidate (1), including c, q_j, and the positive alpha S term.
+Both normalization and Gibbs contributions are present. No independently
+attainable transition table or restriction to real frames is introduced.
+
+For the exact complex fixture at s=3, I independently constructed G up to
+its cancelling scalar as diag(1,4,sqrt(2),4sqrt(2)), formed X=G^{-1}MG^{-1},
+applied the literal Lindblad generator, and sandwiched back by G.
+This agrees exactly with the displayed B(M) and the directed contraction.
+Thus the replay's curvature is tied to the physical generator and clock.
+
+2. Second-order spectral formula and full constrained gradient
+
+For positive u,v, 0<theta<1, differentiating the monomial on an affine
+mass path gives
+
+  [(u(1+t f))^(1-theta)(v(1+t g))^theta]'' at 0
+    =-theta(1-theta)u^(1-theta)v^theta(f-g)^2.
+
+The constant and q_j terms have zero second derivative, while the
+entropy term contributes -alpha sum p_i f_i^2. Since
+K theta(1-theta)=1, (2), including its factor 1/[2(1+z_j)], follows.
+There is no additional rate, mass, or factor-two correction.
+
+Symmetrizing directed coefficients gives C_il=c_il+c_li. Therefore
+f^T[diag(C1)-C]f equals the sum over directed cells in (2), not twice
+that sum. Subtracting the p-mean of f leaves the energy unchanged and
+replaces sum p_i f_i^2 by its variance. This proves the stated H and
+H1=0. For f=1_A-a the variance is a(1-a), and the crossing sum is
+exactly the left side of (3). Loops vanish correctly.
+
+At repeated eigenvalues the chosen fixed frame still defines a genuine
+two-sided affine density path. No differentiation of eigenvectors is
+needed. Any basis within a repeated eigenspace, and any commuting
+rank-two subprojection with the candidate's tie convention, is allowed.
+The second-order condition is necessary; it is not sufficient for a
+minimum. Cut tests alone do not imply full spectral Hessian positivity,
+and spectral positivity alone does not imply the full matrix test.
+The candidate keeps these distinctions.
+
+For (5), the real-trace self-adjointness of the divided-difference
+operator P_(r,rho), cyclic trace, and the chain rule give the four
+power-derivative terms with exactly the stated orientations. The linear
+part is sum gamma_j(z_j Q_j+N_j)+alpha log D, and differentiating
+-alpha Tr rho log rho gives -alpha(log rho+I). This is a representative
+of the gradient on the trace-one affine space; as usual an ambient
+extension can change it by a scalar multiple of I, immaterial to (i).
+The tie limit r p_i^(r-1) is correct. In particular no off-diagonal
+stationarity condition has been discarded in K_q.
+
+My separate replay compares the energy part of (5) with differentiation
+of (9/8)Tr rho^(2/3)B(rho^(1/3)) in all 15 trace-zero Hermitian
+directions at the distinct-root complex fixture, including all six
+imaginary off-diagonal directions. All comparisons are exact. The
+entropy-gradient terms then follow from the preceding trace derivative.
+It also independently differentiates the literal physical contraction
+twice along the proposed cut path and obtains the same directed Hessian.
+
+3. Global minimum transfer and equality implications
+
+The imported floor is exactly pinned Theorem 498.2, with the same
+K_*, g_*, M_*, t, A, B_0, E and q=exp(-E). Its proof uses native
+whole-kernel descent to exclude singular minimizers, then the spectral
+stationary equation, paired derivative bound and signed tracial gap to
+obtain the floor. I checked this chain in the pinned text: the symmetric
+W includes loops twice, has row sum m, and its lazy Markov matrix has
+the gap and positive-power entry bound used there. The floor does not
+assume the sought sign. Positive mixed coefficients and a whole-kernel
+crossing ensure the support-opening descent at every s>1, also at s=2
+where the two leading powers combine.
+
+Consequently every global minimum over all complex densities is a
+faithful interior constrained critical point satisfying the full PSD
+constrained Hessian condition and the same floor. It belongs to K_q.
+Conversely K_q is a subset of the original density domain. These two
+inclusions of minimizing values prove (4) exactly, without requiring
+every K_q element to be a minimum. Existence of an original minimizer
+also proves nonemptiness of K_q. The bound rho >= (q/d)I and finite
+dimension give continuous full derivatives; the gradient equation and
+PSD Hessian condition are closed. Thus K_q is compact, including ties.
+
+All-state sign is therefore equivalent to sign on K_q. The equality
+statement is conditional in exactly the required way: if nonnegativity
+and equality only at D hold on K_q, they hold globally. A global zero
+under nonnegativity is a minimum and hence belongs to K_q; whole-kernel
+descent excludes nonzero singular zeros. Since rho=D realizes precisely
+the nonzero scalar ray X=cI after allowing mass rescaling, the conditional
+input equality statement is correct. The zero input is a separate
+trivial homogeneous equality. Neither sign on K_q nor its equality
+classification is proved by this candidate.
+
+4. Full real-interval exclusion, including endpoints
+
+For the proposed commuting rank-two cut, put a=Tr rho P and
+H_rho=rho(P-aI). It is Hermitian, trace zero and commutes with rho.
+Both spectral geometric means in c_il are at most p_max, so summing
+crossing cells gives
+
+  energy curvature <= p_max sum_j h_j(s)||[P,J_j]||_HS^2,
+  h_j(s)=(z_j^theta+z_j^(1-theta))/(2(1+z_j)).
+
+The commutator identity used here is exact in every complex frame.
+For four masses with ratio >=1/2, p_max<=2/5. Every rank-two side has
+mass >=1/3: if p_max>=1/3 it has two entries each >=p_max/2; otherwise
+its complement has mass <=2p_max<=2/3. Thus a(1-a)>=2/9.
+
+On theta in [1/6,1/3], the strictly convex symmetric function
+z^theta+z^(1-theta) has maximum at theta=1/6 for z>1. Hence
+h_c<=514/4097. Also h_w<=1/2, with strictness at the positive warm field
+for all finite s in this interval. Direct signed matrix multiplication
+gives [P_0,J_w]=0 and ||[P_0,J_c]||_HS=1. The HS/operator-norm bound
+||[E,J_j]||_HS<=2||E||_HS then gives 1/50 and 51/50 as claimed,
+including the allowed tube boundary.
+
+For b=beta/2, write alpha as
+
+  [sinh(b theta)/theta][sinh(b(1-theta))/(1-theta)]
+       /[beta sinh b].
+
+The derivative of log alpha is g(theta)-g(1-theta), where
+g(t)=b coth(bt)-1/t and g'(t)=1/t^2-b^2/sinh(bt)^2>0.
+Thus alpha decreases with theta below 1/2 and is minimized here at
+s=3. Its exact value is alpha_3=255/(1456 log 2). The rational log
+enclosure implies alpha_3>1275/5096>1/4. It follows uniformly that
+
+  Phi'' <= (2/5)[(514/4097)(51/50)^2+1/5000]-alpha_s(2/9)
+        < -3541/1084500 < -1/400.
+
+Both rational equalities used to certify the last strict margin check:
+
+  1/18-(2/5)[(514/4097)(51/50)^2+1/5000]=3541/1084500,
+  3541/1084500-1/400=3319/4338000>0.
+
+This proves the full continuum assertion, not just s=3 or a numerical
+grid. All weak hypothesis boundaries s=3, s=6, ratio=1/2 and tube
+distance=1/100 are covered; no equality in (7) can occur. It excludes
+local and global minima in precisely this cut tube and spectral-ratio
+region. It does not exclude the entire two-CAR density domain.
+
+5. Equality and degeneracy checks
+
+For a mixed monomial with positive masses the negative second derivative
+vanishes exactly when its two labels have equal f. Loops automatically
+have this property. Constant f disappears upon centering, giving the
+unavoidable null direction H1=0. Nonconstant zero Hessian directions
+are not otherwise classified by the candidate, nor assumed absent.
+The empty/full cut has the tautological equality 0=0; Theorem 3 uses
+only a genuine rank-two cut with 0<a<1.
+
+The bound p_max<=2/5 is attained only by permutations of
+(2/5,1/5,1/5,1/5). The rank-two variance bound a(1-a)>=2/9 is attained
+only, up to cut complement and permutations, by masses
+(1/3,1/3,1/6,1/6) with the two low or two high masses in the cut.
+These two extremizers are incompatible. No simultaneous equality is
+needed for the valid conservative estimate. Geometric-mean saturation
+on an active directed edge requires both its masses to equal p_max.
+The cold h maximum occurs at s=6, whereas the alpha minimum occurs at
+s=3. The warm h bound is already strict throughout; alpha>1/4 alone
+also makes the final estimate strict. Thus saturation of any triangle
+or commutator estimate cannot introduce an omitted equality case.
+
+Ties do not spoil positivity of the path: eigenmass multipliers are
+1+t(1-a) and 1-ta, positive for |t|<1. In particular the maximally
+mixed state can use any commuting rank-two projection. The author's
+uniform Hadamard example has the constant fixed-frame spectral gradient
+claimed, but is not a full matrix stationary state. The second-order
+filter is thereby strictly stronger than that particular spectral
+first-order candidate condition, not demonstrably stronger than the
+whole full matrix condition alone.
+
+The failure of full stationarity at I/4 can also be checked for all s>1,
+not just by the s=3 replay. For the attained cold cap set z=4096,
+x=z^theta, y=z^(1-theta), A_theta=1+theta(z-1) and
+B_theta=z-theta(z-1). The N_c coefficient of the full gradient is
+
+  -gamma(z-1)+(1-2theta)gamma(y-x)+alpha beta
+    =gamma[2z/(z-1)][2-A_theta/x-B_theta/y] < 0.
+
+Indeed xy=z and A_theta B_theta=z+theta(1-theta)(z-1)^2>z, so AM--GM
+makes the bracket strictly negative. Thus spectral stationarity of
+the chosen diagonal labels has not been promoted to matrix stationarity.
+
+The explicit complex fixture is exactly unitary, faithful, has four
+distinct masses, ratio (37/40)^6>1/2 and nonzero imaginary entries;
+it does not commute with D. Both replays give
+||P-P_0||_HS^2=3/2000002. Thus there is an actual open neighborhood
+with the separated cut continued, rather than only an abstract table
+of edge weights. The floor q<1/2 puts this fixture inside C_q.
+
+6. Curvature is not the value of the original deficit
+
+Negative Phi'' at a point does not imply Phi<0 there, a negative
+global minimum, or a counterexample to Wu (3.54). The direction is an
+affine density path and a corresponding nonlinear positive observable
+path X(t)=G^{-1}rho(t)^(1/s)G^{-1}. It is not being mistaken for a
+linear observable or a freely chosen semigroup trajectory.
+
+An independent rigorous illustration is available at s=3, rho=I/4,
+P=P_0, with these same physical fields. Direct evaluation gives
+
+  energy=3/8+(9/8)(3825/4097),
+  H_D=2 log 3+(5/2)log 2+log(4097/4096),
+  Phi''=34/4097-alpha_3/4 < -1/20,
+  Phi=energy-alpha_3 H_D > 43/100 >0.
+
+The last two inequalities are certified using rational atanh-series
+log enclosures in independent-result.json. This is an actual positive
+original deficit with negative curvature. The distinct-root fixture's
+energy curvature likewise agrees exactly between independent physical
+differentiation and the author calculation:
+
+  1770083648601058235871971/216181202968709394674606952.
+
+Taylor's theorem justifies the author's two-endpoint descent: for each
+such point and sufficiently small positive t, the average endpoint
+deficit is strictly smaller than the central value. At least one
+endpoint descends, and a negative central value would transfer to a
+negative endpoint. This does not prove that a negative central value
+exists, and no uniform step size or region invariance is asserted.
+
+Finally the stated norm-clock identity follows from
+partial_s log N_s=H_D/(s^2 T), partial_t log N_s=-4 E_s/(K T), and
+partial_r tau(s,r,beta) at r=s=K/(4s^2 alpha_s). Its right side is
+-Phi/(s^2 alpha_s), involving the value and not the Hessian. The
+original rates, signs, cap, exponent and clock have been preserved.
+
+7. Terminal disposition and retained artifacts
+
+No mathematical blocker was found in the three stated theorems, the
+matrix-gradient equation, exact constants, or fixture/replay claims.
+The contribution is the full-Hessian compact minimizer reduction and
+the specified quantitative exclusion, with the admitted ordinary
+second-order optimization premise. It is not a new proof of global
+positivity, scalar-only global equality, unrestricted four-root
+positivity, or Wu's q-Araki--Woods iff. The sign/equality problem on
+the remaining faithful full-matrix stationary PSD-Hessian candidates
+is still open. No external-priority conclusion is made.
+
+Audit and exact evidence are retained only in this assigned persistent
+audit directory. The temporary exported Theory files and downloaded
+HTML/plain-text source copies were removed after recording their hashes;
+the reviewed proof, copied author replay, exact results and independent
+code remain for reproducibility. No worktree, build, source checkout
+change, Pro request, GitHub mutation, or delegation was made. The only
+writes outside this audit directory are the explicitly mandated runner
+result envelope and completion sentinel, each published atomically.

@@ -1,0 +1,72 @@
+### 499.E. Reviewed bytes, attribution and the remaining global inequality
+
+The supplied proof and independent audit used Theory revision
+`18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5`. At the present source pin
+`88a0f6fefcc0336b510499074308610a5435762b`, the four manuscripts used
+there—continuation X, the all-real volume, the rank-two/unequal-temperature
+volume, and continuation IX—are byte-identical to their reviewed source
+receipts. In particular continuation X has SHA-256
+`1c07e0794c2b0385c9d74ae01c97468ee5ca031c0017040df73d397408ba2ceb`.
+The current source ID is
+`wu-cubic-signed-cold-spectral-transfer-continuation-x`; its atomizer is
+`generic-v1`. These facts identify this append's source, not an ingestion
+or freezing receipt.
+
+The exact reviewed proof SHA-256 is
+`6a6f6257ee8e2d0ad68205248c77f44cb1e11cbc4c941adf9e6852ff189f8374`;
+the audit's `candidate-proof.txt` has those same bytes. The reviewed
+author replay SHA-256 is
+`5059b1301ff77e2d7d166b9030f1e308188fbab91bd75784556bcab23502aa0b`,
+also matching the audit copy. The independent audit SHA-256 is
+`5954fa25938927ff4e564e06e262083268b77f25e0594b8531faf85efbedde02`.
+Its verdict is “APPROVE within the explicitly limited scope of Theorems
+1–3”; those are rendered here as Theorems 499.1–499.3. It is ordinary
+independent analytic review, with no formal/kernel or official acceptance
+claim. The new rendered bytes have not themselves received a further
+independent review. The publication envelope retains the full evidence
+manifest and original source receipts, without replacing their recorded
+pin by the present one.
+
+The author and auditor independently recorded the original
+[Wu v1 HTML][wu499-wu] as 1000582 bytes, SHA-256
+`c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892`.
+Their December 11 source check recorded only v1, submitted October 24,
+2026; that is a dated source receipt, not a fresh literature check by
+this rendering stage. No exhaustive literature-priority conclusion is
+drawn from their local searches.
+
+The supplied `wu-minimal-sign` author contributes the native curvature
+formula, full-Hessian minimum reduction and quantified exclusion; the
+separate `wu-curvature-audit` auditor supplies the analytic review and
+independent exact replay. This Codex implementation renders those
+approved statements using `theory-volume-template` and
+`codex-theory-ingest`, preserving their scope and evidence, without
+delegation or Pro consultation. The contribution is repo-derived;
+second-order necessary conditions are standard optimization. The native
+formula, explicit physical exclusion and its constants are the derived
+content, with §498 retaining its prior faithful-floor/reward/clock
+credit. Existing authorship, numbering, source license and receipts are
+preserved; this append makes no new license grant for Wu's source.
+
+The precise remaining obligation is
+
+$$
+\Phi_s(\rho)\ge0\qquad(\rho\in\mathcal K_q)
+$$
+
+for the unrestricted original finite systems, signs, real exponents
+$s>1$, physical fields $0\le\beta_j\le\beta$ below each finite cap,
+and complex densities outside already established positive sectors,
+together with the scalar-only equality classification if sought.
+At (499.10) and $s\in[3,6]$, Theorem 499.3 removes precisely the
+ratio-$\ge1/2$ cold-coherence-cut tube (499.11) from possible minima.
+States with smaller ratio, different cut orientation, or no such cut
+remain. Even for two CAR modes this gives no complete global sign or
+equality certificate. It proves neither a negative global minimum nor
+unrestricted four-root positivity, nor Wu's global iff. Negative second
+variation is the exclusion mechanism, not a determination of the sign
+of the original deficit.
+
+[wu499-pin]: https://github.com/the-omega-institute/trureturing-source-theories/blob/88a0f6fefcc0336b510499074308610a5435762b/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md
+[wu499-wu]: https://arxiv.org/html/2610.33686v1
+

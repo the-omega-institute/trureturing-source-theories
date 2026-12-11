@@ -1,0 +1,378 @@
+WU MINIMIZER CURVATURE FILTER AT THE ORIGINAL NONTRACIAL CLOCK
+Ordinary analytic proof and exact supporting replay, 11 December 2026.
+Read anchor: Theory 18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5.
+
+RESULT AND LIMIT
+
+The named claim is the native entropy--spectral-cut curvature filter.
+It strengthens the faithful compact minimizer reduction of Theory X.498
+by necessary SECOND-order equations, with an exact reversible transfer of
+the global minimum. It also gives a quantified exclusion: at the actual
+CAR fields (3 log 2,12 log 2), for EVERY real 3 <= s <= 6, no faithful
+density of spectral ratio >= 1/2 possessing the rank-two eigenprojection
+specified in Theorem 3 below can be a local minimum. The excluded region
+allows arbitrary complex eigenframes, four distinct eigenvalues, and an
+explicit noncommuting complex fixture. Its full, native deficit has a
+negative second derivative there. This is NOT a negative deficit or a
+counterexample to Wu (3.54).
+
+This attempt does not assert a new positivity domain disjoint from every
+previous sufficient sector. The general second-order necessary condition
+is standard optimization; the native formula, explicit exclusion and
+physical constants are the derived contribution here. Its advance is the exactly equivalent, more
+constrained global minimizer problem and a quantitative curvature test
+on its actual faithful region. No literature-priority, external-referee,
+Lean/kernel, frozen or official acceptance is claimed. All original
+quantifiers outside the proved statements remain outstanding.
+
+1. ORIGINAL SOURCE, PINNED PRECEDENTS, AND PHYSICAL OBJECT
+
+Jinsong Wu, arXiv:2610.33686v1, Conjecture 3.14, asserts the sharp iff
+  ||Phi_t||_(p->r) <= 1 iff exp(-2t) <= B_p(beta)/B_r(beta),
+for every 1<p<=r<infinity in the stated bounded-generator q-Araki--Woods
+model. Remark 3.15 proposes the sufficient program (3.54), with (3.55),
+for every finite signed-spin system, every sign pattern, every s>1 and
+every positive invertible input with 1<=mu_j^4<=exp(beta). The crossing
+range p<=2<=r and the tracial case are already established in Wu.
+
+A live official abstract/HTML recheck during this attempt still lists
+only v1, submitted 24 October 2026. The live HTML SHA-256 is
+c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892,
+matching the preserved original. The exact conjecture, remark and
+normalization were read. source-evidence.json records the fresh check
+and pinned manuscript hashes. No exhaustive current-literature search
+or priority claim is made.
+
+All Theory reads used git show/grep at the stipulated SHA, with
+GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0, irrespective of working HEAD.
+Relevant precedents at that pin:
+* X.497 supplies the real directed cells, real-band compactification,
+  and a faithful complex obstruction to lossless cubic energy transport.
+  Both original deficits of that comparison witness are positive. A
+  comparison counterexample is not an original Wu counterexample.
+* X.498.1--498.3 supplies the arbitrary-sign faithful minimizer floor,
+  exact reward formula, first-order spectral stationarity, paired
+  derivative and native clock. These are inherited premises below.
+* All-real Lemmas 3.1--3.2 and (15.2) supply coefficient order and native
+  signed-Wick conjugacy. All-real Theorem 15.1 supplies the existing
+  local Gibbs theorem, not a global all-state theorem.
+* Rank-two/unequal-temperature Theorem 33.1 supplies all equal-actual-
+  odds, two-CAR cubic positivity. Its scope does not include the present
+  unequal fields and entire real interval. Its proof is not rerun here.
+* IX.474--475 supply the tracial gap and the obstruction to unrestricted
+  conditional induction. We do not assume that invalid induction.
+The pinned Library/ catalog search for Wu, logarithmic Sobolev,
+signed-spin and spectral Hessian returned no matching entries.
+Pinned manuscript keyword searches for spectral/mass Hessians, stationary equations,
+conductance, Schur/Bohr and curvature found earlier local Gibbs and
+entropy-Hessian results, and the X.498 first-order equation. None is used
+as an unproved global entropy convexity or tensorization premise.
+
+Use m>=1 modes, d=2^m, arbitrary epsilon_ij=epsilon_ji in {-1,1},
+0<=beta_j<=beta<=B<infinity, and ordinary trace/natural logarithms. Set
+  e=|0><1|, N=e*e, Z=I-2N,
+  J_j=(product_(i<j,epsilon_ij=-1) Z_i)e_j,
+  z_j=exp(beta_j), D=tensor_j diag(1,z_j)/(1+z_j),
+  K_V(X)={V*V,X}/2-V*XV,
+  L=sum_j 2(K_(J_j)+z_j K_(J_j* ))/(1+z_j).
+This is exactly X.498's forward gauge of Wu's degree generator. The
+backward Wick jumps A_j=e_j product_(k>j,epsilon_jk=-1)Z_k are conjugate
+by C|x>=(-1)^(sum_(i<j,epsilon_ij=-1)x_i x_j)|x>. C commutes with D.
+Thus every assertion below transports to the original Wick frame by
+rho -> C rho C, X -> C X C. No signs or rates are dropped.
+
+For s>1 put theta=1/s, K=s^2/(s-1), G=D^(1/(2s)), M=GXG,
+T=Tr M^s, rho=M^s/T, and
+  alpha=A_s(beta)=K sinh(beta/(2s))sinh(beta/(2s'))/
+                          [beta sinh(beta/2)], A_s(0)=1/2,
+  E_s=(K/4)Tr[M^(s-1)G L(X)G],
+  H_D=Tr(M^s log M^s)-T log T-Tr(M^s log D),
+  Phi_s(rho)=(E_s-alpha H_D)/T.
+Every density is realized by X=G^(-1)rho^(1/s)G^(-1); a faithful density
+therefore has an actual positive invertible input. At rho=D, Phi=0.
+
+In any fixed complex eigenframe rho=U diag(p_i)U*, now normalize
+sum p_i=1, put w^j_il=|(U*J_jU)_il|^2, target index first, and
+  gamma_j=K/[2(1+z_j)], U_j=gamma_j z_j^(1-theta),
+  V_j=gamma_j z_j^theta, q_j=gamma_j(z_j-1)-alpha beta_j.
+Here U_j is a scalar; U without an index is the eigenframe. The exact
+identity from X.498 is
+  Phi=c+alpha S-R,
+  c=sum_j gamma_j z_j-alpha sum_j log(1+z_j),
+  S=-sum_i p_i log p_i,
+  R=sum_(j,i,l)[U_j p_i^(1-theta)p_l^theta
+               +V_j p_i^theta p_l^(1-theta)+q_j p_l]w^j_il.    (1)
+This keeps both the Gibbs and mass-normalization subtractions. All
+coefficients in R are nonnegative; no conjectural sign is used.
+
+2. EXACT SPECTRAL HESSIAN AND REVERSIBLE MINIMUM TRANSFER
+
+Theorem 1 (native entropy--spectral-cut curvature filter).
+For ANY faithful density, ANY complex eigenframe, and ANY real f_i
+with sum_i p_i f_i=0, the trace-one, fixed-frame affine path
+  rho(t)=U diag(p_i(1+t f_i))U*
+is positive for sufficiently small |t| and satisfies
+
+  d^2 Phi(rho(t))/dt^2|_0
+   = sum_(j,i,l) c^j_il(f_i-f_l)^2-alpha sum_i p_i f_i^2,     (2)
+  c^j_il=[z_j^(1-theta)p_i^(1-theta)p_l^theta
+                   +z_j^theta p_i^theta p_l^(1-theta)]
+                          w^j_il/[2(1+z_j)].
+
+In particular every faithful local minimum must have this quadratic
+form nonnegative for every such f and every eigenframe. Define
+  C_il=sum_j(c^j_il+c^j_li), i!=l, C_ii=0,
+  H=diag(C 1)-C-alpha[diag(p)-p p^T].
+Then the equivalent condition is H positive semidefinite. H 1=0.
+For ANY spectral subset A, a=sum_(i in A)p_i, every local minimum has
+  sum_(j,i in A,l outside A)(c^j_il+c^j_li) >= alpha a(1-a).   (3)
+All loops, tied eigenvalues and orientations are included.
+
+Proof. For positive a,b and 0<tau<1, direct differentiation gives
+  d^2[(a(1+t f))^(1-tau)(b(1+t g))^tau]/dt^2|_0
+     =-tau(1-tau)a^(1-tau)b^tau(f-g)^2.
+The terms q_j p_l and c are affine/constant. The entropy contributes
+-alpha sum p_i f_i^2. Since theta(1-theta)K=1, (1) gives exactly (2).
+No derivative of eigenvectors, operator power inequality or entropy
+convexity approximation is involved. To remove centering, replace any
+f by f-(sum p_i f_i)1; the energy form is unchanged and the entropy
+form becomes f^T[diag(p)-p p^T]f. Symmetrizing the directed coefficients
+then gives H. Taking f=1_A-a proves (3). A two-sided admissible affine
+path at a local minimum has nonnegative second derivative. QED.
+
+Theorem 2 (exact global-minimum reduction).
+Fix any original finite system and s in a closed band 1<a<=s<=b<infinity,
+fields bounded by B. Let q=exp(-E) be EXACTLY X.498's floor:
+  K_*=max(a^2/(a-1),b^2/(b-1)), g_*=1/cosh(B/2),
+  M_*=m[K_*(1+tanh(B/2))/4+tanh(B/2)]+(log d)/2,
+  t=ceil(2m log(2d)), A=2t,
+  B_0=1+(M_*+1)/(2m g_*), E=2A log(2e A B_0).
+Let C_q={rho: Tr rho=1, rho>=0, lambda_min/lambda_max>=q}.
+Define K_q by requiring, in addition to rho in C_q,
+(i) first derivative of Phi vanishes on every trace-zero Hermitian
+    direction (equivalently, the matrix gradient is a scalar), and
+(ii) the FULL constrained Hessian is nonnegative on every trace-zero
+     Hermitian direction.
+Then K_q is nonempty and compact and, EXACTLY,
+  min_(all densities) Phi = min_(rho in K_q) Phi.             (4)
+Every element of K_q satisfies Theorem 1 in every eigenframe and the
+cut inequalities (3). In particular the original all-state sign is
+equivalent to sign on K_q. If sign there is nonnegative with equality
+only at D, the same holds globally, with strictness for every nonzero
+singular input.
+
+Proof. X.498 proves existence, faithfulness and the floor for EVERY
+global minimum, with all original finite-system quantifiers. Every
+such minimum is an interior constrained critical point with a PSD
+full constrained Hessian, hence lies in K_q. Since K_q is a subset of
+all densities, both inequalities between the minima in (4) follow.
+The floor bounds all spectra away from zero by q/d, so the full first
+and second derivatives are continuous on C_q. The gradient equation
+and full Hessian PSD are closed conditions in a fixed real Hermitian
+basis. This proves compactness, including repeated spectra without
+any need to choose eigenframes continuously. Equation (2) restricts
+the actual Hessian to commuting directions, so (ii) implies the
+cheap spectral/cut filters for every eigenframe. Finally singular
+zeros under global nonnegativity are impossible by the inherited
+whole-kernel descent. QED.
+
+An explicit first-order equation, useful to implement (i) without
+differentiating an eigenbasis, is as follows. For 0<r<1 let
+  P_(r,rho)(A)=D(rho^r)[A].
+In a rho-eigenframe it is the Schur multiplier with entries
+(p_i^r-p_l^r)/(p_i-p_l), with diagonal/tie limit r p_i^(r-1).
+It is self-adjoint for the real trace pairing. Put Q_j=I-N_j and
+  C_0=sum_j gamma_j(z_j Q_j+N_j)+alpha log D.
+The matrix gradient of Phi is
+ C_0-alpha(log rho+I)
+ -sum_j U_j{P_(1-theta,rho)(J_j rho^theta J_j*)
+                      +P_(theta,rho)(J_j* rho^(1-theta) J_j)}
+ -sum_j V_j{P_(theta,rho)(J_j rho^(1-theta) J_j*)
+                      +P_(1-theta,rho)(J_j* rho^theta J_j)}.   (5)
+Condition (i) sets (5)=lambda I. The chain rule and cyclic trace give
+(5) directly. Its diagonal equation is exactly X.498's first-order
+spectral equation; its off-diagonal entries impose actual eigenframe
+stationarity. Nothing is relaxed to independently attainable w-data.
+The full Hessian in the compact definition can be computed from (5).
+The cut filter (3) is a cheap necessary subtest of that full condition.
+
+3. A QUANTIFIED NONTRACIAL, COMPLEX, REAL-EXPONENT EXCLUSION
+
+Use two CAR modes, occupation order 00,01,10,11,
+  J_w=e tensor I, J_c=Z tensor e,
+  beta_w=3 log 2, beta_c=beta=12 log 2,
+  D=diag(1,4096,8,32768)/36873.
+These are the actual fields of X.497, not tunable auxiliary parameters.
+Let X_c=e+e*, and let
+  P_0=I tensor (I+X_c)/2.
+
+Theorem 3 (explicit cold-coherence cut exclusion).
+For EVERY real s in [3,6], EVERY faithful complex density rho with
+lambda_min(rho)/lambda_max(rho)>=1/2, and EVERY rank-two spectral
+projection P of rho such that
+  ||P-P_0||_HS <= 1/100,                                  (6)
+let a=Tr(rho P), and set H_rho=rho(P-a I). Then
+  Tr H_rho=0, [rho,H_rho]=0,
+  d^2 Phi(rho+t H_rho)/dt^2|_0 < -1/400.                  (7)
+Consequently no such rho is a local or global minimum. No first-order
+stationarity hypothesis is needed for the negative-curvature assertion.
+Repeated spectra are permitted; at a tie, P is any commuting rank-two
+projection satisfying (6). Fields are finite and strictly positive.
+
+Proof. In an eigenframe diagonalizing P as well as rho, use f=1_A-a
+in (2). Let p_max be the largest density eigenvalue and put
+  h_j(s)=[z_j^(1-theta)+z_j^theta]/[2(1+z_j)].
+Weighted geometric means are at most p_max, hence
+  sum_(j,i,l) c^j_il(f_i-f_l)^2
+      <=p_max sum_j h_j(s)||[P,J_j]||_HS^2.                (8)
+The equality sum_il |(U*J U)_il|^2(1_A(i)-1_A(l))^2
+=||[P,J]||_HS^2 establishes physical attainability of this bound.
+
+The ratio condition implies p_max<=2/5, since the other three masses
+are at least p_max/2. For the rank-two cut, write M=p_max. If M>=1/3, each side has
+mass at least M (two entries, each at least M/2), so after replacing a
+by 1-a when needed, a lies in [1/3,1/2]. If M<=1/3, the complementary
+side has mass at most 2M<=2/3, so again the smaller side has mass at
+least 1/3. Thus in all cases a(1-a)>=2/9. This is the exact place
+where four masses and the ratio bound are used; no independently
+attainable mass relaxation is made.
+
+For theta in [1/6,1/3], convexity and symmetry of z^theta+z^(1-theta)
+show that its maximum is at theta=1/6. Consequently
+  h_c(s) <= (4+1024)/(2*4097)=514/4097,
+  h_w(s) <= 1/2.
+The second bound also follows from z^theta+z^(1-theta)<=1+z.
+Direct signed-matrix multiplication gives
+  [P_0,J_w]=0, ||[P_0,J_c]||_HS=1.
+For E=P-P_0, ||[E,J_j]||_HS<=2||E||_HS because ||J_j||op=1.
+Therefore (6) implies
+  ||[P,J_c]||_HS <= 51/50,
+  ||[P,J_w]||_HS <= 1/50.                               (9)
+The anticommuting cold sign is retained in both commutators.
+
+We also have alpha_s>1/4 throughout [3,6]. To check this without
+numerical special functions write b=beta/2 and
+  alpha(theta)= [sinh(b theta)/theta]
+               [sinh(b(1-theta))/(1-theta)]/[beta sinh b].
+For g(t)=b coth(bt)-1/t, g'(t)=1/t^2-b^2/sinh(bt)^2>0.
+Thus d_theta log alpha=g(theta)-g(1-theta)<0 when theta<1/2.
+So alpha_s>=alpha_3. At this exact beta,
+  alpha_3=255/[1456 log2] >1275/5096>1/4,
+where log2<7/10 suffices (and is replayed by a rational log enclosure).
+Combining (2), (8)--(9),
+ Phi'' <= (2/5)[(514/4097)(51/50)^2+1/5000]-alpha_s(2/9)
+        < -3541/1084500 < -1/400.                         (10)
+The last excess 3541/1084500-1/400=3319/4338000 is rational.
+This proves (7) and the exclusion. QED.
+
+The theorem excludes a nonempty relative-open family in the actual
+faithful compact region C_q. In the band [3,6], X.498's E>log2
+already follows from A>=2 and B_0>1, hence q<1/2. An exact fixture
+with strict (6) and ratio>1/2 is given below. It therefore has a
+neighborhood (with the separated spectral cut continued) of four-
+distinct-root complex inputs to which the theorem applies. The
+excluded region is far from the Gibbs spectral ratio 1/32768.
+Prior positivity theorems may also cover some of these points. The
+claim here is exclusion from possible minima, not a new all-state
+positivity statement or an exhaustive disjointness claim.
+
+4. EXACT FIXTURES AND WHY THE SECOND-ORDER FILTER ADDS INFORMATION
+
+First, X.498's first-order FIXED-FRAME spectral equation alone does
+not imply (2). Let H_2=[[1,1],[1,-1]]/sqrt2 and U_0=H_2 tensor H_2.
+At rho=I/4 in this eigenframe, every diagonal occupation is 1/2 and
+every jump has row and column squared norm 1/2. Both mixed-reward
+partial derivatives and the q_j occupation contribution are constant
+across labels. Thus the exact first-order spectral equation holds for
+all s>1 at the actual unequal fields. In this same frame the columns
+with cold Hadamard label zero form exactly P_0. Theorem 3 proves a
+strictly negative Hessian direction. This demonstrates strictness of
+the new cut filter relative to the SPECIFIC first-order spectral
+candidate condition used for the floor. It does not assert that I/4
+satisfies the full matrix critical equation (5); it does not.
+
+For a distinct-root complex fixture, all matrix entries can be
+replayed over rational complex numbers. Put v=(1,1,1,i)^T/2 and
+  zeta=(999999-2000i)/1000001,
+  V=I+(zeta-1)vv*, U=V U_0,
+  p=(40^6,39^6,38^6,37^6)/T_0,
+  T_0=40^6+39^6+38^6+37^6,
+  rho=U diag(p)U*, P=U diag(1,0,1,0)U*.
+Here U_0 has rational entries +/-1/2. Since |zeta|=1, V and U
+are exactly unitary. The four p_i are distinct, strictly positive,
+and p_min/p_max=(37/40)^6>1/2. Moreover U_0's first cold column
+projection is P_0, so
+  ||P-P_0||_HS <=2sqrt2 ||V-I||op,
+  ||P-P_0||_HS^2 <=8|zeta-1|^2=32/1000001<1/10000.
+Thus (6) is strict. Exact matrix checks establish a nonzero imaginary
+entry of rho and [rho,D]!=0. These are genuine complex noncommuting
+physical states; positivity and attainability come from the explicit
+unitary diagonalization and Gibbs congruence, not sampled guesses.
+
+Run `python3 -B replay.py` from this assigned directory. Its saved
+replay-result.json records 35 passed exact checks. The fixture has
+||P-P_0||_HS^2=3/2000002, so its moved cut is strictly inside (6).
+The lightweight replay reconstructs all these matrices, computes the
+actual s=3 directed Hessian exactly, and proves a strict rational
+negative upper bound using alpha_3>1/4. The theorem covers the entire
+real continuum [3,6]; replay of s=3 alone is not offered as its proof.
+The replay also verifies the derivative of a weighted geometric mean,
+loops, the exact first-order spectral equation at the uniform fixture,
+and the literal signed-jump energy
+contraction on an unnormalized cubic root fixture. All new replay
+outputs stay in this assigned directory.
+
+5. ORIGINAL CLOCK, DOWNSTREAM CONSUMER, AND REMAINING OBLIGATION
+
+The downstream consumer is the same all-state minimizer problem in
+X.498.11 and its equivalent original (3.54), with the full-Hessian
+compact K_q in (4) replacing C_q. Theorem 3 safely discards every
+candidate satisfying (6) and spectral ratio>=1/2, without discarding
+any possible global minimum. The exact first-order spectral false
+candidate above explains why merely satisfying X.498.9 is insufficient.
+This is a reversible transfer of the VALUE of the global minimum,
+not a heuristic restriction of the feasible quantum transition table.
+
+There is a concrete descent transfer, not just a necessary-matrix test.
+For any rho of Theorem 3, the path rho(t)=rho+t rho(P-aI) has trace one
+and remains positive for |t|<1, since its eigenmass factors are
+1+t(1-a) on P and 1-ta on I-P. By (7) and Taylor's theorem, for all
+sufficiently small positive t,
+  [Phi(rho(t))+Phi(rho(-t))]/2 < Phi(rho).
+Thus at least one of the TWO physically attainable densities has
+strictly smaller deficit. If rho is negative, that endpoint is also
+negative. Each endpoint is realized by the same G,L and its own positive
+observable X(t)=G^(-1)rho(t)^(1/s)G^(-1). This preserves the physical
+fields, signs, exponent and normalized defect while moving to lower
+value. No uniform numerical step size or invariance is assumed.
+
+For each retained faithful rho, realize X=G^(-1)rho^(1/s)G^(-1).
+The original norm is N_s(X)=||D^(1/(2s)) X D^(1/(2s))||_s and
+  B_s(beta)=sinh((1-1/s)beta/2)/sinh(beta/(2s)),
+  tau(s,r,beta)=(1/2)log[B_r(beta)/B_s(beta)].
+The inherited exact differential identity is
+ d/deta log N_(s+eta)(exp[-tau(s,s+eta,beta)L]X)|_0
+       =-Phi_s(rho)/(s^2 alpha_s).
+No conclusion about its sign follows from negative CURVATURE alone.
+If nonnegativity is proved on K_q for every intervening exponent,
+(4) gives the required all-state inequalities and the original
+positive-input norm integration with this unchanged clock. X.497's
+lossless cubic-to-real comparison remains false; we do not use it.
+
+The exact remaining open obligation after this attempt is:
+Determine Phi_s>=0 on the faithful, full-matrix stationary points
+having nonnegative full constrained Hessian, in C_q, outside the
+already known positive sectors. At the fixed pair (3log2,12log2),
+Theorem 3 removes the displayed cold-coherence-cut region for s in
+[3,6], but states with smaller spectral ratio, a differently oriented
+cut, or no such spectral cut remain. Even at two modes this argument
+supplies no complete compact sign/equality certificate. Arbitrary
+finite m, signs, real s>1, arbitrary physical fields below the cap,
+and Wu's global q-Araki--Woods iff still stand.
+
+No Pro request, subagent, build, branch, worktree, GitHub write or
+checkout edit was made. Durable proof/replay/source receipts remain
+in the assigned directory. Only the specifically mandated runner
+result and sentinel are published in the runner attempt directory.
+There are no owned worktrees or disposable downloaded source trees
+to retire.

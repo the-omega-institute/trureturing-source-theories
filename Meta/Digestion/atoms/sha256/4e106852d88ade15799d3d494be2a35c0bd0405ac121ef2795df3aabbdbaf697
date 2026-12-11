@@ -1,0 +1,116 @@
+**Theorem 499.3 (faithful complex cold-coherence-cut exclusion).**
+For every real $s\in[3,6]$, every faithful complex density $\rho$ with
+$\lambda_{\min}(\rho)/\lambda_{\max}(\rho)\ge1/2$, and every rank-two
+spectral projection $P$ of $\rho$ such that
+
+$$
+\|P-P_0\|_{\mathrm{HS}}\le\frac1{100},
+\tag{499.11}
+$$
+
+put $a=\operatorname{Tr}(\rho P)$ and $H_\rho=\rho(P-aI)$. Then
+$H_\rho=H_\rho^*$, $\operatorname{Tr}H_\rho=0$,
+$[\rho,H_\rho]=0$, and the full native deficit has the strict second
+variation
+
+$$
+\left.\frac{d^2}{dt^2}\Phi_s(\rho+tH_\rho)\right|_{t=0}
+<-\frac1{400}.
+\tag{499.12}
+$$
+
+Consequently no such density is a local or global minimum. No
+stationarity assumption is needed. Repeated spectra are allowed: at
+a tie, $P$ means any commuting rank-two projection satisfying (499.11),
+including a subprojection within a repeated eigenspace. The endpoints
+$s=3,6$, ratio $1/2$, and distance $1/100$ are included.
+
+Proof. Choose any common complex eigenframe for $\rho$ and $P$ and
+take $f=\mathbf1_A-a\mathbf1$ in (499.4). Put
+$h_j(s)=(z_j^\theta+z_j^{1-\theta})/[2(1+z_j)]$. Both weighted
+geometric means in $c^j_{il}$ are at most $p_{\max}$, so
+
+$$
+\sum_{j,i,l}c^j_{il}(f_i-f_l)^2
+\le p_{\max}\sum_jh_j(s)\|[P,J_j]\|_{\mathrm{HS}}^2.
+\tag{499.13}
+$$
+
+The identity
+$\sum_{i,l}|(U^*JU)_{il}|^2(\mathbf1_A(i)-\mathbf1_A(l))^2
+=\|[P,J]\|_{\mathrm{HS}}^2$ is exact in every complex frame.
+Thus the bound uses physically attained weights.
+
+There are four positive masses, each at least $p_{\max}/2$. Hence
+$p_{\max}\le2/5$. Each side of a rank-two cut has mass at least $1/3$:
+if $p_{\max}\ge1/3$, each side contains two masses at least
+$p_{\max}/2$; if $p_{\max}\le1/3$, its complement has mass at most
+$2p_{\max}\le2/3$. Therefore $a(1-a)\ge2/9$.
+
+For $\theta\in[1/6,1/3]$, convexity and symmetry of
+$z^\theta+z^{1-\theta}$ put its maximum at $\theta=1/6$ for $z>1$.
+Consequently
+
+$$
+h_c(s)\le\frac{4+1024}{2\cdot4097}=\frac{514}{4097},
+\qquad h_w(s)\le\frac12.
+$$
+
+Direct multiplication of the signed matrices gives
+$[P_0,J_w]=0$ and $\|[P_0,J_c]\|_{\mathrm{HS}}=1$.
+For $F=P-P_0$, $\|[F,J_j]\|_{\mathrm{HS}}\le2\|F\|_{\mathrm{HS}}$
+because $\|J_j\|_{\mathrm{op}}=1$. Thus
+
+$$
+\|[P,J_w]\|_{\mathrm{HS}}\le\frac1{50},\qquad
+\|[P,J_c]\|_{\mathrm{HS}}\le\frac{51}{50}.
+$$
+
+To bound $\alpha_s$ on the entire real interval, put $b_0=\beta/2$.
+Then
+
+$$
+\alpha(\theta)=
+\frac{[\sinh(b_0\theta)/\theta]
+[\sinh(b_0(1-\theta))/(1-\theta)]}{\beta\sinh b_0}.
+$$
+
+For $g(u)=b_0\coth(b_0u)-1/u$,
+$g'(u)=1/u^2-b_0^2/\sinh^2(b_0u)>0$. Hence
+$\partial_\theta\log\alpha=g(\theta)-g(1-\theta)<0$ below $1/2$,
+so $\alpha_s\ge\alpha_3$. At the exact cap in (499.10),
+
+$$
+\alpha_3=\frac{255}{1456\log2}>rac{1275}{5096}>\frac14,
+$$
+
+using $\log2<7/10$. Combining these estimates with (499.4) and
+(499.13) gives
+
+$$
+\begin{aligned}
+\Phi_s''
+&\le\frac25\left[\frac{514}{4097}
+\left(\frac{51}{50}\right)^2+\frac1{5000}\right]
+-\alpha_s\frac29\\
+&<-\frac{3541}{1084500}<-\frac1{400},\\
+\frac1{18}-\frac25\left[\frac{514}{4097}
+\left(\frac{51}{50}\right)^2+\frac1{5000}\right]
+&=\frac{3541}{1084500},\qquad
+\frac{3541}{1084500}-\frac1{400}=\frac{3319}{4338000}>0.
+\end{aligned}
+\tag{499.14}
+$$
+
+This proves the strict bound and excludes minima on the full stated
+continuum, including all weak hypothesis boundaries. $\square$
+
+No unaccounted equality can occur in (499.12). The mass-bound extremizers
+are permutations of $(2/5,1/5,1/5,1/5)$ and, for cut variance, of
+$(1/3,1/3,1/6,1/6)$ with the low or high pair in the cut; these do not
+coincide. The cold coefficient maximum is at $s=6$, while the lower
+bound for $\alpha_s$ occurs at $s=3$. The conservative strict margin
+already suffices without simultaneous saturation. General nonconstant
+zero directions of (499.4) are not classified: constant $f$ is the
+unavoidable null direction, and an empty or full cut gives $0=0$.
+
