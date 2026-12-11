@@ -1,0 +1,94 @@
+Entropy-paid environmental erasure with a coherent reference tail
+
+Candidate continuation of the independently audited low-amplitude
+paid-erasure argument in ../petz-score-witness-budget and ../petz-score-witness-budget-audit.
+Use the same retained-qubit ordinary Petz setup and reducing environmental
+head E_h of dimension r. Retain the actual likelihood L, with eigenvalues
+1-alpha and 1+beta, alpha,beta>0, g=alpha+beta, and 0<alpha<1.
+The tail on R⊗C^n now has arbitrary Hermitian reference and source
+perturbations B,A satisfying ||A||,||B||≤1, Tr_E A=Tr_E B=0.
+Write epsilon in (0,1/2), S=I+epsilon B, U=I+epsilon A, G=sqrt(S).
+Take actual densities
+   rho=A_h⊕theta U/(2n), sigma=B_h⊕theta S/(2n),
+with supported equal-weight head as in the earlier proof. A_h,B_h have
+trace 1-theta. Every density, reference and output is physical. Both tail
+marginals are I_R/2, so the head and theta determine the actual retained
+likelihood, independent of A,B,n. The erasure channel preserves the head
+and replaces the entire tail by one environmental flag, preserving both
+marginals. The tail ordinary return is recomputed at each end, namely
+theta G L G/(2n) and theta L/2, so return transport is not assumed.
+
+Let a=max(alpha,beta), K=2+2a, g0=g-2K epsilon,
+   b0=abs(alpha-beta)+g epsilon,
+   C_* = g0-b0^2/g.
+Assume alpha>K epsilon, beta>K epsilon and C_*>0. Then for the actual
+residuals e,e_T and gap debit delta=Delta-Delta_T, the following
+dimension-independent bound holds:
+   (e-e_T)_+ <= 2(1+epsilon) delta/C_*.
+In particular if C_* > 4(1+epsilon)/3, then for every c≥6 erasure
+increases the surplus e_T²-c Delta_T by at least
+   [c-8(1+epsilon)/C_*] delta.
+This is strictly positive if A!=B. It gives r+1 strict-score preservation
+conditional on a physical strict seed, and an absolute coefficient-six
+transfer from the cap-(r+1) output to the original input. The likelihood
+condition 1/alpha+1/beta<3 guarantees that a nonempty sufficiently
+small epsilon interval satisfies all hypotheses, since C_*(0)=4 alpha beta/g.
+For example alpha=3/4,beta=3/2 satisfies it, with considerable reserve.
+These likelihood values are compatible with physical qubit marginals:
+take Q=diag(2/3,1/3), P=diag(1/6,5/6), and any 0<theta<1/3.
+Such marginals can be realized by a product head and the same tail
+marginal. A strict-score head is not needed for the surplus increment.
+
+Proof. For this argument, write block +/- indices in the actual retained
+likelihood eigenbasis and put D=A-B, J=I-L=diag(alpha,-beta).
+Let H=U-G L G=epsilon D+G J G. The actual tail norm is ||H||_1/(2n),
+compared with g/2 after erasure. The diagonal traces are exact:
+   Tr H_{--}=alpha n-g Tr(G_{-+}G_{+-}),
+   Tr H_{++}=-beta n+g Tr(G_{+-}G_{-+}).
+Indeed Tr D_{ii}=0 and Tr S_{ii}=n. In particular the benchmark's net
+contribution to the signed block trace is favorable for erasure even
+when the compressed benchmark changes.
+
+The operator norm bound ||G-I||<=epsilon follows spectrally from
+1-epsilon<=S<=1+epsilon. Also
+ ||GJG-J|| <= ||G-I|| (||G||+1) a <= 2 a epsilon.
+For the last inequality, use the sharper
+||G-I||<=epsilon/(1+sqrt(1-epsilon)) and ||G||<=sqrt(1+epsilon);
+the ratio (1+sqrt(1+epsilon))/(1+sqrt(1-epsilon)) is <=2 for
+epsilon<=1/2. Then ||H-J||<=K epsilon. The signed diagonal floors
+are alpha-K epsilon and beta-K epsilon. The off-diagonal formula
+ H_{-+}=epsilon D_{-+}+alpha G_{--}G_{-+}-beta G_{-+}G_{++}
+gives ||H_{-+}||_2<=epsilon||D_{-+}||_2+b0||G_{-+}||_2.
+
+Apply the earlier signed-block variational lemma to H. Combining the
+exact diagonal trace deficit with the off-diagonal bound gives, for
+v=||H||_1/(2n), x=epsilon||D_{-+}||_2, y=||G_{-+}||_2,
+  v-g/2 <= [(x+b0 y)^2/g0 -g y²]/n <= x²/(n C_*).
+The final bound is the maximum of a concave quadratic in y>=0. It
+remains valid even when D=0 or the loss e-e_T is negative.
+The positive part of the full residual loss is therefore bounded by
+theta epsilon²||D_{-+}||_2²/(n C_*).
+
+The actual entropy debit equals theta D(U/(2n)||S/(2n)), by direct sums
+and the unchanged marginals. The second differential of Tr X log X
+on the straight line S+t epsilon D is bounded below by
+epsilon²||D||_2²/(1+epsilon). To see this, diagonalize the intermediate
+X: all eigenvalues belong to [1-epsilon,1+epsilon], and each first
+divided difference of log is >=1/(1+epsilon) by the scalar derivative.
+Integrating with weight 1-t and dividing by 2n proves
+ delta >= theta epsilon²||D||_2²/[4n(1+epsilon)]
+       >= theta epsilon²||D_{-+}||_2²/[2n(1+epsilon)].
+Combine the bounds. The two actual trace residuals are at most two,
+so e_T²-c Delta_T-(e²-c Delta)>=c delta-4(e-e_T)_+.
+Finally e_T>=theta g/2>0 and faithful support on the retained marginal
+imply Delta_T>0 by the exact DPI equality case. This supplies the
+score claim and the coefficient transfer at finite positive gap.
+
+Scope. This allows genuinely noncommuting retained/environment reference
+blocks, unequal noncommuting perturbations, and arbitrary tail size. The
+reference and source perturbations must be centered at the same reducing
+tracial-marginal tail and quantitatively small. There is no uniform
+bound on the needed head dimension or general strict-seed claim.
+Use the existing VI §§521–523 and IV §§367–368 as antecedents and check
+for closer overlap before publication. The result above is an ordinary
+mathematical proof candidate pending independent review.

@@ -1,0 +1,360 @@
+INDEPENDENT TERMINAL REVIEW — LOW-AMPLITUDE PAID PETZ ERASURE
+12 December 2026. Advisory mathematical review; repository priors exposed.
+
+VERDICT: APPROVE for the stated scoped analytic publication, with the
+one-sentence strictness clarification below. No substantive failure was
+found in the entropy debit, matrix lemma, witness bound, inherited
+all-small-cap source obstruction, or order of quantifiers. This is not
+formal/kernel verification, official mathematical acceptance, an external
+priority determination, or authorization to post or change the repository.
+
+1. Reviewed bytes and immutable source
+
+Candidate directory:
+ /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/
+ dec11-original-frontiers/continuation-dec12/petz-score-witness-budget
+
+I read proof.txt, replay.py, replay-output.json and source-evidence.json.
+Their respective SHA-256 values are:
+ 12c97a343f13e94de9c7a0c24ca964f50126b960a715766f87e8f055bfb31ad0
+ 5c2da512877e8b40751e200e2187a5810b2f56bfac4fa1fcb9cc07ccb8cf10af
+ f751120ed59d9f519c736a0a9e4341e8cefe1cd29ba604f30375c70d598daf62
+ 7b1113f88b0aed8c189c3d5d982d78b9e6f875ec6572bf12e48452ea4e6680ce
+
+Theory pin: a50b6437e6fb48e4fd22225e85ed7179a0bf349a.
+The shared checkout's moving branch was not substituted for this pin.
+checks.py reads existing loose/packed object bytes, verifies their object
+hashes, and traverses this commit's trees without invoking Git or fetching.
+The Base, IV, VI, XXII and X manuscripts and IV's linked inherited
+expander-proof-audit.txt were verified byte-for-byte against that commit.
+All four manuscript hashes in the candidate's source-evidence.json match.
+Detailed path/blob/SHA-256 receipts are in checks-output.json.
+
+No blind or independent-priority review is asserted: the supplied priors
+were available and used. I checked the mathematical deductions directly.
+The expander existence input remains the inherited IV 367.2 input; I did
+not make a fresh external verification of Hastings or certify a numerical
+expander. No service, Git command, compiler, worktree, delegate or Pro was
+used, and nothing was written in the shared checkout or candidate directory.
+
+2. Physical conventions, support and actual return
+
+The problem uses natural-log Umegaki relative entropy, unhalved trace
+norm, retained-first R tensor E, dim R=2, and ordinary unrotated Petz.
+For the actual retained pair, L=Q^(-1/2) P Q^(-1/2), not the tail's
+isolated likelihood I. Environmental trace preservation fixes both P,Q
+on every joint input. Hence Tr Y=Tr QL=1, as also holds at the output.
+Support containment survives a CP map, and in finite dimension supplies
+a finite domination rho<=C sigma. All stated relative entropies are
+finite; no infinity subtraction is hidden in Delta or delta.
+
+The completed decoder (2.4) is CP. The supported term has trace
+Tr(p_T Z), since its adjoint on I is p_T, and the reset term has trace
+Tr((I-p_T)Z). Thus it is ambient CPTP even for singular references.
+For every joint Kraus K_a, positivity of sum K_a sigma K_a* gives
+p_T K_a sqrt(sigma)=K_a sqrt(sigma). This removes both support
+projections in its action on Y_T. Together with
+M*(L tensor I)=L tensor I it proves D_sigma(Y_T)=Y and
+D_sigma(sigma_T)=sigma. No off-support inverse or false assumption
+that L preserves supp(sigma) is needed. These are inherited VI 486
+identities. They do not in general imply M(Y)=Y_T.
+
+For the displayed pair only, the erasure Kraus products sum to I_E,
+including on off-diagonal input matrices. Its actual output pair is
+A_h directsum theta I_R/2, B_h directsum theta I_R/2.
+The reference roots really give
+ Y=Y_h directsum theta(L tensor I_n)/(2n),
+ Y_T=Y_h directsum theta L/2.
+Consequently M(Y)=Y_T here, by calculation. Source tail weights theta/2
+are not substituted for return weights theta lambda_-/2 and
+theta lambda_+/2. The completed reverse acts as the identity on physical
+head labels supported in B_h, and appends I_n/n to the tail flag.
+Therefore q_dec=theta epsilon exactly. Singular head ranks cause no gap
+in this conclusion; identity on every ambient head operator is unnecessary.
+
+The tail makes P,Q>=theta I_R/2, so both actual retained ranks are two
+and L is positive definite. No uniform global Q floor across theta is
+claimed. In the L eigenbasis the hypotheses are explicitly
+ alpha=1-lambda_->=1/4, beta=lambda_+-1>=1/4,
+ g=alpha+beta>=1, and 0<epsilon<=1/32.
+These are extra physical likelihood restrictions, not consequences of
+an arbitrary strict score. The rational example establishes that they
+are compatible with genuine physical states.
+
+3. Matrix lemma and exact trace-witness calculation
+
+Lemma 3.1 is valid. Congruence/Schur complement of A>0 reduces the
+Hermitian block matrix to A and -D-B*A^(-1)B<0, establishing inertia
+(n,n) and a rank-n positive projection Z. Hence
+ x=Tr Z_11=Tr(I-Z_00),
+ ||Z_10||_2^2=Tr(Z_11-Z_11^2)<=x.
+Positivity of I-Z_00,Z_11 and the lower floors of A,D give the two
+negative terms at most -(a+b)x. Hilbert--Schmidt Cauchy--Schwarz
+bounds the off-diagonal trace by 2||B||_2 sqrt(x). Completing the square
+gives ||B||_2^2/(a+b). Converting the positive spectral trace to the
+full trace norm supplies exactly the factor two in (3.1).
+The trial projection diag(I,0) gives nonnegativity. If equality held,
+the unique maximizing rank-n projection, since no eigenvalue is zero,
+would be diag(I,0), forcing B=0. Thus the excess is strict for B!=0.
+No commuting-block or normality hypothesis is missing.
+
+C4 is unitary by its row inner products. D commutes with R0 and
+D^2+R0^2=I, so (4.1) is a Hermitian involution. The zero diagonal of
+C4 gives Tr(R0 U)=0; Tr D=Tr U*DU=0. Thus Tr_E S_n=0 and the two
+tail states both have marginal I_R/2. Direct summation gives
+ ||D||=3/4 and ||R0 U||_2^2/n=11/16.
+
+In the actual L basis, the residual tail matrix is (4.11). In the
+lemma's notation its positive diagonal block is
+A=alpha I+epsilon D, while the positive D-block is
+D_lemma=beta I+epsilon U*DU. Their floors are respectively
+alpha-3epsilon/4 and beta-3epsilon/4, each at least 29/128>0.
+Their sum is at least g-3epsilon/2>=61/64. Both diagonal perturbations
+have trace zero. The off-diagonal Hilbert--Schmidt square is
+epsilon^2 n (11/16). Applying the lemma and dividing by 2n gives
+
+ 0<v-z <= 11 epsilon^2/[16(g-3epsilon/2)]
+          <= (44/61)epsilon^2,       z=g/2.
+
+Thus 0<ell=theta(v-z)<=(44/61)theta epsilon^2, with all factors
+and normalizations correct. The estimate is independent of head
+eigenvalues, support ranks, d and the chosen unitaries, within the
+explicit orientation and likelihood hypotheses.
+
+An independent exact check is (A.1): conjugation by diag(I_n,U*)
+removes U while commuting with L tensor I_n. The 2-by-2 blocks have
+opposite signs because both positive diagonal floors hold. Their
+trace norms are sqrt(g^2+4g epsilon s+4epsilon^2). Multiplicity d
+and division by 2n give the stated 1/8 sum. The root is strictly
+larger than g+2epsilon s, because the latter is positive and the
+squared difference is 4epsilon^2(1-s^2)>0. This proves v>z again.
+This controlled joint conjugation is an algebraic tool: it is not an
+environmental encoder and does not in general preserve the retained
+marginal of the conjugated state. The original physical family has
+fixed P,Q, which is why its score is independent of U and d.
+
+4. True entropy debit, surplus and nonvanishing output gap
+
+The involution has n eigenvalues of each sign. Therefore
+ d(epsilon)=((1+epsilon)log(1+epsilon)
+             +(1-epsilon)log(1-epsilon))/2
+is exactly D(H_n||K_n). Equal scalar tail masses cancel inside the
+logarithmic ratio. The true losses, with the same retained subtraction,
+are exactly
+ Delta=D(A_h||B_h)+theta d(epsilon)-D(P||Q),
+ Delta_T=D(A_h||B_h)-D(P||Q),
+ delta=theta d(epsilon).
+Physical DPI for the normalized output pair gives Delta_T>=0.
+There is no application of DPI to an incorrectly normalized head.
+Since d(0)=d'(0)=0 and d''(x)=1/(1-x^2),
+ d(epsilon)>epsilon^2/2 for every epsilon>0.
+In particular 0<delta<infinity and Delta_T<Delta<infinity.
+
+In fact the output gap is positive for EVERY pair in Theorem 4.1,
+without a strict-input premise: e_T=a_h+theta g/2>=theta/2>0.
+Supported Petz equality would force e_T=0 if Delta_T=0. Hence
+ 0<Delta_T<Delta<infinity
+throughout this class. For fixed head and theta, Delta_T is a fixed
+positive number independent of n and the twist; no large-n output
+gap is silently tending to zero. This strengthens the candidate's
+valid, weaker unconditional statement 0<=Delta_T<Delta.
+
+The signed surplus identity is exact, even outside this class:
+ F_{c,T}-F_c=c delta-(e+e_T)ell.
+Here ell>0 and both residuals are between densities, so e+e_T<=4.
+The preceding estimates imply, for c>=6,
+ F_{c,T}-F_c > theta epsilon^2(c/2-176/61)
+             >= (7/61)theta epsilon^2 >0.
+The candidate's non-strict lower bound (4.6) is therefore valid.
+Taking c=S>=6 proves (4.7), including its first strict '>', once the
+strict scalar entropy inequality above is stated. The downstream
+signed budget has Z=M(Y)-Y_T=0, b=0 and ell_P=ell. Its positive branch
+is justified by e_T>0 and Delta_T>0; no invalid squaring is used.
+
+Narrow proof clarification before rendering: after the entropy-Hessian
+argument, add 'Since epsilon>0, integration also gives
+d(epsilon)>epsilon^2/2, so the surplus lower bound is strict.'
+Without explicitly supplying this strictness, (4.6) alone yields only
+S_T>=S+(7 theta epsilon^2)/(61 Delta_T)>S. The stronger printed
+inequality is true; a new hypothesis or weaker conclusion is not needed.
+Optionally strengthen the unconditional gap display to Delta_T>0 as
+proved above. This is an improvement, not a necessary scope repair.
+
+Corollary 5.1 follows by rearranging at c=6. Its retained block-diagonal
+example really has Y_T=directsum_i p_i sigma_i and
+Delta_T=sum_i p_i D(rho_i||sigma_i). Natural-log Pinsker and weighted
+Cauchy--Schwarz give e_T^2<=2Delta_T. Finite cap alone supplies no
+coefficient-six theorem for arbitrary output pairs.
+
+5. Inherited all-decoder obstruction: orientation and rank hypotheses
+
+IV (367.1) is exactly the chosen S_n; (367.2) is a gap for EVERY
+complex environmental matrix, including nonnormal Kraus matrices.
+A retained change of basis mixes the four commutators by a unitary
+coefficient transformation, so their summed squared HS norms and gap
+are invariant. Choosing this block form in the actual L basis is
+legitimate. It must not be replaced by environmental implementation
+of the joint untwisting operation.
+
+For a tail restriction T':M_n->M_k, set G=T'(I_n) and restrict to
+supp G of rank h<=k. Every environmental Kraus A_a has range there.
+The supported reverse gives composite matrices
+ K_ba=A_b* G^(-1/2) A_a,
+rank K_ba<=h<=k and sum ||K_ba||_2^2=n. These statements hold for
+singular G. They do not assume the joint reference rank is <=k; that
+joint rank may be 2k. Hilbert--Schmidt Cauchy--Schwarz against the
+range projection gives |Tr K_ba|^2<=rank(K_ba)||K_ba||_2^2 even for
+nonnormal matrices. Thus the necessary finite-rank step is valid.
+
+Writing F=(id_2 tensor T')S_n, the supported weighted HS identity
+and Schatten Holder give ||F||_1^2<=2n E. Expansion of squared
+commutators gives 4n-2E; the block gap and rank estimate bound it
+below by gamma(n-k). Consequently
+ ||F||_1^2<=4n^2-gamma n(n-k).
+For n>=2k, division and sqrt(1-x)<=1-x/2 give contraction at least
+g0=gamma/16=1/1280000. These steps independently confirm the
+inherited channel deduction, including its factors. Expander
+existence with gamma=1/80000 is the inherited input, along unbounded
+available sizes, not a property of arbitrary fixture unitaries.
+
+Restriction of any full environmental channel to either input
+summand remains CPTP to the same output algebra. Head contraction
+and triangle inequality therefore give (6.2) even when the two images
+overlap. Direct-sum input contrast is c_h+theta epsilon exactly.
+For any joint CPTP reverse J, contraction gives
+ ||rho-JM'rho||_1+||sigma-JM'sigma||_1
+ >= ||rho-sigma||_1-||M'(rho-sigma)||_1
+ >= theta epsilon g0.
+If J recovers sigma exactly, the first error alone has this lower
+bound. This includes the completed physical reference Petz reverse.
+No full-rank assumption on either head is needed. The faithful
+tracial tail and the environmental composite-rank bound suffice.
+The tail positivity condition is epsilon<1; the construction does
+not require epsilon<=lambda_min of the GLOBAL retained Q.
+
+This is a SOURCE-versus-REFERENCE contrast obstruction. It is not
+a rho-versus-Y obstruction, and says nothing adverse about all
+possible signed score budgets. Here the specified encoder actually
+pays that budget despite source error theta epsilon.
+
+6. Conditional comparison and the seed distinction
+
+The correct order is: fix the head, theta, positive epsilon and actual
+likelihood satisfying (4.4); ASSUME its actual score S>6. Formula
+(A.1) and the exact entropy identity make S,Delta independent of d
+and the inherited choices V1,V2. Choose a SINGLE eta>0 with
+ eta<S-6 and a_eta sqrt(Delta)<theta epsilon g0.
+Rationalization gives
+ a_eta=(eta/2)/(sqrt(6+eta)+sqrt(6+eta/2))<eta/(4sqrt(6)),
+so the proposed sufficient minimum in (6.4) is correct. Only after
+this choice quantify over every finite cap k, every available n=4d
+with n>=2k, and every encoder of that cap. The inherited source
+obstruction then defeats that sufficient source-decoder threshold,
+while the dimension-r+1 erasure has S_T>S>6+eta.
+There is no assertion for an arbitrary prescribed eta, no one fixed
+n working against all k, and no assertion for every integer size
+instead of the inherited available sizes. Arbitrary reverses have
+the summed-error bound; no individual source bound is inferred for
+them without reference exactness. All these qualifications are
+correctly present in the candidate.
+
+The compensation paragraph also checks: for a supplied faithful
+seed of environmental dimension r, theta<2r times the smaller joint
+seed eigenvalue suffices for positivity of both subtracted heads.
+Subtracting theta I_R/2 from each retained matrix and appending the
+balanced tail restores exactly the seed's P,Q. The likelihood remains
+exactly the seed's likelihood. Finite-dimensional continuity preserves
+a supplied strict score for sufficiently small theta. For THIS theorem
+the seed must additionally satisfy (4.4); IV 368 alone does not furnish
+that condition for an arbitrary strict seed, nor does the candidate
+claim it does.
+
+Positive surplus INCREMENT is elementary and nonvacuous. Positive
+absolute surplus F_6>0, equivalently an above-six seed at positive
+loss, is a separate unsettled existence question. The examples do not
+cross six. For the rational r=1 example at epsilon=1/32 I obtain
+ delta = 0.0000488360753920038,
+ ell   = 0.0000671457584946467,
+ Delta_T = 0.0162848474109247,
+ S = 0.613054224335900,
+ S_T = 0.614067774027251,
+ F_{6,T}-F_6 = 0.000279582792098157.
+Here F_{6,T}=0.01-6 Delta_T is approximately -0.08770908446555.
+The gain is positive while both absolute surpluses are negative.
+The old linear lower bound 6d(epsilon)-4epsilon is negative at this
+amplitude; the quadratic improvement adds a real scoped estimate.
+No strict seed is implied by these calculations or by the lemma.
+
+7. Relation to existing Theory and publication scope
+
+At the requested immutable pin the actual locator is VI 522--523,
+NOT X 522--523. X does not contain these section headings. The
+candidate already uses the corrected VI locator. VI 521.1 is the
+signed-surplus identity; VI 522 already has this physical one-flag
+erasure, exact entropy debit and bound ell<=theta epsilon. VI 523
+already improves score on conditional compensated high-amplitude
+twins at epsilon=999/1000. IV 367 supplies the identical hard block,
+gap and source-decoder obstruction; IV 368 already has conditional
+strict twins and an r+1 score-preserving erasure despite poor source
+decoding. These constructions and the obstruction are inherited.
+
+The incremental publishable mathematical content is the elementary
+signed-block trace lemma as used on the ACTUAL physical residual,
+the finite-amplitude quadratic bound with coefficient 44/61, and
+the resulting low-amplitude actual-debit gain at least
+(7/61)theta epsilon^2, with Corollary 5.1 as a coefficient consumer.
+Keep the reducing environmental split, tracial balanced tail,
+specified retained orientation, epsilon range and actual likelihood
+separation prominently in the statement. Lemma 3.1 is elementary;
+no external novelty claim for the lemma itself is warranted.
+
+XXII 1179--1180 already has actual-debit threshold synthesis and
+binary-head/correlated-tail consumers. XXII 1185--1187, containing
+the accepted #1250 material, controls a filtered collapsing retained
+tail population with four outcomes and a source-decoder bound.
+Here that population is 1/2, the erasure has one tail flag, and its
+new estimate controls the witness rather than source recovery. The
+new scoped calculation is not supplied by merely restating those
+criteria or by substituting small amplitude for their collapsing
+population. VI 491's signed jump remains needed for its general
+two-flag criterion; this theorem avoids that unresolved general
+extraction by imposing its structural class and proving zero drift.
+
+Publish as a scoped ordinary analytic result, retaining attribution
+and the explicit conditional strict-score and adverse-margin parts.
+It neither constructs a strict seed, proves C(2)=6, nor disproves
+uniform score localization. Its cap r+1 depends on an unbounded
+supplied head; no k(eta) follows. Arbitrary environmental/reference
+coherence and arbitrary strict inputs are still outside the theorem.
+The narrower proof clarification in section 4 is sufficient; there
+is no need to discard the low-amplitude result or invent a stronger
+decoder obstruction. No shared correction or publication was made.
+
+8. Checks and terminal handling
+
+python3 -B replay.py completed with status passed. candidate-replay.json
+matches the supplied numerical output within 5e-10 fieldwise.
+python3 -B checks.py independently recomputed 27 physical fixtures
+using different deterministic complex unitaries, actual supported
+matrix roots/logs, the physical channel, actual output returns,
+completed decoder including singular heads, entropy debit, exact
+root formula, witness bound, output positivity and surplus gain.
+All passed. The independent scores range from about 0.142906 to
+0.614067; none is an above-six seed.
+
+Generic noncommuting block-lemma checks passed. A separate generic
+8-to-3 environmental channel checked composite Kraus rank, both
+normalizations, trace/rank inequality, weighted Holder bound and the
+commutator identity. Its HS-square sum was 8.000000000000004;
+the commutator identity residual was 1.42e-14 and the retained-basis
+energy invariance residual 2.27e-13. Exact rational constants were
+also checked. These are supplementary floating-point consistency
+checks, not interval proofs or verification of the expander gap.
+The all-size reasoning is the analytic audit above.
+
+Artifacts are audit.txt, checks.py, checks-output.json and
+candidate-replay.json, plus the terminal result.json and sentinel.
+All are confined to this runner-owned attempt directory. No worktree
+or download/extraction temporary was created, so none needs removal.
+The host owns terminal-process tracking. The runner's attempt
+artifacts are intentionally retained for collection and review.

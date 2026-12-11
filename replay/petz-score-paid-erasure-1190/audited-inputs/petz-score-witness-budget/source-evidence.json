@@ -1,0 +1,84 @@
+{
+  "immutable_theory_sha": "a50b6437e6fb48e4fd22225e85ed7179a0bf349a",
+  "shared_checkout": "/Users/macstudio/omega/trureturing-source-theories",
+  "git_read_environment": {
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_OPTIONAL_LOCKS": "0"
+  },
+  "repository_mutations": 0,
+  "github_writes": 0,
+  "worktrees_created": 0,
+  "lean_builds": 0,
+  "pro_calls": 0,
+  "delegation": 0,
+  "sources": [
+    {
+      "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md",
+      "sections": [
+        "Definition 2.1",
+        "Open Problem 8.1"
+      ],
+      "bytes": 481627,
+      "sha256": "62dc6d586d3401efda8804165990de1eb2cf9bd31974cad63f6af8d4b57b5de8",
+      "git_blob_sha1": "6c8d25156cd0c2c930c65faae59dc0e7cdcf6dec"
+    },
+    {
+      "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_IV.md",
+      "sections": [
+        "367.1--367.3",
+        "368.1"
+      ],
+      "bytes": 354411,
+      "sha256": "c1aef273c43136d3e1515c66bd0a7daf571b7e05b7ba8abe5b84c0991305adb1",
+      "git_blob_sha1": "6f10bc3e22f981e3d9092358e7a10148dfd288f7"
+    },
+    {
+      "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_VI.md",
+      "sections": [
+        "486.1--486.2",
+        "491.1--491.2",
+        "512.1",
+        "515.1",
+        "519.1",
+        "521.1--526.1"
+      ],
+      "bytes": 287221,
+      "sha256": "86dc0efdaf4791c5658b3b4b0224ef6352e0eb61d0d88a4528032ca54042dac8",
+      "git_blob_sha1": "e563885be4a455146d31b230d89bd0dd2807ffc7"
+    },
+    {
+      "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XXII.md",
+      "sections": [
+        "1177--1180",
+        "1185--1187 (accepted #1250)"
+      ],
+      "bytes": 223684,
+      "sha256": "a44da008da0f5328f5853e31888952f1c4dc6d8a3b69c38e8007b3c78ebaa265",
+      "git_blob_sha1": "515ac941c68394f717c8f7a1d9c3cadeb80886bd"
+    }
+  ],
+  "prior_local_inputs": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/petz-score-cap-pro/answer.txt",
+      "bytes": 9402,
+      "sha256": "7ba9672e6d15715a34849702cb7590ee8770f65b5069620c240b68aa865259e1"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/petz-decoder/proof.txt",
+      "bytes": 25466,
+      "sha256": "29702b7a65c83bd2f803d89a0f0ab92f707b30e4bfcd3cdb7809876369b5efef"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/petz-theory-publication/delivery-receipt.json",
+      "bytes": 12006,
+      "sha256": "657d783c7a9fd325eb868a0a0241d2c9c0b201f293b31bf54d6cb3653b400646"
+    }
+  ],
+  "accepted_1250_local_receipt": {
+    "number": 1250,
+    "state": "MERGED",
+    "merge_commit": "d35d051981b80385436547aebbb13f3040d42715",
+    "qualification": "Read from existing owner receipt; no new GitHub query or mathematical approval claimed"
+  },
+  "novelty_scope": "Inspected pinned Ordinary Petz manuscript priors; no exhaustive literature/priority or independent-acceptance claim"
+}

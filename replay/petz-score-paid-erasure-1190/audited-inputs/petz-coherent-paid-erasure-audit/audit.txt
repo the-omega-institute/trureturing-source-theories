@@ -1,0 +1,387 @@
+INDEPENDENT REVIEW: COHERENT-REFERENCE ENTROPY-PAID PETZ ERASURE
+12 December 2026. Verdict: APPROVE for scoped ordinary mathematical publication.
+
+The coherent-tail proof is correct under its stated inherited physical
+setup and explicit likelihood/amplitude hypotheses. The signed trace
+correction, variational factor, optimization and entropy-Hessian constants
+all check. The estimate is uniform in every finite tail dimension and
+remains valid as A and B coalesce, including A=B. The physical marginal
+example is realizable. Positive actual output loss is unconditional within
+this class; an above-six input is not supplied. No substantive correction
+is needed. Standalone rendering should spell out the inherited support
+and head assumptions and keep the strict-score premise subject to the
+same likelihood restrictions. Publication remains the owner's decision.
+
+This review used the exposed repository priors. It is independent
+recalculation, not a blind review, external-priority search, Lean/kernel
+verification, frozen coverage or official mathematical acceptance.
+
+1. Exact inputs and source pin
+
+Reviewed sibling candidate: petz-coherent-paid-erasure/proof.txt,
+5,398 bytes, SHA-256
+ 5a4682ec5fb0c0bded8270bce57205459630191a69de1d38d53eff19c9abdb94.
+
+Read the earlier petz-score-witness-budget/proof.txt and the independently
+APPROVE petz-score-witness-budget-audit/audit.txt. Their SHA-256 values are
+ 12c97a343f13e94de9c7a0c24ca964f50126b960a715766f87e8f055bfb31ad0,
+ ff40459603298dc20d15206422946be36a84841cf845bf2e79857f133731bfab.
+
+Theory is pinned to 307658b0a57b45aeb397a3619837766bea533645 in the shared
+read-only checkout /Users/macstudio/omega/trureturing-source-theories.
+Base, IV, VI and XXII denote ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING
+and its corresponding CONTINUATION volumes. The checkout HEAD equals that
+pin. More decisively, read-only git ls-tree at the pin supplied each exact
+blob ID; hashing the locally read bytes with the Git blob header reproduced
+each ID. The four SHA-256 values also equal the earlier proof's immutable
+source manifest. Thus no unverified moving or modified manuscript was
+substituted for the requested source. Full byte/hash receipts are in
+checks-output.json. XXII's latest substantive section at this pin is 1189.
+
+Read VI 486, 491, 514 and 521–526; IV 367–368; XXII 1177–1180,
+1182–1183 and 1185–1189, with targeted searches of XXII's other coherent
+and Hessian discussions. The review is a comparison with these project
+antecedents, not an exhaustive outside-literature novelty claim.
+
+2. Physical setup and actual output
+
+Use natural logarithms, unhalved trace norm, retained-first R tensor E,
+dim R=2. The inherited assumptions are 0<theta<1, finite r>=1,
+A_h,B_h>=0 of common trace 1-theta, and supp A_h subset supp B_h.
+The environmental head/tail split is reducing for both physical labels.
+On the tail n>=1, A=A*, B=B*, ||A||,||B||<=1 and Tr_E A=Tr_E B=0.
+Consequently U=I+epsilon A and S=I+epsilon B are positive definite,
+have trace 2n, and U/(2n),S/(2n) both have marginal I_R/2.
+
+The full pair rho=A_h directsum theta U/(2n),
+sigma=B_h directsum theta S/(2n) consists of supported densities.
+Its P,Q are faithful because each is at least theta I_R/2. All relevant
+relative entropies are finite; finite-dimensional supported head
+domination and the positive tail preclude an infinity subtraction.
+The likelihood is the ACTUAL L=Q^(-1/2)P Q^(-1/2), with eigenvalues
+1-alpha,1+beta, 0<alpha<1 and beta>0. All retained block formulas below
+are in its eigenbasis. This is an algebraic basis choice, not permission
+for the encoder to act on R.
+
+The same head-preserving, one-tail-flag map as VI 522.4 is environmental
+CPTP on every matrix, including cross-summand inputs: keep the head and
+use |f><u| for a tail basis u. Its Kraus adjoint products sum to I_E.
+It preserves both actual P,Q and has output dimension r+1, with
+rho_T=A_h directsum theta I_R/2 and
+sigma_T=B_h directsum theta I_R/2.
+
+Let G=sqrt(S), W=L tensor I_n, and
+Y_h=sqrt(B_h)(L tensor I_r)sqrt(B_h). Recomputing gives exactly
+ Y=Y_h directsum theta G W G/(2n),
+ Y_T=Y_h directsum theta L/2.
+Both FULL returns are densities since Tr QL=1. Their individual tail
+blocks need not have mass theta. Generally M(Y)!=Y_T here. Neither
+tracial-reference transport nor equality of source/return tail masses
+has been used. The perturbations may be noncommuting within the tail;
+coherence across the head/tail split is still excluded.
+
+3. Exact signed trace and variational estimate
+
+Write D=A-B, J=I-W=diag(alpha I_n,-beta I_n),
+H=U-GWG=epsilon D+GJG. Let Z=G_{-+}, y=||Z||_2, and
+v=||H||_1/(2n). Centering gives Tr D_ii=0 and Tr S_ii=n.
+Since S=G^2, ordinary block multiplication gives EXACTLY
+ Tr H_{--}=alpha n-g y^2,
+ Tr H_{++}=-beta n+g y^2,               g=alpha+beta.
+The equalities use G_{+-}=Z*, not commutation of the reference blocks.
+Thus the signed diagonal trace is ng-2g y^2. In particular, if
+ E_H=||H||_1-[Tr H_{--}-Tr H_{++}],
+then the exact full signed norm loss is
+ ell=e-e_T=theta[v-g/2]
+          =theta[E_H/(2n)-g y^2/n].                       (1)
+Dropping the negative term would lose the key control near A=B.
+The nonnegative E_H is a variational excess; ell itself can be negative.
+The retained sign partition here is a norm-estimation device, not a
+binary environmental measurement of the kind in VI 491.
+
+Functional calculus yields
+ ||G-I||<=epsilon/[1+sqrt(1-epsilon)]<=epsilon,
+ ||G||<=sqrt(1+epsilon).
+For a=max(alpha,beta) and 0<epsilon<1/2,
+ ||GJG-J|| <= a||G-I||(||G||+1)<=2a epsilon.
+Indeed the remaining ratio is
+(1+sqrt(1+epsilon))/(1+sqrt(1-epsilon))<2 on this interval.
+Since ||D||<=2, ||H-J||<=K epsilon, K=2+2a.
+Therefore H_{--}>=(alpha-K epsilon)I and
+-H_{++}>=(beta-K epsilon)I, positive under the assumptions.
+Their floor sum is g0=g-2K epsilon>0.
+
+The exact off-diagonal expression is
+ H_{-+}=epsilon D_{-+}+alpha G_{--}Z-beta ZG_{++}.
+Subtract I from the two diagonal G blocks. Operator/HS submultiplicativity
+then gives
+ ||H_{-+}||_2 <= x+b0 y,
+ x=epsilon||D_{-+}||_2,
+ b0=|alpha-beta|+g epsilon.                              (2)
+This estimate permits arbitrary complex, nonnormal Z and noncommuting
+diagonal blocks. No common eigenbasis for A,B or their blocks is needed.
+
+The earlier signed-block lemma is valid with the precise factor two:
+if H=[[C,F],[F*,-D0]], C>=uI, D0>=wI and u,w>0, then
+ 0<=||H||_1-Tr C-Tr D0<=2||F||_2^2/(u+w).
+For completeness, the Schur complement gives inertia (n,n). For its
+rank-n positive projection P+, put
+t=Tr(P+)_{++}=Tr(I-(P+)_{--}). Projection multiplication gives
+||(P+)_{+-}||_2^2<=t. Hence
+ Tr(P+ H)-Tr C <=-(u+w)t+2||F||_2 sqrt(t)
+                    <=||F||_2^2/(u+w).
+Converting positive spectral trace to trace norm doubles this bound.
+The trial projection diag(I,0) proves nonnegativity. Equal block sizes
+and positive floors hold in the application for EVERY finite n.
+
+Applying this lemma to (1) and (2) yields
+ v-g/2 <= [(x+b0 y)^2/g0-g y^2]/n
+         <=x^2/(n C_*),
+ C_*=g0-b0^2/g>0.                                      (3)
+To check the optimization explicitly, the quadratic's y^2 coefficient
+is -(g g0-b0^2)/g0, its maximizer is
+y=x b0/(g g0-b0^2)>=0, and its maximum is
+x^2 g/(g g0-b0^2)=x^2/C_*. At x=0 the maximum is exactly zero.
+There is no dropped factor of two, false norm contraction, or uncontrolled
+benchmark jump. Equations (1)–(3) prove
+ ell_+<=theta epsilon^2||D_{-+}||_2^2/(n C_*).            (4)
+
+4. Quantitative actual entropy debit, including coalescence
+
+Direct-sum logarithms and the unchanged retained subtraction give
+ delta=Delta-Delta_T
+       =theta D(U/(2n)||S/(2n)).                         (5)
+The common scalar weights cancel inside each logarithmic ratio, and the
+output tail contributes D(I/2||I/2)=0. This is the actual physical debit,
+not an entropy-continuity proxy or an isolated-tail likelihood formula.
+
+Put E=epsilon D, X_t=S+tE and f(X)=Tr X log X. The Bregman identity is
+ D(U/(2n)||S/(2n))
+ = [f(U)-f(S)-Tr(log S+I)E]/(2n),
+because Tr E=0. Every X_t is in [(1-epsilon)I,(1+epsilon)I]. In its
+eigenbasis the Hessian is
+ Tr E (D log X_t)[E]=sum_ij |E_ij|^2 log[x_i,x_j],
+where the divided difference includes 1/x_i at repeated eigenvalues.
+The real mean value theorem bounds every coefficient between
+1/(1+epsilon) and 1/(1-epsilon). Taylor's exact integral remainder has
+weight 1-t and integral 1/2. Consequently
+ theta epsilon^2||D||_2^2/[4n(1+epsilon)]
+ <=delta<=theta epsilon^2||D||_2^2/[4n(1-epsilon)].        (6)
+The lower half is the candidate's bound; the upper half also confirms
+uniform quadratic behavior. Hermiticity gives
+||D||_2^2>=2||D_{-+}||_2^2. Combining (4) and (6) proves exactly
+ (e-e_T)_+ <= 2(1+epsilon)delta/C_*.                     (7)
+
+All constants are independent of n. There is no division by delta or
+||A-B|| in this proof. It applies to n-varying sequences and arbitrarily
+small differences. At A=B, delta=0 exactly and (3) forces ell<=0.
+An independent direct check is
+||GJG||_1<=Tr G|J|G=ng, using Tr S_ii=n. Thus even this zero-debit
+endpoint behaves correctly. For n=1 centering forces A=B=0; the assertion
+is trivial, not an excluded edge case. For A!=B, (6) gives delta>0.
+
+5. Surplus, output gap and conditional score conclusions
+
+Let F_c=e^2-cDelta. The inherited VI 521.1 identity is exact for either
+sign of ell:
+ F_{c,T}-F_c=c delta-(e+e_T)ell.
+Since the full returns and sources are densities, e,e_T<=2. Equation (7)
+therefore yields
+ F_{c,T}-F_c >= [c-8(1+epsilon)/C_*]delta.               (8)
+If C_*>4(1+epsilon)/3, the bracket is strictly positive for every c>=6.
+This is a strictly positive guaranteed increment when A!=B. At A=B it
+guarantees nondecrease; the actual increment can still be positive.
+
+The output tail is fixed independently of A,B,n. In particular
+ e_T=||A_h-Y_h||_1+theta g/2>=theta g/2>0.
+Physical DPI gives Delta_T>=0. Its supported equality case says
+Delta_T=0 implies rho_T=Y_T, contradicting e_T>0. Hence
+ 0<Delta_T<=Delta<infinity
+throughout the class, and Delta_T<Delta when A!=B. For a fixed head and
+theta, this positive number is independent of n,A,B. No uniform positive
+lower bound as the head or theta varies is implied.
+
+For a supplied input score s=e^2/Delta>=6, take c=s in (8) and divide by
+the proved positive Delta_T. This gives S_T>=s, strictly >s if A!=B
+and the strict C_* condition holds. Thus every supplied S>6+eta retains
+S_T>6+eta, and in particular >6+eta/2. This does not construct such
+an input. An attachment to a supplied faithful strict seed must preserve
+its P,Q and must ALSO satisfy the current likelihood restrictions;
+an arbitrary strict seed is not known to have those restrictions.
+
+For coefficient transfer, if the ACTUAL cap-(r+1) output has
+e_T^2<=6Delta_T, (8) gives
+ e^2<=6Delta-[6-8(1+epsilon)/C_*]delta.                  (9)
+The improvement is strict for A!=B under the strict C_* condition.
+Finite cap alone is not a proof of that output inequality.
+
+At epsilon=0, C_*=4alpha beta/(alpha+beta). Thus
+1/alpha+1/beta<3 is exactly the strict zero-amplitude condition C_*>4/3.
+Continuity gives a nonempty interval of positive epsilon satisfying all
+floor and surplus conditions for each such fixed likelihood. This does
+not assert the condition is necessary for every paid erasure.
+
+6. Outright physical fixture and actual probability/entropy gaps
+
+The supplied alpha=3/4, beta=3/2 gives L=diag(1/4,5/2).
+Q=diag(2/3,1/3) and P=diag(1/6,5/6) satisfy L=Q^(-1/2)P Q^(-1/2).
+For ANY 0<theta<1/3, choose a density tau on the retained environmental
+head register and set
+ A_h=(P-theta I/2) tensor tau,
+ B_h=(Q-theta I/2) tensor tau.
+The two displayed retained head matrices are strictly positive. The
+heads have trace 1-theta and common support if tau is singular. Attaching
+any permitted tail restores exactly P,Q, independent of n. This proves
+physical nonemptiness without a strict-score head or numerical search.
+
+For these likelihoods K=5 and
+ C_*=2-(23/2)epsilon-(9/4)epsilon^2.
+Every 0<epsilon<=1/32 satisfies all conditions: C_*>=6711/4096,
+while 4(1+epsilon)/3<=11/8, and alpha>K epsilon, beta>K epsilon.
+The reserve is an exact rational comparison.
+
+For a genuinely coherent example use n=2, r=1, theta=1/10,
+B=X tensor Z and A=Z tensor Z, where X,Z are Pauli matrices in the
+specified actual L basis. They are Hermitian centered involutions,
+anticommute, and both have norm one. B has nonzero retained off-diagonal
+environmental blocks; neither A,B commutation nor reference commutation
+with L is being assumed. Explicitly
+ A_h=diag(7/60,47/60), B_h=diag(37/60,17/60).
+The joint labels are faithful densities with the exact stated P,Q.
+
+Put q=sqrt(1-epsilon^2), m=11/8, h=9/8. Since
+G=cI+dB with d^2=(1-q)/2, direct environmental Z-diagonalization gives
+ v={sqrt((h q+epsilon)^2+m^2 epsilon^2)
+     +sqrt((h q-epsilon)^2+m^2 epsilon^2)}/2,
+ delta=theta epsilon atanh(epsilon),
+ ell=theta(v-9/8), e_T=9/40,
+ Delta_T=(7/60)log(7/37)+(47/60)log(47/17)
+         -(1/6)log(1/4)-(5/6)log(5/2)>0.               (10)
+The signs used in the two-by-two norm formula follow from the already
+proved diagonal floors. The entropy identity follows from the two
+involutions and Tr AB=0. Strict classical log-sum also proves the last
+positivity directly: at either retained value the head and tail have
+different source/reference ratios and positive reference masses.
+
+At epsilon=1/100, independent 100-digit scalar evaluation gives
+ ell          =0.00000277840741152367706...,
+ delta        =0.0000100003333533347620...,
+ Delta_T      =0.0698210463683228794...,
+ F_{6,T}-F_6  =0.0000587517090652751730...,
+ S            =0.724981976961251941...,
+ S_T          =0.725067907646942163....
+The guaranteed lower gain is 0.0000171307324647473992..., also positive.
+Actual full six-by-six physical root/log computations reproduce these
+values and the epsilon=1/32 fixture.
+
+There really IS benchmark drift:
+ ||M(Y)-Y_T||_1=theta g(1-q)/2
+               =0.00000562514063203168948... at epsilon=1/100.
+The source tail mass is 0.1; the original and output return tail masses
+are both 0.1375. Confusing either with 0.1 would give a wrong residual.
+The full output source/return binary-effect probability gap is e_T/2
+=9/80, and its equal-prior Helstrom error is 1/2-e_T/4=71/160.
+These probabilities use the FULL normalized states; no probability is
+assigned to a tail block as though its source and return masses agreed.
+
+Both scores are below six, despite the positive surplus INCREMENT.
+Indeed this fixture's output is retained-diagonal classical data, so
+Pinsker gives e_T^2<=2Delta_T; (9) puts its inputs strictly below six.
+There is no positive absolute F_6, strict seed, or statistical advantage
+claim beyond the stated effect probability identities.
+
+7. Relation to inspected Theory and the approved tracial result
+
+VI 491.1–491.2 already computes the SIGNED binary environmental drift
+t-j, not an unsigned or automatically favorable jump. This candidate
+does not solve its unresolved general projection-extraction problem.
+Here a supplied reducing head/tail split is imposed, and (1) computes
+the effect of within-tail reference coherence exactly in the retained
+likelihood blocks. It does not delete j in VI 491's different setup.
+
+VI 521.1 already supplies (8)'s surplus algebra. VI 522 supplies this
+one-flag environmental channel, exact tracial-tail debit and the linear
+loss estimate; VI 523 supplies high-amplitude conditional score gain and
+seed compensation. VI 525 already covers correlated, unequal-weight
+tails with exact local entropy debit and a local source-decoder bound.
+VI 525.2 characterizes when benchmark transport holds, and VI 526 already
+shows score increase at zero debit. Consequently neither general
+correlated-tail erasure, negative signed loss, nor zero-debit score change
+is new here. In this equal-marginal tail VI 525's source bound is
+theta||U-S||_1/(2n), generally linear in epsilon||A-B||. It does not
+provide (7)'s uniform QUADRATIC witness/debit control near A=B.
+
+The approved earlier tracial proof adds a specific finite-amplitude
+quadratic witness estimate for the inherited balanced expander involution:
+ ell<=theta(44/61)epsilon^2,
+ F_{c,T}-F_c>=(7/61)theta epsilon^2 for c>=6,
+under its different likelihood hypotheses alpha,beta>=1/4, g>=1 and
+0<epsilon<=1/32. I confirm the signed-block proof, exact debit
+theta d(epsilon), constants and the earlier audit's assessment. In
+particular d(epsilon)>epsilon^2/2 for epsilon>0 supplies the earlier
+audit's one-sentence clarification of the printed strict score bound.
+Its all-small-cap SOURCE obstruction and controlled-twist quantifiers
+remain credited to IV 367–368; no new expander existence is established.
+
+The coherent theorem adds arbitrary bounded Hermitian source/reference
+perturbations in every finite n, a computed signed trace deficit from
+the reference root, and the uniform loss-to-actual-debit estimate (7).
+Its likelihood condition for coefficient-six gain is more restrictive
+than the earlier tracial theorem's. In particular the earlier rational
+example alpha=beta=1/2 has C_*(0)=1 and does not satisfy this coherent
+surplus criterion. Present the two results as complementary statements;
+the coherent result does not subsume the full earlier tracial theorem.
+No general all-encoder source obstruction for arbitrary coherent B is
+proved or needed by the coherent result.
+
+XXII 1178 is the explicitly credited VI 491 block specialization;
+1179–1180 already combines block defects, actual debit and correlated
+erasure. XXII 1182 uses weighted amplitude stability under pinching,
+which would give a coarse reference-error term here, not (7)'s uniform
+control as A-B vanishes at fixed coherent B. XXII 1185–1189 is the
+four-outcome collapsing filtered expander-tail codec, with tracial
+environmental reference, four-valued dominant block, source-recovery
+and tensor-window bounds. Its small parameter is a retained population
+q tending to zero. Here the normalized retained tail population stays
+1/2, there is one flag, arbitrary n and perturbations are permitted, and
+the new estimate pays the signed residual loss. These are different
+claims. The inspected Schur/coherence/Hessian sections do not already
+state this finite-amplitude C_* theorem. Hessian integration itself has
+antecedents, including VI 514 and XXII 1188; it is not a new method.
+
+The unbounded supplied head r, reducing split, common centered tracial
+marginal, small perturbations and quantitative ACTUAL likelihood bounds
+remain substantive. No cap k(eta) for arbitrary strict inputs, arbitrary
+cross-summand reference coherence, existence/exclusion of above-six seeds,
+new collective decoder theorem or solution of C(2)=6 follows. XXII Open
+hypothesis 1183.1 and Base Open Problem 8.1 remain outstanding.
+
+8. Verification, deliverables and handling
+
+python3 -B checks.py completed with status passed. It independently
+checked 139 finite physical configurations (n=1,2,3,5,8, multiple
+likelihoods, equal/unequal/nearly equal perturbations, complex correlated
+heads, noncommuting P,Q and singular supported heads), 25 generic signed
+block-lemma cases, and two author full-matrix fixtures. The maximum
+signed trace identity error was 3.91e-14. The physical channel, both
+actual marginals, recomputed roots/returns, debit, variational factors,
+loss bound, surplus inequality and positive output gap all passed.
+
+At 100-digit precision the separate coalescence checks used
+A_t=(1-t)B+t(Z tensor Z), fixed B=X tensor Z, and also
+A_t=t(Z tensor Z), B_t=t(X tensor Z), through t=10^(-16) and t=0.
+The first has negative signed loss near the common coherent endpoint;
+the second has positive quadratic loss and debit tending together to
+zero. The exact A=B debit is zero, with numerical cancellation discarded
+only after checking its roundoff. These are corroborating finite
+calculations, not directed interval certificates or proofs by sampling.
+The all-n reasoning is sections 2–5 above.
+
+Deliverables: audit.txt, readiness-brief.txt, checks.py and
+checks-output.json in the authorized persistent audit directory; the
+required result.json and completion.sentinel are in the runner attempt
+directory. No manuscript, candidate proof, Git state, external application
+or publication state was changed. No worktree, build, download, Pro call
+or delegate was used. No disposable cache or temporary tree was created;
+the small review and runner artifacts are intentionally retained as
+requested evidence. Owner retains publication authority.

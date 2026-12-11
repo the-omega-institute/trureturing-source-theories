@@ -1,0 +1,112 @@
+{
+  "files": [
+    {
+      "path": "append.txt",
+      "bytes": 20051,
+      "sha256": "d953af71ebb9da092e9669a5586871a518b76edc72a15e373aa38277d34d82cd"
+    },
+    {
+      "path": "audited-inputs/petz-coherent-paid-erasure/proof.txt",
+      "bytes": 5398,
+      "sha256": "5a4682ec5fb0c0bded8270bce57205459630191a69de1d38d53eff19c9abdb94"
+    },
+    {
+      "path": "audited-inputs/petz-coherent-paid-erasure/sharp-ratio.txt",
+      "bytes": 2963,
+      "sha256": "cd1a1dcced45ba771c0111274717e61426f643cff2fa4b11d7a521ca4d817ef6"
+    },
+    {
+      "path": "audited-inputs/petz-coherent-paid-erasure-audit/audit.txt",
+      "bytes": 20495,
+      "sha256": "918080b9a83bfbb2e336e994c57e8f9a969726ced210cccce9919ce929087901"
+    },
+    {
+      "path": "audited-inputs/petz-coherent-paid-erasure-audit/checks-output.json",
+      "bytes": 79391,
+      "sha256": "83dc9ff89a05562970bced959c324f3fe47cfb21ad5ef782891d272d812831d0"
+    },
+    {
+      "path": "audited-inputs/petz-coherent-paid-erasure-audit/checks.py",
+      "bytes": 14459,
+      "sha256": "5d0b3f498232f02073d6c12bc472663445046be90064af7e371f464846c3287d"
+    },
+    {
+      "path": "audited-inputs/petz-coherent-paid-erasure-audit/readiness-brief.txt",
+      "bytes": 3896,
+      "sha256": "5dfdadddc66d7ae91c416b4d6abcef576448d4eb099781b80a8d8b522368e72b"
+    },
+    {
+      "path": "audited-inputs/petz-score-witness-budget/proof.txt",
+      "bytes": 24561,
+      "sha256": "12c97a343f13e94de9c7a0c24ca964f50126b960a715766f87e8f055bfb31ad0"
+    },
+    {
+      "path": "audited-inputs/petz-score-witness-budget/replay-output.json",
+      "bytes": 14697,
+      "sha256": "f751120ed59d9f519c736a0a9e4341e8cefe1cd29ba604f30375c70d598daf62"
+    },
+    {
+      "path": "audited-inputs/petz-score-witness-budget/replay.py",
+      "bytes": 6385,
+      "sha256": "5c2da512877e8b40751e200e2187a5810b2f56bfac4fa1fcb9cc07ccb8cf10af"
+    },
+    {
+      "path": "audited-inputs/petz-score-witness-budget/source-evidence.json",
+      "bytes": 3194,
+      "sha256": "7b1113f88b0aed8c189c3d5d982d78b9e6f875ec6572bf12e48452ea4e6680ce"
+    },
+    {
+      "path": "audited-inputs/petz-score-witness-budget-audit/audit.txt",
+      "bytes": 19373,
+      "sha256": "ff40459603298dc20d15206422946be36a84841cf845bf2e79857f133731bfab"
+    },
+    {
+      "path": "audited-inputs/petz-score-witness-budget-audit/checks-output.json",
+      "bytes": 11732,
+      "sha256": "9e95c38bdcc6d993dd3b737c33a4d8bc3ebf0ad0831128751fb78c045f2f0e8e"
+    },
+    {
+      "path": "audited-inputs/petz-score-witness-budget-audit/checks.py",
+      "bytes": 14290,
+      "sha256": "b7cc32bfe2c07b7bc7c63ef6cf1860790634859a63b4705df1fb5ec542f462ca"
+    },
+    {
+      "path": "audited-inputs/petz-theory-publication/delivery-receipt.json",
+      "bytes": 12006,
+      "sha256": "657d783c7a9fd325eb868a0a0241d2c9c0b201f293b31bf54d6cb3653b400646"
+    },
+    {
+      "path": "handoff.txt",
+      "bytes": 3691,
+      "sha256": "b60c8f7fdc8172c14c1662fc635e77bb43442b6835aebae74f7a117b6aabe1b5"
+    },
+    {
+      "path": "proof-packet.txt",
+      "bytes": 6664,
+      "sha256": "ef92d7ef4d9a6cd09cd711173fb57822624943313b3ffc665a295f539dee801d"
+    },
+    {
+      "path": "publication-envelope.json",
+      "bytes": 10726,
+      "sha256": "0e152c04ed6a0e1017bad56be46848284a0b23c71a31ad1d359b1193a05bcb51"
+    },
+    {
+      "path": "replay-output.json",
+      "bytes": 12116,
+      "sha256": "4e4f550c5352c1746cb96d99c51dec0aeaa16682b429652e6ae10af85ed178da"
+    },
+    {
+      "path": "replay-stdlib.py",
+      "bytes": 13087,
+      "sha256": "610872b2a2fbb4486f06e4f632b710769563985641c4f6ab093e9ac903186fcf"
+    },
+    {
+      "path": "replay.py",
+      "bytes": 18621,
+      "sha256": "44fd0eec7e7f7a22efbc2c20e3c2a1b088d933c25854a14d703e174e6cfc025b"
+    }
+  ],
+  "source_pin": "108d29641ac1d238cd89029acfcb62ea00e6d085",
+  "prepared_pin": "aca843a789e4e279346b38c349f39ba24a06f3fd",
+  "scope": "ordinary mathematics; no Lean/kernel/frozen coverage"
+}

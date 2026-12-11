@@ -1,0 +1,344 @@
+{
+  "status": "passed",
+  "source": {
+    "pin": "aca843a789e4e279346b38c349f39ba24a06f3fd",
+    "source_id": "ordinary-petz-marginal-noise-and-boundary-testing-continuation-xxii",
+    "source_path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XXII.md",
+    "source_blobs": [
+      {
+        "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md",
+        "git_blob_sha1": "6c8d25156cd0c2c930c65faae59dc0e7cdcf6dec",
+        "bytes": 481627,
+        "lines": 4920,
+        "sha256": "62dc6d586d3401efda8804165990de1eb2cf9bd31974cad63f6af8d4b57b5de8"
+      },
+      {
+        "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_IV.md",
+        "git_blob_sha1": "6f10bc3e22f981e3d9092358e7a10148dfd288f7",
+        "bytes": 354411,
+        "lines": 4844,
+        "sha256": "c1aef273c43136d3e1515c66bd0a7daf571b7e05b7ba8abe5b84c0991305adb1"
+      },
+      {
+        "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_VI.md",
+        "git_blob_sha1": "e563885be4a455146d31b230d89bd0dd2807ffc7",
+        "bytes": 287221,
+        "lines": 4645,
+        "sha256": "86dc0efdaf4791c5658b3b4b0224ef6352e0eb61d0d88a4528032ca54042dac8"
+      },
+      {
+        "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XXII.md",
+        "git_blob_sha1": "515ac941c68394f717c8f7a1d9c3cadeb80886bd",
+        "bytes": 223684,
+        "lines": 3957,
+        "sha256": "a44da008da0f5328f5853e31888952f1c4dc6d8a3b69c38e8007b3c78ebaa265"
+      },
+      {
+        "path": "AGENTS.md",
+        "git_blob_sha1": "79ccfcddb460b4be4beb49a3689730bec66de40d",
+        "bytes": 566,
+        "lines": 5,
+        "sha256": "7cdca83b3675b8f2dde9e21f1bdbebd8f6bf072945e812b373de2672c62b4d0f"
+      },
+      {
+        "path": "skills/theory-volume-template/SKILL.md",
+        "git_blob_sha1": "5b5d7b02ae0065c773c58d8dc74e3e038002e88e",
+        "bytes": 11083,
+        "lines": 177,
+        "sha256": "bfe72fd7fcdc2b0d086bf91dedc7e3982f228169fda36de43d8addf0de081dbe"
+      },
+      {
+        "path": "skills/theory-volume-template/APPEND.md",
+        "git_blob_sha1": "9a01d6cc526aa46e1fb8c01050ccd02049d08049",
+        "bytes": 2810,
+        "lines": 59,
+        "sha256": "877b0871a06af1a5a5ab69c833ff3615454414685f13b746a4c6139331a06336"
+      },
+      {
+        "path": "scripts/theory_capacity.py",
+        "git_blob_sha1": "98207886f1acd010fbaadd69eac4366955f28d8d",
+        "bytes": 1628,
+        "lines": 46,
+        "sha256": "7a39074f363b1b5cc72158d668a7206e3b0cf18ea026fb7cea80924a4b676442"
+      },
+      {
+        "path": "Meta/Digestion/backfill/ordinary-petz-marginal-noise-and-boundary-testing-continuation-xxii/source.toml",
+        "git_blob_sha1": "029e26fc62e6140c91189b85fdd025ac8e0b5fdc",
+        "bytes": 268,
+        "lines": 5,
+        "sha256": "9c2a1f9a234e9b0f57cd0002a7ad894ff50bcb5381d6d07c96283764ef8e97d7"
+      }
+    ],
+    "prior": {
+      "bytes": 223684,
+      "lines": 3957,
+      "sha256": "a44da008da0f5328f5853e31888952f1c4dc6d8a3b69c38e8007b3c78ebaa265"
+    },
+    "append": {
+      "bytes": 20051,
+      "lines": 444,
+      "sha256": "d953af71ebb9da092e9669a5586871a518b76edc72a15e373aa38277d34d82cd"
+    },
+    "combined": {
+      "bytes": 243736,
+      "lines": 4402,
+      "sha256": "a83ef615a412eda969e25724f7cc4b810e75c38cf1d079090a67e05df410d815"
+    },
+    "separator_hex": "0a",
+    "sections": [
+      1190,
+      1191,
+      1192,
+      1193
+    ],
+    "capacity_limit": 5000,
+    "capacity_remaining_lines": 598,
+    "prior_bytes_preserved": true,
+    "prior_anchor_still_body_free": true,
+    "native_intake_or_atom_comparison_run": false,
+    "reviewed_inputs": [
+      {
+        "path": "petz-score-witness-budget/proof.txt",
+        "bytes": 24561,
+        "lines": 507,
+        "sha256": "12c97a343f13e94de9c7a0c24ca964f50126b960a715766f87e8f055bfb31ad0"
+      },
+      {
+        "path": "petz-score-witness-budget/source-evidence.json",
+        "bytes": 3194,
+        "lines": 84,
+        "sha256": "7b1113f88b0aed8c189c3d5d982d78b9e6f875ec6572bf12e48452ea4e6680ce"
+      },
+      {
+        "path": "petz-score-witness-budget/replay.py",
+        "bytes": 6385,
+        "lines": 164,
+        "sha256": "5c2da512877e8b40751e200e2187a5810b2f56bfac4fa1fcb9cc07ccb8cf10af"
+      },
+      {
+        "path": "petz-score-witness-budget/replay-output.json",
+        "bytes": 14697,
+        "lines": 447,
+        "sha256": "f751120ed59d9f519c736a0a9e4341e8cefe1cd29ba604f30375c70d598daf62"
+      },
+      {
+        "path": "petz-score-witness-budget-audit/audit.txt",
+        "bytes": 19373,
+        "lines": 360,
+        "sha256": "ff40459603298dc20d15206422946be36a84841cf845bf2e79857f133731bfab"
+      },
+      {
+        "path": "petz-score-witness-budget-audit/checks.py",
+        "bytes": 14290,
+        "lines": 314,
+        "sha256": "b7cc32bfe2c07b7bc7c63ef6cf1860790634859a63b4705df1fb5ec542f462ca"
+      },
+      {
+        "path": "petz-score-witness-budget-audit/checks-output.json",
+        "bytes": 11732,
+        "lines": 378,
+        "sha256": "9e95c38bdcc6d993dd3b737c33a4d8bc3ebf0ad0831128751fb78c045f2f0e8e"
+      },
+      {
+        "path": "petz-coherent-paid-erasure/proof.txt",
+        "bytes": 5398,
+        "lines": 94,
+        "sha256": "5a4682ec5fb0c0bded8270bce57205459630191a69de1d38d53eff19c9abdb94"
+      },
+      {
+        "path": "petz-coherent-paid-erasure/sharp-ratio.txt",
+        "bytes": 2963,
+        "lines": 54,
+        "sha256": "cd1a1dcced45ba771c0111274717e61426f643cff2fa4b11d7a521ca4d817ef6"
+      },
+      {
+        "path": "petz-coherent-paid-erasure-audit/audit.txt",
+        "bytes": 20495,
+        "lines": 387,
+        "sha256": "918080b9a83bfbb2e336e994c57e8f9a969726ced210cccce9919ce929087901"
+      },
+      {
+        "path": "petz-coherent-paid-erasure-audit/readiness-brief.txt",
+        "bytes": 3896,
+        "lines": 67,
+        "sha256": "5dfdadddc66d7ae91c416b4d6abcef576448d4eb099781b80a8d8b522368e72b"
+      },
+      {
+        "path": "petz-coherent-paid-erasure-audit/checks.py",
+        "bytes": 14459,
+        "lines": 362,
+        "sha256": "5d0b3f498232f02073d6c12bc472663445046be90064af7e371f464846c3287d"
+      },
+      {
+        "path": "petz-coherent-paid-erasure-audit/checks-output.json",
+        "bytes": 79391,
+        "lines": 2574,
+        "sha256": "83dc9ff89a05562970bced959c324f3fe47cfb21ad5ef782891d272d812831d0"
+      },
+      {
+        "path": "petz-theory-publication/delivery-receipt.json",
+        "bytes": 12006,
+        "lines": 264,
+        "sha256": "657d783c7a9fd325eb868a0a0241d2c9c0b201f293b31bf54d6cb3653b400646"
+      }
+    ],
+    "request_target": {
+      "repository": "the-omega-institute/trureturing-requests",
+      "number": 1751,
+      "url": "https://github.com/the-omega-institute/trureturing-requests/issues/1751",
+      "antecedent_comment_url": "https://github.com/the-omega-institute/trureturing-requests/issues/1751#issuecomment-7627425827"
+    }
+  },
+  "exact_algebra": {
+    "status": "passed",
+    "block_size": 4,
+    "sharp_ratio": "(alpha + beta)/(2*alpha*beta)",
+    "checks": [
+      "exact block multiplication and centered involution",
+      "exact spectral square",
+      "strict quadratic optimization",
+      "norm and entropy Taylor coefficients",
+      "physical full marginal/likelihood realization",
+      "rational finite-amplitude reserves"
+    ],
+    "qualification": "Symbolic identities plus the analytic sign/limit arguments in append.txt; no formal kernel proof"
+  },
+  "physical_replays": {
+    "status": "passed",
+    "configurations": 7,
+    "fixtures": [
+      {
+        "kind": "tracial",
+        "head": "plain",
+        "r": 1,
+        "n": 4,
+        "alpha": 0.5000000000000001,
+        "beta": 0.4999999999999998,
+        "noncommuting_PQ": false,
+        "loss": 6.714575849468829e-05,
+        "debit": 4.883607539166168e-05,
+        "output_gap": 0.016284847410924702,
+        "benchmark_drift": 0.0,
+        "debit_exactly_zero": false,
+        "surplus_gain": 0.00027958279209814793,
+        "input_score": 0.6130542243359024,
+        "output_score": 0.6140677740272523
+      },
+      {
+        "kind": "tracial",
+        "head": "singular",
+        "r": 2,
+        "n": 4,
+        "alpha": 0.7489623500260445,
+        "beta": 1.4938398065431437,
+        "noncommuting_PQ": true,
+        "loss": 3.0653683533998777e-06,
+        "debit": 5.0000833363705866e-06,
+        "output_gap": 0.07107179193475444,
+        "benchmark_drift": 8.093643499383479e-16,
+        "debit_exactly_zero": false,
+        "surplus_gain": 2.8608937301624615e-05,
+        "input_score": 0.7248669279773471,
+        "output_score": 0.7248983445530417
+      },
+      {
+        "kind": "coherent",
+        "head": "plain",
+        "r": 1,
+        "n": 2,
+        "alpha": 0.75,
+        "beta": 1.5000000000000004,
+        "noncommuting_PQ": false,
+        "loss": 2.778407411474504e-06,
+        "debit": 1.0000333353299418e-05,
+        "output_gap": 0.06982104636832287,
+        "benchmark_drift": 5.625140632075851e-06,
+        "debit_exactly_zero": false,
+        "surplus_gain": 5.8751709065080204e-05,
+        "input_score": 0.7249819769612509,
+        "output_score": 0.7250679076469411
+      },
+      {
+        "kind": "coherent",
+        "head": "correlated",
+        "r": 2,
+        "n": 3,
+        "alpha": 0.7489623500260443,
+        "beta": 1.4938398065431437,
+        "noncommuting_PQ": true,
+        "loss": 1.7231144517348973e-06,
+        "debit": 4.308269519026631e-06,
+        "output_gap": 0.07107179193475521,
+        "benchmark_drift": 9.522230236223928e-07,
+        "debit_exactly_zero": false,
+        "surplus_gain": 2.503685675941253e-05,
+        "input_score": 0.7825576899337326,
+        "output_score": 0.7825936916865803
+      },
+      {
+        "kind": "coherent",
+        "head": "singular",
+        "r": 2,
+        "n": 2,
+        "alpha": 0.7489623500260445,
+        "beta": 1.4938398065431437,
+        "noncommuting_PQ": true,
+        "loss": 2.70298871557495e-06,
+        "debit": 5.525120608917966e-06,
+        "output_gap": 0.07107179193475432,
+        "benchmark_drift": 2.2371809032183535e-06,
+        "debit_exactly_zero": false,
+        "surplus_gain": 3.192366873423086e-05,
+        "input_score": 0.7248592590053771,
+        "output_score": 0.7248983445530408
+      },
+      {
+        "kind": "equal",
+        "head": "plain",
+        "r": 1,
+        "n": 2,
+        "alpha": 0.75,
+        "beta": 1.5000000000000004,
+        "noncommuting_PQ": false,
+        "loss": -1.0384468790702872e-06,
+        "debit": -4.440892098500626e-16,
+        "output_gap": 0.06982104636832287,
+        "benchmark_drift": 1.3369875384833045e-06,
+        "debit_exactly_zero": true,
+        "surplus_gain": 4.6730001454498016e-07,
+        "input_score": 0.7250612148223381,
+        "output_score": 0.7250679076469403
+      },
+      {
+        "kind": "near_equal",
+        "head": "correlated",
+        "r": 2,
+        "n": 2,
+        "alpha": 0.7489623500260443,
+        "beta": 1.4938398065431437,
+        "noncommuting_PQ": true,
+        "loss": -1.4402900154475429e-06,
+        "debit": 7.416289804496046e-14,
+        "output_gap": 0.07107179193475566,
+        "benchmark_drift": 1.6253688820508964e-06,
+        "debit_exactly_zero": false,
+        "surplus_gain": 6.793533294177645e-07,
+        "input_score": 0.7825841330005785,
+        "output_score": 0.7825936916865773
+      }
+    ],
+    "qualification": "Floating-point corroboration, not directed intervals or an all-size proof; no expander gap certified. At A=B the exact debit is zero; its raw floating result records roundoff."
+  },
+  "replay_script": {
+    "bytes": 18621,
+    "lines": 339,
+    "sha256": "44fd0eec7e7f7a22efbc2c20e3c2a1b088d933c25854a14d703e174e6cfc025b"
+  },
+  "versions": {
+    "numpy": "2.0.2",
+    "sympy": "1.14.0"
+  },
+  "writes_by_script": 0,
+  "native_capacity_command_run": false,
+  "note": "Pinned capacity predicate checked on exact in-memory append; no Git object/index mutation"
+}
