@@ -1,0 +1,81 @@
+**Corollary 498.3 (exact compact criterion; unchanged physical clock).**
+For $q=e^{-E}$, the original all-state inequality at each fixed parameter
+tuple is equivalent to $\Phi_s\ge0$ on
+
+$$
+\mathcal C_q=\{\rho\succeq0:\operatorname{Tr}\rho=1,\
+\lambda_{\min}(\rho)/\lambda_{\max}(\rho)\ge q\}.
+\tag{498.11}
+$$
+
+If this compact check has equality exactly at $D$, the only nonzero equality
+inputs are $X=cI$, $c>0$, and every nonzero singular input is strictly
+positive. Indeed every negative global minimum, and every zero under
+nonnegativity, is a global minimizer and hence lies in $\mathcal C_q$;
+whole-kernel descent excludes singular zeros. This supplies a reduction,
+not the missing compact sign certificate.
+
+The norm remains $N_p(X)=\|D^{1/(2p)}XD^{1/(2p)}\|_p$ and the clock remains
+
+$$
+B_p(\beta)=\frac{\sinh((1-1/p)\beta/2)}{\sinh(\beta/(2p))},\quad
+B_p(0)=p-1,\qquad
+\tau(p,r,\beta)=\tfrac12\log\frac{B_r(\beta)}{B_p(\beta)},\quad 1<p\le r.
+\tag{498.12}
+$$
+
+In particular direct norm differentiation gives
+
+$$
+\left.\frac{d}{d\eta}\log N_{s+\eta}
+(e^{-\tau(s,s+\eta,\beta)L}X)\right|_{\eta=0}
+=-\frac{\Phi_s(\rho)}{s^2\alpha}.
+$$
+
+Certificates of (498.11) throughout an exponent interval would integrate to
+the original positive-input contraction on that interval. This append
+provides no new global sign or norm/time certificate.
+
+Jinsong Wu retains the original model and conjecture credit:
+[Wu v1, Remark 3.15 and (3.54)--(3.55)][wu498-wu]. The inherited
+[III.Theorem 80.2][wu498-III], [all-real Lemmas 3.1--3.2 and (15.2)][wu498-real],
+and [IX.Theorem 474.4][wu498-IX] supply native identification, cells, cap
+ordering and the tracial gap. Cubic Proposition 34.4/Corollary 34.5, the
+commuting counterpart in §39, and the separately prepared §497 retain their
+support-opening and minimizer-floor priority. No new tracial gap is claimed.
+The existing local theorem (all-real Theorem 15.1) and Wu's established
+tracial and crossing-exponent cases retain their prior scope.
+
+Production context: this preparation uses the theory-volume-template skill
+inside the runner's consensus-rnd:sshx isolated Codex CLI implementation
+envelope. The supplied December 11 author of the three
+wu-expanding-cuts files contributes the cut extension and eigenlabel Markov
+argument; the separate wu-many-mode-minimizer/proof.txt, §6, contributes
+the paired AM--GM derivative and its sharpened reward bound. The recorded
+independent auditor approved the basic Markov floor, not the subsequent
+paired note. This isolated implementation separately rederived
+(498.3)--(498.10) and checked loops and repeated spectra, then combined the
+two proofs serially. Supplementary checks passed in 80 exact rational
+coefficient cases and 300 native matrix cases across all 75 sign patterns
+through four modes, with complex frames and tied masses. These finite
+falsification checks support the analytic proof, not global sign or
+stationarity certification. No new delegation or Pro consultation occurred; model
+family independence of the supplied roles is not established. Exact input
+hashes and audit scope are recorded in the accompanying implementation
+result. These are ordinary analytic proofs, classified repo-derived, with
+no exhaustive external-priority, Lean/kernel, frozen or official acceptance
+claim.
+
+The first remaining gap is to prove sign and equality on the nonlocal
+portion of $\mathcal C_q$ for unrestricted complex densities and native
+signs; already the general two-CAR four-root interior remains open here.
+IX.§475 blocks the proposed unrestricted conditional induction and is not a
+premise of this proof. The floor locates a possible negative minimum; it
+does not determine its sign or resolve Wu's Conjecture 3.14.
+
+[wu498-pin]: https://github.com/the-omega-institute/trureturing-source-theories/blob/9b09f74bd7483c8c139af469d28445f55bd98b6e/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md
+[wu498-wu]: https://arxiv.org/html/2610.33686v1#S3.E54
+[wu498-III]: https://github.com/the-omega-institute/trureturing-source-theories/blob/9b09f74bd7483c8c139af469d28445f55bd98b6e/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md#80-signed-wick-generator-and-the-two-occupation-gauges
+[wu498-real]: https://github.com/the-omega-institute/trureturing-source-theories/blob/9b09f74bd7483c8c139af469d28445f55bd98b6e/docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md
+[wu498-IX]: https://github.com/the-omega-institute/trureturing-source-theories/blob/9b09f74bd7483c8c139af469d28445f55bd98b6e/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IX.md
+

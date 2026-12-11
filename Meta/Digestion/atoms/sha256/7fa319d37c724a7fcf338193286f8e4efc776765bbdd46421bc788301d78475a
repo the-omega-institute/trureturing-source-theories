@@ -1,0 +1,110 @@
+**Theorem 498.2 (paired Markov floor without an inverse-power penalty).**
+Fix $1<a\le s\le b<\infty$ and the parameters of Lemma 498.1. Put
+
+$$
+\begin{gathered}
+K_*=\max\{a^2/(a-1),b^2/(b-1)\},\quad
+\mathfrak M=m[K_*(1+t_B)/4+t_B]+\tfrac12\log d,\\
+t=\lceil2m\log(2d)\rceil,\quad A=2t,\quad
+B_0=1+\frac{\mathfrak M+1}{2mg_*},\quad E=2A\log(2eAB_0).
+\end{gathered}
+\tag{498.6}
+$$
+
+Every global minimizer of $\Phi_s$ over all complex densities is faithful and
+
+$$
+\lambda_{\min}(\rho)/\lambda_{\max}(\rho)\ge e^{-E},
+\qquad \lambda_{\min}(\rho)\ge e^{-E}/d.
+\tag{498.7}
+$$
+
+The same bounds hold for every faithful density stationary under all
+fixed-frame spectral variations. At fixed $a,b,B$, $E=O(m^2\log(m+1))$.
+There is no factor $1/\delta$, $\delta=\min(1/b,1-1/a)$, in (498.6);
+$K_*$ still depends on the exponent band. No endpoint or unbounded-field
+uniformity is asserted.
+
+Proof. We use the inherited native tracial gap one (IX.Theorem 474.4),
+in its exact Hilbert--Schmidt form
+
+$$
+\operatorname{Tr}(F L_{\mathrm{tr}}(F))
+\ge\|F-\operatorname{Tr}(F)I/d\|_{\mathrm{HS}}^2,\qquad
+L_{\mathrm{tr}}=\sum_j(K_{J_j}+K_{J_j^*}).
+\tag{498.8}
+$$
+
+It concerns these same signed jumps. It is not a nontracial mixing premise.
+For completeness, the inherited Pauli calculation is diagonal: if the
+$i$-th Pauli factor is $X$ or $Y$, the $i$-th summand contributes eigenvalue
+$1$; if it is $I$ or $Z$, it contributes $1-\chi_i$ or $1+\chi_i$,
+respectively, where $\chi_i\in\{-1,1\}$ is the parity sign from that jump's
+string. A word containing $X$ or $Y$ has total eigenvalue at least $1$;
+otherwise $\chi_i=1$ and each $Z$ contributes $2$. Only the identity has
+eigenvalue zero. This proves (498.8) for every sign pattern.
+In particular every proper nonzero support projection has a positive
+crossing to its whole kernel. Opening all zero roots to $\epsilon>0$
+in (498.3) therefore changes $\Phi_s$ by
+$-c_1\epsilon-c_2\epsilon^{s-1}
++o(\epsilon+\epsilon^{s-1})$ with $c_1,c_2>0$.
+Pure and normalization terms are $O(\epsilon^s)$, and the entropy term is
+$O(\epsilon^s|\log\epsilon|)$. This descends for every $s>1$.
+Continuity and compactness give a minimizer, and all minimizers are faithful.
+
+At any faithful spectral stationary density, rescale $p_{\max}=1$, set
+$\ell=\log(1/p_{\min})$, and keep a fixed complex eigenframe. Homogeneity
+allows every positive diagonal mass to vary, also at repeated spectra.
+Differentiating (498.3) gives exactly
+
+$$
+\partial_iR=R/T+\alpha[\log(T/p_i)-S]\le\mathfrak M+\ell/2.
+\tag{498.9}
+$$
+
+Define $W_{il}=\sum_j(w^j_{il}+w^j_{li})$, whose row sum is exactly $m$,
+including the loops twice. With $u_i=\sqrt{p_i}$, pair both derivatives
+of each incident cell using (498.5), and discard only nonnegative $q_j$
+derivatives. For every $i$ this gives
+
+$$
+g_*(Wu)_i\le u_i\partial_iR
+\le(\mathfrak M+\ell/2)u_i.
+\tag{498.10}
+$$
+
+All ratios, including those below one, and all loops are included here.
+The choice of frame at a repeated eigenvalue requires no differentiation
+of eigenvectors.
+
+For real $f_i$ and $F=\sum_i f_i|v_i\rangle\langle v_i|$, the exact Dirichlet identity is
+
+$$
+f^\top(mI-W)f=\operatorname{Tr}(F L_{\mathrm{tr}}(F))
+=\tfrac12\sum_{i,l}W_{il}(f_i-f_l)^2.
+$$
+
+Thus (498.8) makes $P=(I+W/m)/2$ a symmetric lazy stochastic matrix with
+mean-zero spectrum in $[0,1-1/(2m)]$. For the $t$ in (498.6),
+$\|P^t-\mathbf1\mathbf1^\top/d\|_2\le e^{-t/(2m)}\le1/(2d)$;
+in particular every entry of $P^t$ is at least $1/(2d)$.
+From (498.10),
+
+$$
+Pu\le C_\ell u,\qquad
+C_\ell=\tfrac12+\frac{\mathfrak M+\ell/2}{2mg_*}
+\le B_0(1+\ell).
+$$
+
+Positivity permits iteration. At an index minimizing $u$ one maximum
+entry is $1$, so
+$1/(2d)\le(P^tu)_i\le[B_0(1+\ell)]^t e^{-\ell/2}$.
+Since $\log(2d)\le t$, this implies
+$\ell\le A\log(eB_0(1+\ell))$.
+For $y=\ell/A$, $A\ge1$, use $1+Ay\le A(1+y)$ and
+$\log(1+y)\le\log2+y/2$ to obtain
+$y\le2\log(2eAB_0)$. This proves (498.7), since
+$\lambda_{\min}=p_{\min}/T$ and $T\le d$.
+Finally $t=\lceil2m(m+1)\log2\rceil$, $\mathfrak M=O(m)$ and
+$B_0=O(1)$ on fixed bands. The stated dimension order follows. $\square$
+
