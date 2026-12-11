@@ -1,0 +1,518 @@
+EXPLICIT PHYSICAL DESIGN AND CHANCE-BUDGET CONTINUATION OF THE SIGNED DOUBLE ROTOR
+2026-12-11. Ordinary mathematical proof with exact arithmetic replay.
+Fixed Theory SHA: 013b719c03379627d4afb6152c666f40ed6ed67f.
+
+1. RESULT, OBJECTS AND QUANTIFIERS
+
+The exact input is ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK_CONTINUATION_I,
+Sections 21--24, with the main manuscript's Definition 1.1 and completed-run
+policy convention (18.2)/(20.2). Preserve all those model quantifiers. This
+result extends the actual finite-row gap, not merely a limiting information
+clock or an equality-class feasibility separation.
+
+Put L=1+sqrt(2), g=4pi^2, kappa=8log(2)/(gL), B=327/100,
+b=B^2/(Llog(2)), c=sqrt(b), p=Phi(c/2), K=kappa L^-2,
+A=exp(-4pi^2 sqrt(2)) and w=A^2. The row index is exactly j=1.
+Let delta=10^-9. For each real s with |s|<=delta, choose the original
+noise-design parameter r_1=L exp(s). All other physical parameters just
+listed remain fixed. The original covariance (3), at j=1, becomes
+
+ xi^T Sigma_s xi = exp(s)L z^2 + exp(-s)L^-1 (z')^2,
+ z=(-L)(n-mL),  z'=L^-1(n-mL'),  L'=1-sqrt(2).                 (1)
+
+Thus this is an explicit interval of physically realizable noise designs
+in the ORIGINAL two-rotor experiment. It is not an interval of integer
+indices j. The chance-budget extension below also holds at s=0 with no
+physical-parameter change. This finite-row choice embeds in the permitted
+moving-tie family by taking r_j=L for j>=2, so it imposes no altered
+asymptotic design requirement on subsequent rows. A and w here are the original fixed row-1
+normalizations, not a claim that the perturbed experiment is at an exact
+two-mode tie. Writing both normalized mean bounds as mw is equivalent
+to requiring each unscaled mean number of acquisitions to be at most m.
+
+Denote the resulting independent and feedback risk infima by I_s,F_s.
+The unknown arm is fixed for the whole experiment, with equal prior.
+Each acquisition is decided before its fresh preparation. Once purchased,
+the impulse can use the actual first wrapped window. Stopping follows a
+completed run, permits zero acquisitions, and has finite mean separately
+in each arm. The independent seed is disclosed; in I_s it prescribes the
+ENTIRE infinite action sequence, while acquisition and decoding remain
+arbitrarily adaptive. In F_s actions may also use past records and the
+current actual first window. The four constraints, separately for h=0,1,
+are exactly
+
+ E_h(w tau)<=mw, E_h tau<infinity, P_h(W>0)<=alpha,
+ W=sum_{i<=tau}(x_i^2+2x_i Z_i), |x_i|<=c.                (2)
+
+Momentum, work, real lifts and future windows are latent. Every positive
+and negative impulse and every later cancellation remain in W. Both arms
+execute the impulse BEFORE the reset/continuation boundary rule; reset
+energy is outside this impulse-work account. No deterministic run cap,
+exponential stopping moment, or restriction to a first activation is
+imposed on competitors.
+
+THEOREM. For every |s|<=10^-9, every 0<m<=1, and every
+
+       (2499/2500) m p <= alpha <= 1,                     (3)
+
+there is a single admissible causal policy P with both means E_h tau=m
+and
+
+       I_s(mw,alpha)-r(P) > m A/60000.                   (4)
+
+Consequently I_s(mw,alpha)-F_s(mw,alpha)>m A/60000>0.
+The two actual work probabilities of P are equal to
+
+       min(alpha,m q_s),                               (5)
+
+where q_s is the exact physical one-impulse probability defined in (19)
+below and satisfies 0<q_s-p<10^-20. In particular all four constraints
+are attained with equality throughout
+
+ (2499/2500)mp <= alpha <= m q_s.                        (6)
+
+At s=0, the lower-budget extension from .99999mp to .9996mp multiplies
+the certified downward strip width by forty. Larger budgets are covered
+up to alpha=1; above m q_s the attaining comparison policy uses chance
+slack. There is no assertion that every constraint of the optimal F_s
+policy has a positive dual multiplier, or that this P is optimal.
+
+For alpha>=mp there is additionally the exact actual independent value
+
+       I_s(mw,alpha)=1/2-m rho_I(s),                     (7)
+
+where rho_I(s) is the full physical one-run constant-action improvement.
+For all alpha the converse I_s(mw,alpha)>=1/2-m rho_I(s) holds against
+the full class in (2), including rare arbitrarily long acquisition paths.
+At m=0 both inequality risks equal 1/2, so strictness requires m>0.
+
+2. PHYSICAL REALIZATION ON THE WHOLE INTERVAL
+
+At s=0 Section 24 proves lambda_min(Sigma_0)>.08 and K<.011.
+For every xi, (1) gives
+
+ exp(-delta) Sigma_0 <= Sigma_s <= exp(delta) Sigma_0      (8)
+
+in Loewner order. Since exp(-delta)>.99, lambda_min(Sigma_s)>.0792.
+Choose precisely c_0=log(2), sigma=1, beta=1/2, gamma=1/sqrt(K).
+The actual OU square integrals give K as specified and V/K=8log(2)-4<1.6.
+Therefore Gamma_s=Sigma_s-V I has minimum eigenvalue
+>.99(.08)-1.6(.011)=.0616>.06. The two conditional covariances are
+Sigma_s-K diag(1,0) and Sigma_s-K I, each with minimum eigenvalue
+>.99(.08)-.011>.06. The actual position-error construction of Definition
+1.1, with an independent nondegenerate E_0 and an initial Haar angle,
+realizes these matrices. Both physical arms and the exact regression on
+Z are retained. These are actual positive Gaussian covariances, not only
+a formally positive Fourier series.
+
+Let M_h^s(t,y;x) be their full normalized wrapped densities. The first
+marginal f_s(t)>0 is common to the arms and independent of x. For a Borel
+selector x(t), the exact selected density is M_h^s(t,y;x(t)); integrating
+in y returns f_s(t). No extra action likelihood is appended. The initial
+Haar readout is independent of lifts and momentum and adds no likelihood.
+
+3. SHARPER COMMON-ACTION UPPER ENVELOPE AT THE PINNED ROW
+
+First hold s=0. Use the exact unimodular frequency map
+
+ (m,n)=(a-2d,2a-5d), q=a^2+d^2, det=-1.
+
+Section 24's FULL Fourier expansion and error bound are
+
+ M_1^0(t,y;x)-M_0^0(t,y;0)=2A G_x(t,y)+R_x(t,y),
+ ||R_x||_infinity/(4A)<epsilon=10^-16,                    (9)
+ G_x=Re[a_0(x) exp(2pi i(t+2y))
+            +a_1(x) exp(2pi i(-2t-5y))],
+ a_0=u exp(-4pi i sqrt(K)x)-1,
+ a_1=v exp(10pi i sqrt(K)x)-1,
+ u=exp(-2gK), v=u^5.
+
+This is a uniform bound for ALL lattice points, t,y and allowed x,
+including substitution of a first-window controller. Thus Bayes or fixed
+signed-decoder improvements, divided by A, differ from their leading
+calculations by <epsilon. Haar integration here integrates the actual
+physical density, and does not replace the first-window distribution.
+
+Let lambda=|x|/c, h=4B sqrt(2)/L^2 and h_tilde=5h/2. Then
+
+ r(lambda)^2=1+u^2-2u cos(h lambda),
+ z(lambda)^2=1+v^2-2v cos(h_tilde lambda).
+
+Unimodularity makes the leading independent improvement equal to
+A Z(r,z), where
+
+ Z(r,z)=1/2 E|r cos(theta)+z cos(phi)|                     (10)
+
+for two independent uniform phases. This function is nondecreasing in
+both nonnegative magnitudes: the expectation is convex and even in each
+coefficient, hence nondecreasing on that coefficient's positive half-line.
+The SAME lambda appears in both magnitudes.
+
+The following 102 explicit upper envelopes cover every lambda in [0,1].
+
+ [0,.9]:      Z(r(.9),1+v).
+ [.9,.99]:    Z(1+u,z(.99)).
+ [i/10000,(i+1)/10000], i=9900,...,9999:
+               Z(r(i/10000),z((i+1)/10000)).              (11)
+
+Indeed .9h<pi, so r increases on the first interval. On [.9,1],
+2pi<.9 h_tilde<=lambda h_tilde<3pi, so z increases.
+Finally pi<.99h<=lambda h<2pi on [.99,1], so r decreases there.
+These inequalities, including the exact endpoints, are certified in
+check_extension.py by directed intervals, not approximate phase signs.
+
+For R>S>0 the positive scalar series is
+
+ Z(R,S)=(R/pi)[1+sum_{k>=1} c_k m_k (S/R)^(2k)],
+ c_k=binom(2k-2,k-1)/[4^(k-1)(2k)(2k-1)],
+ m_k=binom(2k,k)/4^k.                                   (12)
+
+It follows by integrating the first phase and expanding
+sqrt(1-z^2)+z arcsin(z). All coefficients are positive and <=1.
+The tail after k=60 is bounded by t^61/(1-t), t=(S/R)^2<1.
+The exact replay applies (12), including its tail, to rational upper
+magnitude endpoints for every envelope in (11), with a lower endpoint
+for pi. Each result is strictly <519758/10^6. Consequently
+
+       rho_I(0)/A < 519758/10^6 + epsilon.                (13)
+
+This improves the pinned .519802 bound without performing a floating
+optimization, without selecting independent actions in the two modes,
+and without assuming where the true constant-action maximum occurs.
+
+The passive branch also carries actual information. At x=0 its leading
+magnitudes are R=1-v>S=1-u>0. In (12), retain the first 12 positive terms,
+use rational LOWER endpoints for these magnitudes and an UPPER endpoint
+for pi. Monotonicity of Z and positivity of the omitted terms give the
+exact strict bound
+
+       rho_0(0)/A > 3367/10000 - epsilon.                (14)
+
+The replay's truncated lower value is greater than that displayed rational.
+No claim about a numerical passive optimizer is needed.
+
+Keep the exact feedback controller and finite decoder of Section 24:
+
+       x(t)=c sign(sin(4pi t)).                          (15)
+
+The values on the finitely many zeros are immaterial. The decoder is the
+original 1024 by 4096 cell decoder defined by (24.17)--(24.18), at scale
+2^110. Its original exact interval coefficient recipes are preserved
+unchanged in antecedent-24/author/check_exact.py. The portable antecedent
+was actually rerun here; all 4,194,304 integer cells were evaluated, its
+exit status was zero and stdout matched the original byte for byte.
+With gamma(0) its full physical attained improvement, it proves
+
+       gamma(0)/A > 519850/10^6 - epsilon.               (16)
+
+This is the improvement of a specific finite decoder under the actual
+feedback density, and need not equal the optimal feedback improvement.
+
+4. EXPLICIT UNIFORMITY IN THE PHYSICAL NOISE DESIGN
+
+We now control the full wrapped kernels before any action maximization.
+Let C=g mu/2=4pi^2 sqrt(2), so 55<C<60 and A=exp(-C)<10^-24.
+For z=a+dL^-1, z'=a-dL, mu=2sqrt(2), define
+
+ Q_s=exp(s)L z^2 + exp(-s)L^-1(z')^2,
+ Q_0=mu q, |partial_s Q_s|<=exp(delta)mu q,
+ Q_s>=exp(-delta)mu q.
+
+The exact Fourier coefficient at (a,d) is
+
+ exp(-g Q_s/2) exp(-h_arm gKmn)
+                 exp(-2pi i h_arm n sqrt(K)x),           (17)
+
+where h_arm is 0 or 1. This formula covers the entire lattice. Its shift
+and attenuation are independent of s. At q=1, mn=2 or 10, so the
+attenuation is at most 1 in either arm. Each of the four q=1 coefficient
+derivatives has absolute value at most
+
+ C exp(delta) A exp[C(1-exp(-delta))] <120 A,
+
+because 1-exp(-delta)<=delta and exp(61delta)<2. These four derivatives
+sum to <480A, uniformly in x,t,y.
+
+For all points, |mn|<=15q and gK<2/5. Hence
+exp(-h_arm gKmn)<=exp(6q)<1024^q. Also exp[C(1-exp(-delta))]<2.
+The sum of the q>=2 derivative bounds is therefore at most
+
+       120 sum_{q>=2} q (2048A)^q <2400(2048A)^2 < A.
+
+Here each lattice point is counted, rather than q being a shell index
+with multiplicity suppressed. To justify the middle bound, Section 24's
+lattice inequality sum_{a^2+d^2>=2}t^(a^2+d^2)<10t^2 for t<=.01,
+and q<=2^(q-1), imply
+sum_{a^2+d^2>=2} q t^q <=(1/2)sum_{a^2+d^2>=2}(2t)^q<20t^2
+when 2t<=.01. Take t=2048A; all these rational comparisons are replayed.
+Normal convergence of the derivative series follows from the same bound.
+Thus for both arms and every frozen allowed action,
+
+ ||M_h^s(.,.;x)-M_h^0(.,.;x)||_infinity <500 A |s|.       (18)
+
+The bound is uniform in the action and first window. It remains valid
+after evaluating the same Borel selector x(t), even though that selector
+is discontinuous. A fixed decoder improvement is one quarter of a signed
+density difference integral; a Bayes improvement is one quarter of its
+absolute integral. The L1 triangle inequality applied to (18) therefore
+bounds the change in gamma, rho_0, and rho_I by 250A|s|. For rho_I take
+the supremum AFTER the bound uniform in x. There is no coupling of an
+adaptive multirun work law or a surrogate experiment in this step.
+
+It follows on the entire closed interval that
+
+ rho_I(s)/A < D=519758/10^6+10^-16+250delta,
+ gamma(s)/A > G=519850/10^6-10^-16-250delta,
+ rho_0(s)/A > P=3367/10000-10^-16-250delta.               (18a)
+
+In particular G>P>0. The fixed decoder of (15)--(16), without retuning,
+is used throughout this physical interval.
+
+5. EXACT ACTUAL SIGNED-WORK CHANCE FOR THAT SAME CONTROLLER
+
+Let a=c/2, k=2pi sqrt(K), S_s=(Sigma_s)11 and
+v_s=2pi^2(S_s-K). The ORIGINAL common-arm joint law is exactly
+
+ phi(z) wrapped N(sqrt(K)z,S_s-K)(t) dz dt.
+
+The first-window/latent-momentum correlation is retained. For +c the
+mechanical impulse is positive exactly when Z>-a; for -c it is positive
+exactly when Z<a. With I(zeta)=integral_a^infinity sin(zeta z)phi(z)dz,
+the strict-positive-total-work probability for (15) is exactly
+
+ q_s = p+(4/pi) sum_{ell>=1, ell odd}
+                  exp(-4ell^2 v_s) I(2ell k)/ell.         (19)
+
+This follows from the absolutely convergent sine series of the signed
+Gaussian tail and
+integral sign(sin(4pi t)) sin(2pi nt)dt=2/(pi ell)
+for n=2ell with ell odd, and zero otherwise. It is the probability under
+the actual first-window law in both arms, not an independent-Haar or
+independent-normal work approximation. Since the attaining branch has
+one impulse, this is also its actual TOTAL-work event.
+
+The exact bounds of Section 24 persist because k,a are unchanged and
+v_s>20 throughout the interval. Indeed S_0=L^5+L^-5>80, so (8) gives
+S_s>.99(80), which more than suffices. Gaussian integration and
+sin(z)>=z-z^3/6 for z>=0 give
+
+ I(2k)>=2k phi(a)[1-4k^2(a^2+2)/6],
+ |I(2ell k)|<=2ell k phi(a).
+
+Use k^2<175/432 and a^2<106929/64000. The bracket is greater than or
+equal to 14377/1658880>1/128. All later odd harmonics, relative to the
+first exponential, have sum bounded by
+
+ exp(-32v_s)/(1-exp(-4v_s)) < 2^-32/(1-2^-4)<1/128.
+
+This proves q_s>p analytically. For an upper bound, k<1, phi(a)<1,
+pi>3 and v_s>20 give
+
+ 0<q_s-p<(8/3) 2^-80/(1-2^-80)<10^-20,
+       p/q_s>1-2*10^-20,                                (20)
+
+using p>1/2. These estimates do not subtract nearly equal floating-point
+probabilities. The exact real q_s in (19), not a rounded bound, will be
+the seed probability denominator.
+
+6. CONVERSE OVER EVERY INDEPENDENT INTEGRABLE STOPPING POLICY
+
+Here the proof is given explicitly so no finite-run example can replace
+the required quantifier. For two densities Q_0,Q_1 and prior pi, let
+b(pi)=min(pi,1-pi). The conditional expected decrement of posterior
+Bayes loss after this experiment is
+
+ 0<=b(pi)-integral min((1-pi)Q_0,pi Q_1)
+       <=min(pi,1-pi) TV(Q_0,Q_1)<=TV(Q_0,Q_1)/2.          (21)
+
+For pi<=1/2 the decrement equals
+integral[pi Q_1-(1-pi)Q_0]_+<=pi integral(Q_1-Q_0)_+;
+exchange arms for pi>=1/2. This proves (21).
+
+Condition on the disclosed seed of an independent schedule, which fixes
+its entire infinite action sequence. Extend after stopping by unused
+fresh runs, with that same sequence. At each history BEFORE a purchase,
+the next constant action is fixed. Its full fresh one-run TV/2 is at most
+rho_I(s). In particular it is not necessary to assert a bound rho_I(s)
+after conditioning on a selected first window. Inequality (21) for the
+full two-window experiment gives the needed bound directly. The initial
+Haar readout can only randomize independent choices and averages these
+same bounds. The first-window marginal is common and cannot update the
+arm posterior.
+
+Let G_i contain the seed and i completed records, pi_i the true stopped-
+record posterior in the extended stream and B_i=b(pi_i). As in the
+original finite-stratum likelihood (13.11)--(13.12), common action and
+stopping indicators cancel. Length is already part of the stopped record;
+there is no additional marginal-length likelihood. Let
+Delta_i=B_{i-1}-E_mix[B_i|G_{i-1}]. Then
+0<=Delta_i<=rho_I(s), and {tau>=i} belongs to G_{i-1}. For finite n,
+
+ 1/2-E_mix B_{tau wedge n}
+ =sum_{i<=n} E_mix[1_{tau>=i}Delta_i]
+ <=rho_I(s) E_mix(tau wedge n).
+
+Both original armwise means are finite, so tau is almost surely finite
+under each arm. Bounded convergence of B_{tau wedge n} and monotone
+convergence of the counts yield, for every decoder risk r,
+
+ 1/2-r <=rho_I(s)(E_0 tau+E_1 tau)/2 <=m rho_I(s).        (22)
+
+This conclusion is deduced from BOTH separate means; it does not replace
+them with a new constraint. Realized loss increments need not be positive.
+No exponential moment, deterministic truncation of a competitor, or
+optional stopping of an unbounded likelihood is used. This bound does
+not use the competitor's work at all and therefore includes ALL allowed
+later signed cancellations and arbitrary adaptive acquisition.
+
+The function of a constant action defining rho_I(s) is continuous, on
+a compact interval, by uniform Fourier convergence. A maximizer exists.
+Disclose a seed which purchases one run at that maximizer with probability
+m and otherwise stops at zero. It attains risk 1/2-m rho_I(s) and both
+means m. Its single nonzero constant action has positive-work probability
+Phi(|x|/2)<=p; at x=0 this chance is exactly zero. Thus it is feasible
+when alpha>=mp, proving the exact identity (7). Similarly the passive
+value is exactly 1/2-m rho_0(s) for all m in [0,1].
+
+7. MATCHING ACTUAL FEASIBILITY AND THE STRICT CERTIFICATE
+
+Set theta=min(alpha/q_s,m). Use a disclosed three-outcome seed:
+
+ probability theta:   purchase one run, use (15) and its fixed finite
+                      decoder from Section 24, then stop;
+ probability m-theta: purchase one passive run, use its actual Bayes
+                      decoder, then stop;
+ probability 1-m:     stop at zero and guess with error 1/2.             (23)
+
+All masses are nonnegative; every purchase is made before the fresh run.
+In each arm E_h tau=m. On the feedback branch the single impulse has
+actual work chance q_s. The passive and zero branches have W=0. Hence
+both work probabilities are theta q_s=min(alpha,m q_s), proving (5).
+When alpha<=m q_s all four original constraints are exact equalities.
+No work or momentum measurements are used in implementing (23).
+
+Let t=theta/m. In (3), (20) implies
+
+ t>=t_min=(2499/2500)(1-2*10^-20).
+
+The actual improvement of (23) is exactly
+
+ 1/2-r(P)=theta gamma(s)+(m-theta)rho_0(s).
+
+Combine (18a), G>P, and (22):
+
+ I_s(mw,alpha)-r(P)
+ >=m[t gamma(s)+(1-t)rho_0(s)-rho_I(s)]
+ >mA[tG+(1-t)P-D]
+ >=mA[t_min G+(1-t_min)P-D]
+ >mA/60000.                                             (24)
+
+The last inequality is an EXACT comparison of rational numbers, explicitly
+asserted in check_extension.py, with delta=1/10^9 and epsilon=1/10^16.
+Its left side exceeds .00001823; this decimal is explanatory only. It is not a numerical integration,
+simulation, or a claim of a computable floating-point Bayes optimizer.
+The available-feedback infimum is at most r(P), proving the theorem.
+For alpha>=mp, substitute the exact identity (7) in the first line;
+the comparison there is against an attained independent optimum.
+
+8. SHARP BOUNDARIES AND WHAT IS NOT INFERRED
+
+For the exact three-branch family (23), before capping theta at m,
+its improvement exceeds the universal opportunity upper envelope
+m rho_I(s) if and only if
+
+ alpha/(m q_s) > t_crit(s)
+       :=[rho_I(s)-rho_0(s)]/[gamma(s)-rho_0(s)].          (25)
+
+The denominator is positive: gamma(s)>rho_I(s)>=rho_0(s) follows
+from the certified bounds and the inclusion of passive constants among
+independent actions. Thus (25) is an exact threshold for THIS mixture
+versus that envelope. The proof gives
+
+ t_crit(s)<t_min<1.
+
+Below this sufficient comparison threshold there is no asserted equality
+of the original optimal values. Other controls, smaller amplitudes and
+multirun signed cancellations remain allowed and could improve them.
+In particular absence of a certificate by (24) is not a dominance theorem.
+
+There is a separate, SHARP equality-feasibility obstruction for the
+independent class, valid under arbitrary integrable stopping:
+
+       P_h(W>0)<=p E_h tau<=mp, h=0,1.                  (26)
+
+For each finite physical path,
+1_{W>0}<=sum_{i<=tau}1_{x_i^2+2x_i Z_i>0}, with every later cancellation
+included. At purchase, before the fresh momentum, the independent current
+action is fixed, and its positive contribution chance is <=p. Conditional
+expectation and Tonelli give (26) separately in the two arms. Constant
+cap kicks in a zero/one mixture of probability alpha/p attain both chances
+exactly whenever 0<=alpha<=mp. Thus both independent chance equalities
+are feasible IFF alpha<=mp. Since q_s>p, the actual feedback policy
+in (23) attains both means and both chance equalities on the nonempty
+additional interval mp<alpha<=m q_s, while independent exact equality is
+impossible there. The strict RISK comparison (24) already uses feasible
+chance-INEQUALITY competitors on both sides, so it is not an artificial
+comparison with an empty independent equality class.
+
+Section 23's larger feedback equality frontier remains exact:
+p_F(s)=p+(1/2) integral |d_s(t)|dt, where d_s is the actual signed
+conditional Gaussian tail density. The sign selector maximizing that
+tail, magnitude c, proves the feedback equality frontier alpha<=mp_F(s).
+The path union bound gives necessity for all stopping rules. Our controller
+need not attain p_F(s), and only q_s<=p_F(s) is used here.
+
+The new physical interval is around row INDEX 1. No conclusion about
+row 2 or a whole range of integer indices follows by continuity. The
+fixed-positive-U, j->infinity microscopic feedback problem of Sections
+21--22, alpha=O(A_j^2[1+log(1/A_j)]), and sharpness of its logarithm remain
+open. We have not weakened them, exchanged their quantifiers, or replaced
+their exact finite-row centering. Letting m decrease to zero does give an
+arbitrary joint vanishing-opportunity/chance family in the new finite-row
+region, including m smaller than every power of A. The gap is explicit
+but tiny, since A=A_1 is about 5.66*10^-25. No uniform-in-j or macroscopic
+gap, optimal full-feedback policy, Lean/kernel result, or official
+mathematical acceptance is claimed.
+
+9. PROVENANCE AND REPLAY
+
+The immutable source inputs are saved in inputs/, with exact bytes:
+main: SHA256 7a50409297df96e9097609f2e858666c8291cec61c14ff5a5366e50920619a91;
+continuation through Section 24 at the requested SHA:
+SHA256 383e0afbdb8590d608860e1737202e256aa492382ed8f616edaf4d26e2a06344.
+The prior continuation input abfa621b... in antecedent-24 is the OLDER
+Section-23-only input used to prove Section 24, not the current pin.
+Both are preserved and distinguished. The preserved author, portable
+adapter and original replay evidence retain their exact hashes.
+
+Run, with assertions enabled and one Python process at a time:
+ python3 -B antecedent-24/check_exact.py
+ python3 -B check_extension.py
+
+The first was run here and its stdout was checked byte for byte against
+the author's original; antecedent-executed.txt preserves that output.
+The second checks pinned source hashes, common-action envelope refinement,
+positive passive coefficient, exact physical interval constants, actual
+signed-work sine-tail bounds and final rational strict margin; its output
+is extension-output.txt. The second executes the preserved scalar interval
+functions and does not rerun the cell enumeration unnecessarily. The
+separate preserved independent replay was also rerun, exited zero, and
+matched its original stdout byte for byte, saved in
+antecedent-independent-executed.txt. The
+analytic arguments (18), (21)--(22) and (26), rather than finitely many
+probability examples, carry the continuum and arbitrary-stopping claims.
+
+The full original model is repo-derived, not a verbatim conjecture in a
+single external rotor paper: the main manuscript Section 6 explicitly
+traces its local reduction/OU/work notes and the geometry predecessor.
+The original source authorship and classical attribution remain intact.
+The cited external papers and their original/latest available versions
+were fetched through those citations and inspected; see source-provenance.txt,
+fetch metadata and source excerpts. These general antecedents do not
+supply this physical signed-work result. No literature-priority claim or
+settlement of a separately stated external conjecture is made.
+
+All writes, saved PDFs, input snapshots and proof/replay evidence are under
+the sole authorized research directory. Shared Theory was read-only at
+the exact pin. No Git mutation, worktree, remote write, Lean execution,
+other-owner CI, or parallel research process was used.

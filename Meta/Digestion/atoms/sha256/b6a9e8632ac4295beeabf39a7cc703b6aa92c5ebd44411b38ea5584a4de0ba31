@@ -1,0 +1,76 @@
+### 25.4. A full wrapped-profile perturbation before maximization
+
+In the same coordinates $z=a+d/L$, $z'=a-dL$. Set
+$\mu=2\sqrt2$ and $C=g\mu/2=4\pi^2\sqrt2$, so $55<C<60$ and
+$A=e^{-C}<10^{-24}$. The entire lattice satisfies
+
+$$
+Q_s=e^sLz^2+e^{-s}L^{-1}(z')^2,\quad Q_0=\mu q,
+\quad |\partial_sQ_s|\le e^\delta\mu q,
+\quad Q_s\ge e^{-\delta}\mu q.
+$$
+
+The exact Fourier coefficient in arm $h_{\rm arm}\in\{0,1\}$ is
+
+$$
+e^{-gQ_s/2}e^{-h_{\rm arm}gKm_{\rm lat}n}
+e^{-2\pi i h_{\rm arm}n\sqrt Kx}.
+\tag{25.14}
+$$
+
+The shift and arm attenuation are independent of $s$. At each of the
+four $q=1$ frequencies, $m_{\rm lat}n=2$ or $10$, so attenuation is
+at most one. Each coefficient derivative has magnitude at most
+$Ce^\delta A e^{C(1-e^{-\delta})}<120A$, because
+$1-e^{-\delta}\le\delta$ and $e^{61\delta}<2$.
+
+For every point, $|m_{\rm lat}n|\le15q$ and $gK<2/5$, whence
+$e^{-h_{\rm arm}gKm_{\rm lat}n}\le e^{6q}<1024^q$.
+Using $e^{C(1-e^{-\delta})}<2$ and $e^\delta<2$ bounds the
+sum of the $q\ge2$ derivatives by
+
+$$
+120\sum_{a^2+d^2\ge2}q(2048A)^q
+<2400(2048A)^2<A.
+$$
+
+Multiplicity is included in this lattice sum. To justify the middle
+inequality, (24.10) and $q\le2^{q-1}$ imply
+
+$$
+\sum_{a^2+d^2\ge2}qt^q
+\le\frac12\sum_{a^2+d^2\ge2}(2t)^q<20t^2
+\quad(2t\le.01).
+$$
+
+The same bound proves normal convergence of the derivative series.
+The full derivative is $<480A+A<500A$, uniformly in $x,t,y$. Integrating
+in $s$ gives on the whole closed interval
+
+$$
+\|M_h^s(\cdot,\cdot;x)-M_h^0(\cdot,\cdot;x)\|_\infty
+\le500A|s|.
+\tag{25.15}
+$$
+
+It is strict for $s\ne0$ and equals zero at $s=0$. Since the bound
+already holds for every action and first window, it remains valid at
+the same discontinuous Borel selector $x(t)$. The $L^1$ triangle
+inequality and the factor $1/4$ in an improvement bound the displacement
+of $\gamma,\rho_0,\rho_I$ by $250A|s|$. For $\rho_I$ take the
+supremum after the action-uniform bound. There is no coupling of an
+adaptive multirun work law in this step.
+
+Combining with (25.11)–(25.13), throughout the closed design interval,
+
+$$
+\begin{aligned}
+\rho_I(s)/A&<D:=519758/10^6+10^{-16}+250\delta,\\
+\gamma(s)/A&>G:=519850/10^6-10^{-16}-250\delta,\\
+\rho_0(s)/A&>P:=3367/10000-10^{-16}-250\delta.
+\end{aligned}
+\tag{25.16}
+$$
+
+In particular $G>D>P>0$. The fixed feedback decoder is not retuned.
+

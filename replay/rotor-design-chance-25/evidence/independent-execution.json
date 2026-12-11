@@ -1,0 +1,13 @@
+{
+  "command": [
+    "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "-B",
+    "independent_check.py"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 3.192303666,
+  "stdout_sha256": "1aade75a7cee00286456b2f5ba48bc3adde9d6c905325615edb1f630071a23e9",
+  "stderr_bytes": 0,
+  "assertions_enabled": true,
+  "threads": 1
+}

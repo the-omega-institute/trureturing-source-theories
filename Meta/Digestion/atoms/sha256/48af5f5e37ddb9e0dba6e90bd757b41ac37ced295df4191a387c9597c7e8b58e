@@ -1,0 +1,33 @@
+### 25.2. Actual Gaussian realization on the whole closed interval
+
+Equation (25.2) implies the Loewner bounds
+
+$$
+e^{-\delta}\Sigma_0\preceq\Sigma_s\preceq e^\delta\Sigma_0.
+\tag{25.7}
+$$
+
+Section 24 gives $\lambda_{\min}(\Sigma_0)>.08$ and $K<.011$.
+Since $e^{-\delta}\ge1-\delta>.99$, the least eigenvalue of $\Sigma_s$
+exceeds $.0792$. Choose $c_0=\log2$, $\sigma=1$, $\beta=1/2$ and
+$\gamma=1/\sqrt K$. The actual OU integrals (2) give precisely $K$ and
+$V/K=8\log2-4<1.6$. Therefore
+
+$$
+\lambda_{\min}(\Gamma_s)>.0792-1.6(.011)=.0616>.06,
+\qquad \Gamma_s=\Sigma_s-VI.
+$$
+
+The two conditional covariance matrices given the pre-impulse momentum,
+$\Sigma_s-K\operatorname{diag}(1,0)$ and $\Sigma_s-KI$, each have
+least eigenvalue greater than $.0792-.011>.06$. The independent position
+errors, nondegenerate $E_0$ and initial Haar angle in Definition 1.1
+realize these matrices. Thus both physical arms and the exact regression
+on $Z$ are retained, not merely a positive formal Fourier series.
+
+Let $M_h^s(t,y;x)$ be the full normalized wrapped densities. Their
+first marginal $f_s(t)>0$ is common to both arms and independent of $x$.
+For a Borel selector $x(t)$ the selected density is exactly
+$M_h^s(t,y;x(t))$: its $y$ integral is $f_s(t)$. No action likelihood is
+appended. The independent initial Haar readout adds no arm information.
+

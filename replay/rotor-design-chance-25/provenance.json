@@ -1,0 +1,24 @@
+{
+  "theory_sha": "013b719c03379627d4afb6152c666f40ed6ed67f",
+  "section": 25,
+  "source_id": "rotor-joint-rare-signed-work-feedback-continuation-i",
+  "manuscript_path": "docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK_CONTINUATION_I.md",
+  "append_sha256": "6f5168d4d62b4173715e214de84df90a18eef245ae54562a4783129a2c70c7b8",
+  "antecedent": "../rotor-physical-gap-24",
+  "endpoint_correction": "Original proof (18) requires <= at s=0; incorporated in (25.15).",
+  "payload_sha256": {
+    "audit.txt": "b15b2aa67ec8b2fea1972858673b7992e89f42c4ef1901da5fb63ebc2ff5b61c",
+    "proof-correction.diff": "a6ce529fd833705adadec32b35c126ccd7f568bfac7b9ca6d9411eb0f8db6f78",
+    "check_exact.py": "bcb16db9c584a83e5f7da9efab82d1fa62dfeacaf1bf6ceb069be3362360388a",
+    "readme.txt": "565c1ebaff648e2623b2da066b615a90ec790bb4bbea5431cb1db3c23bb08e0d",
+    "independent_check.py": "70d6bb9ec965138317e279969307b639ecc23522194565948b384d014d0f658f",
+    "evidence/independent-execution.json": "00e66afd9746e64d2d44ffd1c8c11edc0ced21fb4a6fe656337bb00af9071309",
+    "evidence/independent-stdout.json": "1aade75a7cee00286456b2f5ba48bc3adde9d6c905325615edb1f630071a23e9",
+    "evidence/audit-execution.json": "eaaaf9a02c5aa995d965f6c8eda3059cdafc7000a578eee560e1b0ae4bbaf6b5",
+    "evidence/audit-source-pin.json": "3b6d4edbdcecb8b115a71b6177fa860ef8490630fa84a1a41a4f6b848680ec6d",
+    "author/check-output.txt": "95ea49decb15fe267d4a3a561117ad7a87701687776e62d0c0fb6f733dced4a2",
+    "author/check_extension.py": "d2b68ed384cda69b03d85d8b4ff773fd4abb976eff4b24fd1059e4f3bd908e3c",
+    "author/proof.txt": "e31b81ee4d4bf94877c8b8ceaf623dbf785283ed53ad3b774914da886a2679e1",
+    "inputs/continuation-through-24.txt": "383e0afbdb8590d608860e1737202e256aa492382ed8f616edaf4d26e2a06344"
+  }
+}

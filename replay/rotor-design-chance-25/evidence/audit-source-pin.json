@@ -1,0 +1,26 @@
+{
+  "theory_sha": "013b719c03379627d4afb6152c666f40ed6ed67f",
+  "files": [
+    {
+      "path": "docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK.md",
+      "sha256": "7a50409297df96e9097609f2e858666c8291cec61c14ff5a5366e50920619a91",
+      "bytes": 221909
+    },
+    {
+      "path": "docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK_CONTINUATION_I.md",
+      "sha256": "383e0afbdb8590d608860e1737202e256aa492382ed8f616edaf4d26e2a06344",
+      "bytes": 184840
+    },
+    {
+      "path": "../rotor/proof.txt",
+      "sha256": "e31b81ee4d4bf94877c8b8ceaf623dbf785283ed53ad3b774914da886a2679e1",
+      "bytes": 24480
+    },
+    {
+      "path": "../rotor/check_extension.py",
+      "sha256": "d2b68ed384cda69b03d85d8b4ff773fd4abb976eff4b24fd1059e4f3bd908e3c",
+      "bytes": 5520
+    }
+  ],
+  "scope": "read-only git show at exact locally present pin; frozen non-Git input snapshots"
+}

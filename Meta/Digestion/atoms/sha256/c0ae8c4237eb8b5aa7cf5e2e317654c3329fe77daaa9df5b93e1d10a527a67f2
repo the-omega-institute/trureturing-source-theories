@@ -1,0 +1,98 @@
+### 25.3. Refined common-action envelopes and useful passive information
+
+At $s=0$ use precisely the unimodular map of (24.7),
+
+$$
+(m_{\rm lat},n)=(a-2d,2a-5d),\qquad q=a^2+d^2.
+$$
+
+Equations (24.8)–(24.11) give the full density difference
+$2AG_x+R_x$, uniformly in every allowed $x,t,y$, with
+$\|R_x\|_\infty/(4A)<\epsilon=10^{-16}$. Hence both a Bayes
+improvement and a fixed signed-decoder improvement, after division by
+$A$, differ from their leading calculations by less than $\epsilon$.
+This bound remains valid after substituting a first-window selector.
+
+Put $u=e^{-2gK}$, $v=u^5$, $h=4B\sqrt2/L^2$ and
+$\widetilde h=5h/2$. For the common argument $\lambda=|x|/c$, let
+
+$$
+r(\lambda)^2=1+u^2-2u\cos(h\lambda),\qquad
+z(\lambda)^2=1+v^2-2v\cos(\widetilde h\lambda).
+$$
+
+Unimodularity makes the leading constant-action improvement
+$A Z(r,z)$, where
+
+$$
+Z(R,S)=\frac12\mathbb E|R\cos\theta+S\cos\phi|
+\tag{25.8}
+$$
+
+for two independent uniform phases. It is nondecreasing in each
+nonnegative coefficient, since the expectation is convex and even in
+each coefficient. The following 102 envelopes cover every
+$\lambda\in[0,1]$:
+
+$$
+\begin{array}{c|c}
+[0,.9]&Z(r(.9),1+v)\\
+[.9,.99]&Z(1+u,z(.99))\\
+[i/10000,(i+1)/10000],\ 9900\le i\le9999
+ &Z(r(i/10000),z((i+1)/10000)).
+\end{array}
+\tag{25.9}
+$$
+
+Indeed $.9h<\pi$, so $r$ increases on $[0,.9]$.
+On $[.9,1]$, $2\pi<.9\widetilde h\le\lambda\widetilde h<3\pi$,
+so $z$ increases. Finally $\pi<.99h\le\lambda h<2\pi$ on $[.99,1]$,
+so $r$ decreases there. Directed intervals verify all these strict
+endpoint inequalities. No separate action is chosen for either mode.
+
+For $R>S>0$, integrating the first phase and expanding
+$\sqrt{1-\zeta^2}+\zeta\arcsin\zeta$ gives
+
+$$
+Z(R,S)=\frac R\pi\left[1+\sum_{k\ge1}c_k m_k(S/R)^{2k}\right],
+\quad
+c_k=\frac{\binom{2k-2}{k-1}}{4^{k-1}(2k)(2k-1)},\quad
+m_k=\frac{\binom{2k}{k}}{4^k}.
+\tag{25.10}
+$$
+
+All coefficients are positive and at most one. With $t=(S/R)^2<1$,
+the tail after term 60 is at most $t^{61}/(1-t)$. The exact checker
+uses upper magnitude endpoints and a lower $\pi$ endpoint. Each
+envelope is strictly less than $519758/10^6$, proving
+
+$$
+\frac{\rho_I(0)}A<\frac{519758}{10^6}+\epsilon.
+\tag{25.11}
+$$
+
+For the passive action the leading magnitudes are $R=1-v>S=1-u>0$.
+Retaining the first 12 positive terms of (25.10), using lower magnitude
+endpoints and an upper $\pi$ endpoint, gives a value greater than
+$3367/10000$. Monotonicity and the full wrapped error yield
+
+$$
+\frac{\rho_0(0)}A>\frac{3367}{10000}-\epsilon.
+\tag{25.12}
+$$
+
+Keep the same controller $x(t)=c\operatorname{sign}(\sin(4\pi t))$
+and the same $1024\times4096$ finite decoder (24.17)–(24.18), with
+the exact coefficient recipes at scale $2^{110}$. Values at the finitely
+many action zeros are immaterial. The unchanged §24 replay evaluates
+all $4,194,304$ integer cells and its exact cell correction. Thus, with
+$\gamma(0)$ this fixed decoder's full physical improvement,
+
+$$
+\frac{\gamma(0)}A>\frac{519850}{10^6}-\epsilon.
+\tag{25.13}
+$$
+
+This is an attained finite-decoder improvement, not a claim that the
+full-feedback optimizer is known.
+
