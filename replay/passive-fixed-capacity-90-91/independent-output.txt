@@ -1,0 +1,3 @@
+k=1 exact opening Jacobian determinant: 1400/29403
+k=1 exact massless Jacobian determinant: 40/3267
+PASS: 15 independent exact assertions; no floating point.

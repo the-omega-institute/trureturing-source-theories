@@ -1,0 +1,4 @@
+## 91. Positive-density cable replacement at exactly fixed total capacity
+
+This section converts the lower-bound competitors in §90 into genuine cable graphs with dynamic atomic capacities. The budget is now $k+1$ additional leaf cables. It is not a budget of $k$ rational visible poles: each added cable has distributed modes. Densities and conductivities are strictly positive in every constructed graph, but their lower bounds are not uniform as $s\to0$. Cable lengths may be fixed arbitrary positive numbers; the coefficients and atomic masses are free to vary. All original outside atoms and leads remain as in §90.
+

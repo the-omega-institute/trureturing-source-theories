@@ -1,0 +1,7 @@
+PASS: 78 exact assertions; no floating point.
+Rational witness: same capacity 3, spectra {1,4} and {1,2,4}.
+Three-shift alias: b0=2log(2), b=log(2), attachment capacity=2log(2).
+Common positive-shift symmetric raw temperatures: [85/279, 178157/1272711, 807683/10547669]
+Continuous mass deficit coefficient: gamma0*s^2; pole-free sharp p=2.
+Zero-ground reference: positive Hermite errors; pole-free p=3, count=1.
+Companion cable transfer: exact conormal extension and invertible load Jacobians.

@@ -1,0 +1,600 @@
+FIXED PHYSICAL CAPACITY DOES NOT REGULARIZE A VISIBLE-POLE BUDGET
+11 December 2026
+
+Read-only Theory pin: 334b046c5e1e16858903e8624921d4f1c949d094.
+Source: /Users/macstudio/omega/trureturing-source-theories/
+docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION_CONTINUATION_I.md,
+especially §§84–89, located through ../../goal.json. The author inputs in
+../../finite-petz-breadth-dec11/cable-length were also read. Published
+§88.7 already gives equal-capacity, equal-boundary-heat networks with extra
+invisible eigenvalues; that observation is not claimed as new here.
+
+The unresolved issue addressed here is quantitative: §85 permits arbitrary
+positive finite realizations, but its quadrature competitors do not as
+written have the reference's physical total heat capacity. Does prescribing
+that capacity improve its sharp length exponent or exact query count?
+
+Answer: for every visible-pole budget k >= 1, neither improves. An exact
+physical mass-realization theorem closes the gap, with at most k+1 internal
+states and exactly k visible poles. For k=0 the answer changes: the exponent
+is 1/2, with exactly two symmetric queries, if central mass may open. If
+central mass must remain zero, the capacity already fixes the length.
+For the optional zero-ground reference of §89.2, k>=1 again preserves the
+old rates and counts, while k=0 with free central mass has exponent 1/3
+but needs exactly ONE symmetric query under the capacity constraint.
+
+The model is the same HYBRID model as §§84–89: genuine positive-density
+metric heat cables, atomic capacities, and ideal finite thermal conductance
+edges in the lumped attachments. An ideal conductance is not replaced by a
+positive-density cable in Theorems 1–3. The companion transfer checked in
+6A below supplies genuine metric-graph PDE LOWER bounds, with a different
+model budget. No higher-dimensional boundary-PDE claim is made.
+Observations are actual positive-Laplace-shift
+temperatures of this heat system, not samples of an arbitrary function.
+
+
+1. EXACT PHYSICAL CAPACITY RANGE OF A FIXED EFFECTIVE LOAD
+
+Fix a canonical load
+  ell(x) = eta*x + gamma + sum_{j=1}^k c_j*x/(x+lambda_j),       (1)
+where gamma>0, eta>=0, and c_j,lambda_j>0, with distinct lambda_j.
+Set M_* = ell'(0) = eta + sum_j c_j/lambda_j.
+
+An internal state means a positive-mass lumped vertex. Capacity means its
+actual diagonal mass, not a residue or a mass-normalized coordinate norm.
+All existing internal vertices and the hub have strictly positive grounds;
+eta=0 is a massless temperature junction, not a zero-mass state. The
+attachment is connected to the hub by positive conductances.
+
+THEOREM 1. For k>=1 the exact set of total physical attachment capacities
+realizing (1) in this class is
+                         (M_*, infinity).                    (2)
+Every M in (2) is realized by a star with k+1 positive-mass leaves, all
+conductances and grounds strictly positive, and hub mass exactly eta.
+There are exactly k visible internal modes and one invisible mode. Thus
+fixed visible order and fixed complete hub response give no finite upper
+bound on physical capacity. The one-extra-state allowance is sharp as a
+uniform guarantee: at k=1 some capacities require two internal states.
+
+Necessity for arbitrary finite conducting attachments. Write the physical
+shifted block, with the hub first, as
+  [ eta*x+d   -b^T  ]
+  [   -b      K+xM  ],
+where M=diag(m_i)>0, K is the internal grounded conductance block, and b is
+the nonnegative hub-coupling vector. With hub temperature one, the static
+internal temperature is w=K^{-1}b. The discrete maximum principle gives
+0<w_i<1. Indeed K*1=b+h with h the strictly positive internal ground
+vector, so w=1-K^{-1}h<1; positivity propagates from the hub in each
+internal component. Differentiating the exact hub Schur complement gives
+  ell'(0)=eta+b^T K^{-1} M K^{-1}b
+         =eta+sum_i m_i*w_i^2 < eta+sum_i m_i.                (3)
+For k>=1 there is at least one internal state. This proves the strict
+lower endpoint for all such realizations, not just stars.
+
+Constructive sufficiency. A leaf assigned c,lambda,d>0 has hub-edge
+conductance g, leaf ground h, and mass m
+  g=c+d,          h=(c+d)*d/c,         m=(c+d)^2/(c*lambda).   (4)
+Its exact contribution to the hub Schur complement is
+  g-g^2/(xm+g+h) = d+c*x/(x+lambda).                         (5)
+Allocate positive d_i and hub ground gamma-sum_i d_i>0.
+
+Here are explicit choices attaining every M>M_*. Put C=sum c_j and
+B=sum c_j/lambda_j. Choose t>0 small enough that
+  t*C<gamma,          M_0=eta+(1+t)^2*B<M.
+Write Delta=M-M_0>0. Split c_1 into r and c_1-r at the SAME lambda_1.
+Give the first split leaf d_1=t*r+d, the second d_2=t*(c_1-r);
+give every other leaf d_j=t*c_j. Choose d>0 so small that
+  d<gamma-t*C,          2(1+t)d<lambda_1*Delta,
+  r=d^2/[lambda_1*Delta-2(1+t)d] < c_1.                      (6)
+Such d exist since r tends to zero with d. All grounds are positive.
+The total mass is exactly
+  eta+(1+t)^2*B+[2(1+t)d+d^2/r]/lambda_1 = M.                (7)
+Equations (4)–(5) preserve the exact load, including all its residues.
+
+The mass-normalized clamped internal generator is diagonal with entries
+lambda_j and lambda_1 twice. The coupling component at a residue-c leaf
+is g/sqrt(m)=sqrt(c*lambda_j), independently of d. In the repeated
+lambda_1 eigenspace, its orthogonal complement to this coupling is
+one-dimensional. This is the invisible mode, not a further visible pole.
+After attachment to any cable assembly it is an exact full eigenmode with
+zero hub and exterior temperature.
+
+Sharpness of the state allowance. At k=1 a one-state attachment must have
+(4), with 0<d<gamma, by matching its pole, residue, and DC term. Its total
+capacity is consequently in
+  (eta+c/lambda, eta+(c+gamma)^2/(c*lambda)).                (8)
+Capacities at or above this finite upper endpoint require at least two
+internal states; (6) realizes all of them with two. No general minimal-
+state classification at k>1 is needed for this assertion. QED.
+
+For k=0 a connected positive-mass internal attachment is impossible. Its
+nonzero coupling b would produce a nonzero positive resolvent residue.
+Thus a pole-free load in this connected class is just hub mass eta and
+ground gamma, with total physical capacity eta.
+
+
+2. AN EXACT RATIONAL FIXED-CAPACITY HEAT WITNESS
+
+Take ell(x)=x+2+x/(x+2). Realization A has hub mass 1, hub ground 1,
+and one leaf with mass 2, ground 2 and hub conductance 2. Capacity is 3.
+
+Realization B has hub mass 1, hub ground 9/5 and two leaves:
+  leaf       mass          ground          hub conductance
+   1       8978/6425      17286/6425          134/1285
+   2       3872/6425        704/6425         1408/1285
+All entries are positive and total capacity is again 3. These are (6)
+with t=d=1/10, lambda=2 and r=1/257. Both loads are exactly ell. In the
+physical mass inner products,
+  spec(L_A)={1,4},           spec(L_B)={1,2,4},
+  H_hh(t)=(1/3)e^{-t}+(2/3)e^{-4t},
+  T_hh(x)=(x+2)/[(x+1)(x+4)].                               (9)
+The total heat trace difference is exactly e^{-2t}. Coupling the same
+metric cable assembly to either hub preserves all exterior heat entries
+for all t>0, while retaining this extra interior eigenmode in B. Its mass
+is included in the common capacity. This illustrates the already-known
+§88.7 limitation; the all-M constructive range in Theorem 1 is stronger.
+
+
+3. THE ACTUAL METRIC HEAT EXPERIMENT AND EXACT MASS CALIBRATION
+
+Use precisely the single-branch geometry of §85. Two known unit-diffusivity,
+unit-density leads of length beta>0 connect unit tip atoms to unit junction
+atoms. These four masses and grounds equal one. The hidden path has two
+cables of equal unknown length b>0, conductivity and density a>0, meeting
+at a hub with normalized load ell. Multiply all lumped quantities in (1)
+and (4) by a to obtain physical parameters.
+
+Each cable satisfies rho*u_t=kappa*u'', with zero initial temperature,
+trace continuity and conormal current balance. At an atom,
+mass*u_t+ground*u+outward cable currents+finite-conductance currents equals
+prescribed total input current. At x=z^2>0 put
+  F=z*coth(bz), G=z*csch(bz), E=z*coth(beta*z),
+  C=z*csch(beta*z), P=x+1, V=P+E,
+  psi=F-2G^2/[ell(x)+2F],
+  T_b,ell(z)=[V-C^2/(V+a*psi)]^{-1}.                        (10)
+This is the left tip temperature under simultaneous unit current at both
+tips. A cable's two-end conormal block is
+kappa*z*[[coth(lz),-csch(lz)],[-csch(lz),coth(lz)]];
+eliminating the hub and junctions gives (10), including its factor two.
+
+Let L be the self-adjoint positive generator of the conductive energy
+form in cable L2 densities and the actual atomic mass inner products.
+The form includes g|u-v|^2 for ideal conductances, with no equality imposed
+between their endpoint temperatures. Its closedness and compact embedding
+are precisely those proved in §88.1. At unit tip masses e_L,e_R are the
+total-current Riesz vectors. Hence
+  T_b,ell(z)=<e_L,(L+z^2)^{-1}(e_L+e_R)>
+           =int_0^infinity e^{-z^2 t}
+             <e_L,e^{-tL}(e_L+e_R)> dt.                    (11)
+Equal hub loads give equal exterior all-time heat data by resolvent
+elimination and uniqueness of the Laplace transform of these continuous
+bounded heat entries. Agreement at finitely many shifts below means only
+finite Laplace data, not point-time data or equality of the whole curves.
+
+Fix the reference b=b_0>0, ell_0=gamma_0>0, with no hub mass or internal
+states. Its exact physical capacity is
+  C_ref=4+2*beta+2*a*b_0.                                  (12)
+Require this same number for every candidate. If s=b_0-b and M is its
+normalized lumped attachment capacity, the constraint is exactly
+  M=2s.                                                    (13)
+In particular s>=0. The bound k counts distinct VISIBLE poles, not
+physical states. Class C_+ allows eta>=0 to open; C_0 requires eta=0.
+All grounds are strictly positive but free. Fixing the effective DC ground
+gamma=gamma_0 would be the different, linearly stable §89.1 experiment.
+
+
+4. SHARP LENGTH THEOREM AT EXACTLY FIXED PHYSICAL CAPACITY
+
+THEOREM 2. For k>=1 the following remain sharp under (12):
+  class    p in |b-b_0|<=C*delta^(1/p)   exact scalar count N
+  C_+                 4k+3                    2k+3
+  C_0                 4k+1                    2k+2.          (14)
+Here delta is the maximum discrepancy of (10) at any N distinct fixed
+positive shifts. Constants are local in length and raw reference data;
+hidden pole locations, residues and masses need not lie in a compact set.
+There are physical exact-capacity families with b=b_0-s and
+sup_{z>0}|T_candidate-T_ref|<=C*s^p. Their realizations have k+1 internal
+leaves and exactly k visible poles, all grounds and conductances positive.
+The exponent cannot improve even given the whole positive-shift curve.
+
+Every deterministic adaptive protocol with fewer than N symmetric queries
+has a different-length, exact-capacity candidate with precisely the
+reference transcript. With independent Gaussian noise of known variance
+sigma^2 the anchored testing sample complexity at length separation r is
+  Theta(sigma^2*r^(-2p))                                   (15)
+at fixed sigma and any fixed target sum of errors in (0,1). Its lower
+bound allows measurable adaptive randomized shift selection, with a
+candidate fixed before the private seed.
+
+For k=0 in C_+ the sharp values are instead
+  p=2, N=2, Gaussian cost Theta(sigma^2*r^(-4)).             (16)
+For k=0 in C_0 the exact capacity already fixes b=b_0, without queries.
+These are reference-centred length results, not a pairwise inverse for
+all microscopic parameters or a uniform heat-time norm theorem.
+
+Proof.
+
+4a. The underlying inverse separation, independent of mass.
+
+For b=b_0-s define
+  H_s(x)=2z*(1+rho_0*exp(-2sz))/(1-rho_0*exp(-2sz)),
+  rho_0=(gamma_0-2z)/(gamma_0+2z).                          (17)
+Substitution in (10) gives the exact reference reading. At each fixed
+positive shift the successive inverses
+  psi=[C^2/(V-T^{-1})-V]/a,
+  ell=2G^2/(F-psi)-2F                                      (18)
+have denominators bounded away from zero near (b_0,T_ref). Therefore raw
+discrepancy delta implies max_i|ell(x_i)-H_s(x_i)|<=C*delta uniformly in
+all internal coefficients.
+
+Here is the all-order obstruction from §85, included to specify the actual
+physical inverse bound used. For s>0 put v=gamma_0*s/2. On [0,1] let
+A_v=-d^2/dy^2 with f'(0)=v*f(0), f(1)=0, and let
+U_0(y)=(1+v*y)/(1+v). If mu_v is the positive spectral measure of A_v^{-1}
+at U_0, then
+  H_s(x)=H_s(0)+2s*x*int [1+s^2*x*u]^{-1} dmu_v(u),
+  H_s(0)=gamma_0/(1+gamma_0*s/2).                           (19)
+Indeed the solution U_q of -U_q''+qU_q=0 with the Robin condition and
+U_q(1)=1 satisfies U_q=U_0-q(A_v+q)^{-1}U_0 and
+U_q'(1)-U_0'(1)=q<U_q,U_0>; set q=s^2*x. The measures have common compact
+support [0,U], moments continuous at v=0, and mu_0 has infinitely many
+positive support points: all half-integer cosine eigenfunctions have
+nonzero integral. Continuity follows also from the elementary formula
+  (A_v^{-1}-A_0^{-1})f(y)
+   =-v*(1-y)/(1+v) * int_0^1(1-t)f(t)dt.
+
+Pad p_j=1/lambda_j with zeros to k factors, set X=max x_i and
+Q(x)=product_j(1+p_j*x)/(1+p_j*X). Let n=N-1 and D be the n-th divided
+difference at these x_i. Both ell*Q^2 and H_s(0)*Q^2 have degree below n.
+Division of x*Q^2 by 1+h*x gives remainder -Q(-1/h)^2/h.
+Using D((1+h*x)^{-1})=(-h)^n/product_i(1+h*x_i) gives
+  |D(H_s Q^2)| =
+   2s int [h^d product_j((h-p_j)/(1+p_j*X))^2
+                /product_i(1+h*x_i)] dmu_v(u), h=s^2*u,     (20)
+where d=1 in C_+ and d=0 in C_0. This extends continuously at h=0.
+
+Since 0<Q(x_i)<=1, the reading error bounds the left side above by a
+fixed constant times that error. Factor out s^(4k+2d+1) on the right.
+The remaining integral is bounded below by a constant times
+  int u^d product_j((u-t_j)/(1+t_j))^2 dmu_v(u), t_j=p_j/s^2.
+The normalized factors are A*u-(1-A), 0<=A<=1, and their products form
+a compact set of nonzero polynomials. Infinite positive support makes
+the squared integral uniformly positive at v=0. Continuity of finitely
+many moments gives the same bound for small v. This proves a load-error
+lower bound c*s^p and, by (18), the inverse bound (14). Restricting mass
+cannot invalidate this bound; (13) already rules out s<0.
+
+4b. Full-curve attainment with EXACT physical capacity.
+
+Use positive k-node Gaussian quadrature for mu_v, exact through degree
+2k-1, in C_0. In C_+ use positive Gauss-Radau quadrature with node zero and
+k positive nodes, exact through degree 2k. Existence follows from the
+degree-k orthogonal polynomial for dmu_v or u*dmu_v. Sign changes give
+simple positive interior roots; polynomial division proves exactness;
+integrals of squares of cardinal polynomials prove positive weights.
+The needed finite moment Gram matrices remain positive for small v.
+
+Replace mu_v in (19) by that quadrature with nodes u_j and weights w_j.
+The positive nodes give lambda_j=1/(s^2*u_j),
+c_j=2s*w_j*lambda_j; a zero node gives eta=2s*w_0, omitted in C_0.
+The effective ground is H_s(0). This defines a canonical positive load.
+
+The decisive capacity computation is
+  mu_v([0,U])=||U_0||_2^2=(1+v+v^2/3)/(1+v)^2,
+  M_{*,s}=ell_s'(0)=2s*mu_v([0,U])<2s,
+  2s-M_{*,s}=2s*v*(1+2v/3)/(1+v)^2
+             =gamma_0*s^2+O(s^3)>0.                        (21)
+Both quadratures integrate constants exactly when k>=1. Theorem 1
+therefore realizes THIS SAME load with exact mass 2s, k+1 leaves and
+positive grounds. It changes no boundary datum and adds no visible pole.
+The full physical graph now has exactly (12), not merely its asymptotic
+expansion.
+
+A finite geometric expansion through the quadrature's exactness gives
+for every x>=0
+  |ell_s(x)-H_s(x)|<=C*s^p*x^(2k+2) in C_+,
+  |ell_s(x)-H_s(x)|<=C*s^p*x^(2k+1) in C_0.                 (22)
+For nonnegative loads in (10),
+  0<dpsi/dell=2G^2/(ell+2F)^2<=(1/2)*sech^2(bz),
+  |dT/dpsi|=a*T^2*C^2/(V+a*psi)^2<=a/beta^2.               (23)
+Here psi>=0 follows from F^2-G^2=z^2, and T<=1/P. For b>=b_0/2 the
+first bound decays as at most 2*exp(-b_0*z) at large z and is bounded at
+small z. Apply (23) along the positive segment between ell_s(x) and H_s(x).
+Equation (22) gives the claimed C*s^p bound on the ENTIRE raw curve.
+This proves sharpness with exact capacity.
+
+4c. Exact undersampling aliases also have the SAME physical capacity.
+
+Fix N-1 distinct squared shifts x_i and put
+  D_s(u)=product_i(1+s^2*x_i*u),         dnu_s=dmu_v/D_s.
+Use the same Radau or Gauss quadrature on nu_s, with weights w_j and
+nodes u_j, and set W_j=w_j*D_s(u_j). The load
+  ell_s(x)=gamma_s+2s*x*sum_j W_j/(1+s^2*x*u_j)             (24)
+has each secant slope between x_0 and x_i equal to H_s's. Relative to
+nu_s the secant integrand is D_s divided by those two factors, a polynomial
+of degree N-3, the quadrature's exactness. Choose gamma_s to match at x_0.
+It tends to gamma_0>0, so this is a positive load at length b_0-s matching
+all N-1 raw readings exactly.
+
+To check capacity, write q=N-1. The quadrature integrates through degree
+q-2; the coefficient of u^j in D_s is O(s^(2j)). Nodes and total weights
+are uniformly bounded. Hence
+  sum_j W_j = int D_s dnu_s+O(s^(2(q-1)))
+            =mu_v([0,U])+O(s^(2(q-1))).
+For k>=1, q>=3, so
+  ell_s'(0)=2s*sum_j W_j=2s-gamma_0*s^2+O(s^3)<2s.          (25)
+Theorem 1 imposes the exact physical mass 2s without changing (24).
+
+For fewer or repeated queries pad by distinct shifts. Given a deterministic
+adaptive protocol, freeze its queries on the reference transcript. The
+above single candidate matches that list. Induction yields the identical
+query choices, replies and stopping decision. Thus fewer than N queries
+cannot exclude all different nearby lengths. The candidate may depend on
+this deterministic protocol; this is not a randomized exact-count claim.
+
+4d. Gaussian cost.
+
+The finite-shift inverse bound separates every alternative r<=s<=s_0 by
+at least c*r^p in one raw coordinate, or by a fixed larger amount when its
+data leave the local inverse ball. Repeating N shifts and thresholding
+sample means at half this gap gives (15)'s upper bound by Gaussian tails.
+
+For the lower bound choose the full-curve, exact-capacity candidate in 4b
+at s=r BEFORE the seed. Every positive shift has mean gap at most C*r^p.
+Under a common numerical history the next-shift kernel is identical under
+both hypotheses, so the conditional Gaussian KL cost is at most
+C^2*r^(2p)/(2*sigma^2) per reading. The chain rule bounds total KL by n
+times this value, including arbitrary adaptive randomized strategies;
+the independent seed contributes zero. The testing bound 1-TV with
+TV<=sqrt(KL/2) proves the matching lower cost. Bounded stopping is padded.
+
+
+5. THE SHARP POLE-FREE EXCEPTION
+
+At k=0, physical capacity equals eta, so (13) forces eta=2s>=0. Thus
+ell(x)=gamma+2s*x. At fixed x>0 expansion of (17) gives
+  H_s(x)=gamma_0+s*(2x-gamma_0^2/2)
+          -s^2*gamma_0*(2x-gamma_0^2/2)/2+O(s^3).
+At any distinct x_0,x_1,
+  [H_s(x_1)-H_s(x_0)]/(x_1-x_0)
+                  =2s-gamma_0*s^2+O(s^3).                 (26)
+The candidate slope is exactly 2s. Using (18) gives
+gamma_0*s^2<=C*delta for small s, proving the 1/2 exponent.
+
+For a full-curve matching lower bound take
+  eta_s=2s,        gamma_s=H_s(0)=gamma_0/(1+gamma_0*s/2).
+This pole-free candidate has exactly the reference capacity. Equations
+(19)–(21) and a bounded first spectral moment give, for all x>=0,
+  |gamma_s+2s*x-H_s(x)|<=C*(s^2*x+s^3*x^2).
+Equation (23) implies a uniform raw gap O(s^2) over all positive shifts.
+The exponent cannot improve. At any one fixed positive x, take instead
+gamma_s=H_s(x)-2s*x>0 for small s. That candidate matches exactly at the
+query, still with the same physical mass and different length. A one-query
+deterministic rule has a fixed query, so the exact count is two.
+The Gaussian proof in 4d with p=2 proves (16).
+
+If eta=0 is required and k=0, (13) directly forces s=0. QED.
+
+
+5A. THE OPTIONAL ZERO-GROUND REFERENCE: A DIFFERENT EXACT COUNT
+
+THEOREM 3. Permit gamma_0=0 at the reference hub, retaining all positive
+outside grounds as in §89.2. Require the same total capacity (12) and
+strictly positive candidate grounds. For k>=1 all conclusions (14)–(15)
+hold, with k+1 physical leaves. For k=0 in C_+, the sharp exponent is 1/3,
+the exact deterministic symmetric count is ONE, and Gaussian testing costs
+Theta(sigma^2*r^(-6)). In C_0,k=0 the capacity fixes length without data.
+
+Proof. The transport is now H_s(x)=2*sqrt(x)*tanh(s*sqrt(x)), and (19)
+holds with the fixed measure mu_0 of mass one. The raw inverse (18) remains
+uniform at every fixed positive shift, since F-psi=G^2/F>0 at the zero-load
+reference. Thus (20) proves the same inverse upper bounds for k>=1.
+
+For full-curve sharpness at k>=1 take the same Radau/Gauss quadrature of
+mu_0, with weights w_j and nodes u_j, but define
+  ell_s(x)=s^p+2s*x*(1-s^(p-1))*sum_j w_j/(1+s^2*x*u_j).
+For 0<s<1 all coefficients and the free ground are positive. Its minimal
+physical mass is 2s*(1-s^(p-1))<2s, so Theorem 1 realizes exact mass 2s
+with k+1 leaves. Relative to the unmodified quadrature, the extra load
+error is at most s^p*(1+2x), since sum w_j=1. Combining this with (22)–(23)
+again gives a full raw curve gap O(s^p). Positive ground is essential for
+Theorem 1, and is present here, although the reference ground is zero.
+
+For the exact-count lower bound use (24) with v=0 and q=N-1. Let E be
+the quadrature error functional on nu_s=dmu_0/D_s: integral minus weighted
+node sum. The constant needed to match at x_0 is exactly
+  gamma_s=2s*x_0*E[P_0],
+  P_0(u)=D_s(u)/(1+s^2*x_0*u).
+Moreover the load's zero-frequency slope is
+  ell_s'(0)=2s*sum_j w_j D_s(u_j)=2s*(1-E[D_s]).
+Both E[P_0] and E[D_s] are strictly positive. Here is a pointwise proof
+covering both quadratures, including the relevant degrees.
+
+For Gauss, interpolate a polynomial f by its degree <=2k-1 Hermite
+polynomial at the k positive nodes, matching values and first derivatives.
+The remainder at u is pi_k(u)^2*f^(2k)(xi)/(2k)!, with xi between u and
+the nodes. For Radau, match the value at zero and values and derivatives
+at k positive nodes. The degree <=2k remainder is
+u*pi_k(u)^2*f^(2k+1)(xi)/(2k+1)!. These interpolation polynomials are in
+the quadrature's exact range. For f=P_0 or D_s the relevant derivative
+is strictly positive throughout [0,U]: P_0 has degree one above exactness
+with positive leading coefficient; D_s has degree two above exactness
+and all coefficients positive. Thus each pointwise remainder is positive
+away from the finite node set on positive u. Infinite positive support
+of nu_s makes its integral strictly positive. This proves both signs.
+
+Consequently gamma_s>0 and ell_s'(0)<2s. Theorem 1 realizes exact mass 2s
+without changing a single interpolated reading. This replaces the strictly
+positive reference deficit in (21), which is zero at gamma_0=0. Freezing
+the deterministic transcript proves the same lower count N; the inverse
+bound supplies the upper count. The fixed full-curve alternatives and the
+Gaussian argument in 4d prove the stated noise costs.
+
+At k=0 in C_+ the physical mass constraint instead forces eta=2s and
+ell(x)=gamma+2s*x with gamma>0. For any ONE fixed positive shift,
+  ell(x)-H_s(x) >= 2s*x-2*sqrt(x)*tanh(s*sqrt(x))
+                =(2/3)*s^3*x^2+O(s^5).
+Hence (18) gives s<=C*delta^(1/3). No different length has the exact
+reference reading at that single shift, whereas zero queries cannot
+exclude admissible changed lengths. This proves exact count one.
+For sharpness set eta=2s and gamma=s^3. The inequality
+0<=y-tanh(y)<=y^3/3 for y>=0 follows by integrating tanh(y)^2<=y^2.
+It gives, for all x>=0,
+  0<ell_s(x)-H_s(x)<=s^3+(2/3)*s^3*x^2.
+The physical derivative bounds (23) prove a full raw gap O(s^3) with
+exact capacity. Apply 4d with p=3 for the sharp Gaussian cost. Finally
+eta=0,k=0 forces s=0 directly as before. QED.
+
+
+6. MEANING AND LIMITS OF THE SEPARATION
+
+Exact total capacity does not convert a visible-Krylov-rank bound to a
+physical-state bound. The excess capacity in (21) is carried by a positive
+nonminimal realization of the SAME load. It consumes no new visible pole
+and is undetectable in all symmetric exterior measurements. Equations
+(24)–(25) give exact finite-sample aliases; (21)–(23) give the sharp
+seed-independent noise obstruction. The antisymmetric tip probe still
+identifies length linearly as in §85.4, since the attachment's temperature
+is zero in that channel.
+
+These are the physical positive-shift heat maps (10)–(11). No transfer from
+a finite-shift error norm to a point-time error norm by analytic continuation
+is claimed. Nor is the different class with at most k PHYSICAL internal
+states, separately prescribed vertex masses, or only positive-density
+metric edges given an identification upper bound here. The k+1-state
+allowance in the hybrid identification theorem is explicit.
+
+An explicit three-shift alias, beyond the asymptotic construction in 4c,
+uses a=1, beta=log(2), reference b_0=2log(2), gamma_0=1, and candidate
+b=log(2), eta=0. Set
+  gamma=35596/43573,
+  c=595690744/47625289,       lambda=43573/3279,
+  ell(x)=gamma+c*x/(x+lambda)
+        =44*(993*x+809)/(3279*x+43573).
+At z=1,2,3 its values are H_s(z^2)=22/13, 308/83, 886/151,
+respectively, with s=log(2). Thus the raw symmetric tip temperatures are
+exactly the same as the reference, namely
+  85/279,           178157/1272711,          807683/10547669.
+The reference has no attachment mass. The candidate has normalized
+attachment mass 2log(2), so its lost cable capacity is replaced EXACTLY.
+
+For explicit positive physical parameters use t=1/100 and d=1/10, and set
+  B=(1+t)^2*c/lambda,
+  D=lambda*(2log(2)-B)-2*(1+t)*d,       r=d^2/D.
+The two leaf residues are r and c-r; their ground allocations are
+t*r+d and t*(c-r). Use (4), and hub ground gamma-t*c-d. Positivity follows
+without floating-point estimates from log(2)>2/3, since
+  D > 5097163472521/1071569002500 > 0,
+  0<r<10715690025/5097163472521<c,
+  gamma-t*c-d=1409349583/2381264450>0.
+Formula (7) proves total leaf mass 2log(2). The entire graph capacity is
+4+6log(2) in both models. All conductances, leaf masses and grounds are
+strictly positive. The hub is massless in both. Antisymmetric temperatures
+differ at every one of these shifts because coth(bz) differs. This is an
+exact physical one-visible-pole, two-state example of the three-query
+collision in C_0; the four-query theorem still separates the length.
+
+
+6A. TRANSFER TO GENUINE POSITIVE-DENSITY LEAF CABLES
+
+A companion file, positive-density-transfer.txt, appeared in this shared
+research directory during the work. Its argument was read and checked;
+it is not silently attributed to this proof's author. It upgrades the
+fixed-capacity lower bounds of Theorem 2 to a genuine metric-graph PDE
+class. That class budgets k+1 leaf cables, each with arbitrary positive
+density and conductivity, instead of budgeting k visible rational poles.
+No matching upper bound for that larger class is asserted.
+
+The direct calculation behind the transfer is as follows. Replace a
+hub-leaf conductance g by a cable of any fixed length L>0, conductivity
+g*L, and density C/L, with 0<C<m_leaf. Subtract C from that leaf's atomic
+mass. Physical capacity is unchanged EXACTLY. At shift x, set
+t=sqrt(x*C/g). The new cable conormal matrix is
+  g*[[t*coth(t),-t*csch(t)],[-t*csch(t),t*coth(t)]].
+Relative to g*[[1,-1],[-1,1]], its symmetric/antisymmetric eigenvalue
+increments are g*t*tanh(t/2) and g*(t*coth(t/2)-2). Both are between
+zero and x*C/2: use tanh(y)<=y, t*coth(t/2)>=2, and
+t*coth(t/2)-t*tanh(t/2)=2t/sinh(t)<=2.
+
+With hub clamped at one, the minimizing leaf temperatures w are in [0,1]
+for both old and new positive conductance forms. On a vector (1,w) the
+conormal increment is between zero and (x*C/2)*(1+w^2). Subtracting the
+removed atomic term x*C*w^2 changes this quadratic energy in absolute
+value by at most x*C. Testing each Schur minimum at the other's minimizer
+therefore gives
+  |ell_new(x)-ell_old(x)|<=x*sum_i C_i.
+The physical bound (23) implies a full raw-temperature gap at most a
+constant times sup_z z^2*sech^2(bz)*sum C_i, hence O(sum C_i) uniformly
+for nearby positive b. Choosing sum C_i<=s^p and C_i<m_i retains Theorem
+2's O(s^p) full-curve alternatives with exact capacity. The same fixed
+alternative gives its adaptive Gaussian LOWER cost, without a claim of
+a matching upper cost in the larger PDE class.
+
+Exact finite matches persist as well. At an interpolating hybrid load in
+4c, the physical realization (6) is smooth in its canonical parameters
+while total M=2s and small t,d are held fixed. For C_+ there are 2k+2 load
+parameters (gamma,eta,c_j,lambda_j); for C_0 there are 2k+1. Their values
+at that many distinct positive x_i have invertible Jacobian: a linear
+combination of the derivative functions
+  1, x (if allowed), x/(x+lambda_j), x/(x+lambda_j)^2
+vanishing at those nodes has, after multiplication by product_j
+(x+lambda_j)^2, a numerator of degree at most one less than the number of
+nodes. Thus it vanishes identically. Double poles, simple poles and the
+remaining affine part then force every coefficient to zero.
+
+The cable conormal above is analytic in C at zero by its even power
+series; leaf masses m_i-C stay positive. All finite-shift Schur inverses
+remain positive. The implicit function theorem adjusts the same canonical
+parameters for a common sufficiently small C>0 to restore EVERY measured
+value exactly. Strict positivity, fixed total mass and M>ell'(0) persist.
+This proves the finite-data lower count in a graph made entirely of
+positive-density cables plus the stated dynamic atoms. It does not impose
+unit diffusivity or a uniform positive density floor on the new cables.
+
+
+7. EXTERNAL ORIGINAL SOURCE AND PROVENANCE
+
+The external source linked in the anchor is
+  S. Avdonin and J. Edward, "An inverse problem on a metric graph with
+  cycle", arXiv:2508.10121v1, submitted 13 August 2025, Theorem 1.
+  https://arxiv.org/abs/2508.10121v1
+  https://arxiv.org/html/2508.10121v1
+  DOI: 10.48550/arXiv.2508.10121
+
+The original abstract and Theorem 1 were fetched directly on 11 December
+2026. Its data are Schrödinger eigenvalues and eigenfunction normal
+derivatives at one boundary vertex AND the adjacent internal vertex along
+a specified ring edge. They recover four edge lengths and potentials on a
+ring with two leads. This does not assert finite-exterior-heat-sample
+identification of arbitrary passive attachments; our mass-constrained
+aliases do not refute those augmented internal spectral data. No external
+open-problem resolution or priority claim is made.
+
+The Schur representation, Robin spectral measure, quadrature obstruction,
+lead transfer and adaptive Gaussian argument are reused with attribution
+from pinned §§84,85,88 and the zero-ground extension in §89.2. The new work
+is the exact capacity range and
+constructive state bound (Theorem 1), the strict deficit calculation and
+mass correction for BOTH full-curve quadrature and exact finite
+interpolation, and the changed sharp pole-free laws (Theorems 2–3).
+
+replay.py checks exact rational identities, physical Schur complements,
+generalized spectra, the common hub heat transform, genuine hyperbolic
+cable exterior transfer, the continuous Robin norm integral, and the
+changed pole-free coefficient. These finite checks supplement the
+all-order proof; they are not Lean certification or independent review.
+
+Only this research directory is written. No worktree, Lean, repository
+change, external post, or downloaded source copy is needed. Inputs remain
+read-only; the proof and exact replay are the retained research outputs.
+
+Verification: python3 -B replay.py completed with exit status 0 and
+78 exact assertions (SymPy; no floating point). Its captured output is
+replay-output.txt. The read-only continuation-I file has SHA256
+74ac887973ac5be8ab420deeeb5c8569390c3d4b48205c80274b6ddd740bbada
+at the stated Theory pin. No worktree, build cache, downloaded source or
+temporary test directory was created; the three requested proof/replay
+artifacts are retained here. The concurrently supplied companion
+positive-density-transfer.txt is also retained; it was read and checked,
+not created or removed by this line.
+

@@ -1,0 +1,12 @@
+**Theorem 91.2 (Distributed cable full-curve and sampling lower bounds).** For every $k\ge1$, both §90 full-curve sharpness families admit replacements with $k+1$ strictly positive-density leaf cables, positive residual atoms and strictly positive candidate grounds, at exactly the reference total capacity. Their full raw symmetric gaps remain $O(s^{4k+3})$ in the opening class and $O(s^{4k+1})$ in the massless-hub class. Thus the corresponding Gaussian lower costs hold for this cable-count experiment, including randomized adaptive symmetric shifts. This theorem claims lower bounds, not matching inverse upper bounds under a cable-count budget.
+
+*Proof.* For each $s>0$ choose $0<C_i<m_i$ with $\sum C_i\le s^p$, where $p$ is its hybrid exponent. Equation (91.1) and (90.16) give
+
+$$
+ |T_{\rm cable}(z)-T_{\rm ideal}(z)|
+ \le \frac{a}{2\beta^2}\operatorname{sech}^2(bz)\,z^2\sum_iC_i
+ \le C'\sum_iC_i
+$$
+
+uniformly in $z>0$ and $b\ge b_0/2$. Combine this with the original full-curve gap. Every individual graph has positive finite cable coefficients and positive residual atomic capacities. The same capacity identity is exact, not asymptotic. Choose the replaced alternative at $s=r$ before the private seed and apply the same-history conditional Gaussian KL chain bound from Theorem 90.3. $\square$
+

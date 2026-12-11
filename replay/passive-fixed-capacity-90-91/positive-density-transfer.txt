@@ -1,0 +1,110 @@
+Exact capacity and finite-data obstruction with strictly positive cable densities
+
+Use the fixed-capacity inverse heat model and positive realizations in
+proof.txt. For k>=1, its k+1 ideal leaf conductances can be replaced by
+k+1 genuine cables with strictly positive density and conductivity.
+The resulting model preserves the exact total physical capacity,
+the near-matching exponent for the full positive-shift curve, and the
+exact finite-data indistinguishability at 2k+2 shifts when hub mass may
+open (at 2k+1 when hub mass is fixed zero). The visible-pole budget
+of the hybrid model is replaced here by a leaf-cable count; each new
+cable has its own distributed modes. The result is a lower bound for
+this positive-density metric-graph experiment with dynamic atomic
+vertex capacities and positive vertex grounds.
+
+1. Replace one ideal conductance at exact total mass.
+
+An ideal edge has conductance g>0 between hub and leaf. Replace it
+by an arbitrarily fixed length L>0 cable with conductivity g L
+and density C/L for C>0. The added physical capacity is C. Remove
+the exact amount C from that leaf's atomic capacity, choosing C
+small enough to leave the atom positive. No other mass changes.
+In normalized coordinates its exact Laplace conormal block at
+x=z^2 is g times
+  [t coth t, -t csch t; -t csch t, t coth t],
+where t=sqrt(x C/g). At C=0 this extends to the original ideal
+conductance block. Relative to that block the symmetric and
+antisymmetric eigenvalue increments are
+  g t tanh(t/2),   g[t coth(t/2)-2].
+Both belong to [0,x C/2]. The first bound follows from tanh u<=u.
+For the second t coth(t/2)>=2 and
+t coth(t/2)-t tanh(t/2)=2t/sinh t<=2, which gives the same upper bound.
+
+2. All shifts, actual tip temperature.
+
+For any nonnegative shift, Schur elimination of the leaf states
+gives the normalized hub load as the minimum of the full boundary
+quadratic form over leaf temperatures, at hub temperature one.
+The minimizing leaf temperatures are in [0,1]. This follows from
+the positive diagonal, nonpositive offdiagonal conormal matrix and
+nonnegative shifted ground row sums, or from positivity of the
+one-dimensional prescribed-temperature solution plus leaf balance.
+It applies to both the original and new form.
+
+For 0<=w<=1, the edge admittance change evaluated at (1,w) lies in
+[0,x C(1+w^2)/2], and the leaf atomic subtraction is x C w^2.
+Their difference has absolute value at most x C. Test each Schur
+minimum at the other form's minimizing temperatures. For arbitrarily
+many leaves it follows that
+   |ell_new(x)-ell_old(x)| <= x sum C_i.
+All new loads are physically passive and nonnegative. Equation
+(10) of proof.txt and the previous derivative bound in §85 give
+   |T_new(z)-T_old(z)| <= const(a,beta) sech^2(b z) z^2 sum C_i
+uniformly at all positive z. For b in a fixed compact positive
+neighborhood of b_0, the factor z^2 sech^2(b z) is uniformly
+bounded. For every small shortening s, take the original positive
+fixed-capacity realization from Theorem 2 of proof.txt and choose
+each positive C_i less than its actual leaf mass and with sum C_i
+<=s^(4k+3) in the opening class or <=s^(4k+1) in the massless class.
+Every resulting continuous cable has strictly positive thermal
+density and conductivity, the residual atom has positive capacity,
+and total capacity is still exactly C_ref. The full positive-shift
+tip discrepancy stays O(s^(4k+3)) or O(s^(4k+1)), respectively.
+The same alternative fixed before the seed gives the corresponding
+lower bound for arbitrary adaptive randomized Gaussian shift
+sampling by the conditional KL chain rule.
+
+3. Exact finite interpolation by positive-density leaves.
+
+Fix N=2k+2 distinct positive shifts in the opening class, or
+N=2k+1 in the class with hub mass fixed zero. Fix a sufficiently
+small positive shortening s. The modified quadrature in §85,
+combined with the exact mass realization theorem in proof.txt,
+gives an ideal rational load
+   ell(x)=gamma+eta x+sum c_j x/(x+lambda_j)
+matching the reference readings. The c_j and lambda_j are
+strictly positive, the lambda_j are distinct, gamma>0, and
+eta>0 in the opening class. The target capacity is a strict
+inequality M>ell'(0) in the mass realization parameterization.
+Keep the small positive t,d of its split-leaf formula fixed.
+The split parameter and all positive leaf capacities, conductances
+and grounds then depend smoothly on (gamma,eta,c_j,lambda_j) in a
+neighborhood of this interpolating load, at the same total M.
+Keep eta fixed zero in the massless class.
+
+For exact loads at the N nodes, the derivative with respect to
+these N parameters is invertible. A linear dependence would be
+a rational function in the span of 1, x (when eta can vary),
+x/(x+lambda_j), and x/(x+lambda_j)^2, vanishing at the N distinct
+positive nodes. Multiplication by prod (x+lambda_j)^2 has degree
+at most N-1. Hence that rational function vanishes identically.
+The double poles then force every coefficient of the squared
+denominators to vanish, the simple poles remove every c_j direction,
+and the remaining affine or constant part has zero coefficients.
+
+Replace each ideal edge by its cable with a common sufficiently
+small positive capacity parameter epsilon, subtracting epsilon
+from its corresponding atom. At each fixed positive shift the
+cable admittance is analytic in epsilon near zero, by the even
+series for t coth t and t csch t. The algebraic Schur map is
+analytic there because its leaf block is positive definite.
+The implicit function theorem now produces nearby exact load
+parameters for every sufficiently small positive epsilon,
+preserving the values at all N shifts. Positivity and M>ell'(0)
+persist by strictness. The actual symmetric heat readings
+match the reference at those same shifts and the physical mass
+equals C_ref. Padding the queried shifts with distinct positive
+ones gives the same consequence for any smaller query set and
+for each deterministic adaptive protocol along its reference
+transcript. These are actual metric-edge diffusion operators with
+the same atomic-capacity convention as the parent experiment.

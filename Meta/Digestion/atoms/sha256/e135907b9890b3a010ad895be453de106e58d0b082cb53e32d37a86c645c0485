@@ -1,0 +1,37 @@
+### 90.2. Actual heat experiment and exact capacity datum
+
+Use the §85 single branch. The two known leads have length $\beta>0$, density and conductivity one. Their tip and junction atoms all have mass and ground one. The two hidden cables have the same unknown length $b>0$, density and conductivity $a>0$, and meet at the hub. All normalized attachment masses, grounds and conductances are multiplied by $a$. At positive shift $x=z^2$ put
+
+$$
+ F=z\coth(bz),\ G=z\operatorname{csch}(bz),\quad
+ E=z\coth(\beta z),\ C=z\operatorname{csch}(\beta z),\quad
+ P=x+1,\ V=P+E,
+$$
+
+$$
+ \psi=F-\frac{2G^2}{\ell(x)+2F},\qquad
+ T_{b,\ell}(z)=\left[V-\frac{C^2}{V+a\psi}\right]^{-1}.
+ \tag{90.7}
+$$
+
+Each cable satisfies $\rho u_t=\kappa u''$, with trace continuity and physical conormal balance. An atom satisfies $m_v\dot u_v+g_vu_v+$ outward cable and finite-conductance currents equal the total input current. A unit-diffusivity cable's conormal block is $\kappa z\left(\begin{smallmatrix}\coth(lz)&-\operatorname{csch}(lz)\\-\operatorname{csch}(lz)&\coth(lz)\end{smallmatrix}\right)$. Hub and junction elimination proves (90.7), including its factor two. This is the left tip temperature under simultaneous unit currents at the two tips.
+
+The conductive form and Hilbert space are exactly (88.1)–(88.2): an ideal edge contributes $g|u-v|^2$ and does not equate endpoint temperatures. In particular, if $L$ is its self-adjoint generator and $r_i$ has atomic coordinate $1/m_i$ at tip $i$, then
+
+$$
+ T_{b,\ell}(z)=\langle r_L,(L+z^2)^{-1}(r_L+r_R)\rangle_H
+ =\int_0^\infty e^{-z^2t}\langle r_L,e^{-tL}(r_L+r_R)\rangle_H\,dt.
+ \tag{90.8}
+$$
+
+Here $r_i=e_i$ since the tip masses are one. A raw matrix inverse entry is a total-current temperature response, not a mass-normalized diagonal coordinate without its Riesz factors. Finite shifts below are finite Laplace data, not point-time heat samples.
+
+Fix reference $b=b_0>0$, $\ell_0=\gamma_0>0$, with no hub mass or internal states. Its physical capacity is $C_{\rm ref}=4+2\beta+2ab_0$. If $s=b_0-b$ and $M$ is the normalized attachment capacity, equality to this same capacity is exactly
+
+$$
+ M=2s,\qquad s\ge0.
+ \tag{90.9}
+$$
+
+Let $\mathcal C_+$ allow hub mass $\eta\ge0$ and let $\mathcal C_0$ impose $\eta=0$. Candidate grounds are strictly positive and free; prescribing the effective DC ground is the different experiment of Theorem 89.1.
+

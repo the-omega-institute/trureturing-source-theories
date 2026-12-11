@@ -1640,3 +1640,375 @@ The two input proofs were supplied in one-dirichlet-scalar.txt and fixed-ground-
 The [portable secondary exact replay](../../../replay/passive-length-89/check_exact.py) preserves `check_secondary.py` byte-for-byte and includes its checks for the preceding junction-scalar result as well as these calibration claims. The finite quadrature checks supplement the all-order analytic proof; their finite spectral stand-in is not the continuous Robin spectral measure. The positive fixed ground in Theorem 89.1 and the free nonnegative candidate ground in Theorem 89.2 are separate hypotheses.
 
 ## 追加锚（本行以下为增补区）
+
+## 90. Fixed physical capacity and sharp visible-pole length obstructions
+
+This append uses the physical passive graph, conductive form, atomic masses and total-current observations of §§84–89, at read-only research pin `334b046c5e1e16858903e8624921d4f1c949d094`. It imposes an additional exact total-capacity datum. It does not change the earlier unconstrained experiments. A visible pole counts one distinct clamped internal eigenvalue with nonzero hub coupling; it need not count a physical internal state. Until §91, the attachment can contain ideal finite conductance edges as well as genuine positive-density cables in the main graph.
+
+### 90.1. Physical capacity of a prescribed rational load
+
+**Theorem 90.1 (Exact physical mass range with one extra state).** Fix
+
+$$
+ \ell(x)=\eta x+\gamma+\sum_{j=1}^k\frac{c_jx}{x+\lambda_j},
+ \qquad \gamma>0,\quad\eta\ge0,\quad c_j,\lambda_j>0,
+ \qquad M_*:=\ell'(0)=\eta+\sum_jc_j/\lambda_j,
+ \tag{90.1}
+$$
+
+with distinct $\lambda_j$. Realizations are finite positive conductance networks attached to the hub, connected to it, with positive diagonal internal masses, strictly positive internal and hub grounds, and hub mass exactly $\eta$. For $k\ge1$, their exact possible total attachment capacities are $(M_*,\infty)$. Every such capacity is realized by a star with $k+1$ positive-mass leaves, exactly $k$ visible poles and one invisible clamped mode. The extra state is necessary as a uniform guarantee already at $k=1$. For $k=0$, no connected positive-mass internal state is possible and the capacity is exactly $\eta$.
+
+*Proof.* Write the physical shifted block as
+
+$$
+ \begin{pmatrix}\eta x+d_0&-b^T\\-b&K+xM\end{pmatrix},
+ \qquad M=\operatorname{diag}(m_i)>0.
+$$
+
+Here $b\ge0$ and $K\mathbf1=b+h$, with $h_i>0$. The inverse of each internal grounded conductance component is positive; connection to the hub gives $w=K^{-1}b>0$, and $w=\mathbf1-K^{-1}h<\mathbf1$. Differentiating the hub Schur complement gives
+
+$$
+ \ell'(0)=\eta+b^TK^{-1}MK^{-1}b
+ =\eta+\sum_i m_iw_i^2<\eta+\sum_i m_i.
+ \tag{90.2}
+$$
+
+This necessity concerns every allowed finite realization. To attain the range, a leaf with allocated $c,\lambda,d>0$ has
+
+$$
+ g=c+d,\qquad h=(c+d)d/c,\qquad m=(c+d)^2/(c\lambda),
+ \qquad g-\frac{g^2}{xm+g+h}=d+\frac{cx}{x+\lambda}.
+ \tag{90.3}
+$$
+
+Let $C=\sum c_j$, $B=\sum c_j/\lambda_j$ and prescribe $M>M_*$. Choose $t>0$ with $tC<\gamma$ and $M_0=\eta+(1+t)^2B<M$. Put $\Delta=M-M_0>0$. Split $c_1$ into $r,c_1-r$ at the same $\lambda_1$. Allocate $d_1=tr+d$, $d_2=t(c_1-r)$ and $d_j=tc_j$ otherwise, where $d>0$ is so small that
+
+$$
+ d<\gamma-tC,\qquad 2(1+t)d<\lambda_1\Delta,\qquad
+ r=\frac{d^2}{\lambda_1\Delta-2(1+t)d}<c_1.
+ \tag{90.4}
+$$
+
+These strict choices exist since $r\to0$ as $d\to0$. Use (90.3) and hub ground $\gamma-tC-d>0$. The mass is exactly
+
+$$
+ \eta+(1+t)^2B+\frac{2(1+t)d+d^2/r}{\lambda_1}=M.
+ \tag{90.5}
+$$
+
+The clamped mass-normalized generator is diagonal with $\lambda_1$ twice and the other $\lambda_j$ once; the coupling at a residue-$c$ leaf is $g/\sqrt m=\sqrt{c\lambda}$. Thus exactly one direction in the repeated eigenspace is orthogonal to hub coupling. With zero hub and exterior temperatures it remains a full eigenmode after any cable attachment. At $k=1$, one internal state necessarily has (90.3) with $0<d<\gamma$, so its total mass is restricted to
+
+$$
+ \eta+c/\lambda<M<\eta+(c+\gamma)^2/(c\lambda).
+$$
+
+Two states realize even the excluded upper endpoint and every larger mass. Finally, a nonzero coupling vector has at least one nonzero projection in the positive spectral decomposition of $M^{-1/2}KM^{-1/2}$, giving a nonzero resolvent residue. A pole-free connected attachment therefore has no internal states. $\square$
+
+If internal grounds are allowed to be nonnegative, as also permitted by §84 and the form in §88, the exact range is instead $[M_*,\infty)$. Indeed $0<w_i\le1$ gives $M\ge M_*$; the endpoint is attained with $k$ leaves $g_j=c_j$, $h_j=0$, $m_j=c_j/\lambda_j$, and hub ground $\gamma$. Equality forces every $w_i=1$, hence every internal ground to vanish. The strict interior is already realized above. The sharp inverse and testing results below continue to hold in this larger class: the upper obstruction only uses the canonical load, while all attaining competitors already have strictly positive grounds.
+
+**Proposition 90.2 (An exact equal-capacity physical heat witness).** The load $\ell(x)=x+2+x/(x+2)$ has the following two realizations. In A the hub mass and ground are one, and its one leaf has mass, ground and hub conductance all two. In B the hub mass is one and hub ground is $9/5$, and the two leaves have respectively
+
+$$
+ (m,h,g)=\left(\frac{8978}{6425},\frac{17286}{6425},\frac{134}{1285}\right),
+ \qquad
+ \left(\frac{3872}{6425},\frac{704}{6425},\frac{1408}{1285}\right).
+$$
+
+Both capacities are three. Their physical generators have spectra $\{1,4\}$ and $\{1,2,4\}$, and in both
+
+$$
+ T_{hh}(x)=\frac{x+2}{(x+1)(x+4)},\qquad
+ H_{hh}(t)=\tfrac13e^{-t}+\tfrac23e^{-4t}.
+ \tag{90.6}
+$$
+
+*Proof.* In B use (90.4) with $t=d=1/10$, $r=1/257$, $c_1=1$, $\lambda_1=2$. Direct physical stiffness/mass determinants give the spectra and inverse hub entry (90.6); its partial fractions give the heat weights in the physical mass inner product. The extra mode is zero at the hub. In mass-normalized coordinates the hub and its normalized coupled leaf direction have the same matrix $\left(\begin{smallmatrix}3&-\sqrt2\\-\sqrt2&2\end{smallmatrix}\right)$ in A and B, while B has the orthogonal eigenvalue two. Thus their bright-space unitary fixes the hub and extends by the identity over any common cable assembly, preserving its trace constraints and form. Adding the same cables preserves all exterior resolvents and heat entries, and the total heat traces still differ by $e^{-2t}$. The equal-capacity invisible-mode phenomenon itself is already Proposition 88.7; the new assertion here is the full range and uniform constructive bound in Theorem 90.1. $\square$
+
+### 90.2. Actual heat experiment and exact capacity datum
+
+Use the §85 single branch. The two known leads have length $\beta>0$, density and conductivity one. Their tip and junction atoms all have mass and ground one. The two hidden cables have the same unknown length $b>0$, density and conductivity $a>0$, and meet at the hub. All normalized attachment masses, grounds and conductances are multiplied by $a$. At positive shift $x=z^2$ put
+
+$$
+ F=z\coth(bz),\ G=z\operatorname{csch}(bz),\quad
+ E=z\coth(\beta z),\ C=z\operatorname{csch}(\beta z),\quad
+ P=x+1,\ V=P+E,
+$$
+
+$$
+ \psi=F-\frac{2G^2}{\ell(x)+2F},\qquad
+ T_{b,\ell}(z)=\left[V-\frac{C^2}{V+a\psi}\right]^{-1}.
+ \tag{90.7}
+$$
+
+Each cable satisfies $\rho u_t=\kappa u''$, with trace continuity and physical conormal balance. An atom satisfies $m_v\dot u_v+g_vu_v+$ outward cable and finite-conductance currents equal the total input current. A unit-diffusivity cable's conormal block is $\kappa z\left(\begin{smallmatrix}\coth(lz)&-\operatorname{csch}(lz)\\-\operatorname{csch}(lz)&\coth(lz)\end{smallmatrix}\right)$. Hub and junction elimination proves (90.7), including its factor two. This is the left tip temperature under simultaneous unit currents at the two tips.
+
+The conductive form and Hilbert space are exactly (88.1)–(88.2): an ideal edge contributes $g|u-v|^2$ and does not equate endpoint temperatures. In particular, if $L$ is its self-adjoint generator and $r_i$ has atomic coordinate $1/m_i$ at tip $i$, then
+
+$$
+ T_{b,\ell}(z)=\langle r_L,(L+z^2)^{-1}(r_L+r_R)\rangle_H
+ =\int_0^\infty e^{-z^2t}\langle r_L,e^{-tL}(r_L+r_R)\rangle_H\,dt.
+ \tag{90.8}
+$$
+
+Here $r_i=e_i$ since the tip masses are one. A raw matrix inverse entry is a total-current temperature response, not a mass-normalized diagonal coordinate without its Riesz factors. Finite shifts below are finite Laplace data, not point-time heat samples.
+
+Fix reference $b=b_0>0$, $\ell_0=\gamma_0>0$, with no hub mass or internal states. Its physical capacity is $C_{\rm ref}=4+2\beta+2ab_0$. If $s=b_0-b$ and $M$ is the normalized attachment capacity, equality to this same capacity is exactly
+
+$$
+ M=2s,\qquad s\ge0.
+ \tag{90.9}
+$$
+
+Let $\mathcal C_+$ allow hub mass $\eta\ge0$ and let $\mathcal C_0$ impose $\eta=0$. Candidate grounds are strictly positive and free; prescribing the effective DC ground is the different experiment of Theorem 89.1.
+
+**Theorem 90.3 (Sharp fixed-capacity hybrid experiment).** At this reference, with at most $k\ge1$ visible poles, the sharp local anchored length bound and minimal deterministic exact symmetric scalar count are
+
+$$
+ |b-b_0|\le C\delta^{1/p},\qquad
+ (p,N)=\begin{cases}(4k+3,2k+3),&\mathcal C_+,\\(4k+1,2k+2),&\mathcal C_0.\end{cases}
+ \tag{90.10}
+$$
+
+Here $\delta$ is the maximum raw error at any $N$ fixed distinct positive shifts. Constants are local in length and reference data, uniformly in all hidden coefficients. Full-positive-shift sharpness families have exactly the reference capacity, $k+1$ internal leaves and $k$ visible poles. Every deterministic adaptive protocol with fewer than $N$ queries has an exact different-length alias. Under independent conditional Gaussian reading noise of fixed known variance $\sigma^2>0$, anchored testing against $r\le s\le s_0$ to any fixed target sum of errors in $(0,1)$ costs $\Theta(\sigma^2r^{-2p})$. The lower bound allows measurable randomized adaptive shift selection, with one alternative fixed before its private seed.
+
+*Proof.* For $b=b_0-s$, the exact load transporting the reference reading is
+
+$$
+ H_s(x)=2z\frac{1+\rho_0e^{-2sz}}{1-\rho_0e^{-2sz}},\qquad
+ \rho_0=\frac{\gamma_0-2z}{\gamma_0+2z}.
+ \tag{90.11}
+$$
+
+At each fixed positive shift, the successive inverses
+
+$$
+ \psi=[C^2/(V-T^{-1})-V]/a,\qquad
+ \ell=2G^2/(F-\psi)-2F
+ \tag{90.12}
+$$
+
+have denominators separated from zero near the raw reference and $b_0$. They give $\max_i|\ell(x_i)-H_s(x_i)|\le C\delta$ uniformly in attachment coefficients.
+
+We recall the §85 continuous-measure obstruction to specify the underlying bound. Set $v=\gamma_0s/2$. On $[0,1]$ let $A_v=-d^2/dy^2$ with $f'(0)=vf(0)$, $f(1)=0$, and $U_0(y)=(1+vy)/(1+v)$. The spectral measure $\mu_v$ of $A_v^{-1}$ at $U_0$ gives
+
+$$
+ H_s(x)=\frac{\gamma_0}{1+v}+2sx\int\frac{d\mu_v(u)}{1+s^2xu}.
+ \tag{90.13}
+$$
+
+Indeed the Robin solution $U_q(1)=1$ of $-U_q''+qU_q=0$ satisfies $U_q=U_0-q(A_v+q)^{-1}U_0$ and $U_q'(1)-U_0'(1)=q\langle U_q,U_0\rangle$; use $q=s^2x$. The measures have common compact support $[0,U]$, moments continuous at $v=0$, and $\mu_0$ has infinite positive support because every half-integer cosine mode has nonzero integral. The explicit inverse difference is
+
+$$
+ (A_v^{-1}-A_0^{-1})f(y)
+ =-\frac{v(1-y)}{1+v}\int_0^1(1-t)f(t)\,dt,
+$$
+
+which also proves the needed moment continuity.
+
+Pad $p_j=1/\lambda_j$ by zeros to $k$ factors, put $X=\max x_i$, $Q(x)=\prod_j(1+p_jx)/(1+p_jX)$ and let $D$ be the divided difference of order $n=N-1$. Both $\ell Q^2$ and $H_s(0)Q^2$ have degree below $n$. Polynomial division and $D[(1+hx)^{-1}]=(-h)^n/\prod_i(1+hx_i)$ imply
+
+$$
+ |D[H_sQ^2]|=2s\int
+ \frac{h^d\prod_j((h-p_j)/(1+p_jX))^2}{\prod_i(1+hx_i)}\,d\mu_v(u),
+ \qquad h=s^2u,
+ \tag{90.14}
+$$
+
+where $d=1$ in $\mathcal C_+$ and $d=0$ in $\mathcal C_0$. The formula extends at $h=0$. As $0<Q(x_i)\le1$, the load error bounds its left side. Factoring $s^{4k+2d+1}$ from the right leaves a lower bound by a constant times
+
+$$
+ \int u^d\prod_j\left(\frac{u-t_j}{1+t_j}\right)^2d\mu_v(u),
+ \qquad t_j=p_j/s^2.
+$$
+
+The factors are $Au-(1-A)$ for $0\le A\le1$. Their products form a compact family of nonzero polynomials. Infinite positive support gives a uniformly positive squared integral at $v=0$, and finite-moment continuity gives it for small $v$. This proves (90.10). The capacity restriction cannot invalidate an inverse bound, and (90.9) excludes $s<0$.
+
+For sharpness use positive $k$-node Gaussian quadrature for $\mu_v$ in $\mathcal C_0$ (degree $2k-1$ exactness), or positive Radau quadrature with zero and $k$ positive nodes in $\mathcal C_+$ (degree $2k$ exactness). These follow from degree-$k$ orthogonal polynomials for $d\mu_v$ or $u\,d\mu_v$: their roots are simple positive interior nodes by sign changes, polynomial division proves exactness, and cardinal squares prove positive weights. The finite moment Gram matrices stay positive near $v=0$. Replacing the integral in (90.13) by the quadrature gives $\lambda_j=1/(s^2u_j)$, $c_j=2sw_j\lambda_j$ and, at the zero node, $\eta=2sw_0$. Its ground is $H_s(0)>0$.
+
+Crucially, both quadratures integrate constants exactly for $k\ge1$, so
+
+$$
+ \ell_s'(0)=2s\|U_0\|_2^2
+ =2s\frac{1+v+v^2/3}{(1+v)^2}<2s,
+ \qquad
+ 2s-\ell_s'(0)=\frac{2sv(1+2v/3)}{(1+v)^2}
+ =\gamma_0s^2+O(s^3).
+ \tag{90.15}
+$$
+
+Theorem 90.1 realizes this very load with physical mass exactly $2s$ using $k+1$ leaves, without changing any reading or visible pole. A finite geometric expansion through quadrature exactness gives, for every $x\ge0$,
+
+$$
+ |\ell_s(x)-H_s(x)|\le
+ \begin{cases}Cs^{4k+3}x^{2k+2},&\mathcal C_+,\\Cs^{4k+1}x^{2k+1},&\mathcal C_0.\end{cases}
+$$
+
+For any nonnegative load in (90.7),
+
+$$
+ 0<\partial_\ell\psi\le\tfrac12\operatorname{sech}^2(bz),\qquad
+ |\partial_\psi T|\le a/\beta^2.
+ \tag{90.16}
+$$
+
+Here $\psi\ge0$ follows from $F^2-G^2=z^2$, $T\le1/P$, and $C\le1/\beta$. Along the positive segment of loads, (90.16) exponentially suppresses every polynomial in $z$ uniformly for $b\ge b_0/2$. Hence $\sup_{z>0}|T_s-T_0|\le Cs^p$, proving sharpness even with the full raw curve.
+
+For exact aliases fix $q=N-1$ distinct squared shifts $x_i$ and put $D_s(u)=\prod_i(1+s^2x_iu)$, $d\nu_s=d\mu_v/D_s$. Apply the same Gaussian or Radau rule to $\nu_s$, and set $W_j=w_jD_s(u_j)$. The load
+
+$$
+ \ell_s(x)=\gamma_s+2sx\sum_j\frac{W_j}{1+s^2xu_j}
+ \tag{90.17}
+$$
+
+has exactly the transported secant slopes between $x_0$ and each $x_i$, because $D_s$ divided by those two factors has degree $q-2$, within exactness. Choose $\gamma_s$ to match at $x_0$; it tends to $\gamma_0>0$. Exactness through degree $q-2$ and bounded nodes and weights give
+
+$$
+ \sum_jW_j=\mu_v([0,U])+O(s^{2(q-1)}),\qquad
+ \ell_s'(0)=2s-\gamma_0s^2+O(s^3)<2s,
+ \tag{90.18}
+$$
+
+since $q\ge3$. Again impose exact mass with Theorem 90.1. Pad a smaller query set by distinct positive shifts. For a deterministic adaptive protocol freeze its queries on the reference transcript; a single alias matching that list reproduces the choices and replies by induction. This proves necessity of $N$. This exact-count statement does not claim randomized transcript equality.
+
+For Gaussian upper testing, (90.10) separates every $r\le s\le s_0$ alternative by $cr^p$ in some fixed coordinate, or by the fixed radius of the raw inverse ball. Repeating the $N$ shifts and thresholding sample means at half that gap costs $O(\sigma^2r^{-2p})$ by Gaussian tails. For the lower bound fix the full-curve mass-calibrated alternative at $s=r$ before any seed. At the same numerical history, the next-shift kernel is common to both hypotheses and each conditional Gaussian KL cost is at most $C^2r^{2p}/(2\sigma^2)$. The chain rule gives $\mathrm{KL}\le nC^2r^{2p}/(2\sigma^2)$ even with measurable private randomization; the seed contributes zero. The testing bound $1-\mathrm{TV}$ and $\mathrm{TV}\le\sqrt{\mathrm{KL}/2}$ prove necessity. Bounded stopping is padded. $\square$
+
+**Theorem 90.4 (The pole-free and zero-reference exceptions).** At $k=0$ and $\gamma_0>0$, $\mathcal C_+$ has sharp $(p,N)=(2,2)$ and Gaussian cost $\Theta(\sigma^2r^{-4})$. At the optional reference $\gamma_0=0$ of Theorem 89.2, keeping strictly positive free candidate grounds, $k\ge1$ retains (90.10) and its Gaussian powers, whereas $k=0$ in $\mathcal C_+$ has sharp $(p,N)=(3,1)$ and Gaussian cost $\Theta(\sigma^2r^{-6})$. In either reference, $\mathcal C_0,k=0$ has length fixed by capacity alone.
+
+*Proof.* For $k=0$, Theorem 90.1 forces $\eta=2s$ and $\ell(x)=\gamma+2sx$. At positive $\gamma_0$,
+
+$$
+ H_s(x)=\gamma_0+s(2x-\gamma_0^2/2)
+ -\tfrac12s^2\gamma_0(2x-\gamma_0^2/2)+O(s^3).
+$$
+
+Its secant slope at two distinct fixed $x_i$ is $2s-\gamma_0s^2+O(s^3)$; the candidate slope is exactly $2s$. Equation (90.12) gives $s^2\le C\delta$. Choosing $\gamma=H_s(0)$ and $\eta=2s$, (90.13)–(90.15) give $|\ell-H_s|\le C(s^2x+s^3x^2)$ for all $x\ge0$, hence a full raw gap $O(s^2)$ by (90.16). At one fixed query choose instead $\gamma=H_s(x)-2sx>0$ for sufficiently small $s$, obtaining an exact alias of the same mass. Thus two is minimal.
+
+At $\gamma_0=0$, $H_s(x)=2\sqrt x\tanh(s\sqrt x)$, (90.13) uses the fixed mass-one measure $\mu_0$, and (90.14) is unchanged. The fixed-shift inverse still works since $F-\psi=G^2/F>0$ at the zero-load reference. For $k\ge1$, use the same quadrature but the load
+
+$$
+ \ell_s(x)=s^p+2sx(1-s^{p-1})\sum_j\frac{w_j}{1+s^2xu_j}.
+$$
+
+For $0<s<1$ it has positive ground, positive residues and the permitted mass, with $\ell_s'(0)=2s(1-s^{p-1})<2s$. Its extra load error is at most $s^p(1+2x)$. Theorem 90.1 and (90.16) give exact capacity and full raw error $O(s^p)$.
+
+For finite interpolation use (90.17) with $v=0$. Let $E$ mean integral minus quadrature with respect to $\nu_s$, and $P_0=D_s/(1+s^2x_0u)$. Matching at $x_0$ needs
+
+$$
+ \gamma_s=2sx_0E[P_0],\qquad
+ \ell_s'(0)=2s(1-E[D_s]).
+$$
+
+Both errors are strictly positive. For Gaussian quadrature, the Hermite remainder is $\pi_k(u)^2 f^{(2k)}(\xi)/(2k)!$; for Radau it is $u\pi_k(u)^2 f^{(2k+1)}(\xi)/(2k+1)!$. For $f=P_0$ its degree is one above exactness with positive leading coefficient; for $f=D_s$ it is two above with positive coefficients. The required derivatives are strictly positive on $[0,U]$, so the remainder is positive on positive $u$ away from the nodes. Infinite positive support makes each integrated error positive. Thus the interpolating load has strictly positive ground and $\ell_s'(0)<2s$, and Theorem 90.1 applies. This proves the same exact-count lower bound for $k\ge1$.
+
+For $k=0$, any one fixed positive shift instead satisfies
+
+$$
+ \ell(x)-H_s(x)\ge2sx-2\sqrt x\tanh(s\sqrt x)
+ =\tfrac23s^3x^2+O(s^5).
+$$
+
+It gives $s^3\le C\delta$ and excludes every exact different-length alias at that shift. Zero queries cannot do so. Choose $\eta=2s$, $\gamma=s^3$ for sharpness. Integrating $\tanh^2y\le y^2$ gives $0\le y-\tanh y\le y^3/3$, hence a full load error bounded by $s^3+(2/3)s^3x^2$ and full raw gap $O(s^3)$. All Gaussian claims follow by the preceding fixed-shift and full-curve testing argument. If $\eta=0,k=0$, (90.9) forces $s=0$. $\square$
+
+### 90.3. A three-shift alias and attribution
+
+An explicit physical $\mathcal C_0,k=1$ alias has $a=1$, $\beta=\log2$, $b_0=2\log2$, $\gamma_0=1$, $b=\log2$, and
+
+$$
+ \gamma=\frac{35596}{43573},\quad c=\frac{595690744}{47625289},\quad
+ \lambda=\frac{43573}{3279},\qquad
+ \ell(x)=\frac{44(993x+809)}{3279x+43573}.
+$$
+
+It matches $H_s$ at $x=1,4,9$. For exact mass use (90.4) with $t=1/100$, $d=1/10$, $B=(1+t)^2c/\lambda$, $D=\lambda(2\log2-B)-2(1+t)d$, $r=d^2/D$. The leaf residues are $r,c-r$, allocations $tr+d,t(c-r)$ and hub ground $\gamma-tc-d$. The bound $\log2>2/3$ proves
+
+$$
+ D>\frac{5097163472521}{1071569002500}>0,\qquad
+ 0<r<\frac{10715690025}{5097163472521}<c,\qquad
+ \gamma-tc-d=\frac{1409349583}{2381264450}>0.
+$$
+
+The exact mass is $2\log2$, so the whole capacity is $4+6\log2$ in both models. The symmetric temperatures at $z=1,2,3$ are $85/279$, $178157/1272711$, $807683/10547669$. The antisymmetric temperatures differ at all three shifts. More generally §85.4's antisymmetric probe sets the hub and its attachment to zero, and still recovers length linearly; the new constraints do not alter that local inverse.
+
+The Schur representation, Robin spectral measure, quadrature obstruction, physical lead transfer and Gaussian conditional-KL argument are antecedents from §§84–85 and 88–89. The exact all-mass realization range and one-extra-state construction, strict mass deficit and corrections for both quadrature and finite interpolation, and changed pole-free laws are the contributions of this append. The original source related to the broader anchor is S. Avdonin and J. Edward, [An inverse problem on a metric graph with cycle](https://arxiv.org/html/2508.10121v1), arXiv:2508.10121v1 (13 August 2025), Theorem 1. Its data include Schrödinger eigenvalues and eigenfunction normal derivatives at a boundary vertex and an adjacent internal vertex along a specified ring edge; its recovery of four lengths and potentials is a different experiment. No resolution of that external inverse problem or outside priority is claimed.
+
+## 91. Positive-density cable replacement at exactly fixed total capacity
+
+This section converts the lower-bound competitors in §90 into genuine cable graphs with dynamic atomic capacities. The budget is now $k+1$ additional leaf cables. It is not a budget of $k$ rational visible poles: each added cable has distributed modes. Densities and conductivities are strictly positive in every constructed graph, but their lower bounds are not uniform as $s\to0$. Cable lengths may be fixed arbitrary positive numbers; the coefficients and atomic masses are free to vary. All original outside atoms and leads remain as in §90.
+
+**Lemma 91.1 (Mass-preserving cable approximation at all positive shifts).** Replace an ideal hub-leaf conductance $g>0$ by a length $L>0$ cable of normalized conductivity $gL$ and density $C/L$, $C>0$, while subtracting $C$ from that leaf's atomic capacity. For finitely many such leaves and $C_i<m_i$, the total capacity is unchanged, all atoms remain positive, and their effective hub loads satisfy
+
+$$
+ |\ell_{\rm cable}(x)-\ell_{\rm ideal}(x)|\le x\sum_i C_i,
+ \qquad x\ge0.
+ \tag{91.1}
+$$
+
+Physical attachment coefficients are obtained by multiplying all these normalized quantities by $a$.
+
+*Proof.* Set $t=\sqrt{xC/g}$. The exact cable conormal block is
+
+$$
+ g\begin{pmatrix}t\coth t&-t\operatorname{csch}t\\-t\operatorname{csch}t&t\coth t\end{pmatrix}.
+$$
+
+At $C=0$ it extends to the ideal conductance block. The increments in its symmetric and antisymmetric eigenvalues are $gt\tanh(t/2)$ and $g[t\coth(t/2)-2]$. Both belong to $[0,xC/2]$. For the second use $t\coth(t/2)\ge2$ and $t\coth(t/2)-t\tanh(t/2)=2t/\sinh t\le2$; for the first use $\tanh u\le u$.
+
+At hub temperature one the effective hub load is the minimum of the shifted quadratic form over the leaf temperatures. Both original and replacement minimizers satisfy $0\le w_i\le1$: their vertex matrices have nonpositive off-diagonals and nonnegative row sums, with positive shifted leaf grounds, so the maximum principle applies. For any such $w$, the edge increment at $(1,w)$ lies in $[0,xC(1+w^2)/2]$. Atomic subtraction contributes $-xCw^2$. The total variation therefore has absolute value at most $xC$. Test each minimized quadratic form at the other form's minimizing leaf temperatures and sum over leaves. This gives (91.1). Cable capacity $\rho L=C$ exactly cancels the removed atomic capacity; multiplication by $a$ preserves the physical statement. $\square$
+
+**Theorem 91.2 (Distributed cable full-curve and sampling lower bounds).** For every $k\ge1$, both §90 full-curve sharpness families admit replacements with $k+1$ strictly positive-density leaf cables, positive residual atoms and strictly positive candidate grounds, at exactly the reference total capacity. Their full raw symmetric gaps remain $O(s^{4k+3})$ in the opening class and $O(s^{4k+1})$ in the massless-hub class. Thus the corresponding Gaussian lower costs hold for this cable-count experiment, including randomized adaptive symmetric shifts. This theorem claims lower bounds, not matching inverse upper bounds under a cable-count budget.
+
+*Proof.* For each $s>0$ choose $0<C_i<m_i$ with $\sum C_i\le s^p$, where $p$ is its hybrid exponent. Equation (91.1) and (90.16) give
+
+$$
+ |T_{\rm cable}(z)-T_{\rm ideal}(z)|
+ \le \frac{a}{2\beta^2}\operatorname{sech}^2(bz)\,z^2\sum_iC_i
+ \le C'\sum_iC_i
+$$
+
+uniformly in $z>0$ and $b\ge b_0/2$. Combine this with the original full-curve gap. Every individual graph has positive finite cable coefficients and positive residual atomic capacities. The same capacity identity is exact, not asymptotic. Choose the replaced alternative at $s=r$ before the private seed and apply the same-history conditional Gaussian KL chain bound from Theorem 90.3. $\square$
+
+**Theorem 91.3 (Exact finite-data cable aliases).** Fix $k\ge1$ and any $q=2k+2$ distinct positive symmetric shifts in the opening class, or $q=2k+1$ in the massless-hub class. For every sufficiently small fixed shortening $s>0$, there is a graph with $k+1$ strictly positive-density leaf cables, positive atomic leaf capacities, strictly positive grounds and exact capacity $C_{\rm ref}$ whose raw readings equal the reference at all those shifts. This holds at both the positive-ground and optional zero-ground references of §90. It implies the corresponding deterministic adaptive undersampling obstruction in this cable-count class.
+
+*Proof.* The finite interpolation in Theorems 90.3–90.4 gives an ideal canonical load with distinct positive $\lambda_j$, positive $c_j$, $\gamma>0$, $\eta>0$ in the opening class, and strict $M=2s>\ell'(0)$. Select the $t,d$ in (90.4) strictly at this load, and hold them fixed. In a neighborhood of the canonical parameters
+
+$$
+ \theta=(\gamma,\eta,c_1,\lambda_1,\ldots,c_k,\lambda_k)
+ \quad\hbox{or}\quad
+ \theta=(\gamma,c_1,\lambda_1,\ldots,c_k,\lambda_k),
+$$
+
+formulae (90.3)–(90.5), with
+
+$$
+ \Delta(\theta)=M-\eta-(1+t)^2\sum_jc_j/\lambda_j,
+ \qquad
+ r(\theta)=\frac{d^2}{\lambda_1\Delta(\theta)-2(1+t)d},
+$$
+
+give a smooth positive physical realization with the same exact total $M$. The inequalities $\Delta>0$, $0<r<c_1$ and $\gamma-t\sum c_j-d>0$ are strict and persist; in the massless class $\eta$ stays zero. This supplies actual physical coordinates, rather than treating a residue as a mass.
+
+The load-evaluation Jacobian at the $q$ nodes is invertible. Its columns are evaluations of
+
+$$
+ 1,\quad x\ \hbox{(opening class)},\quad
+ \frac{x}{x+\lambda_j},\quad -\frac{c_jx}{(x+\lambda_j)^2}.
+ \tag{91.2}
+$$
+
+A linear combination vanishing at all nodes, multiplied by $\prod_j(x+\lambda_j)^2$, is a polynomial of degree at most $q-1$ and has $q$ distinct roots. It is identically zero. Its double-pole coefficients first remove all $\lambda_j$ variations since $c_j\lambda_j>0$; its simple poles remove the $c_j$ variations since $\lambda_j>0$; the remaining affine or constant part removes the other variations. Thus the square matrix is invertible.
+
+Replace every ideal edge by a cable of fixed length $L_i>0$, conductivity $g_i(\theta)L_i$ and common capacity $\varepsilon$, subtracting $\varepsilon$ from its leaf atom. At every fixed positive shift, $t\coth t$ and $t\operatorname{csch}t$ are even analytic functions near $t=0$, hence analytic in $\varepsilon$ through $t^2=x\varepsilon/g_i(\theta)$. The finite conormal matrix and its leaf Schur complement are analytic in $(\theta,\varepsilon)$ near the ideal load; the leaf block is positive definite there. This analytic continuation is used only for the implicit function theorem; final cables have $\varepsilon>0$.
+
+Let $\Phi(\theta,\varepsilon)$ be the $q$ new effective-load values minus the target $H_s(x_i)$. At the ideal solution $\Phi(\theta_0,0)=0$, and its $\theta$ derivative is exactly the invertible matrix above because the mass-constrained physical realization has canonical load $\ell_\theta$ at $\varepsilon=0$. The finite-dimensional implicit function theorem supplies $\theta(\varepsilon)$ with $\Phi=0$ for every sufficiently small positive $\varepsilon$. Strict positivity, pole separation, $M>\ell_\theta'(0)$ and positive residual atoms persist. Total mass remains exactly $M$ at every parameter value, since each added cable capacity is subtracted from its own atom. Equation (90.7) therefore gives precisely the reference raw temperatures and (90.9) gives $C_{\rm ref}$. The allowed $\varepsilon$ neighborhood can depend on this fixed $s$; no uniform neighborhood as $s\to0$ is asserted.
+
+For fewer nodes, pad by distinct positive shifts. Freeze a deterministic adaptive protocol on its reference transcript and apply the construction to that finite list; induction reproduces its choices and replies. These are actual metric-edge diffusion operators with the form and physical Riesz observations of §88, not merely interpolation of arbitrary functions. $\square$
+
+### 91.4. Proof scope, authorship and reproducible checks
+
+The input heat proof is `heat/proof.txt`; the separately supplied companion conversion is `heat/positive-density-transfer.txt`, in the persistent `continued-frontiers-dec11` research directory. The heat proof author checked the companion argument without claiming its authorship. Their exact text and original `replay.py` are retained in the [portable replay bundle](../../../replay/passive-fixed-capacity-90-91/replay.py). A separate Codex publication audit independently reconstructed the all-mass range, divided-difference normalization, continuous Robin deficit, both interpolation signs, physical dynamic-mass heat weights, cable conormal bound and mass-constrained implicit-function argument, and wrote this append on 11 December 2026. No GPT Pro review of these additions is claimed. Earlier Pro review of §85 does not extend to the new capacity or cable results.
+
+The original exact replay checks 78 assertions, including the physical stiffness/mass matrices, both complete generalized spectra, exact heat weights, actual hyperbolic cable elimination, the continuous Robin norm and moments, the three-shift alias and zero-reference Hermite signs. The [separate independent exact checker](../../../replay/passive-fixed-capacity-90-91/independent_check.py) checks the nonnegative-ground endpoint, zero-capacity cable series, smooth fixed-mass coordinate map, confluent evaluation determinants and physical current/mass scaling. These finite symbolic checks supplement the quantified analytic proofs; they are not Lean/kernel certification.
+
+The §90 upper bounds and sharp counts concern the hybrid visible-pole budget. Section 91 proves distributed-cable lower bounds and exact aliases under an additional-leaf-cable count; it does not import the rational upper bounds into that larger class. Neither section determines separately prescribed microscopic masses, imposes a uniform lower bound on all cable densities, proves a noisy analytic continuation to point-time data, or transfers the result to higher-dimensional boundary PDE. The full external Avdonin–Edward inverse problem remains distinct.
+
+## 追加锚（本行以下为增补区）

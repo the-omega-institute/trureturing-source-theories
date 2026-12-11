@@ -1,0 +1,18 @@
+**Proposition 90.2 (An exact equal-capacity physical heat witness).** The load $\ell(x)=x+2+x/(x+2)$ has the following two realizations. In A the hub mass and ground are one, and its one leaf has mass, ground and hub conductance all two. In B the hub mass is one and hub ground is $9/5$, and the two leaves have respectively
+
+$$
+ (m,h,g)=\left(\frac{8978}{6425},\frac{17286}{6425},\frac{134}{1285}\right),
+ \qquad
+ \left(\frac{3872}{6425},\frac{704}{6425},\frac{1408}{1285}\right).
+$$
+
+Both capacities are three. Their physical generators have spectra $\{1,4\}$ and $\{1,2,4\}$, and in both
+
+$$
+ T_{hh}(x)=\frac{x+2}{(x+1)(x+4)},\qquad
+ H_{hh}(t)=\tfrac13e^{-t}+\tfrac23e^{-4t}.
+ \tag{90.6}
+$$
+
+*Proof.* In B use (90.4) with $t=d=1/10$, $r=1/257$, $c_1=1$, $\lambda_1=2$. Direct physical stiffness/mass determinants give the spectra and inverse hub entry (90.6); its partial fractions give the heat weights in the physical mass inner product. The extra mode is zero at the hub. In mass-normalized coordinates the hub and its normalized coupled leaf direction have the same matrix $\left(\begin{smallmatrix}3&-\sqrt2\\-\sqrt2&2\end{smallmatrix}\right)$ in A and B, while B has the orthogonal eigenvalue two. Thus their bright-space unitary fixes the hub and extends by the identity over any common cable assembly, preserving its trace constraints and form. Adding the same cables preserves all exterior resolvents and heat entries, and the total heat traces still differ by $e^{-2t}$. The equal-capacity invisible-mode phenomenon itself is already Proposition 88.7; the new assertion here is the full range and uniform constructive bound in Theorem 90.1. $\square$
+
