@@ -292,3 +292,4 @@ A 是沿实际步词求和的二阶反对称量，恰体现仓库中“反向翻
 正文中的程序名与结果文件路径对应以下固定版本；有限核验数据不代替普遍证明或 Lean 证书。
 
 - [verification.json](https://github.com/the-omega-institute/trureturing-experiments/blob/d96621ce210b8853b202a287ecb538bd7a6ae273/experiments/theory/grid-parity-transport/verification.json)
+- [verify_parity_transport.py](https://github.com/the-omega-institute/trureturing-tools/blob/1e14271f6bbf7b7ed8136a36039f760a42dd73b8/tools/scripts/agent/grid-parity-transport/verify_parity_transport.py)
