@@ -1,0 +1,507 @@
+LOW-AMPLITUDE EXPANDER ERASURE PAID BY THE ACTUAL ENTROPY DEBIT
+Scoped analytic advisory proof, 12 December 2026.
+Immutable Theory read pin: a50b6437e6fb48e4fd22225e85ed7179a0bf349a.
+Author: this Codex worker. No Pro, delegation, Lean, independent review,
+mathematical acceptance, publication, or external priority is claimed.
+
+RESULT IN ONE PARAGRAPH
+
+A reducing head plus the inherited balanced expander tail has a cap r+1
+physical erasure with a QUADRATIC signed score-witness loss, despite a
+LINEAR source-reconstruction error and an inherited all-small-cap source
+obstruction. Under explicit separation of the two eigenvalues of the
+ACTUAL retained likelihood from 1, the actual Umegaki debit pays that
+quadratic loss even at arbitrarily small positive tail amplitude. The
+coefficient-six surplus increases by at least (7/61) theta epsilon^2.
+This is an unconditional structural/surplus theorem for an explicit
+nonempty physical class. Strict-score improvement is conditional on a
+supplied strict input in that class; no above-six seed is supplied. A
+cap depending only on the strict margin, with arbitrary head and reference
+coherence, remains open. The all-encoder SOURCE obstruction below is an
+inherited theorem used to distinguish the new witness estimate; it is
+not a new all-encoder score obstruction.
+
+1. EXACT TARGET, REUSE, AND DIFFERENCE FROM THE PRIORS
+
+All manuscript locators in this section refer to the immutable pin above.
+Base means docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md;
+VI, IV, XXII mean its corresponding _CONTINUATION_*.md files.
+
+Base Definition 2.1 and Open Problem 8.1 ask whether the supremum C(2)
+of the squared ordinary, UNROTATED Petz trace error divided by positive
+true DPI loss, over all finite environments, is six. The score-cap
+subquestion here is: for every eta>0, is there a finite k(eta) such that
+EVERY physical input with S>6+eta has an ENVIRONMENTAL CPTP encoder of
+output dimension at most k(eta), unchanged retained P,Q, and actual
+recomputed score S_T>6+eta/2 at positive finite output loss?
+
+The requested reading has been used as follows.
+
+* VI Definition 486.1 and Proposition 486.2 give the supported physical
+  decoder, unchanged marginals, actual entropy debit and zero-loss clause.
+* VI Theorem 491.1 and Corollary 491.2 give the actual two-flag test.
+  For F=I_R tensor Pi, K=F sqrt(sigma)(I-F), its signed expectation is
+  Tr F(rho-Y)-j, where j=Tr W K K* - Tr W K* K. Its norm lower bound is
+  e_T >= e-2[e/2-Tr F(rho-Y)]-2 max(j,0). Dropping the positive jump or
+  replacing the joint cut by an unrelated environmental test is invalid.
+  Existence of a suitable Pi for arbitrary strict inputs is not proved.
+* IV 367.1 supplies the particular S_n and its ALL-small-cap contrast
+  contraction with g0=1/1280000, from the inherited block gap
+  gamma=1/80000. IV 368 has conditional strict twins AND a separate
+  cap-r+1 encoder preserving strict score despite poor source decoding.
+  VI 512 and 515 strengthen the inherited entropy/width obstruction;
+  VI 516--519 treat collective acquisition. These are not new results here.
+* VI Lemma 521.1 gives the signed surplus identity. VI 522--523 already
+  prove actual-debit improvement at the HIGH amplitude 999/1000 using
+  the linear bound ell <= theta epsilon. VI 525 already treats general
+  correlated/unequal-weight tails with a source-decoder bound. The new
+  point here is a finite-amplitude quadratic bound on the SCORE witness,
+  and its paid surplus at LOW amplitudes where 6d(epsilon)-4epsilon<0.
+* Accepted Theory #1250 is present at XXII 1185--1187. Its accepted
+  four-outcome filtered-tail decoder controls source error by
+  sqrt(160 theta q) sqrt(Delta), at cap r+4, and gives a small actual
+  debit when the tail's retained population q collapses. Here that
+  tail population is fixed at 1/2. Rank escapes and small amplitude do
+  not make its inherited source bound small with an arbitrarily small
+  strict margin. We instead erase to ONE tail flag and pay for the
+  actual signed witness loss with the actual entropy debit.
+* continuation-dec12/petz-score-cap-pro/answer.txt decomposes
+  rho_T-Y_T=M(rho-Y)+[M(Y)-Y_T] and sets witness loss ell_P,
+  signed benchmark contribution b, and debit delta. Its sufficient
+  joint budget is ell_P-b < e-sqrt(c(Delta-delta)). This is a useful
+  reduction, not a uniform cap theorem. Here M(Y)=Y_T is PROVED, b=0,
+  ell_P=e-e_T, and that joint budget is met on every supplied strict
+  input in the stated class by an explicit quadratic/debit inequality.
+* XXII 1179 is already an actual-debit threshold criterion, and 1180
+  combines a two-flag head with a correlated erased tail. Merely
+  restating these criteria would add no theorem.
+
+The exact problem, decoder, accepted #1250 proof, Pro answer, VI 491,
+IV 367--368, and VI 521--526 were read before selecting this result.
+A targeted search of the pinned Ordinary Petz volumes did not find the
+quadratic low-amplitude surplus estimate below. This is a scoped novelty
+assessment relative to inspected project priors, not an exhaustive
+literature search or a priority assertion. Source hashes and exact
+read-pin provenance are retained in source-evidence.json.
+
+2. PHYSICAL CONVENTIONS AND INHERITED COMPLETION
+
+Use retained-first order R tensor E, dim R=2. All logarithms are natural,
+trace norms are unhalved, and inverses/logarithms are on their supports.
+For density operators supp rho subset supp sigma, define
+
+ P=Tr_E rho, Q=Tr_E sigma, L=Q^(-1/2)P Q^(-1/2), W=L tensor I,
+ Y=sqrt(sigma) W sqrt(sigma),
+ Delta=D(rho||sigma)-D(P||Q), e=||rho-Y||_1.                (2.1)
+
+For an environmental CPTP T and M=id_R tensor T, set
+
+ rho_T=M rho, sigma_T=M sigma,
+ Y_T=sqrt(sigma_T)(L tensor I)sqrt(sigma_T),
+ Delta_T=D(rho_T||sigma_T)-D(P||Q), e_T=||rho_T-Y_T||_1.    (2.2)
+
+Environmental trace preservation fixes BOTH actual P,Q on every input,
+not just on this pair. Both returns are densities since Tr QL=1. By DPI,
+0<=Delta_T<=Delta; Delta_T=0 implies e_T=0 by supported Petz equality.
+The actual debit is
+
+ delta=Delta-Delta_T=D(rho||sigma)-D(rho_T||sigma_T).       (2.3)
+
+With p_T=supp sigma_T the ambient CPTP reference decoder is
+
+ D_sigma(Z)=sqrt(sigma) M*(sigma_T^(-1/2)Z sigma_T^(-1/2))
+              sqrt(sigma) + Tr((I-p_T)Z) sigma.           (2.4)
+
+The adjoint of the first CP term takes identity to p_T; the second CP
+term supplies the missing trace. The Kraus support relation
+p_T K_a sqrt(sigma)=K_a sqrt(sigma) and M*(L tensor I)=W give
+D_sigma(sigma_T)=sigma and D_sigma(Y_T)=Y. No invertibility off support
+is used. These are precisely the inherited physical identities, not a
+new decoder construction. In general M(Y) need not equal Y_T.
+
+For any c>0 put F_c=e^2-c Delta and F_{c,T}=e_T^2-c Delta_T.
+With ell=e-e_T one has the exact inherited balance
+
+ F_{c,T}-F_c=c delta-(e+e_T)ell.                          (2.5)
+
+In particular e,e_T<=2 makes 4 a valid universal upper bound on e+e_T.
+Source error and ell are different quantities. The argument below
+estimates ell directly, including the actual global L.
+
+3. A FINITE MATRIX LEMMA FOR A SIGNED WITNESS
+
+Lemma 3.1. Let A,D be n-by-n Hermitian matrices with A>=a I, D>=b I,
+where a,b>0, and let B be an arbitrary complex n-by-n matrix. Then
+
+ 0 <= || [[A,B],[B*,-D]] ||_1 - Tr A - Tr D
+      <= 2 ||B||_2^2/(a+b).                             (3.1)
+
+Here ||.||_2 is the Hilbert--Schmidt norm. If B is nonzero the first
+inequality is strict.
+
+Proof. Write H for the displayed Hermitian matrix. Its Schur complement
+-D-B*A^(-1)B is negative definite, so H has exactly n positive and n
+negative eigenvalues. Let Z be its rank-n positive spectral projection,
+with blocks Z_ij, and put x=Tr Z_11=Tr(I-Z_00)>=0. The equality of these
+traces uses rank Z=n. Projection multiplication gives
+
+ ||Z_10||_2^2=Tr(Z_11-Z_11^2)<=x.
+
+Consequently
+
+ Tr ZH-Tr A
+  =-Tr((I-Z_00)A)-Tr(Z_11 D)+2 Re Tr(Z_10 B)
+  <=-(a+b)x+2||B||_2 sqrt(x)
+  <=||B||_2^2/(a+b).
+
+Since ||H||_1=2Tr ZH-Tr H, its excess over Tr A+Tr D is twice
+Tr ZH-Tr A. The variational formula for the positive spectral trace,
+using diag(I,0), gives its nonnegativity. For strictness, equality would
+make diag(I,0) a maximizer of the rank-n projection variational formula. Since H has no zero eigenvalues,
+its positive spectral projection is the unique maximizing rank-n
+projection. It commutes with H, so equality would force B=0. This proves
+strictness. All operations are finite dimensional. QED.
+
+This is an elementary variational lemma, not an environmental encoder.
+Its application to the ACTUAL physical residual is the next step.
+
+4. THE LOW-AMPLITUDE PAID-ERASURE THEOREM
+
+Use the inherited involution explicitly. Let d>=1, n=4d, and set
+
+ D=diag(-3/4,-1/4,1/4,3/4) tensor I_d, R0=sqrt(I-D^2),
+ C4=(1/sqrt(3))*[[0,1,1,1],[-1,0,1,-1],
+                  [-1,-1,0,1],[-1,1,-1,0]],
+ U=(C4 tensor I_d) diag(I_d,V1,V2,I_d),
+ S_n=[[D,R0 U],[U* R0,-U* D U]],                          (4.1)
+
+where V1,V2 are arbitrary unitary d-by-d matrices. No expander assumption
+is needed until Section 6. Direct multiplication gives C4 C4*=I and
+S_n=S_n*, S_n^2=I. The traces of both diagonal blocks and of R0 U vanish,
+so Tr_E S_n=0. Also
+
+ ||D||=||U*DU||=3/4, ||R0 U||_2^2/n=11/16.               (4.2)
+
+Fix 0<theta<1 and 0<epsilon<=1/32. On R tensor E_h, dim E_h=r>=1,
+let A_h,B_h>=0 have trace 1-theta and supp A_h subset supp B_h.
+They may be singular, noncommuting and correlated. On E=E_h directsum C^n
+put
+
+ H_n=(I+epsilon S_n)/(2n), K_n=I/(2n),
+ rho=A_h directsum theta H_n,
+ sigma=B_h directsum theta K_n.                         (4.3)
+
+Both tail labels are faithful densities with marginal I_R/2. Thus the
+actual global P,Q are faithful, but no uniform lower bound on them or
+on the head/reference spectra is imposed. Compute L from (2.1).
+The decomposition (4.1) is to be made in an eigenbasis of THIS L.
+Equivalently, once the head is given, its P,Q determine L independently
+of V1,V2,d; choose the retained orientation of S_n accordingly. This is
+a choice of physical input, not permission for a retained rotation by T.
+
+Let lambda_-<1<lambda_+ be the eigenvalues of L, ordered so the first
+retained block corresponds to lambda_-. Put
+
+ alpha=1-lambda_-, beta=lambda_+-1, g=alpha+beta.
+
+Assume the precise likelihood separation
+
+ alpha>=1/4, beta>=1/4, g>=1.                            (4.4)
+
+Theorem 4.1. For EVERY finite physical pair (4.1)--(4.4), there is an
+environmental CPTP erasure T to dimension r+1 such that
+
+ P_T=P, Q_T=Q, M(Y)=Y_T,
+ 0<Delta<infinity, 0<=Delta_T<Delta,
+ delta=theta d(epsilon)>=theta epsilon^2/2,
+ q_dec:=||rho-D_sigma(rho_T)||_1=theta epsilon,
+ 0<ell=e-e_T<=theta (44/61) epsilon^2,                   (4.5)
+
+where d(x)=[(1+x)log(1+x)+(1-x)log(1-x)]/2. Uniformly for c>=6,
+
+ F_{c,T}-F_c >= theta epsilon^2(c/2-176/61)
+             >= (7/61) theta epsilon^2 >0.              (4.6)
+
+All these bounds are independent of d,V1,V2, r, the eigenvalues of Q,
+and the head support ranks. The cap r+1 itself still depends on r.
+
+If, additionally, the actual input score S=e^2/Delta is at least six,
+then the ACTUAL output gap is positive and
+
+ S_T>S+(7 theta epsilon^2)/(61 Delta_T)>S.               (4.7)
+
+In particular a supplied input S>6+eta transfers to S_T>6+eta/2 for
+every eta>0 for which the supplied input premise holds.
+
+Proof. Let Pi_h,Pi_n be the environmental summand projections and set
+
+ T(X)=(Pi_h X Pi_h)|_{E_h}
+        directsum Tr(Pi_n X Pi_n)|f><f|.                (4.8)
+
+Its Kraus operators are the kept inclusion composed with Pi_h and
+|f><u| for an orthonormal basis u of C^n. The adjoint products sum to
+I_E. It is CPTP on ALL matrices, including those having head/tail
+coherence. Thus it preserves the retained marginal on every joint
+input. On the specified block-diagonal pair its physical images are
+
+ rho_T=A_h directsum theta I_R/2,
+ sigma_T=B_h directsum theta I_R/2.
+
+Put Y_h=sqrt(B_h)(L tensor I_h)sqrt(B_h). Recomputing the ordinary
+returns, rather than assuming transport, gives
+
+ Y=Y_h directsum theta(L tensor I_n)/(2n),
+ Y_T=Y_h directsum theta L/2.                            (4.9)
+
+This proves M(Y)=Y_T. The tail's source populations are theta/2, whereas its return
+populations in this L basis are theta lambda_-/2 and theta lambda_+/2.
+No source population is substituted for a likelihood-weighted return
+population. The head may be singular; roots and (2.4) are supported there. The actual decoder is identity on the physical kept
+head labels, and appends I_n/n on the tail flag. Hence it reconstructs
+the tail source as theta K_n, giving q_dec=theta epsilon from the unit
+singular values of S_n. Both reference and actual benchmark are exactly
+reconstructed.
+
+For equal-trace supported blocks use D(A||B)=Tr A(log A-log B).
+Direct-sum logarithms and the tail marginal I_R/2 give the EXACT losses
+
+ Delta=D(A_h||B_h)+theta d(epsilon)-D(P||Q),
+ Delta_T=D(A_h||B_h)-D(P||Q),
+ delta=theta d(epsilon).                                (4.10)
+
+Scalar tail masses cancel inside the logarithmic ratios. Nonnegativity
+of Delta_T is DPI for the normalized FULL output pair, not a claim of
+DPI for a head subdensity with the wrong global marginals. The tail has
+n eigenvalues (1+epsilon)/(2n) and n of (1-epsilon)/(2n).
+Since d(0)=d'(0)=0 and d''(x)=1/(1-x^2)>=1, d(epsilon)>=epsilon^2/2.
+All logarithms are finite on their reference supports. Therefore Delta
+is finite and at least theta epsilon^2/2>0.
+
+It remains to prove the new witness estimate. Put
+
+ a_h=||A_h-Y_h||_1, z=||I_R-L||_1/2=g/2,
+ v=||I+epsilon S_n-L tensor I_n||_1/(2n).
+
+Direct sums give e=a_h+theta v, e_T=a_h+theta z and
+ell=theta(v-z). The matrix inside v has the signed blocks
+
+ [[alpha I+epsilon D, epsilon R0 U],
+  [epsilon U*R0, -beta I-epsilon U*DU]].                 (4.11)
+
+Its positive diagonal block is at least (alpha-3epsilon/4)I and its
+negative diagonal block is at most -(beta-3epsilon/4)I. These floors
+are positive under (4.4), epsilon<=1/32. Each diagonal perturbation
+has trace zero. Lemma 3.1 therefore gives the sharper parameter bound
+
+ 0<v-z <= [11 epsilon^2]/[16(g-3epsilon/2)].              (4.12)
+
+Strictness holds because R0 U is nonzero. The denominator is at least
+1-3/64=61/64. Thus v-z<=(44/61)epsilon^2, proving (4.5).
+No environmental reduction or decoder estimate was substituted for
+this joint trace-norm estimate.
+
+Finally (2.5), e+e_T<=4, (4.10) and (4.12) give (4.6):
+
+ c delta-(e+e_T)ell
+  >=theta epsilon^2[c/2-4(44/61)].
+
+For c=6 the bracket is 7/61. If S>=6 take c=S. Then F_S=0 and
+F_{S,T}>0. If Delta_T were zero, supported Petz equality would give
+e_T=0 and F_{S,T}=0, a contradiction. Dividing the positive surplus
+by the positive finite Delta_T proves (4.7). QED.
+
+The gain is paid by entropy in a literal sense: ell>0, so keeping the
+input denominator would LOWER the numerical score. With the actual
+physical denominator, (4.7) instead increases every supplied score
+at least six. There is no beneficial benchmark drift hidden in the
+calculation: the benchmark transport (4.9) makes that drift zero.
+
+5. EXACT SIGNED-WITNESS BUDGET AND DOWNSTREAM TRANSFER
+
+Take the Pro notation X=rho-Y, A=M(X), Z=M(Y)-Y_T. By (4.9), Z=0 and
+||A||_1=e_T. A norming Hermitian contraction for A therefore has
+b=Tr(HZ)=0 and ell_P=e-||A||_1=ell. These are actual signed quantities,
+not absolute-value surrogate errors.
+
+For a supplied S>6+eta and c=6+eta/2, (4.6) and F_c>0 show
+
+ (e-ell_P+b)^2-c(Delta-delta)>0.
+
+Moreover e-ell_P+b=e_T>0 and Delta-delta=Delta_T>0, so
+
+ ell_P-b < e-sqrt(c(Delta-delta)).                       (5.1)
+
+This is precisely the requested joint signed budget at cap r+1. Its
+proof uses the TRUE debit, with the retained subtraction unchanged.
+It does not attempt to make a source decoder meet the same margin.
+
+Corollary 5.1 (coefficient transfer, with a quantitative gap). If the
+ACTUAL compressed pair of Theorem 4.1 satisfies e_T^2<=6 Delta_T, then
+
+ e^2 <= 6 Delta-(7/61)theta epsilon^2 <6 Delta.           (5.2)
+
+Proof: rearrange (4.6) at c=6. QED.
+
+Thus a coefficient-six proof on this bounded head-plus-one-flag pair
+eliminates every environmental expander rank in (4.3), with the same
+actual P,Q. For example, if the output reference and source commute
+with a common retained eigenbasis, its ordinary error obeys the
+coefficient-two bound, and (5.2) applies. Indeed in this retained
+block-diagonal sector write the source as directsum_i p_i rho_i and
+reference as directsum_i q_i sigma_i. The ordinary return is
+directsum_i p_i sigma_i and Delta_T=sum_i p_i D(rho_i||sigma_i).
+Pinsker and Cauchy--Schwarz give e_T^2<=2Delta_T. More generally a
+validated bound on the actual cap-r+1 pair suffices. A finite cap alone
+is NOT assumed to establish coefficient six.
+
+6. THE SOURCE OBSTRUCTION COEXISTING WITH THE PAID WITNESS
+
+This section consumes, and does not claim to reprove, IV 367's expander
+existence/block-gap input. Choose the inherited V1,V2 along the available
+unbounded sizes for which, for EVERY environmental CPTP T' to dimension
+at most k and n>=2k,
+
+ ||(id_R tensor T')(S_n/(2n))||_1 <=1-g0,
+ g0=1/1280000.                                         (6.1)
+
+It includes pair-dependent T' and singular output references. Let
+c_h=||A_h-B_h||_1. Every T' restricted to either environmental summand
+is CPTP to the same output space, even if it mixes their images.
+Contraction on the head and (6.1) show
+
+ ||rho-sigma||_1=c_h+theta epsilon,
+ ||M'(rho-sigma)||_1<=c_h+theta epsilon(1-g0).            (6.2)
+
+For ANY joint CPTP decoder J of this output, contraction and the triangle
+inequality give
+
+ ||rho-JM'rho||_1+||sigma-JM'sigma||_1
+       >=theta epsilon g0.                            (6.3)
+
+If J is reference-exact, its SOURCE error is at least theta epsilon g0.
+This includes every completed physical reference Petz reverse. Our
+explicit erasure has the larger exact source error theta epsilon,
+while its score-witness loss is at most (44/61)theta epsilon^2 and its
+debit is at least theta epsilon^2/2. This quadratic/linear distinction
+holds at each fixed physical amplitude and arbitrarily large n. Nothing
+in (6.3) obstructs the joint signed budget, which (5.1) satisfies on all
+supplied strict inputs of this class.
+
+Conditional margin comparison, with quantifiers. Fix the head, theta,
+positive epsilon and the retained likelihood satisfying (4.4), and
+suppose their actual input score S is strictly above six. For
+V=diag(I_n,U*), V* S_n V=[[D,R0],[R0,-D]], and V commutes with
+L tensor I_n. Therefore the exact score and loss do not depend on the
+inherited V1,V2 or on d; this is the same controlled-twist principle
+already used in IV 368, not an admissible environmental encoder.
+
+Choose eta>0, fixed BEFORE k,n,T', with
+
+ eta<S-6,
+ a_eta sqrt(Delta)<theta epsilon g0,
+ a_eta=sqrt(6+eta)-sqrt(6+eta/2).                        (6.4)
+
+Such an eta exists because a_eta tends to zero. For example it suffices
+to take eta<min(S-6,4sqrt(6)theta epsilon g0/sqrt(Delta)).
+For every cap k and every available n>=2k, ALL reference-exact source
+reverses fail the usual sufficient error budget a_eta sqrt(Delta), by
+(6.3); arbitrary reverses fail that bound on the SUM of source and
+reference errors. Nevertheless the explicit dimension-r+1 erasure has
+S_T>S>6+eta and hence satisfies the desired strict output threshold.
+All constants and the margin are fixed before the all-encoder quantifier.
+This statement is CONDITIONAL on the fixed strict physical input; it
+does not exhibit one and is not an unconditional counterexample to C(2).
+
+For exact original retained-pair compensation: if a faithful finite seed
+rho_s,sigma_s with likelihood satisfying (4.4) is supplied, put
+xi=I_R/2 tensor I_r/r and A_h=rho_s-theta xi,
+B_h=sigma_s-theta xi. Taking theta below the common positive seed floor
+makes both heads positive. Appending theta H_n,theta K_n then preserves
+EXACTLY the seed's P,Q, hence its L. Continuity at theta=0 preserves any
+supplied strict seed score for all sufficiently small theta>0. This
+reuses IV 368's compensation. It produces no seed by itself.
+
+7. EARLIEST REMAINING BARRIER AND TERMINAL ADVICE
+
+The finite witness/debit estimate is proved, rather than left as an
+uncontrolled signed-jump condition. Its hypotheses are genuinely scoped:
+a common reducing environmental head/tail split, a balanced tracial tail,
+the inherited block orientation, a bounded head, and the quantitative
+separation (4.4) of the ACTUAL likelihood. General input pairs need not
+admit any such split or separation, and their benchmark drift need not
+vanish. There is no proved implication from S>6+eta to these hypotheses.
+
+The earliest missing implication for the unrestricted cap question is
+therefore structural: extracting from an arbitrary strict physical pair
+a cap controlled only by eta together with a compatible quadratic
+signed-witness/debit estimate. Here r is supplied and unbounded, so the
+cap r+1 is not k(eta). Establishing a uniform cap requires additional
+control of the head or a different encoder. The exact two-flag criterion
+VI 491 does not supply that extraction; #1250's collapsing-tail decoder
+and the Pro budget do not supply it either.
+
+Separately, the existence of any above-six seed, let alone one satisfying
+(4.4), is not established. The structural theorem, all-size surplus
+increase, and coefficient transfer are unconditional and nonvacuous;
+the strict-score and adverse-decoder-margin statements are explicitly
+conditional. The replay below contains only below-six examples and does
+not stand in for a strict input. No new uniform negative theorem for
+score localization, no C(2)=6 proof, and no all-encoder joint-budget
+obstruction is claimed.
+
+Terminal recommendation: PROPOSE Theorem 4.1 and Lemma 3.1 as a scoped
+analytic candidate, with Corollary 5.1 as a concrete coefficient-bound
+consumer, for owner review. Keep Sections 6 and the strict parts of 4--5
+conditional with their seed/likelihood hypotheses intact. Do not label
+this a solution of the unrestricted strict-score-cap question.
+
+SUPPLEMENT A. EXACT FORMULA AND NONEMPTY PHYSICAL EXAMPLES
+
+This supplement is not used to replace the uniform proof above.
+Within (4.4), for V=diag(I_n,U*) the conjugation V* (4.11) V (a
+JOINT controlled operation, not an environmental channel) splits the
+matrix into n two-by-two matrices.
+For s in {-3/4,-1/4,1/4,3/4}, each repeated d times, its diagonal entries
+are alpha+epsilon s and -beta-epsilon s and its off-diagonal entry is
+epsilon sqrt(1-s^2). Their signs are opposite. Therefore, EXACTLY,
+
+ v=(1/8) sum_s sqrt(g^2+4g epsilon s+4epsilon^2), z=g/2.  (A.1)
+
+Each root strictly exceeds g+2epsilon s, because 1-s^2>0 and the latter
+is positive. Summation proves v>z again. The coefficient identities and
+(4.12), not a local Taylor expansion, prove the uniform surplus theorem.
+
+A rational nonempty class, with arbitrary d,V1,V2 and epsilon<=1/32:
+
+ r=1, theta=1/10,
+ A_h=diag(1/5,7/10), B_h=diag(9/20,9/20).
+
+Both heads have trace 9/10 and are faithful. The actual global retained
+matrices are P=diag(1/4,3/4), Q=I/2; thus L=diag(1/2,3/2), g=1,
+alpha=beta=1/2, satisfying (4.4). The output residual is e_T=1/10 and
+
+ Delta_T=(1/5)log(4/9)+(7/10)log(14/9)
+          -(1/4)log(1/2)-(3/4)log(3/2)>0.
+
+Strict positivity follows analytically from strict classical log-sum:
+source/reference likelihood ratios in each retained row differ between
+the head and tail flag, both of positive reference mass. It is finite.
+The output is a classical retained/environment pair, so e_T^2<=2Delta_T.
+By (5.2) ALL these input pairs are strictly below six. This explicitly
+shows physical attainability of the structural hypotheses, without
+claiming attainability of the strict premise.
+
+SUPPLEMENT B. NUMERICAL/SYMBOLIC CHECKS, NOT A PROOF OR A STRICT SEED
+
+replay.py uses deterministic finite matrices at d=1,2,3, complex arbitrary
+unitaries, the rational example above, a correlated coherent head with
+noncommuting P,Q, and epsilon in {1/1024,1/128,1/32}. It checks physical
+positivity, both marginals, supported physical return recomputation,
+M(Y)=Y_T, decoder residual, exact Umegaki debit, the root formula, the
+quadratic bound, and the positive coefficient-six surplus increment.
+It separately tests Lemma 3.1 on generic noncommuting matrix blocks and
+uses exact rational arithmetic for the constants. No sampled unitaries
+are asserted to have the inherited expander gap. No floating-point test
+is evidence for an above-six input or any all-size quantified assertion.
+The all-size mathematical proof is Sections 2--6; replay-output.json is
+only a supplementary consistency check.

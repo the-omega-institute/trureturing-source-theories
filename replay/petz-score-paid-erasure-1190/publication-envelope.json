@@ -1,0 +1,243 @@
+{
+  "status": "prepared-only",
+  "publication_title": "Ordinary Petz: quadratic and coherent score-paid one-flag erasure",
+  "source": {
+    "repository": "the-omega-institute/trureturing-source-theories",
+    "pin": "aca843a789e4e279346b38c349f39ba24a06f3fd",
+    "source_id": "ordinary-petz-marginal-noise-and-boundary-testing-continuation-xxii",
+    "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XXII.md",
+    "atomizer": "generic-v1",
+    "prior": {
+      "bytes": 223684,
+      "lines": 3957,
+      "sha256": "a44da008da0f5328f5853e31888952f1c4dc6d8a3b69c38e8007b3c78ebaa265"
+    },
+    "combined": {
+      "bytes": 243736,
+      "lines": 4402,
+      "sha256": "a83ef615a412eda969e25724f7cc4b810e75c38cf1d079090a67e05df410d815"
+    },
+    "separator_hex": "0a",
+    "prior_git_blob": "515ac941c68394f717c8f7a1d9c3cadeb80886bd"
+  },
+  "append": {
+    "bytes": 20051,
+    "lines": 444,
+    "sha256": "d953af71ebb9da092e9669a5586871a518b76edc72a15e373aa38277d34d82cd"
+  },
+  "sections": [
+    1190,
+    1191,
+    1192,
+    1193
+  ],
+  "numbering_state": "Correct at the immutable pin; preparation neither reserves numbers nor changes the published source",
+  "reviewed_inputs": [
+    {
+      "path": "petz-score-witness-budget/proof.txt",
+      "bytes": 24561,
+      "lines": 507,
+      "sha256": "12c97a343f13e94de9c7a0c24ca964f50126b960a715766f87e8f055bfb31ad0"
+    },
+    {
+      "path": "petz-score-witness-budget/source-evidence.json",
+      "bytes": 3194,
+      "lines": 84,
+      "sha256": "7b1113f88b0aed8c189c3d5d982d78b9e6f875ec6572bf12e48452ea4e6680ce"
+    },
+    {
+      "path": "petz-score-witness-budget/replay.py",
+      "bytes": 6385,
+      "lines": 164,
+      "sha256": "5c2da512877e8b40751e200e2187a5810b2f56bfac4fa1fcb9cc07ccb8cf10af"
+    },
+    {
+      "path": "petz-score-witness-budget/replay-output.json",
+      "bytes": 14697,
+      "lines": 447,
+      "sha256": "f751120ed59d9f519c736a0a9e4341e8cefe1cd29ba604f30375c70d598daf62"
+    },
+    {
+      "path": "petz-score-witness-budget-audit/audit.txt",
+      "bytes": 19373,
+      "lines": 360,
+      "sha256": "ff40459603298dc20d15206422946be36a84841cf845bf2e79857f133731bfab"
+    },
+    {
+      "path": "petz-score-witness-budget-audit/checks.py",
+      "bytes": 14290,
+      "lines": 314,
+      "sha256": "b7cc32bfe2c07b7bc7c63ef6cf1860790634859a63b4705df1fb5ec542f462ca"
+    },
+    {
+      "path": "petz-score-witness-budget-audit/checks-output.json",
+      "bytes": 11732,
+      "lines": 378,
+      "sha256": "9e95c38bdcc6d993dd3b737c33a4d8bc3ebf0ad0831128751fb78c045f2f0e8e"
+    },
+    {
+      "path": "petz-coherent-paid-erasure/proof.txt",
+      "bytes": 5398,
+      "lines": 94,
+      "sha256": "5a4682ec5fb0c0bded8270bce57205459630191a69de1d38d53eff19c9abdb94"
+    },
+    {
+      "path": "petz-coherent-paid-erasure/sharp-ratio.txt",
+      "bytes": 2963,
+      "lines": 54,
+      "sha256": "cd1a1dcced45ba771c0111274717e61426f643cff2fa4b11d7a521ca4d817ef6"
+    },
+    {
+      "path": "petz-coherent-paid-erasure-audit/audit.txt",
+      "bytes": 20495,
+      "lines": 387,
+      "sha256": "918080b9a83bfbb2e336e994c57e8f9a969726ced210cccce9919ce929087901"
+    },
+    {
+      "path": "petz-coherent-paid-erasure-audit/readiness-brief.txt",
+      "bytes": 3896,
+      "lines": 67,
+      "sha256": "5dfdadddc66d7ae91c416b4d6abcef576448d4eb099781b80a8d8b522368e72b"
+    },
+    {
+      "path": "petz-coherent-paid-erasure-audit/checks.py",
+      "bytes": 14459,
+      "lines": 362,
+      "sha256": "5d0b3f498232f02073d6c12bc472663445046be90064af7e371f464846c3287d"
+    },
+    {
+      "path": "petz-coherent-paid-erasure-audit/checks-output.json",
+      "bytes": 79391,
+      "lines": 2574,
+      "sha256": "83dc9ff89a05562970bced959c324f3fe47cfb21ad5ef782891d272d812831d0"
+    },
+    {
+      "path": "petz-theory-publication/delivery-receipt.json",
+      "bytes": 12006,
+      "lines": 264,
+      "sha256": "657d783c7a9fd325eb868a0a0241d2c9c0b201f293b31bf54d6cb3653b400646"
+    }
+  ],
+  "prior_reviews": [
+    {
+      "proof": "petz-score-witness-budget/proof.txt",
+      "audit": "petz-score-witness-budget-audit/audit.txt",
+      "verdict": "APPROVE for scoped ordinary mathematical publication with the stated strictness clarification",
+      "clarification_included": "For positive epsilon, d(epsilon)>epsilon^2/2; this makes the displayed surplus and score lower bounds strict"
+    },
+    {
+      "proof": "petz-coherent-paid-erasure/proof.txt",
+      "audit": "petz-coherent-paid-erasure-audit/audit.txt",
+      "readiness": "petz-coherent-paid-erasure-audit/readiness-brief.txt",
+      "verdict": "APPROVE for scoped ordinary mathematical publication; inherited support/head setup spelled out"
+    }
+  ],
+  "sharp_ratio": {
+    "input": "petz-coherent-paid-erasure/sharp-ratio.txt",
+    "included": true,
+    "verification": "This preparation independently recalculated exact 4x4 blocks, spectral square, optimizer, Taylor coefficients and actual full marginals; symbolic replay passed",
+    "result": "lim_(epsilon down to 0) sup_(delta>0) (e-e_T)_+/delta = (alpha+beta)/(2 alpha beta)",
+    "domain": "Each fixed 0<alpha<1 and beta>0, all centered bounded Hermitian perturbations and finite tail dimensions, with any compatible fixed physical head and theta",
+    "attainment": "Fixed n=2, F=X_R tensor Z_E, B=bF, A=(b+d)F, b=d(alpha-beta)/(2 alpha beta); scale nonzero d to respect both norm bounds",
+    "qualification": "A sharp local loss/debit ratio, not the sharp global surplus comparator; commuting attaining perturbations do not restrict the general noncommuting theorem"
+  },
+  "mathematical_targets": [
+    {
+      "locator": "lemma/1190.1",
+      "name": "Signed block excess"
+    },
+    {
+      "locator": "theorem/1191.1",
+      "name": "Tracial low-amplitude paid erasure"
+    },
+    {
+      "locator": "theorem/1192.1",
+      "name": "Coherent signed loss paid by the actual debit"
+    },
+    {
+      "locator": "proposition/1193.1",
+      "name": "Sharp asymptotic loss/debit ratio"
+    }
+  ],
+  "request_target": {
+    "repository": "the-omega-institute/trureturing-requests",
+    "number": 1751,
+    "url": "https://github.com/the-omega-institute/trureturing-requests/issues/1751",
+    "antecedent_comment_url": "https://github.com/the-omega-institute/trureturing-requests/issues/1751#issuecomment-7627425827"
+  },
+  "related_request": {
+    "repository": "the-omega-institute/trureturing-requests",
+    "number": 1152,
+    "url": "https://github.com/the-omega-institute/trureturing-requests/issues/1152",
+    "role": "Related open binary Gibbs copywise-cap target; not substituted for exact #1751 follow-up"
+  },
+  "preserved_constraints": [
+    "General noncommuting A,B in coherent theorem, supported possibly singular and correlated noncommuting heads",
+    "Common reducing head/tail split; no cross-summand coherence",
+    "Actual full P,Q and L=Q^(-1/2)P Q^(-1/2), actual output roots and both unchanged marginals",
+    "Distinct tracial/coherent likelihood conditions; coherent theorem does not subsume the tracial theorem at alpha=beta=1/2",
+    "Source tail mass theta differs from return tail mass theta Tr(L)/2; head supplies remaining return mass",
+    "Signed coherent trace deficit retained; benchmark transport and linear source-decoder formula only asserted in the tracial class",
+    "Strict-score statements conditional on a supplied physical seed satisfying the relevant likelihood constraints",
+    "Cap r+1 depends on supplied, unbounded head dimension r",
+    "Inherited expander/source obstruction attributed to IV 367-368, with available n>=2k and conditional margin selected before cap quantifiers"
+  ],
+  "checks": {
+    "exact_algebra": "passed",
+    "physical_configurations": 7,
+    "prior_bytes_preserved": true,
+    "prior_final_anchor_body_free": true,
+    "combined_lines": 4402,
+    "capacity_limit": 5000,
+    "capacity_remaining_lines": 598,
+    "capacity_method": "Exact pinned native line-count predicate applied to in-memory prior + 0a + append; native revision command not run because no synthetic Git objects are written",
+    "four_antecedent_manuscripts_byte_identical_to_original_source_manifest": true,
+    "native_intake_or_atom_id_comparison": false,
+    "kernel_or_frozen_coverage": false,
+    "final_full_replay_byte_identical": true,
+    "portable_math_replay_passed": true,
+    "all_packet_hashes_verified": true,
+    "temporary_replay_outputs_removed": true
+  },
+  "packet": {
+    "append": {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/petz-paid-erasure-prep/append.txt",
+      "bytes": 20051,
+      "sha256": "d953af71ebb9da092e9669a5586871a518b76edc72a15e373aa38277d34d82cd"
+    },
+    "replay": {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/petz-paid-erasure-prep/replay.py",
+      "bytes": 18621,
+      "sha256": "44fd0eec7e7f7a22efbc2c20e3c2a1b088d933c25854a14d703e174e6cfc025b"
+    },
+    "fresh_replay_output": {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/petz-paid-erasure-prep/replay-output.json",
+      "bytes": 12116,
+      "sha256": "4e4f550c5352c1746cb96d99c51dec0aeaa16682b429652e6ae10af85ed178da"
+    },
+    "full_replay": "python3 -B replay.py > replay-output.json (requires pinned local Theory objects and sibling original inputs)",
+    "portable_math_replay": "python3 -B replay.py --math-only (requires only NumPy and SymPy; no Theory checkout or sibling inputs)",
+    "suggested_new_replay_directory": "replay/petz-score-paid-erasure-1190",
+    "publication_method": "Owner may append the exact appendix to the existing source, using the recorded separator and exact baseline; if current source differs, owner must recheck numbering/capacity and preserve that new baseline"
+  },
+  "not_established": [
+    "Above-six seed existence or exclusion",
+    "Uniform k(eta) independent of r",
+    "Unrestricted strict-excess localization (XXII Open hypothesis 1183.1)",
+    "Base Open Problem 8.1, C(2)=6",
+    "General coherent-tail all-encoder source obstruction",
+    "Sharp surplus comparator",
+    "Resolution or closure of Requests #1751 or #1152"
+  ],
+  "authority": {
+    "publication_decision": "owner",
+    "published": false,
+    "request_or_external_posts": false,
+    "git_writes": false,
+    "worktrees": 0,
+    "builds": 0,
+    "oracle_calls": 0,
+    "delegation": 0
+  },
+  "cleanup": "No worktree, download, build/cache or disposable tree created. Only the requested durable append/replay/handoff evidence and required runner files are retained."
+}

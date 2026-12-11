@@ -1,0 +1,444 @@
+## 1190. Score-paid erasure: physical setup and a signed block estimate
+
+This append gives two complementary, independently approved ordinary
+proofs from `petz-score-witness-budget/proof.txt` and
+`petz-coherent-paid-erasure/proof.txt`, followed by an exact verification
+of the latter's `sharp-ratio.txt`. All antecedent locators refer to Theory
+[`aca843a789e4e279346b38c349f39ba24a06f3fd`](https://github.com/the-omega-institute/trureturing-source-theories/tree/aca843a789e4e279346b38c349f39ba24a06f3fd/docs/develop/theory).
+Base denotes `ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md`;
+IV, VI and XXII denote its corresponding continuation volumes. This batch
+follows XXII §1189 and changes no prior assertion or byte.
+
+Use retained-first order $R\otimes E$, $R=\mathbb C^2$, natural logarithms,
+unhalved trace norms, and supported inverses and logarithms. For densities
+with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$, set
+
+$$
+\begin{gathered}
+P=\operatorname{Tr}_E\rho,\quad Q=\operatorname{Tr}_E\sigma,\quad
+L=Q^{-1/2}PQ^{-1/2},\quad Y=\sqrt\sigma(L\otimes I_E)\sqrt\sigma,\\
+e=\|\rho-Y\|_1,\qquad
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+\end{gathered} \tag{1190.1}
+$$
+
+For environmental CPTP $T$ and $M=\mathrm{id}_R\otimes T$, recompute
+$Y_T=\sqrt{M\sigma}(L\otimes I)\sqrt{M\sigma}$, $e_T=\|M\rho-Y_T\|_1$,
+and $\Delta_T=D(M\rho\Vert M\sigma)-D(P\Vert Q)$. Write
+$\delta=\Delta-\Delta_T$, $\ell=e-e_T$ and $F_c=e^2-c\Delta$.
+Both actual marginals are unchanged, both full returns are densities,
+$0\le\Delta_T\le\Delta$, and supported Petz equality gives
+$\Delta_T=0\Rightarrow e_T=0$ (VI 486). The inherited balance is
+
+$$
+F_{c,T}-F_c=c\delta-(e+e_T)\ell,\qquad e,e_T\le2.
+\tag{1190.2}
+$$
+
+Throughout, $E=E_h\oplus\mathbb C^n$, $r=\dim E_h\ge1$,
+$0<\theta<1$, and the head blocks $A_h,B_h\ge0$ have trace $1-\theta$
+and $\operatorname{supp}A_h\subseteq\operatorname{supp}B_h$.
+They may be singular, correlated and noncommuting. Both labels reduce
+this environmental split; coherence across the split is excluded.
+The tail labels below have marginal $I_R/2$. Thus the actual $P,Q$ are
+faithful and depend on the head and $\theta$, not on tail size or
+perturbations. In their actual likelihood eigenbasis write
+$L=\operatorname{diag}(1-\alpha,1+\beta)$, with
+$0<\alpha<1$, $\beta>0$, $g=\alpha+\beta$. Choosing this algebraic
+basis does not authorize the encoder to act on $R$.
+
+The inherited one-flag erasure keeps the head and traces out the tail:
+
+$$
+T(X)=(\Pi_hX\Pi_h)|_{E_h}\oplus
+       \operatorname{Tr}(\Pi_nX\Pi_n)|f\rangle\langle f|.
+\tag{1190.3}
+$$
+
+The kept inclusion and $|f\rangle\langle u|$ for a tail orthonormal basis
+are Kraus operators whose adjoint products sum to $I_E$. This is
+environmental CPTP on all matrices, including cross-summand inputs, with
+output dimension $r+1$. On either class below its output labels are
+$A_h\oplus\theta I_R/2$ and $B_h\oplus\theta I_R/2$.
+Put $Y_h=\sqrt{B_h}(L\otimes I_r)\sqrt{B_h}$ and
+$a_h=\|A_h-Y_h\|_1$. Then
+
+$$
+Y_T=Y_h\oplus\theta L/2,\quad
+e_T=a_h+\theta g/2>0,\quad
+\Delta_T=D(A_h\Vert B_h)-D(P\Vert Q)>0.
+\tag{1190.4}
+$$
+
+Here relative entropy on the equal-trace supported head blocks has its
+usual trace formula; positivity of the displayed difference follows
+from DPI for the full normalized output and its equality case, not DPI
+with the wrong head marginals. All losses are finite. There is no uniform
+lower bound on $\Delta_T$ as the head and $\theta$ vary.
+
+**lemma 1190.1 (signed block excess).** If $C,D\ge0$ are $n$ by $n$
+with $C\ge uI$, $D\ge wI$, $u,w>0$, and $Z$ is arbitrary, then
+
+$$
+0\le\left\|\begin{pmatrix}C&Z\\Z^*&-D\end{pmatrix}\right\|_1
+       -\operatorname{Tr}C-\operatorname{Tr}D
+\le\frac{2\|Z\|_2^2}{u+w}. \tag{1190.5}
+$$
+
+The first inequality is strict if $Z\ne0$; $\|\cdot\|_2$ is the
+Hilbert--Schmidt norm. No blocks need commute.
+
+Proof. The Schur complement gives inertia $(n,n)$. For the rank-$n$
+positive spectral projection $V$, let
+$t=\operatorname{Tr}V_{22}=\operatorname{Tr}(I-V_{11})$.
+Projection multiplication gives $\|V_{21}\|_2^2\le t$. Hence the positive
+spectral trace minus $\operatorname{Tr}C$ is at most
+$-(u+w)t+2\|Z\|_2\sqrt t\le\|Z\|_2^2/(u+w)$.
+Converting to trace norm doubles this bound. The trial projection
+$\operatorname{diag}(I,0)$ gives nonnegativity. Equality would make it
+the unique positive spectral projection, forcing $Z=0$.
+
+## 1191. Quadratic witness loss on the inherited balanced tracial tail
+
+For $n=4d$, $d\ge1$, use the IV 367 involution, written explicitly as
+
+$$
+\begin{gathered}
+D_0=\operatorname{diag}(-3/4,-1/4,1/4,3/4)\otimes I_d,
+\quad R_0=\sqrt{I-D_0^2},\\
+C_4=\frac1{\sqrt3}\begin{pmatrix}
+0&1&1&1\\-1&0&1&-1\\-1&-1&0&1\\-1&1&-1&0
+\end{pmatrix},\quad
+V=(C_4\otimes I_d)\operatorname{diag}(I_d,V_1,V_2,I_d),\\
+S_n=\begin{pmatrix}D_0&R_0V\\V^*R_0&-V^*D_0V\end{pmatrix},
+\qquad V_1,V_2\text{ arbitrary unitary}.
+\end{gathered} \tag{1191.1}
+$$
+
+Direct multiplication gives $S_n=S_n^*$, $S_n^2=I$,
+$\operatorname{Tr}_E S_n=0$, $\|D_0\|=3/4$ and
+$\|R_0V\|_2^2=11n/16$. No expander assumption is used in the next theorem.
+
+**theorem 1191.1 (tracial low-amplitude paid erasure).** In the setup of
+§1190 take
+$\rho=A_h\oplus\theta(I+\varepsilon S_n)/(2n)$ and
+$\sigma=B_h\oplus\theta I/(2n)$, orienting (1191.1) in the actual $L$
+basis. Suppose $0<\varepsilon\le1/32$,
+$\alpha,\beta\ge1/4$ and $g\ge1$. The channel (1190.3) satisfies
+
+$$
+\begin{gathered}
+M(Y)=Y_T,\quad 0<\Delta_T<\Delta<\infty,\quad
+\delta=\theta d(\varepsilon)>\theta\varepsilon^2/2,\\
+0<\ell\le\frac{11\theta\varepsilon^2}{16(g-3\varepsilon/2)}
+             \le\frac{44}{61}\theta\varepsilon^2,\\
+F_{c,T}-F_c>\theta\varepsilon^2(c/2-176/61)
+            \ge\frac7{61}\theta\varepsilon^2\quad(c\ge6),\\
+d(x)=\tfrac12[(1+x)\log(1+x)+(1-x)\log(1-x)].
+\end{gathered} \tag{1191.2}
+$$
+
+Proof. Recomputing gives $Y=Y_h\oplus\theta(L\otimes I_n)/(2n)$,
+so benchmark transport holds here. Direct-sum logarithms and the $n$
+eigenvalues of each sign of $S_n$ give the exact debit
+$\delta=\theta d(\varepsilon)$. Since $d(0)=d'(0)=0$ and
+$d''(x)=1/(1-x^2)$, integration gives the strict inequality
+$d(\varepsilon)>\varepsilon^2/2$ for positive $\varepsilon$.
+This is the strictness clarification required by the independent audit.
+The residual tail matrix is
+
+$$
+\begin{pmatrix}
+\alpha I+\varepsilon D_0&\varepsilon R_0V\\
+\varepsilon V^*R_0&-\beta I-\varepsilon V^*D_0V
+\end{pmatrix}. \tag{1191.3}
+$$
+
+Its positive/negative diagonal floors are
+$\alpha-3\varepsilon/4$, $\beta-3\varepsilon/4>0$; both diagonal
+perturbations have trace zero. Apply Lemma 1190.1 and divide by $2n$.
+The off-diagonal HS square is $11n\varepsilon^2/16$ and
+$g-3\varepsilon/2\ge61/64$. Strict loss follows from $R_0V\ne0$.
+Equation (1190.2), $e+e_T\le4$ and the strict debit bound prove (1191.2).
+
+For a supplied actual score $s=e^2/\Delta\ge6$, taking $c=s$ yields
+$S_T=e_T^2/\Delta_T>s+7\theta\varepsilon^2/(61\Delta_T)>s$.
+Conversely, an actual output bound $e_T^2\le6\Delta_T$ implies
+$e^2<6\Delta-(7/61)\theta\varepsilon^2$. Finite cap alone does not
+supply that output bound.
+
+For a physical example take $r=1$, $\theta=1/10$,
+$A_h=\operatorname{diag}(1/5,7/10)$ and $B_h=(9/20)I_R$.
+Then $P=\operatorname{diag}(1/4,3/4)$, $Q=I_R/2$ and
+$\alpha=\beta=1/2$. Its classical output satisfies
+$e_T^2\le2\Delta_T$ by Pinsker, so these inputs remain below six.
+
+The inherited completed reference reverse (VI 486) reconstructs the
+physical kept head and appends $I_n/n$ on the erased tail; its source
+error here is exactly $\theta\varepsilon$, distinct from the quadratic
+score-witness loss. For IV 367's available expander choices, its inherited
+all-small-cap contrast contraction has $g_{\rm exp}=1/1280000$:
+for every cap $k$, available $n\ge2k$, and environmental encoder $T'$ of
+that cap, every joint decoder $J$ obeys
+
+$$
+\|\rho-J(\mathrm{id}\otimes T')\rho\|_1+
+\|\sigma-J(\mathrm{id}\otimes T')\sigma\|_1
+\ge\theta\varepsilon g_{\rm exp}. \tag{1191.4}
+$$
+
+This follows by contraction on the head and the inherited contrast gap
+on the tail, then the triangle inequality. For reference-exact $J$ it
+is a source-error bound; it is not a score obstruction. Conditional on
+a fixed strict input in this class, its score is independent of the
+twists and $d$: joint conjugation by $\operatorname{diag}(I,V^*)$ gives
+$v=\frac18\sum_{t\in\{-3/4,-1/4,1/4,3/4\}}
+\sqrt{g^2+4g\varepsilon t+4\varepsilon^2}$ and $e=a_h+\theta v$.
+That conjugation is not an environmental encoder. Choose one $\eta>0$
+with $\eta<s-6$ and
+$(\sqrt{6+\eta}-\sqrt{6+\eta/2})\sqrt\Delta
+ <\theta\varepsilon g_{\rm exp}$ before quantifying over $k,n,T'$.
+Then (1191.4) defeats this sufficient source-decoder margin, while the
+cap-$r+1$ erasure increases the actual score. No strict input or one
+fixed $n$ against all caps is inferred; expander existence and the gap
+remain attributed to IV 367–368, not to this append.
+
+## 1192. General noncommuting perturbations and coherent reference tails
+
+**theorem 1192.1 (coherent signed loss paid by the actual debit).** In
+§1190 let $n\ge1$, $A=A^*$, $B=B^*$, $\|A\|,\|B\|\le1$ and
+$\operatorname{Tr}_E A=\operatorname{Tr}_E B=0$. With
+$0<\varepsilon<1/2$, put $U=I+\varepsilon A$, $S=I+\varepsilon B$,
+$G=\sqrt S$ and
+$\rho=A_h\oplus\theta U/(2n)$,
+$\sigma=B_h\oplus\theta S/(2n)$. No commutation between $A,B,L$
+or their blocks is assumed. Define
+
+$$
+K=2+2\max(\alpha,\beta),\quad
+g_0=g-2K\varepsilon,\quad b_0=|\alpha-\beta|+g\varepsilon,\quad
+C_*=g_0-b_0^2/g. \tag{1192.1}
+$$
+
+Assume $\alpha>K\varepsilon$, $\beta>K\varepsilon$, $C_*>0$.
+The same channel (1190.3) preserves both actual $P,Q$ and satisfies
+
+$$
+\begin{gathered}
+0<\Delta_T\le\Delta<\infty,\qquad
+\delta=\theta D(U/(2n)\Vert S/(2n)),\\
+\frac{\theta\varepsilon^2\|A-B\|_2^2}{4n(1+\varepsilon)}
+\le\delta\le
+\frac{\theta\varepsilon^2\|A-B\|_2^2}{4n(1-\varepsilon)},\qquad
+\ell_+\le\frac{2(1+\varepsilon)}{C_*}\delta.
+\end{gathered} \tag{1192.2}
+$$
+
+If also $C_*>4(1+\varepsilon)/3$, then for every $c\ge6$,
+
+$$
+F_{c,T}-F_c\ge
+\left[c-\frac{8(1+\varepsilon)}{C_*}\right]\delta.
+\tag{1192.3}
+$$
+
+This is strictly positive when $A\ne B$. At $A=B$, $\delta=0$ and
+nondecrease still holds; the signed loss need not be positive.
+
+Proof. Direct roots give
+$Y=Y_h\oplus\theta G(L\otimes I_n)G/(2n)$, whereas $Y_T$ is
+(1190.4). In general $M(Y)\ne Y_T$. Put $D=A-B$,
+$J=\operatorname{diag}(\alpha I_n,-\beta I_n)$,
+$H=U-G(L\otimes I_n)G=\varepsilon D+GJG$, and $Z=G_{-+}$.
+Centering gives $\operatorname{Tr}D_{ii}=0$ and
+$\operatorname{Tr}(G^2)_{ii}=n$. Exact block multiplication yields
+
+$$
+\operatorname{Tr}H_{--}=\alpha n-g\|Z\|_2^2,\quad
+\operatorname{Tr}H_{++}=-\beta n+g\|Z\|_2^2,\quad
+\ell=\theta\left(\frac{\|H\|_1}{2n}-\frac g2\right).
+\tag{1192.4}
+$$
+
+Thus the signed diagonal trace is $ng-2g\|Z\|_2^2$. Its negative
+correction must be retained even when the benchmark drifts.
+Functional calculus gives
+$\|G-I\|\le\varepsilon/(1+\sqrt{1-\varepsilon})\le\varepsilon$,
+$\|G\|\le\sqrt{1+\varepsilon}$ and
+$\|GJG-J\|\le2\max(\alpha,\beta)\varepsilon$.
+The last inequality uses
+$(1+\sqrt{1+\varepsilon})/(1+\sqrt{1-\varepsilon})<2$.
+Hence $\|H-J\|\le K\varepsilon$, giving the asserted positive
+diagonal floors. The exact off-diagonal formula is
+$H_{-+}=\varepsilon D_{-+}+\alpha G_{--}Z-\beta ZG_{++}$.
+Subtracting $I$ from its diagonal $G$ blocks proves
+$\|H_{-+}\|_2\le x+b_0y$, where
+$x=\varepsilon\|D_{-+}\|_2$, $y=\|Z\|_2$. Lemma 1190.1 now gives
+
+$$
+\frac{\|H\|_1}{2n}-\frac g2
+\le\frac1n\left[\frac{(x+b_0y)^2}{g_0}-gy^2\right]
+\le\frac{x^2}{nC_*}. \tag{1192.5}
+$$
+
+The final concave quadratic has maximizer
+$y=xb_0/(gg_0-b_0^2)$ and maximum $x^2/C_*$. In particular the
+bound remains valid at $D=0$, without dividing by $\delta$.
+The entropy debit is exact by direct sums and unchanged retained
+subtraction. For $X_t=S+t\varepsilon D$ all eigenvalues are in
+$[1-\varepsilon,1+\varepsilon]$. In an $X_t$ eigenbasis the Hessian
+of $\operatorname{Tr}X\log X$ is
+$\sum_{ij}|(\varepsilon D)_{ij}|^2\log[x_i,x_j]$, with divided
+differences between $1/(1+\varepsilon)$ and $1/(1-\varepsilon)$.
+Its exact Bregman integral has weight $1-t$ and integral $1/2$;
+division by $2n$ proves the two entropy bounds. Use
+$\|D\|_2^2\ge2\|D_{-+}\|_2^2$ in (1192.5) to obtain (1192.2),
+then (1190.2) to obtain (1192.3). Equation (1190.4) supplies the
+positive output gap independently of any strict-input premise.
+
+Under the strict $C_*$ condition, a supplied score $s\ge6$ satisfies
+$S_T\ge s+[s-8(1+\varepsilon)/C_*]\delta/\Delta_T\ge s$,
+strictly if $A\ne B$. Thus a supplied $s>6+\eta$ keeps that threshold.
+An actual output bound $e_T^2\le6\Delta_T$ instead yields
+$e^2\le6\Delta-[6-8(1+\varepsilon)/C_*]\delta$.
+All constants are uniform in $n$ and in coalescing noncommuting
+perturbations; the cap $r+1$ retains its head dependence.
+
+Since $C_*(0)=4\alpha\beta/g$, the convenient sufficient condition
+$1/\alpha+1/\beta<3$ gives a nonempty sufficiently small amplitude
+interval. It is more restrictive than Theorem 1191.1: its example
+$\alpha=\beta=1/2$ fails this coherent surplus criterion. Physical
+nonemptiness follows from
+$P=\operatorname{diag}(1/6,5/6)$,
+$Q=\operatorname{diag}(2/3,1/3)$, $0<\theta<1/3$, and heads
+$(P-\theta I/2)\otimes\tau$, $(Q-\theta I/2)\otimes\tau$ for any
+environmental head density $\tau$. Here $\alpha=3/4$, $\beta=3/2$,
+$K=5$, $C_*=2-(23/2)\varepsilon-(9/4)\varepsilon^2$; every
+$0<\varepsilon\le1/32$ satisfies the strict criterion. For instance
+$A=Z_R\otimes Z_E$, $B=X_R\otimes Z_E$ are centered, norm-one,
+anticommuting perturbations with coherent reference. At $\theta=1/10$,
+$\varepsilon=1/100$, the supplied independent audit computes an actual
+surplus increment about $5.87517\,10^{-5}$ and scores about $0.724982$
+and $0.725068$. This is a nonempty gain example, not a strict seed.
+
+## 1193. Sharp local loss/debit ratio, attribution and outstanding scope
+
+**proposition 1193.1 (sharp asymptotic ratio).** Fix any
+$0<\alpha<1$, $\beta>0$. Let $R_\varepsilon$ be the supremum of
+$\ell_+/\delta$ at $\delta>0$ over the centered perturbations of
+Theorem 1192.1, allowing every finite tail dimension, for a compatible
+fixed head and $\theta$. Then
+
+$$
+\lim_{\varepsilon\downarrow0}R_\varepsilon
+=\frac{\alpha+\beta}{2\alpha\beta}. \tag{1193.1}
+$$
+
+Every such likelihood admits a physical fixed head. No surplus criterion
+is assumed for this ratio statement.
+
+Proof. For sufficiently small $\varepsilon$, the floors and $C_*>0$
+hold uniformly over the perturbations. Theorem 1192.1 gives
+$\limsup R_\varepsilon\le2/C_*(0)=g/(2\alpha\beta)$.
+For the converse use $n=2$, $Z_E=\operatorname{diag}(1,-1)$ and
+$F=\begin{pmatrix}0&Z_E\\Z_E&0\end{pmatrix}$, and put
+$B=bF$, $A=aF$, $d=a-b\ne0$, $c=\alpha-\beta$.
+Choose $b=dc/(2\alpha\beta)$, $a=b+d$ and scale $d$ to make
+$|a|,|b|\le1$. These are centered Hermitian perturbations.
+Write $G=uI+vF$ with
+$u=(\sqrt{1+\varepsilon b}+\sqrt{1-\varepsilon b})/2$,
+$v=(\sqrt{1+\varepsilon b}-\sqrt{1-\varepsilon b})/2$.
+Thus $u^2+v^2=1$, $2uv=\varepsilon b$ and
+$(u^2-v^2)^2=1-\varepsilon^2b^2$. Each environmental sector of
+$H=\varepsilon dF+GJG$ has trace $c$, diagonal difference
+$g(u^2-v^2)$ and off-diagonal entry
+$\pm\varepsilon(d+cb/2)$. Its eigenvalues have opposite signs
+for sufficiently small $\varepsilon$. Consequently the exact norm is
+
+$$
+\begin{aligned}
+\frac{\|H\|_1}{2n}
+&=\tfrac12\sqrt{g^2+4\varepsilon^2(d^2+cdb-\alpha\beta b^2)}\\
+&=\frac g2\sqrt{1+\frac{\varepsilon^2d^2}{\alpha\beta}}
+=\frac g2+\frac{g d^2}{4\alpha\beta}\varepsilon^2
+ +O(\varepsilon^4).
+\end{aligned} \tag{1193.2}
+$$
+
+The commuting tail labels have the binary divergence
+
+$$
+\frac\delta\theta=
+\frac{1+\varepsilon a}{2}\log\frac{1+\varepsilon a}{1+\varepsilon b}
++\frac{1-\varepsilon a}{2}\log\frac{1-\varepsilon a}{1-\varepsilon b}
+=\frac{d^2}{2}\varepsilon^2+O(\varepsilon^4).
+\tag{1193.3}
+$$
+
+Since $\ell=\theta(\|H\|_1/(2n)-g/2)$, the ratio tends to (1193.1).
+These special commuting perturbations witness sharpness only; the upper
+bound and Theorem 1192.1 retain arbitrary noncommuting $A,B$.
+For a physical realization take
+$Q=\operatorname{diag}(\beta/g,\alpha/g)$ and
+$P=\operatorname{diag}((1-\alpha)\beta/g,(1+\beta)\alpha/g)$.
+They are faithful densities with exactly this $L$. Choose
+$0<\theta<\min(1,2\lambda_{\min}(P),2\lambda_{\min}(Q))$;
+the $r=1$ heads $P-\theta I/2$, $Q-\theta I/2$ are positive and
+restore exactly the full marginals after attachment. At $\alpha=\beta$
+the optimizer has $b=0$; nonzero $b/d$ tending to zero approaches the
+same supremum if genuine reference coherence is required. This sharp
+ratio does not determine the sharp surplus comparator: the global factor
+$e+e_T$ need not approach four.
+
+The return/source normalization distinction is essential in both
+theorems: source tail mass is $\theta$, while the input and output return
+tail masses are $\theta\operatorname{Tr}L/2$, generally different from
+$\theta$. The head return supplies the remaining mass. The coherent
+theorem accounts for benchmark drift through (1192.4); it does not borrow
+the tracial theorem's transport or its source-reconstruction formula.
+
+Antecedents and provenance. VI 486 supplies the supported physical reverse
+and equality case; VI 491 the signed binary drift; VI 521 the surplus
+identity; VI 522–523 the one-flag tracial erasure and high-amplitude
+conditional mechanisms; VI 525–526 correlated-tail entropy/source bounds
+and drift examples. IV 367–368 supplies the hard involution, inherited
+expander gap and conditional source/score separation. XXII 1178–1183
+already synthesizes block defects and actual debit. XXII 1185–1189
+(Theory #1250) is a different four-outcome, collapsing-population source
+codec: here the normalized tail marginal stays $I_R/2$ and there is one
+tail flag. New repo-derived content is the finite-amplitude quadratic
+tracial estimate, the coherent signed-trace/$C_*$ control, and the sharp
+local ratio just checked by exact block algebra. No outside-priority
+claim is made for these estimates or their elementary methods.
+
+The supplied Codex CLI author proofs were separately reviewed in
+`petz-score-witness-budget-audit/audit.txt` and
+`petz-coherent-paid-erasure-audit/audit.txt`; both approve the scoped
+ordinary mathematics. The tracial strictness clarification is included
+above. This single Codex editorial preparation independently checked
+the sharp-ratio supplement; it used no Oracle or delegated reviewer and
+does not attribute that supplement's review to the earlier auditors.
+Original input byte identities, source pin, exact algebra and finite
+physical replays accompany the preparation packet. These are not
+Lean/kernel verification, frozen coverage or official acceptance.
+
+The proposed formalization targets are Lemma 1190.1, Theorems 1191.1
+and 1192.1, and Proposition 1193.1 with their displayed hypotheses.
+Canonical intake, atom IDs, publication and queue decisions remain with
+the owner. In particular no claim is made that strict inputs admit this
+reducing split, these likelihood restrictions, or a head bounded only by
+their strict margin. Both caps are $r+1$ with supplied, unbounded $r$;
+neither provides $k(\eta)$ independent of $r$. Attaching a tail to a
+supplied strict seed must preserve its exact $P,Q$ and satisfy the
+relevant theorem's own likelihood restrictions; no strict seed is
+constructed. No all-encoder source obstruction is asserted for general
+coherent $B$, and no obstruction to all signed score budgets follows.
+XXII Open hypothesis 1183.1 and Base Open Problem 8.1 remain outstanding.
+As in the Petz antecedent, the exact Requests follow-up target is
+[the-omega-institute/trureturing-requests#1751](https://github.com/the-omega-institute/trureturing-requests/issues/1751)
+(unrestricted finite-channel retained-rank-two coefficient); related
+[request #1152](https://github.com/the-omega-institute/trureturing-requests/issues/1152)
+is the specified binary Gibbs copywise-cap obstruction. Neither is
+resolved by this append; no Requests or publication state is changed.
+
+## 追加锚（本行以下为增补区）

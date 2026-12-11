@@ -1,0 +1,264 @@
+{
+  "status": "published-verified-and-retired",
+  "repository": "the-omega-institute/trureturing-source-theories",
+  "base": "1105aa3e4ac98693e9ed570ce4c927d17914d563",
+  "head": "6bd570da0aefda6716c3bf001d558bfb7dba0222",
+  "branch": "theory/petz-filtered-tail-1185-01a1da1d",
+  "owned_worktree": "/Users/macstudio/omega/trureturing-source-theories-petz-filtered-01a1da1d",
+  "source": {
+    "base": "1105aa3e4ac98693e9ed570ce4c927d17914d563",
+    "source_id": "ordinary-petz-marginal-noise-and-boundary-testing-continuation-xxii",
+    "source_path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XXII.md",
+    "prior_source_bytes": 193348,
+    "prior_source_sha256": "4fc244bd5a73c79b8ab2bf2ce9d395e1969fb5551da40e1c38b8b0cad55e3df7",
+    "append_bytes": 30335,
+    "append_sha256": "d51e3758e876f8a45d090ff2a09950b7e590c222dff940053f2d302994add75d",
+    "separator_hex": "0a",
+    "combined_source_sha256": "a44da008da0f5328f5853e31888952f1c4dc6d8a3b69c38e8007b3c78ebaa265",
+    "combined_source_bytes": 223684,
+    "combined_source_lines": 3958,
+    "sections": [
+      1185,
+      1186,
+      1187,
+      1188,
+      1189
+    ],
+    "sparse_cas_paths": 131,
+    "reviewed_manifests_verified": true
+  },
+  "intake": {
+    "first_ingest": "INGEST residual_open_added=15 skipped_existing=81 coarse_fallbacks=0 open_genres=0 cas_objects_written=21 ledger_changed=true",
+    "second_ingest": "INGEST residual_open_added=0 skipped_existing=89 coarse_fallbacks=0 open_genres=0 cas_objects_written=0 ledger_changed=false",
+    "second_ingest_all_scoped_ledger_and_cas_bytes_unchanged": true,
+    "preservation": {
+      "existing_context_records_extended": 87,
+      "existing_context_versions_preserved": 450,
+      "other_existing_ledger_records_unchanged": 88
+    },
+    "all_15_new_atoms_have_exact_source_slices": true,
+    "all_15_new_atom_ids_have_no_prior_global_registration": true,
+    "formalization_targets": [
+      {
+        "atom_id": "1880186cbde22e24943a21f0bfd931b149d859a1a1d2bd0543c048d18ff17059",
+        "lead": "**theorem 1186.1 (four-outcome filtered-tail codec).** Let $d\\ge1$,",
+        "bytes": 10711,
+        "context_path": "Meta/Digestion/backfill/ordinary-petz-marginal-noise-and-boundary-testing-continuation-xxii/context/1880186cbde22e24943a21f0bfd931b149d859a1a1d2bd0543c048d18ff17059.json",
+        "exact_source_slice": true,
+        "prior_registration_collisions": 0,
+        "native_show_atom_exact": true,
+        "native_atom_context_exact": true
+      },
+      {
+        "atom_id": "a5daaf7fc7badf7115ec1d2ebc89606d506eaa999c0db0eba98c6358b5949026",
+        "lead": "**corollary 1187.2 (explicit common reverse in a bounded true-loss window).**",
+        "bytes": 2089,
+        "context_path": "Meta/Digestion/backfill/ordinary-petz-marginal-noise-and-boundary-testing-continuation-xxii/context/a5daaf7fc7badf7115ec1d2ebc89606d506eaa999c0db0eba98c6358b5949026.json",
+        "exact_source_slice": true,
+        "prior_registration_collisions": 0,
+        "native_show_atom_exact": true,
+        "native_atom_context_exact": true
+      },
+      {
+        "atom_id": "d30225c204752fc93a12af74acc3f9e264248a0908a8b50cb108c5c1d5570ad7",
+        "lead": "**proposition 1188.1 (faithful simultaneous-collapse arrays below six).**",
+        "bytes": 1466,
+        "context_path": "Meta/Digestion/backfill/ordinary-petz-marginal-noise-and-boundary-testing-continuation-xxii/context/d30225c204752fc93a12af74acc3f9e264248a0908a8b50cb108c5c1d5570ad7.json",
+        "exact_source_slice": true,
+        "prior_registration_collisions": 0,
+        "native_show_atom_exact": true,
+        "native_atom_context_exact": true
+      },
+      {
+        "atom_id": "dbb110e323edafe884ac2f8d5949bc6864292697037791cd2289f0e7a568d021",
+        "lead": "**corollary 1187.1 (strict transfer under a supplied premise).** For the",
+        "bytes": 1196,
+        "context_path": "Meta/Digestion/backfill/ordinary-petz-marginal-noise-and-boundary-testing-continuation-xxii/context/dbb110e323edafe884ac2f8d5949bc6864292697037791cd2289f0e7a568d021.json",
+        "exact_source_slice": true,
+        "prior_registration_collisions": 0,
+        "native_show_atom_exact": true,
+        "native_atom_context_exact": true
+      }
+    ],
+    "lean_kernel_or_frozen_coverage_claimed": false
+  },
+  "fresh_replays": {
+    "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+    "sympy": "1.14.0",
+    "results": [
+      {
+        "script": "replay/petz-filtered-tail-1185/author/replay.py",
+        "exit_code": 0,
+        "matches_supplied_json": true,
+        "elapsed_seconds": 22.732,
+        "stdout_sha256": "5fe399f2f3518de494ca9025302c337dd5417674c796d9f0a1f3908d237d7ddd",
+        "stderr_bytes": 0
+      },
+      {
+        "script": "replay/petz-filtered-tail-1185/audit/independent_check.py",
+        "exit_code": 0,
+        "matches_supplied_json": true,
+        "elapsed_seconds": 5.567,
+        "stdout_sha256": "364c7a6a83bf6a19b2f114da111bb31d98194f498f1e1ad5316e61924365bc74",
+        "stderr_bytes": 0
+      }
+    ]
+  },
+  "submitted_changed_files": 160,
+  "local_capacity_check": true,
+  "whitespace_check": "Passed on manuscript/replay/ledger metadata; exact content-addressed atom slices retain their original trailing blank lines.",
+  "scope": "Restricted reducing-head/four-valued-filtered-tail class; conditional strict consumer. No unrestricted C(2), strict seed or Lean/kernel coverage.",
+  "pr": {
+    "number": 1250,
+    "url": "https://github.com/the-omega-institute/trureturing-source-theories/pull/1250",
+    "normal_protected_pr": true
+  },
+  "merged_pr": {
+    "headRefOid": "6bd570da0aefda6716c3bf001d558bfb7dba0222",
+    "mergeCommit": {
+      "oid": "d35d051981b80385436547aebbb13f3040d42715"
+    },
+    "mergedAt": "2026-12-11T16:33:49Z",
+    "number": 1250,
+    "state": "MERGED",
+    "statusCheckRollup": [
+      {
+        "name": "Analyze (actions)",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/the-omega-institute/trureturing-source-theories/actions/runs/48825738275/job/150126323071"
+      },
+      {
+        "name": "External PR member approval",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/the-omega-institute/trureturing-source-theories/actions/runs/48825737774/job/150126322135"
+      },
+      {
+        "name": "manuscripts",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/the-omega-institute/trureturing-source-theories/actions/runs/48825738378/job/150126322696"
+      },
+      {
+        "name": "Analyze (csharp)",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/the-omega-institute/trureturing-source-theories/actions/runs/48825738275/job/150126323055"
+      },
+      {
+        "name": "Analyze (javascript-typescript)",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/the-omega-institute/trureturing-source-theories/actions/runs/48825738275/job/150126322373"
+      },
+      {
+        "name": "Analyze (python)",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/the-omega-institute/trureturing-source-theories/actions/runs/48825738275/job/150126322977"
+      },
+      {
+        "name": "digestion",
+        "conclusion": "SKIPPED",
+        "detailsUrl": "https://github.com/the-omega-institute/trureturing-source-theories/actions/runs/48825738378/job/150126458977"
+      },
+      {
+        "name": "theory-required",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/the-omega-institute/trureturing-source-theories/actions/runs/48825738378/job/150126457883"
+      },
+      {
+        "name": "CodeQL",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/the-omega-institute/trureturing-source-theories/runs/150126760273"
+      }
+    ],
+    "url": "https://github.com/the-omega-institute/trureturing-source-theories/pull/1250"
+  },
+  "merged_byte_verification": {
+    "merge_commit": "d35d051981b80385436547aebbb13f3040d42715",
+    "base": "1105aa3e4ac98693e9ed570ce4c927d17914d563",
+    "merged_paths_match_submitted_manifest": true,
+    "raw_blobs_read_and_verified": 160,
+    "prior_manuscript_prefix_and_prepared_append_exact": true,
+    "submitted_manifest_sha256": "fd94b1348b814797ee0161832ca4b8722ece47d67ebf97441913e1add54f1cde",
+    "all_blob_git_sha1_and_content_sha256_match": true,
+    "failed_paths": [],
+    "whole_tree_identical_to_submitted_head": true,
+    "tree_sha": "b41aee2b1084beb6b1b64d5f9e4b06eb9f0875bb"
+  },
+  "first_dev_workflows": [
+    {
+      "id": 48826367764,
+      "name": "CodeQL",
+      "html_url": "https://github.com/the-omega-institute/trureturing-source-theories/actions/runs/48826367764",
+      "head_sha": "d35d051981b80385436547aebbb13f3040d42715",
+      "head_branch": "dev",
+      "event": "push",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-11T16:33:52Z",
+      "updated_at": "2026-12-11T16:36:07Z"
+    },
+    {
+      "id": 48826367755,
+      "name": "Manuscript reader",
+      "html_url": "https://github.com/the-omega-institute/trureturing-source-theories/actions/runs/48826367755",
+      "head_sha": "d35d051981b80385436547aebbb13f3040d42715",
+      "head_branch": "dev",
+      "event": "push",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-11T16:33:52Z",
+      "updated_at": "2026-12-11T16:34:41Z"
+    },
+    {
+      "id": 48826373722,
+      "name": "Theory checks",
+      "html_url": "https://github.com/the-omega-institute/trureturing-source-theories/actions/runs/48826373722",
+      "head_sha": "d35d051981b80385436547aebbb13f3040d42715",
+      "head_branch": "dev",
+      "event": "push",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-11T16:33:54Z",
+      "updated_at": "2026-12-11T16:34:13Z"
+    }
+  ],
+  "request": {
+    "repository": "the-omega-institute/trureturing-requests",
+    "number": 1751,
+    "url": "https://github.com/the-omega-institute/trureturing-requests/issues/1751",
+    "comment_id": 7627425827,
+    "comment_url": "https://github.com/the-omega-institute/trureturing-requests/issues/1751#issuecomment-7627425827",
+    "comment_body_sha256": "45a2e25e9c9b897a97735e3c7b34ee2221807923e6cb6460636def38b6b036ce",
+    "exact_body_readback": true,
+    "issue_state": "OPEN",
+    "original_issue_body_and_title_unchanged": true,
+    "formalization_and_frozen_coverage": "PENDING; scoped supplement only; unrestricted original target not replaced"
+  },
+  "cleanup": {
+    "owned_sparse_worktrees_created": 1,
+    "owned_worktree": "/Users/macstudio/omega/trureturing-source-theories-petz-filtered-01a1da1d",
+    "owned_worktree_removed": true,
+    "local_and_remote_publication_branch_retired": true,
+    "clean_and_no_unpushed_commits_before_removal": true,
+    "no_open_files_or_active_worktree_processes": true,
+    "temporary_publication_scratch_and_dotnet_bin_obj_removed_with_tree": true,
+    "canonical_theory_dev_clean": true,
+    "canonical_theory_dev": "d35d051981b80385436547aebbb13f3040d42715",
+    "retained": "Requested durable delivery receipt; original author/audit/preparation artifacts remain in their supplied durable paths and exact publication artifacts are committed in Theory."
+  },
+  "final_verification": {
+    "utc": "2026-12-11T16:39:40.446057+00:00",
+    "canonical_remote_dev": "d35d051981b80385436547aebbb13f3040d42715",
+    "canonical_dev_protected": true,
+    "publication_remote_branch_absent": true,
+    "owned_worktree_absent": true,
+    "disk_available_initial": "52 GiB",
+    "disk_available_final": "50 GiB",
+    "disk_note": "Actual df observations across concurrent machine activity; no physical-space release claim.",
+    "lean_runs": 0,
+    "delegated_agents": 0,
+    "extra_checkouts_created": 0,
+    "owned_sparse_linked_worktrees_created": 1
+  }
+}

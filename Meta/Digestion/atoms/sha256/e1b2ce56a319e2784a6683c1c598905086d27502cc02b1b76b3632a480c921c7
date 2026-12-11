@@ -1,0 +1,21 @@
+## 1191. Quadratic witness loss on the inherited balanced tracial tail
+
+For $n=4d$, $d\ge1$, use the IV 367 involution, written explicitly as
+
+$$
+\begin{gathered}
+D_0=\operatorname{diag}(-3/4,-1/4,1/4,3/4)\otimes I_d,
+\quad R_0=\sqrt{I-D_0^2},\\
+C_4=\frac1{\sqrt3}\begin{pmatrix}
+0&1&1&1\\-1&0&1&-1\\-1&-1&0&1\\-1&1&-1&0
+\end{pmatrix},\quad
+V=(C_4\otimes I_d)\operatorname{diag}(I_d,V_1,V_2,I_d),\\
+S_n=\begin{pmatrix}D_0&R_0V\\V^*R_0&-V^*D_0V\end{pmatrix},
+\qquad V_1,V_2\text{ arbitrary unitary}.
+\end{gathered} \tag{1191.1}
+$$
+
+Direct multiplication gives $S_n=S_n^*$, $S_n^2=I$,
+$\operatorname{Tr}_E S_n=0$, $\|D_0\|=3/4$ and
+$\|R_0V\|_2^2=11n/16$. No expander assumption is used in the next theorem.
+

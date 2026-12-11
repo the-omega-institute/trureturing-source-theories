@@ -1,0 +1,116 @@
+**theorem 1192.1 (coherent signed loss paid by the actual debit).** In
+§1190 let $n\ge1$, $A=A^*$, $B=B^*$, $\|A\|,\|B\|\le1$ and
+$\operatorname{Tr}_E A=\operatorname{Tr}_E B=0$. With
+$0<\varepsilon<1/2$, put $U=I+\varepsilon A$, $S=I+\varepsilon B$,
+$G=\sqrt S$ and
+$\rho=A_h\oplus\theta U/(2n)$,
+$\sigma=B_h\oplus\theta S/(2n)$. No commutation between $A,B,L$
+or their blocks is assumed. Define
+
+$$
+K=2+2\max(\alpha,\beta),\quad
+g_0=g-2K\varepsilon,\quad b_0=|\alpha-\beta|+g\varepsilon,\quad
+C_*=g_0-b_0^2/g. \tag{1192.1}
+$$
+
+Assume $\alpha>K\varepsilon$, $\beta>K\varepsilon$, $C_*>0$.
+The same channel (1190.3) preserves both actual $P,Q$ and satisfies
+
+$$
+\begin{gathered}
+0<\Delta_T\le\Delta<\infty,\qquad
+\delta=\theta D(U/(2n)\Vert S/(2n)),\\
+\frac{\theta\varepsilon^2\|A-B\|_2^2}{4n(1+\varepsilon)}
+\le\delta\le
+\frac{\theta\varepsilon^2\|A-B\|_2^2}{4n(1-\varepsilon)},\qquad
+\ell_+\le\frac{2(1+\varepsilon)}{C_*}\delta.
+\end{gathered} \tag{1192.2}
+$$
+
+If also $C_*>4(1+\varepsilon)/3$, then for every $c\ge6$,
+
+$$
+F_{c,T}-F_c\ge
+\left[c-\frac{8(1+\varepsilon)}{C_*}\right]\delta.
+\tag{1192.3}
+$$
+
+This is strictly positive when $A\ne B$. At $A=B$, $\delta=0$ and
+nondecrease still holds; the signed loss need not be positive.
+
+Proof. Direct roots give
+$Y=Y_h\oplus\theta G(L\otimes I_n)G/(2n)$, whereas $Y_T$ is
+(1190.4). In general $M(Y)\ne Y_T$. Put $D=A-B$,
+$J=\operatorname{diag}(\alpha I_n,-\beta I_n)$,
+$H=U-G(L\otimes I_n)G=\varepsilon D+GJG$, and $Z=G_{-+}$.
+Centering gives $\operatorname{Tr}D_{ii}=0$ and
+$\operatorname{Tr}(G^2)_{ii}=n$. Exact block multiplication yields
+
+$$
+\operatorname{Tr}H_{--}=\alpha n-g\|Z\|_2^2,\quad
+\operatorname{Tr}H_{++}=-\beta n+g\|Z\|_2^2,\quad
+\ell=\theta\left(\frac{\|H\|_1}{2n}-\frac g2\right).
+\tag{1192.4}
+$$
+
+Thus the signed diagonal trace is $ng-2g\|Z\|_2^2$. Its negative
+correction must be retained even when the benchmark drifts.
+Functional calculus gives
+$\|G-I\|\le\varepsilon/(1+\sqrt{1-\varepsilon})\le\varepsilon$,
+$\|G\|\le\sqrt{1+\varepsilon}$ and
+$\|GJG-J\|\le2\max(\alpha,\beta)\varepsilon$.
+The last inequality uses
+$(1+\sqrt{1+\varepsilon})/(1+\sqrt{1-\varepsilon})<2$.
+Hence $\|H-J\|\le K\varepsilon$, giving the asserted positive
+diagonal floors. The exact off-diagonal formula is
+$H_{-+}=\varepsilon D_{-+}+\alpha G_{--}Z-\beta ZG_{++}$.
+Subtracting $I$ from its diagonal $G$ blocks proves
+$\|H_{-+}\|_2\le x+b_0y$, where
+$x=\varepsilon\|D_{-+}\|_2$, $y=\|Z\|_2$. Lemma 1190.1 now gives
+
+$$
+\frac{\|H\|_1}{2n}-\frac g2
+\le\frac1n\left[\frac{(x+b_0y)^2}{g_0}-gy^2\right]
+\le\frac{x^2}{nC_*}. \tag{1192.5}
+$$
+
+The final concave quadratic has maximizer
+$y=xb_0/(gg_0-b_0^2)$ and maximum $x^2/C_*$. In particular the
+bound remains valid at $D=0$, without dividing by $\delta$.
+The entropy debit is exact by direct sums and unchanged retained
+subtraction. For $X_t=S+t\varepsilon D$ all eigenvalues are in
+$[1-\varepsilon,1+\varepsilon]$. In an $X_t$ eigenbasis the Hessian
+of $\operatorname{Tr}X\log X$ is
+$\sum_{ij}|(\varepsilon D)_{ij}|^2\log[x_i,x_j]$, with divided
+differences between $1/(1+\varepsilon)$ and $1/(1-\varepsilon)$.
+Its exact Bregman integral has weight $1-t$ and integral $1/2$;
+division by $2n$ proves the two entropy bounds. Use
+$\|D\|_2^2\ge2\|D_{-+}\|_2^2$ in (1192.5) to obtain (1192.2),
+then (1190.2) to obtain (1192.3). Equation (1190.4) supplies the
+positive output gap independently of any strict-input premise.
+
+Under the strict $C_*$ condition, a supplied score $s\ge6$ satisfies
+$S_T\ge s+[s-8(1+\varepsilon)/C_*]\delta/\Delta_T\ge s$,
+strictly if $A\ne B$. Thus a supplied $s>6+\eta$ keeps that threshold.
+An actual output bound $e_T^2\le6\Delta_T$ instead yields
+$e^2\le6\Delta-[6-8(1+\varepsilon)/C_*]\delta$.
+All constants are uniform in $n$ and in coalescing noncommuting
+perturbations; the cap $r+1$ retains its head dependence.
+
+Since $C_*(0)=4\alpha\beta/g$, the convenient sufficient condition
+$1/\alpha+1/\beta<3$ gives a nonempty sufficiently small amplitude
+interval. It is more restrictive than Theorem 1191.1: its example
+$\alpha=\beta=1/2$ fails this coherent surplus criterion. Physical
+nonemptiness follows from
+$P=\operatorname{diag}(1/6,5/6)$,
+$Q=\operatorname{diag}(2/3,1/3)$, $0<\theta<1/3$, and heads
+$(P-\theta I/2)\otimes\tau$, $(Q-\theta I/2)\otimes\tau$ for any
+environmental head density $\tau$. Here $\alpha=3/4$, $\beta=3/2$,
+$K=5$, $C_*=2-(23/2)\varepsilon-(9/4)\varepsilon^2$; every
+$0<\varepsilon\le1/32$ satisfies the strict criterion. For instance
+$A=Z_R\otimes Z_E$, $B=X_R\otimes Z_E$ are centered, norm-one,
+anticommuting perturbations with coherent reference. At $\theta=1/10$,
+$\varepsilon=1/100$, the supplied independent audit computes an actual
+surplus increment about $5.87517\,10^{-5}$ and scores about $0.724982$
+and $0.725068$. This is a nonempty gain example, not a strict seed.
+

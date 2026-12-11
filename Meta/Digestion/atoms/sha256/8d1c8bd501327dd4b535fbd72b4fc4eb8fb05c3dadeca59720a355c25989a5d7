@@ -1,0 +1,118 @@
+**proposition 1193.1 (sharp asymptotic ratio).** Fix any
+$0<\alpha<1$, $\beta>0$. Let $R_\varepsilon$ be the supremum of
+$\ell_+/\delta$ at $\delta>0$ over the centered perturbations of
+Theorem 1192.1, allowing every finite tail dimension, for a compatible
+fixed head and $\theta$. Then
+
+$$
+\lim_{\varepsilon\downarrow0}R_\varepsilon
+=\frac{\alpha+\beta}{2\alpha\beta}. \tag{1193.1}
+$$
+
+Every such likelihood admits a physical fixed head. No surplus criterion
+is assumed for this ratio statement.
+
+Proof. For sufficiently small $\varepsilon$, the floors and $C_*>0$
+hold uniformly over the perturbations. Theorem 1192.1 gives
+$\limsup R_\varepsilon\le2/C_*(0)=g/(2\alpha\beta)$.
+For the converse use $n=2$, $Z_E=\operatorname{diag}(1,-1)$ and
+$F=\begin{pmatrix}0&Z_E\\Z_E&0\end{pmatrix}$, and put
+$B=bF$, $A=aF$, $d=a-b\ne0$, $c=\alpha-\beta$.
+Choose $b=dc/(2\alpha\beta)$, $a=b+d$ and scale $d$ to make
+$|a|,|b|\le1$. These are centered Hermitian perturbations.
+Write $G=uI+vF$ with
+$u=(\sqrt{1+\varepsilon b}+\sqrt{1-\varepsilon b})/2$,
+$v=(\sqrt{1+\varepsilon b}-\sqrt{1-\varepsilon b})/2$.
+Thus $u^2+v^2=1$, $2uv=\varepsilon b$ and
+$(u^2-v^2)^2=1-\varepsilon^2b^2$. Each environmental sector of
+$H=\varepsilon dF+GJG$ has trace $c$, diagonal difference
+$g(u^2-v^2)$ and off-diagonal entry
+$\pm\varepsilon(d+cb/2)$. Its eigenvalues have opposite signs
+for sufficiently small $\varepsilon$. Consequently the exact norm is
+
+$$
+\begin{aligned}
+\frac{\|H\|_1}{2n}
+&=\tfrac12\sqrt{g^2+4\varepsilon^2(d^2+cdb-\alpha\beta b^2)}\\
+&=\frac g2\sqrt{1+\frac{\varepsilon^2d^2}{\alpha\beta}}
+=\frac g2+\frac{g d^2}{4\alpha\beta}\varepsilon^2
+ +O(\varepsilon^4).
+\end{aligned} \tag{1193.2}
+$$
+
+The commuting tail labels have the binary divergence
+
+$$
+\frac\delta\theta=
+\frac{1+\varepsilon a}{2}\log\frac{1+\varepsilon a}{1+\varepsilon b}
++\frac{1-\varepsilon a}{2}\log\frac{1-\varepsilon a}{1-\varepsilon b}
+=\frac{d^2}{2}\varepsilon^2+O(\varepsilon^4).
+\tag{1193.3}
+$$
+
+Since $\ell=\theta(\|H\|_1/(2n)-g/2)$, the ratio tends to (1193.1).
+These special commuting perturbations witness sharpness only; the upper
+bound and Theorem 1192.1 retain arbitrary noncommuting $A,B$.
+For a physical realization take
+$Q=\operatorname{diag}(\beta/g,\alpha/g)$ and
+$P=\operatorname{diag}((1-\alpha)\beta/g,(1+\beta)\alpha/g)$.
+They are faithful densities with exactly this $L$. Choose
+$0<\theta<\min(1,2\lambda_{\min}(P),2\lambda_{\min}(Q))$;
+the $r=1$ heads $P-\theta I/2$, $Q-\theta I/2$ are positive and
+restore exactly the full marginals after attachment. At $\alpha=\beta$
+the optimizer has $b=0$; nonzero $b/d$ tending to zero approaches the
+same supremum if genuine reference coherence is required. This sharp
+ratio does not determine the sharp surplus comparator: the global factor
+$e+e_T$ need not approach four.
+
+The return/source normalization distinction is essential in both
+theorems: source tail mass is $\theta$, while the input and output return
+tail masses are $\theta\operatorname{Tr}L/2$, generally different from
+$\theta$. The head return supplies the remaining mass. The coherent
+theorem accounts for benchmark drift through (1192.4); it does not borrow
+the tracial theorem's transport or its source-reconstruction formula.
+
+Antecedents and provenance. VI 486 supplies the supported physical reverse
+and equality case; VI 491 the signed binary drift; VI 521 the surplus
+identity; VI 522–523 the one-flag tracial erasure and high-amplitude
+conditional mechanisms; VI 525–526 correlated-tail entropy/source bounds
+and drift examples. IV 367–368 supplies the hard involution, inherited
+expander gap and conditional source/score separation. XXII 1178–1183
+already synthesizes block defects and actual debit. XXII 1185–1189
+(Theory #1250) is a different four-outcome, collapsing-population source
+codec: here the normalized tail marginal stays $I_R/2$ and there is one
+tail flag. New repo-derived content is the finite-amplitude quadratic
+tracial estimate, the coherent signed-trace/$C_*$ control, and the sharp
+local ratio just checked by exact block algebra. No outside-priority
+claim is made for these estimates or their elementary methods.
+
+The supplied Codex CLI author proofs were separately reviewed in
+`petz-score-witness-budget-audit/audit.txt` and
+`petz-coherent-paid-erasure-audit/audit.txt`; both approve the scoped
+ordinary mathematics. The tracial strictness clarification is included
+above. This single Codex editorial preparation independently checked
+the sharp-ratio supplement; it used no Oracle or delegated reviewer and
+does not attribute that supplement's review to the earlier auditors.
+Original input byte identities, source pin, exact algebra and finite
+physical replays accompany the preparation packet. These are not
+Lean/kernel verification, frozen coverage or official acceptance.
+
+The proposed formalization targets are Lemma 1190.1, Theorems 1191.1
+and 1192.1, and Proposition 1193.1 with their displayed hypotheses.
+Canonical intake, atom IDs, publication and queue decisions remain with
+the owner. In particular no claim is made that strict inputs admit this
+reducing split, these likelihood restrictions, or a head bounded only by
+their strict margin. Both caps are $r+1$ with supplied, unbounded $r$;
+neither provides $k(\eta)$ independent of $r$. Attaching a tail to a
+supplied strict seed must preserve its exact $P,Q$ and satisfy the
+relevant theorem's own likelihood restrictions; no strict seed is
+constructed. No all-encoder source obstruction is asserted for general
+coherent $B$, and no obstruction to all signed score budgets follows.
+XXII Open hypothesis 1183.1 and Base Open Problem 8.1 remain outstanding.
+As in the Petz antecedent, the exact Requests follow-up target is
+[the-omega-institute/trureturing-requests#1751](https://github.com/the-omega-institute/trureturing-requests/issues/1751)
+(unrestricted finite-channel retained-rank-two coefficient); related
+[request #1152](https://github.com/the-omega-institute/trureturing-requests/issues/1152)
+is the specified binary Gibbs copywise-cap obstruction. Neither is
+resolved by this append; no Requests or publication state is changed.
+

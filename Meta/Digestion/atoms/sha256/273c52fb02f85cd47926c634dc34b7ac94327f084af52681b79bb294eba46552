@@ -1,0 +1,22 @@
+**lemma 1190.1 (signed block excess).** If $C,D\ge0$ are $n$ by $n$
+with $C\ge uI$, $D\ge wI$, $u,w>0$, and $Z$ is arbitrary, then
+
+$$
+0\le\left\|\begin{pmatrix}C&Z\\Z^*&-D\end{pmatrix}\right\|_1
+       -\operatorname{Tr}C-\operatorname{Tr}D
+\le\frac{2\|Z\|_2^2}{u+w}. \tag{1190.5}
+$$
+
+The first inequality is strict if $Z\ne0$; $\|\cdot\|_2$ is the
+Hilbert--Schmidt norm. No blocks need commute.
+
+Proof. The Schur complement gives inertia $(n,n)$. For the rank-$n$
+positive spectral projection $V$, let
+$t=\operatorname{Tr}V_{22}=\operatorname{Tr}(I-V_{11})$.
+Projection multiplication gives $\|V_{21}\|_2^2\le t$. Hence the positive
+spectral trace minus $\operatorname{Tr}C$ is at most
+$-(u+w)t+2\|Z\|_2\sqrt t\le\|Z\|_2^2/(u+w)$.
+Converting to trace norm doubles this bound. The trial projection
+$\operatorname{diag}(I,0)$ gives nonnegativity. Equality would make it
+the unique positive spectral projection, forcing $Z=0$.
+

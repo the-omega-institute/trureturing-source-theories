@@ -1,0 +1,61 @@
+PREPARED ONLY — OWNER CONTROLS PUBLICATION
+
+Append: append.txt, XXII sections 1190–1193, 20051 bytes.
+Pin: aca843a789e4e279346b38c349f39ba24a06f3fd
+Repository: the-omega-institute/trureturing-source-theories
+Source ID: ordinary-petz-marginal-noise-and-boundary-testing-continuation-xxii
+Target path: docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XXII.md
+
+Apply recipe (not executed): require the target bytes to have SHA-256
+a44da008da0f5328f5853e31888952f1c4dc6d8a3b69c38e8007b3c78ebaa265
+and length 223684; preserve all of them, append one newline
+(hex 0a), then the exact append.txt bytes. The resulting SHA-256 is
+a83ef615a412eda969e25724f7cc4b810e75c38cf1d079090a67e05df410d815.
+The pinned source has 3957 lines; the append has 444 lines;
+combined volume 4402/5000 lines, 598 lines remaining.
+The existing final empty append heading and all prior bytes are preserved.
+The append begins with a heading and ends with the identical append anchor.
+If the owner publishes on a later baseline, recheck its actual bytes,
+section numbering and capacity; these numbers are not reserved.
+
+Exact Requests follow-up: the-omega-institute/trureturing-requests#1751
+https://github.com/the-omega-institute/trureturing-requests/issues/1751
+Recovered from petz-theory-publication/delivery-receipt.json; antecedent:
+https://github.com/the-omega-institute/trureturing-requests/issues/1751#issuecomment-7627425827
+#1152 is related and open, not the replacement follow-up target.
+No request body, comment, state or publication was changed.
+
+Both main proofs retain their supplied independent APPROVE and scope.
+The tracial strict entropy clarification is rendered explicitly.
+This preparation independently verified the sharp-ratio supplement by
+exact block algebra and included it as Proposition 1193.1. Its limit is
+(alpha+beta)/(2 alpha beta); it is not a sharp surplus comparator.
+The coherent theorem retains arbitrary noncommuting perturbations,
+actual full likelihood/marginals, singular supported heads, signed trace
+deficit and benchmark drift. The tracial theorem separately retains the
+inherited source-versus-score distinction and expander quantifiers.
+Neither supplies an above-six seed or a cap independent of r.
+
+Fresh replay: python3 -B replay.py > replay-output.json
+Read-only fixed-pin source checks require the existing Theory checkout
+and original sibling inputs (locations can be set with --repository and
+--inputs-root). Input hashes and expected combined bytes are recorded
+in publication-envelope.json. Portable mathematics without those inputs:
+python3 -B replay.py --math-only
+Requires NumPy and SymPy. Exact symbolic identities and seven small
+physical configurations passed, including noncommuting P,Q, singular
+heads, genuinely noncommuting A,B, coherent benchmark drift and A=B.
+Raw floating endpoint debit roundoff is retained and labeled; exact
+zero debit and the all-dimension claims follow from the analytic proof.
+Finite numerical replays are not directed intervals or a proof of the
+inherited expander gap. No native intake, atom ID comparison, Lean/kernel
+check, frozen coverage, Git write, build, worktree, Oracle or delegation
+was performed. The canonical owner's native intake/atom readbacks and
+normal publication checks remain a later publication task.
+
+Suggested replay location if the owner publishes:
+replay/petz-score-paid-erasure-1190
+The packet is an exact append and its compact replay/provenance, not a
+replacement or rewrite of the prior volume. No Markdown report was
+created. No temporary tree or downloaded/generated build material needs
+cleanup; requested durable packet and runner result/sentinel are retained.

@@ -1,0 +1,111 @@
+ORDINARY PETZ SCORE-PAID ONE-FLAG ERASURE — XXII 1190–1193
+
+Publication packet, not a new independent audit or a formal/kernel certificate.
+The owner authorized publication. append.txt preserves the approved 20,051
+bytes exactly. Its prospective publication language describes preparation time.
+The accepted revision, native atom IDs and workflows are recorded in the
+publication receipt and the exact existing Requests #1751 follow-up.
+
+Source: the-omega-institute/trureturing-source-theories, source ID
+ordinary-petz-marginal-noise-and-boundary-testing-continuation-xxii,
+atomizer generic-v1. Preparation pin aca843a789e4e279346b38c349f39ba24a06f3fd;
+publication baseline 108d29641ac1d238cd89029acfcb62ea00e6d085 has identical
+XXII bytes. Append only: prior bytes + one LF + append.txt. The published
+volume is 243,736 bytes, SHA256
+a83ef615a412eda969e25724f7cc4b810e75c38cf1d079090a67e05df410d815,
+4,402/5,000 lines. Prior atoms and historical context versions stay intact.
+
+The two arguments, in full rather than an executive summary:
+* audited-inputs/petz-score-witness-budget/proof.txt and its separate
+  petz-score-witness-budget-audit/audit.txt preserve the quadratic tracial
+  argument and strict d(epsilon)>epsilon^2/2 clarification.
+* audited-inputs/petz-coherent-paid-erasure/proof.txt and its separate
+  petz-coherent-paid-erasure-audit/{audit.txt,readiness-brief.txt} preserve
+  the coherent signed-trace argument, general noncommuting A,B, actual
+  head setup, entropy Hessian and C_* surplus criterion.
+* audited-inputs/petz-coherent-paid-erasure/sharp-ratio.txt is the local
+  ratio supplement. The preparation separately recalculated its 4x4
+  blocks, spectrum, optimizer and Taylor coefficients. Earlier auditors'
+  approval is not represented as an audit of this later supplement.
+Original proofs, audits, programs, outputs, source evidence and antecedent
+publication receipt are byte-preserved; packet-manifest.json lists their
+sizes and hashes. They are source artifacts, not new execution claims.
+
+All actual quantities and rank dependence are essential:
+Retained R=C^2, environmental reducing split E_h + C^n, r=dim E_h>=1,
+0<theta<1. Both heads have trace 1-theta, supported rho-head inside
+sigma-head; singular, correlated, noncommuting heads are allowed. No
+cross-summand coherence. Recompute actual full P=Tr_E rho, Q=Tr_E sigma,
+L=Q^(-1/2)P Q^(-1/2), sqrt(sigma), Y and, after the physical environmental
+CPTP one-flag channel, sqrt(M sigma), Y_T, e_T and Delta_T. Both P,Q
+stay unchanged. Full returns have trace one. Source tail mass theta
+is generally different from return tail mass theta Tr(L)/2; the head
+return supplies the balance. Delta_T>0 follows from actual DPI equality,
+not a false application to head marginals. Output cap is r+1 with
+supplied unbounded r, never a uniform k(eta).
+
+Lemma 1190.1 bounds signed block excess by 2||Z||_HS^2/(u+w).
+Theorem 1191.1 uses n=4d, 0<epsilon<=1/32, alpha,beta>=1/4,
+alpha+beta>=1. Its debit is theta*d(epsilon)>theta*epsilon^2/2;
+0<loss<=44 theta epsilon^2/61, giving strict F_c gain greater than
+7 theta epsilon^2/61 for c>=6. Benchmark transport and the completed
+reverse's linear theta*epsilon source error are tracial assertions.
+The expander all-small-cap source obstruction is inherited from IV
+367–368: for each cap k use an available n>=2k, choose a conditional
+margin before quantifying over caps, and retain g_exp=1/1280000.
+This packet does not independently prove expander existence or its gap.
+
+Theorem 1192.1 instead allows all centered bounded Hermitian A,B,
+0<epsilon<1/2, with K=2+2max(alpha,beta),
+g0=g-2Kepsilon, b0=|alpha-beta|+g epsilon, C_*=g0-b0^2/g>0
+and alpha,beta>Kepsilon. The actual debit is theta D(U/(2n)||S/(2n));
+its two HS bounds have denominators 4n(1+epsilon) and 4n(1-epsilon).
+The retained signed correction -2g||G_-+||_HS^2 gives
+loss_+<=2(1+epsilon)delta/C_*. The strict criterion
+C_*>4(1+epsilon)/3 gives F_c gain >=[c-8(1+epsilon)/C_*]delta.
+At A=B, debit is exactly zero and loss can be negative. In general
+M(Y)!=Y_T. Do not import tracial transport or decoder identities here.
+The coherent criterion does not subsume alpha=beta=1/2 tracial data.
+
+Proposition 1193.1: for each fixed 0<alpha<1,beta>0 and compatible
+fixed physical head/theta, allowing all centered bounded Hermitian
+perturbations and finite n,
+lim_(epsilon down to 0) sup_(delta>0) loss_+/delta
+  = (alpha+beta)/(2 alpha beta).
+Upper bound: C_*(0)=4alpha beta/(alpha+beta). Attainment: fixed n=2,
+F=X_R tensor Z_E, B=bF, A=(b+d)F, nonzero d scaled to respect both
+norm bounds and b=d(alpha-beta)/(2 alpha beta). The exact normalized
+norm is g/2 sqrt(1+epsilon^2 d^2/(alpha beta)); debit/theta has leading
+d^2 epsilon^2/2. These commuting attaining perturbations do not narrow
+the general noncommuting theorem. Every such likelihood has physical
+P,Q and an r=1 compatible head as constructed in the proof. This is
+sharp local loss/debit, not a sharp global surplus comparator.
+
+Execution:
+  python3 -I -B replay-stdlib.py
+uses only the Python standard library, checks packet hashes, exact
+Fraction coefficient identities on three rational likelihoods and
+finite real symmetric matrix fixtures using a residual-checked Jacobi
+spectral solver. It recomputes the complete physical channel, full
+P,Q,L, both roots/returns, entropy gaps, signed loss, head contribution,
+normalizations, benchmark drift, tracial reverse and source error,
+coherent Hessian/surplus bounds, singular and correlated heads,
+noncommuting P,Q and A,B, A=B and near-coalescence. It uses its own
+real fixtures; it does not claim to reproduce the original random ones.
+replay-stdlib-output.json records this run's raw floating values.
+
+The original replay.py uses NumPy and SymPy. Its --math-only mode is
+portable with those dependencies. Its full mode also reads pinned local
+Theory Git objects and the original sibling inputs; set --repository
+and --inputs-root as necessary. It was rerun before publication with
+output byte-identical to replay-output.json, including exact symbolic
+4x4 identities and all seven complex physical configurations. Programs
+and outputs are corroboration, not directed intervals or all-dimension
+proofs. Exact A=B debit is zero even if numerical subtraction rounds.
+
+Not established: above-six seed existence/exclusion, unrestricted
+strict-excess localization (XXII Open hypothesis 1183.1), a cap
+independent of r, Base Open Problem 8.1/C(2)=6, a general coherent
+all-encoder source obstruction, sharp surplus comparison, or closure
+of Requests #1751/#1152. No Lean, frozen coverage, Oracle, further
+delegation or additional independent mathematical audit was performed.

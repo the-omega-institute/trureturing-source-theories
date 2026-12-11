@@ -1,0 +1,54 @@
+Sharp local loss/debit constant for the coherent reference compression
+
+This supplement leaves the supplied proof.txt and its active audit input
+unchanged. For each physical alpha in (0,1) and beta>0, the best
+asymptotic bound on the ratio (e-e_T)_+/delta over all centered
+perturbations in that proof is
+       (alpha+beta)/(2 alpha beta).
+The claim concerns the ratio at positive entropy debit, with value
+defined by a supremum at each epsilon. Its upper bound follows from
+the uniform estimate in proof.txt and convergence of C_* to
+4 alpha beta/(alpha+beta).
+
+Here is a physical attaining family of fixed dimension. Let the erased
+environment have dimension two and choose Z=diag(1,-1). In the actual
+retained likelihood eigenbasis put F=[[0,Z],[Z,0]], so F is a Hermitian
+involution with zero partial trace on the retained qubit. Let
+   B=b F, A=a F, d=a-b≠0, c=alpha-beta, g=alpha+beta.
+These may be scaled together to ensure |a|,|b|≤1. The tail reference
+does not commute with the retained likelihood when b≠0. Its two
+environment sectors have the same law up to reversing the two
+coherence signs. Write G=u I+v F, with
+   u=(sqrt(1+epsilon b)+sqrt(1-epsilon b))/2,
+   v=(sqrt(1+epsilon b)-sqrt(1-epsilon b))/2.
+Thus u²+v²=1, 2uv=epsilon b, v=epsilon b/2+O(epsilon³).
+For H=epsilon d F+G diag(alpha,-beta) G, a single environmental
+sector has diagonal difference g(1-2v²) and off-diagonal entry
+±epsilon(d+c b/2). For small epsilon its eigenvalues have
+opposite signs. Therefore
+   ||H||_1/(2n) = (1/2) sqrt(g²(1-2v²)²
+                             +4epsilon² (d+c b/2)²)
+       = g/2 + epsilon²[(d+c b/2)²/g-g b²/4]+O(epsilon⁴).
+The physical tail entropy debit divided by theta is the classical
+symmetric two-mass divergence of (1±epsilon a)/2 and
+(1±epsilon b)/2. It equals epsilon² d²/2+O(epsilon⁴).
+
+Set b=dc/(2 alpha beta) and a=b+d. The coefficient in the trace
+expression is g d²/(4 alpha beta)>0, since it is the maximum of
+d²/g+(dc/g)b-(alpha beta/g)b² at the chosen b. The factors theta
+cancel and the ratio tends to g/(2 alpha beta), as asserted. Every
+alpha,beta in this domain can be realized with the given ordinary
+likelihood. Specifically choose Q=diag(beta/g,alpha/g) and
+P=diag((1-alpha) beta/g,(1+beta) alpha/g). They are strictly positive
+trace-one matrices. Choose any sufficiently small theta>0 so
+P-theta I/2 and Q-theta I/2 are positive, and use them as the
+head subdensities on a one-dimensional environmental head.
+The physical family then has the required global marginals and
+unchanged head. At alpha=beta the optimizer has b=0. Nonzero b
+arbitrarily small approaches the same best constant in the class
+with genuine reference coherence.
+
+This sharp ratio does not determine the sharp surplus comparator
+because the global factor e+e_T may be below four. The coefficient
+condition of proof.txt preserves the stated physical score after the
+one-flag compression when its sufficient inequality holds.

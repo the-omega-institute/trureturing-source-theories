@@ -1,0 +1,84 @@
+**theorem 1191.1 (tracial low-amplitude paid erasure).** In the setup of
+§1190 take
+$\rho=A_h\oplus\theta(I+\varepsilon S_n)/(2n)$ and
+$\sigma=B_h\oplus\theta I/(2n)$, orienting (1191.1) in the actual $L$
+basis. Suppose $0<\varepsilon\le1/32$,
+$\alpha,\beta\ge1/4$ and $g\ge1$. The channel (1190.3) satisfies
+
+$$
+\begin{gathered}
+M(Y)=Y_T,\quad 0<\Delta_T<\Delta<\infty,\quad
+\delta=\theta d(\varepsilon)>\theta\varepsilon^2/2,\\
+0<\ell\le\frac{11\theta\varepsilon^2}{16(g-3\varepsilon/2)}
+             \le\frac{44}{61}\theta\varepsilon^2,\\
+F_{c,T}-F_c>\theta\varepsilon^2(c/2-176/61)
+            \ge\frac7{61}\theta\varepsilon^2\quad(c\ge6),\\
+d(x)=\tfrac12[(1+x)\log(1+x)+(1-x)\log(1-x)].
+\end{gathered} \tag{1191.2}
+$$
+
+Proof. Recomputing gives $Y=Y_h\oplus\theta(L\otimes I_n)/(2n)$,
+so benchmark transport holds here. Direct-sum logarithms and the $n$
+eigenvalues of each sign of $S_n$ give the exact debit
+$\delta=\theta d(\varepsilon)$. Since $d(0)=d'(0)=0$ and
+$d''(x)=1/(1-x^2)$, integration gives the strict inequality
+$d(\varepsilon)>\varepsilon^2/2$ for positive $\varepsilon$.
+This is the strictness clarification required by the independent audit.
+The residual tail matrix is
+
+$$
+\begin{pmatrix}
+\alpha I+\varepsilon D_0&\varepsilon R_0V\\
+\varepsilon V^*R_0&-\beta I-\varepsilon V^*D_0V
+\end{pmatrix}. \tag{1191.3}
+$$
+
+Its positive/negative diagonal floors are
+$\alpha-3\varepsilon/4$, $\beta-3\varepsilon/4>0$; both diagonal
+perturbations have trace zero. Apply Lemma 1190.1 and divide by $2n$.
+The off-diagonal HS square is $11n\varepsilon^2/16$ and
+$g-3\varepsilon/2\ge61/64$. Strict loss follows from $R_0V\ne0$.
+Equation (1190.2), $e+e_T\le4$ and the strict debit bound prove (1191.2).
+
+For a supplied actual score $s=e^2/\Delta\ge6$, taking $c=s$ yields
+$S_T=e_T^2/\Delta_T>s+7\theta\varepsilon^2/(61\Delta_T)>s$.
+Conversely, an actual output bound $e_T^2\le6\Delta_T$ implies
+$e^2<6\Delta-(7/61)\theta\varepsilon^2$. Finite cap alone does not
+supply that output bound.
+
+For a physical example take $r=1$, $\theta=1/10$,
+$A_h=\operatorname{diag}(1/5,7/10)$ and $B_h=(9/20)I_R$.
+Then $P=\operatorname{diag}(1/4,3/4)$, $Q=I_R/2$ and
+$\alpha=\beta=1/2$. Its classical output satisfies
+$e_T^2\le2\Delta_T$ by Pinsker, so these inputs remain below six.
+
+The inherited completed reference reverse (VI 486) reconstructs the
+physical kept head and appends $I_n/n$ on the erased tail; its source
+error here is exactly $\theta\varepsilon$, distinct from the quadratic
+score-witness loss. For IV 367's available expander choices, its inherited
+all-small-cap contrast contraction has $g_{\rm exp}=1/1280000$:
+for every cap $k$, available $n\ge2k$, and environmental encoder $T'$ of
+that cap, every joint decoder $J$ obeys
+
+$$
+\|\rho-J(\mathrm{id}\otimes T')\rho\|_1+
+\|\sigma-J(\mathrm{id}\otimes T')\sigma\|_1
+\ge\theta\varepsilon g_{\rm exp}. \tag{1191.4}
+$$
+
+This follows by contraction on the head and the inherited contrast gap
+on the tail, then the triangle inequality. For reference-exact $J$ it
+is a source-error bound; it is not a score obstruction. Conditional on
+a fixed strict input in this class, its score is independent of the
+twists and $d$: joint conjugation by $\operatorname{diag}(I,V^*)$ gives
+$v=\frac18\sum_{t\in\{-3/4,-1/4,1/4,3/4\}}
+\sqrt{g^2+4g\varepsilon t+4\varepsilon^2}$ and $e=a_h+\theta v$.
+That conjugation is not an environmental encoder. Choose one $\eta>0$
+with $\eta<s-6$ and
+$(\sqrt{6+\eta}-\sqrt{6+\eta/2})\sqrt\Delta
+ <\theta\varepsilon g_{\rm exp}$ before quantifying over $k,n,T'$.
+Then (1191.4) defeats this sufficient source-decoder margin, while the
+cap-$r+1$ erasure increases the actual score. No strict input or one
+fixed $n$ against all caps is inferred; expander existence and the gap
+remain attributed to IV 367–368, not to this append.
+
