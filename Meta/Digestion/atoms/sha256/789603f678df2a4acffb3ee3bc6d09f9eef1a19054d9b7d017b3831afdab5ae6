@@ -1,0 +1,13 @@
+# Zero-net control and heat spectral inversion, continuation II
+
+Author: The Omega Institute
+License: CC-BY-4.0
+
+This volume continues [§76 of continuation I](ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_I.md#76-finite-instrument-noise-margins-and-sharp-cyclic-port-sample-powers).
+That manuscript already has 4,631 lines; its existing bytes, numbering,
+source records and atoms are unchanged. This continuation publishes the
+independently audited metric-cable extension, retaining the research
+author's derivation and replay provenance. Statements below are ordinary
+mathematical proofs and bounded exact checks; Lean/kernel verification
+and frozen coverage remain pending in the existing request #1943.
+

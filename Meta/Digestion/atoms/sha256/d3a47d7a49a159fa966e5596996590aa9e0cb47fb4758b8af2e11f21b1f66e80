@@ -1,0 +1,74 @@
+**Lemma 77.1 (Signed path sum and positive shortest winding sums).**
+For the preceding graph, Kirchhoff operator and cable, the vertexwise
+heat kernel in parallel frames is
+
+$$
+K_U(t;x,y)=\mathbf1_{\mathrm{same\ edge}}P_{y\to x}g_t(x-y)
+ +\sum_p\sigma(p)P(p)g_t(\lambda(p)),\quad
+g_t(l)=\frac{e^{-l^2/(4t)}}{\sqrt{4\pi t}},\quad
+\sigma(p)=\prod_{\text{vertex hits }v}
+ \left(\frac2{\deg v}-\delta_{\mathrm{out,in}}\right).
+\tag{77.3}
+$$
+
+The delta labels undirected incident cables, so it means reflection.
+Initial and final partial lengths and endpoint scattering are included.
+The series converges absolutely and uniformly in $x,y$ for fixed $t>0$.
+Let $p_0$ be the least prime divisor of $m$ and $g=m/p_0$. For every
+$1\leq r\leq g$, the shortest positive/negative winding routes from
+$y$ to $x$ inside $e$ have lengths $4r+x-y$ and $4r-x+y$. Their total
+scattering coefficients are the same positive rational $q_r$, with
+
+$$
+q_r\geq4^{-r},\qquad
+q_r=(T^{2r-1})_{2,1}\frac2{\deg(v_1)},\quad
+T_{j,k}=\begin{cases}2/\deg(v_j),&|j-k|=1,\\0,&\text{otherwise},\end{cases}
+\quad 0\leq j,k\leq d.
+\tag{77.4}
+$$
+
+In particular $q_1=1/4$, and $q_2=5/24$ when $2\leq g$. This is a
+path-coefficient formula, not a replacement of cable diffusion by a chain.
+
+*Proof.* KPS, arXiv:math-ph/0701009v1, §2, `standard:ee` and the magnetic
+perturbation example, and §3, Corollary 3.4, `heatseries`/`weight:2`, give
+(77.3) for local energy-independent scattering on graphs without tadpoles.
+Our graph is finite, compact and simple. Diagonalizing $U$ reduces the
+bundle case to those scalar magnetic cases. The factors at degrees two,
+three and four are respectively $(1,0),(2/3,-1/3),(1/2,-1/2)$ for
+transmission/reflection. Negative reflected routes must be retained.
+
+The actual integral cycle basis gives, for return flow $\ell$, diamond
+coordinates $k_i$, and original winding $h=\sum_{i\leq d}k_i$,
+
+$$
+\lambda\geq |\ell|+2\sum_{i\leq D}(|k_i|+|\ell-k_i|).
+\tag{77.5}
+$$
+
+Thus $\ell\ne0$ costs at least $2D+1$; for $\ell=0$ it costs at least
+$4\sum_i|k_i|\geq4|h|$. Closing a port route by its straight segment
+and cancelling opposing partial traversals proves the same bound there.
+Since $4r\leq2m<2D+1$, equality at closed length $4r$ forces zero
+return and tag circulation, nonnegative original circulations of sum
+$r$, and no traversal opposed to its net edge flow. This excludes every
+immediate reflection, including at the initial/final hits. All shortest
+amplitudes are positive transmissions. Reversal preserves their product.
+Repeating the local stage-2 diamond gives $4^{-r}$.
+
+A positive shortest route has $4r-1$ full edges from $v_2$ to $a_2$;
+its partial lengths are $(1-y)+x$. Reversal gives the other formula.
+Saturated routes move along positive alternate-forward or baseline-backward
+two-edge branches of original stages. Their $2r-1$ major moves, and
+last departure from $v_1$, give (77.4). Neighboring diamonds contribute;
+the degree-three excursion through $v_0$ is included. At these $r$ the
+rightmost original vertex cannot be reached: that needs $2d-3$ major
+moves, hence $r\geq m$. Therefore the base/tag values of $q_r$ agree.
+
+Any additional full edge costs at least one more unit. A same-endpoint
+route of winding $\pm r$ needs at least $4r$ full edges, plus endpoint
+distances at least $1/2$ on these packets. Higher winding costs at least
+$4(r+1)-s$, and nonzero return flow at least $2D+1-s$. Net-zero return
+excursions are already covered by (77.5). These gaps will bound the
+entire remaining signed sum. $\square$
+

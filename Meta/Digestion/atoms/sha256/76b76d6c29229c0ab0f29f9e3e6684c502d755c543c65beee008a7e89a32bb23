@@ -1,0 +1,60 @@
+### 77.6. Sources, audit corrections, replay and formalization boundary
+
+The graph, face-flat cyclic presentation and integer-character arithmetic
+come from §§73–76 and their existing authors. The cable author's research
+pin is `11b49336a1af7d080800594ea9c7361f8baa0bbd`; that pin contains
+§§73–75, not §76. Its exact main manuscript SHA-256 is
+`d241a39dbdbd2fca40b751f89b613dde5fba08089cd3e650c4e807d470dc90c4`.
+The supplied discrete quantitative proof records its own earlier pin
+`2d094fc83ee81b573a4d462a0dea28b780aa6316`, and was subsequently
+published as §76. This append uses current publication base
+`9d97fe29dee55daedbdc8f76733a2037dbcd2473`, preserving the earlier bytes.
+
+The [original cable derivation](../../../replay/hodge-cable-77/author/cable-heat-proof.txt)
+and [independent audit](../../../replay/hodge-cable-77/audit/audit.txt)
+are retained verbatim with hashes. The audited final proof SHA-256 is
+`b223ea8ab60228faa86d1d202b27e1d58d418c7f1488956459801b72941061de`.
+The initial live-checkout provenance mismatch was corrected to exact
+pinned blobs; the shortest-route assertion is restricted to $r\leq g$,
+and smooth flatness is asserted for differences. The author and auditor
+worked in separate serial research contexts of the same agent family;
+this publication adaptation supplies no additional external reviewer,
+Pro consensus, priority certification or Lean/kernel acceptance.
+Existing source attribution remains The Omega Institute/CC-BY-4.0.
+
+The continuum input (77.3) is `literature-attested` by Kostrykin,
+Potthoff and Schrader, [Heat kernels on metric graphs and a trace formula,
+arXiv:math-ph/0701009v1](https://arxiv.org/abs/math-ph/0701009v1), at the
+precise conditions stated in Lemma 77.1. The auditor independently
+retrieved its original source and verified the decompressed TeX SHA-256
+`b1f3f3658ebca4eedc5d627957600b9093c76a80b9716422f1ee2d948aefa3ad`.
+The fixed-packet coefficients, lengths, normalized observation and testing
+transfer here are `repo-derived`, with classical Laplace, cyclotomic,
+Bernstein and KL ingredients attributed as such. No literature-wide
+novelty claim is made.
+
+Run `python3 replay/hodge-cable-77/check_exact.py` and
+`python3 replay/hodge-cable-77/independent_replay.py`. The portable author
+adaptation checks signed scattering on 12 literal base/tag graphs and
+147 actual conductor witnesses. The independent implementation imports
+neither author mathematical helpers nor the prior replay: it checks
+all 58 base/tag graphs for $m=2,\ldots,30$, every $r\leq g$ in both
+directions, 166,738 exact candidate pairs for $m=2,\ldots,12$ and
+$f=1,2,3$, and 116 rational-time constant instances. Its largest frontier
+is 511 states; these are single-thread standard-library calculations.
+The [provenance and expected outputs](../../../replay/hodge-cable-77/provenance.json)
+distinguish retained originals from publication adaptations. Finite
+checks corroborate the written universal proofs, including the infinite
+signed tail; they do not fit sampled heat-kernel differences.
+
+This result concerns one fixed distributed coherent input and binary
+effect on the isolated cyclic gadget. It gives a common sufficiently
+small positive time, not injectivity at every positive algebraic cable
+time or a finite nonzero cable Taylor jet. It gives no untwisted topology
+oracle, bridge/free-product tuple inference, arbitrary connection-noise
+promise, unrestricted profile/observable optimality, full quantum-output
+bound, CSS distance improvement or LDPC assertion. The earlier finite
+graph results remain unchanged. Exact scoped formalization, with reuse
+of existing results first, remains pending in the existing
+[request #1943](https://github.com/the-omega-institute/trureturing-requests/issues/1943).
+

@@ -1,0 +1,52 @@
+{
+  "research_pin": "11b49336a1af7d080800594ea9c7361f8baa0bbd",
+  "publication_base": "9d97fe29dee55daedbdc8f76733a2037dbcd2473",
+  "source_path": "docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_II.md",
+  "source_sha256": "3f1120785e344984f37a68266b2a2e8e4db1b5a47dcfdc0be50530bb064689f9",
+  "unchanged_prior_source_path": "docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_I.md",
+  "unchanged_prior_source_sha256": "b2dbdf81af4e23371833542e3ceee670a317624f2928e861b5b13f71cc32968d",
+  "source_authorship": "The Omega Institute / CC-BY-4.0; original research derivation and independent audit retained verbatim. Publication adapters are separately identified.",
+  "research_provenance_correction": "The exact research pin contains sections 73-75, not 76. Its full manuscript SHA is d241a39dbdbd2fca40b751f89b613dde5fba08089cd3e650c4e807d470dc90c4. The initial live-checkout receipt was corrected before this reviewed final proof.",
+  "primary_literature": {
+    "title": "Kostrykin, Potthoff, Schrader, Heat kernels on metric graphs and a trace formula",
+    "url": "https://arxiv.org/abs/math-ph/0701009v1",
+    "source_url": "https://arxiv.org/src/math-ph/0701009v1",
+    "decompressed_tex_sha256": "b1f3f3658ebca4eedc5d627957600b9093c76a80b9716422f1ee2d948aefa3ad",
+    "verified_scope": [
+      "vertexwise standard scattering",
+      "magnetic perturbations",
+      "Corollary 3.4 heatseries and weight:2",
+      "absolute and uniform convergence"
+    ]
+  },
+  "original_author_sha256": {
+    "author/cable-heat-checks.json": "2abddcc7ae01f2b1f93ade954526b21541b3722cba1c189c481fa7181eab826c",
+    "author/cable-heat-proof.txt": "b223ea8ab60228faa86d1d202b27e1d58d418c7f1488956459801b72941061de",
+    "author/check_cable_heat.py": "2740315100468e04bb95e3c71b60a53f57dd9a3cac69d1ae742f653a5e062299",
+    "author/input-provenance.json": "76d4074337ae91e37fc4e16c3c144add3be456bde1899602d0e1279511d46708",
+    "author/pinned-check-exact-75.py": "4649b5c0d3ddb4d276c9566440af28d2110a4dabc309e9382c6397678b408ac3",
+    "author/pinned-inputs.json": "4b82e51defdde4638d03d8ca3b38e5d158b11074eb40a3a738cfab536d7cf0ad",
+    "author/pinned-sections-73-75.txt": "5e4a14a4dc1d05a5587783885e666b33baa190643156899d534df8da00c147a6",
+    "author/verified-sources.txt": "f1106912034686d9c8e0d569be668b11917263e9048543cef8b6a049d13c0921"
+  },
+  "original_audit_sha256": {
+    "audit/audit-provenance.json": "ed2dc55963a4a231c9257423e0fd52ec32929cbaf2d0cc3cb676e59db92b2a6d",
+    "audit/audit.txt": "ac1eb0744de0dc5b81f62279101de6161a8baa33a0acfdca52c6a730ffd9b2a6",
+    "audit/corrections.txt": "100f4f73ab3ab002d18c3dd9fb4fde6d68ed03a41d2531ca84b6e337f7480fd4",
+    "audit/independent-results.json": "6b1ef2095c8fb5f2b4a7d3f8369574b314529b73623f83b2d4294a9f4f8362a4",
+    "audit/independent_check.py": "c918b35a126c12ac972fbb319035c940cf7dbb9ef4882f094aab718e3b83b401"
+  },
+  "publication_replays_sha256": {
+    "check_exact.py": "acac119d3c7dba60533422281277f234be0b0f05df7b22ded86e877cceb89c29",
+    "independent_replay.py": "5e0db035848c841e8d6e6b7845229de5d4744913c8c1ab5ecb99a93d3d51a42f"
+  },
+  "expected_outputs_sha256": {
+    "exact-output.json": "c24cb6225aedc5a7fbd1b509859d8f764c0c8252c70ce8e5a9fed72bba565432",
+    "independent-output.json": "2689c0572328dce383cd16694e7e8111fab1ea41baa84c97a218c78164febe3e",
+    "author-replay-inputs.json": "ede4e3005d77a4b121946077c94f386da88f0891917220064158d1405c265b8f"
+  },
+  "portable_adaptations": "Author adapter changes only paths, documentation and deterministic output locations. Independent adapter changes output names/scope and omits variable timing. Both retain original mathematical code in author/ and audit/.",
+  "censored_branch": "At most N binary shots with ages in (0,t]; private-seed/history-based stopping, censor markers and terminal padding contribute zero extra conditional KL at a common prefix; censoring an observed bit is data processing. No source-dependent unobserved marker or unrestricted-age lower bound is claimed.",
+  "scope": "Universal written continuum proofs plus bounded exact corroboration. Calibrated fixed distributed coherent input, unit Kirchhoff geometry and binary effect only; sufficiently small common positive times. No Lean/kernel acceptance, frozen coverage, arbitrary-time inversion, unrestricted profile/output optimality or general conductor rank-prefactor claim.",
+  "publication_mathematical_reports_match_originals": true
+}

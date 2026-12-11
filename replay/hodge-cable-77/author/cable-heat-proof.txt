@@ -1,0 +1,569 @@
+Normalized coherent heat ports on the literal Kirchhoff diamond cable graph
+Research theorem and proof, 11 December 2026
+
+Source Theory revision: 11b49336a1af7d080800594ea9c7361f8baa0bbd.
+Theorem numbering below is local to this research text. The input results
+and construction are due to their existing authors, The Omega Institute,
+under the source CC-BY-4.0 license. This text extends, rather than rewrites,
+ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_I, §§73--75,
+and ../hodge/instrument-noise-proof.txt. It makes no Lean, publication,
+external acceptance, or literature-wide novelty claim.
+
+RESULT
+
+There is a normalized, finite-energy L2 coherent port on one existing unit
+cable for which the first unequal cyclic character determines the exact
+short-time separation. The separation is exponentially small in 1/t,
+not a nonzero finite Taylor jet. For the fixed geometry below it is
+
+  Delta y(t) ~ d(a) t^(7/2) exp(-L(a)^2/(4t)),                 (1)
+
+where r is the first positive frequency with unequal characters and
+
+  L(a) = 4r - 1/2  if Im chi_r != 0;
+         4r - 1/8  if Im chi_r = 0.                          (2)
+
+The coefficient d(a), including its sign, is given in (16). Actual
+same-rank flat sources with different represented conductors attain
+both kinds of rate. For the finite candidate set the worst length L_*
+gives the sharp bounded-error scale t^(7/2) exp(-L_*^2/(4t)) and sharp
+Bernoulli sample order t^(-6) exp(L_*^2/(2t)). An explicit, conservative
+positive rational short-time range and uniform error margin are in (24).
+
+1. UNCHANGED PHYSICAL GRAPH, CONNECTION, AND A NORMALIZED EFFECT
+
+Fix m>=2. Use exactly the isolated A_m of §73, either the base or its
+actual distinct-boundary lift. Put d=m+1 and D=d or
+D=d+3 ceil(log_2(4m)). The major vertices are v_0,...,v_D. Stage i has
+the two unit-edge paths v_(i-1)--b_i--v_i and v_(i-1)--a_i--v_i;
+the return cable is v_D--v_0. All cables have length, longitudinal
+conductivity and heat-capacity density one. There are no added loops,
+leads, vertex atoms, modified masses, or vertex potentials.
+
+The positive diamond orientation follows the alternate path forward and
+the baseline path backward. Face-flatness is exactly the original
+condition: in the source spanning-tree gauge, first alternate chords
+of original stages have transport U, all other tree edges, tag chords,
+and the return chord have identity transport, and U^m=I_f. This is the
+original representation of pi_1(A_m)=C_m, not an arbitrary connection
+on the unfilled graph. The same unitary transports extend along the
+literal intervals as a physical flat connection. Only its gauge changes.
+
+The Hilbert space is
+
+  H_Gamma = direct_sum_edges L2((0,1); C^f; dx).
+
+The closed nonnegative form is sum_e integral |nabla_e u|^2. Its domain
+consists of edgewise H1 sections with covariant continuity at vertices.
+The associated nonnegative self-adjoint H_U acts as -nabla_e^2, with
+covariant continuity and sum of outward covariant derivatives zero.
+These are the usual unit-coefficient Kirchhoff conditions, with no
+Wentzell mass or discretization. In particular
+
+  E_U(t)=exp(-t H_U),             0 <= E_U(t) <= I.           (3)
+
+Choose the existing second alternate cable of original stage 2,
+e=(a_2,v_2), oriented positively, with coordinate x from a_2 to v_2.
+Both major vertices of this diamond, v_1 and v_2, have degree four,
+even for m=2 and in the tag lift. The cable e is a tree edge in the
+source gauge. Its endpoints have degrees two and four respectively.
+
+Keep the following geometry fixed in every example and bound:
+
+  w=1/8;  I=[1/4,3/8];  J=[5/8,3/4];
+  s=sup J-inf I=1/2;  gap=inf J-sup I=1/4.                  (4)
+
+For 0<=u<=w put
+
+  phi(u)=sqrt(30) w^(-5/2) u(w-u),
+
+and put phi=0 elsewhere. Let phi_I,phi_J be its translates to I,J.
+They each have L2 norm one, disjoint supports, and H1 energy
+
+  c=integral |phi'|^2 = 10/w^2 = 640.                      (5)
+
+Fix a reference fibre in e, and let P_x denote parallel transport to x
+inside this same cable. The coherent input is the isometry
+
+  (S xi)(x) = (phi_I(x)+i phi_J(x)) P_x xi / sqrt(2)
+
+on e and zero on every other cable. Define
+
+  rho_U = S (I_f/f) S^*,
+  y_n(t) = Tr[rho_U E_U(t)]
+         = (1/f) tr[S^* exp(-tH_U) S].                     (6)
+
+Thus rho_U is a genuine trace-one positive state and y_n is a binary
+effect probability in [0,1]. Each S xi lies in the form domain; its
+energy is c |xi|^2. There is no point-evaluation state and no rescaling
+of a possibly unbounded kernel value into a probability. The input is
+independent of n in the source tree gauge; its invariant description
+uses the actual connection's parallel transport along e, just as the
+two-site port in source (75.10) uses the actual T_e. A calibrated
+coherent preparation and access to the effect (3) are assumptions of
+this observation model, not consequences of an untwisted thermal oracle.
+
+2. THE APPLICABLE CONTINUUM PATH FORMULA AND ITS SIGNS
+
+Kostrykin, Potthoff and Schrader, Heat kernels on metric graphs and a
+trace formula, arXiv:math-ph/0701009v1 (2007), §3, Corollary 3.4,
+equation labeled heatseries, proves the heat-kernel sum for local
+self-adjoint conditions with energy-independent vertex scattering on
+graphs without tadpoles. The standard conditions are treated in §2,
+equation labeled standard:ee; magnetic perturbations are included there.
+These precise conditions apply: the graph is finite, compact, simple,
+has unit minimum edge length, and has Kirchhoff conditions. One must
+use the vertexwise formula, not the paper's subsequent regular-graph
+specialization, since this graph has degrees two, three and four.
+
+In a parallel edge frame the formula is
+
+  K_U(t;x,y) = direct_same_edge_transport g_t(x-y)
+             + sum_p sigma(p) P(p) g_t(length(p)),
+  g_t(l) = (4 pi t)^(-1/2) exp(-l^2/(4t)),
+  sigma(p) = product_at_vertex_hits [2/deg(v)-delta_(out,in)]. (7)
+
+Here in and out in the Kronecker delta label undirected incident cables;
+choosing the same cable means reflection back along it. Initial/final
+partial cable lengths are included in length(p), and scattering at their
+incident vertices is included in sigma(p). The paper proves absolute
+and uniform convergence for fixed t>0. Unitary transport does not change
+the absolute bound. Alternatively diagonalize U and apply the stated
+magnetic scalar formula to each of the f character blocks. This gives
+the required vector-bundle version without assuming a new path theorem.
+
+The scalar transmission/reflection factors are respectively
+
+  degree 2:  1,   0;
+  degree 3:  2/3, -1/3;
+  degree 4:  1/2, -1/2.                                   (8)
+
+In particular this is not the source's nonnegative shifted discrete
+walk series. Negative reflected routes cannot be discarded in an
+all-time lower bound. The proof below uses positivity only for the
+shortest winding routes, and bounds every remaining signed route.
+
+3. SHORTEST WINDING LENGTHS AND POSITIVE LEADING AMPLITUDES
+
+For a closed edge walk, use its signed return flow ell and diamond
+coordinates k_i in the literal cycle basis. Original winding is
+h=sum_(i<=d) k_i before reduction modulo m. The source edge-flow proof
+applies to metric length as well, since all full edges have length one:
+
+  length >= |ell| + 2 sum_(i<=D)(|k_i|+|ell-k_i|).           (9)
+
+Thus a nonzero net return flow requires length >=2D+1. With ell=0,
+length >=4 sum |k_i| >=4|h|. Backtracking can only increase length.
+The same reasoning holds for piecewise edge routes with partial port
+segments: close them by the straight segment in e and cancel opposed
+partial traversals. This is a flow argument, not a count of vertices.
+
+Write p for the least prime divisor of m and g=m/p. For 1<=r<=g and
+x,y inside e, a shortest positive winding-r route from y to x has
+length 4r+x-y; its reverse class has length 4r-x+y. All these closed
+lengths satisfy 4r<=2m<2D+1. For example x<y makes the positive route
+shorter: it completes a positive loop using the complement of the
+straight positive segment from x to y. The lower bound is attained by
+repeating the local positive diamond and then omitting that segment.
+
+All routes attaining this closed length 4r saturate (9). They have
+ell=0, no tag circulation, nonnegative original circulations totaling
+r, and no traversals opposed to their net flows. In particular they
+have no immediate reversal at any vertex. Every scattering factor is
+therefore a positive transmission factor. There may be many such routes,
+distributed across neighboring diamonds; they must all be included.
+
+Let q_r be the sum of their scattering amplitudes for length
+4r+x-y. It is independent of x,y in the open cable, is a positive
+rational, and the reverse routes have the same coefficient. The local
+diamond repeated r times visits its two degree-four major vertices r
+times each and otherwise only degree-two vertices. Consequently
+
+  q_r >= (1/2)^(2r) = 4^(-r).                              (10)
+
+This bound is why the internal stage in (4) was chosen. No uniqueness of
+the shortest winding route is assumed.
+
+An exact finite way to compute q_r is to enumerate routes with 4r-1
+full edges from v_2 to a_2, initial incoming cable e and final outgoing
+cable e, multiply all 4r vertex scattering factors, and retain original
+winding +r and return flow zero. This is the full physical graph.
+For an additional closed formula for this coefficient only, put
+T_(j,k)=2/deg(v_j) if |j-k|=1 and 0 otherwise on j,k=0,...,d.
+The degrees here are their actual degrees in the base or tag graph.
+Then
+
+  q_r = (T^(2r-1))_(2,1) [2/deg(v_1)].                    (11)
+
+Indeed each saturated route moves between major vertices along the
+positive alternate forward or baseline backward branch of an original
+stage. Each such move has length two and the displayed departure
+factor; the last departure from v_1 enters the port's alternate branch.
+No tag move can saturate (9) at winding r. Formula (11) computes a path
+coefficient; it does not replace the metric diffusion by a lumped chain.
+For example q_1=1/4; q_2=5/24 for m=4, both for the base and tag lift.
+The second example includes a shortest excursion through v_0 of degree
+three. The exact replay checks these sums against the signed full-cable
+route calculation rather than presuming (11).
+
+For later error bounds one also needs strict gaps. For the geometry (4):
+
+* Opposite-end routes of winding +/-r have least full-edge count 4r-1.
+  Their shortest proper routes are precisely those counted in q_r.
+  Any additional full edge raises their minimum length by at least one.
+* A route leaving and entering e through the same endpoint needs at
+  least 4r full-edge length for winding +/-r, plus two endpoint distances.
+  Its minimum is therefore at least 4r+1/2 on these supports.
+* Higher absolute winding h>=r+1, until the return threshold, has
+  minimum at least 4(r+1)-s. Nonzero return flow has minimum at least
+  2D+1-s.
+
+These statements do not require that traversing the return edge itself
+have nonzero net return flow. Net-zero excursions are already covered
+by (9). Since 4m/p<=2m<2D+1, all the first characters used below lie
+strictly before the long-cycle threshold, in both versions of A_m.
+
+4. FIRST-CHARACTER THEOREM FOR THE PHYSICAL PROBABILITY
+
+Let n,n' be different nonnegative integer multiplicity vectors on the
+m-th roots, both of known rank f. Write
+
+  a_k=n_k-n'_k,  B=sum a_k^+=sum a_k^- <= f,
+  chi_h=sum_k a_k zeta_m^(hk),  A_h=Re chi_h, C_h=Im chi_h.
+
+Let r be the first positive h with chi_h!=0. If p is the least prime
+divisor of m and g=m/p, the inherited integral arithmetic gives
+
+  r | m,  r<m,  r<=min(B,g).                               (12)
+
+For completeness: chi_h and chi_gcd(m,h) are rational cyclotomic
+conjugates, so minimality forces r to divide m. Vanishing for h<=g
+would kill every nontrivial root order n|m via h=m/n, and hence every
+m-th root by conjugacy and equal rank at 1. Fourier inversion would give
+a=0. Finally equality of the first B power sums of the two rank-B
+Jordan-part multisets makes their characteristic polynomials equal by
+Newton identities, proving r<=B. These use integer multiplicities.
+
+Define the positive endpoint integral
+
+  B_w(L,t) = integral_0^w integral_0^w
+                 phi(u) phi(v) g_t(L+u+v) du dv.
+
+The endpoint slope squared of phi is 30/w^3. Substitution u=2t z/L,
+v=2t z'/L and dominated convergence, or the elementary endpoint Laplace
+method, gives
+
+  B_w(L,t) = b(L) t^(7/2) exp(-L^2/(4t)) (1+O(t)),
+  b(L) = 240/(sqrt(pi) w^3 L^4).                           (13)
+
+For example integral_0^infinity z exp(-z) dz=1 in each variable gives
+the factor 8 times the endpoint slope squared, hence exactly 240.
+The estimate is for fixed L>0,w>0; no moving-support limit is used.
+
+Let h(t) be the traced, normalized-profile transfer from I to J.
+Expanding (6) with its relative phase gives
+
+  f y_n(t) = (diagonal_I(t)+diagonal_J(t))/2 + Im h(t).      (14)
+
+At the first unequal character, the shortest-route part of f Delta y is
+exactly
+
+  2 q_r A_r B_w(4r-w,t)
+     + q_r C_r [B_w(4r+gap,t)-B_w(4r-s,t)].                (15)
+
+In fact the transfer from I to J has positive and negative winding
+terms chi_r g_t(4r+x-y) and chi_(-r) g_t(4r-x+y), respectively.
+The latter is shorter and has imaginary part -C_r. In a single window,
+the two opposite corners give identical integrals B_w(4r-w,t) and
+combine to 2 A_r. Averaging the two equal-shaped diagonal windows
+does not introduce an extra factor two. This fixes both the orientation
+and the normalization of the following theorem.
+
+THEOREM 1. Under the hypotheses and fixed geometry above, put
+
+  L_C=4r-s,  L_A=4r-w,
+
+  (L(a),d(a)) =
+    (L_C, -q_r C_r b(L_C)/f)     if C_r!=0;
+    (L_A,  2q_r A_r b(L_A)/f)    if C_r=0.                 (16)
+
+Then d(a)!=0 and (1) holds, with relative error O(t). In particular
+
+  lim_(t downarrow 0) [-4t log |y_n(t)-y_n'(t)|] = L(a)^2. (17)
+
+PROOF. All lower characters and the rank character chi_0 vanish exactly.
+By (12), the first character is below the return threshold. If C_r!=0,
+the negative term in (15) has the smallest length 4r-s. The real term
+has length 4r-w, which is strictly longer because s>w. If C_r=0,
+the entire imaginary cross contribution from this character vanishes,
+and the leading term is 2q_r A_r B_w(4r-w,t), with A_r!=0.
+
+The gaps in Section 3 show that every other possibly nonzero real
+contribution to the observation has minimum length at least L(a)+w.
+This includes the real diagonal term in the C_r!=0 case, same-endpoint
+routes, higher windings, and long return cycles. The shortest proper
+routes at length 4r have all been included in q_r. For a fixed full-edge
+count n there are at most 2*4^n routes between the port cable and itself,
+and all scalar amplitudes have absolute value <=1. Also route length
+is at least n. Gaussian decay therefore bounds the remaining sum by
+O(t^(-1/2) exp(-(L(a)+w)^2/(4t))). An explicit version appears below.
+This is exponentially smaller than (13). The absolute convergence in
+(7) justifies the integrations and cancellations. Positivity (10) and
+(13) now prove (16), (1), and (17). QED.
+
+This proves a continuum distinguishability statement. It neither invokes
+Lindemann--Weierstrass for an infinite spectrum nor asserts injectivity
+at every positive algebraic time. For each fixed m,f the candidates are
+finite, so a sufficiently small common positive time distinguishes them.
+For all pairs, the difference extends smoothly and flatly to zero:
+every derivative of the difference there vanishes. Indeed any fixed
+number of time derivatives of (7) only introduces polynomial factors
+in length and 1/t, preserving the uniform Gaussian tail bound after
+the zero-character cancellations. Individual readings need not have
+all derivatives at zero for this H1 profile. A finite nonzero discrete
+heat jet therefore cannot itself be transferred to this observation.
+
+5. AN EXPLICIT EXPONENTIAL INSTRUMENT-NOISE MARGIN
+
+Here is a conservative all-rank finite-time consequence, in addition to
+the sharp asymptotic theorem. It also makes the small-time qualification
+effective without pretending that the constants are optimal.
+
+Put
+
+  r_f = max{r: r|m, r<m, r<=f},        L_0=4r_f-w;
+  h_m = phi_Euler(lcm(m,4))/2;
+  gamma = (1/2)(4f)^(-(h_m-1)).                             (18)
+
+Whenever A_r or C_r is nonzero its absolute value is >=gamma. Indeed
+2A_r or 2C_r is a real algebraic integer in the maximal real subfield
+of Q(zeta_lcm(m,4)), and every conjugate has absolute value <=4f.
+Its nonzero integer norm proves the bound, including proper subfields.
+
+Define positive rational constants
+
+  kappa = 30 gamma / [256 f w^3 (4g)^4 4^g],
+  K = [10w/(3 kappa)] 4^(4g) (4g+2),
+  a_0 = 57/256,
+  tau = min(1/64, a_0^5/(240K)).                            (19)
+
+These constants are intentionally small. To verify them, for t<=1/64
+restrict the integral B_w(L,t) to 0<=u,v<=t/L. All lengths in (16)
+are at least 7/2. On this square, phi(u)>=sqrt(30)u/(2w^(3/2)),
+and the exponent beyond L^2/(4t) is at most 2. Since e^2<8,
+
+  B_w(L,t) >= [30/(256 sqrt(pi) w^3 L^4)]
+                   t^(7/2) exp(-L^2/(4t)).                (20)
+
+Combining (10), (18), L<4g and the factor two in the real case,
+the absolute chosen leading term is at least
+
+  (kappa/sqrt(pi)) t^(7/2) exp(-L(a)^2/(4t)).              (21)
+
+For clarity a fully signed tail bound suffices. Each normalized route
+character difference is <=2, and integral phi=(sqrt(30w))/6. The four
+ordered lobe pairs, each with coherent coefficient of magnitude 1/2,
+and the bound 2*4^n on routes give remainder <=
+
+  [10w/(3 sqrt(pi))] t^(-1/2)
+     sum_(n>=0) 4^n exp(-max(n,L(a)+w)^2/(4t)).             (22)
+
+Since N_0=4g>=L(a)+w and 4 exp(-1/(4t))<=1/2 for t<=1/64, splitting
+at N_0 bounds the sum in (22) by
+4^(4g)(4g+2) exp(-(L(a)+w)^2/(4t)). The ratio to (21) is at most
+
+  K t^(-4) exp(-a_0/t),
+  a_0 = ((7/2+1/8)^2-(7/2)^2)/4 = 57/256.
+
+Finally exp(-a_0/t)<=5! (t/a_0)^5, so t<=tau makes this ratio <=1/2.
+By L(a)<=L_0, for every different pair and 0<t<=tau,
+
+  |Delta y(t)| >= (kappa/(2 sqrt(pi))) t^(7/2)
+                                      exp(-L_0^2/(4t))
+               >= S(t):=(kappa/4) t^(7/2) exp(-L_0^2/(4t)). (24)
+
+Nearest-candidate decoding is thus valid at, for example, the positive
+rational time tau whenever total absolute observation error is <S(t)/2.
+The finite search is a definition of a decoder, not an efficiency claim.
+An effect calibration error of operator norm epsilon contributes at
+most epsilon, since rho has trace one. Preparation errors and other
+bounded biases must be accounted for in the same probability units.
+Arbitrary perturbations of the connection are not assumed still to
+satisfy the flat finite-order source promise.
+
+The exponent L_0 need not be attained at every small rank. The exact
+finite-candidate worst length, and matching physical examples, follow.
+
+6. ACTUAL SAME-RANK CONDUCTOR WITNESSES AND SHARPNESS
+
+For a proper divisor r|m write n=m/r and let H_j(k) be 1 on
+k=j mod n and zero elsewhere. Its rank is r. Its finite Fourier sum is
+zero unless r divides the frequency, and at frequency r h it is
+r exp(2 pi i h j/n). The following are literal diagonal U sources on
+the unchanged cable graph, not continuous signed spectral measures:
+
+  (i) n even: H_0 versus H_(n/2), rank r;
+      chi_r=2r, L=4r-w, conductors r and 2r.
+
+  (ii) n odd: 2H_0 versus H_1+H_(n-1), rank 2r;
+       chi_r=2r(1-cos(2 pi/n))>0, L=4r-w,
+       conductors r and m.
+
+  (iii) n>=3: H_0 versus H_1, rank r;
+        C_r=-r sin(2 pi/n)!=0, L=4r-s,
+        conductors r and m.                                (25)
+
+Pad both members with f minus the stated rank trivial eigenvalues when
+f is larger. This preserves both conductors and the difference. Each
+source obeys U^m=I_f, so every original face has identity holonomy;
+tag and return holonomies remain identity. The state profiles, windows,
+relative phase, cable lengths and Kirchhoff conditions are exactly (4)--(6)
+in every witness. In particular we have not changed the support to make
+the upper and lower examples match.
+
+The represented conductor is lcm_(n_k>0) m/gcd(m,k). H_0 has conductor
+r, H_(n/2) has conductor 2r for even n, and any H_1-containing source
+has conductor m. Thus (25) supplies genuine conductor-separated pairs.
+All displayed chi_r are oriented with a=n_left-n_right, so the leading
+coefficient d(a) is positive in these examples, including (iii).
+
+Let P_(m,f) be the finite set of all nonnegative integer multiplicities
+of total f, and put
+
+  L_* = max_(n!=n' in P_(m,f)) L(n-n'),
+  D_* = min_{L(n-n')=L_*} |d(n-n')| > 0.                   (26)
+
+Theorem 1 and finiteness imply the exact minimum-separation asymptotic
+
+  min_(n!=n') |y_n(t)-y_n'(t)|
+       ~ D_* t^(7/2) exp(-L_*^2/(4t)).                    (27)
+
+Pairs with smaller L have exponentially larger separation, regardless
+of their fixed nonzero prefactors. The definition in (26) is exact finite
+arithmetic using character values and the rational q_r; it is not an
+unbounded numerical equality test. The following closed sharp cases
+give a particularly direct transfer of the existing discrete result:
+
+  m even, f>=g=m/2:       L_*=4g-w;
+  m odd, g<=f<2g:         L_*=4g-s;
+  m odd, f>=2g:           L_*=4g-w.                         (28)
+
+The even and high-rank odd cases follow from (12), (16), and witnesses
+(i),(ii) at r=g. For the middle case, if all characters below g vanish,
+cyclotomic conjugacy kills all Fourier root orders greater than the
+least prime p. Thus a is a p-periodic integer vector repeated g times.
+Since its positive mass is <2g, one period has positive mass one and
+is delta_j-delta_k. Distinct p-th roots for odd p have distinct sines:
+the sine-difference identity would otherwise require 2(j+k)=p mod 2p,
+which is impossible. Hence C_g!=0. Any smaller r has
+4r-w<4g-s; witness (iii) at r=g attains the asserted rate. This also
+proves the middle case for composite odd m, not only for primes.
+
+More generally use r_f from (18). If m/r_f is even, (i) proves
+L_*=4r_f-w. If m/r_f is odd and f>=2r_f, (ii) proves the same. Otherwise
+L_* is either 4r_f-w or 4r_f-s, according as an allowed integral
+difference with first nonzero character r_f can or cannot have C_(r_f)=0.
+The finite cyclotomic criterion in the supplied discrete proof decides
+this last possibility exactly; no extrapolated all-rank closed formula
+is needed here. Witness (iii) supplies the latter length. In every
+closed case (28), the attaining pair has different conductors, so asking
+only for represented conductor cannot improve the exponential rate.
+
+For deterministic absolute-error observations, (27) gives a valid
+uniform noise tolerance of any fixed constant below one half its right
+side for sufficiently small t. Conversely the midpoint of the two
+witness readings is consistent with either source at error radius
+half their separation. Thus these are matched exponential noise rates
+for the actual single normalized scalar, not just for a kernel at a
+point. Formula (24) supplies an explicit common short-time margin when
+a closed sharp rank formula is not used.
+
+7. BERNOULLI SHOTS AND THE CORRECT POLYNOMIAL FACTOR
+
+These statements refer to independent binary measurements of (3) on
+the state (6), not to access to an entire quantum output or arbitrary
+kernel entries. Because S xi has finite form energy c |xi|^2,
+the spectral theorem gives, uniformly over this finite candidate set,
+
+  1-y_n(t) = c t+o(t),   c=640;
+  1-y_n(t) <= c t for every t>0.                            (29)
+
+For all sufficiently small common t, y_n>=1/2 and
+c t/2 <=1-y_n<=c t. Thus the variance is comparable to t, not to a
+nonzero constant and not to sqrt(t). The quadratic bump, rather than
+an L2 indicator window, is material to this polynomial sample factor.
+
+If S_t is any valid uniform separation lower bound, Bernstein's
+inequality for the sample mean and nearest-candidate decoding give
+error <=alpha from
+
+  N >= [(8ct+4S_t/3)/S_t^2] log(2/alpha).                 (30)
+
+This uses no union bound over candidates: a mean error <S_t/2 suffices.
+Taking S_t to be one half the right side of (27) gives
+
+  N = O_alpha(t^(-6) exp(L_*^2/(2t)))                     (31)
+
+for fixed m,f. This order has a matching necessary bound. For an
+attaining pair, delta(t)~d t^(7/2) exp(-L_*^2/(4t)), and
+
+  KL(Ber(y_1(t)) || Ber(y_2(t)))
+    ~ delta(t)^2/(2ct)
+    = [d^2/(2c)] t^6 exp(-L_*^2/(2t)).                    (32)
+
+The Taylor estimate for Bernoulli relative entropy is valid because
+delta(t)=o(t) and both failure probabilities are ~ct. Alternatively
+the upper bound KL<=delta^2/[y_2(1-y_2)] alone proves the necessary
+order. Data processing to a binary decision with both errors <=alpha,
+0<alpha<1/2, implies
+
+  N KL >= (1-2alpha) log((1-alpha)/alpha).                 (33)
+
+Together (30)--(33) prove the sharp sample order
+Theta_alpha(t^(-6) exp(L_*^2/(2t))). In the cases (28) the lower pair
+already has different conductors, so it is a conductor lower bound too.
+The lower order also holds if each shot age is selected adaptively in
+(0,t]: the same pair has KL at age u bounded by a constant times
+u^6 exp(-L_*^2/(2u)), increasing in u, and conditional KL adds.
+The fixed-age design at t attains the order. This does not assert
+optimality against unrestricted changes of profiles or access to
+different observables.
+
+8. RELATION TO EARLIER WORK AND THE PRECISE LIMIT OF THE TRANSFER
+
+The Theory input §§73--75 supplies the graph, cyclic presentation,
+flatness, finite integer characters, and the sharp discrete winding
+arithmetic. Its §74.5 explicitly excludes a cable-kernel Taylor claim;
+§75.5 is likewise explicitly finite-graph. The supplied author's closed
+form proof, written at its recorded earlier pin
+2d094fc83ee81b573a4d462a0dea28b780aa6316, provides the integral rank
+bounds and the conductor families
+used in (12), (25), and (28). Those are reused with attribution, not
+presented as a new arithmetic solution.
+
+SMITH_CSS_PERMUTATION_COCYCLE_OBSTRUCTION §30 and
+SHARED_EDGE_THETA_SMITH_READOUTS §9 concern finite connection Laplacians
+and local heat jets on their own masks. They do not establish (7) or
+normalized distributed Kirchhoff ports on these diamonds.
+PASSIVE_METRIC_GRAPH_DIFFUSION §1 already treats genuine continuum
+Kirchhoff diffusion and its form domain, but its finite-network lift
+uses chosen conductivities, proportional capacities and added loops.
+That lift cannot stand in for this question's unchanged unit cables.
+The vertexwise path formula (7) is the classical continuum ingredient
+verified directly in KPS; the support-dependent shortest lengths,
+positive leading sums, finite-energy normalized port and sharp testing
+rate here are the boundary transfer proved above.
+
+The result is a first short-time theorem for an explicitly calibrated
+distributed coherent port on an isolated cyclic gadget. It adds no
+lead and no boundary delta state. It is not a classical experiment
+preparing a complex temperature, a new untwisted topology oracle, a
+remote free-group inference theorem, an arbitrary-time exact inversion
+theorem, or a claim about improved CSS code distance. All geometric
+and observation assumptions have been kept through the matching pair.
+
+The accompanying exact replay checks signed scattering on the literal
+base/tag graphs, the shortest-winding coefficients, the conductor
+witnesses, and the normalization/endpoint constants. Bounded checks
+corroborate the proofs; the proofs, including the infinite signed-tail
+bound, supply the arbitrary-parameter statements.

@@ -1,0 +1,151 @@
+Independent cable-heat audit, 11 December 2026
+
+Verdict: PASS for the stated calibrated coherent observation model. I found
+no substantive mathematical correction to the final proof. This is an
+independent mathematical and bounded computational review, not a Lean or
+external acceptance claim. The reviewed final proof SHA-256 is
+b223ea8ab60228faa86d1d202b27e1d58d418c7f1488956459801b72941061de.
+
+The exact Theory pin is 11b49336a1af7d080800594ea9c7361f8baa0bbd.
+It contains §§73–75, but NOT §76. I extracted its actual Git blobs with
+lazy fetch disabled. The graph sections are byte-identical to §§73–75
+in the current checkout. Current §76 was read only as a separately
+identified supplement; no conclusion is attributed to a nonexistent
+pinned §76. The earlier hodge proof records its own different pin.
+
+1. Original source and physical operator.
+
+I fetched https://arxiv.org/src/math-ph/0701009v1 independently. Its
+decompressed TeX is byte-identical to the author's initially supplied
+source, SHA-256 b1f3f3658ebca4eedc5d627957600b9093c76a80b9716422f1ee2d948aefa3ad.
+KPS §2, standard:ee, gives 2/deg(v)-delta, including negative reflections;
+its magnetic-perturbation example preserves energy independence. §3,
+Corollary 3.4, heatseries and weight:2, includes both endpoint scattering
+factors and full/partial lengths and states absolute/uniform convergence.
+The proof correctly uses this vertexwise formula, not the regular-graph
+specialization. The finite simple compact diamond graph has no tadpoles.
+Diagonalizing the single finite-order U reduces the bundle problem to
+the scalar magnetic cases covered there. The form construction and
+0 <= exp(-tH_U) <= I are valid operator statements.
+
+2. Literal geometry, shortest routes, and coefficient signs.
+
+The pinned graph has D=m+1 or m+1+3 ceil(log_2(4m)) stages, two unit
+two-edge branches per stage, and the one unit return edge. Faces impose
+original chord U, tag/return identity, U^m=I, exactly as §§73–75 require.
+The port is the second alternate edge of stage 2. Both adjacent major
+vertices have degree four even at m=2; its private endpoint has degree two.
+
+For 1<=r<=g=m/p, 4r<=2m<2D+1 excludes nonzero return flow at a
+closed shortest route. Equality in the literal flow inequality forces
+sum |k_i|=r, no tag circulation, nonnegative original k_i, and traversal
+only in the direction of net flow. Hence no immediate reflection can
+occur, including at the first and last port hits. Every factor is a
+positive transmission. A reversed route has exactly the same real
+scattering product. Thus the entire shortest sum q_r is positive and
+equal in the two winding directions; it is not just one selected path.
+Repeating the stage-2 diamond gives q_r>=4^(-r).
+
+Starting at v_2 and ending at a_2 requires 4r-1 full edges in the
+positive class. Adding partial lengths (1-y)+x gives 4r+x-y;
+reversal gives 4r-x+y. The positive-major-vertex recurrence in (11)
+counts exactly the saturated routes, with their actual vertex degrees.
+For r<=g the rightmost original major vertex cannot be reached by its
+2r-1 major moves: that would require at least 2d-3 moves and r>=d-1=m.
+Consequently q_r is even independent of the base/tag choice in this range.
+Return and tag cases remain included in the separate remainder bound.
+
+The independent directed-bond search checks every m=2..30 in BOTH base
+and actual tag graphs (58 graphs), every 1<=r<=g, and both port endpoints
+and signs. It retains signed and absolute masses separately. All leading
+routes are positive and reversal-equal; q_1=1/4, q_2=5/24, q_3=97/576.
+At m=2, D=3 or 12, q_1=1/4 and C_1=0, so L=31/8. These are bounded
+checks; the saturation argument above covers arbitrary m and both lifts,
+independently of the permitted parity-syndrome face choices.
+
+3. Packets, leading lengths, and signed asymptotic.
+
+The quadratic bump has exact L2 norm one, energy 640, and squared endpoint
+slope 30/w^3. Disjoint supports make S an isometry and rho trace-one;
+compact interior support ensures the actual Kirchhoff form-domain condition.
+There is no point state or infinite-energy indicator substitution.
+
+Writing h=<phi_J,K phi_I>, the phase +i gives y=D+Im(h), not D-Im(h).
+The first-character contribution is precisely (15):
+  f Delta y = 2q_r A_r B_w(4r-w,t)
+              +q_r C_r[B_w(4r+gap,t)-B_w(4r-s,t)] + remainder.
+In a diagonal window the two opposite corners give equal integrals;
+averaging I and J introduces no additional factor. The endpoint change
+u=2tz/L, v=2tz'/L supplies t^4 from the linear endpoint zeros and
+integrations, then t^(-1/2) from the Gaussian. Its coefficient is
+  b(L)=240/(sqrt(pi) w^3 L^4).
+Thus t^(7/2), L=4r-1/2 and d=-q_r C_r b(L)/f when C_r!=0, and
+L=4r-1/8 and d=2q_r A_r b(L)/f otherwise, are all correct.
+Derivatives of the Gaussian route sum also justify smooth flatness of
+the DIFFERENCE at zero; smoothness of each individual reading is unneeded.
+
+4. Arithmetic and common positive time.
+
+Cyclotomic conjugacy gives r|m and r<=m/p. Newton identities applied to
+the two Jordan multisets give r<=B<=f. The norm argument for 2A_r or
+2C_r in the real lcm(m,4)-cyclotomic field gives exactly gamma in (18),
+also at m=2 and for elements in proper subfields. The H_j families have
+the claimed ranks, first moments, conductors, and padding behavior.
+The odd top-rank argument is valid also for composite m. Independent
+integer polynomial reduction checked 166,738 distinct candidate pairs
+for every m=2..12 and f=1,2,3, including every first frequency, real/imaginary
+branch, divisor/rank bound, and applicable closed formula for L_*.
+
+The signed remainder bound is valid: two initial endpoints give at most
+2*4^n routes, each normalized character difference is <=2, and the four
+coherent lobe pairs have coefficient magnitude 1/2. With
+(integral phi)^2=5w/6 and the Gaussian prefactor, these give exactly
+10w/(3 sqrt(pi)) in (22). After excluding the chosen leading terms,
+every surviving term has length >=L+w and >=n. Same-endpoint terms
+have length >=4r+1/2; higher winding and return terms are farther away.
+Splitting at N_0=4g gives the displayed 4^(4g)(4g+2) bound.
+
+Restricting B_w to u,v<=t/L proves (20) with its stated constant.
+The leading/remainder ratio is at most K t^(-4) exp(-a_0/t), with
+a_0=57/256. Since exp(-a_0/t)<=120(t/a_0)^5, the stated
+tau=min(1/64,a_0^5/(240K)) makes the ratio <=1/2. Therefore (24)
+really is one positive rational time range common to every candidate pair.
+The independent check verifies the rational constant manipulations for
+m=2..30, f=1,2,7,30; the displayed inequalities establish the general case.
+
+5. Sharp Bernoulli order and scope.
+
+The spectral theorem for this finite-form-energy state gives
+1-y_n(t)=640t+o(t), uniformly over the finite candidate set, and
+1-y_n(t)<=640t for every t>0. Thus variance is O(t). Bernstein at
+mean error S_t/2 yields exactly (8ct+4S_t/3) S_t^(-2) log(2/alpha).
+For delta_min~D_*t^(7/2)exp(-L_*^2/(4t)), this is
+O_alpha(t^(-6)exp(L_*^2/(2t))). For an attaining pair, delta=o(t), so
+Bernoulli KL~delta^2/(2ct); binary data processing gives the matching
+Omega_alpha order for 0<alpha<1/2. The adaptive-age extension follows
+from the conditional KL chain rule and monotonicity of
+u^6 exp(-L_*^2/(2u)) on u>0. The lower pair has different conductors
+in the stated closed sharp cases. No general conductor-prefactor,
+profile-optimization, full-output, or arbitrary-time claim follows.
+
+Reproduction and corrections.
+
+Both the initial replay and the revised replay PASS when run from copied
+files in this audit directory; their reports match the respective author
+reports. The revision arrived during review and was checked by exact diff.
+It corrected the initial live-checkout provenance, restricted the shortest
+route statement to the needed range, and clarified flatness at zero.
+The final saved sections/replay are verified against the exact Git pin.
+See corrections.txt for the concrete provenance correction and its status.
+The independent check imports neither author script nor source replay;
+it reconstructs the literal graph and uses shortest directed-bond search.
+Its run took 5.522 seconds, with at most 511 states in a layer and 15,136
+visited directed states. Commands are in reproduce.sh; results and hashes
+are in the accompanying JSON files.
+
+All audit writes stayed here. No worktree, checkout edits, remote writes,
+Lean, or CI queries occurred. Computation used one lightweight Python
+process at a time, with thread limits set to one. The downloaded gzip
+transport was removed after verifying its decompressed source. Retained
+files are audit/replay evidence and exact source snapshots; no worktree or
+build/cache artifacts were created.

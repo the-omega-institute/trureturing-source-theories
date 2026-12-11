@@ -1,0 +1,58 @@
+**Theorem 77.5 (Sharp Bernoulli shots, including bounded-age stopping).**
+For independent binary measurements of exactly (77.2), with fixed
+$m,f$ and error target $0<\alpha<1/2$, the minimum required shot order is
+
+$$
+\Theta_\alpha\!\left(t^{-6}e^{L_*^2/(2t)}\right)
+\quad(t\downarrow0).
+\tag{77.15}
+$$
+
+It remains necessary for private randomized adaptive ages in $(0,t]$
+and at most $N$ shots, including history-based stopping, censor markers
+and terminal padding. It concerns exact multiplicity classification;
+the same lower exponential rate applies to conductor classification
+in the closed cases of Proposition 77.4.
+
+*Proof.* Finite form energy and the spectral theorem give, uniformly
+over this finite candidate set,
+
+$$
+1-y_n(t)=ct+o(t),\qquad 1-y_n(t)\leq ct\quad(t>0),\qquad c=640.
+\tag{77.16}
+$$
+
+Thus variance is comparable to $t$ for sufficiently small common $t$.
+For any valid separation lower bound $S_t$, Bernstein and nearest-candidate
+decoding give error at most $\alpha$ when
+
+$$
+N\geq\frac{8ct+4S_t/3}{S_t^2}\log(2/\alpha).
+\tag{77.17}
+$$
+
+No union bound is needed: mean error $<S_t/2$ suffices. Taking $S_t$
+as half the right side of (77.14) gives the upper order in (77.15).
+For an attaining pair write $\delta(t)\sim d\,t^{7/2}e^{-L_*^2/(4t)}$.
+Both failure probabilities are $\sim ct$ and $\delta=o(t)$, so
+
+$$
+\operatorname{KL}(\operatorname{Ber}(y_1)\Vert\operatorname{Ber}(y_2))
+\sim\frac{\delta(t)^2}{2ct}
+\sim\frac{d^2}{2c}t^6e^{-L_*^2/(2t)}.
+\tag{77.18}
+$$
+
+Binary data processing for both errors at most $\alpha$ requires total
+KL at least $(1-2\alpha)\log((1-\alpha)/\alpha)>0$.
+For adaptive ages, the same pair's one-shot KL at $u\leq t$ is bounded
+by a constant times $u^6e^{-L_*^2/(2u)}$, increasing in $u$. Conditional
+KL adds at most $N$ such bounds. Include the private seed and selected
+ages in the transcript. At a common observed prefix, a history-based
+stop, censor marker or padding is the identical source-independent
+kernel, contributing zero further conditional KL. Censoring an already
+measured bit is data processing of that shot. This proves the stated
+stopping/censoring branch, not a lower bound for unlimited or arbitrarily
+old shots or for censor information depending on an unobserved source.
+Fixed age $t$ attains the order. $\square$
+

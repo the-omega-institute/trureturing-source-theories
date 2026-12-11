@@ -1,0 +1,50 @@
+{
+  "theory_pin": "11b49336a1af7d080800594ea9c7361f8baa0bbd",
+  "author_discrete_proof_recorded_pin": "2d094fc83ee81b573a4d462a0dea28b780aa6316",
+  "author_saved_sections_are_verbatim_at_requested_pin": true,
+  "author_saved_sections_sha256": "5e4a14a4dc1d05a5587783885e666b33baa190643156899d534df8da00c147a6",
+  "primary_literature": {
+    "url": "https://arxiv.org/abs/math-ph/0701009v1",
+    "source_url": "https://arxiv.org/src/math-ph/0701009v1",
+    "decompressed_tex_sha256": "b1f3f3658ebca4eedc5d627957600b9093c76a80b9716422f1ee2d948aefa3ad",
+    "verified": [
+      "vertexwise standard scattering",
+      "magnetic perturbations",
+      "Corollary 3.4 heat path sum",
+      "absolute and uniform convergence"
+    ],
+    "excerpt_sha256": "f1106912034686d9c8e0d569be668b11917263e9048543cef8b6a049d13c0921"
+  },
+  "exact_pin_read_method": "Read exact PIN:path blobs using git cat-file --batch, with lazy fetch and optional locks disabled; no checkout modification.",
+  "read_only_inputs": [
+    {
+      "path": "docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_I.md",
+      "git_blob": "e037589ef9aa5036a6132e0efc0fd08f6f6663c0",
+      "sha256": "d241a39dbdbd2fca40b751f89b613dde5fba08089cd3e650c4e807d470dc90c4"
+    },
+    {
+      "path": "docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION.md",
+      "git_blob": "ce2e42759a7ef2ebe541ab4639cfcb49a1979410",
+      "sha256": "c86fdb74a2fb715d17c34e9eb18ffcfae5b60491ad16a1016f1413ce62d3bdd4"
+    },
+    {
+      "path": "docs/develop/theory/SMITH_CSS_PERMUTATION_COCYCLE_OBSTRUCTION.md",
+      "git_blob": "7d10bfab7e32024446e158b25ded6748a4830055",
+      "sha256": "99e17f4d4d24c9aa7b60b27b522335aa4ceed1538c6d49e5e12bd2ed44cc08e5"
+    },
+    {
+      "path": "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS.md",
+      "git_blob": "9023f056310551f088962eae2d5e4aad50dba19a",
+      "sha256": "474937a9343222180168a826ffcc479e86db0c1050de3de7e0723675a7a30717"
+    },
+    {
+      "path": "replay/hodge-inverse-75/check_exact.py",
+      "git_blob": "a2cce31a5c3278d00204621846380cb97d6bee1c",
+      "sha256": "4649b5c0d3ddb4d276c9566440af28d2110a4dabc309e9382c6397678b408ac3"
+    }
+  ],
+  "author_proof": {
+    "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/renewal-wu-compression-dec11/hodge/instrument-noise-proof.txt",
+    "sha256": "4436ecbc27f00ddfc44cd4b561f6d5501e5cf4766310a5c514645b229f773a94"
+  }
+}
