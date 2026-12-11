@@ -1,0 +1,4 @@
+## 494. An explicit nonreference input-spectral layer on the noncompact field sector
+
+This append extends §493 beyond the physical reference spectrum, with the physical fields, reference and generator fixed while the input odds vary. The author's [complete proof](../../../../replay/wu-input-spectral-494/proof.txt), [exact replay](../../../../replay/wu-input-spectral-494/replay.py), [original output](../../../../replay/wu-input-spectral-494/replay-output.json) and [primary-source check](../../../../replay/wu-input-spectral-494/primary-source-check.json) are preserved byte for byte. Their immutable Theory input is `013239407c694e15684b9d12a7ef6c59b9e9e998`. Historical statements about read-only work and absent worktrees in that proof describe its authorship stage; this append is its subsequent independent audit and publication. Earlier manuscript and ledger bytes are unchanged.
+

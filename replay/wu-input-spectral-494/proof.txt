@@ -1,0 +1,494 @@
+An explicit noncompact, all-complex-frame input-spectral layer for Wu (3.54)
+11 December 2026. Ordinary trace and natural logarithms throughout.
+
+SOURCE AND RESULT
+
+The immutable Theory input is 013239407c694e15684b9d12a7ef6c59b9e9e998.
+This proof extends continuation X, section 493, beyond its physical
+reference-spectrum orbit. The physical generator and reference are FIXED
+while an input spectral parameter varies. The new interval is explicit and
+valid on the entire noncompact field sector, for every finite exponent.
+It is not an assertion about unrestricted input spectra or the unresolved
+equal-maximum transition.
+
+Fresh official reads of https://arxiv.org/abs/2610.33686 and
+https://arxiv.org/html/2610.33686v1 on this date list only v1, submitted
+24 October 2026. The v1 HTML SHA-256 is
+c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892,
+identical to the primary bytes used in X.490--493. Wu's original (2.1),
+(2.4), (3.53)--(3.55) are the entropy, energy, time and coefficient used
+below. In particular the norm is
+
+  ||X||_{p,D} = (Tr |D^{1/(2p)} X D^{1/(2p)}|^p)^{1/p},
+
+and the conjectured time condition is
+
+  exp(-2t) <= B_p(B)/B_v(B),
+  B_p(B) = sinh((1-1/p)B/2)/sinh(B/(2p)),  1<p<=v<infinity.
+
+There is no rate, time or norm rescaling here. We prove a new sector of
+the sufficient inequality (3.54); this spectral family is not asserted
+semigroup invariant and does not imply the unrestricted time conjecture.
+
+THEOREM
+
+Let s>1 be finite, q=max(s,s/(s-1))>=2 and g=ss'/2=qq'/2. Fix actual
+physical fields satisfying
+
+  0<b<=log 4,   r=exp(b/q),   delta=r-1,
+  R=exp(B/q) >= 256q/delta.                                  (1)
+
+Put M=r^q=exp b, N=R^q=exp B. Use the ordered physical basis
+(|11>,|01>,|10>,|00>), and the literal signed CAR jumps
+
+  J_w=E_10+E_32,       J_c=-E_20+E_31,
+  K_J(X)={J*J,X}/2-J*XJ,
+  L=(2K_Jw+2M K_Jw*)/(1+M)+(2K_Jc+2N K_Jc*)/(1+N),
+  T_D=(M+1)(1+1/N),   D=diag(M,1,M/N,1/N)/T_D.             (2)
+
+Here E_ij has target index first. In particular the cold sign is retained.
+For every real
+
+  r-delta^2/(256q) <= k <= r,                              (3)
+
+let P=k^q, x=(k,1,k/R,1/R), m_i=x_i^q, T=(P+1)(1+1/N).
+For EVERY U in U(4), put rho=U diag(m_i) U*/T, and
+
+  W_ij=|(U*J_w U)_ij|^2,   C_ij=|(U*J_c U)_ij|^2.
+
+Define the genuine binary relative entropy
+
+  H(k) = P/(P+1) log(P/M) + log((M+1)/(P+1)) >= 0.           (4)
+
+It vanishes exactly at k=r. For p>1 define G_p=D^{1/(2p)}, Y=G_p X G_p,
+S=Tr Y^p and use the ORIGINAL homogeneous deficit
+
+  Delta_hom,p(X)
+   = pp'/4 Tr(Y^{p-1} G_p L(X) G_p)
+     - alpha_p(B)[Tr(Y^p log Y^p)-S log S-Tr(Y^p log D)],
+  alpha_p(B)
+   = pp' sinh(B/(2p)) sinh(B/(2p'))/[B sinh(B/2)].           (5)
+
+Define Delta_p(rho) by X=G_p^{-1}rho^{1/p}G_p^{-1}; thus S=1.
+For general positive X, Delta_hom,p(X)=S Delta_p(Y^p/S).
+
+The following UNIFORM inequality holds:
+
+  T Delta_s(rho)/g
+   >= T H(k)/(3q)
+      + delta^2/32 [(1-W_10)+(1-W_32)/N]
+      + (nu-kh) C_30 + R^c_02 C_02 >= 0.                   (6)
+
+The exact coefficients h,nu,R^c_02 are defined in (10)--(12) below;
+all three h,nu-kh,R^c_02 are strictly positive. Equality in the
+original deficit occurs exactly when k=r and rho=D. In observable
+coordinates it is precisely the positive scalar ray X=cI.
+
+In particular this includes nonreference, four-distinct-positive-level
+spectra with arbitrary complex eigenframes, at actual exponent s and
+the ORIGINAL coefficient alpha_s(B). The coefficient is sharp on this
+enlarged family, as proved below.
+
+PROOF
+
+1. Exact physical reduction, including the new spectral entropy.
+
+We first prove (6) at exponent q>=2. Set gamma_u=1/(1+u^q), and
+
+  E_u(a,d)=(ua-d)((ua)^{q-1}-d^{q-1})/(1+u^q),
+  phi_q(u)=(u-1)(u^{q-1}-1)/(u^q-1),
+  f_c=phi_q(R),    f_w=f_c log r/log R,
+  a_B=alpha_q(B)/g=f_c/B.                                  (7)
+
+These are the exact hyperbolic coefficients, not approximations.
+Indeed G_q J G_q^{-1}=u^{-1/2}J. Conjugating the literal generator in
+(2), with Y_0=T^{1/q}rho^{1/q}, gives for that mode
+
+  {J*J,Y_0}/(1+u^q)+u^q{JJ*,Y_0}/(1+u^q)
+     -2u J*Y_0J/(1+u^q)-2u^{q-1}JY_0J*/(1+u^q).
+
+Contract with Y_0^{q-1}/2. The resulting directed cell is
+
+  [u^q a^q+d^q-u^{q-1}a^{q-1}d-uad^{q-1}]/(1+u^q)
+    =E_u(a,d).
+
+Thus T times the original energy divided by g is exactly
+sum_ij(E_r(x_i,x_j)W_ij+E_R(x_i,x_j)C_ij).
+
+Let q_i^a=sum_j V^a_ij, V^w=W,V^c=C. Reference empty occupations
+are q^{w,0}=(0,1,0,1), q^{c,0}=(0,0,1,1). Since
+
+  log D=(b-log T_D)I-b J_wJ_w*-B J_cJ_c*,
+
+the true matrix-log entropy for this spectrum is EXACTLY
+
+  D(rho||D)=H(k)+(b/T)sum_i m_i(q_i^w-q_i^{w,0})
+                    +(B/T)sum_i m_i(q_i^c-q_i^{c,0}).       (8)
+
+To verify the constant, evaluate at U=I: the input is the product of
+diag(P,1)/(P+1) with the unchanged physical cold density. Its relative
+entropy to (2) is (4). The intrinsic spectral logarithm trace is
+independent of U, so only the displayed log-D occupations change.
+This retains the changing total mass T and its logarithm. It does NOT
+replace the input reference by diag(m)/T.
+
+Consequently, with
+
+  G^a_ij=E_{u_a}(x_i,x_j)-f_a m_i,
+  K=f_w(1+1/N)+f_c(P+1)/N-T a_B H(k),
+
+we have the exact affine transition expression
+
+  Phi:=T Delta_q(rho)/g=K+sum_ij(G^w_ij W_ij+G^c_ij C_ij).  (9)
+
+Set y_i^a=G^a_ii/2 and
+
+  R^a_ij=G^a_ij-y_i^a-y_j^a.                               (10)
+
+Every centered diagonal entry vanishes. The signed CAR give
+sum_j(V^a_ij+V^a_ji)=1, loops counted twice, and so this centering
+changes the functional by the EXACT constant sum_{a,i} y_i^a.
+
+2. Real-power signs and quantitative reserves on the spectral layer.
+
+For arbitrary fixed u,f a centered cell is d^q F(a/d), with
+
+  F(z)=A_0 z^q-gamma_u u^{q-1}z^{q-1}-gamma_u u z+B_0,
+  A_0=[gamma_u(u^q-1+u^{q-1}+u)-f]/2,
+  B_0=[gamma_u(1-u^q+u^{q-1}+u)+f]/2.                      (11)
+
+At f=phi_q(u), writing Q=u^{q-1}, algebra gives
+
+  A_0=gamma_u uQ(u+Q-2)/(uQ-1)>0,
+  B_0=gamma_u(2uQ-u-Q)/(uQ-1)>0,
+  F(1)=F(1/u)=0.
+
+Whenever A_0>0, the derivative of F'(z)/z^{q-2} is
+q A_0+(q-2)gamma_u u z^{1-q}>0, with opposite limiting signs for
+F'. Hence F has a unique critical point, a strict minimum. At the
+thermal coefficient its sign is the sign of (z-1)(uz-1).
+
+From (1): 1<r<=2, 0<delta<=1, M<=4, R>=512>r^2,
+log R>6. For the last strict inequality, log512=9log2>6 by the
+positive atanh series. Also 0<f_c<1 and 0<f_w<delta/6.
+Monotonicity in Q of delta(Q-1)/(rQ-1), whose derivative is
+delta^2/(rQ-1)^2, gives phi_q(r)>=delta/(r+1)>=delta/3.
+
+For the WARM coefficients in (11), f=f_w<phi_q(r), so A_0>0;
+also B_0>=1/10. In fact
+
+  1-M+M/r+r >= r+4/r-3 >= 1,
+
+using M<=4 and (r-2)^2>=0. Dividing by 2(1+M)<=10 proves the
+bound. Since r/R<=1/256, gamma_r r^{q-1}<1 and gamma_r r<=1,
+
+  F(r/R)>=1/10-2r/R>=59/640>0.
+
+Now define the warm negative magnitude and the cold magnitudes by
+
+  A(k)=-R^w_10,
+  p=-R^c_10,    h=-R^c_21,    nu=R^c_30,
+  kappa=9k/(k-1),
+  d_4=A(k)-p-kappa h,    d_5=(A(k)-p)/N.                  (12)
+
+At k=r, exact algebra gives
+
+  A(r)=(M-1)[phi_q(r)-f_w]/2 > delta^2/6,                 (13)
+
+because M>=r^2 and M-1>=2delta. Crucially the physical warm
+coefficients A_0,B_0 in (11) stay fixed as k varies. Thus
+
+  A(k)=gamma_r r^{q-1}k+gamma_r r k^{q-1}-A_0-B_0 k^q.
+
+On 1<=k<=r we have 0<B_0<2, k^{q-1},k^{q-2}<=4,
+gamma_r r^{q-1}<1 and gamma_r r<=1. It follows that
+
+  |A'(k)| <= 1+4(q-1)+8q < 12q.
+
+By (3) and (13),
+
+  A(k)> (1/6-12/256)delta^2 = 23delta^2/192.               (14)
+
+In particular k>1 and F(1/k)=-A(k)/k^q<0. The one-minimum
+argument, F(1)=0, F(r/R)>0 and r/R<1/k show that F is positive
+for 0<z<=r/R and z>1. The root ratios at the four other reversed
+warm entries are 1/R,1/(kR),k/R,1/R, all <=r/R. Therefore the ONLY
+negative warm entries are 10 and 32, and R^w_32=-A(k)/N.
+Every other off-diagonal warm entry is strictly positive.
+
+The thermal cold sign rule gives exactly three negative cold entries
+10,21,32; off-diagonal zeros 20,31; and strict positivity at the
+other seven off-diagonal positions. Homogeneity gives R^c_32=-p/N.
+
+For complete uniform cold bounds, let gamma=(1+N)^{-1}, let A_0^c
+be its thermal leading coefficient, and put ell=A_0^c/N>0. The
+identity F_c(1/R)=0 gives B_0^c=2gamma-ell, and substitution gives
+
+  h=gamma(k+k^{q-1}-2)-ell(k^q-1),
+  nu=ell+(2gamma-ell)k^q-gamma(k+k^{q-1}),
+  nu-kh=(k-1)[gamma(k^{q-1}-k)+ell(k^q-1)]>0.              (15)
+
+This is strict even at q=2. The adaptive matching coefficient is the
+INPUT ratio k, while all cold coefficients retain physical ratio R.
+
+As N>=2, the thermal formulas give
+
+  A_0^c<=4/R,  gamma R^{q-1}<=1/R,  gamma R<=R^{1-q}.
+
+On [1/k,1], these imply |F_c'|<=5q/R. On [1/R,k/R], using
+k^{q-1},k^{q-2}<=4 and R>=16, they imply
+
+  |F_c'| <= [16q/R+4(q-1)+1]/R^{q-1} <=5q/R^{q-1}.
+
+The zeros at 1 and 1/R therefore give
+
+  0<p<=5q k^{q-1}(k-1)/R<=20q delta/R<=5delta^2/64,
+  0<h<=5q(k-1)/N,
+  kappa h<=45kq/N<=90q/R^2<=45delta^2/65536.              (16)
+
+Combining (14) and (16),
+
+  A(k)-p > delta^2/24,
+  d_4 > (1/24-45/65536)delta^2 > delta^2/32,
+  d_5 > delta^2/(24N) > delta^2/(32N).                    (17)
+
+All estimates are uniform in q and in the unbounded cold field B
+under (1); neither compactness nor a local observable tube was used.
+
+3. Complex common-frame geometry, with the actual cold sign.
+
+We give the inherited X.492.1 polar argument to specify its hypotheses.
+Let w=W_10 and let H be the physical warm-full plane. If w=0,
+|sqrt(C_21)-sqrt(C_30)|^2<=1<=9(1-w). For w>0 put
+a=||P_H psi_0||^2, theta_0=P_H psi_0/sqrt(a), theta_1=J_w theta_0.
+After harmless column phase choices the diagonal overlaps with
+psi_0,psi_1 are sqrt(a),sqrt(w/a). Let s_1,s_2 be the overlap singular
+values of these two orthonormal pairs. The nuclear norm bounds the
+absolute trace, hence
+
+  s_1+s_2>=sqrt(a)+sqrt(w/a)>=2w^{1/4}.
+
+The complementary two-planes have the same overlap singular values:
+the two relevant squared diagonal-block singular spectra are those
+of I-BB* and I-B*B for a square two-by-two offblock B of a unitary.
+Polar-align bases in each ideal plane, extending the polar partial
+isometries unitarily also in singular cases. The resulting ideal
+frame Theta satisfies
+
+  sum_i ||psi_i-theta_i||^2=4(2-s_1-s_2)<=8(1-w^{1/4}).
+
+The ideal planes are C_w^2 tensor varphi and C_w^2 tensor xi, with
+varphi perpendicular to xi. The signed cold compression between them
+is <xi,e varphi> diag(-1,1). Independent complex basis rotations
+on its two sides make it a scalar multiple of a two-by-two unitary.
+Such a matrix has equal opposite off-diagonal moduli. Thus its
+ideal amplitudes corresponding to 21 and 30 have equal modulus.
+Since ||J_c||=1, the difference between their actual moduli is at
+most sum_i ||psi_i-theta_i||. Its square is consequently at most
+32(1-w^{1/4}), and also at most one by contraction. For w<=8/9
+the latter proves the desired bound. For 8/9<w<1,
+
+  (1-w^{1/4})/(1-w)
+   =1/(1+w^{1/4}+w^{1/2}+w^{3/4})<=3/11,
+
+so 32 times this ratio is <9. The case w=1 follows directly from
+zero polar error. We have proved, for EVERY complex frame,
+
+  |sqrt(C_21)-sqrt(C_30)|^2<=9(1-W_10).
+
+Young's inequality with parameter k-1>0 therefore gives
+
+  C_21<=k C_30+kappa(1-W_10),  kappa=9k/(k-1).             (18)
+
+The CAR also imply W_ij+C_ij<=1: for complex |z|^2+|v|^2=1,
+A=zJ_w+vJ_c satisfies A*A+AA*=I, hence ||A||<=1; maximize its
+scalar matrix element over z,v. All balances used in step 1 follow
+from J_a*J_a+J_aJ_a*=I. Thus the same physical frame supplies every
+row, capacity, loop and phase; no outer relaxation is substituted.
+
+4. Exact scalar spectral payment and the full dual identity.
+
+Let Phi_0 denote (9) at U=I. Cold energy vanishes, and the warm
+energy in step 1 gives EXACTLY
+
+  Phi_0/T = E_r(1,k)/(1+P)-a_B H(k).                      (19)
+
+We prove an elementary scalar lower bound, without invoking any
+tensorization or an unproved multi-mode inequality. Let eta=r-k.
+When eta=0 all terms are zero. Otherwise
+
+  E_r(1,k)/(1+P)
+   >= (q-1) k^{q-2} eta^2/[(1+M)(1+P)].                  (20)
+
+Differentiating the TRUE entropy (4) gives
+
+  H'(t)=q^2 t^{q-1} log(t/r)/(1+t^q)^2.
+
+Since log(r/t)<=(r-t)/k on [k,r], integration yields
+
+  0<H(k)<=q^2 r^{q-1}eta^2/[2k(1+P)^2].                 (21)
+
+From q eta/r<=delta^2/(256r)<=1/256, Bernoulli's inequality
+for the real exponents q,q-1>=1 gives
+
+  (k/r)^{q-1}>=255/256,    P/M>=255/256,
+  (1+P)/(1+M)>=P/M.
+
+Dividing (20) by (21), and using 2(q-1)/q>=1, proves
+
+  E_r(1,k)/(1+P) >= H(k)/(2q).
+
+Finally a_B=f_c/(q log R)<1/(6q). Equation (19) implies
+
+  Phi_0 >= T H(k)/(3q),                                 (22)
+
+strictly when k<r. This is the additional spectral payment absent
+from section 493.
+
+Define S^w,S^c from the centered matrices (10) by setting
+
+  S^w_10=S^w_32=S^c_10=S^c_21=S^c_32=0,
+  S^c_30=nu-kh,
+
+and retaining every other centered entry. All entries are
+nonnegative by steps 2 and 3, and S^c_02=R^c_02>0. The full exact
+identity, with NO constant or entropy remainder omitted, is
+
+  Phi = Phi_0 + sum_ij(S^w_ij W_ij+S^c_ij C_ij)
+        +p(1-W_10-C_10)+(p/N)(1-W_32-C_32)
+        +h[kappa(1-W_10)-C_21+k C_30]
+        +d_4(1-W_10)+d_5(1-W_32).                        (23)
+
+For variable coefficients this follows immediately from (12).
+For the constant, evaluating the centered expression at U=I gives
+
+  K+sum_{a,i}y_i^a = Phi_0+A(k)(1+1/N)
+                   = Phi_0+p+p/N+kappa h+d_4+d_5.
+
+At that frame W_10=W_32=C_20=C_31=1 and all other entries vanish;
+the last two cold centered costs are exactly zero. This verifies
+the constant, including -T a_B H(k), directly. Every slack in (23)
+is nonnegative by the PHYSICAL inequalities of step 3. Retaining
+(22), (17), S^c_30 and S^c_02 proves (6) for q.
+
+5. Equality, conjugate exponents, and sharp original coefficient.
+
+If Delta_q=0, (6) forces H(k)=0, hence k=r, as well as
+W_10=W_32=1 and C_02=0. Equality in the warm contractions gives,
+up to column phases,
+
+  psi_0=|1> tensor varphi, psi_1=|0> tensor varphi,
+  psi_2=|1> tensor xi,     psi_3=|0> tensor xi,
+  varphi perpendicular to xi.
+
+Writing varphi=alpha|1>+beta|0>, two-dimensional unitarity and
+the literal signed cold jump give C_02=|beta|^4. Thus varphi is
+cold-full and xi cold-empty: rho=D. Conversely D gives zero.
+The equation (G_s X G_s)^s/S=D is equivalent to X=S^{1/s}I.
+
+Keep the SAME D,rho,L and actual physical fields and change actual
+exponent p to p'=p/(p-1). In the expanded directed energy the cross
+terms are
+
+  H_a^{1-1/p} m_i^{1-1/p}m_j^{1/p},
+  H_a^{1/p} m_i^{1/p}m_j^{1-1/p},   H_a=exp(actual field).
+
+They exchange under conjugacy; the other terms, g_p, alpha_p(B),
+and D(rho||D) are unchanged. Therefore Delta_p(rho)=Delta_p'(rho)
+for arbitrary positive input spectra, not just reference spectra.
+Apply the q result to get (6) at the original actual exponent s.
+For general X, use positive homogeneity in (5). No physical
+parameter or reference was changed in this conjugate transport.
+
+To see that the ORIGINAL coefficient is sharp even on this family,
+take k=r, keep the warm Gibbs basis and rotate the cold basis by
+angle theta. Put z=sin^2 theta and Q=R^{q-1}. Direct signed
+substitution (or the two-by-two product calculation) gives
+
+  D(rho_theta||D)=B(N-1)z/(N+1),
+  Delta_s(rho_theta)
+   =g (R-1)(Q-1)(R+Q) z^2/(N+1)^2.                       (24)
+
+The latter coefficient is positive. Hence energy/entropy tends to
+alpha_s(B) as nonzero z tends to zero. Every larger coefficient
+fails on this same family. This is the inherited cold-quartic
+sharpness mechanism, here evaluated at the present fields and
+exponents; it is not claimed as a new mechanism.
+
+Finally, in this reference order C_Wick=diag(-1,1,1,1) commutes
+with D. The all-real volume (15.2) identifies Wu's actual signed-
+Wick degree generator as Ad_CWick L Ad_CWick. This unitary
+transport preserves both exact sandwiched norms and (5), and
+maps all U(4) frames onto all U(4) frames. The replay also verifies
+the degree action on all sixteen signed-Wick basis words at
+symbolic M,N. Thus the proved assertion is an assertion about
+Wu's original signed system, with exact original normalization.
+This completes the proof.
+
+SCOPE, PRECEDENCE, AND EXACT REPLAY
+
+A concrete new off-reference instance is
+
+  q=s=3 (also actual s=3/2), r=3/2, R=(3/2)^20,
+  k=r-(r-1)^2/(256q)=4607/3072.
+
+The actual fields are b=3log(3/2), B=60log(3/2), the actual
+reference odds are M=27/8 and N=(3/2)^60. They are unchanged as
+k varies. The input spectrum is proportional to
+(k^3,1,k^3/R^3,1/R^3), not to the reference spectrum. Equation
+(6) holds uniformly over every complex frame and all larger
+allowed B. The replay includes the exact endpoint and interior.
+
+Targeted pin-scoped comparison: X.487 concerns a loop sector and
+edge-phase obstructions at a fixed cubic reference spectrum;
+X.488 proves that fixed full orbit; X.489 gives a fixed-field
+10^-15 root thickening. X.490 gives a compact moving cubic
+rectangle and an existential compact spectral tube. X.491--492
+give a compact exponent band at the fixed actual fields
+(3log2,12log2), including compact spectral tubes. X.493 gives
+the noncompact field sector but only the reference spectrum.
+None supplies (3), (8), (19), or (22) uniformly along B to
+infinity. The all-real Theorem 15.1 has an upper cap hypothesis
+and concerns a local observable neighborhood, not all input
+orientations. Its local equal-maximum theorem is not used here.
+IX.479--481 allow independent roots but restrict the eigenframe
+to the two-corner geometry and their own cubic field/root boxes;
+they do not supply all U(4) frames on the present noncompact
+field/exponent sector. Older compact faithful-density cold-limit
+theorems have a fixed positive eigenvalue lower bound; here the
+two low masses tend to zero as B grows. No claim of disjointness
+from every earlier sufficient subset or exhaustive literature
+priority is made.
+
+Credit: Wu supplies the model, original rates, norm, time curve,
+entropy, hyperbolic coefficient and conjecture. X.490's preserved
+Pro direct answer supplies the capacity/polar/five-row architecture;
+its local author supplies the moving-field certificate. X.491
+supplies real-power centering/signs and physical normalization;
+X.492 supplies the sharper complex polar estimate. X.493 supplies
+the noncompact field estimates and adaptive thermal matching.
+VIII.459.6 and the all-real (15.2) supply conjugacy and signed-Wick
+transport. The new contribution here is the explicit off-reference
+input interval, its derivative reserves, exact nonzero spectral
+entropy payment, and full dual identity with that scalar remainder.
+
+Run, with Python 3, SymPy and assertions enabled:
+
+  python3 -B replay.py
+
+The compact replay imports no prior proof code. It verifies the
+literal signed generator and exact matrix-log entropy, the new
+off-reference dual including its scalar constant, all centered
+signs and rational reserves in the fixtures, a dense genuinely
+complex common frame, exact original trace energy at conjugate
+actual exponents, and rigorous rational log bounds for the scalar
+payment. The written inequalities above prove the continuum;
+finite examples alone would not. replay-output.json records
+the actual run. primary-source-check.json records official
+version/source reads and pin-scoped source hashes.
+
+This is an analytic proof with exact replay, not Lean/kernel or
+official acceptance. Shared Theory was read-only. No worktree,
+remote edit, external message, Pro/sshx call, or semigroup
+invariance assumption was used. No disposable probe tree or
+download remains; the retained files are proof and replay evidence.

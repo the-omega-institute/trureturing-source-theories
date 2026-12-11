@@ -1,0 +1,263 @@
+{
+  "status": "PASS",
+  "exact_checks": 179,
+  "symbolic_signed_Wick_words": 16,
+  "fixtures": 21,
+  "off_reference_fixtures": 12,
+  "literal_matrix_exponent_cases": 36,
+  "proof_sha256": "4fad523a6909553ba5058df2774db3640f887acdf66796d225f368837a02a533",
+  "cases": [
+    {
+      "q": "2",
+      "actual_s": [
+        "2",
+        "2"
+      ],
+      "r": "2",
+      "R_power": 9,
+      "k": "2",
+      "frame": "identity",
+      "off_reference": false
+    },
+    {
+      "q": "2",
+      "actual_s": [
+        "2",
+        "2"
+      ],
+      "r": "2",
+      "R_power": 9,
+      "k": "2",
+      "frame": "complex",
+      "off_reference": false
+    },
+    {
+      "q": "2",
+      "actual_s": [
+        "2",
+        "2"
+      ],
+      "r": "2",
+      "R_power": 9,
+      "k": "2",
+      "frame": "permutation",
+      "off_reference": false
+    },
+    {
+      "q": "2",
+      "actual_s": [
+        "2",
+        "2"
+      ],
+      "r": "2",
+      "R_power": 9,
+      "k": "1023/512",
+      "frame": "identity",
+      "off_reference": true
+    },
+    {
+      "q": "2",
+      "actual_s": [
+        "2",
+        "2"
+      ],
+      "r": "2",
+      "R_power": 9,
+      "k": "1023/512",
+      "frame": "complex",
+      "off_reference": true
+    },
+    {
+      "q": "2",
+      "actual_s": [
+        "2",
+        "2"
+      ],
+      "r": "2",
+      "R_power": 9,
+      "k": "1023/512",
+      "frame": "permutation",
+      "off_reference": true
+    },
+    {
+      "q": "3",
+      "actual_s": [
+        "3",
+        "3/2"
+      ],
+      "r": "3/2",
+      "R_power": 20,
+      "k": "3/2",
+      "frame": "identity",
+      "off_reference": false
+    },
+    {
+      "q": "3",
+      "actual_s": [
+        "3",
+        "3/2"
+      ],
+      "r": "3/2",
+      "R_power": 20,
+      "k": "3/2",
+      "frame": "complex",
+      "off_reference": false
+    },
+    {
+      "q": "3",
+      "actual_s": [
+        "3",
+        "3/2"
+      ],
+      "r": "3/2",
+      "R_power": 20,
+      "k": "3/2",
+      "frame": "permutation",
+      "off_reference": false
+    },
+    {
+      "q": "3",
+      "actual_s": [
+        "3",
+        "3/2"
+      ],
+      "r": "3/2",
+      "R_power": 20,
+      "k": "4607/3072",
+      "frame": "identity",
+      "off_reference": true
+    },
+    {
+      "q": "3",
+      "actual_s": [
+        "3",
+        "3/2"
+      ],
+      "r": "3/2",
+      "R_power": 20,
+      "k": "4607/3072",
+      "frame": "complex",
+      "off_reference": true
+    },
+    {
+      "q": "3",
+      "actual_s": [
+        "3",
+        "3/2"
+      ],
+      "r": "3/2",
+      "R_power": 20,
+      "k": "4607/3072",
+      "frame": "permutation",
+      "off_reference": true
+    },
+    {
+      "q": "3",
+      "actual_s": [
+        "3",
+        "3/2"
+      ],
+      "r": "3/2",
+      "R_power": 20,
+      "k": "9215/6144",
+      "frame": "identity",
+      "off_reference": true
+    },
+    {
+      "q": "3",
+      "actual_s": [
+        "3",
+        "3/2"
+      ],
+      "r": "3/2",
+      "R_power": 20,
+      "k": "9215/6144",
+      "frame": "complex",
+      "off_reference": true
+    },
+    {
+      "q": "3",
+      "actual_s": [
+        "3",
+        "3/2"
+      ],
+      "r": "3/2",
+      "R_power": 20,
+      "k": "9215/6144",
+      "frame": "permutation",
+      "off_reference": true
+    },
+    {
+      "q": "5/2",
+      "actual_s": [
+        "5/2",
+        "5/3"
+      ],
+      "r": "36/25",
+      "R_power": 24,
+      "k": "36/25",
+      "frame": "identity",
+      "off_reference": false
+    },
+    {
+      "q": "5/2",
+      "actual_s": [
+        "5/2",
+        "5/3"
+      ],
+      "r": "36/25",
+      "R_power": 24,
+      "k": "36/25",
+      "frame": "complex",
+      "off_reference": false
+    },
+    {
+      "q": "5/2",
+      "actual_s": [
+        "5/2",
+        "5/3"
+      ],
+      "r": "36/25",
+      "R_power": 24,
+      "k": "36/25",
+      "frame": "permutation",
+      "off_reference": false
+    },
+    {
+      "q": "5/2",
+      "actual_s": [
+        "5/2",
+        "5/3"
+      ],
+      "r": "36/25",
+      "R_power": 24,
+      "k": "154614890521/107374182400",
+      "frame": "identity",
+      "off_reference": true
+    },
+    {
+      "q": "5/2",
+      "actual_s": [
+        "5/2",
+        "5/3"
+      ],
+      "r": "36/25",
+      "R_power": 24,
+      "k": "154614890521/107374182400",
+      "frame": "complex",
+      "off_reference": true
+    },
+    {
+      "q": "5/2",
+      "actual_s": [
+        "5/2",
+        "5/3"
+      ],
+      "r": "36/25",
+      "R_power": 24,
+      "k": "154614890521/107374182400",
+      "frame": "permutation",
+      "off_reference": true
+    }
+  ]
+}

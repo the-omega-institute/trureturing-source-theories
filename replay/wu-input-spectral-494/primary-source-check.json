@@ -1,0 +1,56 @@
+{
+  "theory_pin": "013239407c694e15684b9d12a7ef6c59b9e9e998",
+  "official_reads": [
+    {
+      "label": "abs",
+      "url": "https://arxiv.org/abs/2610.33686",
+      "status": 200,
+      "bytes": 38313,
+      "sha256": "64db260ace7dd8d66b8fbb3e0b68b1ed495ac4066a3b82a135a6163884381cc1"
+    },
+    {
+      "label": "v1",
+      "url": "https://arxiv.org/html/2610.33686v1",
+      "status": 200,
+      "bytes": 1000582,
+      "sha256": "c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892"
+    }
+  ],
+  "version_history": "Only v1 is listed, submitted 2026-10-24 14:09:15 UTC.",
+  "equations_checked": [
+    "2.1",
+    "2.4",
+    "3.53",
+    "3.54",
+    "3.55"
+  ],
+  "theory_inputs": [
+    {
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md",
+      "bytes": 143601,
+      "sha256": "608062ee3e0e1399decd2e565cd71e48062e22839cf3e03841644592c240bd91"
+    },
+    {
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IX.md",
+      "bytes": 210570,
+      "sha256": "873ab9806d807ea3766b2bf2ea871bffd402485bb5ec140783e25fc96caf1dc7"
+    },
+    {
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_VIII.md",
+      "bytes": 202364,
+      "sha256": "1aee88a08d14a4c643a0074ce09cfe9430ba4d9f5be40a7c4e41579ef4a4b899"
+    },
+    {
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md",
+      "bytes": 75867,
+      "sha256": "a5663347c8d36839c3ab93d2613a83d40563b8687ba7f778a8933f8bf8bbfa43"
+    }
+  ],
+  "sections_checked": [
+    "X.487--493",
+    "IX.479--481",
+    "all-real 15--16",
+    "VIII.459.6 conjugacy"
+  ],
+  "scope": "Source reads only; Theory read-only; no Lean, worktree, remote edit or external message."
+}

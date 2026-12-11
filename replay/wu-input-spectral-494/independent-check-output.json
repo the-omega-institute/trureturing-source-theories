@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "exact_checks": 20,
+  "checks": [
+    "derivative of the genuine fixed-reference entropy",
+    "reference entropy zero",
+    "scalar energy-to-entropy bound before Bernoulli",
+    "strict scalar factor exceeds one half",
+    "thermal leading coefficient",
+    "thermal constant coefficient",
+    "thermal root at one",
+    "thermal root at reciprocal field",
+    "literal hyperbolic coefficient divided by g",
+    "original cold quartic sharpness identity",
+    "cold matching uses input odds k",
+    "strict complex polar coefficient below nine",
+    "log 512 exceeds six by two positive atanh terms",
+    "warm derivative reserve",
+    "warm minus cold reserve",
+    "first retained transition margin",
+    "second retained transition margin",
+    "warm small-ratio sign",
+    "dual-exponent transfer at fixed masses and physical odds",
+    "actual conjugate normalization g"
+  ]
+}
