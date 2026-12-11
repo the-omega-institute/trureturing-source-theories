@@ -1,0 +1,23 @@
+### 493.4. New sector, evidence, attribution and remaining scope
+
+A concrete four-distinct-level instance is $q=3$, $r=3/2$, $R=(3/2)^{20}$. Here $M=27/8<4$ and $R=3486784401/1048576>1536=256q/(r-1)$. The actual fields are $b=3\log(3/2)$ and $B=60\log(3/2)$, with actual odds $(3/2)^3,(3/2)^{60}$. The theorem covers every complex frame at the actual exponents $s=3$ and $s=3/2$. The $q=2$ boundary instance $r=2,R=512$ is included as a normalization check; Wu's original $s=2$ result already covers that exponent.
+
+The field condition equivalently requires $B\ge q\log[256q/(e^{b/q}-1)]$. For each finite $s>1$ and each fixed $b\in(0,\log4]$ this is a finite, nonempty cold-field ray with no upper cutoff. As $q$ grows, the sufficient lower threshold for $B$ grows. The theorem therefore does not assert that one fixed pair $(b,B)$ works for all exponents by this certificate. In particular it does not close the endpoint-exponent sectors at the earlier fixed fields $(3\log2,12\log2)$, whose warm field exceeds $\log4$. Unlike §§491–492, this is a noncompact field/exponent sector rather than a nearby improvement of their fixed-field scalar cutoff.
+
+Wu retains credit for the signed-spin model, the entropy (including its mass subtraction), original rates, hyperbolic coefficient, established one-mode/$s=2$/tracial cases, and Conjecture 3.14: Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1), especially (2.1), (2.2), (2.4), (3.20)–(3.27), (3.54)–(3.55) and Remark 3.15. A fresh read of official v1 HTML matched the already preserved §491 primary-source bytes exactly; the bundle links that evidence rather than duplicating the download.
+
+The Pro direct answer preserved in §490 supplied the original polar comparison, directed capacities and five-row architecture. The §490 author and publication writer supplied its moving-field theorem, equality and geometric stability. The §491 author and auditor supplied the generic real-power signs and exact physical normalization; §492's extension author supplied the sharper complex polar estimate used in (493.17), with its existing independent audit. All-real (15.2), Theorem 15.1, the earlier cold-quartic/local results and VIII.459.6 retain their inherited signed-Wick, local and conjugacy contributions. None is relabeled as a new result here.
+
+The supplied present author derived the adaptive coefficient $r$, exact matching identity (493.12), and uniform estimates on the noncompact field sector. The publication auditor independently checked the continuum inequalities, signs, equality and quantifiers, reproduced the author's 105 exact checks byte for byte, and supplied a separate exact matrix replay importing no author code. That replay checks the original signed-Wick degree generator on all sixteen basis words at symbolic physical odds and the literal signed matrix energy, exact matrix-log entropy, full dual, strict deficits and conjugacy at $s=2,3,3/2,5/2,5/3$ on Gibbs, permuted and genuinely complex frames. The author replay also includes $q=4$. These finite identities support the universal written proof; they are not a continuum sampling proof. No new Pro/sshx review was commissioned or claimed. Classification is `repo-derived`, without an exhaustive external-priority claim.
+
+The fixed-pin overlap audit compared §§490–492, all-real Theorems 4.4, 6.1, 7.1 and 15.1, equal-field and tracial-spectator sectors, and the relevant prior compact faithful-density cold-field statements. Repeated-middle and equal-field hypotheses fail for this four-distinct-level orbit. The tracial spectator is excluded by $b>0$. A local Gibbs neighborhood does not cover every $U$, and a cold-limit result uniform only on a fixed compact faithful-density set does not cover masses $M/N,1/N$ tending to zero. These comparisons delimit the new sector; they do not imply disjointness from every older sufficient subset.
+
+From the repository root, with Python 3, SymPy and assertions enabled, run:
+
+```sh
+python3 -B replay/wu-noncompact-field-493/replay.py
+python3 -B replay/wu-noncompact-field-493/independent_check.py
+```
+
+The [manifest](../../../../replay/wu-noncompact-field-493/provenance.json) records exact bytes, commands and source pins. Arbitrary input spectra outside inherited local tubes, the old fixed-field endpoint sectors, other mode counts and signs, and unrestricted Conjecture 3.14 remain outstanding. An isospectral subset need not be semigroup invariant; no global norm/time theorem follows from this result alone. No original physical counterexample, Lean/kernel verification, frozen status or completion of the formalization request is asserted.
+

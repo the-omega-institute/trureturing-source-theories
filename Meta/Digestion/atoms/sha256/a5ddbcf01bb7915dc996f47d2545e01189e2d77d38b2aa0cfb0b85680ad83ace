@@ -1,0 +1,4 @@
+## 493. A noncompact physical-field sector for every finite Wu exponent
+
+This append audits the supplied [complete proof](../../../../replay/wu-noncompact-field-493/proof.txt) at the fixed read-only Theory pin `334b046c5e1e16858903e8624921d4f1c949d094`. It uses the complex-frame geometry of §492 and the physical real-power reduction of §491, but changes the allowed physical fields. Earlier manuscript bytes, claim identities and dispositions are preserved. The [independent audit](../../../../replay/wu-noncompact-field-493/independent-audit.txt) and [source attribution](../../../../replay/wu-noncompact-field-493/provenance.json) specify the evidence and inherited contributions. Registration remains on the actual existing request [#1256](https://github.com/the-omega-institute/trureturing-requests/issues/1256).
+

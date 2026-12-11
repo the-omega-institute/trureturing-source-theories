@@ -1,0 +1,119 @@
+**Lemma 493.1 (noncompact real-power signs and reserves).** Under (493.1), the only negative warm centered costs are $R^w_{10},R^w_{32}$. The cold negative costs are exactly $R^c_{10},R^c_{21},R^c_{32}$; its off-diagonal zeros are $R^c_{20},R^c_{31}$. Every remaining off-diagonal cost is strictly positive. Set
+
+$$
+\begin{gathered}
+A=-R^w_{10},\quad p=-R^c_{10},\quad h=-R^c_{21},\quad \nu=R^c_{30},\quad
+\kappa=9r/\delta,\\
+d_4=A-p-\kappa h,\qquad d_5=(A-p)/N.
+\end{gathered}
+$$
+
+Then $R^w_{32}=-A/N$, $R^c_{32}=-p/N$, and
+
+$$
+\begin{gathered}
+A>\delta^2/6,\qquad 0<p\le5\delta^2/64,\qquad
+0<h\le5q\delta/R^q,\qquad \kappa h\le45\delta^2/65536,\\
+d_4>\frac{17273}{196608}\delta^2>\frac{\delta^2}{16},\qquad
+d_5>\frac{17\delta^2}{192N}>\frac{\delta^2}{16N},\qquad
+\nu-rh>0.
+\tag{493.9}
+\end{gathered}
+$$
+
+**Proof.** For one mode let $\gamma=(1+u^q)^{-1}$ and $f$ be its entropy coefficient. Its homogeneous centered cost at roots $(a,d)$ is $d^q F(a/d)$, where
+
+$$
+\begin{gathered}
+F(z)=A_0z^q-\gamma u^{q-1}z^{q-1}-\gamma uz+B_0,\\
+A_0=\{\gamma(u^q-1+u^{q-1}+u)-f\}/2,\qquad
+B_0=\{\gamma(1-u^q+u^{q-1}+u)+f\}/2.
+\tag{493.10}
+\end{gathered}
+$$
+
+At $f=\phi_q(u)$, write $Q=u^{q-1}$. Direct algebra gives
+
+$$
+A_0=\frac{\gamma uQ(u+Q-2)}{uQ-1}>0,\qquad
+B_0=\frac{\gamma(2uQ-u-Q)}{uQ-1}>0,\qquad
+F(1)=F(1/u)=0.
+\tag{493.11}
+$$
+
+For any $A_0>0$ and $q\ge2$, $F'(z)/z^{q-2}$ is strictly increasing with derivative $qA_0+(q-2)\gamma uz^{1-q}>0$ and negative and positive limiting signs. Thus $F$ has exactly one critical point, a strict minimum. At the thermal coefficient its signs are precisely those of $(z-1)(uz-1)$. This is the inherited generic argument of Lemma 491.1, now applied at different fields. Since $R>r>1$, the spectral ratios in (493.5) give exactly the stated cold signs and homogeneity gives $R^c_{32}=-p/N$.
+
+For cold $u=R$, let $k=A_0/N$ and $\gamma=1/(1+N)$. The root $F(1/R)=0$ implies $B_0=2\gamma-k$. Substitution at the actual ratios yields
+
+$$
+\begin{aligned}
+h&=\gamma(r+r^{q-1}-2)-k(r^q-1),\\
+\nu&=k+(2\gamma-k)r^q-\gamma(r+r^{q-1}),\\
+\nu-rh&=(r-1)\{\gamma(r^{q-1}-r)+k(r^q-1)\}>0.
+\tag{493.12}
+\end{aligned}
+$$
+
+The first summand in braces is nonnegative because $q\ge2$, and the second is strictly positive, including $q=2$. The exact matching coefficient is $r$, not the older fixed coefficient $2$ or $19/10$.
+
+From (493.1), $1<r\le2$, $0<\delta\le1$, $M\le4$, $R\ge512>r^2$, and $\log R>6$. For the last assertion, $\log512=9\log2>6$, as follows from the positive atanh series. Since $0<f_c<1$ and $\log r\le\delta$, one has $0<f_w<\delta/6$. The function $\delta(Q-1)/(rQ-1)$ increases in $Q=r^{q-1}\ge r$, with derivative $\delta^2/(rQ-1)^2$. Therefore $\phi_q(r)\ge\delta/(r+1)\ge\delta/3$, and
+
+$$
+A=\frac{M-1}{2}(\phi_q(r)-f_w)>\delta^2/6,
+\tag{493.13}
+$$
+
+using $M\ge r^2$ and $M-1\ge2\delta$. Warm $A_0$ is positive because $f_w<\phi_q(r)$. Also
+
+$$
+B_0\ge\frac{1+r-M+M/r}{2(1+M)}\ge\frac1{10}.
+$$
+
+Indeed $1+r-M+M/r\ge r+4/r-3\ge1$, since $(r-2)^2\ge0$. Put $\tau=r/R\le1/256$. Since $\gamma_wr^{q-1}<1$, $\gamma_wr\le1$, and $\tau^{q-1}\le\tau$,
+
+$$
+F_w(\tau)\ge1/10-2\tau\ge59/640>0.
+$$
+
+Here $F_w(1)=0$ and $F_w(1/r)=-A/M<0$. The unique-minimum argument proves $F_w>0$ for $0<z\le\tau$ and $z>1$. The other reversed ratios are $1/R,1/(rR),r/R,1/R$, all at most $\tau$. Thus only $10,32$ are negative for warm; every other off-diagonal warm cost is strictly positive, for real noninteger $q$ as well. Homogeneity gives $R^w_{32}=-A/N$.
+
+It remains to bound the negative cold costs on whole intervals. For the thermal coefficients (493.11), $N\ge2$ and $q\ge2$ give
+
+$$
+A_0\le4/R,\qquad \gamma R^{q-1}\le1/R,\qquad
+\gamma R\le R^{1-q}.
+$$
+
+For example $A_0\le2R^{q-1}/(N-1)\le4/R$. On $[1/r,1]$ these imply $|F'_c(z)|\le5q/R$. Since $F_c(1)=0$,
+
+$$
+p=-r^qF_c(1/r)\le5q r^{q-1}\delta/R
+\le20q\delta/R\le5\delta^2/64.
+\tag{493.14}
+$$
+
+On $[1/R,r/R]$, use $r^{q-1},r^{q-2}\le M\le4$ and $R\ge16$ to obtain
+
+$$
+|F'_c(z)|\le\frac{16q/R+4(q-1)+1}{R^{q-1}}
+\le\frac{5q}{R^{q-1}}.
+$$
+
+Since $F_c(1/R)=0$, it follows that $h=-F_c(r/R)\le5q\delta/R^q$. Then $\kappa\le18/\delta$ and (493.1) give
+
+$$
+\kappa h\le90q/R^q\le90q/R^2
+\le45\delta^2/65536.
+\tag{493.15}
+$$
+
+Combining (493.13)–(493.15) yields
+
+$$
+d_4>\left(\frac16-\frac5{64}-\frac{45}{65536}\right)\delta^2
+=\frac{17273}{196608}\delta^2>\frac{\delta^2}{16},\qquad
+d_5>\frac{17\delta^2}{192N}>\frac{\delta^2}{16N}.
+$$
+
+Every estimate holds on the stated continuum with no upper bound on $q$ or $B$. $\square$
+

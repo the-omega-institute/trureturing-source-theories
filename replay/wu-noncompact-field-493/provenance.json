@@ -1,0 +1,89 @@
+{
+  "source_pin": "334b046c5e1e16858903e8624921d4f1c949d094",
+  "section": 493,
+  "native_source": "wu-cubic-signed-cold-spectral-transfer-continuation-x",
+  "request": 1256,
+  "authorship": {
+    "author": "Supplied continued-frontiers-dec11/wu research author: adaptive polar coefficient r, exact cold matching identity, uniform noncompact physical-field estimates.",
+    "publication_auditor": "Independent analytic audit, actual Wu v1 source comparison, 161-check replay with symbolic signed-Wick degree actions and 18 literal matrix cases, native proof-bearing append."
+  },
+  "classification": "repo-derived",
+  "antecedents": [
+    {
+      "source": "X.490.1/.2",
+      "credit": "Preserved GPT Pro direct contribution: original polar row, capacities, five-row architecture; Codex author: moving physical rectangle and equality; publication writer: geometric stability."
+    },
+    {
+      "source": "X.491.1",
+      "credit": "Prior author and auditor: generic real-power sign argument, exact physical reduction, actual matrix energy and entropy."
+    },
+    {
+      "source": "X.492.1",
+      "credit": "Prior polar-extension author and independent reviewer: complex complementary-plane polar bound including singular alignments."
+    },
+    {
+      "source": "All-real (15.2), Theorem 15.1",
+      "credit": "Inherited signed-Wick transport and local Gibbs result; no global all-orbit inference from a local neighborhood."
+    },
+    {
+      "source": "VIII.459.6",
+      "credit": "Inherited exact same-density conjugate exponent transport."
+    }
+  ],
+  "commands": [
+    "python3 -B replay.py",
+    "python3 -B independent_check.py"
+  ],
+  "requirements": {
+    "assertions_enabled": true,
+    "python": "3.9.6",
+    "sympy": "1.14.0"
+  },
+  "verification": {
+    "author_checks": 105,
+    "author_stdout_byte_identical": true,
+    "independent_checks": 161,
+    "symbolic_original_Wick_basis_words": 16,
+    "literal_matrix_cases": 18,
+    "author_code_imported_by_independent_check": false,
+    "continuum_proof": "native section 493 and full author proof, independently audited"
+  },
+  "scope": "Each finite s>1, q=max(s,s/(s-1)), 0<b<=log4, exp(B/q)>=256q/(exp(b/q)-1); entire complex physical two-mode signed CAR Gibbs orbit; original energy and entropy; Gibbs-only equality.",
+  "quantifier_boundary": "Fields depend on q. No single fixed field pair asserted for all s; old (3log2,12log2) endpoint sectors remain open.",
+  "outstanding": "Arbitrary spectra outside inherited local tubes, other modes/signs, unrestricted Conjecture 3.14 and global norm/time equivalence.",
+  "new_Pro_or_sshx_review": false,
+  "Lean_or_kernel_or_frozen_claim": false,
+  "primary_source_reuse": {
+    "author": "Jinsong Wu",
+    "arxiv": "2610.33686v1",
+    "official_url": "https://arxiv.org/html/2610.33686v1",
+    "sha256": "c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892",
+    "fresh_download_equals_existing_primary_bytes": true,
+    "preserved_path": "replay/wu-real-exponent-491/wu-v1.html",
+    "equations_checked": [
+      "2.1",
+      "2.2",
+      "2.4",
+      "3.20",
+      "3.21",
+      "3.22",
+      "3.23",
+      "3.24",
+      "3.25",
+      "3.26",
+      "3.27",
+      "3.54",
+      "3.55"
+    ],
+    "scope": "Remark 3.15 states a sufficient all-systems/all-signs/all-inputs hypothesis; this result proves only a specified two-mode Gibbs-orbit sector."
+  },
+  "portable_files": {
+    "independent-check.json": "7848375dc93208b25823c8410f1e348a9aa7c84977f2c27d8d0db44fa20533a7",
+    "replay.json": "27b865284769b1c404880da1de8c47df08ef65bdfb3308d70b00feae98f4bf85",
+    "source-pin-audit.json": "467a762ad9dfb7a0ed455f7ba540a0da7ec6a937d0e5654943e3611ead74b5d7",
+    "replay.py": "303311f22d9e5cda157bed15ffcae068d3582db8c6f1696e0f81c464c4bf0446",
+    "independent-audit.txt": "f508118008f16bb923b1e600c105635ce3988764c915e134bdd8f9b75da1e4ee",
+    "proof.txt": "175a24b79ff2413b0af37b10cb59991f89bda6eeada6da1621917e4870c2fafd",
+    "independent_check.py": "6bae49fd371257f4823ad657d6019c074b55aef407ccebef15ea645e2620f408"
+  }
+}
