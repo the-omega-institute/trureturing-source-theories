@@ -1,0 +1,401 @@
+Independent scientific review of the terminal mps-good-pattern proof
+11 December 2026
+
+VERDICT: APPROVE the precisely scoped finite obstruction and conditional
+large-T sign mechanism. The finite result does not settle W5.
+
+Theory pin: 9b09f74bd7483c8c139af469d28445f55bd98b6e.
+The checkout was clean at entry and at completion. No source, ledger,
+remote, Lean environment or worktree was written. No other agent or
+additional review service was invoked. This is one isolated reviewer.
+All audit evidence is in this sibling directory; the required sshx
+result and sentinel are separately published in the assigned attempt.
+
+The exact original scope is h=1, r=1/75, T=600000, supply (600000),
+one stationary preparation, one shared frame throughout the block,
+the global even mask of all nine directed edge counts, and the three
+closed endpoints (v,v). The computed representative is (0,0). The null
+central labels are -34,...,34 and the alternative labels -67,...,67.
+The new source-bearing result is for the even orientation component.
+No corresponding new claim for ordered open endpoints is approved.
+
+APPROVED FINITE CONCLUSIONS
+
+Let A,C be the actual even-component central class Grams, D their
+complete signed cross source, p=exp(-E_pair(1)T), u=T^(-3/2),
+L0=1_(p,u)(A), L1=1_(p,u)(C), and E0=1_J(A), E1=1_J(C), where
+J=(3e-11,2e-9). With the original seven-edge good-pattern projection
+at tau=1/100, D_G=Z* P_good Y, one has
+
+  ||E0 D_G E1||_F > 1e-27.
+
+Both E0 and E1 lie strictly inside the ORIGINAL above-p projections
+and their ORIGINAL low spaces. There is no substitution for the actual
+p and no inference of source mass from class ranks or Rayleigh values.
+The finite matrices enclose the actual physical source, so this is
+nonzero physical support after both class cuts, not just an artificial
+coefficient-space fixture.
+
+For every t>0, the real-angle kernel of
+
+  sqrt(t)(A+tI)^(-1/2) L0 D_G L1 (C+tI)^(-1/2)
+
+takes both positive and negative values. This also holds before the
+inverse weights and on the smaller J rectangle. The approved bounds are
+
+  W_t(E0 D_G E1) > 1e-54 t/(2e-9+t)^2                  (all t>0),
+  W_t(L0 D_G L1) < 7.087e-15                          (p<=t<=1).
+
+At t=2e-9 the lower bound is 1.25e-46. Neither bound evaluates an
+asymptotic exponent. The upper bound has been reconstructed from all
+prior continuous-scale certificate enclosures, not inferred from a
+sampled maximum.
+
+1. ORIGINAL SYNTHESIS, MASSES, PARITY AND COEFFICIENT CONVENTION
+
+The checked inputs are base sections 19,55,61, Continuation I sections
+87,90,92-94, and Continuation II sections 98-100,109-111,114-116.
+Sections 112-113 concern a different model and are not inputs. The
+sibling mps-deep-pro/answer.txt is advisory; its proposed good-source
+estimate is not a proved nonnegative conditioned-law assertion.
+
+The actual transition chart is (116.1). The full endpoint kernel is
+[(sqrt(q_left circ q_right))^T]_(i,j)/3. A matrix power here exactly
+sums the legal paths and their original multiplicities; it is not an
+approximate Markov or Toeplitz replacement. The stationary amplitude
+is 1/sqrt(3), so the squared factor is 1/3. Endpoints are unnormalized.
+
+For the global even mask the feature is exactly
+1/sqrt(3) sqrt(N_z(n)) product_e q_e^(n_e/2), n=0 mod 2.
+Definition 94.1's stripped parity factor alpha_0 is one. The one shared
+512-character filter has eight gauge characters contributing U/64;
+the other 504 contributions obey Proposition 90.2. The added parity
+radius (79/216)(125/128)^floor((T-3)/4) is conservative, since the base
+is below one and the floor enlarges the bound. Each Fourier coefficient
+inherits the real-torus error. There is no unsupported complex parity
+continuation or parity reset between analysis windows.
+
+The two original null masses are 1/2, the merged alternative mass is
+one, and Haar measure is dtheta/(2pi). Before orientation reduction the
+null synthesis is [X,RX]/sqrt(2). The unitary orientation change gives
+Z=(X+RX)/2, A=Z*Z=(H+B_rev)/2 and Z*Y=F. In particular there is no
+remaining factor 1/sqrt(2) in F. The odd TOTAL source vanishes. A pattern
+projection need not commute with reversal, so its odd source may be
+nonzero; the terminal proof correctly uses the even component and a
+contraction of the full bad-source bound. It does not silently discard
+an odd good/bad contribution when identifying the complete source.
+
+The deleted extreme labels are near +/-300000 and +/-299999; none is
+in either central interval. Every retained count-parity feature is a
+finite Laurent polynomial here. The coefficient convention is negative
+first Fourier index, positive second, including the complex entries.
+
+2. STRICT SPECTRAL LOCATION AND RATIONAL WINDOW INEQUALITY
+
+The accepted exact pair brackets are 2/49375 <= E <= 158/3110321.
+At the stated clock they imply
+
+  5.7951543418165745e-14 <= p <= 2.78608825971176065e-11
+  < 3e-11 < 2e-9 < u=2.15165741455967605e-9.
+
+All comparisons were made with outward Arb enclosures, not rounded
+numbers or an estimated E. Thus the strict window J lies inside both
+(p,u) spectra regardless of where the actual p is in its bracket.
+
+For a=3e-11,b=2e-9 and h(x)=xb/((x+a)(x+b)), differentiation gives
+h'(x)=b(ab-x^2)/((x+a)^2(x+b)^2). Therefore on x>=0,
+
+  0<=h<=q=b/(sqrt(a)+sqrt(b))^2,
+  h<=alpha=b/(2(a+b)) outside the OPEN interval (a,b).
+
+The latter includes both endpoints, so endpoint spectral mass is not
+overlooked. Splitting
+D=E0 D E1+(I-E0)D+E0 D(I-E1), applying the commuting functional calculus
+within each class, and using the Frobenius triangle inequality proves
+
+  ||E0 D E1||_F >=
+  (||h(A)^k D h(C)^k||_F-2 alpha^k q^k ||D||_F)/q^(2k).
+
+This uses neither a spectral approximation nor any commutation of the
+two classes or of P_good with a class projection. The factor two is a
+valid conservative leakage bound. Power128 certifies a strict lower
+bound 1.0270318292298054...e-27 before bad-source subtraction. The
+power64 margin is negative and is correctly reported as such. Power192
+is an additional positive certificate, not needed for the conclusion.
+
+3. ACTUAL REPLAY AND INDEPENDENT NUMERICAL BOUNDARY
+
+The original author script was replayed in full at 512 bits, one Arb
+thread, grid576. Every mathematical and provenance field in its output
+was identical to the supplied certificate, excluding elapsed time.
+This includes all three filter powers, both positive high witnesses,
+the parity radius, analytic alias bounds and source hashes. Native run:
+46.32 seconds wall time, 334790656 bytes maximum RSS, zero swaps.
+
+The credited kernel routine requires its grid divisible by three for
+the cyclic fill. Grid576 satisfies this. The rejected exploratory grid
+is not evidence for the accepted result. Analytic entry errors before
+the factor1/64 are below 2.369e-179 (H/B), 7.283e-81 (C), 1.825e-80 (D),
+each smaller than the added 1e-75 radius on EACH complex component.
+Hermitian averaging encloses an exactly Hermitian target; it does not
+purport to certify positivity of every matrix in the interval box.
+The target is positive because it is the physical Gram just identified.
+
+independent_check.py imports NO author code. It reconstructs the actual
+closed physical kernels from the chart and 3x3 powers, uses a different
+600x600 grid with distinct origins 1/5 and 2/7 of a grid step, reverses
+the transform order, restores the exact shift phases, and accounts for
+all alias and parity errors. It uses the different resolvent identity
+
+  h(Q)=b/(b-a) [ b(Q+bI)^(-1)-a(Q+aI)^(-1) ],
+
+with linear solves, and an entrywise norm sum in place of the author's
+trace of an adjoint matrix product. It independently finds
+
+  ||D||_F = 5.996843957183683001...e-10,
+  ||h(A)^128 D h(C)^128||_F = 2.095206503840290274...e-53,
+  leakage = 7.486543552902571583...e-62,
+  good-source lower > 1.027031829229805416...e-27.
+
+The source norm and witness intervals overlap the original output.
+The independent lower margin exceeds 1e-27 outright. Conjugation
+compatibility is also checked on every A,C,D entry (32301 entries).
+This independent run and the full preserved-source replay are separate
+evidence. Neither computes an enormous P_good matrix at T=600000;
+the good-source conclusion combines the numerical TOTAL-source margin
+with the mathematical bad-source theorem below.
+
+The inherited section116 all-scale upper bound uses saved interval
+inverses at m=0,4,...,44. I reconstructed its interpolation from EVERY
+one of those enclosures. This review does not claim an additional new
+independent replay of every older section116 matrix inverse.
+
+4. BAD/GOOD SUBTRACTION, MIXED TERMS AND CONTINUOUS-SCALE TRANSFER
+
+Lemma100.3 applies to the SAME seven-edge pattern projection, including
+local parity positivity and the original stationary and orientation
+masses. Its norm estimate is
+
+  ||D_B||_F <= c_x^(-1) exp(-ET/2-floor(T/7) D_Bern(tau||p_x)),
+  c_x=13814/13819, p_x=3098986675611904/77883695068359375.
+
+All class restrictions and the orientation-component restriction are
+contractions. At this clock E>=2/49375 gives ||D_B||_F<7.110e-618.
+Subtracting this from the rational-window margin proves the strict
+good-source lower bound. No inference from nonzero total D_p alone is
+made, and no orientation normalization is introduced.
+
+For all p<=t<=1 the exact denominator is >=t^2, giving
+W_t(L0 D_B L1)<=||D_B||_F^2/t
+<=c_x^(-2)exp(-2 floor(T/7)D_Bern(tau||p_x)). The curvature bound
+
+ d_tau >= 86129515937358619480152030724081 /
+          51913526526096735690020246862831616
+
+is exact and valid because tau<p_x<1/2. Twice this rational is
+0.00331819168147... > 0.00331819 > 158/3110321 >= E. The floor costs
+only a bounded factor in growing T. The weighted Hilbert norm triangle
+inequality controls the mixed term and makes the rate-E target for the
+total low source equivalent to that for the good component on this
+sector. Squared norms are not incorrectly added after spectral cuts.
+
+The two elementary good-source bounds in equation(4) are valid: physical
+normalized good overlaps give r_T t kappa^(2 tau N), while the bare
+source plus bad source gives (R exp(-ET/2)+B_T)^2/t. Their exponent
+envelope max(E-s,s+g) has minimum (E+g)/2, not E; here g<E. This
+describes the limitation of that bound, not an actual slower exponent.
+
+For finite upper transfer, the original projected total energy and its
+low/low restriction are positive spectral subsums of the unprojected
+energy in the TRUE class eigenbases. Every positive scalar summand has
+|d log f/d log t|<=1. Thus adjacent scale enclosures U,V with ratio r
+bound the entire interval by sqrt(rUV). All 12 prior enclosures give
+3.5428370914232448709...e-15 on [2^-44,1], which contains [p,1]. Using
+the weighted triangle inequality gives the claimed conservative
+7.087e-15 good-source bound. The reconstructed bound is
+7.0856741828464897419...e-15. This involves no illegitimate arbitrary
+compression through an inverse.
+
+5. VERIFIED HIGH-SPACE POSITIVITY AND THE SIGN PROOF
+
+With H=1_[u,infinity)(Q), c=QHe0 and d=dim Q, one has
+||Q(I-H)e0||_2<=u and Fourier evaluation norm sqrt(d). The pointwise
+lower bound for Qe0 is Q00-sum_(k!=0)|Qk0|. Thus equation(7) rigorously
+proves c's angular polynomial is strictly positive. The independently
+reconstructed actual margins are
+
+  A: 9.548859212508455211...e-5,
+  C: 9.442187955877152679...e-5.
+
+There is no approximate eigenvector or unverified high-space test.
+These vectors are spectrally orthogonal to the two low spaces, and
+u>p places them also in the original retained spectral spaces.
+
+For precision about the Fourier convention, put e(theta)_k=exp(ik theta),
+K_S(theta,phi)=e(theta)* S e(phi), and h_c(theta)=e(theta)*c. For the
+real-compatible vectors c, c_-k=conjugate(c_k), so h_c is real. Hence
+
+  integral h_c(theta) K_S(theta,phi) dtheta/(2pi)=c* S e(phi)=0.
+
+The last equality follows from the high/low spectral orthogonality,
+not from signs of individual complex matrix entries. If the continuous
+real kernel K_S were everywhere nonnegative, the positive test h_c
+would force each column to vanish; the same holds for nonpositive K_S.
+A nonzero S therefore has both signs. The right high test supplies the
+corresponding right moment. Even the left one suffices for the global
+both-sign conclusion.
+
+The class features, pattern projections and orientation unitary are
+real, symmetric Fourier labels are retained, and spectral functions of
+the real-compatible Grams preserve this conjugation structure. Thus
+L0 D_G L1 is an actual real-angle kernel. It is nonzero by the certified
+J subrectangle. For every t>0 the two inverse square-root factors are
+invertible, preserve reality and commute with the low cuts. They keep
+the source nonzero with the same spectral ranges, so the same moment
+proof applies at EVERY t>0. It is not a sampled sign observation.
+
+This falsifies only the tested premise that this actual spectrally
+localized good source is pointwise nonnegative and directly a positive
+conditioned path law. The pinned manuscript does not assert that
+premise. Positive semidefinite/Loewner comparisons with signed kernels
+remain possible; both signs do not contradict such comparisons.
+
+6. CHALLENGE TO THE LARGE-T EXTENSION
+
+The extension is valid in its expressly CONDITIONAL form. Its two
+potential gaps are controlled as follows.
+
+First, the original same-orientation self kernel has a uniform lower
+bound on an arc of radius T^(-1/2). The transition lower bound is 8/25
+and its angle derivative is <=2/225. Consequently for angle distance
+d<=T^(-1/2), entrywise geometric means dominate the arithmetic mean
+matrix by exp(-d^2/5184). The unsigned closed endpoint kernel is at
+least (8/75)exp(-1/5184). Proposition90.2 then gives an even self kernel
+at least 1/1200 eventually. The null even-orientation kernel contains
+half of its same-orientation self kernel; all its other real-angle
+feature inner products are nonnegative. Integrating the arc yields
+Q_full e0 >=1/(2400*pi*sqrt(T)) for the null, with a stronger alternative
+bound. This uses an unnormalized physical endpoint, not an artificial
+unit endpoint mass.
+
+Second, the pointwise cost of central deletion is not ignored. In this
+global even mask, the FULL features really ARE finite Laurent
+polynomials of degree T/2. Embed the central label space in this full
+space. Section93 gives ||W_full-W_central||_HS^2<=tau_* with
+tau_*=2(200/199)^9 exp(-917T/17910000). The physical synthesis norms
+are <=1, so product telescoping gives a Gram difference bounded by
+2sqrt(tau_*) in HS norm. Its constant-column angular evaluation costs
+at most sqrt(T+1). The resulting loss is exponentially small. The
+additional high-cut loss is at most sqrt(T/4500+3)T^(-3/2)=O(1/T).
+Both are smaller than the uniform positive T^(-1/2) lower bound.
+The extreme deletion removes no additional central labels at large T.
+
+The scalar audit even verifies safe explicit constants at every EVEN
+T>=2000000: the null full-column lower bound at that threshold is
+9.37829e-8, the deletion loss is <2.376e-19, and the high-cut loss is
+<7.479e-9. Both loss-to-lower-bound ratios decrease thereafter.
+This supplements the qualitative high-test claim; it is NOT a new
+low/low source-existence certificate at those clocks.
+
+Nothing in this argument proves nonzero low/low good source for
+infinitely many T. That premise is independently verified only at
+T=600000. An eventual positive high test plus a source-bearing premise
+does not establish a slower physical exponent or solve the target.
+The terminal proof correctly retains that distinction.
+
+7. CLOSED ENDPOINT TRANSPORT
+
+For pi(i)=eps*i+s mod3 the exact chart identity is
+
+ q_(delta,sigma,pi(i),pi(j))(theta)
+ = q_(delta,sigma*eps,i,j)(eps*theta+4*pi*eps*s/3).
+
+This is an algebraic trigonometric identity. The Haar shifts/reflections
+are unitaries, the symmetric Fourier cutoffs and extreme deletions are
+preserved, and the even mask is permuted into itself. The physical
+word permutation preserves multiplicities and the stationary mass.
+The full original witness-plane family is invariant under all vertex
+permutations, so P_good also transports, without a required commutation
+with reversal. True spectral cuts and the rational window therefore
+transport exactly to the other two closed endpoints.
+
+As a corroborating exact check, structural_check.py enumerates all
+6561 seven-edge vertex words, reconstructs all 36 original planes with
+their actual word-average weights, verifies the four parity-cell count
+classes and both norm pairs, and checks all 216 S3 transports. It also
+checks 216 chart covariance instances with Arb; the displayed identity,
+not those samples, establishes the continuous angle transport.
+Reversal exchanges sectors at ordered open endpoints, so none of this
+justifies an analogous new open-endpoint reduction.
+
+8. PORTABILITY, PROVENANCE AND REMAINING SCOPE
+
+The supplied author script itself has a hard-coded repository path and
+writes beside its own file. It should not be advertised as directly
+portable without adaptation. This is an operational limitation, not a
+mathematical correction. replay_author.py is a portable audit-side
+adapter accepting --repo, --author-evidence and --output. It replaces
+only the repository path assignment IN MEMORY, rebinds only the output
+directory, preserves the original __file__ and source self-hash, and
+actually executes all numerical routines. The portable replay passed
+in 48.10 seconds, maximum RSS335790080 bytes, zero swaps. All numerical
+fields reproduced exactly. Relocated absolute paths and elapsed time
+are explicitly distinguished from mathematical output.
+
+Replay commands from any current directory, using python-flint0.6.0:
+
+ python3 -B /path/to/mps-good-pattern-audit/replay_author.py \
+   --repo /path/to/Theory-checkout \
+   --author-evidence /path/to/mps-good-pattern \
+   --output /path/to/mps-good-pattern-audit/portable-replay
+
+ python3 -B /path/to/mps-good-pattern-audit/independent_check.py \
+   --repo /path/to/Theory-checkout \
+   --author-evidence /path/to/mps-good-pattern \
+   --output /path/to/mps-good-pattern-audit
+
+The independent script checks HEAD and the three exact source hashes.
+The adapter compares the source hashes recorded by the original script
+to its supplied certificate. All numerical jobs run with one thread
+and a 240-second CPU soft limit; dimensions and grids are fixed. Actual
+RSS is in the time logs. No dependency installation or large temporary
+dataset is needed. The Darwin process rejected a requested memory
+rlimit before any replay; the working runs use fixed dimensions and
+measured RSS instead. This caused no change to mathematical scope.
+
+The credited historical kernel script has its own older PIN constant;
+only its numerical functions are imported, not its run/source_hashes
+routine. The reviewed source pin is the exact 9b09... commit above.
+Likewise the historical source-prefix hashes quoted by section116 do
+not replace the WHOLE current volume hashes. Current SHA256 values:
+
+ base:
+ b12ee8e95bb276fce600b453f83b969bd26cba49f227ff32440dc4d0eaea67d9
+ Continuation I:
+ 76e3a6dbb3b46133c8eb25fc9a849a78c541cbe96c16915f0e7fb0af0602fd5d
+ Continuation II:
+ 605b4db6b6aeb7d62090f2d3288a88b546fb6eef5cafc6973a400a89f7f1fc3b
+
+Reviewed terminal proof SHA256:
+ cfc6e969f001ae94296c804145d07e2f229e79288dc26876ee50ac992b3872a2
+Reviewed terminal script SHA256:
+ 2e86afdd5254ae4ecad067ddb59430f14d22d63747b5e3022247af1b2ddbccfd
+Reviewed terminal certificate SHA256:
+ acbb5cf02112d8996e08b8047242620cea80df1cf815a4700e37afcff6e56e73
+Credited kernel script SHA256:
+ 70d806313ddae8f4d73955a218ddc889c9c1625eb3f736c0ca5f0afc6a0d1edf
+
+manifest.json records full file paths, lengths, SHA256 hashes, source
+Git blob identities and the exact unchanged Theory commit for all
+retained evidence. The native and portable output certificates/logs,
+independent reconstruction, scalar comparisons and exact structural
+checks are retained. They are small deliverables, not disposable build
+products. No worktree, download or temporary build tree was created;
+there is nothing of that kind to clean up. No external acceptance,
+Lean/kernel verification or independent Pro concurrence is claimed.
+
+The unresolved goal remains a single o(T) remainder uniform in all
+Wiener scales along the same growing-T sequence for this actual good
+low/low source. Broader all-sector, all-sparse-supply and other-contrast
+quantifiers remain open as well. A finite both-sign, nonzero source
+does not falsify the original pair-rate conjecture or settle W5.

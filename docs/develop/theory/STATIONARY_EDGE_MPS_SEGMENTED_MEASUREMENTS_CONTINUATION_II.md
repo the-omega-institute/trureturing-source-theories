@@ -4197,3 +4197,110 @@ The independent audit reran both EXACT author scripts in full, reproducing every
 For an offline portable replay, install `python-flint==0.6.0` and `sympy==1.14.0`, then run `python3 -B replay/mps-finite-original-116/run.py --output /new/output-directory` from a checkout containing this append. The adapter verifies all snapshot hashes and the exact pinned byte prefixes of the three source volumes, rebinds only output/input path globals and the source-hash callback in memory, and actually runs the unchanged numerical routines at 256 bits and one thread. It writes outside the snapshots and checks equality of mathematical result fields. Existing source-status reads identify [#1241](https://github.com/the-omega-institute/trureturing-requests/issues/1241), whose prior §115 follow-up links [#1856](https://github.com/the-omega-institute/trureturing-requests/issues/1856). These threads receive bounded formalization follow-ups for (116.3), (116.7) and (116.8); the all-sector asymptotic request stays open.
 
 ## 追加锚（本行以下为增补区）
+
+## 117. A source-bearing good-pattern low/low obstruction and conditional sign mechanism
+
+This `repo-derived` append renders the supplied *Original MPS good-pattern low/low source: a source-bearing obstruction to positive real-frame conditioning* and its independent scientific audit. Both were checked at Theory `9b09f74bd7483c8c139af469d28445f55bd98b6e`; their three MPS source volumes have exactly the same bytes at this append's base `8b9e42838d2f5511ccfb5bfa266de8257502de63`. The original model and external/source attribution of §§1,8,33,48,116 are retained. This extends §116's finite closed/even comparison by proving nonzero **good** low/low source; every preceding byte and outstanding asymptotic claim is preserved.
+
+Use exactly (116.1), $r=1/75$, $h=1$, one true stationary block, one frame throughout it, independent Haar frame priors, null orientation masses $1/2$ and merged alternative mass one. For each unnormalized closed endpoint $z=(v,v)$ retain the **one global even directed-count mask**, whose feature is $3^{-1/2}\sqrt{N_z(n)}\prod_e q_e^{n_e/2}$, $n\equiv0\pmod2$, and Definition 94.1's four-extreme deletion and central labels. Write $Z=(X+RX)/2$ for the even null orientation synthesis and $Y$ for the alternative, so
+
+$$
+ A=Z^*Z=(H+B_{\rm rev})/2,\quad C=Y^*Y,\quad D=Z^*Y=F,\quad
+ p=e^{-ET},\quad E=E_{\rm pair}(1),\quad u=T^{-3/2},\quad
+ P_0=\mathbf1_{(p,1]}(A),\ P_1=\mathbf1_{(p,1]}(C),\quad
+ L_0=\mathbf1_{(p,u)}(A),\ L_1=\mathbf1_{(p,u)}(C).
+$$
+
+Here $R$ reverses the actual words. Set $N=\lfloor T/7\rfloor$, $\tau=1/100$, and use precisely §§98–100's seven-edge cut tuples and witness-plane patterns: $P_{\rm bad}$ retains fewer than $\tau N$ informative windows, $P_{\rm good}=I-P_{\rm bad}$, $D_G=Z^*P_{\rm good}Y$, $D_B=Z^*P_{\rm bad}Y$. Thus $D=D_G+D_B$. The odd **total** source vanishes; no commutation of a pattern projection with reversal is assumed, and this append concerns the even orientation component. For a source $S$, define in the TRUE class eigenbases
+
+$$
+ W_t(S)=t\sum_{a,b}\frac{|S_{ab}|^2}{(\lambda_a+t)(\mu_b+t)}.
+$$
+
+**Theorem 117.1 (Finite physical source and signed kernel at every scale).** At $T=600000$, supply $(600000)$, the central labels are $[-34,34]$ and $[-67,67]$. For $a=3\cdot10^{-11}$, $b=2\cdot10^{-9}$, $J=(a,b)$, $E_0=\mathbf1_J(A)$, $E_1=\mathbf1_J(C)$, one has, at all three closed endpoints,
+
+$$
+ p<a<b<u,\qquad E_0\le L_0\le P_0,\quad E_1\le L_1\le P_1,\qquad
+ \|E_0D_GE_1\|_{\rm F}>10^{-27}.
+ \tag{117.1}
+$$
+
+For **every** $t>0$, the real angular kernel of
+
+$$
+ X_t=\sqrt t\,(A+tI)^{-1/2}L_0D_GL_1(C+tI)^{-1/2}
+ \tag{117.2}
+$$
+
+takes both positive and negative values. The same holds without the inverse weights and with $L_0,L_1$ replaced by $E_0,E_1$. Quantitatively,
+
+$$
+ W_t(E_0D_GE_1)>10^{-54}\frac{t}{(b+t)^2}\quad(t>0),\qquad
+ W_t(L_0D_GL_1)<7.087\cdot10^{-15}\quad(p\le t\le1).
+ \tag{117.3}
+$$
+
+*Proof.* The exact pair bracket $2/49375\le E\le158/3110321$ gives $p\le e^{-600000\cdot2/49375}<2.786089\cdot10^{-11}<a<b<u=2.151657414559676\ldots\cdot10^{-9}$. Hence the window lies inside both original spectral cuts, independently of the unknown actual ridge.
+
+For $x\ge0$ put $h(x)=xb/((x+a)(x+b))$, $q=b/(\sqrt a+\sqrt b)^2$ and $\alpha=b/(2(a+b))$. Differentiation gives $0\le h\le q$ everywhere and $h\le\alpha$ outside the OPEN window, including its endpoints. Splitting $D=E_0DE_1+(I-E_0)D+E_0D(I-E_1)$ and applying the Frobenius triangle inequality and within-class functional calculus proves
+
+$$
+ \|E_0DE_1\|_{\rm F}\ge
+ \frac{\|h(A)^kDh(C)^k\|_{\rm F}-2\alpha^kq^k\|D\|_{\rm F}}{q^{2k}}.
+ \tag{117.4}
+$$
+
+The outward interval certificate at $k=128$ encloses $\|D\|_{\rm F}=5.996843957183683\ldots\cdot10^{-10}$ and $\|h(A)^{128}Dh(C)^{128}\|_{\rm F}=2.095206503840290\ldots\cdot10^{-53}$, bounds the leakage by $7.486544\cdot10^{-62}$, and proves the right side of (117.4) $>1.0270318292298054\cdot10^{-27}$. Power 64 has a negative margin; power 192 supplies another positive certificate. Lemma 100.3 gives $\|D_B\|_{\rm F}<7.110\cdot10^{-618}$ at this clock, so subtraction proves (117.1). This is a source-coupled certificate, using no eigensolver or inference from class ranks.
+
+The checker recomputes §116's literal $3\times3$ path-power kernel at 512 bits, one thread, on a $576\times576$ grid divisible by three, with negative first/positive second Fourier index and complex entries retained. The raw alias errors for $H,B_{\rm rev}$, $C$, $D$ are respectively below $2.369\cdot10^{-179}$, $7.283\cdot10^{-81}$, $1.825\cdot10^{-80}$, less than the added $10^{-75}$ radius on EACH complex component. The eight gauge characters of the SINGLE 512-character even filter give $U/64$; Proposition 90.2 adds the real-torus coefficient radius $(79/216)(125/128)^{\lfloor(T-3)/4\rfloor}<3.802\cdot10^{-1546}$. No complex parity continuation is used. The four extreme labels lie outside the central intervals. Positive-shift ball inverses enclose the rational filters of the exact physical Grams.
+
+For either Gram $Q$, with dimension $d_Q$, constant label $e_0$ and $H_Q=\mathbf1_{[u,\infty)}(Q)$, the real angular polynomial with coefficient vector $c_Q=QH_Qe_0$ obeys
+
+$$
+ h_Q(\theta)>0\quad\text{if}\quad
+ m_Q:=Q_{00}-\sum_{k\ne0}|Q_{k0}|-\sqrt{d_Q}\,u>0.
+ \tag{117.5}
+$$
+
+Indeed $Qe_0$ has pointwise lower bound given by the first two terms, while $\|Q(I-H_Q)e_0\|_2\le u$ and Fourier evaluation costs $\sqrt{d_Q}$. The actual matrices certify $m_A>9.5488592125084552\cdot10^{-5}$ and $m_C>9.4421879558771526\cdot10^{-5}$, with $d_A=69$, $d_C=135$. These are strictly positive tests in the complementary HIGH spectral spaces, also retained above $p$.
+
+For precision, set $e(\theta)_k=e^{ik\theta}$, $K_S(\theta,\phi)=e(\theta)^*Se(\phi)$ and $h_Q(\theta)=e(\theta)^*c_Q$. The real word maps, symmetric labels and real spectral functions preserve conjugation compatibility, so these kernels are real. If $S=L_0SL_1$, high/low orthogonality gives
+
+$$
+ \int h_A(\theta)K_S(\theta,\phi)\,\frac{d\theta}{2\pi}
+ =c_A^*Se(\phi)=0,
+$$
+
+and likewise on the right with $h_C$. A continuous kernel of one sign with this strictly positive test must vanish identically. Nonzero $S$ therefore takes both signs. By (117.1), the source in (117.2) is nonzero; its inverse square-root factors are invertible and preserve its low spectral ranges for EVERY $t>0$. The same proof applies to the $J$ rectangle. Its eigenvalues are $<b$, proving the lower bound (117.3), which is $>1.25\cdot10^{-46}$ at $t=b$. The upper bound follows from §116's CONTINUOUS total-source bound $3.5428370914232448709\ldots\cdot10^{-15}$, weighted triangle inequality and the bad-source bound below. Finally (116.1)'s exact vertex-permutation covariance transports the even mask, central labels, full witness-plane family and true spectral cuts from $(0,0)$ to all $(v,v)$. It gives no new ordered-open-endpoint reduction. $\square$
+
+**Proposition 117.2 (The good source retains the entire remaining weighted question).** Put $c_\times=13814/13819$, $p_\times=3098986675611904/77883695068359375$, $D_\tau=D_{\rm Bern}(\tau\Vert p_\times)$ and $B_T=c_\times^{-1}e^{-ET/2-ND_\tau}$. Lemma 100.3 and contraction by the orientation component and true cuts give $\|D_B\|_{\rm F}\le B_T$. For EVERY $p\le t\le1$,
+
+$$
+ W_t(L_0D_BL_1)\le B_T^2/t\le c_\times^{-2}e^{-2ND_\tau},\qquad
+ \left|\sqrt{W_t(L_0DL_1)}-\sqrt{W_t(L_0D_GL_1)}\right|
+ \le\sqrt{W_t(L_0D_BL_1)}.
+ \tag{117.6}
+$$
+
+*Proof.* Each denominator in $W_t$ is at least $t^2$; $t\ge p=e^{-ET}$ cancels the $e^{-ET}$ in $B_T^2$. The second inequality is the weighted Hilbert norm triangle inequality, including the mixed term. Bernoulli curvature gives the exact comparison
+
+$$
+ \frac{D_\tau}{7}\ge
+ \frac{(p_\times-\tau)^2}{14p_\times(1-p_\times)}
+ =\frac{86129515937358619480152030724081}{51913526526096735690020246862831616},
+ \qquad 2D_\tau/7>0.00331819>158/3110321\ge E.
+$$
+
+The floor in $N$ costs a bounded factor. Thus a rate-$E$ upper bound with ONE remainder uniform over $p\le t\le1$ for the total low source is equivalent to that bound for the good component on this sector. Pattern orthogonality is not assumed to survive the spectral cuts. $\square$
+
+**Proposition 117.3 (Conditional large-$T$ sign mechanism).** On the same original one-block closed/even family, the positive high-space tests exist for all sufficiently large even $T$ (the audit gives the safe threshold $T\ge2000000$). At any such $T$ for which the ACTUAL source $L_0D_GL_1\ne0$, its kernel (117.2) takes both signs for every $t>0$. For a specified low/low subrectangle the required premise is nonzero source after THAT rectangle's two true class cuts.
+
+*Proof.* On an arc $|\theta-\phi|\le T^{-1/2}$ the original same-orientation unsigned closed self kernel is at least $(8/75)e^{-1/5184}$, by the entry lower bound $8/25$, derivative bound $2/225$ and entrywise geometric/arithmetic mean comparison. Proposition 90.2 gives an even self kernel eventually at least $1/1200$. The null even-orientation kernel contains half that nonnegative self kernel, whence both full constant columns have uniform lower bound $c_T=1/(2400\pi\sqrt T)$. In the global even mask the full features are finite Laurent polynomials of degree $T/2$. Embed the central labels in that full space. Section 93's synthesis tail $\tau_*=2(200/199)^9e^{-\Gamma T}$, $\Gamma=917/17910000>E$, and product telescoping bound the constant-column pointwise deletion loss by $2\sqrt{T+1}\sqrt{\tau_*}$. No extreme lies in the central cutoffs for these $T$. The high-cut loss is at most $\sqrt{T/4500+3}\,T^{-3/2}$. Both losses are $o(c_T)$, so $QH_Qe_0$ is strictly positive. At $T=2000000$, the respective lower/loss bounds are $c_T>9.37829\cdot10^{-8}$, deletion $<2.376\cdot10^{-19}$ and high cut $<7.479\cdot10^{-9}$; both loss ratios decrease thereafter. The preceding zero-positive-moment argument now applies whenever the stated source is nonzero. $\square$
+
+Nonzero good low/low source is certified here ONLY at $T=600000$; no existence at infinitely many clocks follows from Proposition 117.3. The unresolved target remains $\sup_{p\le t\le1}W_t(L_0D_GL_1)\le e^{-ET+o(T)}$ with ONE remainder uniform in $t$ along the original even-$T$ one-block sequence. The finite bounds give no growing-$T$ rate. The specific tested premise that the localized good source is pointwise nonnegative, hence directly a positive conditioned path law, is false; it was not a theorem of the pinned manuscript or the advisory sibling answer. Signed Loewner comparisons remain available. All-sector, all-sparse-supply and other-contrast quantifiers, and the original (61.5)/W5 question, remain open.
+
+The credited inputs are §§87,90,93–94,98–100,109–111,114–116: the original physical masses and projections, pattern bound, orientation reduction, analytic deletion, interval kernel and continuous finite upper bound. The supplied author contributes the rational window, nonzero good source and complementary-high sign argument; the independent Codex audit approves this finite scope and conditional mechanism. External composite-testing context remains credited to Milán Mosonyi, Zsombor Szilágyi and Mihály Weiner, [*On the error exponents of binary state discrimination with composite hypotheses*](https://arxiv.org/abs/2011.04645v2); their finite-pure-collection theorem supplies no continuum exponent here. The advisory Pro response supplies no proof of positivity or deep-band source mass. No new external priority, Pro concurrence, Lean/kernel verification, official acceptance or publication is claimed by this preparation.
+
+The [portable bundle](../../../replay/mps-good-pattern-117/README.txt) preserves one copy of the [author proof](../../../replay/mps-good-pattern-117/author/proof.txt), script and certificate and the [independent audit](../../../replay/mps-good-pattern-117/independent/audit.txt), checkers and results; its manifest records byte hashes and source prefixes. It reuses the existing §116 carrier without copying it. The audit recorded full author replay and a separate $600\times600$ reconstruction with shifted origins, reversed transform order, independent resolvent-difference filters and entrywise norms, plus exact witness-family and scalar checks. The preparation's observed replay receipt records fresh execution of all four checks and field comparisons. Reconstruction from all twelve older §116 scale enclosures is distinguished from recomputing those older matrix inverses. From a Theory checkout containing the bundle, install `python-flint==0.6.0` and run `python3 -B replay/mps-good-pattern-117/run.py --repo . --output /new/output-directory`. All preserved snapshots remain byte-exact; only path, output and verified source-identity plumbing is adapted in memory.
+
+## 追加锚（本行以下为增补区）

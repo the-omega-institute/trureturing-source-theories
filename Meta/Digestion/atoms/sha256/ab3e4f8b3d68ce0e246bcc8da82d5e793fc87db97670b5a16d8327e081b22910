@@ -1,0 +1,56 @@
+**Theorem 117.1 (Finite physical source and signed kernel at every scale).** At $T=600000$, supply $(600000)$, the central labels are $[-34,34]$ and $[-67,67]$. For $a=3\cdot10^{-11}$, $b=2\cdot10^{-9}$, $J=(a,b)$, $E_0=\mathbf1_J(A)$, $E_1=\mathbf1_J(C)$, one has, at all three closed endpoints,
+
+$$
+ p<a<b<u,\qquad E_0\le L_0\le P_0,\quad E_1\le L_1\le P_1,\qquad
+ \|E_0D_GE_1\|_{\rm F}>10^{-27}.
+ \tag{117.1}
+$$
+
+For **every** $t>0$, the real angular kernel of
+
+$$
+ X_t=\sqrt t\,(A+tI)^{-1/2}L_0D_GL_1(C+tI)^{-1/2}
+ \tag{117.2}
+$$
+
+takes both positive and negative values. The same holds without the inverse weights and with $L_0,L_1$ replaced by $E_0,E_1$. Quantitatively,
+
+$$
+ W_t(E_0D_GE_1)>10^{-54}\frac{t}{(b+t)^2}\quad(t>0),\qquad
+ W_t(L_0D_GL_1)<7.087\cdot10^{-15}\quad(p\le t\le1).
+ \tag{117.3}
+$$
+
+*Proof.* The exact pair bracket $2/49375\le E\le158/3110321$ gives $p\le e^{-600000\cdot2/49375}<2.786089\cdot10^{-11}<a<b<u=2.151657414559676\ldots\cdot10^{-9}$. Hence the window lies inside both original spectral cuts, independently of the unknown actual ridge.
+
+For $x\ge0$ put $h(x)=xb/((x+a)(x+b))$, $q=b/(\sqrt a+\sqrt b)^2$ and $\alpha=b/(2(a+b))$. Differentiation gives $0\le h\le q$ everywhere and $h\le\alpha$ outside the OPEN window, including its endpoints. Splitting $D=E_0DE_1+(I-E_0)D+E_0D(I-E_1)$ and applying the Frobenius triangle inequality and within-class functional calculus proves
+
+$$
+ \|E_0DE_1\|_{\rm F}\ge
+ \frac{\|h(A)^kDh(C)^k\|_{\rm F}-2\alpha^kq^k\|D\|_{\rm F}}{q^{2k}}.
+ \tag{117.4}
+$$
+
+The outward interval certificate at $k=128$ encloses $\|D\|_{\rm F}=5.996843957183683\ldots\cdot10^{-10}$ and $\|h(A)^{128}Dh(C)^{128}\|_{\rm F}=2.095206503840290\ldots\cdot10^{-53}$, bounds the leakage by $7.486544\cdot10^{-62}$, and proves the right side of (117.4) $>1.0270318292298054\cdot10^{-27}$. Power 64 has a negative margin; power 192 supplies another positive certificate. Lemma 100.3 gives $\|D_B\|_{\rm F}<7.110\cdot10^{-618}$ at this clock, so subtraction proves (117.1). This is a source-coupled certificate, using no eigensolver or inference from class ranks.
+
+The checker recomputes §116's literal $3\times3$ path-power kernel at 512 bits, one thread, on a $576\times576$ grid divisible by three, with negative first/positive second Fourier index and complex entries retained. The raw alias errors for $H,B_{\rm rev}$, $C$, $D$ are respectively below $2.369\cdot10^{-179}$, $7.283\cdot10^{-81}$, $1.825\cdot10^{-80}$, less than the added $10^{-75}$ radius on EACH complex component. The eight gauge characters of the SINGLE 512-character even filter give $U/64$; Proposition 90.2 adds the real-torus coefficient radius $(79/216)(125/128)^{\lfloor(T-3)/4\rfloor}<3.802\cdot10^{-1546}$. No complex parity continuation is used. The four extreme labels lie outside the central intervals. Positive-shift ball inverses enclose the rational filters of the exact physical Grams.
+
+For either Gram $Q$, with dimension $d_Q$, constant label $e_0$ and $H_Q=\mathbf1_{[u,\infty)}(Q)$, the real angular polynomial with coefficient vector $c_Q=QH_Qe_0$ obeys
+
+$$
+ h_Q(\theta)>0\quad\text{if}\quad
+ m_Q:=Q_{00}-\sum_{k\ne0}|Q_{k0}|-\sqrt{d_Q}\,u>0.
+ \tag{117.5}
+$$
+
+Indeed $Qe_0$ has pointwise lower bound given by the first two terms, while $\|Q(I-H_Q)e_0\|_2\le u$ and Fourier evaluation costs $\sqrt{d_Q}$. The actual matrices certify $m_A>9.5488592125084552\cdot10^{-5}$ and $m_C>9.4421879558771526\cdot10^{-5}$, with $d_A=69$, $d_C=135$. These are strictly positive tests in the complementary HIGH spectral spaces, also retained above $p$.
+
+For precision, set $e(\theta)_k=e^{ik\theta}$, $K_S(\theta,\phi)=e(\theta)^*Se(\phi)$ and $h_Q(\theta)=e(\theta)^*c_Q$. The real word maps, symmetric labels and real spectral functions preserve conjugation compatibility, so these kernels are real. If $S=L_0SL_1$, high/low orthogonality gives
+
+$$
+ \int h_A(\theta)K_S(\theta,\phi)\,\frac{d\theta}{2\pi}
+ =c_A^*Se(\phi)=0,
+$$
+
+and likewise on the right with $h_C$. A continuous kernel of one sign with this strictly positive test must vanish identically. Nonzero $S$ therefore takes both signs. By (117.1), the source in (117.2) is nonzero; its inverse square-root factors are invertible and preserve its low spectral ranges for EVERY $t>0$. The same proof applies to the $J$ rectangle. Its eigenvalues are $<b$, proving the lower bound (117.3), which is $>1.25\cdot10^{-46}$ at $t=b$. The upper bound follows from §116's CONTINUOUS total-source bound $3.5428370914232448709\ldots\cdot10^{-15}$, weighted triangle inequality and the bad-source bound below. Finally (116.1)'s exact vertex-permutation covariance transports the even mask, central labels, full witness-plane family and true spectral cuts from $(0,0)$ to all $(v,v)$. It gives no new ordered-open-endpoint reduction. $\square$
+

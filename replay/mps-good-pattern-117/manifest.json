@@ -1,0 +1,153 @@
+{
+  "assigned_theory_revision": "8b9e42838d2f5511ccfb5bfa266de8257502de63",
+  "original_reviewed_theory_revision": "9b09f74bd7483c8c139af469d28445f55bd98b6e",
+  "source_identity": "All three complete MPS volume byte strings are identical at the assigned and originally reviewed revisions. They are checked as prefixes to permit later pure appends.",
+  "append_target": "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_II.md",
+  "append_sha256": "5a59437ec30d1bd0156ddb307b493dff22b56a69fb985c11bc7d4a010a72ff84",
+  "proposed_bundle_path": "replay/mps-good-pattern-117",
+  "attribution": "Byte-preserved supplied Codex author proof/checker/certificate and approved independent Codex audit with replay records. The preparation adapter claims no new independent review, Pro concurrence or Lean/kernel verification.",
+  "files": {
+    "README.txt": {
+      "bytes": 3922,
+      "sha256": "a818f0fb3fe0fdb728c706aa4fc269b431c58a0febd7bdf5ae776b7b9c9b5144"
+    },
+    "author/low-band-certificate.json": {
+      "bytes": 7833,
+      "sha256": "acbb5cf02112d8996e08b8047242620cea80df1cf815a4700e37afcff6e56e73"
+    },
+    "author/low_band_certificate.py": {
+      "bytes": 6951,
+      "sha256": "2e86afdd5254ae4ecad067ddb59430f14d22d63747b5e3022247af1b2ddbccfd"
+    },
+    "author/proof.txt": {
+      "bytes": 18019,
+      "sha256": "cfc6e969f001ae94296c804145d07e2f229e79288dc26876ee50ac992b3872a2"
+    },
+    "independent/audit.txt": {
+      "bytes": 20462,
+      "sha256": "04804b48efe08639ea9721f069818426a07d907d8f71141fbae0dae542278c7a"
+    },
+    "independent/independent-result.json": {
+      "bytes": 6766,
+      "sha256": "d5c5133ab349fe5cc64ab20888ebfa3b2dd782c9ac9166a67e3592b3b098b374"
+    },
+    "independent/independent_check.py": {
+      "bytes": 9637,
+      "sha256": "5d20c0b6e706853246b5ad6d6eede95226b34ba2f8699528f1721ceb252a017a"
+    },
+    "independent/replay-comparison.json": {
+      "bytes": 1090,
+      "sha256": "e998938a2920d562af3134a9449bcd7a45c421cd35ae9fa1e22cd3d9bee9a19c"
+    },
+    "independent/scalar-result.json": {
+      "bytes": 3673,
+      "sha256": "bbb251ef043dc5a7b8ecbc556e4ce479be5e3e2ef56680a52e1a49bc887cb245"
+    },
+    "independent/scalar_check.py": {
+      "bytes": 4616,
+      "sha256": "97b74484b7cec421aef16455d43de1624203d650ebfecc77d97d12fe2df45164"
+    },
+    "independent/structural-result.json": {
+      "bytes": 961,
+      "sha256": "3d452dc500584f1530f0f7a278c9c6586eeeeb7cd815ab2329e9c9b9edd9a710"
+    },
+    "independent/structural_check.py": {
+      "bytes": 4416,
+      "sha256": "731bedb59e5e645d7f9abd78ccf36e751fc537988eb5ecec66c462ea86805435"
+    },
+    "run.py": {
+      "bytes": 9720,
+      "sha256": "29327be51687fdeb0073ee3fccf94b750801471bb02bf1b3d59f7e5cbd3496f3"
+    }
+  },
+  "source_prefixes": {
+    "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md": {
+      "bytes": 386291,
+      "sha256": "b12ee8e95bb276fce600b453f83b969bd26cba49f227ff32440dc4d0eaea67d9"
+    },
+    "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_I.md": {
+      "bytes": 335037,
+      "sha256": "76e3a6dbb3b46133c8eb25fc9a849a78c541cbe96c16915f0e7fb0af0602fd5d"
+    },
+    "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_II.md": {
+      "bytes": 285419,
+      "sha256": "605b4db6b6aeb7d62090f2d3288a88b546fb6eef5cafc6973a400a89f7f1fc3b"
+    }
+  },
+  "reused_carrier": {
+    "replay/mps-finite-original-116/author/check.py": {
+      "bytes": 11171,
+      "sha256": "70d806313ddae8f4d73955a218ddc889c9c1625eb3f736c0ca5f0afc6a0d1edf"
+    },
+    "replay/mps-finite-original-116/author/check-result.json": {
+      "bytes": 12378,
+      "sha256": "b878d83825e46bc5fa19367081e9997a59e1d9748df22d23320137db29e32bf8"
+    }
+  },
+  "historical_replay_records_consulted": {
+    "mps-good-pattern/low-band-run.log": {
+      "bytes": 475,
+      "sha256": "95aa51185cbe4ad9c74dc5fb0219abced11ac28fa56de88ed1485aaf069ff8b3"
+    },
+    "mps-good-pattern-audit/replay.log": {
+      "bytes": 1323,
+      "sha256": "0cb1de84d1ac50f941a9d5d9b662a03487f09cc37558b0e24093361a88d99e6a"
+    },
+    "mps-good-pattern-audit/portable.log": {
+      "bytes": 1323,
+      "sha256": "a8cb0089b3ca14d8f35158da15f89baaf215896cea6d8e084128e655aae00025"
+    },
+    "mps-good-pattern-audit/independent.log": {
+      "bytes": 1067,
+      "sha256": "2b94ab2511d29c66dad526c354a173d36b3f89981aab8824e4e542b079237acf"
+    },
+    "mps-good-pattern-audit/scalar.log": {
+      "bytes": 3673,
+      "sha256": "bbb251ef043dc5a7b8ecbc556e4ce479be5e3e2ef56680a52e1a49bc887cb245"
+    },
+    "mps-good-pattern-audit/structural.log": {
+      "bytes": 961,
+      "sha256": "3d452dc500584f1530f0f7a278c9c6586eeeeb7cd815ab2329e9c9b9edd9a710"
+    },
+    "mps-good-pattern-audit/manifest.json": {
+      "bytes": 9301,
+      "sha256": "64219bcd7236a35f4cd838c34e745de3a2026770b4905ef92cb048bfac744a7c"
+    },
+    "mps-good-pattern-audit/review-result.json": {
+      "bytes": 13298,
+      "sha256": "f03087b28efe62a1330150aa966d2b3dcdb2c7e127185a6a325ff38f81d0fc96"
+    }
+  },
+  "historical_observations": {
+    "full_author_replay": {
+      "exit_code": 0,
+      "wall_seconds": 46.32,
+      "maximum_rss_bytes": 334790656
+    },
+    "portable_author_replay": {
+      "exit_code": 0,
+      "wall_seconds": 48.1,
+      "maximum_rss_bytes": 335790080
+    },
+    "independent_reconstruction": {
+      "exit_code": 0,
+      "wall_seconds": 31.68,
+      "maximum_rss_bytes": 172359680,
+      "author_code_imports": false
+    },
+    "audit_verdict": "approve",
+    "older_inverse_scales": "All twelve saved section-116 interval enclosures reconstructed; no additional full replay of those older matrix inverses."
+  },
+  "omitted_duplicates": [
+    "The section-116 kernel and prior certificate are read in place.",
+    "The audit author-certificate duplicate, old adapter, and duplicate stdout/time logs are not copied.",
+    "Fresh full output JSONs are compared then summarized by observed-replay.json; disposable fresh outputs are removed."
+  ],
+  "dependencies": {
+    "python-flint": "0.6.0"
+  },
+  "observed_replay": {
+    "bytes": 4402,
+    "sha256": "efa77f15957bbe9e8248f16e3aba2c573c029d5d5c0e3dab5103e5b62ddd819f"
+  }
+}

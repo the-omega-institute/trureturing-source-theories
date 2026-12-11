@@ -1,0 +1,380 @@
+Original MPS good-pattern low/low source: a source-bearing obstruction to
+positive real-frame conditioning
+
+Theory: 9b09f74bd7483c8c139af469d28445f55bd98b6e
+Date: 11 December 2026
+Verdict: propose the scoped obstruction below. The asymptotic pair-rate
+upper bound remains open.
+
+1. Result and exact scope
+
+For the ORIGINAL one-block experiment at T=600000, h=1, each closed
+endpoint (v,v), one global even directed-count mask, the original central
+labels and BOTH original spectral projections, the actual good-pattern
+source has a nonzero low/low component. In the subwindow
+
+        J=(a,b)=(3*10^(-11), 2*10^(-9)),
+
+its Frobenius norm is >10^(-27). This subwindow is strictly above the
+unknown ACTUAL ridge p=exp(-E T) and strictly below u=T^(-3/2).
+
+At every real Wiener scale t>0, the real angular kernel of the
+inverse-weighted good low/low source takes both positive and negative
+values. In particular this holds throughout p<=t<=1. Thus the following
+specific conditioning premise is FALSE in the actual source-bearing
+low/low band:
+
+  (PC) Applying the two true class spectral cuts to the good-pattern
+  cross source preserves a nonnegative real-frame kernel, so that it
+  can be treated directly as a positive conditioned path law and
+  estimated by the original positive Perron/mark argument.
+
+PC is a candidate route tested in this attempt, not an asserted theorem
+of the pinned manuscript or of the advisory sibling answer.
+
+There is also an explicit all-scale positive lower bound on the source
+energy, displayed in (8) below, and a finite upper bound inherited from
+section 116. This is a new source-bearing low/low certificate, which
+section 116.3 explicitly did not assert. No sequence of finite clocks
+is extrapolated. The conditional sign obstruction has an analytic
+large-T version in section 6, but source-bearing at arbitrarily large
+T is not inferred from the finite certificate.
+
+Positive semidefinite kernels can have signed entries. Consequently
+this obstruction leaves genuine Loewner comparisons on signed
+polynomial label spaces available. It specifically prevents treating
+spectral localization itself as a positivity-preserving conditioning
+operation. The desired asymptotic Wiener exponent is still unknown.
+
+2. Original physical operators, without a changed experiment
+
+Use exactly (116.1): r=1/75, h=1, the original real positive transition
+matrices, and B_ij=sqrt(M_ij)|i><j|. There is ONE stationary preparation
+and ONE frame throughout the true block. The frame priors are independent
+probability Haar priors, dtheta/(2 pi); each null orientation has mass
+1/2 and the merged alternative has mass one. Edges mean j -> i. No
+endpoint or parity sector is normalized.
+
+The even-count feature at endpoint z=(v,v) is
+
+  3^(-1/2) sqrt(N_z(n)) product_e q_{delta,sigma,e}(theta)^(n_e/2),
+  n=0 modulo 2.
+
+Thus its stripped parity factor is exactly one. The single 512-character
+filter is shared across the block. Keep Definition 94.1's four extreme
+deletions and the original cutoffs n0=ceil(T/18000), n1=ceil(T/9000).
+
+Path reversal gives the exact original orientation unitary of (111.1).
+Write Z=(X+RX)/2 for the source-bearing null synthesis and Y for the
+alternative. With all original masses retained, put
+
+       A=Z*Z=(H+B_rev)/2,  C=Y*Y,  D=Z*Y=F.
+
+The odd null block has zero TOTAL source. Inserting a pattern projection
+need not preserve that odd/even reduction; we use the even component of
+the original source throughout. It is a legitimate class spectral
+component. The norm of its bad source is bounded by the norm before the
+orientation unitary. We never assume a pattern projection commutes with
+path reversal.
+
+Let p=exp(-ET) with E=E_pair(1), P0=1_(p,1](A), P1=1_(p,1](C),
+u=T^(-3/2), and L0=1_(p,u)(A), L1=1_(p,u)(C). These L's are contained
+in BOTH original retained spectral spaces, with no surrogate for p.
+Set N=floor(T/7), tau=1/100, and use the SAME seven-edge witness planes,
+cut tuples and pattern projections as sections 98-100:
+
+   P_bad retains fewer than tau*N informative windows; P_good=I-P_bad.
+   D_G=Z*P_good Y, D_B=Z*P_bad Y, D=D_G+D_B.
+
+All these are the actual central syntheses in the actual word space.
+Only analysis projections are added. The actual transfer remains the
+3-by-3 H=sqrt(M circ N), together with the original parity memory. No
+extra preparation, resampling, full-count measurement or replacement
+Toeplitz experiment is introduced. The physical square-root POVM and
+its error/energy transfer are exactly the original ones.
+
+3. The bad source is negligible uniformly over ALL Wiener scales
+
+Credit Lemma 100.3 and its trace comparison to the central substates.
+With c_x=13814/13819 and p_x=3098986675611904/77883695068359375,
+
+  ||D_B||_F <= B_T := c_x^(-1) exp(-ET/2-N D_Bern(tau||p_x)).       (1)
+
+The orientation reduction, the original P0,P1 and L0,L1 are contractions.
+In the TRUE class eigenbases, define for any source S on the low spaces
+
+  W_t(S)=t sum_ab |S_ab|^2/((lambda_a+t)(mu_b+t)).
+
+For EVERY p<=t<=1, since the denominator is at least t^2,
+
+  W_t(L0 D_B L1) <= B_T^2/t
+       <= c_x^(-2) exp(-2N D_Bern(tau||p_x)).                    (2)
+
+There is no sampled-scale argument here. Put d_tau=D_Bern(tau||p_x)/7.
+The elementary Bernoulli curvature bound, since tau<p_x<1/2, gives
+
+ d_tau >= (p_x-tau)^2/(14 p_x(1-p_x))
+       =86129515937358619480152030724081 /
+        51913526526096735690020246862831616.
+
+Consequently 2d_tau>0.00331819>158/3110321>=E, by exact rational
+comparison. The bad energy has a strict rate margin over E. The weighted
+Hilbert-space triangle inequality gives, for every t in the ENTIRE range,
+
+ |sqrt(W_t(L0 D L1))-sqrt(W_t(L0 D_G L1))|
+       <= sqrt(W_t(L0 D_B L1)).                                (3)
+
+Thus the desired rate-E bound for this actual sector's low/low energy
+is equivalent to the same rate-E bound for its good low/low source.
+Equation (3) includes the mixed term; pattern orthogonality is not
+assumed to survive the class spectral cuts.
+
+For reference, the existing good angle and bare-source estimates give
+the following honest all-scale bound, including the true projections:
+
+ W_t(L0 D_G L1) <= min{ r_T t kappa^(2 tau N),
+                       (R exp(-ET/2)+B_T)^2/t },               (4)
+
+where R=79/72, kappa=sqrt(1-7891499/223466851793111), and r_T is the
+smaller class rank. Indeed the normalized physical eigenvector overlap
+through P_good has Frobenius norm <=sqrt(r_T) kappa^(tau N), whereas
+the weighted source norm is bounded by ||D||+||D_B||. Both bounds use
+the SAME eigenvectors and denominators. At t=exp(-sT), 0<=s<=E,
+this particular bound supplies the rate envelope
+
+       max{E-s, s+g(tau)},  g(tau)=-(2tau/7)log(kappa).
+
+Its minimum is (E+g(tau))/2; it does not supply E. This evaluates the
+remaining loss of THIS estimate, not the unknown actual source exponent.
+Sections 100-103 contain stronger accepted envelopes which remain inputs.
+
+4. A rigorous source-bearing subwindow using rational filters
+
+All interval numbers in this section were actually recomputed by
+low_band_certificate.py, using 512-bit Arb, one thread, grid 576x576.
+It imports the credited section-116 interval kernel code, not its saved
+numerical answer. It uses the original negative-first/positive-second
+Fourier coefficient convention and keeps complex entries. The grid is
+divisible by three as REQUIRED by that code's symmetry fill.
+
+At T=600000 the true ridge bracket and cutoff obey
+
+ p <= exp(-600000*2/49375) < 2.786089*10^(-11)
+   < a=3*10^(-11) < b=2*10^(-9)
+   < u=2.151657414559676...*10^(-9).
+
+Hence E0=1_(a,b)(A), E1=1_(a,b)(C) are literal subprojections of
+L0,L1 and of the unknown true P0,P1. No eigensolver is used.
+
+For x>=0 put h(x)=xb/((x+a)(x+b)). Elementary differentiation gives
+
+  0<=h(x)<=q=b/(sqrt(a)+sqrt(b))^2=0.793682935114723...,
+  h(x)<=alpha=b/(2(a+b))=0.492610837438423... outside (a,b).
+
+Let F=h(A)^k and G=h(C)^k. Commuting spectral calculus within each
+class, followed by a split into E0DE1 and its two complementary
+rectangles, gives
+
+ ||E0 D E1||_F >=
+   [ ||F D G||_F - 2 alpha^k q^k ||D||_F ] / q^(2k).            (5)
+
+The actual enclosure at k=128 proves
+
+ ||D||_F = 5.996843957183683...*10^(-10),
+ ||F D G||_F = 2.095206503840290...*10^(-53),
+ 2 alpha^k q^k ||D||_F < 7.486544*10^(-62),
+ RHS(5) > 1.0270318292298054*10^(-27).
+
+These are source-coupled positive margins, not merely nonempty class
+traces or Rayleigh quotients. Diagnostic k=64 does not have a positive
+margin; k=192 provides a second positive margin. All are honestly
+recorded in the JSON. The decisive k=128 bound is enough.
+
+At this same clock (1), using ONLY the rigorous pair LOWER bound
+E>=2/49375, gives
+
+                    B_T < 7.110*10^(-618).
+
+Therefore (5) and the unweighted triangle inequality imply the strict
+ACTUAL good-source result
+
+                  ||E0 D_G E1||_F > 10^(-27).                 (6)
+
+This proves that the original low/low good source is nonzero AFTER
+BOTH TRUE projections. It does not infer source mass from Gram rank.
+
+Analytic error accounting is as follows. The section-116 strip alias
+formula at grid 576 bounds the raw H/B, C, D entry errors by respectively
+2.369*10^(-179), 7.283*10^(-81), 1.825*10^(-80), below the added
+10^(-75) radii on EACH real and imaginary component. For the single
+original even mask, divide unsigned kernels by 64 and add the genuine
+Proposition-90.2 parity radius. The slightly enlarged bound using
+floor((T-3)/4) is <3.802*10^(-1546). No complex parity continuation
+is assumed. Hermitian averaging uses exact identities. The matrices
+are the ORIGINAL central ones with labels [-34,34] and [-67,67];
+the four deleted extreme labels lie outside these intervals.
+
+The rational filters are functions of the exact positive Grams. Interval
+matrix inversions at the positive shifts a,b enclose their action.
+The script checks the physical norm bounds ||F||_F<=sqrt(69)q^k,
+||G||_F<=sqrt(135)q^k and that no claimed source lower bound exceeds
+the actual bare-source norm. Its first exploratory grid choice failed
+these checks because it violated the reused routine's divisibility
+requirement; that choice is discarded. Every displayed certificate
+number comes from the successful grid-576 run, exit code zero.
+
+5. Strict positivity in the complementary high spaces, and sign failure
+
+Here is an exact finite-dimensional lemma on the actual angular label
+spaces. For a real, conjugation-compatible Fourier Gram Q with labels
+-n,...,n and e0 its constant label, set H=1_[u,infinity)(Q). If
+
+   m_Q := Q_00-sum_(k!=0)|Q_k0|-sqrt(2n+1)u > 0,               (7)
+
+then the angular polynomial h_Q=Q H e0 is real and strictly positive
+on the entire circle. Indeed Qe0 is bounded below pointwise by the
+first two terms, and ||Q(1-H)e0||_2<=u. Fourier evaluation costs at
+most sqrt(2n+1). This proves (7) without computing H or an eigenvector.
+
+The actual interval matrices certify (7), with the ORIGINAL u:
+
+ Null even block: Q_00-sum_(k!=0)|Q_k0| > 9.5506465133909158e-5,
+                 sqrt(69)u < 1.787301e-8,
+                 m_A > 9.5488592125084552e-5.
+ Alternative:     Q_00-sum_(k!=0)|Q_k0| > 9.4446879558771526e-5,
+                 sqrt(135)u = 2.5e-8,
+                 m_C > 9.4421879558771526e-5.
+
+Thus h_A=A H0 e0 and h_C=C H1 e0 are strictly positive real angular
+polynomials in the complementary high spectral spaces. Since u>p,
+they also lie in the original above-ridge spaces.
+
+For any nonzero real matrix S=L0 S L1, its real angular kernel K_S
+has, for each fixed right angle, the exact zero positive moment
+
+              integral h_A(theta) K_S(theta,phi) dtheta/(2pi)=0.
+
+This is simply h_A* S=0 by spectral orthogonality. A continuous
+nonnegative kernel with this identity and h_A>0 would vanish
+identically. Likewise a nonpositive kernel would vanish. Therefore
+K_S takes both signs. The same zero moment holds on the right with
+h_C. Reality is supplied by conjugate Fourier labels and the original
+real word-space maps; it does not assume that individual complex
+matrix entries are real.
+
+Apply the lemma to S=L0 D_G L1, which is nonzero by (6). For EVERY
+t>0 the matrix
+
+  X_t=sqrt(t)(A+tI)^(-1/2) L0 D_G L1 (C+tI)^(-1/2)
+
+is real, nonzero and has those same two low spectral ranges. Thus
+its real angular kernel also takes both signs, for EVERY t>0.
+The same applies to the unweighted source and the smaller J window.
+This proves the claimed actual obstruction to (PC) at a source-bearing
+scale, with both original projections retained.
+
+The source energy in the certified J subwindow consequently satisfies
+the quantitative all-scale lower bound
+
+  W_t(E0 D_G E1) > 10^(-54) t/(b+t)^2  for EVERY t>0.            (8)
+
+In particular at t=b=2*10^(-9), it exceeds 1.25*10^(-46). The
+inequality follows from lambda,mu<b in that exact window. This is
+a finite positive energy bound, not a slower asymptotic exponent.
+
+For a finite all-scale upper bound at this clock, Proposition 116.3
+and (2), or just W_t(D_B)<=B_T^2/p_lo, give
+
+ W_t(L0 D_G L1) <=2 W_t(L0 D L1)+2 W_t(L0 D_B L1)
+                <7.087*10^(-15),  p<=t<=1.
+
+It uses the already proved CONTINUOUS section-116 bound, not any
+new sampled inverse or extrapolation.
+
+6. Analytic persistence of the sign mechanism; exact endpoint scope
+
+There is a useful large-T version of the positive high-space witness,
+independent of this clock. For the same one-block closed/even family,
+the full uncompressed self kernel is nonnegative at real angles. In
+an angle arc of radius c/sqrt(T) around the diagonal it is bounded
+below by a positive constant uniformly in the center: the entrywise
+geometric/arithmetic mean bound from section 87, the original endpoint
+mass and Proposition 90.2 give this directly. For the null even block,
+its positive same-orientation half already gives the bound. Hence
+the angular function Q_full e0 is >=c'/sqrt(T) everywhere.
+
+The original central/extreme synthesis deletion has Hilbert-Schmidt
+norm O(poly(T)exp(-Gamma T/2)), Gamma>E, by sections 93-94. Product
+telescoping transfers Q_full e0 to the original central Qe0 in L2
+with that error. Both are finite Fourier polynomials of degree O(T),
+so evaluation costs O(sqrt(T)). The uniform positive lower bound
+therefore survives. Finally
+
+      ||Q(1-H_u)e0||_infinity <=sqrt(dim Q)u=O(T^(-1)),
+
+while the positive lower bound is c'/sqrt(T). Thus QH_u e0 is
+strictly positive for every sufficiently large even T. On ANY actual
+source-bearing low/low rectangle at such a T, the same sign argument
+holds for every t>0. This does not assert that source-bearing low/low
+rectangles exist for infinitely many T; that separate claim has not
+been proved here. The numerical certificate independently verifies
+the sufficient inequality (7) at its stated clock.
+
+The exact permutation identity in section 116 transports the matrices,
+the original symmetric central cutoffs, the even mask and the entire
+witness-plane family from (0,0) to each (v,v). Haar angle shifts and
+orientation exchange are unitaries. Hence the finite obstruction and
+all stated bounds hold at ALL THREE actual closed endpoints. The new
+obstruction does not assert the analogous reduction at ordered open
+endpoints, where reversal exchanges endpoint sectors. Section 116's
+original nine-endpoint POVM certificate is unchanged.
+
+7. Antecedents, remaining exponent, verification and custody
+
+The primary source search read sections 98-100, 110-111 and 114-116
+and checked the relevant ancestors: base sections 19-20, 43, 55 and
+61; continuation-I sections 87-94, with the normalized-column and
+moment limitations in 109-110. Sections 112-113 concern a different
+experiment and are not used. The sibling mps-deep-pro/answer.txt was
+read as advisory. It does not supply a proof of a positive conditioned
+law or a deep-band source mass, and none is attributed to it.
+
+Credited inputs are the original transfer, POVM and physical weights;
+the witness-plane/parity positivity and bad-source bound of section
+100; the exact orientation reduction; the analytic deletion; and
+section 116's kernel/alias/parity bounds and all-scale finite upper
+bound. The rational window certificate, the actual good low/low
+source-bearing margin and the strictly positive complementary
+high-space witnesses give the new concrete counterexample to (PC).
+The general sign lemma is an elementary orthogonality argument.
+No external literature-priority or independent-review claim is made.
+
+The unresolved asymptotic quantity is still
+
+  sup_(p<=t<=1) W_t(L0 D_G L1) <= exp(-ET+o(T)),
+
+with ONE remainder uniform in t on the one-block even-T sequence.
+Equations (2)-(3) show that estimating the good source is the only
+remaining weighted issue on this sector. The new finite lower and
+upper bounds determine no growing-T rate. Signed Loewner domination,
+an actual source-sensitive spectral estimate, or a genuine slower
+infinite physical subsequence remains necessary to settle that rate.
+The general all-sector, all-sparse-supply and other-contrast questions
+retain their original quantifiers. No asymptotic physical violation
+of (61.5), solved pair exponent, Lean proof or official acceptance
+is claimed.
+
+All worker artifacts are in this assigned persistent mps-good-pattern
+directory. The successful full numerical replay took about 49 seconds
+with one computational thread. Its source hashes, raw outward
+enclosures, exact kernel-code hash and script hash are in
+low-band-certificate.json; low-band-run.log records the actual run.
+The execution tool reported exit code zero for the successful replay.
+The script and credited kernel implementation are sufficient for
+replay with the existing python-flint 0.6.0. The implementation is
+reused and explicitly credited, not presented as an independent
+kernel verification. No repository file was changed; no build,
+worktree, network operation, extra agent, download or temporary tree
+was created. The durable proof, script, certificate and run log are
+retained as the deliverable. The thinking envelope is separately
+published atomically in the runner's assigned attempt directory.
