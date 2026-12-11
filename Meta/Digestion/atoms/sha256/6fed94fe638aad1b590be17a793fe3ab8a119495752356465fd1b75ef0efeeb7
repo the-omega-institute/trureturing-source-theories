@@ -1,0 +1,75 @@
+**Theorem 1155.2 (Actual-mass bound, pure slack, and near-pure arrays).**
+Under the preceding hypotheses,
+
+$$
+\begin{aligned}
+e^2&\le4c_L\delta_G+2\min(4\delta_B,\epsilon+\beta_B)\\
+&\le4c_L\delta_G+
+ \min\{8\delta_B,\,2[\epsilon+(\sqrt\epsilon+\sqrt{2\delta_B})^2]\},\\
+\beta_B&\le(\sqrt\epsilon+\sqrt{2\delta_B})^2.
+\end{aligned}
+\tag{1155.4}
+$$
+
+At $L=1$ the first bound is strictly below $6\Delta$ whenever
+$6\delta_B>2(\epsilon+\beta_B)$. A sufficient charge-only condition
+is $\delta_B>0$ and
+$\epsilon<((3-2\sqrt2)/2)\delta_B$. If $\tau$ is pure, take
+$G=\operatorname{supp}\tau$. Then $L=1$, $\epsilon=0$, and
+
+$$
+e^2\le6\Delta-6\delta_B+2\beta_B
+ \le6\Delta-2\delta_B.
+\tag{1155.5}
+$$
+
+Thus the slack is strict when $\delta_B>0$, including coherent
+references. In every case retain the minimum with the prior $6\Delta$.
+If $\lambda_{\max}(\tau)=1-\epsilon$, take a one-dimensional top
+eigenspace $G$ and $L=1/(1-\epsilon)$. Then
+
+$$
+e^2\le\left(6+\frac{2\epsilon}{2-\epsilon}\right)\Delta
+ -2\delta_B+4\epsilon+4\sqrt{2\epsilon\delta_B}.
+\tag{1155.6}
+$$
+
+For arrays with positive $\Delta$, $\epsilon\to0$,
+$\epsilon=o(\Delta)$, and $\delta_B/\Delta\to s>0$, this yields
+$\limsup e^2/\Delta\le6-2s$, with no retained spectral-gap floor.
+
+Proof. Purify $p$ once and apply each $V_j,W_j$. For a zero-source
+sector use zero and any purification of $Y_j$. Attach orthogonal
+ancillary sector labels and trace them away. The resulting vectors
+$u_T,v_T$ purify $\rho_T,Y_T$ even when distinct $Y_j$ overlap, and
+have squared norms $m_T,\beta_T$ and squared difference $h_T$.
+For $z_T=\langle u_T,v_T\rangle$, $a_T=m_T+\beta_T$, contraction
+of the unnormalized rank-two pure-state difference gives
+
+$$
+e_T^2\le a_T^2-4|z_T|^2\le2a_Th_T-h_T^2\le2a_Th_T,
+\quad e_T\le a_T,\quad
+\sqrt{\beta_T}\le\sqrt{m_T}+\sqrt{h_T}.
+\tag{1155.7}
+$$
+
+These hold for zero masses as well. With $a_G+a_B=2$, weighted Cauchy
+and $e\le e_G+e_B$ give
+$e^2\le4h_G+2\min(2h_B,a_B)$. Insert (1155.2) and $m_B=\epsilon$
+to prove (1155.4). Its mass branch also gives
+
+$$
+e^2-4c_L\Delta
+ \le(4-4c_L)\delta_B+4\epsilon+4\sqrt{2\epsilon\delta_B}
+ \le4\epsilon+4\sqrt{2\epsilon\delta_B}-2\delta_B
+ =8\epsilon-2(\sqrt{\delta_B}-\sqrt{2\epsilon})^2.
+$$
+
+Here $c_L\ge3/2$. The positive root of $4t+4\sqrt{2t}-2=0$ is
+$t=(3-2\sqrt2)/2$. For pure $\tau$, $M_G=\sigma$ and its spectrum
+is at most one, giving (1155.5). For a top eigenvector,
+$M_G=\sigma/(1-\epsilon)$, so the ceiling is automatic.
+Now $4c_L=6+2\epsilon/(2-\epsilon)$ proves (1155.6). Dividing by
+$\Delta$ proves the array statement; in particular
+$\sqrt{\epsilon\delta_B}/\Delta\to0$. $\square$
+

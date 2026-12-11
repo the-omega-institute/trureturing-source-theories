@@ -1,0 +1,64 @@
+Independent publication audit: ordinary Petz sector charges, 2026-12-11.
+Fixed review baseline: 128731aaafb1d3cf8100a0767498d4d5475dc534,
+trureturing-source-theories. Review used local pinned manuscript bytes and
+GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0, not historical traversal.
+
+Verdict: the supplied proof is mathematically sound. No unresolved mathematical
+gap prevents publication. The accepted append expands two delicate points:
+(1) singular log expressions are paired scalar expressions; at the zero atom the
+only divergent term is -log(eta) Tr(p A0)=0, so pointwise PSD inequalities pass
+to the finite scalar limit; no finite log matrix on the kernel is claimed;
+(2) a trace upper bound is a lower bound on optimal equal-prior Helstrom risk,
+while an observable projection gives an attainable upper bound on optimal risk.
+The output projection applies only when sigma reduces the environmental split.
+
+Checked independently:
+* Wj Kraus factors are sqrt(sigma)(Q^(-1/2) tensor |f>), so rho_j,Y_j are the
+actual two positive contributions even if sigma has cross-sector coherence.
+Q_j is their input-sector reference moment, not a postmeasurement marginal.
+* The affine interpolation term is essential when the first moment is Q_j,
+not m_j Q. The derivative uses the log divided difference and its diagonal
+limit. The Schur Gram is positive and charges sum exactly to the TRUE loss.
+* Unsupported source sectors have h_j=beta_j; the normalized logarithmic-mean
+Gram gives beta_j<=c(Q)delta_j<=2delta_j, including repeated nodes.
+* Direct-sum ancillary labels purify positive operator sums without requiring
+orthogonal output support. Weighted Cauchy gives
+ e^2<=4h_G+2 min(2h_B,epsilon+beta_B).
+* Pure tau gives M_G=sigma<=I and e^2<=6Delta-6delta_B+2beta_B
+ <=6Delta-2delta_B. Strict slack requires delta_B>0. No strict gap is claimed
+at delta_B=0. Keep the older global six in all other parameter regimes.
+* Top eigenvector gives L=1/(1-epsilon) and 4c_L=6+2epsilon/(2-epsilon).
+The charge-dependent near-pure limit is valid without a retained gap floor.
+* Tensor expansion differences are positive even for noncommuting summands.
+The G purification overlap tensorizes as z^n, so its modulus, rather than a
+presumed real overlap, gives the asserted Helstrom upper trace bound.
+* Only in the reducing case is G^tensor n an actual output sector. Its two
+probabilities give 2|m^n-nu^n| and risk (1-|m^n-nu^n|)/2. For pure tau the
+additive mass decomposition is exact. The reappend family attains the g=0
+limit with exact risk (1-beta)^n/2, delta_B=beta and
+ delta_G=-log(1-beta)-beta=beta^2/2+O(beta^3).
+
+Exact antecedents inspected at the fixed pin:
+XXII 1151.1/1151.2: exact inverse Gram profile, interpolation and Kraus bridge.
+XXII 1152.1/1152.2: physical comparison and general spectral ceiling c_L.
+XV 976.2, (976.22): good/bad environmental columns and actual amplitude masses
+under its prescribed-environmental-marginal setup. This is a close antecedent
+but does not state the present affine subnormalized sector charge allocation.
+XV 980.1, 980.3: global sharp product-source qubit trace six, including an
+arbitrary source environment and coherent joint reference; full credit retained.
+XXII 1151.4: normalized fidelity tensorization and common receiver risks.
+XIX 1098.2; XX (1122.16): unnormalized rank-two Helstrom formula and actual
+flag-conditioned tests. These formulas and elementary reappend testing are
+not claimed new. X 772.2 concerns pure-environment trace-and-reappend examples,
+not the arbitrary coherent-reference sector-charge theorem.
+Searches of the pinned Petz manuscript family for sector charges,
+subnormalized moments, actual masses, pure-environment and Kraus-sector terms
+found no exact antecedent to the combined refinement. This is a repository
+comparison, not an exhaustive external literature-priority determination.
+The ingredients from Petz/Jensen, Frechet log calculus, Schur products,
+purification and Helstrom are standard. The contribution is repo-derived.
+
+The root research author supplied ../petz/proof.txt. This publication owner
+independently derived the foregoing audit and exact checker. No oracle,
+additional agent/referee, Lean/kernel acceptance or frozen coverage is claimed.
+General correlated-source C(2) remains outside scope.

@@ -1,0 +1,14 @@
+{
+  "review_baseline": "128731aaafb1d3cf8100a0767498d4d5475dc534",
+  "publication_base": "128731aaafb1d3cf8100a0767498d4d5475dc534",
+  "source_proof": "root research author; ../petz/proof.txt, unchanged",
+  "audit_and_replay": "independent publication owner; exact finite replay, analytic universal proof in manuscript",
+  "antecedents": "XV 976.2/980.1/980.3; XIX 1098.2; XX 1122.16; XXII 1151-1152",
+  "scope": "sector charges and actual masses; no new global trace six, no general C(2), no Lean acceptance",
+  "files": {
+    "audit.txt": "a0e5cb95bd5459acf46016951be405a4c6f09306f32f4bbb85b970fd146e1ddb",
+    "exact_replay.py": "6d9ac7cc58e2f4a34ed513b6048f5106537fcae9b45213a45884c7898fc695ef",
+    "exact-output.json": "09b55b6285b698e6ec9462f99468acc95da27edb5ad3befa9c0e23dc2a0ba9cf",
+    "proof.txt": "ed37c7ac659f2fdadb17a8edfb656abf4e02baab7707c4ac063ff636c6018516"
+  }
+}

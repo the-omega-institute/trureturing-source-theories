@@ -1,0 +1,15 @@
+{
+  "exact_checks": {
+    "actual_reducing_projection_risk_and_rare_flag_limit": 4,
+    "coherent_kraus_split_both_moments_actual_return_and_loss_sum": true,
+    "complex_noncommuting_source_and_unsupported_sector": true,
+    "near_pure_and_strict_charge_threshold_algebra": true,
+    "noncommuting_sector_first_moment_actual_kraus_identity": true,
+    "rational_log_enclosures_charge_and_amplitude_inequalities": true,
+    "resolvent_interpolation_tangent_and_affine_term": true,
+    "singular_log_endpoint_nonzero_zero_atom_annihilates_source": true,
+    "unnormalized_complex_overlap_and_tensor_helstrom_discriminant": 4
+  },
+  "method": "symbolic identities, rational log enclosures; no floating-point acceptance",
+  "status": "PASS"
+}

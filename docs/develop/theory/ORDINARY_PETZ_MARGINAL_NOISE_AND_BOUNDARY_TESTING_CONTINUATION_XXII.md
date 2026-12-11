@@ -1177,3 +1177,336 @@ This append does not complete request #1751's Lean formalization and
 asserts no Lean/kernel verification or frozen coverage.
 
 ## 追加锚（本行以下为增补区）
+
+## 1155. Source-sector charges and actual-mass refinement with coherent references
+
+The antecedent audit for this append is fixed at Theory
+`128731aaafb1d3cf8100a0767498d4d5475dc534`. Earlier source and atom
+bytes are preserved. All spaces are finite dimensional, logarithms are
+natural, trace norms are full, and $F$ denotes root fidelity.
+XV Theorem 980.1 and Corollary 980.3 already give the global sharp
+product-source qubit trace coefficient six. This append allocates the
+true loss to Kraus input sectors and retains their actual return masses;
+it does not claim that earlier global theorem or general $C(2)$.
+
+Let $R$ be a qubit, $\rho=p\otimes\tau$, and let $\sigma$ be any joint
+density with $D(\rho\Vert\sigma)<\infty$. Write
+
+$$
+Q=\operatorname{Tr}_E\sigma,\quad
+\Delta=D(\rho\Vert\sigma)-D(p\Vert Q),\quad
+Y=\sqrt\sigma(Q^{-1/2}pQ^{-1/2}\otimes I_E)\sqrt\sigma,\quad
+e=\|\rho-Y\|_1.
+$$
+
+All retained operators below act on $\operatorname{supp}Q$. Positivity
+puts $\sigma$ in $\operatorname{supp}Q\otimes E$ and finite entropy puts
+$p$ in $\operatorname{supp}Q$, so $Q>0$ on this domain. Let
+$E=G\oplus B$ reduce $\tau$, with $G\subseteq\operatorname{supp}\tau$;
+empty $G$ is allowed. Set $\epsilon=\operatorname{Tr}\tau_B$ and, for
+$T=G,B$, define the positive contributions
+
+$$
+\rho_T=p\otimes\tau_T,\qquad
+Y_T=\sqrt\sigma(Q^{-1/2}pQ^{-1/2}\otimes P_T)\sqrt\sigma,\qquad
+\beta_T=\operatorname{Tr}Y_T.
+$$
+
+They sum to $\rho,Y$ respectively, without any assumption that $\sigma$
+reduces $G\oplus B$. These are input Kraus sectors, not presumed output
+blocks. Suppose the compressed measure $A_G$ in the next lemma is
+supported in $[0,L]$, $L\ge1$; the requirement is vacuous for empty $G$.
+Put $c_L=(2L+1)/(L+1)$.
+
+**Lemma 1155.1 (Actual Kraus sectors and nonnegative affine log charges).**
+Split $B$ into $B\cap\operatorname{supp}\tau$ and $B\cap\ker\tau$.
+For each nonempty positive-source sector $j$, let
+$m_j=\operatorname{Tr}\tau_j$, $Q_j=\operatorname{Tr}_E(P_j\sigma P_j)$
+(with environmental projections understood), and on
+$R\otimes E\otimes\overline{j}$ set
+
+$$
+M_j=\sigma\otimes(\tau_j^T)^{-1},\quad
+V_jv=v\otimes|\sqrt{\tau_j}\rangle,\quad
+W_j=\sqrt{M_j}V_jQ^{-1/2},\quad A_j(dx)=V_j^*1_{M_j}(dx)V_j.
+$$
+
+Let $\mathcal L_Q=D\log(Q)$ be the Fréchet derivative and define
+
+$$
+\delta_j=\operatorname{Tr}p\{m_j\log Q+
+ \mathcal L_Q(Q_j-m_jQ)\}
+ -\int_{x>0}\log x\,\operatorname{Tr}(pA_j(dx)),\qquad
+h_j=\operatorname{Tr}p(V_j-W_j)^*(V_j-W_j).
+\tag{1155.1}
+$$
+
+On the zero-source sector use $\delta_j=\operatorname{Tr}p\mathcal L_Q(Q_j)$
+and $h_j=\beta_j=\operatorname{Tr}Y_j$. These are finite nonnegative
+charges, their sum is $\Delta$, and, on grouping the bad sectors,
+
+$$
+h_G\le c_L\delta_G,\qquad h_B\le2\delta_B,\qquad
+\delta_G+\delta_B=\Delta.
+\tag{1155.2}
+$$
+
+Proof. In an eigenbasis of $\tau_j$, direct contraction gives
+$V_j^*V_j=m_jI$, $V_j^*M_jV_j=Q_j$, and
+$W_j^*W_j=Q^{-1/2}Q_jQ^{-1/2}$. Cancellation of the ancillary inverse
+square root gives Kraus columns
+$\sqrt\sigma(Q^{-1/2}\otimes|f\rangle)$, one for each basis vector
+$f$ of $j$. Hence tracing the ancillary space from $V_jpV_j^*$ and
+$W_jpW_j^*$ gives exactly $\rho_j,Y_j$. This calculation inserts
+$P_j$ between the two square roots; it never moves it through
+$\sqrt\sigma$. In particular $\sum m_j=\sum\beta_j=1$.
+
+The logarithmic integral is
+$\operatorname{Tr}(\rho_j\log\sigma)-\operatorname{Tr}(\tau_j\log\tau_j)$,
+using the logarithm of the commuting tensor factors on their support.
+It is finite: $0\preceq\rho_j\preceq\rho$ and finite relative entropy
+imply $\operatorname{supp}\rho_j\subseteq\operatorname{supp}\sigma$.
+Equivalently $\operatorname{Tr}(pA_j(\{0\}))=0$. Summing (1155.1),
+using $\sum Q_j=Q$ and $\mathcal L_Q(Q)=I$, gives precisely $\Delta$;
+the two $\operatorname{Tr}p\log p$ terms in the loss cancel.
+
+Here is the affine comparison, including repeated nodes and the singular
+endpoint. Diagonalize $Q$ with positive eigenvalues $q_i$. Its logarithmic
+derivative multiplies entry $(i,k)$ by
+$(\log q_i-\log q_k)/(q_i-q_k)$, with value $1/q_i$ at equal nodes.
+For $x>0$ write $L_{ik}(x)$ for the linear interpolant of $\log$ at
+$q_i,q_k$, or its tangent at equality, and let $B_x,\ell(x)$ be as
+in Lemma 1151.1. The resolvent remainder there gives exactly
+
+$$
+L_{ik}(x)-\log x=(x-q_i)(x-q_k)(B_x)_{ik}.
+\tag{1155.3}
+$$
+
+The matrix on the right is a positive Gram. Its Schur product with
+$A_j(dx)$ is positive. The two moments $\int A_j=m_jI$ and
+$\int xA_j=Q_j$ identify its integral paired against $p$ with
+(1155.1), including the affine derivative term. Likewise the amplitude
+integrand is $A_{j,ik}(dx)(1-\sqrt{x/q_i})(1-\sqrt{x/q_k})$.
+Lemma 1151.1 gives $h_j\le c(Q)\delta_j$ with $c(Q)\le2$, and
+Lemma 1152.2 gives $h_G\le c_L\delta_G$ under its measure ceiling.
+When the retained support has dimension one the scalar coefficient one
+suffices. Equal eigenvalues are combined as in §1151.
+
+At a zero spectral atom $A_0$, apply these pointwise comparisons with
+$x=\eta>0$ and let $\eta\downarrow0$. The divergent part in the paired
+charge is exactly $-\log\eta\operatorname{Tr}(pA_0)=0$. The interpolant
+part and amplitude part have finite limits, giving exactly (1155.1)
+and $\operatorname{Tr}(pA_0)=0$ for that amplitude atom. This proves
+nonnegativity and the comparison at the endpoint. A finite matrix
+$\log M_j$ on its kernel is not asserted or needed.
+
+For a zero-source sector, $\mathcal L_Q(Q_j)\succeq0$ by its resolvent
+integral. Its multiplier is $G_{ik}/\sqrt{q_iq_k}$, where
+$G_{ik}=t/\sinh t$, $t=(\log q_i-\log q_k)/2$, including value one
+at coincidence. The exact profile inequality
+$c(Q)G-\mathbf1\mathbf1^T\succeq0$, Schur multiplied by
+$Q^{-1/2}Q_jQ^{-1/2}\succeq0$ and paired with $p$, gives
+$\beta_j\le c(Q)\delta_j\le2\delta_j$. Summing the bad components
+proves (1155.2). $\square$
+
+**Theorem 1155.2 (Actual-mass bound, pure slack, and near-pure arrays).**
+Under the preceding hypotheses,
+
+$$
+\begin{aligned}
+e^2&\le4c_L\delta_G+2\min(4\delta_B,\epsilon+\beta_B)\\
+&\le4c_L\delta_G+
+ \min\{8\delta_B,\,2[\epsilon+(\sqrt\epsilon+\sqrt{2\delta_B})^2]\},\\
+\beta_B&\le(\sqrt\epsilon+\sqrt{2\delta_B})^2.
+\end{aligned}
+\tag{1155.4}
+$$
+
+At $L=1$ the first bound is strictly below $6\Delta$ whenever
+$6\delta_B>2(\epsilon+\beta_B)$. A sufficient charge-only condition
+is $\delta_B>0$ and
+$\epsilon<((3-2\sqrt2)/2)\delta_B$. If $\tau$ is pure, take
+$G=\operatorname{supp}\tau$. Then $L=1$, $\epsilon=0$, and
+
+$$
+e^2\le6\Delta-6\delta_B+2\beta_B
+ \le6\Delta-2\delta_B.
+\tag{1155.5}
+$$
+
+Thus the slack is strict when $\delta_B>0$, including coherent
+references. In every case retain the minimum with the prior $6\Delta$.
+If $\lambda_{\max}(\tau)=1-\epsilon$, take a one-dimensional top
+eigenspace $G$ and $L=1/(1-\epsilon)$. Then
+
+$$
+e^2\le\left(6+\frac{2\epsilon}{2-\epsilon}\right)\Delta
+ -2\delta_B+4\epsilon+4\sqrt{2\epsilon\delta_B}.
+\tag{1155.6}
+$$
+
+For arrays with positive $\Delta$, $\epsilon\to0$,
+$\epsilon=o(\Delta)$, and $\delta_B/\Delta\to s>0$, this yields
+$\limsup e^2/\Delta\le6-2s$, with no retained spectral-gap floor.
+
+Proof. Purify $p$ once and apply each $V_j,W_j$. For a zero-source
+sector use zero and any purification of $Y_j$. Attach orthogonal
+ancillary sector labels and trace them away. The resulting vectors
+$u_T,v_T$ purify $\rho_T,Y_T$ even when distinct $Y_j$ overlap, and
+have squared norms $m_T,\beta_T$ and squared difference $h_T$.
+For $z_T=\langle u_T,v_T\rangle$, $a_T=m_T+\beta_T$, contraction
+of the unnormalized rank-two pure-state difference gives
+
+$$
+e_T^2\le a_T^2-4|z_T|^2\le2a_Th_T-h_T^2\le2a_Th_T,
+\quad e_T\le a_T,\quad
+\sqrt{\beta_T}\le\sqrt{m_T}+\sqrt{h_T}.
+\tag{1155.7}
+$$
+
+These hold for zero masses as well. With $a_G+a_B=2$, weighted Cauchy
+and $e\le e_G+e_B$ give
+$e^2\le4h_G+2\min(2h_B,a_B)$. Insert (1155.2) and $m_B=\epsilon$
+to prove (1155.4). Its mass branch also gives
+
+$$
+e^2-4c_L\Delta
+ \le(4-4c_L)\delta_B+4\epsilon+4\sqrt{2\epsilon\delta_B}
+ \le4\epsilon+4\sqrt{2\epsilon\delta_B}-2\delta_B
+ =8\epsilon-2(\sqrt{\delta_B}-\sqrt{2\epsilon})^2.
+$$
+
+Here $c_L\ge3/2$. The positive root of $4t+4\sqrt{2t}-2=0$ is
+$t=(3-2\sqrt2)/2$. For pure $\tau$, $M_G=\sigma$ and its spectrum
+is at most one, giving (1155.5). For a top eigenvector,
+$M_G=\sigma/(1-\epsilon)$, so the ceiling is automatic.
+Now $4c_L=6+2\epsilon/(2-\epsilon)$ proves (1155.6). Dividing by
+$\Delta$ proves the array statement; in particular
+$\sqrt{\epsilon\delta_B}/\Delta\to0$. $\square$
+
+**Proposition 1155.3 (Tensor Helstrom bound and an observable reducing case).**
+Put $m=1-\epsilon$, $\nu=1-\beta_B$. For every integer $n\ge1$,
+
+$$
+\begin{aligned}
+e_n:=\|\rho^{\otimes n}-Y^{\otimes n}\|_1&\le U_n,\\
+U_n&=2-m^n-\nu^n+
+\sqrt{(m^n+\nu^n)^2-4\left(\frac{(m+\nu-c_L\delta_G)_+}{2}\right)^{2n}}.
+\end{aligned}
+\tag{1155.8}
+$$
+
+In particular the optimal equal-prior error satisfies
+$R_n^*=1/2-e_n/4\ge1/2-U_n/4$.
+This upper trace bound needs no environmental measurement or reduction
+of $\sigma$. If $\sigma$ also reduces $G\oplus B$, the actual projection
+onto $G^{\otimes n}$ gives
+
+$$
+e_n\ge2|m^n-\nu^n|,\qquad
+R_n^*\le R_{n,\mathrm{proj}}=\frac{1-|m^n-\nu^n|}{2},
+\tag{1155.9}
+$$
+
+where the decision direction is chosen according to the sign of
+$m^n-\nu^n$. In this reducing case with $\epsilon=0$,
+
+$$
+e_n=1-\nu^n+\|\rho_G^{\otimes n}-Y_G^{\otimes n}\|_1.
+\tag{1155.10}
+$$
+
+If also $L=1$, $n\beta_B\to b$ and $n\delta_G\to g$ are finite,
+then $\liminf e_n\ge2(1-e^{-b})$ and
+
+$$
+\limsup e_n\le1-e^{-b}+
+\sqrt{(1+e^{-b})^2-4e^{-b-3g/2}}.
+\tag{1155.11}
+$$
+
+The bounds agree at $g=0$, so $R_n^*\to e^{-b}/2$ there.
+
+Proof. Tensor expansion of a sum of positive operators shows that
+$\rho^{\otimes n}-\rho_G^{\otimes n}$ and
+$Y^{\otimes n}-Y_G^{\otimes n}$ are positive, with traces
+$1-m^n$ and $1-\nu^n$. Tensor the $G$ purifications from (1155.7).
+Their overlap is $z_G^n$ and
+$\operatorname{Re}z_G=(m+\nu-h_G)/2\ge(m+\nu-c_L\delta_G)/2$.
+The pure-state norm formula, contraction and triangle inequality give
+(1155.8). Its radicand is nonnegative because the overlap lower bound
+is at most $|z_G|\le\sqrt{m\nu}$. The standard Helstrom identity gives
+the stated lower bound on optimal risk.
+
+Under reduction, $Y_G,Y_B$ really are supported on the observable
+$G,B$ output blocks. The two-outcome projection has source and return
+probabilities $m^n,\nu^n$. Its classical full trace difference is
+$2|m^n-\nu^n|$, and its optimal binary decision risk is (1155.9).
+This is an attainable upper bound on optimal risk, distinct from the
+lower risk bound following (1155.8). Without reduction, Kraus sector
+labels alone do not supply this measurement. At $\epsilon=0$ every
+block with a $B$ outcome has zero source and positive returned mass;
+norm additivity proves (1155.10). Finally $\nu^n\to e^{-b}$ and
+$[(1+\nu-(3/2)\delta_G)/2]^{2n}\to e^{-b-3g/2}$, giving (1155.11).
+
+For actual attainment, let $\tau$ be pure on $G$, let $\omega$ be any
+density on $B$, and take
+$\sigma=(1-\beta)Q\otimes\tau+\beta Q\otimes\omega$, $0<\beta<1$.
+Its actual marginal is $Q$ and $Y_G=(1-\beta)\rho$,
+$\delta_B=\beta$, $\delta_G=-\log(1-\beta)-\beta$.
+The projection is optimal since the difference is positive on
+$G^{\otimes n}$ and negative on its complement. Exactly
+$e_n=2[1-(1-\beta)^n]$ and $R_n^*=(1-\beta)^n/2$.
+For $\beta=b/n$, $n\delta_G\to0$ and the risk tends to $e^{-b}/2$.
+The case $b=0$ follows by the zero-perturbation limit. $\square$
+
+### 1155.1. Antecedents, authorship, replay, and scope
+
+The supplied root [proof](../../../replay/petz-sector-1155/proof.txt)
+is preserved byte for byte. The publication auditor independently checked
+the Kraus contraction, affine remainder, singular pairing, mass Cauchy
+step, and tensor and observable calculations, and wrote the
+[exact replay](../../../replay/petz-sector-1155/exact_replay.py).
+Run `python3 -B exact_replay.py` with assertions enabled, Python 3 and
+SymPy 1.14.0. Its deterministic [output](../../../replay/petz-sector-1155/exact-output.json)
+checks the resolvent identity and tangent, a rational coherent reference
+with complex noncommuting source, both Kraus moments and actual return,
+charge summation, supported and unsupported charges using rational log
+enclosures, a nonzero singular zero atom annihilating the source,
+near-pure coefficient and threshold algebra, complex tensor overlaps
+through four copies, and the actual reducing projection and rare-flag
+risk. Universal matrix inequalities and limits are proved above rather
+than inferred from these finite checks. The [audit](../../../replay/petz-sector-1155/audit.txt)
+and [provenance](../../../replay/petz-sector-1155/provenance.json) give the
+fixed-source comparison and exact input hashes.
+
+At the fixed pin, XXII §§1151–1152 already give the physical Kraus
+compression, exact profile/logarithmic-mean Gram, divided differences,
+support limits, and the ceiling coefficient $c_L$. XV Theorem 976.2,
+especially (976.22), already retains good/bad environmental columns and
+actual amplitude masses under its prescribed-environmental-marginal
+hypotheses. It is an antecedent to sector improvements, not the present
+subnormalized affine charge identity for arbitrary coherent references.
+XV Theorem 980.1 and Corollary 980.3 retain credit for the global sharp
+trace six, including a source environment different from the reference's.
+XXII Corollary 1151.4 already tensorizes normalized fidelity bounds.
+XIX Theorem 1098.2 and XX (1122.16) already give the subnormalized
+rank-two Helstrom formula and physical flag measurements. Purification,
+Schur products, the Fréchet derivative of log, and Helstrom's identity
+are standard ingredients. No exact antecedent to the charge allocation
+and actual-mass combination (1155.1)–(1155.6) was found in the pinned
+Petz manuscripts; this is `repo-derived`, with no exhaustive external
+novelty claim. The reducing reappend example is an elementary attainment
+example, not a claimed new testing mechanism.
+
+The root research author supplied the sector-charge proof and proposed
+bounds; the publication auditor supplied the independent audit/replay
+and the explicit endpoint and risk-direction details above. No oracle
+or additional reviewer participation is claimed. The native writing and
+intake skills are publication tools, not mathematical referees.
+This is ordinary proof-bearing Theory prose. Lean formalization remains
+pending in request #1751; no kernel acceptance or frozen coverage is
+asserted. General correlated-source $C(2)$ is outside this append.
+
+## 追加锚（本行以下为增补区）
