@@ -1,0 +1,82 @@
+**Theorem 28.2 (Closed rational balanced-speed coefficient).** Suppose
+$v_i\in\{-V,0,V\}$ with $V>0$ and both active signs present. Let $m>0$
+be the total positive density, also the total negative density by
+$\sum_i d_i=0$, and let $k\ge0$ be total stationary density divided by
+$m$. For arbitrarily many labels in each group,
+$$
+ \mathcal C(m,d)=-mV^3\frac{k(k+6)}{3(k+4)^2}.                    \tag{28.1}
+$$
+There is an attaining plan with stationary crossing mass
+$mVk/(k+4)$ in each direction.
+
+Proof. Scale radii by $V$ and masses by $mV$. Both active group
+densities are then one and speeds are $\pm1$. Put $z=1/(k+4)$,
+$a=3z$, and define on $[0,1]$
+$$
+ f(x)=\begin{cases}
+ 1-(1+k)x,&0\le x\le z,\\
+ 4z-x,&z\le x\le a,\\
+ (1-x)/(1+k),&a\le x\le1.
+ \end{cases}                                                   \tag{28.2}
+$$
+The seam values are $f(z)=a$, $f(a)=z$; $f(0)=1$, $f(1)=0$.
+Thus $f$ is a continuous decreasing involution, including $k=0$.
+
+Use negative labels only as sources and positive labels only as
+targets, with aggregate density one on $[0,1]$. Match high negative
+radii $x\in[a,1]$ to low radii $f(x)\in[0,z]$, selecting positive
+and stationary targets in proportions $1/(1+k)$ and $k/(1+k)$.
+The combined low target density is $1+k$. Transpose this matching,
+exchanging active signs: low negative and stationary sources go to
+high positive targets. Match the middle negative interval $[z,a]$
+to its reflection $4z-x$ on the positive side. Each stationary
+marginal is exactly $k\,dx$ on $[0,z]$. Split active assignments
+among labels proportionally to their densities, and use Lemma 28.1
+for stationary labels. The individual fluxes and caps hold. Every
+used arc has different labels, since active signs differ and a relay
+joins a stationary label to an active label.
+
+For a global dual, put $H'=f$ on $[0,1]$ and
+$H(2z)=2z^2$. Differentiation on each piece, the involution and
+continuity give
+$$
+ H(x)+H(f(x))=xf(x).
+$$
+Indeed on the middle interval
+$H(x)=4zx-x^2/2-4z^2$. At the remaining endpoints,
+$$
+ H(0)=-z+kz^2/2,\quad H(1)=-H(0),\quad
+ U(x)=2H(x)+x^2,\quad U(z)=0,\quad
+ L=U(1)=1+2z-kz^2\ge1.
+$$
+Extend $U(x)=L$ and $H(x)=(L-x^2)/2$ for $x\ge1$.
+The extension is continuous and concave: its derivative changes from
+$f(1)=0$ to $-1$ at $1$, a downward jump. For $0\le x\le1$,
+$y\mapsto xy-H(y)$ is minimized at $f(x)$; at $x=0,1$ the same
+conclusion follows from the one-sided derivatives. For $x\ge1$ its
+minimum occurs at $y=0$, and $H(x)\le H(1)$. Consequently
+$$
+ H(x)+H(y)\le xy,\qquad U(x)+U(y)\le(x+y)^2
+ \quad(x,y\ge0).                                               \tag{28.3}
+$$
+Also $U$ is increasing on $[0,1]$, since $U'=2(f+x)>0$ there.
+Put $u=U-L\le0$, $w=\min(U,0)\le0$ and $\lambda=L-1/2\ge1/2$.
+Give negative, positive and stationary labels flux prices
+$-\lambda,+\lambda,0$. Their source/target capacity potentials are,
+respectively, $(u,0)$, $(0,u)$ and $(w,w)$. The dual convention is
+$\alpha_i(x)+\beta_j(y)+\lambda_j-\lambda_i\le k_{ij}(x,y)$.
+Here is the full ordered group check, with $-$, $+$ and $0$ denoting
+negative, positive and stationary labels. Within-group rows apply
+only to distinct physical labels.
+
+| Arc | Dual check |
+| --- | --- |
+| $-\to+$ | $u(x)+u(y)+2\lambda=U(x)+U(y)-1\le(x+y)^2-1$ |
+| $-\to0$ | $u(x)+w(y)+\lambda=U(x)+w(y)-1/2\le(x+y)^2-1/2$ |
+| $0\to+$ | $w(x)+u(y)+\lambda=w(x)+U(y)-1/2\le(x+y)^2-1/2$ |
+| $+\to-$ | $-2\lambda\le-1\le(x+y)^2-1$ |
+| $+\to0$ | $w(y)-\lambda\le-1/2\le(x+y)^2-1/2$ |
+| $0\to-$ | $w(x)-\lambda\le-1/2\le(x+y)^2-1/2$ |
+| $-\to-$ | $u(x)\le x^2-1\le(x+y)^2-1$ |
+| $+\to+$ | $u(y)\le y^2-1\le(x+y)^2-1$ |
+| $0\to0$ | $w(x)+w(y)\le0\le(x+y)^2$ |

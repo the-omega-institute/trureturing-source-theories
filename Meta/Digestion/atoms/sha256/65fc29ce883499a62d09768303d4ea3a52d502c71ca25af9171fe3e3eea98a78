@@ -1,0 +1,12 @@
+## 28. Exact stationary relays in the original marked transport cell
+
+This continuation uses the actual cell $\mathcal C(m,d)$ of (27.1), or
+its equivalent capacity problem (27.9), at Theory revision
+`013239407c694e15684b9d12a7ef6c59b9e9e998`. Labels remain physical
+endpoint half-edges; in particular the two ends of a loop are distinct.
+The radial coordinate is thermal length. Write $v_i=d_i/m_i$.
+The capacity formulation allows every distinct-label arc, with cost
+$(x+y)^2-(v_i^2+v_j^2)/2$, aggregate marginal caps $m_i\,dx$ on each
+side, and target mass minus source mass $d_i$. Initial-interval
+compression, attainment and feasibility are those of §§27.1 and 27.3.
+

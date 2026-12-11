@@ -2579,3 +2579,278 @@ claim. All analytic steps and the exact finite comparison used above
 are supplied explicitly.
 
 ## 追加锚（本行以下为增补区）
+
+## 28. Exact stationary relays in the original marked transport cell
+
+This continuation uses the actual cell $\mathcal C(m,d)$ of (27.1), or
+its equivalent capacity problem (27.9), at Theory revision
+`013239407c694e15684b9d12a7ef6c59b9e9e998`. Labels remain physical
+endpoint half-edges; in particular the two ends of a loop are distinct.
+The radial coordinate is thermal length. Write $v_i=d_i/m_i$.
+The capacity formulation allows every distinct-label arc, with cost
+$(x+y)^2-(v_i^2+v_j^2)/2$, aggregate marginal caps $m_i\,dx$ on each
+side, and target mass minus source mass $d_i$. Initial-interval
+compression, attainment and feasibility are those of §§27.1 and 27.3.
+
+### 28.1. Aggregation and the balanced-speed value
+
+**Lemma 28.1 (Stationary aggregation).** Any finite collection of
+stationary labels, $d_i=0$, can be replaced by one stationary label
+whose density is their sum, without changing $\mathcal C$.
+
+Proof. Merge the labels and drop every arc between them. Dropped arcs
+have nonnegative cost, the combined stationary flux remains zero, and
+the combined marginal cap is the sum of the caps. Conversely lift a
+plan for the merged label by assigning each stationary endpoint to
+label $i$ with probability $m_i/\sum_{d_j=0}m_j$. Every individual
+cap and zero flux hold. No stationary-to-stationary arc is needed in
+this lift, and all surviving costs are unchanged. The two inequalities
+between infima prove equality. $\square$
+
+**Theorem 28.2 (Closed rational balanced-speed coefficient).** Suppose
+$v_i\in\{-V,0,V\}$ with $V>0$ and both active signs present. Let $m>0$
+be the total positive density, also the total negative density by
+$\sum_i d_i=0$, and let $k\ge0$ be total stationary density divided by
+$m$. For arbitrarily many labels in each group,
+$$
+ \mathcal C(m,d)=-mV^3\frac{k(k+6)}{3(k+4)^2}.                    \tag{28.1}
+$$
+There is an attaining plan with stationary crossing mass
+$mVk/(k+4)$ in each direction.
+
+Proof. Scale radii by $V$ and masses by $mV$. Both active group
+densities are then one and speeds are $\pm1$. Put $z=1/(k+4)$,
+$a=3z$, and define on $[0,1]$
+$$
+ f(x)=\begin{cases}
+ 1-(1+k)x,&0\le x\le z,\\
+ 4z-x,&z\le x\le a,\\
+ (1-x)/(1+k),&a\le x\le1.
+ \end{cases}                                                   \tag{28.2}
+$$
+The seam values are $f(z)=a$, $f(a)=z$; $f(0)=1$, $f(1)=0$.
+Thus $f$ is a continuous decreasing involution, including $k=0$.
+
+Use negative labels only as sources and positive labels only as
+targets, with aggregate density one on $[0,1]$. Match high negative
+radii $x\in[a,1]$ to low radii $f(x)\in[0,z]$, selecting positive
+and stationary targets in proportions $1/(1+k)$ and $k/(1+k)$.
+The combined low target density is $1+k$. Transpose this matching,
+exchanging active signs: low negative and stationary sources go to
+high positive targets. Match the middle negative interval $[z,a]$
+to its reflection $4z-x$ on the positive side. Each stationary
+marginal is exactly $k\,dx$ on $[0,z]$. Split active assignments
+among labels proportionally to their densities, and use Lemma 28.1
+for stationary labels. The individual fluxes and caps hold. Every
+used arc has different labels, since active signs differ and a relay
+joins a stationary label to an active label.
+
+For a global dual, put $H'=f$ on $[0,1]$ and
+$H(2z)=2z^2$. Differentiation on each piece, the involution and
+continuity give
+$$
+ H(x)+H(f(x))=xf(x).
+$$
+Indeed on the middle interval
+$H(x)=4zx-x^2/2-4z^2$. At the remaining endpoints,
+$$
+ H(0)=-z+kz^2/2,\quad H(1)=-H(0),\quad
+ U(x)=2H(x)+x^2,\quad U(z)=0,\quad
+ L=U(1)=1+2z-kz^2\ge1.
+$$
+Extend $U(x)=L$ and $H(x)=(L-x^2)/2$ for $x\ge1$.
+The extension is continuous and concave: its derivative changes from
+$f(1)=0$ to $-1$ at $1$, a downward jump. For $0\le x\le1$,
+$y\mapsto xy-H(y)$ is minimized at $f(x)$; at $x=0,1$ the same
+conclusion follows from the one-sided derivatives. For $x\ge1$ its
+minimum occurs at $y=0$, and $H(x)\le H(1)$. Consequently
+$$
+ H(x)+H(y)\le xy,\qquad U(x)+U(y)\le(x+y)^2
+ \quad(x,y\ge0).                                               \tag{28.3}
+$$
+Also $U$ is increasing on $[0,1]$, since $U'=2(f+x)>0$ there.
+Put $u=U-L\le0$, $w=\min(U,0)\le0$ and $\lambda=L-1/2\ge1/2$.
+Give negative, positive and stationary labels flux prices
+$-\lambda,+\lambda,0$. Their source/target capacity potentials are,
+respectively, $(u,0)$, $(0,u)$ and $(w,w)$. The dual convention is
+$\alpha_i(x)+\beta_j(y)+\lambda_j-\lambda_i\le k_{ij}(x,y)$.
+Here is the full ordered group check, with $-$, $+$ and $0$ denoting
+negative, positive and stationary labels. Within-group rows apply
+only to distinct physical labels.
+
+| Arc | Dual check |
+| --- | --- |
+| $-\to+$ | $u(x)+u(y)+2\lambda=U(x)+U(y)-1\le(x+y)^2-1$ |
+| $-\to0$ | $u(x)+w(y)+\lambda=U(x)+w(y)-1/2\le(x+y)^2-1/2$ |
+| $0\to+$ | $w(x)+u(y)+\lambda=w(x)+U(y)-1/2\le(x+y)^2-1/2$ |
+| $+\to-$ | $-2\lambda\le-1\le(x+y)^2-1$ |
+| $+\to0$ | $w(y)-\lambda\le-1/2\le(x+y)^2-1/2$ |
+| $0\to-$ | $w(x)-\lambda\le-1/2\le(x+y)^2-1/2$ |
+| $-\to-$ | $u(x)\le x^2-1\le(x+y)^2-1$ |
+| $+\to+$ | $u(y)\le y^2-1\le(x+y)^2-1$ |
+| $0\to0$ | $w(x)+w(y)\le0\le(x+y)^2$ |
+
+The relay rows use $w\le U$. For the same-sign rows,
+$U(x)\le x^2+L-1$: before $1$ this is $H(x)\le H(1)$;
+after $1$ it is $x^2\ge1$. These inequalities cover the unbounded
+radial domain and every unused arc. Since $U(z)=0$, the stationary
+potential is $U$ on $[0,z]$ and zero beyond. Capacity potentials
+vanish outside the saturated marginal intervals. On every used arc,
+(28.3) is an equality and the stationary radius is at most $z$.
+Integration therefore gives equality of the primal and weak dual
+bound; all dual capacity integrals are finite. The normalized primal
+value is
+$$
+ 2(k+1)\int_0^z(1-ky)^2\,dy+2z(4z)^2-1
+ =-\frac{k(k+6)}{3(k+4)^2}.
+$$
+The subtraction is exactly one, since only the two unit active
+marginals carry a speed penalty. Rescaling proves (28.1). $\square$
+
+**Corollary 28.3 (Actual zero-parameter hub in the harmonic fibre).**
+At any hub with $x_i=0$ in the original positive fibre of §25, its
+local centered cubic contribution is
+$$
+ -\frac4{27}\frac1{11}\left(\frac{4075}{3876}\right)^3
+ =-\frac{67667921875}{4323622449168}.                            \tag{28.4}
+$$
+
+Proof. Keep both design edges and both ends of the hub loop. Each
+has conductivity one, thermal length $1/2$ and density
+$c_e\ell_e/M_{\rm phys}=1/11$, with $M_{\rm phys}=11/2$.
+The original harmonic tuning is $q_a=25/76$, $q_b=-25/76$, $q_i=0$,
+$\phi(a)=0$, $\phi(b)=P=-15875/15504$, $\phi(i)=P/2$.
+The physical derivative formula of §25, or (27.11), gives outgoing
+thermal speeds $-P+q_a/12=4075/3876$ and its negative on the two
+design edges; the factor two converts physical to thermal length.
+Both loop speeds vanish. Thus $m=1/11$, $k=2$ in (28.1). This is a
+local hub value, not the sum over the whole graph. $\square$
+
+### 28.2. Unequal active speeds at high stationary density
+
+**Theorem 28.4 (First stationary-density correction).** Fix finitely
+many active labels with $m_i>0$, $d_i\ne0$, $\sum_i d_i=0$, and add
+stationary labels of total density $M$. Put
+$$
+ A=\sum_i(d_i)_+>0,\qquad S=\frac16\sum_i m_i|v_i|^3.
+$$
+Let $X,Y$ be the increasing unnormalized-mass quantiles on $[0,A]$
+of $\sum_{d_i<0}m_i\mathbf1_{[0,|v_i|]}dx$ and
+$\sum_{d_i>0}m_i\mathbf1_{[0,|v_i|]}dx$, respectively. With
+$I=\int_0^A(A-u)(X(u)+Y(u))\,du$, the actual all-arc optimum satisfies
+$$
+ \mathcal C(m,d;M)=-S+\frac{2I}{M}+O(M^{-3/2})\quad(M\to\infty).
+                                                                    \tag{28.5}
+$$
+Constants may depend on the fixed active data, including their
+nonzero speeds. For all sufficiently large $M$, a fixed $K$ gives
+the separate error bounds
+$$
+ -KM^{-3/2}\le\mathcal C+S-2I/M\le2A^3/(3M^2).                 \tag{28.6}
+$$
+
+Proof. Aggregate the stationary labels by Lemma 28.1 and compress
+marginals as in §27.3. If an active label has the two cut lengths
+$r_i,r_i+|v_i|$, its radial moments minus its speed subtraction are
+$$
+ \frac{m_i}{3}\{r_i^3+(r_i+|v_i|)^3\}
+ -\frac{m_i}{2}(2r_i+|v_i|)v_i^2
+ =-\frac{m_i|v_i|^3}{6}
+   +m_i\left(\frac23r_i^3+|v_i|r_i^2\right).                    \tag{28.7}
+$$
+Every remaining term is nonnegative: the product cost $2\int xy$
+and the stationary radial moments. Hence $\mathcal C\ge-S$.
+For an upper bound use one-way active cuts and route everything
+through the stationary label with cut length $A/M$ on both sides.
+Antitone matching of each active group to the stationary quantile
+$u/M$ has exact cost
+$$
+ -S+2I/M+2A^3/(3M^2).                                         \tag{28.8}
+$$
+This plan is feasible for all $M>0$ and lifts to every stationary
+label; in particular a minimizing plan has $\mathcal C+S=O(M^{-1})$.
+By (28.7), every active $r_i=O(M^{-1/2})$. Thus its active marginal
+supports and masses are uniformly bounded for $M\ge1$.
+
+Let $\alpha$ be the mass of all active-to-active arcs and
+$D=\sum_{\rm active}m_i$. For $\alpha>0$, the capacity bounds put at
+most $\alpha/4$ of that mass at $x\le\alpha/(4D)$ and at most
+$\alpha/4$ at $y\le\alpha/(4D)$. At least $\alpha/2$ therefore has
+both coordinates larger, so these arcs alone contribute at least
+$\alpha^3/(16D^2)$ to $2\int xy$. The bound also holds at $\alpha=0$.
+
+Let $\mu_-^M$ be the active-source marginal of arcs into the
+stationary label, and $\mu_+^M$ the active-target marginal of arcs out
+of it. In total variation norm (mass of the variation measure), each
+differs from its prescribed one-way negative or positive measure by
+at most $\alpha+2\sum_i m_i r_i$. Indeed the extra initial strips
+account for at most $2\sum_i m_i r_i$, and removing active-to-active
+arcs removes $\alpha$ mass. This comparison retains wrong-sign
+active strips rather than assuming that those arcs disappear.
+
+For the first partial marginal of mass $T$ and quantile $Q$, the
+corresponding stationary target marginal has density at most $M$.
+Its increasing quantile is at least $u/M$. The product rearrangement
+inequality gives
+$$
+ M\int xy\ge\int_0^T(T-u)Q(u)\,du.
+$$
+The same applies to the other relay direction. For a bounded
+nonnegative measure $\mu$ of mass $T$ with increasing quantile $Q_\mu$,
+$$
+ F(\mu):=\int_0^T(T-u)Q_\mu(u)\,du
+       =\frac12\int_0^\infty\mu((x,\infty))^2\,dx.             \tag{28.9}
+$$
+Layer cake integrates $T-u$ over
+$T-\mu((x,\infty))<u<T$. Endpoint choices in quantiles do not affect
+these integrals. If two measures have support in $[0,B]$ and masses
+at most $T_*$, their tail difference is bounded by their total
+variation norm, so
+$|F(\mu)-F(\nu)|\le BT_*\|\mu-\nu\|_{\rm TV}$.
+Consequently the two relay product costs together are bounded below
+by $2I/M-K(\alpha+\sum_i r_i)/M$.
+
+Keep separately the nonnegative active excess in (28.7) and the
+active-to-active product bound. With fixed $c>0$ this yields
+$$
+ \mathcal C+S\ge2I/M+c\sum_i r_i^2+c\alpha^3
+                  -K(\alpha+\sum_i r_i)/M.                    \tag{28.10}
+$$
+Completing each square costs $O(M^{-2})$.
+For $\alpha\ge0$, the minimum of $c\alpha^3-K\alpha/M$ is
+$-2K^{3/2}M^{-3/2}/(3\sqrt{3c})$. Equations (28.8) and (28.10)
+prove both sides of (28.6), hence (28.5). No finite-$M$ suppression
+of other arc types or balanced-speed assumption is used. $\square$
+
+### 28.3. Antecedents, attribution and verification scope
+
+The capacity equivalence, original thermal normalization, harmonic
+potential, endpoint fluxes and graph-level centered expansion are
+reused from §§25–27 at the pin above. In particular §27.1 already
+proves strict negativity in the presence of a stationary arm and the
+balanced active zero criterion without stationary arms. The new
+content here is the exact rational value and its all-arc continuous
+dual, its actual $x_i=0$ hub specialization, and the unequal-speed
+large-stationary-density correction with the two error bounds.
+A bounded search of current Theory manuscripts for stationary relay
+and marked cubic formulations found no other supplier for these
+formulas; this is repository-derived continuation, not a global
+literature priority claim. The dynamic/static correspondence remains
+the prior work and exact scope cited in §27.6.
+
+The ordinary proof was supplied by the separate `kron/proof.txt`
+research line. The `delivery-kron` line independently audited all
+ordered group arcs, endpoint transitions, capacities, physical tuning,
+the total-variation tail functional and both error estimates, and
+prepared this append and the [compact exact replay](../kron-stationary-relay-28/replay.py).
+Run `python3 -B docs/develop/kron-stationary-relay-28/replay.py` with
+SymPy installed. It checks symbolic rational identities for arbitrary
+$k$, the integrated primal/dual equality, exact original hub tuning,
+the tail identity on a nonuniform measure, and the algebra of the
+error minimization. The continuum inequalities and measure arguments
+are the ordinary proofs above; replay sampling and numerical
+exploration are not proof premises. No Lean verification, coverage
+or freezing is claimed. Scoped formalization remains pending at
+[request #1155](https://github.com/the-omega-institute/trureturing-requests/issues/1155).
+
+## 追加锚（本行以下为增补区）

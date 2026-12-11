@@ -1,0 +1,13 @@
+**Lemma 28.1 (Stationary aggregation).** Any finite collection of
+stationary labels, $d_i=0$, can be replaced by one stationary label
+whose density is their sum, without changing $\mathcal C$.
+
+Proof. Merge the labels and drop every arc between them. Dropped arcs
+have nonnegative cost, the combined stationary flux remains zero, and
+the combined marginal cap is the sum of the caps. Conversely lift a
+plan for the merged label by assigning each stationary endpoint to
+label $i$ with probability $m_i/\sum_{d_j=0}m_j$. Every individual
+cap and zero flux hold. No stationary-to-stationary arc is needed in
+this lift, and all surviving costs are unchanged. The two inequalities
+between infima prove equality. $\square$
+

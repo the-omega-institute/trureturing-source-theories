@@ -1,0 +1,19 @@
+**Corollary 28.3 (Actual zero-parameter hub in the harmonic fibre).**
+At any hub with $x_i=0$ in the original positive fibre of §25, its
+local centered cubic contribution is
+$$
+ -\frac4{27}\frac1{11}\left(\frac{4075}{3876}\right)^3
+ =-\frac{67667921875}{4323622449168}.                            \tag{28.4}
+$$
+
+Proof. Keep both design edges and both ends of the hub loop. Each
+has conductivity one, thermal length $1/2$ and density
+$c_e\ell_e/M_{\rm phys}=1/11$, with $M_{\rm phys}=11/2$.
+The original harmonic tuning is $q_a=25/76$, $q_b=-25/76$, $q_i=0$,
+$\phi(a)=0$, $\phi(b)=P=-15875/15504$, $\phi(i)=P/2$.
+The physical derivative formula of §25, or (27.11), gives outgoing
+thermal speeds $-P+q_a/12=4075/3876$ and its negative on the two
+design edges; the factor two converts physical to thermal length.
+Both loop speeds vanish. Thus $m=1/11$, $k=2$ in (28.1). This is a
+local hub value, not the sum over the whole graph. $\square$
+

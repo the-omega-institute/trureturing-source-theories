@@ -1,0 +1,31 @@
+### 28.3. Antecedents, attribution and verification scope
+
+The capacity equivalence, original thermal normalization, harmonic
+potential, endpoint fluxes and graph-level centered expansion are
+reused from §§25–27 at the pin above. In particular §27.1 already
+proves strict negativity in the presence of a stationary arm and the
+balanced active zero criterion without stationary arms. The new
+content here is the exact rational value and its all-arc continuous
+dual, its actual $x_i=0$ hub specialization, and the unequal-speed
+large-stationary-density correction with the two error bounds.
+A bounded search of current Theory manuscripts for stationary relay
+and marked cubic formulations found no other supplier for these
+formulas; this is repository-derived continuation, not a global
+literature priority claim. The dynamic/static correspondence remains
+the prior work and exact scope cited in §27.6.
+
+The ordinary proof was supplied by the separate `kron/proof.txt`
+research line. The `delivery-kron` line independently audited all
+ordered group arcs, endpoint transitions, capacities, physical tuning,
+the total-variation tail functional and both error estimates, and
+prepared this append and the [compact exact replay](../kron-stationary-relay-28/replay.py).
+Run `python3 -B docs/develop/kron-stationary-relay-28/replay.py` with
+SymPy installed. It checks symbolic rational identities for arbitrary
+$k$, the integrated primal/dual equality, exact original hub tuning,
+the tail identity on a nonuniform measure, and the algebra of the
+error minimization. The continuum inequalities and measure arguments
+are the ordinary proofs above; replay sampling and numerical
+exploration are not proof premises. No Lean verification, coverage
+or freezing is claimed. Scoped formalization remains pending at
+[request #1155](https://github.com/the-omega-institute/trureturing-requests/issues/1155).
+
