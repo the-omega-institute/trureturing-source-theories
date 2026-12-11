@@ -1,0 +1,61 @@
+**Corollary 75.4 (The represented torsion and its CSS flux labels).**
+The diagonal data already determine
+$$
+\ell=\operatorname{lcm}_{n_k>0}\frac{m}{\gcd(m,k)},
+\qquad \operatorname{im}\rho\cong C_\ell,\qquad
+\ker\rho=\langle g^\ell\rangle\leq C_m.
+\tag{75.11}
+$$
+They therefore determine faithfulness and every prime-primary conductor
+of this represented quotient. For a prime $p\mid m$ and the additional
+promise $U^p=I$, full character recovery gives the multiplicities of the
+dual CSS logical-flux labels $a\in\mathbb F_p$ from §73; diagonal
+recovery gives the totals for $a$ and $-a$.
+
+*Proof.* Replacing $k$ by $-k$ preserves its character order, proving
+(75.11). Under the exponent-$p$ promise each occupied
+$k=(m/p)a$ gives the character $g\mapsto e^{2\pi ia/p}$.
+The source cocycle which is one on each first alternate edge and zero
+elsewhere evaluates to one on every original diamond and annihilates
+every face modulo $p$. Its multiple by $a$ is exactly this dual label
+under the homology/cohomology pairing, or the logical Pauli commutator
+pairing with the conventional ordered sign. No encoded quantum state
+is inferred from an arbitrary supplied connection. $\square$
+
+### 75.5. Exact-data scope, sources and replay
+
+These are finite graph heat results under the flat cyclic promise.
+Bridge-tree fundamental groups are free products, and scalar data at one
+port are not asserted to recover a tuple of potentially noncommuting
+generators. The ambient torsion order is fixed by the gadget; a trivial
+source does not distinguish $A_m$ from $B_m$. The CSS distances remain
+the results of §73, and no additional logical qudits or LDPC property is
+claimed. Lindemann–Weierstrass establishes exact identifiability, not
+a numerical equality test or a uniform noise margin. At fixed $m,f,t_0$
+the finite candidate set has a positive separation, but no quantitative
+conditioning bound uniform in those parameters is supplied. Derivative
+sharpness is a statement about exact jets at zero, not a noisy sampling
+lower bound.
+
+The [independent inverse proof](../../../replay/hodge-inverse-75/author/inverse-proof.txt)
+and [root winding refinement](../../../replay/hodge-inverse-75/author/root-winding-proof.txt)
+are retained with hashes. The former read Theory at immutable revision
+20015cb4c547fe6fcfde91de6ce2342ee25aeb5f and its preserved §74
+author input; the latter supplies the cyclotomic sharpness witnesses
+and algebraic-time argument. This append audits and combines those
+derivations on current source bytes. Fourier inversion, tree gauge,
+unitary decomposition, Ramanujan sums and Lindemann–Weierstrass are
+standard ingredients used in the displayed proofs. No external-priority,
+new external review, Lean/kernel acceptance or frozen-coverage claim is
+made; formalization remains pending in the linked existing request #1943.
+
+Run the portable [exact group-ring replay](../../../replay/hodge-inverse-75/check_exact.py)
+with Python 3. It checks literal base and tag graphs at every original
+private port for $m=2,\ldots,12$, the support and triangular coefficients,
+the first long-cycle collision, an actual rank-two characteristic
+polynomial, both integral same-rank sharpness families for additional
+composite moduli, and the Wilson-trace counterexample. Its compact
+[expected output](../../../replay/hodge-inverse-75/exact-output.json)
+contains no floating-point heat fitting. Algebraic-time separation uses
+the written transcendence theorem above, not numerical extrapolation.
+

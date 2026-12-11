@@ -1,0 +1,20 @@
+## 75. Sharp cyclic holonomy inversion from exact heat on the same diamonds
+
+This appendix keeps the literal isolated complexes, unit graph weights,
+degree bound four and flatness convention of §§73–74, including the
+distinct-boundary tag lift. Put $d=m+1$, let $D=d$ or $d+3q$ be the
+number of stages there, and fix either private vertex $v$ of an original
+diamond. Tree gauge identifies every flat $U(f)$ assignment with one
+matrix $U^m=I_f$ on all original chords; tags and the return chord are
+identity. Write $\zeta=e^{2\pi i/m}$, let $n_k$ be the multiplicity of
+$\zeta^k$, and set
+$$
+F_x(t)=\operatorname{tr}(e^{-tL_U})_{xx},\qquad
+A_r=\operatorname{Re}\operatorname{tr}U^r,\qquad
+C_r=\operatorname{Im}\operatorname{tr}U^r .
+\tag{75.1}
+$$
+These diagonal traces are real. The rank $f$ is known; no connection on
+the unfilled free-group graph or remotely active bridge assembly is
+silently included in the cyclic promise.
+

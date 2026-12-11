@@ -1,0 +1,16 @@
+{
+  "research_source_pin": "20015cb4c547fe6fcfde91de6ce2342ee25aeb5f",
+  "publication_base": "cb798ea16b683bf3a20e8de0a91b48eb1a8d4084",
+  "authorship": "Independent cyclic inverse derivation combined with coordinating root winding, integral sharpness and algebraic-time refinement. Publication audit by the publishing agent; no new external reviewer is represented.",
+  "author_sha256": {
+    "author/inverse-proof.txt": "4e6a17c275059f8264880c0c5c51bb55b3c390c56beb558178a716538bf81941",
+    "author/root-winding-proof.txt": "32cef236c9d2f76ee06a465105a3b7f2af067c033ac6784511bbb6f50e552657"
+  },
+  "source_section_sha256": {
+    "73": "2b00ad39736f8e96fa5cd636e461db343f4af48b857f063f30430deeb2655240",
+    "74": "d4969f7ab2523b2be52af52ce9b7784f628e0f1388c9f796d4d4d08cd57a5316",
+    "75": "f84372e5298945eeb2415f46d12f318e67a16a1f369a23408bd59ee47addc726"
+  },
+  "scope": "Complete universal written proofs and portable exact arithmetic; formalization pending. No Lean/kernel or external-priority claim.",
+  "source_license": "Existing Theory attribution and CC-BY-4.0 retained; no override."
+}

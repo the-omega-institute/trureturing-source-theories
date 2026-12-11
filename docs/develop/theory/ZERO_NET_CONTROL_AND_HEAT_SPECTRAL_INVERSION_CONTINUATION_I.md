@@ -3903,3 +3903,300 @@ not numerical heat samples or extrapolation from finite replay.
 No Lean/kernel verification or frozen coverage is claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 75. Sharp cyclic holonomy inversion from exact heat on the same diamonds
+
+This appendix keeps the literal isolated complexes, unit graph weights,
+degree bound four and flatness convention of §§73–74, including the
+distinct-boundary tag lift. Put $d=m+1$, let $D=d$ or $d+3q$ be the
+number of stages there, and fix either private vertex $v$ of an original
+diamond. Tree gauge identifies every flat $U(f)$ assignment with one
+matrix $U^m=I_f$ on all original chords; tags and the return chord are
+identity. Write $\zeta=e^{2\pi i/m}$, let $n_k$ be the multiplicity of
+$\zeta^k$, and set
+$$
+F_x(t)=\operatorname{tr}(e^{-tL_U})_{xx},\qquad
+A_r=\operatorname{Re}\operatorname{tr}U^r,\qquad
+C_r=\operatorname{Im}\operatorname{tr}U^r .
+\tag{75.1}
+$$
+These diagonal traces are real. The rank $f$ is known; no connection on
+the unfilled free-group graph or remotely active bridge assembly is
+silently included in the cyclic promise.
+
+**Theorem 75.1 (Exact paired spectrum and its sharp integral derivative bound).**
+For every $m\geq2$ and finite $f\geq1$, the function $F_v$ determines
+exactly $n_0$, $n_{m/2}$ when $m$ is even, and
+$b_k=n_k+n_{m-k}$ for $1\leq k<m/2$.
+Equality of this one function is equivalent to equality of those data;
+it then implies equality of all labelled scalar diagonal heat functions
+and of the complete connection-Laplacian spectra. If $p$ is the least
+prime divisor of $m$, derivatives at zero through order $4m/p$ suffice.
+This derivative order is sharp uniformly over finite fibre ranks using
+actual integral multiplicities of two representations of the same rank.
+
+*Proof.* For a closed step walk in $M_U=4I-L_U$, let $\ell$ be its
+signed return-edge flow and $k_i$ its diamond cycle coordinates in
+the integral basis of §73. Its holonomy is $U^r$, with
+$r=\sum_{i=1}^d k_i$ before reduction modulo $m$. Traversals dominate
+absolute net edge flows, so a walk of length $j$, including holds, obeys
+$$
+j\geq |\ell|+
+  2\sum_{i=1}^D\bigl(|k_i|+|\ell-k_i|\bigr).
+\tag{75.2}
+$$
+Thus $\ell\ne0$ requires $j\geq2D+1$. For $\ell=0$ the bound is
+$j\geq4\sum_i|k_i|\geq4|r|$. Put $s=\lfloor m/2\rfloor$.
+Since $4s\leq2m<2D+1$, the integer group-ring coefficients through
+order $4s$ have support $|r|\leq\lfloor j/4\rfloor$:
+$$
+(M_U^j)_{vv}=\sum_r w_{j,r}U^r,\quad
+w_{j,r}=w_{j,-r}\geq0,\quad w_{4r,r}\geq1.
+\tag{75.3}
+$$
+Reversal gives symmetry, and repetition of the local diamond gives the
+last inequality. Consequently the known derivatives of $e^{4t}F_v(t)$
+recover successively $A_1,\ldots,A_s$, since
+$$
+\left.\partial_t^{4r}(e^{4t}F_v(t))\right|_{t=0}
+=fw_{4r,0}+2\sum_{h=1}^r w_{4r,h}A_h .
+\tag{75.4}
+$$
+Periodicity, reflection and finite Fourier inversion recover precisely
+the stated pair totals. Conversely diagonalizing $U$ decomposes the
+literal graph operator into scalar character blocks $L_{\zeta^k}$.
+Conjugate characters give conjugate Hermitian matrices, with identical
+real diagonal returns and spectra. This proves both directions.
+
+For the improved integral bound put $g=m/p$. Given two same-rank
+representations, let $a_k\in\mathbb Z$ be their multiplicity difference.
+Vanishing real moments through $g$ means that
+$P(X)=\sum_{k=0}^{m-1}(a_k+a_{-k})X^k$ vanishes at
+$\zeta^r$, $1\leq r\leq g$. Every nontrivial root order $n\mid m$
+is reached at $r=m/n\leq g$. Rational coefficients force vanishing at
+every conjugate root of that order. The common rank gives $P(1)=0$,
+so $P$ vanishes at all $m$ roots and is zero. Hence (75.4) only needs
+$r\leq g$. To prove sharpness take
+$$
+a_k=p\,\mathbf1_{\{p\mid k\}}-1,\qquad
+n_k^+=\max(a_k,0),\quad n_k^-=\max(-a_k,0).
+\tag{75.5}
+$$
+Both ranks equal $m(p-1)/p$. The character difference is zero except
+at frequencies $r=hg$, $1\leq h<p$, where it is $m$.
+Thus the actual heat jets agree through order $4g-1$ and differ at
+order $4g$ by the positive last coefficient of (75.4). This is an
+integer same-rank witness, not a real relaxation. $\square$
+
+Multiple shortest walks can distribute the same winding over adjacent
+diamonds; their coefficients add positively. The long return cycles do
+cause winding collisions, but only at length $2D+1$. For a private vertex
+on branch $\epsilon=0$ (baseline) or $1$ (alternate), their contribution is
+$$
+2^{D-d}\left[z^\epsilon(1+z)^{d-1}
+             +z^{-\epsilon}(1+z^{-1})^{d-1}\right].
+\tag{75.6}
+$$
+The binomial counts the other original branches, and tags each give two
+choices. Reduction at $z^m=1$ may alias even the identity. This happens
+strictly after every coefficient used above; no uniqueness of a shortest
+walk or disjointness of Schur poles was assumed.
+
+The ambiguity generally exceeds one simultaneous complex conjugation.
+For every $m\geq3$, the rank-two matrices
+$\operatorname{diag}(\zeta,\zeta)$ and
+$\operatorname{diag}(\zeta,\bar\zeta)$ are valid order-$m$ flat sources,
+are related by neither unitary conjugacy nor global conjugation, and have
+the identical heat data and full spectra just proved. The recovered
+object is exactly the realification: each conjugate eigencharacter pair
+can be exchanged independently. At $m=2$ there is no such ambiguity.
+
+**Theorem 75.2 (One oriented edge and the sharp remaining derivative order).**
+Orient an incident edge $e=(a,b)$ along the positive original diamond
+cycle, and let $T_e$ transport $a$ to $b$. The gauge-invariant complex
+transfer and its imaginary part are
+$$
+h_e(t)=\operatorname{tr}\!\left(T_e^*(e^{-tL_U})_{ba}\right),
+\qquad J_e(t)=\operatorname{Im}h_e(t).
+\tag{75.7}
+$$
+For $m\geq3$ let $n_*=\min\{n:n\mid m,\ n\geq3\}$ and $h=m/n_*$.
+Once the paired spectrum is known, derivatives of $J_e$ through order
+$4h-1$ determine every $n_k$. This bound is sharp uniformly over finite
+ranks, even among sources with identical paired spectra. The whole
+complex function $h_e$ also determines the full class by itself.
+
+*Proof.* Close a $j$-step path from $a$ to $b$ by $e^{-1}$.
+Its length is $j+1$, so (75.2) bounds its winding by
+$\lfloor(j+1)/4\rfloor$ before the return threshold. Let $v_{j,r}$
+be its nonnegative integer coefficients. At $j=4r-1$, winding $+r$
+would saturate (75.2), force all nonzero original circulations positive,
+and forbid any edge traversed against its net flow. The final $e^{-1}$
+makes this impossible. Repeated negative traversal of the local diamond
+gives winding $-r$, so
+$$
+v_{4r-1,r}=0,\qquad v_{4r-1,-r}\geq1,\qquad
+\left.\partial_t^j(e^{4t}J_e(t))\right|_0
+=\sum_{r\geq1}(v_{j,r}-v_{j,-r})C_r .
+\tag{75.8}
+$$
+This triangular system recovers the odd moments. In particular
+$J_e(t)=-t^3 C_1/6+O(t^4)$. Given equal pair totals, the integer
+multiplicity difference satisfies $a_{-k}=-a_k$. Its character values
+are purely imaginary and vanish automatically at root orders one and
+two. The rational polynomial $\sum a_kX^k$ and cyclotomic conjugacy
+therefore only require moments $r=m/n\leq h$, $n\mid m$, $n\geq3$.
+This proves sufficiency. For the complex function itself, at order
+$4r-1$ the only new term is a nonzero multiple of
+$\operatorname{tr}U^{-r}$; induction through $\lfloor m/2\rfloor$,
+conjugation and Fourier inversion recover the full character.
+
+For sharpness use the integer Ramanujan sum
+$$
+R_n(k)=\sum_{\substack{u\bmod n\\(u,n)=1}}e^{2\pi iuk/n}
+      =\sum_{d\mid(n,k)}d\,\mu(n/d),\qquad
+a_k=R_{n_*}(k-1)-R_{n_*}(k+1).
+\tag{75.9}
+$$
+These $a_k$ are odd, nonzero and have sum zero. Their $m$-point
+Fourier transform is supported exactly at frequencies of order $n_*$:
+the shifts multiply each primitive component by a nonzero difference
+of conjugate roots. The first positive frequency is $h=m/n_*$.
+Splitting $a_k$ into its positive and negative integer parts gives
+actual equal-rank representations with equal pair totals. Their oriented
+jets agree below $4h-1$ and differ there by (75.8). $\square$
+
+**Theorem 75.3 (Exact algebraic-time readings and physical quadratures).**
+At every fixed real algebraic $t_0>0$, one exact value $F_v(t_0)$
+determines the paired spectrum, and the two real values
+$F_v(t_0),J_e(t_0)$ determine the complete unitary conjugacy class.
+One positive phase-coherent two-site heat return also determines the
+complete class by itself at that same time. Alternatively, a single
+calibrated real oriented quadrature
+$\operatorname{Re}h_e(t_0)+\alpha\operatorname{Im}h_e(t_0)$ suffices
+when $\alpha$ is real algebraic outside the finite real spectral
+coefficient field specified below. These statements concern exact data.
+
+*Proof.* In tree gauge each of the $m$ scalar character blocks has
+algebraic entries and real algebraic eigenvalues. For each distinct
+eigenvalue its spectral projector is the Lagrange polynomial in the
+matrix over its distinct eigenvalues, hence has algebraic entries even
+when eigenvalues have multiplicity. The edge phase is algebraic too.
+Each readout is therefore a finite sum
+$\sum_\lambda c_\lambda e^{-t\lambda}$ with algebraic coefficients.
+For a difference of two readouts combine equal $\lambda$ first.
+At algebraic $t_0\ne0$, the distinct $-t_0\lambda$ are algebraic;
+Lindemann–Weierstrass makes their exponentials linearly independent
+over the algebraic numbers. Equality at $t_0$ is consequently equivalent
+to equality of the entire respective function. Apply Theorems 75.1–75.2.
+
+For the positive realization define an isometric input, using a fibre
+vector $\xi$ at $a$, by
+$$
+S_+\xi=\frac{|a\rangle\xi+i|b\rangle T_e\xi}{\sqrt2},\qquad
+Q_+(t)=\operatorname{tr}\!\left(S_+^*e^{-tL_U}S_+\right)
+      =\frac{F_a(t)+F_b(t)}2+J_e(t)\geq0.
+\tag{75.10}
+$$
+These are actual coherent heat inputs on the existing edge, with no
+change to its flat connection. For the whole function, new $C_r$ enters
+at order $4r-1$ by (75.8), and new $A_r$ enters at order $4r$ with
+positive coefficient from the diagonal returns. Subtracting known
+moments gives an interleaved reconstruction. For even $m$ the last
+$A_{m/2}$ is real and $C_{m/2}=0$. All required closed lengths are
+less than $2D+1$, including the extra closing edge. Thus $Q_+$ is
+injective as a function, and its algebraic spectral coefficients give
+injectivity at every positive algebraic time by the same theorem.
+
+For the alternative calibration, let $K$ be the finite real number field
+generated by all real and imaginary spectral coefficients of the $m$
+scalar functions $h_e$ on this fixed graph. It is independent of $f$,
+since multiplicities are integers. Choose real algebraic $\alpha\notin K$;
+for example $\alpha=2^{1/N}$ for an integer $N>[K:\mathbb Q]$ has
+degree $N$ by Eisenstein. An equality of calibrated readings yields,
+by Lindemann–Weierstrass, a coefficient equation $b+\alpha c=0$
+at every eigenvalue, with $b,c\in K$. Hence $b=c=0$ and the whole
+complex transfers agree. Theorem 75.2 now applies without a diagonal
+reading. Normalizing the quadrature by $\sqrt{1+\alpha^2}$ gives an
+ordinary known interference phase; the outside-field condition is
+essential to this coefficient-separation argument. The simpler positive
+port (75.10) needs no such calibration. $\square$
+
+The minimal extra scalar channel after the original return is zero when
+$m=2$; for a guarantee at all $m\geq3,f\geq2$, it is one.
+The rank-two example proves necessity even if every labelled diagonal
+return is supplied. Indeed all its diagonal fibre blocks equal
+$h_{x,\zeta}(t)I_2$ in tree gauge. A single-vertex heat compression
+cannot guarantee recovery; the incident-edge coherent port attains it.
+Differential extraction of $J_e$ from the two preparations with phases
+$+i,-i$ uses two positive measurements, since
+$J_e=(Q_+-Q_-)/2$; it must not be counted as one positive reading.
+With known paired data the even baseline in (75.10) is known, so one
+additional $Q_+$ reading suffices. Nor does one fundamental Wilson trace
+always resolve the ambiguity: at $m=6$, exponent multisets
+$\{1,1,2,4\}$ and $\{1,5,2,2\}$ have equal pair totals and
+trace $i\sqrt3$, are inequivalent even up to global conjugation, and
+have respective second traces $-2+i\sqrt3$ and $-2-i\sqrt3$.
+
+**Corollary 75.4 (The represented torsion and its CSS flux labels).**
+The diagonal data already determine
+$$
+\ell=\operatorname{lcm}_{n_k>0}\frac{m}{\gcd(m,k)},
+\qquad \operatorname{im}\rho\cong C_\ell,\qquad
+\ker\rho=\langle g^\ell\rangle\leq C_m.
+\tag{75.11}
+$$
+They therefore determine faithfulness and every prime-primary conductor
+of this represented quotient. For a prime $p\mid m$ and the additional
+promise $U^p=I$, full character recovery gives the multiplicities of the
+dual CSS logical-flux labels $a\in\mathbb F_p$ from §73; diagonal
+recovery gives the totals for $a$ and $-a$.
+
+*Proof.* Replacing $k$ by $-k$ preserves its character order, proving
+(75.11). Under the exponent-$p$ promise each occupied
+$k=(m/p)a$ gives the character $g\mapsto e^{2\pi ia/p}$.
+The source cocycle which is one on each first alternate edge and zero
+elsewhere evaluates to one on every original diamond and annihilates
+every face modulo $p$. Its multiple by $a$ is exactly this dual label
+under the homology/cohomology pairing, or the logical Pauli commutator
+pairing with the conventional ordered sign. No encoded quantum state
+is inferred from an arbitrary supplied connection. $\square$
+
+### 75.5. Exact-data scope, sources and replay
+
+These are finite graph heat results under the flat cyclic promise.
+Bridge-tree fundamental groups are free products, and scalar data at one
+port are not asserted to recover a tuple of potentially noncommuting
+generators. The ambient torsion order is fixed by the gadget; a trivial
+source does not distinguish $A_m$ from $B_m$. The CSS distances remain
+the results of §73, and no additional logical qudits or LDPC property is
+claimed. Lindemann–Weierstrass establishes exact identifiability, not
+a numerical equality test or a uniform noise margin. At fixed $m,f,t_0$
+the finite candidate set has a positive separation, but no quantitative
+conditioning bound uniform in those parameters is supplied. Derivative
+sharpness is a statement about exact jets at zero, not a noisy sampling
+lower bound.
+
+The [independent inverse proof](../../../replay/hodge-inverse-75/author/inverse-proof.txt)
+and [root winding refinement](../../../replay/hodge-inverse-75/author/root-winding-proof.txt)
+are retained with hashes. The former read Theory at immutable revision
+20015cb4c547fe6fcfde91de6ce2342ee25aeb5f and its preserved §74
+author input; the latter supplies the cyclotomic sharpness witnesses
+and algebraic-time argument. This append audits and combines those
+derivations on current source bytes. Fourier inversion, tree gauge,
+unitary decomposition, Ramanujan sums and Lindemann–Weierstrass are
+standard ingredients used in the displayed proofs. No external-priority,
+new external review, Lean/kernel acceptance or frozen-coverage claim is
+made; formalization remains pending in the linked existing request #1943.
+
+Run the portable [exact group-ring replay](../../../replay/hodge-inverse-75/check_exact.py)
+with Python 3. It checks literal base and tag graphs at every original
+private port for $m=2,\ldots,12$, the support and triangular coefficients,
+the first long-cycle collision, an actual rank-two characteristic
+polynomial, both integral same-rank sharpness families for additional
+composite moduli, and the Wilson-trace counterexample. Its compact
+[expected output](../../../replay/hodge-inverse-75/exact-output.json)
+contains no floating-point heat fitting. Algebraic-time separation uses
+the written transcendence theorem above, not numerical extrapolation.
+
+## 追加锚（本行以下为增补区）

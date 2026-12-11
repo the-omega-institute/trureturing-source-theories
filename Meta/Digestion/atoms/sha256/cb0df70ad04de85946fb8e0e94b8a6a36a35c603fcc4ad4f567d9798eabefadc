@@ -1,0 +1,55 @@
+**Theorem 75.2 (One oriented edge and the sharp remaining derivative order).**
+Orient an incident edge $e=(a,b)$ along the positive original diamond
+cycle, and let $T_e$ transport $a$ to $b$. The gauge-invariant complex
+transfer and its imaginary part are
+$$
+h_e(t)=\operatorname{tr}\!\left(T_e^*(e^{-tL_U})_{ba}\right),
+\qquad J_e(t)=\operatorname{Im}h_e(t).
+\tag{75.7}
+$$
+For $m\geq3$ let $n_*=\min\{n:n\mid m,\ n\geq3\}$ and $h=m/n_*$.
+Once the paired spectrum is known, derivatives of $J_e$ through order
+$4h-1$ determine every $n_k$. This bound is sharp uniformly over finite
+ranks, even among sources with identical paired spectra. The whole
+complex function $h_e$ also determines the full class by itself.
+
+*Proof.* Close a $j$-step path from $a$ to $b$ by $e^{-1}$.
+Its length is $j+1$, so (75.2) bounds its winding by
+$\lfloor(j+1)/4\rfloor$ before the return threshold. Let $v_{j,r}$
+be its nonnegative integer coefficients. At $j=4r-1$, winding $+r$
+would saturate (75.2), force all nonzero original circulations positive,
+and forbid any edge traversed against its net flow. The final $e^{-1}$
+makes this impossible. Repeated negative traversal of the local diamond
+gives winding $-r$, so
+$$
+v_{4r-1,r}=0,\qquad v_{4r-1,-r}\geq1,\qquad
+\left.\partial_t^j(e^{4t}J_e(t))\right|_0
+=\sum_{r\geq1}(v_{j,r}-v_{j,-r})C_r .
+\tag{75.8}
+$$
+This triangular system recovers the odd moments. In particular
+$J_e(t)=-t^3 C_1/6+O(t^4)$. Given equal pair totals, the integer
+multiplicity difference satisfies $a_{-k}=-a_k$. Its character values
+are purely imaginary and vanish automatically at root orders one and
+two. The rational polynomial $\sum a_kX^k$ and cyclotomic conjugacy
+therefore only require moments $r=m/n\leq h$, $n\mid m$, $n\geq3$.
+This proves sufficiency. For the complex function itself, at order
+$4r-1$ the only new term is a nonzero multiple of
+$\operatorname{tr}U^{-r}$; induction through $\lfloor m/2\rfloor$,
+conjugation and Fourier inversion recover the full character.
+
+For sharpness use the integer Ramanujan sum
+$$
+R_n(k)=\sum_{\substack{u\bmod n\\(u,n)=1}}e^{2\pi iuk/n}
+      =\sum_{d\mid(n,k)}d\,\mu(n/d),\qquad
+a_k=R_{n_*}(k-1)-R_{n_*}(k+1).
+\tag{75.9}
+$$
+These $a_k$ are odd, nonzero and have sum zero. Their $m$-point
+Fourier transform is supported exactly at frequencies of order $n_*$:
+the shifts multiply each primitive component by a nonzero difference
+of conjugate roots. The first positive frequency is $h=m/n_*$.
+Splitting $a_k$ into its positive and negative integer parts gives
+actual equal-rank representations with equal pair totals. Their oriented
+jets agree below $4h-1$ and differ there by (75.8). $\square$
+
