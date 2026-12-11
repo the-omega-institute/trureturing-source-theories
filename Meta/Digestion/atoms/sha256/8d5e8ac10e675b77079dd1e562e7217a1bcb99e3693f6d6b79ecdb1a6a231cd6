@@ -1,0 +1,54 @@
+### 27.6. Sources and scope
+
+The [retained certificate](../kron-continuum-27/fibre-certificate.input.json)
+and [input provenance](../kron-continuum-27/provenance.json) accompany the
+portable replay. From this checkout run
+`python3 -B docs/develop/kron-continuum-27/replay.py`. It uses only the
+Python standard library and those adjacent rational inputs. The optional
+`--theory-repo PATH` additionally checks the pinned pre-append manuscript.
+
+The physical fibre, harmonic preparations, common complete labelled
+boundary data, Neumann potential and reciprocal-resolvent tangent
+formula are inherited from §§25–26 at the fixed Theory revision above.
+The local cell and graph localization were developed in the accompanying
+`kron-vertex-cusp` proofs. This independent audit checks that construction
+and makes explicit the loop classification, midpoint-density identity,
+cycle-variable error estimate, relaxed-cutoff justification and the
+packed-interval certificate lift used in the retained exact replay. The rational fixture
+candidate data were generated on that separate line; this replay does
+not run or import its LP solver. The independent centered-expansion
+derivation and comparison in `kron-centered-transport` are credited as
+parallel work; their comparison output is not an input to (27.10).
+The joint-scale argument in §27.5
+independently checks the affine-baseline extension and range comparison
+of the separate `kron-vertex-cusp/joint-fibre-proof.txt`.
+
+The dynamic/static correspondence is established prior work of Matthias
+Erbar, Dominik Forkert, Jan Maas and Delio Mugnolo, *Gradient flow
+formulation of diffusion equations in the Wasserstein space over a
+metric graph*, arXiv:2105.05677v2, Definition 3.2, Theorem 3.8 and
+Corollary 3.18 (DOI 10.3934/nhm.2022023). Their weak formulation uses
+continuous edgewise differentiable tests and action $\int|v|^2\,d\mu\,dr$;
+for $\mu=m\,dx$ and $J=mv$ this is exactly $\int J^2/m$. Their §4 treats
+branching via monotone interval rearrangements and lack of entropy
+semiconvexity, rather than the centered expansion (27.5).
+
+Earlier work of J. M. Mazón, J. D. Rossi and J. Toledo, *Optimal Mass
+Transport on Metric Graphs*, SIAM J. Optim. 25 (2015), 1609–1632,
+DOI 10.1137/140995611, is identified in the Erbar–Forkert–Maas–Mugnolo
+introduction as treating the $p=1$ metric-graph problem and approximation
+of Kantorovich potentials. Its bibliographic record was checked; no
+centered $W_2$ cubic expansion is imported from that work.
+
+Martin Burger, Ina Humpert and Jan-Frederik Pietschmann, *Dynamic optimal
+transport on networks*, arXiv:2101.03415v2, is relevant comparison work:
+it includes vertex storage and a parameter-dependent interchange cost.
+Those extra terms are not substituted for the conservative action here.
+The repository search for the exact metric-graph source and the marked
+centered-cell formulation, together with the inspected primary metric-
+graph paper and bibliographic searches for local cubic expansions, did
+not identify an existing theorem providing (27.5) or this fixed-fibre
+certificate. This is a bounded source comparison, not a global priority
+claim. All analytic steps and the exact finite comparison used above
+are supplied explicitly.
+

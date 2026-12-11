@@ -1,0 +1,50 @@
+{
+  "source_id": "vanishing-center-mass-star-transport",
+  "base_theory_commit": "d937110b5b26f4d6ddd52ba0133f210f216e2885",
+  "base_manuscript_sha256": "1d52da54a9d1c242a382cabfa11872e0a8d51b33ae2586ac7711dbce9ac3167c",
+  "audited_append_sha256": "329daa48999e554982a23dcdd916a6f9866e2540702823ef1c0cf5773bfe98a7",
+  "separate_derivations": [
+    {
+      "line": "kron-vertex-cusp",
+      "contribution": "marked star cell, graph localization, rational fixture candidates and joint affine-baseline argument",
+      "sha256": {
+        "star-cell-proof.txt": "106989ce1eafe394f861850ca09bf57b359e77f4e630801eda84f6d3bb3cd32c",
+        "graph-cell-proof.txt": "bedf69c0d29a865ab91459fe9d23ca0e6a4a9d5deb8ce37700a46769cdf0cb51",
+        "fibre-certificate-proof.txt": "ff096e4ab54e00f553506209fccdebc52be312218c83a0121d71ce5d392a1b1c",
+        "joint-fibre-proof.txt": "c5b9411dff44a8b53db218aa3cab6e5d8962cd44f2dc7e22bdee4697a5852c17"
+      }
+    },
+    {
+      "line": "kron-centered-transport",
+      "contribution": "independent centered expansion and distinct exact comparison; not an input to the retained n=190 replay",
+      "sha256": {
+        "proof.txt": "842db0b44369b882e623596a34ef0bef9a90bf80dd950e911c81b1b10b8b3d18",
+        "certificate.py": "6e3b61f5a20e9550b25e391986aa0a84c090d38710b12ec6384f267f8a8184d2",
+        "check_exact.py": "0c67e63eef931bf9dbddaf9c7e46f14086f6b05a56697f23742e3457c691c004",
+        "result.json": "313cc7afaadd3e0841cd961ca487e527e3909e432ba7a16aa9cae8cb1ab826b2",
+        "checks-output.json": "a9fbdd487822faff4c7676ff5e52580ed68298cea92d65f450b232205a8f4e1f",
+        "source-pins.json": "4d045247f8e1df7948b0659df11bdc2e0c5b2bf7a8331f8083b2dbec9f9c0cef"
+      }
+    }
+  ],
+  "independent_audit": {
+    "line": "delivery-kron-cubic",
+    "contribution": "complete analytic audit including joint rates; independent standard-library rational replay of continuous lower and upper bounds",
+    "replay_sha256": "467029cdf0c7e54773ccdc57df3fc732855c8ca33385fbf93ed3be37852733f3",
+    "certificate_sha256": "836b609c60f7e70c9a82295f02f7cef1407a652ae4349c616bd52ba2e45f0c67",
+    "checked_node_inequalities": 7004352,
+    "certified_gap_lower_bound": "665764243/1000000000000"
+  },
+  "prior_action": {
+    "authors": [
+      "Matthias Erbar",
+      "Dominik Forkert",
+      "Jan Maas",
+      "Delio Mugnolo"
+    ],
+    "arxiv": "2105.05677v2",
+    "doi": "10.3934/nhm.2022023",
+    "scope": "conservative metric-graph dynamic action and dynamic/static correspondence"
+  },
+  "scope": "ordinary analytic proof and exact rational certificate; whole-fibre sharp joint orders proved; global extremizing angles not computed; Lean formalization pending"
+}

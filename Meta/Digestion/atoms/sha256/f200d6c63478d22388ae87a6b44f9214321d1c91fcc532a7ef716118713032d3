@@ -1,0 +1,83 @@
+### 27.5. Uniform joint rates on the whole original fibre
+
+The graph proof also applies to a positive edgewise affine baseline
+$b_e(x)$ in place of the constant $m_e$. The endpoint densities in each
+vertex cell are then $b_e(v)$, and its tangent quadratic is
+$G_b(d)=\sum_e\int J_e^2/b_e$. Here are the required changes, including
+the estimates before the cut scale is known. The exact direct mass
+equation becomes
+$$
+ b_e(z)s+\tfrac h2(A_e(x)+A_e(y))=d^h_{e0},\qquad
+ z=(x+y)/2,\quad s=y-x,
+$$
+since the integral of an affine function between $x,y$ is $b_e(z)s$.
+Thus $s=O(R+h)$ and $b_e(z)s=H_e(z)+O(hs^2)$. The two endpoint
+densities have arithmetic mean $b_e(z)+O(h|s|)$ and difference
+$O(|s|+h)$. Their harmonic mean is consequently
+$$
+ b_e(z)+O(h|s|+(|s|+h)^2).
+$$
+Initially this gives the same relative $O(R+h)$ lower estimate needed
+to prove $R=O(h)$. Afterwards it is $b_e(z)+O(h^2)$, and
+$s=hJ_e(z)/b_e(z)+O(h^3)$. Inverse cumulative masses at an endpoint
+have radius $hU/b_e(v)+O(h^2)$. The direct omitted intervals and the
+crossed kernel therefore give precisely (27.5), with $G_b$ and the
+endpoint densities, and a uniform $O(h^4)$ remainder. The flux
+optimization and dynamical lift are unchanged. This proves the extension;
+it does not rely on an unproved small perturbation of a constant-density
+formula.
+
+Apply it to $b_e(x)=m_e(1+tq_x(x))$ and $a_e=m_eq_x$ in §25. These are
+edgewise affine with common positivity and regularity bounds for nearby
+$t$. Let $C_x(t)$ denote the sum of the vertex cells at their minimizing
+tangent fluxes and their actual endpoint baseline densities. The finite
+strictly convex quadratic has coefficients smooth in $t$ and a uniformly
+invertible Hessian on the cycle space. Thus its minimizer is locally
+Lipschitz in $t$, uniformly in the original compact fibre. The cell is
+also locally Lipschitz in its positive density parameters: its feasible
+set in mass coordinates is independent of those parameters, and its
+cost kernel and subtraction are uniformly Lipschitz on bounded cuts.
+Hence $C_x(t)=C_x(0)+O(|t|)$ uniformly.
+
+Write $C(x)=C_x(0)$ and $k_x=g_x'(0)=-\kappa\cos(3\vartheta)$.
+The reciprocal-resolvent estimate of §25, together with this affine-
+baseline extension, proves
+$$
+ F_{x,h}(t)=g_0+t k_x+|h|C(x)+O((|t|+|h|)^2),                   \tag{27.12}
+$$
+uniformly as $(t,h)\to(0,0)$ with $h\ne0$. Set
+$$
+ \mathcal R(t,h)=\operatorname{range}_x\{t k_x+|h|C(x)\}.
+$$
+The full common observation law and the half-range argument now give
+the more precise joint estimates
+$$
+ \begin{aligned}
+ R_{\rm sq}(t,h)&=\frac{h^2}{2}\mathcal R(t,h)
+                         +O(h^2(|t|+|h|)^2),\\
+ R_{\rm dist}(t,h)&=\frac{|h|}{4\sqrt{g_0}}\mathcal R(t,h)
+                         +O(|h|(|t|+|h|)^2).
+ \end{aligned}                                                   \tag{27.13}
+$$
+For the distance formula, expand the square root of (27.12) uniformly
+using $g_0>0$; the correction is quadratic in $|t|+|h|$ before taking
+the range. This avoids assuming that the same models extremize the
+two leading terms.
+
+Port exchange gives $C(-x)=C(x)$ and $k_{-x}=-k_x$. For the pair with
+$|k_x|=\kappa$ their values in the braces differ by $2\kappa|t|$.
+Also their paired averages are $|h|C(x)$ and lie in the interval of all
+values. Therefore
+$$
+ \max\{2\kappa|t|,\ |h|\operatorname{osc}C\}
+ \le\mathcal R(t,h)
+ \le2\kappa|t|+|h|\operatorname{osc}C.                            \tag{27.14}
+$$
+Since $\operatorname{osc}C\ge665764243/10^{12}>0$, this proves matching
+orders $h^2(|t|+|h|)$ and $|h|(|t|+|h|)$ on every joint scale, including
+$t=0$. If $t/|h|\to c\in\mathbb R$, the exact asymptotic constants in
+(27.13) are the respective normalizations of
+$\operatorname{range}_x\{c k_x+C(x)\}$. If $|t|/|h|\to\infty$,
+(27.14) yields the slope constants of §26. The exact global extremizing
+angles of $C$ and of the mixed expression have not been calculated.
+

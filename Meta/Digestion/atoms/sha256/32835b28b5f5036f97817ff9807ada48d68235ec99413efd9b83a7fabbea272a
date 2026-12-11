@@ -1,0 +1,81 @@
+**Lemma 27.2 (Radius cutoff).** There is a minimizer of (27.9) supported
+on $[0,3V/2]$ on every ray.
+
+**Proof.** If $V=0$, the empty plan minimizes. Otherwise start from an
+attained initial-interval minimizer and let $r$ be its largest source or
+target radius. Transpose if necessary so this is a source radius on
+label $i$. Its target interval has radius at least $r-V$. If $r>3V/2$,
+select equal small masses of outgoing moves near source radius $r$ and
+incoming moves near that target interval's outer radius. These sets of
+moves are disjoint since $i\to i$ is forbidden. Pair the selected moves
+$i\to j$ and $k\to i$ by a product coupling preserving the chosen portions.
+Write their radii as $x_i,y_j,x_k,y_i$, with
+$x_i\ge r-\epsilon$, $y_i\ge r-V-\epsilon$, and all radii at most $r$.
+If $k\ne j$, replace the two moves by $k\to j$. The original cost minus
+the replacement is
+$$
+ x_i^2+y_i^2+2(x_i-x_k)y_j+2x_ky_i-v_i^2
+       \ge(r-\epsilon)^2-2\epsilon r-V^2>0.
+$$
+If $k=j$, delete both moves; their cost sum is at least
+$(r-\epsilon)^2+(r-V-\epsilon)^2-2V^2>0$.
+Choose $\epsilon$ sufficiently small for both inequalities. The edits
+preserve every label's net flux and decrease the remaining marginals
+pointwise. They are feasible for the relaxed capacity problem. Radial
+compression then gives a prefix competitor with still no larger cost,
+contradicting minimality. This use of relaxed feasibility is essential:
+the edited marginals need not themselves be initial intervals. $\square$
+
+Here is the exact certification scheme used below. Put $R=3V/2$,
+$\Delta=R/n$, $x_s=s\Delta$. Choose rational node potentials
+$\alpha_{is},\beta_{is}\le0$ and rational prices $\lambda_i$.
+Compute the maximum positive violation of all inequalities
+$$
+ \alpha_{is}+\beta_{jt}+\lambda_j-\lambda_i
+             \le k_{ij}(x_s,x_t),\qquad i\ne j.
+$$
+Subtract it from every source potential. Interpolate both potentials
+linearly and subtract $\gamma(x)=(x-x_s)(x_{s+1}-x)$ on each mesh
+interval. The bilinear interpolation of $(x+y)^2$ is
+$(x+y)^2+\gamma(x)+\gamma(y)$, so the resulting continuous potentials
+satisfy the exact dual inequalities and remain nonpositive. Their
+capacity integrals are the trapezoid integrals less the source shift
+times $R\sum_i m_i$ and less
+$R\Delta^2\sum_i m_i/3$ for the two $\gamma$ corrections. Adding
+$\sum_i\lambda_i d_i$ gives a lower bound on the true cell minimum.
+This is weak duality directly: a nonpositive potential integrated
+against a marginal bounded by $m_i\,dx$ is at least its full-capacity
+integral. The cutoff lemma is what permits a dual restricted to $[0,R]$.
+
+The primal below uses **consecutive packed intervals**, which is also
+the lift actually evaluated by the retained generating code. A literal
+Voronoi-interval lift is a different valid construction and has different
+second moments; the two must not be conflated. Let nonnegative rational
+arcs $w_{isjt}$ have node source and target usages $S_{is},T_{is}$.
+Take a common scale $0<\sigma\le1$ so that each scaled usage is at most
+$m_i$ times that node's Voronoi-cell length (half-length at the ends).
+For the source on label $i$, allocate consecutive intervals of lengths
+$\sigma S_{is}/m_i$, starting at zero in increasing $s$ order. Do the
+same separately for its target with lengths $\sigma T_{is}/m_i$.
+Their endpoints are at most $R$. Lift each scaled arc to the product
+of uniform probability measures on its allocated source and target
+intervals. Summing arcs gives exactly density $m_i$ on each nonempty
+allocated interval. For an interval $[a,b]$, the radial moments are
+$$
+ \mathbb E X=(a+b)/2,\qquad
+ \mathbb E X^2=(a^2+ab+b^2)/3.
+$$
+Thus every arc's integral of (27.9) is exactly rational.
+
+Let $r_i=d_i-\sigma(\sum_sT_{is}-\sum_sS_{is})$ be the exact residual.
+Its sum is zero. Add source intervals $[R,R+(-r_i)/m_i]$ when $r_i<0$
+and target intervals $[R,R+r_i/m_i]$ when $r_i>0$. If
+$E=\sum_i(r_i)_+>0$, put product-coupled mass $(-r_i)r_j/E$ on each
+negative-to-positive residual label pair. Their labels differ, their
+densities saturate exactly the added capacities, and their fluxes repair
+the residual exactly. These intervals do not overlap the old ones.
+This is a feasible continuous primal even if its added radii exceed $R$:
+the cutoff is required for the restricted lower bound, whereas an upper
+competitor may lie anywhere. All added costs are included, not discarded
+as rounding error.
+
