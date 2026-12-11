@@ -1,0 +1,40 @@
+**Lemma 59.1 (Legality and physical continuation on the forest mask).**
+Every solution of (59.1) lifts integrally. The physical current code has
+distance nine. At a partial transcript, compatible currents of actual
+costs $c_i\le4$ and total weight $W=\sum_i(5-c_i)$ admit full-current
+completion using at most $W-1$ fresh original-coordinate queries.
+
+**Proof.** Leaf deletion forces tree totals to vanish; the core totals
+are $(-x-y,x,x,y,y)$. Lift $x,y,U,P,L$ integrally, then set
+$Q=T-U-P-L$ and $V=-D(U+P)$ over the integers. This gives exactly
+the residue candidates, with no division in $R$.
+
+A nonzero circulation cannot have forest support, by leaf deletion over
+$R$. A physical circuit cannot consist only of verticals, which form a
+matching, or of one horizontal path. Two horizontal paths in one layer
+have total length at least nine; across layers they require both actual
+endpoint verticals and length at least ten. Three horizontal paths cost
+at least twelve. A unit $U-P$ connector attains nine. If two compatible
+currents agreed on every unused coordinate, their full distance would
+be at most $c_i+c_j\le8$, a contradiction. Query an unused separator,
+the first in a fixed physical ordering. Every reply lowers at least one
+positive weight; discard a current at cost five. The honest candidate
+always survives. Thus $W-1$ reads suffice. This is Lemma 45.4 on the
+actual enlarged mask, including its single shared verticals. $\square$
+
+Begin by reading two distinct segments of every horizontal path, $8m$
+queries. A path is marked when its two replies disagree. If no path is
+marked, write $r$ for the observed coefficients, $F$ for their row sums
+and $\sigma=DF$. The complete compatible list is
+
+$$
+h=r-\varepsilon,\qquad
+\sum_q D_{\operatorname{row}(q)}\varepsilon_q=\sigma,
+\qquad |\operatorname{supp}\varepsilon|\le2,
+\qquad V=-D(U+P).
+\tag{59.2}
+$$
+
+Each changed path coefficient costs its two observed disagreements,
+so its prefix cost is exactly $2|\operatorname{supp}\varepsilon|$.
+

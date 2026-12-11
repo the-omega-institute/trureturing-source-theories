@@ -1,0 +1,49 @@
+**Proposition 59.2 (Conserved-unanimous continuation).** If $\sigma=0$,
+the prefix has a full-current continuation of at most $2m+\nu+4$ fresh
+physical queries.
+
+**Proof.** Subtract the known conserved reporting current, including
+its genuine verticals. The list becomes zero, of cost zero, and the
+two-path circulations $\alpha(i-j)$ on individual source rows, with
+$\alpha\ne0$, all of cost four. Two distinct source rows have an
+exclusive endpoint, so their nonzero incidence columns cannot cancel.
+There are consequently no other candidates. There are two same-layer
+families per row and four cross-layer families. Each nonzero candidate
+is saturated: all its later replies must be honest.
+
+Fix a minimum vertex cover $K$ and an ordering of it. Query its actual
+verticals until the first nonzero normalized reply, or exhaustion.
+If all are zero, each cross-layer competitor is excluded by at least
+one of its nonzero endpoint verticals. Read one fresh $U$ and one fresh
+$L$ segment per row, in a fixed order, stopping at the first nonzero.
+These $2m$ tests address the remaining same-layer families individually.
+At a first nonzero, the row, layer and amplitude fix at most one
+saturated competitor; all other families predict zero there. Zero has
+cost one and weight four. Total weight is at most five, and four more
+weighted queries finish. Even the last possible first nonzero costs
+at most $\nu+2m+4$ after the prefix. If all tests are zero, only zero
+remains. No observed zero was presumed honest for that candidate.
+
+Otherwise let the first nonzero cover reply be $\eta$ at $v$. Only
+zero and saturated cross-layer competitors on rows incident to $v$
+survive. A unit incidence sign fixes each competitor's amplitude.
+Query unread actual neighbor verticals of $v$, stopping at the first
+nonzero; previously read neighbors already reported zero. If all
+neighbors report zero, all competitors are excluded. If another
+nonzero occurs at $w$, a saturated survivor must lie on the single
+row $vw$ and predict $-\eta$ at $w$. At most four saturated path-pair
+choices survive. Zero has cost two and weight three, so $W\le7$ and
+six weighted reads finish. An inconsistent value only removes choices.
+Neither cover nor neighbor replies were assumed clean for zero.
+
+This exit costs at most $\nu+\deg(v)+6$. Since $J$ is simple and
+$n=m-1$,
+
+$$
+\nu+\deg(v)+6\le\nu+m+4\le\nu+2m+4.
+\tag{59.3}
+$$
+
+The amplitudes may be nonunits or have order two; the argument uses
+only unit signs and nonzero support. $\square$
+

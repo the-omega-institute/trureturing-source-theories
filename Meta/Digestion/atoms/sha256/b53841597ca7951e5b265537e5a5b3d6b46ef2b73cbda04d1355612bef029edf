@@ -1,0 +1,52 @@
+**Theorem 59.5 (Exact forest-attached full-current cap).** For every
+$J$ above and every $d\ge2$, the unrestricted adaptive full-current
+hard cap under four static substitutions is exactly
+
+$$
+\mathcal A_4^{\rm cur}(J,4,d)=10m+\nu(J)+4.
+\tag{59.5}
+$$
+
+The deterministic minimum equals the pointwise almost-sure zero-error
+private randomized minimum with a uniform almost-sure hard cap.
+
+**Proof.** After the $8m$ physical prefix, Proposition 59.2 gives
+excess $2m+\nu+4$. Proposition 59.3 fits because $2m+\nu+4\ge16$;
+Proposition 59.4 fits because $8m+13\le10m+\nu+4$. Every legal
+word has one of these observed branches, and the honest current is
+retained by actual mismatch counts. This proves the deterministic upper.
+
+For the lower bound, retain the attribution to Theorem 45.2. On every
+row use the two layer connectors and all four cross-layer rectangles,
+closed with the two actual endpoint verticals. All are integral
+full-current witnesses, including the scalar-gain-zero rectangles.
+On a zero transcript each requires five support hits. Let $B$ be
+the first query completing every obligation and $W_B$ the source
+vertices whose verticals have been read. The disjoint layer connectors
+require $10m$ horizontal hits. A row uncovered by $W_B$ needs an
+extra horizontal hit: with only ten, each layer connector has five,
+and its cheaper upper and cheaper lower paths have at most two
+hits each. Their rectangle would have at most four, a contradiction.
+Consequently
+
+$$
+B\ge10m+|W_B|+\#\{\text{uncovered rows}\}\ge10m+\nu(J).
+\tag{59.6}
+$$
+
+Add an endpoint of every uncovered row to obtain the last inequality.
+Choose a witness acquiring its fifth hit at $B$, answer zero before
+$B$ and follow that witness afterward. Its cost is four; zero still
+fits through $B+3$. Their currents differ, so at least $B+4$ queries
+are needed. All actual vertical and ambient queries were counted.
+
+For each compatible input, complete a finite converse transcript by
+using that input's honest values off the queried set. This is a whole
+static word reproducing the deterministic branch, not an experimental
+word selected online after a seed. The finite ambient set and finite
+ring give finitely many residue input/word pairs. Choose integral
+representatives and intersect their probability-one correctness and
+uniform-cap events. Any seed in this intersection gives a deterministic
+policy on every pair, so the same converse excludes a smaller randomized
+cap. This is the fixed-word reduction of Lemma 45.1. $\square$
+

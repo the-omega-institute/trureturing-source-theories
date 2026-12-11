@@ -1,0 +1,167 @@
+{
+  "theory_pin": "013b719c03379627d4afb6152c666f40ed6ed67f",
+  "source": [
+    {
+      "path": "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS.md",
+      "sha256": "474937a9343222180168a826ffcc479e86db0c1050de3de7e0723675a7a30717",
+      "bytes": 361960,
+      "equals_pinned_blob": true
+    },
+    {
+      "path": "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_I.md",
+      "sha256": "540b9f350c5b6c197691c4f477c3745aefaa2fe69db020b85df4ce976294e1a0",
+      "bytes": 251311,
+      "equals_pinned_blob": true
+    }
+  ],
+  "author_artifacts": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/crossdomain-next-dec11/smith/forest-proof.txt",
+      "snapshot": "author-forest-proof.txt",
+      "bytes": 22858,
+      "sha256": "6a6d71091a9a2d85d0f984f73729ebfaaba25a7e3562e969a400e1a31141a983"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/crossdomain-next-dec11/smith/forest-verify.py",
+      "snapshot": "author-forest-verify.py",
+      "bytes": 23646,
+      "sha256": "c1de3790bfc2e74c350648ad697b6d75e2242462318733856384ed5b27fb1633"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/crossdomain-next-dec11/smith/forest-verification.json",
+      "snapshot": "author-forest-verification.json",
+      "bytes": 7531,
+      "sha256": "cc714d54040188d274fe3599461c6bc2fe21ef2d6edb5c0360fa333e9f359963"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/crossdomain-next-dec11/smith/forest-witnesses.json",
+      "snapshot": "author-forest-witnesses.json",
+      "bytes": 29104,
+      "sha256": "b5eb3c9cf4d0b4e95df94b14955ab6184c684856275f2bd75e6c559a8d339bff"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/crossdomain-next-dec11/smith/forest-provenance.json",
+      "snapshot": "author-forest-provenance.json",
+      "bytes": 6911,
+      "sha256": "9e2fc1600c8bb1484ef2ecf357b1728ab4712f2271ae3abe5f337eca100ba53c"
+    }
+  ],
+  "fixture_adaptation": {
+    "input": "author-forest-verify.py",
+    "output": "fixture-replay.py",
+    "exact_change": "Only replace the hardcoded AUTHORIZED output-directory assignment with HERE; all checks, algorithms, random seeds, parameters and outputs unchanged.",
+    "sha256": "afe814fb972d644ce22212a4f04def4b2bcfb89bc85adb61ede52d87f3526e2a"
+  },
+  "verification_commands": [
+    {
+      "command": "python3 -I -B fixture-replay.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 -I -B independent-check.py",
+      "exit_code": 0
+    }
+  ],
+  "final_source_recheck": [
+    {
+      "path": "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS.md",
+      "equals_pinned_blob": true
+    },
+    {
+      "path": "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_I.md",
+      "equals_pinned_blob": true
+    }
+  ],
+  "audit_artifacts": [
+    {
+      "path": "approval-scope.json",
+      "bytes": 3744,
+      "sha256": "0f8e3626f56775b9592c8fc8b7c13c432be715618a345bb2908b6bcb7a343243"
+    },
+    {
+      "path": "audit.txt",
+      "bytes": 16179,
+      "sha256": "5fecca2bed2324600f52ab56a19640731ae75a13d4b6912bbae016b143cd57a1"
+    },
+    {
+      "path": "author-forest-proof.txt",
+      "bytes": 22858,
+      "sha256": "6a6d71091a9a2d85d0f984f73729ebfaaba25a7e3562e969a400e1a31141a983"
+    },
+    {
+      "path": "author-forest-provenance.json",
+      "bytes": 6911,
+      "sha256": "9e2fc1600c8bb1484ef2ecf357b1728ab4712f2271ae3abe5f337eca100ba53c"
+    },
+    {
+      "path": "author-forest-verification.json",
+      "bytes": 7531,
+      "sha256": "cc714d54040188d274fe3599461c6bc2fe21ef2d6edb5c0360fa333e9f359963"
+    },
+    {
+      "path": "author-forest-verify.py",
+      "bytes": 23646,
+      "sha256": "c1de3790bfc2e74c350648ad697b6d75e2242462318733856384ed5b27fb1633"
+    },
+    {
+      "path": "author-forest-witnesses.json",
+      "bytes": 29104,
+      "sha256": "b5eb3c9cf4d0b4e95df94b14955ab6184c684856275f2bd75e6c559a8d339bff"
+    },
+    {
+      "path": "fixture-replay.py",
+      "bytes": 23604,
+      "sha256": "afe814fb972d644ce22212a4f04def4b2bcfb89bc85adb61ede52d87f3526e2a"
+    },
+    {
+      "path": "fixture-replay.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fixture-replay.stdout.txt",
+      "bytes": 1200,
+      "sha256": "887dcf1e6d116fa1a55dc3171f7e014393f9cc7d1aea067aae76aa14c07db9de"
+    },
+    {
+      "path": "forest-verification.json",
+      "bytes": 7531,
+      "sha256": "eb22691386487a630cf15d1ad973432372c0f59454825af338115c9bc2ee732e"
+    },
+    {
+      "path": "forest-witnesses.json",
+      "bytes": 29104,
+      "sha256": "b5eb3c9cf4d0b4e95df94b14955ab6184c684856275f2bd75e6c559a8d339bff"
+    },
+    {
+      "path": "independent-check.py",
+      "bytes": 7362,
+      "sha256": "b339fbd202591df7f2636b864cfa21c13b2e24c92bbe35634bcda624963e44f1"
+    },
+    {
+      "path": "independent-check.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "independent-check.stdout.txt",
+      "bytes": 1108,
+      "sha256": "10cbcf16a440627cfbfb57f6877bbf4454b5f17abf5cbaa1ad2a9997e93fa178"
+    },
+    {
+      "path": "independent-result.json",
+      "bytes": 1108,
+      "sha256": "10cbcf16a440627cfbfb57f6877bbf4454b5f17abf5cbaa1ad2a9997e93fa178"
+    }
+  ],
+  "operations": {
+    "shared_checkout": "Read only",
+    "git_writes": 0,
+    "worktrees": 0,
+    "ci_runs": 0,
+    "remote_edits": 0,
+    "lean_runs": 0,
+    "delegated_agents": 0,
+    "all_verification_processes_exited": true
+  }
+}

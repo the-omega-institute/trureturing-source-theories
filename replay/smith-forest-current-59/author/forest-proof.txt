@@ -1,0 +1,415 @@
+EXACT FOUR-SUBSTITUTION CURRENT RECOVERY ON THE EXISTING THETA WITH FORESTS
+An unbounded exact separation from its supported CSS label
+11 December 2026; ordinary mathematical proof, not Lean/kernel acceptance.
+
+0. SOURCE AND NOVELTY BOUNDARY
+
+Theory source: the-omega-institute/trureturing-source-theories at immutable
+013b719c03379627d4afb6152c666f40ed6ed67f. The shared checkout was read only.
+All source references below are to that pin, not to a moving branch.
+
+Main manuscript M: docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS.md.
+Continuation C: docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_I.md.
+
+M §§11-15 already construct the literal forest-attached masks and their
+actual simplicial CSS complexes, and prove the scalar/class cap 10m+5.
+C §45.2 already proves the full-current lower bound 10m+nu(J)+4.
+C §§54-55 prove exact conditional conserved/nonconserved 48-prefix caps;
+in particular §55's eleven-query continuation must not be presented as
+an unrestricted lower bound. C §56 concerns fixed pair readouts and
+two different ambient models, not an adaptive theorem on our fixed X.
+C §§57-58 close unrestricted native full-current/full-response recovery
+at 56, including every marked branch. C §58 expressly says that its
+append proves no attached-forest extension. The archived author marked
+closure also gives a stretch transfer, but no attached-forest theorem.
+
+NEW relative to this pin: the matching unrestricted upper bound
+10m+nu(J)+4 on every forest-attached mask already defined in M §11,
+and hence the exact, potentially unbounded gap nu(J)-1 from its actual
+supported CSS label on its own unchanged complex. The new upper bound
+uses a cover-and-neighbor search on the conserved unanimous fibre.
+Nonconserved and marked continuations reuse the proved local mechanisms
+of C §57, after checking that no extra forest candidates are introduced.
+No literature-wide priority claim is made.
+
+1. EXACT MODEL; NO CHANGE OF COMPLEX OR ACCESS
+
+Let J have core rows (ab,ac,cb,ad,db), directed in that order from a to b
+along their branches, and any finite rooted forest attached as in M §11.
+Each added tree meets the core only at its root; no new source cycle is
+allowed. Put m=|E(J)|>=5, n=|V(J)|=m-1, and let nu=nu(J) be the minimum
+vertex-cover size. Thus nu>=2. On each source row keep exactly the four
+private paths (U,P,L,Q) of lengths (4,5,4,5). Keep the one actual shared
+vertical V_v at each source vertex. No edge, face, check, survivor circle,
+word relation, frame or conductance is added or modified by this proof.
+For each fixed complex, all data remain fixed throughout the experiment.
+
+Write D for head-positive incidence and R=Z/d, d>=2. The allowed currents
+are precisely
+
+  T=U+P+L+Q,  DT=0,  S=U+P,  V=-DS.                       (1)
+
+They are reductions of integral mask circulations, extended by zero on
+the fixed finite ambient edge set. Leaf elimination gives T=0 on forest
+rows and (-x-y,x,x,y,y) on the core. Lift x,y and U,P,L integrally, then
+set Q=T-U-P-L and V=-D(U+P) over Z. This proves integral lifting with
+the original boundary relation; no division by nonunits occurs.
+
+There are at most four arbitrary coordinate substitutions in one whole
+received word. The integral input and this complete word are fixed before
+any private seed. Off-mask substitutions consume the same budget. Every
+probe reads one previously unread original physical edge. There is no
+oracle for compressed path symbols or transformed response coordinates.
+
+THEOREM A. For every such J and every d>=2 the exact unrestricted adaptive
+hard cap for the full residue current is
+
+                         10m+nu(J)+4.                    (2)
+
+Deterministic and pointwise almost-sure zero-error private randomized
+minima with a single uniform almost-sure hard cap agree. At d=p^k, for
+every prime p and k>=1, the same number is the exact cap for the entire
+ambient modular Hodge response A_p i(z) on the SAME retained simplicial
+complex, with A_p=I+p Delta_1 and the original input-coordinate oracle.
+
+2. FINISHING LEMMA AND INITIAL STAGE
+
+The physical current code has minimum distance nine. A nonzero residue
+circulation support contains a circuit, by leaf elimination on a forest.
+A two-horizontal-path circuit in one layer has length >=4+5=9; a
+cross-layer circuit has length >=4+4+2=10; three or more horizontal
+paths cost >=12. Vertical edges alone form a matching. A unit U-P
+connector attains nine. This argument works over every R.
+
+At a partial transcript let c(h)<=4 be a candidate's ACTUAL mismatch
+count and give it weight 5-c(h). If total weight is W, at most W-1 fresh
+queries suffice. Indeed two distinct live currents cannot agree on every
+unused edge: their full distance would then be at most c(h)+c(g)<=8.
+Choose any unused separator in a fixed ordering. Every reply lowers at
+least one positive weight, while the true current survives. This is the
+physical weighted lemma of C §§45.4 and 57.1; it respects capacities,
+including each single shared vertical. It does not presume that a reply
+is honest for a candidate with unused error allowance.
+
+Read two distinct original segments of every horizontal path: 8m reads.
+If any pair disagrees, use Section 5 below. Otherwise let r be the
+unanimous path reports, F their row sums, and sigma=DF. Every compatible
+horizontal current is exactly r-epsilon, where
+
+  |supp(epsilon)|<=2,  sum_q D_row(q) epsilon_q=sigma.       (3)
+
+Its prefix cost is twice the support size and its verticals follow (1).
+This follows by charging the TWO actual sampled segments on each changed
+path, not by treating a whole path as one corrupted coordinate.
+
+3. THE NEW CONSERVED-UNANIMOUS POLICY
+
+Assume sigma=0 and subtract the conserved reporting current r, including
+its genuine verticals. The complete normalized list is zero at cost zero
+and, on each source row, the six two-path circulations alpha(i-j), with
+alpha!=0, each at cost four. Two distinct source rows have an exclusive
+endpoint, so their nonzero incidence columns cannot cancel; thus there
+are no other candidates. The two same-layer families are U-P and L-Q;
+the other four use the actual two endpoint verticals. All nonzero
+candidates are saturated: every future reply for such a candidate must
+be honest. Zero retains four possible future substitutions.
+
+Fix a minimum vertex cover W of J and any ordering of it. Query its
+actual verticals until the first nonzero normalized reply, or until W
+is exhausted.
+
+Case I: every queried cover reply is zero. Each cross-layer competitor
+has a nonzero coefficient at both its row endpoints; one of those
+endpoints is in W. Therefore all cross-layer competitors are eliminated.
+Read one unused U and one unused L segment on every row, in a fixed
+order, stopping at the first nonzero reply. These 2m tests address the
+2m remaining same-layer amplitude families separately. At a first
+nonzero reply, the tested path, row and amplitude identify at most one
+saturated competitor; every other nonzero family predicts zero there.
+Zero has cost one and weight four, so the remaining total weight is at
+most five. Four finishing queries suffice. If all 2m replies are zero,
+only zero remains. The additional hard cap in this case is
+
+                           nu+2m+4.                      (4)
+
+Case II: the first nonzero cover reply is eta at vertex v. Only zero
+and saturated cross-layer competitors on rows incident to v survive.
+The value eta fixes each competitor's amplitude by a UNIT sign, even
+when eta is a nonunit or has order two. Query previously unread actual
+verticals at neighbors of v, stopping at the first nonzero reply.
+Already read zero neighbors require no further query.
+
+If all neighbor replies are zero, every cross-layer competitor is
+eliminated, since each predicts a nonzero value at its other endpoint.
+The reporting current is the only survivor. If another nonzero reply
+is found at w, a saturated survivor must be on the single row vw and
+must predict -eta at w. There are at most four such currents, one per
+cross-layer path pair, all saturated. Zero now has cost two and weight
+three. Thus W_total<=7 and six weighted finishing queries suffice.
+An inconsistent value only removes candidates. No assumption of clean
+cover or neighbor readings for the reporting current was used.
+
+This costs at most nu+deg(v)+6 additional reads. Since a simple source
+graph has deg(v)<=n-1=m-2, and m>=5,
+
+  nu+deg(v)+6 <= nu+m+4 <= nu+2m+4.                        (5)
+
+Together (4)-(5) prove conserved-unanimous recovery within (2), for
+arbitrary forest depth, degree, root and shape. This is the part absent
+from the pinned native theorem. A minimum cover may be found by finite
+enumeration; computation has no query cost. No complexity in log d or
+in m is asserted for the candidate enumeration.
+
+4. ALL NONCONSERVED UNANIMOUS SYNDROMES
+
+4a. Single-column syndrome sigma=delta D_e, delta!=0.
+
+Decrease r_Ue by delta to obtain a known conserved comparison current C.
+After subtracting it the reports are delta on U_e and zero elsewhere.
+The complete list is:
+
+  four cost-two currents 0, delta(U-P), delta(U-L), delta(U-Q) on e;
+  cost-four same-row splits with two nonzero errors summing to delta;
+  cost-four two-row detours around e, one changed path on each detour row.
+
+For completeness, if two distinct changed rows include e, their exclusive
+endpoint forces the other coefficient to vanish. Otherwise their union
+with e has no leaf, so those three distinct rows form a triangle. A
+forest adds no triangle. Hence every candidate difference is supported
+on e and its CORE triangular detours, with the actual forced verticals.
+A peripheral core row has one detour; ab has two; a forest row has none.
+This is exactly the local list of C §57.2 or a sublist, even though the
+global comparison current can have nonzero forest coefficients.
+
+Here is the local policy and bound, to make that reuse precise. Read
+the tail and head verticals of e, with normalized replies a,b. If a is
+outside {0,delta}, the at most four saturated same-row splits require
+b=-a. The four low-cost currents have cost three after the first read.
+Thus total weight after both reads is at most eight; finish in seven
+more reads, total nine. If a is ordinary but b outside {0,-delta}, no
+saturated candidate survives and total weight is six.
+
+For ordinary a,b, the four low-cost weights sum to eight. The only
+unspecialized same-row amplitude families occur at (a,b)=(0,0) and
+(delta,-delta): respectively t(U-P), and delta U-tL+(t-delta)Q,
+with t not in {0,delta}. Each detour leaves exactly four saturated
+survivors, by choosing either of two paths in the selected layer at
+each endpoint. Signs of reversed detour rows are normalized together
+with their incidence columns, using only units +1,-1.
+
+If a=0, read a third U_e segment, with distinguished reply u=delta.
+If a=delta, read a third L_e segment, with u=0. A reply different from
+u eliminates every detour and leaves total weight <=5, including at
+most one amplitude-family member. Reply u eliminates the amplitude
+families and leaves low-cost weight seven. With zero detours W<=7;
+with one detour W<=11. The respective caps are nine and thirteen.
+
+Only e=ab can have two detours. In that case read a third P_ac segment
+when a=0, or a third L_ac segment when a=delta. Exactly two of the eight
+detour survivors predict -delta there; the other six and all four
+low-cost currents predict zero. The resulting weights for replies
+0,-delta,other are respectively 13,5,3. Four prelude probes and at
+most twelve weighted queries give cap sixteen. These are the exact
+local tables of C §57.2; the physical coordinates still exist, and
+the forest creates no new local candidate or independent vertical.
+
+Since 2m+nu+4>=16, every such branch fits (2).
+
+4b. A nonzero syndrome that is not a nonzero source column multiple.
+
+All candidates in (3) have two changed paths on distinct source rows,
+cost four and no future errors. For a pair of rows, each has an exclusive
+endpoint. The two nonzero amplitudes are determined uniquely by unit
+incidence signs. Let E_sigma be the union of all compatible row pairs.
+We prove |E_sigma|<=4, including nonunit amplitudes:
+
+  - Four nonzero syndrome vertices: the rows are disjoint, forming a
+    perfect matching of those four vertices. Three different matchings
+    would require K4, impossible in a graph of cycle rank two. Thus
+    there are at most two matchings, using at most four rows.
+  - Three nonzero vertices: the rows meet without cancellation at their
+    common vertex, and lie in the induced three-vertex graph, with at
+    most three rows.
+  - Two nonzero vertices: the rows meet and cancel at their intermediate
+    vertex. The endpoints are nonadjacent, or this would be a column
+    syndrome. There are at most two common neighbors in the double
+    triangle, and an attached forest creates no additional common
+    neighbor for a nonadjacent pair. Thus at most four rows occur.
+  - One nonzero vertex is impossible, since all incidence columns sum
+    to zero. Disjoint rows always give four nonzero vertices because
+    both amplitudes are nonzero, with no field assumption.
+
+Read one unused original segment of each of the four paths on every
+row of E_sigma: at most sixteen queries. They are truthful for the
+actual saturated current. Every possibly changed coefficient is now
+known; all other coefficients equal r. Recover verticals by (1).
+Again 16<=2m+nu+4. This handles EVERY remaining legal unanimous branch.
+
+5. MARKED PAIRS: WHY THE NATIVE CLOSURE STILL APPLIES
+
+Complete every marked path using its remaining actual segments. Let k
+be the number of marked pairs and m_i the minimum full-path mismatch
+count on marked path i. Put M=sum m_i. Each mark costs at least one,
+so k<=4. A changed unmarked coefficient costs two on its initial pair.
+As M>=1, at most one unmarked coefficient can differ from its report.
+
+A marked path of length four or five with minimum cost one has a unique
+mode; every alternative costs at least three. A path of minimum cost
+two has at most two modal values. These multiplicity facts, the unique
+incidence column of a nonzero one-row syndrome in a simple graph, and
+the weighted lemma give exactly the following bounds from C §57.4:
+
+ marks   completion reads   bound on finishing weight   additional cap
+   4          <=12                  1                       12
+   3           <=9                  2                       10
+   2           <=6                  6                       11
+   1           <=3                 11                       13
+
+Here is the case check, including its dependence on the source. For
+k=4 all minima are one and no mode can change. For k=3, M=3 fixes
+all modes; M=4 leaves at most two saturated choices. For k=2,M>=3,
+only marked values vary and their total candidate weight is <=4.
+For k=2,M=2, a candidate either changes one unmarked coefficient at
+cost 1+1+2=4, or one marked coefficient at cost 3+1=4. The observed
+syndrome identifies a UNIQUE unmarked source row and amplitude, if
+any; four path choices and at most two minorities give <=6 saturated
+currents. If the reporting syndrome is zero, only the modal tuple
+survives. No assumption about the total number of source rows is used.
+
+For k=1 there is at most one current with no unmarked change, since
+conservation fixes the marked coefficient using a unit incidence entry.
+If the marked minimum is >=2, at most two marked values have cost two;
+each permits at most four saturated unmarked-change candidates, while
+the no-change candidate has weight <=3. Thus W<=11. If the minimum is
+one, only the unique mode costs <=2. It permits at most four candidates
+with one unmarked change, each of weight two. A no-change candidate
+at that mode cannot coexist with them; any other no-change candidate
+has weight <=2. Thus W<=10. This proves the table, on an arbitrary
+simple source, with each actual shared vertical charged once.
+
+All marked branches cost <=8m+13<=10m+nu+4. Together with Sections 3-4
+this proves the deterministic upper bound in Theorem A.
+
+6. MATCHED LOWER BOUND AND STATIC PRIVATE-SEED QUANTIFIERS
+
+We recall, rather than claim authorship of, C Theorem 45.2's lower bound.
+Use on every row the two layer connectors and all four cross-layer
+rectangles, completed with the actual endpoint verticals. All are
+integral full-current witnesses. On the zero-reply branch each requires
+five support hits. Let B be the first query completing these obligations,
+and let W_B be the source vertices whose verticals have been read.
+The disjoint layer connectors require 10m horizontal hits. Any row
+uncovered by W_B needs an extra horizontal hit: with only ten its two
+connector counts would both be five, and its cheaper upper and cheaper
+lower paths would have at most two hits each. Their rectangle, whose
+endpoint verticals are unqueried, would have at most four, a contradiction.
+Therefore
+
+  B >= 10m+|W_B|+number_of_uncovered_rows >=10m+nu.
+
+The final inequality follows by adding one endpoint per uncovered row
+to form a vertex cover. Choose a witness receiving its fifth hit at B;
+follow zero before B and this witness afterward. Its cost is exactly
+four. Through B+3, zero also has at most four discrepancies. These are
+distinct currents, so a further query is necessary: cap >=B+4, proving
+(2). Ambient and vertical queries have already been counted.
+
+For any finite branch used in the converse and each compatible input,
+complete the received word with that input's honest values off the
+queried set. This gives a static whole word with exactly the displayed
+discrepancies and reproduces the branch under a deterministic policy.
+For a private randomized policy, the finite ambient set and finite ring
+give finitely many residue-input/whole-word pairs. Choose an integral
+representative per residue input and intersect the probability-one
+correctness and uniform-cap events over ALL such legal pairs. Any seed
+in that intersection yields a deterministic policy to which the lower
+bound applies. The experimental word has never been chosen as a function
+of its actual private seed. This also covers all input/word priors fixed
+before that seed. The upper policy is deterministic on every legal word.
+
+7. THE ORIGINAL PHYSICAL HODGE AND CSS READOUTS
+
+Fix p prime and k>=1. Keep the SAME simplicial complex X_t from M §§12,
+15, 30.2 and C §45.8, with its integer boundary matrices B_1,B_2 and
+the original integral relation
+
+  B_1 B_2=0,   H_1(X_t;Z)=Z/p^k[u],
+  i_*[z]=p^(k-1) H(z)[u].                                  (6)
+
+No new ambient realization or replacement diagonal presentation is used.
+On its actual ambient edge set over Z/p^k let
+
+  Delta_1=B_1^T B_1+B_2 B_2^T,  A_p=I+p Delta_1,
+  G_p=sum_{j=0}^{k-1}(-p Delta_1)^j.
+
+Then G_p A_p=A_p G_p=I, and for a cycle
+
+  A_p i(z)-i(z)=B_2(p B_2^T i(z)).                           (7)
+
+Thus current recovery computes the ENTIRE ambient response, while that
+entire response recovers z by applying G_p and restricting to the mask.
+These inverse output maps cost no probes and preserve every physical
+transcript, whole word and seed. All off-mask response coordinates are
+retained. This proves the response assertion in Theorem A for all p,k,
+including p=2,k=1. These are exactly the original modular Hodge readouts;
+the probes still read substituted input edges, as in C §57.5.
+
+On the same X_t, give every edge a p^a-level qudit. For a>=k the actual
+supported logical-Z label is p^(k-1)H(z)[u], of order p; its acquisition
+and its zero test have exact cap 10m+5 by M Theorems 14.1 and 15.1.
+For a<k the label is zero and acquisition costs zero. The supported
+logical-X quotient remains trivial. We do not alter those CSS facts or
+equate classical residue acquisition with a quantum recovery channel.
+
+COROLLARY B (exact separation on each unchanged complex). For every
+p,k>=1 as above and a>=k, full current and full ambient modular response
+have exact cap 10m+nu+4, while the actual supported CSS label and its
+zero test each have exact cap 10m+5. Their exact gap is nu(J)-1>=1.
+
+For an explicit bounded-degree family already allowed in M §11, attach
+a path c-v_1-...-v_(2q), q>=0, to the core. Then m=5+2q and nu=q+2.
+A matching of size q+2 consists of ac,db and v_(2j-1)v_(2j), 1<=j<=q.
+A cover of size q+2 is {a,b} union {v_1,v_3,...,v_(2q-1)}. Hence
+
+     full current / entire modular response: 56+21q,
+     actual nonconstant CSS label / zero test: 55+20q,
+     exact difference: q+1.                                (8)
+
+The source maximum degree is three. In particular the smallest member
+recovers the known native 56 versus 55, and q=1 gives the first new
+strictly larger gap: 77 versus 75 on its original 132-edge mask.
+The bounded-degree property avoids relying on unbounded vertex-check
+weight to obtain an unbounded additive separation.
+
+Connection heat returns with the pinned flat connection, frames and
+conductances fixed are independent of the current input. For example
+zero and a unit-gain U-P connector have identical such returns and
+different supported CSS labels for a>=k. This is the EXISTING obstruction
+of M §§30.2,39,43.5, not a new theorem here. Neither it nor (7) identifies
+a real scalar heat return with the modular full-vector response. No
+claim about a new real-heat access model or adaptive quantum recovery
+is inferred. The larger research objective remains open in those scopes.
+
+8. EXACT VERIFICATION AND LIMITS
+
+forest-verify.py uses one standard-library Python process and builds the
+actual subdivided masks, all original horizontal segments, and one
+vertical per source vertex. It independently enumerates the full sparse
+unanimous fibres, checks all local prelude replies and their weighted
+bounds over the reported finite rings, and tests other-syndrome row
+unions. It separately verifies the marked enumeration against exact
+cost-and-conservation recursion and replays fixed whole words, including
+nonzero translations, tree errors, nonunits, order-two increments,
+and the longer exact-gap examples. The saved verification JSON states
+the exact tested scope; finite testing is not the universal proof.
+
+The upper bound uses only the original incidence equations, physical
+multiplicities, saturated-candidate implications and the full-distance
+lemma. The lower bound is inherited with its complete adversary proof
+and original quantifiers. No new boundary matrix construction is needed
+to transfer the proved current cap to the existing full ambient modular
+response; no numerical ambient Smith or heat-matrix computation is
+claimed. This research packet is not published, formally verified or
+officially accepted. Source hashes and immutable locators are saved in
+forest-provenance.json. Every output is confined to the authorized smith
+directory; no worktree, Git mutation, remote write, Lean or CI was used.
