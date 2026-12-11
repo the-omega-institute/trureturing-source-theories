@@ -1,0 +1,326 @@
+Independent terminal Smith/CSS review, 11 December 2026
+VERDICT: APPROVE as an ordinary mathematical proof within its stated scope.
+
+The exact additional conditional caps are four for the actual supported
+logical-Z label and its absolute zero test, and eleven for the full residue
+current and entire ambient modular response. Their difference is seven on
+the literal SAME C55 fibre, including its original four-substitution model.
+The eleven is an attributed antecedent. This audit supplies no Lean/kernel,
+frozen, official competition, publication, Pro-seat or multi-model acceptance.
+
+The reviewed inputs are sibling smith-css-label-cost/proof.txt, replay.py
+and verification.json. Their SHA-256 values, respectively, are
+48fa524c7990929f975b5a17f7c44a5b0a5ec00992bb634d33b5a9d1d40f372c,
+1325c4484c950036e15914f62edc2e420a3523612261bf7d7ea28c5866b8ee93,
+9417eae25b7038abe8c087666295cd0935a0f19c9e663511e45a823d890c693c.
+input-hashes.json records full paths and all reviewed source hashes.
+
+1. Scope, physical hypotheses and the pin
+
+I verified a clean, read-only source checkout at
+8b9e42838d2f5511ccfb5bfa266de8257502de63. Both manuscripts match their
+exact pinned Git blobs. M is SHARED_EDGE_THETA_SMITH_READOUTS.md and C is
+SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_I.md, under docs/develop/theory.
+Their SHA-256 values are respectively
+474937a9343222180168a826ffcc479e86db0c1050de3de7e0723675a7a30717 and
+a7f708e6250770c0fc9569b43ac03b917caff57ab8f9d2640411a408f1cc4231.
+See pinned-checkout-check.json.
+
+The independent literal constructor in independent_replay.py creates rows
+(ab,ac,cb,ad,db), four internally private paths (U,P,L,Q) on each row of
+lengths (4,5,4,5), and one lower-to-upper vertical at each of a,b,c,d.
+It has 94 distinct edges and 78 vertices. The actual vertex incidence
+confirms DT=0 and V=-D(U+P); the gain is sum(U+Q). No path contraction,
+extra copy of a vertical or new physical observation is used.
+
+The prefix is C55's exact prescribed 48-read unanimous prefix: all twenty
+first path reads followed by ULQUPQ on each row, omitting the third U_ab
+and third Q_ab reads. Its counts are (2,2,2,2) on ab and (3,2,2,3) on the
+other four rows, with no vertical read. independent-verification.json saves
+the ordered original segment IDs, not just the multiplicities.
+
+The theorem quantifies over every prime p, k>=2, d=p^k, every nonzero
+delta in Z/d divisible by p, and every such reported prefix satisfying
+DF=delta D_ab. One integral mask input and one complete finite ambient
+received word are fixed before the private seed. At most four distinct
+actual coordinates are substituted; off-mask errors use this same budget.
+Each query reads a previously unread original coordinate modulo d. No true
+total or actual label is given. Computation on finite candidates is free.
+
+M Theorem 5, Theorem 15.1 and Proposition 30.2 identify the actual scalar
+mixed-relator simplicial complex X, its original integer B1,B2, off-mask
+survivor u, H1(X;Z)=Z/p^k[u], and i_*[z]=p^(k-1)H(z)[u]. The determinant
+-1 mixed-relator block, unit digit pivots, cylinder and original private
+triangle word discs justify that actual inclusion. The new proof uses
+this antecedent; it neither rebuilds X numerically nor substitutes an
+abstract presentation with the same Smith factors. The connection, faces,
+checks, conductances and integral boundary maps stay fixed throughout.
+
+2. Reconstruction of the complete fibre
+
+Decrease reported U_ab by delta and impose the forced verticals to obtain
+the known comparison circulation b. It is computable from observations.
+All residue solutions lift integrally: lift x,y and U,P,L, set source
+totals T=(-x-y,x,x,y,y), then Q=T-U-P-L and V=-D(U+P) over Z. My literal
+incidence checker verifies these lifts for every enumerated candidate.
+
+After subtracting b the prefix report is r0=delta U_ab. Write the path
+discrepancy as epsilon=r0-h. Every nonzero epsilon costs the two or three
+already sampled physical segments on that path. Thus at most two paths
+change, and their incidences sum to delta D_ab. With two distinct changed
+rows, an exposed source leaf forces a coefficient to vanish by a UNIT
+sign, so the only possible row supports complete one of the two source
+triangles. This reasoning is valid over the entire ring Z/d.
+
+The resulting list is exactly C55.1: four single ab-path discrepancies
+of size delta and prefix cost two; six unordered ab-path pairs with
+nonzero discrepancies alpha,delta-alpha, alpha not in {0,delta}, at
+cost four; and eight two-row detours with errors delta on P or L in
+each row, at cost four. There are 4+6(d-2)+8=6d distinct currents.
+The four low-cost currents retain at most two future substitutions;
+all the others are saturated and have an honest suffix.
+
+I independently recovered this set by enumerating supports of at most
+two changed original path coefficients and solving incidence equations
+using a unit endpoint. This enumeration does not call the author's
+three-family enumerator. It finds 6d and the cost split 4 versus 6d-4
+in all 33 bounded cases below. Finite cases corroborate, rather than
+replace, the universal support argument.
+
+An important retained distinction is that the free same-row split alpha
+need NOT be a multiple of delta. The full fibre therefore retains all p
+labels even when p divides delta. In particular the older constant-label
+claim in C53 applies to a different three-substitution fibre and cannot
+be imported here.
+
+3. Four queries really suffice for the actual label
+
+Subtract b at the actual queried edge, then reduce modulo p. The four
+low-cost currents reduce to zero, so their continuations can have at
+most two nonzero reduced replies. Detours also reduce to zero and have
+no future errors. Each other split reduces either to zero or to one
+honest same-row connector beta(i-j) on ab, beta nonzero in F_p, with
+its forced verticals. This validates the proposed upper relaxation:
+zero with at most two future nonzero replies, or an honest two-path
+connector. The relative label coordinate is g=U_ab+Q_ab modulo p.
+UP,UL,PQ,LQ have nonzero gain; UQ and PL have zero gain.
+
+I checked the displayed tree on its eight possible fresh physical
+coordinates: U3,U4,P3,L3,L4,Q3,Q4,Q5 on ab. A branch uses at most four.
+For an honest connector the first nonzero path and the P,L comparisons
+identify the correct gain, including the zero-gain UQ and PL cases.
+Every nonzero return requires three nonzero replies: Q,Q,Q; U,P,U;
+or U,L,L. Hence two corruptions of a reduced-zero current cannot cause
+a false nonzero result. This is valid also in characteristic two:
+0 and -x are distinct for nonzero x, and no division is used.
+
+Restoring b outputs ell(b)+p^(k-1)g[u]. At p^a-level edge qudits with
+a>=k this is the actual supported logical-Z class, so its absolute
+zero test is obtained at the same cap. At a<k every supported class is
+zero and both acquisition and the zero test have cap zero.
+
+4. The three-query lower proof is static and uses full residues
+
+For a unit beta modulo p, the proof's two pairs are:
+  h0=0,                    h1=beta(U-P);
+  h0=delta(U-L),            h1=delta U-beta L+(beta-delta)Q.
+All expressions are on ab, with their actual forced verticals. Each h0
+has prefix cost two and relative label zero; each h1 has prefix cost
+four and relative label beta modulo p. The first difference has support
+exactly the nine original UP horizontals; the second has support exactly
+the nine original LQ horizontals. The vertical difference is ZERO in
+each pair: U+P is unchanged. Both coefficients beta and delta-beta are
+units modulo p, so neither support degenerates for any allowed delta.
+These two physical supports are disjoint. Every possible first fresh
+query, including a vertical or off-mask query, misses at least one pair.
+
+For a fixed deterministic policy choose such a pair. Fix w1 by imposing
+the prescribed prefix on h1 and taking its honest suffix everywhere.
+This is one complete word with exactly four substitutions. Simulate the
+policy on w1 through its supposed stopping time of at most three reads.
+Construct w0 by imposing that same queried transcript on h0 and taking
+honest replies elsewhere. The first read is honestly identical, so the
+last two can add at most two discrepancies to h0's prefix cost two.
+The completed w0 is a legal whole static word and reproduces every
+adaptive query by induction. This is a full Z/d transcript argument,
+not just a mod-p ambiguity or an online corruption strategy.
+
+If exactly four substitutions are required, pad w0 with nonzero changes
+at unqueried mask coordinates. At least 43 remain after this prefix
+and three reads, far more than the at most two padding changes needed.
+Nothing queried or any input current changes. Both worlds have integral
+lifts and distinct actual labels after translating by b.
+
+For the absolute zero test put ell(b)=p^(k-1)h_b[u]. Choose beta mod p=1
+if h_b=0, and beta mod p=-h_b otherwise. Exactly one of the two actual
+labels is zero. Thus its lower bound holds for EVERY translated prefix.
+
+The independent replay checks all 46 first fresh mask coordinates,
+all choices of the two remaining distinct mask coordinates, and every
+h_b at (p,k,delta)=(2,2,2),(3,2,3),(5,2,20): 455,400 complete static
+three-query transcripts, padded to exactly four errors where necessary.
+Queries outside the mask are covered analytically by the identical-zero
+off-mask coordinates; they can only reduce these pairwise mismatches.
+
+For example at d=4,delta=2, first read U3 (zero-based ID 2), choose the
+LQ pair h0=2U-2L and h1=2U-L-Q. The common next reads Q3,Q4 have IDs
+15,16. Saved w0 errors are precisely IDs 9,10,15,16, while saved w1
+errors are 9,10,13,14. Both have four original-coordinate substitutions
+and the identical full-residue transcript on IDs 2,15,16. Their labels
+are 0 and 2[u]. The fourth read Q5, ID 17, separates these words.
+The full 94-coordinate witnesses are retained in static-witnesses.json.
+
+5. Private seeds and the Bockstein map
+
+For each fixed p,k and finite ambient edge set there are finitely many
+residue inputs and whole received words with this prefix. Choose one
+integral representative for each residue input; the target label is
+determined by that residue. If a private policy were pointwise almost
+surely correct with a uniform almost-sure three-query hard cap, intersect
+those probability-one events over ALL these fixed input/word pairs.
+A seed in the finite intersection gives one deterministic policy correct
+within three queries on all pairs, contradicting the construction above.
+No actual word is selected after observing an experimental private seed.
+This proves the claimed randomized lower bound; a deterministic upper
+tree already supplies the matching randomized upper bound. It does not
+assert an expected-query, nonzero-error or public-seed theorem.
+
+The Bockstein formula in proof.txt, lines 218-238, is correct on this X.
+Since [u] has exact order p^k, an integral chain F of ORIGINAL triangles
+exists with B2 F=p^k u. In the coefficient sequence
+0 -> Z --p--> Z -> F_p -> 0,
+[F mod p] is a 2-cycle class and
+beta_p([F mod p])=[B2F/p]=p^(k-1)[u], a nonzero order-p class.
+Hence beta_p restricts to an isomorphism from the one-dimensional span
+of [F mod p] onto H1(X;Z)[p], and the actual mask inclusion factors as
+i_*[z]=beta_p((H(z) mod p)[F mod p]). F need not be canonical; no claim
+that the whole H2 is one-dimensional is needed. This is an analytic
+connecting-map identity on the retained complex, not a new numerical
+boundary-matrix certificate or a new Bockstein observation oracle.
+
+Coefficient reduction sends this class to Z/p^min(k,a)[u]. It vanishes
+exactly for a<k and survives with order p exactly for a>=k, as M30.2
+requires. For 1<=j<=k the analogous connecting formula is
+beta_(p^j)([F mod p^j])=p^(k-j)[u]. Acquiring the resulting higher-order
+target H mod p^j for j>1 is not proved by the four-query result.
+The supported logical-X quotient remains trivial by the off-mask
+survivor argument in M30.2. Acquisition of a classical label is not
+an adaptive quantum recovery channel.
+
+6. What the seven-query comparison depends on
+
+C55.2 already gives the eleven-query upper bound on the COMPLETE 6d
+fibre, with actual mismatch weights and fresh physical separators.
+C55.3 excludes ten using ten genuine integer shapes, remaining error
+allowances (2,2,2,2,0,0,0,0,0,0), and capacities from the actual 46
+unused edges. There are sixteen nonconstant binary types of total
+capacity 34 and twelve constant coordinates. All four verticals are
+single-use. The allowed two symbols at each nonconstant coordinate
+remain distinct for every nonzero delta, including order two.
+
+I read the certificate recurrence, volume pruning, capacity grouping,
+independent DAG induction and static completion in C55.3-55.5. The
+review replay regenerated the losing horizon-ten certificate: 13,843
+nodes, 9,909 volume leaves. The author's embedded antecedent code is
+byte-identical to the original nonconserved_replay.py, SHA-256
+06094a96d392f7aaa25305eef74e29c947d8a315eaa5f54cd2db7064a0a795e4.
+This lower certificate is inherited, not a new label lower proof.
+
+The sibling native-label-obstruction N2 observes that those ten unscaled
+gains are (0,1,1,0,1,1,1,1,1,1). After scaling by p-divisible delta
+they ALL have baseline label ell(b), so the same eleven lower bound
+even persists when that true baseline label is supplied for the
+full-current task. This is correct. It is additional antecedent side
+information for a different task; the new label-acquisition task has
+no supplied actual label. The eleven-versus-four comparison itself
+already follows from C55 and the new theorem, without requiring N2.
+The exact-four-error version can pad lower words after at most ten
+continuation queries, leaving at least 36 unused mask coordinates.
+
+For the full ambient MODULAR response at precision d=p^k, let
+Delta1=B1^T B1+B2 B2^T, A=I+p Delta1, and
+G=sum_(j=0)^(k-1)(-p Delta1)^j. Then GA=AG=I mod p^k.
+For a genuine input cycle x=i(z), Ax-x=B2(p B2^T x).
+Thus full current and ENTIRE ambient response, including off-mask
+outputs, are query-free inverse output postprocessings. The oracle
+remains the substituted original input-coordinate oracle throughout.
+The conditional optimum is therefore 48+4=52 versus 48+11=59, gap
+seven, on exactly the same input/word/prefix fibre. This is a difference
+between optimal caps from the common prefix; it is not an assertion
+that every optimal label tree upgrades using exactly seven more reads.
+
+These are conditional numbers, not unrestricted optima. C57-58 already
+give unrestricted full-current cap 56. For exact REAL finite-time
+full-vector heat, modulo-d queries cannot distinguish integral inputs
+z and z+dW, for a nonzero integral connector W, while their real heat
+vectors differ because the exponential is invertible. That task is
+unidentifiable without a lift promise. It does not have the finite
+eleven-query theorem. Fixed-connection heat RETURN data are another,
+current-independent target and do not acquire the nonconstant label.
+
+7. Replay, novelty, attribution and the next owner action
+
+I ran the exact author's replay in memory under a non-main name and
+changed only its HERE output-directory binding to this audit directory:
+  ns = {'__name__':'audited_author_not_main','__file__':source_path}
+  exec(compile(source_text, source_path, 'exec'), ns)
+  ns['HERE'] = assigned_audit_directory
+  ns['run']()
+No mathematical routine, case, seed or threshold was altered. Its
+verification.json is identical to the author's after removing seconds;
+static-witnesses.json is byte-identical. In 33 prime-power/nonunit cases
+it checks 6,348 honest-suffix words, 6,348 nonzero translations and
+67,892 observable low-cost error words, totaling 80,588, plus 138
+first-coordinate lower witnesses and the attributed eleven certificate.
+Cases include every nonzero nonunit delta at (2,2),(2,3),(2,4),(3,2),
+(3,3),(5,2),(7,2), and delta=p at (11,2),(13,2).
+
+The separately authored standard-library independent_replay.py imports
+NO author code. It independently reconstructs graph incidence, prefix
+order, integral lifts and the sparse complete fibre, then checks the
+literal tree and 455,400 full-residue lower transcripts. It passed in
+about six seconds. Its 6,348 honest-suffix and 67,892 observable-error
+checks match the author's counts. Both fixtures are bounded exact
+arithmetic, not exhaustive tests of all moduli, all ambient words or
+all private policies. The ordinary argument above provides universality.
+
+Read-only live GitHub checks found latest Theory dev
+47e27921bf7c8f13d9197d7b83202d7fa99454c2. BOTH Smith manuscript byte
+streams equal the pin exactly. C ends at 60. live-source-check.json
+and targeted-novelty-search.json retain the exact read results.
+The actual request repository is trureturing-requests, not either code
+repository's unrelated issue-number space. Requests 1067 and 1298 are
+OPEN. The latest four 1067 follow-ups are C55, C56, C57-58 and C59-60,
+comment IDs 7594756308,7601258966,7605605260,7615116230. The last one
+explicitly excludes the separate native baseline-label obstruction.
+Forest PR 1223 merged at 3138638b2f2c3a864c4661ccb24af08716c48347.
+Neither it nor the current request successors supply the new native
+four-query label-acquisition optimum. Targeted searches also found no
+published instance of this exact theorem. This is scoped repository
+novelty, not a literature-wide priority or official unique-solve claim.
+
+Attribution must remain explicit in any publication: C55 supplies the
+fibre and eleven cap; M5/M15/M30.2 supply the actual inclusion/CSS
+interpretation; sibling native-label-obstruction supplies label counts
+and the baseline-label eleven observation; C57-60 supply later native
+and forest current results. The new work is the four-query acquisition
+tree, direct static three-query lower proof, translated absolute zero
+test, and resulting conditional gap; the Bockstein passage is its
+same-complex interpretation by the standard connecting map.
+
+The coordinator may prepare a faithful append and scoped formalization
+follow-up on existing request 1067, cross-referencing 1298 for the inherited
+scalar/CSS work while preserving existing bodies, pins and unresolved
+targets. The present audit makes NO external write. No revision is needed
+to approve the stated theorem. Publication must continue to distinguish
+this conditional result from unrestricted caps, real heat, higher-order
+targets and quantum recovery. Formalization/freezing remain outstanding.
+
+Only requested durable audit evidence and executable fixtures were created
+in this assigned directory. No builds, worktrees, external writes,
+downloads, delegates or bytecode caches were created; no background job
+remains. The shared checkout and author inputs were preserved. No disposable
+test trees or temporary downloads require cleanup. Runner-owned logs and
+briefs were left untouched. The sshx envelope and completion sentinel are
+published atomically in the supplied attempt directory, with this durable
+audit as log_ref.

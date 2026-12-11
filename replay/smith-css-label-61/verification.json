@@ -1,0 +1,155 @@
+{
+  "status": "PASS",
+  "theory_pin": "8b9e42838d2f5511ccfb5bfa266de8257502de63",
+  "checkout_clean": true,
+  "pinned_volumes": [
+    {
+      "path": "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS.md",
+      "bytes": 361960,
+      "lines": 4879,
+      "sha256": "474937a9343222180168a826ffcc479e86db0c1050de3de7e0723675a7a30717",
+      "matches_pinned_blob": true
+    },
+    {
+      "path": "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_I.md",
+      "bytes": 275846,
+      "lines": 4854,
+      "sha256": "a7f708e6250770c0fc9569b43ac03b917caff57ab8f9d2640411a408f1cc4231",
+      "matches_pinned_blob": true
+    }
+  ],
+  "append": {
+    "target": "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_I.md",
+    "lines": 77,
+    "combined_lines": 4931,
+    "capacity": 5000,
+    "continuation_II_needed": false,
+    "numbering": [
+      61,
+      62
+    ],
+    "first_block_heading": true,
+    "terminal_anchor_exact": true,
+    "all_previous_bytes_preserved_in_memory": true,
+    "repository_files_written": 0
+  },
+  "replay": {
+    "status": "PASS",
+    "theory_pin": "8b9e42838d2f5511ccfb5bfa266de8257502de63",
+    "label_extra_exact": 4,
+    "inherited_current_and_modular_response_extra_exact": 11,
+    "author_counters": {
+      "all_fibre_static_honest_suffix_words": 6348,
+      "nonzero_translation_static_words": 6348,
+      "low_cost_static_observable_error_words": 67892
+    },
+    "independent_counters": {
+      "honest_suffix_words": 6348,
+      "observable_error_words": 67892
+    },
+    "independent_static_lower_transcripts": 455400,
+    "inherited_certificate": {
+      "nodes": 13843,
+      "sphere_leaves": 9909,
+      "horizons": {
+        "1": 25,
+        "2": 410,
+        "3": 1678,
+        "4": 4082,
+        "5": 4667,
+        "6": 2222,
+        "7": 618,
+        "8": 124,
+        "9": 16,
+        "10": 1
+      }
+    },
+    "writes": 0
+  },
+  "portability": {
+    "command": "python3 -I -B replay.py",
+    "python_minimum": "3.9",
+    "standard_library_only": true,
+    "tested_working_directory": "/",
+    "reads_repository": false,
+    "network": false,
+    "writes": 0,
+    "source_programs_preserved_byte_for_byte": true,
+    "author_result_comparison": "Exact except elapsed time and relocated original-source pathname; source hash unchanged.",
+    "static_witness_comparison": "Byte-identical",
+    "independent_result_comparison": "Exact except elapsed time."
+  },
+  "artifacts": [
+    {
+      "file": "append.txt",
+      "bytes": 13876,
+      "sha256": "8d171f50ff2e19c86780177de30bb185a699a4e6b7ef9235acf15814bcac9e2f"
+    },
+    {
+      "file": "replay.py",
+      "bytes": 3423,
+      "sha256": "a10aad9867d853b21acdc452c5baf402b97f9bc48510fa5bb214a8b140add55e"
+    },
+    {
+      "file": "provenance.json",
+      "bytes": 3699,
+      "sha256": "fbc908c30d7d30cd5f14ea52c54438ab8e6975f6cb16b453b800dcede51cc203"
+    },
+    {
+      "file": "replay-verification.json",
+      "bytes": 777,
+      "sha256": "55cade844bfac55d556ed2ed22ed7445ce5a6e8c2e5196344799e677616123d3"
+    },
+    {
+      "file": "author-proof.txt",
+      "bytes": 17057,
+      "sha256": "48fa524c7990929f975b5a17f7c44a5b0a5ec00992bb634d33b5a9d1d40f372c"
+    },
+    {
+      "file": "author-replay.py",
+      "bytes": 11156,
+      "sha256": "1325c4484c950036e15914f62edc2e420a3523612261bf7d7ea28c5866b8ee93"
+    },
+    {
+      "file": "author-expected.json",
+      "bytes": 15046,
+      "sha256": "9417eae25b7038abe8c087666295cd0935a0f19c9e663511e45a823d890c693c"
+    },
+    {
+      "file": "static-witnesses.json",
+      "bytes": 7739,
+      "sha256": "ceab05cbd1c07d6ca6887c29a70dd83281875a791356179e04a8d7af406048fd"
+    },
+    {
+      "file": "audit.txt",
+      "bytes": 19056,
+      "sha256": "c8260489a5ae08693503391956f2093389e472931286bf27099faeb755452b6e"
+    },
+    {
+      "file": "independent_replay.py",
+      "bytes": 10414,
+      "sha256": "a615946d5d7f6a62c5be9ab2647ac15038dd285ccfd4f5d7c2b0f0bf3e7e311e"
+    },
+    {
+      "file": "independent-expected.json",
+      "bytes": 14294,
+      "sha256": "8a09d9e9047392c98074eb6b0ddf85832b200daa9f0c6a926a9a2c1f3eb3601e"
+    },
+    {
+      "file": "nonconserved_replay.py",
+      "bytes": 12380,
+      "sha256": "06094a96d392f7aaa25305eef74e29c947d8a315eaa5f54cd2db7064a0a795e4"
+    }
+  ],
+  "scope": "Ordinary quantified proof with bounded exact replay. No Lean/kernel/frozen or official acceptance claimed. Eleven is inherited from C55.",
+  "cleanup": {
+    "worktrees_created": 0,
+    "builds": 0,
+    "delegations": 0,
+    "external_mutations": 0,
+    "downloads": 0,
+    "bytecode_caches": 0,
+    "temporary_test_program_removed": true,
+    "retained": "Requested append, exact source/proof/audit packet, portable runner, bounded evidence and sshx envelope only."
+  }
+}

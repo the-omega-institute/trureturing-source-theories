@@ -1,0 +1,6 @@
+### 61.4. Same-complex Bockstein and full modular response
+
+Since $[u]$ has exact order $p^k$, an integral chain $F$ of original triangles satisfies $B_2F=p^ku$. For $0\to\mathbb Z\xrightarrow{p}\mathbb Z\to\mathbb F_p\to0$, the connecting map satisfies $\beta_p([F\bmod p])=p^{k-1}[u]$. Thus $i_*[z]=\beta_p((H(z)\bmod p)[F\bmod p])$ is the actual Bockstein image on this $X$. Coefficient reduction gives precisely (61.2). No extra filling or observation is introduced.
+
+The eleven-query current cap and lower certificate are Theorem 55.1 and §§55.2–55.5. Put $\Delta_1=B_1^TB_1+B_2B_2^T$, $A=I+p\Delta_1$, $G=\sum_{j=0}^{k-1}(-p\Delta_1)^j$. Then $GA=AG=I$ modulo $p^k$; for an input cycle $x=i(z)$, $Ax-x=B_2(pB_2^Tx)$. Thus full current and the entire ambient modular vector $Ai(z)$, including off-mask outputs, are inverse output postprocessings under the same original input-coordinate oracle, as in §45.8. The exact eleven cap transfers. Its static lower words can be padded to exactly four errors outside the at most ten continuation reads, leaving at least $36$ unused mask coordinates. This preserves its lower bound under the exact-four convention.
+

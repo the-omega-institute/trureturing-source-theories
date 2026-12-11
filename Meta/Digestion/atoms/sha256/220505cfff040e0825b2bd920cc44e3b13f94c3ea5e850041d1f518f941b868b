@@ -1,0 +1,14 @@
+### 61.3. Static lower bound and private seeds
+
+Fix a deterministic policy claiming three queries and choose a unit $\beta\in R$ modulo $p$. The two possible pairs of normalized integral currents are
+
+$$
+(h_0,h_1)=(0,\,\beta(U-P)),\qquad
+(h_0,h_1)=(\delta(U-L),\,\delta U-\beta L+(\beta-\delta)Q),
+\tag{61.3}
+$$
+
+all on $ab$ with their forced verticals. Each $h_0$ has prefix cost $2$ and relative label zero; each $h_1$ has prefix cost $4$ and relative label $\beta\bmod p$. The differences have the disjoint original supports $U\cup P$ and $L\cup Q$, respectively, since $\beta$ and $\delta-\beta$ are units; both vertical differences vanish. Stopping before a query already confuses a pair. Every first fresh query, including a vertical or off-mask coordinate, misses at least one support. Select that pair. Fix the entire word $w_1$ by imposing the prefix on $h_1$ and taking honest values everywhere else: it has exactly four errors. Simulate the policy on $w_1$ through its stopping time, at most three new reads. Fix $w_0$ by imposing the same prefix and entire queried transcript on $h_0$, honest elsewhere. The first read agrees honestly, so $w_0$ has at most $2+2=4$ errors. Induction on adaptive decisions gives the same transcript. For exactly four errors, pad $w_0$ with nonzero substitutions on unqueried mask coordinates; at least $94-48-3=43$ remain. Translate both inputs and complete words by $b$. The integral lifts and distinct labels remain valid. This constructs static words for a fixed deterministic policy.
+
+For a randomized policy, choose one integral representative of each residue current. The finite ambient set gives finitely many legal residue input/word pairs with this prefix, under either error-count convention. Intersect their probability-one correctness and uniform three-query-cap events. A seed in this intersection gives one deterministic policy correct on all pairs, contradicted by (61.3). This does not choose an experimental word after seeing its private seed. Write $\ell_a(b)=p^{k-1}h_b[u]$. For the absolute zero-test lower bound, take $\beta\bmod p=1$ if $h_b=0$, and $-h_b$ otherwise: exactly one of the two absolute labels is zero. This proves both minima for every translated prefix.
+

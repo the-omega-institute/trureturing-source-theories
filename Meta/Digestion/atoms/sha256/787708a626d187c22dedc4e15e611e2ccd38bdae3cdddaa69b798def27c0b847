@@ -1,0 +1,6 @@
+A nonzero path discrepancy costs all its two or three sampled physical segments, so at most two paths change and their incidences sum to $\delta D_{ab}$. A single changed row must be $ab$. Two distinct changed rows cannot include $ab$; adjoining $ab$, a source leaf would force a nonzero coefficient to vanish with a unit incidence sign, so the rows must complete one of the two triangles. Their coefficients must both equal $\delta$, and the budget allows only $P,L$. Two changes on one row lie on $ab$ and sum to $\delta$. This is the division-free §55 exhaustion, giving exactly:
+
+- Four cost-two currents $0,\delta(U-P),\delta(U-L),\delta(U-Q)$ on $ab$.
+- For each unordered pair $i,j$ of $ab$ paths, $h=r^0-\alpha i-(\delta-\alpha)j$, $\alpha\notin\{0,\delta\}$: $6(d-2)$ cost-four currents.
+- $h=r^0-\delta i-\delta j$ on row pairs $(ac,cb)$ or $(ad,db)$ with both paths in $\{P,L\}$: eight cost-four currents.
+
