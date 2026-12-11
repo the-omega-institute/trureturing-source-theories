@@ -1,0 +1,4 @@
+## 25. Bounded tangents at a constant background and small-contrast models
+
+Let $\Omega\subset\mathbb R^n$ be bounded, connected and Lipschitz, $n\ge2$, with access to its entire boundary $\Gamma$. Put $H=L^2_0(\Gamma,dS;\mathbb R)$, with actual surface measure, one total-zero-current constraint and one global boundary-mean voltage gauge, including when $\Gamma$ is disconnected. For real $\sigma\in L^\infty(\Omega)$ with positive essential infimum, $N_\sigma:H\to H$ denotes the actual physical Neumann-to-Dirichlet operator. Its derivative is taken in the $L^\infty$ coefficient norm. No spatial regularity of a direction beyond boundedness is assumed in this section.
+

@@ -1226,3 +1226,145 @@ Authorship and evidence are separate. The rank proof is assembled from the origi
 The defensible advance is this precise full-boundary rank regularity extension and its fixed-compact-model transfer. There is no assertion of a new full-data uniqueness theorem, a first generic one-current theorem, or a priority guarantee. The results do not assert unrestricted one-current recovery of the infinite-dimensional Lipschitz class, dimension two, partial-boundary recovery by this CGO route, finite-electrode or point-reading equivalence, a universal cutoff, effective conditioning, or a reconstruction algorithm. A compact model is fixed before selecting the recorder spaces; this preserves the earlier alias results, which select a cutoff before constructing an aliased family. These are complete prose mathematical proofs with stated primary inputs, not Lean/kernel proofs or claims of official acceptance.
 
 ## 追加锚（本行以下为增补区）
+## 25. Bounded tangents at a constant background and small-contrast models
+
+Let $\Omega\subset\mathbb R^n$ be bounded, connected and Lipschitz, $n\ge2$, with access to its entire boundary $\Gamma$. Put $H=L^2_0(\Gamma,dS;\mathbb R)$, with actual surface measure, one total-zero-current constraint and one global boundary-mean voltage gauge, including when $\Gamma$ is disconnected. For real $\sigma\in L^\infty(\Omega)$ with positive essential infimum, $N_\sigma:H\to H$ denotes the actual physical Neumann-to-Dirichlet operator. Its derivative is taken in the $L^\infty$ coefficient norm. No spatial regularity of a direction beyond boundedness is assumed in this section.
+
+**Theorem 25.1 (Infinite physical tangent rank at every positive constant).** For every constant $c>0$ and every nonzero real $h\in L^\infty(\Omega)$,
+
+$$
+\operatorname{rank}DN_c[h]=\infty.
+$$
+
+Proof. Scaling gives $DN_c[h]=c^{-2}DN_1[h]$, so write $T_h=DN_1[h]$. The variational Neumann equation gives
+
+$$
+\langle g,T_hf\rangle_H=-\int_\Omega h\nabla u_f\cdot\nabla u_g,
+$$
+
+where $u_f,u_g$ are the harmonic Neumann solutions modulo constants. Complexify this identity bilinearly. For every entire harmonic polynomial $u$, the almost-everywhere normal flux $j_u=\nu\cdot\nabla u$ belongs to $L^\infty(\Gamma)$, has total integral zero by the Lipschitz-domain divergence theorem, and its Neumann solution is $u$ modulo a constant. Extend $h$ by zero to $\widetilde h$ on $\mathbb R^n$, and set $F=\Delta\widetilde h/2\in\mathcal E'(\mathbb R^n)$. For harmonic polynomials $u,v$,
+
+$$
+\langle F,uv\rangle
+=\frac12\int_{\mathbb R^n}\widetilde h\,\Delta(uv)
+=\int_\Omega h\nabla u\cdot\nabla v
+=-\langle j_v,T_hj_u\rangle_{\rm bil}.
+$$
+
+All distributional pairings with polynomials use a smooth compact cutoff equal to one near $\operatorname{supp}\widetilde h$. In particular the zero extension retains every boundary contribution to $\Delta\widetilde h$. If $T_h$ had finite rank $R$, every matrix of these pairings would have rank at most $R$.
+
+We use exactly the following adapted statement of Alexandrov–Rozenblum, *Finite rank Toeplitz operators: some extensions of D. Luecking's theorem*, [arXiv:0805.2693v1, Theorem 4.1, PDF p.8](https://arxiv.org/pdf/0805.2693v1#page=8): for any compactly supported distribution $F\in\mathcal E'(\mathbb C^m)$, if
+
+$$
+\operatorname{rank}[\langle F,z^\alpha\overline z^{\,\beta}\rangle]_{\alpha,\beta\in\mathbb N_0^m}\le R<\infty,
+$$
+
+then $\#\operatorname{supp}F\le R$ and $F$ is a finite sum of differential operators applied to point masses. This statement permits distributions of arbitrary finite order and complex sign.
+
+If $n=2m$, identify $\mathbb R^n=\mathbb C^m$. Both $z^\alpha$ and $\overline z^{\,\beta}$ are harmonic, so the preceding flux identity supplies this full moment-matrix rank bound. Thus $\operatorname{supp}\Delta\widetilde h$ lies in a finite set $S$. Weyl's lemma makes $\widetilde h$ harmonic on the connected open set $\mathbb R^n\setminus S$. It vanishes on an exterior open set by compact support, hence everywhere off $S$ by harmonic unique continuation. Since $S$ is null and $\widetilde h$ is bounded, $h=0$ almost everywhere.
+
+For odd $n\ge3$, let $P$ be any orthogonal projection onto a hyperplane $E$, whose dimension $n-1$ is even, and write
+
+$$
+h_E(y)=\int_{\mathbb R}\widetilde h(y+te)\,dt,\qquad e\perp E,\quad |e|=1.
+$$
+
+A ball containing $\operatorname{supp}\widetilde h$ bounds the fiber lengths, so $h_E\in L^\infty_c(E)$. Testing with pullbacks and a cutoff equal to one near that support gives $P_*F=\Delta_Eh_E/2$. Harmonic polynomials on $E$ pull back to harmonic polynomials on $\mathbb R^n$, so their moment matrices still have rank at most $R$. The even-dimensional argument just proved yields $h_E=0$. Fubini gives $\widehat h_E(\xi)=\widehat{\widetilde h}(\xi)$ for $\xi\in E$. Every real frequency lies in some such hyperplane; Fourier injectivity on $L^1$ yields $h=0$, the desired contradiction. This uses the special structure $F=\Delta\widetilde h/2$. The unrestricted odd-dimensional distributional harmonic-rank theorem is not being invoked: Alexandrov–Rozenblum §5, pp.10–11, restricts its odd-dimensional result to measures. $\square$
+
+**Corollary 25.2 (One actual current for a fixed bounded small-contrast family).** Fix a real subspace $V\subset L^\infty(\Omega)$ of dimension $d\ge1$ and any nested finite-dimensional real subspaces $H_m\subset H$ with dense union, with orthogonal projections $P_m$. Put $r=2d+1$ and $k=r+1$. There exist a finite $m$ and $s>0$ such that
+
+$$
+\min_{h\in V,\ \|h\|_\infty=1}s_k(P_mDN_1[h]|_{H_m})\ge s.
+$$
+
+Here $s_k$ is the $k$th singular value. To specify an allowed contrast radius, equip $X=H^1(\Omega)/\mathbb R$ with its gradient norm, let $\gamma:X\to H$ be the globally mean-zero trace, and put $C_\Omega=\|\gamma\|^2$. Choose any
+
+$$
+0<\delta<\min\{1/2,\ s/(16C_\Omega)\},\qquad
+K_\delta=\{v\in V:\|v\|_\infty\le\delta\}.
+$$
+
+Fix a positive-definite covariance square root $Q$ on $H_m$, sample one current $f=Qx$ with $x\sim N(0,I_{H_m})$, and independently sample $r$ independent standard Gaussian rows $g_i\in H_m$. All rows record the same physical voltage:
+
+$$
+\mathcal T_{f,G}(v)=\big(\langle g_i,N_{1+v}f\rangle_H\big)_{i=1}^r,\qquad v\in K_\delta.
+$$
+
+Almost surely there is $b=b(f,G)>0$ such that, simultaneously for every $v,w\in K_\delta$ and $h\in V$,
+
+$$
+\|\mathcal T_{f,G}(v)-\mathcal T_{f,G}(w)\|_2\ge b\|v-w\|_\infty,
+\qquad
+\|D\mathcal T_{f,G}(v)[h]\|_2\ge b\|h\|_\infty.
+$$
+
+Moreover $b$ may be chosen with the log-free design-confidence bound
+
+$$
+\mathbb P\{b\le\varepsilon\}\le C\varepsilon\quad(0<\varepsilon\le1/2),\qquad
+c_\xi=\min\{1/2,\ \xi/\max(1,C)\}\quad(0<\xi<1).
+$$
+
+Thus both inequalities hold with the deterministic $b=c_\xi$, uniformly over the family, with probability at least $1-\xi$. The finite $m$, margin $s$, allowed radius and finite $C$ depend on the fixed model and recorder; $C$ also depends on $\delta$ and $Q$. The conductivity loss here is exactly $\|(1+v)-(1+w)\|_\infty$.
+
+Proof. Identify $X$ with its dual by the unit-conductivity energy. For $v\in L^\infty$ let $B_v:X\to X$ represent $\int_\Omega v\nabla u\cdot\nabla w$, so $\|B_v\|\le\|v\|_\infty$. The actual physical map and its derivative are
+
+$$
+N_{1+v}=\gamma(I+B_v)^{-1}\gamma^*,\qquad
+DN_{1+v}[h]=-\gamma(I+B_v)^{-1}B_h(I+B_v)^{-1}\gamma^*.
+$$
+
+The inverse series gives analyticity in the $L^\infty$ unit ball; the compact trace $X\to H$ makes these physical operators compact. The $L^\infty$ unit sphere of $V$ is compact. Theorem 25.1 and singular-value continuity therefore give a positive uniform $k$th singular value on its derivative family. Strong convergence $P_m\to I$ gives norm convergence of $P_mT_hP_m$ to $T_h$, uniformly on that compact family, by compactness of each $T_h$ and a finite operator-norm net. This supplies $m,s$.
+
+The inverse formulas also give, for $\|v\|_\infty\le\delta<1$,
+
+$$
+\|DN_{1+v}-DN_1\|_{\mathcal L(L^\infty,\mathcal L(H))}
+\le\frac{2C_\Omega\delta}{(1-\delta)^2}<s/2
+$$
+
+at the stated radius. Each normalized secant equals
+
+$$
+\frac{N_{1+v}-N_{1+w}}{\|v-w\|_\infty}
+=\int_0^1DN_{1+w+t(v-w)}
+\left[\frac{v-w}{\|v-w\|_\infty}\right]dt.
+$$
+
+Convexity of $K_\delta$ makes it, and each unit $V$-tangent, less than $s/2$ from the corresponding $T_h$. Weyl's singular-value inequality thus gives a compressed $k$th singular value at least $s/2$ throughout. This norm comparison controls cancellation along chords.
+
+Let $\mathcal C$ be the operator-norm closure of these normalized secants together with all unit $V$-tangents. It is compact and has covering number $\mathcal N(\mathcal C,\eta)\le M\eta^{-2d}$ for $0<\eta\le1$. Indeed secants and tangents are parametrized by
+
+$$
+(v,h,t)\longmapsto\int_0^1DN_{1+v-uth}[h]\,du,
+\quad v\in K_\delta,\quad \|h\|_\infty=1,\quad
+0\le t\le2\delta,\quad v-th\in K_\delta.
+$$
+
+This is a compact parameter set. Bounded first and second coefficient derivatives on a larger positive neighborhood make the map Lipschitz. The unit sphere of a finite-dimensional normed space has covering exponent $d-1$ (use its Lipschitz radial parametrization from a Euclidean sphere), giving $d+(d-1)+1=2d$. This also includes every tangent at $t=0$.
+
+Use the compact matrix-family probability argument of §18, whose hypotheses have now been checked without imposing the spatial assumptions of Theorem 17.1. Explicitly, put $A_m=P_mA|_{H_m}$ and
+
+$$
+b=\min_{A\in\mathcal C}\|GA_mQx\|_2.
+$$
+
+Uniformly in $A$, $\|A_mQx\|$ dominates $(s/2)s_{\min}(Q)\chi_k$. Conditioning on the one common $x$ gives $\mathbb P\{\|GA_mQx\|\le t\}\le C_0t^r$, since
+
+$$
+\mathbb E\chi_k^{-r}=2^{-r/2}\frac{\Gamma((k-r)/2)}{\Gamma(k/2)}<\infty.
+$$
+
+For completeness, stack $z=(x,\operatorname{vec}G)$ in dimension $D=(r+1)\dim H_m$. The identity $e^{\|z\|^2/4}d\gamma_{I_D}=2^{D/2}d\gamma_{2I_D}$ yields the weighted small-ball bound $2^{D/2}C_0(t/2)^r$, because inflating both Gaussian factors doubles their product. On the shell $2^{j-1}<\|z\|\le2^j$ the map $A\mapsto GA_mQx$ has Lipschitz constant at most $\beta4^j$, where $\beta=\max(1,\|Q\|)$. A deterministic $\varepsilon/(\beta4^j)$-net has at most $M\beta^{2d}4^{2dj}\varepsilon^{-2d}$ centers. The weighted bound makes each shell's contribution at most a constant times
+
+$$
+\varepsilon^{r-2d}4^{2dj}e^{-4^{j-2}}.
+$$
+
+The series converges; the ball $\|z\|\le1$ contributes $O(\varepsilon^{r-2d})$ by the ordinary small-ball bound. Since $r-2d=1$, this proves the linear tail, almost-sure positivity and the stated confidence modulus. These nets are deterministic; no independence of shell and small-ball events is assumed. Finally $g_i\in H_m$ implies $\langle g_i,P_mN_{1+v}f\rangle=\langle g_i,N_{1+v}f\rangle$: these are measurements of the original PDE. $\square$
+
+The rank input is a direct application of Alexandrov–Rozenblum 4.1; its even-dimensional harmonic reduction and projection ideas are antecedents in their §5. The author derivation `rough-tangent-constant-conductivity.txt` and the independent `single-current-rough-tangent-audit/audit.txt` supply the present bounded-direction application and its checked physical formulation. Brown's energy concentration, as reformulated in the Brown–García–Zhang appendix ([DOI 10.1088/0266-5611/32/11/115015](https://doi.org/10.1088/0266-5611/32/11/115015), repository PDF Theorem 5.1, p.19; journal Theorem A.1), concerns continuous coefficients and continuous test weights. Its boundary-trace argument in §22 does not furnish traces for arbitrary $L^\infty$ directions; the polynomial-flux proof above needs none.
+
+Alberti–Sanna–Santacesaria [arXiv:2612.13517v1, §1.4, Proposition 6.7(ii), Theorems 3.1/3.2 and A.4](https://arxiv.org/pdf/2612.13517v1) already supplies derivative rank for $W^{2,\infty}$ backgrounds and directions in $n\ge3$ on $C^{1,1}$ domains, and the one-current/$2d+1$-row compact inverse principle. APSS Proposition 5.1, Lemma 5.2 and Proposition 5.3 and ASS Lemma A.2 supply analytic, compact-family and truncation antecedents; the log-free confidence proof is the existing §18 argument. Harrach's piecewise-polynomial/local-access scope remains credited in §19. The extension here is arbitrary bounded tangents at constants in every $n\ge2$ and their fixed-model small-contrast consequence. Only the selected finite rank margin persists in that neighborhood: infinite rank at nonconstant rough backgrounds, a radius or cutoff uniform over all $V$, recovery of an infinite-dimensional bounded class, and partial-boundary or finite-electrode equivalence are not asserted. Retain the existing manuscript authorship; §§22–24 belong to the separate publication.
+
+## 追加锚（本行以下为增补区）
