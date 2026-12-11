@@ -31,6 +31,10 @@ make atom-context SOURCE=actual-minimum-cut-kernel ATOM_ID=05a3789a520a4d00402bc
 
 `show-atom` reads one atom. `decompose` accepts `ATOM_ID`, optional `SPLIT_AT` byte offsets and `DRY_RUN=1`. `settle`, `settle-batch` and `settle-clear` take `REQUEST`, `REQUESTS` and `ATOM_ID` respectively. Use `source-dispatch SOURCES=… DEFAULT=excluded` to opt out of automatic selection. `retire-sources SOURCES=… MODE=archive` previews retirement of a terminal source. Repeat with `WRITE=1` to apply it. Inspect the Git diff and commit the writer's output with the corresponding source change.
 
+## Reproduce the Erdős 699 prime-gap certificate
+
+With mise installed, run `make erdos699-prime-gap` in this checkout. The command writes the JSON certificate for the interval through 2^31 and includes the first prime above that endpoint when measuring gaps. To select a shorter interval, pass `PRIME_GAP_ENDPOINT=1000`. [Source volume, sections 26–28](docs/develop/theory/ERDOS_699_BINOMIAL_COMMON_PRIME.md)
+
 ## Check a settlement batch
 
 Run `make settle-context-check REQUESTS=rows.toml` to preview the same ordered `[[requests]]` input as `make settle-batch`. The preview evaluates each row against the preceding successful rows in memory. It reports every unusable row with its record number, verifies neighbor IDs and the selected occurrence, and exits nonzero when any row fails. Apply the batch with `make settle-batch REQUESTS=rows.toml`.

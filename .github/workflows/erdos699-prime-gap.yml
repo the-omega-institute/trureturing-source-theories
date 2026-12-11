@@ -1,0 +1,54 @@
+name: Reproduce the Erdős 699 prime-gap certificate
+on:
+  pull_request:
+    paths:
+      - .github/workflows/erdos699-prime-gap.yml
+      - Meta/erdos699-prime-gap/**
+      - Makefile
+  push:
+    branches: [dev]
+    paths:
+      - .github/workflows/erdos699-prime-gap.yml
+      - Meta/erdos699-prime-gap/**
+      - Makefile
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04-arm, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          sparse-checkout: Meta/erdos699-prime-gap
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+        with:
+          install: false
+      - name: Reproduce the reported interval and check pin restoration
+        env:
+          MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE"
+          make --no-print-directory erdos699-prime-gap > "$RUNNER_TEMP/issued.json"
+          cd "$RUNNER_TEMP"
+          echo '504b286ce3217a5ae8f6a6e469d7acf4fcb5bd2f4bcc16386f33fd1bc8cb19a5  issued.json' | shasum -a 256 -c -
+          cd "$GITHUB_WORKSPACE"
+          result=0
+          make erdos699-prime-gap PRIME_GAP_ENDPOINT=2 2>"$RUNNER_TEMP/invalid.log" || result=$?
+          test "$result" = 2
+          grep -F 'invalid bound/segment size' "$RUNNER_TEMP/invalid.log"
+          pin=Meta/erdos699-prime-gap/mise.toml
+          mv "$pin" "$RUNNER_TEMP/pin.toml"
+          result=0
+          make erdos699-prime-gap 2>"$RUNNER_TEMP/withdrawn.log" || result=$?
+          test "$result" = 2
+          grep -F "$pin" "$RUNNER_TEMP/withdrawn.log"
+          mv "$RUNNER_TEMP/pin.toml" "$pin"
+          make --no-print-directory erdos699-prime-gap > "$RUNNER_TEMP/restored.json"
+          cmp "$RUNNER_TEMP/issued.json" "$RUNNER_TEMP/restored.json"

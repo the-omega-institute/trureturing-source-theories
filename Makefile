@@ -17,3 +17,9 @@ export SOURCE SOURCES ATOM_ID GID ATOMS REQUEST REQUESTS PLAN ALLOW_MISSING SELE
 
 $(COMMANDS): build
 	@bash scripts/digestion.sh "$@"
+
+.PHONY: erdos699-prime-gap
+PRIME_GAP_ENDPOINT ?= 2147483648
+erdos699-prime-gap: export PRIME_GAP_ENDPOINT := $(value PRIME_GAP_ENDPOINT)
+erdos699-prime-gap: Meta/erdos699-prime-gap/mise.toml
+	@mise -C Meta/erdos699-prime-gap exec -- trureturing-erdos699-prime-gap "$$PRIME_GAP_ENDPOINT"
