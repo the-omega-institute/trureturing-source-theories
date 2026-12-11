@@ -1,0 +1,22 @@
+### 90.3. A three-shift alias and attribution
+
+An explicit physical $\mathcal C_0,k=1$ alias has $a=1$, $\beta=\log2$, $b_0=2\log2$, $\gamma_0=1$, $b=\log2$, and
+
+$$
+ \gamma=\frac{35596}{43573},\quad c=\frac{595690744}{47625289},\quad
+ \lambda=\frac{43573}{3279},\qquad
+ \ell(x)=\frac{44(993x+809)}{3279x+43573}.
+$$
+
+It matches $H_s$ at $x=1,4,9$. For exact mass use (90.4) with $t=1/100$, $d=1/10$, $B=(1+t)^2c/\lambda$, $D=\lambda(2\log2-B)-2(1+t)d$, $r=d^2/D$. The leaf residues are $r,c-r$, allocations $tr+d,t(c-r)$ and hub ground $\gamma-tc-d$. The bound $\log2>2/3$ proves
+
+$$
+ D>\frac{5097163472521}{1071569002500}>0,\qquad
+ 0<r<\frac{10715690025}{5097163472521}<c,\qquad
+ \gamma-tc-d=\frac{1409349583}{2381264450}>0.
+$$
+
+The exact mass is $2\log2$, so the whole capacity is $4+6\log2$ in both models. The symmetric temperatures at $z=1,2,3$ are $85/279$, $178157/1272711$, $807683/10547669$. The antisymmetric temperatures differ at all three shifts. More generally §85.4's antisymmetric probe sets the hub and its attachment to zero, and still recovers length linearly; the new constraints do not alter that local inverse.
+
+The Schur representation, Robin spectral measure, quadrature obstruction, physical lead transfer and Gaussian conditional-KL argument are antecedents from §§84–85 and 88–89. The exact all-mass realization range and one-extra-state construction, strict mass deficit and corrections for both quadrature and finite interpolation, and changed pole-free laws are the contributions of this append. The original source related to the broader anchor is S. Avdonin and J. Edward, [An inverse problem on a metric graph with cycle](https://arxiv.org/html/2508.10121v1), arXiv:2508.10121v1 (13 August 2025), Theorem 1. Its data include Schrödinger eigenvalues and eigenfunction normal derivatives at a boundary vertex and an adjacent internal vertex along a specified ring edge; its recovery of four lengths and potentials is a different experiment. No resolution of that external inverse problem or outside priority is claimed.
+

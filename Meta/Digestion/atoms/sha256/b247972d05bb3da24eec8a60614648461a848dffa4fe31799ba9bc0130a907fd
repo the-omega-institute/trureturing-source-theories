@@ -1,0 +1,111 @@
+**Theorem 90.3 (Sharp fixed-capacity hybrid experiment).** At this reference, with at most $k\ge1$ visible poles, the sharp local anchored length bound and minimal deterministic exact symmetric scalar count are
+
+$$
+ |b-b_0|\le C\delta^{1/p},\qquad
+ (p,N)=\begin{cases}(4k+3,2k+3),&\mathcal C_+,\\(4k+1,2k+2),&\mathcal C_0.\end{cases}
+ \tag{90.10}
+$$
+
+Here $\delta$ is the maximum raw error at any $N$ fixed distinct positive shifts. Constants are local in length and reference data, uniformly in all hidden coefficients. Full-positive-shift sharpness families have exactly the reference capacity, $k+1$ internal leaves and $k$ visible poles. Every deterministic adaptive protocol with fewer than $N$ queries has an exact different-length alias. Under independent conditional Gaussian reading noise of fixed known variance $\sigma^2>0$, anchored testing against $r\le s\le s_0$ to any fixed target sum of errors in $(0,1)$ costs $\Theta(\sigma^2r^{-2p})$. The lower bound allows measurable randomized adaptive shift selection, with one alternative fixed before its private seed.
+
+*Proof.* For $b=b_0-s$, the exact load transporting the reference reading is
+
+$$
+ H_s(x)=2z\frac{1+\rho_0e^{-2sz}}{1-\rho_0e^{-2sz}},\qquad
+ \rho_0=\frac{\gamma_0-2z}{\gamma_0+2z}.
+ \tag{90.11}
+$$
+
+At each fixed positive shift, the successive inverses
+
+$$
+ \psi=[C^2/(V-T^{-1})-V]/a,\qquad
+ \ell=2G^2/(F-\psi)-2F
+ \tag{90.12}
+$$
+
+have denominators separated from zero near the raw reference and $b_0$. They give $\max_i|\ell(x_i)-H_s(x_i)|\le C\delta$ uniformly in attachment coefficients.
+
+We recall the §85 continuous-measure obstruction to specify the underlying bound. Set $v=\gamma_0s/2$. On $[0,1]$ let $A_v=-d^2/dy^2$ with $f'(0)=vf(0)$, $f(1)=0$, and $U_0(y)=(1+vy)/(1+v)$. The spectral measure $\mu_v$ of $A_v^{-1}$ at $U_0$ gives
+
+$$
+ H_s(x)=\frac{\gamma_0}{1+v}+2sx\int\frac{d\mu_v(u)}{1+s^2xu}.
+ \tag{90.13}
+$$
+
+Indeed the Robin solution $U_q(1)=1$ of $-U_q''+qU_q=0$ satisfies $U_q=U_0-q(A_v+q)^{-1}U_0$ and $U_q'(1)-U_0'(1)=q\langle U_q,U_0\rangle$; use $q=s^2x$. The measures have common compact support $[0,U]$, moments continuous at $v=0$, and $\mu_0$ has infinite positive support because every half-integer cosine mode has nonzero integral. The explicit inverse difference is
+
+$$
+ (A_v^{-1}-A_0^{-1})f(y)
+ =-\frac{v(1-y)}{1+v}\int_0^1(1-t)f(t)\,dt,
+$$
+
+which also proves the needed moment continuity.
+
+Pad $p_j=1/\lambda_j$ by zeros to $k$ factors, put $X=\max x_i$, $Q(x)=\prod_j(1+p_jx)/(1+p_jX)$ and let $D$ be the divided difference of order $n=N-1$. Both $\ell Q^2$ and $H_s(0)Q^2$ have degree below $n$. Polynomial division and $D[(1+hx)^{-1}]=(-h)^n/\prod_i(1+hx_i)$ imply
+
+$$
+ |D[H_sQ^2]|=2s\int
+ \frac{h^d\prod_j((h-p_j)/(1+p_jX))^2}{\prod_i(1+hx_i)}\,d\mu_v(u),
+ \qquad h=s^2u,
+ \tag{90.14}
+$$
+
+where $d=1$ in $\mathcal C_+$ and $d=0$ in $\mathcal C_0$. The formula extends at $h=0$. As $0<Q(x_i)\le1$, the load error bounds its left side. Factoring $s^{4k+2d+1}$ from the right leaves a lower bound by a constant times
+
+$$
+ \int u^d\prod_j\left(\frac{u-t_j}{1+t_j}\right)^2d\mu_v(u),
+ \qquad t_j=p_j/s^2.
+$$
+
+The factors are $Au-(1-A)$ for $0\le A\le1$. Their products form a compact family of nonzero polynomials. Infinite positive support gives a uniformly positive squared integral at $v=0$, and finite-moment continuity gives it for small $v$. This proves (90.10). The capacity restriction cannot invalidate an inverse bound, and (90.9) excludes $s<0$.
+
+For sharpness use positive $k$-node Gaussian quadrature for $\mu_v$ in $\mathcal C_0$ (degree $2k-1$ exactness), or positive Radau quadrature with zero and $k$ positive nodes in $\mathcal C_+$ (degree $2k$ exactness). These follow from degree-$k$ orthogonal polynomials for $d\mu_v$ or $u\,d\mu_v$: their roots are simple positive interior nodes by sign changes, polynomial division proves exactness, and cardinal squares prove positive weights. The finite moment Gram matrices stay positive near $v=0$. Replacing the integral in (90.13) by the quadrature gives $\lambda_j=1/(s^2u_j)$, $c_j=2sw_j\lambda_j$ and, at the zero node, $\eta=2sw_0$. Its ground is $H_s(0)>0$.
+
+Crucially, both quadratures integrate constants exactly for $k\ge1$, so
+
+$$
+ \ell_s'(0)=2s\|U_0\|_2^2
+ =2s\frac{1+v+v^2/3}{(1+v)^2}<2s,
+ \qquad
+ 2s-\ell_s'(0)=\frac{2sv(1+2v/3)}{(1+v)^2}
+ =\gamma_0s^2+O(s^3).
+ \tag{90.15}
+$$
+
+Theorem 90.1 realizes this very load with physical mass exactly $2s$ using $k+1$ leaves, without changing any reading or visible pole. A finite geometric expansion through quadrature exactness gives, for every $x\ge0$,
+
+$$
+ |\ell_s(x)-H_s(x)|\le
+ \begin{cases}Cs^{4k+3}x^{2k+2},&\mathcal C_+,\\Cs^{4k+1}x^{2k+1},&\mathcal C_0.\end{cases}
+$$
+
+For any nonnegative load in (90.7),
+
+$$
+ 0<\partial_\ell\psi\le\tfrac12\operatorname{sech}^2(bz),\qquad
+ |\partial_\psi T|\le a/\beta^2.
+ \tag{90.16}
+$$
+
+Here $\psi\ge0$ follows from $F^2-G^2=z^2$, $T\le1/P$, and $C\le1/\beta$. Along the positive segment of loads, (90.16) exponentially suppresses every polynomial in $z$ uniformly for $b\ge b_0/2$. Hence $\sup_{z>0}|T_s-T_0|\le Cs^p$, proving sharpness even with the full raw curve.
+
+For exact aliases fix $q=N-1$ distinct squared shifts $x_i$ and put $D_s(u)=\prod_i(1+s^2x_iu)$, $d\nu_s=d\mu_v/D_s$. Apply the same Gaussian or Radau rule to $\nu_s$, and set $W_j=w_jD_s(u_j)$. The load
+
+$$
+ \ell_s(x)=\gamma_s+2sx\sum_j\frac{W_j}{1+s^2xu_j}
+ \tag{90.17}
+$$
+
+has exactly the transported secant slopes between $x_0$ and each $x_i$, because $D_s$ divided by those two factors has degree $q-2$, within exactness. Choose $\gamma_s$ to match at $x_0$; it tends to $\gamma_0>0$. Exactness through degree $q-2$ and bounded nodes and weights give
+
+$$
+ \sum_jW_j=\mu_v([0,U])+O(s^{2(q-1)}),\qquad
+ \ell_s'(0)=2s-\gamma_0s^2+O(s^3)<2s,
+ \tag{90.18}
+$$
+
+since $q\ge3$. Again impose exact mass with Theorem 90.1. Pad a smaller query set by distinct positive shifts. For a deterministic adaptive protocol freeze its queries on the reference transcript; a single alias matching that list reproduces the choices and replies by induction. This proves necessity of $N$. This exact-count statement does not claim randomized transcript equality.
+
+For Gaussian upper testing, (90.10) separates every $r\le s\le s_0$ alternative by $cr^p$ in some fixed coordinate, or by the fixed radius of the raw inverse ball. Repeating the $N$ shifts and thresholding sample means at half that gap costs $O(\sigma^2r^{-2p})$ by Gaussian tails. For the lower bound fix the full-curve mass-calibrated alternative at $s=r$ before any seed. At the same numerical history, the next-shift kernel is common to both hypotheses and each conditional Gaussian KL cost is at most $C^2r^{2p}/(2\sigma^2)$. The chain rule gives $\mathrm{KL}\le nC^2r^{2p}/(2\sigma^2)$ even with measurable private randomization; the seed contributes zero. The testing bound $1-\mathrm{TV}$ and $\mathrm{TV}\le\sqrt{\mathrm{KL}/2}$ prove necessity. Bounded stopping is padded. $\square$
+

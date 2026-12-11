@@ -1,0 +1,36 @@
+**Theorem 91.3 (Exact finite-data cable aliases).** Fix $k\ge1$ and any $q=2k+2$ distinct positive symmetric shifts in the opening class, or $q=2k+1$ in the massless-hub class. For every sufficiently small fixed shortening $s>0$, there is a graph with $k+1$ strictly positive-density leaf cables, positive atomic leaf capacities, strictly positive grounds and exact capacity $C_{\rm ref}$ whose raw readings equal the reference at all those shifts. This holds at both the positive-ground and optional zero-ground references of §90. It implies the corresponding deterministic adaptive undersampling obstruction in this cable-count class.
+
+*Proof.* The finite interpolation in Theorems 90.3–90.4 gives an ideal canonical load with distinct positive $\lambda_j$, positive $c_j$, $\gamma>0$, $\eta>0$ in the opening class, and strict $M=2s>\ell'(0)$. Select the $t,d$ in (90.4) strictly at this load, and hold them fixed. In a neighborhood of the canonical parameters
+
+$$
+ \theta=(\gamma,\eta,c_1,\lambda_1,\ldots,c_k,\lambda_k)
+ \quad\hbox{or}\quad
+ \theta=(\gamma,c_1,\lambda_1,\ldots,c_k,\lambda_k),
+$$
+
+formulae (90.3)–(90.5), with
+
+$$
+ \Delta(\theta)=M-\eta-(1+t)^2\sum_jc_j/\lambda_j,
+ \qquad
+ r(\theta)=\frac{d^2}{\lambda_1\Delta(\theta)-2(1+t)d},
+$$
+
+give a smooth positive physical realization with the same exact total $M$. The inequalities $\Delta>0$, $0<r<c_1$ and $\gamma-t\sum c_j-d>0$ are strict and persist; in the massless class $\eta$ stays zero. This supplies actual physical coordinates, rather than treating a residue as a mass.
+
+The load-evaluation Jacobian at the $q$ nodes is invertible. Its columns are evaluations of
+
+$$
+ 1,\quad x\ \hbox{(opening class)},\quad
+ \frac{x}{x+\lambda_j},\quad -\frac{c_jx}{(x+\lambda_j)^2}.
+ \tag{91.2}
+$$
+
+A linear combination vanishing at all nodes, multiplied by $\prod_j(x+\lambda_j)^2$, is a polynomial of degree at most $q-1$ and has $q$ distinct roots. It is identically zero. Its double-pole coefficients first remove all $\lambda_j$ variations since $c_j\lambda_j>0$; its simple poles remove the $c_j$ variations since $\lambda_j>0$; the remaining affine or constant part removes the other variations. Thus the square matrix is invertible.
+
+Replace every ideal edge by a cable of fixed length $L_i>0$, conductivity $g_i(\theta)L_i$ and common capacity $\varepsilon$, subtracting $\varepsilon$ from its leaf atom. At every fixed positive shift, $t\coth t$ and $t\operatorname{csch}t$ are even analytic functions near $t=0$, hence analytic in $\varepsilon$ through $t^2=x\varepsilon/g_i(\theta)$. The finite conormal matrix and its leaf Schur complement are analytic in $(\theta,\varepsilon)$ near the ideal load; the leaf block is positive definite there. This analytic continuation is used only for the implicit function theorem; final cables have $\varepsilon>0$.
+
+Let $\Phi(\theta,\varepsilon)$ be the $q$ new effective-load values minus the target $H_s(x_i)$. At the ideal solution $\Phi(\theta_0,0)=0$, and its $\theta$ derivative is exactly the invertible matrix above because the mass-constrained physical realization has canonical load $\ell_\theta$ at $\varepsilon=0$. The finite-dimensional implicit function theorem supplies $\theta(\varepsilon)$ with $\Phi=0$ for every sufficiently small positive $\varepsilon$. Strict positivity, pole separation, $M>\ell_\theta'(0)$ and positive residual atoms persist. Total mass remains exactly $M$ at every parameter value, since each added cable capacity is subtracted from its own atom. Equation (90.7) therefore gives precisely the reference raw temperatures and (90.9) gives $C_{\rm ref}$. The allowed $\varepsilon$ neighborhood can depend on this fixed $s$; no uniform neighborhood as $s\to0$ is asserted.
+
+For fewer nodes, pad by distinct positive shifts. Freeze a deterministic adaptive protocol on its reference transcript and apply the construction to that finite list; induction reproduces its choices and replies. These are actual metric-edge diffusion operators with the form and physical Riesz observations of §88, not merely interpolation of arbitrary functions. $\square$
+

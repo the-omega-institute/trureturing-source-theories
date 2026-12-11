@@ -1,0 +1,30 @@
+{
+  "research_pin": "334b046c5e1e16858903e8624921d4f1c949d094",
+  "pinned_manuscript_sha256": "74ac887973ac5be8ab420deeeb5c8569390c3d4b48205c80274b6ddd740bbada",
+  "sections": [
+    90,
+    91
+  ],
+  "authorship": "Heat proof and replay supplied by their author; positive-density transfer supplied separately and checked by that author without claiming authorship. Independent Codex publication audit and native append from delivery-heat. No Pro review of these additions claimed.",
+  "exact_replay": {
+    "python": "3.9.6",
+    "sympy": "1.14.0",
+    "commands": [
+      "python3 -B replay.py",
+      "python3 -B independent_check.py"
+    ],
+    "author_assertions": 78,
+    "independent_assertions": 15
+  },
+  "files": {
+    "proof.txt": "a48f3f6052b61a4ecf4d319f91ed91d9b666955aef22ed8e4792f0100607e136",
+    "positive-density-transfer.txt": "834500c56d7a60e21cf8cbf963851790132cc1cdafc297974482001b7839ac99",
+    "replay.py": "d75e698b262bbcecbe282453d41d88d1b63873cd0b6c1b65dc9ac3321628bbc5",
+    "replay-output.txt": "f214d16b29e1fc048006b19f2136e5ded05f3293d1c34914058a2c5c371da14a",
+    "independent_check.py": "faf4ea3f220f74a12433c82dff96f5320d3b4a8804a79540f9160788c54835f7",
+    "independent-output.txt": "15c77df8dc1438181a5e38237e78c106a8be7baf5eb9cca4995e289e6736cee7",
+    "audit.txt": "dc3fb481d8dfb3234a7a04863e751b4f8d31ac653c0d9d39d94a748ad1395b60",
+    "source-attribution.txt": "d387e0d40fe4644809f304c83b814cee25a8d5e87133d32b2960e8fba5e11921"
+  },
+  "scope": "Sharp upper bounds/counts are for the hybrid visible-pole experiment. Positive-density cable extension provides full-curve lower bounds and exact finite-data aliases under a leaf-cable count. Dynamic atomic masses remain allowed; uniform density lower bounds and higher-dimensional PDE transfer are not asserted."
+}

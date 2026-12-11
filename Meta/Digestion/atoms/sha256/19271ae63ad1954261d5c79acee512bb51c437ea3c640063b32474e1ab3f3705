@@ -1,0 +1,37 @@
+**Theorem 90.4 (The pole-free and zero-reference exceptions).** At $k=0$ and $\gamma_0>0$, $\mathcal C_+$ has sharp $(p,N)=(2,2)$ and Gaussian cost $\Theta(\sigma^2r^{-4})$. At the optional reference $\gamma_0=0$ of Theorem 89.2, keeping strictly positive free candidate grounds, $k\ge1$ retains (90.10) and its Gaussian powers, whereas $k=0$ in $\mathcal C_+$ has sharp $(p,N)=(3,1)$ and Gaussian cost $\Theta(\sigma^2r^{-6})$. In either reference, $\mathcal C_0,k=0$ has length fixed by capacity alone.
+
+*Proof.* For $k=0$, Theorem 90.1 forces $\eta=2s$ and $\ell(x)=\gamma+2sx$. At positive $\gamma_0$,
+
+$$
+ H_s(x)=\gamma_0+s(2x-\gamma_0^2/2)
+ -\tfrac12s^2\gamma_0(2x-\gamma_0^2/2)+O(s^3).
+$$
+
+Its secant slope at two distinct fixed $x_i$ is $2s-\gamma_0s^2+O(s^3)$; the candidate slope is exactly $2s$. Equation (90.12) gives $s^2\le C\delta$. Choosing $\gamma=H_s(0)$ and $\eta=2s$, (90.13)–(90.15) give $|\ell-H_s|\le C(s^2x+s^3x^2)$ for all $x\ge0$, hence a full raw gap $O(s^2)$ by (90.16). At one fixed query choose instead $\gamma=H_s(x)-2sx>0$ for sufficiently small $s$, obtaining an exact alias of the same mass. Thus two is minimal.
+
+At $\gamma_0=0$, $H_s(x)=2\sqrt x\tanh(s\sqrt x)$, (90.13) uses the fixed mass-one measure $\mu_0$, and (90.14) is unchanged. The fixed-shift inverse still works since $F-\psi=G^2/F>0$ at the zero-load reference. For $k\ge1$, use the same quadrature but the load
+
+$$
+ \ell_s(x)=s^p+2sx(1-s^{p-1})\sum_j\frac{w_j}{1+s^2xu_j}.
+$$
+
+For $0<s<1$ it has positive ground, positive residues and the permitted mass, with $\ell_s'(0)=2s(1-s^{p-1})<2s$. Its extra load error is at most $s^p(1+2x)$. Theorem 90.1 and (90.16) give exact capacity and full raw error $O(s^p)$.
+
+For finite interpolation use (90.17) with $v=0$. Let $E$ mean integral minus quadrature with respect to $\nu_s$, and $P_0=D_s/(1+s^2x_0u)$. Matching at $x_0$ needs
+
+$$
+ \gamma_s=2sx_0E[P_0],\qquad
+ \ell_s'(0)=2s(1-E[D_s]).
+$$
+
+Both errors are strictly positive. For Gaussian quadrature, the Hermite remainder is $\pi_k(u)^2 f^{(2k)}(\xi)/(2k)!$; for Radau it is $u\pi_k(u)^2 f^{(2k+1)}(\xi)/(2k+1)!$. For $f=P_0$ its degree is one above exactness with positive leading coefficient; for $f=D_s$ it is two above with positive coefficients. The required derivatives are strictly positive on $[0,U]$, so the remainder is positive on positive $u$ away from the nodes. Infinite positive support makes each integrated error positive. Thus the interpolating load has strictly positive ground and $\ell_s'(0)<2s$, and Theorem 90.1 applies. This proves the same exact-count lower bound for $k\ge1$.
+
+For $k=0$, any one fixed positive shift instead satisfies
+
+$$
+ \ell(x)-H_s(x)\ge2sx-2\sqrt x\tanh(s\sqrt x)
+ =\tfrac23s^3x^2+O(s^5).
+$$
+
+It gives $s^3\le C\delta$ and excludes every exact different-length alias at that shift. Zero queries cannot do so. Choose $\eta=2s$, $\gamma=s^3$ for sharpness. Integrating $\tanh^2y\le y^2$ gives $0\le y-\tanh y\le y^3/3$, hence a full load error bounded by $s^3+(2/3)s^3x^2$ and full raw gap $O(s^3)$. All Gaussian claims follow by the preceding fixed-shift and full-curve testing argument. If $\eta=0,k=0$, (90.9) forces $s=0$. $\square$
+

@@ -1,0 +1,121 @@
+Independent mathematical audit — 11 December 2026
+Read-only Theory pin: 334b046c5e1e16858903e8624921d4f1c949d094.
+Continuation-I source SHA256: 74ac887973ac5be8ab420deeeb5c8569390c3d4b48205c80274b6ddd740bbada.
+
+Inputs copied byte-for-byte into this delivery directory:
+proof.txt: a48f3f6052b61a4ecf4d319f91ed91d9b666955aef22ed8e4792f0100607e136
+replay.py: d75e698b262bbcecbe282453d41d88d1b63873cd0b6c1b65dc9ac3321628bbc5
+positive-density-transfer.txt: 834500c56d7a60e21cf8cbf963851790132cc1cdafc297974482001b7839ac99
+
+Verdict: the quantified ordinary mathematical results pass with the exact
+scope and qualifications written in native-append.txt. No Lean claim.
+
+1. Every finite physical realization, not only the constructive star:
+K is the grounded internal conductance block and M is the actual positive
+diagonal mass. In each component coupled to the hub, the maximum principle
+gives 0<K^{-1}b<1, strictly because every internal ground is positive.
+Differentiating d-b^T(K+xM)^{-1}b yields ell'(0)=eta+sum m_i w_i^2,
+strictly below total actual mass. This proves the excluded endpoint in the strictly positive-ground class.
+If internal grounds are allowed to vanish, as in §84, the range is instead
+[M_*, infinity): the standard g=c,h=0,m=c/lambda leaves attain M_*.
+This endpoint is explicitly delimited in the native append; its sharp
+length/query conclusions also hold in the larger nonnegative-ground class.
+The split-residue construction has positive leaf g,h,m and positive hub
+ground. For any M>ell'(0), t then d can be chosen strictly, r tends to zero,
+and the displayed exact identity yields M, not only an expansion. Its
+repeated clamped eigenvalue has only one coupling direction, giving exactly
+k visible poles and one dark state. At k=1 the one-state finite upper mass
+endpoint proves the claimed uniform necessity. No k>1 minimal-state
+classification is asserted. Pole-free connected positive-mass attachments
+cannot have nonzero coupling without a positive spectral residue.
+
+2. Physical dynamic heat and masses:
+For total-current input the Riesz coordinate is 1/m_i and the actual
+resolvent matrix is (K+xM)^{-1}. The written cable/atomic form is the
+self-adjoint physical form of §88, including massless trace junctions.
+The rational witness's generalized characteristic polynomials and exact
+heat weights agree; the full heat traces differ by one dark eigenmode.
+Coupling cables preserves all exterior resolvents and heat entries.
+The full symmetric lead/hub Schur complement was checked, including the
+factor two. The original replay computes an actual hyperbolic cable
+example. Our additional checker verifies total-current scaling and its
+inverse-mass t=0 weight. Finite positive shifts remain Laplace samples.
+
+3. Hybrid sharp rates and exact counts:
+C_ref=4+2 beta+2 a b0, so normalized attachment mass must equal 2s.
+The §85 normalized divided-difference obstruction remains valid under the
+mass restriction. Its product-polynomial compactification excludes zero
+polynomials; infinite positive measure support gives a uniform positive
+lower bound, even for poles tending to zero or infinity. Fixed-node raw
+inversion is uniform in microscopic coefficients inside the raw inverse
+ball. Gaussian upper testing handles models outside that ball separately.
+Quadratures integrate constants exactly for k>=1. The continuous Robin
+norm gives a strict gamma0 s^2+O(s^3) deficit, and the exact mass theorem
+fills it without changing the load. The reweighted finite interpolation
+has slope deficit of the same leading size, since q>=3 and the quadrature
+error in its reweighted mass is O(s^(2(q-1))). Positive ground persists.
+Polynomial load errors times the exponential cable sensitivity give a
+uniform full-positive-shift RAW-temperature gap. The Gaussian lower bound
+uses a single full-curve candidate fixed before the random seed and the
+same-history conditional KL chain rule. The exact-count lower proof freezes
+a deterministic reference transcript; it does not establish randomized
+exact indistinguishability.
+
+4. Exceptions checked separately:
+At k=0 and positive reference ground, eta=2s fixes the affine slope while
+the transported secant slope is 2s-gamma0 s^2+O(s^3): p=2, N=2.
+At zero reference ground, for k>=1, both modified-quadrature interpolation
+errors P0 and D_s are strictly positive by their Hermite remainders.
+This supplies simultaneously positive candidate ground and the strict
+physical-mass margin, even though the original Robin deficit is zero.
+At k=0, zero reference ground and strictly positive candidate ground,
+one positive reading excludes every different-length candidate, and the
+sharp full-curve order is s^3: p=3, N=1. In the massless k=0 class, length
+is fixed by capacity alone. Fixed-DC-ground §89.1 is a different constraint.
+
+5. Positive-density conversion:
+For each ideal leaf edge, kappa=gL, rho=C/L gives cable capacity C and
+the exact conormal block in the input. Both eigenvalue increments are in
+[0,xC/2]. Removing C from the leaf atom preserves total physical mass;
+minimum-form comparison with 0<=w<=1 gives absolute load difference at
+most x sum C_i. Physical cable transfer therefore yields a uniform raw
+error bounded by const sum C_i, allowing the desired s^p alternatives.
+No strictly positive lower density bound uniform in s is imposed.
+
+6. Finite-node implicit-function proof:
+Hold t,d fixed in the split realization, vary the q canonical parameters,
+and retain M=2s exactly. Its map is smooth on strict inequalities, as
+shown by Delta(theta), r(theta), and the positive hub ground. At epsilon=0,
+this physical mass-constrained map has exactly the canonical load.
+A Jacobian null variation, after clearing squared pole denominators, is
+a degree <=q-1 polynomial with q distinct roots. Double then simple pole
+coefficients and the affine part force the variation to vanish.
+Even cable power series supply analyticity through epsilon=0; the Schur
+leaf block stays invertible. IFT therefore gives physical solutions at
+all sufficiently small positive epsilon, for each fixed s. Residual atom
+masses stay positive and cable capacity is subtracted exactly. The IFT
+neighborhood need not be uniform as s approaches zero. The exact matching
+is for raw temperatures by the actual Schur formula, not just load symbols.
+
+7. Budgets and attribution:
+The hybrid sharp upper bounds and counts use at most k distinct visible
+rational poles, allowing k+1 internal states. After cable replacement the
+budget is k+1 added cables with distributed modes; only lower bounds and
+exact aliases transfer. A matching cable-budget inverse upper theorem,
+uniform-density class, separately prescribed microscopic masses and
+higher-dimensional PDE transfer are not proved. Antecedents §§84–89,
+especially the already-known equal-capacity dark spectra of §88.7, are
+credited. Avdonin–Edward v1 Theorem 1 was independently read in the original
+HTML; its internal derivative spectral data are a different experiment.
+The relevant excerpt is retained in source-attribution.txt.
+
+Verification: the finished author replay passed 78 exact assertions,
+including five final cable-extension/Jacobian checks added after our first
+73-assertion snapshot. The finished proof and replay were read in exact diff
+and replace that snapshot; the author also corrected its old count footer.
+Final author text is preserved verbatim, with the separately supplied
+companion argument's authorship distinguished explicitly. The independent checker passed
+15 exact assertions, including k=1 and k=2 confluent determinants and the
+physical smooth fixed-mass map. All-order assertions rest on the written
+proof, not those finite checks. No Pro review of these new results is
+claimed, and no earlier Pro scope is enlarged.

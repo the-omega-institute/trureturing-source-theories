@@ -1,0 +1,20 @@
+**Lemma 91.1 (Mass-preserving cable approximation at all positive shifts).** Replace an ideal hub-leaf conductance $g>0$ by a length $L>0$ cable of normalized conductivity $gL$ and density $C/L$, $C>0$, while subtracting $C$ from that leaf's atomic capacity. For finitely many such leaves and $C_i<m_i$, the total capacity is unchanged, all atoms remain positive, and their effective hub loads satisfy
+
+$$
+ |\ell_{\rm cable}(x)-\ell_{\rm ideal}(x)|\le x\sum_i C_i,
+ \qquad x\ge0.
+ \tag{91.1}
+$$
+
+Physical attachment coefficients are obtained by multiplying all these normalized quantities by $a$.
+
+*Proof.* Set $t=\sqrt{xC/g}$. The exact cable conormal block is
+
+$$
+ g\begin{pmatrix}t\coth t&-t\operatorname{csch}t\\-t\operatorname{csch}t&t\coth t\end{pmatrix}.
+$$
+
+At $C=0$ it extends to the ideal conductance block. The increments in its symmetric and antisymmetric eigenvalues are $gt\tanh(t/2)$ and $g[t\coth(t/2)-2]$. Both belong to $[0,xC/2]$. For the second use $t\coth(t/2)\ge2$ and $t\coth(t/2)-t\tanh(t/2)=2t/\sinh t\le2$; for the first use $\tanh u\le u$.
+
+At hub temperature one the effective hub load is the minimum of the shifted quadratic form over the leaf temperatures. Both original and replacement minimizers satisfy $0\le w_i\le1$: their vertex matrices have nonpositive off-diagonals and nonnegative row sums, with positive shifted leaf grounds, so the maximum principle applies. For any such $w$, the edge increment at $(1,w)$ lies in $[0,xC(1+w^2)/2]$. Atomic subtraction contributes $-xCw^2$. The total variation therefore has absolute value at most $xC$. Test each minimized quadratic form at the other form's minimizing leaf temperatures and sum over leaves. This gives (91.1). Cable capacity $\rho L=C$ exactly cancels the removed atomic capacity; multiplication by $a$ preserves the physical statement. $\square$
+

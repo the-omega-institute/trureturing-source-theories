@@ -1,0 +1,59 @@
+**Theorem 90.1 (Exact physical mass range with one extra state).** Fix
+
+$$
+ \ell(x)=\eta x+\gamma+\sum_{j=1}^k\frac{c_jx}{x+\lambda_j},
+ \qquad \gamma>0,\quad\eta\ge0,\quad c_j,\lambda_j>0,
+ \qquad M_*:=\ell'(0)=\eta+\sum_jc_j/\lambda_j,
+ \tag{90.1}
+$$
+
+with distinct $\lambda_j$. Realizations are finite positive conductance networks attached to the hub, connected to it, with positive diagonal internal masses, strictly positive internal and hub grounds, and hub mass exactly $\eta$. For $k\ge1$, their exact possible total attachment capacities are $(M_*,\infty)$. Every such capacity is realized by a star with $k+1$ positive-mass leaves, exactly $k$ visible poles and one invisible clamped mode. The extra state is necessary as a uniform guarantee already at $k=1$. For $k=0$, no connected positive-mass internal state is possible and the capacity is exactly $\eta$.
+
+*Proof.* Write the physical shifted block as
+
+$$
+ \begin{pmatrix}\eta x+d_0&-b^T\\-b&K+xM\end{pmatrix},
+ \qquad M=\operatorname{diag}(m_i)>0.
+$$
+
+Here $b\ge0$ and $K\mathbf1=b+h$, with $h_i>0$. The inverse of each internal grounded conductance component is positive; connection to the hub gives $w=K^{-1}b>0$, and $w=\mathbf1-K^{-1}h<\mathbf1$. Differentiating the hub Schur complement gives
+
+$$
+ \ell'(0)=\eta+b^TK^{-1}MK^{-1}b
+ =\eta+\sum_i m_iw_i^2<\eta+\sum_i m_i.
+ \tag{90.2}
+$$
+
+This necessity concerns every allowed finite realization. To attain the range, a leaf with allocated $c,\lambda,d>0$ has
+
+$$
+ g=c+d,\qquad h=(c+d)d/c,\qquad m=(c+d)^2/(c\lambda),
+ \qquad g-\frac{g^2}{xm+g+h}=d+\frac{cx}{x+\lambda}.
+ \tag{90.3}
+$$
+
+Let $C=\sum c_j$, $B=\sum c_j/\lambda_j$ and prescribe $M>M_*$. Choose $t>0$ with $tC<\gamma$ and $M_0=\eta+(1+t)^2B<M$. Put $\Delta=M-M_0>0$. Split $c_1$ into $r,c_1-r$ at the same $\lambda_1$. Allocate $d_1=tr+d$, $d_2=t(c_1-r)$ and $d_j=tc_j$ otherwise, where $d>0$ is so small that
+
+$$
+ d<\gamma-tC,\qquad 2(1+t)d<\lambda_1\Delta,\qquad
+ r=\frac{d^2}{\lambda_1\Delta-2(1+t)d}<c_1.
+ \tag{90.4}
+$$
+
+These strict choices exist since $r\to0$ as $d\to0$. Use (90.3) and hub ground $\gamma-tC-d>0$. The mass is exactly
+
+$$
+ \eta+(1+t)^2B+\frac{2(1+t)d+d^2/r}{\lambda_1}=M.
+ \tag{90.5}
+$$
+
+The clamped mass-normalized generator is diagonal with $\lambda_1$ twice and the other $\lambda_j$ once; the coupling at a residue-$c$ leaf is $g/\sqrt m=\sqrt{c\lambda}$. Thus exactly one direction in the repeated eigenspace is orthogonal to hub coupling. With zero hub and exterior temperatures it remains a full eigenmode after any cable attachment. At $k=1$, one internal state necessarily has (90.3) with $0<d<\gamma$, so its total mass is restricted to
+
+$$
+ \eta+c/\lambda<M<\eta+(c+\gamma)^2/(c\lambda).
+$$
+
+Two states realize even the excluded upper endpoint and every larger mass. Finally, a nonzero coupling vector has at least one nonzero projection in the positive spectral decomposition of $M^{-1/2}KM^{-1/2}$, giving a nonzero resolvent residue. A pole-free connected attachment therefore has no internal states. $\square$
+
+If internal grounds are allowed to be nonnegative, as also permitted by §84 and the form in §88, the exact range is instead $[M_*,\infty)$. Indeed $0<w_i\le1$ gives $M\ge M_*$; the endpoint is attained with $k$ leaves $g_j=c_j$, $h_j=0$, $m_j=c_j/\lambda_j$, and hub ground $\gamma$. Equality forces every $w_i=1$, hence every internal ground to vanish. The strict interior is already realized above. The sharp inverse and testing results below continue to hold in this larger class: the upper obstruction only uses the canonical load, while all attaining competitors already have strictly positive grounds.
+
