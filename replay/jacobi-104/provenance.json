@@ -1,0 +1,46 @@
+{
+  "request": {
+    "repository": "the-omega-institute/trureturing-requests",
+    "number": 1126
+  },
+  "review_pin": "128731aaafb1d3cf8100a0767498d4d5475dc534",
+  "publication_base": "7ac41f4fff1641938cb5ad0b54f2d947e3a8d986",
+  "pinned_sources": {
+    "JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md": {
+      "bytes": 413905,
+      "sha256": "944cd02c9147a44e832ebb00db9048704279df68827d665a9be04edb8d98d077"
+    },
+    "JACOBI_KMS_ACTIVE_LABEL_CUTOFF_CONTINUATION_I.md": {
+      "bytes": 289504,
+      "sha256": "2bbdbbc8bbc6019581f65fd6e75bb1b19703d14f1803a9936361321e6d7bb143"
+    }
+  },
+  "antecedent": {
+    "source": "finite-petz-breadth-dec11/jacobi/proof.txt (author antecedent incorporated into pinned section 103)",
+    "sha256": "a8fad1b36b5773c1d3e9df17137253d719c08530fc4cd862e3b89cd4c650046a"
+  },
+  "original_author_inputs": {
+    "proof_sha256": "e44ab3007644edfe492c161c8e4ef2373c4af77598aa9a9c7f217a39d185f00b",
+    "replay_sha256": "3bccbddb363a98f65baed642daf202d1e18710f4870e3da06d9f879c13477a9d",
+    "checks": 774
+  },
+  "publication_replay_changes": [
+    "Resolve the repository relative to this file instead of a machine-specific absolute path.",
+    "Assert the two pinned source hashes; retain the antecedent digest as provenance rather than requiring an external research directory.",
+    "Write compact author-output.json without 774 repetitive check rows; all checks still execute and fail fast."
+  ],
+  "published_scripts": {
+    "replay.py": "973cb5fc891a3cf150b07a3d7c81acd0896c30b86520a1d30eabd52bd1cba03f",
+    "independent_check.py": "8398c672e5e8d6e3567b6a1afbdce4f24091eb84abb1679d832f16c48654bba5"
+  },
+  "independent_audit": {
+    "checks": 765,
+    "scope": "Physical exact common-reference realization; same-cut transfer; all-weight angular expansion; all-effect budget and spectral converse; both label coordinates; strict and unique weight; compactness uniformity."
+  },
+  "open_scope": [
+    "Sharp unrestricted collective coefficient and its existence for every fixed C,D.",
+    "Unrestricted least-favorable whole-power mixture support and possible label switch.",
+    "Equality between the mean-converse and attainable readout bounds."
+  ],
+  "verification_scope": "Ordinary mathematical proof and finite symbolic/numerical checks; no Lean/kernel coverage or certified numerical infinite-half-line chart radius."
+}

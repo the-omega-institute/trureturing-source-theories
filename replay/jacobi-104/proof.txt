@@ -1,0 +1,608 @@
+OPTIMIZED CROSS-ENDPOINT OBSTRUCTION IN THE SAME-CUT JACOBI/KMS CONTINUUM
+Direction 9; independent continuation, 11 December 2026 (Singapore)
+
+RESULT
+
+The unrestricted collective mh_m^2 coefficient is not identified here.
+Instead, a stronger obstruction is evaluated, including its optimizing
+labels, unique weight and large-C constant term. It applies to EVERY
+collective physical effect and EVERY actual cut null. It is the sharp
+envelope of all two-label weighted-geometric-mean converses, not a claim
+that this envelope attains the unrestricted optimum.
+
+Write u=g_1/2, v=g_2/2, 0<u<v, and define
+
+ f(x)=x coth(x), R=sinh(u)sinh(v)/sinh(v-u),
+ H_w=(1-w)u+wv,
+ P_w=4R[(1-w)f(u)+wf(v)-f(H_w)] .                    (A)
+
+P_w is strictly positive on (0,1), strictly concave, and zero at 0,1.
+Its unique maximizer w_* belongs to (0,1/2) and is specified exactly by
+
+ f'(H_*)=[f(v)-f(u)]/(v-u),  w_*=(H_*-u)/(v-u).       (B)
+
+A second explicit smooth function Q_w is defined in (11) below. For
+every fixed D>=0 and all sufficiently large admissible fixed C, put
+
+ K_pair(C,D)=max_{0<=w<=1}
+   {P_w(C+D)(D+1)+Q_w(D+1)^2}.                       (C)
+
+For every epsilon in (0,1), the actual whole-continuum exponent satisfies
+
+ H_m^epsilon(C,D) <= mI-delta K_pair(C,D) mh_m^2
+                         +o(mh_m^2).                (D)
+
+More strongly, at R_m=mI-k mh_m^2+o(mh_m^2) with
+k<delta K_pair(C,D), every feasible effect has rejection tending to
+one under EACH actual cut null, uniformly over the full null family.
+
+The maximizing two labels in the converse envelope are
+
+               (j,c)=(1,C+D) and (2,C).              (E)
+
+They stay the maximizing pair for every fixed width D as C tends to
+infinity. In contrast, section 103.3's specified occupation readout
+switches to two branch-2 endpoints for D>D_*. That readout switch is
+therefore not an evaluation of this collective converse envelope.
+Nor is it proved to be a switch for unrestricted optimal tests.
+
+The maximizing weight in (C) is unique for sufficiently large C and
+tends to w_*. With P_*=P_{w_*}, Q_*=Q_{w_*},
+
+ K_pair(C,D)=C(D+1)P_*+D(D+1)P_*+(D+1)^2Q_*+O_D(C^-1).
+                                                               (F)
+
+The improvement over the midpoint-mean converse is strict and already
+linear in C, including at D=0. For D>0 the cross-endpoint separation
+D+1 further strengthens the inherited same-c witness. No new physical
+preparations, recovery channel, reference or cutoff are introduced.
+
+1. SOURCES, EXACT PHYSICAL REALIZATION AND QUANTIFIERS
+
+Shared Theory was read only at
+  128731aaafb1d3cf8100a0767498d4d5475dc534,
+using GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0 for scoped git-show
+reads, not mutable HEAD. The two pinned inputs are
+
+ docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md
+ 413905 bytes, sha256
+ 944cd02c9147a44e832ebb00db9048704279df68827d665a9be04edb8d98d077;
+
+ docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF_CONTINUATION_I.md
+ 289504 bytes, sha256
+ 2bbdbbc8bbc6019581f65fd6e75bb1b19703d14f1803a9936361321e6d7bb143.
+
+The supplied finite-petz-breadth-dec11/jacobi/proof.txt was read,
+including its explicit statement that the unrestricted coefficient is
+open. Its Theorems A--D are now incorporated into pinned section 103.
+Sections 102--103, and the needed formulas in sections 91 and 98, were
+read at the stated pin. No worktree, Lean run or shared edit was made.
+
+Retain ALL smallness and admissibility assumptions of preceding-volume
+Proposition 2.1 and section 103.1. The inverse temperature is one. The
+reference H_0 is the connected zero-onsite Jacobi half-line, with positive
+hopping t_ref except 0<s_ref<t_ref on (4,5). E includes the retained
+sites 2,3,... and O includes the observed physical sites 1,2. In particular
+
+ D_0=(1+exp H_0)^-1, B_0=E^*D_0E,
+ A_0=sqrt(D_0(1-D_0)) E [sqrt(B_0(1-B_0))]^-1,
+ C_W=(1+exp(H_0+W))^-1,
+ R_W=D_0+A_0(E^*C_WE-B_0)A_0^*,
+ F(W)=(O^*C_WO,O^*R_WO).                              (1)
+
+This is the actual ordinary-Petz map with ONE fixed reference. F has
+the inherited analytic local inverse in the six real coordinates:
+four onsite fields and the first two preparation bonds. The construction
+below lies in one compact faithful interior subchart. It does not fit
+a recovery map to desired output densities.
+
+Use the fixed (H,L) orbital order and set
+
+ V=p(1-p), alpha=p^2, beta=(1-p)^2, delta=beta-alpha=1-2p>0,
+ xi=log(beta/alpha), theta=log[p/(1-p)], ell(x)=(1+e^-x)^-1,
+ K=diag(1-p,p), rho=diag(V,beta,alpha,V),
+ I_1(t)=log(1-p+pe^t)-pt,
+ I_2(t)=log[1+2V(cosh t-1)],
+ I_1(a)=I_2(b)=I>0, 0<a<xi, b>0,
+ g_1=xi-a, g_2=xi, u=g_1/2, v=g_2/2.                 (2)
+
+Fix C>2 sufficiently large and D>=0 finite BEFORE taking the copy
+limit. The later C limit holds D fixed and comes after the copy limit.
+Let h_m->0, sqrt(m)h_m^2->infinity, M_m=mh_m^2. Either sign of h_m
+is permitted. Lambda={1,2}x[C,C+D], s_1(c)=c, s_2(c)=c-1.
+For EVERY c use the unique nearby EXACT roots
+
+ I_1(t_1)+delta(xi-t_1)sin^2(ch_m)=I,
+ I_2(t_2)+delta xi sin^2((c-1)h_m)=I.                 (3)
+
+With q_1(t)=(1-p,ell(theta+t)) and
+q_2(t)=(ell(-theta+t),ell(theta+t)), prescribe
+
+ L_{j,c,m}=Rot(-s_j(c)h_m)diag(q_j(t_j(c,m)))Rot(...)^T,
+ W_{j,c,m}=F^-1(K,L_{j,c,m}),
+ tau_{j,c,m}=Dens(L_{j,c,m}),
+ Dens(L)=det(1-L) op [L-det(L)I_2] op det L.           (4)
+
+Here op denotes direct sum. All vacuum, single-particle and double
+sectors are present. Equation (1) realizes EACH W and return (4).
+Every uncut null is rho; every entropy D(rho||tau_{j,c,m}) is EXACTLY I.
+The roots obey t_1=a+O_{C,D}(h_m^2), t_2=b+O_{C,D}(h_m^2), uniformly.
+
+At the same physical bond (N_m,N_m+1), cut the reference AND EVERY
+preparation and recompute ordinary Petz using that cut reference and
+its retained compression. Write rhohat_{lambda,m}, tauhat_{lambda,m}
+for these actual densities. They obey the inherited uniform estimates
+
+ e^-KB_m tau_{lambda,m} <= tauhat_{lambda,m} <= e^KB_m tau_{lambda,m},
+ sup_lambda D_tr(rhohat_{lambda,m}^tensor m,rho^tensor m)
+                              <= K sqrt(m) B_m =:eta_m=o(1),
+ B_m=o(m^-1/2).                                      (5)
+
+In particular mB_m=o(sqrt m)=o(M_m). One sufficient common cut is
+N_m-4-log(m)/(2 kappa)->infinity for the uniform contour exponent
+kappa in section 103.1. Its necessity is not claimed.
+
+Positive pre-deletion preparation bonds and nonzero physical-site
+hopping covariances persist throughout the compact chart. Thus these
+are spatially correlated physical states. Their null-return and
+same-c return-return commutators have nonzero O(h_m) terms; B_m=o(|h_m|)
+preserves them at the cut. The theorem below includes arbitrary coherent
+effects; no effect is required to commute with any state. The cut nulls
+are not asserted equal. Each label is fixed for an entire m-copy row.
+No adversary selects new labels copy by copy.
+
+Define
+
+ H_m^epsilon(C,D)=sup{R: there exists 0<=T<=I with
+   Tr tauhat_lambda^tensor m T<=e^-R for EVERY lambda,
+   sup_lambda Tr rhohat_lambda^tensor m(I-T)<=epsilon}.           (6)
+
+This is the unrestricted quantity bounded in (D), not a PVM exponent
+or a defining hard-support threshold.
+
+2. THE EXPLICIT WEIGHTED-MEAN COEFFICIENT
+
+Let w in [0,1], d=v-u>0, H=H_w=u+wd, and put
+
+ a_w=sinh((1-w)d)/sinh d, b_w=sinh(wd)/sinh d,
+ a'_w=[(1-w)cosh((1-w)d)-a_w cosh d]/sinh d,
+ b'_w=[w cosh(wd)-b_w cosh d]/sinh d,
+ R=sinh u sinh v/sinh d,
+ z_w=b_w sinh v/sinh H,
+ T_w=-2R[a'_w cosh u+b'_w cosh v]/sinh H.             (7)
+
+The primes in a'_w,b'_w differentiate their displayed functions of d,
+holding w fixed. They do not differentiate u,v simultaneously. Define
+
+ P_w=4(Hz_w-wv),
+ Q_w=2wv-2Hz_w^2-T_w.                                (8)
+
+All these functions are real analytic in w on a neighborhood of [0,1].
+P_0=P_1=Q_0=Q_1=0. Formula (A) is an equivalent simpler form for P.
+
+For two cross-branch labels c_1,c_2, write
+s=c_1, t=c_2-1, Delta=s-t, and let
+
+ G_{w,m}(c_1,c_2)=tau_{1,c_1,m} #_w tau_{2,c_2,m},
+ A #_w B=A^1/2(A^-1/2 B A^-1/2)^w A^1/2.
+
+This G is an UNNORMALIZED synthetic witness for a converse. It is not
+called a physical return or added to the preparation family. The actual
+constraints continue to be precisely those of (6). Then
+
+ I-D(rho||G_{w,m}(c_1,c_2))
+  =delta h_m^2 [P_w s Delta+Q_w Delta^2]+O_{C,D}(h_m^4),          (9)
+
+uniformly in c_1,c_2,w on their compact sets.
+
+For two labels of the SAME branch with common limiting half-gap x,
+the corresponding coefficient, divided by delta, is
+
+ Q_w^eq(x)(s-t)^2,
+ Q_w^eq(x)=2w(1-w)[x-sinh x cosh x] <=0.              (10)
+
+It is strictly negative if w in (0,1) and s!=t. The limiting gaps in
+branch 1 may differ by O(h_m^2) before the limit; this changes only
+the remainder. Thus same-branch pairs cannot provide a positive
+mh_m^2 obstruction through a single weighted geometric mean.
+This is a statement about this converse class, not an assertion that
+a whole same-branch testing problem has zero unrestricted loss.
+
+For reference, (7)--(8) provide the promised explicit second function
+
+ Q_w=2wv-2H (b_w sinh v/sinh H)^2
+            +2R[a'_w cosh u+b'_w cosh v]/sinh H.      (11)
+
+3. PROOF OF THE MATRIX EXPANSION, WITH FULL FOCK SCALARS
+
+For positive determinant-one real 2x2 matrices X,Y, set
+l=arcosh(Tr X^-1Y/2). Spectral calculus and Cayley--Hamilton imply
+
+ X #_w Y = [sinh((1-w)l)/sinh l] X
+                         +[sinh(wl)/sinh l] Y.       (12)
+
+Indeed X^-1/2YX^-1/2 has eigenvalues e^l,e^-l; its wth power is
+the affine function [sinh(wl)/sinh l] Z+
+[sinh((1-w)l)/sinh l] I on those two eigenvalues. Congruence gives
+(12); the continuous l=0 convention is understood.
+
+Remove the positive scalar sqrt(det M_j) from each physical middle
+matrix M_j. These scalars cancel from the logarithmic mean defect:
+geometric means are homogeneous with weights (1-w,w), their determinants
+multiply with those weights, and the vacuum/double blocks are ordinary
+scalar geometric means. Therefore the full-density defect is exactly
+
+ Tr rho[log G-(1-w)log tau_1-w log tau_2]
+ =delta[log(X #_w Y)-(1-w)log X-w log Y]_{HH},         (13)
+
+where X,Y are the determinant-one middle matrices in the ORIGINAL
+common orbital basis. The difference in brackets is traceless. No
+vacuum or double-sector mass was discarded to obtain (13).
+
+Rotate the first returned high axis to angle zero. Its matrix is
+X=diag(e^u,e^-u); the second is
+Y=Rot(omega)diag(e^v,e^-v)Rot(omega)^T. The null high axis has
+angle zeta in this frame. Here zeta=s h_m and omega=Delta h_m.
+In this paragraph use the actual half-gaps first; replace them by
+their limits only after the expansion.
+
+Directly,
+
+ cosh l=cosh(v-u)+2sinh u sinh v sin^2 omega,
+ l=d+2R omega^2+O(omega^4).                          (14)
+
+The half trace of (12) is a(l)cosh u+b(l)cosh v. Its positive log
+eigenvalue is therefore H-T_w omega^2+O(omega^4). Its high-axis
+angle is z_w omega+O(omega^3), since its off-diagonal traceless
+entry is b_w sinh v sin(2omega) and its aligned positive
+traceless length is sinh H.
+
+The high-null log expectation of the mean is consequently
+
+ (H-T_w omega^2)cos(2zeta-2z_w omega)
+                      +O((|zeta|+|omega|)^4).
+
+Subtract (1-w)u cos(2zeta)+wv cos(2zeta-2omega).
+The pure zeta^2 term cancels because H=(1-w)u+wv. What remains is
+
+ P_w zeta omega+Q_w omega^2
+                      +O((|zeta|+|omega|)^4).         (15)
+
+Analyticity and simultaneous angle reversal justify the fourth-order
+remainder uniformly, including w=0,1. Formula (3) makes the weighted
+original entropy exactly I. The half-gaps change by O(h_m^2), so
+(13)--(15) prove (9). In the equal-gap case one has z_w=w,
+T_w=2w(1-w)sinh x cosh x, by the continuous version of (12)--(14).
+This gives (10). If the two same-branch half-gaps differ by O(h_m^2),
+analyticity of the mean, including at coincident gaps, gives the same
+leading formula. This completes the derivation.
+
+4. STRICTLY BETTER WEIGHT AND THE EXACT SCALAR OPTIMIZATION
+
+First simplify P. Since sinh(wd)=sinh(H-u),
+
+ Hz_w= [sinh v/sinh d] H[cosh u-sinh u coth H].
+
+Also 1/R=coth u-coth v. Substitution in (8) yields exactly (A).
+There is no asymptotic approximation in this identity.
+
+For x>0,
+
+ f'(x)=coth x-x csch^2 x,
+ f''(x)=2 csch^2 x[x coth x-1]>0,
+ f'''(x)=2 csch^2 x[3coth x-x(2+3csch^2 x)]<0.       (16)
+
+The first strict inequality follows from x cosh x>sinh x. For the
+last, multiply the negative bracket by sinh^2 x. Its negative is
+
+ G(x)=x(cosh(2x)+2)-(3/2)sinh(2x).
+
+G(0)=0 and
+G'(x)=4sinh x[x cosh x-sinh x]>0, proving the sign.
+
+Strict convexity of f proves P_w>0 for 0<w<1. Moreover
+
+ P''_w=-4R d^2 f''(H_w)<0.                           (17)
+
+Thus P is strictly concave and has a unique interior maximum. Its
+stationarity equation is exactly (B). Since f' is strictly concave
+by (16), the average of f' on [u,v] is strictly less than its value
+at the midpoint. This average is [f(v)-f(u)]/d. Since f' is strictly
+increasing, H_*<(u+v)/2 and hence w_*<1/2. In particular
+
+                         P_*>P_{1/2}>0.             (18)
+
+This proves strict improvement over the midpoint for EVERY unequal
+positive pair of physical limiting gaps, not just a numerical example.
+
+5. OPTIMIZING THE PAIR LABELS OVER THE WHOLE CONTINUUM
+
+Consider all ordered pairs of original labels and all weighted means.
+The order of two cross-branch labels can be put in branch-1-first form
+by replacing w with 1-w. At the mh_m^2 scale the cross-branch loss is
+
+ F_w(s,t)=P_w s(s-t)+Q_w(s-t)^2,
+ s in [C,C+D], t in [C-1,C+D-1].                     (19)
+
+The same-branch losses are nonpositive by (10), and w=0 or 1 gives
+zero. It remains to maximize (19).
+
+All expansions and the spectral-converse errors are uniform on the
+compact pair/weight parameter set. Allowing the pair and weight to
+depend on m therefore cannot improve this converse class's leading
+coefficient beyond the maximum in (19).
+
+The ratio Q_w/P_w extends continuously to w=0,1. In fact Q is analytic
+and zero at the endpoints, while strict convexity in (A) gives
+P'_0>0 and P'_1<0. Define the finite constant
+
+              K_0=max_{0<=w<=1}|Q_w/P_w|             (20)
+
+using these endpoint extensions. For any 0<w<1,
+
+ partial_s F_w=P_w(2s-t)+2Q_w(s-t),
+ partial_t F_w=-P_ws-2Q_w(s-t).
+
+On the stated rectangle, |s-t|<=D+1, 2s-t>=C-D+1,
+and s>=C. Thus, for example, the explicit sufficient requirement
+
+              C>D+1+2K_0(D+1)                      (21)
+
+makes partial_s F_w strictly positive and partial_t F_w strictly
+negative, for EVERY interior w. Therefore its unique maximizing
+pair is s=C+D,t=C-1. This proves (C),(E) as an exact optimization
+of the mh_m^2 pair-converse coefficients. Here and below sufficiently
+large C also satisfies all inherited physical assumptions.
+
+There is a positive maximum for large C, because P_{1/2}>0. Thus
+same-branch pairs and the zero-weight endpoints cannot attain it.
+The optimizer in pair labels is unique within this converse class.
+This does not assert finite-row uniqueness of actual cost constraints
+or of a least-favorable whole-power mixture.
+
+For the remaining weight optimization let
+A_C=(C+D)(D+1), B_D=(D+1)^2. The objective is A_CP_w+B_DQ_w.
+On [0,1], P'' is bounded above by a strictly negative constant by
+(17), and Q'' is bounded. Consequently this objective is strictly
+concave for all sufficiently large C; its maximum is positive and
+its endpoints are zero. Its unique interior maximizer w_{C,D} is
+specified exactly by
+
+           A_CP'_{w_{C,D}}+B_DQ'_{w_{C,D}}=0.         (22)
+
+The implicit function theorem at w_* gives
+
+ w_{C,D}=w_*-(D+1)/(C+D) Q'_{w_*}/P''_{w_*}+O_D(C^-2),
+ K_pair=A_CP_*+B_DQ_*+O_D(C^-1).                     (23)
+
+This proves (F), including its constant term. In particular the
+midpoint pair loses a further
+
+ (D+1)C(P_*-P_{1/2})+O_D(1)                         (24)
+
+in the converse coefficient, which is strictly positive eventually.
+
+6. CONVERSE FOR ALL COHERENT EFFECTS AND THE ORIGINAL COMMON CUT
+
+The following standard comparison retains the separate original
+budgets. If positive A,B and 0<=T<=I satisfy
+Tr A^tensor m T<=e^-R_1 and Tr B^tensor m T<=e^-R_2, then
+
+ Tr (A #_w B)^tensor m T <= e^-[(1-w)R_1+wR_2].       (25)
+
+Indeed the mean is tensor multiplicative, homogeneous with weights
+(1-w,w), and bounded by the corresponding arithmetic mean. Apply
+that arithmetic bound to e^R_1 A^tensor m and e^R_2 B^tensor m,
+then trace against T. Its right side is at most one. No commutation
+of T with any density is used. These facts are the inherited
+section 91.2 comparison, with its stated Kubo--Ando provenance.
+
+For completeness, the binary spectral converse used with the
+unnormalized mean is reproduced. Let r be a density and S>0, with
+spectral pairs r_a,|a> and s_b,|b>. Under the probability law
+r_a|<a,b>|^2 let L=log(r_a/s_b). Its mean and variance are
+
+ D(r||S), V(r,S)=Tr r[log r-log S-D(r||S)]^2.          (26)
+
+The law is a probability even if Tr S<1. Under tensor powers L_m
+is the sum of m independent copies within that row. For any effect
+of S cost at most e^-R and any g>0,
+
+ sqrt(Pr{L_m<=R-g})
+       <=sqrt(Tr r^tensor m(I-T))+e^-g/2.             (27)
+
+To verify it, split <a,b>=<a,(I-T)b>+<a,Tb> on that spectral set.
+The weighted l^2 triangle inequality bounds the first contribution
+by sqrt(Tr r(I-T)^2)<=sqrt(Tr r(I-T)). On the second contribution
+use r_a<=e^{R-g}s_b, then T^2<=T and the S cost. The identical
+argument on the tensor carrier gives (27).
+
+On the fixed compact faithful family all spectral log values are
+bounded, as are their third centered moments. For the pair witness
+at h=0 the variance limit is
+
+ sigma_w^2=V[(1-w)^2a^2+2w(1-w)ab+2w^2b^2]>0.        (28)
+
+This uses ALL four Fock sectors: the limiting score is the weighted
+sum of the two original commuting scores and their covariance is
+Vab. It does not assume independence of those two scores. The
+Berry--Esseen theorem in (27), with g=2log(m+1), implies the necessary
+bound for every fixed epsilon in (0,1),
+
+ R <= mD(rho||G_{w,m})+sqrt(m) sigma_w Phi_N^-1(epsilon)
+                                      +o(sqrt m),    (29)
+
+for the ideal physical null and mean. Equivalently, Chebyshev in
+(27) already forces rejection to one if R-mD(rho||G) is a positive
+multiple of M_m, since m/M_m^2=1/(mh_m^4)->0.
+
+Now let T be feasible for EVERY ACTUAL cut cost in (6). The reverse
+Loewner comparison (5) gives both chosen ORIGINAL costs at threshold
+R-KmB_m. Equation (25) gives the same threshold for the original
+G_{w,m}. Uniform trace transport gives
+
+ Tr rho^tensor m(I-T)
+    <=sup_lambda Tr rhohat_lambda^tensor m(I-T)+eta_m.           (30)
+
+If the actual worst rejection is at most epsilon, the ideal rejection
+is at most epsilon+eta_m. In (27) and Berry--Esseen this changes the
+quantile by o(1); KmB_m=o(sqrt m). Thus (29) is still a necessary
+bound for (6), with the EXACT uncut D(rho||G_{w,m}) and o(sqrt m)
+remainder. There is no need to identify the different cut nulls.
+This also states a sharper bound if one wants to retain every
+deterministic correction larger than sqrt m. One must NOT replace
+that exact entropy by its leading h_m^2 expansion in (29).
+
+For the mh_m^2 coefficient use (9): its O(mh_m^4) error is o(M_m).
+Take the maximizing pair and weight in (19)--(22). This proves (D).
+If k<delta K_pair, (27) gives ideal rejection tending to one for
+every feasible T, uniformly over those effects. For every actual
+null, its rejection is at least ideal rejection-eta_m. Hence
+
+ inf_{T feasible at R_m} inf_{lambda in Lambda}
+       Tr rhohat_lambda^tensor m(I-T) ->1.           (31)
+
+The zero effect shows the reverse upper bound one. This is stronger
+than only a worst-null lower bound. Every original family budget,
+the actual Petz returns and the physical coherent effects are retained.
+
+7. COMPARISON WITH THE EXISTING ATTAINABLE CONTINUUM COEFFICIENT
+
+Let L_D(C,q) be exactly section 103.8's saddle expression, without
+replacing its physical PVM by a classical proxy. Its likelihood proof
+already establishes
+
+ limsup_m (mI-H_m^epsilon)/M_m <= delta inf_q L_D(C,q).           (32)
+
+Combining the actual all-effect converse above with that actual
+all-label construction gives the useful rigorous bracket
+
+ delta K_pair(C,D)
+ <= liminf_m (mI-H_m^epsilon)/M_m
+ <= limsup_m (mI-H_m^epsilon)/M_m
+ <= delta inf_q L_D(C,q).                             (33)
+
+For large fixed C the two ends respectively have leading terms
+
+ lower: delta C(D+1)P_*+O_D(1),
+ upper: delta C max{L_A(D),L_B(D)}+O_D(1),             (34)
+
+where, with k_g=2sinh(g/2),
+
+ A_1=2(g_1+k_g1), A_2=2(g_2+k_g2), B_2=2(k_g2-g_2),
+ L_A=A_1B_2(D+1)/(A_1+B_2), L_B=A_2B_2 D/(A_2+B_2),
+ D_*=A_1(A_2+B_2)/[B_2(A_2-A_1)].                    (35)
+
+In particular the claimed lower bound cannot exceed the established
+attainable upper bound; this is also a countercheck on all factors
+2 and delta. The proof implies P_*<=A_1B_2/(A_1+B_2) by taking D=0
+and then C->infinity. The replay checks independent specimens.
+
+The PVM's leading active pair is branch 2 alone when D>D_*. The
+mean-converse envelope instead always selects (E), and a same-branch
+pair has nonpositive coefficient in this envelope. These are two
+different, rigorously evaluated competitions. Their disagreement and
+the remaining gap in (33) prohibit identifying the PVM's active set
+or the optimized mean with the unrestricted optimum without another
+argument. The full arithmetic whole-power mixture of section 103.1
+remains the necessary-and-sufficient all-effects spectral object.
+
+8. THE CONTINUUM DOES NOT HAVE POINT-DELETION ACTIVITY
+
+There is an additional exact quantifier obstruction. At every fixed
+row m and every fixed effect T, the map
+
+       c |-> Tr tauhat_{j,c,m}^tensor m T
+
+is continuous, by the analytic roots and the actual cut map. Therefore
+imposing all costs only on a dense subset of EACH branch is EXACTLY
+equivalent to imposing all costs on Lambda. Similarly the supremum
+of rejection over actual cut nulls is unchanged by a dense subset.
+This is a finite-row fact, with no threshold slack.
+
+Consequently deleting any finite collection of individual labels,
+including (E), leaves both feasible effects and H_m^epsilon identical
+when D>0. It is mathematically incorrect to infer a positive point-
+deletion gain from an endpoint being a maximizing witness. At D=0
+there are just the two original labels and this dense-set argument
+does not remove either one.
+
+If the exact endpoints in (E) were deleted, they can be approached
+by retained labels; continuity extends their costs, so (D),(31) still
+hold with the same coefficient. Alternatively the polynomial (19)
+converges to its endpoint value. The correct language for (E) is
+"maximizing pair in the mean-converse envelope" or "limiting endpoint
+witnesses", not "individually essential preparations". This keeps
+all-label quantifiers and the distinction from a finite two-node
+experiment explicit.
+
+9. REPLAY, ATTRIBUTION AND THE PRECISE OPEN BOUNDARY
+
+Run in this directory:
+
+ PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 python3 replay.py
+
+The script records pinned source hashes, verifies the Jensen identity,
+the strict optimum and endpoint competition, and checks (9) against
+independent full 4x4 spectral functional calculus while solving the
+EXACT entropy roots. Halving h checks the O(h^4) defect remainder.
+Algebraic gap specimens are not claimed to lie in a certified physical
+half-line chart.
+
+It additionally constructs one fixed eight-site positive Jacobi
+reference, implements its actual six-coordinate F from (1), and
+Newton-inverts F for the two branches at both endpoints with one
+common prescribed K. It computes the Frechet derivative using divided
+differences, retains all Fock sectors, checks the exact entropy target
+numerically, positive preparation bonds, nonzero physical hopping and
+coherence. It then cuts the same (6,7) bond in the reference AND every
+preparation and recomputes the ordinary-Petz matrices using that one
+cut reference. A coherent particle-conserving projection on two actual
+cut copies then checks the separate-budget mean cost comparison and
+tensor multiplicativity directly; it does not commute with the actual
+alternative power. This finite-prefix numerical fixture is a genuine
+fixed-reference Gibbs/Petz calculation. It is not a certificate of
+the infinite-half-line inverse-chart radius or the limiting estimates;
+those are the inherited analytic results used in the proof.
+
+Executed replay: PASS, 774 checks. Script sha256:
+ 3bccbddb363a98f65baed642daf202d1e18710f4870e3da06d9f879c13477a9d.
+The four inverse residuals were between 3.7e-111 and 5.9e-111.
+The numerical reference is fixed at t_ref=.2,s_ref=.00001, with
+eight sites and the common cut retaining six. Its small calibrated
+tilts and nonzero coherent effects are recorded in replay.json.
+These are 110-digit numerical checks; the limiting assertions and
+strict global inequalities are proved above, not certified by a grid.
+
+Weighted Kubo--Ando comparison and its compound-testing use belong
+to the sources explicitly retained in section 91: Mosonyi--Szilagyi--
+Weiner, arXiv:2011.04645, IV.A (IV.95)--(IV.97), and Frenkel--Mosonyi--
+Vrana--Weiner, arXiv:2503.13379, II, IV--V. The full ordinary-Petz
+formula retains Swingle--Wang, arXiv:1811.04956, Eq. (7), III. The
+physical inverse, same-cut estimates, midpoint angular expansion,
+binary spectral comparison, variance and Schur readout bounds are
+the pinned preceding volume and sections 91--103. No new general
+operator mean, Gaussian recovery or composite Stein theorem is claimed.
+
+The addition is the explicit all-weight angular defect, its strictly
+concave Jensen-gap reduction and provably non-midpoint maximizer,
+the sharp cross-endpoint envelope over the ENTIRE original continuum,
+its constant term and uniform actual-cut all-effects rejection-one
+consequence, plus the exact dense-set activity qualification. This
+is a source-specific deduction, without a worldwide priority claim.
+
+The sharp unrestricted coefficient, its existence for every fixed
+C,D, and the support of an unrestricted least-favorable quantum
+whole-power mixture remain unevaluated. In particular no equality
+between the ends of (33), no pairwise reduction of the actual mixture,
+and no unrestricted label switch is asserted. Sections 102--103's
+small positive spectrum, hard-collapse separation and exact spherical
+contact are preserved. No simultaneous growing-C/copy limit, growing
+D, independently fitted recovery, truncated entropy calibration,
+classical replacement of coherent effects, Lean/kernel verification
+or official acceptance is claimed.
+
+Cleanup: no worktree or temporary download/build tree was created.
+Only proof.txt, replay.py, replay.json and the requested final.txt
+delivery are retained here. The pre-existing brief and runner log
+were not edited. Shared Theory was read only.

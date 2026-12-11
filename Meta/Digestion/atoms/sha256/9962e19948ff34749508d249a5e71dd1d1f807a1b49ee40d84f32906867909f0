@@ -1,0 +1,26 @@
+### 104.3. Full-density angular calculation
+
+For positive $A,B$, write $A\#_w B=A^{1/2}(A^{-1/2}BA^{-1/2})^wA^{1/2}$. If $X,Y$ are positive determinant-one $2\times2$ matrices and $\ell=\operatorname{arcosh}(\operatorname{tr}(X^{-1}Y)/2)$, Cayley–Hamilton gives
+
+$$
+X\#_wY=\frac{\sinh((1-w)\ell)}{\sinh\ell}X+\frac{\sinh(w\ell)}{\sinh\ell}Y.\tag{104.8}
+$$
+
+Indeed the inner matrix has eigenvalues $e^{\pm\ell}$, and its power is the corresponding affine interpolation. The formula has its continuous value at $\ell=0$. Remove the scalar square roots of the determinants of the middle blocks of the two densities. Weighted homogeneity cancels their scalar logarithms; the vacuum and double sectors cancel separately. The remaining logarithmic defect is traceless, so the **full Fock** defect is exactly $\delta$ times its $HH$ entry. No Fock mass is discarded or renormalized.
+
+For a cross-branch pair put $s=c_1$, $t=c_2-1$, $\Delta=s-t$. Rotate the first high axis to zero. Then $X=\operatorname{diag}(e^u,e^{-u})$, $Y=\operatorname{Rot}(\omega)\operatorname{diag}(e^v,e^{-v})\operatorname{Rot}(\omega)^{\mathsf T}$, the null high axis is $\zeta$, and eventually $\zeta=sh_m$, $\omega=\Delta h_m$. First use the actual half-gaps, before replacing them by $u,v$. Direct expansion gives $\cosh\ell=\cosh d+2\sinh u\sinh v\sin^2\omega$, hence $\ell=d+2\mathcal R\omega^2+O(\omega^4)$. Formula (104.8) has positive log eigenvalue $H_w-T_w\omega^2+O(\omega^4)$ and high-axis angle $z_w\omega+O(\omega^3)$. Its high-null log expectation minus that of the weighted original logs is
+
+$$
+(H_w-T_w\omega^2)\cos(2\zeta-2z_w\omega)-(1-w)u\cos(2\zeta)-wv\cos(2\zeta-2\omega)
+=P_w\zeta\omega+Q_w\omega^2+O((|\zeta|+|\omega|)^4).\tag{104.9}
+$$
+
+The pure $\zeta^2$ coefficient cancels. Analytic matrix functional calculus and simultaneous angle reversal give the fourth-order remainder uniformly in both labels and $w\in[0,1]$. Exact entropy calibration and the $O(h_m^2)$ half-gap changes therefore give
+
+$$
+I-D(\rho\Vert\tau_{1,c_1,m}\#_w\tau_{2,c_2,m})
+=\delta h_m^2[P_ws(s-t)+Q_w(s-t)^2]+O_{C,D}(h_m^4).\tag{104.10}
+$$
+
+For two labels from the same branch with limiting half-gap $x=u$ or $v$, the coefficient divided by $\delta$ is $2w(1-w)(x-\sinh x\cosh x)(s-t)^2\le0$. This follows by taking the continuous equal-gap expansion: $z_w=w$, $T_w=2w(1-w)\sinh x\cosh x$. Its validity when the actual half-gaps differ by $O(h_m^2)$ follows from analyticity of the mean at coincident matrices. The apparent $\ell=0$ singularity in (104.8) is removable. Consequently same-branch pairs cannot yield a positive loss through this single-mean converse.
+

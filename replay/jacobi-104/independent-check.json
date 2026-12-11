@@ -1,0 +1,174 @@
+{
+  "status": "PASS",
+  "checks_passed": 765,
+  "groups": {
+    "symbolic differentiation": 4,
+    "invariant coefficient vs Jensen": 15,
+    "positive coefficient": 15,
+    "exact full-density calibration": 36,
+    "evenness in h": 18,
+    "fourth-order remainder": 12,
+    "same-branch calibrated coefficient": 6,
+    "full Fock variance": 4,
+    "strict nonmidpoint maximum": 1,
+    "strict maximum and concavity specimen": 4,
+    "constant term specimen": 4,
+    "two-coordinate endpoint specimen": 144,
+    "label derivative specimen": 288,
+    "weight correction order": 2,
+    "complex coherent separate-budget comparison": 48,
+    "complex tensor multiplicativity": 48,
+    "rescaled weighted arithmetic inequality": 48,
+    "unnormalized spectral law": 8,
+    "spectral mean and variance": 16,
+    "all-effect spectral triangle": 32,
+    "full Fock ordinary Petz sandwich": 4,
+    "full Fock ordinary Petz trace": 4,
+    "faithful physical Petz state": 4
+  },
+  "pin": "128731aaafb1d3cf8100a0767498d4d5475dc534",
+  "request": 1126,
+  "method": "Independent script; no author imports, no shared writes, no Lean or worktree.",
+  "limitations": "Finite computations support the analytic proof; do not certify an infinite-half-line chart radius or the sharp unrestricted coefficient.",
+  "versions": {
+    "python": "3.9.6",
+    "mpmath": "1.3.0",
+    "numpy": "2.0.2",
+    "scipy": "1.13.1",
+    "sympy": "1.14.0"
+  },
+  "observations": {
+    "full_density_remainders": [
+      {
+        "w": "0.03",
+        "s": "11.0",
+        "t": "7.0",
+        "coefficient_errors": [
+          "0.0000002648455763282787451596617995",
+          "0.0000000662103468178214042809867628",
+          "0.00000001655252125217217934738735409"
+        ]
+      },
+      {
+        "w": "0.03",
+        "s": "4.0",
+        "t": "6.0",
+        "coefficient_errors": [
+          "3.15448625991013620439082154e-9",
+          "7.886204860686740343345457929e-10",
+          "1.971550540855965452775141151e-10"
+        ]
+      },
+      {
+        "w": "0.41",
+        "s": "11.0",
+        "t": "7.0",
+        "coefficient_errors": [
+          "0.000002198874234039889801078709849",
+          "0.000000549709816084490664279053738",
+          "0.000000137426907634025546908165003"
+        ]
+      },
+      {
+        "w": "0.41",
+        "s": "4.0",
+        "t": "6.0",
+        "coefficient_errors": [
+          "0.00000002499414936009310739205133394",
+          "6.248528860531081922893037442e-9",
+          "1.562131685166333170422984868e-9"
+        ]
+      },
+      {
+        "w": "0.97",
+        "s": "11.0",
+        "t": "7.0",
+        "coefficient_errors": [
+          "0.0000002639844591652854645710091634",
+          "0.00000006599505659552356903722040916",
+          "0.00000001649869801340400781868288499"
+        ]
+      },
+      {
+        "w": "0.97",
+        "s": "4.0",
+        "t": "6.0",
+        "coefficient_errors": [
+          "2.786654902533539666526720981e-9",
+          "6.966627917994840606770679406e-10",
+          "1.741656395854536946941832941e-10"
+        ]
+      }
+    ],
+    "weight_optimization": {
+      "w_star": "0.4911158626830752117023332914",
+      "P_star": "0.03827316868117568688766113705",
+      "P_midpoint": "0.03826103845721395128703892243",
+      "specimens": [
+        {
+          "C": "1000.0",
+          "D": "0.0",
+          "w": "0.4911198765289583916112159336",
+          "K_pair": "38.20920106505888254449504162",
+          "weight_correction_error": "6.708106065452073197864309864e-9"
+        },
+        {
+          "C": "10000.0",
+          "D": "0.0",
+          "w": "0.4911162634638330761555324404",
+          "K_pair": "382.6677191934135616602705849",
+          "weight_correction_error": "6.698015300751820455185558254e-11"
+        },
+        {
+          "C": "1000.0",
+          "D": "3.0",
+          "w": "0.4911319505172721178637932398",
+          "K_pair": "152.5284710100548510491502066",
+          "weight_correction_error": "0.0000001072249162901821600709768428"
+        },
+        {
+          "C": "10000.0",
+          "D": "3.0",
+          "w": "0.4911174661290505625938366412",
+          "K_pair": "1530.362543389566689989445471",
+          "weight_correction_error": "1.071576824666647028928275397e-9"
+        }
+      ]
+    },
+    "complex_matrix_checks": {
+      "seed": 1126,
+      "max_tensor_error": 3.725112691666235e-14
+    },
+    "full_fock_petz": [
+      {
+        "preparation": 0,
+        "same_cut": false,
+        "sites": 5,
+        "carrier_dimension": 32,
+        "operator_error": 2.0231552404721066e-16
+      },
+      {
+        "preparation": 0,
+        "same_cut": true,
+        "sites": 5,
+        "carrier_dimension": 32,
+        "operator_error": 2.307349889143759e-16
+      },
+      {
+        "preparation": 1,
+        "same_cut": false,
+        "sites": 5,
+        "carrier_dimension": 32,
+        "operator_error": 2.009417399854933e-16
+      },
+      {
+        "preparation": 1,
+        "same_cut": true,
+        "sites": 5,
+        "carrier_dimension": 32,
+        "operator_error": 2.0128072960445995e-16
+      }
+    ]
+  },
+  "script_sha256": "8398c672e5e8d6e3567b6a1afbdce4f24091eb84abb1679d832f16c48654bba5"
+}

@@ -1,0 +1,55 @@
+Independent audit of Jacobi section 104 (2026-12-11)
+
+The fixed review pin and input hashes are recorded in provenance.json. The
+claimed optimized single two-label weighted-geometric-mean obstruction has
+no unresolved proof gap under the inherited analytic inverse-chart,
+faithfulness and same-cut hypotheses. The unrestricted coefficient remains
+open. The synthetic mean is a converse witness, rather than a physical
+return or an unrestricted least-favorable whole-power mixture.
+
+The six-coordinate inverse uses one fixed Jacobi reference and actual
+ordinary Petz recovery. Exact implicit entropy roots define the preparations
+on one compact faithful continuum. The same physical bond is deleted in the
+reference and every preparation, after which recovery is recomputed.
+Different actual cut nulls are transported separately. Finite numerical
+fixtures supplement the inherited half-line inverse, without certifying
+its numerical radius.
+
+All Fock scalar sectors cancel exactly in the logarithmic mean defect. A
+separate trace-invariant derivation reproduces its two angular coefficients.
+The Jensen-gap formula gives strict concavity of P, while the negative third
+derivative of x coth x puts the unique maximizer below 1/2. Analytic endpoint
+zeros make Q/P continuous; uniform derivative bounds select (1,C+D),(2,C)
+over BOTH label coordinates for large fixed C. Bounded Q'' preserves strict
+concavity of the finite-C weight objective and yields its constant term.
+Same-branch coefficients are nonpositive in this mean-converse class.
+
+Weighted arithmetic domination of separately rescaled original costs,
+tensor multiplicativity and weighted homogeneity prove the exact mean cost
+for arbitrary coherent effects. Uniform spectral floors, positive limiting
+variances and compact analytic remainders justify weight/label-dependent
+choices. No continuum union bound or continuous eigenvector choice is needed.
+The exact entropy remains the center of any sqrt(m) refinement: mh^4 can
+exceed sqrt(m).
+
+For positive width, deleting finitely many point labels leaves dense
+constraints unchanged. Maximizing endpoints are not individually essential
+point-deletion labels. The stated PVM switch is not an unrestricted switch.
+The manuscript attributes the inherited results and published antecedents;
+no worldwide priority claim is made.
+
+Run from a Git checkout with mpmath, numpy, scipy and sympy installed:
+  PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 python3 replay/jacobi-104/replay.py
+  PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 python3 replay/jacobi-104/independent_check.py
+
+The author replay executes 774 checks, including an actual fixed-reference
+finite inverse, same-cut returns and a coherent two-copy effect. The
+independent replay executes 765 checks without importing author code. It
+checks exact derivatives, independent angular coefficients, full-density
+exact roots and fourth-order remainders, variance/covariance, optimization,
+complex coherent budgets and tensor means, the spectral triangle, and the
+complete 32-dimensional ordinary Petz sandwich before and after the same
+cut. Compact outputs accompany the scripts. These computations support the
+analytic proofs; they neither certify an infinite chart radius nor identify
+the sharp unrestricted collective coefficient. No Lean/kernel coverage or
+official acceptance is claimed.

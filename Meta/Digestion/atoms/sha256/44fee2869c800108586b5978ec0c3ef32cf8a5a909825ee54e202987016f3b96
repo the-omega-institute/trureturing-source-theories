@@ -1,0 +1,20 @@
+### 104.5. Separate budgets, uniformity and actual cut nulls
+
+For any positive $A,B$, any collective effect $T$, and possibly unequal original budgets $\operatorname{Tr}A^{\otimes m}T\le e^{-R_1}$, $\operatorname{Tr}B^{\otimes m}T\le e^{-R_2}$, one has
+
+$$
+\operatorname{Tr}(A\#_wB)^{\otimes m}T\le e^{-[(1-w)R_1+wR_2]}.\tag{104.13}
+$$
+
+Apply the weighted arithmetic bound to $e^{R_1}A^{\otimes m}$ and $e^{R_2}B^{\otimes m}$ and trace against $T$; its right side is at most one. Weighted homogeneity and tensor multiplicativity identify the left side. These properties hold by functional calculus, including $w=0,1$. No commutation of the effect with either state, no normalization of the synthetic mean, and no replacement of the original family constraints is involved.
+
+For a density $r$ and any $S>0$, the spectral masses $r_a|\langle a,b\rangle|^2$ define a probability law on $L=\log(r_a/s_b)$, even if $S$ is unnormalized. Its mean is $D(r\Vert S)$ and its variance is $V(r,S)=\operatorname{Tr}r(\log r-\log S-D(r\Vert S))^2$. Splitting each overlap through $I-T$ and $T$, then using the weighted $\ell^2$ triangle inequality and $T^2\preceq T$, gives at cost $e^{-R}$
+
+$$
+\sqrt{\Pr\{L_m\le R-g\}}\le\sqrt{\operatorname{Tr}r^{\otimes m}(I-T)}+e^{-g/2},\qquad g>0.\tag{104.14}
+$$
+
+For $S=\tau_1\#_w\tau_2$, faithfulness is uniform over the compact label-pair/weight set: if the original densities are bounded below by $\gamma I$, monotonicity gives $S\succeq\gamma I$. Their upper bounds and weighted arithmetic give uniform upper bounds as well. Thus all spectral log ratios and third moments are bounded, without choosing continuous eigenvectors. The limiting cross-branch variance is $V[(1-w)^2a^2+2w(1-w)ab+2w^2b^2]>0$, uniformly bounded away from zero on $[0,1]$; it retains the covariance $Vab$ of the original two scores. Same-branch variances have their positive single-branch limits. Berry–Esseen and (104.14) therefore give uniformly a necessary threshold $mD(\rho\Vert S)+O_\varepsilon(\sqrt m)$ for rejection at most fixed $\varepsilon<1$. For rejection one, Chebyshev already suffices, since $m/M_m^2=1/(mh_m^4)\to0$.
+
+An actual-cut feasible effect has the two corresponding uncut costs at threshold $R-K_0'mB_m$ by (104.3). Equations (104.13)–(104.14) apply to the uncut mean. Every actual null differs from the ideal null by at most $\eta_m$ in rejection probability. Since $mB_m=o(\sqrt m)$, this transfers the converse to all cut nulls and proves (104.7) and the uniform rejection-one assertion. The remainder $O(mh_m^4)$ in (104.10) is $o(M_m)$. Compactness and the uniform remainders also show that labels or weights depending on $m$ cannot improve this mean class's leading coefficient beyond (104.5). If retaining the finer $\sqrt m$ correction, its center must remain the **exact** $mD(\rho\Vert S)$; replacing it by the second-order expansion can discard terms larger than $\sqrt m$.
+
