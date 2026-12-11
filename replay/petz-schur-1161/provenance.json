@@ -57,5 +57,6 @@
       "sha256": "4322f814543d2cd4f6faade17bb62aa5c733da23ef473d3d29c655448da4a059",
       "bytes": 1061
     }
-  }
+  },
+  "supplied_arb_output_interpretation": "The first actual_limiting_product_source_loss field optimizes over a diagonal environmental product state: -log(sum a_i^p s_i^q). It is not the loss of the |0> environmental source chosen in Proposition 1164.1. That proposition uses only the certified mass and fidelity fields. The low_loss fixture explicitly uses the optimizing state. The independent output labels this quantity optimal_diagonal_product_loss."
 }
