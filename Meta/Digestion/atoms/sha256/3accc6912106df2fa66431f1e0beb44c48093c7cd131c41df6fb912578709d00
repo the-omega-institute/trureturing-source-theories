@@ -1,0 +1,132 @@
+**Theorem 79.2 (Continuous labelled uniqueness).** Let $\Sigma_a$ and
+$\Sigma_j$ be the isolated Dirichlet–Dirichlet spectra of the unknown
+arc and pendant $j$. On the class $\Sigma_a\cap\Sigma_0=\varnothing$,
+the data of Definition 79.1 determine $L,q,\ell_0,p_0,\ell_1,p_1$
+in their stated coordinates. Both compared candidates must obey this
+same designated-endpoint condition. Pendant 1 may collide with the arc
+arbitrarily, and no disjointness from the known arc is required. The
+endpoint-reversed statement also holds. This does not assert injectivity
+on a union whose clean endpoint is unspecified.
+
+*Proof.* Each heat correlation is holomorphic for $\operatorname{Re}t>0$,
+so exact equality on the given open interval implies equality for all
+$t>0$. For sufficiently large $\kappa$, its Laplace transform is
+$\widehat y_b=\int_0^\infty e^{-\kappa^2t}y_b(t)\,dt
+=\langle\psi_b,(H+\kappa^2)^{-1}\psi_b\rangle$.
+The threshold can depend on both candidates; a uniform bound is not
+needed. For $M_{ab}=\langle\phi_a,(H+\kappa^2)^{-1}\phi_b\rangle$,
+polarization gives $M_{II}=\widehat y_I$, $M_{JJ}=\widehat y_J$,
+$\operatorname{Re}M_{IJ}=\widehat y_R-(\widehat y_I+\widehat y_J)/2$,
+and $\operatorname{Im}M_{IJ}=(\widehat y_I+\widehat y_J)/2-\widehat y_+$.
+Here the real scalar operator makes the last quantity zero; four
+preparations suffice without a claim of minimality.
+
+At $z=-\kappa^2$ let $b_0,b_1$ be the known arc's homogeneous
+solutions with endpoint values $(1,0),(0,1)$, $E_0$ its outward DN,
+and $R_{D,0}$ its DD resolvent. Normals on any coordinate interval
+are $(-u'(0),u'(d))$, opposite to the into-edge derivatives. Define
+$W_{ai}=\int\phi_a b_i$, $D_{ab}=\langle\phi_a,R_{D,0}\phi_b\rangle$.
+Green gluing at the unchanged Kirchhoff junctions gives
+$M-D=W(E_0+\Lambda)^{-1}W^T$, where $\Lambda$ is the true complement DN.
+For $\kappa^2>\|q_0\|_\infty$, $b_i>0$ inside the known arc and
+$(b_1/b_0)'=1/(s_0(L_0,z)b_0^2)>0$. Hence
+
+$$
+\det W=\int_I\int_J\phi_I(x)\phi_J(y)b_0(x)b_0(y)
+\left[\frac{b_1(y)}{b_0(y)}-\frac{b_1(x)}{b_0(x)}\right]dy\,dx>0,
+\qquad
+\Lambda=\left[W^{-1}(M-D)W^{-T}\right]^{-1}-E_0.
+$$
+
+The displayed inverses exist on a sufficiently negative ray. Equality
+there determines the full ordered meromorphic DN; no inversion at poles
+or individual interior eigenfunction recovery is required.
+
+For $-u''+Vu=zu$, set $c(0)=s'(0)=1$, $c'(0)=s(0)=0$. Its interval
+DN and rooted Dirichlet-pendant DN are
+
+$$
+A_V(z)=\frac1{s(d,z)}
+\begin{pmatrix}c(d,z)&-1\\-1&s'(d,z)\end{pmatrix},\qquad
+m_V(z)=c(d,z)/s(d,z),\qquad
+\Lambda=A_q+\operatorname{diag}(m_0,m_1).
+\tag{79.2}
+$$
+
+Thus $s(L,z)=-1/\Lambda_{01}(z)$, with meromorphic/removable
+interpretation. Its zeros $\lambda_n$ are real simple DD eigenvalues;
+none disappears from the offdiagonal. For
+$\alpha_n=\int_0^L s(x,\lambda_n)^2dx$ and $D_n=s'(L,\lambda_n)\ne0$,
+the differentiated ODE and Wronskian give
+$\alpha_n=D_n\dot s(L,\lambda_n)$ and
+
+$$
+\operatorname{Res}_{\lambda_n}A_q
+=\frac1{\alpha_n}\begin{pmatrix}1&-D_n\\-D_n&D_n^2\end{pmatrix},
+\qquad r_n=\operatorname{Res}_{\lambda_n}\Lambda_{00}=1/\alpha_n,
+\qquad D_n=-\frac{\operatorname{Res}_{\lambda_n}\Lambda_{01}}{r_n}.
+\tag{79.3}
+$$
+
+The equality for $r_n$ uses exactly the designated clean pendant.
+The cross residue retains its sign, also at zero or negative eigenvalues.
+These DN functions are anti-Herglotz: $\operatorname{Im}m_V(z)
+=-\operatorname{Im}z\,\|u_{(1,0)}\|_2^2$. Their diagonal residues are
+positive in the convention $r_n/(z-\lambda_n)$.
+
+For every fixed bounded $V$ and $d>0$, comparison with constant
+potentials $\pm\|V\|_\infty$ gives the absolute normalization
+$m_V(-\kappa^2)=\kappa+O(\kappa^{-1})$. Green's identity and Parseval
+in the normalized DD eigenbasis give the absolutely convergent difference
+$m_V(z)-m_V(z_0)=\sum_n r_n[(z-\lambda_n)^{-1}-(z_0-\lambda_n)^{-1}]$.
+Consequently the arc endpoint function is fixed by
+
+$$
+m_q(z)=\lim_{\kappa\to\infty}\left\{\kappa+
+\sum_n r_n\left[\frac1{z-\lambda_n}
++\frac1{\kappa^2+\lambda_n}\right]\right\}.
+\tag{79.4}
+$$
+
+Form the convergent difference before taking the limit; its two
+separate sums need not converge. Equal poles and residues leave only a
+constant in the difference identity, killed by the absolute asymptotic.
+Equivalently this fixes both affine terms in a Herglotz representation;
+the weaker ratio $m(-\kappa^2)/\kappa\to1$ would not suffice.
+
+For completeness, the classical scalar Weyl uniqueness needed here
+includes unknown length. Min–max gives
+$\lambda_n=(n\pi/d)^2+O(1)$, determining $d$. The residues give all
+rooted norming constants $\alpha_n$. One standard proof of their
+potential uniqueness uses $T_V=I+K_V$, a continuous Volterra
+transformation taking the free initial-value sine solution to $s_V$.
+It can be constructed by Picard iteration of
+$F(\xi,\eta)=h(\xi)-h(\eta)+\int_0^\xi\int_0^\eta V(a+b)F(a,b)\,db\,da$,
+where $h(x)=\frac12\int_0^x V$ and
+$K_V(x,t)=F((x+t)/2,(x-t)/2)$. Factorial bounds give a continuous
+kernel and Volterra inverse; bounded smooth $L^1$ approximation proves
+the transformation for bounded potentials. If two potentials have the
+same $\lambda_n,\alpha_n$, $T_{\widetilde V}T_V^{-1}$ maps one complete
+orthonormal DD eigenbasis to the other and is unitary. It is identity
+plus a quasinilpotent Volterra operator, so its spectrum is $\{1\}$;
+unitarity forces it to be identity. Equal initial-value solutions at
+one sufficiently negative energy, where $s_V(x,z)>0$ for $x>0$,
+give $V=\widetilde V$ almost everywhere by their ODEs. This is the
+classical scalar ingredient, not a new graph inverse theorem assumed
+with missing data.
+
+Apply it to $m_q$ to recover the oriented arc and its actual $A_q$.
+Subtract its diagonals in (79.2) to obtain the two actual $m_j$;
+the same scalar argument recovers both pendant lengths and potentials.
+Collisions at pendant 1 cause no difficulty in this meromorphic
+subtraction. $\square$
+
+Under the stronger condition that both pendants are clean, the residue
+matrix at every arc pole has rank one. Indeed if the arc residue has
+diagonals $a,b>0$ and cross entry $c$, $ab=c^2$, adding pendant
+residues $\ell,r\geq0$ gives determinant $ar+b\ell+\ell r$.
+It vanishes exactly when both are zero. This forces that stronger
+condition for every same-DN competitor within this topology. It is an
+exact all-pole signature, without a robust finite test or a corresponding
+test for an unspecified single clean endpoint.
+

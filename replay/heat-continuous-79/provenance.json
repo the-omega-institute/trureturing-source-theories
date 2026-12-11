@@ -1,0 +1,205 @@
+{
+  "schema": "heat-continuous-79-preparation-v1",
+  "status": "portable preparation only; no repository or remote publication",
+  "target": "docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_II.md",
+  "accepted_predecessor": {
+    "theory_pr": 1234,
+    "read_pin": "2b72a7ee524375cf8f0540b9518b004012c694d9"
+  },
+  "original_research_pin": "9976642fad2531bc046baba01687525593c16a75",
+  "attribution": {
+    "existing_theory": "The Omega Institute; CC-BY-4.0, existing authorship retained",
+    "continuous_derivation": "Assigned Codex research worker; exact author/proof.txt retained",
+    "normalization_and_designated_lead": "Caller-supplied research guidance, not independent review",
+    "stability_derivation": "Assigned finite-age research worker; exact stability/instability.txt retained",
+    "independent_review": "Separate Codex audit context of the same agent family; approved originals in audit/review-result.json",
+    "preparation": "Assigned Codex implementation worker; compact adaptation and portable wrapper; no additional independent or Pro opinion",
+    "classical_ingredients": "Interval Weyl uniqueness (Marchenko tradition), Volterra transmutation, Green gluing, polarization, Herglotz normalization, weighted heat estimates and two-point testing retain their original attribution",
+    "external_sources": "Avdonin-Edward arXiv:2508.10121v1 and Kravchenko-Torba arXiv:2101.08930v2; original HTML and author attributions retained without relicensing"
+  },
+  "review_qualifications": [
+    "Approval applies to original mathematical scope, not formal/kernel verification or this preparation as an additional independent audit.",
+    "Saved bounded searches are not exhaustive novelty or current-status certificates; no newer publisher full text independently checked; this preparation makes no network request.",
+    "Original author checks.json contains one descriptive role annotation not emitted by check.py; see audit/audit.txt section 7(c).",
+    "The remote-bump lower bound varies common pendant length across pairs; no positive or negative stability modulus at one fixed geometry, and no sufficiency of a diameter bound is proved."
+  ],
+  "portable_replay": {
+    "entry": "replay.py OUTPUT_DIRECTORY [--continuous]",
+    "exact": "AST-extracts and executes the unedited exact_checks and exact_math functions from preserved originals; no original main, provenance routine, subprocess or Git is executed.",
+    "continuous": "Optional runpy loading of preserved author/check.py under a non-main name; calls only exact_checks, gluing_check, collision_check, series_and_asymptotics. No author provenance or main execution.",
+    "comparison": "Exact mathematical outputs compared to preserved author/checks.json and audit/checks.json. Optional floating fixtures retain original assertions; no claim that arbitrary-library float output is byte-identical.",
+    "additional_check": "Literal polynomial packet L2 norm and weak derivative norm, using exact rational protocol inputs.",
+    "dependencies": {
+      "exact": [
+        "Python 3",
+        "SymPy (tested 1.14.0)"
+      ],
+      "continuous": [
+        "NumPy (tested 2.0.2)",
+        "SciPy (tested 1.13.1)"
+      ]
+    },
+    "limits": "Finite identities and ODE fixtures corroborate; the written proofs supply continuum, all-pole, analyticity and arbitrary-policy quantifiers."
+  },
+  "inputs": {
+    "audit/audit.txt": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-continuous-audit/audit.txt",
+      "role": "verbatim original input; original attribution and source license retained",
+      "bytes": 23213,
+      "sha256": "b37d73f0471cebd17b49551b8c423f23140ce38d94d2a6549ec89f42218182f8",
+      "git_blob_sha1": "2c6df4b4f273c74643651db4985cbef702539430"
+    },
+    "audit/author-replay.json": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-continuous-audit/author-replay.json",
+      "role": "verbatim original input; original attribution and source license retained",
+      "bytes": 7621,
+      "sha256": "0fb7d8a9be59df0d474e162cdf22ea102a3da28f931b34389f9ad747f5c7d58c",
+      "git_blob_sha1": "5e48f22a5f88c4eb95ed071c10850a160d042966"
+    },
+    "audit/checks.json": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-continuous-audit/checks.json",
+      "role": "verbatim original input; original attribution and source license retained",
+      "bytes": 7271,
+      "sha256": "fc8cc23f8c4246c9ab8306101d84856bed4cd32fd558c334b614f36aac5f42c4",
+      "git_blob_sha1": "a3b9ed667ce2195ba144793dea806ddc78edc9cc"
+    },
+    "audit/independent_check.py": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-continuous-audit/independent_check.py",
+      "role": "verbatim original input; original attribution and source license retained",
+      "bytes": 9794,
+      "sha256": "0cf73c5bc9e4de12d532be098c7d8b6898e612cc1be898d764213ed51b36b59a",
+      "git_blob_sha1": "f1e890901a7b04a7e571ba66b59edb1d88675613"
+    },
+    "audit/original-source-excerpts.txt": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-continuous-audit/original-source-excerpts.txt",
+      "role": "verbatim original input; original attribution and source license retained",
+      "bytes": 7600,
+      "sha256": "2b6772e8da958fe434570f4894395a0b4f1bd963ba228614babd99295e13c386",
+      "git_blob_sha1": "0da0d0df41abc51bf80cc5aad6793a0b10e8cdfe"
+    },
+    "audit/review-result.json": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-continuous-audit/review-result.json",
+      "role": "verbatim original input; original attribution and source license retained",
+      "bytes": 13187,
+      "sha256": "0dda1f954e863b34e83525b14b2e29b5ec59d64a87ce8a5031db6d5fc551eeda",
+      "git_blob_sha1": "19929e45814cad2d21e2a140145276a6af559704"
+    },
+    "author/check.py": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-continuous-ring/check.py",
+      "role": "verbatim original input; original attribution and source license retained",
+      "bytes": 13814,
+      "sha256": "db278e5325577dd8ebe69596cd4c310f8b8b980a6b4c9af17286c4bed7ccb18c",
+      "git_blob_sha1": "a369ecd7b472dced83da30ed85f641655d0761cf"
+    },
+    "author/checks.json": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-continuous-ring/checks.json",
+      "role": "verbatim original input; original attribution and source license retained",
+      "bytes": 7698,
+      "sha256": "db6a32bb8fb5584210ca6d35f737b77960037f103270298b98d1e66d5428fa99",
+      "git_blob_sha1": "a495f4113cf48fd9281f468b2abe159d8ea5e255"
+    },
+    "author/normalization-note.txt": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-continuous-ring/normalization-note.txt",
+      "role": "verbatim original input; original attribution and source license retained",
+      "bytes": 1804,
+      "sha256": "5203f762a7506aec572367149f398dce6ed0ddc503d2b8d2a790caeae257dba4",
+      "git_blob_sha1": "840ce9ba62f54a6746f8bf22e1473f4b805cae98"
+    },
+    "author/proof.txt": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-continuous-ring/proof.txt",
+      "role": "verbatim original input; original attribution and source license retained",
+      "bytes": 35181,
+      "sha256": "7c54539c5e91a6f27cff2578b94f414641d486621ba051c713496f15da0b673d",
+      "git_blob_sha1": "828c04f9a47733dc3537e45aa50c79c13c44f332"
+    },
+    "sources/avdonin-edward-2508.10121v1.html": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-continuous-ring/sources/avdonin-edward-2508.10121v1.html",
+      "role": "verbatim original input; original attribution and source license retained",
+      "bytes": 300248,
+      "sha256": "796d1615c2a1bfc7515e53a8c979d176f32c7cc172b32a3007551158fb02b802",
+      "git_blob_sha1": "be909ddfa9b28502336bed8904fb515865cd85cd"
+    },
+    "sources/avdonin-edward-current-abs.html": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-continuous-ring/sources/avdonin-edward-current-abs.html",
+      "role": "verbatim original input; original attribution and source license retained",
+      "bytes": 39093,
+      "sha256": "2401c6750610953b8e65804a945dbe178a05216cf38b12e8229abcd7f03291ca",
+      "git_blob_sha1": "63ae602f2c0abb6dbbb49765785cf9e348121b1b"
+    },
+    "sources/avdonin-edward-excerpts.txt": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-continuous-ring/sources/avdonin-edward-excerpts.txt",
+      "role": "verbatim original input; original attribution and source license retained",
+      "bytes": 7022,
+      "sha256": "9d3b7e1bac0eff573c9b4d0a6214732531c357986d08ba4d5fd21dcc1f635803",
+      "git_blob_sha1": "20055aacfaab4c839ce91b5f45e70d9194a2ec01"
+    },
+    "sources/cycle-inverse-current.json": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-continuous-ring/sources/cycle-inverse-current.json",
+      "role": "verbatim original input; original attribution and source license retained",
+      "bytes": 39901,
+      "sha256": "f4cbfa7d3fb87effa42951786ebddef152fbb0105028f533ba2c04aeb38d5cfc",
+      "git_blob_sha1": "3eeb3d5c59aa975ade19f18d315dfdba17b5b5f8"
+    },
+    "sources/cycle-inverse-current.xml": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-continuous-ring/sources/cycle-inverse-current.xml",
+      "role": "verbatim original input; original attribution and source license retained",
+      "bytes": 60807,
+      "sha256": "036564fe372fddf51c6872e1b35c32d1b7908203a3d9cbcd393c35047c30411b",
+      "git_blob_sha1": "c960729e5be77f91cd5a366d28fec6746eb33d4c"
+    },
+    "sources/prior-overlap-search.json": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-continuous-ring/sources/prior-overlap-search.json",
+      "role": "verbatim original input; original attribution and source license retained",
+      "bytes": 3652,
+      "sha256": "aecef3c157e8ebad7b62088778d1011641bd92e0fd416b07abf68f6008c28d1c",
+      "git_blob_sha1": "d50666ec36f34b39b731eaff1d0303db12165c02"
+    },
+    "sources/prior-overlap-search.xml": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-continuous-ring/sources/prior-overlap-search.xml",
+      "role": "verbatim original input; original attribution and source license retained",
+      "bytes": 5913,
+      "sha256": "48dcce369d79926298ad060e032508cb940c0a7006a8664a7d99796465b3ab78",
+      "git_blob_sha1": "07ac9aef2160820d2311cb26fb92c617e143cf5e"
+    },
+    "sources/scalar-weyl-2101.08930v2.html": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-continuous-ring/sources/scalar-weyl-2101.08930v2.html",
+      "role": "verbatim original input; original attribution and source license retained",
+      "bytes": 527265,
+      "sha256": "6a4750905b26859ab859a57df7c9a0b0e78d7bc7681d26a200477ac2cf3e6918",
+      "git_blob_sha1": "4dc1f65d93b319a0aaa8740fe15022a2154f063b"
+    },
+    "stability/instability.txt": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-continuous-stability/instability.txt",
+      "role": "verbatim original input; original attribution and source license retained",
+      "bytes": 4723,
+      "sha256": "1d3ab7ac7bef3321ddc3d33a9a59f521a0b043d4e101d3095530e8a8fd5ba1d3",
+      "git_blob_sha1": "50d28436e9ae82ab5dea14530ab4dba83b928206"
+    },
+    "context/theory-read-pin.txt": {
+      "original_path": "docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_II.md",
+      "pin": "2b72a7ee524375cf8f0540b9518b004012c694d9",
+      "role": "immutable complete read snapshot; accepted section 78; not a replacement manuscript",
+      "bytes": 53124,
+      "sha256": "065a3946d0b95b55dc496654889d8ee219b8bc2d8dcd3dc98443947d499f2364",
+      "git_blob_sha1": "085d73be8ae9ee07c3d71bc65959473c4d84d06e"
+    },
+    "inputs.json": {
+      "role": "portable implementation/protocol; original mathematical functions remain verbatim in preserved scripts",
+      "bytes": 3392,
+      "sha256": "a45d492dc4887ef8ff23857475c6f1091149ce0640f232ee9e73f4979a36ef83",
+      "git_blob_sha1": "dc8b23f600772e9a8964a82b79c7e1edd0a4034a"
+    },
+    "replay.py": {
+      "role": "portable implementation/protocol; original mathematical functions remain verbatim in preserved scripts",
+      "bytes": 7381,
+      "sha256": "bc802e4594b6fe9d22cdd2e38bd0c48188bd9d90ac49cbbbd53c4d8fa0e15403",
+      "git_blob_sha1": "c3870ef092ba940f576d09abfb2fa41aef1ea047"
+    },
+    "README.txt": {
+      "role": "portable implementation/protocol; original mathematical functions remain verbatim in preserved scripts",
+      "bytes": 4113,
+      "sha256": "054153ae004ed5b5242a97e8e05cea3720fde53719c0f43bd51978a26c1a0e21",
+      "git_blob_sha1": "dee8077b56385a0fe5d8f066769208a143f9ee42"
+    }
+  }
+}

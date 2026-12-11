@@ -1,0 +1,200 @@
+{
+  "exact_symbolic": {
+    "status": "PASS",
+    "checks": [
+      "outward-normal endpoint solve",
+      "transfer reversal",
+      "physical reflected-arc/pendant collision identity",
+      "rank-one residue factorization",
+      "noncollision residue determinant",
+      "ordered free packet determinant"
+    ],
+    "collision_matrix": "Matrix([[c/s + (p*s + 1)/(c*s), -1/s], [-1/s, c/s + (p*s + 1)/(c*s)]])"
+  },
+  "continuous_gluing": {
+    "status": "PASS",
+    "kappa": 1.4,
+    "known_length": 1.2,
+    "known_potential": "2+0.3*x+0.1*x^2",
+    "unknown_arc_length": 1.1,
+    "unknown_arc_potential": "0.2+x^2",
+    "pendants": [
+      "length 0.8; -0.1+0.2*x",
+      "length 1.6; 0.7+0.1*cos(x)"
+    ],
+    "W": [
+      [
+        0.16132420868334596,
+        0.05160833238664756
+      ],
+      [
+        0.05201892032204421,
+        0.15890907422471406
+      ]
+    ],
+    "det_W": 0.02295127092153049,
+    "direct_8_ODE_Kirchhoff_BVP_nodes": [
+      761,
+      761
+    ],
+    "packet_gluing_max_error": 4.105916995289505e-14,
+    "DN_recovery_max_error": 4.580646972840441e-11,
+    "four_preparation_resolvent_values": [
+      0.02709933166139769,
+      0.026619007640318278,
+      0.038454702906914696,
+      0.02685916965085798
+    ],
+    "note": "Direct graph BVP uses no DN gluing in its solver; no all-pole disjointness is claimed for this numerical fixture."
+  },
+  "physical_continuous_collision": {
+    "status": "PASS",
+    "fixtures": [
+      {
+        "kappa": 1.2,
+        "DN_alias_max_error": 4.929390229335695e-14,
+        "direct_BVP_packet_alias_max_error": 7.632783294297951e-16,
+        "arc_DN_difference": 0.14845532126071137
+      },
+      {
+        "kappa": 2.3,
+        "DN_alias_max_error": 9.71445146547012e-15,
+        "direct_BVP_packet_alias_max_error": 4.822531263215524e-16,
+        "arc_DN_difference": 0.12484682274282966
+      }
+    ],
+    "potentials": "known arc 2+x; unknown arc x versus 1-x; pendants reflected/original in opposite orders",
+    "all_lengths": 1,
+    "all_nonnegative": true,
+    "universal_equality_basis": "Exact symbolic reflection and DN identity; numeric samples do not establish all-z equality."
+  },
+  "pole_series": {
+    "status": "PASS",
+    "free_length": 1.0,
+    "evaluation_z": -9.0,
+    "normalizing_kappa": 8.0,
+    "retained_poles": 100000,
+    "approximation": 3.0150191221227853,
+    "exact": 3.0149094699410677,
+    "error": 0.00010965218171765656,
+    "proved_tail_plus_normalization_bound": 0.00011325386500470638,
+    "tail_bound_derivation": "lambda_n=(n*pi/L)^2, r_n=2*lambda_n/L; tail <=2*abs(k^2-sigma^2)*L/(pi^2*N); |k*coth(kL)-k|=2*k/expm1(2*kL)."
+  },
+  "negative_energy_normalization": {
+    "status": "PASS",
+    "potential": "x on [0,1]",
+    "fixtures": [
+      {
+        "kappa": 4.0,
+        "kappa_times_diagonal_minus_kappa": [
+          0.07139409436001287,
+          0.44284562962119267
+        ]
+      },
+      {
+        "kappa": 8.0,
+        "kappa_times_diagonal_minus_kappa": [
+          0.031225498374112703,
+          0.4672695928626922
+        ]
+      },
+      {
+        "kappa": 16.0,
+        "kappa_times_diagonal_minus_kappa": [
+          0.015622616692951397,
+          0.4839461058529082
+        ]
+      }
+    ]
+  },
+  "provenance": {
+    "theory_pin": "9976642fad2531bc046baba01687525593c16a75",
+    "shared_repository_clean": true,
+    "immutable_blobs": {
+      "docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_II.md": {
+        "git_blob": "bebcb61f7d1ac35095fa9814609039feed19c8d0",
+        "sha256": "3f1120785e344984f37a68266b2a2e8e4db1b5a47dcfdc0be50530bb064689f9",
+        "bytes": 21777
+      },
+      "docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION_CONTINUATION_I.md": {
+        "git_blob": "ebc0a98c760c49dd48f62a8860404b080f1838c5",
+        "sha256": "1283c66111465239ef4865c6bbf488170511b45d0812eef4c0210002641f7c5f",
+        "bytes": 166882
+      }
+    },
+    "approved_predecessor": {
+      "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-inverse/proof.txt": {
+        "sha256": "d7625d363ea9563dae8a4e18ca510bf81f14d0c18a86a290c85f8eaa545ee83c",
+        "bytes": 40025
+      },
+      "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-inverse-audit/review-result.json": {
+        "sha256": "7cce32ec03b2d305d917317134dda1b4fca630b3ba8b41c23efde940ade52743",
+        "bytes": 5997
+      },
+      "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-inverse-audit/audit.txt": {
+        "sha256": "ff001c6cc6269b14a860d87ee0227aa23261306da5f44c437618926017e683b6",
+        "bytes": 17161
+      },
+      "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-continuous-ring/normalization-note.txt": {
+        "sha256": "5203f762a7506aec572367149f398dce6ed0ddc503d2b8d2a790caeae257dba4",
+        "bytes": 1804
+      }
+    },
+    "sources": {
+      "avdonin-edward-2508.10121v1.html": {
+        "sha256": "796d1615c2a1bfc7515e53a8c979d176f32c7cc172b32a3007551158fb02b802",
+        "bytes": 300248,
+        "url": "https://arxiv.org/html/2508.10121v1"
+      },
+      "avdonin-edward-current-abs.html": {
+        "sha256": "2401c6750610953b8e65804a945dbe178a05216cf38b12e8229abcd7f03291ca",
+        "bytes": 39093,
+        "url": "https://arxiv.org/abs/2508.10121"
+      },
+      "avdonin-edward-excerpts.txt": {
+        "sha256": "9d3b7e1bac0eff573c9b4d0a6214732531c357986d08ba4d5fd21dcc1f635803",
+        "bytes": 7022
+      },
+      "cycle-inverse-current.json": {
+        "sha256": "f4cbfa7d3fb87effa42951786ebddef152fbb0105028f533ba2c04aeb38d5cfc",
+        "bytes": 39901
+      },
+      "cycle-inverse-current.xml": {
+        "sha256": "036564fe372fddf51c6872e1b35c32d1b7908203a3d9cbcd393c35047c30411b",
+        "bytes": 60807
+      },
+      "prior-overlap-search.json": {
+        "sha256": "aecef3c157e8ebad7b62088778d1011641bd92e0fd416b07abf68f6008c28d1c",
+        "bytes": 3652
+      },
+      "prior-overlap-search.xml": {
+        "sha256": "48dcce369d79926298ad060e032508cb940c0a7006a8664a7d99796465b3ab78",
+        "bytes": 5913
+      },
+      "scalar-weyl-2101.08930v2.html": {
+        "sha256": "6a4750905b26859ab859a57df7c9a0b0e78d7bc7681d26a200477ac2cf3e6918",
+        "bytes": 527265,
+        "url": "https://arxiv.org/html/2101.08930v2"
+      }
+    },
+    "predecessor_approval_scope": "Approve the stated finite cyclic prior boundary reconstruction, direct rank-one four-preparation DN interface, exact physical obstructions and scoped statistical transfers. No general continuous-coefficient/geometry inverse theorem or resolution of the cited external open loop condition is established.",
+    "fresh_abstract_submission_history": "Submission history From: Julian Edward [ view email ] [v1] Wed, 13 Aug 2025 18:36:21 UTC (15 KB)",
+    "latest_accessible_arxiv_version": "2508.10121v1",
+    "checks_date": "2026-12-11",
+    "publisher_revision_fulltext_independently_checked": false
+  },
+  "status": "PASS",
+  "versions": {
+    "python": "3.9.6",
+    "numpy": "2.0.2",
+    "scipy": "1.13.1",
+    "sympy": "1.14.0"
+  },
+  "proof_sha256": "7c54539c5e91a6f27cff2578b94f414641d486621ba051c713496f15da0b673d",
+  "script_sha256": "db278e5325577dd8ebe69596cd4c310f8b8b980a6b4c9af17286c4bed7ccb18c",
+  "limits": [
+    "Self-check, not independent review or formal/kernel acceptance.",
+    "Bounded numerical fixtures do not prove analytic continuation or all-pole uniqueness.",
+    "The written proof supplies the universal claims and exact physical collision alias."
+  ]
+}

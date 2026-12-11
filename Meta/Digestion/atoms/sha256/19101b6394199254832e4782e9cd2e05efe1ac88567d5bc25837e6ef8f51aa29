@@ -1,0 +1,31 @@
+**Proposition 79.3 (Identical whole-known-arc heat data).** For any
+nonsymmetric continuous $V$ on $[0,d]$, let $V^r(x)=V(d-x)$.
+Give the unknown arc and both pendants length $d$. Assign potentials
+$(V,V^r,V)$ in model X and $(V^r,V,V^r)$ in model Y, in the order
+(arc, pendant 0, pendant 1). Their complement DN functions, and their
+entire heat semigroups compressed to the same known arc, coincide.
+
+*Proof.* If $F_V=\left(\begin{smallmatrix}c&s\\c'&D\end{smallmatrix}\right)$,
+then $\det F_V=1$ and reversal gives
+$F_{V^r}=J F_V^{-1}J=\left(\begin{smallmatrix}D&s\\c'&c\end{smallmatrix}\right)$,
+$J=\operatorname{diag}(1,-1)$. Thus, with $a=c/s$, $b=D/s$,
+
+$$
+\Lambda_X(z)=\Lambda_Y(z)
+=\begin{pmatrix}a+b&-1/s\\-1/s&a+b\end{pmatrix}.
+\tag{79.5}
+$$
+
+Gluing proves equality of the full compressed resolvents. Uniqueness
+of the Laplace transforms of bounded-below finite spectral measures
+then gives equality of the compressed heat semigroups for all ages and
+all known-arc preparations. All three unknown-edge DD spectra coincide.
+For an explicit distinct pair take $d=L_0=1$, $V=x$, $V^r=1-x$,
+and $q_0=2+x$. Calibration fixes the endpoints; the nonsymmetric known
+potential also prevents a potential-preserving junction swap, and its
+range prevents interchange of the two arcs. A pendant cannot replace an
+arc because their terminal degrees differ. These are nonnegative
+physical potentials with the same unit Kirchhoff couplings, so the alias
+also uses genuine binary heat effects. It is not merely a proposed
+algebraic residue split or a gauge ambiguity. $\square$
+

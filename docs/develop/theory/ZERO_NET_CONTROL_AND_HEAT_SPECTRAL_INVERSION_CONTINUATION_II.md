@@ -1175,3 +1175,375 @@ with source and atom identities and reuse of existing main-repository
 results first; this publication starts no Lean build.
 
 ## 追加锚（本行以下为增补区）
+
+## 79. Continuous scalar ring recovery and a same-class finite-age obstruction
+
+This append supplies a conditional continuous length/potential theorem
+beyond §78's scalar boundary interface. The read base is Theory #1234,
+`2b72a7ee524375cf8f0540b9518b004012c694d9`; preceding bytes, numbers,
+authorship and licenses are preserved. The [original derivation](../../../replay/heat-continuous-79/author/proof.txt),
+[finite-age argument](../../../replay/heat-continuous-79/stability/instability.txt)
+and [independent approval with qualifications](../../../replay/heat-continuous-79/audit/audit.txt)
+are retained verbatim. The advance is recovery of three continuously
+unknown physical intervals under an explicit spectral condition; it is
+not a solution of an externally posed general inverse-graph problem.
+
+### 79.1. Physical class and exact Sobolev packet data
+
+**Definition 79.1 (Calibrated scalar ring experiment).** Two junctions
+$v_0,v_1$ are joined by a known arc $e_0=[0,L_0]$ and an unknown arc
+$a=[0,L]$, both oriented from $v_0$ to $v_1$. A pendant
+$p_j=[0,\ell_j]$ runs from $v_j$ to a Dirichlet leaf. The known
+$L_0>0$ and bounded continuous real $q_0$ are calibrated. The other
+three positive lengths and bounded continuous real potentials are
+arbitrary unknowns. Conductivities, densities and derivative coefficients
+are one; there are no vertex masses, delta couplings, magnetic fields
+or additional edges. On the direct sum of edge $L^2$ spaces use
+
+$$
+\mathfrak h[u]=\sum_e\int_e(|u'|^2+q_e|u|^2),\qquad
+\mathcal D(\mathfrak h)=\{u\in\bigoplus_e H^1(e):
+u\text{ continuous at }v_0,v_1,\ u=0\text{ at the leaves}\}.
+$$
+
+Its self-adjoint operator is the actual $H=-u''+q_eu$ with zero
+sum of derivatives pointing **into** the incident edges. Each candidate
+is lower bounded and has compact resolvent. No uniform potential bound,
+length bound or finite coefficient prior is assumed. Potentials are
+identified almost everywhere, hence pointwise on open edges by
+continuity; endpoint values are identified only when continuous endpoint
+extensions are specified. Isolated vertex values do not enter $H$.
+
+Set $w=L_0/8$, $I=[L_0/4,3L_0/8]$, $J=[5L_0/8,3L_0/4]$. Translate
+$\phi(u)=\sqrt{30}\,w^{-5/2}u(w-u)$ on $[0,w]$, zero elsewhere,
+to obtain $\phi_I,\phi_J$. These are nonnegative separated packets in
+$H^1_0(0,L_0)$, extended by zero off $e_0$, with
+$\|\phi_I\|_2=\|\phi_J\|_2=1$ and
+$\|\phi_I'\|_2^2=\|\phi_J'\|_2^2=10/w^2=640/L_0^2$.
+Use the literal unit vectors and positive rank-one states
+
+$$
+\psi_I=\phi_I,\quad \psi_J=\phi_J,\quad
+\psi_R=(\phi_I+\phi_J)/\sqrt2,\quad
+\psi_+=(\phi_I+i\phi_J)/\sqrt2,\qquad
+\rho_b=|\psi_b\rangle\langle\psi_b|.
+\tag{79.1}
+$$
+
+All have the same finite derivative energy $640/L_0^2$; their form
+energy also includes $\int q_0|\psi_b|^2$. No $H^2$ regularity or
+point impulse is assumed. The exact data are the four absolutely
+calibrated curves $y_b(t)=\langle\psi_b,e^{-tH}\psi_b\rangle$ on any
+nonempty open interval in $(0,\infty)$. The inner product is antilinear
+in its first argument. Profiles, relative phases, orientation, norm and
+clock are known. For signed potentials these are heat correlations and
+can exceed one. When $H\geq0$ they are probabilities for the binary
+effect $e^{-tH}$; that interpretation is used below only on a
+nonnegative subclass.
+
+### 79.2. One designated clean pendant determines all three intervals
+
+**Theorem 79.2 (Continuous labelled uniqueness).** Let $\Sigma_a$ and
+$\Sigma_j$ be the isolated Dirichlet–Dirichlet spectra of the unknown
+arc and pendant $j$. On the class $\Sigma_a\cap\Sigma_0=\varnothing$,
+the data of Definition 79.1 determine $L,q,\ell_0,p_0,\ell_1,p_1$
+in their stated coordinates. Both compared candidates must obey this
+same designated-endpoint condition. Pendant 1 may collide with the arc
+arbitrarily, and no disjointness from the known arc is required. The
+endpoint-reversed statement also holds. This does not assert injectivity
+on a union whose clean endpoint is unspecified.
+
+*Proof.* Each heat correlation is holomorphic for $\operatorname{Re}t>0$,
+so exact equality on the given open interval implies equality for all
+$t>0$. For sufficiently large $\kappa$, its Laplace transform is
+$\widehat y_b=\int_0^\infty e^{-\kappa^2t}y_b(t)\,dt
+=\langle\psi_b,(H+\kappa^2)^{-1}\psi_b\rangle$.
+The threshold can depend on both candidates; a uniform bound is not
+needed. For $M_{ab}=\langle\phi_a,(H+\kappa^2)^{-1}\phi_b\rangle$,
+polarization gives $M_{II}=\widehat y_I$, $M_{JJ}=\widehat y_J$,
+$\operatorname{Re}M_{IJ}=\widehat y_R-(\widehat y_I+\widehat y_J)/2$,
+and $\operatorname{Im}M_{IJ}=(\widehat y_I+\widehat y_J)/2-\widehat y_+$.
+Here the real scalar operator makes the last quantity zero; four
+preparations suffice without a claim of minimality.
+
+At $z=-\kappa^2$ let $b_0,b_1$ be the known arc's homogeneous
+solutions with endpoint values $(1,0),(0,1)$, $E_0$ its outward DN,
+and $R_{D,0}$ its DD resolvent. Normals on any coordinate interval
+are $(-u'(0),u'(d))$, opposite to the into-edge derivatives. Define
+$W_{ai}=\int\phi_a b_i$, $D_{ab}=\langle\phi_a,R_{D,0}\phi_b\rangle$.
+Green gluing at the unchanged Kirchhoff junctions gives
+$M-D=W(E_0+\Lambda)^{-1}W^T$, where $\Lambda$ is the true complement DN.
+For $\kappa^2>\|q_0\|_\infty$, $b_i>0$ inside the known arc and
+$(b_1/b_0)'=1/(s_0(L_0,z)b_0^2)>0$. Hence
+
+$$
+\det W=\int_I\int_J\phi_I(x)\phi_J(y)b_0(x)b_0(y)
+\left[\frac{b_1(y)}{b_0(y)}-\frac{b_1(x)}{b_0(x)}\right]dy\,dx>0,
+\qquad
+\Lambda=\left[W^{-1}(M-D)W^{-T}\right]^{-1}-E_0.
+$$
+
+The displayed inverses exist on a sufficiently negative ray. Equality
+there determines the full ordered meromorphic DN; no inversion at poles
+or individual interior eigenfunction recovery is required.
+
+For $-u''+Vu=zu$, set $c(0)=s'(0)=1$, $c'(0)=s(0)=0$. Its interval
+DN and rooted Dirichlet-pendant DN are
+
+$$
+A_V(z)=\frac1{s(d,z)}
+\begin{pmatrix}c(d,z)&-1\\-1&s'(d,z)\end{pmatrix},\qquad
+m_V(z)=c(d,z)/s(d,z),\qquad
+\Lambda=A_q+\operatorname{diag}(m_0,m_1).
+\tag{79.2}
+$$
+
+Thus $s(L,z)=-1/\Lambda_{01}(z)$, with meromorphic/removable
+interpretation. Its zeros $\lambda_n$ are real simple DD eigenvalues;
+none disappears from the offdiagonal. For
+$\alpha_n=\int_0^L s(x,\lambda_n)^2dx$ and $D_n=s'(L,\lambda_n)\ne0$,
+the differentiated ODE and Wronskian give
+$\alpha_n=D_n\dot s(L,\lambda_n)$ and
+
+$$
+\operatorname{Res}_{\lambda_n}A_q
+=\frac1{\alpha_n}\begin{pmatrix}1&-D_n\\-D_n&D_n^2\end{pmatrix},
+\qquad r_n=\operatorname{Res}_{\lambda_n}\Lambda_{00}=1/\alpha_n,
+\qquad D_n=-\frac{\operatorname{Res}_{\lambda_n}\Lambda_{01}}{r_n}.
+\tag{79.3}
+$$
+
+The equality for $r_n$ uses exactly the designated clean pendant.
+The cross residue retains its sign, also at zero or negative eigenvalues.
+These DN functions are anti-Herglotz: $\operatorname{Im}m_V(z)
+=-\operatorname{Im}z\,\|u_{(1,0)}\|_2^2$. Their diagonal residues are
+positive in the convention $r_n/(z-\lambda_n)$.
+
+For every fixed bounded $V$ and $d>0$, comparison with constant
+potentials $\pm\|V\|_\infty$ gives the absolute normalization
+$m_V(-\kappa^2)=\kappa+O(\kappa^{-1})$. Green's identity and Parseval
+in the normalized DD eigenbasis give the absolutely convergent difference
+$m_V(z)-m_V(z_0)=\sum_n r_n[(z-\lambda_n)^{-1}-(z_0-\lambda_n)^{-1}]$.
+Consequently the arc endpoint function is fixed by
+
+$$
+m_q(z)=\lim_{\kappa\to\infty}\left\{\kappa+
+\sum_n r_n\left[\frac1{z-\lambda_n}
++\frac1{\kappa^2+\lambda_n}\right]\right\}.
+\tag{79.4}
+$$
+
+Form the convergent difference before taking the limit; its two
+separate sums need not converge. Equal poles and residues leave only a
+constant in the difference identity, killed by the absolute asymptotic.
+Equivalently this fixes both affine terms in a Herglotz representation;
+the weaker ratio $m(-\kappa^2)/\kappa\to1$ would not suffice.
+
+For completeness, the classical scalar Weyl uniqueness needed here
+includes unknown length. Min–max gives
+$\lambda_n=(n\pi/d)^2+O(1)$, determining $d$. The residues give all
+rooted norming constants $\alpha_n$. One standard proof of their
+potential uniqueness uses $T_V=I+K_V$, a continuous Volterra
+transformation taking the free initial-value sine solution to $s_V$.
+It can be constructed by Picard iteration of
+$F(\xi,\eta)=h(\xi)-h(\eta)+\int_0^\xi\int_0^\eta V(a+b)F(a,b)\,db\,da$,
+where $h(x)=\frac12\int_0^x V$ and
+$K_V(x,t)=F((x+t)/2,(x-t)/2)$. Factorial bounds give a continuous
+kernel and Volterra inverse; bounded smooth $L^1$ approximation proves
+the transformation for bounded potentials. If two potentials have the
+same $\lambda_n,\alpha_n$, $T_{\widetilde V}T_V^{-1}$ maps one complete
+orthonormal DD eigenbasis to the other and is unitary. It is identity
+plus a quasinilpotent Volterra operator, so its spectrum is $\{1\}$;
+unitarity forces it to be identity. Equal initial-value solutions at
+one sufficiently negative energy, where $s_V(x,z)>0$ for $x>0$,
+give $V=\widetilde V$ almost everywhere by their ODEs. This is the
+classical scalar ingredient, not a new graph inverse theorem assumed
+with missing data.
+
+Apply it to $m_q$ to recover the oriented arc and its actual $A_q$.
+Subtract its diagonals in (79.2) to obtain the two actual $m_j$;
+the same scalar argument recovers both pendant lengths and potentials.
+Collisions at pendant 1 cause no difficulty in this meromorphic
+subtraction. $\square$
+
+Under the stronger condition that both pendants are clean, the residue
+matrix at every arc pole has rank one. Indeed if the arc residue has
+diagonals $a,b>0$ and cross entry $c$, $ab=c^2$, adding pendant
+residues $\ell,r\geq0$ gives determinant $ar+b\ell+\ell r$.
+It vanishes exactly when both are zero. This forces that stronger
+condition for every same-DN competitor within this topology. It is an
+exact all-pole signature, without a robust finite test or a corresponding
+test for an unspecified single clean endpoint.
+
+### 79.3. A realizable collision alias
+
+**Proposition 79.3 (Identical whole-known-arc heat data).** For any
+nonsymmetric continuous $V$ on $[0,d]$, let $V^r(x)=V(d-x)$.
+Give the unknown arc and both pendants length $d$. Assign potentials
+$(V,V^r,V)$ in model X and $(V^r,V,V^r)$ in model Y, in the order
+(arc, pendant 0, pendant 1). Their complement DN functions, and their
+entire heat semigroups compressed to the same known arc, coincide.
+
+*Proof.* If $F_V=\left(\begin{smallmatrix}c&s\\c'&D\end{smallmatrix}\right)$,
+then $\det F_V=1$ and reversal gives
+$F_{V^r}=J F_V^{-1}J=\left(\begin{smallmatrix}D&s\\c'&c\end{smallmatrix}\right)$,
+$J=\operatorname{diag}(1,-1)$. Thus, with $a=c/s$, $b=D/s$,
+
+$$
+\Lambda_X(z)=\Lambda_Y(z)
+=\begin{pmatrix}a+b&-1/s\\-1/s&a+b\end{pmatrix}.
+\tag{79.5}
+$$
+
+Gluing proves equality of the full compressed resolvents. Uniqueness
+of the Laplace transforms of bounded-below finite spectral measures
+then gives equality of the compressed heat semigroups for all ages and
+all known-arc preparations. All three unknown-edge DD spectra coincide.
+For an explicit distinct pair take $d=L_0=1$, $V=x$, $V^r=1-x$,
+and $q_0=2+x$. Calibration fixes the endpoints; the nonsymmetric known
+potential also prevents a potential-preserving junction swap, and its
+range prevents interchange of the two arcs. A pendant cannot replace an
+arc because their terminal degrees differ. These are nonnegative
+physical potentials with the same unit Kirchhoff couplings, so the alias
+also uses genuine binary heat effects. It is not merely a proposed
+algebraic residue split or a gauge ambiguity. $\square$
+
+### 79.4. Adaptive finite-age lower bound inside the uniqueness class
+
+**Theorem 79.4 (Remote-bump minimax obstruction).** Fix $T>0$, a finite
+shot cap $N$, and $d>0$. Take both arcs of length one with zero
+potential, a zero-potential designated pendant 0 of length $\sqrt2$,
+and pendant 1 of any common length $L>d+1$. On pendant 1 compare
+zero potential with a smooth bump $0\leq b\leq1$, of height one,
+supported in $(d,d+1)$. The two hypotheses have identical geometry
+and belong to Theorem 79.2's class: $\pi^2n^2$ and $\pi^2m^2/2$
+cannot coincide. All potentials are nonnegative and their sup-norm
+separation is one.
+
+Consider any private randomized adaptive procedure with at most $N$
+fresh independent binary-effect shots, choosing on each step any unit
+complex packet on the known arc and an age $0<t\leq T$. Include its
+chosen actions in the transcript. Its two transcript laws satisfy
+
+$$
+\operatorname{TV}(P_0,P_1)\leq\min\{1,NT e^{-d^2/T}\},\qquad
+P_0(\text{error})+P_1(\text{error})
+\geq\max\{0,1-NT e^{-d^2/T}\}.
+\tag{79.6}
+$$
+
+Stopping up to $N$ and source-independent censoring are allowed. Both
+testing errors at most $\alpha<1/2$ require
+$N\geq(1-2\alpha)e^{d^2/T}/T$. The bound remains valid if the common
+geometry and even the two candidate potentials are supplied to the
+procedure. It includes the four fixed $H^1$ preparations of (79.1).
+
+*Proof.* Write $S=e_0$ and $B=\operatorname{supp}b$, so
+$\operatorname{dist}(B,S)\geq d$. The continuous graphwise
+1-Lipschitz function $\psi=\min\{\operatorname{dist}(\cdot,S),d\}$
+has $\psi=0$ on $S$ and $\psi=d$ on $B$. Multiplication by
+$e^{\pm\gamma\psi}$ preserves the **form** domain, without needing
+to preserve the strong Kirchhoff derivative domain. The real part of
+the conjugated derivative product is
+$|u'|^2-\gamma^2|\psi'|^2|u|^2$. Nonnegative potential and energy
+evolution give $\|e^{\gamma\psi}e^{-uH_i}e^{-\gamma\psi}\|
+\leq e^{\gamma^2u}$. Optimize at $\gamma=d/(2u)$ to obtain
+$\|1_Be^{-uH_i}1_S\|\leq e^{-d^2/(4u)}$, with no volume or
+graph-size constant. Bounded-perturbation Duhamel on the common Hilbert
+space therefore yields, for every such packet $\phi$,
+
+$$
+|\langle\phi,(e^{-tH_1}-e^{-tH_0})\phi\rangle|
+\leq\int_0^t e^{-d^2/(4s)-d^2/(4(t-s))}\,ds
+\leq t e^{-d^2/t}.
+$$
+
+Since $t e^{-d^2/t}$ increases, the next conditional Bernoulli TV
+at a matching history and private seed is at most $T e^{-d^2/T}$.
+The policy's action kernel is identical at that history. Maximal
+coupling until the first mismatch bounds full transcript TV by the
+union bound in (79.6). Padding after stopping and source-independent
+censoring are data processing. The testing inequality follows. $\square$
+
+For every fixed $\delta<1/2$, an estimator of the long-pendant
+potential with sup-norm error at most $\delta$ induces a test by
+the nearer candidate. Its maximum error on this pair is at least
+$\frac12\max\{0,1-NT e^{-d^2/T}\}$. Taking $d\to\infty$, for example
+with common length $L=d+2$ **within each pair**, proves worst-case
+failure at least $1/2$ over this unbounded-reach uniqueness subclass
+for every finite cap and age bound. This is a necessary lower bound,
+not a matching minimax rate. It varies geometry across pairs and gives
+no positive or negative stability-modulus conclusion at one fixed
+geometry. A diameter bound alone is not proved sufficient; restrictions
+on support or coefficients, richer observations, or weaker losses can
+also change the problem. Unlimited ages, exact noiseless curve data,
+other noise laws and full quantum-output measurements are outside this
+statistical claim. Exact open-age-interval uniqueness is consistent with it.
+
+### 79.5. Original sources, attribution and portable replay
+
+Avdonin–Edward, [arXiv:2508.10121v1](https://arxiv.org/abs/2508.10121v1),
+Definition 1.1 and Theorem 1, already recover all four unknown positive
+lengths and bounded continuous real potentials from
+$\{\omega_n^2,\partial\varphi_1^n(v_1),\partial\varphi_3^n(v_2)\}$
+for normalized eigenfunctions. The second derivative observation is along
+a selected cycle edge at an **internal** vertex; the derivative points
+from the vertex into that edge. Their theorem needs no present
+arc/pendant noncollision assumption. Here one physical arc is known,
+the observations are distributed Sobolev packet heat correlations,
+and only the three other intervals are recovered conditionally. We do
+not derive or import their full derivative list. Their Proposition 3
+uses an interval wave response on inputs
+$f\in H^1(0,2T)$, $f(0)=0$, with $T$ exceeding the interval length;
+that controlled response is not part of our heat experiment.
+
+The saved original v1 HTML has SHA-256
+`796d1615c2a1bfc7515e53a8c979d176f32c7cc172b32a3007551158fb02b802`.
+The independent reviewer read this original and extracted the retained
+passages directly. Saved abstract history and bounded searches do not
+certify exhaustive novelty, current literature-wide status or a newer
+publisher text. This preparation performs no new network search. The
+book DOI `10.1515/9783111579313-003` is bibliographic evidence, not a
+verified additional theorem. Kurasov's two-magnetic-flow result described
+in v1 separates the two cycle spectra; our condition instead separates
+the unknown arc from a designated pendant and adds no magnetic control.
+Marchenko-type scalar Weyl uniqueness and transmutation are classical;
+see also Kravchenko–Torba, [arXiv:2101.08930v2](https://arxiv.org/abs/2101.08930v2).
+Green gluing, polarization, weighted heat estimates and two-point testing
+are attributed ingredients. The concrete conditional transfer, physical
+alias and same-class finite-age application are the present scoped work.
+
+The Omega Institute's existing authorship and CC-BY-4.0 are retained.
+The continuous derivation, finite-age argument and independent audit are
+attributed to their original assigned research contexts in
+[provenance](../../../replay/heat-continuous-79/provenance.json).
+The normalization/designated-pendant note is caller-supplied guidance,
+not independent review. The author and auditor are distinct contexts of
+the same agent family; this preparation adds no Pro opinion or external
+consensus. Original author `checks.json` has one descriptive role field
+not emitted by `check.py`; the audit reproduced all computed fields and
+identified this sole annotation. Both originals are preserved.
+
+Run `python3 replay/heat-continuous-79/replay.py OUTPUT_DIRECTORY`
+with SymPy, optionally adding `--continuous` with NumPy and SciPy.
+The repository-free entry executes the original exact mathematical
+functions without editing them, verifies bundled byte/blob hashes,
+compares with the preserved exact results, and checks the literal packet's
+normalization and weak derivative energy. The independent function
+imports no author mathematical helpers. Its exact adaptive tree is a
+finite fixture; the arbitrary-policy proof is the coupling argument above.
+Optional continuous ODE/BVP fixtures retain their original assertions.
+Original environment-specific provenance/main routines are preserved
+but not executed by the portable entry. Finite or floating checks do not
+replace all-pole, continuum, analytic-continuation or minimax proofs.
+
+Remaining are noisy inversion and conditioning, observations or priors
+that distinguish the collision alias, recovery without a known arc,
+higher-rank fibre tomography and arbitrary topology. Bondarenko's
+different nonunitary loop-stability problem from §78.6 remains outside
+this theorem. No literature-wide priority, official acceptance,
+Lean/kernel verification or frozen coverage is asserted. Formalization
+may continue under the existing request #1943 after normal source intake;
+this preparation performs no repository, ledger, build or remote write.
+
+## 追加锚（本行以下为增补区）

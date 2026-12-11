@@ -1,0 +1,12 @@
+## 79. Continuous scalar ring recovery and a same-class finite-age obstruction
+
+This append supplies a conditional continuous length/potential theorem
+beyond §78's scalar boundary interface. The read base is Theory #1234,
+`2b72a7ee524375cf8f0540b9518b004012c694d9`; preceding bytes, numbers,
+authorship and licenses are preserved. The [original derivation](../../../replay/heat-continuous-79/author/proof.txt),
+[finite-age argument](../../../replay/heat-continuous-79/stability/instability.txt)
+and [independent approval with qualifications](../../../replay/heat-continuous-79/audit/audit.txt)
+are retained verbatim. The advance is recovery of three continuously
+unknown physical intervals under an explicit spectral condition; it is
+not a solution of an externally posed general inverse-graph problem.
+

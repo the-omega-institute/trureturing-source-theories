@@ -1,0 +1,95 @@
+{
+  "scalar_physical_class": {
+    "topology": "two junctions, two connecting arcs, one Dirichlet pendant per junction",
+    "unit_conductivity_density_derivative_coefficients": true,
+    "known": "oriented measured arc length L0>0, bounded real continuous q0, packet and clock calibration",
+    "unknown": "three positive interval lengths and arbitrary bounded real continuous edge potentials",
+    "clean_condition": "same designated pendant 0 has DD spectrum disjoint from unknown arc in both compared candidates; pendant 1 may collide"
+  },
+  "sobolev_protocol": {
+    "L0": "symbolic positive",
+    "width_L0_units": "1/8",
+    "supports_L0_units": [
+      [
+        "1/4",
+        "3/8"
+      ],
+      [
+        "5/8",
+        "3/4"
+      ]
+    ],
+    "packet": "sqrt(30)*w^(-5/2)*u*(w-u) on 0<=u<=w; zero elsewhere",
+    "packet_coefficient_squared": 30,
+    "L2_norm_squared": 1,
+    "derivative_norm_squared_times_w_squared": 10,
+    "derivative_norm_squared_times_L0_squared": 640,
+    "regularity": "H^1_0(0,L0), extended by zero off the measured arc; no H^2 or ideal impulse assumption",
+    "coherent_vectors": [
+      [
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "1/sqrt(2)",
+        "1/sqrt(2)"
+      ],
+      [
+        "1/sqrt(2)",
+        "I/sqrt(2)"
+      ]
+    ],
+    "data": "exact absolutely calibrated y_b(t)=<psi_b,exp(-tH)psi_b> on any nonempty open interval of positive ages",
+    "inner_product": "antilinear first",
+    "signed_potential_caveat": "heat correlations may exceed one; Bernoulli interpretation used only when H>=0"
+  },
+  "collision_alias": {
+    "all_unknown_lengths": "1",
+    "known_length": "1",
+    "known_potential": "2+x",
+    "X": {
+      "arc": "x",
+      "pendant0": "1-x",
+      "pendant1": "x"
+    },
+    "Y": {
+      "arc": "1-x",
+      "pendant0": "x",
+      "pendant1": "1-x"
+    },
+    "endpoint_orientation": "v0 to v1 on arcs; junction to leaf on pendants"
+  },
+  "lower_bound_family": {
+    "d": "arbitrary positive",
+    "both_arc_lengths": "1",
+    "both_arc_potentials": "0",
+    "clean_pendant_length": "sqrt(2)",
+    "clean_pendant_potential": "0",
+    "long_pendant_length": "L=d+2, identical in each pair",
+    "long_pendant_H0": "0",
+    "long_pendant_H1": "b_d(x)=exp(4-1/(r*(1-r))) for 0<r<1 with r=2*(x-d)-1/2; zero otherwise",
+    "bump_support": "[d+1/4,d+3/4] subset (d,d+1)",
+    "sup_potential_distance": "1",
+    "shots": "at most N fresh independent binary-effect shots; independent private seed; adaptive packet and age 0<t<=T; stopping and source-independent censoring allowed",
+    "packet_scope": "any unit complex L2 packet on the known arc, hence includes the four fixed H1 preparations",
+    "transcript_TV_bound": "min(1,N*T*exp(-d^2/T))",
+    "maximum_two_point_error_lower_bound": "max(0,1-N*T*exp(-d^2/T))/2",
+    "necessary_N_for_both_errors_at_most_alpha": "(1-2*alpha)*exp(d^2/T)/T, alpha<1/2",
+    "unbounded_reach": "L varies across pairs; same L within each pair; bound valid even if common geometry and the two candidates are supplied"
+  },
+  "independent_adaptive_fixture": {
+    "shots": 5,
+    "epsilon": "1/97",
+    "p0_at_prefix": "(2+(sum(prefix)+step)%4)/8",
+    "p1_increment": "(-1 if sum(prefix)%2 else 1)*epsilon"
+  },
+  "universal_proof_locations": [
+    "author/proof.txt",
+    "stability/instability.txt",
+    "audit/audit.txt"
+  ]
+}

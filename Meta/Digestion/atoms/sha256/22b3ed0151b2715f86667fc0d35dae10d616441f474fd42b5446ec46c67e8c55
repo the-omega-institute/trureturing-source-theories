@@ -1,0 +1,51 @@
+**Definition 79.1 (Calibrated scalar ring experiment).** Two junctions
+$v_0,v_1$ are joined by a known arc $e_0=[0,L_0]$ and an unknown arc
+$a=[0,L]$, both oriented from $v_0$ to $v_1$. A pendant
+$p_j=[0,\ell_j]$ runs from $v_j$ to a Dirichlet leaf. The known
+$L_0>0$ and bounded continuous real $q_0$ are calibrated. The other
+three positive lengths and bounded continuous real potentials are
+arbitrary unknowns. Conductivities, densities and derivative coefficients
+are one; there are no vertex masses, delta couplings, magnetic fields
+or additional edges. On the direct sum of edge $L^2$ spaces use
+
+$$
+\mathfrak h[u]=\sum_e\int_e(|u'|^2+q_e|u|^2),\qquad
+\mathcal D(\mathfrak h)=\{u\in\bigoplus_e H^1(e):
+u\text{ continuous at }v_0,v_1,\ u=0\text{ at the leaves}\}.
+$$
+
+Its self-adjoint operator is the actual $H=-u''+q_eu$ with zero
+sum of derivatives pointing **into** the incident edges. Each candidate
+is lower bounded and has compact resolvent. No uniform potential bound,
+length bound or finite coefficient prior is assumed. Potentials are
+identified almost everywhere, hence pointwise on open edges by
+continuity; endpoint values are identified only when continuous endpoint
+extensions are specified. Isolated vertex values do not enter $H$.
+
+Set $w=L_0/8$, $I=[L_0/4,3L_0/8]$, $J=[5L_0/8,3L_0/4]$. Translate
+$\phi(u)=\sqrt{30}\,w^{-5/2}u(w-u)$ on $[0,w]$, zero elsewhere,
+to obtain $\phi_I,\phi_J$. These are nonnegative separated packets in
+$H^1_0(0,L_0)$, extended by zero off $e_0$, with
+$\|\phi_I\|_2=\|\phi_J\|_2=1$ and
+$\|\phi_I'\|_2^2=\|\phi_J'\|_2^2=10/w^2=640/L_0^2$.
+Use the literal unit vectors and positive rank-one states
+
+$$
+\psi_I=\phi_I,\quad \psi_J=\phi_J,\quad
+\psi_R=(\phi_I+\phi_J)/\sqrt2,\quad
+\psi_+=(\phi_I+i\phi_J)/\sqrt2,\qquad
+\rho_b=|\psi_b\rangle\langle\psi_b|.
+\tag{79.1}
+$$
+
+All have the same finite derivative energy $640/L_0^2$; their form
+energy also includes $\int q_0|\psi_b|^2$. No $H^2$ regularity or
+point impulse is assumed. The exact data are the four absolutely
+calibrated curves $y_b(t)=\langle\psi_b,e^{-tH}\psi_b\rangle$ on any
+nonempty open interval in $(0,\infty)$. The inner product is antilinear
+in its first argument. Profiles, relative phases, orientation, norm and
+clock are known. For signed potentials these are heat correlations and
+can exceed one. When $H\geq0$ they are probabilities for the binary
+effect $e^{-tH}$; that interpretation is used below only on a
+nonnegative subclass.
+

@@ -1,0 +1,66 @@
+### 79.5. Original sources, attribution and portable replay
+
+Avdonin–Edward, [arXiv:2508.10121v1](https://arxiv.org/abs/2508.10121v1),
+Definition 1.1 and Theorem 1, already recover all four unknown positive
+lengths and bounded continuous real potentials from
+$\{\omega_n^2,\partial\varphi_1^n(v_1),\partial\varphi_3^n(v_2)\}$
+for normalized eigenfunctions. The second derivative observation is along
+a selected cycle edge at an **internal** vertex; the derivative points
+from the vertex into that edge. Their theorem needs no present
+arc/pendant noncollision assumption. Here one physical arc is known,
+the observations are distributed Sobolev packet heat correlations,
+and only the three other intervals are recovered conditionally. We do
+not derive or import their full derivative list. Their Proposition 3
+uses an interval wave response on inputs
+$f\in H^1(0,2T)$, $f(0)=0$, with $T$ exceeding the interval length;
+that controlled response is not part of our heat experiment.
+
+The saved original v1 HTML has SHA-256
+`796d1615c2a1bfc7515e53a8c979d176f32c7cc172b32a3007551158fb02b802`.
+The independent reviewer read this original and extracted the retained
+passages directly. Saved abstract history and bounded searches do not
+certify exhaustive novelty, current literature-wide status or a newer
+publisher text. This preparation performs no new network search. The
+book DOI `10.1515/9783111579313-003` is bibliographic evidence, not a
+verified additional theorem. Kurasov's two-magnetic-flow result described
+in v1 separates the two cycle spectra; our condition instead separates
+the unknown arc from a designated pendant and adds no magnetic control.
+Marchenko-type scalar Weyl uniqueness and transmutation are classical;
+see also Kravchenko–Torba, [arXiv:2101.08930v2](https://arxiv.org/abs/2101.08930v2).
+Green gluing, polarization, weighted heat estimates and two-point testing
+are attributed ingredients. The concrete conditional transfer, physical
+alias and same-class finite-age application are the present scoped work.
+
+The Omega Institute's existing authorship and CC-BY-4.0 are retained.
+The continuous derivation, finite-age argument and independent audit are
+attributed to their original assigned research contexts in
+[provenance](../../../replay/heat-continuous-79/provenance.json).
+The normalization/designated-pendant note is caller-supplied guidance,
+not independent review. The author and auditor are distinct contexts of
+the same agent family; this preparation adds no Pro opinion or external
+consensus. Original author `checks.json` has one descriptive role field
+not emitted by `check.py`; the audit reproduced all computed fields and
+identified this sole annotation. Both originals are preserved.
+
+Run `python3 replay/heat-continuous-79/replay.py OUTPUT_DIRECTORY`
+with SymPy, optionally adding `--continuous` with NumPy and SciPy.
+The repository-free entry executes the original exact mathematical
+functions without editing them, verifies bundled byte/blob hashes,
+compares with the preserved exact results, and checks the literal packet's
+normalization and weak derivative energy. The independent function
+imports no author mathematical helpers. Its exact adaptive tree is a
+finite fixture; the arbitrary-policy proof is the coupling argument above.
+Optional continuous ODE/BVP fixtures retain their original assertions.
+Original environment-specific provenance/main routines are preserved
+but not executed by the portable entry. Finite or floating checks do not
+replace all-pole, continuum, analytic-continuation or minimax proofs.
+
+Remaining are noisy inversion and conditioning, observations or priors
+that distinguish the collision alias, recovery without a known arc,
+higher-rank fibre tomography and arbitrary topology. Bondarenko's
+different nonunitary loop-stability problem from §78.6 remains outside
+this theorem. No literature-wide priority, official acceptance,
+Lean/kernel verification or frozen coverage is asserted. Formalization
+may continue under the existing request #1943 after normal source intake;
+this preparation performs no repository, ledger, build or remote write.
+
