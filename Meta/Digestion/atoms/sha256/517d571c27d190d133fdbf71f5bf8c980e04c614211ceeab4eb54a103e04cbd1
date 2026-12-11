@@ -1,0 +1,52 @@
+### 112.1. Source boundary and a positive real physical circle
+
+The antecedents are base §§1,15,55; Continuation I §§86,90–94,97;
+and this volume §§106–111, read at Theory commit
+`334b046c5e1e16858903e8624921d4f1c949d094`. Section 111 was published
+in [Theory PR 1146](https://github.com/the-omega-institute/trureturing-source-theories/pull/1146),
+merge `932f45733072b5bcb6d5e967d68369e893883c43`.
+In particular, Theorem 91.2 already gives a testing separation using
+additional complex physical phases which leave each original tensor's
+transfer channel unchanged and unitarily conjugate its parent. The present
+construction uses strictly positive real amplitudes, computes the exact
+collective exponent and transition, and places the obstructing source in
+interior harmonics above the actual pair ridge. It is not a claim to the
+first general separation of testing and a parent gap.
+
+In the original problem every true endpoint tuple, actual path multiplicity
+$N_z(n)$, global mask $\epsilon$, stationary amplitude $3^{-B/2}$,
+$\alpha_\epsilon=(8/25)^{|\epsilon|}$, original central cutoff
+$\lceil h(1+\delta)T/18000\rceil$ and four extreme deletions remain required.
+The two original orientations have probability mass $1/2$, with the duplicate
+alternative at $h=1$ merged to mass one. No changes to these data are
+identified with the original experiment below. The exponential normalized
+Fourier defect of §110 has compensated source; §111 controls positive
+common-seam convolutions and a finite nonempty-ridge example, not the
+unrestricted inverse. Its special closed-block orientation and $k\bmod3$
+reductions do not extend to all original endpoints by assertion.
+Precisely, (111.23) still asks for
+$\max_{\nu,\,0\le m\le J_T}\Phi_\nu(2^{-m})\le
+e^{-E_{\rm pair}T+o(T)}$, with $J_T=\lfloor E_{\rm pair}T/\log2\rfloor$
+and the actual complex signed source. Its one remainder must be uniform
+over all original sectors and these scales on each specified $B=o(T)$
+sequence. The new circles do not solve that estimate.
+
+Put $p=1/100$ and choose $1/25<a<99/100$. In the first three coordinates
+of $\mathbb R^5$, let
+$$
+e=\frac{(1,1,1)}{\sqrt3},\quad
+u=\frac{(1,-1,0)}{\sqrt2},\quad
+v=\frac{(1,1,-2)}{\sqrt6},
+$$
+and let $e_4,e_5$ be the other coordinate vectors. Define
+$$
+\begin{aligned}
+x&=\frac{\sqrt{a+91/100}+\sqrt{99/100-a}}2,&
+y&=\frac{\sqrt{a+91/100}-\sqrt{99/100-a}}2,\\
+c_0&=e/5+xe_4+ye_5,&c_1&=e/5+ye_4+xe_5,\\
+\psi_\delta(\theta)&=c_\delta+
+             \frac{u\cos\theta+v\sin\theta}{10},&\delta&\in\{0,1\}.
+\end{aligned}
+\tag{112.1}
+$$
+

@@ -1,0 +1,39 @@
+**Theorem 112.4 (Interior source above the pair ridge).** Suppose
+$s_*<E_{\rm pair}$. For $m_T$ nearest to $x_*T$,
+$$
+P_T(m_T)=e^{-s_*T+O(\log(T+1))},\qquad
+R_T(m_T)^2=e^{-(E_{\rm coll}+s_*)T+O(\log(T+1))}.
+\tag{112.13}
+$$
+For the literal physical floor in the actual class eigenbases,
+$$
+\mathcal F_T(q)=\sum_mR_T(m)^2
+                   \left(\frac q{2P_T(m)+q}\right)^2,
+\tag{112.14}
+$$
+one has
+$\mathcal F_T(e^{-s_*T})\ge e^{-(E_{\rm coll}+s_*)T-O(\log(T+1))}$.
+Consequently it fails the upper target
+$e^{-(E_{\rm pair}+s_*)T+o(T)}$.
+This source is above the actual pair ridge on both sides. The analogous
+dyadic source-band and common-scale Wiener targets also fail.
+
+Proof. Equations (112.8) and (112.11) give (112.13); at fixed
+$q=e^{-s_*T}$ the selected floor factor loses at most a power of $T$.
+Let $p_T=e^{-E_{\rm pair}T}$ and let $j_T$ be the actual band
+$(2^{-j_T-1},2^{-j_T}]\cap(p_T,1]$ containing $P_T(m_T)$.
+Since $s_*<E_{\rm pair}$ this band is eventually nonempty on both sides.
+With $Z_{j,j}$ the squared Frobenius mass of the actual source between
+these spectral bands,
+$$
+2^{j_T}Z_{j_T,j_T}\ge\frac{R_T(m_T)^2}{2P_T(m_T)}
+ =e^{-E_{\rm coll}T-O(\log(T+1))}.
+\tag{112.15}
+$$
+At $t=2^{-j_T}$ the actual Wiener score
+$t\sum_mR_T(m)^2/(P_T(m)+t)^2$ is at least
+$R_T(m_T)^2/(8P_T(m_T))$. These are literal spectral eigenvectors,
+not a Rayleigh-vector substitution for a spectral projection.
+The selected charges satisfy $|m_T|/T\to x_*<1$, so deleting a fixed
+number of extremes does not remove them. $\square$
+

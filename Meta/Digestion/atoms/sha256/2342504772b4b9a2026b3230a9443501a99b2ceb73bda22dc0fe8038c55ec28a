@@ -1,0 +1,87 @@
+**Theorem 112.6 (Identical transfer, identical parent, every true supply).**
+On the physical site $\mathbb C^5\otimes\mathbb C^3_{\rm out}
+\otimes\mathbb C^3_{\rm in}$ define bond-three tensors
+$$
+T_{\delta,\theta}^{(j,i,k)}
+ =\frac{\psi_\delta(\theta)_j}{\sqrt3}|i\rangle\langle k|,
+\quad 1\le j\le5,\quad0\le i,k<3.
+\tag{112.17}
+$$
+They are normalized, injective at length one, and positive real on every
+legal path. Every tensor has exactly the transfer channel
+$\mathcal E(X)=\operatorname{Tr}(X)I_3/3$, with spectrum
+$\{1,0,0,0,0,0,0,0,0\}$. Its resolvent is exactly
+$$
+(zI-\mathcal E)^{-1}
+ =\frac{\mathcal E}{z-1}+\frac{I-\mathcal E}{z},\qquad z\ne0,1.
+\tag{112.18}
+$$
+The two-site support-complement parent, with unit seam coefficients,
+has gap exactly 1 and the same entire spectrum for every parameter,
+on open or directed-periodic chains of length at least two.
+
+For every true supply $\mathcal S=(\ell_1,\ldots,\ell_B)$ with total $T$,
+the stationary supplied state, after fixed regrouping, is exactly
+$$
+|\psi_\delta(\theta)\rangle\langle\psi_\delta(\theta)|^{\otimes T}
+ \otimes\tau_{\mathcal S},\qquad
+\operatorname{spec}_{>0}\tau_{\mathcal S}=\{r_B\}^{9^B},\quad r_B=9^{-B}.
+\tag{112.19}
+$$
+Its Bayes/minimax risks and fixed-pair exponents are exactly those of
+Theorems 112.2–112.3 for every segmentation, without restriction on $B$.
+For each true endpoint tuple $z$, its actual synthesis is
+$$
+W_{\delta,z}[m]=3^{-B}v_{\delta,T,m}\otimes\beta_z,
+\quad A_z=C_z=\operatorname{diag}(r_BP_T(m)),
+\quad D_z=\operatorname{diag}(r_BR_T(m)),
+\tag{112.20}
+$$
+where the $9^B$ vectors $\beta_z$ are normalized and orthogonal.
+
+Proof. Positive multiples of all matrix units span $M_3$, giving
+length-one injectivity. Summing them in the transfer formula gives
+$\mathcal E(X)=\operatorname{Tr}(X)I_3/3$ since $\|\psi\|=1$.
+Thus $\mathcal E^2=\mathcal E$ with rank one, which proves the spectrum
+and the two-pole identity (112.18).
+
+Let $P_t=|\psi\rangle\langle\psi|_t$ on the five-coordinate factor and
+$Q_t=|\Omega\rangle\langle\Omega|$ on the seam
+$(\mathrm{in},t;\mathrm{out},t+1)$, where
+$\Omega=3^{-1/2}\sum_i|i,i\rangle$. The two-site support projector is
+$P_tP_{t+1}Q_t$, with identity on the two unpaired halves. All $P_t$
+and $Q_t$ commute, and the parent is $\sum_t(I-P_tP_{t+1}Q_t)$.
+In the all-$P_t=1$ sector it is the sum of Bell-seam complements on
+disjoint virtual halves, so gap one is attained by exciting one seam.
+Any other onsite-status sector has an incident seam equal to the identity
+term and energy at least one. A site unitary taking $\psi$ to a fixed
+reference conjugates every parent to the same operator, proving equality
+of the complete spectra. For a length-two periodic chain the two directed
+seams act on distinct virtual halves; the same argument applies.
+
+More explicitly, for a chain with bond set $\mathcal B$ and onsite
+statuses $s_t\in\{0,1\}$, put
+$A(s)=\sum_{(t,t+1)\in\mathcal B}s_ts_{t+1}$,
+$D(s)=|\mathcal B|-A(s)$. Its spectral multiplicity polynomial is
+$$
+\operatorname{Tr}z^H
+ =c_{\rm bdry}\sum_{s\in\{0,1\}^N}
+       4^{N-\sum_ts_t}(9z)^{D(s)}(1+8z)^{A(s)},
+\quad c_{\rm bdry}=\begin{cases}9,&\text{open},\\1,&\text{periodic}.
+\end{cases}
+\tag{112.21}
+$$
+This also displays the integer spectrum and its parameter independence.
+
+On each true stationary block, the edge factor has unpaired maximally
+mixed boundary halves and pure Bell states on internal seams. It has
+nine eigenvalues $1/9$ for every positive block length, including one.
+Thus (112.19) holds. A common trace-one ancillary state preserves trace
+distance and every binary optimal risk; discarding it and adjoining it
+are converse channels, so it cannot change minimax risk either.
+The actual path amplitude is $3^{-(T+B)/2}$ times the product of the
+positive $\psi$ amplitudes. For fixed endpoints there are
+$3^{T-B}$ legal edge paths, giving squared mass $9^{-B}$ and (112.20).
+There is one stationary factor per true block, with no preparation or
+angular resampling at an internal seam. $\square$
+

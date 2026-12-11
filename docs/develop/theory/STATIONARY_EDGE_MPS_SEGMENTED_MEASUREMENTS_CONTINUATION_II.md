@@ -3011,3 +3011,505 @@ if __name__ == '__main__':
 ```
 
 ## 追加锚（本行以下为增补区）
+
+## 112. Positive real injective tensors with identical transfer and parent spectra but a collective exponent loss
+
+This append proves an obstruction in a new physical family of site dimension
+45 and bond dimension 3. It retains positive real amplitudes on every legal
+path, length-one injectivity, exactly the same primitive transfer channel,
+and the entire same parent spectrum. These properties alone do not imply
+the source-band or small-floor estimate sought in §§90–94,106–111.
+The original three-state transition family $M(W,\delta)$ with $r=1/75$
+and its unrestricted W5 and positive-small-$s$ problems remain open.
+The physical enlargement is part of the statement.
+
+### 112.1. Source boundary and a positive real physical circle
+
+The antecedents are base §§1,15,55; Continuation I §§86,90–94,97;
+and this volume §§106–111, read at Theory commit
+`334b046c5e1e16858903e8624921d4f1c949d094`. Section 111 was published
+in [Theory PR 1146](https://github.com/the-omega-institute/trureturing-source-theories/pull/1146),
+merge `932f45733072b5bcb6d5e967d68369e893883c43`.
+In particular, Theorem 91.2 already gives a testing separation using
+additional complex physical phases which leave each original tensor's
+transfer channel unchanged and unitarily conjugate its parent. The present
+construction uses strictly positive real amplitudes, computes the exact
+collective exponent and transition, and places the obstructing source in
+interior harmonics above the actual pair ridge. It is not a claim to the
+first general separation of testing and a parent gap.
+
+In the original problem every true endpoint tuple, actual path multiplicity
+$N_z(n)$, global mask $\epsilon$, stationary amplitude $3^{-B/2}$,
+$\alpha_\epsilon=(8/25)^{|\epsilon|}$, original central cutoff
+$\lceil h(1+\delta)T/18000\rceil$ and four extreme deletions remain required.
+The two original orientations have probability mass $1/2$, with the duplicate
+alternative at $h=1$ merged to mass one. No changes to these data are
+identified with the original experiment below. The exponential normalized
+Fourier defect of §110 has compensated source; §111 controls positive
+common-seam convolutions and a finite nonempty-ridge example, not the
+unrestricted inverse. Its special closed-block orientation and $k\bmod3$
+reductions do not extend to all original endpoints by assertion.
+Precisely, (111.23) still asks for
+$\max_{\nu,\,0\le m\le J_T}\Phi_\nu(2^{-m})\le
+e^{-E_{\rm pair}T+o(T)}$, with $J_T=\lfloor E_{\rm pair}T/\log2\rfloor$
+and the actual complex signed source. Its one remainder must be uniform
+over all original sectors and these scales on each specified $B=o(T)$
+sequence. The new circles do not solve that estimate.
+
+Put $p=1/100$ and choose $1/25<a<99/100$. In the first three coordinates
+of $\mathbb R^5$, let
+$$
+e=\frac{(1,1,1)}{\sqrt3},\quad
+u=\frac{(1,-1,0)}{\sqrt2},\quad
+v=\frac{(1,1,-2)}{\sqrt6},
+$$
+and let $e_4,e_5$ be the other coordinate vectors. Define
+$$
+\begin{aligned}
+x&=\frac{\sqrt{a+91/100}+\sqrt{99/100-a}}2,&
+y&=\frac{\sqrt{a+91/100}-\sqrt{99/100-a}}2,\\
+c_0&=e/5+xe_4+ye_5,&c_1&=e/5+ye_4+xe_5,\\
+\psi_\delta(\theta)&=c_\delta+
+             \frac{u\cos\theta+v\sin\theta}{10},&\delta&\in\{0,1\}.
+\end{aligned}
+\tag{112.1}
+$$
+
+**Lemma 112.1 (The positive real circles).** The vectors in (112.1) have
+unit norm and every coordinate is strictly positive at every angle. With
+$F=a+p<1$, their exact kernels are
+$$
+\begin{aligned}
+\langle\psi_\delta(\theta),\psi_\delta(\phi)\rangle
+ &=1-p+p\cos(\phi-\theta),\\
+\langle\psi_0(\theta),\psi_1(\phi)\rangle
+ &=a+p\cos(\phi-\theta)>0.
+\end{aligned}
+\tag{112.2}
+$$
+The least fixed-pair pure-state Chernoff exponent per site is
+$E_{\rm pair}=-2\log F>0$.
+
+Proof. Direct calculation gives $x>y>0$, $x^2+y^2=19/20$,
+$2xy=a-1/25$, $\|c_\delta\|^2=99/100$, and
+$\langle c_0,c_1\rangle=a$. The first three coordinates are at least
+$1/(5\sqrt3)-\sqrt{2/3}/10>0$, and the other two are $x,y$.
+Orthogonality of $e,u,v$ gives the norm and kernels. The maximum cross
+overlap is $F$, attained at equal angles, and the pure-state Chernoff
+coefficient is the squared overlap. The swap $S$ of coordinates 4 and 5
+exchanges the circles and commutes with rotation $U_\theta$ of the $u,v$
+plane. In particular these are real physical frames; the complex Fourier
+coordinates used next are analytical coordinates. $\square$
+
+### 112.2. Harmonics, exact Bayes risk and minimax risk
+
+One angle is shared across all $T$ sites, including all true blocks of any
+deterministic positive-length segmentation. Each hypothesis has its own
+independent Haar probability $d\theta/(2\pi)$. Write
+$$
+\psi_\delta(\theta)^{\otimes T}
+ =\sum_{m=-T}^T v_{\delta,T,m}e^{im\theta},\quad
+P_T(m)=[z^m](1-p+(p/2)(z+z^{-1}))^T,\quad
+R_T(m)=[z^m](a+(p/2)(z+z^{-1}))^T.
+\tag{112.3}
+$$
+
+**Theorem 112.2 (Every harmonic and the collective minimax experiment).**
+The within-class synthesis Grams are $\operatorname{diag}P_T(m)$ and the
+actual cross source is $\operatorname{diag}R_T(m)$, with all labels
+$-T\le m\le T$ retained. The equal-prior Haar Bayes error equals the
+minimum possible maximum classwise error over both full circles and is
+$$
+e_T=\frac12\sum_{m=-T}^T
+       \bigl(P_T(m)-\sqrt{P_T(m)^2-R_T(m)^2}\bigr).
+\tag{112.4}
+$$
+For $K_T=\sum_mR_T(m)^2/(2P_T(m))$ one has $K_T/2\le e_T\le K_T$.
+These statements hold at every $T$ and every deterministic segmentation.
+
+Proof. The one-site coefficients are $c_\delta,(u-iv)/20,(u+iv)/20$,
+with squared norms $1-p,p/2,p/2$ and charges $0,+1,-1$. Distinct total
+charges are orthogonal under the same physical unitary $U_\theta$.
+Taking the negative first and positive second Fourier indices of the
+two kernels in (112.2) gives, for every $m,n$,
+$$
+\langle v_{\delta,T,m},v_{\delta,T,n}\rangle
+ =\mathbf1_{m=n}P_T(m),\qquad
+\langle v_{0,T,m},v_{1,T,n}\rangle
+ =\mathbf1_{m=n}R_T(m).
+\tag{112.5}
+$$
+All coefficients are positive, $\sum_mP_T(m)=1$ and $\sum_mR_T(m)=F^T$.
+For $|m|<T$ there is a contributing word with a zero charge, so
+$0<R_T(m)<P_T(m)$ and the joint two-column Gram is positive definite.
+For $m=\pm T$ there is an exact common vector and $R_T(m)=P_T(m)$.
+There is no discarded sign or replacement of an actual signed source by
+its entrywise absolute value. The positivity here follows from the exact
+physical coefficient identity. Segmented Fourier expansion convolves
+block charges to this single total charge; it introduces no separate
+block measurement or new prior.
+
+Each charge is a binary pure-state comparison of equal unnormalized mass
+$P_T(m)$ and normalized overlap $R_T(m)/P_T(m)$. Its Helstrom formula is
+(112.4). Rationalizing the square root proves the two bounds involving
+$K_T$, including the common-vector extremes. Average a Helstrom effect
+over $U_\theta^{\otimes T}$; its error becomes constant on each circle and
+Bayes optimality is preserved. Further average under
+$M\mapsto I-S^{\otimes T}MS^{\otimes T}$. The two classwise errors are then
+equal, while group invariance and optimality remain. The resulting test
+attains maximum classwise error $e_T$. Any minimax error is at least this
+Haar Bayes error. Operationally one measures total charge and then the
+two-vector Helstrom effect, completing a zero-difference space by a fair
+coin. This proves the collective, rather than a restricted receiver,
+statement. $\square$
+
+### 112.3. The exact exponent and its transition
+
+**Theorem 112.3 (Exact collective rate).** With $F=a+p$,
+$$
+\log e_T=-E_{\rm coll}T+O_a(\log(T+1)),\qquad
+E_{\rm coll}=-\log f,\qquad
+f=\begin{cases}
+F^2,&F\ge1/2,\\
+p/2+a^2/(1-2p),&F<1/2.
+\end{cases}
+\tag{112.6}
+$$
+In the second case $E_{\rm coll}<E_{\rm pair}$ strictly, since
+$$
+f-F^2=\frac{p(2a-(1-2p))^2}{2(1-2p)}>0.
+\tag{112.7}
+$$
+
+Proof. For fixed $0<q<1$ put $M_q(t)=1-q+q\cosh t$ and
+$I_q(x)=\sup_t(xt-\log M_q(t))$ for $|x|\le1$. Uniformly over all
+integer charges $|m|\le T$, the method of types yields
+$$
+\log[z^m](1-q+(q/2)(z+z^{-1}))^T
+ =-TI_q(m/T)+O_q(\log(T+1)).
+\tag{112.8}
+$$
+Indeed a type $(n_+,n_-,n_0)$ with $n_+-n_-=m$ has probability between
+$(T+1)^{-3}e^{-TD(r\|q_{\rm step})}$ and
+$e^{-TD(r\|q_{\rm step})}$, and there are at most $(T+1)^3$ types.
+Exponential tilting, with endpoint limits, identifies the continuous
+entropy minimum with $I_q(m/T)$. For $m\ge0$ round $Tr_-$ down, set
+$n_+=n_-+m$ and $n_0=T-2n_--m$; for negative $m$ exchange signs.
+These feasible counts differ from the minimizer by at most two each.
+The entropy modulus changes $TD$ by $O_q(\log(T+1))$, proving both
+bounds even at the edges.
+
+Set $c=p/F$, so $R_T(m)=F^TP_{c,T}(m)$. Applying (112.8), summing the
+$2T+1$ terms and using Theorem 112.2 reduces the rate to
+$$
+\frac{\log K_T}{T}
+ =2\log F+\max_{-1\le x\le1}(I_p(x)-2I_c(x))
+       +O_a(\log(T+1)/T).
+\tag{112.9}
+$$
+The grid-to-continuum error has this size by the same entropy modulus.
+By symmetry take $x\ge0$ and let $y=I_c'(x)$, so
+$x=p\sinh y/(a+p\cosh y)$. The difference between the $p$-tilted mean
+at $2y$ and this mean has numerator
+$p\sinh y[2a\cosh y-(1-2p)]$, over positive denominators.
+As the tilted means increase strictly, the derivative
+$I_p'(x)-2I_c'(x)$ has the opposite sign. It is positive before and
+negative after the unique stationary point
+$$
+\cosh y_*=\frac{1-2p}{2a},\qquad
+x_* =\frac{p\sqrt{(1-2p)^2-4a^2}}{2a^2+p(1-2p)},
+\tag{112.10}
+$$
+when $F<1/2$. This point is strictly inside $(0,1)$. If $F\ge1/2$,
+the derivative is nonpositive and the maximum is at zero. At the
+interior maximum the linear Legendre terms cancel, giving
+$$
+\exp(2\log F+I_p(x_*)-2I_c(x_*))
+ =\frac{(a+p\cosh y_*)^2}{1-p+p\cosh(2y_*)}
+ =\frac p2+\frac{a^2}{1-2p}.
+\tag{112.11}
+$$
+At zero the value is $F^2$. These identities prove the two rates, their
+error terms and (112.7). No finite numerical extrapolation is used.
+$\square$
+
+### 112.4. Nonempty physical bands and arbitrarily small positive floors
+
+Let $F<1/2$ and put
+$$
+s_* = I_p(x_*)=2x_*y_*-\log(1-p+p\cosh(2y_*))>0.
+\tag{112.12}
+$$
+
+**Theorem 112.4 (Interior source above the pair ridge).** Suppose
+$s_*<E_{\rm pair}$. For $m_T$ nearest to $x_*T$,
+$$
+P_T(m_T)=e^{-s_*T+O(\log(T+1))},\qquad
+R_T(m_T)^2=e^{-(E_{\rm coll}+s_*)T+O(\log(T+1))}.
+\tag{112.13}
+$$
+For the literal physical floor in the actual class eigenbases,
+$$
+\mathcal F_T(q)=\sum_mR_T(m)^2
+                   \left(\frac q{2P_T(m)+q}\right)^2,
+\tag{112.14}
+$$
+one has
+$\mathcal F_T(e^{-s_*T})\ge e^{-(E_{\rm coll}+s_*)T-O(\log(T+1))}$.
+Consequently it fails the upper target
+$e^{-(E_{\rm pair}+s_*)T+o(T)}$.
+This source is above the actual pair ridge on both sides. The analogous
+dyadic source-band and common-scale Wiener targets also fail.
+
+Proof. Equations (112.8) and (112.11) give (112.13); at fixed
+$q=e^{-s_*T}$ the selected floor factor loses at most a power of $T$.
+Let $p_T=e^{-E_{\rm pair}T}$ and let $j_T$ be the actual band
+$(2^{-j_T-1},2^{-j_T}]\cap(p_T,1]$ containing $P_T(m_T)$.
+Since $s_*<E_{\rm pair}$ this band is eventually nonempty on both sides.
+With $Z_{j,j}$ the squared Frobenius mass of the actual source between
+these spectral bands,
+$$
+2^{j_T}Z_{j_T,j_T}\ge\frac{R_T(m_T)^2}{2P_T(m_T)}
+ =e^{-E_{\rm coll}T-O(\log(T+1))}.
+\tag{112.15}
+$$
+At $t=2^{-j_T}$ the actual Wiener score
+$t\sum_mR_T(m)^2/(P_T(m)+t)^2$ is at least
+$R_T(m_T)^2/(8P_T(m_T))$. These are literal spectral eigenvectors,
+not a Rayleigh-vector substitution for a spectral projection.
+The selected charges satisfy $|m_T|/T\to x_*<1$, so deleting a fixed
+number of extremes does not remove them. $\square$
+
+**Corollary 112.5 (Exact small-$s$ witnesses).** At $a=12/25$,
+$$
+\begin{aligned}
+F&=49/100,& f&=2353/9800,&
+E_{\rm pair}-E_{\rm coll}&=\log(117650/117649),\\
+x_*&=\sqrt{97}/2353,&
+y_*&=\log((49+\sqrt{97})/48),\\
+s_*&=2\sqrt{97}\,y_*/2353-\log(115297/115200).
+\end{aligned}
+\tag{112.16}
+$$
+In particular
+$0.00086417<s_*<0.00086418<E_{\rm pair}$ and
+$0.0000084998<E_{\rm pair}-E_{\rm coll}<0.0000084999$.
+For every $s_0>0$ there is a fixed $a\in(12/25,49/100)$ for which
+Theorem 112.4 fails at a fixed $0<s_*<s_0$.
+
+Proof. Substitute in (112.10)–(112.12); the displayed decimal inequalities
+have outward Arb enclosures in the exact replay and an independent check
+using these radicals. As $a\uparrow49/100$ from below, $x_*,y_*,s_*\to0$,
+whereas (112.7) stays strictly positive at each parameter before the
+limit. Also $E_{\rm pair}\to2\log2>0$. This proves the quantifier with
+fixed positive $s_*$ for each chosen family. The loss tends to zero
+but is nonzero in each such family. Since $x_*\to0$, it can also survive
+any prescribed positive linear central charge cutoff by choosing $a$
+close enough to $49/100$. This uses no original cutoff or deletion-error
+constants. $\square$
+
+### 112.5. The bond-three stationary lift and its full parent spectrum
+
+**Theorem 112.6 (Identical transfer, identical parent, every true supply).**
+On the physical site $\mathbb C^5\otimes\mathbb C^3_{\rm out}
+\otimes\mathbb C^3_{\rm in}$ define bond-three tensors
+$$
+T_{\delta,\theta}^{(j,i,k)}
+ =\frac{\psi_\delta(\theta)_j}{\sqrt3}|i\rangle\langle k|,
+\quad 1\le j\le5,\quad0\le i,k<3.
+\tag{112.17}
+$$
+They are normalized, injective at length one, and positive real on every
+legal path. Every tensor has exactly the transfer channel
+$\mathcal E(X)=\operatorname{Tr}(X)I_3/3$, with spectrum
+$\{1,0,0,0,0,0,0,0,0\}$. Its resolvent is exactly
+$$
+(zI-\mathcal E)^{-1}
+ =\frac{\mathcal E}{z-1}+\frac{I-\mathcal E}{z},\qquad z\ne0,1.
+\tag{112.18}
+$$
+The two-site support-complement parent, with unit seam coefficients,
+has gap exactly 1 and the same entire spectrum for every parameter,
+on open or directed-periodic chains of length at least two.
+
+For every true supply $\mathcal S=(\ell_1,\ldots,\ell_B)$ with total $T$,
+the stationary supplied state, after fixed regrouping, is exactly
+$$
+|\psi_\delta(\theta)\rangle\langle\psi_\delta(\theta)|^{\otimes T}
+ \otimes\tau_{\mathcal S},\qquad
+\operatorname{spec}_{>0}\tau_{\mathcal S}=\{r_B\}^{9^B},\quad r_B=9^{-B}.
+\tag{112.19}
+$$
+Its Bayes/minimax risks and fixed-pair exponents are exactly those of
+Theorems 112.2–112.3 for every segmentation, without restriction on $B$.
+For each true endpoint tuple $z$, its actual synthesis is
+$$
+W_{\delta,z}[m]=3^{-B}v_{\delta,T,m}\otimes\beta_z,
+\quad A_z=C_z=\operatorname{diag}(r_BP_T(m)),
+\quad D_z=\operatorname{diag}(r_BR_T(m)),
+\tag{112.20}
+$$
+where the $9^B$ vectors $\beta_z$ are normalized and orthogonal.
+
+Proof. Positive multiples of all matrix units span $M_3$, giving
+length-one injectivity. Summing them in the transfer formula gives
+$\mathcal E(X)=\operatorname{Tr}(X)I_3/3$ since $\|\psi\|=1$.
+Thus $\mathcal E^2=\mathcal E$ with rank one, which proves the spectrum
+and the two-pole identity (112.18).
+
+Let $P_t=|\psi\rangle\langle\psi|_t$ on the five-coordinate factor and
+$Q_t=|\Omega\rangle\langle\Omega|$ on the seam
+$(\mathrm{in},t;\mathrm{out},t+1)$, where
+$\Omega=3^{-1/2}\sum_i|i,i\rangle$. The two-site support projector is
+$P_tP_{t+1}Q_t$, with identity on the two unpaired halves. All $P_t$
+and $Q_t$ commute, and the parent is $\sum_t(I-P_tP_{t+1}Q_t)$.
+In the all-$P_t=1$ sector it is the sum of Bell-seam complements on
+disjoint virtual halves, so gap one is attained by exciting one seam.
+Any other onsite-status sector has an incident seam equal to the identity
+term and energy at least one. A site unitary taking $\psi$ to a fixed
+reference conjugates every parent to the same operator, proving equality
+of the complete spectra. For a length-two periodic chain the two directed
+seams act on distinct virtual halves; the same argument applies.
+
+More explicitly, for a chain with bond set $\mathcal B$ and onsite
+statuses $s_t\in\{0,1\}$, put
+$A(s)=\sum_{(t,t+1)\in\mathcal B}s_ts_{t+1}$,
+$D(s)=|\mathcal B|-A(s)$. Its spectral multiplicity polynomial is
+$$
+\operatorname{Tr}z^H
+ =c_{\rm bdry}\sum_{s\in\{0,1\}^N}
+       4^{N-\sum_ts_t}(9z)^{D(s)}(1+8z)^{A(s)},
+\quad c_{\rm bdry}=\begin{cases}9,&\text{open},\\1,&\text{periodic}.
+\end{cases}
+\tag{112.21}
+$$
+This also displays the integer spectrum and its parameter independence.
+
+On each true stationary block, the edge factor has unpaired maximally
+mixed boundary halves and pure Bell states on internal seams. It has
+nine eigenvalues $1/9$ for every positive block length, including one.
+Thus (112.19) holds. A common trace-one ancillary state preserves trace
+distance and every binary optimal risk; discarding it and adjoining it
+are converse channels, so it cannot change minimax risk either.
+The actual path amplitude is $3^{-(T+B)/2}$ times the product of the
+positive $\psi$ amplitudes. For fixed endpoints there are
+$3^{T-B}$ legal edge paths, giving squared mass $9^{-B}$ and (112.20).
+There is one stationary factor per true block, with no preparation or
+angular resampling at an internal seam. $\square$
+
+### 112.6. The lifted physical floor and genuine global edge parity
+
+**Theorem 112.7 (Every sparse segmentation retains the obstruction).**
+For the lifted states the exact physical floor is
+$$
+\mathcal F_{{\rm lift},\mathcal S}(q)
+ =r_B\sum_mR_T(m)^2
+       \left(\frac q{2r_BP_T(m)+q}\right)^2.
+\tag{112.22}
+$$
+Fix $a$ with $F<1/2$, $s_*<E_{\rm pair}$, and any specified supply
+sequence with $B=o(T)$. The witness from Theorem 112.4 lies above
+$p_T=e^{-E_{\rm pair}T}$ on both actual spectra, and
+$$
+\mathcal F_{{\rm lift},\mathcal S}(e^{-s_*T})
+ \ge e^{-(E_{\rm coll}+s_*)T-o(T)}.
+\tag{112.23}
+$$
+The actual lifted source-band and Wiener targets at rate $E_{\rm pair}$
+also fail. No $B\log T=o(T)$ hypothesis is required.
+
+Proof. In each endpoint sector the eigenvalues and source are
+$r_BP_T(m)$ and $r_BR_T(m)$; summing over all $1/r_B$ endpoint sectors
+gives (112.22). At $m_T$, (112.13) and $r_B=e^{-o(T)}$ give
+$r_BP_T(m_T)>p_T$ eventually. At fixed $q=e^{-s_*T}$ the floor factor
+has only $e^{-o(T)}$ loss, proving (112.23). For the actual band $j$
+of $r_BP_T(m_T)$,
+$$
+\sum_z2^j Z_{z,j,j}\ge\frac{R_T(m_T)^2}{2P_T(m_T)}.
+\tag{112.24}
+$$
+One endpoint alone loses the factor $r_B=e^{-o(T)}$. The Wiener lower
+bound is analogous. Remainders may depend on the specified sparse
+sequence; uniformity over all sparse sequences is not asserted. For
+dense supplies (112.22) remains the exact formula, and the testing
+identity remains exact; no sparse floor rate is extrapolated. $\square$
+
+**Proposition 112.8 (One actual global edge-count parity memory).**
+A genuine global nine-bit edge-count parity measurement on the common
+edge factor also preserves the Bayes/minimax identity and a strict
+source-band and small-floor obstruction for every $B=o(T)$ sequence.
+Keep every realizable endpoint and mask and use its actual mass
+$$
+w_{z,\epsilon}=3^{-(T+B)}\sum_{n\bmod2=\epsilon}N_z(n).
+\tag{112.25}
+$$
+In each nonzero sector $A=C=\operatorname{diag}(w_{z,\epsilon}P_T(m))$
+and $D=\operatorname{diag}(w_{z,\epsilon}R_T(m))$.
+
+Proof. Projecting a uniform legal edge vector onto its count parity
+gives exactly (112.25). The same memory passes through every true
+block; the sector is never normalized as an experiment. The masses
+sum to one, and there are at most $512\cdot9^B$ sectors. The measurement
+acts only on a common ancillary state, hence preserves all testing
+identities. At least one actual mass is at least
+$1/(512\cdot9^B)=e^{-o(T)}$. Using that sector in the preceding band
+and floor proofs loses only $e^{-o(T)}$. Every other nonnegative sector
+is retained. These are masks of the new fixed edge factor, not the
+original Definition 94.1 weights or its deletion estimates. $\square$
+
+### 112.7. Reversible laws, exact replay and attribution
+
+There is also a concrete reversible law on the five-coordinate factor.
+For positive $\psi$, put $\pi(j)=\psi_j^2$ and
+$Lf(j)=\sum_k\pi(k)f(k)-f(j)$. Detailed balance follows from
+$\pi(j)\pi(k)=\pi(k)\pi(j)$, and $L$ has eigenvalues $0,-1$.
+Conjugation by $\operatorname{diag}(\sqrt\pi)$ sends $-L$ to
+$I-|\psi\rangle\langle\psi|$. The product chain and pair-resampling
+version similarly give the projector parents on this product factor.
+These classical relaxation spectra do not identify classical
+observations with the coherent collective POVM experiment.
+
+The preserved author note is
+[proof.txt](../../../replay/mps-positive-real-112/proof.txt), SHA-256
+`a585fee6af07f761e191d66745e1c2b77db6e1df013ab6d955961b66f5ca99e0`;
+the verbatim author replay is
+[replay.py](../../../replay/mps-positive-real-112/replay.py), SHA-256
+`250aa84ecc501be593d2907f5c308a72f407337cc1d10452e46fe87106ac71b9`.
+They were authored by the MPS research agent on 11 December 2026 in
+`continued-frontiers-dec11/mps`; the separate delivery agent audited
+the mathematics, prepared this rendering, and added the explicit
+resolvent identity and full spectral multiplicity formula above.
+The manuscript is repo-derived in its question and source-aware
+formulation. The five-coordinate construction and exact exponent are
+the result proved here. No external literature-priority assertion or
+external-review consensus is claimed. The standard ingredients are
+the Helstrom binary pure-state formula, compact-group averaging,
+three-symbol type bounds and exponential tilting, and the fixed-point
+matrix-unit edge tensor. The exact earlier repository inputs and their
+hashes are retained in the replay provenance, including the §111 note
+and the source-weighted W1–W5 checkpoint.
+
+The [portable exact replay](../../../replay/mps-positive-real-112/check_exact.py)
+calls the preserved author's exact rational and Arb checks;
+the [independent audit](../../../replay/mps-positive-real-112/independent_audit.py)
+checks the saddle identities symbolically, recomputes the finite band
+by a multinomial expansion, reconstructs every parity count by an
+independent 512-character Walsh inversion, checks the transfer
+characteristic polynomial and its two resolvent poles, and verifies
+the parent spectral multiplicities and small-$s$ radicals. Run with
+Python 3.12 or newer, python-flint and SymPy already available:
+`PYTHONINTMAXSTRDIGITS=0 python3 -B replay/mps-positive-real-112/check_exact.py`.
+The environment setting permits decimal serialization of large exact
+rational certificates; it changes no arithmetic or assertion.
+
+The finite witness uses $a=1/20$, $T=40$ and supply $(7,1,12,20)$,
+including a singleton block, with every endpoint mass retained. It
+checks both pair ridges, the complete selected band, the actual signed
+source, the physical floor, and a global-even sector with one shared
+memory. Arb checks $a=12/25$ and a sequence approaching $49/100$.
+The asymptotic and all-segmentation claims follow from the proofs
+above, not from finite samples. No floating eigensolver or Lean check
+is invoked. The original $M(W,\delta)$ W5 source-band estimate and
+positive-small-$s$ floor target remain unsettled.
+
+## 追加锚（本行以下为增补区）

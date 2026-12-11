@@ -1,0 +1,50 @@
+{
+  "fixed_pin": "334b046c5e1e16858903e8624921d4f1c949d094",
+  "sources": {
+    "pin": "334b046c5e1e16858903e8624921d4f1c949d094",
+    "volumes": {
+      "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md": {
+        "sha256": "b12ee8e95bb276fce600b453f83b969bd26cba49f227ff32440dc4d0eaea67d9",
+        "bytes": 386291,
+        "last_section": 68
+      },
+      "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_I.md": {
+        "sha256": "76e3a6dbb3b46133c8eb25fc9a849a78c541cbe96c16915f0e7fb0af0602fd5d",
+        "bytes": 335037,
+        "last_section": 97
+      },
+      "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_II.md": {
+        "sha256": "fa4e531432f5f39348abda2c4e65f856f19e4a57c485ba328d0270745949ee72",
+        "bytes": 205904,
+        "last_section": 111
+      }
+    },
+    "local_inputs": {
+      "next-frontiers-dec10/mps-source-weighted-band/proof.txt": "401d85ea4a93cbfc12add170d0d7cc09150b418caf82b0de369ebf73dbfb53b6",
+      "petz-correlation-and-mps-band-dec10/mps-independent-audit/source-weighted-checkpoint.txt": "b0046b48f23f62b9a18396b8538cec7a94045f74f050f43121f4e2c179c060ac"
+    },
+    "published_pr": "https://github.com/the-omega-institute/trureturing-source-theories/pull/1146",
+    "published_merge": "932f45733072b5bcb6d5e967d68369e893883c43",
+    "claims": {
+      "Theorem 111.1": "7f3e341feeb99fd77c3e691566579d804f96d68641c3b320555e7f2299f0f84b",
+      "Corollary 111.2": "1a60ae53b4ec76d5b9c8ab4683053c8eb2c55f3498f925a51b0d4721e306554d",
+      "Theorem 111.3": "cda2917c972e8aca15d8bc752fbdcbe77aa545386c71b55e7969c10a64ceab95"
+    }
+  },
+  "author": "MPS research agent, continued-frontiers-dec11/mps, 2026-12-11",
+  "independent_auditor": "MPS Theory delivery agent, continued-frontiers-dec11/delivery-mps",
+  "original_scope": "Original M(W,delta), r=1/75 W5 and positive-small-s floor remain open.",
+  "new_family": "physical dimension 45; bond 3; positive real legal-path amplitudes",
+  "full_author_replay_command": "PYTHONINTMAXSTRDIGITS=0 /opt/homebrew/bin/python3.12 -B replay.py",
+  "portable_command": "PYTHONINTMAXSTRDIGITS=0 python3 -B replay/mps-positive-real-112/check_exact.py",
+  "files": {
+    "proof.txt": "a585fee6af07f761e191d66745e1c2b77db6e1df013ab6d955961b66f5ca99e0",
+    "replay.py": "250aa84ecc501be593d2907f5c308a72f407337cc1d10452e46fe87106ac71b9",
+    "author-replay.json": "033b3d5dc3c7ac1313cf234c3613e9859032b50caf85d14493e6ba6b6c1c12bf",
+    "replay.json": "89ddb96e698df352035fef9128ab701aa850cb46b504ee85186334940530b45e",
+    "check_exact.py": "ee763effd381ece311772c94c112d8d0a79df5566b90c23895383a8960e8cb6d",
+    "independent_audit.py": "19bcc20a858fb8063eac4746e52da3250a6f4a1dc23ef568cac6c42460b1f188",
+    "independent-audit.json": "7b1395feb2d7b1e7f111019d7c4dbff558e9c5f048dae588894a33f1ac2623d7"
+  },
+  "validation": "Full author provenance replay and independent exact audit passed. Finite arithmetic certifies finite witnesses; analytic proof establishes all T and sparse-sequence asymptotics."
+}

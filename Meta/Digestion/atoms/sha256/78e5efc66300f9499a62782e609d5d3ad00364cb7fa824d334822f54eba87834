@@ -1,0 +1,55 @@
+### 112.7. Reversible laws, exact replay and attribution
+
+There is also a concrete reversible law on the five-coordinate factor.
+For positive $\psi$, put $\pi(j)=\psi_j^2$ and
+$Lf(j)=\sum_k\pi(k)f(k)-f(j)$. Detailed balance follows from
+$\pi(j)\pi(k)=\pi(k)\pi(j)$, and $L$ has eigenvalues $0,-1$.
+Conjugation by $\operatorname{diag}(\sqrt\pi)$ sends $-L$ to
+$I-|\psi\rangle\langle\psi|$. The product chain and pair-resampling
+version similarly give the projector parents on this product factor.
+These classical relaxation spectra do not identify classical
+observations with the coherent collective POVM experiment.
+
+The preserved author note is
+[proof.txt](../../../replay/mps-positive-real-112/proof.txt), SHA-256
+`a585fee6af07f761e191d66745e1c2b77db6e1df013ab6d955961b66f5ca99e0`;
+the verbatim author replay is
+[replay.py](../../../replay/mps-positive-real-112/replay.py), SHA-256
+`250aa84ecc501be593d2907f5c308a72f407337cc1d10452e46fe87106ac71b9`.
+They were authored by the MPS research agent on 11 December 2026 in
+`continued-frontiers-dec11/mps`; the separate delivery agent audited
+the mathematics, prepared this rendering, and added the explicit
+resolvent identity and full spectral multiplicity formula above.
+The manuscript is repo-derived in its question and source-aware
+formulation. The five-coordinate construction and exact exponent are
+the result proved here. No external literature-priority assertion or
+external-review consensus is claimed. The standard ingredients are
+the Helstrom binary pure-state formula, compact-group averaging,
+three-symbol type bounds and exponential tilting, and the fixed-point
+matrix-unit edge tensor. The exact earlier repository inputs and their
+hashes are retained in the replay provenance, including the §111 note
+and the source-weighted W1–W5 checkpoint.
+
+The [portable exact replay](../../../replay/mps-positive-real-112/check_exact.py)
+calls the preserved author's exact rational and Arb checks;
+the [independent audit](../../../replay/mps-positive-real-112/independent_audit.py)
+checks the saddle identities symbolically, recomputes the finite band
+by a multinomial expansion, reconstructs every parity count by an
+independent 512-character Walsh inversion, checks the transfer
+characteristic polynomial and its two resolvent poles, and verifies
+the parent spectral multiplicities and small-$s$ radicals. Run with
+Python 3.12 or newer, python-flint and SymPy already available:
+`PYTHONINTMAXSTRDIGITS=0 python3 -B replay/mps-positive-real-112/check_exact.py`.
+The environment setting permits decimal serialization of large exact
+rational certificates; it changes no arithmetic or assertion.
+
+The finite witness uses $a=1/20$, $T=40$ and supply $(7,1,12,20)$,
+including a singleton block, with every endpoint mass retained. It
+checks both pair ridges, the complete selected band, the actual signed
+source, the physical floor, and a global-even sector with one shared
+memory. Arb checks $a=12/25$ and a sequence approaching $49/100$.
+The asymptotic and all-segmentation claims follow from the proofs
+above, not from finite samples. No floating eigensolver or Lean check
+is invoked. The original $M(W,\delta)$ W5 source-band estimate and
+positive-small-$s$ floor target remain unsettled.
+

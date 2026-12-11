@@ -1,0 +1,13 @@
+### 112.2. Harmonics, exact Bayes risk and minimax risk
+
+One angle is shared across all $T$ sites, including all true blocks of any
+deterministic positive-length segmentation. Each hypothesis has its own
+independent Haar probability $d\theta/(2\pi)$. Write
+$$
+\psi_\delta(\theta)^{\otimes T}
+ =\sum_{m=-T}^T v_{\delta,T,m}e^{im\theta},\quad
+P_T(m)=[z^m](1-p+(p/2)(z+z^{-1}))^T,\quad
+R_T(m)=[z^m](a+(p/2)(z+z^{-1}))^T.
+\tag{112.3}
+$$
+
