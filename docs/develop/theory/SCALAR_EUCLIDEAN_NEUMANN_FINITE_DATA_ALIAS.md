@@ -925,3 +925,304 @@ This updates the literature attribution of §§17–19 as well as §§20–21, w
 The quantitative result has the scope stated in Theorem 21.1: exact radial spectral realization, one smooth physical family fixed before sampling, matching standard-Gaussian small-modulus power $\varepsilon^{r-2d}$ for fixed current near $f_0$ at every $L\ge2d+1$, joint lower bounds at every such band, and joint matching upper bounds at an adequate band $L_r$ chosen separately for each fixed $r>2d$. It does not assert one band for all $r$. For $r\le2d$, separated exact aliases have positive probability; the midpoint-noise consequence concerns those same designs and every reconstruction. Lower and exact-alias assertions extend to the fixed nonsingular Gaussian laws stated there. Sharpness is for these Gaussian random designs, with all harmonic coordinates retained, and makes no impossibility claim for optimized deterministic rows. ASS v1 §1.4 (p.4) explicitly calls its stability results qualitative and gives no bound on the law of the random Lipschitz constants. The quantitative upper/lower comparison here is separate from its qualitative A.4 result. The [first author derivation](../../../replay/single-current-finite-band-sharpness-20-21/proofs/single-current-finite-band-sharpness/proof.txt) and [radial realization derivation](../../../replay/single-current-finite-band-sharpness-20-21/proofs/finite-current-radial-spectral-realization.txt) are preserved with the [preparation manifest](../../../replay/single-current-finite-band-sharpness-20-21/manifest.json). No new independent audit or Lean/kernel proof is claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 22. Lipschitz conductivity rank on Lipschitz domains
+
+This addition addresses the regularity frontier stated explicitly by Giovanni S. Alberti, Simone Sanna and Matteo Santacesaria (ASS), *Inverse Problems with a Single Random Experiment*, [arXiv:2612.13517v1, §1.4, p.4](https://arxiv.org/pdf/2612.13517v1): “Our proof of infinite rank for the Calderón problem requires $n\ge3$ and $\sigma\in W^{2,\infty}(\Omega)$,” leaving out, among other classes, Lipschitz conductivities. Their **Proposition 6.7**, pp.23–24, proves both physical ranks in that $W^{2,\infty}$ class on $C^{1,1}$ domains. We supply the $W^{1,\infty}$ rank extension below on bounded connected Lipschitz domains, thus explicitly including $C^{1,1}$ domains. The subsequent one-current conclusions extend their **Theorems 3.1/3.2 and A.4**, rather than introducing the one-current principle or its $2d+1$ recorder count. Section numbers 22 onward are provisional after the separately prepared §§20–21; the owner may renumber this suffix together with its internal references.
+
+Throughout this addition $n\ge3$, $\Omega\subset\mathbb R^n$ is a bounded connected Lipschitz domain, $\Gamma=\partial\Omega$ is entirely accessible, and $dS$ is actual surface measure. Write
+
+$$
+H=L^2_0(\Gamma,dS;\mathbb R),\qquad
+X=H^{1/2}(\Gamma)/\mathbb R,\qquad Y=H^{-1/2}_0(\Gamma).
+$$
+
+The subscript $0$ denotes one total-zero-current constraint; voltages have one global mean-zero gauge, including when $\Gamma$ is disconnected. For real $\sigma\in W^{1,\infty}(\Omega)$ with $\operatorname*{ess\,inf}\sigma>0$, let $\mathcal D_\sigma:X\to Y$ be the weak conductivity DtN isomorphism, $\mathcal N_\sigma=\mathcal D_\sigma^{-1}:Y\to X$, and $N_\sigma:H\to H$ its physical realization, obtained by taking the global mean-zero boundary trace of the weak Neumann solution. Complexification is used only in the proof.
+
+**Lemma 22.1 (Compactness forces boundary matching).** For the conductivities above, compactness of the full-trace operator $\mathcal D_{\sigma_1}-\mathcal D_{\sigma_2}:H^{1/2}(\Gamma)\to H^{-1/2}(\Gamma)$ forces $\sigma_1|_\Gamma=\sigma_2|_\Gamma$. For real $h\in W^{1,\infty}(\Omega)$, compactness of $D\mathcal D_\sigma[h]$ forces $h|_\Gamma=0$.
+
+Proof. The repository PDF of Andoni García and Guo Zhang, *Reconstruction from boundary measurements for less regular conductivities*, [DOI 10.1088/0266-5611/32/11/115015](https://doi.org/10.1088/0266-5611/32/11/115015), **Theorem 5.1, PDF p.19**, in the appendix with R. M. Brown, reformulates Brown's boundary energy concentration. For surface-almost every $x\in\Gamma$ there are conductivity-independent Lipschitz traces $f_N$, supported within $N^{-1/2}$ of $x$, with
+
+$$
+\|f_N\|_{H^s(\Gamma)}\le C N^{s-1/2}\quad(0\le s\le1),\qquad
+\int_\Omega b|\nabla u_N^\alpha|^2\longrightarrow b(x).
+$$
+
+Here $\alpha$ is any continuous uniformly positive conductivity on $\overline\Omega$, $u_N^\alpha$ solves its Dirichlet problem with trace $f_N$, and $b\in C(\overline\Omega)$, with either sign. The same result has journal numbering **Theorem A.1**, as cited in ASS Proposition 6.5 and its equations (32)–(35). Its statement uses Lipschitz domains, not a smooth collar.
+
+A Lipschitz-domain $W^{1,\infty}$ extension gives continuous representatives of all coefficients and directions on $\overline\Omega$. The traces $f_N$ are bounded in $H^{1/2}$ and converge to zero in $L^2$, hence converge weakly to zero in $H^{1/2}$: every weak cluster point has zero image under the injective continuous inclusion into $L^2$. Compactness therefore makes the paired boundary form tend to zero. But
+
+$$
+\langle\mathcal D_{\sigma_j}f_N,\overline f_N\rangle
+=\int_\Omega\sigma_j|\nabla u_N^{\sigma_j}|^2\longrightarrow\sigma_j(x).
+$$
+
+The common sequence gives boundary equality almost everywhere. For the derivative use the fixed-Dirichlet-trace identity
+
+$$
+\langle D\mathcal D_\sigma[h]f_N,\overline f_N\rangle
+=\int_\Omega h|\nabla u_N^\sigma|^2\longrightarrow h(x).
+$$
+
+Continuity upgrades almost-everywhere vanishing to equality on $\Gamma$: each nonempty relatively open boundary patch has positive surface measure. This proves both assertions. $\square$
+
+**Theorem 22.2 (Full physical Lipschitz secant and tangent rank).** On the domain above:
+
+1. For any distinct real uniformly positive $\sigma_1,\sigma_2\in W^{1,\infty}(\Omega)$, the actual physical operator $N_{\sigma_1}-N_{\sigma_2}:H\to H$ has infinite rank.
+2. For any such $\sigma$ and any nonzero real $h\in W^{1,\infty}(\Omega)$, the actual directional derivative $DN_\sigma[h]:H\to H$ has infinite rank.
+
+No collar, boundary matching, boundary normal derivative or sign condition is imposed. Both conclusions also hold in the natural Sobolev realization $Y\to X$.
+
+Proof. We give the common finite-rank contradiction in five steps.
+
+**(i) Physical rank, inverse identities and boundary values.** The bounded onto Lipschitz trace map $H^1(\Omega)\to H^{1/2}(\Gamma)$ and coercivity on $H^1(\Omega)/\mathbb R$ give the stated Sobolev inverse isomorphisms. They satisfy
+
+$$
+\mathcal N_1-\mathcal N_2
+=\mathcal N_1(\mathcal D_2-\mathcal D_1)\mathcal N_2,
+\qquad D\mathcal N_\sigma[h]
+=-\mathcal N_\sigma(D\mathcal D_\sigma[h])\mathcal N_\sigma.
+$$
+
+Thus the corresponding Sobolev ranks agree. Physical and Sobolev NtD maps have exactly the same finite rank: if the physical range is finite dimensional, choose its basis among mean-zero $H^{1/2}$ outputs. This span is closed in $X$. Density of $H$ in $Y$ and continuity into $X$ put every Sobolev output in that same span. Conversely, restriction and the injective output inclusion preserve independence of those basis vectors. Lifting the DtN form from $X$ to the full trace space does not change rank, since constants are annihilated. Finite physical rank consequently gives finite DtN rank and, by Lemma 22.1, matching boundary conductivities or zero boundary trace of $h$.
+
+For clarity, the actual physical identities, for real currents $f,g$, are
+
+$$
+\begin{aligned}
+\langle g,(N_1-N_2)f\rangle_H
+ &=\int_\Omega(\sigma_2-\sigma_1)\nabla u_f^{\sigma_1}\cdot\nabla u_g^{\sigma_2},\\
+\langle g,DN_\sigma[h]f\rangle_H
+ &=-\int_\Omega h\nabla u_f^\sigma\cdot\nabla u_g^\sigma.
+\end{aligned}
+$$
+
+These also fix the negative Neumann derivative sign; the differentiated Dirichlet energy in Lemma 22.1 has the positive sign.
+
+**(ii) Global extensions and the boundary-supported potential.** Extend $\sigma_1$ to a bounded positive $W^{1,\infty}(\mathbb R^n)$ function equal to $1$ off a ball: take a Lipschitz extension, clamp it between positive constants, and join it to $1$ with a smooth cutoff equal to $1$ near $\overline\Omega$. Since the boundary traces agree, the zero extension $E_0(\sigma_2-\sigma_1)$ belongs to $W^{1,\infty}(\mathbb R^n)$. Indeed the Lipschitz-domain trace formula gives its distributional derivatives as the zero extensions of its interior derivatives; these and the function are bounded. Set the second extension to $\sigma_1+E_0(\sigma_2-\sigma_1)$. It is positive separately inside and outside, agrees with the first outside $\Omega$, and equals $1$ far away. For a tangent extend $\sigma$ similarly and extend $h$ by zero. This argument needs no extension theorem for second derivatives.
+
+For the global extensions put
+
+$$
+\phi=\log\sqrt\sigma,\quad b=\nabla\phi,\quad
+q(\phi)=\operatorname{div}b+|b|^2.
+$$
+
+The symmetric bilinear form on $H^1(\Omega)$ is exactly
+
+$$
+\mathfrak B_b(v,w)=\int_\Omega\nabla v\cdot\nabla w-b\cdot\nabla(vw)+|b|^2vw
+=\int_\Omega\sigma\nabla(v/\sqrt\sigma)\cdot\nabla(w/\sqrt\sigma).
+$$
+
+Its zero-trace equation is $(-\Delta+q)v=0$. The corresponding full-trace boundary form is $\mathcal T_b=M^*\mathcal D_\sigma M$, where $M$ multiplies by $(\sqrt\sigma|_\Gamma)^{-1}$. These multipliers are bounded and invertible on $H^{1/2}(\Gamma)$: bounded Lipschitz multiplication acts on $L^2$ and $H^1$ in boundary charts and hence on $H^{1/2}$ by interpolation. The conjugation is on the full trace space; $M$ need not preserve constants. Unique solvability follows from the conductivity Dirichlet problem and the positive Lipschitz multiplier.
+
+For a secant take
+
+$$
+Q=q(\phi_1)-q(\phi_2)=\operatorname{div}A+B,\quad
+A=b_1-b_2,\quad B=|b_1|^2-|b_2|^2.
+$$
+
+The bounded coefficients $A,B$ are supported in $\overline\Omega$. The whole-space distribution $Q$ retains any boundary-supported part of $\operatorname{div}A$. For a tangent put $\psi=h/(2\sigma)$ globally and take
+
+$$
+Q=\Delta\psi+2\nabla\phi\cdot\nabla\psi
+=\tfrac12\{q(\phi+\psi)-q(\phi-\psi)\}.
+$$
+
+This again has the same bounded-coefficient form and support. The two auxiliary conductivities $e^{2(\phi\pm\psi)}$ are positive, Lipschitz and equal to $1$ far away.
+
+Choose a smooth ball $D$ strictly containing $\overline\Omega$ and all extension supports, and $\eta\in C_c^\infty(D)$ equal to $1$ near $\overline\Omega$. For $v,w\in H^1(D)$ define
+
+$$
+\langle Q,vw\rangle=-\int A\cdot\nabla(\eta vw)+\int B\eta vw.
+$$
+
+This is well defined by $H^1H^1\subset W^{1,1}$ locally and is independent of this cutoff. It equals $(\mathfrak B_{b_1}-\mathfrak B_{b_2})(v,w)$ in the secant case. For solutions of the two equations it equals the difference of their boundary forms on the two traces, by the weak equations and symmetry. The multipliers $M$ agree by (i). For a tangent, the path $\sigma+th$ has fixed boundary trace; its boundary-form derivative on two background solutions equals $\langle Q,vw\rangle$. Derivatives of solutions with fixed traces have zero trace, so their energy terms vanish. Differentiability follows from the coercive conductivity inverse and differentiable $W^{1,\infty}$ multipliers.
+
+Therefore, if the original operator had finite rank $r$, every $(r+1)$-square matrix $[\langle Q,v_iw_j\rangle]$ of the appropriate solutions would have zero determinant. This uses exact algebraic rank, irrespective of the sizes of their traces. An arbitrary $H^{-1}$ distribution is not asserted to act on all such products; the displayed bounded-coefficient representation supplies the action.
+
+**(iii) A simultaneous distributional CGO limit.** We use Pedro Caro and Keith M. Rogers, *Global uniqueness for the Calderón problem with Lipschitz conductivities*, [arXiv:1411.8001v2](https://arxiv.org/pdf/1411.8001v2), **Proposition 2.5, pp.8–9**, and **equation (19), p.10**, with its Haberman–Tataru averaging input. For each of the finitely many global conductivity potentials just specified, Proposition 2.5 on $D$ supplies
+
+$$
+v_\zeta=e^{\zeta\cdot x}(1+w_\zeta),\qquad
+\|w_\zeta\|_{X_\zeta^{1/2}(D)}\le C\|q\|_{X_\zeta^{-1/2}}
+$$
+
+at every sufficiently large null phase $\zeta\cdot\zeta=0$. Here $p_\zeta(\xi)=|\xi|^2+2i\zeta\cdot\xi$, $\rho_\zeta=|\zeta|+|p_\zeta|$, and $\|u\|_{X_\zeta^s}^2=\int\rho_\zeta^{2s}|\widehat u|^2$. There is no small Lipschitz-norm assumption. Use extensions with at most twice the restriction norm; they need not solve the equation outside $D$.
+
+Let $(a,b,c)$ be a Haar orthonormal triple, set $z=a+ib$, and for fixed finite real lists $S_i,T_j$ put
+
+$$
+Z_i=Rz+iS_ic+\frac{S_i^2}{4R}\overline z,
+\qquad W_j=-Rz+iT_jc-\frac{T_j^2}{4R}\overline z.
+$$
+
+Both phases are exactly null, their real and imaginary lengths are $\tau_s(R)=R+s^2/(4R)$, and
+
+$$
+Z_i+W_j=i(S_i+T_j)c+\frac{S_i^2-T_j^2}{4R}\overline z.
+$$
+
+For each fixed $s,R$, the normalized real/imaginary pair is Haar on ordered orthonormal pairs: for example the imaginary direction of $Z_s$ is $((R-s^2/(4R))b+sc)/\tau_s$, a fixed rotation in the $(b,c)$ plane. This assertion is made before conditioning on $c$.
+
+At Fourier parameter $k=0$, equation (19) gives a vanishing normalized mean of $\|q\|_{X_\zeta^{-1/2}}^2$ over radii $[L,2L]$ and the circle in any fixed two-plane. Its bound is uniform in that plane, and tends to zero because $\nabla\log\gamma\in L^2$ is compactly supported and its small translations converge uniformly in $L^2$. Integrate over two-planes. For each shift change $R$ to $\tau_s(R)$; for large $L$, $1/2\le\tau_s'\le1$ and $\tau_s([L,2L])\subset[L,4L]$. Two adjacent dyadic averages thus give the same vanishing mean at every shifted phase.
+
+Sum these nonnegative squared norms over all phases, their negatives, and all constituent potentials: $q_1,q_2$ for secants; $q(\phi),q(\phi+\psi),q(\phi-\psi)$ for tangents. Each potential is included at every required phase, so $Q$ itself is small at both kinds of phase. For each finite rational list choose dyadic $L_k\to\infty$ whose total frame/radius mean is at most $2^{-k}$. Tonelli gives, for almost every frame, conditional radius means tending to zero. Select one radius in each interval where the sum tends to zero. Countably intersect the full-measure sets for all finite rational lists. Thus each such list has one simultaneous sequence for all its matrix entries; its radii may depend on the list. There is no uncountable intersection and no measurable choice of CGO solutions is needed.
+
+Along these sequences choose CGOs for $q_1$ at $Z_i$ and $q_2$ at $W_j$, or for the single background $q(\phi)$ at both lists. All their extended remainder norms tend to zero. The low/high-frequency split at $|\xi|=4\tau$ gives
+
+$$
+\|w\|_2\le C R^{-1/2}\|w\|_{X^{1/2}},\qquad
+\|\nabla w\|_2\le C R^{1/2}\|w\|_{X^{1/2}}.
+$$
+
+For fixed $i,j$, multiplication by $m_R=\eta e^{(Z_i+W_j)\cdot x}$ is bounded on either relevant $X^{1/2}$ with a uniform constant. Indeed
+
+$$
+\rho_\zeta(\xi+k)\le C(1+|k|)^2\rho_\zeta(\xi)
+$$
+
+follows by expanding $p_\zeta$ and using $|\xi|\le C(|\zeta|+|p_\zeta(\xi)|^{1/2})$. Weighted convolution bounds the multiplier norm by $C\|(1+|k|)\widehat m_R(k)\|_1$, uniformly bounded since its support is fixed and $Z_i+W_j$ stays bounded. Consequently the linear errors vanish by $X^{-1/2}$–$X^{1/2}$ duality. Negative phases in the finite list cover the reflected Fourier weight for complex bilinear pairings. The quadratic error is bounded by
+
+$$
+C\big(\|\nabla w_i\|_2\|w_j\|_2+
+\|w_i\|_2\|\nabla w_j\|_2+\|w_i\|_2\|w_j\|_2\big)\longrightarrow0.
+$$
+
+The derivative costs $R^{1/2}$ and $R^{-1/2}$ cancel. Finally the main exponential converges smoothly near $\operatorname{supp}Q$. We obtain, simultaneously for the whole finite matrix,
+
+$$
+\langle Q,v_{Z_i}v_{W_j}\rangle\longrightarrow
+F_c(S_i+T_j),\qquad F_c(t)=\langle Q,e^{itc\cdot x}\rangle.
+$$
+
+This proves the correlated finite-family distributional limit, rather than inferring it from separate two-solution uniqueness limits.
+
+**(iv) Fourier slices and finite-translate rigidity.** Since $A,B$ are bounded and compactly supported, $Q\in H^{-1}(\mathbb R^n)$ and its Fourier transform is smooth. Polar coordinates give
+
+$$
+\int_{S^{n-1}}\int_0^\infty
+|F_c(t)|^2\frac{t^{n-1}}{1+t^2}\,dt\,dc<\infty.
+$$
+
+For $n\ge3$ the radial weight is bounded below on $t\ge1$; including both directions and the harmless bounded interval shows $F_c\in L^2(\mathbb R)$ for almost every $c$. Almost every Haar frame has this property and the preceding simultaneous limits. Vanishing finite minors pass to the limit; continuity extends rational lists to real lists. Disintegrating frame measure over $c$ yields rank at most $r$ for every matrix $[F_c(S_i+T_j)]$ for almost every direction.
+
+This means the translates of $F_c$ span dimension at most $r$. Otherwise $r+1$ independent continuous translates admit $r+1$ point evaluations with invertible matrix, contradicting a minor identity. A nonzero $L^2$ function has no finite-dimensional translate span: its autocorrelation tends to zero at infinity by compactly supported $L^2$ approximation and Cauchy–Schwarz, so a sequence of sufficiently separated translates has fixed norm and pairwise distances bounded below. This contradicts finite-dimensional compactness. Thus $F_c=0$ almost everywhere in direction, and Fourier continuity and injectivity give $Q=0$. This uses no Riemann–Lebesgue assertion for a distribution.
+
+**(v) Return to conductivity.** In the secant case $\delta=\phi_1-\phi_2$ has zero trace and
+
+$$
+\operatorname{div}(e^{\phi_1+\phi_2}\nabla\delta)
+=e^{\phi_1+\phi_2}Q=0.
+$$
+
+In the tangent case $\psi=h/(2\sigma)$ has zero trace and $\operatorname{div}(\sigma\nabla\psi)=\sigma Q=0$. The product rules hold weakly for these Lipschitz multipliers. Testing by the respective zero-trace function and using positivity gives $\delta=0$ or $\psi=0$, contrary to distinctness or $h\ne0$. The physical and Sobolev conclusions follow from (i). $\square$
+
+## 23. One actual current and finitely many voltage functionals
+
+**Theorem 23.1 (Compact Lipschitz models and a finite recorder).** Retain the domain and physical space $H$ of §22. Let $O\subset\mathbb R^d$ be open, $d\ge1$, let $K\subset O$ be nonempty and compact, and let
+
+$$
+\sigma\in C^2(O;W^{1,\infty}(\Omega))
+$$
+
+be injective with injective parameter differential everywhere and positive essential infimum at every parameter. Let $H_m\subset H$ be any nested finite-dimensional real subspaces with dense union and orthogonal projections $P_m$. There exists $m_0$, depending on this fixed model, $K$ and exhaustion, such that for every $m\ge m_0$, with $r=2d+1$, Lebesgue-almost every joint design $(f,g_1,\ldots,g_r)\in H_m^{r+1}$ gives
+
+$$
+T_{f,G}(p)=\big(\langle g_i,N_{\sigma_p}f\rangle_H\big)_{i=1}^r
+=GP_mN_{\sigma_p}f
+$$
+
+and a constant $b(f,G)>0$ with
+
+$$
+\|T_{f,G}(p)-T_{f,G}(q)\|_2\ge b(f,G)|p-q|,\qquad
+\|DT_{f,G}(p)[v]\|_2\ge b(f,G)|v|
+$$
+
+for all $p,q\in K$ and $v\in\mathbb R^d$. The good joint designs form an open dense conull set, so every joint law absolutely continuous with respect to Lebesgue measure has the same conclusion. For almost every $f\in H_m$, the complete projected voltage $p\mapsto P_mN_{\sigma_p}f$ also has these bounds with its own positive constant. There is a finite deterministic $L_K$ with $\|\sigma_p-\sigma_q\|_{W^{1,\infty}}\le L_K|p-q|$ on $K$, so the coefficient-loss inverse bound follows with constant $L_K/b$.
+
+All $r$ rows are bounded linear functionals of the same whole physical voltage from the one applied current $f$. The voltage itself need not lie in $H_m$. These are finite-dimensional profiles in physical $L^2_0$; no smooth boundary or smooth Laplace–Beltrami spectral cutoff is assumed on a Lipschitz boundary. For $C^{1,1}$ domains the same assertion applies with exactly these spaces.
+
+Proof. On $V=H^1(\Omega)/\mathbb R$, let $A_\sigma:V\to V^*$ be its coercive variational energy operator, $L:H\to V^*$ the load map and $T:V\to H$ the globally mean-zero trace. Then
+
+$$
+N_\sigma=TA_\sigma^{-1}L.
+$$
+
+The inverse is analytic on the positive open cone of $L^\infty$ coefficients, and $T$ is compact through $H^{1/2}(\Gamma)\hookrightarrow L^2(\Gamma)$. Thus $p\mapsto N(p)=N_{\sigma_p}$ is $C^2$ into compact operators, as are its first derivatives. A compact neighborhood of $K$ in $O$ supplies uniform coercivity and derivative bounds. The image of $K$ is compact in $W^{1,\infty}$ by continuity; no compactness of an entire bounded $W^{1,\infty}$ ball is asserted. Bounded chart derivatives control near pairs along short segments in that neighborhood; compactness and positive separation control far pairs, proving the stated $L_K$.
+
+The operator-norm compact normalized family is
+
+$$
+\mathcal C=\overline{\{(N(p)-N(q))/|p-q|:p,q\in K,\ p\ne q\}}
+\ \cup\ \{DN(p)[v]:p\in K,\ |v|=1\}.
+$$
+
+Converging endpoints either stay distinct, yielding an actual normalized secant, or coalesce and, after a subsequence of unit directions, yield a unit tangent by the fundamental theorem of calculus along short segments in $O$. Thus every member is a secant or tangent of infinite rank by Theorem 22.2 and injectivity of the coefficient map and differential. Infinite rank is not assumed closed under arbitrary norm limits. For each finite $k$,
+
+$$
+\kappa_k=\min_{A\in\mathcal C}s_k(A)>0,\qquad
+\sup_{A\in\mathcal C}\|A-P_mAP_m\|\longrightarrow0.
+$$
+
+The second limit holds first for a compact operator under strongly convergent orthogonal projections, then uniformly by a finite operator-norm net. Choose $k=r+1$ and $m_0$ so that the compressed matrices $B_A=P_mA|_{H_m}$ satisfy $s_k(B_A)\ge\kappa_k/2$ for every $A\in\mathcal C$ and $m\ge m_0$.
+
+We also have $\mathcal N(\mathcal C,\delta)\le M\delta^{-2d}$ for $0<\delta\le1$, in operator norm, with centers in $\mathcal C$. Far secants are a Lipschitz image of compact subsets of $K^2$. Near secants and tangents are the image
+
+$$
+(p,v,t)\longmapsto\int_0^1DN(p-utv)[v]\,du,
+\quad p\in K,\ v\in S^{d-1},\ 0\le t\le\rho,\ p-tv\in K,
+$$
+
+with $\rho>0$ small enough to stay in the compact neighborhood. Bounded second derivatives make this map Lipschitz on finitely many parameter patches. Its covering exponent is $d+(d-1)+1=2d$, also for arbitrary compact $K$ and $d=1$. One may choose a representative in each occupied parameter cell so all centers are genuine family members.
+
+Put $b(f,G)=\min_{A\in\mathcal C}\|GB_Af\|_2$. Corollary 23.2 below proves its positivity for one full-density Gaussian joint law, hence outside a Lebesgue-null set. Its continuity makes the good set open and dense. Its definition gives both displayed lower bounds. Moreover $b(f,G)\le\|G\|\min_A\|B_Af\|$; Fubini gives the projected-whole-voltage assertion. This is the compact-family restricted-rank step needed before passing to a finite-dimensional input law. It is also the mechanism of ASS Theorem A.4, now with the new rank input and $W^{1,\infty}$ parameter topology. $\square$
+
+**Corollary 23.2 (Transferred Gaussian confidence law).** Fix an adequate $m$, set $\nu=2d$, $r=\nu+1$, $k=r+1$, and $s=\min_A s_k(B_A)>0$. In an orthonormal basis of $H_m$, draw $f=Qx$ with $x\sim N(0,I_m)$ and a fixed positive-definite covariance square root $Q$, and independently draw all entries of $G\in\mathbb R^{r\times m}$ as independent standard Gaussians. There is a finite model-dependent constant $C$ such that
+
+$$
+\mathbb P\{b(f,G)\le\varepsilon\}\le C\varepsilon\quad(0<\varepsilon\le1/2).
+$$
+
+Consequently $c_\xi=\min\{1/2,\xi/\max(1,C)\}$ gives both bounds of Theorem 23.1 with $b=c_\xi$, simultaneously, with probability at least $1-\xi$.
+
+Proof. This is the same finite-dimensional probability argument as §18; we include the dependence needed here. Write $q_-=s_{\min}(Q)$, $\beta=\max(1,\|Q\|)$, $D=(r+1)m$, and
+
+$$
+C_* = \frac{(sq_-)^{-r}}{2^{r/2}\Gamma(r/2+1)}
+\,2^{-r/2}\frac{\Gamma((k-r)/2)}{\Gamma(k/2)}.
+$$
+
+For fixed $A$, $\|B_AQx\|$ dominates $sq_-\chi_k$, and $\mathbb E\chi_k^{-r}=2^{-r/2}\Gamma((k-r)/2)/\Gamma(k/2)<\infty$. Conditional on this one current, $GB_AQx$ has law $\|B_AQx\|Z_r$. The maximum Gaussian density times ball volume gives
+
+$$
+\mathbb P\{\|GB_AQx\|\le t\}\le C_*t^r.
+$$
+
+Stack $z=(x,\operatorname{vec}G)$, $W=\|z\|$. The exact density identity $e^{W^2/4}d\gamma_{I_D}=2^{D/2}d\gamma_{2I_D}$ inflates both independent Gaussian factors, multiplying their product by two in law. Thus the weighted small-ball bound is $2^{D/2}C_*(t/2)^r$. On $W\le1$ and on $2^{j-1}<W\le2^j$ the operator Lipschitz constant of $A\mapsto GB_AQx$ is at most $\beta4^j$. Deterministic family nets of mesh $\varepsilon/(\beta4^j)$ have at most $M\beta^\nu4^{j\nu}\varepsilon^{-\nu}$ members, and a failing family member has a net representative of value at most $2\varepsilon$. The weighted bound on shell $j\ge1$ contributes the extra factor $e^{-4^{j-2}}$. Hence one may take
+
+$$
+C=M\beta^\nu C_*\left[2^r+2^{D/2}
+\sum_{j\ge1}4^{j\nu}e^{-4^{j-2}}\right]<\infty.
+$$
+
+The union bound gives exponent $r-\nu=1$. No independence between parameter-pair events, or between a shell and its small-ball event, is used. Letting $\varepsilon\downarrow0$ also proves the almost-sure positivity used above. The bandwidth, entropy bound, singular margin and constants depend on the fixed compact model and are chosen before sampling. Rank alone does not evaluate them numerically. $\square$
+
+**Corollary 23.3 (Qualitative $C^1$ whole-input version).** Let $\sigma\in C^1(O;W^{1,\infty}(\Omega))$ be positive and injective, with $O\subset\mathbb R^d$ open. For any fixed nondegenerate Borel Gaussian law on $H$, almost every one current $f$ makes $p\mapsto N_{\sigma_p}f$ injective on all of $O$. If $r=2d+1$ rows are drawn independently of one another and of $f$ from fixed nondegenerate Borel Gaussian laws on $H$, the same holds for their scalar recorder. No immersion or inverse Lipschitz conclusion is asserted in this $C^1$ statement, and these are full-space Gaussian laws, not laws in a prescribed finite span.
+
+Proof. Exhaust $O^2\setminus\{p=q\}$ by countably many compact parameter sets. The $C^1$ operator family $N(p)-N(q)$ is Lipschitz on each set, with infinite rank by Theorem 22.2. Harrach's Lemma 1 gives a common-current separation on each compact set and hence on their union. Conditional on a good $f$, its nonzero voltage differences on each such set form a compact Lipschitz family of vectors with covering exponent $2d$. Each row's Gaussian scalar variance has a positive lower bound on that family by nondegeneracy and compactness. Independence of the rows gives a uniform small-ball bound of order $t^r$. On events where their norms are bounded, deterministic nets and $r>2d$ rule out a zero scalar recorder; take a countable union over norm bounds and compact parameter sets. The good sets are Borel via these compact minima. This is the qualitative mechanism of ASS Theorem 3.1; Theorem 23.1 supplies the additional compact normalized-family argument for a finite recorder and stability. $\square$
+
+## 24. Attribution and exact scope of the extension
+
+Caro–Rogers **Theorem 1**, p.2, already proves full-data uniqueness for arbitrary positive Lipschitz conductivities on Lipschitz domains in $n\ge3$. Their Proposition 2.5 and equation (19), with the Haberman–Tataru input, supply the distributional CGO machinery here. Brown's energy concentration, in the Brown–García–Zhang appendix identified above, supplies boundary determination. ASS **Proposition 6.5** already uses its compactness argument; their **Proposition 6.7** and **Theorems 3.1/3.2/A.4** supply the closest rank and random-design comparison. The new mathematical step is the simultaneous finite-family distributional limit and its $H^{-1}$ Fourier-slice rigidity, providing the missing arbitrary-$W^{1,\infty}$ rank input. The Lipschitz-domain reduction above checks the trace, zero-extension, boundary-distribution and larger-ball steps explicitly.
+
+Bastian Harrach, *Identifying piecewise polynomial conductivities with a single boundary measurement*, [arXiv:2612.09272v1](https://arxiv.org/pdf/2612.09272v1), **Lemma 1**, supplies the rank-versus-parameter-dimension mechanism; **Lemma 3** already proves both ranks in its piecewise polynomial class, and **Theorem 1/Corollary 1** already give one common generic current with local access in dimensions at least two. Those stronger local/universal quantifiers are Harrach's. An arbitrary Lipschitz contrast need not have the boundary-accessible sign region required by that localized-potential route. The one-current principle, recorder count, compact inverse argument, qualitative finite-dimensional compression and §18's Gaussian confidence mechanism retain their existing credits. Related finite-rank and translation precedents remain credited in §§15/19.
+
+Authorship and evidence are separate. The rank proof is assembled from the original sibling author derivations `lipschitz-cgo-finite-rank-proof.txt`, `lipschitz-boundary-rank-extension.txt` and `lipschitz-domain-rank-extension.txt`. The first has an independent fixed-collar audit; the first two have an independent full smooth-domain audit. Those approvals do not certify a Lipschitz-domain statement. This preparation independently checks that final reduction from the preserved García–Zhang repository PDF Theorem 5.1; it is not a new independent-review seat. The preserved Pro response identified the common-subsequence and distributional-product gap in a naive extension of the bounded-potential proof. It did not supply the rank proof used here; that proof is the separately verified author construction above. Preserve existing manuscript authorship and these source attributions when incorporating the suffix.
+
+The defensible advance is this precise full-boundary rank regularity extension and its fixed-compact-model transfer. There is no assertion of a new full-data uniqueness theorem, a first generic one-current theorem, or a priority guarantee. The results do not assert unrestricted one-current recovery of the infinite-dimensional Lipschitz class, dimension two, partial-boundary recovery by this CGO route, finite-electrode or point-reading equivalence, a universal cutoff, effective conditioning, or a reconstruction algorithm. A compact model is fixed before selecting the recorder spaces; this preserves the earlier alias results, which select a cutoff before constructing an aliased family. These are complete prose mathematical proofs with stated primary inputs, not Lean/kernel proofs or claims of official acceptance.
+
+## 追加锚（本行以下为增补区）

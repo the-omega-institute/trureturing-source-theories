@@ -1,0 +1,59 @@
+**Theorem 23.1 (Compact Lipschitz models and a finite recorder).** Retain the domain and physical space $H$ of §22. Let $O\subset\mathbb R^d$ be open, $d\ge1$, let $K\subset O$ be nonempty and compact, and let
+
+$$
+\sigma\in C^2(O;W^{1,\infty}(\Omega))
+$$
+
+be injective with injective parameter differential everywhere and positive essential infimum at every parameter. Let $H_m\subset H$ be any nested finite-dimensional real subspaces with dense union and orthogonal projections $P_m$. There exists $m_0$, depending on this fixed model, $K$ and exhaustion, such that for every $m\ge m_0$, with $r=2d+1$, Lebesgue-almost every joint design $(f,g_1,\ldots,g_r)\in H_m^{r+1}$ gives
+
+$$
+T_{f,G}(p)=\big(\langle g_i,N_{\sigma_p}f\rangle_H\big)_{i=1}^r
+=GP_mN_{\sigma_p}f
+$$
+
+and a constant $b(f,G)>0$ with
+
+$$
+\|T_{f,G}(p)-T_{f,G}(q)\|_2\ge b(f,G)|p-q|,\qquad
+\|DT_{f,G}(p)[v]\|_2\ge b(f,G)|v|
+$$
+
+for all $p,q\in K$ and $v\in\mathbb R^d$. The good joint designs form an open dense conull set, so every joint law absolutely continuous with respect to Lebesgue measure has the same conclusion. For almost every $f\in H_m$, the complete projected voltage $p\mapsto P_mN_{\sigma_p}f$ also has these bounds with its own positive constant. There is a finite deterministic $L_K$ with $\|\sigma_p-\sigma_q\|_{W^{1,\infty}}\le L_K|p-q|$ on $K$, so the coefficient-loss inverse bound follows with constant $L_K/b$.
+
+All $r$ rows are bounded linear functionals of the same whole physical voltage from the one applied current $f$. The voltage itself need not lie in $H_m$. These are finite-dimensional profiles in physical $L^2_0$; no smooth boundary or smooth Laplace–Beltrami spectral cutoff is assumed on a Lipschitz boundary. For $C^{1,1}$ domains the same assertion applies with exactly these spaces.
+
+Proof. On $V=H^1(\Omega)/\mathbb R$, let $A_\sigma:V\to V^*$ be its coercive variational energy operator, $L:H\to V^*$ the load map and $T:V\to H$ the globally mean-zero trace. Then
+
+$$
+N_\sigma=TA_\sigma^{-1}L.
+$$
+
+The inverse is analytic on the positive open cone of $L^\infty$ coefficients, and $T$ is compact through $H^{1/2}(\Gamma)\hookrightarrow L^2(\Gamma)$. Thus $p\mapsto N(p)=N_{\sigma_p}$ is $C^2$ into compact operators, as are its first derivatives. A compact neighborhood of $K$ in $O$ supplies uniform coercivity and derivative bounds. The image of $K$ is compact in $W^{1,\infty}$ by continuity; no compactness of an entire bounded $W^{1,\infty}$ ball is asserted. Bounded chart derivatives control near pairs along short segments in that neighborhood; compactness and positive separation control far pairs, proving the stated $L_K$.
+
+The operator-norm compact normalized family is
+
+$$
+\mathcal C=\overline{\{(N(p)-N(q))/|p-q|:p,q\in K,\ p\ne q\}}
+\ \cup\ \{DN(p)[v]:p\in K,\ |v|=1\}.
+$$
+
+Converging endpoints either stay distinct, yielding an actual normalized secant, or coalesce and, after a subsequence of unit directions, yield a unit tangent by the fundamental theorem of calculus along short segments in $O$. Thus every member is a secant or tangent of infinite rank by Theorem 22.2 and injectivity of the coefficient map and differential. Infinite rank is not assumed closed under arbitrary norm limits. For each finite $k$,
+
+$$
+\kappa_k=\min_{A\in\mathcal C}s_k(A)>0,\qquad
+\sup_{A\in\mathcal C}\|A-P_mAP_m\|\longrightarrow0.
+$$
+
+The second limit holds first for a compact operator under strongly convergent orthogonal projections, then uniformly by a finite operator-norm net. Choose $k=r+1$ and $m_0$ so that the compressed matrices $B_A=P_mA|_{H_m}$ satisfy $s_k(B_A)\ge\kappa_k/2$ for every $A\in\mathcal C$ and $m\ge m_0$.
+
+We also have $\mathcal N(\mathcal C,\delta)\le M\delta^{-2d}$ for $0<\delta\le1$, in operator norm, with centers in $\mathcal C$. Far secants are a Lipschitz image of compact subsets of $K^2$. Near secants and tangents are the image
+
+$$
+(p,v,t)\longmapsto\int_0^1DN(p-utv)[v]\,du,
+\quad p\in K,\ v\in S^{d-1},\ 0\le t\le\rho,\ p-tv\in K,
+$$
+
+with $\rho>0$ small enough to stay in the compact neighborhood. Bounded second derivatives make this map Lipschitz on finitely many parameter patches. Its covering exponent is $d+(d-1)+1=2d$, also for arbitrary compact $K$ and $d=1$. One may choose a representative in each occupied parameter cell so all centers are genuine family members.
+
+Put $b(f,G)=\min_{A\in\mathcal C}\|GB_Af\|_2$. Corollary 23.2 below proves its positivity for one full-density Gaussian joint law, hence outside a Lebesgue-null set. Its continuity makes the good set open and dense. Its definition gives both displayed lower bounds. Moreover $b(f,G)\le\|G\|\min_A\|B_Af\|$; Fubini gives the projected-whole-voltage assertion. This is the compact-family restricted-rank step needed before passing to a finite-dimensional input law. It is also the mechanism of ASS Theorem A.4, now with the new rank input and $W^{1,\infty}$ parameter topology. $\square$
+

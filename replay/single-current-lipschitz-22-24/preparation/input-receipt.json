@@ -1,0 +1,94 @@
+{
+  "canonical": {
+    "repository": "/Users/macstudio/omega/trureturing-source-theories",
+    "revision": "59becf5ca66dc6364ed0b70ea2398349f15722b8",
+    "source_id": "scalar-euclidean-neumann-finite-data-alias",
+    "path": "docs/develop/theory/SCALAR_EUCLIDEAN_NEUMANN_FINITE_DATA_ALIAS.md",
+    "sections_through": 19
+  },
+  "prepared_predecessor": {
+    "path": "../single-current-finite-band-sharpness-prep/theory-append.txt",
+    "sections": [
+      20,
+      21
+    ],
+    "status": "prepared sibling, acceptance belongs to owner"
+  },
+  "inputs": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/lipschitz-cgo-finite-rank-proof.txt",
+      "bytes": 9834,
+      "sha256": "654d89eb1e267283e9660915d9b77e7d47c4abf7d0a455726ff14a26145ce9ea"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/lipschitz-boundary-rank-extension.txt",
+      "bytes": 6464,
+      "sha256": "43122d1cf68fd1a30c64f16fc6a0fe97f753d9fa4fd76d5fd5bfaceb1bf636f8"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/lipschitz-domain-rank-extension.txt",
+      "bytes": 3509,
+      "sha256": "e304fa00e6233326a421b7ab89f1155eb42692006c0fd09fba00738509a2fc6b"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-lipschitz-audit/audit.txt",
+      "bytes": 30075,
+      "sha256": "91734bca90052791e7b99428b0756894ee1016e835332ee58ee5da6c0426740b"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-lipschitz-full-audit/result.json",
+      "bytes": 7918,
+      "sha256": "3fb695e0583749088d99551bc5041c19170a432cce63e09736dfad3a9a33fb1e"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-lipschitz-full-audit/audit.txt",
+      "bytes": 15424,
+      "sha256": "4f7c662497bc62135ce70aaaaeede4586c53e43e3bd3b01c368c36af916c367d"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-low-regularity-pro/answer.txt",
+      "bytes": 11024,
+      "sha256": "b93f14fcc2deacb5051572a245f52ee0b406c2fbacb3c415d11a7a8931809c1e"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-low-regularity-pro/provenance.json",
+      "bytes": 178,
+      "sha256": "2ee9181468ac4002536a7b3c986489f25f1183d7643c0ec843e168252b8f3d3c"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-low-regularity-pro/garcia-zhang-published.pdf",
+      "bytes": 390052,
+      "sha256": "1813d574a174fff656eb6368adf17a3c1cacc8b9780198d4c846e481484f084f"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-low-regularity-pro/alberti-sanna-santacesaria-2612.13517v1.pdf",
+      "bytes": 598925,
+      "sha256": "94e4f73712c8e788a13f4515cec6274f36d4dcca65bc017a309d23ebed49f20c"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/external-anchor-scout-audit/caro-rogers-v2.pdf",
+      "bytes": 272092,
+      "sha256": "0f2b83089cbe45c782cb0ffc83c19e4972af72f2e94c91c77f2dcfed9ff62f67"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/external-anchor-scout-audit/harrach-one.pdf",
+      "bytes": 457373,
+      "sha256": "dda2ee5531892db9c93abd8088c3dbf2dd6071be44b91996d32f1890b7e59d91"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-finite-band-sharpness-prep/theory-append.txt",
+      "bytes": 12577,
+      "sha256": "5683236020902954c19722e03f689be9a404056b642302f3a7eacc8297f0bc75"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-finite-band-sharpness-prep/requests-targets.json",
+      "bytes": 1975,
+      "sha256": "9d689b26fdf7f8d8c7736713fbe1645c6b2c4468dccbcb320626de5e3f2ea56d"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-lipschitz-manuscript-prep/canonical-theory-pinned.txt",
+      "bytes": 114812,
+      "sha256": "8b1c08f4fc464a084a7e3f9199f4ce83662adf11d5a8e4526e3a7788aa42fb08"
+    }
+  ]
+}

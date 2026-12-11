@@ -1,0 +1,13 @@
+## 22. Lipschitz conductivity rank on Lipschitz domains
+
+This addition addresses the regularity frontier stated explicitly by Giovanni S. Alberti, Simone Sanna and Matteo Santacesaria (ASS), *Inverse Problems with a Single Random Experiment*, [arXiv:2612.13517v1, §1.4, p.4](https://arxiv.org/pdf/2612.13517v1): “Our proof of infinite rank for the Calderón problem requires $n\ge3$ and $\sigma\in W^{2,\infty}(\Omega)$,” leaving out, among other classes, Lipschitz conductivities. Their **Proposition 6.7**, pp.23–24, proves both physical ranks in that $W^{2,\infty}$ class on $C^{1,1}$ domains. We supply the $W^{1,\infty}$ rank extension below on bounded connected Lipschitz domains, thus explicitly including $C^{1,1}$ domains. The subsequent one-current conclusions extend their **Theorems 3.1/3.2 and A.4**, rather than introducing the one-current principle or its $2d+1$ recorder count. Section numbers 22 onward are provisional after the separately prepared §§20–21; the owner may renumber this suffix together with its internal references.
+
+Throughout this addition $n\ge3$, $\Omega\subset\mathbb R^n$ is a bounded connected Lipschitz domain, $\Gamma=\partial\Omega$ is entirely accessible, and $dS$ is actual surface measure. Write
+
+$$
+H=L^2_0(\Gamma,dS;\mathbb R),\qquad
+X=H^{1/2}(\Gamma)/\mathbb R,\qquad Y=H^{-1/2}_0(\Gamma).
+$$
+
+The subscript $0$ denotes one total-zero-current constraint; voltages have one global mean-zero gauge, including when $\Gamma$ is disconnected. For real $\sigma\in W^{1,\infty}(\Omega)$ with $\operatorname*{ess\,inf}\sigma>0$, let $\mathcal D_\sigma:X\to Y$ be the weak conductivity DtN isomorphism, $\mathcal N_\sigma=\mathcal D_\sigma^{-1}:Y\to X$, and $N_\sigma:H\to H$ its physical realization, obtained by taking the global mean-zero boundary trace of the weak Neumann solution. Complexification is used only in the proof.
+

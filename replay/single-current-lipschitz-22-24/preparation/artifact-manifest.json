@@ -1,0 +1,81 @@
+{
+  "files": [
+    {
+      "file": "theory-append.txt",
+      "bytes": 29040,
+      "sha256": "8a1a128148b1df853fdb21221899b958d2d929c746982c13e63ff09d2b51aa0f",
+      "persistent_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-lipschitz-manuscript-prep/theory-append.txt",
+      "attempt_path": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/rh-continuation-dec12-single-current-lipschitz-manuscript-prep-01a1da1d/attempt-1/theory-append.txt"
+    },
+    {
+      "file": "proof-receipt.txt",
+      "bytes": 11312,
+      "sha256": "85a521217889e323d6e4b3a188d323bdd71277d3fc694f05634407049c261016",
+      "persistent_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-lipschitz-manuscript-prep/proof-receipt.txt",
+      "attempt_path": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/rh-continuation-dec12-single-current-lipschitz-manuscript-prep-01a1da1d/attempt-1/proof-receipt.txt"
+    },
+    {
+      "file": "requests-supplement.txt",
+      "bytes": 6449,
+      "sha256": "7b642077a5e696bddc3d6e0dbdc330ab498fabd437f2a62cc0a02d805f588bdd",
+      "persistent_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-lipschitz-manuscript-prep/requests-supplement.txt",
+      "attempt_path": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/rh-continuation-dec12-single-current-lipschitz-manuscript-prep-01a1da1d/attempt-1/requests-supplement.txt"
+    },
+    {
+      "file": "requests-targets.json",
+      "bytes": 3954,
+      "sha256": "8286f8cda597c926ecfccbe20fabdb451ac9e5979c5a26e47762dfbbd1df3732",
+      "persistent_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-lipschitz-manuscript-prep/requests-targets.json",
+      "attempt_path": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/rh-continuation-dec12-single-current-lipschitz-manuscript-prep-01a1da1d/attempt-1/requests-targets.json"
+    },
+    {
+      "file": "input-receipt.json",
+      "bytes": 4984,
+      "sha256": "b6d8e88a90ad6f504b769217eed73ec30749aa8803043ff74af7fc4568393dcf",
+      "persistent_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-lipschitz-manuscript-prep/input-receipt.json",
+      "attempt_path": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/rh-continuation-dec12-single-current-lipschitz-manuscript-prep-01a1da1d/attempt-1/input-receipt.json"
+    },
+    {
+      "file": "verification.json",
+      "bytes": 670,
+      "sha256": "12452dd2fc1e4f8c4ceafe4be48590ee1b2ad483206e6417d174da5200b41548",
+      "persistent_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-lipschitz-manuscript-prep/verification.json",
+      "attempt_path": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/rh-continuation-dec12-single-current-lipschitz-manuscript-prep-01a1da1d/attempt-1/verification.json"
+    },
+    {
+      "file": "canonical-theory-pinned.txt",
+      "bytes": 114812,
+      "sha256": "8b1c08f4fc464a084a7e3f9199f4ce83662adf11d5a8e4526e3a7788aa42fb08",
+      "persistent_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-lipschitz-manuscript-prep/canonical-theory-pinned.txt",
+      "attempt_path": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/rh-continuation-dec12-single-current-lipschitz-manuscript-prep-01a1da1d/attempt-1/canonical-theory-pinned.txt"
+    },
+    {
+      "file": "ass-primary.txt",
+      "bytes": 118525,
+      "sha256": "5a0c6231f7ca6a664b16e8fe19070609ea5a0d0b40ac46c95bd164d7427429f8",
+      "persistent_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-lipschitz-manuscript-prep/ass-primary.txt",
+      "attempt_path": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/rh-continuation-dec12-single-current-lipschitz-manuscript-prep-01a1da1d/attempt-1/ass-primary.txt"
+    },
+    {
+      "file": "brown-garcia-zhang-primary.txt",
+      "bytes": 47449,
+      "sha256": "c4e778eab79c5ea51b6b7abdd9e39342b06724113cfec4ce5a96f095d6c17347",
+      "persistent_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-lipschitz-manuscript-prep/brown-garcia-zhang-primary.txt",
+      "attempt_path": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/rh-continuation-dec12-single-current-lipschitz-manuscript-prep-01a1da1d/attempt-1/brown-garcia-zhang-primary.txt"
+    },
+    {
+      "file": "caro-rogers-primary.txt",
+      "bytes": 50564,
+      "sha256": "5fc62ce0f38fbf3b4a7cf348eb08e400556aef830e2c73a21a508fb86edd1aa0",
+      "persistent_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-lipschitz-manuscript-prep/caro-rogers-primary.txt",
+      "attempt_path": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/rh-continuation-dec12-single-current-lipschitz-manuscript-prep-01a1da1d/attempt-1/caro-rogers-primary.txt"
+    },
+    {
+      "file": "harrach-primary.txt",
+      "bytes": 22691,
+      "sha256": "17e042014530b5fe649f61bae42d9ad9e4ea01dce99b11db44d959d81127092a",
+      "persistent_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-lipschitz-manuscript-prep/harrach-primary.txt",
+      "attempt_path": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/rh-continuation-dec12-single-current-lipschitz-manuscript-prep-01a1da1d/attempt-1/harrach-primary.txt"
+    }
+  ]
+}

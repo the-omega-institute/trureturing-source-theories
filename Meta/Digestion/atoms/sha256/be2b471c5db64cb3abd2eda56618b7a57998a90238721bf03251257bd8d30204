@@ -1,0 +1,57 @@
+**(iii) A simultaneous distributional CGO limit.** We use Pedro Caro and Keith M. Rogers, *Global uniqueness for the Calderón problem with Lipschitz conductivities*, [arXiv:1411.8001v2](https://arxiv.org/pdf/1411.8001v2), **Proposition 2.5, pp.8–9**, and **equation (19), p.10**, with its Haberman–Tataru averaging input. For each of the finitely many global conductivity potentials just specified, Proposition 2.5 on $D$ supplies
+
+$$
+v_\zeta=e^{\zeta\cdot x}(1+w_\zeta),\qquad
+\|w_\zeta\|_{X_\zeta^{1/2}(D)}\le C\|q\|_{X_\zeta^{-1/2}}
+$$
+
+at every sufficiently large null phase $\zeta\cdot\zeta=0$. Here $p_\zeta(\xi)=|\xi|^2+2i\zeta\cdot\xi$, $\rho_\zeta=|\zeta|+|p_\zeta|$, and $\|u\|_{X_\zeta^s}^2=\int\rho_\zeta^{2s}|\widehat u|^2$. There is no small Lipschitz-norm assumption. Use extensions with at most twice the restriction norm; they need not solve the equation outside $D$.
+
+Let $(a,b,c)$ be a Haar orthonormal triple, set $z=a+ib$, and for fixed finite real lists $S_i,T_j$ put
+
+$$
+Z_i=Rz+iS_ic+\frac{S_i^2}{4R}\overline z,
+\qquad W_j=-Rz+iT_jc-\frac{T_j^2}{4R}\overline z.
+$$
+
+Both phases are exactly null, their real and imaginary lengths are $\tau_s(R)=R+s^2/(4R)$, and
+
+$$
+Z_i+W_j=i(S_i+T_j)c+\frac{S_i^2-T_j^2}{4R}\overline z.
+$$
+
+For each fixed $s,R$, the normalized real/imaginary pair is Haar on ordered orthonormal pairs: for example the imaginary direction of $Z_s$ is $((R-s^2/(4R))b+sc)/\tau_s$, a fixed rotation in the $(b,c)$ plane. This assertion is made before conditioning on $c$.
+
+At Fourier parameter $k=0$, equation (19) gives a vanishing normalized mean of $\|q\|_{X_\zeta^{-1/2}}^2$ over radii $[L,2L]$ and the circle in any fixed two-plane. Its bound is uniform in that plane, and tends to zero because $\nabla\log\gamma\in L^2$ is compactly supported and its small translations converge uniformly in $L^2$. Integrate over two-planes. For each shift change $R$ to $\tau_s(R)$; for large $L$, $1/2\le\tau_s'\le1$ and $\tau_s([L,2L])\subset[L,4L]$. Two adjacent dyadic averages thus give the same vanishing mean at every shifted phase.
+
+Sum these nonnegative squared norms over all phases, their negatives, and all constituent potentials: $q_1,q_2$ for secants; $q(\phi),q(\phi+\psi),q(\phi-\psi)$ for tangents. Each potential is included at every required phase, so $Q$ itself is small at both kinds of phase. For each finite rational list choose dyadic $L_k\to\infty$ whose total frame/radius mean is at most $2^{-k}$. Tonelli gives, for almost every frame, conditional radius means tending to zero. Select one radius in each interval where the sum tends to zero. Countably intersect the full-measure sets for all finite rational lists. Thus each such list has one simultaneous sequence for all its matrix entries; its radii may depend on the list. There is no uncountable intersection and no measurable choice of CGO solutions is needed.
+
+Along these sequences choose CGOs for $q_1$ at $Z_i$ and $q_2$ at $W_j$, or for the single background $q(\phi)$ at both lists. All their extended remainder norms tend to zero. The low/high-frequency split at $|\xi|=4\tau$ gives
+
+$$
+\|w\|_2\le C R^{-1/2}\|w\|_{X^{1/2}},\qquad
+\|\nabla w\|_2\le C R^{1/2}\|w\|_{X^{1/2}}.
+$$
+
+For fixed $i,j$, multiplication by $m_R=\eta e^{(Z_i+W_j)\cdot x}$ is bounded on either relevant $X^{1/2}$ with a uniform constant. Indeed
+
+$$
+\rho_\zeta(\xi+k)\le C(1+|k|)^2\rho_\zeta(\xi)
+$$
+
+follows by expanding $p_\zeta$ and using $|\xi|\le C(|\zeta|+|p_\zeta(\xi)|^{1/2})$. Weighted convolution bounds the multiplier norm by $C\|(1+|k|)\widehat m_R(k)\|_1$, uniformly bounded since its support is fixed and $Z_i+W_j$ stays bounded. Consequently the linear errors vanish by $X^{-1/2}$–$X^{1/2}$ duality. Negative phases in the finite list cover the reflected Fourier weight for complex bilinear pairings. The quadratic error is bounded by
+
+$$
+C\big(\|\nabla w_i\|_2\|w_j\|_2+
+\|w_i\|_2\|\nabla w_j\|_2+\|w_i\|_2\|w_j\|_2\big)\longrightarrow0.
+$$
+
+The derivative costs $R^{1/2}$ and $R^{-1/2}$ cancel. Finally the main exponential converges smoothly near $\operatorname{supp}Q$. We obtain, simultaneously for the whole finite matrix,
+
+$$
+\langle Q,v_{Z_i}v_{W_j}\rangle\longrightarrow
+F_c(S_i+T_j),\qquad F_c(t)=\langle Q,e^{itc\cdot x}\rangle.
+$$
+
+This proves the correlated finite-family distributional limit, rather than inferring it from separate two-solution uniqueness limits.
+

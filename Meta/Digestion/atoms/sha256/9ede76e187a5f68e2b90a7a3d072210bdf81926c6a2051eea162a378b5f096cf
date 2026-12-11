@@ -1,0 +1,27 @@
+**Lemma 22.1 (Compactness forces boundary matching).** For the conductivities above, compactness of the full-trace operator $\mathcal D_{\sigma_1}-\mathcal D_{\sigma_2}:H^{1/2}(\Gamma)\to H^{-1/2}(\Gamma)$ forces $\sigma_1|_\Gamma=\sigma_2|_\Gamma$. For real $h\in W^{1,\infty}(\Omega)$, compactness of $D\mathcal D_\sigma[h]$ forces $h|_\Gamma=0$.
+
+Proof. The repository PDF of Andoni García and Guo Zhang, *Reconstruction from boundary measurements for less regular conductivities*, [DOI 10.1088/0266-5611/32/11/115015](https://doi.org/10.1088/0266-5611/32/11/115015), **Theorem 5.1, PDF p.19**, in the appendix with R. M. Brown, reformulates Brown's boundary energy concentration. For surface-almost every $x\in\Gamma$ there are conductivity-independent Lipschitz traces $f_N$, supported within $N^{-1/2}$ of $x$, with
+
+$$
+\|f_N\|_{H^s(\Gamma)}\le C N^{s-1/2}\quad(0\le s\le1),\qquad
+\int_\Omega b|\nabla u_N^\alpha|^2\longrightarrow b(x).
+$$
+
+Here $\alpha$ is any continuous uniformly positive conductivity on $\overline\Omega$, $u_N^\alpha$ solves its Dirichlet problem with trace $f_N$, and $b\in C(\overline\Omega)$, with either sign. The same result has journal numbering **Theorem A.1**, as cited in ASS Proposition 6.5 and its equations (32)–(35). Its statement uses Lipschitz domains, not a smooth collar.
+
+A Lipschitz-domain $W^{1,\infty}$ extension gives continuous representatives of all coefficients and directions on $\overline\Omega$. The traces $f_N$ are bounded in $H^{1/2}$ and converge to zero in $L^2$, hence converge weakly to zero in $H^{1/2}$: every weak cluster point has zero image under the injective continuous inclusion into $L^2$. Compactness therefore makes the paired boundary form tend to zero. But
+
+$$
+\langle\mathcal D_{\sigma_j}f_N,\overline f_N\rangle
+=\int_\Omega\sigma_j|\nabla u_N^{\sigma_j}|^2\longrightarrow\sigma_j(x).
+$$
+
+The common sequence gives boundary equality almost everywhere. For the derivative use the fixed-Dirichlet-trace identity
+
+$$
+\langle D\mathcal D_\sigma[h]f_N,\overline f_N\rangle
+=\int_\Omega h|\nabla u_N^\sigma|^2\longrightarrow h(x).
+$$
+
+Continuity upgrades almost-everywhere vanishing to equality on $\Gamma$: each nonempty relatively open boundary patch has positive surface measure. This proves both assertions. $\square$
+

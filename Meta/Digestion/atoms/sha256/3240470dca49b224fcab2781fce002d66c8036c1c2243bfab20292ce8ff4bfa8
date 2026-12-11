@@ -1,0 +1,9 @@
+**(v) Return to conductivity.** In the secant case $\delta=\phi_1-\phi_2$ has zero trace and
+
+$$
+\operatorname{div}(e^{\phi_1+\phi_2}\nabla\delta)
+=e^{\phi_1+\phi_2}Q=0.
+$$
+
+In the tangent case $\psi=h/(2\sigma)$ has zero trace and $\operatorname{div}(\sigma\nabla\psi)=\sigma Q=0$. The product rules hold weakly for these Lipschitz multipliers. Testing by the respective zero-trace function and using positivity gives $\delta=0$ or $\psi=0$, contrary to distinctness or $h\ne0$. The physical and Sobolev conclusions follow from (i). $\square$
+

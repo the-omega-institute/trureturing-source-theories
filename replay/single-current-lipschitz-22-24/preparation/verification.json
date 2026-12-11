@@ -1,0 +1,37 @@
+{
+  "null_phase_identity": "4 R*(s^2/(4 R))-s^2=0 for Z_s; same for W_s",
+  "phase_radius_identity": "(R-s^2/(4R))^2+s^2=(R+s^2/(4R))^2",
+  "cross_sum_identity": "Z_s+W_t=i(s+t)c+(s^2-t^2)zbar/(4R)",
+  "sections": [
+    "22",
+    "23",
+    "24"
+  ],
+  "claims": [
+    [
+      "Lemma",
+      "22.1"
+    ],
+    [
+      "Theorem",
+      "22.2"
+    ],
+    [
+      "Theorem",
+      "23.1"
+    ],
+    [
+      "Corollary",
+      "23.2"
+    ],
+    [
+      "Corollary",
+      "23.3"
+    ]
+  ],
+  "math_delimiters_even": true,
+  "required_citations_present": true,
+  "no_markdown_files_created": true,
+  "author_hashes_match_audit": true,
+  "canonical_pinned_bytes_match": true
+}

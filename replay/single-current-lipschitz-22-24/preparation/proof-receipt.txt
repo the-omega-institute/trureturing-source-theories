@@ -1,0 +1,186 @@
+PREPARED MATHEMATICAL SUFFIX — owner acceptance and repository writes pending
+
+Result: theory-append.txt supplies proposed §§22–24, with Lemma 22.1,
+Theorem 22.2, Theorem 23.1 and Corollaries 23.2/23.3. The new rank theorem
+holds for arbitrary real positive W^{1,infinity} scalar coefficients and
+nonzero real W^{1,infinity} directions on bounded connected Lipschitz domains
+in n>=3, with entire-boundary physical L2_0 NtD input/output. C^{1,1} is
+explicitly included. No mathematical gap was found in the final domain
+reduction. This is a prose proof check, not a new independent review seat,
+Lean verification, an official acceptance, or an originality guarantee.
+
+Canonical source and predecessor
+
+Read-only local canonical repository:
+  /Users/macstudio/omega/trureturing-source-theories
+Pinned revision:
+  59becf5ca66dc6364ed0b70ea2398349f15722b8
+Source ID: scalar-euclidean-neumann-finite-data-alias
+Path: docs/develop/theory/SCALAR_EUCLIDEAN_NEUMANN_FINITE_DATA_ALIAS.md
+Pinned source SHA256:
+  8b1c08f4fc464a084a7e3f9199f4ce83662adf11d5a8e4526e3a7788aa42fb08
+This canonical source contains §§1–19, 114812 bytes. A read-only exact git
+show saved canonical-theory-pinned.txt; lazy fetching and optional locks were
+disabled. Earlier audit comparison was 8b33d16d96088953a18f8bce39f53decf03b475a,
+through §16. Sibling single-current-finite-band-sharpness-prep/theory-append.txt
+prepares §§20–21 separately; no acceptance or ingestion of that suffix is
+assumed. This suffix uses §§22 onward provisionally and can be renumbered
+without waiting. Its PDE and probability proofs are included directly.
+
+Verified author-proof identities
+
+lipschitz-cgo-finite-rank-proof.txt:
+  654d89eb1e267283e9660915d9b77e7d47c4abf7d0a455726ff14a26145ce9ea
+lipschitz-boundary-rank-extension.txt:
+  43122d1cf68fd1a30c64f16fc6a0fe97f753d9fa4fd76d5fd5bfaceb1bf636f8
+lipschitz-domain-rank-extension.txt:
+  e304fa00e6233326a421b7ab89f1155eb42692006c0fd09fba00738509a2fc6b
+The first two hashes match the separate audit's input-hashes.json exactly.
+input-receipt.json records complete absolute paths, bytes and SHA256 values,
+including the two audits, primary PDFs, Pro response, and predecessor.
+
+Scope of existing approvals
+
+single-current-lipschitz-audit/audit.txt approves the first proof's fixed-collar
+smooth-domain theorem and compact-model transfer. Its proposed collar-free
+follow-up is explicitly outside that approval.
+single-current-lipschitz-full-audit/{result.json,audit.txt} independently approves
+the combined first two author proofs on smooth bounded connected domains,
+without collars, for secant/tangent physical rank and compact-model transfer.
+That audit expressly restricts its certification to smooth domains. It
+identifies Brown energy localization as the source-backed route beyond them.
+Neither existing audit is relabelled a Lipschitz-domain certification here.
+
+Independent verification of the final Lipschitz-domain reduction
+
+1. Exact preserved source: single-current-low-regularity-pro/
+   garcia-zhang-published.pdf, SHA256 recorded in input-receipt.json. Direct
+   PDF extraction saved brown-garcia-zhang-primary.txt. PDF page 18 sets the
+   appendix on Lipschitz domains with continuous uniformly elliptic gamma.
+   Page 19 Theorem 5.1 gives, for almost every boundary point, one sequence
+   f_N depending on the geometry and point, BEFORE the choice of gamma:
+   ||f_N||_Hs <= C N^{s-1/2}, 0<=s<=1, and
+   integral psi |grad u_N^gamma|^2 -> psi(x) for continuous psi.
+   This is not a theorem requiring C^1 gamma; the later normal-gradient
+   reconstruction in that appendix uses additional regularity separately.
+   Theorem 5.2 explicitly takes psi=gamma. ASS Proposition 6.5 cites this
+   input with journal numbering A.1 and reproduces it in (32)–(33).
+
+2. At s=1/2 the sequence is bounded in the Hilbert trace space; at s=0
+   it tends strongly to zero. Every weak cluster point has zero L2 trace,
+   giving weak convergence to zero in H^{1/2}. Compact full-trace DtN
+   differences therefore have vanishing paired values. The SAME f_N for
+   both backgrounds gives sigma_1(x)-sigma_2(x); the fixed-trace positive
+   Dirichlet derivative energy gives h(x). Thus the needed boundary
+   equality/vanishing holds for Lipschitz coefficients, with no normal
+   coordinate metric expansion. Continuity gives equality everywhere.
+
+3. A bounded Lipschitz domain has W^{1,infinity} extension; clamping and a
+   smooth external cutoff preserve positivity and make the extension one
+   far away. For zero-trace w, the distributional trace formula gives
+   grad(E_0 w)=E_0 grad w, so E_0 w is W^{1,infinity}. This avoids confusing
+   the trace kernel with closure of compact smooth functions in W^{1,infinity}.
+   Adding E_0(sigma_2-sigma_1) makes the extensions agree outside Omega;
+   positivity holds separately on the two sides. A tangent is zero extended.
+
+4. H^1 trace onto H^{1/2}, its bounded right inverse, weak energy quotient
+   coercivity and density L2_0 in H^{-1/2}_0 all hold for Lipschitz domains.
+   Boundary restrictions of the positive Lipschitz square roots and their
+   reciprocals multiply H^{1/2} boundedly by L2/H1 interpolation in charts.
+   Full-trace conjugation is done before quotienting constants, since the
+   multiplier need not preserve ordinary constants. Physical finite rank
+   equals Sobolev finite rank by density and finite-dimensional closure.
+
+5. For secants A=grad(phi_1-phi_2), B=|grad phi_1|^2-|grad phi_2|^2 vanish
+   outside Omega, and Q=div A+B may include a surface-supported term.
+   It is paired on a strictly larger smooth ball by a cutoff equal to one
+   near closure(Omega). The bounded coefficients act on H1 products through
+   their W^{1,1} structure. Exterior cancellation gives exactly the interior
+   energy-form difference, INCLUDING the surface term. There is no assertion
+   that arbitrary H^{-1} distributions act on arbitrary H1 products.
+
+6. Caro–Rogers Proposition 2.5 is applied on the larger ball, not on the
+   possibly nonsmooth original boundary. Its H1 solutions restrict to Omega.
+   Near-minimal whole-space remainder extensions provide the X bounds without
+   claiming to solve the equation outside that ball. The simultaneous phase,
+   Fourier-slice and zero-trace coercive endpoint arguments do not otherwise
+   use original boundary smoothness. Consequently replacing only the boundary
+   stage by Brown's theorem rigorously extends the author proof to Lipschitz
+   domains and, in particular, C^{1,1}. No smooth spectral cutoff enters.
+
+Checks of the assembled proof
+
+The null identities use z.z=0 and z.zbar=2 and give real/imaginary radius
+R+s^2/(4R). Haar two-frame marginals are taken for every fixed R before
+conditioning on the last direction. The shifted radial derivative lies
+between 1/2 and 1 eventually, so two adjacent dyadic versions of (19) control
+each shifted mean. Every constituent potential is averaged at every left,
+right and reflected phase. A summable dyadic subsequence and a countable
+rational-list intersection give one simultaneous radius sequence per list;
+no separate diagonal-pair limit or uncountable intersection is substituted.
+
+The tangent distribution is exactly
+  Delta psi+2 grad(phi).grad(psi)
+  = [q(phi+psi)-q(phi-psi)]/2, psi=h/(2 sigma).
+Auxiliary exp(2(phi+-psi)) are valid positive global Lipschitz inputs.
+The bilinear duality convention is covered by including reflected phases.
+Uniform compact cutoff/exponential multipliers follow from the symbol-weight
+ratio C(1+|k|)^2. Linear errors use X duality; the quadratic errors pair
+O(R^{1/2}) gradient bounds with O(R^{-1/2}) L2 bounds. The proof never assumes
+small H1 norm of each remainder. Q in H^{-1} gives L2 Fourier slices for
+almost every direction through the polar weight t^{n-1}/(1+t^2), n>=3.
+Finite-translate rigidity uses L2 autocorrelation, not Riemann–Lebesgue for Q.
+
+The physical NtD secant and tangent energy identities and inverse-derivative
+minus sign are displayed. The endpoint equations have positive coefficients
+and zero-trace unknowns, so their energy tests give the actual contradiction.
+
+For C2(O;W^{1,infinity}) parameter models, K's image is compact by continuity,
+not because bounded sets in W^{1,infinity} would be compact. The Neumann
+variational inverse is analytic in L-infinity; compact trace gives compact
+operator values and derivatives. Every normalized secant limit is a genuine
+secant or unit tangent, so its infinite rank has been proved individually.
+Strong finite orthogonal projections compress both sides uniformly on this
+compact family and preserve any fixed singular-value margin. Near-diagonal
+secant coordinates have dimension d+(d-1)+1=2d, giving the entropy bound.
+All recorder rows act on one physical response, in any dense finite L2_0
+exhaustion. Gaussian rank r+1 gives the inverse chi moment of order r;
+joint covariance inflation and deterministic shell nets give the linear
+tail for r=2d+1. No state-independent band or numerically effective margin
+is claimed. A separate C1 qualitative corollary uses full-space Gaussian
+laws and Harrach's criterion without claiming finite-band stability.
+
+Primary source and authorship receipt
+
+ASS arXiv:2612.13517v1 is the supplied newest primary (8 December 2026).
+Read directly: §1.4 p.4; Theorems 3.1/3.2 p.10; Proposition 6.5 pp.21–22;
+Proposition 6.7 pp.23–24; Theorem A.4 p.36. The exact stated limitation is
+infinite rank at W^{2,infinity}, not full-data Lipschitz uniqueness. Its
+random-input, row-count, compact-stability and finite-dimensional-sampling
+results receive explicit credit. No live newer-version or priority search
+is claimed in this preparation, whose sources are the authorized local inputs.
+Caro–Rogers arXiv:1411.8001v2, Theorem 1 p.2, Proposition 2.5 pp.8–9,
+equations (16)–(19) p.10 were extracted and read. Theorem 1's known Lipschitz
+full-data uniqueness is not claimed as new. Harrach arXiv:2612.09272v1,
+Lemma 1, Lemma 3, Theorem 1 and Corollary 1 retain their separate credits.
+Brown's concentration retains Brown–García–Zhang attribution.
+
+The Pro response preserved under single-current-low-regularity-pro identified
+the simultaneous-distributional gap and the accessible-sign limitation of a
+naive localized-potentials proof. It is not credited as proving this theorem.
+The solution uses the separate author proof and independent audits, with the
+final domain reduction verified here. Existing manuscript authorship is to be
+preserved by the owner; no new byline is invented. Proof-receipt preparation
+and existing independent review are not conflated.
+
+Delivery and cleanup
+
+theory-append.txt is self-contained and prepared only. requests-supplement.txt
+and requests-targets.json give exact PROVISIONAL source/claim bindings for an
+owner-authorized supplement to existing Requests #1994, with revision/atom IDs
+unset until the actual writer supplies them. They preserve prior targets.
+No repository writes, Lean, builds, worktrees, remotes, Oracle or delegation
+occurred. Unique deliverables, primary text extracts and pinned evidence are
+retained in this persistent directory and copied by this worker to its runner
+attempt directory. No worktree or disposable build/download tree was created;
+no cleanup is owed outside these retained delivery/evidence files.

@@ -1,0 +1,30 @@
+**Corollary 23.2 (Transferred Gaussian confidence law).** Fix an adequate $m$, set $\nu=2d$, $r=\nu+1$, $k=r+1$, and $s=\min_A s_k(B_A)>0$. In an orthonormal basis of $H_m$, draw $f=Qx$ with $x\sim N(0,I_m)$ and a fixed positive-definite covariance square root $Q$, and independently draw all entries of $G\in\mathbb R^{r\times m}$ as independent standard Gaussians. There is a finite model-dependent constant $C$ such that
+
+$$
+\mathbb P\{b(f,G)\le\varepsilon\}\le C\varepsilon\quad(0<\varepsilon\le1/2).
+$$
+
+Consequently $c_\xi=\min\{1/2,\xi/\max(1,C)\}$ gives both bounds of Theorem 23.1 with $b=c_\xi$, simultaneously, with probability at least $1-\xi$.
+
+Proof. This is the same finite-dimensional probability argument as §18; we include the dependence needed here. Write $q_-=s_{\min}(Q)$, $\beta=\max(1,\|Q\|)$, $D=(r+1)m$, and
+
+$$
+C_* = \frac{(sq_-)^{-r}}{2^{r/2}\Gamma(r/2+1)}
+\,2^{-r/2}\frac{\Gamma((k-r)/2)}{\Gamma(k/2)}.
+$$
+
+For fixed $A$, $\|B_AQx\|$ dominates $sq_-\chi_k$, and $\mathbb E\chi_k^{-r}=2^{-r/2}\Gamma((k-r)/2)/\Gamma(k/2)<\infty$. Conditional on this one current, $GB_AQx$ has law $\|B_AQx\|Z_r$. The maximum Gaussian density times ball volume gives
+
+$$
+\mathbb P\{\|GB_AQx\|\le t\}\le C_*t^r.
+$$
+
+Stack $z=(x,\operatorname{vec}G)$, $W=\|z\|$. The exact density identity $e^{W^2/4}d\gamma_{I_D}=2^{D/2}d\gamma_{2I_D}$ inflates both independent Gaussian factors, multiplying their product by two in law. Thus the weighted small-ball bound is $2^{D/2}C_*(t/2)^r$. On $W\le1$ and on $2^{j-1}<W\le2^j$ the operator Lipschitz constant of $A\mapsto GB_AQx$ is at most $\beta4^j$. Deterministic family nets of mesh $\varepsilon/(\beta4^j)$ have at most $M\beta^\nu4^{j\nu}\varepsilon^{-\nu}$ members, and a failing family member has a net representative of value at most $2\varepsilon$. The weighted bound on shell $j\ge1$ contributes the extra factor $e^{-4^{j-2}}$. Hence one may take
+
+$$
+C=M\beta^\nu C_*\left[2^r+2^{D/2}
+\sum_{j\ge1}4^{j\nu}e^{-4^{j-2}}\right]<\infty.
+$$
+
+The union bound gives exponent $r-\nu=1$. No independence between parameter-pair events, or between a shell and its small-ball event, is used. Letting $\varepsilon\downarrow0$ also proves the almost-sure positivity used above. The bandwidth, entropy bound, singular margin and constants depend on the fixed compact model and are chosen before sampling. Rank alone does not evaluate them numerically. $\square$
+
