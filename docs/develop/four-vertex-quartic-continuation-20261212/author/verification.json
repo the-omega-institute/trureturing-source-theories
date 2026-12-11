@@ -1,0 +1,119 @@
+{
+  "status": "all exact assertions passed",
+  "pin": "a36fdd760dba9458bbd39c3771ded76fbad61d3f",
+  "observed_checkout_head": "a50b6437e6fb48e4fd22225e85ed7179a0bf349a",
+  "focus": {
+    "priority": 4,
+    "direction": "凸分析、对偶与最优输运",
+    "original": "真实四顶点正权端口、非负状态、零净注入。求未知截距及二次漂移下 δ/T³→c∈[0,∞] 的因果极小极大风险，备择在私有随机种子前固定。分别保固定、收缩与宽质量窗。",
+    "next_decisive_lemma": "复用已核独立加性漂移的有限时设计和实际弱模，区分质量耦合的原模型。在正性约束下求活跃端点与达到弦，给有限 T 对偶证书。对于随机因果探测，构造种子前可选的共同最不利分布或实际策略严格改良；有相同无噪读出时同步检查对手能否用合法增量耦合噪声。",
+    "downstream_proof": "同一弱模进入零净质量可控 Gramian、对偶风险和网格极限，求风险与能量能否互相确定。在同一正权 Kron 纤维追 √(ε log(1/ε)) 两边及首项，再把实际正质量恢复序列送进边界 PDE 反问题。",
+    "acceptance": "给物理可行的极小极大上下界及网格一致余项。若存在精度与能量的分离，保持端口、约束及参数区间，给可达实例。"
+  },
+  "sources": [
+    {
+      "path": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md",
+      "sha256": "ecbe6350a811aebee89cb9abf7c34f164fd1b29f26fe7d1f0eaed999bb13ac71",
+      "pinned_object_match": true
+    },
+    {
+      "path": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION.md",
+      "sha256": "c86fdb74a2fb715d17c34e9eb18ffcfae5b60491ad16a1016f1413ce62d3bdd4",
+      "pinned_object_match": true
+    },
+    {
+      "path": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/VANISHING_CENTER_MASS_STAR_TRANSPORT.md",
+      "sha256": "eb3773b7cbe6dca9103b22d2fdd8950ffe830981562557b856ff0ef2229a3661",
+      "pinned_object_match": true
+    },
+    {
+      "path": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/four-vertex-exact-positivity-face-20261211/author/proof.txt",
+      "sha256": "a72b0bfb265cdd27f366012ae86650c8d967120f864e8b608fdacff86cee8af9",
+      "pinned_object_match": true
+    },
+    {
+      "path": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/four-vertex-exact-positivity-face-20261211/audit.txt",
+      "sha256": "552baf2284e8b260a736f9515f4f3571f11cfd1b165d56c0845e5add8f966977",
+      "pinned_object_match": true
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/crossdomain-next-dec11/heat/proof.txt",
+      "sha256": "a72b0bfb265cdd27f366012ae86650c8d967120f864e8b608fdacff86cee8af9"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-original-wave-dec11/kron-centered-transport/proof.txt",
+      "sha256": "842db0b44369b882e623596a34ef0bef9a90bf80dd950e911c81b1b10b8b3d18"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-original-wave-dec11/delivery-kron-cubic/manuscript.txt",
+      "sha256": "329daa48999e554982a23dcdd916a6f9866e2540702823ef1c0cf5773bfe98a7"
+    }
+  ],
+  "determinant": "-2093347843/131072",
+  "zref": [
+    "224231427/669871309760000",
+    "119399219197/2009613929280000",
+    "-224231427/669871309760000",
+    "-84609066084987/54875857695539200"
+  ],
+  "B0": "2009552547934699/2009613929280000",
+  "c_slope": "104857600/2093347843",
+  "k4": "-4456982046460854859959799/17262452207687313653760000",
+  "quartic_saturation_threshold": "4456982046460854859959799/4419187765167952295362560000",
+  "T_correction": "4456982046460854859959799/11027928800614265764026777600",
+  "h41": "1146391813892147697399799/1726245220768731365376",
+  "h43": "-3269107463694429/274379288477696",
+  "r4": "-3448531492259069961/71926884198697140224",
+  "s4": "10345594476777209883/71926884198697140224",
+  "comparison_C": "1146391813892147697399799/212113912588838895616",
+  "comparison_C_candidates": [
+    "1974039372034324488039799/8631121558407446177775616",
+    "3448531492259069961/35962122685395238912",
+    "1146391813892147697399799/212113912588838895616",
+    "3448531492259069961/35962122685395238912"
+  ],
+  "mixed_gap_gamma0": "22351293003317541/200324514789859609280000",
+  "components": [
+    {
+      "pair": "++",
+      "a1": "-12346654699/100480696464",
+      "a3": "3276800/2093347843",
+      "bound": "(100663296000000*c + 2009552547934699)/2009613929280000",
+      "endpoint_gaps": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "pair": "+-",
+      "a1": "-12346654699/100480696464",
+      "a3": "3276800/2093347843",
+      "bound": "(100663296000000*c + 1339705814174699)/2009613929280000",
+      "endpoint_gaps": [
+        "2093271043/6280043529",
+        "2093271043/6280043529"
+      ]
+    },
+    {
+      "pair": "-+",
+      "a1": "50425692175/100471554192",
+      "a3": "-4849664/2093157379",
+      "bound": "(5959267123200*c + 53589755728487)/80377243353600",
+      "endpoint_gaps": [
+        "350439938792409386101349/1051609556253404039280000",
+        "350437409633568425421413/1051609556253404039280000"
+      ]
+    },
+    {
+      "pair": "--",
+      "a1": "-1146675197/12560068626",
+      "a3": "3145728/2093344771",
+      "bound": "(12079595520000*c + 251193671835197)/251201372520000",
+      "endpoint_gaps": [
+        "22351293003317541/200324514789859609280000",
+        "437413134502873091/1402271603529017264960000"
+      ]
+    }
+  ],
+  "scope": "exact rational premises and polynomial first variations; analytic proof in proof.txt; no heat root numerics, Lean, independent audit or external writes"
+}

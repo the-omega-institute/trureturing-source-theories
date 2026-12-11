@@ -1,0 +1,228 @@
+{
+  "schema": "four-vertex-quartic-publication-preparation-v1",
+  "status": "prepared_for_owner_decision",
+  "verdict": "approve",
+  "acceptance_decision": "owner_only",
+  "publication_performed": false,
+  "theory_repository": "the-omega-institute/trureturing-source-theories",
+  "theory_pin": "1cfb207a24cbc172890aef5009f46c164ccecaff",
+  "shared_checkout": "/Users/macstudio/omega/trureturing-source-theories",
+  "source_edit": {
+    "mode": "append_bytes_at_EOF_only",
+    "target": "docs/develop/theory/FOUR_VERTEX_BOUNDARY_CONTROL_MASS_WINDOWS.md",
+    "after_section": 22,
+    "sections_added": [
+      23,
+      24,
+      25,
+      26
+    ],
+    "suffix_artifact": "theory-append.md",
+    "expected_prior_bytes": 91246,
+    "expected_prior_sha256": "6a626a77e6a63d0d048c3bdacb0709dc9037aeef289f6f05bb0f53172dde69b8",
+    "prior_prefix_unchanged": true,
+    "virtual_result": {
+      "bytes": 114522,
+      "sha256": "f8e03214998460552da4254e570f830d87e7cdd3e87b15c518f125d53482ac0a"
+    },
+    "capacity": {
+      "prior_lines": 1786,
+      "append_lines": 503,
+      "total_lines": 2289,
+      "hard_limit": 5000,
+      "rule": "scripts/theory_capacity.py at immutable pin"
+    },
+    "prior_atoms_metadata_authorship_and_licenses": "untouched; no ledger writer or ingestion invoked"
+  },
+  "supporting_artifact_targets": [
+    {
+      "artifact": "audit.txt",
+      "proposed_target": "docs/develop/four-vertex-quartic-continuation-20261212/audit.txt",
+      "bytes": 15063,
+      "sha256": "23761fe0a12b887a9d269b060df05c1ea3638dd49fbf973459b7a93a8a4ae380"
+    },
+    {
+      "artifact": "replay.py",
+      "proposed_target": "docs/develop/four-vertex-quartic-continuation-20261212/replay.py",
+      "bytes": 7986,
+      "sha256": "f65b7ac70548b30138b576e1ffe0eabc6a2fa43e39ad01efc98fbd87ee7e468d"
+    }
+  ],
+  "artifact_manifest": {
+    "theory-append.md": {
+      "bytes": 23276,
+      "sha256": "e7a0a6704bd4402319d0048d94611885f20d8a3db3318bb546bb5a6e1c9d5a18"
+    },
+    "audit.txt": {
+      "bytes": 15063,
+      "sha256": "23761fe0a12b887a9d269b060df05c1ea3638dd49fbf973459b7a93a8a4ae380"
+    },
+    "replay.py": {
+      "bytes": 7986,
+      "sha256": "f65b7ac70548b30138b576e1ffe0eabc6a2fa43e39ad01efc98fbd87ee7e468d"
+    }
+  },
+  "mathematical_audit": {
+    "new_extension": "PASS",
+    "scope": [
+      "literal five-jet tangent chart",
+      "continuum five-contact IFT and alternation",
+      "exact dual target coefficients and all calibration moments",
+      "full finite-dimensional O(T) residual estimate",
+      "native spatial/gain and reflected-label reserves"
+    ],
+    "antecedent_results": "adopted from existing independent audit; necessary rational premises independently replayed",
+    "known_plus_finite_time": "for every compact interval J contained in (d_*, d4), some T0(J)>0 gives exact R_N^+=R_infty^+=r5 for N>=5 at delta=d*T^4, uniformly d in J and arbitrary m0(T) in [0,1]; minimum hard cap five",
+    "unknown_label_finite_time": "same only for compact intervals J contained in (d_mix, d4)",
+    "leading_only_closed_intervals": {
+      "known_plus": "[d_*, d4]",
+      "unknown_label": "[d_mix, d4]"
+    },
+    "exact_risk": "physical analytic contact-chord half-target gap divided by sqrt(14), equivalently (25.9)",
+    "leading_starred_risk": "B0 + a1*(abs(k4)-256*d)/(2*h)",
+    "d_star": "2303346771004751875/2326091195337374957568",
+    "d_mix": "978065891619201654407756279343629/974323309218809362503318141665280000",
+    "d4": "4456982046460854859959799/4419187765167952295362560000",
+    "threshold_order": "0 < d_* < d_mix < d4",
+    "quantifiers": "all complete physical parameters, labels and entire bounded Borel error curves fixed before independent private seed; arbitrary Borel causal policies, repeats and stopping; upper bounds on [0,1], lower constructions at mass one",
+    "not_approved": [
+      "finite-time equality at d_*, d_mix or d4",
+      "unknown-label exact equality on (d_*,d_mix]",
+      "known-minus equality",
+      "five-read whole-record equality at delta=0",
+      "numerical certified horizon",
+      "Lean/kernel verification",
+      "unrestricted parameter-varying uniformity"
+    ],
+    "prior_method_attribution": "FOUR_VERTEX_BOUNDARY_CONTROL_MASS_WINDOWS §§5,9 already prove rank-four prior method for q=sqrt(3)/512, epsilon0=epsilon1=10^-6; this application uses q=sqrt(3)/1024 and epsilon0=rho=1/20, epsilon1=1/10000",
+    "priors_exposed": true,
+    "mathematical_repairs_required": []
+  },
+  "inputs": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/four-vertex-finite-quartic/proof.txt",
+      "bytes": 8620,
+      "sha256": "838225e95d79ca655278f0ef93ba4c01c07645319ca1eb259516201d293bc927",
+      "role": "new candidate"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/four-vertex-mass-windows/proof.txt",
+      "bytes": 29583,
+      "sha256": "7134cf4de797197e7f9905f3b266b6fdba00bcbca677ce0d23ef0fca49d68ce6",
+      "role": "approved antecedent author proof"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/four-vertex-mass-windows-audit/audit.txt",
+      "bytes": 31549,
+      "sha256": "8d95a6d125413fe925911317690bbaba654d0540e17453feaf20047fb10240e9",
+      "role": "antecedent independent audit",
+      "audited_pin": "a36fdd760dba9458bbd39c3771ded76fbad61d3f"
+    }
+  ],
+  "validation": {
+    "replay_default": {
+      "command": "python3 -B replay.py",
+      "exit_code": 0
+    },
+    "replay_sources": {
+      "command": "python3 -B replay.py --source-root /Users/macstudio/omega/trureturing-source-theories",
+      "exit_code": 0
+    },
+    "environment": {
+      "python_dependency": "SymPy 1.14.0"
+    },
+    "exact_receipt": {
+      "arithmetic": "PASS",
+      "det_A5": "-1146391813892147697399799/108086391056891904",
+      "beta": [
+        "0",
+        "0",
+        "0",
+        "-732750788174213545984/1146391813892147697399799",
+        "-212113912588838895616/1146391813892147697399799"
+      ],
+      "u_star": "24914603/3525946030000",
+      "u_mix": "67053879009952623/36922578647848898470000",
+      "d_star": "2303346771004751875/2326091195337374957568",
+      "d_mix": "978065891619201654407756279343629/974323309218809362503318141665280000",
+      "d4": "4456982046460854859959799/4419187765167952295362560000",
+      "r_prime": "573164707946037315623963/1146391813892147697399799",
+      "quartic_weights": [
+        "16",
+        "-32",
+        "32",
+        "-32",
+        "16"
+      ],
+      "gamma0": "22351293003317541/200324514789859609280000",
+      "source": {
+        "pin": "1cfb207a24cbc172890aef5009f46c164ccecaff",
+        "sha256": {
+          "docs/develop/theory/FOUR_VERTEX_BOUNDARY_CONTROL_MASS_WINDOWS.md": "6a626a77e6a63d0d048c3bdacb0709dc9037aeef289f6f05bb0f53172dde69b8",
+          "docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md": "ecbe6350a811aebee89cb9abf7c34f164fd1b29f26fe7d1f0eaed999bb13ac71",
+          "docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION.md": "c86fdb74a2fb715d17c34e9eb18ffcfae5b60491ad16a1016f1413ce62d3bdd4",
+          "docs/develop/four-vertex-exact-positivity-face-20261211/author/proof.txt": "a72b0bfb265cdd27f366012ae86650c8d967120f864e8b608fdacff86cee8af9",
+          "docs/develop/four-vertex-exact-positivity-face-20261211/audit.txt": "552baf2284e8b260a736f9515f4f3571f11cfd1b165d56c0845e5add8f966977",
+          "scripts/theory_capacity.py": "7a39074f363b1b5cc72158d668a7206e3b0cf18ea026fb7cea80924a4b676442"
+        },
+        "prior_bytes": 91246,
+        "prior_lines": 1786,
+        "append_bytes": 23276,
+        "append_lines": 503,
+        "virtual_lines": 2289,
+        "capacity": 5000,
+        "prior_prefix_unchanged": true
+      }
+    },
+    "antecedent_pin_equivalence": {
+      "old": "a36fdd760dba9458bbd39c3771ded76fbad61d3f",
+      "current": "1cfb207a24cbc172890aef5009f46c164ccecaff",
+      "five_mathematical_prior_blobs_identical": true
+    },
+    "scoped_git_diff_exit_code": 0,
+    "source_publication_ingest": "not run; owner publication stage",
+    "analytic_proofs": "in theory-append.md and audit.txt; arithmetic replay alone does not verify IFT or statistics"
+  },
+  "requests": {
+    "thread": "https://github.com/the-omega-institute/trureturing-requests/issues/1246",
+    "observed_state": "OPEN",
+    "cited_by": "https://github.com/the-omega-institute/trureturing-source-theories/pull/1224",
+    "action": "owner may extend this existing thread; no external post made",
+    "targets": [
+      {
+        "statement": "Theorem 23.1",
+        "equations": "(23.2)-(23.3)",
+        "scope": "uniform singular four-read continuation, exact K and randomized/stopped pre-seed cap-three gap; known plus/unknown; arbitrary m0(T)"
+      },
+      {
+        "statement": "Theorem 24.1",
+        "equations": "(24.1) and native W4 LP",
+        "scope": "quartic face obstruction, explicit d4 and saturation including equality in leading LP; fixed-mass general LP limit and leading cap budgets"
+      },
+      {
+        "statement": "Proposition 24.2",
+        "equations": "(24.2)-(24.4)",
+        "scope": "native deficit, five-read upper and full pre-seed cap-four lower, uniformly 0<=d<=d4 and arbitrary mass windows; at d=0 separation only"
+      },
+      {
+        "statement": "Theorem 25.1",
+        "equations": "(25.1)-(25.9)",
+        "scope": "exact five-contact finite-time equality and minimum cap five on compact known-plus (d_*,d4) and unknown (d_mix,d4) windows; leading formulas only at endpoints"
+      }
+    ],
+    "existing_formal_coverage_claimed": false
+  },
+  "operational": {
+    "writes_confined_to": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/rh-continuation-dec12-four-vertex-quartic-prep-01a1da1d/attempt-1",
+    "shared_changes": false,
+    "git_mutation": false,
+    "publishing": false,
+    "worktree_created": false,
+    "lean_run": false,
+    "pro_used": false,
+    "further_delegation": false,
+    "temporary_materials": "none created beyond requested artifacts and atomic envelope/sentinel staging",
+    "cleanup": "no worktree, download, build or staging tree to remove; preserve requested outputs in runner carrier",
+    "host_owns_terminal_process": true
+  }
+}

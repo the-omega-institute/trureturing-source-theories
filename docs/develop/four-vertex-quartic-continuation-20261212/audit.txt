@@ -1,0 +1,282 @@
+INDEPENDENT ADVISORY AUDIT AND APPEND PREPARATION — 12 December 2026
+
+VERDICT: APPROVE, with exactly the candidate's label and interior-window
+scope. The new five-contact extension passes. No mathematical repair is
+needed. The prepared append includes it as Theorem 25.1, together with
+the already independently approved antecedent results in §§23–24.
+This is advice to the owner, not acceptance, publication, Lean/kernel
+verification, or a certified numerical horizon. Repository priors were
+exposed. No Pro or further delegation was used.
+
+1. Inputs and audit boundary
+
+Immutable Theory source: 1cfb207a24cbc172890aef5009f46c164ccecaff in
+/Users/macstudio/omega/trureturing-source-theories (shared, read-only).
+Candidate input under continuation-dec12/four-vertex-finite-quartic:
+ proof.txt: 8620 bytes,
+ SHA-256 838225e95d79ca655278f0ef93ba4c01c07645319ca1eb259516201d293bc927.
+Antecedent input under continuation-dec12/four-vertex-mass-windows:
+ proof.txt: 29583 bytes,
+ SHA-256 7134cf4de797197e7f9905f3b266b6fdba00bcbca677ce0d23ef0fca49d68ce6.
+Existing independent audit under four-vertex-mass-windows-audit:
+ audit.txt: 31549 bytes,
+ SHA-256 8d95a6d125413fe925911317690bbaba654d0540e17453feaf20047fb10240e9.
+These directories are siblings in
+/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/
+dec11-original-frontiers/continuation-dec12/.
+
+I adopt that audit's approved four-read singular continuation, quartic
+LP identification, explicit threshold and pre-seed cap-four comparison.
+The independent mathematical audit here concerns the NEW five-jet chart,
+exact contacts and dual, full-space O(T) estimate, and physical/label
+reserves. The replay also recalculates the antecedent rational premises
+needed by the append; this does not claim a second independent audit of
+the entire statistical or metric-lift proof.
+
+The five mathematical prior files checked at the requested current pin
+are byte-identical to the same files at the antecedent audit's pin
+a36fdd760dba9458bbd39c3771ded76fbad61d3f. These are the three volumes
+FOUR_VERTEX_BOUNDARY_CONTROL_MASS_WINDOWS,
+ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION, PASSIVE_METRIC_GRAPH_DIFFUSION,
+and the #1224 archived author proof and independent audit. Exact current
+hashes, also covering the native capacity script, are in the replay and
+publication envelope. Git reads used explicit pins, GIT_NO_LAZY_FETCH=1
+and GIT_OPTIONAL_LOCKS=0; no checkout switch or Git mutation occurred.
+
+2. Exact physical chart and reserves
+
+All targets/risks in this discussion are in starred units sqrt(14).
+The actual plus Laplacian is the rational matrix (18.1), not a fitted
+exponential. Form b_j=e0^t(-L)^j/j!. The five tangent columns are
+k0-k3, k2-k3, 1,t,t² in the coordinate order
+(z0,z2,D0,D1,D2), with low temperature e1 and high temperature
+(z0,0,z2,1-z0-z2), both of mass one.
+
+Independently from these literal rows I obtain
+ det A5 = -1146391813892147697399799/108086391056891904 != 0.
+Solving the first FOUR zero-jet equations with D1=epsilon-u reproduces
+all four affine formulas in candidate step 1 exactly. Their fourth jet
+is k4+h*u, h=h41>0, and their target half-gap is B0+a1*u/2.
+The enlarged chart is therefore legitimate; it is not an extra nuisance
+direction absent from the native model.
+
+The first high spatial coordinate reaches zero exactly at
+ u_* = 24914603/3525946030000 = 0.000007066076107807016... .
+Both other used high coordinates remain strictly positive at u=0,u_*.
+At both endpoints |D0|<1/20 and |D2|<1/10; affinity proves all those
+inequalities throughout. Further 0<u_*<epsilon=1/10000.
+The lift alpha0^{H,L}=1/40 +/- D0/2,
+alpha1^{H,L}=epsilon/2 +/- (epsilon-u)/2,
+alpha2^{H,L}=+/-D2/2 therefore respects each ENDPOINT'S mass-coupled
+gain bounds. For 0<u<=u_* all gains have strict slack. For 0<u<u_*
+all three used high coordinates do too. The fixed zero spatial
+coordinates and exact masses are not perturbed by this chart.
+
+Direct calculation verifies
+ d_* = (|k4|-h*u_*)/256
+      =2303346771004751875/2326091195337374957568
+      =0.0009902220410024276...,
+ u_mix =2*gamma0/(-a1)
+       =67053879009952623/36922578647848898470000
+       =0.000001816067064261211...,
+ d_mix =978065891619201654407756279343629/
+        974323309218809362503318141665280000
+       =0.0010038412120134876...,
+ d4 =0.001008552313977423... .
+Thus 0<d_*<d_mix<d4 and 0<u_mix<u_*<epsilon. All these
+comparisons were exact rational comparisons, not decimal evidence.
+For compact J inside (d_*,d4), u(d) stays a positive distance from
+both 0 and u_*; it therefore supplies UNIFORM physical reserves.
+
+The global leading upper bound is also checked, rather than inferred
+from a feasible chord: the literal-row native identities (31) and their
+four coefficient ratios give C_F=h/(-a1). On the lower-four-jet kernel
+this bounds every ++ half-target by
+ B0-(|k4|-256d)/(2C_F) = B0+a1*u(d)/2.
+The constructed pair attains it. This proves the leading formula on
+the closed interval [d_*,d4] in the plus problem. It does not prove
+finite-time attainment at either endpoint.
+
+3. Analytic contacts and alternation
+
+Invert A5 to define Htilde_j with lower-five-jet vectors e_j. Hence
+Htilde_j=t^j+O(t^5), and the first three are exactly 1,t,t². The unique
+affine zero-five-jet signal g_base exists even if it is nonphysical.
+Since g_base=O(t^5), g_base(Ts)/(2dT^4) extends smoothly to zero at
+T=0 in every fixed C^k norm, uniformly for d in a compact J as above.
+So do T^{-j}Htilde_j(Ts). There is no hidden division by a vanishing d.
+
+At T=0 the contact polynomial is
+ -C4(2s-1)=-128s^4+256s^3-160s²+32s-1,
+at nodes 0,(1-1/sqrt(2))/2,1/2,(1+1/sqrt(2))/2,1.
+I check its five values (-1,1,-1,1,-1), its three zero interior
+derivatives, and interior second derivatives (-128,64,-128).
+The five value/coefficient equations form a Vandermonde; their node
+block vanishes. The derivative/node block is the stated diagonal.
+The resulting eight-by-eight determinant is 256 sqrt(2), nonzero.
+
+The IFT thus produces unique nearby contact coefficients and nodes,
+smooth in T,d and uniformly O(T) from these limits on each compact J.
+This is more than finite-node feasibility: uniform C² control makes
+the derivative nonzero outside three small neighborhoods and strictly
+monotone inside each. Its only interior zeros are the prescribed
+three stationary points. Together with endpoint/contact values this
+proves the entire norm is exactly one.
+
+For g_T=g_base+2d sum T^{4-j}q_j Htilde_j the native jet vector tends
+uniformly to (0,0,0,0,-256d), with O(T) error. Bounded inversion of A5
+gives the O(T) native perturbation of the explicitly reserved pair.
+The two actual entire errors -g_T/2,+g_T/2 are analytic, bounded by
+delta=dT^4 and fixed before the seed. Their complete records coincide.
+This gives the target half-gap lower bound against whole-record
+access and every private randomized causal procedure, including
+repeats and stopping; no distribution over post-seed interpolants is
+being substituted for the adversary.
+
+4. Exact dual, signs and the full-space O(T) estimate
+
+Independently multiplying (-5,-1,0,0,0) by A5^{-1} gives
+ (0,0,0,beta3,beta4), with
+ beta3=-732750788174213545984/1146391813892147697399799,
+ beta4=-212113912588838895616/1146391813892147697399799.
+These equal a3-a1*h43/h and a1/h, respectively, exactly.
+In particular beta4<0. The leading-coefficient extraction weights at
+the five quartic extrema are exactly (16,-32,32,-32,16), absolute
+sum 128. It follows that the exact tangent-representation weights obey
+ T^4 nu -> beta4*(16,-32,32,-32,16).
+Their nonzero signs are (-,+,-,+,-), exactly the five contact signs,
+and ||nu||_1=O(T^-4) uniformly on J.
+
+Crucially the residual vanishes on ALL three calibration directions,
+not merely on the original offset/quadratic pair. The moments at
+1,t,t² vanish exactly. The two spatial tangent directions make the
+residual coefficients at vertices 0,2,3 exactly equal. For any full
+native parameter row v, the signal after subtracting
+sum_{j=0}^4 ell_j(v)Htilde_j is O(t^5)||v||. Integration against nu
+therefore contributes at most C T^5||nu||_1||v||=O(T)||v||.
+This proves the required O(T) estimate in the FULL finite-dimensional
+dual, not just on the five-dimensional affine face.
+
+Thus the residual spatial row is (r_T,s_T,r_T,r_T), with
+ r_T -> r'=r-a1*r4/h
+ =573164707946037315623963/1146391813892147697399799
+ =0.49997278504638776...>0.
+Also |a1*r4/h|<1/1000 exactly. In fact s_T=-3r_T exactly because
+sum nu=0 and the target kills spatial constants. For small T the
+exact residual range over every mass window is [s_T,r_T]. The
+constructed high and low endpoints attain these supports at mass one.
+
+The affine plus estimator has exact starred radius
+ delta||nu||_1+(r_T-s_T)/2.
+Contact signs make this equal to (2-5(z_T)0-(z_T)2)/2, the physical
+chord's target half-gap. For an explicit native dual, high multipliers
+are r_T on m<=1 and r_T-s_T on p1>=0; low multipliers are -s_T on
+m<=1 and r_T-s_T on each pj>=0, j=0,2,3. These are positive, active,
+and expand to the residual and its negative. Calibration multipliers
+are zero. This independently verifies the full support argument and
+exact finite-time equality for known plus.
+
+5. Unknown labels and the narrower window
+
+I re-evaluate the four ordered native component supports from their
+literal spatial rows after reflection, retaining positivity in each
+original chart. Each support is the largest spatial coefficient plus
+epsilon times the positive part of its slope coefficient. Their
+positive supports occur at mass one. This reproduces all four rational
+antecedent bounds (23) and the exact uniform gap
+ gamma0=22351293003317541/200324514789859609280000.
+It also independently verifies the given formula for u_mix.
+
+At five perturbed, uniformly separated ages any compatible physical
+contrast has ell_j=O(T^{4-j}), j<4, by interpolation and a uniform
+fifth-order remainder on the compact full native sets. Applying the
+three non-plus component duals at c=0 gives half-gap at most
+B0-gamma0+O(T), uniformly in the mass window. The attained plus
+half-gap is B0+a1*u/2+O(T). On a compact J inside (d_mix,d4),
+gamma0-(-a1)u/2 has a strictly positive minimum. Hence every competing
+component is strictly smaller at finite T. The compatible-target
+midpoint over BOTH compact native sets gives a Borel estimator and
+the same exact radius. The plus affine estimator is not asserted to
+work for the label union.
+
+At u=u_mix only a nonnegative leading gap follows from this bound;
+its O(T) sign is uncontrolled. Therefore exact finite-time equality
+at d_mix is NOT approved. Likewise u=0 loses a slope margin and
+u=u_* loses a temperature margin. Compact interior windows, exactly
+as stated by the candidate, are essential to the proof.
+
+The cap-four lower bound supplied by the approved antecedent is
+sqrt(14) R4>=B0-C sqrt(T), for all delta>=0, with two input laws fixed
+before the seed and mass one. On each applicable compact J the plus
+radius is W4(d)+O(T) and B0-W4(d) has a positive minimum. This proves
+the exact minimum cap is five. For unknown label this consequence
+is restricted to its narrower J; the candidate's step 4 is read with
+the label qualification in its opening theorem, not as an extension
+of unknown-label equality to (d_*,d_mix].
+
+6. Append fidelity, attribution and exact targets
+
+theory-append.md is one suffix for the existing
+docs/develop/theory/FOUR_VERTEX_BOUNDARY_CONTROL_MASS_WINDOWS.md,
+starting with §23 after its existing §22 and append anchor, and ending
+with the same append anchor. No existing heading, numbering, source
+metadata, atom, authorship or source license was rewritten.
+
+§23 includes the approved uniform T,c continuation and exact K, with
+the cT remainder retained; §24 includes the explicit threshold INCLUDING
+leading equality, the native deficit, and the pre-seed cap-four gap;
+§25 includes the audited five-read extension. General LP leading
+statements use a fixed mass interval. Uniform finite-time statements
+allow arbitrary m0(T), including oscillating or collapsed windows.
+The explicit mass-one five-read branch additionally has a mass-independent
+leading formula on its stated closed interval, as the candidate says.
+No finite-time endpoint, zero-error five-read optimality, known-minus
+version, or new changing-parameter uniformity is inferred.
+
+The earlier rank-four Gaussian innovation/conditional-fibre/cutoff-shell
+method is explicitly attributed to this volume §§5 and 9 for the
+DISTINCT fixture q=sqrt(3)/512, epsilon0=epsilon1=10^-6. Its numerical
+quartic formulas are not imported. The new contribution includes its
+present-fixture application and explicit deficit, not invention of
+that rank-four adaptive comparison method.
+
+Read-only GitHub API reads confirm Theory PR #1224 cites Requests #1246,
+which is currently OPEN. The prepared owner-only publication envelope
+targets the SAME thread and names exactly:
+ Theorem 23.1: (23.2)–(23.3), singular continuation, K and cap three;
+ Theorem 24.1: (24.1), native quartic LP and saturation/leading budgets;
+ Proposition 24.2: (24.2)–(24.4), deficit and full pre-seed cap-four gap;
+ Theorem 25.1: (25.1)–(25.9), exact five-contact interior windows and
+              their known-plus/unknown-label distinction.
+This proposes extending the request's formalization targets. It does
+not claim that the reserve-limited original request already proves or
+covers them. No comment, issue, PR or other external message was sent.
+
+The current manuscript is 91,246 bytes and 1,786 lines, SHA-256
+6a626a77e6a63d0d048c3bdacb0709dc9037aeef289f6f05bb0f53172dde69b8.
+The suffix is 23,276 bytes and 503 lines. Virtual concatenation preserves
+all 91,246 prior bytes exactly and totals 2,289 lines, within the native
+5,000-line limit (using the script's newline/count rule). The prior
+empty heading stays empty because the suffix starts with a new heading.
+No ingestion or atom readback was run: this is a read-only preparation,
+not a claim of publication-stage acceptance.
+
+7. Replay and operational completion
+
+python3 -B replay.py passed natively with SymPy 1.14.0, exit 0.
+python3 -B replay.py --source-root
+ /Users/macstudio/omega/trureturing-source-theories
+also passed, exit 0, checking six exact current-pinned file bodies,
+the old manuscript prefix, anchors and virtual line capacity.
+The replay writes no file, reads no input in its default arithmetic
+mode, and needs neither network, numerical optimizer nor heat-root fit.
+It checks rational/polynomial premises; the analytic proof above and
+the adopted antecedent audit carry continuum and statistical claims.
+
+Only this attempt directory contains new worker outputs: audit.txt,
+theory-append.md, replay.py and publication-envelope.json, plus the
+runner-required result.json and completion.sentinel. No worktree,
+build, shared-file edit or publication was made. No temporary source
+copy, downloaded package or regenerable staging tree was created, so
+none needs reclamation. The host owns the attempt carrier and terminal
+process; these requested artifacts remain for the owner's decision.

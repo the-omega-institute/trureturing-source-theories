@@ -1,0 +1,621 @@
+Native four-vertex minimax: a vanishing-cubic window and an exact quartic threshold
+12 December 2026
+
+Status: ordinary mathematical proof with exact rational premise checks.
+No Lean build, external oracle, delegation, publication or independent audit.
+Theory baseline: a36fdd760dba9458bbd39c3771ded76fbad61d3f.
+All risks with a star below are multiplied by sqrt(14).
+
+1. Exact objective, antecedents, and new conclusions
+
+The exact focus is goal.json's
+original_problem_decisive_tests_and_transfers_20261126.directions[3]:
+the positive four-vertex physical port, nonnegative state, zero net
+injection, unknown intercept and quadratic drift, adversary fixed before
+private randomness, cubic ratios including zero and infinity, and fixed,
+shrinking and wide mass windows. We retain that experiment, not a model
+with independent drift radii or fresh noise at repetitions.
+
+The strongest inspected native antecedents are as follows.
+
+* Pinned ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION (Z), sections 28-29:
+  all fixed-parameter critical/intermediate leading limits and all hard
+  caps; section 38: O(T) cubic errors uniformly on compact positive ratio
+  intervals and the O(sqrt(T)) cap-three boundary estimate; sections 39-40:
+  exact six-read recovery up to the physical quintic radial boundary and
+  a pre-seed cap-five lower bound. These already cover the leading
+  quartic plateau. Merely asserting that plateau would add nothing.
+* #1224, author proof crossdomain-next-dec11/heat/proof.txt and the
+  published pinned independent audit: exact finite-time four-read equality
+  on c=delta/T^3 in [1/20000,1/10000], on a native positivity/slope face
+  outside section 27's reserve, and a strict randomized cap-three gap.
+  That proof expressly leaves c tending to zero open. Its finite-time
+  horizon is qualitative; it does not provide an explicit numerical T0.
+* Recent next-original-wave-dec11 Kron sources, including the accepted
+  delivery-kron-cubic/manuscript.txt, prove the actual centered continuum
+  transport expansion with a uniform O(h^4) error, an exact positive
+  cubic-coefficient separation >=665764243/10^12 inside one complete
+  boundary-data fibre, and joint center/width range formulas. This is a
+  different observable from the temporal heat jet below. A common
+  tangent energy and full boundary response do not identify that cubic
+  transport term. We do not transfer its coefficient to this experiment.
+
+Here are the new results. Fix exactly #1224's graph and positive gains:
+
+ M=256, gamma=1, q=sqrt(3)/1024, H=1,
+ epsilon0=rho=1/20, epsilon1=epsilon=1/10000.                 (1)
+
+The mass interval may be [m0(T),1] for ANY m0(T) in [0,1], including a
+fixed positive lower bound, an arbitrarily shrinking interval, or mass
+exactly one. Exact finite-time equalities, bounds and strict separations
+below are uniform in that choice. Leading-limit statements use a fixed
+mass interval; no convergence of an arbitrary oscillating interval is
+assumed. Let
+
+ a1=-12346654699/100480696464,
+ a3=3276800/2093347843,
+ B0=2009552547934699/2009613929280000,
+ b=32a3=104857600/2093347843,
+ k4=-4456982046460854859959799/17262452207687313653760000,
+ K=-a3 k4=4456982046460854859959799/
+                         11027928800614265764026777600.     (2)
+
+There exist T0>0 and eta0>0 such that for
+
+ 0<T<T0,  0<c=delta/T^3<=1/10000,  eta=T/c<=eta0,            (3)
+
+four fixed, exactly specified ages attain the exact finite-time
+whole-record value, for a known plus label and for an unknown label:
+
+ R_N^+=R_infty^+=R_N^?=R_infty^?=r(T,c),  N>=4.             (4)
+
+Uniformly on (3),
+
+ sqrt(14) r(T,c)=B0+b c+K T+O(cT+T^2/c).                   (5)
+
+In particular, on the NEW regime
+
+          T^4 << delta << T^3,
+
+one has the sharp expansion
+
+ sqrt(14) R_infty=B0+b delta/T^3+K T+o(T),                  (6)
+
+and the same for every N>=4. After subtracting the plateau, the first
+correction is b delta/T^3; after subtracting that, the exact next
+coefficient is K>0. This is stronger than the previous leading D4
+limit or its compact-positive-c version. There is a fixed strict gap
+for cap three on (3), for sufficiently small T:
+
+ R_3-r(T,c)>=262144/(52333696075 sqrt(14))-C sqrt(T).         (7)
+
+Four is therefore the exact minimum hard cap attaining (4). No claim
+of a numerical value for T0 or eta0 is made.
+
+There is also an exact NEW quartic saturation coefficient
+
+ d4=|k4|/256
+   =4456982046460854859959799/4419187765167952295362560000
+   =0.001008552313977423... .                              (8)
+
+For every fixed mass interval, on delta=d T^4 the whole-record leading
+value equals B0/sqrt(14) if and only if d>=d4. For each 0<d<d4 it is strictly less, whereas
+R_4 tends to B0/sqrt(14); five is the minimum cap attaining the
+whole-record LEADING value there. This does not claim exact five-read
+finite-time equality. A quantified pre-seed causal separation, valid
+also at d=0, is established in section 6.
+
+2. The actual native graph, sensor, and exposed face
+
+The vertex Laplacian is the rational matrix
+
+ L=[24,-17/2,-7,-17/2;
+    -17/2,25087/1024,-8191/1024,-8;
+    -7,-8191/1024,23,-8193/1024;
+    -17/2,-8,-8193/1024,25089/1024].                       (9)
+
+Its centered Jacobi matrix is
+ [32,-sqrt(2),0;-sqrt(2),63/2,sqrt(3)/1024;
+                       0,sqrt(3)/1024,65/2].
+Both L and ULU have strictly negative off-diagonals and kill constants;
+the centered principal minors are positive. Here
+U=I-2uu^t, u=(0,1,-2,1)/sqrt(6). It fixes b=e0, the target
+x=(-3,0,1,2)/sqrt(14), and constants. The native parameters are
+
+ p>=0, m=sum p in [m0(T),1],
+ 0<=alpha0<=m/20, 0<=alpha1<=epsilon m, |alpha2|<=m/20.
+
+For i=+,-, the entire record and target remain exactly
+
+ Y(t)=e0^t exp(-tL_i)p+alpha0+alpha1 t+alpha2 t^2+e(t),
+ X=x^t p,   t in [0,T],   e Borel, ||e||_infty<=delta.       (10)
+
+Every label, native parameter and complete error curve is chosen before
+the independent seed. A repeat returns this same record value. Ages and
+stopping rules may be arbitrary Borel functions of past data and seed.
+No age outside the measured interval is used.
+
+This is an actual physical edge port too. Pinned PASSIVE_METRIC_GRAPH_
+DIFFUSION sections 26-27 provide the positive purely edge-capacitated
+metric lift, with four degree-one tips, total capacity four, and maps E_i
+satisfying E_i p>=0 for every p>=0, integral E_i p=sum p, and
+ Tr_tips exp(-t A_i)E_i p=exp(-t L_i)p.
+Fix its one sufficiently small positive tau once, independent of T.
+The sensor is temperature at the original tip 0, on the same lead.
+This lift preserves every value in (10), the complete error curve,
+causal transcript, and target, for every cap. Its flux is conservative;
+there is no applied time-dependent injection. If interpreted as the
+polarized DC target, section 28 uses balanced tip currents Pp and the
+same prescribed tip values x. No zero-initial-state driven-current
+experiment is substituted. Native state nonnegativity includes the
+boundary; all graph, conductivity, capacity, gain and upper-mass
+parameters used here are strictly positive.
+
+Write k_j(t)=e0^t exp(-tL)e_j and use the starred target X*=sqrt(14)X.
+Consider the four-dimensional signal face F with affine parametrization
+
+ g(t;z)=k3(t)-k1(t)+z0(k0-k3)(t)+z2(k2-k3)(t)
+                          +D0+epsilon t+D2 t^2,
+ z=(z0,z2,D0,D2).                                        (11)
+
+The endpoint temperatures are
+ p+=(z0,0,z2,1-z0-z2), p-=e1, both of mass one.
+Choose alpha1+=epsilon, alpha1-=0, and
+ alpha0+=1/40+D0/2, alpha0-=1/40-D0/2,
+ alpha2+=D2/2, alpha2-=-D2/2.                              (12)
+These remain native when |D0|<1/20, |D2|<1/10 and the three stated
+high-endpoint coordinates are positive.
+
+Let ell_j denote ordinary Taylor coefficients, not derivatives. The
+four-jet tangent matrix A in coordinates z has rows
+
+ [(e0^t(-L)^j/j!)(e0-e3), (e0^t(-L)^j/j!)(e2-e3),
+                                  1_{j=0},1_{j=2}], j=0..3.
+
+Its determinant is -2093347843/131072. The unique point with jets
+(0,0,0,64c) is
+
+ z0=12582912 c/2093347843+224231427/669871309760000,
+ z2=119399219197/2009613929280000-272629760 c/2093347843,
+ D0=-z0,
+ D2=6329395200 c/2093347843-84609066084987/54875857695539200.
+                                                               (13)
+
+In contrast to a compact interval bounded away from zero, the exact
+checks here include c=0. Every native reserve in (12)-(13) is strict
+on the CLOSED interval 0<=c<=1/10000, and also at c*=1/5000. Affinity
+reduces the reserve checks to endpoints. Let z_ref=z(0) and g_ref=g(.;z_ref).
+Its first four jets vanish and its fourth jet is exactly k4 in (2).
+In particular g_ref is not the zero signal. Its half-target is B0.
+
+Let H_j be the four tangent signals with ell_l(H_j)=1_{j=l} for
+0<=j,l<=3. They are defined by the columns of A^{-1}, and satisfy
+H_j(t)=t^j+O(t^4), with H0=1 and H2=t^2 exactly. On the tangent of F,
+
+         X*=a1 ell1+a3 ell3.                              (14)
+
+The residual native normal of X*-a1ell1-a3ell3 has spatial row
+
+ (r,s,r,r), r=2093271043/4186695686>0, s=-3r,
+
+and calibration coefficients (0,-a1,0). Its high support is r-epsilon a1
+and its low support s, both attained at mass one. Their half-gap is B0.
+Thus this is a genuine native exposed face, with strict unused support
+gaps. It is not an independent product of drift and temperature budgets.
+
+3. Uniform two-parameter continuation: proof of exact equality (4)
+
+The singular term in #1224's contact system is g_ref(Ts)/(2cT^3).
+It is not uniformly O(T) as c decreases. Instead put eta=T/c and write
+
+ Q(T,eta,s)=eta/2 [g_ref(Ts)/T^4],
+ G_j(T,s)=T^{-j}H_j(Ts).                                  (15)
+
+These have smooth extensions near T=eta=0 in every fixed C^k[0,1]
+norm. In particular Q(0,eta,s)=eta k4 s^4/2 and G_j(0,s)=s^j.
+Seek q0,...,q3 and two interior nodes s1,s2 satisfying
+
+ r_s(s)=Q(T,eta,s)+sum_{j=0}^3 q_j G_j(T,s),
+ (r_s(0),r_s(s1),r_s(s2),r_s(1))=(-1,1,-1,1),
+ r_s'(s1)=r_s'(s2)=0.                                    (16)
+
+At (T,eta)=(0,0), q=(-1,18,-48,32), (s1,s2)=(1/4,3/4).
+The value block is an invertible Vandermonde. Its derivatives with
+respect to the two ages vanish. The derivative-equation age block has
+diagonal (-48,48). The implicit function theorem gives a single smooth
+branch in a fixed rectangle |T|<T0, |eta|<eta0, with uniform bounds
+
+ q=q_C3+O(T+eta), (s1,s2)=(1/4,3/4)+O(T+eta).              (17)
+
+Take this rectangle sufficiently small. The derivative is nonzero away
+from fixed neighborhoods of the two limiting roots and is strictly
+monotone inside them. Consequently the two prescribed critical points
+are the only interior ones, and ||r_s||_infty=1 with exactly four
+contacts. This proves the continuum band, not just four sampled values.
+
+Now restrict to the physical parameter region (3) and set
+
+ z_T=z_ref+2c A^{-1}(T^3 q0,T^2 q1,T q2,q3)^t,
+ g_T=g(.;z_T).                                           (18)
+
+Then g_T(Ts)=2cT^3 r_s(s) exactly. By (13), (17), and c eta=T,
+
+                   z_T=z(c)+O(T)                        (19)
+
+uniformly on (3). This is the key physical estimate: the unnormalized
+native perturbation stays O(T) even though the normalized contacts
+move O(T/c). Thus (12) gives exact native endpoints for all small T.
+
+At t_i=T(0,s1,s2,1), take the unique weights nu_i such that
+
+ sum nu_i (k0-k3)(t_i)=-5,
+ sum nu_i (k2-k3)(t_i)=-1,
+ sum nu_i=0, sum nu_i t_i^2=0.                            (20)
+
+Uniform Vandermonde inversion gives ||nu||=O(T^{-3}). For a small
+rectangle their signs are (-,+,-,+): at (0,0) the limits of T^3 nu_i
+are a3(-16/3,32/3,-32/3,16/3), all nonzero. Put
+
+ mu1=sum nu_i t_i,
+ v_T=X* - sum nu_i exp(-t_iL)b,
+ (v_T)_0=(v_T)_2=(v_T)_3=r_T, (v_T)_1=s_T.
+
+Here the last equalities follow exactly from (20). Because H_j-t^j
+vanishes to order four, integration against nu has remainder O(T)
+uniformly over the rectangle. Hence
+
+ mu1=a1+O(T)<0, r_T=r+O(T)>0, s_T=s+O(T)<0.                (21)
+
+No O(eta) normal error is required: the remainder is T^4||nu||=O(T).
+The residual starred target on an arbitrary native parameter is
+v_T^t p-mu1 alpha1, whose exact range on the largest mass set [0,1]
+is [s_T,r_T-epsilon mu1]. These extremes are attained by the endpoints
+in (18). The known-plus affine estimator therefore has worst error
+
+ r(T,c)=[delta sum|nu_i|+(r_T-s_T-epsilon mu1)/2]/sqrt(14)
+       =[2-5(z_T)_0-(z_T)_2]/(2sqrt(14)).                 (22)
+
+For completeness the nonnegative native dual multipliers are explicit.
+Writing a=-mu1>0 and d=r_T-s_T>0, the high residual normal is
+
+ (r_T-epsilon mu1) grad(m-1)
+             +a grad(alpha1-epsilon m)+d grad(-p1),
+
+and its low opposite is
+
+ (-s_T) grad(m-1)+a grad(-alpha1)
+                    +d sum_{j=0,2,3} grad(-p_j).
+
+All coefficients are positive and all constraints are active at (18).
+Put |nu_i| on each signed contact inequality. Their identities prove
+(22) by elementary support inequalities and complementary equality.
+
+Assign the COMPLETE analytic errors -g_T/2 and +g_T/2 to the high and
+low endpoints. Their entire records agree and their target half-gap is
+(22). All endpoints and curves are fixed before the seed. Induction
+on a common seed gives identical ages, replies, repeats, stopping and
+estimates. The triangle inequality proves the lower bound for every
+causal cap, and also for whole-record access. This proves known-plus
+exact equality without an infinite-dimensional minimax interchange.
+
+For unknown labels we retain the actual four ordered native components.
+The rational duals in #1224, independently reconstructed by verify_exact.py,
+give the following starred cubic half-gap bounds:
+
+ ++: B0+104857600 c/2093347843,
+ +-: (100663296000000 c+1339705814174699)/2009613929280000,
+ -+: (5959267123200 c+53589755728487)/80377243353600,
+ --: (12079595520000 c+251193671835197)/251201372520000.
+                                                               (23)
+
+For a direct dual check, the (ell1,ell3) coefficient pairs are
+ (a1,a3) for ++ and +-,
+ (50425692175/100471554192,-4849664/2093157379) for -+,
+ (-1146675197/12560068626,3145728/2093344771) for --.
+Subtract these jets from the starred target in EACH endpoint native
+chart. Offset and quadratic coefficients are zero; its support at mass
+one is the largest spatial coefficient plus epsilon times the positive
+part of its slope coefficient. The two endpoint supports are positive.
+Adding them and 64c times the absolute cubic coefficient, then halving,
+gives exactly (23), valid on every allowed mass interval.
+
+The minimum gap between ++ and the other three on 0<=c<=1/10000 is
+
+ gamma0=22351293003317541/200324514789859609280000>0.        (24)
+
+Each endpoint support is positive, so these bounds hold for every m0.
+The node perturbation is O(T+eta). Cubic interpolation at these four
+nodes gives, for any compatible physical chord,
+
+ ell0=O(cT^3+T^4), ell1=O(cT^2+T^3), ell2=O(cT+T^2),
+ |ell3|<=64c+O(c eta+cT+T)=64c+O(T).                      (25)
+
+The extraction norm is 32+O(eta+T); the heat remainder is uniformly
+O(T^4). This explains why its larger normalized node perturbation
+still creates only O(T) unnormalized competing-component errors.
+Applying (23)'s duals proves their bounds plus O(T), uniformly in (3).
+The plus value is B0+bc+O(T). The gap (24) makes ++ the exact finite-
+data maximizer for small T. The midpoint of the compatible target
+extrema over BOTH native label sets is a valid four-read Borel
+estimator: compact endpoint sets and continuous finite-data maps give
+semicontinuous extrema on the closed feasible data set. Extend off
+that set. The plus affine estimator is not asserted to serve both
+labels. The plus whole-record pair supplies the matching lower bound.
+This completes (4).
+
+All upper bounds hold already at m0=0 and all lower constructions use
+mass one. Nesting proves uniformity for every varying m0(T), even
+when the interval collapses to mass exactly one. No mass interval is
+replaced by an independent calibration interval.
+
+4. The sharp next coefficient and cap-three gap
+
+The leading fourth jet of H3 is
+
+ h43=ell4(H3)=-3269107463694429/274379288477696.
+
+To first order in (T,eta), the quartic forcing in (16) is v s^4 with
+v=k4 eta/2+32 h43 T. The polynomial
+
+ P4(s)=s(s-1/4)(s-3/4)(s-1)
+      =s^4-2s^3+(19/16)s^2-(3/16)s
+
+vanishes at all four unperturbed contacts. Linearizing their value
+equations therefore changes the cubic coefficient by -2v. The age
+variation does not enter those value equations, since the interior
+values are stationary. Inverting the full Jacobian yields
+
+ q3=32-k4 eta-64h43 T+O((T+eta)^2),
+ s_j=s_j^0+k4 eta/1024+h43 T/16+O((T+eta)^2), j=1,2.       (26)
+
+For the ages, P4'(1/4)=3/32, P4'(3/4)=-3/32 and the two second
+derivatives of the cubic are -48,48, so both shifts are v/512.
+These first variations are checked as exact polynomial identities.
+
+By (14) and (18), the exact starred half-target is
+
+ B0+c[a1 T^2 q1+a3 q3].                                  (27)
+
+Substitute (26). Since c eta=T and c<=1/10000, it gives, uniformly,
+
+ B0+32a3 c-a3 k4 T-64a3h43 cT+O(T^2/c).
+
+Dropping the displayed cT term proves (5). If c tends to zero and
+T/c tends to zero, both cT and T^2/c are o(T), proving (6).
+For example delta=T^(7/2) gives
+ sqrt(14) R=B0+b sqrt(T)+K T+O(T^(3/2)).
+The contacts move by k4 sqrt(T)/1024+O(T) in normalized age.
+Thus this result identifies an exact finite-time design and two
+nonconstant asymptotic terms in a vanishing cubic ratio regime.
+
+At c*=1/5000, (13) gives a physical mass-one chord with its first
+three jets zero and half-target B0+bc*. Contract its complete native
+endpoints toward uniform mass-one temperature and midpoint gains by
+eta_p. Add the SAME type of centered three-dimensional Gaussian
+polynomial-calibration perturbation at either endpoint, conditioned
+on a radius k eta_p ball, and take e=0. These two laws are selected
+before the seed. Pinned section 40's divided-difference, adaptive
+Gaussian innovation and cutoff-shell argument gives transcript total
+variation O(T/eta_p), uniformly over every three-read Borel policy.
+Symmetry preserves target means; clipping estimates to the physical
+target interval gives risk >=(B0+bc*)/sqrt(14)-C sqrt(T) after
+eta_p=sqrt(T). Subtract (22), using c<=c0, to obtain (7).
+This uses fixed physical input laws, not an interpolant chosen after
+the private ages. The imported prior proof is already independently
+audited in #1224; its contribution here is uniform extension to (3).
+
+5. An exact obstruction and the quartic saturation threshold
+
+Let delta_F(T) be half the smallest whole-interval norm of a signal
+in the CLOSED face F. Then
+
+             delta_F(T)=d4 T^4+O(T^5).                   (28)
+
+This is a sharp obstruction for this native face, not a generic
+impossibility theorem for every four-read design.
+
+To prove (28), g_ref is in relint F. Adjust its first four jets via
+the H_j so that its Taylor polynomial matches
+
+ (k4 T^4/128) C4(2s-1),
+ C4(2s-1)=128s^4-256s^3+160s^2-32s+1.
+
+These native changes are O(T), so remain in F. Their fourth jet
+changes by O(T), and the contrast norm is <=|k4|T^4/128+O(T^5).
+For the lower bound, a minimizing signal exists by compactness. The
+upper bound just obtained and quartic interpolation force its first
+four jets to be O(T^(4-j)); hence its native coordinate is z_ref+O(T)
+and its fourth jet is k4+O(T). The degree-four coefficient extraction
+weights at the five shifted Chebyshev extrema have absolute sum 128.
+The uniform fifth-order heat remainder then implies
+ |ell4|<=128||g||_infty/T^4+O(T).
+This gives the matching lower bound for the norm. Divide by two.
+Thus delta=o(T^4) cannot support any whole-record indistinguishable
+pair lying on F. The T/c restriction is a real quartic mechanism,
+not merely an implicit-function proof inconvenience.
+
+For a precise whole-model statement, fix m0 in [0,1] and define the
+starred quartic value
+
+ W4(d)=1/2 max X*(z),
+ z in the actual four ordered native chord components,
+ ell0=ell1=ell2=ell3=0, |ell4|<=256d.                      (29)
+
+For a known plus label use only its component. The factor 256 is the
+exact quartic Chebyshev band factor, including the two-error radius.
+The pinned all-scale theorem identifies W4(d)/sqrt(14) as the
+whole-record and cap-N leading value when delta/T^4 tends to d>0
+and N>=5. We do not claim that all other details of that theorem are new.
+
+The native normal in section 2 bounds every ++ half-target on the
+first-four-jet kernel by B0. Equality forces its active native face
+F. In aff F the four-jet map is injective, so that kernel contains
+only the signal g_ref. The other three components are bounded by
+B0-gamma0, by (23) at c=0. Therefore D4*=B0, and equality in (29)
+is possible if and only if |k4|<=256d. This proves (8)'s EXACT
+saturation threshold, for known plus and unknown labels alike, with the same threshold for
+every fixed mass interval. The equality above threshold and strict
+bounds below it remain uniform for varying mass intervals. For the
+uniform lower limit at d>=d4, contract the mass-one g_ref pair by a
+fixed arbitrarily small fraction toward the common mass-one interior
+parameter, then use a zero-mass six-jet right inverse to prescribe the
+lower four jets of its quartic Chebyshev polynomial while preserving
+its fourth jet. The native change is O(T), the contraction supplies
+strict band and physical slack, and its half-target tends to the
+contracted B0. Let that fraction tend to zero. The finite-data upper
+bound tends to B0 already on the largest mass set m0=0.
+It also proves a strict deficit below it by compactness. At or above
+the threshold four attain the whole-record LEADING value; cap three
+still has a strict leading gap by the c* prior. This last assertion
+is about leading values and does not assert finite-T equality at d4.
+
+6. A quantified cap-four gap from one pre-seed pair of physical laws
+
+The strict deficit can be made explicit without enumerating vertices
+or trusting a floating linear program. Let
+
+ h41=1146391813892147697399799/1726245220768731365376,
+ h43=-3269107463694429/274379288477696,
+ r4=-3448531492259069961/71926884198697140224,
+ s4=10345594476777209883/71926884198697140224,
+ C_F=1146391813892147697399799/212113912588838895616.
+                                                               (30)
+
+The residual of ell4-h41 ell1-h43 ell3 has native spatial row
+(r4,s4,r4,r4) and slope coefficient -h41. For a native ++ pair write
+m,n for its masses, a=alpha1+, b_-=alpha1-,
+ S=epsilon m-a>=0, Z=p1+ + p0-+p2-+p3->=0.
+Then the following identities are exact:
+
+ L0:=2B0-X*+a1 ell1+a3 ell3
+    =(r-epsilon a1)(1-m)-s(1-n)-a1(S+b_-)+(r-s)Z>=0,
+ E4:=k4-ell4+h41 ell1+h43 ell3
+    =(r4-epsilon h41)(1-m)-s4(1-n)-h41(S+b_-)+(r4-s4)Z.
+                                                               (31)
+
+Comparison of the four coefficients gives |E4|<=C_F L0. Specifically
+C_F is the largest of
+ |r4-epsilon h41|/(r-epsilon a1), |s4|/(-s),
+ |h41|/(-a1), |r4-s4|/(r-s).
+Every identity and comparison is checked by exact rational arithmetic.
+
+On the first-four-jet kernel, (31) and |ell4|<=256d give
+
+ W4(d)<=B0-h(d),
+ h(d)=min{gamma0,(|k4|-256d)/(2C_F)}, 0<=d<=d4.            (32)
+
+For known plus alone omit gamma0 from the minimum. For finite time,
+use five FIXED ages at the shifted quartic extrema. For every chord
+compatible with radius delta=dT^4, interpolation gives
+ ell_j=O(T^(4-j)) for j<4, |ell4|<=256d+O(T),
+uniformly for 0<=d<=d4. Applying (31) and (23) gives an actual Borel
+five-read compatible-range estimator with starred risk
+
+                    <=B0-h(d)+C T.                      (33)
+
+This argument is uniform down to d=0; no division by d is used.
+
+Here is the cap-four lower bound, with its adversary fully specified
+before the seed. Start from the mass-one endpoints of g_ref. Contract
+both COMPLETE parameters by eta_p toward uniform mass-one temperature
+and the midpoint gains. Their first four contrast jets still vanish,
+and their target gap is 2(1-eta_p)B0/sqrt(14). At each endpoint draw
+Z~N(0,b_p^2 I4) conditioned on ||Z||<=b_p, b_p=k eta_p, and add
+sum_{j=0}^3 Z_j H_j in native parameter directions. The temperature
+parts of these directions have zero mass. For a sufficiently small
+fixed k every draw is feasible: contraction provides positive native
+temperature and gain slack, with the very same mass one. Choose e=0.
+These two input laws are independent of the seed and policy.
+
+For completeness the arbitrary-causal comparison extends section 40
+from its printed r=3,5 cases to r=4 as follows. The base contrast is
+O(T^4) in C^3[0,1]. The features H_j(Ts)/T^j=s^j+O(T^(4-j))
+form a uniformly invertible Newton divided-difference system at any
+four distinct nodes, including arbitrarily clustered ones. Any at-most-
+four-age list therefore has a coefficient shift of norm <=KT
+interpolating the base contrast. Repeats add no equation.
+
+Before cutoff, conditional Gaussian regression at a common numerical
+prefix has identical covariance b_p^2 proj_ker A and posterior means
+differing by the prefix minimum-norm interpolant. Along every path the
+normalized innovation rows are orthonormal, and all prefix shifts are
+projections of the terminal shift of norm <=KT. The entropy chain rule
+therefore bounds transcript KL by K^2T^2/(2b_p^2). This also conditions
+on the common private seed. Dependent rows give identical point masses;
+stopping is padded by dummy symbols. Thus transcript TV is O(T/b_p).
+
+For cutoff, reconstruct coefficients from the terminal posterior mean
+plus a common independent Gaussian in its row null space. At a common
+augmented transcript the reconstructions differ by at most KT. The
+radius-b_p cutoff events can disagree only in a shell of width KT,
+of probability O(T/b_p). The cutoff probability is the fixed positive
+Pr(||N(0,I4)||<=1). Conditioning therefore preserves TV O(T/b_p).
+This compares two laws already fixed before sampling; pathwise
+interpolants are used only to estimate their likelihoods.
+
+Clip estimates to [-3/sqrt(14),2/sqrt(14)]. Symmetry of the cutoff
+preserves the target means. The two signed lower bounds on absolute
+loss give Bayes risk >=(1-eta_p)B0/sqrt(14)-C T/eta_p.
+With eta_p=sqrt(T), the supremum over fixed physical inputs yields
+
+                  R_4(T,delta)>=B0/sqrt(14)-C sqrt(T)     (34)
+
+for EVERY delta>=0. The same priors work for every m0(T).
+Combining (33)-(34), for known plus or unknown labels and 0<=d<=d4,
+
+ R_4(T,dT^4)-R_infty(T,dT^4)>=h(d)/sqrt(14)-C sqrt(T),
+ R_4(T,dT^4)-R_5(T,dT^4)>=h(d)/sqrt(14)-C sqrt(T).          (35)
+
+Indeed (33) bounds the risk of a particular five-read estimator.
+For d<=d4/2, the exact check |k4|/(4C_F)>gamma0 gives h(d)=gamma0
+for the unknown-label bound. This is a uniform explicit strict causal
+separation, for sufficiently small T, over the whole half-threshold
+quartic range. At d=0, (35) separates cap four from the displayed
+five-read design, not cap five from the whole record; six recover
+exactly at zero error. For each fixed 0<d<d4, the all-scale theorem
+and (35) identify five as the minimum cap for the whole-record leading
+value. No finite-T five-read equality is inferred from that limit.
+
+7. Verification, provenance, and remaining scope
+
+Run python3 -B verify_exact.py in this directory. It uses one small
+exact SymPy computation, with no optimization solver, numerical root
+fit, builds or network. It checks both physical edge-sign matrices,
+centered positivity, the tangent determinant, all endpoint reserves
+at zero and at the window endpoints, every rational component support,
+the exact uniform mixed gap, k4, d4, K, the first variations of the
+contact equations, and the full native slack identities in (31).
+All assertions pass; verification.json contains the exact outputs.
+
+For the source receipt, the verifier reads Git blobs at the requested
+immutable pin and compares their bytes to the inspected local files.
+The shared checkout HEAD advanced during this attempt, so its later
+HEAD is recorded separately rather than relabelled as the baseline.
+All five relevant inspected manuscript/proof/audit files still match
+the requested pinned objects. No checkout, Git state or remote resource
+was mutated. Hashes of the supplied research and recent cubic/Kron
+sources, plus the exact goal focus, are retained in verification.json.
+
+The main new deliveries are the uniform singular-parameter continuation,
+the two-term refinement (6), the exact quartic saturation coefficient,
+and the quantified cap-four prior obstruction (35). The face, its
+positive compact cubic theorem, the all-scale leading LP description,
+the physical metric lift and the Gaussian innovation/cutoff method
+remain attributed to their antecedents above. No independent review,
+formal proof or practical numerical horizon is claimed.
+
+Still open here are a closed exact formula for W4(d) below d4, exact
+finite-time minimax designs throughout that quartic critical range,
+its own shrinking boundary layer at d4, and general changes of native
+face or ties between label components. This does not replace the
+original all-ratio, all-mass problem by this one fixture. In particular
+cubic ratios tending to infinity and arbitrary graph-parameter limits
+are not resolved by this proof.
+
+Only proof.txt, verify_exact.py, verification.json and the short final
+handoff are retained alongside the pre-existing brief/runner files in
+the authorized persistent directory. These are the unique source and
+replay evidence for continuation. No worktree, build cache, downloaded
+package, temporary test tree or background process was created. The
+separately authorized runner envelope and sentinel are the only writes
+outside this persistent directory.

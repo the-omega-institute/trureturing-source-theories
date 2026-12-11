@@ -1,0 +1,23 @@
+## 23. Singular continuation of the positivity-face four-read solution
+
+This append retains the experiment, literal graph, target and positive metric
+lift of §§16–22, at $q=\sqrt3/1024$, $\epsilon_0=\rho=1/20$ and
+$\epsilon_1=\epsilon=1/10000$. The known label below is **plus**; the
+unknown-label problem retains both native nonnegative cones. Every mass
+window is $[m_0(T),1]$, $0\le m_0(T)\le1$. A complete physical input and
+one bounded Borel error curve are fixed before the independent private
+seed; repeats return the same value. Write $X^*=\sqrt{14}X$ and multiply
+risks by $\sqrt{14}$ when using starred units. All horizons are existential.
+
+Use $a_1,a_3,r$ from (18.5) and its residual row, and put
+
+$$
+\begin{aligned}
+B_0&=\frac{2009552547934699}{2009613929280000},&
+b&=32a_3=\frac{104857600}{2093347843},\\
+k_4&=-\frac{4456982046460854859959799}{17262452207687313653760000},&
+K&=-a_3k_4=\frac{4456982046460854859959799}{11027928800614265764026777600}.
+\end{aligned}
+\tag{23.1}
+$$
+

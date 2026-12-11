@@ -1,0 +1,48 @@
+## 26. Attribution, replay and precise formalization targets
+
+The four-read singular continuation, exact $K$, explicit $d_4$ and
+quantified native cap-four application were authored on 12 December
+2026 in the supplied `four-vertex-mass-windows/proof.txt` and approved
+by its separate independent mathematical audit. The five-contact
+extension was supplied in `four-vertex-finite-quartic/proof.txt` and
+independently checked in this preparation. Repository priors were
+exposed. This is ordinary repository-derived mathematics, without
+Pro consensus, Lean/kernel verification or a numerical certified horizon.
+The physical lift, all-scale leading LP and Gaussian conditional-fibre
+method remain attributed to their antecedents; in particular §§5,9
+already contain the rank-four prior method for the earlier fixture.
+
+The companion preparation artifacts are `audit.txt` and `replay.py`, proposed
+for `docs/develop/four-vertex-quartic-continuation-20261212/`.
+With Python and SymPy installed, `python3 -B replay.py` performs offline
+exact arithmetic without source reads or writes: literal Taylor rows,
+both tangent determinants, the five-jet target differential, affine
+endpoints and gain reserves, $u_*,u_{\rm mix},d_*,d_{\rm mix},d_4$,
+native slack identities and coefficient ratios, all four component
+supports, both contact Jacobians, polynomial variations, extraction
+weights and dual signs. Its optional `--source-root` mode checks the
+six specified immutable prior files and virtual append capacity.
+The continuum norm, uniformity, exact minimax and causal assertions
+follow from the analytic proofs, not from finite arithmetic tests.
+
+For owner-approved continuation of the same open
+[Requests #1246](https://github.com/the-omega-institute/trureturing-requests/issues/1246)
+cited by [Theory PR #1224](https://github.com/the-omega-institute/trureturing-source-theories/pull/1224),
+the exact additional formalization targets are Theorem 23.1
+((23.2)–(23.3), including the $K$ coefficient), Theorem 24.1
+((24.1), the native quartic LP and its saturation including leading
+threshold equality), Proposition 24.2 ((24.2)–(24.4), full pre-seed
+randomized/stopped cap-four scope), and Theorem 25.1
+((25.1)–(25.9), known-plus interior $J\subset(d_*,d_4)$ and
+unknown-label interior $J\subset(d_{\rm mix},d_4)$). These are proposed
+additional targets, not claims that the original reserve-restricted
+request or its existing formal coverage already includes this extension.
+
+General quartic LP limits away from the explicit branch still use fixed
+mass intervals; an arbitrary oscillating lower mass bound need not give
+one common LP limit. The explicit branch and all finite-time inequalities
+here are uniform for arbitrary $m_0(T)$. Known-minus equality, finite-time
+endpoint attainment, the boundary layers at the displayed thresholds,
+other native faces and graph/gain variation remain unproved here. No
+global novelty claim, acceptance or publication decision is made.
+
