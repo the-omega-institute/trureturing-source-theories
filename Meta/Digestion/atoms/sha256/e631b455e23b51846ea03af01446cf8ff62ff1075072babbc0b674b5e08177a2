@@ -1,0 +1,154 @@
+**Theorem 22.2 (Full physical Lipschitz secant and tangent rank).** On the domain above:
+
+1. For any distinct real uniformly positive $\sigma_1,\sigma_2\in W^{1,\infty}(\Omega)$, the actual physical operator $N_{\sigma_1}-N_{\sigma_2}:H\to H$ has infinite rank.
+2. For any such $\sigma$ and any nonzero real $h\in W^{1,\infty}(\Omega)$, the actual directional derivative $DN_\sigma[h]:H\to H$ has infinite rank.
+
+No collar, boundary matching, boundary normal derivative or sign condition is imposed. Both conclusions also hold in the natural Sobolev realization $Y\to X$.
+
+Proof. We give the common finite-rank contradiction in five steps.
+
+**(i) Physical rank, inverse identities and boundary values.** The bounded onto Lipschitz trace map $H^1(\Omega)\to H^{1/2}(\Gamma)$ and coercivity on $H^1(\Omega)/\mathbb R$ give the stated Sobolev inverse isomorphisms. They satisfy
+
+$$
+\mathcal N_1-\mathcal N_2
+=\mathcal N_1(\mathcal D_2-\mathcal D_1)\mathcal N_2,
+\qquad D\mathcal N_\sigma[h]
+=-\mathcal N_\sigma(D\mathcal D_\sigma[h])\mathcal N_\sigma.
+$$
+
+Thus the corresponding Sobolev ranks agree. Physical and Sobolev NtD maps have exactly the same finite rank: if the physical range is finite dimensional, choose its basis among mean-zero $H^{1/2}$ outputs. This span is closed in $X$. Density of $H$ in $Y$ and continuity into $X$ put every Sobolev output in that same span. Conversely, restriction and the injective output inclusion preserve independence of those basis vectors. Lifting the DtN form from $X$ to the full trace space does not change rank, since constants are annihilated. Finite physical rank consequently gives finite DtN rank and, by Lemma 22.1, matching boundary conductivities or zero boundary trace of $h$.
+
+For clarity, the actual physical identities, for real currents $f,g$, are
+
+$$
+\begin{aligned}
+\langle g,(N_1-N_2)f\rangle_H
+ &=\int_\Omega(\sigma_2-\sigma_1)\nabla u_f^{\sigma_1}\cdot\nabla u_g^{\sigma_2},\\
+\langle g,DN_\sigma[h]f\rangle_H
+ &=-\int_\Omega h\nabla u_f^\sigma\cdot\nabla u_g^\sigma.
+\end{aligned}
+$$
+
+These also fix the negative Neumann derivative sign; the differentiated Dirichlet energy in Lemma 22.1 has the positive sign.
+
+**(ii) Global extensions and the boundary-supported potential.** Extend $\sigma_1$ to a bounded positive $W^{1,\infty}(\mathbb R^n)$ function equal to $1$ off a ball: take a Lipschitz extension, clamp it between positive constants, and join it to $1$ with a smooth cutoff equal to $1$ near $\overline\Omega$. Since the boundary traces agree, the zero extension $E_0(\sigma_2-\sigma_1)$ belongs to $W^{1,\infty}(\mathbb R^n)$. Indeed the Lipschitz-domain trace formula gives its distributional derivatives as the zero extensions of its interior derivatives; these and the function are bounded. Set the second extension to $\sigma_1+E_0(\sigma_2-\sigma_1)$. It is positive separately inside and outside, agrees with the first outside $\Omega$, and equals $1$ far away. For a tangent extend $\sigma$ similarly and extend $h$ by zero. This argument needs no extension theorem for second derivatives.
+
+For the global extensions put
+
+$$
+\phi=\log\sqrt\sigma,\quad b=\nabla\phi,\quad
+q(\phi)=\operatorname{div}b+|b|^2.
+$$
+
+The symmetric bilinear form on $H^1(\Omega)$ is exactly
+
+$$
+\mathfrak B_b(v,w)=\int_\Omega\nabla v\cdot\nabla w-b\cdot\nabla(vw)+|b|^2vw
+=\int_\Omega\sigma\nabla(v/\sqrt\sigma)\cdot\nabla(w/\sqrt\sigma).
+$$
+
+Its zero-trace equation is $(-\Delta+q)v=0$. The corresponding full-trace boundary form is $\mathcal T_b=M^*\mathcal D_\sigma M$, where $M$ multiplies by $(\sqrt\sigma|_\Gamma)^{-1}$. These multipliers are bounded and invertible on $H^{1/2}(\Gamma)$: bounded Lipschitz multiplication acts on $L^2$ and $H^1$ in boundary charts and hence on $H^{1/2}$ by interpolation. The conjugation is on the full trace space; $M$ need not preserve constants. Unique solvability follows from the conductivity Dirichlet problem and the positive Lipschitz multiplier.
+
+For a secant take
+
+$$
+Q=q(\phi_1)-q(\phi_2)=\operatorname{div}A+B,\quad
+A=b_1-b_2,\quad B=|b_1|^2-|b_2|^2.
+$$
+
+The bounded coefficients $A,B$ are supported in $\overline\Omega$. The whole-space distribution $Q$ retains any boundary-supported part of $\operatorname{div}A$. For a tangent put $\psi=h/(2\sigma)$ globally and take
+
+$$
+Q=\Delta\psi+2\nabla\phi\cdot\nabla\psi
+=\tfrac12\{q(\phi+\psi)-q(\phi-\psi)\}.
+$$
+
+This again has the same bounded-coefficient form and support. The two auxiliary conductivities $e^{2(\phi\pm\psi)}$ are positive, Lipschitz and equal to $1$ far away.
+
+Choose a smooth ball $D$ strictly containing $\overline\Omega$ and all extension supports, and $\eta\in C_c^\infty(D)$ equal to $1$ near $\overline\Omega$. For $v,w\in H^1(D)$ define
+
+$$
+\langle Q,vw\rangle=-\int A\cdot\nabla(\eta vw)+\int B\eta vw.
+$$
+
+This is well defined by $H^1H^1\subset W^{1,1}$ locally and is independent of this cutoff. It equals $(\mathfrak B_{b_1}-\mathfrak B_{b_2})(v,w)$ in the secant case. For solutions of the two equations it equals the difference of their boundary forms on the two traces, by the weak equations and symmetry. The multipliers $M$ agree by (i). For a tangent, the path $\sigma+th$ has fixed boundary trace; its boundary-form derivative on two background solutions equals $\langle Q,vw\rangle$. Derivatives of solutions with fixed traces have zero trace, so their energy terms vanish. Differentiability follows from the coercive conductivity inverse and differentiable $W^{1,\infty}$ multipliers.
+
+Therefore, if the original operator had finite rank $r$, every $(r+1)$-square matrix $[\langle Q,v_iw_j\rangle]$ of the appropriate solutions would have zero determinant. This uses exact algebraic rank, irrespective of the sizes of their traces. An arbitrary $H^{-1}$ distribution is not asserted to act on all such products; the displayed bounded-coefficient representation supplies the action.
+
+**(iii) A simultaneous distributional CGO limit.** We use Pedro Caro and Keith M. Rogers, *Global uniqueness for the Calderón problem with Lipschitz conductivities*, [arXiv:1411.8001v2](https://arxiv.org/pdf/1411.8001v2), **Proposition 2.5, pp.8–9**, and **equation (19), p.10**, with its Haberman–Tataru averaging input. For each of the finitely many global conductivity potentials just specified, Proposition 2.5 on $D$ supplies
+
+$$
+v_\zeta=e^{\zeta\cdot x}(1+w_\zeta),\qquad
+\|w_\zeta\|_{X_\zeta^{1/2}(D)}\le C\|q\|_{X_\zeta^{-1/2}}
+$$
+
+at every sufficiently large null phase $\zeta\cdot\zeta=0$. Here $p_\zeta(\xi)=|\xi|^2+2i\zeta\cdot\xi$, $\rho_\zeta=|\zeta|+|p_\zeta|$, and $\|u\|_{X_\zeta^s}^2=\int\rho_\zeta^{2s}|\widehat u|^2$. There is no small Lipschitz-norm assumption. Use extensions with at most twice the restriction norm; they need not solve the equation outside $D$.
+
+Let $(a,b,c)$ be a Haar orthonormal triple, set $z=a+ib$, and for fixed finite real lists $S_i,T_j$ put
+
+$$
+Z_i=Rz+iS_ic+\frac{S_i^2}{4R}\overline z,
+\qquad W_j=-Rz+iT_jc-\frac{T_j^2}{4R}\overline z.
+$$
+
+Both phases are exactly null, their real and imaginary lengths are $\tau_s(R)=R+s^2/(4R)$, and
+
+$$
+Z_i+W_j=i(S_i+T_j)c+\frac{S_i^2-T_j^2}{4R}\overline z.
+$$
+
+For each fixed $s,R$, the normalized real/imaginary pair is Haar on ordered orthonormal pairs: for example the imaginary direction of $Z_s$ is $((R-s^2/(4R))b+sc)/\tau_s$, a fixed rotation in the $(b,c)$ plane. This assertion is made before conditioning on $c$.
+
+At Fourier parameter $k=0$, equation (19) gives a vanishing normalized mean of $\|q\|_{X_\zeta^{-1/2}}^2$ over radii $[L,2L]$ and the circle in any fixed two-plane. Its bound is uniform in that plane, and tends to zero because $\nabla\log\gamma\in L^2$ is compactly supported and its small translations converge uniformly in $L^2$. Integrate over two-planes. For each shift change $R$ to $\tau_s(R)$; for large $L$, $1/2\le\tau_s'\le1$ and $\tau_s([L,2L])\subset[L,4L]$. Two adjacent dyadic averages thus give the same vanishing mean at every shifted phase.
+
+Sum these nonnegative squared norms over all phases, their negatives, and all constituent potentials: $q_1,q_2$ for secants; $q(\phi),q(\phi+\psi),q(\phi-\psi)$ for tangents. Each potential is included at every required phase, so $Q$ itself is small at both kinds of phase. For each finite rational list choose dyadic $L_k\to\infty$ whose total frame/radius mean is at most $2^{-k}$. Tonelli gives, for almost every frame, conditional radius means tending to zero. Select one radius in each interval where the sum tends to zero. Countably intersect the full-measure sets for all finite rational lists. Thus each such list has one simultaneous sequence for all its matrix entries; its radii may depend on the list. There is no uncountable intersection and no measurable choice of CGO solutions is needed.
+
+Along these sequences choose CGOs for $q_1$ at $Z_i$ and $q_2$ at $W_j$, or for the single background $q(\phi)$ at both lists. All their extended remainder norms tend to zero. The low/high-frequency split at $|\xi|=4\tau$ gives
+
+$$
+\|w\|_2\le C R^{-1/2}\|w\|_{X^{1/2}},\qquad
+\|\nabla w\|_2\le C R^{1/2}\|w\|_{X^{1/2}}.
+$$
+
+For fixed $i,j$, multiplication by $m_R=\eta e^{(Z_i+W_j)\cdot x}$ is bounded on either relevant $X^{1/2}$ with a uniform constant. Indeed
+
+$$
+\rho_\zeta(\xi+k)\le C(1+|k|)^2\rho_\zeta(\xi)
+$$
+
+follows by expanding $p_\zeta$ and using $|\xi|\le C(|\zeta|+|p_\zeta(\xi)|^{1/2})$. Weighted convolution bounds the multiplier norm by $C\|(1+|k|)\widehat m_R(k)\|_1$, uniformly bounded since its support is fixed and $Z_i+W_j$ stays bounded. Consequently the linear errors vanish by $X^{-1/2}$–$X^{1/2}$ duality. Negative phases in the finite list cover the reflected Fourier weight for complex bilinear pairings. The quadratic error is bounded by
+
+$$
+C\big(\|\nabla w_i\|_2\|w_j\|_2+
+\|w_i\|_2\|\nabla w_j\|_2+\|w_i\|_2\|w_j\|_2\big)\longrightarrow0.
+$$
+
+The derivative costs $R^{1/2}$ and $R^{-1/2}$ cancel. Finally the main exponential converges smoothly near $\operatorname{supp}Q$. We obtain, simultaneously for the whole finite matrix,
+
+$$
+\langle Q,v_{Z_i}v_{W_j}\rangle\longrightarrow
+F_c(S_i+T_j),\qquad F_c(t)=\langle Q,e^{itc\cdot x}\rangle.
+$$
+
+This proves the correlated finite-family distributional limit, rather than inferring it from separate two-solution uniqueness limits.
+
+**(iv) Fourier slices and finite-translate rigidity.** Since $A,B$ are bounded and compactly supported, $Q\in H^{-1}(\mathbb R^n)$ and its Fourier transform is smooth. Polar coordinates give
+
+$$
+\int_{S^{n-1}}\int_0^\infty
+|F_c(t)|^2\frac{t^{n-1}}{1+t^2}\,dt\,dc<\infty.
+$$
+
+For $n\ge3$ the radial weight is bounded below on $t\ge1$; including both directions and the harmless bounded interval shows $F_c\in L^2(\mathbb R)$ for almost every $c$. Almost every Haar frame has this property and the preceding simultaneous limits. Vanishing finite minors pass to the limit; continuity extends rational lists to real lists. Disintegrating frame measure over $c$ yields rank at most $r$ for every matrix $[F_c(S_i+T_j)]$ for almost every direction.
+
+This means the translates of $F_c$ span dimension at most $r$. Otherwise $r+1$ independent continuous translates admit $r+1$ point evaluations with invertible matrix, contradicting a minor identity. A nonzero $L^2$ function has no finite-dimensional translate span: its autocorrelation tends to zero at infinity by compactly supported $L^2$ approximation and Cauchy–Schwarz, so a sequence of sufficiently separated translates has fixed norm and pairwise distances bounded below. This contradicts finite-dimensional compactness. Thus $F_c=0$ almost everywhere in direction, and Fourier continuity and injectivity give $Q=0$. This uses no Riemann–Lebesgue assertion for a distribution.
+
+**(v) Return to conductivity.** In the secant case $\delta=\phi_1-\phi_2$ has zero trace and
+
+$$
+\operatorname{div}(e^{\phi_1+\phi_2}\nabla\delta)
+=e^{\phi_1+\phi_2}Q=0.
+$$
+
+In the tangent case $\psi=h/(2\sigma)$ has zero trace and $\operatorname{div}(\sigma\nabla\psi)=\sigma Q=0$. The product rules hold weakly for these Lipschitz multipliers. Testing by the respective zero-trace function and using positivity gives $\delta=0$ or $\psi=0$, contrary to distinctness or $h\ne0$. The physical and Sobolev conclusions follow from (i). $\square$
+

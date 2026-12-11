@@ -1,0 +1,586 @@
+Independent mathematical review, 12 December 2026
+
+Verdict: APPROVE for the fixed-collar statement and its stated compact-model
+transfer. I found no serious mathematical gap in the submitted proof. The
+fixed-collar result is fit for mathematical manuscript publication, with the
+scope and attribution qualifications below. This is a prose mathematical
+review, not kernel verification, an originality guarantee, or official
+acceptance. The optional collar-free route at the end is a proposed follow-up,
+not an enlargement of this approval.
+
+The reviewed bytes are the sibling lipschitz-cgo-finite-rank-proof.txt, saved
+unchanged as audited-proof-snapshot.txt, SHA-256
+654d89eb1e267283e9660915d9b77e7d47c4abf7d0a455726ff14a26145ce9ea.
+Line references below refer to that 30-line snapshot.
+
+The original Caro--Rogers arXiv:1411.8001v2 PDF was read using pypdf from
+../external-anchor-scout-audit/caro-rogers-v2.pdf. Its SHA-256 is
+0f2b83089cbe45c782cb0ffc83c19e4972af72f2e94c91c77f2dcfed9ff62f67.
+The extracted text, with original PDF page markers, is retained here.
+
+The canonical comparison is exactly Theory
+8b33d16d96088953a18f8bce39f53decf03b475a, file
+docs/develop/theory/SCALAR_EUCLIDEAN_NEUMANN_FINITE_DATA_ALIAS.md,
+read by local, read-only git show with lazy fetching disabled. The saved
+canonical-8b33d16d-source.txt is 98,710 bytes, SHA-256
+0375c07eb584afcd58413231d635ee2c310ca124a87502f1cf8b1f9ae884b35f.
+In particular, its Theorems 13.1, 14.1 and 16.1 have their existing, different
+spatial regularity hypotheses. The sibling finite-band continuation's
+theory-append.txt was inspected solely to check the claimed transfer of that
+argument. Its Sections 17--19 are not treated as part of the fixed canonical
+revision. The source citations and these distinct statuses must be preserved.
+
+1. Original CGO and averaging inputs: PASS (lines 5, 16--20).
+
+Caro--Rogers Proposition 2.5 starts on PDF p.8 and concludes on p.9.
+For a positive global Lipschitz conductivity gamma equal to one outside a
+ball of radius R_0, it gives, at every sufficiently large null phase zeta,
+
+  v_zeta = exp(zeta.x)(1+w_zeta),
+  ||w_zeta||_{X_zeta^(1/2)(Omega)} <= C ||q||_{X_zeta^(-1/2)},
+
+where |Re zeta|=|Im zeta|=tau and tau>C R_0^3 A^4 for an upper bound
+A>||grad log gamma||_infinity, A>1. There is no small-Lipschitz-norm
+assumption. A common threshold can be used for finitely many conductivities.
+The proposition concerns the restriction space and does not assert a unique
+global remainder. Near-minimal extensions may be chosen separately with at
+most twice the restriction norm. This is sufficient here.
+
+The source's p.3 defines
+
+  p_zeta(xi)=|xi|^2+2i zeta.xi,
+  rho_zeta(xi)=|zeta|+|p_zeta(xi)|,
+  ||u||_{X_zeta^b}^2=integral rho_zeta^(2b)|u_hat|^2.
+
+Equations (16), (17), (18), (19) are on PDF p.10. Equation (16) bounds
+the quadratic remainder by a constant times the two X^(1/2) norms; (17)
+bounds the linear terms by X^(-1/2)--X^(1/2) duality; (18) combines them.
+Equation (19) is the Haberman--Tataru averaged estimate used by the source.
+At k=0 its right side is a sum of O(lambda^-1), O(lambda^-1/2), and
+
+  sup_{|y|<1} ||grad log gamma -
+                     grad log gamma(. - lambda^-1/4 y)||_2^2.
+
+This last term tends to zero. Indeed grad log gamma has compact support
+and is L^2, and translations are continuous in L^2 uniformly in a ball of
+translation parameters shrinking to zero. The bound is uniform in the
+chosen two-plane. Thus it may be integrated over oriented two-planes.
+At k=0 there is no excluded nonzero-frequency condition: the source only
+requires lambda>=max(|k|,1). Consequently its conclusion really gives a
+vanishing normalized average of squared X^(-1/2) norms at null phases.
+It does not give smallness at every phase, and the draft does not use that
+stronger, unsupported assertion.
+
+For the tangent distribution, put phi=log sqrt(sigma) and
+psi=h/(2 sigma), extending psi by zero outside its support. Then
+
+  Q = Delta psi + 2 grad phi.grad psi
+    = (q(phi+psi)-q(phi-psi))/2,
+  q(theta)=Delta theta+|grad theta|^2.
+
+The identity is exact, with the factor 1/2 as written. Both exp(2(phi+psi))
+and exp(2(phi-psi)) are positive global W^(1,infinity) conductivities equal
+to one outside a ball. No smallness of psi is needed for this auxiliary
+construction. Include the background q and these auxiliary potentials at
+every required phase in the finite average. The secant case likewise
+includes both constituent potentials at every phase, rather than only q_1
+at the left phases and q_2 at the right phases. This ensures smallness of
+Q at all the phases needed for the linear errors.
+
+2. Haar marginal, radial substitution, simultaneous selection: PASS
+   (lines 13--18).
+
+Write z=alpha+i beta, with (alpha,beta,c) an orthonormal triple. For a real
+shift s set d=s^2/(4R), tau=R+d. The real and imaginary parts of the left
+phase are
+
+  Re Z_s=tau alpha,       Im Z_s=(R-d)beta+s c.
+
+Their squared lengths agree because (R-d)^2+s^2=(R+d)^2, and their dot
+product is zero. The right phase has
+
+  Re W_s=-tau alpha,      Im W_s=-(R-d)beta+s c.
+
+It has the same properties. Also
+
+  Z_s+W_t=i(s+t)c+(s^2-t^2)bar(z)/(4R).
+
+This proves exact nullity, the stated radius, and convergence of every
+cross sum, not just a diagonal sum. Exact rational checks of 12 choices
+are retained in phase-algebra-check.json as auxiliary checks; the identities
+above, rather than those spot checks, prove the general assertions.
+
+For fixed s,R, the normalized imaginary direction in the left phase is
+cos(theta) beta+sin(theta)c, with
+cos(theta)=(R-d)/tau and sin(theta)=s/tau. Thus it is a fixed rotation
+of a Haar frame, followed by projection onto its first two columns. Its
+ordered two-frame marginal is Haar on the Stiefel manifold V_2(R^n).
+The right phase has the same marginal, including its signs. In n=3 one
+can work with oriented triples and SO(3); the remaining column completes
+the required rotation. In higher dimensions the same equivariance and
+uniqueness of invariant probability on ordered two-frames apply. The
+rotation depends on R, which is harmless because this marginal assertion
+holds separately at every R before integration. It is NOT being claimed
+that the conditional pair law for a fixed c is the full Stiefel law.
+
+When R is large compared with |s|,
+
+  tau_s'(R)=1-s^2/(4R^2),
+  1/2 <= tau_s'(R) <= 1,
+  tau_s([L,2L]) is contained in [L,4L].
+
+For any nonnegative integrand its shifted R-average is therefore bounded
+by a fixed constant times the two normalized unshifted averages over
+[L,2L] and [2L,4L]. Equation (19), integrated over planes, makes these
+tend to zero. The draft correctly accounts for the radial substitution;
+invariance of the frame marginal alone would not suffice.
+
+For a fixed finite rational list let G(R,omega) be the sum of all the
+required squared potential norms at its phases. It is measurable and
+nonnegative. Choose dyadic L_k with
+
+  integral_frames (1/L_k) integral_[L_k,2L_k] G <= 2^-k.
+
+Tonelli implies that the sum of the conditional averages is finite for
+almost every frame. For each such frame choose one radius per interval
+where G is at most twice its average (with the zero case interpreted
+directly). All required potential norms then tend to zero on this one
+sequence. Intersect the full-measure frame sets for the countably many
+finite rational lists. The radius sequence may depend on the list; the
+frame can be chosen from the resulting common full-measure set. This is
+enough for every determinant identity. No measurable selection of the
+CGO remainders is required, and no uncountable intersection is used.
+
+3. Weak form, signs and the tangent identity: PASS (lines 5--11).
+
+For a=sqrt(sigma), b=grad log a, expand the conductivity energy exactly:
+
+  integral sigma grad(v/a).grad(w/a)
+    = integral grad v.grad w - b.grad(vw)+|b|^2 vw = B_b(v,w).
+
+In particular q=div b+|b|^2 has the PLUS divergence sign and its
+distributional action contributes MINUS integral b.grad(vw). On H^1_0
+the Dirichlet problem is coercively equivalent to the conductivity
+Dirichlet problem by the invertible Lipschitz multiplier a. B_b itself
+has a nontrivial kernel on all H^1; no coercivity on that full space is
+needed or asserted. Its equation against zero-trace tests is precisely
+(-Delta+q)v=0.
+
+For arbitrary traces f,g define its Dirichlet boundary form T_b by using
+the solution with trace f and any H^1 extension of g. With M denoting
+multiplication by a_boundary^-1, its full-trace realization is
+
+  T_b = M^* D_sigma M.
+
+This formula requires no normal trace of grad a. For v_1,v_2 solutions of
+the two respective equations, symmetry and independence of the extension
+in the other slot give
+
+  <(T_b1-T_b2)tr(v_1),tr(v_2)>
+    = (B_b1-B_b2)(v_1,v_2)
+    = <q_1-q_2,v_1 v_2>.
+
+The gradient terms cancel; the potential difference has the sign shown.
+Under the collar hypothesis the common boundary multiplier is fixed and
+Q has support strictly inside Omega. More explicitly Q=div A+B with
+
+  A=b_1-b_2,       B=|b_1|^2-|b_2|^2
+
+bounded, compactly supported interior coefficients. This defines the
+bilinear action on H^1 products by one derivative and L^2 Cauchy--Schwarz.
+One must not infer that an arbitrary H^-1 distribution acts on every
+H^1 times H^1 product; the displayed bounded-coefficient structure is what
+makes this action valid. The draft uses that structure.
+
+Along sigma+t h with h zero in a boundary neighborhood, the boundary
+multiplier M is constant. For fixed Schrödinger traces, derivatives of
+the two solutions have zero trace. Their contributions vanish in the
+energy derivative by the weak equation. Since dot b=grad psi,
+
+  <dot T_b f,g>
+    = integral -grad psi.grad(v_f v_g)
+               +2 b.grad psi v_f v_g
+    = <Q,v_f v_g>.
+
+Here psi=h/(2 sigma), NOT h/(2 sqrt(sigma)); the latter would be the
+derivative of a, a different variable. Differentiability follows from
+the bounded coercive conductivity inverse and the W^(1,infinity)
+differentiability of a_t. The conductivity DtN derivative has positive
+energy sign integral h grad u.grad w. Its physical NtD derivative has
+negative sign
+
+  D N_sigma[h] = -N_sigma (D D_sigma[h]) N_sigma.
+
+These signs agree with the weak-form calculation and with APSS
+Proposition 5.1. Finite rank is insensitive to the minus sign, but the
+proof does not need to discard it.
+
+As a useful consistency check only, when a is smooth, B_b differs from
+the standard Schrödinger energy by the boundary term
+-integral_boundary (partial_nu log a)vw. Thus using B_b avoids precisely
+the normal derivative that would be unjustified at Lipschitz regularity.
+
+4. Exact passage between physical, Sobolev and matrix ranks: PASS
+   (line 11).
+
+Use X=H^(1/2)(Gamma)/R and Y=H^(-1/2)_0(Gamma). The DtN D_sigma:X->Y
+and Sobolev NtD N_sigma:Y->X are inverse isomorphisms. For secants,
+
+  N_1-N_2 = N_1(D_2-D_1)N_2.
+
+For tangents use the inverse derivative above. Composition on both sides
+by these isomorphisms preserves the rank exactly, not just its finiteness.
+
+Let H=L^2_0(Gamma,dS), and identify X with its global mean-zero H^(1/2)
+representatives. If the restriction of a Sobolev NtD secant or derivative
+to H has rank r in physical L^2 output, its range has a basis consisting
+of r such H^(1/2) representatives. That span is closed in X. Approximate
+each Y input by H inputs and use continuity into X to put the full range
+inside the same span. The restricted range already realizes r independent
+vectors, so the ranks agree. Conversely restricting the input cannot
+increase the rank and the output inclusion is injective. Lifting the DtN
+from X to H^(1/2) changes no rank, since it kills the global constant.
+
+The multipliers M are invertible on the FULL trace space. They are not
+required to preserve ordinary constants or mean-zero traces: for example,
+T_b has kernel spanned by a_boundary, not by 1. Using the full-trace
+conjugation before any conductivity quotient resolves that issue.
+Complexification preserves finite real rank. Finally a rank-r boundary
+form factors every matrix [<Q,v_i w_j>] through an r-dimensional range,
+so all (r+1)-minors vanish. The CGO traces can grow with R without affecting
+this exact algebraic rank statement.
+
+There is only ONE total-current constraint and ONE additive voltage gauge,
+even if Gamma has several components. The proof never attempts to invert
+the compact physical NtD as an operator on L^2_0.
+
+5. Multipliers and all remainder terms: PASS (lines 18--20).
+
+For nu=|zeta|>=1 the low/high-frequency split yields
+
+  ||u||_2 <= C nu^-1/2 ||u||_{X_zeta^(1/2)},
+  ||grad u||_2 <= C nu^1/2 ||u||_{X_zeta^(1/2)},
+  |xi| <= C(nu+|p_zeta(xi)|^(1/2)).
+
+The quadratic-symbol expansion gives
+
+  |p_zeta(xi+k)-p_zeta(xi)|
+    <= 2|xi||k|+|k|^2+2nu|k|,
+  rho_zeta(xi+k) <= C(1+|k|)^2 rho_zeta(xi).
+
+Consequently convolution and the weighted Young inequality imply
+
+  ||m u||_{X_zeta^(1/2)}
+    <= C ||(1+|k|) m_hat(k)||_1 ||u||_{X_zeta^(1/2)}.
+
+Take m=chi exp((Z_i+W_j).x), with chi smooth and identically one in a
+neighborhood of the support of Q. For each fixed list these compactly
+supported multipliers have uniformly bounded derivatives of every fixed
+order, hence uniformly bounded weighted Fourier L^1 norm. Complex rather
+than purely imaginary exponent sums cause no problem because the sums
+stay bounded and chi has fixed compact support.
+
+There is a minor convention worth making explicit in publication, not a
+gap: with complex bilinear distribution pairings the weighted Fourier
+dual norm is naturally reflected in frequency. Here Q is real, so
+|Q_hat(-xi)|=|Q_hat(xi)|. Thus the same displayed X_zeta^(-1/2) norm of
+Q bounds |<Q,m u>|. Equivalently one may add the finitely many negative
+phases to the averaged list. In either convention the linear terms tend
+to zero by smallness of Q and the remainders at every required phase.
+
+For Q=div A+B the quadratic term is bounded by a fixed list-dependent
+constant times
+
+  ||grad u||_2||v||_2 + ||u||_2||grad v||_2 + ||u||_2||v||_2.
+
+All phase radii are comparable to R. Its first two terms are therefore
+O(||u||_X ||v||_X), and its last term is even O(R^-1||u||_X||v||_X).
+They tend to zero. The same estimates apply to Q for the tangent case.
+The main exponential tends in C^infinity on a common compact neighborhood
+to exp(i(S_i+T_j)c.x), so distributional continuity gives the asserted
+main term. This proves entrywise convergence of the WHOLE finite matrix.
+Closedness of vanishing minors then passes its rank bound to the limit.
+
+6. Polar H^-1 and translation rigidity: PASS (lines 22--28).
+
+The compactly supported coefficients A,B are L^2. Thus Q=div A+B belongs
+to H^-1(R^n), and
+
+  integral_(sphere) integral_0^infinity
+    |Q_hat(t c)|^2 t^(n-1)/(1+t^2) dt dc < infinity.
+
+For n>=3 and t>=1 the radial weight is at least 1/2. Tonelli therefore
+gives L^2 integrability on the positive ray for almost every c; include
+the opposite directions to get both half-rays. Compact support makes
+Q_hat smooth, hence bounded on the intervening finite interval. This
+proves F_c(t)=<Q,exp(it c.x)> belongs to L^2(R) for almost every c.
+It does NOT assert a restriction theorem for every direction or decay
+of the Fourier transform of an arbitrary compact distribution. No
+Riemann--Lebesgue argument is needed for Q.
+
+Disintegrating Haar frame measure over its last direction c shows that
+almost every c admits a frame in the common good set from paragraph 2,
+also satisfying the polar property. For that frame the rational-list
+matrix rank bounds hold. Continuity of F_c extends each finite minor
+identity to all real lists. This obtains the advertised almost-everywhere
+direction conclusion without fixing c before averaging.
+
+If r+1 translates of a continuous F_c were independent, their evaluation
+vectors would span all of C^(r+1); otherwise one fixed nonzero coefficient
+vector would annihilate them at every point, contradicting independence.
+Choose r+1 evaluation points forming an invertible matrix. This contradicts
+the minor identities, so the translate span has dimension at most r.
+
+For any nonzero L^2 function F its autocorrelation tends to zero at infinity:
+first prove it for compactly supported L^2 approximants and then use
+Cauchy--Schwarz. Choose T so that translations with shift difference at
+least T have inner product of magnitude at most ||F||_2^2/2. Then the
+translates by jT have equal norms and pairwise distances at least ||F||_2.
+They cannot lie in a bounded subset of a finite-dimensional space. Thus
+F_c=0, first in L^2 and then everywhere by continuity. Polar coordinates
+give Q_hat=0 almost everywhere; continuity and Fourier injectivity give
+Q=0 as a distribution.
+
+Finally, with delta=phi_1-phi_2,
+
+  Q=Delta delta+(grad phi_1+grad phi_2).grad delta,
+  div(exp(phi_1+phi_2)grad delta)=exp(phi_1+phi_2)Q.
+
+The Lipschitz multiplier product rule is valid for these H^-1 distributions.
+The common boundary trace makes delta zero-trace. Testing against delta
+forces delta=0. For tangents the same argument uses
+div(exp(2phi)grad psi)=exp(2phi)Q and gives psi=h=0. There is no sign or
+zero-energy spectral obstruction because these are conductivity-conjugate
+coercive Dirichlet problems.
+
+7. C^2 map and normalized secant/tangent transfer: PASS (line 30).
+
+The precise parameter interpretation is the usual one in canonical
+Theorem 14.1: an open O in R^d, a positive injective immersion
+sigma:O->W^(1,infinity)(Omega) of class C^2 in that Banach topology,
+a compact K contained in O, and one coefficient fixed on one full
+boundary collar throughout the chart. It is useful to state this
+explicitly when replacing the canonical spatial C^2 regime. The collar
+need not have a smooth reference coefficient for this argument. First
+parameter tangents belong to W^(1,infinity) and vanish in that collar,
+since functions vanishing there form a closed linear subspace. Injectivity
+of the parameter differential makes each nonzero parameter tangent a
+nonzero coefficient perturbation.
+
+On V=H^1(Omega)/R, let A_sigma:V->V^* be the affine variational energy
+operator, L:H->V^* the Neumann load map, and T:V->H the globally
+mean-zero boundary trace. Then
+
+  N_sigma=T A_sigma^-1 L.
+
+Inversion is analytic on the open positive L^infinity cone, with the
+standard local uniform coercivity bounds. T is compact through the
+H^(1/2) trace embedding. Hence sigma->N_sigma is analytic into compact
+operators on H; its derivatives are compact too. This also independently
+checks APSS Proposition 5.1, whose saved source excerpt was read. The
+continuous inclusion W^(1,infinity)->L^infinity and the chain rule give
+p->N(p) of class C^2 in operator norm. No spatial second derivatives of
+sigma and no C^2 spatial regularity of parameter tangents are required.
+
+For compact K define
+
+  C = closure{(N(p)-N(q))/|p-q| : p,q in K, p!=q}
+      union {DN(p)[v] : p in K, |v|=1}.
+
+This is norm compact. A sequence of secants has a subsequence with endpoints
+converging in K. Distinct limiting endpoints give an actual normalized
+secant. Coincident endpoints, after taking a convergent subsequence of
+unit parameter directions, give DN(p)[v] by the fundamental theorem of
+calculus on short segments inside a compact neighborhood of K in O.
+Thus every limit is an actual secant or a unit tangent, all of infinite
+rank by this proof. Infinite rank is NOT being assumed closed under norm
+limits. Compactness now gives min_(A in C) s_k(A)>0 for every fixed k.
+
+For nested finite-dimensional orthogonal P_L converging strongly to I,
+compactness of each A gives ||A-P_L A P_L||->0. A finite operator-norm
+net makes this convergence uniform on C. Hence one sufficiently large
+band has a simultaneous input/output singular-value margin for every
+member of C. This is the missing hypothesis if one tried to use an
+infinite-dimensional Gaussian rank criterion directly on a prescribed
+finite-dimensional current space; the draft explicitly invokes the
+existing compression argument instead.
+
+The near-diagonal parametrization is
+
+  (p,v,t) -> integral_0^1 DN(p-u t v)[v] du,
+  p in K, v in S^(d-1), 0<=t<=rho, p-tv in K.
+
+With rho chosen inside the chart this is Lipschitz on finitely many
+bounded parameter patches because N is C^2. Its covering exponent is
+d+(d-1)+1=2d. Far secants have the same exponent by their Lipschitz
+parametrization in K times K. General compact K need not be convex or
+a manifold. This verifies exactly the entropy and compact normalized
+family inputs to the inspected sibling finite-band/confidence proof.
+One can retain r=2d+1 voltage rows and choose restricted rank k=r+1
+for its Gaussian inverse-moment estimate. Spatial Lipschitz regularity
+causes no change to that probability argument.
+
+Consequently the fixed-model, model-dependent sufficiently large finite
+band, one common current, and 2d+1 scalar voltage functionals transfer
+with their original Gaussian design assumptions and confidence constants.
+The bandwidth and constants are selected after the compact model. This
+does not assert that every preassigned band works, or that one current
+identifies every positive Lipschitz coefficient in an infinite-dimensional
+class. For a C^1 injective chart, only the off-diagonal qualitative
+incidence consequence is claimed, correctly; immersion and the C^2
+normalized-family argument are needed for the quantitative transfer.
+
+8. Fault-finding disposition and publication recommendations.
+
+There are no blocking findings against the fixed-collar proof. In
+particular the normal-derivative sign issue, the Haar versus fixed-c
+issue, the shifted radial variable, simultaneous rather than diagonal
+CGO selection, and the H^-1 radial restriction all survive direct checks.
+It would be wrong to manufacture a counterexample to the theorem merely
+because (19) is an averaged estimate: the finite-list subsequence argument
+is precisely the repair that makes averaged control sufficient.
+
+For publication I recommend expanding three terse points using the
+calculations in this review: state the frame-conditioned subsequence
+argument; identify the real-distribution convention in the linear
+duality estimate; and state O, K, the C^2(W^(1,infinity)) topology and
+the compact normalized-family argument explicitly. These are exposition
+improvements, not missing mathematical hypotheses under the conventional
+meaning of the draft's parameter chart.
+
+Two concrete pitfalls must NOT be imported in a collar-free continuation:
+
+  (a) Finite rank alone does not imply smoothing for rough operators.
+      On a smooth boundary choose a non-smooth mean-zero psi in L^2,
+      for instance a centered characteristic function of a boundary patch.
+      The symmetric operator P f=(integral f psi)psi is rank one,
+      bounded H^(1/2)->H^(-1/2), kills the global constant and has
+      mean-zero range, but is not smoothing. This is a counterexample
+      to that proposed inference, not a conductivity counterexample and
+      not a defect in the submitted proof. Canonical Section 16 uses
+      additional smooth boundary calculus, which cannot just be reused
+      at W^(1,infinity) regularity.
+
+  (b) Matching boundary values does not make the zero extension of an
+      interior potential difference correct if its boundary-supported
+      distribution is omitted. In a flat boundary patch, take phi_2=0
+      and phi_1=t_+ near t=0, cut off away from the patch, with t the
+      inward normal coordinate. The positive Lipschitz conductivities
+      exp(2phi_j) have equal boundary values. However the global
+      Delta(t_+) includes a nonzero surface delta. Keeping only the
+      interior classical expression discards that term. The larger-domain
+      distributional construction below retains it. Again, the submitted
+      fixed-collar hypothesis avoids this issue completely.
+
+9. Minimal clean route beyond a common collar (optional follow-up).
+
+The most economical missing lemma is boundary VALUE determination modulo
+compact DtN differences at Lipschitz regularity, not recovery of a normal
+derivative or an entire boundary jet. Here is a concrete route and the
+reason that lemma suffices.
+
+First use the exact Sobolev inverse identity to replace finite physical
+NtD rank by finite rank of P=D_sigma1-D_sigma2. This P is compact from
+H^(1/2) to H^(-1/2). At a smooth boundary point x_0, construct bounded
+H^(1/2) data f_h weakly tending to zero, localized near x_0 and oscillating
+at tangential wavelength h, with
+
+  <D_sigma f_h,f_h> -> C_chi sigma(x_0),  C_chi>0.
+
+In the complex notation in this paragraph the quadratic energy pairing
+is Hermitian. Real and imaginary parts give an equivalent real argument.
+One elementary construction in flattened coordinates y',t>=0 is the trace
+of
+
+  V_h(y',t)=h^(1/2) delta^(-(n-1)/2) chi(y'/delta)
+             exp(i theta.y'/h) exp(-t/h),
+  |theta|=1, delta=h^(1/2),
+
+with a fixed normal cutoff on the delta scale. Its leading energy is
+sigma(x_0) integral|chi|^2, its L^2 boundary norm tends to zero, and its
+H^(1/2) boundary norms stay bounded. The coefficient/metric freezing
+error is O(delta); the flat cutoff residual tends to zero in H^-1
+(on this frequency scale it is O(h/delta) with negligible normal-cutoff
+tail). Variational coercivity compares V_h with the exact solution with
+that trace, with H^1 error o(1). This proves the displayed energy limit
+without a classical pseudodifferential expansion of a rough coefficient.
+One may instead prove/cite a precise boundary-concentration lemma of this
+form. That lemma should be written in full in any collar-free submission.
+
+Compactness makes <P f_h,f_h> tend to zero, hence
+sigma_1(x_0)=sigma_2(x_0). The traces are continuous, so equality is on
+the whole boundary. For a derivative P=D D_sigma[h], the same background
+packets and the variational identity give
+<P f_h,f_h> -> C_chi h(x_0), yielding h_boundary=0.
+
+Next extend the two conductivities by a COMMON Lipschitz extension outside
+Omega, equal to one outside a ball, using only their now equal boundary
+values. Work with CGO solutions on a larger smooth domain D with
+closure(Omega) strictly inside D. Define, globally,
+
+  Q=div(b_1-b_2)+(|b_1|^2-|b_2|^2).
+
+Its coefficient fields vanish almost everywhere outside Omega, so Q has
+support in closure(Omega), compactly inside D. It may include a surface
+distribution; DO NOT replace it by a potential extended by zero from the
+open interior. For H^1 solutions on D, its global coefficient pairing is
+exactly the difference of the two interior B forms, because the exterior
+coefficient differences vanish. Equal a_boundary makes that difference
+factor through the finite-rank physical DtN difference just as before.
+Proposition 2.5 is then applied on D, not merely on Omega. The cutoff for
+the multiplier argument equals one near closure(Omega). Every averaging,
+remainder and polar H^-1 argument above still applies to this global Q.
+Consequently finite rank forces global Q=0. Testing the resulting
+conductivity-conjugate equation for phi_1-phi_2, whose boundary trace is
+zero, gives equality inside Omega. No normal derivative is used.
+
+For tangents, h_boundary=0 permits a Lipschitz zero extension of h and of
+psi=h/(2sigma) across a smooth boundary. With a fixed background extension,
+the auxiliary exp(2(phi+/-psi)) remain admissible global Lipschitz
+conductivities, and the identical larger-domain argument applies.
+
+Thus boundary-value recovery modulo compactness plus larger-domain CGO is
+a cleaner route than trying to recover undefined Lipschitz normal jets.
+It identifies a plausible full collar-free secant/tangent extension with
+one concrete additional boundary lemma. This audit's APPROVE verdict
+remains restricted to the submitted fixed-collar theorem; it is not a
+separate completed publication review of that stronger theorem.
+
+10. Exact attribution, scope and operational completion.
+
+The open question is Giovanni S. Alberti, Damiano Poletti, Simone Sanna
+and Matteo Santacesaria, Analytic inverse problems with finitely many random
+measurements, arXiv:2608.14324v2, Section 1.5. The saved primary HTML's
+actual Section 1.5 was read and extracted here: it distinguishes a single
+physical current with whole boundary voltage from 2d+1 scalar observations,
+asks about a nonlinear zero-one extension, and asks about confidence-dependent
+stability. APSS Theorems 3.2/3.4 concern independent current/test pairs,
+not 2d+1 rows of one repeated current. Proposition 5.1 is an explicit
+analytic compact-operator antecedent for the map used here.
+
+Harrach, arXiv:2612.09272v1, Lemma 1 is the rank-versus-dimension incidence
+criterion; Lemma 3 already proves secant and tangent infinite rank in its
+piecewise polynomial class; Theorem 1 and Corollary 1 already give one
+generic current for that class, with local access in dimension at least
+two. The stored primary-source excerpts were inspected. Those existing
+results must not be rebranded as new or superseded by this full-boundary,
+n>=3, fixed-collar Lipschitz argument. Compact inverse stability also has
+the Bourgeois and Alberti--Arroyo--Santacesaria antecedents explicitly
+credited by the canonical source, and the finite-band compression devices
+have the APSS antecedents identified in the inspected continuation.
+
+This review approves neither arbitrary rough conductivities, dimension
+two by this CGO argument, partial boundary recovery, inverse scattering,
+a universal nonlinear zero-one law, a prescribed band independent of the
+model, numerical bandwidth/conditioning estimates, noise/minimax bounds,
+a reconstruction algorithm, priority, Lean verification nor official
+acceptance. The earlier finite-data aliases retain their original
+quantifiers. The quantitative probability transfer is about experimental
+design for each fixed compact immersed model.
+
+All writes were confined to this audit work target and the designated
+runner attempt directory. No repository writes, worktrees, builds,
+Oracle calls, delegation, external messages or posts were performed.
+No temporary build trees or downloads were created. Retained local files
+are the audit and its exact source/check evidence; runner artifacts are
+retained for terminal receipt delivery.

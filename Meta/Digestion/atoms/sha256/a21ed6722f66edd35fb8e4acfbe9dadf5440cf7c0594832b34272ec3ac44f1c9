@@ -1,0 +1,9 @@
+**Theorem 22.2 (Full physical Lipschitz secant and tangent rank).** On the domain above:
+
+1. For any distinct real uniformly positive $\sigma_1,\sigma_2\in W^{1,\infty}(\Omega)$, the actual physical operator $N_{\sigma_1}-N_{\sigma_2}:H\to H$ has infinite rank.
+2. For any such $\sigma$ and any nonzero real $h\in W^{1,\infty}(\Omega)$, the actual directional derivative $DN_\sigma[h]:H\to H$ has infinite rank.
+
+No collar, boundary matching, boundary normal derivative or sign condition is imposed. Both conclusions also hold in the natural Sobolev realization $Y\to X$.
+
+Proof. We give the common finite-rank contradiction in five steps.
+

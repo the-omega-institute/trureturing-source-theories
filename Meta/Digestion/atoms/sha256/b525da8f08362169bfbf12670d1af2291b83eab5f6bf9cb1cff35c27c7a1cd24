@@ -1,0 +1,24 @@
+**(i) Physical rank, inverse identities and boundary values.** The bounded onto Lipschitz trace map $H^1(\Omega)\to H^{1/2}(\Gamma)$ and coercivity on $H^1(\Omega)/\mathbb R$ give the stated Sobolev inverse isomorphisms. They satisfy
+
+$$
+\mathcal N_1-\mathcal N_2
+=\mathcal N_1(\mathcal D_2-\mathcal D_1)\mathcal N_2,
+\qquad D\mathcal N_\sigma[h]
+=-\mathcal N_\sigma(D\mathcal D_\sigma[h])\mathcal N_\sigma.
+$$
+
+Thus the corresponding Sobolev ranks agree. Physical and Sobolev NtD maps have exactly the same finite rank: if the physical range is finite dimensional, choose its basis among mean-zero $H^{1/2}$ outputs. This span is closed in $X$. Density of $H$ in $Y$ and continuity into $X$ put every Sobolev output in that same span. Conversely, restriction and the injective output inclusion preserve independence of those basis vectors. Lifting the DtN form from $X$ to the full trace space does not change rank, since constants are annihilated. Finite physical rank consequently gives finite DtN rank and, by Lemma 22.1, matching boundary conductivities or zero boundary trace of $h$.
+
+For clarity, the actual physical identities, for real currents $f,g$, are
+
+$$
+\begin{aligned}
+\langle g,(N_1-N_2)f\rangle_H
+ &=\int_\Omega(\sigma_2-\sigma_1)\nabla u_f^{\sigma_1}\cdot\nabla u_g^{\sigma_2},\\
+\langle g,DN_\sigma[h]f\rangle_H
+ &=-\int_\Omega h\nabla u_f^\sigma\cdot\nabla u_g^\sigma.
+\end{aligned}
+$$
+
+These also fix the negative Neumann derivative sign; the differentiated Dirichlet energy in Lemma 22.1 has the positive sign.
+

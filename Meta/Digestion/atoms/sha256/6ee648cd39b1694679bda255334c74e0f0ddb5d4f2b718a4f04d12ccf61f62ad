@@ -1,0 +1,44 @@
+**(ii) Global extensions and the boundary-supported potential.** Extend $\sigma_1$ to a bounded positive $W^{1,\infty}(\mathbb R^n)$ function equal to $1$ off a ball: take a Lipschitz extension, clamp it between positive constants, and join it to $1$ with a smooth cutoff equal to $1$ near $\overline\Omega$. Since the boundary traces agree, the zero extension $E_0(\sigma_2-\sigma_1)$ belongs to $W^{1,\infty}(\mathbb R^n)$. Indeed the Lipschitz-domain trace formula gives its distributional derivatives as the zero extensions of its interior derivatives; these and the function are bounded. Set the second extension to $\sigma_1+E_0(\sigma_2-\sigma_1)$. It is positive separately inside and outside, agrees with the first outside $\Omega$, and equals $1$ far away. For a tangent extend $\sigma$ similarly and extend $h$ by zero. This argument needs no extension theorem for second derivatives.
+
+For the global extensions put
+
+$$
+\phi=\log\sqrt\sigma,\quad b=\nabla\phi,\quad
+q(\phi)=\operatorname{div}b+|b|^2.
+$$
+
+The symmetric bilinear form on $H^1(\Omega)$ is exactly
+
+$$
+\mathfrak B_b(v,w)=\int_\Omega\nabla v\cdot\nabla w-b\cdot\nabla(vw)+|b|^2vw
+=\int_\Omega\sigma\nabla(v/\sqrt\sigma)\cdot\nabla(w/\sqrt\sigma).
+$$
+
+Its zero-trace equation is $(-\Delta+q)v=0$. The corresponding full-trace boundary form is $\mathcal T_b=M^*\mathcal D_\sigma M$, where $M$ multiplies by $(\sqrt\sigma|_\Gamma)^{-1}$. These multipliers are bounded and invertible on $H^{1/2}(\Gamma)$: bounded Lipschitz multiplication acts on $L^2$ and $H^1$ in boundary charts and hence on $H^{1/2}$ by interpolation. The conjugation is on the full trace space; $M$ need not preserve constants. Unique solvability follows from the conductivity Dirichlet problem and the positive Lipschitz multiplier.
+
+For a secant take
+
+$$
+Q=q(\phi_1)-q(\phi_2)=\operatorname{div}A+B,\quad
+A=b_1-b_2,\quad B=|b_1|^2-|b_2|^2.
+$$
+
+The bounded coefficients $A,B$ are supported in $\overline\Omega$. The whole-space distribution $Q$ retains any boundary-supported part of $\operatorname{div}A$. For a tangent put $\psi=h/(2\sigma)$ globally and take
+
+$$
+Q=\Delta\psi+2\nabla\phi\cdot\nabla\psi
+=\tfrac12\{q(\phi+\psi)-q(\phi-\psi)\}.
+$$
+
+This again has the same bounded-coefficient form and support. The two auxiliary conductivities $e^{2(\phi\pm\psi)}$ are positive, Lipschitz and equal to $1$ far away.
+
+Choose a smooth ball $D$ strictly containing $\overline\Omega$ and all extension supports, and $\eta\in C_c^\infty(D)$ equal to $1$ near $\overline\Omega$. For $v,w\in H^1(D)$ define
+
+$$
+\langle Q,vw\rangle=-\int A\cdot\nabla(\eta vw)+\int B\eta vw.
+$$
+
+This is well defined by $H^1H^1\subset W^{1,1}$ locally and is independent of this cutoff. It equals $(\mathfrak B_{b_1}-\mathfrak B_{b_2})(v,w)$ in the secant case. For solutions of the two equations it equals the difference of their boundary forms on the two traces, by the weak equations and symmetry. The multipliers $M$ agree by (i). For a tangent, the path $\sigma+th$ has fixed boundary trace; its boundary-form derivative on two background solutions equals $\langle Q,vw\rangle$. Derivatives of solutions with fixed traces have zero trace, so their energy terms vanish. Differentiability follows from the coercive conductivity inverse and differentiable $W^{1,\infty}$ multipliers.
+
+Therefore, if the original operator had finite rank $r$, every $(r+1)$-square matrix $[\langle Q,v_iw_j\rangle]$ of the appropriate solutions would have zero determinant. This uses exact algebraic rank, irrespective of the sizes of their traces. An arbitrary $H^{-1}$ distribution is not asserted to act on all such products; the displayed bounded-coefficient representation supplies the action.
+

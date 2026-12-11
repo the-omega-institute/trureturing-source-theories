@@ -1,0 +1,91 @@
+{
+  "source_id": "scalar-euclidean-neumann-finite-data-alias",
+  "source_path": "docs/develop/theory/SCALAR_EUCLIDEAN_NEUMANN_FINITE_DATA_ALIAS.md",
+  "accepted_predecessor": "41cd7d4d4c83d70d7ced1ec8789c90a05958ddbc",
+  "sections": [
+    22,
+    23,
+    24
+  ],
+  "approved_suffix": {
+    "bytes": 29040,
+    "sha256": "8a1a128148b1df853fdb21221899b958d2d929c746982c13e63ff09d2b51aa0f",
+    "preserved_once": "Exact suffix of docs/develop/theory/SCALAR_EUCLIDEAN_NEUMANN_FINITE_DATA_ALIAS.md"
+  },
+  "files": [
+    {
+      "path": "preparation/proof-receipt.txt",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-lipschitz-manuscript-prep/proof-receipt.txt",
+      "bytes": 11312,
+      "sha256": "85a521217889e323d6e4b3a188d323bdd71277d3fc694f05634407049c261016"
+    },
+    {
+      "path": "preparation/verification.json",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-lipschitz-manuscript-prep/verification.json",
+      "bytes": 670,
+      "sha256": "12452dd2fc1e4f8c4ceafe4be48590ee1b2ad483206e6417d174da5200b41548"
+    },
+    {
+      "path": "preparation/artifact-manifest.json",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-lipschitz-manuscript-prep/artifact-manifest.json",
+      "bytes": 6099,
+      "sha256": "772e7a2ed9cdc8f30a120968d8586431fa3da8947fa84f3f5f7530f4f30410a7"
+    },
+    {
+      "path": "preparation/input-receipt.json",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-lipschitz-manuscript-prep/input-receipt.json",
+      "bytes": 4984,
+      "sha256": "b6d8e88a90ad6f504b769217eed73ec30749aa8803043ff74af7fc4568393dcf"
+    },
+    {
+      "path": "reviews/fixed-collar-audit.txt",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-lipschitz-audit/audit.txt",
+      "bytes": 30075,
+      "sha256": "91734bca90052791e7b99428b0756894ee1016e835332ee58ee5da6c0426740b"
+    },
+    {
+      "path": "reviews/full-smooth-domain-audit.txt",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-lipschitz-full-audit/audit.txt",
+      "bytes": 15424,
+      "sha256": "4f7c662497bc62135ce70aaaaeede4586c53e43e3bd3b01c368c36af916c367d"
+    },
+    {
+      "path": "reviews/full-smooth-domain-result.json",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-lipschitz-full-audit/result.json",
+      "bytes": 7918,
+      "sha256": "3fb695e0583749088d99551bc5041c19170a432cce63e09736dfad3a9a33fb1e"
+    },
+    {
+      "path": "author/lipschitz-cgo-finite-rank-proof.txt",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/lipschitz-cgo-finite-rank-proof.txt",
+      "bytes": 9834,
+      "sha256": "654d89eb1e267283e9660915d9b77e7d47c4abf7d0a455726ff14a26145ce9ea"
+    },
+    {
+      "path": "author/lipschitz-boundary-rank-extension.txt",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/lipschitz-boundary-rank-extension.txt",
+      "bytes": 6464,
+      "sha256": "43122d1cf68fd1a30c64f16fc6a0fe97f753d9fa4fd76d5fd5bfaceb1bf636f8"
+    },
+    {
+      "path": "author/lipschitz-domain-rank-extension.txt",
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/lipschitz-domain-rank-extension.txt",
+      "bytes": 3509,
+      "sha256": "e304fa00e6233326a421b7ab89f1155eb42692006c0fd09fba00738509a2fc6b"
+    }
+  ],
+  "reviews": {
+    "fixed_collar": "Independent approval applies only to fixed-collar smooth-domain proof.",
+    "full_smooth": "Independent approval applies to combined collar-free smooth-domain proof.",
+    "final_domain": "Owner-verified Lipschitz-domain reduction uses the primary Brown-Garcia-Zhang Theorem 5.1 (journal A.1); not relabelled an independent audit."
+  },
+  "primary_inputs": {
+    "ASS": "arXiv:2612.13517v1 section 1.4 p.4, Propositions 6.5/6.7, Theorems 3.1/3.2/A.4",
+    "Brown-Garcia-Zhang": "DOI 10.1088/0266-5611/32/11/115015, repository PDF Theorem 5.1 p.19, journal Theorem A.1",
+    "Caro-Rogers": "arXiv:1411.8001v2, Theorem 1; Proposition 2.5 pp.8-9 and equation (19) p.10",
+    "Harrach": "arXiv:2612.09272v1 Lemmas 1/3 and Theorem 1/Corollary 1"
+  },
+  "no_PDFs": true,
+  "prepared_requests": "Preserved at original preparation path; resolve actual native bindings only after acceptance.",
+  "claims": "Prose publication and native repository intake only; all new formalization targets remain residual-open; no Lean/kernel or priority claim."
+}
