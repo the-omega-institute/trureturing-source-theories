@@ -1,0 +1,94 @@
+**Theorem 114.1 (Original-source polynomial residuals).** On these projected matrix spaces put
+
+$$
+ \mathcal L X=A^>X+XC^>+pX,\qquad
+ \mathcal M_sX=(A^>+tI)X(C^>+tI),\qquad t=e^{-sT}.
+$$
+
+For every fixed integer $m\ge0$ there are positive constants $c_m,C_m$ such that, eventually on the specified sequence,
+
+$$
+ \frac{c_m}{T}e^{-ET}\le
+ \inf_{b\in\mathbb C^m}\left\|D^>-\sum_{j=1}^m b_j\mathcal Q^jD^>\right\|_F^2
+ \le C_me^{-ET}. \tag{114.1}
+$$
+
+This holds for $\mathcal Q=\mathcal L$ and, uniformly for every fixed $0<s_0\le s\le E$, for $\mathcal Q=\mathcal M_s$. The coefficients may depend arbitrarily on $T$ and $s$. Thus every fixed-degree polynomial solve has residual squared of rate $E$. The unprojected central matrices satisfy the same conclusion. Constants need not be uniform in $m$, growing $B$, or varying supply sequences. The full direct sum over original sectors has the same residual obstruction, even with separately chosen coefficients of bounded degree in each sector, since its norm dominates the closed/even sector considered here.
+
+*Proof.* Choose any actual pair $(\theta_*,\phi_*)$ attaining the maximum of $L(\theta,\phi)=\log\rho(\sqrt{q_{0,+}(\theta)\circ q_1(\phi)})$, so $L_*=-E/2$. Null transposition leaves this cross Perron root unchanged because the alternative is symmetric. Write $S=-\nabla^2L(\theta_*,\phi_*)$. It is positive semidefinite and nonzero: base (15.5)–(15.6) give $S_{22}\ge r^2/10>0$. No positive determinant is assumed. The self curvatures are
+
+$$
+ d_\delta=\frac1{12}\sum_e\frac{(q'_{\delta,e})^2}{q_{\delta,e}}>0
+$$
+
+at the respective reference angles; the derivative is in Definition 94.1's doubled-angle coordinate. Perron expansion and Proposition 90.2, with hats denoting full angular kernels, give locally uniformly on the scale $T^{-1/2}$,
+
+$$
+ \begin{aligned}
+ \widehat A(\theta_*+x/\sqrt T,\theta_*+u/\sqrt T)&\longrightarrow k_0e^{-d_0(x-u)^2/2},\\
+ \widehat C(\phi_*+v/\sqrt T,\phi_*+y/\sqrt T)&\longrightarrow k_1e^{-d_1(v-y)^2/2},\\
+ e^{ET/2}\widehat D(\theta_*+x/\sqrt T,\phi_*+y/\sqrt T)&\longrightarrow d_*g(x,y),
+ \quad g(x,y)=e^{-(x,y)S(x,y)^\mathsf T/2},\\
+ k_0&=9^{-B}/128,\qquad k_1=9^{-B}/64,\qquad
+ d_*=(3^{-B}/64)\prod_b(\Pi_*)_{v_bv_b}>0.
+ \end{aligned} \tag{114.2}
+$$
+
+Here $\Pi_*$ is the cross Perron projector. Each closed self block contributes $(M^{\ell_b})_{v_bv_b}/3\to1/9$. The eight gauge characters among 512 all have positive total sign because $T$ is even and every endpoint is closed; they supply ONE factor $1/64$. Nongauge characters have a strict gap. The opposite-skew null kernel is exponentially small and the even-orientation block supplies the additional $1/2$ in $k_0$. These are the actual sector constants. Fixed positive length fractions justify the Perron projector limits in every block.
+
+The positive transfer bound and circle injectivity also give
+
+$$
+ \|\widehat A\|_{\rm op}+\|\widehat C\|_{\rm op}\le C T^{-1/2},\qquad
+ |\widehat D(\theta,\phi)|\le Ce^{-ET/2},\qquad \|D\|_F^2\le Ce^{-ET}.
+ \tag{114.3}
+$$
+
+Indeed the self kernels have Gaussian envelopes $Ce^{-cT\operatorname{dist}(\theta,\phi)^2}$ by (15.5); Schur integration proves the operator bounds. Central compression preserves them. Normalized Haar integration shows that the local limits of $\sqrt T A$ and $\sqrt T C$ are commuting convolution operators $K_0,K_1$ with Fourier multipliers
+
+$$
+ a(\xi)=\frac{k_0}{\sqrt{2\pi d_0}}e^{-\xi^2/(2d_0)},\qquad
+ c(\eta)=\frac{k_1}{\sqrt{2\pi d_1}}e^{-\eta^2/(2d_1)}.
+$$
+
+For either $Q=K_0+K_1$ or $Q=K_0K_1$, the functions $h_j=K_0K_1Q^jg$, $0\le j\le m$, are linearly independent on any open rectangle. To see this, the Fourier transform of $g$ is a positive Gaussian measure with full support on $\operatorname{ran}S$, including when this is a line. Along any nonzero ray in that support, both $a+c$ and $ac$ are strictly decreasing in the squared radius. Each therefore ranges over an interval. The multiplier $ac$ is everywhere positive. A linear dependence would force a polynomial to vanish on that interval, hence identically. The functions $h_j$ are real analytic, so a dependence on an open rectangle would extend globally. Their finite Gram on $[-1,1]^2$ is consequently positive definite.
+
+Both original deletions must survive this argument. First, (109.2) bounds the Hilbert–Schmidt synthesis deletion by $\varepsilon_T$, with $\varepsilon_T^2\le C(1+T^2)75^{-T}+Ce^{-\Gamma T}$ and $\Gamma=917/17910000>158/3110321\ge E$. Product telescoping therefore transfers every fixed scaled product in (114.2) to the central matrices in local $L^2$: its error is at most a polynomial times $e^{ET/2}\sqrt T\varepsilon_T\to0$. Second, because each spectral projection commutes with its OWN Gram and both class norms are at most one,
+
+$$
+ \|A(D-D^>)C\|_F
+ \le\|A(1-P_0)DC\|_F+\|AP_0D(1-P_1)C\|_F
+ \le2p\|D\|_F. \tag{114.4}
+$$
+
+The left and right class multiplications commute with both solve operators. Their $\sqrt T$ scalings have bounded norms by (114.3), so (114.4) remains negligible after any fixed number of scaled powers, including the local normalization. This is why BOTH class factors are kept. A bare bound $\|D-D^>\|=O(\sqrt p)$ would not suffice.
+
+Put $\bar A=\sqrt T A^>$, $\bar C=\sqrt T C^>$, and $\bar{\mathcal Q}=\sqrt T\mathcal L$ or $T\mathcal M_s$. The preceding limits yield, in $L^2([-1,1]^2)$,
+
+$$
+ e^{ET/2}\operatorname{ker}(\bar A\bar{\mathcal Q}^jD^>\bar C)
+ (\theta_*+x/\sqrt T,\phi_*+y/\sqrt T)\longrightarrow d_*h_j(x,y).
+ \tag{114.5}
+$$
+
+Finite real integral compositions prove this using the Gaussian self envelopes and the globally bounded scaled cross kernel; truncation to a large box followed by Gaussian tail bounds justifies dominated convergence even for singular $S$. The ridge terms vanish since $\sqrt T p\to0$ and $\sqrt Tt\to0$, uniformly for $s\ge s_0$.
+
+The finite Gram in (114.5) converges to a positive definite matrix. Its smallest eigenvalue is eventually bounded below. The coefficient of $h_0$ in a residual is one, so this bound holds uniformly over ALL other complex coefficients, however large or $T$ dependent. Returning to normalized angular measure contributes the two-angle Jacobian $T^{-1}(2\pi)^{-2}$. Thus the squared norm of the postfiltered residual is at least $c_mT^{-1}e^{-ET}$. The bounded norms of $\bar A,\bar C$ give the same lower bound for the residual itself. Rescaling coefficients between $\mathcal Q$ and $\bar{\mathcal Q}$ is a bijection. Taking all coefficients zero proves the upper bound by (114.3). Omitting (114.4) proves the unprojected case. This proves (114.1). $\square$
+
+For clarity, the consequence concerns the following particular upper certificates. For a Galerkin trial $X$ and residual $R=D^>-\mathcal LX$, completion of the square gives $K_p^>=2\operatorname{Re}\langle D^>,X\rangle-\langle X,\mathcal LX\rangle+\langle R,\mathcal L^{-1}R\rangle$. Its Galerkin variational term is nonnegative. Replacing only the remainder by $\|R\|_F^2/p$ makes this upper certificate at least $c_m/T$. Using $\mathcal L\ge3pI$ changes only the constant.
+
+For the real two-sided exponential ridge, retain EXACTLY (111.14)'s normalization
+
+$$
+ \Phi^>(t)=t\langle D^>,\mathcal M_s^{-1}D^>\rangle
+ =t\|(A^>+tI)^{-1/2}D^>(C^>+tI)^{-1/2}\|_F^2,\qquad p\le t\le1.
+$$
+
+The Galerkin remainder is $t\langle R,\mathcal M_s^{-1}R\rangle$. The crude replacement $\|R\|_F^2/t$, using $\mathcal M_s\ge t^2I$, makes its upper certificate at least $c_mT^{-1}e^{-(E-s)T}$ for every fixed $s>0$. Using $(p+t)^2I$ improves this by at most four. Thus these fixed-degree residual-norm certificates miss the target $e^{-ET+o(T)}$; this does not lower-bound $\Phi^>(t)$, $K_p^>$, a deep band mass, the physical $F$, or an optimal testing error. Residual mass can occur at polynomial spectral scales. Weighted residual estimates, increasing degree, rational approximations and local analytic solves remain possible; (111.23) is unresolved.
+
+The new `repo-derived` step is the actual local source profile, its nonsingular finite function Gram, and the two-class postfilter transferring that obstruction through BOTH original spectral projections. Section 109 already proves flat positive-moment rates and a separate NON-MPS moment ambiguity; §110 supplies a normalized-column defect; §111 supplies the orientation reduction, seam trials and Wiener target. The earlier one-block complex-packet proof bounds one particular unprojected trial and supplies no projected-source premise here. Standard polynomial spectral-measure reasoning is used; no external literature-priority claim is made.
+
+The submitted exact replay was rerun unchanged with only output writes redirected. All saved fields matched. An independent implementation using SymPy's algebraic number field reconstructed all 54 original entries on supplies $(8)$ and $(4,4)$, their four positive degree-three minimum residuals, and separately the genuine Galerkin equations. These finite fixtures are UNPROJECTED at diagnostic ridge $1/1000$. An independent 320-bit Arb calculation, differentiating the characteristic polynomial rather than eigenvectors, reproduced the actual $(0,0)$ chart Hessian and all twelve positive local profile residuals through degree six. That pair is a fixture, with no global optimality claim. The asymptotic projected theorem rests on the proof above. No Lean/kernel verification or official acceptance is claimed.
+
+The scoped formalization parent is [#1136](https://github.com/the-omega-institute/trureturing-requests/issues/1136). Existing request [#1856](https://github.com/the-omega-institute/trureturing-requests/issues/1856) supplies the physical Galerkin residual interface; [#1842](https://github.com/the-omega-institute/trureturing-requests/issues/1842) supplies the Haar energy equivalence. The original floor request [#1241](https://github.com/the-omega-institute/trureturing-requests/issues/1241) remains unresolved by this obstruction. The audited author proof has SHA-256 `8f8236d1f002270f200b6734e0cfb9a44485317a6c79d70cfea333c51abdace1`; its mathematical authorship is retained. Exact input and replay hashes are preserved in the audit checkpoint.
+
