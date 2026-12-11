@@ -1,0 +1,159 @@
+A scale-invariant logarithmic Schur comparison under congruence
+
+Use the actual ordinary Petz setting and notation of schur-rank-uniform.txt.
+The two assumptions in this supplement use operator norms
+
+   K=||A^-1 B||,    J=||A^-1/2 B S^-1/2||,    epsilon=tK.
+
+Both are unchanged on adjoining a common faithful environmental
+spectator of arbitrary spectrum to A,B,C,S, or on rescaling all four
+blocks by a common factor. Environmental rank and marginal population
+floors are unrestricted. The source may have arbitrary joint coherence
+with its exact diagonal retained marginal P.
+
+For epsilon>0 define
+    m=max(2, log_+(J/epsilon)),  b=2 exp(1) epsilon m,
+    a=(2 t^2+4 epsilon)^(1/2).
+
+The physical and Schur quantities satisfy
+    ||H_t-H||_2<=a,   |Delta_t-Delta_0|<=b.                  (5)
+
+The same setting when K=0 has exact equality H_t=H and Delta_t=Delta_0.
+For the log bound, a sharper family of constants is
+    ||log M_t-log diag(A,t^2 S)|| <= (2/v) epsilon^(1-v) J^v
+for every 0<v<=1/2. If epsilon and J are strictly positive, the stated b
+follows with v=1/m. This estimate, and its proof, apply dimension-free
+to arbitrary finite positive blocks, even without trace normalization.
+
+Proof of the root estimate. Write R=A^-1 B, and keep the notation of
+Part A of the root proof. Its positive root and trace block inequalities
+give
+    ||X_t-U||_2^2+||F_t-sqrt S||_2^2 <= 2 Re Tr U*(U-X_t).
+From the offdiagonal block of the square,
+    sqrt A (U-X_t)=(D_t-sqrt A)X_t+t X_t F_t.
+Since U=sqrt A R and ||R||=K, trace Hölder bounds the last inner product
+in modulus by
+    K (||D_t-sqrt A||_2 ||X_t||_2+t ||X_t||_2 ||F_t||_2)
+    <=tK (||X_t||_2^2+||X_t||_2||F_t||_2) <=2 tK.
+The last bound uses ||X_t||_2^2+||F_t||_2^2=Tr C=1. Including the bright
+and lower-left block errors, each bounded in squared HS norm by t^2,
+proves the first inequality in (5).
+
+Proof of the log estimate. We first give the required congruence
+differential bound explicitly. For X>0 and any V, for 0<v<1,
+    ||D log_X(X V+V* X)||
+      <=2 B(v,2-v) ||X^(v/2) V X^(-v/2)||,
+where B(v,2-v)=integral_0^infty u^(v-1)/(1+u)^2 du. Indeed one term
+in the resolvent integral for the differential is
+    integral_0^infty (X+rI)^-1 X V (X+rI)^-1 dr.
+Let T=X^(v/2) V X^(-v/2), and write this integral as
+    integral_0^infty
+    [r^((v-1)/2) X^(1-v/2)(X+rI)^-1]
+       T
+    [r^((1-v)/2) X^(v/2)(X+rI)^-1] dr.
+For any unit vectors testing the two sides, Cauchy–Schwarz in r bounds
+the bilinear form by ||T|| times the square roots of the norms of the
+integrals of the two squared bracket operators. By spectral calculus
+these integrals both equal B(v,2-v) I, using r=lambda u and then
+u -> 1/u for the second. The adjoint term gives the factor two.
+For 0<v<=1, substitution u=x/(1-x) shows B(v,2-v)<=1/v.
+
+Set N=diag(A,t^2 S), Theta=[[0,tR],[0,0]], L_u=I+u Theta,
+and X_u=L_u* N L_u for u in [0,1]. Then X_0=N, X_1=M_t,
+Theta^2=0 and X'_u=X_u Theta+Theta* X_u. The operator
+U_u=N^1/2 L_u X_u^-1/2 is unitary. Since L_u commutes with Theta,
+    ||X_u^1/2 Theta X_u^-1/2||=||N^1/2 Theta N^-1/2||=J.
+Also ||Theta||=epsilon. The three-lines theorem applied to
+X_u^(z/2) Theta X_u^(-z/2) on 0<=Re z<=1 gives, for 0<=v<=1,
+    ||X_u^(v/2) Theta X_u^(-v/2)||<=epsilon^(1-v) J^v.
+Imaginary powers of X_u are unitary, so the boundary norms are exactly
+the two given ones. Integrating the derivative bound uniformly in u
+proves the log estimate. For v=1/m the ratio (J/epsilon)^v<=exp(1).
+Finally Delta_t=Delta_0-Tr rho(log M_t-log N), an exact equality after
+cancelling Q_t and the actual retained populations, as in the first proof.
+This gives the second inequality in (5).
+
+Consequences. The ordinary trace residual obeys
+    ||rho-Y_t||_1 <= sqrt((6-1/3072)(Delta_t+b))+2a
+by the accepted Schur gap of §1168. For moving profiles the gap excludes
+strict-super-six physical sequences whenever b=o(Delta_t) and
+t^2+tK=o(Delta_t). An absolute error bound still holds at every finite t.
+For N copies the identity channels compare the actual and Schur
+experiments in both directions with unhalved trace error at most
+2 sqrt N a, by the two normalized physical amplitudes. In particular
+the comparison works in the critical window N Delta_t bounded under
+these relative assumptions.
+
+The hypotheses genuinely allow arbitrary-rank tails and high-rank
+sources. For instance, tensor A,B,C with any common faithful density.
+K and J stay exactly fixed, with no spectral floor, while the
+stronger sufficient kappa condition in the other proof need not stay
+bounded. One can also take direct sums of normalized, distinct positive
+profiles with arbitrary common weights, provided K,J are uniformly
+bounded within the blocks. The resulting root and loss estimates are
+uniform despite the changing number and sizes of the blocks and
+arbitrarily small weights. The estimates assume no common spectral
+basis on the active blocks.
+
+A second-order entropy bound for diagonal source blocks
+
+In the same scale-invariant assumptions the two diagonal log blocks
+satisfy
+   -L_11,L_22 >= 0,
+   max(||L_11||,||L_22||)<= b_diag=2 epsilon^2 log(1+J^2/epsilon^2). (6)
+In particular the finite loss error is at most b_diag for any
+block-diagonal source, regardless of the rank of either source block.
+For an arbitrary source the expectation bound improves to the minimum
+of b and b_diag+2 ||rho_12||_1 b.
+
+For positive X,Y and 0<=Z<=X,Y, one has
+Z<=2(X^-1+Y^-1)^-1. For invertible Z this follows by inverse order,
+and otherwise follows by applying the result to X+dI,Y+dI,Z+dI
+and letting d decrease to zero. If X,Y commute, the last bound
+is at most 2 times their joint spectral minimum. Apply this to
+the positive correction inside each diagonal log-resolvent.
+
+For the rare block, in notation of Part B the correction satisfies
+V_x<=epsilon^2 x I and V_x<=J^2 S. It follows that
+V_x<=2 min(epsilon^2 x I,J^2 S), where the minimum on the
+right is joint spectral calculus. For positive s use x=s y.
+The norm of L_22 is thus at most
+    2 integral_0^infty min(epsilon^2 y,J^2)/(1+y)^2 dy
+    = 2 epsilon^2 log(1+J^2/epsilon^2).
+For the bright block set G_r=A(A+rI)^-1. The first positive
+integrand t^2 R_r J_r R_r* obeys
+    t^2 R_r J_r R_r* <= (epsilon^2/r) G_r^2,
+    t^2 R_r J_r R_r* <= J^2 A(A+rI)^-2.
+The first is J_r<=r^-1I and ||R||<=K. The second uses
+J_r<=t^-2 S^-1 and ||sqrt A R S^-1/2||<=J. The two bounds
+commute. Use the parallel-sum inequality above and substitute r=a y
+on eigenvalue a of A. The norm bound is
+    2 integral_0^infty min(epsilon^2/y,J^2)/(1+y)^2 dy.
+The substitution y->1/y makes this exactly the rare integral.
+This proves (6), and trace Hölder on the source off-diagonal
+block proves the stated expectation estimate.
+
+Sharp orders for the actual entropy comparison
+
+Take A=C=I/2 on E=C^2, B=b_1 |0><1| with 0<b_1<1/2 fixed.
+All marginal and support assumptions hold with fixed K,J. The
+only coupled coordinates of M_t are bright 0 and rare 1.
+Write a_1=1/2 and denote their eigenvalues by lambda_+ and
+lambda_-. Then lambda_+ -> a_1, lambda_-/t^2 -> a_1-b_1^2/a_1,
+and an exact rotation diagonalizes the pair with angle
+theta_t/t -> b_1/a_1. In detail the offdiagonal log entry is
+  t b_1 (log lambda_+-log lambda_-)/(lambda_+-lambda_-).
+Its quotient by t log(1/t) tends to 2 b_1/a_1.
+The diagonal rare log discrepancy equals
+  log(lambda_-/(t^2 (a_1-b_1^2/a_1)))
+     + sin^2(theta_t)(log lambda_+-log lambda_-).
+The first term is O(t^2) by the exact determinant and lambda_+
+formula. The second divided by t^2 log(1/t) tends to
+2(b_1/a_1)^2. Thus taking the pure rare state at e_1 yields an
+actual loss discrepancy of exactly this second-order logarithmic
+rate. For a faithful example with nonzero joint coherence and
+P=I/2, take rho=I_4/4+z(|bright,0><rare,1|+adjoint), 0<z<1/4.
+Its actual loss discrepancy Delta_0-Delta_t divided by
+t log(1/t) tends to 4 z b_1/a_1. The diagonal log blocks are
+lower order by (6). Both examples use actual physical reference
+limits with exact retained marginals.

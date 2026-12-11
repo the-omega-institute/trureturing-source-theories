@@ -1,0 +1,140 @@
+{
+  "theory_base": "013b719c03379627d4afb6152c666f40ed6ed67f",
+  "source_id": "ordinary-petz-marginal-noise-and-boundary-testing-continuation-xxii",
+  "source_sha256": "3b2d58e7aaddc2296d2c71ec81c35310e531006bf77cd7ab814b392df6f3dfdd",
+  "sections": "1172-1176",
+  "status": "repo-derived ordinary proof; Lean/kernel coverage pending",
+  "roles": {
+    "author": "Root research author supplied five unchanged proofs in author/.",
+    "publication_owner": "Independent algebra, constants, scope, Fourier and actual-pair audit; both directed portable replays; native publication.",
+    "broker_scale": "Archived supplied review of scale-invariant log, diagonal estimate and sharp orders; explicitly excludes inherited root theorem.",
+    "broker_modular": "Archived supplied review of modular polar core; not the later Fourier refinement.",
+    "fourier": "Independently checked by publication owner; included with proof, without external-priority or matching-lower-bound claim."
+  },
+  "critical_window": "Only limits independently proved for the same moving Schur sequence transfer. No new uniform moving-profile LAN theorem.",
+  "entropy_scope": "Second-order b_diag requires joint source block diagonality (or explicit source-coherence control); general coherent source uses first-order b.",
+  "complex_portability_changes": [
+    "Input path now uses bundled author/schur-rank-uniform.txt.",
+    "Pinned manuscript hash provenance is embedded; local git repository reads removed.",
+    "Arithmetic, fixtures and assertions unchanged from audit/original-complex-replay.py."
+  ],
+  "native_intake": {
+    "residual_open_added": 9,
+    "coarse_fallbacks": 0,
+    "open_genres": 0,
+    "second_ingest_ledger_changed": false
+  },
+  "claims": [
+    {
+      "atom_id": "2faf456acfabdfb7abcae45c63ef4a98ec65fea790a8ca88e519cd704000e128",
+      "lead": "## 1172. Finite Schur stability without an environmental spectral floor",
+      "context": "Meta/Digestion/backfill/ordinary-petz-marginal-noise-and-boundary-testing-continuation-xxii/context/2faf456acfabdfb7abcae45c63ef4a98ec65fea790a8ca88e519cd704000e128.json"
+    },
+    {
+      "atom_id": "607fdfd91be117bc43cf871a501a78c538d3a46501166ff719a64c59cada96e4",
+      "lead": "## 1173. Scale-invariant logarithms and the source coherence distinction",
+      "context": "Meta/Digestion/backfill/ordinary-petz-marginal-noise-and-boundary-testing-continuation-xxii/context/607fdfd91be117bc43cf871a501a78c538d3a46501166ff719a64c59cada96e4.json"
+    },
+    {
+      "atom_id": "69f4b6ab7ed5df2e0da56bdc76217372ec3f3e27565287e8616a210b6c4bb450",
+      "lead": "**Corollary 1175.1 (Finite physical and moving-profile transfer).** Let $a$ bound the difference of the two normalized amplitudes, as above, and let $b$ bound the actual loss difference. For diagonal $P$, in either the qubit or multiscale setting,",
+      "context": "Meta/Digestion/backfill/ordinary-petz-marginal-noise-and-boundary-testing-continuation-xxii/context/69f4b6ab7ed5df2e0da56bdc76217372ec3f3e27565287e8616a210b6c4bb450.json"
+    },
+    {
+      "atom_id": "781c2f223220e123bc35811d3fad91271adfd025d2d7019c22cb564c09b8e8d9",
+      "lead": "**Theorem 1173.1 (Congruence log bounds).** If $\\varepsilon>0$, put $m=\\max(2,\\log_+(J/\\varepsilon))$ and $b=2e\\varepsilon m$. Then",
+      "context": "Meta/Digestion/backfill/ordinary-petz-marginal-noise-and-boundary-testing-continuation-xxii/context/781c2f223220e123bc35811d3fad91271adfd025d2d7019c22cb564c09b8e8d9.json"
+    },
+    {
+      "atom_id": "8d873e3ea77c36c8a354596fef52625275e5151b876ec42ae595b9843648b58b",
+      "lead": "**Proposition 1175.2 (Failure of unrestricted uniform Schur replacement).** On $E=\\mathbb C^2$ take $A=\\operatorname{diag}(t^4,1-t^4)$, $C=I/2$, $B=(t^2/2)|0\\rangle\\langle1|$, $p=q=1/2$ and the faithful source $\\rho_t=\\operatorname{diag}(pA,qC)$. Then $U=|0\\rangle\\langle1|/2$, $S=\\operatorname{diag}(1/2,1/4)$ and",
+      "context": "Meta/Digestion/backfill/ordinary-petz-marginal-noise-and-boundary-testing-continuation-xxii/context/8d873e3ea77c36c8a354596fef52625275e5151b876ec42ae595b9843648b58b.json"
+    },
+    {
+      "atom_id": "8dc1e45a4605dd382fa99580e89adc1e33a0cd1103050aabdadee24b5b4d98fd",
+      "lead": "## 1174. Modular polar control and its Fourier refinement",
+      "context": "Meta/Digestion/backfill/ordinary-petz-marginal-noise-and-boundary-testing-continuation-xxii/context/8dc1e45a4605dd382fa99580e89adc1e33a0cd1103050aabdadee24b5b4d98fd.json"
+    },
+    {
+      "atom_id": "aef0eb0926214a1494b8b7b1a082b5ba8cbcd045b9c35e5ad774ea5291eec68f",
+      "lead": "**Theorem 1174.1 (Environment-independent polar and log comparison).** If $\\Theta\\ne0$, put $m=\\max(2,\\log_+(J_d/\\varepsilon_d))$ and",
+      "context": "Meta/Digestion/backfill/ordinary-petz-marginal-noise-and-boundary-testing-continuation-xxii/context/aef0eb0926214a1494b8b7b1a082b5ba8cbcd045b9c35e5ad774ea5291eec68f.json"
+    },
+    {
+      "atom_id": "e46cc4843df2797233aebc27322ae4dae5e9c53dbab74cdcd8dd5053e09c6570",
+      "lead": "**Lemma 1172.1 (Moving spectral tails and a relative bridge bound).** Write $\\|\\cdot\\|_2$ for the Hilbert–Schmidt norm and $\\|\\cdot\\|$ for the operator norm. For $E_a=\\mathbf1_{[a,\\infty)}(A)$,",
+      "context": "Meta/Digestion/backfill/ordinary-petz-marginal-noise-and-boundary-testing-continuation-xxii/context/e46cc4843df2797233aebc27322ae4dae5e9c53dbab74cdcd8dd5053e09c6570.json"
+    },
+    {
+      "atom_id": "f7f4f222ade4edab2f98258f9880a6b9d2e4ad9b78c7c0035ede1438dfa843a0",
+      "lead": "## 1176. Sources, checks and scope of the stability append",
+      "context": "Meta/Digestion/backfill/ordinary-petz-marginal-noise-and-boundary-testing-continuation-xxii/context/f7f4f222ade4edab2f98258f9880a6b9d2e4ad9b78c7c0035ede1438dfa843a0.json"
+    }
+  ],
+  "files": {
+    "audit/multiscale-oracle-answer.txt": {
+      "sha256": "69af7aead6c88af89cd1496fedb5fc782564e4d5a4597cec7cc6262949a57744",
+      "bytes": 12895
+    },
+    "audit/multiscale-oracle-receipt.json": {
+      "sha256": "59d201ab2300a4cf4db613fee7037c512044159fe626d686975320baada9096b",
+      "bytes": 336
+    },
+    "audit/original-complex-output.txt": {
+      "sha256": "4ef86e945f2bf8310c855017ec2ec63075de78684eb5f25547e915eb3a2a70d4",
+      "bytes": 35939
+    },
+    "audit/original-complex-replay.py": {
+      "sha256": "061eed8789e8b43b04a8d914b569059d8c7d636af496226c268f68551711ff08",
+      "bytes": 18501
+    },
+    "audit/scale-invariant-oracle-answer.txt": {
+      "sha256": "913bd6a4104a97dc43257f84cefae34ef7a3bfc3ce1f42f8d88a675bc094f71b",
+      "bytes": 18913
+    },
+    "audit/scale-invariant-oracle-receipt.json": {
+      "sha256": "b19ad38d5886130107853e16306212cfe4fd01b5747b77cfc047a51e36f161c3",
+      "bytes": 336
+    },
+    "author/multiscale-modular-polar.txt": {
+      "sha256": "b7ff894ba26512309bf95fd205266e665e58105968d04875544dd4067439d636",
+      "bytes": 5648
+    },
+    "author/polar-fourier-refinement.txt": {
+      "sha256": "20469c78482de0f7aeab5361ae0eec68fc279a8a9ce3ded493e553b4c1c35e95",
+      "bytes": 1799
+    },
+    "author/schur-coherent-marginal.txt": {
+      "sha256": "5e39796a560830e34ae56e1b187d5a539f615b2e0158e65ceac255a1a5b980cd",
+      "bytes": 2255
+    },
+    "author/schur-rank-uniform.txt": {
+      "sha256": "08298481b6946ec6f4dbf3fa97978f302d382abda9e2d44b933c606478bf9c7d",
+      "bytes": 8526
+    },
+    "author/schur-scale-invariant.txt": {
+      "sha256": "a1364ecc3b953a341b4b5b314d297ddf71bdae3eeb9ab512e8d140b965eee2c6",
+      "bytes": 7977
+    },
+    "complex-output.txt": {
+      "sha256": "d490e9dd0fafc8e3595af87b72496dc8b4478d4b3fd5908dc12e03df36afb19f",
+      "bytes": 35939
+    },
+    "complex_replay.py": {
+      "sha256": "aed20f8ded8b580f3a4647b7b2e1b3671fd1eafe006b64238da98d065bc539c1",
+      "bytes": 18979
+    },
+    "independent-audit.txt": {
+      "sha256": "3ed8c9cbf05e3fe1266972f925fa5642f2d5dec48aabf5594b7fb7146cc14bf2",
+      "bytes": 6198
+    },
+    "stability-output.txt": {
+      "sha256": "6ec2a0bdd14babe008512a19ffec1590adf449b86d448c12da40b72941457c07",
+      "bytes": 16636
+    },
+    "stability_replay.py": {
+      "sha256": "4aa629265f9e6455c9f374bacded98130f875c3d8fa1cca1fb087ada572a706a",
+      "bytes": 9955
+    }
+  }
+}

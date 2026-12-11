@@ -1,0 +1,17 @@
+## 1174. Modular polar control and its Fourier refinement
+
+Use an upper block Cholesky factor $L$ on $\mathbb C^d\otimes E$, with diagonal $\sqrt{S_i}>0$, $M=L^\dagger L$, $\operatorname{Tr}M_{ii}=1$ and $\operatorname{Tr}M_{ij}=0$ for $i\ne j$. For any $D=\operatorname{diag}(d_iI)$, $d_i>0$, the physical reference is $\sigma_D=DMD/\sum_i d_i^2$, with exact marginal $Q_D=\operatorname{diag}(d_i^2)/\sum_i d_i^2$. Define
+
+$$
+\begin{gathered}
+N=\operatorname{diag}(d_i^2S_i),\quad N^{1/2}(I+\Theta)=LD,\quad
+\widetilde\Theta=N^{1/2}\Theta N^{-1/2},\\
+\Theta_{ij}=(d_j/d_i)S_i^{-1/2}L_{ij},\quad
+\widetilde\Theta_{ij}=L_{ij}S_j^{-1/2}\quad(i<j),\\
+\varepsilon=\|\Theta\|,\quad J=\|\widetilde\Theta\|,\quad
+\varepsilon_d=\sum_{j=1}^{d-1}\varepsilon^j,\quad J_d=\sum_{j=1}^{d-1}J^j.
+\end{gathered}
+$$
+
+All lower blocks of the shears vanish. For any actual retained density $P$, set $W=P\otimes I$, $H_D=\sqrt{DMD}D^{-1}$, $Y_D=H_DWH_D^\dagger$, $Y_0=LWL^\dagger$ and $\Delta_0=\operatorname{Tr}\rho\log\rho-\operatorname{Tr}P\log P-\operatorname{Tr}\rho\operatorname{diag}(\log S_i)$. The exact normalization and entropy identity (1172.1) hold with these quantities.
+

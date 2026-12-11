@@ -1,0 +1,44 @@
+**Theorem 1174.1 (Environment-independent polar and log comparison).** If $\Theta\ne0$, put $m=\max(2,\log_+(J_d/\varepsilon_d))$ and
+
+$$
+\begin{gathered}
+b=2e m\varepsilon_d,\qquad
+a=\min\left\{\frac e2\sqrt{\pi m}\,\varepsilon_d,
+2e\varepsilon_d\left[\frac{\log(1+\pi m)}\pi+\frac1{10}\right]\right\}.
+\end{gathered}
+\tag{1174.1}
+$$
+
+Then $\|(H_D-L)\sqrt W\|_2\le a$ and $\|\log(DMD)-\log N\|\le b$, so $|\Delta_D-\Delta_0|\le b$. If $\Theta=0$ both errors are zero. These bounds are uniform in environmental dimension, source rank and spectra for the displayed shear quantities; growing retained dimension requires control of $\varepsilon_d,J_d$ themselves.
+
+Proof. Put $L_u=I+u\Theta$, $A_u=N^{1/2}L_u=V_u B_u$ with $B_u=(A_u^\dagger A_u)^{1/2}$ and unitary $V_u$. Nilpotence gives
+
+$$
+K_u=L_u^{-1}\Theta=\sum_{j=1}^{d-1}(-u)^{j-1}\Theta^j,\quad
+A'_u=A_uK_u,\quad \|K_u\|\le\varepsilon_d,\quad
+\|B_uK_uB_u^{-1}\|=\|N^{1/2}K_uN^{-1/2}\|\le J_d.
+$$
+
+The equality follows by unitary conjugacy with $V_u$ and the commutation of $K_u,L_u$. Three-lines gives $\|B_u^vK_uB_u^{-v}\|\le\varepsilon_d^{1-v}J_d^v$. Apply (1173.2) to $X_u=B_u^2$, take $v=1/m$ and integrate for the log bound.
+
+For the polar derivative $\Omega_u=V_u^\dagger V'_u$, subtract adjoints to obtain
+
+$$
+B_u\Omega_u+\Omega_uB_u=B_uK_u-K_u^\dagger B_u,\quad
+\Omega_u=\int_0^\infty e^{-rB_u}(B_uK_u-K_u^\dagger B_u)e^{-rB_u}\,dr.
+$$
+
+Around $T=B_u^vK_uB_u^{-v}$, the first half has square functions $r^{(1-2v)/2}B_u^{1-v}e^{-rB_u}$ and $r^{(2v-1)/2}B_u^ve^{-rB_u}$. Their squared integrals are $\Gamma(2-2v)I/2^{2-2v}$ and $\Gamma(2v)I/2^{2v}$. The product of their norm square roots is $\sqrt{\Gamma(2v)\Gamma(2-2v)}/2$; the adjoint half supplies the factor two. For $0<v\le1/2$, the reflection formula and $\sin(\pi z)\ge2\min(z,1-z)$ give $\Gamma(2v)\Gamma(2-2v)\le\pi/(4v)$. With $v=1/m$, $\|\Omega_u\|\le(e/2)\sqrt{\pi m}\varepsilon_d$.
+
+For the sharper bound, in a spectral basis of $B_u$ the first half is the Schur multiplier of $T$ by $g_v(\log\lambda_i-\log\lambda_j)$, where $g_v(x)=e^{(1-v)x}/(1+e^x)$. In the Fourier convention $\widehat g(w)=\int g(x)e^{-iwx}\,dx$, the convergent Euler beta integral gives $\widehat g_v(w)=\pi/\sin(\pi(v+iw))$. Fourier inversion expresses the multiplier as an integral of unitary conjugations of $T$, of norm at most
+
+$$
+C_v\|T\|,\quad C_v=\int_0^\infty
+\frac{dw}{\sqrt{\sin^2(\pi v)+\sinh^2(\pi w)}}
+\le\frac{\log(1+\pi/v)}\pi+\frac1{10}.
+$$
+
+On $[0,1]$ use $\sin(\pi v)\ge2v$, $\sinh(\pi w)\ge\pi w$ and $\operatorname{asinh}(\pi/(2v))\le\log(1+\pi/v)$. Above one use $2e^{-\pi w}/(1-e^{-2\pi})$, whose integral is less than $1/10$. Adding the adjoint half and taking $v=1/m$ proves the second bound in the minimum. Since $V_0=I$, integration bounds $\|V_1-I\|$ by $a$. Finally $LD=V_1\sqrt{DMD}$, so $H_D=V_1^\dagger L$ and $\|L\sqrt W\|_2=1$ proves the amplitude estimate. $\square$
+
+For bounded retained size and bounded $J$, the Fourier amplitude bound is $O(\varepsilon\log(2+|\log\varepsilon|))$ as $\varepsilon\to0$. No matching lower bound for this logarithmic factor is asserted. The log bound remains first order up to a logarithm.
+

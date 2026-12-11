@@ -1,0 +1,110 @@
+Dimension-free polar and logarithmic control along ordered Schur scales
+
+This extends the exact finite-scale comparison in schur-scale-invariant.txt
+from two levels to any finite ordered shape. It also improves the
+finite return error to linear in the shear up to a square-root logarithm.
+Theory base §§1161–1170 at 013b719c03379627d4afb6152c666f40ed6ed67f.
+
+Let L be a block upper triangular matrix with strictly positive
+diagonal blocks S_i^(1/2), and M=L*L. Each block acts on the same
+finite environment. Assume Tr M_ii=1 and Tr M_ij=0 for i!=j.
+Let D=diag(d_i I) for any d_i>0. The actual joint reference is
+sigma=D M D/sum_i d_i^2, with retained Q=diag(d_i^2)/sum_i d_i^2.
+For arbitrary rho with actual retained marginal P, put W=P tensor I,
+H_D=sqrt(D M D)D^-1, Y_D=H_D W H_D*, and Y_0=L W L*.
+The first return uses the true physical reference and marginal.
+The virtual loss is
+ Delta_0=Tr rho log rho-Tr P log P-Tr rho diag_i(log S_i).
+For diagonal P it is the usual unnormalized Schur relative entropy.
+In all cases Delta_D-Delta_0=-Tr rho [log(D M D)-log N], where
+N=diag_i(d_i^2 S_i). This is an exact identity using the actual
+retained population log terms. Both normalized return amplitudes
+have HS norm one because H_D*H_D=L*L=M with the given block traces.
+
+Define the strict upper shear Theta and its weighted version by
+ N^1/2(I+Theta)=L D,
+ Theta_ij=(d_j/d_i) S_i^-1/2 L_ij for i<j,
+ Theta_ij=0 otherwise,
+ TildeTheta=N^1/2 Theta N^-1/2.
+In particular TildeTheta_ij=L_ij S_j^-1/2 for i<j. Set
+ eps=||Theta||, J=||TildeTheta||, eps_d=sum_(j=1)^(d-1) eps^j,
+ J_d=sum_(j=1)^(d-1) J^j, m=max(2,log_+(J_d/eps_d)).
+The letter d without subscript is the retained dimension.
+All constants below depend on finite norms of these two actual
+shears and d, with no environmental dimensional or spectral floor.
+When Theta=0 all errors vanish.
+
+For nonzero Theta let
+ a=(e/2) sqrt(pi m) eps_d,   b=2e m eps_d,                 (1)
+where e=exp(1) here. Then
+ ||(H_D-L) sqrt W||_2 <= a,  |Delta_D-Delta_0| <= b.        (2)
+For any N_c>=1 the actual and Schur tensor experiments, with
+the same true source, compare by the identity CPTP map in both
+directions with unhalved trace error at most 2 sqrt(N_c) a.
+For diagonal P, Corollary 1168.2's uniform Schur gap (coefficient
+c0=6-1/3072) yields
+ ||rho-Y_D||_1 <= sqrt(c0(Delta_D+b))+2a.                    (3)
+This excludes strict
+excess along moving shapes wherever b=o(Delta_D) and a=o(sqrt Delta_D).
+Joint-source rank, environment dimension and retained spectral floors
+can all vary. The corresponding coherent-P conclusions use §1162's
+actual Schur coefficient hypotheses.
+
+Proof. Put L_u=I+u Theta, A_u=N^1/2 L_u and X_u=A_u* A_u
+for 0<=u<=1. Write A_u=V_u B_u for its polar decomposition with
+B_u=X_u^1/2. All factors are positive invertible or unitary as
+appropriate. Since Theta is nilpotent of index at most d,
+ K_u=L_u^-1 Theta=sum_(j=1)^(d-1) (-u)^(j-1) Theta^j,
+ A'_u=A_u K_u, X'_u=X_u K_u+K_u* X_u.
+It follows that ||K_u||<=eps_d. Also
+ ||B_u K_u B_u^-1||=||N^1/2 K_u N^-1/2||<=J_d,
+because the unitary conjugating them is V_u=N^1/2 L_u B_u^-1,
+and L_u commutes with K_u. This proves the weighted norm bound
+without any lower spectral bound. Three-lines applied to
+B_u^z K_u B_u^-z on the unit strip yields
+ ||B_u^v K_u B_u^-v||<=eps_d^(1-v) J_d^v for 0<=v<=1.
+
+The logarithm differential estimate in schur-scale-invariant.txt,
+with parameter v for X_u and its positive square root B_u, gives
+ ||(d/du)log X_u|| <=2 B(v,2-v) eps_d^(1-v) J_d^v
+                    <=(2/v) eps_d^(1-v) J_d^v.
+Here B(v,2-v) is the beta integral of the two bounded square
+functions in the resolvent proof. Take v=1/m and integrate.
+This proves the log norm bound b and the loss estimate in (2).
+
+For the polar derivative write Omega_u=V_u* V'_u, anti-Hermitian.
+Subtract the adjoints of V_u* A'_u=Omega_u B_u+B'_u to obtain
+ B_u Omega_u+Omega_u B_u=B_u K_u-K_u* B_u.
+The unique solution to the Sylvester equation is
+ Omega_u= integral_0^infty e^(-r B_u)
+             (B_u K_u-K_u* B_u) e^(-r B_u) dr.
+For 0<v<=1/2 write T=B_u^v K_u B_u^-v. Factor the first integral
+with the two square functions
+  r^((1-2v)/2) B_u^(1-v) e^(-r B_u),
+  r^((2v-1)/2) B_u^v e^(-r B_u).
+The integrals of their respective squares equal
+Gamma(2-2v)/2^(2-2v) and Gamma(2v)/2^(2v) times the identity,
+by scalar substitution in each eigenvalue. Operator Cauchy–Schwarz
+between arbitrary two unit test vectors, then the adjoint term,
+gives
+ ||Omega_u|| <= sqrt(Gamma(2v)Gamma(2-2v)) eps_d^(1-v) J_d^v.
+For z=2v in (0,1), Gamma(z)Gamma(2-z)=(1-z)pi/sin(pi z).
+The inequality sin(pi z)>=2 min(z,1-z) and its endpoint limit
+give Gamma(2v)Gamma(2-2v)<=pi/(4v) for 0<v<=1/2.
+With v=1/m, (J_d/eps_d)^v<=e. Thus ||V'_u||=||Omega_u||<=a.
+Since V_0=I, ||V_1-I||<=a. At the endpoint
+ L D=A_1=V_1 sqrt(D M D), so H_D=V_1* L.
+It follows that ||(H_D-L)sqrt W||_2<=||V_1-I|| because L sqrt W
+has unit HS norm. This proves the other estimate in (2).
+
+The tensor comparison is the normalized-amplitude argument in the
+two-level proof, using root fidelity at least max(0,1-a^2/2).
+The physical residual estimate follows by the triangle inequality
+and the original uniform Schur loss coefficient. In two levels these
+arguments replace the coarse sqrt(eps) return error by
+(e/2) sqrt(pi max(2,log_+(J/eps))) eps. In particular for block
+diagonal sources, using (6) of schur-scale-invariant.txt, when J
+is bounded and eps tends to zero it is sufficient that
+eps^2(1+|log eps|)=o(Delta_D) to preserve the strict sub-six gap.
+This is an actual finite physical statement, with the reference
+root always evaluated after specifying the physical scales.

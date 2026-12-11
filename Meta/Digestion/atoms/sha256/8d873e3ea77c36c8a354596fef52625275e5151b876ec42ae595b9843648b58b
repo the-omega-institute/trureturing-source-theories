@@ -1,0 +1,10 @@
+**Proposition 1175.2 (Failure of unrestricted uniform Schur replacement).** On $E=\mathbb C^2$ take $A=\operatorname{diag}(t^4,1-t^4)$, $C=I/2$, $B=(t^2/2)|0\rangle\langle1|$, $p=q=1/2$ and the faithful source $\rho_t=\operatorname{diag}(pA,qC)$. Then $U=|0\rangle\langle1|/2$, $S=\operatorname{diag}(1/2,1/4)$ and
+
+$$
+\|H_t-H\|_2^2\longrightarrow1-1/\sqrt2,\quad
+\|Y_t-Y_0\|_1\longrightarrow1/(2\sqrt2),\quad
+\Delta_t\longrightarrow0,\quad\Delta_0=(\log2)/4.
+$$
+
+Proof. The coupled coordinates of $M_t$ have entries $t^4,t^3/2,t^2/2$, determinant $t^6/4$ and positive-root denominator $g=\sqrt{t^4+t^2/2+t^3}$. Thus the only $X_t$ entry is $(t^2/2)/g\to0$ and $F_{t,11}\to1/\sqrt2$, proving the root limit. On this pair, $Y_0-Y_t\to(q/4)(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix})$, giving the trace norm $q/\sqrt2$. The actual bright mass tends to $p$, whereas the Schur bright mass is $p+q/4$; even their binary projection gives the lower bound $q/2$. The exact two-eigenvalue log formula gives $\Delta_t\to0$, while $qD(C\Vert S)=(q/2)\log2$. For each fixed $M>0$ the low-row tail norm eventually equals $1/2$, and the minimal $\kappa$ in (1172.3) is $t^{-4}$. Faithful spectator padding with core weight $w$ scales the squared root error, return norm and losses by $w$, preserving the obstruction in dimensions three and five. This is not an above-six physical-score claim. $\square$
+

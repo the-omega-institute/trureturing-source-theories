@@ -1,0 +1,33 @@
+A Fourier refinement of the rank-uniform polar bound
+
+In the exact setup of multiscale-modular-polar.txt, one may replace the
+amplitude bound a by the minimum of a and
+    a_F = 2 exp(1) eps_d [ log(1+pi m)/pi + 1/10 ],
+with the same m=max(2,log_+(J_d/eps_d)). Thus the amplitude norm bound
+is O(eps log(2+|log eps|)) when the retained size and weighted shear
+stay bounded. The entropy bounds in the other notes are unchanged.
+
+Proof. Fix u along the shear path and let lambda_i be the eigenvalues of
+B_u, writing D=log B_u. The first half of the polar Sylvester solution
+has entries lambda_i/(lambda_i+lambda_j) times (K_u)_ij. For
+T=B_u^v K_u B_u^-v, this is the Schur product of T with
+g_v(log(lambda_i)-log(lambda_j)), where
+    g_v(x)=exp((1-v)x)/(1+exp x),  0<v<=1/2.
+Its Fourier transform at real w, in the convention exp(-iwx), is
+    G_v(w)=pi/sin(pi(v+iw)).
+Indeed substitute z=exp x and use the convergent Euler beta integral
+integral_0^infty z^(a-1)/(1+z) dz=pi/sin(pi a),
+a=1-v-iw. In particular the transform is integrable. Fourier
+inversion expresses the Schur product as the integral of
+exp(iwD) T exp(-iwD) with coefficient G_v(w)/(2pi). Its operator norm
+is bounded by ||T|| C_v, where
+    C_v=integral_0^infty [sin(pi v)^2+sinh(pi w)^2]^(-1/2) dw.
+On 0<=w<=1 use sin(pi v)>=2v and sinh(pi w)>=pi w.
+The resulting integral is asinh(pi/(2v))/pi <=log(1+pi/v)/pi.
+For w>=1 use 1/sinh(pi w)<=2 exp(-pi w)/(1-exp(-2pi)),
+whose integral is less than 1/10. Add the adjoint half of the
+Sylvester solution. Three-lines and v=1/m give ||Omega_u||<=a_F.
+The remaining integration, unit normalized amplitude and
+tensor-product work in the original modular polar proof are unchanged.
+This proves the stated dimension-free bound. No matching lower
+bound for its logarithmic factor is asserted.

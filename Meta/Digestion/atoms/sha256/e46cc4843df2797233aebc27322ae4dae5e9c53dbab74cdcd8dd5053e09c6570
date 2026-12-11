@@ -1,0 +1,53 @@
+**Lemma 1172.1 (Moving spectral tails and a relative bridge bound).** Write $\|\cdot\|_2$ for the Hilbert–Schmidt norm and $\|\cdot\|$ for the operator norm. For $E_a=\mathbf1_{[a,\infty)}(A)$,
+
+$$
+\|H_t-H\|_2^2\le2t^2\|U\|_2^2
++2t\|A^{-1/2}E_aU\|_2\|U\|_2
++4\|(I-E_a)U\|_2\|U\|_2.
+\tag{1172.2}
+$$
+
+Consequently, on any sequence of changing finite environments and faithful shapes with $t\to0$, the condition $\|\mathbf1_{[0,Mt^2)}(A)U\|_2\to0$ for every fixed $M>0$ implies $\|H_t-H\|_2\to0$. Separately, if $R^\dagger R\le\kappa S$, then
+
+$$
+\begin{gathered}
+\|H_t-H\|_2\le a_\kappa=t\sqrt{2+\kappa+(4\kappa/\pi)^2},\\
+\|\log M_t-\log N_t\|\le b_\kappa
+=t\sqrt\kappa(2+\log t^{-2})+\kappa t^2(1+\log(1+t^{-2})).
+\end{gathered}
+\tag{1172.3}
+$$
+
+Proof. The square identities give $D_t^2=A-t^2X_tX_t^\dagger$ and $F_t^2=C-X_t^\dagger X_t$. Compression Jensen, first for inversion and then for the square root on $M_t^{-1}$, gives $(tF_t)^{-1}\le(M_t^{-1/2})_{22}\le t^{-1}S^{-1/2}$. Hence $F_t\ge\sqrt S$, $D_t\le\sqrt A$, $\|X_t\|_2\le\|U\|_2\le1$, and
+
+$$
+\|D_t-\sqrt A\|_2^2\le t^2\|X_t\|_2^2,\qquad
+\|U-X_t\|_2^2+\|F_t-\sqrt S\|_2^2
+\le2\Re\operatorname{Tr}U^\dagger(U-X_t).
+$$
+
+Put $S_r=C-B^\dagger(A+rI)^{-1}B$, $J_r=(rI+t^2S_r)^{-1}$. Block inversion and the positive-root integral give the exact noncommutative identities
+
+$$
+\begin{aligned}
+X_t&=\pi^{-1}\int_0^\infty r^{1/2}(A+rI)^{-1}B J_r\,dr,\\
+U-X_t&=\pi^{-1}\int_0^\infty r^{-1/2}(A+rI)^{-1}B\,t^2S_rJ_r\,dr.
+\end{aligned}
+\tag{1172.4}
+$$
+
+The second follows by subtracting from the inverse-root formula for $U$ and using $I-rJ_r=t^2S_rJ_r$. Since $S\le S_r\le C\le I$, $\|t^2S_rJ_r\|\le t^2/(r+t^2)$, whose integral against $r^{-1/2}$ is $\pi t$. Thus $\|E'(U-X_t)\|_2\le t\|E'R\|_2$ for every spectral row projection of $A$. Split the last pairing at $E_a$; on low rows use $\|U-X_t\|_2\le2\|U\|_2$. The two remaining blocks cost at most $2t^2\|U\|_2^2$, proving (1172.2). Set $a=Mt^2$, take the sequence limit at fixed $M$, then let $M\to\infty$; the high-row contribution is at most $2/\sqrt M$.
+
+For (1172.3), $\|R\|_2^2\le\kappa\operatorname{Tr}S\le\kappa$. Put $V_x=S_{t^2x}-S\le\kappa\min(t^2x,1)S$. The rare-root difference is
+$\pi^{-1}\int_0^\infty x^{1/2}[(xI+S)^{-1}-(xI+S+V_x)^{-1}]\,dx$, between zero and $(4\kappa/\pi)tS$ by the inverse inequality $K^{-1}-(K+V)^{-1}\le K^{-1}VK^{-1}$ and $\int_0^\infty x^{-3/2}\min(t^2x,1)\,dx=4t$. Its HS norm is at most $(4\kappa/\pi)t$; add the other three squared block bounds.
+
+For $L=\log M_t-\log N_t$ and $R_r=(A+rI)^{-1}B$,
+
+$$
+L_{11}=-t^2\int R_rJ_rR_r^\dagger\,dr\le0,\quad
+L_{12}=t\int R_rJ_r\,dr,\quad
+L_{22}=\int[(rI+t^2S)^{-1}-J_r]\,dr\ge0.
+$$
+
+The 11 norm is at most $\kappa t^2[\log(1+t^{-2})+1/2]$, using $R_r=A(A+rI)^{-1}R$ and $\|RJ_rR^\dagger\|\le\kappa/(r+t^2)$. The 22 norm is at most $\kappa t^2[1+\log(1+t^{-2})]$, by the inverse inequality, $V_x$ above and increasing $s\log(1+t^{-2}/s)$ on $0<s\le1$. For 12 use $\|RJ_r\|\le\sqrt\kappa\max_{0\le s\le1}\sqrt{s}/(r+t^2s)$: its scalar maximum is $1/(2t\sqrt r)$ below $t^2$ and $1/(r+t^2)$ above. Splitting at $t^2,1$ gives $t\sqrt\kappa(2+\log t^{-2})$. The Hermitian off-diagonal block norm is $\|L_{12}\|$, and the diagonal block norm is the maximum of its two norms. This proves $b_\kappa$. $\square$
+

@@ -1,0 +1,31 @@
+## 1172. Finite Schur stability without an environmental spectral floor
+
+This append uses Theory `013b719c03379627d4afb6152c666f40ed6ed67f` and preserves §§1161–1171. All spaces are finite, logs natural, fidelity is root fidelity, and trace norms have no factor $1/2$. For $A,C>0$ on one environment, assume $\operatorname{Tr}A=\operatorname{Tr}C=1$, $\operatorname{Tr}B=0$, and $S=C-B^\dagger A^{-1}B>0$. Put
+
+$$
+\begin{gathered}
+U=A^{-1/2}B,\quad R=A^{-1}B,\quad
+M_t=\begin{pmatrix}A&tB\\tB^\dagger&t^2C\end{pmatrix},\quad
+\sigma_t=M_t/(1+t^2),\quad Q_t=\operatorname{diag}(1,t^2)/(1+t^2),\quad 0<t\le1,\\
+H_t=\sqrt{M_t}\operatorname{diag}(I,t^{-1}I)
+=\begin{pmatrix}D_t&X_t\\tX_t^\dagger&F_t\end{pmatrix},\quad
+H=\begin{pmatrix}\sqrt A&U\\0&\sqrt S\end{pmatrix}.
+\end{gathered}
+$$
+
+For any joint density $\rho$ with its actual retained marginal $P$, including coherent or singular $P$, let $W=P\otimes I$, $Y_t=H_tWH_t^\dagger$, $Y_0=HWH^\dagger$, and
+
+$$
+\Delta_0=\operatorname{Tr}\rho\log\rho-\operatorname{Tr}P\log P
+-\operatorname{Tr}\rho\operatorname{diag}(\log A,\log S).
+$$
+
+The actual ordinary loss is $\Delta_t=D(\rho\Vert\sigma_t)-D(P\Vert Q_t)$. Exactly $H_t^\dagger H_t=H^\dagger H=(\begin{smallmatrix}A&B\\B^\dagger&C\end{smallmatrix})$, so both return amplitudes have unit Hilbert–Schmidt norm. Reference normalization cancels against the actual $Q_t$ in the Petz formula even for coherent $P$. With $N_t=\operatorname{diag}(A,t^2S)$,
+
+$$
+\Delta_t-\Delta_0=-\operatorname{Tr}\rho\,[\log M_t-\log N_t].
+\tag{1172.1}
+$$
+
+Indeed the singular scalar term is $P_{rr}\log t^2$ on both sides. Zero eigenvalues of $P$ use $0\log0=0$; no logarithm is taken outside the source support. For diagonal $P=\operatorname{diag}(p,q)$, $\Delta_0=D(\rho\Vert\operatorname{diag}(pA,qS))$, where unnormalized relative entropy has no added trace correction. The returned marginal need not equal $P$.
+
