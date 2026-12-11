@@ -1,0 +1,51 @@
+{
+  "source_id": "shared-edge-theta-smith-readouts-continuation-ii",
+  "source_path": "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_II.md",
+  "atomizer": "generic-v1",
+  "source": {
+    "bytes": 16101,
+    "sha256": "5a2f783f5108ac987974c5ab6141a748a20672ad15e5ec765ff2f2535e3ab64c"
+  },
+  "theorem_locator": "theorem/65.1",
+  "theorem": {
+    "atom_id": "e9389f0f0ba3be2ebed9982e76eea9f2e8f0dac56da181720a4dd4ed44bcdee9",
+    "bytes": 10283,
+    "start_byte": 766,
+    "end_byte": 11049,
+    "lead": "**theorem 65.1 (Uniform fixed-world risk at the nine-read hard cap).** Let $p$ be any prime, $k\\ge2$, $R=\\mathbb Z/p^k$, $0\\ne\\delta\\in pR$, $t=v_p(\\delta)$ and $t<j\\le k$. Retain the actual simplicial complex $X$, original integer boundaries $B_1,B_2$, off-mask survivor $u$, connection and conductances of the preceding volumes. The original mask has oriented source rows $(ab,ac,cb,ad,db)$, internally private upper paths $U,P$ and lower paths $L,Q$ of lengths $(4,5,4,5)$ on each row, and one original lower-to-upper vertical at each source vertex: exactly $78$ vertices and $94$ physical edges. Integral mask circulations extend by zero to the same fixed finite ambient edge set. The entire received $R$-word and integral input are fixed before the private seed; a query reads a fresh original input coordinate with its known orientation sign. At most four distinct ambient coordinates may be substituted, with off-mask errors consuming the same budget. The conclusion also holds when the number of substitutions is required to be exactly four.",
+    "context_path": "Meta/Digestion/backfill/shared-edge-theta-smith-readouts-continuation-ii/context/e9389f0f0ba3be2ebed9982e76eea9f2e8f0dac56da181720a4dd4ed44bcdee9.json"
+  },
+  "new_parent_atoms": [
+    {
+      "atom_id": "2de5ee8ba39a1bd3c155c9f3e84ee6be374c4d647b7360f5e62af41d196056dd",
+      "bytes": 5009,
+      "start_byte": 11049,
+      "end_byte": 16058,
+      "lead": "## 66. Exact sources, small replay and formalization follow-up",
+      "context_path": "Meta/Digestion/backfill/shared-edge-theta-smith-readouts-continuation-ii/context/2de5ee8ba39a1bd3c155c9f3e84ee6be374c4d647b7360f5e62af41d196056dd.json"
+    },
+    {
+      "atom_id": "e9389f0f0ba3be2ebed9982e76eea9f2e8f0dac56da181720a4dd4ed44bcdee9",
+      "bytes": 10283,
+      "start_byte": 766,
+      "end_byte": 11049,
+      "lead": "**theorem 65.1 (Uniform fixed-world risk at the nine-read hard cap).** Let $p$ be any prime, $k\\ge2$, $R=\\mathbb Z/p^k$, $0\\ne\\delta\\in pR$, $t=v_p(\\delta)$ and $t<j\\le k$. Retain the actual simplicial complex $X$, original integer boundaries $B_1,B_2$, off-mask survivor $u$, connection and conductances of the preceding volumes. The original mask has oriented source rows $(ab,ac,cb,ad,db)$, internally private upper paths $U,P$ and lower paths $L,Q$ of lengths $(4,5,4,5)$ on each row, and one original lower-to-upper vertical at each source vertex: exactly $78$ vertices and $94$ physical edges. Integral mask circulations extend by zero to the same fixed finite ambient edge set. The entire received $R$-word and integral input are fixed before the private seed; a query reads a fresh original input coordinate with its known orientation sign. At most four distinct ambient coordinates may be substituted, with off-mask errors consuming the same budget. The conclusion also holds when the number of substitutions is required to be exactly four.",
+      "context_path": "Meta/Digestion/backfill/shared-edge-theta-smith-readouts-continuation-ii/context/e9389f0f0ba3be2ebed9982e76eea9f2e8f0dac56da181720a4dd4ed44bcdee9.json"
+    },
+    {
+      "atom_id": "acf3e5c3139c8a0e128008fa3bea1feaaaa2214022a61d2c753ceeba8265f9b0",
+      "bytes": 702,
+      "start_byte": 0,
+      "end_byte": 702,
+      "lead": "# Sharp current readouts for the shared-edge theta — Continuation II",
+      "context_path": "Meta/Digestion/backfill/shared-edge-theta-smith-readouts-continuation-ii/context/acf3e5c3139c8a0e128008fa3bea1feaaaa2214022a61d2c753ceeba8265f9b0.json"
+    }
+  ],
+  "exact_original_approved_manuscript": true,
+  "prior_paths_byte_preserved": 688,
+  "native_scoped_ingest_exit": 0,
+  "coarse_fallbacks": 0,
+  "native_search_show_context_exit": 0,
+  "repeat_ingest_byte_idempotent_paths": 241,
+  "scope": "Ordinary proof; formalization and freezing outstanding."
+}

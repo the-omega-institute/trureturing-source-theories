@@ -1,0 +1,55 @@
+**theorem 65.1 (Uniform fixed-world risk at the nine-read hard cap).** Let $p$ be any prime, $k\ge2$, $R=\mathbb Z/p^k$, $0\ne\delta\in pR$, $t=v_p(\delta)$ and $t<j\le k$. Retain the actual simplicial complex $X$, original integer boundaries $B_1,B_2$, off-mask survivor $u$, connection and conductances of the preceding volumes. The original mask has oriented source rows $(ab,ac,cb,ad,db)$, internally private upper paths $U,P$ and lower paths $L,Q$ of lengths $(4,5,4,5)$ on each row, and one original lower-to-upper vertical at each source vertex: exactly $78$ vertices and $94$ physical edges. Integral mask circulations extend by zero to the same fixed finite ambient edge set. The entire received $R$-word and integral input are fixed before the private seed; a query reads a fresh original input coordinate with its known orientation sign. At most four distinct ambient coordinates may be substituted, with off-mask errors consuming the same budget. The conclusion also holds when the number of substitutions is required to be exactly four.
+
+Condition on any prescribed unanimous nonconserved native $48$-prefix of Continuation I §55: all twenty first path segments, followed row-wise by the remaining `ULQUPQ` occurrences of `UPLQULQUPQ`, omitting $U_{ab}[3]$ and $Q_{ab}[3]$. Every occurrence uses its next distinct original segment. Counts are $(2,2,2,2)$ on $ab$, $(3,2,2,3)$ on each other row, and zero on verticals; the reported row totals satisfy $DF=\delta D_{ab}$ for head-positive source incidence $D$. No true total, target label or candidate identity is supplied.
+
+Every private randomized policy with one uniform almost-sure additional hard cap nine on every legal fixed world has worst-fixed-world error at least $1/90$ for acquiring $H(z)\bmod p^j$. The same bound holds for the actual coefficient-Bockstein output and for the entire original ambient modular Hodge response
+
+$$
+ \beta_{p^j}\big((H(z)\bmod p^j)[F\bmod p^j]\big)
+   =p^{k-j}H(z)[u],\qquad B_2F=p^ku,\qquad
+ A_pi(z),\quad A_p=I+p(B_1^{\mathsf T}B_1+B_2B_2^{\mathsf T})\pmod{p^k},
+$$
+
+where $F$ is a chain of original triangles. For the absolute zero test of the gain or this Bockstein output, the same bound holds when the known baseline $H(b)\bmod p^j$ below is $0$ or $-\delta$. This is a quantitative lower bound, without an exact minimax-value or matching randomized-policy assertion.
+
+*Proof.* Write $T=U+P+L+Q$. Physical conservation is $DT=0$, with forced verticals $V=-D(U+P)$ and $H=\sum_e(U_e+Q_e)$. Subtract $\delta$ from the reported $U_{ab}$ coefficient and impose these verticals to obtain the known conserved comparison $b$ of §§55.1 and 63. Subtract $b$ from every reply. The normalized prefix is $\delta$ on its two $U_{ab}$ samples and zero elsewhere. This uses observed data only. Every residue circulation, including $b$, has an integral lift: lift $x=T_{ac},y=T_{ad}$, set $T=(-x-y,x,x,y,y)$, lift $U,P,L$, and define $Q=T-U-P-L$, $V=-D(U+P)$ over $\mathbb Z$.
+
+Use six integer shapes, each with its actual forced verticals, then multiply by $\delta$:
+
+$$
+ (Z,A,B,E,C_c,C_d)=(0,\ U_{ab}-P_{ab},\ U_{ab}-L_{ab},\ U_{ab}-Q_{ab},\ U_{ab}-P_{ac}-P_{cb},\ U_{ab}-P_{ad}-P_{db}).
+$$
+
+Their prefix costs are $(2,2,2,2,4,4)$ and gain coefficients $(0,1,1,0,1,1)$. Only $B,E$ have nonzero verticals, $(V_a,V_b)=(1,-1)$ before scaling. Begin each full received word with the prescribed normalized prefix, honest everywhere else. For $Z,A,B,E$ make exactly two additional flips by the following complete recipe. Unsubscripted $U,P,L,Q$ are on $ab$. A pair $(X,Y)$ means every choice of one fresh physical coordinate on each listed path; for $X=Y$ it means every unordered pair of distinct fresh coordinates. At $U,V_a$ a flip exchanges $0,\delta$; at $P,L,Q$, exterior $P$ paths and $V_b$ it exchanges $-\delta,0$.
+
+For $Z$ use $(U,U),(U,P),(U,L)$; $(U,P_{ac}),(U,P_{cb}),(U,P_{ad}),(U,P_{db})$; $(L,L)$; $(P_{ac},P_{ac}),(P_{ac},P_{cb}),(P_{cb},P_{cb})$; and $(P_{ad},P_{ad}),(P_{ad},P_{db}),(P_{db},P_{db})$. The respective counts are $1+6+4+6+6+6+6+1+3+9+3+3+9+3=66$.
+
+For $A$ use $(P,P)$, giving $3$ words. For $B$ use $(L,L),(L,V_a),(L,V_b),(V_a,V_b)$, giving $1+2+2+1=6$. For $E$ use $(L,V_a),(L,V_b),(Q,Q),(Q,V_a),(Q,V_b)$, giving $2+2+3+3+3=13$. For $C_c,C_d$ make no suffix flips, giving one word each. Thus there are $90$ complete fixed worlds, with shape counts $(66,3,6,13,1,1)$ and relative gain-label counts $(79,11)$.
+
+Every word has exactly four actual discrepancies: two prefix and two suffix for the first four shapes, four prefix and none for the detours. Every other mask coordinate and every off-mask coordinate is honest. Each nonzero integer discrepancy is $\pm1$ before scaling. Each fresh column's integer letters are a singleton, $\{0,1\}$ or $\{-1,0\}$, so multiplying by any nonzero $\delta$ preserves all discrepancies and local distinctions, including order two and $p=2$. The labels $0,\delta\bmod p^j$ differ because $j>t$. Adding any integral lift of $b$ gives ninety legal complete static worlds for every prescribed prefix, with targets $H(b),H(b)+\delta$. No world or padding depends on a policy, stopping time or realized seed.
+
+Here is the finite exact obstruction for this received-word prior. It is distinct from §63's ten-current residual-budget certificate. `worlds.json` lists the physical flip positions. The portable checker reconstructs every original vertex, oriented edge, prefix occurrence, current, vertical and target. Of the $46$ fresh mask coordinates, exactly these $24$ vary on this prior, in zero-based original edge order:
+
+$$
+ 2,3,6,7,8,11,12,15,16,17,24,25,26,42,43,44,60,61,62,78,79,80,90,91.
+$$
+
+All other fresh mask and off-mask coordinates are constant. A certificate node $(S,h)$ asserts that no policy can be correct on every complete world in the nonempty set $S$ with at most $h$ reads. At $h=0$ it supplies two members with different independently computed gains. At $h>0$ it covers every physical column nonconstant on $S$, supplying a reply, its exact restricted world set, and a losing child of horizon $h-1$. The child may be the restricted set transported by a recorded sequence of adjacent swaps of fresh segments on the same original path. For each allowed swap the checker verifies the full ninety-world bijection, unchanged input shape and gain. Since honest values are constant along that path, this is an actual exchange of static corruption positions. It fixes the prefix and uses neither row permutations nor path-total queries. Transporting a policy by the inverse coordinate permutation preserves its read count.
+
+A column constant on $S$ can be hard-coded and omitted from any purported successful policy. This assertion concerns complete received words, so it assumes no unseen corruption-budget inference. Previously read coordinates are constant on a consistent surviving set; allowing all separating physical coordinates at every abstract child only strengthens the class of policies excluded. Early stopping on a mixed-label set also fails. Backward induction therefore proves every certified node losing: every possible separating first query has a checked losing reply, its transported child loses at horizon $h-1$, and the zero-horizon pair establishes the base. Strict horizon descent terminates all witnesses.
+
+The root is all ninety worlds at horizon nine. The compressed exact certificate has $25{,}629$ reachable nodes, $268{,}639$ query edges, $9{,}330$ different-label pair leaves and $182{,}791$ recorded adjacent transpositions. Horizon counts for $h=0,\ldots,9$ are $(9330,6938,4568,2644,1326,563,196,53,10,1)$. The checker verifies all query coverage, exact restrictions, permutations, horizon descents, base pairs and reachability; it trusts no search flag or solver. Thus every deterministic cap-nine policy makes at least one error on these ninety already fixed worlds.
+
+For a private policy intersect its ninety probability-one cap events. For each seed in this probability-one intersection, including any private output randomization, its restriction is a deterministic tree using at most nine reads on all ninety worlds. Consequently, for their uniform prior,
+
+$$
+ \frac1{90}\sum_{w=1}^{90}\Pr_{\rm seed}(\text{error on fixed }w)
+ =\mathbb E_{\rm seed}\!\left[\frac1{90}\sum_{w=1}^{90}\mathbf1_{\rm error}(w,\mathrm{seed})\right]\ge\frac1{90}.
+$$
+
+Some fixed world has risk at least $1/90$. It may depend on the policy's law, never its realized seed. Only cap events were intersected; no simultaneous correctness event was assumed. The same exactly-four prior proves the bound in both error-count conventions. Uniformity over all stated prime powers follows from the per-column injective two-letter encoding and distinct targets, not from bounded modular fixtures or division by $\delta$.
+
+On the original complex, the preceding volume's §§15 and 30.2 and Continuation I §§61.4 and 63 give $H_1(X;\mathbb Z)=\mathbb Z/p^k[u]$ and $B_2F=p^ku$ for original triangles. The coefficient sequence $0\to\mathbb Z\xrightarrow{p^j}\mathbb Z\to\mathbb Z/p^j\to0$ sends $[F\bmod p^j]$ to $p^{k-j}[u]$, of exact order $p^j$. Equality of the stated actual Bockstein outputs is therefore equivalent to equality of gains modulo $p^j$. This is the specified coefficient connecting map; the original supported CSS inclusion remains $i_*[z]=p^{k-1}H(z)[u]$. Indeed all ninety worlds have the same supported CSS label since $p^{k-1}\delta=0$ in $R$. No quantum erasure-correction conclusion is drawn from the probability bound. The two gain/Bockstein outputs have different absolute zero-test labels exactly at the two stated baseline residues.
+
+Finally put $\Delta_1=B_1^{\mathsf T}B_1+B_2B_2^{\mathsf T}$ and $G_p=\sum_{s=0}^{k-1}(-p\Delta_1)^s$. The finite geometric identity gives $G_pA_p=A_pG_p=I-(-p\Delta_1)^k=I\pmod{p^k}$ on the entire original ambient module. A correct full response yields $i(z)$, then $H(z)\bmod p^j$, without another query. Its postprocessed gain error is at most its full-response error on each fixed world, so the same prior-average and worst-fixed-world bound transfers. All off-mask outputs remain included, and queries still read substituted input coordinates. For cycles, $A_px-x=B_2(pB_2^{\mathsf T}x)$ on the same complex. This completes the proof.
+

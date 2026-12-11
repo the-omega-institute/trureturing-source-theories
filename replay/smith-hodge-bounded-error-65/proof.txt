@@ -1,0 +1,289 @@
+A FIXED NINETY-WORLD OBSTRUCTION AT NINE NATIVE READS
+12 December 2026. Proposed ordinary-mathematics continuation; owner acceptance pending.
+
+The new probability lower bound is 1/90, under BOTH at-most-four and
+exactly-four static substitutions. The same ninety whole words, fixed
+before any private seed, prove both assertions. This improves the separate
+note's 1/2390 and 1/4146 by factors 239/9 and 691/15 respectively.
+The result is a lower bound on minimax error, without a claim that 1/90 is
+the exact minimax value or that a matching randomized strategy is known.
+
+1. STATEMENT AND SOURCE IDENTITY
+
+Use immutable Theory commit 108d29641ac1d238cd89029acfcb62ea00e6d085 in the
+shared read-only checkout /Users/macstudio/omega/trureturing-source-theories.
+Write M for SHARED_EDGE_THETA_SMITH_READOUTS.md and C for its CONTINUATION_I.
+Before this construction I read the published C 61-64, the sibling
+smith-higher-bockstein proof and independent approving audit, and the
+separate smith-higher-bockstein-bounded-error.txt. Exact source bytes and
+SHA-256 identities are in inputs/ and source-pins.json. Antecedent authorship
+and The Omega Institute / CC-BY-4.0 attribution are retained.
+
+Let p be any prime, k>=2, R=Z/p^k, 0!=delta in pR, t=v_p(delta), and
+t<j<=k. Retain precisely the original supported complex X, its integer
+boundaries, the 78-vertex/94-edge mask, and any prescribed C 55 unanimous
+nonconserved ordered 48-prefix with syndrome delta D_ab. A query reads a
+fresh original physical coordinate in R, with its known orientation.
+Inputs are integral mask circulations extended by zero to the fixed
+finite ambient edge set. The entire received ambient word and input are
+fixed before the private seed. Off-mask substitutions count against the
+same four-substitution budget.
+
+THEOREM. Every private randomized policy with a uniform almost-sure
+additional hard cap nine has worst-fixed-world error at least 1/90 for
+acquiring H(z) mod p^j. This holds for every such prescribed prefix,
+under either error-count convention. It therefore also holds for the
+actual coefficient-Bockstein output
+
+  beta_(p^j)((H(z) mod p^j)[F mod p^j]) = p^(k-j)H(z)[u],
+  B2 F = p^k u,
+
+and for acquiring the entire ambient modular Hodge response
+
+  A_p i(z),   A_p = I + p(B1^T B1 + B2 B2^T) mod p^k.
+
+For the absolute zero test of H mod p^j, or of that Bockstein output,
+the same bound holds when the known normalized baseline H(b) mod p^j
+is 0 or -delta. No zero-test lower bound for all other baselines is asserted.
+For j<=t the published four-query policy has error zero, so this ninety-
+world obstruction is deliberately restricted to the higher regime.
+
+2. ACTUAL GEOMETRY AND THE NINETY FIXED WORLDS
+
+The source rows are (ab,ac,cb,ad,db). Each has private upper paths U,P
+and lower paths L,Q, lengths (4,5,4,5), and each source vertex has its
+one lower-to-upper vertical. In head-positive incidence notation,
+
+  T=U+P+L+Q,  DT=0,  V=-D(U+P),  H=sum_rows(U+Q).
+
+The ordered prefix is all twenty first path segments, followed row-wise
+by the remaining ULQUPQ occurrences of UPLQULQUPQ, omitting U_ab[3]
+and Q_ab[3]. Its multiplicities are (2,2,2,2) on ab and (3,2,2,3)
+on every other row; no vertical was read. Every occurrence is a distinct
+original segment. Fresh ab counts are U:2, P:3, L:2, Q:3; fresh counts
+on each exterior P path below are three; Va,Vb each have count one.
+
+Subtract delta from reported U_ab and impose the forced verticals to
+obtain the known conserved comparison current b, exactly as in C 55.1
+and 63. Subtract b from all queries. The normalized prefix reports
+delta on its two U_ab segments and zero elsewhere. This uses observed
+data only. Every residue circulation has an integral lift: write
+T=(-x-y,x,x,y,y), lift x,y,U,P,L, and set Q=T-U-P-L and V=-D(U+P)
+over Z. This is an integral circulation on all 78 actual vertices.
+
+Only six of the published ten integer shapes are needed:
+
+  Z = 0,
+  A = U_ab-P_ab,
+  B = U_ab-L_ab,
+  E = U_ab-Q_ab,
+  Cc= U_ab-P_ac-P_cb,
+  Cd= U_ab-P_ad-P_db.
+
+All include their actual V=-D(U+P), and are multiplied by delta.
+Their prefix costs are (2,2,2,2,4,4), and their gain coefficients are
+(0,1,1,0,1,1). Their forced verticals are zero for Z,A,Cc,Cd, and
+(Va,Vb)=(1,-1) for B,E. All other verticals are zero.
+
+Begin each received word by imposing the prescribed normalized prefix
+and using its shape's honest values everywhere else, including off mask.
+For Z,A,B,E make exactly two further flips, using the following recipe.
+A pair (X,Y) means every choice of one fresh physical coordinate on each
+listed path, or every unordered pair of distinct fresh coordinates when
+X=Y. Unsubscripted U,P,L,Q are on ab. At U or Va a flip exchanges 0 and
+delta; at P,L,Q, every exterior P, or Vb it exchanges -delta and 0.
+These are actual distinct R values even when delta has order two.
+
+  Shape  Flip-path pairs                                         Worlds
+  Z      (U,U), (U,P), (U,L)                                    1+6+4
+         (U,P_ac), (U,P_cb), (U,P_ad), (U,P_db)                  6+6+6+6
+         (L,L)                                                   1
+         (P_ac,P_ac), (P_ac,P_cb), (P_cb,P_cb)                    3+9+3
+         (P_ad,P_ad), (P_ad,P_db), (P_db,P_db)                    3+9+3
+  A      (P,P)                                                   3
+  B      (L,L), (L,Va), (L,Vb), (Va,Vb)                         1+2+2+1
+  E      (L,Va), (L,Vb), (Q,Q), (Q,Va), (Q,Vb)                  2+2+3+3+3
+  Cc     no suffix flip                                          1
+  Cd     no suffix flip                                          1
+
+The totals are (66,3,6,13,1,1), hence 90. Every word has exactly four
+actual substitutions: two prefix plus two suffix for the first four
+shapes, four prefix plus none for Cc,Cd. There is no padding dependent
+on a transcript, policy, stopping time or seed. The whole finite ambient
+word is specified, since all other coordinates are honest.
+
+The two relative target labels are 0 and delta mod p^j. They are distinct
+because j>t. Translation by the integral lift of b gives ninety legal
+worlds for every prescribed prefix, with labels H(b) and H(b)+delta.
+All coordinates, substitutions and integral lifts remain literal. This
+is one fixed uniform prior, independent of the policy and private seed.
+
+3. EXACT EVALUATION OF THE PHYSICAL WITNESS
+
+The following finite certificate proves that every deterministic nine-read
+policy errs on at least one of these ninety worlds. It is newly evaluated
+on this small received-word family; it is not the published ten-current
+residual-budget DAG or an appeal to its zero-error cap theorem.
+
+worlds.json lists the ninety fixed shapes and original physical flip
+positions. replay.py independently reconstructs all 78 vertices, 94
+oriented edges, the ordered prefix, all actual verticals and the table
+above. Each fresh varying physical column has two integer values differing
+by one before multiplication by delta. Encode these actual values by bits.
+There are only 24 nonconstant fresh coordinates on this prior:
+
+  2,3,6,7,8,11,12,15,16,17,24,25,26,42,43,44,
+  60,61,62,78,79,80,90,91,
+
+in zero-based original edge order. Every other remaining mask coordinate
+and every off-mask coordinate is constant across the entire received-word
+prior. The checker initially constructs all 34 columns of the published
+ten-shape alphabet and verifies that exactly the above 24 vary here.
+
+A certificate node is (S,h), a nonempty subset of the ninety complete
+received words and a remaining horizon. Its assertion is that no policy
+can be correct on all worlds in S with at most h further reads.
+
+At h=0 the node records two members of S with different gain labels.
+At h>0 the node covers EVERY physical column that is nonconstant on S.
+For each such query q it supplies a reply a, the exact restricted set
+S_a, and a horizon-(h-1) losing child. The child may be a permutation
+sigma(S_a), with the explicit sequence of adjacent transpositions stored
+on the edge. Every transposition exchanges two FRESH segments on the
+SAME original path, leaving the prefix and all other coordinates fixed.
+
+Such a permutation is a valid experiment bijection. Honest input values
+are constant along that path, so it leaves the integral current unchanged
+and merely exchanges positions of static received-letter corruptions.
+The explicit ninety-world family is closed under these transpositions;
+the checker verifies the resulting exact world bijection, unchanged shape
+and target, for all ninety words. It neither permutes independent rows
+nor creates a path-total oracle. A policy for S_a is transported to one
+for sigma(S_a) by the inverse physical coordinate permutation, with the
+same number of reads. Thus loss is invariant under this recorded map.
+
+A column constant on S need not be queried: hard-code its common received
+letter. This shortens a purported correct policy and leaves its subsequent
+execution on every world of S identical. The assertion is about COMPLETE
+RECEIVED WORDS, not predictions of honest candidates, so no inference
+about unseen corruption budgets is made in this omission. Repeated reads
+are likewise constant on the surviving set. An early-stopping policy is
+covered by the at-most-h assertion.
+
+Backward induction now proves every certified node losing. At an internal
+node any possible separating first query has its certified losing reply;
+the specified child is losing by the induction hypothesis and the verified
+permutation. Constant queries have just been eliminated. The h=0 pair
+proves the base case. This proves loss at the all-ninety root with h=9.
+
+The saved certificate has 25,629 reachable nodes, 268,639 query edges,
+9,330 different-label pair leaves and 182,791 recorded adjacent
+transpositions. Horizon counts for h=0,...,9 are
+
+  (9330,6938,4568,2644,1326,563,196,53,10,1).
+
+The checker verifies every restriction, every coordinate permutation,
+every horizon descent, every pair, exact coverage of all available
+physical queries, and reachability of every retained node. It imports
+no search/LP solver and trusts no stored winning/losing flag. The
+certificate SHA-256 is
+
+  ceab804636a9e42423b87a0c0581460ffcabefd7e558f1d2167440224d23c142.
+
+It is 805,764 compressed bytes, 5,791,047 bytes expanded only in memory.
+Thus this is a finite exact, quantified evaluation with a reproducible
+physical witness, rather than an unevaluated finite LP formulation.
+
+4. FIXED-WORLD PROBABILITY, EXACTLY FOUR, AND ALL PRIME POWERS
+
+For any deterministic cap-nine policy, Section 3 gives at least one error
+among the fixed ninety worlds. Under their uniform prior its mean error
+is therefore at least 1/90.
+
+Now fix a private randomized policy satisfying the claimed almost-sure
+cap separately on every legal fixed world. Intersect its ninety cap events.
+This is a probability-one set of seeds. For each seed in that set the
+policy is a deterministic cap-nine tree on ALL ninety already fixed worlds,
+so its number of errors across them is at least one. Integrating gives
+
+  (1/90) sum_w Pr_seed[error on the fixed world w] >= 1/90.
+
+At least one fixed world consequently has error probability >=1/90.
+The selected world may depend on the randomized policy's probability
+law, but never on its realized seed. The seed also includes any private
+output randomization. No simultaneous correctness event was assumed.
+
+Every one of these ninety worlds already has exactly four errors. The
+same prior is admissible for both exactly-four and at-most-four tasks;
+there is no use of post-seed padding or extra off-mask capacity.
+
+For all p,k,delta, each queried column's two actual R values remain
+distinct: 0 is distinct from either signed nonzero delta. The two target
+labels remain distinct precisely for j>t. The same bit experiment and
+the same entire certificate therefore apply uniformly, including every
+nonunit delta, order-two delta, p=2, and j=k. No division by delta,
+field argument, mod-p collapse, or inference from bounded fixtures is used.
+
+5. ORIGINAL BOCKSTEIN, CSS AND HODGE ATTACHMENT
+
+These are the original X and B1,B2. M 15 and 30.2 give
+H1(X;Z)=Z/p^k[u] and the unchanged supported inclusion
+i_*[z]=p^(k-1)H(z)[u]. C 61.4 and 63 specify the actual coefficient
+connecting map using a chain F of original triangles with B2F=p^k u.
+Its image p^(k-j)[u] has exact order p^j. Hence recovering the displayed
+coefficient-Bockstein output is equivalent to recovering H mod p^j,
+and the same fixed-prior risk lower transfers exactly. This refers to
+the specified coefficient connecting map, not a new spectral-sequence
+differential or a changed supported CSS inclusion.
+
+Indeed all ninety inputs have the SAME original supported CSS label:
+their gain increments are 0 or delta and p^(k-1)delta=0 mod p^k.
+This observation does not assert correctability of the whole mask erasure.
+The original CSS erasure criterion and supported logical group remain
+those of M 15 and 30.2. No quantum recovery channel is inferred from the
+new classical probability bound.
+
+For the entire original ambient Hodge response, let Delta1=B1^T B1+B2 B2^T.
+The finite geometric series G_p=sum_(s=0)^(k-1)(-p Delta1)^s satisfies
+G_p A_p=A_p G_p=I mod p^k. Thus any correct full-response output gives
+the full original input current and then H mod p^j without further reads.
+For any policy, the error of this postprocessed gain output is at most
+the error of its original full-response output on each fixed world.
+The 1/90 average, and therefore worst-fixed-world, lower bound follows.
+All off-mask response coordinates are included. The matrices, connection,
+conductances and input-coordinate oracle have not been altered.
+
+6. REPLAY, EVIDENCE AND LIMITS
+
+From any directory run:
+
+  python3 -I -B /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smith-hodge-bounded-error/replay.py
+
+Only the Python standard library is needed. It reads the durable local
+inputs, writes nothing, uses no network, and reconstructs and verifies
+the ninety-world certificate independently of its search program.
+verification.json is the successful output. It also directly constructs
+all ninety complete 94-coordinate words in eight prime-power fixtures,
+720 words total, and verifies exactly four discrepancies each, prefix
+identity and physical reply encoding. These fixtures corroborate the
+symbolic all-parameter embedding; they do not replace its proof.
+
+The native geometry, normalization, original integral complex, coefficient
+connecting map, full-current/Hodge equivalence and original ten-query
+zero-error upper policy are attributed antecedents. The six-shape ninety-
+world recipe, its new physical-word certificate and 1/90 fixed-prior
+probability lower are the proposed contribution. The prior 1/2390 and
+1/4146 note was expressly outside the published C 63-64 append.
+
+This does not determine the exact nine-query minimax risk. The existing
+ten-read policy still has error zero; this work supplies a positive
+quantified jump at the nine-read hard cap. Unit syndromes, arbitrary
+prefixes, expected-query bounds, other error budgets, and numerical
+reconstruction of the full ambient B2/F are outside this claim.
+
+No Lean, formal/kernel verification, external posting, Pro, delegation,
+new checkout, worktree or repository write was used. The checker is a
+separate implementation from the search, not an independent human/model
+audit. Owner acceptance remains pending. Disposable search sources,
+binaries, uncompressed DAGs and intermediate candidate files are removed
+after retaining this proof, the replay inputs and verification evidence.

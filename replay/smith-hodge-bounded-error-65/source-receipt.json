@@ -1,0 +1,149 @@
+{
+  "theory_pin": "432baf5b31db3e2966de0128c4427d8cc401b53a",
+  "approved_proof_and_audit_pin": "108d29641ac1d238cd89029acfcb62ea00e6d085",
+  "read_only_checkout": "/Users/macstudio/omega/trureturing-source-theories",
+  "exact_object_reads": true,
+  "lazy_fetch_disabled": true,
+  "volumes": [
+    {
+      "source_id": "shared-edge-theta-smith-readouts",
+      "path": "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS.md",
+      "title": "Sharp current readouts for the shared-edge theta",
+      "bytes": 361960,
+      "lines": 4879,
+      "sha256": "474937a9343222180168a826ffcc479e86db0c1050de3de7e0723675a7a30717",
+      "git_blob": "9023f056310551f088962eae2d5e4aad50dba19a",
+      "unchanged_from_approved_pin": true,
+      "source_metadata_path": "Meta/Digestion/backfill/shared-edge-theta-smith-readouts/source.toml",
+      "source_metadata": "source_id = \"shared-edge-theta-smith-readouts\"\npath = \"docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS.md\"\natomizer = \"generic-v1\"\ngenre_registry_check = \"no-registry\"\nunregistered_genres = []\n",
+      "metadata_sha256": "018bc2d445fee410b8504d26e4f4d27e477e448acbb84a1f6982bb82e3fd4b18",
+      "latest_sections": [
+        [
+          "42",
+          "Sources, exact replay and remaining scope"
+        ],
+        [
+          "43",
+          "Exact one-substitution adaptive current and marked-gain caps"
+        ]
+      ],
+      "terminal_anchor": true
+    },
+    {
+      "source_id": "shared-edge-theta-smith-readouts-continuation-i",
+      "path": "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_I.md",
+      "title": "Sharp current readouts for the shared-edge theta — Continuation I",
+      "bytes": 309462,
+      "lines": 4989,
+      "sha256": "5f5bb5ddfad7991a1a16fde6fb14ba6f318c7439edd79db64f496cc4a0c90aa4",
+      "git_blob": "f3e63eaa3b55d303bf3ff3a0c4999a310514aa2d",
+      "unchanged_from_approved_pin": true,
+      "source_metadata_path": "Meta/Digestion/backfill/shared-edge-theta-smith-readouts-continuation-i/source.toml",
+      "source_metadata": "source_id = \"shared-edge-theta-smith-readouts-continuation-i\"\npath = \"docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_I.md\"\natomizer = \"generic-v1\"\ngenre_registry_check = \"no-registry\"\nunregistered_genres = []\n",
+      "metadata_sha256": "aa20837dd2210e038f715ee5c5fbfad01b7472ca71bd59aed20d08b3707d6968",
+      "latest_sections": [
+        [
+          "63",
+          "Exact higher coefficient-Bockstein acquisition: four or ten original reads"
+        ],
+        [
+          "64",
+          "Sources, compressed exact replay and scope of the higher target"
+        ]
+      ],
+      "terminal_anchor": true
+    }
+  ],
+  "new_volume_path": "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_II.md",
+  "new_volume_source_id": "shared-edge-theta-smith-readouts-continuation-ii",
+  "new_volume_absent_at_pin": true,
+  "capacity_reason": "Continuation I is 4989/5000 lines; prepare chronological sections 65-66 in a new continuation, without changing either precedent.",
+  "scope": "Preparation receipt only. Portable replay does not read Git or reauthenticate Theory sources.",
+  "native_precedent_references": [
+    {
+      "source_id": "shared-edge-theta-smith-readouts",
+      "locator": "定理/15.1",
+      "atom_id": "da13911ae0bede0ebf5f26c603d351a41dcddcadd84b10ac66f5417f2a6ca353",
+      "cas_path": "Meta/Digestion/atoms/sha256/da13911ae0bede0ebf5f26c603d351a41dcddcadd84b10ac66f5417f2a6ca353",
+      "context_path": "Meta/Digestion/backfill/shared-edge-theta-smith-readouts/context/da13911ae0bede0ebf5f26c603d351a41dcddcadd84b10ac66f5417f2a6ca353.json",
+      "source_path": "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS.md",
+      "source_sha256": "sha256:474937a9343222180168a826ffcc479e86db0c1050de3de7e0723675a7a30717",
+      "exact_source_spans": [
+        {
+          "OccurrenceIndex": 1,
+          "StartByte": 119188,
+          "EndByte": 124650
+        }
+      ],
+      "raw_sha256": "da13911ae0bede0ebf5f26c603d351a41dcddcadd84b10ac66f5417f2a6ca353"
+    },
+    {
+      "source_id": "shared-edge-theta-smith-readouts",
+      "locator": "proposition/30.2",
+      "atom_id": "b3971563c1849af021ebe9e8bb37bcf083c7745c2006a12bf88fe2e280bbfbe7",
+      "cas_path": "Meta/Digestion/atoms/sha256/b3971563c1849af021ebe9e8bb37bcf083c7745c2006a12bf88fe2e280bbfbe7",
+      "context_path": "Meta/Digestion/backfill/shared-edge-theta-smith-readouts/context/b3971563c1849af021ebe9e8bb37bcf083c7745c2006a12bf88fe2e280bbfbe7.json",
+      "source_path": "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS.md",
+      "source_sha256": "sha256:474937a9343222180168a826ffcc479e86db0c1050de3de7e0723675a7a30717",
+      "exact_source_spans": [
+        {
+          "OccurrenceIndex": 1,
+          "StartByte": 289492,
+          "EndByte": 293003
+        }
+      ],
+      "raw_sha256": "b3971563c1849af021ebe9e8bb37bcf083c7745c2006a12bf88fe2e280bbfbe7"
+    },
+    {
+      "source_id": "shared-edge-theta-smith-readouts-continuation-i",
+      "locator": "theorem/55.1",
+      "atom_id": "172ce0239f3b3c9bdbd52aa6064a3070a90b706b2cc01cb39363bb003b01db1e",
+      "cas_path": "Meta/Digestion/atoms/sha256/172ce0239f3b3c9bdbd52aa6064a3070a90b706b2cc01cb39363bb003b01db1e",
+      "context_path": "Meta/Digestion/backfill/shared-edge-theta-smith-readouts-continuation-i/context/172ce0239f3b3c9bdbd52aa6064a3070a90b706b2cc01cb39363bb003b01db1e.json",
+      "source_path": "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_I.md",
+      "source_sha256": "sha256:5f5bb5ddfad7991a1a16fde6fb14ba6f318c7439edd79db64f496cc4a0c90aa4",
+      "exact_source_spans": [
+        {
+          "OccurrenceIndex": 1,
+          "StartByte": 171491,
+          "EndByte": 203337
+        }
+      ],
+      "raw_sha256": "172ce0239f3b3c9bdbd52aa6064a3070a90b706b2cc01cb39363bb003b01db1e"
+    },
+    {
+      "source_id": "shared-edge-theta-smith-readouts-continuation-i",
+      "locator": "theorem/61.1",
+      "atom_id": "92c91047b8c46c61d26b84679aab5168b907aabec12cada0f45aef7ebc88832e",
+      "cas_path": "Meta/Digestion/atoms/sha256/92c91047b8c46c61d26b84679aab5168b907aabec12cada0f45aef7ebc88832e",
+      "context_path": "Meta/Digestion/backfill/shared-edge-theta-smith-readouts-continuation-i/context/92c91047b8c46c61d26b84679aab5168b907aabec12cada0f45aef7ebc88832e.json",
+      "source_path": "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_I.md",
+      "source_sha256": "sha256:5f5bb5ddfad7991a1a16fde6fb14ba6f318c7439edd79db64f496cc4a0c90aa4",
+      "exact_source_spans": [
+        {
+          "OccurrenceIndex": 1,
+          "StartByte": 276290,
+          "EndByte": 286634
+        }
+      ],
+      "raw_sha256": "92c91047b8c46c61d26b84679aab5168b907aabec12cada0f45aef7ebc88832e"
+    },
+    {
+      "source_id": "shared-edge-theta-smith-readouts-continuation-i",
+      "locator": "theorem/63.1",
+      "atom_id": "348dd9c24994165eefdfe1616e0a2a060e855e6f3c3d9242a0708d1cc6f4da5a",
+      "cas_path": "Meta/Digestion/atoms/sha256/348dd9c24994165eefdfe1616e0a2a060e855e6f3c3d9242a0708d1cc6f4da5a",
+      "context_path": "Meta/Digestion/backfill/shared-edge-theta-smith-readouts-continuation-i/context/348dd9c24994165eefdfe1616e0a2a060e855e6f3c3d9242a0708d1cc6f4da5a.json",
+      "source_path": "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_I.md",
+      "source_sha256": "sha256:5f5bb5ddfad7991a1a16fde6fb14ba6f318c7439edd79db64f496cc4a0c90aa4",
+      "exact_source_spans": [
+        {
+          "OccurrenceIndex": 1,
+          "StartByte": 290142,
+          "EndByte": 306153
+        }
+      ],
+      "raw_sha256": "348dd9c24994165eefdfe1616e0a2a060e855e6f3c3d9242a0708d1cc6f4da5a"
+    }
+  ]
+}
