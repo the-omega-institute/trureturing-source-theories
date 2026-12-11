@@ -1,0 +1,80 @@
+{
+  "conclusion": {
+    "verdict": "propose",
+    "stage": "thinking",
+    "theory_pin": "2fba20d035998416ada971aa25f377d643cbb477",
+    "result": "Exact same-cable Kirchhoff heat-to-DN reduction, controlled boundary separation, matched Bernoulli bounds, and realizable detector-sign obstruction.",
+    "external_open_anchor": {
+      "title": "Uniform stability of recovery of the internal loop potential",
+      "original_source": "https://arxiv.org/abs/2509.02104v1",
+      "published_doi": "10.1515/jiip-2025-0059",
+      "location": "Section 7, final paragraph and equation (7.2)",
+      "prior_quantifiers": "Known loop-and-spokes geometry, fixed real a outside {-1,0,1}, real zero-mean L2 potentials; all boundary-condition spectra or normalized characteristic functions and full auxiliary sign sequence; local whole-graph stability and uniform boundary-edge stability.",
+      "first_missing_quantifier": "A uniform stability modulus for the loop potential over the fixed L2 ball, with a uniform discriminant margin for every nonzero-sign Dirichlet index derived from original graph data.",
+      "current_status_checked": "2026-12-11; original source plus 2507.20864v2 (2026-08-08), Definition 2.5 and Theorem 2.6, still assumes the discriminant margin; 2601.10652v1 is a star theorem without a loop. No later resolution found in saved bounded queries.",
+      "object_preserving_reach": "Boundary-response interface only. The original a is nonunitary, unlike the actual Kirchhoff U^m=I cable; no direct reduction or resolution is claimed.",
+      "resolved": false
+    },
+    "proved_scope": [
+      {
+        "name": "Exact cable gluing",
+        "statement": "For all m>=2, known f>=1 and base/actual-tag graph, G_e=G_D+b(E+Lambda_U)^(-1)b*, with Lambda_U the complement DN matrix and an exact finite spectral-parameter Schur complement."
+      },
+      {
+        "name": "Signed boundary coefficient",
+        "statement": "For exp(-k)<=1/4, norm(-exp(3k)Lambda_10/k-U^(-1))<=128 exp(-k), uniformly in graph size and rank."
+      },
+      {
+        "name": "Two-sided finite-model reduction",
+        "statement": "At k0=log(1024/(2 sin(pi/m))), distinct multiplicities have DN quotient distance at least (2 sin(pi/m)/4)k0 exp(-3k0). Original calibrated small-time probability, multiplicities, and true DN class are equivalent on the promised finite model."
+      },
+      {
+        "name": "Matched physical statistics",
+        "statement": "Resolving DN estimation from original ages<=t has sharp shot order Theta(t^(-6) exp(L_*^2/(2t))). A separately realizable age-discarded exponential-age resolvent bit has sharp fixed-frequency order Theta(k^4 exp(2L_*k)); no lower bound is claimed for richer transcripts."
+      },
+      {
+        "name": "Four-preparation interface",
+        "statement": "Same normalized profiles with I,J,real and imaginary coherent preparations recover the true scalar DN map at each k>0, with explicit packet geometry and error constants. For f>1 they directly recover averaged compliance/effective DN; inversion does not commute with fibre averaging."
+      },
+      {
+        "name": "Unknown-handedness obstruction",
+        "statement": "Actual m=4, f=1 sources U=i versus -i with detector phase reversed have identical probabilities for every age and identical adaptive transcript laws, but distinct signed DN matrices."
+      },
+      {
+        "name": "Invisible modes",
+        "statement": "At (ell*pi)^2, modes zero on the whole observed cable have exact dimension (D-1)f+n0 for even ell and (D-1)f for odd ell."
+      }
+    ],
+    "validation": {
+      "exact_arithmetic": "Q(i) fractions; no numerical heat subtraction",
+      "new_fixtures": 9,
+      "new_replay_status": "PASS",
+      "prior_signed_route_status": "PASS",
+      "prior_checked_q": [
+        "1/4",
+        "5/24"
+      ],
+      "prior_conductor_witness_count": 147,
+      "proof_sha256": "d7625d363ea9563dae8a4e18ca510bf81f14d0c18a86a290c85f8eaa545ee83c",
+      "replay_sha256": "a3f51f0fb598dac657e3c7bf3cf624456460b626d57c4f7e1850cbf40f3c27f3",
+      "independent_review": false,
+      "lean_or_official_acceptance": false
+    },
+    "artifacts": {
+      "proof": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-inverse/proof.txt",
+      "replay": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-inverse/replay.py",
+      "replay_results": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-inverse/replay.json",
+      "prior_replay_results": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-inverse/prior-replay.json",
+      "original_sources_and_status": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-inverse/sources",
+      "pinned_prior_inputs": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-inverse/prior"
+    },
+    "remaining": "Unknown continuous edge potentials/lengths and general geometry with sufficient calibrated observations; original loop uniform-stability condition is not established. Signed recovery with unknown detector handedness is impossible without quotient/calibration. No literature-wide priority claim.",
+    "execution_and_cleanup": {
+      "shared_checkout": "Read only; HEAD verified at fixed pin and git status clean",
+      "worktrees_or_builds": "None",
+      "other_agents_or_provider_dispatch": "None",
+      "retained": "Only durable proof, essential original sources, pinned prior and exact replay; no disposable tree, archive or extracted build cache created."
+    }
+  },
+  "log_ref": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-inverse/proof.txt"
+}

@@ -1,0 +1,49 @@
+### 78.7. Authorship, independent replay and formalization boundary
+
+Existing Theory authors, The Omega Institute, retain attribution
+and CC-BY-4.0 for the graph, finite holonomy, endpoint geometry,
+integral character arithmetic and sharp Bernoulli bounds of §77.
+The signed continuum path input is Kostrykin–Potthoff–Schrader,
+arXiv:math-ph/0701009v1, Corollary 3.4 with the stated vertexwise
+standard/magnetic scattering. Green gluing, Schur elimination and
+polarization are classical; see also Lawrie–Gnutzmann–Tanner,
+arXiv:2309.11251v1. No priority is claimed for these methods or
+for scars. The explicit transported coefficient $U^{-1}$,
+dimension-independent bound, resolving frequency, exact statistical
+transfer and physical trace/sign witnesses here are `repo-derived`.
+The cited original-source theorems retain their own authorship
+and hypotheses; they are `literature-attested`, not newly proved
+by this append.
+
+The original author and independent auditor worked in distinct
+research contexts of the same agent family. The audit approved
+the stated scope and found no material defect. This publication
+adaptation supplies no additional Pro opinion or external consensus.
+The exact original proof hash is
+`d7625d363ea9563dae8a4e18ca510bf81f14d0c18a86a290c85f8eaa545ee83c`;
+retained originals and the two path/output-only script adaptations
+are recorded in [provenance](../../../replay/heat-dn-78/provenance.json).
+
+Run `python3 replay/heat-dn-78/check_exact.py OUTPUT_DIRECTORY`
+(standard library) and
+`python3 replay/heat-dn-78/independent_check.py OUTPUT_DIRECTORY`
+(SymPy 1.14.0). Nine author and eleven independent exact fixtures
+check true interval assembly, full-graph inverse versus gluing,
+normal and forcing signs, Hermitian Green symmetry, three-edge
+transport, root disks, actual tag count, sine-incidence ranks,
+normalized packet integrals and polarization, (78.19), and (78.21).
+The independent implementation imports no author mathematical
+helpers. Symbolic endpoint Laplace, normalization and Bernoulli
+KL checks supplement the matrices. Bounded checks corroborate;
+the universal proofs and noise quantifiers are the written ones.
+
+No Lean/kernel acceptance, frozen coverage, general one-energy
+inverse-graph uniqueness, untwisted thermal realization of the
+coherent input, continuous coefficient reconstruction, uniform
+high-frequency tomography conditioning, or individual interior
+eigenfunction recovery is asserted. Existing §77 and its pending
+formalization are unchanged. The exact extension belongs to the
+existing [request #1943](https://github.com/the-omega-institute/trureturing-requests/issues/1943),
+with source and atom identities and reuse of existing main-repository
+results first; this publication starts no Lean build.
+

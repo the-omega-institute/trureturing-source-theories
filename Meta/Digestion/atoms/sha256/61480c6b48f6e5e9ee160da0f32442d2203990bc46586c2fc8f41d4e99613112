@@ -1,0 +1,45 @@
+**Corollary 78.4 (Matching bounded-age DN shot order).** For fixed
+$m,f$, $\alpha\in(0,1/2)$ and resolving accuracy
+$0<\epsilon_B<\Delta_B/2$, uniformly over the finite family, the
+necessary and sufficient number of original Bernoulli shots for
+quotient DN error at most $\epsilon_B$ at $k_0$, with failure at
+most $\alpha$, is
+
+$$
+\Theta_{m,f,\alpha,\epsilon_B}
+\left(t^{-6}\exp\!\left(\frac{L_*^2}{2t}\right)\right),\qquad t\downarrow0.
+\tag{78.9}
+$$
+
+Here $L_*,D_*$ are the attaining constants of §77. The lower bound
+includes its source-independent private adaptive ages $\leq t$,
+at most $N$ shots, and its specified stopping/censoring branch.
+
+*Proof.* Use §77's nearest-probability classifier and output the
+exact candidate (78.4). The minimum separation is
+$D_*t^{7/2}e^{-L_*^2/(4t)}(1+o(1))$, and the Bernoulli variance is
+$640t+o(t)$, giving (78.9) by the same Bernstein bound.
+Conversely (78.7) makes the $\epsilon_B$ target balls disjoint;
+a successful DN estimator therefore classifies $n$. Apply §77's
+attaining-pair conditional KL and adaptive transcript lower bound.
+No constant-variance model is substituted. $\square$
+
+The original first unequal integral character obeys
+$r\mid m$, $r<m$, $r\leq\min(f,m/p_0)$, with $p_0$ the least
+prime divisor. For the oriented coefficient of (77.6), the pair
+length is $L=4r-1/2$ if $\operatorname{Im}\chi_r\ne0$, otherwise
+$L=4r-1/8$; $q_r\geq4^{-r}$, $q_1=1/4$ and $q_2=5/24$ when
+applicable. These fixed geometry and arithmetic restrictions are
+inherited intact. A fixed instrument bias must still fit the
+probability separation budget of (77.10), for example less than
+half the separation for nearest-candidate recovery. More shots
+do not remove fixed bias. Coherent preparation and access to the
+positive heat effect remain physical observation assumptions.
+
+Within the finite flat-source promise this supplies the *true*
+signed boundary response for downstream complement analysis.
+Its model-predicted meromorphic continuation follows from (78.4).
+This asserts neither stable analytic continuation of arbitrary
+noisy functions nor recovery of arbitrary individual interior
+eigenfunction derivatives.
+

@@ -1,0 +1,89 @@
+{
+  "author": "The Omega Institute",
+  "license": "CC-BY-4.0",
+  "author_theory_pin": "2fba20d035998416ada971aa25f377d643cbb477",
+  "audit_theory_pin": "a5694b06959bfc1b95b12ff16f1b7d632046e70b",
+  "publication_base": "9976642fad2531bc046baba01687525593c16a75",
+  "original_section_77_sha256": "3f1120785e344984f37a68266b2a2e8e4db1b5a47dcfdc0be50530bb064689f9",
+  "files": {
+    "author/proof.txt": {
+      "sha256": "d7625d363ea9563dae8a4e18ca510bf81f14d0c18a86a290c85f8eaa545ee83c",
+      "bytes": 40025,
+      "origin": "heat-inverse/proof.txt",
+      "preservation": "verbatim"
+    },
+    "author/replay.py": {
+      "sha256": "a3f51f0fb598dac657e3c7bf3cf624456460b626d57c4f7e1850cbf40f3c27f3",
+      "bytes": 11479,
+      "origin": "heat-inverse/replay.py",
+      "preservation": "verbatim"
+    },
+    "author/replay.json": {
+      "sha256": "8524d56036294fba514b96ef85d3f0f92d394e9caeaba068ef44fc0584c75d74",
+      "bytes": 9872,
+      "origin": "heat-inverse/replay.json",
+      "preservation": "verbatim"
+    },
+    "author/result.json": {
+      "sha256": "aca35006882c73f1b1450c1985dfb96fad789ae623c7875e6b3752d01af56203",
+      "bytes": 5856,
+      "origin": "heat-inverse/result.json",
+      "preservation": "verbatim"
+    },
+    "audit/audit.txt": {
+      "sha256": "ff001c6cc6269b14a860d87ee0227aa23261306da5f44c437618926017e683b6",
+      "bytes": 17161,
+      "origin": "heat-inverse-audit/audit.txt",
+      "preservation": "verbatim"
+    },
+    "audit/independent_replay.py": {
+      "sha256": "9269e279ee05a7f0c092a0b777761e2214d93230e640902ac2444a0bff5d61eb",
+      "bytes": 12850,
+      "origin": "heat-inverse-audit/independent_replay.py",
+      "preservation": "verbatim"
+    },
+    "audit/independent-replay.json": {
+      "sha256": "50e8b241c08362782d5ba932ef0eee7238e2c2eb38eb5b8797f3b804cf2c4717",
+      "bytes": 15726,
+      "origin": "heat-inverse-audit/independent-replay.json",
+      "preservation": "verbatim"
+    },
+    "audit/review-result.json": {
+      "sha256": "7cce32ec03b2d305d917317134dda1b4fca630b3ba8b41c23efde940ade52743",
+      "bytes": 5997,
+      "origin": "heat-inverse-audit/review-result.json",
+      "preservation": "verbatim"
+    },
+    "audit/provenance.json": {
+      "sha256": "1488c578267045170cc91de8b2e5ad438d3da591324e22a66be319a698d45bfe",
+      "bytes": 7955,
+      "origin": "heat-inverse-audit/provenance.json",
+      "preservation": "verbatim"
+    },
+    "audit/original-source-excerpts.txt": {
+      "sha256": "d9e2230b24d1da0638ffe34bdc2a0e64c567a7d694a198039852792a027b5e70",
+      "bytes": 21109,
+      "origin": "heat-inverse-audit/original-source-excerpts.txt",
+      "preservation": "verbatim"
+    }
+  },
+  "adaptations": {
+    "check_exact.py": "author/replay.py: add optional output directory; read retained proof next to portable script; mathematical functions unchanged",
+    "independent_check.py": "audit/independent_replay.py: optional output directory; author input resolved repository-relatively; mathematical functions unchanged"
+  },
+  "commands": [
+    "python3 replay/heat-dn-78/check_exact.py OUTPUT_DIRECTORY",
+    "python3 replay/heat-dn-78/independent_check.py OUTPUT_DIRECTORY"
+  ],
+  "dependencies": {
+    "author": "Python standard library",
+    "independent": "SymPy 1.14.0"
+  },
+  "scope": "Nine author fixtures and eleven independent fixtures corroborate the universal written proofs; no Lean acceptance, continuous inverse resolution, literature-wide priority or new Pro review.",
+  "durable_originals": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers",
+  "original_source": {
+    "url": "https://arxiv.org/html/2508.10121v1",
+    "sha256": "796d1615c2a1bfc7515e53a8c979d176f32c7cc172b32a3007551158fb02b802",
+    "independent_fetch": "See retained audit/provenance.json and audit/original-source-excerpts.txt"
+  }
+}

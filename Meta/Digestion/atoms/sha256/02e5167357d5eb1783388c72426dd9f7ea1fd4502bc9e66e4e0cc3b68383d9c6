@@ -1,0 +1,39 @@
+### 78.1. Physical model, boundary frame and normal convention
+
+Keep all of §77: every integer $m\geq2$, known finite rank $f\geq1$,
+$d=m+1$, $D=d$ or the actual tag lift $D=d+3\lceil\log_2(4m)\rceil$,
+major vertices $v_0,\ldots,v_D$, the unit paths
+$v_{i-1}b_iv_i$ and $v_{i-1}a_iv_i$, and unit return $v_Dv_0$.
+Conductivities and heat capacities are one; there are no leads, new
+loops, vertex masses or potentials. The nonnegative self-adjoint
+$H_U$ has covariant continuity and Kirchhoff derivative sums. In the
+source gauge, transport $v_{i-1}\to a_i$ is $U$ at original stages,
+identity otherwise, and every other edge transport is identity.
+Here $U^m=I_f$, and its nonnegative integral root multiplicities
+$n_j$ sum to $f$. Let $\zeta_m=e^{2\pi i/m}$.
+
+The observed cable remains $e=(a_2,v_2)$, with coordinate from $a_2$
+to $v_2$ and identity transport. Its physical endpoint degrees are
+$2,4$. Remove only its open interior analytically to obtain the
+connected complement $G^o$, with ordered boundary $B=(a_2,v_2)$
+and complementary degrees $1,3$. This is a decomposition of the
+unchanged experiment. The parallel frame along $e$ identifies the
+two boundary fibres. The remaining gauge is the *same* $V\in U(f)$
+at both endpoints, not independent endpoint gauges.
+
+For $k>0$, let $\Lambda_U(k)$ be the positive variational DN map
+for $-\nabla^2+k^2$ on $G^o$, with Kirchhoff conditions away from
+$B$. The normals point out of the domain: on a coordinate interval
+they are $(-u'(0),u'(1))$. They are the negatives of derivatives
+pointing from the boundary into incident cables. Equivalently its
+quadratic form minimizes $\sum\int(|\nabla u|^2+k^2|u|^2)$ at fixed
+boundary values. Set
+
+$$
+E=k\begin{pmatrix}\coth k&-\operatorname{csch}k\\-\operatorname{csch}k&\coth k\end{pmatrix},\quad
+b_0(x)=\frac{\sinh(k(1-x))}{\sinh k},\quad
+b_1(x)=\frac{\sinh(kx)}{\sinh k},\quad
+C_U=(E\otimes I_f+\Lambda_U)^{-1}.
+\tag{78.1}
+$$
+

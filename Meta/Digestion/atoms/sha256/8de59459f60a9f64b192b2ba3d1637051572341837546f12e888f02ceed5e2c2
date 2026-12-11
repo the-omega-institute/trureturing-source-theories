@@ -1,0 +1,82 @@
+**Theorem 78.6 (Direct compliance tomography and scalar DN).** Use
+four separate positive normalized preparations on the same cable:
+$\phi_I$, $\phi_J$, $(\phi_I+\phi_J)/\sqrt2$, and the original
+$(\phi_I+i\phi_J)/\sqrt2$, each mixed by $I_f/f$ in the parallel
+fibre. Each preparation map is an isometry and each state has form
+energy $640$. Let $p_l(t)$ denote its probability under $e^{-tH_U}$,
+$\widehat p_l(k)=\int_0^\infty e^{-k^2t}p_l(t)\,dt$, and
+
+$$
+M_{ab}=\frac1f\operatorname{tr}\langle\phi_a,(H_U+k^2)^{-1}\phi_b\rangle,
+\quad D_{ab}=\langle\phi_a,G_D\phi_b\rangle,\quad
+W_{aj}=\int\phi_a(x)b_j(x)\,dx,\quad a,b\in\{I,J\}.
+$$
+
+The four real measurements give
+
+$$
+\begin{aligned}
+M_{II}&=\widehat p_I,&M_{JJ}&=\widehat p_J,\\
+\operatorname{Re}M_{IJ}&=\widehat p_R-(\widehat p_I+\widehat p_J)/2,&
+\operatorname{Im}M_{IJ}&=(\widehat p_I+\widehat p_J)/2-\widehat p_+,
+\end{aligned}
+\tag{78.12}
+$$
+
+and, for every $k>0$,
+
+$$
+\overline C=W^{-1}(M-D)W^{-T},\qquad
+\Lambda_{\rm eff}=\overline C^{-1}-E.
+\tag{78.13}
+$$
+
+The actual packet matrix $W$ is invertible. For $f=1$, (78.13)
+recovers the *true full* two-endpoint $\Lambda_U(k)$ directly,
+without a finite cyclic prior. This scalar identity requires only
+the known cable and calibrated profiles and a nonnegative
+self-adjoint Kirchhoff complement. It does not assert that its
+DN data identify every possible complement.
+
+*Proof.* Disjoint normalized packet supports prove the state
+claims. Polarization gives (78.12); in particular the $+i$ cross
+term is $-\operatorname{Im}M_{IJ}$, consistent with (77.2).
+Equation (78.2) gives $M-D=W\overline CW^T$. The symmetric translated
+profile has centers $5/16,11/16$. Put
+
+$$
+A_\phi(k)=\int_{-w/2}^{w/2}\phi(u+w/2)\cosh(ku)\,du,\qquad
+\mu=\int\phi=\sqrt{5w/6}.
+$$
+
+The odd sinh integral vanishes, so $W=\begin{pmatrix}a&b\\b&a\end{pmatrix}$
+with $a>b>0$, and
+
+$$
+h:=\sigma_{\min}(W)=a-b
+=A_\phi(k)\frac{\sinh(3k/16)}{\sinh(k/2)}>0,\qquad A_\phi(k)\geq\mu.
+\tag{78.14}
+$$
+
+This is the actual endpoint geometry, not an unspecified separation
+limit. On compact positive $k$ intervals it explicitly bounds the
+inverse norm. At $f=1$, normalized fibre trace is the identity,
+so $\overline C=C_U$ proves the true-DN assertion. $\square$
+
+An exact packet integral, retaining the normalization, is
+
+$$
+J(k)=\int_0^w u(w-u)e^{-ku}\,du
+=\frac{(kw-2)+(kw+2)e^{-kw}}{k^3},\qquad N_\phi=\sqrt{30}w^{-5/2}.
+\tag{78.15}
+$$
+
+For a window with left endpoint $a$, its row is
+$W_{a0}=N_\phi J(k)[e^{k(1-a)}-e^{-k(1-a-w)}]/(2\sinh k)$ and
+$W_{a1}=N_\phi J(k)[e^{k(a+w)}-e^{-ka}]/(2\sinh k)$.
+At $e^{-k/8}=1/2$, removing only the common nonzero scalar
+$N_\phi J(k)/(2\sinh k)$ leaves
+$\begin{pmatrix}2047/32&31/4\\31/4&2047/32\end{pmatrix}$,
+with determinant $4128705/1024$. Replay retains that scalar
+analytically; it does not substitute unnormalized packets.
+

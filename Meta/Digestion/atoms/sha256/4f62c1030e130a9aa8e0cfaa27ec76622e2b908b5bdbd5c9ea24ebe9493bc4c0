@@ -1,0 +1,43 @@
+**Proposition 78.8 (Realizable all-age sign ambiguity).** If the
+coherent preparation phase is known only up to
+$s\in\{+1,-1\}$, with $(\phi_I+si\phi_J)/\sqrt2$, then
+
+$$
+p_{(n,+)}(t)=p_{(n^{\rm rev},-)}(t)\quad\text{for every }t>0,\qquad
+n^{\rm rev}_j=n_{-j\bmod m}.
+\tag{78.20}
+$$
+
+Nevertheless the true signed DN targets can differ: for
+$m=4,f=1,U=i$ versus $-i$, at $k=\log2$,
+
+$$
+\operatorname{Im}\big[(\Lambda_i(k))_{10}/k\big]=443256/3065303\ne0.
+\tag{78.21}
+$$
+
+Even arbitrary source-independent private adaptive age rules,
+stopping and arbitrarily many shots cannot distinguish the paired
+physical parameters $(i,+)$ and $(-i,-)$. For accuracy less than
+half their DN norm distance, worst-case failure is at least $1/2$;
+maximum expected norm loss is at least half that distance.
+
+*Proof.* Complex conjugation in fixed tree frames is an antiunitary
+taking $H_U$ to $H_{\overline U}$, the $+i$ preparation to $-i$,
+and $\Lambda_U$ to $\overline{\Lambda_U}$. This proves (78.20).
+Exact elimination gives (78.21), so the scalar DN matrices are
+conjugate and distinct; common scalar gauge acts trivially.
+At each common observed history the chosen-age kernel is the same,
+and the next bit laws agree by (78.20). Induction, or the identical
+infinite product kernels, gives identical transcript laws.
+Disjoint resolving balls imply the failure bound; integration of
+the triangle inequality under the common law gives the loss bound.
+$\square$
+
+The unknown is both source and coherent preparation-phase sign.
+With a fixed calibrated sign these two sources need not agree.
+The original draft's phrase “detector sign” refers precisely to
+this preparation calibration. Calibrate the sign or accept the
+additional simultaneous conjugation/time-reversal quotient;
+Theorem 78.3's known-handedness assumption cannot be discarded.
+
