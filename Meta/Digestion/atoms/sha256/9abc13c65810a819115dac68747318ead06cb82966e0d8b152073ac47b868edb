@@ -1,0 +1,121 @@
+### 27.1. The local marked cell
+
+For positive numbers $m_i$ and numbers $d_i$ with $\sum_i d_i=0$, define
+$\mathcal C(m,d)$ as follows. Choose $U_i,V_i\ge0$ satisfying
+$$
+ V_i-U_i=d_i,\qquad
+ T=\sum_i U_i=\sum_i V_i,\qquad U_i+V_i\le T.
+$$
+For each ordered pair $i\ne j$, choose a nonnegative measure $\pi_{ij}$
+on $[0,U_i]\times[0,V_j]$. Its aggregate source marginal on label $i$
+is Lebesgue measure on $[0,U_i]$, and its aggregate target marginal on
+label $j$ is Lebesgue measure on $[0,V_j]$. Put
+$$
+ \mathcal C(m,d)=\min_{U,V,\pi}
+ \left\{\sum_{i\ne j}\int
+       \left(\frac z{m_i}+\frac y{m_j}\right)^2d\pi_{ij}
+       -\sum_i\frac{(U_i+V_i)d_i^2}{2m_i^2}\right\}.                 \tag{27.1}
+$$
+Labels are endpoint half-edges. The two ends of a loop have distinct
+labels, including when they are incident to the same vertex. Neither
+$\sum m_i=1$ nor a choice of artificial branch lengths is part of
+(27.1). For a vertex of degree one the only compatible $d$ is zero and
+the cell is defined to be zero.
+
+The displayed conditions on $U,V$ are exactly the feasibility conditions.
+Indeed, in the finite bipartite graph with all arcs except $i\to i$, a
+singleton source sees all targets except its own. Any set of at least two
+source labels sees every target. The fractional Hall inequalities thus
+reduce to $U_i\le T-V_i$. A finite feasible flow lifts to interval
+couplings, for example by product couplings of proportional submarginals.
+
+The minimum in (27.1) exists. The radial part of the cost is at least
+$cT^3$, because each source and target contributes its second moment
+$U_i^3/(3m_i^2)$ or $V_i^3/(3m_i^2)$ and the number of labels is fixed.
+The subtracted part is bounded in absolute value by a constant times $T$
+on bounded sets of $d$ with $m_i$ bounded away from zero. Minimizing cuts
+are therefore bounded. On bounded cuts the feasible marginal conditions
+are closed under weak convergence of the marked measures, so compactness
+and continuity of the cost give attainment.
+
+The function $\mathcal C$ is locally Lipschitz in the zero-sum vector $d$,
+uniformly for $m$ in compact positive sets. To change $d$ to $d'$ append
+source mass $(-(d'_i-d_i))_+$ beyond the old source cut and target mass
+$(d'_i-d_i)_+$ beyond the old target cut. Match only between the two
+disjoint sign groups. The added total mass is $\|d'-d\|_1/2$, all radii
+remain bounded, and the old marked plan stays feasible. The added radial
+cost and the change in the quadratic subtraction are $O(\|d'-d\|_1)$.
+Apply this construction in both directions to minimizers. The same bounded
+mass-coordinate formulation proves continuity in positive $m$.
+
+Interchanging sources and targets shows $\mathcal C(m,-d)=\mathcal C(m,d)$.
+Also $\mathcal C(m,d)\le0$. One way to see this last assertion, including
+its normalization, is to take a star of unit thermal branches with
+endpoint densities $m_i\pm h d_i/2$. The affine interpolation has flux
+$h d_i(1-x)$ and centered action
+$h^2\sum_i d_i^2/(3m_i)+O(h^4)$. Its exact static cost decomposes into
+outer same-label intervals of mass $r_i$ and inner off-diagonal intervals.
+The same-label cost is
+$$
+ \frac{r_i^3}{3}\left(\frac1{m_i-hd_i/2}
+                         -\frac1{m_i+hd_i/2}\right)^2.
+$$
+Writing $r_i=m_i-h(U_i+V_i)/2$ expands this as
+$h^2d_i^2/(3m_i)-h^3(U_i+V_i)d_i^2/(2m_i^2)+O(h^4)$.
+The inner cost is $h^3$ times the radial part of (27.1), up to $O(h^4)$.
+Its optimal total crossing mass is $O(h)$: comparison with the one-way
+cuts bounds $cR^3$ by $Kh^2R+Kh^3$. Thus the compact comparison of minima
+is justified, and the affine action upper bound gives $\mathcal C\le0$.
+Dividing all densities and tangent masses by $\sum_i m_i$, if necessary,
+converts this argument to probability measures; both the action and
+static squared cost scale by that common mass.
+
+For completeness, the exact zero criterion for this cell is
+$$
+ \mathcal C(m,d)=0
+ \quad\Longleftrightarrow\quad
+ d=0\ \text{or every }d_i\ne0\text{ and all }|d_i|/m_i
+       \text{ have the same value}.                              \tag{27.2}
+$$
+Here is a proof that also explains why stationary arms cannot be omitted.
+For one-way cuts $U_i=(-d_i)_+$, $V_i=(d_i)_+$, let
+$A=\sum_i(d_i)_+>0$. The increasing radial quantiles $X,Y$ of the two
+crossed marginals on $[0,A]$ are convex and vanish at zero, because their
+densities are sums of positive constant-density initial intervals and
+are nonincreasing. All source and target sign labels differ, so antitone
+pairing gives cell value
+$$
+ 2\int_0^A X(u)Y(A-u)\,du
+           -\frac12(\|X\|_2^2+\|Y\|_2^2).                        \tag{27.3}
+$$
+Indeed the subtraction in (27.1) is three halves of the total radial
+second moment for these particular cuts. Write $c_X(u)=X(u)/u$ and
+$c_Y(u)=Y(u)/u$, both nondecreasing. Cauchy–Schwarz with weight
+$u(A-u)$, followed by comparison with weight $u^2$, gives
+$$
+ \int_0^A X(u)Y(A-u)\,du\le\tfrac12\|X\|_2\|Y\|_2.              \tag{27.4}
+$$
+To verify the constant and strictness, normalize the first weight by
+$A^3/6$ and the second by $A^3/3$. The latter probability law strictly
+dominates the former for expectations of nonconstant nondecreasing
+functions, since the ratio of their densities is $2u/(A-u)$.
+Apply this to $c_X^2,c_Y^2$, reflecting $u$ for the $Y$ term under the
+symmetric first weight. Equality in (27.4) requires both quantiles to be
+linear, and equality in (27.3) with zero further requires their slopes
+to agree. All positive radial intervals must consequently have the same
+endpoint $v>0$.
+
+If an arm $k$ is stationary, select a mass $\epsilon$ of the antitone
+coupling where both radii lie in $[v/4,3v/4]$, and replace its direct moves
+by moves to and from new source and target intervals
+$[0,\epsilon/m_k]$ on arm $k$. The new product couplings have the same
+net fluxes and legal unequal labels. Per unit selected mass the saving
+is at least
+$v^2/8-2v\epsilon/m_k-2(\epsilon/m_k)^2>0$ for small $\epsilon$;
+the subtraction does not change since $d_k=0$. This is strict improvement.
+If no arm is stationary and all active speeds equal $v$, the two sign
+groups have equal total baseline density. Folding them onto the two
+halves of an interval gives the exact monotone transport cost; label
+splitting in proportion to $m_i$ lifts it with the same path lengths.
+Its cubic coefficient is zero. This proves (27.2).
+

@@ -1920,3 +1920,662 @@ cancellation of the linear terms at opposite centers. This yields
 the second joint rate. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 27. A centered cubic term for the original continuum transport
+
+This continuation uses exactly the physical models, harmonic preparations,
+thermal path metric and completed conservative action of §§25–26, pinned
+to Theory commit `d937110b5b26f4d6ddd52ba0133f210f216e2885`.
+The centered preparation parameter here is zero. In particular the endpoint
+laws are the actual equilibria prepared from the tips, rather than
+independently prescribed constant densities on a surrogate star.
+
+### 27.1. The local marked cell
+
+For positive numbers $m_i$ and numbers $d_i$ with $\sum_i d_i=0$, define
+$\mathcal C(m,d)$ as follows. Choose $U_i,V_i\ge0$ satisfying
+$$
+ V_i-U_i=d_i,\qquad
+ T=\sum_i U_i=\sum_i V_i,\qquad U_i+V_i\le T.
+$$
+For each ordered pair $i\ne j$, choose a nonnegative measure $\pi_{ij}$
+on $[0,U_i]\times[0,V_j]$. Its aggregate source marginal on label $i$
+is Lebesgue measure on $[0,U_i]$, and its aggregate target marginal on
+label $j$ is Lebesgue measure on $[0,V_j]$. Put
+$$
+ \mathcal C(m,d)=\min_{U,V,\pi}
+ \left\{\sum_{i\ne j}\int
+       \left(\frac z{m_i}+\frac y{m_j}\right)^2d\pi_{ij}
+       -\sum_i\frac{(U_i+V_i)d_i^2}{2m_i^2}\right\}.                 \tag{27.1}
+$$
+Labels are endpoint half-edges. The two ends of a loop have distinct
+labels, including when they are incident to the same vertex. Neither
+$\sum m_i=1$ nor a choice of artificial branch lengths is part of
+(27.1). For a vertex of degree one the only compatible $d$ is zero and
+the cell is defined to be zero.
+
+The displayed conditions on $U,V$ are exactly the feasibility conditions.
+Indeed, in the finite bipartite graph with all arcs except $i\to i$, a
+singleton source sees all targets except its own. Any set of at least two
+source labels sees every target. The fractional Hall inequalities thus
+reduce to $U_i\le T-V_i$. A finite feasible flow lifts to interval
+couplings, for example by product couplings of proportional submarginals.
+
+The minimum in (27.1) exists. The radial part of the cost is at least
+$cT^3$, because each source and target contributes its second moment
+$U_i^3/(3m_i^2)$ or $V_i^3/(3m_i^2)$ and the number of labels is fixed.
+The subtracted part is bounded in absolute value by a constant times $T$
+on bounded sets of $d$ with $m_i$ bounded away from zero. Minimizing cuts
+are therefore bounded. On bounded cuts the feasible marginal conditions
+are closed under weak convergence of the marked measures, so compactness
+and continuity of the cost give attainment.
+
+The function $\mathcal C$ is locally Lipschitz in the zero-sum vector $d$,
+uniformly for $m$ in compact positive sets. To change $d$ to $d'$ append
+source mass $(-(d'_i-d_i))_+$ beyond the old source cut and target mass
+$(d'_i-d_i)_+$ beyond the old target cut. Match only between the two
+disjoint sign groups. The added total mass is $\|d'-d\|_1/2$, all radii
+remain bounded, and the old marked plan stays feasible. The added radial
+cost and the change in the quadratic subtraction are $O(\|d'-d\|_1)$.
+Apply this construction in both directions to minimizers. The same bounded
+mass-coordinate formulation proves continuity in positive $m$.
+
+Interchanging sources and targets shows $\mathcal C(m,-d)=\mathcal C(m,d)$.
+Also $\mathcal C(m,d)\le0$. One way to see this last assertion, including
+its normalization, is to take a star of unit thermal branches with
+endpoint densities $m_i\pm h d_i/2$. The affine interpolation has flux
+$h d_i(1-x)$ and centered action
+$h^2\sum_i d_i^2/(3m_i)+O(h^4)$. Its exact static cost decomposes into
+outer same-label intervals of mass $r_i$ and inner off-diagonal intervals.
+The same-label cost is
+$$
+ \frac{r_i^3}{3}\left(\frac1{m_i-hd_i/2}
+                         -\frac1{m_i+hd_i/2}\right)^2.
+$$
+Writing $r_i=m_i-h(U_i+V_i)/2$ expands this as
+$h^2d_i^2/(3m_i)-h^3(U_i+V_i)d_i^2/(2m_i^2)+O(h^4)$.
+The inner cost is $h^3$ times the radial part of (27.1), up to $O(h^4)$.
+Its optimal total crossing mass is $O(h)$: comparison with the one-way
+cuts bounds $cR^3$ by $Kh^2R+Kh^3$. Thus the compact comparison of minima
+is justified, and the affine action upper bound gives $\mathcal C\le0$.
+Dividing all densities and tangent masses by $\sum_i m_i$, if necessary,
+converts this argument to probability measures; both the action and
+static squared cost scale by that common mass.
+
+For completeness, the exact zero criterion for this cell is
+$$
+ \mathcal C(m,d)=0
+ \quad\Longleftrightarrow\quad
+ d=0\ \text{or every }d_i\ne0\text{ and all }|d_i|/m_i
+       \text{ have the same value}.                              \tag{27.2}
+$$
+Here is a proof that also explains why stationary arms cannot be omitted.
+For one-way cuts $U_i=(-d_i)_+$, $V_i=(d_i)_+$, let
+$A=\sum_i(d_i)_+>0$. The increasing radial quantiles $X,Y$ of the two
+crossed marginals on $[0,A]$ are convex and vanish at zero, because their
+densities are sums of positive constant-density initial intervals and
+are nonincreasing. All source and target sign labels differ, so antitone
+pairing gives cell value
+$$
+ 2\int_0^A X(u)Y(A-u)\,du
+           -\frac12(\|X\|_2^2+\|Y\|_2^2).                        \tag{27.3}
+$$
+Indeed the subtraction in (27.1) is three halves of the total radial
+second moment for these particular cuts. Write $c_X(u)=X(u)/u$ and
+$c_Y(u)=Y(u)/u$, both nondecreasing. Cauchy–Schwarz with weight
+$u(A-u)$, followed by comparison with weight $u^2$, gives
+$$
+ \int_0^A X(u)Y(A-u)\,du\le\tfrac12\|X\|_2\|Y\|_2.              \tag{27.4}
+$$
+To verify the constant and strictness, normalize the first weight by
+$A^3/6$ and the second by $A^3/3$. The latter probability law strictly
+dominates the former for expectations of nonconstant nondecreasing
+functions, since the ratio of their densities is $2u/(A-u)$.
+Apply this to $c_X^2,c_Y^2$, reflecting $u$ for the $Y$ term under the
+symmetric first weight. Equality in (27.4) requires both quantiles to be
+linear, and equality in (27.3) with zero further requires their slopes
+to agree. All positive radial intervals must consequently have the same
+endpoint $v>0$.
+
+If an arm $k$ is stationary, select a mass $\epsilon$ of the antitone
+coupling where both radii lie in $[v/4,3v/4]$, and replace its direct moves
+by moves to and from new source and target intervals
+$[0,\epsilon/m_k]$ on arm $k$. The new product couplings have the same
+net fluxes and legal unequal labels. Per unit selected mass the saving
+is at least
+$v^2/8-2v\epsilon/m_k-2(\epsilon/m_k)^2>0$ for small $\epsilon$;
+the subtraction does not change since $d_k=0$. This is strict improvement.
+If no arm is stationary and all active speeds equal $v$, the two sign
+groups have equal total baseline density. Folding them onto the two
+halves of an interval gives the exact monotone transport cost; label
+splitting in proportion to $m_i$ lifts it with the same path lengths.
+Its cubic coefficient is zero. This proves (27.2).
+
+### 27.2. The finite-graph expansion and all its optimization variables
+
+**Theorem 27.1.** Let a compact connected finite metric graph have edge
+lengths $\ell_e>0$, constant baseline densities $m_e>0$ and Lipschitz
+functions $a_e$. Suppose $\sum_e m_e\ell_e=1$ and
+$\sum_e\int_0^{\ell_e}a_e=0$, and set
+$\mu_t=(m_e+t a_e)\,dx$ on its edges. Use the conservative weak
+Kirchhoff action $\int J^2/m\,dx\,dr$ and its lower-semicontinuous
+completion. Orient each edge and let $d_{e0},d_{e1}$ range over
+$$
+ d_{e0}+d_{e1}=I_e:=\int_0^{\ell_e}a_e,\qquad
+ \sum_{ev\text{ incident to }v}d_{ev}=0.
+$$
+Write
+$$
+ A_e(x)=\int_0^x a_e,\quad J_e(x)=d_{e0}-A_e(x),\quad
+ G(d)=\sum_e\int_0^{\ell_e}\frac{J_e(x)^2}{m_e}\,dx.
+$$
+This feasible affine space is nonempty. The strictly convex coercive
+quadratic $G$ has a unique minimizer $d^*$. As $h\to0$,
+$$
+ W(\mu_{-h/2},\mu_{h/2})^2
+   =h^2G(d^*)+|h|^3\sum_v\mathcal C(m_v,d_v^*)+O(h^4).             \tag{27.5}
+$$
+The remainder is uniform on compact families with fixed topology,
+positive lower bounds for edge lengths and densities, upper bounds for
+them, and uniform bounds for both $\|a_e\|_\infty$ and
+$\operatorname{Lip}(a_e)$. It includes loops with their two endpoint
+labels. Subdividing an edge creates a degree-two cell with equal
+densities and opposite fluxes, whose value is zero by (27.2).
+
+**Proof.** Nonemptiness follows by assigning an edge's integral load to
+its two endpoints and correcting vertex imbalances with the connected
+incidence matrix. The remaining freedom consists of divergence-free
+cycle currents, including loop currents. The quadratic part is positive
+definite on these currents.
+
+First establish a statement for every optimal coupling, rather than only
+for one selected sequence. The affine preparation curve with flux $hJ(d^*)$
+has centered action $h^2G(d^*)+O(h^4)$, since the odd term in the reciprocal
+density integrates to zero. The static optimal cost is at most this
+action, by Erbar–Forkert–Maas–Mugnolo, Theorem 3.8(ii). Any sequence of
+static optimizers therefore converges to the diagonal coupling of $\mu_0$.
+In fact
+$$
+ \sup\{\operatorname{dist}(x,y):(x,y)\in\operatorname{supp}\pi_h\}
+       \longrightarrow0.                                      \tag{27.6}
+$$
+If not, pass to a subsequence of support pairs converging to distinct
+$x,y$. Choose a strict interior point $z$ of a minimizing path from $x$
+to $y$. The full support of $\mu_0$ puts $(z,z)$ in the support of the
+diagonal limit. For each coupling in a further subsequence there are
+support pairs tending to $(z,z)$, by positive mass in its shrinking open
+neighborhoods and weak convergence. Pairwise cyclic monotonicity would
+then imply
+$\operatorname{dist}(x,y)^2\le\operatorname{dist}(x,z)^2+
+\operatorname{dist}(z,y)^2$, which is false. The same compactness argument
+works for the stated compact model families: identify edges by normalized
+coordinates, pass to convergent lengths and densities, and use the
+convergence of their path metrics and positive full support.
+
+Take the bound in (27.6) smaller than $\min_e\ell_e/3$. A minimizing path
+cannot contain a complete edge between consecutive vertex visits. It
+thus either stays in its original interval or crosses one vertex between
+distinct half-edges. Such paths are unique at this scale. In particular,
+on a loop an across-vertex move between its opposite endpoint
+neighborhoods is classified as a vertex crossing, even though its source
+and target belong to the same physical edge. It is not classified as a
+direct interval move.
+
+The source and target marginals crossing each endpoint are full-density
+initial radial intervals. For if $x_1<x_2$ on one half-edge, the first
+point stays directly with target radius $y_e$ while the second crosses
+to radius $y_j$ on another half-edge, exchanging their targets reduces
+the specified squared path lengths by
+$2(x_2-x_1)(y_e+y_j)>0$. The actual new shortest distances are at most
+these specified lengths, so optimality forbids the pair. Vertex atoms
+are absent in the endpoint marginals. Crossings at the other endpoint
+have source radii near the far end and cannot interrupt this order.
+The transposed argument treats target cuts. These observations apply
+unchanged to opposite ends of a loop. Between the two cuts on an edge,
+the remaining direct coupling is increasing: a decreasing pair would
+improve by the usual quadratic interval swap, again using upper bounds
+on the swapped shortest distances. Conversely disjoint endpoint cuts
+with equal remaining masses give a physical coupling by increasing
+interval matching and feasible vertex marked couplings.
+
+This optimal coupling has an absolutely continuous dynamical lift.
+For every ordered crossed half-edge pair its radial support is antitone,
+since its cost is $(x+y)^2$. Both its marginals are absolutely continuous
+submeasures of the endpoint laws. Except on countably many vertical
+segments, carrying no source mass, it is given by a nonincreasing map
+$y=T(x)$. At interpolation time $r\in(0,1)$ the signed folded coordinate
+is $-(1-r)x+rT(x)$, whose decrease between any two source radii has
+magnitude at least $(1-r)$ times their separation. Its inverse on its
+image is Lipschitz. Hence a null set has a source-null inverse image,
+the interpolated law is absolutely continuous, and a vertex has zero
+mass at every such time. Direct increasing interval interpolation has
+the corresponding expansion by at least $1-r$. The finite sum of these
+path families retains absolute continuity. They follow the actual unique
+short graph geodesics. Chain rule along the paths gives the weak equation
+against continuous edgewise $C^1$ tests. The barycentric velocity is
+measurable, and conditional Jensen bounds its integrated action by the
+mean squared path speed, exactly the static cost. Thus static and dynamic
+infima agree for these data, even with an edge-density requirement before
+completion. The converse from Theorem 3.8(ii) and lower semicontinuity
+also apply to the completed action. No vertex storage or interchange
+penalty has been added.
+
+We next prove that the cuts are on the $h$ scale, without assuming it in
+the expansion. Let $b^-_{ev},b^+_{ev}$ be their source and target masses,
+$R=\sum b^-_{ev}=\sum b^+_{ev}$ and $d^h_{ev}=b^+_{ev}-b^-_{ev}$.
+Equation (27.6) gives $R=o(1)$. The vertex sums of $d^h$ vanish and
+$d^h_{e0}+d^h_{e1}=hI_e$. For a direct pair $(x,y)$ put
+$s=y-x$ and $z=(x+y)/2$. Exact equality of the mass coordinates gives
+$$
+ m_es+\tfrac h2(A_e(x)+A_e(y))=d^h_{e0}.
+$$
+Consequently $s=O(R+h)$ and, for $H_e(z)=d^h_{e0}-hA_e(z)$,
+$$
+ m_es=H_e(z)+O(hs^2).                                           \tag{27.7}
+$$
+This uses the Lipschitz derivative of $A_e$. If $p=m_e-ha_e(x)/2$ and
+$q=m_e+ha_e(y)/2$, the transported mass density in $z$ is exactly
+$$
+ \frac{2pq}{p+q}
+  =\frac{p+q}{2}-\frac{(p-q)^2}{2(p+q)}
+  =m_e+O(h|s|+h^2).                                            \tag{27.8}
+$$
+In particular it is the harmonic mean, rather than either endpoint
+density. Factoring (27.7) by $s$ only when $s\ne0$ gives
+$s^2=(H_e/m_e)^2(1+O(h(R+h)))$; the zero case has $H_e=0$ as well.
+The omitted midpoint intervals have length $O(R)$. Since
+$\sup H_e^2\le K(\int H_e^2/m_e+h^2)$, integration yields the lower
+bound
+$$
+ \text{direct cost}\ge(1-K(R+h))E_h-KRh^2,
+ \qquad E_h=\sum_e\int H_e^2/m_e\ge h^2G(d^*).
+$$
+For example, the supremum estimate follows by writing $H_e$ as a
+constant minus the uniformly bounded primitive $hA_e$ and using the
+positive lower edge length. The crossed cost is at least $cR^3$: a radial
+submeasure of density at most $M_0$ and mass $b$ has second moment at
+least $b^3/(3M_0^2)$, and $(x+y)^2\ge x^2+y^2$. Comparing with the sharp
+leading upper bound, and using $R=o(1)$, gives
+$$
+ cR^3\le Kh^2R+Kh^3.
+$$
+Thus $R=O(h)$, uniformly on the indicated compact families.
+
+For $h>0$ write $b^-=hU$, $b^+=hV$ and $d=V-U$. These variables are now
+bounded, and $d$ is a feasible tangent flux. Conversely every bounded
+feasible set of cuts and marked plans gives disjoint physical end
+intervals for sufficiently small $h$. Equations (27.7)–(27.8) improve to
+$$
+ s=hJ_e(z)/m_e+O(h^3),\qquad \frac{2pq}{p+q}=m_e+O(h^2).
+$$
+The left omitted midpoint interval has length
+$h(U_{e0}+V_{e0})/(2m_e)+O(h^2)$, by inversion of the two endpoint
+cumulative densities. At the right end use $J_e(\ell_e)=-d_{e1}$.
+It follows, uniformly on bounded cuts, that
+$$
+ \text{direct cost}=h^2G(d)
+      -h^3\sum_{ev}\frac{(U_{ev}+V_{ev})d_{ev}^2}{2m_e^2}+O(h^4).
+$$
+A crossed source mass coordinate $hz$ has radius
+$hz/m_e+O(h^2)$, and likewise for targets. The crossed cost is therefore
+$h^3$ times the radial part of (27.1), up to $O(h^4)$, uniformly over
+bounded cuts and their marked couplings. This establishes a comparison
+of minima with uniform errors, not an assumption that optimizers vary
+smoothly with $h$.
+
+Use the cell minimizers at $d^*$ for the upper bound. For the lower bound
+let $d$ be the flux of any optimal cuts. Strict quadratic minimization
+and the previously proved local Lipschitz estimate give
+$$
+ \begin{split}
+ \text{cost}\ge{}&h^2G(d^*)+h^3\sum_v\mathcal C(m_v,d_v^*)\\
+ &+c_0h^2\|d-d^*\|^2-Kh^3\|d-d^*\|-O(h^4).
+ \end{split}
+$$
+Completing the square bounds the last line from below by $-O(h^4)$.
+If there is no cycle freedom, no such term is needed. This explicitly
+optimizes the cycle variables; replacing them using mere convergence
+would not have justified an $O(h^4)$ remainder. Endpoint reversal gives
+the $|h|^3$ expression. This proves (27.5). $\square$
+
+### 27.3. A compact continuous certificate problem, with relays
+
+For a fixed vertex put $v_i=d_i/m_i$ and $V=\max_i|v_i|$. An equivalent
+linear problem minimizes
+$$
+ \sum_{i\ne j}\int k_{ij}(x,y)\,d\eta_{ij},\qquad
+ k_{ij}(x,y)=(x+y)^2-\tfrac12(v_i^2+v_j^2),                       \tag{27.9}
+$$
+over off-diagonal marked couplings whose aggregate source and target
+marginals on label $i$ are each bounded by $m_i\,dx$, and whose target
+mass minus source mass is $d_i$. No one-way restriction is imposed.
+Indeed an initial interval plan is feasible for this problem. Conversely,
+compress each source and target marginal radially toward zero, at full
+density $m_i$, preserving its mass and label. Its radii only decrease,
+so its squared radial cost cannot increase, while the subtracted term
+stays fixed. The result is a plan for (27.1). Both infima agree.
+
+**Lemma 27.2 (Radius cutoff).** There is a minimizer of (27.9) supported
+on $[0,3V/2]$ on every ray.
+
+**Proof.** If $V=0$, the empty plan minimizes. Otherwise start from an
+attained initial-interval minimizer and let $r$ be its largest source or
+target radius. Transpose if necessary so this is a source radius on
+label $i$. Its target interval has radius at least $r-V$. If $r>3V/2$,
+select equal small masses of outgoing moves near source radius $r$ and
+incoming moves near that target interval's outer radius. These sets of
+moves are disjoint since $i\to i$ is forbidden. Pair the selected moves
+$i\to j$ and $k\to i$ by a product coupling preserving the chosen portions.
+Write their radii as $x_i,y_j,x_k,y_i$, with
+$x_i\ge r-\epsilon$, $y_i\ge r-V-\epsilon$, and all radii at most $r$.
+If $k\ne j$, replace the two moves by $k\to j$. The original cost minus
+the replacement is
+$$
+ x_i^2+y_i^2+2(x_i-x_k)y_j+2x_ky_i-v_i^2
+       \ge(r-\epsilon)^2-2\epsilon r-V^2>0.
+$$
+If $k=j$, delete both moves; their cost sum is at least
+$(r-\epsilon)^2+(r-V-\epsilon)^2-2V^2>0$.
+Choose $\epsilon$ sufficiently small for both inequalities. The edits
+preserve every label's net flux and decrease the remaining marginals
+pointwise. They are feasible for the relaxed capacity problem. Radial
+compression then gives a prefix competitor with still no larger cost,
+contradicting minimality. This use of relaxed feasibility is essential:
+the edited marginals need not themselves be initial intervals. $\square$
+
+Here is the exact certification scheme used below. Put $R=3V/2$,
+$\Delta=R/n$, $x_s=s\Delta$. Choose rational node potentials
+$\alpha_{is},\beta_{is}\le0$ and rational prices $\lambda_i$.
+Compute the maximum positive violation of all inequalities
+$$
+ \alpha_{is}+\beta_{jt}+\lambda_j-\lambda_i
+             \le k_{ij}(x_s,x_t),\qquad i\ne j.
+$$
+Subtract it from every source potential. Interpolate both potentials
+linearly and subtract $\gamma(x)=(x-x_s)(x_{s+1}-x)$ on each mesh
+interval. The bilinear interpolation of $(x+y)^2$ is
+$(x+y)^2+\gamma(x)+\gamma(y)$, so the resulting continuous potentials
+satisfy the exact dual inequalities and remain nonpositive. Their
+capacity integrals are the trapezoid integrals less the source shift
+times $R\sum_i m_i$ and less
+$R\Delta^2\sum_i m_i/3$ for the two $\gamma$ corrections. Adding
+$\sum_i\lambda_i d_i$ gives a lower bound on the true cell minimum.
+This is weak duality directly: a nonpositive potential integrated
+against a marginal bounded by $m_i\,dx$ is at least its full-capacity
+integral. The cutoff lemma is what permits a dual restricted to $[0,R]$.
+
+The primal below uses **consecutive packed intervals**, which is also
+the lift actually evaluated by the retained generating code. A literal
+Voronoi-interval lift is a different valid construction and has different
+second moments; the two must not be conflated. Let nonnegative rational
+arcs $w_{isjt}$ have node source and target usages $S_{is},T_{is}$.
+Take a common scale $0<\sigma\le1$ so that each scaled usage is at most
+$m_i$ times that node's Voronoi-cell length (half-length at the ends).
+For the source on label $i$, allocate consecutive intervals of lengths
+$\sigma S_{is}/m_i$, starting at zero in increasing $s$ order. Do the
+same separately for its target with lengths $\sigma T_{is}/m_i$.
+Their endpoints are at most $R$. Lift each scaled arc to the product
+of uniform probability measures on its allocated source and target
+intervals. Summing arcs gives exactly density $m_i$ on each nonempty
+allocated interval. For an interval $[a,b]$, the radial moments are
+$$
+ \mathbb E X=(a+b)/2,\qquad
+ \mathbb E X^2=(a^2+ab+b^2)/3.
+$$
+Thus every arc's integral of (27.9) is exactly rational.
+
+Let $r_i=d_i-\sigma(\sum_sT_{is}-\sum_sS_{is})$ be the exact residual.
+Its sum is zero. Add source intervals $[R,R+(-r_i)/m_i]$ when $r_i<0$
+and target intervals $[R,R+r_i/m_i]$ when $r_i>0$. If
+$E=\sum_i(r_i)_+>0$, put product-coupled mass $(-r_i)r_j/E$ on each
+negative-to-positive residual label pair. Their labels differ, their
+densities saturate exactly the added capacities, and their fluxes repair
+the residual exactly. These intervals do not overlap the old ones.
+This is a feasible continuous primal even if its added radii exceed $R$:
+the cutoff is required for the restricted lower bound, whereas an upper
+competitor may lie anywhere. All added costs are included, not discarded
+as rounding error.
+
+### 27.4. Exact separation within the same physical full-data fibre
+
+**Theorem 27.3.** In the positive continuum fibre of §25, let
+$$
+ x^B=(4/5,-2/5,-2/5),\qquad x^{A_q}=(44/65,-46/65,2/65).
+$$
+There are centered cubic coefficients $C_B,C_{A_q}$ for the original
+continuum distance such that
+$$
+ W_x(\mu_{x,-h/2},\mu_{x,h/2})^2
+       =g_0h^2+C_x|h|^3+O(h^4),\qquad
+ C_B-C_{A_q}\ge\frac{665764243}{10^{12}}>0.                       \tag{27.10}
+$$
+Both models have the same complete labelled tip heat and DN data,
+including all the harmonic preparations and their releases specified in
+§25. The thermal ground metric and topology are the same.
+
+**Proof.** The two rational triples have sum zero and squared sum $24/25$.
+They therefore belong to the original circle and retain strict physical
+positivity. For a unit physical edge of conductivity $c_e$ and capacity
+$\rho_e$, put $\ell_e=\sqrt{\rho_e/c_e}$ and $x=\ell_e z$. In thermal
+length the endpoint law is
+$$
+ \mu_{x,t}=m_e(1+tq_x)\,dx,\qquad m_e=c_e\ell_e/M,
+ \quad M=11/2.
+$$
+The physical flux is unchanged by this coordinate transformation; its
+action becomes $\int J^2/[m_e(1+tq_x)]\,dx\,dr$. The source is
+$a_e=m_eq_x$, which is affine on each edge and constant on a loop.
+Let $\phi_0$ be exactly the Neumann potential of §25. For an oriented
+physical edge $u\to w$ its outgoing tangent endpoint fluxes are
+$$
+ \begin{split}
+ d_{eu}&=\frac{c_e}{M}
+   [\phi_0(w)-\phi_0(u)+\ell_e^2(2q_u+q_w)/6],\\
+ d_{ew}&=\frac{c_e}{M}
+   [\phi_0(u)-\phi_0(w)+\ell_e^2(q_u+2q_w)/6].
+ \end{split}                                                     \tag{27.11}
+$$
+Both loop endpoints must be retained in (27.11). The edge equation and
+Kirchhoff sums hold exactly. Moreover $J_e/m_e=\partial_x\phi_0$, so its
+pairing with every divergence-free cycle current vanishes. These fluxes
+are precisely $d^*$, not an arbitrarily chosen solution of the divergence
+constraints. Their energy is exactly $g_0$ of §25.
+
+The accompanying standard-library [exact replay](../kron-continuum-27/replay.py)
+independently reconstructs
+the physical graph, affine harmonic field, polynomial Neumann derivative,
+thermal densities and both endpoint fluxes. It verifies the physical
+capacity $11/2$, zero preparation mean, harmonic and tangent Kirchhoff
+equations, the polynomial edge equation, $g_0$, and the derivative formula
+from §25 using exact rationals. The core elimination numerator has entries
+$99/25,51/25,99/25$ in both models, as follows also from their common two
+moments. The full labelled response and prepared release identities are
+then exactly those proved in §25, with no loss of boundary labels or of
+the preparation experiment.
+
+Apply Theorem 27.1 and sum the vertex cells. The retained mesh certificate
+has $n=190$ and SHA-256
+`836b609c60f7e70c9a82295f02f7cef1407a652ae4349c616bd52ba2e45f0c67`.
+Its integers are rational inputs with denominator $10^{12}$, regardless
+of how they were suggested. The independent replay checks 7,004,352
+node inequalities by lossless integer scaling, makes the stated exact
+source-potential correction, and evaluates the continuous dual integrals.
+It also constructs the packed-interval primal and its exact residual
+repair. All decisions use integers and rational numbers; neither a
+floating optimum nor a solver success tolerance is a premise.
+Outward rounding of the resulting rational bounds gives
+$$
+ \begin{array}{c|cc}
+  &\text{lower bound}&\text{upper bound}\\ \hline
+ C_B&-136214031766/10^{12}&-135531021551/10^{12}\\
+ C_{A_q}&-137613471695/10^{12}&-136879796009/10^{12}.
+ \end{array}
+$$
+Subtracting the second upper bound from the first lower bound gives
+(27.10). The replay additionally checks the fixed manuscript bytes at
+the pinned commit when passed `--theory-repo`; its manuscript SHA-256 is
+`1d52da54a9d1c242a382cabfa11872e0a8d51b33ae2586ac7711dbce9ac3167c`.
+$\square$
+
+**Corollary 27.4.** For all sufficiently small nonzero $h$, these same
+two physical models have distinct centered distances at preparation
+center zero. Their squared-distance difference is at least
+$(665764243/(2\cdot10^{12}))|h|^3$. In particular the zero-center target
+is not determined by the common complete boundary data.
+
+More generally let $\operatorname{osc}C$ be the range width of the
+continuous coefficient $C_x$ over the original circle. It is positive
+by (27.10). Under the common transcript law, with any common conditional
+observation noise and adaptive boundary experiments of §25, the minimax
+expected absolute errors at center zero satisfy
+$$
+ R_{\rm sq}(0,h)=\tfrac12\operatorname{osc}C\,|h|^3+O(h^4),\qquad
+ R_{\rm dist}(0,h)=\frac{\operatorname{osc}C}{4\sqrt{g_0}}h^2
+                                                        +O(|h|^3).
+$$
+Indeed compactness and the uniform expansion give the target range;
+the identical observation law forces half that range by the triangle
+inequality, and the constant midrange attains it. Square-root expansion
+uses $g_0>0$. This does not assert that the displayed rational designs
+are global extrema. The reflected pair $x,-x$ of §26 has equal centered
+distances at center zero by its port-exchange isometry; the two models
+in (27.10) are different members of the circle.
+
+### 27.5. Uniform joint rates on the whole original fibre
+
+The graph proof also applies to a positive edgewise affine baseline
+$b_e(x)$ in place of the constant $m_e$. The endpoint densities in each
+vertex cell are then $b_e(v)$, and its tangent quadratic is
+$G_b(d)=\sum_e\int J_e^2/b_e$. Here are the required changes, including
+the estimates before the cut scale is known. The exact direct mass
+equation becomes
+$$
+ b_e(z)s+\tfrac h2(A_e(x)+A_e(y))=d^h_{e0},\qquad
+ z=(x+y)/2,\quad s=y-x,
+$$
+since the integral of an affine function between $x,y$ is $b_e(z)s$.
+Thus $s=O(R+h)$ and $b_e(z)s=H_e(z)+O(hs^2)$. The two endpoint
+densities have arithmetic mean $b_e(z)+O(h|s|)$ and difference
+$O(|s|+h)$. Their harmonic mean is consequently
+$$
+ b_e(z)+O(h|s|+(|s|+h)^2).
+$$
+Initially this gives the same relative $O(R+h)$ lower estimate needed
+to prove $R=O(h)$. Afterwards it is $b_e(z)+O(h^2)$, and
+$s=hJ_e(z)/b_e(z)+O(h^3)$. Inverse cumulative masses at an endpoint
+have radius $hU/b_e(v)+O(h^2)$. The direct omitted intervals and the
+crossed kernel therefore give precisely (27.5), with $G_b$ and the
+endpoint densities, and a uniform $O(h^4)$ remainder. The flux
+optimization and dynamical lift are unchanged. This proves the extension;
+it does not rely on an unproved small perturbation of a constant-density
+formula.
+
+Apply it to $b_e(x)=m_e(1+tq_x(x))$ and $a_e=m_eq_x$ in §25. These are
+edgewise affine with common positivity and regularity bounds for nearby
+$t$. Let $C_x(t)$ denote the sum of the vertex cells at their minimizing
+tangent fluxes and their actual endpoint baseline densities. The finite
+strictly convex quadratic has coefficients smooth in $t$ and a uniformly
+invertible Hessian on the cycle space. Thus its minimizer is locally
+Lipschitz in $t$, uniformly in the original compact fibre. The cell is
+also locally Lipschitz in its positive density parameters: its feasible
+set in mass coordinates is independent of those parameters, and its
+cost kernel and subtraction are uniformly Lipschitz on bounded cuts.
+Hence $C_x(t)=C_x(0)+O(|t|)$ uniformly.
+
+Write $C(x)=C_x(0)$ and $k_x=g_x'(0)=-\kappa\cos(3\vartheta)$.
+The reciprocal-resolvent estimate of §25, together with this affine-
+baseline extension, proves
+$$
+ F_{x,h}(t)=g_0+t k_x+|h|C(x)+O((|t|+|h|)^2),                   \tag{27.12}
+$$
+uniformly as $(t,h)\to(0,0)$ with $h\ne0$. Set
+$$
+ \mathcal R(t,h)=\operatorname{range}_x\{t k_x+|h|C(x)\}.
+$$
+The full common observation law and the half-range argument now give
+the more precise joint estimates
+$$
+ \begin{aligned}
+ R_{\rm sq}(t,h)&=\frac{h^2}{2}\mathcal R(t,h)
+                         +O(h^2(|t|+|h|)^2),\\
+ R_{\rm dist}(t,h)&=\frac{|h|}{4\sqrt{g_0}}\mathcal R(t,h)
+                         +O(|h|(|t|+|h|)^2).
+ \end{aligned}                                                   \tag{27.13}
+$$
+For the distance formula, expand the square root of (27.12) uniformly
+using $g_0>0$; the correction is quadratic in $|t|+|h|$ before taking
+the range. This avoids assuming that the same models extremize the
+two leading terms.
+
+Port exchange gives $C(-x)=C(x)$ and $k_{-x}=-k_x$. For the pair with
+$|k_x|=\kappa$ their values in the braces differ by $2\kappa|t|$.
+Also their paired averages are $|h|C(x)$ and lie in the interval of all
+values. Therefore
+$$
+ \max\{2\kappa|t|,\ |h|\operatorname{osc}C\}
+ \le\mathcal R(t,h)
+ \le2\kappa|t|+|h|\operatorname{osc}C.                            \tag{27.14}
+$$
+Since $\operatorname{osc}C\ge665764243/10^{12}>0$, this proves matching
+orders $h^2(|t|+|h|)$ and $|h|(|t|+|h|)$ on every joint scale, including
+$t=0$. If $t/|h|\to c\in\mathbb R$, the exact asymptotic constants in
+(27.13) are the respective normalizations of
+$\operatorname{range}_x\{c k_x+C(x)\}$. If $|t|/|h|\to\infty$,
+(27.14) yields the slope constants of §26. The exact global extremizing
+angles of $C$ and of the mixed expression have not been calculated.
+
+### 27.6. Sources and scope
+
+The [retained certificate](../kron-continuum-27/fibre-certificate.input.json)
+and [input provenance](../kron-continuum-27/provenance.json) accompany the
+portable replay. From this checkout run
+`python3 -B docs/develop/kron-continuum-27/replay.py`. It uses only the
+Python standard library and those adjacent rational inputs. The optional
+`--theory-repo PATH` additionally checks the pinned pre-append manuscript.
+
+The physical fibre, harmonic preparations, common complete labelled
+boundary data, Neumann potential and reciprocal-resolvent tangent
+formula are inherited from §§25–26 at the fixed Theory revision above.
+The local cell and graph localization were developed in the accompanying
+`kron-vertex-cusp` proofs. This independent audit checks that construction
+and makes explicit the loop classification, midpoint-density identity,
+cycle-variable error estimate, relaxed-cutoff justification and the
+packed-interval certificate lift used in the retained exact replay. The rational fixture
+candidate data were generated on that separate line; this replay does
+not run or import its LP solver. The independent centered-expansion
+derivation and comparison in `kron-centered-transport` are credited as
+parallel work; their comparison output is not an input to (27.10).
+The joint-scale argument in §27.5
+independently checks the affine-baseline extension and range comparison
+of the separate `kron-vertex-cusp/joint-fibre-proof.txt`.
+
+The dynamic/static correspondence is established prior work of Matthias
+Erbar, Dominik Forkert, Jan Maas and Delio Mugnolo, *Gradient flow
+formulation of diffusion equations in the Wasserstein space over a
+metric graph*, arXiv:2105.05677v2, Definition 3.2, Theorem 3.8 and
+Corollary 3.18 (DOI 10.3934/nhm.2022023). Their weak formulation uses
+continuous edgewise differentiable tests and action $\int|v|^2\,d\mu\,dr$;
+for $\mu=m\,dx$ and $J=mv$ this is exactly $\int J^2/m$. Their §4 treats
+branching via monotone interval rearrangements and lack of entropy
+semiconvexity, rather than the centered expansion (27.5).
+
+Earlier work of J. M. Mazón, J. D. Rossi and J. Toledo, *Optimal Mass
+Transport on Metric Graphs*, SIAM J. Optim. 25 (2015), 1609–1632,
+DOI 10.1137/140995611, is identified in the Erbar–Forkert–Maas–Mugnolo
+introduction as treating the $p=1$ metric-graph problem and approximation
+of Kantorovich potentials. Its bibliographic record was checked; no
+centered $W_2$ cubic expansion is imported from that work.
+
+Martin Burger, Ina Humpert and Jan-Frederik Pietschmann, *Dynamic optimal
+transport on networks*, arXiv:2101.03415v2, is relevant comparison work:
+it includes vertex storage and a parameter-dependent interchange cost.
+Those extra terms are not substituted for the conservative action here.
+The repository search for the exact metric-graph source and the marked
+centered-cell formulation, together with the inspected primary metric-
+graph paper and bibliographic searches for local cubic expansions, did
+not identify an existing theorem providing (27.5) or this fixed-fibre
+certificate. This is a bounded source comparison, not a global priority
+claim. All analytic steps and the exact finite comparison used above
+are supplied explicitly.
+
+## 追加锚（本行以下为增补区）

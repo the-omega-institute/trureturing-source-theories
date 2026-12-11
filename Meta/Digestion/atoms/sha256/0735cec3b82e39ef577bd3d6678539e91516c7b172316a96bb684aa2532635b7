@@ -1,0 +1,185 @@
+**Theorem 27.1.** Let a compact connected finite metric graph have edge
+lengths $\ell_e>0$, constant baseline densities $m_e>0$ and Lipschitz
+functions $a_e$. Suppose $\sum_e m_e\ell_e=1$ and
+$\sum_e\int_0^{\ell_e}a_e=0$, and set
+$\mu_t=(m_e+t a_e)\,dx$ on its edges. Use the conservative weak
+Kirchhoff action $\int J^2/m\,dx\,dr$ and its lower-semicontinuous
+completion. Orient each edge and let $d_{e0},d_{e1}$ range over
+$$
+ d_{e0}+d_{e1}=I_e:=\int_0^{\ell_e}a_e,\qquad
+ \sum_{ev\text{ incident to }v}d_{ev}=0.
+$$
+Write
+$$
+ A_e(x)=\int_0^x a_e,\quad J_e(x)=d_{e0}-A_e(x),\quad
+ G(d)=\sum_e\int_0^{\ell_e}\frac{J_e(x)^2}{m_e}\,dx.
+$$
+This feasible affine space is nonempty. The strictly convex coercive
+quadratic $G$ has a unique minimizer $d^*$. As $h\to0$,
+$$
+ W(\mu_{-h/2},\mu_{h/2})^2
+   =h^2G(d^*)+|h|^3\sum_v\mathcal C(m_v,d_v^*)+O(h^4).             \tag{27.5}
+$$
+The remainder is uniform on compact families with fixed topology,
+positive lower bounds for edge lengths and densities, upper bounds for
+them, and uniform bounds for both $\|a_e\|_\infty$ and
+$\operatorname{Lip}(a_e)$. It includes loops with their two endpoint
+labels. Subdividing an edge creates a degree-two cell with equal
+densities and opposite fluxes, whose value is zero by (27.2).
+
+**Proof.** Nonemptiness follows by assigning an edge's integral load to
+its two endpoints and correcting vertex imbalances with the connected
+incidence matrix. The remaining freedom consists of divergence-free
+cycle currents, including loop currents. The quadratic part is positive
+definite on these currents.
+
+First establish a statement for every optimal coupling, rather than only
+for one selected sequence. The affine preparation curve with flux $hJ(d^*)$
+has centered action $h^2G(d^*)+O(h^4)$, since the odd term in the reciprocal
+density integrates to zero. The static optimal cost is at most this
+action, by Erbar–Forkert–Maas–Mugnolo, Theorem 3.8(ii). Any sequence of
+static optimizers therefore converges to the diagonal coupling of $\mu_0$.
+In fact
+$$
+ \sup\{\operatorname{dist}(x,y):(x,y)\in\operatorname{supp}\pi_h\}
+       \longrightarrow0.                                      \tag{27.6}
+$$
+If not, pass to a subsequence of support pairs converging to distinct
+$x,y$. Choose a strict interior point $z$ of a minimizing path from $x$
+to $y$. The full support of $\mu_0$ puts $(z,z)$ in the support of the
+diagonal limit. For each coupling in a further subsequence there are
+support pairs tending to $(z,z)$, by positive mass in its shrinking open
+neighborhoods and weak convergence. Pairwise cyclic monotonicity would
+then imply
+$\operatorname{dist}(x,y)^2\le\operatorname{dist}(x,z)^2+
+\operatorname{dist}(z,y)^2$, which is false. The same compactness argument
+works for the stated compact model families: identify edges by normalized
+coordinates, pass to convergent lengths and densities, and use the
+convergence of their path metrics and positive full support.
+
+Take the bound in (27.6) smaller than $\min_e\ell_e/3$. A minimizing path
+cannot contain a complete edge between consecutive vertex visits. It
+thus either stays in its original interval or crosses one vertex between
+distinct half-edges. Such paths are unique at this scale. In particular,
+on a loop an across-vertex move between its opposite endpoint
+neighborhoods is classified as a vertex crossing, even though its source
+and target belong to the same physical edge. It is not classified as a
+direct interval move.
+
+The source and target marginals crossing each endpoint are full-density
+initial radial intervals. For if $x_1<x_2$ on one half-edge, the first
+point stays directly with target radius $y_e$ while the second crosses
+to radius $y_j$ on another half-edge, exchanging their targets reduces
+the specified squared path lengths by
+$2(x_2-x_1)(y_e+y_j)>0$. The actual new shortest distances are at most
+these specified lengths, so optimality forbids the pair. Vertex atoms
+are absent in the endpoint marginals. Crossings at the other endpoint
+have source radii near the far end and cannot interrupt this order.
+The transposed argument treats target cuts. These observations apply
+unchanged to opposite ends of a loop. Between the two cuts on an edge,
+the remaining direct coupling is increasing: a decreasing pair would
+improve by the usual quadratic interval swap, again using upper bounds
+on the swapped shortest distances. Conversely disjoint endpoint cuts
+with equal remaining masses give a physical coupling by increasing
+interval matching and feasible vertex marked couplings.
+
+This optimal coupling has an absolutely continuous dynamical lift.
+For every ordered crossed half-edge pair its radial support is antitone,
+since its cost is $(x+y)^2$. Both its marginals are absolutely continuous
+submeasures of the endpoint laws. Except on countably many vertical
+segments, carrying no source mass, it is given by a nonincreasing map
+$y=T(x)$. At interpolation time $r\in(0,1)$ the signed folded coordinate
+is $-(1-r)x+rT(x)$, whose decrease between any two source radii has
+magnitude at least $(1-r)$ times their separation. Its inverse on its
+image is Lipschitz. Hence a null set has a source-null inverse image,
+the interpolated law is absolutely continuous, and a vertex has zero
+mass at every such time. Direct increasing interval interpolation has
+the corresponding expansion by at least $1-r$. The finite sum of these
+path families retains absolute continuity. They follow the actual unique
+short graph geodesics. Chain rule along the paths gives the weak equation
+against continuous edgewise $C^1$ tests. The barycentric velocity is
+measurable, and conditional Jensen bounds its integrated action by the
+mean squared path speed, exactly the static cost. Thus static and dynamic
+infima agree for these data, even with an edge-density requirement before
+completion. The converse from Theorem 3.8(ii) and lower semicontinuity
+also apply to the completed action. No vertex storage or interchange
+penalty has been added.
+
+We next prove that the cuts are on the $h$ scale, without assuming it in
+the expansion. Let $b^-_{ev},b^+_{ev}$ be their source and target masses,
+$R=\sum b^-_{ev}=\sum b^+_{ev}$ and $d^h_{ev}=b^+_{ev}-b^-_{ev}$.
+Equation (27.6) gives $R=o(1)$. The vertex sums of $d^h$ vanish and
+$d^h_{e0}+d^h_{e1}=hI_e$. For a direct pair $(x,y)$ put
+$s=y-x$ and $z=(x+y)/2$. Exact equality of the mass coordinates gives
+$$
+ m_es+\tfrac h2(A_e(x)+A_e(y))=d^h_{e0}.
+$$
+Consequently $s=O(R+h)$ and, for $H_e(z)=d^h_{e0}-hA_e(z)$,
+$$
+ m_es=H_e(z)+O(hs^2).                                           \tag{27.7}
+$$
+This uses the Lipschitz derivative of $A_e$. If $p=m_e-ha_e(x)/2$ and
+$q=m_e+ha_e(y)/2$, the transported mass density in $z$ is exactly
+$$
+ \frac{2pq}{p+q}
+  =\frac{p+q}{2}-\frac{(p-q)^2}{2(p+q)}
+  =m_e+O(h|s|+h^2).                                            \tag{27.8}
+$$
+In particular it is the harmonic mean, rather than either endpoint
+density. Factoring (27.7) by $s$ only when $s\ne0$ gives
+$s^2=(H_e/m_e)^2(1+O(h(R+h)))$; the zero case has $H_e=0$ as well.
+The omitted midpoint intervals have length $O(R)$. Since
+$\sup H_e^2\le K(\int H_e^2/m_e+h^2)$, integration yields the lower
+bound
+$$
+ \text{direct cost}\ge(1-K(R+h))E_h-KRh^2,
+ \qquad E_h=\sum_e\int H_e^2/m_e\ge h^2G(d^*).
+$$
+For example, the supremum estimate follows by writing $H_e$ as a
+constant minus the uniformly bounded primitive $hA_e$ and using the
+positive lower edge length. The crossed cost is at least $cR^3$: a radial
+submeasure of density at most $M_0$ and mass $b$ has second moment at
+least $b^3/(3M_0^2)$, and $(x+y)^2\ge x^2+y^2$. Comparing with the sharp
+leading upper bound, and using $R=o(1)$, gives
+$$
+ cR^3\le Kh^2R+Kh^3.
+$$
+Thus $R=O(h)$, uniformly on the indicated compact families.
+
+For $h>0$ write $b^-=hU$, $b^+=hV$ and $d=V-U$. These variables are now
+bounded, and $d$ is a feasible tangent flux. Conversely every bounded
+feasible set of cuts and marked plans gives disjoint physical end
+intervals for sufficiently small $h$. Equations (27.7)–(27.8) improve to
+$$
+ s=hJ_e(z)/m_e+O(h^3),\qquad \frac{2pq}{p+q}=m_e+O(h^2).
+$$
+The left omitted midpoint interval has length
+$h(U_{e0}+V_{e0})/(2m_e)+O(h^2)$, by inversion of the two endpoint
+cumulative densities. At the right end use $J_e(\ell_e)=-d_{e1}$.
+It follows, uniformly on bounded cuts, that
+$$
+ \text{direct cost}=h^2G(d)
+      -h^3\sum_{ev}\frac{(U_{ev}+V_{ev})d_{ev}^2}{2m_e^2}+O(h^4).
+$$
+A crossed source mass coordinate $hz$ has radius
+$hz/m_e+O(h^2)$, and likewise for targets. The crossed cost is therefore
+$h^3$ times the radial part of (27.1), up to $O(h^4)$, uniformly over
+bounded cuts and their marked couplings. This establishes a comparison
+of minima with uniform errors, not an assumption that optimizers vary
+smoothly with $h$.
+
+Use the cell minimizers at $d^*$ for the upper bound. For the lower bound
+let $d$ be the flux of any optimal cuts. Strict quadratic minimization
+and the previously proved local Lipschitz estimate give
+$$
+ \begin{split}
+ \text{cost}\ge{}&h^2G(d^*)+h^3\sum_v\mathcal C(m_v,d_v^*)\\
+ &+c_0h^2\|d-d^*\|^2-Kh^3\|d-d^*\|-O(h^4).
+ \end{split}
+$$
+Completing the square bounds the last line from below by $-O(h^4)$.
+If there is no cycle freedom, no such term is needed. This explicitly
+optimizes the cycle variables; replacing them using mere convergence
+would not have justified an $O(h^4)$ remainder. Endpoint reversal gives
+the $|h|^3$ expression. This proves (27.5). $\square$
+

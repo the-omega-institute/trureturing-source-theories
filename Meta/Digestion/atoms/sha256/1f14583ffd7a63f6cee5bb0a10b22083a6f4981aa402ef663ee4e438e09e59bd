@@ -1,0 +1,17 @@
+### 27.3. A compact continuous certificate problem, with relays
+
+For a fixed vertex put $v_i=d_i/m_i$ and $V=\max_i|v_i|$. An equivalent
+linear problem minimizes
+$$
+ \sum_{i\ne j}\int k_{ij}(x,y)\,d\eta_{ij},\qquad
+ k_{ij}(x,y)=(x+y)^2-\tfrac12(v_i^2+v_j^2),                       \tag{27.9}
+$$
+over off-diagonal marked couplings whose aggregate source and target
+marginals on label $i$ are each bounded by $m_i\,dx$, and whose target
+mass minus source mass is $d_i$. No one-way restriction is imposed.
+Indeed an initial interval plan is feasible for this problem. Conversely,
+compress each source and target marginal radially toward zero, at full
+density $m_i$, preserving its mass and label. Its radii only decrease,
+so its squared radial cost cannot increase, while the subtracted term
+stays fixed. The result is a plan for (27.1). Both infima agree.
+

@@ -1,0 +1,79 @@
+**Theorem 27.3.** In the positive continuum fibre of §25, let
+$$
+ x^B=(4/5,-2/5,-2/5),\qquad x^{A_q}=(44/65,-46/65,2/65).
+$$
+There are centered cubic coefficients $C_B,C_{A_q}$ for the original
+continuum distance such that
+$$
+ W_x(\mu_{x,-h/2},\mu_{x,h/2})^2
+       =g_0h^2+C_x|h|^3+O(h^4),\qquad
+ C_B-C_{A_q}\ge\frac{665764243}{10^{12}}>0.                       \tag{27.10}
+$$
+Both models have the same complete labelled tip heat and DN data,
+including all the harmonic preparations and their releases specified in
+§25. The thermal ground metric and topology are the same.
+
+**Proof.** The two rational triples have sum zero and squared sum $24/25$.
+They therefore belong to the original circle and retain strict physical
+positivity. For a unit physical edge of conductivity $c_e$ and capacity
+$\rho_e$, put $\ell_e=\sqrt{\rho_e/c_e}$ and $x=\ell_e z$. In thermal
+length the endpoint law is
+$$
+ \mu_{x,t}=m_e(1+tq_x)\,dx,\qquad m_e=c_e\ell_e/M,
+ \quad M=11/2.
+$$
+The physical flux is unchanged by this coordinate transformation; its
+action becomes $\int J^2/[m_e(1+tq_x)]\,dx\,dr$. The source is
+$a_e=m_eq_x$, which is affine on each edge and constant on a loop.
+Let $\phi_0$ be exactly the Neumann potential of §25. For an oriented
+physical edge $u\to w$ its outgoing tangent endpoint fluxes are
+$$
+ \begin{split}
+ d_{eu}&=\frac{c_e}{M}
+   [\phi_0(w)-\phi_0(u)+\ell_e^2(2q_u+q_w)/6],\\
+ d_{ew}&=\frac{c_e}{M}
+   [\phi_0(u)-\phi_0(w)+\ell_e^2(q_u+2q_w)/6].
+ \end{split}                                                     \tag{27.11}
+$$
+Both loop endpoints must be retained in (27.11). The edge equation and
+Kirchhoff sums hold exactly. Moreover $J_e/m_e=\partial_x\phi_0$, so its
+pairing with every divergence-free cycle current vanishes. These fluxes
+are precisely $d^*$, not an arbitrarily chosen solution of the divergence
+constraints. Their energy is exactly $g_0$ of §25.
+
+The accompanying standard-library [exact replay](../kron-continuum-27/replay.py)
+independently reconstructs
+the physical graph, affine harmonic field, polynomial Neumann derivative,
+thermal densities and both endpoint fluxes. It verifies the physical
+capacity $11/2$, zero preparation mean, harmonic and tangent Kirchhoff
+equations, the polynomial edge equation, $g_0$, and the derivative formula
+from §25 using exact rationals. The core elimination numerator has entries
+$99/25,51/25,99/25$ in both models, as follows also from their common two
+moments. The full labelled response and prepared release identities are
+then exactly those proved in §25, with no loss of boundary labels or of
+the preparation experiment.
+
+Apply Theorem 27.1 and sum the vertex cells. The retained mesh certificate
+has $n=190$ and SHA-256
+`836b609c60f7e70c9a82295f02f7cef1407a652ae4349c616bd52ba2e45f0c67`.
+Its integers are rational inputs with denominator $10^{12}$, regardless
+of how they were suggested. The independent replay checks 7,004,352
+node inequalities by lossless integer scaling, makes the stated exact
+source-potential correction, and evaluates the continuous dual integrals.
+It also constructs the packed-interval primal and its exact residual
+repair. All decisions use integers and rational numbers; neither a
+floating optimum nor a solver success tolerance is a premise.
+Outward rounding of the resulting rational bounds gives
+$$
+ \begin{array}{c|cc}
+  &\text{lower bound}&\text{upper bound}\\ \hline
+ C_B&-136214031766/10^{12}&-135531021551/10^{12}\\
+ C_{A_q}&-137613471695/10^{12}&-136879796009/10^{12}.
+ \end{array}
+$$
+Subtracting the second upper bound from the first lower bound gives
+(27.10). The replay additionally checks the fixed manuscript bytes at
+the pinned commit when passed `--theory-repo`; its manuscript SHA-256 is
+`1d52da54a9d1c242a382cabfa11872e0a8d51b33ae2586ac7711dbce9ac3167c`.
+$\square$
+

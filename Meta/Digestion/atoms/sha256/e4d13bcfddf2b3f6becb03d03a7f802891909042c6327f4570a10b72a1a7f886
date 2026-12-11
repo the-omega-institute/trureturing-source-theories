@@ -1,0 +1,24 @@
+**Corollary 27.4.** For all sufficiently small nonzero $h$, these same
+two physical models have distinct centered distances at preparation
+center zero. Their squared-distance difference is at least
+$(665764243/(2\cdot10^{12}))|h|^3$. In particular the zero-center target
+is not determined by the common complete boundary data.
+
+More generally let $\operatorname{osc}C$ be the range width of the
+continuous coefficient $C_x$ over the original circle. It is positive
+by (27.10). Under the common transcript law, with any common conditional
+observation noise and adaptive boundary experiments of §25, the minimax
+expected absolute errors at center zero satisfy
+$$
+ R_{\rm sq}(0,h)=\tfrac12\operatorname{osc}C\,|h|^3+O(h^4),\qquad
+ R_{\rm dist}(0,h)=\frac{\operatorname{osc}C}{4\sqrt{g_0}}h^2
+                                                        +O(|h|^3).
+$$
+Indeed compactness and the uniform expansion give the target range;
+the identical observation law forces half that range by the triangle
+inequality, and the constant midrange attains it. Square-root expansion
+uses $g_0>0$. This does not assert that the displayed rational designs
+are global extrema. The reflected pair $x,-x$ of §26 has equal centered
+distances at center zero by its port-exchange isometry; the two models
+in (27.10) are different members of the circle.
+

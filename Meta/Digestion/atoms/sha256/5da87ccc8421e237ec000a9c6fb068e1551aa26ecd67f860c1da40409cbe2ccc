@@ -1,0 +1,9 @@
+## 27. A centered cubic term for the original continuum transport
+
+This continuation uses exactly the physical models, harmonic preparations,
+thermal path metric and completed conservative action of §§25–26, pinned
+to Theory commit `d937110b5b26f4d6ddd52ba0133f210f216e2885`.
+The centered preparation parameter here is zero. In particular the endpoint
+laws are the actual equilibria prepared from the tips, rather than
+independently prescribed constant densities on a surrogate star.
+
