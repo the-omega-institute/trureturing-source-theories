@@ -1,0 +1,348 @@
+{
+  "status": "PASS",
+  "theory_pin": "1105aa3e4ac98693e9ed570ce4c927d17914d563",
+  "physical_edges": 94,
+  "vertices": 78,
+  "prefix_reads": 48,
+  "exact_caps": {
+    "1<=j<=v_p(delta)": 4,
+    "v_p(delta)<j<=k": 10
+  },
+  "lower_certificate": {
+    "nodes": 11177,
+    "pair_leaves": 6336,
+    "horizons": {
+      "0": 188,
+      "1": 1388,
+      "2": 2719,
+      "3": 2915,
+      "4": 2352,
+      "5": 1098,
+      "6": 398,
+      "7": 102,
+      "8": 16,
+      "9": 1
+    },
+    "groups": 16,
+    "sha256": "a762b0078ba77bec8c05899e120a86f6c407da77d801ffc6b842be0d3c132adf"
+  },
+  "upper_finishes": [
+    {
+      "prelude": [
+        [
+          20,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          21,
+          0
+        ]
+      ],
+      "nodes": 17,
+      "maximum_finish": 6
+    },
+    {
+      "prelude": [
+        [
+          20,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          21,
+          -1
+        ]
+      ],
+      "nodes": 17,
+      "maximum_finish": 6
+    },
+    {
+      "prelude": [
+        [
+          20,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          21,
+          0
+        ]
+      ],
+      "nodes": 17,
+      "maximum_finish": 6
+    },
+    {
+      "prelude": [
+        [
+          20,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          21,
+          -1
+        ]
+      ],
+      "nodes": 15,
+      "maximum_finish": 5
+    }
+  ],
+  "cases": [
+    {
+      "p": 2,
+      "k": 2,
+      "delta": 2,
+      "v": 1,
+      "currents": 24,
+      "tests": [
+        {
+          "target_modulus": 4,
+          "cap": 10,
+          "observable_static_transcripts": 492,
+          "maximum": 10
+        },
+        {
+          "target_modulus": 2,
+          "cap": 4,
+          "observable_static_transcripts": 132,
+          "maximum": 4
+        }
+      ]
+    },
+    {
+      "p": 2,
+      "k": 3,
+      "delta": 2,
+      "v": 1,
+      "currents": 48,
+      "tests": [
+        {
+          "target_modulus": 8,
+          "cap": 10,
+          "observable_static_transcripts": 2204,
+          "maximum": 10
+        },
+        {
+          "target_modulus": 2,
+          "cap": 4,
+          "observable_static_transcripts": 524,
+          "maximum": 4
+        }
+      ]
+    },
+    {
+      "p": 2,
+      "k": 3,
+      "delta": 4,
+      "v": 2,
+      "currents": 48,
+      "tests": [
+        {
+          "target_modulus": 8,
+          "cap": 10,
+          "observable_static_transcripts": 2204,
+          "maximum": 10
+        },
+        {
+          "target_modulus": 2,
+          "cap": 4,
+          "observable_static_transcripts": 524,
+          "maximum": 4
+        },
+        {
+          "target_modulus": 4,
+          "cap": 4,
+          "observable_static_transcripts": 636,
+          "maximum": 4
+        }
+      ]
+    },
+    {
+      "p": 2,
+      "k": 4,
+      "delta": 4,
+      "v": 2,
+      "currents": 96,
+      "tests": [
+        {
+          "target_modulus": 16,
+          "cap": 10,
+          "observable_static_transcripts": 9276,
+          "maximum": 10
+        },
+        {
+          "target_modulus": 2,
+          "cap": 4,
+          "observable_static_transcripts": 2076,
+          "maximum": 4
+        },
+        {
+          "target_modulus": 4,
+          "cap": 4,
+          "observable_static_transcripts": 2556,
+          "maximum": 4
+        }
+      ]
+    },
+    {
+      "p": 2,
+      "k": 4,
+      "delta": 8,
+      "v": 3,
+      "currents": 96,
+      "tests": [
+        {
+          "target_modulus": 16,
+          "cap": 10,
+          "observable_static_transcripts": 9276,
+          "maximum": 10
+        },
+        {
+          "target_modulus": 2,
+          "cap": 4,
+          "observable_static_transcripts": 2076,
+          "maximum": 4
+        },
+        {
+          "target_modulus": 4,
+          "cap": 4,
+          "observable_static_transcripts": 2556,
+          "maximum": 4
+        },
+        {
+          "target_modulus": 8,
+          "cap": 4,
+          "observable_static_transcripts": 2796,
+          "maximum": 4
+        }
+      ]
+    },
+    {
+      "p": 3,
+      "k": 2,
+      "delta": 3,
+      "v": 1,
+      "currents": 54,
+      "tests": [
+        {
+          "target_modulus": 9,
+          "cap": 10,
+          "observable_static_transcripts": 2822,
+          "maximum": 10
+        },
+        {
+          "target_modulus": 3,
+          "cap": 4,
+          "observable_static_transcripts": 758,
+          "maximum": 4
+        }
+      ]
+    },
+    {
+      "p": 3,
+      "k": 2,
+      "delta": 6,
+      "v": 1,
+      "currents": 54,
+      "tests": [
+        {
+          "target_modulus": 9,
+          "cap": 10,
+          "observable_static_transcripts": 2822,
+          "maximum": 10
+        },
+        {
+          "target_modulus": 3,
+          "cap": 4,
+          "observable_static_transcripts": 758,
+          "maximum": 4
+        }
+      ]
+    },
+    {
+      "p": 3,
+      "k": 3,
+      "delta": 9,
+      "v": 2,
+      "currents": 162,
+      "tests": [
+        {
+          "target_modulus": 27,
+          "cap": 10,
+          "observable_static_transcripts": 26942,
+          "maximum": 10
+        },
+        {
+          "target_modulus": 3,
+          "cap": 4,
+          "observable_static_transcripts": 6818,
+          "maximum": 4
+        },
+        {
+          "target_modulus": 9,
+          "cap": 4,
+          "observable_static_transcripts": 8066,
+          "maximum": 4
+        }
+      ]
+    },
+    {
+      "p": 5,
+      "k": 2,
+      "delta": 5,
+      "v": 1,
+      "currents": 150,
+      "tests": [
+        {
+          "target_modulus": 25,
+          "cap": 10,
+          "observable_static_transcripts": 23046,
+          "maximum": 10
+        },
+        {
+          "target_modulus": 5,
+          "cap": 4,
+          "observable_static_transcripts": 6486,
+          "maximum": 4
+        }
+      ]
+    }
+  ],
+  "small_regime_lower_pair_cases": 6,
+  "static_exactly_four_witness": true,
+  "hashes": {
+    "upper-ten-trees.json": "4c6e4b34f4388e20c72d26101aa184c5a41a2eed6b002349244db124a0f22fee",
+    "lower-nine-certificate.json.gz": "a762b0078ba77bec8c05899e120a86f6c407da77d801ffc6b842be0d3c132adf"
+  },
+  "seconds": 10.94,
+  "limits": "Finite replay corroborates the quantified proof; no Lean/kernel or official acceptance. Actual Bockstein map uses retained integral F, not a numerical reconstruction of ambient B2."
+}

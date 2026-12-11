@@ -1,0 +1,59 @@
+{
+  "theory_pin": "d35d051981b80385436547aebbb13f3040d42715",
+  "original_author_pin": "1105aa3e4ac98693e9ed570ce4c927d17914d563",
+  "license": "The Omega Institute / CC-BY-4.0 attribution retained; original manuscripts and research evidence are preserved without relicensing.",
+  "files": {
+    "audit.txt": {
+      "bytes": 19722,
+      "sha256": "1f4748561c5624e613cc1cf0c09096127e1e7c58e5d5cfadb346b4e21cc6459c"
+    },
+    "author_replay.py": {
+      "bytes": 18777,
+      "sha256": "116b427052a0ce12a46306ff8cea598c60684d27196053badbd7b3738641f4a9"
+    },
+    "independent-result.json": {
+      "bytes": 4986,
+      "sha256": "d1286839cdb6fc51ac0040bf6f8369bdf63c607569c3e7edadb8765f7516d1ca"
+    },
+    "independent_port.py": {
+      "bytes": 19219,
+      "sha256": "bc380378647ac8b7b5fd979595d2c5a5372148501a6f0f5180ab595cef4666e4"
+    },
+    "lower-nine-certificate.json.gz": {
+      "bytes": 203131,
+      "sha256": "a762b0078ba77bec8c05899e120a86f6c407da77d801ffc6b842be0d3c132adf"
+    },
+    "proof.txt": {
+      "bytes": 28332,
+      "sha256": "ad7a1b1fefb997c5c2f33ddc8d3aa9f431bc9e3afc8bfb04309b872fb42c66ed"
+    },
+    "replay.py": {
+      "bytes": 7938,
+      "sha256": "131bfc887734e87be345df3cd3efae2218e9eadb586ada8438e920e4d5670799"
+    },
+    "source-receipt.json": {
+      "bytes": 2166,
+      "sha256": "c3044f28625b0f7d71fc71dab3e7bc1b6ce664af04df8d16c87e88ea386fdd2f"
+    },
+    "static-witnesses.json": {
+      "bytes": 4991,
+      "sha256": "8481585fff21fa83434cf3ebdabf3db6863bfe553acf36cf7f9ba578472e07b9"
+    },
+    "upper-ten-trees.json": {
+      "bytes": 14862,
+      "sha256": "4c6e4b34f4388e20c72d26101aa184c5a41a2eed6b002349244db124a0f22fee"
+    },
+    "verification.json": {
+      "bytes": 6627,
+      "sha256": "071308b0430bc50167de2c4cb0f79f1a47a92cd8e366323152f646e4f19aae61"
+    }
+  },
+  "adaptations": [
+    "Original program bytes unchanged.",
+    "Author HERE and independent HERE/SRC resolve to this packet.",
+    "Two author writes and two independent rerun reads are connected in memory.",
+    "Independent Unix RSS/CPU/timer harness is omitted for portability.",
+    "Independent mathematical code is executed up to its source_hashes provenance footer; packet integrity is checked by this runner, and the fixed-pin source receipt is preserved rather than re-fetched."
+  ],
+  "excluded": "No duplicated Theory volumes, original request dumps, solver/search source, expanded DAG, build/cache, or optional bounded-error note."
+}

@@ -1,0 +1,258 @@
+{
+  "status": "PASS",
+  "theory_pin": "d35d051981b80385436547aebbb13f3040d42715",
+  "source_hashes": {
+    "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS.md": "474937a9343222180168a826ffcc479e86db0c1050de3de7e0723675a7a30717",
+    "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_I.md": "c538434a7f1cee7c0b9c6c03c2e5af96aa6d4549935e2552d0fcc225603765cd"
+  },
+  "artifact_hashes": {
+    "proof.txt": "ad7a1b1fefb997c5c2f33ddc8d3aa9f431bc9e3afc8bfb04309b872fb42c66ed",
+    "replay.py": "116b427052a0ce12a46306ff8cea598c60684d27196053badbd7b3738641f4a9",
+    "upper-ten-trees.json": "4c6e4b34f4388e20c72d26101aa184c5a41a2eed6b002349244db124a0f22fee",
+    "lower-nine-certificate.json.gz": "a762b0078ba77bec8c05899e120a86f6c407da77d801ffc6b842be0d3c132adf",
+    "verification.json": "071308b0430bc50167de2c4cb0f79f1a47a92cd8e366323152f646e4f19aae61",
+    "static-witnesses.json": "8481585fff21fa83434cf3ebdabf3db6863bfe553acf36cf7f9ba578472e07b9",
+    "replay.stdout.log": "efdec5dd3e93198115cba3b66aca46777972ab2867d121decfa52917f336b3a8",
+    "source-pin.json": "9df3c5f7f390dc2cebdd275d71de031fcd69abbb56e5882db8b06d60c01c63ed",
+    "request-1067.json": "ae26d286f59e60ae32f4be03f0fec0da96a14595e0d0dea7a9676de3ed44fc68",
+    "request-1298.json": "ae22f23fb0a732771eb1c0dbcf5d151057a9a798ac172b1beca344809f5b936f"
+  },
+  "geometry": {
+    "vertices": 78,
+    "edges": 94,
+    "girth": 9,
+    "prefix": [
+      0,
+      4,
+      9,
+      13,
+      18,
+      22,
+      27,
+      31,
+      36,
+      40,
+      45,
+      49,
+      54,
+      58,
+      63,
+      67,
+      72,
+      76,
+      81,
+      85,
+      1,
+      10,
+      14,
+      5,
+      19,
+      28,
+      32,
+      20,
+      23,
+      33,
+      37,
+      46,
+      50,
+      38,
+      41,
+      51,
+      55,
+      64,
+      68,
+      56,
+      59,
+      69,
+      73,
+      82,
+      86,
+      74,
+      77,
+      87
+    ]
+  },
+  "lower_dag": {
+    "nodes": 11177,
+    "edges": 48387,
+    "pair_leaves": 6336,
+    "horizons": {
+      "0": 188,
+      "1": 1388,
+      "2": 2719,
+      "3": 2915,
+      "4": 2352,
+      "5": 1098,
+      "6": 398,
+      "7": 102,
+      "8": 16,
+      "9": 1
+    },
+    "physical_nonconstant_edges": 34
+  },
+  "upper_trees": [
+    {
+      "nodes": 17,
+      "depth": 6,
+      "ternary_visits": 37
+    },
+    {
+      "nodes": 17,
+      "depth": 6,
+      "ternary_visits": 31
+    },
+    {
+      "nodes": 17,
+      "depth": 6,
+      "ternary_visits": 31
+    },
+    {
+      "nodes": 15,
+      "depth": 5,
+      "ternary_visits": 34
+    }
+  ],
+  "sparse_fibres": [
+    {
+      "modulus": 4,
+      "delta": 2,
+      "currents": 24
+    },
+    {
+      "modulus": 8,
+      "delta": 2,
+      "currents": 48
+    },
+    {
+      "modulus": 8,
+      "delta": 4,
+      "currents": 48
+    },
+    {
+      "modulus": 9,
+      "delta": 6,
+      "currents": 54
+    },
+    {
+      "modulus": 16,
+      "delta": 4,
+      "currents": 96
+    },
+    {
+      "modulus": 27,
+      "delta": 9,
+      "currents": 162
+    },
+    {
+      "modulus": 32,
+      "delta": 12,
+      "currents": 192
+    },
+    {
+      "modulus": 49,
+      "delta": 7,
+      "currents": 294
+    }
+  ],
+  "full_residue_preludes": [
+    {
+      "modulus": 4,
+      "delta": 2,
+      "short": 24,
+      "long": 4
+    },
+    {
+      "modulus": 8,
+      "delta": 2,
+      "short": 88,
+      "long": 4
+    },
+    {
+      "modulus": 8,
+      "delta": 4,
+      "short": 88,
+      "long": 4
+    },
+    {
+      "modulus": 9,
+      "delta": 6,
+      "short": 109,
+      "long": 4
+    },
+    {
+      "modulus": 16,
+      "delta": 4,
+      "short": 312,
+      "long": 4
+    },
+    {
+      "modulus": 27,
+      "delta": 9,
+      "short": 829,
+      "long": 4
+    },
+    {
+      "modulus": 32,
+      "delta": 12,
+      "short": 1144,
+      "long": 4
+    },
+    {
+      "modulus": 49,
+      "delta": 7,
+      "short": 2589,
+      "long": 4
+    }
+  ],
+  "small_regime": [
+    {
+      "modulus": 2,
+      "zero_transcripts": 6,
+      "honest_connectors": 6,
+      "max_zero_depth": 4
+    },
+    {
+      "modulus": 4,
+      "zero_transcripts": 34,
+      "honest_connectors": 18,
+      "max_zero_depth": 4
+    },
+    {
+      "modulus": 8,
+      "zero_transcripts": 162,
+      "honest_connectors": 42,
+      "max_zero_depth": 4
+    },
+    {
+      "modulus": 9,
+      "zero_transcripts": 209,
+      "honest_connectors": 48,
+      "max_zero_depth": 4
+    },
+    {
+      "modulus": 16,
+      "zero_transcripts": 706,
+      "honest_connectors": 90,
+      "max_zero_depth": 4
+    },
+    {
+      "modulus": 25,
+      "zero_transcripts": 1777,
+      "honest_connectors": 144,
+      "max_zero_depth": 4
+    },
+    {
+      "modulus": 27,
+      "zero_transcripts": 2081,
+      "honest_connectors": 156,
+      "max_zero_depth": 4
+    }
+  ],
+  "author_results_match": true,
+  "static_witness_match": true,
+  "max_rss_bytes": 39780352,
+  "rss_abort_budget_bytes": 268435456,
+  "rss_guard_seconds": 0.5,
+  "os_memory_rlimit": false,
+  "seconds": 1.449437167
+}
