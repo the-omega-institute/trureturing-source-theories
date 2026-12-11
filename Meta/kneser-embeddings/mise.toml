@@ -1,0 +1,16 @@
+# Source 4da759de3ae327fe19e3f541b9489a4511ac566c
+[tools."http:trureturing-kneser-embeddings"]
+version = "0.1.0-alpha.1.pr.3159"
+bin = "trureturing-kneser-embeddings"
+
+[tools."http:trureturing-kneser-embeddings".platforms.linux-arm64]
+url = "https://github.com/the-omega-institute/trureturing-experiments/releases/download/kneser-embeddings-v0.1.0-alpha.1.pr.3159/trureturing-kneser-embeddings-linux-aarch64"
+checksum = "sha256:d270d3bf0e418c5e05442865514337bc10a11e40d227194e151cb32a18bf8e87"
+
+[tools."http:trureturing-kneser-embeddings".platforms.linux-x64]
+url = "https://github.com/the-omega-institute/trureturing-experiments/releases/download/kneser-embeddings-v0.1.0-alpha.1.pr.3159/trureturing-kneser-embeddings-linux-x86_64"
+checksum = "sha256:e0449a07ea9a70f91a5b5b2da3fcb6dee5a0f314fc915e50cadee5766c77bdd8"
+
+[tools."http:trureturing-kneser-embeddings".platforms.macos-arm64]
+url = "https://github.com/the-omega-institute/trureturing-experiments/releases/download/kneser-embeddings-v0.1.0-alpha.1.pr.3159/trureturing-kneser-embeddings-macos-aarch64"
+checksum = "sha256:19e367b5f4e2d95e9af47af51f9c015bfab84fb0c49260cd440173a5a45faae7"

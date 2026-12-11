@@ -1,0 +1,72 @@
+name: Reproduce the Kneser triangle embeddings
+on:
+  pull_request:
+    paths:
+      - .github/workflows/kneser-embeddings.yml
+      - Meta/kneser-embeddings/**
+      - Makefile
+      - docs/develop/theory/KNESER_TRIANGLE_RAMSEY.md
+  push:
+    branches: [dev, integration-kneser-embeddings-9b09f74bd748]
+    paths:
+      - .github/workflows/kneser-embeddings.yml
+      - Meta/kneser-embeddings/**
+      - Makefile
+      - docs/develop/theory/KNESER_TRIANGLE_RAMSEY.md
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04-arm, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: manuscript
+          sparse-checkout: |
+            /Makefile
+            /Meta/kneser-embeddings
+            /docs/develop/theory/KNESER_TRIANGLE_RAMSEY.md
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: the-omega-institute/trureturing-tools
+          ref: 1e14271f6bbf7b7ed8136a36039f760a42dd73b8
+          path: source
+          sparse-checkout: |
+            /tools/scripts/agent/openproblem/kneser-embeddings.py
+            /tools/scripts/agent/openproblem/kneser-certificates.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+        with:
+          version: '2026.11.12'
+          install: false
+      - name: Reproduce the manuscript maps and restore the component pin
+        working-directory: manuscript
+        env:
+          MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}/manuscript
+        shell: bash
+        run: |
+          set -euo pipefail
+          paper=docs/develop/theory/KNESER_TRIANGLE_RAMSEY.md
+          grep -F 'make kneser-embeddings' "$paper"
+          grep -F 'python3 -B tools/scripts/agent/openproblem/kneser-embeddings.py' "$paper"
+          python3 -m venv "$RUNNER_TEMP/author-env"
+          "$RUNNER_TEMP/author-env/bin/pip" install --disable-pip-version-check "python-sat==1.9.dev27"
+          "$RUNNER_TEMP/author-env/bin/python" -I -B ../source/tools/scripts/agent/openproblem/kneser-embeddings.py > "$RUNNER_TEMP/author.stdout"
+          make --no-print-directory kneser-embeddings > "$RUNNER_TEMP/selected.stdout"
+          cmp "$RUNNER_TEMP/author.stdout" "$RUNNER_TEMP/selected.stdout"
+          pin=Meta/kneser-embeddings/mise.toml
+          mv "$pin" "$RUNNER_TEMP/withdrawn.toml"
+          status=0
+          make --no-print-directory kneser-embeddings 2>"$RUNNER_TEMP/withdrawn.stderr" || status=$?
+          test "$status" = 2
+          grep -F "$pin" "$RUNNER_TEMP/withdrawn.stderr"
+          mv "$RUNNER_TEMP/withdrawn.toml" "$pin"
+          make --no-print-directory kneser-embeddings > "$RUNNER_TEMP/restored.stdout"
+          cmp "$RUNNER_TEMP/author.stdout" "$RUNNER_TEMP/restored.stdout"
