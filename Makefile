@@ -17,3 +17,8 @@ export SOURCE SOURCES ATOM_ID GID ATOMS REQUEST REQUESTS PLAN ALLOW_MISSING SELE
 
 $(COMMANDS): build
 	@bash scripts/digestion.sh "$@"
+
+.PHONY: scan-template-check
+scan-template-check: export SCAN_RESULT := $(value SCAN_RESULT)
+scan-template-check:
+	@mise -C Meta/scan-template exec http:trureturing-scan-template -- /usr/bin/env -C "$(CURDIR)" trureturing-scan-template "$${SCAN_RESULT:?SCAN_RESULT is required}"
