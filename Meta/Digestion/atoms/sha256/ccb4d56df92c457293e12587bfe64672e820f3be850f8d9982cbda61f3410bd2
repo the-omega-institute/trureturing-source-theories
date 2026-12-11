@@ -1,0 +1,57 @@
+**Proposition 210.3 (Exact optimized values on dense actual cores).** Put
+$\theta=\sqrt2-1$, $t=\theta$, $r=3\theta/4$, $b=\theta/4$. At $a=0$
+and at $a=\theta/100$, respectively, the whole eleven-edge optimized
+physical values are
+
+$$
+V_0=(7-5\sqrt2)/120,\qquad V_1=(353-253\sqrt2)/6000.
+\tag{210.5}
+$$
+
+Both are attained by the actual 20-edge period $(Y_+R)^9Y_-R$ after a
+finite prefix, with $H_n=nV_i+O(1)$ for every start convention above.
+Nevertheless neither core has a finite deterministic additive automaton
+preserving every legal word score.
+
+Proof. At $a=0$, $d=t-r=b$ is irrational, including the CLOSED angular
+contact $b=d$ in Theorem 208.3, whose dense diagonal and residual suffix
+obstruction apply. At positive $a$, $e=d-a=6\theta/25$ lies in $(0,1-t)$,
+$b>e$, and $e/(1-t)=3\sqrt2/25$ is irrational. Theorem 208.4 supplies
+the dense segment and its exact residual obstruction. Here $t<7/10$,
+so these fixtures are outside every value region of §209.
+
+The exact replays exhaust the pure-Y candidates of (210.1), with the
+winner $k=9$. Their pair slopes are $p_0=(7-5\sqrt2)/60$ and
+$p_1=(353-253\sqrt2)/3000$. Both strictly exceed
+$p_{\rm old}=(7-5\sqrt2)/15$, the smaller-toll X value from §199.
+The author's monotone toll comparison bounds the actual $p_X$ by
+$p_{\rm old}$; the independent replay also verifies that upper bound
+on the complete ACTUAL X-boundary graph, without presuming equality.
+Thus $p=p_i$. In each case $D=9c>0$, so $J=9$ exactly.
+
+Complete X-only expansion gives layer sizes
+$13,27,37,50,63,77,90,104,117,129$ on the seam and
+$13,32,53,80,111,149,196,250,308,384$ on the positive strip.
+The graphs have respectively 707 vertices/2699 arcs and
+1576 vertices/5920 arcs. Exact feasible potentials satisfy
+$g(u,v)+h_u-h_v\le p_i$ on EVERY arc. The actual full physical period
+maps $(0,1,0)$ to itself plus $10p_i$, with all nine endpoint
+inequalities against whole Bob competitors. Hence the graph bound is
+equal to the attained lower rate, and the analytic renewal estimate
+bounds every omitted length. This proves (210.5). $\square$
+
+The value certificate in this proposition permits optimization on dense
+cores. The obstruction concerns a single finite deterministic machine
+preserving EVERY normalized continuation score, including the empty
+suffix. It does not obstruct this finite optimizer, nondeterministic
+representations, exact field membership or finite-horizon enumeration.
+
+A further consequence of Lemma 210.2 is limited to no-reset itineraries:
+if $0\le a<1/3$ and such an itinerary has positive limiting Y-plus
+frequency $f$, its pair rate is at most
+$(1-f)p_X-fb/3$, strictly below the attainable
+$\max(p_X,y_{\rm cap})$. This applies to the canonical dense rotations
+of Theorems 208.3–208.4 when their stated hypotheses hold in this range.
+It is not a general mixed no-mixing theorem or a claim about itineraries
+with Y-minus resets.
+

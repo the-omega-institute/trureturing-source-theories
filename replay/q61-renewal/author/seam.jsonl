@@ -1,0 +1,78 @@
+{"completed_layer": 0, "states": 13, "cumulative": 13}
+{"completed_layer": 1, "states": 27, "cumulative": 40}
+{"completed_layer": 2, "states": 37, "cumulative": 77}
+{"completed_layer": 3, "states": 50, "cumulative": 127}
+{"completed_layer": 4, "states": 63, "cumulative": 190}
+{"completed_layer": 5, "states": 77, "cumulative": 267}
+{"completed_layer": 6, "states": 90, "cumulative": 357}
+{"completed_layer": 7, "states": 104, "cumulative": 461}
+{"completed_layer": 8, "states": 117, "cumulative": 578}
+{"completed_layer": 9, "states": 129, "cumulative": 707}
+{
+  "parameters": {
+    "t": [
+      "-1",
+      "1"
+    ],
+    "r": [
+      "-3/4",
+      "3/4"
+    ],
+    "b": [
+      "-1/4",
+      "1/4"
+    ],
+    "a": [
+      "0",
+      "0"
+    ]
+  },
+  "pure_pair_slopes": {
+    "X_upper_at_smaller_toll": [
+      "7/15",
+      "-1/3"
+    ],
+    "Y_exact": [
+      "7/60",
+      "-1/12"
+    ]
+  },
+  "pure_X_upper_graph_vertices": 9,
+  "pure_X_upper_graph_edges": 18,
+  "mode": "seam",
+  "dense_hypotheses": "d=b irrational, a=0; closed angular contact of208.3",
+  "cutoff": 9,
+  "cutoff_D": [
+    "3/10",
+    "0"
+  ],
+  "cutoff_c": [
+    "1/30",
+    "0"
+  ],
+  "layer_sizes": [
+    13,
+    27,
+    37,
+    50,
+    63,
+    77,
+    90,
+    104,
+    117,
+    129
+  ],
+  "vertices": 707,
+  "edges": 2699,
+  "literal_pair_checks": 2699,
+  "bellman_rounds": 9,
+  "bellman_coordinate_inequalities": 2699,
+  "whole_period_endpoint_inequalities": 9,
+  "optimal_physical_value": [
+    "7/120",
+    "-1/24"
+  ],
+  "attaining_physical_period": "(Y_+ R)^9 Y_- R",
+  "physical_period_length": 20,
+  "meaning": "Complete analytic renewal cutoff plus finite exact graph certificate; no sampled-word inference."
+}

@@ -1,0 +1,78 @@
+### 210.3. All renewal lengths and the complete finite optimizer
+
+If $a<1/3$ then $d_N=1/3-a>0$, hence $p_Y>-b/3$. Therefore $c=0$
+forces $a\ge1/3$ and $D=1/3-a\le0$. If $c=0$ or $D\le0$, the bias
+bounds every pair by $p$ and a pure attaining word gives $V=p/2$ in the
+pair core. In particular at $a=1/3$, all $d_k\le0$, $p_Y=-b/3$ and
+$D=-c\le0$. This explicitly includes the equality contact.
+
+Suppose now $c,D>0$. Between two consecutive Y-minuses consider a complete
+renewal starting at $C$, containing any number of X pairs and $j$ Y-pluses,
+and ending with the next Y-minus. Let its pair length be $m$ and scalar
+gain $G$. Summing Lemma 210.2 and using identical initial/final phases gives
+
+$$
+G-mp\le D-jc.
+\tag{210.4}
+$$
+
+This holds for every length and every X subword. Thus $j>J=\lfloor D/c\rfloor$
+strictly loses to the already attainable $p$. Since
+$D=(1/3-a)-c>0$, necessarily $a<1/3$. At saturation (210.1) gives
+$c\ge(1/3-a)/(N+1)$, so $D/c\le N$ and $J\le N$, with equality retained.
+The floor and ceiling use exact field comparison, with no numerical
+near-equality decision.
+
+Start with $S_0$, the complete X-only closure of $C$. For $0\le j<J$,
+let $S_{j+1}$ be the complete X-only closure of $Y_+(S_j)$. Lemma 208.1
+applies to every fixed square seed and every finite seed list, so each
+closure is finite; exact forward expansion at field inputs terminates.
+There is no cutoff on X length and no uniform bound on closure size is
+claimed. Keep separate copies of equal rows at different counter levels.
+
+The graph has vertices $(j,S)$ for $S\in S_j$, both X-pair successors
+at the same level, Y-plus to level $j+1$ when $j<J$, and Y-minus from
+EVERY vertex to $(0,C)$. Every edge retains its native scalar gain and
+has pair duration one, hence physical duration two. Every vertex is
+actually reachable from $(0,C)$. Let $q$ be the maximum cycle mean and
+$\lambda=\max(p,q)$.
+
+A complete renewal with $j\le J$ is a closed graph walk through $(0,C)$,
+so its gain is at most $qm$. With $j>J$, (210.4) gives at most $pm$.
+For an arbitrary word, the initial piece before the first Y-minus and
+the terminal piece after the last have no Y-minus. Their centered
+$\mathcal H$ increments are nonpositive, except the first Y-minus adds
+at most $D$. Complete middle renewals have the preceding bound, with
+no constant charged per renewal. Since $0\le h\le1$, every length-$k$
+pair word from any square input has scalar gain at most
+$\lambda k+D+2$. A word with no Y-minus has gain at most $pk+1$.
+This proves the upper bound for arbitrarily many retained or discarded
+renewals, including arbitrary initial/terminal fragments.
+
+Conversely $p$ has a pure attaining period or the pure-plus word. A maximum
+mean graph cycle is an actual finite Alice pair word and takes its actual
+row to itself plus its cycle gain. Reach it from $C$ by a finite graph
+path; one Y-minus reaches $C$ from any square row. Repetition attains $q$.
+For a pure-X boundary cycle, comparison of its finite eigenrow with the
+row after $L$ also transfers its rate: the score difference for every
+common suffix is bounded by their sup-norm distance. Thus $\lambda$ is
+exactly the whole pair-core optimum, with an ordinary eventual period.
+Finite field operations, comparisons and enumeration of simple cycles
+compute the maximum mean and a cycle. All vertices are legal terminals;
+partial final periods have bounded cost. This proves (210.2) and exact
+closed threshold decisions at field inputs.
+
+One may instead use the simpler explicit cap period for $0\le a<1/3$:
+put $\epsilon=1/3-a$, $y_{\rm cap}=-b/3+\epsilon/(N+1)$,
+$p=\max(p_X,y_{\rm cap})$, and keep only levels $0,\ldots,N-1$.
+Indeed (210.4) becomes $G-mp\le\epsilon-(j+1)c\le0$ for $j\ge N$.
+A discarded equality is already attained by the base cap period.
+Maximizing this graph's mean with $p$ gives the same whole value. The
+sharper algorithm above retains $J=\lfloor D/c\rfloor$ and its ties.
+
+For $a\ge1$, both Y signs reset $C$ with gains
+$x-a-b/3$ and $x-a-b/3-2/3$. The same bias bounds their increments by
+$1-a-b/3$ and that quantity minus $2/3$. Y-plus repeated at $C$ attains
+the first bound. This proves the high-slab formula, including $a=1$;
+the applicable finite quotient antecedent is Theorem 208.2.
+

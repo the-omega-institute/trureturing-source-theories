@@ -1,0 +1,54 @@
+Independent serial publication audit, 2026-12-11
+
+Verdict: sound and new relative to the pinned §§206–209, with the exact
+scope and proofs published as §210. No mathematical repair was necessary.
+
+Pin c13819a851b589e65a6fff633c57f36d07c76b61. Both source blob IDs and
+SHA-256 values are in source-pin.json. Fresh original arXiv abstract and
+v1 HTML checked the displayed whole-offline game, free endpoints and
+actual Q6.1; only v1 is listed. Their digests are in provenance.json.
+
+The min-plus bias is finite by the complete reachable X-boundary graph,
+all-terminal cycle deletion and the nonexpansive comparison for every x.
+Its monotonicity and Lipschitz properties pass through the supremum;
+subtracting h(0) preserves the Bellman inequality. Full-square X-minus
+retains the normalization loss; the Y-plus loss cancels the bias rise.
+The Y-minus reset is the literal conditional-row identity, including ties.
+
+The renewal bound G-mp <= D-jc has no X-length restriction. It yields a
+cutoff on the Y-plus count between actual Y-minus resets. Complete finite
+X-only BFS is used at every level, justified by Lemma 208.1 for every
+fixed square seed. Retained renewals are closed graph walks; discarded
+renewals cannot beat the attainable base slope. Constants occur only at
+the initial and final fragments. Every graph cycle spells an actual word,
+and its exact row identity proves attainment. Thus the graph maximum mean,
+maximized with the pure base, is equal to the original pair-core optimum.
+
+At a=1/3 all d_k<=0, p_Y=-b/3 and D=-c<=0. If c=0, a>=1/3 and D<=0.
+When D>0, a<1/3 and c>=(1/3-a)/(N+1), so floor(D/c)<=N with N the exact
+ceiling of (1-a)/b. The optional N-1-level graph discards only dominated
+renewals and a tie already attained by the base cap period. High Y-plus
+resets at a=1 as well; its gain is x-a-b/3 and Y-minus is 2/3 less.
+
+The three constant Bob-vertex paths give the nonpositive cap directly,
+without assuming the identity assignment is the minimum assignment for
+arbitrarily large tolls. Literal preparation elimination is same-horizon;
+Lemma 206.2 handles L, prescribed/free starts, odd horizons and free
+terminals. Singular starts become finite after the literal first pair or
+forced R; the lower word starts L or RL. Bob is never restarted.
+
+Author seam and positive replays exited zero and matched supplied outputs
+byte for byte. check.py imports neither author code nor a prior checker.
+It expands the literal physical matrices independently and computes all
+successors by full min-plus products. Both exact fixture graphs and all
+8,619 arc inequalities passed, as did the actual seven-vertex X-boundary
+upper certificates, complete Y renewal candidates, all five preparation
+comparisons, 48 first-row checks, 72 closed-contact checks, and eighteen
+whole 20-edge endpoint inequalities. Captured results are results.json.
+
+The two dense fixtures are beyond §209 and retain the §208 all-word
+obstructions. Their exact optimized values are (7-5sqrt(2))/120 and
+(353-253sqrt(2))/6000; the period is (Y+ R)^9 Y- R. The older-toll X slope
+is used only as an upper bound for the actual X value. No unrestricted
+primitive-graph result, general no-mixing formula, finite all-word quotient,
+Lean/kernel proof or frozen acceptance is claimed.

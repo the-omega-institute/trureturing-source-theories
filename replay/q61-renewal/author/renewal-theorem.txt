@@ -1,0 +1,260 @@
+ENTIRE MIXED QUADRANT: AN EFFECTIVE OPTIMIZED-VALUE RENEWAL CUTOFF
+
+Parameters and physical scope. Keep exactly §208.1's eleven Alice edges,
+all nine Bob edges, every physical edge of duration one, original -10
+preparation charges and L=-1. Let 0<r<t<1 with irrational t, let
+0<b<1, and put r_Y=b+a with a>=0. At represented K=Q(sqrt(2)) inputs,
+the original whole-path, free-terminal value is computable exactly in K,
+and an eventually periodic actual Alice word attaining it is computable.
+All independently prescribed/free start choices have H_n=nV+O(1).
+
+For a>=1 the finite original optimized-horizon construction of §208.2
+already applies. The following new construction covers every 0<=a<1,
+including the whole seam a=0 and every strict dense strip 0<a<t-r.
+It does not assert that actual row reachability is finite or that the
+answer is max of the pure-axis answers. Its finite graph genuinely
+optimizes every potentially improving mixed renewal cycle.
+
+Use pair boundary row S=s*1+(0,x,y), with x,y in [0,1], retaining the
+raw scalar s. A pair always means one actual critical edge and its actual
+R, duration TWO. Pair weights below are native minimum increments.
+
+1. Computable pure-X slope and a monotone bias that need not be computed.
+
+On boundary rows (0,x,1), X preserves the boundary and has
+ f_+(x)=min(x+t,1),             g_+(x)=-t/3,
+ f_-(x)=max(0,min(x,1-r)-(1-t)), g_-(x)=(1-t)/3-((1-t)-x)_+.
+Exact X-only closure from the fixed seed x=0 is finite by Lemma 208.1.
+Its finite weighted graph has pair maximum cycle mean p_X in K.
+All vertices are terminals. Finite graph cycle deletion gives the
+optimized length-k pair gain B_k(0)=k*p_X+O(1). The standard full-row
+nonexpansiveness comparison shows |B_k(x)-B_k(0)|<=x<=1.
+Consequently
+ h(x)=sup_{k>=0}(B_k(x)-k*p_X)
+exists and is finite. For each k, B_k is nondecreasing and 1-Lipschitz
+in x because it is a maximum of original min-plus whole-word outputs
+from (0,x,1). Thus h is nondecreasing and 1-Lipschitz too. Subtract h(0)
+so that 0<=h(x)<=1. Splitting at the first pair gives
+ g_e(x)+h(f_e(x)) <= p_X+h(x).
+
+Define H(S)=s+h(x) on every actual square row. For an X pair from (x,y),
+its scalar gain g is <= g_e(x) at parked value 1, and its active output
+x' is <= f_e(x). This follows directly from (208.3): plus has the same
+gain -t/3 and a smaller cap; minus has u=min(x,y-r)<=min(x,1-r), hence
+its normalization loss is larger and its active output smaller.
+Monotonicity of h therefore proves
+ H(T_X(S))-H(S) <= p_X                                      (A)
+for BOTH X signs on the ENTIRE square. No Bob path is restarted.
+
+The bias is solely a proof object. The algorithm uses p_X, not h and
+not the supremum defining h. The finite X graph also returns a pure-X
+attaining period. Comparison of its boundary eigenrow with the actual
+row after L or RL transfers its rate to every start.
+
+2. The two Y estimates and an exact pure-Y lower bound.
+
+For 0<=a<1, the literal Y pair maps in global (x,y) order are
+ Y+: x'=max(x,a), y'=max(0,min(y+b,x-a)),
+     g=-b/3-(a-x)_+;
+ Y-: (x',y')=(1,0),
+     g=(1-b)/3+min(y-(1-b),x-1-a).
+They include all ties, as in Lemma 207.1. The 1-Lipschitz property gives
+ h(max(x,a))-h(x) <= (a-x)_+,
+ h(1)-h(x) <= 1-x.
+Hence, on the whole square,
+ H(T_Y+(S))-H(S) <= -b/3,
+ H(T_Y-(S))-H(S) <= (1-b)/3-a.                            (B)
+Every Y- ends at the SAME actual normalized seed C=(1,0).
+
+The pure-Y pair optimum p_Y is computed by a finite renewal formula.
+Set N=ceil((1-a)/b), s_k=min(k*b,1-a),
+ d_k=1/3-max(1-b-s_k,a)  for 0<=k<=N.
+Then
+ p_Y=-b/3+max(0,max_{0<=k<=N} d_k/(k+1)).                  (C)
+Indeed, from C, k pluses give (1,s_k), gain -k*b/3, and the following
+minus has gain -b/3+d_k and resets to C. Pure plus has slope -b/3.
+After k=N the numerator is fixed; a positive quotient decreases, and
+a nonpositive quotient is dominated by the plus slope. The initial and
+terminal partial renewal pieces have bounded cost. Formula (C) is also
+§207.3 specialized to one orientation.
+
+If a<1/3, d_N=1/3-a>0, so p_Y>-b/3. Always p_Y>=-b/3.
+
+3. Effective cutoff, with no test of an undecidable-looking equality.
+
+Set p=max(p_X,p_Y), c=p+b/3>=0, D=(1-b)/3-a-p. All are exact K numbers.
+Both pure slopes are <=0 (the identity assignment has zero sum, so the
+original assignment upper cap is zero); p_X>=-t/3 and p_Y>=-b/3, so
+-1/3<p<=0.
+
+If c=0, the preceding strict inequality forces a>=1/3, and therefore
+ D=1/3-a<=0.
+Then (A)-(B) say every pair increases H by at most p. Pure Y plus
+attains p=-b/3, so V=p/2. This branch includes all equality contacts.
+
+If c>0 but D<=0, (A)-(B) again give the same global upper bound, and
+the pure lower slope p proves V=p/2.
+
+Otherwise c>0 and D>0. Put J=floor(D/c), an exact nonnegative integer.
+A complete renewal segment starts at C immediately after Y-, has any
+number of X pairs and Y+ pairs, and ends at its NEXT Y-. If its pair
+length is m, native gain G, and Y+ count is j, summing (A)-(B), using
+p_X<=p and the identical beginning/ending phase C, gives
+ G-m*p <= D-j*c.                                        (D)
+Thus every such segment with j>J has G<m*p. No such segment can improve
+the known attainable base slope p. This is an all-length inequality,
+not a cutoff guessed from sampled words.
+
+4. The finite exact graph that retains all possible improvements.
+
+Let S_0 be the complete X-only normalized row closure of C. It is finite
+by Lemma 208.1. Inductively, let S_{j+1} be the complete X-only closure
+of the images Y+(S_j), for j<J. Each set is finite by the same lemma,
+since its seed set is finite. Every coordinate is in K, and exact BFS
+terminates by that theorem. Keep distinct copies of a row at distinct
+counter levels j.
+
+Graph vertices are (j,S) for 0<=j<=J and S in S_j. At every vertex keep
+both original X pairs, with exact native gains, within the same level.
+For j<J keep Y+ to its actual row at level j+1, with exact native gain.
+Keep Y- from every vertex to (0,C), with its exact native gain. Each
+edge has pair duration one in this bookkeeping graph, PHYSICAL duration
+two. Every vertex is actually reachable from (0,C). Let q be its maximum
+cycle mean, and lambda=max(p,q).
+
+Every complete renewal segment with at most J pluses is a graph cycle
+through (0,C), so its native gain is <=q times pair length. Every segment
+with more than J pluses satisfies (D), hence is <=p times pair length.
+An initial piece before the first Y- and a terminal piece after the last
+Y- contain no Y-; (A)-(B) bound each by its pair length times p plus 1.
+The single initial Y- contributes at most p+D in centered H. Therefore
+EVERY critical pair word of length k, from EVERY square input, has gain
+ <=lambda*k+(D+2).
+This accounts for arbitrarily many good and discarded renewal segments;
+there is no accumulated constant per segment. If no Y- occurs, the
+bound is simply p*k+1.
+
+Conversely p is attained by a pure-X period or a pure-Y renewal period
+(or pure Y plus). A graph maximum-mean cycle spells one ACTUAL finite
+Alice pair word. Repeating that cycle from its actual row has additive
+native scalar gain q per pair. A path from (0,C) reaches it; one Y- pair
+reaches C from every square input. Thus a single ordinary eventually
+periodic Alice word attains lambda/2, after finite prefixes. For an
+arbitrary prescribed Bob start use actual L or RL first, obtaining a
+finite constant row. Comparison with a finite eigenrow is bounded by
+its sup norm; the whole min-plus product is nonexpansive, so repetition
+retains bounded discrepancy. Partial final periods have bounded cost.
+Hence lambda/2 is the actual full offline value, in K. Exact max cycle
+mean and finite field comparisons give a terminating algorithm and closed
+threshold decisions. The finite graph is an optimizer construction,
+NOT an every-original-word evaluator and NOT a finite actual-row quotient.
+
+5. Physical transfer and original semantics.
+
+The conditional-row recursion is precisely the minimum over Bob's whole
+responding path for Alice's entire word. Normalized square states merely
+factor out a scalar. A Y- reset is an identity of conditional rows; Bob
+is never restarted or told to use an intermediate endpoint. A graph
+cycle therefore certifies a whole product identity and its endpoint
+inequalities against every Bob competitor, as in §§208-209.
+
+The original preparations are eliminated at the same physical horizon by
+Lemma 206.1: preparation+R is entrywise dominated by LL, and an unmatched
+final preparation by L. Original and core optimized horizons agree.
+Every X-minus pair matrix has every entry >=-2(1-t)/3-r>-1. Thus it
+dominates the original L matrix by a strictly positive common amount,
+while taking ONE MORE physical edge. Replacing l loops by these pairs
+increases the horizon by l and the whole row by at least a positive
+constant times l. Since the certified physical slope lambda/2<=0, the
+extra time has the correct sign in the upper bound. This proves that
+retaining L cannot improve the value; the actual lower word may begin
+with L or RL. A final unmatched critical edge can be completed with its
+actual R hypothetically, which preserves its minimum. Its extra physical
+edge changes only a bounded correction (and has favorable sign here).
+Prescribed singular Bob starts are handled by their literal first pair
+or L; a forced R handles Alice B. Both graph terminals remain free.
+All these changes preserve the stated original game and physical clock.
+
+No claim is made here that q<=p. That experimentally supported stronger
+no-mixing statement is unnecessary: the finite graph optimizes all mixed
+renewal competitors exactly. No empirical length cutoff enters the proof.
+
+6. Explicit dense seam and strict positive-strip fixtures outside §209.
+
+Let theta=sqrt(2)-1, t=theta, r=3theta/4, b=theta/4. Then d=t-r=b
+is irrational and b=d is exactly Theorem208.3's CLOSED angular contact.
+For a=0, its actual unprepared core has the dense diagonal rotation.
+For a=theta/100, e=d-a=6theta/25 lies in (0,1-t), b>e, and
+ e/(1-t)=3sqrt(2)/25
+is irrational, so Theorem208.4 gives a genuine strict positive dense strip.
+Both angular triples are outside every region in209.
+
+At the smaller X toll theta/2, §199's exact pair slope is
+ p_old=(2-5theta)/15.
+Increasing the X toll to3theta/4 decreases each physical X matrix
+entrywise. The same monotone boundary bias, or native map comparisons,
+therefore bounds the ACTUAL X pairs at p_old. This is an upper bound;
+no claim that the actual pure-X value still equals p_old is needed.
+
+The exact pure-Y pair optima in the two fixtures are respectively
+ p0=(2-5theta)/60=(7-5sqrt(2))/60,
+ p1=p0-theta/1000=(353-253sqrt(2))/3000.
+All candidates in (C) are tested by the exact replay. Both p0 and p1
+strictly exceed p_old. The attaining pure-Y period has nine Y+ pairs
+and then Y-, physical duration20. At C=(1,0), its native physical
+product sends (0,1,0) to itself plus10*p_i. Thus its physical rate is
+ p0/2=(7-5sqrt(2))/120,
+ p1/2=(353-253sqrt(2))/6000.
+
+For each fixture choose the known attainable base p=p_i, using the
+smaller-toll X bias for (A). In both cases D=9c>0, so J=9 EXACTLY.
+The graph includes every mixed renewal competitor with at most nine
+Y+ actions before its next Y-, all arbitrarily long X-only subwords,
+and the reset edges from every row. A feasible exact K-valued graph
+potential at pair slope p proves that ALL such competitors have rate
+at most p; the analytic cutoff proves the same for every omitted
+renewal segment. These are whole optimized values on actual dense
+infinite-state cores, with both axes allowed throughout the proof.
+The graph certificate establishes the Y-only winner for these fixtures;
+the general theorem does not presume an axis winner on other inputs.
+
+7. A simpler universal integer cutoff and global rotation consequence.
+
+When 1/3<=a<1, all d_k<=1/3-a<=0. Hence p_Y=-b/3 and
+ D<=1/3-a<=0 automatically. Thus that WHOLE slab has direct exact
+pair value max(p_X,-b/3). For a>=1, both Y signs reset C, with
+ g_+=x-a-b/3,  g_-=g_+-2/3.
+The same 1-Lipschitz bias gives their H increments at most
+ 1-a-b/3,  1-a-b/3-2/3.
+Thus the high slab's exact pair value is max(p_X,1-a-b/3), including a=1.
+These direct cases retain their earlier-source attribution where applicable.
+
+Only 0<=a<1/3 needs mixed renewal optimization. In that range let
+ epsilon=1/3-a>0, N=ceil((1-a)/b), and define the explicitly ATTAINED
+pure-Y cap-period slope
+ y_cap=-b/3+epsilon/(N+1)>-b/3.
+One may replace the more efficient exact p_Y and J of sections2-4 by
+ p=max(p_X,y_cap),  J=N-1.
+Indeed, c=p+b/3>=epsilon/(N+1), D=epsilon-c, and every complete renewal
+with j>=N Y+ pairs obeys
+ G-m*p <=epsilon-(j+1)c<=0.
+The finite counter graph j=0,...,N-1 retains every possible STRICT
+improvement. Its exact slope, maximized with p, is the whole pair value.
+The discarded j=N equality cycle is already the explicitly attained base
+y_cap, so discarding ties changes neither value nor eventual attainment.
+This version uses no field floor, no c=0 branch, and no need to compute
+all the pure-Y candidates. Either algorithm is valid; the sharper J in
+section3 can be smaller and is the one in the replay fixtures.
+
+In particular canonical dense rotations cannot be optimal in this entire
+low-excess regime. A critical-pair itinerary with no Y- and limiting
+Y+ frequency f has, by (A)-(B), pair rate at most
+ (1-f)*p_X-f*b/3.
+If f>0 and p_X>=y_cap, this is strictly below p_X because
+y_cap>-b/3. If p_X<y_cap, it is at most max(p_X,-b/3)<y_cap.
+Both p_X and y_cap are attainable lower bounds for the whole optimum.
+Thus every such positive-frequency no-reset itinerary is STRICTLY
+suboptimal for 0<=a<1/3. The actual seam and positive-strip rotations
+of208.3-208.4 use Y+ with positive frequency and never Y-, so this
+applies to them whenever their a lies in [0,1/3). It is a consequence of
+the whole-value algorithm and bounds, not an inference from state density.

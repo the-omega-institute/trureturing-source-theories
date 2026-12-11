@@ -1,0 +1,76 @@
+**Lemma 210.2 (Whole-square X bias and Y estimates).** There is a
+nondecreasing 1-Lipschitz function $h:[0,1]\to[0,1]$, $h(0)=0$, such
+that for $\mathcal H(s\mathbf1+(0,x,y))=s+h(x)$ every X pair satisfies
+$\Delta\mathcal H\le p_X$. For $0\le a<1$, every Y pair satisfies
+
+$$
+\Delta\mathcal H(Y_+)\le-b/3,\qquad
+\Delta\mathcal H(Y_-)\le(1-b)/3-a.
+\tag{210.3}
+$$
+
+Every $Y_-$ ends at the identical actual phase $C=(0,1,0)$, including
+all closed guard contacts. The function $h$ is a proof object; the
+algorithm does not compute its defining supremum.
+
+Proof. On the X boundary $(0,x,1)$, §208.3's literal maps are
+
+$$
+\begin{aligned}
+f_+(x)&=\min(x+t,1),&g_+(x)&=-t/3,\\
+f_-(x)&=\max(0,\min(x,1-r)-(1-t)),&
+g_-(x)&=(1-t)/3-((1-t)-x)_+.
+\end{aligned}
+$$
+
+Lemma 208.1 makes the complete orbit of $x=0$ finite. With every vertex
+a terminal, finite cycle deletion and an attaining cycle give
+$B_k(0)=kp_X+O(1)$ for the best gain of $k$ pairs. Whole-row min-plus
+nonexpansiveness gives $0\le B_k(x)-B_k(0)\le x$ for every real $x$.
+Each $B_k$ is nondecreasing and 1-Lipschitz, because each whole-word
+terminal minimum has these properties and a finite maximum preserves them.
+Thus $\widetilde h(x)=\sup_{k\ge0}(B_k(x)-kp_X)$ is finite,
+nondecreasing and 1-Lipschitz. Set $h=\widetilde h-\widetilde h(0)$.
+Splitting at the first pair proves
+$g_e(x)+h(f_e(x))\le p_X+h(x)$ for both signs, including $k=0$ in the
+supremum. This does not presume that a supremum is attained.
+
+At a general square input $(0,x,y)$, X-plus has the same gain $-t/3$
+and an active output at most $f_+(x)$. For X-minus,
+$u=\min(x,y-r)\le\min(x,1-r)$; its gain is at most $g_-(x)$ and its
+active output is at most $f_-(x)$. These follow from (208.3), retaining
+its normalization loss. Monotonicity of $h$ gives the claimed full-square
+inequality for both signs, regardless of the parked coordinate.
+
+In global coordinates $(x,y)$, (207.1) gives exactly
+
+$$
+\begin{aligned}
+Y_+:\quad &x'=\max(x,a),\quad y'=\max(0,\min(y+b,x-a)),
+&&g=-b/3-(a-x)_+,\\
+Y_-:\quad &(x',y')=(1,0),
+&&g=(1-b)/3+\min(y-(1-b),x-1-a).
+\end{aligned}
+$$
+
+The Lipschitz estimates
+$h(\max(x,a))-h(x)\le(a-x)_+$ and $h(1)-h(x)\le1-x$
+prove (210.3), without discarding any tie. All are full conditional-row
+identities, so no step restarts Bob. $\square$
+
+From $C$, $k$ Y-pluses give $(0,1,s_k)$ with gain $-kb/3$; the next
+Y-minus has gain $-b/3+d_k$ and returns to $C$. After $k=N$ the numerator
+$d_k$ is constant. A positive quotient decreases as $k+1$ grows; a
+nonpositive quotient is dominated by the pure-plus slope $-b/3$.
+Bounded initial and terminal incomplete renewal pieces prove precisely
+(210.1)'s pure-Y optimum, with actual periodic attainment. This recovers
+the one-orientation formula of §207.3 rather than assuming a mixed formula.
+
+Each critical matrix has diagonal sum zero, as does $R$. For a finite
+initial row, the three constant Bob-vertex paths bound the score of every
+critical word by the average initial coordinate, independently of length.
+Consequently all attained pair slopes and every actual graph cycle mean
+are nonpositive. Also $p_X\ge-t/3>-1/3$ and $p_Y\ge-b/3$, by pure
+plus words. Thus $-1/3<p\le0$ and $c\ge0$. These diagonal paths give
+the needed cap even when a large toll makes another assignment cheaper.
+
