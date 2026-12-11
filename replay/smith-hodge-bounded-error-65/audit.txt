@@ -1,0 +1,254 @@
+INDEPENDENT SCOPED REVIEW — 12 December 2026
+Verdict: APPROVE as an ordinary mathematical proof candidate.
+
+Reviewed proof:
+/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smith-hodge-bounded-error/proof.txt
+SHA-256 e7ac2e1ce11fb3623047d85a17e773bca3349dd4e1648db6370c5efcc1e0bb68
+Accepted Theory pin: 108d29641ac1d238cd89029acfcb62ea00e6d085.
+
+I found no blocking mathematical, quantifier, physical-query, or certificate
+defect. For every prime p, k>=2, nonzero delta in p(Z/p^k), and
+v_p(delta)<j<=k, the candidate proves worst-fixed-world error at least
+1/90 for every private randomized policy with an almost-sure additional
+hard cap nine on each legal world of any prescribed original unanimous
+nonconserved 48-prefix. The SAME ninety complete worlds give the bound
+under both exactly-four and at-most-four static substitutions. The bound
+transfers to the stated actual coefficient-Bockstein output and the entire
+ambient modular Hodge response. It also transfers to absolute zero testing
+when the known baseline gain is 0 or -delta modulo p^j.
+
+This is a context-informed independent review: I read the candidate,
+accepted sources and antecedent review, then implemented a new checker
+without importing or executing the author's functions inside that checker.
+The separate author replay was also rerun. This is not blind or model-diverse
+consensus. No Oracle, delegation, Lean, repository edit, worktree, or external
+post was used.
+
+1. Exact sources and provenance
+
+source-pin-validation.json records byte-for-byte comparisons using exact
+local Git object reads at the accepted pin, with lazy fetch disabled. Both
+manuscripts and the published prior proof/audit match the supplied snapshots:
+
+  main volume: 361960 bytes, SHA-256
+  474937a9343222180168a826ffcc479e86db0c1050de3de7e0723675a7a30717
+  continuation: 309462 bytes, SHA-256
+  5f5bb5ddfad7991a1a16fde6fb14ba6f318c7439edd79db64f496cc4a0c90aa4
+  prior proof: 28332 bytes, SHA-256
+  ad7a1b1fefb997c5c2f33ddc8d3aa9f431bc9e3afc8bfb04309b872fb42c66ed
+  prior audit: 19722 bytes, SHA-256
+  1f4748561c5624e613cc1cf0c09096127e1e7c58e5d5cfadb346b4e21cc6459c
+
+The optional earlier bounded-error note also matches its separate original
+file. All six candidate-manifest artifact hashes and lengths agree. The
+shared checkout had advanced to 432baf5b31db3e2966de0128c4427d8cc401b53a;
+the review uses the requested exact accepted objects, not that moving head.
+
+The geometry, gain, fibre normalization, integral attachment, actual
+connecting map and Hodge inverse are accepted antecedents, particularly
+main-volume physical model, sections 15 and 30.2, and continuation sections
+54, 55, 61 and 63. Their Omega Institute / CC-BY-4.0 attribution is retained.
+The ninety-world recipe, physical received-word loss DAG and quantitative
+1/90 bound are the proposed new contribution. The earlier 1/2390 and
+1/4146 note was explicitly outside the accepted sections 63–64 append.
+
+2. Original prefix, full fibre, and integral lifts
+
+I independently constructed named source vertices and internally private
+paths on rows (ab,ac,cb,ad,db), with upper U,P and lower L,Q lengths
+(4,5,4,5), and lower-to-upper verticals at a,b,c,d. This gives exactly
+78 vertices and 94 physical edges. Every path segment is a distinct query.
+The reconstructed ordered prefix starts with all twenty first path reads,
+then uses ULQUPQ on each row, omitting the third U_ab and Q_ab occurrences.
+Its 48 edge indices, saved in independent-result.json, exactly reproduce
+the candidate's prefix. Counts are (2,2,2,2) on ab, (3,2,2,3) on each other
+row, with no vertical read and 46 unread mask edges.
+
+The original equations follow directly from physical vertex incidence:
+T=U+P+L+Q, DT=0, V=-D(U+P), H=sum_rows(U+Q). Decreasing reported U_ab
+by delta makes a known conserved comparison b. Subtracting b gives the
+normalized prefix delta on the two U_ab samples and zero elsewhere.
+No unknown total, current identity, or target is supplied by this step.
+
+For completeness, the original 6d-current fibre is valid over every
+Z/d, including nonunits. A changed path costs its full sample multiplicity,
+at least two, so at most two paths can change. Their error incidences sum
+to delta D_ab. One changed path must lie on ab with coefficient delta.
+Two changes on one row must both be on ab and sum to delta. Two distinct
+changed rows cannot include ab: an exterior endpoint would force a nonzero
+error to vanish. Otherwise adjoining ab gives a triangle, since any leaf
+forces its incident error to zero with coefficient +1 or -1. The only
+triangles are (ab,ac,cb) and (ab,ad,db). Each detour error equals delta;
+the budget permits only P or L on each detour row. Thus the exhaustive
+list has 4+6(d-2)+8=6d distinct currents. This uses no division.
+
+For an integral lift choose integer x,y representing T_ac,T_ad, put
+T=(-x-y,x,x,y,y), lift U,P,L, then set Q=T-U-P-L and V=-D(U+P) over Z.
+This proves existence for every residue candidate and for b. Translation
+of the entire prior by any such b preserves discrepancies and physical
+queries and shifts every target by H(b).
+
+The independent checker also enumerates all one- and two-path discrepancy
+supports directly from D epsilon=delta D_ab in eight prime-power cases.
+It verifies equality with the entire stated 6d list, not just cardinality,
+and verifies an integral lift and its gain for every enumerated current.
+The resulting fibre sizes are 24,48,48,96,54,54,162,150. These finite
+checks corroborate the preceding universal argument.
+
+3. Ninety complete worlds and independently computed labels
+
+I reconstructed all ten antecedent integer currents using original edge
+incidence, and computed H directly from their U,Q path coefficients.
+The resulting gain coefficients are (0,1,1,0,1,1,1,1,1,1), independently
+of the certificate's pair labels and the author's LABELS constant.
+The six selected shapes Z,A,B,E,Cc_PP,Cd_PP have coefficients
+(0,1,1,0,1,1), prefix costs (2,2,2,2,4,4), and the stated forced
+verticals: only B,E have (Va,Vb)=(1,-1).
+
+Independent expansion of every listed flip-path pair gives shape counts
+(66,3,6,13,1,1), exactly 90 distinct complete integer received words.
+There are 79 gain-zero worlds and 11 gain-one worlds before scaling.
+All words impose the prescribed prefix, use only the two specified fresh
+flips for the first four shapes, and are honest on every other mask edge.
+All off-mask input and received coordinates are identically zero. This
+specifies the entire ambient word without needing its numerical size.
+
+Every integer received/honest difference has support exactly four and
+each nonzero coefficient is +1 or -1 before multiplication by delta.
+Every fresh column has values {0,1}, {-1,0}, or a singleton. Therefore
+multiplication by any nonzero delta preserves every required discrepancy
+and every local two-letter distinction, even when delta=-delta. The full
+words remain distinct. After addition of an arbitrary integral lift of b,
+the discrepancies still have support exactly four. These are complete
+static input/word pairs fixed without reference to policy or seed.
+
+The targets become H(b) and H(b)+delta modulo p^j. They differ precisely
+when j>v_p(delta). There is no division by delta, reduction of this
+distinction modulo p, or inference of universality from the fixtures.
+The original supported CSS labels are all equal, since their increments
+are p^(k-1)delta[u]=0. Thus this gain/Bockstein bound does not improperly
+use different supported CSS labels. For an absolute zero test, the two
+target values differ as Boolean labels only at baseline 0 or -delta;
+the candidate correctly restricts that assertion.
+
+4. Exact physical DAG and convergence of its witnesses
+
+Author replay: PASS; exit 0; output equals verification.json as parsed
+JSON; elapsed 1.203 seconds; peak child RSS 113393664 bytes on macOS.
+Evidence: author-replay-output.json and author-replay-metrics.json.
+
+My independent_check.py uses complete 94-coordinate integer received
+vectors and explicit sets of world IDs. It imports no author checker,
+search implementation, solver, or stored winning/losing flags. It reads
+the compressed certificate only as proposed witnesses to be checked.
+
+The compressed certificate hash is
+ceab804636a9e42423b87a0c0581460ffcabefd7e558f1d2167440224d23c142.
+I verified all 25629 nodes, 268639 query edges, 9330 different-label
+pair leaves, and 182791 adjacent transpositions. Horizon counts 0..9 are
+(9330,6938,4568,2644,1326,563,196,53,10,1). Every retained node is reachable.
+
+For each nonleaf I independently computed the exact set of nonconstant
+queries among ALL 46 original unread mask coordinates and checked exact
+coverage, without duplicates. Among the antecedent 34 varying coordinates,
+only 24 vary on this prior; the other 22 unread mask coordinates are
+constant here. Off-mask coordinates are also constant. Each branch reply
+uses its actual local integer letter and restricts the complete received
+worlds exactly, rather than restricting honest-current predictions or
+tracking an inferred error budget.
+
+All 18 allowed adjacent-swap generators were reconstructed from physical
+edge ownership. Both exchanged edges are fresh consecutive segments on
+the SAME original path; prefix coordinates and all other edges stay fixed.
+For every generator and every one of the ninety worlds, swapping the
+actual full vector gives another listed world, preserves input shape and
+gain, is a bijection, and is an involution. Thus the action is a legitimate
+exchange of corruption positions on a path with constant honest values,
+not a row permutation or total-read oracle. Single-use verticals are not
+permuted. Every recorded swap composition is checked in its written order.
+
+Every edge reaches exactly its stated child set after this permutation,
+has horizon h-1, and has strictly fewer worlds. There are 135580 edges
+with a nonempty swap sequence; the longest sequence has length two.
+The root has horizon nine and all ninety worlds. Hence there are no
+cycles or nonterminating normalization steps, and every branch converges
+to a checked h=0 pair with genuinely different independently computed
+gains. Root physical replies/child sizes/swaps are retained in the result.
+
+The induction is sound: a constant query can be hard-coded and removed
+from a purported successful policy. A stop on a mixed-label set fails
+already. Otherwise its first separating query has a certified reply whose
+restricted world set, transported by the inverse physical permutation,
+is losing at the remaining horizon. All separating queries are covered.
+Allowing any unread physical coordinate at each abstract node is sufficient;
+previously read coordinates are constant on a consistent world set and
+cannot supply extra information. The checked base pair excludes every
+zero-read output. Thus every deterministic policy of at most nine reads
+errs on at least one member of this fixed prior.
+
+Independent replay: PASS; final elapsed 3.210 seconds; peak RSS
+165003264 bytes (about 157.4 MiB). It also checks all 720 complete modular
+words in the eight fixtures, plus the full-fibre and lift checks above.
+No expanded DAG, cache, build product, or search intermediate was written.
+
+5. Private randomness and fixed-world quantifiers
+
+For a private policy satisfying the cap almost surely separately on every
+legal fixed world, intersect ONLY the ninety cap events. Their intersection
+has probability one. On each seed there the policy, including any output
+randomization in the seed, is a deterministic tree of cap nine on all
+ninety already fixed words. The certificate gives sum_w error(seed,w)>=1.
+Integrating this finite sum yields sum_w Pr(error on w)>=1, so the uniform
+prior average is at least 1/90 and some fixed world's risk is at least
+1/90. No probability-one correctness intersection is assumed. No word is
+selected or padded after seeing a seed. An exceptional null set depending
+on the world causes no problem because there are only ninety worlds.
+
+6. Actual coefficient-Bockstein and injective Hodge consumer
+
+At the accepted pin the original integer complex has H1(X;Z)=Z/p^k[u],
+with [u] of exact order p^k, and an original triangle chain F satisfies
+B2 F=p^k u. The actual coefficient connecting map sends [F mod p^j]
+to p^(k-j)[u], of exact order p^j. Therefore its specified multiple
+p^(k-j)H(z)[u] has exactly the same equality relation as H(z) mod p^j.
+This verifies transfer to that target, retaining the original supported
+inclusion p^(k-1)H(z)[u] as a separate antecedent.
+
+For the finite ambient integer matrix Delta1=B1^T B1+B2 B2^T, set
+C=p Delta1 and G=sum_{s=0}^{k-1}(-C)^s. Multiplication on either side
+by I+C gives I-(-C)^k, which is I modulo p^k. Thus A_p=I+p Delta1
+is invertible on the ENTIRE ambient module, including off-mask outputs.
+The independent checker also verifies the corresponding integer polynomial
+coefficient identity in bounded cases; the displayed telescoping proof
+works for every size and every integer Delta1.
+
+A correct full response A_p i(z) determines i(z) by G and then H(z)
+modulo p^j without another query. Consequently postprocessed gain error
+is at most full-response error on each fixed world, and the same 1/90
+prior-average and worst-fixed-world lower bound follows. The original
+oracle still reads substituted input coordinates; it never supplies
+transformed response coordinates. On cycles, A_p x-x=B2(p B2^T x)
+is consistent with the accepted same-complex attachment, though injectivity
+alone is enough for this probabilistic transfer.
+
+7. Scope and evidence retention
+
+Approval is for the stated lower bound, not an exact minimax value or a
+matching randomized strategy. The accepted ten-query gain zero-error upper
+bound and eleven-query full-current/full-response zero-error cap retain
+their original scopes. Unit syndromes, arbitrary prefixes, other error
+budgets, expected query bounds, general zero testing outside the two
+specified baselines, quantum recovery and real heat acquisition are not
+settled. The universal proof uses accepted B1/B2/F antecedents; no numerical
+full ambient B2/F reconstruction, Lean/kernel verification, frozen coverage,
+official acceptance or literature-wide priority is asserted here.
+
+All new durable evidence is confined to this absolute audit directory,
+with the required result envelope/sentinel in the runner's attempt directory.
+The sibling proof/certificate and repository were read only. No worktree
+was created. Both checker processes have exited; no temporary expanded DAG,
+download, build, cache, or other disposable artifact remains to clean up.
+The retained independent checker and its JSON result are essential audit
+evidence. Reproduce from any directory with:
+
+python3 -I -B /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smith-hodge-bounded-error-audit/independent_check.py

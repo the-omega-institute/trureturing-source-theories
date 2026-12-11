@@ -1,0 +1,5 @@
+source_id = "shared-edge-theta-smith-readouts-continuation-ii"
+path = "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_II.md"
+atomizer = "generic-v1"
+genre_registry_check = "no-registry"
+unregistered_genres = []

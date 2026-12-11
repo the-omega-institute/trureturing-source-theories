@@ -1,0 +1,608 @@
+{
+  "author_checker_imported": false,
+  "bounded_complete_fibre_checks": [
+    {
+      "complete_fibre_size": 24,
+      "delta": 2,
+      "exact_four_words": 90,
+      "full_list_and_every_integral_lift_checked": true,
+      "k": 2,
+      "p": 2
+    },
+    {
+      "complete_fibre_size": 48,
+      "delta": 2,
+      "exact_four_words": 90,
+      "full_list_and_every_integral_lift_checked": true,
+      "k": 3,
+      "p": 2
+    },
+    {
+      "complete_fibre_size": 48,
+      "delta": 4,
+      "exact_four_words": 90,
+      "full_list_and_every_integral_lift_checked": true,
+      "k": 3,
+      "p": 2
+    },
+    {
+      "complete_fibre_size": 96,
+      "delta": 8,
+      "exact_four_words": 90,
+      "full_list_and_every_integral_lift_checked": true,
+      "k": 4,
+      "p": 2
+    },
+    {
+      "complete_fibre_size": 54,
+      "delta": 3,
+      "exact_four_words": 90,
+      "full_list_and_every_integral_lift_checked": true,
+      "k": 2,
+      "p": 3
+    },
+    {
+      "complete_fibre_size": 54,
+      "delta": 6,
+      "exact_four_words": 90,
+      "full_list_and_every_integral_lift_checked": true,
+      "k": 2,
+      "p": 3
+    },
+    {
+      "complete_fibre_size": 162,
+      "delta": 9,
+      "exact_four_words": 90,
+      "full_list_and_every_integral_lift_checked": true,
+      "k": 3,
+      "p": 3
+    },
+    {
+      "complete_fibre_size": 150,
+      "delta": 5,
+      "exact_four_words": 90,
+      "full_list_and_every_integral_lift_checked": true,
+      "k": 2,
+      "p": 5
+    }
+  ],
+  "dag": {
+    "adjacent_transpositions": 182791,
+    "all_available_physical_columns_covered": true,
+    "all_nodes_reachable": true,
+    "edges": 268639,
+    "horizon_counts": {
+      "0": 9330,
+      "1": 6938,
+      "2": 4568,
+      "3": 2644,
+      "4": 1326,
+      "5": 563,
+      "6": 196,
+      "7": 53,
+      "8": 10,
+      "9": 1
+    },
+    "max_swaps_on_one_edge": 2,
+    "nodes": 25629,
+    "nonidentity_edges": 135580,
+    "pair_leaves": 9330,
+    "physical_swap_generators": {
+      "0": [
+        2,
+        3
+      ],
+      "2": [
+        6,
+        7
+      ],
+      "3": [
+        7,
+        8
+      ],
+      "5": [
+        11,
+        12
+      ],
+      "7": [
+        15,
+        16
+      ],
+      "8": [
+        16,
+        17
+      ],
+      "10": [
+        24,
+        25
+      ],
+      "11": [
+        25,
+        26
+      ],
+      "13": [
+        29,
+        30
+      ],
+      "15": [
+        42,
+        43
+      ],
+      "16": [
+        43,
+        44
+      ],
+      "18": [
+        47,
+        48
+      ],
+      "20": [
+        60,
+        61
+      ],
+      "21": [
+        61,
+        62
+      ],
+      "23": [
+        65,
+        66
+      ],
+      "25": [
+        78,
+        79
+      ],
+      "26": [
+        79,
+        80
+      ],
+      "28": [
+        83,
+        84
+      ]
+    },
+    "root_queries": [
+      {
+        "adjacent_swaps": [],
+        "child_worlds": 42,
+        "integer_reply": 1,
+        "physical_edge": 2
+      },
+      {
+        "adjacent_swaps": [
+          [
+            2,
+            3
+          ]
+        ],
+        "child_worlds": 42,
+        "integer_reply": 1,
+        "physical_edge": 3
+      },
+      {
+        "adjacent_swaps": [],
+        "child_worlds": 87,
+        "integer_reply": 0,
+        "physical_edge": 6
+      },
+      {
+        "adjacent_swaps": [
+          [
+            6,
+            7
+          ]
+        ],
+        "child_worlds": 87,
+        "integer_reply": 0,
+        "physical_edge": 7
+      },
+      {
+        "adjacent_swaps": [
+          [
+            7,
+            8
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "child_worlds": 87,
+        "integer_reply": 0,
+        "physical_edge": 8
+      },
+      {
+        "adjacent_swaps": [],
+        "child_worlds": 82,
+        "integer_reply": 0,
+        "physical_edge": 11
+      },
+      {
+        "adjacent_swaps": [
+          [
+            11,
+            12
+          ]
+        ],
+        "child_worlds": 82,
+        "integer_reply": 0,
+        "physical_edge": 12
+      },
+      {
+        "adjacent_swaps": [],
+        "child_worlds": 81,
+        "integer_reply": 0,
+        "physical_edge": 15
+      },
+      {
+        "adjacent_swaps": [
+          [
+            15,
+            16
+          ]
+        ],
+        "child_worlds": 81,
+        "integer_reply": 0,
+        "physical_edge": 16
+      },
+      {
+        "adjacent_swaps": [
+          [
+            16,
+            17
+          ],
+          [
+            15,
+            16
+          ]
+        ],
+        "child_worlds": 81,
+        "integer_reply": 0,
+        "physical_edge": 17
+      },
+      {
+        "adjacent_swaps": [],
+        "child_worlds": 82,
+        "integer_reply": 0,
+        "physical_edge": 24
+      },
+      {
+        "adjacent_swaps": [
+          [
+            24,
+            25
+          ]
+        ],
+        "child_worlds": 82,
+        "integer_reply": 0,
+        "physical_edge": 25
+      },
+      {
+        "adjacent_swaps": [
+          [
+            25,
+            26
+          ],
+          [
+            24,
+            25
+          ]
+        ],
+        "child_worlds": 82,
+        "integer_reply": 0,
+        "physical_edge": 26
+      },
+      {
+        "adjacent_swaps": [],
+        "child_worlds": 82,
+        "integer_reply": 0,
+        "physical_edge": 42
+      },
+      {
+        "adjacent_swaps": [
+          [
+            42,
+            43
+          ]
+        ],
+        "child_worlds": 82,
+        "integer_reply": 0,
+        "physical_edge": 43
+      },
+      {
+        "adjacent_swaps": [
+          [
+            43,
+            44
+          ],
+          [
+            42,
+            43
+          ]
+        ],
+        "child_worlds": 82,
+        "integer_reply": 0,
+        "physical_edge": 44
+      },
+      {
+        "adjacent_swaps": [],
+        "child_worlds": 82,
+        "integer_reply": 0,
+        "physical_edge": 60
+      },
+      {
+        "adjacent_swaps": [
+          [
+            60,
+            61
+          ]
+        ],
+        "child_worlds": 82,
+        "integer_reply": 0,
+        "physical_edge": 61
+      },
+      {
+        "adjacent_swaps": [
+          [
+            61,
+            62
+          ],
+          [
+            60,
+            61
+          ]
+        ],
+        "child_worlds": 82,
+        "integer_reply": 0,
+        "physical_edge": 62
+      },
+      {
+        "adjacent_swaps": [],
+        "child_worlds": 82,
+        "integer_reply": 0,
+        "physical_edge": 78
+      },
+      {
+        "adjacent_swaps": [
+          [
+            78,
+            79
+          ]
+        ],
+        "child_worlds": 82,
+        "integer_reply": 0,
+        "physical_edge": 79
+      },
+      {
+        "adjacent_swaps": [
+          [
+            79,
+            80
+          ],
+          [
+            78,
+            79
+          ]
+        ],
+        "child_worlds": 82,
+        "integer_reply": 0,
+        "physical_edge": 80
+      },
+      {
+        "adjacent_swaps": [],
+        "child_worlds": 79,
+        "integer_reply": 0,
+        "physical_edge": 90
+      },
+      {
+        "adjacent_swaps": [],
+        "child_worlds": 79,
+        "integer_reply": 0,
+        "physical_edge": 91
+      }
+    ],
+    "strict_horizon_and_world_count_descent": true
+  },
+  "elapsed_seconds": 3.210052792,
+  "geometry": {
+    "edges": 94,
+    "fresh_edges": 46,
+    "prefix": [
+      0,
+      4,
+      9,
+      13,
+      18,
+      22,
+      27,
+      31,
+      36,
+      40,
+      45,
+      49,
+      54,
+      58,
+      63,
+      67,
+      72,
+      76,
+      81,
+      85,
+      1,
+      10,
+      14,
+      5,
+      19,
+      28,
+      32,
+      20,
+      23,
+      33,
+      37,
+      46,
+      50,
+      38,
+      41,
+      51,
+      55,
+      64,
+      68,
+      56,
+      59,
+      69,
+      73,
+      82,
+      86,
+      74,
+      77,
+      87
+    ],
+    "prior_varying_edges": [
+      2,
+      3,
+      6,
+      7,
+      8,
+      11,
+      12,
+      15,
+      16,
+      17,
+      24,
+      25,
+      26,
+      42,
+      43,
+      44,
+      60,
+      61,
+      62,
+      78,
+      79,
+      80,
+      90,
+      91
+    ],
+    "ten_shape_varying_edges": 34,
+    "vertices": 78
+  },
+  "hodge_inverse_polynomial_checks": [
+    {
+      "k": 2,
+      "p": 2,
+      "product_polynomial": [
+        1,
+        0,
+        -4
+      ]
+    },
+    {
+      "k": 4,
+      "p": 2,
+      "product_polynomial": [
+        1,
+        0,
+        0,
+        0,
+        -16
+      ]
+    },
+    {
+      "k": 3,
+      "p": 3,
+      "product_polynomial": [
+        1,
+        0,
+        0,
+        27
+      ]
+    },
+    {
+      "k": 2,
+      "p": 5,
+      "product_polynomial": [
+        1,
+        0,
+        -25
+      ]
+    }
+  ],
+  "limitations": "Fixtures corroborate the universal symbolic proof; ambient B2/F not numerically reconstructed; no Lean/kernel or exact minimax value claim.",
+  "maxrss_bytes_macos": 165003264,
+  "risk_lower_bound": {
+    "denominator": 90,
+    "numerator": 1
+  },
+  "status": "PASS",
+  "theory_commit": "108d29641ac1d238cd89029acfcb62ea00e6d085",
+  "worlds": {
+    "count": 90,
+    "every_nonzero_integer_discrepancy_is_unit_sign": true,
+    "gain_coefficients_recomputed": [
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "gain_counts": {
+      "0": 79,
+      "1": 11
+    },
+    "integer_discrepancies_per_word": 4,
+    "off_mask_received_and_honest_values": "identically zero",
+    "recipe_term_counts": {
+      "0": [
+        1,
+        6,
+        4,
+        6,
+        6,
+        6,
+        6,
+        1,
+        3,
+        9,
+        3,
+        3,
+        9,
+        3
+      ],
+      "1": [
+        3
+      ],
+      "2": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "3": [
+        2,
+        2,
+        3,
+        3,
+        3
+      ],
+      "4": [
+        1
+      ],
+      "7": [
+        1
+      ]
+    },
+    "shape_counts": {
+      "0": 66,
+      "1": 3,
+      "2": 6,
+      "3": 13,
+      "4": 1,
+      "7": 1
+    }
+  }
+}

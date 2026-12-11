@@ -1,0 +1,71 @@
+{
+  "attribution": "The Omega Institute / CC-BY-4.0; original sibling proof and supplied independent audit retain authorship.",
+  "preparation_theory_pin": "432baf5b31db3e2966de0128c4427d8cc401b53a",
+  "approved_proof_and_audit_pin": "108d29641ac1d238cd89029acfcb62ea00e6d085",
+  "proof_origin": "smith-hodge-bounded-error/proof.txt",
+  "audit_origin": "smith-hodge-bounded-error-audit/audit.txt",
+  "independent_program_origin": "smith-hodge-bounded-error-audit/independent_check.py",
+  "byte_identical_originals": [
+    "proof.txt",
+    "audit.txt",
+    "independent-original.py",
+    "expected-independent.json",
+    "worlds.json",
+    "certificate.json.gz"
+  ],
+  "files": {
+    "audit.txt": {
+      "bytes": 14920,
+      "sha256": "467d3b367e8578e8a6f91c8f62c97ab531662a20e63131959a76e5b50b40c75f"
+    },
+    "certificate.json.gz": {
+      "bytes": 805764,
+      "sha256": "ceab804636a9e42423b87a0c0581460ffcabefd7e558f1d2167440224d23c142"
+    },
+    "expected-independent.json": {
+      "bytes": 10007,
+      "sha256": "e86ff3aa0f5088b2e3e2f0a6d38fea8a8c165f0e78732dbad80c98f52baa920a"
+    },
+    "independent-original.py": {
+      "bytes": 18070,
+      "sha256": "05bcdf07c436b08632d4eb18394d939cc4ddbdcd656550ad6337b9d68d31d199"
+    },
+    "proof.txt": {
+      "bytes": 15633,
+      "sha256": "e7ac2e1ce11fb3623047d85a17e773bca3349dd4e1648db6370c5efcc1e0bb68"
+    },
+    "replay.py": {
+      "bytes": 1699,
+      "sha256": "b47fdbcd13e9f84e800e7f052818e4958e4730d05ff344b5084c391ece60ab38"
+    },
+    "source-receipt.json": {
+      "bytes": 7737,
+      "sha256": "8299f54d035658d8b28be4150bc9b426fa3e353c77ef95ea4fca1cf615f56e5b"
+    },
+    "worlds.json": {
+      "bytes": 9086,
+      "sha256": "f0f79f5cf0808b1f2cfc56dd0ae43337d47f11d538eacf1e43d75d3cbc3673e1"
+    }
+  },
+  "portable_command": "python3 -I -B replay.py (use absolute script path outside this packet)",
+  "adapter": {
+    "file": "replay.py",
+    "program": "independent-original.py",
+    "exact_original_line": "SOURCE = AUDIT.parent / 'smith-hodge-bounded-error'",
+    "runtime_replacement": "SOURCE = AUDIT",
+    "occurrences": 1,
+    "mathematical_changes": 0,
+    "original_pin_in_program_output_retained": true,
+    "comparison": "All JSON mathematical fields equal expected-independent.json; only elapsed_seconds and maxrss_bytes_macos vary."
+  },
+  "source_verification": "Exact pinned object, metadata, parent CAS and source-span checks were performed during preparation; the portable mathematical replay does not read a checkout or reauthenticate sources.",
+  "resources": {
+    "standard_library_only": true,
+    "solver": false,
+    "network": false,
+    "writes": false,
+    "expanded_certificate": "memory only",
+    "optional_machinery": false
+  },
+  "review_scope": "Original independent audit APPROVE as ordinary proof candidate. This rendering and path adapter have no additional independent review. Owner publication decision pending."
+}
