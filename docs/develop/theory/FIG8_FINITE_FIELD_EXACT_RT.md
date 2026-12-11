@@ -96,3 +96,8 @@ The graph is planar. The result is a finite tensor-network entropy theorem, not 
 
 The connected-region perfect-tensor theorem of Pastawski–Yoshida–Harlow–Preskill (HaPPY, arXiv:1503.06237, https://arxiv.org/abs/1503.06237) does not cover the disconnected regions and positive-curvature central vertex used here. Cui–Mizera–Susskind (arXiv:1508.04644, https://arxiv.org/abs/1508.04644) establish max-flow/max-cut and maximal-entropy statements for a designated bipartition, not one fixed AME assignment simultaneously saturating all cuts. Random-stabilizer results of Apel–Kohler–Cubitt (arXiv:2105.12067, https://arxiv.org/abs/2105.12067) imply nonconstructive large-bond-dimension simultaneous exactness, but do not give this explicit q=9 witness. Bao–Cheng–Hernandez-Cuenca–Su (arXiv:2002.05317, https://arxiv.org/abs/2002.05317) formulate a broader AME/GHZ hypergraph prescription whose universal exactness remains conjectural and whose worked graphs differ from this five-tensor figure-eight. These references delimit provenance; they are not being claimed as formal prerequisites.
 
+
+
+## Reproducing the finite certificate
+
+Download the linked source and run `python3 verify_fig8_f9_exact_rt.py`. At the stated F₉ witness, the program checks independence of all sets of one, two and three rows and tests all 70 four-row minors. It finds exactly two zero minors, AB and CD. The graph-cut argument is given in the analytic min-cut section above. [Certificate source](https://github.com/the-omega-institute/trureturing-tools/blob/1e14271f6bbf7b7ed8136a36039f760a42dd73b8/tools/scripts/agent/rt/verify_fig8_f9_exact_rt.py)
