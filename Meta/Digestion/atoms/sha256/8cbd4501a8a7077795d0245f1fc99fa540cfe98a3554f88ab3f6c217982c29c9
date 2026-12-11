@@ -1,0 +1,31 @@
+**Proposition 217.2 (Exact represented field output and closed negative thresholds).** For represented $K$ parameters in either domain of Theorem 217.1, domain membership, the exact two rational coefficients of V and comparison with every represented $z\in K$ terminate. Writing $v=v_0+v_1s$, $t=t_0+t_1s$ and $r=r_0+r_1s$ for coefficient representations (not the earlier center notation), the outputs are
+
+$$
+\begin{aligned}
+\mathcal N:\quad &(V_0,V_1)=((1/23-v_0)/46,-v_1/46),
+&V\ge z&\ \Longleftrightarrow\ 1/23-v\ge46z,\\
+\mathcal S:\quad &(V_0,V_1)=((t_0-r_0-1/3)/6,(t_1-r_1)/6),
+&V\ge z&\ \Longleftrightarrow\ t-r-1/3\ge6z.
+\end{aligned}
+\tag{217.20}
+$$
+
+Reversing BOTH displayed comparison symbols gives the closed tests for $V\le z$. Equality is included, including at negative z and at closed domain boundaries. These are exact negative values and genuine arbitrary represented threshold tests ON THESE TWO DOMAINS; they do not extend the all-toll cap algorithm of Proposition 216.2 to arbitrary negative thresholds elsewhere.
+
+Proof. Rational-pair arithmetic and exact positive-embedding order decide all domain inequalities, (217.20) and its reversed comparisons. The positive factors 46 and 6 preserve order, and Theorem 217.1 supplies the exact value. No search for a limiting trajectory is involved. The domains contain genuinely irrational payoffs and values. At $(t,r,b)=(t_c,r_c,18/23)$ choose $v=1/20+(s-1)/10000$. It lies in $\mathcal N$ and gives
+
+$$
+V=-1477/10580000-s/460000<0.
+\tag{217.21}
+$$
+
+An interior point of $\mathcal S$ has ALL FOUR parameters irrational:
+
+$$
+t=2/3-(s-1)/1000,\quad r=s/3,\quad b=3/4+(s-1)/1000,\quad v=2/3+(s-1)/1000,
+\qquad V=(1003/18000)(1-s)<0.
+\tag{217.22}
+$$
+
+Exact field order verifies these strict inclusions and equalities. Thus rational-angle finiteness and rational payoff scaling are not hypotheses of the theorem; its uniform real-domain proof applies even though exploratory work began with rational-angle reductions. The real-domain identity does not posit an algorithm for arbitrary exact-real representations. $\square$
+

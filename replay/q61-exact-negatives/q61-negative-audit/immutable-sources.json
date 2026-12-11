@@ -1,0 +1,22 @@
+[
+  {
+    "git_spec": "18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5:docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md",
+    "bytes": 374282,
+    "sha256": "70ea8b7ef25bdcb8397f6a369b430d0ef380583718a09582b3857ba3666f91e9"
+  },
+  {
+    "git_spec": "18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5:docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_IV.md",
+    "bytes": 320725,
+    "sha256": "f86cb5c9fb1a7b2188d387e5b2709f48b43d05c4881bdafc48f659e8d830e194"
+  },
+  {
+    "git_spec": "18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5:docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_V.md",
+    "bytes": 162147,
+    "sha256": "192e15c023052320b60d27f7bc501694f4ac5cfe56600fe51b89a6fa1b4d2031"
+  },
+  {
+    "git_spec": "18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5:replay/q61-206/arxiv-v1.html",
+    "bytes": 676204,
+    "sha256": "584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543"
+  }
+]

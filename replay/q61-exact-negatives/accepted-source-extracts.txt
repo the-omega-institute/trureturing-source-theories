@@ -1,0 +1,180 @@
+e0db3410cc04388b8cc6a4e60d441ad438227eac:docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_V.md
+1944: ### 214.2. A whole-word upper certificate and physical duration reductions
+1945: 
+1946: Proof of Theorem 214.1. Put $\lambda=2V=6/23-b/3$ and let $A_e=M_e\otimes R$ be the literal min-plus product for each critical pair $[e]=eR$. The portable replay directory [q61-affine-optimum](../../../replay/q61-affine-optimum/) contains two finite certificates obtained independently: the author's embedded rational affine columns and paths in [author_replay.py](../../../replay/q61-affine-optimum/author_replay.py) for $\mathcal B$, and the coordinator's [affine_certificate.json](../../../replay/q61-affine-optimum/affine_certificate.json) for $\mathcal E$ and its center subbox. Each has 33 columns $c_j$, including the zero column. Every coordinate is a rational affine form in the order $(1,t,r,b,v)$.
+1947: 
+1948: For EACH column j and EACH critical label e, ONE dominator $D_e(j)$ is chosen before considering the three input coordinates. For each input coordinate i, its stored pair $(k,l)$ is an actual Bob path $i\to k\to l$, satisfying
+1949: 
+1950: $$
+1951: M_e(i,k)+R(k,l)+(c_j)_l\le\lambda+(c_{D_e(j)})_i.
+1952: \tag{214.9}
+1953: $$
+1954: 
+1955: These are 396 inequalities per certificate. The exhibited paths need not minimize. Since the actual pair minimizes over all nine paths, (214.9) implies $A_ec_j\le\lambda\mathbf1+c_{D_e(j)}$. Set
+1956: 
+1957: $$
+1958: \Phi(S)=\max_j\min_i(S_i+(c_j)_i).
+1959: \tag{214.10}
+1960: $$
+1961: 
+1962: The zero column and uniformly bounded columns give $\min S\le\Phi(S)\le\min S+C$, also for singular rows. Associativity of finite path minima, with the SAME incoming Bob coordinate retained, gives
+1963: 
+1964: $$
+1965: \Phi(T_{eR}(S))=\max_j\min_i(S_i+(A_ec_j)_i)\le\lambda+\Phi(S).
+1966: \tag{214.11}
+1967: $$
+1968: 
+1969: Hence every m-pair word has score at most $m\lambda+\Phi(S)$. This bounds Alice's entire outer maximum at all lengths; it uses neither forward reachable-row finiteness nor an interchange of the two players' choices.
+1970: 
+1971: The continuum checks are exact. For $f=f_0+f_tt+f_rr+f_bb+f_vv$, its minimum on $\mathcal B$ is
+1972: 
+1973: $$
+1974: f(p_0)-\frac{|f_t|+|f_r|+|f_b|+|f_v|}{16000}.
+1975: \tag{214.12}
+1976: $$
+1977: 
+1978: On $\mathcal E$, choose $b_*=18/23$ if $f_b\ge0$, otherwise $b_*=b_0+10^{-7}$; the minimum is
+1979: 
+1980: $$
+1981: f(p_0)+f_b(b_*-b_0)-10^{-7}(|f_t|+|f_r|+|f_v|).
+1982: \tag{214.13}
+1983: $$
+1984: 
+1985: Both expressions lie in K. Opposite signs in $a+bs$ are decided by exact rational square comparison; no floating-point tolerance decides an inequality. Zero identities and path ties are retained, including all boundary contacts. The larger-box replay finds 102 identically zero upper slacks and 294 strictly positive ones. The independent replay checks the coordinator certificate without importing its discovery or author code; [extended_verify.py](../../../replay/q61-affine-optimum/extended_verify.py) changes only the domain minimum (214.13) and the rate test from negative to nonpositive.
+1986: 
+1987: The original preparations and loops require physical comparisons. Every preparation U satisfies $U\le L$ and $U\otimes R\le L\otimes L$, entrywise on both domains: a preparation entry is at most $-7$, and the return's diagonal is zero. Thus a preparation-return may be replaced by LL at the SAME duration; a final unmatched preparation may be replaced by L because Alice's terminal is free. Prefix/suffix monotonicity preserves this comparison, including singular Bob starts. Conversely core words are original words, so original and core optimized scores agree at every horizon.
+1988: 
+1989: For the remaining loops, $L\le M_{X_-}\otimes R$ holds because EVERY literal $X_-$ entry exceeds $-1$ and EVERY return entry is nonnegative. The independent verifier checks all 27 paths. Exhibiting only one expensive path would not prove this lower bound on a minimum. Replace each of q loops by $[X_-]$, increasing the row and adding q physical edges. Retain the actual initial row $S'=S$ at A or $S'=T_R(S)$ at B; let $\delta\in\{0,1\}$ mark that forced initial R. Complete an unmatched final critical edge by R if needed, marking $\epsilon\in\{0,1\}$; R preserves the true minimum. The resulting pair word has
+1990: 
+1991: $$
+1992: 2m=n-\delta+q+\epsilon\ge n-1.
+1993: \tag{214.14}
+1994: $$
+1995: 
+1996: Throughout $\mathcal B$, $\lambda<0$; throughout $\mathcal E$, $\lambda\le0$. Therefore its upper bound $m\lambda+\Phi(S')$ is at most $nV+O(1)$ uniformly. This duration argument remains valid at $\lambda=0$ and includes arbitrary loop counts, preparations and odd horizons.
+1997: 
+1998: For the sharper bound on $\mathcal B$, the author's columns satisfy $\min S\le\Phi(S)\le\min S+1/3$ and $\Phi(0)=0$. Thus $\Phi(T_L(S))=\min S-1\le\Phi(S)-1$. If a core word starting at A has k pairs after hypothetically completing its final critical edge, l loops and final-completion indicator $\epsilon$, its real length is $n=2k+l-\epsilon$ and
+1999: 
+2000: $$
+2001: F(w;S)\le k\lambda-l+\Phi(S)\le(n+\epsilon)V+l(-1-V)+1/3\le nV+1/3.
+2002: \tag{214.15}
+2003: $$
+2004: 
+2005: Here $-1/6<V<0$ on the entire larger box. At B the initial R preserves minimum zero, giving $H_n\le nV+1/3-V<nV+1/2$. Empty horizons and free Alice starts obey the same bound. These numerical column/slope checks are part of the larger-box replay and are not presumed for $\mathcal E$.
+2006: 
+2007: ### 214.3. Legal 46-edge periods and every physical horizon
+2008: 
+2009: For $\mathcal B$, the author's attaining period and comparison row are
+2010: 
+2011: $$
+2012: \begin{aligned}
+2013: Q_a&=[Y_+][Y_-]^3[Y_+][Y_-]^4[Y_+][Y_-]^3[Y_+][Y_-]^4[Y_+][Y_-]^4,\\
+2014: S_a&=(0,1,9b-7-v),\qquad T_{Q_a}(S_a)=S_a+23\lambda\mathbf1.
+2015: \end{aligned}
+2016: \tag{214.16}
+2017: $$
+2018: 
+2019: There are 23 pairs, hence 46 physical edges. The replay checks all 414 predecessor comparisons at the individual physical edges and the affine eigenidentity, plus all 141 inequalities $(T_{Q_a[1:j]}S_a)_i-jV\ge-1$, $0\le j\le46$. Its complete central min-plus product is also reconstructed and its eight simple Bob cycle means checked. Thus the minimum is over ALL legal responding walks, including intermediate competitors, rather than an assigned Bob response.
+2020: 
+2021: For $\mathcal E$, the independently certified period $Q_c$ has signed pair spelling
+2022: 
+2023: $$
+2024: \texttt{---+----+---+----+---+-},\qquad
+2025: S_c=(0,1,b-v),\qquad T_{Q_c}(S_c)=S_c+23\lambda\mathbf1,
+2026: \tag{214.17}
+2027: $$
+2028: 
+2029: where each sign is the corresponding literal Y edge followed by R. The independent replay checks all 621 two-edge predecessor/intermediate competitors and the identity of every affine coefficient, throughout $\mathcal E$. Both periods have five plus and eighteen minus pairs; their total scalar gain is $5(-b/3)+18(1-b)/3=23\lambda$.
+2030: 
+2031: The eigenrows are comparison rows, requiring no fictitious preparation. An ACTUAL L from A, or RL from B, sends every stipulated Bob start to $-\mathbf1$. Both comparison rows have coordinates in $[0,1]$ on their respective domains. Monotonicity and common-additive equivariance sandwich the real row between two scalar shifts of the comparison row. Repeating the respective period therefore gives the lower rate V; at most 45 remaining physical edges have uniformly bounded cost on each compact domain. The actual eventually periodic words $LQ_a^\infty$, $RLQ_a^\infty$ or $LQ_c^\infty$, $RLQ_c^\infty$ give $nV-O(1)$ at EVERY horizon and all starts. No Bob reset occurs within the tail.
+2032: 
+2033: On $\mathcal B$, the sharper prefix inequalities following (214.16) give, after the actual prefix of length $p=1$ or 2, score at least $(n-p)V-3\ge nV-3$. For $n<p$ the empty word or initial R has score zero. Together with (214.15) this proves (214.7); together with the independent extended upper/lower bounds it proves (214.6). Dividing by n proves existence of the limiting value directly. It does not assert $H_n=nV$ or finite-horizon optimality of every period prefix. $\square$
+
+e0db3410cc04388b8cc6a4e60d441ad438227eac:docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_V.md
+2117: Proof. The [frozen left certificate](../../../replay/q61-left-contact/input-affine_certificate.json) lists 42 rational affine columns, including zero, and 168 distinct (column, critical label) records. For each record ONE dominator $D_e(j)$ works for ALL three incoming Bob indices p. Its actual two-edge paths $p\to k\to l$ satisfy
+2118: 
+2119: $$
+2120: M_e(p,k)+R(k,l)+c_j(l)\le\lambda_-+c_{D_e(j)}(p),\qquad
+2121: \lambda_-=-12/23+2b/3\le0.
+2122: \tag{215.4}
+2123: $$
+2124: 
+2125: The independent literal verifier checks all 504 inequalities over the ENTIRE slab: 376 have strictly positive minima and 128 are affine identities. For an affine slack $f=f_0+f_tt+f_rr+f_bb+f_vv$, its exact minimum is
+2126: 
+2127: $$
+2128: f(t_0,r_0,b_0,v_0)+f_b(b_{\rm ext}-b_0)-\varepsilon(|f_t|+|f_r|+|f_v|),
+2129: \tag{215.5}
+2130: $$
+2131: 
+2132: where $b_{\rm ext}=b_*-2/100000$ if $f_b\ge0$, otherwise $b_*$. This is minimization over four independent coordinates, not sampling. Every comparison uses exact rational arithmetic and squared rational comparisons in the positive embedding of $K$; strict $0<t,b<1$ separately justify the literal matrix branches.
+2133: 
+2134: For $\Phi(S)=\max_j\min_p(S_p+c_j(p))$, the zero column and compact bounded columns give $\min S\le\Phi(S)\le\min S+C$, including singular prescribed-start rows. The actual pair minimum is at most each exhibited path. Associativity with the SAME incoming Bob index therefore gives $\Phi(T_{eR}S)\le\lambda_-+\Phi(S)$ for EVERY row with finite minimum and EVERY critical label. This proves a whole-word upper bound; no restriction to discovery words or forward-reachable rows, coordinate-dependent dominators, or reset at a pair boundary is used.
+2135: 
+2136: The physical reductions retain duration: each preparation $U$ has entries $\le-7$, so $U\le L$ and $UR\le LL$; replacing preparations raises Bob's row and is legal with Alice's terminal free. This proves equality of original/core optimized scores at each horizon under the target free-terminal conventions. All 27 competing paths certify $L\le M_{X_-}R$ (an expensive exhibited path alone would not lower-bound a minimum). Replace q loops by these pairs, keep an actual initial R when starting at B, and complete a final critical edge by R. Each row minimum of R is zero, so completion preserves the true free-Bob-terminal score. The new length is $2m=n-\delta+q+\eta\ge n-1$, where $\delta,\eta\in\{0,1\}$. Since $\lambda_-\le0$, the pair bound gives $H_n\le n\lambda_-/2+O(1)$ with one global bounded error, even for arbitrarily many loops and at the contact.
+2137: 
+2138: For the lower bound take the native 23-pair word
+2139: 
+2140: $$
+2141: Q=[Y_+][Y_-]^3[Y_+][Y_-]^4[Y_+][Y_-]^3[Y_+][Y_-]^4[Y_+][Y_-]^4,
+2142: \qquad E_-=(0,1,0),
+2143: \tag{215.6}
+2144: $$
+2145: 
+2146: where EVERY bracket is its literal critical edge FOLLOWED by R. It has 46 physical edges and signed spelling `+---+----+---+----+----`. The verifier retains all predecessor/intermediate choices in the actual min-plus product and proves the affine coefficient identity
+2147: 
+2148: $$
+2149: T_Q(E_-)=E_-+23\lambda_-\mathbf1.
+2150: \tag{215.7}
+2151: $$
+2152: 
+2153: Of 621 competitor inequalities, 499 have strictly positive whole-slab minima, 118 are identities, and FOUR nonidentity slacks vanish on the closed contact face. Actual L from A or RL from B sends every prescribed/free Bob start to $-\mathbf1$. The sandwich $E_--2\mathbf1\le-\mathbf1\le E_--\mathbf1$ propagates through repeated Q by monotonicity and common-additive equivariance. At most 45 remaining physical edges have uniformly bounded costs ($|P|\le12$ is checked for all 99 entries), yielding $H_n\ge n\lambda_-/2-O(1)$ at EVERY horizon. The comparison eigenrow need not be physically prepared. This establishes the limit directly and proves (215.2). Exact field arithmetic decides domain membership and (215.3), including equality; the real-parameter identity is not an algorithm for arbitrary exact-real representations. $\square$
+
+e0db3410cc04388b8cc6a4e60d441ad438227eac:docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_V.md
+2202: ## 216. The literal eleven-edge game's all-toll natural diagonal-cap comparison
+2203: 
+2204: This append extends the cap comparison of the literal §§213–215 game to $0<t,b<1$ and all finite real tolls $r,v$. There is still exactly ONE angle per orientation: both $X$ signs use $t$, both $Y$ signs use $b$. All eleven physical Alice edges, all 99 Bob costs and duration-one clocks are retained. Zero and negative tolls extend the same displayed payoff formulas; they are not points of the strict positive chamber (213.3). No previous manuscript statement or byte is revised. The preceding small slabs keep their stated domains.
+2205: 
+2206: The external game and Question 6.1 are due to Tom Meyerovitch and Aidan Young, *Rationality and computability of the covering radius for sofic shifts*, [arXiv:2603.21449v1](https://arxiv.org/html/2603.21449v1), equation (6) and §6. Alice first chooses her WHOLE legal walk; Bob then minimizes over his WHOLE responding walk. This section proves a comparison with the designated diagonal cap, not a formula for a negative optimized value or a decision at an independently supplied negative threshold. Its independently approved [exact author proof](../../../replay/q61-natural-cap/proof.txt) and [audit](../../../replay/q61-natural-cap/audit.txt) remain available verbatim.
+2207: 
+2208: **Theorem 216.1 (All finite real tolls, closed natural diagonal cap).** In exactly the physical game specified below, for $0<t,b<1$ and finite real $r,v$, the optimized limiting value exists and is the same for all twelve independent prescribed/free choices of Alice's and Bob's starts, with both ends free. Define
+
+e0db3410cc04388b8cc6a4e60d441ad438227eac:docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_V.md
+2341: **Proposition 216.2 (Terminating exact field decision and uniformly moved cap).** At represented $\mathbb Q(\sqrt2)$ inputs, the closed comparison in (216.1) has a terminating exact algorithm. On the positive branch it outputs exact $V=0$ and the specified attaining word; on the negative branch it outputs the finite certificate (216.7)–(216.12), an upper bound rather than an asserted exact value. Adding a represented $\tau$ to EVERY physical cost moves the value to $V+\tau$ and decides the closed comparison with that moved cap $\tau$.
+2342: 
+2343: Proof. For $\theta=A+B\sqrt2$, rationality is exactly $B=0$; use the reduced denominator of $A$ to compute $\rho$, or zero when $B\ne0$. Exact signs of $A+B\sqrt2$ use rational comparisons and, when the terms have opposite signs, comparison of $A^2$ with $2B^2$. Thus equality is retained. Test $r\le\rho(t)$ and $v\le\rho(b)$. On failure take $a=\min(1/12,(r-\rho(t))/6,(v-\rho(b))/6)$. Integer doubling and bisection compute exact floors, and sorting finitely many exact phases verifies every circular gap. The proof of Theorem 216.1 guarantees that cover enumeration terminates. No polynomial period-length bound is asserted. Each length-$n$ responding walk gains exactly $n\tau$ after a uniform shift of ALL 99 entries, including $R,L$ and all preparations, so the optimized value gains $\tau$ and the negative certificate becomes $V_{\rm shifted}\le\tau-a/(3T)$. $\square$
+2344: 
+2345: An independently supplied negative threshold $z$ for the UNSHIFTED game is a different problem. Subtracting $z$ from all entries also moves the designated cap to $-z$; the proposition still compares with the moved cap, not with an arbitrary new zero level. Neither an arbitrary-negative-threshold decision, an exact negative value nor universal field membership follows.
+2346: 
+2347: **Corollary 216.3 (Native rational toll contact and strict same-word separation).** Fix $t=1/4+2\sqrt2/15$, $r=1/5$, $b=18/23$. On the entire finite real $v$ line, $V=0$ exactly for $v\le1/23$ and $V<0$ for $v>1/23$. The points $v=1/25,1/23,1/20$ all satisfy the strict original chamber (213.3). At $v=1/20$,
+2348: 
+2349: $$
+2350: -\frac3{21160}\le V\le-\frac1{2561280}<0.
+2351: \tag{216.13}
+2352: $$
+2353: 
+2354: The same cyclic 23-pair word of §215 attains zero at contact; beyond contact its actual whole-Bob rate is negative even though all three constant-state responses cost zero.
+2355: 
+2356: Proof. $t$ is irrational and $r>0$, whereas $b$ has reduced denominator 23; apply Theorem 216.1. Exact field signs in the replay verify EVERY chamber inequality, including those involving $d=t-r,e=b-v,c=3b-2,h=1-d-e,W=c+h$ and $\ell=1/3$, at the three stated points. At $v=1/23$ the rotation word is `+---+----+---+----+----`, each sign a literal $Y$ edge followed by $R$, hence 46 physical edges. Its product fixes $E=(0,1,0)$; the actual $L/RL$ sandwich proves free-endpoint attainment. At $v=1/20$ the full all-endpoint product is
+2357: 
+2358: $$
+2359: Q=\frac1{460}\begin{pmatrix}-3&457&-3\\-463&-3&-463\\-3&457&-3\end{pmatrix}.
+2360: \tag{216.14}
+2361: $$
+2362: 
+2363: All eight simple cycle means are $-3/460$ and $T_QE=E-(3/460)\mathbf1$. Actual entry and bounded intermediate prefixes give rate $-3/21160$, a lower witness for the optimized value. The replay also records a 46-edge Bob response from 0 back to 0 with cost $-3/460$, independently resummed by the audit checker. It changes Bob states INSIDE the period. Constant-state paths cost zero; the negative diagonal product entries already minimize over internal responding paths and are not constant-state costs.
+2364: 
+2365: For the all-word upper bound take $a=1/920$, $g_X=181/920$, $g_Y=43/920$. Seven $X$ phases have largest gap $5t-2=-3/4+2\sqrt2/3<181/920$; the 23 $Y$ phases have gap $1/23=40/920<43/920$. Thus $R_{\max}=1+\lfloor922/45\rfloor=21$, $N=21(23-1)+1=463$, $T=928$, and $a/(3T)=1/2561280$. This upper bound holds for ALL physical Alice words, including mixed orientations, preparations and loops; it is not inferred from the selected negative period. Neither endpoint of (216.13) is asserted to be the exact optimized value. $\square$
+
+e0db3410cc04388b8cc6a4e60d441ad438227eac:docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_V.md
+2371: The term “natural diagonal cap” here means the upper bound from the DESIGNATED diagonal candidates in (216.2). It need not equal the minimized-permutation assignment cycle cap of Theorem 2.2 for all tolls. The audit's [exact assignment clarification](../../../replay/q61-natural-cap/assignment-cap-clarification.json) takes $t=b=1/2$, $r=v=3$: critical assignment weights on each orientation are $-2/3,-5/6$, $R$ has weight zero, $L$ weight $-1$, and preparations weight at most $-10$. Their maximum assignment cycle mean is $-1/3$, while the designated diagonal cap is zero. No optimal-assignment equality is used by Theorem 216.1.
+2372: 
+2373: The [author provenance](../../../replay/q61-natural-cap/provenance.json), [literature receipt](../../../replay/q61-natural-cap/literature-receipt.json), [source context](../../../replay/q61-natural-cap/source-context.txt) and [publication manifest](../../../replay/q61-natural-cap/publication-manifest.json) preserve the approved source evidence. Research and independent audit read immutable Theory `18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5`; publication appends on current dev without changing those historic reads. Frozen hashes include the base volume, Continuations IV/V and the arXiv v1 HTML. The recorded live abstract showed only v1, submitted 22 March 2026; its HTML matched the pinned snapshot. That version check is not a comprehensive priority search or a claim about future literature. Meyerovitch and Young retain attribution for the original game/question. Existing source licenses remain unchanged; repository additions follow Apache-2.0.
+2374: 
+2375: The Codex research worker assigned `q61-unrestricted` supplied the proof and author replay. The separate context-informed audit read those materials, checked the pinned source and live arXiv, and wrote its own field arithmetic, expanded physical matrices and endpoint recurrence WITHOUT importing author code. Its [APPROVE audit](../../../replay/q61-natural-cap/audit.txt), [independent checker](../../../replay/q61-natural-cap/independent_check.py) and [observed result](../../../replay/q61-natural-cap/independent-result.json) are preserved. Publication renders that approved proof and includes the audit's assignment qualification; it adds no further review or model-diversity claim. No Pro seat, Lean build, kernel acceptance, freezing or external priority is claimed.
+2376: 
+2377: The source-derived mechanisms are credited to Theorem 2.2 (column deficits and physical-start comparison), Theorem 27.1 (closed rational/irrational rotation widths), Theorem 203.1 (monotone maximum, bounded switches and strict subcap under its narrower hypotheses), §§206/208 (all-toll maps and starts), and §§213–215 (both-index $Y$, strict native chamber and optimized local slabs). The extension here removes the irrational/below-angle and small-neighborhood restrictions for THIS cap comparison and supplies a two-scalar-cover near-tight certificate and native toll-contact separation. The elementary rotation-width mechanism is not claimed as new external work.
+
+e0db3410cc04388b8cc6a4e60d441ad438227eac:docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_V.md
+2388: Main-repository [Lean PR #43281](https://github.com/the-omega-institute/trureturing/pull/43281), merged at `338f2bbc502a672036225eb6ee3ff513f7b68b87`, is linked ONLY for its §213 same-clock family of distinct reachable residuals. It does not verify this all-toll theorem, its exact negative value, arbitrary thresholds, or the original Q6.1 algorithm. No coverage entry is created from that link. The present cap certificate does not assert a finite forward-state space or a quotient preserving every word score; the same-clock witness remains compatible with it.
+2389: 
+2390: Formalization targets are Theorem 216.1, Proposition 216.2 and Corollary 216.3 with exactly their hypotheses, closed equalities, whole offline Bob, all starts and free ends. They remain ordinary mathematical candidates. Arbitrary negative thresholds and negative optimized values in this family, arbitrary primitive graph pairs with arbitrary $\mathbb Q(\sqrt2)$ payoffs, a terminating exact algorithm on ALL original Q6.1 inputs and universal field membership remain outstanding. The specific $Y^\dagger_{(H,G)}$ shift, its soficity and Q6.2 are untouched. Active negative-threshold research is not part of this publication.
