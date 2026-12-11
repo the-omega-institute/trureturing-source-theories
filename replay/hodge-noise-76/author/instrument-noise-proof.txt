@@ -1,0 +1,519 @@
+Quantitative noise separation for the literal cyclic diamond port
+Research proof, 2026-12-11. No Lean/kernel or external acceptance claim.
+
+INPUT AND SCOPE
+
+Theory pin: 2d094fc83ee81b573a4d462a0dea28b780aa6316.
+Input: ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_I.md,
+sections 73--75. Full-input SHA-256 is in input-provenance.json; the
+relevant immutable section bytes are in pinned-sections-73-75.txt.
+Authorship/license of those inputs remain The Omega Institute/CC-BY-4.0.
+The arguments below extend their walk and cyclotomic arguments; they do
+not claim new exact identifiability or a quantitative consequence of LW.
+
+Use exactly the isolated A_m graph, original stages d=m+1, and either
+D=d or the actual distinct-boundary lift D=d+3 ceil(log_2(4m)). All edges
+have weight one. One port edge is incident to an original private vertex
+and oriented along the positive diamond cycle. Flatness is imposed on
+the attached faces, so tree gauge has U^m=I_f, original chords U, tags
+and return chord I_f. Nothing here applies to arbitrary free-group or
+remotely active bridge data. The number of graph vertices is 3D+1; the
+constants below do not grow with this number.
+
+The physical positive effect is E_U(t)=exp(-t L_U), 0<=E_U(t)<=I.
+Let S_+ be exactly (75.10), with its actual edge transport T_e, and put
+
+  y_n(t)=Q_+(t)/f=Tr[E_U(t) S_+(I_f/f)S_+^*].                 (1)
+
+Here n=(n_0,...,n_{m-1}) is any nonnegative integer vector with sum f.
+Thus 0<=y_n<=1, and (1) is an actual binary-effect success probability
+on a normalized coherent input, not an extra signed quadrature.
+The reference preparation uses the same edge parallel transport as
+the prescribed gauge-invariant port. Its calibration/access assumption
+is inherited from (75.10), not inferred from an untwisted heat oracle.
+For an unnormalized trace readout multiply all separations by f.
+
+RESULTS
+
+There is an explicit positive rational short time, given below, at
+which every multiplicity vector of known rank f is recoverable under
+bounded instrument error. Its exponent is at most 4m/p, where p is the
+least prime divisor of m, and is sharp for every f>=m/p if m is even
+and every f>=2m/p if m is odd. In the odd case m/p<=f<2m/p the exact
+exponent is 4m/p-1. There are actual same-rank flat sources with different
+conductors attaining these exponents. A sharper divisor bound and an
+exact bounded integer criterion handle arbitrary ranks; closed formulas
+for every rank are also obtained for prime powers. The exact criterion
+is finite arithmetic, not an assertion that large enumeration is cheap.
+For ideal Bernoulli shots the corresponding sharp short-time sample
+exponent is 2R-1, rather than 2R: all these success probabilities tend
+to one with failure probability proportional to t.
+
+1. THE FIRST NONZERO JET ON THE ACTUAL GRAPH
+
+For two candidates let a_k=n_k-n'_k, B=sum a_k^+=sum a_k^-<=f, and
+
+  chi_r=sum a_k zeta_m^(rk), A_r=Re chi_r, C_r=Im chi_r.
+
+Put M=4I-L. Let b_j be the j-th derivative at zero of
+e^(4t)(Q_n(t)-Q_n'(t)). The graph degree bound gives ||M||<=4.
+The nonnegative group-ring walk expansion of (75.2)--(75.8) is valid
+up to all the orders used below, since 4 floor(m/2)<2D+1.
+
+If chi_1,...,chi_(r-1) vanish and r<=floor(m/2), then
+
+  b_j=0 for j<4r-1;
+  b_(4r-1)=-beta_r C_r,                beta_r is an integer >=1;
+  if C_r=0, b_(4r)=alpha_r A_r,        alpha_r is an integer >=2. (2)
+
+These coefficients are computed by finite sparse integer walk powers.
+The elementary total-walk bounds beta_r<=4^(4r-1) and
+alpha_r<=2*4^(4r) can replace them whenever closed numerical constants
+depending only on m are preferred.
+
+To verify (2) without a quotient-graph replacement, denote the two
+diagonal rooted walk coefficients of U^r at length 4r by w_a,w_b.
+Each root belongs to the local diamond, so w_a,w_b>=1 by repetition
+of that diamond. The baseline (F_a+F_b)/2 has coefficient
+alpha_r=w_a+w_b. The closed oriented-edge path coefficients at length
+4r-1 have coefficient zero at +r and beta_r>=1 at -r. Imaginary parts
+give -beta_r C_r. At intervening orders the diagonal supports have
+|h|<=floor(j/4) and the edge supports |h|<=floor((j+1)/4).
+All earlier moments, including chi_0=0, vanish. At order 4r the only
+possibly new edge contribution is a multiple of C_r, which is zero
+in the second case. This proves every claimed cancellation. Ordinary
+unshifted Q has the same first nonzero derivative as shifted Q.
+
+Let r(a) be the first positive r with chi_r!=0. This r exists, is a
+proper divisor of m, and obeys
+
+  r(a)<=min(B,g),                     g=m/p.                (3)
+
+For the divisor assertion put d=gcd(m,r): chi_r is a cyclotomic
+conjugate of chi_d, so minimality forces r=d. For the g bound, if
+chi_1,...,chi_g vanished, the integer polynomial sum a_k X^k would
+vanish at a primitive root of every nontrivial order n|m, using
+r=m/n<=g, hence at all m-th roots by rational conjugacy. Its value
+at 1 is zero too, so it is the zero polynomial. For the B bound,
+the two Jordan parts give two rank-B eigenvalue multisets. Newton
+identities show that equality of their first B power sums makes
+their characteristic polynomials equal. These arguments use actual
+integer multiplicities, not arbitrary continuous spectral weights.
+
+Consequently the exact first nonzero derivative order is
+
+  nu(a)=4r(a)-1 if C_(r(a))!=0, and 4r(a) otherwise.          (4)
+
+Define the explicit divisor quantity
+
+  r_f=max{r: r|m, r<m, r<=f},            R_0=4r_f.            (5)
+
+Every difference has nu<=R_0<=4g. This is often substantially better
+than simply using the uniform-in-rank exponent from section 75.
+
+2. AN EXPLICIT SINGLE-TIME INSTRUMENT-NOISE BOUND
+
+Set
+
+  h_m=phi(lcm(m,4))/2,
+  gamma=(1/2)(4f)^(-(h_m-1)),
+  tau=min(1/8, gamma/(32 f 4^R)),                            (6)
+
+where R=R_0 is always valid, or a smaller proved exact exponent from
+sections 4--5 below can be substituted. For every real 0<t<=tau,
+
+  |y_n(t)-y_n'(t)| >= s(m,f,t)
+                   := gamma t^R/(4 f R!)  for n!=n'.       (7)
+
+In particular t=tau is positive rational and therefore algebraic.
+There is no transcendental equality test in the proof of (7).
+
+Proof of the arithmetic constant. The nonzero quantity 2A_r or 2C_r
+is a real algebraic integer in Q(zeta_lcm(m,4))^+, of degree at most
+h_m. Every conjugate has magnitude at most 4B<=4f: automorphisms send
+zeta_m to another primitive root and i to +/-i, so real and imaginary
+parts become corresponding real or signed imaginary character sums.
+Its nonzero algebraic norm is an integer. Taking the product over
+this real field gives |A_r| or |C_r|>=gamma. This remains valid when
+the element lies in a proper subfield. At m=2 the field degree is one.
+By (2), the first nonzero b_j has |b_j|>=gamma.
+
+Proof of the analytic bound. For every j, |b_j|<=2B4^j<=2f4^j,
+since the positive and negative multiplicity parts each give a sum
+of B isometric compressions of the character-block powers of M.
+For nu=nu(a), the tail after the leading term is at most
+
+  2f exp(4t) (4t)^(nu+1)/(nu+1)!.
+
+Relative to gamma t^nu/nu! this is at most
+16 f 4^R t/gamma <=1/2, using t<=1/8 and exp(4t)<2.
+After multiplying by exp(-4t)/f, the difference is at least
+gamma t^nu/(4 f nu!). Finally t<=1 and nu<=R imply
+t^nu/nu! >= t^R/R!. This proves (7).
+
+Nearest-candidate decoding succeeds whenever the total absolute
+readout error is <s/2. This is a finite, explicit noise margin for
+all binomial(f+m-1,m-1) allowed candidates. Searching that whole set
+is a definition of an estimator, not a proposed efficient decoder.
+An effect-calibration error ||E_tilde-E||_op<=epsilon contributes at
+most epsilon to the normalized reading in (1); any additional bounded
+readout bias is added to that error budget. No estimate here treats
+arbitrary connection perturbations as remaining flat finite-order
+sources. An unknown or drifting port phase requires its own error
+budget. The actual t^R response separation is the relevant quantity.
+
+The constants in (6) are deliberately conservative; h_m is a safe
+common real cyclotomic degree, not necessarily the degree of the first
+nonzero moment. Using its actual root order and subfield can improve
+gamma. No optimal numerical constant or optimal all-rank prefactor is
+claimed. The stated sharpness below concerns the exponent in t.
+
+3. STRICT SAME-RANK PHYSICAL NEAR-COLLISIONS
+
+For any proper divisor r|m put n=m/r. Define H_s(k)=1 when
+k=s mod n, and zero otherwise, with s reduced modulo n. Each H_s
+has rank r, and the exact finite Fourier identity is
+
+  sum_k H_s(k) zeta_m^(lk)
+     =0 if r does not divide l;
+     =r zeta_n^(hs) if l=rh.                               (8)
+
+All pairs below are nonnegative integer multiplicities and are
+realized on the literal graph by the corresponding diagonal U.
+Pad both sides with f-B trivial eigenvalues whenever f>=B.
+Padding preserves rank equality, jets, and both conductors.
+
+(a) If n is even, take H_0 versus H_(n/2), B=r. Their character
+difference is real at every frequency, first nonzero at r with
+A_r=2r. Their first differing Q derivative is 4r, and their represented
+conductors are respectively r and 2r.
+
+(b) If n is odd, take 2H_0 versus H_1+H_(n-1), B=2r. The first
+difference is real, at r, with A_r=2r(1-cos(2pi/n))>0. Their first
+differing derivative is 4r, and their conductors are r and m.
+
+(c) For every n>=3, take H_0 versus H_1, B=r. The first difference
+has C_r=-r sin(2pi/n)!=0. Their first differing derivative is 4r-1,
+and their conductors are r and m.
+
+The conductor computations follow directly from the gcd of the occupied
+exponents and m. For example H_0 occupies 0,n,...,(r-1)n and has
+conductor r (including r=1); H_1 contains k=1 and is faithful.
+The spectrum in (b) is symmetric under inversion on each side.
+These are not arbitrary real signed spectral measures or unfilled
+graph connections. They are actual flat same-fibre-rank representations.
+
+For any such pair of Jordan rank B and leading order nu, at every
+positive t one has the rigorous useful upper bound
+
+  |Delta y(t)| <= (2B/f) (4t)^nu/nu!.                       (9)
+
+Indeed all shifted coefficients below nu vanish and those at j>=nu
+are bounded by 2B4^j. Sum their absolute exponential-series tail and
+cancel exp(-4t). For sufficiently short positive t, (2) also shows the
+difference is nonzero with that exact leading power. At every positive
+algebraic time nonzero follows additionally from the inherited exact
+identifiability, but the small-time claim needs no LW argument.
+
+At error radius >=(B/f)(4t)^nu/nu!, a common midpoint reading is
+compatible with both candidates. No decoder of this one scalar can
+recover both multiplicities, or both conductors, in that noise model.
+The statement is a strict physical near-collision, not exact equality.
+
+4. SHARP EXPONENTS, INCLUDING THE ROLE OF KNOWN RANK
+
+Let R_*(m,f)=max_{a!=0, sum a=0, sum a^+<=f} nu(a).
+The set is finite, and (2) proves that R_* is exactly the exponent
+of the minimum separation as t tends to zero with m,f fixed.
+Equation (7) supplies an effective uniform lower constant, and a
+maximizing physical difference supplies the upper constant (9).
+
+By (3)--(5), R_*<=4r_f. The constructions give:
+
+  if m/r_f is even:                 R_*=4r_f;
+  if m/r_f is odd and f>=2r_f:      R_*=4r_f;
+  otherwise:                 4r_f-1 <= R_* <=4r_f.          (10)
+
+In the last line an exact finite arithmetic criterion removes the
+one-order ambiguity. There is exponent 4r_f precisely when an integer
+vector a exists with
+
+  -f<=a_k<=f, sum a_k=0, sum |a_k|<=2f;
+  chi_l=0 (1<=l<r_f), chi_(r_f)!=0,
+  chi_(r_f)-chi_(-r_f)=0.                                 (11)
+
+Test each equation by reducing its integer polynomial modulo the
+appropriate cyclotomic polynomial. All constraints are finite integer
+linear equalities/inequalities, apart from excluding the zero value
+of the last complex moment, which is a finite union of linear
+inequalities in its remainder coefficients. There are at most
+(2f+1)^m integer vectors to test, with the displayed proof bound;
+no unbounded search, transcendence decision or numerical tolerance is
+needed. Feasibility yields an explicit same-rank witness by Jordan
+splitting and padding. Infeasibility proves R_*=4r_f-1, attained by (c).
+This is an exact algorithmic characterization for every m,f, not a
+claim of a simple closed expression or tractable large enumeration.
+
+There are useful complete closed cases:
+
+  * m even, f>=g=m/p: R_*=4g=2m.
+  * m odd, g<=f<2g:  R_*=4g-1.
+  * m odd, f>=2g:    R_*=4g.
+
+For the middle assertion, equality of chi_l for l<g annihilates every
+cyclotomic order n>p. Fourier inversion leaves only frequencies
+hg, 1<=h<p, and hence a_k=b_(k mod p), repeated g times, with
+sum b_s=0. If C_g=0, the polynomial sum(b_s-b_-s)X^s vanishes at a
+primitive p-th root. It must be a multiple of Phi_p; its value at 1
+is zero, so it is zero. Thus b is symmetric. A nonzero symmetric
+zero-sum integer vector on an odd p-cycle has positive mass >=2:
+mass one would force both its positive and negative parts onto the
+unique inversion-fixed site 0, which is impossible. Therefore an
+even leading difference at g needs B>=2g. Pair (c) attains the odd
+order at rank g; pair (b) attains the even order at rank 2g.
+For m even p=2, pair (a) at r=g already attains rank g.
+
+For every odd prime power m=p^a these formulas extend to EVERY f:
+let r_f be the largest power p^b<=f with b<a. Then
+
+  R_*=4r_f-1 if f<2r_f; otherwise R_*=4r_f.                 (12)
+
+Proof: vanishing below r=r_f kills all root orders larger than m/r.
+All the remaining orders divide n=m/r, so the vector a is periodic
+modulo n, repeated r times. When f<2r its positive mass is exactly r,
+so its period is delta_s-delta_t. On an odd n-cycle distinct roots
+have different imaginary parts: equal sines would require their
+angles to sum to pi modulo 2pi, impossible for odd n. Thus C_r!=0.
+Construction (c) attains it. Construction (b) handles f>=2r.
+For powers of two, m/r_f is always even, so R_*=4r_f for every f.
+
+For general mixed moduli, (11), rather than an unproved extrapolation
+of (12), is the exact answer supplied here for the remaining ranks.
+The research deliverable includes unconditional same-rank conductor
+near-collisions and an explicit all-rank margin even without running
+that potentially large criterion.
+
+4A. SHARPER RANK DEPENDENCE AT THE TOP EXPONENT
+
+The coarse common-field bound (6) is not the conditioning of the last
+jet. Here is a sharper finite-time bound and a matching dependence on
+rank for the leading coefficient of full multiplicity recovery.
+Write Delta_min(t)=min_{n!=n'}|y_n(t)-y_n'(t)|, keeping m,f fixed.
+
+First suppose m is odd and f>=2g, so R=4g. Set
+
+  p=least_prime(m), d_p=(p-1)/2, F=floor(f/g),
+  b_top=g(4F)^(-(d_p-1)),
+  tau_top=min(tau, gamma/b_top).                           (20)
+
+All quantities in (20) are explicit positive rationals. For t<=tau_top,
+
+  Delta_min(t)>= b_top t^R/(4 f R!).                      (21)
+
+At a difference with nu=R, its period b_s is symmetric as proved
+above, with sum b_s^+<=F. The nonzero 2A_g/g is an algebraic integer
+in the real p-th cyclotomic field, of degree d_p, with conjugates
+bounded by 4F. Therefore |A_g|>=g(4F)^(-(d_p-1))/2 and
+|b_R|=alpha_g|A_g|>=b_top. The previous tail bound still applies.
+For nu<R, the proof of (7) instead gives
+|Delta y|>=gamma t^(R-1)/(4f(R-1)!), which is at least the
+right side of (21) for t<=gamma/b_top. This proves (21) uniformly
+over all candidates, not just the last-jet subfamily.
+
+The dependence F^(-d_p) of this leading normalized coefficient is
+sharp up to explicit constants depending on the fixed graph and p.
+Let T=floor(F/2). Choose any symmetric nonnegative integer p-vector
+v with sum F by taking v_s=v_-s=x_s (1<=s<=d_p), sum x_s<=T,
+and v_0=F-2sum x_s. There are exactly
+
+  M_sym=binomial(T+d_p,d_p)
+
+such vectors. Repeat each p-vector g times in the m-vector, then add
+f-gF common trivial eigenvalues. Distinct vectors give distinct A_g:
+vanishing difference at a primitive p-root and zero total mass would
+force the difference to be zero. Their A_g values lie in [-gF,gF].
+Pigeonhole gives a strict physical pair, all earlier jets equal, with
+0<|Delta A_g|<=2gF/(M_sym-1). Consequently, with alpha_g the actual
+known rooted-walk coefficient from (2),
+
+  alpha_g g(4F)^(-(d_p-1))/(2 f R!)
+    <= lim_{t->0} Delta_min(t)/t^R
+    <= 2 alpha_g gF/(f R! (M_sym-1)).                     (22)
+
+Both sides scale as F^(-d_p) with fixed m. This improves the safe
+full-field power of f in (7). M_sym is used in a proof, not enumerated
+at large F. These close leading-coefficient pairs need not have
+different conductors; the conductor-separated pairs of section 3
+establish the sharp t exponent, not an optimal rank prefactor for
+conductor-only recovery.
+
+This matching rank dependence also holds at explicit finite times,
+not just for the limit. For 0<t<=tau_top the same pigeonhole pair
+has tail at most half its leading term, by (6), and hence
+
+  Delta_min(t)<=3 alpha_g gF t^R/(f R! (M_sym-1)).          (22a)
+
+Together (21) and (22a) give finite-time bounds proportional to
+F^(-d_p) t^R, with explicit m-dependent constants. For example
+M_sym-1 grows on the order of F^d_p for fixed p; the displayed
+binomial, rather than an unspecified asymptotic, is the actual bound.
+
+For m even and f>=g (p=2), the last-jet difference is a repeated
+zero-sum 2-vector. Thus |A_g|>=2g, attained by (a), and exactly
+
+  lim_{t->0} Delta_min(t)/t^(4g)=2 alpha_g g/(f(4g)!).     (23)
+
+Equation (21) remains valid with b_top=4g and tau_top as in (20).
+
+For m odd and g<=f<2g, put R=4g-1. Every last-jet difference is
+g repeats of delta_s-delta_t. The least distinct sine gap on an odd
+p-cycle is exactly
+
+  delta_sin(p)=2 sin(pi/p) sin(pi/(2p)).
+
+Indeed the sine-difference formula bounds each nonzero gap by this
+quantity, and the two integer sum/difference residues attaining the
+two factors can be chosen because 2 is invertible modulo p. Hence
+
+  lim_{t->0} Delta_min(t)/t^R
+       = beta_g g delta_sin(p)/(f R!).                    (24)
+
+Using sin(pi/p)>=2/p and sin(pi/(2p))>=1/p gives a rational choice
+b_top=4g/p^2 in (20)--(21). Thus the finite-time improvement is
+available without evaluating transcendental constants. Equations
+(22)--(24) quantify rank dependence at the top exponents; no analogous
+closed prefactor formula for every mixed-modulus low-rank sector is
+claimed.
+
+5. FINITE SAMPLES, WITH THE CORRECT SHORT-TIME EXPONENT
+
+These statements concern independent binary executions of precisely
+the positive effect (1). An experiment returning an entire quantum
+output is a different observation model.
+
+For either character and any multiplicities, the first derivative is
+
+  y'_n(0)=-c,  c=(deg(a)+deg(b))/2 in {5/2,3}.              (13)
+
+The imaginary phase on the direct edge makes its expectation have
+zero real cross term. Thus c is independent of U. From 0<=L<=8I,
+
+  c t exp(-8t) <= 1-y_n(t) <= c t,
+  y_n(t)>=exp(-8t).                                       (14)
+
+For t<=1/8, variance is <=3t. If s is the lower separation (7),
+Bernstein's inequality and nearest-candidate decoding give error <=alpha
+from N shots whenever
+
+  N >= ((24t+4s/3)/s^2) log(2/alpha).                     (15)
+
+Indeed the chance that the empirical mean deviates by >=s/2 is at most
+2 exp[-N s^2/(24t+4s/3)]. Add a bounded calibration bias to this sampling
+error budget; (15) is written for zero calibration bias. Since s is a
+constant times t^R, (15) has leading order t^{-(2R-1)} for fixed m,f.
+Hoeffding would give the valid but nonmatching exponent 2R.
+
+For a pair from section 3 write K=(2B/f)4^nu/nu!, so its separation
+is <=K t^nu. By (14), for t<=1/8 one has y(1-y)>=2t/9; consequently
+
+  KL(Ber(y_1(t)) || Ber(y_2(t))) <=5 K^2 t^(2nu-1).        (16)
+
+The elementary bound used is KL(Ber(x)||Ber(z))<=
+(x-z)^2/[z(1-z)]. If both testing errors are <=alpha<1/2, data
+processing to the decision event implies
+
+  N >= ((1-2alpha) log((1-alpha)/alpha))
+       / (5 K^2 t^(2nu-1)).                              (17)
+
+The same bound holds for adaptive choices of shot ages in (0,t]:
+apply the conditional KL chain rule and the uniform bound at each
+chosen age. It also holds with private randomization of those ages.
+Whenever nu=R_* is one of the proved attaining exponents, (15)--(17)
+give matching short-time sample powers 2R_*-1. The all-rank constants
+from the norm bound need not match the optimal dependence on f.
+In the top odd-m even-jet regime, substitute (21) into (15) and use
+the pair of (22a) in (16). This also matches the rank power F^(2d_p)
+for fixed m and fixed target error, throughout the explicit common
+short-time range (20). The even-m top regime instead has rank factor
+(f/g)^2 by (23) and the same half-tail estimate. These statements
+refer to full multiplicity recovery, with the conductor qualification
+following (22) retained.
+If a particular outcome extractor or instrument has unknown bias
+above s/2, increasing N alone does not remove that deterministic
+obstruction.
+
+6. A DIFFERENT FIXED-TIME RANK OBSTRUCTION
+
+At any one fixed positive algebraic t, section 75 makes all
+M=binomial(f+m-1,m-1) candidate readings distinct. They lie in
+[exp(-8t),1]. Ordering them and taking the smallest adjacent gap gives
+actual same-rank candidates with
+
+  0<|Delta y(t)| <= (1-exp(-8t))/(M-1).                   (18)
+
+This is a proof-bounded pigeonhole construction of nonnegative integer
+multiplicities, not an enumeration run. It proves in particular that
+a single fixed-time normalized scalar cannot have a uniform inverse
+margin of order 1/f when m>=3: its worst gap is at most a constant
+times f^{-(m-1)}. For an unnormalized trace the upper bound is f times
+(18). The two close candidates in this existence argument need not
+have different conductors. The explicit section-3 pairs do have
+different conductors. Equation (18) does not provide an effective
+lower bound at an arbitrary preassigned algebraic t, and LW alone
+does not provide one. The rational short time (6) depends on m,f;
+there is no contradiction between (7) and (18).
+
+7. CONDUCTOR AND ACTUAL CSS FLUX
+
+After correct decoding compute exactly
+
+  ell=lcm_{n_k>0} m/gcd(m,k),  im rho=C_ell,
+  ker rho=<g^ell> in C_m.
+
+This gives every prime-primary represented conductor and faithfulness
+with the same error guarantee. Sections 3--4 show the sharp high-rank
+t exponent cannot be improved merely by asking for the conductor:
+the attaining pairs have distinct conductors, including g versus m
+at the top exponent. The ambient torsion order m remains fixed.
+
+Under the additional U^p=I promise for a prime p|m, only exponents
+k=(m/p)a occur. Read the multiplicities as those of the actual
+classes a[c_p] in H^1(A_m;F_p), where c_p is 1 on the first original
+alternate edge of each stage and 0 elsewhere. It annihilates each
+face modulo p and evaluates to 1 on each b_i. Thus these are exactly
+the dual logical-flux labels under the section-73 homology/Pauli
+commutator pairing, with its conventional ordered sign. They are
+not inferred encoded quantum states.
+
+With this promise, replace the arithmetic field parameter m by p in
+(6), keeping the actual original graph unchanged. The exact exponents
+for the complete flux-multiplicity vector are
+
+  p=2, all f>=1:                 R=4;
+  p odd, f=1:                    R=3;
+  p odd, f>=2:                   R=4.                      (19)
+
+For any nonzero zero-sum integer difference on p roots, chi_1 cannot
+vanish: otherwise its polynomial is a multiple of Phi_p, and value
+zero at 1 forces that multiple to vanish. For rank one and odd p,
+distinct roots have distinct sines, giving order 3. For rank >=2,
+2delta_0 versus delta_1+delta_(p-1), padded trivially, attains order 4.
+For p=2, delta_0 versus delta_1, padded trivially, attains order 4.
+These also have distinct conductors, and all are physical same-rank
+flat assignments on the unmodified graph. The sample powers in this
+restricted flux model are therefore 5 for odd p at rank one and
+7 in the other cases. Noise bounds control supplied flat source
+labels; they add no logical qudits or distance improvement.
+
+VALIDATION AND LIMITS
+
+check_instrument_noise.py performs bounded exact cyclotomic and literal
+sparse graph checks, and a small proof-bounded rank search. It verifies
+physical multiplicities, ranks, conductors, every canceled jet and the
+first nonzero coherent jet of representative families, including an
+actual tag lift. The graph calculation includes the two distinct
+diagonal roots and the oriented edge, rather than using only F_v.
+The arbitrary-parameter statements are proved above, not inferred
+from those finite checks. No Mathlib/LW coverage reading was needed.
+No Lean, clone, worktree, remote write or polling was performed.
+All research writes are confined to the requested hodge directory.

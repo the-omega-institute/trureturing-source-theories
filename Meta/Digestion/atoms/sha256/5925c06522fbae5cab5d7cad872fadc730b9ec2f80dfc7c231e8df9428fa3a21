@@ -1,0 +1,67 @@
+**Theorem 76.5 (Sharp Bernoulli short-time sample exponent).** Consider
+independent binary executions of (76.1), with zero calibration bias.
+For $0<t\leq\tau$ and $s=s(t)$, nearest-candidate classification
+has worst-input error at most $\alpha$ whenever
+
+$$
+N\geq\frac{24t+4s/3}{s^2}\log\frac2\alpha.
+\tag{76.14}
+$$
+
+For a physical pair with order $\nu$ and
+$K=(2B/f)4^\nu/\nu!$, any test with both errors at most
+$\alpha<1/2$, using at most $N$ shots with possibly private randomized
+and adaptive ages in $(0,t]$, must satisfy
+
+$$
+N\geq\frac{(1-2\alpha)\log((1-\alpha)/\alpha)}
+                 {5K^2t^{2\nu-1}}.
+\tag{76.15}
+$$
+
+Thus for fixed $m,f,\alpha$, choosing $R=R_*$ in (76.5) gives
+matching minimax exact-classification sample power $t^{-(2R_*-1)}$.
+The deterministic minimum-gap power is $t^{R_*}$. In the top odd
+even-jet regime (76.12) also matches rank power $F^{2d_p}$; the even
+top regime matches $(f/g)^2$, within the explicit common shrinking
+time window. These rank lower bounds concern full multiplicities.
+
+*Proof.* For every candidate,
+
+$$
+y_n'(0)=-c,\quad c=(\deg(a)+\deg(b))/2\in\{5/2,3\},\quad
+ct e^{-8t}\leq1-y_n(t)\leq ct,\quad y_n(t)\geq e^{-8t}.
+\tag{76.16}
+$$
+
+The direct-edge phase makes the coherent cross term at first order
+purely imaginary. The other inequalities follow from the positive
+spectral measure of $0\leq L_U\leq8I$, whose first moment is $c$.
+Hence variance is at most $3t$. Bernstein's inequality at deviation
+$s/2$ gives $2\exp[-Ns^2/(24t+4s/3)]$, proving (76.14).
+For $t\leq1/8$, (76.16) gives
+$y(1-y)\geq ct e^{-16t}>2t/9$. The elementary Bernoulli bound and
+(76.8) yield
+
+$$
+\operatorname{KL}(\operatorname{Ber}(y_1(t))\Vert
+ \operatorname{Ber}(y_2(t)))
+\leq\frac{(y_1-y_2)^2}{y_2(1-y_2)}
+\leq5K^2t^{2\nu-1}.
+\tag{76.17}
+$$
+
+Data processing to the decision event costs at least
+$(1-2\alpha)\log((1-\alpha)/\alpha)$. The conditional KL chain
+rule gives the same upper bound per shot for every chosen age at most
+$t$, including stopping and private coins. A maximizing difference in
+the finite class supplies $\nu=R_*$, giving the matching time power.
+For (76.12)'s close pair its separation constant has order $F^{-d_p}$;
+substituting its upper bound in (76.17) and the uniform lower bound in
+(76.14) proves the rank powers. The even case uses the same half-tail
+bound and the exact last coefficient. The improvement over Hoeffding's
+nonmatching power $2R_*$ comes from failure probability proportional
+to $t$. More shots do not remove an unknown fixed bias exceeding the
+deterministic margin. No squared-loss or full quantum-output minimax
+claim is implicit. $\square$
+

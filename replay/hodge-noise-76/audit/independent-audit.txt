@@ -1,0 +1,257 @@
+Independent audit of cyclic-port instrument-noise inversion
+Research only, 2026-12-11
+
+VERDICT
+
+The quantitative claims in ../hodge/instrument-noise-proof.txt are sound
+within their stated physical experiment. No mathematical correction is
+required. The sharp powers of time, the all-rank arithmetic criterion,
+the explicit finite-time margins, the stated top-regime rank dependence,
+and the binary-shot testing bounds survive independent review.
+
+The qualifications matter: the general cyclotomic noise constant is
+conservative; the low-rank mixed-modulus answer is an exact finite
+feasibility test; the optimal rank prefactor is established only in the
+specified top regimes. Conductor recovery shares the exhibited sharp
+time powers, but the rank-prefactor extremizers for full multiplicity
+recovery need not separate conductors. The statistical statement concerns
+classification error for repeated binary executions of the prescribed
+coherent port, with ages bounded above by t. It is not a claim about
+access to the full quantum output or arbitrary later observation times.
+
+INPUT IDENTITY AND ATTRIBUTION
+
+The shared Theory checkout was read without modification. Its manuscript,
+§75 exact replay, and recorded output were checked byte-for-byte against
+commit 2d094fc83ee81b573a4d462a0dea28b780aa6316 using exact Git blobs.
+The manuscript SHA-256 is
+d241a39dbdbd2fca40b751f89b613dde5fba08089cd3e650c4e807d470dc90c4.
+The audited research proof SHA-256 is
+4436ecbc27f00ddfc44cd4b561f6d5501e5cf4766310a5c514645b229f773a94.
+The complete input digests are in independent-results.json.
+
+Theory §§73--75, their preserved author proofs and replay retain their
+existing attribution, including The Omega Institute / CC-BY-4.0 source
+license. This audit and the draft appendix below do not reassign the
+research proof's authorship. Fourier inversion, Newton identities,
+cyclotomic norm bounds, Ramanujan sums, Bernstein's inequality and
+Bernoulli relative-entropy testing are standard ingredients.
+
+INDEPENDENT CHECKS
+
+The pinned §§73, 74 and 75 replays were executed read-only; each entire
+JSON output equals its pinned recorded output. This includes the original
+cellular boundary/Smith/CSS checks and the actual lifted face words.
+The author's noise replay was also
+executed, with its output redirected into this audit directory; its
+entire JSON output equals the author's recorded output. The predecessor
+replay's older research-source pin is provenance, not the current audit
+pin; both are preserved without conflation.
+
+independent_audit.py imports none of their mathematical helper code. It
+rebuilds the literal graph with different vertex numbering and implements
+its own integer polynomial division, cyclotomic fields and walk powers.
+It checks all four positive-cycle incident-edge choices per tested
+original stage, including the choices absent from the earlier replay.
+It retains both distinct diagonal roots and the transported edge term.
+
+Results: 536 physical ports and 2,544 physical family-jet checks on base
+and actual tag-lift graphs; 372 divisor-family arithmetic checks for
+2<=m<=60; original real and odd Ramanujan extremizers through m=60;
+52 bounded rank cases comprising 17,027 candidates, at most 3,654 in
+one case; and exponent-p flux restrictions on unchanged ambient graphs.
+Four actual rational-time heat differences have rigorous rational Taylor
+enclosures exceeding the claimed margin, without floating point.
+Additional checks of 949 nonzero integer real-field norms in 24 symmetric
+rank cases, and exact sine-gap attainment at 13 odd primes, corroborate
+the top-regime prefactors. All are finite corroboration, not a substitute
+for the arbitrary-parameter proofs summarized below.
+
+Useful mixed-modulus checks include R_*(6,2)=7, R_*(10,3)=7,
+R_*(10,4)=8, R_*(12,4)=15 and R_*(15,3)=11. These are bounded exact
+search results, not asserted new general formulas.
+
+COMPACT RESEARCH APPENDIX: FINITE NOISE ON THE ORIGINAL CYCLIC PORT
+
+Keep exactly the isolated A_m complex of §§73--75, m>=2, known rank
+f>=1, all unit graph weights, original stages d=m+1 and either D=d or
+D=d+3 ceil(log_2(4m)). Tree gauge has U on each original chord,
+identity on tags and the return chord, and U^m=I. Choose an edge
+e=(a,b) incident to an original private vertex, oriented along its
+positive diamond cycle. With the actual transport T_e, use precisely
+
+ S_+ xi=(|a>xi+i|b>T_e xi)/sqrt(2),
+ y_n(t)=Tr[e^(-tL_U) S_+(I_f/f)S_+^*]=Q_+(t)/f.
+
+This is a normalized preparation and a positive binary effect, 0<=y<=1.
+Coherent access to the actual edge transport is part of this experiment,
+as in (75.10). It does not follow from an untwisted scalar heat oracle.
+
+1. Exact first jet and rank-sensitive exponent.
+
+For a=n-n', put B=sum a_k^+=sum a_k^-<=f and
+chi_r=sum a_k zeta_m^(rk)=A_r+i C_r. Let r be its first nonzero
+positive moment and p the least prime divisor of m, g=m/p. Then
+
+ r|m, r<m, r<=min(B,g),
+ nu(a)=4r-1 if C_r!=0, and nu(a)=4r otherwise.
+
+Indeed chi_r is conjugate to chi_gcd(m,r), proving the divisor claim.
+Vanishing through g reaches every nontrivial root order; rational
+conjugacy and chi_0=0 then kill the degree-<m multiplicity polynomial.
+Equality of the first B power sums of the two rank-B Jordan multisets
+forces equality of their characteristic polynomials by Newton identities,
+proving the rank bound.
+
+For b_j=partial_t^j[e^(4t) Delta Q_+(t)] at zero, the literal walk
+calculation gives b_j=0 below 4r-1, b_(4r-1)=-beta_r C_r,
+and, when C_r=0, b_(4r)=alpha_r A_r. Here beta_r>=1 and
+alpha_r=w_a+w_b>=2 are actual integer edge/root walk coefficients.
+The relevant closed lengths, including the closing edge, are below
+2D+1. Thus no return-cycle aliasing enters this argument. The order
+of the ordinary heat difference equals that of its shifted version.
+
+Define r_f=max{r:r|m,r<m,r<=f} and R_*=max_a nu(a). Always
+4r_f-1<=R_*<=4r_f. Equality R_*=4r_f holds if m/r_f is even or
+f>=2r_f. In the remaining cases, R_*=4r_f exactly when an integer
+a with sum a=0, sum|a|<=2f has chi_l=0 for l<r_f and a nonzero
+real chi_(r_f). Cyclotomic remainders make this a finite exact integer
+feasibility test; otherwise R_*=4r_f-1. No closed formula for all
+mixed-modulus low ranks is being assumed.
+
+In particular: even m and f>=g give R_*=4g; odd m and g<=f<2g
+give 4g-1; odd m and f>=2g give 4g. For odd prime powers, replace g
+by r_f in the last two cases for every rank. Powers of two give
+R_*=4r_f for every rank. To justify the odd exceptions, annihilation
+of the larger root orders makes a periodic vector repeated r times.
+Below mass 2r its period is delta_s-delta_t; distinct roots of odd
+order have distinct sines. At the top odd order, a real zero-sum
+period is inversion-symmetric and requires positive mass at least two.
+
+2. Explicit positive rational time and bounded-error recovery.
+
+Use any proved upper bound R>=R_* (in particular R=4r_f). Set
+
+ h=phi(lcm(m,4))/2, gamma=1/[2(4f)^(h-1)],
+ tau=min{1/8,gamma/(32f4^R)},
+ s(t)=gamma t^R/(4f R!).
+
+For every 0<t<=tau and every n!=n', |y_n(t)-y_n'(t)|>=s(t).
+The nonzero real algebraic integer 2A_r or 2C_r has all conjugates
+bounded by 4f in the common real cyclotomic field, so its norm gives
+|A_r| or |C_r|>=gamma. Also ||4I-L||<=4 and |b_j|<=2f4^j.
+The shifted Taylor tail relative to gamma t^nu/nu! is at most
+
+ 2f e^(4t)4^(nu+1)t/[gamma(nu+1)]
+ <=16f4^R t/gamma<=1/2.
+
+Multiplication by e^(-4t)/f, with e^(-4t)>1/2, gives the margin.
+Nearest-candidate decoding tolerates total absolute error strictly
+below s/2. Operator effect-calibration error contributes at most its
+operator norm to this normalized reading. Additional phase/preparation
+errors need their own budget. The displayed constant is explicit,
+not numerically optimal, and tau shrinks with m and f.
+
+3. Physical extremizers, conductors and noise prefactors.
+
+For a proper r|m put n=m/r and H_s(k)=1_{k=s mod n}. These have
+rank r and chi_l(H_s)=0 unless r|l, when it equals
+r zeta_n^((l/r)s). All pairs below are actual nonnegative integral
+multiplicities; common trivial padding preserves their conductors:
+
+ n even: H_0 versus H_(n/2), nu=4r, conductors r and 2r;
+ n odd: 2H_0 versus H_1+H_(n-1), nu=4r, conductors r and m;
+ n>=3: H_0 versus H_1, nu=4r-1, conductors r and m.
+
+These attain the stated closed-case exponents at their required ranks.
+The original §75 real witness p1_{p|k}-1 and odd Ramanujan witness
+R_(n_*)(k-1)-R_(n_*)(k+1) are also valid integral same-rank
+extremizers. The latter has equal paired spectra and Fourier support
+exactly at root order n_*, hence first oriented jet 4m/n_*-1.
+It establishes oriented ambiguity, not conductor ambiguity.
+
+Every difference with first order nu and Jordan mass B satisfies
+|Delta y(t)|<=(2B/f)(4t)^nu/nu! for all t>0. Together with the lower
+margin this makes R_* exactly the short-time minimum-gap exponent.
+A midpoint observation gives the corresponding bounded-error obstruction.
+
+There are sharper rank prefactors in the top regimes. For odd m,
+f>=2g, let F=floor(f/g), d_p=(p-1)/2,
+b_top=g(4F)^(-(d_p-1)), M=binomial(floor(F/2)+d_p,d_p), and
+tau_top=min(tau,gamma/b_top). For 0<t<=tau_top,
+
+ b_top t^(4g)/(4f(4g)!) <= Delta_min(t)
+ <=3 alpha_g gF t^(4g)/[f(4g)!(M-1)].
+
+The lower bound uses the real p-field norm of a symmetric period.
+The upper bound orders M symmetric nonnegative period vectors, whose
+distinct A_g values lie in an interval of length 2gF. Both coefficients
+are of order F^(-d_p) for fixed m. These rank-prefactor pairs need
+not have different conductors. For even m, f>=g, the exact limiting
+coefficient is 2 alpha_g g/[f(4g)!]. For odd m, g<=f<2g, it is
+beta_g g delta_sin(p)/[f(4g-1)!], with
+delta_sin(p)=2 sin(pi/p) sin(pi/(2p)). The sine-difference formula
+bounds both factors below and compatible residues attain them.
+The corresponding rational b_top choices 4g and 4g/p^2 yield the
+same finite lower-bound construction. These statements distinguish
+sharp time powers from optimal rank dependence and numerical constants.
+
+4. Statistical minimax power for the actual binary experiment.
+
+All candidates have y'(0)=-c, c=(deg(a)+deg(b))/2 in {5/2,3}.
+The direct-edge coherent cross term is purely imaginary at first order.
+From 0<=L<=8I,
+
+ ct e^(-8t)<=1-y(t)<=ct, y(t)>=e^(-8t).
+
+For t<=1/8 this implies Var<=3t and y(1-y)>=2t/9; for example
+c e^(-16t)>=5/(2e^2)>5/18>2/9. Bernstein gives error <=alpha
+for nearest-candidate classification at age t if
+
+ N>=[(24t+4s/3)/s^2] log(2/alpha).
+
+For a physical pair with separation <=K t^nu,
+KL(Ber(y_1)||Ber(y_2))<=5K^2 t^(2nu-1). If both errors are
+<=alpha<1/2, data processing and the product/conditional KL rule give
+
+ N>=(1-2alpha)log((1-alpha)/alpha)/[5K^2 t^(2nu-1)].
+
+The lower bound also allows private randomization and adaptive ages
+in (0,t], with at most N shots. A maximizing finite physical pair
+gives nu=R_*. Consequently the exact-classification minimax sample
+complexity has power t^(-(2R_*-1)) for fixed m,f,alpha. The reason
+is failure probability proportional to t. Hoeffding's power 2R_* is
+valid but not sharp. In the top odd even-jet regime the refined pair
+and margin also match F^(2d_p); the even top regime matches (f/g)^2,
+in the explicit common shrinking time window. Conductor-only rank
+prefactors are not determined by those full-class lower bounds.
+
+5. Conductor and genuine CSS flux transfer.
+
+Once n is decoded, compute ell=lcm_{n_k>0} m/gcd(m,k),
+im rho=C_ell and ker rho=<g^ell>. The displayed conductor-separated
+pairs establish the same sharp time powers in the stated closed cases.
+With the additional U^p=I promise, occupied k=(m/p)a label a times
+the §73 cocycle: one on each first original alternate edge, zero on
+the other edges and tags. It annihilates faces modulo p and evaluates
+to one on each original b_i. These are the actual dual logical-flux
+labels, with the inherited ordered Pauli sign, not encoded states.
+On the unchanged ambient graph one may use the arithmetic parameter p
+in gamma: the sharp flux exponents are R=3 for odd p,f=1 and R=4
+otherwise. Their sample powers are 5 and 7. No qudit or distance gain
+is implied.
+
+At an arbitrary fixed positive algebraic time, §75 still supplies exact
+injectivity by Lindemann--Weierstrass, not an effective noise constant.
+Ordering the binomial(f+m-1,m-1) distinct readings in [e^(-8t),1]
+gives a gap <=(1-e^(-8t))/(binomial(f+m-1,m-1)-1). This separate
+fixed-time obstruction does not contradict the rank-dependent short-time
+window above.
+
+OUTPUT AND CLEANUP
+
+This directory contains only the requested audit, executable checks and
+unique replay/verification evidence. No worktree, clone, Lean invocation,
+remote write, CI monitoring or shared-source edit was performed. No
+temporary tree or downloaded package was created. Audit outputs are
+retained here for the assigned writing slots; no publication is claimed.

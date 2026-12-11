@@ -1,0 +1,26 @@
+{
+  "research_pin": "2d094fc83ee81b573a4d462a0dea28b780aa6316",
+  "publication_base": "0cd8590f32d08535a146314c7bc7ae3e8baa0569",
+  "source_path": "docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_I.md",
+  "prior_source_length": 211634,
+  "prior_source_sha256": "d241a39dbdbd2fca40b751f89b613dde5fba08089cd3e650c4e807d470dc90c4",
+  "section_76_sha256": "638b3ed841894908f8adba66f796c8a93ef0c293020d97e4c4f803a1e8ab7f68",
+  "authorship": "Author instrument-noise research derivation and independent mathematical/exact audit from the retained research wave; publication adapters preserve their attribution. No new external reviewer is represented.",
+  "license": "Existing Theory source attribution, including The Omega Institute / CC-BY-4.0, retained; no override.",
+  "author_sha256": {
+    "audit/independent-audit.txt": "c6ed7260befebd0a4ae97bd5b3c4c091ebb938105881c86ffc9347d321d4808b",
+    "author/check_instrument_noise.py": "fdda1c8778c1d0ab190e3d8c07c0bd069f875aedcaff35b6895b40a2ff9c26f7",
+    "author/input-provenance.json": "ed3416f05146b48fec90badfa66de1bcc63534bdb7924f719740bb72d215f534",
+    "author/instrument-noise-checks.json": "f37ac6d80447a2195d37e35b8a82fb4ab64859a75e8fe7e62bb2d5e9d8cbb335",
+    "author/instrument-noise-proof.txt": "4436ecbc27f00ddfc44cd4b561f6d5501e5cf4766310a5c514645b229f773a94"
+  },
+  "publication_replays_sha256": {
+    "check_exact.py": "10936964f3306c45670f14ba483922345b09192d06c0d2494267ef0eb426ffbc",
+    "independent_replay.py": "932fdb1e0991e39799b0b69c9dd9431f0612ecfbd8ee3162524ec94c11f9d8d1"
+  },
+  "scope": "Universal written quantitative proofs plus finite exact corroboration, not Lean/kernel acceptance or frozen coverage. General noise constant is conservative; the remaining mixed low-rank cases use exact finite feasibility.",
+  "expected_outputs_sha256": {
+    "exact-output.json": "3a10bf6cd720e0f202839a2754163a9bda26e70caa046e29980c64c36fe0c193",
+    "independent-output.json": "3d2ce70e41ca7b2a3f02d28f6f81cfc4cf9231d2a38a53f18681b5a5b84d529d"
+  }
+}

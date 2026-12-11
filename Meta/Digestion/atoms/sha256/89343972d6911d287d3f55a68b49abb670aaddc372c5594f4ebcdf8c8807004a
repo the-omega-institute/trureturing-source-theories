@@ -1,0 +1,39 @@
+**Corollary 76.6 (Represented conductor and actual CSS flux).** Correct
+multiplicity recovery computes exactly
+$\ell=\operatorname{lcm}_{n_k>0}m/\gcd(m,k)$, with
+$\operatorname{im}\rho=C_\ell$ and $\ker\rho=\langle g^\ell\rangle$.
+The conductor-separated pairs of Proposition 76.3 attain the stated
+closed-case time powers, so asking only for the conductor does not
+improve those powers. No conductor-only optimal rank prefactor is
+deduced from Proposition 76.4's pigeonhole pairs.
+
+For a prime $p\mid m$ under the additional promise $U^p=I$, occupied
+$k=(m/p)a$ give the actual dual CSS logical-flux labels
+$a\in\mathbb F_p$. On the unchanged ambient graph, (76.5) may use
+arithmetic field parameter $p$ and the sharp exponent
+
+$$
+R=\begin{cases}3,&p\text{ odd},\ f=1,\\4,&\text{otherwise}.
+\end{cases}
+\tag{76.18}
+$$
+
+The corresponding Bernoulli powers are five and seven. These bounds
+recover supplied flat source labels, not encoded quantum states, and
+add no logical qudit or distance improvement.
+
+*Proof.* Character orders are the stated divisors, so the conductor
+formula is (75.11). The §73 cocycle is one on the first original
+alternate edge of each stage and zero on the other edges and tags.
+It pairs to one with every original $b_i$ and annihilates all faces
+modulo $p$. Thus $a$ times it is exactly the stated dual label under
+the homology/Pauli commutator pairing with the inherited ordered sign.
+A nonzero zero-sum integer difference on $p$ roots cannot have
+$\chi_1=0$: its polynomial would be a multiple of $\Phi_p$ with
+value zero at one. At odd $p$ and rank one, distinct sines give order
+three; $2\delta_0$ versus $\delta_1+\delta_{p-1}$ attains order four
+at rank two and after padding. For $p=2$, $\delta_0$ versus
+$\delta_1$ attains order four. These pairs have different conductors.
+The norm and graph bounds remain valid with arithmetic parameter $p$;
+the graph itself is not replaced by $A_p$. $\square$
+

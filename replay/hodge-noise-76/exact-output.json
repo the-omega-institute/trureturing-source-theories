@@ -1,0 +1,3828 @@
+{
+  "actual_flux_restrictions": [
+    {
+      "R_star": 4,
+      "ambient_m": 2,
+      "candidate_count": 2,
+      "exponent_p": 2,
+      "f": 1
+    },
+    {
+      "R_star": 4,
+      "ambient_m": 2,
+      "candidate_count": 3,
+      "exponent_p": 2,
+      "f": 2
+    },
+    {
+      "R_star": 4,
+      "ambient_m": 2,
+      "candidate_count": 4,
+      "exponent_p": 2,
+      "f": 3
+    },
+    {
+      "R_star": 4,
+      "ambient_m": 6,
+      "candidate_count": 2,
+      "exponent_p": 2,
+      "f": 1
+    },
+    {
+      "R_star": 4,
+      "ambient_m": 6,
+      "candidate_count": 3,
+      "exponent_p": 2,
+      "f": 2
+    },
+    {
+      "R_star": 4,
+      "ambient_m": 6,
+      "candidate_count": 4,
+      "exponent_p": 2,
+      "f": 3
+    },
+    {
+      "R_star": 3,
+      "ambient_m": 6,
+      "candidate_count": 3,
+      "exponent_p": 3,
+      "f": 1
+    },
+    {
+      "R_star": 4,
+      "ambient_m": 6,
+      "candidate_count": 6,
+      "exponent_p": 3,
+      "f": 2
+    },
+    {
+      "R_star": 4,
+      "ambient_m": 6,
+      "candidate_count": 10,
+      "exponent_p": 3,
+      "f": 3
+    },
+    {
+      "R_star": 3,
+      "ambient_m": 10,
+      "candidate_count": 5,
+      "exponent_p": 5,
+      "f": 1
+    },
+    {
+      "R_star": 4,
+      "ambient_m": 10,
+      "candidate_count": 15,
+      "exponent_p": 5,
+      "f": 2
+    },
+    {
+      "R_star": 4,
+      "ambient_m": 10,
+      "candidate_count": 35,
+      "exponent_p": 5,
+      "f": 3
+    },
+    {
+      "R_star": 3,
+      "ambient_m": 12,
+      "candidate_count": 3,
+      "exponent_p": 3,
+      "f": 1
+    },
+    {
+      "R_star": 4,
+      "ambient_m": 12,
+      "candidate_count": 6,
+      "exponent_p": 3,
+      "f": 2
+    },
+    {
+      "R_star": 4,
+      "ambient_m": 12,
+      "candidate_count": 10,
+      "exponent_p": 3,
+      "f": 3
+    }
+  ],
+  "arithmetic": "exact integers, rational numbers and cyclotomic remainders",
+  "bounded_rank_searches": [
+    {
+      "R_star": 4,
+      "attaining_pair": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "candidate_count": 2,
+      "closed_case_prediction": 4,
+      "f": 1,
+      "m": 2,
+      "r_f": 1
+    },
+    {
+      "R_star": 4,
+      "attaining_pair": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "candidate_count": 3,
+      "closed_case_prediction": 4,
+      "f": 2,
+      "m": 2,
+      "r_f": 1
+    },
+    {
+      "R_star": 4,
+      "attaining_pair": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "candidate_count": 4,
+      "closed_case_prediction": 4,
+      "f": 3,
+      "m": 2,
+      "r_f": 1
+    },
+    {
+      "R_star": 3,
+      "attaining_pair": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "candidate_count": 3,
+      "closed_case_prediction": 3,
+      "f": 1,
+      "m": 3,
+      "r_f": 1
+    },
+    {
+      "R_star": 4,
+      "attaining_pair": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "candidate_count": 6,
+      "closed_case_prediction": 4,
+      "f": 2,
+      "m": 3,
+      "r_f": 1
+    },
+    {
+      "R_star": 4,
+      "attaining_pair": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          2,
+          0,
+          1
+        ]
+      ],
+      "candidate_count": 10,
+      "closed_case_prediction": 4,
+      "f": 3,
+      "m": 3,
+      "r_f": 1
+    },
+    {
+      "R_star": 4,
+      "attaining_pair": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "candidate_count": 4,
+      "closed_case_prediction": 4,
+      "f": 1,
+      "m": 4,
+      "r_f": 1
+    },
+    {
+      "R_star": 8,
+      "attaining_pair": [
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ]
+      ],
+      "candidate_count": 10,
+      "closed_case_prediction": 8,
+      "f": 2,
+      "m": 4,
+      "r_f": 2
+    },
+    {
+      "R_star": 8,
+      "attaining_pair": [
+        [
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          1,
+          1
+        ]
+      ],
+      "candidate_count": 20,
+      "closed_case_prediction": 8,
+      "f": 3,
+      "m": 4,
+      "r_f": 2
+    },
+    {
+      "R_star": 3,
+      "attaining_pair": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "candidate_count": 5,
+      "closed_case_prediction": 3,
+      "f": 1,
+      "m": 5,
+      "r_f": 1
+    },
+    {
+      "R_star": 4,
+      "attaining_pair": [
+        [
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "candidate_count": 15,
+      "closed_case_prediction": 4,
+      "f": 2,
+      "m": 5,
+      "r_f": 1
+    },
+    {
+      "R_star": 4,
+      "attaining_pair": [
+        [
+          0,
+          1,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "candidate_count": 35,
+      "closed_case_prediction": 4,
+      "f": 3,
+      "m": 5,
+      "r_f": 1
+    },
+    {
+      "R_star": 4,
+      "attaining_pair": [
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "candidate_count": 6,
+      "closed_case_prediction": 4,
+      "f": 1,
+      "m": 6,
+      "r_f": 1
+    },
+    {
+      "R_star": 7,
+      "attaining_pair": [
+        [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "candidate_count": 21,
+      "closed_case_prediction": null,
+      "f": 2,
+      "m": 6,
+      "r_f": 2
+    },
+    {
+      "R_star": 12,
+      "attaining_pair": [
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ]
+      ],
+      "candidate_count": 56,
+      "closed_case_prediction": 12,
+      "f": 3,
+      "m": 6,
+      "r_f": 3
+    },
+    {
+      "R_star": 3,
+      "attaining_pair": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "candidate_count": 7,
+      "closed_case_prediction": 3,
+      "f": 1,
+      "m": 7,
+      "r_f": 1
+    },
+    {
+      "R_star": 4,
+      "attaining_pair": [
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "candidate_count": 28,
+      "closed_case_prediction": 4,
+      "f": 2,
+      "m": 7,
+      "r_f": 1
+    },
+    {
+      "R_star": 4,
+      "attaining_pair": [
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1
+        ]
+      ],
+      "candidate_count": 84,
+      "closed_case_prediction": 4,
+      "f": 3,
+      "m": 7,
+      "r_f": 1
+    },
+    {
+      "R_star": 4,
+      "attaining_pair": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "candidate_count": 8,
+      "closed_case_prediction": 4,
+      "f": 1,
+      "m": 8,
+      "r_f": 1
+    },
+    {
+      "R_star": 8,
+      "attaining_pair": [
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "candidate_count": 36,
+      "closed_case_prediction": 8,
+      "f": 2,
+      "m": 8,
+      "r_f": 2
+    },
+    {
+      "R_star": 8,
+      "attaining_pair": [
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "candidate_count": 120,
+      "closed_case_prediction": 8,
+      "f": 3,
+      "m": 8,
+      "r_f": 2
+    },
+    {
+      "R_star": 3,
+      "attaining_pair": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "candidate_count": 9,
+      "closed_case_prediction": 3,
+      "f": 1,
+      "m": 9,
+      "r_f": 1
+    },
+    {
+      "R_star": 4,
+      "attaining_pair": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "candidate_count": 45,
+      "closed_case_prediction": 4,
+      "f": 2,
+      "m": 9,
+      "r_f": 1
+    },
+    {
+      "R_star": 11,
+      "attaining_pair": [
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "candidate_count": 165,
+      "closed_case_prediction": 11,
+      "f": 3,
+      "m": 9,
+      "r_f": 3
+    },
+    {
+      "R_star": 4,
+      "attaining_pair": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "candidate_count": 10,
+      "closed_case_prediction": 4,
+      "f": 1,
+      "m": 10,
+      "r_f": 1
+    },
+    {
+      "R_star": 7,
+      "attaining_pair": [
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "candidate_count": 55,
+      "closed_case_prediction": null,
+      "f": 2,
+      "m": 10,
+      "r_f": 2
+    },
+    {
+      "R_star": 7,
+      "attaining_pair": [
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "candidate_count": 220,
+      "closed_case_prediction": null,
+      "f": 3,
+      "m": 10,
+      "r_f": 2
+    }
+  ],
+  "candidate_search_maximum": 220,
+  "candidate_search_total": 987,
+  "check_script_sha256": "10936964f3306c45670f14ba483922345b09192d06c0d2494267ef0eb426ffbc",
+  "families": [
+    {
+      "conductors": [
+        1,
+        2
+      ],
+      "kind": "even",
+      "m": 2,
+      "multiplicities": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "nu": 4,
+      "r": 1,
+      "rank": 1,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          0
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        1,
+        3
+      ],
+      "kind": "symmetric",
+      "m": 3,
+      "multiplicities": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "nu": 4,
+      "r": 1,
+      "rank": 2,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          18,
+          0,
+          0,
+          0
+        ],
+        [
+          18,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        1,
+        3
+      ],
+      "kind": "odd",
+      "m": 3,
+      "multiplicities": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "nu": 3,
+      "r": 1,
+      "rank": 1,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          0,
+          2,
+          0,
+          -1
+        ],
+        [
+          0,
+          2,
+          0,
+          -1
+        ],
+        [
+          0,
+          2,
+          0,
+          -1
+        ],
+        [
+          0,
+          2,
+          0,
+          -1
+        ],
+        [
+          0,
+          2,
+          0,
+          -1
+        ],
+        [
+          0,
+          2,
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        1,
+        2
+      ],
+      "kind": "even",
+      "m": 4,
+      "multiplicities": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "nu": 4,
+      "r": 1,
+      "rank": 1,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          12,
+          0
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        1,
+        4
+      ],
+      "kind": "odd",
+      "m": 4,
+      "multiplicities": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "nu": 3,
+      "r": 1,
+      "rank": 1,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        2,
+        4
+      ],
+      "kind": "even",
+      "m": 4,
+      "multiplicities": [
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "nu": 8,
+      "r": 2,
+      "rank": 2,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          32,
+          0
+        ],
+        [
+          32,
+          0
+        ],
+        [
+          72,
+          0
+        ],
+        [
+          72,
+          0
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        1,
+        5
+      ],
+      "kind": "symmetric",
+      "m": 5,
+      "multiplicities": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "nu": 4,
+      "r": 1,
+      "rank": 2,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          8,
+          0,
+          0,
+          0,
+          -4,
+          0,
+          4,
+          0
+        ],
+        [
+          8,
+          0,
+          0,
+          0,
+          -4,
+          0,
+          4,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          0,
+          -6,
+          0,
+          6,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          0,
+          -6,
+          0,
+          6,
+          0
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        1,
+        5
+      ],
+      "kind": "odd",
+      "m": 5,
+      "multiplicities": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "nu": 3,
+      "r": 1,
+      "rank": 1,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          0,
+          2,
+          0,
+          -1,
+          0,
+          1,
+          0,
+          -1
+        ],
+        [
+          0,
+          2,
+          0,
+          -1,
+          0,
+          1,
+          0,
+          -1
+        ],
+        [
+          0,
+          2,
+          0,
+          -1,
+          0,
+          1,
+          0,
+          -1
+        ],
+        [
+          0,
+          2,
+          0,
+          -1,
+          0,
+          1,
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        1,
+        2
+      ],
+      "kind": "even",
+      "m": 6,
+      "multiplicities": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "nu": 4,
+      "r": 1,
+      "rank": 1,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          8,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        1,
+        6
+      ],
+      "kind": "odd",
+      "m": 6,
+      "multiplicities": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "nu": 3,
+      "r": 1,
+      "rank": 1,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          0,
+          2,
+          0,
+          -1
+        ],
+        [
+          0,
+          2,
+          0,
+          -1
+        ],
+        [
+          0,
+          2,
+          0,
+          -1
+        ],
+        [
+          0,
+          2,
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        2,
+        6
+      ],
+      "kind": "symmetric",
+      "m": 6,
+      "multiplicities": [
+        [
+          2,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1
+        ]
+      ],
+      "nu": 8,
+      "r": 2,
+      "rank": 4,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          48,
+          0,
+          0,
+          0
+        ],
+        [
+          48,
+          0,
+          0,
+          0
+        ],
+        [
+          108,
+          0,
+          0,
+          0
+        ],
+        [
+          108,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        2,
+        6
+      ],
+      "kind": "odd",
+      "m": 6,
+      "multiplicities": [
+        [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "nu": 7,
+      "r": 2,
+      "rank": 2,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          0,
+          8,
+          0,
+          -4
+        ],
+        [
+          0,
+          8,
+          0,
+          -4
+        ],
+        [
+          0,
+          12,
+          0,
+          -6
+        ],
+        [
+          0,
+          12,
+          0,
+          -6
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        3,
+        6
+      ],
+      "kind": "even",
+      "m": 6,
+      "multiplicities": [
+        [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "nu": 12,
+      "r": 3,
+      "rank": 3,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          120,
+          0,
+          0,
+          0
+        ],
+        [
+          120,
+          0,
+          0,
+          0
+        ],
+        [
+          360,
+          0,
+          0,
+          0
+        ],
+        [
+          360,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        1,
+        7
+      ],
+      "kind": "symmetric",
+      "m": 7,
+      "multiplicities": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "nu": 4,
+      "r": 1,
+      "rank": 2,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          8,
+          0,
+          0,
+          0,
+          -4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          8,
+          0,
+          0,
+          0,
+          -4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          0,
+          -6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          0,
+          -6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        1,
+        7
+      ],
+      "kind": "odd",
+      "m": 7,
+      "multiplicities": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "nu": 3,
+      "r": 1,
+      "rank": 1,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        1,
+        2
+      ],
+      "kind": "even",
+      "m": 8,
+      "multiplicities": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "nu": 4,
+      "r": 1,
+      "rank": 1,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          8,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        1,
+        8
+      ],
+      "kind": "odd",
+      "m": 8,
+      "multiplicities": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "nu": 3,
+      "r": 1,
+      "rank": 1,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          0,
+          1,
+          0,
+          -1
+        ],
+        [
+          0,
+          1,
+          0,
+          -1
+        ],
+        [
+          0,
+          1,
+          0,
+          -1
+        ],
+        [
+          0,
+          1,
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        2,
+        4
+      ],
+      "kind": "even",
+      "m": 8,
+      "multiplicities": [
+        [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "nu": 8,
+      "r": 2,
+      "rank": 2,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          32,
+          0,
+          0,
+          0
+        ],
+        [
+          32,
+          0,
+          0,
+          0
+        ],
+        [
+          72,
+          0,
+          0,
+          0
+        ],
+        [
+          72,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        2,
+        8
+      ],
+      "kind": "odd",
+      "m": 8,
+      "multiplicities": [
+        [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "nu": 7,
+      "r": 2,
+      "rank": 2,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          8,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        4,
+        8
+      ],
+      "kind": "even",
+      "m": 8,
+      "multiplicities": [
+        [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "nu": 16,
+      "r": 4,
+      "rank": 4,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          448,
+          0,
+          0,
+          0
+        ],
+        [
+          448,
+          0,
+          0,
+          0
+        ],
+        [
+          1680,
+          0,
+          0,
+          0
+        ],
+        [
+          1680,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        1,
+        9
+      ],
+      "kind": "symmetric",
+      "m": 9,
+      "multiplicities": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "nu": 4,
+      "r": 1,
+      "rank": 2,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          8,
+          0,
+          -4,
+          0,
+          -4,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          -4,
+          0,
+          -4,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          -6,
+          0,
+          -6,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          -6,
+          0,
+          -6,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        1,
+        9
+      ],
+      "kind": "odd",
+      "m": 9,
+      "multiplicities": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "nu": 3,
+      "r": 1,
+      "rank": 1,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        3,
+        9
+      ],
+      "kind": "symmetric",
+      "m": 9,
+      "multiplicities": [
+        [
+          2,
+          0,
+          0,
+          2,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1
+        ]
+      ],
+      "nu": 12,
+      "r": 3,
+      "rank": 6,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          180,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          180,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          540,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          540,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        3,
+        9
+      ],
+      "kind": "odd",
+      "m": 9,
+      "multiplicities": [
+        [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "nu": 11,
+      "r": 3,
+      "rank": 3,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          0,
+          0,
+          0,
+          30,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -15,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          30,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -15,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          60,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -30,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          60,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -30,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        1,
+        2
+      ],
+      "kind": "even",
+      "m": 10,
+      "multiplicities": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "nu": 4,
+      "r": 1,
+      "rank": 1,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        1,
+        10
+      ],
+      "kind": "odd",
+      "m": 10,
+      "multiplicities": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "nu": 3,
+      "r": 1,
+      "rank": 1,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          -1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          -1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          -1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        2,
+        10
+      ],
+      "kind": "symmetric",
+      "m": 10,
+      "multiplicities": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "nu": 8,
+      "r": 2,
+      "rank": 4,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          32,
+          0,
+          0,
+          0,
+          -16,
+          0,
+          16,
+          0
+        ],
+        [
+          32,
+          0,
+          0,
+          0,
+          -16,
+          0,
+          16,
+          0
+        ],
+        [
+          72,
+          0,
+          0,
+          0,
+          -36,
+          0,
+          36,
+          0
+        ],
+        [
+          72,
+          0,
+          0,
+          0,
+          -36,
+          0,
+          36,
+          0
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        2,
+        10
+      ],
+      "kind": "odd",
+      "m": 10,
+      "multiplicities": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "nu": 7,
+      "r": 2,
+      "rank": 2,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          0,
+          8,
+          0,
+          -4,
+          0,
+          4,
+          0,
+          -4
+        ],
+        [
+          0,
+          8,
+          0,
+          -4,
+          0,
+          4,
+          0,
+          -4
+        ],
+        [
+          0,
+          12,
+          0,
+          -6,
+          0,
+          6,
+          0,
+          -6
+        ],
+        [
+          0,
+          12,
+          0,
+          -6,
+          0,
+          6,
+          0,
+          -6
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        5,
+        10
+      ],
+      "kind": "even",
+      "m": 10,
+      "multiplicities": [
+        [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "nu": 20,
+      "r": 5,
+      "rank": 5,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          1680,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1680,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          7560,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          7560,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        1,
+        11
+      ],
+      "kind": "symmetric",
+      "m": 11,
+      "multiplicities": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "nu": 4,
+      "r": 1,
+      "rank": 2,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          8,
+          0,
+          0,
+          0,
+          -4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          8,
+          0,
+          0,
+          0,
+          -4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          0,
+          -6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          0,
+          -6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        1,
+        11
+      ],
+      "kind": "odd",
+      "m": 11,
+      "multiplicities": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "nu": 3,
+      "r": 1,
+      "rank": 1,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        1,
+        2
+      ],
+      "kind": "even",
+      "m": 12,
+      "multiplicities": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "nu": 4,
+      "r": 1,
+      "rank": 1,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          8,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        1,
+        12
+      ],
+      "kind": "odd",
+      "m": 12,
+      "multiplicities": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "nu": 3,
+      "r": 1,
+      "rank": 1,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        2,
+        4
+      ],
+      "kind": "even",
+      "m": 12,
+      "multiplicities": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "nu": 8,
+      "r": 2,
+      "rank": 2,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          32,
+          0,
+          0,
+          0
+        ],
+        [
+          32,
+          0,
+          0,
+          0
+        ],
+        [
+          72,
+          0,
+          0,
+          0
+        ],
+        [
+          72,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        2,
+        12
+      ],
+      "kind": "odd",
+      "m": 12,
+      "multiplicities": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "nu": 7,
+      "r": 2,
+      "rank": 2,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          0,
+          8,
+          0,
+          -4
+        ],
+        [
+          0,
+          8,
+          0,
+          -4
+        ],
+        [
+          0,
+          12,
+          0,
+          -6
+        ],
+        [
+          0,
+          12,
+          0,
+          -6
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        3,
+        6
+      ],
+      "kind": "even",
+      "m": 12,
+      "multiplicities": [
+        [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "nu": 12,
+      "r": 3,
+      "rank": 3,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          120,
+          0,
+          0,
+          0
+        ],
+        [
+          120,
+          0,
+          0,
+          0
+        ],
+        [
+          360,
+          0,
+          0,
+          0
+        ],
+        [
+          360,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        3,
+        12
+      ],
+      "kind": "odd",
+      "m": 12,
+      "multiplicities": [
+        [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "nu": 11,
+      "r": 3,
+      "rank": 3,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          30,
+          0,
+          0,
+          0
+        ],
+        [
+          30,
+          0,
+          0,
+          0
+        ],
+        [
+          60,
+          0,
+          0,
+          0
+        ],
+        [
+          60,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        4,
+        12
+      ],
+      "kind": "symmetric",
+      "m": 12,
+      "multiplicities": [
+        [
+          2,
+          0,
+          0,
+          2,
+          0,
+          0,
+          2,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1
+        ]
+      ],
+      "nu": 16,
+      "r": 4,
+      "rank": 8,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          672,
+          0,
+          0,
+          0
+        ],
+        [
+          672,
+          0,
+          0,
+          0
+        ],
+        [
+          2520,
+          0,
+          0,
+          0
+        ],
+        [
+          2520,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        4,
+        12
+      ],
+      "kind": "odd",
+      "m": 12,
+      "multiplicities": [
+        [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "nu": 15,
+      "r": 4,
+      "rank": 4,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          0,
+          112,
+          0,
+          -56
+        ],
+        [
+          0,
+          112,
+          0,
+          -56
+        ],
+        [
+          0,
+          280,
+          0,
+          -140
+        ],
+        [
+          0,
+          280,
+          0,
+          -140
+        ]
+      ]
+    },
+    {
+      "conductors": [
+        6,
+        12
+      ],
+      "kind": "even",
+      "m": 12,
+      "multiplicities": [
+        [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "nu": 24,
+      "r": 6,
+      "rank": 6,
+      "twice_leading_derivatives_at_checked_ports": [
+        [
+          6336,
+          0,
+          0,
+          0
+        ],
+        [
+          6336,
+          0,
+          0,
+          0
+        ],
+        [
+          33264,
+          0,
+          0,
+          0
+        ],
+        [
+          33264,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "literal_port_family_checks": 166,
+  "numeric_threads": 1,
+  "predecessor_replay_sha256": "4649b5c0d3ddb4d276c9566440af28d2110a4dabc309e9382c6397678b408ac3",
+  "proof_sha256": "4436ecbc27f00ddfc44cd4b561f6d5501e5cf4766310a5c514645b229f773a94",
+  "rational_noise_margins": [
+    {
+      "R": 4,
+      "f": 1,
+      "gamma": "1/2",
+      "m": 2,
+      "real_field_degree": 1,
+      "separation_at_tau": "1/13835058055282163712",
+      "tau": "1/16384"
+    },
+    {
+      "R": 3,
+      "f": 1,
+      "gamma": "1/8",
+      "m": 3,
+      "real_field_degree": 2,
+      "separation_at_tau": "1/844424930131968",
+      "tau": "1/16384"
+    },
+    {
+      "R": 4,
+      "f": 2,
+      "gamma": "1/16",
+      "m": 3,
+      "real_field_degree": 2,
+      "separation_at_tau": "1/14507109835375550096474112",
+      "tau": "1/262144"
+    },
+    {
+      "R": 4,
+      "f": 2,
+      "gamma": "1/1024",
+      "m": 5,
+      "real_field_degree": 4,
+      "separation_at_tau": "1/15576890575604482885591488987660288",
+      "tau": "1/16777216"
+    },
+    {
+      "R": 12,
+      "f": 3,
+      "gamma": "1/24",
+      "m": 6,
+      "real_field_degree": 2,
+      "separation_at_tau": "1/1535175037792308333428204793537901332236607795414821059495780873978687716253034667450590788790378893463215471680472760594080138995223756800",
+      "tau": "1/38654705664"
+    },
+    {
+      "R": 11,
+      "f": 3,
+      "gamma": "1/497664",
+      "m": 9,
+      "real_field_degree": 6,
+      "separation_at_tau": "1/4986710875927470843313680220352911205757647032439629989029273707584689762362324059706688973306669705376328589153210286039707916036607103244827603929996138937225159534182400",
+      "tau": "1/200385994162176"
+    }
+  ],
+  "scope": "Finite corroboration only; all-parameter proofs are in instrument-noise-proof.txt. No numerical LW test.",
+  "status": "PASS",
+  "theory_pin": "2d094fc83ee81b573a4d462a0dea28b780aa6316",
+  "top_rank_prefactor_checks": [
+    {
+      "F": 2,
+      "M_sym": 2,
+      "b_top": "1",
+      "f": 2,
+      "g": 1,
+      "m": 3,
+      "p": 3,
+      "period_real_degree": 1,
+      "tau_top": "1/262144"
+    },
+    {
+      "F": 3,
+      "M_sym": 2,
+      "b_top": "1",
+      "f": 3,
+      "g": 1,
+      "m": 3,
+      "p": 3,
+      "period_real_degree": 1,
+      "tau_top": "1/589824"
+    },
+    {
+      "F": 4,
+      "M_sym": 3,
+      "b_top": "1",
+      "f": 4,
+      "g": 1,
+      "m": 3,
+      "p": 3,
+      "period_real_degree": 1,
+      "tau_top": "1/1048576"
+    },
+    {
+      "F": 2,
+      "M_sym": 3,
+      "b_top": "1/8",
+      "f": 2,
+      "g": 1,
+      "m": 5,
+      "p": 5,
+      "period_real_degree": 2,
+      "tau_top": "1/16777216"
+    },
+    {
+      "F": 3,
+      "M_sym": 3,
+      "b_top": "1/12",
+      "f": 3,
+      "g": 1,
+      "m": 5,
+      "p": 5,
+      "period_real_degree": 2,
+      "tau_top": "1/84934656"
+    },
+    {
+      "F": 4,
+      "M_sym": 6,
+      "b_top": "1/16",
+      "f": 4,
+      "g": 1,
+      "m": 5,
+      "p": 5,
+      "period_real_degree": 2,
+      "tau_top": "1/268435456"
+    },
+    {
+      "F": 2,
+      "M_sym": 4,
+      "b_top": "1/64",
+      "f": 2,
+      "g": 1,
+      "m": 7,
+      "p": 7,
+      "period_real_degree": 3,
+      "tau_top": "1/1073741824"
+    },
+    {
+      "F": 3,
+      "M_sym": 4,
+      "b_top": "1/144",
+      "f": 3,
+      "g": 1,
+      "m": 7,
+      "p": 7,
+      "period_real_degree": 3,
+      "tau_top": "1/12230590464"
+    },
+    {
+      "F": 4,
+      "M_sym": 10,
+      "b_top": "1/256",
+      "f": 4,
+      "g": 1,
+      "m": 7,
+      "p": 7,
+      "period_real_degree": 3,
+      "tau_top": "1/68719476736"
+    },
+    {
+      "F": 2,
+      "M_sym": 2,
+      "b_top": "3",
+      "f": 7,
+      "g": 3,
+      "m": 9,
+      "p": 3,
+      "period_real_degree": 1,
+      "tau_top": "1/129356443496218624"
+    },
+    {
+      "F": 3,
+      "M_sym": 2,
+      "b_top": "3",
+      "f": 10,
+      "g": 3,
+      "m": 9,
+      "p": 3,
+      "period_real_degree": 1,
+      "tau_top": "1/1099511627776000000"
+    },
+    {
+      "F": 4,
+      "M_sym": 3,
+      "b_top": "3",
+      "f": 13,
+      "g": 3,
+      "m": 9,
+      "p": 3,
+      "period_real_degree": 1,
+      "tau_top": "1/5307132620553846784"
+    }
+  ]
+}

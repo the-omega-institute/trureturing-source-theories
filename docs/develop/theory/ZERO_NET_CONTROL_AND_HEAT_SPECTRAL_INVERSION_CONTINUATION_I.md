@@ -4200,3 +4200,432 @@ contains no floating-point heat fitting. Algebraic-time separation uses
 the written transcendence theorem above, not numerical extrapolation.
 
 ## 追加锚（本行以下为增补区）
+
+## 76. Finite instrument-noise margins and sharp cyclic-port sample powers
+
+This appendix quantifies the positive coherent port (75.10) on exactly the
+isolated $A_m$ complexes of §§73–75. It retains all unit graph weights,
+the original $d=m+1$ stages, and either $D=d$ or the actual distinct-boundary
+lift $D=d+3\lceil\log_2(4m)\rceil$. Fix an edge $e=(a,b)$ incident to an
+original private vertex, oriented along its positive diamond cycle. In
+tree gauge the original chords carry $U$, with $U^m=I_f$; tags and the
+return chord carry identity. The known fibre rank is $f\geq1$, and
+$n=(n_0,\ldots,n_{m-1})$ is a nonnegative integer multiplicity vector
+with $\sum n_k=f$. Use precisely the actual edge transport $T_e$ in
+
+$$
+S_+\xi=\frac{|a\rangle\xi+i|b\rangle T_e\xi}{\sqrt2},\qquad
+y_n(t)=\operatorname{Tr}\!\left[e^{-tL_U}S_+(I_f/f)S_+^*\right]
+      =Q_+(t)/f\in[0,1].
+\tag{76.1}
+$$
+
+This is one normalized preparation and one binary positive effect.
+Coherent access to the actual transport is the calibration assumption
+already prescribed in (75.10); it is not obtained from an untwisted heat
+oracle. Full quantum-output access is a different experiment. The ambient
+torsion order $m$ is fixed, and sources obey the flat cyclic promise.
+
+**Theorem 76.1 (Exact rank-sensitive first jet).** Let $p$ be the least
+prime divisor of $m$, $g=m/p$, and
+$r_f=\max\{r:r\mid m,\ r<m,\ r\leq f\}$. For a nonzero difference
+$a=n-n'$ put $B=\sum a_k^+=\sum a_k^-\leq f$ and
+$\chi_r=\sum a_k\zeta_m^{rk}=A_r+iC_r$. Its first nonzero positive
+moment occurs at a proper divisor $r=r(a)$ of $m$, with
+
+$$
+r\leq\min\{B,g\},\qquad
+\nu(a)=\operatorname{ord}_{t=0}(y_n-y_{n'})=
+\begin{cases}4r-1,&C_r\ne0,\\4r,&C_r=0.\end{cases}
+\tag{76.2}
+$$
+
+Consequently, for the finite nonempty set of allowed differences,
+
+$$
+R_*(m,f)=\max_a\nu(a),\qquad 4r_f-1\leq R_*\leq4r_f.
+\tag{76.3}
+$$
+
+*Proof.* Write $M=4I-L_U$ and let $b_j$ be the $j$th derivative of
+$e^{4t}(Q_n-Q_{n'})$ at zero. Before the return threshold $2D+1$,
+the literal walk bound (75.2) gives diagonal winding support
+$|h|\leq\lfloor j/4\rfloor$ and transported-edge support
+$|h|\leq\lfloor(j+1)/4\rfloor$. If moments below $r$ vanish, then
+
+$$
+b_j=0\ (j<4r-1),\quad b_{4r-1}=-\beta_rC_r,\quad
+C_r=0\Longrightarrow b_{4r}=\alpha_rA_r,
+\qquad \beta_r\geq1,quad\alpha_r\geq2.
+\tag{76.4}
+$$
+
+Here $\beta_r$ is the negative winding coefficient of the actual edge
+walk, whose positive coefficient is zero by (75.8). If $w_a,w_b$ are
+the two rooted positive winding coefficients at length $4r$, then
+$\alpha_r=w_a+w_b$; each is at least one by local diamond repetition.
+When $C_r=0$ the edge contribution at order $4r$ vanishes. Thus both
+distinct diagonal roots are included. All closed lengths used here,
+including the extra closing edge, are below $2D+1$, since $r\leq g$.
+
+For $d_0=\gcd(m,r)$, the value $\chi_r$ is a cyclotomic conjugate
+of $\chi_{d_0}$; minimality forces $r=d_0$. If moments through $g$
+vanished, every nontrivial root order $n\mid m$ would be reached by
+$r=m/n\leq g$. Rational conjugacy and $\chi_0=0$ would make the
+degree-$<m$ polynomial $\sum a_kX^k$ vanish at all $m$th roots,
+forcing $a=0$. Finally the Jordan parts give two eigenvalue multisets
+of rank $B$. Equality of their first $B$ power sums forces equality
+of characteristic polynomials by Newton identities, proving $r\leq B$.
+Multiplication by $e^{-4t}/f$ preserves the first nonzero order.
+The lower bound in (76.3) follows from the physical pairs below. $\square$
+
+**Theorem 76.2 (Explicit finite-time instrument margin).** Use any proved
+integer upper bound $R\geq R_*(m,f)$, for example $R=4r_f$. Set
+
+$$
+h_m=\frac{\varphi(\operatorname{lcm}(m,4))}{2},\quad
+\gamma=\frac1{2(4f)^{h_m-1}},\quad
+\tau=\min\!\left\{\frac18,\frac{\gamma}{32f4^R}\right\},\quad
+s(t)=\frac{\gamma t^R}{4fR!}.
+\tag{76.5}
+$$
+
+For every real $0<t\leq\tau$ and every $n\ne n'$,
+
+$$
+|y_n(t)-y_{n'}(t)|\geq s(t)>0.
+\tag{76.6}
+$$
+
+Nearest-candidate recovery of all multiplicities succeeds for total
+absolute error strictly below $s(t)/2$. In particular $t=\tau$ is an
+explicit positive rational observation time. An effect error
+$\|\widetilde E-E\|_{\rm op}\leq\epsilon$ contributes at most
+$\epsilon$ to the normalized reading; additional bounded readout bias
+is added to that budget.
+
+*Proof.* The nonzero $2A_r$ or $2C_r$ is a real algebraic integer in
+$\mathbb Q(\zeta_{\operatorname{lcm}(m,4)})^+$, of degree at most
+$h_m$. Each conjugate has magnitude at most $4B\leq4f$. The nonzero
+integer norm gives $|A_r|$ or $|C_r|\geq\gamma$, including when the
+element lies in a proper subfield. Thus the leading $|b_\nu|\geq\gamma$.
+The graph degree bound gives $0\leq L_U\leq8I$ and $\|M\|\leq4$.
+Each Jordan part is a sum of $B$ isometric character-block compressions,
+so $|b_j|\leq2B4^j\leq2f4^j$. The shifted Taylor tail is at most
+$2f e^{4t}(4t)^{\nu+1}/(\nu+1)!$. Relative to
+$\gamma t^\nu/\nu!$, it is at most
+
+$$
+\frac{2fe^{4t}4^{\nu+1}t}{\gamma(\nu+1)}
+\leq\frac{16f4^Rt}{\gamma}\leq\frac12,
+\tag{76.7}
+$$
+
+using $t\leq1/8$, $e^{4t}<2$ and $\nu\leq R$. After multiplying by
+$e^{-4t}/f>1/(2f)$, the leading half gives
+$\gamma t^\nu/(4f\nu!)\geq s(t)$. The input state in (76.1) has
+trace one, proving the effect-error assertion. Candidate enumeration is
+finite, with $\binom{f+m-1}{m-1}$ possibilities; no efficient decoder
+or optimal numerical constant is asserted. Port-phase/preparation errors
+require their own budget, and arbitrary connection perturbations need
+not remain flat finite-order sources. $\square$
+
+**Proposition 76.3 (Physical near-collisions and all-rank criterion).**
+For a proper divisor $r\mid m$, put $n=m/r$ and
+$H_s(k)=\mathbf1_{\{k\equiv s\pmod n\}}$. Each $H_s$ has rank $r$,
+and its moment at $\ell$ is zero unless $r\mid\ell$, when it equals
+$r\zeta_n^{(\ell/r)s}$. The following are literal flat same-rank sources:
+
+| Condition | Multiplicities before common padding | First order | Conductors |
+| --- | --- | --- | --- |
+| $n$ even | $H_0$, $H_{n/2}$ | $4r$ | $r$, $2r$ |
+| $n$ odd | $2H_0$, $H_1+H_{n-1}$ | $4r$ | $r$, $m$ |
+| $n\geq3$ | $H_0$, $H_1$ | $4r-1$ | $r$, $m$ |
+
+Adding $f-B$ common trivial eigenvalues preserves the order and both
+conductors whenever $f\geq B$, the displayed pair's rank. Every pair
+with Jordan mass $B$ and first order $\nu$ obeys, for all $t>0$,
+
+$$
+|y_n(t)-y_{n'}(t)|\leq\frac{2B}{f}\frac{(4t)^\nu}{\nu!}.
+\tag{76.8}
+$$
+
+Hence $R_*$ is exactly the minimum-separation exponent as $t\downarrow0$
+with $m,f$ fixed. The complete closed cases are
+
+$$
+\begin{aligned}
+R_*&=4r_f&&\text{if }m/r_f\text{ is even or }f\geq2r_f,\\
+R_*&=4g-1&&\text{if }m\text{ is odd and }g\leq f<2g.
+\end{aligned}
+\tag{76.9}
+$$
+
+In particular even $m,f\geq g$ give $R_*=4g=2m$, and odd
+$m,f\geq2g$ give $R_*=4g$. For every odd prime power $m=p^a$,
+the all-rank formula is $R_*=4r_f-1$ if $f<2r_f$, and $4r_f$
+otherwise; for powers of two, $R_*=4r_f$ at every rank.
+
+For the remaining low-rank mixed moduli there is the exact finite
+criterion: $R_*=4r_f$ if and only if an integer vector $a$ satisfies
+
+$$
+\begin{gathered}
+\sum a_k=0,\quad \sum|a_k|\leq2f,\quad -f\leq a_k\leq f,\\
+\chi_\ell=0\ (1\leq\ell<r_f),\qquad
+\chi_{r_f}\ne0,\qquad \chi_{r_f}-\chi_{-r_f}=0.
+\end{gathered}
+\tag{76.10}
+$$
+
+If infeasible, $R_*=4r_f-1$. Equations are tested by integer polynomial
+reduction modulo the appropriate cyclotomic polynomial. There are at most
+$(2f+1)^m$ vectors to test. This settles each finite input algorithmically;
+a closed formula and conditioning prefactor for all remaining mixed
+low-rank sectors are not supplied here.
+
+*Proof.* The moment identity is a finite geometric sum. In the three rows
+the first differences are respectively $A_r=2r$,
+$A_r=2r(1-\cos(2\pi/n))$, and $C_r=-r\sin(2\pi/n)$.
+The conductor is $m/\gcd(m,\{k:n_k>0\})$; $H_0$ has conductor $r$,
+$H_1$ contains exponent one, and $H_{n/2}$ has conductor $2r$.
+These are diagonal $U$ on the original graph, satisfying every actual
+face word, including tag faces. They are not relaxed signed measures.
+For (76.8), sum the coefficient bound $2B4^j$ from $j=\nu$ and
+cancel $e^{4t}$ by the heat shift. A midpoint reading then makes both
+candidates compatible at error radius at least half the right side.
+
+The upper bound in (76.3) and the pairs prove the first line of (76.9)
+and the one-order alternative. At the top odd order $g$, vanishing
+below $g$ annihilates every root order greater than $p$. Fourier
+inversion leaves $a_k=b_{k\bmod p}$ repeated $g$ times, with $\sum b=0$.
+If $C_g=0$, then $\sum(b_s-b_{-s})X^s$ vanishes at a primitive
+$p$th root; its degree is at most $p-1$ and its value at one is zero,
+so it is zero. A nonzero symmetric zero-sum integer vector on an odd
+$p$-cycle has positive mass at least two: mass one would put both
+Jordan atoms at the unique inversion-fixed site. Thus a real last jet
+requires $B\geq2g$. The last row attains $4g-1$ at rank $g$.
+
+For odd prime powers, vanishing below $r=r_f$ kills all root orders
+larger than $m/r$. The remaining orders divide $m/r$, so $a$ is
+periodic with that period and repeated $r$ times. If $f<2r$, its
+period is $\delta_s-\delta_t$. Distinct odd-order roots have distinct
+sines: equality would require their angles to sum to $\pi$ modulo
+$2\pi$. Thus the last jet is odd. The displayed pairs attain both
+prime-power cases. Finally (76.10) is precisely the real-last-jet
+condition; Jordan splitting and padding turn each solution into a
+physical witness. Nonzero remainders are a finite union of integer
+linear inequalities, so the test has no transcendence decision. $\square$
+
+**Proposition 76.4 (Sharper top-regime rank prefactors).** Write
+$\Delta_{\min}(t)=\min_{n\ne n'}|y_n(t)-y_{n'}(t)|$. For odd $m$
+and $f\geq2g$, put
+
+$$
+F=\lfloor f/g\rfloor,\quad d_p=(p-1)/2,\quad
+b_{\rm top}=g(4F)^{-(d_p-1)},\quad
+M_{\rm sym}=\binom{\lfloor F/2\rfloor+d_p}{d_p},\quad
+\tau_{\rm top}=\min\{\tau,\gamma/b_{\rm top}\},\quad R=4g.
+\tag{76.11}
+$$
+
+Then throughout $0<t\leq\tau_{\rm top}$,
+
+$$
+\frac{b_{\rm top}t^R}{4fR!}\leq\Delta_{\min}(t)
+\leq\frac{3\alpha_g gF\,t^R}{fR!(M_{\rm sym}-1)}.
+\tag{76.12}
+$$
+
+For fixed $m$, both coefficients have rank order $F^{-d_p}$. These
+full-multiplicity prefactor witnesses need not have different conductors.
+For even $m,f\geq g$, the exact limiting coefficient is
+$2\alpha_g g/[f(4g)!]$. For odd $m,g\leq f<2g$, it is
+
+$$
+\lim_{t\downarrow0}\frac{\Delta_{\min}(t)}{t^{4g-1}}
+=\frac{\beta_g g}{f(4g-1)!}\,delta_{\sin}(p),\qquad
+\delta_{\sin}(p)=2\sin(\pi/p)\sin(\pi/(2p)).
+\tag{76.13}
+$$
+
+In these two cases choose respectively $b_{\rm top}=4g$ and
+$b_{\rm top}=4g/p^2$, and use the same definition of $\tau_{\rm top}$;
+the lower bound in (76.12) holds with the relevant $R=R_*$.
+
+*Proof.* At an odd top even jet, the period $b$ above is symmetric and
+has positive mass at most $F$. The nonzero $2A_g/g$ is an algebraic
+integer in the real $p$th cyclotomic field of degree $d_p$, with
+conjugates bounded by $4F$. Thus
+$|b_R|=\alpha_g|A_g|\geq b_{\rm top}$. The same tail estimate applies.
+For lower-order pairs, (76.6)'s proof gives at least
+$\gamma t^{R-1}/[4f(R-1)!]$, which dominates the claimed bound when
+$t\leq\gamma/b_{\rm top}$.
+
+For the upper bound choose all symmetric nonnegative $p$-vectors of
+mass $F$ given by $v_s=v_{-s}=x_s$ and
+$v_0=F-2\sum x_s$, with $\sum x_s\leq\lfloor F/2\rfloor$.
+There are exactly $M_{\rm sym}$ such vectors. Repeat each $g$ times
+and pad by $f-gF$ trivial eigenvalues. Their $A_g$ values are distinct:
+an equal-value difference would be a zero-sum multiple of $\Phi_p$
+of degree at most $p-1$, hence zero. They lie in an interval of length
+$2gF$, so a pair has $0<|\Delta A_g|\leq2gF/(M_{\rm sym}-1)$.
+Its tail is at most half its leading term by (76.7), giving (76.12).
+
+For even $m$ the last period is $(c,-c)$, so the least nonzero
+$|A_g|=2g$. In the odd intermediate-rank regime it is
+$\delta_s-\delta_t$. The sine-difference formula bounds each nonzero
+gap by $2\sin(\pi/p)\sin(\pi/(2p))$ from below. Compatible sum and
+difference residues attain both factors because two is invertible
+modulo $p$. Finally $\sin(\pi/p)\geq2/p$ and
+$\sin(\pi/(2p))\geq1/p$ give the rational lower constant.
+Taking the minimum over finitely many analytic pairs justifies the
+limiting coefficients. The numerical prefactor in (76.5) is deliberately
+conservative; these results distinguish its sharp time power from its
+nonoptimal general rank dependence. $\square$
+
+**Theorem 76.5 (Sharp Bernoulli short-time sample exponent).** Consider
+independent binary executions of (76.1), with zero calibration bias.
+For $0<t\leq\tau$ and $s=s(t)$, nearest-candidate classification
+has worst-input error at most $\alpha$ whenever
+
+$$
+N\geq\frac{24t+4s/3}{s^2}\log\frac2\alpha.
+\tag{76.14}
+$$
+
+For a physical pair with order $\nu$ and
+$K=(2B/f)4^\nu/\nu!$, any test with both errors at most
+$\alpha<1/2$, using at most $N$ shots with possibly private randomized
+and adaptive ages in $(0,t]$, must satisfy
+
+$$
+N\geq\frac{(1-2\alpha)\log((1-\alpha)/\alpha)}
+                 {5K^2t^{2\nu-1}}.
+\tag{76.15}
+$$
+
+Thus for fixed $m,f,\alpha$, choosing $R=R_*$ in (76.5) gives
+matching minimax exact-classification sample power $t^{-(2R_*-1)}$.
+The deterministic minimum-gap power is $t^{R_*}$. In the top odd
+even-jet regime (76.12) also matches rank power $F^{2d_p}$; the even
+top regime matches $(f/g)^2$, within the explicit common shrinking
+time window. These rank lower bounds concern full multiplicities.
+
+*Proof.* For every candidate,
+
+$$
+y_n'(0)=-c,\quad c=(\deg(a)+\deg(b))/2\in\{5/2,3\},\quad
+ct e^{-8t}\leq1-y_n(t)\leq ct,\quad y_n(t)\geq e^{-8t}.
+\tag{76.16}
+$$
+
+The direct-edge phase makes the coherent cross term at first order
+purely imaginary. The other inequalities follow from the positive
+spectral measure of $0\leq L_U\leq8I$, whose first moment is $c$.
+Hence variance is at most $3t$. Bernstein's inequality at deviation
+$s/2$ gives $2\exp[-Ns^2/(24t+4s/3)]$, proving (76.14).
+For $t\leq1/8$, (76.16) gives
+$y(1-y)\geq ct e^{-16t}>2t/9$. The elementary Bernoulli bound and
+(76.8) yield
+
+$$
+\operatorname{KL}(\operatorname{Ber}(y_1(t))\Vert
+ \operatorname{Ber}(y_2(t)))
+\leq\frac{(y_1-y_2)^2}{y_2(1-y_2)}
+\leq5K^2t^{2\nu-1}.
+\tag{76.17}
+$$
+
+Data processing to the decision event costs at least
+$(1-2\alpha)\log((1-\alpha)/\alpha)$. The conditional KL chain
+rule gives the same upper bound per shot for every chosen age at most
+$t$, including stopping and private coins. A maximizing difference in
+the finite class supplies $\nu=R_*$, giving the matching time power.
+For (76.12)'s close pair its separation constant has order $F^{-d_p}$;
+substituting its upper bound in (76.17) and the uniform lower bound in
+(76.14) proves the rank powers. The even case uses the same half-tail
+bound and the exact last coefficient. The improvement over Hoeffding's
+nonmatching power $2R_*$ comes from failure probability proportional
+to $t$. More shots do not remove an unknown fixed bias exceeding the
+deterministic margin. No squared-loss or full quantum-output minimax
+claim is implicit. $\square$
+
+**Corollary 76.6 (Represented conductor and actual CSS flux).** Correct
+multiplicity recovery computes exactly
+$\ell=\operatorname{lcm}_{n_k>0}m/\gcd(m,k)$, with
+$\operatorname{im}\rho=C_\ell$ and $\ker\rho=\langle g^\ell\rangle$.
+The conductor-separated pairs of Proposition 76.3 attain the stated
+closed-case time powers, so asking only for the conductor does not
+improve those powers. No conductor-only optimal rank prefactor is
+deduced from Proposition 76.4's pigeonhole pairs.
+
+For a prime $p\mid m$ under the additional promise $U^p=I$, occupied
+$k=(m/p)a$ give the actual dual CSS logical-flux labels
+$a\in\mathbb F_p$. On the unchanged ambient graph, (76.5) may use
+arithmetic field parameter $p$ and the sharp exponent
+
+$$
+R=\begin{cases}3,&p\text{ odd},\ f=1,\\4,&\text{otherwise}.
+\end{cases}
+\tag{76.18}
+$$
+
+The corresponding Bernoulli powers are five and seven. These bounds
+recover supplied flat source labels, not encoded quantum states, and
+add no logical qudit or distance improvement.
+
+*Proof.* Character orders are the stated divisors, so the conductor
+formula is (75.11). The §73 cocycle is one on the first original
+alternate edge of each stage and zero on the other edges and tags.
+It pairs to one with every original $b_i$ and annihilates all faces
+modulo $p$. Thus $a$ times it is exactly the stated dual label under
+the homology/Pauli commutator pairing with the inherited ordered sign.
+A nonzero zero-sum integer difference on $p$ roots cannot have
+$\chi_1=0$: its polynomial would be a multiple of $\Phi_p$ with
+value zero at one. At odd $p$ and rank one, distinct sines give order
+three; $2\delta_0$ versus $\delta_1+\delta_{p-1}$ attains order four
+at rank two and after padding. For $p=2$, $\delta_0$ versus
+$\delta_1$ attains order four. These pairs have different conductors.
+The norm and graph bounds remain valid with arithmetic parameter $p$;
+the graph itself is not replaced by $A_p$. $\square$
+
+### 76.7. Fixed-time limitation, provenance and independent replay
+
+At any fixed positive algebraic $t$, §75 gives distinct exact readings
+for $M=\binom{f+m-1}{m-1}$ candidates. Their values lie in
+$[e^{-8t},1]$, so ordering them gives an actual same-rank pair with
+$0<|\Delta y(t)|\leq(1-e^{-8t})/(M-1)$. It need not separate
+conductors. Lindemann–Weierstrass supplies exact injectivity at that
+time, not an effective quantitative margin. This fixed-time obstruction
+and the rank-dependent shrinking window (76.5) are different statements.
+For an unnormalized trace, all separations are multiplied by $f$.
+
+The [author research proof](../../../replay/hodge-noise-76/author/instrument-noise-proof.txt)
+was developed on Theory pin `2d094fc83ee81b573a4d462a0dea28b780aa6316`.
+The [independent exact audit](../../../replay/hodge-noise-76/audit/independent-audit.txt)
+checked it against §§73–75 and the original complexes. Their bytes and
+attribution are retained; existing Theory sources remain The Omega
+Institute/CC-BY-4.0. The preceding written proofs publish the audited
+quantitative extension, while the earlier exact inversion, cycle
+construction and standard arithmetic/statistical ingredients retain
+their original attribution. No external-priority certification, new Pro
+review, Lean/kernel acceptance or frozen coverage is claimed.
+
+Run `python3 replay/hodge-noise-76/check_exact.py` for the adapted
+[author replay](../../../replay/hodge-noise-76/check_exact.py), or
+`python3 replay/hodge-noise-76/independent_replay.py` for the
+[independent implementation](../../../replay/hodge-noise-76/independent_replay.py).
+The latter imports no author mathematical helpers: it reconstructs the
+literal graph and cyclotomic arithmetic, checks 536 ports and 2,544
+family jets, 372 physical arithmetic families through $m=60$, the
+original real/Ramanujan witnesses, 52 rank cases with 17,027 candidates
+(at most 3,654 per case), flux restrictions, 949 nonzero real norms,
+sine-gap attainment at 13 odd primes, and four rigorous rational-time
+enclosures. The [expected outputs and hashes](../../../replay/hodge-noise-76/provenance.json)
+are finite corroboration of the universal proofs, not numerical heat
+fitting or a transcendence test. The scoped formalization follow-up is
+the existing [request #1943](https://github.com/the-omega-institute/trureturing-requests/issues/1943).
+
+## 追加锚（本行以下为增补区）
