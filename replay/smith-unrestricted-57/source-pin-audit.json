@@ -1,0 +1,49 @@
+{
+  "source_pin": "54ff6d630793348fef98301f08ee10ec8e7593bb",
+  "manuscript": "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_I.md",
+  "bytes": 225169,
+  "lines": 3873,
+  "sha256": "9dc203fe8a9271ceb822cec1e4ad5514186fcfaf749b7a08f9f6f112780ad165",
+  "author_pin": "354387b7e9f2f994d6df26a5a2bc07b94e7ed625",
+  "author_pin_smith_bytes_identical": true,
+  "theory_blobs": {
+    "54ff6d630793348fef98301f08ee10ec8e7593bb": {
+      "sha256": "9dc203fe8a9271ceb822cec1e4ad5514186fcfaf749b7a08f9f6f112780ad165",
+      "bytes": 225169,
+      "lines": 3873
+    },
+    "354387b7e9f2f994d6df26a5a2bc07b94e7ed625": {
+      "sha256": "9dc203fe8a9271ceb822cec1e4ad5514186fcfaf749b7a08f9f6f112780ad165",
+      "bytes": 225169,
+      "lines": 3873
+    }
+  },
+  "exact_source_uses": {
+    "45.1": "Integral lifts, distance nine, static completions and finite-seed reduction",
+    "45.2/45.7": "Unrestricted lower 56, including private seeds",
+    "45.4": "Weighted actual-coordinate finish",
+    "45.8": "Original entire ambient response and query-free inverse",
+    "54/55": "Prescribed 48/50 prefixes only, no contradiction",
+    "56": "Fixed pair/CSS problem; no adaptive full-current inference"
+  },
+  "author_files": {
+    "marked-closure.txt": "28e755baf578c6add80908a5776610beb1c15a56b7f1077f2f64a7465c31697d",
+    "early_vertical_result.json": "7532f5f7a71398eddf394424ad6341f1a587b84d08b23a2bb9288769f66798e5",
+    "early_vertical_check.py": "107aa45a245c1b6332ee7f95f2efc9f4ab4139a8e8e9d6ed2cbaf5b36938feb8",
+    "proof.txt": "4dc4516e9c43daf1874c694c27dce348e09340f3880bf69115318206e23fd67a",
+    "unanimous-all-syndromes.txt": "ae08dc26e5c057bc4fd47d8ce76d535e70bbc73faaf925f65ca183182a8e291b"
+  },
+  "replay": {
+    "status": "PASS",
+    "static_words": 18924,
+    "separate_exhaustive_marked_coefficient_fibres": 3669,
+    "full_current_moduli": "Every d>=2 by proof",
+    "full_response_precision": "p^k on the original complex of Proposition 45.8"
+  },
+  "scope_correction": "Response equality is asserted at the specified prime-power precision. Section 56 fixed pair/CSS count is not used as an adaptive full-current bound. Original conditional-source unfinished statements remain historical; new combined append closes their question.",
+  "pro_review": {
+    "available": false,
+    "failure": "context_length_exceeded / prompt_too_long@typing",
+    "approval_claimed": false
+  }
+}

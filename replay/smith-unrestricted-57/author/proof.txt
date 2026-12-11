@@ -1,0 +1,318 @@
+EARLY ENDPOINT VERTICALS SEPARATE THE SECTION 55 ADVERSARY
+An all-modulus, original-coordinate routing certificate; 2026-12-11
+
+Source boundary and result
+--------------------------
+The sole mathematical source is Theory commit
+354387b7e9f2f994d6df26a5a2bc07b94e7ed625, especially
+SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_I Sections 45, 49, 54-55.
+Section 56 concerns a different fixed-readout problem and is not used.
+I read the saved Section 55 replay and its result, rather than regenerating
+its minimax game. The new checker imports only its geometry/current helpers;
+the old solver and old enumeration are never called.
+
+This work selects the pre-prefix separation target. Here is the result:
+
+After TWO unanimous original-segment readings on EVERY path (40 queries),
+suppose the OBSERVED row-total syndrome is delta D_ab, delta != 0. Query the
+actual V_a and V_b at queries 41 and 42. Their replies choose a third U_ab
+or L_ab segment at query 43, and, on the long branch, a third P_ac or L_ac
+segment at query 44. Weighted physical continuation then recovers the entire
+current by query 56, over EVERY Z/d and every legal static received word in
+this entire observed 40-read fibre, including nonunit/order-two delta.
+
+This is more than a test on the ten Section 55 lower-bound currents. The
+complete earlier fibre has 6d+24 currents, including 32 detour currents,
+rather than Section 55's 6d currents and eight detours. No third repeats,
+true totals, scalar output, candidate identity or clean vertical replies
+are supplied. The exact hidden-amplitude separators are identified below.
+
+This is a conditional routing theorem, not an unrestricted upper cap 56.
+It shows precisely how to escape the fixed-48 obstruction BEFORE doing
+the eight third repeats. The unrestricted lower bound remains 56; no
+unrestricted lower bound 57 is claimed. The remaining global frontier is
+specified at the end.
+
+1. Literal geometry, observations, and the true budget
+------------------------------------------------------
+Rows, in order, are (ab,ac,cb,ad,db), with their indicated orientations.
+Every row has internally private oriented paths U,P,L,Q of lengths 4,5,4,5.
+There are four single-use verticals V_v from v^- to v^+. There are 94
+physical mask edges and 78 vertices. Path coefficients obey
+
+  T=U+P+L+Q,       DT=0,       V=-D(U+P).
+
+D is head-positive source incidence. Every such solution in R=Z/d lifts
+to an integral mask circulation (Section 45.1); the proof uses no division.
+Honest inputs are integral circulations reduced to R and zero-extended
+to the original finite ambient edge set. One complete received word is
+fixed before any private seed and differs on at most FOUR original
+coordinates. Off-mask changes use the same budget.
+
+Read first one segment on each of the 20 paths, then a second segment on
+each. The branch predicate is equality of the two actual replies on each
+path, and DF=delta D_ab for the five reported totals F, with delta != 0.
+Both conditions are computed from these replies. A marked pair exits this
+branch; it is not assumed away in a purported global policy.
+
+Decrease the reported U_ab coefficient by delta and use V=-D(U+P) to
+construct a comparison current C. Its source totals are conserved. This
+is a known integral-liftable residue current inferred from observations.
+Subtract C(q) from every subsequent raw reply at its original coordinate.
+The normalized 40 replies are delta on the two U_ab segments and zero
+on the other 38. No coordinate sum is queried.
+
+For reproducibility use the inherited zero-based physical indexing: path
+type q=4e+j, j=(U,P,L,Q), with offsets
+
+  (0,4,9,13,18,22,27,31,36,40,45,49,54,58,63,67,72,76,81,85).
+
+The 40 reads are offsets[q] and offsets[q]+1, each for q=0,...,19.
+V_a,V_b,V_c,V_d have IDs 90,91,92,93. Query 43 is ID 2 or 11;
+query 44, when requested, is ID 24 or 29. All are unused original edges.
+Each path keeps its actual residual capacity (2,3,2,3); each vertical
+has capacity one. No shared vertical is duplicated.
+
+2. COMPLETE earlier fibre: 6d+24 physical currents
+--------------------------------------------------
+Let r^0=delta U_ab be the normalized reported horizontal vector. For a
+candidate h put epsilon=r^0-h. Each nonzero epsilon coefficient costs TWO
+substitutions on the 40 reads. Thus at most two path coefficients change,
+and the exact conservation constraint is
+
+  sum_q D_row(q) epsilon_q = delta D_ab.
+
+The exhaustive list is:
+
+  (i) One changed ab path: epsilon_i=delta, for any of its four paths.
+      Four currents, each with prefix cost 2.
+
+ (ii) Two changed ab paths: epsilon_i=alpha, epsilon_j=delta-alpha,
+      alpha not in {0,delta}, for each unordered pair i,j.
+      6(d-2) currents, each with prefix cost 4.
+
+(iii) Either detour (ac,cb) or (ad,db): choose ANY of its four paths on
+      each of its two rows and set both errors to delta.
+      2*4*4=32 currents, each with prefix cost 4.
+
+Each current is h=r^0-epsilon with the FORCED physical vertical vector.
+For completeness, one changed row must be ab. If two different changed
+rows include ab, a non-ab endpoint forces the other error to vanish. If
+they exclude ab, their union with ab cannot have a leaf: that leaf's unit
+incidence sign would force a nonzero error to vanish. They must form
+one of the two source triangles. Endpoint equations force both errors
+to be delta. Two changes on a single row must both be on ab and sum to
+delta. This works over rings with zero divisors, since only unit signs
+are eliminated. Different error vectors give different currents.
+
+The four cost-2 currents are
+
+  Z=0, A=delta(U_ab-P_ab), B=delta(U_ab-L_ab), E=delta(U_ab-Q_ab).
+
+Their remaining allowances are two, NOT zero. Every other current is
+saturated: any further disagreement eliminates it. All shapes here
+include their genuine forced verticals and admit integral lifts.
+
+3. The exact pre-prefix separators
+---------------------------------
+Write a,b for the normalized OBSERVED replies at V_a,V_b. Their values
+are not declared truthful for the cost-2 candidates. For those candidates
+the prediction table is
+
+             V_a     V_b     U_ab     L_ab
+  Z           0       0       0        0
+  A           0       0      delta     0
+  B          delta  -delta   delta   -delta
+  E          delta  -delta   delta     0.
+
+For a saturated detour with first selected path i and second path j,
+
+  V_a=delta(1-1_{i upper}),   V_b=-delta(1-1_{j upper}).
+
+Consequently a in {0,delta}, b in {0,-delta} select a layer on each
+detour row: upper iff a=0 on its first row, upper iff b=0 on its second.
+There are exactly 2*2*2=8 saturated detours with those two replies.
+
+Among the ab split currents the only possible unspecialized amplitude
+families after such replies are:
+
+  a=b=0:
+    F_0(t)=t(U_ab-P_ab),                  t not in {0,delta};
+
+  a=delta, b=-delta:
+    F_1(t)=delta U_ab-t L_ab+(t-delta)Q_ab, t not in {0,delta}.
+
+These formulas include all verticals. For two distinct t,t', F_0(t)
+and F_0(t') differ EXACTLY on the original U_ab and P_ab segments.
+F_1(t) and F_1(t') differ EXACTLY on the original L_ab and Q_ab segments.
+Every other original coordinate, including every vertical and off-mask
+edge, is constant within the respective family. Thus, when the family
+has more than one member, these are exactly its single-coordinate
+amplitude separators. For d=2 the families are empty; for d=3 they have
+one member. No division by t, delta or their difference is required.
+
+This identifies the role of the early V_a query: its two ordinary replies
+select which layer needs an amplitude probe, before spending third repeats
+on detour rows. It is followed by U_ab if a=0, and L_ab if a=delta.
+Merely moving a query earlier while still committing to all 48 old reads
+would not escape the old conditional theorem. This route actually replaces
+those eight third repeats with reply-dependent observations.
+
+4. Physical upper policy and complete weight certificate
+--------------------------------------------------------
+For every compatible current keep its ACTUAL discrepancy count c<=4 and
+weight 5-c. On reading a fresh original coordinate, increase c by one
+exactly for candidates whose predicted residue differs from the reply.
+Delete a candidate at c=5. This includes third-value corruptions.
+
+If the total weight is W, Section 45.4 finishes in at most W-1 further
+original-coordinate queries. Indeed two distinct surviving currents must
+differ on an unused physical coordinate: otherwise their full distance
+would be at most their combined observed costs, at most 8, contradicting
+the literal physical minimum distance 9. Query the first such coordinate
+in the fixed physical ordering. At least one live weight drops at each
+reply and the honest candidate survives. This also proves the procedure
+never exhausts its needed paths or reuses a vertical.
+
+Prelude: read V_a and V_b (IDs 90 and 91), in that order.
+
+Case I: a not in {0,delta}.
+After V_a the four low-cost candidates each have cost 3. The only
+saturated survivors are four cross-layer ab splits with upper sum a.
+They all predict V_b=-a. No detour survives. If b=-a, the low-cost
+candidates now have cost 4 (because -a is neither 0 nor -delta), and
+W=4+4=8. If b is 0 or -delta, W=6 and no split survives. Otherwise
+W=4. Finishing costs at most 2+7=9 queries after the 40 reads.
+
+Case II: a in {0,delta}, but b not in {0,-delta}.
+No saturated candidate survives. Of the four low-cost candidates two
+have weight 2 and two have weight 1, so W=6. Finish within 2+5=7.
+
+Case III: a in {0,delta}, b in {0,-delta}.
+The four low-cost weights, in order Z,A,B,E, are respectively
+
+  (a,b)=(0,0):              (3,3,1,1)
+  (a,b)=(0,-delta):         (2,2,2,2)
+  (a,b)=(delta,0):          (2,2,2,2)
+  (a,b)=(delta,-delta):     (1,1,3,3).
+
+Their sum is always 8. Eight saturated detours remain. The only possible
+extra currents are the corresponding family F_0 or F_1 above.
+
+If a=0 read a third U_ab segment (ID 2), and put u=delta.
+If a=delta read a third L_ab segment (ID 11), and put u=0.
+Let r be its normalized observed reply. All eight detours predict u.
+
+If r != u, all detours disappear. If r is the other special predicted
+value (0 in the U case, -delta in the L case), the low-cost weight sum
+is 5 and no split family survives. For any third residue that sum is 4
+and at most ONE amplitude-split current survives, of weight 1. Thus
+W<=5, and finishing costs at most 3+4=7 queries after the 40 reads.
+
+If r=u, both amplitude families disappear, the four low-cost weights
+sum to 7 and all eight detours remain with weight 1. Hence W=15.
+These four low-cost currents are all still live. Now:
+
+  if a=0 read a third P_ac segment (ID 24);
+  if a=delta read a third L_ac segment (ID 29).
+
+Exactly TWO of the eight detours predict -delta at this physical edge.
+The other six detours and all four low-cost currents predict zero.
+The two nonzero detours are the two choices for the second path on cb
+when the first selected ac path equals the queried path. The other
+triangle contributes four zero predictions.
+
+The complete resulting weight table is:
+
+  reply at query 44       remaining weight W
+          0                       13
+        -delta                     5
+  any other residue                3.
+
+For zero, exactly two saturated currents are eliminated. For -delta,
+six are eliminated and all four low-cost weights decrease by one,
+leaving 2+(7-4)=5. For any other residue all eight are eliminated and
+the four low-cost weights decrease by one, leaving 3. Deleting weight
+zero agrees with these counts. Therefore this longest prelude plus
+weighted finish costs at most 4+13-1=16 queries after query 40.
+
+Every branch has total at most 56. All equality/disequality tests above
+are valid for arbitrary R=Z/d, including delta=-delta. At no point is an
+observed reply treated as evidence of a noiseless low-cost hypothesis.
+This proves the stated all-modulus routing theorem.
+
+5. Static words, seed quantifiers, and full ambient output
+---------------------------------------------------------
+All operations above read the same complete static word, and each reads
+one unused original coordinate. The actual honest current belongs to the
+complete fibre and remains live, since at most four total disagreements
+are allowed. Counting only queried mask discrepancies can only enlarge
+the list if some substitutions occur elsewhere. Thus the upper proof
+also handles every permitted off-mask corruption, without extra budget.
+The policy is deterministic and consequently meets the private-randomized
+hard-cap requirement without selecting a word after seeing a seed.
+
+At precision p^k, use exactly the original ambient matrices B1,B2 and
+zero-extension i from Section 45.8. With
+
+  Delta1=B1^T B1+B2 B2^T,  A_p=I+p Delta1,
+  G=sum_{j=0}^{k-1}(-p Delta1)^j,
+
+we have G A_p=A_p G=I modulo p^k. Once the current z is recovered,
+output the ENTIRE A_p i(z), including every original off-mask output
+coordinate. Conversely restrict G times the response to the mask to
+recover z. This is the same query-free equivalence as Sections 54-55;
+neither the physical oracle nor the target vector is compressed or
+replaced. The new 56 routing bound therefore holds for the full ambient
+response on exactly this branch. No new ambient matrix reconstruction
+or Lean/kernel verification is claimed.
+
+6. Verification and the remaining unrestricted frontier
+-------------------------------------------------------
+The adjacent early_vertical_check.py is a small standard-library checker.
+Run: python3 -I -B early_vertical_check.py
+It verifies the SHA-256 of the saved Section 55 program before importing
+only its helpers. It constructs the literal 78-vertex/94-edge incidence,
+checks all generated current boundaries, and checks the NEW complete
+fibre, early prelude, and physical continuation. Its cached fibre has
+only 6d+24 entries; there is no minimax search or native-domain search.
+
+It checks every possible legal prelude residue trace for d=2,...,12,16,18
+and every nonzero delta (98 modulus/increment cases). These finite checks
+corroborate the universal case table; all-modulus validity is proved above,
+not inferred from the sampled rings.
+
+For d=2 it replays the COMPLETE normalized static mask-word fibre:
+four cost-2 currents each allow any zero, one, or two substitutions among
+the 54 unused physical coordinates; the 32 saturated detours allow none.
+There are exactly
+
+  4*(1+54+binom(54,2))+32 = 5976
+
+such words. It also checks the same 5976 words after one specified
+nonzero integral-current translation. These are finite physical tests,
+not exhaustive nonbinary/ambient word enumeration. The saved old 59-query
+word is replayed under the NEW route as a separate regression check.
+Exact counts, physical traces and the longest new witness are in
+early_vertical_result.json; final.txt records the observed results.
+
+The unresolved global task is now concrete. A candidate unrestricted
+policy can start with two readings per path and route this whole common-
+edge unanimous-syndrome branch within 56. To prove unrestricted <=57 by
+that architecture, every OTHER legal 40-read transcript still needs an
+at-most-17-query original-coordinate continuation: in particular marked
+pairs (at most four marked paths), and unanimous replies whose observed
+syndrome is not a nonzero multiple of D_ab. A <=56 proof would require
+16 there. The present theorem does not supply those continuations.
+
+The Section 55 adversary thus does not promote to an unrestricted 57
+lower bound merely by forgetting its prefix. Its entire larger earlier
+fibre has the explicit 56 route above. Any unrestricted >=57 certificate
+must either obstruct this route on another observable branch or use a
+different family/causal branching argument. The inherited unrestricted
+lower bound 56 is retained with its original scope and attribution.
+
+Only this requested folder was written. No worktree, repository change,
+Lean build, subprocess swarm, broad search computation or temporary tree
+was created. The retained Python, proof, result and final text are the
+deliverables; there are no disposable task artifacts to clean up.

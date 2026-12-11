@@ -1,0 +1,62 @@
+**Proposition 57.3 (Every unanimous branch finishes by fifty-six).**
+Every legal unanimous forty-read transcript, regardless of its observed
+syndrome, has a full-current continuation using at most sixteen fresh
+original coordinates.
+
+**Proof.** Proposition 57.2 handles every nonzero single-row syndrome.
+For $\sigma=0$ subtract the reporting current, including its forced
+verticals. It has cost zero and weight five. Every competitor is an
+opposite two-path change on one row and has cost four. Query $V_a,V_b$.
+A same-layer pair has zero verticals; a cross-layer pair has nonzero
+opposite verticals precisely at that row's endpoints. The vertices
+$\{a,b\}$ cover all five source rows.
+
+If both observed vertical replies are nonzero, only the $ab$ cross-layer
+pairs can survive. The observed amplitude determines at most four such
+candidates; the reporting current has cost two and weight three. Hence
+$W\le7$. If exactly one reply is nonzero, only the two rows incident
+to that endpoint but not to the other can survive, with at most eight
+saturated candidates. The reporting current has weight four, so
+$W\le12$. Inconsistent endpoint values reduce these bounds. Weighted
+completion costs at most six or eleven more reads, respectively.
+
+If both replies are zero, cross-layer competitors are eliminated. On
+each row read one unused $U$ segment and one unused $L$ segment in a
+fixed order, ten probes altogether. Each tests exactly one of the ten
+same-layer amplitude families. At the first nonzero reply, its row,
+layer and amplitude identify at most one saturated competitor; every
+other family predicts zero and is eliminated. The reporting current
+then has cost one and weight four. Thus $W\le5$ and four further
+weighted reads suffice. Even a first nonzero at the tenth probe costs
+at most $2+10+4=16$ after the prefix. If all ten replies are zero,
+only the reporting current remains. The observed zeros were not assumed
+to be noiseless replies for that candidate.
+
+Now let $\sigma$ be neither zero nor a single-row syndrome. By Lemma
+57.1 all candidates are saturated two-distinct-row changes. For each
+compatible pair determine its unique amplitudes from its exclusive
+endpoint equations, and let $E_\sigma$ be the union of these rows.
+This set is known from $\sigma$, not from true row totals.
+
+If $\sigma$ has four nonzero vertex components, each compatible pair
+is disjoint. The only possible matchings in the source are
+$\{ac,db\}$ and $\{ad,cb\}$, so $|E_\sigma|\le4$.
+If its support has three vertices, the two changed rows meet without
+cancellation at their common vertex. Both lie in the induced graph
+on those vertices, which has at most three rows. If its support has
+two vertices, their entries are opposite. Those vertices cannot be
+joined by a source row, since that would give a single-row syndrome.
+Thus they are $c,d$. The changed rows form a path through $a$ or $b$,
+with cancellation at the intermediate vertex; the union has four rows.
+One-point support is impossible because incidence columns sum to zero.
+These classifications only use zero/nonzero components and unit signs,
+so they include arbitrary modular torsion.
+
+Read one unused original segment on each of the four paths of every
+row in $E_\sigma$, at most sixteen coordinates. Every compatible
+candidate is already saturated, so the actual honest current gives
+truthful replies there. Those replies determine all possibly changed
+horizontal coefficients; every other coefficient equals its report.
+The verticals follow from $V=-D(U+P)$. The full current is therefore
+unique by query 56. $\square$
+

@@ -1,0 +1,126 @@
+Closing the unrestricted four-substitution cap: every marked 40-read branch
+
+Use the same original-coordinate prefix as unanimous-all-syndromes.txt,
+with two readings on each of the twenty paths. A path is marked if its
+two replies differ. Each marked path necessarily accounts for at least
+one of the four substitutions. Read the rest of every marked path.
+The original lengths are either four or five, so this costs at most
+three additional reads per marked path. No future reply on an unmarked
+path is assumed clean unless the candidate is saturated.
+
+After this full marked-path read, write m_i for the minimum exact
+discrepancy count over coefficients on marked path i. Its modal
+coefficients realize m_i. All unmarked paths still have two unanimous
+replies. Changing the coefficient on any unmarked path costs at least
+two substitutions. Let k be the number of marked paths, M=sum m_i.
+There can be at most four marked paths. If M>4 the branch is infeasible
+for a legal static word. With k>=1 at most one unmarked path can change.
+Every candidate below is an actual integral-liftable residue circulation
+by the inherited constraint DT=0 and V=-D(U+P). Use actual discrepancy
+counts and weight 5-c, and the same weighted finishing rule from proof.txt.
+
+A marked path with m_i=1 has a unique modal value. Every alternative costs
+at least three on that path, since its length is at least four and the
+modal multiplicity is exactly length minus one. If the path has length
+four the only possible cost-three alternative is its unique minority
+value. A marked path with m_i=2 has at most two modal values. These
+facts include any d, and involve only multiplicities of physical replies.
+
+1. Three or four marked paths.
+
+No unmarked coefficient can change. Four marked paths force M=4, all
+m_i=1, and only the modal tuple is feasible. With three marked paths,
+M=3 forces all unique modes, since any other choice increases cost by
+at least two. If M=4, there is at most one marked path with m_i=2, its
+at most two modes are the only choices, and every candidate is saturated.
+The weighted finish needs at most one further query in that case.
+Thus the total is at most 50 for three marks and 52 for four.
+
+2. Two marked paths.
+
+If M>=3, all unmarked coefficients are fixed. If M=3 the marked minima
+are 1,2. The first coefficient must be the unique mode. For the other
+path only costs two and three are permitted. At length four, possible
+frequency patterns with minimum two are 2+2 and 2+1+1. Their total
+weights are at most 4, since a modal value has total weight 2 and
+each count-one value has total weight 1. At length five the maximum
+frequency is three, giving at most one cost-two value and one cost-three
+value, with total weight <=3. If M=4 the marked minima are 1,3 or 2,2.
+Only modes survive. In the former case the first mode is unique and
+the other path has at most four modes (length four can have four
+singletons, length five at most two doubletons). In the latter case
+there are at most two choices on each path. Each candidate is saturated,
+so the weight is at most 4. Conservation can only reduce the weights.
+The weighted finish uses at most three more queries in all these subcases.
+
+For M=2 each marked path has a unique mode. Form the reporting
+horizontal vector with those modes and all other coefficients as
+reported, and compute its syndrome sigma. If sigma=0 its mode tuple
+is feasible and no candidate can differ on one path, by incidence.
+If sigma!=0, the only candidates are:
+  - both modal values and one unmarked coefficient changed, costing
+    1+1+2=4. The syndrome determines a unique source row if any,
+    the change amplitude is fixed and there are at most four paths;
+  - one marked mode replaced by its cost-three alternative and every
+    unmarked coefficient unchanged, costing 3+1=4. There are at most
+    two such alternatives total.
+Two replacements cost at least six. A changed unmarked coefficient
+together with a changed marked mode also costs at least six.
+Thus there are at most six saturated candidates, finishing within
+five extra queries. With at most six full marked-path reads beyond
+the prefix, the total in the two-mark case is at most 51.
+
+3. One marked path.
+
+A candidate with no unmarked discrepancy has a uniquely determined
+marked coefficient: it must solve the single incidence equation on
+the marked row, whose column has unit signs at its endpoints.
+This gives at most one such candidate, independent of modulus. To
+have an unmarked discrepancy, the marked coefficient must be a value
+with marked cost at most two. For each such value, fix it and again
+form the reporting horizontal vector, with all unmarked values as
+reported. To change exactly one unmarked coefficient its syndrome
+must be a nonzero multiple of a source-row incidence. The row and
+amplitude are again unique, and there are at most four possible paths.
+
+If the minimum marked cost is two or greater, at most two coefficients
+have cost at most two, all cost exactly two (at length four the only
+two-value case is 2+2). At most eight candidates with an unmarked
+discrepancy survive, all saturated. The single candidate without an
+unmarked discrepancy has weight <=3, so W<=11. If the minimum marked
+cost is one, its unique mode is also the only coefficient with cost
+at most two. At most four candidates have an unmarked discrepancy,
+each with observed cost three and weight two. A no-unmarked-discrepancy
+candidate at that same mode cannot coexist with those four, because
+conservation of the mode vector forces the syndrome zero. If it is at
+another coefficient it has observed cost >=3 and weight <=2. Thus
+W<=10 in this case. With at most three additional marked-path reads,
+the total is at most 40+3+(11-1)=53.
+
+Combining the cases with unanimous-all-syndromes.txt gives an upper
+bound of 56 on the unrestricted deterministic full-current recovery
+with four static substitutions, for every modulus in the original
+shared-edge theta fixture. The policy never repeats a physical edge.
+It also recovers the full ambient response by the inherited exact
+inverse once the current is known. The unrestricted lower bound
+56 already proved in Theory continuation §45, equation (45.19),
+matches this bound. The cap is exactly 56 under the original
+unrestricted quantifiers. The lower bound's worst case is compatible
+with deterministic correctness against a complete word fixed before
+the private seed, as specified by the inherited lower theorem.
+
+Stretch transfer. The same exact 56 cap holds for the given five-row
+source theta at every fixed stretch s>=4 from §45.1. Choose four distinct
+original edges of each length-s path and five of each length-(s+1) path,
+and retain the four actual verticals. The induced list of physical
+coefficients is exactly the native 94-coordinate code, since its type
+equations have no length dependence. Every static word with at most
+four substitutions restricts to a word with at most four substitutions.
+Run the proved native decision rule reading only these chosen physical
+edges. Its recovered path coefficients determine the honest current on
+the entire stretched graph. Theorem 45.2 (45.3) has lower bound 56 at
+every s>=4 and every modulus for the same five source rows and vertex
+cover number two. For s<4 the full-current task with four substitutions
+is not identifiable by Lemma 45.1. Any full modular response admitting
+the inherited exact inverse transfers the cap on the same ambient
+input pairs, in particular Proposition 45.8 on the native complex.

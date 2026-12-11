@@ -1,0 +1,63 @@
+**Proposition 57.2 (Single-row unanimous continuation).** Every legal
+unanimous forty-read transcript with $\sigma=\delta D_e\ne0$ has a
+full-current continuation of at most sixteen physical queries. If
+$e\ne ab$, thirteen suffice.
+
+**Proof.** Decrease reported $U_e$ by $\delta$ to obtain a known
+conserved comparison current $C$, including its forced verticals.
+Subtract $C$ at each queried original coordinate. The normalized reports
+are $r^0=\delta U_e$. The four cost-two currents, with all their verticals,
+are
+
+$$
+Z=0,\quad A=\delta(U_e-P_e),\quad
+B=\delta(U_e-L_e),\quad E=\delta(U_e-Q_e).
+\tag{57.2}
+$$
+
+Query the original verticals at the tail and head of $e$, obtaining
+normalized observed replies $a,b$, in this order. Their predictions and
+those of the later horizontal probes are
+
+| current | tail vertical | head vertical | $U_e$ | $L_e$ |
+| --- | ---: | ---: | ---: | ---: |
+| $Z$ | $0$ | $0$ | $0$ | $0$ |
+| $A$ | $0$ | $0$ | $\delta$ | $0$ |
+| $B$ | $\delta$ | $-\delta$ | $\delta$ | $-\delta$ |
+| $E$ | $\delta$ | $-\delta$ | $\delta$ | $0$ |
+
+These predictions do not declare either reply truthful for a cost-two
+current, which still has two substitutions available.
+
+For a saturated detour with first selected path $i$ and last selected
+path $j$, the endpoint predictions are
+
+$$
+a=\delta(1-\mathbf1_{i\text{ upper}}),\qquad
+b=-\delta(1-\mathbf1_{j\text{ upper}}).
+\tag{57.3}
+$$
+
+This also holds on peripheral rows: reverse the known signs of reversed
+detour coordinates and incidence columns together. It is an invertible
+normalization of each actual reply, leaving $V=-D(U+P)$ unchanged.
+Each ordinary endpoint reply selects a layer, with two paths per layer.
+Thus each detour contributes exactly four saturated survivors when
+$a\in\{0,\delta\}$ and $b\in\{0,-\delta\}$.
+
+If $a\notin\{0,\delta\}$, only four cross-layer same-row splits survive
+among the saturated candidates; all predict $b=-a$. The four currents
+(57.2) have cost three after the first endpoint. At the second endpoint,
+reply $-a$ makes them cost four and gives $W=8$ including the four
+splits; reply $0$ or $-\delta$ gives $W=6$ with no split; any other
+reply gives $W=4$. Finish in at most $2+7=9$ queries. If $a$ is ordinary
+but $b\notin\{0,-\delta\}$, no saturated candidate survives and $W=6$.
+
+For two ordinary replies the weights of $(Z,A,B,E)$ are
+
+| $(a,b)$ | low-cost weights |
+| --- | --- |
+| $(0,0)$ | $(3,3,1,1)$ |
+| $(0,-\delta)$ | $(2,2,2,2)$ |
+| $(\delta,0)$ | $(2,2,2,2)$ |
+| $(\delta,-\delta)$ | $(1,1,3,3)$ |

@@ -3871,3 +3871,498 @@ do not establish them by sampling. Existing unrestricted adaptive
 questions, frozen coverage and Lean/kernel acceptance remain outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+## 57. Unrestricted exact fifty-six-query recovery with four static substitutions
+
+This addition advances the unrestricted question left open in §§45.7 and
+55.6 at fixed Theory revision `54ff6d630793348fef98301f08ee10ec8e7593bb`.
+The literal mask, coefficient ring, whole-word quantifiers and full-current
+target are those of §45.1. The prescribed-prefix equalities in §§54–55
+retain their scopes. The policy below makes its decisions after forty
+queries, before committing to their longer repetition prefixes. Section
+56's fixed pair/class readout theorem is a different target and is not
+used as an adaptive full-current bound.
+
+### 57.1. Physical list, exact fibres and the finishing rule
+
+**Lemma 57.1 (Complete forty-read fibres on the original mask).** Orient
+the source rows as $(ab,ac,cb,ad,db)$ and use the original twenty paths
+$(U,P,L,Q)$, of lengths $(4,5,4,5)$ on each row, together with the four
+single lower-to-upper verticals. Work over $R=\mathbb Z/d$, $d\ge2$.
+Read one segment of every path and then a second, different segment of
+every path. If the two replies on each path agree, let $r$ be these
+observed coefficients, let $F_e=\sum_{q\text{ in }e}r_q$, and put
+$\sigma=DF$. Every compatible current is exactly
+
+$$
+h=r-\varepsilon,\qquad
+\sum_qD_{\operatorname{row}(q)}\varepsilon_q=\sigma,
+\qquad |\operatorname{supp}\varepsilon|\le2,
+\qquad V=-D(U+P).
+\tag{57.1}
+$$
+
+Its observed discrepancy count is $2|\operatorname{supp}\varepsilon|$.
+For $\sigma=0$ there are exactly $1+30(d-1)$ currents: the reporting
+current at cost zero and all others at cost four. For
+$\sigma=\delta D_e$, $\delta\ne0$, there are exactly $6d+24$ currents
+if $e=ab$, and $6d+8$ for each other row. Four have cost two and all
+others cost four. At any other legal syndrome all candidates cost four;
+each compatible pair of distinct source rows contributes exactly sixteen
+currents, with uniquely determined nonzero error amplitudes.
+
+Every current here lifts integrally. At every later transcript, retain
+candidates with actual mismatch count $c\le4$ and weight $5-c$. A list
+of total weight $W$ is recoverable in at most $W-1$ additional fresh
+original-coordinate queries.
+
+**Proof.** A nonzero change to a reported coefficient disagrees with
+both observed segments. With budget four, at most two coefficients
+change. Conservation is exactly (57.1), and the genuine verticals are
+forced. Lemma 45.1 proves integral lifting: lift the source cycle totals,
+lift $U,P,L$ freely, and set $Q=T-U-P-L$ and $V=-D(U+P)$ over the
+integers. There is no division in $R$.
+
+For zero syndrome a nonzero change on one path cannot be conserved.
+Two distinct source rows form a forest; an exclusive endpoint equation
+forces a nonzero coefficient to vanish. Thus the two changed paths lie
+on the same row with opposite nonzero amplitudes. There are five rows,
+six unordered pairs per row and $d-1$ amplitudes, giving $30(d-1)$.
+
+For a single-row syndrome the one-path errors are $\varepsilon_i=\delta$
+on any of its four paths. Two changes on that row satisfy
+$\varepsilon_i=\alpha$, $\varepsilon_j=\delta-\alpha$ with
+$\alpha\notin\{0,\delta\}$, giving $6(d-2)$ choices. Two distinct changed
+rows cannot include $e$, by the exclusive endpoint equation. Otherwise
+their union with $e$ has no leaf and hence is a source triangle. They
+form a two-row detour around $e$. Orient the detour from the tail of $e$
+to its head; each detour error is $\delta$, with a known minus sign if
+its original row orientation is reversed. There are sixteen path choices
+per detour. Row $ab$ has two such detours; every other row has one.
+The counts are $4+6(d-2)+32=6d+24$ and $4+6(d-2)+16=6d+8$.
+Distinct horizontal errors give distinct physical currents.
+
+For other nonzero syndromes zero or one changed path is impossible,
+and two changes on a common row would again give a single-row syndrome.
+For two distinct rows, each has an exclusive endpoint, determining its
+nonzero amplitude by a unit incidence sign. Every pair therefore gives
+exactly $4\cdot4$ horizontal choices, all saturated at cost four.
+These arguments hold for nonunits and modular torsion.
+
+Finally the full physical distance is nine, not a distance of compressed
+path symbols. As in Lemma 45.1, any nonzero circulation support contains
+a circuit: a forest vanishes by leaf deletion over $R$. A two-horizontal-
+path circuit on one layer has length at least $4+5=9$, a cross-layer
+one uses two original endpoint verticals and has length at least ten,
+and three horizontal paths have length at least twelve. A $U-P$
+connector attains nine. If two live currents agreed on all unused
+physical coordinates, their full distance would be at most the sum of
+their observed costs, at most eight. There is therefore an unused
+separator. Query the first one in a fixed physical ordering. At least
+one live weight decreases for every residue reply; discard cost five.
+The honest candidate survives with weight at least one, so $W-1$
+queries suffice, exactly as in Lemma 45.4. This argument also prevents
+exhausting a path or reusing an original vertical. $\square$
+
+### 57.2. Early endpoints for every single-row observed syndrome
+
+**Proposition 57.2 (Single-row unanimous continuation).** Every legal
+unanimous forty-read transcript with $\sigma=\delta D_e\ne0$ has a
+full-current continuation of at most sixteen physical queries. If
+$e\ne ab$, thirteen suffice.
+
+**Proof.** Decrease reported $U_e$ by $\delta$ to obtain a known
+conserved comparison current $C$, including its forced verticals.
+Subtract $C$ at each queried original coordinate. The normalized reports
+are $r^0=\delta U_e$. The four cost-two currents, with all their verticals,
+are
+
+$$
+Z=0,\quad A=\delta(U_e-P_e),\quad
+B=\delta(U_e-L_e),\quad E=\delta(U_e-Q_e).
+\tag{57.2}
+$$
+
+Query the original verticals at the tail and head of $e$, obtaining
+normalized observed replies $a,b$, in this order. Their predictions and
+those of the later horizontal probes are
+
+| current | tail vertical | head vertical | $U_e$ | $L_e$ |
+| --- | ---: | ---: | ---: | ---: |
+| $Z$ | $0$ | $0$ | $0$ | $0$ |
+| $A$ | $0$ | $0$ | $\delta$ | $0$ |
+| $B$ | $\delta$ | $-\delta$ | $\delta$ | $-\delta$ |
+| $E$ | $\delta$ | $-\delta$ | $\delta$ | $0$ |
+
+These predictions do not declare either reply truthful for a cost-two
+current, which still has two substitutions available.
+
+For a saturated detour with first selected path $i$ and last selected
+path $j$, the endpoint predictions are
+
+$$
+a=\delta(1-\mathbf1_{i\text{ upper}}),\qquad
+b=-\delta(1-\mathbf1_{j\text{ upper}}).
+\tag{57.3}
+$$
+
+This also holds on peripheral rows: reverse the known signs of reversed
+detour coordinates and incidence columns together. It is an invertible
+normalization of each actual reply, leaving $V=-D(U+P)$ unchanged.
+Each ordinary endpoint reply selects a layer, with two paths per layer.
+Thus each detour contributes exactly four saturated survivors when
+$a\in\{0,\delta\}$ and $b\in\{0,-\delta\}$.
+
+If $a\notin\{0,\delta\}$, only four cross-layer same-row splits survive
+among the saturated candidates; all predict $b=-a$. The four currents
+(57.2) have cost three after the first endpoint. At the second endpoint,
+reply $-a$ makes them cost four and gives $W=8$ including the four
+splits; reply $0$ or $-\delta$ gives $W=6$ with no split; any other
+reply gives $W=4$. Finish in at most $2+7=9$ queries. If $a$ is ordinary
+but $b\notin\{0,-\delta\}$, no saturated candidate survives and $W=6$.
+
+For two ordinary replies the weights of $(Z,A,B,E)$ are
+
+| $(a,b)$ | low-cost weights |
+| --- | --- |
+| $(0,0)$ | $(3,3,1,1)$ |
+| $(0,-\delta)$ | $(2,2,2,2)$ |
+| $(\delta,0)$ | $(2,2,2,2)$ |
+| $(\delta,-\delta)$ | $(1,1,3,3)$ |
+
+Their sum is eight. The only unspecialized same-row amplitude families
+are, respectively at the equal-layer endpoint pairs,
+
+$$
+F_0(t)=t(U_e-P_e),\qquad
+F_1(t)=\delta U_e-tL_e+(t-\delta)Q_e,
+\qquad t\notin\{0,\delta\}.
+\tag{57.4}
+$$
+
+They have zero cost allowance. Within $F_0$ only $U_e,P_e$ vary; within
+$F_1$ only $L_e,Q_e$ vary, including comparison of their actual verticals.
+They are absent at $d=2$ and have one member at $d=3$.
+
+If $a=0$, read a third original $U_e$ segment and put $u=\delta$.
+If $a=\delta$, read a third original $L_e$ segment and put $u=0$.
+All surviving detours predict $u$. A reply different from $u$ eliminates
+them. The other distinguished value, zero in the $U$ case or $-\delta$
+in the $L$ case, leaves low-cost weight five and no amplitude-family
+member. Any third residue leaves low-cost weight four and at most one
+saturated amplitude member. In either case $W\le5$ after three queries.
+
+A reply $u$ eliminates both possible amplitude families and leaves
+low-cost weight seven. For $e\ne ab$ just four detours remain, so
+$W=11$ and $3+10=13$ post-prefix queries suffice. For $e=ab$ eight
+remain and $W=15$. Read a third original $P_{ac}$ segment if $a=0$,
+or a third original $L_{ac}$ segment if $a=\delta$. Exactly two of
+the eight detours predict $-\delta$ there; the other six and all four
+low-cost currents predict zero. The weights after this fourth probe are
+
+| reply | $W$ |
+| --- | ---: |
+| $0$ | $13$ |
+| $-\delta$ | $5$ |
+| any other residue | $3$ |
+
+Indeed the first reply deletes two saturated candidates. The second
+deletes six and subtracts one from each of the four low-cost weights,
+leaving $2+(7-4)=5$. A third reply deletes all eight and leaves $7-4=3$.
+The longest branch costs $4+(13-1)=16$ after forty.
+
+Every prelude uses a fresh coordinate: after the prefix, path capacities
+are $(2,3,2,3)$ per row and vertical capacities are one. In the shared-row
+case the fourth probe has physical ID 24 or 29 in the replay's indexing;
+the third is ID 2 or 11, and the endpoint IDs are 90,91. The finishing
+rule of Lemma 57.1 respects the remaining capacities automatically.
+All tests use equality or disequality, including $\delta=-\delta$,
+and all costs are actual observed disagreements. $\square$
+
+### 57.3. Zero and all remaining unanimous syndromes
+
+**Proposition 57.3 (Every unanimous branch finishes by fifty-six).**
+Every legal unanimous forty-read transcript, regardless of its observed
+syndrome, has a full-current continuation using at most sixteen fresh
+original coordinates.
+
+**Proof.** Proposition 57.2 handles every nonzero single-row syndrome.
+For $\sigma=0$ subtract the reporting current, including its forced
+verticals. It has cost zero and weight five. Every competitor is an
+opposite two-path change on one row and has cost four. Query $V_a,V_b$.
+A same-layer pair has zero verticals; a cross-layer pair has nonzero
+opposite verticals precisely at that row's endpoints. The vertices
+$\{a,b\}$ cover all five source rows.
+
+If both observed vertical replies are nonzero, only the $ab$ cross-layer
+pairs can survive. The observed amplitude determines at most four such
+candidates; the reporting current has cost two and weight three. Hence
+$W\le7$. If exactly one reply is nonzero, only the two rows incident
+to that endpoint but not to the other can survive, with at most eight
+saturated candidates. The reporting current has weight four, so
+$W\le12$. Inconsistent endpoint values reduce these bounds. Weighted
+completion costs at most six or eleven more reads, respectively.
+
+If both replies are zero, cross-layer competitors are eliminated. On
+each row read one unused $U$ segment and one unused $L$ segment in a
+fixed order, ten probes altogether. Each tests exactly one of the ten
+same-layer amplitude families. At the first nonzero reply, its row,
+layer and amplitude identify at most one saturated competitor; every
+other family predicts zero and is eliminated. The reporting current
+then has cost one and weight four. Thus $W\le5$ and four further
+weighted reads suffice. Even a first nonzero at the tenth probe costs
+at most $2+10+4=16$ after the prefix. If all ten replies are zero,
+only the reporting current remains. The observed zeros were not assumed
+to be noiseless replies for that candidate.
+
+Now let $\sigma$ be neither zero nor a single-row syndrome. By Lemma
+57.1 all candidates are saturated two-distinct-row changes. For each
+compatible pair determine its unique amplitudes from its exclusive
+endpoint equations, and let $E_\sigma$ be the union of these rows.
+This set is known from $\sigma$, not from true row totals.
+
+If $\sigma$ has four nonzero vertex components, each compatible pair
+is disjoint. The only possible matchings in the source are
+$\{ac,db\}$ and $\{ad,cb\}$, so $|E_\sigma|\le4$.
+If its support has three vertices, the two changed rows meet without
+cancellation at their common vertex. Both lie in the induced graph
+on those vertices, which has at most three rows. If its support has
+two vertices, their entries are opposite. Those vertices cannot be
+joined by a source row, since that would give a single-row syndrome.
+Thus they are $c,d$. The changed rows form a path through $a$ or $b$,
+with cancellation at the intermediate vertex; the union has four rows.
+One-point support is impossible because incidence columns sum to zero.
+These classifications only use zero/nonzero components and unit signs,
+so they include arbitrary modular torsion.
+
+Read one unused original segment on each of the four paths of every
+row in $E_\sigma$, at most sixteen coordinates. Every compatible
+candidate is already saturated, so the actual honest current gives
+truthful replies there. Those replies determine all possibly changed
+horizontal coefficients; every other coefficient equals its report.
+The verticals follow from $V=-D(U+P)$. The full current is therefore
+unique by query 56. $\square$
+
+### 57.4. Complete marked-path closure
+
+**Proposition 57.4 (Every marked branch finishes by fifty-three).**
+If at least one of the twenty initial pairs disagrees, complete the
+readings of precisely those marked paths. There is a full-current
+continuation with total cap at most $53$. More specifically the total
+bounds for one, two, three and four marked paths are $53,51,50,52$.
+
+**Proof.** Let $k$ be the number of marked paths. Each consumes at least
+one discrepancy, so $k\le4$. Completion costs at most $3k$ further
+original segments. On completed marked path $i$ let $m_i$ be its minimum
+exact mismatch count over coefficients and let $M=\sum_i m_i$. If
+$M>4$, no legal word reaches this transcript. Changing an unmarked
+coefficient costs two on its initial pair; since $M\ge k\ge1$, at most
+one unmarked path can change. Enumerate all coefficient choices with
+actual cost at most four and impose conservation, then force the genuine
+verticals. This is exactly the compatible list, with integral lifts.
+
+A marked path with $m_i=1$ has a unique mode. Any other coefficient costs
+at least three, an increase of at least two, because its length is at
+least four. At length four only its unique minority value can cost
+three; at length five a nonmodal value costs at least four. A marked
+path with $m_i=2$ has at most two modes. These are statements about
+observed multiplicities, not assertions that a mode is honest.
+
+For $k=4$, $M=4$ forces four unique modes and no unmarked change;
+there is at most one current. Total reads are at most $40+12=52$.
+For $k=3$ no unmarked coefficient can change. At $M=3$ all unique
+modes are forced since a replacement would increase cost by at least
+two. At $M=4$ at most one path has minimum two, with at most two modal
+choices; all survivors are saturated. One weighted query suffices,
+giving at most $40+9+1=50$.
+
+For $k=2$ first suppose $M\ge3$. All unmarked coefficients are fixed.
+If $M=3$, the minima are $1,2$. The first coefficient is its unique
+mode; on the other path only costs two and three are permitted.
+At length four its multiplicities are $2+2$ or $2+1+1$; a cost-two
+choice has total weight two and a cost-three choice weight one.
+Their total is at most four. At length five the maximum multiplicity
+is three, allowing at most one cost-two value and one cost-three value,
+with total weight at most three. If $M=4$ the minima are $1,3$ or
+$2,2$ and only modes are possible. In the former case the second path
+has at most four modes; in the latter each path has at most two.
+All candidates are saturated, so $W\le4$ again. Conservation can
+only remove choices. Thus three additional weighted queries suffice.
+
+If $k=2$ and $M=2$, both modes are unique. Form the reporting vector
+from those modes and the unmarked reports, and compute its syndrome.
+If it is zero, the modal tuple is the only candidate: no single path
+change can conserve, and two nonmodal replacements cost at least six.
+For nonzero syndrome, a candidate either keeps both modes and changes
+one unmarked coefficient, at cost $1+1+2=4$, or changes just one
+marked mode to a cost-three minority, at cost $3+1=4$. The syndrome
+identifies a unique row and amplitude for the unmarked change if one
+exists, giving at most four path choices. There are at most two minority
+alternatives. A replacement together with an unmarked change, or two
+replacements, costs at least six. Consequently at most six saturated
+currents remain. Their weighted finish costs at most five reads,
+and the two-mark total is at most $40+6+5=51$.
+
+For $k=1$, conservation uniquely determines a candidate having no
+unmarked change, if it exists: the marked row's incidence column has
+unit signs. To allow an unmarked change, the marked coefficient must
+cost at most two. Fix such a coefficient and compute the syndrome
+with every unmarked coefficient reported. A nonzero single-row syndrome
+is necessary; it uniquely determines the changed row and amplitude,
+with at most four unmarked path choices.
+
+If the minimum marked cost is at least two, at most two marked values
+have cost two, and no lower-cost value exists. At most eight candidates
+with an unmarked change survive, all saturated. The sole candidate
+without such a change has weight at most three. Thus $W\le11$.
+If the minimum is one, its unique mode is the only value costing at
+most two. At most four candidates with an unmarked change have cost
+three and weight two. A no-unmarked-change candidate at that mode
+cannot coexist with them, since conservation of the reporting vector
+excludes a nonzero one-path change. At any other marked value it costs
+at least three and has weight at most two. Hence $W\le10$ in this
+case. The one-mark total is at most $40+3+(11-1)=53$.
+
+Apply the physical weighted rule of Lemma 57.1 in all nonunique cases.
+Completed marked paths have no residual capacity and are never queried
+again. The distance argument supplies an unused separator elsewhere.
+No future reading of an unmarked path or vertical was assumed clean
+for an unsaturated candidate. $\square$
+
+### 57.5. Exact unrestricted cap, private seeds and the full ambient response
+
+**Theorem 57.5 (Exact unrestricted four-substitution cap).** On the
+literal native $78$-vertex, $94$-edge shared-edge theta mask of §45.1,
+for every $d\ge2$ the unrestricted deterministic and pointwise almost-
+sure zero-error private randomized hard caps for full residue-current
+recovery with at most four static substitutions are both exactly $56$.
+The integral input and complete received word on the fixed finite ambient
+edge set are fixed before the private seed. Honest off-mask input is zero,
+and off-mask substitutions consume the same budget. Every query reads
+one unused original coordinate. At $d=p^k$ for every prime $p$ and
+$k\ge1$, the exact same cap holds for the entire original ambient modular
+response $A_pi(z)$ on the retained complex of Proposition 45.8.
+
+**Proof.** The policy reads two distinct segments per path, forty in
+all, and decides from the actual replies whether any pair is marked.
+Proposition 57.3 handles all unanimous syndromes and Proposition 57.4
+handles every marked branch. Both preserve the honest candidate for
+every fixed legal word, since only actual queried mismatches are charged.
+Errors outside the mask can only use some of the same four discrepancies.
+This gives a deterministic cap $56$, and hence the same randomized
+upper bound without any seed-dependent choice of experimental word.
+
+The unrestricted lower bound is Theorem 45.2 and Corollary 45.7,
+equation (45.19), with $m=5$, minimum vertex cover $\nu=2$, and $t=4$:
+
+$$
+\mathcal A_4^{\rm cur}\ \ge\ 2\cdot5\cdot(4+1)+2+4=56.
+\tag{57.5}
+$$
+
+Its witnesses are genuine integral connectors and cross-layer rectangles
+with the single physical endpoint verticals. On the zero-reply branch,
+their five-hit obligations force the first simultaneous completion at
+$B\ge50+2=52$. Following the delayed witness from query $B$ leaves
+zero and the witness compatible through query $B+3$, so at least
+$B+4\ge56$ queries are necessary. Lemma 45.1 completes each finite
+converse transcript to a whole static word. For a fixed finite ambient
+set and ring there are finitely many relevant residue-current/word pairs;
+choose integral representatives and intersect their probability-one
+correctness and uniform-cap events. A seed in this finite intersection
+would turn a smaller randomized cap into a deterministic one on all
+pairs, contradicting (57.5). This does not let the actual word depend
+on the private seed. Thus the unrestricted lower bound matches the new
+upper bound under exactly the original quantifiers.
+
+For the response keep precisely the integer matrices and zero extension
+of Proposition 45.8:
+
+$$
+\Delta_1=B_1^{\mathsf T}B_1+B_2B_2^{\mathsf T},\qquad
+A_p=I+p\Delta_1,\qquad
+G=\sum_{j=0}^{k-1}(-p\Delta_1)^j,\qquad
+GA_p=A_pG=I\pmod{p^k}.
+\tag{57.6}
+$$
+
+The geometric identity holds also at $p=2,k=1$. From the recovered
+current compute every coordinate of $A_pi(z)$. Conversely apply $G$
+to the entire response and restrict to the original mask to recover
+$z$. These query-free inverse output maps retain the original input
+oracle, word, complex, matrices, physical transcript and seed. In
+particular all off-mask response coordinates are retained; the output
+is not replaced by its mask restriction, class or scalar gain. Therefore
+the unrestricted full-response cap equals the full-current cap $56$.
+$\square$
+
+## 58. Provenance, exact replay and scope of the fifty-six-query result
+
+The first Codex research author supplied the early endpoint proof and
+checker for the common-row unanimous branch. Root supplied the complete
+other-unanimous and marked-path divisions. Their three original texts
+are preserved byte for byte in the
+[author inputs](../../../replay/smith-unrestricted-57/provenance.json).
+The independent publication owner read the requested fixed Theory pin,
+audited both new divisions, checked the endpoint tables and physical
+capacities, and wrote the combined proof and an independent executable.
+The repository's `theory-volume-template` and `codex-theory-ingest`
+skills governed writing and native intake. This was a serial author/audit
+handoff; no additional agent was delegated. The existing Pro broker
+request returned a context-length error, so it supplies no review or
+approval. No model consensus is asserted.
+
+The contribution is `repo-derived` relative to this fixed Theory source;
+no literature-wide novelty claim is made. Integral lifting, physical
+distance, static completion and the seed reduction belong to Lemma 45.1;
+weighted completion to Lemma 45.4; the unrestricted lower bound to
+Theorem 45.2 and (45.19); and the entire ambient output equivalence to
+Proposition 45.8. Sections 54 and 55 retain their exact prescribed-prefix
+caps, and §56 retains its fixed pair/CSS scope. The new result is the
+unrestricted upper cap matching the inherited lower bound. Full-current
+scope is every $\mathbb Z/d$; full-response scope is the specified
+$\mathbb Z/p^k$ operator on its original retained complex. No other
+modular response operator is inferred.
+
+Run the portable independent replay from the repository root:
+
+```sh
+python3 -I -B replay/smith-unrestricted-57/independent_replay.py
+```
+
+It imports no author code. It constructs the actual graph with all
+$94$ coordinates and independently computes girth nine. Direct sparse
+error enumeration checks every possible unanimous fibre over $d=2,\ldots,8$,
+its exact cardinality and its at-most-four-row union. It replays every
+legal terminal endpoint-prelude trace for the $75$ row/increment cases
+over $d=2,\ldots,6$, and all candidates of every one of the $93$ legal
+unanimous fibres at $d=2,3,4$. It includes all $5{,}976$ normalized binary
+static words in the common-row forty-read fibre. Zero-syndrome tests
+include all ten positions of the first nonzero same-layer probe.
+Marked tests use both physical lengths and all rows at $d=2,3,4,5,6$,
+including one through four marks and all feasible minimum-cost divisions.
+A separate exhaustive coefficient recursion compares marked lists using
+only actual per-path mismatch counts and conservation. True pair distances
+are checked with all path lengths and original verticals charged.
+
+The [saved result](../../../replay/smith-unrestricted-57/independent-result.json)
+records $18{,}924$ static-word replays, complete branch coverage, no wrong
+current and no repeated original coordinate, with maximum $56$ queries.
+The [static witnesses](../../../replay/smith-unrestricted-57/replay-witnesses.json)
+save the honest current, full mask word, actual replies and query IDs for
+every branch division. The author's earlier endpoint executable was
+also rerun and its output compared byte for byte with the supplied result;
+its old minimax solver was not invoked. These finite checks corroborate
+the arbitrary-modulus ordinary proofs. They are not exhaustive nonbinary
+ambient-word tests and do not establish universal claims by sampling.
+The physical full-response transfer uses the proved original inverse;
+no new ambient matrix construction or numerical replacement is claimed.
+
+This append closes the unrestricted four-substitution current/response
+question on this exact native fixture. It changes no scalar optimum,
+and proves no attached-forest extension, arbitrary erasure theorem or
+adaptive quantum recovery claim. Ordinary Theory publication and exact
+finite replay are distinct from Lean/kernel verification and frozen
+coverage; none of the latter is claimed here.
+
+## 追加锚（本行以下为增补区）

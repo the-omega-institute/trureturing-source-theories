@@ -1,0 +1,11 @@
+## 57. Unrestricted exact fifty-six-query recovery with four static substitutions
+
+This addition advances the unrestricted question left open in §§45.7 and
+55.6 at fixed Theory revision `54ff6d630793348fef98301f08ee10ec8e7593bb`.
+The literal mask, coefficient ring, whole-word quantifiers and full-current
+target are those of §45.1. The prescribed-prefix equalities in §§54–55
+retain their scopes. The policy below makes its decisions after forty
+queries, before committing to their longer repetition prefixes. Section
+56's fixed pair/class readout theorem is a different target and is not
+used as an adaptive full-current bound.
+

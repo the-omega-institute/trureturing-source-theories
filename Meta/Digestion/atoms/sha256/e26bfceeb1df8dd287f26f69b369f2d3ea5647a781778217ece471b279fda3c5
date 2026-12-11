@@ -1,0 +1,65 @@
+**Theorem 57.5 (Exact unrestricted four-substitution cap).** On the
+literal native $78$-vertex, $94$-edge shared-edge theta mask of §45.1,
+for every $d\ge2$ the unrestricted deterministic and pointwise almost-
+sure zero-error private randomized hard caps for full residue-current
+recovery with at most four static substitutions are both exactly $56$.
+The integral input and complete received word on the fixed finite ambient
+edge set are fixed before the private seed. Honest off-mask input is zero,
+and off-mask substitutions consume the same budget. Every query reads
+one unused original coordinate. At $d=p^k$ for every prime $p$ and
+$k\ge1$, the exact same cap holds for the entire original ambient modular
+response $A_pi(z)$ on the retained complex of Proposition 45.8.
+
+**Proof.** The policy reads two distinct segments per path, forty in
+all, and decides from the actual replies whether any pair is marked.
+Proposition 57.3 handles all unanimous syndromes and Proposition 57.4
+handles every marked branch. Both preserve the honest candidate for
+every fixed legal word, since only actual queried mismatches are charged.
+Errors outside the mask can only use some of the same four discrepancies.
+This gives a deterministic cap $56$, and hence the same randomized
+upper bound without any seed-dependent choice of experimental word.
+
+The unrestricted lower bound is Theorem 45.2 and Corollary 45.7,
+equation (45.19), with $m=5$, minimum vertex cover $\nu=2$, and $t=4$:
+
+$$
+\mathcal A_4^{\rm cur}\ \ge\ 2\cdot5\cdot(4+1)+2+4=56.
+\tag{57.5}
+$$
+
+Its witnesses are genuine integral connectors and cross-layer rectangles
+with the single physical endpoint verticals. On the zero-reply branch,
+their five-hit obligations force the first simultaneous completion at
+$B\ge50+2=52$. Following the delayed witness from query $B$ leaves
+zero and the witness compatible through query $B+3$, so at least
+$B+4\ge56$ queries are necessary. Lemma 45.1 completes each finite
+converse transcript to a whole static word. For a fixed finite ambient
+set and ring there are finitely many relevant residue-current/word pairs;
+choose integral representatives and intersect their probability-one
+correctness and uniform-cap events. A seed in this finite intersection
+would turn a smaller randomized cap into a deterministic one on all
+pairs, contradicting (57.5). This does not let the actual word depend
+on the private seed. Thus the unrestricted lower bound matches the new
+upper bound under exactly the original quantifiers.
+
+For the response keep precisely the integer matrices and zero extension
+of Proposition 45.8:
+
+$$
+\Delta_1=B_1^{\mathsf T}B_1+B_2B_2^{\mathsf T},\qquad
+A_p=I+p\Delta_1,\qquad
+G=\sum_{j=0}^{k-1}(-p\Delta_1)^j,\qquad
+GA_p=A_pG=I\pmod{p^k}.
+\tag{57.6}
+$$
+
+The geometric identity holds also at $p=2,k=1$. From the recovered
+current compute every coordinate of $A_pi(z)$. Conversely apply $G$
+to the entire response and restrict to the original mask to recover
+$z$. These query-free inverse output maps retain the original input
+oracle, word, complex, matrices, physical transcript and seed. In
+particular all off-mask response coordinates are retained; the output
+is not replaced by its mask restriction, class or scalar gain. Therefore
+the unrestricted full-response cap equals the full-current cap $56$.
+$\square$
+

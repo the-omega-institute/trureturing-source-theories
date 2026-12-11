@@ -1,0 +1,27 @@
+**Proposition 57.2 (Single-row unanimous continuation).** Every legal
+unanimous forty-read transcript with $\sigma=\delta D_e\ne0$ has a
+full-current continuation of at most sixteen physical queries. If
+$e\ne ab$, thirteen suffice.
+
+**Proof.** Decrease reported $U_e$ by $\delta$ to obtain a known
+conserved comparison current $C$, including its forced verticals.
+Subtract $C$ at each queried original coordinate. The normalized reports
+are $r^0=\delta U_e$. The four cost-two currents, with all their verticals,
+are
+
+$$
+Z=0,\quad A=\delta(U_e-P_e),\quad
+B=\delta(U_e-L_e),\quad E=\delta(U_e-Q_e).
+\tag{57.2}
+$$
+
+Query the original verticals at the tail and head of $e$, obtaining
+normalized observed replies $a,b$, in this order. Their predictions and
+those of the later horizontal probes are
+
+| current | tail vertical | head vertical | $U_e$ | $L_e$ |
+| --- | ---: | ---: | ---: | ---: |
+| $Z$ | $0$ | $0$ | $0$ | $0$ |
+| $A$ | $0$ | $0$ | $\delta$ | $0$ |
+| $B$ | $\delta$ | $-\delta$ | $\delta$ | $-\delta$ |
+| $E$ | $\delta$ | $-\delta$ | $\delta$ | $0$ |

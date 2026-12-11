@@ -1,0 +1,84 @@
+**Proposition 57.4 (Every marked branch finishes by fifty-three).**
+If at least one of the twenty initial pairs disagrees, complete the
+readings of precisely those marked paths. There is a full-current
+continuation with total cap at most $53$. More specifically the total
+bounds for one, two, three and four marked paths are $53,51,50,52$.
+
+**Proof.** Let $k$ be the number of marked paths. Each consumes at least
+one discrepancy, so $k\le4$. Completion costs at most $3k$ further
+original segments. On completed marked path $i$ let $m_i$ be its minimum
+exact mismatch count over coefficients and let $M=\sum_i m_i$. If
+$M>4$, no legal word reaches this transcript. Changing an unmarked
+coefficient costs two on its initial pair; since $M\ge k\ge1$, at most
+one unmarked path can change. Enumerate all coefficient choices with
+actual cost at most four and impose conservation, then force the genuine
+verticals. This is exactly the compatible list, with integral lifts.
+
+A marked path with $m_i=1$ has a unique mode. Any other coefficient costs
+at least three, an increase of at least two, because its length is at
+least four. At length four only its unique minority value can cost
+three; at length five a nonmodal value costs at least four. A marked
+path with $m_i=2$ has at most two modes. These are statements about
+observed multiplicities, not assertions that a mode is honest.
+
+For $k=4$, $M=4$ forces four unique modes and no unmarked change;
+there is at most one current. Total reads are at most $40+12=52$.
+For $k=3$ no unmarked coefficient can change. At $M=3$ all unique
+modes are forced since a replacement would increase cost by at least
+two. At $M=4$ at most one path has minimum two, with at most two modal
+choices; all survivors are saturated. One weighted query suffices,
+giving at most $40+9+1=50$.
+
+For $k=2$ first suppose $M\ge3$. All unmarked coefficients are fixed.
+If $M=3$, the minima are $1,2$. The first coefficient is its unique
+mode; on the other path only costs two and three are permitted.
+At length four its multiplicities are $2+2$ or $2+1+1$; a cost-two
+choice has total weight two and a cost-three choice weight one.
+Their total is at most four. At length five the maximum multiplicity
+is three, allowing at most one cost-two value and one cost-three value,
+with total weight at most three. If $M=4$ the minima are $1,3$ or
+$2,2$ and only modes are possible. In the former case the second path
+has at most four modes; in the latter each path has at most two.
+All candidates are saturated, so $W\le4$ again. Conservation can
+only remove choices. Thus three additional weighted queries suffice.
+
+If $k=2$ and $M=2$, both modes are unique. Form the reporting vector
+from those modes and the unmarked reports, and compute its syndrome.
+If it is zero, the modal tuple is the only candidate: no single path
+change can conserve, and two nonmodal replacements cost at least six.
+For nonzero syndrome, a candidate either keeps both modes and changes
+one unmarked coefficient, at cost $1+1+2=4$, or changes just one
+marked mode to a cost-three minority, at cost $3+1=4$. The syndrome
+identifies a unique row and amplitude for the unmarked change if one
+exists, giving at most four path choices. There are at most two minority
+alternatives. A replacement together with an unmarked change, or two
+replacements, costs at least six. Consequently at most six saturated
+currents remain. Their weighted finish costs at most five reads,
+and the two-mark total is at most $40+6+5=51$.
+
+For $k=1$, conservation uniquely determines a candidate having no
+unmarked change, if it exists: the marked row's incidence column has
+unit signs. To allow an unmarked change, the marked coefficient must
+cost at most two. Fix such a coefficient and compute the syndrome
+with every unmarked coefficient reported. A nonzero single-row syndrome
+is necessary; it uniquely determines the changed row and amplitude,
+with at most four unmarked path choices.
+
+If the minimum marked cost is at least two, at most two marked values
+have cost two, and no lower-cost value exists. At most eight candidates
+with an unmarked change survive, all saturated. The sole candidate
+without such a change has weight at most three. Thus $W\le11$.
+If the minimum is one, its unique mode is the only value costing at
+most two. At most four candidates with an unmarked change have cost
+three and weight two. A no-unmarked-change candidate at that mode
+cannot coexist with them, since conservation of the reporting vector
+excludes a nonzero one-path change. At any other marked value it costs
+at least three and has weight at most two. Hence $W\le10$ in this
+case. The one-mark total is at most $40+3+(11-1)=53$.
+
+Apply the physical weighted rule of Lemma 57.1 in all nonunique cases.
+Completed marked paths have no residual capacity and are never queried
+again. The distance argument supplies an unused separator elsewhere.
+No future reading of an unmarked path or vertical was assumed clean
+for an unsaturated candidate. $\square$
+

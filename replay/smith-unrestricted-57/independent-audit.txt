@@ -1,0 +1,180 @@
+Independent audit of the unrestricted four-substitution cap
+2026-12-11; ordinary proof and exact physical replay
+
+Verdict: PASS. The two new divisions close the complete observable
+40-read decision tree. Full-current cap is exactly 56 for every d>=2.
+The entire original ambient Hodge response has the same exact cap at
+prime-power precision p^k on the retained complex of Proposition 45.8.
+
+Fixed source and actual use
+The audited source is Theory 54ff6d630793348fef98301f08ee10ec8e7593bb,
+SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_I. Read §§45.1–45.4,
+45.7–45.8 and 54–56. The author's earlier 354387b7 source is preserved
+as provenance; the publication uses the requested later immutable pin.
+Lemma 45.1 supplies integral lifting, literal physical distance nine,
+static transcript completions and the finite-seed reduction. Lemma 45.4
+supplies actual-coordinate weighted continuation. Theorem 45.2 and
+Corollary 45.7 (45.19) supply the unrestricted lower bound 56.
+Proposition 45.8 supplies the same-complex full-response equivalence.
+Sections 54 and 55 concern specified 48/50-query architectures and stay
+valid. In particular §55's conditional total 59 is not a lower bound
+for a policy that routes before its eight extra repeats. Section 56's
+56-count at t=4 is a fixed pair/class target; it does not prove the new
+adaptive full-current equality. No new ambient construction is needed.
+
+Exact unanimous fibres
+Write r for the observed horizontal coefficients and epsilon=r-h.
+Each nonzero epsilon costs exactly two on the observed 40 reads.
+Every candidate is characterized by D epsilon=D r and support <=2,
+then by the genuine forced verticals V=-D(U+P). These constraints lift
+integrally over every Z/d; no inversion of a nonunit occurs.
+
+At zero syndrome there is the reporting current of cost zero and
+5*binom(4,2)*(d-1)=30(d-1) distinct cost-four candidates. Two distinct
+source edges form a forest, so the only nonzero two-path difference
+has opposite amplitudes on one row. At sigma=delta D_e there are four
+cost-two candidates, 6(d-2) same-row cost-four splits, and 16 candidates
+per length-two source detour. Edge ab has two detours, giving 6d+24;
+each other edge has one, giving 6d+8. All counts are exact even for
+d=2, nonunit delta and order-two delta. No candidate can be duplicated
+because its horizontal error vector determines its full current.
+For any other legal syndrome all candidates are cost four. A compatible
+pair of distinct rows has unique nonzero amplitudes and exactly sixteen
+path choices. A three-vertex support in an induced source triangle
+has three compatible pairs (48 candidates), and in an induced two-edge
+path has one (16 candidates). Support cd has two paths via a or b
+(32 candidates). Four-vertex support admits either one or both of the
+two disjoint matchings (16 or 32 candidates), or no legal transcript.
+The union of compatible rows has at most four members in every case.
+
+Observed replies and capacities
+The first forty positions are twenty first segments followed by twenty
+second segments. No third repeat, vertical, true total or scalar label
+is supplied. Every syndrome is computed from these actual replies.
+For single-row normalization reduce the reported U_e by delta; the
+result is a known conserved comparison current. All subsequent tests
+subtract only this known current's value at the actual queried edge.
+A cost-two current keeps two possible future substitutions. A saturated
+cost-four candidate must reply truthfully in every later query. The
+published route uses actual mismatch counts rather than interpreting
+an observed endpoint reply as a globally noiseless layer label.
+
+The endpoint table in proof.txt is correct with all 32 ab detours,
+not just the old eight from §55. After two ordinary endpoint replies,
+low-cost weight is eight and eight saturated detours survive. The chosen
+U_ab/L_ab probe either leaves W<=5 or removes the amplitude family and
+leaves W=15. Its next physical P_ac/L_ac probe partitions exactly two
+nonzero-predicting detours from six zero-predicting detours and four
+low-cost currents, giving weights 13,5,3. Four prelude queries plus
+13-1 weighted queries equals sixteen after the prefix. Third endpoint
+replies leave W<=8 or W<=6 after two queries. For a peripheral row,
+reverse the known coordinate signs on reversed detour rows; endpoint
+predictions remain identical. Only four detours survive ordinary
+endpoint replies, so the third common probe leaves W<=11, enough for
+3+10 post-prefix queries. Every physical sign normalization is invertible
+and does not turn a path sum into an oracle coordinate.
+
+For zero syndrome, Va,Vb meet every source row. Nonzero replies leave
+W<=7 (two nonzero endpoints) or W<=12 (one). Two observed zeros leave
+only the ten same-layer amplitude families plus the reporting current.
+One fresh U and L on each row test them individually. A first nonzero
+reply fixes at most one saturated amplitude; the reporting current
+then has weight at most four. Even the tenth first nonzero needs at
+most four more reads: 2+10+4=16. Ten zeros leave a unique current.
+For every other syndrome, query one unused segment on each of the four
+paths in the compatible-row union, at most sixteen. These are truthful
+for every surviving candidate, since all have prefix cost four.
+
+The capacities after forty reads are exactly (2,3,2,3) per row and one
+per vertical. Full marked-path completion uses at most three new
+segments per marked path. All named preludes fit these capacities.
+Weighted continuation is on the 94 actual coordinates, including the
+single vertical at each vertex. If two surviving currents agreed on
+all unused coordinates their full distance would be <=c_i+c_j<=8,
+contradicting distance nine. Thus a fresh separator exists until the
+current is unique; no path or shared vertical can be overdrawn.
+
+Marked division
+Let k count differing initial pairs. Complete only these paths, using
+at most 3k additional segments. Their true minimum mismatch sum M is
+at least k; M>4 is impossible for a legal word. At k>=1 at most one
+unmarked coefficient can change. The candidate list is finite and
+computed from exact physical reply multiplicities and conservation.
+For k=4, only the unique modes survive. At k=3, M=3 has unique modes;
+M=4 permits at most two saturated modal tuples, hence at most one
+weighted probe. Bounds are 52 and 50 total.
+For k=2, M>=3 gives W<=4. The frequency cases at length four are
+2+2 and 2+1+1 for minimum two; at length five they have maximum
+multiplicity three. For M=4 the alternatives 1+3 and 2+2 give at most
+four saturated tuples. At M=2 both modes are unique. If their reporting
+vector is conserved, it is the sole candidate. Otherwise one unmarked
+change gives at most four choices; one marked minority of cost three
+gives at most two more. All six are saturated; total <=40+6+5=51.
+For k=1 the no-unmarked-change candidate is unique by its row incidence
+column's unit signs. If minimum cost >=2, at most two marked coefficients
+cost two. They allow at most eight saturated one-unmarked-change
+candidates plus at most weight three for the sole other candidate,
+so W<=11. With minimum one, only its unique mode costs <=2; at most
+four unmarked-change candidates have weight two. A no-unmarked-change
+candidate at that same mode excludes them by conservation; another has
+cost >=3 and weight <=2. Thus W<=10 there. Total <=40+3+10=53.
+Conservation can only lower all these bounds. Distinct modal choices
+are not erroneously treated as a known honest coefficient.
+
+Lower bound and output scope
+For native m=5, nu=2, t=4, (45.3) gives
+2*m*(t+1)+nu+t=50+2+4=56. Its zero-transcript connector/rectangle
+obligations require B>=52. A delayed witness changes the transcript
+at its fifth support hit at query B. It and zero remain compatible
+through B+3, so at least B+4>=56 queries are necessary.
+Each finite transcript has a legal static completion; it is not an
+experimental seed-dependent word. The finite ambient set and ring give
+finitely many relevant input/word pairs. Intersecting their probability-
+one correctness and uniform-cap events would turn a smaller randomized
+cap into a deterministic one, contradicting that lower bound.
+The deterministic upper works for every legal fixed word and queries
+only mask coordinates. Off-mask substitutions consume budget and cannot
+make its honest current leave the candidate list.
+
+At d=p^k use exactly the integer B1,B2 and inclusion i of §45.8:
+Delta=B1^T B1+B2 B2^T, A=I+p Delta and G=sum_{j=0}^{k-1}(-p Delta)^j.
+Both products AG,GA equal I modulo p^k. Recovering z computes every
+coordinate of A i(z), and applying G to the entire response then
+restricting to the mask recovers z, with no extra oracle queries.
+All off-mask output coordinates remain in the response. This preserves
+the physical oracle, fixed input/word, original complex and seed.
+Full-response equality is asserted at prime-power precision, not for
+an unspecified general-modulus response operator. This is a scope
+clarification, not a gap in the current result. No scalar cap change,
+adaptive quantum recovery, attached-forest extension or Lean/kernel
+acceptance follows from this new proof.
+
+Exact replay
+independent_replay.py imports no author code. It builds the original
+78-vertex, 94-edge graph and independently computes girth nine. Sparse
+error enumeration validates every possible unanimous fibre for d=2..8,
+including its exact counts and <=4 row union. It separately replays
+75 single-edge/delta cases and every legal terminal prelude trace for
+d=2..6; checks all candidates in all 93 legal unanimous fibres for
+d=2,3,4; replays all 5,976 binary ab-fibre static words; and checks
+zero-branch completions and physical marked words over d=2,3,4,5,6.
+A distinct exhaustive coefficient recursion, using only per-path costs
+and the actual conservation equation, compares marked candidate lists.
+It also checks true weighted 94-edge pair distances in the small fibres.
+The saved result gives exact final counts, branch coverage and hashes.
+Every recorded word is fixed before decoding; every trace saves original
+query IDs. The full code uses actual residual capacities in the finish.
+Finite checks support the universal ordinary proof and do not establish
+it by extrapolation. No actual ambient matrix reconstruction is claimed.
+
+Provenance and publication scope
+The first Codex research author supplied proof.txt and the early endpoint
+checker/result. Root supplied unanimous-all-syndromes.txt and marked-
+closure.txt. This separate publication owner audited the fixed Theory
+source and wrote the independent replay and complete combined proof.
+The existing Pro broker request returned context_length_exceeded, not
+a review. No Pro approval or model consensus is claimed. The author
+files are preserved byte for byte. No delegated agent was spawned.
+The publication uses native theory-volume-template and codex-theory-
+ingest instructions; ordinary Theory results remain residual-open until
+main-repository formalization. No Lean or main-repository edits occur.
