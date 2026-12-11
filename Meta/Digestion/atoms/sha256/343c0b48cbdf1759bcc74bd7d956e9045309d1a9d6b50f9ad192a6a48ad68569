@@ -1,0 +1,48 @@
+**Theorem 116.1 (One fixed collective POVM on all nine original sectors).** In this exact experiment there is a single real binary collective POVM $\mathsf E=(\mathsf E_0,\mathsf E_1)$ on the supplied edges, independent of the unknown frame and of the priors, whose conditional errors obey
+
+$$
+ \sup_{\text{all null frames}}R_0(\mathsf E)<4.043\cdot10^{-8},\qquad
+ \sup_{\text{all alternative frames}}R_1(\mathsf E)<3.622\cdot10^{-8}.
+ \tag{116.3}
+$$
+
+Both null orientations and all physical parity coherences are included. With both Haar priors its equal-prior Bayes error is $<5.003\cdot10^{-11}<2000p$. No efficient implementation is asserted.
+
+*Proof.* Write $a_{\delta,\sigma,z,k}$ for the Fourier coefficients of the FULL columns (116.1), which need not be finite Fourier polynomials. At cutoffs $n_0=50,n_1=90$, define the positive Fourier substates $Q_\delta=\sum_{z,\sigma,|k|\le n_\delta}w_{\delta,\sigma}|a_{\delta,\sigma,z,k}\rangle\langle a_{\delta,\sigma,z,k}|$. Parseval gives $\rho_{\delta,H}=Q_\delta+\Delta_\delta$, $\Delta_\delta\succeq0$. These enlarged unpinched cutoffs are NOT Definition 94.1's original central covariance.
+
+For $Y_0=4/5,Y_1=2/5$, put $b_\delta=(1+\delta)/225$, $m_\delta(Y)=8/25-b_\delta(\cosh Y-1)>0$, and $L_\delta(Y)=1+3b_\delta^2\sinh^2Y/(4m_\delta(Y))$. On the strip, $\operatorname{Re}q\ge m_\delta$, its real column sums are one, and the three sine squares sum to $3/2$. The inequality $|x+iy|\le x+y^2/(2m)$ for $x\ge m>0$ gives $\sum_i|q_{ij}|\le L_\delta$. Principal square roots are holomorphic and periodic there. True path summation gives $\sum_z\|v_{\delta,\sigma,z}(\theta+iy)\|^2\le L_\delta^T$. Shifted Parseval and weighted Cauchy–Schwarz therefore give, respectively,
+
+$$
+ \operatorname{Tr}\Delta_\delta\le\tau_\delta:=2L_\delta^T e^{-2(n_\delta+1)Y_\delta},\qquad
+ \sup_\theta\sum_z\|v_{\delta,\sigma,z}-v_{\delta,\sigma,z,n}\|^2
+ \le\beta_\delta:=\frac{2\tau_\delta}{1-e^{-2Y_\delta}}.
+ \tag{116.4}
+$$
+
+The trace bound already sums all endpoints with their orientation weights; no extra factor nine is charged. The certificate proves $\tau_0<2.645\cdot10^{-26}$, $\tau_1<6.984\cdot10^{-24}$, $\beta_0<6.627\cdot10^{-26}$ and $\beta_1<2.537\cdot10^{-23}$.
+
+The exact endpoint kernel is $U_{ab,ij}(\theta,\phi)=(\sqrt{q_a(\theta)\circ q_b(\phi)}^{\,T})_{ij}/3$, with entrywise square root and direct matrix power. For $\pi(i)=\epsilon i+t$ modulo three, substitution in (116.1) gives $q_{\delta,\sigma,\pi(i)\pi(j)}(\theta)=q_{\delta,\sigma\epsilon,ij}(\epsilon\theta+4\pi\epsilon t/3)$. Hence there are three identical closed energies and six identical ORDERED open energies. With $H,B,C,F$ the $++$, $+-$, alternative and cross Fourier matrices, an open endpoint retains the full null Gram $\frac12\left(\begin{smallmatrix}H_{ij}&B_{ij}\\B_{ij}^*&H_{ji}\end{smallmatrix}\right)$ and source $2^{-1/2}\binom{F_{ij}}{F_{ji}}$. No cross-orientation interaction is discarded. Closed-endpoint reversal gives the exact source-bearing Gram $(H+B)/2$ and source $F$, with exactly source-free odd block as in (111.1).
+
+For each retained actual Gram pair $A,C$ and its complete signed source $D$, use the TRUE eigenbases to define
+
+$$
+ \Phi_z(t)=t\operatorname{Tr}[(A+tI)^{-1}D(C+tI)^{-1}D^*],\qquad
+ K_z=\sum_{a,b}\frac{|d_{ab}|^2}{\lambda_a+\mu_b}.
+ \tag{116.5}
+$$
+
+Actual syntheses give $d_{ab}=\sqrt{\lambda_a\mu_b}\langle u_a,v_b\rangle$; zero modes have zero source. Positive contractions imply $\lambda+\mu\le2$, whence $\int_0^1dt/((\lambda+t)(\mu+t))\ge1/(\lambda+\mu)$ and $K_z\le\int_0^1\Phi_z(t)dt/t$. Bessel's inequality gives $\Phi_z(t)\le181t$. Each positive spectral term has logarithmic derivative in $[-1,1]$. On a scale interval of ratio $r$, endpoint upper bounds $U,V$ therefore bound its integral by $\min\{(r-1)U,(r-1)V,2\sqrt{rUV}\}$ and its maximum by $\sqrt{rUV}$.
+
+The author checker encloses every Gram entry using direct $3\times3$ powers on a $384\times384$ grid at 256-bit Arb precision. The strip kernel majorant is $(L_\delta L_{\delta'})^{T/2}/3$. Summing every nonzero alias in each coordinate gives entry errors $<4.377\cdot10^{-107}$ for $H,B$, $<1.628\cdot10^{-43}$ for $C$ and $<4.080\cdot10^{-43}$ for $F$, below the added real and imaginary entry radii $10^{-39}$. Full ball inverses at $t=2^{-m}$, $m=0,4,\ldots,48$, and the preceding continuous interpolation give
+
+$$
+ \int_{2^{-48}}^1\Phi_{\rm closed}(t)\frac{dt}t<7.465812\cdot10^{-13},\quad
+ \int_{2^{-48}}^1\Phi_{\rm open}(t)\frac{dt}t<7.465812\cdot10^{-13},\qquad
+ K:=\sum_zK_z<1.250661\cdot10^{-11}.
+ \tag{116.6}
+$$
+
+The last bound uses the UNROUNDED interval endpoints, multiplicities three and six, and the entire omitted interval bounded by $9\cdot181\cdot2^{-48}<5.787371\cdot10^{-12}$. It is an actual inverse-weighted energy bound, with all intervening and smaller scales covered, not a sampled-scale inference or a solve-remainder bound.
+
+On the supported range take $\mathsf E_0=(Q_0+Q_1)^{-1/2}Q_0(Q_0+Q_1)^{-1/2}$, completed as a real positive contraction on the complement, and $\mathsf E_1=I-\mathsf E_0$. Conjugate Fourier labels occur together, so this POVM can be real. The homogeneous square-root inequality of §§14,20 bounds the sum error on the substates by $8K$; adding positive tails bounds Haar Bayes error by $4K+(\tau_0+\tau_1)/2<5.003\cdot10^{-11}$. A vector Fourier polynomial of degree $n$ has pointwise squared norm at most $(2n+1)$ times its Haar mean squared norm. The individual null mass $1/2$ costs a factor two. Applying an effect square root and $\|x+y\|^2\le2\|x\|^2+2\|y\|^2$ gives the pointwise bounds $32\cdot101K+2\beta_0<4.043\cdot10^{-8}$ and $16\cdot181K+2\beta_1<3.622\cdot10^{-8}$. The exact unrounded certificate proves both strict comparisons. $\square$
+

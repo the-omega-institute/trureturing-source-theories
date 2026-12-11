@@ -1,0 +1,113 @@
+{
+  "theory_pin": "f7793740bb84fe42c7b0242c5f57b55d00445f38",
+  "draft_base": "844ba7cf3999eb4775ab91c25e3f429c152ce2d4",
+  "attribution": "Exact original Codex author artifacts and independent Codex scientific audit; publication adapter does not edit either snapshot. No Pro review or Lean/kernel claim.",
+  "files": {
+    "author/proof.txt": {
+      "bytes": 22278,
+      "sha256": "c52d46f81ffce9547c224eb6bcc0cb6e905084b04349ef8ad96e1f721b5d10ba"
+    },
+    "author/check.py": {
+      "bytes": 11171,
+      "sha256": "70d806313ddae8f4d73955a218ddc889c9c1625eb3f736c0ca5f0afc6a0d1edf"
+    },
+    "author/derive_bounds.py": {
+      "bytes": 5177,
+      "sha256": "5d6ca7e00f8e72300be160b09a143a45ed4ef9e7dab040ea28adf7b6872d4a65"
+    },
+    "author/check-result.json": {
+      "bytes": 12378,
+      "sha256": "b878d83825e46bc5fa19367081e9997a59e1d9748df22d23320137db29e32bf8"
+    },
+    "author/bounds-result.json": {
+      "bytes": 1229,
+      "sha256": "9893dccd9a2c5dc5c9c066d2d441ee15b99cdeec403f55cabec73c64e2cee852"
+    },
+    "author/check.log": {
+      "bytes": 716,
+      "sha256": "558003e875ee40730556194ec0e376b4cd4609e276dacf9fb90f83db0f50501d"
+    },
+    "author/derive-bounds.log": {
+      "bytes": 1229,
+      "sha256": "9893dccd9a2c5dc5c9c066d2d441ee15b99cdeec403f55cabec73c64e2cee852"
+    },
+    "author/source-status.json": {
+      "bytes": 3560,
+      "sha256": "1bf6f6026540ec2c27a99e164bf2202bcad4a0f97ed68d724eff22cfd58bbbdb"
+    },
+    "author/source-latest-comment.json": {
+      "bytes": 1958,
+      "sha256": "8a48b8c4dd401922c9ce15ac8d63c343d51d8ab69d065946aeda59393afcac57"
+    },
+    "independent/audit.txt": {
+      "bytes": 15339,
+      "sha256": "6a61f09c21ae75a4231b28a4db65a4430d9dccd2786fa2ee5066a5bf45d354c5"
+    },
+    "independent/independent_recheck.py": {
+      "bytes": 10544,
+      "sha256": "bae2846daf3b4f1623a0778bf73594bc8937055a79231d161c878daed6057474"
+    },
+    "independent/independent-result.json": {
+      "bytes": 4636,
+      "sha256": "5bb0182f245bafb06ce14a39ef463bfa9cd888eb685260949aebceca29753996"
+    },
+    "independent/native-comparison.json": {
+      "bytes": 223,
+      "sha256": "63d1504775ab6a7c6a87e73c038d126fd28d59dca0b61d16c70035b90540e43d"
+    },
+    "independent/review-receipt.json": {
+      "bytes": 1112,
+      "sha256": "599d4460496bf26781dd5ce44b6c6656d6a2509863c2cf98365a8222c56eb8b2"
+    },
+    "independent/independent.stdout.log": {
+      "bytes": 4800,
+      "sha256": "4e334e7c23973b2a4b54d7294ea71ae966715da143eb342f6b69de416361a6cb"
+    },
+    "independent/independent.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "independent/native-replay/execution.json": {
+      "bytes": 189,
+      "sha256": "60d6cf2bcb0b7da5b246248441f372d1e939bd00682d97566057d4842cbca91f"
+    },
+    "independent/native-replay/check-result.json": {
+      "bytes": 12379,
+      "sha256": "bdf8cc44e597ddd2568894ccc79ea0dce53ea8b1b0664494145547d50b33e847"
+    },
+    "independent/native-replay/bounds-result.json": {
+      "bytes": 1229,
+      "sha256": "136fc4f128b5464b9ad87fba7881f3b7820612fbc6bf154d723ba781075f6658"
+    },
+    "independent/native-replay/check.py.stdout.log": {
+      "bytes": 716,
+      "sha256": "558003e875ee40730556194ec0e376b4cd4609e276dacf9fb90f83db0f50501d"
+    },
+    "independent/native-replay/check.py.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "independent/native-replay/derive_bounds.py.stdout.log": {
+      "bytes": 1229,
+      "sha256": "136fc4f128b5464b9ad87fba7881f3b7820612fbc6bf154d723ba781075f6658"
+    },
+    "independent/native-replay/derive_bounds.py.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "source_prefixes": {
+    "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md": {
+      "bytes": 386291,
+      "sha256": "b12ee8e95bb276fce600b453f83b969bd26cba49f227ff32440dc4d0eaea67d9"
+    },
+    "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_I.md": {
+      "bytes": 335037,
+      "sha256": "76e3a6dbb3b46133c8eb25fc9a849a78c541cbe96c16915f0e7fb0af0602fd5d"
+    },
+    "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_II.md": {
+      "bytes": 268781,
+      "sha256": "1d680f7572b169167c38d9c32701ab94a3c23c252d3491d0f561bd2358f666f1"
+    }
+  }
+}

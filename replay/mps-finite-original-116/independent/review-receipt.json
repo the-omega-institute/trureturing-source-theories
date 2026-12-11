@@ -1,0 +1,23 @@
+{
+  "verdict": "approve",
+  "theory_pin": "f7793740bb84fe42c7b0242c5f57b55d00445f38",
+  "native_exit_codes": [
+    0,
+    0
+  ],
+  "independent_exit_code": 0,
+  "original_inputs_unchanged": true,
+  "shared_repository_clean": true,
+  "native_duplicate_scripts_removed": true,
+  "no_worktree_created": true,
+  "retained_evidence_reason": "Requested independent review and actual replay results",
+  "sha256": {
+    "audit.txt": "6a61f09c21ae75a4231b28a4db65a4430d9dccd2786fa2ee5066a5bf45d354c5",
+    "independent_recheck.py": "bae2846daf3b4f1623a0778bf73594bc8937055a79231d161c878daed6057474",
+    "independent-result.json": "5bb0182f245bafb06ce14a39ef463bfa9cd888eb685260949aebceca29753996",
+    "native-comparison.json": "63d1504775ab6a7c6a87e73c038d126fd28d59dca0b61d16c70035b90540e43d",
+    "native-replay/execution.json": "60d6cf2bcb0b7da5b246248441f372d1e939bd00682d97566057d4842cbca91f",
+    "native-replay/check-result.json": "bdf8cc44e597ddd2568894ccc79ea0dce53ea8b1b0664494145547d50b33e847",
+    "native-replay/bounds-result.json": "136fc4f128b5464b9ad87fba7881f3b7820612fbc6bf154d723ba781075f6658"
+  }
+}

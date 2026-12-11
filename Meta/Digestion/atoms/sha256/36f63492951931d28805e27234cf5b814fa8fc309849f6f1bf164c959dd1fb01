@@ -1,0 +1,11 @@
+**Corollary 116.2 (The same-source floor for every independent original prior pair).** At this same $T$ and supply, for EVERY independent pair $\pi_0,\pi_1$ of Borel probability priors on the original full frame classes, including atomic, singular and supply-dependent priors, the SAME POVM has equal-prior error $<4.1\cdot10^{-8}$. With the actual unnormalized endpoint eigenpairs of those physical mixtures, the original common floor (13.1) satisfies
+
+$$
+ F_\pi(q)=\sum_{z,a,b}\frac{q^2\lambda_a\mu_b|\langle u_a,v_b\rangle|^2}{(\lambda_a+\mu_b+q)^2}
+ <2.05\cdot10^{-8}q\quad(\text{EVERY }q>0),\qquad
+ F_\pi(e^{-sT})<400000e^{-(E+s)T}\quad(\text{EVERY }s\ge0).
+ \tag{116.7}
+$$
+
+*Proof.* Integrate (116.3) against each prior; no Haar density or domination assumption is needed. The general physical inequality $K_\pi/2\le R_\pi(\mathsf E)$ gives $K_\pi<8.2\cdot10^{-8}$ for $K_\pi=\sum_{z,a,b}\lambda_a\mu_b|\langle u_a,v_b\rangle|^2/(\lambda_a+\mu_b)$. For $x,q>0$, $q^2/(x+q)^2\le q/(4x)$ since $(x-q)^2\ge0$. Apply this to the SAME source weights to obtain $F_\pi(q)\le qK_\pi/4$. The certified scalar comparison $2.05\cdot10^{-8}<400000p_{\rm lo}\le400000p$ proves the second bound. $\square$
+

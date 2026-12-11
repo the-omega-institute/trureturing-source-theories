@@ -1,0 +1,15 @@
+{
+  "status": "PASS: exact symmetry and finite same-source POVM/floor consequences",
+  "pin": "f7793740bb84fe42c7b0242c5f57b55d00445f38",
+  "exact_physical_scalar_assertions": 882,
+  "input_certificate_sha256": "bdf8cc44e597ddd2568894ccc79ea0dce53ea8b1b0664494145547d50b33e847",
+  "null_worst_conditional_error_upper": "[4.042133400529040136571246743007356465332764478264296385427888677141756679519e-8 +/- 2.18e-84]",
+  "alt_worst_conditional_error_upper": "[3.621911611365135084428412767234461861949480592191923567993136411670858550418e-8 +/- 1.23e-85]",
+  "common_strict_bound": "4.1e-8",
+  "same_physical_POVM": "sectorwise supported square-root effect for original unpinched Fourier substates",
+  "all_prior_floor_bound": "F_pi(q) < 2.05e-8*q for every q>0 and every independent original Borel prior pair",
+  "sharp_pair_comparison": "F_pi(exp(-s*T)) < 400000*exp(-(E_pair(1)+s)*T), T=600000, every s>=0",
+  "scope": "one true stationary block, h=1, literal r=1/75, both null orientations, all nine original endpoints; no asymptotic inference",
+  "asymptotic_frontier": "The low/low uniform rate in (111.23)/(115.12) remains unproved.",
+  "derive_sha256": "5d6ca7e00f8e72300be160b09a143a45ed4ef9e7dab040ea28adf7b6872d4a65"
+}

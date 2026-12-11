@@ -1,0 +1,481 @@
+Original stationary MPS: a finite all-sector energy and physical POVM certificate
+11 December 2026
+Theory pin f7793740bb84fe42c7b0242c5f57b55d00445f38
+
+Outcome and boundary
+--------------------
+The uniform asymptotic deep low/low estimate requested in (111.23) and
+(115.12) is NOT proved here. No original physical asymptotic failure is
+proved either. In particular, this work does not close an uncovered
+positive-small-s interval or determine the unrestricted minimax exponent.
+
+There is an unconditional finite result on the literal original model,
+rather than another conditional remainder estimate. At T=600000, one true
+stationary block, h=1, it controls the original even/closed central source
+at EVERY original Wiener scale, including its actual low/low subsum. A
+second certificate controls the complete unpinched physical Haar
+experiment over ALL nine endpoint sectors, and yields a real collective
+POVM with worst conditional error <4.1e-8 over BOTH complete frame classes.
+Consequently its original common floor, for EVERY independent Borel prior
+pair and EVERY s>=0, satisfies the finite inequality
+
+ F_pi(exp(-sT)) < 400000 exp(-(E_pair(1)+s)T), T=600000.             (A)
+
+The number 400000 is a finite certified prefactor, not an o(T) assertion
+along any sequence. Neither a finite error nor (A) is extrapolated to W5.
+The all-sector unpinched certificate is a different finite theorem from
+the six-block, one-sector certificate of Theorem 111.3. The first
+even/closed theorem below uses EXACTLY the original central labels and
+both original physical-ridge projections. The enlarged unpinched Fourier
+cutoffs used to obtain the all-sector POVM are explicitly distinguished.
+
+1. Frozen literal physical experiment
+-------------------------------------
+Use column transitions and physical tensors
+
+ B_(i,j)(M)=sqrt(M_ij)|i><j|,
+ M(W,delta)=P+r(I-P)+r(u1 u2^T+delta u2 u1^T),
+ P=11^T/3, r=1/75, delta in {0,1}.
+
+For one true block of length T=600000 and endpoints z=(i,j), its path
+column is
+
+ v_(delta,sigma,z)(theta)[x]
+   =3^(-1/2) product_(t=1)^T sqrt(q_(delta,sigma,x_t x_(t-1))(theta)),
+ x_0=j, x_T=i.                                                   (1)
+
+There is exactly one stationary preparation. The sector mass is not
+normalized. The nine original ordered endpoint sectors remain orthogonal.
+No internal cut, frame resampling, or parity reset is introduced.
+The physical matrices in the doubled-angle coordinate are precisely
+
+ q_(delta,sigma,ij)(theta)
+ = (77 if i=j else 74)/225
+   +sigma(1-delta) sin(2pi(i-j)/3)/225
+   +(1+delta) cos(theta+2pi(i+j)/3)/225.                           (2)
+
+Both null circles have probability Haar mass 1/2 and angular measure
+dtheta/(2pi); the duplicate alternative circles merge to one circle of
+mass one. One frame is shared across the entire true block. The priors
+are independent. Later, the fixed physical POVM will be bounded pointwise
+on the frames, allowing arbitrary independent Borel priors as a consequence.
+
+Equation (2) is Definition 94.1's exact Laurent chart of the original
+family. Its entry band is [8/25,79/225]. The length-one injectivity and
+parent-gap lower bound 41/81 are the original ones, not new assumptions.
+The same source defines
+
+ E=E_pair(1)=-2 log max_(M,N) rho(sqrt(M o N)), p=exp(-ET),
+ 2/49375 <= E <= 158/3110321.                                    (3)
+
+Here sqrt and o in the transfer matrix are entrywise. The proof never
+substitutes an exploratory optimizing value for E. Put
+
+ p_lo=exp(-600000*158/3110321),
+ p_hi=exp(-600000*2/49375).
+
+The certified enclosures give
+
+ 2^(-44)<p_lo<=p<=p_hi,
+ p_lo=5.79515434181657...e-14,
+ p_hi=2.78608825971176...e-11.                                    (4)
+
+2. Exact endpoint and orientation structure
+-------------------------------------------
+For classes/orientations a,b, the full physical real-angle kernel is
+
+ U_(a,b),ij(theta,phi)
+  = <v_(a,ij)(theta),v_(b,ij)(phi)>
+  = (sqrt(q_a(theta) o q_b(phi))^T)_ij /3.                        (5)
+
+All powers in the checker are direct 3 by 3 Arb matrix powers, not Perron
+approximations. Formula (5) sums every literal legal path, including its
+correct multiplicity. Coherent count coordinates, when used, are an
+isometry, not a measurement of the counts.
+
+Every permutation of three vertices has the form pi(i)=epsilon*i+t
+modulo 3, epsilon=+1 or -1. Direct substitution in (2) gives
+
+ q_(delta,sigma,pi(i)pi(j))(theta)
+ =q_(delta,sigma*epsilon,ij)(epsilon*theta+4pi*epsilon*t/3).        (6)
+
+Thus Haar priors and full Fourier cutoffs are invariant under this
+physical permutation, with null orientations exchanged when needed.
+All three closed endpoints have identical spectra and energy, and all
+six ORDERED open endpoints have identical spectra and energy. The
+checker derives (6), transposition, and double stochasticity exactly in
+Q(i,sqrt(3)); derive_bounds.py passes 882 scalar coefficient assertions.
+
+Write H_z for the ++ null Fourier Gram, B_z for the +- Gram, C_z for the
+alternative Gram, F_z for the +/alternative source. Transposition in
+(2) gives the full null and source blocks at an open endpoint z=(i,j):
+
+ A_z=1/2 [[H_ij,B_ij],[B_ij^*,H_ji]],
+ D_z=1/sqrt(2) [F_ij;F_ji],       C_z=C_ij.                       (7)
+
+In particular both null orientations occupy the SAME physical endpoint
+sector. B is retained with all its complex off-diagonal entries.
+
+For a closed endpoint, path reversal R is a physical unitary involution,
+R v_+=v_- and R v_1=v_1. The exact label unitary gives
+
+ G_0 ~= diag((H+B)/2,(H-B)/2),    D_original ~= [F;0].             (8)
+
+Thus the odd null block is exactly source-free. Its omission from a
+source-energy trace loses no physical source. The surviving even Gram
+is (H+B)/2 and its source is F, without a residual 1/sqrt(2) factor.
+
+3. Analytic full-physical Fourier bounds
+----------------------------------------
+This step concerns the FULL unpinched columns (1), not only their
+even-count polynomial components. Their Fourier series may be infinite.
+Let b_delta=(1+delta)/225 and, for Y>0, set
+
+ m_delta(Y)=8/25-b_delta(cosh(Y)-1),
+ L_delta(Y)=1+3 b_delta^2 sinh(Y)^2/[4 m_delta(Y)].                 (9)
+
+We use Y_0=4/5 and Y_1=2/5; both m_delta are strictly positive.
+For complex theta+iy with |y|<=Y, Re q>=m_delta(Y), and the column sums
+of Re q are still one. The three equally spaced phases in a column
+have sum of squared sines 3/2. Therefore
+
+ sum_i |q_(delta,sigma,ij)(theta+iy)|
+ <= sum_i Re q_ij + sum_i (Im q_ij)^2/[2m_delta(Y)]
+ <= L_delta(Y).                                                 (10)
+
+Principal entry square roots are holomorphic and 2pi-periodic in this
+strip because Re q is positive. True path summation, with the original
+stationary factor, gives
+
+ sum_z ||v_(delta,sigma,z)(theta+iy)||^2 <= L_delta(Y)^T.           (11)
+
+For a fixed endpoint, the bound is L_delta(Y)^T/3. Consequently the
+bilinearly complexified kernel (5) on two independently shifted angle
+circles is bounded by
+
+ M_(a,b)=(L_delta(Y_delta)L_delta'(Y_delta'))^(T/2)/3.             (12)
+
+For Fourier coefficients a_(delta,sigma,z,k), Parseval on the shifted
+circle bounds their full positive deletion trace at cutoff n by
+
+ tau_delta(n,Y)=2 L_delta(Y)^T exp(-2(n+1)Y).                      (13)
+
+This is summed over all nine true endpoints and weighted by the original
+orientation probabilities. There is no sector normalization and no
+additional factor 9 in (13).
+
+We use n_0=50,n_1=90 ONLY for the unpinched finite POVM theorem. Its
+physical Haar mixtures have exact positive decompositions
+
+ rho_(delta,H)=Q_delta+Delta_delta, Delta_delta>=0,
+ Q_delta=sum_(z,sigma,|k|<=n_delta) w_(delta,sigma)
+                |a_(delta,sigma,z,k)><a_(delta,sigma,z,k)|,
+ Tr Delta_delta <= tau_delta.                                   (14)
+
+Arb proves tau_0<2.645e-26 and tau_1<6.984e-24.
+
+4. Enclosure of the finite actual Gram entries
+---------------------------------------------
+The source coefficient convention is always negative first Fourier
+index and positive second index, as in (94.1). The checker takes a
+384 by 384 real grid, evaluates (5) in 256-bit Arb balls, and uses
+normalized Fourier transforms with that convention. A simultaneous
+2pi/3 angular shift permutes physical indices by +2. This exact special
+case of (6) reduces the needed real grid evaluations by three while
+retaining the endpoint entries (0,0),(0,1),(1,0).
+
+Analyticity and (12) bound EVERY alias, including all infinite full-
+physical Fourier coefficients. With
+
+ b(n,Y)=2 exp(-(384-n)Y)/(1-exp(-384Y)),
+
+the absolute entry error is at most
+
+ M_(a,b) [b(n_a,Y_a)+b(n_b,Y_b)+b(n_a,Y_a)b(n_b,Y_b)].             (15)
+
+The rigorous upper bounds for H and B, C, and F are respectively
+4.377e-107, 1.628e-43, 4.080e-43. An independent real and imaginary
+entry radius 1e-39 is added to every coefficient, strictly larger than
+(15). This is an enclosure of the literal matrices, not of a floating
+approximation of their eigenvalues. Hermitian averaging uses only exact
+identities. No eigenvectors or eigensolver are used in the certificate.
+
+5. An elementary integral bound for the actual variational energy
+----------------------------------------------------------------
+For any one of these actual finite class Grams A,C and source D, put
+
+ Phi(t)=t Tr[(A+tI)^(-1) D (C+tI)^(-1) D^*], t>0,
+ K=sum_(a,b) |d_ab|^2/(lambda_a+mu_b).                            (16)
+
+The coordinates in the last formula are in the TRUE class eigenbases;
+they are used for the proof, not computed by the program. Actual
+physical syntheses imply d_ab=sqrt(lambda_a mu_b)<u_a,v_b>.
+Zero eigenvalues contribute zero. All class eigenvalues are <=1.
+
+For lambda,mu>0, write s=lambda+mu<=2. Then
+
+ integral_0^1 dt/[(lambda+t)(mu+t)]
+ >= integral_0^1 dt/(s/2+t)^2
+ =1/[(s/2)(s/2+1)] >=1/s.
+
+Multiplying by |d_ab|^2 and summing proves the unconditional inequality
+
+ K <= integral_0^1 Phi(t) dt/t.                                  (17)
+
+At small t the literal source identity and Bessel's inequality give
+Phi(t)<=t*min(rank Q_0,rank Q_1). Thus for a=2^(-48), summing all
+nine sectors gives
+
+ sum_z integral_0^a Phi_z(t)dt/t <=9*181*a
+ =5.787370582766016...e-12.                                      (18)
+
+For positive spectral terms,
+
+ d log[t/((lambda+t)(mu+t))]/d log t
+ =(lambda mu-t^2)/[(lambda+t)(mu+t)] in [-1,1].                    (19)
+
+It follows that Phi is Lipschitz in logarithmic scale in the corresponding
+multiplicative sense. If U,V bound its values at endpoints of a log-
+interval of length Delta*log(2), the integral on that interval is at most
+
+ min{(2^Delta-1)U, (2^Delta-1)V, 2 sqrt(2^Delta U V)}.             (20)
+
+For the last bound, the function is bounded by min(U e^x,V e^(L-x));
+its integral on the interval is at most its integral over the full real
+line, which is 2sqrt(U V e^L). Thus the spaces BETWEEN sample scales are
+included, not left to a numerical sampling assumption.
+
+Arb encloses the complete original inverse traces (16) at
+m=0,4,...,48, t=2^(-m), separately for (8) at a closed endpoint and
+(7) at an ordered open endpoint. Full matrix inverses retain all class
+interactions. The largest sampled scores are approximately
+
+ 8.208831133852264...e-14, closed, m=8;
+ 8.208831147131926...e-14, open,   m=8.
+
+The unrounded balls in check-result.json are the actual certificate.
+Applying (20), multiplying by exactly 3 and 6 endpoint sectors, and
+adding (18) proves
+
+ K(Q_0,Q_1)<1.250661e-11.                                       (21)
+
+The saved sharper certified upper bound is
+1.2506600867973515233...e-11. This is an UPPER bound on the full actual
+inverse-weighted source energy. It does not assume any unproved uniform
+energy hypothesis and is not a bound merely on a solve remainder.
+
+6. The requested original even/closed central source, at finite T
+-----------------------------------------------------------------
+For each closed endpoint (v,v), now keep ONE GLOBAL even directed-count
+mask, not independent local masks. Its feature is exactly
+
+ 3^(-1/2) sqrt(N_z(n)) product_e q_(delta,sigma,e)^(n_e/2),
+ n=0 mod 2.
+
+Use the ORIGINAL four-extreme deletion and central cutoffs, which at
+this T retain k=-34,...,34 on each null circle and l=-67,...,67 on
+the alternative circle. These are not the enlarged cutoffs of (14).
+
+The eight gauge characters of the single 512-character parity filter
+are positive at a closed endpoint and even T. Proposition 90.2 gives
+the exact even kernel as U/64 plus a remainder of modulus at most
+
+ e_par=(79/216)(125/128)^((T-3)/4).                               (22)
+
+Its Fourier coefficient error is also <=e_par, directly by real-circle
+integration. Consequently restricting the matrices already enclosed in
+Section 4, dividing by 64, and adding (22) encloses the actual original
+central even-sector H,B,C,F. The orientation reduction (8) still holds,
+since reversal preserves the one global even mask.
+
+Let A=(H+B)/2,C,D=F denote THESE original matrices. Let
+
+ P_0=1_(p,1](A), P_1=1_(p,1](C), D_p=P_0 D P_1, p=exp(-ET).
+
+Arb inversions at m=0,4,...,44 and (19) give the fully continuous bound
+
+ Phi_projected(t) <= Phi_unprojected(t)
+ <3.543e-15 <p/5,                  EVERY p<=t<=1.                 (23)
+
+The precise certified upper is 3.5428370914232448709...e-15. The
+projection inequality is a positive spectral SUBSUM in the original
+class eigenbases. It is not a claim that inverse compression commutes
+with an arbitrary projection, and it does not replace p by p_lo or p_hi.
+The actual ridge is covered by (4).
+
+In particular the actual deep low/low Wiener contribution with
+
+ p<lambda<T^(-3/2), p<mu<T^(-3/2)
+
+is bounded by (23) at every relevant t. For the original rational trial
+of Section 115, or ANY actual trial, completion of the square gives
+
+ V_t=t[2 Re<D_p,X>-<X,(A+tI)X(C+tI)>] <=Phi_projected(t).
+
+Thus its actual variational term, not just its remainder, is controlled
+at this finite length. No polynomial norm conditioning is assumed.
+
+The original two-sided above-ridge source is certified nonzero. Set
+t_ij=Tr D^* A^i D C^j for i,j in {0,1}. The exact moments satisfy
+
+ t_11-p_hi(t_10+t_01)>2.17163485262027e-27>0.
+
+Rows with lambda<=p or columns with mu<=p can contribute at most
+p_hi(t_10+t_01) to t_11. On the remaining rows and columns,
+lambda mu<=Tr(A)Tr(C). Therefore
+
+ ||D_p||_F^2 >=[t_11-p_hi(t_10+t_01)]/[Tr(A)Tr(C)]
+ >1.44099e-21.                                                   (24)
+
+This certifies an actual retained source, rather than merely positive
+class traces. It does not assert that the deep low/low subsum itself is
+nonzero. The same finite assertions hold for all three closed endpoints
+by (6). No assertion about other parity masks follows from (23) alone.
+The complete physical theorem below includes all parity coherences by
+working with the unpinched states directly.
+
+7. A real collective POVM and the same-source all-prior floor
+------------------------------------------------------------
+Return to Q_0,Q_1 in (14), over all nine unpinched endpoint sectors.
+On the supported range use
+
+ E_0=(Q_0+Q_1)^(-1/2) Q_0 (Q_0+Q_1)^(-1/2), E_1=I-E_0,
+
+and any real positive-contraction completion on the orthogonal
+complement. This is a physical binary POVM on the SAME supplied edges.
+Both signs of every Fourier index are retained, so Q_0,Q_1 and the
+effects may be real. No efficient implementation is asserted.
+
+The homogeneous square-root measurement inequality gives sum error
+<=8K on Q_0,Q_1, hence equal-prior error <=4K. Applying the same effects
+to the original physical Haar states adds at most (tau_0+tau_1)/2.
+Equations (13),(21) rigorously give
+
+ R_H(E)<5.003e-11 <2000 exp(-ET).                                 (25)
+
+This is a full-experiment Bayes bound; no endpoint or parity sector is
+discarded. The original per-sector stationary mass 1/3 appears in (5)
+and every enclosure used to prove it.
+
+There is also an explicit pointwise frame bound without an unknown
+Haar-domination constant. Let v_delta,n(theta) be the Fourier polynomial
+truncation of the literal full path columns. Weighted Cauchy--Schwarz
+in the Fourier series, (11), and a geometric series give, simultaneously
+over all original endpoints for each fixed original frame,
+
+ ||v_delta(theta)-v_delta,n(theta)||^2
+ <= b_delta := 4 L_delta(Y_delta)^T exp(-2(n_delta+1)Y_delta)
+                     /(1-exp(-2Y_delta))
+ =2 tau_delta/(1-exp(-2Y_delta)).                                (26)
+
+Here the squared norm denotes the sum over the original endpoint
+columns. For any effect 0<=E<=I, a vector-valued Fourier polynomial
+of degree n satisfies
+
+ sum_z ||E_z^(1/2) v_(sigma,z),n(theta)||^2
+ <=(2n+1) sum_(z,|k|<=n) ||E_z^(1/2)a_(sigma,z,k)||^2.            (27)
+
+An individual null orientation has mass 1/2. Since each truncated
+class error is <=8K, its orientation-specific averaged error is <=16K.
+The alternative has merged mass one and averaged error <=8K. Applying
+||x+y||^2<=2||x||^2+2||y||^2 to (26),(27) yields
+
+ sup_null_frames R_0(E) <=32*101*K+2b_0 <4.043e-8,
+ sup_alt_frames  R_1(E) <=16*181*K+2b_1 <3.622e-8.                 (28)
+
+derive_bounds.py verifies these comparisons in Arb using the saved
+rigorous K and tail enclosures. In particular the SAME fixed physical
+POVM has worst conditional error <4.1e-8 for both full frame classes.
+
+Let pi_0,pi_1 now be ANY independent original Borel probability priors,
+including singular or atomic choices. Their equal-prior Bayes error for
+this fixed test is <4.1e-8 by (28). The general physical inequality
+K_pi/2<=R_pi(E), with all actual endpoint masses retained, gives
+K_pi<8.2e-8. For x=lambda+mu>0 and q>0,
+
+ q^2/(x+q)^2 <=q/(4x), since (x+q)^2-4xq=(x-q)^2>=0.
+
+Thus the ORIGINAL same-source common floor satisfies
+
+ F_pi(q)<=q K_pi/4 <2.05e-8 q.                                   (29)
+
+Arb verifies 2.05e-8 <400000*p_lo. Using p_lo<=exp(-ET), (29)
+proves (A), for all s>=0, at this fixed T and this true one-block
+supply. This is an actual implication for the original physical
+common floor and actual collective measurement, not a transfer of the
+dimension-45 example of Sections 112--113 or a receiver's lower bound.
+
+8. What remains and what the computation cannot infer
+-----------------------------------------------------
+The unresolved condition is still
+
+ max_(nu,0<=m<=floor(ET/log 2)) Phi_nu(2^(-m))
+       <=exp(-ET+o(T))
+
+on each specified B=o(T) supply sequence, with ONE remainder uniform
+over all original sectors and scales. In the closed/even localization
+sector, its uncontrolled asymptotic part is still the actual
+p<lambda,mu<T^(-3/2) source energy from (115.12).
+
+This finite certificate does not supply a T-uniform prefactor, growing
+degree source-measure bound, variable-B uniformity, other fixed
+contrasts, or arbitrary-segmentation asymptotics. It does not turn the
+local Gaussian limit into a statement about exponentially deep bands.
+The normalized-Fourier coercivity obstruction of Section 110 and the
+actual source cancellations there were retained; no invalid coercivity
+hypothesis was used. None of the small rational remainders from Section
+115 alone was counted as a solution of the variational problem.
+
+The original open pair-band problem is therefore not resolved. A full
+claim would still have to control every original sector, scale, fixed
+contrast and legal sparse supply in its original quantifiers. The
+result here is strictly the fully quantified FINITE subcase above.
+
+9. Source/status, reproducibility and attribution
+-------------------------------------------------
+All mathematical source reads used the supplied Theory pin. The local
+HEAD initially matched it; the check records SHA-256 digests of all
+three source volumes and reads git show at the pin if HEAD differs.
+The physical model, pair brackets, parity gap, orientation reduction,
+original projections, square-root measurement inequality and Wiener
+formulation are credited inputs from base Sections 1,14,55,61,
+Continuation I Sections 89--94 and Continuation II Sections 106--115.
+The new worker calculation is the finite one-block ALL-ENDPOINT
+unpinched energy/POVM certificate and the stated finite original
+even/closed certificate, with the explicit pointwise consequence (28).
+The analytic strip/Parseval mechanism is standard and already appears
+in the pinned source; it is specialized with the constants (9) here.
+
+A read-only authenticated gh API check on 11 December 2026 read
+https://github.com/the-omega-institute/trureturing-requests/issues/1241
+and its latest comment. The issue was OPEN, updated 07:48:38Z that day.
+That comment explicitly states that W5, (111.23), the uncovered part of
+(61.5), and the unrestricted minimax exponent remain open after Section
+115. The exact read receipts are source-status.json and
+source-latest-comment.json. This verifies accessible repository status,
+not a worldwide literature search or external priority. No claim that
+an externally published problem is newly solved is made.
+
+Executable artifacts, all in this assigned persistent folder:
+  check.py               full literal Arb kernel/inverse certificate
+  check-result.json      strict enclosures and source/program hashes
+  check.log              actual completed execution output
+  derive_bounds.py       exact symmetries and same-source consequences
+  bounds-result.json     verified pointwise/floor bounds and input hash
+  derive-bounds.log       actual completed execution output
+
+Replay commands:
+  OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B check.py
+  OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B derive_bounds.py
+
+The actual full Arb run passed at 256 bits, one thread, in 99.712
+seconds, using the already installed python-flint. The second script
+uses those rigorous kernel enclosures; it is not misrepresented as an
+independent second kernel implementation. Preliminary floating-point
+exploration is not part of the certificate. No Lean build, kernel
+verification, independent external review, official acceptance, GitHub
+write, Pro dispatch, repository edit, worktree, clone or sibling output
+was performed. No worker-created temporary tree or heavyweight search
+is left running. Unique proofs, exact enclosures and run evidence are
+retained only here; only the runner-owned envelope and sentinel are
+published in the explicitly assigned attempt directory.

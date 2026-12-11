@@ -1,0 +1,10 @@
+{
+  "native_check_all_mathematical_fields_identical": true,
+  "native_check_differences": [
+    "elapsed_seconds"
+  ],
+  "native_bounds_differences": [
+    "input_certificate_sha256"
+  ],
+  "scripts_byte_identical": true
+}

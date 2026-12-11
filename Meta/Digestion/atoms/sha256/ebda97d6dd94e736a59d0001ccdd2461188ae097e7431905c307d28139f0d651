@@ -1,0 +1,17 @@
+**Proposition 116.3 (Continuous finite comparison for §115's original source).** At the same true supply $(600000)$, for EACH closed endpoint $(v,v)$ retain ONE GLOBAL even directed-count mask, its original feature $3^{-1/2}\sqrt{N_z(n)}\prod_eq_e^{n_e/2}$ for $n\equiv0\pmod2$, and Definition 94.1's four-extreme deletion and ORIGINAL central labels $|k|\le34$, $|l|\le67$. Use the source-bearing $A=(H+B)/2$, $C$, $D=F$ with the original complex coefficient convention (negative first Fourier index, positive second), and the ORIGINAL projections $P_0=\mathbf1_{(p,1]}(A)$, $P_1=\mathbf1_{(p,1]}(C)$, $D_p=P_0DP_1$ at $p=e^{-ET}$. Then
+
+$$
+ \Phi_{\rm projected}(t)\le\Phi_{\rm unprojected}(t)
+ <3.543\cdot10^{-15}<p/5\quad(\text{EVERY }p\le t\le1),\qquad
+ \|D_p\|_F^2>1.44099\cdot10^{-21}.
+ \tag{116.8}
+$$
+
+The positive low/low subsum with $p<\lambda,\mu<T^{-3/2}$ is bounded by the same upper bound throughout this range. Its nonzeroness is not asserted. For ANY actual projected trial $X$, including §115's rational trial, its variational term $t[2\operatorname{Re}\langle D_p,X\rangle-\langle X,(A+tI)X(C+tI)\rangle]$ is at most $\Phi_{\rm projected}(t)$.
+
+*Proof.* At $d=T/2=300000$, the four deleted extremes are outside these central intervals; the even-mask stripped factor in Definition 94.1 is exactly one. The eight gauge terms of the SINGLE 512-character filter have positive signs at even $T$ and closed endpoints. Proposition 90.2 bounds the actual even kernel minus $U/64$ by $e_{\rm par}=(79/216)(125/128)^{(T-3)/4}<3.780\cdot10^{-1546}$. Real-torus integration gives the SAME Fourier-coefficient error. Restrict the enclosed full matrices, divide by 64 and add this radius to enclose the original even matrices; no complex parity continuation is assumed. Reversal still preserves this global mask and keeps the odd block source-free.
+
+Full ball inverses at $m=0,4,\ldots,44$ and the continuous maximum bound above give an unrounded upper $3.5428370914232448709\ldots\cdot10^{-15}$ on $[2^{-44},1]$, covering $[p,1]$ by (116.2), and smaller than $p_{\rm lo}/5$. In the TRUE class eigenbases, the projected energy and low/low energy are positive subsum restrictions of the unprojected energy. This proves the comparison without substituting a bracket endpoint for the actual ridge or assuming arbitrary compression commutes with inversion. Completion of the square gives the variational comparison.
+
+For $t_{ij}=\operatorname{Tr}(D^*A^iDC^j)$, $i,j\in\{0,1\}$, the moment certificate gives $t_{11}-p_{\rm hi}(t_{10}+t_{01})>2.17163485262027\cdot10^{-27}$. Rows with $\lambda\le p$ and columns with $\mu\le p$ contribute at most $p_{\rm hi}(t_{10}+t_{01})$ to $t_{11}$. On the retained rectangle $\lambda\mu\le\operatorname{Tr}(A)\operatorname{Tr}(C)$. Dividing the positive margin by these traces proves the squared-source lower bound. The exact permutation identity transfers it to all three closed endpoints. $\square$
+
