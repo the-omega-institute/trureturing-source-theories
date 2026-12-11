@@ -408,3 +408,184 @@ Theorem 10.1 supplies the fixed-domain and fixed-window instance posed in §8 fo
 The 1 December 2026 annulus proof established exact matching with a prescribed balanced dissipation gap. An independent audit verified the high radial residue analysis and derived the full regular DC rank in (15). The original SymPy replay checked the Liouville kernels, transfer congruence, confluent leading coefficients, heat residues and endpoint-energy identity. A separate exact calculation checked the zero-shift multiplier, the finite flux determining $w_i$ and the determinant $2(\theta_2-\theta_1)$ of the three DC pairings. The contour bounds, spectral asymptotics and functional independence are proved in §10.
 
 ## 追加锚（本行以下为增补区）
+
+## 12. One physical current and finite angular aliases on the same annulus
+
+This supplement addresses the one-current and stability questions in Alberti–Poletti–Sanna–Santacesaria (APSS), [arXiv:2608.14324v2, §1.5](https://arxiv.org/html/2608.14324v2#S1.SS5), in the classes stated below. It appends to Theory `d340c9075fd104beb6d5715450a3c86f501b9bb0`; earlier statements retain their original scope. Theorem 10.1 is a manuscript dependency, not a kernel-verified premise. The original proofs, three separate audits, primary-source excerpts and exact lineage are in the [evidence manifest](../../../replay/single-current-calderon-12-15/manifest.json). The incidence criterion is credited to Harrach; no priority guarantee is made.
+
+Throughout, $H=L^2_0(\partial\Omega,dS;\mathbb R)$ uses physical surface measure. The actual conductivity NtD operator $N_\sigma:H\to H$ sends a compatible current $f$ to the whole boundary voltage of $\operatorname{div}(\sigma\nabla u)=0$, $\sigma\partial_\nu u=f$, with $\int_{\partial\Omega}u\,dS=0$. There is one global compatibility condition and one global additive gauge, also when the boundary is disconnected. APSS §3.1, equation (10), uses this observable. Its Theorem 3.2 instead samples at least $2d+1$ independent scalar current/test pairs; those are a different experiment.
+
+**Theorem 12.1 (Uniform radial identification by one current).** Fix $0<A<B$ and the physical annulus $\Omega=\{x\in\mathbb R^3:A<|x|<B\}$. Both boundary spheres are accessible. There is an explicit Borel set $E\subset H$ such that every nondegenerate Borel Gaussian probability $\gamma$ on $H$ satisfies $\gamma(E)=1$, and every $f\in E$ separates every pair of positive radial Lipschitz conductivities on this annulus:
+
+$$
+N_{k_1}f=N_{k_2}f\quad\Longleftrightarrow\quad N_{k_1}=N_{k_2}\quad\Longleftrightarrow\quad k_1=k_2.
+$$
+
+Proof. Choose real spherical harmonics $Y_{\ell m}$ orthonormal in $d\omega$. The physical boundary basis is $Y_{\ell m}/A$ on the inner sphere and $Y_{\ell m}/B$ on the outer sphere. For $\ell\ge1$, a coefficient vector $(a,b)$ produces $v(r)Y_{\ell m}$, with
+
+$$
+(r^2kv')'-\ell(\ell+1)kv=0,\qquad -k(A)v'(A)=a/A,\qquad k(B)v'(B)=b/B.
+$$
+
+The coercive radial form $\int_A^B k[r^2v'w'+\ell(\ell+1)vw]$ gives a symmetric positive matrix $T_\ell(k):(a,b)\mapsto(Av(A),Bv(B))$, independent of $m$. In degree zero, compatibility and the voltage gauge both select the line through $q=(B,-A)/\sqrt{A^2+B^2}$. Thus, by harmonic completeness and boundedness,
+
+$$
+N_k=t_0(k)\oplus\bigoplus_{\ell\ge1}(T_\ell(k)\otimes I_{2\ell+1}).
+$$
+
+Write the current as $c_0q$ in degree zero and a $2\times(2\ell+1)$ coefficient matrix $F_\ell$ in degree $\ell$. Its observed voltage gives $u_0=t_0c_0$ and $U_\ell=T_\ell F_\ell$. Define $E$ by $c_0\ne0$ and $\operatorname{rank}F_\ell=2$ for every $\ell\ge1$. Then
+
+$$
+t_0=u_0/c_0,\qquad T_\ell=U_\ell F_\ell^\top(F_\ell F_\ell^\top)^{-1}.
+$$
+
+Every finite surjective coordinate projection of a nondegenerate Gaussian has a density. The scalar zero condition and each $2\times2$ determinant zero condition are null; a countable union over degrees is null. No independence between physical harmonic coordinates is required. This fixes $E$ before any conductivity is chosen. Equality of all recovered blocks gives full NtD equality, which extends from dense $L^2_0$ currents to $H^{-1/2}_0\to H^{1/2}/\mathbb R$. Inverting on these Sobolev spaces gives full DtN equality. Caro–Rogers, [arXiv:1411.8001v2, Theorem 1, p.2](https://arxiv.org/pdf/1411.8001v2), then identifies the positive Lipschitz conductivities on this bounded Lipschitz domain in dimension three. No collar assumption is needed. This is exact identification; the inverses of $F_\ell$ need not have uniform bounds. An explicit smooth admissible current has $c_0=1$, entries $(F_\ell)_{11}=(F_\ell)_{22}=2^{-\ell^2}$ and all other entries zero.
+
+**Theorem 12.2 (Exact finite-angular aliases on that annulus).** For each integer $L\ge0$, arbitrarily small neighborhoods of the smooth base chart supplied by Theorem 10.1 contain a smooth embedded family of dimension at least three of distinct positive radial conductivities with the same fixed collars, $\rho=\tau k$, total capacity $C_\ast$, and identical restrictions $N_k|_{H_{\le L}}$. Here $H_{\le L}$ consists of all compatible currents of harmonic degrees at most $L$ and has dimension $2(L+1)^2-1$. Every such current, even with its whole boundary voltage, fails to distinguish this family. An open three-dimensional analytic slice is already an analytic model with this failure.
+
+Proof, using Theorem 10.1. Choose one auxiliary shift $s_\ast>0$ with derivatives through order $L$ and no heat ages. The chart dimension is $D=3L+6$, and $\Xi=(R(s_\ast),\ldots,R^{(L)}(s_\ast),B_{\rm reg})$ is a local analytic diffeomorphism. On a smaller chart, $G=(B_{\rm reg},T_1,\ldots,T_L)$ is analytic and has at most $M=3L+3$ coordinates. At a point of maximal derivative rank $r$, that rank is locally constant. The constant-rank theorem gives a fiber of dimension $D-r\ge3$. This point need not be the base $k_0$. The chart and its collars/capacity are unchanged. With $D_R=\operatorname{diag}(A,B)$ and $P_q=qq^\top$, the physical degree-zero map on $\mathbb Rq$ is
+
+$$
+T_0x=4\pi P_qD_RB_{\rm reg}D_Rx,\qquad x\in\mathbb Rq.
+$$
+
+Indeed the integrated sphere currents are $\sqrt{4\pi}D_Rx$, their sum is zero, and subtracting the common constant voltage is precisely $P_q$. Hence fixed $G$ fixes all blocks through degree $L$; radial symmetry prevents higher output degrees. Distinct fiber points have different auxiliary jet tuples by injectivity of $\Xi$, and different full static maps by Theorem 12.1. The ambiguity is a finite-angular limitation on the same physical domain. This statement does not assert aliases for a full-support Gaussian current. Provenance: scout §§2–4 and its audit §§2–4; the only project existence input is the jet-only part of Theorem 10.1.
+
+## 13. Nonradial infinite rank and the credited incidence criterion
+
+**Theorem 13.1 (Matching boundary traces; smooth collar-free extension).** Let $\Omega\subset\mathbb R^n$ be bounded, connected, with $C^\infty$ boundary, $n\ge3$, and use the full boundary. Distinct real scalar uniformly positive conductivities have infinite-rank physical NtD difference in each of these separately justified classes:
+
+- $\sigma,\tau\in W^{2,\infty}(\Omega)$, with $W^{2,\infty}$ extensions to a neighborhood of $\overline\Omega$, and matching boundary values and outward normal derivatives. Positive $C^2(\overline\Omega)$ conductivities agreeing on a full boundary collar are included.
+- $\sigma,\tau\in C^\infty(\overline\Omega)$, with no boundary agreement assumed.
+
+The same conclusion holds on the compatible Sobolev current space with the global constant voltage quotient. The second assertion uses an additional boundary-symbol argument and is not a removal of trace conditions at $W^{2,\infty}$ regularity.
+
+Proof. Write $D_\sigma:H^{1/2}/\mathbb R\to H^{-1/2}_0$ for the conductivity DtN isomorphism and $\mathcal N_\sigma=D_\sigma^{-1}$. The identity $\mathcal N_\sigma-\mathcal N_\tau=\mathcal N_\sigma(D_\tau-D_\sigma)\mathcal N_\tau$ preserves rank. If the physical $L^2_0$ restriction has finite-dimensional image, the identical span of its mean-zero $H^{1/2}$ representatives is closed in $H^{1/2}$. Density of $L^2_0$ in $H^{-1/2}_0$ extends that range bound to the Sobolev map. This proves finite-rank equivalence, without treating the compact physical NtD as invertible on $L^2_0$. Real complexification preserves finite rank.
+
+Put $a_\sigma=\sqrt\sigma$ and $q_\sigma=\Delta a_\sigma/a_\sigma\in L^\infty$. Conductivity conjugation makes the zero-energy Schrödinger Dirichlet problem invertible, and its exact flux identity is
+
+$$
+D_\sigma=M_{a_\sigma}L_{q_\sigma}M_{a_\sigma}-M_{a_\sigma\partial_\nu a_\sigma}.
+$$
+
+Here $L_q$ is Schrödinger DtN on the full trace spaces; the multipliers are used there before passing to conductivity quotients. Matching the two traces cancels the flux term and makes the outside multipliers the same isomorphisms.
+
+Suppose $L_{q_1}-L_{q_2}$ has finite rank $r$. For a real unit $c$, choose real orthonormal $\alpha,\beta\perp c$, put $z=\alpha+i\beta$, and use the bilinear dot product. For any finite real lists $S_i,T_j$ choose
+
+$$
+\zeta_i=Rz+iS_ic+\frac{S_i^2}{4R}\bar z,\qquad
+\eta_j=-Rz+iT_jc-\frac{T_j^2}{4R}\bar z.
+$$
+
+These vectors are exactly null, tend to infinity, and their sums tend to $i(S_i+T_j)c$. Salo, *Calderón problem* (Spring 2008), Theorem 3.9, printed p.25/PDF p.29, gives CGO solutions for **every** sufficiently large null vector, with $L^2$ remainder $O(R^{-1})$ for bounded potentials. Apply it with phase $-i\zeta$ in that source's convention $e^{i\xi\cdot x}$. Both finite lists therefore admit simultaneous solutions $u_i=e^{\zeta_i\cdot x}(1+r_i)$ and $v_j=e^{\eta_j\cdot x}(1+s_j)$ for $q_1,q_2$. Their product exponentials are uniformly bounded on $\Omega$.
+
+Alessandrini's complex bilinear identity gives matrices $[\int_\Omega Q u_iv_j]$ of rank at most $r$, where $Q=q_1-q_2$. The remainder error is bounded by a constant times $\|Q\|_\infty[|\Omega|^{1/2}(\|r_i\|_2+\|s_j\|_2)+\|r_i\|_2\|s_j\|_2]$, hence tends to zero. Closedness of the vanishing $(r+1)$-minors gives
+
+$$
+\operatorname{rank}[F_c(S_i+T_j)]\le r,\qquad F_c(t)=\int_\Omega Q(x)e^{itc\cdot x}\,dx.
+$$
+
+Thus the translates of $F_c$ span at most $r$ dimensions: independent translates could be separated by point evaluations to make an invertible larger matrix. But $F_c\in C_0(\mathbb R)$ by Fubini and Riemann–Lebesgue. A nonzero $C_0$ function has bounded translates separated in sup norm by a fixed positive amount, contradicting compactness of bounded sets in a finite-dimensional space. Therefore $F_c=0$ for every $c$, and Fourier injectivity gives $Q=0$. Equal boundary values of the square roots and Dirichlet uniqueness then imply $\sigma=\tau$. This proves the first assertion by contraposition and also the bounded-potential finite-rank intermediate assertion just used.
+
+For the second assertion, finite rank of $P=D_\sigma-D_\tau$ makes it smoothing. Indeed its range is spanned by smooth images of smooth data (density and finite dimension); with a smooth range basis and smooth dual test functions, its coefficient distributions are images under $P^t$ and hence smooth. Its complete boundary symbol vanishes. The principal symbol $(\sigma-\tau)|\xi|_h$ first gives equal boundary values. The Schrödinger DtN difference for smooth potentials has order $-1$; the flux identity then makes the order-zero symbol of $P$ equal to $-\tfrac12(\partial_\nu\sigma-\partial_\nu\tau)$. This vanishes too. Equivalently use the boundary-jet recovery modulo smoothing in Salo 2019, §5, Theorem 5.1 and following symbol facts, or [arXiv:2312.08123v1, §4.1, Theorem 4.3](https://arxiv.org/abs/2312.08123v1). The first assertion's interior argument now applies. Equal boundary jets have not been replaced by a common collar. Provenance: paired-CGO author proof §§1–2; rank audit §§1–5 establishes matching-trace $W^{2,\infty}$; its §7 independently supplies this smooth collar-free proof. The author's separate compactness supplement is preserved as lineage, not substituted for the audited proof.
+
+**Proposition 13.2 (Harrach incidence criterion and model-uniform consequence).** Harrach, *Identifying piecewise polynomial conductivities with a single boundary measurement*, [arXiv:2612.09272v1, Lemma 1](https://arxiv.org/pdf/2612.09272v1), proves: if $Z\subset\mathbb R^m$ is compact, $A:Z\to\mathcal L(H)$ is operator-norm Hölder with exponent $\alpha>0$, and $\operatorname{rank}A(z)>m/\alpha$ everywhere, then $\{f:\min_Z\|A(z)f\|>0\}$ is open dense and has measure one for every nondegenerate Gaussian on separable real $H$.
+
+Consequently, for each fixed conductivity model $\mathcal M$ with countably many $C^1$ operator charts of dimension at most $d$, if every distinct secant has rank at least $2d+1$, there is a Borel set $E_{\mathcal M}\subset H$ with measure one for every nondegenerate Gaussian such that each $f\in E_{\mathcal M}$ separates all members of $\mathcal M$ by $N_\sigma f$. Theorem 13.1 supplies this for all models lying in either stated rank class. This includes the APSS Definition 2.2 analytic models by countable analytic stratification of their subanalytic parameter sets and the operator-norm analytic extensions of their bilinear measurements.
+
+Proof of the consequence. Exhaust off-diagonal chart pairs by compact subsets in at most $2d$ coordinates. On compact chart neighborhoods $C^1$ implies Lipschitz, so apply Harrach with $\alpha=1$, then intersect the countably many good sets. The bad event on a compact parameter set is closed by compactness of its witnesses, giving the claimed Borel set independent of the Gaussian law. In the Gaussian proof, condition on a covariance-eigenbasis tail; a finite head maps surjectively onto $2d+1$ chosen output coordinates locally. The zero incidence manifold has dimension at most $N-1$, so its projection is Lebesgue-null in the $N$ head coordinates. This is the uniform-pair step; pointwise separation and an uncountable union would not suffice. The Gaussian may have arbitrary mean. This is a finite-dimensional **parameter** assumption; a Gaussian supported on a fixed finite-dimensional current subspace requires its own uniform restricted-secant-rank hypothesis.
+
+## 14. Fixed-collar inverse Lipschitz stability and probability quantiles
+
+**Theorem 14.1 (One-current compact inverse Lipschitz bound).** Let $\Omega$ be as in Theorem 13.1. Let $O\subset\mathbb R^d$ be open and $p\mapsto\sigma_p\in C^2(O;C^2(\overline\Omega))$ be positive, injective, with injective differential at every parameter. All coefficients agree with one fixed smooth positive coefficient on one fixed collar of the entire boundary. There is a Borel good set $E\subset H$, conull for every nondegenerate Gaussian, such that $F_f(p)=N_{\sigma_p}f$ is injective and an immersion on $O$ for every $f\in E$. For every compact $K\subset O$ and every such $f$, some $c(f,K)>0$ satisfies
+
+$$
+\|(N_{\sigma_p}-N_{\sigma_q})f\|_H\ge c(f,K)|p-q|\qquad(p,q\in K).
+$$
+
+For each fixed nondegenerate Gaussian $\gamma$, model, $K$, and $0<\xi<1$, there is a deterministic $c_\xi>0$ for which this bound holds simultaneously for all pairs in $K$ with probability at least $1-\xi$. This is qualitative quantile existence, with no formula for its confidence dependence.
+
+Proof. For a nonzero allowed tangent $h$, set $a=\sqrt\sigma$, $b=h/(2a)$ and $r=a^{-1}(\Delta-q)b$, $q=\Delta a/a$. The collar makes $b$ and its boundary flux zero there. If $r=0$, conductivity-conjugated Dirichlet uniqueness gives $b=0$, a contradiction. The derivative of Schrödinger DtN has bilinear form $\int ruv$ for two solutions at the same background $q$. The paired-CGO matrix argument in Theorem 13.1, now with $Q=r$, proves infinite rank. Boundary conjugation and
+
+$$
+D\mathcal N_\sigma[h]=-\mathcal N_\sigma(DD_\sigma[h])\mathcal N_\sigma
+$$
+
+on $H^{-1/2}_0\to H^{1/2}/\mathbb R$, followed by density and mean-zero trace realization, preserve this rank. The physical operator map is analytic in the positive $L^\infty$ cone (APSS Proposition 5.1), so $(p,v)\mapsto DN_{\sigma_p}[v]$ is $C^1$. The injective parameter differential makes every unit tangent nonzero. Apply the credited incidence criterion on the $(2d-1)$-dimensional tangent manifold $O\times S^{d-1}$ using rank at least $2d$, and separately on the $2d$-dimensional off-diagonal secants using rank at least $2d+1$. Countable compact exhaustions give one good set before $K$ is chosen.
+
+For a fixed good $f$, compactness gives $m_f=\min_{K\times S^{d-1}}\|DF_f(p)v\|>0$. A compact neighborhood of $K$ in $O$ and uniform continuity of $DF_f$ control short segments, giving a near-pair ratio at least $m_f/2$. On pairs a fixed distance from the diagonal, compactness and injectivity give another positive minimum. This also works for nonconvex $K$: only sufficiently short segments need lie in the neighborhood. This is the standard compact inverse argument of Bourgeois, Theorem 2.1, and Alberti–Arroyo–Santacesaria, Theorem 2.2, cited below.
+
+For $K$ containing two points, define $c(f)$ as the infimum of the displayed ratios over distinct pairs. A countable dense subset of the off-diagonal pair space gives the same infimum of continuous functions of $f$, so $c$ is Borel and is positive almost surely. The events $c(f)\ge1/m$ increase to full probability. Choose $m$ with probability at least $1-\xi$ and put $c_\xi=1/m$. Empty or singleton $K$ is vacuous. A conductivity $L^\infty$ inverse estimate follows with the additional finite model Lipschitz factor $L_K$ from $\|\sigma_p-\sigma_q\|_\infty\le L_K|p-q|$. No sample-independent positive constant is asserted almost surely: a nondegenerate Gaussian has positive mass arbitrarily near the zero current. Provenance: authored stability §§1–3; stability audit §§1–6. The smooth collar-free rank result alone does not widen this stability theorem to varying collars.
+
+## 15. Exact source lineage, closest precedents and limits
+
+The annulus dependency is this volume's Theorem 10.1, original pinned lines 284–292 and proof through §10, with observation scope in §11. Its full blob SHA-256 is `a420150bc6a2a0fa9e4682904e16eda61e9ba8a49d1f141e08a53e0fb8460cc1` at the immutable common Theory revision above, identical to the scout/audit citation at `6d31b66ebf679de0fd73befed7cbe80d45ced0eb`. [Original Theory PR #181 delivery](https://github.com/the-omega-institute/trureturing-source-theories/blob/ef895b2484440458427dd7413ebbd164464b3925/docs/develop/theory/SCALAR_EUCLIDEAN_NEUMANN_FINITE_DATA_ALIAS.md#10-exact-mixed-observation-aliases-on-a-prescribed-spherical-annulus) and [Requests #1146](https://github.com/the-omega-institute/trureturing-requests/issues/1146) identify its earlier source and formalization target. Theorem 12.2 reuses that result; it does not rebrand its proof. Finite Moore–Penrose algebra also has the project antecedent `FiniteMoorePenroseInverse.comp_moorePenroseInverse_comp` in `D5/S3/Observer/Hilbert/FiniteMoorePenroseInverse.lean` at main revision `89de652f6dc2fc182f4bcfdb8fae42124f14f89a`; this is an algebraic antecedent, not a formalization of the PDE results here.
+
+The original sibling scout proof has SHA-256 `ae1a4316b695b546f151c5998dcee58b73441b3ff818622af2d7dbe56d9d08a8`; its audit retains A/B/C with a material attribution correction. The paired-CGO proof has SHA-256 `8490303c0d9c75bec13392c9e20b72722151c1a50da7374e75c92a59be1163e5`; its separate rank audit approves it and independently proves the matching-trace regularity and smooth collar-free extension. The stability proof has SHA-256 `ca7ec35e02ab76345d72103dee9b6e93d89f171bacc32a4253ae63ff9c212c6c`; its separate audit approves the precise fixed-collar theorem and quantile. Original filenames, exact section/line locators, audit hashes and source retrieval references are preserved in the evidence manifest. Preparation adds no new independent-review seat.
+
+The inspected closest precedents have the following distinct roles:
+
+- **Harrach, arXiv:2612.09272v1**, Lemma 1 is the incidence criterion; Lemma 3 already proves both secant and linearized infinite rank for positive piecewise polynomial conductivities, and Theorem 1/Corollary 1 give one common generic current for that entire class. That paper permits local Neumann access in dimension at least two and allows unknown finite polyhedral subdivisions and degrees. Those results are prior work, not contributions of this supplement. Its accessible-sign/localized-potential argument is not substituted for the present smooth arbitrary-sign CGO proof.
+- **Caro–Rogers, arXiv:1411.8001v2**, Theorem 1, p.2 supplies radial full-data uniqueness. **Daudé–Macià–Meroño–Nicoleau, arXiv:2510.22585v2**, Theorems 1–2 and (1.6) give radial Born-moment recovery/local uniqueness on a ball for $W^{2,p}$, $p>n/2$. Their high moments imply an infinite-rank distinction in that ball class; this is an implication of those theorems, not a quoted annulus one-current statement. **Harrach–Pohjola–Salo, arXiv:1709.08756v3**, Theorem 1.1 and §4, and **Harrach–Ullrich, arXiv:1812.05300**, Lemma 3.1, Theorem A.1/Corollary A.2 and §4.3, are accessible-sign and finite-codimension localized-potential antecedents. The former concerns nonresonant Helmholtz NtD with an ordered contrast on a region reaching the measured boundary; it is not an arbitrary-sign conductivity theorem. The latter supplies the conductivity monotonicity/local-boundary ingredients.
+- **Salo 2008**, [Lemma 3.5, pp.18–19, and Theorem 3.9, p.25](https://users.jyu.fi/~salomi/lecturenotes/calderon_lectures.pdf), supplies the flux transform and all-null-vector bounded-potential CGO. The interior framework is Sylvester–Uhlmann, *Ann. Math.* 125 (1987), 153–169, DOI [10.2307/1971291](https://doi.org/10.2307/1971291). The smooth boundary-symbol input was inspected in [Salo 2019, §5, Theorem 5.1, PDF pp.23–24](https://users.jyu.fi/~salomi/lecturenotes/MA_IP_lectures_v3.pdf) and Salo arXiv:2312.08123v1, Theorem 4.3; its classical antecedents include Kohn–Vogelius and Sylvester–Uhlmann (1988). No uninspected original-paper proof is asserted to have been replayed.
+- **Alexandrov–Rozenblum, arXiv:0805.2693**, harmonic finite-rank rigidity; **Rozenblum, arXiv:0904.0171, §6.2, Theorem 6.4**, and **Rozenblum–Vasilevski, arXiv:1605.06681, Theorem 6.3/Remark 6.4**, give related constant-coefficient Helmholtz Toeplitz rigidity with compactly supported symbols. These are substantial finite-matrix precedents, with different solution spaces from two variable-potential DtN maps. The translation-space theory also has Anselone–Korevaar (1964), DOI [10.1090/S0002-9939-1964-0169048-7](https://doi.org/10.1090/S0002-9939-1964-0169048-7); the elementary $C_0$ argument above suffices.
+- **Bourgeois (2013)**, Theorem 2.1, DOI [10.1016/j.crma.2013.04.004](https://doi.org/10.1016/j.crma.2013.04.004), and **Alberti–Arroyo–Santacesaria, arXiv:2009.00574v2**, Theorems 2.2/2.5, supply abstract compact inverse stability (Bourgeois's theorem uses a convex compact parameter set; the manifold result and the near/far proof here accommodate general compact subsets). **Cârstea, arXiv:2605.06354v1**, Theorem 3.1, Remark 3.2 and Theorem 4.3, supplies analytic finite-dimensional Hölder/finite-scalar antecedents, without the present sampled immersion conclusion. **Hanke, arXiv:2402.04651v2**, Theorems 4.2 and 5.1–5.2, already proves Lipschitz stability for planar polygons of known positive inclusion conductivity using two currents satisfying Seo’s condition, and for insulating polygons using one nontrivial current. Thus no first single-current stability claim is made. **Boullé–Halikias–Otto–Townsend, arXiv:2607.15832v2**, Theorem 1, is the fixed-system dictionary zero-one antecedent cited by APSS, not the general nonlinear extension.
+
+These are mathematical manuscript results with separate prose audits and auxiliary algebra evidence. There is no Lean/kernel verification, frozen coverage or official acceptance claim. The bounded source searches establish no priority guarantee. The present results concern exact whole-boundary voltage and the specified Gaussian current design. They do not settle arbitrary rough nonradial coefficients, dimension two for the CGO route, partial boundary recovery by this route, inverse scattering, a general nonlinear zero-one dichotomy, finite-bandwidth generic recovery, effective stability constants, noise/minimax risk, or reconstruction algorithms. Theorem 14.1 retains its fixed-collar spatial/parameter regularity and compact-model hypotheses.
+
+## 追加锚（本行以下为增补区）
+
+## 16. Smooth collar-free tangent rank and one-current stability
+
+This separately audited supplement extends the fixed-collar conclusion of Theorem 14.1 under the precise smooth-up-to-the-boundary hypotheses below. Sections 12–15 and all earlier source bytes are preserved. Its [author input and independent audit receipt](../../../replay/single-current-calderon-12-15/smooth-stability-manifest.json) are distinct from the three audits recorded in §15.
+
+**Theorem 16.1 (Smooth collar-free tangent rank and compact one-current stability).** Let $\Omega\subset\mathbb R^n$ be bounded, connected and $C^\infty$, with $n\ge3$ and access to its entire boundary $\Gamma$. For every strictly positive real $\sigma\in C^\infty(\overline\Omega)$ and every nonzero real $h\in C^\infty(\overline\Omega)$, the actual directional derivative $DN_\sigma[h]$ has infinite rank on $H=L^2_0(\Gamma,dS;\mathbb R)$, with one total-zero-current condition and one global boundary-mean voltage gauge.
+
+Let $O\subset\mathbb R^d$ be open and $p\mapsto\sigma_p$ be a strictly positive injective immersion in $C^2(O;C^2(\overline\Omega))$. Assume explicitly that both $\sigma_p$ and $D\sigma_p[v]$ belong to $C^\infty(\overline\Omega)$ for every $p\in O$ and $v\in\mathbb R^d$. No common boundary values, jets or collar are required. There is one Borel set $E\subset H$, conull for every nondegenerate Borel Gaussian on $H$ (arbitrary mean), such that every $f\in E$ makes $p\mapsto N_{\sigma_p}f$ injective and immersive on all of $O$. For every compact $K\subset O$ and every such $f$, there is $c(f,K)>0$ with
+
+$$
+\|(N_{\sigma_p}-N_{\sigma_q})f\|_H\ge c(f,K)|p-q|\qquad(p,q\in K).
+$$
+
+For each fixed model, $K$, nondegenerate Gaussian law $\gamma$ and $0<\xi<1$, a deterministic $c_\xi>0$ gives this simultaneous all-pair bound with probability at least $1-\xi$. The good set is chosen before $K$. These are qualitative design quantiles. No smoothness of second parameter tangents in space or uniform bounds on all spatial $C^\infty$ seminorms are assumed; a $C^2$ map into $C^\infty(\overline\Omega)$ is a sufficient stronger hypothesis. Smooth values alone do not imply the separate tangent-smoothness hypothesis.
+
+Proof. Write $X=H^{1/2}(\Gamma)/\mathbb R$ and $Y=H^{-1/2}_0(\Gamma)$. The conductivity maps $D_\sigma:X\to Y$ and $\mathcal N_\sigma:Y\to X$ are inverse isomorphisms. If $P=DD_\sigma[h]$, inverse differentiation gives $D\mathcal N_\sigma[h]=-\mathcal N_\sigma P\mathcal N_\sigma$, so their Sobolev ranks agree. Finite rank of the physical restriction $DN_\sigma[h]:H\to H$ implies finite Sobolev rank: its range is spanned by finitely many mean-zero $H^{1/2}$ representatives, a span closed in $H^{1/2}$; density of $L^2_0$ in $Y$ and continuity into $X$ put the full range in this span. Conversely restriction and the injective output inclusion preserve finite rank. The full-trace $P:H^{1/2}\to H^{-1/2}$ kills constants and has total-mean-zero range; passage through the conductivity quotient changes no rank. Liouville multipliers below act on full trace spaces, where they are invertible; they need not preserve ordinary mean-zero functions.
+
+Suppose this rank is finite. Put $a=\sqrt\sigma$, $b=h/(2a)$, $q=\Delta a/a$ and $r=a^{-1}(\Delta-q)b$. Conductivity conjugation makes the actual Dirichlet realization $L_D=-\Delta+q$ invertible, since $(-\Delta+q)(aw)=-a^{-1}\operatorname{div}(a^2\nabla w)$. The exact flux formula and its full derivative along the positive smooth path $\sigma+th$ are
+
+$$
+\begin{aligned}
+D_\sigma&=M_a\Lambda_qM_a-M_{a\partial_\nu a},\\
+P&=M_b\Lambda_qM_a+M_a\Lambda_qM_b+M_a A M_a-M_{b\partial_\nu a+a\partial_\nu b},\qquad A=D\Lambda_q[r].
+\end{aligned}
+$$
+
+The order-one principal symbol of $P$ is $2ab|\eta|_g=h|\eta|_g$. Indeed $\Lambda_q$ has principal symbol $|\eta|_g$, its potential derivative has order at most $-1$, and the last term is order zero. Equivalently differentiate the classical boundary symbol $(\sigma+th)|\eta|_g$. These are the smooth boundary-calculus inputs inspected in Salo 2019 §5 and arXiv:2312.08123v1 Theorem 4.3, with the classical Kohn–Vogelius/Sylvester–Uhlmann antecedents specified in §15. For $J=(I-\Delta_\Gamma)^{-1/4}$, $JPJ$ is a finite-rank classical order-zero operator on $L^2(\Gamma)$ with principal symbol $h|_\Gamma$. A compact order-zero operator has zero principal symbol: localized oscillatory weakly null packets would otherwise have images bounded away from zero in norm. Hence $h|_\Gamma=b|_\Gamma=0$.
+
+For completeness the potential derivative is compact on $L^2(\Gamma)$ without an endpoint trace assumption. Elliptic regularity gives $R_D=L_D^{-1}:L^2(\Omega)\to H^2(\Omega)\cap H^1_0(\Omega)$ bounded. For the Poisson operator $K_q$, Green's identity gives $K_q^*=-\partial_\nu R_D$. Its range is bounded in $H^{1/2}(\Gamma)$, compactly embedded in $L^2(\Gamma)$; by adjunction $K_q:L^2(\Gamma)\to L^2(\Omega)$ is compact as well. Differentiating the fixed-boundary solution gives $L_D\dot u=-ru$, $\dot u|_\Gamma=0$, and therefore
+
+$$
+A=-\partial_\nu R_D M_rK_q=K_q^*M_rK_q.
+$$
+
+Thus $A$ is compact. The real adjoint identity has complex-bilinear version $\langle A\phi,\psi\rangle=\int_\Omega r u_\phi u_\psi$. No sign condition on $q$ or $r$ is needed; invertibility is at the actual conductivity-derived background.
+
+Since $b|_\Gamma=0$, the full derivative now reduces exactly to $P=M_aAM_a-M_{a\partial_\nu b}$, with $a\partial_\nu b=\tfrac12\partial_\nu h$ on $\Gamma$. Both terms extend boundedly to $L^2(\Gamma)$. This extension of $P$ remains finite rank: its finite-dimensional Sobolev range is spanned by smooth images of smooth data, by density and finite-dimensional closure; approximate an $L^2$ datum by smooth data and close the same span in $L^2$. It follows that $M_{a\partial_\nu b}$ is compact. A continuous nonzero multiplier on the positive-dimensional nonatomic boundary is not compact (use orthonormal functions supported where its modulus is bounded below). Thus $\partial_\nu b=0$ and $A$ has finite rank, say $k$. No normal derivative or flux term has been discarded before it is shown to vanish.
+
+Here is the paired-CGO contradiction in this derivative setting. For a real unit vector $c$, choose orthonormal real $\alpha,\beta\perp c$, put $z=\alpha+i\beta$, and for arbitrary finite real lists $S_i,T_j$ take
+
+$$
+\zeta_i=Rz+iS_ic+\frac{S_i^2}{4R}\bar z,\qquad \eta_j=-Rz+iT_jc-\frac{T_j^2}{4R}\bar z.
+$$
+
+Their bilinear squares vanish exactly and their norms tend to infinity. Salo 2008 Theorem 3.9 (printed p.25/PDF p.29) supplies solutions at every sufficiently large null phase, hence simultaneous solutions $u_i=e^{\zeta_i\cdot x}(1+u_i^{\rm rem})$, $v_j=e^{\eta_j\cdot x}(1+v_j^{\rm rem})$ at this same background $q$, with $L^2$ remainders $O(R^{-1})$. Their summed exponentials are bounded and converge uniformly on $\Omega$ to $e^{i(S_i+T_j)c\cdot x}$. The derivative identity factors $[\int r u_i v_j]$ through the complexified rank-$k$ range. Cauchy–Schwarz controls remainder products and $L^2\to L^1$ controls the linear errors. Passing to the limit preserves vanishing $(k+1)$-minors, so every matrix $[F_c(S_i+T_j)]$ has rank at most $k$, where $F_c(t)=\int_\Omega r(x)e^{itc\cdot x}\,dx$. Independent $k+1$ translates could be separated by $k+1$ point evaluations to make an invertible matrix; thus their span is finite dimensional. Extending $r$ by zero gives an $L^1$ function and $F_c\in C_0(\mathbb R)$. Any nonzero $C_0$ function has translates at widely separated shifts with equal bounded sup norm and pairwise distances bounded below (evaluate at a fixed nonzero value and use decay). This contradicts compactness of bounded sets in a finite-dimensional span. Hence $F_c=0$ for every $c$ and Fourier injectivity gives $r=0$. Finally $b$ solves the homogeneous actual Dirichlet problem with zero trace. Equivalently test the conductivity equation for $b/a$ to get $\int\sigma|\nabla(b/a)|^2=0$. Thus $b=h=0$, a contradiction. This proves the infinite tangent rank.
+
+All distinct smooth secants have infinite rank by Theorem 13.1's separately audited smooth collar-free assertion. The variational Neumann inverse is analytic on the positive $L^\infty$ cone (APSS Proposition 5.1). Consequently the stated $C^2(O;C^2)$ regularity makes $p\mapsto N_{\sigma_p}$ $C^2$ in operator norm and its unit-tangent map $C^1$. Nonzero parameter tangents are nonzero smooth directions. Apply Harrach [arXiv:2612.09272v1, Lemma 1](https://arxiv.org/pdf/2612.09272v1), as in Proposition 13.2, on countably many compact coordinate patches: off-diagonal pairs have dimension $2d$ and rank at least $2d+1$; unit tangents have dimension $2d-1$ and rank at least $2d$. Intersect the resulting Borel good sets. This gives one set conull for every nondegenerate Gaussian, separating all secants and tangents before any $K$ is chosen. Arbitrary means are allowed in that criterion. This is not an uncountable union of pointwise null exceptions.
+
+Fix such an $f$ and nonempty compact $K$, and set $F(p)=N_{\sigma_p}f$. Then $m=\min_{K\times S^{d-1}}\|DF(p)v\|>0$. Choose a compact closed neighborhood of $K$ inside $O$. Uniform continuity of $DF$ there makes the first-order error along sufficiently short segments at most $m|p-q|/2$. Thus close pairs have quotient at least $m/2$; far pairs have a positive minimum by compactness and injectivity. Short segments lie in the neighborhood, so $K$ need not be convex or connected. This proves the compact inverse Lipschitz inequality, the standard Bourgeois/AAS compact stability step credited in §15. For $K$ with at least two points, its optimal lower modulus is the infimum of continuous functions of $f$ over a countable dense subset of the off-diagonal pair space. It is Borel and positive almost surely. Choose $m_0$ with $\gamma\{c(f,K)\ge1/m_0\}\ge1-\xi$ and set $c_\xi=1/m_0$. Empty/singleton $K$ and zero-dimensional models are vacuous. Conductivity $L^\infty$ loss has the additional finite model Lipschitz factor described in Theorem 14.1. This completes the proof.
+
+Provenance and scope. The original 51-line supplement has SHA-256 `7d887ca8edc4269648ad8a35a31a8432e270bb656ecf2f1e678d643f72fb6220`; its separate independent review recommends **APPROVE**, explicitly for values and first parameter tangents in $C^\infty(\overline\Omega)$ with $C^2(O;C^2)$ parameter regularity. The exact audit, structured verdict, input/source manifests, primary retrieval checks and auxiliary symbolic verification are preserved in the linked receipt. The publication expands the audited full flux derivative and Poisson factorization; it does not claim a new independent review or formal acceptance.
+
+Harrach's arXiv:2612.09272v1 Lemma 3 already proves both secant and tangent infinite rank for positive piecewise polynomial conductivities; Theorem 1/Corollary 1 give one common current, with local access in dimension at least two. Together with the existing compact inverse principle, those inputs already transfer stability to applicable compact smooth immersed polynomial models. The present arbitrary-smooth-direction, full-boundary $n\ge3$ CGO input has a different scope and does not supersede that prior. Bourgeois (2013) Theorem 2.1 and Alberti–Arroyo–Santacesaria arXiv:2009.00574v2 Theorem 2.2 supply the compact inverse principle; Hanke arXiv:2402.04651v2 already has one-current insulating-polygon stability and two-current finite-positive-contrast stability. No first-one-current-stability claim is made. This result addresses APSS arXiv:2608.14324v2 §1.5 only for the specified immersed smooth models and exact whole-boundary voltage, with qualitative current-design quantiles. It asserts no lower-regularity collar-free result, dimension-two or partial-boundary extension, finite bandwidth/current-support dimension, effective confidence rate, reconstruction algorithm, noisy minimax performance, priority, Lean verification or frozen coverage. The earlier finite-data aliases and fixed-input statistical experiment retain their original quantifiers.
+
+## 追加锚（本行以下为增补区）

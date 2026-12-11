@@ -1,0 +1,20 @@
+**Theorem 14.1 (One-current compact inverse Lipschitz bound).** Let $\Omega$ be as in Theorem 13.1. Let $O\subset\mathbb R^d$ be open and $p\mapsto\sigma_p\in C^2(O;C^2(\overline\Omega))$ be positive, injective, with injective differential at every parameter. All coefficients agree with one fixed smooth positive coefficient on one fixed collar of the entire boundary. There is a Borel good set $E\subset H$, conull for every nondegenerate Gaussian, such that $F_f(p)=N_{\sigma_p}f$ is injective and an immersion on $O$ for every $f\in E$. For every compact $K\subset O$ and every such $f$, some $c(f,K)>0$ satisfies
+
+$$
+\|(N_{\sigma_p}-N_{\sigma_q})f\|_H\ge c(f,K)|p-q|\qquad(p,q\in K).
+$$
+
+For each fixed nondegenerate Gaussian $\gamma$, model, $K$, and $0<\xi<1$, there is a deterministic $c_\xi>0$ for which this bound holds simultaneously for all pairs in $K$ with probability at least $1-\xi$. This is qualitative quantile existence, with no formula for its confidence dependence.
+
+Proof. For a nonzero allowed tangent $h$, set $a=\sqrt\sigma$, $b=h/(2a)$ and $r=a^{-1}(\Delta-q)b$, $q=\Delta a/a$. The collar makes $b$ and its boundary flux zero there. If $r=0$, conductivity-conjugated Dirichlet uniqueness gives $b=0$, a contradiction. The derivative of Schrödinger DtN has bilinear form $\int ruv$ for two solutions at the same background $q$. The paired-CGO matrix argument in Theorem 13.1, now with $Q=r$, proves infinite rank. Boundary conjugation and
+
+$$
+D\mathcal N_\sigma[h]=-\mathcal N_\sigma(DD_\sigma[h])\mathcal N_\sigma
+$$
+
+on $H^{-1/2}_0\to H^{1/2}/\mathbb R$, followed by density and mean-zero trace realization, preserve this rank. The physical operator map is analytic in the positive $L^\infty$ cone (APSS Proposition 5.1), so $(p,v)\mapsto DN_{\sigma_p}[v]$ is $C^1$. The injective parameter differential makes every unit tangent nonzero. Apply the credited incidence criterion on the $(2d-1)$-dimensional tangent manifold $O\times S^{d-1}$ using rank at least $2d$, and separately on the $2d$-dimensional off-diagonal secants using rank at least $2d+1$. Countable compact exhaustions give one good set before $K$ is chosen.
+
+For a fixed good $f$, compactness gives $m_f=\min_{K\times S^{d-1}}\|DF_f(p)v\|>0$. A compact neighborhood of $K$ in $O$ and uniform continuity of $DF_f$ control short segments, giving a near-pair ratio at least $m_f/2$. On pairs a fixed distance from the diagonal, compactness and injectivity give another positive minimum. This also works for nonconvex $K$: only sufficiently short segments need lie in the neighborhood. This is the standard compact inverse argument of Bourgeois, Theorem 2.1, and Alberti–Arroyo–Santacesaria, Theorem 2.2, cited below.
+
+For $K$ containing two points, define $c(f)$ as the infimum of the displayed ratios over distinct pairs. A countable dense subset of the off-diagonal pair space gives the same infimum of continuous functions of $f$, so $c$ is Borel and is positive almost surely. The events $c(f)\ge1/m$ increase to full probability. Choose $m$ with probability at least $1-\xi$ and put $c_\xi=1/m$. Empty or singleton $K$ is vacuous. A conductivity $L^\infty$ inverse estimate follows with the additional finite model Lipschitz factor $L_K$ from $\|\sigma_p-\sigma_q\|_\infty\le L_K|p-q|$. No sample-independent positive constant is asserted almost surely: a nondegenerate Gaussian has positive mass arbitrarily near the zero current. Provenance: authored stability §§1–3; stability audit §§1–6. The smooth collar-free rank result alone does not widen this stability theorem to varying collars.
+

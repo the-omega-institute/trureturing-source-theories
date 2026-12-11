@@ -1,0 +1,55 @@
+{
+  "repository": "the-omega-institute/trureturing-source-theories",
+  "local_repository": "/Users/macstudio/omega/trureturing-source-theories",
+  "commit": "d340c9075fd104beb6d5715450a3c86f501b9bb0",
+  "path": "docs/develop/theory/SCALAR_EUCLIDEAN_NEUMANN_FINITE_DATA_ALIAS.md",
+  "sha256": "a420150bc6a2a0fa9e4682904e16eda61e9ba8a49d1f141e08a53e0fb8460cc1",
+  "bytes": 62706,
+  "lines": 410,
+  "metadata": {
+    "path": "Meta/Digestion/backfill/scalar-euclidean-neumann-finite-data-alias/source.toml",
+    "sha256": "b99a52dc08609465425113a8ec41ff8d8d80f43c8366829bc921d5dfc434842d",
+    "content": "source_id = \"scalar-euclidean-neumann-finite-data-alias\"\npath = \"docs/develop/theory/SCALAR_EUCLIDEAN_NEUMANN_FINITE_DATA_ALIAS.md\"\natomizer = \"generic-v1\"\ngenre_registry_check = \"no-registry\"\nunregistered_genres = []\n"
+  },
+  "exact_file_lineage": [
+    {
+      "commit": "ef895b2484440458427dd7413ebbd164464b3925",
+      "sha256": "a420150bc6a2a0fa9e4682904e16eda61e9ba8a49d1f141e08a53e0fb8460cc1",
+      "bytes": 62706,
+      "equals_common_pin": true
+    },
+    {
+      "commit": "6d31b66ebf679de0fd73befed7cbe80d45ced0eb",
+      "sha256": "a420150bc6a2a0fa9e4682904e16eda61e9ba8a49d1f141e08a53e0fb8460cc1",
+      "bytes": 62706,
+      "equals_common_pin": true
+    },
+    {
+      "commit": "095a2f174eca75adfa9e08ef101c83c6c1abaf3d",
+      "sha256": "a420150bc6a2a0fa9e4682904e16eda61e9ba8a49d1f141e08a53e0fb8460cc1",
+      "bytes": 62706,
+      "equals_common_pin": true
+    },
+    {
+      "commit": "d340c9075fd104beb6d5715450a3c86f501b9bb0",
+      "sha256": "a420150bc6a2a0fa9e4682904e16eda61e9ba8a49d1f141e08a53e0fb8460cc1",
+      "bytes": 62706,
+      "equals_common_pin": true
+    }
+  ],
+  "original_delivery": "Theory PR #181 / ef895b2484440458427dd7413ebbd164464b3925",
+  "original_locators": {
+    "Theorem 10.1 statement": "lines 284-292",
+    "Theorem 10.1 proof": "lines 294-402",
+    "Section 11 scope and provenance": "lines 404-408"
+  },
+  "append_proposed_sections": [
+    12,
+    13,
+    14,
+    15
+  ],
+  "all_preexisting_bytes_preserved": true,
+  "patch_applied_in_memory": true,
+  "new_atom_ids": null
+}

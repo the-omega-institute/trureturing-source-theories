@@ -1,0 +1,214 @@
+{
+  "checked_at_utc": "2026-12-11T22:11:40.661261+00:00",
+  "audit_target": {
+    "kind": "audit_target",
+    "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/external-anchor-scout/proof.txt",
+    "sha256": "ae1a4316b695b546f151c5998dcee58b73441b3ff818622af2d7dbe56d9d08a8",
+    "bytes": 19778,
+    "end_sha256": "ae1a4316b695b546f151c5998dcee58b73441b3ff818622af2d7dbe56d9d08a8",
+    "unchanged_during_audit": true,
+    "snapshot": "audited-proof-snapshot.txt"
+  },
+  "pinned_theory": {
+    "kind": "pinned_git",
+    "repository": "/Users/macstudio/omega/trureturing-source-theories",
+    "commit": "6d31b66ebf679de0fd73befed7cbe80d45ced0eb",
+    "path": "docs/develop/theory/SCALAR_EUCLIDEAN_NEUMANN_FINITE_DATA_ALIAS.md",
+    "sha256": "a420150bc6a2a0fa9e4682904e16eda61e9ba8a49d1f141e08a53e0fb8460cc1",
+    "evidence_file": "pinned-theory-source.txt"
+  },
+  "common_checkouts": {
+    "theory": "/Users/macstudio/omega/trureturing-source-theories",
+    "main": "/Users/macstudio/omega/trureturing",
+    "main_git_common_dir": "/Users/macstudio/omega/trureturing/.git",
+    "main_observed_commit": "89de652f6dc2fc182f4bcfdb8fae42124f14f89a"
+  },
+  "key_literature": {
+    "arxiv": "2612.09272v1",
+    "author": "Bastian Harrach",
+    "submitted": "2026-12-06T00:36:38Z",
+    "scope": "Lemma 1: Holder operator-family rank criterion; Lemma 3: infinite secant rank for distinct positive piecewise polynomial conductivities; Theorem 1 and Corollary 1: one common generic current for the entire class."
+  },
+  "retained_evidence": [
+    {
+      "file": "S1.SS5.txt",
+      "bytes": 2766,
+      "sha256": "eb0afbb09939e5657887400989990146a339ed8dbbbf58c4ffc208e77445ec8f"
+    },
+    {
+      "file": "apss-abs.html",
+      "bytes": 41198,
+      "sha256": "d6e9b619c7841b5bce4312984b96d6bebb3633d75aa8bfdb1d5dec0de1113d43",
+      "retrieved_url": "https://arxiv.org/abs/2608.14324"
+    },
+    {
+      "file": "apss-calderon-core.txt",
+      "bytes": 5528,
+      "sha256": "bd75e4771c79a840d7b69cc2ceffef041f1096189452833fe1abff2650e71fdf"
+    },
+    {
+      "file": "apss-proposition-5.1.txt",
+      "bytes": 2017,
+      "sha256": "4894aac1287250cd76b2ab47811e84961ccbfd4b438894b2d260aaeb8161e47b"
+    },
+    {
+      "file": "apss-v2.html",
+      "bytes": 745515,
+      "sha256": "26da05eeaeacdb3c22825f582250c2da3ecf2fae902353a4cec8c7091008265a",
+      "retrieved_url": "https://arxiv.org/html/2608.14324v2"
+    },
+    {
+      "file": "audit.txt",
+      "bytes": 24081,
+      "sha256": "d7dca7c4127f9bf33ec04c354b862f0f8419baa85e74099353c3bafede767df3"
+    },
+    {
+      "file": "audited-proof-snapshot.txt",
+      "bytes": 19778,
+      "sha256": "ae1a4316b695b546f151c5998dcee58b73441b3ff818622af2d7dbe56d9d08a8"
+    },
+    {
+      "file": "caro-rogers-page-2.txt",
+      "bytes": 3221,
+      "sha256": "4e842c05d1ce6ab469e521442772026c3b249826e6124fe9f868ce4c1a5f24cd"
+    },
+    {
+      "file": "caro-rogers-v2.pdf",
+      "bytes": 272092,
+      "sha256": "0f2b83089cbe45c782cb0ffc83c19e4972af72f2e94c91c77f2dcfed9ff62f67",
+      "retrieved_url": "https://arxiv.org/pdf/1411.8001v2"
+    },
+    {
+      "file": "harrach-excerpts.json",
+      "bytes": 13705,
+      "sha256": "6ea26270aed3358f604dba66800555fa30516cb3b02f868ac5c2180bfc30114d"
+    },
+    {
+      "file": "harrach-one-abs.html",
+      "bytes": 38710,
+      "sha256": "444bf5fb134cc5e8eb94e5df1dbff608167e472254a5b6f6e60c2a0a2562a589",
+      "retrieved_url": "https://arxiv.org/abs/2612.09272"
+    },
+    {
+      "file": "harrach-one.pdf",
+      "bytes": 457373,
+      "sha256": "dda2ee5531892db9c93abd8088c3dbf2dd6071be44b91996d32f1890b7e59d91",
+      "retrieved_url": "https://arxiv.org/pdf/2612.09272v1"
+    },
+    {
+      "file": "hps-theorem-1.1.txt",
+      "bytes": 2939,
+      "sha256": "dcb4d36cfb81178702393ba0025ed5c99c7e1b1d13ff342e382fa5e0d290a62b"
+    },
+    {
+      "file": "hps.pdf",
+      "bytes": 385048,
+      "sha256": "e2f0c98879d64c391e871fd0080e730bbf1a31ec520cb2472ae62f44742898ba",
+      "retrieved_url": "https://arxiv.org/pdf/1709.08756"
+    },
+    {
+      "file": "hu.pdf",
+      "bytes": 282333,
+      "sha256": "1c14dce3853e51e8ff6f8d87666662108363e7ca87de2bb74b87f810dfc42e12",
+      "retrieved_url": "https://arxiv.org/pdf/1812.05300"
+    },
+    {
+      "file": "literature-search.json",
+      "bytes": 39849,
+      "sha256": "6bd2938dc5387b323bf8546f6ea9cd634d10b172e2c6746d661b09ba36a7346d"
+    },
+    {
+      "file": "moore-penrose-source-excerpt.txt",
+      "bytes": 3488,
+      "sha256": "566d9c1d7b0b90281f67dd11a515fe5a4e8a7fe641a91a4cb36928e3814206eb"
+    },
+    {
+      "file": "pinned-theory-source.txt",
+      "bytes": 62706,
+      "sha256": "a420150bc6a2a0fa9e4682904e16eda61e9ba8a49d1f141e08a53e0fb8460cc1"
+    },
+    {
+      "file": "radial-spectrum-excerpts.json",
+      "bytes": 3500,
+      "sha256": "fcf461b46e7472b34126c10728607767efd4e9aad69c2a376944a0dfd26f061c"
+    },
+    {
+      "file": "radial-spectrum.html",
+      "bytes": 824968,
+      "sha256": "4d574472884661869f137f12ec43d1b276029a68ba0f0b92da36a709fcf1e65b",
+      "retrieved_url": "https://arxiv.org/html/2510.22585v2"
+    },
+    {
+      "file": "zero-one-abs.html",
+      "bytes": 41754,
+      "sha256": "726bfa62d1f8c8046c2ca4066ed49b28ce4928f86b78e3be00285e3a8730580c",
+      "retrieved_url": "https://arxiv.org/abs/2607.15832"
+    },
+    {
+      "file": "zero-one-v2.html",
+      "bytes": 92905,
+      "sha256": "c4c5c4482e4b10b6142515d1ed7d8620ac785a7b77dbe30bb404b726a9c4362f",
+      "retrieved_url": "https://arxiv.org/html/2607.15832v2"
+    }
+  ],
+  "cleanup": {
+    "removed_own_redundant_or_irrelevant_files": [
+      "S3.SS1.txt",
+      "S3.Thmtheorem2.txt",
+      "S5.txt",
+      "arxiv-codimension.json",
+      "arxiv-conductivity-single.json",
+      "arxiv-dn-rank.json",
+      "arxiv-finite-boundary-rank.json",
+      "arxiv-finite-calderon.json",
+      "arxiv-finite-dn.json",
+      "arxiv-finite-rank-conductivities.json",
+      "arxiv-hu.json",
+      "arxiv-infinite-dn.json",
+      "arxiv-monotonicity-helmholtz.json",
+      "arxiv-nonuniqueness-boundary.json",
+      "arxiv-ntd-rank.json",
+      "arxiv-radial-identification.json",
+      "arxiv-radial-one-conductivity.json",
+      "arxiv-radial-single.json",
+      "arxiv-rank-hyphen.json",
+      "arxiv-rank.json",
+      "arxiv-transmission-finite.json",
+      "arxiv-transmission-rank.json",
+      "bing-finite.json",
+      "bing-infinite.json",
+      "caro-rogers-page-1.txt",
+      "crossref-finite2.json",
+      "crossref-rank-inverse.json",
+      "crossref-rank.json",
+      "ddg-finite.json",
+      "google-basic.json",
+      "google-text.json",
+      "harrach-one-pdf.txt",
+      "harrach-one.html",
+      "harrach-one.txt",
+      "hps.txt",
+      "hu.txt",
+      "jina-bing.json",
+      "latent-abs.html",
+      "radial-born.html",
+      "radial-born.txt",
+      "radial-spectrum.txt",
+      "scholar-finite-rank.json",
+      "search-0.html",
+      "search-0.html.txt",
+      "search-1.html",
+      "search-1.html.txt",
+      "search-2.html",
+      "search-2.html.txt",
+      "search-3.html",
+      "search-3.html.txt"
+    ],
+    "worktrees_created": 0,
+    "builds": 0,
+    "repository_writes": false,
+    "oracle_calls": 0,
+    "delegation": false,
+    "external_posts": false
+  }
+}

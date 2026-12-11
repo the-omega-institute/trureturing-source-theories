@@ -1,0 +1,51 @@
+Removing the common collar for stable one-current recovery in smooth models
+
+Let Omega be bounded, smooth and connected with n>=3. For the smooth
+collar-free stability result, assume the injective immersion
+p -> sigma_p is C² into C²(cl Omega), and that values sigma_p and
+directional derivatives D_p sigma_p[v] are spatially smooth.
+An ordinary C² map into C^infinity(cl Omega) satisfies these
+regularity conditions. Use the same H, K, and Gaussian as in the
+fixed-collar stability theorem.
+
+Only the infinite rank of the linearized map needs a new argument.
+For positive smooth sigma and smooth nonzero h, assume that
+D NtD_sigma[h] has finite rank on the physical Hilbert space.
+The inverse derivative on the quotient/mean-zero Sobolev spaces
+gives the equivalent finite-rank property for P=D DtN_sigma[h].
+The conductivity boundary operator along the smooth curve sigma+t h
+is a smoothly varying classical order-one pseudodifferential
+operator. Its order-one principal symbol is (sigma+t h)(x)|xi|.
+Equivalently, differentiate the Liouville flux formula: the
+linearized Schrodinger Dirichlet-to-Neumann map in the potential is
+of order at most minus one, so the two boundary multiplications
+contribute principal symbol h(x)|xi|. Here its compactness on L²
+also follows directly from the differentiated Alessandrini identity
+and the two compact L²-boundary-to-L²-interior Poisson operators.
+Thus finite rank of (I-Delta_boundary)^(-1/4) P
+(I-Delta_boundary)^(-1/4) implies h vanishes on the boundary,
+by the same order-zero compactness criterion as in the smooth
+secant case. In the direct Liouville proof, any order-zero term
+or compact L² pairing becomes compact after the two order -1/2
+multipliers, so only the boundary-weight principal symbols remain.
+
+Put a=sqrt(sigma) and b=h/(2a). Since b|boundary=0, differentiating
+the exact Liouville formula now reduces to
+    P=M_a D Lambda_q[r] M_a - M_{a partial_nu b},
+where r=a^(-1)(Delta-q)b. The first term is compact on L² by the
+Poisson factorization. The whole right side extends P to a bounded
+L² operator and remains finite rank by density of smooth boundary
+data and closedness of a finite-dimensional range. Therefore its
+multiplier must be compact and partial_nu b=0. In particular the
+Schrodinger derivative D Lambda_q[r] has finite rank.
+The fixed-collar stability proof's paired-CGO matrix argument
+then forces r=0, and the actual homogeneous zero-energy Dirichlet
+problem with b|boundary=0 gives b=0, contrary to h!=0.
+
+This gives the infinite rank of the actual directional DtN/NtD
+map for every smooth nonzero h even with no shared collar. Use
+the already audited smooth full-boundary secant argument and
+Gaussian incidence on the tangent pairs. All conclusions of the
+fixed-collar stability theorem extend to the stated smooth family,
+including the deterministic qualitative probability quantiles.
+This extension is a proof candidate for separate independent review.

@@ -1,0 +1,18 @@
+{
+  "status": "pass",
+  "sympy": "1.14.0",
+  "checks": {
+    "zeta_exact_null": true,
+    "eta_exact_null": true,
+    "phase_sum": true,
+    "zeta_hermitian_norm": true,
+    "eta_hermitian_norm": true,
+    "liouville_one_coordinate": true,
+    "flux_one_coordinate": true,
+    "potential_derivative_one_coordinate": true,
+    "physical_constant_gauge_orthogonality": true,
+    "physical_degree_zero_projection": true,
+    "physical_constant_gauge_removed": true
+  },
+  "limits": "Auxiliary identities only: no PDE existence, Gaussian incidence, infinite-rank, stability, Lean, kernel or acceptance verification."
+}

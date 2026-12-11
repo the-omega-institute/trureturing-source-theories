@@ -1,0 +1,10 @@
+**Theorem 12.2 (Exact finite-angular aliases on that annulus).** For each integer $L\ge0$, arbitrarily small neighborhoods of the smooth base chart supplied by Theorem 10.1 contain a smooth embedded family of dimension at least three of distinct positive radial conductivities with the same fixed collars, $\rho=\tau k$, total capacity $C_\ast$, and identical restrictions $N_k|_{H_{\le L}}$. Here $H_{\le L}$ consists of all compatible currents of harmonic degrees at most $L$ and has dimension $2(L+1)^2-1$. Every such current, even with its whole boundary voltage, fails to distinguish this family. An open three-dimensional analytic slice is already an analytic model with this failure.
+
+Proof, using Theorem 10.1. Choose one auxiliary shift $s_\ast>0$ with derivatives through order $L$ and no heat ages. The chart dimension is $D=3L+6$, and $\Xi=(R(s_\ast),\ldots,R^{(L)}(s_\ast),B_{\rm reg})$ is a local analytic diffeomorphism. On a smaller chart, $G=(B_{\rm reg},T_1,\ldots,T_L)$ is analytic and has at most $M=3L+3$ coordinates. At a point of maximal derivative rank $r$, that rank is locally constant. The constant-rank theorem gives a fiber of dimension $D-r\ge3$. This point need not be the base $k_0$. The chart and its collars/capacity are unchanged. With $D_R=\operatorname{diag}(A,B)$ and $P_q=qq^\top$, the physical degree-zero map on $\mathbb Rq$ is
+
+$$
+T_0x=4\pi P_qD_RB_{\rm reg}D_Rx,\qquad x\in\mathbb Rq.
+$$
+
+Indeed the integrated sphere currents are $\sqrt{4\pi}D_Rx$, their sum is zero, and subtracting the common constant voltage is precisely $P_q$. Hence fixed $G$ fixes all blocks through degree $L$; radial symmetry prevents higher output degrees. Distinct fiber points have different auxiliary jet tuples by injectivity of $\Xi$, and different full static maps by Theorem 12.1. The ambiguity is a finite-angular limitation on the same physical domain. This statement does not assert aliases for a full-support Gaussian current. Provenance: scout §§2–4 and its audit §§2–4; the only project existence input is the jet-only part of Theorem 10.1.
+

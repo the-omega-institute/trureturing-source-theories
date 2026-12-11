@@ -1,0 +1,106 @@
+{
+  "verdict": "approve",
+  "task": "Independent audit of the fixed-collar CGO infinite-rank route to APSS arXiv:2608.14324v2 section 1.5",
+  "theory_commit": "095a2f174eca75adfa9e08ef101c83c6c1abaf3d",
+  "audited_proof_sha256": "8490303c0d9c75bec13392c9e20b72722151c1a50da7374e75c92a59be1163e5",
+  "fixed_collar_result": {
+    "status": "independently verified",
+    "domain": "bounded connected smooth Euclidean Omega in dimension n>=3; full boundary accessible; scalar real conductivities",
+    "original_regularities": "positive C^2 up to the boundary, agreeing on a full boundary collar",
+    "conclusion": "Distinct conductivities have infinite-rank physical NtD difference both in the Sobolev quotient realization and on real mean-zero L^2 currents and voltages",
+    "fatal_gaps": []
+  },
+  "checks": {
+    "physical_ntd_dtn_rank_equivalence": "pass, including global constants quotient, dense L^2 currents, finite-dimensional range closed in H^{1/2}, and real complexification",
+    "conductivity_schrodinger_transform": "pass, including both boundary multipliers, negative a*d_nu(a) term, and zero-energy Dirichlet uniqueness",
+    "cgo_at_exact_simultaneous_phases": "pass: Salo 2008 Theorem 3.9 covers every sufficiently large null vector with L^2 remainder O(1/|zeta|); exact phases and norms independently checked",
+    "finite_rank_limit": "pass: rank-bounded finite matrices are closed under entrywise convergence by their minors",
+    "translates": "pass: bounded rank of all evaluation matrices implies finite translate span, incompatible with a nonzero C_0 function",
+    "uniform_gaussian_incidence": "pass: condition on an eigenbasis tail, use a surjective finite head derivative, project a lower-dimensional C^1 zero manifold, then countable parameter covers",
+    "auxiliary_exact_symbolic_checks": "pass; see symbolic-checks.json"
+  },
+  "regularity": {
+    "inspected_analytic_source": "Salo 2008 Lemma 3.5 and Theorems 3.7-3.9; arbitrary bounded Schrodinger potentials and all sufficiently large null phases",
+    "lowest_conductivity_regularity_established_in_this_audit": "Uniformly positive W^{2,infinity}, equivalently C^{1,1} in the extension sense, with matching boundary values and outward normal derivatives; fixed collar suffices",
+    "not_an_optimality_claim": true,
+    "not_established": "A merely Lipschitz/W^{1,n}/L^infinity conductivity rank theorem is not inferred from full-data uniqueness"
+  },
+  "smooth_no_collar_extension": {
+    "status": "independently proved as a separate extension",
+    "regularity": "positive C^infinity conductivities up to a C^infinity boundary, n>=3",
+    "boundary_agreement_assumed": false,
+    "proof": "Finite-rank DtN difference is smoothing because its range and transpose coefficients are smooth. Equality of complete boundary symbols forces boundary conductivity and normal derivative agreement (indeed all jets). Apply the exact Liouville flux formula and the independently verified bounded-potential CGO rank proof.",
+    "source": "Salo 2019 section 5 Theorem 5.1 and Salo arXiv:2312.08123v1 section 4.1 Theorem 4.3; modulo-smoothing use justified in the audit",
+    "scope_limit": "Does not silently remove the collar for unmatched merely C^2/C^{1,1} coefficients; equal jets do not imply a common collar; fixed-collar theorem remains independently proved"
+  },
+  "gaussian_consequence": {
+    "status": "verified",
+    "model": "Any fixed model with countably many C^1 operator charts of dimensions <=d, all conductivities in one of the verified rank classes; includes APSS Definition 2.2 via countable analytic stratification",
+    "rank_threshold": "Every distinct secant has rank at least 2d+1; infinite rank supplies this automatically",
+    "quantifiers": "For each fixed model M there is a Borel set E_M of currents with gamma(E_M)=1 for every nondegenerate Gaussian gamma on real L^2_0; every f in E_M separates every pair of distinct conductivities in M by their whole boundary voltage",
+    "gaussian_mean": "arbitrary",
+    "finite_dimensional_input_distinction": "Parameter model is finite dimensional. A Gaussian supported on a fixed finite-dimensional current subspace requires a separate uniform restricted-secant-rank >=2d+1 hypothesis; infinite rank on the full Hilbert space alone does not supply it",
+    "not_claimed": [
+      "one good set for every possible infinite-dimensional conductivity class",
+      "two-dimensional conductivity recovery",
+      "finite-bandwidth recovery",
+      "stability or numerical reconstruction",
+      "general nonlinear zero-one dichotomy",
+      "inverse scattering extension"
+    ]
+  },
+  "literature": {
+    "exact_complete_published_argument_located": false,
+    "novelty_status": "undetermined; no novelty certification",
+    "classical_inputs": [
+      "Sylvester-Uhlmann CGO framework",
+      "all-large-null-vector bounded-potential CGO construction in inspected Salo notes",
+      "pseudodifferential boundary-jet determination",
+      "finite-dimensional translation-invariant-space theory"
+    ],
+    "inspected_published_analogues": [
+      "Alexandrov-Rozenblum, JFA 256 (2009), harmonic finite-rank rigidity",
+      "Rozenblum (2010), arXiv:0904.0171 section 6.2 Theorem 6.4, Helmholtz Bergman finite-rank rigidity"
+    ],
+    "additional_inspected_analogue": "Rozenblum-Vasilevski arXiv:1605.06681 Theorem 6.3, Herglotz/Helmholtz finite-rank rigidity",
+    "limits": "Exact metadata searches and inspected analogues do not establish literature-wide absence; several general search endpoints failed or were irrelevant; broad metadata result sets were limited"
+  },
+  "recommended_precision_changes": [
+    "Replace the generic CGO citation by the exact all-null-vector theorem",
+    "Spell out quotient normalization and the finite-dimensional range closure across L^2 and Sobolev topologies",
+    "State the model-uniform Gaussian quantifiers and full voltage observable",
+    "Use stratification for the broad APSS analytic-model definition",
+    "If publishing the collar-free theorem, retain its extra smoothing/symbol proof and separate regularity scope",
+    "Do not claim priority without further literature verification"
+  ],
+  "artifacts": {
+    "audit": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/ntd-infinite-rank-cgo-audit/audit.txt",
+    "structured_audit": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/ntd-infinite-rank-cgo-audit/audit.json",
+    "input_manifest": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/ntd-infinite-rank-cgo-audit/input-manifest.json",
+    "source_manifest": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/ntd-infinite-rank-cgo-audit/source-manifest.json",
+    "search_limits": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/ntd-infinite-rank-cgo-audit/search-log.json",
+    "exact_algebra": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/ntd-infinite-rank-cgo-audit/symbolic-checks.json"
+  },
+  "compliance": {
+    "builds": false,
+    "worktree_created": false,
+    "repository_writes": false,
+    "external_posts": false,
+    "pro_used": false,
+    "delegation": false,
+    "writes_confined_to_authorized_paths": true
+  },
+  "cleanup": {
+    "unused_own_download_payloads_removed": true,
+    "primary_sources_retained_as_evidence": true,
+    "worktree_to_remove": false,
+    "runner_temporary_publication_files": "atomically renamed; none intended to remain"
+  },
+  "workspace_observation": {
+    "requested_and_entry_head": "095a2f174eca75adfa9e08ef101c83c6c1abaf3d",
+    "exit_observed_head": "d340c9075fd104beb6d5715450a3c86f501b9bb0",
+    "entry_and_exit_status": "clean at both observations",
+    "interpretation": "Common checkout advanced during the read-only audit by external concurrent activity; this audit issued no repository mutation. Mathematical conclusions bind the unchanged sibling input hashes and retained source bytes, not the later common HEAD."
+  },
+  "stage": "review"
+}

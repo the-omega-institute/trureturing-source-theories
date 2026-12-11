@@ -1,0 +1,201 @@
+PAGE 13
+provided that t ą 0 is suﬃciently small. In particular, for t “ }x1 ´ x}1{2 we obtain
+}F 1px1qd ´ F 1pxqd}pL2pBΩqq2 ď p 2C ` 2Lq}x1 ´ x}1{2 ,
+independent of the particular choice of d. This shows that F P C1pUn,δ, pL2
+˛pΩqq2q.
+Now we can formulate our inverse Lipschitz stability result.
+Theorem 4.2. Let δ ą 0 and An,δ be deﬁned as above. Further, let the two
+piecewise constant probing currents f1, f2 P L2
+˛pBΩq fulﬁll Seo’s Assumption (3.1).
+Then there is a Lipschitz constant ℓn,δ, depending only on n, δ, k, Ω, and f1,2, such
+that
+dpD, D 1q ď ℓn,δ }Λf1,f2pDq ´ Λf1,f2 pD 1q}pL2pBΩqq2 (4.11)
+for every pair of polygons D, D 1 P An,δ, where the metric d is deﬁned in (4.2).
+Proof. We assume ( 4.11) to be wrong, i.e., we assume that there exist two se-
+quences pDmqm, pD 1
+mqm Ă An,δ with vertex coordinates xm and x1
+m in pR2qn, such
+that
+dpDm, D 1
+mq ą ηm }F pxmq ´ F px1
+mq}pL2pBΩqq2 , (4.12)
+where ηm Ñ 8 for m Ñ 8. Since Xn,δ is compact we can ﬁnd a subsequence pmlqlPN
+of indices, such that the associated subsequences pxml ql and px1
+ml ql converge, i.e.,
+there exist x, x1 P Xn,δ with
+xml Ñ x and x1
+ml Ñ x1 for l Ñ 8 .
+For ease of notation we consider these subsequences to be the or iginal sequences that
+we have started with. For the two polygons D and D 1 in An,δ associated with x and
+x1, respectively, we then have
+dpDm, Dq Ñ 0 and dpD 1
+m, D 1q Ñ 0 for m Ñ 8 ,
+and hence,
+dpDm, D 1
+mq Ñ dpD, D 1q ă 8 . (4.13)
+We further conclude that
+F pxmq Ñ F pxq and F px1
+mq Ñ F px1q for m Ñ 8 ,
+because F is diﬀerentiable. Together with ( 4.12) and ( 4.13) this implies that F pxq “
+F px1q. In other words, Λf1,f2 pDq “ Λf1,f2 pD 1q, and by Seo’s uniqueness result we
+necessarily have D “ D 1. Without loss of generality we can assume in the sequel that
+x “ x1; otherwise, we reenumerate the vertices of D 1
+m for every m P N in such a way
+that the enumeration of the vertices of D and D 1 is the same.
+For m suﬃciently large we now rewrite
+F pxmq ´ F px1
+mq “
+ż 1
+0
+F 1`
+x1
+m ` tpxm ´ x1
+mq
+˘
+pxm ´ x1
+mq dt
+“ F 1pxqpxm ´ x1
+mq `
+ż 1
+0
+´
+F 1`
+x1
+m ` tpxm ´ x1
+mq
+˘
+´ F 1pxq
+¯
+pxm ´ x1
+mq dt ,
+13
+
+PAGE 16
+Note that u is deﬁned only in the exterior of D, but using the reﬂection principle it
+can be extended as a harmonic function across any edge of D into the interior of D.
+Therefore u is smooth on BD, except for the vertices of D.
+We now establish injectivity of BΛf pDq.
+Theorem 5.1. Let D be an admissible polygon and f P L2
+˛pBΩq be a nontrivial
+probing current. Then BΛf pDq is injective.
+Proof. Again we assume to the contrary that there exists some nontrivia l h P S2
+BD ,
+for which BΛf pDqh “ 0. Further, as in the proof of Theorem 3.1, we stipulate without
+loss of generality that
+hpxq ¨ νpxq “ 1 ` b |x ´ x1| , x P Γ2 , (5.3)
+for some b P R. Throughout we use the same notation for the vertices, edges, a nd
+interior angles of D as in Section 2, and introduce the same local coordinates ( 2.1)
+near the vertices.
+Let u1 be the solution of ( 5.2) for this particular h. Since u1|BΩ “ B Λf pDqh “ 0
+it follows from Holmgren’s theorem that u1 is vanishing in all of ΩzD. Therefore, the
+Neumann boundary condition for u1 on BD in ( 5.2) must be zero, i.e., there is some
+constant c P R, such that
+ph ¨ νq B
+Bτ u “ c on Γ2 .
+It thus follows from ( 5.3) that
+upxq “
+$
+&
+%
+upx1q ` c |x ´ x1| , b “ 0 ,
+upx1q ` c
+b log
+ˇˇ1 ` b |x ´ x1|
+ˇˇ , b ‰ 0 ,
+x P Γ2 . (5.4)
+Together with the insulating boundary condition Bu{Bν “ 0 on Γ2 this yields a Cauchy
+problem for u with real analytic data on Γ2, which has a unique solution in ΩzD.
+Consider ﬁrst the case b “ 0. In this case the solution of the Cauchy problem is
+obviously given by
+upxq “ upx1q ` c r cos θ , 0 ă r ă r0 , α 1 ď θ ď 2π ,
+in the local coordinate system ( 2.1), and hence,
+B
+Bν upxq
+ˇˇˇˇ
+Γ 1
+“ 1
+r
+B
+Bθ upxq
+ˇˇˇˇ
+θ“α1
+“ ´ c sin α1 , 0 ă r ă r0 .
+But this must be zero in the insulating case, proving that c “ 0, because α1 R
+t0, π, 2πu.
+In the case when b ‰ 0 in ( 5.3) we have
+upxq “ upx1q ` c
+b
+8ÿ
+j“1
+p´1qj` 1
+j bj|x ´ x1|j
+according to ( 5.4) for x near x1 on Γ2, and the solution of the Cauchy problem is
+given by
+upxq “ upx1q ` c
+8ÿ
+j“1
+p´1qj` 1
+j bj´1rj cos jθ
+16
+
+PAGE 17
+in the local coordinate system ( 2.1) with 0 ă r “ |x ´ x1| ă r0 and α1 ď θ ď 2π, and
+hence,
+0 “ B
+Bν upxq
+ˇˇˇˇ
+Γ 1
+“ c
+8ÿ
+j“0
+p´1qj` 1bjrj sinpj ` 1qα1
+for 0 ă |x ´ x0| ă r0. Again this is only possible if c “ 0.
+In either case we have shown that c “ 0 in ( 5.4), which implies that u is constant
+in ΩzD. But this is a contradiction to the assumption that f is a nontrivial boundary
+current, i.e., that
+f “ B
+Bν u
+ˇˇˇˇ
+BΩ
+‰ 0 .
+We have thus established the injectivity of BΛf pDq.
+We can now proceed as in Section 4, deﬁne for δ ą 0 and n ě 3 the operator
+F :
+#
+Un,δ Ñ L2
+˛pBΩq ,
+x ÞÑ Λf pDq ,
+and use results from [ 19] to show that F belongs to C1pUn,δ, L2
+˛pBΩqq. Without any
+change of proof we thus get the following result.
+Theorem 5.2. Let δ ą 0 and n, N ě 3. Furthermore, let An,δ and BN,δ be
+deﬁned as in Section 4, and let f P L2
+˛pBΩq be a nontrivial probing current. Then
+there are positive Lipschitz constants ℓ1
+n,δ and L1
+N,δ , depending only on n (resp. N ),
+δ, Ω, and f , such that
+dpD, D 1q ď ℓ1
+n,δ }Λf pDq ´ Λf pD 1q}L2pBΩq
+for every pair of polygons D, D 1 P An,δ, and
+dH pBD, BD 1q ď L1
+N,δ }Λf pDq ´ Λf pD 1q}L2pBΩq
+for every pair of polygons D, D 1 P BN,δ . Here, d is the metric deﬁned in (4.2) and dH
+is the Hausdorﬀ metric.
+REFERENCES
+1. G.S. Alberti, ´A. Arroyo, and M. Santacesaria , Inverse problems on low-dimensional man-
+ifolds, Nonlinearity 36 (2023), pp. 734–808.
+2. G.S. Alberti and M. Santacesaria , Calder´ on ’s inverse problems with a ﬁnite number of
+measurements, Forum Math. Sigma 7 (2019), e35.
+3. G.S. Alberti and M. Santacesaria , Inﬁnite-dimensional inverse problems with ﬁnite mea-
+surements, Arch. Ration. Mech. Anal. 243 (2022), pp. 1–31.
+4. G. Alessandrini, E. Beretta, and S. Vessella , Determining linear cracks by boundary mea-
+surements: Lipschitz stability , SIAM J. Math. Anal. 27 (1996), pp. 361–375.
+5. G. Alessandrini and V. Isakov , Analyticity and uniqueness for the inverse conductivity pr ob-
+lem, Rend. Istit. Mat. Univ. Trieste 28 (1996), pp. 351-–369.
+6. G. Alessandrini and S. Vessella , Lipschitz stability for the inverse conductivity problem ,
+Adv. Appl. Math. 35 (2005), pp. 207-–241.
+7. A. Aspri, E. Beretta, E. Francini, and S. Vessella , Lipschitz stable determination of poly-
+hedral conductivity inclusions from local boundary measur ements, SIAM J. Math. Anal. 54
+(2022), pp. 5182–5222.
+17

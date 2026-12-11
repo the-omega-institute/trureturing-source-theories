@@ -1,0 +1,62 @@
+2 PEDRO CARO AND KEITH M. ROGERS
+Theorem 1. Let n ≥ 3 and consider Ω ⊂ Rn a bounded domain with Lipschitz
+boundary. Let γ1,γ 2 ∈ Lip(Ω) with γ1,γ 2 ≥c0> 0. Then
+Λγ1 = Λ γ2 ⇒ γ1 =γ2.
+Counterexamples for unique continuation problems (see for examp le [21] or [28])
+show a loss of rigidity of the solutions that suggest that uniqueness might fail for
+conductivities in H¨ older spaces. However uniqueness was recently proved in [13] for
+conductivities in W 1,n ∩L∞(Ω), with n = 3, 4, so the gradient of the conductivity
+need not be bounded. The two–dimensional problem seems to have d iﬀerent mathe-
+matical properties; see [3] for the solution to the uniqueness prob lem and [2] for the
+limits of invisibility and visibility. Examples of invisibility can also be understo od
+as counterexamples to uniqueness.
+We now brieﬂy describe the main steps in the proof of Theorem 1, high lighting
+our own contribution at the end. Kohn and Vogelius [18] proved that smooth
+conductivities and their derivatives can be recovered on the bound ary from the DN
+map. This was extended by Alessandrini [1], who uniquely determined L ipschitz
+conductivities on Lipschitz boundaries. This allows us to extend the c onductivities
+to the whole space, using the method of Whitney, in such a way that t hey are
+equal outside of Ω. We then transform the conductivity equation t o a Schr¨ odinger
+equation by writing v =γ1/2u and q =γ−1/2∆γ1/2, so that
+∇ · (γ∇u) = 0 ⇔ (−∆ +q)v = 0.
+In fact, following Brown [4], we interpret q as a multiplication map deﬁned via
+duality as
+⟨
+qφ,ψ
+⟩
+= −
+∫
+∇γ1/2 · ∇(γ−1/2φψ)
+= 1
+4
+∫
+|∇ logγ|2φψ − 1
+2
+∫
+∇ logγ · ∇(φψ)
+for φ,ψ ∈H 1
+loc(Rn), or in the distributional sense, taking φ = 1. Using again that
+Λγ1 = Λ γ2, an Alessandrini type identity can be deduced;
+(1)
+⟨
+(q1 −q2)v1,v 2
+⟩
+= 0,
+where qj is the multiplication map associated to γj, and ( −∆ +qj)vj = 0 in Ω.
+Calder´ on’s original idea [7] was to produce enough oscillatory solut ions so that
+an identity of the type (1) would imply q1 = q2. This was performed, for smooth
+conductivities, by Sylvester and Uhlmann [23, 24, 25] using their com plex geomet-
+rical optics (CGO) solutions (see also [19, 4, 20, 6, 11]). That is to sa y, solutions
+to ( −∆ +qj)vj = 0 of the form
+(2) vζj =eζj·x(1 +wζj )
+withζj ∈ Cn andζj ·ζj = 0. As eζj ·x is a solution to Laplace’s equation, these should
+be considered to be perturbed solutions with wζj small in some sense. Moreover,
+one can choose diﬀerent pairs ζ1,ζ 2 ∈ Cn so that
+eζ1·xeζ2·x =e−ik·x
+for a ﬁxed frequency k ∈ Rn. Solutions can be generated so that wζj decays to zero
+as |ζj| → ∞ , in a suitable sense, allowing us to conclude from (1) that q1 =q2 by
+Fourier inversion. A key idea in the work of Haberman and Tataru [14 ] is that it is
+enough to show that this decay occurs after averaging in ζj.
+We have made no attempt to be exhaustive in this very brief history o f the
+problem. In particular we have completely neglected reconstructio n, stability and
+numerical results, as well as closely related inverse problems. We re commend [12]

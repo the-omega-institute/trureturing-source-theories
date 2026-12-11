@@ -1,0 +1,580 @@
+INDEPENDENT AUDIT: INFINITE-RANK NtD SECANTS AND ONE GENERIC CURRENT
+12 December 2026. Review verdict: APPROVE, with the scope stated below.
+
+Audited input: sibling ntd-infinite-rank-cgo/proof.txt, SHA-256
+8490303c0d9c75bec13392c9e20b72722151c1a50da7374e75c92a59be1163e5.
+The external-anchor-scout incidence proof was independently checked too.
+The read-only Theory checkout was at the requested commit
+095a2f174eca75adfa9e08ef101c83c6c1abaf3d, with clean status on entry.
+This is an analytic proof audit, without a build or kernel-verification claim.
+
+OUTCOME AND DISTINCT SCOPES
+
+(A) The submitted theorem is correct. Let Omega be a bounded, connected
+smooth domain in R^n, n >= 3. Distinct positive scalar conductivities in
+C^2(cl Omega), agreeing on a collar of the entire boundary, have an
+infinite-rank difference of physical Neumann-to-Dirichlet maps. This holds
+both on H^{-1/2}_0 -> H^{1/2}/R and on real L^2_0 -> real L^2_0 with one
+global boundary-mean voltage normalization. No radial symmetry is used.
+All steps in the submitted proof survive independent checking.
+
+(A+) The same proof works for uniformly positive W^{2,infinity}(Omega)
+conductivities on the same smooth domain. It actually only needs equality
+of sigma and tau and of their outward normal derivatives on the boundary;
+a common collar is a sufficient stronger hypothesis. W^{2,infinity}, or
+C^{1,1} up to the boundary in the usual extension sense, is the weakest
+spatial regularity established in THIS audit by the inspected bounded-
+potential CGO theorem and the weak Liouville transform. This is a proved
+corollary here, not a claim that the literature's optimal regularity is
+C^{1,1}, and not a quotation of a published conductivity rank theorem.
+
+(B) There is also a valid, separate widening: any two distinct positive
+C^infinity(cl Omega) scalar conductivities have infinite-rank NtD
+difference WITHOUT a common collar or preassigned boundary values.
+Finite rank would make their DtN difference smoothing. Boundary symbol
+determination then forces equal boundary values and normal derivatives,
+so (A+)'s argument applies. Section 7 supplies the missing justification;
+one cannot invoke the equality version of a boundary determination theorem
+with no explanation of why finite rank suffices. The extension is proved
+here from the inspected standard facts; it is not present in the sibling
+proof and does not replace its independent fixed-collar result.
+
+(C) For each fixed model with countably many C^1 parameter charts of
+dimension <= d and C^1 operator dependence, either (A) or (B), in its own
+coefficient class, implies that one generic current identifies ALL members
+from its WHOLE boundary voltage. More precisely, the same Borel good set
+of currents has probability one for every nondegenerate Gaussian on
+H = real L^2_0(partial Omega). The good set is independent of the unknown
+conductivity, but depends on the chosen model. Section 6 gives all
+quantifiers and also covers APSS's subanalytic analytic-model definition.
+The parameter model is finite dimensional; the current Gaussian need not
+be supported on a finite-dimensional subspace.
+
+These establish a positive one-current answer to APSS arXiv:2608.14324v2
+section 1.5 in the stated Euclidean scalar classes and n >= 3. They do
+not settle dimension two, general merely Lipschitz or L^infinity scalar
+conductivities, anisotropic conductivities, partial boundary access,
+inverse scattering, a general nonlinear zero-one dichotomy, stability,
+or a fixed finite bandwidth of the current. No newness claim is approved.
+
+1. EXACT PHYSICAL RANK EQUIVALENCE
+
+Use D_sigma for the conductivity DtN map, N_sigma for the Sobolev NtD
+map, and A_sigma for the physical L^2 NtD realization. This avoids the
+opposite uses of Lambda in the sibling proof and APSS.
+
+Put X = H^{1/2}(partial Omega)/R and
+Y = {f in H^{-1/2}(partial Omega): <f,1> = 0}.
+The weak Dirichlet energy and the trace theorem give a bounded map
+D_sigma:H^{1/2}->Y annihilating constants. Its induced map
+bar D_sigma:X->Y is an isomorphism: solve the coercive Neumann problem
+modulo constants to get surjectivity, and use the energy identity to get
+injectivity. Uniform positivity and connectedness are the hypotheses
+needed here. The boundary may have several components. There is only
+ONE constant gauge and ONE total-zero-current condition, not one per
+component. The inverse is N_sigma:Y->X.
+
+For T = N_sigma - N_tau, the exact identity is
+  T = N_sigma (bar D_tau - bar D_sigma) N_tau.
+Both outside factors are isomorphisms. Therefore the finite ranks agree
+exactly, and one difference is infinite rank iff the other is. The full
+DtN difference on H^{1/2} has the same rank as its induced quotient map
+because the quotient projection is onto. The sign in this identity is
+the reverse of D_sigma-D_tau, as in the submitted proof.
+
+Let H=L^2_0(partial Omega), i:H->Y be the continuous dense inclusion,
+s:X->H^{1/2}_0 the bounded representative with global boundary mean
+zero, and j:H^{1/2}_0->H the continuous injective inclusion. Then
+  A_sigma - A_tau = j s T i.
+Clearly finite rank of T implies finite rank of the physical difference.
+Conversely, if the physical difference has finite-dimensional range,
+the algebraically identical range of sTi is spanned by finitely many
+functions in H^{1/2}_0. Its span is closed in H^{1/2}_0, even though
+we first detected its dimension using L^2. For y in Y approximate y by
+i f_k. Continuity gives sTi f_k -> sTy in H^{1/2}_0, hence sTy belongs
+to that same finite span. Thus T has that same range dimension. This
+proves every finite-rank equivalence across the two Sobolev topologies
+and the physical L^2 convention; density in the weaker space alone
+would not have justified the conclusion without this closure argument.
+
+All coefficients and physical maps are real. A real linear map and its
+complexification have equal finite ranks over their respective fields.
+Infinite rank also persists. We may therefore use complex bilinear
+Alessandrini pairings below; there is no replacement of physical real
+currents by a different experimental model.
+
+APSS section 3.1, equation (10), uses exactly this real L^2 physical map.
+Its Remark 3.3 also records the Sobolev inverse/density link. It is the
+stronger finite-rank version of that link that was checked above.
+
+2. LIOUVILLE TRANSFORM, INCLUDING THE BOUNDARY FLUX
+
+Set a=sqrt(sigma) and q_sigma=(Delta a)/a. Direct differentiation gives
+  -div(sigma grad(a^{-1}w)) = a(-Delta+q_sigma)w.
+This remains valid weakly for a in W^{2,infinity}, since a and a^{-1}
+are bounded W^{1,infinity} multipliers on H^1 and Delta a is bounded.
+The transformed Dirichlet problem is uniquely solvable at energy zero:
+solve the conductivity Dirichlet problem with trace f/a, and multiply
+the solution by a. In particular one must not assume q_sigma >= 0;
+the required fact is absence of a zero Dirichlet eigenfunction.
+
+If u has trace f and w=au, then
+  sigma partial_nu u = a partial_nu w - (partial_nu a)w,
+and therefore, with L_q the Schrodinger DtN map,
+  D_sigma = M_a L_{q_sigma} M_a - M_{a partial_nu a}.
+This sign and BOTH multiplications by a are correct. Equivalently
+  L_q = M_{a^{-1}} D_sigma M_{a^{-1}}
+           + M_{(partial_nu a)/a}.
+Salo 2008, Lemma 3.5, printed pp.18-19 (PDF pp.22-23), states precisely
+this formula, with (partial_nu a)/a=(partial_nu sigma)/(2 sigma).
+
+If sigma and tau have the same boundary value and normal derivative,
+their boundary a and partial_nu a agree. Consequently
+  D_sigma-D_tau = M_a (L_{q_sigma}-L_{q_tau}) M_a.
+The positive boundary multipliers are isomorphisms on H^{1/2} and
+H^{-1/2}, so ranks are exactly preserved. Their W^{1,infinity} traces
+suffice for (A+). Collar agreement implies these trace equalities but
+will not otherwise be used in the interior proof.
+
+Finally q_sigma=q_tau does imply sigma=tau UNDER equal boundary a.
+Both a_sigma and a_tau solve the same uniquely solvable Schrodinger
+Dirichlet equation with the same boundary trace. Without that boundary
+condition, equality of q alone would not have implied equality of the
+conductivities.
+
+3. A SOURCE-EXACT CGO ESTIMATE FOR ALL THE SIMULTANEOUS PHASES
+
+The needed result is stronger than existence along a favorable sequence
+of phases, and stronger than a theorem for a particular Fourier-recovery
+pair. It holds for EVERY sufficiently large complex null vector.
+
+Inspected source: M. Salo, Calderon problem lecture notes, Spring 2008,
+Theorems 3.7-3.9, printed pp.21-25 (PDF pp.25-29), especially Theorem 3.9.
+For q in L^infinity(Omega), any xi in C^n with xi.xi=0 and
+  |xi| >= max(C ||q||_infinity,1),
+there is an H^1 solution
+  u=e^{i xi.x}(1+r),
+  ||r||_{L^2(Omega)} <= C |xi|^{-1} ||q||_{L^2(Omega)}.
+C depends on a fixed enclosing geometry and n, not on the direction
+of xi. Taking xi=-i zeta gives exactly the submitted e^{zeta.x}
+convention. The source proves the estimate rather than merely referring
+to a special SU recovery construction. It uses a periodic Faddeev-type
+right inverse (Hahner 1996), and the original SU uniqueness framework.
+
+An independent check of the uniformity is short. Rotate a null vector
+xi=s(e_1+i e_2), where s=|xi|/sqrt(2), and enclose the rotated domain
+in a cube of a size fixed independently of the rotation (enclose Omega
+in a ball first). Use the complete Fourier basis with frequencies
+k+(1/2)e_2 on that cube, after a fixed scaling. The conjugated free
+operator D^2+2xi.D has Fourier multiplier, in the source's unit scale,
+  p_k=|k+(1/2)e_2|^2+2s(k_1+i(k_2+1/2)).
+Its imaginary part has absolute value at least s. Thus its inverse G_xi
+has L^2 norm <= C/s. At high frequencies the quadratic real part
+also gives G_xi:L^2->H^1 with norm bounded independently of s>=1.
+The same construction after rotation has uniform constants. Invert
+I+q G_xi by a Neumann series once C||q||_infinity/|xi|<1/2, and set
+r=G_xi(I+qG_xi)^{-1}(-q). This gives the displayed remainder estimate
+and its H^1 regularity for each vector, with no exceptional directions.
+It is a local-in-Omega construction: extending q outside Omega is
+unnecessary. Alternatively any bounded compactly supported extension
+is allowed; no derivative matching of the extension is required.
+
+Now fix any real unit c, and orthonormal real a,b perpendicular to c.
+The ability to choose both a and b explains n>=3. Set z=a+i b,
+zbar=a-i b, so z.z=zbar.zbar=0 and z.zbar=2 (bilinear dot product).
+For fixed finite lists S_i,T_j in R and R>0 set
+  zeta_i = Rz+i S_i c+(S_i^2/(4R))zbar,
+  eta_j  = -Rz+i T_j c-(T_j^2/(4R))zbar.
+The c-square is -S_i^2 or -T_j^2, and the z/zbar cross term is
++S_i^2 or +T_j^2, respectively. All other contributions vanish.
+Thus BOTH null identities are EXACT, not asymptotic. Moreover
+  |zeta_i|=sqrt(2)(R+S_i^2/(4R)),
+  |eta_j|=sqrt(2)(R+T_j^2/(4R)),
+and
+  zeta_i+eta_j=i(S_i+T_j)c+((S_i^2-T_j^2)/(4R))zbar.
+For each fixed matrix size all phases cross the common CGO threshold
+as R grows. Their summed exponentials converge uniformly on bounded
+Omega to e^{i(S_i+T_j)c.x} and are uniformly bounded there. Their
+individual exponentials can be large; only their PRODUCT is used in
+the remainder estimate. No nonexistent simultaneous phase selection
+or uniform estimate over infinitely many indices has been assumed.
+
+4. FINITE-RANK CLOSURE AND THE FOURIER MATRIX
+
+Let q_1,q_2 be any bounded potentials with well-posed zero-energy
+Dirichlet problems, and suppose rank(L_{q_1}-L_{q_2})=r<infinity.
+Write Q=q_1-q_2 in Omega and extend Q by zero to R^n. It is in
+L^1 cap L^infinity and has bounded support, whether or not it vanishes
+near the boundary.
+
+Choose u_i=e^{zeta_i.x}(1+r_i) solving q_1 and
+v_j=e^{eta_j.x}(1+s_j) solving q_2 using Section 3. The complex
+BILINEAR Alessandrini identity gives
+  B_R(i,j)=int_Omega Q u_i v_j
+           = <(L_{q_1}-L_{q_2})tr(u_i),tr(v_j)>.
+To check the sign directly, integrate (grad u_i.grad v_j+q_1 u_i v_j)
+and subtract the corresponding identity with q_2, using symmetry of
+L_{q_2}. The finite matrix factors through a vector space of dimension
+r, hence rank B_R<=r for every R. H^1 CGO solutions have the required
+H^{1/2} traces. A sesquilinear convention would require conjugating
+the second function; the submitted proof consistently uses bilinear
+complexification instead.
+
+If E_R=e^{(zeta_i+eta_j).x}, the contribution of the remainders is at
+most
+  C ||Q||_infinity [ |Omega|^{1/2}(||r_i||_2+||s_j||_2)
+                        +||r_i||_2 ||s_j||_2 ],
+which tends to zero, in fact O(1/R). Uniform convergence of E_R
+handles the main term. Therefore
+  B_R(i,j) -> F_c(S_i+T_j),
+  F_c(t)=int_Omega Q(x)e^{it c.x} dx.
+All (r+1)-minors are continuous polynomials in the entries, so every
+finite limiting matrix [F_c(S_i+T_j)] still has rank <=r. This is the
+precise finite-dimensional closed-rank argument needed; no assertion
+about operator-norm closure of all finite-rank operators is involved.
+
+5. TRANSLATES FORCE THE FOURIER RESTRICTIONS TO VANISH
+
+If r+1 translates t -> F_c(t+T_j) were linearly independent, the
+evaluation vectors
+  (F_c(S+T_1),...,F_c(S+T_{r+1})), S in R,
+would span C^{r+1}: otherwise a common nonzero annihilator would give
+a dependence among the functions. Choose r+1 evaluations forming a
+basis. They produce an invertible matrix forbidden by Section 4.
+Thus the span V_c of all translates has dimension <=r.
+
+F_c belongs to C_0(R). For example, Fubini gives an L^1 marginal
+g_c(t)=int_{c-perp} Q(tc+y)dy, and F_c is its one-dimensional Fourier
+transform. The full R^n Riemann-Lebesgue lemma along the line tc gives
+the same conclusion directly.
+
+Here is a self-contained obstruction to nonzero finite translate span.
+If |F_c(x_0)|=epsilon>0, choose L so that |F_c(x_0+h)|<epsilon/2
+whenever |h|>=L. The translates F_c(.+kL), k>=1, have the same bounded
+sup norm. Evaluating the k-th and l-th translates at x_0-kL shows
+their sup-norm distance is at least epsilon/2 whenever k!=l.
+This contradicts relative compactness of bounded sets in the finite-
+dimensional normed space V_c. Therefore F_c=0. This argument applies
+also when r=0 and does not require a theorem classifying exponential
+polynomials.
+
+Because c was arbitrary, the Fourier transform of Q vanishes on every
+real line through zero, hence everywhere in R^n. Fourier injectivity
+on L^1 gives Q=0 a.e. We have independently proved the useful general
+intermediate statement:
+
+  For bounded scalar Schrodinger potentials on a bounded smooth domain
+  in n>=3 with well-posed zero-energy Dirichlet problems, a finite-rank
+  DtN difference forces equality of the potentials.
+
+Sections 1,2 then give (A) and (A+). This part needs no boundary symbol
+calculus and remains independently complete if Section 7 is omitted.
+
+6. THE EXACT GAUSSIAN DOWNSTREAM STATEMENT
+
+General incidence lemma. Let H be a separable real Hilbert input space,
+Y a real Banach output space, and let a fixed model be covered by
+countably many operator parametrizations A_a:U_a->L(H,Y), C^1 in norm,
+where U_a is open in R^{d_a}, d_a<=d. Parameterizations need not be
+injective. Suppose every difference between two DISTINCT model objects
+has real operator rank at least r=2d+1 (infinite rank suffices), and
+equal operators represent the same object. Then
+  E_M={f in H: A_sigma f=A_tau f implies sigma=tau for all sigma,tau in M}
+has measure one for EVERY nondegenerate Gaussian probability on H,
+including noncentered ones. This is a single good set for the whole
+fixed model; not a separate almost-sure assertion at each coefficient.
+
+Proof. Fix two charts and p=(x,y) with distinct represented objects;
+write L(p)=A_a(x)-A_b(y), a C^1 operator map on the open set where
+L(p)!=0. The parameter dimension m=d_a+d_b is <=2d. For a Gaussian
+with mean mu, choose an orthonormal covariance eigenbasis e_j. Its
+eigenvalues lambda_j are strictly positive by nondegeneracy and sum
+to a finite number; f=mu+sum sqrt(lambda_j)Z_j e_j converges in H
+almost surely. Head and tail coordinates are independent.
+
+At each fixed p_*, density of finite spans of e_j and rank L(p_*)>=r
+give an N and r continuous output functionals ell_i for which the
+r-by-N matrix [ell_i L(p_*)e_j] has row rank r. The construction is
+explicit: approximate r inputs with independent images by finite
+eigenbasis sums, preserve a nonzero minor, then choose dual output
+functionals. The same minor stays nonzero on a neighborhood V of p_*.
+
+Condition on the independent tail h=sum_{j>N}sqrt(lambda_j)Z_j e_j.
+For each fixed h, the map
+  Psi_h(p,z)=(ell_i L(p)(mu+h+sum_{j<=N} z_j e_j))_{i<=r}
+on V x R^N is C^1. Its derivative in z is surjective throughout V.
+Thus its zero set is a C^1 manifold of dimension m+N-r<N, or empty.
+Its projection to R^N has Lebesgue measure zero: cover that manifold
+by countably many compact pieces of local C^1 coordinate charts, on
+which the projection is Lipschitz from a lower-dimensional Euclidean
+set. Gaussian head coordinates have a density, so the conditional
+probability of any p in V with L(p)f=0 is zero. This uses only C^1
+regular-value geometry and the elementary dimension estimate for
+Lipschitz images, not an inapplicable low-regularity Sard theorem.
+
+Fubini, a countable neighborhood subcover, and countably many chart
+pairs give probability zero for the entire bad set. Measurability can
+be made elementary here. Exhaust the open finite-dimensional pair
+domain by compact sets K. For fixed K,
+  {f: there exists p in K with L(p)f=0}
+is closed in H: along a convergent sequence f_k choose a convergent
+subsequence of witness parameters in K. The bad set is consequently
+a countable union of closed sets. This construction is independent of
+the Gaussian law. Locally restricting to V or using Souslin projections
+and completed measures gives the same conditioning argument. QED.
+
+For the conductivity problem, Y=H=real L^2_0 and the operator is the
+whole physical NtD map. The operator regularity is genuine: on the
+boundary-mean-zero H^1 variational space, write
+  A_sigma = T B_sigma^{-1} J,
+where <B_sigma u,v>=int sigma grad u.grad v, J is Neumann loading
+and T is the trace. Sigma->B_sigma is bounded linear in L^infinity,
+and inversion is analytic on invertible operators. This proves the
+operator-norm C^1/analytic dependence, as APSS Proposition 5.1 states.
+Thus C^1 L^infinity parametrizations into either class (A) or (B)
+satisfy the lemma. No uniform lower bound on the secant singular
+values, compactness of the model, or differential injectivity is used.
+
+The result also covers APSS Definition 2.2, whose analytic model
+classes can have singularities and are more general than manifolds
+of conductivities. APSS provides countably many subanalytic parameter
+sets of dimension <=d and analytic extensions of the pulled-back
+bounded bilinear measurements. Riesz identification of bounded real
+bilinear forms with bounded operators on H gives operator-norm analytic
+extensions of NtD. Stratify the subanalytic parameter sets into
+countably many analytic manifolds, then use countable coordinate charts
+on the strata. This supplies the C^1 operator parametrizations of
+dimension <=d needed above, without assuming the coefficient maps
+themselves extend smoothly into L^infinity. Remove parameter pairs
+where the actual operators coincide; on the stated conductivity classes
+these are exactly duplicate objects. APSS section 2.1 explicitly records
+the requisite analytic stratification fact. All objects IN the model
+must still satisfy (A), (A+), or (B), respectively.
+
+Exact quantifiers:
+  for each fixed finite-dimensional model M as above, there is a Borel
+  E_M subset H such that for every nondegenerate Gaussian gamma,
+  gamma(E_M)=1, and for every f in E_M and every sigma,tau in M,
+  A_sigma f=A_tau f implies sigma=tau.
+
+This is one common applied current and its whole spatial voltage, not
+2d+1 experiments, not 2d+1 independent current/test pairs, and not just
+separation for each fixed pair with a pair-dependent exceptional set.
+The number 2d+1 is a sufficient output rank used by incidence geometry;
+it is not asserted to be the optimal threshold in every model.
+
+Finite-dimensional input warning, needed to interpret "Gaussian" exactly:
+If a fixed finite-dimensional V subset H satisfies
+rank((A_sigma-A_tau)|_V)>=2d+1 for EVERY distinct pair, the same proof
+gives a.e. identification for any absolutely continuous input law on V,
+in particular a nonsingular Gaussian on V. But infinite rank on H alone
+does not automatically supply ONE such finite V for a noncompact model
+or as pairs approach the diagonal. The head dimension N used above is
+local in the parameter pair and can vary. A Gaussian supported on V is
+degenerate as a Gaussian on H. No uniform finite cutoff is delivered by
+this proof, even for a finite-dimensional conductivity model. This is
+consistent with the separate finite-angular ambiguity discussion in
+the sibling scout proof. Additional compactness and appropriate tangent/
+normalized-secant hypotheses would be needed for a cutoff argument.
+
+7. SMOOTH CONDUCTIVITIES WITHOUT A COMMON COLLAR: AUDITED WIDENING
+
+Assume now sigma,tau in C^infinity(cl Omega), both strictly positive,
+with NO preassigned boundary agreement, and suppose their physical NtD
+difference has finite rank. Section 1 makes P=D_sigma-D_tau finite rank
+as H^{1/2}->H^{-1/2}. For smooth coefficients and smooth boundary each
+DtN map is a classical pseudodifferential operator of order 1; it and
+its formal transpose map C^infinity to C^infinity.
+
+Finite rank in this context REALLY implies a smooth kernel. Let F be
+the finite-dimensional image of P on H^{1/2}. Since C^infinity is dense
+in H^{1/2}, its image under P is dense in F; that image is a linear
+subspace of finite-dimensional F, hence equals F. Thus F consists of
+smooth functions. Choose a smooth basis g_1,...,g_r and write
+  Pf=sum g_j phi_j(f), phi_j in H^{-1/2}.
+Choose smooth dual test functions h_i with <g_j,h_i>=delta_ij. Then
+phi_i=P^t h_i is smooth because P^t is a pseudodifferential operator.
+The kernel sum g_i(x)phi_i(y) is smooth. Therefore P is smoothing,
+so the complete DtN symbols agree. Merely being compact would NOT
+have sufficed: physical NtD maps are already compact in APSS.
+
+The principal conductivity DtN symbol is sigma|_{boundary}|xi|_h,
+where h is the fixed induced Euclidean boundary metric. Its equality
+forces sigma=tau on the boundary. The order-zero boundary symbol then
+forces partial_nu sigma=partial_nu tau there. Only these first two
+traces are needed. One way to see the latter step, without a convention-
+dependent expanded subprincipal formula, is to use the EXACT flux
+identity of Section 2 after boundary values are known equal:
+  P=M_a(L_{q_sigma}-L_{q_tau})M_a
+                  -(1/2)M_{partial_nu sigma-partial_nu tau}.
+For smooth Schrodinger potentials the order 1 and order 0 DtN symbols
+depend on the Laplacian/geometry, with the potential first entering
+at order -1. Thus the first term is order -1, and the displayed
+multiplication is the entire order-zero symbol. A smoothing P forces
+that multiplication coefficient to vanish.
+
+There is also an inspected-source justification that avoids needing
+any quoted subprincipal formula. Salo 2019, section 5, Theorem 5.1 and
+the two facts immediately following it (PDF pp.23-24), or Salo's
+arXiv:2312.08123v1 section 4.1, Theorem 4.3, state that the full DtN
+symbol determines the whole Taylor series of a smooth scalar
+conductivity at the boundary. This is boundary-symbol determination,
+not an inference of a common collar from equality of jets. If desired,
+the printed oscillatory proof works verbatim for a SMOOTHING DtN
+difference: its pairing against localized oscillatory boundary values
+is O(lambda^{-N}) for every N by integration by parts in a nonstationary
+tangential phase. The proof of boundary-jet recovery only needs these
+arbitrarily small remainders. It successively recovers sigma and its
+normal derivatives. This explicitly justifies replacement of exact
+DtN equality by equality modulo smoothing in this particular use.
+
+References behind this standard fact include Sylvester-Uhlmann,
+"Inverse boundary value problems at the boundary--continuous dependence",
+Comm. Pure Appl. Math. 41 (1988), 197-219,
+DOI 10.1002/cpa.3160410205, and the earlier Kohn-Vogelius boundary
+determination work. The full 1988 paper was not obtained here; the
+specific facts and oscillatory proof above were read in Salo's notes.
+
+Now the boundary a and partial_nu a agree. Section 2 gives finite rank
+of the Schrodinger DtN difference, and Sections 3-5 give q_sigma=q_tau.
+Equal boundary a and Dirichlet uniqueness give sigma=tau, contradiction.
+Thus (B) is proved. No common collar has been manufactured: smooth
+functions can have identical Taylor series and differ arbitrarily near
+the boundary. The interior rank argument works nonetheless, because it
+never required support of Q to lie strictly inside Omega.
+
+Regularity boundary: this pseudodifferential proof is established here
+for C^infinity coefficients up to a C^infinity boundary. It should not
+be silently used for merely C^2 or C^{1,1} coefficients with unmatched
+boundary traces. Finite regularity boundary determination modulo finite
+rank may admit a further proof, but it was not supplied or needed here.
+The fixed-collar C^2 result and (A+)'s matching-jet W^{2,infinity} result
+remain independent of this higher-regularity widening.
+
+8. SOURCE BACKING, PRIOR LITERATURE, AND WHAT IS NOT ESTABLISHED
+
+The primary question and its exact measurement convention were checked
+in the preserved APSS v2 HTML, not inferred from a secondhand summary:
+  G.S. Alberti, D. Poletti, S. Sanna, M. Santacesaria,
+  Analytic inverse problems with finitely many random measurements,
+  arXiv:2608.14324v2, section 1.5; section 3.1 equation (10),
+  Theorem 3.2; Definition 2.2; Proposition 5.1.
+APSS Theorem 3.2 is about 2d+1 independent SCALAR current/test pairs.
+It does not by itself prove the single-common-current assertion. The
+incidence argument in Section 6 is the actual additional step.
+
+Precisely inspected sufficient analytic sources:
+  - Salo, Calderon problem, Spring 2008, Lemma 3.5 and Theorems
+    3.7-3.9: weak flux transform for C^2, and all-large-null-vector
+    CGO for arbitrary bounded potentials. Downloaded from the author's
+    lecture-notes page; the direct PDF is
+    https://users.jyu.fi/~salomi/lecturenotes/calderon_lectures.pdf .
+  - Salo, Applications of microlocal analysis to inverse problems,
+    section 5, Theorem 5.1 and proof, PDF pp.23-31:
+    https://users.jyu.fi/~salomi/lecturenotes/MA_IP_lectures_v3.pdf .
+  - Salo, On geometric inverse problems and microlocal analysis,
+    arXiv:2312.08123v1, section 4.1, Theorem 4.3 and proof. The
+    boundary-symbol facts explicitly extend beyond exact equality to
+    modulo-smoothing determination, as explained in Section 7.
+  - The original published SU interior uniqueness framework is
+    J. Sylvester and G. Uhlmann, A global uniqueness theorem for an
+    inverse boundary value problem, Ann. of Math. 125 (1987), 153-169,
+    DOI 10.2307/1971291. Its metadata were independently verified;
+    the precise all-vector bounded-potential formulation used here
+    is the fully inspected Salo theorem, not an uninspected quotation
+    of the 1987 article.
+
+The strongest low-regularity conclusion justified by these inspected
+inputs is (A+). Modern full-data uniqueness for Lipschitz or W^{1,n}
+conductivities, discussed by APSS and the scout, is NOT automatically
+an infinite-rank theorem. In those rougher classes Delta sqrt(sigma)
+need not be a bounded function, and an averaged/direction-selected CGO
+estimate would not automatically hold at all the simultaneous phases
+above. This audit does not promote those uniqueness results to the
+needed secant-rank assertion.
+
+Published finite-rank predecessors were actually found and inspected:
+  - A. Alexandrov and G. Rozenblum, Finite rank Toeplitz operators:
+    Some extensions of D. Luecking's theorem, J. Funct. Anal. 256
+    (2009), 2291-2303, arXiv:0805.2693. It establishes harmonic
+    finite-rank rigidity; section 6 of that preprint discusses the
+    then-unresolved Helmholtz extension. It is not a variable-potential
+    DtN or physical NtD secant theorem.
+  - G. Rozenblum, Finite rank Toeplitz operators in Bergman spaces,
+    in Around the Research of Vladimir Maz'ya III: Analysis and
+    Applications (2010), 331-358, arXiv:0904.0171, section 6.2,
+    Theorem 6.4 (PDF pp.24-25): a finite-rank theorem for Helmholtz
+    Bergman spaces, with the symbol compactly supported inside the
+    domain. The functions there solve one constant-coefficient equation.
+  - G. Rozenblum and N. Vasilevski, Toeplitz operators in the Herglotz
+    space, arXiv:1605.06681, Theorem 6.3 and Remark 6.4: finite-rank
+    rigidity for compactly supported L^1 symbols in the constant-
+    coefficient Helmholtz solution space in dimension >2. The proof
+    uses finite matrices, limits, dimension reduction and Radon
+    injectivity; it cites the 2010 bounded-domain version.
+These are substantial precedents for the finite-matrix technique and
+for related rigidity conclusions. They do not, in the inspected text,
+give the two-variable-potential Schrodinger DtN theorem, the exact
+simultaneous CGO phases above, or the Gaussian uniform one-current
+conductivity consequence. The proof here need not invoke them, since
+Sections 3-5 are self-contained after the explicit CGO lemma.
+
+Finite-dimensional translation-invariant spaces also have a classical
+published theory: P.M. Anselone and J. Korevaar, Translation invariant
+subspaces of finite dimension, Proc. Amer. Math. Soc. 15 (1964), 747-752,
+DOI 10.1090/S0002-9939-1964-0169048-7. Its bibliographic metadata were
+checked; its full text is not an input to the proof here. The elementary
+C_0 argument in Section 5 suffices and avoids any reliance on an
+uninspected version of that theorem.
+
+Searches included exact finite-rank/Dirichlet-to-Neumann and infinite-
+rank/Neumann combinations, finite-codimension variants, and related
+Toeplitz/elliptic/Helmholtz work through arXiv metadata, Crossref, and
+attempted general web search. Exact arXiv abstract searches did not
+locate a matching conductivity/DtN theorem; they do not search all
+article bodies. Several general search routes were blocked, challenged,
+or returned irrelevant results and are not used as negative evidence.
+The broader potential/Toeplitz metadata searches were exploratory,
+with truncated result sets, not an exhaustive literature survey.
+
+Therefore the evidence-supported answer to "is this already published?"
+is: the CGO and boundary-symbol inputs are classical, and published
+harmonic/Helmholtz finite-rank analogues exist; no inspected publication
+was found containing the complete two-potential rank argument and its
+APSS one-current consequence. PRIORITY/NEWNESS REMAINS UNDETERMINED.
+It would be unjustified either to credit a located paper with a theorem
+it does not state, or to infer novelty from unsuccessful searches.
+
+9. REQUIRED EDITS / PUBLICATION SCOPE
+
+There is no mathematical correction required for the original fixed-
+collar proof. Before reuse in a source manuscript, the useful precision
+improvements are: cite an exact all-null-vector CGO theorem (Section 3),
+name the quotient and mean-zero realization (Section 1), retain the
+finite-dimensional range closure when passing from L^2 to H^{-1/2},
+and state explicitly that the Gaussian good set is uniform over a
+fixed finite-dimensional model and the observed output is the whole
+boundary voltage. If using APSS's broad Definition 2.2 rather than
+C^1 coefficient charts, include the stratification step in Section 6.
+
+If adding the collar-free result, state it as the separate smooth theorem
+(B) and include the finite-rank-implies-smoothing argument plus boundary
+symbol recovery. Do not claim that equal boundary jets give a collar,
+that the rougher full APSS conductivity setting has been settled, that
+finite-dimensional supported Gaussian currents automatically suffice,
+or that this audit certifies a new theorem in the published literature.
+
+All writes for this audit were confined to its designated persistent
+directory and required runner artifacts. No worktree, build, repository
+modification, external post, Pro request, or delegation was performed.
+Downloaded primary sources and the manifest are retained as evidence;
+unsuccessful search payloads and unrelated exploratory downloads are
+discarded after their limitations are recorded. There is no worktree
+to remove. Temporary publication files are atomically renamed away.
+
+Workspace observation: the common checkout advanced during this read-only
+audit from the requested entry HEAD to d340c9075fd104beb6d5715450a3c86f501b9bb0
+by concurrent external activity; status was clean at both observations.
+No repository mutation was issued by this audit. The sibling proof and
+scout/source input hashes were rechecked unchanged; conclusions bind those
+bytes and the retained source evidence, not a silently substituted HEAD.

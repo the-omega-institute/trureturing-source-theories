@@ -1,0 +1,345 @@
+ONE CURRENT ON A SPHERICAL ANNULUS: A MATCHED CASE OF THE APSS QUESTION
+Worker derivation, 12 December 2026. Mathematical prose; no Lean build or
+formal acceptance is asserted. Original unrestricted question remains open
+in this work. Literature novelty and publication are reserved to the owner.
+
+1. Exact external anchor and scope
+
+Giovanni S. Alberti, Damiano Poletti, Simone Sanna and Matteo Santacesaria,
+Analytic inverse problems with finitely many random measurements,
+arXiv:2608.14324v2, 7 October 2026, section 1.5, ask whether the whole
+voltage produced by one current permits recovery from a single generic
+input-response pair, and suggest a nonlinear parameter-to-operator
+extension of the cited zero-one law. Their equation (10) is the actual
+Neumann-to-Dirichlet map on real L^2 boundary functions with zero integral.
+The question concerns whole boundary voltage, not finitely many averages.
+Their Theorem 3.2 proves uniform recovery on a d-dimensional analytic model
+class using 2d+1 INDEPENDENT scalar current/test pairs. It does not reuse
+one common current. Proposition 5.1 supplies analytic dependence of the
+compact NtD operator on a positive L-infinity conductivity.
+
+Here the domain is the actual three-dimensional annulus
+  Omega = {x in R^3 : A < |x| < B},  0 < A < B.
+Both boundary components are accessible. The coefficients are scalar,
+isotropic, radial conductivities k(|x|), positive and Lipschitz on [A,B].
+They are not anisotropic representatives or abstract response matrices.
+There is one static Neumann experiment and its entire spatial voltage.
+The conclusions below concern exactly this experiment.
+
+Theorem A proves a uniform one-current special case, even on the entire
+infinite-dimensional radial class. Theorem B uses the pinned project's
+recent Theorem 10.1 to show that ANY fixed finite angular cutoff destroys
+identification of that class, despite observing the entire voltage. Theorem
+C gives a sufficient secant-rank criterion retaining the uniform quantifier
+for a general finite-dimensional nonradial model. It isolates the remaining
+operator-theoretic obligation rather than treating pairwise separation as
+uniform one-shot identification.
+
+2. Boundary normalization and the exact PDE block decomposition
+
+Let H = L^2_diamond(partial Omega,dS), a real Hilbert space. For f in H,
+solve div(k grad u)=0 with k partial_nu u=f and integral_boundary u dS=0.
+Denote the bounded NtD map H -> H by Lambda_k. Coercivity modulo constants,
+the trace theorem and the boundary-mean Poincare inequality give existence,
+uniqueness and boundedness. All equalities below use this same gauge.
+
+Choose real spherical harmonics Y_lm orthonormal for d omega on S^2;
+m=1,...,2l+1, and Y_01=1/sqrt(4pi). A physical orthonormal basis on the
+inner and outer spheres is respectively
+  phi^A_lm(A omega)=Y_lm(omega)/A,
+  phi^B_lm(B omega)=Y_lm(omega)/B,
+extended as zero on the other component. The factors A and B are essential:
+the surface measures are A^2 d omega and B^2 d omega.
+
+For l>=1 the two coefficients x=(a,b) of a current in these basis vectors
+produce a solution v(r)Y_lm(omega), where
+  (r^2 k(r) v'(r))' - l(l+1) k(r) v(r) = 0,
+  -k(A)v'(A)=a/A,      k(B)v'(B)=b/B.
+The angular energy term is positive for l>=1, so this two-end boundary
+problem has a unique solution. Its voltage coefficients are (A v(A),B v(B)).
+There is therefore a real symmetric positive 2-by-2 matrix T_l(k) taking
+(a,b) to (A v(A),B v(B)), independent of m. Symmetry and positivity also
+follow by Green's identity with the physical surface measure. This uses
+the PDE on the annulus, not an assumed arbitrary matrix model.
+
+In degree zero the zero-integral condition is A a+B b=0. Put
+  q=(B,-A)/sqrt(A^2+B^2).
+The same condition holds for the normalized voltage. Thus the zero-degree
+NtD block is a single real scalar t_0(k) on the line R q. Completeness of
+spherical harmonics and boundedness of Lambda_k now give
+  H = R q  orthogonal-sum  direct-sum_(l>=1) [R^2 tensor R^(2l+1)],
+  Lambda_k = t_0(k)  direct-sum  direct-sum_(l>=1) [T_l(k) tensor I_(2l+1)].
+One can first verify the decomposition for finite harmonic sums by the
+displayed weak ODE, and then pass to H by density. It remains valid for
+positive Lipschitz radial k.
+
+For a current f, write its zero-degree component as c_0 q. Let F_l be its
+2-by-(2l+1) matrix of coefficients, with the two spheres as rows. If U_l
+is the same matrix for the observed voltage, then
+  U_l = T_l(k) F_l.                                      (2.1)
+
+3. Theorem A: one good set of currents, all radial conductivities
+
+Define E subset H by c_0 != 0 and rank F_l=2 for every l>=1.
+For every f in E and EVERY pair k_1,k_2 of positive Lipschitz radial
+conductivities on this annulus,
+  Lambda_(k_1) f = Lambda_(k_2) f
+    iff Lambda_(k_1) = Lambda_(k_2)
+    iff k_1 = k_2.                                      (3.1)
+For every nondegenerate Gaussian probability measure gamma on H,
+gamma(E)=1. Thus the order of quantifiers is
+  for every gamma, there exists a gamma-conull E, for every f in E,
+  for every k_1,k_2 in the entire radial class, (3.1).
+The exceptional set does not depend on either conductivity or a chosen
+finite-dimensional submodel.
+
+Proof. A rank-two F_l has right inverse
+  F_l^+ = F_l^T (F_l F_l^T)^(-1).
+Consequently the actual observed data explicitly recover every block:
+  T_l(k) = U_l F_l^+,       t_0(k)=u_0/c_0.              (3.2)
+Here u_0 is the voltage coefficient along q. Equal voltages therefore
+give equality of every block, hence of the bounded full NtD operators.
+The reverse implication is immediate. This is also a direct application
+of finite Moore-Penrose inversion; the project's existing
+FiniteMoorePenroseInverse.comp_moorePenroseInverse_comp is the algebraic
+antecedent, not a new PDE theorem.
+
+To pass from full NtD equality to conductivity equality, L^2_diamond is
+dense in H^(-1/2)_diamond and the NtD maps are continuous into H^(1/2)
+modulo constants. Hence equality extends to that Sobolev domain. Invert
+these maps to get equality of the full DN maps (constants are in their
+kernel). Caro--Rogers, arXiv:1411.8001v2, Theorem 1, page 2, states that on
+a bounded Lipschitz domain in dimension n>=3 two positive Lipschitz
+conductivities with the same DN map are equal. Its hypotheses hold on the
+annulus, including its disconnected boundary. No boundary-collar hypothesis
+or simply-connected-domain assertion is substituted for that theorem.
+
+For the Gaussian assertion, nondegenerate means that every nonzero
+continuous linear functional has strictly positive variance. Every finite
+surjective coordinate projection then has positive-definite covariance and
+an absolutely continuous finite-dimensional Gaussian law. The scalar
+c_0 is zero with probability zero. For a fixed l, consider the four
+coordinates in the first two columns of F_l. Their joint Gaussian has a
+density on R^4. The determinant polynomial ad-bc is not identically zero,
+and its zero set has Lebesgue measure zero: off the null set (a,c)=(0,0),
+the equation is one line in the (b,d)-plane, so Fubini applies. Thus these
+two columns are independent almost surely. A COUNTABLE union over l
+is null. Independence of different degrees or of the two spheres is not
+assumed. The argument establishes E before quantifying over conductivities;
+there is no uncountable union of coefficient-dependent null sets. QED.
+
+The good set is nonempty even among smooth deterministic currents. Set
+c_0=1, put F_l(1,1)=F_l(2,2)=2^(-l^2), and put all other entries zero.
+Spherical-harmonic derivative norms grow at most polynomially in l for
+each fixed derivative order, so this series converges in every smooth
+norm on both spheres. It is an admissible, explicitly specified one-shot
+current. The two different harmonics carry two independent component
+vectors of the SAME physical experiment; they are not two experiments.
+
+This gives exact identifiability only. At a finite angular cutoff the
+block inverse amplifies voltage errors by at most 1/sigma_min(F_l), using
+Frobenius norm in (3.2). For an L^2 current, ||F_l||_F tends to zero, so the
+inverse on arbitrary block operators has no uniform bound obtained this
+way. No conductivity stability rate, finite-precision guarantee, or
+global reconstruction algorithm is inferred from (3.2).
+
+4. Theorem B: exact ambiguity for every finite angular cutoff
+
+Use the project theorem exactly as stated in Theory commit
+6d31b66ebf679de0fd73befed7cbe80d45ced0eb,
+SCALAR_EUCLIDEAN_NEUMANN_FINITE_DATA_ALIAS.md, Theorem 10.1, lines 282-295.
+It supplies a smooth positive radial base k_0 and fixed interior intervals
+such that any finite positive-shift jet schedule admits a (d+3)-dimensional
+AFFINE chart of positive smooth k, with fixed boundary collars,
+rho=tau k and fixed total capacity C_*, on which
+  k |-> (the prescribed two-port resolvent jets, B_reg)
+is a local real-analytic diffeomorphism. Here
+  B_reg = finite_part_(s=0) R(s),
+  R(s) = ee^T/(s C_*) + B_reg + O(s), e=(1,1)^T.
+That result is manuscript mathematics. This worker has read its statement
+and proof but has not kernel-verified it; the inference below explicitly
+reuses that project theorem. It is not silently promoted to a frozen Lean
+result.
+
+For every integer L>=0 and every sufficiently small neighborhood of that
+base chart, there exist k_* and a smooth embedded family of dimension at
+least THREE of distinct conductivities through k_* such that:
+  (i) all have the same collars, capacity and tied rho=tau k;
+  (ii) B_reg and T_l, 1<=l<=L, are identical throughout the family;
+  (iii) hence Lambda_k restricted to H_<=L is identical throughout,
+       where H_<=L contains ALL boundary currents of degrees <=L;
+  (iv) each two distinct family members differ in at least one entry of
+       a prescribed auxiliary positive-shift resolvent jet tuple.
+In particular, no current in H_<=L, and even the collection of ALL currents
+in H_<=L with their entire boundary voltages, identifies this radial class.
+
+Proof. Fix s_*>0, take one shift with jet multiplicity m=L+1 and no heat
+ages in project Theorem 10.1. Then d=3(L+1) and D=d+3=3L+6. Restrict the
+affine chart Phi:U subset R^D -> {smooth radial k} to a small neighborhood
+where
+  Xi(x)=(R(s_*),...,R^(L)(s_*),B_reg)(Phi(x))
+is an analytic diffeomorphism. It follows in particular that Phi is
+injective. Keep U within any desired smaller neighborhood of the origin.
+
+The map
+  G(x)=(B_reg(Phi(x)),T_1(Phi(x)),...,T_L(Phi(x)))
+has values in (Sym_2)^(L+1), a space of dimension M=3L+3.
+It is analytic. B_reg analyticity is part of Theorem 10.1. For each
+l>=1, the radial weak form is
+  b_(l,k)(v,w)=integral_A^B k(r)[r^2 v'w'+l(l+1)vw] dr.
+Its coercivity persists on a small complex parameter neighborhood; the
+inverse of its bounded form operator is analytic by the Neumann series.
+Endpoint evaluation is bounded on H^1(A,B), so the loaded endpoint
+response T_l is analytic as well. This checks the required regularity
+without assuming an arbitrary finite-matrix realization.
+
+Let r be the largest rank achieved by DG on U. Choose a point x_* with
+that rank. If r>0, an r-by-r minor stays nonzero in a neighborhood of x_*;
+maximality of r makes the rank constant there. If r=0 the derivative
+vanishes on a small connected neighborhood and G is constant there.
+The constant-rank argument now gives a local fiber of dimension D-r.
+Explicitly, solve r independent output coordinates for r input coordinates
+using the inverse function theorem; write the remaining D-r inputs as z.
+The derivative of each remaining output is a linear combination of the
+selected r output derivatives, since the full rank is r. On the selected
+level set those derivatives vanish; integrating along local z-segments
+makes every remaining output constant. This also proves the fiber claim
+when r=0. Thus
+  dim fiber = D-r >= D-M = 3.
+The fiber is at least C^1 (indeed analytic by the analytic inverse theorem).
+Distinct z give distinct x, hence distinct k by injectivity of Phi.
+
+Equality of B_reg implies equality of the zero-degree DC NtD block in
+the boundary-mean gauge. To check this normalization explicitly, let
+D_R=diag(A,B) and P_q=qq^T. A zero-degree current coefficient a in Rq
+has integrated sphere currents I=sqrt(4pi)D_R a, with e^T I=0.
+The singular part of R(s)I vanishes and the limiting trace in its mass
+gauge is B_reg I. Removing its common constant in the physical boundary
+gauge gives the coefficient vector
+  T_0 a = 4pi P_q D_R B_reg D_R a.                       (4.1)
+This verifies that holding B_reg fixed is stronger than holding t_0 fixed.
+Together with the T_l constraints, the PDE block decomposition proves
+(iii), including absence of any unobserved higher-degree voltage from
+bandlimited inputs.
+
+Finally Xi is injective. Two distinct points on the G-fiber have the same
+B_reg; if their whole auxiliary jet tuples also agreed their Xi values
+would agree, a contradiction. This proves (iv). The entire construction
+fits inside any chosen sufficiently small chart neighborhood by starting
+with that U; it does not claim the fiber necessarily passes through k_0.
+QED, conditional only on the cited project Theorem 10.1 and the standard
+finite-dimensional inverse-function theorem.
+
+Theorem A separately guarantees that distinct members of this fiber have
+different full static NtD maps and are separated by every f in its good
+set. Thus the ambiguity is an exact finite-angular-observation effect,
+not a gauge equivalence or a surrogate graph phenomenon.
+
+If a finite-dimensional analytic class in the precise APSS setting is
+desired, take an open three-dimensional analytic slice of the fiber
+(fix the other local fiber coordinates). Its inclusion into L^infinity is
+an analytic embedding because the original affine chart is injective.
+On this native three-dimensional conductivity model EVERY degree-<=L
+current fails, while a full-support Gaussian current succeeds almost
+surely by Theorem A. Thus the negative statement also has a genuine
+finite-dimensional analytic-model consumer, rather than relying only on
+the size of the infinite-dimensional radial class.
+
+5. Theorem C: a sufficient rank reduction with the original uniform quantifier
+
+Here is a route beyond radial symmetry, with a precise missing lemma.
+Let M be covered by countably many C^1 parametrizations sigma_a:U_a ->
+L^infinity_+(Omega), where U_a is open in R^(d_a) and d_a<=d. Use the
+whole NtD operator on the same separable real boundary Hilbert space H.
+Suppose that for every distinct sigma,tau in M,
+  rank(Lambda_sigma-Lambda_tau) >= 2d+1.                 (5.1)
+Then for every nondegenerate Gaussian gamma on H, there is one gamma-null
+set N such that for every f outside N and every sigma,tau in M,
+  Lambda_sigma f=Lambda_tau f implies sigma=tau.         (5.2)
+This does not require independence of multiple currents, observe interior
+solutions, assume the unknown coefficients themselves are observed, or
+exchange the two uniform quantifiers.
+
+Proof. Fix a pair of parameter charts and put p=(x,y) in the open subset
+where sigma_a(x)!=sigma_b(y). Its dimension p_dim=d_a+d_b<=2d. Let
+L(p)=Lambda_(sigma_a(x))-Lambda_(sigma_b(y)). By APSS Proposition 5.1
+and the C^1 parametrizations this is a C^1 bounded-operator-valued map.
+Write a sample f=m+sum_(j>=1) sqrt(lambda_j) Z_j e_j using a covariance
+eigenbasis of gamma. Every lambda_j>0; the centered Z_j are independent
+standard Gaussians. This exists since the covariance on a separable
+Hilbert space is positive trace class with dense range. For a finite-
+dimensional H use its finite expansion instead.
+
+At a fixed p_*, (5.1) and density of span{e_j} give some finite N and
+r=2d+1 output functionals ell_1,...,ell_r such that
+  B(p_*)=[ell_i(L(p_*) e_j)]_(i<=r,j<=N)
+has row rank r. Indeed choose r inputs with independent images, approximate
+them by finite sums of e_j while preserving a nonzero r-by-r determinant,
+then choose functionals separating those images. The same determinant
+stays nonzero on a parameter neighborhood V of p_*.
+
+Condition on the independent Gaussian tail h=sum_(j>N) sqrt(lambda_j)Z_j e_j.
+For each fixed h, consider the C^1 map on V x R^N
+  Psi_h(p,z)=(ell_i(L(p)(m+h+sum_(j<=N) z_j e_j)))_(i<=r).
+Its derivative in z is B(p), which has row rank r throughout V. Thus zero
+is a regular value, and Psi_h^(-1)(0) is locally a C^1 manifold of
+dimension p_dim+N-r <= N-1. Its projection onto z-space is Lebesgue-null:
+cover by countably many coordinate charts; on compact subcharts the
+projection is a Lipschitz image of a lower-dimensional Euclidean set,
+which has N-dimensional measure zero (cover small cubes and let their
+side length tend to zero). Since the first N Gaussian coordinates have
+a density independent of h, the conditional probability that ANY p in V
+satisfies L(p)f=0 is zero. The latter event is contained in the projected
+zero set just considered.
+
+Fubini gives zero unconditional probability. The parameter-pair domain
+is second-countable, so select countably many such V; there are also only
+countably many chart pairs. Their union still has probability zero and
+covers every distinct coefficient pair. The projected incidence sets are
+analytic (Souslin) sets of separable complete metric spaces, hence
+measurable in the completed Gaussian measure; equivalently use measurable
+null hulls for the above projections. This supplies the measurability
+needed for conditioning and the final countable union. QED.
+
+6. Concrete failed extension and the decisive remaining lemma
+
+Attempt 1 was to apply Theorem 10.1 directly to the APSS one-current
+question. It only controls the degree-zero two-port family. That does not
+control the full spatial voltage of a current with higher harmonics.
+Equations (2.1)-(3.2) give a decisive failure of that attempted shortcut:
+almost every full-support Gaussian current determines every radial block,
+so a counterexample inferred from its degree-zero averages would be false.
+The valid replacement is Theorem B's explicit finite-angular scope.
+
+Attempt 2 was to extend Theorem A by keeping the same harmonic inverses
+for a nonradial perturbation. In that case the actual response is
+  U_l = sum_j T_(l,j)(k) F_j,
+with couplings between degrees. A right inverse of F_l no longer isolates
+T_(l,l), and neither recent project Theorem 10.1 nor its rank proof
+controls these new cross-degree operators. Analytic dependence alone
+does not eliminate them.
+
+Full-data injectivity does imply that, for each fixed sigma!=tau,
+ker(Lambda_sigma-Lambda_tau) is a Gaussian-null proper linear subspace.
+Taking the uncountable union over pairs is invalid: in R^2 the union of
+all one-dimensional linear subspaces is R^2 although each has Gaussian
+measure zero. This is a specific failed argument, not evidence against
+the original question.
+
+The decisive sufficient remaining lemma for a d-dimensional nonradial
+analytic conductivity model is the SECANT rank bound (5.1). A stronger
+and model-independent statement would be:
+  sigma!=tau positive Lipschitz scalar conductivities implies
+  rank(Lambda_sigma-Lambda_tau)=infinity.
+This work neither proves that assertion nor claims it is new or unknown
+in the literature. Before using it, the owner must locate an exact
+primary theorem with the same coefficient class, boundary access and
+Sobolev realization, or prove the needed rank bound on a chosen model.
+Proving rank of the differential alone is not a substitute for secant
+rank for ALL distinct pairs. Once (5.1) is supplied, Theorem C finishes
+the original one-common-current uniform quantifier on that model.
+
+The APSS question for general nonradial analytic classes and the proposed
+general nonlinear zero-one dichotomy are not resolved here. No finite
+bandwidth or stability conclusion is substituted for their one-shot
+exact boundary-data question.

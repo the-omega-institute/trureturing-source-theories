@@ -1,0 +1,14 @@
+{
+  "status": "pass",
+  "method": "Exact SymPy simplification; auxiliary algebra check, not a PDE or kernel proof",
+  "assumptions": "R>0; S,T arbitrary real; a,u arbitrary differentiable symbolic functions with a nonzero where divided",
+  "checks": {
+    "zeta_bilinear_square": "0",
+    "eta_bilinear_square": "0",
+    "sum_error": "Matrix([[0], [0], [0]])",
+    "zeta_norm_squared_error": "0",
+    "eta_norm_squared_error": "0",
+    "liouville_identity_one_coordinate": "0",
+    "flux_identity_one_coordinate": "0"
+  }
+}

@@ -1,0 +1,477 @@
+{
+  "status": "prepared-only; owner publication decision pending",
+  "theory_pin": "d340c9075fd104beb6d5715450a3c86f501b9bb0",
+  "proposed_packet_destination": "replay/single-current-calderon-12-15/",
+  "source_receipt": "source-receipt.json",
+  "files": [
+    {
+      "packet_path": "evidence/scout-proof.txt",
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/external-anchor-scout/proof.txt",
+      "sha256": "ae1a4316b695b546f151c5998dcee58b73441b3ff818622af2d7dbe56d9d08a8",
+      "bytes": 19778,
+      "role": "Original radial A/B and pre-attribution incidence proof",
+      "locators": [
+        {
+          "heading_prefix": "2. Boundary normalization",
+          "original_start_lines": [
+            38
+          ]
+        },
+        {
+          "heading_prefix": "3. Theorem A",
+          "original_start_lines": [
+            81
+          ]
+        },
+        {
+          "heading_prefix": "4. Theorem B",
+          "original_start_lines": [
+            146
+          ]
+        },
+        {
+          "heading_prefix": "5. Theorem C",
+          "original_start_lines": [
+            248
+          ]
+        }
+      ],
+      "copy": "byte-exact"
+    },
+    {
+      "packet_path": "evidence/scout-audit.txt",
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/external-anchor-scout-audit/audit.txt",
+      "sha256": "d7dca7c4127f9bf33ec04c354b862f0f8419baa85e74099353c3bafede767df3",
+      "bytes": 24081,
+      "role": "Independent COMMENT audit; A/B survive and Harrach attribution correction",
+      "locators": [
+        {
+          "heading_prefix": "2. Actual Neumann",
+          "original_start_lines": [
+            44
+          ]
+        },
+        {
+          "heading_prefix": "3. Theorem A",
+          "original_start_lines": [
+            102
+          ]
+        },
+        {
+          "heading_prefix": "4. Theorem B",
+          "original_start_lines": [
+            143
+          ]
+        },
+        {
+          "heading_prefix": "5. Theorem C",
+          "original_start_lines": [
+            208
+          ]
+        },
+        {
+          "heading_prefix": "6. Material current-literature",
+          "original_start_lines": [
+            282
+          ]
+        }
+      ],
+      "copy": "byte-exact"
+    },
+    {
+      "packet_path": "evidence/paired-cgo-proof.txt",
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/ntd-infinite-rank-cgo/proof.txt",
+      "sha256": "8490303c0d9c75bec13392c9e20b72722151c1a50da7374e75c92a59be1163e5",
+      "bytes": 6169,
+      "role": "Original fixed-collar C2 CGO proof",
+      "locators": [
+        {
+          "heading_prefix": "1. Reduction",
+          "original_start_lines": [
+            15
+          ]
+        },
+        {
+          "heading_prefix": "2. Finite rank",
+          "original_start_lines": [
+            43
+          ]
+        },
+        {
+          "heading_prefix": "3. Consequence",
+          "original_start_lines": [
+            97
+          ]
+        }
+      ],
+      "copy": "byte-exact"
+    },
+    {
+      "packet_path": "evidence/author-smooth-supplement.txt",
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/ntd-infinite-rank-cgo/smooth-boundary-supplement.txt",
+      "sha256": "e4483c1a6f03b34c45cf960979369ed60292d3ddb3e493efe23841275a43f3eb",
+      "bytes": 3111,
+      "role": "Author alternate collar-free route; audited section 7 is the adopted proof",
+      "locators": [],
+      "copy": "byte-exact"
+    },
+    {
+      "packet_path": "evidence/author-attribution-update.txt",
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/ntd-infinite-rank-cgo/literature-update.txt",
+      "sha256": "8ddf37d139f4c99d828763f9e7086d6bc159549bafbe4cd611cfc9528852574d",
+      "bytes": 889,
+      "role": "Author explicit attribution update to Harrach",
+      "locators": [],
+      "copy": "byte-exact"
+    },
+    {
+      "packet_path": "evidence/stability-proof.txt",
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/ntd-infinite-rank-cgo/single-current-stability.txt",
+      "sha256": "ca7ec35e02ab76345d72103dee9b6e93d89f171bacc32a4253ae63ff9c212c6c",
+      "bytes": 5256,
+      "role": "Original fixed-collar stability proof",
+      "locators": [
+        {
+          "heading_prefix": "1. Infinite rank",
+          "original_start_lines": [
+            20
+          ]
+        },
+        {
+          "heading_prefix": "2. Common generic",
+          "original_start_lines": [
+            52
+          ]
+        },
+        {
+          "heading_prefix": "3. From local",
+          "original_start_lines": [
+            68
+          ]
+        }
+      ],
+      "copy": "byte-exact"
+    },
+    {
+      "packet_path": "evidence/rank-audit.txt",
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/ntd-infinite-rank-cgo-audit/audit.txt",
+      "sha256": "b6c03042a173842bcdf492809e872540ccd6631accffd91a144c7b8c36474d17",
+      "bytes": 32971,
+      "role": "Independent APPROVE; matching-trace extension and separately proved smooth collar-free result",
+      "locators": [
+        {
+          "heading_prefix": "1. EXACT PHYSICAL",
+          "original_start_lines": [
+            60
+          ]
+        },
+        {
+          "heading_prefix": "2. LIOUVILLE",
+          "original_start_lines": [
+            110
+          ]
+        },
+        {
+          "heading_prefix": "3. A SOURCE-EXACT",
+          "original_start_lines": [
+            145
+          ]
+        },
+        {
+          "heading_prefix": "4. FINITE-RANK",
+          "original_start_lines": [
+            202
+          ]
+        },
+        {
+          "heading_prefix": "5. TRANSLATES",
+          "original_start_lines": [
+            236
+          ]
+        },
+        {
+          "heading_prefix": "6. THE EXACT",
+          "original_start_lines": [
+            273
+          ]
+        },
+        {
+          "heading_prefix": "7. SMOOTH",
+          "original_start_lines": [
+            380
+          ]
+        },
+        {
+          "heading_prefix": "8. SOURCE BACKING",
+          "original_start_lines": [
+            454
+          ]
+        }
+      ],
+      "copy": "byte-exact"
+    },
+    {
+      "packet_path": "evidence/rank-audit.json",
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/ntd-infinite-rank-cgo-audit/audit.json",
+      "sha256": "214ba8df9198336a66505c7076b9613e25726f88e42ac813fcddab3508f2f587",
+      "bytes": 8278,
+      "role": "Structured rank verdict and precise qualifications",
+      "locators": [],
+      "copy": "byte-exact"
+    },
+    {
+      "packet_path": "evidence/prior-symbolic-checks.json",
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/ntd-infinite-rank-cgo-audit/symbolic-checks.json",
+      "sha256": "793a13529fd8322226abc632f7bb4b4e4b32edffb5e784ffbc92788b5cdf75c0",
+      "bytes": 524,
+      "role": "Existing auxiliary exact algebra evidence",
+      "locators": [],
+      "copy": "byte-exact"
+    },
+    {
+      "packet_path": "evidence/stability-audit.txt",
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-stability-audit/audit.txt",
+      "sha256": "c7cb7e7998b0cb23ee4c15e1613f93e14a05582dc7ea0b138df8cce9c67b1629",
+      "bytes": 26266,
+      "role": "Independent APPROVE; exact stability hypotheses and original prior comparisons",
+      "locators": [
+        {
+          "heading_prefix": "1. Exact theorem",
+          "original_start_lines": [
+            8
+          ]
+        },
+        {
+          "heading_prefix": "2. Linearized",
+          "original_start_lines": [
+            18
+          ]
+        },
+        {
+          "heading_prefix": "3. Boundary factors",
+          "original_start_lines": [
+            59
+          ]
+        },
+        {
+          "heading_prefix": "4. One common",
+          "original_start_lines": [
+            86
+          ]
+        },
+        {
+          "heading_prefix": "5. Compact global",
+          "original_start_lines": [
+            104
+          ]
+        },
+        {
+          "heading_prefix": "6. Measurable",
+          "original_start_lines": [
+            120
+          ]
+        },
+        {
+          "heading_prefix": "7. APSS",
+          "original_start_lines": [
+            132
+          ]
+        },
+        {
+          "heading_prefix": "8. Immutable",
+          "original_start_lines": [
+            158
+          ]
+        },
+        {
+          "heading_prefix": "9. Nonblocking",
+          "original_start_lines": [
+            166
+          ]
+        }
+      ],
+      "copy": "byte-exact"
+    },
+    {
+      "packet_path": "evidence/harrach-excerpts.json",
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/external-anchor-scout-audit/harrach-excerpts.json",
+      "sha256": "6ea26270aed3358f604dba66800555fa30516cb3b02f868ac5c2180bfc30114d",
+      "bytes": 13705,
+      "role": "Exact prior Lemmas 1/3, Theorem 1, Corollary 1",
+      "locators": [],
+      "copy": "byte-exact"
+    },
+    {
+      "packet_path": "evidence/scout-source-index.json",
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/external-anchor-scout-audit/evidence-index.json",
+      "sha256": "7a933ab031878b03bc8e74d7e663a3f51f3790ca3ffadd38eb695d5d9fb390d9",
+      "bytes": 7309,
+      "role": "Original primary retrieval versions, hashes and URLs",
+      "locators": [],
+      "copy": "byte-exact"
+    },
+    {
+      "packet_path": "evidence/apss-excerpts.txt",
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-stability-audit/sources/apss-excerpts.txt",
+      "sha256": "8197278fa4bd77bf5eb91a79aaeb5f80e121824e989f83b0ad2c9894e9ef753f",
+      "bytes": 9658,
+      "role": "APSS 2608.14324v2 exact locators and stability wording",
+      "locators": [],
+      "copy": "byte-exact"
+    },
+    {
+      "packet_path": "evidence/caro-rogers-theorem-1.txt",
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/external-anchor-scout-audit/caro-rogers-page-2.txt",
+      "sha256": "4e842c05d1ce6ab469e521442772026c3b249826e6124fe9f868ce4c1a5f24cd",
+      "bytes": 3221,
+      "role": "Caro-Rogers 1411.8001v2 Theorem 1, PDF p.2",
+      "locators": [],
+      "copy": "byte-exact"
+    },
+    {
+      "packet_path": "evidence/salo2023-boundary-excerpt.txt",
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/ntd-infinite-rank-cgo-audit/sources/salo2023-boundary-excerpt.txt",
+      "sha256": "93e0a0b645e69eb5e5f3a1cdeb8e3e0a43d0a1af578dbc66726254d4c564cbaa",
+      "bytes": 27148,
+      "role": "Salo 2312.08123v1 section 4.1, Theorem 4.3",
+      "locators": [],
+      "copy": "byte-exact"
+    },
+    {
+      "packet_path": "evidence/aas-manifold-theorems.txt",
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-stability-audit/sources/aas-manifold-theorems.txt",
+      "sha256": "cc40c21a9bba1c37e760ad3fbee53ab29a3a8344634670a8a34d643ddc6803c8",
+      "bytes": 1653,
+      "role": "AAS 2009.00574v2 Theorems 2.2/2.5",
+      "locators": [],
+      "copy": "byte-exact"
+    },
+    {
+      "packet_path": "evidence/hanke-theorems.txt",
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-stability-audit/sources/hanke-theorem-pages.txt",
+      "sha256": "5a4bf3371f23409b5069ac7d674ef24e362f7873df43ecfb8d00aea2b264f9b8",
+      "bytes": 6873,
+      "role": "Hanke 2402.04651v2 Theorems 4.2/5.1/5.2",
+      "locators": [],
+      "copy": "byte-exact"
+    },
+    {
+      "packet_path": "evidence/carstea-excerpts.txt",
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-stability-audit/sources/carstea-excerpts.txt",
+      "sha256": "190b649be6ea32ea77dfe1ebc4711e43c188b9eee38a3400a2da092d2c7f968e",
+      "bytes": 2859,
+      "role": "Carstea 2605.06354v1 Theorems 3.1/4.3 and Remark 3.2",
+      "locators": [],
+      "copy": "byte-exact"
+    },
+    {
+      "packet_path": "evidence/bourgeois-2013.txt",
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-stability-audit/sources/bourgeois-2013.txt",
+      "sha256": "a1963c7fd32c9d6b37e4f4c26e124398dad0a4575fe04338d969f0d525fc1eeb",
+      "bytes": 15741,
+      "role": "Bourgeois original four pages, Theorem 2.1",
+      "locators": [],
+      "copy": "byte-exact"
+    },
+    {
+      "packet_path": "evidence/salo2008-flux-and-cgo.txt",
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/ntd-infinite-rank-cgo-audit/sources/salo2008.txt",
+      "original_sha256": "98f099ff46b3b07e7d31b68f65cbe19c709c46ed4320b5cb79a290e9767de8fc",
+      "sha256": "63378bc91068ecef87e6bcda03e53257eabb31d3589e8395c2e71bb702b43eed",
+      "bytes": 3176,
+      "original_line_ranges": [
+        [
+          808,
+          845
+        ],
+        [
+          1124,
+          1153
+        ]
+      ],
+      "original_locator": "Salo 2008 Lemma 3.5, printed pp.18-19/PDF pp.22-23; Theorem 3.9, printed p.25/PDF p.29",
+      "copy": "exact indicated ranges plus locator labels"
+    },
+    {
+      "packet_path": "evidence/salo2019-symbol-facts.txt",
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/ntd-infinite-rank-cgo-audit/sources/salo2019.txt",
+      "original_sha256": "a1c2f2f5c94cb5f86801f4fac5779ab7ce94b6a4cd26bea2c54a6af57f3d06ef",
+      "sha256": "1238324413a8e3283eee6fc027013c44f488670d92b92da9db6d5bdc45676765",
+      "bytes": 2716,
+      "original_line_ranges": [
+        [
+          1222,
+          1273
+        ]
+      ],
+      "original_locator": "Salo 2019 section 5 Theorem 5.1 and symbol facts, PDF pp.23-24",
+      "copy": "exact indicated ranges plus locator labels"
+    },
+    {
+      "packet_path": "evidence/theory-annulus-10-11.txt",
+      "original_repository": "the-omega-institute/trureturing-source-theories",
+      "commit": "d340c9075fd104beb6d5715450a3c86f501b9bb0",
+      "original_path": "docs/develop/theory/SCALAR_EUCLIDEAN_NEUMANN_FINITE_DATA_ALIAS.md",
+      "original_sha256": "a420150bc6a2a0fa9e4682904e16eda61e9ba8a49d1f141e08a53e0fb8460cc1",
+      "original_line_ranges": [
+        [
+          282,
+          410
+        ]
+      ],
+      "sha256": "520eec038717e0bfa7e86f7b32e9b2d121c66901c7160743ab15b9cfd43b5615",
+      "bytes": 20397,
+      "copy": "byte-exact source suffix"
+    }
+  ],
+  "proof_map": {
+    "Theorem 12.1": "scout-proof.txt sections 2-3; scout-audit.txt sections 2-3; Caro-Rogers Theorem 1",
+    "Theorem 12.2": "scout-proof.txt section 4; scout-audit.txt section 4; pinned Theory Theorem 10.1",
+    "Theorem 13.1 matching traces": "paired-cgo-proof.txt sections 1-2 plus rank-audit.txt sections 1-5 (regularity extension)",
+    "Theorem 13.1 smooth collar-free": "rank-audit.txt section 7, separately proved by auditor; author supplement is an alternate route",
+    "Proposition 13.2": "Harrach 2612.09272v1 Lemma 1; rank-audit.txt section 6",
+    "Theorem 14.1": "stability-proof.txt sections 1-3; stability-audit.txt sections 1-6; stability antecedents in its section 7"
+  },
+  "review_scope": {
+    "scout": "COMMENT: statements survive, Theorem B depends on prose Theorem 10.1, material attribution correction",
+    "rank": "APPROVE for specified matching traces; separate smooth collar-free widening proved in audit",
+    "stability": "APPROVE for fixed-collar C2(O;C2) immersion and qualitative quantiles",
+    "new_independent_review_in_preparation": false
+  },
+  "replay": {
+    "command": "python3 -I -B replay/single-current-calderon-12-15/replay.py",
+    "dependency": "existing SymPy 1.14.0; no installs",
+    "checks": 11,
+    "scope": "Auxiliary identities only: no PDE existence, Gaussian incidence, infinite-rank, stability, Lean, kernel or acceptance verification."
+  },
+  "not_claimed": [
+    "priority guarantee",
+    "Lean/kernel verification",
+    "formal frozen coverage",
+    "official acceptance",
+    "rough nonradial rank",
+    "partial boundary extension by this route",
+    "inverse scattering",
+    "general nonlinear zero-one dichotomy",
+    "collar-free stability",
+    "finite current cutoff",
+    "effective constants/noise/minimax risk"
+  ],
+  "support_files": [
+    {
+      "packet_path": "replay.py",
+      "sha256": "2a9fa6f94ff7cfef44c7fa07abb3fef45b2c486ad2287b9c492191690003d40e",
+      "bytes": 1766
+    },
+    {
+      "packet_path": "replay-result.json",
+      "sha256": "63e2fa9cc9eb04f69e4159c79ad4fb0714d59846b4d9ada5a96368c202c9bc97",
+      "bytes": 615
+    },
+    {
+      "packet_path": "source-receipt.json",
+      "sha256": "ae5788519679f127cc206230f95f544129295e8dd4835165fcd1ced6368591da",
+      "bytes": 2144
+    }
+  ]
+}

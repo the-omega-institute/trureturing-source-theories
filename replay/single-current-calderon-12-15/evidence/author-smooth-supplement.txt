@@ -1,0 +1,52 @@
+Removing the common-collar restriction for smooth conductivities
+
+For a smooth bounded connected domain and positive smooth scalar
+conductivities, finite rank of the conductivity boundary-map difference
+forces the two boundary quantities needed in the proof to agree.
+
+Let G=Lambda_sigma-Lambda_tau be the Dirichlet-to-Neumann difference.
+Finite rank of the physical Neumann-to-Dirichlet difference implies
+finite rank of G on H^{1/2}→H^{-1/2}, by the inverse and quotient
+argument already given. The extension to all voltages simply adds the
+span of constants in the kernel, retaining rank. On the compact boundary
+compose to obtain the order-zero operator
+    (I-Delta_boundary)^(-1/4) G (I-Delta_boundary)^(-1/4)
+on L², which is still finite rank and thus compact. The principal
+symbol of the conductivity Dirichlet-to-Neumann map in the induced
+boundary metric is sigma(x)|xi|. Hence this order-zero normalized
+difference has principal symbol sigma(x)-tau(x). The standard compact
+order-zero symbol criterion forces sigma=tau on the full boundary.
+Equivalently the same implication follows by applying the normalized
+operator to bounded weakly null local high-frequency packets supported
+where the principal symbol is nonzero.
+
+Now a=sqrt(sigma)|boundary=sqrt(tau)|boundary. The exact Liouville flux
+identity reads
+    G = M_a (Lambda_{q_sigma}-Lambda_{q_tau}) M_a
+          - M_{a(partial_nu sqrt(sigma)-partial_nu sqrt(tau))}.
+The Schrödinger Dirichlet-to-Neumann difference for smooth potentials
+is order minus one, and hence compact L²→L². Compactness also follows
+without evaluating its symbol: the two Dirichlet Poisson operators
+from L²(boundary) into L²(Omega) are compact by smooth elliptic
+regularity and Rellich. Alessandrini's form factors the Schrödinger
+boundary difference through these two Poisson maps and bounded
+multiplication by Q. This proves the needed compactness. The flux
+identity therefore extends G to a bounded L² operator. Its restriction
+to smooth data has finite-dimensional range, and density shows the
+L² extension is finite rank. Thus the displayed multiplication operator
+is compact. Since a nonzero continuous multiplier on a positive
+dimensional boundary cannot be compact on L², the normal derivatives
+of the square roots coincide. The full L² and Sobolev rank equivalence
+is as in the original proof.
+
+The common boundary value and normal derivative replace collar agreement
+in §1 of the original proof. The same exact CGO rank argument now forces
+sigma=tau throughout the connected domain. Thus on smooth bounded
+connected Euclidean domains of dimension at least three, every distinct
+pair of positive smooth scalar conductivities has infinite physical
+Neumann-to-Dirichlet secant rank, with no fixed collar hypothesis.
+Combined with the finite-dimensional incidence argument this supplies
+single-generic-current identification for smooth finite-dimensional
+conductivity models with whole boundary access. Novelty and comparison
+to the precise APS–Santacesaria question remain subject to source
+review, and the supplement awaits independent review.
