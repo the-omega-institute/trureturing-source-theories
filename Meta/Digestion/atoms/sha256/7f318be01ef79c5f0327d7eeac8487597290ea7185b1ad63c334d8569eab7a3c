@@ -1,0 +1,94 @@
+**Theorem 28.4 (First stationary-density correction).** Fix finitely
+many active labels with $m_i>0$, $d_i\ne0$, $\sum_i d_i=0$, and add
+stationary labels of total density $M$. Put
+$$
+ A=\sum_i(d_i)_+>0,\qquad S=\frac16\sum_i m_i|v_i|^3.
+$$
+Let $X,Y$ be the increasing unnormalized-mass quantiles on $[0,A]$
+of $\sum_{d_i<0}m_i\mathbf1_{[0,|v_i|]}dx$ and
+$\sum_{d_i>0}m_i\mathbf1_{[0,|v_i|]}dx$, respectively. With
+$I=\int_0^A(A-u)(X(u)+Y(u))\,du$, the actual all-arc optimum satisfies
+$$
+ \mathcal C(m,d;M)=-S+\frac{2I}{M}+O(M^{-3/2})\quad(M\to\infty).
+                                                                    \tag{28.5}
+$$
+Constants may depend on the fixed active data, including their
+nonzero speeds. For all sufficiently large $M$, a fixed $K$ gives
+the separate error bounds
+$$
+ -KM^{-3/2}\le\mathcal C+S-2I/M\le2A^3/(3M^2).                 \tag{28.6}
+$$
+
+Proof. Aggregate the stationary labels by Lemma 28.1 and compress
+marginals as in §27.3. If an active label has the two cut lengths
+$r_i,r_i+|v_i|$, its radial moments minus its speed subtraction are
+$$
+ \frac{m_i}{3}\{r_i^3+(r_i+|v_i|)^3\}
+ -\frac{m_i}{2}(2r_i+|v_i|)v_i^2
+ =-\frac{m_i|v_i|^3}{6}
+   +m_i\left(\frac23r_i^3+|v_i|r_i^2\right).                    \tag{28.7}
+$$
+Every remaining term is nonnegative: the product cost $2\int xy$
+and the stationary radial moments. Hence $\mathcal C\ge-S$.
+For an upper bound use one-way active cuts and route everything
+through the stationary label with cut length $A/M$ on both sides.
+Antitone matching of each active group to the stationary quantile
+$u/M$ has exact cost
+$$
+ -S+2I/M+2A^3/(3M^2).                                         \tag{28.8}
+$$
+This plan is feasible for all $M>0$ and lifts to every stationary
+label; in particular a minimizing plan has $\mathcal C+S=O(M^{-1})$.
+By (28.7), every active $r_i=O(M^{-1/2})$. Thus its active marginal
+supports and masses are uniformly bounded for $M\ge1$.
+
+Let $\alpha$ be the mass of all active-to-active arcs and
+$D=\sum_{\rm active}m_i$. For $\alpha>0$, the capacity bounds put at
+most $\alpha/4$ of that mass at $x\le\alpha/(4D)$ and at most
+$\alpha/4$ at $y\le\alpha/(4D)$. At least $\alpha/2$ therefore has
+both coordinates larger, so these arcs alone contribute at least
+$\alpha^3/(16D^2)$ to $2\int xy$. The bound also holds at $\alpha=0$.
+
+Let $\mu_-^M$ be the active-source marginal of arcs into the
+stationary label, and $\mu_+^M$ the active-target marginal of arcs out
+of it. In total variation norm (mass of the variation measure), each
+differs from its prescribed one-way negative or positive measure by
+at most $\alpha+2\sum_i m_i r_i$. Indeed the extra initial strips
+account for at most $2\sum_i m_i r_i$, and removing active-to-active
+arcs removes $\alpha$ mass. This comparison retains wrong-sign
+active strips rather than assuming that those arcs disappear.
+
+For the first partial marginal of mass $T$ and quantile $Q$, the
+corresponding stationary target marginal has density at most $M$.
+Its increasing quantile is at least $u/M$. The product rearrangement
+inequality gives
+$$
+ M\int xy\ge\int_0^T(T-u)Q(u)\,du.
+$$
+The same applies to the other relay direction. For a bounded
+nonnegative measure $\mu$ of mass $T$ with increasing quantile $Q_\mu$,
+$$
+ F(\mu):=\int_0^T(T-u)Q_\mu(u)\,du
+       =\frac12\int_0^\infty\mu((x,\infty))^2\,dx.             \tag{28.9}
+$$
+Layer cake integrates $T-u$ over
+$T-\mu((x,\infty))<u<T$. Endpoint choices in quantiles do not affect
+these integrals. If two measures have support in $[0,B]$ and masses
+at most $T_*$, their tail difference is bounded by their total
+variation norm, so
+$|F(\mu)-F(\nu)|\le BT_*\|\mu-\nu\|_{\rm TV}$.
+Consequently the two relay product costs together are bounded below
+by $2I/M-K(\alpha+\sum_i r_i)/M$.
+
+Keep separately the nonnegative active excess in (28.7) and the
+active-to-active product bound. With fixed $c>0$ this yields
+$$
+ \mathcal C+S\ge2I/M+c\sum_i r_i^2+c\alpha^3
+                  -K(\alpha+\sum_i r_i)/M.                    \tag{28.10}
+$$
+Completing each square costs $O(M^{-2})$.
+For $\alpha\ge0$, the minimum of $c\alpha^3-K\alpha/M$ is
+$-2K^{3/2}M^{-3/2}/(3\sqrt{3c})$. Equations (28.8) and (28.10)
+prove both sides of (28.6), hence (28.5). No finite-$M$ suppression
+of other arc types or balanced-speed assumption is used. $\square$
+
