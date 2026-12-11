@@ -1,0 +1,9 @@
+{
+  "exit_code": 0,
+  "python": "3.9.6",
+  "sympy": "1.14.0",
+  "exact_entry_equalities": 1608,
+  "script_sha256": "ec90d1d17287c228b183b41601ee4c41d678aa7284e8d8a6a06b380302d496b5",
+  "all_reviewed_inputs_unchanged_at_publication": true,
+  "utc": "2026-12-11T15:21:01.863763+00:00"
+}

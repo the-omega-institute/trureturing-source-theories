@@ -1,0 +1,39 @@
+**corollary 1187.1 (strict transfer under a supplied premise).** For the
+actual full pair of Theorem 1186.1, suppose
+$e^2>(6+\eta)\Delta$, $\eta>0$. Set
+$a_\eta=\sqrt{6+\eta}-\sqrt{6+\eta/2}$. If
+
+$$
+\sqrt{160\theta q}\le a_\eta,
+\tag{1187.1}
+$$
+
+then the displayed cap-$r+4$ codec has $\Delta_T>0$ and
+$e_T^2/\Delta_T>6+\eta/2$. A more permissive sufficient condition is
+
+$$
+\frac{q_{\rm dec}}{\sqrt\Delta}
+\le\sqrt{6+\eta}
+-\sqrt{6+\eta/2}\sqrt{1-\delta/\Delta}.
+\tag{1187.2}
+$$
+
+Proof. Equations (1185.4) and (1186.3), under (1187.1), give
+$e_T\ge e-a_\eta\sqrt\Delta>
+\sqrt{6+\eta/2}\sqrt\Delta$. Zero output loss would force $e_T=0$.
+Divide by $0<\Delta_T\le\Delta$. Under (1187.2) the same argument gives
+$e_T>\sqrt{(6+\eta/2)(\Delta-\delta)}$, and again excludes zero loss.
+The exact inherited signed-surplus identity (VI Lemma 521.1), with
+$\lambda=e-e_T$ and any threshold $s>0$, is
+
+$$
+(e_T^2-s\Delta_T)-(e^2-s\Delta)
+=s\delta-2e\lambda+\lambda^2.
+\tag{1187.3}
+$$
+
+The debit has a positive sign. These are sufficient tests; failure of a
+test gives no obstruction. This strict-transfer algebra consumes the
+previous decoder/error-budget mechanism and supplies no strict seed.
+$\square$
+

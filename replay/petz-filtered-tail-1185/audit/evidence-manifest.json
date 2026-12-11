@@ -1,0 +1,45 @@
+{
+  "pin": "18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5",
+  "artifacts": {
+    "audit.txt": {
+      "bytes": 15549,
+      "sha256": "75643dc9cea02f1de44fcb4e13f1594af34e85f1926aed85f343b147a26c4a86"
+    },
+    "input-manifest.json": {
+      "bytes": 757,
+      "sha256": "fcee0606838dcbda553627e1dc2b751fcef33f016120820feff9ca3820f33b74"
+    },
+    "source-verification.json": {
+      "bytes": 4775,
+      "sha256": "fe2e746cf81ffb399ffe02c129e3bfab0c73467e218cde94cf1ee4c050a99e90"
+    },
+    "author-replay-stdout.json": {
+      "bytes": 1988,
+      "sha256": "5fe399f2f3518de494ca9025302c337dd5417674c796d9f0a1f3908d237d7ddd"
+    },
+    "author-replay-stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "author-replay-receipt.json": {
+      "bytes": 141,
+      "sha256": "1866a17909c6e6b9e0922207e71925bcc276a2ed685af74c95792793b81bf9fd"
+    },
+    "independent_check.py": {
+      "bytes": 7842,
+      "sha256": "ec90d1d17287c228b183b41601ee4c41d678aa7284e8d8a6a06b380302d496b5"
+    },
+    "independent-output.json": {
+      "bytes": 869,
+      "sha256": "364c7a6a83bf6a19b2f114da111bb31d98194f498f1e1ad5316e61924365bc74"
+    },
+    "independent-stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "independent-receipt.json": {
+      "bytes": 285,
+      "sha256": "4877da677d44ea37a3a84e63223d793e44e748d45dae1230035292c2ef5c937a"
+    }
+  }
+}

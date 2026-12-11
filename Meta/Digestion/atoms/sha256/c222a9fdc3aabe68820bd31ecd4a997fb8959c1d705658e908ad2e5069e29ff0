@@ -1,0 +1,14 @@
+## 1185. Four-outcome decoding of a collapsing filtered expander tail
+
+This append renders Theorem A and Corollaries A.1–A.2 of the 11 December
+2026 manuscript `petz-decoder/proof.txt`, with the qualifications of the
+independent `petz-tail-audit/audit.txt`. It supplies a positive codec for
+a specified reducing head/tail class: the head has bounded environmental
+dimension, the tail reference is environmentally tracial, and the tail's
+dominant retained block has four spectral values. The source reconstruction
+error and the actual Umegaki debit vanish on their respective loss scales
+as the tail's retained population collapses. No earlier claim is amended.
+
+All Theory locators in this append refer to
+[`88a0f6fefcc0336b510499074308610a5435762b`](https://github.com/the-omega-institute/trureturing-source-theories/tree/88a0f6fefcc0336b510499074308610a5435762b/docs/develop/theory).
+As in the [#1235 publication](https://github.com/the-omega-institute/trureturing-source-theories/pull/1235),

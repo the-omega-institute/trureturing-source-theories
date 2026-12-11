@@ -1,0 +1,25 @@
+{
+  "pin": "18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5",
+  "inputs": {
+    "proof.txt": {
+      "bytes": 25466,
+      "sha256": "29702b7a65c83bd2f803d89a0f0ab92f707b30e4bfcd3cdb7809876369b5efef"
+    },
+    "replay.py": {
+      "bytes": 9444,
+      "sha256": "4734e2bb11306130c36d652f4a33e5064cfb736230e7610e762b5602ef0967b4"
+    },
+    "replay-output.json": {
+      "bytes": 1988,
+      "sha256": "5fe399f2f3518de494ca9025302c337dd5417674c796d9f0a1f3908d237d7ddd"
+    },
+    "pinned-sources.json": {
+      "bytes": 1352,
+      "sha256": "8cdda634fbeed2b7941648f25e72f0b2d1e3c06c2df82ba048aa847fdc67db1b"
+    },
+    "literature-check.json": {
+      "bytes": 11416,
+      "sha256": "00aa228d984cf7424232e106fd026aae4440019014fbbeb4475f3b503614a513"
+    }
+  }
+}

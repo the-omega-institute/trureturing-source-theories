@@ -1,0 +1,42 @@
+**corollary 1187.2 (explicit common reverse in a bounded true-loss window).**
+For every integer $N\ge1$, the same completed decoder tensor power is
+exact on $\sigma_T^{\otimes N}$ and $Y_T^{\otimes N}$, and
+
+$$
+\begin{aligned}
+h\left(\rho^{\otimes N},
+ \mathcal D_\sigma^{\otimes N}(\rho_T^{\otimes N})\right)
+&\le\sqrt{N\delta/2}\\
+&\le\sqrt{\frac{8B(q)}{5(1-t)}\,N\Delta}.
+\end{aligned} \tag{1187.4}
+$$
+
+This bounds the optimized common reverse deficiency for either binary
+experiment $(\rho_T^{\otimes N},Y_T^{\otimes N})$ toward
+$(\rho^{\otimes N},Y^{\otimes N})$, or the analogous source/reference
+experiment. Here deficiency means the infimum over one common CPTP reverse
+of the maximum half-trace label error; joint decoders are allowed.
+The forward deficiency is zero for both experiments. More strongly, one
+common reverse supplies the displayed error bound simultaneously for the
+source, reference and actual-return triple.
+
+Proof. Equation (1186.6) gives the decoded source $(\mathcal E\rho)^{\otimes N}$.
+Relative-entropy additivity and (1186.10) give
+$D(\rho^{\otimes N}\Vert(\mathcal E\rho)^{\otimes N})=N\delta$.
+Natural-log Pinsker gives the first inequality, and (1186.3) the second.
+The other two labels are exact by (1185.4). The common forward
+$M^{\otimes N}$ is exact on all labels because this class has
+$M(Y)=Y_T$. The environment-only reverse
+$(\mathrm{id}_R\otimes J)^{\otimes N}$ also agrees on the physical labels.
+No tensor conclusion is inferred merely from small one-copy trace error.
+$\square$
+
+For any array in this class with $r$ uniformly bounded, $q\to0$,
+$t\le t_*<1$ and bounded $N\Delta$, the right side of (1187.4) tends
+to zero uniformly in the tail dimension and the global reference spectrum.
+This includes simultaneous $\Delta\to0$ and arbitrary rank escape.
+The cap $r+4$ is per copy: the displayed tensor encoder has total output
+environment dimension $(r+4)^N$, not a fixed joint register for all $N$.
+Thus retained filtering of this particular balanced-expander construction
+cannot supply a positive reverse-deficiency floor in that window.
+

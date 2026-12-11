@@ -1,0 +1,77 @@
+{
+  "source": {
+    "base": "1105aa3e4ac98693e9ed570ce4c927d17914d563",
+    "source_id": "ordinary-petz-marginal-noise-and-boundary-testing-continuation-xxii",
+    "source_path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XXII.md",
+    "prior_source_bytes": 193348,
+    "prior_source_sha256": "4fc244bd5a73c79b8ab2bf2ce9d395e1969fb5551da40e1c38b8b0cad55e3df7",
+    "append_bytes": 30335,
+    "append_sha256": "d51e3758e876f8a45d090ff2a09950b7e590c222dff940053f2d302994add75d",
+    "separator_hex": "0a",
+    "combined_source_sha256": "a44da008da0f5328f5853e31888952f1c4dc6d8a3b69c38e8007b3c78ebaa265",
+    "combined_source_bytes": 223684,
+    "combined_source_lines": 3958,
+    "sections": [
+      1185,
+      1186,
+      1187,
+      1188,
+      1189
+    ],
+    "sparse_cas_paths": 131,
+    "reviewed_manifests_verified": true
+  },
+  "first_ingest": "INGEST residual_open_added=15 skipped_existing=81 coarse_fallbacks=0 open_genres=0 cas_objects_written=21 ledger_changed=true",
+  "second_ingest": "INGEST residual_open_added=0 skipped_existing=89 coarse_fallbacks=0 open_genres=0 cas_objects_written=0 ledger_changed=false",
+  "second_ingest_all_scoped_ledger_and_cas_bytes_unchanged": true,
+  "preservation": {
+    "existing_context_records_extended": 87,
+    "existing_context_versions_preserved": 450,
+    "other_existing_ledger_records_unchanged": 88
+  },
+  "all_15_new_atoms_have_exact_source_slices": true,
+  "all_15_new_atom_ids_have_no_prior_global_registration": true,
+  "formalization_targets": [
+    {
+      "atom_id": "1880186cbde22e24943a21f0bfd931b149d859a1a1d2bd0543c048d18ff17059",
+      "lead": "**theorem 1186.1 (four-outcome filtered-tail codec).** Let $d\\ge1$,",
+      "bytes": 10711,
+      "context_path": "Meta/Digestion/backfill/ordinary-petz-marginal-noise-and-boundary-testing-continuation-xxii/context/1880186cbde22e24943a21f0bfd931b149d859a1a1d2bd0543c048d18ff17059.json",
+      "exact_source_slice": true,
+      "prior_registration_collisions": 0,
+      "native_show_atom_exact": true,
+      "native_atom_context_exact": true
+    },
+    {
+      "atom_id": "a5daaf7fc7badf7115ec1d2ebc89606d506eaa999c0db0eba98c6358b5949026",
+      "lead": "**corollary 1187.2 (explicit common reverse in a bounded true-loss window).**",
+      "bytes": 2089,
+      "context_path": "Meta/Digestion/backfill/ordinary-petz-marginal-noise-and-boundary-testing-continuation-xxii/context/a5daaf7fc7badf7115ec1d2ebc89606d506eaa999c0db0eba98c6358b5949026.json",
+      "exact_source_slice": true,
+      "prior_registration_collisions": 0,
+      "native_show_atom_exact": true,
+      "native_atom_context_exact": true
+    },
+    {
+      "atom_id": "d30225c204752fc93a12af74acc3f9e264248a0908a8b50cb108c5c1d5570ad7",
+      "lead": "**proposition 1188.1 (faithful simultaneous-collapse arrays below six).**",
+      "bytes": 1466,
+      "context_path": "Meta/Digestion/backfill/ordinary-petz-marginal-noise-and-boundary-testing-continuation-xxii/context/d30225c204752fc93a12af74acc3f9e264248a0908a8b50cb108c5c1d5570ad7.json",
+      "exact_source_slice": true,
+      "prior_registration_collisions": 0,
+      "native_show_atom_exact": true,
+      "native_atom_context_exact": true
+    },
+    {
+      "atom_id": "dbb110e323edafe884ac2f8d5949bc6864292697037791cd2289f0e7a568d021",
+      "lead": "**corollary 1187.1 (strict transfer under a supplied premise).** For the",
+      "bytes": 1196,
+      "context_path": "Meta/Digestion/backfill/ordinary-petz-marginal-noise-and-boundary-testing-continuation-xxii/context/dbb110e323edafe884ac2f8d5949bc6864292697037791cd2289f0e7a568d021.json",
+      "exact_source_slice": true,
+      "prior_registration_collisions": 0,
+      "native_show_atom_exact": true,
+      "native_atom_context_exact": true
+    }
+  ],
+  "lean_kernel_or_frozen_coverage_claimed": false
+}

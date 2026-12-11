@@ -1,0 +1,30 @@
+**remark 1188.3 (conditional seed attachment).** Suppose
+a faithful finite seed $(\rho_0,\sigma_0)$ on
+$R\otimes\mathbb C^r$ is supplied, with positive true loss and score
+strictly above six. Put $\xi_q=Q_q\otimes I_r/r$ and
+
+$$
+A_c=\rho_0-\theta\xi_q,\qquad
+B_c=\sigma_0-\theta\xi_q,\qquad
+0<\theta<\min\{1,r\lambda_{\min}(\rho_0),
+                    r\lambda_{\min}(\sigma_0)\}.
+\tag{1188.2}
+$$
+
+Since $\|\xi_q\|\le1/r$, both head blocks are positive with mass
+$1-\theta$, uniformly in $q$. Appending the $\theta$ tail restores
+exactly the seed's original retained $P,Q$. As $\theta\downarrow0$,
+head roots and supported logarithms converge uniformly for
+$0<q\le1/2$; the actual likelihood is the seed's fixed $L$.
+For $0<t\le t_*<1$, the tail divergence is bounded by
+$\theta t_*^2/[2(1-t_*)]$, its source trace is $\theta$, and its return
+trace is $\theta\operatorname{Tr}(Q_qL)\le\theta\|L\|$.
+Thus the actual loss and error converge uniformly to those of the seed.
+A strict margin persists for sufficiently small fixed $\theta$.
+Taking $q$ small enough for (1187.1) then proves strict-score retention
+at cap $r+4$ for arbitrary $n$. This is conditional nonemptiness of the
+strict subcase, not construction of a seed. Its global $Q$ stays fixed.
+A variable strict head producing simultaneous global marginal collapse,
+small loss and rank escape would need a separate positivity and strictness
+proof; no such strict array is supplied here.
+

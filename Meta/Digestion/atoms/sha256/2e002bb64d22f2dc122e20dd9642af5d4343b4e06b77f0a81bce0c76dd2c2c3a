@@ -1,0 +1,16 @@
+**核验边界。** The supplied audit actually reran the author replay and
+records 6,031 exact scalar/entry checks at $n=4,8$, including the global
+likelihood, both populations, physical return, decoder and HS constants.
+Its additional independent singular-head fixture records 1,608 exact
+entry equalities: $r=2$, head reference rank three, global $P\ne Q$,
+off-diagonal $L$, and output reference rank eleven in dimension twelve,
+including the completion on the support complement. Independent rational
+log bounds check the displayed scalar enclosures at $q=10^{-2},10^{-4},
+10^{-8}$. These are the supplied audit's execution results, not fresh
+replays by this rendering attempt. Finite checks do not prove the
+quantified entropy inequalities, expander gaps, strict seeds or novelty;
+the ordinary proofs above supply the quantified statements. Exact Git
+blob comparison at the new pin confirms all six cited manuscript/Library
+hashes from the audit manifest. No Lean/kernel verification, frozen
+coverage, intake or official acceptance is claimed by preparation.
+

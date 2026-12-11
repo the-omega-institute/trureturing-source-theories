@@ -1,0 +1,27 @@
+{
+  "physical": {
+    "head_dimension": 2,
+    "head_reference_rank": 3,
+    "tail_dimension": 4,
+    "output_environment_dimension": 6,
+    "output_reference_rank": 11,
+    "actual_P_not_Q": true,
+    "noncommuting_source_and_reference": true,
+    "global_likelihood_has_off_diagonal_entry": true,
+    "diagonal_HS_per_n": "5/18",
+    "coherent_HS_per_n": "11/16",
+    "completion_on_support_complement_verified": true
+  },
+  "directed_scalars": {
+    "independent_rational_log_series_terms": 160,
+    "all_printed_decimal_enclosures_verified": true,
+    "q_values": [
+      "1/100",
+      "1/10000",
+      "1/100000000"
+    ]
+  },
+  "exact_entry_equalities": 1608,
+  "status": "passed",
+  "scope": "Independent finite support/completion, physical benchmark, source residual and BKM constants. Quantified entropy inequalities are checked analytically in audit.txt."
+}

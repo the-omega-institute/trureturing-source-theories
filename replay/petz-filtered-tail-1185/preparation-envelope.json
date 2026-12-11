@@ -1,0 +1,97 @@
+{
+  "status": "append-prepared-only",
+  "publication_title": "Ordinary Petz: four-outcome decoding of a collapsing filtered expander tail",
+  "append": {
+    "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/petz-theory-prep/appendix.md",
+    "bytes": 30335,
+    "sha256": "d51e3758e876f8a45d090ff2a09950b7e590c222dff940053f2d302994add75d",
+    "sections": "1185–1189 (provisional)",
+    "combined_volume_lines": 3958,
+    "volume_limit": 5000
+  },
+  "source": {
+    "repository": "the-omega-institute/trureturing-source-theories",
+    "pin": "88a0f6fefcc0336b510499074308610a5435762b",
+    "source_id": "ordinary-petz-marginal-noise-and-boundary-testing-continuation-xxii",
+    "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XXII.md",
+    "url": "https://github.com/the-omega-institute/trureturing-source-theories/blob/88a0f6fefcc0336b510499074308610a5435762b/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XXII.md",
+    "atomizer": "generic-v1",
+    "latest_published_section": 1184,
+    "bytes": 193348,
+    "sha256": "4fc244bd5a73c79b8ab2bf2ce9d395e1969fb5551da40e1c38b8b0cad55e3df7",
+    "git_blob": "6aa72bf2f8b01d105380912ba2fa6cdeab681f0c"
+  },
+  "reviewed_bytes": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/petz-decoder/proof.txt",
+      "bytes": 25466,
+      "sha256": "29702b7a65c83bd2f803d89a0f0ab92f707b30e4bfcd3cdb7809876369b5efef"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/petz-tail-audit/audit.txt",
+      "bytes": 15549,
+      "sha256": "75643dc9cea02f1de44fcb4e13f1594af34e85f1926aed85f343b147a26c4a86"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/petz-decoder/replay.py",
+      "bytes": 9444,
+      "sha256": "4734e2bb11306130c36d652f4a33e5064cfb736230e7610e762b5602ef0967b4"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/petz-tail-audit/independent_check.py",
+      "bytes": 7842,
+      "sha256": "ec90d1d17287c228b183b41601ee4c41d678aa7284e8d8a6a06b380302d496b5"
+    }
+  ],
+  "exact_source_check": {
+    "author_audit_pin": "18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5",
+    "all_six_sources_equal_new_pin_blobs": true,
+    "all_six_equal_checkout_bytes": true,
+    "verified_manifest": {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/petz-decoder/pinned-sources.json",
+      "bytes": 1352,
+      "sha256": "8cdda634fbeed2b7941648f25e72f0b2d1e3c06c2df82ba048aa847fdc67db1b"
+    },
+    "audit_source_verification": {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/petz-tail-audit/source-verification.json",
+      "bytes": 4775,
+      "sha256": "fe2e746cf81ffb399ffe02c129e3bfab0c73467e218cde94cf1ee4c050a99e90"
+    },
+    "all_author_input_and_audit_evidence_manifests_match": true
+  },
+  "target": {
+    "claim": "theorem/1186.1 (proposed; no atom ID yet)",
+    "name": "Four-outcome filtered-tail codec",
+    "statement": "For every d>=1, arbitrary unitary V1,V2, 0<q<=1/2, 0<t<1 and supported equal-mass reducing r-dimensional head, construct the cap-r+4 environmental CPTP codec and completed reference reverse; prove physical-label transport and all inequalities (1186.3).",
+    "consumer": "corollary/1187.2: one common reference/return-exact tensor reverse with the displayed source bound",
+    "claim_leads": "lowercase theorem/corollary/proposition, as required by the pinned case-sensitive generic-v1 content-kind parser"
+  },
+  "q_debit_constants": {
+    "source": "q_dec <= theta*t*[q+4*r_bar*sqrt(q*(1-q))] <= 5*theta*t*sqrt(q) <= sqrt(160*theta*q)*sqrt(Delta)",
+    "true_loss": "Delta >= theta*d_D(t) >= (5/32)*theta*t^2 > 0",
+    "debit": "delta=Delta-Delta_T=theta*D(rho_h||E_h rho_h) <= theta*t^2*B(q)/(2*(1-t)); delta/Delta <= 16*B(q)/(5*(1-t))",
+    "B": "5*q/16+(11/8)*q*(1-q)*ell(q), ell(q)=log((1-q)/q)/(1-2*q), ell(1/2)=2",
+    "tensor_half_error": "<= sqrt(N*delta/2) <= sqrt([8*B(q)/(5*(1-t))]*N*Delta); cap r+4 per copy"
+  },
+  "scope": "Reducing equal-mass head/tail split, bounded head, tracial tail reference, specified four-valued dominant retained block; uniform tensor limit requires t<=t_*<1. Strict transfer assumes an actual strict full pair. Seed attachment keeps its supplied global P,Q fixed; the faithful simultaneous-collapse array has score <=2. No strict simultaneous global-collapse/small-loss/rank-escape array or arbitrary-input localization follows.",
+  "attribution": "VI 486.1–486.2 decoder; VI 491.1–491.2 inherited conditional cap two; VI 504–506 and 514 entropy/Hessian/tensor mechanisms; VI 521.1 surplus and 525.1 normalization; IV 368.1 inherited conditional decoder obstruction and score-preserving cap r+1. Follow #1235 scope: requests #1751/#1152, strict seeds and unrestricted C(2)=6 remain open; no external-priority claim.",
+  "provenance": "Codex CLI author proof, supplied independent Codex CLI audit (approve with qualifications), then this single editorial preparation. Original bytes/authorship/licenses retained. Audit reports 6031 author-replay and 1608 independent equalities; rendering ran no new replay, Lean, Pro or delegation.",
+  "queue": {
+    "state": "prepared only; not enqueued or number-reserved",
+    "lane": "Theory publication / ordinary Petz continuation XXII",
+    "handoff": "Append after final anchor, recheck numbering/capacity if base advanced; scoped generic-v1 intake on existing source_id remains for publisher. Primary theorem is a proposed formalization target; no frozen declaration or coverage claimed.",
+    "open_requests": [
+      1751,
+      1152
+    ]
+  },
+  "checks": {
+    "first_block_heading": true,
+    "final_append_anchor": true,
+    "prior_source_bytes_preserved_in_memory_append": true,
+    "native_intake_run": false,
+    "repository_writes": false,
+    "publication_or_request_writes": false
+  },
+  "cleanup": "No worktree, download, build/cache or disposable research output was created. Retain only requested durable appendix/envelope and explicit runner result/sentinel."
+}
