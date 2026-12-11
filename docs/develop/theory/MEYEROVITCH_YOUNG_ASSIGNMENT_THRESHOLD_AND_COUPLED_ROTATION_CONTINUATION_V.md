@@ -1358,3 +1358,171 @@ no Lean/kernel proof or frozen acceptance is claimed. General primitive
 Q6.1, Q6.2 and a general no-mixing theorem remain unresolved here.
 
 ## 追加锚（本行以下为增补区）
+
+## 211. Finite-alphabet renewal values, threshold decisions and an exact exceptional strip
+
+This append uses Theory revision `c58b4e7f2309c548b0870ce137c317445159fcba`, including §§207–210. It extends the supplied `finite-y-alphabet-extension.txt` and preserves Theorem 207.4's all-above-angle finite quotient. The new claims concern the particular physical family below. Meyerovitch and Young's [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1) asks whether an algorithm outputs an exact value in finite time for arbitrary primitive graphs with payoffs in $K=\mathbb Q(\sqrt2)$, and separately whether that value belongs to $K$. Their [displayed game in §4](https://arxiv.org/html/2603.21449v1#S4.E6) maximizes over Alice's whole walk in $H$, then minimizes over Bob's whole responding walk in $G$. The adjacent prose's $H/H$ typo does not alter that formula. Field membership, lower-threshold decision and real approximation below do not supply uniform exact field output in the unresolved tie.
+
+### 211.1. Physical family and the common renewal bound
+
+Keep §208.1's literal matrices, three Bob vertices, all nine Bob transitions, return $R$, loop $L_{ij}=-1$, preparation fee $10$, and duration one for every physical edge. There is one X label $(t,r)$ with $0<r<t<1$ and irrational $t$, and a nonempty finite set of Y labels $(b_i,b_i+a_i)$, $1\le i\le s$, with $0<b_i<1$ and $0\le a_i<1$. Every Y label exchanges the same two indices relative to X, in both rows and columns including shifts. Retain both signs for every label, one charged preparation per critical edge, and $U_I=R-10$. Thus there are $2s+2$ critical edges, $2s+3$ preparations, $R$ and $L$: $4s+7$ original letters and $2s+4$ core letters. Alice's full/core adjacencies are
+
+$$
+\begin{pmatrix}1&4s+5\\1&0\end{pmatrix},\qquad
+\begin{pmatrix}1&2s+2\\1&0\end{pmatrix};
+$$
+
+their squares are positive. All starts are independently prescribed or free, and both terminals are free. At field inputs the positive real embedding of $K$ is specified.
+
+Write $p_X$ for the finite X boundary graph's exact pair rate and $p_i$ for (210.1)'s pure-Y rate with parameters $(b_i,a_i)$. Set
+
+$$
+\begin{aligned}
+p&=\max(p_X,p_1,\ldots,p_s),&c_X&=p-p_X,&c_i&=p+b_i/3,\\
+D_i&=(1-b_i)/3-a_i-p,&D&=\max_iD_i,&D_+&=\max(D,0).
+\end{aligned}
+\tag{211.1}
+$$
+
+Each $c$ is nonnegative and $p$ has an actual pure periodic attaining tail. Call a critical edge followed by $R$ a pair. Let $C=(0,1,0)$ be the normalized row after any Y-minus pair. A complete renewal starts at $C$, has only X pairs and Y-plus pairs before its final Y-minus, and has pair length $m$ and native scalar gain $G$.
+
+**Lemma 211.1 (Full-alphabet renewal inequality).** For every such renewal ending in $Y_i^-$,
+
+$$
+G-mp\le D_i-n_Xc_X-\sum_j n_jc_j\le D,
+\tag{211.2}
+$$
+
+where $n_X$ and $n_j$ count its nonreset X and $Y_j^+$ pairs. A no-reset word of $k$ pairs from any square row has scalar gain at most $kp+1$.
+
+Proof. Lemma 210.2's single monotone bias $\mathcal H(s\mathbf1+(0,x,y))=s+\mathfrak h(x)$ applies to every Y label: X increments are at most $p_X$, Y-plus increments at most $-b_i/3$, and Y-minus increments at most $(1-b_i)/3-a_i$. Its oscillation is at most one. Sum these inequalities; the bias cancels at the two identical conditional rows of a renewal. For no-reset words retain the one bounded endpoint difference. These are whole-row identities; a renewal boundary does not restart Bob. $\square$
+
+### 211.2. Membership, computable lower predicates and the exact-output regions
+
+**Theorem 211.2 (Finite-alphabet value and effective conclusions).** Let $\lambda$ denote the optimized pair rate. Then
+
+$$
+\lambda=\max\left(p,\sup_{\text{complete renewals }w}\frac{G(w)}{|w|}\right),
+\qquad -1/3<\lambda\le0,\qquad V=\lambda/2.
+\tag{211.3}
+$$
+
+For every field input, $V\in K$, an eventually periodic physical Alice word attains $V$, and every original/core horizon satisfies $H_n=nV+O(1)$ for all the stated starts and free terminals. The following distinctions hold.
+
+1. For every supplied $z\in K$, the closed lower predicate $V\ge z$ terminates, including equality. Consequently rational interval approximations to $V$ of arbitrarily prescribed positive rational width are computable.
+2. Exact coefficients in $K$, an attaining tail and full field comparison are computable in each standard finite case: all $c_i>0$; $c_X>0$; zero-price Y-plus labels exist and their least $a_i$ is at least $d=t-r$; or $D\le0$. They are also computable whenever a strict physical renewal incumbent $\eta>p$ is supplied or found.
+3. In the remaining simultaneous tie $`p_X=p=-b_*/3`$, let $`a_*`$ be the least toll excess among zero-price Y-plus labels. If $D>0$ and $`a_*\le1/3+b_*`$, an explicit strict incumbent exists, so exact field output terminates there too. Uniform exact field representation in the remaining arbitrary tie is open here.
+
+Proof. Split any word at its Y-minus pairs. Initial and terminal incomplete pieces have no reset, except possibly the first final reset, and contribute only a bounded correction to the rate in (211.3); one may use $D_++2$ for square inputs. Complete middle renewals have no constant charged per renewal. Pure periods and repetitions of actual complete renewals give the matching lower bound. Constant Bob-vertex paths, averaged over the three vertices, bound every critical pair rate by zero because each critical matrix and $R$ have diagonal sum zero. Also $p\ge p_X\ge-t/3>-1/3$.
+
+If $\lambda=p$, a pure attaining tail suffices. If $\lambda>p$, the supremum in (211.3) supplies some finite renewal rate $\eta>p$. Put
+
+$$
+M_\eta=\left\lfloor\frac{D_+}{\eta-p}\right\rfloor.
+\tag{211.4}
+$$
+
+Every longer renewal has mean at most $p+D_+/m<\eta$. There are finitely many words of length at most $M_\eta$, and their native matrix products have gains in $K$. Their maximum mean attains $\lambda$ and belongs to $K$. This proves membership and periodic attainment without claiming that the equality branch is effectively recognizable. Given an incumbent, (211.4) is a terminating exact algorithm. It changes no edge gain or duration.
+
+For the lower predicate put $h=2z$. If $h\le p$, answer yes. If $h>p$ and $D\le0$, answer no. Otherwise enumerate literal complete renewals of pair length at most
+
+$$
+M_h=\left\lfloor\frac{D}{h-p}\right\rfloor.
+\tag{211.5}
+$$
+
+Answer yes precisely when one has $G\ge mh$. Equality at the floor is retained. If none does, the finitely many retained means are strictly below $h$, and every longer renewal has mean at most $p+D/(M_h+1)<h$. Together with $p<h$ these give a uniform strict upper bound, so the answer is no even when a supremum is considered. Equivalently, a candidate ending in $Y_i^-$ must satisfy the stronger positive weighted budget
+
+$$
+n_X(h-p_X)+\sum_j n_j(h+b_j/3)\le D_i-(h-p).
+\tag{211.6}
+$$
+
+All quantities in this finite test admit exact field comparison. Bisection of the rational physical interval $[\lfloor p/2\rfloor,0]$, using this predicate, gives the stated real approximations. Approximation and membership alone do not produce a terminating exact coefficient-output procedure.
+
+For the standard finite cases, count positive-price nonreset letters and use $J=\lfloor D/c\rfloor$ when $D>0$, with $c$ the least counted positive price. In the first case leave X uncounted and use Lemma 208.1 for each finite seed list. In the second case count X: the uncounted Y-plus labels all have $b_i=-3p$ and $a_i\ge1/3$. Their least excess dominates the others entrywise on the native matrices, and its iterates reach the cap after finitely many steps. In the third case this same elimination leaves X and one Y-plus with $a_i\ge d$, whose closure from every finite seed set is finite by Theorem 208.2. Successively close each counter level under the uncounted letters and retain every Y-minus return to $(0,C)$. Inequality (211.2) bounds every omitted renewal by $p$; the graph's maximum mean and $p$ give the exact value. If $D\le0$, (211.2) directly gives $\lambda=p$.
+
+For the new tie case, $`a_*\ge1/3`$ by (210.1). From $C$, $`N=\lceil(1-a_*)/b_*\rceil`$ repetitions of the least-excess free plus reach $`(0,1,1-a_*)`$ with gain $Np$. Following them by $Y_i^-$ gives centered renewal excess
+
+$$
+\gamma_i-p=\min\left(D_i,\frac{1+2b_i+b_*}{3}-a_*\right),\qquad
+\gamma_i=(1-b_i)/3-\max(a_*-b_i,a_i).
+\tag{211.7}
+$$
+
+Choose $D_i>0$. Necessarily $`b_i>b_*`$: all $`b_i\ge b_*`$, while equality would make $c_i=0$, $a_i\ge1/3$ and $D_i\le0$. Hence at the closed boundary $`a_*\le1/3+b_*`$ the second argument in (211.7) is at least $`2(b_i-b_*)/3>0`$. The actual renewal rate $\eta=(Np+\gamma_i)/(N+1)$ exceeds $p$ and triggers (211.4). Enumerating renewals semidecides strict excess in every other case; termination when no strict excess exists has not been proved.
+
+Finally Lemmas 206.1–206.2 transfer these pair statements to the literal original game. Each charged preparation-return is dominated entrywise by $LL$, and a last unmatched preparation by $L$, at the same duration; fee $10$ works label by label. This equates optimized horizons, not each discarded word's score. The loop reduction gives $V=\max(\lambda/2,-1)=\lambda/2$. From Alice $B$ take its forced initial $R$; from singular Bob starts process the literal first pair or $L$. The entries $L$ or $RL$ give a common finite constant row for the lower tail, and bounded row comparison transfers a pure eigenperiod or one Y-minus reaches $C$ for a renewal period. A final unmatched critical edge has the same minimum after its hypothetical return. Free terminals permit every partial final period. These bounded initial, odd-horizon and final corrections establish $H_n=nV+O(1)$ at every physical horizon, uniformly over the finitely many start conventions. $\square$
+
+### 211.3. The original two-Y fixture and its exact exceptional strip
+
+**Proposition 211.3 (A 17-pair optimizer throughout the exceptional strip).** Take
+
+$$
+t=\frac{\sqrt2}{2},\quad r=\frac1{10},\quad
+p_X=p=\frac{65\sqrt2-93}{510},\quad b_*=-3p,
+\quad b_1=\frac9{10},\quad a_1=0.
+\tag{211.8}
+$$
+
+For every real $`1/3\le a_*<d=t-r`$ the resulting 15-letter original game, with two Y labels on the same orientation, satisfies
+
+$$
+V=\frac{1040\sqrt2-1471}{17340},\qquad
+P=(Y_*^+R)^{16}Y_1^-R,\qquad |P|=34.
+\tag{211.9}
+$$
+
+After a finite entry, the actual tail $P^\infty$ attains this value from every prescribed/free start, with the horizon conclusion of Theorem 211.2.
+
+Proof. At $`a_*=1/3`$, the complete native X boundary graph has 19 vertices and 38 arcs. An exact feasible potential bounds its mean by the displayed $p$; the 17-pair X word with signs $+--+--+---+--+---$ returns $(0,0,1)$ to itself with gain $17p$. Formula (210.1) gives $`p_*=-b_*/3=p`$ and $p_1=-1/15<p$. The fixture is therefore in the simultaneous tie with $D>0$. Exact comparison gives
+
+$$
+15b_*<1/10<16b_*<1-d,
+\qquad \eta:=\frac{16p+1/30}{17}=\frac{1040\sqrt2-1471}{8670}>p.
+\tag{211.10}
+$$
+
+From $C$, the sixteen free pluses give $`(0,1,16b_*)`$ with gain $16p$; $Y_1^-$ then gains $1/30$ and returns $C$. Moreover $D=1/30-p=17(\eta-p)$, so (211.4) retains exactly lengths at most 17. Renewals ending in $`Y_*^-`$ have $`D_*=0`$ and cannot beat $p$; a renewal containing $Y_1^+$ loses to $p$ because $c_1=p+3/10>D$. It remains to retain $`X_+,X_-,Y_*^+`$ through nonreset level 16 and $Y_1^-$ back to $C$.
+
+The exact physical-matrix replay constructs all these levels, with sizes
+
+$$
+1,3,8,15,25,37,54,75,99,130,165,208,263,325,397,485,583.
+$$
+
+For a normalized row $S$ at level $j$, let $F_j(S)$ be the largest native prefix gain, starting with $F_0(C)=0$. Taking actual matrix successors defines $F_{j+1}(S')=\max(F_j(S)+g_e(S))$. The replay verifies $F_j(S)+g_{Y_1^-}(S)\le(j+1)\eta$ at every state. Thus $\phi(j,S)=F_j(S)-j\eta$ satisfies $g_e+\phi(u)-\phi(v)\le\eta$ on all 9,743 arcs of this 2,873-vertex graph, with equality on the attaining cycle. The full physical product additionally satisfies $T_P(C)=C+17\eta\mathbf1$, including all nine Bob endpoint inequalities. These finite certificates and the analytic cutoff prove the universal upper and lower bounds.
+
+Increasing $`a_*`$ decreases the native Y-star matrices entrywise, so the optimum cannot increase. The same attaining word and row identity persist whenever $`a_*\le1-16b_*`$. Since $`d<1-16b_*`$, this proves the whole stated strip, including represented field inputs. There are six critical edges, seven preparations, $R$ and $L$, and the replay checks every preparation domination and singular/free initial row. $\square$
+
+### 211.4. Dense physical word scores in the same tied game
+
+**Proposition 211.4 (Dense free base without an optimizer obstruction).** At (211.8) with $`a_*=1/3`$, the core has infinitely many normalized continuation-score residuals. No single finite deterministic additive automaton preserves every core word score, although Proposition 211.3 gives a finite exact value optimizer.
+
+Proof. Set $a=1/3$, $q=1-t$, $e=d-a$, $`U=Y_*^+R`$, $Q_\pm=X_\pm R$, and $Z=U^{44}$, of physical duration 88. Exact comparison gives
+
+$$
+0<e<q,\qquad e\le44b_*<1,\qquad
+\frac eq=\frac2{15}+\frac{17\sqrt2}{30}\notin\mathbb Q.
+\tag{211.11}
+$$
+
+Write $L_a(z)=(0,z,z-a)$. From $C$, the actual word $Q_-Q_+Z$ reaches $L_a(t)$. Literal pair formulas show that $Q_+Z$ for $z<1-e$, and $Q_-Q_+Z$ for $z\ge1-e$, implement
+
+$$
+z\longmapsto\begin{cases}z+e,&z<1-e,\\z+e-q,&z\ge1-e,\end{cases}
+\qquad t\le z<1.
+\tag{211.12}
+$$
+
+The two macro durations are 90 and 92 physical edges; their native gains are $-t/3+44p$ and $q/3-t/3+44p$. The equality branch maps $z=1-e$ exactly to $t$. Thus actual finite prefixes reach a dense subset of this irrational rotation interval. On its nonempty subinterval $t<z<1-e$, the actual suffix $Q_-$ has normalized score $z-a-r-2q/3$, strictly varying with $z$. Prefixes reaching these rows therefore have infinitely many distinct residual functions, including the empty suffix convention of §208.2. A finite deterministic additive machine, even with state final outputs and potentials, permits only finitely many such residuals. This is a word-score obstruction; it does not contradict optimized-value computation, a nondeterministic min-plus evaluator, or Theorem 211.2. $\square$
+
+### 211.5. Attribution, exact checks and remaining scope
+
+Meyerovitch and Young own the original game and questions. Theorem 207.4 and its supplied finite-alphabet proof retain the all-above-angle quotient; §§206–208 retain the native row maps, preparation/loop/start transfer, single-X closures and residual criterion. The supplied §210 author and root audit retain their monotone bias, single-Y renewal construction, cutoff refinements and dense-value fixtures. The author of the [finite-Y extension](../../../replay/q61-y-alphabet/author/finite-y-alphabet-extension.txt) supplies the multi-Y standard cases and newly appended membership, threshold, approximation and $`a_*\le1/3+b_*`$ arguments. The preserved [exceptional-tie audit](../../../replay/q61-y-alphabet/author/exceptional-tie-audit.txt) supplies the exact 17-pair strip and dense physical word obstruction. This appendix integrates those contributions and spells out the uniform tail-gap and physical alphabet-count checks; no prior author output is relabelled as new work.
+
+The companion [replay.py](../../../replay/q61-y-alphabet/replay.py) is the recovered standalone item-29 physical-matrix replay, with exact integer bracketing and added budget/general-alphabet checks. It imports no supplied author checker. The separate [independent_check.py](../../../replay/q61-y-alphabet/independent_check.py) constructs the physical matrices independently and recomputes the X mean by Karp's formula, then checks the period, strip, starts and rotation contacts. Run both with `python3 -B` and assertions enabled. A separate reviewer received the supplied sources and draft, approved the proofs, and authored that independent checker. Finite checks supplement the proofs; none is used to extrapolate an all-length assertion. The arXiv v1 Q6.1 statement and whole-walk formula were read directly for this audit. The supplied finite-Y note has SHA-256 `ed9fd92506ab5b2e21f5a7a044e43a4f5d9c51ad5892db09dafdccb8c9bb7ae1`. The [provenance bundle](../../../replay/q61-y-alphabet/provenance.json) pins the author inputs, exact replay sources and captured results. The checked draft was prepared with Theory input read-only; this append preserves all earlier manuscript and ledger identities.
+
+These are repo-derived ordinary mathematical results, without an exhaustive external priority claim. Uniform exact field representation for the residual arbitrary tie, a finite deterministic evaluator for every original word, unrestricted primitive-graph Q6.1 and Q6.2, and a universal mixed no-mixing theorem are not proved here. No Lean/kernel verification or frozen acceptance is claimed; native ingestion leaves the formalizable statements outstanding.
+
+## 追加锚（本行以下为增补区）

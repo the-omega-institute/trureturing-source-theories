@@ -1,0 +1,55 @@
+**Theorem 211.2 (Finite-alphabet value and effective conclusions).** Let $\lambda$ denote the optimized pair rate. Then
+
+$$
+\lambda=\max\left(p,\sup_{\text{complete renewals }w}\frac{G(w)}{|w|}\right),
+\qquad -1/3<\lambda\le0,\qquad V=\lambda/2.
+\tag{211.3}
+$$
+
+For every field input, $V\in K$, an eventually periodic physical Alice word attains $V$, and every original/core horizon satisfies $H_n=nV+O(1)$ for all the stated starts and free terminals. The following distinctions hold.
+
+1. For every supplied $z\in K$, the closed lower predicate $V\ge z$ terminates, including equality. Consequently rational interval approximations to $V$ of arbitrarily prescribed positive rational width are computable.
+2. Exact coefficients in $K$, an attaining tail and full field comparison are computable in each standard finite case: all $c_i>0$; $c_X>0$; zero-price Y-plus labels exist and their least $a_i$ is at least $d=t-r$; or $D\le0$. They are also computable whenever a strict physical renewal incumbent $\eta>p$ is supplied or found.
+3. In the remaining simultaneous tie $`p_X=p=-b_*/3`$, let $`a_*`$ be the least toll excess among zero-price Y-plus labels. If $D>0$ and $`a_*\le1/3+b_*`$, an explicit strict incumbent exists, so exact field output terminates there too. Uniform exact field representation in the remaining arbitrary tie is open here.
+
+Proof. Split any word at its Y-minus pairs. Initial and terminal incomplete pieces have no reset, except possibly the first final reset, and contribute only a bounded correction to the rate in (211.3); one may use $D_++2$ for square inputs. Complete middle renewals have no constant charged per renewal. Pure periods and repetitions of actual complete renewals give the matching lower bound. Constant Bob-vertex paths, averaged over the three vertices, bound every critical pair rate by zero because each critical matrix and $R$ have diagonal sum zero. Also $p\ge p_X\ge-t/3>-1/3$.
+
+If $\lambda=p$, a pure attaining tail suffices. If $\lambda>p$, the supremum in (211.3) supplies some finite renewal rate $\eta>p$. Put
+
+$$
+M_\eta=\left\lfloor\frac{D_+}{\eta-p}\right\rfloor.
+\tag{211.4}
+$$
+
+Every longer renewal has mean at most $p+D_+/m<\eta$. There are finitely many words of length at most $M_\eta$, and their native matrix products have gains in $K$. Their maximum mean attains $\lambda$ and belongs to $K$. This proves membership and periodic attainment without claiming that the equality branch is effectively recognizable. Given an incumbent, (211.4) is a terminating exact algorithm. It changes no edge gain or duration.
+
+For the lower predicate put $h=2z$. If $h\le p$, answer yes. If $h>p$ and $D\le0$, answer no. Otherwise enumerate literal complete renewals of pair length at most
+
+$$
+M_h=\left\lfloor\frac{D}{h-p}\right\rfloor.
+\tag{211.5}
+$$
+
+Answer yes precisely when one has $G\ge mh$. Equality at the floor is retained. If none does, the finitely many retained means are strictly below $h$, and every longer renewal has mean at most $p+D/(M_h+1)<h$. Together with $p<h$ these give a uniform strict upper bound, so the answer is no even when a supremum is considered. Equivalently, a candidate ending in $Y_i^-$ must satisfy the stronger positive weighted budget
+
+$$
+n_X(h-p_X)+\sum_j n_j(h+b_j/3)\le D_i-(h-p).
+\tag{211.6}
+$$
+
+All quantities in this finite test admit exact field comparison. Bisection of the rational physical interval $[\lfloor p/2\rfloor,0]$, using this predicate, gives the stated real approximations. Approximation and membership alone do not produce a terminating exact coefficient-output procedure.
+
+For the standard finite cases, count positive-price nonreset letters and use $J=\lfloor D/c\rfloor$ when $D>0$, with $c$ the least counted positive price. In the first case leave X uncounted and use Lemma 208.1 for each finite seed list. In the second case count X: the uncounted Y-plus labels all have $b_i=-3p$ and $a_i\ge1/3$. Their least excess dominates the others entrywise on the native matrices, and its iterates reach the cap after finitely many steps. In the third case this same elimination leaves X and one Y-plus with $a_i\ge d$, whose closure from every finite seed set is finite by Theorem 208.2. Successively close each counter level under the uncounted letters and retain every Y-minus return to $(0,C)$. Inequality (211.2) bounds every omitted renewal by $p$; the graph's maximum mean and $p$ give the exact value. If $D\le0$, (211.2) directly gives $\lambda=p$.
+
+For the new tie case, $`a_*\ge1/3`$ by (210.1). From $C$, $`N=\lceil(1-a_*)/b_*\rceil`$ repetitions of the least-excess free plus reach $`(0,1,1-a_*)`$ with gain $Np$. Following them by $Y_i^-$ gives centered renewal excess
+
+$$
+\gamma_i-p=\min\left(D_i,\frac{1+2b_i+b_*}{3}-a_*\right),\qquad
+\gamma_i=(1-b_i)/3-\max(a_*-b_i,a_i).
+\tag{211.7}
+$$
+
+Choose $D_i>0$. Necessarily $`b_i>b_*`$: all $`b_i\ge b_*`$, while equality would make $c_i=0$, $a_i\ge1/3$ and $D_i\le0$. Hence at the closed boundary $`a_*\le1/3+b_*`$ the second argument in (211.7) is at least $`2(b_i-b_*)/3>0`$. The actual renewal rate $\eta=(Np+\gamma_i)/(N+1)$ exceeds $p$ and triggers (211.4). Enumerating renewals semidecides strict excess in every other case; termination when no strict excess exists has not been proved.
+
+Finally Lemmas 206.1–206.2 transfer these pair statements to the literal original game. Each charged preparation-return is dominated entrywise by $LL$, and a last unmatched preparation by $L$, at the same duration; fee $10$ works label by label. This equates optimized horizons, not each discarded word's score. The loop reduction gives $V=\max(\lambda/2,-1)=\lambda/2$. From Alice $B$ take its forced initial $R$; from singular Bob starts process the literal first pair or $L$. The entries $L$ or $RL$ give a common finite constant row for the lower tail, and bounded row comparison transfers a pure eigenperiod or one Y-minus reaches $C$ for a renewal period. A final unmatched critical edge has the same minimum after its hypothetical return. Free terminals permit every partial final period. These bounded initial, odd-horizon and final corrections establish $H_n=nV+O(1)$ at every physical horizon, uniformly over the finitely many start conventions. $\square$
+

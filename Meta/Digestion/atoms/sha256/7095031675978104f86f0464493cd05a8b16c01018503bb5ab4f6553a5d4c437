@@ -1,0 +1,39 @@
+**Proposition 211.3 (A 17-pair optimizer throughout the exceptional strip).** Take
+
+$$
+t=\frac{\sqrt2}{2},\quad r=\frac1{10},\quad
+p_X=p=\frac{65\sqrt2-93}{510},\quad b_*=-3p,
+\quad b_1=\frac9{10},\quad a_1=0.
+\tag{211.8}
+$$
+
+For every real $`1/3\le a_*<d=t-r`$ the resulting 15-letter original game, with two Y labels on the same orientation, satisfies
+
+$$
+V=\frac{1040\sqrt2-1471}{17340},\qquad
+P=(Y_*^+R)^{16}Y_1^-R,\qquad |P|=34.
+\tag{211.9}
+$$
+
+After a finite entry, the actual tail $P^\infty$ attains this value from every prescribed/free start, with the horizon conclusion of Theorem 211.2.
+
+Proof. At $`a_*=1/3`$, the complete native X boundary graph has 19 vertices and 38 arcs. An exact feasible potential bounds its mean by the displayed $p$; the 17-pair X word with signs $+--+--+---+--+---$ returns $(0,0,1)$ to itself with gain $17p$. Formula (210.1) gives $`p_*=-b_*/3=p`$ and $p_1=-1/15<p$. The fixture is therefore in the simultaneous tie with $D>0$. Exact comparison gives
+
+$$
+15b_*<1/10<16b_*<1-d,
+\qquad \eta:=\frac{16p+1/30}{17}=\frac{1040\sqrt2-1471}{8670}>p.
+\tag{211.10}
+$$
+
+From $C$, the sixteen free pluses give $`(0,1,16b_*)`$ with gain $16p$; $Y_1^-$ then gains $1/30$ and returns $C$. Moreover $D=1/30-p=17(\eta-p)$, so (211.4) retains exactly lengths at most 17. Renewals ending in $`Y_*^-`$ have $`D_*=0`$ and cannot beat $p$; a renewal containing $Y_1^+$ loses to $p$ because $c_1=p+3/10>D$. It remains to retain $`X_+,X_-,Y_*^+`$ through nonreset level 16 and $Y_1^-$ back to $C$.
+
+The exact physical-matrix replay constructs all these levels, with sizes
+
+$$
+1,3,8,15,25,37,54,75,99,130,165,208,263,325,397,485,583.
+$$
+
+For a normalized row $S$ at level $j$, let $F_j(S)$ be the largest native prefix gain, starting with $F_0(C)=0$. Taking actual matrix successors defines $F_{j+1}(S')=\max(F_j(S)+g_e(S))$. The replay verifies $F_j(S)+g_{Y_1^-}(S)\le(j+1)\eta$ at every state. Thus $\phi(j,S)=F_j(S)-j\eta$ satisfies $g_e+\phi(u)-\phi(v)\le\eta$ on all 9,743 arcs of this 2,873-vertex graph, with equality on the attaining cycle. The full physical product additionally satisfies $T_P(C)=C+17\eta\mathbf1$, including all nine Bob endpoint inequalities. These finite certificates and the analytic cutoff prove the universal upper and lower bounds.
+
+Increasing $`a_*`$ decreases the native Y-star matrices entrywise, so the optimum cannot increase. The same attaining word and row identity persist whenever $`a_*\le1-16b_*`$. Since $`d<1-16b_*`$, this proves the whole stated strip, including represented field inputs. There are six critical edges, seven preparations, $R$ and $L$, and the replay checks every preparation domination and singular/free initial row. $\square$
+
