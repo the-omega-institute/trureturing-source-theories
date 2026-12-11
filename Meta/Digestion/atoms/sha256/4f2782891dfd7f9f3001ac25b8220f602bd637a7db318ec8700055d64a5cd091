@@ -1,0 +1,16 @@
+**Lemma 119.1 (Count leverage at every ridge).** For any set $S$ of admissible counts in a fixed sector, $D_S=\sum_{n\in S}u_nv_n^*$ satisfies, for EVERY $t>0$,
+
+$$
+ W_{z,t}(L_0D_SL_1)\le W_{z,t}(D_S)
+ \le |S|\sum_{n\in S}\min(a_n,b_n).
+ \tag{119.5}
+$$
+
+*Proof.* Since $A=\sum_nu_nu_n^*\succeq u_nu_n^*$, conjugation by $(A+tI)^{-1/2}$ gives squared leverage at most one; the inverse norm gives at most $a_n/t$. The analogous right leverage is at most $\min(1,b_n/t)$. Triangle inequality and Cauchy–Schwarz bound the squared norm of the rank-one sum by $|S|$ times the sum of squared rank-one norms. Finally
+
+$$
+ t\min(1,a/t)\min(1,b/t)\le\min(a,b).
+$$
+
+Each spectral cut commutes with its own resolvent and contracts Frobenius norm. No positivity of a filtered angular kernel is used. $\square$
+

@@ -1,0 +1,49 @@
+**Corollary 119.3 (Equivalent upper-rate targets with an all-ridge remainder).** For every $t>0$,
+
+$$
+ \begin{gathered}
+ Q_{\rm tail}(t)\le K_T,\qquad Q_B(t)\le R_T,\\
+ |\sqrt{Q_G(t)}-\sqrt{Q_<(t)}|\le\sqrt{K_T}+\sqrt{R_T},\\
+ Q_G(t)\le3Q_<(t)+3K_T+3R_T,\qquad
+ Q_<(t)\le3Q_G(t)+3K_T+3R_T.
+ \end{gathered}
+ \tag{119.10}
+$$
+
+On EACH specified legal even-$T$ supply sequence with $B=o(T)$, $R_T=o(e^{-ET})$, and hence
+
+$$
+ \sup_{t>0}Q_G(t)\le e^{-ET+o(T)}
+ \quad\Longleftrightarrow\quad
+ \sup_{t>0}Q_<(t)\le e^{-ET+o(T)}.
+ \tag{119.11}
+$$
+
+The equivalence also holds with both suprema over the original interval $p\le t\le1$. There is one remainder uniform in the common ridge on the specified sequence; no universal remainder over all sparse sequences is claimed. Sectorwise versions hold with the same conservative total budgets.
+
+*Proof.* The tail estimate is Theorem 119.2. The direct-sum bound (100.18), contracted to the closed/global-even sectors, actual even orientation and original central labels, gives
+
+$$
+ \sum_z\|D_{B,z}\|_F^2\le c_\times^{-2B}e^{-ET-2N\Delta}.
+$$
+
+For eigenvalues in the true cuts, $\lambda,\mu>p$, and EVERY $t>0$,
+
+$$
+ \frac{t}{(\lambda+t)(\mu+t)}\le\frac{t}{(p+t)^2}\le\frac1{4p},
+ \qquad (p+t)^2-4pt=(p-t)^2\ge0.
+$$
+
+This proves $Q_B\le R_T$, with no additional endpoint factor: (100.18) already sums the physical sectors. The weighted direct-sum Hilbert norm gives (119.10), including both directions and the mixed-source terms. Finally $T/7-B\le N\le T/7$ and Bernoulli curvature gives the exact margin
+
+$$
+ \frac{2\Delta}{7}\ge\frac{(p_\times-1/100)^2}{7p_\times(1-p_\times)}
+ =\frac{86129515937358619480152030724081}{25956763263048367845010123431415808}
+ >0.00331819>\frac{158}{3110321}\ge E.
+ \tag{119.12}
+$$
+
+For the curvature bound, $D_{\rm Bern}(x\Vert p_\times)$ has second derivative $1/[x(1-x)]\ge1/[p_\times(1-p_\times)]$ on $1/100\le x\le p_\times<1/2$. Thus $\log R_T\le-(2\Delta/7)T+O(B)$, proving the negligible bad remainder. Since $K_T=e^{-ET+o(T)}$, the two finite inequalities prove (119.11). $\square$
+
+The boundary count tail has only a polynomial-times-$e^{-ET}$ bound. Thus (119.11) asserts neither equality of exact exponents or leading coefficients, a lower bound, nor little-o equivalence of the energies. A fixed cutoff $J\ge E+\eta$, $\eta>0$, instead gives $(T+1)^{18}e^{-(E+\eta)T}=o(e^{-ET})$ for THAT tail and changes the retained set.
+

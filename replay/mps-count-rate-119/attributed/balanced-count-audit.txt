@@ -1,0 +1,313 @@
+Independent mathematical audit, 12 December 2026
+
+Verdict: APPROVE the stated balanced-flow identity and the one-block,
+globally even, UNFILTERED count-row barrier. This is a source-derived
+classical count statement. It establishes no lower bound for the actual
+Fourier/spectral-filtered Wiener source, and no new asymptotic resolution
+of the original MPS testing problem. The broad count/Chernoff obstruction
+and most proof ingredients are already present in pinned Theory.
+
+Audited input:
+  ../mps-balanced-count-rate-obstruction.txt, lines 1-20
+  SHA-256 ea6bc26de238c094368ae6f19ad4aa06709a7e6b1991ae61ed92f9859a8813ba
+Definitions also read:
+  ../mps-physical-count-rate-filter.txt
+  SHA-256 9aa70d099f694a20732ab65324cd17f9c557f39b684f6597fae38861fdf10d88
+The companion filter's full operator theorem is not itself the subject
+of this verdict; its definitions of I0,I1 and count rows are used here.
+
+Read-only Theory checkout:
+  /Users/macstudio/omega/trureturing-source-theories
+  Requested pin and initial HEAD: 9a721fa6bf18f55b528bf1927644cd4c5650b30b
+Source paths below are relative to docs/develop/theory/:
+  STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md
+    SHA-256 b12ee8e95bb276fce600b453f83b969bd26cba49f227ff32440dc4d0eaea67d9
+  STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_I.md
+    SHA-256 76e3a6dbb3b46133c8eb25fc9a849a78c541cbe96c16915f0e7fb0af0602fd5d
+  STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_II.md
+    SHA-256 d18b08e0d4596ad3118bed3323b1394d7376829f42a4bd3dda5397284dbd9228
+During final readback, the shared checkout had advanced externally to
+54c867f2c750996f34b751b073f30c39212cb8a3, with clean Git status. I made
+no checkout mutation. Exact local git-show reads at the REQUESTED pin
+confirmed that all three audited volume blobs equal the bytes read
+and hashed above. The verdict is therefore pinned to the requested
+9a721fa6... source bytes despite that concurrent checkout advance.
+
+1. Actual model and physical convention
+
+I checked the literal chart (116.1), not an abstract positive-feature
+replacement. For i,j in {0,1,2}, the transition j -> i is
+
+ q_{delta,sigma,ij}(theta) = (74+3*1_{i=j})/225
+   + sigma*(1-delta)/225*sin(2*pi*(i-j)/3)
+   + (1+delta)/225*cos(theta+2*pi*(i+j)/3).
+
+Both column and row sums are one. Every entry is in
+[8/25,79/225]. The two null orientations have Haar mass 1/2 each;
+at delta=1 the duplicate alternative labels merge to mass one.
+The angular measure in this chart is dtheta/(2*pi).
+The null skew part is nonzero and the alternative is symmetric, so no
+cross pair Q,N is equal. Compactness and positivity give an attaining
+pair for E = min_{Q,N}[-2 log rho(sqrt(Q*N))] > 0.
+The same chart gives q_{0,-}=q_{0,+}^T and q_1=q_1^T;
+rooted word reversal preserves the closed/even support and realizes
+the stated orientation reduction Z=(X+RX)/2.
+The pinned bracket 2/49375 <= E <= 158/3110321 concerns precisely
+these matrices. The proof below uses this definition of E, not either
+bracket endpoint and not the exponent of an arbitrary sample pair.
+
+For B=1, the physical count feature is
+  3^(-1/2)*sqrt(N_v(n))*product_e q_e(theta)^(n_e/2).
+Its stationary factor remains 1/sqrt(3). The auxiliary Doob stationary
+law below is not substituted for the physical initial preparation.
+
+2. Perron convention and the fixed-pair variational identity
+
+Put H_t = (Q_ij^t N_ij^(1-t)). Choose positive vectors with
+  l^T H_t = rho l^T, H_t r = rho r, l^T r = 1.
+Then
+  P_t(i|j) = l_i H_t,ij/(rho l_j)
+has column sums one. Its stationary probability is pi_i=l_i*r_i,
+and its stationary edge flow is
+  tau_t,ij = P_t(i|j) pi_j = l_i H_t,ij r_j/rho.
+This checks both sides of the Perron convention explicitly. Using r
+in place of l in this particular column formula would be incorrect.
+
+For every balanced probability flow tau,
+  t D_Q(tau)+(1-t) D_N(tau)
+    = D_{P_t}(tau) - log rho(H_t).
+Indeed log(P_t,ij/H_t,ij)=log l_i-log l_j-log rho; its first two
+terms sum to zero against tau by balance. The relative entropies are
+between probability arrays tau_ij and tau_j P_ij. Zero columns have
+their continuous interpretation. Nonnegativity therefore gives
+  max(D_Q(tau),D_N(tau)) >= max_t[-log rho(H_t)].
+
+For Q != N, column Cauchy-Schwarz makes the sums of H_{1/2} at most
+one, with a strict deficit in at least one column. Its positive right
+Perron vector then gives rho(H_{1/2})<1. At t=0,1 the root is one.
+Every maximizing tilt t_* is thus interior and has psi'(t_*)=0,
+where psi=log rho. Simplicity of the positive Perron root gives
+  psi'(t) = sum_ij tau_t,ij log(Q_ij/N_ij).
+Consequently D_Q(tau_*)-D_N(tau_*)=-psi'(t_*)=0, while their
+tilted average is -psi(t_*). Both rates equal C(Q,N).
+For Q=N its stationary flow attains zero. This proves
+  min_{tau balanced} max(D_Q(tau),D_N(tau)) = C(Q,N).
+
+3. Two frame families and strictness at the actual E
+
+For each fixed tau, the independent compact choices of Q,N imply
+  max(min_Q D_Q(tau),min_N D_N(tau))
+     = min_{Q,N} max(D_Q(tau),D_N(tau)).
+This is separation of two independent minima, not an unjustified
+minimax interchange involving the tilt. Taking the minimum over tau
+and then the fixed-pair result proves the first displayed identity
+of the input. Continuity follows from
+  D_Q(tau)=-H(tau)-sum_ij tau_ij log Q_ij
+and the uniform positive band. All minima are attained.
+
+For completeness, if S_L(t)=1^T H_t^L 1, each summand is the
+exponential of an affine function of t. Holder gives log-convexity
+of S_L; L^(-1) log S_L converges to log rho(H_t). Thus psi is convex
+and g=-psi is concave. With g(0)=g(1)=0 and g(t_*)=C>0, the chord
+from t_* to the appropriate endpoint gives
+  2 g(1/2) >= C/max(t_*,1-t_*) > C.
+
+Take a pair (Q_E,N_E) attaining the QUANTUM pair minimum E. The
+left side is then exactly E, so
+  C_min := min_{Q,N} C(Q,N) <= C(Q_E,N_E) < E.
+The corresponding positive stationary flow has both family costs
+below E. This argument neither assumes that an E-minimizing pair
+also minimizes C nor identifies those two pairs.
+
+A useful consistency check is obtained at the half tilt:
+  D_Q(tau)+D_N(tau) >= -2 log rho(H_{1/2}) >= E.
+Minimizing independently over Q,N gives I0(tau)+I1(tau)>=E.
+In particular E/2 <= C_min < E. This is fully consistent with
+the known coherent-source exponent.
+
+4. Native globally even counts and prescribed closed endpoints
+
+The balanced affine constraints have rational coefficients. Any
+strictly positive stationary tau_* can therefore be approached by
+strictly positive rational balanced tau^(m). If d_m is a common
+denominator, choose T_m=2 k_m d_m with k_m -> infinity, and set
+n^(m)=T_m tau^(m). Every entry is a positive even integer; exits
+equal entrances at every vertex. The support is the actual complete
+three-state graph, hence connected. An Euler circuit exists and
+can be rooted at any prescribed v. Thus the same count arrays are
+legal at all three closed endpoints, each at its own actual path
+coordinates, with supply (T_m) and exactly one stationary block.
+
+This is the original aggregate parity n_ij=0 mod 2 for every directed
+edge, not merely even total length. No internal boundary, separate
+parity reset or additional frame draw is introduced. Continuity of
+I0,I1 keeps their maximum strictly below E for all sufficiently
+large m. The asserted construction is a growing sequence of lengths;
+the input does not need an assertion for every prescribed length or
+arbitrary multisupply endpoints.
+
+5. Exact outgoing-queue lower bound
+
+Let n_j=sum_i n_ij and
+  M(n)=product_j n_j! / product_ij n_ij!.
+Every rooted physical vertex word determines its ordered destination
+queue at each origin, so N_v(n)<=M(n). Among these distinct-symbol
+queues, fixing the last entry at w != v to be v leaves exactly the
+fraction n_vw/n_w of that queue's choices. Thus the constrained
+assignments number exactly
+  kappa_v(n) M(n),  kappa_v(n)=product_{w != v} n_vw/n_w.
+
+Follow these queues from v until a queue is exhausted. Balance makes
+the stopping vertex v. The used walk is then closed, so the unused
+graph is balanced. If some w != v has an unused exit, its last queued
+edge w -> v remains unused. But v has no unused exits and would have
+an unused entrance, contradicting residual balance. There can be no
+unused edge. The entire queues are recovered from the resulting
+length-T rooted word; no cyclic-word quotient or labeled-edge
+factorial is being used. Therefore the exact valid lower is
+  kappa_v(n) M(n) <= N_v(n) <= M(n).
+It is a lower bound, not an asserted exact formula for N_v(n).
+
+On the constructed positive-flow sequence, kappa_v is bounded below
+by a positive constant. Ordinary multinomial type bounds give
+  exp(T H(tau))/(T+1)^9 <= M(n) <= exp(T H(tau)).
+Hence the entropy exponent of the actual rooted words is H(tau),
+with at most a polynomial loss. This confirms the input's queue
+argument without silently replacing physical paths by all words.
+
+6. Unfiltered physical Haar row masses, including the even orientation
+
+Write F_sigma(theta)=product_e q_{0,sigma,e}(theta)^(n_e/2)
+and G(theta)=product_e q_{1,e}(theta)^(n_e/2). For the RAW even null
+orientation synthesis Z=(X+RX)/2 and alternative Y, the row masses
+are exactly
+  a_n = (N_v(n)/3) integral ((F_+ + F_-)/2)^2 dtheta/(2*pi),
+  b_n = (N_v(n)/3) integral G^2 dtheta/(2*pi).
+These are before central/extreme Fourier deletion and class spectral
+cuts. All real-angle features are positive. Thus the null integrand
+is at least F_sigma^2/4 for either original orientation, and is at
+most (F_+^2+F_-^2)/2. The amplitude factor 1/2 becomes 1/4 for
+the squared mass; this costs a constant, not an exponent.
+
+In the literal chart, |q'|<=2/225 and q>=8/25, so
+|partial_theta log q|<=1/36. On an arc of radius 1/T around any
+maximizing angle, product_e q_e^n_e loses at most exp(-1/36).
+Its probability Haar measure is 1/(pi T). Since
+  max_{sigma,theta} product_e q_{0,sigma,e}^n_e
+       = exp[-T(H(tau)+I0(tau))]
+and the analogous alternative formula uses I1, the previous exact
+count bounds give, explicitly,
+  kappa_v exp(-1/36) exp(-T I0(tau))
+      /[12*pi*T*(T+1)^9] <= a_n <= exp(-T I0(tau))/3,
+  kappa_v exp(-1/36) exp(-T I1(tau))
+      /[ 3*pi*T*(T+1)^9] <= b_n <= exp(-T I1(tau))/3.
+
+This proves the required unfiltered Haar norm lower bounds and their
+matching exponential upper bounds, with the original stationary and
+orientation weights. In particular min(a_n,b_n) has limiting exponent
+max(I0(tau_*),I1(tau_*)) along the E-pair construction, strictly below
+E. To attain exactly C_min use instead a C-minimizing frame pair and
+its stationary optimizing flow: both family costs are at most C_min,
+and the variational lower bound forces their maximum to be C_min.
+Rational/even approximation then gives that exact limiting exponent.
+These two choices of pair should be kept distinct when reading the
+input's phrase "classical Chernoff order."
+
+7. What the count barrier does and does not say
+
+Here "raw count overlap" means min(a_n,b_n), or the sum of such
+minima over count classes. It is not a Hilbert-Schmidt source norm.
+For u_n=Z^* e_n, v_n=Y^* e_n, the individual source term is
+u_n v_n^*, whose squared Frobenius norm is a_n b_n, not min(a_n,b_n).
+The inequality I0+I1>=E above already explains why a large raw
+minimum need not contradict the coherent unweighted source bound.
+
+Moreover D=sum_n u_n v_n^* contains interactions between count
+terms; the original central Fourier deletions and the two actual
+class spectral projections can suppress the relevant rows. A lower
+bound before these contractions gives no lower bound afterwards.
+No commutation between count and informative-pattern projections,
+or positivity after localization, is available here. The result
+therefore obstructs a proof that discards all residual counts using
+only the scalar costs I0,I1; it does not obstruct a proof using their
+actual Fourier/spectral geometry. It supplies no harmful weighted
+physical mode, no growing-clock low/low source lower bound, no
+failure of the full-band upper target, and no minimax exponent claim
+for the original unpinched MPS.
+
+8. Novelty relative to the specified pin
+
+Base §24 (line 1220, especially Proposition 24.3) already identifies
+the complete-edge/count Chernoff exponent and a quantitative strict
+loss against the physical pair benchmark. Its actual-band constant
+3900625/6219852 is stronger information than merely C<E.
+
+Base §53 (line 3966) already proves the ordered-exit-list injection,
+last-exit in-arborescence lower bound, polynomial type multiplicity,
+and approximation of every balanced flow at prescribed endpoints.
+The present direct-to-root construction is its star-tree special case
+with a uniformly positive fraction for interior flows. Base §54
+(line 4049) already uses a radius-1/T physical Haar arc to obtain the
+same kind of exponent-preserving lower bound.
+
+Base §§63-64 (lines 4787 and 4867) already use the same balanced-flow
+relative entropies, the Perron-potential cancellation, an interior
+Chernoff optimizer, and equal stationary tilted rates C. Thus the
+fixed-pair variational proof and classical obstruction are not new
+scientific discoveries relative to this pin. The two-family minimum
+and the explicit globally even unfiltered row formulation are useful
+corollaries/repackaging of those ingredients; I did not find that
+combined displayed identity stated verbatim in these three volumes.
+No exhaustive literature-priority conclusion is justified by this
+scoped repository comparison.
+
+Continuation I §89 was read through its remaining Schur energy:
+(89.31)-(89.33), including both same-class feedback terms in r_M.
+The outer residual and union-of-sublinear-strips bounds do not settle
+the middle/middle energy. The count result does not estimate r_M or
+its Schur inverse and does not improve that open boundary.
+
+The §90 transfer statements were checked explicitly: (90.18),
+(90.21)-(90.28), Theorem 90.3 (line 3725), and the §90.9 comparison
+(90.42)-(90.43). They transfer the FULL weighted ridge for a genuine
+64-outcome parity measurement, initially comparing K_p^Pi to K_64p,
+and then preserve the target upper exponent after the stated rank
+correction. They do not transfer a raw count-row lower bound to the
+unmeasured weighted source. A single even mask and a full count
+measurement must not be substituted for that full theorem.
+Section 90.9 explicitly retains the cross-class synthesis geometry
+as the missing issue, which agrees with the candidate's final caveat.
+
+Continuation I Theorem 91.2 (line 4088) additionally gives the smaller
+composite exponent for an ENLARGED onsite-phase family. That model
+extension is not being made here. Continuation II §§116-117 retain
+their actual finite-clock and conditional large-T scope: the finite
+good low/low source and signed-kernel certificate do not become a
+growing-clock asymptotic theorem from this raw count construction.
+
+Nonblocking wording suggestions: call F the balanced-flow polytope
+rather than a simplex; define "raw count overlap" as min(a_n,b_n);
+credit §§24,53-54,63-64,89-90 explicitly; and distinguish the
+E-minimizing pair from a C-minimizing pair. No repair to the stated
+mathematical proof is required under the scope specified above.
+
+9. Verification and delivery boundary
+
+The proof above is an independent re-derivation from the input and
+the pinned literal model. check.py/checks.json contain only lightweight
+corroboration: three actual-chart frame pairs (both null orientations),
+the column Doob normalization, flow balance, an independently selected
+balanced-flow KL identity, pressure finite differences, and equal
+tilted rates; plus six exact integer word-DP comparisons at T=18,20
+and all three roots. For all nine counts equal to two, each root has
+N_v=243000, queue product=729000 and reserved-queue lower=81000.
+Numerical samples are double precision and are not global optimization
+or a proof of the true E. The general proof supplies the verdict.
+
+No builds, large-clock replay, Pro call, delegation, network mutation
+or checkout edit was performed. No worktree or download was created.
+The persistent audit/check artifacts are intentionally retained in
+the authorized audit directory, with runner result/sentinel in the
+explicitly authorized attempt directory. No scratch cache or pending
+background computation remains. This is ordinary mathematical review,
+not Lean/kernel verification or official acceptance.

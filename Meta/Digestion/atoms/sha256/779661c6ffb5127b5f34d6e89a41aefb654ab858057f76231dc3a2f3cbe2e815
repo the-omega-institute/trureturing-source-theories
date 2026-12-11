@@ -1,0 +1,14 @@
+### 119.3. Quantitative subtraction of the actual bad source
+
+Use precisely §100.6's original seven-edge witness patterns, cutoff $1/100$, and $N=\sum_b\lfloor\ell_b/7\rfloor$. Define
+
+$$
+ c_\times=13814/13819,\quad
+ p_\times=3098986675611904/77883695068359375,\quad
+ \Delta=D_{\rm Bern}(1/100\Vert p_\times),\quad
+ R_T=\tfrac14c_\times^{-2B}e^{-2N\Delta},\quad K_T=(T+1)^{18}e^{-ET}.
+ \tag{119.9}
+$$
+
+Let $P_B,P_G$ be the actual bad/good physical pattern projections, $D_B=Z^*P_BY$, $D_G=Z^*P_GY$. Partition the TOTAL source first: $D=D_<+D_{\rm tail}$, where $D_<$ retains every admissible count with $J(n/T)<E$ and $D_{\rm tail}$ retains $J(n/T)\ge E$. In particular $D_G=D_<+D_{\rm tail}-D_B$. No count/pattern commutation or identity with $Z^*P_GP_<Y$ is asserted. Write $Q_X(t)=\sum_z W_{z,t}(L_{0,z}D_{X,z}L_{1,z})$.
+
