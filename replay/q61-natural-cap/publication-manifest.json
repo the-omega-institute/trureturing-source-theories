@@ -1,0 +1,100 @@
+{
+  "publication_base": "2b689aa92caf58d941b09ddddc24faf96f330b46",
+  "research_and_audit_pin": "18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5",
+  "preserved_verbatim": [
+    {
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-unrestricted/proof.txt",
+      "path": "replay/q61-natural-cap/proof.txt",
+      "bytes": 27104,
+      "sha256": "e19b32248c0813391f7e38edeaf43038572ee71c697a96b365edbdbefd60a446"
+    },
+    {
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-unrestricted/replay.py",
+      "path": "replay/q61-natural-cap/replay.py",
+      "bytes": 12721,
+      "sha256": "189ca8839ef7fcac9cb83b5319b602951c5588aaa9aa3476b08e4c14e7f981a2"
+    },
+    {
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-unrestricted/replay-output.json",
+      "path": "replay/q61-natural-cap/replay-output.json",
+      "bytes": 16668,
+      "sha256": "268867b0c626d821e8914e9b33c18bfaf70095bdedc14b52accac8e9b614ab34"
+    },
+    {
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-unrestricted/source-context.txt",
+      "path": "replay/q61-natural-cap/source-context.txt",
+      "bytes": 43609,
+      "sha256": "1c866c7d9f345094e1c08a77520206d927c63c523d8a882c27c908b253d34006"
+    },
+    {
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-unrestricted/provenance.json",
+      "path": "replay/q61-natural-cap/provenance.json",
+      "bytes": 2513,
+      "sha256": "d32eae88950cb971ba2921fcb33674b30993d2ac9bdc3648ba135d2f3b148d49"
+    },
+    {
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-unrestricted/literature-receipt.json",
+      "path": "replay/q61-natural-cap/literature-receipt.json",
+      "bytes": 483,
+      "sha256": "c6dda47cf6636bfb620e3c187f02f2c0b9830ebec1e441856cbd45864f5a4181"
+    },
+    {
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-cap-audit/audit.txt",
+      "path": "replay/q61-natural-cap/audit.txt",
+      "bytes": 16754,
+      "sha256": "c7c914f91b78d058c5159582695ca6fa4390d1d80667c577395686b20bec679a"
+    },
+    {
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-cap-audit/independent_check.py",
+      "path": "replay/q61-natural-cap/independent_check.py",
+      "bytes": 15097,
+      "sha256": "a2d08a715fb6a2cb055aa50df79420c572b5158b947ce1ed34e6179dfab1d90a"
+    },
+    {
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-cap-audit/independent-result.json",
+      "path": "replay/q61-natural-cap/independent-result.json",
+      "bytes": 8799,
+      "sha256": "239bc5036e364cb44c9504ee0626d9e98ad25ebd16623bfb577c637ce45ec91f"
+    },
+    {
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-cap-audit/author-replay-rerun.json",
+      "path": "replay/q61-natural-cap/author-replay-rerun.json",
+      "bytes": 16668,
+      "sha256": "268867b0c626d821e8914e9b33c18bfaf70095bdedc14b52accac8e9b614ab34"
+    },
+    {
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-cap-audit/pinned-source-check.json",
+      "path": "replay/q61-natural-cap/pinned-source-check.json",
+      "bytes": 51233,
+      "sha256": "7976ea124fc48b44769842fb8398ae47ab0842079bb71c26fc20bedb56a2030c"
+    },
+    {
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-cap-audit/external-check.json",
+      "path": "replay/q61-natural-cap/external-check.json",
+      "bytes": 10072,
+      "sha256": "3488fd660a401797e6ef2fdfb009b0008144245fe5a7d7fa1389834b85876c96"
+    },
+    {
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-cap-audit/assignment-cap-clarification.json",
+      "path": "replay/q61-natural-cap/assignment-cap-clarification.json",
+      "bytes": 764,
+      "sha256": "3421a7e44a1af420a6e64c441bb55d3c54d42810582d5ee2a9dd819c93d052aa"
+    },
+    {
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-cap-audit/input-manifest.json",
+      "path": "replay/q61-natural-cap/input-manifest.json",
+      "bytes": 3139,
+      "sha256": "d3723526f1d411a05b3068a94594817c4f97628afcb2b00117af995a705fda1c"
+    }
+  ],
+  "claim_scope": "literal eleven-edge all-finite-real-toll natural designated-diagonal-cap comparison, with exact represented Q(sqrt(2)) decision",
+  "qualification": "audit assignment-cap clarification governs terminology; no arbitrary negative-threshold or exact negative-value claim",
+  "main_lean_reference": {
+    "pr": 43281,
+    "merge": "338f2bbc502a672036225eb6ee3ff513f7b68b87",
+    "only": "section 213 same-clock witness",
+    "all_toll_coverage": false
+  },
+  "attribution": "Meyerovitch and Young original game/question; q61-unrestricted Codex research author; separate context-informed ordinary audit; publication rendering only",
+  "license": "existing licenses unchanged; repository additions Apache-2.0"
+}
