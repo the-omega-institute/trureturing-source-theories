@@ -1,0 +1,43 @@
+{
+  "theory_pin": "013b719c03379627d4afb6152c666f40ed6ed67f",
+  "authorship": "Research author proof; independent Codex mathematical audit; publication conversion preserves their scope.",
+  "artifacts": [
+    {
+      "path": "author/proof.txt",
+      "sha256": "a72b0bfb265cdd27f366012ae86650c8d967120f864e8b608fdacff86cee8af9",
+      "byte_preserved": true
+    },
+    {
+      "path": "author/replay.py",
+      "sha256": "beaedc430d5efd06c5cd45c52ed056024fee1bb94657a4f8b13cacf2c3dd279d",
+      "byte_preserved": true
+    },
+    {
+      "path": "author/sources.json",
+      "sha256": "9888164c17c49e4e91e796c5f751a176f80b4df155b46c56ed3e8e07d9ed4753",
+      "byte_preserved": true
+    },
+    {
+      "path": "author/verification.json",
+      "sha256": "86cfed6c0eb3c5643a508164904f63382ae0957fd39b0e21b5ccdb06eaafd776",
+      "byte_preserved": true
+    },
+    {
+      "path": "audit.txt",
+      "sha256": "552baf2284e8b260a736f9515f4f3571f11cfd1b165d56c0845e5add8f966977",
+      "byte_preserved": true
+    },
+    {
+      "path": "independent-verification.json",
+      "sha256": "9b9a166517e7cbab9a19111a604be7a0db4d1a6b09b01d5a88933fae58405d0f",
+      "byte_preserved": true
+    },
+    {
+      "path": "source-pin.json",
+      "sha256": "d97489ecad21ec029acc29938423e1f37fa8038e391e094d9eba066e3c057fa1",
+      "byte_preserved": true
+    }
+  ],
+  "portable_replay": "Exact rational premise extraction; original author/replay.py retained unchanged.",
+  "status": "ordinary mathematical proof and finite checks; formalization outstanding"
+}

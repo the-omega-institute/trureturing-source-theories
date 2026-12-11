@@ -1,0 +1,68 @@
+## 20. Strict native component dominance for unknown labels
+
+Let $Q_+=I$, $Q_-=U$. In ordered component $(i,j)$ use native nonnegative
+$p,v$ and $d=Q_ip-Q_jv$, keeping each endpoint's own mass-dependent
+gain box. Under $\ell_0=\ell_1=\ell_2=0$, $|\ell_3|\le64c$, exact
+starred half-gap upper bounds are
+
+$$
+\begin{aligned}
+B_{++}(c)&=B(c),\\
+B_{+-}(c)&=\frac{100663296000000c+1339705814174699}{2009613929280000},\\
+B_{-+}(c)&=\frac{5959267123200c+53589755728487}{80377243353600},\\
+B_{--}(c)&=\frac{12079595520000c+251193671835197}{251201372520000}.
+\tag{20.1}
+\end{aligned}
+$$
+
+To verify each bound, subtract $A_1\ell_1+A_3\ell_3$ from the starred
+target with the following coefficient pairs:
+
+$$
+\begin{aligned}
+++,\,+-:&\quad (A_1,A_3)=
+\left(-\frac{12346654699}{100480696464},\frac{3276800}{2093347843}\right),\\
+-+:&\quad (A_1,A_3)=
+\left(\frac{50425692175}{100471554192},-\frac{4849664}{2093157379}\right),\\
+--:&\quad (A_1,A_3)=
+\left(-\frac{1146675197}{12560068626},\frac{3145728}{2093344771}\right).
+\tag{20.2}
+\end{aligned}
+$$
+
+The native spatial rows at the two endpoints are
+$X^*-A_1b_1^\top Q_i-A_3b_3^\top Q_i$ and
+$-X^*+A_1b_1^\top Q_j+A_3b_3^\top Q_j$, respectively, where here
+$X^*=(-3,0,1,2)$ is a row. Their slope coefficients are $-A_1,A_1$;
+offset and quadratic coefficients vanish. Each absolute support is
+its largest spatial coefficient plus $\epsilon$ times the positive
+part of its slope coefficient. These maxima are positive, so mass one
+attains them for all $m_0$. Add both supports and $64c|A_3|$, then
+divide by two to obtain (20.1). The compact replay performs these
+comparisons with rational arithmetic in each native chart.
+
+The plus bound is attained by (18.4). Subtracting every other bound
+and checking both ends of $I$ gives the uniform strict separation
+
+$$
+\min_{c\in I,\,(i,j)\ne(+,+)}[B(c)-B_{ij}(c)]
+=\frac{296936092763047939}{1402271603529017264960000}>0.
+\tag{20.3}
+$$
+
+This is also a finite-time assertion. At the exact four contact ages,
+the normalized nodes differ from cubic extrema by $O(T)$. Uniformly
+over compact physical endpoint pairs, the heat tail is $O(T^4)$.
+Cubic interpolation of a compatible contrast gives
+$\ell_0=O(T^3)$, $\ell_1=O(T^2)$, $\ell_2=O(T)$ and
+$|\ell_3|\le64c+O(T)$; the limiting leading-coefficient weights have
+absolute sum $32$. Applying (20.2) gives competing finite-data half-gap
+bounds $B_{ij}(c)+O(T)$. The plus component has exact value
+$B(c)+O(T)$, so (20.3) makes it the strict finite-time maximizer for
+small $T$. The finite-data compatible-target midpoint over the two
+actual native sets is Borel: compactness gives a closed feasible data
+set and semicontinuous extrema; extend arbitrarily off that set.
+Together with the within-plus whole-record pair, it proves the unknown
+equalities in (16.3). This argument uses neither a convex hull of the
+component union nor the plus affine estimator for both labels.
+
