@@ -1,0 +1,380 @@
+Independent review: no-log inverse-heat bound on the literal Kirchhoff ring
+11 December 2026
+Verdict: APPROVE. No mathematical repair is needed in the primary proof.
+
+The primary approved proof is heat-separated-oscillation/proof.txt. Its
+explicit constants L, R, D, L_chi, c_gamma and the constant in (7.1) are
+approved as written, with any fixed theta satisfying its stated cutoff
+conditions. The alternate heat-second-primitive/no-log.txt is also a valid
+asymptotic derivation when read with its proof.txt, including the full-space
+O(||F_n||) estimate. The alternate proof.txt alone proves the weaker bound
+with logarithms; it is not by itself a proof of the no-log conclusion.
+The alternate notes do not specify numerical or closed-form C constants,
+so their unspecified C's are approved only as uniform existence constants.
+
+This is one independent mathematical review in a separate reviewer context,
+not a claim of multi-reviewer consensus, kernel verification or official
+acceptance. I checked the inequalities rather than adopting prior verdicts.
+
+1. Source identity and actual common class
+
+Theory pin: 8b9e42838d2f5511ccfb5bfa266de8257502de63.
+The checkout initially had this HEAD and a clean status. The actual bytes
+of ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_II.md were
+compared with git show at the exact pin and agreed. Source SHA-256 hashes,
+byte lengths and section byte ranges are in input-identities.json here.
+The three newly reviewed proof hashes are:
+
+ primary: ad7eef5ae1139f1ecd05b9ef6abbc08f10d3d59e3e946fdec16e39bab79aea8d
+ alternate base: 320542ecb8baea9c9084385e650c3c4e5c0d1199a756765de581ee446d18cbd5
+ alternate no-log: 597593a80322a3f2bbb9afeeb91609b9b44b379e51617c67167d0f6a1fe795a3
+
+The exact source is Definition 79.1, Theorem 79.2 and Sections 80.1--80.5,
+in particular the source lines 1193, 1246, 1565, 1590, 1686, 1737 and 1817.
+It has two length-one arcs between v0 and v1, a length-sqrt(2) pendant
+from v0 and a length-one pendant from v1. Both leaves are Dirichlet. The
+known arc, other arc and designated pendant have zero potential. Only the
+potential on the last pendant changes from 1. Let P project onto the known
+arc in the direct sum of edge L2 spaces with arclength measure.
+
+The common form domain is precisely the edgewise H1 functions continuous
+at the junctions and zero at the leaves. For bounded real edge potentials
+the strong domain is precisely edgewise H2 with these traces and zero sum
+of derivatives into the incident edges. It is unchanged by the bounded
+multiplication W. No separate edge boundary conditions are substituted.
+There are no vertex masses, magnetic fields or changed derivative weights.
+Potential continuity is edgewise, not equality of potential traces from
+different incident edges. The baseline 1 on the varying pendant already
+has a different junction limit from the zero-potential arcs, as in Section
+80. Imposing graphwise continuity of potentials would change the problem.
+
+The unchanged arc and the SAME designated clean pendant have DD spectra
+pi^2 j^2 and pi^2 l^2/2. Equality would require l^2=2j^2 for positive
+integers. Thus both candidates remain in exactly Theorem 79.2's class;
+collisions involving the changed pendant are allowed. The accepted exact
+four-packet uniqueness theorem is retained with its original scope. This
+review is not a new proof of that earlier inverse uniqueness theorem.
+
+Put Ltot=3+sqrt(2), g=Ltot^(-2). Along a simple path from a Dirichlet leaf,
+|u(x)|^2 <= Ltot ||u'||^2, and integration over the graph gives
+||u||^2 <= Ltot^2 ||u'||^2. Nonnegative potentials give A,B >= g I. Hence
+the unmodified e^(-tA), e^(-tB) are binary effects, with no survival or
+heat-trace normalization. The common floor is independent of n and a.
+
+2. Exact perturbation, support and amplitude
+
+In the primary construction chi is the stated fixed smooth function with
+support K=[1/4,3/4] and plateau [3/8,5/8]. Put k=2 pi n and
+
+ m_n=||k^(-2)(chi sin(kx))''||_infinity,
+ F=G_{n,a}=a chi sin(kx)/(m_n k^2),  W=F''.
+
+For n>=4 the plateau contains a full oscillation, so m_n>=1. Expanding
+the second derivative gives the stated bound
+m_n<=1+||chi'||/pi+||chi''||/(4 pi^2). In particular m_n is a positive,
+deterministic, preseed normalization. Exactly ||W||_infinity=a, so for
+0<a<=1, 0<=1+W<=2 and the coefficient separation is exactly a. Also
+delta:=||F||_infinity<=a/(2 pi n)^2. This is an exact upper inequality,
+not a claim that the sup norm of F always attains that upper value.
+
+F, F' and W are zero off the fixed interior support and near both pendant
+endpoints. There is no junction or leaf distribution in W=F'', and both
+endpoint terms in two integrations by parts vanish exactly. In particular
+the zero zeroth and first moments of W follow from these endpoint traces.
+Its support is separated from the entire measured arc, including its
+junction, by at least 1/4. The proof safely uses the larger neighborhood
+U=(1/8,7/8), with distance at least d=1/8, for local smoothing.
+
+The alternate uses F_n=a chi cos(kx)/k^2 without m_n. It has
+||F_n||<=a/k^2, ||W_n||<=H a and separation >=a on the plateau for all
+sufficiently large n. Here H=1+||chi'||/pi+||chi''||/(4 pi^2) is one
+uniform choice for n>=1. Choosing a<=1/H guarantees [0,2]. Exact
+separation equal to a is a feature of the primary normalized family,
+and is not asserted for the alternate unnormalized family.
+
+3. Finite propagation, Davies and restricted derivatives
+
+The primary uses the wave propagator only for the fixed baseline A. For
+initial form-domain data supported on the arc, the wave energy density
+|z_r|^2+|z_x|^2+V_A|z|^2 is nonnegative. Its flux at a moving speed-one
+front is controlled by 2|Re(conj(z_r)z_x)|<=|z_r|^2+|z_x|^2. Kirchhoff
+fluxes cancel at junctions, because z_r is continuous and the derivative
+sum is zero. At a Dirichlet leaf z_r=0. The exterior initially has zero
+energy and remains zero until arrival. Approximation by smooth compactly
+supported arc data and ||cos(r sqrt(A))||<=1 give finite propagation for
+all L2 arc inputs. A potential jump across incident edges introduces no
+extra flux in this argument. Thus Q_U cos(r sqrt(A))P=0 for r<d.
+
+The Gaussian cosine formula and its norm-differentiable Gaussian weight
+give, with the constants checked directly by Gaussian integration,
+
+ ||Q_U e^(-sA)P|| <= sqrt(2) e^(-d^2/(8s)),
+ ||Q_U A e^(-sA)P|| <= 3 sqrt(2)/(2s) e^(-d^2/(8s)).
+
+The absolute derivative of the Gaussian weight is bounded by the weight
+times 1/(2s)+r^2/(4s^2); the two remaining Gaussian moments are
+sqrt(2)/(2s) and sqrt(2)/s. The global bounds are e^(-gs) and
+2/(e s)e^(-gs/2). Taking geometric means gives
+
+ Z0<=C0 exp(-c/s-gs/2), C0=2^(1/4), c=d^2/16,
+ Z2<=C2 s^(-1)exp(-c/s-gs/4), C2=sqrt(3 sqrt(2)/e).
+
+Here C0,C2 denote the primary proof's local constants, not the earlier
+Section 80 constants with similar names. Let theta in C_c^infinity(U)
+be real, 0<=theta<=1 and theta=1 on K. Local integration by parts against
+theta^2 z, for z=e^(-sA)u, gives
+
+ ||theta z'||^2 <= Z0 Z2 ||u||^2
+                  +2||theta'|| Z0 ||u|| ||theta z'||.
+
+Absorption implies ||Q_K z'||<=sqrt(2 Z0 Z2)||u||+2||theta'||Z0||u||.
+This proves the stated C1=sqrt(2 C0 C2)+2||theta'||C0 bound. Since
+(1+s^(-1))exp(-c/s)<=(1+2/(e c))exp(-c/(2s)), the three local norms
+of T(s)P, A T(s)P and D T(s)P, even their sum, are bounded by
+
+ L exp(-kappa s-b0/s),
+ kappa=g/4, b0=d^2/32,
+ L=(C0+C2+2C1)(1+2/(e c)).
+
+These constants are valid as written. In particular no derivative-energy
+bound is imposed on u. For definiteness theta can be chosen with support
+[5/32,27/32], plateau K, and smooth transitions of width 3/32 using the
+same sigma as in chi; this satisfies compact support strictly inside U.
+
+The alternate Davies--Gaffney argument is also valid for both operators.
+Multiplication by exp(xi f), for a continuous graphwise one-Lipschitz
+distance cutoff f, preserves the FORM domain and the leaf traces. The
+real conjugated form loses at most xi^2||u||^2. The conjugated norm is
+therefore <=exp(xi^2 s), yielding exp(-dist^2/(4s)) after optimization.
+Preservation of the strong Kirchhoff domain is neither true in general
+nor needed for this estimate.
+
+The alternate local time-derivative estimate does not assume derivatives
+of the oscillatory potential. For f(s)=Q_U e^(-sB)P u and
+c0=dist(U,e0)^2/4, Davies gives ||f(s)||<=exp(-c0/s). Spectral calculus
+gives ||f''(r)||<=4/(e^2 s^2) for r>=s. The chosen
+h=(s/4)exp(-c0/(3s)) has s+h<=5s/4. The Taylor inequality in the note
+therefore yields explicitly
+
+ ||Q_U B e^(-sB)P||
+ <=[8+1/(2e^2)]s^(-1)exp(-c0/(3s)).
+
+Indeed the difference quotient has exponent at least
+(4/5-1/3)c0/s=7c0/(15s), and the Taylor remainder has exponent c0/(3s).
+The edge equation z''=V_B z-Bz and a fixed spatial cutoff give the stated
+localized second and first derivative estimates, uniformly for 0<s<=1.
+Only bounded V_B and nonnegativity are needed. This verifies the note's
+auxiliary claim without an unproved heat-kernel derivative estimate.
+
+4. Two spatial integrations and the time endpoint
+
+Use S(r)=e^(-rB), T(s)=e^(-sA), u in P H and arbitrary v in H. Put
+x=S(t-s)v, z=T(s)u, J(s)=<x,Fz>. On positive truncated times, both
+vectors are in the actual strong domain. The exact identities are
+
+ <x,Wz>=-<Bx,Fz>-<x,FAz>+2 int F conj(x')z'
+                               +<x,F(V_B+V_A)z>,
+ J'(s)=<Bx,Fz>-<x,FAz>.
+
+Combining these identities with bounded-perturbation Duhamel gives
+
+ <v,(S(t)-T(t))u>
+ = <v,F T(t)u>
+   +2 int_0^t <S(t-s)v,F A T(s)u> ds
+   -2 int_0^t int F conj((S(t-s)v)')(T(s)u)' ds
+   -int_0^t <S(t-s)v,F(V_B+V_A)T(s)u> ds.
+
+The initial endpoint is zero because F P=0. The terminal endpoint
+<v,F T(t)u> IS PRESENT. Dropping it or trying to integrate the bound
+||(B S(t-s))||~1/(t-s) would be invalid. On the right above the only
+output derivative is first order, bounded by
+exp(-g(t-s)/2)/sqrt(e(t-s)); it is integrable. The separated local
+baseline bounds control A T(s)u and (T(s)u)' near s=0. Thus all three
+integrals have absolute endpoint limits. Strong continuity gives the two
+stated endpoints, and the original bounded W Duhamel pairing supplies
+the limit on the left. This justifies the time integration in full.
+
+On the support |V_B+V_A|<=3. With E(s)=exp(-kappa s-b0/s), the absolute
+pairing is at most
+
+ delta L [E(t)+5 int_0^t e^(-g(t-s))E(s) ds
+          +(2/sqrt(e)) int_0^t (t-s)^(-1/2)e^(-g(t-s)/2)E(s) ds].
+
+The two convolution constants are 1/(g-kappa)=4/(3g) and
+sqrt(pi)/sqrt(g/2-kappa)=2sqrt(pi/g). Consequently
+
+ ||(S(t)-T(t))P|| <= R delta exp(-kappa t-b0/t),
+ R=L[1+20/(3g)+4sqrt(pi)/sqrt(e g)].
+
+This is a full-output vector bound for restricted inputs, not merely
+a compressed operator bound. All constants in (4.4) are approved.
+
+The alternate time transfer also works with arbitrary inputs and outputs,
+without separation, by splitting at t/2. It transfers the dangerous
+second derivative near either endpoint onto the other, already smoothed
+heat factor. Each transfer retains two boundary pairings of size at most
+delta e^(-gt). To make its implicit global constant concrete, the same
+calculation here yields
+
+ ||S(t)-T(t)|| <= delta {[(8log(2)+2pi)/e]e^(-gt/2)
+                            +(4+3t)e^(-gt)}
+                 <= C_G delta e^(-gt/2),
+ C_G=4+(8log(2)+2pi)/e+6/(e g).
+
+For each of the two second-derivative terms, the direct half integral
+and transferred half integral each cost (2log(2)/e)delta e^(-gt/2),
+and its two endpoints cost 2delta e^(-gt). The mixed derivative term
+costs (2pi/e)delta e^(-gt/2); the potential term costs 3t delta e^(-gt).
+These estimates explain every coefficient and the absence of a logarithm
+in n. Improper limits are handled on truncated intervals as above.
+This additional constant is a reviewer-supplied sufficient bound; the
+primary explicit constants do not depend on this alternate derivation.
+
+5. Exact binary Hellinger distance, all ages, complex packets
+
+For a unit complex u in P H define the literal probabilities
+p_A=<u,T(t)u>, p_B=<u,S(t)u>. There is no positive packet assumption.
+There is also no uniform positive lower bound on p_A or p_B over all
+such packets, so dividing a compressed probability discrepancy by a
+putative success floor would not establish this claim.
+
+Instead sqrt(p_A)=||T(t/2)u|| and sqrt(p_B)=||S(t/2)u||. The reverse
+triangle inequality and the full-output bound above give exactly
+
+ (sqrt(p_A)-sqrt(p_B))^2
+ <=R^2 delta^2 exp(-kappa t-4b0/t).
+
+The terminal pendant vector has been bounded, so no inference from
+compressed vectors to full vectors occurs here. This argument remains
+valid when a complex packet has substantial cancellation and arbitrarily
+small success probability, or unbounded derivative energy.
+
+For q_i=1-p_i the common floor gives q_i>=1-exp(-gt). Therefore
+
+ (sqrt(q_A)-sqrt(q_B))^2
+ <= R^2 delta^2 exp(-2kappa t-2b0/t)/[4(1-exp(-gt))].
+
+Since 1/(1-exp(-gt))<=1+1/(gt) and
+sup_{t>0} t^(-1)exp(-2b0/t)=1/(2 e b0), the sum of these two squares
+is bounded by
+
+ H^2<=R^2 delta^2[5/4+1/(8 e b0 g)]<=D a^2/n^4,
+ D=R^2/(2pi)^4[5/4+1/(8 e b0 g)].
+
+The normalization is the Section 80 sum-of-squares convention
+H^2=2(1-affinity). The factor 4 in the complementary denominator and
+the powers of 2pi are correct. At t=0 both laws are deterministic
+success, and H^2=0. The displayed pre-uniform bounds also vanish as
+t decreases to zero or increases without bound. Thus no age is omitted
+and there is no hidden minimum, maximum or total-evolution-time budget.
+
+For the alternate proof, the global O(delta) vector bound controls the
+success term in the same way. Its small-age localized second-derivative
+products have exp(-c/s-c/(t-s)) factors; these absorb both inverse-time
+singularities and yield |p_A-p_B|<=C delta exp(-c'/t) for 0<t<=1.
+Thus the complementary square divided by 4(1-exp(-gt)) is O(delta^2).
+For t>=1 the denominator is bounded away from zero and the global
+comparison suffices. The alternate no-log conclusion is consequently
+approved too, with unspecified uniform constants. The base alternate
+proof's log^3 loss is a valid weaker result, superseded by its note.
+
+6. Fixed pair, private seed, stopping and Holder constants
+
+Fix n,a and the deterministic pair BEFORE sampling a common independent
+private seed. Condition on the seed, including all later random coins,
+and pad stopping to depth N. At any common history the chosen packet,
+age and action are the same under the two hypotheses, including histories
+with zero mass under one law. Put beta=min(1,D a^2/(2n^4)). Conditional
+next-reply affinity is at least 1-beta, and padded affinity is one.
+Direct summation over the binary tree gives A_{j+1}>=(1-beta)A_j.
+Integration over the common seed gives joint affinity >=(1-beta)^N.
+Actions and stop markers are functions of this record and add no density
+factors. Hiding the seed and common source-independent censoring are
+data processing. Thus, also with all chosen actions recorded,
+
+ H^2(transcripts)<=2[1-(1-beta)^N]<=N D a^2/n^4,
+ TV<=min(1,(a/n^2)sqrt(ND)),
+ N>=(1-2eta)^2 n^4/(D a^2) for both errors <=eta<1/2.
+
+This is a deterministic finite-cap statement for fresh binary shots.
+It covers arbitrary measurable coherent arc preparations, unrestricted
+finite age choices on different branches, feedback and stopping. It does
+not invoke independence of the adaptive outcomes themselves. All four
+literal H1 preparations of Section 79 are included. It does not assert
+the bound for full-graph input packets, collective quantum-output access
+or an expected-cap-only budget. The N=0 case is identical laws directly.
+
+Let c_j=||chi^(j)|| for j=1,2,3. The primary constants
+
+ L_chi=2pi+3c_1+3c_2/(2pi)+c_3/(4pi^2),
+ c_gamma=min(1,M/[2^(1-gamma)L_chi^gamma])
+
+are correct: ||W'||<=a[k+3c_1+3c_2/k+c_3/k^2]<=a L_chi n, and
+||W||=a. Interpolating min(2a,a L_chi n|x-y|) gives
+[1+W]_gamma<=2^(1-gamma)L_chi^gamma a n^gamma. For a=c_gamma n^(-gamma)
+both candidates lie in the SINGLE fixed edgewise class of Section 80,
+0<=V<=2, [V]_gamma<=M, for 0<gamma<=1 and M>0. Smoothness of the chosen
+adverse examples is legitimate inside the larger continuous/Hölder class;
+it imposes no new ambient regularity assumption. None of the analytic
+comparison constants depends on derivatives of the varying potential.
+
+For 0<=eta<1/2, 0<epsilon<=c_gamma/(3*8^gamma), put
+K_eps=(c_gamma/(3epsilon))^(1/gamma), n=floor(K_eps). Then K_eps>=8,
+n>=4 and K_eps/2<=n<=K_eps. The separation a>=3epsilon>2epsilon
+turns any uniformly epsilon-accurate estimator with failure <=eta into
+a test with both errors <=eta. Substitution gives exactly
+
+ N >= [(1-2eta)^2 c_gamma^(4/gamma)
+       /(D 2^(4+2gamma) 3^(2+4/gamma))] epsilon^(-2-4/gamma).
+
+Thus the explicit constant and range in (7.1) are approved. This is a
+necessary sample lower bound, not a matching minimax law or an achievable
+rate. Shrinking amplitudes do not prove inverse discontinuity on a fixed
+Holder ball. The fixed-height discontinuity statement remains consistent
+with the prior Section 80 result.
+
+7. Local overlap and attribution
+
+I searched the pinned human-readable docs/develop/theory, Library and
+replay files for second primitives, separated oscillations, the Hellinger
+n^(-4) pattern and off-diagonal smoothing/derivatives; I also searched the
+existing sibling heat-inverse, heat-inverse-audit, heat-fixed-geometry,
+heat-hellinger-audit and heat-continuous-stability material. Generic hits
+in quantum, Petz, Magnus and Calderon sources are different statements.
+No identical stronger Kirchhoff binary-shot theorem was found in these
+bounded local searches. This is not a literature-wide priority finding.
+
+The nearest exact predecessors are:
+ - Section 79.4 and replay/heat-continuous-79/stability/instability.txt:
+   remote nonnegative bump, bounded age T and varying reach across pairs,
+   with TV<=N T exp(-d^2/T).
+ - Section 80.2--80.5 and replay/heat-fixed-geometry/{proof,hellinger}.txt:
+   first-primitive global comparison, H^2<=D_0 a^2/n^2 and necessary
+   exponent 2+2/gamma on this same fixed graph.
+The sharper no-log theorem is not already proved by either predecessor.
+
+The saved original Avdonin--Edward arXiv:2508.10121v1, Definition 1.1 and
+Theorem 1, concerns all eigenvalues and normalized internal/boundary
+eigenfunction-derivative data for the four-edge ring. Its retained local
+excerpts explicitly describe those observations and its all-four-edge
+uniqueness. That is different from fresh binary heat-effect shots. The
+source HTML digest matches the source attribution in Section 79.5:
+796d1615c2a1bfc7515e53a8c979d176f32c7cc172b32a3007551158fb02b802.
+The Section 79 Weyl/transmutation attribution and Omega Institute's
+existing authorship and licenses are retained. Integration by parts,
+spectral calculus, finite propagation/Davies, Duhamel, affinity recursion
+and two-point testing are standard ingredients; this review makes no
+exclusive-method or general inverse-graph claim.
+
+8. Delivery and cleanup
+
+Durable assigned directory:
+/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-second-primitive-audit
+
+It contains this audit, input-identities.json and the structured result.
+The required sshx result envelope and sentinel are published separately
+in the assigned attempt directory by atomic rename. No build, worktree,
+remote write, source edit, download or delegation was performed. No
+disposable research tree or generated build product was created, so none
+remains to clean. The audit and input identities are intentionally kept
+as durable review evidence.

@@ -1,0 +1,56 @@
+**Corollary 81.6 (Uniform accuracy, including worst expected cost).**
+Fix $0<\gamma\leq1$, $M>0$ and $0\leq\eta<1/2$. Keep all lengths
+and the other three potentials fixed as above, and use exactly
+
+$$
+\mathcal C_{\gamma,M}=\{V\in C([0,1]):0\leq V\leq2,
+\ [V]_\gamma\leq M\},\qquad
+[V]_\gamma=\sup_{x\ne y}\frac{|V(x)-V(y)|}{|x-y|^\gamma}.
+$$
+
+Let $c_j=\|\chi^{(j)}\|_\infty$, and define the original constants
+
+$$
+L_\chi=2\pi+3c_1+\frac{3c_2}{2\pi}+\frac{c_3}{4\pi^2},\qquad
+c_\gamma=\min\left\{1,\frac{M}{2^{1-\gamma}L_\chi^\gamma}\right\}.
+$$
+
+For every $0<\varepsilon\leq c_\gamma/(3\cdot8^\gamma)$, any
+estimator in Theorem 81.5's experiment satisfying
+$P_V(\|\widehat V-V\|_\infty\leq\varepsilon)\geq1-\eta$
+for **every** $V\in\mathcal C_{\gamma,M}$ necessarily obeys
+
+$$
+\mathcal N\geq
+\frac{(1-2\eta)^2c_\gamma^{4/\gamma}}
+ {D\,2^{4+2\gamma}\,3^{2+4/\gamma}}
+\varepsilon^{-2-4/\gamma}.
+\tag{81.7}
+$$
+
+Here $\mathcal N$ can be a deterministic uniform shot cap $N$, or
+the worst expected count $\sup_{V\in\mathcal C_{\gamma,M}}
+\mathbb E_V\tau$. In the latter statement a finite uniform expectation
+bound suffices, with no deterministic cap; an infinite supremum makes
+the lower bound immediate.
+
+*Proof.* Differentiating (81.1), using $m_n\geq1$, gives
+$\|W'\|_\infty\leq a[k+3c_1+3c_2/k+c_3/k^2]\leq aL_\chi n$.
+Together with $\|W\|_\infty=a$, interpolation of
+$\min\{2a,aL_\chi n|x-y|\}$ gives
+$[1+W]_\gamma\leq2^{1-\gamma}L_\chi^\gamma an^\gamma$.
+Set $a=c_\gamma n^{-\gamma}$. Both candidates are in this single
+fixed edgewise class, with full $C^{0,\gamma}$ norms at most $2+M$.
+The smooth adverse examples impose no extra ambient regularity or
+packet approximation assumption.
+
+Put $K_\varepsilon=(c_\gamma/(3\varepsilon))^{1/\gamma}\geq8$
+and $n=\lfloor K_\varepsilon\rfloor$. Then $n\geq4$ and
+$K_\varepsilon/2\leq n\leq K_\varepsilon$. The exact separation
+$a\geq3\varepsilon>2\varepsilon$ lets nearest-candidate
+classification turn the estimator into a test with both errors at most
+$\eta$. In either cost convention (81.6) implies
+$\mathcal N\geq(1-2\eta)^2n^{4+2\gamma}/(Dc_\gamma^2)$;
+substitution proves (81.7). The pair is fixed before the private seed.
+$\square$
+

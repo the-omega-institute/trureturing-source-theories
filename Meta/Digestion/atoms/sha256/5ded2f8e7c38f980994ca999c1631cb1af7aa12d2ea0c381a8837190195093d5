@@ -1,0 +1,82 @@
+**Proposition 81.1 (Actual continuous hypotheses).** Two junctions
+$v_0,v_1$ are joined by the known arc $e_0$ and another arc, each of
+length one. Pendant 0 has length $\sqrt2$ and runs from $v_0$ to a
+Dirichlet leaf; pendant 1 has length one and runs from $v_1$ to a
+Dirichlet leaf. Its coordinate is $x\in[0,1]$, starting at $v_1$.
+The first three edge potentials are zero; the baseline on pendant 1
+is one. Conductivity, density and derivative coefficients are one.
+There are no additional edges, vertex masses, delta couplings or magnetic
+fields. Let $\mathcal H$ be the direct sum of edge $L^2$ spaces in
+arclength measure, and $P$ the projection onto $L^2(e_0)$.
+
+Fix $b(r)=e^{-1/r}$ for $r>0$, zero otherwise, and put
+
+$$
+\sigma(r)=\frac{b(r)}{b(r)+b(1-r)},\qquad
+\chi(x)=\sigma(8(x-1/4))\sigma(8(3/4-x)).
+$$
+
+Thus $0\leq\chi\leq1$, its support is $K=[1/4,3/4]$, and it is one
+on $[3/8,5/8]$. For every integer $n\geq4$ and $0<a\leq1$, define
+
+$$
+k=2\pi n,\quad m_n=\|k^{-2}(\chi\sin(kx))''\|_\infty,\quad
+G=\frac{a\chi\sin(kx)}{m_n k^2},\quad W=G'',\quad V_{n,a}=1+W.
+\tag{81.1}
+$$
+
+Extend $G,W$ by zero to the other edges. Let $A$ be the baseline
+operator and $B=B_{n,a}=A+W$. Both are $-u''+V_eu$ on edgewise $H^2$
+functions continuous at the junctions, zero at the leaves, with zero
+sum of into-edge derivatives at each junction. Their common form
+domain is the corresponding edgewise $H^1$ space with those value
+traces. Inner products are antilinear in the first entry. Potential
+continuity is on each closed edge; equality of potential traces from
+different incident edges is not assumed.
+
+These hypotheses have coefficient separation exactly $a$, potentials
+in $[0,2]$, and
+
+$$
+1\leq m_n\leq1+\|\chi'\|_\infty/\pi+\|\chi''\|_\infty/(4\pi^2),
+\qquad \|W\|_\infty=a,\qquad
+\delta:=\|G\|_\infty\leq a/(2\pi n)^2.
+$$
+
+*Proof.* On the plateau the unnormalized second derivative in $m_n$
+is $-\sin(kx)$; the plateau contains a period for $n\geq4$.
+Expanding the derivative proves the upper bound. Both $G$ and $G'$
+vanish near the pendant endpoints, so their zero extensions cause no
+junction or leaf distributions. Bounded multiplication by $W$ preserves
+the stated operator domain. The unchanged arc and the same designated
+pendant 0 have disjoint DD spectra $\{\pi^2j^2\}$ and
+$\{\pi^2l^2/2\}$: equality would require $l^2=2j^2$ for positive
+integers. Both candidates therefore satisfy precisely Theorem 79.2;
+pendant 1's collisions remain unrestricted. Its four calibrated curves
+on any nonempty open interval of positive ages retain exact uniqueness.
+
+Put $g=(3+\sqrt2)^{-2}$. A path from a Dirichlet leaf to any point
+has length at most $3+\sqrt2$; Cauchy–Schwarz and integration give
+$\|u\|_2^2\leq(3+\sqrt2)^2\|u'\|_2^2$. Nonnegative potentials
+and spectral calculus consequently give, for $C=A,B$ and $s>0$,
+
+$$
+C\geq gI,\qquad \|e^{-sC}\|\leq e^{-gs},\qquad
+\|\partial e^{-sC}\|\leq e^{-gs/2}/\sqrt{es},
+$$
+
+where $\partial$ denotes edge differentiation. Thus the literal
+$e^{-tC}$ is a binary effect, without survival or heat-trace
+normalization. $\square$
+
+Every observation below allows any unit complex $u\in P\mathcal H$
+and any finite $t\geq0$, with success probability
+$p_C(t,u)=\langle u,e^{-tC}u\rangle$. No derivative-energy bound,
+positivity or $H^2$ regularity of the packet is imposed. In particular
+this includes the four literal preparations of (79.1): for $w=1/8$,
+translate $\sqrt{30}w^{-5/2}x(w-x)$, zero outside $[0,w]$, to
+$I=[1/4,3/8]$ and $J=[5/8,3/4]$, obtaining $\phi_I,\phi_J$;
+use $\phi_I,\phi_J,(\phi_I+\phi_J)/\sqrt2,
+(\phi_I+i\phi_J)/\sqrt2$. These are unit $H^1$ packets of derivative
+energy $640$. They require no point-impulse approximation.
+

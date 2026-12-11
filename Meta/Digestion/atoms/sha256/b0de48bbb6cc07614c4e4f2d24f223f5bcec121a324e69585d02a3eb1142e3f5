@@ -1,0 +1,80 @@
+**Theorem 81.5 (Transcript bounds with exact cost quantifiers).** Fix
+$n,a$ and the pair $(A,B_{n,a})$ before drawing a common
+hypothesis-independent private seed. Include all later random coins in
+that seed. A measurable policy may choose each fresh independent
+binary-effect shot's unit complex arc packet and finite age $t\geq0$
+from its seed and previous replies, or stop. There is no maximum-age
+or total-evolution-time premise. Let $P_0,P_1$ be its completed transcript
+laws, possibly recording every action and stop marker, and put
+$\Delta=Da^2/n^4$.
+
+If the shot count $\tau\leq N$ deterministically, then
+
+$$
+H^2(P_0,P_1)\leq N\Delta,\qquad
+\operatorname{TV}(P_0,P_1)\leq\min\{1,\sqrt{N\Delta}\}.
+\tag{81.4}
+$$
+
+Without a deterministic cap, assume separately
+$m_0=\mathbb E_A\tau<\infty$ and
+$m_1=\mathbb E_{B_{n,a}}\tau<\infty$, with expectations over the
+seed and outcomes under their respective hypotheses. Then
+
+$$
+H^2(P_0,P_1)\leq\frac{\Delta}{2}(m_0+m_1),\qquad
+\operatorname{TV}(P_0,P_1)
+\leq\min\{1,\sqrt{\Delta(m_0+m_1)/2}\}.
+\tag{81.5}
+$$
+
+Both bounds also hold after hiding the seed or any common
+source-independent censoring. Testing errors each at most
+$0\leq\eta<1/2$ require, respectively,
+
+$$
+N\geq\frac{(1-2\eta)^2n^4}{Da^2},\qquad
+\frac{m_0+m_1}{2}\geq\frac{(1-2\eta)^2n^4}{Da^2}.
+\tag{81.6}
+$$
+
+In particular the latter bounds $\max\{m_0,m_1\}$. It does not
+assert the same lower bound for each expectation separately.
+
+*Proof.* Condition on seed $r$ and pad stopped histories by a common
+deterministic symbol. At a common history the action is the same under
+both hypotheses, so Theorem 81.4 bounds the next-reply squared Hellinger
+distance by $\Delta$ if active and by zero otherwise. If
+$\mathcal A_k(r)=\sum_h\sqrt{P_0^r(h)P_1^r(h)}$ is padded affinity,
+then $\mathcal A_{k+1}\geq(1-\beta)\mathcal A_k$, where
+$\beta=\min\{1,\Delta/2\}$. Since $\mathcal A_0=1$, integrating
+against the common seed law gives
+$H^2\leq2[1-(1-\beta)^N]\leq N\Delta$, including $N=0$.
+
+For the expected-cost claim, retaining only active histories instead
+gives the exact useful deficit bound
+
+$$
+\begin{aligned}
+\mathcal A_k(r)-\mathcal A_{k+1}(r)
+&\leq\frac\Delta2\sum_{h\,\mathrm{active}}
+        \sqrt{P_0^r(h)P_1^r(h)}\\
+&\leq\frac\Delta4\left[P_0^r(\tau>k)+P_1^r(\tau>k)\right].
+\end{aligned}
+$$
+
+This includes initial stopping. Integrate over $r$, sum
+$k=0,\ldots,N-1$, and use $H^2=2(1-\mathcal A)$ to obtain
+$H^2(P_{0,N},P_{1,N})\leq\frac\Delta2
+[\mathbb E_A\min(\tau,N)+\mathbb E_B\min(\tau,N)]$
+for the joint seed/padded-prefix laws. Finite $m_0,m_1$ imply almost
+sure stopping under both hypotheses. Map each prefix stopped by $N$
+to its full transcript and all unfinished prefixes to a distinct marker.
+Under each hypothesis this law differs in TV from the completed law
+by at most $P_i(\tau>N)\to0$. Since $H^2\leq2\operatorname{TV}$,
+the Hellinger distances converge as well. Data processing and monotone
+convergence therefore prove (81.5). Actions are determined by seed and
+history and add no likelihood factors. Finally $\operatorname{TV}\leq H$
+and the testing error sum is at least $1-\operatorname{TV}$, proving
+(81.6). $\square$
+

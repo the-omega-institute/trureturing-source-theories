@@ -1,0 +1,435 @@
+## 81. Separated second primitives and no-log adaptive heat lower bounds
+
+This append strengthens §80's necessary binary-shot lower bound on the
+same fixed graph, from exponent $2+2/\gamma$ to $2+4/\gamma$, and includes
+expected stopping costs. The read pin for the actual §§79–80 is
+`8b9e42838d2f5511ccfb5bfa266de8257502de63`. Exact uniqueness retains
+Theorem 79.2's designated-pendant hypothesis. All probabilities below
+come from the physical heat semigroup. The independent verification and
+its precise scope are cited in §81.6.
+
+### 81.1. The unchanged calibrated experiment and localized alternatives
+
+**Proposition 81.1 (Actual continuous hypotheses).** Two junctions
+$v_0,v_1$ are joined by the known arc $e_0$ and another arc, each of
+length one. Pendant 0 has length $\sqrt2$ and runs from $v_0$ to a
+Dirichlet leaf; pendant 1 has length one and runs from $v_1$ to a
+Dirichlet leaf. Its coordinate is $x\in[0,1]$, starting at $v_1$.
+The first three edge potentials are zero; the baseline on pendant 1
+is one. Conductivity, density and derivative coefficients are one.
+There are no additional edges, vertex masses, delta couplings or magnetic
+fields. Let $\mathcal H$ be the direct sum of edge $L^2$ spaces in
+arclength measure, and $P$ the projection onto $L^2(e_0)$.
+
+Fix $b(r)=e^{-1/r}$ for $r>0$, zero otherwise, and put
+
+$$
+\sigma(r)=\frac{b(r)}{b(r)+b(1-r)},\qquad
+\chi(x)=\sigma(8(x-1/4))\sigma(8(3/4-x)).
+$$
+
+Thus $0\leq\chi\leq1$, its support is $K=[1/4,3/4]$, and it is one
+on $[3/8,5/8]$. For every integer $n\geq4$ and $0<a\leq1$, define
+
+$$
+k=2\pi n,\quad m_n=\|k^{-2}(\chi\sin(kx))''\|_\infty,\quad
+G=\frac{a\chi\sin(kx)}{m_n k^2},\quad W=G'',\quad V_{n,a}=1+W.
+\tag{81.1}
+$$
+
+Extend $G,W$ by zero to the other edges. Let $A$ be the baseline
+operator and $B=B_{n,a}=A+W$. Both are $-u''+V_eu$ on edgewise $H^2$
+functions continuous at the junctions, zero at the leaves, with zero
+sum of into-edge derivatives at each junction. Their common form
+domain is the corresponding edgewise $H^1$ space with those value
+traces. Inner products are antilinear in the first entry. Potential
+continuity is on each closed edge; equality of potential traces from
+different incident edges is not assumed.
+
+These hypotheses have coefficient separation exactly $a$, potentials
+in $[0,2]$, and
+
+$$
+1\leq m_n\leq1+\|\chi'\|_\infty/\pi+\|\chi''\|_\infty/(4\pi^2),
+\qquad \|W\|_\infty=a,\qquad
+\delta:=\|G\|_\infty\leq a/(2\pi n)^2.
+$$
+
+*Proof.* On the plateau the unnormalized second derivative in $m_n$
+is $-\sin(kx)$; the plateau contains a period for $n\geq4$.
+Expanding the derivative proves the upper bound. Both $G$ and $G'$
+vanish near the pendant endpoints, so their zero extensions cause no
+junction or leaf distributions. Bounded multiplication by $W$ preserves
+the stated operator domain. The unchanged arc and the same designated
+pendant 0 have disjoint DD spectra $\{\pi^2j^2\}$ and
+$\{\pi^2l^2/2\}$: equality would require $l^2=2j^2$ for positive
+integers. Both candidates therefore satisfy precisely Theorem 79.2;
+pendant 1's collisions remain unrestricted. Its four calibrated curves
+on any nonempty open interval of positive ages retain exact uniqueness.
+
+Put $g=(3+\sqrt2)^{-2}$. A path from a Dirichlet leaf to any point
+has length at most $3+\sqrt2$; Cauchy–Schwarz and integration give
+$\|u\|_2^2\leq(3+\sqrt2)^2\|u'\|_2^2$. Nonnegative potentials
+and spectral calculus consequently give, for $C=A,B$ and $s>0$,
+
+$$
+C\geq gI,\qquad \|e^{-sC}\|\leq e^{-gs},\qquad
+\|\partial e^{-sC}\|\leq e^{-gs/2}/\sqrt{es},
+$$
+
+where $\partial$ denotes edge differentiation. Thus the literal
+$e^{-tC}$ is a binary effect, without survival or heat-trace
+normalization. $\square$
+
+Every observation below allows any unit complex $u\in P\mathcal H$
+and any finite $t\geq0$, with success probability
+$p_C(t,u)=\langle u,e^{-tC}u\rangle$. No derivative-energy bound,
+positivity or $H^2$ regularity of the packet is imposed. In particular
+this includes the four literal preparations of (79.1): for $w=1/8$,
+translate $\sqrt{30}w^{-5/2}x(w-x)$, zero outside $[0,w]$, to
+$I=[1/4,3/8]$ and $J=[5/8,3/4]$, obtaining $\phi_I,\phi_J$;
+use $\phi_I,\phi_J,(\phi_I+\phi_J)/\sqrt2,
+(\phi_I+i\phi_J)/\sqrt2$. These are unit $H^1$ packets of derivative
+energy $640$. They require no point-impulse approximation.
+
+### 81.2. Separated smoothing and the retained time endpoint
+
+**Lemma 81.2 (Local baseline smoothing).** Fix any real
+$\theta\in C_c^\infty(U)$, $U=(1/8,7/8)$ on pendant 1, with
+$0\leq\theta\leq1$ and $\theta=1$ on $K$. Write $Q_E$ for edge
+multiplication by $1_E$, and set
+
+$$
+\begin{gathered}
+d=1/8,\quad c=d^2/16,\quad b_0=d^2/32,\quad \kappa=g/4,\qquad
+C_0=2^{1/4},\quad C_2=\sqrt{3\sqrt2/e},\\
+C_1=\sqrt{2C_0C_2}+2\|\theta'\|_\infty C_0,\qquad
+L=(C_0+C_2+2C_1)(1+2/(ec)).
+\end{gathered}
+$$
+
+For all $s>0$, even the sum of the three norms
+$\|Q_Ke^{-sA}P\|$, $\|Q_KAe^{-sA}P\|$ and
+$\|Q_K\partial e^{-sA}P\|$ is at most
+$L\exp(-\kappa s-b_0/s)$.
+
+*Proof.* The baseline wave propagator has speed at most one in the
+actual graph metric. Indeed the exterior energy density
+$|z_r|^2+|z_x|^2+V_A|z|^2$ is nonnegative, and its flux across an
+outward speed-one front is nonpositive by
+$2|\operatorname{Re}(\overline{z_r}z_x)|\leq|z_r|^2+|z_x|^2$.
+Kirchhoff fluxes cancel at each junction; at a Dirichlet leaf $z_r=0$.
+Starting with supported smooth data and zero initial velocity, zero
+exterior energy persists until arrival. The integrated energy inequality
+covers fronts passing through vertices. Density of smooth packets
+compactly supported inside $e_0$, and $\|\cos(r\sqrt A)\|\leq1$,
+extend this assertion to every $L^2$ arc packet. Since
+$\operatorname{dist}(U,e_0)\geq d$,
+$Q_U\cos(r\sqrt A)P=0$ for $r<d$.
+
+The spectral Gaussian formula
+$e^{-sA}=(\pi s)^{-1/2}\int_0^\infty e^{-r^2/(4s)}
+\cos(r\sqrt A)\,dr$ and differentiation of its integrable weight give
+
+$$
+\|Q_Ue^{-sA}P\|\leq\sqrt2e^{-d^2/(8s)},\qquad
+\|Q_UAe^{-sA}P\|\leq\frac{3\sqrt2}{2s}e^{-d^2/(8s)}.
+$$
+
+For the derivative, bound the absolute differentiated weight by the
+original weight times $1/(2s)+r^2/(4s^2)$ and split the Gaussian into
+two equal factors. The two remaining integrals sum to $3\sqrt2/(2s)$.
+Geometric means with the global bounds $e^{-gs}$ and
+$2e^{-gs/2}/(es)$ yield
+
+$$
+Z_0:=\|Q_Ue^{-sA}P\|\leq C_0e^{-c/s-gs/2},\qquad
+Z_2:=\|Q_UAe^{-sA}P\|\leq C_2s^{-1}e^{-c/s-gs/4}.
+$$
+
+For $z=e^{-sA}u$, local integration by parts against $\theta^2z$
+gives $\|\theta z'\|^2\leq Z_0Z_2\|u\|^2+
+2\|\theta'\|_\infty Z_0\|u\|\|\theta z'\|$. Absorption gives
+$\|Q_Kz'\|\leq(\sqrt{2Z_0Z_2}+2\|\theta'\|_\infty Z_0)\|u\|$,
+bounded by $C_1(1+s^{-1/2})e^{-c/s-gs/4}\|u\|$.
+Finally $(1+s^{-1})e^{-c/s}\leq(1+2/(ec))e^{-c/(2s)}$ proves the
+stated $L$. Only the fixed baseline is differentiated. $\square$
+
+**Lemma 81.3 (Full output for restricted input).** With the same fixed
+constants, put
+
+$$
+R=L\left[1+\frac{20}{3g}+\frac{4\sqrt\pi}{\sqrt{eg}}\right].
+\qquad
+\|(e^{-tB}-e^{-tA})P\|\leq R\delta e^{-\kappa t-b_0/t}
+\quad(t>0).
+\tag{81.2}
+$$
+
+The difference is zero at $t=0$. Constants are independent of $n,a,t,u$.
+
+*Proof.* Write $S(r)=e^{-rB}$, $T(s)=e^{-sA}$. Bounded-perturbation
+Duhamel gives $S(t)-T(t)=-\int_0^tS(t-s)WT(s)\,ds$.
+In its pairing against $v\in\mathcal H$, $u\in P\mathcal H$, let
+$x=S(t-s)v$, $z=T(s)u$, $J(s)=\langle x,Gz\rangle$.
+For $0<s<t$ the actual strong domains and two spatial integrations give
+
+$$
+\begin{aligned}
+\langle x,Wz\rangle
+&=-\langle Bx,Gz\rangle-\langle x,GAz\rangle
+ +2\int_KG\overline{x'}z'+\langle x,G(V_B+V_A)z\rangle,\\
+J'(s)&=\langle Bx,Gz\rangle-\langle x,GAz\rangle.
+\end{aligned}
+$$
+
+There are no spatial boundary terms. Integrating first on truncated
+time intervals and using $GP=0$ gives the exact identity
+
+$$
+\begin{aligned}
+\langle v,(S(t)-T(t))u\rangle
+={}&\langle v,GT(t)u\rangle
+ +2\int_0^t\langle S(t-s)v,GAT(s)u\rangle\,ds\\
+&-2\int_0^t\!\int_KG\overline{(S(t-s)v)'}(T(s)u)'\,ds\\
+&-\int_0^t\langle S(t-s)v,G(V_B+V_A)T(s)u\rangle\,ds.
+\end{aligned}
+$$
+
+The initial endpoint is zero; the terminal vector $GT(t)u$ is retained.
+Since $|V_B+V_A|\leq3$ on $K$, the absolute pairing for unit inputs
+is at most, with $E(s)=e^{-\kappa s-b_0/s}$,
+
+$$
+\delta L\left[E(t)+5\int_0^te^{-g(t-s)}E(s)\,ds
+ +\frac2{\sqrt e}\int_0^t(t-s)^{-1/2}e^{-g(t-s)/2}E(s)\,ds\right].
+$$
+
+All integrals are absolutely convergent: the only output derivative
+has the integrable exponent $-1/2$, and Lemma 81.2 controls the input
+endpoint. Strong continuity justifies the endpoint limits in the
+identity. Since $e^{-b_0/s}\leq e^{-b_0/t}$, the two convolutions are
+bounded by $E(t)/(g-\kappa)$ and
+$E(t)\sqrt\pi/\sqrt{g/2-\kappa}$. This is exactly (81.2).
+No derivative of the varying potential or nonintegrable
+$\|Be^{-(t-s)B}\|$ bound has been used. $\square$
+
+### 81.3. All-age binary Hellinger bound without a logarithm
+
+**Theorem 81.4 (Uniform one-shot bound).** In the sum-of-squares
+convention $H^2(\operatorname{Ber}(p),\operatorname{Ber}(q))=
+(\sqrt p-\sqrt q)^2+(\sqrt{1-p}-\sqrt{1-q})^2$, set
+
+$$
+D=\frac{R^2}{(2\pi)^4}\left[\frac54+\frac1{8eb_0g}\right].
+\qquad
+\sup_{\substack{t\geq0\ \mathrm{finite}\\u\in P\mathcal H,\ \|u\|=1}}
+H^2(\operatorname{Ber}(p_A(t,u)),\operatorname{Ber}(p_B(t,u)))
+\leq D\frac{a^2}{n^4}.
+\tag{81.3}
+$$
+
+*Proof.* Write $T(s)=e^{-sA}$, $S(s)=e^{-sB}$. For $t>0$, the full
+half-age vectors and (81.2) give
+
+$$
+(\sqrt{p_A}-\sqrt{p_B})^2
+=(\|T(t/2)u\|-\|S(t/2)u\|)^2
+\leq R^2\delta^2e^{-\kappa t-4b_0/t}.
+$$
+
+This holds even for complex packets with arbitrarily small success
+probabilities; no success-probability floor is assumed. For
+$q_C=1-p_C\geq1-e^{-gt}$, (81.2) gives
+
+$$
+(\sqrt{q_A}-\sqrt{q_B})^2
+\leq\frac{R^2\delta^2e^{-2\kappa t-2b_0/t}}{4(1-e^{-gt})}.
+$$
+
+Use $(1-e^{-gt})^{-1}\leq1+(gt)^{-1}$ and
+$\sup_{t>0}t^{-1}e^{-2b_0/t}=1/(2eb_0)$, then
+$\delta\leq a/(2\pi n)^2$. At zero age both laws are deterministic
+success. This proves the bound at arbitrarily short and long ages.
+$\square$
+
+### 81.4. Private adaptive stopping: finite caps and expected shots
+
+**Theorem 81.5 (Transcript bounds with exact cost quantifiers).** Fix
+$n,a$ and the pair $(A,B_{n,a})$ before drawing a common
+hypothesis-independent private seed. Include all later random coins in
+that seed. A measurable policy may choose each fresh independent
+binary-effect shot's unit complex arc packet and finite age $t\geq0$
+from its seed and previous replies, or stop. There is no maximum-age
+or total-evolution-time premise. Let $P_0,P_1$ be its completed transcript
+laws, possibly recording every action and stop marker, and put
+$\Delta=Da^2/n^4$.
+
+If the shot count $\tau\leq N$ deterministically, then
+
+$$
+H^2(P_0,P_1)\leq N\Delta,\qquad
+\operatorname{TV}(P_0,P_1)\leq\min\{1,\sqrt{N\Delta}\}.
+\tag{81.4}
+$$
+
+Without a deterministic cap, assume separately
+$m_0=\mathbb E_A\tau<\infty$ and
+$m_1=\mathbb E_{B_{n,a}}\tau<\infty$, with expectations over the
+seed and outcomes under their respective hypotheses. Then
+
+$$
+H^2(P_0,P_1)\leq\frac{\Delta}{2}(m_0+m_1),\qquad
+\operatorname{TV}(P_0,P_1)
+\leq\min\{1,\sqrt{\Delta(m_0+m_1)/2}\}.
+\tag{81.5}
+$$
+
+Both bounds also hold after hiding the seed or any common
+source-independent censoring. Testing errors each at most
+$0\leq\eta<1/2$ require, respectively,
+
+$$
+N\geq\frac{(1-2\eta)^2n^4}{Da^2},\qquad
+\frac{m_0+m_1}{2}\geq\frac{(1-2\eta)^2n^4}{Da^2}.
+\tag{81.6}
+$$
+
+In particular the latter bounds $\max\{m_0,m_1\}$. It does not
+assert the same lower bound for each expectation separately.
+
+*Proof.* Condition on seed $r$ and pad stopped histories by a common
+deterministic symbol. At a common history the action is the same under
+both hypotheses, so Theorem 81.4 bounds the next-reply squared Hellinger
+distance by $\Delta$ if active and by zero otherwise. If
+$\mathcal A_k(r)=\sum_h\sqrt{P_0^r(h)P_1^r(h)}$ is padded affinity,
+then $\mathcal A_{k+1}\geq(1-\beta)\mathcal A_k$, where
+$\beta=\min\{1,\Delta/2\}$. Since $\mathcal A_0=1$, integrating
+against the common seed law gives
+$H^2\leq2[1-(1-\beta)^N]\leq N\Delta$, including $N=0$.
+
+For the expected-cost claim, retaining only active histories instead
+gives the exact useful deficit bound
+
+$$
+\begin{aligned}
+\mathcal A_k(r)-\mathcal A_{k+1}(r)
+&\leq\frac\Delta2\sum_{h\,\mathrm{active}}
+        \sqrt{P_0^r(h)P_1^r(h)}\\
+&\leq\frac\Delta4\left[P_0^r(\tau>k)+P_1^r(\tau>k)\right].
+\end{aligned}
+$$
+
+This includes initial stopping. Integrate over $r$, sum
+$k=0,\ldots,N-1$, and use $H^2=2(1-\mathcal A)$ to obtain
+$H^2(P_{0,N},P_{1,N})\leq\frac\Delta2
+[\mathbb E_A\min(\tau,N)+\mathbb E_B\min(\tau,N)]$
+for the joint seed/padded-prefix laws. Finite $m_0,m_1$ imply almost
+sure stopping under both hypotheses. Map each prefix stopped by $N$
+to its full transcript and all unfinished prefixes to a distinct marker.
+Under each hypothesis this law differs in TV from the completed law
+by at most $P_i(\tau>N)\to0$. Since $H^2\leq2\operatorname{TV}$,
+the Hellinger distances converge as well. Data processing and monotone
+convergence therefore prove (81.5). Actions are determined by seed and
+history and add no likelihood factors. Finally $\operatorname{TV}\leq H$
+and the testing error sum is at least $1-\operatorname{TV}$, proving
+(81.6). $\square$
+
+### 81.5. The same Hölder class and the stronger necessary sample rate
+
+**Corollary 81.6 (Uniform accuracy, including worst expected cost).**
+Fix $0<\gamma\leq1$, $M>0$ and $0\leq\eta<1/2$. Keep all lengths
+and the other three potentials fixed as above, and use exactly
+
+$$
+\mathcal C_{\gamma,M}=\{V\in C([0,1]):0\leq V\leq2,
+\ [V]_\gamma\leq M\},\qquad
+[V]_\gamma=\sup_{x\ne y}\frac{|V(x)-V(y)|}{|x-y|^\gamma}.
+$$
+
+Let $c_j=\|\chi^{(j)}\|_\infty$, and define the original constants
+
+$$
+L_\chi=2\pi+3c_1+\frac{3c_2}{2\pi}+\frac{c_3}{4\pi^2},\qquad
+c_\gamma=\min\left\{1,\frac{M}{2^{1-\gamma}L_\chi^\gamma}\right\}.
+$$
+
+For every $0<\varepsilon\leq c_\gamma/(3\cdot8^\gamma)$, any
+estimator in Theorem 81.5's experiment satisfying
+$P_V(\|\widehat V-V\|_\infty\leq\varepsilon)\geq1-\eta$
+for **every** $V\in\mathcal C_{\gamma,M}$ necessarily obeys
+
+$$
+\mathcal N\geq
+\frac{(1-2\eta)^2c_\gamma^{4/\gamma}}
+ {D\,2^{4+2\gamma}\,3^{2+4/\gamma}}
+\varepsilon^{-2-4/\gamma}.
+\tag{81.7}
+$$
+
+Here $\mathcal N$ can be a deterministic uniform shot cap $N$, or
+the worst expected count $\sup_{V\in\mathcal C_{\gamma,M}}
+\mathbb E_V\tau$. In the latter statement a finite uniform expectation
+bound suffices, with no deterministic cap; an infinite supremum makes
+the lower bound immediate.
+
+*Proof.* Differentiating (81.1), using $m_n\geq1$, gives
+$\|W'\|_\infty\leq a[k+3c_1+3c_2/k+c_3/k^2]\leq aL_\chi n$.
+Together with $\|W\|_\infty=a$, interpolation of
+$\min\{2a,aL_\chi n|x-y|\}$ gives
+$[1+W]_\gamma\leq2^{1-\gamma}L_\chi^\gamma an^\gamma$.
+Set $a=c_\gamma n^{-\gamma}$. Both candidates are in this single
+fixed edgewise class, with full $C^{0,\gamma}$ norms at most $2+M$.
+The smooth adverse examples impose no extra ambient regularity or
+packet approximation assumption.
+
+Put $K_\varepsilon=(c_\gamma/(3\varepsilon))^{1/\gamma}\geq8$
+and $n=\lfloor K_\varepsilon\rfloor$. Then $n\geq4$ and
+$K_\varepsilon/2\leq n\leq K_\varepsilon$. The exact separation
+$a\geq3\varepsilon>2\varepsilon$ lets nearest-candidate
+classification turn the estimator into a test with both errors at most
+$\eta$. In either cost convention (81.6) implies
+$\mathcal N\geq(1-2\eta)^2n^{4+2\gamma}/(Dc_\gamma^2)$;
+substitution proves (81.7). The pair is fixed before the private seed.
+$\square$
+
+### 81.6. Independent verification, attribution and remaining scope
+
+The primary derivation is `heat-separated-oscillation/proof.txt`
+(SHA-256 `ad7eef5ae1139f1ecd05b9ef6abbc08f10d3d59e3e946fdec16e39bab79aea8d`).
+The separate-context independent verification
+`heat-second-primitive-audit/audit.txt`, dated 11 December 2026
+(SHA-256 `2967a4ab34bd626067ad0e7ddb878f10cc1fea15805fa583c3e807608ffabe8d`),
+approves the actual domains, finite propagation and local derivatives,
+retained time endpoint, all-age half-vector argument, explicit constants
+$L,R,D,L_\chi,c_\gamma$ and (81.7)'s constant for finite caps.
+That review expressly excluded expected-budget policies. The expected-shot
+extension in §81.4 was separately checked during this preparation from
+`heat-second-primitive/expected-shots.txt`: the active-history deficit,
+both expectation quantifiers and the completed-transcript limit are
+proved above. The local input/verification receipt records exact hashes
+and the §79–80 byte ranges read with no-lazy-fetch `git show` at the pin.
+There is one supplied independent audit, not multi-reviewer consensus.
+
+The topology and prior source comparison remain §79.5's. Avdonin–Edward,
+[arXiv:2508.10121v1](https://arxiv.org/abs/2508.10121v1), Definition 1.1
+and Theorem 1, use full eigenvalue and normalized internal/boundary
+eigenfunction-derivative data; that is a different observation theorem.
+Theorem 79.2's classical interval Weyl/transmutation attribution and the
+Omega Institute's existing authorship and CC-BY-4.0 are retained.
+Integration by parts, spectral calculus, finite propagation, Duhamel,
+affinity and two-point testing are standard ingredients.
+
+These are necessary lower bounds for fresh binary heat-effect shots,
+including private feedback, stopping and common censoring. The stronger
+vector estimate restricts inputs to the calibrated arc and bounds the
+full output; it does not infer a full-vector bound from a compression.
+Noiseless exact-curve uniqueness is consistent with these statistical
+obstructions. Decreasing amplitudes on a Hölder ball do not establish
+inverse discontinuity there. Stable reconstruction, matching upper
+rates, optimality and collective quantum-output observations remain
+outside the result. This is a prepared analytic append; no publication,
+official acceptance, Lean/kernel verification or literature-wide
+priority is asserted.
+
+## 追加锚（本行以下为增补区）

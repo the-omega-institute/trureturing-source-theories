@@ -1,0 +1,61 @@
+**Lemma 81.2 (Local baseline smoothing).** Fix any real
+$\theta\in C_c^\infty(U)$, $U=(1/8,7/8)$ on pendant 1, with
+$0\leq\theta\leq1$ and $\theta=1$ on $K$. Write $Q_E$ for edge
+multiplication by $1_E$, and set
+
+$$
+\begin{gathered}
+d=1/8,\quad c=d^2/16,\quad b_0=d^2/32,\quad \kappa=g/4,\qquad
+C_0=2^{1/4},\quad C_2=\sqrt{3\sqrt2/e},\\
+C_1=\sqrt{2C_0C_2}+2\|\theta'\|_\infty C_0,\qquad
+L=(C_0+C_2+2C_1)(1+2/(ec)).
+\end{gathered}
+$$
+
+For all $s>0$, even the sum of the three norms
+$\|Q_Ke^{-sA}P\|$, $\|Q_KAe^{-sA}P\|$ and
+$\|Q_K\partial e^{-sA}P\|$ is at most
+$L\exp(-\kappa s-b_0/s)$.
+
+*Proof.* The baseline wave propagator has speed at most one in the
+actual graph metric. Indeed the exterior energy density
+$|z_r|^2+|z_x|^2+V_A|z|^2$ is nonnegative, and its flux across an
+outward speed-one front is nonpositive by
+$2|\operatorname{Re}(\overline{z_r}z_x)|\leq|z_r|^2+|z_x|^2$.
+Kirchhoff fluxes cancel at each junction; at a Dirichlet leaf $z_r=0$.
+Starting with supported smooth data and zero initial velocity, zero
+exterior energy persists until arrival. The integrated energy inequality
+covers fronts passing through vertices. Density of smooth packets
+compactly supported inside $e_0$, and $\|\cos(r\sqrt A)\|\leq1$,
+extend this assertion to every $L^2$ arc packet. Since
+$\operatorname{dist}(U,e_0)\geq d$,
+$Q_U\cos(r\sqrt A)P=0$ for $r<d$.
+
+The spectral Gaussian formula
+$e^{-sA}=(\pi s)^{-1/2}\int_0^\infty e^{-r^2/(4s)}
+\cos(r\sqrt A)\,dr$ and differentiation of its integrable weight give
+
+$$
+\|Q_Ue^{-sA}P\|\leq\sqrt2e^{-d^2/(8s)},\qquad
+\|Q_UAe^{-sA}P\|\leq\frac{3\sqrt2}{2s}e^{-d^2/(8s)}.
+$$
+
+For the derivative, bound the absolute differentiated weight by the
+original weight times $1/(2s)+r^2/(4s^2)$ and split the Gaussian into
+two equal factors. The two remaining integrals sum to $3\sqrt2/(2s)$.
+Geometric means with the global bounds $e^{-gs}$ and
+$2e^{-gs/2}/(es)$ yield
+
+$$
+Z_0:=\|Q_Ue^{-sA}P\|\leq C_0e^{-c/s-gs/2},\qquad
+Z_2:=\|Q_UAe^{-sA}P\|\leq C_2s^{-1}e^{-c/s-gs/4}.
+$$
+
+For $z=e^{-sA}u$, local integration by parts against $\theta^2z$
+gives $\|\theta z'\|^2\leq Z_0Z_2\|u\|^2+
+2\|\theta'\|_\infty Z_0\|u\|\|\theta z'\|$. Absorption gives
+$\|Q_Kz'\|\leq(\sqrt{2Z_0Z_2}+2\|\theta'\|_\infty Z_0)\|u\|$,
+bounded by $C_1(1+s^{-1/2})e^{-c/s-gs/4}\|u\|$.
+Finally $(1+s^{-1})e^{-c/s}\leq(1+2/(ec))e^{-c/(2s)}$ proves the
+stated $L$. Only the fixed baseline is differentiated. $\square$
+
