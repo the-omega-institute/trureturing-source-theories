@@ -2079,3 +2079,122 @@ Only the standard library and the adjacent certificate JSON are needed; the prog
 The formalization targets are Theorem 214.1, Proposition 214.2 and Corollary 214.3 with exactly the displayed physical matrices, quantifiers, domains, clocks, starts and closed comparisons. They remain ordinary mathematical proof candidates awaiting Lean/kernel verification; no Lean source or frozen declaration is supplied here. The remaining two-below chamber, arbitrary primitive graphs and arbitrary $K$-valued payoffs, a terminating algorithm for ALL Q6.1 inputs, and universal field membership remain outstanding. [Q6.2](https://arxiv.org/html/2603.21449v1#S6.Thmlemma2) concerns its specific shift $Y^\dagger_{(H,G)}$; an asymptotically attaining Alice period does not prove that shift sofic or settle its periodic-point question.
 
 ## 追加锚（本行以下为增补区）
+
+## 215. The original two-below game's closed left slab and two-sided zero-rate contact
+
+This append complements accepted §214 ([PR #1228](https://github.com/the-omega-institute/trureturing-source-theories/pull/1228), exact merge `844ba7cf3999eb4775ab91c25e3f429c152ce2d4`), preserving all earlier source bytes and claims. The original source remains Tom Meyerovitch and Aidan Young, *Rationality and computability of the covering radius for sofic shifts*, arXiv:2603.21449v1, submitted 22 March 2026, CC BY 4.0. Its [§4, equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6) maximizes Alice's WHOLE legal walk before minimizing Bob's WHOLE responding walk. The displayed formula fixes Bob's graph despite an adjacent prose label typo. [Q6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1) asks for a terminating exact algorithm and field membership for ARBITRARY primitive graph pairs and $K=\mathbb Q(\sqrt2)$ payoffs. The result below proves a further restricted input family and its contact with §214; it does not resolve those arbitrary-input quantifiers.
+
+### 215.1. Exact value on the closed four-parameter left slab
+
+Keep precisely the eleven duration-one Alice edges, all 99 literal payoffs, Bob's complete three-vertex graph, both-index Y permutation, five charged preparations with fee ten, and conditional-row semantics (214.1)–(214.5). No normalization removes a physical scalar or restarts Bob. Use the same $(t_0,r_0,b_0,v_0)$ from (214.3), and put
+
+$$
+\begin{aligned}
+b_*&=18/23,\qquad \varepsilon=1/10000000,\\
+\mathcal E_-&=\{(t,r,b,v): |t-t_0|,|r-r_0|,|v-v_0|\le\varepsilon,\quad b_*-2/100000\le b\le b_*\},\\
+\mathcal E_+&=\{(t,r,b,v): |t-t_0|,|r-r_0|,|v-v_0|\le\varepsilon,\quad b_*\le b\le b_0+\varepsilon\}.
+\end{aligned}
+\tag{215.1}
+$$
+
+The three indicated neighborhoods vary INDEPENDENTLY; both slabs are closed. The right slab is exactly §214's $\mathcal E$.
+
+**Theorem 215.1 (Closed left value, exact output and physical starts).** For every real parameter point of $\mathcal E_-$, every independently prescribed/free Alice start (A, B or free) and Bob start (0, 1, 2 or free), with BOTH terminals free, the original optimized horizon scores obey
+
+$$
+H_n=nV_-+O(1),\qquad V_-=\frac b3-\frac6{23}.
+\tag{215.2}
+$$
+
+The error is uniform on the whole closed slab and over all twelve start conventions. The identical statement holds for the unchanged six-edge core. All strict chamber comparisons (213.3) hold throughout. At $b=b_*$ the limiting value is exactly zero, including closed comparisons. No numerical error constants from §214's larger box are asserted here. For represented $K$-inputs, $b=\beta_0+\beta_1\sqrt2$ gives the terminating exact output and threshold test
+
+$$
+(V_0,V_1)=\left(\frac{\beta_0}3-\frac6{23},\frac{\beta_1}3\right),\qquad
+V_-\le z\ \Longleftrightarrow\ 23b-18\le69z\quad(z\in K).
+\tag{215.3}
+$$
+
+Proof. The [frozen left certificate](../../../replay/q61-left-contact/input-affine_certificate.json) lists 42 rational affine columns, including zero, and 168 distinct (column, critical label) records. For each record ONE dominator $D_e(j)$ works for ALL three incoming Bob indices p. Its actual two-edge paths $p\to k\to l$ satisfy
+
+$$
+M_e(p,k)+R(k,l)+c_j(l)\le\lambda_-+c_{D_e(j)}(p),\qquad
+\lambda_-=-12/23+2b/3\le0.
+\tag{215.4}
+$$
+
+The independent literal verifier checks all 504 inequalities over the ENTIRE slab: 376 have strictly positive minima and 128 are affine identities. For an affine slack $f=f_0+f_tt+f_rr+f_bb+f_vv$, its exact minimum is
+
+$$
+f(t_0,r_0,b_0,v_0)+f_b(b_{\rm ext}-b_0)-\varepsilon(|f_t|+|f_r|+|f_v|),
+\tag{215.5}
+$$
+
+where $b_{\rm ext}=b_*-2/100000$ if $f_b\ge0$, otherwise $b_*$. This is minimization over four independent coordinates, not sampling. Every comparison uses exact rational arithmetic and squared rational comparisons in the positive embedding of $K$; strict $0<t,b<1$ separately justify the literal matrix branches.
+
+For $\Phi(S)=\max_j\min_p(S_p+c_j(p))$, the zero column and compact bounded columns give $\min S\le\Phi(S)\le\min S+C$, including singular prescribed-start rows. The actual pair minimum is at most each exhibited path. Associativity with the SAME incoming Bob index therefore gives $\Phi(T_{eR}S)\le\lambda_-+\Phi(S)$ for EVERY row with finite minimum and EVERY critical label. This proves a whole-word upper bound; no restriction to discovery words or forward-reachable rows, coordinate-dependent dominators, or reset at a pair boundary is used.
+
+The physical reductions retain duration: each preparation $U$ has entries $\le-7$, so $U\le L$ and $UR\le LL$; replacing preparations raises Bob's row and is legal with Alice's terminal free. This proves equality of original/core optimized scores at each horizon under the target free-terminal conventions. All 27 competing paths certify $L\le M_{X_-}R$ (an expensive exhibited path alone would not lower-bound a minimum). Replace q loops by these pairs, keep an actual initial R when starting at B, and complete a final critical edge by R. Each row minimum of R is zero, so completion preserves the true free-Bob-terminal score. The new length is $2m=n-\delta+q+\eta\ge n-1$, where $\delta,\eta\in\{0,1\}$. Since $\lambda_-\le0$, the pair bound gives $H_n\le n\lambda_-/2+O(1)$ with one global bounded error, even for arbitrarily many loops and at the contact.
+
+For the lower bound take the native 23-pair word
+
+$$
+Q=[Y_+][Y_-]^3[Y_+][Y_-]^4[Y_+][Y_-]^3[Y_+][Y_-]^4[Y_+][Y_-]^4,
+\qquad E_-=(0,1,0),
+\tag{215.6}
+$$
+
+where EVERY bracket is its literal critical edge FOLLOWED by R. It has 46 physical edges and signed spelling `+---+----+---+----+----`. The verifier retains all predecessor/intermediate choices in the actual min-plus product and proves the affine coefficient identity
+
+$$
+T_Q(E_-)=E_-+23\lambda_-\mathbf1.
+\tag{215.7}
+$$
+
+Of 621 competitor inequalities, 499 have strictly positive whole-slab minima, 118 are identities, and FOUR nonidentity slacks vanish on the closed contact face. Actual L from A or RL from B sends every prescribed/free Bob start to $-\mathbf1$. The sandwich $E_--2\mathbf1\le-\mathbf1\le E_--\mathbf1$ propagates through repeated Q by monotonicity and common-additive equivariance. At most 45 remaining physical edges have uniformly bounded costs ($|P|\le12$ is checked for all 99 entries), yielding $H_n\ge n\lambda_-/2-O(1)$ at EVERY horizon. The comparison eigenrow need not be physically prepared. This establishes the limit directly and proves (215.2). Exact field arithmetic decides domain membership and (215.3), including equality; the real-parameter identity is not an algorithm for arbitrary exact-real representations. $\square$
+
+### 215.2. Same cyclic Alice word, exact contact and Bob endpoint diagnosis
+
+**Proposition 215.2 (Two-sided contact of the original optimized value).** On $\mathcal E_-\cup\mathcal E_+$, the same cyclic Alice word (215.6), with its actual entry and bounded suffix, attains the optimized asymptotic value
+
+$$
+V(b)=\min\left(\frac b3-\frac6{23},\frac3{23}-\frac b6\right).
+\tag{215.8}
+$$
+
+For each fixed allowed $(t,r,v)$, V is continuous at $b_*$, negative on either side, zero at contact, and has exact left derivative $1/3$ and right derivative $-1/6$. These are derivatives in b of the actual optimized game. Bob has actual constant-state closed 46-edge responses attaining its minimum cycle mean: state 2 on the left, states 0 or 1 on the right, tied at contact. No uniqueness of responses or finite-horizon optimality of period prefixes is asserted.
+
+Proof. Theorem 215.1 and accepted Theorem 214.1 give the two values. The independent replay also rechecks the ENTIRE right slab, with its 33-column certificate, 396 upper path inequalities and 621 lower competitors. The accepted right spelling `---+----+---+----+---+-` is exactly (215.6) rotated by 15 PAIRS, or 30 physical edges. More strongly, in the SAME phase as (215.6), the full $3\times3$ min-plus product on the union is
+
+$$
+\begin{gathered}
+h=6-23b/3,\quad l=-12+46b/3,\quad g=-2+4b/3-v,\quad m=\min(h,l),\\
+Q=\begin{pmatrix}h&h+1&g+1\\g&h&g\\m&m+1&l\end{pmatrix}.
+\end{gathered}
+\tag{215.9}
+$$
+
+Each side is independently reconstructed from every singular Bob start, retaining all endpoints and checking 1809 competitors per slab plus the literal retained paths. In particular $Q_{00}=Q_{11}=h$ and $Q_{22}=l$ are the same affine formulas on both sides, although $Q_{20},Q_{21}$ change branch. Four slacks $18-23b$ in the left-selected transcript become negative to the right. Extrapolating that transcript would be invalid; the separate right reconstruction supplies (215.9).
+
+The diagonals are exact ONE-period minima with BOTH Bob endpoints equal to the indicated vertex. Staying at 0 or 1 on every physical edge costs $5(-b/3)+18(1-b)/3=h$; staying at 2 costs $5(2b/3)-18(2(1-b)/3)=l$, and $R_{jj}=0$. A diagonal alone would not determine the free-endpoint repeated-period game: mixed-period responses matter. All eight simple cycles in the full-period graph are checked, namely $(0),(1),(2),(0,1),(0,2),(1,2),(0,1,2),(0,2,1)$. Their means are $\ge m$, and a diagonal attains m. Indeed $h,l\ge m$, $m\le0$ and $g+1>0$; the five mixed-cycle totals are $h+1+g$, $g+1+m$, $g+m+1$, $h+1+g+m$ and $2g+m+2$, each at least its cycle length times m. Thus the exact minimum cycle mean is m and the physical rate is $m/46=V$.
+
+The same-phase eigenrows $E_-=(0,1,0)$ on the left and $E_+=(0,1,9b-7-v)$ on the right satisfy $E_\pm Q=E_\pm+m\mathbf1$ and remain in $[0,1]^3$ on their respective closed slabs. The replay checks all nine competitors for each identity; actual L/RL entry gives all starts as above. This proves attainment by the same physical cyclic Alice word without assigning a fictitious Bob boundary state. Formula (215.8) now gives the value and derivatives. $\square$
+
+**Corollary 215.3 (Independent terminal constraints change only bounded error).** On these two slabs, independently prescribing or freeing either player's terminal gives the SAME asymptotic value for all independent prescribed/free starts, at feasible horizons (in particular every sufficiently large horizon).
+
+Proof. For every nonempty word and every singular or finite starting Bob row, each fixed Bob terminal j has $F_{\rm free}(w;S)\le F_j(w;S)\le F_{\rm free}(w;S)+3$. Use a minimizing predecessor of the last edge and change ONLY its final destination; all 297 last-edge column-spread inequalities are checked for the eleven literal edge types. For Alice terminal A, use actual L or RL entry of length p=1 or 2 followed by $Q^kL^h$, with $n=p+46k+h$ and $0\le h\le45$. For terminal B, instead use $n=p+46k+h+1$ and append one actual $Y_+$ edge. These bounded suffixes and the eigenrow sandwich give $nV-O(1)$, while restricting Alice's terminal cannot raise her free-terminal upper bound; fixing Bob's endpoint adds at most 3. No claim concerns impossible small horizons such as B-to-B in one edge. $\square$
+
+### 215.3. Provenance, exact replay and remaining scope
+
+The Codex research author supplied the left slab and certificate; their [proof bytes](../../../replay/q61-left-contact/input-proof.txt), SHA-256 `7db82a585830ae4f139f899b33b65d83998d66d3b411347c783a262cb8253b90`, are preserved verbatim with the frozen candidate inputs. The separate [independent audit](../../../replay/q61-left-contact/independent-audit.txt) supplies the all-endpoint reconstruction, cycle-mean and fixed-terminal clarification. It adapts the accepted independent verifier, embeds the literal matrices, and executes/imports no author discovery, verifier or probe. This is context-informed independent checking, not blind or model-diverse consensus; no additional Pro/CLI review seat is claimed. The publication owner checks frozen hashes, replay equality and the stated scope. Meyerovitch and Young retain authorship of the original question; §§213–214 and their contributors retain their prior constructions and results. Source licenses remain unchanged; repository additions use Apache-2.0. The [provenance](../../../replay/q61-left-contact/provenance.json) and [frozen-input manifest](../../../replay/q61-left-contact/input-manifest.json) record exact versions and hashes, including the independently read arXiv v1 TeX; no global priority or later-version claim is made.
+
+Run ordinary Python with assertions enabled, from any location:
+
+```sh
+python3 -B replay/q61-left-contact/independent_verify.py
+```
+
+The path above is relative to the repository root; the program itself finds its two adjacent frozen certificate JSON files without relying on the current directory. It uses only the standard library, writes JSON to stdout, and imports no author code. The [observed independent result](../../../replay/q61-left-contact/independent-result.json) records exact whole-slab margins, selected paths, propagated rows, all endpoints, eight cycle means and the four failed cross-contact transcript comparisons. This finite arithmetic evidence supports the proofs above; it is not Lean/kernel verification or freezing.
+
+The precise new advance is the formerly uncertified left slab and its negative-to-zero-to-negative contact, with one common actual Alice cycle and competing actual Bob responses in the ORIGINAL optimized game. §214's dense same-clock chart obstruction at its zero-face fixture remains compatible with this value; that inherited all-k obstruction is not independently re-proved by this finite replay. The formalization targets are Theorem 215.1, Proposition 215.2 and Corollary 215.3 with exactly their displayed domains, physical clocks, offline quantifiers, starts, terminals and equality cases. They remain ordinary proof candidates. The rest of the two-below chamber, arbitrary primitive graph pairs, arbitrary $K$-payoffs, a terminating exact algorithm on ALL Q6.1 inputs and universal field membership remain outstanding. Periodic asymptotic attainment and actual closed Bob responses do not prove soficity or membership in the specific $Y^\dagger_{(H,G)}$ shift and do not resolve Q6.2.
+
+## 追加锚（本行以下为增补区）

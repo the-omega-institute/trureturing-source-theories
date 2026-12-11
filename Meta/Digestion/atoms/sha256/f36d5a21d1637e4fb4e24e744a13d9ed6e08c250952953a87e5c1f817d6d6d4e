@@ -1,0 +1,15 @@
+### 215.1. Exact value on the closed four-parameter left slab
+
+Keep precisely the eleven duration-one Alice edges, all 99 literal payoffs, Bob's complete three-vertex graph, both-index Y permutation, five charged preparations with fee ten, and conditional-row semantics (214.1)–(214.5). No normalization removes a physical scalar or restarts Bob. Use the same $(t_0,r_0,b_0,v_0)$ from (214.3), and put
+
+$$
+\begin{aligned}
+b_*&=18/23,\qquad \varepsilon=1/10000000,\\
+\mathcal E_-&=\{(t,r,b,v): |t-t_0|,|r-r_0|,|v-v_0|\le\varepsilon,\quad b_*-2/100000\le b\le b_*\},\\
+\mathcal E_+&=\{(t,r,b,v): |t-t_0|,|r-r_0|,|v-v_0|\le\varepsilon,\quad b_*\le b\le b_0+\varepsilon\}.
+\end{aligned}
+\tag{215.1}
+$$
+
+The three indicated neighborhoods vary INDEPENDENTLY; both slabs are closed. The right slab is exactly §214's $\mathcal E$.
+

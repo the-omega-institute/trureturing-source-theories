@@ -1,0 +1,70 @@
+{
+  "theory_research_pin": "f7793740bb84fe42c7b0242c5f57b55d00445f38",
+  "publication_base": "2fba20d035998416ada971aa25f377d643cbb477",
+  "accepted_section_214": {
+    "pr": 1228,
+    "merge": "844ba7cf3999eb4775ab91c25e3f429c152ce2d4"
+  },
+  "append": "215 only; all previous source bytes preserved",
+  "original_source": {
+    "authors": [
+      "Tom Meyerovitch",
+      "Aidan Young"
+    ],
+    "title": "Rationality and computability of the covering radius for sofic shifts",
+    "version": "arXiv:2603.21449v1",
+    "submitted": "2026-03-22",
+    "license": "CC BY 4.0",
+    "url": "https://arxiv.org/html/2603.21449v1",
+    "source_contract": "section 4 equation (6), whole Alice walk max then whole Bob responding walk min; arbitrary primitive graph pairs and Q(sqrt(2))-payoffs in Q6.1",
+    "reviewed_tex_sha256": "8a1eabed4a8769df3a65d7053241dd17b161d9bb3621218c768dea0e0145f7b8",
+    "existing_source_snapshot": "replay/q61-206/arxiv-v1.html",
+    "priority_claim": false
+  },
+  "contributors": {
+    "author": "Codex research author: q61-below-contact/proof.txt; exact bytes in input-proof.txt; left slab and certificate",
+    "reviewer": "Separate context-informed independent Codex implementation and mathematical audit; adapted accepted independent verifier, no author-code execution/import and no extra Pro/CLI seat",
+    "publisher": "Publication owner: checks frozen hashes, exact portable independent replay and proof-to-statement scope; authorship retained"
+  },
+  "scope": {
+    "left": "independent closed |t-t0|,|r-r0|,|v-v0|<=1/10000000; b in [18/23-2/100000,18/23]",
+    "right": "accepted section 214 extension independently rechecked: same t,r,v neighborhood; b in [18/23,b0+1/10000000]",
+    "value": "min(b/3-6/23,3/23-b/6)",
+    "endpoint_evidence": "full same-phase period, all 3x3 endpoints, 1809 competitors per side, all eight simple cycles; last-edge Bob endpoint spread <=3",
+    "finite_horizon": "H_n=nV+O(1), all twelve independent starts, free terminals; independent fixed/free-terminal extension at feasible horizons",
+    "numerical_error_constants_transferred": false
+  },
+  "replay": {
+    "command": "python3 -B replay/q61-left-contact/independent_verify.py",
+    "dependencies": [
+      "input-affine_certificate.json",
+      "accepted-right-certificate.json"
+    ],
+    "arithmetic": "standard-library exact rational affine forms and positive Q(sqrt(2)) embedding; entire closed independent-coordinate slabs",
+    "reference_output": "independent-result.json"
+  },
+  "status": "ordinary proof candidates pending Lean/kernel verification; no freezing",
+  "remaining": [
+    "rest of the two-below chamber",
+    "arbitrary primitive graph pairs and arbitrary Q(sqrt(2))-payoffs",
+    "terminating exact algorithm on all original Q6.1 inputs",
+    "universal field membership",
+    "Q6.2 specific Y-dagger shift"
+  ],
+  "repository_license": "Apache-2.0",
+  "preserved_sha256": {
+    "accepted-manuscript.txt": "c271c061103fe5d56912bfd8958bb2fc9a4cd798979a43207120fd5b99c32d4a",
+    "accepted-right-certificate.json": "850023967a251efb0a39d8d222f21f16d6ffa4fb34a16ffba28c921b854143b9",
+    "independent-audit.txt": "b7bbd847263f2626ea0f7ea3567a2c8174b4abd19876d5bab010ac121de27042",
+    "independent-result.json": "2f71a3f433cf9ac877b78629ea7e512989d27d58aaeb6e0ad7dd61eb1589b8de",
+    "independent_verify.py": "d1c39c9dd204f75c0ac60309bacbd9475e072926cdedb3ec7bebac176983bb15",
+    "input-affine-output.txt": "914d52eebcc2830cd40d8f0869393dc3f5650868ea8287ba744ed0b435112d62",
+    "input-affine_certificate.json": "b73c252af8c1bd24107a9285a6f35e85976ce5c8e518b604cc0399c0cabfe1f1",
+    "input-affine_verify_below.py": "dd3e52da43931646a3f658f0bea11832198fd3e57a436c57a3656e63189ae59c",
+    "input-bob-cycle-probe.py": "37d6a4a38f032f1cfd15b1bcb19a54f98a4d243dbc63968844a58651563bd025",
+    "input-candidate_columns.json": "f7c6b691410c58066d03e4a2ba7f48093f58f0eb836cd3c27442dcbfff3e337b",
+    "input-manifest.json": "e40874e10afd82418b8976f65539e188932de7f34dcf85965cbeda82020eceb0",
+    "input-proof.txt": "7db82a585830ae4f139f899b33b65d83998d66d3b411347c783a262cb8253b90",
+    "integrity-check.json": "0478cbe2d7cd865ca0b6bf783c570b2c2950801938ac9dfbed0198559064df13"
+  }
+}

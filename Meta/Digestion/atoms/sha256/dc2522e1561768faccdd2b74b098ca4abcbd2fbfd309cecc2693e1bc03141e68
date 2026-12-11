@@ -1,0 +1,25 @@
+**Proposition 215.2 (Two-sided contact of the original optimized value).** On $\mathcal E_-\cup\mathcal E_+$, the same cyclic Alice word (215.6), with its actual entry and bounded suffix, attains the optimized asymptotic value
+
+$$
+V(b)=\min\left(\frac b3-\frac6{23},\frac3{23}-\frac b6\right).
+\tag{215.8}
+$$
+
+For each fixed allowed $(t,r,v)$, V is continuous at $b_*$, negative on either side, zero at contact, and has exact left derivative $1/3$ and right derivative $-1/6$. These are derivatives in b of the actual optimized game. Bob has actual constant-state closed 46-edge responses attaining its minimum cycle mean: state 2 on the left, states 0 or 1 on the right, tied at contact. No uniqueness of responses or finite-horizon optimality of period prefixes is asserted.
+
+Proof. Theorem 215.1 and accepted Theorem 214.1 give the two values. The independent replay also rechecks the ENTIRE right slab, with its 33-column certificate, 396 upper path inequalities and 621 lower competitors. The accepted right spelling `---+----+---+----+---+-` is exactly (215.6) rotated by 15 PAIRS, or 30 physical edges. More strongly, in the SAME phase as (215.6), the full $3\times3$ min-plus product on the union is
+
+$$
+\begin{gathered}
+h=6-23b/3,\quad l=-12+46b/3,\quad g=-2+4b/3-v,\quad m=\min(h,l),\\
+Q=\begin{pmatrix}h&h+1&g+1\\g&h&g\\m&m+1&l\end{pmatrix}.
+\end{gathered}
+\tag{215.9}
+$$
+
+Each side is independently reconstructed from every singular Bob start, retaining all endpoints and checking 1809 competitors per slab plus the literal retained paths. In particular $Q_{00}=Q_{11}=h$ and $Q_{22}=l$ are the same affine formulas on both sides, although $Q_{20},Q_{21}$ change branch. Four slacks $18-23b$ in the left-selected transcript become negative to the right. Extrapolating that transcript would be invalid; the separate right reconstruction supplies (215.9).
+
+The diagonals are exact ONE-period minima with BOTH Bob endpoints equal to the indicated vertex. Staying at 0 or 1 on every physical edge costs $5(-b/3)+18(1-b)/3=h$; staying at 2 costs $5(2b/3)-18(2(1-b)/3)=l$, and $R_{jj}=0$. A diagonal alone would not determine the free-endpoint repeated-period game: mixed-period responses matter. All eight simple cycles in the full-period graph are checked, namely $(0),(1),(2),(0,1),(0,2),(1,2),(0,1,2),(0,2,1)$. Their means are $\ge m$, and a diagonal attains m. Indeed $h,l\ge m$, $m\le0$ and $g+1>0$; the five mixed-cycle totals are $h+1+g$, $g+1+m$, $g+m+1$, $h+1+g+m$ and $2g+m+2$, each at least its cycle length times m. Thus the exact minimum cycle mean is m and the physical rate is $m/46=V$.
+
+The same-phase eigenrows $E_-=(0,1,0)$ on the left and $E_+=(0,1,9b-7-v)$ on the right satisfy $E_\pm Q=E_\pm+m\mathbf1$ and remain in $[0,1]^3$ on their respective closed slabs. The replay checks all nine competitors for each identity; actual L/RL entry gives all starts as above. This proves attainment by the same physical cyclic Alice word without assigning a fictitious Bob boundary state. Formula (215.8) now gives the value and derivatives. $\square$
+
