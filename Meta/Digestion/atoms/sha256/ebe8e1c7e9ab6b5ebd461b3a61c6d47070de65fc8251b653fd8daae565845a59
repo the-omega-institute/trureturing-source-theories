@@ -1,0 +1,62 @@
+**Theorem 29.2 (Direct optimality if and only if).** A direct sign plan
+uses only arcs from $d_i<0$ to $d_j>0$. If $d\ne0$, its restricted
+minimum equals $\mathcal C(m,d)$ if and only if there are no stationary
+labels and the speeds $|d_i|/m_i$ are constant separately within each
+sign. The two sign speeds may differ. In that case every full optimizer
+is direct. In every other nonzero case every full optimizer carries
+positive mass on non-direct arcs. If $d=0$, the empty plan is optimal.
+
+Proof. Direct cuts are fixed: their active intervals are
+$[0,|d_i|/m_i]$. The aggregate negative and positive laws have positive
+piecewise constant densities throughout the interiors of their supports.
+Their antitone quantile matching is a continuous strictly decreasing
+map $f$ between the closed supports. It uniquely minimizes the mixed
+term $2\int xy$; the second moments and speed subtraction are fixed.
+It lifts to physical labels by their densities at the given radius.
+
+Suppose negative labels $i,k$ have speeds $v_i>v_k\ge0$, where the
+case $v_k=0$ also permits a stationary label. Choose $I=[L,R]$ of
+positive length inside $(v_k,v_i)$, away from the endpoints of the
+total negative support. Then $c=\min f(I)>0$; put $D=\max f(I)$
+and $\eta=L-v_k>0$. Remove mass $\epsilon$ from label $i$ on $I$
+in a direct optimizer, as a constant fraction of that portion.
+Replace a removed pair $(i,x)\to(j,y)$ by
+$(i,x)\to(k,t)$ and $(k,u)\to(j,y)$, with independent uniforms
+$$
+ t\in[0,\delta],\qquad u\in[v_k,v_k+\delta],\qquad
+ \delta=\epsilon/m_k.
+$$
+Use the removed source and target marginals exactly. At $k$, the target
+prefix is new and the source prefix is extended from $[0,v_k]$ to
+$[0,v_k+\delta]$. At every other label the original marginal is
+preserved. Thus this is feasible for (27.1) itself; all arcs have
+different labels. No compression is needed.
+
+The cost change per removed pair, including all speed penalties, is
+$$
+ (x+t)^2+(u+y)^2-(x+y)^2-v_k^2.
+$$
+Writing $t=\delta s$, $u=v_k+\delta r$ with $r,s\in[0,1]$, this is
+$$
+ 2(v_k-x)y+2\delta\{xs+(v_k+y)r\}+\delta^2(s^2+r^2).
+$$
+Choose $\delta>0$ no larger than
+$$
+ \min\left(1,\frac{\eta c}{2(R+v_k+D+1)},
+                 \frac{m_i|I|}{2m_k}\right).
+$$
+The expression is then at most $-\eta c<0$, and the selected fraction
+is at most $1/2$. Hence the total cost decreases by at least
+$\epsilon\eta c$. This works for every positive density $m_k$,
+however small, and arbitrary fixed speeds. Transposing treats unequal
+positive speeds. If any label is stationary, take any active negative
+label and an interior $I\subset(0,v_i)$ in the same construction.
+These cases exhaust failure of the stated conditions. Conversely,
+Theorem 29.1 at $k=0$ proves sufficiency and the assertion about all
+optimizers. Attainment of the full cell from §27.1 and strict comparison
+with the direct minimum give the remaining assertion. For $d=0$ all
+costs are nonnegative. $\square$
+
+The zero-value criterion (27.2) is different: unequal sign speeds can
+give a strictly negative value while every optimizer remains direct.
+

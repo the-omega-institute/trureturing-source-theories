@@ -1,0 +1,8 @@
+## 29. Unequal sign speeds and the exact criterion for direct routing
+
+Use the original marked cell (27.1), equivalently (27.9), at Theory
+revision `bc8bd5de3ba576c754c124339ae9de36fec9c7a2`. There are finitely many
+physical half-edge labels, each of positive thermal density $m_i$,
+with $\sum_i d_i=0$. Every distinct-label arc is allowed. Write
+$v_i=d_i/m_i$. No normalization of $\sum_i m_i$ is imposed.
+

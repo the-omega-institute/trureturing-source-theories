@@ -1,0 +1,29 @@
+**Corollary 29.3 (Every original hub requires non-direct cell traffic).**
+At preparation center zero, every hub of every model in the original
+positive circle of §25 has a strict gap between the direct restricted
+cell value and its true value. Every optimizer of its marked cell
+uses non-direct arcs.
+
+Proof. For hub parameter $r=x_i\in[-4/5,4/5]$, retain the two design
+edges and both physical endpoint labels of its loop. The thermal
+densities are $(1+r)/11,(1-r)/11,1/11,1/11$. Substituting the actual
+harmonic field and Neumann potential of §25 in (27.11) gives the signed
+outgoing speeds
+$$
+ H-Br,\quad -H-Br,\quad \frac{25r}{304},\quad\frac{25r}{304},
+ \qquad H=\frac{4075}{3876},\quad B=\frac{925}{816}.             \tag{29.7}
+$$
+The design speeds have opposite signs. At $r=0$ both loop labels
+are stationary. At $r\ne0$ they have the sign of $r$ and are slower
+than the design speed of that sign, since
+$$
+ H-(B+25/304)|r|\ge\frac{305}{3876}>0.
+$$
+Theorem 29.2 applies. At $r=0$ the exact cell value is the local
+number (28.4). At nonzero $r$, (29.1) does not apply, since one sign
+has two distinct speeds. Through Theorem 27.1 these are the actual
+local contributions to the centered continuum cubic coefficient of
+the prescribed harmonic preparations. The graph, ground metric,
+boundary observations and action remain exactly those of §§25–27;
+no auxiliary star preparation is substituted. $\square$
+

@@ -1,0 +1,120 @@
+**Theorem 29.1 (One speed per active sign).** Suppose the negative speeds
+are all $-p$ and the positive speeds all $q$, with $p,q>0$. Let $a,b>0$
+be their respective total densities, $k\ge0$ the total stationary density,
+and $A=ap=bq$. Set
+$$
+ s=(\sqrt a+\sqrt b)^2,\qquad z=\frac A{k+s}.
+$$
+Then the unrestricted marked optimum is
+$$
+ \mathcal C=-\frac{A^3}{6}(a^{-2}+b^{-2})
+       +\frac{A^3\{k(a+b)+s^2\}}{3ab(k+s)^2}.                 \tag{29.1}
+$$
+Every optimizer uses only negative-to-positive arcs, negative-to-stationary
+arcs and stationary-to-positive arcs. Negative source marginals have
+density $m_i$ on $[0,p]$, positive target marginals on $[0,q]$, and both
+stationary marginals on $[0,z]$. Their aggregate radial pairing is unique.
+Each relay direction carries mass $kz$. Freedom in assigning physical
+labels is precisely that consistent with these individual marginals and
+the radial pairing. In particular, if $k=0$, every optimizer is direct and
+$$
+                 \mathcal C=-\frac A6(p-q)^2.                 \tag{29.2}
+$$
+
+Proof. Stationary aggregation is Lemma 28.1. Put
+$$
+ X=\frac{A-(b+k)z}{a},\qquad Y=\frac{A-(a+k)z}{b}.
+$$
+Then $z<X<p$, $z<Y<q$, and
+$(X-z)(Y-z)=4z^2$. The decreasing map between the aggregate source and
+target radial laws is
+$$
+ f(x)=\begin{cases}
+ (A-(a+k)x)/b,&0\le x\le z,\\
+ (A-kz-ax)/b,&z\le x\le X,\\
+ (A-ax)/(b+k),&X\le x\le p.
+ \end{cases}                                                \tag{29.3}
+$$
+Its source law is $(a\mathbf1_{[0,p]}+k\mathbf1_{[0,z]})dx$ and
+target law $(b\mathbf1_{[0,q]}+k\mathbf1_{[0,z]})dy$; the pushforward
+identity follows by differentiating each affine piece. The seam values
+are $f(z)=Y$, $f(X)=z$, $f(0)=q$ and $f(p)=0$. No pair has both radii
+in $[0,z]$ except on null sets, so splitting each low mixture by density
+uses no stationary-to-stationary arc. Splitting each active group by
+density gives the required individual fluxes and capacities.
+
+Here is a dual on the entire unbounded radial domain. Choose $h'=f$ on
+$[0,p]$ with $h(z)=-z^2/2$, and define
+$j(y)=yf^{-1}(y)-h(f^{-1}(y))$ on $[0,q]$. Thus $j'=f^{-1}$, both
+functions are strictly concave, and $h(x)+j(f(x))=xf(x)$. Integration
+on the middle interval gives $2j(z)+z^2=4z^2-(X-z)(Y-z)=0$.
+Set $U=2h+x^2$, $W=2j+y^2$. They are strictly increasing on the active
+intervals, with $U(z)=W(z)=0$. Extend $U$ and $W$ constantly beyond
+$p$ and $q$, respectively, and extend $h=(U(p)-x^2)/2$,
+$j=(W(q)-y^2)/2$ there. These extensions remain concave: the derivative
+jumps from zero to $-p$ or $-q$ at the outer endpoint.
+
+For $0\le x\le p$, the minimum of $xy-j(y)$ is at $y=f(x)$.
+For $x>p$, it is at $y=0$ and $h(x)<h(p)=-j(0)$. This also proves
+the endpoint cases and gives
+$$
+ F(x,y):=(x+y)^2-U(x)-W(y)\ge0\quad(x,y\ge0),                 \tag{29.4}
+$$
+with equality exactly on the graph of (29.3). Write $h_p=h(p)$,
+$j_q=j(q)$. Direct integration gives the strictly positive numbers
+$$
+ h_p=\frac{A^2(k+3a+4\sqrt{ab}+b)}{2a(k+s)^2},\qquad
+ j_q=\frac{A^2(k+a+4\sqrt{ab}+3b)}{2b(k+s)^2}.                 \tag{29.5}
+$$
+Give the negative, positive and stationary labels prices
+$-\Lambda_-,+\Lambda_+,0$, where
+$\Lambda_-=2h_p+p^2/2$, $\Lambda_+=2j_q+q^2/2$. Their source and
+target capacity potentials are respectively
+$(U-U(p),0)$, $(0,W-W(q))$ and $(c_s,c_t)$, where
+$c_s(x)=\min(U(x),0)$ and $c_t(y)=\min(W(y),0)$. All are nonpositive.
+In the convention
+$\alpha_i(x)+\beta_j(y)+\lambda_j-\lambda_i\le
+(x+y)^2-(v_i^2+v_j^2)/2$, all ordered group slacks are as follows.
+Within-group rows concern distinct physical labels only.
+
+| Arc | Nonnegative dual slack |
+| --- | --- |
+| $-\to+$ | $F$ |
+| $-\to0$ | $F+W(y)-c_t(y)$ |
+| $0\to+$ | $F+U(x)-c_s(x)$ |
+| $+\to-$ | $(x+y)^2+2h_p+2j_q$ |
+| $+\to0$ | $(x+y)^2+2j_q-c_t(y)$ |
+| $0\to-$ | $(x+y)^2+2h_p-c_s(x)$ |
+| $-\to-$ | $2(h_p-h(x))+2xy+y^2$ |
+| $+\to+$ | $2(j_q-j(y))+2xy+x^2$ |
+| $0\to0$ | $(x+y)^2-c_s(x)-c_t(y)$ |
+
+The last six rows exclude all their arcs from every optimizer: the
+reverse rows are strictly positive, same-sign slack can vanish only
+at an outer endpoint paired with zero, and stationary-only slack is
+positive (including at $(0,0)$, where both clipping potentials are
+negative). The capacity bounds exclude atoms at the exceptional points.
+On a forward relay, zero slack further requires the stationary radius
+to be at most $z$. The strictly negative capacity potentials force
+saturation below $p,q,z$, respectively; zero arc slack excludes any
+extra tail. Equality in (29.4) then fixes the radial pairing. This proves
+the assertions about every optimizer, including $k=0$.
+
+The constructed plan saturates every nonzero capacity potential and
+uses only zero-slack arcs, so its objective equals the finite weak-dual
+bound. Its radial objective before speed subtraction is
+$$
+ \begin{aligned}
+ &(a+k)\int_0^z[q+x(1-(a+k)/b)]^2\,dx\\
+ &+(b+k)\int_0^z[p+y(1-(b+k)/a)]^2\,dy\\
+ &+a\int_z^X[(A-kz)/b+x(1-a/b)]^2\,dx.
+ \end{aligned}                                               \tag{29.6}
+$$
+Subtract $A(p^2+q^2)/2$. Substitution of $X,z$ and the elementary
+quadratic integral gives (29.1); setting $a=u^2,b=w^2,A=1$ reduces
+its algebra to rational identities, and cubic radius scaling restores
+$A^3$. When $k=0$, $f(x)=q-ax/b$ and (29.1) reduces to (29.2).
+When $a=b$, (29.1) is precisely (28.1), with its stationary-density
+ratio $k/a$. Its large-$k$ correction is
+$A^3(a^{-1}+b^{-1})/(3k)$, agreeing with (28.5). $\square$
+
