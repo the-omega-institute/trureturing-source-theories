@@ -1,0 +1,103 @@
+PASS: independent analytic and exact physical audit of the supplied Wu proof.
+Read-only Theory pin: 334b046c5e1e16858903e8624921d4f1c949d094.
+Author proof SHA-256: 175a24b79ff2413b0af37b10cb59991f89bda6eeada6da1621917e4870c2fafd.
+
+The entire author proof and executable were read. Its 105-check stdout exactly
+reproduces the supplied replay.json, including its actual proof hash. No author
+code is imported by independent_check.py. That separate replay passes 161 exact
+checks, all 16 original signed-Wick degree words at symbolic odds M,N, and 18
+literal matrix cases (q and its conjugate on three frames at three field pairs).
+Actual exponents include 2,3,3/2,5/2,5/3. The separate complex Householder frame
+differs from the author's witness. Finite checks support the following analytic
+audit; the universal result does not rest on sampling.
+
+Actual Wu v1: a fresh official https://arxiv.org/html/2610.33686v1 read has SHA-256
+c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892, identical to the
+already published primary-source bytes in replay/wu-real-exponent-491/wu-v1.html.
+Equations (2.1),(2.2),(2.4),(3.20)-(3.27),(3.54),(3.55) and Remark 3.15 were read.
+The ordinary trace, ss'/4 energy factor, both factor-two rates, mass entropy
+subtraction and Gibbs subtraction agree. Remark 3.15's unrestricted sufficient
+condition is not already proved in v1 and is not claimed proved by this sector.
+
+Signed model: in reference order 11,01,10,00, Jw=E10+E32 and Jc=-E20+E31 have the
+CAR, nilpotency and mixed signed adjoint CAR exactly. The diagonal Wick unitary
+is diag(-1,1,1,1) in this order, corresponding to diag(1,1,1,-1) in standard order.
+It commutes with D. Conjugating the literal physical generator by this unitary
+gives degree 0,1,1,2 on each local ordered Wick choice and the sum of degrees on
+all sixteen products. These symbolic full-basis checks independently verify the
+identification inherited from all-real (15.2), including spectator strings.
+No unsigned flip or bare lowering operator is silently called a Wick eigenword.
+
+Entropy: isospectrality cancels only Tr rho log rho-Tr D log D. The nonconstant
+log D term remains, with log D=(b-log T)I-b Jw Jw*-B Jc Jc*. Therefore actual
+Drel equals b Tr[(rho-D)Jw Jw*]+B Tr[(rho-D)Jc Jc*]. Target-first occupation
+weights are row sums, producing the exact -f m_i cells and positive reference
+constant K in (8). Centering uses row-plus-column CAR balances, counting loops
+twice; it neither bounds nor replaces the true entropy. Both exact matrix
+logarithms are independently reconstructed by spectral calculus in the replay.
+
+All signs: with Q=u^(q-1), thermal A0=gamma uQ(u+Q-2)/(uQ-1)>0 and
+B0=gamma(2uQ-u-Q)/(uQ-1)>0, and the two roots are 1 and 1/u. For q>=2,
+F'/z^(q-2) is strictly increasing, with the stated negative/positive limits,
+including q=2. The thermal sign is exactly sign((z-1)(uz-1)), giving the full
+cold pattern. Warm fw<delta/6 and phi_q(r)>=delta/(r+1)>=delta/3 imply
+A>delta^2/6. Warm B0>=1/10 follows by M<=4, r<=2, r+4/r-3>=1. At tau=r/R<=1/256,
+Fw(tau)>=59/640>0, while Fw(1/r)=-A/M<0 and Fw(1)=0. The same one-minimum
+argument gives all other warm signs for real noninteger exponents. All 32 costs
+are accounted for, including diagonal zeros and cold20/cold31 zeros.
+
+Continuum estimates: R>=512, log R>6, M<=4 and q>=2 follow from the actual field
+condition. Thermal A0<=4/R and the two gamma bounds give |Fc'|<=5q/R on [1/r,1],
+so p<=20q delta/R<=5delta^2/64. On [1/R,r/R], differentiating each of the three
+nonconstant terms gives [16q/R+4(q-1)+1]/R^(q-1)<=5q/R^(q-1). Thus
+h<=5q delta/R^q and kappa h<=90q/R^2<=45delta^2/65536. All inequalities have the
+correct direction and include closed boundaries. The reserves are strictly
+larger than 17273delta^2/196608 and 17delta^2/(192N), respectively, and therefore
+larger than the claimed delta^2/16 and delta^2/(16N). There is no compact upper
+cutoff hidden in the q,B estimates.
+
+Matching and dual: k=A0/N>0 and the cold thermal root imply B0=2gamma-k. Direct
+evaluation at r/R and 1/(rR) gives exactly
+nu-rh=(r-1)[gamma(r^(q-1)-r)+k(r^q-1)]>0.
+The q=2 first term vanishes but the second is strictly positive. The inherited
+complex polar inequality of Lemma 492.1 and Young with parameter delta give
+C21<=r C30+(9r/delta)(1-W10). Capacity holds by applying CAR to zJw+wJc and
+maximizing the scalar matrix coefficient. The identity (22) cancels each negative
+cost with the correct sign; the Sc30 residual is nu-rh. Evaluation at the Gibbs
+frame proves the exact centered constant A(1+1/N), which is also exactly
+p+p/N+kappa h+d4+d5. All terms in the dual are actual nonnegative physical slacks.
+
+Actual s versus q: fields are chosen using q=max(s,s'), but the conclusion uses
+the ORIGINAL actual exponent s and alpha_s(B). At fixed density, reference and
+generator the two mixed energy monomials exchange under s<->s'; ss', alpha and
+actual entropy agree. Thus Delta_s=Delta_s' at the same physical fields. The
+independent literal trace check includes both actual exponents, not just a
+relabeled q functional. No field, rate, density or cap is changed in this step.
+
+Equality: the two warm reserves and cold02 are strictly positive, so zero deficit
+forces W10=W32=1 and C02=0. Warm contraction equality gives the two common cold
+lines. The literal signed cold matrix gives C02=|beta0|^4 and forces the physical
+Gibbs arrangement. The masses are distinct, all positive at every finite allowed
+field. Conversely D is a zero. The normalized powered sandwich then gives
+exactly X=S^(1/s) I. There is no additional nonscalar faithful equality state.
+
+Quantifiers: for each finite s>1 and each b in (0,log4], the finite threshold
+B>=q log[256q/(exp(b/q)-1)] gives a nonempty unbounded cold ray. It is not a
+uniform all-exponent theorem at one fixed field pair. In particular it leaves
+the old (3log2,12log2) endpoint-exponent sectors open. The q=3 example and its
+conjugate use actual fields 3log(3/2),60log(3/2). The q=2 instance is only a
+consistency check of an exponent already covered by Wu. Neither a fixed compact
+faithful-density cold limit nor a local Gibbs theorem covers this full orbit as
+B increases and two masses tend to zero. No general-input or global norm/time
+claim follows, since the spectral class need not be semigroup invariant.
+
+Attribution: Wu owns the model, coefficient and original results. The preserved
+Pro direct answer at section 490 owns its original polar/capacity/five-row
+contribution. Prior authors and auditors own the moving-field geometry, generic
+real-power sign lemma, physical-normalization checks, sharper section 492 polar
+bound, signed-Wick transport, local/quartic results and conjugacy. The present
+author supplies the adaptive r row, matching identity and uniform noncompact
+estimates. This independent publication audit supplies source comparison,
+analytic verification and the separate exact checker. No new Pro/sshx review,
+exhaustive priority claim, Lean/kernel, frozen or official formalization
+acceptance is asserted. Earlier bytes and dispositions are not revised.

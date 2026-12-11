@@ -1,0 +1,68 @@
+**Theorem 493.2 (noncompact field sector, every finite exponent, Gibbs-only equality).** Let $s>1$ be finite, $q=\max(s,s/(s-1))$, and let the actual fields satisfy (493.1). For every $U\in U(4)$ and $\rho=U\operatorname{diag}(M,1,M/N,1/N)U^*/T$ as in (493.2)–(493.3), the original signed Wu functional satisfies
+
+$$
+\frac{T\Delta_s(\rho)}{g_s}
+\ge\frac{\delta^2}{16}\left[(1-W_{10})+\frac{1-W_{32}}{N}\right]
+ +(\nu-rh)C_{30}+R^c_{02}C_{02}\ge0,
+\tag{493.16}
+$$
+
+where $h,\nu,R^c_{02}$ are the exact $q$-exponent centered cold costs in (493.5) and Lemma 493.1. Their displayed coefficients are strictly positive. Equality holds exactly when $\rho=D$. Consequently Wu v1 (3.54), with its actual coefficient $\alpha_s(B)$, holds for every positive invertible $X$ whose normalized powered Gibbs sandwich $(G_sXG_s)^s/\operatorname{Tr}(G_sXG_s)^s$ lies on this orbit. The equality ray is exactly $X=cI$, $c>0$. Signed-Wick transport preserves this assertion for the original signed system.
+
+**Proof.** First take the actual exponent $q\ge2$. Lemma 492.1, for these literal signed jumps and every complex frame, gives
+
+$$
+|\sqrt{C_{21}}-\sqrt{C_{30}}|^2\le9(1-W_{10}).
+$$
+
+Weighted Young with parameter $\delta>0$ therefore gives the adaptive physical row
+
+$$
+C_{21}\le(1+\delta)C_{30}+9(1+1/\delta)(1-W_{10})
+=rC_{30}+\kappa(1-W_{10}).
+\tag{493.17}
+$$
+
+This uses the published complex geometry, including its singular polar cases; no real-frame restriction is introduced. The CAR also gives all balances and directed capacities $W_{ij}+C_{ij}\le1$: if $|z|^2+|w|^2=1$ then $A=zJ_w+wJ_c$ satisfies $A^*A+AA^*=I$, hence $\|A\|\le1$. Maximizing a scalar matrix coefficient proves the capacity, including loops.
+
+Define residual matrices by setting $S^w_{10}=S^w_{32}=0$, $S^c_{10}=S^c_{21}=S^c_{32}=0$, $S^c_{30}=\nu-rh$, and retaining all other centered entries. Lemma 493.1 makes every residual entry nonnegative. The exact dual identity is
+
+$$
+\begin{aligned}
+\Phi={}&\sum_{ij}S^w_{ij}W_{ij}+\sum_{ij}S^c_{ij}C_{ij}\\
+&+p(1-W_{10}-C_{10})+(p/N)(1-W_{32}-C_{32})\\
+&+h\{\kappa-\kappa W_{10}-C_{21}+rC_{30}\}
+ +d_4(1-W_{10})+d_5(1-W_{32}).
+\tag{493.18}
+\end{aligned}
+$$
+
+All variable coefficients follow from the definitions. The constant is exact as well. At the physical Gibbs frame $W_{10}=W_{32}=C_{20}=C_{31}=1$ and other transitions vanish. Its original energy and entropy are zero and $R^c_{20}=R^c_{31}=0$, so (493.8) gives
+
+$$
+K+\sum_i(y_i^w+y_i^c)=A(1+1/N)
+=p+p/N+\kappa h+d_4+d_5.
+$$
+
+Thus neither an entropy error nor a leftover constant is discarded. Every slack in (493.18) is nonnegative. Keeping $d_4,d_5$, $S^c_{30}$ and $S^c_{02}$ and using (493.9) proves (493.16) at $q$.
+
+If the deficit is zero, the strict positive coefficients force $W_{10}=W_{32}=1$ and $C_{02}=0$. Equality in the warm contractions gives, up to column phases,
+
+$$
+\psi_0=|1\rangle\otimes\varphi,\quad
+\psi_1=|0\rangle\otimes\varphi,\quad
+\psi_2=|1\rangle\otimes\xi,\quad
+\psi_3=|0\rangle\otimes\xi,\qquad \varphi\perp\xi.
+$$
+
+Write $\varphi=\alpha_0|1\rangle+\beta_0|0\rangle$. Two-dimensional unitarity and the actual signed cold jump give $C_{02}=|\beta_0|^4$. Thus $\varphi$ is cold-full, $\xi$ cold-empty, and $\rho=D$. Conversely $D$ gives zero. The powered sandwich equation $Y^s/S=D$ is equivalent to $X=S^{1/s}I$, yielding exactly the positive scalar ray.
+
+Finally keep the SAME density, physical fields and generator while changing the actual exponent $p$ to $p'$. In (493.6) the two cross terms, written using density masses, are
+
+$$
+H^{1-1/p}m_i^{1-1/p}m_j^{1/p},\qquad
+H^{1/p}m_i^{1/p}m_j^{1-1/p},\qquad H=e^{\text{actual mode field}}.
+$$
+
+They exchange under $p\leftrightarrow p'$. The remaining terms, $g_p$, $\alpha_p(B)$, and the true relative entropy are unchanged. Hence $\Delta_p(\rho)=\Delta_{p'}(\rho)$ at fixed $D,\rho,L$. Applying the $q$ proof proves (493.16) for the actual exponent $s$, with its stated equality. This is the inherited conjugate transport of VIII.459.6/§491, checked here at the new fields. $\square$
+

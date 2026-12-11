@@ -1,0 +1,322 @@
+A noncompact physical-field extension of Wu (3.54)
+Full faithful two-mode signed-CAR Gibbs orbits at every finite exponent
+
+Fixed read-only antecedent: Theory
+334b046c5e1e16858903e8624921d4f1c949d094,
+WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X, §§490–492.
+The supplied ../../original-anchors-next-dec11/wu-polar-extension was read.
+Original problem and coefficient: Jinsong Wu, arXiv:2610.33686v1,
+(2.2), (2.4), (3.20)–(3.27), (3.54)–(3.55), Remark 3.15.
+
+THEOREM.
+Let 1<s<infinity, s'=s/(s-1), and q=max(s,s')>=2. Independently choose
+finite physical fields b,B satisfying
+
+  0<b<=log 4,
+  r=exp(b/q), R=exp(B/q),
+  R >= 256 q/(r-1).                                      (1)
+
+The cap is the actual field B. It is not an adjustable proof parameter.
+Let M=exp(b)=r^q, N=exp(B)=R^q, delta=r-1, and use the reference order
+(e0,e1,e2,e3)=(|11>,|01>,|10>,|00>) with warm coordinate first. Set
+
+  Jw=E10+E32, Jc=-E20+E31,
+  m=(M,1,M/N,1/N), T=(M+1)(1+1/N), D=diag(m)/T.
+
+For EVERY U in U(4), with columns psi_i, let
+
+  rho=U diag(m) U*/T,
+  Wij=|<psi_i,Jw psi_j>|^2, Cij=|<psi_i,Jc psi_j>|^2.
+
+Use the ORIGINAL positive generator
+
+  K_J(X)={J*J,X}/2-J*XJ,
+  L= [2K_Jw+2M K_Jw*]/(1+M)
+      +[2K_Jc+2N K_Jc*]/(1+N),                           (2)
+
+where K_Jw* means K_(Jw*) and likewise for cold. For any exponent p>1,
+write p'=p/(p-1), g_p=pp'/2, G_p=D^(1/(2p)), Y=G_p X G_p,
+S=Tr(Y^p), and
+
+  alpha_p(B)=pp' sinh(B/(2p)) sinh(B/(2p'))/[B sinh(B/2)],
+  Delta_hom,p(X)= (pp'/4) Tr(Y^(p-1) G_p L(X) G_p)
+    -alpha_p(B)[Tr(Y^p log Y^p)-S log S-Tr(Y^p log D)].    (3)
+
+Define Delta_p(rho) by putting X=G_p^-1 rho^(1/p) G_p^-1; thus S=1.
+In standard tensor order 00,01,10,11, the diagonal unitary
+C_Wick=diag(1,1,1,-1) commutes with D and transports (2) to Wu's
+signed-Wick degree generator, as in the all-real volume (15.2) and
+§491.1. This preserves (3), the entire complex orbit, and scalar
+equality. Thus the theorem applies to the original signed system.
+Then, for every U above,
+
+  T Delta_s(rho)/g_s
+    >= delta^2/16 [(1-W10)+(1-W32)/N]
+       +(nu-r h) C30 + Rc02 C02 >=0.                     (4)
+
+The coefficients h,nu,Rc02 are the exact q-exponent centered cold costs
+specified below; h>0, nu-rh>0, Rc02>0. Equality holds precisely when
+rho=D. For every positive scale S, the conclusion is the original
+homogeneous (3.54) for every positive invertible X with
+(G_s X G_s)^s/S on this orbit. Its equality ray is X=cI, c>0.
+
+Quantifier boundary: the allowed fields depend explicitly on q through
+(1). This is a noncompact field/exponent sector, NOT an assertion that
+one fixed pair (b,B) works for all s by this certificate. In particular
+it does not close the missing endpoint-exponent sectors at the earlier
+fixed fields (3 log 2,12 log 2), whose warm field exceeds log 4.
+
+1. Exact physical reduction, including the entropy.
+
+First prove the assertion at exponent q>=2. Write g=g_q and
+x=(r,1,r/R,1/R), so x_i^q=m_i. For a mode of root odds u and actual
+odds H=u^q, modular conjugation of (2) gives the directed energy cell,
+after division by g,
+
+ E_u(x,y)=[H x^q+y^q-u^(q-1)x^(q-1)y-u x y^(q-1)]/(1+H)
+         =(u x-y)[(u x)^(q-1)-y^(q-1)]/(1+H).            (5)
+
+This keeps both factor-two rates and the pp'/4 energy prefactor.
+The original hyperbolic coefficient gives exactly
+
+ fc=alpha_q(B) B/g=phi_q(R), fw=fc log(r)/log(R),
+ phi_q(u)=(u-1)(u^(q-1)-1)/(u^q-1).                     (6)
+
+There is no entropy surrogate here: rho and D have identical spectra,
+so Tr(rho log rho)=Tr(D log D), while
+
+ log D=(b-log T)I-b Jw Jw*-B Jc Jc*.
+
+Consequently the actual relative entropy is
+
+ Drel(rho||D)=b Tr[(rho-D)Jw Jw*]+B Tr[(rho-D)Jc Jc*].    (7)
+
+The empty occupations of the reference columns are (0,1,0,1) and
+(0,0,1,1). With target index first, define
+
+ Gw_ij=E_r(x_i,x_j)-fw m_i,
+ Gc_ij=E_R(x_i,x_j)-fc m_i,
+ K=fw(1+1/N)+fc(M+1)/N.
+
+Then the ORIGINAL functional is identically
+
+ Phi=T Delta_q(rho)/g=K+sum Gw_ij Wij+sum Gc_ij Cij.       (8)
+
+For each mode let y_i=G_ii/2 and R_ij=G_ij-y_i-y_j.
+The CAR balances sum_j(Vij+Vji)=1, counting a loop twice, give
+sum_ij(y_i+y_j)Vij=sum_i y_i. All centered diagonals vanish.
+
+2. Generic real-power signs and a new cold matching identity.
+
+For one mode set gamma=1/(1+u^q), f its entropy coefficient. Its
+centered cost at (x,y) is y^q F(x/y), with
+
+ F(z)=A0 z^q-gamma u^(q-1)z^(q-1)-gamma u z+B0,
+ A0=[gamma(u^q-1+u^(q-1)+u)-f]/2,
+ B0=[gamma(1-u^q+u^(q-1)+u)+f]/2.                        (9)
+
+At f=phi_q(u), writing Q=u^(q-1),
+
+ A0=gamma uQ(u+Q-2)/(uQ-1)>0,
+ B0=gamma(2uQ-u-Q)/(uQ-1)>0,
+ F(1)=F(1/u)=0.                                         (10)
+
+For any A0>0 and q>=2, F'(z)/z^(q-2) is strictly increasing:
+its derivative is q A0+(q-2)gamma u z^(1-q)>0.
+Its limiting signs are negative and positive. Thus F has exactly one
+critical point, a strict minimum. At the thermal coefficient its signs
+are precisely those of (z-1)(u z-1). This is the generic argument of
+§491.1, used here at different, noncompact physical fields.
+
+For cold u=R, define
+
+ p=-Rc10, h=-Rc21, nu=Rc30, k=A0/N, gamma=1/(1+N).
+
+Because r>1 and R>r, the cold signs are:
+negative exactly at 10,21,32; zero on the diagonal and at 20,31;
+strictly positive at every forward entry i<j and at 30.
+Also Rc32=-p/N. In particular p,h,Rc02 are positive.
+
+The two thermal roots in (10) imply B0=2gamma-k. Direct substitution
+at the ACTUAL spectral ratios gives
+
+ h=gamma(r+r^(q-1)-2)-k(r^q-1),
+ nu=k+(2gamma-k)r^q-gamma(r+r^(q-1)),
+
+ nu-rh=(r-1)[gamma(r^(q-1)-r)+k(r^q-1)]>0.              (11)
+
+The first bracket term is nonnegative because q>=2, and the second
+is strictly positive, including q=2. This exact identity, rather than
+a lower estimate of the older nu-2h residual, allows a field-dependent
+Young coefficient r arbitrarily close to one.
+
+3. Uniform warm signs on the noncompact field sector.
+
+From (1), 1<r<=2, 0<delta<=1, R>=512, and log R>6. The last claim uses
+log 512=9 log 2>6; log 2>2/3 follows from the positive atanh series.
+Also R>r^2 and M=r^q<=4. Since 0<fc<1 and log r<=delta,
+
+ 0<fw<delta/6.
+
+For q>=2, phi_q(r)>=phi_2(r)=delta/(r+1)>=delta/3. Indeed the
+function delta(Q-1)/(rQ-1) increases in Q=r^(q-1)>=r. Therefore
+
+ A:=-Rw10=(M-1)[phi_q(r)-fw]/2 > delta^2/6,              (12)
+
+using M>=r^2 and M-1>=2delta. Moreover Rw32=-A/N.
+The warm A0 in (9) is positive, since lowering f below its thermal
+value increases A0. Its other endpoint coefficient satisfies
+
+ B0 >= [1+r-M+M/r]/[2(1+M)] >=1/10.                     (13)
+
+In fact 1+r-M+M/r>=r+4/r-3>=1, by (r-2)^2>=0.
+Put tau=r/R<=1/256. Since gamma_w r^(q-1)<1,
+gamma_w r<=1, and tau^(q-1)<=tau,
+
+ F_w(tau)>=1/10-2tau>=59/640>0.                         (14)
+
+Also F_w(1)=0 and F_w(1/r)=-A/r^q<0. The one-minimum argument following
+(10) therefore proves F_w>0 for 0<z<=tau and for z>1. The other reversed
+ratios of the ordered x are 1/R,1/(rR),r/R,1/R, all <=tau. Thus the
+ONLY negative warm costs are 10 and 32; all other off-diagonal warm
+costs are strictly positive. This assertion covers real, noninteger q.
+
+4. Exact continuum estimates for the cold costs.
+
+These estimates use differentiation on closed intervals, not sampling.
+For the thermal cold coefficients (10), since q>=2 and N>=2,
+
+ A0 <=4/R, gamma R^(q-1)<=1/R, gamma R<=R^(1-q).         (15)
+
+For example A0<=2 R^(q-1)/(N-1)<=4/R.
+For z in [1/r,1], (9) gives |F'_c(z)|<=5q/R. As F_c(1)=0,
+
+ p=-r^q F_c(1/r)
+   <=5q r^(q-1)delta/R <=20q delta/R <=5delta^2/64.       (16)
+
+For z in [1/R,r/R], use r^(q-1),r^(q-2)<=M<=4 and R>=16:
+
+ |F'_c(z)| <= [16q/R+4(q-1)+1]/R^(q-1)
+            <=5q/R^(q-1).
+
+Since F_c(1/R)=0,
+
+ h=-F_c(r/R)<=5q delta/R^q.                             (17)
+
+Let kappa=9r/delta<=18/delta. Equations (1) and (17) imply
+
+ kappa h<=90q/R^q<=90q/R^2<=45delta^2/65536.             (18)
+
+Consequently, with the exact reserves
+
+ d4=A-p-kappa h, d5=(A-p)/N,
+
+one has
+
+ d4 > [1/6-5/64-45/65536]delta^2
+     =17273 delta^2/196608 >delta^2/16,
+ d5 >17delta^2/(192N)>delta^2/(16N).                     (19)
+
+No constants depend on a hidden compact upper bound on q or B.
+
+5. Common complex frame geometry and the full dual identity.
+
+Lemma 492.1 proves for the literal signed jumps and EVERY complex frame
+
+ |sqrt(C21)-sqrt(C30)|^2<=9(1-W10).                      (20)
+
+This is the supplied polar-extension input, not a new geometric claim.
+Weighted Young with its positive parameter delta yields the new row
+
+ C21 <=(1+delta) C30+9(1+1/delta)(1-W10)
+      =r C30+kappa(1-W10).                             (21)
+
+The same signed CAR gives Wij+Cij<=1 and the eight balances. For clarity,
+if |z|^2+|w|^2=1, zJw+wJc satisfies A*A+AA*=I, hence has norm <=1;
+maximizing its scalar matrix coefficient proves the directed capacity.
+No restriction on column phases or on U is imposed.
+
+Start from the exact R matrices. Define Sw10=Sw32=0,
+Sc10=Sc21=Sc32=0, Sc30=nu-rh, and retain all other R entries.
+All S entries are nonnegative by §§2–3 and (11). The identity is
+
+ Phi=sum Sw_ij Wij+sum Sc_ij Cij
+   +p(1-W10-C10)+(p/N)(1-W32-C32)
+   +h[kappa-kappa W10-C21+r C30]
+   +d4(1-W10)+d5(1-W32).                               (22)
+
+Its coefficients follow directly from the definitions. Its constant
+cancels exactly: at the Gibbs frame W10=W32=C20=C31=1 and all other
+transitions vanish, both original energy and entropy are zero, and
+Rc20=Rc31=0. Thus the centered constant in (8) is A(1+1/N), equal to
+p+p/N+kappa h+d4+d5. There is no discarded constant or entropy error.
+All slacks in (22) are nonnegative physical slacks. Keeping four terms
+and applying (19) proves (4) at q.
+
+6. Equality and conjugate transport at the SAME physical fields.
+
+If the original deficit vanishes, (4) forces W10=W32=1 and C02=0.
+Contraction equality implies, up to column phases,
+
+ psi0=|1> tensor phi, psi1=|0> tensor phi,
+ psi2=|1> tensor xi,  psi3=|0> tensor xi, phi perpendicular xi.
+
+For phi=alpha0|1>+beta0|0>, two-dimensional unitarity and the signed cold
+jump give C02=|beta0|^4. Hence phi is cold-full, xi cold-empty, and
+rho=D. Conversely D has zero energy and zero entropy. In observable
+coordinates Y^s/S=D implies X=S^(1/s)I, exactly the positive scalar ray.
+
+Finally the original energy, at a fixed density and fixed fields, is
+invariant under p<->p'. In (5), written using the density masses, its
+two cross terms are
+
+ H^(1-1/p)m_i^(1-1/p)m_j^(1/p),
+ H^(1/p)m_i^(1/p)m_j^(1-1/p).
+
+They exchange under p<->p'; pp', alpha_p, and the TRUE entropy are also
+unchanged. Thus Delta_s(rho)=Delta_s'(rho) for the same rho,D,L.
+Applying the q proof proves the stated theorem for every finite s>1.
+This is the inherited conjugacy mechanism of VIII.459.6/§491, explicitly
+checked here, not a new conjugacy theorem.
+
+7. A concrete new four-eigenvalue instance and the remaining problem.
+
+Take q=3, r=3/2, R=(3/2)^20. Then M=27/8<4,
+R=3486784401/1048576>1536=256q/(r-1). The physical fields are
+b=3 log(3/2), B=60 log(3/2); the actual odds are (3/2)^3 and (3/2)^60.
+Every complex frame is covered at s=3 and s=3/2. All four Gibbs masses
+are distinct and positive. The replay computes the original matrix
+energy, actual entropy, signed transitions and the complete dual on
+a dense, genuinely complex exact Householder frame. It also checks
+the boundary instance q=2,r=2,R=512, a noninteger q=5/2 instance,
+and a q=4 instance.
+
+This is a field extension with an unbounded cold field and an unbounded
+exponent parameter, not an enlargement from 7.9 to a nearby scalar
+cutoff at the old fields. The new inputs are the adaptive row (21),
+the exact matching identity (11), and uniform estimates (12)–(19).
+The common-frame polar geometry, physical reduction, real-power sign
+argument, equality geometry and conjugacy are inherited and credited.
+
+Targeted pin-scoped overlap checks read the all-real repeated-middle
+and four-root-thickening statements (4.4,6.1,7.1,15.1), the tracial
+spectator cold theorem 21.1, and the relevant published field/sector
+statements. They do not supply this full complex, four-distinct-level,
+nontracial Gibbs-orbit theorem on (1): repeated-middle and equal-field
+hypotheses fail, the tracial spectator is excluded by b>0, a local state
+neighborhood does not cover every U, and compact faithful-density
+cold limits do not cover a spectrum whose two lower masses approach
+zero with B. This is repo-derived; no exhaustive external-priority
+claim or new independent Pro/sshx review is asserted.
+
+Arbitrary input spectra outside inherited local tubes, the fixed fields
+(3 log2,12 log2) near exponent endpoints, other mode counts and signs,
+and unrestricted Conjecture 3.14 remain open here. A spectral orbit need
+not be semigroup invariant, so no global p-to-r norm theorem follows
+from this result alone. No original physical counterexample was found.
+Numerical endpoint searches motivated the field extension but are not
+used in this proof or in the exact replay.
+
+All new artifacts stay in this directory. Shared repositories were
+read only at the specified SHA; no clone, worktree, Lean, publication,
+remote write, or new Markdown file was used.

@@ -1881,3 +1881,311 @@ The first imports no author proof code. It verifies 87 exact identities, all res
 The sufficient endpoint $79/10$ is conservative. The audit also brackets a later failure of this new warm reserve between $79/10$ and $1581/200$; this append claims neither a maximal dual interval nor a physical truth boundary. It proves the original inequality only on the fixed faithful four-eigenvalue Gibbs orbit, for all complex frames and the stated exact exponent interval. Arbitrary input spectra, other physical fields, modes, signs, the unrestricted conjecture and global norm/time equivalence remain outside this result. No new spectral-tube radius, Lean/kernel verification, frozen status or completion of the formalization request is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 493. A noncompact physical-field sector for every finite Wu exponent
+
+This append audits the supplied [complete proof](../../../../replay/wu-noncompact-field-493/proof.txt) at the fixed read-only Theory pin `334b046c5e1e16858903e8624921d4f1c949d094`. It uses the complex-frame geometry of §492 and the physical real-power reduction of §491, but changes the allowed physical fields. Earlier manuscript bytes, claim identities and dispositions are preserved. The [independent audit](../../../../replay/wu-noncompact-field-493/independent-audit.txt) and [source attribution](../../../../replay/wu-noncompact-field-493/provenance.json) specify the evidence and inherited contributions. Registration remains on the actual existing request [#1256](https://github.com/the-omega-institute/trureturing-requests/issues/1256).
+
+### 493.1. Actual fields, signed generator and exact entropy
+
+For a finite real $s>1$, put $s'=s/(s-1)$ and $q=\max(s,s')\ge2$. Choose finite physical fields satisfying
+
+$$
+0<b\le\log4,\qquad r=e^{b/q},\qquad R=e^{B/q},\qquad
+R\ge\frac{256q}{r-1}.
+\tag{493.1}
+$$
+
+The actual odds are $M=e^b=r^q$ and $N=e^B=R^q$; the actual common cap is $B$. In particular $B>b>0$. Set $\delta=r-1$, $x=(r,1,r/R,1/R)$, $m_i=x_i^q$, and
+
+$$
+\begin{gathered}
+T=(M+1)(1+1/N),\qquad D=\operatorname{diag}(M,1,M/N,1/N)/T,\\
+J_w=E_{10}+E_{32},\qquad J_c=-E_{20}+E_{31},\qquad
+K_J(X)=\tfrac12\{J^*J,X\}-J^*XJ,\\
+L=\frac{2K_{J_w}+2M K_{J_w^*}}{1+M}
+  +\frac{2K_{J_c}+2N K_{J_c^*}}{1+N}.
+\tag{493.2}
+\end{gathered}
+$$
+
+The warm-first reference order is $(|11\rangle,|01\rangle,|10\rangle,|00\rangle)$ and transition indices are target first. For any complex orthonormal frame with columns $\psi_i$, write
+
+$$
+\rho=\frac1T\sum_i m_i|\psi_i\rangle\langle\psi_i|,\qquad
+W_{ij}=|\langle\psi_i,J_w\psi_j\rangle|^2,\qquad
+C_{ij}=|\langle\psi_i,J_c\psi_j\rangle|^2.
+\tag{493.3}
+$$
+
+For any actual exponent $p>1$, let $p'=p/(p-1)$, $g_p=pp'/2$, $G_p=D^{1/(2p)}$, $Y=G_pXG_p$ and $S=\operatorname{Tr}Y^p$. Use the original homogeneous functional
+
+$$
+\begin{aligned}
+\Delta_{\mathrm{hom},p}(X)
+={}&\frac{pp'}4\operatorname{Tr}(Y^{p-1}G_pL(X)G_p)\\
+&-\alpha_p(B)\{\operatorname{Tr}(Y^p\log Y^p)-S\log S-\operatorname{Tr}(Y^p\log D)\},\\
+\alpha_p(B)={}&\frac{pp'\sinh(B/(2p))\sinh(B/(2p'))}{B\sinh(B/2)}.
+\tag{493.4}
+\end{aligned}
+$$
+
+Define $\Delta_p(\rho)$ by taking $X=G_p^{-1}\rho^{1/p}G_p^{-1}$, so $S=1$. Positive homogeneity gives $\Delta_{\mathrm{hom},p}(X)=S\Delta_p(Y^p/S)$. This is exactly Wu v1 (2.1), (2.2), (2.4), (3.54) and (3.55), with both entropy subtractions and the factor-two rates. In standard order $00,01,10,11$, $C_{\mathrm{Wick}}=\operatorname{diag}(1,1,1,-1)$ commutes with $D$ and transports (493.2) to Wu's signed-Wick degree generator by all-real (15.2). In the reference order it is $\operatorname{diag}(-1,1,1,1)$. This transports the entire complex orbit, the deficit and the scalar equality ray. The independent replay verifies the degree action on all sixteen ordered signed-Wick basis words at symbolic actual odds $M,N$, in addition to checking the literal matrix functional below.
+
+At exponent $q$, define the directed energy cell, entropy coefficients, and centered costs by
+
+$$
+\begin{gathered}
+E_u(a,d)=\frac{(ua-d)((ua)^{q-1}-d^{q-1})}{1+u^q},\qquad
+\phi_q(u)=\frac{(u-1)(u^{q-1}-1)}{u^q-1},\\
+f_c=\alpha_q(B)B/g_q=\phi_q(R),\qquad
+f_w=f_c\frac{\log r}{\log R},\\
+G^w_{ij}=E_r(x_i,x_j)-f_wm_i,\quad
+G^c_{ij}=E_R(x_i,x_j)-f_cm_i,\quad
+y_i^a=G^a_{ii}/2,\quad
+R^a_{ij}=G^a_{ij}-y_i^a-y_j^a\quad(a=w,c).
+\tag{493.5}
+\end{gathered}
+$$
+
+The letter $d$ in $E_u(a,d)$ is a scalar root, unrelated to the density $D$. The modular relation $G_qJG_q^{-1}=u^{-1/2}J$ gives the expansion
+
+$$
+E_u(a,d)=\frac{u^qa^q+d^q-u^{q-1}a^{q-1}d-uad^{q-1}}{1+u^q},
+\tag{493.6}
+$$
+
+including the factor $pp'/4$ in (493.4). There is no entropy approximation: $\rho$ and $D$ have identical spectra, so their spectral logarithm traces agree, while $\log D=(b-\log T)I-bJ_wJ_w^*-BJ_cJ_c^*$. Thus the actual relative entropy is
+
+$$
+D(\rho\|D)=b\operatorname{Tr}[(\rho-D)J_wJ_w^*]
+             +B\operatorname{Tr}[(\rho-D)J_cJ_c^*].
+\tag{493.7}
+$$
+
+The reference empty occupations are $(0,1,0,1)$ and $(0,0,1,1)$. Consequently
+
+$$
+\Phi:=T\Delta_q(\rho)/g_q
+=K+\sum_{ij}G^w_{ij}W_{ij}+\sum_{ij}G^c_{ij}C_{ij},\qquad
+K=f_w(1+1/N)+f_c(M+1)/N.
+\tag{493.8}
+$$
+
+The CAR balances $\sum_j(V_{ij}+V_{ji})=1$ for $V=W,C$, counting a loop twice, make the centering contribution exactly $\sum_i y_i^a$. In particular every diagonal centered cost vanishes.
+
+### 493.2. Continuum signs, adaptive matching and strict reserves
+
+**Lemma 493.1 (noncompact real-power signs and reserves).** Under (493.1), the only negative warm centered costs are $R^w_{10},R^w_{32}$. The cold negative costs are exactly $R^c_{10},R^c_{21},R^c_{32}$; its off-diagonal zeros are $R^c_{20},R^c_{31}$. Every remaining off-diagonal cost is strictly positive. Set
+
+$$
+\begin{gathered}
+A=-R^w_{10},\quad p=-R^c_{10},\quad h=-R^c_{21},\quad \nu=R^c_{30},\quad
+\kappa=9r/\delta,\\
+d_4=A-p-\kappa h,\qquad d_5=(A-p)/N.
+\end{gathered}
+$$
+
+Then $R^w_{32}=-A/N$, $R^c_{32}=-p/N$, and
+
+$$
+\begin{gathered}
+A>\delta^2/6,\qquad 0<p\le5\delta^2/64,\qquad
+0<h\le5q\delta/R^q,\qquad \kappa h\le45\delta^2/65536,\\
+d_4>\frac{17273}{196608}\delta^2>\frac{\delta^2}{16},\qquad
+d_5>\frac{17\delta^2}{192N}>\frac{\delta^2}{16N},\qquad
+\nu-rh>0.
+\tag{493.9}
+\end{gathered}
+$$
+
+**Proof.** For one mode let $\gamma=(1+u^q)^{-1}$ and $f$ be its entropy coefficient. Its homogeneous centered cost at roots $(a,d)$ is $d^q F(a/d)$, where
+
+$$
+\begin{gathered}
+F(z)=A_0z^q-\gamma u^{q-1}z^{q-1}-\gamma uz+B_0,\\
+A_0=\{\gamma(u^q-1+u^{q-1}+u)-f\}/2,\qquad
+B_0=\{\gamma(1-u^q+u^{q-1}+u)+f\}/2.
+\tag{493.10}
+\end{gathered}
+$$
+
+At $f=\phi_q(u)$, write $Q=u^{q-1}$. Direct algebra gives
+
+$$
+A_0=\frac{\gamma uQ(u+Q-2)}{uQ-1}>0,\qquad
+B_0=\frac{\gamma(2uQ-u-Q)}{uQ-1}>0,\qquad
+F(1)=F(1/u)=0.
+\tag{493.11}
+$$
+
+For any $A_0>0$ and $q\ge2$, $F'(z)/z^{q-2}$ is strictly increasing with derivative $qA_0+(q-2)\gamma uz^{1-q}>0$ and negative and positive limiting signs. Thus $F$ has exactly one critical point, a strict minimum. At the thermal coefficient its signs are precisely those of $(z-1)(uz-1)$. This is the inherited generic argument of Lemma 491.1, now applied at different fields. Since $R>r>1$, the spectral ratios in (493.5) give exactly the stated cold signs and homogeneity gives $R^c_{32}=-p/N$.
+
+For cold $u=R$, let $k=A_0/N$ and $\gamma=1/(1+N)$. The root $F(1/R)=0$ implies $B_0=2\gamma-k$. Substitution at the actual ratios yields
+
+$$
+\begin{aligned}
+h&=\gamma(r+r^{q-1}-2)-k(r^q-1),\\
+\nu&=k+(2\gamma-k)r^q-\gamma(r+r^{q-1}),\\
+\nu-rh&=(r-1)\{\gamma(r^{q-1}-r)+k(r^q-1)\}>0.
+\tag{493.12}
+\end{aligned}
+$$
+
+The first summand in braces is nonnegative because $q\ge2$, and the second is strictly positive, including $q=2$. The exact matching coefficient is $r$, not the older fixed coefficient $2$ or $19/10$.
+
+From (493.1), $1<r\le2$, $0<\delta\le1$, $M\le4$, $R\ge512>r^2$, and $\log R>6$. For the last assertion, $\log512=9\log2>6$, as follows from the positive atanh series. Since $0<f_c<1$ and $\log r\le\delta$, one has $0<f_w<\delta/6$. The function $\delta(Q-1)/(rQ-1)$ increases in $Q=r^{q-1}\ge r$, with derivative $\delta^2/(rQ-1)^2$. Therefore $\phi_q(r)\ge\delta/(r+1)\ge\delta/3$, and
+
+$$
+A=\frac{M-1}{2}(\phi_q(r)-f_w)>\delta^2/6,
+\tag{493.13}
+$$
+
+using $M\ge r^2$ and $M-1\ge2\delta$. Warm $A_0$ is positive because $f_w<\phi_q(r)$. Also
+
+$$
+B_0\ge\frac{1+r-M+M/r}{2(1+M)}\ge\frac1{10}.
+$$
+
+Indeed $1+r-M+M/r\ge r+4/r-3\ge1$, since $(r-2)^2\ge0$. Put $\tau=r/R\le1/256$. Since $\gamma_wr^{q-1}<1$, $\gamma_wr\le1$, and $\tau^{q-1}\le\tau$,
+
+$$
+F_w(\tau)\ge1/10-2\tau\ge59/640>0.
+$$
+
+Here $F_w(1)=0$ and $F_w(1/r)=-A/M<0$. The unique-minimum argument proves $F_w>0$ for $0<z\le\tau$ and $z>1$. The other reversed ratios are $1/R,1/(rR),r/R,1/R$, all at most $\tau$. Thus only $10,32$ are negative for warm; every other off-diagonal warm cost is strictly positive, for real noninteger $q$ as well. Homogeneity gives $R^w_{32}=-A/N$.
+
+It remains to bound the negative cold costs on whole intervals. For the thermal coefficients (493.11), $N\ge2$ and $q\ge2$ give
+
+$$
+A_0\le4/R,\qquad \gamma R^{q-1}\le1/R,\qquad
+\gamma R\le R^{1-q}.
+$$
+
+For example $A_0\le2R^{q-1}/(N-1)\le4/R$. On $[1/r,1]$ these imply $|F'_c(z)|\le5q/R$. Since $F_c(1)=0$,
+
+$$
+p=-r^qF_c(1/r)\le5q r^{q-1}\delta/R
+\le20q\delta/R\le5\delta^2/64.
+\tag{493.14}
+$$
+
+On $[1/R,r/R]$, use $r^{q-1},r^{q-2}\le M\le4$ and $R\ge16$ to obtain
+
+$$
+|F'_c(z)|\le\frac{16q/R+4(q-1)+1}{R^{q-1}}
+\le\frac{5q}{R^{q-1}}.
+$$
+
+Since $F_c(1/R)=0$, it follows that $h=-F_c(r/R)\le5q\delta/R^q$. Then $\kappa\le18/\delta$ and (493.1) give
+
+$$
+\kappa h\le90q/R^q\le90q/R^2
+\le45\delta^2/65536.
+\tag{493.15}
+$$
+
+Combining (493.13)–(493.15) yields
+
+$$
+d_4>\left(\frac16-\frac5{64}-\frac{45}{65536}\right)\delta^2
+=\frac{17273}{196608}\delta^2>\frac{\delta^2}{16},\qquad
+d_5>\frac{17\delta^2}{192N}>\frac{\delta^2}{16N}.
+$$
+
+Every estimate holds on the stated continuum with no upper bound on $q$ or $B$. $\square$
+
+### 493.3. Complete complex Gibbs orbit and the actual exponent
+
+**Theorem 493.2 (noncompact field sector, every finite exponent, Gibbs-only equality).** Let $s>1$ be finite, $q=\max(s,s/(s-1))$, and let the actual fields satisfy (493.1). For every $U\in U(4)$ and $\rho=U\operatorname{diag}(M,1,M/N,1/N)U^*/T$ as in (493.2)–(493.3), the original signed Wu functional satisfies
+
+$$
+\frac{T\Delta_s(\rho)}{g_s}
+\ge\frac{\delta^2}{16}\left[(1-W_{10})+\frac{1-W_{32}}{N}\right]
+ +(\nu-rh)C_{30}+R^c_{02}C_{02}\ge0,
+\tag{493.16}
+$$
+
+where $h,\nu,R^c_{02}$ are the exact $q$-exponent centered cold costs in (493.5) and Lemma 493.1. Their displayed coefficients are strictly positive. Equality holds exactly when $\rho=D$. Consequently Wu v1 (3.54), with its actual coefficient $\alpha_s(B)$, holds for every positive invertible $X$ whose normalized powered Gibbs sandwich $(G_sXG_s)^s/\operatorname{Tr}(G_sXG_s)^s$ lies on this orbit. The equality ray is exactly $X=cI$, $c>0$. Signed-Wick transport preserves this assertion for the original signed system.
+
+**Proof.** First take the actual exponent $q\ge2$. Lemma 492.1, for these literal signed jumps and every complex frame, gives
+
+$$
+|\sqrt{C_{21}}-\sqrt{C_{30}}|^2\le9(1-W_{10}).
+$$
+
+Weighted Young with parameter $\delta>0$ therefore gives the adaptive physical row
+
+$$
+C_{21}\le(1+\delta)C_{30}+9(1+1/\delta)(1-W_{10})
+=rC_{30}+\kappa(1-W_{10}).
+\tag{493.17}
+$$
+
+This uses the published complex geometry, including its singular polar cases; no real-frame restriction is introduced. The CAR also gives all balances and directed capacities $W_{ij}+C_{ij}\le1$: if $|z|^2+|w|^2=1$ then $A=zJ_w+wJ_c$ satisfies $A^*A+AA^*=I$, hence $\|A\|\le1$. Maximizing a scalar matrix coefficient proves the capacity, including loops.
+
+Define residual matrices by setting $S^w_{10}=S^w_{32}=0$, $S^c_{10}=S^c_{21}=S^c_{32}=0$, $S^c_{30}=\nu-rh$, and retaining all other centered entries. Lemma 493.1 makes every residual entry nonnegative. The exact dual identity is
+
+$$
+\begin{aligned}
+\Phi={}&\sum_{ij}S^w_{ij}W_{ij}+\sum_{ij}S^c_{ij}C_{ij}\\
+&+p(1-W_{10}-C_{10})+(p/N)(1-W_{32}-C_{32})\\
+&+h\{\kappa-\kappa W_{10}-C_{21}+rC_{30}\}
+ +d_4(1-W_{10})+d_5(1-W_{32}).
+\tag{493.18}
+\end{aligned}
+$$
+
+All variable coefficients follow from the definitions. The constant is exact as well. At the physical Gibbs frame $W_{10}=W_{32}=C_{20}=C_{31}=1$ and other transitions vanish. Its original energy and entropy are zero and $R^c_{20}=R^c_{31}=0$, so (493.8) gives
+
+$$
+K+\sum_i(y_i^w+y_i^c)=A(1+1/N)
+=p+p/N+\kappa h+d_4+d_5.
+$$
+
+Thus neither an entropy error nor a leftover constant is discarded. Every slack in (493.18) is nonnegative. Keeping $d_4,d_5$, $S^c_{30}$ and $S^c_{02}$ and using (493.9) proves (493.16) at $q$.
+
+If the deficit is zero, the strict positive coefficients force $W_{10}=W_{32}=1$ and $C_{02}=0$. Equality in the warm contractions gives, up to column phases,
+
+$$
+\psi_0=|1\rangle\otimes\varphi,\quad
+\psi_1=|0\rangle\otimes\varphi,\quad
+\psi_2=|1\rangle\otimes\xi,\quad
+\psi_3=|0\rangle\otimes\xi,\qquad \varphi\perp\xi.
+$$
+
+Write $\varphi=\alpha_0|1\rangle+\beta_0|0\rangle$. Two-dimensional unitarity and the actual signed cold jump give $C_{02}=|\beta_0|^4$. Thus $\varphi$ is cold-full, $\xi$ cold-empty, and $\rho=D$. Conversely $D$ gives zero. The powered sandwich equation $Y^s/S=D$ is equivalent to $X=S^{1/s}I$, yielding exactly the positive scalar ray.
+
+Finally keep the SAME density, physical fields and generator while changing the actual exponent $p$ to $p'$. In (493.6) the two cross terms, written using density masses, are
+
+$$
+H^{1-1/p}m_i^{1-1/p}m_j^{1/p},\qquad
+H^{1/p}m_i^{1/p}m_j^{1-1/p},\qquad H=e^{\text{actual mode field}}.
+$$
+
+They exchange under $p\leftrightarrow p'$. The remaining terms, $g_p$, $\alpha_p(B)$, and the true relative entropy are unchanged. Hence $\Delta_p(\rho)=\Delta_{p'}(\rho)$ at fixed $D,\rho,L$. Applying the $q$ proof proves (493.16) for the actual exponent $s$, with its stated equality. This is the inherited conjugate transport of VIII.459.6/§491, checked here at the new fields. $\square$
+
+### 493.4. New sector, evidence, attribution and remaining scope
+
+A concrete four-distinct-level instance is $q=3$, $r=3/2$, $R=(3/2)^{20}$. Here $M=27/8<4$ and $R=3486784401/1048576>1536=256q/(r-1)$. The actual fields are $b=3\log(3/2)$ and $B=60\log(3/2)$, with actual odds $(3/2)^3,(3/2)^{60}$. The theorem covers every complex frame at the actual exponents $s=3$ and $s=3/2$. The $q=2$ boundary instance $r=2,R=512$ is included as a normalization check; Wu's original $s=2$ result already covers that exponent.
+
+The field condition equivalently requires $B\ge q\log[256q/(e^{b/q}-1)]$. For each finite $s>1$ and each fixed $b\in(0,\log4]$ this is a finite, nonempty cold-field ray with no upper cutoff. As $q$ grows, the sufficient lower threshold for $B$ grows. The theorem therefore does not assert that one fixed pair $(b,B)$ works for all exponents by this certificate. In particular it does not close the endpoint-exponent sectors at the earlier fixed fields $(3\log2,12\log2)$, whose warm field exceeds $\log4$. Unlike §§491–492, this is a noncompact field/exponent sector rather than a nearby improvement of their fixed-field scalar cutoff.
+
+Wu retains credit for the signed-spin model, the entropy (including its mass subtraction), original rates, hyperbolic coefficient, established one-mode/$s=2$/tracial cases, and Conjecture 3.14: Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1), especially (2.1), (2.2), (2.4), (3.20)–(3.27), (3.54)–(3.55) and Remark 3.15. A fresh read of official v1 HTML matched the already preserved §491 primary-source bytes exactly; the bundle links that evidence rather than duplicating the download.
+
+The Pro direct answer preserved in §490 supplied the original polar comparison, directed capacities and five-row architecture. The §490 author and publication writer supplied its moving-field theorem, equality and geometric stability. The §491 author and auditor supplied the generic real-power signs and exact physical normalization; §492's extension author supplied the sharper complex polar estimate used in (493.17), with its existing independent audit. All-real (15.2), Theorem 15.1, the earlier cold-quartic/local results and VIII.459.6 retain their inherited signed-Wick, local and conjugacy contributions. None is relabeled as a new result here.
+
+The supplied present author derived the adaptive coefficient $r$, exact matching identity (493.12), and uniform estimates on the noncompact field sector. The publication auditor independently checked the continuum inequalities, signs, equality and quantifiers, reproduced the author's 105 exact checks byte for byte, and supplied a separate exact matrix replay importing no author code. That replay checks the original signed-Wick degree generator on all sixteen basis words at symbolic physical odds and the literal signed matrix energy, exact matrix-log entropy, full dual, strict deficits and conjugacy at $s=2,3,3/2,5/2,5/3$ on Gibbs, permuted and genuinely complex frames. The author replay also includes $q=4$. These finite identities support the universal written proof; they are not a continuum sampling proof. No new Pro/sshx review was commissioned or claimed. Classification is `repo-derived`, without an exhaustive external-priority claim.
+
+The fixed-pin overlap audit compared §§490–492, all-real Theorems 4.4, 6.1, 7.1 and 15.1, equal-field and tracial-spectator sectors, and the relevant prior compact faithful-density cold-field statements. Repeated-middle and equal-field hypotheses fail for this four-distinct-level orbit. The tracial spectator is excluded by $b>0$. A local Gibbs neighborhood does not cover every $U$, and a cold-limit result uniform only on a fixed compact faithful-density set does not cover masses $M/N,1/N$ tending to zero. These comparisons delimit the new sector; they do not imply disjointness from every older sufficient subset.
+
+From the repository root, with Python 3, SymPy and assertions enabled, run:
+
+```sh
+python3 -B replay/wu-noncompact-field-493/replay.py
+python3 -B replay/wu-noncompact-field-493/independent_check.py
+```
+
+The [manifest](../../../../replay/wu-noncompact-field-493/provenance.json) records exact bytes, commands and source pins. Arbitrary input spectra outside inherited local tubes, the old fixed-field endpoint sectors, other mode counts and signs, and unrestricted Conjecture 3.14 remain outstanding. An isospectral subset need not be semigroup invariant; no global norm/time theorem follows from this result alone. No original physical counterexample, Lean/kernel verification, frozen status or completion of the formalization request is asserted.
+
+## 追加锚（本行以下为增补区）

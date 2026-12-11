@@ -1,0 +1,88 @@
+### 493.1. Actual fields, signed generator and exact entropy
+
+For a finite real $s>1$, put $s'=s/(s-1)$ and $q=\max(s,s')\ge2$. Choose finite physical fields satisfying
+
+$$
+0<b\le\log4,\qquad r=e^{b/q},\qquad R=e^{B/q},\qquad
+R\ge\frac{256q}{r-1}.
+\tag{493.1}
+$$
+
+The actual odds are $M=e^b=r^q$ and $N=e^B=R^q$; the actual common cap is $B$. In particular $B>b>0$. Set $\delta=r-1$, $x=(r,1,r/R,1/R)$, $m_i=x_i^q$, and
+
+$$
+\begin{gathered}
+T=(M+1)(1+1/N),\qquad D=\operatorname{diag}(M,1,M/N,1/N)/T,\\
+J_w=E_{10}+E_{32},\qquad J_c=-E_{20}+E_{31},\qquad
+K_J(X)=\tfrac12\{J^*J,X\}-J^*XJ,\\
+L=\frac{2K_{J_w}+2M K_{J_w^*}}{1+M}
+  +\frac{2K_{J_c}+2N K_{J_c^*}}{1+N}.
+\tag{493.2}
+\end{gathered}
+$$
+
+The warm-first reference order is $(|11\rangle,|01\rangle,|10\rangle,|00\rangle)$ and transition indices are target first. For any complex orthonormal frame with columns $\psi_i$, write
+
+$$
+\rho=\frac1T\sum_i m_i|\psi_i\rangle\langle\psi_i|,\qquad
+W_{ij}=|\langle\psi_i,J_w\psi_j\rangle|^2,\qquad
+C_{ij}=|\langle\psi_i,J_c\psi_j\rangle|^2.
+\tag{493.3}
+$$
+
+For any actual exponent $p>1$, let $p'=p/(p-1)$, $g_p=pp'/2$, $G_p=D^{1/(2p)}$, $Y=G_pXG_p$ and $S=\operatorname{Tr}Y^p$. Use the original homogeneous functional
+
+$$
+\begin{aligned}
+\Delta_{\mathrm{hom},p}(X)
+={}&\frac{pp'}4\operatorname{Tr}(Y^{p-1}G_pL(X)G_p)\\
+&-\alpha_p(B)\{\operatorname{Tr}(Y^p\log Y^p)-S\log S-\operatorname{Tr}(Y^p\log D)\},\\
+\alpha_p(B)={}&\frac{pp'\sinh(B/(2p))\sinh(B/(2p'))}{B\sinh(B/2)}.
+\tag{493.4}
+\end{aligned}
+$$
+
+Define $\Delta_p(\rho)$ by taking $X=G_p^{-1}\rho^{1/p}G_p^{-1}$, so $S=1$. Positive homogeneity gives $\Delta_{\mathrm{hom},p}(X)=S\Delta_p(Y^p/S)$. This is exactly Wu v1 (2.1), (2.2), (2.4), (3.54) and (3.55), with both entropy subtractions and the factor-two rates. In standard order $00,01,10,11$, $C_{\mathrm{Wick}}=\operatorname{diag}(1,1,1,-1)$ commutes with $D$ and transports (493.2) to Wu's signed-Wick degree generator by all-real (15.2). In the reference order it is $\operatorname{diag}(-1,1,1,1)$. This transports the entire complex orbit, the deficit and the scalar equality ray. The independent replay verifies the degree action on all sixteen ordered signed-Wick basis words at symbolic actual odds $M,N$, in addition to checking the literal matrix functional below.
+
+At exponent $q$, define the directed energy cell, entropy coefficients, and centered costs by
+
+$$
+\begin{gathered}
+E_u(a,d)=\frac{(ua-d)((ua)^{q-1}-d^{q-1})}{1+u^q},\qquad
+\phi_q(u)=\frac{(u-1)(u^{q-1}-1)}{u^q-1},\\
+f_c=\alpha_q(B)B/g_q=\phi_q(R),\qquad
+f_w=f_c\frac{\log r}{\log R},\\
+G^w_{ij}=E_r(x_i,x_j)-f_wm_i,\quad
+G^c_{ij}=E_R(x_i,x_j)-f_cm_i,\quad
+y_i^a=G^a_{ii}/2,\quad
+R^a_{ij}=G^a_{ij}-y_i^a-y_j^a\quad(a=w,c).
+\tag{493.5}
+\end{gathered}
+$$
+
+The letter $d$ in $E_u(a,d)$ is a scalar root, unrelated to the density $D$. The modular relation $G_qJG_q^{-1}=u^{-1/2}J$ gives the expansion
+
+$$
+E_u(a,d)=\frac{u^qa^q+d^q-u^{q-1}a^{q-1}d-uad^{q-1}}{1+u^q},
+\tag{493.6}
+$$
+
+including the factor $pp'/4$ in (493.4). There is no entropy approximation: $\rho$ and $D$ have identical spectra, so their spectral logarithm traces agree, while $\log D=(b-\log T)I-bJ_wJ_w^*-BJ_cJ_c^*$. Thus the actual relative entropy is
+
+$$
+D(\rho\|D)=b\operatorname{Tr}[(\rho-D)J_wJ_w^*]
+             +B\operatorname{Tr}[(\rho-D)J_cJ_c^*].
+\tag{493.7}
+$$
+
+The reference empty occupations are $(0,1,0,1)$ and $(0,0,1,1)$. Consequently
+
+$$
+\Phi:=T\Delta_q(\rho)/g_q
+=K+\sum_{ij}G^w_{ij}W_{ij}+\sum_{ij}G^c_{ij}C_{ij},\qquad
+K=f_w(1+1/N)+f_c(M+1)/N.
+\tag{493.8}
+$$
+
+The CAR balances $\sum_j(V_{ij}+V_{ji})=1$ for $V=W,C$, counting a loop twice, make the centering contribution exactly $\sum_i y_i^a$. In particular every diagonal centered cost vanishes.
+
