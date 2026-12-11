@@ -1,0 +1,71 @@
+{
+  "source_id": "shared-edge-theta-smith-readouts-continuation-i",
+  "source_path": "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_I.md",
+  "source_sha256": "sha256:a7f708e6250770c0fc9569b43ac03b917caff57ab8f9d2640411a408f1cc4231",
+  "claims": [
+    {
+      "number": "59.1",
+      "kind": "Lemma",
+      "atom_id": "d9b343c70c1f9f01aecef4c5482d18c5b2137907e536cf0598149668916a2732",
+      "lead": "**Lemma 59.1 (Legality and physical continuation on the forest mask).**"
+    },
+    {
+      "number": "59.2",
+      "kind": "Proposition",
+      "atom_id": "c0172622966b099cbedbeb556cb7e3eb55a891c4b8effe1291a34fc89e401696",
+      "lead": "**Proposition 59.2 (Conserved-unanimous continuation).** If $\\sigma=0$,"
+    },
+    {
+      "number": "59.3",
+      "kind": "Proposition",
+      "atom_id": "ead25c61eb94de337df9650a197d0886905e6c1f2751d768ee99a212834a19aa",
+      "lead": "**Proposition 59.3 (Other unanimous continuations).** Every legal"
+    },
+    {
+      "number": "59.4",
+      "kind": "Proposition",
+      "atom_id": "730f7e72b0a6f2485440808b389804eb9fc5ca25b290e5bf2e6a4d255497f83a",
+      "lead": "**Proposition 59.4 (Marked completion).** If $k\\ge1$ initial pairs"
+    },
+    {
+      "number": "59.5",
+      "kind": "Theorem",
+      "atom_id": "b53841597ca7951e5b265537e5a5b3d6b46ef2b73cbda04d1355612bef029edf",
+      "lead": "**Theorem 59.5 (Exact forest-attached full-current cap).** For every"
+    },
+    {
+      "number": "59.6",
+      "kind": "Corollary",
+      "atom_id": "8ad4d655bc588750a027d8ff48eca216521256e4f701c58d17bef4c00f6644eb",
+      "lead": "**Corollary 59.6 (Exact same-complex current/label comparison).** Fix"
+    },
+    {
+      "number": "59.7",
+      "kind": "Corollary",
+      "atom_id": "1fa7ef9f84227ebc714a41f0f152f76a20653dfd9a5be9ec379fff1350900a13",
+      "lead": "**Corollary 59.7 (Unbounded separation at source degree three).**"
+    }
+  ],
+  "native_ingest": "INGEST residual_open_added=10 skipped_existing=68 coarse_fallbacks=0 open_genres=0 cas_objects_written=19 ledger_changed=true",
+  "preservation": {
+    "status": "PASS",
+    "base": "013b719c03379627d4afb6152c666f40ed6ed67f",
+    "source_sha256": "sha256:a7f708e6250770c0fc9569b43ac03b917caff57ab8f9d2640411a408f1cc4231",
+    "manuscript_lines": 4854,
+    "previous_manuscript_bytes_preserved": 251311,
+    "counts": {
+      "existing_context_files_extended": 86,
+      "historical_context_versions_preserved": 657,
+      "existing_ledger_or_source_records_unchanged": 87,
+      "existing_materialized_CAS_blobs_unchanged": 166,
+      "new_CAS_blobs": 19,
+      "new_native_context_files": 10,
+      "new_native_ledger_records": 10
+    },
+    "new_files": 53
+  },
+  "portable_replay_exit_code": 0,
+  "formalization_thread": "https://github.com/the-omega-institute/trureturing-requests/issues/1067",
+  "inherited_scalar_css_thread": "https://github.com/the-omega-institute/trureturing-requests/issues/1298",
+  "status": "Ordinary proofs published as native outstanding claims; no Lean/kernel or frozen acceptance."
+}

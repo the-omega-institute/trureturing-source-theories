@@ -1,0 +1,9 @@
+## 59. Exact four-substitution current recovery with attached forests
+
+The native equality of §57 extends to every rooted-forest attachment
+already defined in [the preceding volume, §§11–15](SHARED_EDGE_THETA_SMITH_READOUTS.md#11-exact-scalar-cap-for-the-five-edge-theta-with-attached-trees).
+The new upper bound matches the vertex-cover converse of Theorem 45.2.
+Its difference from the established supported scalar-label cap is
+unbounded even at bounded source degree. All earlier sections retain
+their original targets and scopes.
+

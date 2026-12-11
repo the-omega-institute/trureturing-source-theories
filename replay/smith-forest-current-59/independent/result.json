@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "independent_author_imports": false,
+  "rings": [
+    4,
+    6,
+    9
+  ],
+  "marked_histogram_profiles": 10,
+  "histogram_scope": "Every partition of physical lengths 4 and 5; every compatible k=2,3,4 combination with minima as used in the proof.",
+  "cover_scope": "All minimum covers, all their orders, reversed neighbor order, every legal short-prelude reply, nonzero translated conserved reports, literal distinct physical IDs.",
+  "fixtures": [
+    {
+      "name": "degree_eight_star",
+      "m": 10,
+      "n": 9,
+      "nu": 2,
+      "degree": 8,
+      "minimum_cover_count": 1,
+      "physical_edges": 189
+    },
+    {
+      "name": "reversed_three_edge_tail",
+      "m": 8,
+      "n": 7,
+      "nu": 4,
+      "degree": 3,
+      "minimum_cover_count": 5,
+      "physical_edges": 151
+    }
+  ],
+  "counters": {
+    "marked_histogram_combinations": 116,
+    "minimum_cover_order_ring_cases": 366,
+    "cover_search_leaves": 135510,
+    "maximum_prelude_plus_weight_minus_one": 26,
+    "nonunit_first_vertical_branches": 2904,
+    "order_two_first_vertical_branches": 968
+  }
+}

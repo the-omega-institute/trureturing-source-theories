@@ -1,0 +1,71 @@
+## 60. Sources, independent exact replay and scope of the forest result
+
+This is a `repo-derived` extension of the immutable Theory revision
+`013b719c03379627d4afb6152c666f40ed6ed67f`. The preceding volume's
+§§11–15 supply the forest masks, actual simplicial/CSS construction,
+cyclic coefficient extension and scalar comparison. Here §§45.1–45.4
+supply lifting, physical distance, weighted continuation and the
+vertex-cover converse; §§57–58 supply the native local closure.
+The new cover-and-neighbor upper bound proves the forest equality.
+No prescribed-prefix or fixed-pair optimum is promoted to an
+unrestricted full-current lower bound.
+
+The direction-5 Codex research author supplied the complete ordinary
+proof and fixture. A separate serial audit checked that exact proof
+against both pinned volumes, reproduced its results and witnesses,
+and added a small independent check. The publication owner prepared
+this append and native scoped intake using the repository's
+`theory-volume-template` and `codex-theory-ingest` skills. The
+[preserved author and audit bytes](../../../replay/smith-forest-current-59/provenance.json)
+identify their exact hashes and original inputs. The proof SHA-256 is
+`6a6d71091a9a2d85d0f984f73729ebfaaba25a7e3562e969a400e1a31141a983`.
+No Pro approval, additional review seat or model consensus is asserted.
+
+Run from any directory, using the repository-relative path as appropriate:
+
+```sh
+python3 -I -B replay/smith-forest-current-59/replay.py
+```
+
+The standard-library runner checks preserved artifact hashes and executes
+the exact author and independent arithmetic. It relocates only the
+author's hardcoded output guard and replaces final artifact writes by
+comparisons, so the replay writes no files. All mathematical algorithms,
+seeds and finite parameters are unchanged. Results match the saved author
+JSON after removing elapsed time; the static witnesses match byte for
+byte. The author's fixture checks $476{,}042$ sparse patterns,
+$22{,}858$ unanimous fibres, $11{,}196$ conserved and $105{,}864$
+column-prelude leaves, $86{,}460$ fixed whole words and $911$ marked
+list comparisons by a separate exact coefficient recursion, on seven
+masks over $d=2,3,4,6,8,9$. All marked-count and unanimous divisions
+occur. Maximum observed count $98$ equals the four-edge-tail cap.
+
+The separate check imports no author code. It covers all multiplicity
+partitions of path lengths four and five and $116$ relevant marked
+combinations. A separate literal graph constructor checks a degree-eight
+star and a reversed three-edge tail, nonzero conserved translations,
+every minimum cover and every ordering over $d=4,6,9$: $366$ cases and
+$135{,}510$ legal prelude leaves, including $2{,}904$ nonunit-first-
+vertical and $968$ order-two branches. It checks conservation, original
+query capacities, residual weights and unused separators. These finite
+checks corroborate the quantified ordinary proof; they are not an
+exhaustive ambient-word enumeration or a numerical ambient Smith/Hodge
+matrix construction.
+
+Formalization follow-up belongs to the existing
+[shared-edge request #1067](https://github.com/the-omega-institute/trureturing-requests/issues/1067),
+whose native full-current supplement this extends; the inherited forest
+scalar/CSS work remains associated with
+[#1298](https://github.com/the-omega-institute/trureturing-requests/issues/1298).
+Their earlier bodies, pins and unresolved targets retain their scopes.
+The separate native baseline-label obstruction is outside this append.
+
+The result concerns four substitutions and this precise forest-attached
+source class. It asserts no new source-cycle extension, efficient bit
+complexity, real scalar heat acquisition, adaptive quantum recovery,
+Lean/kernel verification, frozen coverage or official mathematical
+acceptance. Keeping the original flat connection, frames and conductances
+fixed keeps its connection-heat returns independent of these current
+inputs, as in the preceding volume's §§39 and 43.5. The full modular
+vector in (59.8) retains its distinct access and output model.
+

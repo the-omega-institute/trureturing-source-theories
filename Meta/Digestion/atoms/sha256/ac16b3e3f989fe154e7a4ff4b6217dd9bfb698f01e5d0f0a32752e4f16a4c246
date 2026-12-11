@@ -1,0 +1,30 @@
+### 59.1. The unchanged physical mask and its compatible lists
+
+Let $J$ be the source with rows $ab,ac,cb,ad,db$, directed along the
+three $a$–$b$ branches, with arbitrary finite rooted trees attached.
+Each tree meets the core only at its root; there are no further
+identifications creating source cycles. Put $m=|E(J)|\ge5$,
+$n=|V(J)|=m-1$, and $\nu=\nu(J)$, its minimum vertex-cover size.
+Every row retains four private paths $(U,P,L,Q)$ of lengths
+$(4,5,4,5)$, in the upper, upper, lower and lower layers. Each source
+vertex has one actual lower-to-upper vertical. Thus the mask has
+$19m-1$ edges, $16m-2$ vertices and cycle rank $3m+2$.
+
+Work over $R=\mathbb Z/d$, $d\ge2$, with head-positive incidence $D$.
+Normalize segment orientations by their known unit signs. Conservation
+is precisely
+
+$$
+T=U+P+L+Q,\qquad DT=0,\qquad S=U+P,\qquad V=-DS.
+\tag{59.1}
+$$
+
+An input is an integral mask circulation reduced modulo $d$, extended
+by zero on the fixed finite ambient edge set. The whole received word
+has at most four coordinate substitutions, including any off-mask ones.
+Input and whole word are fixed before the private seed. Each query reads
+one unused original physical coordinate. Computation on finite candidate
+sets is unrestricted. The gain $H$ and the integral/CSS inclusion retain
+the original orientation signs of the preceding volume; no scalar label,
+true total or compressed coordinate is supplied to the policy.
+

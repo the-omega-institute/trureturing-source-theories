@@ -1,0 +1,51 @@
+**Corollary 59.6 (Exact same-complex current/label comparison).** Fix
+any prime $p$ and $k\ge1$. Keep the actual simplicial realization $X_t$
+of the preceding volume, §§12 and 15, with all original mask edges,
+off-mask survivor and word-disc relations, so that
+
+$$
+H_1(X_t;\mathbb Z)=\mathbb Z/p^k[u],\qquad
+i_*[z]=p^{k-1}H(z)[u].
+\tag{59.7}
+$$
+
+With physical replies modulo $p^k$, the entire ambient modular Hodge
+response $A_pi(z)$ has exact cap $10m+\nu+4$. On this same $X_t$
+with $p^a$-level edge qudits, the actual supported logical-$Z$ label
+and its zero test each have exact classical acquisition cap $10m+5$
+if $a\ge k$, and zero if $a<k$. In the nonconstant case the gap is
+exactly $\nu(J)-1$.
+
+**Proof.** Use the unchanged integer simplicial boundary matrices:
+
+$$
+\begin{aligned}
+B_1B_2&=0,&\Delta_1&=B_1^{\mathsf T}B_1+B_2B_2^{\mathsf T},\\
+A_p&=I+p\Delta_1,&G_p&=\sum_{j=0}^{k-1}(-p\Delta_1)^j.
+\end{aligned}
+\tag{59.8}
+$$
+
+The finite geometric identity gives $G_pA_p=A_pG_p=I$ modulo $p^k$,
+including $p=2,k=1$. For a cycle,
+$A_pi(z)-i(z)=B_2(pB_2^{\mathsf T}i(z))$. Thus these are precisely
+the class-preserving modular response maps of §45.8 and the preceding
+volume's §39, now applied to the existing enlarged complex. Knowing
+$z$ computes the entire response; knowing the entire response, apply
+$G_p$ and restrict to the mask to recover $z$. Both output maps cost
+no queries and preserve the input-coordinate oracle, word, transcript
+and seed. All off-mask response coordinates are retained. Theorem 59.5
+therefore gives equality of caps, not merely one upper transfer.
+
+On the same integer complex, universal coefficients with free $H_0$
+give homology $\mathbb Z/p^{\min(k,a)}[u]$ and supported label
+$p^{k-1}H[u]$. It has order $p$ if $a\ge k$ and is zero otherwise.
+The existing graph-cycle lifts and off-mask survivor argument in the
+preceding volume's Theorem 15.1 leave the supported logical-$X$ quotient
+trivial, including over the composite qudit ring. Its Theorems 14.1
+and 15.1 give exact acquisition cap $10m+5$ for the nonconstant label
+and its zero test: its order divides the physical reply modulus, and
+the original unit-gain lower witnesses remain nontrivial. Those are
+the actual inclusion labels, with the original sign conventions.
+Subtracting the two caps gives $\nu-1$. $\square$
+

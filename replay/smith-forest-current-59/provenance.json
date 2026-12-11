@@ -1,0 +1,120 @@
+{
+  "theory_pin": "013b719c03379627d4afb6152c666f40ed6ed67f",
+  "manuscript": "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_I.md",
+  "sections": [
+    59,
+    60
+  ],
+  "inputs": [
+    {
+      "path": "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS.md",
+      "bytes": 361960,
+      "sha256": "474937a9343222180168a826ffcc479e86db0c1050de3de7e0723675a7a30717"
+    },
+    {
+      "path": "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_I.md",
+      "bytes": 251311,
+      "sha256": "540b9f350c5b6c197691c4f477c3745aefaa2fe69db020b85df4ce976294e1a0"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "author/forest-proof.txt",
+      "bytes": 22858,
+      "sha256": "6a6d71091a9a2d85d0f984f73729ebfaaba25a7e3562e969a400e1a31141a983",
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/crossdomain-next-dec11/smith-audit/author-forest-proof.txt",
+      "preserved_bytes": true
+    },
+    {
+      "path": "author/forest-verify.py",
+      "bytes": 23646,
+      "sha256": "c1de3790bfc2e74c350648ad697b6d75e2242462318733856384ed5b27fb1633",
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/crossdomain-next-dec11/smith-audit/author-forest-verify.py",
+      "preserved_bytes": true
+    },
+    {
+      "path": "author/forest-verification.json",
+      "bytes": 7531,
+      "sha256": "cc714d54040188d274fe3599461c6bc2fe21ef2d6edb5c0360fa333e9f359963",
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/crossdomain-next-dec11/smith-audit/author-forest-verification.json",
+      "preserved_bytes": true
+    },
+    {
+      "path": "author/forest-witnesses.json",
+      "bytes": 29104,
+      "sha256": "b5eb3c9cf4d0b4e95df94b14955ab6184c684856275f2bd75e6c559a8d339bff",
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/crossdomain-next-dec11/smith-audit/author-forest-witnesses.json",
+      "preserved_bytes": true
+    },
+    {
+      "path": "author/forest-provenance.json",
+      "bytes": 6911,
+      "sha256": "9e2fc1600c8bb1484ef2ecf357b1728ab4712f2271ae3abe5f337eca100ba53c",
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/crossdomain-next-dec11/smith-audit/author-forest-provenance.json",
+      "preserved_bytes": true
+    },
+    {
+      "path": "independent/audit.txt",
+      "bytes": 16179,
+      "sha256": "5fecca2bed2324600f52ab56a19640731ae75a13d4b6912bbae016b143cd57a1",
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/crossdomain-next-dec11/smith-audit/audit.txt",
+      "preserved_bytes": true
+    },
+    {
+      "path": "independent/approval-scope.json",
+      "bytes": 3744,
+      "sha256": "0f8e3626f56775b9592c8fc8b7c13c432be715618a345bb2908b6bcb7a343243",
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/crossdomain-next-dec11/smith-audit/approval-scope.json",
+      "preserved_bytes": true
+    },
+    {
+      "path": "independent/audit-provenance.json",
+      "bytes": 5713,
+      "sha256": "88247484e544ab29c538c4439d438a7d1c6071b332ca95a3c33dff2787b8f986",
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/crossdomain-next-dec11/smith-audit/audit-provenance.json",
+      "preserved_bytes": true
+    },
+    {
+      "path": "independent/check.py",
+      "bytes": 7362,
+      "sha256": "b339fbd202591df7f2636b864cfa21c13b2e24c92bbe35634bcda624963e44f1",
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/crossdomain-next-dec11/smith-audit/independent-check.py",
+      "preserved_bytes": true
+    },
+    {
+      "path": "independent/result.json",
+      "bytes": 1108,
+      "sha256": "10cbcf16a440627cfbfb57f6877bbf4454b5f17abf5cbaa1ad2a9997e93fa178",
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/crossdomain-next-dec11/smith-audit/independent-result.json",
+      "preserved_bytes": true
+    },
+    {
+      "path": "independent/fixture-result.json",
+      "bytes": 7531,
+      "sha256": "eb22691386487a630cf15d1ad973432372c0f59454825af338115c9bc2ee732e",
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/crossdomain-next-dec11/smith-audit/forest-verification.json",
+      "preserved_bytes": true
+    },
+    {
+      "path": "independent/fixture-witnesses.json",
+      "bytes": 29104,
+      "sha256": "b5eb3c9cf4d0b4e95df94b14955ab6184c684856275f2bd75e6c559a8d339bff",
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/crossdomain-next-dec11/smith-audit/forest-witnesses.json",
+      "preserved_bytes": true
+    }
+  ],
+  "scope": "Theorem A and Corollary B in the preserved forest proof; native baseline-label obstruction excluded.",
+  "authorship": {
+    "research": "Codex direction-5 research author, 11 December 2026: forest-proof.txt",
+    "independent_audit": "Separate serial audit of that exact proof at the fixed Theory pin; audit.txt and approval-scope.json",
+    "publication": "Audit/publication owner: native append, portable output handling and scoped intake. No Pro approval or model consensus claimed."
+  },
+  "portable_replay": "replay.py checks every preserved byte hash; executes the exact author and independent check code with only the author output-directory guard relocated and final artifact writes replaced by comparisons against the preserved results. No mathematical algorithm or finite parameter changes; no filesystem writes.",
+  "claims_not_made": [
+    "Lean/kernel verification",
+    "official mathematical acceptance",
+    "real scalar heat acquisition",
+    "adaptive quantum recovery",
+    "native-label-obstruction.txt results"
+  ]
+}

@@ -1,0 +1,280 @@
+Independent audit of forest-proof.txt
+11 December 2026
+
+VERDICT: APPROVE the ordinary mathematical Theorem A and Corollary B,
+with precisely the scopes below. No mathematical correction is required.
+This audit concerns forest-proof.txt, not the sibling native-label-obstruction
+packet. There was no delegation, external review, Lean run or official acceptance.
+
+Exact audited input:
+  ../smith/forest-proof.txt
+  SHA-256 6a6d71091a9a2d85d0f984f73729ebfaaba25a7e3562e969a400e1a31141a983
+  22,858 bytes; preserved as author-forest-proof.txt.
+Fixed Theory revision:
+  013b719c03379627d4afb6152c666f40ed6ed67f
+Both canonical manuscript files were compared byte for byte with their Git
+blobs at that revision. Exact hashes are in audit-provenance.json.
+
+Approved scope
+
+J is the five-edge shared-edge double triangle with finite rooted trees
+attached at core vertices, with no further identifications or source cycles.
+Write m=|E(J)|, n=|V(J)|=m-1 and nu=minimum vertex-cover size. Every row
+retains its four private physical paths of lengths (4,5,4,5), and each
+source vertex retains one actual lower-to-upper vertical. The mask has
+19m-1 edges and 16m-2 vertices. Every probe reads a distinct original
+physical coordinate. Inputs are reductions of integral mask circulations,
+zero off the mask; four substitutions in a whole finite ambient word are
+allowed, including off-mask substitutions, with input and word fixed before
+the private seed. Finite candidate computation is unrestricted.
+
+For every d>=2 the unrestricted full residue-current hard cap is exactly
+10m+nu+4, for deterministic policies and for pointwise almost-sure zero-error
+private randomized policies with one uniform almost-sure hard cap.
+
+For d=p^k, p any prime and k>=1, this is also the exact cap for the ENTIRE
+ambient modular vector (I+p Delta_1)i(z) on the retained simplicial complex,
+from the same input-coordinate oracle. At the prime-power realization
+H_1(X_t;Z)=Z/p^k[u], i_*z=p^(k-1)H(z)[u], its actual supported logical-Z
+label and zero test have exact classical acquisition cap 10m+5 for p^a-level
+edge qudits with a>=k. With a<k the label is constant and has cap zero.
+The nonconstant-label gap is exactly nu-1.
+
+The bounded-degree path family c-v_1-...-v_(2q) has m=5+2q, nu=q+2,
+current/entire-response cap 56+21q and nonconstant-label cap 55+20q.
+Its matching and covering certificates are valid, its maximum source degree
+is three, and its gap q+1 is unbounded. q=1 gives 77 versus 75 on 132
+physical mask edges. This is an additive classical query separation.
+
+Comparison with prior work, read before evaluating the new mechanism
+
+M is SHARED_EDGE_THETA_SMITH_READOUTS.md; C is its CONTINUATION_I volume.
+M sections 11-15 already give the forest masks, integral lifts, the actual
+simplicial inclusion, and the four-error scalar/class cap 10m+5, including
+all cyclic reply alphabets and composite-qudit precision distinctions.
+The targets in Theorem 14.1 are scalar H, its zero test and nonzero multiples;
+its heading does not make it a full-current theorem. Section 13 explicitly
+excludes a new full-current cap. M's forest scalar screen is not being
+substituted for a full-current decoder here.
+
+C Theorem 45.2 supplies the generic simple-source full-current lower bound
+10m+nu+4 at t=4. Lemmas 45.1 and 45.4 give lifting, distance, fixed-word
+completion, the finite-seed argument and physical weighted continuation.
+Proposition 45.8 supplies the output equivalence on the actual complex.
+C sections 57-58 prove native cap 56, complete the marked cases, and
+expressly exclude an attached-forest extension. Their single-row and
+marked mechanisms transfer only after the checks below. The genuinely
+new universal upper-bound ingredient is the cover-and-neighbor search;
+matching it to the existing converse gives the new forest equality.
+Neither the prescribed-prefix counts of C sections 54-55 nor the fixed
+pair/class targets of section 56 are used as unrestricted lower bounds.
+
+Model, legality and continuation
+
+The proof uses exactly DT=0 and V=-D(U+P), with no independently supplied
+vertical copies or total oracle. Source leaf elimination forces forest
+totals to zero, while core totals are (-x-y,x,x,y,y). Lifting x,y,U,P,L
+and imposing Q=T-U-P-L and V=-D(U+P) integrally proves that no spurious
+modular candidates enter, including over composite rings.
+
+Distance nine is the literal physical distance. A nonzero circulation
+support cannot be a forest over any Z/d. A two-path same-layer circuit
+has length at least nine, a cross-layer circuit includes both actual
+endpoint verticals and has length at least ten, and three horizontal
+paths cost at least twelve. A U-P connector attains nine. For live costs
+c_i<=4, distinct candidates must differ on an unused original coordinate,
+or their full distance would be <=c_i+c_j<=8. An unused separator lowers
+sum_i(5-c_i) by at least one for every reply. This proves W-1 completion
+and enforces every path capacity and single-use vertical automatically.
+
+The 8m-read prefix is two genuine segments on every path. In a unanimous
+transcript a changed coefficient costs exactly two, so the sparse-error
+equation (3), support <=2, and all costs are exact. Prefix order within
+these fixed reads does not supply any additional information.
+
+New conserved-unanimous branch
+
+After subtracting the conserved reporting current, the list is zero of
+cost zero and 6m(d-1) saturated two-path competitors of cost four. Two
+distinct source incidence columns are independent by an exclusive endpoint
+equation, so no other candidate is missing.
+
+If all queried minimum-cover verticals report zero, every cross-layer
+competitor is eliminated. Each of the 2m fresh U/L tests then addresses
+one same-layer amplitude family. At the first nonzero reply all other
+families are excluded, its amplitude is fixed, and the remaining weight
+is at most 4+1=5. Four weighted probes finish, including when the first
+nonzero occurs at the last test. If all these replies are zero, the
+reporting current alone remains. The excess is at most nu+2m+4.
+
+At a first nonzero cover reply eta at v, all surviving nonzero candidates
+are cross-layer competitors incident to v. A unit incidence sign fixes
+their amplitudes. Previously read neighbors have zero replies. Search
+the unread neighbor verticals: all-zero results exclude every competitor;
+a nonzero at w restricts survivors to the single row vw, with at most
+four saturated path-pair choices. Their other endpoint value must be
+-eta. Zero has now accumulated two actual discrepancies and weight three,
+so total weight is at most seven and six weighted probes finish. An
+inconsistent value only deletes candidates. The bound is
+nu+deg(v)+6 <= nu+m+4 <= nu+2m+4, since deg(v)<=n-1=m-2.
+This argument includes false cover/neighbor replies when zero is honest;
+it never declares a nonzero reply truthful for the reporting current.
+
+All other unanimous branches
+
+For sigma=delta D_e!=0, subtracting the known conserved comparison current
+reduces the list to the native four cost-two currents, same-row cost-four
+splits, and cost-four triangular detours. A distinct changed-row pair
+including e is excluded by an exclusive endpoint. A pair excluding e
+must form a triangle with e. No attached forest adds a triangle: ab has
+two detours, another core row one, and a forest row none. The comparison
+translation also subtracts its genuine whole-mask verticals.
+
+I checked the native endpoint and third/fourth-probe tables against this
+list. For ordinary endpoint pairs (0,0), (0,-delta), (delta,0),
+(delta,-delta), the low-cost weights are respectively (3,3,1,1),
+(2,2,2,2), (2,2,2,2), (1,1,3,3). Only the two stated same-layer amplitude
+families remain unspecialized. A nondistinguished third reply leaves W<=5;
+a distinguished reply removes those families and leaves low-cost weight
+seven, plus four saturated candidates per detour. The shared-row fourth
+probe yields exactly W=13,5,3 for replies 0,-delta,other. Outside the
+ordinary endpoint values the bounds W<=8 or W<=6 hold. Thus excess caps
+are 16,13,9 for shared, peripheral-core, forest rows, respectively.
+Every named probe is still a third original segment with capacity left.
+
+For a nonzero syndrome outside the column cases all candidates are
+saturated, with two distinct changed source rows. Exclusive endpoints
+determine both amplitudes by unit signs. Four nonzero boundary vertices
+allow at most two matchings: three would give K4, which cannot occur in
+this cycle-rank-two source. Three vertices use at most three induced
+rows. Two nonadjacent endpoints have at most two common neighbors in
+this source; an attached tree creates no extra two-edge cycle. A singleton
+boundary support is impossible. Therefore the compatible row union has
+at most four rows. Four unused path segments per row, at most sixteen
+reads, determine the current. Since 2m+nu+4>=16 all these exits fit.
+
+Every marked-path branch
+
+Complete only the k marked paths, using <=3k extra actual reads. If the
+sum M of their minimum full-path costs exceeds four, the word is illegal.
+Otherwise M>=k>=1, so at most one unmarked coefficient can change.
+
+k=4: M=4 forces all unique modes; one candidate, excess <=12.
+k=3: no unmarked change fits. M=3 forces all modes; M=4 allows at most
+two saturated modal choices. Excess <=9+1=10.
+k=2,M>=3: no unmarked change fits. At M=3 the unique minimum-one mode
+is forced, and the other path's cost-two/three values have total weight
+<=4. At M=4 the mode patterns (1,3) and (2,2) each give <=4 saturated
+choices. Thus weighted completion adds <=3.
+k=2,M=2: both modes are unique. A conserved modal tuple is the sole
+candidate. Otherwise a candidate changes either one unmarked coefficient,
+giving at most four path choices on the uniquely identified row, or one
+marked coefficient to its length-four minority, at most two choices.
+All six possible candidates are saturated, so excess <=6+5=11.
+k=1: there is at most one no-unmarked-change current, since its single
+unknown coefficient is fixed by a unit incidence entry. At minimum >=2,
+at most two marked values can cost two, each allowing <=4 saturated
+unmarked-change candidates; the no-change weight is <=3. Thus W<=11.
+At minimum one, only the unique mode costs <=2, allowing <=4 unmarked-
+change candidates of weight two. A no-change current at the same mode
+excludes all of them; one at another value has weight <=2. Hence W<=10
+in the mixed case (or W<=4 alone). Excess <=3+10=13.
+
+These arguments depend on simplicity and physical path multiplicities,
+not on having only five source rows. They include equal-cost modal ties,
+unobserved coefficient values, all M divisions, and errors later on a
+completed path. Off-mask errors only reduce the available allowance.
+Every marked exit fits 8m+13<=10m+nu+4.
+
+Lower bound and private randomization
+
+All six circuits per row are genuine integral current witnesses, including
+cross-layer circuits of zero scalar gain: full current distinguishes them.
+Their five-hit requirements force B>=10m+|W_B|+uncovered_rows>=10m+nu.
+After switching to a last-completing witness at query B, it has four old
+discrepancies and zero remains compatible through B+3. Both extend to
+static whole words. Thus at least B+4 queries are required. Vertical and
+ambient queries are counted, including a last hit that is vertical.
+
+For a fixed finite ambient set and ring there are finitely many residue
+input/word pairs. Choosing integral representatives and intersecting all
+probability-one correctness and uniform-cap events yields a deterministic
+seed on all pairs. The converse applies to that seed; this does not choose
+the actual experimental word after the seed. The universal upper policy
+preserves the honest input for every fixed legal word.
+
+Nonunits, actual CSS labels and Hodge readout
+
+No step divides by delta, eta, a nonzero amplitude, 2, or a determinant
+other than an integral unit. Every inference uses unit incidence entries,
+addition, equality/disequality and zero support. In particular delta=-delta
+does not merge zero with delta, nor change a nonzero endpoint into zero.
+The K4/common-neighbor reasoning also holds when nonunit amplitudes cancel
+at a shared endpoint. The binary and composite cases are included.
+
+M sections 12 and 15 construct the original simplicial cylinder/disc complex
+and inclusion; M section 15 supplies its p=2 cases as well. On this same
+complex the supported label has order p for a>=k and is constant for a<k.
+M Theorems 14.1 and 15.1 give the exact nonconstant cap 10m+5, including
+the zero test, since its order divides the physical reply modulus p^k.
+The scalar lower witnesses have unit gain, so the actual label is indeed
+distinguished. Supported logical-X remains trivial. No replacement chain
+complex or field-rank argument over a composite ring is being used.
+
+The actual integer boundary identity B_1 B_2=0 gives
+A_p i(z)-i(z)=B_2(p B_2^T i(z)), and the finite geometric series gives
+G_p A_p=A_p G_p=I modulo p^k. Both statements include p=2,k=1. Applying
+A_p to a recovered current or G_p to the FULL ambient response is query-
+free postprocessing, so the two exact caps agree with the same oracle,
+word and seed. A mask-restricted output or the CSS class would not supply
+this inverse. The fixed-connection heat-return observation is an inherited
+independence obstruction, consistent with M sections 39 and 43.5.
+
+Reproduced verification
+
+The original fixture had a hardcoded authorized output directory, so it
+could not be run verbatim here without writing outside the audit boundary.
+author-forest-verify.py preserves its exact bytes. fixture-replay.py changes
+only that one AUTHORIZED assignment to HERE. All mathematical code, seeds,
+parameters and artifact serialization remain unchanged. Run locally:
+
+  python3 -I -B fixture-replay.py
+  python3 -I -B independent-check.py
+
+The fixture exited zero, with empty stderr. Removing only elapsed seconds
+from its result yields exact equality with the author's saved JSON; the
+static-witness file is byte-for-byte identical. It checked 476,042 sparse
+patterns, 22,858 complete unanimous fibres, 11,196 conserved and 105,864
+column-prelude leaves, 86,460 static words, and 911 full marked-recursion
+comparisons on seven masks over d=2,3,4,6,8,9. All four marked counts and
+the three unanimous divisions were exercised. Maximum observed count 98
+belongs to the four-edge-tail fixture and equals its cap; this is not a
+claim that a larger fixture's theoretical cap was empirically attained.
+
+The small independent-check.py imports no author code. It checks every
+histogram partition of physical lengths four and five and all 116 relevant
+two/three/four-mark combinations. Its separate physical graph constructor
+checks a degree-eight star and a reversed-orientation three-edge tail,
+translated nonzero conserved reports, d=4,6,9, every minimum cover and
+every cover ordering (366 cover/order/ring cases), and 135,510 legal
+cover-search prelude leaves. These include 2,904 nonunit-first-vertical
+branches and 968 order-two branches. It verifies actual circulation,
+distinct original query IDs, residual weight bounds and unused separators.
+It also exited zero with empty stderr. The finite checks corroborate the
+ordinary quantified proof; neither executable establishes universality by
+sampling, exhaustive whole-word enumeration, or ambient matrix computation.
+
+Limits and cleanup
+
+Approval does not extend to new source cycles, arbitrary simple sources,
+other substitution budgets, efficient bit complexity, other modular
+response operators, real scalar heat acquisition, adaptive quantum recovery,
+publication, Lean/kernel verification, frozen coverage or official acceptance.
+No claim in the separate native-label-obstruction.txt was audited here.
+
+All snapshots, scripts, exact results, witnesses and this receipt are in
+this audit directory. They are retained as reviewable acceptance evidence.
+Both verification processes have exited successfully. No worktree,
+download, external temporary directory, bytecode cache or Git write was
+created; no shared source, remote service or CI was changed. There is no
+background audit job or disposable build tree to clean up.
