@@ -1,0 +1,53 @@
+## 77. Normalized coherent Kirchhoff cable ports and sharp short-time testing
+
+Keep the literal isolated $A_m$ of §§73–75, with $m\geq2$, $d=m+1$,
+and $D=d$ or $d+3\lceil\log_2(4m)\rceil$ in its actual distinct-boundary
+tag lift. Its major vertices are $v_0,\ldots,v_D$; stage $i$ consists
+of $v_{i-1}b_iv_i$ and $v_{i-1}a_iv_i$, each of two unit cables, and
+there is one unit return cable $v_Dv_0$. All lengths, longitudinal
+conductivities and heat-capacity densities are one. There are no added
+leads, loops, vertex masses or potentials. Positive diamond orientation
+is alternate forward, baseline backward. Face-flatness in the original
+spanning-tree gauge gives transport $U$ on the first alternate chords
+of original stages, identity on all other tree edges, tags and return,
+and $U^m=I_f$, with known integer rank $f\geq1$.
+
+On $\mathcal H=\bigoplus_e L^2((0,1);\mathbb C^f)$, let $H_U$ be the
+nonnegative self-adjoint operator of the closed form
+$\sum_e\int_e|\nabla_e u|^2$, with covariant continuity at vertices.
+Its operator conditions are unit-coefficient Kirchhoff: covariant
+continuity and zero sum of outward covariant derivatives. Thus
+$E_U(t)=e^{-tH_U}$ satisfies $0\leq E_U(t)\leq I$.
+
+Use the existing second alternate cable $e=(a_2,v_2)$, with coordinate
+$x$ from $a_2$ to $v_2$. Its endpoint degrees are two and four;
+$v_1,v_2$ both have degree four, also for $m=2$ and the tag lift. Fix
+
+$$
+w=\frac18,\quad I=[1/4,3/8],\quad J=[5/8,3/4],\quad
+s=\sup J-\inf I=\frac12,\quad \mathrm{gap}=\inf J-\sup I=\frac14.
+\tag{77.1}
+$$
+
+Put $\phi(u)=\sqrt{30}\,w^{-5/2}u(w-u)$ on $[0,w]$, zero elsewhere,
+and let $\phi_I,\phi_J$ be its translates to $I,J$. If $P_x$ is parallel
+transport from a fixed reference fibre inside this same cable, define
+
+$$
+(S\xi)(x)=\frac{\phi_I(x)+i\phi_J(x)}{\sqrt2}P_x\xi,\qquad
+\rho_U=S(I_f/f)S^*,\qquad
+y_n(t)=\operatorname{Tr}(\rho_UE_U(t)).
+\tag{77.2}
+$$
+
+The state is zero on other cables. Direct integration gives
+$\|\phi\|_2=1$, $\int|\phi'|^2=10/w^2=640=:c$ and
+$(\int\phi)^2=5w/6$. Disjoint supports make $S$ an isometry, and its
+compact interior support gives form energy $c|\xi|^2$. Hence $\rho_U$
+is a genuine trace-one positive state and $y_n(t)\in[0,1]$ is an actual
+binary-effect probability. In the source tree gauge $e$ has identity
+transport, so this input is independent of the multiplicities $n$.
+Coherent preparation using the actual $P_x$, and access to this effect,
+are calibrated observation assumptions, as in (75.10); they are not
+supplied by an untwisted thermal oracle or by a classical complex temperature.
+

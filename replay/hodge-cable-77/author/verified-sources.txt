@@ -1,0 +1,131 @@
+PRIMARY LITERATURE VERIFICATION
+
+Kostrykin, Potthoff and Schrader, Heat kernels on metric graphs and a trace formula.
+Read the actual v1 TeX from https://arxiv.org/src/math-ph/0701009v1.
+Abstract/version page: https://arxiv.org/abs/math-ph/0701009v1.
+Decompressed source SHA-256: b1f3f3658ebca4eedc5d627957600b9093c76a80b9716422f1ee2d948aefa3ad.
+
+Verified conditions: local, self-adjoint, spectral-parameter independent scattering;
+no tadpoles; absolute and uniform convergence of the heat path sum.
+The vertexwise Kirchhoff formula applies to the degree 2/3/4 graph; the
+subsequent regular-graph specialization is not used. Diagonalizing the
+single U reduces the bundle connection to the included magnetic scalar case.
+
+Exact relevant source excerpts (original line numbers):
+
+SOURCE LINES 706--724
+706:     1&1&1&\ldots&&1&1
+707: \end{pmatrix}.
+708: \end{aligned}
+709: \end{equation*}
+710: Clearly, $A(v)B(v)^\dagger=0$ and $(A(v),B(v))$ has maximal rank. The
+711: corresponding unitary matrices \eqref{uuu:def} are given by
+712: \begin{equation}\label{standard:ee}
+713: [\mathfrak{S}(A(v),B(v))]_{e,e^\prime}= \frac{2}{\deg(v)} -
+714: \delta_{e,e^\prime}
+715: \end{equation}
+716: with $\delta_{e,e^\prime}$ Kronecker symbol. If $\deg(v)=1$, we set
+717: $A(v)=0$, $B(v)=1$ (Neumann boundary conditions) such that
+718: \eqref{standard:ee} remains valid.
+719: 
+720: The local boundary conditions $(A,B)$ on the graph $\cG$ defined by
+721: \eqref{ab:decomp} will be called \emph{standard} boundary conditions. We
+722: use the notation $\cM_{\mathrm{st}}$ for the corresponding maximal
+723: isotropic subspace.
+724: \end{example}
+
+SOURCE LINES 743--776
+743: \begin{example}[Magnetic perturbations of standard boundary conditions]\label{3:ex:mag}
+744: If the maximal isotropic subspace $\cM(A,B)$ satisfies any of the equivalent
+745: conditions of Proposition \ref{k-independent}, then for any unitary $U$ we
+746: have
+747: \begin{equation*}
+748: AU (BU)^\dagger = A B^\dagger = 0.
+749: \end{equation*}
+750: Thus, the maximal isotropic subspace $\cM^U := \cM(AU, BU)$ also satisfies
+751: the conditions of Proposition \ref{k-independent}. In particular, since
+752: \begin{equation*}
+753: \fS(\cM^U)= U^\dagger \fS(\cM) U,
+754: \end{equation*}
+755: we have the relation
+756: \begin{equation}\label{spur}
+757: \tr_{\cK} \fS(\cM^U) = \tr_{\cK} \fS(\cM).
+758: \end{equation}
+759: 
+760: A special choice of unitary matrices $U$ corresponds to magnetic
+761: perturbations of the Laplace operator $\Delta(\cM,\underline{a})$. By a
+762: result in \cite{KS5} any magnetic perturbation of the Laplace operator
+763: $\Delta(\cM,\underline{a})$ is unitarily equivalent to
+764: $\Delta(\cM^U,\underline{a})$ with some $\displaystyle U=\bigoplus_{v\in V}
+765: U_v$, where every $U_v$ is unitary and diagonal with respect to the
+766: canonical basis in $\cL_v$,
+767: \begin{equation*}
+768: U_v = \diag\left(\{\e^{\ii\varphi_j(v)}\}_{j\in\cS(v)}\right).
+769: \end{equation*}
+770: In particular, any magnetic perturbation of standard boundary conditions
+771: (see Example \ref{3:ex:3}) satisfies the conditions of Proposition
+772: \ref{k-independent}.
+773: \end{example}
+774: 
+775: 
+776: %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+SOURCE LINES 1095--1131
+1095: \begin{corollary}\label{6:cor:1}
+1096: Assume that the maximal isotropic subspace $\cM$ satisfies any of the
+1097: equivalent conditions of Proposition \ref{k-independent} and defines local
+1098: boundary conditions on the graph $\cG$. Assume, in addition, that the graph
+1099: $\cG$ has no tadpoles. Then the heat kernel of
+1100: $-\Delta(\cM,\underline{a})$ has the absolutely convergent expansion
+1101: \begin{equation}\label{heatseries}
+1102: \begin{split}
+1103: & [p_t(x,y;\cM,\underline{a})]_{j,j^\prime} = \delta_{j,j^\prime}
+1104: g_t(x_j-y_{j})\\ &\quad + \sum_{\bw \in \cW_{j,j^\prime}} W_{\cM}(\bw)\,
+1105: g_t\big(\dist(x_j, v_-(\bw))+|\bw|+\dist(y_{j^\prime}, v_+(\bw))\big),
+1106: \end{split}
+1107: \end{equation}
+1108: The series converges uniformly in $\displaystyle x,y\in\Bigtimes_{j\in\cE\cup\cI} I_j$.
+1109: \end{corollary}
+1110: 
+1111: \begin{proof}
+1112: It remains to prove that the series in \eqref{heatseries} converges uniformly.
+1113: This follows from the estimate
+1114: \begin{equation*}
+1115: \begin{aligned}
+1116: & \left|\sum_{\bw \in \cW_{j,j^\prime}} W_{\cM}(\bw)\, g_t\big(\dist(x_j,
+1117: v_-(\bw))+|\bw|+\dist(x_{j^\prime}, v_+(\bw))\big)\right|\\
+1118: &\qquad\leq \frac{1}{\sqrt{4\pi t}}
+1119: \sum_{\bw \in \cW_{j,j^\prime}} \exp\{-|\bw|^2/4t\}\\
+1120: &\qquad\leq\frac{1}{\sqrt{4\pi t}}
+1121: \sum_{\underline{n}\in(\N_0)^{|\cI|}}\sum_{\bw \in
+1122: \cW_{j,j^\prime}(\underline{n})}
+1123: \exp\{-|\bw|^2/4t\}\\
+1124: &\qquad\leq \frac{1}{\sqrt{4\pi t}}\sum_{\underline{n}\in(\N_0)^{|\cI|}}
+1125: \frac{|\underline{n}|!}{\prod_{i\in\cI}n_i!}
+1126: \exp\{-|\underline{n}|^2 a_{\min}^2/4t\}\\
+1127: &\qquad\leq \frac{1}{\sqrt{4\pi t}}\sum_{n=0}^\infty |\cI|^n
+1128: \exp\{-n^2\,a_{\min}^2/4t\} < \infty,
+1129: \end{aligned}
+1130: \end{equation*}
+1131: where $\displaystyle a_{\min}=\min_{i\in\cI}\{a_j\}$.
+
+REPOSITORY ANTECEDENTS AT THE REQUESTED PIN
+
+Continuation I sections 73--75 supply the unchanged graph, flat cyclic
+presentation, and finite vertex-Laplacian conclusions, with an explicit
+continuum exclusion in 74.5 and finite-graph scope in 75.5.
+The author noise proof supplies the integral arithmetic and same-rank
+conductor families. Its saved 73--75 section bytes occur verbatim in
+the exact requested-revision Git blob. The shared checkout HEAD advanced
+during this task, so git cat-file --batch read PIN:path directly with
+lazy fetch and optional locks disabled. The relevant sections and replay
+are preserved locally with their hashes in pinned-inputs.json; the check
+script now uses those immutable snapshots. No shared checkout was changed.
+
+Passive Metric Graph Diffusion section 1 supplies a genuine continuum
+Kirchhoff form, but changes cable conductivities/capacities and adds loops
+in its finite-network lift. It does not establish the present unchanged-
+cable observation. Smith/CSS section 30 and Shared-edge theta section 9
+are finite connection-Laplacian/heat-jet results, rather than (7) for
+this cable graph. No repository antecedent inspected supplies the
+normalized two-window cable theorem proved in cable-heat-proof.txt.

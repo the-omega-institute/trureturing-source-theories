@@ -1,0 +1,30 @@
+Concrete corrections and their final status
+
+1. Initial input-provenance.json claimed Theory pin
+11b49336a1af7d080800594ea9c7361f8baa0bbd but hashed the live full
+ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_I.md:
+  b2dbdf81af4e23371833542e3ceee670a317624f2928e861b5b13f71cc32968d.
+The correct full-file SHA-256 at that exact pin is:
+  d241a39dbdbd2fca40b751f89b613dde5fba08089cd3e650c4e807d470dc90c4.
+The five Theory-path comparisons are detailed in audit-provenance.json
+(four other Theory paths, all matching). The needed §§73–75 are identical.
+
+Required correction: read and hash PIN:path bytes, and use the pinned
+replay/sections rather than trusting a hard-coded PIN beside live reads.
+Status: ALREADY CORRECTED by the author's revision during this review.
+I copied and reran that revised script only inside the audit directory.
+
+2. The exact pin has no §76. Any reference to pinned "§§73–76" must instead
+say pinned §§73–75 plus a separately identified later §76 supplement.
+The proof itself correctly attributes its graph to §§73–75 and the rank
+arithmetic extension to the supplied earlier hodge proof. Current §76 was
+not used as a pinned premise. The supplemental bytes are retained with
+their own hash for clarity.
+
+3. Final proof qualifications verified: use 1<=r<=m/p for the shortest
+route statement; smooth flatness at zero concerns the difference of
+readings, without requiring each H1-profile reading to be C-infinity there.
+Both clarifications are already present in the reviewed final version.
+
+No outstanding mathematical correction to formulas (10), (11), (13),
+(15), (16), (18)–(24), (27)–(28), or (29)–(33) was identified.

@@ -1,0 +1,114 @@
+{
+  "theory_pin": "11b49336a1af7d080800594ea9c7361f8baa0bbd",
+  "kps_url": "https://arxiv.org/src/math-ph/0701009v1",
+  "kps_original_matches_author": true,
+  "pinned_replay_matches_live": true,
+  "theory_source_comparisons": [
+    {
+      "path": "docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_I.md",
+      "pin_sha256": "d241a39dbdbd2fca40b751f89b613dde5fba08089cd3e650c4e807d470dc90c4",
+      "author_recorded_sha256": "b2dbdf81af4e23371833542e3ceee670a317624f2928e861b5b13f71cc32968d",
+      "equal": false
+    },
+    {
+      "path": "docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION.md",
+      "pin_sha256": "c86fdb74a2fb715d17c34e9eb18ffcfae5b60491ad16a1016f1413ce62d3bdd4",
+      "author_recorded_sha256": "c86fdb74a2fb715d17c34e9eb18ffcfae5b60491ad16a1016f1413ce62d3bdd4",
+      "equal": true
+    },
+    {
+      "path": "docs/develop/theory/SMITH_CSS_PERMUTATION_COCYCLE_OBSTRUCTION.md",
+      "pin_sha256": "99e17f4d4d24c9aa7b60b27b522335aa4ceed1538c6d49e5e12bd2ed44cc08e5",
+      "author_recorded_sha256": "99e17f4d4d24c9aa7b60b27b522335aa4ceed1538c6d49e5e12bd2ed44cc08e5",
+      "equal": true
+    },
+    {
+      "path": "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS.md",
+      "pin_sha256": "474937a9343222180168a826ffcc479e86db0c1050de3de7e0723675a7a30717",
+      "author_recorded_sha256": "474937a9343222180168a826ffcc479e86db0c1050de3de7e0723675a7a30717",
+      "equal": true
+    },
+    {
+      "path": "replay/hodge-inverse-75/check_exact.py",
+      "pin_sha256": "4649b5c0d3ddb4d276c9566440af28d2110a4dabc309e9382c6397678b408ac3",
+      "author_recorded_sha256": "4649b5c0d3ddb4d276c9566440af28d2110a4dabc309e9382c6397678b408ac3",
+      "equal": true
+    }
+  ],
+  "sections_73_75_unchanged_at_current_checkout": true,
+  "section_76_present_at_pin": false,
+  "section_76_supplement_sha256": "df8d08496148d814849d5e54b147e0a8b75dc0f8125a823cf5f003df7f58af97",
+  "author_replay_report_matches": false,
+  "initial_snapshot_sha256": {
+    "kps-original-0701009v1.tex": "b1f3f3658ebca4eedc5d627957600b9093c76a80b9716422f1ee2d948aefa3ad",
+    "theory-pinned.txt": "d241a39dbdbd2fca40b751f89b613dde5fba08089cd3e650c4e807d470dc90c4",
+    "theory-check-exact-pinned.py": "4649b5c0d3ddb4d276c9566440af28d2110a4dabc309e9382c6397678b408ac3",
+    "cable-heat-proof.txt": "a8fd7114119fa171a2d86972662a602ce35b8f71e6b1dfa0e9935925ade87ef3",
+    "author_replay.py": "f2140b15ecafb6ea3ae7f7212ee5bd54c41edb67c733729412b975d180556459"
+  },
+  "initial_snapshot_changed_during_audit": {
+    "cable-heat-proof.txt": {
+      "exists": true,
+      "matches_snapshot": false
+    },
+    "check_cable_heat.py": {
+      "exists": true,
+      "matches_snapshot": false
+    },
+    "kps-0701009v1.tex": {
+      "exists": false,
+      "matches_snapshot": null
+    }
+  },
+  "final_theory_source_comparisons": [
+    {
+      "path": "docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_I.md",
+      "sha256": "d241a39dbdbd2fca40b751f89b613dde5fba08089cd3e650c4e807d470dc90c4",
+      "matches_exact_pin": true
+    },
+    {
+      "path": "docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION.md",
+      "sha256": "c86fdb74a2fb715d17c34e9eb18ffcfae5b60491ad16a1016f1413ce62d3bdd4",
+      "matches_exact_pin": true
+    },
+    {
+      "path": "docs/develop/theory/SMITH_CSS_PERMUTATION_COCYCLE_OBSTRUCTION.md",
+      "sha256": "99e17f4d4d24c9aa7b60b27b522335aa4ceed1538c6d49e5e12bd2ed44cc08e5",
+      "matches_exact_pin": true
+    },
+    {
+      "path": "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS.md",
+      "sha256": "474937a9343222180168a826ffcc479e86db0c1050de3de7e0723675a7a30717",
+      "matches_exact_pin": true
+    },
+    {
+      "path": "replay/hodge-inverse-75/check_exact.py",
+      "sha256": "4649b5c0d3ddb4d276c9566440af28d2110a4dabc309e9382c6397678b408ac3",
+      "matches_exact_pin": true
+    }
+  ],
+  "final_proof_sha256": "b223ea8ab60228faa86d1d202b27e1d58d418c7f1488956459801b72941061de",
+  "final_replay_sha256": "2740315100468e04bb95e3c71b60a53f57dd9a3cac69d1ae742f653a5e062299",
+  "final_author_report_matches": true,
+  "final_proof_and_replay_match_author_files_at_delivery_check": true,
+  "independent_result": "PASS",
+  "status": "PASS; initial provenance mismatch corrected in final author revision; exact pin has no section 76",
+  "retained_evidence_sha256": {
+    "audit.txt": "ac1eb0744de0dc5b81f62279101de6161a8baa33a0acfdca52c6a730ffd9b2a6",
+    "corrections.txt": "100f4f73ab3ab002d18c3dd9fb4fde6d68ed03a41d2531ca84b6e337f7480fd4",
+    "cable-heat-proof.txt": "b223ea8ab60228faa86d1d202b27e1d58d418c7f1488956459801b72941061de",
+    "author_replay.py": "2740315100468e04bb95e3c71b60a53f57dd9a3cac69d1ae742f653a5e062299",
+    "pinned-inputs.json": "4b82e51defdde4638d03d8ca3b38e5d158b11074eb40a3a738cfab536d7cf0ad",
+    "pinned-check-exact-75.py": "4649b5c0d3ddb4d276c9566440af28d2110a4dabc309e9382c6397678b408ac3",
+    "pinned-sections-73-75.txt": "5e4a14a4dc1d05a5587783885e666b33baa190643156899d534df8da00c147a6",
+    "theory-pinned.txt": "d241a39dbdbd2fca40b751f89b613dde5fba08089cd3e650c4e807d470dc90c4",
+    "theory-current-section-76-supplement.txt": "df8d08496148d814849d5e54b147e0a8b75dc0f8125a823cf5f003df7f58af97",
+    "kps-original-0701009v1.tex": "b1f3f3658ebca4eedc5d627957600b9093c76a80b9716422f1ee2d948aefa3ad",
+    "cable-heat-checks.json": "2abddcc7ae01f2b1f93ade954526b21541b3722cba1c189c481fa7181eab826c",
+    "author-replay.log": "f5a17a5bf122249aab8d7ac8ecfa96e964a7a944b1a1911dddb61a7e6ed933f8",
+    "independent_check.py": "c918b35a126c12ac972fbb319035c940cf7dbb9ef4882f094aab718e3b83b401",
+    "independent-results.json": "6b1ef2095c8fb5f2b4a7d3f8369574b314529b73623f83b2d4294a9f4f8362a4",
+    "independent-check.log": "718dd8cc409e28466f3664eaa178580f517f0000af9a65bc408806f67dbdbe53",
+    "reproduce.sh": "9ce68e2755284d040a59ae82008d16c4046dc6cc2a2297c76f43d38c249bbd60"
+  }
+}

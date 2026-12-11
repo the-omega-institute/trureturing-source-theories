@@ -1,0 +1,66 @@
+**Theorem 77.3 (Explicit common instrument-noise window).**
+For fixed $m,f$ and all the states (77.2), put
+
+$$
+\begin{aligned}
+r_f&=\max\{r:r\mid m,\ r<m,\ r\leq f\},& L_0&=4r_f-w,\\
+h_m&=\varphi(\operatorname{lcm}(m,4))/2,&
+\gamma&=\tfrac12(4f)^{-(h_m-1)},\\
+\kappa&=\frac{30\gamma}{256fw^3(4g)^4 4^g},&
+K&=\frac{10w}{3\kappa}\,4^{4g}(4g+2),\\
+a_0&=57/256,&\tau&=\min\{1/64,a_0^5/(240K)\}.
+\end{aligned}
+\tag{77.9}
+$$
+
+These are positive rationals, and for every $n\ne n'$ and $0<t\leq\tau$,
+
+$$
+|y_n(t)-y_{n'}(t)|\geq
+S(t):=\frac\kappa4 t^{7/2}e^{-L_0^2/(4t)}>0.
+\tag{77.10}
+$$
+
+Nearest-candidate recovery works for total absolute probability error
+strictly below $S(t)/2$, in particular at rational time $t=\tau$.
+An effect calibration error of operator norm $\epsilon$ contributes
+at most $\epsilon$; preparation error and other biases require the same
+probability-unit budget. No efficient candidate search is asserted.
+
+*Proof.* A nonzero $2A_r$ or $2C_r$ is a real algebraic integer in
+$\mathbb Q(\zeta_{\operatorname{lcm}(m,4)})^+$. Every conjugate is at
+most $4f$ in magnitude. Its nonzero integer norm gives magnitude at
+least $(4f)^{-(h_m-1)}$, also in proper subfields and at $m=2$.
+For $t\leq1/64$, restrict $B_w$ to $u,v\leq t/L$. Here $L\geq7/2$,
+$\phi(u)\geq\sqrt{30}u/(2w^{3/2})$, and the extra exponent is at
+most two. Since $e^2<8$,
+
+$$
+B_w(L,t)\geq\frac{30}{256\sqrt\pi w^3L^4}
+ t^{7/2}e^{-L^2/(4t)}.
+\tag{77.11}
+$$
+
+Using $q_r\geq4^{-r}$, $r\leq g$, and $L<4g$, the selected leading
+term has magnitude at least
+$\kappa t^{7/2}e^{-L(a)^2/(4t)}/\sqrt\pi$.
+Each normalized route-character difference is at most two. The four
+ordered lobe pairs have coherent coefficient magnitude $1/2$; together
+with $(\int\phi)^2=5w/6$, the count $2\cdot4^n$ and the Gaussian
+prefactor, the remaining absolute sum is at most
+
+$$
+\frac{10w}{3\sqrt\pi}t^{-1/2}
+\sum_{n\geq0}4^n e^{-\max(n,L(a)+w)^2/(4t)}.
+\tag{77.12}
+$$
+
+Since $4g\geq L(a)+w$, splitting at $4g$ and using
+$4e^{-1/(4t)}\leq1/2$ bounds the sum by
+$4^{4g}(4g+2)e^{-(L(a)+w)^2/(4t)}$. Relative to the leading lower
+bound this is at most $Kt^{-4}e^{-a_0/t}$, where
+$a_0=((7/2+w)^2-(7/2)^2)/4$. The inequality
+$e^{-a_0/t}\leq120(t/a_0)^5$ makes this ratio at most one half on
+$(0,\tau]$. Finally $L(a)\leq L_0$ and $\sqrt\pi<2$ prove (77.10).
+The trace-one state proves the calibration estimate. $\square$
+
