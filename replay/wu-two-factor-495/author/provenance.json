@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-11",
+  "classification": "repo-derived research proof",
+  "theory_pin": "2d094fc83ee81b573a4d462a0dea28b780aa6316",
+  "result": "Original signed Wu (3.54), all U(4) frames, two independent two-sided input factors (k,1,k/S,1/S), including S != R.",
+  "parameters": {
+    "q": "max(s,s/(s-1))",
+    "warm_field": "0 < b <= log 4; r=exp(b/q); delta=r-1",
+    "actual_cold_root_odds": "R=exp(B/q) >= 2^20 q/delta",
+    "warm_input": "abs(k-r) <= delta^2/(1024 q)",
+    "cold_input": "abs(S/R-1) <= 1/(1024 q)",
+    "degeneration": "Fixed q,b and B -> infinity; both widths independent of N^-1, N=exp(B)."
+  },
+  "new_steps": [
+    "Exact two-input diagonal spectral charge including cold entropy",
+    "Subtraction t Qphys and strictly positive shifted cold matching residual",
+    "All-complex physical cold loss bound",
+    "Diagonal charge payment of the resulting squared error"
+  ],
+  "validation": {
+    "status": "PASS",
+    "exact_checks": 972,
+    "spectral_fixtures": 15,
+    "frame_fixtures": 45,
+    "symbolic_original_signed_Wick_words": 16,
+    "floating_point_inequality_acceptance": false,
+    "numeric_thread_limit": 1,
+    "proof_sha256": "aa41f5b63f8fdf7a9a82767bf2798f467e0e6931ec184bb5650f96feeac97a76"
+  },
+  "replay_command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 python3 -B replay.py > replay-output.json",
+  "environment": {
+    "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+    "sympy": "1.14.0",
+    "platform": "macOS-26.6.2-arm64-arm-64bit"
+  },
+  "boundaries": [
+    "Explicit farther cold-field ray, not the entire section-494 field ray",
+    "Two input factors, not arbitrary four spectra",
+    "No unrestricted norm/time theorem or semigroup invariance claimed",
+    "No independent Pro/sshx or additional-agent review",
+    "No Lean/kernel verification or official acceptance"
+  ],
+  "workspace": {
+    "theory": "read-only, pinned git show and verified unchanged input bytes",
+    "new_artifacts": "Only in this research directory",
+    "worktree_or_clone_created": false,
+    "remote_writes": false,
+    "temporary_cleanup": "Removed empty replay stderr. Proof, exact acceptance evidence and source bytes retained as requested."
+  },
+  "files": {
+    "proof.txt": {
+      "bytes": 19087,
+      "sha256": "aa41f5b63f8fdf7a9a82767bf2798f467e0e6931ec184bb5650f96feeac97a76"
+    },
+    "replay.py": {
+      "bytes": 14953,
+      "sha256": "ccc593a2b90697b5308aa0eee18f4b6c97992d6b1c4d5c641746dad44fc05e0a"
+    },
+    "replay-output.json": {
+      "bytes": 11168,
+      "sha256": "e05de1cb1609c55648cd40ce63fac346331c112f2b4a771c03e696e4d616617d"
+    },
+    "theory-X-pinned.txt": {
+      "bytes": 161761,
+      "sha256": "ce1dd87d518a30fb52a0382943a9c7f1ff011108bc1a7bc47172ee57e78c6a5d"
+    },
+    "theory-inputs.json": {
+      "bytes": 1426,
+      "sha256": "8e4bdff0b3b373db84b9e7c95771bcd52bbfcf62e215f88111fb93154be5ac78"
+    },
+    "signed-wick-pinned-excerpt.txt": {
+      "bytes": 8884,
+      "sha256": "331dcba8685ce8441ca21e5aac1cfac6f0166c6b5e884d38cef802092e256d13"
+    },
+    "paper-source.json": {
+      "bytes": 399,
+      "sha256": "344bf2bab168f5c0ab2496fbfa0dccb619da4b2753205dbde7048beb4a117e49"
+    },
+    "paper-equations.txt": {
+      "bytes": 9957,
+      "sha256": "cb33c9d6232c5d324c7bda523cc600d39b54daf00fefac8a7230f891314d67e0"
+    },
+    "wu-abs.html": {
+      "bytes": 38313,
+      "sha256": "64db260ace7dd8d66b8fbb3e0b68b1ed495ac4066a3b82a135a6163884381cc1"
+    },
+    "wu-v1.html": {
+      "bytes": 1000582,
+      "sha256": "c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892"
+    }
+  }
+}

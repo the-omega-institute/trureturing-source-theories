@@ -1,0 +1,103 @@
+{
+  "theory_input_pin": "2d094fc83ee81b573a4d462a0dea28b780aa6316",
+  "publication_base": "11b49336a1af7d080800594ea9c7361f8baa0bbd",
+  "source_id": "wu-cubic-signed-cold-spectral-transfer-continuation-x",
+  "source_path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md",
+  "section": 495,
+  "theorem": "495.1",
+  "theorem_atom": "30a35f1b8cfac5dc412b9fe7179e4fa26d3a0a8c66ce1f60858e4f8334028d44",
+  "classification": "repo-derived",
+  "author_stage": "Supplied two-factor author proof, replay, output and provenance preserved byte for byte under author/.",
+  "audit_stage": "Independent full-continuum audit, 715 exact checks and complex geometry replay; original research audit and appendix preserved unchanged.",
+  "publication_stage": "Append-only source and native ledger publication; independent checker adapted only from ../wu/proof.txt to author/proof.txt for portability.",
+  "source_preservation": {
+    "prefix_bytes": 161761,
+    "prefix_sha256": "ce1dd87d518a30fb52a0382943a9c7f1ff011108bc1a7bc47172ee57e78c6a5d",
+    "total_bytes": 182505,
+    "total_sha256": "297da962974fafeb6a309a39a3f8f8e0509cee1b3876b317e6c50ffee6629a61",
+    "lines": 2801,
+    "existing_ledger_files_preserved": 107,
+    "optional_historical_context_refreshes_excluded": 53
+  },
+  "native_ingest": {
+    "command": "make ingest SOURCE=wu-cubic-signed-cold-spectral-transfer-continuation-x",
+    "exit_code": 0,
+    "residual_open_added": 4,
+    "skipped_existing": 45,
+    "coarse_fallbacks": 0,
+    "open_genres": 0,
+    "cas_objects_written": 7
+  },
+  "verification": {
+    "author_checks": 972,
+    "author_research_stdout_byte_identical": true,
+    "portable_independent_checks": 715,
+    "spectral_fixtures": 15,
+    "frame_fixtures": 30,
+    "literal_exponent_frame_cases": 50,
+    "symbolic_signed_Wick_words": 16,
+    "additional_geometry_frames": 4,
+    "floating_point_inequality_acceptance": false,
+    "portable_author_stdout_byte_identical": true
+  },
+  "attribution": {
+    "Wu": "Original signed model, reference, rates, norm, entropy, coefficient and conjecture.",
+    "antecedents": "Contributions and provenance retained in X.490–494 and all-real (15.2).",
+    "supplied_author": "Two-input diagonal charge, tQphys subtraction, shifted matching, complex loss estimate and its scalar payment.",
+    "independent_auditor": "Analytic audit, independent exact matrix replay and compact appendix.",
+    "review": "No new Pro/sshx or additional-agent review."
+  },
+  "formalization": "Pending within existing the-omega-institute/trureturing-requests#1256; no Lean/kernel/frozen/official acceptance claim.",
+  "scope": "All complex U(4) frames on the stated independent two-sided input rectangle and farther physical cold ray, every finite actual exponent via same-field conjugacy; no unrestricted norm/time result.",
+  "environment": {
+    "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+    "sympy": "1.14.0",
+    "platform": "macOS-26.6.2-arm64-arm-64bit"
+  },
+  "files": {
+    "author/proof.txt": {
+      "bytes": 19087,
+      "sha256": "aa41f5b63f8fdf7a9a82767bf2798f467e0e6931ec184bb5650f96feeac97a76"
+    },
+    "author/provenance.json": {
+      "bytes": 3696,
+      "sha256": "fd2d02dbe3f10f3b28e7cc70094dedd1e8a6e46e9c4663d65bdbaa3fab8c86a5"
+    },
+    "author/replay-output.json": {
+      "bytes": 11168,
+      "sha256": "e05de1cb1609c55648cd40ce63fac346331c112f2b4a771c03e696e4d616617d"
+    },
+    "author/replay.py": {
+      "bytes": 14953,
+      "sha256": "ccc593a2b90697b5308aa0eee18f4b6c97992d6b1c4d5c641746dad44fc05e0a"
+    },
+    "geometry-output.json": {
+      "bytes": 853,
+      "sha256": "45b68ca1a2469c543ce209f43ab0410b7aaded848c62781e1d73d4b5830a4eee"
+    },
+    "geometry_replay.py": {
+      "bytes": 1932,
+      "sha256": "7ee64fc7827e41676c3a4428d151f50087042bb6f9eb35271f824d893ab128b6"
+    },
+    "independent-appendix.txt": {
+      "bytes": 15096,
+      "sha256": "86fc46d07537f530c979f0511262221214f2df3b0e9c9c5a960eeeb89d857667"
+    },
+    "independent-audit.txt": {
+      "bytes": 8695,
+      "sha256": "0e6c3e412037a596233b69291086ed19056b18c70d39741a8dc7144653e38941"
+    },
+    "independent-output.json": {
+      "bytes": 7013,
+      "sha256": "5d31f9974852c1c1c5fd4eb075c384b86cf021ff39454524cf74cbf4e0078833"
+    },
+    "independent_replay.py": {
+      "bytes": 14633,
+      "sha256": "0239673825011848a9a03403f052b7abad8cd3ceb5b73ede4505e12669d64abc"
+    },
+    "primary-source-check.json": {
+      "bytes": 168,
+      "sha256": "47ef98c0ee542d905a6c1f6617a1ef0febe7aec5ce5ea1ad1aa230e2ab70c296"
+    }
+  }
+}

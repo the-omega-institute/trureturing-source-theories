@@ -1,0 +1,71 @@
+### 495.1. Fixed physical model and the two-sided spectral rectangle
+
+All traces are ordinary and logarithms natural. Fix a finite real $s>1$, set $s'=s/(s-1)$, $q=\max(s,s')\ge2$, $q'=q/(q-1)$ and $g=ss'/2=qq'/2$. Choose finite actual fields satisfying
+
+$$
+0<b\le\log4,\qquad r=e^{b/q},\quad\delta=r-1,\qquad
+R=e^{B/q}\ge\frac{2^{20}q}{\delta},\qquad M=r^q=e^b,\quad N=R^q=e^B.
+\tag{495.1}
+$$
+
+In the reference order $(|11\rangle,|01\rangle,|10\rangle,|00\rangle)$, retain the literal signed jumps and their actual adjoints, target index first:
+
+$$
+\begin{gathered}
+J_w=E_{10}+E_{32},\qquad J_c=-E_{20}+E_{31},\qquad
+K_J(X)=\tfrac12\{J^*J,X\}-J^*XJ,\\
+L=\frac{2K_{J_w}+2M K_{J_w^*}}{1+M}
+ +\frac{2K_{J_c}+2N K_{J_c^*}}{1+N},\\
+T_D=(M+1)(1+1/N),\qquad D=\operatorname{diag}(M,1,M/N,1/N)/T_D.
+\end{gathered}
+\tag{495.2}
+$$
+
+The physical fields, reference, cap $B$ and generator remain fixed while the two real input parameters vary independently in the closed rectangle
+
+$$
+\begin{gathered}
+|k-r|\le\frac{\delta^2}{1024q},\qquad
+|S/R-1|\le\frac1{1024q},\qquad
+P=k^q,\quad V=S^q,\quad\epsilon=S/R-1,\\
+x=(k,1,k/S,1/S),\quad m_i=x_i^q,\quad T=(P+1)(1+1/V),\\
+U\in U(4),\qquad\rho=U\operatorname{diag}(m_i)U^*/T,\\
+W_{ij}=|(U^*J_wU)_{ij}|^2,\qquad C_{ij}=|(U^*J_cU)_{ij}|^2,\qquad Z=C_{02}+C_{03},\\
+H_u(v)=\frac{v^q}{1+v^q}\log\frac{v^q}{u^q}
+ +\log\frac{1+u^q}{1+v^q}.
+\end{gathered}
+\tag{495.3}
+$$
+
+There is no relation between $k$ and $S$. For each actual exponent $p>1$, retain precisely Wu's original homogeneous deficit, with $p'=p/(p-1)$:
+
+$$
+\begin{aligned}
+G_p&=D^{1/(2p)},\qquad Y=G_pXG_p,\qquad A=\operatorname{Tr}Y^p,\\
+\Delta_{\mathrm{hom},p}(X)
+&=\frac{pp'}4\operatorname{Tr}(Y^{p-1}G_pL(X)G_p)\\
+&\quad-\alpha_p(B)\{\operatorname{Tr}(Y^p\log Y^p)-A\log A-\operatorname{Tr}(Y^p\log D)\},\\
+\alpha_p(B)&=\frac{pp'\sinh(B/(2p))\sinh(B/(2p'))}{B\sinh(B/2)},\\
+\Delta_p(\rho)&=\Delta_{\mathrm{hom},p}(G_p^{-1}\rho^{1/p}G_p^{-1}).
+\end{aligned}
+\tag{495.4}
+$$
+
+Thus $\Delta_{\mathrm{hom},p}(X)=A\Delta_p(Y^p/A)$, including both entropy subtractions. Define the exact real-power costs
+
+$$
+\begin{gathered}
+E_u(a,d)=\frac{(ua-d)((ua)^{q-1}-d^{q-1})}{1+u^q},\qquad
+\phi_q(u)=\frac{(u-1)(u^{q-1}-1)}{u^q-1},\\
+f_c=\phi_q(R),\qquad f_w=f_c\frac{\log r}{\log R},\qquad
+a_B=f_c/B=\alpha_q(B)/g,\\
+G^w_{ij}=E_r(x_i,x_j)-f_wm_i,\qquad
+G^c_{ij}=E_R(x_i,x_j)-f_cm_i,\\
+y_i^a=G^a_{ii}/2,\qquad R^a_{ij}=G^a_{ij}-y_i^a-y_j^a\quad(a=w,c),\\
+\lambda=R/S,\qquad \gamma=(1+N)^{-1},\qquad
+A_c=\frac{\gamma N(R+R^{q-1}-2)}{N-1},\\
+\mu=(k-1)\left\{\frac{A_c}{V}(P-1)+\gamma\lambda(k^{q-1}-k)\right\}>0.
+\end{gathered}
+\tag{495.5}
+$$
+

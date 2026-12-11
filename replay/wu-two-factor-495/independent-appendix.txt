@@ -1,0 +1,307 @@
+An independent two-factor spectral rectangle for the original signed Wu inequality
+Research appendix; 11 December 2026. Prepared for the assigned publication writer.
+
+Source and attribution. This appendix audits and compresses the supplied proof
+../wu/proof.txt, SHA-256 aa41f5b63f8fdf7a9a82767bf2798f467e0e6931ec184bb5650f96feeac97a76.
+The two-factor theorem, shifted matching, cold loss estimate and error payment
+are contributions of that supplied author. Wu supplies the physical signed-spin
+model, degree generator, entropy, energy, coefficient and conjecture [W]. The
+polar/capacity architecture and its earlier authors, Pro answer, authors and
+auditors retain the attribution recorded in [T], §§490–494. This appendix supplies
+an independent analytic audit, a different exact matrix replay and exposition.
+It does not claim a fresh Pro/sshx opinion or exhaustive literature priority.
+
+Throughout, traces are ordinary and logarithms natural. All references to [T]
+mean exactly commit 2d094fc83ee81b573a4d462a0dea28b780aa6316; the shared checkout
+was read only. Its original X bytes agree with ../wu/theory-X-pinned.txt.
+
+Theorem. Let 1<s<infinity, q=max(s,s/(s-1))>=2, g=ss'/2=qq'/2. Choose finite
+physical fields and independent real input parameters satisfying
+
+  0<b<=log4, r=exp(b/q), delta=r-1,
+  R=exp(B/q)>=2^20 q/delta,
+  |k-r|<=delta^2/(1024q), |S/R-1|<=1/(1024q).                 (A1)
+
+Write M=r^q, N=R^q, P=k^q, V=S^q, epsilon=S/R-1 and
+
+  Jw=E10+E32, Jc=-E20+E31, K_J(X)={J*J,X}/2-J*XJ,
+  L=[2K_Jw+2M K_(Jw*)]/(1+M)+[2K_Jc+2N K_(Jc*)]/(1+N),
+  TD=(M+1)(1+1/N), D=diag(M,1,M/N,1/N)/TD,
+  x=(k,1,k/S,1/S), m_i=x_i^q, T=(P+1)(1+1/V),
+  rho=U diag(m_i) U*/T, U in U(4),
+  Wij=|(U*JwU)ij|^2, Cij=|(U*JcU)ij|^2.                    (A2)
+
+The reference basis is (|11>,|01>,|10>,|00>), target index first.
+For Gp=D^(1/(2p)), Y=Gp X Gp, A=Tr(Y^p), retain Wu's exact functional
+
+  Delta_hom,p(X)=pp'/4 Tr(Y^(p-1) Gp L(X) Gp)
+   -alpha_p(B)[Tr(Y^p log Y^p)-A log A-Tr(Y^p log D)],
+  alpha_p(B)=pp' sinh(B/(2p))sinh(B/(2p'))/[B sinh(B/2)],
+  Delta_p(rho)=Delta_hom,p(Gp^-1 rho^(1/p) Gp^-1).           (A3)
+
+Define the true binary entropy
+
+  H_u(v)=v^q/(1+v^q) log(v^q/u^q)+log[(1+u^q)/(1+v^q)].
+
+The exact mu>0 defined in (A8) below satisfies
+
+  T Delta_s(rho)/g >= T H_r(k)/(3q)+q epsilon^2/(32N)
+    +delta^2(1-W10)/16+delta^2(1-W32)/(8V)
+    +(C02+C03)/(8R)+mu C30 >=0.                            (A4)
+
+Equality is exactly k=r, S=R and rho=D; in (A3) it is X=cI, c>0.
+The original coefficient alpha_s(B) is sharp within this family.
+The same assertion holds for Wu's signed-Wick degree generator via [AR],
+(15.2), preserving physical fields, rates, norms and time.
+
+Proof. We prove the statement at q>=2, then transport by conjugacy.
+
+Exact reduction and scalar charge. Put
+
+  E_u(a,d)=(ua-d)((ua)^(q-1)-d^(q-1))/(1+u^q),
+  phi_q(u)=(u-1)(u^(q-1)-1)/(u^q-1),
+  fc=phi_q(R), fw=fc log r/log R, aB=fc/B=alpha_q(B)/g.
+
+The modular relation Gq J Gq^-1=u^-1/2 J conjugates one physical mode to
+
+  [{J*J,Y0}+u^q{JJ*,Y0}-2uJ*Y0J-2u^(q-1)JY0J*]/(1+u^q).
+
+Contraction with Y0^(q-1)/2 gives E_u exactly. This accounts for both
+factor-two rates in (A2) and Wu's pp'/4, rather than a rescaled generator.
+For rho0=diag(m_i)/T, the product structure gives
+
+  H0=D(rho0||D)=H_r(k)+H_R(S),
+  Phi0=T Delta_q(rho0)/g
+       =T[e_r(k)+e_R(S)-aB(H_r(k)+H_R(S))],
+  e_u(v)=E_u(1,v)/(1+v^q).                                 (A5)
+
+The identity log D=(b-log TD)I-bJwJw*-BJcJc* gives, for every complex U,
+
+  D(rho||D)=H0+b Tr[(rho-rho0)JwJw*]+B Tr[(rho-rho0)JcJc*].
+
+Thus both changing input mass and fixed reference mass are retained.
+With G^a_ij=E_(u_a)(x_i,x_j)-f_a m_i, y_i^a=G^a_ii/2,
+R^a_ij=G^a_ij-y_i^a-y_j^a, the complete deficit is
+
+  Phi=T Delta_q(rho)/g=K+sum(Gw_ij Wij+Gc_ij Cij),
+  K=fw(1+1/V)+fc(P+1)/V-T aB H0.                           (A6)
+
+The CAR balances sum_j(Vij+Vji)=1, with loops counted twice, add exactly
+sum y_i^a to the centered constant. No entropy inequality has been used.
+
+For |v/u-1|<=1/(1024q), let l=min(u,v), h=max(u,v), d=|u-v|.
+The mean value theorem and exact differentiation give
+
+  e_u(v)>=(q-1)l^(q-2)d^2/[(1+l^q)(1+h^q)],
+  H'_u(v)=q^2 v^(q-1)log(v/u)/(1+v^q)^2,
+  H_u(v)<=q^2 h^(q-1)d^2/[2l(1+l^q)^2].
+
+For the last bound integrate on either side of u using
+|log(t/u)|<=|t-u|/l. The energy/entropy ratio is at least
+[2(q-1)/q^2](l/h)^(2q-1). Real Bernoulli and l/h>=1-1/(1024q) imply
+(l/h)^(2q-1)>1-1/512>1/2. Consequently e_u>=H_u/(2q).
+Since fc<1 and log R>6, aB<1/(6q), so psi_u=e_u-aB H_u obeys
+psi_u>=H_u/(3q) and psi_u>=2e_u/3. Both warm and cold inputs meet this
+relative-displacement hypothesis independently. Also
+
+  e_R(S)>=(q-1)epsilon^2/(16N),
+  T psi_R(S)>=q epsilon^2/(24N).                           (A7)
+
+Indeed min(R,S)^(q-2)>=R^(q-2)/2, (1+N)(1+V)<=8N^2,
+T>2 and q-1>=q/2. These are continuum estimates, also valid at epsilon=0.
+
+Centered signs and shifted cold matching. For fixed physical u,f, a centered
+cell at (a,d) is d^q F(a/d), with gamma_u=(1+u^q)^-1 and
+
+  F(z)=A0 z^q-gamma_u u^(q-1)z^(q-1)-gamma_u uz+B0,
+  A0=[gamma_u(u^q-1+u^(q-1)+u)-f]/2,
+  B0=[gamma_u(1-u^q+u^(q-1)+u)+f]/2.
+
+At f=phi_q(u), A0=gamma_u uQ(u+Q-2)/(uQ-1)>0 and
+B0=gamma_u(2uQ-u-Q)/(uQ-1)>0, Q=u^(q-1), with roots 1 and 1/u.
+The derivative of F'(z)/z^(q-2) is qA0+(q-2)gamma_u uz^(1-q)>0.
+Its limiting signs prove the thermal sign rule sign F=sign[(z-1)(uz-1)],
+including q=2. This is [T], (493.10)–(493.11), (494.9).
+
+From (A1): 1<r<=2, 1<k<3, delta/2<k-1<2delta,
+P<5, k^(q-1),k^(q-2)<=5, N/2<V<2N. For lambda=R/S,
+lambda,lambda^q,lambda^(q-1)<=2. Bernoulli gives the lower powers;
+the upper powers follow from log(1+t)<=t and exp(1/512)<2.
+
+Warm coefficients are fixed while k,S vary. The inherited physical bounds
+are A0w>0, 1/10<=B0w<2, fw<delta/6, phi_q(r)>=delta/3. If
+A(k)=-Rw10, then A(r)>delta^2/6 and |A'(k)|<15q throughout (A1), hence
+A(k)>467delta^2/3072. Moreover Fw(z)>=1/10-2z>0 for z<=k/S<=6/R,
+while Fw(1/k)=-A(k)/P<0 and Fw(1)=0. The unique-minimum argument makes
+10 and 32 the only negative warm cells, Rw32=-A(k)/V.
+
+For cold coefficients write Ac=A0c, gamma=(1+N)^-1, ell=Ac/N.
+The thermal zero gives B0c=2gamma-ell and 1/(2R)<=Ac<=4/R. Set
+
+  p=-Rc10>0, t=Fc(1/S), hbar=-Rc21+t,
+  nubar=Rc30-Pt, kappa=9k/(k-1), mu=nubar-k hbar,
+  Qphys=P(C20+C30)+C21+C31.
+
+Expansion, without any integer-exponent assumption, gives
+
+  Rc20=Pt, Rc31=t, Rc32=-p/V,
+  hbar=gamma[lambda^(q-1)(k^(q-1)-1)+lambda(k-1)]
+                         -(Ac/V)(P-1),
+  mu=(k-1)[(Ac/V)(P-1)+gamma lambda(k^(q-1)-k)]>0.          (A8)
+
+The final positivity uses q>=2,k>1 and remains strict at q=2. This is the
+essential shift: the unshifted Rc30+k Rc21 need not remain positive as S varies.
+The following bounds hold on the entire rectangle:
+
+  p<=50q delta/R, 0<hbar<=20q delta/N,
+  kappa hbar<=1080q/N,
+  d4=A(k)-p-kappa hbar>delta^2/8,
+  d5=(A(k)-p)/V>delta^2/(8V),
+  Rc02,Rc03>=P/(4R), |t|<=5q|epsilon|/N,
+  sign(t)=sign(epsilon).                                  (A9)
+
+For p use |Fc'|<=5q/R on [1/k,1]. For hbar use (A8) and the above
+power bounds. Its positive part is >=(k-1)/(4N), its subtracted part
+<=40q(k-1)/(RN), so it is strictly positive since R>160q. The two warm
+reserves follow from 467/3072-50/2^20-540/2^40>1/8. For z>=S,
+Fc(z)/z^q>=1/(2R)-4/R^2>=1/(4R), yielding both forward costs.
+Finally t=ell(lambda^q-1)-gamma(lambda^(q-1)+lambda-2). The mean value
+bounds |lambda^q-1|<=4q|epsilon| and
+|lambda^(q-1)-1|<=4(q-1)|epsilon| give (A9), since
+16q/R+4(q-1)+2<=5q. The thermal sign rule accounts for all remaining
+cold cells: after the replacements in (A11) they are nonnegative.
+
+Physical complex geometry. The signed CAR imply Wij+Cij<=1: for
+|a|^2+|b|^2=1, A=aJw+bJc satisfies A*A+AA*=I; maximize a scalar matrix
+element. The common-frame polar lemma [T], Lemma 492.1, gives
+C21<=kC30+kappa(1-W10). All these statements concern the same actual frame.
+
+We also require, with Z=C02+C03, w=W10,
+
+  0<=P+1-Qphys<=(P+1)[2sqrt(Z)+20sqrt(1-w)].                (A10)
+
+Column contraction gives the lower bound. For w>0, project psi0 to the
+warm-full plane H and normalize to eta0=|1> tensor phi; let eta1=Jw eta0.
+If a=||P_H psi0||^2, diagonal overlap moduli are sqrt(a),sqrt(w/a).
+After column phase choices, nuclear-norm domination of trace gives overlap
+singular values s1+s2>=sqrt(a)+sqrt(w/a)>=2w^(1/4). Complementary two-planes
+have the same overlap singular values, from I-BB* and I-B*B for the square
+offblock of a unitary. Polar alignment in both planes, with unitary extensions
+in singular cases, gives an ideal frame theta whose squared total error is
+e^2=sum_i||psi_i-theta_i||^2=4(2-s1-s2)<=8(1-w).
+
+Its planes are C_w^2 tensor phi and C_w^2 tensor xi, phi perpendicular xi.
+For phi=alpha|1>+beta|0>, z=|beta|^2, the signed cold compressions in the
+two directions are scalar multiples of 2x2 unitaries, with scalar moduli
+1-z and z, even after arbitrary complex basis rotations inside the planes.
+Therefore Qphys(theta)=(P+1)(1-z)^2 and Z(theta)=z^2.
+An amplitude changes by at most d_i+d_j, d_i=||psi_i-theta_i||.
+Each relevant two-amplitude vector changes by <=sqrt(3)e, because
+(d2+d0)^2+(d3+d0)^2<=3 sum_i d_i^2, and likewise for the other row/column.
+Their norms are <=1. Hence |Qphys(psi)-Qphys(theta)|<=2sqrt(3)(P+1)e
+and |sqrt(Z(psi))-z|<=sqrt(3)e. Using 1-(1-z)^2<=2z yields (A10), since
+4sqrt(3)e<=8sqrt(6)sqrt(1-w)<20sqrt(1-w). For w=0, contraction suffices.
+This proves (A10) for complex phases, singular polar factors and w=1 as well.
+
+Exact dual and error payment. Form Sw by zeroing Rw10,Rw32. Form Sc by
+zeroing Rc10,Rc20,Rc21,Rc31,Rc32 and replacing Rc30 by mu, retaining every
+other centered cost. All entries are nonnegative. There is the exact identity
+
+  Phi=Phi0+sum(Sw_ij Wij+Sc_ij Cij)
+    +p(1-W10-C10)+(p/V)(1-W32-C32)
+    +hbar[kappa(1-W10)-C21+kC30]
+    +d4(1-W10)+d5(1-W32)+t[Qphys-(P+1)].                   (A11)
+
+Every variable coefficient follows by expansion of (A8)–(A9). Evaluating (A6)
+at U=I, where W10=W32=C20=C31=1, verifies the exact centered constant
+Phi0+A(k)(1+1/V)-t(P+1). Thus neither spectral entropy is omitted.
+
+If t<=0, its last term is nonnegative. If t>0 put tau=t(P+1)<=30q|epsilon|/N
+and use (A10). Completing squares retains
+
+  d4 u-20tau sqrt(u)>=delta^2 u/16-1600tau^2/delta^2,
+  Z/(4R)-2tau sqrt(Z)>=Z/(8R)-8R tau^2,
+  u=1-W10.
+
+The complete negative remainder obeys
+
+  (1600/delta^2+8R)tau^2
+  <=epsilon^2/N[1440000q^2/(delta^2 N)+7200q^2 R/N]
+  <q epsilon^2/(128N),
+
+because N>=R^2, R>=2^20 q/delta, q>=2, delta<=1, and
+
+  1/128-720000/2^40-7200/2^20=8120839/8589934592>0.
+
+The cold diagonal charge (A7) leaves the claimed q epsilon^2/(32N), since
+1/24-1/128>1/32. The warm charge leaves T H_r(k)/(3q). Retain d5 and mu C30.
+This proves (A4); t<=0 gives the same weaker retained bound without loss.
+
+Equality, actual exponent and sharpness. Zero in (A4) forces epsilon=0 and
+H_r(k)=0, hence S=R,k=r. It forces W10=W32=1 and C02=0. Warm contraction
+equality gives psi0=|1> tensor phi, psi1=|0> tensor phi, psi2=|1> tensor xi,
+psi3=|0> tensor xi, up to phases. For phi=alpha|1>+beta|0>, the literal signed
+cold jump gives C02=|beta|^4. Thus rho=D; conversely D has zero deficit.
+The powered sandwich equation (Gp X Gp)^p/A=D gives X=A^(1/p)I.
+
+For fixed physical odds H, reference and density, the two mixed directed
+energy terms at exponent p are H^(1-1/p)m_i^(1-1/p)m_j^(1/p) and
+H^(1/p)m_i^(1/p)m_j^(1-1/p). They exchange at p'=p/(p-1), while pp', alpha_p(B)
+and the actual relative entropy agree. Thus Delta_p(rho)=Delta_p'(rho) for
+arbitrary positive masses at unchanged fields. Applying the q proof establishes
+(A4) for the actual s. Homogeneity gives Delta_hom,s(X)=A Delta_s(Y^s/A).
+The unitary CWick=diag(-1,1,1,1) commutes with D and transports L exactly to
+Wu's degree generator by [AR], (15.2); all U(4) frames are preserved.
+
+At k=r,S=R rotate only the cold Gibbs basis, z=sin^2(theta). The inherited
+identity [T], (494.17), independently rederived by the two-dimensional trace,
+is, with Q=R^(q-1),
+
+  D(rho_theta||D)=B(N-1)z/(N+1),
+  Delta_s(rho_theta)=g (R-1)(Q-1)(R+Q)z^2/(N+1)^2.
+
+The energy/entropy ratio tends to alpha_s(B) as z decreases to zero through
+positive values. Any larger coefficient fails inside this same family. This
+sharpness does not require a nonscalar equality state. QED.
+
+Scope. At fixed finite q,b, the two widths in (A1) stay independent of N^-1
+as B tends to infinity. The two lower masses genuinely approach zero. This
+extends [T], §494's warm-only, one-sided interval to two independent two-sided
+input factors on an explicitly farther cold-field ray. It does not cover the
+entire §494 ray, arbitrary four spectra, other signs/mode counts, or establish
+semigroup invariance or the unrestricted norm/time conjecture. No field, cap,
+rate or time rescaling is made. No Lean/kernel or official acceptance is claimed.
+
+Exact references (immutable source citations).
+
+[W] Jinsong Wu, Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods
+Ornstein-Uhlenbeck Semigroups, arXiv:2610.33686v1, 24 October 2026:
+https://arxiv.org/html/2610.33686v1#S2.E1 (entropy, (2.1));
+https://arxiv.org/html/2610.33686v1#S2.E2 (normalized relative entropy);
+https://arxiv.org/html/2610.33686v1#S2.E4 (energy, (2.4));
+https://arxiv.org/html/2610.33686v1#S3.E20 (signed relations);
+https://arxiv.org/html/2610.33686v1#S3.E21 (thermal state and subsequent degree action);
+https://arxiv.org/html/2610.33686v1#S3.E26 (one-mode physical rates);
+https://arxiv.org/html/2610.33686v1#S3.E53 (original conjectured time curve);
+https://arxiv.org/html/2610.33686v1#S3.Thmtheorem15 (Remark 3.15);
+https://arxiv.org/html/2610.33686v1#S3.E54 (the actual sufficient inequality);
+https://arxiv.org/html/2610.33686v1#S3.E55 (sharp coefficient).
+Independently fetched official HTML SHA-256:
+c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892.
+
+[T] Theory, WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md,
+commit 2d094fc83ee81b573a4d462a0dea28b780aa6316, §§492–494:
+https://github.com/the-omega-institute/trureturing-source-theories/blob/2d094fc83ee81b573a4d462a0dea28b780aa6316/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md
+Specific suppliers: Lemma 492.1, (492.2)–(492.6), complex polar geometry;
+(493.2),(493.4)–(493.6), original physical reduction;
+(493.10)–(493.15), real-power signs and cold derivative bounds;
+(494.7)–(494.9), entropy and centering;
+(494.11)–(494.16), predecessor matching, scalar payment and dual;
+(494.17), inherited cold quartic sharpness. Earlier contributions retain
+the detailed attribution in §§493.4 and 494.2.
+
+[AR] Theory, WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md,
+same commit, §15, (15.2)–(15.3):
+https://github.com/the-omega-institute/trureturing-source-theories/blob/2d094fc83ee81b573a4d462a0dea28b780aa6316/docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md
+This is the exact signed-Wick transport, including spectator strings, and
+the original homogeneous energy/entropy convention.
