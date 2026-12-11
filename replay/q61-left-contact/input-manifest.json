@@ -1,0 +1,46 @@
+{
+  "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/q61-below-contact/proof.txt": {
+    "copy": "input-proof.txt",
+    "sha256": "7db82a585830ae4f139f899b33b65d83998d66d3b411347c783a262cb8253b90",
+    "bytes": 3454
+  },
+  "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/q61-below-contact/affine_certificate.json": {
+    "copy": "input-affine_certificate.json",
+    "sha256": "b73c252af8c1bd24107a9285a6f35e85976ce5c8e518b604cc0399c0cabfe1f1",
+    "bytes": 42729
+  },
+  "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/q61-below-contact/candidate_columns.json": {
+    "copy": "input-candidate_columns.json",
+    "sha256": "f7c6b691410c58066d03e4a2ba7f48093f58f0eb836cd3c27442dcbfff3e337b",
+    "bytes": 51170
+  },
+  "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/q61-below-contact/affine_verify_below.py": {
+    "copy": "input-affine_verify_below.py",
+    "sha256": "dd3e52da43931646a3f658f0bea11832198fd3e57a436c57a3656e63189ae59c",
+    "bytes": 5592
+  },
+  "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/q61-below-contact/bob-cycle-probe.py": {
+    "copy": "input-bob-cycle-probe.py",
+    "sha256": "37d6a4a38f032f1cfd15b1bcb19a54f98a4d243dbc63968844a58651563bd025",
+    "bytes": 2257
+  },
+  "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/q61-below-contact/affine-output.txt": {
+    "copy": "input-affine-output.txt",
+    "sha256": "914d52eebcc2830cd40d8f0869393dc3f5650868ea8287ba744ed0b435112d62",
+    "bytes": 237
+  },
+  "844ba7cf3999eb4775ab91c25e3f429c152ce2d4:replay/q61-affine-optimum/affine_certificate.json": {
+    "copy": "accepted-right-certificate.json",
+    "sha256": "850023967a251efb0a39d8d222f21f16d6ffa4fb34a16ffba28c921b854143b9",
+    "bytes": 33610
+  },
+  "844ba7cf3999eb4775ab91c25e3f429c152ce2d4:docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_V.md": {
+    "copy": "accepted-manuscript.txt",
+    "sha256": "c271c061103fe5d56912bfd8958bb2fc9a4cd798979a43207120fd5b99c32d4a",
+    "bytes": 148100
+  },
+  "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-frontiers-dec10/q61-asymmetric-toll-review/pinned-sources/arxiv-2603.21449v1.tex": {
+    "sha256": "8a1eabed4a8769df3a65d7053241dd17b161d9bb3621218c768dea0e0145f7b8",
+    "bytes": 70324
+  }
+}

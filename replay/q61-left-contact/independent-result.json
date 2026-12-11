@@ -1,0 +1,3192 @@
+{
+  "status": "PASS",
+  "theory_pin": "f7793740bb84fe42c7b0242c5f57b55d00445f38",
+  "accepted_merge": "844ba7cf3999eb4775ab91c25e3f429c152ce2d4",
+  "certificate_sha256": {
+    "left": "b73c252af8c1bd24107a9285a6f35e85976ce5c8e518b604cc0399c0cabfe1f1",
+    "right": "850023967a251efb0a39d8d222f21f16d6ffa4fb34a16ffba28c921b854143b9"
+  },
+  "affine_order": [
+    "1",
+    "t",
+    "r",
+    "b",
+    "v"
+  ],
+  "left_theorem": {
+    "domain": {
+      "t_r_v_independent_closed_radius": "1/10000000",
+      "b_lower": "899977/1150000 + (0)*sqrt(2)",
+      "b_upper": "18/23 + (0)*sqrt(2)"
+    },
+    "checks": {
+      "strict_chamber": 23,
+      "nonpositive_pair_rate": 1,
+      "literal_angles": 4,
+      "upper_whole_paths": 504,
+      "eigenrow_in_unit_interval": 6,
+      "lower_competitors": 621,
+      "return_nonnegative": 9,
+      "preparation_le_minus7": 45,
+      "preparation_pair_le_LL": 45,
+      "terminal_preparation_le_L": 45,
+      "loop_le_Xminus_pair": 27,
+      "Bob_endpoint_spread_le_3": 297,
+      "all_physical_costs_abs_le_12": 198,
+      "actual_reset_conventions": 8
+    },
+    "least_positive_margins": {
+      "strict_chamber": "-11000009/30000000 + (4/15)*sqrt(2)",
+      "literal_angles": "5/23 + (0)*sqrt(2)",
+      "upper_whole_paths": "-14178941/230000000 + (2/45)*sqrt(2)",
+      "eigenrow_in_unit_interval": "1 + (0)*sqrt(2)",
+      "lower_competitors": "799977/230000000 + (0)*sqrt(2)",
+      "return_nonnegative": "1 + (0)*sqrt(2)",
+      "preparation_le_minus7": "34/23 + (0)*sqrt(2)",
+      "preparation_pair_le_LL": "149/23 + (0)*sqrt(2)",
+      "terminal_preparation_le_L": "172/23 + (0)*sqrt(2)",
+      "loop_le_Xminus_pair": "1799999/6000000 + (4/45)*sqrt(2)",
+      "Bob_endpoint_spread_le_3": "28/23 + (0)*sqrt(2)",
+      "all_physical_costs_abs_le_12": "22499999/15000000 + (4/45)*sqrt(2)"
+    },
+    "margin_classes": {
+      "strict_chamber": {
+        "positive": 23,
+        "affine_identity": 0,
+        "contact_zero": 0
+      },
+      "nonpositive_pair_rate": {
+        "positive": 0,
+        "affine_identity": 0,
+        "contact_zero": 1
+      },
+      "literal_angles": {
+        "positive": 4,
+        "affine_identity": 0,
+        "contact_zero": 0
+      },
+      "upper_whole_paths": {
+        "positive": 376,
+        "affine_identity": 128,
+        "contact_zero": 0
+      },
+      "eigenrow_in_unit_interval": {
+        "positive": 3,
+        "affine_identity": 3,
+        "contact_zero": 0
+      },
+      "lower_competitors": {
+        "positive": 499,
+        "affine_identity": 118,
+        "contact_zero": 4
+      },
+      "return_nonnegative": {
+        "positive": 4,
+        "affine_identity": 5,
+        "contact_zero": 0
+      },
+      "preparation_le_minus7": {
+        "positive": 45,
+        "affine_identity": 0,
+        "contact_zero": 0
+      },
+      "preparation_pair_le_LL": {
+        "positive": 45,
+        "affine_identity": 0,
+        "contact_zero": 0
+      },
+      "terminal_preparation_le_L": {
+        "positive": 45,
+        "affine_identity": 0,
+        "contact_zero": 0
+      },
+      "loop_le_Xminus_pair": {
+        "positive": 27,
+        "affine_identity": 0,
+        "contact_zero": 0
+      },
+      "Bob_endpoint_spread_le_3": {
+        "positive": 297,
+        "affine_identity": 0,
+        "contact_zero": 0
+      },
+      "all_physical_costs_abs_le_12": {
+        "positive": 198,
+        "affine_identity": 0,
+        "contact_zero": 0
+      }
+    },
+    "column_count": 42,
+    "zero_columns": [
+      0
+    ],
+    "single_dominator_records": 168,
+    "physical_edge_rate": [
+      "-6/23",
+      "0",
+      "0",
+      "1/3",
+      "0"
+    ],
+    "comparison_eigenrow": [
+      [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    ],
+    "period_physical_edges": 46,
+    "lower_affine_eigenidentity": true,
+    "lower_ledger": [
+      {
+        "pair": "Y+",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "0",
+            "0",
+            "0",
+            "-1/3",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "-1/3",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "2/3",
+            "0"
+          ]
+        ]
+      },
+      {
+        "pair": "Y-",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "1/3",
+            "0",
+            "0",
+            "-2/3",
+            "0"
+          ],
+          [
+            "4/3",
+            "0",
+            "0",
+            "-2/3",
+            "0"
+          ],
+          [
+            "-2/3",
+            "0",
+            "0",
+            "4/3",
+            "0"
+          ]
+        ]
+      },
+      {
+        "pair": "Y-",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "2/3",
+            "0",
+            "0",
+            "-1",
+            "0"
+          ],
+          [
+            "5/3",
+            "0",
+            "0",
+            "-1",
+            "0"
+          ],
+          [
+            "-4/3",
+            "0",
+            "0",
+            "2",
+            "0"
+          ]
+        ]
+      },
+      {
+        "pair": "Y-",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "1",
+            "0",
+            "0",
+            "-4/3",
+            "0"
+          ],
+          [
+            "2",
+            "0",
+            "0",
+            "-4/3",
+            "0"
+          ],
+          [
+            "-2",
+            "0",
+            "0",
+            "8/3",
+            "0"
+          ]
+        ]
+      },
+      {
+        "pair": "Y+",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "1",
+            "0",
+            "0",
+            "-5/3",
+            "0"
+          ],
+          [
+            "2",
+            "0",
+            "0",
+            "-5/3",
+            "0"
+          ],
+          [
+            "-2",
+            "0",
+            "0",
+            "10/3",
+            "0"
+          ]
+        ]
+      },
+      {
+        "pair": "Y-",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "4/3",
+            "0",
+            "0",
+            "-2",
+            "0"
+          ],
+          [
+            "7/3",
+            "0",
+            "0",
+            "-2",
+            "0"
+          ],
+          [
+            "-8/3",
+            "0",
+            "0",
+            "4",
+            "0"
+          ]
+        ]
+      },
+      {
+        "pair": "Y-",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "5/3",
+            "0",
+            "0",
+            "-7/3",
+            "0"
+          ],
+          [
+            "8/3",
+            "0",
+            "0",
+            "-7/3",
+            "0"
+          ],
+          [
+            "-10/3",
+            "0",
+            "0",
+            "14/3",
+            "0"
+          ]
+        ]
+      },
+      {
+        "pair": "Y-",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "2",
+            "0",
+            "0",
+            "-8/3",
+            "0"
+          ],
+          [
+            "3",
+            "0",
+            "0",
+            "-8/3",
+            "0"
+          ],
+          [
+            "-4",
+            "0",
+            "0",
+            "16/3",
+            "0"
+          ]
+        ]
+      },
+      {
+        "pair": "Y-",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "7/3",
+            "0",
+            "0",
+            "-3",
+            "0"
+          ],
+          [
+            "10/3",
+            "0",
+            "0",
+            "-3",
+            "0"
+          ],
+          [
+            "-14/3",
+            "0",
+            "0",
+            "6",
+            "0"
+          ]
+        ]
+      },
+      {
+        "pair": "Y+",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "7/3",
+            "0",
+            "0",
+            "-10/3",
+            "0"
+          ],
+          [
+            "10/3",
+            "0",
+            "0",
+            "-10/3",
+            "0"
+          ],
+          [
+            "-14/3",
+            "0",
+            "0",
+            "20/3",
+            "0"
+          ]
+        ]
+      },
+      {
+        "pair": "Y-",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "8/3",
+            "0",
+            "0",
+            "-11/3",
+            "0"
+          ],
+          [
+            "11/3",
+            "0",
+            "0",
+            "-11/3",
+            "0"
+          ],
+          [
+            "-16/3",
+            "0",
+            "0",
+            "22/3",
+            "0"
+          ]
+        ]
+      },
+      {
+        "pair": "Y-",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "3",
+            "0",
+            "0",
+            "-4",
+            "0"
+          ],
+          [
+            "4",
+            "0",
+            "0",
+            "-4",
+            "0"
+          ],
+          [
+            "-6",
+            "0",
+            "0",
+            "8",
+            "0"
+          ]
+        ]
+      },
+      {
+        "pair": "Y-",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "10/3",
+            "0",
+            "0",
+            "-13/3",
+            "0"
+          ],
+          [
+            "13/3",
+            "0",
+            "0",
+            "-13/3",
+            "0"
+          ],
+          [
+            "-20/3",
+            "0",
+            "0",
+            "26/3",
+            "0"
+          ]
+        ]
+      },
+      {
+        "pair": "Y+",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "10/3",
+            "0",
+            "0",
+            "-14/3",
+            "0"
+          ],
+          [
+            "13/3",
+            "0",
+            "0",
+            "-14/3",
+            "0"
+          ],
+          [
+            "-20/3",
+            "0",
+            "0",
+            "28/3",
+            "0"
+          ]
+        ]
+      },
+      {
+        "pair": "Y-",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "11/3",
+            "0",
+            "0",
+            "-5",
+            "0"
+          ],
+          [
+            "14/3",
+            "0",
+            "0",
+            "-5",
+            "0"
+          ],
+          [
+            "-22/3",
+            "0",
+            "0",
+            "10",
+            "0"
+          ]
+        ]
+      },
+      {
+        "pair": "Y-",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "4",
+            "0",
+            "0",
+            "-16/3",
+            "0"
+          ],
+          [
+            "5",
+            "0",
+            "0",
+            "-16/3",
+            "0"
+          ],
+          [
+            "-8",
+            "0",
+            "0",
+            "32/3",
+            "0"
+          ]
+        ]
+      },
+      {
+        "pair": "Y-",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "13/3",
+            "0",
+            "0",
+            "-17/3",
+            "0"
+          ],
+          [
+            "16/3",
+            "0",
+            "0",
+            "-17/3",
+            "0"
+          ],
+          [
+            "-26/3",
+            "0",
+            "0",
+            "34/3",
+            "0"
+          ]
+        ]
+      },
+      {
+        "pair": "Y-",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "14/3",
+            "0",
+            "0",
+            "-6",
+            "0"
+          ],
+          [
+            "17/3",
+            "0",
+            "0",
+            "-6",
+            "0"
+          ],
+          [
+            "-28/3",
+            "0",
+            "0",
+            "12",
+            "0"
+          ]
+        ]
+      },
+      {
+        "pair": "Y+",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "14/3",
+            "0",
+            "0",
+            "-19/3",
+            "0"
+          ],
+          [
+            "17/3",
+            "0",
+            "0",
+            "-19/3",
+            "0"
+          ],
+          [
+            "-28/3",
+            "0",
+            "0",
+            "38/3",
+            "0"
+          ]
+        ]
+      },
+      {
+        "pair": "Y-",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "5",
+            "0",
+            "0",
+            "-20/3",
+            "0"
+          ],
+          [
+            "6",
+            "0",
+            "0",
+            "-20/3",
+            "0"
+          ],
+          [
+            "-10",
+            "0",
+            "0",
+            "40/3",
+            "0"
+          ]
+        ]
+      },
+      {
+        "pair": "Y-",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "16/3",
+            "0",
+            "0",
+            "-7",
+            "0"
+          ],
+          [
+            "19/3",
+            "0",
+            "0",
+            "-7",
+            "0"
+          ],
+          [
+            "-32/3",
+            "0",
+            "0",
+            "14",
+            "0"
+          ]
+        ]
+      },
+      {
+        "pair": "Y-",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "17/3",
+            "0",
+            "0",
+            "-22/3",
+            "0"
+          ],
+          [
+            "20/3",
+            "0",
+            "0",
+            "-22/3",
+            "0"
+          ],
+          [
+            "-34/3",
+            "0",
+            "0",
+            "44/3",
+            "0"
+          ]
+        ]
+      },
+      {
+        "pair": "Y-",
+        "paths_by_destination": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "-12",
+            "0",
+            "0",
+            "46/3",
+            "0"
+          ],
+          [
+            "-11",
+            "0",
+            "0",
+            "46/3",
+            "0"
+          ],
+          [
+            "-12",
+            "0",
+            "0",
+            "46/3",
+            "0"
+          ]
+        ]
+      }
+    ]
+  },
+  "accepted_right_recheck": {
+    "domain": {
+      "t_r_v_independent_closed_radius": "1/10000000",
+      "b_lower": "18/23 + (0)*sqrt(2)",
+      "b_upper": "5000001/10000000 + (1/5)*sqrt(2)"
+    },
+    "checks": {
+      "strict_chamber": 23,
+      "nonpositive_pair_rate": 1,
+      "literal_angles": 4,
+      "upper_whole_paths": 396,
+      "eigenrow_in_unit_interval": 6,
+      "lower_competitors": 621,
+      "return_nonnegative": 9,
+      "preparation_le_minus7": 45,
+      "preparation_pair_le_LL": 45,
+      "terminal_preparation_le_L": 45,
+      "loop_le_Xminus_pair": 27,
+      "Bob_endpoint_spread_le_3": 297,
+      "all_physical_costs_abs_le_12": 198,
+      "actual_reset_conventions": 8
+    },
+    "least_positive_margins": {
+      "strict_chamber": "-11000009/30000000 + (4/15)*sqrt(2)",
+      "literal_angles": "4999999/10000000 + (-1/5)*sqrt(2)",
+      "upper_whole_paths": "11249977/345000000 + (-1/45)*sqrt(2)",
+      "eigenrow_in_unit_interval": "2699999/5000000 + (-1/5)*sqrt(2)",
+      "lower_competitors": "799977/230000000 + (0)*sqrt(2)",
+      "return_nonnegative": "1 + (0)*sqrt(2)",
+      "preparation_le_minus7": "8333333/5000000 + (-2/15)*sqrt(2)",
+      "preparation_pair_le_LL": "33333333/5000000 + (-2/15)*sqrt(2)",
+      "terminal_preparation_le_L": "38333333/5000000 + (-2/15)*sqrt(2)",
+      "loop_le_Xminus_pair": "1799999/6000000 + (4/45)*sqrt(2)",
+      "Bob_endpoint_spread_le_3": "14999999/10000000 + (-1/5)*sqrt(2)",
+      "all_physical_costs_abs_le_12": "22499999/15000000 + (4/45)*sqrt(2)"
+    },
+    "margin_classes": {
+      "strict_chamber": {
+        "positive": 23,
+        "affine_identity": 0,
+        "contact_zero": 0
+      },
+      "nonpositive_pair_rate": {
+        "positive": 0,
+        "affine_identity": 0,
+        "contact_zero": 1
+      },
+      "literal_angles": {
+        "positive": 4,
+        "affine_identity": 0,
+        "contact_zero": 0
+      },
+      "upper_whole_paths": {
+        "positive": 296,
+        "affine_identity": 100,
+        "contact_zero": 0
+      },
+      "eigenrow_in_unit_interval": {
+        "positive": 4,
+        "affine_identity": 2,
+        "contact_zero": 0
+      },
+      "lower_competitors": {
+        "positive": 505,
+        "affine_identity": 115,
+        "contact_zero": 1
+      },
+      "return_nonnegative": {
+        "positive": 4,
+        "affine_identity": 5,
+        "contact_zero": 0
+      },
+      "preparation_le_minus7": {
+        "positive": 45,
+        "affine_identity": 0,
+        "contact_zero": 0
+      },
+      "preparation_pair_le_LL": {
+        "positive": 45,
+        "affine_identity": 0,
+        "contact_zero": 0
+      },
+      "terminal_preparation_le_L": {
+        "positive": 45,
+        "affine_identity": 0,
+        "contact_zero": 0
+      },
+      "loop_le_Xminus_pair": {
+        "positive": 27,
+        "affine_identity": 0,
+        "contact_zero": 0
+      },
+      "Bob_endpoint_spread_le_3": {
+        "positive": 297,
+        "affine_identity": 0,
+        "contact_zero": 0
+      },
+      "all_physical_costs_abs_le_12": {
+        "positive": 198,
+        "affine_identity": 0,
+        "contact_zero": 0
+      }
+    },
+    "column_count": 33,
+    "zero_columns": [
+      0
+    ],
+    "single_dominator_records": 132,
+    "physical_edge_rate": [
+      "3/23",
+      "0",
+      "0",
+      "-1/6",
+      "0"
+    ],
+    "comparison_eigenrow": [
+      [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "1",
+        "-1"
+      ]
+    ],
+    "period_physical_edges": 46,
+    "lower_affine_eigenidentity": true,
+    "lower_ledger": [
+      {
+        "pair": "Y-",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "1/3",
+            "0",
+            "0",
+            "-1/3",
+            "0"
+          ],
+          [
+            "4/3",
+            "0",
+            "0",
+            "-1/3",
+            "0"
+          ],
+          [
+            "-2/3",
+            "0",
+            "0",
+            "5/3",
+            "-1"
+          ]
+        ]
+      },
+      {
+        "pair": "Y-",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "2/3",
+            "0",
+            "0",
+            "-2/3",
+            "0"
+          ],
+          [
+            "5/3",
+            "0",
+            "0",
+            "-2/3",
+            "0"
+          ],
+          [
+            "-4/3",
+            "0",
+            "0",
+            "7/3",
+            "-1"
+          ]
+        ]
+      },
+      {
+        "pair": "Y-",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "1",
+            "0",
+            "0",
+            "-1",
+            "0"
+          ],
+          [
+            "2",
+            "0",
+            "0",
+            "-1",
+            "0"
+          ],
+          [
+            "-2",
+            "0",
+            "0",
+            "3",
+            "-1"
+          ]
+        ]
+      },
+      {
+        "pair": "Y+",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "1",
+            "0",
+            "0",
+            "-4/3",
+            "0"
+          ],
+          [
+            "2",
+            "0",
+            "0",
+            "-4/3",
+            "0"
+          ],
+          [
+            "-2",
+            "0",
+            "0",
+            "11/3",
+            "-1"
+          ]
+        ]
+      },
+      {
+        "pair": "Y-",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "4/3",
+            "0",
+            "0",
+            "-5/3",
+            "0"
+          ],
+          [
+            "7/3",
+            "0",
+            "0",
+            "-5/3",
+            "0"
+          ],
+          [
+            "-8/3",
+            "0",
+            "0",
+            "13/3",
+            "-1"
+          ]
+        ]
+      },
+      {
+        "pair": "Y-",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "5/3",
+            "0",
+            "0",
+            "-2",
+            "0"
+          ],
+          [
+            "8/3",
+            "0",
+            "0",
+            "-2",
+            "0"
+          ],
+          [
+            "-10/3",
+            "0",
+            "0",
+            "5",
+            "-1"
+          ]
+        ]
+      },
+      {
+        "pair": "Y-",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "2",
+            "0",
+            "0",
+            "-7/3",
+            "0"
+          ],
+          [
+            "3",
+            "0",
+            "0",
+            "-7/3",
+            "0"
+          ],
+          [
+            "-4",
+            "0",
+            "0",
+            "17/3",
+            "-1"
+          ]
+        ]
+      },
+      {
+        "pair": "Y-",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "7/3",
+            "0",
+            "0",
+            "-8/3",
+            "0"
+          ],
+          [
+            "10/3",
+            "0",
+            "0",
+            "-8/3",
+            "0"
+          ],
+          [
+            "-14/3",
+            "0",
+            "0",
+            "19/3",
+            "-1"
+          ]
+        ]
+      },
+      {
+        "pair": "Y+",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "7/3",
+            "0",
+            "0",
+            "-3",
+            "0"
+          ],
+          [
+            "10/3",
+            "0",
+            "0",
+            "-3",
+            "0"
+          ],
+          [
+            "-14/3",
+            "0",
+            "0",
+            "7",
+            "-1"
+          ]
+        ]
+      },
+      {
+        "pair": "Y-",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "8/3",
+            "0",
+            "0",
+            "-10/3",
+            "0"
+          ],
+          [
+            "11/3",
+            "0",
+            "0",
+            "-10/3",
+            "0"
+          ],
+          [
+            "-16/3",
+            "0",
+            "0",
+            "23/3",
+            "-1"
+          ]
+        ]
+      },
+      {
+        "pair": "Y-",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "3",
+            "0",
+            "0",
+            "-11/3",
+            "0"
+          ],
+          [
+            "4",
+            "0",
+            "0",
+            "-11/3",
+            "0"
+          ],
+          [
+            "-6",
+            "0",
+            "0",
+            "25/3",
+            "-1"
+          ]
+        ]
+      },
+      {
+        "pair": "Y-",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "10/3",
+            "0",
+            "0",
+            "-4",
+            "0"
+          ],
+          [
+            "13/3",
+            "0",
+            "0",
+            "-4",
+            "0"
+          ],
+          [
+            "-20/3",
+            "0",
+            "0",
+            "9",
+            "-1"
+          ]
+        ]
+      },
+      {
+        "pair": "Y+",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "10/3",
+            "0",
+            "0",
+            "-13/3",
+            "0"
+          ],
+          [
+            "13/3",
+            "0",
+            "0",
+            "-13/3",
+            "0"
+          ],
+          [
+            "-20/3",
+            "0",
+            "0",
+            "29/3",
+            "-1"
+          ]
+        ]
+      },
+      {
+        "pair": "Y-",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "11/3",
+            "0",
+            "0",
+            "-14/3",
+            "0"
+          ],
+          [
+            "14/3",
+            "0",
+            "0",
+            "-14/3",
+            "0"
+          ],
+          [
+            "-22/3",
+            "0",
+            "0",
+            "31/3",
+            "-1"
+          ]
+        ]
+      },
+      {
+        "pair": "Y-",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "4",
+            "0",
+            "0",
+            "-5",
+            "0"
+          ],
+          [
+            "5",
+            "0",
+            "0",
+            "-5",
+            "0"
+          ],
+          [
+            "-8",
+            "0",
+            "0",
+            "11",
+            "-1"
+          ]
+        ]
+      },
+      {
+        "pair": "Y-",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "13/3",
+            "0",
+            "0",
+            "-16/3",
+            "0"
+          ],
+          [
+            "16/3",
+            "0",
+            "0",
+            "-16/3",
+            "0"
+          ],
+          [
+            "-26/3",
+            "0",
+            "0",
+            "35/3",
+            "-1"
+          ]
+        ]
+      },
+      {
+        "pair": "Y-",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "14/3",
+            "0",
+            "0",
+            "-17/3",
+            "0"
+          ],
+          [
+            "17/3",
+            "0",
+            "0",
+            "-17/3",
+            "0"
+          ],
+          [
+            "-28/3",
+            "0",
+            "0",
+            "37/3",
+            "-1"
+          ]
+        ]
+      },
+      {
+        "pair": "Y+",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "14/3",
+            "0",
+            "0",
+            "-6",
+            "0"
+          ],
+          [
+            "17/3",
+            "0",
+            "0",
+            "-6",
+            "0"
+          ],
+          [
+            "-28/3",
+            "0",
+            "0",
+            "13",
+            "-1"
+          ]
+        ]
+      },
+      {
+        "pair": "Y-",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "5",
+            "0",
+            "0",
+            "-19/3",
+            "0"
+          ],
+          [
+            "6",
+            "0",
+            "0",
+            "-19/3",
+            "0"
+          ],
+          [
+            "-10",
+            "0",
+            "0",
+            "41/3",
+            "-1"
+          ]
+        ]
+      },
+      {
+        "pair": "Y-",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "16/3",
+            "0",
+            "0",
+            "-20/3",
+            "0"
+          ],
+          [
+            "19/3",
+            "0",
+            "0",
+            "-20/3",
+            "0"
+          ],
+          [
+            "-32/3",
+            "0",
+            "0",
+            "43/3",
+            "-1"
+          ]
+        ]
+      },
+      {
+        "pair": "Y-",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "17/3",
+            "0",
+            "0",
+            "-7",
+            "0"
+          ],
+          [
+            "20/3",
+            "0",
+            "0",
+            "-7",
+            "0"
+          ],
+          [
+            "-34/3",
+            "0",
+            "0",
+            "15",
+            "-1"
+          ]
+        ]
+      },
+      {
+        "pair": "Y+",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "17/3",
+            "0",
+            "0",
+            "-22/3",
+            "0"
+          ],
+          [
+            "20/3",
+            "0",
+            "0",
+            "-22/3",
+            "0"
+          ],
+          [
+            "-34/3",
+            "0",
+            "0",
+            "47/3",
+            "-1"
+          ]
+        ]
+      },
+      {
+        "pair": "Y-",
+        "paths_by_destination": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            2,
+            2
+          ]
+        ],
+        "row_affine": [
+          [
+            "6",
+            "0",
+            "0",
+            "-23/3",
+            "0"
+          ],
+          [
+            "7",
+            "0",
+            "0",
+            "-23/3",
+            "0"
+          ],
+          [
+            "6",
+            "0",
+            "0",
+            "-20/3",
+            "-1"
+          ]
+        ]
+      }
+    ]
+  },
+  "right_phase_offsets_in_pairs": [
+    15
+  ],
+  "common_word_full_product": {
+    "left": {
+      "domain": {
+        "t_r_v_independent_closed_radius": "1/10000000",
+        "b_lower": "899977/1150000 + (0)*sqrt(2)",
+        "b_upper": "18/23 + (0)*sqrt(2)"
+      },
+      "checks": {
+        "full_product_competitors": 1809,
+        "same_phase_eigenrow_in_unit_interval": 6,
+        "same_phase_eigenrow_competitors": 9,
+        "positive_mixed_cycle_connector": 1,
+        "simple_cycle_mean_bound": 8
+      },
+      "least_positive_margins": {
+        "full_product_competitors": "758577/230000000 + (0)*sqrt(2)",
+        "same_phase_eigenrow_in_unit_interval": "1 + (0)*sqrt(2)",
+        "same_phase_eigenrow_competitors": "799977/230000000 + (0)*sqrt(2)",
+        "positive_mixed_cycle_connector": "2381531/690000000 + (0)*sqrt(2)",
+        "simple_cycle_mean_bound": "799977/230000000 + (0)*sqrt(2)"
+      },
+      "margin_classes": {
+        "full_product_competitors": {
+          "positive": 1493,
+          "affine_identity": 312,
+          "contact_zero": 4
+        },
+        "same_phase_eigenrow_in_unit_interval": {
+          "positive": 3,
+          "affine_identity": 3,
+          "contact_zero": 0
+        },
+        "same_phase_eigenrow_competitors": {
+          "positive": 3,
+          "affine_identity": 3,
+          "contact_zero": 3
+        },
+        "positive_mixed_cycle_connector": {
+          "positive": 1,
+          "affine_identity": 0,
+          "contact_zero": 0
+        },
+        "simple_cycle_mean_bound": {
+          "positive": 5,
+          "affine_identity": 1,
+          "contact_zero": 2
+        }
+      },
+      "matrix": [
+        [
+          [
+            "6",
+            "0",
+            "0",
+            "-23/3",
+            "0"
+          ],
+          [
+            "7",
+            "0",
+            "0",
+            "-23/3",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "0",
+            "4/3",
+            "-1"
+          ]
+        ],
+        [
+          [
+            "-2",
+            "0",
+            "0",
+            "4/3",
+            "-1"
+          ],
+          [
+            "6",
+            "0",
+            "0",
+            "-23/3",
+            "0"
+          ],
+          [
+            "-2",
+            "0",
+            "0",
+            "4/3",
+            "-1"
+          ]
+        ],
+        [
+          [
+            "-12",
+            "0",
+            "0",
+            "46/3",
+            "0"
+          ],
+          [
+            "-11",
+            "0",
+            "0",
+            "46/3",
+            "0"
+          ],
+          [
+            "-12",
+            "0",
+            "0",
+            "46/3",
+            "0"
+          ]
+        ]
+      ],
+      "diagonal_affine_values": [
+        [
+          "6",
+          "0",
+          "0",
+          "-23/3",
+          "0"
+        ],
+        [
+          "6",
+          "0",
+          "0",
+          "-23/3",
+          "0"
+        ],
+        [
+          "-12",
+          "0",
+          "0",
+          "46/3",
+          "0"
+        ]
+      ],
+      "diagonal_closed_Bob_paths": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      ],
+      "same_phase_comparison_eigenrow": [
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "same_phase_affine_eigenidentity": true,
+      "all_simple_cycles": [
+        {
+          "cycle": [
+            0
+          ],
+          "total": [
+            "6",
+            "0",
+            "0",
+            "-23/3",
+            "0"
+          ],
+          "length": 1
+        },
+        {
+          "cycle": [
+            1
+          ],
+          "total": [
+            "6",
+            "0",
+            "0",
+            "-23/3",
+            "0"
+          ],
+          "length": 1
+        },
+        {
+          "cycle": [
+            2
+          ],
+          "total": [
+            "-12",
+            "0",
+            "0",
+            "46/3",
+            "0"
+          ],
+          "length": 1
+        },
+        {
+          "cycle": [
+            0,
+            1
+          ],
+          "total": [
+            "5",
+            "0",
+            "0",
+            "-19/3",
+            "-1"
+          ],
+          "length": 2
+        },
+        {
+          "cycle": [
+            0,
+            2
+          ],
+          "total": [
+            "-13",
+            "0",
+            "0",
+            "50/3",
+            "-1"
+          ],
+          "length": 2
+        },
+        {
+          "cycle": [
+            1,
+            2
+          ],
+          "total": [
+            "-13",
+            "0",
+            "0",
+            "50/3",
+            "-1"
+          ],
+          "length": 2
+        },
+        {
+          "cycle": [
+            0,
+            1,
+            2
+          ],
+          "total": [
+            "-7",
+            "0",
+            "0",
+            "9",
+            "-1"
+          ],
+          "length": 3
+        },
+        {
+          "cycle": [
+            0,
+            2,
+            1
+          ],
+          "total": [
+            "-14",
+            "0",
+            "0",
+            "18",
+            "-2"
+          ],
+          "length": 3
+        }
+      ],
+      "minimum_cycle_mean_per_46_edges": [
+        "-12",
+        "0",
+        "0",
+        "46/3",
+        "0"
+      ]
+    },
+    "right": {
+      "domain": {
+        "t_r_v_independent_closed_radius": "1/10000000",
+        "b_lower": "18/23 + (0)*sqrt(2)",
+        "b_upper": "5000001/10000000 + (1/5)*sqrt(2)"
+      },
+      "checks": {
+        "full_product_competitors": 1809,
+        "same_phase_eigenrow_in_unit_interval": 6,
+        "same_phase_eigenrow_competitors": 9,
+        "positive_mixed_cycle_connector": 1,
+        "simple_cycle_mean_bound": 8
+      },
+      "least_positive_margins": {
+        "full_product_competitors": "7919997/2000000 + (-14/5)*sqrt(2)",
+        "same_phase_eigenrow_in_unit_interval": "799977/230000000 + (0)*sqrt(2)",
+        "same_phase_eigenrow_competitors": "799977/230000000 + (0)*sqrt(2)",
+        "positive_mixed_cycle_connector": "799977/230000000 + (0)*sqrt(2)",
+        "simple_cycle_mean_bound": "799977/230000000 + (0)*sqrt(2)"
+      },
+      "margin_classes": {
+        "full_product_competitors": {
+          "positive": 1493,
+          "affine_identity": 312,
+          "contact_zero": 4
+        },
+        "same_phase_eigenrow_in_unit_interval": {
+          "positive": 4,
+          "affine_identity": 2,
+          "contact_zero": 0
+        },
+        "same_phase_eigenrow_competitors": {
+          "positive": 3,
+          "affine_identity": 5,
+          "contact_zero": 1
+        },
+        "positive_mixed_cycle_connector": {
+          "positive": 1,
+          "affine_identity": 0,
+          "contact_zero": 0
+        },
+        "simple_cycle_mean_bound": {
+          "positive": 5,
+          "affine_identity": 2,
+          "contact_zero": 1
+        }
+      },
+      "matrix": [
+        [
+          [
+            "6",
+            "0",
+            "0",
+            "-23/3",
+            "0"
+          ],
+          [
+            "7",
+            "0",
+            "0",
+            "-23/3",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "0",
+            "4/3",
+            "-1"
+          ]
+        ],
+        [
+          [
+            "-2",
+            "0",
+            "0",
+            "4/3",
+            "-1"
+          ],
+          [
+            "6",
+            "0",
+            "0",
+            "-23/3",
+            "0"
+          ],
+          [
+            "-2",
+            "0",
+            "0",
+            "4/3",
+            "-1"
+          ]
+        ],
+        [
+          [
+            "6",
+            "0",
+            "0",
+            "-23/3",
+            "0"
+          ],
+          [
+            "7",
+            "0",
+            "0",
+            "-23/3",
+            "0"
+          ],
+          [
+            "-12",
+            "0",
+            "0",
+            "46/3",
+            "0"
+          ]
+        ]
+      ],
+      "diagonal_affine_values": [
+        [
+          "6",
+          "0",
+          "0",
+          "-23/3",
+          "0"
+        ],
+        [
+          "6",
+          "0",
+          "0",
+          "-23/3",
+          "0"
+        ],
+        [
+          "-12",
+          "0",
+          "0",
+          "46/3",
+          "0"
+        ]
+      ],
+      "diagonal_closed_Bob_paths": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      ],
+      "same_phase_comparison_eigenrow": [
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "-7",
+          "0",
+          "0",
+          "9",
+          "-1"
+        ]
+      ],
+      "same_phase_affine_eigenidentity": true,
+      "all_simple_cycles": [
+        {
+          "cycle": [
+            0
+          ],
+          "total": [
+            "6",
+            "0",
+            "0",
+            "-23/3",
+            "0"
+          ],
+          "length": 1
+        },
+        {
+          "cycle": [
+            1
+          ],
+          "total": [
+            "6",
+            "0",
+            "0",
+            "-23/3",
+            "0"
+          ],
+          "length": 1
+        },
+        {
+          "cycle": [
+            2
+          ],
+          "total": [
+            "-12",
+            "0",
+            "0",
+            "46/3",
+            "0"
+          ],
+          "length": 1
+        },
+        {
+          "cycle": [
+            0,
+            1
+          ],
+          "total": [
+            "5",
+            "0",
+            "0",
+            "-19/3",
+            "-1"
+          ],
+          "length": 2
+        },
+        {
+          "cycle": [
+            0,
+            2
+          ],
+          "total": [
+            "5",
+            "0",
+            "0",
+            "-19/3",
+            "-1"
+          ],
+          "length": 2
+        },
+        {
+          "cycle": [
+            1,
+            2
+          ],
+          "total": [
+            "5",
+            "0",
+            "0",
+            "-19/3",
+            "-1"
+          ],
+          "length": 2
+        },
+        {
+          "cycle": [
+            0,
+            1,
+            2
+          ],
+          "total": [
+            "11",
+            "0",
+            "0",
+            "-14",
+            "-1"
+          ],
+          "length": 3
+        },
+        {
+          "cycle": [
+            0,
+            2,
+            1
+          ],
+          "total": [
+            "4",
+            "0",
+            "0",
+            "-5",
+            "-2"
+          ],
+          "length": 3
+        }
+      ],
+      "minimum_cycle_mean_per_46_edges": [
+        "6",
+        "0",
+        "0",
+        "-23/3",
+        "0"
+      ],
+      "failed_left_selected_comparisons_on_right": [
+        [
+          "18",
+          "0",
+          "0",
+          "-23",
+          "0"
+        ],
+        [
+          "18",
+          "0",
+          "0",
+          "-23",
+          "0"
+        ],
+        [
+          "18",
+          "0",
+          "0",
+          "-23",
+          "0"
+        ],
+        [
+          "18",
+          "0",
+          "0",
+          "-23",
+          "0"
+        ]
+      ]
+    }
+  },
+  "derivative_in_b": {
+    "left": "1/3",
+    "right": "-1/6"
+  },
+  "original_quantifiers": "whole Alice walk max, whole Bob response min; 12 independent start conventions; both terminals free",
+  "additional_endpoint_corollary": "same asymptotic rate for independently fixed/free Alice and Bob terminals at feasible horizons; padding by at most 45 L edges and one terminal Y+; Bob endpoint score differs by at most 3",
+  "scope": "fixed literal eleven-edge family on the two displayed closed slabs; arbitrary Q6.1 and Q6.2 remain open"
+}

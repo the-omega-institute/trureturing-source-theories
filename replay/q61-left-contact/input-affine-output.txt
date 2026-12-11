@@ -1,0 +1,6 @@
+pair rate: (-12/23) + (2/3)b
+cycle branch comparisons 621
+nonrobust cycle comparisons: []
+nonrobust column comparisons: []
+failed constraints on closed lower slab []
+PASS: parameter box radius 1/10000000 with 168 affine exact dominances

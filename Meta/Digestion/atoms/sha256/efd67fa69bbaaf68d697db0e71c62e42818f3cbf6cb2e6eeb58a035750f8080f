@@ -1,0 +1,53 @@
+**Theorem 215.1 (Closed left value, exact output and physical starts).** For every real parameter point of $\mathcal E_-$, every independently prescribed/free Alice start (A, B or free) and Bob start (0, 1, 2 or free), with BOTH terminals free, the original optimized horizon scores obey
+
+$$
+H_n=nV_-+O(1),\qquad V_-=\frac b3-\frac6{23}.
+\tag{215.2}
+$$
+
+The error is uniform on the whole closed slab and over all twelve start conventions. The identical statement holds for the unchanged six-edge core. All strict chamber comparisons (213.3) hold throughout. At $b=b_*$ the limiting value is exactly zero, including closed comparisons. No numerical error constants from §214's larger box are asserted here. For represented $K$-inputs, $b=\beta_0+\beta_1\sqrt2$ gives the terminating exact output and threshold test
+
+$$
+(V_0,V_1)=\left(\frac{\beta_0}3-\frac6{23},\frac{\beta_1}3\right),\qquad
+V_-\le z\ \Longleftrightarrow\ 23b-18\le69z\quad(z\in K).
+\tag{215.3}
+$$
+
+Proof. The [frozen left certificate](../../../replay/q61-left-contact/input-affine_certificate.json) lists 42 rational affine columns, including zero, and 168 distinct (column, critical label) records. For each record ONE dominator $D_e(j)$ works for ALL three incoming Bob indices p. Its actual two-edge paths $p\to k\to l$ satisfy
+
+$$
+M_e(p,k)+R(k,l)+c_j(l)\le\lambda_-+c_{D_e(j)}(p),\qquad
+\lambda_-=-12/23+2b/3\le0.
+\tag{215.4}
+$$
+
+The independent literal verifier checks all 504 inequalities over the ENTIRE slab: 376 have strictly positive minima and 128 are affine identities. For an affine slack $f=f_0+f_tt+f_rr+f_bb+f_vv$, its exact minimum is
+
+$$
+f(t_0,r_0,b_0,v_0)+f_b(b_{\rm ext}-b_0)-\varepsilon(|f_t|+|f_r|+|f_v|),
+\tag{215.5}
+$$
+
+where $b_{\rm ext}=b_*-2/100000$ if $f_b\ge0$, otherwise $b_*$. This is minimization over four independent coordinates, not sampling. Every comparison uses exact rational arithmetic and squared rational comparisons in the positive embedding of $K$; strict $0<t,b<1$ separately justify the literal matrix branches.
+
+For $\Phi(S)=\max_j\min_p(S_p+c_j(p))$, the zero column and compact bounded columns give $\min S\le\Phi(S)\le\min S+C$, including singular prescribed-start rows. The actual pair minimum is at most each exhibited path. Associativity with the SAME incoming Bob index therefore gives $\Phi(T_{eR}S)\le\lambda_-+\Phi(S)$ for EVERY row with finite minimum and EVERY critical label. This proves a whole-word upper bound; no restriction to discovery words or forward-reachable rows, coordinate-dependent dominators, or reset at a pair boundary is used.
+
+The physical reductions retain duration: each preparation $U$ has entries $\le-7$, so $U\le L$ and $UR\le LL$; replacing preparations raises Bob's row and is legal with Alice's terminal free. This proves equality of original/core optimized scores at each horizon under the target free-terminal conventions. All 27 competing paths certify $L\le M_{X_-}R$ (an expensive exhibited path alone would not lower-bound a minimum). Replace q loops by these pairs, keep an actual initial R when starting at B, and complete a final critical edge by R. Each row minimum of R is zero, so completion preserves the true free-Bob-terminal score. The new length is $2m=n-\delta+q+\eta\ge n-1$, where $\delta,\eta\in\{0,1\}$. Since $\lambda_-\le0$, the pair bound gives $H_n\le n\lambda_-/2+O(1)$ with one global bounded error, even for arbitrarily many loops and at the contact.
+
+For the lower bound take the native 23-pair word
+
+$$
+Q=[Y_+][Y_-]^3[Y_+][Y_-]^4[Y_+][Y_-]^3[Y_+][Y_-]^4[Y_+][Y_-]^4,
+\qquad E_-=(0,1,0),
+\tag{215.6}
+$$
+
+where EVERY bracket is its literal critical edge FOLLOWED by R. It has 46 physical edges and signed spelling `+---+----+---+----+----`. The verifier retains all predecessor/intermediate choices in the actual min-plus product and proves the affine coefficient identity
+
+$$
+T_Q(E_-)=E_-+23\lambda_-\mathbf1.
+\tag{215.7}
+$$
+
+Of 621 competitor inequalities, 499 have strictly positive whole-slab minima, 118 are identities, and FOUR nonidentity slacks vanish on the closed contact face. Actual L from A or RL from B sends every prescribed/free Bob start to $-\mathbf1$. The sandwich $E_--2\mathbf1\le-\mathbf1\le E_--\mathbf1$ propagates through repeated Q by monotonicity and common-additive equivariance. At most 45 remaining physical edges have uniformly bounded costs ($|P|\le12$ is checked for all 99 entries), yielding $H_n\ge n\lambda_-/2-O(1)$ at EVERY horizon. The comparison eigenrow need not be physically prepared. This establishes the limit directly and proves (215.2). Exact field arithmetic decides domain membership and (215.3), including equality; the real-parameter identity is not an algorithm for arbitrary exact-real representations. $\square$
+

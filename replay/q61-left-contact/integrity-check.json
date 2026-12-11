@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "in_memory_mutation_checks": {
+    "column_tamper": "REJECTED",
+    "period_tamper": "REJECTED"
+  },
+  "source_integrity": {
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/q61-below-contact/proof.txt": {
+      "unchanged": true,
+      "current_sha256": "7db82a585830ae4f139f899b33b65d83998d66d3b411347c783a262cb8253b90"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/q61-below-contact/affine_certificate.json": {
+      "unchanged": true,
+      "current_sha256": "b73c252af8c1bd24107a9285a6f35e85976ce5c8e518b604cc0399c0cabfe1f1"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/q61-below-contact/candidate_columns.json": {
+      "unchanged": true,
+      "current_sha256": "f7c6b691410c58066d03e4a2ba7f48093f58f0eb836cd3c27442dcbfff3e337b"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/q61-below-contact/affine_verify_below.py": {
+      "unchanged": true,
+      "current_sha256": "dd3e52da43931646a3f658f0bea11832198fd3e57a436c57a3656e63189ae59c"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/q61-below-contact/bob-cycle-probe.py": {
+      "unchanged": true,
+      "current_sha256": "37d6a4a38f032f1cfd15b1bcb19a54f98a4d243dbc63968844a58651563bd025"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/q61-below-contact/affine-output.txt": {
+      "unchanged": true,
+      "current_sha256": "914d52eebcc2830cd40d8f0869393dc3f5650868ea8287ba744ed0b435112d62"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-frontiers-dec10/q61-asymmetric-toll-review/pinned-sources/arxiv-2603.21449v1.tex": {
+      "unchanged": true,
+      "current_sha256": "8a1eabed4a8769df3a65d7053241dd17b161d9bb3621218c768dea0e0145f7b8"
+    }
+  }
+}
