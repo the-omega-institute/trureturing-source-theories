@@ -1,0 +1,365 @@
+{
+  "status": "PASS",
+  "theory_pin": "2d094fc83ee81b573a4d462a0dea28b780aa6316",
+  "author_proof_sha256": "aa41f5b63f8fdf7a9a82767bf2798f467e0e6931ec184bb5650f96feeac97a76",
+  "independent_script_sha256": "0239673825011848a9a03403f052b7abad8cd3ceb5b73ede4505e12669d64abc",
+  "checks": 715,
+  "spectral_fixtures": 15,
+  "frame_fixtures": 30,
+  "literal_exponent_frame_cases": 50,
+  "integer_or_rational_inequality_acceptance_only": true,
+  "log_series_terms": 96,
+  "symbolic_Wick_words": 16,
+  "fixtures": [
+    {
+      "q": "2",
+      "r": "2",
+      "R_power": 21,
+      "frame": "identity",
+      "warm_direction": -1,
+      "cold_direction": -1,
+      "actual_exponents": [
+        "2"
+      ]
+    },
+    {
+      "q": "2",
+      "r": "2",
+      "R_power": 21,
+      "frame": "complex_two_reflections",
+      "warm_direction": -1,
+      "cold_direction": -1,
+      "actual_exponents": [
+        "2"
+      ]
+    },
+    {
+      "q": "2",
+      "r": "2",
+      "R_power": 21,
+      "frame": "identity",
+      "warm_direction": -1,
+      "cold_direction": 1,
+      "actual_exponents": [
+        "2"
+      ]
+    },
+    {
+      "q": "2",
+      "r": "2",
+      "R_power": 21,
+      "frame": "complex_two_reflections",
+      "warm_direction": -1,
+      "cold_direction": 1,
+      "actual_exponents": [
+        "2"
+      ]
+    },
+    {
+      "q": "2",
+      "r": "2",
+      "R_power": 21,
+      "frame": "identity",
+      "warm_direction": 1,
+      "cold_direction": -1,
+      "actual_exponents": [
+        "2"
+      ]
+    },
+    {
+      "q": "2",
+      "r": "2",
+      "R_power": 21,
+      "frame": "complex_two_reflections",
+      "warm_direction": 1,
+      "cold_direction": -1,
+      "actual_exponents": [
+        "2"
+      ]
+    },
+    {
+      "q": "2",
+      "r": "2",
+      "R_power": 21,
+      "frame": "identity",
+      "warm_direction": 1,
+      "cold_direction": 1,
+      "actual_exponents": [
+        "2"
+      ]
+    },
+    {
+      "q": "2",
+      "r": "2",
+      "R_power": 21,
+      "frame": "complex_two_reflections",
+      "warm_direction": 1,
+      "cold_direction": 1,
+      "actual_exponents": [
+        "2"
+      ]
+    },
+    {
+      "q": "2",
+      "r": "2",
+      "R_power": 21,
+      "frame": "identity",
+      "warm_direction": 0,
+      "cold_direction": 0,
+      "actual_exponents": [
+        "2"
+      ]
+    },
+    {
+      "q": "2",
+      "r": "2",
+      "R_power": 21,
+      "frame": "complex_two_reflections",
+      "warm_direction": 0,
+      "cold_direction": 0,
+      "actual_exponents": [
+        "2"
+      ]
+    },
+    {
+      "q": "3",
+      "r": "4/3",
+      "R_power": 56,
+      "frame": "identity",
+      "warm_direction": -1,
+      "cold_direction": -1,
+      "actual_exponents": [
+        "3/2",
+        "3"
+      ]
+    },
+    {
+      "q": "3",
+      "r": "4/3",
+      "R_power": 56,
+      "frame": "complex_two_reflections",
+      "warm_direction": -1,
+      "cold_direction": -1,
+      "actual_exponents": [
+        "3/2",
+        "3"
+      ]
+    },
+    {
+      "q": "3",
+      "r": "4/3",
+      "R_power": 56,
+      "frame": "identity",
+      "warm_direction": -1,
+      "cold_direction": 1,
+      "actual_exponents": [
+        "3/2",
+        "3"
+      ]
+    },
+    {
+      "q": "3",
+      "r": "4/3",
+      "R_power": 56,
+      "frame": "complex_two_reflections",
+      "warm_direction": -1,
+      "cold_direction": 1,
+      "actual_exponents": [
+        "3/2",
+        "3"
+      ]
+    },
+    {
+      "q": "3",
+      "r": "4/3",
+      "R_power": 56,
+      "frame": "identity",
+      "warm_direction": 1,
+      "cold_direction": -1,
+      "actual_exponents": [
+        "3/2",
+        "3"
+      ]
+    },
+    {
+      "q": "3",
+      "r": "4/3",
+      "R_power": 56,
+      "frame": "complex_two_reflections",
+      "warm_direction": 1,
+      "cold_direction": -1,
+      "actual_exponents": [
+        "3/2",
+        "3"
+      ]
+    },
+    {
+      "q": "3",
+      "r": "4/3",
+      "R_power": 56,
+      "frame": "identity",
+      "warm_direction": 1,
+      "cold_direction": 1,
+      "actual_exponents": [
+        "3/2",
+        "3"
+      ]
+    },
+    {
+      "q": "3",
+      "r": "4/3",
+      "R_power": 56,
+      "frame": "complex_two_reflections",
+      "warm_direction": 1,
+      "cold_direction": 1,
+      "actual_exponents": [
+        "3/2",
+        "3"
+      ]
+    },
+    {
+      "q": "3",
+      "r": "4/3",
+      "R_power": 56,
+      "frame": "identity",
+      "warm_direction": 0,
+      "cold_direction": 0,
+      "actual_exponents": [
+        "3/2",
+        "3"
+      ]
+    },
+    {
+      "q": "3",
+      "r": "4/3",
+      "R_power": 56,
+      "frame": "complex_two_reflections",
+      "warm_direction": 0,
+      "cold_direction": 0,
+      "actual_exponents": [
+        "3/2",
+        "3"
+      ]
+    },
+    {
+      "q": "5/2",
+      "r": "25/16",
+      "R_power": 40,
+      "frame": "identity",
+      "warm_direction": -1,
+      "cold_direction": -1,
+      "actual_exponents": [
+        "5/3",
+        "5/2"
+      ]
+    },
+    {
+      "q": "5/2",
+      "r": "25/16",
+      "R_power": 40,
+      "frame": "complex_two_reflections",
+      "warm_direction": -1,
+      "cold_direction": -1,
+      "actual_exponents": [
+        "5/3",
+        "5/2"
+      ]
+    },
+    {
+      "q": "5/2",
+      "r": "25/16",
+      "R_power": 40,
+      "frame": "identity",
+      "warm_direction": -1,
+      "cold_direction": 1,
+      "actual_exponents": [
+        "5/3",
+        "5/2"
+      ]
+    },
+    {
+      "q": "5/2",
+      "r": "25/16",
+      "R_power": 40,
+      "frame": "complex_two_reflections",
+      "warm_direction": -1,
+      "cold_direction": 1,
+      "actual_exponents": [
+        "5/3",
+        "5/2"
+      ]
+    },
+    {
+      "q": "5/2",
+      "r": "25/16",
+      "R_power": 40,
+      "frame": "identity",
+      "warm_direction": 1,
+      "cold_direction": -1,
+      "actual_exponents": [
+        "5/3",
+        "5/2"
+      ]
+    },
+    {
+      "q": "5/2",
+      "r": "25/16",
+      "R_power": 40,
+      "frame": "complex_two_reflections",
+      "warm_direction": 1,
+      "cold_direction": -1,
+      "actual_exponents": [
+        "5/3",
+        "5/2"
+      ]
+    },
+    {
+      "q": "5/2",
+      "r": "25/16",
+      "R_power": 40,
+      "frame": "identity",
+      "warm_direction": 1,
+      "cold_direction": 1,
+      "actual_exponents": [
+        "5/3",
+        "5/2"
+      ]
+    },
+    {
+      "q": "5/2",
+      "r": "25/16",
+      "R_power": 40,
+      "frame": "complex_two_reflections",
+      "warm_direction": 1,
+      "cold_direction": 1,
+      "actual_exponents": [
+        "5/3",
+        "5/2"
+      ]
+    },
+    {
+      "q": "5/2",
+      "r": "25/16",
+      "R_power": 40,
+      "frame": "identity",
+      "warm_direction": 0,
+      "cold_direction": 0,
+      "actual_exponents": [
+        "5/3",
+        "5/2"
+      ]
+    },
+    {
+      "q": "5/2",
+      "r": "25/16",
+      "R_power": 40,
+      "frame": "complex_two_reflections",
+      "warm_direction": 0,
+      "cold_direction": 0,
+      "actual_exponents": [
+        "5/3",
+        "5/2"
+      ]
+    }
+  ]
+}

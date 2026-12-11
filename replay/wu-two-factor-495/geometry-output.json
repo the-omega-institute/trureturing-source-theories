@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "method": "exact rational squaring",
+  "checks": [
+    {
+      "frame": "cold_saturated",
+      "weighted_column_tests": 3,
+      "polar_test": true,
+      "warm_contraction_loss": "0"
+    },
+    {
+      "frame": "complex_planes_3",
+      "weighted_column_tests": 3,
+      "polar_test": true,
+      "warm_contraction_loss": "249342974299114144849/3897258237603790144849"
+    },
+    {
+      "frame": "complex_planes_17",
+      "weighted_column_tests": 3,
+      "polar_test": true,
+      "warm_contraction_loss": "249342974299114144849/3897258237603790144849"
+    },
+    {
+      "frame": "complex_planes_257",
+      "weighted_column_tests": 3,
+      "polar_test": true,
+      "warm_contraction_loss": "249342974299114144849/3897258237603790144849"
+    }
+  ],
+  "two_amplitude_error_matrix_eigenvalues": [
+    0,
+    1,
+    3
+  ]
+}

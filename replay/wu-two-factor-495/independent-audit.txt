@@ -1,0 +1,133 @@
+PASS — independent analytic and exact-replay audit.
+
+Target: the supplied ../wu/proof.txt, unchanged SHA-256
+aa41f5b63f8fdf7a9a82767bf2798f467e0e6931ec184bb5650f96feeac97a76.
+Antecedent: Theory 2d094fc83ee81b573a4d462a0dea28b780aa6316,
+continuation X §§493–494 and their complex polar supplier, Lemma 492.1.
+The pinned X snapshot has 161761 bytes, SHA-256
+ce1dd87d518a30fb52a0382943a9c7f1ff011108bc1a7bc47172ee57e78c6a5d.
+The shared checkout was initially exactly at that pin and subsequently moved
+under another writer. This audit continued against the immutable commit and
+its verified, already supplied snapshot. No shared source was edited.
+
+Verdict. The theorem is sound as stated: every complex U(4) frame, two
+independent real input ratios in the closed two-sided rectangle, finite
+s>1 with q=max(s,s'), actual 0<b<=log4, and the sufficient farther cold ray
+exp(B/q)>=2^20 q/(exp(b/q)-1). No mathematical correction or weakening of
+the supplied theorem is needed. This is a sector theorem for the original
+signed Wu (3.54). It leaves unrestricted input spectra and the global
+norm/time conjecture outstanding. The farther ray does not replace the
+entire weaker field hypothesis of §494.
+
+Verification.
+* The supplied replay passes 972 exact checks; its complete stdout is
+  byte-identical to ../wu/replay-output.json, SHA-256
+  e05de1cb1609c55648cd40ce63fac346331c112f2b4a771c03e696e4d616617d.
+* independent_replay.py imports no supplied proof/replay code. It passes
+  715 exact checks, 15 spectral fixtures, 30 frame fixtures and 50 literal
+  exponent/frame traces. Different field fixtures are q=2,r=2,R=2^21;
+  q=3,r=4/3,R=(4/3)^56; q=5/2,r=25/16,R=(25/16)^40. Four independent warm/cold
+  sign combinations and the reference input are tested at each q. Actual
+  exponents are 2,3,3/2,5/2,5/3. Its complex frame is a product of two
+  different exact complex Householder reflections. All inequality decisions
+  use rational arithmetic and complete 96-term atanh logarithm tails.
+* The independent replay checks all sixteen symbolic original signed-Wick
+  degree words at arbitrary physical M,N; actual signed jumps, adjoints,
+  CAR, capacities, centering, the full shifted dual including its constant,
+  full matrix-log entropy including both changing input normalizations,
+  scalar payments, and the original factor-two generator trace at p and p'.
+  It separately derives the sharp cold quartic at symbolic real powers.
+* geometry_replay.py passes exact rational squaring checks on four additional
+  complex frames, including exact warm saturation and independent rotations
+  inside both ideal planes. It checks three independent spectral weights per
+  frame, the polar row, and the perturbation matrix spectrum {0,1,3}.
+  These fixtures support the written universal proof; they are not an
+  enumeration or sampling proof of arbitrary U(4).
+* An independent official v1 HTTP read returned 200, 1000582 bytes, SHA-256
+  c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892.
+  All ten exact primary anchors cited by appendix.txt exist; pinned all-real
+  (15.2) was read back independently from the specified commit.
+
+Mathematical audit.
+1. Same physical model. D, b,B,M,N, the cap B and the signed generator are
+   fixed while k,S vary. The cold jump is -E20+E31; reversed jumps are its
+   genuine adjoints. The pp'/4 energy and both factor-two rates agree with
+   Wu v1 (2.4). CWick=diag(-1,1,1,1), commuting with D, gives exactly the
+   original signed-Wick degree action. It transports the entire complex
+   orbit, energy, entropy, coefficient and equality; there is no rate, time
+   or norm rescaling and no unsigned replacement.
+2. True entropy. At the input diagonal it is H_r(k)+H_R(S), a sum of genuine
+   binary relative entropies with the physical references r,R. At a general
+   frame, only Tr(rho log rho) is invariant. The change in -Tr(rho log D)
+   is b times warm occupation displacement plus B times cold displacement.
+   Both T and TD logarithms and the homogeneous -A log A subtraction are
+   retained. The diagonal remainder Phi0 is present in the entire dual.
+3. Both sides of the input rectangle. The two-sided mean-value energy bound
+   and exact H'_u(v)=q^2 v^(q-1)log(v/u)/(1+v^q)^2 yield e_u>=H_u/(2q).
+   Bernoulli applies to all real q>=2, with (l/h)^(2q-1)>1-1/512. Hence
+   psi_u>=H_u/(3q) and >=2e_u/3. The cold charge is >=q epsilon^2/(24N),
+   uniformly on both sides, and the widths do not depend on N^-1.
+4. Shifted matching. Ac and gamma retain physical R,N; V,P are input odds.
+   Subtracting t Qphys, with t=Fc(1/S), shifts the anchor costs Rc20=Pt,
+   Rc31=t. The exact multiplier is hbar=-Rc21+t and the residual is
+   mu=(k-1)[(Ac/V)(P-1)+gamma(R/S)(k^(q-1)-k)]>0.
+   This remains strict at q=2 and both signs of epsilon; using the old
+   unshifted residual would not justify the claimed rectangle.
+5. All costs and constants. The generic one-minimum argument is valid for
+   noninteger q, including q=2, and gives the asserted full sign pattern.
+   Warm A(k)>467delta^2/3072 follows from |A'|<15q; p<=50q delta/R and
+   kappa hbar<=1080q/N leave d4>delta^2/8 and d5>delta^2/(8V).
+   Cold forward cells 02,03 are >=P/(4R). |t|<=5q|epsilon|/N has the correct
+   sign and uniform derivative budget. Expanding the dual checks every
+   variable coefficient; evaluation at U=I checks the exact scalar
+   Phi0+A(k)(1+1/V)-t(P+1), including both spectral entropies.
+6. Complex geometry. The inherited two-plane polar proof admits arbitrary
+   complex phases and unitary extensions of singular polar factors. The
+   ideal cold compression is a scalar times a 2x2 unitary after independent
+   rotations in either plane, which gives both the matched polar row and
+   the ideal loss identities Qphys=(P+1)(1-z)^2, Z=z^2. Two-amplitude
+   perturbations have norm <=sqrt(3)e, e^2<=8(1-W10); consequently the new
+   loss bound is (P+1)[2sqrt(Z)+20sqrt(1-W10)]. It also covers w=0 and w=1.
+7. Entire error budget. If t<=0 the residual term is nonnegative. For t>0,
+   tau=t(P+1)<=30q|epsilon|/N. The two square completions cost exactly at
+   most (1600/delta^2+8R)tau^2. Dividing by q epsilon^2/N gives the uniform
+   bound 720000/2^40+7200/2^20<1/128, with exact positive margin
+   8120839/8589934592. The cold diagonal remainder therefore leaves
+   q epsilon^2/(32N), since 1/24-1/128>1/32. The stated warm, low-mass,
+   forward-cold and mu reserves are all retained with the correct signs.
+8. Finite actual exponents. At fixed D,rho,L the two mixed density-power
+   energy monomials exchange under p<->p'. The factors pp', alpha_p(B)
+   and true entropy are unchanged. Thus the proof at q proves the actual
+   s inequality at exactly the same fields and input density.
+9. Equality and sharpness. The retained bound forces S=R, k=r,
+   W10=W32=1 and C02=0. Warm contraction equality gives two common cold
+   lines, and C02=|beta|^4 forces rho=D. Homogeneity gives only X=cI.
+   The independently verified cold rotation has entropy B(N-1)z/(N+1)
+   and deficit g(R-1)(Q-1)(R+Q)z^2/(N+1)^2. Its energy/entropy ratio
+   tends to alpha_s(B), so every larger coefficient fails within this
+   same input family; uniqueness of the equality ray is consistent.
+
+Appendix and attribution. appendix.txt is a compact, independently derived
+publishable proof with exact source citations, ready for the assigned writer's
+review. The supplied author retains credit for this two-factor extension;
+Wu and the antecedent authors/auditors retain their original contributions.
+No Pro/sshx consensus, exhaustive novelty, Lean/kernel, frozen status or
+formalization acceptance is asserted.
+
+Commands, with Python 3 and SymPy, assertions enabled:
+  python3 -B ../wu/replay.py > author-reproduced.json
+  python3 -B independent_replay.py > independent-output.json
+  python3 -B geometry_replay.py > geometry-output.json
+
+Execution note. The first independent run was interrupted (exit 130) while
+SymPy's generic simplify routine expanded assumption/numeric-sign queries on
+unevaluated exact complex products. Canonical expansion and rational cancellation
+fixed that checker bottleneck. The successful complete rerun above used the
+same identities, fixtures, physical functional and theorem bound.
+
+Custody/cleanup. All new artifacts are in this assigned delivery-wu research
+directory. Existing author and Theory bytes were preserved; no worktree or
+clone was created, no Lean/build/ledger/remote write or CI monitoring occurred.
+All owned replay processes have ended. No downloaded duplicate HTML, staging
+copy or disposable tree was left. The scripts, exact results, input hashes,
+primary fetch receipt and appendix are retained as the requested audit evidence.
