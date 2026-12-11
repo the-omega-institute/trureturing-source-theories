@@ -1,0 +1,28 @@
+**Theorem 120.2 (Quantitative transfer on the retained band).** Suppose $L=\lfloor\sqrt{T/B}\rfloor\ge650$. For every true length partition, every closed tuple and every retained count $J(n/T)<E$,
+
+$$
+ \begin{gathered}
+ \mathcal D(T,B)=38\sqrt{TB}+(228+\log2500)B+9B\log(1+T/B)+36,\\
+ \frac{N_z(n)}{M_f}\le e^{-TK(n/T)+\mathcal D(T,B)},\\
+ W_{z,t}(L_0D_SL_1)\le (T+1)^{18}3^{-B}
+       e^{\mathcal D(T,B)-T\inf_{n\in S}F(n/T)}\qquad(t>0)
+ \end{gathered}\tag{120.4}
+$$
+
+for any nonempty retained set $S$ in that sector, where $`D_S=\sum_{n\in S}u_nv_n^*`$. Empty sets have zero energy. Summing these squared sector energies over all $3^B$ closed tuples cancels $3^{-B}$ exactly.
+
+*Proof.* Pinsker and $I_1\le J<E<1/18000$ give $r=\|\tau-\tau_jN_{ij}\|_1<1/90$ for a physical alternative $N$, all of whose entries are at least $8/25$. Balance implies $\tau_j\ge8/25-r$, hence $\tau_{ij}\ge(8/25)(8/25-1/90)-1/90=329/3750>2/25$. The differences $d=n_{10}-n_{01}=n_{21}-n_{12}=n_{02}-n_{20}$ coincide and are even. Every pair total $s_e$ is congruent to $d$ modulo four. Choose $d'\in\{0,2\}$ with that residue, put $q_e=(s_e-d')/2$ in both directions, and add $d'$ copies of the directed triangle. With original loops this gives an aggregate count $n'$ in the same EVEN fibre and margins, within one of $T\tau^s$ in each off-diagonal entry. This also handles negative $d$.
+
+Call blocks of length below $L$ short and give each the single loop word at its EXACT root. Their total length $S_0\le\sqrt{TB}$ is consumed from the loops. Put $T_L=T-S_0$, $G_i=n_{ii}-$ consumed loops at $i$, $G=\sum_iG_i$. Then $G_i\ge T/25$, $G\ge T/5$, and at least one long block exists. Allocate each $q_e$ to long blocks by floors plus unit increments in fractional cells, obtaining $|q_{be}-\ell_bq_e/T_L|<1$. Reserve the $d'$-fold triangle for any one long block with indicator $u_b$. Its residual loop slots $R_b=\ell_b-2\sum_eq_{be}-3d'u_b$ obey
+
+$$
+ R_b-\ell_bG/T_L=3d'(\ell_b/T_L-u_b)-2\sum_e(q_{be}-\ell_bq_e/T_L),\qquad
+ |R_b-\ell_bG/T_L|\le12.
+$$
+
+Round the fractional loop table $R_bG_i/G$ with EXACT row sums $R_b$ and column sums $G_i$: floor its entries, then saturate the integral deficits by an integral bipartite flow on strictly fractional cells with unit capacities. The fractional parts supply a feasible flow, proving existence. Each rounded cell differs by less than one (integral cells stay fixed), hence $|G_{bi}-\ell_bG_i/T_L|\le13$. All nine long-block counts are at least $\ell_b/50$ when $\ell_b\ge650$. They are balanced, have exact prescribed lengths, sum with the short words to $n'$, and admit Euler words at EVERY prescribed root. Individual block counts may be odd; only the aggregate parity is restricted.
+
+For a long block, reserve the last exit to its root at each other vertex. At least $1/2500$ of outgoing multiset queues satisfy this. The queue walk exhausts all edges: it can stop only at the root, and any leftover queue elsewhere would still contain its last edge into the exhausted root, contradicting residual balance. Distinct queues recover distinct rooted words. The multinomial type bound therefore gives $N_{v_b}(m_b)\ge(1/2500)(\ell_b+1)^{-9}e^{\ell_bH(m_b/\ell_b)}$. With $\sigma=\tau^s$, the allocation above gives $\sum_{\rm long}\|m_b-\ell_b\sigma\|_1\le57B+9(S_0+1)$. On the connecting segments, entries are at least $1/50$, so the conditional entropy gradient lies in $[0,\log50]\subset[0,4]$. Together with $H(\sigma)\le\log3$, this yields $\sum_{\rm long}\ell_bH(m_b/\ell_b)\ge TH(\sigma)-228B-38S_0-36$. Concavity gives $\sum_{\rm long}\log(\ell_b+1)\le B\log(1+T/B)$.
+
+Multiplying the actual block word counts proves $\log M_f\ge TH(\tau^s)-\mathcal D(T,B)$. The aggregate queue injection of §119 gives $N_z(n)\le e^{TH(\tau)}$, proving the ratio bound. Insert (119.7) into (120.3), and use triangle inequality and Cauchy–Schwarz over at most $(T+1)^9$ counts to obtain (120.4). Endpoint energies sum as squared direct-sum norms. The allocation counts physical words under the SAME common angle; it does not optimize or integrate a separate frame per block. $\square$
+

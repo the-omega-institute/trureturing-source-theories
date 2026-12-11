@@ -1,0 +1,9 @@
+**Lemma 120.1 (Exact physical fibre leverage).** At any actual closed tuple and any $t>0$, partition admissible globally even counts into fibres by the three loops and three unordered off-diagonal totals. For $M_f=\sum_{m\in f}N_z(m)$ and $r_n=N_z(n)/M_f$, the actual rank-one source satisfies
+
+$$
+ W_{z,t}(L_0u_nv_n^*L_1)\le\min\{b_n,a_nr_n\}.
+ \tag{120.3}
+$$
+
+*Proof.* Pointwise symmetry $q_{1,ij}(\theta)=q_{1,ji}(\theta)$ at the SAME angle makes the entire alternative row function in a fibre proportional to $\sqrt{N_z(n)}$. For the orthonormal physical vectors $g_f=\sum_{n\in f}\sqrt{r_n}e_{z,n}$, original Fourier extraction therefore gives $`v_n=\sqrt{r_n}w_f`$, $`w_f=Y^*g_f`$, and $`C=\sum_fw_fw_f^*\succeq w_fw_f^*`$. Also $`A\succeq u_nu_n^*`$. Conjugation by the TWO respective inverse square roots yields $`u_n^*(A+tI)^{-1}u_n\le\min(1,a_n/t)`$ and $`v_n^*(C+tI)^{-1}v_n\le\min(r_n,b_n/t)`$. Their product times $t$ is at most both $b_n$ and $a_nr_n$. Each true cut commutes with its own resolvent and contracts its factor. This proves (120.3) with full phase; it uses neither an extra measurement nor positivity of a cut angular kernel. $\square$
+

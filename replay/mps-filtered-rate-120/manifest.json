@@ -1,0 +1,131 @@
+{
+  "packet": "mps-filtered-rate-120",
+  "theory_pin": "432baf5b31db3e2966de0128c4427d8cc401b53a",
+  "source_volumes": {
+    "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md": {
+      "bytes": 386291,
+      "lines": 4987,
+      "sha256": "b12ee8e95bb276fce600b453f83b969bd26cba49f227ff32440dc4d0eaea67d9",
+      "working_bytes_equal": true
+    },
+    "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_I.md": {
+      "bytes": 335037,
+      "lines": 4956,
+      "sha256": "76e3a6dbb3b46133c8eb25fc9a849a78c541cbe96c16915f0e7fb0af0602fd5d",
+      "working_bytes_equal": true
+    },
+    "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_II.md": {
+      "bytes": 334755,
+      "lines": 4806,
+      "sha256": "4e9179332ff11d57f4e23719f26aaf6868349a02f2848d253ec90ef6eaa36835",
+      "working_bytes_equal": true
+    }
+  },
+  "historical_pins": {
+    "base_proof_and_audit": "aca843a789e4e279346b38c349f39ba24a06f3fd",
+    "segmented_audit": "108d29641ac1d238cd89029acfcb62ea00e6d085"
+  },
+  "roles": {
+    "mps-balanced-filtered-rate": "supplied author; pointwise balanced-flow certificate and one-block bound",
+    "mps-balanced-filtered-rate-audit": "independent APPROVE within one-block scope; independently approves pointwise certificate",
+    "mps-subblinear-block-fibre": "supplied author; closed sublinear-block extension",
+    "mps-subblinear-block-fibre-audit": "independent APPROVE of transfer; numerical conclusion conditional on separate pointwise certificate",
+    "run.py": "editorial replay adapter; no new scientific-review seat"
+  },
+  "historical_model_versions": "not established",
+  "license_and_attribution": "Original attribution and licenses preserved; repo-derived continuation, no external priority claim",
+  "files": {
+    "README.txt": {
+      "bytes": 4070,
+      "sha256": "4d737174a363eab9b2dfb1343e6020110952f334764dd26b0735ae8622f4b667"
+    },
+    "mps-balanced-filtered-rate/checks.py": {
+      "bytes": 16088,
+      "sha256": "a401164b6a1f364116594d49550eed82bfe57dd95d2791cb8aa877fe7ac7176e"
+    },
+    "mps-balanced-filtered-rate/checks.stdout.log": {
+      "bytes": 357,
+      "sha256": "8c14e285bfa61387eb2bb0b09a115df42eefca837202c8d3e6ae334334dfb4bc"
+    },
+    "mps-balanced-filtered-rate/proof.txt": {
+      "bytes": 20025,
+      "sha256": "aa6aa9c00ad5a240ebcb70ee13a2aa9ae8daaf42070750288c011974c31868de"
+    },
+    "mps-balanced-filtered-rate/verification.json": {
+      "bytes": 5772,
+      "sha256": "0a466194a547debe02bf41020bfaf3805369f0379dca44db9a941f7959271e00"
+    },
+    "mps-balanced-filtered-rate-audit/audit.txt": {
+      "bytes": 17911,
+      "sha256": "c00c84282d2f5cc2f8c2b5c046ae2c480163ab21ca8fde373324e9cc34977e61"
+    },
+    "mps-balanced-filtered-rate-audit/author-replay.json": {
+      "bytes": 6308,
+      "sha256": "9c2119a343bf7a42eec8147991ecd45b062119af2a55d0854e0796a9ea6f219b"
+    },
+    "mps-balanced-filtered-rate-audit/independent-check.log": {
+      "bytes": 293,
+      "sha256": "8880049ba033d808e82a398229c80a42857648fde61e55938699ec59be4a5e67"
+    },
+    "mps-balanced-filtered-rate-audit/independent-verification.json": {
+      "bytes": 5272,
+      "sha256": "f61fa3763144647cb01a1cd4b6c293678dfe9d2d963ca9deae7f54433cef1065"
+    },
+    "mps-balanced-filtered-rate-audit/independent_check.py": {
+      "bytes": 18042,
+      "sha256": "6867f4c8ad30e253b54220caec3d118bc14e9ceab0b34df6a155ae8075e27200"
+    },
+    "mps-subblinear-block-fibre/proof.txt": {
+      "bytes": 5958,
+      "sha256": "db8a793a4f844aa5872d230d1b78456a420d4c9f44db489a4f2fa002f5afebf8"
+    },
+    "mps-subblinear-block-fibre-audit/audit.txt": {
+      "bytes": 14938,
+      "sha256": "9625a737e9f176d3acfe3acc71f4350e86c3fbb383a7cfcc922d98f0e53cf4b3"
+    },
+    "mps-subblinear-block-fibre-audit/independent_replay.py": {
+      "bytes": 18138,
+      "sha256": "7e87f9b1a47388e08d0cab832be9902f424b1b60347536c2164a4d9248c9946f"
+    },
+    "mps-subblinear-block-fibre-audit/replay.json": {
+      "bytes": 36995,
+      "sha256": "2055ab56364ef45b420bf281bd327e3fbb0829733f40392cba65797dbb0f3947"
+    },
+    "requirements.txt": {
+      "bytes": 47,
+      "sha256": "0219e69f89e6618bf1be48ee057dfb4f562e95804b1dfbb2e950f16b9551b417"
+    },
+    "run.py": {
+      "bytes": 8801,
+      "sha256": "ff1c7e80b3b9db2dea83687319019e280244f9e42cf65269f22fa916b8a171df"
+    },
+    "sources/base.txt.gz": {
+      "bytes": 136553,
+      "sha256": "de7cf3ce0c89fb33685f0a9a23dc6cee32ef581d5fdbdb7142dd5f0cfccb0cc4"
+    },
+    "sources/continuation-i.txt.gz": {
+      "bytes": 111164,
+      "sha256": "049d10e1922cb6d5ab4c1783543a6c3c5bc70236626b6b221693933cd7f419e5"
+    },
+    "sources/continuation-ii.txt.gz": {
+      "bytes": 118773,
+      "sha256": "ef4cc1dae6247fe97baa48d4186f5cbe52f9cefce61d054d0e8110658e63766f"
+    },
+    "sources/current-target.json": {
+      "bytes": 497,
+      "sha256": "f31ed5da3cab764c6af37b4c512fc46acba48de7b5ffe263f05fdca9a298edc4"
+    },
+    "sources/pinned-volumes.json": {
+      "bytes": 838,
+      "sha256": "daace452f5f8a9858748f758490d5285ecde0ccded8829db40d6699a201785ba"
+    },
+    "sources/requests-1241-scoped-comments.json": {
+      "bytes": 19977,
+      "sha256": "7b8f0b566a665c31368f29f6ede882b34d4fbaeb2288a0df5474787743008478"
+    },
+    "sources/requests-1241.json": {
+      "bytes": 6357,
+      "sha256": "1a4c9d48bc93dd1e38cf0c54e9e7c803a937076264ac54d67021703d7eddfb14"
+    }
+  }
+}

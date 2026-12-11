@@ -1,0 +1,178 @@
+{
+  "status": "pass",
+  "saved_verification_reproduced_as_JSON_values": true,
+  "different_sections": [],
+  "author_main_executed": false,
+  "author_files_written": false,
+  "function_results": {
+    "source": {
+      "pin": "aca843a789e4e279346b38c349f39ba24a06f3fd",
+      "working_bytes_match": true,
+      "volumes": [
+        {
+          "path": "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md",
+          "bytes": 386291,
+          "sha256": "b12ee8e95bb276fce600b453f83b969bd26cba49f227ff32440dc4d0eaea67d9"
+        },
+        {
+          "path": "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_I.md",
+          "bytes": 335037,
+          "sha256": "76e3a6dbb3b46133c8eb25fc9a849a78c541cbe96c16915f0e7fb0af0602fd5d"
+        },
+        {
+          "path": "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_II.md",
+          "bytes": 334755,
+          "sha256": "4e9179332ff11d57f4e23719f26aaf6868349a02f2848d253ec90ef6eaa36835"
+        }
+      ]
+    },
+    "constants": {
+      "explicit_gap": "9/167589800",
+      "used_gap": "1/20000000",
+      "physical_pair_optimizer_lower": "1296/6241",
+      "Cmin_upper": "6241/223942559",
+      "concrete_denominator": 100000000,
+      "concrete_integer_flow": [
+        [
+          11629676,
+          10787706,
+          10915964
+        ],
+        [
+          10915964,
+          11296476,
+          11120887
+        ],
+        [
+          10787706,
+          11249145,
+          11296476
+        ]
+      ],
+      "lower_margin_entries": "2/25"
+    },
+    "cost_certificate": {
+      "rigorous": true,
+      "method": "Arb periodic grid plus second derivative at minimum",
+      "precision_bits": 120,
+      "grid": 4096,
+      "costs": [
+        {
+          "delta": 0,
+          "lower": "[2.2265000000000000000000000000000000e-5 +/- 2.74e-41]",
+          "upper": "[2.2271000000000000000000000000000000e-5 +/- 2.71e-41]",
+          "second_derivative_upper": "[0.014081790123456790123456790123456790 +/- 1.31e-37]",
+          "grid_remainder": "[4.1419773631598293319926185728347356e-9 +/- 4.26e-44]",
+          "samples": 8192,
+          "diagnostic_smallest_grid_sample": [
+            2.2269335381326745e-05,
+            "[2.22693353813267462150061408134e-5 +/- 6.46e-35]",
+            1,
+            0
+          ]
+        },
+        {
+          "delta": 1,
+          "lower": "[2.2260000000000000000000000000000000e-5 +/- 3.54e-41]",
+          "upper": "[2.2272000000000000000000000000000000e-5 +/- 3.47e-41]",
+          "second_derivative_upper": "[0.028549382716049382716049382716049383 +/- 3.58e-37]",
+          "grid_remainder": "[8.3974335581870512484233910791717928e-9 +/- 8.24e-44]",
+          "samples": 4096,
+          "diagnostic_smallest_grid_sample": [
+            2.2269221247935015e-05,
+            "[2.22692212479350146561413661573e-5 +/- 4.09e-35]",
+            1,
+            0
+          ]
+        }
+      ],
+      "K": "[1.125629998358367919699918004497e-5 +/- 3.25e-36]",
+      "F_lower": "0.00003352",
+      "F_upper": "0.00003352731"
+    },
+    "tilted_transfer": {
+      "rigorous_uniform_rate_lower": "1/40000",
+      "rational_mean_deficit_lower": "106499999431/4221562500000000",
+      "rational_schur_rate_lower": "740096396017/29550937500000000",
+      "margin_above_claim": "1322958517/29550937500000000",
+      "row_column_error_upper": "1087963019/2812500000000",
+      "hyperbolic_factor_bounds_verified_with_Arb": true,
+      "diagnostic_actual_transfer_samples": 18,
+      "diagnostic_sample_min_rate": 2.6137356929772262e-05
+    },
+    "classical_comparison": {
+      "rigorous": true,
+      "whole_interval_upper": "1141/50000000",
+      "strict_gap_beyond_antecedent": ">1/500000",
+      "reason": "Collatz enclosures and concavity supporting slopes",
+      "three_actual_transfer_receipts": [
+        {
+          "s": "49/100",
+          "positive_trial": [
+            "[0.33333339256804025723772763102008 +/- 6.72e-33]",
+            "[0.33332683704161552295266811719829 +/- 3.58e-33]",
+            "[0.33333977039034421980960425178163 +/- 5.02e-33]"
+          ],
+          "collatz_ratios": [
+            "[0.9999777396612379083928888809712 +/- 4.31e-32]",
+            "[0.9999777396612379079956303678610 +/- 1.58e-32]",
+            "[0.9999777396612379079109427202892 +/- 4.75e-32]"
+          ]
+        },
+        {
+          "s": "1/2",
+          "positive_trial": [
+            "[0.33333339283588919848104710650606 +/- 2.29e-33]",
+            "[0.33332683410005435628775257817732 +/- 2.24e-33]",
+            "[0.33333977306405644523120031531662 +/- 1.58e-33]"
+          ],
+          "collatz_ratios": [
+            "[0.9999777309709856025561626424616 +/- 1.72e-32]",
+            "[0.9999777309709856021614542434941 +/- 1.15e-32]",
+            "[0.9999777309709856020746164589310 +/- 5.05e-32]"
+          ]
+        },
+        {
+          "s": "51/100",
+          "positive_trial": [
+            "[0.33333339305615358616258933681847 +/- 6.52e-33]",
+            "[0.33332683635798559645585778756474 +/- 6.60e-33]",
+            "[0.33333977058586081738155287561679 +/- 2.07e-33]"
+          ],
+          "collatz_ratios": [
+            "[0.9999777400960069597664098374609 +/- 3.01e-32]",
+            "[0.9999777400960069593748224061700 +/- 4.93e-32]",
+            "[0.9999777400960069592859325455239 +/- 2.18e-32]"
+          ]
+        }
+      ]
+    },
+    "parity": {
+      "cases": 216,
+      "naive_symmetrization_has_odd_counts": 108
+    },
+    "finite_fixture": {
+      "length": 8,
+      "root": 0,
+      "admissible_counts": 18,
+      "fibres": 15,
+      "exact_algebraic_phase_identities": 162,
+      "floating_full_resolvent_checks": 72,
+      "maximum_cap_violation": 0.0,
+      "source_nonreal_max": 4.235164736271502e-22,
+      "individual_count_source_nonreal_max": 6.413710111861569e-06,
+      "transfer_checks": [
+        {
+          "unmasked_error": 1.249000902703301e-16,
+          "global_even_character_error": 6.938893903907228e-18
+        },
+        {
+          "unmasked_error": 2.7755575615628914e-17,
+          "global_even_character_error": 1.1275702593849246e-17
+        }
+      ],
+      "finite_ridges_are_identity_diagnostics": true,
+      "original_low_band_at_fixture_not_claimed_nonempty": true
+    }
+  }
+}

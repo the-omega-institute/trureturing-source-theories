@@ -1,0 +1,11 @@
+**Corollary 120.4 (Closed physical sublinear-block upper bound).** On EACH specified sequence of actual positive true lengths with even $T\to\infty$ and $B=o(T)$, for the ORIGINAL good source of (118.6)/(119.9),
+
+$$
+ \sup_{t>0}G_T(t)=\sup_{t>0}Q_G(t)\le\exp[-T/40000+o(T)].
+ \tag{120.6}
+$$
+
+The remainder is uniform in the common ridge and all prescribed lengths and roots as a function of $T,B$; its $o(T)$ interpretation is on the specified sequence. No $B\log T=o(T)$, positive limiting block fractions or linear longest block is assumed.
+
+*Proof.* Retain ALL admissible $J<E$ counts, including types approaching $E$. From (120.4)–(120.5), $Q_<(t)\le(T+1)^{18}e^{\mathcal D(T,B)-\beta T}$. With exactly (119.9)'s $N=\sum_b\lfloor\ell_b/7\rfloor$, $c_\times,p_\times,\Delta,K_T,R_T$, the TOTAL-source decomposition $D_G=D_<+D_{\rm tail}-D_B$ and (119.10) give $Q_G(t)\le3(T+1)^{18}e^{\mathcal D(T,B)-\beta T}+3K_T+3R_T$ for every $t>0$. There is no additional endpoint factor on $R_T$. Now $\mathcal D(T,B)+18\log(T+1)=o(T)$, $\beta<E$ and $2\Delta/7>E$ by (119.12); hence (120.6). No commutation of a count projection with $P_G$ is needed. $\square$
+

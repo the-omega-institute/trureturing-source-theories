@@ -1,0 +1,31 @@
+**Theorem 120.3 (Uniform balanced-flow entropy rate).** For EVERY balanced flow, including boundary flows,
+
+$$
+ F(\tau)>\beta:=1/40000,\qquad \beta<E.
+ \tag{120.5}
+$$
+
+*Proof.* For any physical pair $Q,N$, orient the three pairs by the actual null orientation, and set $\alpha=1/250$, $z_0=1/500$, $c=\sqrt{\cosh\alpha}$, $f=c\cosh z_0$. Define $k_{\rm forward}=\alpha-\log\cosh\alpha$, $k_{\rm reverse}=-\alpha-\log\cosh\alpha$, $k_{\rm loop}=0$. Binary relative-entropy duality gives $K(\tau)\ge\sum\tau_{ij}k_{ij}$. For the literal positive matrix $M_{ij}=\sqrt{Q_{ij}N_{ij}}e^{-k_{ij}/2}$, take its positive LEFT Perron vector $l$ and column-stochastic Doob matrix $P_{ij}=M_{ij}l_i/(\rho(M)l_j)$. Balance cancels the logarithms of $l$, giving $(D_Q+D_N+K)/2\ge D_P-\log\rho(M)\ge-\log\rho(M)$. Choose physical minimizers of $I_0,I_1$; then $F\ge(I_0+I_1+K)/2\ge-\log\rho(M)$. The Doob law is only an entropy device; the physical stationary law stays $1/3$.
+
+Here is the uniform finite certificate for $\rho(M)$. Put $a=72/225$, $b_o=76/225$, $b_d=79/225$, $s_0=\sqrt3/450$, $H_{ij}=\sqrt{Q_{ij}N_{ij}}$, and $e=\mathbf1/\sqrt3$. The literal chart gives $R^2=5-4\cos(\theta-\phi)\in[1,9]$, diagonal square difference $3R^2/(2\cdot225^2)$ and off-diagonal square difference $(3R^2+9/2)/225^2$. Row and column sums of $H$ are at most one. Hellinger denominators and $H_{\rm forward}-H_{\rm reverse}\ge s_0\sqrt{a/b_o}$ imply
+
+$$
+ e^{\mathsf T}Me\le1-B_0,\quad
+ L_*=157/7204800,\quad
+ B_0=L_*+\frac1{500}\frac{433}{112500}\frac{973}{1000}
+           -2b_o\frac{600001}{10^{11}}
+      =\frac{106499999431}{4221562500000000}.
+$$
+
+The exact positive exponential series with a rational geometric tail proves $f-1<600001/10^{11}$, $c\sinh z_0<200001/10^8$, $c\sinh z_0\ge1/500$, $ce^{z_0}<1003/1000$; rational squares give $\sqrt3>433/250$, $\sqrt{18/19}>973/1000$. Each row AND column sum of $M$ differs from one by at most $(45/50625)/(8a)+2b_o(600001/10^{11})+(200001/10^8)(b_o-a)=1087963019/2812500000000<d_0:=1/2500$. Every entry exceeds $19/60$ and lies in $(5/16,17/48)$, so $\rho>19/20$ and $\|M-ee^{\mathsf T}\|_2\le\|M-ee^{\mathsf T}\|_F<1/16$.
+
+In the orthogonal splitting $\operatorname{span}(e)\oplus e^\perp$, write $M=\left(\begin{smallmatrix}a_0&b^{\mathsf T}\\d&K_0\end{smallmatrix}\right)$. Both $\|b\|,\|d\|\le d_0$ and $\|K_0\|\le1/16$. The Perron equation has nonzero $e$ component and gives the EXACT Schur relation $\rho=a_0+b^{\mathsf T}(\rho I-K_0)^{-1}d$. The Euclidean Neumann bound, valid also for NONNORMAL $K_0$, is $\|(\rho I-K_0)^{-1}\|<8/7$. Thus
+
+$$
+ \rho<1-\delta_*,\quad
+ \delta_*=B_0-\frac87d_0^2=\frac{740096396017}{29550937500000000},\quad
+ \delta_*-\beta=\frac{1322958517}{29550937500000000}>0.
+$$
+
+Consequently $-\log\rho>\delta_*>\beta$. This proof does not use the value, attainment or variational identity of $C_{\min}$, nor a Perron-to-Loewner inference for angular operators. Finally $\beta<2/49375\le E$. $\square$
+

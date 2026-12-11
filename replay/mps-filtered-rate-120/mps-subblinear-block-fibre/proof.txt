@@ -1,0 +1,104 @@
+Extending the physical undirected count-fibre entropy gain to closed B=o(T) supplies
+
+Candidate continuation of the sibling mps-balanced-filtered-rate/proof.txt.
+This note keeps the same three-state h=1 model, actual physical true
+block lengths and roots, and the one aggregate globally even mask.
+It assumes the original same-frame physical experiment in §§118–119.
+The assertion is sequence-uniform over actual lengths and roots at any
+fixed sublinear B(T). All asymptotic losses below are bounded in terms
+of B and T only.
+
+Section 2 of the one-block proof extends verbatim to any closed supply.
+At a fixed actual tuple z the alternative row for a count vector n is
+sqrt(3^(-B) N_z(n)) prod_e q_1,e(theta)^(n_e/2). For n in one fibre f
+with identical loop counts and unordered pair totals, alternative
+symmetry makes the angular function exactly common up to the scalar
+sqrt(N_z(n)/M_f), where M_f is the true total count multiplicity
+in that fibre for the same actual block lengths and roots. Thus its
+full Fourier vector, including central cuts and parity, satisfies the
+same leverage ratio and both-resolvent inequality (1)–(2).
+
+The new lower bound on M_f is purely combinatorial. Assume J(tau)<E
+as in the accepted balanced region. Then every entry tau_ij of
+tau=n/T is at least 2/25 by the one-block proof's Pinsker bound.
+It is balanced because each true block is closed.
+Form the same aggregate nearby symmetric count n'. Take d'=0 or 2 with the
+shared circulation difference modulo 4, put
+q_e=(n_ij+n_ji-d')/2, and add d' copies of the directed triangle
+to the base symmetric counts. Use the original diagonal loop totals.
+The added cycle has multiplicity d'. The total
+pair counts agree and n' is balanced, globally even, and differs
+from tau^s*T by at most one per off-diagonal entry.
+
+Write L=floor(sqrt(T/B)) and classify a true block as short when its
+length is below L. Fix each short block to consist only of self-loops
+at its exact root. This consumes S<=BL<=sqrt(TB)=o(T) loops. The
+other blocks have lengths l_b>=L, with T_L=T-S, and there is at least
+one such block for all large T. Subtract the short loops from aggregate
+diagonal counts to obtain G_i. They are each at least cT for all
+sufficiently large T for a fixed absolute c>0. Reserve the one
+aggregate d'-fold directed cycle for one selected long block, whose
+indicator is u_b. Its length charge is 3d'u_b.
+
+Allocate each of the three undirected pair budgets q_e between long
+blocks with integer allocations q_{b,e} within one of l_b q_e/T_L.
+This is done for each e by rounding all down and adding one to a
+sufficient number of entries with positive fractional remainder.
+Then the residual loop slots
+    R_b = l_b-2 sum_e q_{b,e}-3d'u_b
+are nonnegative. In fact R_b differs from (l_b/T_L)G by a bounded
+absolute constant, G=sum_i G_i, and so R_b is at least c' l_b for
+all sufficiently large T. Their sum is exactly G. Allocate integer
+loop counts G_{b,i} with row sums R_b and column sums G_i, with
+|G_{b,i}-R_b G_i/G|<1 or equal to zero when the latter is integral.
+For completeness, round down the fractional table R_b G_i/G and
+send the residual through the bipartite rows-to-columns graph of
+strictly fractional cells (edge capacities one). The fractional
+parts supply a flow of the required value and integrality of maximum
+flow supplies the integer rounding. Thus each loop count differs by
+O(1) from l_b G_i/T_L, uniformly. All the long block entries are
+positive and bounded below by c'' l_b for large T, for all three
+loop counts and all six oriented pair counts.
+
+This gives an admissible aggregate n' as a sum of block count matrices.
+Each long block matrix is balanced, strongly connected, and has its
+specified length. It admits many Euler words at its prescribed root.
+Apply the exact last-exit queue argument of the one-block proof
+within each long block. With tau_b its directed frequency matrix,
+the number of words is at least c0(l_b+1)^(-9) exp(l_b H(tau_b)),
+with c0>0 uniform, where H is conditional outgoing entropy. The
+short blocks each use the one fixed physical loop word. All resulting
+tuples have the same aggregate even count n', so all are retained
+by the original parity. No parity is imposed on an individual long
+block.
+
+Every long tau_b is within entrywise O(1/l_b+S/T+1/T) of tau^s.
+Indeed, to pass from n'/T to the long allocation target change
+only the O(S) consumed aggregate loops and the O(1) reserved
+triangle. Uniform lower entry bounds keep conditional entropy
+Lipschitz on that compact domain. Hence
+    sum_long l_b H(tau_b) = T H(tau^s)+O(B+S).
+The logarithmic prefactors cost at most
+    9 sum_long log(l_b+1)+O(B) <= 9 B log(1+T/B)+O(B)=o(T).
+This follows from concavity and also covers bounded B.
+Consequently
+   log M_f >= T H(tau^s) - O(sqrt(TB)+B log(1+T/B)),
+uniformly in the roots, lengths and balanced physical n. Together
+with the true multiblock queue count upper from §119, this gives
+  N_z(n)/M_f <= exp(-T K(tau)+O(sqrt(TB)+B log(1+T/B))).
+Here K=D(tau||tau^s), as in the one-block proof, because the two
+balanced flow distributions have identical outgoing margins.
+
+Multiply by the actual row factor 3^(-B) and use the proof's
+both-resolvent leverage inequality. There are at most (T+1)^9
+count vectors and 3^B closed endpoint tuples; the latter cancels
+the stationary factor, as in §119. Thus the balanced band exponent
+is at least inf max(I1,I0+K), with an o(T) loss uniform over all true
+closed segmented supplies with B=o(T). The one-block proof's
+literal transfer/entropy bound on balanced flows is a function of
+tau only and gives the same candidate constant 1/40000. With the
+already accepted count-tail and bad-pattern terms for B=o(T),
+this extends the one-block filtered upper rate to every such
+closed supply and the full exponential ridge. The original desired
+rate E remains unresolved. Independent critical review of this
+extension and of the one-block base is required before publication.

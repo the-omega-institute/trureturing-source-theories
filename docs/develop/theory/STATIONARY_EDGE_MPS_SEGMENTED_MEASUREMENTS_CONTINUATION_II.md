@@ -4804,3 +4804,146 @@ Credit for the filtered count reduction belongs to the supplied author; the earl
 The [small replay packet](../../../replay/mps-count-rate-119/README.txt) preserves the byte-exact [approved proof](../../../replay/mps-count-rate-119/author/proof.txt), [final audit](../../../replay/mps-count-rate-119/independent/final-audit.txt), earlier audit/checker/result and attributed balanced-count audit; its [manifest](../../../replay/mps-count-rate-119/manifest.json) records hashes and the three immutable source identities. The proof hash is `23715b3584ea9b6baa7d71e09605752dc53ecd57f323f18abd92aa23e590430f`. Run `python3 -B replay/mps-count-rate-119/run.py --output /new/output-directory` with Python's standard library. The unchanged earlier exact checker compares word and count Grams on supplies $(8)$ and $(4,4)$, retaining 18 and 16 even count classes, 35 globally even tuples with odd true-block parities and six nonreal source entries in the latter. It also checks reversal, the negative-first Fourier convention, queue recovery and 100 scalar leverage cases. The adapter compares its exact fields with the preserved receipt and separately checks the all-ridge weight, including $t<p$, and the rational margin (119.12). These are finite identity/scalar checks, with the entropy calculation and one diagnostic logarithm using machine floats; they establish no growing-clock filtered energy bound.
 
 ## 追加锚（本行以下为增补区）
+
+## 120. A uniform filtered upper rate for closed sublinear-block supplies
+
+This `repo-derived` continuation of §§118–119 combines the independently approved *An exact undirected-fibre leverage improvement for the actual MPS* and *Extending the physical undirected count-fibre entropy gain to closed B=o(T) supplies*. Theory base `432baf5b31db3e2966de0128c4427d8cc401b53a` is immutable; all three MPS volumes there match the base audit's `aca843a789e4e279346b38c349f39ba24a06f3fd` and extension audit's `108d29641ac1d238cd89029acfcb62ea00e6d085` source bytes. The extension audit approves its transfer conditional on a pointwise balanced-flow certificate; the separately approving base audit supplies that certificate. Their combination proves the upper rate below. Earlier bytes and historical scope statements remain intact.
+
+### 120.1. The same real physical experiment and both true cuts
+
+Keep the original REAL ordered orthonormal frame $W=(u_1,u_2)$ of $\mathbf1^\perp\subset\mathbb R^3$, both orientations, $P=\mathbf1\mathbf1^{\mathsf T}/3$, $Q=I-P$, and $M(W,\delta)=P+Q/75+(u_1u_2^{\mathsf T}+\delta u_2u_1^{\mathsf T})/75$. Fix $h=1$. The doubled-angle chart is exactly
+
+$$
+ q_{\delta,\sigma,ij}(\theta)=\frac{74+3\mathbf1_{i=j}}{225}
+ +\frac{\sigma(1-\delta)\sin(2\pi(i-j)/3)}{225}
+ +\frac{(1+\delta)\cos(\theta+2\pi(i+j)/3)}{225},\qquad j\longrightarrow i.
+ \tag{120.1}
+$$
+
+For even $T$, prescribe positive TRUE block lengths $\ell_b$ summing to $T$, and unnormalized CLOSED tuples $z=((v_b,v_b))_{b=1}^B$. Each hypothesis uses ONE common frame throughout all blocks; the two frames have independent probability Haar priors. Keep null masses $1/2,1/2$, merged alternative mass one, and the ONE globally even aggregate directed-count mask. There is no per-block parity reset or frame resampling. The actual row function is $3^{-B/2}\sqrt{N_z(n)}\prod_e q_e(\theta)^{n_e/2}$, with the null orientation average. Retain Definition 94.1's $d=T/2$, four distinct extreme deletions, empty low-degree convention and labels $K_0=\{|k|\le\lceil T/18000\rceil\}\cap[-d+2,d-2]$, $K_1=\{|l|\le\lceil T/9000\rceil\}\cap[-d+2,d-2]$. Fourier extraction keeps its negative first and positive second index and all complex phases.
+
+With the ORIGINAL central syntheses $Z=(X_++RX_+)/2,Y$, use $`A=Z^*Z`$, $`C=Y^*Y`$, $`u_n=Z^*e_{z,n}`$, $`v_n=Y^*e_{z,n}`$, $a_n=\|u_n\|^2$, $b_n=\|v_n\|^2$, and precisely
+
+$$
+ \begin{gathered}
+ E=E_{\rm pair}(1),\quad 2/49375\le E\le158/3110321,\quad p=e^{-ET},\quad u=T^{-3/2},\\
+ L_0=\mathbf1_{(p,u)}(A),\quad L_1=\mathbf1_{(p,u)}(C),\qquad
+ W_{z,t}(S)=t\|(A+tI)^{-1/2}S(C+tI)^{-1/2}\|_F^2.
+ \end{gathered}\tag{120.2}
+$$
+
+Both spectral intervals are OPEN at both ends, in their actual class eigenbases. All ridges below are arbitrary $t>0$, including $t<p$ and $t=e^{-sT}$ for every $0\le s\le E$. Let $H,I_0,I_1,J=\max(I_0,I_1)$ be exactly (119.6), on balanced flows $\mathcal F$. Put $\tau^s=(\tau+\tau^{\mathsf T})/2$, $K(\tau)=D(\tau\Vert\tau^s)=H(\tau^s)-H(\tau)$, and $F(\tau)=\max\{I_1(\tau),I_0(\tau)+K(\tau)\}$.
+
+**Lemma 120.1 (Exact physical fibre leverage).** At any actual closed tuple and any $t>0$, partition admissible globally even counts into fibres by the three loops and three unordered off-diagonal totals. For $M_f=\sum_{m\in f}N_z(m)$ and $r_n=N_z(n)/M_f$, the actual rank-one source satisfies
+
+$$
+ W_{z,t}(L_0u_nv_n^*L_1)\le\min\{b_n,a_nr_n\}.
+ \tag{120.3}
+$$
+
+*Proof.* Pointwise symmetry $q_{1,ij}(\theta)=q_{1,ji}(\theta)$ at the SAME angle makes the entire alternative row function in a fibre proportional to $\sqrt{N_z(n)}$. For the orthonormal physical vectors $g_f=\sum_{n\in f}\sqrt{r_n}e_{z,n}$, original Fourier extraction therefore gives $`v_n=\sqrt{r_n}w_f`$, $`w_f=Y^*g_f`$, and $`C=\sum_fw_fw_f^*\succeq w_fw_f^*`$. Also $`A\succeq u_nu_n^*`$. Conjugation by the TWO respective inverse square roots yields $`u_n^*(A+tI)^{-1}u_n\le\min(1,a_n/t)`$ and $`v_n^*(C+tI)^{-1}v_n\le\min(r_n,b_n/t)`$. Their product times $t$ is at most both $b_n$ and $a_nr_n$. Each true cut commutes with its own resolvent and contracts its factor. This proves (120.3) with full phase; it uses neither an extra measurement nor positivity of a cut angular kernel. $\square$
+
+### 120.2. Uniform segmented multiplicities
+
+**Theorem 120.2 (Quantitative transfer on the retained band).** Suppose $L=\lfloor\sqrt{T/B}\rfloor\ge650$. For every true length partition, every closed tuple and every retained count $J(n/T)<E$,
+
+$$
+ \begin{gathered}
+ \mathcal D(T,B)=38\sqrt{TB}+(228+\log2500)B+9B\log(1+T/B)+36,\\
+ \frac{N_z(n)}{M_f}\le e^{-TK(n/T)+\mathcal D(T,B)},\\
+ W_{z,t}(L_0D_SL_1)\le (T+1)^{18}3^{-B}
+       e^{\mathcal D(T,B)-T\inf_{n\in S}F(n/T)}\qquad(t>0)
+ \end{gathered}\tag{120.4}
+$$
+
+for any nonempty retained set $S$ in that sector, where $`D_S=\sum_{n\in S}u_nv_n^*`$. Empty sets have zero energy. Summing these squared sector energies over all $3^B$ closed tuples cancels $3^{-B}$ exactly.
+
+*Proof.* Pinsker and $I_1\le J<E<1/18000$ give $r=\|\tau-\tau_jN_{ij}\|_1<1/90$ for a physical alternative $N$, all of whose entries are at least $8/25$. Balance implies $\tau_j\ge8/25-r$, hence $\tau_{ij}\ge(8/25)(8/25-1/90)-1/90=329/3750>2/25$. The differences $d=n_{10}-n_{01}=n_{21}-n_{12}=n_{02}-n_{20}$ coincide and are even. Every pair total $s_e$ is congruent to $d$ modulo four. Choose $d'\in\{0,2\}$ with that residue, put $q_e=(s_e-d')/2$ in both directions, and add $d'$ copies of the directed triangle. With original loops this gives an aggregate count $n'$ in the same EVEN fibre and margins, within one of $T\tau^s$ in each off-diagonal entry. This also handles negative $d$.
+
+Call blocks of length below $L$ short and give each the single loop word at its EXACT root. Their total length $S_0\le\sqrt{TB}$ is consumed from the loops. Put $T_L=T-S_0$, $G_i=n_{ii}-$ consumed loops at $i$, $G=\sum_iG_i$. Then $G_i\ge T/25$, $G\ge T/5$, and at least one long block exists. Allocate each $q_e$ to long blocks by floors plus unit increments in fractional cells, obtaining $|q_{be}-\ell_bq_e/T_L|<1$. Reserve the $d'$-fold triangle for any one long block with indicator $u_b$. Its residual loop slots $R_b=\ell_b-2\sum_eq_{be}-3d'u_b$ obey
+
+$$
+ R_b-\ell_bG/T_L=3d'(\ell_b/T_L-u_b)-2\sum_e(q_{be}-\ell_bq_e/T_L),\qquad
+ |R_b-\ell_bG/T_L|\le12.
+$$
+
+Round the fractional loop table $R_bG_i/G$ with EXACT row sums $R_b$ and column sums $G_i$: floor its entries, then saturate the integral deficits by an integral bipartite flow on strictly fractional cells with unit capacities. The fractional parts supply a feasible flow, proving existence. Each rounded cell differs by less than one (integral cells stay fixed), hence $|G_{bi}-\ell_bG_i/T_L|\le13$. All nine long-block counts are at least $\ell_b/50$ when $\ell_b\ge650$. They are balanced, have exact prescribed lengths, sum with the short words to $n'$, and admit Euler words at EVERY prescribed root. Individual block counts may be odd; only the aggregate parity is restricted.
+
+For a long block, reserve the last exit to its root at each other vertex. At least $1/2500$ of outgoing multiset queues satisfy this. The queue walk exhausts all edges: it can stop only at the root, and any leftover queue elsewhere would still contain its last edge into the exhausted root, contradicting residual balance. Distinct queues recover distinct rooted words. The multinomial type bound therefore gives $N_{v_b}(m_b)\ge(1/2500)(\ell_b+1)^{-9}e^{\ell_bH(m_b/\ell_b)}$. With $\sigma=\tau^s$, the allocation above gives $\sum_{\rm long}\|m_b-\ell_b\sigma\|_1\le57B+9(S_0+1)$. On the connecting segments, entries are at least $1/50$, so the conditional entropy gradient lies in $[0,\log50]\subset[0,4]$. Together with $H(\sigma)\le\log3$, this yields $\sum_{\rm long}\ell_bH(m_b/\ell_b)\ge TH(\sigma)-228B-38S_0-36$. Concavity gives $\sum_{\rm long}\log(\ell_b+1)\le B\log(1+T/B)$.
+
+Multiplying the actual block word counts proves $\log M_f\ge TH(\tau^s)-\mathcal D(T,B)$. The aggregate queue injection of §119 gives $N_z(n)\le e^{TH(\tau)}$, proving the ratio bound. Insert (119.7) into (120.3), and use triangle inequality and Cauchy–Schwarz over at most $(T+1)^9$ counts to obtain (120.4). Endpoint energies sum as squared direct-sum norms. The allocation counts physical words under the SAME common angle; it does not optimize or integrate a separate frame per block. $\square$
+
+### 120.3. A pointwise certificate independent of the raw barrier
+
+**Theorem 120.3 (Uniform balanced-flow entropy rate).** For EVERY balanced flow, including boundary flows,
+
+$$
+ F(\tau)>\beta:=1/40000,\qquad \beta<E.
+ \tag{120.5}
+$$
+
+*Proof.* For any physical pair $Q,N$, orient the three pairs by the actual null orientation, and set $\alpha=1/250$, $z_0=1/500$, $c=\sqrt{\cosh\alpha}$, $f=c\cosh z_0$. Define $k_{\rm forward}=\alpha-\log\cosh\alpha$, $k_{\rm reverse}=-\alpha-\log\cosh\alpha$, $k_{\rm loop}=0$. Binary relative-entropy duality gives $K(\tau)\ge\sum\tau_{ij}k_{ij}$. For the literal positive matrix $M_{ij}=\sqrt{Q_{ij}N_{ij}}e^{-k_{ij}/2}$, take its positive LEFT Perron vector $l$ and column-stochastic Doob matrix $P_{ij}=M_{ij}l_i/(\rho(M)l_j)$. Balance cancels the logarithms of $l$, giving $(D_Q+D_N+K)/2\ge D_P-\log\rho(M)\ge-\log\rho(M)$. Choose physical minimizers of $I_0,I_1$; then $F\ge(I_0+I_1+K)/2\ge-\log\rho(M)$. The Doob law is only an entropy device; the physical stationary law stays $1/3$.
+
+Here is the uniform finite certificate for $\rho(M)$. Put $a=72/225$, $b_o=76/225$, $b_d=79/225$, $s_0=\sqrt3/450$, $H_{ij}=\sqrt{Q_{ij}N_{ij}}$, and $e=\mathbf1/\sqrt3$. The literal chart gives $R^2=5-4\cos(\theta-\phi)\in[1,9]$, diagonal square difference $3R^2/(2\cdot225^2)$ and off-diagonal square difference $(3R^2+9/2)/225^2$. Row and column sums of $H$ are at most one. Hellinger denominators and $H_{\rm forward}-H_{\rm reverse}\ge s_0\sqrt{a/b_o}$ imply
+
+$$
+ e^{\mathsf T}Me\le1-B_0,\quad
+ L_*=157/7204800,\quad
+ B_0=L_*+\frac1{500}\frac{433}{112500}\frac{973}{1000}
+           -2b_o\frac{600001}{10^{11}}
+      =\frac{106499999431}{4221562500000000}.
+$$
+
+The exact positive exponential series with a rational geometric tail proves $f-1<600001/10^{11}$, $c\sinh z_0<200001/10^8$, $c\sinh z_0\ge1/500$, $ce^{z_0}<1003/1000$; rational squares give $\sqrt3>433/250$, $\sqrt{18/19}>973/1000$. Each row AND column sum of $M$ differs from one by at most $(45/50625)/(8a)+2b_o(600001/10^{11})+(200001/10^8)(b_o-a)=1087963019/2812500000000<d_0:=1/2500$. Every entry exceeds $19/60$ and lies in $(5/16,17/48)$, so $\rho>19/20$ and $\|M-ee^{\mathsf T}\|_2\le\|M-ee^{\mathsf T}\|_F<1/16$.
+
+In the orthogonal splitting $\operatorname{span}(e)\oplus e^\perp$, write $M=\left(\begin{smallmatrix}a_0&b^{\mathsf T}\\d&K_0\end{smallmatrix}\right)$. Both $\|b\|,\|d\|\le d_0$ and $\|K_0\|\le1/16$. The Perron equation has nonzero $e$ component and gives the EXACT Schur relation $\rho=a_0+b^{\mathsf T}(\rho I-K_0)^{-1}d$. The Euclidean Neumann bound, valid also for NONNORMAL $K_0$, is $\|(\rho I-K_0)^{-1}\|<8/7$. Thus
+
+$$
+ \rho<1-\delta_*,\quad
+ \delta_*=B_0-\frac87d_0^2=\frac{740096396017}{29550937500000000},\quad
+ \delta_*-\beta=\frac{1322958517}{29550937500000000}>0.
+$$
+
+Consequently $-\log\rho>\delta_*>\beta$. This proof does not use the value, attainment or variational identity of $C_{\min}$, nor a Perron-to-Loewner inference for angular operators. Finally $\beta<2/49375\le E$. $\square$
+
+**Corollary 120.4 (Closed physical sublinear-block upper bound).** On EACH specified sequence of actual positive true lengths with even $T\to\infty$ and $B=o(T)$, for the ORIGINAL good source of (118.6)/(119.9),
+
+$$
+ \sup_{t>0}G_T(t)=\sup_{t>0}Q_G(t)\le\exp[-T/40000+o(T)].
+ \tag{120.6}
+$$
+
+The remainder is uniform in the common ridge and all prescribed lengths and roots as a function of $T,B$; its $o(T)$ interpretation is on the specified sequence. No $B\log T=o(T)$, positive limiting block fractions or linear longest block is assumed.
+
+*Proof.* Retain ALL admissible $J<E$ counts, including types approaching $E$. From (120.4)–(120.5), $Q_<(t)\le(T+1)^{18}e^{\mathcal D(T,B)-\beta T}$. With exactly (119.9)'s $N=\sum_b\lfloor\ell_b/7\rfloor$, $c_\times,p_\times,\Delta,K_T,R_T$, the TOTAL-source decomposition $D_G=D_<+D_{\rm tail}-D_B$ and (119.10) give $Q_G(t)\le3(T+1)^{18}e^{\mathcal D(T,B)-\beta T}+3K_T+3R_T$ for every $t>0$. There is no additional endpoint factor on $R_T$. Now $\mathcal D(T,B)+18\log(T+1)=o(T)$, $\beta<E$ and $2\Delta/7>E$ by (119.12); hence (120.6). No commutation of a count projection with $P_G$ is needed. $\square$
+
+### 120.4. A one-block ray and the independent raw antecedent
+
+**Proposition 120.5 (Explicit physical count ray).** Let
+
+$$
+ A_0=\begin{pmatrix}11629676&10787706&10915964\\10915964&11296476&11120887\\10787706&11249145&11296476\end{pmatrix},\quad
+ n=2mA_0,\quad T=200000000m\quad(m\ge1).
+$$
+
+These are strictly positive, balanced, globally even one-block counts at every prescribed closed root. Their constant law $\tau=A_0/10^8$ has certified bounds $0.000022265<I_0<0.000022271$, $0.000022260<I_1<0.000022272$, $0.00001125629<K<0.00001125631$, and $0.00003352<F<0.00003352731$. In particular $J<E$, and, for every $m$ and root,
+
+$$
+ \sup_{t>0}W_{v,t}(L_0u_nv_n^*L_1)
+ \le\frac{1000e^{24}}3(T+1)^9e^{-0.00003352T}.
+ \tag{120.7}
+$$
+
+*Proof.* Exact integer sums verify total mass and balance; complete support gives an Euler word at every root. The base proof's parity-preserving rounded count has all entries at least $7T/100$. Its last-exit queue lower bound gives $N_v(n)/M_f\le1000e^{24}(T+1)^9e^{-TK}$. Insert (119.7) into (120.3). For the stated angular intervals the independent audit uses 160-bit Arb on an 8192-point periodic grid for BOTH null branches and the alternative: at a true minimum the derivative vanishes, and the nearest-grid remainder is bounded by $(r+r^2)\pi^2/(2\cdot8192^2)$, $r=(1+\delta)/72$. This encloses global minima, rather than assuming an optimizer or a sampled minimum is exact. Arb also encloses $K$. These enclosures imply the displayed $F$ interval and (120.7). $\square$
+
+The ATTAINED raw Chernoff barrier is the credited antecedent of §§24,53–54,63–64 and §119.4: $\min_{\tau\in\mathcal F}J(\tau)=C_{\min}$, $E/2\le C_{\min}<E$, with actual one-block globally even raw count rays. Its attainment is not newly claimed here. Separately, at the attainable physical frame pair $\theta=\phi=0$, $\sigma=+$, Arb Collatz bounds give $0.000022259<g(s)<0.000022270$ for $g(s)=-\log\rho(Q^sN^{1-s})$ at $s=.49,.50,.51$. Concavity bounds the supporting slope at $.50$ in $[-.0000011,.0000011]$, hence the ENTIRE Chernoff interval gives $C_{\min}<1141/50000000=.000022820$. Thus $\beta-C_{\min}>1/500000$. This comparison is additional to, and not an input to, (120.3)–(120.6). Raw row overlap supplies no lower bound on the actual filtered source; a rank-one source has squared norm $a_nb_n$, and a count summand is not the coherent aggregate.
+
+### 120.5. Evidence, attribution and exact remaining scope
+
+The compact [replay packet](../../../replay/mps-filtered-rate-120/README.txt) preserves BOTH author proofs, BOTH independent audits, their checkers and receipts byte-for-byte; its [manifest](../../../replay/mps-filtered-rate-120/manifest.json) records hashes, roles and immutable source identities. Base proof SHA-256 is `aa6aa9c00ad5a240ebcb70ee13a2aa9ae8daaf42070750288c011974c31868de`; extension proof SHA-256 is `db8a793a4f844aa5872d230d1b78456a420d4c9f44db489a4f2fa002f5afebf8`. Run `python3 -B replay/mps-filtered-rate-120/run.py --output /new/output-directory`. The adapter changes only source/path routing and output destinations in memory, preserving original mathematical checker bytes and historical pins. The base audit independently approves its pointwise certificate, ray and one-block result; the extension audit independently approves the segmented transfer and explicitly leaves the numerical certificate to that base review. This preparation is their editorial combination, using `theory-volume-template` and `codex-theory-ingest`, with no extra scientific-review seat. Historical model versions are not established; original attribution and licenses are retained.
+
+EXACT finite evidence: the base audit uses algebraic full-phase coefficients and BOTH full inverse matrices at $T=8$, all roots (486 coefficient identities, 162 leverage checks); its rational-series constants and Laurent chart identities are exact. The extension audit supplies 65 exact allocation cases, four extra transportation fixtures, 15 physical cases at $T=10$, 597 exact two-resolvent checks, and nine rooted last-exit counts. These finite checks establish consistency only; at these small clocks the original low bands are empty. The all-ridge, all-length and true-cut conclusions are analytic proofs above. Rigorous interval certificates comprise the global angular grid WITH derivative remainder and positive-vector Collatz bounds WITH concavity over the whole Chernoff interval. The author's NumPy resolvent tests, floating matrix-power/character reconstruction, 18 sampled tilted radii and reported floating grid minima are separately labelled DIAGNOSTICS, not exact inverse or asymptotic certificates. This resolves the base audit's nonblocking wording comment without changing its preserved proof bytes.
+
+Requests [#1241](https://github.com/the-omega-institute/trureturing-requests/issues/1241), including its §118–119 supplements, is the existing formalization destination. The exact new ordinary-proof targets are Lemma 120.1, Theorems 120.2–120.3, Corollary 120.4 and Proposition 120.5 with the hypotheses and quantifiers above. Their future atom IDs must be obtained from scoped native ingestion and source-context readback, not invented here. First reuse existing main-repository material; then prove only missing targets. The original request and the rate-$E$ target remain OPEN. No matching lower rate, exact limiting exponent, slower physical counterexample, nonempty low-band asymptotic, ordered open endpoints, other masks or contrasts, arbitrary-prior energy extension, unrestricted W5/(111.23), native minimax exponent or (61.5) is proved. This preparation performs no repository write, worktree, ingestion, Lean/kernel verification, external post, Pro call or delegation. The owner decides publication and official acceptance remains separate.
+
+## 追加锚（本行以下为增补区）

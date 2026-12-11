@@ -1,0 +1,19 @@
+**Proposition 120.5 (Explicit physical count ray).** Let
+
+$$
+ A_0=\begin{pmatrix}11629676&10787706&10915964\\10915964&11296476&11120887\\10787706&11249145&11296476\end{pmatrix},\quad
+ n=2mA_0,\quad T=200000000m\quad(m\ge1).
+$$
+
+These are strictly positive, balanced, globally even one-block counts at every prescribed closed root. Their constant law $\tau=A_0/10^8$ has certified bounds $0.000022265<I_0<0.000022271$, $0.000022260<I_1<0.000022272$, $0.00001125629<K<0.00001125631$, and $0.00003352<F<0.00003352731$. In particular $J<E$, and, for every $m$ and root,
+
+$$
+ \sup_{t>0}W_{v,t}(L_0u_nv_n^*L_1)
+ \le\frac{1000e^{24}}3(T+1)^9e^{-0.00003352T}.
+ \tag{120.7}
+$$
+
+*Proof.* Exact integer sums verify total mass and balance; complete support gives an Euler word at every root. The base proof's parity-preserving rounded count has all entries at least $7T/100$. Its last-exit queue lower bound gives $N_v(n)/M_f\le1000e^{24}(T+1)^9e^{-TK}$. Insert (119.7) into (120.3). For the stated angular intervals the independent audit uses 160-bit Arb on an 8192-point periodic grid for BOTH null branches and the alternative: at a true minimum the derivative vanishes, and the nearest-grid remainder is bounded by $(r+r^2)\pi^2/(2\cdot8192^2)$, $r=(1+\delta)/72$. This encloses global minima, rather than assuming an optimizer or a sampled minimum is exact. Arb also encloses $K$. These enclosures imply the displayed $F$ interval and (120.7). $\square$
+
+The ATTAINED raw Chernoff barrier is the credited antecedent of §§24,53–54,63–64 and §119.4: $\min_{\tau\in\mathcal F}J(\tau)=C_{\min}$, $E/2\le C_{\min}<E$, with actual one-block globally even raw count rays. Its attainment is not newly claimed here. Separately, at the attainable physical frame pair $\theta=\phi=0$, $\sigma=+$, Arb Collatz bounds give $0.000022259<g(s)<0.000022270$ for $g(s)=-\log\rho(Q^sN^{1-s})$ at $s=.49,.50,.51$. Concavity bounds the supporting slope at $.50$ in $[-.0000011,.0000011]$, hence the ENTIRE Chernoff interval gives $C_{\min}<1141/50000000=.000022820$. Thus $\beta-C_{\min}>1/500000$. This comparison is additional to, and not an input to, (120.3)–(120.6). Raw row overlap supplies no lower bound on the actual filtered source; a rank-one source has squared norm $a_nb_n$, and a count summand is not the coherent aggregate.
+
