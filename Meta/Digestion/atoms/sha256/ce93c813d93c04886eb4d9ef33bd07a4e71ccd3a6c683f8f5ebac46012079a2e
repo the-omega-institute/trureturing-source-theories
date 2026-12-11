@@ -1,0 +1,4 @@
+## 107. Finite-critical error laws for rotated Schur readouts
+
+This addition is based on immutable Theory revision `307658b0a57b45aeb397a3619837766bea533645`. It renders the [completed author proof](../../../replay/jacobi-107/proof.txt) and the separately derived [approving audit](../../../replay/jacobi-107/audit.txt). At every fixed finite rotation parameter and positive finite critical scale it evaluates the optimum over **all randomized classical postprocessings of that specified PVM**, with the full physical continuum and every original separate cost. A sufficiently small fixed negative rotation strictly improves on the optimum over all null-axis postprocessings. The result supplies attainable effects for unrestricted testing; the unrestricted optimum remains outstanding. All prior bytes, including §106, retain their original attribution and scope.
+

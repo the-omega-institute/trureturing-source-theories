@@ -704,3 +704,247 @@ These ordinary mathematical proofs and finite replays do not constitute Lean/ker
 All parameters are fixed before the copy limit. No exchanged $m,C$ limits, growing depth/width, independently refitted recovery map, unique unrestricted label or worldwide priority claim is supplied. §105 and its correction retain their exact prior bytes and scope; §106 adds the fixed-measurement result and makes the finer centering requirement explicit.
 
 ## 追加锚（本行以下为增补区）
+
+## 107. Finite-critical error laws for rotated Schur readouts
+
+This addition is based on immutable Theory revision `307658b0a57b45aeb397a3619837766bea533645`. It renders the [completed author proof](../../../replay/jacobi-107/proof.txt) and the separately derived [approving audit](../../../replay/jacobi-107/audit.txt). At every fixed finite rotation parameter and positive finite critical scale it evaluates the optimum over **all randomized classical postprocessings of that specified PVM**, with the full physical continuum and every original separate cost. A sufficiently small fixed negative rotation strictly improves on the optimum over all null-axis postprocessings. The result supplies attainable effects for unrestricted testing; the unrestricted optimum remains outstanding. All prior bytes, including §106, retain their original attribution and scope.
+
+### 107.1. Fixed faithful experiment, exact roots and actual costs
+
+Retain the entire physical chart of §106.1, preceding-volume Proposition 2.1 and Continuation I (103.1)–(103.4), including all original smallness, faithful-interior and positive-bond restrictions. There is one connected zero-onsite Jacobi half-line reference $H_0$, at inverse temperature one, with hopping $t_{\rm ref}>0$ except $0<s_{\rm ref}<t_{\rm ref}$ on bond $(4,5)$. The retained inclusion $E$ starts at site $2$ and $O$ observes sites $1,2$. Every preparation uses the same analytic inverse branch on the four onsite and first-two-bond coordinates of the ordinary Gaussian Petz experiment
+
+$$
+\begin{gathered}
+D_0=f_0(H_0),\quad B_0=E^*D_0E,\quad A_0=g_0(D_0)E g_0(B_0)^{-1},\\
+C_W=f_0(H_0+W),\quad R_W=D_0+A_0(E^*C_WE-B_0)A_0^*,\\
+\mathcal F(W)=(O^*C_WO,O^*R_WO),\qquad
+f_0(x)=(1+e^x)^{-1},\quad g_0(x)=\sqrt{x(1-x)}.
+\end{gathered}\tag{107.1}
+$$
+
+Work inside the same compact faithful interior subchart. The reference, interaction, temperature, retention, observation and recovery map are fixed; none is refitted to a label. The analytic physical realization is inherited, without asserting a numerically certified inverse radius. Orbital diagonal notation retains the spatial correlations and positive preparation bonds.
+
+With natural logarithms and $(H,L)$ orbital order, use the parameters of (106.2):
+
+$$
+\begin{gathered}
+V=p(1-p),\quad \alpha=p^2,\quad\beta=(1-p)^2,\quad
+\delta=\beta-\alpha=1-2p>0,\quad\xi=\log(\beta/\alpha),\\
+\theta=\log[p/(1-p)],\quad \rho=\operatorname{diag}(V,\beta,\alpha,V),\\
+I_1(t)=\log(1-p+pe^t)-pt,\quad I_2(t)=\log[1+2V(\cosh t-1)],\\
+I_1(a)=I_2(b)=I>0,\quad0<a<\xi,\quad b>0,\quad g_1=\xi-a,\quad g_2=\xi.
+\end{gathered}\tag{107.2}
+$$
+
+Fix admissible finite $C>2,D>0$, put $S=C+D$, $s_1(c)=c,s_2(c)=c-1$, and retain **every** $c\in[C,S]$. Assume $h_m\to0$ and $\lambda_m=\sqrt m h_m^2\to\lambda\in(0,\infty)$. For all sufficiently large $m$, take the nearby exact roots, uniformly in $c$,
+
+$$
+\begin{gathered}
+I_1(t_1)+\delta(\xi-t_1)\sin^2(ch_m)=I,\qquad
+I_2(t_2)+\delta\xi\sin^2((c-1)h_m)=I,\\
+q_1(t)=(1-p,\ell(\theta+t)),\quad q_2(t)=(\ell(-\theta+t),\ell(\theta+t)),\quad\ell(x)=(1+e^{-x})^{-1},\\
+L_{j,c,m}=\operatorname{Rot}(-s_j(c)h_m)\operatorname{diag}q_j(t_j)
+\operatorname{Rot}(-s_j(c)h_m)^{\mathsf T},\\
+W_{j,c,m}=\mathcal F^{-1}(\operatorname{diag}(1-p,p),L_{j,c,m}),\quad
+\tau_{j,c,m}=\operatorname{Dens}(L_{j,c,m}),\\
+\operatorname{Dens}(L)=\det(I-L)\oplus[L-\det(L)I_2]\oplus\det L.
+\end{gathered}\tag{107.3}
+$$
+
+Thus every full-density entropy $D(\rho\Vert\tau_{j,c,m})$ is **exactly** $I$. The implicit-function theorem gives $t_1=a+O(h_m^2)$ and $t_2=b+O(h_m^2)$ uniformly. The complete ordered eigenmass vectors, with $g_1(t)=\xi-t,g_2(t)=\xi$, are
+
+$$
+\begin{gathered}
+Q_1^{\rm eig}(t)=(V,\beta,\alpha e^t,Ve^t)/Z_1(t),\quad Z_1(t)=1-p+pe^t,\\
+Q_2^{\rm eig}(t)=(Ve^{-t},\beta,\alpha,Ve^t)/Z_2(t),\quad Z_2(t)=1+2V(\cosh t-1),\\
+Q_j^{\rm eig}=(u_j,B_j,A_j,w_j),\quad B_j>A_j>0,\quad B_jA_j=u_jw_j.
+\end{gathered}\tag{107.4}
+$$
+
+Use **one** physical cut $N_m$ for the reference and every preparation, delete $(N_m,N_m+1)$ and recompute (107.1) with the cut reference and retained compression. The actual states obey exactly the inherited estimates (106.4): $e^{-KB_m}\tau_{j,c,m}\preceq\widehat\tau_{j,c,m}\preceq e^{KB_m}\tau_{j,c,m}$ and $\eta_m:=\sup_{j,c}D_{\rm tr}(\widehat\rho_{j,c,m}^{\otimes m},\rho^{\otimes m})\le K\sqrt mB_m=o(1)$, with $B_m=o(m^{-1/2})$. The sufficient logarithmic cut in §106.1 still applies. Actual cut nulls may differ; $mB_m\to0$ is unnecessary. Here $B_m=o(|h_m|)$, preserving the inherited leading nonzero commutators. No vacuum or double sector is removed.
+
+For fixed finite $q\in\mathbb R$, use the particle-pattern/Schur/number PVM of Continuation I §92.4, now with number axis at angle $-qh_m$ as in Theorem 103.2. Write its physical projections as $\Pi^{(q)}_{m,y}$ and allow every $T_m(t)=\sum_y t(y)\Pi^{(q)}_{m,y}$ with $0\le t(y)\le1$. Define $\pi_{q,m}(R_1,R_2)$ as the infimum of $\sup_{j,c}\operatorname{Tr}\widehat\rho_{j,c,m}^{\otimes m}(I-T_m)$ subject to $\operatorname{Tr}\widehat\tau_{j,c,m}^{\otimes m}T_m\le e^{-R_j}$ for **each** $j,c$. One original label is used for the whole $m$-copy row. Costs are never summed over labels or imposed on powers of a one-copy mixture. Set $R_j=mI+\sqrt m x_j$ for fixed finite real $x_1,x_2$.
+
+Retain the loss already introduced in Continuation I (103.8), with continuous endpoint conventions:
+
+$$
+\begin{gathered}
+K_g=1-e^{-g},\quad Z_g=e^g+e^{-g}-2,\quad H(t)=-t\log t-(1-t)\log(1-t),\\
+\Phi(A,z)=\max_{0\le x\le A}\{x(1+\log(z/x))+AH(x/A)\},\quad\Phi(0,z)=\Phi(A,0)=0,\\
+\ell_g(q;s)=g(s^2-q^2)-K_g(s-q)^2+\Phi(q^2,Z_g(s-q)^2),\\
+H_j(q)=\max_{c\in[C,S]}\ell_{g_j}(q;s_j(c)).
+\end{gathered}\tag{107.5}
+$$
+
+Here $H_j(q)$ denotes a loss supremum, not a Hamiltonian or entropy. For arbitrary $q$ the full interval maximum is retained. All parameters and the finite axis are fixed before the copy limit.
+
+### 107.2. Exact rotated counts and the saddle with its proper baseline
+
+**Lemma 107.1 (Full rotated occupation law and uniform spin correction).** For an individual pattern with $n_0$ vacuum, $l$ single and $n_2$ double slots, put $d=l-2r$, $v_{l,r}=\binom lr-\binom l{r-1}$. If $M=\left(\begin{smallmatrix}b'&x\\\overline x&a'\end{smallmatrix}\right)$ is the middle block in the measured axis, its exact outcome probability is
+
+$$
+u^{n_0}w^{n_2}v_{l,r}(\det M)^rF_{d,k}(M),\qquad
+F_{d,k}(M)=\sum_{i=0}^{\min(k,d-k)}\binom{d-k}{i}\binom ki
+(b')^{d-k-i}(a')^{k-i}|x|^{2i}.
+\tag{107.6}
+$$
+
+Under the normalized uncut measured null law $P_m$, exactly
+
+$$
+N=(n_0,r+d-k,r+k,n_2)\sim\operatorname{Multinomial}(m;P^{q,h_m}),\quad
+P^{q,h}=(V,\beta-\delta\sin^2(qh),\alpha+\delta\sin^2(qh),V).
+\tag{107.7}
+$$
+
+Let $T=dh_m^2$. On one common typical event,
+
+$$
+d=m\delta+O_{P_m}(\sqrt m)+O_{P_m}(1),\quad
+T/\sqrt m\to\delta\lambda,\quad k/T\to q^2,\quad\log(d+1)/T\to0.
+\tag{107.8}
+$$
+
+For middle eigenvalues $B>A>0$, gap $g=\log(B/A)$ and relative angle $wh_m$, uniformly over bounded $w$ and compact positive gap intervals,
+
+$$
+\frac{\log F_{d,k}(M)-(d-k)\log B-k\log A}{T}
+\xrightarrow{P_m}-K_gw^2+\Phi(q^2,Z_gw^2).
+\tag{107.9}
+$$
+
+*Proof.* Pairing words with $i$ swaps in each direction in the normalized symmetric $k$-vector gives (107.6). Aggregation of patterns multiplies every hypothesis by the same $m!/(n_0!l!n_2!)$; scalar sectors, determinants and Schur multiplicities remain present. Completeness of the Schur decomposition gives the character identity $\sum_r v_{l,r}(\det M)^rz^r\sum_k F_{l-2r,k}(M)z^k=(b'+za')^l$. Equivalently, summing at fixed total low occupation $r+k$ gives its entire measured-axis occupation eigenspace. Including the scalar patterns proves (107.7); no independence of full Schur outcomes is asserted.
+
+The Schur degree marginal is axis independent. In the null-axis conditional thermal spin state, $N_0=d/2-J_z$ has truncated geometric ratio $e^{-\xi}$ and uniformly bounded first two moments. The original counts give the first assertion in (107.8). Since the symmetrized $J_z,J_x$ covariance vanishes and $EJ_x^2=(d/2+dEN_0-EN_0^2)/2$, rotation yields $E[k\mid d]=d\sin^2(qh_m)+\cos(2qh_m)EN_0$ and $\operatorname{Var}(k\mid d)=O_q(1+dh_m^2)$. Thus (107.8) follows from $T\sim\delta\lambda\sqrt m\to\infty$; for $q=0$ the stronger $k=O_{P_m}(1)$ holds.
+
+Factor $F=(b')^{d-k}(a')^k\sum_i\binom{d-k}{i}\binom ki\zeta^i$, where $b'=B[1-K_g\sin^2(wh_m)]$ and $\zeta=|x|^2/(b'a')$, so $\zeta/h_m^2\to Z_gw^2$ uniformly. For $x=i/T$, Stirling and falling-factor estimates give the log summand divided by $T$ as $x(1+\log(z/x))+(k/T)H(i/k)+o(1)$, with uniform error $O(\log(d+1)/T+k^2/(dT))=o(1)$. The log number of summands is $o(T)$, giving $\Phi$ by maximization. At $z=0$ the sum equals one. Monotonicity, a finite $z$ grid and continuity extend convergence through $z=0$ and every alignment $s_j(c)=q$; the variational upper bound handles $q=0$. Finally $(d-k)\log(b'/B)/T\to-K_gw^2$ and $k\log(a'/A)/T=o_{P_m}(1)$, proving (107.9).
+
+For $A,z>0$ the optimizer satisfies $x^2=z(A-x)$ and $\Phi(A,z)=x+A\log[A/(A-x)]$. At $A=q^2,z=Z_\xi q^2$ this gives $x=K_\xi q^2$ and
+
+$$
+-K_\xi q^2+\Phi(q^2,Z_\xi q^2)=\xi q^2.
+\tag{107.10}
+$$
+
+This is the null correction **relative to $\beta^{d-k}\alpha^k$**. Relative to $\beta^d$ there is the additional $-\xi q^2$, making the correction zero. Keeping these baselines distinct is essential. $\square$
+
+### 107.3. Retaining the joint Gaussian fluctuation at finite critical scale
+
+**Lemma 107.2 (Continuum-uniform critical score).** Let $Q_{j,c,m}$ be the normalized uncut PVM laws and $\mathcal L_{j,c,m}=\log(P_m/Q_{j,c,m})$. There are common scores $W_m=(W_{1,m},W_{2,m})\Rightarrow Z\sim N(0,\Sigma)$ with
+
+$$
+\Sigma=V\begin{pmatrix}a^2&ab\\ab&2b^2\end{pmatrix},\quad
+\det\Sigma=V^2a^2b^2>0,\qquad
+\sup_{j,c}\left|\frac{\mathcal L_{j,c,m}-mI}{\sqrt m}-W_{j,m}
++\delta\lambda_m\ell_{g_j}(q;s_j(c))\right|\xrightarrow{P_m}0.
+\tag{107.11}
+$$
+
+*Proof.* Put $P=(V,\beta,\alpha,V)$ and $\mathcal B_{j,c,m}=\sum_vN_v\log[P_v/Q^{\rm eig}_{j,v}(t_j)]$. Exact scalar, determinant and multiplicity cancellation in (107.6), followed by (107.9)–(107.10), gives uniformly
+
+$$
+\begin{aligned}
+\mathcal L_{j,c,m}&=\mathcal B_{j,c,m}
++T[\xi q^2+K_{g_j}(s_j(c)-q)^2-\Phi(q^2,Z_{g_j}(s_j(c)-q)^2)]+o_{P_m}(\sqrt m),\\
+\frac{E\mathcal B_{j,c,m}}m
+&=I_j(t_j)-\delta[\xi-g_j(t_j)]\sin^2(qh_m)\\
+&=I-\delta[g_js_j(c)^2+(\xi-g_j)q^2]h_m^2+O(h_m^4).
+\end{aligned}\tag{107.12}
+$$
+
+The mean uses the **exact roots before expansion**. The high-minus-low score is $\xi-g_j(t_j)$, so the rotated mean correction is $-\delta t_1\sin^2(qh_m)$ on branch 1 and zero on branch 2. Uniformly $g_j(t_j)=g_j+O(h_m^2)$, and $mh_m^4=O(1)=o(\sqrt m)$. Replacing $T$ by $m\delta h_m^2$ changes the displayed score by $O_{P_m}(1)$.
+
+Let $f_j^*(v)=\log[P_v/Q^{\rm eig}_{j,v}(a)]$ on branch 1 and use $b$ on branch 2. Define $W_{j,m}=m^{-1/2}\sum_v(N_v-mP_v^{q,h_m})f_j^*(v)$. The exact multinomial marginal (107.7) gives a bounded triangular-array joint CLT. At zero angle its centered scores are $-a(X_L-p)$ and $-b(X_H+X_L-1)$ for independent $X_H\sim\operatorname{Bernoulli}(1-p)$, $X_L\sim\operatorname{Bernoulli}(p)$, yielding $\Sigma$. The moving tilt scores differ by $O(h_m^2)$ uniformly in $c$, and centered counts divided by $\sqrt m$ are tight. Thus the centered baseline is $W_{j,m}+o_{P_m}(1)$. The deterministic sign in (107.11) follows from
+
+$$
+-gs^2-(\xi-g)q^2+\xi q^2+K_g(s-q)^2-\Phi(q^2,Z_g(s-q)^2)
+=-\ell_g(q;s).
+\tag{107.13}
+$$
+
+This retains the $O_{P_m}(\sqrt m)$ fluctuation discarded in the supercritical (103.11); it is not obtained by substituting finite $\lambda$ in that theorem. $\square$
+
+### 107.4. Matching risk over every postprocessing and a feasible physical projection
+
+**Theorem 107.3 (Finite-critical optimum for each fixed rotated PVM).** Under §107.1, for every fixed finite $q,x_1,x_2$ and $0<\lambda<\infty$, define $\Gamma(y_1,y_2)=\Pr\{Z_1\le y_1\text{ or }Z_2\le y_2\}$ using (107.11). Then
+
+$$
+\pi_{q,m}(mI+\sqrt m x_1,mI+\sqrt m x_2)
+\longrightarrow\Gamma(x_1+\lambda\delta H_1(q),x_2+\lambda\delta H_2(q)).
+\tag{107.14}
+$$
+
+The explicit physical accepting projection
+
+$$
+T^{\rm acc}_{q,m}=\sum_{y:\ \mathcal L_{j,c,m}(y)\ge R_j+KmB_m+2\log(m+1)\ \forall j,c}
+\Pi^{(q)}_{m,y}
+\tag{107.15}
+$$
+
+has every actual cut whole-row cost at most $e^{-R_j}/(m+1)^2$ and worst actual cut-null rejection converging to (107.14).
+
+*Proof.* Uncut, accept iff every score is at least $R_j$. Continuity in $c$ on the compact interval makes the conjunction measurable. For **each** label, change of measure gives $Q_{j,c,m}(\mathrm{accept})=E_{P_m}[e^{-\mathcal L_{j,c,m}}1_{\mathrm{accept}}]\le e^{-R_j}$, without a continuum cardinality penalty. By (107.11), $(\inf_c\mathcal L_{j,c,m}-mI)/\sqrt m=W_{j,m}-\delta\lambda_mH_j(q)+o_{P_m}(1)$. The nonsingular Gaussian has zero boundary mass, giving the upper bound.
+
+Conversely choose a maximizer $c_j$ of each compact branch loss. Any randomized feasible postprocessing $t$ satisfies $E_{P_m}[t1_{\{\mathcal L_{j,c_j,m}<R_j-\gamma_m\}}]\le e^{-\gamma_m}$, where $\gamma_m\to\infty$ and $\gamma_m=o(\sqrt m)$. The union of these **two** events gives a lower bound on rejection equal to its null probability minus $2e^{-\gamma_m}$. The same joint CLT proves the matching lower bound for all postprocessings.
+
+Writing $\pi^{\rm uncut}_{q,m}$ for the uncut optimum, tensor Loewner order and uniform null trace distance give
+
+$$
+\begin{aligned}
+\pi^{\rm uncut}_{q,m}(R_1-KmB_m,R_2-KmB_m)-\eta_m
+&\le\pi_{q,m}(R_1,R_2)\\
+&\le\pi^{\rm uncut}_{q,m}(R_1+KmB_m,R_2+KmB_m)+\eta_m.
+\end{aligned}\tag{107.16}
+$$
+
+Indeed cut feasibility implies uncut cost at most $e^{KmB_m-R_j}$, and uncut feasibility at $R_j+KmB_m$ implies actual cut feasibility at $R_j$. Both $K\sqrt mB_m$ and $\eta_m$ vanish; bracketing shifted normalized thresholds proves (107.14). The additional $2\log(m+1)$ in (107.15) gives its claimed exact actual costs, while the entire threshold slack is $o(\sqrt m)$. The same trace bound transfers rejection to each actual cut null and hence their worst case. $\square$
+
+### 107.5. Strict improvement over the null-axis optimum
+
+**Corollary 107.4 (One fixed negative axis strictly improves both branches).** There exist $q_*<0$ and $a_*>0$, depending only on the fixed physical parameters and continuum interval, such that for every fixed $q\in(q_*,0)$,
+
+$$
+H_j(q)\le H_j(0)-a_*|q|<H_j(0),\quad j=1,2,\qquad
+H_1(0)=(g_1-K_{g_1})S^2,\quad H_2(0)=(g_2-K_{g_2})(S-1)^2.
+\tag{107.17}
+$$
+
+For each fixed finite $x_1,x_2$ and each fixed positive finite $\lambda$, the projection (107.15) eventually has strictly smaller worst actual cut-null rejection than the optimum over **all** null-axis-PVM postprocessings at the identical physical budgets. The same fixed negative $q$ works pointwise for all these pairs and scales. No uniform positive gap or common finite-$m$ cutoff over unbounded thresholds or $\lambda\downarrow0$ is asserted.
+
+*Proof.* For $0<A\le e^{-1}$ and $0\le z\le M$, the variational formula gives $0\le\Phi(A,z)\le A[1+\log\max(1,M)+\log(1/A)+\log2]$. Consequently, uniformly on the two bounded positive $s$ intervals,
+
+$$
+\ell_g(q;s)-\ell_g(0;s)
+=2K_gsq-(g+K_g)q^2+\Phi(q^2,Z_g(s-q)^2)
+=2K_gsq+o(|q|).
+\tag{107.18}
+$$
+
+Since $s\ge C-1>0$ and both gaps are positive, choose $a_*=(C-1)\min_jK_{g_j}>0$ and then a sufficiently small negative interval. Every loss decreases by at least $a_*|q|$; taking maxima proves (107.17), without assuming fixed maximizers or endpoint maximization for arbitrary $q$. The sign agrees with §95 after its convention change $v=-q$.
+
+The Gaussian union probability is strictly increasing in each finite coordinate: its first partial derivative is the positive $Z_1$ marginal density times $\Pr\{Z_2>y_2\mid Z_1=y_1\}>0$, and similarly for the second. Thus (107.17) and $\lambda\delta>0$ give a strictly positive limiting risk gap. Theorem 107.3 at $q=0$ matches the entire null-axis postprocessing class, while (107.15) attains the smaller rotated limit, proving eventual strict superiority. For common budgets the continuous strictly increasing profile $x\mapsto\Gamma(x+\lambda\delta H_1(q),x+\lambda\delta H_2(q))$ has a unique crossing for every $0<\varepsilon<1$; its rotated crossing is strictly larger, giving a strict square-root common-exponent improvement. $\square$
+
+### 107.6. Credit, evidence and exact Requests #1126 targets
+
+The native antecedents are Continuation I §§95–96 (rotated readout, saddle, loss and supercritical strict gain), **Theorem 103.2 in subsection 103.3** (uniform physical-continuum coefficient), and §106 here (null-axis exact centers and joint Gaussian law). Subsection 103.2 instead contains **Theorem 103.1**, the genuine all-effects quantum-mixture spectral criterion; measured scores do not evaluate that quantum spectrum. The all-effects Theorems 89.1 and 90.1 concern a different diagonal/coherent pair, and §105 is a supercritical converse. The addition here is the retained-fluctuation, finite-positive-critical law for the exactly entropy-tied positive-width two-coherent physical continuum and its operational comparison with the full null-axis postprocessing class. Established Schur algebra, information-spectrum change of measure, CLT/Gaussian crossings, binary second-order testing and Petz physics retain prior attribution.
+
+The [literature receipts](../../../replay/jacobi-107/literature-receipts.json) preserve the author's bounded checks, principally six primary arXiv abstract/version records, and explicitly record unsuccessful or irrelevant broader searches. The inherited primary extracts remain at the §106 packet's [existing citation path](../../../replay/jacobi-106/citation-extracts.txt). This preparation makes no new literature or worldwide priority claim. The original construction and independent audit are separate sequential Codex executions of the same model family; the audit imports no author code. They are not Pro, model-diversity consensus, formal verification or official acceptance. This preparation supplies rendering and portable replay plumbing, not a further independent mathematical review. Existing authorship and license notices remain in force.
+
+The [portable author replay](../../../replay/jacobi-107/replay.py) passed **3,747** checks: **3,346 exact rational**, **397 numerical** and **4 immutable-source checks**. The [portable independent replay](../../../replay/jacobi-107/independent_check.py) passed **2,451**: **2,272 exact rational**, **128 high-precision**, **46 asymptotic numerical** and **5 source/proof checks**. Only immutable-source pin/path plumbing changes; mathematical functions and checks are preserved. The [provenance](../../../replay/jacobi-107/provenance.json), [replay receipt](../../../replay/jacobi-107/replay-receipt.json) and [manifest](../../../replay/jacobi-107/manifest.json) distinguish original evidence from preparation. All mathematical output fields match the supplied runs; finite algebra and rounded decimal checks supplement the analytic proofs, without certifying uniform asymptotics or a physical inverse-chart radius.
+
+For the algebraic fixture $p=.4,a=.02,C=5,D=.75,q=-.05,\lambda=.003$, $x_1=-.2a\sqrt V,x_2=-.1b\sqrt{2V}$, both programs give null-axis rejection $0.7281317005348962084\ldots$, rotated rejection $0.7223558295525427858\ldots$, and strict gap $0.00577587098235342260885\ldots$. General $q$ retains the full maxima (107.5). Run from `replay/jacobi-107/` in a Theory checkout, or set `JACOBI_THEORY_REPO` to an existing checkout containing the pinned objects:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  VECLIB_MAXIMUM_THREADS=1 python3 -B replay.py
+PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  VECLIB_MAXIMUM_THREADS=1 python3 -B independent_check.py
+```
+
+The exact request is [**`the-omega-institute/trureturing-requests#1126`**](https://github.com/the-omega-institute/trureturing-requests/issues/1126). The proposed source target is **§107 of `docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF_CONTINUATION_II.md`**, source ID **`jacobi-kms-active-label-cutoff-continuation-ii`**, atomizer **`generic-v1`**. Its four new formalization targets are **Lemma 107.1**, exact full rotated multinomial law, conditional concentration and uniform ordered-baseline saddle, (107.6)–(107.10), corresponding to author-proof (10)–(19); **Lemma 107.2**, retained joint Gaussian and full continuum score with exact-root centering, (107.11)–(107.13), author (20)–(23); **Theorem 107.3**, all-postprocessing matching risk, actual-cut transport and explicit original-budget projection, (107.14)–(107.16), author (8), (24)–(27); and **Corollary 107.4**, strict two-branch loss decrease and eventual operational/common-exponent improvement, (107.17)–(107.18) and the crossing conclusion, author (9), (28)–(30) and §7. Each target retains every hypothesis of §107.1. No atom ID is assigned before actual ingestion.
+
+These ordinary proofs and replays do not provide Lean/kernel coverage, frozen status, Requests acceptance or closure. The unrestricted coherent critical risk/exponent, optimality over all or $m$-dependent axes, unrestricted whole-power least-favorable support, and matching coherent achievability to §105 remain open here. No growing $C,D,q$, exchanged copy/width limits, all-budget uniform rate or independent $\lambda=0$ novelty claim is supplied. Publication remains the owner's decision.
+
+## 追加锚（本行以下为增补区）
+

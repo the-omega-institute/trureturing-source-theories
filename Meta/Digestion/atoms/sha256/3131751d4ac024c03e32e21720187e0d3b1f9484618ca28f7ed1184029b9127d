@@ -1,0 +1,48 @@
+**Lemma 107.1 (Full rotated occupation law and uniform spin correction).** For an individual pattern with $n_0$ vacuum, $l$ single and $n_2$ double slots, put $d=l-2r$, $v_{l,r}=\binom lr-\binom l{r-1}$. If $M=\left(\begin{smallmatrix}b'&x\\\overline x&a'\end{smallmatrix}\right)$ is the middle block in the measured axis, its exact outcome probability is
+
+$$
+u^{n_0}w^{n_2}v_{l,r}(\det M)^rF_{d,k}(M),\qquad
+F_{d,k}(M)=\sum_{i=0}^{\min(k,d-k)}\binom{d-k}{i}\binom ki
+(b')^{d-k-i}(a')^{k-i}|x|^{2i}.
+\tag{107.6}
+$$
+
+Under the normalized uncut measured null law $P_m$, exactly
+
+$$
+N=(n_0,r+d-k,r+k,n_2)\sim\operatorname{Multinomial}(m;P^{q,h_m}),\quad
+P^{q,h}=(V,\beta-\delta\sin^2(qh),\alpha+\delta\sin^2(qh),V).
+\tag{107.7}
+$$
+
+Let $T=dh_m^2$. On one common typical event,
+
+$$
+d=m\delta+O_{P_m}(\sqrt m)+O_{P_m}(1),\quad
+T/\sqrt m\to\delta\lambda,\quad k/T\to q^2,\quad\log(d+1)/T\to0.
+\tag{107.8}
+$$
+
+For middle eigenvalues $B>A>0$, gap $g=\log(B/A)$ and relative angle $wh_m$, uniformly over bounded $w$ and compact positive gap intervals,
+
+$$
+\frac{\log F_{d,k}(M)-(d-k)\log B-k\log A}{T}
+\xrightarrow{P_m}-K_gw^2+\Phi(q^2,Z_gw^2).
+\tag{107.9}
+$$
+
+*Proof.* Pairing words with $i$ swaps in each direction in the normalized symmetric $k$-vector gives (107.6). Aggregation of patterns multiplies every hypothesis by the same $m!/(n_0!l!n_2!)$; scalar sectors, determinants and Schur multiplicities remain present. Completeness of the Schur decomposition gives the character identity $\sum_r v_{l,r}(\det M)^rz^r\sum_k F_{l-2r,k}(M)z^k=(b'+za')^l$. Equivalently, summing at fixed total low occupation $r+k$ gives its entire measured-axis occupation eigenspace. Including the scalar patterns proves (107.7); no independence of full Schur outcomes is asserted.
+
+The Schur degree marginal is axis independent. In the null-axis conditional thermal spin state, $N_0=d/2-J_z$ has truncated geometric ratio $e^{-\xi}$ and uniformly bounded first two moments. The original counts give the first assertion in (107.8). Since the symmetrized $J_z,J_x$ covariance vanishes and $EJ_x^2=(d/2+dEN_0-EN_0^2)/2$, rotation yields $E[k\mid d]=d\sin^2(qh_m)+\cos(2qh_m)EN_0$ and $\operatorname{Var}(k\mid d)=O_q(1+dh_m^2)$. Thus (107.8) follows from $T\sim\delta\lambda\sqrt m\to\infty$; for $q=0$ the stronger $k=O_{P_m}(1)$ holds.
+
+Factor $F=(b')^{d-k}(a')^k\sum_i\binom{d-k}{i}\binom ki\zeta^i$, where $b'=B[1-K_g\sin^2(wh_m)]$ and $\zeta=|x|^2/(b'a')$, so $\zeta/h_m^2\to Z_gw^2$ uniformly. For $x=i/T$, Stirling and falling-factor estimates give the log summand divided by $T$ as $x(1+\log(z/x))+(k/T)H(i/k)+o(1)$, with uniform error $O(\log(d+1)/T+k^2/(dT))=o(1)$. The log number of summands is $o(T)$, giving $\Phi$ by maximization. At $z=0$ the sum equals one. Monotonicity, a finite $z$ grid and continuity extend convergence through $z=0$ and every alignment $s_j(c)=q$; the variational upper bound handles $q=0$. Finally $(d-k)\log(b'/B)/T\to-K_gw^2$ and $k\log(a'/A)/T=o_{P_m}(1)$, proving (107.9).
+
+For $A,z>0$ the optimizer satisfies $x^2=z(A-x)$ and $\Phi(A,z)=x+A\log[A/(A-x)]$. At $A=q^2,z=Z_\xi q^2$ this gives $x=K_\xi q^2$ and
+
+$$
+-K_\xi q^2+\Phi(q^2,Z_\xi q^2)=\xi q^2.
+\tag{107.10}
+$$
+
+This is the null correction **relative to $\beta^{d-k}\alpha^k$**. Relative to $\beta^d$ there is the additional $-\xi q^2$, making the correction zero. Keeping these baselines distinct is essential. $\square$
+

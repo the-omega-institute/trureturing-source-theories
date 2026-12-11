@@ -1,0 +1,303 @@
+INDEPENDENT AUDIT: FINITE-CRITICAL ROTATED SCHUR TESTS
+
+Verdict: APPROVE within the stated fixed-PVM scope. No blocking mathematical
+error found in sibling jacobi-rotated-critical/proof.txt. Final publication
+decision belongs to the owner. This is a separate derivation and replay,
+not Pro, model diversity, formal/kernel verification or official acceptance.
+
+Sources and boundaries
+
+I read the common Theory checkout at immutable commit
+1cfb207a24cbc172890aef5009f46c164ccecaff, particularly Continuation II
+section 106 and Continuation I subsections 103.2 and 103.3, and compared
+Continuation I sections 87--90, 92, 95--96 and the adaptive-spin companion.
+The completed sibling proof has SHA-256
+5e758bb0768adc276271f530feba0b6f59e391b0c467ed2674a9362789b1cccb.
+Exact source-byte receipts are in independent-verification.json. The
+sibling used an earlier source pin plus the proposed section-106 proof;
+the audit uses the now-published section 106 at the requested pin.
+
+Citation distinction: subsection 103.2 contains Theorem 103.1, the
+all-effects quantum-mixture spectral criterion. Theorem 103.2, giving the
+rotated-PVM coefficient, is in subsection 103.3. Neither its larger-scale
+coefficient nor the unevaluated quantum spectrum implies the candidate
+finite-critical Gaussian law without the additional argument below.
+
+1. Exact rotated occupation law
+
+Let M=[b',x;x*,a'] be the middle block. Its normalized symmetric-number
+diagonal is F_{d,k}(M), obtained by extracting the coefficient of t^{d-k}
+in (b't+x)^{d-k}(x*t+a')^k (the present rotations are real). For l single
+slots, d=l-2r and v_{l,r}=binom(l,r)-binom(l,r-1), the exact polynomial
+identity is
+
+ sum_r v_{l,r}(det M)^r z^r sum_{k=0}^{l-2r} F_{l-2r,k}(M)z^k
+       = (b'+za')^l.
+
+It follows either by the complete Schur character decomposition of
+(diag(1,z)M)^{tensor l}, or by coefficient extraction. It remains true
+when M has nonzero off-diagonal entries. Keeping vacuum and double
+patterns and their multinomial factors therefore gives EXACTLY
+
+ N=(n0,r+d-k,r+k,n2) ~ Multinomial(m;P^{q,h}),
+ P^{q,h}=(V,beta-delta sin^2(qh),alpha+delta sin^2(qh),V).
+
+The count statistic has this product-measure law; the complete Schur
+outcomes need not be independent copy outcomes. No sector is conditioned
+away. This is the needed distribution for the joint Gaussian scores.
+
+2. Conditional rotated-k concentration
+
+The marginal Schur degree is axis invariant. In its unrotated conditional
+thermal state let N0=d/2-Jz, mu=E N0 and v=Var N0. The truncated geometric
+law with ratio alpha/beta<1 bounds mu and E N0^2 uniformly in d. Put
+theta=qh and X=E Jx^2=(d/2+d mu-E N0^2)/2. Direct spin algebra gives
+
+ E[k|d]=d sin^2(theta)+cos(2theta)mu,
+ Var(k|d)=cos^2(2theta)v+sin^2(2theta)X
+         =O_q(1+d h^2).
+
+There is no missing mixed term: the symmetrized Jz,Jx covariance vanishes
+in the thermal state. This proves conditional concentration when
+T=d h^2 tends to infinity, rather than subtracting two O_P(sqrt(m))
+occupation errors. The unrotated multinomial/geometric coupling gives
+d=m delta+O_P(sqrt(m))+O_P(1). Hence, at every fixed
+lambda=lim sqrt(m)h_m^2 in (0,infinity),
+
+ T/(sqrt(m)) -> delta lambda, k/T -> q^2,
+ log(d+1)/T -> 0.
+
+At q=0, k=O_P(1). These facts use one common event for the entire compact
+c interval and both branches. The fixed positive lambda is essential to
+this particular saddle proof; no uniform claim down to lambda=0 is made.
+
+3. Uniform saddle, including alignment and the q=0 face
+
+Factor F=(b')^{d-k}(a')^k S, where
+S=sum_i binom(d-k,i)binom(k,i)zeta^i and zeta=|x|^2/(b'a').
+For bounded relative angle coefficient w and g in a compact positive
+gap interval, zeta/h^2 -> Z_g w^2 uniformly. For k/T -> A, Stirling and
+falling-factorial estimates give the logarithm of each positive term,
+divided by T, as
+
+ x(1+log(z/x))+(k/T)H(i/k)+o(1), x=i/T,
+
+uniformly in i away from the separate exact case z=0. The error is
+O(log(d+1)/T+k^2/(dT))=o(1), and log(k+1)/T=o(1). Maximizing yields
+Phi(A,z). At z=0, S=1 exactly. Monotonicity in z, a finite grid and
+continuity of Phi on compact sets extend convergence through every
+alignment w=s-q=0. For A=0 the same variational upper bound tends to
+zero, while the i=0 term supplies the lower bound. Thus the proof does
+cover q=0 and axes aligned with any member of the continuum.
+
+Crucially, relative to B^{d-k}A^k the spin correction is
+
+ [log F-(d-k)log B-k log A]/T
+       -> -K_g w^2+Phi(q^2,Z_g w^2).
+
+Relative to B^d there is the ADDITIONAL term -gq^2. The proof correctly
+keeps these baselines distinct. The optimizer solves x^2=z(A-x) and
+Phi=x+A log(A/(A-x)). With A=q^2 and z=Z_xi q^2, x=K_xi q^2, so
+
+ -K_xi q^2+Phi(q^2,Z_xi q^2)=+xi q^2.
+
+The null correction is therefore +xi q^2 relative to its ordered
+eigenmass product, and zero relative to beta^d. Both statements are
+correct; interchanging their baselines would give the wrong law.
+
+4. Scalar logs, exact roots and retained fluctuations
+
+For the full eigenmass vector Q_j=(u_j,B_j,A_j,w_j), put
+B_j=sum_v N_v log(P_v/Q_{j,v}), with P=(V,beta,alpha,V).
+The pattern scalars, determinants and multiplicities in the full
+probability ratio give exactly this baseline plus the two spin
+corrections. The high-minus-low baseline score is xi-g_j(t_j), giving
+
+ E B_j/m=I_j(t_j)-delta(xi-g_j(t_j))sin^2(qh).
+
+The correction is -delta t_1 sin^2(qh) on branch 1 and zero on branch 2.
+Use the exact entropy root BEFORE truncating:
+
+ E B_j/m=I-delta[g_j s_j(c)^2+(xi-g_j)q^2]h^2+O(h^4).
+
+Uniform implicit-function theory is valid because I1'(a), I2'(b)>0
+and the physical chart is fixed and faithful. At this critical scale,
+sqrt(m)h^4 ->0, so the O(mh^4) remainder is negligible on sqrt(m).
+The likelihood correction is +T[xi q^2+K_g(s-q)^2-Phi]. Consequently
+
+ -g s^2-(xi-g)q^2+xi q^2+K_g(s-q)^2-Phi
+        =-ell_g(q;s).
+
+This checks every scalar-log sign. The rotated multinomial law gives a
+bounded triangular-array CLT, and replacing the moving tilt score by its
+limiting score changes the centered fluctuation by o_P(1), uniformly in
+c. At h=0 the centered scores are -a(X_L-p) and
+-b(X_H+X_L-1), for independent orbital Bernoulli occupations. Hence
+
+ Sigma=V[[a^2,ab],[ab,2b^2]], det Sigma=V^2 a^2 b^2>0,
+ sup_{j,c}|(L_{j,c,m}-mI)/sqrt(m)-W_{j,m}
+                    +delta lambda_m ell_{g_j}(q;s_j(c))| ->_P 0.
+
+The retained W_m is precisely what cannot be discarded when passing
+from section 103's supercritical coefficient to finite lambda.
+
+5. Matching risk, exact physical costs and common-cut transport
+
+Uncut, the projection accepting iff L_{j,c,m}>=R_j for every j,c meets
+EACH normalized alternative cost separately by change of measure.
+Compact continuity makes the continuum conjunction measurable. There
+is no union penalty over labels and no power of a one-copy mixture.
+
+Let H_j(q)=max_c ell_{g_j}(q;s_j(c)). The uniform score expansion gives
+the upper risk Gamma(x1+lambda delta H1,x2+lambda delta H2). For the
+converse choose one maximizing c_j in each branch. Any randomized
+postprocessing of this PVM has accepted null mass at most exp(-gamma)
+on {L_{j,c_j,m}<R_j-gamma}; take the union of these TWO events and
+gamma->infinity with gamma=o(sqrt(m)). The same joint CLT supplies the
+matching lower bound. This establishes optimality over all classical
+postprocessings of the specified PVM, not only its threshold rules.
+
+For the common physical cut, tensor Loewner order shifts both budgets
+by +/-KmB_m. Explicitly,
+
+ pi_uncut(R1-KmB_m,R2-KmB_m)-eta_m <= pi_cut(R1,R2)
+        <= pi_uncut(R1+KmB_m,R2+KmB_m)+eta_m.
+
+The signs are correct: cut feasibility implies uncut cost at most
+exp(KmB_m-R_j); a tightened uncut budget R_j+KmB_m implies cut
+feasibility. Uniform tensor trace distance controls worst rejection
+over all the actual, possibly different, cut nulls. Both eta_m and
+sqrt(m)B_m vanish under the inherited B_m=o(m^(-1/2)); mB_m need NOT
+vanish. The projection defined using all uncut scores at thresholds
+
+ R_j+KmB_m+2log(m+1)
+
+has every true actual cost <=exp(-R_j)/(m+1)^2 and has the claimed
+limiting risk. Thus the theorem supplies an actual effect at the
+required physical budgets, rather than only a slack-exponent slogan.
+All physical claims retain the analytic positive-bond inverse-chart
+assumptions of Proposition 2.1 and section 106; no numerical chart
+radius is established by the algebraic fixture. In particular
+B_m=o(m^(-1/2))=o(|h_m|) preserves the leading nonzero commutators.
+
+6. Strict two-branch improvement
+
+Uniformly over bounded z, Phi(q^2,z)=O(q^2(1+|log|q||))=o(|q|).
+Expanding only the explicit scalar part therefore gives
+
+ ell_g(q;s)-ell_g(0;s)
+     =2K_g s q-(g+K_g)q^2+Phi(q^2,Z_g(s-q)^2)
+     =2K_g s q+o(|q|).
+
+Because both gaps are positive and s>=C-1>0, one sufficiently small
+fixed negative q decreases every branch loss at every c by at least
+a_*|q| for some a_*>0. Taking suprema preserves a strict decrease of
+BOTH H_j. No assumption about fixed maximizing labels is needed.
+This sign matches section 95 after v=-q; movement toward the returns
+is not the local improving direction in this convention.
+
+The nonsingular Gaussian union probability Gamma is strictly increasing
+in each finite coordinate. Thus for every fixed finite x1,x2 and
+0<lambda<infinity the explicit rotated projection eventually has
+strictly smaller rejection than the optimum over ALL null-axis-PVM
+postprocessings at the identical physical budgets. The chosen q can
+be the same for all such fixed pairs and lambda, but no common finite
+m cutoff or positive uniform gap over unbounded budgets is claimed.
+
+7. Existing stronger theorems and publication scope
+
+No inspected repository theorem gives this exact evaluated scope.
+Sections 95--96 already own the rotated measurement, saddle, loss
+function and supercritical strict gain. Theorem 103.2 makes the
+mh^2-scale coefficient uniform over this physical continuum, under
+sqrt(m)h^2->infinity. It leaves O_P(sqrt(m)) terms unresolved and
+cannot be specialized by setting that divergent parameter finite.
+Theorem 106.2 already evaluates the q=0 Gaussian law for all h_m->0,
+including this critical window and arbitrary separate budgets.
+
+The all-effects Theorems 89.1 and 90.1 are stronger in measurement
+class for a DIFFERENT pair with one diagonal return; they do not
+assume or prove the present two-coherent continuum law. Rotating to
+diagonalize one present alternative rotates the null as well, so it
+does not fit that stated experiment. Section 103.2 gives a valid
+all-effects quantum-mixture criterion but does not evaluate its
+spectrum here; the measured Gaussian scores cannot replace that
+quantum spectrum. Section 105 is a supercritical converse, not this
+critical measured optimum. The adaptive-spin companion and main
+volume sections 68--71 address different calibrated sectors/readouts.
+
+Known Schur algebra, classical information-spectrum change of measure,
+binary second-order testing, CLT/Gaussian crossings and Petz physics
+retain prior attribution. The candidate's exposed literature receipts
+mostly inspect abstract/version records; they support a bounded scope
+comparison, not an exhaustive external priority claim. I made no new
+network literature search. The inspected sources do not already state
+the exact moving, positive-width, separate-cost physical law.
+
+Exact recommended publishable statement (candidate section 107,
+"Finite-critical error laws for rotated Schur readouts"):
+
+Under the unchanged section-106.1 physical chart, fixed admissible
+C>2,D>0, exact full-density entropy roots, one common cut with
+B_m=o(m^(-1/2)), and h_m->0 with sqrt(m)h_m^2->lambda in (0,infinity),
+fix any finite q,x1,x2. For the particle-pattern/Schur/number PVM with
+axis -q h_m and every randomized classical postprocessing satisfying
+all separate original whole-row costs exp(-mI-sqrt(m)x_j),
+
+ pi_{q,m}(mI+sqrt(m)x1,mI+sqrt(m)x2)
+   -> Gamma(x1+lambda delta H1(q),x2+lambda delta H2(q)),
+
+where s1(c)=c,s2(c)=c-1, c in [C,C+D],
+H_j(q)=max_c ell_{g_j}(q;s_j(c)),
+ell_g(q;s)=g(s^2-q^2)-K_g(s-q)^2+Phi(q^2,Z_g(s-q)^2),
+K_g=1-exp(-g), Z_g=exp(g)+exp(-g)-2,
+Phi(A,z)=max_{0<=t<=A}{t(1+log(z/t))+A H(t/A)},
+H(u)=-u log(u)-(1-u)log(1-u), Phi(0,z)=Phi(A,0)=0,
+with continuous endpoint conventions and natural logarithms.
+Gamma(y1,y2)=Pr(Z1<=y1 or Z2<=y2), Z~N(0,Sigma), with Sigma above.
+A fixed interval (q_*,0) strictly lowers both H_j relative to q=0,
+giving the explicit actual-cut-feasible strict rejection improvement
+at every finite budget pair and finite positive lambda.
+
+The new statement is this retained-fluctuation finite-critical
+combination and its operational comparison. Do not rebrand the prior
+rotated saddle or the Gaussian crossing principle as new, promote it
+to unrestricted optimality, optimize over m-dependent axes, or claim
+a uniform-in-all-budgets rate. The optional lambda=0 discussion in the
+sibling is not required for this theorem or recommended as a separate
+novelty claim. Unrestricted matching at lambda>0 remains open here.
+
+8. Independent replay and cleanup
+
+independent_check.py imports no author code. Its finite spin diagonal
+uses homogeneous-polynomial substitution and a Schur character identity,
+then exact Fraction arithmetic for complete four-sector distributions.
+It passed 2,451 checks: 2,272 exact rational, 128 high-precision,
+46 asymptotic numerical and 5 immutable-source/proof checks.
+
+Exact checks cover the rotated total-occupation polynomial, full
+multinomial marginals through m=6, normalization, conditional spin
+mean/variance through d=12, the complete probability-ratio baseline
+and separate two-whole-power costs. Numerical checks exercise q=0,
+small negative q, positive q, exact/near alignment, exact entropy
+roots and every scalar-log sign. A full critical-score calculation
+retaining a nonzero count fluctuation has max normalized discrepancies
+0.00245046, 0.000538832, 0.000149034 at m=10^10,10^12,10^14.
+
+An independently parameterized conditional-Gaussian integral reproduces
+the sibling fixture at p=.4,a=.02,C=5,D=.75,q=-.05,lambda=.003:
+null-axis rejection .7281317005348962084...,
+rotated rejection .7223558295525427858...,
+strict gap .00577587098235342260885....
+These decimal computations are rounded supplements, not interval or
+physical inverse-chart certificates. Uniform asymptotics and the
+infinite-dimensional physical realization depend on the proofs and
+explicitly inherited hypotheses, not finite sampling.
+
+Replay: python3 -B independent_check.py (mpmath 1.3.0).
+Detailed output and source hashes: independent-verification.json.
+All audit artifacts are in the runner's authorized attempt directory.
+No worktree, build, Git write, repository modification, remote post,
+Pro call, delegation, raw download, other-owner process control or
+external scratch file was created. No cleanup-dependent temporary
+carrier remains; required audit and replay evidence are retained here.
