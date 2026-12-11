@@ -1,0 +1,65 @@
+{
+  "status": "Checked preparation for publication owner; not ingested or published",
+  "request": "Requests #1943",
+  "theory_pin": "a36fdd760dba9458bbd39c3771ded76fbad61d3f",
+  "target": "docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_II.md",
+  "source_id": "zero-net-control-and-heat-spectral-inversion-continuation-ii",
+  "atomizer": "generic-v1",
+  "section": 85,
+  "claim": "R=max(eps^(-1/gamma),A^(-1)); one deterministic nonadaptive fixed-packet design uses O(R) common distinct ages in [c/m,B/m] subset (0,A), m=ceil(LR), and exp(O(R)) binary shots; both joint expected/cap minimax shot scales remain exp(Theta(R)). At each fixed A>0, deterministic nonadaptive single-packet distinct ages require D+1 >= (b/eps)^(1/gamma).",
+  "scope_checked": [
+    "Exact Definition 84.1 class, four-edge geometry, Kirchhoff/Dirichlet conditions and literal packet; no class or observation substitution.",
+    "Upper constants and small-accuracy threshold independent of every A>0; separate shot lower retains whole-arc private causal queries and stopping with worst expected cost.",
+    "Physical comparator U_*=1 on varied pendant and zero elsewhere; centered tails, full Q_* restoration and one common positive quadrature.",
+    "Setting lower fixes A>0 and a deterministic nonadaptive age list in [0,A]; no A^-1, randomized age-design, adaptive new-age or multiple-packet age-only lower."
+  ],
+  "checks": {
+    "status": "pass",
+    "actual_last_section": 84,
+    "actual_next_section": 85,
+    "capacity": {
+      "before_lines": 4146,
+      "append_lines": 211,
+      "after_lines": 4357,
+      "limit": 5000,
+      "remaining_lines": 643
+    },
+    "all_prior_bytes_preserved": true,
+    "patch_applied_in_memory": true,
+    "supplied_mathematical_replay_matches": true,
+    "offline_replay_pass": true,
+    "additional_strict_age_cap_cases": 240,
+    "archive_entries_verified": 12
+  },
+  "artifacts": {
+    "source_append": {
+      "path": "theory-append.md",
+      "bytes": 15252,
+      "sha256": "d2c0fb3a40423d6dd9161eeab0b8bee4f408d48e46056273ac5378c1e14039db"
+    },
+    "addition_only_patch": {
+      "path": "theory-append.patch",
+      "bytes": 16456,
+      "sha256": "653a053611c471367c6da8d42ab3883720047e9ad2a830d6c53265f2e8c1510e"
+    },
+    "proof_replay_audit_packet": {
+      "path": "heat-linear-distinct-ages-85-packet.zip",
+      "bytes": 108023,
+      "sha256": "30a807f5c26d7d786ce4c9a1254b6d7a34a4d5c3dc791da210a70fbd2200f9ca"
+    },
+    "packet_manifest": {
+      "path": "replay/heat-linear-distinct-ages-85/manifest.json",
+      "bytes": 3940,
+      "sha256": "deae0314ba116a010af3e115a8c062dbc969009dca85e7807ff4086d6fca8024"
+    },
+    "validation": {
+      "path": "append-validation.json",
+      "bytes": 1998,
+      "sha256": "65e06f6b038c3c4701fd27dfabcbeb4def99d8d5688c4c7b3b256ee01f7e5496"
+    }
+  },
+  "attribution": "The Omega Institute / CC-BY-4.0; supplied proof and independent APPROVE audit preserved verbatim. This rendering adds no review seat, novelty, Lean/kernel, frozen-coverage or official-acceptance claim.",
+  "publisher_handoff": "Verify exact base; append only and copy packet directory to replay/heat-linear-distinct-ages-85/. Reconcile intervening sections/capacity if the live base advanced. Run make ingest SOURCE=zero-net-control-and-heat-spectral-inversion-continuation-ii, require exit 0 and coarse_fallbacks=0, inspect new atoms and writer additions, complete normal publication checks and attach immutable references to Requests #1943. No atom or acceptance IDs are asserted.",
+  "execution": "Read-only immutable local Git access and standard-library checks. No repository/worktree/external-service writes, Lean, Pro or delegation. Only authorized prep outputs and required runner envelope/sentinel are written.",
+  "cleanup": "No worktree, download, build, extraction or disposable staging created; no temporary files remain. Requested append, compact packet and replay/publication evidence retained in the prep directory."
+}

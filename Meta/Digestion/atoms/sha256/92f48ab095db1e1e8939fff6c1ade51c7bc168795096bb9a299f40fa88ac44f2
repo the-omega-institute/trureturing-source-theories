@@ -1,0 +1,10 @@
+**Proposition 85.2 (Distinct-setting lower at fixed maximum age).** Fix $A>0$. For every integer $D\geq0$ and every deterministic list of $D$ distinct ages in $[0,A]$, chosen independently of $U$ and used nonadaptively with the single packet (85.2), uniform accuracy at risk $\alpha<1/2$ requires
+
+$$
+D+1\geq(b/\varepsilon)^{1/\gamma},\qquad
+D\geq b^{1/\gamma}\varepsilon^{-1/\gamma}-1,
+\tag{85.5}
+$$
+
+for a fixed class constant $b>0$. This holds even for exact noiseless readings of the $D$ probabilities and hence for arbitrarily many repetitions and privately randomized estimators at those fixed settings. Thus for each fixed $A>0$ the optimal order within this design class is $\Theta(\varepsilon^{-1/\gamma})$ as $\varepsilon\downarrow0$. No $A^{-1}$ lower on distinct ages, randomized age-design lower, adaptive new-age lower, or multiple-packet age-only lower is asserted. These restrictions do not narrow the separate causal shot-count lower (85.4).
+
