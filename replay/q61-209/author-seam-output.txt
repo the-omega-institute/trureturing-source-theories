@@ -1,0 +1,14 @@
+PASS 44 exact componentwise min-plus inequalities in Q(sqrt(2)).
+Dominators in X+, X-, Y+, Y- order
+0 3 0 5
+0 0 0 7
+0 0 0 8
+0 6 0 4
+0 0 0 9
+0 4 1 9
+0 10 5 0
+3 4 2 9
+3 3 4 9
+3 3 4 9
+0 6 0 0
+PASS actual three-pair period and free-start potential checks.

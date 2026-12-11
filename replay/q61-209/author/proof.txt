@@ -1,0 +1,368 @@
+EXACT OPTIMIZED VALUE IN A DENSE MIXED STRIP
+
+Source pin and result
+
+All Theory citations in this proof mean the immutable commit
+128731aaafb1d3cf8100a0767498d4d5475dc534 of trureturing-source-theories.
+I read Continuation V section 208, then its closest upstream sections
+203--207 in Continuation IV, including the existing column certificates.
+The source hashes are in source-pins.json. Shared Theory was read only.
+
+The source problem is Meyerovitch--Young, Rationality and computability of
+the covering radius for sofic shifts, arXiv:2603.21449v1, displayed game
+preceding (6) and Question 6.1. In that game Alice chooses a whole walk in
+H before Bob minimizes over whole responding walks in G. The question asks
+for finite-time exact output and membership in K=Q(sqrt(2)) for arbitrary
+primitive graph pairs with K-valued costs. Both terminals are free.
+
+Theorem. Use EXACTLY the eleven physical edges, all nine Bob edges and
+original costs of Theory sections 206 and 208. Write
+
+  t=theta_X, r=r_X, b=theta_Y, a=r_Y-theta_Y, beta=1/15.
+
+Suppose
+
+  7/10 <= t <= 17/24,     7/20 <= r <= 3/8,
+  9/20 <= b <= 1/2,       a >= beta.                         (1)
+
+There is no upper bound on a. For each independently prescribed or free
+Alice/Bob start, the ORIGINAL whole-word optimized physical value is
+
+  V = V_X = tau = 1/9-t/6.                                  (2)
+
+Here V_X restricts Alice's critical edges to X; it retains Bob's whole
+graph, the loop and the charged preparations. If H_n denotes the actual
+optimized total score at physical horizon n in either original or core
+game, then, uniformly throughout (1) and for all these start conventions,
+
+  n*tau-5 <= H_n <= n*tau+1/2.                              (3)
+
+The fixed physical period
+
+  P = X_- R X_+ R X_- R,       |P|=6                        (4)
+
+attains the rate, after L from Alice A, or RL from Alice B. It is one
+ordinary Alice word and uses no information about Bob's realized walk.
+
+At K inputs, (2) gives finite-time exact output in K. For any supplied
+closed threshold z in K, V>=z is the exact terminating field comparison
+1/9-t/6>=z, including equality. This asserts a value formula and bounds
+on all horizons, not a finite quotient preserving every optimized horizon.
+
+The important infinite-state part of (1) is
+
+  beta <= a < d=t-r,    e=d-a,    e/(1-t) irrational.         (5)
+
+Every input in (5) satisfies the strict dense-strip hypotheses of Theorem
+208.4. Thus (2) is an exact optimized rate on a four-dimensional parameter
+region containing dense actual core rows. Its rational boundary and K
+points are included whenever the displayed conditions apply.
+
+In particular, the published strict fixture (208.19) is solved exactly:
+
+  t=sqrt(2)/2, r=sqrt(2)/4, b=sqrt(2)/3, a=1/8,
+  V=1/9-sqrt(2)/12.
+
+This is the missing all-mixed-word upper bound for that fixture and a
+neighborhood, not another obstruction to preserving nonoptimal words.
+
+1. Literal game, starts and physical time
+
+Alice has A,B; X_+,X_-,Y_+,Y_-:A->B; R:B->A; L:A->A.
+All edges have duration one. Bob has all transitions on 0,1,2.
+For local indices (0,active,parked), h=u or u-1, put
+
+  C_v(h) = [[0,min(1,1-h),1],[-max(0,-h),0,1],[0,-v,0]],
+  M(h)_{ij} = C_v(h)_{ij}+(-h,2h,-h)_j/3.                   (6)
+
+For X use u=t,v=r. For Y use u=b,v=b+a and exchange indices
+1 and 2 in BOTH rows and columns, including the column shifts. Retain
+
+  R=[[0,1,1],[0,0,1],[0,1,0]],     L_{ij}=-1.
+
+The four original preparations replace -v by 1 in (6) and subtract 10
+from every entry. The fifth is U_I=R-10:A->B. These are all eleven
+original edges, not extra dominated components. Alice's adjacency is
+[[1,9],[1,0]], with core adjacency [[1,4],[1,0]]. Their squares and
+Bob's adjacency are positive. Hence the graphs are actual primitive
+graph inputs to Q6.1.
+
+For a conditional Bob row S define
+
+  T_e(S)_j=min_i(S_i+M_e(i,j)),   F(w;S)=min_j T_w(S)_j.    (7)
+
+Free Bob start is (0,0,0); a prescribed start is zero at that vertex and
++infinity elsewhere. Alice may independently start at A, B or freely.
+Induction by splitting a WHOLE Bob walk at its last edge proves (7).
+There is no intermediate restart, observation or choice of a terminal
+Bob vertex by Alice. Normalizing a row only separates its common scalar.
+
+R preserves the minimum, since each of its rows has minimum zero. Its
+zeroth column is zero and its entries are in [0,1], so every nonempty row
+is sent to s*1+(0,x,y), 0<=x,y<=1, s=min S, including singular inputs.
+L sends S to (min S-1)*1. All these maps are monotone and commute with
+common scalar additions.
+
+We can eliminate preparations at EXACTLY the same horizon and starts,
+as in Lemma 206.1, with a particularly loose sufficient bound here.
+Every uncharged preparation entry is less than 2. Thus each charged
+matrix is entrywise <=-8. Since R has zero diagonal, its product with
+R is entrywise <=-8 and is dominated by LL, the constant -2 matrix.
+A final unmatched preparation is dominated by L, the constant -1 matrix.
+Pair replacements preserve duration and endpoints; the last single
+replacement changes only the free Alice terminal. Entrywise comparisons
+propagate through arbitrary prefixes and suffixes, including singular
+starts. Original and core optimized scores therefore agree at every
+physical horizon. Discarded individual word scores need not agree.
+
+2. A six-column certificate for EVERY mixed critical word
+
+Work first at the base toll a=beta, with pair matrices
+A_e=M_e tensor R in min-plus notation and pair gain bound
+
+  rho=2*tau=2/9-t/3.
+
+Use the following columns. They depend on t,r,b and the FIXED beta,
+even when the actual Y excess is larger than beta:
+
+ c0=(0,0,0),
+ c1=(1/9, t-8/9, t-r-8/9),
+ c2=(1/9+(t-b)/3,
+     t/3-b/3-beta-8/9, t/3+2b/3-8/9),
+ c3=(2/9, 2t-16/9, 2t-r-16/9),
+ c4=(2/9+2(t-b)/3-beta,
+     2t/3+b/3-beta-16/9, 2t/3+4b/3-16/9),
+ c5=(1/3, 3t-8/3, 3t-r-8/3).                              (8)
+
+The dominator table is ordered X_+,X_-,Y_+,Y_-:
+
+       j     D_X+  D_X-  D_Y+  D_Y-
+       0       0     1     0     2
+       1       0     3     0     3
+       2       0     0     0     4
+       3       0     5     2     0
+       4       0     0     0     0
+       5       0     3     0     0
+
+For each coordinate source i=0,1,2 choose the following WHOLE two-edge
+Bob path i->k->l. Each cell lists its three codes kl, in source order.
+
+       j       X_+          X_-          Y_+          Y_-
+       0    00/00/00     00/00/10     00/20/00     00/20/00
+       1    00/00/22     00/11/11     00/22/22     22/22/22
+       2    01/11/11     11/11/11     01/11/01     01/22/22
+       3    00/00/22     00/11/11     00/22/22     22/22/22
+       4    01/11/11     11/11/11     01/11/01     01/22/22
+       5    02/02/22     02/11/11     02/22/22     22/22/22
+
+Here are complete finite certificates for the 24 componentwise claims
+
+  A_e c_j <= rho*1+c_{D_e(j)}.                             (9)
+
+For each displayed path form its affine slack
+
+  rho+c_{D_e(j),i}-M_e(i,k)-R(k,l)-c_{j,l}.                 (10)
+
+At a=beta all 72 expressions are affine in the independent t,r,b.
+The parameter box has the eight rational vertices
+
+  {7/10,17/24} x {7/20,3/8} x {9/20,1/2}.
+
+Substitution gives 17 identically-zero slacks. Every other slack is at
+least 1/360 at all eight vertices. Therefore every expression (10) is
+nonnegative throughout the box by affine interpolation. All entries in
+(8) are <=1/3, and the third entry of each nonzero column is negative.
+The maximum entry over the box is exactly 1/3. The executable replay
+prints and verifies these exact facts from (6), (8) and the two tables;
+it needs no external certificate or numerical optimization.
+
+A minimum whole-pair cost is no larger than the displayed path's cost,
+so (10) proves (9). This argument uses affine PATH slacks; it does not
+infer an upper bound on a concave minimum from vertex samples.
+
+For actual a>=beta, every critical Y matrix decreases entrywise from
+its base value or stays equal: only its coupling entry changes. X and
+R are unchanged. Min-plus multiplication is monotone, so the SAME (9)
+continues to hold for the actual matrices, at arbitrarily large a.
+
+For a finite or nonempty singular row put
+
+  H(S)=max_{0<=j<=5} min_i(S_i+c_{j,i}).                    (11)
+
+The zero column, the column bounds and the negative third entries give
+
+  min S <= H(S) <= min S+1/3,       H(0)=0.
+
+Row/column duality, associativity of finite minima, and (9) give
+
+  H(T_{eR}(S))
+    =max_j min_i(S_i+(A_e c_j)_i)
+    <=rho+H(S).                                           (12)
+
+This also holds for prescribed Bob starts: no subtraction of infinities
+occurs. Iteration bounds EVERY critical word with k pairs by
+F(w;S)<=k*rho+H(S), with arbitrary signs, axes and switch counts.
+It is not a bounded-length search or a statement about a sampled orbit.
+
+3. Loops, all physical horizons and every start
+
+The exact identity H(T_L(S))=min S-1<=H(S)-1 follows from H(0)=0.
+Thus an A-to-A core word of k pairs and l loops has
+
+  F(w;S)<=2k*tau-l+H(S)
+          <=(2k+l)*tau+H(S),                              (13)
+
+because -1<=tau. If the last critical edge is unmatched, append its
+legal R hypothetically. This does not change its terminal minimum, and
+the bound gains one extra tau<=0. Hence (13) remains an upper bound at
+the ORIGINAL, one-edge-shorter horizon. Both terminals stay free.
+
+For all prescribed/free Bob roots min S=0 and H(S)<=1/3. For Alice A
+this proves H_n<=n*tau+1/3. For Alice B, the first edge is its original
+R, of minimum increment zero, and its row has H<=1/3. Hence for n>=1
+
+  H_n<=(n-1)*tau+1/3.
+
+On (1), -1/144<=tau<=-1/180. Consequently both upper bounds are less
+than n*tau+1/2. The n=0 case and free Alice start also satisfy that
+bound. Preparation elimination extends it to all original eleven-edge
+words, at their actual horizons. No high-toll or below-angle transfer
+assumption on Y has been introduced.
+
+4. Matching lower bound against entire Bob walks
+
+Let q=1-t, d=t-r and C=(0,d,1). From (1), d>q>0 and
+3t-r-1<1, while 3t>=2. The native pair-boundary active values under
+P are
+
+  d -> d-q -> 3t-r-1 -> d,
+
+with parked value 1 throughout. The actual pair gains are respectively
+q/3, -t/3, q/3. For the first minus, min(d,1-r)=d>=q.
+The plus does not cap at 1 because 3t-r-1<1. For the last minus,
+3t-r-1>=1-r because 3t>=2, so the coupling minimum wins and returns d.
+All these comparisons are weak and retain ties. Therefore the SIX
+original physical matrices, with all Bob competitors retained, satisfy
+
+  T_P(C)=C+6*tau*1.                                       (14)
+
+At the six individual physical edges attaining predecessor triples are
+(0,1,0),(0,1,0),(0,1,0),(0,1,0),(0,2,0),(0,1,0).
+The replay verifies each triple against all competing predecessors
+by affine vertex inequalities (432 exact comparisons).
+
+If B_P(i,j) is the minimum entire six-edge Bob response with those
+endpoints, (14) implies
+
+  B_P(i,j)>=6*tau+C_j-C_i  for EVERY i,j.                  (15)
+
+These inequalities telescope on entire responding walks over repeated
+periods. Equivalently, monotonicity and additive equivariance iterate
+(14) without ever restarting Bob.
+
+For every Bob start, L from A or RL from B gives the actual row -1.
+Since 0<=C_i<=1, this is componentwise >=C-2*1. After k periods it is
+therefore >=C+(6k*tau-2)*1. An incomplete period has at most three X
+edges, each with every entry >=-1 on (1), and nonnegative R edges.
+Its score is at least 6k*tau-5. At physical horizon
+n=m+6k+j, where m=1 or 2 and 0<=j<=5, tau<=0 implies
+6k*tau-5>=n*tau-5. The finitely many horizons before the prefix also
+satisfy this bound directly. This proves the lower half of (3) for
+all starts, and establishes the infinite word's rate at every physical
+horizon. It uses only X critical edges, so (2) follows as well.
+
+5. Dense core rows coexist with exact finite computation
+
+Assume (5). From the box and a>=beta,
+
+  e-(1-t)=2t-r-a-1
+    <=2*(17/24)-7/20-1/15-1=0.
+
+The irrationality hypothesis excludes equality e/(1-t)=1. Thus
+0<e<1-t, and b>=9/20>3/10>=1-t>e. These are precisely the additional
+angular and positive-excess requirements of Theorem 208.4, with
+0<r<t<1 and 0<a<d. Starting at the actual zero row, that theorem's
+literal four/six-edge macros reach a dense subset of
+
+  (0,z,z-a),       t<=z<=1.
+
+The open inequalities in the box and beta<a<d leave nonempty interior
+in all four real parameters; irrational ratios occur densely there.
+This exact-value result therefore applies inside, not just on the
+finite-balance side of, the mixed infinite-state region.
+
+For every fixed t,r,b in (1), a->V is CONSTANT on [1/15,infinity),
+including the balance point a=d. Here b>d throughout the box. Thus for
+irrational t the discontinuous reachability transition of Proposition
+208.6 occurs in this family while the actual optimized value stays
+exactly constant. Infinite-state reachability alone does not force any
+arithmetic or computation obstruction, even at this transition.
+
+For the published fixture, all inequalities in (1) are strict and
+
+  e/(1-t)=(2+3*sqrt(2))/8 is irrational.
+
+Theorem 208.4's particular rotation itinerary has rate
+
+  lambda=-(t+b-e)/(3*(4+2e/(1-t)))
+        =(10-81*sqrt(2))/1836,
+
+whereas the actual optimized rate is (2). Their exact difference is
+
+  V-lambda=(97-36*sqrt(2))/918>0.                          (16)
+
+For example 97^2>2*36^2 proves the last sign. The published pure-X
+period was already a lower witness; the new six-column bound proves
+its optimality over ALL mixed words on the whole region (1).
+
+For K inputs, checking (1) and returning (2) uses finitely many rational
+field operations and ordered K comparisons. For any z=p+q*sqrt(2) the
+sign comparison terminates by rational sign tests and, when necessary,
+squaring numbers with known opposite signs. There is no limiting
+search, row-state enumeration or rationality conjecture in this output.
+Theorem 208.4's failure of a deterministic all-word quotient is compatible
+with this result and is not used as evidence against K membership.
+
+6. Replay, attribution and remaining scope
+
+Run from this directory, assertions enabled:
+
+  python3 -B replay.py
+
+The standard-library replay contains all columns, paths and bounds. It
+verifies 576 exact rational Bellman vertex comparisons, the nonzero
+slack floor 1/360, the column bounds, and 432 physical eigenperiod
+competitor comparisons. A separately written ordered Q(sqrt(2)) scalar
+and literal-matrix implementation then checks the published fixture,
+all 3^7 entire six-edge Bob paths (with endpoints retained), original
+versus core horizons 0--5 at all twelve start conventions, and 64
+complete physical rotation macros after the actual entry prefix.
+Its captured output is replay-output.json. Those finite physical checks
+supplement the universal affine proof and induction above; they do not
+replace its unbounded-word quantifier. No blind independent review is
+claimed: both implementations were written serially in this session.
+
+The original question belongs to Tom Meyerovitch and Aidan Young.
+Theory sections 203--205 already supply the max-of-min column-potential
+method and affine whole-path certificates; sections 206--207 supply
+the literal all-toll matrices, preparation domination, starts and return
+conventions. Section 208 supplies the mixed strip and dense rotation,
+and explicitly records the pure-X period at its field fixture as a
+lower witness. Those antecedents are reused, not claimed as new.
+The addition here is the six-column upper certificate, its explicit
+unbounded-toll parameter region intersecting the dense strip, matching
+all-start physical optimum and uniform horizon bounds.
+
+The X range in (1) is outside the earlier section 204 box. Its tolls
+are below section 205's X lower bound 2t-5/6. The dense part a<d is
+outside section 208.2's finite mixed balance class a>=d. Thus the
+infinite-state result is not merely an application of those existing
+optimized-value regions.
+
+General mixed-strip optimization outside this certified region,
+unrestricted primitive-graph Q6.1 and Q6.2 remain unresolved. No
+undecidability or non-K-membership obstruction is proved here. This
+delivery uses ordinary mathematics and exact executable evidence,
+without worktrees, shared/external mutation, or Lean. No temporary
+downloads or build trees were needed; only these local proof/evidence
+artifacts are retained.

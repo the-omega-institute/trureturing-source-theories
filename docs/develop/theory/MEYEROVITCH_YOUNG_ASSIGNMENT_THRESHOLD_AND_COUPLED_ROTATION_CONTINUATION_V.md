@@ -278,3 +278,699 @@ python3 -B publication/mixed_positive_check.py
 These exact finite checks supplement the universal proofs above. The earlier min-plus row/reset framework, §203's closed guards and last-cut forms, §206's physical conventions and preparation elimination, and §207's above-angle maps retain their original credit. The new results are repository-derived mathematical deductions; no exhaustive external priority claim, Lean/kernel verification or frozen acceptance is asserted. The residual unclassified part of $0<a<d$, general unequal-toll mixed optimization and unrestricted primitive-graph Q6.1/Q6.2 remain open here.
 
 ## 追加锚（本行以下为增补区）
+
+## 209. Exact optimized rates across a full-dimensional mixed seam and a dense positive strip
+
+This append is prepared against the common Theory revision
+`128731aaafb1d3cf8100a0767498d4d5475dc534`, including §§203–208.
+It uses the literal physical game of §206.1 and §208.1. The raw-column
+method belongs to §§203–205, the same-horizon preparation elimination to
+Lemma 206.1, and the dense core rotation and the six-edge lower witness
+to §208. The additions are all-mixed-word upper certificates matching
+that lower witness on explicit parameter regions. They include a
+full-dimensional narrow box crossing the actual seam, a stronger
+fixed-angle slice, and a broader angular box with a closed affine toll floor.
+
+Meyerovitch and Young, *Rationality and computability of the covering
+radius for sofic shifts*, [arXiv:2603.21449v1, §4, displayed game before
+(6)](https://arxiv.org/html/2603.21449v1#S4.E6), define
+
+$$
+V_n(G,H,P)=\max_{p\in\mathcal W_n(H)}\min_{q\in\mathcal W_n(G)}
+                 \sum_{i=1}^n P(q_i,p_i),\qquad
+V(G,H,P)=\lim_{n\to\infty}V_n(G,H,P)/n.
+$$
+
+Thus Alice chooses one whole walk before Bob chooses one whole responding
+walk. The displayed formula fixes Bob in $G$, resolving the adjacent
+prose's $H/H$ typo. Their [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+asks for exact finite-time output and membership in $K=\mathbb Q(\sqrt2)$
+for arbitrary primitive graph pairs. The theorem below answers these
+requests on the stated family. General Q6.1 and Q6.2 remain open here.
+
+### 209.1. Three closed value regions and the original physical game
+
+**Theorem 209.1 (A full-dimensional exact-value box across the mixed seam).**
+Keep all eleven original edges and all nine Bob transitions of §208.1.
+Write $t=\theta_X$, $r=r_X$, $b=\theta_Y$, $a=r_Y-b$. Suppose
+
+$$
+ \frac7{10}\le t\le\frac{17}{24},\qquad
+ \frac7{20}\le r\le\frac38,\qquad
+ \frac{471}{1000}\le b\le\frac{59}{125},\qquad a\ge-\frac1{16}.
+$$
+
+For every independently prescribed or free Alice/Bob start and free
+terminals, the optimized value is $V=V_X=\tau=1/9-t/6$ and every
+original or preparation-free physical horizon obeys
+$n\tau-5\le H_n\le n\tau+1/2$. The actual words $LP^\infty$ from
+$A$ and $RLP^\infty$ from $B$, with $P=X_-RX_+RX_-R$, attain the rate.
+In $V_X$ only Alice's critical choices are restricted to X; all Bob
+transitions, original preparations and the loop remain available.
+The theorem holds for real parameters and includes both $a=-1/16$ and
+$a=0$. At represented $K$ inputs it gives exact finite-time output and
+terminating closed value-threshold comparison. Its proof is the ten-column
+certificate in §209.3 and the common physical proof in §§209.4–209.5.
+
+**Theorem 209.2 (A broader angular box at the closed affine toll floor).**
+Write $t=\theta_X$, $r=r_X$, $b=\theta_Y$, $a=r_Y-\theta_Y$, and suppose
+
+$$
+\frac7{10}\le t\le\frac{17}{24},\qquad
+\frac7{20}\le r\le\frac38,\qquad
+\frac9{20}\le b\le\frac12,\qquad
+ a\ge f(t,b):=\max\left(\frac{2(t-b)}3-\frac19,\ t-\frac23\right).
+\tag{209.1}
+$$
+
+Keep all eleven original edges, their original costs and all nine Bob
+transitions. For every independently prescribed or free Alice/Bob start,
+with both terminals free, the original optimized physical value and the
+X-only critical value satisfy
+
+$$
+ V=V_X=\tau:=\frac19-\frac t6.
+\tag{209.2}
+$$
+
+In the X restriction only Alice's critical edges are restricted; Bob's
+whole graph, the loop and all original preparations remain available.
+For every integer physical horizon $n\ge0$, the optimized total scores
+$H_n$ in either original game, and in their preparation-free cores, obey
+
+$$
+ n\tau-5\le H_n\le n\tau+\frac12.
+\tag{209.3}
+$$
+
+The fixed six-edge physical period
+
+$$
+ P=X_-RX_+RX_-R
+\tag{209.4}
+$$
+
+attains the rate after $L$ from Alice $A$, or $RL$ from Alice $B$.
+There is no upper bound on $a$. The constant floor $a\ge11/180$ is a
+sufficient uniform specialization, improving the ancestor's $1/15$.
+All claims hold for real inputs in (209.1); for $K$ inputs, (209.2) is a
+finite-time exact output in $K$, and comparison with any closed threshold
+$z\in K$ is the terminating field comparison $1/9-t/6\ge z$, including
+equality. This theorem does not assert an exact finite-horizon quotient.
+
+**Theorem 209.3 (Stronger endpoint on the fixed angular slice).**
+At $t=\sqrt2/2$, $r=\sqrt2/4$, $b=\sqrt2/3$, the same exact rate,
+all-start bounds, attaining period and closed threshold conclusions hold
+for EVERY real $a\ge-1/8$. In particular $V=1/9-\sqrt2/12$.
+This is an extension of Theorem 209.1 in the $a$ direction at this fixed
+triple, including $a=-1/8$ and every positive excess, with no upper toll
+bound. The eleven fixed columns in §209.3 and the same common physical
+proof establish the claim. It is a sufficient slice, without maximality
+asserted.
+
+For clarity, recall every physical cost. With local coordinates
+$(0,\mathrm{active},\mathrm{parked})$, angle $u$, toll $v$, and $h=u$
+or $u-1$, use
+
+$$
+ C_v(h)=\begin{pmatrix}0&\min(1,1-h)&1\\
+ -\max(0,-h)&0&1\\0&-v&0\end{pmatrix},\qquad
+ M(h)_{ij}=C_v(h)_{ij}+(-h,2h,-h)_j/3.
+\tag{209.5}
+$$
+
+For $X$ take $(u,v)=(t,r)$. For $Y$ take $(u,v)=(b,b+a)$ and exchange
+indices $1,2$ in both rows and columns, including the shifts. Retain
+
+$$
+ R=\begin{pmatrix}0&1&1\\0&0&1\\0&1&0\end{pmatrix},\qquad L_{ij}=-1.
+$$
+
+Alice's four critical edges go $A\to B$, $R$ goes $B\to A$, and $L$
+goes $A\to A$. Each of four preparations replaces $-v$ in (209.5) by
+$1$ and subtracts $10$ from every entry. The fifth is $U_I=R-10:A\to B$.
+All edges have duration one. The core removes just those five preparations.
+Alice's adjacencies are $\left(\begin{smallmatrix}1&9\\1&0\end{smallmatrix}\right)$
+and $\left(\begin{smallmatrix}1&4\\1&0\end{smallmatrix}\right)$; their
+squares and Bob's adjacency are positive. These are actual primitive graph
+inputs to the original question.
+
+For an incoming conditional Bob row $S$, put
+
+$$
+ T_e(S)_j=\min_i(S_i+M_e(i,j)),\qquad F(w;S)=\min_jT_w(S)_j.
+\tag{209.6}
+$$
+
+Use $S=(0,0,0)$ for free Bob start, and one zero with two $+\infty$
+entries for a prescribed start. A row is called nonempty when at least
+one entry is finite. Splitting a whole Bob response at its last physical
+edge proves (209.6). No intermediate boundary restarts Bob or supplies
+Alice with a realized Bob endpoint. The maps preserve order and commute
+with common scalar additions. Directly, $R$ preserves the minimum and
+sends a nonempty row to $s\mathbf1+(0,x,y)$, $0\le x,y\le1$, with
+$s=\min S$. Also $T_L(S)=(\min S-1)\mathbf1$.
+
+The preparation argument is exactly Lemma 206.1, with a loose bound
+sufficient here. Every uncharged preparation entry is less than $2$,
+so every charged one is less than $-8$. Choosing the zero diagonal entry
+of $R$ shows that its preparation-return product is entrywise at most
+$-8$, hence is dominated by $L\otimes L$, the constant $-2$ matrix.
+A final unmatched preparation is dominated by $L$, the constant $-1$
+matrix. Pair replacements preserve physical duration and endpoints;
+the final single replacement changes only the free Alice terminal.
+Entrywise order propagates through arbitrary prefixes and suffixes,
+including singular starts. Therefore original and core optimized scores
+agree at exactly the same horizons and starts. This also applies under
+the X restriction. No discarded word's individual score is identified
+with its replacement's score.
+
+### 209.2. Six columns and a universal whole-pair certificate
+
+Put $\rho=2\tau=2/9-t/3$. In the following columns use the ACTUAL $a$:
+
+$$
+\begin{aligned}
+c_0&=(0,0,0),\\
+c_1&=(1/9,\ t-8/9,\ t-r-8/9),\\
+c_2&=(1/9+(t-b)/3,\ (t-b)/3-a-8/9,\ (t+2b)/3-8/9),\\
+c_3&=(2/9,\ 2t-16/9,\ 2t-r-16/9),\\
+c_4&=(2/9+2(t-b)/3-a,\ (2t+b)/3-a-16/9,\ (2t+4b)/3-16/9),\\
+c_5&=(1/3,\ 3t-8/3,\ 3t-r-8/3).
+\end{aligned}
+\tag{209.7}
+$$
+
+For $A_e=M_e\otimes R$ the dominator and whole-path tables are below,
+in critical-edge order $X_+,X_-,Y_+,Y_-$. A code $kl$ means that a source
+coordinate $i$ uses the WHOLE two-edge Bob path $i\to k\to l$. Each cell
+lists its codes for $i=0,1,2$ in that order.
+
+```text
+j    D_X+ D_X- D_Y+ D_Y-
+0      0    1    0    2
+1      0    3    0    3
+2      0    0    0    4
+3      0    5    2    0
+4      0    0    0    0
+5      0    3    0    0
+
+j       X+          X-          Y+          Y-
+0    00/00/00    00/00/10    00/20/00    00/20/00
+1    00/00/22    00/11/11    00/22/22    22/22/22
+2    01/11/11    11/11/11    01/11/01    01/22/22
+3    00/00/22    00/11/11    00/22/22    22/22/22
+4    01/11/11    11/11/11    01/11/01    01/22/22
+5    02/02/22    02/11/11    02/22/22    22/22/22
+```
+
+For each of these 72 paths form the affine slack
+
+$$
+ s_{jei}=\rho+(c_{D_e(j)})_i-M_e(i,k)-R(k,l)-(c_j)_l.
+\tag{209.8}
+$$
+
+Write $f_1=2(t-b)/3-1/9$, $f_2=t-2/3$. Direct substitution gives
+46 slacks independent of $a$, and 26 with coefficient $1$ in $a$.
+Every independent slack is nonnegative on the three-dimensional box.
+For 25 of the remaining slacks, substitution $a=f_1$ is nonnegative
+on the box. The sole exception is $(j,e,i)=(4,Y_-,0)$, for which
+$s=a-f_2$. In particular
+
+$$
+ s_{2,Y_+,0}=s_{2,Y_+,2}=a-f_1,\qquad s_{4,Y_-,0}=a-f_2.
+\tag{209.9}
+$$
+
+Here is a complete finite certificate for the other signs: the following
+triples are the minima over the eight rational box vertices of each
+affine slack after the indicated supporting substitution. Use $a=0$ for
+an $a$-independent slack, $a=f_1$ for a coefficient-one slack, and $a=f_2$
+only for $(4,Y_-,0)$. Each cell lists minima for sources $0,1,2$.
+
+```text
+j         X+                      X-                     Y+                       Y-
+0   (2/9,2/9,2/9)             (0,0,0)            (49/360,8/45,49/360)           (0,0,0)
+1   (1/9,1/9,271/360)         (0,0,0)            (1/40,32/45,11/60)           (13/180,181/180,2/15)
+2   (1/15,13/36,32/45)        (1/36,37/36,62/45) (0,1,0)                      (0,0,0)
+3   (0,0,14/15)               (0,0,0)            (1/9,2/45,2/45)              (11/360,187/120,371/360)
+4   (7/18,49/72,371/360)      (25/72,97/72,611/360) (23/72,95/72,23/72)       (0,107/72,23/24)
+5   (41/360,41/360,401/360)   (1/360,13/36,13/36) (1/36,193/180,49/90)        (19/90,313/180,109/90)
+```
+
+The vertices are
+$\{7/10,17/24\}\times\{7/20,3/8\}\times\{9/20,1/2\}$.
+After each supporting substitution its slack is affine, so vertex
+nonnegativity proves nonnegativity throughout the box. The actual
+$a\ge\max(f_1,f_2)$ is at least that slack's supporting floor, and all
+$a$ coefficients are nonnegative. Consequently all 72 slacks are
+nonnegative on the UNBOUNDED region (209.1), including both facets and
+their switching line $3t+6b=5$. This argument does not sample the
+piecewise-affine maximum floor at the box vertices and infer an invalid
+interior bound. It proves each supporting affine inequality first.
+Equations (209.9) also show why strict slack margins cannot be required
+at the closed boundary. These are sufficient conditions for this
+specified path certificate, with no claim of an optimal parameter domain
+for other paths, potentials or value arguments.
+
+A native minimum is at most the specified whole-path cost, so (209.8)
+proves the 24 componentwise inequalities
+
+$$
+ A_ec_j\le\rho\mathbf1+c_{D_e(j)}.
+\tag{209.10}
+$$
+
+The paths need not minimize throughout the region. This avoids inferring
+an upper bound on a concave minimum from vertex samples. Every column
+entry is at most $1/3$: check the affine entries at $a=f_1$ on the eight
+vertices, then use their nonpositive coefficients in $a$. The third
+coordinate of each nonzero column is strictly negative there and remains
+so. Thus, for every nonempty finite or singular row,
+
+$$
+ \min S\le\mathcal H(S):=\max_{0\le j\le5}\min_i(S_i+(c_j)_i)
+       \le\min S+1/3,\qquad \mathcal H(0)=0.
+\tag{209.11}
+$$
+
+Associativity of finite minima and row/column duality yield
+
+$$
+\begin{aligned}
+\mathcal H(T_{eR}(S))
+ &=\max_j\min_i(S_i+(A_ec_j)_i)\\
+ &\le\rho+\max_j\min_i(S_i+(c_{D_e(j)})_i)
+ \le\rho+\mathcal H(S).
+\end{aligned}
+\tag{209.12}
+$$
+
+This remains valid for singular starts, with no subtraction of infinities.
+Iteration bounds EVERY critical word of $k$ pairs by
+$F(w;S)\le k\rho+\mathcal H(S)$, allowing arbitrary signs, axis switches
+and lengths. It is an all-word induction, not a bounded orbit search.
+Also $f_2\ge1/30>0$ and both $f_1,f_2\le11/180$ on the box, proving
+the uniform specialization in Theorem 209.2.
+
+### 209.3. Two fixed-base certificates through the seam
+
+For Theorem 209.1 set $a_0=-1/16$ and keep the following ten columns
+FIXED in $a$. A coordinate displayed as $(p_0,p_t,p_r,p_b)$ means
+$p_0+p_tt+p_rr+p_bb$; the three coordinates of each row follow global
+Bob order $0,1,2$.
+
+```text
+0  (0,0,0,0)  (0,0,0,0)  (0,0,0,0)
+1  (1/9,0,0,0)  (-8/9,1,0,0)  (-8/9,1,-1,0)
+2  (1/9,1/3,0,-1/3)  (-119/144,1/3,0,-1/3)  (-8/9,1/3,0,2/3)
+3  (2/9,0,0,0)  (-16/9,2,0,0)  (-16/9,2,-1,0)
+4  (-1/9,2/3,0,-2/3)  (-151/144,2/3,0,-2/3)  (-10/9,2/3,0,4/3)
+5  (-7/9,2/3,0,4/3)  (-247/144,2/3,0,1/3)  (-16/9,2/3,0,4/3)
+6  (1/3,0,0,0)  (-8/3,3,0,0)  (-8/3,3,-1,0)
+7  (0,1,0,-1)  (-31/16,1,0,1)  (-2,1,0,2)
+8  (-2/9,4/3,0,-4/3)  (-311/144,4/3,0,2/3)  (-20/9,4/3,0,8/3)
+9  (-1/9,5/3,0,-5/3)  (-439/144,5/3,0,7/3)  (-28/9,5/3,0,10/3)
+```
+
+The next table gives the four dominators followed by four whole-path
+cells, in $X_+,X_-,Y_+,Y_-$ order. The path coding is that of §209.2.
+
+```text
+j   dominators     X+          X-          Y+          Y-
+0   0 1 0 2    00/00/00  00/00/10  00/00/00  00/20/00
+1   0 3 0 2    00/00/00  00/11/11  00/00/00  22/22/22
+2   0 1 4 5    00/00/00  11/11/11  00/11/22  22/22/22
+3   0 6 2 0    00/00/00  00/11/11  00/22/22  22/11/00
+4   0 0 0 7    00/00/00  11/00/10  00/00/00  00/22/22
+5   0 0 0 0    01/01/01  11/01/10  01/01/01  22/11/00
+6   0 3 0 0    02/02/02  02/11/11  02/02/02  22/11/00
+7   1 1 8 5    00/11/11  11/11/11  00/11/22  22/22/22
+8   0 0 0 9    00/00/00  11/00/10  00/00/00  00/22/22
+9   1 1 8 5    00/11/11  11/11/11  01/11/22  22/22/22
+```
+
+For each $j,e,i$ substitute these columns and paths into (209.8), with
+$a=a_0$. Since each angle is strictly between zero and one, a fixed
+critical sign has affine physical entries on the entire box. All 120
+specified path slacks are therefore affine in $(t,r,b)$. At the eight
+vertices
+
+$$
+ \{7/10,17/24\}\times\{7/20,3/8\}\times\{471/1000,59/125\},
+$$
+
+the 960 rational comparisons are nonnegative. The standalone static
+replay expands every physical entry separately and verifies these
+comparisons. The zero column is present, every coordinate is at most
+$1/3$ at the vertices, and every nonzero column's third coordinate is
+strictly negative there. Affine interpolation proves all these properties
+throughout the box. Thus (209.10)–(209.12) hold with this ten-column list
+at $a_0$.
+
+Increasing $a$ decreases just the coupling entry in each critical Y
+matrix. All other matrices and these columns stay fixed. Min-plus order
+therefore preserves the SAME componentwise inequalities for every
+$a\ge a_0$, including equality and passage through zero. No above-angle
+row formula, positive-excess assumption, finite core quotient or
+reachability hypothesis is used. In particular $b+a\ge471/1000-1/16>0$
+even at the negative endpoint. The only angle bounds needed for the
+physical proof below also hold in this narrow box.
+
+For Theorem 209.3 use $a_0=-1/8$ at the fixed angular triple. Here a
+coordinate pair $(p,q)$ means the EXACT field element $p+q\sqrt2$.
+The eleven fixed columns and their dominators are
+
+```text
+j        coordinate 0          coordinate 1          coordinate 2
+0  (0,0)  (0,0)  (0,0)
+1  (-1/9,1/9)  (-71/72,1/9)  (-10/9,7/9)
+2  (-2/9,2/9)  (-151/72,8/9)  (-20/9,14/9)
+3  (1/9,0)  (-8/9,1/2)  (-8/9,1/4)
+4  (-1/3,1/3)  (-77/24,5/3)  (-10/3,7/3)
+5  (1/9,1/18)  (-55/72,1/18)  (-8/9,7/18)
+6  (2/9,0)  (-16/9,1)  (-16/9,3/4)
+7  (0,1/6)  (-15/8,5/6)  (-2,7/6)
+8  (-1/9,5/18)  (-215/72,29/18)  (-28/9,35/18)
+9  (-2/9,7/18)  (-295/72,43/18)  (-38/9,49/18)
+10  (1/3,0)  (-8/3,3/2)  (-8/3,5/4)
+
+j   D_X+ D_X- D_Y+ D_Y-
+0   0 3 0 5
+1   0 0 0 7
+2   0 0 0 8
+3   0 6 0 4
+4   0 0 0 9
+5   0 4 1 9
+6   0 10 5 0
+7   3 4 2 9
+8   3 3 4 9
+9   3 3 4 9
+10   0 6 0 0
+```
+
+For every displayed column and edge compute all three entries of
+
+$$
+ (A_ec_j)_i=\min_{k,l}(M_e(i,k)+R(k,l)+(c_j)_l)
+$$
+
+at this fixed base. Direct ordered-$K$ comparison gives all 44
+componentwise inequalities (209.10), including all 132 coordinate
+comparisons. The static replay uses rational sign tests and rational
+squares with known signs, with no numerical tolerance or discovery
+iteration. It also checks the zero column, the bound $1/3$ and strictly
+negative third coordinates of the other columns. The fixed potential
+therefore satisfies (209.11)–(209.12). The same entrywise monotonicity
+extends it to EVERY real $a\ge-1/8$, including the negative endpoint.
+Here $b-1/8>0$. As in the box, the lower bound uses only X and is unchanged.
+These are finite certificates of the optimized value; they do not
+assert finiteness of the actual conditional-row orbit.
+
+### 209.4. Loops, all starts and exact physical horizons
+
+For each of the three column lists, the reset and (209.11) give
+$\mathcal H(T_L(S))=\min S-1\le\mathcal H(S)-1$.
+An $A$-to-$A$ core word with $k$ critical pairs and $l$ loops therefore has
+
+$$
+ F(w;S)\le 2k\tau-l+\mathcal H(S)
+          \le(2k+l)\tau+\mathcal H(S),
+\tag{209.13}
+$$
+
+because $\tau\ge-1$. If a critical edge is unmatched at the end, append
+its legal $R$ hypothetically. The terminal minimum is unchanged; the
+completed word has one more physical edge. Its bound is
+$(n+1)\tau+\mathcal H(S)\le n\tau+\mathcal H(S)$ because $\tau\le0$.
+The estimate is therefore valid at the original odd or even horizon,
+without changing the optimization's free-terminal convention.
+
+Every prescribed/free Bob root has $\min S=0$, so $\mathcal H(S)\le1/3$.
+For Alice $A$ this gives $H_n\le n\tau+1/3$. From Alice $B$, for
+$n\ge1$, the mandatory initial $R$ has minimum gain zero; its row still
+has $\mathcal H\le1/3$, so
+$H_n\le(n-1)\tau+1/3$. On all three stated regions,
+$-1/144\le\tau\le-1/180$. Hence both upper bounds are below
+$n\tau+1/2$. Horizon zero has score zero. Free Alice start takes the
+maximum of the two prescribed-start optima after each whole-word Bob
+minimum, and satisfies the same bound. Same-horizon preparation
+elimination extends it to the full original eleven-edge game.
+
+### 209.5. Attaining six-edge period against whole Bob walks
+
+Set $q=1-t$, $d=t-r$ and $C=(0,d,1)$. The box gives $d>q>0$,
+$3t-r-1<1$, and $3t\ge2$. The literal pair-boundary active coordinates
+under (209.4) are
+
+$$
+ d\longmapsto d-q\longmapsto 3t-r-1\longmapsto d,
+\tag{209.14}
+$$
+
+with parked coordinate one throughout; the gains are $q/3,-t/3,q/3$.
+For the first minus, $\min(d,1-r)=d\ge q$. The plus does not cap at one,
+since $3t-r-1<1$. At the last minus, $3t-r-1\ge1-r$ because $3t\ge2$,
+so the coupling minimum returns $d$. All comparisons retain ties.
+At the six individual physical edges an attaining predecessor triple
+is, in order,
+$(0,1,0),(0,1,0),(0,1,0),(0,1,0),(0,2,0),(0,1,0)$.
+All their competing predecessor differences are affine and nonnegative
+at the eight vertices, giving 432 exact comparisons. Thus the SIX
+physical matrices, with every Bob competitor retained, satisfy
+
+$$
+ T_P(C)=C+6\tau\mathbf1.
+\tag{209.15}
+$$
+
+If $B_P(i,j)$ is the minimum cost of a whole six-edge Bob response from
+$i$ to $j$, (209.15) implies
+
+$$
+ B_P(i,j)\ge6\tau+C_j-C_i\quad\text{for every }i,j.
+\tag{209.16}
+$$
+
+These inequalities telescope along entire responding walks through
+repeated periods, with their actual intermediate Bob vertices. There is
+no period-boundary restart. Monotonicity and additive equivariance also
+iterate (209.15) directly.
+
+For every Bob start, the legal prefix $L$ from $A$, or $RL$ from $B$,
+produces exactly $-\mathbf1$. Since $0\le C_i\le1$, this is at least
+$C-2\mathbf1$. After $k$ periods its row is at least
+$C+(6k\tau-2)\mathbf1$. An incomplete period has at most three $X$
+edges, each with every entry at least $-1$ on this box, and nonnegative
+$R$ edges. Its score is therefore at least $6k\tau-5$. At actual horizon
+$n=m+6k+j$, where $m=1$ or $2$ and $0\le j\le5$, this is at least
+$n\tau-5$ because $\tau\le0$. The horizons before the prefix have
+score zero for the empty word or the initial $R$, and satisfy the same
+bound. This proves the lower half of (209.3) for every start. The period
+uses only X critical edges, so both $V$ and $V_X$ equal $\tau$.
+The upper bound applies to the same infinite word's finite prefixes,
+proving its attained rate at every physical horizon.
+
+### 209.6. Actual seam density and the precise positive-strip overlap
+
+At $a=0$ in Theorem 209.1, $0<r<t<1$ and $d=t-r<b<1$.
+When $d$ is irrational, the ORIGINAL hypotheses of Theorem 208.3 hold.
+Its actual four-edge critical macros from zero give dense diagonal rows
+$(0,x,x)$, $0\le x\le1$. Theorem 209.3's seam has
+$d=\sqrt2/4$, so it meets this irrationality condition. The optimized
+rate is (209.2); the seam rotation's rate $-(r+b)/12$ is a lower witness,
+not an alternative optimization formula. No density for $a<0$ is asserted.
+
+For either seam theorem the VALUE formula covers every $0<a<d$.
+Actual positive-strip density still requires ALL of (208.11):
+$0<a<d$, $e=d-a\in(0,1-t)$, $0<b<1$, $b\ge e$, and irrational
+$e/(1-t)$, together with $0<r<t<1$. The new optimized-value certificates
+do not remove these hypotheses. At the fixed slice this restricts the
+positive-strip density claim to
+$3\sqrt2/4-1<a<\sqrt2/4$ with the stated irrational ratio.
+The separate density theorem at $a=0$ uses its own rotation, not a
+limit argument from this positive subinterval.
+
+The following is the precise overlap of the broader theorem with Theorem 208.4. In addition to
+(209.1), require
+
+$$
+ a\ge f(t,b),\qquad 2t-r-1<a<d=t-r,\qquad
+ \frac{d-a}{1-t}\notin\mathbb Q.
+\tag{209.17}
+$$
+
+The toll floor is included when it satisfies $a>2t-r-1$. Put $e=d-a$.
+Then $0<e<q=1-t$, and $b\ge9/20>3/10\ge q>e$.
+These are precisely the angular and positive-excess hypotheses of
+Theorem 208.4. The actual rows reached from zero by its literal
+four/six-edge critical macros have closure containing
+
+$$
+ (0,z,z-a),\qquad t\le z\le1.
+\tag{209.18}
+$$
+
+For completeness, $Y_+R$ from zero gives phase $(0,a,0)$.
+On $(0,z,z-a)$ the short macro $X_+RY_+R$ maps $z\mapsto z+e$
+with gain $-(t+b)/3$ for $a\le z\le1-e$. The long macro
+$X_-RX_+RY_+R$ maps $z\mapsto z+e-q$ with gain $(q-t-b)/3$
+for $1-e\le z\le1$. At their common contact both words are physical,
+with distinct outputs $z'=1$ and $z'=t$. After
+$\lceil(t-a)/e\rceil$ short entry macros, choosing the short word below
+$1-e$ and the long word otherwise implements irrational rotation by
+$e/q$ in coordinate $(z-t)/q$. This supplies actual density from the
+specified zero row, not density of virtual chart states.
+
+The dense overlap has nonempty interior in the four real parameters,
+with the irrational-ratio points dense in its open part. For every box
+triple $(t,r,b)$, one has $f(t,b)\le11/180<d$ and $2t-r-1<d$,
+so there are such $a$ arbitrarily close to $d$ from below. For irrational
+$t$, $b>d$ throughout this box, and Proposition 208.6's reachability
+transition at $a=d$ occurs while (209.2) stays constant on
+$[f(t,b),\infty)$.
+
+The ancestor's stronger constant floor $a\ge1/15$ automatically gave
+$e\le q$ by its box estimate, and irrationality excluded equality.
+The enlarged floor does not do that. For example
+
+$$
+ t=17/24,\quad r=7/20,\quad b=1/2,\quad a=f(t,b)=1/24
+ \quad\Longrightarrow\quad e-q=1/40>0.
+\tag{209.19}
+$$
+
+The value theorem includes this point, but Theorem 208.4 cannot certify
+its density. Thus neither a positive excess alone nor membership in the
+new value region is asserted to imply dense rows.
+
+Density and exact value do coexist ON the closed toll floor. One exact
+field fixture is
+
+$$
+ t=\sqrt2/2,\quad r=37/100,\quad b=23/50,\quad
+ a=f_1(t,b)=\sqrt2/3-94/225>f_2(t,b).
+\tag{209.20}
+$$
+
+All three box parameters are interior. Here
+
+$$
+ e=\sqrt2/6+43/900,\qquad
+ 0<e<q,\qquad
+ \frac e q=\frac{193}{450}+\frac{343}{900}\sqrt2\notin\mathbb Q.
+\tag{209.21}
+$$
+
+The exact inequalities follow by rational comparisons and squaring only
+known positive quantities. The replay checks the actual entry word and
+96 subsequent physical macros at this equality fixture. Irrational
+rotation supplies the unbounded density claim; finite macro checks
+supplement the displayed identities.
+
+The published strict fixture (208.19),
+$t=\sqrt2/2$, $r=\sqrt2/4$, $b=\sqrt2/3$, $a=1/8$, is also included.
+Its previously supplied lower period is now optimal over ALL mixed
+words, and
+
+$$
+ V=\frac19-\frac{\sqrt2}{12},\qquad
+ \lambda=\frac{10-81\sqrt2}{1836},\qquad
+ V-\lambda=\frac{97-36\sqrt2}{918}>0.
+\tag{209.22}
+$$
+
+Here $\lambda$ is §208.4's rotation itinerary rate; $97^2>2\cdot36^2$
+proves the strict sign. The new equality fixture uses a rational Y
+angle, which is allowed by Theorem 208.4; the relevant irrationality is
+$e/q$, not independent irrationality of both angles. No preparation
+closure claim requiring two irrational angles is inferred from it.
+
+### 209.7. Exact output, nonduplication, attribution and portable replay
+
+At $K$ inputs, checking any of the three stated regions and returning
+(209.2) uses only rational
+field operations and ordered $K$ comparisons. For $p+q\sqrt2$, its sign
+is decided by the signs of $p,q$ and, when they oppose, comparison of
+$p^2$ and $2q^2$, retaining equality. Thus every supplied closed value
+threshold terminates. There is no limiting search or row-state
+enumeration in this output. This is compatible with §208.4's obstruction
+to a finite deterministic evaluator of EVERY core word score; that
+obstruction does not exclude an optimized-value formula.
+
+The antecedent comparison was made at the common fixed SHA above.
+Section 203 supplies the max-of-min column method; its explicit value
+slice has different angles and both tolls below angle. Section 204's
+X angle lies in $[41/100,21/50]$, disjoint from (209.1). Section 205
+requires $r\ge2t-5/6$, whereas here $r\le3/8<2t-5/6$. Sections 206–207's
+solved high-toll and both-above-angle regions exclude this below-angle X.
+Section 208.2 already computes optimized horizons on the overlap
+$a\ge d$, but asserts no formula (209.2); its finite core excludes
+$a<d$. Section 208 explicitly records (209.4) at its field fixture as
+a LOWER witness and declines an exact small-strip value formula.
+Accordingly the all-mixed upper certificates, their four-parameter regions,
+closed negative and affine floors and uniform physical bounds are the additions.
+The period, dense-strip construction and column-potential method retain
+their antecedent attribution.
+
+The research author supplied the six-column certificate, period
+calculation and $1/15$ ancestor proof. The extension author supplied
+the affine floor, ten-column narrow seam box, eleven-column fixed slice,
+static column data and exact replays. This publication audit independently
+reconstructed the affine certificate, literal matrices, whole-Bob-path
+period comparison and original/core horizon checks, integrated all three column lists
+into the ancestor's physical proof, independently checked the new base
+certificates and negative-excess horizons, and stated the necessary
+seam and positive-strip density qualifications. It is an independent implementation and mathematical
+audit after reading the supplied proofs, not a blind second discovery.
+The original problem belongs to Tom Meyerovitch and Aidan Young. These
+additions are repository-derived, with no exhaustive external priority
+claim and no Lean/kernel or frozen acceptance asserted.
+
+The portable bundle is intended for `replay/q61-209/` at publication.
+It retains the [ancestor proof](../../../replay/q61-209/author/proof.txt),
+[extension proof](../../../replay/q61-209/author/extension-proof.txt),
+their unchanged replays under `author/`, the
+[independent checker](../../../replay/q61-209/independent_check.py), and
+[exact outputs and provenance](../../../replay/q61-209/provenance.json).
+From that bundle, with Python 3 standard library and assertions enabled,
+run
+
+```sh
+python3 -B author/replay.py
+python3 -B author/verify_threshold.py
+python3 -B independent_check.py
+python3 -B seam_check.py
+```
+
+Both independent checkers import no supplied checker or discovery routine.
+The compact seam checker verifies 960 rational path comparisons, 132
+fixed-slice coordinate comparisons, both negative endpoints and four
+physical seam contacts. It also checks literal horizons zero through five
+under all twelve start conventions on thirteen fixtures, and 28,431
+whole six-edge Bob paths. The new static JSON certificates retain their
+author data; no exploration loop is committed.
+
+The earlier independent checker imports no supplied checker. It reconstructs all
+72 affine path slacks, their supporting-floor signs, 432 physical
+period competitor comparisons, the preparation domination and column
+bounds. Its exact literal game checks 12 fixtures, including eight box
+corners at the closed floor, an interior switching-line contact, an
+unbounded-toll example, the published field fixture and (209.20).
+It checks all $3^7$ whole six-edge Bob paths per fixture (26,244 total),
+original/core horizons zero through five under all 12 start conventions
+(864 bounds), and the two actual dense macro itineraries. These finite
+checks supplement the universal affine proof and induction, rather than
+replace the all-word quantifier. Captured outputs and SHA-256 identities
+are retained in the delivery bundle's manifest.
+
+The unrestricted mixed-strip optimization problem outside this region,
+a maximal no-mixing domain, arbitrary primitive-graph Q6.1 and Q6.2
+remain unresolved. Neither undecidability nor a failure of $K$ membership
+is proved. At preparation-free $a\ge d$ the preceding finite quotient
+remains the applicable horizon algorithm; in the dense part the theorem
+asserts the exact rate and uniform error bound, without a finite quotient
+preserving every optimized horizon.
+
+## 追加锚（本行以下为增补区）

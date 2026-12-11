@@ -1,0 +1,129 @@
+### 209.2. Six columns and a universal whole-pair certificate
+
+Put $\rho=2\tau=2/9-t/3$. In the following columns use the ACTUAL $a$:
+
+$$
+\begin{aligned}
+c_0&=(0,0,0),\\
+c_1&=(1/9,\ t-8/9,\ t-r-8/9),\\
+c_2&=(1/9+(t-b)/3,\ (t-b)/3-a-8/9,\ (t+2b)/3-8/9),\\
+c_3&=(2/9,\ 2t-16/9,\ 2t-r-16/9),\\
+c_4&=(2/9+2(t-b)/3-a,\ (2t+b)/3-a-16/9,\ (2t+4b)/3-16/9),\\
+c_5&=(1/3,\ 3t-8/3,\ 3t-r-8/3).
+\end{aligned}
+\tag{209.7}
+$$
+
+For $A_e=M_e\otimes R$ the dominator and whole-path tables are below,
+in critical-edge order $X_+,X_-,Y_+,Y_-$. A code $kl$ means that a source
+coordinate $i$ uses the WHOLE two-edge Bob path $i\to k\to l$. Each cell
+lists its codes for $i=0,1,2$ in that order.
+
+```text
+j    D_X+ D_X- D_Y+ D_Y-
+0      0    1    0    2
+1      0    3    0    3
+2      0    0    0    4
+3      0    5    2    0
+4      0    0    0    0
+5      0    3    0    0
+
+j       X+          X-          Y+          Y-
+0    00/00/00    00/00/10    00/20/00    00/20/00
+1    00/00/22    00/11/11    00/22/22    22/22/22
+2    01/11/11    11/11/11    01/11/01    01/22/22
+3    00/00/22    00/11/11    00/22/22    22/22/22
+4    01/11/11    11/11/11    01/11/01    01/22/22
+5    02/02/22    02/11/11    02/22/22    22/22/22
+```
+
+For each of these 72 paths form the affine slack
+
+$$
+ s_{jei}=\rho+(c_{D_e(j)})_i-M_e(i,k)-R(k,l)-(c_j)_l.
+\tag{209.8}
+$$
+
+Write $f_1=2(t-b)/3-1/9$, $f_2=t-2/3$. Direct substitution gives
+46 slacks independent of $a$, and 26 with coefficient $1$ in $a$.
+Every independent slack is nonnegative on the three-dimensional box.
+For 25 of the remaining slacks, substitution $a=f_1$ is nonnegative
+on the box. The sole exception is $(j,e,i)=(4,Y_-,0)$, for which
+$s=a-f_2$. In particular
+
+$$
+ s_{2,Y_+,0}=s_{2,Y_+,2}=a-f_1,\qquad s_{4,Y_-,0}=a-f_2.
+\tag{209.9}
+$$
+
+Here is a complete finite certificate for the other signs: the following
+triples are the minima over the eight rational box vertices of each
+affine slack after the indicated supporting substitution. Use $a=0$ for
+an $a$-independent slack, $a=f_1$ for a coefficient-one slack, and $a=f_2$
+only for $(4,Y_-,0)$. Each cell lists minima for sources $0,1,2$.
+
+```text
+j         X+                      X-                     Y+                       Y-
+0   (2/9,2/9,2/9)             (0,0,0)            (49/360,8/45,49/360)           (0,0,0)
+1   (1/9,1/9,271/360)         (0,0,0)            (1/40,32/45,11/60)           (13/180,181/180,2/15)
+2   (1/15,13/36,32/45)        (1/36,37/36,62/45) (0,1,0)                      (0,0,0)
+3   (0,0,14/15)               (0,0,0)            (1/9,2/45,2/45)              (11/360,187/120,371/360)
+4   (7/18,49/72,371/360)      (25/72,97/72,611/360) (23/72,95/72,23/72)       (0,107/72,23/24)
+5   (41/360,41/360,401/360)   (1/360,13/36,13/36) (1/36,193/180,49/90)        (19/90,313/180,109/90)
+```
+
+The vertices are
+$\{7/10,17/24\}\times\{7/20,3/8\}\times\{9/20,1/2\}$.
+After each supporting substitution its slack is affine, so vertex
+nonnegativity proves nonnegativity throughout the box. The actual
+$a\ge\max(f_1,f_2)$ is at least that slack's supporting floor, and all
+$a$ coefficients are nonnegative. Consequently all 72 slacks are
+nonnegative on the UNBOUNDED region (209.1), including both facets and
+their switching line $3t+6b=5$. This argument does not sample the
+piecewise-affine maximum floor at the box vertices and infer an invalid
+interior bound. It proves each supporting affine inequality first.
+Equations (209.9) also show why strict slack margins cannot be required
+at the closed boundary. These are sufficient conditions for this
+specified path certificate, with no claim of an optimal parameter domain
+for other paths, potentials or value arguments.
+
+A native minimum is at most the specified whole-path cost, so (209.8)
+proves the 24 componentwise inequalities
+
+$$
+ A_ec_j\le\rho\mathbf1+c_{D_e(j)}.
+\tag{209.10}
+$$
+
+The paths need not minimize throughout the region. This avoids inferring
+an upper bound on a concave minimum from vertex samples. Every column
+entry is at most $1/3$: check the affine entries at $a=f_1$ on the eight
+vertices, then use their nonpositive coefficients in $a$. The third
+coordinate of each nonzero column is strictly negative there and remains
+so. Thus, for every nonempty finite or singular row,
+
+$$
+ \min S\le\mathcal H(S):=\max_{0\le j\le5}\min_i(S_i+(c_j)_i)
+       \le\min S+1/3,\qquad \mathcal H(0)=0.
+\tag{209.11}
+$$
+
+Associativity of finite minima and row/column duality yield
+
+$$
+\begin{aligned}
+\mathcal H(T_{eR}(S))
+ &=\max_j\min_i(S_i+(A_ec_j)_i)\\
+ &\le\rho+\max_j\min_i(S_i+(c_{D_e(j)})_i)
+ \le\rho+\mathcal H(S).
+\end{aligned}
+\tag{209.12}
+$$
+
+This remains valid for singular starts, with no subtraction of infinities.
+Iteration bounds EVERY critical word of $k$ pairs by
+$F(w;S)\le k\rho+\mathcal H(S)$, allowing arbitrary signs, axis switches
+and lengths. It is an all-word induction, not a bounded orbit search.
+Also $f_2\ge1/30>0$ and both $f_1,f_2\le11/180$ on the box, proving
+the uniform specialization in Theorem 209.2.
+

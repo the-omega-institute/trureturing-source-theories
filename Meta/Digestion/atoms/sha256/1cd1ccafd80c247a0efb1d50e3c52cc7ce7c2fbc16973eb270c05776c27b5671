@@ -1,0 +1,67 @@
+**Theorem 209.3 (Stronger endpoint on the fixed angular slice).**
+At $t=\sqrt2/2$, $r=\sqrt2/4$, $b=\sqrt2/3$, the same exact rate,
+all-start bounds, attaining period and closed threshold conclusions hold
+for EVERY real $a\ge-1/8$. In particular $V=1/9-\sqrt2/12$.
+This is an extension of Theorem 209.1 in the $a$ direction at this fixed
+triple, including $a=-1/8$ and every positive excess, with no upper toll
+bound. The eleven fixed columns in §209.3 and the same common physical
+proof establish the claim. It is a sufficient slice, without maximality
+asserted.
+
+For clarity, recall every physical cost. With local coordinates
+$(0,\mathrm{active},\mathrm{parked})$, angle $u$, toll $v$, and $h=u$
+or $u-1$, use
+
+$$
+ C_v(h)=\begin{pmatrix}0&\min(1,1-h)&1\\
+ -\max(0,-h)&0&1\\0&-v&0\end{pmatrix},\qquad
+ M(h)_{ij}=C_v(h)_{ij}+(-h,2h,-h)_j/3.
+\tag{209.5}
+$$
+
+For $X$ take $(u,v)=(t,r)$. For $Y$ take $(u,v)=(b,b+a)$ and exchange
+indices $1,2$ in both rows and columns, including the shifts. Retain
+
+$$
+ R=\begin{pmatrix}0&1&1\\0&0&1\\0&1&0\end{pmatrix},\qquad L_{ij}=-1.
+$$
+
+Alice's four critical edges go $A\to B$, $R$ goes $B\to A$, and $L$
+goes $A\to A$. Each of four preparations replaces $-v$ in (209.5) by
+$1$ and subtracts $10$ from every entry. The fifth is $U_I=R-10:A\to B$.
+All edges have duration one. The core removes just those five preparations.
+Alice's adjacencies are $\left(\begin{smallmatrix}1&9\\1&0\end{smallmatrix}\right)$
+and $\left(\begin{smallmatrix}1&4\\1&0\end{smallmatrix}\right)$; their
+squares and Bob's adjacency are positive. These are actual primitive graph
+inputs to the original question.
+
+For an incoming conditional Bob row $S$, put
+
+$$
+ T_e(S)_j=\min_i(S_i+M_e(i,j)),\qquad F(w;S)=\min_jT_w(S)_j.
+\tag{209.6}
+$$
+
+Use $S=(0,0,0)$ for free Bob start, and one zero with two $+\infty$
+entries for a prescribed start. A row is called nonempty when at least
+one entry is finite. Splitting a whole Bob response at its last physical
+edge proves (209.6). No intermediate boundary restarts Bob or supplies
+Alice with a realized Bob endpoint. The maps preserve order and commute
+with common scalar additions. Directly, $R$ preserves the minimum and
+sends a nonempty row to $s\mathbf1+(0,x,y)$, $0\le x,y\le1$, with
+$s=\min S$. Also $T_L(S)=(\min S-1)\mathbf1$.
+
+The preparation argument is exactly Lemma 206.1, with a loose bound
+sufficient here. Every uncharged preparation entry is less than $2$,
+so every charged one is less than $-8$. Choosing the zero diagonal entry
+of $R$ shows that its preparation-return product is entrywise at most
+$-8$, hence is dominated by $L\otimes L$, the constant $-2$ matrix.
+A final unmatched preparation is dominated by $L$, the constant $-1$
+matrix. Pair replacements preserve physical duration and endpoints;
+the final single replacement changes only the free Alice terminal.
+Entrywise order propagates through arbitrary prefixes and suffixes,
+including singular starts. Therefore original and core optimized scores
+agree at exactly the same horizons and starts. This also applies under
+the X restriction. No discarded word's individual score is identified
+with its replacement's score.
+

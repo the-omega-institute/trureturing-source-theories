@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "box_affine_path_vertex_checks": 960,
+  "box_native_coordinate_checks": 960,
+  "slice_pair_inequalities": 44,
+  "slice_coordinate_checks": 132,
+  "fixtures": 13,
+  "whole_Bob_period_paths": 28431,
+  "all_start_horizon_comparisons": 936,
+  "seam_contact_checks": 4,
+  "negative_excess_endpoints": [
+    "-1/16",
+    "-1/8"
+  ],
+  "scope": "value and horizons on closed regions; density only under original 208.3 or all 208.4 hypotheses"
+}

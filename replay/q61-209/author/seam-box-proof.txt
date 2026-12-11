@@ -1,0 +1,27 @@
+A full-dimensional exact-value region across the actual mixed seam
+
+Keep exactly the original game, endpoint conventions and earlier
+six-column theorem of ../q61/proof.txt. There is a second region with
+the same exact value and all-horizon bounds:
+      7/10 <= t <= 17/24, 7/20 <= r <= 3/8,
+      471/1000 <= b <= 59/125, a >= -1/16.
+In particular the seam a=0, and all a in the strict positive strip at
+each admissible irrational rotation ratio, are covered in this region.
+This box contains the original angular fixture (sqrt2/2,sqrt2/4,sqrt2/3).
+The separate exact slice seam-proof.txt allows a>=-1/8 at the fixed
+fixture.
+
+Proof. At a=-1/16 use the ten affine columns and literal path table in
+seam-box-certificate.json. The four coefficients of each coordinate
+are ordered (1,t,r,b). For each column and critical-return pair the
+table gives a single dominating member and one legal two-edge Bob path
+from each source coordinate. The affine path comparison requires
+  M_e(i,k)+R(k,ell)+c_j(ell) <= (2/9-t/3)+c_{target}(i).
+The standalone replay evaluates 960 inequalities at the eight rational
+vertices. Their validity extends to the box by affine interpolation.
+It also verifies that the zero column is present, all coordinates are
+at most 1/3, and the third coordinate is strictly negative for every
+other column. By entrywise monotonicity the exact same columns work
+for all a>=-1/16. The max-of-minima argument, preparation elimination,
+physical period and start-specific horizon proof of ../q61/proof.txt
+then give V=1/9-t/6 and nV-5<=H_n<=nV+1/2 for that entire region.

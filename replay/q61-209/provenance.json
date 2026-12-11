@@ -1,0 +1,235 @@
+{
+  "status": "PASS",
+  "evidence_kind": "ordinary mathematical audit and exact executable arithmetic; no Lean/kernel acceptance",
+  "theory_base": {
+    "theory_sha": "128731aaafb1d3cf8100a0767498d4d5475dc534",
+    "files": [
+      {
+        "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md",
+        "sha256": "70ea8b7ef25bdcb8397f6a369b430d0ef380583718a09582b3857ba3666f91e9",
+        "sections": [
+          {
+            "section": 2,
+            "sha256": "9918a89359986dc036d95a7bc1fab540e4e3e352bd988251079b10cbaf75a98b"
+          }
+        ]
+      },
+      {
+        "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_IV.md",
+        "sha256": "f86cb5c9fb1a7b2188d387e5b2709f48b43d05c4881bdafc48f659e8d830e194",
+        "sections": [
+          {
+            "section": 203,
+            "sha256": "e2c07e4918812a76cd1510bb4299c798d86ded2d710f2a38d6fe7cf337d5dc0a"
+          },
+          {
+            "section": 204,
+            "sha256": "b036bc8183387be0dffb082bc859829493f200993715d1dc37f5014b68b936bf"
+          },
+          {
+            "section": 205,
+            "sha256": "141f3039a3311b5ae077e24a0f9a7a5634a3052c8a677bc824d76bd898dc9161"
+          },
+          {
+            "section": 206,
+            "sha256": "473b93aaae19fc32354a1dddecaccb9c8d1d0f7fa8456567ed99d6a0ecceada0"
+          },
+          {
+            "section": 207,
+            "sha256": "3b251d7eece8af8d97672f796ec05493917e07fd2fbb8822c7f990ecd377ef3e"
+          }
+        ]
+      },
+      {
+        "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_V.md",
+        "sha256": "270d69f356cb798c1649963e280b79e3600c0278cd2060c963ac0d93c498c905",
+        "sections": [
+          {
+            "section": 208,
+            "sha256": "a000d770805472d487f9f73611bcd653553e0c854610f2df27bf3d5d7728f5f2"
+          }
+        ]
+      }
+    ],
+    "access": "Read-only exact local git show; GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0; no fetch/checkout/worktree/remote writes",
+    "section_extraction": "From section heading to next numeric level-2 heading, including trailing append separator if present; whole-file hashes are the canonical blob-byte comparison.",
+    "original_paper": {
+      "version": "arXiv:2603.21449v1",
+      "source": "https://arxiv.org/html/2603.21449v1",
+      "captured_html_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-free-start-audit-20261203/original-2603.21449v1.html",
+      "sha256": "584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543",
+      "read": "section 4 finite game before (6), (6), section 6 lead-in and Question 6.1"
+    }
+  },
+  "python_version": "3.9.6",
+  "runs": [
+    {
+      "command": "python3 -B author/replay.py",
+      "exit_code": 0,
+      "output": "ancestor-output.json",
+      "matches_supplied_output_byte_for_byte": true
+    },
+    {
+      "command": "python3 -B author/verify_threshold.py",
+      "exit_code": 0,
+      "output": "threshold-output.json",
+      "matches_supplied_output_byte_for_byte": true
+    },
+    {
+      "command": "python3 -B independent_check.py",
+      "exit_code": 0,
+      "output": "independent-output.json",
+      "imports_supplied_checker": false
+    },
+    {
+      "command": "python3 -B verify_seam.py (supplied original, research input)",
+      "exit_code": 0,
+      "output": "author-seam-output.txt"
+    },
+    {
+      "command": "python3 -B verify_seam_box.py (supplied original, research input)",
+      "exit_code": 0,
+      "output": "author-seam_box-output.txt"
+    },
+    {
+      "command": "python3 -B seam_check.py",
+      "exit_code": 0,
+      "output": "seam-independent-output.json",
+      "imports_supplied_checker": false
+    }
+  ],
+  "files": [
+    {
+      "path": "ancestor-output.json",
+      "bytes": 1447,
+      "sha256": "e60cc0dd58c3edd28c1debad26d330dd8b76934b3d0e2c947a12184e5cc1a198"
+    },
+    {
+      "path": "audit.txt",
+      "bytes": 14424,
+      "sha256": "c8e484df1ee86ac39ba9dec0c97e756b9813fe7d092811c4e9ff686c6c7c66cf"
+    },
+    {
+      "path": "author/extension-proof.txt",
+      "bytes": 1741,
+      "sha256": "c1e649649ab77d2b476fd84c59724596e937052374ee7e1325a82b28f5243265"
+    },
+    {
+      "path": "author/proof.txt",
+      "bytes": 16357,
+      "sha256": "c1f25f093956f7ea1b6d63d4002aa5951812569fd7198030d0567206aff20f09"
+    },
+    {
+      "path": "author/replay.py",
+      "bytes": 11401,
+      "sha256": "2e7ffb7f3f59b5ae2b1cb8f3681c9f861ebcdf9a2b35c8b472f19456523eaece"
+    },
+    {
+      "path": "author/seam-box-proof.txt",
+      "bytes": 1581,
+      "sha256": "a50f0de6e0d43c638639212050a62b1ae3f8230cef553850206e09910799423e"
+    },
+    {
+      "path": "author/seam-proof.txt",
+      "bytes": 2297,
+      "sha256": "27502c7b4d14955ff561eb368980d104bc9dae7d53be259e2e6d6387074c383d"
+    },
+    {
+      "path": "author/verify_threshold.py",
+      "bytes": 3372,
+      "sha256": "01c919ec4426ffc5a4103a3eeec2652a6b26931876ba3169756c8553caa1ba45"
+    },
+    {
+      "path": "author-seam-output.txt",
+      "bytes": 252,
+      "sha256": "4d02109eebbd59695dd7a4babe1d92cf56e41c86392f335cbee3d8e310192ac6"
+    },
+    {
+      "path": "author-seam_box-output.txt",
+      "bytes": 65,
+      "sha256": "80de699ea917dbc47fa07882bc346dc05f2e97cce7608478116897e9f8209b87"
+    },
+    {
+      "path": "independent-output.json",
+      "bytes": 18188,
+      "sha256": "e287f8d4deabd14fb7d410922d10825749ab9b42b28d7ad5789a65a22cb37aa9"
+    },
+    {
+      "path": "independent_check.py",
+      "bytes": 15512,
+      "sha256": "48bfc563f840852bf43719840b78cf847e9aaf75032c7418301787c43c1152b3"
+    },
+    {
+      "path": "original-excerpts.txt",
+      "bytes": 1884,
+      "sha256": "250b3d40854eb7365f654b0275f125a1de36bd9c9d7ac9fceb6e8146dbff3c2c"
+    },
+    {
+      "path": "seam-box-certificate.json",
+      "bytes": 11089,
+      "sha256": "a9d677b2b4dde6c83750f93c6135dc846174c0f50e014f00e96c6762c24afdbb"
+    },
+    {
+      "path": "seam-independent-output.json",
+      "bytes": 462,
+      "sha256": "26e876e6dfe6a28abee24fb0d8eee3757d95efa8567b2a6716cd80b3333a4dc9"
+    },
+    {
+      "path": "seam-slice-certificate.json",
+      "bytes": 2321,
+      "sha256": "12a60090b6d9ab8c295a7fcf9664386948700d4e800fd39841af0c60c3f8c807"
+    },
+    {
+      "path": "seam_check.py",
+      "bytes": 7886,
+      "sha256": "94e7eed0efb83713eb3173fae5a43785d698e3041f4c866b281300d876b77e69"
+    },
+    {
+      "path": "source-pins.json",
+      "bytes": 2479,
+      "sha256": "0e4340e5af44179d75227152c7d8aa026971cfde295e2fe83c2af28f0325f4fa"
+    },
+    {
+      "path": "threshold-output.json",
+      "bytes": 157,
+      "sha256": "60f42f6c3bdbd60fa286b5f245b00355b5d706db51615f33b4705228fe680cc0"
+    }
+  ],
+  "claims": {
+    "rate": "V = V_X = 1/9-t/6",
+    "floor": "a >= max(2(t-b)/3-1/9,t-2/3), including equality",
+    "uniform_horizon_bounds": "nV-5 <= H_n <= nV+1/2, all independently prescribed/free starts, free terminals",
+    "density_qualification": "also 2t-r-1 < a < t-r and (t-r-a)/(1-t) irrational; original floor alone is insufficient",
+    "scope": "explicit four-parameter family; general Q6.1/Q6.2 unresolved",
+    "seam_box": "7/10<=t<=17/24, 7/20<=r<=3/8, 471/1000<=b<=59/125, a>=-1/16",
+    "seam_slice": "t=sqrt(2)/2,r=sqrt(2)/4,b=sqrt(2)/3,a>=-1/8",
+    "seam_density": "a=0, 0<r<t<1, irrational d=t-r and d<=b<1, as in 208.3"
+  },
+  "new_seam_author_inputs": [
+    {
+      "path": "../q61-extension/seam-proof.txt",
+      "sha256": "27502c7b4d14955ff561eb368980d104bc9dae7d53be259e2e6d6387074c383d"
+    },
+    {
+      "path": "../q61-extension/seam-box-proof.txt",
+      "sha256": "a50f0de6e0d43c638639212050a62b1ae3f8230cef553850206e09910799423e"
+    },
+    {
+      "path": "../q61-extension/seam-box-certificate.json",
+      "sha256": "a9d677b2b4dde6c83750f93c6135dc846174c0f50e014f00e96c6762c24afdbb"
+    },
+    {
+      "path": "../q61-extension/verify_seam.py",
+      "sha256": "6e39851df95bcdccfe8f2416ce93b83b79ac30703d2e8b4ebd92901b889300e4"
+    },
+    {
+      "path": "../q61-extension/verify_seam_box.py",
+      "sha256": "74f499e96b1df1a1e31c62df2e2add00e310bd8a012552cc9d7dd846cd9b9f62"
+    },
+    {
+      "path": "../q61-extension/explore_seam.py",
+      "sha256": "12a7dbb4cac7be0aba16aa09a201755d53429553804e1007e62ae038f593a40b"
+    }
+  ],
+  "original_excerpt_normalization": "HTML text extraction; trailing line spaces and final blank lines removed for publication. Original HTML hash in source pins is unchanged."
+}

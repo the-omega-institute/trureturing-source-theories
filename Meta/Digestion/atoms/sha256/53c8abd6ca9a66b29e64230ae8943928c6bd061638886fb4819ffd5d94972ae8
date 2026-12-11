@@ -1,0 +1,22 @@
+**Theorem 209.1 (A full-dimensional exact-value box across the mixed seam).**
+Keep all eleven original edges and all nine Bob transitions of §208.1.
+Write $t=\theta_X$, $r=r_X$, $b=\theta_Y$, $a=r_Y-b$. Suppose
+
+$$
+ \frac7{10}\le t\le\frac{17}{24},\qquad
+ \frac7{20}\le r\le\frac38,\qquad
+ \frac{471}{1000}\le b\le\frac{59}{125},\qquad a\ge-\frac1{16}.
+$$
+
+For every independently prescribed or free Alice/Bob start and free
+terminals, the optimized value is $V=V_X=\tau=1/9-t/6$ and every
+original or preparation-free physical horizon obeys
+$n\tau-5\le H_n\le n\tau+1/2$. The actual words $LP^\infty$ from
+$A$ and $RLP^\infty$ from $B$, with $P=X_-RX_+RX_-R$, attain the rate.
+In $V_X$ only Alice's critical choices are restricted to X; all Bob
+transitions, original preparations and the loop remain available.
+The theorem holds for real parameters and includes both $a=-1/16$ and
+$a=0$. At represented $K$ inputs it gives exact finite-time output and
+terminating closed value-threshold comparison. Its proof is the ten-column
+certificate in §209.3 and the common physical proof in §§209.4–209.5.
+

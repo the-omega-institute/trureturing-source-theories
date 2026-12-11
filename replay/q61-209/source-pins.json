@@ -1,0 +1,60 @@
+{
+  "theory_sha": "128731aaafb1d3cf8100a0767498d4d5475dc534",
+  "files": [
+    {
+      "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md",
+      "sha256": "70ea8b7ef25bdcb8397f6a369b430d0ef380583718a09582b3857ba3666f91e9",
+      "sections": [
+        {
+          "section": 2,
+          "sha256": "9918a89359986dc036d95a7bc1fab540e4e3e352bd988251079b10cbaf75a98b"
+        }
+      ]
+    },
+    {
+      "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_IV.md",
+      "sha256": "f86cb5c9fb1a7b2188d387e5b2709f48b43d05c4881bdafc48f659e8d830e194",
+      "sections": [
+        {
+          "section": 203,
+          "sha256": "e2c07e4918812a76cd1510bb4299c798d86ded2d710f2a38d6fe7cf337d5dc0a"
+        },
+        {
+          "section": 204,
+          "sha256": "b036bc8183387be0dffb082bc859829493f200993715d1dc37f5014b68b936bf"
+        },
+        {
+          "section": 205,
+          "sha256": "141f3039a3311b5ae077e24a0f9a7a5634a3052c8a677bc824d76bd898dc9161"
+        },
+        {
+          "section": 206,
+          "sha256": "473b93aaae19fc32354a1dddecaccb9c8d1d0f7fa8456567ed99d6a0ecceada0"
+        },
+        {
+          "section": 207,
+          "sha256": "3b251d7eece8af8d97672f796ec05493917e07fd2fbb8822c7f990ecd377ef3e"
+        }
+      ]
+    },
+    {
+      "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_V.md",
+      "sha256": "270d69f356cb798c1649963e280b79e3600c0278cd2060c963ac0d93c498c905",
+      "sections": [
+        {
+          "section": 208,
+          "sha256": "a000d770805472d487f9f73611bcd653553e0c854610f2df27bf3d5d7728f5f2"
+        }
+      ]
+    }
+  ],
+  "access": "Read-only exact local git show; GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0; no fetch/checkout/worktree/remote writes",
+  "section_extraction": "From section heading to next numeric level-2 heading, including trailing append separator if present; whole-file hashes are the canonical blob-byte comparison.",
+  "original_paper": {
+    "version": "arXiv:2603.21449v1",
+    "source": "https://arxiv.org/html/2603.21449v1",
+    "captured_html_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-free-start-audit-20261203/original-2603.21449v1.html",
+    "sha256": "584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543",
+    "read": "section 4 finite game before (6), (6), section 6 lead-in and Question 6.1"
+  }
+}
