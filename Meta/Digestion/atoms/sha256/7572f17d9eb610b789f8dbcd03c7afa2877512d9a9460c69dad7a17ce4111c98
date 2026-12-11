@@ -1,0 +1,41 @@
+## 1183. Attribution, replay and the open endpoint
+
+The arbitrary-rank, arbitrary-block cap two and its semidefinite case
+are direct corollaries of VI 491.1–491.2, including support inverses and
+unbounded likelihood; VI 492.1 also already computes effective flag
+probabilities. VI 521.1 supplies the signed surplus identity and VI 525.1
+the unequal-mass correlated-tail debit and local-decoder bound. The
+two/three-flag tests here are their explicit defect/debit synthesis.
+VI §§501–506 concern stronger exact-algebra/spectator hypotheses; none
+is inserted here. XVI §§1022–1024 give other grouping/recovery results,
+with exact $\pm I$ tests in 1024.2; comparing only with that later result
+would miss the decisive VI antecedent. XXII §§1159–1176 retain their
+specified Schur/profile/coherence hypotheses, which this appendix neither
+removes nor generalizes wholesale.
+
+The exact fixtures in 1178.2 and 1181 were not located in those inspected
+antecedents. This is a scoped source comparison, not an exhaustive external
+novelty search. Standard inputs are finite-dimensional DPI, supported
+Petz equality, positive-root functional calculus, Schatten Hölder,
+Powers–Størmer and the Holevo–Helstrom formula. The equality references
+are Petz, *Sufficient subalgebras and the relative entropy of states of a
+von Neumann algebra*, CMP 105 (1986), 123–131, and *Sufficiency of channels
+over von Neumann algebras*, QJM 39 (1988), 97–108, as cited in Base §10.
+
+The accompanying `replay.py` is self-contained and adapted, with credit,
+from the independent audit's exact implementation. Run `python3 -B replay.py`
+with assertions enabled and SymPy plus python-flint installed. It derives
+the likelihood from physical marginals, verifies roots, contrasts, reverse
+transport, sharpness and singular-support edge cases, and evaluates entropy
+outward from exact input at 256 bits. It neither imports either input
+script nor writes files. Finite replay supports the analytic proofs;
+it does not establish their universal quantifiers by sampling.
+
+Input provenance (SHA-256; original bytes retained at their supplied paths):
+
+| Input | SHA-256 |
+| --- | --- |
+| `petz-score-only/proof.txt` | `e2c5c844b888c84b358b73e1d6fd98e7e24fa106b496e3b6f71f895f9558200b` |
+| `petz-score-only/replay.py` | `ae2907e8d17c4ad5a82b5ae717aa499bae948588dc0c68dca3d3179d75417c50` |
+| `petz-score-audit/review.txt` | `697e168af3f7ffbfbd215c62acdb6f216d6d2f41f3e23f507b266704264e1690` |
+| `petz-score-audit/replay.py` | `e66165252be116f94691a2010d87a1dca8290c0dd2a373e6a4bbf1a51b4248b7` |

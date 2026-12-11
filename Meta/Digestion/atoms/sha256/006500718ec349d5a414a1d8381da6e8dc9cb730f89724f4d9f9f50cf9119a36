@@ -1,0 +1,60 @@
+## 1177. Appendix: block defects, actual entropy debit and a source/return separation
+
+This corrected synthesis of the 11 December 2026 author manuscript
+`petz-score-only/proof.txt` and its independent `petz-score-audit/review.txt`
+preserves their physical matrices and reviewed formulas. The original author
+files, authorship and source licenses are unchanged. The explicit sharp defect
+fixture and faithful source/actual-return separation are the principal finite
+deliveries; the cap-two result is an inherited corollary, and the debit results
+combine inherited mechanisms. This is ordinary mathematics with exact finite
+replay, not Lean verification or official acceptance.
+
+All Theory references use commit
+`2fba20d035998416ada971aa25f377d643cbb477` in
+[`the-omega-institute/trureturing-source-theories`](https://github.com/the-omega-institute/trureturing-source-theories/tree/2fba20d035998416ada971aa25f377d643cbb477/docs/develop/theory).
+Write **Base** for `ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md`
+and **VI**, for example, for its `_CONTINUATION_VI.md` volume.
+Base, IV, VI, XVI and XXII were checked byte for byte at this pin; these
+files also equal their versions at the inputs' pin
+`f7793740bb84fe42c7b0242c5f57b55d00445f38`.
+The intended placement is after XXII §1176 and its existing append anchor,
+using the provisional consecutive numbers 1177–1183. XXII has 2,781 lines
+at the pin; the complete candidate stays below the 5,000-line volume limit.
+This portable draft does not reserve numbers or alter the repository.
+
+Let $R,E$ be finite dimensional and let $\rho,\sigma$ be densities on
+$R\otimes E$ with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$.
+Restrict $R$ to $\operatorname{supp}Q$. Positivity puts both states on this
+product carrier, so $Q$ is faithful there. Set
+
+$$
+\begin{gathered}
+P=\operatorname{Tr}_E\rho,\quad Q=\operatorname{Tr}_E\sigma,\quad
+L=Q^{-1/2}PQ^{-1/2},\quad W=L\otimes I_E,\\
+Y=\sqrt\sigma W\sqrt\sigma,\quad e=\|\rho-Y\|_1,\quad
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+\end{gathered}
+$$
+
+Logarithms are natural, norms unhalved and inverse roots supported.
+For positive subdensities use $D(A\Vert B)=\operatorname{Tr}A(\log A-\log B)$
+without a trace correction; zero-source terms are zero. The source, likelihood
+and joint reference may be singular. The return has trace $\operatorname{Tr}LQ=1$,
+but its retained marginal need not be $P$.
+
+For any environmental CPTP map $T$, put $M=\mathrm{id}_R\otimes T$,
+$\rho_T=M\rho$, $\sigma_T=M\sigma$, and always recompute
+
+$$
+Y_T=\sqrt{\sigma_T}(L\otimes I)\sqrt{\sigma_T},\quad
+e_T=\|\rho_T-Y_T\|_1,\quad
+\Delta_T=D(\rho_T\Vert\sigma_T)-D(P\Vert Q),\quad
+\delta=\Delta-\Delta_T.
+$$
+
+The same channel preserves both actual $P,Q$ on every input. Finite support
+domination survives it. DPI and supported Petz equality give
+$0\le\Delta_T\le\Delta$ and $\Delta_T=0\Rightarrow e_T=0$
+(VI Definition 486.1 and Proposition 486.2). Scores are used only at positive
+loss. No identity $M(Y)=Y_T$ is assumed.
+

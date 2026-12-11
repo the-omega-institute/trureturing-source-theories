@@ -1,0 +1,58 @@
+**Proposition 1181.1 (source/actual-return separation for this encoder).**
+For $\pi=9/20$, the input weighted contrast norms on the four flags are
+$13/800,29/800,1/40,1/40$, totaling $41/400$. The corresponding two output
+norms are $31/800,49/800$, totaling $1/10$. Therefore
+
+$$
+\inf_{\mathcal D\ {m CPTP}}\max\left\{
+\tfrac12\|\mathcal D(\rho_T)-\rho\|_1,
+\tfrac12\|\mathcal D(Y_T)-Y\|_1\right\}\ge\frac1{800}. \tag{1181.3}
+$$
+
+The infimum permits every joint decoder, including access to $R$.
+This is an exact lower bound, not a computation of the infimum's value,
+and quantifies only over decoders of this specified encoder.
+
+Proof. The first two input contrasts are
+$(-11I-12Z+5J)/1600$ and $(-29I+12Z+5J)/1600$;
+the former has eigenvalues $(-11\pm13)/1600$, the latter is negative
+definite. The other contrasts are $-Y_i/10$. After multiplication by
+$3200$, the output contrasts have scalar parts $-62,-98$ and Pauli
+parts $\mp24(Z+X)+(90-11\sqrt{82})J$. Their squared Pauli lengths are
+less than $2\cdot24^2+20^2=1552<62^2$, using $9<\sqrt{82}<10$.
+Both are negative definite, proving all stated norms.
+If a decoder's maximum half-trace error is $\epsilon$, contraction and
+the triangle inequality imply $41/400\le1/10+2\epsilon$.
+This proves (1181.3). $\square$
+
+The Helstrom risk rises from $359/800$ to $360/800$ at this prior,
+although it is exactly $39/80$ on both experiments at prior $1/2$.
+Thus preserving the equal-prior numerator does not imply equivalence
+of the source/return binary experiments. The broad separation between
+score and recovery criteria is inherited from IV §§366–370; IV §369's
+consumer tests source/reference, whereas this fixture tests source/actual
+return. No all-encoder obstruction or external-priority claim follows.
+
+The entropy debit is strictly positive without numerics: if $\delta=0$,
+supported equality recovers $\rho,\sigma$ by the same reference reverse
+that always transports $Y_T$ to $Y$ (Base §10; IV (366.2)–(366.3)).
+That contradicts (1181.3). Since $e_T>0$, also $\Delta_T>0$, so the
+numerical score strictly increases. Directed 256-bit replay encloses
+
+$$
+\begin{aligned}
+\Delta&=0.01129075505906376995671844146794548884\ldots,\\
+\Delta_T&=0.00385157407119944657176934665543493019\ldots,\\
+\delta&=0.00743918098786432338494909481251055865\ldots,\\
+e^2/\Delta&=0.22142008988080024298503453601964024614\ldots,\\
+e_T^2/\Delta_T&=0.64908527105684271491756430822739958476\ldots.
+\end{aligned}
+$$
+
+Both scores are below six. For every integer $n\ge1$, replacing each
+flag by $n$ copies of $A_i/n,B_i/n$ preserves all these quantities and
+the contrasts: roots scale by $1/\sqrt n$, and the $\log n$ terms cancel
+in relative entropy. Ranks become $8n$, the smallest reference eigenvalue
+is $1/(20n)$, and the two-group output is still (1181.2). This gives
+arbitrarily large rank, not a strict seed by padding.
+

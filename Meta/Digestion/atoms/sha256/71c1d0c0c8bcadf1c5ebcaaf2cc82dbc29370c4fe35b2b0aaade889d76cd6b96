@@ -1,0 +1,41 @@
+**Corollary 1178.1 (VI Theorem 491.1 and Corollary 491.2, block specialization).**
+One environmental channel with output dimension at most two satisfies
+
+$$
+e_T\ge\sum_i|\tau_i|=e-C,\qquad 0\le C\le e. \tag{1178.1}
+$$
+
+Here $c_i=2\min\{\operatorname{Tr}(F_i)_+,\operatorname{Tr}(F_i)_-\}$,
+so $C=0$ precisely when every physical residual block is semidefinite.
+In that case every positive score is preserved or increased. This holds in
+every finite retained dimension; the qubit restriction enters the original
+threshold-six problem, not this bound. There is no spectral floor, source-rank
+bound, common conditional reference or commutation hypothesis.
+
+Proof. Group indices by the sign of $\tau_i$; zero-trace indices can go
+in either group. In an orthonormal basis $(u_{ia})$ of $E_i$, the Kraus
+operators $|g(i)\rangle\langle u_{ia}|$ sum in adjoint products to $I_E$.
+Thus they specify one CPTP map on the whole environment algebra. Its blocks are
+$A_g=\sum_{i\in g}\operatorname{Tr}_{E_i}A_i$ and
+$B_g=\sum_{i\in g}\operatorname{Tr}_{E_i}B_i$. Cyclicity, valid on kernels,
+gives
+
+$$
+\operatorname{Tr}(\sqrt{B_g}L\sqrt{B_g})
+=\operatorname{Tr}LB_g=\sum_{i\in g}\operatorname{Tr}Y_i.
+$$
+
+Taking absolute traces of output residual blocks proves (1178.1). Jordan
+decomposition gives the claims about $c_i$. A zero $B_i$ has zero $A_i,Y_i$;
+a zero $\tau_i$ can have nonzero $F_i$, whose whole norm is charged in $C$.
+If $e>0$ and $C=0$, then $e_T>0$, hence $0<\Delta_T\le\Delta$.
+
+For the exact antecedent, take $F=I_R\otimes\Pi_+$ in VI 491.1, where
+$\Pi_+$ sums the positive-trace sectors and any assigned zero sectors.
+Then $K=F\sqrt\sigma(I-F)=0$, $j=0$, and
+$t=\operatorname{Tr}F(\rho-Y)=(e-C)/2$ because $\sum_i\tau_i=0$.
+VI's sign deficit is $e/2-t=C/2$, so its (491.4) is exactly (1178.1).
+When $C=0$, VI 491.2 already supplies score preservation. The trace
+calculation itself is already in that proof; it is not a new invariant.
+$\square$
+

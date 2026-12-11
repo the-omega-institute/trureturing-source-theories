@@ -2779,3 +2779,511 @@ The fixed-shape actual Schur limit and normalization cancellation already occur 
 Lean/kernel formalization and frozen coverage remain pending. The finite diagonal-sector exclusion and coherent-sector comparisons supplement request #1751 without resolving its unrestricted finite-channel target. The identity-channel copy comparison supplements #1152 without proving its original all-encoder environment-cap obstruction, a new moving-profile LAN theorem, or any unrestricted collective-risk formula. Exact physical source/reference marginals and actual reference roots remain part of every statement.
 
 ## 追加锚（本行以下为增补区）
+
+## 1177. Appendix: block defects, actual entropy debit and a source/return separation
+
+This corrected synthesis of the 11 December 2026 author manuscript
+`petz-score-only/proof.txt` and its independent `petz-score-audit/review.txt`
+preserves their physical matrices and reviewed formulas. The original author
+files, authorship and source licenses are unchanged. The explicit sharp defect
+fixture and faithful source/actual-return separation are the principal finite
+deliveries; the cap-two result is an inherited corollary, and the debit results
+combine inherited mechanisms. This is ordinary mathematics with exact finite
+replay, not Lean verification or official acceptance.
+
+All Theory references use commit
+`2fba20d035998416ada971aa25f377d643cbb477` in
+[`the-omega-institute/trureturing-source-theories`](https://github.com/the-omega-institute/trureturing-source-theories/tree/2fba20d035998416ada971aa25f377d643cbb477/docs/develop/theory).
+Write **Base** for `ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md`
+and **VI**, for example, for its `_CONTINUATION_VI.md` volume.
+Base, IV, VI, XVI and XXII were checked byte for byte at this pin; these
+files also equal their versions at the inputs' pin
+`f7793740bb84fe42c7b0242c5f57b55d00445f38`.
+The intended placement is after XXII §1176 and its existing append anchor,
+using the provisional consecutive numbers 1177–1183. XXII has 2,781 lines
+at the pin; the complete candidate stays below the 5,000-line volume limit.
+This portable draft does not reserve numbers or alter the repository.
+
+Let $R,E$ be finite dimensional and let $\rho,\sigma$ be densities on
+$R\otimes E$ with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$.
+Restrict $R$ to $\operatorname{supp}Q$. Positivity puts both states on this
+product carrier, so $Q$ is faithful there. Set
+
+$$
+\begin{gathered}
+P=\operatorname{Tr}_E\rho,\quad Q=\operatorname{Tr}_E\sigma,\quad
+L=Q^{-1/2}PQ^{-1/2},\quad W=L\otimes I_E,\\
+Y=\sqrt\sigma W\sqrt\sigma,\quad e=\|\rho-Y\|_1,\quad
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+\end{gathered}
+$$
+
+Logarithms are natural, norms unhalved and inverse roots supported.
+For positive subdensities use $D(A\Vert B)=\operatorname{Tr}A(\log A-\log B)$
+without a trace correction; zero-source terms are zero. The source, likelihood
+and joint reference may be singular. The return has trace $\operatorname{Tr}LQ=1$,
+but its retained marginal need not be $P$.
+
+For any environmental CPTP map $T$, put $M=\mathrm{id}_R\otimes T$,
+$\rho_T=M\rho$, $\sigma_T=M\sigma$, and always recompute
+
+$$
+Y_T=\sqrt{\sigma_T}(L\otimes I)\sqrt{\sigma_T},\quad
+e_T=\|\rho_T-Y_T\|_1,\quad
+\Delta_T=D(\rho_T\Vert\sigma_T)-D(P\Vert Q),\quad
+\delta=\Delta-\Delta_T.
+$$
+
+The same channel preserves both actual $P,Q$ on every input. Finite support
+domination survives it. DPI and supported Petz equality give
+$0\le\Delta_T\le\Delta$ and $\Delta_T=0\Rightarrow e_T=0$
+(VI Definition 486.1 and Proposition 486.2). Scores are used only at positive
+loss. No identity $M(Y)=Y_T$ is assumed.
+
+## 1178. The inherited two-flag bound and its sharp defect fixture
+
+Suppose $E=\bigoplus_iE_i$, $\rho=\bigoplus_iA_i$ and
+$\sigma=\bigoplus_iB_i$, with arbitrary finite block dimensions. Define
+
+$$
+Y_i=\sqrt{B_i}(L\otimes I_{E_i})\sqrt{B_i},\quad F_i=A_i-Y_i,\quad
+\tau_i=\operatorname{Tr}F_i,\quad
+c_i=\|F_i\|_1-|\tau_i|,\quad C=\sum_i c_i.
+$$
+
+**Corollary 1178.1 (VI Theorem 491.1 and Corollary 491.2, block specialization).**
+One environmental channel with output dimension at most two satisfies
+
+$$
+e_T\ge\sum_i|\tau_i|=e-C,\qquad 0\le C\le e. \tag{1178.1}
+$$
+
+Here $c_i=2\min\{\operatorname{Tr}(F_i)_+,\operatorname{Tr}(F_i)_-\}$,
+so $C=0$ precisely when every physical residual block is semidefinite.
+In that case every positive score is preserved or increased. This holds in
+every finite retained dimension; the qubit restriction enters the original
+threshold-six problem, not this bound. There is no spectral floor, source-rank
+bound, common conditional reference or commutation hypothesis.
+
+Proof. Group indices by the sign of $\tau_i$; zero-trace indices can go
+in either group. In an orthonormal basis $(u_{ia})$ of $E_i$, the Kraus
+operators $|g(i)\rangle\langle u_{ia}|$ sum in adjoint products to $I_E$.
+Thus they specify one CPTP map on the whole environment algebra. Its blocks are
+$A_g=\sum_{i\in g}\operatorname{Tr}_{E_i}A_i$ and
+$B_g=\sum_{i\in g}\operatorname{Tr}_{E_i}B_i$. Cyclicity, valid on kernels,
+gives
+
+$$
+\operatorname{Tr}(\sqrt{B_g}L\sqrt{B_g})
+=\operatorname{Tr}LB_g=\sum_{i\in g}\operatorname{Tr}Y_i.
+$$
+
+Taking absolute traces of output residual blocks proves (1178.1). Jordan
+decomposition gives the claims about $c_i$. A zero $B_i$ has zero $A_i,Y_i$;
+a zero $\tau_i$ can have nonzero $F_i$, whose whole norm is charged in $C$.
+If $e>0$ and $C=0$, then $e_T>0$, hence $0<\Delta_T\le\Delta$.
+
+For the exact antecedent, take $F=I_R\otimes\Pi_+$ in VI 491.1, where
+$\Pi_+$ sums the positive-trace sectors and any assigned zero sectors.
+Then $K=F\sqrt\sigma(I-F)=0$, $j=0$, and
+$t=\operatorname{Tr}F(\rho-Y)=(e-C)/2$ because $\sum_i\tau_i=0$.
+VI's sign deficit is $e/2-t=C/2$, so its (491.4) is exactly (1178.1).
+When $C=0$, VI 491.2 already supplies score preservation. The trace
+calculation itself is already in that proof; it is not a new invariant.
+$\square$
+
+**Proposition 1178.2 (sharp coefficient for this encoder).** On four scalar
+environmental flags take $B_i=I_2/8$, $A_i=B_i+F_i$, where
+
+$$
+F_1=\operatorname{diag}(a,-b),\quad F_2=\operatorname{diag}(-b,a),\quad
+F_3=-F_1,\quad F_4=-F_2,\qquad a=1/16,\ b=1/32.
+$$
+
+All inputs are faithful and $P=Q=I_2/2$, so the actual likelihood is $I_2$
+and $Y_i=B_i$. Exactly $e=3/8$, $C=1/4$, and sign grouping gives
+$e_T=1/8=e-C$. Thus the coefficient one multiplying $C$ in (1178.1)
+cannot be reduced for this guarantee. This is not an obstruction to other
+encoders and is not a strict-score seed. Proof: sum the displayed diagonal
+residuals within each sign group; each resulting block is scalar. $\square$
+
+## 1179. Two flags with the actual entropy debit
+
+VI Lemma 521.1 gives, for any target $s>0$ and signed $\ell=e-e_T$,
+
+$$
+(e_T^2-s\Delta_T)-(e^2-s\Delta)=s\delta-2e\ell+\ell^2.
+\tag{1179.1}
+$$
+
+For a bound $e_T\ge e-h\ge0$, its guaranteed surplus satisfies
+
+$$
+e_T^2-s\Delta_T\ge e^2-s\Delta+s\delta-2eh+h^2.
+\tag{1179.2}
+$$
+
+This lower bound can be less conservative than a threshold based only on
+a prescribed input margin. Those two sufficient tests are not asserted to
+be equivalent. In particular, with $h=C$, (1179.2) applies since $C\le e$.
+For the two-flag channel its debit is the exact quantity
+
+$$
+\delta=\sum_g\left[\sum_{i\in g}D(A_i\Vert B_i)-D(A_g\Vert B_g)\right]\ge0.
+\tag{1179.3}
+$$
+
+For each group, normalize its entire input and output by their respective
+total source and reference masses. DPI applies to this normalized pair;
+the unequal scalar mass terms cancel. Thus (1179.3) never uses DPI on an
+incorrectly normalized subdensity pair.
+
+**Corollary 1179.1 (explicit debit synthesis).** Let $R$ be a qubit,
+$\eta>0$, $\Delta>0$, $e^2>(6+\eta)\Delta$, and $s=6+\eta/2$.
+For the two-flag encoder, write $r=\delta/\Delta$. The sufficient test
+
+$$
+\frac C{\sqrt\Delta}\le\sqrt{6+\eta}-\sqrt{s}\sqrt{1-r}
+\tag{1179.4}
+$$
+
+implies $\Delta_T>0$ and $e_T^2/\Delta_T>s$. Indeed the strict input
+inequality and (1178.1) give $e_T>\sqrt{s(\Delta-\delta)}$.
+They force $e_T>0$ even at the formal endpoint $\delta=\Delta$; supported
+equality excludes that endpoint under these hypotheses. $\square$
+
+At $r=0$ the allowed defect is $a_\eta\sqrt\Delta$, where
+
+$$
+a_\eta=\sqrt{6+\eta}-\sqrt{6+\eta/2}
+=\frac{\eta/2}{\sqrt{6+\eta}+\sqrt{6+\eta/2}}.
+$$
+
+For $r\ge3/4$ the allowed $C/\sqrt\Delta$ is at least
+$\sqrt{6+\eta}-\tfrac12\sqrt{6+\eta/2}$. Also every such strict input
+has $0<\Delta<4/(6+\eta)$, since $e\le2$. If this particular encoder fails
+to attain score $>s$, then necessarily
+$C\ge e-\sqrt{s(\Delta-\delta)}$, including the zero-output-loss case.
+This does not test other encoders. An output environment of dimension one
+has source $P$, reference $Q$, return $P$ and loss zero; two is therefore
+minimal for retaining a positive score, not an above-six lower bound.
+The equal-prior source/return Helstrom risks obey $R_T\le R+C/4$.
+
+## 1180. Three flags with an unequal-mass correlated tail
+
+Split the physical indices into head $H$ and tail $U$. Put
+$A_U=\bigoplus_{i\in U}A_i$, $B_U=\bigoplus_{i\in U}B_i$,
+$a=\operatorname{Tr}A_U>0$, $b=\operatorname{Tr}B_U>0$, and
+
+$$
+\begin{gathered}
+p_U=\operatorname{Tr}_{E_U}A_U/a,\quad q_U=\operatorname{Tr}_{E_U}B_U/b,\\
+d_U=D(A_U/a\Vert B_U/b)-D(p_U\Vert q_U),\quad \delta_U=a d_U,\\
+f_U=\sum_{i\in U}\|F_i\|_1,\quad
+z_U=\|a p_U-b\sqrt{q_U}L\sqrt{q_U}\|_1,\quad
+\ell_U=f_U-z_U,\quad C_H=\sum_{i\in H}c_i.
+\end{gathered}
+$$
+
+The $L$ here is the original global likelihood, compressed inside supported
+formulas to $\operatorname{supp}q_U$. It is never replaced by the normalized
+tail's likelihood.
+
+**Proposition 1180.1 (VI 491 plus VI Theorem 525.1).** Group the head by
+trace sign and erase the whole tail into a distinct third flag. This
+environmental CPTP map has dimension at most three and satisfies
+
+$$
+e_T\ge e-C_H-\ell_U=\sum_{i\in H}|\tau_i|+z_U\ge0,
+\qquad \delta\ge\delta_U\ge0. \tag{1180.1}
+$$
+
+Proof. The head bound is (1178.1); the output tail is exactly
+$(a p_U,b q_U)$ with the displayed recomputed return. Direct-sum logarithms give
+
+$$
+\begin{aligned}
+D(A_U\Vert B_U)&=aD(A_U/a\Vert B_U/b)+a\log(a/b),\\
+D(a p_U\Vert b q_U)&=aD(p_U\Vert q_U)+a\log(a/b).
+\end{aligned}
+$$
+
+The tail removes exactly $\delta_U$, and head groups add nonnegative DPI
+defects as in (1179.3). This is precisely the unequal-weight cancellation
+of VI 525.1, combined with VI's binary head record. $\square$
+
+For the strict input of Corollary 1179.1, its conclusion follows if
+
+$$
+\frac{C_H+\ell_U}{\sqrt\Delta}
+\le\sqrt{6+\eta}-\sqrt{s}\sqrt{1-\delta/\Delta}. \tag{1180.2}
+$$
+
+The signed $\ell_U$, and hence $C_H+\ell_U$, can be negative; VI
+Proposition 526.1 already exhibits this phenomenon. For a simpler bound,
+let $y_U=\operatorname{Tr}[(L\otimes I)B_U]$ and let $\mathcal R_U$ be
+the ordinary Petz channel of the normalized reference $B_U/b$, completed
+off $\operatorname{supp}q_U$ by a reset. Set
+$q_{\rm err}=\|A_U/a-\mathcal R_U(p_U)\|_1$. Then
+
+$$
+\ell_U\le b_U:=\min\{f_U,\ a q_{\rm err},\ 2\min(a,y_U)\},
+\qquad 0\le C_H+b_U\le e. \tag{1180.3}
+$$
+
+Indeed $z_U\ge0$ and $f_U\le a+y_U$, $z_U\ge|a-y_U|$ give two bounds.
+For the decoder bound, $B_U$ is supported on
+$\operatorname{supp}q_U\otimes E_U$. Supported root cancellation gives
+
+$$
+\mathcal R_U(b\sqrt{q_U}L\sqrt{q_U})=\bigoplus_{i\in U}Y_i.
+$$
+
+It also maps $a p_U$ to $a\mathcal R_U(p_U)$, so contraction and the
+triangle inequality give $f_U\le z_U+a q_{\rm err}$. This reuses exactly
+VI 525.1's local decoder argument and imposes no decoder condition on the
+head. Since $b_U\le f_U$ and $C_H\le e-f_U$, (1180.3) follows.
+Consequently the fully explicit sufficient test
+
+$$
+\frac{C_H+b_U}{\sqrt\Delta}
+\le\sqrt{6+\eta}-\sqrt{s}\sqrt{1-\delta_U/\Delta} \tag{1180.4}
+$$
+
+spends just the known tail debit. No theorem says every strict pair admits
+such a split. If $a=0<b$, keep the reference-only tail in the physical
+pair: its old and new residuals are negative semidefinite with the same
+trace, so $\ell_U=\delta_U=0$, without defining $p_U$. If $b=0$, support
+containment also gives $a=0$ and that whole sector may be omitted.
+
+## 1181. A faithful fixture with an exact reverse-deficiency lower bound
+
+Let $X,Z,J$ be the Pauli matrices, with
+$J=\begin{pmatrix}0&-i\\i&0\end{pmatrix}$. On four scalar physical flags
+take $V_i=Z,-Z,X,-X$ respectively and
+
+$$
+\begin{gathered}
+S_i=(3I+V_i)/(4\sqrt5),\quad B_i=S_i^2=(5I+3V_i)/40,\\
+L=I+J/4,\quad Y_i=S_iLS_i=B_i+J/40,\\
+A_1=Y_1+(I+J)/80,\quad A_2=Y_2-(I-J)/80,\quad A_3=Y_3,\ A_4=Y_4.
+\end{gathered} \tag{1181.1}
+$$
+
+The eigenvalues of $S_i$ are $1/\sqrt5,1/(2\sqrt5)$, so these are the
+literal positive reference roots. The source determinants are
+$19/1600,9/1600,3/320,3/320$ and the traces are positive; both joint
+inputs are faithful. Their actual marginals satisfy
+$Q=\sum B_i=I/2$, $P=\sum A_i=I/2+J/8$, hence
+$Q^{-1/2}PQ^{-1/2}=L$. The conditional references
+$(I+(3/5)V_i)/2$ vary, do not all commute, and do not commute with $L$.
+
+The residual blocks have signs positive, negative, zero, zero. Thus
+$C=0$ and $e=1/20$. Assign zero flags to form $g_+=\{1,3\}$ and
+$g_-=\{2,4\}$. The actual outputs obey
+
+$$
+\begin{gathered}
+B_\pm=I/4\pm3(Z+X)/40,\quad \det B_\pm=82/1600,\\
+\sqrt{B_g}=\frac{B_g+(\sqrt{82}/40)I}
+ {\sqrt{\operatorname{Tr}B_g+\sqrt{82}/20}},\quad
+Y_{T,g}=B_g+\sqrt{82}J/160,\\
+A_\pm=B_\pm\pm I/80+J/16,\quad
+A_g-Y_{T,g}=\pm I/80+(10-\sqrt{82})J/160.
+\end{gathered} \tag{1181.2}
+$$
+
+Because $0<10-\sqrt{82}<2$, these residuals are semidefinite with their
+shown signs and $e_T=e=1/20$ exactly. In contrast,
+$M(Y)_g=B_g+J/20\ne Y_{T,g}$. The reference reverse has Kraus blocks
+$S_iB_g^{-1/2}$, $i\in g$: their adjoint products sum to $I_R$, and they
+send $B_g$ to $B_i$ and $Y_{T,g}$ to $Y_i$ exactly. Reverse benchmark
+transport and forward benchmark covariance are different statements.
+
+**Proposition 1181.1 (source/actual-return separation for this encoder).**
+For $\pi=9/20$, the input weighted contrast norms on the four flags are
+$13/800,29/800,1/40,1/40$, totaling $41/400$. The corresponding two output
+norms are $31/800,49/800$, totaling $1/10$. Therefore
+
+$$
+\inf_{\mathcal D\ {m CPTP}}\max\left\{
+\tfrac12\|\mathcal D(\rho_T)-\rho\|_1,
+\tfrac12\|\mathcal D(Y_T)-Y\|_1\right\}\ge\frac1{800}. \tag{1181.3}
+$$
+
+The infimum permits every joint decoder, including access to $R$.
+This is an exact lower bound, not a computation of the infimum's value,
+and quantifies only over decoders of this specified encoder.
+
+Proof. The first two input contrasts are
+$(-11I-12Z+5J)/1600$ and $(-29I+12Z+5J)/1600$;
+the former has eigenvalues $(-11\pm13)/1600$, the latter is negative
+definite. The other contrasts are $-Y_i/10$. After multiplication by
+$3200$, the output contrasts have scalar parts $-62,-98$ and Pauli
+parts $\mp24(Z+X)+(90-11\sqrt{82})J$. Their squared Pauli lengths are
+less than $2\cdot24^2+20^2=1552<62^2$, using $9<\sqrt{82}<10$.
+Both are negative definite, proving all stated norms.
+If a decoder's maximum half-trace error is $\epsilon$, contraction and
+the triangle inequality imply $41/400\le1/10+2\epsilon$.
+This proves (1181.3). $\square$
+
+The Helstrom risk rises from $359/800$ to $360/800$ at this prior,
+although it is exactly $39/80$ on both experiments at prior $1/2$.
+Thus preserving the equal-prior numerator does not imply equivalence
+of the source/return binary experiments. The broad separation between
+score and recovery criteria is inherited from IV §§366–370; IV §369's
+consumer tests source/reference, whereas this fixture tests source/actual
+return. No all-encoder obstruction or external-priority claim follows.
+
+The entropy debit is strictly positive without numerics: if $\delta=0$,
+supported equality recovers $\rho,\sigma$ by the same reference reverse
+that always transports $Y_T$ to $Y$ (Base §10; IV (366.2)–(366.3)).
+That contradicts (1181.3). Since $e_T>0$, also $\Delta_T>0$, so the
+numerical score strictly increases. Directed 256-bit replay encloses
+
+$$
+\begin{aligned}
+\Delta&=0.01129075505906376995671844146794548884\ldots,\\
+\Delta_T&=0.00385157407119944657176934665543493019\ldots,\\
+\delta&=0.00743918098786432338494909481251055865\ldots,\\
+e^2/\Delta&=0.22142008988080024298503453601964024614\ldots,\\
+e_T^2/\Delta_T&=0.64908527105684271491756430822739958476\ldots.
+\end{aligned}
+$$
+
+Both scores are below six. For every integer $n\ge1$, replacing each
+flag by $n$ copies of $A_i/n,B_i/n$ preserves all these quantities and
+the contrasts: roots scale by $1/\sqrt n$, and the $\log n$ terms cancel
+in relative entropy. Ranks become $8n$, the smallest reference eigenvalue
+is $1/(20n)$, and the two-group output is still (1181.2). This gives
+arbitrarily large rank, not a strict seed by padding.
+
+## 1182. Qualified near-flag stability
+
+Let $\Pi$ pinch an arbitrary physical pair in an environmental orthogonal
+decomposition, and put $\bar\rho=\Pi\rho$, $\bar\sigma=\Pi\sigma$.
+They have the same actual $P,Q,L$, and support domination survives
+pinching. Define $\bar Y,\bar e,\bar C$ from this pair and set
+
+$$
+a_0=\|(\sqrt\sigma-\sqrt{\bar\sigma})\sqrt W\|_2,\qquad
+\xi=\|\rho-\bar\rho\|_1+2a_0.
+$$
+
+**Proposition 1182.1 (weighted amplitude extension).** The two-flag
+channel chosen from the pinched pair has identical outputs on the original
+pair, and $e_T\ge e-\xi-\bar C$. Under the original strict input
+hypotheses of Corollary 1179.1, it suffices that
+
+$$
+\frac{\xi+\bar C}{\sqrt\Delta}
+\le\sqrt{6+\eta}-\sqrt{s}\sqrt{1-\delta/\Delta}. \tag{1182.1}
+$$
+
+Proof. The channel satisfies $M\Pi=M$ on every matrix. The amplitudes
+$U=\sqrt\sigma\sqrt W$, $V=\sqrt{\bar\sigma}\sqrt W$ each have squared
+Hilbert–Schmidt norm $\operatorname{Tr}LQ=1$. The factorization
+$UU^*-VV^*=(U-V)U^*+V(U-V)^*$ and Schatten Hölder give
+$\|Y-\bar Y\|_1\le2a_0$, hence $|e-\bar e|\le\xi$.
+Apply (1178.1) to the pinched pair, then the strict-surplus argument to
+the original actual loss and output. This normalized-amplitude argument
+has antecedents in VI Theorem 505.2 and XXII's root-stability discussion.
+$\square$
+
+Powers–Størmer gives
+$a_0^2\le\|L\|\|\sigma-\bar\sigma\|_1$. Without using any debit it
+therefore suffices to require
+
+$$
+\bar C\le\frac{a_\eta\sqrt\Delta}{3},\quad
+\|\rho-\bar\rho\|_1\le\frac{a_\eta\sqrt\Delta}{3},\quad
+\|\sigma-\bar\sigma\|_1\le\frac{a_\eta^2\Delta}{36\|L\|}.
+\tag{1182.2}
+$$
+
+No entropy-continuity estimate replaces the actual debit. The factor
+$\|L\|$ cannot be deleted: moving $Q$ can make it unbounded. The exact
+weighted-amplitude condition (1182.1) remains meaningful in that regime;
+there is no asserted uniform unweighted near-flag estimate.
+
+## 1183. Attribution, replay and the open endpoint
+
+The arbitrary-rank, arbitrary-block cap two and its semidefinite case
+are direct corollaries of VI 491.1–491.2, including support inverses and
+unbounded likelihood; VI 492.1 also already computes effective flag
+probabilities. VI 521.1 supplies the signed surplus identity and VI 525.1
+the unequal-mass correlated-tail debit and local-decoder bound. The
+two/three-flag tests here are their explicit defect/debit synthesis.
+VI §§501–506 concern stronger exact-algebra/spectator hypotheses; none
+is inserted here. XVI §§1022–1024 give other grouping/recovery results,
+with exact $\pm I$ tests in 1024.2; comparing only with that later result
+would miss the decisive VI antecedent. XXII §§1159–1176 retain their
+specified Schur/profile/coherence hypotheses, which this appendix neither
+removes nor generalizes wholesale.
+
+The exact fixtures in 1178.2 and 1181 were not located in those inspected
+antecedents. This is a scoped source comparison, not an exhaustive external
+novelty search. Standard inputs are finite-dimensional DPI, supported
+Petz equality, positive-root functional calculus, Schatten Hölder,
+Powers–Størmer and the Holevo–Helstrom formula. The equality references
+are Petz, *Sufficient subalgebras and the relative entropy of states of a
+von Neumann algebra*, CMP 105 (1986), 123–131, and *Sufficiency of channels
+over von Neumann algebras*, QJM 39 (1988), 97–108, as cited in Base §10.
+
+The accompanying `replay.py` is self-contained and adapted, with credit,
+from the independent audit's exact implementation. Run `python3 -B replay.py`
+with assertions enabled and SymPy plus python-flint installed. It derives
+the likelihood from physical marginals, verifies roots, contrasts, reverse
+transport, sharpness and singular-support edge cases, and evaluates entropy
+outward from exact input at 256 bits. It neither imports either input
+script nor writes files. Finite replay supports the analytic proofs;
+it does not establish their universal quantifiers by sampling.
+
+Input provenance (SHA-256; original bytes retained at their supplied paths):
+
+| Input | SHA-256 |
+| --- | --- |
+| `petz-score-only/proof.txt` | `e2c5c844b888c84b358b73e1d6fd98e7e24fa106b496e3b6f71f895f9558200b` |
+| `petz-score-only/replay.py` | `ae2907e8d17c4ad5a82b5ae717aa499bae948588dc0c68dca3d3179d75417c50` |
+| `petz-score-audit/review.txt` | `697e168af3f7ffbfbd215c62acdb6f216d6d2f41f3e23f507b266704264e1690` |
+| `petz-score-audit/replay.py` | `e66165252be116f94691a2010d87a1dca8290c0dd2a373e6a4bbf1a51b4248b7` |
+
+**Open hypothesis 1183.1 (unrestricted strict-excess localization).**
+For every $\eta>0$, is there a finite $k(\eta)$ such that every supported
+retained-qubit pair with $\Delta>0$ and $e^2>(6+\eta)\Delta$ admits one
+environmental CPTP encoder of output dimension at most $k(\eta)$ with
+$\Delta_T>0$ and $e_T^2>(6+\eta/2)\Delta_T$? No physical flagging or
+head/tail split satisfying the displayed budgets is proved to exist for
+an arbitrary such pair. Failure of a budget is not an all-encoder no-go.
+Neither existence nor exclusion of strict seeds, nor unrestricted
+$C(2)=6$ in Base Open Problem 8.1, is established. The inherited cap-two
+subcase is not a newly resolved original condition; the deliveries are
+the sharp finite fixture, explicit debit synthesis and certified
+source/actual-return separation under precisely stated hypotheses.
+
+## 追加锚（本行以下为增补区）
+
+## 1184. Publication artifacts and request scope
+
+The [portable exact replay](../../../replay/petz-entropy-debit-1177/replay.py),
+[independent mathematical and overlap audit](../../../replay/petz-entropy-debit-1177/audit-review.txt)
+and [input hashes and role attribution](../../../replay/petz-entropy-debit-1177/provenance.json)
+accompany §§1177–1183. The supplied corrected appendix is appended verbatim;
+its preparatory placement language records its origin, while these section
+numbers are now its published location. Existing manuscript, authorship,
+source-license and ledger bytes are preserved; append-only context versions
+record the new source revision. Ordinary proof and exact replay do not supply
+Lean/kernel coverage or official acceptance.
+
+[Request #1751](https://github.com/the-omega-institute/trureturing-requests/issues/1751)
+asks for the unrestricted finite-channel retained-rank-two coefficient of
+§§735–737. The conditional debit criteria here neither prove that coefficient
+nor ensure a bounded encoder for every strict-score input.
+[Request #1152](https://github.com/the-omega-institute/trureturing-requests/issues/1152)
+asks for the exact binary Gibbs family's copywise-cap obstruction of I §89.
+Proposition 1181.1 concerns one different four-flag pair and one specified
+encoder, with source/actual-return labels and a joint decoder; it does not
+replace that family's all-encoder, copywise or collective quantifiers.
+Both requests and unrestricted Base Open Problem 8.1 remain outstanding.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,20 @@
+## 1180. Three flags with an unequal-mass correlated tail
+
+Split the physical indices into head $H$ and tail $U$. Put
+$A_U=\bigoplus_{i\in U}A_i$, $B_U=\bigoplus_{i\in U}B_i$,
+$a=\operatorname{Tr}A_U>0$, $b=\operatorname{Tr}B_U>0$, and
+
+$$
+\begin{gathered}
+p_U=\operatorname{Tr}_{E_U}A_U/a,\quad q_U=\operatorname{Tr}_{E_U}B_U/b,\\
+d_U=D(A_U/a\Vert B_U/b)-D(p_U\Vert q_U),\quad \delta_U=a d_U,\\
+f_U=\sum_{i\in U}\|F_i\|_1,\quad
+z_U=\|a p_U-b\sqrt{q_U}L\sqrt{q_U}\|_1,\quad
+\ell_U=f_U-z_U,\quad C_H=\sum_{i\in H}c_i.
+\end{gathered}
+$$
+
+The $L$ here is the original global likelihood, compressed inside supported
+formulas to $\operatorname{supp}q_U$. It is never replaced by the normalized
+tail's likelihood.
+

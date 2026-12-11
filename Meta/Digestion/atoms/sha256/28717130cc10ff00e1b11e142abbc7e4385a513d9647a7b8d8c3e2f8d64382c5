@@ -1,0 +1,36 @@
+**Proposition 1182.1 (weighted amplitude extension).** The two-flag
+channel chosen from the pinched pair has identical outputs on the original
+pair, and $e_T\ge e-\xi-\bar C$. Under the original strict input
+hypotheses of Corollary 1179.1, it suffices that
+
+$$
+\frac{\xi+\bar C}{\sqrt\Delta}
+\le\sqrt{6+\eta}-\sqrt{s}\sqrt{1-\delta/\Delta}. \tag{1182.1}
+$$
+
+Proof. The channel satisfies $M\Pi=M$ on every matrix. The amplitudes
+$U=\sqrt\sigma\sqrt W$, $V=\sqrt{\bar\sigma}\sqrt W$ each have squared
+Hilbert–Schmidt norm $\operatorname{Tr}LQ=1$. The factorization
+$UU^*-VV^*=(U-V)U^*+V(U-V)^*$ and Schatten Hölder give
+$\|Y-\bar Y\|_1\le2a_0$, hence $|e-\bar e|\le\xi$.
+Apply (1178.1) to the pinched pair, then the strict-surplus argument to
+the original actual loss and output. This normalized-amplitude argument
+has antecedents in VI Theorem 505.2 and XXII's root-stability discussion.
+$\square$
+
+Powers–Størmer gives
+$a_0^2\le\|L\|\|\sigma-\bar\sigma\|_1$. Without using any debit it
+therefore suffices to require
+
+$$
+\bar C\le\frac{a_\eta\sqrt\Delta}{3},\quad
+\|\rho-\bar\rho\|_1\le\frac{a_\eta\sqrt\Delta}{3},\quad
+\|\sigma-\bar\sigma\|_1\le\frac{a_\eta^2\Delta}{36\|L\|}.
+\tag{1182.2}
+$$
+
+No entropy-continuity estimate replaces the actual debit. The factor
+$\|L\|$ cannot be deleted: moving $Q$ can make it unbounded. The exact
+weighted-amplitude condition (1182.1) remains meaningful in that regime;
+there is no asserted uniform unweighted near-flag estimate.
+

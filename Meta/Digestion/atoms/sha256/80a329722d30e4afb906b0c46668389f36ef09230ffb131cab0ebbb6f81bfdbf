@@ -1,0 +1,15 @@
+**Proposition 1178.2 (sharp coefficient for this encoder).** On four scalar
+environmental flags take $B_i=I_2/8$, $A_i=B_i+F_i$, where
+
+$$
+F_1=\operatorname{diag}(a,-b),\quad F_2=\operatorname{diag}(-b,a),\quad
+F_3=-F_1,\quad F_4=-F_2,\qquad a=1/16,\ b=1/32.
+$$
+
+All inputs are faithful and $P=Q=I_2/2$, so the actual likelihood is $I_2$
+and $Y_i=B_i$. Exactly $e=3/8$, $C=1/4$, and sign grouping gives
+$e_T=1/8=e-C$. Thus the coefficient one multiplying $C$ in (1178.1)
+cannot be reduced for this guarantee. This is not an obstruction to other
+encoders and is not a strict-score seed. Proof: sum the displayed diagonal
+residuals within each sign group; each resulting block is scalar. $\square$
+

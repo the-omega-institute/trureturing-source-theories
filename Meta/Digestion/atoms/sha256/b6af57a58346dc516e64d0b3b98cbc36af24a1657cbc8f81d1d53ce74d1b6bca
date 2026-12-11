@@ -1,0 +1,31 @@
+**Corollary 1179.1 (explicit debit synthesis).** Let $R$ be a qubit,
+$\eta>0$, $\Delta>0$, $e^2>(6+\eta)\Delta$, and $s=6+\eta/2$.
+For the two-flag encoder, write $r=\delta/\Delta$. The sufficient test
+
+$$
+\frac C{\sqrt\Delta}\le\sqrt{6+\eta}-\sqrt{s}\sqrt{1-r}
+\tag{1179.4}
+$$
+
+implies $\Delta_T>0$ and $e_T^2/\Delta_T>s$. Indeed the strict input
+inequality and (1178.1) give $e_T>\sqrt{s(\Delta-\delta)}$.
+They force $e_T>0$ even at the formal endpoint $\delta=\Delta$; supported
+equality excludes that endpoint under these hypotheses. $\square$
+
+At $r=0$ the allowed defect is $a_\eta\sqrt\Delta$, where
+
+$$
+a_\eta=\sqrt{6+\eta}-\sqrt{6+\eta/2}
+=\frac{\eta/2}{\sqrt{6+\eta}+\sqrt{6+\eta/2}}.
+$$
+
+For $r\ge3/4$ the allowed $C/\sqrt\Delta$ is at least
+$\sqrt{6+\eta}-\tfrac12\sqrt{6+\eta/2}$. Also every such strict input
+has $0<\Delta<4/(6+\eta)$, since $e\le2$. If this particular encoder fails
+to attain score $>s$, then necessarily
+$C\ge e-\sqrt{s(\Delta-\delta)}$, including the zero-output-loss case.
+This does not test other encoders. An output environment of dimension one
+has source $P$, reference $Q$, return $P$ and loss zero; two is therefore
+minimal for retaining a positive score, not an above-six lower bound.
+The equal-prior source/return Helstrom risks obey $R_T\le R+C/4$.
+

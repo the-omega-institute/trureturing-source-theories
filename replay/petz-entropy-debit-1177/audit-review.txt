@@ -1,0 +1,340 @@
+Independent proof and prior-overlap audit, 11 December 2026
+
+Verdict: COMMENT. The stated mathematical inequalities and the exact physical
+counterexample pass this review. The advertised novelty of the rank-free cap-two
+theorem does not: pinned Continuation VI Theorem 491.1 and Corollary 491.2 already
+imply it with exactly the author's singular-support and arbitrary-block scope.
+Revise the attribution and the claim of a newly advanced condition before using
+this delivery as evidence of a new resolution on the original frontier. No
+mathematical counterexample to Theorems 1--4 was found. This is an ordinary
+mathematical audit, with executable checks, not Lean/kernel/official acceptance.
+
+Reviewed author inputs:
+  petz-score-only/proof.txt
+    SHA256 e2c5c844b888c84b358b73e1d6fd98e7e24fa106b496e3b6f71f895f9558200b
+  petz-score-only/replay.py
+    SHA256 ae2907e8d17c4ad5a82b5ae717aa499bae948588dc0c68dca3d3179d75417c50
+Both are under the same dec11-original-frontiers directory as this audit.
+The shared Theory checkout HEAD is the requested
+f7793740bb84fe42c7b0242c5f57b55d00445f38. The relevant base/IV/VI/XVI/XXII files
+were compared against that exact pin with no differences. No historical fetch,
+network/source mutation, build, extra agent, Pro seat or remote write was used.
+
+1. Material finding: the cap-two theorem has a stronger pinned antecedent.
+
+The relevant source is
+docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_VI.md,
+Definition 486.1 at line 1991, Theorem 491.1 at line 2370, its proof at line 2409,
+and Corollary 491.2 at line 2415. These are not restricted to faithful sources,
+faithful joint references, scalar environmental sectors, or bounded likelihood.
+Definition 486.1 explicitly uses support inverses, permits singular likelihood,
+and allows arbitrary finite retained dimension. Proposition 486.2 supplies the
+same physical marginals, actual return, loss monotonicity and zero-loss equality.
+
+Here is an exact specialization, so the overlap is substantive rather than
+similar terminology. Use the author's physical block decomposition and let
+Pi_+ be the sum of the environmental projections whose tau_i are positive,
+with any legal allocation of zero-trace blocks. Put F=I_R tensor Pi_+ and
+S=sqrt(sigma), exactly as in VI 491.1. Since the reference is block diagonal,
+
+  K=F S (I-F)=0,                 j=0.
+
+All residual traces sum to zero. In VI's notation its signed expectation and
+sign deficit are therefore
+
+  t=Tr F(rho-Y)=sum_{tau_i>0} tau_i=(e-C)/2,
+  delta_sign=e/2-t=C/2.
+
+VI (491.4) immediately yields
+
+  e_T >= e-2 delta_sign-2 max(j,0)=e-C.
+
+The channel (491.2) is precisely the author's two-group environmental channel:
+measuring Pi_+ or its complement and erasing the measured sector. The proof of
+VI 491.1 already computes the recomputed benchmark trace as Tr(B Q_+), using
+B for what the present author calls L, and identifies its difference from the
+old trace by j. When K=0, this is exactly the trace equality (10). When C=0,
+F attains the global Helstrom maximum; the final sentence of Corollary 491.2
+already gives preservation of every positive score. Thus no spectral floor or
+common conditional Q_i must be removed from VI's result: neither was present.
+
+Consequences for the author manuscript: proof.txt lines 47--64 compare the result
+only against XVI 1024 and call the cap/trace invariant new; lines 493--496 call
+the rank-free cap the decisively advanced condition. Those claims need this
+antecedent and a narrower description. Suggested correction: present Theorem 1
+and its semidefinite corollary as an explicit block-trace/trace-defect corollary
+of VI 491.1--491.2, with the sharp C fixture; present Theorems 2--4 as the
+explicit debit/tail/perturbation synthesis proved here. Do not claim this audit
+establishes a new rank-free localization condition relative to the given pin.
+
+2. Independent check of the physical trace argument and cap-two scope.
+
+For every positive block B_i and the fixed actual likelihood L, cyclicity of
+the finite trace gives
+
+  Tr sqrt(B_i)(L tensor I) sqrt(B_i)
+      =Tr[(L tensor I)B_i]=Tr L Tr_Ei B_i.
+
+This is valid directly on kernels. For a group with B_g=sum Tr_Ei B_i, its
+literal output return is sqrt(B_g)L sqrt(B_g); its trace is the same sum.
+No identity between that output matrix and sum Tr_Ei Y_i follows, and none
+is needed. The author's example expressly violates that matrix identity.
+The Kraus family |g(i)><u_ia| is complete on the full environmental algebra,
+so the same CPTP map acts on both inputs and preserves P,Q on every input.
+The proof therefore does not covertly assume a simultaneous recovery map.
+
+For Hermitian F_i, c_i=||F_i||_1-|Tr F_i| equals twice the smaller Jordan mass.
+Consequently C is nonnegative, C<=e, and C=0 iff each block is semidefinite.
+The exact output residual satisfies
+
+  e_T >= sum_g |Tr(A_g-sqrt(B_g)L sqrt(B_g))|
+      = sum_i |tau_i|=e-C.
+
+This argument permits arbitrary dimensions inside each environmental block,
+arbitrary varying/noncommuting conditional retained references, singular
+sources, singular joint references and arbitrarily small positive retained
+eigenvalues. If Q has rank one, restrict the physical carrier as stipulated;
+support containment puts the entire pair on that retained line. A zero B_i
+also has zero A_i and Y_i. A zero tau_i need not have zero F_i, but assigning
+such a sector to either group does not change the trace lower bound: its
+entire norm is already charged in C. No hidden rank assumption is used.
+In fact the trace proof works for any finite retained dimension; the qubit
+restriction matters to the stated original frontier, not this inequality.
+
+Supported DPI gives 0<=Delta_T<=Delta. Supported equality for the retained
+partial trace gives Delta_T=0 => e_T=0. Thus e_T>=e>0 excludes a zero
+denominator in the semidefinite corollary, and strictly positive entropy debit
+strictly improves the numerical score. A one-dimensional environmental output
+always has source P, reference Q and return P, so cap two is minimal for
+retaining a positive score. This is minimality for the positive-score subcase,
+not an above-six or all-encoder lower-bound result.
+
+3. Actual debit, indefinite blocks and the three-flag tail.
+
+Write delta=Delta-Delta_T and ell=e-e_T. Direct expansion gives
+s delta-2e ell+ell^2 exactly. For Theorem 2, C<=e justifies squaring e-C.
+The strict input inequality and (11) give
+
+  e_T >= e-C > sqrt(s Delta)*sqrt(1-delta/Delta).
+
+This remains a valid strict deduction at delta=Delta: it would force e_T>0,
+contradicting zero-loss equality, so that endpoint cannot actually occur under
+all the hypotheses. Conditions with <= are sufficient because the input score
+inequality is strict. Equation (12) is a valid surplus lower bound. It should
+be read as another way to apply the bound, rather than a literal equivalence
+between every sufficient threshold test: using actual e can be less conservative
+than using sqrt(6+eta)*sqrt(Delta). The rationalized a_eta and the r>=3/4
+constant are correct. So is Delta<4/(6+eta), since both returns are densities.
+
+For Theorem 3 the old and new tail reference masses are b and the source
+masses are a. Direct-sum logarithms give
+
+  D(A_U||B_U)=a D(A_U/a||B_U/b)+a log(a/b),
+  D(a p_U||b q_U)=a D(p_U||q_U)+a log(a/b).
+
+The erased tail debit is precisely delta_U=a d_U>=0. Head groups add
+nonnegative DPI defects after the same scalar mass cancellation. There is no
+unlicensed normalized-relative-entropy argument on unequal subdensities.
+
+The tail return must be b sqrt(q_U)L sqrt(q_U), with the ORIGINAL global L
+compressed inside supported formulas. The normalized tail Petz map sends this
+matrix to Y_U exactly: the inverse q_U roots cancel on supp q_U, and B_U
+is supported on supp q_U tensor E_U. It also sends a p_U to a R_U(p_U).
+Trace contraction therefore gives f_U<=z_U+a qerr_U. The other two bounds
+on ell_U are f_U-z_U<=f_U and
+
+  f_U-z_U <= a+y_U-|a-y_U|=2 min(a,y_U).
+
+This verifies every term in (16). Since b_U<=f_U and C_H<=e-f_U,
+0<=C_H+b_U<=e. The head trace lower bound plus the exact tail norm gives
+e_T>=e-C_H-ell_U; its right side is nonnegative, even when ell_U is negative.
+Conditions (15) and (17) follow with the actual total debit and the weaker
+known tail debit respectively. No simultaneous recovery assumption on the
+head has entered. Nothing proves that every strict pair has an admissible
+split or that this specified encoder is optimal when the test fails.
+
+Minor endpoint precision: Theorem 3 explicitly assumes a,b>0. If a=0<b,
+the reference-only tail cannot simply be discarded from the physical pair.
+It can be handled separately with ell_U=0 and delta_U=0, since both old and
+new residuals are negative semidefinite with the same trace, or placed in H.
+If b=0, support containment also gives a=0 and the whole sector can be omitted.
+Interpret 'zero tails can be omitted' in that sense, not as permission to
+remove a nonzero reference block. This does not invalidate the stated theorem.
+
+4. Near-flag stability and its constants.
+
+Environmental pinching preserves P,Q and the finite support domination
+rho<=c sigma, so the pinched pair is legitimate. The channel chosen from its
+blocks satisfies M Pi=M on ALL matrices, hence its actual outputs are exactly
+the same on the original and pinched pairs. For U=sqrt(sigma)sqrt(W) and
+V=sqrt(bar_sigma)sqrt(W), both squared HS norms equal Tr LQ=1. Factorization
+
+  UU^*-VV^*=(U-V)U^*+V(U-V)^*
+
+and Schatten Holder give ||Y-bar_Y||_1<=2||U-V||_2=2 a0. Therefore
+|e-bar_e|<=||rho-bar_rho||_1+2a0=xi and e_T>=e-xi-bar_C.
+The actual original loss supplies the denominator and debit throughout;
+no entropy-continuity replacement is necessary. Powers--Stormer gives
+
+  a0^2 <= ||L|| ||sqrt(sigma)-sqrt(bar_sigma)||_2^2
+        <= ||L|| ||sigma-bar_sigma||_1.
+
+In (21) the reference tolerance gives 2a0<=a_eta sqrt(Delta)/3. Together
+with the two other thirds this is exactly the required a_eta sqrt(Delta).
+The factor 36 and the factor ||L|| are correct. No estimate uniform in
+unbounded ||L|| is obtained by deleting that factor. The stronger exact
+weighted-amplitude condition (18),(20) remains meaningful for moving Q.
+
+5. Exact physical fixture and reverse deficiency.
+
+I rebuilt the matrices from their literal roots and recomputed L from actual
+P,Q, rather than loading the author's expressions or importing their replay.
+S_i^2=(5I+3V_i)/40 with positive roots S_i and the claimed source determinants
+19/1600,9/1600,3/320,3/320. Both joint inputs are faithful. Exactly
+
+  Q=I/2, P=I/2+J/8, L=I+J/4, Y_i=B_i+J/40.
+
+For groups {1,3},{2,4}, det B_g=82/1600 and the actual root gives
+
+  Y_T,g=B_g+sqrt(82) J/160,
+  A_g-Y_T,g=(+/-)I/80+(10-sqrt(82))J/160.
+
+Since 0<10-sqrt(82)<2, the two displayed residuals are semidefinite with
+the indicated signs. Thus e=e_T=1/20, with both original retained marginals
+unchanged. In contrast M(Y)_g=B_g+J/20. Exact reference-reverse transport
+is valid, forward benchmark covariance is false, and these are different
+claims. The replay verifies the reference-reverse Kraus completeness and
+transport directly. All four legal allocations of the two zero-residual flags
+also meet the numerator bound.
+
+At prior 9/20, the four input weighted trace norms are exactly
+13/800,29/800,1/40,1/40; their sum is 41/400. The first contrast has
+Pauli length 13 and scalar -11 in units of 1/1600. The second is negative
+definite. The two output contrasts are negative definite and have norms
+31/800,49/800, summing to 1/10. The sign proof's bound
+2*24^2+20^2=1552<62^2 is correct and applies to both output contrasts.
+The risk rises from 359/800 to 360/800; equal-prior risk is 39/80 on both.
+
+For ANY joint CPTP decoder D from this fixed output, let eps be its largest
+HALF-trace reconstruction error on rho_T,Y_T. Triangle inequality gives
+
+  ||pi rho-(1-pi)Y||_1
+    <= ||D(pi rho_T-(1-pi)Y_T)||_1+2 eps
+    <= ||pi rho_T-(1-pi)Y_T||_1+2 eps.
+
+Hence eps>=(41/400-1/10)/2=1/800, precisely (26). This is a LOWER bound
+on the infimum, not its exact value. It applies to every decoder for this
+particular encoder, including joint access to R, and rules out simultaneous
+reverse recovery of the SOURCE/RETURN binary experiment. It does not quantify
+over alternative encoders or establish an all-cap obstruction for strict-score
+inputs. Equal-prior numerator preservation is insufficient for experiment
+equivalence because another prior already detects a gap.
+
+Strict entropy removal follows either from the directed calculation below or
+without numerics: if delta=0, supported Petz equality for M would recover rho
+and sigma by its reference reverse; that same reverse always transports Y_T
+to Y, contradicting the deficiency bound. Delta_T>0 follows from e_T>0.
+Thus score strictly increases. Replacing each flag by n copies divided by n
+preserves roots homogeneously, cancels log n in each relative entropy, and
+preserves every displayed contrast for every integer n>=1. The ranks are
+indeed 8n and the smallest reference eigenvalue 1/(20n). The fixture remains
+below six for all n; rank padding supplies no strict seed.
+
+Independent 256-bit outward Arb enclosures reproduce, with positive margins,
+
+  Delta   =0.011290755059063769956718441467945488843890403214625156230814...
+  Delta_T =0.003851574071199446571769346655434930191156925434085306261450...
+  debit   =0.007439180987864323384949094812510558652733477780539849969363...
+  score   =0.221420089880800242985034536019640246141302414538335842589081...
+  score_T =0.649085271056842714917564308227399584768679891114028533570281...
+
+The independent entropy calculation uses the scalar determinant/Pauli formula
+log B=(log det B)I/2+log((c+g)/(c-g))(B-cI)/(2g), rather than the author's
+affine eigenvalue-interpolation implementation. Expressions are evaluated
+outward from exact rational/algebraic input without floating-point conversion.
+
+6. Other pinned overlap and limits on novelty.
+
+IV §§366--370 (lines 4619--4845) already separate recovery criteria from
+score preservation. Section 366 supplies exact reverse benchmark transport;
+§368 gives a conditional strict-score construction with the same original
+P,Q and a bounded encoder despite an all-small-cap source/reference recovery
+obstruction. Section 369's consumer tests SOURCE/REFERENCE, whereas the new
+finite fixture tests SOURCE/ACTUAL RETURN at an unequal prior. The broad
+separation idea is inherited. The particular faithful four-flag constants
+and source/return deficiency fixture were not located in the inspected sources.
+
+VI §§501--506 give the sufficient environmental algebra and approximate
+spectator quotient; those hypotheses are not secretly imposed here. VI
+§521.1 is exactly the signed surplus identity. VI §525.1 already treats
+unequal-weight correlated tails using the same GLOBAL likelihood, exact
+tail entropy debit and normalized-local-decoder bound. VI §526.1 explicitly
+shows signed loss can be negative; it is used as an adversarial replay case,
+not as a newly discovered example. The cap-three construction combines this
+tail mechanism with the pre-existing cap-two head mechanism of §491.
+VI §492.1 also already describes the recomputed flag probability via its
+effective environmental reference. The missing §491 attribution is therefore
+more material than a single missing background citation.
+
+XVI §§1022--1023 prove more general diagonal-reference grouping with exact
+reverse recovery. XVI §1024.2, particularly line 4778, uses exact +/-I tests
+for semidefinite residuals but still partitions the reference and bounds
+matrix drift. The author's comparison to XVI alone is accurate. It does not
+establish novelty when the earlier VI 491 specialization already suffices.
+
+XXII §§1159--1164 concern prescribed kept subspaces, their actual roots and
+Schur limits, with source-rank or fixed-profile restrictions where stated.
+§§1172--1176 treat moving-profile polar/log/root control, source coherence and
+the failure of unrestricted uniform Schur replacement. They neither require
+nor replace the simple flagged trace proof; their common normalized-amplitude
+estimate is an antecedent for near-flag stability, not a new cap theorem.
+I also inspected II §§192--193 for actual return weights and varying q_j:
+their same-Q compactness and decoder hypotheses are not assumptions needed
+by the present trace calculation. None of this is an exhaustive external
+literature/priority search, and no external novelty claim is approved.
+
+7. Executable checks, adversarial coverage and deliverables.
+
+The unchanged author's replay completed successfully with 113 checks and the
+reported directed entropy intervals. The final independent replay completed
+with 261 exact checks and all 88 numerical cases passing. The replay.py beside
+this review imports none of the author's code. Its exact checks include the literal
+positive roots, actual likelihood, determinants, output trace and return,
+every weighted contrast, all legal zero-flag assignments, reference-reverse
+transport, replica entropy homogeneity, sharp trace-defect fixture, C=e with
+no trace information, rank-one conditional references that do not commute,
+Q with a retained eigenvalue below 1e-9, singular P, an unbounded-likelihood
+case with [P,Q]!=0, zero-reference sectors, a singular local tail q_U with
+off-support global likelihood coherence, and a negative signed tail loss.
+It checks the distinction between the global likelihood return and an
+incorrect local-likelihood substitution on that singular tail.
+
+The deterministic floating-point diagnostics use seed 20261211, tolerance
+2e-8, and small matrices only. There are 64 full/singular-reference cases
+with environmental block dimensions (1,2,3,1,2), varying source ranks, unequal
+tail masses and correlated tails. They check cap-two, every tail bound,
+actual debit and cap-three. Another 24 coherent physical cases check pinched
+marginals, the weighted root estimate, loss DPI and the near-flag numerator
+bound. The observed maximum block-trace discrepancy is 1.56e-15. These
+samples are diagnostics, not a proof of universal quantifiers; those are
+checked analytically above. The script constrains its arithmetic threads
+and writes no files. Run: python3 -B replay.py, with assertions enabled.
+
+The original unresolved problem is still base-volume Open Problem 8.1:
+unrestricted C(2)=6, with all finite environments and positive true losses.
+Neither strict-seed existence/exclusion nor a bounded encoder for every strict
+pair has been proved. The unpaid indefinite residual/split condition is a
+valid sufficient-condition formulation but is not shown always achievable.
+Relative to this pin, the cap-two structural subcase was already decided;
+the defensible delivery is an explicit synthesis, sharpness/replay evidence,
+and a rigorously verified concrete source/return recovery separation, subject
+to correcting that antecedent. The audit does not promote the below-six
+example to a result on the strict-score original problem.
+
+Only this review.txt and replay.py were created in the assigned persistent
+audit directory; the pre-existing brief.txt and runner.log were not edited.
+The required result envelope and sentinel are published separately in the
+runner's exact attempt directory. No worktree, build cache, download, test
+copy or temporary research report was created, so none requires removal.
+The two audit deliverables are intentionally retained. Shared Theory remains
+read-only; all owner source bytes are preserved.

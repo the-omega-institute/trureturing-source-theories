@@ -1,0 +1,44 @@
+## 1181. A faithful fixture with an exact reverse-deficiency lower bound
+
+Let $X,Z,J$ be the Pauli matrices, with
+$J=\begin{pmatrix}0&-i\\i&0\end{pmatrix}$. On four scalar physical flags
+take $V_i=Z,-Z,X,-X$ respectively and
+
+$$
+\begin{gathered}
+S_i=(3I+V_i)/(4\sqrt5),\quad B_i=S_i^2=(5I+3V_i)/40,\\
+L=I+J/4,\quad Y_i=S_iLS_i=B_i+J/40,\\
+A_1=Y_1+(I+J)/80,\quad A_2=Y_2-(I-J)/80,\quad A_3=Y_3,\ A_4=Y_4.
+\end{gathered} \tag{1181.1}
+$$
+
+The eigenvalues of $S_i$ are $1/\sqrt5,1/(2\sqrt5)$, so these are the
+literal positive reference roots. The source determinants are
+$19/1600,9/1600,3/320,3/320$ and the traces are positive; both joint
+inputs are faithful. Their actual marginals satisfy
+$Q=\sum B_i=I/2$, $P=\sum A_i=I/2+J/8$, hence
+$Q^{-1/2}PQ^{-1/2}=L$. The conditional references
+$(I+(3/5)V_i)/2$ vary, do not all commute, and do not commute with $L$.
+
+The residual blocks have signs positive, negative, zero, zero. Thus
+$C=0$ and $e=1/20$. Assign zero flags to form $g_+=\{1,3\}$ and
+$g_-=\{2,4\}$. The actual outputs obey
+
+$$
+\begin{gathered}
+B_\pm=I/4\pm3(Z+X)/40,\quad \det B_\pm=82/1600,\\
+\sqrt{B_g}=\frac{B_g+(\sqrt{82}/40)I}
+ {\sqrt{\operatorname{Tr}B_g+\sqrt{82}/20}},\quad
+Y_{T,g}=B_g+\sqrt{82}J/160,\\
+A_\pm=B_\pm\pm I/80+J/16,\quad
+A_g-Y_{T,g}=\pm I/80+(10-\sqrt{82})J/160.
+\end{gathered} \tag{1181.2}
+$$
+
+Because $0<10-\sqrt{82}<2$, these residuals are semidefinite with their
+shown signs and $e_T=e=1/20$ exactly. In contrast,
+$M(Y)_g=B_g+J/20\ne Y_{T,g}$. The reference reverse has Kraus blocks
+$S_iB_g^{-1/2}$, $i\in g$: their adjoint products sum to $I_R$, and they
+send $B_g$ to $B_i$ and $Y_{T,g}$ to $Y_i$ exactly. Reverse benchmark
+transport and forward benchmark covariance are different statements.
+
