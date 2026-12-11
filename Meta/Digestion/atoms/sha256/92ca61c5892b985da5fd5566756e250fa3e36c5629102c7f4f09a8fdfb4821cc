@@ -1,0 +1,50 @@
+**theorem 500.5 (an exact limit of spectral-only exclusion).**
+Use the SAME distinct masses from Lemma 500.3, but set
+$U=VU_B$ and $\rho_{B*}=U\operatorname{diag}(p)U^*$.
+For every real $s\in[3,4]$ and every nonconstant real $f$, centered for
+$H=U\operatorname{diag}(p_if_i)U^*$,
+
+$$
+D^2\Phi_s(\rho_{B*})[H,H]>
+\frac3{100}\operatorname{Var}_p(f)>0.
+\tag{500.21}
+$$
+
+These are all nonzero commuting Hermitian trace-zero directions, yet
+Theorem 500.1 gives a full first-order descent direction throughout $[3,4]$.
+
+Proof. The two literal Bell squared-weight tables coincide. The uniform
+Rayleigh graph is $K_{2,2}$ with edge weight $(h_w+h_c)/2$ and positive
+Laplacian eigenvalues $h_w+h_c,h_w+h_c,2(h_w+h_c)$.
+Lemma 500.3 bounds the actual minimum quotient below by
+$(h_w+h_c)/\lambda^2$. Coefficient monotonicity and $\log2>2/3$ give
+$\alpha_s\le\alpha_4=1022/(5265\log2)<511/1755<3/10$.
+Since $h_w\ge1/3$,
+
+$$
+\frac{D^2\Phi_s[H,H]}{\operatorname{Var}_p(f)}
+\ge\frac{h_w+h_c}{\lambda^2}-\alpha_s
+>\frac1{3\lambda^2}-\frac3{10}>\frac3{100}.
+\tag{500.22}
+$$
+
+The state is nonreal: its physical $03$ entry before $V$ is
+$(p_0-p_1)/2\ne0$ and becomes imaginary. Its rank-two spectral cuts have
+squared warm norms $2,1,1$ modulo complements, so none meets the old or
+new cut bound. At $s=3$ the exact Bell gradient and descending derivative are
+
+$$
+g_{01}=\frac{174632082195128225}{300768300768100256},\qquad
+D\Phi_3[-VH_BV^*]=
+-\frac{174632082195128225}{150384150384050128}.
+\tag{500.23}
+$$
+
+Theorem 500.1 proves descent on the entire band. Distinct masses are
+essential: a single Bell frame at $I/4$ would not test all commuting
+directions, because every frame there is allowed. $\square$
+
+This limits spectral-cut and even entire spectral-Hessian exclusion of
+nonminima. It does not limit the full stationary/full-Hessian program:
+the failed full first-order condition is precisely what removes this state.
+

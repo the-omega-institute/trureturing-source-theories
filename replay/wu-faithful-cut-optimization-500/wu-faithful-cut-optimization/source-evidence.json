@@ -1,0 +1,105 @@
+{
+  "theory_repository": "/Users/macstudio/omega/trureturing-source-theories",
+  "immutable_theory_sha": "a50b6437e6fb48e4fd22225e85ed7179a0bf349a",
+  "git_environment": {
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_OPTIONAL_LOCKS": "0"
+  },
+  "theory_sources": [
+    {
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md",
+      "bytes": 257369,
+      "sha256": "5838118e419fd5f3adc8336a6561496c1b0468896eb27e5b87099fc0ff7bf0c5"
+    },
+    {
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md",
+      "bytes": 75867,
+      "sha256": "a5663347c8d36839c3ab93d2613a83d40563b8687ba7f778a8933f8bf8bbfa43"
+    },
+    {
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md",
+      "bytes": 440207,
+      "sha256": "d2047bbd334c0595677f9f6f2077ecd32a7d8542b64fe18eb852a3dcb6a92511"
+    }
+  ],
+  "prior_inputs": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/wu-minimal-sign/proof.txt",
+      "bytes": 20233,
+      "sha256": "6a6f6257ee8e2d0ad68205248c77f44cb1e11cbc4c941adf9e6852ff189f8374"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/wu-warm-commutant-audit/candidate-proof.txt",
+      "bytes": 3039,
+      "sha256": "c4152fa59e40825585f71ded39b5b4edee501a3318721eb8b5891bcf082d043a"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/wu-warm-commutant-audit/audit.txt",
+      "bytes": 15494,
+      "sha256": "7a57961b140718da30b9b854e01b27c9e06a5550f187705415651fd7122a00f8"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/wu-sharp-mass-audit/audit.txt",
+      "bytes": 5661,
+      "sha256": "396f8baeb328206ff2df452fb32f7bb04b4581d18a12348981761e3c0193368d"
+    }
+  ],
+  "library_search": {
+    "mechanism": "git grep at immutable SHA in Library",
+    "patterns": [
+      "Wu",
+      "Araki",
+      "spectral Hessian",
+      "logarithmic Sobolev"
+    ],
+    "matches": 0,
+    "scope": "Local catalog only; no exhaustive external-priority claim"
+  },
+  "mathlib_local_head": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "mathlib_antecedents": [
+    {
+      "path": "/Users/macstudio/omega/trureturing/.lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+      "bytes": 17523,
+      "sha256": "991bebfbfc6ef3d6f5589319a9a6e1e275d520f807225358d2abeb6f28c133e1"
+    },
+    {
+      "path": "/Users/macstudio/omega/trureturing/.lake/packages/mathlib/Mathlib/Analysis/Matrix/Hermitian.lean",
+      "bytes": 2795,
+      "sha256": "6fe06862990b4a3c64722bf1e7f2e36e5f654e7f00b51d052447ace71ada6130"
+    },
+    {
+      "path": "/Users/macstudio/omega/trureturing/.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/PosDef.lean",
+      "bytes": 33170,
+      "sha256": "5be17f3863e896311a280129ce6fd8e73f48026ab697ce7cc89491afbe90e6a9"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/wu-faithful-cut-optimization/proof.txt",
+      "bytes": 26747,
+      "sha256": "a79c52a756799f3985c7bafa2d4c7acaafa43f54dfbcaeddaa07d42ce9803e89"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/wu-faithful-cut-optimization/replay.py",
+      "bytes": 11342,
+      "sha256": "6d2462ad802539034180e723c7779fdb1da608df2a5b4c55090b95a4bf259574"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/wu-faithful-cut-optimization/replay-result.json",
+      "bytes": 2936,
+      "sha256": "d7d9f890765ed5fce0f073ce879796980ff665c92a15e3618bc14c28084b51f7"
+    }
+  ],
+  "verification": 57,
+  "constraints": {
+    "theory_read_only": true,
+    "github_writes": false,
+    "repository_edits": false,
+    "worktree_created": false,
+    "lean_build": false,
+    "pro": false,
+    "delegation": false,
+    "numerical_optimizer": false
+  },
+  "scope": "Ordinary analytic proposal and exact arithmetic; owner acceptance/publication pending."
+}

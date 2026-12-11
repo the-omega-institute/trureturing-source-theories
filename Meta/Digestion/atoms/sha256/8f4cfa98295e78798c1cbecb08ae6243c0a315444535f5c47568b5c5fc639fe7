@@ -1,0 +1,47 @@
+### 500.G. Byte provenance, editorial resolution, replay and formalization boundary
+
+The proposal's header and receipt name historical pin
+`a50b6437e6fb48e4fd22225e85ed7179a0bf349a`; the independent audit requested
+`1cfb207a24cbc172890aef5009f46c164ccecaff` and observed final shared HEAD
+`307658b0a57b45aeb397a3619837766bea533645`.
+This append binds to the LAST immutable pin. Its continuation X has SHA-256
+`5838118e419fd5f3adc8336a6561496c1b0468896eb27e5b87099fc0ff7bf0c5`.
+The reviewed continuation, all-real and rank-two manuscript hashes match
+the proposal receipt, audit receipt and this pin; the preserved original
+Wu v1 HTML hash is
+`c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892`.
+Historical labels are reconciled by this byte bridge, not overwritten.
+
+The reviewed proposal SHA-256 is
+`a79c52a756799f3985c7bafa2d4c7acaafa43f54dfbcaeddaa07d42ce9803e89`;
+the independent audit SHA-256 is
+`fba68100e839de7316c0d57667fa4a64c5ae31e65eefa11997191f0e64230829`.
+Its verdict approves A–D with two editorial comments. The pin bridge above
+and the Bell-sector/operator-norm clarification after Theorem 500.1 resolve
+them without changing any original proof, audit, replay or receipt bytes.
+The proposal author and independent auditor retain their respective credit.
+This rendering is implementation under owner acceptance, without a further
+independent audit, Lean/kernel proof, frozen coverage or official acceptance.
+
+Closest antecedents are (499.4), (499.9), Theorem 499.2,
+Theorem 499.4, Lemma 499.5 and Corollary 499.6; earlier cubic
+Proposition 16.1 and Proposition 34.4/Corollary 34.5 retain their credit.
+Continuation IX §473 varies fields at fixed density and does not establish
+the present fixed-field state descent. No disjointness from all earlier
+positive-deficit sectors or exhaustive external novelty claim is asserted.
+The bounded Library search and generic Mathlib Rayleigh/Hermitian/PSD
+antecedents recorded in the proposal are not a native Wu sign theorem.
+
+The compact retained packet is `replay/wu-faithful-cut-optimization-500/`:
+original proof/replay/results/source receipt, independent audit/replay/results/
+pin receipt, the prepared append, and publication metadata. The unchanged
+standard-library replays have respectively 57 and 74 exact checks; analytic
+bounds above, not finite exponent samples, certify the real intervals.
+Requests #1256 targets are precisely Theorems 500.1, 500.2, 500.4, 500.5,
+Lemma 500.3 and Corollary 500.6 with their displayed hypotheses and margins;
+they depend on the native normalization and full conditions in §499.
+No new formalized declaration or generated atom ID is asserted here.
+The source remains `wu-cubic-signed-cold-spectral-transfer-continuation-x`
+with native atomizer `generic-v1`; sole-writer ingestion and owner acceptance
+are separate from preparation. Existing source authorship and license remain.
+

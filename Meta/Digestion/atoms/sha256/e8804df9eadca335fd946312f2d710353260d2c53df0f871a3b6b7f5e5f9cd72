@@ -1,0 +1,12 @@
+## 500. Bell state descent, stronger intrinsic cuts, and exact limits of spectral optimization
+
+This addition continues published §499 at immutable Theory revision
+`307658b0a57b45aeb397a3619837766bea533645`. It renders the completed
+`wu-faithful-cut-optimization/proof.txt`, Theorems A–D, with the independent
+approval in `wu-faithful-cut-optimization-audit/audit.txt`. The new results
+are explicit state exclusions and attained separations between necessary
+tests. The full gradient, full Hessian, spectral formula, faithful floor,
+and sharp four-mass factor retain their §498–499 attribution. In particular,
+Theorem 499.3 and its physical fixture remain valid on all of $[3,6]$;
+the new $[3,4]$ results do not shorten that earlier interval.
+

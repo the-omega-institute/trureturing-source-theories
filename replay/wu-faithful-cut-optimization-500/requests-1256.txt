@@ -1,0 +1,25 @@
+PREPARED, UNPOSTED — Requests #1256
+
+Addition-only Theory section 500 after published 499; immutable base 307658b0a57b45aeb397a3619837766bea533645.
+
+Source: wu-cubic-signed-cold-spectral-transfer-continuation-x; manuscript: docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md.
+
+Exact physical data, full complex tangent conditions, and theorem obligations are in formalization-targets.json.
+
+theorem/500.1: g01>226929/13110400>1/100; D Phi[V rho_B V*][-V H_B V*]<-1/50; no local/global minimum
+
+theorem/500.2: H=rho(P-Tr(rho P)I), D^2Phi[H,H]<-2527/16592850<-1/7000; path faithful for |t|<1
+
+lemma/500.3: lambda^-2 R_uniform,s(f)<=R_p,s(f)<=lambda^2 R_uniform,s(f); lambda^2<50001/50000
+
+theorem/500.4: D^2Phi(rho_*)[H_*,H_*]<-1/20000 while R_p,s(1_A)>alpha_s+1/5000 for EVERY nonempty proper spectral subset A
+
+theorem/500.5: D^2Phi[H,H]>(3/100)Var_p(f)>0 in ALL commuting directions, yet D Phi[-V H_B V*]<-1/50 by Theorem 500.1
+
+corollary/500.6: C_q minus the union of certified no-local-minimum regions contains a global minimizer and has exactly the original all-density minimum
+
+Auxiliary native values: (500.25), both positive. Earlier [3,6] exclusion and all fixtures remain intact.
+
+No global Wu sign/equality theorem, no posted update, no native ingestion or formal coverage yet.
+
+Owner acceptance precedes sole-writer publication. Bind actual atom IDs and source revision from native ingestion.

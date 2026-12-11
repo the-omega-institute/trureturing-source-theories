@@ -1,0 +1,56 @@
+**lemma 500.3 (uniform-to-distinct mass comparison).**
+Fix an actual complex frame and the jumps (500.1). Let
+$\epsilon=10^{-6}$, $x_i=1+i\epsilon$ for $i=0,1,2,3$,
+$T_* =\sum_i x_i^3$, $p_i=x_i^3/T_*$, and
+$\lambda=(1+3\epsilon)^3$. For every real $s>1$ and every nonconstant
+real vector $f$, the actual quotient
+$\mathcal R_{p,s}(f)=\mathcal E_{p,s}(f)/\operatorname{Var}_p(f)$ obeys
+
+$$
+\lambda^{-2}\mathcal R_{\mathrm{unif},s}(f)
+\le\mathcal R_{p,s}(f)\le\lambda^2\mathcal R_{\mathrm{unif},s}(f),
+\qquad \lambda^2<(50001/50000).
+\tag{500.14}
+$$
+
+Proof. Each $p_i$ and each $p_i^ap_l^\theta$ lie between
+$1/(4\lambda)$ and $\lambda/4$. Apply these bounds to the positive
+energy cells and to
+$\operatorname{Var}_p(f)=\min_b\sum p_i(f_i-b)^2$.
+Both energies and variances are within factors $\lambda^{-1},\lambda$
+of uniform values. The displayed power bound is rational arithmetic.
+This compares masses at each real exponent; it makes no lossless
+cubic-to-real transfer assertion. $\square$
+
+Set $u=43/50$ and take the real orthogonal frame with rows
+
+$$
+U_R=\begin{pmatrix}
+1/\sqrt{u+2}&1/\sqrt{u+2}&\sqrt{u}/\sqrt{u+2}&0\\
+\sqrt{u}/\sqrt{2(u+2)}&\sqrt{u}/\sqrt{2(u+2)}&-2/\sqrt{2(u+2)}&0\\
+1/\sqrt2&-1/\sqrt2&0&0\\0&0&0&1
+\end{pmatrix}.
+\tag{500.15}
+$$
+
+If $a_0,b_0,c_0,d_0$ are respectively its first, third, second and fourth
+row-transposes, direct multiplication gives
+$U_R^*J_wU_R=a_0b_0^\top+c_0d_0^\top$ and
+$U_R^*J_cU_R=a_0c_0^\top-b_0d_0^\top$.
+The directed squared entries are rational; the cold sign is retained.
+Let $V=I\otimes\operatorname{diag}(1,i)$, $U=VU_R$, and
+
+$$
+\rho_*=U\operatorname{diag}(p)U^*,\quad
+f=(1,1,-26/25,-24/25),\quad
+f_c=f-(\sum p_if_i)\mathbf1,\quad
+H_*=U\operatorname{diag}(p_i(f_c)_i)U^*.
+\tag{500.16}
+$$
+
+The $p_i$ of Lemma 500.3 are positive, distinct, and of ratio $>1/3$.
+This is a genuinely nonreal density: its physical $01$ entry before $V$
+is a nonzero real multiple of $p_0+p_1-2p_2$ and becomes imaginary.
+It does not commute with $D$. The nonzero Hermitian trace-zero $H_*$ is
+an actual commuting tangent and defines a two-sided faithful path.
+

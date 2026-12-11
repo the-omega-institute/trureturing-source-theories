@@ -1,0 +1,6 @@
+{
+  "ingest": "11 residual-open added; coarse_fallbacks=0; 19 CAS written",
+  "repeat": "0 residual-open added; 0 CAS written; ledger_changed=false",
+  "byte_idempotent": true,
+  "six_native_text_and_context_readbacks": true
+}

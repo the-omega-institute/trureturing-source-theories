@@ -1,0 +1,163 @@
+INDEPENDENT TERMINAL AUDIT — APPROVE A–D, WITH TWO EDITORIAL COMMENTS
+
+Scope: ordinary mathematical review, with repository priors exposed. I read
+the requested older proof/audits as antecedents, but independently derived
+the formulas below and wrote/executed independent_replay.py (74 exact
+checks, exit 0). I neither imported nor ran the author's replay. No Lean,
+official acceptance or literature-wide novelty verdict is asserted.
+
+SOURCE AND PHYSICAL MEANING
+Shared Theory HEAD initially was 1cfb207a24cbc172890aef5009f46c164ccecaff,
+with clean status. During review another process advanced it to
+307658b0a57b45aeb397a3619837766bea533645, still clean. Final exact-pin
+git-show checks confirm ALL four repository input blobs still match the
+immutable requested pin (pin-verification.json). Continuation X SHA256 is
+5838118e419fd5f3adc8336a6561496c1b0468896eb27e5b87099fc0ff7bf0c5.
+The three manuscript byte hashes equal the candidate's source receipt,
+although its header/receipt name a50b6437...; reconcile that pin before
+publication. This mismatch does not affect the source content reviewed.
+Candidate proof SHA256:
+a79c52a756799f3985c7bafa2d4c7acaafa43f54dfbcaeddaa07d42ce9803e89.
+
+I checked the preserved original Wu v1 HTML, SHA256
+c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892:
+(2.1)–(2.4), (3.21), (3.26), Remark 3.15, (3.54)–(3.55), and accepted
+§499. Equations (1)–(4) match (499.2)–(499.4),(499.9), with ordinary
+trace, K/4 energy and BOTH entropy subtractions. Fields are ABSOLUTE
+(3 log 2,12 log 2), and the actual common cap is beta=12 log 2.
+J_c=E_01-E_23 is retained. The Wick change conjugates input and jumps
+together by diag(1,1,1,-1). X=G^-1 rho^(1/s)G^-1 realizes every faithful
+complex density and every stated path at these same fields/cap/clock.
+This is not an all-fields/all-signs theorem. A is a Bell/phase family and
+a full complex collar; B admits arbitrary complex densities meeting its
+intrinsic cut condition; C,D are specified genuinely complex fixtures.
+
+A. FULL BELL FIRST VARIATION: CORRECT, INCLUDING TIES
+Write S_r(I)=sum_{k in I}p_k^r, a=1-theta, and
+ B_01=d_a(p0,p1)S_theta({2,3})-d_theta(p0,p1)S_a({2,3}),
+ B_23=d_a(p2,p3)S_theta({0,1})-d_theta(p2,p3)S_a({0,1}).
+Direct multiplication of BOTH actual Bell-frame jumps gives, for
+Delta_j=U_j-V_j and Sigma=sum_j(U_j+V_j),
+ g01=(q_w+q_c)/2-(Delta_w+Delta_c)B_01/4,
+ g23=(q_w-q_c)/2-(Delta_w-Delta_c)B_23/4.
+All cross-block entries vanish. If O_i is the opposite Bell pair, then
+ gii=c-(q_w+q_c)/2-alpha(log p_i+1)
+       -Sigma[a p_i^(-theta)S_theta(O_i)
+                    +theta p_i^(-a)S_a(O_i)]/4.
+Thus the FULL differential on any Hermitian trace-zero physical tangent
+is sum_i gii Hii+2g01 Re H01+2g23 Re H23 in this frame. Imaginary and
+cross-block tangents are included. At ties use d_r(p,p)=r p^(r-1);
+there is no eigenbasis derivative. Physical phases conjugate this gradient.
+
+For all real s in [3,4] and min p/max p>=1/3, B_01<=2a*3^theta<87/40.
+Together with q_w/K>19/72, q_c>=0, Delta_w/K<47/270,
+Delta_c/K<=252/4097 and K>=9/2, this gives exactly
+ g01>226929/13110400>1/100,
+ D Phi[-H_B]=-2g01<-1/50.
+H_B has OPERATOR norm one (HS norm sqrt(2)). Positivity for |t|<1/12,
+compactness and continuity prove the uniform full-complex collar, without
+a claimed numerical radius, including all ratio/exponent boundaries.
+Editorial comment: “projection-free” describes the noncommuting descent
+certificate. Bell diagonality itself prescribes eigenvectors, hence also
+commuting projections; do not read the phrase as an arbitrary-frame claim.
+
+B. STRONGER INTRINSIC CUT: CORRECT, INCLUDING TIES
+For every orthogonal P, expansion and JJ*+J*J=I give the identity
+ ||[P,J]||_HS^2=Tr P-2||PJP||_HS^2.
+Consequently the rank-two cold bound is exactly <=2, sharply attained
+by P=I tensor |0><0|, independently of the warm commutator. The genuine
+cut H=rho(P-AI), A=Tr rho P, therefore satisfies
+ Phi''<=M[h_w w^2+2h_c]-alpha A(1-A).
+On the ENTIRE real band [3,4], h_w<136/375, h_c<=260/4097,
+alpha>=alpha3>1/4. Accepted Lemma 499.5 supplies C(r), not a new result.
+At r>=1/2 and w<=1/4 the exact normalized reserve is
+ 1/4-(5/3)[(136/375)/16+520/4097]=2527/3687300;
+A(1-A)>=2/9 gives Phi''<-2527/16592850<-1/7000.
+The minimizing set defining W_2 is nonempty compact, also at ties.
+Simultaneously diagonalizing rho,P makes the path faithful for |t|<1.
+No rounded comparison projection is used in the variation.
+
+The nonreal 8,7,6,5 over 26 fixture has all six rank-two cuts, modulo
+complements, w^2=1152/21025, 2, 40898/21025. Their minimum lies strictly
+between 1/625 and 1/16: it really escapes EVERY old existential warm cut.
+The minimum squared distance of any such cut from a phase-equatorial
+product cut is 4/145>1/10000; the other types give 2. Its spectral ratio
+is 5/8. The polar r>=2/5 reserve is 79/114716>0. All claims are attained.
+
+C. MULTILEVEL VS ALL BINARY CUTS: CORRECT
+I assembled the literal physical matrices over
+Q(sqrt(2),sqrt(43),sqrt(143),i), verified unitarity and CAR, and calculated
+the directed weights from U*J_jU. The six graph weights agree exactly
+with (18)'s preceding display. At uniform masses and s=3:
+ R_f=4672154585/18495568377;
+ min(all seven binary quotients)=3738970/14784627,
+attained at {0,1}|{2,3}. Enumerating masks 1,...,7 on labels 0,1,2
+exhausts ranks 1,2,3 modulo complements. Exact logarithm bounds give
+ 252669804551/10^12 < alpha3 < 252669804552/10^12.
+
+For lambda=(1+3/10^6)^3, both energies and variances at the actual
+distinct masses lie within factors lambda^(-1),lambda of their uniform
+values, for EVERY real theta in (0,1). Thus all quotients are bounded
+by lambda^(-2),lambda^2 without changing the physical input/generator.
+On [3,4], 0<=h_j'<1. The Hermitian CAR bound
+||[F,J]||_HS^2<=2 Tr F^2 gives R_uniform'<=4; the displayed g-function
+proves 0<=alpha'<1. Hence, throughout [3,3000001/1000000], exact reserves
+are greater than 51044564/10^12 for alpha-R_f(actual), and greater than
+220242994/10^12 for every R_cut(actual)-alpha. The variance is >1.
+These prove respectively Phi''<-1/20000 and all-cut margin >1/5000.
+At s=3 the actual selected Hessian is enclosed by
+ (-60484321,-60484320)/10^12.
+
+D. POSITIVE ENTIRE SPECTRAL HESSIAN WITH FULL DESCENT: CORRECT
+The actual Bell tables give K_(2,2), edge weight (h_w+h_c)/2, with
+positive Laplacian eigenvalues h_w+h_c,h_w+h_c,2(h_w+h_c).
+Exact mass comparison and alpha4=1022/(5265 log2)<3/10 give, for EVERY
+nonconstant spectral f and EVERY real s in [3,4],
+ Phi''/Var_p(f) >= (h_w+h_c)/lambda^2-alpha_s
+                 >1/(3 lambda^2)-3/10
+                 >33327333396/10^12>3/100.
+Distinct eigenvalues make these exactly ALL commuting Hermitian
+directions. The Bell fixture nevertheless has at s=3
+ g01=174632082195128225/300768300768100256,
+ D Phi[-V H_B V*]=-174632082195128225/150384150384050128.
+A provides its negative first derivative over the full [3,4] band.
+At uniform density other frames must be tested; a positive single-frame
+Bell quadratic form would not prove positivity on all commuting tangents.
+
+NATIVE VALUES, ANTECEDENTS, AND SHORTENING
+Independent direct physical contraction (9/8)Tr[M^2 B(M)]/T agrees
+exactly with the directed-cell energy. Binary-reduced 40-term atanh
+logarithm sums, with rational positive geometric tail bounds, give
+ Phi3(rho_*) in (432233296033,432233296034)/10^12,
+ Phi3(rho_B*) in (432233812782,432233812783)/10^12.
+These strictly imply (23). Negative first/second variations concern
+descent, not the signed VALUE. If the first derivative is unknown,
+two-sided Taylor averaging still turns negative curvature into a lower
+endpoint. Neither example refutes (3.54). Removing these no-local-minimum
+regions preserves the exact global minimum by inherited §§498–499.
+The clock derivative remains -Phi/(s^2 alpha); a Hessian cannot replace
+Phi in that identity. Global sign/equality remains open.
+
+Closest priors are specifically (499.4),(499.9), Theorem 499.2,
+Theorem 499.4/Corollary 499.6, and sharp Lemma 499.5. Earlier cubic
+rank-two/unequal-temperature Proposition 16.1 already has spectral cuts
+and unitary stationarity, at (R,1); Proposition 34.4/Corollary 34.5 are
+also explicitly credited by §497. IX §473 varies the FIELD at fixed
+density; it does not establish A's fixed-field state descent. Existing
+Gibbs-orbit/repeated-middle/input-layer sign sectors are not certificates
+of these derivative failures. No disjointness from all positive sectors
+is established or needed. The checked Library search had no matching
+catalog text; Mathlib Rayleigh.lean supplies generic eigenvalue/PSD
+infrastructure, not a Wu theorem. These are bounded antecedent checks.
+
+A rigorous shorter presentation can cite (499.4),(499.9), Lemma 499.5
+directly; state the lambda energy/variance comparison once for C and D;
+and replace the entire old projection-rounding argument by the one-line
+compression expansion for B. Keep the Bell calculation, seven-cut
+enumeration, real-band derivative bounds, tie warning and native-value
+enclosures: they carry the actual new certificates and scope boundaries.
+
+Only this isolated durable audit directory and the required runner
+attempt artifacts were written. No repo/remote edits, worktree, build,
+Pro or delegation; no downloaded/build material needs cleanup. The
+replay, exact results and this audit are intentional retained evidence.

@@ -1,0 +1,30 @@
+### 500.F. Native values, exact minimum, and unchanged clock
+
+Both near-uniform fixtures have POSITIVE original deficit at $s=3$.
+Independent physical contraction $(9/8)\operatorname{Tr}[M^2\mathcal B(M)]/T$
+agrees with the directed-cell energy. Since $p_i=x_i^3/T_*$, the mixed
+monomials are rational, and actual occupations
+$n_l^j=\sum_i w^j_{il}$ give
+
+$$
+D(\rho\Vert D)=\sum p_i\log p_i+\log36873
+-\log2\,[3\sum p_i n_i^w+12\sum p_i n_i^c].
+\tag{500.24}
+$$
+
+Binary-scaled atanh sums with positive rational geometric tails enclose
+
+$$
+\begin{aligned}
+\Phi_3(\rho_*)&\in(432233296033,432233296034)/10^{12},\\
+\Phi_3(\rho_{B*})&\in(432233812782,432233812783)/10^{12},\\
+\frac{43}{100}&<\Phi_3(\rho_*),\Phi_3(\rho_{B*})<\frac9{20}.
+\end{aligned}
+\tag{500.25}
+$$
+
+Thus descent and negative curvature are not negative deficits or
+counterexamples to (3.54). If a point with negative second variation is
+not stationary, two-sided Taylor averaging still gives a smaller endpoint.
+No uniform step size or preservation of the sufficient test region is needed.
+

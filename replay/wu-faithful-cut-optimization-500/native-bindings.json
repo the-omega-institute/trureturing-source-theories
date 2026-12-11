@@ -1,0 +1,92 @@
+{
+  "source_id": "wu-cubic-signed-cold-spectral-transfer-continuation-x",
+  "atomizer": "generic-v1",
+  "manuscript": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md",
+  "baseline_revision": "ee45821abd9e1b20c362c2deb762e3b1c6f7d0ed",
+  "source_sha256": "bfe09f88ae3de290f9c5556803b703d842221e4b38213876eb606b0ede04aa2f",
+  "owner_authorization": "User instruction to publish owner-approved Wu section 500",
+  "targets": [
+    {
+      "locator": "corollary/500.6",
+      "atom_id": "0a8dce7d8f4ea80ca83208bce7a5f1af4438867fc91d575e80e5af0a2ace15c4",
+      "cas_path": "Meta/Digestion/atoms/sha256/0a8dce7d8f4ea80ca83208bce7a5f1af4438867fc91d575e80e5af0a2ace15c4",
+      "record_path": "Meta/Digestion/backfill/wu-cubic-signed-cold-spectral-transfer-continuation-x/residual-open/0a8dce7d8f4ea80ca83208bce7a5f1af4438867fc91d575e80e5af0a2ace15c4.yaml",
+      "context_path": "Meta/Digestion/backfill/wu-cubic-signed-cold-spectral-transfer-continuation-x/context/0a8dce7d8f4ea80ca83208bce7a5f1af4438867fc91d575e80e5af0a2ace15c4.json",
+      "start_byte": 275567,
+      "end_byte": 277043,
+      "bytes": 1476,
+      "source_sha256": "bfe09f88ae3de290f9c5556803b703d842221e4b38213876eb606b0ede04aa2f",
+      "status": "residual-open",
+      "coverage_gids": []
+    },
+    {
+      "locator": "theorem/500.4",
+      "atom_id": "340e28c5dd77ce828908d53c6fd882ea896ce329fa8542eb21c60f757cde8297",
+      "cas_path": "Meta/Digestion/atoms/sha256/340e28c5dd77ce828908d53c6fd882ea896ce329fa8542eb21c60f757cde8297",
+      "record_path": "Meta/Digestion/backfill/wu-cubic-signed-cold-spectral-transfer-continuation-x/residual-open/340e28c5dd77ce828908d53c6fd882ea896ce329fa8542eb21c60f757cde8297.yaml",
+      "context_path": "Meta/Digestion/backfill/wu-cubic-signed-cold-spectral-transfer-continuation-x/context/340e28c5dd77ce828908d53c6fd882ea896ce329fa8542eb21c60f757cde8297.json",
+      "start_byte": 270256,
+      "end_byte": 272532,
+      "bytes": 2276,
+      "source_sha256": "bfe09f88ae3de290f9c5556803b703d842221e4b38213876eb606b0ede04aa2f",
+      "status": "residual-open",
+      "coverage_gids": []
+    },
+    {
+      "locator": "lemma/500.3",
+      "atom_id": "6b749ddc2a17b26ecb7fc3b7981c8a67bf3ebdb9ba36c4651459fe1d58feb5d2",
+      "cas_path": "Meta/Digestion/atoms/sha256/6b749ddc2a17b26ecb7fc3b7981c8a67bf3ebdb9ba36c4651459fe1d58feb5d2",
+      "record_path": "Meta/Digestion/backfill/wu-cubic-signed-cold-spectral-transfer-continuation-x/residual-open/6b749ddc2a17b26ecb7fc3b7981c8a67bf3ebdb9ba36c4651459fe1d58feb5d2.yaml",
+      "context_path": "Meta/Digestion/backfill/wu-cubic-signed-cold-spectral-transfer-continuation-x/context/6b749ddc2a17b26ecb7fc3b7981c8a67bf3ebdb9ba36c4651459fe1d58feb5d2.json",
+      "start_byte": 268159,
+      "end_byte": 270256,
+      "bytes": 2097,
+      "source_sha256": "bfe09f88ae3de290f9c5556803b703d842221e4b38213876eb606b0ede04aa2f",
+      "status": "residual-open",
+      "coverage_gids": []
+    },
+    {
+      "locator": "theorem/500.5",
+      "atom_id": "92ca61c5892b985da5fd5566756e250fa3e36c5629102c7f4f09a8fdfb4821cc",
+      "cas_path": "Meta/Digestion/atoms/sha256/92ca61c5892b985da5fd5566756e250fa3e36c5629102c7f4f09a8fdfb4821cc",
+      "record_path": "Meta/Digestion/backfill/wu-cubic-signed-cold-spectral-transfer-continuation-x/residual-open/92ca61c5892b985da5fd5566756e250fa3e36c5629102c7f4f09a8fdfb4821cc.yaml",
+      "context_path": "Meta/Digestion/backfill/wu-cubic-signed-cold-spectral-transfer-continuation-x/context/92ca61c5892b985da5fd5566756e250fa3e36c5629102c7f4f09a8fdfb4821cc.json",
+      "start_byte": 272607,
+      "end_byte": 274513,
+      "bytes": 1906,
+      "source_sha256": "bfe09f88ae3de290f9c5556803b703d842221e4b38213876eb606b0ede04aa2f",
+      "status": "residual-open",
+      "coverage_gids": []
+    },
+    {
+      "locator": "theorem/500.2",
+      "atom_id": "ab4b0f615ee7051754cba34c7fef54993bb63a57fda8453a41c43bbac83d3491",
+      "cas_path": "Meta/Digestion/atoms/sha256/ab4b0f615ee7051754cba34c7fef54993bb63a57fda8453a41c43bbac83d3491",
+      "record_path": "Meta/Digestion/backfill/wu-cubic-signed-cold-spectral-transfer-continuation-x/residual-open/ab4b0f615ee7051754cba34c7fef54993bb63a57fda8453a41c43bbac83d3491.yaml",
+      "context_path": "Meta/Digestion/backfill/wu-cubic-signed-cold-spectral-transfer-continuation-x/context/ab4b0f615ee7051754cba34c7fef54993bb63a57fda8453a41c43bbac83d3491.json",
+      "start_byte": 265160,
+      "end_byte": 268083,
+      "bytes": 2923,
+      "source_sha256": "bfe09f88ae3de290f9c5556803b703d842221e4b38213876eb606b0ede04aa2f",
+      "status": "residual-open",
+      "coverage_gids": []
+    },
+    {
+      "locator": "theorem/500.1",
+      "atom_id": "b8ff1d649fa8f37638b33669d0cff84540014a40951ee69678e5a709fc70df61",
+      "cas_path": "Meta/Digestion/atoms/sha256/b8ff1d649fa8f37638b33669d0cff84540014a40951ee69678e5a709fc70df61",
+      "record_path": "Meta/Digestion/backfill/wu-cubic-signed-cold-spectral-transfer-continuation-x/residual-open/b8ff1d649fa8f37638b33669d0cff84540014a40951ee69678e5a709fc70df61.yaml",
+      "context_path": "Meta/Digestion/backfill/wu-cubic-signed-cold-spectral-transfer-continuation-x/context/b8ff1d649fa8f37638b33669d0cff84540014a40951ee69678e5a709fc70df61.json",
+      "start_byte": 261782,
+      "end_byte": 265080,
+      "bytes": 3298,
+      "source_sha256": "bfe09f88ae3de290f9c5556803b703d842221e4b38213876eb606b0ede04aa2f",
+      "status": "residual-open",
+      "coverage_gids": []
+    }
+  ],
+  "prior_fixed_files_unchanged": 217,
+  "prior_context_histories_preserved": 79,
+  "prior_context_versions_preserved": 461,
+  "coverage": "No Lean/kernel/frozen/official mathematical acceptance"
+}

@@ -1,0 +1,78 @@
+**theorem 500.2 (intrinsic rank-two warm-cut exclusion).**
+At (500.1), for every real $s\in[3,4]$ and every faithful complex density
+of ratio at least $1/2$, define
+
+$$
+W_2(\rho)=\min\{\|[P,J_w]\|_{\mathrm{HS}}^2:
+P=P^*=P^2,\ \operatorname{Tr}P=2,\ [P,\rho]=0\}.
+\tag{500.9}
+$$
+
+If $W_2(\rho)\le1/16$, a minimizing $P$, $A=\operatorname{Tr}(\rho P)$,
+and $H=\rho(P-AI)$ satisfy
+
+$$
+D^2\Phi_s(\rho)[H,H]<-\frac{2527}{16592850}<-\frac1{7000}.
+\tag{500.10}
+$$
+
+This excludes local and global minima, including ties, all complex cold
+orientations and all hypothesis boundaries. More generally, with ratio
+$r=\min p/\max p$, any actual commuting rank-two cut with warm norm $w$
+is excluded whenever
+$C(r)[(136/375)w^2+520/4097]\le1/4$,
+where $C(r)=(1+3r)/[2r(1+r)]$ is precisely Lemma 499.5.
+
+Proof. Expanding the commutator and using $JJ^*+J^*J=I$ gives
+
+$$
+\|[P,J]\|_{\mathrm{HS}}^2=\operatorname{Tr}P-2\|PJP\|_{\mathrm{HS}}^2.
+\tag{500.11}
+$$
+
+For rank two the cold bound is therefore $2$, sharply attained by
+$P=I\otimes|0\rangle\langle0|$, independently of the warm norm.
+Writing $M=\lambda_{\max}(\rho)$ and
+$h_j(s)=(z_j^\theta+z_j^a)/[2(1+z_j)]$, (500.4) implies
+$\Phi_s''\le M[h_ww^2+2h_c]-\alpha_s A(1-A)$.
+On the entire real band, convexity and symmetry in $\theta$ give
+$h_w<136/375$, $h_c\le260/4097$, while coefficient monotonicity gives
+$\alpha_s\ge\alpha_3=255/(1456\log2)>1/4$.
+Lemma 499.5 and $A(1-A)\ge2/9$ yield the exact reserve
+
+$$
+\frac14-\frac53\left[\frac{136}{375\cdot16}+\frac{520}{4097}\right]
+=\frac{2527}{3687300},\qquad
+\frac29\frac{2527}{3687300}=\frac{2527}{16592850}.
+\tag{500.12}
+$$
+
+The minimizing set in (500.9) is nonempty and compact, also at ties.
+Simultaneous diagonalization of the ACTUAL $P,\rho$ makes
+$\rho+tH$ faithful and trace one for $|t|<1$. No rounded projection
+enters this variation. At $w=0$ the same criterion admits $r\ge2/5$,
+since $C(2/5)=55/28$ and $1/4-(55/28)(520/4097)=79/114716>0$. $\square$
+
+The threshold has grown from $1/25$ in Corollary 499.6 to $1/4$ in the
+warm NORM; $W_2$ is its square. Strict attained coverage is witnessed by
+
+$$
+\begin{gathered}
+c_0=143/145,\quad z_0=24/145,\quad Y=i(e^*-e),\quad
+q_\pm=(I+c_0Y\pm z_0Z)/2,\\
+\rho_{\rm new}=\operatorname{diag}(8q_++6(I-q_+),
+7q_-+5(I-q_-))/26.
+\end{gathered}
+\tag{500.13}
+$$
+
+This nonreal density has four distinct eigenvalues $8,7,6,5$ over $26$,
+ratio $5/8$, and squared warm norms of its six rank-two spectral cuts,
+paired with complements, equal to $1152/21025$, $2$, $40898/21025$.
+Their minimum lies strictly between $1/625$ and $1/16$, so EVERY old
+existential warm-cut test fails. The minimum squared HS distance from
+any such cut to a phase-equatorial product cut is $4/145>1/10000$;
+the other types give $2$. Thus the old equatorial tube does not rescue
+this fixture. This is a statement about actual densities and all their
+spectral cuts, rather than a comparison of two chosen projections.
+

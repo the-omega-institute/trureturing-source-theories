@@ -1,0 +1,85 @@
+### 500.A. Literal physical data and all complex tangent directions
+
+Use precisely Wu's original (3.54)–(3.55), in the normalization (499.1)–(499.3).
+Occupation order is $00,01,10,11$, trace is ordinary, logarithms are natural,
+and Hilbert–Schmidt norms are unnormalized. The absolute fields and common
+cap, rather than only their ratio, are
+
+$$
+\begin{gathered}
+e=|0\rangle\langle1|,\quad N=e^*e,\quad Z=I-2N,\qquad
+J_w=e\otimes I=E_{02}+E_{13},\quad J_c=Z\otimes e=E_{01}-E_{23},\\
+(\beta_w,\beta_c)=(3\log2,12\log2),\quad\beta=12\log2,\quad
+(z_w,z_c)=(8,4096),\quad D=\operatorname{diag}(1,4096,8,32768)/36873,\\
+\mathcal K_V(X)=\tfrac12\{V^*V,X\}-V^*XV,\qquad
+L=\sum_{j=w,c}\frac{2(\mathcal K_{J_j}+z_j\mathcal K_{J_j^*})}{1+z_j}.
+\end{gathered}
+\tag{500.1}
+$$
+
+The cold CAR minus sign is essential. Passage to Wu's backward Wick gauge
+conjugates both jumps and input by $C=\operatorname{diag}(1,1,1,-1)$,
+which commutes with $D$. For real $s>1$, $s'=s/(s-1)$, retain exactly
+
+$$
+\begin{aligned}
+\theta&=1/s,\quad a=1-\theta,\quad K=s^2/(s-1),\quad G=D^{1/(2s)},\\
+M&=GXG,\quad T=\operatorname{Tr}M^s,\quad\rho=M^s/T,\\
+\alpha_s&=\frac{K\sinh(\beta/(2s))\sinh(\beta/(2s'))}{\beta\sinh(\beta/2)},\\
+E_s(X)&=\frac K4\operatorname{Tr}[M^{s-1}GL(X)G],\\
+H_D(X)&=\operatorname{Tr}(M^s\log M^s)-T\log T-\operatorname{Tr}(M^s\log D),\\
+\Phi_s(\rho)&=[E_s(X)-\alpha_sH_D(X)]/T.
+\end{aligned}
+\tag{500.2}
+$$
+
+Thus (3.54) is the original sign obligation $E_s\ge\alpha_sH_D$.
+Both entropy subtractions and the physical factor $K/4$ are retained.
+Every faithful complex density and every faithful path below are realized
+by $X(t)=G^{-1}\rho(t)^{1/s}G^{-1}$, with $T=1$, at these same data.
+
+In a complex frame $\rho=U\operatorname{diag}(p)U^*$, put
+$w^j_{il}=|(U^*J_jU)_{il}|^2$ (target index first),
+$\gamma_j=K/[2(1+z_j)]$, $U_j=\gamma_jz_j^a$,
+$V_j=\gamma_jz_j^\theta$, and
+$q_j=\gamma_j(z_j-1)-\alpha_s\beta_j\ge0$.
+The accepted reward is $\Phi_s=c+\alpha_sS-R$, where
+$c=\sum_j\gamma_jz_j-\alpha_s\sum_j\log(1+z_j)$ and $R$ is (499.3).
+For $\mathcal P_{r,\rho}=D(\rho^r)$ the Schur multiplier is
+$d_r(u,v)=(u^r-v^r)/(u-v)$, with $d_r(u,u)=ru^{r-1}$.
+The full gradient (499.9), modulo a scalar matrix, is
+
+$$
+\begin{aligned}
+\mathcal G_s={}&cI-\sum_jq_jN_j-\alpha_s(\log\rho+I)\\
+&-\sum_jU_j[\mathcal P_{a,\rho}(J_j\rho^\theta J_j^*)
++\mathcal P_{\theta,\rho}(J_j^*\rho^aJ_j)]\\
+&-\sum_jV_j[\mathcal P_{\theta,\rho}(J_j\rho^aJ_j^*)
++\mathcal P_{a,\rho}(J_j^*\rho^\theta J_j)].
+\end{aligned}
+\tag{500.3}
+$$
+
+The exact full Hessian is $D^2\Phi_s(\rho)[H,H]
+=\operatorname{Tr}(H\,D\mathcal G_s(\rho)[H])$ for every Hermitian
+trace-zero $H$, including imaginary and noncommuting directions.
+Theorem 499.2 retains BOTH conditions $\mathcal G_s\in\mathbb RI$ and
+$D^2\Phi_s[H,H]\ge0$ for every such $H$; no spectral restriction replaces
+them. On commuting paths $H=U\operatorname{diag}(p_if_i)U^*$, $\sum p_if_i=0$,
+Theorem 499.1 gives exactly
+
+$$
+\begin{aligned}
+D^2\Phi_s[H,H]&=\mathcal E_{p,s}(f)-\alpha_s\operatorname{Var}_p(f),\\
+\mathcal E_{p,s}(f)&=\sum_{j,i,l}
+\frac{z_j^ap_i^ap_l^\theta+z_j^\theta p_i^\theta p_l^a}{2(1+z_j)}
+w^j_{il}(f_i-f_l)^2,\\
+\operatorname{Var}_p(f)&=\sum p_if_i^2-(\sum p_if_i)^2.
+\end{aligned}
+\tag{500.4}
+$$
+
+At ties every fixed frame and splitting direction is admissible. All
+weights throughout come from actual common physical frames, not freely
+specified transition tables.
+

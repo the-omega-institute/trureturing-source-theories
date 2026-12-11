@@ -1,0 +1,163 @@
+{
+  "request": "https://github.com/the-omega-institute/trureturing-requests/issues/1256",
+  "posted": false,
+  "status": "prepared_for_owner_acceptance",
+  "source_id": "wu-cubic-signed-cold-spectral-transfer-continuation-x",
+  "theory_pin": "307658b0a57b45aeb397a3619837766bea533645",
+  "manuscript": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md",
+  "append_sha256": "aef8c8290c62314a3a93b8631267ab9caebf0cb899ff732bdbfd551488c5eae1",
+  "data": {
+    "matrix_space": "4 by 4 complex matrices; Hermitian trace-one faithful densities; all Hermitian trace-zero physical tangents",
+    "jumps": [
+      "J_w=E_02+E_13",
+      "J_c=E_01-E_23"
+    ],
+    "absolute_fields": [
+      "3 log 2",
+      "12 log 2"
+    ],
+    "common_cap": "12 log 2",
+    "D": "diag(1,4096,8,32768)/36873",
+    "trace": "ordinary",
+    "HS_norm": "unnormalized",
+    "functional": "Phi_s=(E_s-alpha_s H_D)/T exactly (500.2)=(499.2); K/4 and both entropy subtractions",
+    "positive_input": "X(t)=G^(-1) rho(t)^(1/s) G^(-1), T=1",
+    "full_conditions": "Gradient (499.9)/(500.3) scalar AND D^2Phi[H,H]>=0 for EVERY Hermitian trace-zero H, including imaginary/noncommuting H",
+    "tie_rule": "Fixed physical matrix paths; all frames within ties admissible; d_r(p,p)=r p^(r-1)"
+  },
+  "targets": [
+    {
+      "locator": "theorem/500.1",
+      "source_claim": "A",
+      "equations": [
+        "500.5",
+        "500.6",
+        "500.7",
+        "500.8"
+      ],
+      "quantifiers": "Every real s in [3,4], every positive probability p of min/max>=1/3, every physical phase V",
+      "fixture": "U_B columns Phi+,Phi-,Psi+,Psi-; rho_B=U_B diag(p) U_B*; H_B=U_B(E01+E10)U_B*",
+      "statement": "g01>226929/13110400>1/100; D Phi[V rho_B V*][-V H_B V*]<-1/50; no local/global minimum",
+      "collar": "One eta in (0,1/24), uniform over p, phases and s, giving derivative <-1/100 in a transported nearby-sector direction",
+      "guards": [
+        "Bell/phase family; not arbitrary frames",
+        "H_B operator norm 1, HS norm sqrt(2)",
+        "all boundaries and ties included",
+        "no numerical collar radius"
+      ]
+    },
+    {
+      "locator": "theorem/500.2",
+      "source_claim": "B",
+      "equations": [
+        "500.9",
+        "500.10",
+        "500.11",
+        "500.12",
+        "500.13"
+      ],
+      "quantifiers": "Every real s in [3,4], every faithful complex rho of min/max>=1/2 with W_2(rho)<=1/16; every minimizing actual cut P",
+      "definition": "W_2=min ||[P,J_w]||_HS^2 over rank-two orthogonal P commuting with rho; min attained also at ties",
+      "statement": "H=rho(P-Tr(rho P)I), D^2Phi[H,H]<-2527/16592850<-1/7000; path faithful for |t|<1",
+      "general_criterion": "For ratio r, C(r)[(136/375)w^2+520/4097]<=1/4 excludes; C(r)=(1+3r)/(2r(1+r)) from Lemma 499.5",
+      "additional_obligations": [
+        "Compression ||[P,J]||_HS^2=Tr P-2||PJP||_HS^2; rank-two cold bound 2 attained",
+        "w=0 admits r>=2/5 with reserve 79/114716",
+        "rho_new (500.13): spectrum (8,7,6,5)/26; every rank-two cut norm squared in {1152/21025,2,40898/21025}; minimum in (1/625,1/16)",
+        "minimum squared distance to any phase-equatorial product cut is 4/145>1/10000"
+      ],
+      "guards": [
+        "1/4 is a norm threshold; W_2 is squared",
+        "all complex cold orientations and ties retained",
+        "use actual P, not rounded comparison"
+      ]
+    },
+    {
+      "locator": "lemma/500.3",
+      "source_claim": "common comparison used by C and D",
+      "equations": [
+        "500.14"
+      ],
+      "quantifiers": "Every actual complex frame, every real s>1, every nonconstant real f",
+      "definition": "epsilon=10^-6; x_i=1+i epsilon (i=0..3); p_i=x_i^3/sum x^3; lambda=(1+3epsilon)^3",
+      "statement": "lambda^-2 R_uniform,s(f)<=R_p,s(f)<=lambda^2 R_uniform,s(f); lambda^2<50001/50000",
+      "guards": [
+        "Energy and variance each within factors lambda^-1,lambda",
+        "No lossless cubic-to-real transfer"
+      ]
+    },
+    {
+      "locator": "theorem/500.4",
+      "source_claim": "C",
+      "equations": [
+        "500.15",
+        "500.16",
+        "500.17",
+        "500.18",
+        "500.19",
+        "500.20"
+      ],
+      "quantifiers": "Every real s in the CLOSED interval [3,3000001/1000000]",
+      "fixture": "u=43/50, U_R exactly (500.15), V=I tensor diag(1,i), U=VU_R, p as Lemma 500.3; f=(1,1,-26/25,-24/25), f_c=f-(sum p f)1, H_*=U diag(p f_c)U*",
+      "statement": "D^2Phi(rho_*)[H_*,H_*]<-1/20000 while R_p,s(1_A)>alpha_s+1/5000 for EVERY nonempty proper spectral subset A",
+      "exact_replay_values": {
+        "uniform_Rf": "4672154585/18495568377",
+        "minimum_of_seven_binary_R": "3738970/14784627"
+      },
+      "guards": [
+        "Actual complex distinct-spectrum non-Gibbs-commuting density",
+        "all ranks 1,2,3 modulo complements exhaust seven tests",
+        "analytic real-band bounds h_j prime<1, R_uniform prime<=4, alpha prime<1",
+        "Var_p(f)>1"
+      ]
+    },
+    {
+      "locator": "theorem/500.5",
+      "source_claim": "D",
+      "equations": [
+        "500.21",
+        "500.22",
+        "500.23"
+      ],
+      "quantifiers": "Every real s in [3,4], every nonconstant real p-centered f, equivalently every nonzero commuting Hermitian trace-zero H",
+      "fixture": "Same DISTINCT p; U=VU_B; rho_B*=U diag(p) U*",
+      "statement": "D^2Phi[H,H]>(3/100)Var_p(f)>0 in ALL commuting directions, yet D Phi[-V H_B V*]<-1/50 by Theorem 500.1",
+      "exact_s3_derivative": "-174632082195128225/150384150384050128",
+      "guards": [
+        "Distinct masses are essential; no single-frame inference at I/4",
+        "Entire true spectral Hessian, not an upper-bound surrogate",
+        "Full matrix stationarity fails"
+      ]
+    },
+    {
+      "locator": "corollary/500.6",
+      "source_claim": "exact minimum consequence",
+      "equations": [
+        "499.6",
+        "499.7",
+        "499.8"
+      ],
+      "quantifiers": "At (500.1), every real s in [3,4]; include C only for s<=3000001/1000000",
+      "statement": "C_q minus the union of certified no-local-minimum regions contains a global minimizer and has exactly the original all-density minimum",
+      "guards": [
+        "Use inherited faithful floor and FULL Hermitian first/second order conditions",
+        "No assertion of sign or equality on remaining candidates"
+      ]
+    }
+  ],
+  "supporting_native_value_obligation": {
+    "equations": [
+      "500.24",
+      "500.25"
+    ],
+    "rho_star_at_s3": "(432233296033,432233296034)/10^12",
+    "rho_Bstar_at_s3": "(432233812782,432233812783)/10^12",
+    "interpretation": "Both deficits positive; no counterexample or global sign theorem"
+  },
+  "inherited_clock": "(499.16)=(500.26): d log N/d eta=-Phi_s/(s^2 alpha_s), not a gradient/Hessian",
+  "preserve_prior_scope": "Theorem 499.3 and fixture (499.15) retain full [3,6]; 499.4/499.6 retain [3,4]",
+  "native_atom_ids": null,
+  "frozen_GIDs": null,
+  "id_binding": "Sole writer must bind actual native atom IDs/source revision after ingestion; no handcrafted IDs or ledger records",
+  "coverage": "No Lean/kernel/frozen/official validation performed"
+}

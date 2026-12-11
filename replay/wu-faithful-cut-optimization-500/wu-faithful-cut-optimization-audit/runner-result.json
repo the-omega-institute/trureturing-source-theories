@@ -1,0 +1,106 @@
+{
+  "conclusion": {
+    "verdict": "approve",
+    "stage": "review",
+    "summary": "All four stated mathematical theorems A–D are correct on their exact physical domains and real exponent intervals; two nonblocking editorial comments remain.",
+    "candidate": {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/wu-faithful-cut-optimization/proof.txt",
+      "sha256": "a79c52a756799f3985c7bafa2d4c7acaafa43f54dfbcaeddaa07d42ce9803e89"
+    },
+    "immutable_theory_sha": "1cfb207a24cbc172890aef5009f46c164ccecaff",
+    "source_binding": {
+      "initial_head_was_requested_pin": true,
+      "final_observed_shared_head": "307658b0a57b45aeb397a3619837766bea533645",
+      "exact_pin_blob_verification": true,
+      "shared_checkout_status_clean": true,
+      "candidate_source_receipt_manuscript_hashes_match": true
+    },
+    "claims": [
+      {
+        "id": "A",
+        "status": "verified",
+        "domain": "Bell diagonal densities of min/max ratio >=1/3, physical phase orbit and uniform full-complex collar; all real s in [3,4], including ties",
+        "result": "Full Bell gradient independently derived; g01>226929/13110400, hence directional derivative<-1/50."
+      },
+      {
+        "id": "B",
+        "status": "verified",
+        "domain": "All faithful complex densities of min/max ratio >=1/2 with W_2<=1/16; all real s in [3,4], including ties",
+        "result": "Exact CAR compression identity gives cold commutator squared<=2; actual spectral-cut curvature<-2527/16592850. The nonreal distinct-spectrum fixture strictly escapes every old 1/25 warm cut and equatorial tube."
+      },
+      {
+        "id": "C",
+        "status": "verified",
+        "domain": "Specified genuinely complex distinct-spectrum fixture; all real s in [3,3000001/1000000]",
+        "result": "All seven binary cuts pass by >1/5000, but selected multilevel Hessian<-1/20000. Native Phi3 is in (432233296033,432233296034)/10^12."
+      },
+      {
+        "id": "D",
+        "status": "verified",
+        "domain": "Specified genuinely complex distinct-spectrum Bell fixture; all real s in [3,4], every nonconstant commuting variation",
+        "result": "Entire spectral Hessian>3/100 times variance while A gives full noncommuting first-order descent. Native Phi3 is in (432233812782,432233812783)/10^12."
+      }
+    ],
+    "physical_normalization": {
+      "absolute_fields": [
+        "3 log 2",
+        "12 log 2"
+      ],
+      "common_cap": "12 log 2",
+      "literal_cold_jump": "E_01-E_23",
+      "ordinary_trace": true,
+      "energy_prefactor": "s^2/[4(s-1)]",
+      "both_entropy_subtractions_retained": true,
+      "arbitrary_complex_physical_tangents_retained": true
+    },
+    "verification": {
+      "independent_exact_checks": 74,
+      "exit_code": 0,
+      "author_replay_imported_or_executed": false,
+      "method": "Rational multiquadratic physical matrix calculations, independent direct energy contraction, exhaustive seven-cut enumeration, rational logarithm enclosures and analytic real-interval bounds."
+    },
+    "editorial_comments": [
+      "Reconcile candidate header/source receipt naming a50b6437... with requested immutable 1cfb207a...; the actual reviewed manuscript byte hashes agree.",
+      "Qualify projection-free: the certificate uses a noncommuting direction, but Bell diagonality itself constrains eigenvectors and commuting projections. H_B has operator norm one and HS norm sqrt(2)."
+    ],
+    "antecedents_and_shortening": "Gradient, spectral Hessian, full minimizer reduction and optimal four-mass factor are already in accepted §499. Earlier cubic Proposition 16.1 and Proposition 34.4/Corollary 34.5 are relevant priors; IX §473 varies fields rather than states. Cite these formulas, use one common lambda comparison for C/D, and replace rounding by the compression identity for B.",
+    "limits": "Descent and negative curvature do not assert a negative deficit. Both displayed native deficits are positive. No global Wu inequality/equality proof, Lean/kernel validation, official acceptance or exhaustive external novelty verdict is claimed.",
+    "constraints": {
+      "repository_writes": false,
+      "remote_writes": false,
+      "builds": false,
+      "new_worktree": false,
+      "pro": false,
+      "delegation": false,
+      "host_terminal_process_untouched": true
+    },
+    "cleanup": "No worktree, downloaded tree or build temporaries were created. Audit, replay, exact results and pin receipt are intentionally retained; publication .tmp files are consumed by atomic rename.",
+    "artifacts": [
+      {
+        "name": "audit.txt",
+        "durable_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/wu-faithful-cut-optimization-audit/audit.txt",
+        "attempt_path": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/rh-continuation-dec12-wu-faithful-cut-optimization-audit-01a1da1d/attempt-1/audit.txt",
+        "sha256": "fba68100e839de7316c0d57667fa4a64c5ae31e65eefa11997191f0e64230829"
+      },
+      {
+        "name": "independent_replay.py",
+        "durable_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/wu-faithful-cut-optimization-audit/independent_replay.py",
+        "attempt_path": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/rh-continuation-dec12-wu-faithful-cut-optimization-audit-01a1da1d/attempt-1/independent_replay.py",
+        "sha256": "8f1ced1912e6ad66438f18344f2b7e7ac9a77119941ef8f079f719da2065541c"
+      },
+      {
+        "name": "independent-result.json",
+        "durable_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/wu-faithful-cut-optimization-audit/independent-result.json",
+        "attempt_path": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/rh-continuation-dec12-wu-faithful-cut-optimization-audit-01a1da1d/attempt-1/independent-result.json",
+        "sha256": "a3ceccb09c157ced91fe9bbf0ad2d45a2c0da7af6a1e244ca6f1062c6114aa5c"
+      },
+      {
+        "name": "pin-verification.json",
+        "durable_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/wu-faithful-cut-optimization-audit/pin-verification.json",
+        "attempt_path": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/rh-continuation-dec12-wu-faithful-cut-optimization-audit-01a1da1d/attempt-1/pin-verification.json",
+        "sha256": "e85c0253f209d364d4d47512d005a5655713f110e22aad830cc3545864449bdf"
+      }
+    ]
+  },
+  "log_ref": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/rh-continuation-dec12-wu-faithful-cut-optimization-audit-01a1da1d/attempt-1/audit.txt"
+}

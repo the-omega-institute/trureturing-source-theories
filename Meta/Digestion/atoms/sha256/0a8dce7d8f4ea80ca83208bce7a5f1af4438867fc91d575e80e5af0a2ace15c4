@@ -1,0 +1,33 @@
+**corollary 500.6 (exact minimum survives these explicit exclusions).**
+At the fixed data (500.1), let $\mathcal C_q$ be the inherited faithful
+floor domain of Theorem 499.2 on $[3,4]$. For each exponent let
+$\mathcal O_s$ be the union of the regions certified to contain no local
+minima above, using Theorem 500.4 only on its stated smaller interval.
+Then $\mathcal C_q\setminus\mathcal O_s$ contains an attaining global
+minimizer, and its minimum equals the original all-density minimum.
+
+Proof. Theorem 499.2 places every global minimum in $\mathcal C_q$ and
+imposes the full conditions (499.7). Every newly excluded point has an
+actual faithful descent or negative-curvature path and hence is not a
+local minimum. No global minimizer was removed. $\square$
+
+The original clock, including its factor $1/2$, remains
+
+$$
+\begin{aligned}
+N_s(X)&=\|D^{1/(2s)}XD^{1/(2s)}\|_s,\quad
+B_s(\beta)=\frac{\sinh((1-1/s)\beta/2)}{\sinh(\beta/(2s))},\\
+\tau(s,r,\beta)&=\tfrac12\log[B_r(\beta)/B_s(\beta)],\\
+\left.\frac d{d\eta}\log N_{s+\eta}
+(e^{-\tau(s,s+\eta,\beta)L}X)\right|_0
+&=-\frac{\Phi_s(\rho)}{s^2\alpha_s}.
+\end{aligned}
+\tag{500.26}
+$$
+
+The VALUE determines clock sign; a Hessian or gradient cannot replace it.
+Global sign and equality on the remaining faithful full-matrix stationary,
+nonnegative-full-Hessian candidates remain outstanding, even at these
+two-CAR fields. Nothing here resolves arbitrary modes, signs, fields,
+all real exponents, or Wu's Conjecture 3.14.
+
