@@ -1,0 +1,20 @@
+**Corollary 80.6 (Failure of uniform recovery on a fixed bounded class).**
+For any finite shot cap $N$ and fixed $0\leq\delta<1/2$, every such
+estimator of pendant 1's potential has worst-case probability of
+sup-norm error greater than $\delta$ at least $1/2$, over the fixed
+geometry subclass of continuous potentials in $[0,2]$. The inverse
+coefficient map is discontinuous at $p_1=1$ for uniform-in-age heat
+operator data, even if those full operators are supplied.
+
+*Proof.* Set $a=1$. An estimate within $\delta$ of either candidate
+identifies it by choosing the nearer of the two potentials, since their
+separation is one. On the pair indexed by $n$, its maximum failure
+probability is at least $(1-\sqrt{ND_0}/n)_+/2$ by (80.4).
+Taking $n\to\infty$ proves the worst-case assertion. Also (80.2) gives
+$\sup_{t\geq0}\|e^{-tA_{n,1}}-e^{-tA}\|\leq C_0/n\to0$, while
+$\|p_{1,n,1}-1\|_\infty=1$. Compression to the measured arc, or retention
+of only the four exact curves, gives the same data-convergence conclusion.
+Injectivity on each of these data spaces follows from Theorem 79.2;
+this sequence proves discontinuity of its inverse in the specified
+sup-norm topologies. $\square$
+

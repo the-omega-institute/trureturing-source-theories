@@ -1,0 +1,58 @@
+**Theorem 80.5 (Arbitrary-age adaptive shot lower bound).** Fix the two
+hypotheses $A,A_{n,a}$ before drawing a hypothesis-independent private
+seed. A measurable procedure may use at most $N$ fresh independent
+binary-effect shots. At each step it may choose any unit packet on the
+known arc, any finite age $t\geq0$, or stop, as a function of its seed
+and past outcomes. Its transcript may include all actions and stopping
+markers. For the two transcript laws $P_0,P_1$, also after any common
+source-independent censoring,
+
+$$
+\operatorname{TV}(P_0,P_1)
+\leq\min\left\{1,\frac an\sqrt{ND_0}\right\},\qquad
+P_0(\mathrm{error})+P_1(\mathrm{error})
+\geq\left(1-\frac an\sqrt{ND_0}\right)_+.
+\tag{80.4}
+$$
+
+For $0\leq\eta<1/2$, testing errors both at most $\eta$ require
+
+$$
+N\geq\frac{(1-2\eta)^2 n^2}{D_0a^2}.
+\tag{80.5}
+$$
+
+*Proof.* Condition on the seed $r$, making the policy deterministic, and
+pad stopped histories by an identical deterministic symbol to depth $N$.
+At each common history the chosen action is the same for the two
+hypotheses. A shot's conditional Hellinger affinity is at least
+$1-\beta$, where $\beta=\min\{1,D_0a^2/(2n^2)\}$; a padded step's
+affinity is one. Let $P_i^r(h)$ be the conditional probability of a
+length-$k$ padded outcome history and put
+$\mathcal A_k(r)=\sum_{|h|=k}\sqrt{P_0^r(h)P_1^r(h)}$.
+Summing over the next outcome at every node gives explicitly
+
+$$
+\mathcal A_{k+1}(r)
+=\sum_{|h|=k}\sqrt{P_0^r(h)P_1^r(h)}
+ \sum_z\sqrt{K_0^r(z\mid h)K_1^r(z\mid h)}
+\geq(1-\beta)\mathcal A_k(r).
+$$
+
+As $\mathcal A_0=1$, integrating against the common seed law gives
+joint seed/history affinity at least $(1-\beta)^N$. Attaching the
+chosen actions and stop markers adds no likelihood factors. Therefore
+its sum-of-squares Hellinger distance satisfies
+
+$$
+H^2\leq2\bigl[1-(1-\beta)^N\bigr]
+\leq2N\beta\leq ND_0a^2/n^2.
+$$
+
+Cauchy–Schwarz gives $\operatorname{TV}\leq H$ in this convention.
+Hiding the seed or applying a common censoring kernel cannot increase
+TV. The testing inequality $P_0(\mathrm{error})+P_1(\mathrm{error})
+\geq1-\operatorname{TV}(P_0,P_1)$ proves (80.4)–(80.5).
+The argument allows unbounded age choices across branches and protocols;
+there is no maximum-age or total-evolution-time premise. $\square$
+

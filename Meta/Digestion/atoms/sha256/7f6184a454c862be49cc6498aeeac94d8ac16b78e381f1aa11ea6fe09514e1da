@@ -1,0 +1,33 @@
+### 80.6. Sources, provenance and outstanding scope
+
+The physical topology and source comparison remain those of §79.5:
+Avdonin–Edward, [arXiv:2508.10121v1](https://arxiv.org/abs/2508.10121v1),
+Definition 1.1 and Theorem 1, use complete eigenvalue and normalized
+internal/boundary eigenfunction-derivative data. Their all-four-edge
+uniqueness theorem is not the binary-shot theorem proved here. The
+conditional known-arc uniqueness used here is exactly §79.2, with its
+classical interval Weyl/transmutation attribution, retained in the
+[original derivation](../../../replay/heat-continuous-79/author/proof.txt)
+and [provenance](../../../replay/heat-continuous-79/provenance.json).
+
+This append adapts the supplied `heat-fixed-geometry/proof.txt` and
+`heat-fixed-geometry/hellinger.txt`, with the explicit Hölder constant
+spelled out above. The assigned Codex implementation worker prepared this
+text. The Omega Institute's prior authorship and CC-BY-4.0 are retained;
+self-adjoint spectral calculus, integration by parts, bounded-perturbation
+Duhamel, Hellinger affinity and two-point testing are standard ingredients.
+This preparation adds no independent-audit, Pro-consensus, literature-wide
+priority, formalization or official-acceptance claim.
+
+The fixed-height oscillations exploit the absence of a common modulus of
+continuity; the Hölder pairs instead lie in a common bounded class and
+have decreasing separation. Both retain exact uniqueness on the same
+fixed graph. The results concern the stated independent binary
+heat-effect readouts, including arbitrary private feedback, stopping and
+source-independent censoring. They supply necessary shot lower bounds,
+not a reconstruction algorithm, a matching rate, or a claim about full
+quantum-output measurements. Stable reconstruction under coefficient
+priors, richer observations and sharp rates remain outstanding. The
+different nonunitary loop-stability problem discussed in §78.6 and §79.5
+is not resolved by these estimates.
+

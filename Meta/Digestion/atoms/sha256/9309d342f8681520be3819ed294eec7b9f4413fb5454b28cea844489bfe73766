@@ -1,0 +1,51 @@
+**Lemma 80.2 (Actual form domain, spectral floor and zero-trace primitive).**
+Use arclength measure and inner products antilinear in the first entry.
+Let $\mathcal H=\bigoplus_e L^2(e)$, put
+$\mathcal L=3+\sqrt2$ and $g=\mathcal L^{-2}$, and use the common form domain
+
+$$
+\mathcal V=\{u\in\bigoplus_e H^1(e):
+u\text{ is continuous at both junctions and zero at both leaves}\}.
+$$
+
+For $B=A$ or $A_{n,a}$ its form is
+$\mathfrak h_B[u]=\sum_e\int_e(|u'|^2+V_{B,e}|u|^2)$.
+Its associated operator is $-u''+V_{B,e}u$ on edgewise $H^2$ functions
+with these traces and zero sum of into-edge derivatives at each junction,
+and $B\geq gI$. Let $W_{n,a}$ be multiplication by $a\sin(2\pi n x)$
+on pendant 1 and zero elsewhere; then $A_{n,a}=A+W_{n,a}$ on their
+common operator domain. For $u,v\in\mathcal V$,
+
+$$
+|\langle u,W_{n,a}v\rangle|
+\leq\frac{a}{\pi n}
+\bigl(\|u'\|_2\|v\|_2+\|u\|_2\|v'\|_2\bigr).
+\tag{80.1}
+$$
+
+*Proof.* Form integration by parts gives exactly the stated Kirchhoff
+conditions. Join a fixed Dirichlet leaf to a point $x$ by a simple path of
+length at most $\mathcal L$. Continuity at the junctions and the zero leaf
+trace give, by Cauchy–Schwarz along the path,
+$|u(x)|^2\leq\mathcal L\sum_e\|u'_e\|_2^2$. Integration over the graph gives
+$\|u\|_2^2\leq\mathcal L^2\|u'\|_2^2$. Nonnegative potentials prove the
+floor for both closed forms and hence both operators.
+
+The bounded multiplication $W_{n,a}$ is zero off pendant 1. On that
+pendant it has primitive
+
+$$
+F_{n,a}(x)=\frac{a(1-\cos(2\pi n x))}{2\pi n},\qquad
+F_{n,a}(0)=F_{n,a}(1)=0,\qquad
+\|F_{n,a}\|_\infty\leq\frac{a}{\pi n}.
+$$
+
+For complex $H^1$ restrictions, integration by parts yields
+$\int_0^1\overline u W_{n,a}v
+=-\int_0^1 F_{n,a}(\overline {u'}v+\overline u v')$.
+Both endpoint terms vanish, including the junction term; no zero junction
+trace for $u$ or $v$ was assumed. Cauchy–Schwarz and enlargement to
+whole-graph norms give (80.1). The argument uses the form domain and does
+not replace the Kirchhoff operator domain by independent edge domains.
+$\square$
+

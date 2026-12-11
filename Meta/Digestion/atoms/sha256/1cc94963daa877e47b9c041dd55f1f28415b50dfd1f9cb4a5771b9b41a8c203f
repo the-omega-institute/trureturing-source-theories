@@ -1,0 +1,49 @@
+**Lemma 80.4 (All-age sum-of-squares Hellinger bound).** Prepare any
+unit complex vector $u\in\mathcal H$ and measure the binary effect
+$e^{-tB}$. Write $p=\langle u,e^{-tA}u\rangle$ and
+$p'=\langle u,e^{-tA_{n,a}}u\rangle$. In the convention
+
+$$
+H^2(\operatorname{Ber}(p),\operatorname{Ber}(p'))
+=(\sqrt p-\sqrt {p'})^2
+ +(\sqrt{1-p}-\sqrt{1-p'})^2,
+$$
+
+the uniform bound is
+
+$$
+H^2(\operatorname{Ber}(p),\operatorname{Ber}(p'))
+\leq D_0\frac{a^2}{n^2},\qquad
+D_0=\frac{16/e^2+4/e}{\pi^2g}.
+\tag{80.3}
+$$
+
+In particular it holds for every unit packet on the measured arc,
+including all four preparations of §79.1.
+
+*Proof.* Since $B\geq gI>0$, its heat operator is an effect and
+$0\leq p,p'\leq e^{-gt}\leq1$. These are the unmodified expectations
+in the trace-one state $|u\rangle\langle u|$, without a heat-trace
+normalization or conditioning on survival. For the first square use
+$\sqrt p=\|e^{-tA/2}u\|_2$ and the half-age vector for $A_{n,a}$.
+The reverse triangle inequality and the uniform bound in (80.2) give
+$(\sqrt p-\sqrt {p'})^2\leq C_0^2a^2/n^2$.
+
+For $t>0$ put $q=1-p$, $q'=1-p'$. Both are at least $1-e^{-gt}$.
+The time-dependent bound in (80.2), together with
+$1-e^{-gt}\geq gt e^{-gt}$, gives
+
+$$
+\begin{aligned}
+(\sqrt q-\sqrt {q'})^2
+&=\frac{(p-p')^2}{(\sqrt q+\sqrt {q'})^2}\\
+&\leq\frac{16a^2t e^{-gt}/(\pi^2 e n^2)}
+{4gt e^{-gt}}
+=\frac{4a^2}{\pi^2 e g n^2}.
+\end{aligned}
+$$
+
+Thus the denominator is controlled even for arbitrarily small chosen
+positive ages. Adding the two squares proves (80.3); at $t=0$ both
+laws are the same deterministic success. $\square$
+

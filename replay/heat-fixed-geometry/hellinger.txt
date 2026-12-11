@@ -1,0 +1,55 @@
+Fixed geometry, uniform Hellinger bound and Hölder-class lower bound
+
+Retain the graph, baseline A, g=(3+sqrt(2))^(-2), and observations of proof.txt.
+For n>=1 and 0<a<=1 perturb the same pendant by a sin(2 pi n x)
+and denote the actual operator A_{n,a}. The potentials are in [0,2]
+and the disjointness condition is identical to proof.txt. The argument
+there gives, with all ages t>0 and all unit packets u,
+  ||e^(-t A_{n,a})-e^(-t A)|| <= 4 a sqrt(t)e^(-gt/2)/(pi n sqrt(e))
+                               <= 4 a/(pi e n sqrt(g)).
+For p=<u,e^(-t A)u>, p'=<u,e^(-t A_{n,a})u>, the reverse triangle
+inequality for the two half-age vectors gives
+  (sqrt(p)-sqrt(p'))^2 <= 16 a^2/(pi^2 e^2 g n^2).
+Write q=1-p, q'=1-p'. For t>0 these are both at least 1-e^(-gt),
+by the common spectral floor. Since 1-e^(-gt)>=gt e^(-gt),
+  (sqrt(q)-sqrt(q'))^2
+    = (p-p')^2 / (sqrt(q)+sqrt(q'))^2
+    <= [16 a^2 t e^(-gt)/(pi^2 e n^2)] / [4 gt e^(-gt)]
+    = 4 a^2/(pi^2 e g n^2).
+At age zero both experiments give p=p'=1. The squared Hellinger
+distance in the sum-of-squares convention is thus uniformly at most
+D a^2/n^2, D=(16/e^2+4/e)/(pi^2 g), on the actual common graph.
+The denominator is controlled even as a selected age tends to zero.
+
+For arbitrary adaptive cap-N experiments with both hypotheses fixed
+before the private seed, condition on that common seed. Pad stopped
+transcripts by identical deterministic symbols. On each common binary
+history, the next action (including any stop decision) is identical and
+the pair of outcome kernels has Hellinger affinity at least
+1-min(1,D a^2/(2n^2)). Summing square-root likelihood products over
+the final observation recursively and then integrating the seed shows
+a joint affinity of at least (1-min(1,D a^2/(2n^2)))^N. Hence the squared
+Hellinger distance of full transcripts is at most N D a^2/n^2. The
+actions and stop markers are functions of the seed and binary history.
+Even if the seed is hidden, total variation is at most sqrt(N D) a/n
+by data processing and the inequality TV <= H. Thus both testing
+errors at most eta<1/2 imply
+  N >= (1-2 eta)^2 n^2/(D a^2).
+For a=1 the two potentials remain separated by one in sup norm, so any
+uniform strict accuracy below 1/2 requires an unbounded shot cap.
+
+For any 0<gamma<=1 and any common Hölder seminorm bound M>0 on the
+unknown pendant, take a=c n^(-gamma) with
+  c=min(1, M/[2^(1-gamma)(2 pi)^gamma]).
+Indeed |sin(2 pi n x)-sin(2 pi n y)| <= min(2,2 pi n|x-y|), which
+bounds the seminorm by 2^(1-gamma)(2 pi n)^gamma. The baseline has
+seminorm zero. For each sufficiently small accuracy eps>0 choose
+n=floor((c/(3 eps))^(1/gamma))>=1, so a>=3 eps and
+n is bounded above and below by constants times eps^(-1/gamma).
+If an estimator has error at most eps with probability >=1-eta on
+the class, selecting the closer potential tests both hypotheses with
+errors <=eta, since their sup-norm distance a is >2 eps. The display
+therefore gives N=Omega(eps^(-2-2/gamma)) for fixed M,gamma,eta.
+All three geometrical lengths and the two remaining potentials stay fixed.
+The bound is a minimax lower bound for binary packet readouts with
+arbitrary selectable ages and feedback. No optimal rate is asserted.

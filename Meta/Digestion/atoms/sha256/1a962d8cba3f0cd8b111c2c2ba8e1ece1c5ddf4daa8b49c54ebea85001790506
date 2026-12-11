@@ -1,0 +1,25 @@
+**Proposition 80.1 (Fixed geometry and retained uniqueness).** In the
+notation of Definition 79.1, fix
+
+$$
+L_0=L=\ell_1=1,\qquad \ell_0=\sqrt2,\qquad
+q_0=q=p_0=0.
+$$
+
+On pendant 1 compare $p_1(x)=1$ with
+$p_{1,n,a}(x)=1+a\sin(2\pi n x)$, where $n\geq1$ is an integer and
+$0<a\leq1$. Denote their graph operators by $A$ and $A_{n,a}$.
+Both belong to Theorem 79.2's exact uniqueness class, all potentials lie
+in $[0,2]$, and their coefficient sup-norm distance is $a$.
+
+*Proof.* The unchanged unknown arc and designated pendant 0 have DD
+spectra $\{\pi^2 k^2:k\geq1\}$ and
+$\{\pi^2 m^2/2:m\geq1\}$. Equality would give $m^2=2k^2$, impossible
+for positive integers. No condition is required on pendant 1's collisions.
+All four lengths and the other three edge potentials stay fixed. The
+varying potential is continuous even at its endpoints and attains both
+$1-a$ and $1+a$. Thus the designated-endpoint hypothesis and every
+physical hypothesis of Theorem 79.2 hold for both candidates. Its four
+normalized $H^1$ preparations (79.1), with $L_0=1$, still determine the
+coefficients from exact curves on any nonempty open age interval. $\square$
+

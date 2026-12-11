@@ -1,0 +1,265 @@
+Independent mathematical review: fixed-geometry heat Hellinger theorem
+Date: 11 December 2026
+Verdict: APPROVE, in the scope stated below. No mathematical repair is required.
+
+This is the analysis of one independent Codex CLI reviewer. It is not a
+consensus assertion, a Lean/kernel certificate, or an external-priority review.
+The inequalities, their endpoint behavior, the adaptive likelihood recursion,
+and the Holder scale were checked directly, rather than inferred from a prior
+reviewer's verdict.
+
+1. Exact inputs and pin
+
+Shared checkout: /Users/macstudio/omega/trureturing-source-theories
+HEAD on initial inspection and final input recheck:
+9b09f74bd7483c8c139af469d28445f55bd98b6e
+The tracked checkout was clean. The main source's working bytes and the bytes
+returned by git show at this exact pin have the same SHA-256 below.
+
+Base draft (4775 bytes):
+/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-fixed-geometry/proof.txt
+SHA-256: 3369b8395465d4cdbdceaaa9ace13f97814737661d7ee7d54020be90e38861b4
+
+Candidate (3197 bytes):
+/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-fixed-geometry/hellinger.txt
+SHA-256: fde126634f02540a2bf5883bdc98ee787aa7f7ede6e5513aeae32ba8d0364dc8
+
+Pinned physical model, uniqueness class, and original statistical experiment:
+docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_II.md
+SHA-256: 6f458511b8a34a96e1e42dabed906389a1b3315bb51ac8ecc0f49e98b17641ef
+Definition 79.1 starts at line 1193; Theorem 79.2 at line 1246;
+Theorem 79.4 at line 1413. The complete section starting with the bytes
+"## 79. " and ending at this file's EOF is 19177 bytes, with SHA-256
+d52edbe8247fca6e5c8d6f5e5b3d731ac37676b80dcd3451ee6617f3e79d0aba.
+
+Closest local earlier proof inspected:
+replay/heat-continuous-79/stability/instability.txt
+SHA-256: 1d3ab7ac7bef3321ddc3d33a9a59f521a0b043d4e101d3095530e8a8fd5ba1d3
+Both draft hashes were unchanged on final input recheck.
+
+2. Actual graph and exact uniqueness class
+
+There are four physical edges: known arc e0 of length 1, unknown arc a of
+length 1, designated pendant p0 of length sqrt(2), and pendant p1 of length
+1. Potentials on e0, a, p0 are zero. On p1 compare 1 with
+1+a sin(2 pi n x), where n is a positive integer and 0<a<=1. Here the
+amplitude a is distinct from the source's name for the unknown arc.
+
+Both operators use the same direct-sum edge L2 space, Lebesgue measures,
+continuous Kirchhoff form domain, Dirichlet leaf conditions, unit derivative
+coefficients and Kirchhoff junction laws of Definition 79.1. The perturbation
+is bounded real multiplication, so the self-adjoint operators have the same
+strong domain as well. No vertex mass, extra channel, shifted or rescaled
+heat effect, point impulse, or substitute discrete operator has been added.
+
+The clean-end condition is exactly Sigma_arc intersect Sigma_0 = empty:
+their DD eigenvalues are pi^2 k^2 and pi^2 m^2/2, k,m>=1. Equality would
+give m/k=sqrt(2). This remains true for every n and amplitude, since only
+p1 changes. Collisions involving p1 are allowed by Theorem 79.2. Thus these
+are pairs inside that designated-endpoint uniqueness class, not its alias
+class in Proposition 79.3. All edge potentials are in [0,2].
+
+Continuity here is continuity on each edge, exactly as in the source.
+Potentials need not agree across a junction. The Holder condition below is
+on the unknown pendant; it is not a graphwide Holder condition that would
+require a common limiting potential value on different incident edges.
+
+3. Spectral floor, primitive, smoothing, and every Duhamel constant
+
+Let Ltot=3+sqrt(2), g=Ltot^(-2). For any form-domain u, start at one
+Dirichlet leaf and use a simple path to x of length at most Ltot. Its weak
+derivative integrates to u(x), including through junctions by continuity.
+Therefore |u(x)|^2<=Ltot ||u'||_2^2. Integrating over all four edges gives
+||u||_2^2<=Ltot^2 ||u'||_2^2. Nonnegative potentials imply A,A_{n,a}>=g.
+No lower bound on the perturbed potential alone is needed; its minimum may
+be zero. Numerically g=0.051320788280845506, only as a sanity check.
+
+For W=a sin(2 pi n x) on p1, its primitive
+F=a(1-cos(2 pi n x))/(2 pi n) has F(0)=F(1)=0 and
+||F||_infinity<=a/(pi n). Integrating the derivative of conjugate(u)v
+gives, for complex u,v in the common form domain,
+
+ |<u,Wv>| <= a/(pi n) (||u'||_2 ||v||_2+||u||_2 ||v'||_2).
+
+There is no discarded junction term. The product rule is legitimate for
+one-dimensional H1 functions; the edge norms can be bounded by graph norms.
+
+For B=A or A_{n,a}, spectral calculus and ||v'||<=||B^(1/2)v|| give
+
+ ||e^(-sB)||<=e^(-gs),
+ ||(e^(-sB)u)'||<=e^(-gs/2)||u||/sqrt(e s).
+
+Indeed sup_{lambda>=0} sqrt(lambda)e^(-s lambda/2)=1/sqrt(e s).
+For arbitrary L2 inputs, positive-time smoothing puts the two Duhamel
+vectors in the form domain. The endpoint singularities are integrable.
+Each of the two primitive terms has exponential factor at most e^(-gt/2).
+The integrals of s^(-1/2) and (t-s)^(-1/2) both equal 2 sqrt(t). Thus
+
+ Delta(t):=||e^(-t A_{n,a})-e^(-tA)||
+ <=4 a sqrt(t)e^(-gt/2)/(pi n sqrt(e)).
+
+The maximum of sqrt(t)e^(-gt/2) is 1/sqrt(e g), attained at t=1/g.
+Consequently Delta(t)<=4a/(pi e n sqrt(g)) uniformly over t>=0.
+These are valid full-Hilbert-space operator norm estimates, with no packet
+derivative-energy bound, inaccessible-support assumption, or age cutoff.
+
+4. One-shot Hellinger calculation and attempted endpoint falsification
+
+Use H^2(P,Q)=sum_z(sqrt(P(z))-sqrt(Q(z)))^2 and affinity
+Aff(P,Q)=sum_z sqrt(P(z)Q(z)), so H^2=2(1-Aff).
+For a unit u, put p=<u,e^(-tA)u>, p'=<u,e^(-t A_{n,a})u>.
+These are probabilities of the literal binary effects {e^(-tB),I-e^(-tB)}.
+
+Success outcome: sqrt(p)=||e^(-tA/2)u||. The reverse triangle inequality
+and the uniform Delta(t/2) estimate give
+
+ (sqrt(p)-sqrt(p'))^2<=16a^2/(pi^2 e^2 g n^2).
+
+This step does not divide by p, which can be arbitrarily small.
+
+Failure outcome: q=1-p and q'=1-p' are both at least 1-e^(-gt)>0
+when t>0. Hence (sqrt(q)+sqrt(q'))^2>=4(1-e^(-gt)). Since e^x>=1+x,
+1-e^(-gt)>=gt e^(-gt). Squaring the time-dependent Delta(t) gives
+
+ (sqrt(q)-sqrt(q'))^2
+ <=[16a^2 t e^(-gt)/(pi^2 e n^2)]/[4gt e^(-gt)]
+ =4a^2/(pi^2 e g n^2).
+
+The factor 4 in the denominator and all powers of e are correct. Therefore
+
+ H^2(Bern(p),Bern(p'))<=D a^2/n^2,
+ D=(16/e^2+4/e)/(pi^2 g)=approximately 7.180194057617316.
+
+Tiny-age test: at t=0 both laws are the same deterministic success.
+For t down to zero, the displayed denominator is of order t and the
+numerator bound is of order t, so it introduces no blowup. More strongly,
+bounded-perturbation Duhamel also gives Delta(t)<=a t e^(-gt). This makes
+the failure Hellinger term at most a^2 t e^(-gt)/(4g), tending to zero.
+The time-dependent half-age estimate makes the success term at most
+8a^2 t e^(-gt/2)/(pi^2 e n^2), also tending to zero. These statements
+remain uniform if the chosen unit packet depends on t. No minimal age
+or uniform input-energy bound is silently used.
+
+Large-age test: p,p'<=e^(-gt), so the success term is at most 2e^(-gt).
+The failure denominator tends to 4 and its numerator is bounded by
+16a^2 t e^(-gt)/(pi^2 e n^2), tending to zero. Arbitrarily large finite
+ages therefore cannot defeat the bound. Literal age infinity is not a
+required experimental action; its common limiting law is harmless too.
+
+5. Private adaptivity: explicit square-root-likelihood recursion
+
+Fix both hypotheses before any independent private seed R is drawn.
+Condition on R=r, absorbing all policy randomness into it. At the same
+binary history h, the policy chooses the same packet, finite age, and
+stop decision under both hypotheses. Pad a stopped history with a fixed
+symbol; its subsequent conditional affinity is 1. Put
+
+ delta=D a^2/n^2, beta=min(1,delta/2), c0=1-beta.
+
+Every conditional next-outcome kernel has affinity at least c0. If
+P_{k,r},Q_{k,r} are the padded k-step history masses and
+T_k(r)=sum_h sqrt(P_{k,r}(h)Q_{k,r}(h)), then
+
+ T_{k+1}(r)
+ =sum_h sqrt(P_{k,r}(h)Q_{k,r}(h))
+      sum_z sqrt(K_{0,r}(z|h)K_{1,r}(z|h))
+ >=c0 T_k(r).
+
+Starting from T_0=1 gives T_N>=c0^N. This is a recursion, not an
+independence claim about adaptive outcomes. Zero-probability histories
+contribute zero. Integrating over the common seed measure gives the same
+bound for the joint law of seed and outcomes. Appending actions and stop
+markers changes no affinity because they are functions of that joint
+record. Hiding the seed or applying source-independent censoring is data
+processing. For N>=1,
+
+ H^2(full transcript)<=2[1-(1-beta)^N]<=2N beta<=N D a^2/n^2.
+
+For N=0 the laws are identical directly. Clipping beta handles the case
+delta>=2. With the stated H convention, TV<=H (indeed
+TV<=H sqrt(1-H^2/4)); therefore
+
+ TV<=min(1,sqrt(ND)a/n),
+ max(testing errors)>=max(0,1-sqrt(ND)a/n)/2.
+
+Both errors <=eta, 0<=eta<1/2, necessarily imply
+N>=(1-2eta)^2 n^2/(D a^2). This constant is correct. For a=1 and
+any fixed finite N, choose n arbitrarily large before the seed; the
+separation remains 1 and maximum testing error tends to at least 1/2.
+Nearest-candidate testing transfers this to estimation with any uniform
+sup-norm accuracy strictly below 1/2 and success probability above 1/2.
+
+6. Holder constraint, floor choice, and explicit minimax constant
+
+Fix 0<gamma<=1 and M>0 as a seminorm bound. For r=|x-y|,
+min(2,2 pi n r)<=2^(1-gamma)(2 pi n r)^gamma. Thus
+
+ [a sin(2 pi n .)]_gamma<=a 2^(1-gamma)(2 pi n)^gamma.
+
+Choose c=min(1,M/[2^(1-gamma)(2 pi)^gamma])>0 and a=c n^(-gamma).
+Both potentials have seminorm at most M and stay in [0,2]. For gamma=1
+this is exactly the valid Lipschitz estimate 2 pi n a<=M. The baseline
+has seminorm zero. This argument uses a seminorm; a full Holder norm
+bound with an arbitrarily small radius would be a different assumption.
+
+An explicit sufficient small-accuracy range is
+0<eps<=c/(3*2^gamma). Set X=(c/(3eps))^(1/gamma), n=floor(X).
+Then X>=2, X/2<=n<=X, and
+3eps<=a=c n^(-gamma)<=3*2^gamma eps.
+In particular a>2eps, so every successful estimate within eps is strictly
+closer to the correct candidate. The testing reduction applies with no
+tie issue. Substitution into the preceding shot bound yields
+
+ N >= K eps^(-2-2/gamma),
+ K=(1-2eta)^2 c^(2/gamma)
+       / [D 2^(2+2gamma) 3^(2+2/gamma)] >0.
+
+The power, floor direction and amplitude normalization in the candidate
+are all correct. Constants may depend on fixed M,gamma,eta and this fixed
+geometry, but not on eps, the policy or its seed. This is a necessary
+minimax shot bound, with no claim of optimality. Unlike the fixed-height
+sequence without a regularity bound, this shrinking-amplitude sequence
+does not prove inverse discontinuity on a fixed Holder ball.
+
+7. Local prior-result search and allowed conclusion
+
+I searched human-readable sources in docs/develop/theory, replay, Library,
+and performed a further checkout-wide phrase search, using rg with
+Hellinger, Duhamel, oscillatory potential, fixed geometry, all age,
+Holder/Hölder, the candidate's distinctive formulas, and sine/primitive
+patterns. In particular the checkout-wide search
+
+ rg -n -i 'oscillatory potential|uniform hellinger bound|hölder.class lower bound|holder.class lower bound|fixed.geometry.*sup.norm|sup.norm.*fixed.geometry' . --glob '!*.json' --glob '!*.jsonl' --glob '!*.lock' --glob '!*.svg' --glob '!*.html'
+
+returned no matches. The focused searches on the heat source volumes and
+the heat-continuous-79/heat-dn-78 replays found no identical theorem.
+The nearest existing result is Theorem 79.4 and its instability replay:
+TV<=N T exp(-d^2/T), requiring an age bound T and moving the bump out
+along increasingly long pendants across pairs. Its concluding source
+paragraph explicitly makes no fixed-geometry stability-modulus claim.
+Proposition 79.3 is an exact alias outside the clean-end uniqueness class.
+Generic Hellinger comparisons and Duhamel methods elsewhere are not the
+same physical-operator result. No already proved identical result was
+located by these bounded local searches; this is not an exhaustive
+semantic or literature-wide novelty certificate.
+
+Approved scope: the literal fixed four-edge, nonnegative subclass of the
+designated-clean-pendant class in Theorem 79.2; binary heat-effect shots
+on fresh independent preparations, with a deterministic finite shot cap,
+measurable private randomization, all finite nonnegative selectable ages,
+arbitrary unit complex known-arc packets, feedback, stopping and
+source-independent censoring. Restricting to the original four packets
+preserves the lower bound. The operator inequality itself holds for all
+unit vectors on the common graph. The Holder conclusion is for sup-norm
+recovery of the varying pendant under the stated edgewise seminorm bound.
+
+This does not assert a matching rate, a result for an expected-shot-only
+budget, collective quantum-output access, exact noiseless curve sampling,
+or an externally posed general inverse-graph problem. Exact open-interval
+uniqueness remains consistent with all the statistical obstructions.
+
+No shared source was edited, no Lean/build/worktree or remote operation
+was performed, and no subagent was used. The deliverable is this durable
+audit; the only other intentional writes are the runner-required result
+envelope and completion sentinel. No worktree or experimental temporary
+material was created, so none remains to clean up.
