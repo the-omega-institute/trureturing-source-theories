@@ -1,0 +1,120 @@
+{
+  "status": "PASS",
+  "assigned_theory_revision": "8b9e42838d2f5511ccfb5bfa266de8257502de63",
+  "observed_checkout_head": "8b9e42838d2f5511ccfb5bfa266de8257502de63",
+  "identity_basis": "Exact audited manuscript prefixes and exact existing section-116 carrier hashes.",
+  "preserved_evidence_files_verified": 13,
+  "source_prefixes_verified": {
+    "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md": "b12ee8e95bb276fce600b453f83b969bd26cba49f227ff32440dc4d0eaea67d9",
+    "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_I.md": "76e3a6dbb3b46133c8eb25fc9a849a78c541cbe96c16915f0e7fb0af0602fd5d",
+    "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_II.md": "605b4db6b6aeb7d62090f2d3288a88b546fb6eef5cafc6973a400a89f7f1fc3b"
+  },
+  "stages": {
+    "author": {
+      "exit_code": 0,
+      "elapsed_seconds": 45.309011375000004
+    },
+    "independent": {
+      "exit_code": 0,
+      "elapsed_seconds": 28.01007175000001
+    },
+    "scalar": {
+      "exit_code": 0,
+      "elapsed_seconds": 0.0034747919999915666
+    },
+    "structural": {
+      "exit_code": 0,
+      "elapsed_seconds": 0.024929999999997676
+    }
+  },
+  "comparisons": {
+    "author": {
+      "all_mathematical_fields_identical": true,
+      "changed_location_or_timing_fields": [
+        "elapsed_seconds"
+      ]
+    },
+    "independent": {
+      "all_mathematical_fields_identical": true,
+      "changed_location_or_timing_fields": [
+        "elapsed_seconds"
+      ]
+    },
+    "scalar": {
+      "all_mathematical_fields_identical": true,
+      "changed_location_or_timing_fields": []
+    },
+    "structural": {
+      "all_mathematical_fields_identical": true,
+      "changed_location_or_timing_fields": []
+    }
+  },
+  "python_flint": "0.6.0",
+  "precision_bits": 512,
+  "threads": 1,
+  "maximum_rss_native_units": 372178944,
+  "rss_units": "bytes on macOS; KiB on Linux",
+  "scope": "Full new author and independent matrix replays, plus scalar and structural checks; older section-116 inverse scales are reused, not recomputed.",
+  "duplicate_kernel_or_scratch_sources_created": false,
+  "executed_adapter_sha256": "29327be51687fdeb0073ee3fccf94b750801471bb02bf1b3d59f7e5cbd3496f3",
+  "observed_utc": "2026-12-11T13:38:54.971276+00:00",
+  "outer_process": {
+    "exit_code": 0,
+    "elapsed_wall_seconds": 73.54,
+    "maximum_rss_bytes": 372178944,
+    "swaps": 0,
+    "measurement": "Observed /usr/bin/time -l output from this execution."
+  },
+  "generated_outputs": {
+    "author/low-band-certificate.json": {
+      "bytes": 7832,
+      "sha256": "14d4f0215dc13543e45da785a475e93136682876386a7b9787cd094ede6bd226"
+    },
+    "author/stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "author/stdout.log": {
+      "bytes": 475,
+      "sha256": "95aa51185cbe4ad9c74dc5fb0219abced11ac28fa56de88ed1485aaf069ff8b3"
+    },
+    "independent/independent-result.json": {
+      "bytes": 6760,
+      "sha256": "9e98898417d77ee6d30aae9fa64c5b4eabbf1736168f32527e57c722647821b8"
+    },
+    "independent/stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "independent/stdout.log": {
+      "bytes": 290,
+      "sha256": "49eca08fb3851ebf8a1461ec7a250bc39f3dfe1b6765d5dbe322cd1771d4be0d"
+    },
+    "scalar/scalar-result.json": {
+      "bytes": 3673,
+      "sha256": "bbb251ef043dc5a7b8ecbc556e4ce479be5e3e2ef56680a52e1a49bc887cb245"
+    },
+    "scalar/stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "scalar/stdout.log": {
+      "bytes": 3673,
+      "sha256": "bbb251ef043dc5a7b8ecbc556e4ce479be5e3e2ef56680a52e1a49bc887cb245"
+    },
+    "structural/stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "structural/stdout.log": {
+      "bytes": 961,
+      "sha256": "3d452dc500584f1530f0f7a278c9c6586eeeeb7cd815ab2329e9c9b9edd9a710"
+    },
+    "structural/structural-result.json": {
+      "bytes": 961,
+      "sha256": "3d452dc500584f1530f0f7a278c9c6586eeeeb7cd815ab2329e9c9b9edd9a710"
+    }
+  },
+  "generated_duplicate_outputs_removed": true,
+  "retained_evidence": "This receipt, exact preserved input snapshots, and hashes of the compared generated outputs."
+}

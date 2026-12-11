@@ -1,0 +1,20 @@
+**Proposition 117.2 (The good source retains the entire remaining weighted question).** Put $c_\times=13814/13819$, $p_\times=3098986675611904/77883695068359375$, $D_\tau=D_{\rm Bern}(\tau\Vert p_\times)$ and $B_T=c_\times^{-1}e^{-ET/2-ND_\tau}$. Lemma 100.3 and contraction by the orientation component and true cuts give $\|D_B\|_{\rm F}\le B_T$. For EVERY $p\le t\le1$,
+
+$$
+ W_t(L_0D_BL_1)\le B_T^2/t\le c_\times^{-2}e^{-2ND_\tau},\qquad
+ \left|\sqrt{W_t(L_0DL_1)}-\sqrt{W_t(L_0D_GL_1)}\right|
+ \le\sqrt{W_t(L_0D_BL_1)}.
+ \tag{117.6}
+$$
+
+*Proof.* Each denominator in $W_t$ is at least $t^2$; $t\ge p=e^{-ET}$ cancels the $e^{-ET}$ in $B_T^2$. The second inequality is the weighted Hilbert norm triangle inequality, including the mixed term. Bernoulli curvature gives the exact comparison
+
+$$
+ \frac{D_\tau}{7}\ge
+ \frac{(p_\times-\tau)^2}{14p_\times(1-p_\times)}
+ =\frac{86129515937358619480152030724081}{51913526526096735690020246862831616},
+ \qquad 2D_\tau/7>0.00331819>158/3110321\ge E.
+$$
+
+The floor in $N$ costs a bounded factor. Thus a rate-$E$ upper bound with ONE remainder uniform over $p\le t\le1$ for the total low source is equivalent to that bound for the good component on this sector. Pattern orthogonality is not assumed to survive the spectral cuts. $\square$
+

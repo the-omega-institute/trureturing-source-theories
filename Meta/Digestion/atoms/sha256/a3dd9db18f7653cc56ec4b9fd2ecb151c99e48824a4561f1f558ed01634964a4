@@ -1,0 +1,19 @@
+## 117. A source-bearing good-pattern low/low obstruction and conditional sign mechanism
+
+This `repo-derived` append renders the supplied *Original MPS good-pattern low/low source: a source-bearing obstruction to positive real-frame conditioning* and its independent scientific audit. Both were checked at Theory `9b09f74bd7483c8c139af469d28445f55bd98b6e`; their three MPS source volumes have exactly the same bytes at this append's base `8b9e42838d2f5511ccfb5bfa266de8257502de63`. The original model and external/source attribution of §§1,8,33,48,116 are retained. This extends §116's finite closed/even comparison by proving nonzero **good** low/low source; every preceding byte and outstanding asymptotic claim is preserved.
+
+Use exactly (116.1), $r=1/75$, $h=1$, one true stationary block, one frame throughout it, independent Haar frame priors, null orientation masses $1/2$ and merged alternative mass one. For each unnormalized closed endpoint $z=(v,v)$ retain the **one global even directed-count mask**, whose feature is $3^{-1/2}\sqrt{N_z(n)}\prod_e q_e^{n_e/2}$, $n\equiv0\pmod2$, and Definition 94.1's four-extreme deletion and central labels. Write $Z=(X+RX)/2$ for the even null orientation synthesis and $Y$ for the alternative, so
+
+$$
+ A=Z^*Z=(H+B_{\rm rev})/2,\quad C=Y^*Y,\quad D=Z^*Y=F,\quad
+ p=e^{-ET},\quad E=E_{\rm pair}(1),\quad u=T^{-3/2},\quad
+ P_0=\mathbf1_{(p,1]}(A),\ P_1=\mathbf1_{(p,1]}(C),\quad
+ L_0=\mathbf1_{(p,u)}(A),\ L_1=\mathbf1_{(p,u)}(C).
+$$
+
+Here $R$ reverses the actual words. Set $N=\lfloor T/7\rfloor$, $\tau=1/100$, and use precisely §§98–100's seven-edge cut tuples and witness-plane patterns: $P_{\rm bad}$ retains fewer than $\tau N$ informative windows, $P_{\rm good}=I-P_{\rm bad}$, $D_G=Z^*P_{\rm good}Y$, $D_B=Z^*P_{\rm bad}Y$. Thus $D=D_G+D_B$. The odd **total** source vanishes; no commutation of a pattern projection with reversal is assumed, and this append concerns the even orientation component. For a source $S$, define in the TRUE class eigenbases
+
+$$
+ W_t(S)=t\sum_{a,b}\frac{|S_{ab}|^2}{(\lambda_a+t)(\mu_b+t)}.
+$$
+

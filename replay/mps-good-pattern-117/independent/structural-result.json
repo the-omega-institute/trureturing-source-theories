@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "words": 6561,
+  "planes": 36,
+  "cell_distribution": [
+    {
+      "cell": [
+        23,
+        14,
+        "11/5",
+        "20/3",
+        "522/55"
+      ],
+      "count": 12
+    },
+    {
+      "cell": [
+        19,
+        6,
+        "3",
+        "12",
+        "6"
+      ],
+      "count": 12
+    },
+    {
+      "cell": [
+        15,
+        6,
+        "3",
+        "12",
+        "6"
+      ],
+      "count": 6
+    },
+    {
+      "cell": [
+        21,
+        14,
+        "11/5",
+        "20/3",
+        "522/55"
+      ],
+      "count": 6
+    }
+  ],
+  "all_S3_witness_transports_checked": 216,
+  "chart_covariance_interval_checks": 216,
+  "analytic_covariance_identity": "q[d,s,pi(i),pi(j)](theta)=q[d,s*eps,i,j](eps*theta+4*pi*eps*shift/3)",
+  "scope": "Local exact enumeration corroborates the invariant family; tensor products, cut tuples, even mask and symmetric Fourier cutoffs then transport the actual one-block projections."
+}
