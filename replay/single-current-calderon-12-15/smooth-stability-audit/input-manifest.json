@@ -1,0 +1,56 @@
+{
+  "theory_commit": "d340c9075fd104beb6d5715450a3c86f501b9bb0",
+  "captured_at_utc": "2026-12-11T22:21:36.521027+00:00",
+  "inputs": [
+    {
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/ntd-infinite-rank-cgo/smooth-stability-supplement.txt",
+      "snapshot": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/inputs/smooth-stability-supplement.txt",
+      "bytes": 2947,
+      "sha256": "7d887ca8edc4269648ad8a35a31a8432e270bb656ecf2f1e678d643f72fb6220"
+    },
+    {
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/ntd-infinite-rank-cgo/smooth-boundary-supplement.txt",
+      "snapshot": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/inputs/smooth-boundary-supplement.txt",
+      "bytes": 3111,
+      "sha256": "e4483c1a6f03b34c45cf960979369ed60292d3ddb3e493efe23841275a43f3eb"
+    },
+    {
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/ntd-infinite-rank-cgo/single-current-stability.txt",
+      "snapshot": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/inputs/single-current-stability.txt",
+      "bytes": 5256,
+      "sha256": "ca7ec35e02ab76345d72103dee9b6e93d89f171bacc32a4253ae63ff9c212c6c"
+    },
+    {
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/ntd-infinite-rank-cgo/proof.txt",
+      "snapshot": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/inputs/proof.txt",
+      "bytes": 6169,
+      "sha256": "8490303c0d9c75bec13392c9e20b72722151c1a50da7374e75c92a59be1163e5"
+    },
+    {
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/ntd-infinite-rank-cgo/literature-update.txt",
+      "snapshot": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/inputs/literature-update.txt",
+      "bytes": 889,
+      "sha256": "8ddf37d139f4c99d828763f9e7086d6bc159549bafbe4cd611cfc9528852574d"
+    },
+    {
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/external-anchor-scout/proof.txt",
+      "snapshot": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/inputs/incidence-proof.txt",
+      "bytes": 19778,
+      "sha256": "ae1a4316b695b546f151c5998dcee58b73441b3ff818622af2d7dbe56d9d08a8"
+    },
+    {
+      "original": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/SCALAR_EUCLIDEAN_NEUMANN_FINITE_DATA_ALIAS.md",
+      "commit": "d340c9075fd104beb6d5715450a3c86f501b9bb0",
+      "snapshot": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/inputs/SCALAR_EUCLIDEAN_NEUMANN_FINITE_DATA_ALIAS.txt",
+      "bytes": 62706,
+      "sha256": "a420150bc6a2a0fa9e4682904e16eda61e9ba8a49d1f141e08a53e0fb8460cc1"
+    },
+    {
+      "original": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/CALDERON_NONLINEAR_ROTATIONAL_INSTABILITY.md",
+      "commit": "d340c9075fd104beb6d5715450a3c86f501b9bb0",
+      "snapshot": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/inputs/CALDERON_NONLINEAR_ROTATIONAL_INSTABILITY.txt",
+      "bytes": 40411,
+      "sha256": "254f897fa94dd6aacca2ae4790ef34277f1811f93db75f0bcceeed0cf33bdc4d"
+    }
+  ]
+}

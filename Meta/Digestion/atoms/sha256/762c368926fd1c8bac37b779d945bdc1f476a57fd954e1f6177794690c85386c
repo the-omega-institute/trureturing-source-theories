@@ -1,0 +1,36 @@
+**Theorem 13.1 (Matching boundary traces; smooth collar-free extension).** Let $\Omega\subset\mathbb R^n$ be bounded, connected, with $C^\infty$ boundary, $n\ge3$, and use the full boundary. Distinct real scalar uniformly positive conductivities have infinite-rank physical NtD difference in each of these separately justified classes:
+
+- $\sigma,\tau\in W^{2,\infty}(\Omega)$, with $W^{2,\infty}$ extensions to a neighborhood of $\overline\Omega$, and matching boundary values and outward normal derivatives. Positive $C^2(\overline\Omega)$ conductivities agreeing on a full boundary collar are included.
+- $\sigma,\tau\in C^\infty(\overline\Omega)$, with no boundary agreement assumed.
+
+The same conclusion holds on the compatible Sobolev current space with the global constant voltage quotient. The second assertion uses an additional boundary-symbol argument and is not a removal of trace conditions at $W^{2,\infty}$ regularity.
+
+Proof. Write $D_\sigma:H^{1/2}/\mathbb R\to H^{-1/2}_0$ for the conductivity DtN isomorphism and $\mathcal N_\sigma=D_\sigma^{-1}$. The identity $\mathcal N_\sigma-\mathcal N_\tau=\mathcal N_\sigma(D_\tau-D_\sigma)\mathcal N_\tau$ preserves rank. If the physical $L^2_0$ restriction has finite-dimensional image, the identical span of its mean-zero $H^{1/2}$ representatives is closed in $H^{1/2}$. Density of $L^2_0$ in $H^{-1/2}_0$ extends that range bound to the Sobolev map. This proves finite-rank equivalence, without treating the compact physical NtD as invertible on $L^2_0$. Real complexification preserves finite rank.
+
+Put $a_\sigma=\sqrt\sigma$ and $q_\sigma=\Delta a_\sigma/a_\sigma\in L^\infty$. Conductivity conjugation makes the zero-energy Schrödinger Dirichlet problem invertible, and its exact flux identity is
+
+$$
+D_\sigma=M_{a_\sigma}L_{q_\sigma}M_{a_\sigma}-M_{a_\sigma\partial_\nu a_\sigma}.
+$$
+
+Here $L_q$ is Schrödinger DtN on the full trace spaces; the multipliers are used there before passing to conductivity quotients. Matching the two traces cancels the flux term and makes the outside multipliers the same isomorphisms.
+
+Suppose $L_{q_1}-L_{q_2}$ has finite rank $r$. For a real unit $c$, choose real orthonormal $\alpha,\beta\perp c$, put $z=\alpha+i\beta$, and use the bilinear dot product. For any finite real lists $S_i,T_j$ choose
+
+$$
+\zeta_i=Rz+iS_ic+\frac{S_i^2}{4R}\bar z,\qquad
+\eta_j=-Rz+iT_jc-\frac{T_j^2}{4R}\bar z.
+$$
+
+These vectors are exactly null, tend to infinity, and their sums tend to $i(S_i+T_j)c$. Salo, *Calderón problem* (Spring 2008), Theorem 3.9, printed p.25/PDF p.29, gives CGO solutions for **every** sufficiently large null vector, with $L^2$ remainder $O(R^{-1})$ for bounded potentials. Apply it with phase $-i\zeta$ in that source's convention $e^{i\xi\cdot x}$. Both finite lists therefore admit simultaneous solutions $u_i=e^{\zeta_i\cdot x}(1+r_i)$ and $v_j=e^{\eta_j\cdot x}(1+s_j)$ for $q_1,q_2$. Their product exponentials are uniformly bounded on $\Omega$.
+
+Alessandrini's complex bilinear identity gives matrices $[\int_\Omega Q u_iv_j]$ of rank at most $r$, where $Q=q_1-q_2$. The remainder error is bounded by a constant times $\|Q\|_\infty[|\Omega|^{1/2}(\|r_i\|_2+\|s_j\|_2)+\|r_i\|_2\|s_j\|_2]$, hence tends to zero. Closedness of the vanishing $(r+1)$-minors gives
+
+$$
+\operatorname{rank}[F_c(S_i+T_j)]\le r,\qquad F_c(t)=\int_\Omega Q(x)e^{itc\cdot x}\,dx.
+$$
+
+Thus the translates of $F_c$ span at most $r$ dimensions: independent translates could be separated by point evaluations to make an invertible larger matrix. But $F_c\in C_0(\mathbb R)$ by Fubini and Riemann–Lebesgue. A nonzero $C_0$ function has bounded translates separated in sup norm by a fixed positive amount, contradicting compactness of bounded sets in a finite-dimensional space. Therefore $F_c=0$ for every $c$, and Fourier injectivity gives $Q=0$. Equal boundary values of the square roots and Dirichlet uniqueness then imply $\sigma=\tau$. This proves the first assertion by contraposition and also the bounded-potential finite-rank intermediate assertion just used.
+
+For the second assertion, finite rank of $P=D_\sigma-D_\tau$ makes it smoothing. Indeed its range is spanned by smooth images of smooth data (density and finite dimension); with a smooth range basis and smooth dual test functions, its coefficient distributions are images under $P^t$ and hence smooth. Its complete boundary symbol vanishes. The principal symbol $(\sigma-\tau)|\xi|_h$ first gives equal boundary values. The Schrödinger DtN difference for smooth potentials has order $-1$; the flux identity then makes the order-zero symbol of $P$ equal to $-\tfrac12(\partial_\nu\sigma-\partial_\nu\tau)$. This vanishes too. Equivalently use the boundary-jet recovery modulo smoothing in Salo 2019, §5, Theorem 5.1 and following symbol facts, or [arXiv:2312.08123v1, §4.1, Theorem 4.3](https://arxiv.org/abs/2312.08123v1). The first assertion's interior argument now applies. Equal boundary jets have not been replaced by a common collar. Provenance: paired-CGO author proof §§1–2; rank audit §§1–5 establishes matching-trace $W^{2,\infty}$; its §7 independently supplies this smooth collar-free proof. The author's separate compactness supplement is preserved as lineage, not substituted for the audited proof.
+

@@ -1,0 +1,294 @@
+PAGE 1
+C. R. Acad. Sci. Paris, Ser. I 351 (2013) 187–190
+Contents lists available at SciVerse ScienceDirect
+C. R. Acad. Sci. Paris, Ser. I
+www.sciencedirect.com
+Partial Differential Equations
+A remark on Lipschitz stability for inverse problems
+Une remarque sur la stabilité lipschitzienne pour les problèmes inverses
+Laurent Bourgeois
+Laboratoire POEMS, ENSTA ParisTech, 828, boulevard des Maréchaux, 91762 Palaiseau cedex, France
+article info abstract
+Article history:
+Received 17 December 2012
+Accepted after revision 3 April 2013
+Available online 11 April 2013
+Presented by the Editorial Board
+An abstract Lipschitz stability estimate is proved for a class of inverse problems. It is then
+applied to the inverse medium problem for the Helmholtz equation.
+© 2013 Académie des sciences. Published by Elsevier Masson SAS. All rights reserved.
+résumé
+Une estimation abstraite de stabilité lipschitzienne est prouvée pour une certaine classe
+de problèmes inverses. Elle est ensuite appliquée à un problème inverse de reconstruction
+d’indice de réfraction pour l’équation de Helmholtz.
+© 2013 Académie des sciences. Published by Elsevier Masson SAS. All rights reserved.
+1. Introduction
+The stability issue for inverse problems consists in estimating the impact of some variation of the data on the parameter
+we want to identify. Such analysis is important because the inverse problems are ill-posed in general, and having a theoret-
+ical stability estimate enables us to quantify such ill-posedness. The stability estimates answer the following question: if the
+distance between two data is δ> 0, what is the distance between the corresponding parameters as a function φ of δ,w i t h
+φ(δ) → 0 when δ → 0? The quantiﬁcation of ill-posedness is given by the convergence rate of φ when δ tends toward 0.
+The stability results that we can collect in the literature are of different types, but we can point out that some assumptions
+on the parameter are necessary to obtain the function φ, for example the boundedness of the parameter with respect to an
+adapted norm. As a result, these stability estimates are in fact conditional stability estimates. In addition, the stronger are
+these assumptions, the better is the function φ we obtain. If, for example, we think of the well-known Calderon’s inverse
+conductivity problem, where the parameter is the conductivity and the data is the Dirichlet-to-Neumann map, the function
+φ is a logarithm when the conductivity lies in an inﬁnite dimensional space with some a priori bounds on the conductivity
+(see [1]), but φ becomes a linear function when the conductivity lies in a ﬁnite dimensional space of dimension N and again
+with some a priori bounds on the conductivity (see [2]). Besides, as expected, the constant of linearity grows exponentially
+when N →+ ∞ (see [8]).
+The objective of the present paper is to prove an abstract theorem that provides the same kind of Lipschitz stability
+estimate as in [2] in a general case where the mapping from parameter to data is nonlinear with respect to the appropriate
+Banach spaces. Basically, such mapping shall be C 1, injective as well as its Fréchet derivative, and the set of parameters shall
+be a compact and convex subset of a ﬁnite dimensional subspace. To illustrate the interest of our theorem, we apply it on
+the inverse medium problem for the Helmholtz equation. Another application to the inverse Robin problem for the Laplace
+equation is presented in [3]. The original idea of the proof of our abstract theorem is introduced in [5] in the particular
+E-mail address: laurent.bourgeois@ensta.fr.
+1631-073X/$ – see front matter © 2013 Académie des sciences. Published by Elsevier Masson SAS. All rights reserved.
+http://dx.doi.org/10.1016/j.crma.2013.04.004
+
+PAGE 2
+188 L. Bourgeois / C. R. Acad. Sci. Paris, Ser. I 351 (2013) 187–190
+context of detection from boundary measurements of an obstacle characterized by two degrees of freedom moving in a ﬂuid.
+Here, we simply adapt the proof of [5] to a general framework that covers a number of interesting situations. Our proof is
+elementary and avoids the sophisticated arguments that are used in [2,9] to achieve such result, in particular the arguments
+related to the quantiﬁcation of unique continuation. The author is conscious that his stability result is of qualitative rather
+than quantitative nature, in particular that the Lipschitz constant cannot be expressed in terms of the data, since the proof
+is based on compactness arguments. However, in [2,9], such Lipschitz constant is not given as an explicit function of the
+data either (see Theorem 2.7 in [2] and Theorem 2.4 in [9]), even if the intermediate results of quantiﬁcation of unique
+continuation in these papers have their own interest. In particular, the exponential growth of the Lipschitz constant with
+respect to the dimension N of the space can be proved independently of the way the Lipschitz constant is obtained (see for
+example [9]).
+Our paper is organized as follows. The second section concerns the statement and proof of the abstract theorem. The
+third one is dedicated to the inverse medium problem.
+2. The abstract theorem
+The aim of this section is to prove the following abstract theorem.
+Theorem 2.1. Let V and H be two Banach spaces, their norms being denoted ‖.‖V and ‖.‖H . Let U be an open subset of V , and V N a
+ﬁnite dimensional subspace of V (of dimension N ).L e tK N be a compact and convex subset of V N ∩ U.
+Let T ∈ C 1(U, H) be a mapping such that T |V N ∩U and T ′(x)|V N ,x ∈ V N ∩ U , are injective, where T ′(x) ∈ L(V , H) is the derivative
+of T in the sense of Fréchet at point x.
+Then there exists a constant C > 0 such that:
+∀x, y ∈ K N, ‖x − y‖V ⩽ C
+‖‖T(x) − T(y)
+‖‖
+H .
+Proof. Let us consider the mapping T : (x, h) ∈ U × V ↦→T′(x)(h) ∈ H .S i n c ex ↦→T′(x) is continuous from U to L(V , H),i t
+is readily shown that such mapping T is continuous. Hence, by the injectivity of T′(x) on V N and the compactness of the
+set K N × S N , where S N is the unit sphere of V N , there exists a constant c > 0 such that:
+‖‖T′(x)(h)
+‖‖
+H /greaterorequalslantc, ∀x ∈ K N, ∀h ∈ S N,
+that is:
+‖‖T′(x)(h)
+‖‖
+H /greaterorequalslantc‖h‖V , ∀x ∈ K N, ∀h ∈ V N. (1)
+Since the mapping T is uniformly continuous on the compact set K N × S N there exists δ> 0 such that if x, y ∈ K N satisfy
+‖x − y‖V <δ then
+‖‖(
+T′(x) − T′(y)
+)
+(h)
+‖‖
+H ⩽ c
+2,
+that is
+‖‖(
+T′(x) − T′(y)
+)
+(h)
+‖‖
+H ⩽ c
+2 ‖h‖V , ∀h ∈ V N. (2)
+Let us take x, y ∈ K N that satisfy ‖x − y‖V <δ .B yd e n o t i n gh = y − x, using the convexity of K N and the fact that by the
+chain rule the function s ∈[ 0, 1]↦ →T(x + sh) ∈ H is continuously differentiable:
+T(y) − T(x) =
+1∫
+0
+d
+ds T(x + sh) ds =
+1∫
+0
+T′(x + sh)(h) ds
+= T′(x)(h) +
+1∫
+0
+(
+T′(x + sh) − T′(x)
+)
+(h) ds.
+From ( 1) and ( 2), we obtain that if x, y ∈ K N satisfy ‖x − y‖V <δ , then:
+‖‖T(y) − T(x)
+‖‖
+H /greaterorequalslant(c/2)‖h‖V = (c/2)‖y − x‖V .
+Consider now the other case ‖x − y‖/greaterorequalslantδ.I fw ed e n o t em the minimum of the continuous map (x, y) ↦→ ‖T(x) − T(y)‖H on
+the compact set {(x, y) ∈ K 2
+N, ‖x − y‖V /greaterorequalslantδ},w eh a v e m > 0 because of the injectivity of T on V N ∩ U and:
+‖‖T(x) − T(y)
+‖‖
+H /greaterorequalslantm /greaterorequalslantm
+d ‖x − y‖V ,
+where d is the diameter of that compact set. We just have to take C = max(2/c, d/m) in the statement of the theorem to
+complete the proof. 2
+
+PAGE 3
+L. Bourgeois / C. R. Acad. Sci. Paris, Ser. I 351 (2013) 187–190 189
+3. Application to the inverse medium problem
+The scattering of an acoustic wave in an inhomogeneous medium in R3 is governed by the following system (see [4]):
+⎧
+⎪⎪⎪⎨
+⎪⎪⎪⎩
+/Delta1u + k2n(x)u = 0i n R3,
+u = ui + us,
+lim
+R→+∞
+∫
+∂ B R
+⏐⏐∂us/∂r − ikus⏐⏐2
+ds = 0,
+(3)
+where k > 0 is the wave number, n ∈ L∞(R3) is a (complex) refractive index such that n(x) = 1i n R3 \ B for some open
+ball B.T h ed a t a ui is a smooth function that solves the Helmholtz equation /Delta1ui + k2ui = 0i n R3 and is called the inci-
+dent ﬁeld, while us and u are the scattered ﬁeld and the total ﬁeld, respectively. The last equation of the system is the
+Sommerfeld radiation condition.
+Classically, the problem ( 3) is equivalent to the following one in a bounded domain with an artiﬁcial boundary condition:
+ﬁnd us ∈ H1(B R) such that:
+{
+/Delta1us + k2nus = k2(
+1 − n(x)
+)
+ui in B R,
+∂us/∂r = S R
+(
+us|∂ B R
+)
+on ∂ B R,
+(4)
+where B R is an open ball of radius R such that B ⊂ B R , S R : H1/2(∂ B R) → H−1/2(∂ B R) is the Dirichlet-to-Neumann map,
+deﬁned for g ∈ H1/2(∂ B R) by: S R g = (∂ug/∂r)|∂ B R , where ug is the solution in R3 \ B R of the Helmholtz equation satisfying
+the Sommerfeld radiation condition and the Dirichlet condition u g = g on ∂ B R . It is well known that problem ( 4) is well-
+p o s e da ss o o na sI m(n(x)) /greaterorequalslant0. In addition, it is shown in [4] that us has the asymptotic expression:
+us(x) = eikr
+r u∞(ˆx) + O
+( 1
+r2
+)
+, r →+ ∞,
+uniformly for all directions ˆx = x/r ∈ S2 , where r =| x| and S2 is the unit sphere in R3, and the far ﬁeld u∞ is given by
+u∞(ˆx) = 1
+4π
+∫
+∂ B R
+(
+us(y)∂e−ikˆx·y
+∂r(y) − ∂us
+∂r (y)e−ikˆx·y
+)
+ds(y), ˆx ∈ S2. (5)
+The inverse medium problem consists in ﬁnding the unknown refractive index n in B from the measurements on S2 of
+the far ﬁelds u∞(·, d) corresponding via ( 5) to the scattered ﬁelds us(·, d) that are associated via ( 4) with plane waves
+ui(x) = eikx·d in all directions, with d ∈ S2.
+The stability issue for that problem has been addressed ﬁrst in [10] with the help of ideas from [1]. Such result was
+improved in [7], where a logarithmic stability estimate is obtained assuming that 1 − n is bounded in some Sobolev space
+H s(R3) with s > 3/2, the exponent of the logarithm being speciﬁed as a function of s. It should be noted that the inverse
+medium problem is very close to Calderon’s inverse conductivity problem, for which a number of papers concerning the
+stability issue has been published (see for example a review of them in [11]).
+We now establish a Lipschitz stability estimate for our inverse medium problem with the help of Theorem 2.1 and for
+stronger assumptions on n. More precisely, we apply the theorem with V = L∞(B), H = L2(S2 × S2), U = L∞
++ (B), where:
+L∞
++ (B) :=
+{
+n ∈ L∞(B), ∃m > 0, Im
+(
+n(x)
+)
+/greaterorequalslantm a.e. on B
+}
+,
+and the (nonlinear) operator T :{ n ∈ L∞(B), Im(n(x)) /greaterorequalslant0a . e .o n B}→ L2(S2 × S2) maps n to the set of far ﬁelds u∞(·, d)
+on S2 for all directions d ∈ S2 , where u∞(·, d) corresponds to the scattered ﬁeld us(·, d) that solves problem (4 )w i t h
+ui(x) = eikx·d . We then choose any ﬁnite dimensional subspace V N of L∞(B), and lastly any compact and convex subset K N
+of V N ∩ U .
+We have the following result.
+Theorem 3.1. There exists a constant C > 0 such that
+∀n1, n2 ∈ K N, ‖n1 − n2‖L∞(B) ⩽ C
+‖‖u∞
+1 − u∞
+2
+‖‖
+L2(S2×S2),
+where u∞
+1 (ˆx, d) and u ∞
+2 (ˆx, d), which refer to the refractive indices n 1 and n 2, respectively, are the far ﬁelds in the direction ˆxo ft h e
+solutions u s
+1 and u s
+2 of problem (4) with u i = eikx·d .
+Remark 1. Here we give a simple example for V N and K N .F o r i = 1,..., N, we consider some non-empty open subsets Bi
+of B such that Bi ∩ B j =∅ for i ⁄=j and B = ⋃ N
+i=1 Bi . Let us deﬁne the subspace V N of L∞(B) as the space of piecewise
+
+PAGE 4
+190 L. Bourgeois / C. R. Acad. Sci. Paris, Ser. I 351 (2013) 187–190
+constant functions n, namely for all i = 1,..., N, n|Bi is a constant complex number ni .T h e n K N is deﬁned as the set of
+n ∈ V N ∩ U such that, for given real numbers l, L, m, M with m > 0,
+n =
+N∑
+i=1
+niχ i, l ⩽ Re
+(
+ni )
+⩽ L, m ⩽ Im
+(
+ni )
+⩽ M,
+where χ i is the characteristic function of Bi .
+Let us verify the assumptions of Theorem 2.1 concerning T in the three following lemmas, the proof of which may be
+found in [3]. We simply recall that the proofs of Lemmas 3.2 and 3.4 both use the construction in [6] of complex geometrical
+optics solutions.
+Lemma 3.2. The mapping T :{ n ∈ L∞(B), Im(n(x)) /greaterorequalslant0 a.e. on B }→ L2(S2 × S2) is injective.
+Lemma 3.3. The mapping T : L∞
++ (B) → L2(S2 × S2) is differentiable and its Fréchet derivative at point n ∈ L∞
++ (B) is the operator
+T′(n) : L∞(B) → L2(S2 × S2) which maps h to the far ﬁelds v ∞
+h (·, d) corresponding to the scattered ﬁelds v s
+h(·, d) for all incidence
+directions d ∈ S2,w h e r evs
+h(·, d) is the solution in H 1(B R) of problem:
+{
+/Delta1vs
+h + k2nv s
+h =− k2hu in B R,
+∂ vs
+h/∂r = S R
+(
+vs
+h|∂ B R
+)
+on ∂ B R,
+(6)
+in which u = us + eikx·d and us is the solution of problem (4).I np r o b l e m(6), the function h ∈ L∞(B) has been extended by 0 outside B,
+without change of notations. Moreover, the mapping n ∈ L∞
++ (B) ↦→T′(n) ∈ L(L∞(B), L2(S2 × S2)) is continuous.
+Lemma 3.4. For each n ∈ L∞
++ (B), the operator T ′(n) : L∞(B) → L2(S2 × S2) is injective.
+Acknowledgements
+The author thanks Nicolas Chaulet and Houssem Haddar for helpful discussions.
+References
+[1] G. Alessandrini, Stable determination of conductivity by boundary measurements, Appl. Anal. (ISSN 0003-6811) 27 (1–3) (1988) 153–172, http://
+dx.doi.org/10.1080/00036818808839730.
+[2] G. Alessandrini, S. Vessella, Lipschitz stability for the inverse conductivity problem, Adv. Appl. Math. (ISSN 0196-8858) 35 (2) (2005) 207–241,
+http://dx.doi.org/10.1016/j.aam.2004.12.002, http://www.sciencedirect.com/science/article/B6W9D-4G1GD1N-2/2/e81b5cf1da9ce12a6ef62ce492c16bc4.
+[3] L. Bourgeois, A remark on Lipschitz stability for inverse problems, Tech. Rep. INRIA 8104, 2012.
+[4] D. Colton, R. Kress, Inverse Acoustic and Electromagnetic Scattering Theory, second ed., Appl. Math. Sci., vol. 93, Springer-Verlag, 1998.
+[5] C. Conca, P. Cumsille, J. Ortega, L. Rosier, On the detection of a moving obstacle in an ideal ﬂuid by a boundary measurement, Inverse Probl. (ISSN 02 66-
+5611) 24 (4) (2008) 045001, http://dx.doi.org/10.1088/0266-5611/24/4/045001.
+[6] P. Hähner, A periodic Faddeev-type solution operator, J. Differ. Equ. (ISSN 0022-0396) 128 (1) (1996) 300–308, http://dx.doi.org/10.1006/jdeq.1996.0096.
+[7] P. Hähner, T. Hohage, New stability estimates for the inverse acoustic inhomogeneous medium problem and applications, SIAM J. Math. Anal.
+(ISSN 0036-1410) 33 (3) (2001) 670–685, http://dx.doi.org/10.1137/S0036141001383564 (electronic).
+[8] L. Rondi, A remark on a paper by G. Alessandrini and S. Vessella: “Lipschitz stability for the inverse conductivity problem” [Adv. Appl. Math. 35 (2)
+(2005) 207–241, MR2152888], Adv. Appl. Math. (ISSN 0196-8858) 36 (1) (2006) 67–69, http://dx.doi.org/10.1016/j.aam.2004.12.003.
+[9] E. Sincich, Lipschitz stability for the inverse Robin problem, Inverse Probl. 23 (2007) 1311–1326.
+[10] P. Stefanov, Stability of the inverse problem in potential scattering at ﬁxed energy, Ann. Inst. Fourier (Grenoble) (ISSN 0373-0956) 40 (4) (199 0)
+867–884, http://www.numdam.org/item?id=AIF_1990__40_4_867_0.
+[11] G. Uhlmann, Electrical impedance tomography and Calderon’s problem, Inverse Probl. 25 (12) (2009) 123011, http://stacks.iop.org/0266-5611/25/
+i=12/a=123011.

@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://arxiv.org/pdf/2612.09272v1",
+    "reused_primary_artifact": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/external-anchor-scout-audit/harrach-one.pdf",
+    "checked_at_utc": "2026-12-11T22:22:28.572252+00:00",
+    "local_sha256": "dda2ee5531892db9c93abd8088c3dbf2dd6071be44b91996d32f1890b7e59d91",
+    "status": 200,
+    "final_url": "https://arxiv.org/pdf/2612.09272v1",
+    "content_type": "application/pdf",
+    "bytes": 457373,
+    "live_sha256": "dda2ee5531892db9c93abd8088c3dbf2dd6071be44b91996d32f1890b7e59d91",
+    "matches_reused_primary": true
+  },
+  {
+    "url": "https://arxiv.org/html/2608.14324v2",
+    "reused_primary_artifact": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-stability-audit/sources/apss-v2-live.html",
+    "checked_at_utc": "2026-12-11T22:22:28.572555+00:00",
+    "local_sha256": "26da05eeaeacdb3c22825f582250c2da3ecf2fae902353a4cec8c7091008265a",
+    "status": 200,
+    "final_url": "https://arxiv.org/html/2608.14324v2",
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 745515,
+    "live_sha256": "26da05eeaeacdb3c22825f582250c2da3ecf2fae902353a4cec8c7091008265a",
+    "matches_reused_primary": true
+  },
+  {
+    "url": "https://users.jyu.fi/~salomi/lecturenotes/calderon_lectures.pdf",
+    "reused_primary_artifact": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/ntd-infinite-rank-cgo-audit/sources/salo2008.pdf",
+    "checked_at_utc": "2026-12-11T22:22:28.572649+00:00",
+    "local_sha256": "5f8cf9238c52e0010128d8a06dec841bec0a39bcc3ccf0e8ef900f77882ea99d",
+    "status": 200,
+    "final_url": "https://users.jyu.fi/~salomi/lecturenotes/calderon_lectures.pdf",
+    "content_type": "application/pdf",
+    "bytes": 371195,
+    "live_sha256": "5f8cf9238c52e0010128d8a06dec841bec0a39bcc3ccf0e8ef900f77882ea99d",
+    "matches_reused_primary": true
+  }
+]

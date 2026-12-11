@@ -1,0 +1,15 @@
+Attribution update from the independent source audit
+
+Bastian Harrach, Identifying piecewise polynomial conductivities with a
+single boundary measurement, arXiv:2612.09272v1, 6 December 2026, gives
+the finite-dimensional incidence criterion in Lemma 1, infinite rank
+for distinct piecewise polynomial conductivities in Lemma 3, and the
+uniform single-current conclusion in Theorem 1 and Corollary 1.
+The incidence argument used in this bundle is credited to that work.
+Its local Neumann access and piecewise polynomial model are part of
+the published result. Our candidate smooth full-boundary route uses
+an independent simultaneous CGO matrix to certify rank and the
+linearized rank needed in an immersed finite-dimensional model.
+Any stated novelty must be scoped and await the two PDE audits.
+The primary PDF and exact excerpts are in the sibling
+external-anchor-scout-audit/ evidence.

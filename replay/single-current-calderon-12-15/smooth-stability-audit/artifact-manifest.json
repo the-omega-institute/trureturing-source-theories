@@ -1,0 +1,96 @@
+{
+  "created_at_utc": "2026-12-11T22:29:07.328127+00:00",
+  "artifacts": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/audit.json",
+      "bytes": 9980,
+      "sha256": "4089842772ff4a2c3bf73acd20b49250214558d0a4a7f2600135e13ba1bcb095"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/audit.txt",
+      "bytes": 26464,
+      "sha256": "4a67d4c0310be2b1c557228b128d09f6e432a711f511a5c39e57e8580e0b3da0"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/input-manifest.json",
+      "bytes": 4157,
+      "sha256": "53785a9d67f35389f68b68a9f660af596661bfb73f0ddea461442a69f054b7d9"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/inputs/CALDERON_NONLINEAR_ROTATIONAL_INSTABILITY.txt",
+      "bytes": 40411,
+      "sha256": "254f897fa94dd6aacca2ae4790ef34277f1811f93db75f0bcceeed0cf33bdc4d"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/inputs/SCALAR_EUCLIDEAN_NEUMANN_FINITE_DATA_ALIAS.txt",
+      "bytes": 62706,
+      "sha256": "a420150bc6a2a0fa9e4682904e16eda61e9ba8a49d1f141e08a53e0fb8460cc1"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/inputs/incidence-proof.txt",
+      "bytes": 19778,
+      "sha256": "ae1a4316b695b546f151c5998dcee58b73441b3ff818622af2d7dbe56d9d08a8"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/inputs/literature-update.txt",
+      "bytes": 889,
+      "sha256": "8ddf37d139f4c99d828763f9e7086d6bc159549bafbe4cd611cfc9528852574d"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/inputs/proof.txt",
+      "bytes": 6169,
+      "sha256": "8490303c0d9c75bec13392c9e20b72722151c1a50da7374e75c92a59be1163e5"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/inputs/single-current-stability.txt",
+      "bytes": 5256,
+      "sha256": "ca7ec35e02ab76345d72103dee9b6e93d89f171bacc32a4253ae63ff9c212c6c"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/inputs/smooth-boundary-supplement.txt",
+      "bytes": 3111,
+      "sha256": "e4483c1a6f03b34c45cf960979369ed60292d3ddb3e493efe23841275a43f3eb"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/inputs/smooth-stability-supplement.txt",
+      "bytes": 2947,
+      "sha256": "7d887ca8edc4269648ad8a35a31a8432e270bb656ecf2f1e678d643f72fb6220"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/primary-retrieval.json",
+      "bytes": 2031,
+      "sha256": "9362e21bec29424b45193c7237a6ab9a803d03e2eeb86dde055f0bb6cacb5e7d"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/source-manifest.json",
+      "bytes": 5124,
+      "sha256": "dcce46adf94ef2636a3788f75fbd1663cd24054a4c11f2b0dbeb3aeb0b54eb9e"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/sources/harrach-v1-pdf-text.txt",
+      "bytes": 22570,
+      "sha256": "8a6410ae8202523dbbeaf26c5ebc6bfb062038413296d8565278d4b38c949a7b"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/sources/rechecked-primary-excerpts.txt",
+      "bytes": 27730,
+      "sha256": "5937f3b814e8e1e5750fb3c17d2c7abc5580f5fcb51effc17f2f8b2ac0dd35d6"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/verification.json",
+      "bytes": 414,
+      "sha256": "e7acdd88eaadd974151bb6a7f620ba3d2a6642151bee46388bfee43507fc11e7"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/verify-identities.py",
+      "bytes": 1650,
+      "sha256": "19624cf98db9961e1ab39e9e88ac6d54f727297d530e528b041c76ed44e84ec7"
+    }
+  ],
+  "inputs_unchanged": true,
+  "runner_publication": {
+    "method": "result.json.tmp then atomic rename; completion.sentinel.tmp then atomic rename",
+    "result": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/rh-continuation-dec12-smooth-single-current-stability-audit-01a1da1d/attempt-1/result.json",
+    "completion": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/rh-continuation-dec12-smooth-single-current-stability-audit-01a1da1d/attempt-1/completion.sentinel"
+  }
+}

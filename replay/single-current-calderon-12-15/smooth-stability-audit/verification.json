@@ -1,0 +1,10 @@
+{
+  "liouville_conjugation_residual_zero": true,
+  "potential_derivative_residual_zero": true,
+  "flux_product_derivative": "A*Bn + An*B",
+  "flux_product_derivative_matches": true,
+  "first_phase_exactly_null": true,
+  "second_phase_exactly_null": true,
+  "phase_sum_matches": true,
+  "scope": "Exact algebra checks only; the analytic PDE, compactness, rank, incidence and probability proofs are in audit.txt."
+}

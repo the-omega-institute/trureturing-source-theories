@@ -1,0 +1,93 @@
+Single-current Lipschitz stability for compact smooth fixed-collar models
+
+This is a candidate transfer of the paired-CGO argument in proof.txt
+to the stability direction of APSS arXiv:2608.14324v2, §1.5. It uses
+the exact physical one-current whole-voltage map. Keep a bounded
+connected smooth domain of dimension n>=3 and a common smooth positive
+conductivity collar. Let O be open in R^d and let p->sigma_p be C²
+as a map into C² of the closed domain, injective, and with injective
+differential at every parameter. Every sigma_p is positive and agrees
+with the common conductivity on a fixed collar. Let K be any compact
+subset of O and H the real Hilbert space of mean-zero L² boundary
+currents and mean-zero whole voltages. A nondegenerate Gaussian on H
+has one conull set of samples f for which there exists c_f>0 such that
+    ||NtD_(sigma_p) f-NtD_(sigma_q) f||_H >= c_f |p-q|
+for every p,q in K. For each xi>0 there is a deterministic c_xi>0
+for which the same inequality with c_xi holds with probability >=1-xi
+(when xi<1). This is a probability-quantile existence statement.
+It does not specify a constructive constant or reconstruction algorithm.
+
+1. Infinite rank at every nonzero linearized physical direction
+
+Write a=sqrt(sigma) and q=Delta a/a. For a conductivity tangent h,
+write b=h/(2a). The collar implies b=0 there, hence the full
+Dirichlet boundary transform and boundary flux factors are constant
+along this perturbation. The corresponding potential derivative is
+    r=a^(-1)(Delta-q)b.
+It is bounded. If r=0, b solves the homogeneous zero-energy
+Schrodinger equation with zero Dirichlet boundary values, hence b=0
+by the actual conductivity conjugation. Thus r!=0 when h!=0.
+
+For two solutions u,v of the same physical background Schrodinger
+equation with arbitrary Dirichlet data, the derivative of the
+Schrodinger boundary map at q in direction r has the bilinear value
+    <D Lambda_q[r] u|boundary, v|boundary> = ∫_Omega r u v.
+This follows by differentiating Alessandrini's identity, using the
+continuous dependence of the solutions at the invertible background.
+If this derivative had finite rank k, use exactly the two lists of
+null CGO phases of proof.txt with both solution families for q.
+The limiting matrices of rank at most k are
+    [∫_Omega r(x) exp(i (S_i+T_j) c.x) dx].
+The exact translations argument already given forces Fourier r=0,
+a contradiction. Therefore the derivative has infinite rank.
+Multiplication by the fixed collar boundary weights, derivative
+of the inverse boundary map on its mean-zero / quotient spaces,
+and restriction to dense H preserve infinite rank. Explicitly
+D NtD_sigma[h] = -NtD_sigma (D DtN_sigma[h]) NtD_sigma.
+The derivative exists in the bounded H-operator norm by the usual
+variational coercive inverse, also supplied by APSS Proposition 5.1.
+Thus for every p and every unit v∈R^d, D_p NtD_(sigma_p)[v]
+has infinite rank because h=D_p sigma_p[v]!=0.
+
+2. Common generic injectivity of the directional derivative
+
+The tangent parameter set O×S^(d-1) has dimension 2d-1 and a countable
+C¹ atlas, including the two disconnected unit directions at d=1.
+The operator-valued map (p,v)->D_p NtD_(sigma_p)[v] is C¹ by the
+model's C² regularity and analytic variational dependence.
+The Gaussian incidence lemma in external-anchor-scout/proof.txt §5
+applies directly to this map: because each operator has rank >=2d,
+the incidence zero set after conditioning on the covariance tail
+projects to a null subset in the first finitely many coordinates.
+This yields one conull set of f such that the derivative of
+p↦NtD_(sigma_p)f is injective for every p in O. The secant argument
+there also yields a common conull set for injectivity of that map
+on all O, using rank >=2d+1 from proof.txt and chart pairs.
+Intersect the two conull sets.
+
+3. From local full-rank measurements to a uniform inverse bound
+
+For such a fixed f put F(p)=NtD_(sigma_p) f. On K×S^(d-1),
+continuity and injectivity of the differential imply
+    m_f=min ||DF(p)v||_H >0,
+when K is nonempty and d>=1. Uniform continuity of DF on a compact
+neighborhood of K in O gives rho_f>0 so that whenever p,q belong
+to K and 0<|p-q|<=rho_f, the straight interval lies in O and
+    ||F(q)-F(p)-DF(p)(q-p)||_H <= (m_f/2)|q-p|.
+Thus the desired ratio is >=m_f/2 for these pairs. On the compact
+set of pairs at distance >=rho_f, continuity and injectivity give
+a strictly positive lower bound on the same ratio. The trivial
+zero-diameter case has any positive constant. Taking the minimum
+proves existence of c_f on K. If needed to bound conductivity in
+L∞, the map p↦sigma_p has a finite uniform Lipschitz constant on K
+by the same near-pair segment argument and boundedness on far pairs.
+
+For a deterministic quantile define c(f) as the infimum of the
+nonnegative continuous-in-f quotients over all p!=q in K.
+A countable dense subset of K×K off the diagonal gives the same
+infimum by continuity in the parameters. Thus c(f) is measurable
+and positive almost surely. The events c(f)>=1/m increase to full
+measure as m grows, so choose m with probability at least 1-xi.
+This is a fixed probability level and one physical current; no
+finite voltage dimensionality or adaptive further currents enter
+the statement.

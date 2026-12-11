@@ -1,0 +1,5 @@
+**Theorem 13.1 (Matching boundary traces; smooth collar-free extension).** Let $\Omega\subset\mathbb R^n$ be bounded, connected, with $C^\infty$ boundary, $n\ge3$, and use the full boundary. Distinct real scalar uniformly positive conductivities have infinite-rank physical NtD difference in each of these separately justified classes:
+
+- $\sigma,\tau\in W^{2,\infty}(\Omega)$, with $W^{2,\infty}$ extensions to a neighborhood of $\overline\Omega$, and matching boundary values and outward normal derivatives. Positive $C^2(\overline\Omega)$ conductivities agreeing on a full boundary collar are included.
+- $\sigma,\tau\in C^\infty(\overline\Omega)$, with no boundary agreement assumed.
+

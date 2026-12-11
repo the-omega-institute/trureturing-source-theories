@@ -1,0 +1,6 @@
+## 12. One physical current and finite angular aliases on the same annulus
+
+This supplement addresses the one-current and stability questions in Alberti–Poletti–Sanna–Santacesaria (APSS), [arXiv:2608.14324v2, §1.5](https://arxiv.org/html/2608.14324v2#S1.SS5), in the classes stated below. It appends to Theory `d340c9075fd104beb6d5715450a3c86f501b9bb0`; earlier statements retain their original scope. Theorem 10.1 is a manuscript dependency, not a kernel-verified premise. The original proofs, three separate audits, primary-source excerpts and exact lineage are in the [evidence manifest](../../../replay/single-current-calderon-12-15/manifest.json). The incidence criterion is credited to Harrach; no priority guarantee is made.
+
+Throughout, $H=L^2_0(\partial\Omega,dS;\mathbb R)$ uses physical surface measure. The actual conductivity NtD operator $N_\sigma:H\to H$ sends a compatible current $f$ to the whole boundary voltage of $\operatorname{div}(\sigma\nabla u)=0$, $\sigma\partial_\nu u=f$, with $\int_{\partial\Omega}u\,dS=0$. There is one global compatibility condition and one global additive gauge, also when the boundary is disconnected. APSS §3.1, equation (10), uses this observable. Its Theorem 3.2 instead samples at least $2d+1$ independent scalar current/test pairs; those are a different experiment.
+

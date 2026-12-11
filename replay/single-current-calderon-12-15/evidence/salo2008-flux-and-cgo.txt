@@ -1,0 +1,72 @@
+ORIGINAL LINES 808-845
+the case q =−λ where λ >0 is an eigenvalue of the Laplacian in Ω
+(then there exists a nonzero u∈ H1(Ω) with −∆u = λu in Ω and
+u|∂Ω = 0). However, for potentials q coming from conductivities, the
+Dirichlet problem is always well-posed, and there is a relation between
+the DN maps Λγ and Λq.
+Lemma 3.5. If γ∈ C2(Ω) and q = ∆√γ/√γ, then the Dirichlet
+problem (3.2) is well-posed and
+Λqf =γ−1/2Λγ(γ−1/2f) + 1
+2γ−1∂γ
+∂νf
+⏐⏐⏐
+∂Ω
+, f ∈H1/2(Ω).
+Proof. Fix f ∈ H1/2(∂Ω). We need to show that there is u in
+H1(Ω) which solves (3.2). Motivated by Lemma 3.3, we take v be the
+solution of ∇· γ∇v = 0 in Ω with v|∂Ω = γ−1/2f. Then u = γ1/2v
+is a function in H1(Ω) which solves (−∆ + q)u = 0 with the right
+boundary values. The same argument with f = 0 shows that the
+solution is unique. Further, since γ∈C2(Ω), we have the estimate
+‖u‖H1(Ω)≤C‖v‖H1(Ω)≤C′‖γ−1/2f‖H1/2(∂Ω)≤C′′‖f‖H1/2(∂Ω).
+If u solves (3.2), then v = γ−1/2u solves the conductivity equation
+and
+Λγ(γ−1/2f) =γ∂v
+∂ν =γ1/2∂u
+∂ν− 1
+2γ−1/2∂γ
+∂νf.
+
+[PDF PAGE 23]
+3.1. REDUCTION TO SCHR ¨ODINGER EQUATION 19
+Since Λqf =∂u/∂ν , we obtain the relation between Λ γ and Λq. □
+We may now show that uniqueness in the inverse conductivity prob-
+lem can be deduced from the corresponding result for the Schr¨ odinger
+equation.
+Proof that Theorem 3.2 implies Theorem 3.1. Letγ1,γ 2 be
+positive functions in C2(Ω), and assume that Λ γ1 = Λ γ2. If qj =
+∆√γj/√γj, then qj∈L∞(Ω) and by Theorem 3.5 the Dirichlet prob-
+lems for −∆ +qj are well posed. Also, the boundary reconstruction
+
+ORIGINAL LINES 1124-1153
+3.2.3. Construction of CGO solutions. It is now easy to give
+the main result on the existence of CGO solutions. Note that the
+constant functiona≡ 1 always satisﬁesζ·∇a = 0, so as a special case
+one obtains the solutions u =eiζ·x(1 +r) in (3.4).
+Theorem 3.9. Let q∈ L∞(Ω). There is a constant C0 depending
+only on Ω and n, such that for any ζ∈ Cn satisfying ζ·ζ = 0 and
+|ζ|≥ max(C0‖q‖L∞(Ω), 1), and for any function a∈H2(Ω) satisfying
+ζ·∇a = 0 in Ω,
+the equation (−∆ +q)u = 0 in Ω has a solution
+(3.13) u(x) =eiζ·x(a +r),
+wherer∈H1(Ω) satisﬁes
+‖r‖L2(Ω)≤ C0
+|ζ|‖(−∆ +q)a‖L2(Ω),
+‖∇r‖L2(Ω)≤C0‖(−∆ +q)a‖L2(Ω).
+Proof. The function (3.13) is a solution of (−∆ +q)u = 0 iﬀ
+(3.14) e−iζ·x(−∆ +q)eiζ·x(a +r) = 0.
+As in the beginning of this section, we conjugate the exponentials into
+the derivatives and rewrite (3.5) as
+(D2 + 2ζ·D +q)(a +r) = 0.
+Since ζ·Da = 0, this implies the following equation for r:
+(D2 + 2ζ·D +q)r =−(D2 +q)a.
+Theorem 3.8 guarantees the existence of a solutionr satisfying the norm
+estimates above. Then (3.13) is the required solution to (−∆+q)u = 0
+in Ω. □
+
+[PDF PAGE 30]
+26 3. UNIQUENESS
+3.3. Uniqueness proof
+In this section we prove the Sylvester-Uhlmann uniqueness results.
+As shown in Section 3.1, uniqueness in the inverse conductivity problem
+

@@ -1,0 +1,54 @@
+ORIGINAL LINES 1222-1273
+Ω⊂ Rn represents the body which is imaged (in practicen = 3). We assume
+that Ω⊂ Rn is a bounded open set withC∞ boundary, and thatγ∈C∞(Ω)
+is positive.
+Under the assumption of no sources or sinks of current in Ω, a voltage
+potential f at the boundary ∂Ω induces a voltage potential u in Ω, which
+solves the Dirichlet problem for the conductivity equation,
+(5.1)
+{∇· γ∇u = 0 in Ω ,
+u =f on ∂Ω.
+Since γ∈ C∞(Ω) is positive, the equation is uniformly elliptic, and there
+is a unique solution u∈C∞(Ω) for any boundary value f∈C∞(∂Ω). One
+can deﬁne the Dirichlet-to-Neumann map (DN map) as
+Λγ :C∞(∂Ω)→C∞(∂Ω), f ↦→γ∂νu|∂Ω.
+Hereν is the outer unit normal to ∂Ω and ∂νu|∂Ω =∇u·ν|∂Ω is the normal
+derivative ofu. Physically, Λγf is the current ﬂowing through the boundary.
+The Calder´ on problem (also called the inverse conductivity problem) is
+to determine the conductivity function γ from the knowledge of the map
+Λγ. That is, if the measured current Λγf is known for all boundary voltages
+f∈C∞(∂Ω), one would like to determine the conductivity γ.
+We will prove the following theorem.
+Theorem 5.1 (Boundary determination). Let γ1,γ 2∈ C∞(Ω) be positive.
+If
+Λγ1 = Λγ2,
+then the Taylor series of γ1 and γ2 coincide at any point of ∂Ω.
+This result was proved in [ KV84KV84], and it in particular implies that any
+real-analytic conductivity is uniquely determined by the DN map. The
+argument extends to piecewise real-analytic conductivities. A diﬀerent proof
+was given in [SU88SU88], based on two facts:
+
+[PDF PAGE 24]
+24 MIKKO SALO
+1. The DN map Λ γ is an elliptic ΨDO of order 1 on ∂Ω.
+2. The Taylor series of γ at a boundary point can be read oﬀ from the
+symbol of Λγ computed in suitable coordinates. The symbol of Λ γ
+can be computed by testing against highly oscillatory boundary data
+(compare with (1.81.8)).
+Remark 5.2. The above argument is based on studying the singularities of
+the integral kernel of the DN map, and it only determines the Taylor series
+of the conductivity at the boundary. The values of the conductivity in the
+interior are encoded in the C∞ part of the kernel, and diﬀerent methods
+(based on complex geometrical optics solutions ) are required for interior
+determination.
+Let us start with a simple example:
+Example 5.3 (DN map in half space is a ΨDO) . Let Ω = Rn
++ ={xn> 0},
+so∂Ω = Rn−1 ={xn = 0}. We wish to compute the DN map for the Laplace
+equation (i.e. γ≡ 1) in Ω. Consider
+{ ∆u = 0 in Rn
++,
+u =f on{xn = 0}.
+Writingx = (x′,xn) and taking Fourier transforms in x′ gives
+{ (∂2
+

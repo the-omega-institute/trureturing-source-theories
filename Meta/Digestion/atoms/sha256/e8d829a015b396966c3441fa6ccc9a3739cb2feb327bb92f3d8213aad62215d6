@@ -1,0 +1,26 @@
+**Theorem 12.1 (Uniform radial identification by one current).** Fix $0<A<B$ and the physical annulus $\Omega=\{x\in\mathbb R^3:A<|x|<B\}$. Both boundary spheres are accessible. There is an explicit Borel set $E\subset H$ such that every nondegenerate Borel Gaussian probability $\gamma$ on $H$ satisfies $\gamma(E)=1$, and every $f\in E$ separates every pair of positive radial Lipschitz conductivities on this annulus:
+
+$$
+N_{k_1}f=N_{k_2}f\quad\Longleftrightarrow\quad N_{k_1}=N_{k_2}\quad\Longleftrightarrow\quad k_1=k_2.
+$$
+
+Proof. Choose real spherical harmonics $Y_{\ell m}$ orthonormal in $d\omega$. The physical boundary basis is $Y_{\ell m}/A$ on the inner sphere and $Y_{\ell m}/B$ on the outer sphere. For $\ell\ge1$, a coefficient vector $(a,b)$ produces $v(r)Y_{\ell m}$, with
+
+$$
+(r^2kv')'-\ell(\ell+1)kv=0,\qquad -k(A)v'(A)=a/A,\qquad k(B)v'(B)=b/B.
+$$
+
+The coercive radial form $\int_A^B k[r^2v'w'+\ell(\ell+1)vw]$ gives a symmetric positive matrix $T_\ell(k):(a,b)\mapsto(Av(A),Bv(B))$, independent of $m$. In degree zero, compatibility and the voltage gauge both select the line through $q=(B,-A)/\sqrt{A^2+B^2}$. Thus, by harmonic completeness and boundedness,
+
+$$
+N_k=t_0(k)\oplus\bigoplus_{\ell\ge1}(T_\ell(k)\otimes I_{2\ell+1}).
+$$
+
+Write the current as $c_0q$ in degree zero and a $2\times(2\ell+1)$ coefficient matrix $F_\ell$ in degree $\ell$. Its observed voltage gives $u_0=t_0c_0$ and $U_\ell=T_\ell F_\ell$. Define $E$ by $c_0\ne0$ and $\operatorname{rank}F_\ell=2$ for every $\ell\ge1$. Then
+
+$$
+t_0=u_0/c_0,\qquad T_\ell=U_\ell F_\ell^\top(F_\ell F_\ell^\top)^{-1}.
+$$
+
+Every finite surjective coordinate projection of a nondegenerate Gaussian has a density. The scalar zero condition and each $2\times2$ determinant zero condition are null; a countable union over degrees is null. No independence between physical harmonic coordinates is required. This fixes $E$ before any conductivity is chosen. Equality of all recovered blocks gives full NtD equality, which extends from dense $L^2_0$ currents to $H^{-1/2}_0\to H^{1/2}/\mathbb R$. Inverting on these Sobolev spaces gives full DtN equality. Caro–Rogers, [arXiv:1411.8001v2, Theorem 1, p.2](https://arxiv.org/pdf/1411.8001v2), then identifies the positive Lipschitz conductivities on this bounded Lipschitz domain in dimension three. No collar assumption is needed. This is exact identification; the inverses of $F_\ell$ need not have uniform bounds. An explicit smooth admissible current has $c_0=1$, entries $(F_\ell)_{11}=(F_\ell)_{22}=2^{-\ell^2}$ and all other entries zero.
+

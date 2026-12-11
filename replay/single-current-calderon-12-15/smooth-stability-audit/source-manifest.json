@@ -1,0 +1,87 @@
+{
+  "reused_sources": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/external-anchor-scout-audit/harrach-one.pdf",
+      "bytes": 457373,
+      "sha256": "dda2ee5531892db9c93abd8088c3dbf2dd6071be44b91996d32f1890b7e59d91",
+      "reuse": "read-only; original evidence not copied or modified",
+      "primary_url": "https://arxiv.org/pdf/2612.09272v1"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/ntd-infinite-rank-cgo-audit/audit.txt",
+      "bytes": 32971,
+      "sha256": "b6c03042a173842bcdf492809e872540ccd6631accffd91a144c7b8c36474d17",
+      "reuse": "read-only; original evidence not copied or modified",
+      "kind": "comparison audit, not a substitute for independent proof"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/ntd-infinite-rank-cgo-audit/audit.json",
+      "bytes": 8278,
+      "sha256": "214ba8df9198336a66505c7076b9613e25726f88e42ac813fcddab3508f2f587",
+      "reuse": "read-only; original evidence not copied or modified",
+      "kind": "comparison audit, not a substitute for independent proof"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-stability-audit/audit.txt",
+      "bytes": 26266,
+      "sha256": "c7cb7e7998b0cb23ee4c15e1613f93e14a05582dc7ea0b138df8cce9c67b1629",
+      "reuse": "read-only; original evidence not copied or modified",
+      "kind": "comparison audit, not a substitute for independent proof"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/ntd-infinite-rank-cgo-audit/sources/salo2008.pdf",
+      "bytes": 371195,
+      "sha256": "5f8cf9238c52e0010128d8a06dec841bec0a39bcc3ccf0e8ef900f77882ea99d",
+      "reuse": "read-only; original evidence not copied or modified",
+      "primary_url": "https://users.jyu.fi/~salomi/lecturenotes/calderon_lectures.pdf"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/ntd-infinite-rank-cgo-audit/sources/salo2019.pdf",
+      "bytes": 432108,
+      "sha256": "65c7d2b1ee50f8c1844ac37084999d83158361bd67d1b176be2380ebd64ee2db",
+      "reuse": "read-only; original evidence not copied or modified",
+      "primary_url": "https://users.jyu.fi/~salomi/lecturenotes/MA_IP_lectures_v3.pdf"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-stability-audit/sources/apss-v2-live.html",
+      "bytes": 745515,
+      "sha256": "26da05eeaeacdb3c22825f582250c2da3ecf2fae902353a4cec8c7091008265a",
+      "reuse": "read-only; original evidence not copied or modified",
+      "primary_url": "https://arxiv.org/html/2608.14324v2"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-stability-audit/sources/bourgeois-2013.pdf",
+      "bytes": 148699,
+      "sha256": "bc0aca9290ed0969586ee433515f00b15c5ad6aee6c3a46acf5cd12212cd37d4",
+      "reuse": "read-only; original evidence not copied or modified",
+      "primary_url": "https://comptes-rendus.academie-sciences.fr/mathematique/item/10.1016/j.crma.2013.04.004.pdf"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-stability-audit/sources/aas-manifold-v2.html",
+      "bytes": 2107841,
+      "sha256": "5f5171850e620ab16e2d6b64eda3b6e1adfdba7c07128bc4048b29f85fe17f07",
+      "reuse": "read-only; original evidence not copied or modified",
+      "primary_url": "https://arxiv.org/html/2009.00574v2"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-stability-audit/sources/hanke-v2.pdf",
+      "bytes": 307538,
+      "sha256": "b05a2fff076089a9f170997643ca76f437cbdd7963213f04e5d555ba24655985",
+      "reuse": "read-only; original evidence not copied or modified",
+      "primary_url": "https://arxiv.org/pdf/2402.04651v2"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-stability-audit/sources/carstea-v1.html",
+      "bytes": 448793,
+      "sha256": "5a18b011406f066e53d192e309a72dc417cae69d9b3f2bd1c89ec5d8ee388d77",
+      "reuse": "read-only; original evidence not copied or modified",
+      "primary_url": "https://arxiv.org/html/2605.06354v1"
+    }
+  ],
+  "own_extractions": [
+    "sources/harrach-v1-pdf-text.txt",
+    "sources/rechecked-primary-excerpts.txt"
+  ],
+  "live_checks": "primary-retrieval.json",
+  "literature_scope": "bounded comparison of identified primary sources; no priority or exhaustive absence certification"
+}

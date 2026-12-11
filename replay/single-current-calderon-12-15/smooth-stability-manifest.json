@@ -1,0 +1,56 @@
+{
+  "theory_pin": "d340c9075fd104beb6d5715450a3c86f501b9bb0",
+  "theorem": "16.1",
+  "author_input_sha256": "7d887ca8edc4269648ad8a35a31a8432e270bb656ecf2f1e678d643f72fb6220",
+  "review": "Independent APPROVE for exact C^2(O;C^2) map with values and first tangents smooth up to the entire boundary",
+  "files": {
+    "evidence/smooth-stability-supplement.txt": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/ntd-infinite-rank-cgo/smooth-stability-supplement.txt",
+      "sha256": "7d887ca8edc4269648ad8a35a31a8432e270bb656ecf2f1e678d643f72fb6220",
+      "bytes": 2947
+    },
+    "smooth-stability-audit/audit.txt": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/audit.txt",
+      "sha256": "4a67d4c0310be2b1c557228b128d09f6e432a711f511a5c39e57e8580e0b3da0",
+      "bytes": 26464
+    },
+    "smooth-stability-audit/audit.json": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/audit.json",
+      "sha256": "4089842772ff4a2c3bf73acd20b49250214558d0a4a7f2600135e13ba1bcb095",
+      "bytes": 9980
+    },
+    "smooth-stability-audit/input-manifest.json": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/input-manifest.json",
+      "sha256": "53785a9d67f35389f68b68a9f660af596661bfb73f0ddea461442a69f054b7d9",
+      "bytes": 4157
+    },
+    "smooth-stability-audit/source-manifest.json": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/source-manifest.json",
+      "sha256": "dcce46adf94ef2636a3788f75fbd1663cd24054a4c11f2b0dbeb3aeb0b54eb9e",
+      "bytes": 5124
+    },
+    "smooth-stability-audit/primary-retrieval.json": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/primary-retrieval.json",
+      "sha256": "9362e21bec29424b45193c7237a6ab9a803d03e2eeb86dde055f0bb6cacb5e7d",
+      "bytes": 2031
+    },
+    "smooth-stability-audit/verification.json": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/verification.json",
+      "sha256": "e7acdd88eaadd974151bb6a7f620ba3d2a6642151bee46388bfee43507fc11e7",
+      "bytes": 414
+    },
+    "smooth-stability-audit/verify-identities.py": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/verify-identities.py",
+      "sha256": "19624cf98db9961e1ab39e9e88ac6d54f727297d530e528b041c76ed44e84ec7",
+      "bytes": 1650
+    },
+    "smooth-stability-audit/artifact-manifest.json": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/artifact-manifest.json",
+      "sha256": "a249e4c89461b71c6bb118a0fc9df1b1b76975e7601de000d76fd8c612fad3db",
+      "bytes": 5867
+    }
+  },
+  "original_preparation_manifest_unchanged": true,
+  "earlier_prep_exclusion_of_collar_free_stability": "Historical scope of sections 12\u201315 only; superseded for the separately stated smooth class by Theorem 16.1",
+  "verification_scope": "Analytic manuscript and independent prose audit; symbolic replay supports algebra only; no Lean, kernel, frozen coverage or mathematical priority certification"
+}

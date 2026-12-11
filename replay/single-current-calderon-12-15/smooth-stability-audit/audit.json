@@ -1,0 +1,136 @@
+{
+  "verdict": "approve",
+  "stage": "review",
+  "task": "Independent mathematical review of the smooth collar-free one-current stability supplement",
+  "acceptance_authority": "Owner; this is a review recommendation only",
+  "theory_commit": "d340c9075fd104beb6d5715450a3c86f501b9bb0",
+  "input_sha256": "7d887ca8edc4269648ad8a35a31a8432e270bb656ecf2f1e678d643f72fb6220",
+  "blocking_findings": [],
+  "scope": {
+    "domain": "Bounded connected smooth Euclidean Omega, n>=3; whole boundary accessible",
+    "coefficient": "Real strictly positive scalar conductivity; values and first parameter directional derivatives smooth up to the closed domain",
+    "parameter_model": "Injective immersion sigma in C^2(O;C^2(cl Omega)), O open in R^d",
+    "boundary_agreement_assumed": false,
+    "current_space": "Real L^2_0 of the whole boundary, one global mean-zero current condition and voltage gauge",
+    "gaussian": "Any nondegenerate Borel Gaussian on this Hilbert space, arbitrary mean",
+    "result": "One conull set of currents makes the sampled physical NtD map injective and immersive on all O; on every compact K it has a positive inverse Lipschitz modulus",
+    "quantile": "For each 0<xi<1, a deterministic c_xi>0 gives the simultaneous all-pair bound on K with probability at least 1-xi; no constructive constant or rate is asserted"
+  },
+  "checks": {
+    "physical_rank_transfer": {
+      "status": "pass",
+      "detail": "Inverse derivative on H^{1/2}/R and H^{-1/2}_0, followed by dense L^2 currents and finite-dimensional range closure in H^{1/2}"
+    },
+    "boundary_principal_symbol": {
+      "status": "pass",
+      "detail": "Full Liouville derivative has two weight terms with symbol 2ab|xi|=h|xi|; JPJ has order-zero symbol h, so finite-rank compactness forces h|boundary=0"
+    },
+    "exact_liouville_derivative": {
+      "status": "pass",
+      "formula": "P=M_b Lambda_q M_a+M_a Lambda_q M_b+M_a DLambda_q[r] M_a-M_(b partial_nu a+a partial_nu b); r=a^(-1)(Delta-q)b"
+    },
+    "compact_poisson_factorization": {
+      "status": "pass",
+      "detail": "K_q^*=-partial_nu R_D is compact via H^2 interior regularity and compact H^{1/2}(boundary) inclusion; DLambda_q[r]=K_q^* M_r K_q"
+    },
+    "normal_derivative": {
+      "status": "pass",
+      "detail": "After b|boundary=0, P=M_a DLambda_q[r] M_a-M_(a partial_nu b); its bounded L^2 extension remains finite rank, forcing partial_nu b=0 and hence partial_nu h=0"
+    },
+    "cgo_rank_contradiction": {
+      "status": "pass",
+      "detail": "All-large-null-phase theorem, exact simultaneous phases, closed finite matrix rank, C_0 Fourier restriction and finite translate span imply r=0; physical zero-energy Dirichlet uniqueness then gives h=0"
+    },
+    "smooth_secants": {
+      "status": "pass",
+      "detail": "Reconstructed the imported collar-free smooth secant argument; equal boundary value and normal derivative are derived, never replaced by an assumed collar"
+    },
+    "parameter_and_spatial_regularities": {
+      "status": "pass",
+      "detail": "C^2 into C^2 gives C^1 operator dependence on tangent pairs; individual values and tangents in C-infinity(cl Omega) suffice for pointwise PDE calculus; no uniform high spatial seminorms or smooth second tangents are needed"
+    },
+    "incidence_and_compact_stability": {
+      "status": "pass",
+      "detail": "Secant and tangent dimensions 2d and 2d-1 use ranks 2d+1 and 2d, giving one model-wide conull set; near/far pair argument works for arbitrary compact K"
+    },
+    "measurable_quantiles": {
+      "status": "pass",
+      "detail": "Countable off-diagonal dense pairs make c(f) measurable and positive a.s.; probability thresholds {c>=1/m} give qualitative deterministic quantiles"
+    },
+    "exact_algebra_replay": {
+      "status": "pass",
+      "artifact": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/verification.json"
+    }
+  },
+  "sibling_audit_comparison": {
+    "ntd_infinite_rank_cgo_audit": "Agrees with its smooth collar-free secant extension. Its stronger smoothing/full-symbol proof is compatible with the supplement compactness proof, which only needs boundary value and normal derivative.",
+    "single_current_stability_audit": "Its fixed-collar tangent proof and downstream incidence, compact inverse Lipschitz, and probability quantile arguments remain valid once the new smooth collar-free tangent rank is supplied."
+  },
+  "primary_prior": [
+    {
+      "source": "Harrach, arXiv:2612.09272v1, Theorem 1, Corollary 1, Lemmas 1 and 3",
+      "comparison": "Strongest identified direct predecessor: local one-current recovery for positive piecewise polynomials, both secant and tangent infinite rank, and the general incidence criterion. Credit these mechanisms. Arbitrary smooth coefficients and directions are outside its polynomial rank hypothesis."
+    },
+    {
+      "source": "APSS, arXiv:2608.14324v2, section 1.5 and Proposition 5.1",
+      "comparison": "Exact one-current whole-voltage and high-probability stability question; this review verifies only the smooth positive n>=3 full-boundary immersed-model case."
+    },
+    {
+      "source": "Bourgeois 2013 Theorem 2.1; Alberti-Arroyo-Santacesaria arXiv:2009.00574v2 Theorem 2.2",
+      "comparison": "Existing compact stability principles from injectivity and immersion; no new abstract mechanism is claimed."
+    },
+    {
+      "source": "Hanke, arXiv:2402.04651v2, Theorems 4.2 and 5.2",
+      "comparison": "Earlier one-current stability for planar insulating polygons, and two-current finite positive-contrast recovery; rules out broad first-one-current-stability claims."
+    },
+    {
+      "source": "Carstea, arXiv:2605.06354v1, Theorems 3.1 and 4.3",
+      "comparison": "Qualitative analytic full-operator Holder stability and finite scalar determinacy; different from sampled single-current immersion."
+    },
+    {
+      "source": "Salo 2008 Lemma 3.5 and Theorem 3.9; Salo 2019 section 5",
+      "comparison": "Inspected classical Liouville, all-null-vector CGO and smooth boundary-calculus inputs. Complete original Kohn-Vogelius/Sylvester-Uhlmann boundary papers were not read in this attempt."
+    }
+  ],
+  "primary_live_checks": "Exact Harrach v1 PDF, APSS v2 HTML, and Salo 2008 PDF all freshly fetched with HTTP 200 and identical hashes to retained sibling primary evidence",
+  "nonblocking_precision_recommendations": [
+    "Write C-infinity(cl Omega) explicitly for coefficient values and first parameter tangents; smoothness only in the open interior is not the boundary-calculus hypothesis reviewed.",
+    "If expanding the supplement, include the full differentiated flux formula and K_q^* M_r K_q factorization.",
+    "Retain the full-trace versus quotient rank conventions and credit Harrach, Bourgeois/manifold results, and earlier Hanke stability."
+  ],
+  "limitations": [
+    "No lower-regularity collar-free theorem, anisotropic or dimension-two extension, or partial-boundary claim",
+    "No finite-bandwidth, finite current-support dimension, or finite whole-voltage dimension guarantee",
+    "No effective stability constants, confidence deterioration rate, reconstruction or noisy minimax theorem",
+    "No exhaustive literature absence, priority or formal proof acceptance certification"
+  ],
+  "pinned_theory_comparison": {
+    "SCALAR_EUCLIDEAN_NEUMANN_FINITE_DATA_ALIAS": "Exact pinned bytes distinguish finite degree-zero/window data from whole spatial voltage; no conflict or rank premise",
+    "CALDERON_NONLINEAR_ROTATIONAL_INSTABILITY": "Exact pinned sections 8-9 concern a fixed-input noisy local efficiency experiment, not random current-design probability quantiles"
+  },
+  "artifacts": {
+    "audit": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/audit.txt",
+    "structured_audit": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/audit.json",
+    "input_manifest": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/input-manifest.json",
+    "source_manifest": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/source-manifest.json",
+    "live_retrieval": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/primary-retrieval.json",
+    "exact_algebra": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/verification.json",
+    "artifact_manifest": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/smooth-single-current-stability-audit/artifact-manifest.json",
+    "runner_result": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/rh-continuation-dec12-smooth-single-current-stability-audit-01a1da1d/attempt-1/result.json",
+    "completion_sentinel": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/rh-continuation-dec12-smooth-single-current-stability-audit-01a1da1d/attempt-1/completion.sentinel"
+  },
+  "compliance": {
+    "builds": false,
+    "worktrees_created": false,
+    "repository_writes": false,
+    "external_posts": false,
+    "oracle_or_pro": false,
+    "delegation": false,
+    "writes_confined_to_authorized_paths": true
+  },
+  "cleanup": {
+    "worktree": "None created",
+    "temporary_payloads": "No own disposable downloads, package trees or unfinished jobs remain",
+    "retained": "Authorized audit evidence and required runner artifacts retained for owner decision"
+  }
+}

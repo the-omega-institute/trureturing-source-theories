@@ -1,0 +1,443 @@
+INDEPENDENT AUDIT — 12 December 2026
+Target: sibling external-anchor-scout/proof.txt, Theorems A, B and C.
+Verdict: COMMENT. The three mathematical statements survive this audit with
+their stated hypotheses and qualifications. B remains conditional on the
+pinned prose Theorem 10.1. There is a material literature correction: C is
+already a consequence of Harrach's 6 December 2026 preprint, whose Lemma 3
+also supplies infinite secant rank on an important nonradial class. This is
+not an originality approval or a solution of the unrestricted question.
+
+1. Sources, identity and exact external question
+
+I independently retrieved arXiv:2608.14324v2, rather than treating the scout's
+excerpts as authority. The HTML identifies v2, 7 October 2026. Its §1.5 asks
+whether the whole voltage Lambda_sigma f from one current allows recovery
+from a single generic input-response pair, and suggests extending a zero-one
+law to nonlinear parameter-to-operator maps. Theorem 3.2 uses M >= 2d+1
+INDEPENDENT samples (f_i,g_i) of gamma tensor gamma and scalar observations
+<Lambda_sigma f_i,g_i>. It does not establish recovery using one repeated
+current. Proposition 5.1 gives operator-norm analyticity into compact
+operators on real L^2_diamond(partial Omega). The scout describes these
+facts correctly. These are uniqueness questions, with no noise stability
+or finite-resolution conclusion supplied by a one-current injectivity proof.
+
+The exact Theory source was read with read-only git show in the existing
+/Users/macstudio/omega/trureturing-source-theories checkout, at commit
+6d31b66ebf679de0fd73befed7cbe80d45ced0eb, path
+docs/develop/theory/SCALAR_EUCLIDEAN_NEUMANN_FINITE_DATA_ALIAS.md.
+Its SHA-256 is
+a420150bc6a2a0fa9e4682904e16eda61e9ba8a49d1f141e08a53e0fb8460cc1.
+The statement of Theorem 10.1 is at pinned lines 284–292; the radial forms
+and source normalization follow at lines 294ff; §11 expressly limits the
+source's original profiles to degree zero. I checked the jet-only part of
+the argument actually used by B, as well as the source statement. I do not
+claim a fresh kernel verification of this manuscript or its heat-age proof.
+
+The existing main trureturing checkout has common git directory
+/Users/macstudio/omega/trureturing/.git. At the observed main revision
+89de652f6dc2fc182f4bcfdb8fae42124f14f89a, the named
+FiniteMoorePenroseInverse.comp_moorePenroseInverse_comp really states
+A composed with A^+ composed with A = A. Its source header attributes an
+upstream source port; it is an algebraic antecedent, not a formal proof of
+any of A–C. No build or formal acceptance was performed.
+
+2. Actual Neumann quotient and annulus harmonic blocks — PASS
+
+There are three spaces that must not be conflated:
+
+  Energy solutions: H^1(Omega)/R, quotienting ONE global constant.
+  Sobolev boundary realization:
+    N_k: H^(-1/2)_diamond(partial Omega) -> H^(1/2)(partial Omega)/R.
+  APSS equation (10):
+    Lambda_k: H -> H, H = L^2_diamond(partial Omega,dS),
+    using the representative with integral_partialOmega u dS = 0.
+
+The L^2 quotient by global constants is isometrically represented by H.
+The connected annulus has two boundary components, but the energy kernel
+still consists only of global constants. Neither separate zero currents
+on each sphere nor two independent additive voltage gauges is correct.
+In particular, the balanced current transferring charge between the
+spheres is a real physical degree of freedom and must be retained.
+
+For notation, APSS's H_N in equation (11) is the finite sampling span
+span{e_1,...,e_N} inside L^2_diamond; it is NOT the energy Neumann quotient.
+If H_N is being used informally for a Neumann quotient elsewhere, the
+quotient above is the one required here. The scout's H_{<=L} is a specific
+harmonic cutoff; its dimension is 2(L+1)^2 - 1. There is no assertion that
+an arbitrary APSS basis cutoff is automatically this harmonic cutoff.
+
+With harmonics normalized in d omega, the boundary vectors Y_lm/A and
+Y_lm/B have unit norm in physical dS. For degree zero a current coefficient
+vector x=(a,b) satisfies A a+B b=0, because its total current is
+sqrt(4pi)(A a+B b). A constant boundary voltage has coefficient vector
+sqrt(4pi)c(A,B), so removing the single global constant leaves exactly
+the line spanned by q=(B,-A)/sqrt(A^2+B^2). This verifies both the input
+constraint and output quotient, including the surviving degree-zero block.
+
+For l>=1, integration against spherical harmonics gives exactly
+
+  (r^2 k v')' - l(l+1)k v = 0,
+  -k(A)v'(A)=a/A,   k(B)v'(B)=b/B,
+  voltage coefficients = (A v(A), B v(B)).
+
+Equivalently, the weak load in H^1(A,B) is
+A a w(A)+B b w(B), and the form is
+integral k[r^2 v'w'+l(l+1)vw] dr. Its coercivity proves uniqueness and
+its reciprocal energy identity proves symmetry and positivity of T_l.
+The same T_l acts for every m, since the coefficients are radial. There
+is no coupling of different degrees. Density and boundedness then give
+the scout's orthogonal direct sum and U_l=T_l F_l on the actual H.
+
+Full NtD equality on H extends to the Sobolev NtD maps by density of
+L^2_diamond in H^(-1/2)_diamond and continuity. Equality in L^2 of their
+traces is equality in the Sobolev target when those traces are in that
+target. One then inverts N_k between the Sobolev quotient spaces above,
+not as a boundedly invertible compact L^2 operator. Constants are restored
+as the kernel of the full DN map. This passage is valid even though the
+boundary is disconnected. Caro–Rogers, arXiv:1411.8001v2, Theorem 1,
+PDF p.2, covers bounded Lipschitz domains in n>=3 and positive Lipschitz
+conductivities, with no simply-connected or boundary-collar hypothesis.
+It supplies exactly the full-DN uniqueness needed here.
+
+3. Theorem A: one conull set for ALL radial coefficients — PASS
+
+Let E be the scout's explicit set
+
+  c_0 != 0 and rank F_l=2 for every integer l>=1.
+
+This is a deterministic Borel set: each finite coordinate rank condition
+is open and there are countably many degrees. It does not depend on either
+conductivity, a model chart, or even a choice of Gaussian measure.
+
+For any f in E, multiplication on the right by
+F_l^T(F_l F_l^T)^(-1) recovers T_l from the observed U_l. Also t_0=u_0/c_0.
+Consequently equality of the two whole voltage traces recovers equality
+of every block, hence equality of the bounded NtD operators on H, and
+then equality of k by the preceding quotient/uniqueness argument. The
+two selected harmonic columns are parts of the same imposed current.
+They are not additional experiments.
+
+For any nondegenerate Gaussian on H, every finite surjective continuous
+coordinate map has positive definite covariance: a nonzero dual vector
+pulls back to a nonzero continuous functional and has positive variance.
+Its law therefore has a density. The coordinate c_0 is almost surely
+nonzero. For each l, the four entries of the first two columns of F_l
+have a joint density, even if all physical coordinates are correlated.
+The determinant ad-bc vanishes on a Lebesgue-null polynomial zero set.
+Its nonvanishing implies rank F_l=2. A countable union over l is null.
+
+This proves the stronger, useful formulation
+
+  There is the SAME explicitly defined E such that
+  for EVERY nondegenerate Gaussian gamma, gamma(E)=1,
+  and for EVERY f in E and EVERY radial positive Lipschitz k_1,k_2,
+  equality of their whole measured voltages implies k_1=k_2.
+
+There is no union over coefficient-dependent exceptional sets. The smooth
+deterministic example with coefficients 2^(-l^2) is valid by the polynomial
+growth of harmonic derivative norms. The instability qualification is also
+appropriate: the finite-block inverse has error bound
+||delta U_l F_l^+||_F <= ||delta U_l||_F/sigma_min(F_l), and no uniform
+infinite-block stability follows for an L^2 current.
+
+4. Theorem B: source mapping and finite-cutoff aliases — PASS CONDITIONAL
+
+Pinned Theorem 10.1 is about a two-port dynamic DEGREE-ZERO map. Its
+loads on each sphere are constant profiles of surface integral one, so
+I=(I_1,I_2) consists of integrated outward currents, and R(s)I consists
+of physical average temperatures. Its radial forms are
+
+  E=4pi integral r^2 k u'v' dr,
+  M=4pi tau integral r^2 k uv dr,
+  -4pi A^2 k(A)u'(A)=I_1,
+   4pi B^2 k(B)u'(B)=I_2.
+
+Thus R(s) comes from (a u')'=tau s a u with a=r^2 k, and
+R(s)=ee^T/(s C_*)+B_reg+O(s), e=(1,1)^T. It is not T_l, whose zero-order
+term is l(l+1)k. Substitution of s=l(l+1) in R(s) would be wrong. The
+scout does NOT make that substitution: it uses the source chart as an
+injective family and separately constrains the actual angular blocks.
+
+For a balanced zero-degree harmonic coefficient vector x in Rq, put
+D_R=diag(A,B). Direct physical integration gives
+
+  I=sqrt(4pi) D_R x,   e^T I=0.
+
+The pole annihilates I. At s=0 the finite trace B_reg I is the mass-mean
+representative of the DC solution. Transforming its two physical constants
+back to harmonic coefficients multiplies by sqrt(4pi)D_R. Removing the
+common voltage constant projects onto Rq. Hence exactly
+
+  T_0 x = 4pi P_q D_R B_reg D_R x.
+
+This confirms equation (4.1), its sign, area factors and gauge. A direct
+independent check gives
+
+  t_0(k)= [A^2 B^2/(A^2+B^2)] integral_A^B dr/(r^2 k(r)),
+
+using j=(J,-J) and j^T B_reg j=J^2/(4pi) integral dr/(r^2 k).
+Keeping all of B_reg fixed is stronger than keeping this one scalar fixed.
+
+For one positive shift s_* and multiplicity m=L+1, the source theorem's
+d is 3(L+1) and its affine chart dimension is D=3L+6. The map Xi consisting
+of R(s_*),...,R^(L)(s_*) and B_reg is a local analytic diffeomorphism.
+These are indeed the source's symmetric 2x2 matrix coordinates, with
+rho=tau k, fixed total capacity and fixed boundary collars. No scalar
+graph surrogate or unnormalized endpoint load has been substituted.
+
+On this chart G=(B_reg,T_1,...,T_L) has at most M=3L+3 coordinates.
+Each T_l depends analytically on the chart parameters: its coercive
+H^1 form has an analytic bounded inverse, and endpoint evaluation is
+bounded. At a point where DG attains its maximal rank r, a nonzero
+minor and maximality make the rank locally constant. The constant-rank
+theorem gives an embedded analytic local fiber of dimension
+D-r >= D-M=3. This also holds if r=0. The point can be chosen inside
+any sufficiently small open chart neighborhood; it is not claimed to be
+the original k_0. Xi's injectivity makes chart points and conductivities
+distinct, and forces some auxiliary jet entry to differ for distinct
+fiber points with the same B_reg.
+
+The quotient formula fixes t_0; the other G coordinates fix all actual
+angular blocks through L. Radial symmetry prevents higher-degree output
+from a degree-<=L input. Thus the WHOLE voltage, for every such input,
+is identical on the family. This validates all four parts of B, and its
+three-dimensional analytic slice is an actual embedded L^infinity model.
+The exact result remains conditional on the cited manuscript Theorem
+10.1, as the scout explicitly says; it is not a frozen Lean theorem.
+
+5. Theorem C: conditioning, incidence projection and countability — PASS
+
+The C^1 rank criterion is sufficient. Here are explicit details that also
+remove any need to rely on a merely asserted measurability of projections.
+
+Fix a pair of coefficient charts. Their unequal-coefficient parameter
+domain P is open in R^n, n=d_a+d_b<=2d, because their difference is
+continuous in L^infinity. Define the C^1 operator map
+A(p)=Lambda_sigmaa(x)-Lambda_sigmab(y). Set r=2d+1. It has rank >=r
+at every p in P by hypothesis.
+
+Let gamma have mean m and injective positive trace-class covariance Q.
+In a covariance eigenbasis e_j, with lambda_j>0, the H-valued sample is
+
+  f=m+sum_j sqrt(lambda_j) Z_j e_j,
+
+where Z_j are independent standard normals and the sum converges in H
+almost surely. The finite-dimensional case uses a finite sum. Density
+of the span of e_j and rank A(p_*)>=r give a finite N and bounded real
+output functionals ell_1,...,ell_r for which
+
+  B(p)=(ell_i(A(p)e_j))_(i<=r,j<=N)
+
+has row rank r at p_*. Approximate r independent inputs by finite basis
+sums and separate their independent images by bounded linear functionals
+to justify this selection. A nonzero minor remains nonzero on an open
+neighborhood V contained in P.
+
+Split the CENTERED sample into independent components
+h=sum_(j>N) sqrt(lambda_j)Z_j e_j and
+sum_(j<=N) z_j e_j. The first N actual coefficients z_j have covariance
+diag(lambda_1,...,lambda_N), a positive density, and are independent of h.
+For each fixed h define
+
+  Psi_h(p,z)=(ell_i(A(p)(m+h+sum_(j<=N)z_j e_j)))_(i<=r).
+
+This is C^1 on V x R^N. Its z derivative is B(p), so zero is a regular
+value. Its zero set is an embedded C^1 manifold of dimension
+n+N-r <= N-1 (or is empty). Since it is a second-countable submanifold
+of Euclidean space, countably many local charts cover it. Exhaust each
+chart domain by compact cubes. The chart map followed by projection to
+z-space is Lipschitz on each cube, so its image has N-dimensional
+Lebesgue measure zero. The countable union of those images is null.
+For this fixed h, therefore, the probability of ANY p in V with
+A(p)f=0 is zero. This is a simultaneous-pair assertion on V, not a
+pointwise assertion followed by an invalid uncountable union.
+
+For a direct Borel measurability proof, exhaust V by countably many
+compact sets K_b. Define
+
+  E_b={f in H: exists p in K_b,
+                    (ell_i(A(p)f))_(i<=r)=0}.
+
+Each E_b is closed in H: from a convergent sequence of f's choose
+corresponding p's and a convergent subsequence in K_b, then use
+continuity. Thus E_V=union_b E_b is F_sigma. Its pullback under
+(h,z)->m+h+sum z_j e_j is Borel. All its fixed-h sections are null by
+the preceding dimension argument, so Tonelli for the independent
+product law gives gamma(E_V)=0. The actual full-operator collision
+event is contained in E_V. This proves the needed conditioning/Fubini
+step with ordinary Borel events; Souslin completion is also valid but
+is unnecessary here.
+
+The neighborhoods V initially chosen at every p in P admit a COUNTABLE
+subcover by second countability/Lindelof. There are only countably many
+chart pairs. Their E_V's give a single null set containing every unequal
+coefficient collision. N, ell_i and V may vary across that countable
+cover; none is chosen in response to a random sample. Noninjective
+coefficient parametrizations cause no difficulty, since the omitted
+diagonal is equality of coefficients, not equality of parameter vectors.
+In fact the exact collision set is itself a deterministic F_sigma set
+by compact exhaustion of all pair domains, and is null for every such
+gamma. The scout's weaker quantifier is therefore valid.
+
+6. Material current-literature finding: C and a nonradial case already exist
+
+The decisive primary source found in this independent search is:
+
+  Bastian Harrach,
+  Identifying piecewise polynomial conductivities with a single boundary
+  measurement, arXiv:2612.09272v1, submitted 6 December 2026,
+  https://arxiv.org/abs/2612.09272v1
+  https://arxiv.org/pdf/2612.09272v1
+
+Both exact v1 PDF and HTML were read, not only search snippets. The arXiv
+history currently lists that v1. Theorem 1 and Corollary 1 (PDF p.3) prove
+one common current works for ALL positive piecewise polynomial
+conductivities on unknown finite polyhedral subdivisions, with no fixed
+bound on cell count or polynomial degrees. The good set is a dense
+G_delta and has probability one for every nondegenerate Gaussian on
+L^2_diamond(Sigma). The data are the actual local whole-voltage NtD
+trace from the same current; Sigma may be the full boundary. The paper
+explicitly identifies this as an answer to APSS §1.5 on that class.
+
+Lemma 1 (PDF pp.3–5) is a more general version of the rank criterion:
+for a compact Z subset R^n and an operator-norm alpha-Holder map A,
+rank A(z)>n/alpha yields an open dense set of currents for which
+min_Z ||A(z)g||>0; in a separable real Hilbert space this has full
+measure for EVERY nondegenerate Gaussian. Its proof includes the
+covariance-eigenbasis conditioning, dimension estimate and integration
+over independent complementary coordinates. The paper cites Sauer,
+Yorke and Casdagli, Embedology (1991), Remark 4.4 and Lemma 4.5, as
+an earlier finite-dimensional rank antecedent; I have not independently
+checked those cited pages and do not use them as a proof premise.
+
+C is directly a corollary of Harrach's Lemma 1: cover each unequal-pair
+open domain by countably many compact convex cubes lying inside it.
+The C^1 operator map is Lipschitz on each such cube (bounded derivative),
+so take alpha=1 and n<=2d. The scout's rank bound 2d+1 is >n. Intersect
+the resulting countably many conull sets over chart pairs and cubes.
+Thus C is a correct independent derivation of an EXISTING sufficient
+criterion, not a new rank-reduction theorem needing a novelty claim.
+
+Lemma 3 (PDF pp.5–6) states exactly that distinct positive piecewise
+polynomial conductivities have an INFINITE-RANK difference of their
+local NtD operators on L^2_diamond(Sigma). It also proves infinite
+rank of nonzero directional derivatives, but the secant statement is
+separate and is the one relevant here. The proof chooses a sign-definite
+region accessible from Sigma (Lemma 2), constructs localized potentials
+subject to any specified finite-dimensional set of orthogonality
+constraints, and applies the conductivity monotonicity inequality.
+If the self-adjoint secant had finite-dimensional range V, it would
+annihilate V^perp, contradicting the strictly positive quadratic form
+produced on V^perp. This is an actual finite-rank => equal-coefficients
+implication for the stated class, in the correct boundary Hilbert space.
+
+This changes the scout's suggested nonradial next step: on finite
+dimensional C^1 polynomial models the secant-rank obligation is already
+discharged by that primary Lemma 3; for the larger discontinuous class
+the paper supplies its own L^1-Holder parametrization and uniform
+one-current theorem. No new proof of those special cases is needed.
+
+It does not prove infinite secant rank for EVERY arbitrary positive
+Lipschitz conductivity pair. Its accessible sign region is justified for
+piecewise polynomials, not by a theorem about all Lipschitz differences.
+An arbitrary radial Lipschitz function on the annulus, including the
+smooth compactly supported perturbations in B, is not generally a
+piecewise polynomial on finitely many Cartesian polyhedra. Thus this
+paper neither subsumes A's entire radial class nor contradicts B.
+
+Additional checked antecedents and limits:
+
+  (a) Harrach–Pohjola–Salo, arXiv:1709.08756v3, Theorem 1.1, PDF p.2,
+      proves infinitely many positive eigenvalues for a Helmholtz NtD
+      difference when q_1<=q_2 and they differ on a connected relatively
+      open region reaching the measured boundary. The operator is for
+      (Delta+k^2 q)u=0 at nonresonance k>0, not arbitrary conductivity
+      NtD. The local sign hypothesis is essential to the statement.
+      The paper explicitly says it does not cover coefficient changes
+      oscillating infinitely often in sign near the boundary. Its §4
+      supplies the finite-codimension localized-potential antecedent.
+      The PDF's published DOI is 10.2140/apde.2019.12.1741; I use the
+      actual PDF rather than inconsistent search-result page metadata.
+
+  (b) Harrach–Ullrich, arXiv:1812.05300 (published 2013), Theorem A.1,
+      Corollary A.2, Lemma 3.1 and §4.3 supply the accessible-sign,
+      monotonicity and local-boundary conductivity antecedents used
+      by the newer paper. These are not an automatic theorem for all
+      Lipschitz sign-changing pairs.
+
+  (c) Daude–Macia–Merono–Nicoleau, arXiv:2510.22585v2, 30 January 2026,
+      Theorems 1–2, concern radial W^(2,p) conductivities on a BALL,
+      p>d/2. Theorem 1 identifies the Born approximation through
+      Hausdorff moments and the radial DN eigenvalues; Theorem 2
+      gives local uniqueness. These already imply that two such ball
+      DN maps cannot differ by a nonzero finite-rank operator: finite
+      rank means their scalar harmonic eigenvalues agree beyond some
+      degree K. Formula (1.6) then makes all sufficiently high moments
+      of the difference b of their L^1 Born approximations zero.
+      Multiplying the radial signed measure b(r)r^(d-1)dr by r^(2K)
+      gives a finite signed measure annihilating all polynomials in
+      r^2, hence zero by polynomial density on [0,1]. It has no atom
+      at zero, so b=0 a.e.; Theorem 2 then identifies the conductivities
+      on every boundary annulus and hence on the ball. This is an
+      implication of the checked theorems, not a claim that the paper
+      phrases it as an infinite-rank theorem. The different domain
+      and stronger coefficient regularity prevent direct substitution
+      for arbitrary Lipschitz conductivities on our annulus.
+
+  (d) Boullé–Halikias–Otto–Townsend, arXiv:2607.15832v2, revised
+      25 November 2026, Theorem 1, remains a fixed-system zero-one law
+      for linearly combined observable dictionary terms. Its interior
+      PDE-state examples do not by themselves furnish the uniform
+      boundary-only secant-rank assertion. The scout is right about
+      this distinction, but that source is not the latest relevant
+      development after Harrach's 6 December preprint.
+
+I found no exact arbitrary-positive-Lipschitz, arbitrary-sign, full-boundary
+infinite-secant-rank theorem in the primary sources checked. This is a
+bounded search outcome, NOT a claim that the assertion is new or open in
+the entire literature. Likewise I found no exact prior arbitrary-Lipschitz
+radial annulus formulation matching A, but do not certify its priority.
+A uses familiar symmetry/block inversion, B reuses the project chart,
+and C is covered by the explicit recent Lemma 1 above.
+
+7. Rank-transfer check for any future DN citation
+
+An infinite-rank theorem in the correct Sobolev DN realization would indeed
+transfer to the NtD operator used here, but this must be justified.
+Let X=H^(-1/2)_diamond, Y=H^(1/2)/R, N_i:X->Y, D_i=N_i^(-1):Y->X.
+Then
+
+  D_1-D_2 = D_1 (N_2-N_1) D_2,
+  N_1-N_2 = N_1 (D_2-D_1) N_2.
+
+Composition with these isomorphisms preserves algebraic finite rank.
+For the L^2 realization, let i:H->X be the dense input inclusion and
+j:Y->H the injective continuous zero-boundary-mean trace realization.
+Its secant is j(N_1-N_2)i. If this secant has finite rank, injectivity
+of j makes (N_1-N_2)i have finite-dimensional range W in Y. This W
+is closed. Density of i(H) and continuity give (N_1-N_2)(X) subset W.
+The converse is immediate. Therefore finite rank, and hence infinite
+rank, is equivalent in these realizations. This argument does not
+turn full-data uniqueness (merely rank>=1 for unequal coefficients)
+into infinite rank. A correctly scoped independent theorem is still needed.
+
+8. Required disposition and execution boundary
+
+Keep A with its full radial quantifier and physical quotient. Keep B
+with the explicit dependency on pinned prose Theorem 10.1 and its
+finite-angular scope. Keep C as a valid lemma/corollary, but cite
+Harrach 2612.09272v1 Lemma 1 and identify its already established
+nonradial consumer via Lemma 3/Theorem 1/Corollary 1. Update any
+literature or frontier summary accordingly. Do not claim novelty of
+C, universal infinite rank for arbitrary Lipschitz pairs, or resolution
+of the general nonlinear zero-one dichotomy. The scout's own explicit
+reservation of novelty and unrestricted success should remain.
+
+All audit writes are confined to the requested audit directory and the
+runner attempt directory. Both repositories and the target proof were
+read only. No builds, worktree, Oracle, delegation, credential operation
+or external post was used. HTTP activity was retrieval/search only.
+Failed/irrelevant search payloads and redundant extraction files were
+removed after retaining the useful primary evidence and search record.
+No worktree or build products were created; retained files are the audit,
+primary mathematical evidence and its provenance, plus runner artifacts.

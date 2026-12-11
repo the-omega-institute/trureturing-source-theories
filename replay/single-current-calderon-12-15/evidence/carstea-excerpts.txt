@@ -1,0 +1,20 @@
+S3.Thmtheorem1
+Theorem 3.1 (Analytic exact recovery implies Hölder stability) . Let U ⊂ ℝ m U\subset\mathbb{R}^{m} be open, let K ⋐ U K\Subset U be compact, and let X , Y X,Y be real separable Hilbert spaces. Let F : U → ℒ ⁡ ( X , Y ) F:U\to\mathcal{L}(X,Y) be real analytic in the operator norm. Let R : U → ℝ r R:U\to\mathbb{R}^{r} be C 1 C^{1} . Assume the exact recovery implication (2) F ⁡ ( p ) = F ⁡ ( q ) ⟹ R ⁡ ( p ) = R ⁡ ( q ) , p , q ∈ U . F(p)=F(q)\quad\Longrightarrow\quad R(p)=R(q),\qquad p,q\in U. Then there exist constants C > 0 C>0 and θ ∈ ( 0 , 1 ] \theta\in(0,1] such that (3) | R ⁡ ( p ) − R ⁡ ( q ) | ≤ C ​ ‖ F ⁡ ( p ) − F ⁡ ( q ) ‖ ℒ ⁡ ( X , Y ) θ , p , q ∈ K . |R(p)-R(q)|\leq C\|F(p)-F(q)\|_{\mathcal{L}(X,Y)}^{\theta},\qquad p,q\in K.
+
+S3.Thmtheorem2
+Remark 3.2 (Scope and limitations) . The conclusion is a qualitative compact stability statement. The hypotheses are
+that the parameter space is finite-dimensional, the measurement map is real
+analytic in the operator norm on an open parameter set, and the full boundary
+data exactly determine the chosen recovered quantity. The estimate is obtained
+only on compact subsets of the parameter domain; it need not be uniform up to the
+boundary of the admissible set. The theorem also does not assert a Lipschitz
+rate, an effective Hölder exponent, or computable constants. The finite
+measurement result below has the same qualitative character: it proves existence
+of a finite separating measurement set on each compact set, but not an optimal or
+explicitly computable one.
+
+S4.Thmtheorem3
+Theorem 4.3 (Finite scalar measurements) . Assume the hypotheses of Theorem 3.1 . For every compact set K ⋐ U K\Subset U , there exist finitely many pairs ( x i 1 , y j 1 ) , … , ( x i M , y j M ) (x_{i_{1}},y_{j_{1}}),\ldots,(x_{i_{M}},y_{j_{M}}) from the chosen dense sets such that the finite measurement map ℳ ⁡ ( p ) = ( m i ℓ ​ j ℓ ​ ( p ) ) ℓ = 1 M ∈ ℝ M \mathcal{M}(p)=\bigl(m_{i_{\ell}j_{\ell}}(p)\bigr)_{\ell=1}^{M}\in\mathbb{R}^{M} satisfies (4) | R ⁡ ( p ) − R ⁡ ( q ) | ≤ C ​ | ℳ ⁡ ( p ) − ℳ ⁡ ( q ) | θ , p , q ∈ K , |R(p)-R(q)|\leq C|\mathcal{M}(p)-\mathcal{M}(q)|^{\theta},\qquad p,q\in K, for some constants C > 0 C>0 and θ ∈ ( 0 , 1 ] \theta\in(0,1] .
+
+S4.Thmtheorem4
+Remark 4.4 . The theorem does not estimate the number M M of measurements. The finite list depends on the compact set K K , the chosen dense sets, and the analytic forward map; the constants also depend on the recovered quantity R R . The theorem does not identify boundary inputs that are experimentally convenient or stable under noise. It only says that finite-dimensional analyticity and exact recovery force the existence of some finite set of scalar observations with a Hölder inverse on K K .

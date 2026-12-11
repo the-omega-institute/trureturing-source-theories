@@ -1,0 +1,159 @@
+Independent review of smooth-stability-supplement.txt
+12 December 2026 (Asia/Singapore). Review recommendation: APPROVE.
+
+No blocking mathematical defect was found in the collar-free extension, with spatial smoothness understood up to the entire boundary. Acceptance remains the owner's decision. This is an analytic proof review, not a formal/kernel acceptance or a priority certification.
+
+The audited supplement is the 51-line input with SHA256
+7d887ca8edc4269648ad8a35a31a8432e270bb656ecf2f1e678d643f72fb6220.
+An immutable copy and the exact supporting inputs are under inputs/; input-manifest.json records their hashes. Theory was accessed read-only at d340c9075fd104beb6d5715450a3c86f501b9bb0 with lazy fetch and optional Git locks disabled. The mathematical checks below reconstruct the argument rather than treating either sibling audit's approval as a premise.
+
+1. Precise result and hypotheses
+
+Let Omega be a bounded connected C-infinity domain in R^n, n>=3. Let O be open in R^d and let p -> sigma_p be an injective C^2 map O -> C^2(cl Omega), taking strictly positive real scalar values and having injective differential at every p. In addition, require sigma_p and D sigma_p[v] to belong to C-infinity(cl Omega) for every p and v. No common boundary values, boundary jets or collar are assumed. Let H=L^2_0(partial Omega;R), using the physical surface measure, one total-zero-current constraint and one global boundary-mean voltage normalization. Write N(p) for the physical conductivity NtD operator on H.
+
+For every nondegenerate Borel Gaussian law gamma on H there is one conull set of currents f for which p -> N(p)f is injective and has injective differential at every p in O. For any compact K subset O and every such f there is c(f,K)>0 with
+
+  ||(N(p)-N(q))f||_H >= c(f,K)|p-q|,  p,q in K.
+
+For every 0<xi<1 there is a deterministic c_xi>0, depending on the fixed model, K and gamma, for which this inequality holds simultaneously for all p,q in K with probability at least 1-xi. The good set can be chosen before K. Empty/singleton K and dimension-zero models are vacuous cases. These are the fixed-collar theorem's actual conclusions, and they do extend under the supplement's hypotheses.
+
+The phrase "spatially smooth" at lines 5-6 should be written explicitly as C-infinity(cl Omega) in publication. Smoothness merely in the open interior, together with only C^2 boundary traces, is not the classical boundary-calculus hypothesis being used in this supplement. Lines 7-8 already point to the intended interpretation. This is a nonblocking clarification of that interpretation, not a proof of the weaker interpretation.
+
+2. Physical finite rank and the boundary principal symbol: checked
+
+Set X=H^{1/2}(partial Omega)/R and Y=H^{-1/2}_0(partial Omega). The conductivity DtN map D_sigma:X->Y and NtD map N_sigma:Y->X are inverse isomorphisms. Positivity and connectedness supply coercivity modulo the single constant gauge; multiple boundary components do not introduce extra constant gauges. On these typed spaces,
+
+  DN_sigma[h] = -N_sigma P N_sigma,  P=DD_sigma[h]:X->Y.
+
+It follows that their finite ranks agree. The full-trace P:H^{1/2}->H^{-1/2} annihilates constants and has total-mean-zero range by differentiation of the corresponding identities for D_sigma, so passage to the quotient preserves its rank.
+
+Finite rank on the physical H realization implies finite rank on Y->X as well. Indeed, the physical finite-dimensional image is algebraically spanned by finitely many mean-zero H^{1/2} functions. The same span is closed in H^{1/2}. Approximate any current in Y by L^2_0 currents and use continuity into X to put the whole Sobolev image in that span. This avoids using density while silently changing the output topology. Conversely restriction and the injective output embedding cannot increase rank. Thus the supplement's first rank transfer is valid. No DtN inverse on L^2->L^2 is asserted.
+
+For a fixed smooth background sigma>0 and smooth h, sigma+t h stays positive for sufficiently small |t|. This ambient linear path is available even if it leaves the parameterized model. It is a smooth path in C-infinity(cl Omega), so its conductivity boundary operator is a differentiable classical order-one pseudodifferential family. On Gamma=partial Omega with induced metric g,
+
+  principal_1(D_{sigma+t h})(x,xi)=(sigma+t h)(x)|xi|_g,
+  principal_1(P)(x,xi)=h(x)|xi|_g.
+
+There is also a direct derivation that makes the differentiating step explicit. Put a=sqrt(sigma), b=h/(2a), q=(Delta a)/a and r=a^{-1}(Delta-q)b. The exact Liouville formula and its FULL derivative are
+
+  D_sigma = M_a Lambda_q M_a - M_{a partial_nu a},
+  P = M_b Lambda_q M_a + M_a Lambda_q M_b
+        + M_a DLambda_q[r] M_a
+        - M_{b partial_nu a + a partial_nu b}.                 (1)
+
+Here Lambda_q is the Schrödinger DtN map for -Delta+q, with outward normal. Its principal symbol is |xi|_g. The first two terms of (1) therefore contribute 2ab|xi|_g=h|xi|_g. The potential derivative is order at most -1 in smooth boundary calculus: the potential first enters the DtN symbol at order -1 (locally its leading variation is r/(2|xi|_g)). A proof of its compactness, sufficient for every compactness use here and independent of the expanded symbol, is given in section 3. The final term of (1) is an order-zero multiplier. No normal derivative has been dropped before the boundary value is known zero.
+
+Let J=(I-Delta_Gamma)^{-1/4}. The composition T=JPJ:L^2(Gamma)->L^2(Gamma) is finite rank if P is, and is classical of order zero with principal symbol h|_Gamma. The symbol of each J is |xi|_g^{-1/2}; the powers in the supplement are correct. A classical order-zero operator on a compact manifold can be compact only if its principal symbol vanishes. For example, localized oscillatory L^2 packets are bounded and weakly null; a nonzero principal symbol on their support prevents their images from tending to zero in norm. This gives h|_Gamma=0, without assuming ellipticity of P everywhere. Order-zero terms in (1), sandwiched by J, have order -1 and are compact; the compact potential term remains compact after the bounded multipliers and J. Hence the alternate explanation in lines 28-30 is correct too.
+
+3. Compact Poisson factorization and the exact normal derivative: checked
+
+At the actual conductivity-derived background, the Dirichlet realization L_D=-Delta+q is invertible at energy zero. This follows from
+
+  (-Delta+q)(a w) = -a^{-1} div(a^2 grad w)
+
+and the positive conductivity Dirichlet problem. It does not require q>=0. Let R_D=L_D^{-1}:L^2(Omega)->H^2(Omega) cap H^1_0(Omega). Smooth elliptic regularity and this invertibility make R_D bounded in the indicated norms.
+
+Let K_q be the Dirichlet Poisson operator. Green's identity, first on smooth data, gives
+
+  K_q^* F = -partial_nu R_D F.
+
+The normal trace maps H^2 into H^{1/2}(Gamma), whose inclusion in L^2(Gamma) is compact. Thus K_q^*:L^2(Omega)->L^2(Gamma) is compact. Its adjoint gives the compact extension K_q:L^2(Gamma)->L^2(Omega), agreeing with the classical Poisson solution on smooth data. This proves the precise boundary-to-interior compactness needed without relying on an endpoint trace assertion for arbitrary H^{1/2}(Omega) functions. Sign-changing q is harmless because the actual Dirichlet inverse exists.
+
+Differentiate the Schrödinger boundary problem at fixed boundary data: L_D dot u=-r u, dot u|_Gamma=0. Consequently
+
+  A:=DLambda_q[r] = -partial_nu R_D M_r K_q
+                  = K_q^* M_r K_q.                         (2)
+
+Equivalently, <A phi,psi>=integral_Omega r u_phi u_psi in the complex-bilinear convention. In the real Hilbert convention (2) is an ordinary adjoint factorization. Since r is bounded, it is a compact L^2 boundary operator. The plus sign in this derivative and the minus sign in the NtD inverse derivative are consistent.
+
+Now h|_Gamma=0 implies b|_Gamma=0. Both boundary multiplications by b in (1) vanish identically, and b partial_nu a vanishes. Equation (1) reduces EXACTLY to
+
+  P = M_a A M_a - M_{a partial_nu b}.                        (3)
+
+There is no residual tangential or curvature correction to add: those are already inside the exact Lambda_q terms, whose factors of b are zero. In particular,
+
+  a partial_nu b = (1/2)partial_nu h  on Gamma,
+
+because h|_Gamma=0. The multiplier in (3) has the stated coefficient and negative sign.
+
+Both terms in (3) are bounded on L^2. Its extension remains finite rank. To spell out the topology issue, let V be the finite-dimensional Sobolev range of P. The image P(C-infinity) is dense in V and is a linear subspace, hence equals V; all of V is therefore smooth. For any L^2 datum, approximate it in L^2 by smooth data and use (3). The outputs converge in L^2 and stay in the finite span V, which is also closed in L^2. Thus the extension has range in V and is finite rank. One may alternatively use the closed subspace V cap L^2; both arguments give the needed conclusion.
+
+It follows from (2)-(3) that M_{a partial_nu b} is compact. A nonzero continuous multiplier on the positive-dimensional nonatomic compact boundary is not compact on L^2: in a patch where its modulus is bounded below, choose a weakly null orthonormal sequence of supported functions. Its image norms stay bounded below. Thus partial_nu b=0, equivalently partial_nu h=0. After this EXACT boundary conclusion, (3) and the invertible full-boundary multipliers a show A has finite rank, including on H^{1/2}->H^{-1/2}. These multipliers need not preserve ordinary mean-zero functions; all such conjugations take place on full trace spaces before the conductivity quotient is used.
+
+4. Paired-CGO finite-rank contradiction and the secant input: checked
+
+For bounded q and r on a bounded domain in n>=3, with the Dirichlet problem at q invertible, finite rank of A in (2) forces r=0 by the following explicit argument. Salo 2008 Theorem 3.9 (printed p.25, PDF p.29) supplies CGO solutions for EVERY sufficiently large complex null phase, with L^2 remainder O(1/|phase|); it is not a favorable-subsequence existence theorem. The exact primary PDF was re-fetched and matched the sibling's retained bytes. This is an established analytic PDE input to the present proof, not a new CGO existence claim.
+
+Fix a real unit c, choose real orthonormal alpha,beta perpendicular to c, and put z=alpha+i beta, zbar=alpha-i beta. For arbitrary finite lists S_i,T_j and large R, use
+
+  zeta_i=Rz+iS_i c+S_i^2 zbar/(4R),
+  eta_j=-Rz+iT_j c-T_j^2 zbar/(4R).
+
+Both phases have bilinear square exactly zero and tend to infinity in norm; their sum tends to i(S_i+T_j)c. The summed exponentials converge uniformly on bounded Omega and stay bounded. CGO solutions for the SAME background q, with these two lists of phases, give a matrix
+
+  B_R(i,j)=integral_Omega r u_i v_j.
+
+Complexifying a real finite-rank map preserves its rank, and the complex-bilinear identity factors this matrix through the finite-dimensional range of A. If that rank is k, rank B_R<=k. L^2 smallness of each remainder controls its linear contributions in L^1 and its products by Cauchy-Schwarz; multiplication by bounded r and the bounded summed exponentials preserves convergence. Thus
+
+  B_R(i,j) -> F_c(S_i+T_j),
+  F_c(t)=integral_Omega r(x) exp(it c.x) dx.
+
+Every (k+1)-minor of every such finite limiting matrix vanishes. If k+1 translates of F_c were independent, their evaluation vectors would span C^{k+1}, allowing k+1 point evaluations producing a forbidden invertible matrix. The translate span is therefore finite dimensional.
+
+Extend r by zero outside Omega. It is L^1 and bounded with compact support, so F_c belongs to C_0(R) by the Riemann-Lebesgue lemma (or its L^1 one-dimensional marginal). A nonzero C_0 function cannot have finite-dimensional translate span: translates separated by large shifts have bounded equal sup norm but pairwise sup distances bounded below, as seen by evaluating where one translate attains a fixed nonzero value. This contradicts finite-dimensional relative compactness. Thus F_c=0 for each c. Fourier injectivity gives r=0.
+
+Finally b has zero Dirichlet trace and solves (-Delta+q)b=0, since r=0. Set w=b/a. The conductivity conjugation and energy test with w force integral sigma|grad w|^2=0 and w=0, hence b=h=0. This is the contradiction to the assumed nonzero h. No collar vanishing of r, sign condition on r, nonresonance of arbitrary unrelated potentials, or boundary extension with matched derivative traces was used.
+
+The same rank-matrix proof applies to the Schrödinger secant with r replaced by q_1-q_2 and the two solution families at q_1 and q_2. I also checked the smooth secant supplement being imported. Normalizing its finite-rank conductivity DtN secant by J forces equal boundary conductivities. The exact flux identity then expresses the secant as a compact Schrödinger difference minus a normal-derivative multiplier, so the same L^2 extension argument forces equality of the normal derivatives. Its potential difference has finite rank and the two-background CGO argument makes q_1=q_2. Equal boundary square roots and Dirichlet uniqueness then give sigma_1=sigma_2. The secant input is therefore available for all distinct smooth conductivities with no collar.
+
+This agrees with ntd-infinite-rank-cgo-audit's section 7. That audit used the stronger fact that a smooth finite-rank pseudodifferential difference has a smooth kernel and hence equal complete boundary symbols. The submitted compactness proof only needs the first boundary value and normal derivative. Equality of jets is never being turned into an actual collar. The older audit's original fixed-collar C^2/C^{1,1} claim has a different regularity scope and is not silently substituted for this smooth extension.
+
+5. Parameter dependence, incidence, compact stability and quantiles: checked
+
+The new PDE assertion is pointwise in the smooth pair (sigma,h). The model need not have uniformly bounded C-infinity seminorms on parameter neighborhoods. The ambient variational identity N_sigma=T B_sigma^{-1}J_load, with B_sigma the coercive Neumann energy operator modulo constants, shows sigma -> N_sigma is analytic into L(H) on the positive L-infinity cone. APSS Proposition 5.1 states this dependence and its usual negative energy derivative. Thus C^2(O;C^2(cl Omega)) gives C^2 operator dependence and makes
+
+  (p,v) -> D_p N(p)[v]
+
+C^1 in operator norm on O x S^{d-1}. The explicit assumption that every tangent h=D sigma_p[v] is smooth up to the boundary allows section 2's boundary calculus at every tangent point. Injectivity of D sigma makes h nonzero when v is a unit vector. Smoothness of D^2 sigma in space is not needed; nor is a C-infinity parameter topology needed for the incidence argument. A C^2 map into the Frechet space C-infinity(cl Omega) is a sufficient stronger hypothesis. Merely smooth VALUES of a C^2 Banach-valued map should not be used to omit the separate tangent-smoothness assumption: C-infinity is not closed in the C^2 norm.
+
+All secants at distinct p,q and all unit-direction tangent operators have infinite rank. The secant parameter space has dimension 2d; the tangent parameter space has dimension 2d-1, including the two copies of O when d=1. Rank thresholds 2d+1 and 2d, respectively, are therefore available for the Gaussian incidence lemma. In a covariance eigenbasis, finitely many input coordinates and output functionals give a surjective finite matrix near any parameter point. Condition on the independent Gaussian tail; the zero-incidence manifold in parameter/head-coordinate space has head-codimension strictly larger than parameter dimension, and its projection has Lebesgue measure zero. Countably many parameter neighborhoods and charts give one conull set for ALL secants and tangents. Compact exhaustion also makes the bad event Borel. The arbitrary Gaussian mean is absorbed in the fixed conditioned affine term. No uncountable union of pointwise exceptional sets occurs.
+
+This is exactly the use of the criterion in single-current-stability-audit, and can also be obtained directly from Harrach's Lemma 1 with alpha=1 on countably many compact coordinate patches. Credit for the rank/incidence selection criterion belongs to that primary prior. The PDE rank input is the separate contribution under review.
+
+For a current in the common good set, put F(p)=N(p)f. Compactness gives
+
+  m=min_{p in K, |v|=1} ||DF(p)v||>0.
+
+Choose a compact closed neighborhood of K contained in O. Uniform continuity of DF there makes the first-order error for close p,q in K at most (m/2)|p-q|, by integration along their segment in that neighborhood. This segment need not lie in K. Far pairs form a compact set avoiding the diagonal, and injectivity of F gives their positive quotient minimum. Combining the two proves the uniform inverse Lipschitz bound for arbitrary compact K, including disconnected/nonconvex K. This is the standard Bourgeois/manifold compact stability principle.
+
+For nontrivial K define c(f) as the infimum over p!=q in K of the stated quotient. A countable dense subset of the off-diagonal pair space gives the same infimum; each fixed-pair quotient is continuous in f. Hence c is Borel measurable and positive almost surely. The events {c>=1/m} increase to {c>0}; choosing m with probability at least 1-xi gives c_xi=1/m. No effective dependence on xi, common positive constant at confidence one, fixed finite-dimensional current support, finite bandwidth or reconstruction procedure follows. This is a probability quantile for random CURRENT DESIGN, not a theorem about noisy-data distributions or minimax risk. These limits match the fixed-collar audit and remain unchanged in this extension.
+
+6. Strongest identified primary prior and the pinned Theory comparison
+
+(a) Bastian Harrach, Identifying piecewise polynomial conductivities with a single boundary measurement, arXiv:2612.09272v1, 6 December 2026. The primary PDF was independently extracted and read (especially pp.3-6 and p.8); a fresh exact-v1 GET returned the same SHA256 dda2ee5531892db9c93abd8088c3dbf2dd6071be44b91996d32f1890b7e59d91. Theorem 1 and Corollary 1 give one common generic/almost-sure current for all positive piecewise polynomial conductivities, with arbitrary finite polyhedral complexity, dimension >=2, and local Neumann/voltage access on a nonempty open boundary subset. Lemma 1 is the general Holder operator-family rank/incidence criterion. Lemma 3 states BOTH infinite secant rank and infinite nonzero directional-derivative rank in that class, proved by monotonicity and localized potentials with finite-dimensional orthogonality constraints.
+
+Therefore neither the incidence mechanism nor the bare idea of simultaneous secant and tangent rank is new here. Combining Harrach's rank inputs with the compact stability principle already gives the corresponding stability transfer for applicable compact smooth immersed polynomial models. His sign-accessibility argument in Lemma 2 is justified for piecewise polynomial functions; it does not establish it for arbitrary smooth sign-changing differences. The supplement's full-boundary n>=3 CGO argument handles arbitrary positive smooth backgrounds and arbitrary nonzero smooth directions, without prescribed boundary jets. Its class and data differ from Harrach's: this result does not supersede his dimension-two or partial-boundary results, and his polynomial theorem does not cover every smooth family. This is the strongest directly relevant identified primary predecessor, and the sibling literature-update.txt correctly credits it.
+
+(b) Alberti, Poletti, Sanna and Santacesaria, Analytic inverse problems with finitely many random measurements, arXiv:2608.14324v2, section 1.5, Theorem 3.2 and Proposition 5.1. The primary v2 HTML was freshly retrieved and matched SHA256 26da05eeaeacdb3c22825f582250c2da3ecf2fae902353a4cec8c7091008265a. Section 1.5 asks about one generic applied current with its whole boundary voltage, says its own results concern uniqueness, and asks for deterministic high-probability Holder constants, with Lipschitz stability possible under stronger sampled-differential lower bounds. The present theorem answers this stability direction for the specified smooth positive n>=3 immersed finite-dimensional models, using whole boundary data and qualitative constants. It does not settle arbitrary analytic L-infinity model classes, a general nonlinear zero-one dichotomy or the other applications in that section. APSS's 2d+1 independent scalar observations are a different data design.
+
+(c) Laurent Bourgeois, A remark on Lipschitz stability for inverse problems, C. R. Math. 351 (2013), 187-190, Theorem 2.1, DOI 10.1016/j.crma.2013.04.004; Alberti, Arroyo and Santacesaria, Inverse problems on low-dimensional manifolds, Nonlinearity 36 (2023), 734-808, arXiv:2009.00574v2, Theorem 2.2, DOI 10.1088/1361-6544/aca73d. I read the preserved primary theorem/proof text and primary HTML theorem, respectively. These supply the abstract compact inverse Lipschitz implication from injectivity and immersion. The latter directly accommodates compact subsets of a Lipschitz embedded parameter manifold; Bourgeois's original statement uses a compact convex subset. Neither proves that one Gaussian physical current satisfies the required PDE hypotheses. Attribution should make the compactness step standard, not present it as a new stability principle.
+
+(d) Martin Hanke, Lipschitz stability of an inverse conductivity problem with two Cauchy data pairs, arXiv:2402.04651v2; Inverse Problems 40 (2024), 105015, DOI 10.1088/1361-6420/ad76d4. The preserved primary Theorems 4.2, 5.1 and 5.2, PDF pp.13,16-17, were read. There is already one-current Lipschitz stability for planar INSULATING polygonal inclusions and a two-current theorem for finite positive contrast. These have different coefficient, geometry and dimension hypotheses. A claim of the first one-current Lipschitz stability result would be wrong.
+
+(e) C. I. Carstea, Holder Stability from Exact Uniqueness for Finite-Dimensional Analytic Inverse Problems, arXiv:2605.06354v1, Theorems 3.1 and 4.3 and Remark 3.2. The retained primary statements give qualitative full-operator Holder stability and finite scalar determinacy for analytic models, explicitly without a general Lipschitz rate or computable constants. They do not supply this sampled single-current immersion. The present proof uses C^2 parameter dependence instead of the analytic Lojasiewicz route.
+
+For the classical PDE inputs I checked Salo 2008 Lemma 3.5 and Theorem 3.9 in the primary author's lecture notes, and Salo 2019 section 5's account of smooth boundary pseudodifferential determination. The Liouville flux and differentiated compact-factorization argument were independently derived above. Boundary-symbol attribution goes back to Kohn-Vogelius (1984) and Sylvester-Uhlmann, Inverse boundary value problems at the boundary--continuous dependence, CPAM 41 (1988), 197-219, DOI 10.1002/cpa.3160410205. I do not claim to have independently read the complete 1984/1988 originals in this attempt; the specific classical facts were inspected in Salo and checked as used. These citations do not establish a new priority claim for the full CGO-rank combination. This review is a bounded comparison of identified sources, not a literature-wide nonexistence search.
+
+At Theory d340c9075fd104beb6d5715450a3c86f501b9bb0, the exact SCALAR_EUCLIDEAN_NEUMANN_FINITE_DATA_ALIAS.md bytes have SHA256 a420150bc6a2a0fa9e4682904e16eda61e9ba8a49d1f141e08a53e0fb8460cc1. Its sections 8 and 10 explicitly distinguish fixed finite window/degree-zero data from one generic current and the entire spatial boundary voltage. Theorem 10.1 is not a counterexample to or a premise for this smooth full-boundary stability theorem.
+
+At the same pin, CALDERON_NONLINEAR_ROTATIONAL_INSTABILITY.md has SHA256 254f897fa94dd6aacca2ae4790ef34277f1811f93db75f0bcceeed0cf33bdc4d. Its sections 8-9 fix a finite source family, a selected input, energy norm, noise experiment and local tangent Gram, and prove an exact asymptotic local minimax coefficient. The current-design probability quantile proved here has different quantifiers, coefficients and experiment; it is not that statistical efficiency result. Both exact pinned blobs are preserved as .txt audit inputs without changing repository bytes.
+
+7. Recommendations, evidence and scope
+
+The review recommendation is approve, with no source repair needed for the intended smooth-up-to-the-boundary theorem. Before publication, make C-infinity(cl Omega) explicit for values AND first parameter tangents; keep the C^2(O;C^2(cl Omega)) operator-regularity hypothesis; retain full trace spaces for Liouville conjugation and quotient spaces for inverse differentiation; and include the Harrach, Bourgeois/manifold and Hanke attribution. Expanding (1), or adding a sentence proving the Poisson factorization (2), would make the short supplement easier to audit. These are nonblocking precision improvements.
+
+The result removes the fixed collar for this smooth scalar n>=3 setting. It does not assert a lower-regularity collar-free theorem, anisotropic or dimension-two recovery, partial-boundary access, fixed finite bandwidth, finite whole-voltage dimension, explicit stability constants, effective reconstruction, noisy minimax performance or literature priority. All those distinctions matter for acceptance scope.
+
+verify-identities.py and verification.json record successful exact symbolic checks of the Liouville conjugation, potential derivative, normal flux-product derivative and simultaneous null-phase identities. They support only the algebra; the analytic arguments are supplied in this review. Primary source hashes/pointers and live-retrieval comparisons are in source-manifest.json and primary-retrieval.json. Existing sibling primary PDFs were reused rather than duplicated; the small own extracted Harrach text and input snapshots are retained as review evidence.
+
+No builds, worktrees, repository writes, external posts, Oracle/Pro calls or delegation were performed. All intentional writes are in this authorized review directory or the required runner attempt directory. No own package tree, build cache, unfinished download process or disposable temporary payload remains. No worktree was created, so none requires deletion. Audit evidence and runner artifacts are intentionally retained for the owner's decision.

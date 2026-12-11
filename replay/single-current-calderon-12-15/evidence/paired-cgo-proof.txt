@@ -1,0 +1,112 @@
+Infinite rank of the difference of two physical Neumann-to-Dirichlet maps
+
+Candidate PDE input to the Gaussian secant-rank argument in sibling
+external-anchor-scout/proof.txt, for Alberti–Poletti–Sanna–Santacesaria,
+arXiv:2608.14324v2, §1.5. This proof is scoped to bounded connected smooth
+Euclidean domains of dimension at least three and positive C² scalar
+conductivities agreeing on a collar of the full boundary. Searches
+for prior equal-rank statements and independent review remain needed.
+
+Claim. If two such conductivities sigma and tau are distinct, the
+difference of their physical Neumann-to-Dirichlet maps has infinite
+rank, both on H^{-1/2} mean-zero currents and on real mean-zero L²
+currents with the voltage normalized to boundary mean zero.
+
+1. Reduction to a Schrödinger Dirichlet problem
+
+With a_sigma=sqrt(sigma), q_sigma=Delta a_sigma/a_sigma, the transform
+w=a_sigma u gives (-Delta+q_sigma)w=0 in Omega whenever
+div(sigma grad u)=0. The Dirichlet problem for q_sigma at zero
+is uniquely solvable by this transformation and coercivity of the
+conductivity Dirichlet problem. Its boundary flux formula gives
+    Lambda_sigma = M_a Lambda_{q_sigma} M_a
+                    - M_{a partial_nu a},
+where Lambda is the Dirichlet-to-Neumann operator,
+M denotes multiplication on the boundary, and a is the boundary
+value. The same a and partial_nu a apply to tau by collar agreement.
+Hence finite rank of Lambda_sigma-Lambda_tau is equivalent to
+finite rank of Lambda_{q_sigma}-Lambda_{q_tau}.
+
+The conductivity Dirichlet-to-Neumann map is an isomorphism from
+H^{1/2}(boundary)/R onto H^{-1/2}_0(boundary) on a connected domain.
+Its inverse is the Neumann-to-Dirichlet map. The identity
+    Lambda_sigma^{-1}-Lambda_tau^{-1}
+      = Lambda_sigma^{-1}(Lambda_tau-Lambda_sigma)Lambda_tau^{-1}
+preserves the rank of the difference. The rank of the Neumann
+difference on the dense subspace L²_0 is the same if it is finite,
+by continuity into H^{1/2}/R. If the L²-source map into mean-zero L²
+had finite rank, the identical finite-dimensional image consists
+of H^{1/2} representative functions and is closed in H^{1/2}
+as well. This gives the equivalent rank assertion across conventions.
+Complexification preserves finite rank in this argument.
+
+2. Finite rank forces one-dimensional Fourier restrictions to vanish
+
+Put q1=q_sigma, q2=q_tau and Q=q1-q2 extended by zero outside Omega.
+Standard Sylvester–Uhlmann complex geometrical optics existence for
+bounded compactly supported potentials in dimension at least three
+provides solutions in Omega
+    u_i(x)=exp(zeta_i.x)(1+r_i(x)),
+    v_j(x)=exp(eta_j.x)(1+s_j(x)),
+at any sufficiently large null complex vectors, with remainders
+tending to zero in L²(Omega). One may extend each q as a bounded
+compactly supported function on R^n to apply the usual existence
+and weighted estimates. The extension need not match derivative
+traces. Only finitely many vectors are used at each matrix size.
+
+Fix an arbitrary real unit direction c. Choose real orthonormal a,b
+orthogonal to c. Put z=a+i b and zbar=a-i b, so z.z=zbar.zbar=0
+and z.zbar=2 in the bilinear dot product. For any finitely many
+real S_i,T_j and real large R, set
+    zeta_i = R z + i S_i c + (S_i²/(4R)) zbar,
+    eta_j  = -R z + i T_j c - (T_j²/(4R)) zbar.
+They are exactly null, and zeta_i+eta_j tends to i(S_i+T_j)c.
+On bounded Omega the summed exponentials are uniformly bounded.
+By Alessandrini's identity, the bilinear matrix with entries
+    B_R(i,j)=∫_Omega Q u_i v_j
+has rank at most r, if the difference between the Schrödinger
+Dirichlet-to-Neumann maps has finite rank r. The use of the complex
+bilinear form is justified by complexification of the real identity.
+The L² remainders tend to zero, so their linear and product terms
+tend to zero in L¹ after multiplication by the bounded summed
+exponential and Q. Thus B_R converges entrywise to
+    [F_c(S_i+T_j)],  F_c(t)=∫_Omega Q(x)exp(it c.x) dx.
+Consequently all such finite matrices have rank at most r.
+
+This condition implies that the translates of F_c span a complex
+space of dimension at most r. If r+1 translates were linearly
+independent, their point-evaluation vectors as the argument varies
+would span C^{r+1}. Otherwise a nonzero common annihilator would be
+a dependence. Selecting r+1 spanning evaluations would produce
+an invertible matrix, a contradiction.
+
+The function F_c is in C_0(R) by the Riemann–Lebesgue lemma applied
+to the one-dimensional pushforward of Q dx, which has an L¹ density
+by Fubini. A nonzero function in C_0(R) cannot have a finite-dimensional
+span of translates. To see this, take x0 with |F_c(x0)|>0 and a sequence
+of translations with pairwise differences beyond a fixed threshold
+where |F_c(x0+delta)|<|F_c(x0)|/2. The corresponding translated functions
+are a bounded sequence with pairwise sup-norm distance at least
+|F_c(x0)|/2. Finite-dimensional normed spaces have compact bounded
+closed sets, a contradiction. Hence F_c=0 for each c. Fourier
+injectivity on L¹ yields Q=0. If q_sigma=q_tau, the positive
+solutions sqrt(sigma),sqrt(tau) have the same Dirichlet data and
+solve the same zero-energy Schrödinger equation. Uniqueness gives
+sigma=tau. This proves the claim by contraposition.
+
+3. Consequence for the actual single-current question
+
+Apply the sibling incidence statement to any finite-dimensional
+C¹ conductivity model in this fixed-collar class, with regularity
+of the model into L∞ so the variational Neumann map is C¹ in the
+parameters. Countably many charts of dimension at most d suffice.
+Every distinct conductivity pair has infinite rank, hence rank
+at least 2d+1 on the physical Hilbert current space. The incidence
+argument then gives a conductivity-independent conull set for every
+nondegenerate Gaussian on real mean-zero L² currents. Any current
+in this set identifies every member of the entire model from its
+whole physical boundary voltage. This includes nonradial models.
+The conclusion concerns exact data and injectivity. The nonlinear
+inverse stability, varying boundary collars, two-dimensional
+conductivities and quantitative lower singular values are separate
+questions.
