@@ -1,0 +1,69 @@
+## 19. Exact finite-time chord, estimator and nonnegative native dual
+
+Set $z_{\rm ref}=z(0)$ and $g_{\rm ref}=g(\cdot;z_{\rm ref})$.
+Use the tangent signals from the columns of $A^{-1}$, so $H_0=1$ and
+$H_2=t^2$. Solve (17.1) on its uniform implicit-function branch and set
+
+$$
+z_T=z_{\rm ref}+2cA^{-1}(T^3q_0,T^2q_1,Tq_2,q_3)^\top,
+\qquad g_T=g(\cdot;z_T).
+\tag{19.1}
+$$
+
+The native lift in §18 gives its actual physical endpoints. Its norm
+is $2\delta$, and its four contacts have signs $(-,+,-,+)$.
+The unique starred weights at $t_i=(0,Ts_1,Ts_2,T)$ satisfy
+
+$$
+\sum_i\nu_i(k_0-k_3)(t_i)=-5,\quad
+\sum_i\nu_i(k_2-k_3)(t_i)=-1,\quad
+\mu_0=\sum_i\nu_i=0,\quad \mu_2=\sum_i\nu_it_i^2=0.
+\tag{19.2}
+$$
+
+The matrix is invertible by tangent-jet and Vandermonde scaling. All
+weights have their contact signs, with the limit (17.3). Put
+$\mu_1=\sum_i\nu_it_i$ and
+$v_T=(-3,0,1,2)^\top-\sum_i\nu_i e^{-t_iL_+}b$.
+Exactly $(v_T)_0=(v_T)_2=(v_T)_3=:r_T$ and $(v_T)_1=:s_T$.
+As $T\downarrow0$, $\mu_1\to a_1<0$, $r_T\to r>0$ and
+$s_T\to-3r<0$. The exact value and plus-label estimator are
+
+$$
+\begin{aligned}
+r(T,c)&=\frac{\delta\sum_i|\nu_i|+(r_T-s_T-\epsilon\mu_1)/2}{\sqrt{14}}
+       =\frac{2-5(z_T)_0-(z_T)_2}{2\sqrt{14}},\\
+\widehat X_+&=\frac{\sum_i\nu_iY(t_i)+(s_T+r_T-\epsilon\mu_1)/2}{\sqrt{14}}.
+\tag{19.3}
+\end{aligned}
+$$
+
+Indeed the residual starred target on an absolute native parameter is
+$v_T^\top p-\mu_1\alpha_1$, whose exact range is
+$[s_T,r_T-\epsilon\mu_1]$. The signs of both supports force mass one,
+so this range is valid simultaneously for all lower mass bounds.
+There is also an explicit nonnegative native dual before division by
+two: put $|\nu_i|$ on each active signed data inequality and write
+$a=-\mu_1>0$, $d=r_T-s_T>0$. At the high and low endpoints use
+
+$$
+\begin{aligned}
+&(r_T-\epsilon\mu_1)\nabla(m-1)
+ +a\nabla(\alpha_1-\epsilon m)+d\nabla(-p_1),\\
+&(-s_T)\nabla(m-1)+a\nabla(-\alpha_1)
+ +d\sum_{k\in\{0,2,3\}}\nabla(-p_k).
+\tag{19.4}
+\end{aligned}
+$$
+
+Expansion gives respectively $(v_T,0,-\mu_1,0)$ and its negative.
+Every coefficient is strictly positive for small $T$ and every listed
+inequality is active. Integration of $g_T$ on its signed contacts
+therefore proves equality in (19.3), not merely an upper bound.
+Assign the complete errors $-g_T/2,+g_T/2$. They are analytic, bounded
+by $\delta$ on the whole interval, and fixed along with the native
+endpoints before the seed. The records agree identically. Coupling
+the same seed yields the same ages, repeated replies, stopping decisions
+and terminal output. The triangle inequality proves the matching lower
+half-gap against every causal budget and whole-record access.
+

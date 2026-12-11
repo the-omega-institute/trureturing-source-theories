@@ -1,0 +1,76 @@
+**Proposition 21.1 (Causal lower bound on the mass-one slice).**
+For the native experiment of §16 and every $\delta\ge0$,
+there are $C<\infty$ and $T_0>0$ such that
+$R_3^\ell(T,\delta)\ge B(1/5000)/\sqrt{14}-C\sqrt T$ for
+$0<T<T_0$, simultaneously for all $m_0\in[0,1]$ and
+$\ell\in\{+,?\}$. The bound covers every jointly Borel private
+randomized causal policy of cap three, repetitions and stopping,
+with all complete physical inputs selected before the seed.
+
+Proof. The exact rational point (18.4) at $c'=1/5000$ is a physical
+mass-one chord with its first three observed jets zero and starred
+half-target $B(c')$. Contract both complete endpoints by fraction
+$\eta$ toward the same uniform mass-one temperature and midpoint
+calibrations $(1/40,\epsilon/2,0)$. Every calibration inequality has
+slack at least a fixed positive multiple of $\eta$. At each sign draw
+$Z\sim N(0,b_*^2I_3)$ conditioned on $\|Z\|\le b_*$, with
+$b_*=k\eta$ and a sufficiently small fixed $k>0$, and add $Z$ to the
+three calibration coefficients. Set $e=0$. These are complete
+admissible native input laws independent of the policy seed. Their
+target values are unchanged by calibration perturbations; their
+target gap is $2(1-\eta)B(c')/\sqrt{14}$.
+
+The base contrast at $t=Ts$ is $O(T^3)$ in $C^2[0,1]$. At any list
+of at most three distinct ages it can be interpolated by a quadratic
+calibration shift of physical coefficient norm at most $KT$, uniformly
+even for arbitrarily clustered ages. Extend to three nodes and use
+Newton divided differences: the normalized monomial matrix is
+triangular with unit diagonal and bounded entries, the contrast
+differences are $O(T^3)$, and undoing column scalings costs at most
+$T^{-2}$. Repeats add no equation.
+
+For the unconditioned priors, freeze a seed and a numerical prefix.
+The age rules along that prefix are fixed. Sequential one-row Gaussian
+conditioning gives covariance $b_*^2P_{\ker A}$ and mean
+$A^\dagger(y-f_\pm)$ for preceding nuisance-row matrix $A$ and base
+replies $f_\pm$. This induction allows arbitrary discontinuous Borel
+rules. At a common terminal transcript let $d_*$ be the minimum-norm
+interpolating shift, $\|d_*\|\le KT$. Each prefix shift is its
+projection onto the prefix row span. A new orthogonal innovation row
+$v$ has predictive mean discrepancy $v^\top d_*$ up to sign and
+common variance $b_*^2\|v\|^2$; dependent rows have equal point masses.
+The normalized nonzero innovations are orthonormal, so the sum of
+conditional Gaussian relative entropies is at most
+$\|d_*\|^2/(2b_*^2)\le K^2T^2/(2b_*^2)$ pathwise. Include the common
+seed and pad stopped paths by dummy symbols. The KL chain rule and
+Pinsker give transcript total variation $O(T/b_*)$.
+
+The cutoff does not incur a constant tail loss. Append an independent
+standard Gaussian vector to each transcript, project it onto the
+terminal row null space, multiply by $b_*$ and add the appropriate
+posterior mean. These reconstructions have their respective original
+Gaussian coefficient marginals and differ at a common augmented
+transcript by $d_*$. Their radius-$b_*$ cutoff indicators can disagree
+only in a shell of width $KT$, whose Gaussian probability is $O(T/b_*)$.
+Augmented total variation plus this mismatch bounds the difference of
+the restricted measures. Divide by the same fixed positive cutoff
+probability and forget the extra vector. The physically conditioned
+transcript laws therefore still have variation $O(T/b_*)$.
+
+Clip any estimate $W$ to $[-3/\sqrt{14},2/\sqrt{14}]$. Average the
+two inequalities $|W-X_+|\ge X_+-W$ and $|W-X_-|\ge W-X_-$.
+The equal-prior Bayes risk is at least
+$(1-\eta)B(c')/\sqrt{14}-CT/\eta$. Take $\eta=\sqrt T$.
+The supremum over fixed admissible inputs dominates this Bayes average.
+All priors were drawn before the seed; transcript-dependent interpolants
+only compare conditional laws. Since $e=0$ is admissible at every noise
+radius and all masses equal one, the bound has precisely the asserted
+noise, mass and private-seed scope.
+
+Finally $B(c')-B(c)\ge262144/52333696075$ for $c\in I$.
+Subtract (19.3), whose uniform leading value is $B(c)/\sqrt{14}+O(T)$,
+and absorb $O(T)$ into $O(\sqrt T)$ to obtain the last line of (16.3).
+The fixed-design contact argument of §17 gives the remaining assertion
+of Theorem 16.1; the six degree-five extrema omit the two interior
+cubic contacts for all sufficiently small $T$.
+

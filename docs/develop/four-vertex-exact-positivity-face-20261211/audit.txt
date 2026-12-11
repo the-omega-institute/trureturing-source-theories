@@ -1,0 +1,171 @@
+Independent mathematical audit — 11 December 2026
+
+VERDICT: PASS as an ordinary mathematical proof on the stated explicit
+window. No correction to (1.3), (1.5), (1.6), or the native dual is needed.
+The finite-time existence and uniformity are qualitative. The floating
+heat calculations are diagnostics, not interval-certified roots or a
+numerical uniform T0. One replay provenance correction is described below.
+
+Audited input: ../heat/proof.txt, SHA-256
+a72b0bfb265cdd27f366012ae86650c8d967120f864e8b608fdacff86cee8af9.
+An unchanged snapshot is audited-proof.txt. Theory pin:
+013b719c03379627d4afb6152c666f40ed6ed67f.
+
+Read before judgment: pinned §§27 and 38, the needed signal and physical
+coordinate reduction in §§37–39, and the full prior argument in §40;
+the December 2 mass-coupled audit; the December 6 antecedent; the earlier
+finite-horizon mass dual and the independent-drift Gaussian argument.
+verify_pin.py checks six Theory files against their actual pinned Git
+objects and three external antecedents against the supplied source hashes.
+
+1. New native face and exact finite-time attainment
+
+The graph restrictions, rational vertex Laplacian, reflection identities,
+strict off-diagonal signs and positive centered minors check exactly.
+Native positivity is imposed before reflection throughout.
+
+The four-dimensional face is genuine: the upper endpoint has p1=0 and
+free positive p0,p2,p3, the lower endpoint is e1, both masses are one,
+and the slope coefficients are eps and zero. Offset and quadratic
+differences are free in the interiors of their actual mass-one ranges.
+The displayed native lift is admissible. The first-four-jet tangent
+determinant is exactly -2093347843/131072. Direct rational reconstruction
+confirms every coefficient of (3.5), the starred target B(c), (3.6) and
+(3.7). Feasibility is strict at both ends of I and at c'=1/5000; affine
+dependence establishes the whole compact interval without rounding small
+temperature coordinates away. The old §27 reserve fails as stated.
+
+The continuation argument is sound. The six contact/stationarity equations
+have the claimed invertible Chebyshev Jacobian. Compactness of I gives a
+single local branch and horizon. C2 convergence controls all stationary
+points, so the continuum band has exactly four contacts. The weights have
+the required nonzero alternating signs. Since H0=1 and H2=t^2, mu0=mu2=0
+holds exactly, while mu1 tends to the strictly negative value in (3.6).
+
+The normal remains in the correct face: it annihilates the four tangent
+directions exactly, tends to a relative-interior normal, and hence stays
+in the same normal cone for small T. For completeness, convergence in
+the full six-dimensional dual follows from
+ |integral [h(t)-sum_{j=0}^3 ell_j(h)t^j] dnu| <= C T^4 ||nu||TV
+                                                   = O(T)||h||,
+for a fixed norm on the signal space. This supplies the full-space
+justification behind the moment calculation in §2.
+
+More concretely, (4.4) and (4.5) expand to the native residual normal and
+its negative with all coefficients positive. Their inequalities are
+active at the constructed endpoints. The residual range is exactly
+[s_T,r_T-eps mu1] because both relevant absolute supports are positive
+and therefore attain mass one. Together with the signed contact rows
+this proves (4.3), including complementary slackness and attainment.
+It requires no continuum LP duality assumption. The starred target
+and weights are divided by sqrt(14) exactly where (4.3) specifies.
+
+The analytic errors -g_T/2,+g_T/2 are bounded on the entire interval.
+Both endpoints and complete curves are fixed before the seed. Their
+identical records give identical adaptive transcripts for each common
+seed, including repetitions and stopping. This is a valid whole-record
+lower bound, rather than a post-seed interpolation argument.
+
+2. Unknown labels and uniformity
+
+I independently evaluated all native absolute vertex supports for the
+three competing duals. They give precisely (5.1). They need only be upper
+bounds for those components; no claim of their optimality is needed.
+Their exact smallest starred half-gap separation is
+ 296936092763047939/1402271603529017264960000 > 0.
+The plus component attains B(c), so it strictly dominates uniformly on I.
+
+At the continued four ages, Taylor interpolation gives (5.3) with uniform
+constants. Applying the competing rational duals to these jet defects
+proves their bounds plus O(T). Thus strict leading separation transfers
+to exact finite-time separation. The Borel compatible-range midpoint
+over the actual two native sets proves the unknown-label upper bound.
+The plus affine estimator need not work for the unknown-label union;
+the proof correctly uses a different estimator there.
+
+Uniformity over every m0 in [0,1] also follows directly by nesting: the
+upper certificates and competing bounds work on the largest set m0=0,
+and every lower pair and prior uses mass one and works even at m0=1.
+Consequently the ages, risk and one common sufficiently small horizon
+can be independent of m0. No limit in graph parameters or c to zero is
+being taken.
+
+3. Private randomized cap three
+
+The import from pinned §40 is applicable on the mass-one affine slice.
+One can verify it here using only polynomial calibration perturbations:
+contract the c'=1/5000 complete endpoints toward uniform mass-one
+temperature with midpoint calibrations by eta. Every calibration has
+slack at least a fixed positive multiple of eta. Add to each endpoint a
+centered three-dimensional Gaussian in alpha0,alpha1,alpha2, conditioned
+on its coefficient ball of radius b=k eta, and set e=0. These are two
+admissible physical laws drawn before, independently of, the seed.
+
+The base contrast has its first three jets zero. Newton divided
+differences interpolate it at any at most three ages with physical
+polynomial coefficient norm O(T), uniformly even for clustered ages.
+For unconditioned priors, adaptive Gaussian conditioning and orthogonal
+innovations bound transcript KL by O(T^2/b^2). Posterior reconstruction
+shows the two radius cutoffs differ only in a shell of width O(T),
+whose probability is O(T/b); conditioning therefore retains transcript
+TV O(T/b). Repeats add no constraint and stopping can be padded. These
+interpolants compare fixed laws; they never choose an adversarial input
+after the seed. This also checks the delicate truncation step of the
+antecedent, rather than replacing it by a fixed-design obstruction.
+
+The target means have separation 2(1-eta)B(c')/sqrt(14). Clipping estimates
+and the two signed absolute-loss bounds give Bayes risk at least
+ (1-eta)B(c')/sqrt(14)-C T/eta.
+Taking eta=sqrt(T), and then using the supremum over fixed inputs,
+proves (6.1). Exact subtraction gives
+ B(c')-B(max I)=262144/52333696075,
+which is precisely the positive g in (1.6) after division by sqrt(14).
+Thus cap four is necessary and sufficient in this window for small T,
+including arbitrary Borel private randomized causal policies.
+
+4. Corrections and limitations
+
+No mathematical change is required to the stated explicit-window result.
+The general criterion is sufficient, with the full-space normal estimate
+above making an implicit estimate explicit. The tiny mixed-label gap
+and the O(sqrt(T)) causal error supply existence, not an explicit or
+practically sized T0. The proof already states this limitation correctly.
+
+Reproducibility correction: ../heat/replay.py sets PIN to a literal but
+hashes the current working files without comparing them to that commit.
+Thus a future run could label changed source bytes with the old pin.
+Add a pinned-object byte comparison before issuing provenance receipts,
+or invoke this audit's verify_pin.py. That check has been implemented
+and passed here. All audited current source bytes do match the pin;
+this issue changes neither the present numerical results nor the proof.
+
+5. Reproducible checks and disposition
+
+Run from this directory: sh run.sh
+Requirements: Python 3, sympy, mpmath; no network or package install.
+All numeric thread environment variables are set to one. TMPDIR and all
+outputs remain here. The unchanged native replay copy is native/replay.py.
+
+The native replay exits zero: rational assertions and six heat runs at
+T=2^-24,2^-32,2^-48, both ends of I. Its sources.json and verification.json
+are byte-identical to the submitted outputs.
+
+independent_replay.py reconstructs L from the centered basis, checks the
+printed rational formulas and native vertex supports, and solves the
+physical contact equations using direct spectral heat at 110 digits.
+It additionally compares against matrix exponentials. Six runs use
+T=2^-32,2^-40 and c=1/20000,3/40000,1/10000. Every native margin, contact
+sign, stationarity equation, heat/calibration moment and primal/dual
+identity passes. The largest saved contact/identity defect is below
+1.34e-71. At T=2^-32 the endpoint risks are
+ 0.267253748092630054828910056188351900314111272,
+ 0.267254417459946364705705641665992131217569955.
+Separate finite-time four-age duals for all three competing components
+are strictly below the plus primal at every diagnostic instance.
+
+The diagnostics are independently computed floating calculations, not
+certified enclosures or a substitute for the continuum/prior proof.
+No Lean, CI, worktree, shared-checkout mutation or remote write occurred.
+Empty scratch storage is removed. The proof snapshot, scripts and replay
+outputs are retained in this authorized audit directory as requested
+verification evidence; no background audit job remains after completion.

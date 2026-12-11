@@ -1,0 +1,43 @@
+{
+  "theory_commit": "013b719c03379627d4afb6152c666f40ed6ed67f",
+  "checkout_read_only": "/Users/macstudio/omega/trureturing-source-theories",
+  "sources": [
+    {
+      "path": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md",
+      "sha256": "ecbe6350a811aebee89cb9abf7c34f164fd1b29f26fe7d1f0eaed999bb13ac71"
+    },
+    {
+      "path": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_I.md",
+      "sha256": "b2dbdf81af4e23371833542e3ceee670a317624f2928e861b5b13f71cc32968d"
+    },
+    {
+      "path": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/four-vertex-mass-coupled-causal-20261202/proof.txt",
+      "sha256": "909c7aec696c221d39029a0bcfda3c29fbea1e8197172da549b8d09c845a6e90"
+    },
+    {
+      "path": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/four-vertex-mass-coupled-causal-audit-20261202/audit.txt",
+      "sha256": "f9059908a6f17879bcdfdef3b13d448446c7ccc44692ec52bcdfda2ff39175a5"
+    },
+    {
+      "path": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/four-vertex-mass-coupled-causal-20261202/replay.py",
+      "sha256": "74ce1b5bc52a8844f7e6c9c0b1f4bfd1cf4aee98c970ce5d1c0c4ea45b667067"
+    },
+    {
+      "path": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/robin-cubic-saturation-threshold-20261204/proof.txt",
+      "sha256": "4587f0ce5220672770bd50e576ffa20b9a4c79323cda5d329022b7a1445e7a2c"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/crossdomain-dec06-round7/port/proof.txt",
+      "sha256": "6a257f07a2fdcd38665dac5ab17a12b19e74e0af11d911e971ef9002d842465b"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/four-vertex-positive-state-critical-risk/finite-horizon-mass-dual.txt",
+      "sha256": "bb4b854595a06634f157fe158ed0f8cf98aa5dba5ec85366d74bc0b54ec23a1d"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/four-vertex-exact-drift-optimal-design/proof.txt",
+      "sha256": "56d2daf874618356129305699de8a27759d6dffe893f7489868228ad1b6a86b9"
+    }
+  ],
+  "scope": "ordinary proof with exact rational premise verification; numerical finite-time heat replay; no Lean or independent audit claimed"
+}

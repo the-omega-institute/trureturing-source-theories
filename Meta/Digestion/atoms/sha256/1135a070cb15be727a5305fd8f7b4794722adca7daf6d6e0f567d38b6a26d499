@@ -1,0 +1,79 @@
+**Proposition 17.1 (Continuation from a regular exposed cubic face).**
+Suppose $F$ is a four-dimensional exposed face of $K$ with the following
+properties. The first-four-jet map is an isomorphism on its tangent
+space. For every $c$ in a compact positive interval $I$, the unique
+$g_c\in\operatorname{aff}F$ with jets $(0,0,0,64c)$ belongs to
+$\operatorname{relint}F$. On the tangent write
+$\mathcal L=\sum_{j=0}^3a_j\ell_j$, where $a_3>0$, and suppose
+$n_0=\mathcal L-\sum_{j=0}^3a_j\ell_j$ lies in
+$\operatorname{relint}N_K(F)$. Then for all sufficiently small $T>0$,
+uniformly in $c\in I$, four fixed ages near
+$(0,T/4,3T/4,T)$ attain the exact whole-record minimax risk at
+$\delta=cT^3$. Every fixed finite design missing a contact is strictly
+suboptimal. All relative interiors use the actual affine spans.
+
+Proof. Let $H_j$ be the four tangent signals with first-four-jet vectors
+$e_j$, and let $g_{\rm ref}\in\operatorname{aff}F$ have those jets zero.
+Set $G_j(T,s)=T^{-j}H_j(Ts)$ and
+$Q(T,c,s)=g_{\rm ref}(Ts)/(2cT^3)$. These extend smoothly through zero,
+with $G_j=s^j+O(T^{4-j})$ and $Q=O(T)$ in every fixed $C^k[0,1]$ norm.
+Solve for $q_0,\ldots,q_3,s_1,s_2$ in
+
+$$
+\begin{gathered}
+r(s)=Q(T,c,s)+\sum_{j=0}^3q_jG_j(T,s),\\
+(r(0),r(s_1),r(s_2),r(1))=(-1,1,-1,1),\qquad
+r'(s_1)=r'(s_2)=0.
+\tag{17.1}
+\end{gathered}
+$$
+
+At $T=0$, use $32s^3-48s^2+18s-1$ and $(s_1,s_2)=(1/4,3/4)$.
+The value-equation coefficient block is Vandermonde, its age block is
+zero, and the derivative-equation age block has diagonal $(-48,48)$.
+The Jacobian is invertible. The implicit function theorem and compactness
+give a uniform branch. Uniform $C^2$ convergence makes $r'$ nonzero away
+from the two limiting roots and strictly monotone near each. Thus these
+are its only interior stationary points; its norm is one and its entire
+contact set is the four specified ages. The physical signal
+
+$$
+g_T=g_{\rm ref}+2c\sum_{j=0}^3T^{3-j}q_jH_j=g_c+O(T)
+\tag{17.2}
+$$
+
+lies in $\operatorname{relint}F$. There are unique contact weights with
+$\sum_i\nu_iG_j(T,s_i)=a_jT^{-j}$, and
+
+$$
+T^3(\nu_0,\nu_1,\nu_2,\nu_3)
+\longrightarrow a_3(-16/3,32/3,-32/3,16/3).
+\tag{17.3}
+$$
+
+Their signs match the contacts. The residual
+$n_T=\mathcal L-\sum_i\nu_i\operatorname{ev}_{Ts_i}$ annihilates the
+tangent exactly. Taylor's formula and $\|\nu\|_{\rm TV}=O(T^{-3})$
+give $n_T=n_0+O(T)$ in the full dual of $\mathcal S$: the integrated
+fourth-order remainder is $O(T^4\|\nu\|_{\rm TV})=O(T)$.
+The normal cone has full relative dimension in the tangent annihilator,
+so $n_T\in N_K(F)$ for small $T$. Consequently
+
+$$
+\mathcal L(g_T)=2\delta\|\nu\|_{\rm TV}+h_K(n_T).
+\tag{17.4}
+$$
+
+The weighted-data estimator plus the midpoint of the residual target
+range attains half this bound. Realize the physical endpoints of $g_T$
+and use errors $-g_T/2,+g_T/2$ on the entire interval. These fixed
+analytic curves give identical records before any seed is drawn and
+supply the matching lower bound for every causal policy. For a finite
+design attaining equality, finite LP dual attainment evaluated at $g_T$
+forces all nonzero data multipliers onto its contacts. Physical normals
+at a relative-interior point of $F$ annihilate its tangent. The four
+evaluation rows on that tangent are independent and all four weights
+in (17.3) are nonzero, so a missing contact cannot attain equality.
+This fixed-design assertion alone does not prove the randomized
+cap-three claim; §21 gives that separate argument.
+
