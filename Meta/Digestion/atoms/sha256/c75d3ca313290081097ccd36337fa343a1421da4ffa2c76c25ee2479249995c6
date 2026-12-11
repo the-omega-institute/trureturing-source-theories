@@ -1,0 +1,4 @@
+## 1165. A strict chart-wide improvement for diagonal qubit marginals
+
+The qubit Schur log/root limit itself already appears, with the retained orientation reversed and arbitrary joint sources, in XX Lemma 1117.1. Theorem 1161.2 supplies the distinct-scale extension; its diagonal-source estimate and the following stronger chart-wide bound are separate assertions. The [late supplied addendum](../../../replay/petz-schur-1161/source-addendum.txt) is preserved byte for byte with its extraction provenance.
+

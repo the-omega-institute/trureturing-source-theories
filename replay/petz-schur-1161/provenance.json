@@ -2,7 +2,7 @@
   "kind": "ordinary-proof-and-independent-replay",
   "research_theory_pin": "2d094fc83ee81b573a4d462a0dea28b780aa6316",
   "source": "ordinary-petz-marginal-noise-and-boundary-testing-continuation-xxii",
-  "sections": "1161-1164",
+  "sections": "1161-1165",
   "authorship": {
     "research_author": "supplied frozen source.txt and Arb fixture script",
     "publication_owner": "independent analytic audit, compact proof-bearing append, rational interval and physical replay; global flag and error-scale clarifications",
@@ -12,18 +12,28 @@
   "requirements": {
     "independent_interval.py": "Python 3 standard library",
     "physical_replay.py": "Python 3, mpmath 1.3.0; 140 decimal digits",
-    "check_gibbs_bridge.py": "Python 3, python-flint 0.6.0; Arb 180 bits"
+    "check_gibbs_bridge.py": "Python 3, python-flint 0.6.0; Arb 180 bits",
+    "diagonal_chart_replay.py": "Python 3 standard library, mpmath 1.3.0; imports adjacent independent replay modules"
   },
   "commands": [
     "python3 -B independent_interval.py",
     "python3 -B physical_replay.py",
-    "python3 -B check_gibbs_bridge.py"
+    "python3 -B check_gibbs_bridge.py",
+    "python3 -B diagonal_chart_replay.py"
   ],
   "scope": "fixed shapes; diagonal retained P for multiscale and compression; common normalized Schur conditional for coherent six; actual recomputed roots; no unrestricted C(2) or decoder equivalence or Lean/kernel claim",
   "files": {
     "check_gibbs_bridge.py": {
       "sha256": "b20fc1aaa7822b3fafbb465ebf904d353ba6224601c452d7dcbe2c0302882db6",
       "bytes": 3132
+    },
+    "diagonal-chart-output.json": {
+      "sha256": "77032df8d33990cf7d899daad32711ed123dbc31097a18c0da52d46a0c635ae1",
+      "bytes": 2122
+    },
+    "diagonal_chart_replay.py": {
+      "sha256": "34d71c01ebfdcd02b345bf244e9149e0ea38608fb6eeac547600f54402639faf",
+      "bytes": 2720
     },
     "independent-interval-output.json": {
       "sha256": "a5211dbc5b6aa1a3cbd204f261468e26981de1f15c115b99146ff354eaa2e74e",
@@ -49,6 +59,14 @@
       "sha256": "9b55b050fa5ea87e87dc921d22ce0e1360ef2fd2b837c07dceb0170c9ea8dad5",
       "bytes": 335
     },
+    "source-addendum-provenance.json": {
+      "sha256": "dde990a1187731ccf406be6c1a3cdde5a1f4d57d9ccf66d25b49c76d9d42db96",
+      "bytes": 429
+    },
+    "source-addendum.txt": {
+      "sha256": "c084d5da8e4192648659673b94c50c80a706aa099795960a0c2b91870839a971",
+      "bytes": 4231
+    },
     "source.txt": {
       "sha256": "f6de0c3c1d117fbf870b19dc791b2fb6d6e58b16614649f9420627ee4c8713fb",
       "bytes": 20102
@@ -58,5 +76,6 @@
       "bytes": 1061
     }
   },
-  "supplied_arb_output_interpretation": "The first actual_limiting_product_source_loss field optimizes over a diagonal environmental product state: -log(sum a_i^p s_i^q). It is not the loss of the |0> environmental source chosen in Proposition 1164.1. That proposition uses only the certified mass and fidelity fields. The low_loss fixture explicitly uses the optimizing state. The independent output labels this quantity optimal_diagonal_product_loss."
+  "supplied_arb_output_interpretation": "The first actual_limiting_product_source_loss field optimizes over a diagonal environmental product state: -log(sum a_i^p s_i^q). It is not the loss of the |0> environmental source chosen in Proposition 1164.1. That proposition uses only the certified mass and fidelity fields. The low_loss fixture explicitly uses the optimizing state. The independent output labels this quantity optimal_diagonal_product_loss.",
+  "antecedent_qualifications": "XX Lemma1117.1 already proves arbitrary-source qubit Schur log/root limits. XVII Theorem1043.1 already supplies the differential lower coefficient above five. New increments include arbitrary distinct scales, chart-wide 43/8 for diagonal qubit P, coherent extensions and bounded-source-rank changed-test compression."
 }
