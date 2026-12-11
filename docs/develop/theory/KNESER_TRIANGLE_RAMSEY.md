@@ -180,3 +180,5 @@ x_{BC}\vee\neg x_{AD}\vee\neg x_{BD}\vee\neg x_{CE}
 
 1. Heath–McCourt–Parker–Schwieder–Zerbib, arXiv:2510.25734, https://arxiv.org/abs/2510.25734.
 2. Igor Araujo, “Monochromatic triangles with empty intersection and Kneser Ramsey numbers,” arXiv:2609.27157 (2026), https://arxiv.org/abs/2609.27157.
+
+从本仓根目录执行 `make kneser-embeddings`，可用固定版本重算 §6 的两幅 F32 映射、半群与克隆覆盖。两幅映射分别保留 1,211 个三角形。[核验程序发行](https://github.com/the-omega-institute/trureturing-experiments/releases/tag/kneser-embeddings-v0.1.0-alpha.1.pr.3159)
