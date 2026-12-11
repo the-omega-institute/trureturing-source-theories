@@ -293,3 +293,5 @@ A 是沿实际步词求和的二阶反对称量，恰体现仓库中“反向翻
 
 - [verification.json](https://github.com/the-omega-institute/trureturing-experiments/blob/d96621ce210b8853b202a287ecb538bd7a6ae273/experiments/theory/grid-parity-transport/verification.json)
 - [verify_parity_transport.py](https://github.com/the-omega-institute/trureturing-tools/blob/1e14271f6bbf7b7ed8136a36039f760a42dd73b8/tools/scripts/agent/grid-parity-transport/verify_parity_transport.py)
+
+下载[有限核验程序](https://github.com/the-omega-institute/trureturing-experiments/releases/tag/grid-parity-transport-v0.1.0-alpha.1.pr.3098)中对应平台的文件，执行 `trureturing-grid-parity-transport --output verification.json` 可重算上述四种矩形的报告，以及关联矩阵、格点步词和端口路由的核验结果。
