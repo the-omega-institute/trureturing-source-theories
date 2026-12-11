@@ -1,0 +1,30 @@
+## 1151. Exact spectral-profile control for every product source
+
+This append uses the fixed Theory audit revision
+`334b046c5e1e16858903e8624921d4f1c949d094`. All Hilbert spaces are
+finite dimensional, all densities have trace one, logarithms are natural,
+and trace norms are unhalved. Root fidelity means
+$F(A,B)=\|\sqrt A\sqrt B\|_1$. The source is a product; the joint
+reference may have arbitrary coherence and different environmental
+marginal. No perturbation radius or positive spectral floor is imposed.
+
+The spectral-count bound below already appears in XIII Theorem 949.1;
+the exact pole identity is XIII Lemma 951.1, reused in XIV Lemma 952.2
+and XV (976.7). We give a direct compression proof and the exact
+fixed-spectrum coefficient for this comparison. The same spectral
+function occurs for the different Schur bridge in XVII Theorem 1029.1.
+These antecedents retain credit; neither the identity nor the count-only
+product-source theorem is claimed as first proved here.
+
+For distinct positive nodes $q_1,\ldots,q_r$ define
+$$
+C(q,t)=\int_0^\infty\frac{ds}{(q+s)(t+s)},\quad
+G_{ij}=\sqrt{q_iq_j}\,C(q_i,q_j)
+=\frac{\theta_{ij}}{\sinh\theta_{ij}},\quad
+\theta_{ij}=\tfrac12\log(q_i/q_j),\quad
+c(Q)=\mathbf1^TG^{-1}\mathbf1. \tag{1151.1}
+$$
+The diagonal value of $G$ is one. Repeated eigenvalues are combined,
+so $r$ counts distinct positive eigenvalues, not their multiplicities.
+Inverses on a retained support always mean supported inverses.
+

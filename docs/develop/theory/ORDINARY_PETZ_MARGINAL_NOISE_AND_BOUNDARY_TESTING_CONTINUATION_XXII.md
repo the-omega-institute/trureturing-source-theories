@@ -389,3 +389,373 @@ references. Unrestricted ordinary-Petz $C(d)$ and this request's Lean
 formalization are not settled by these prose results.
 
 ## 追加锚（本行以下为增补区）
+
+## 1151. Exact spectral-profile control for every product source
+
+This append uses the fixed Theory audit revision
+`334b046c5e1e16858903e8624921d4f1c949d094`. All Hilbert spaces are
+finite dimensional, all densities have trace one, logarithms are natural,
+and trace norms are unhalved. Root fidelity means
+$F(A,B)=\|\sqrt A\sqrt B\|_1$. The source is a product; the joint
+reference may have arbitrary coherence and different environmental
+marginal. No perturbation radius or positive spectral floor is imposed.
+
+The spectral-count bound below already appears in XIII Theorem 949.1;
+the exact pole identity is XIII Lemma 951.1, reused in XIV Lemma 952.2
+and XV (976.7). We give a direct compression proof and the exact
+fixed-spectrum coefficient for this comparison. The same spectral
+function occurs for the different Schur bridge in XVII Theorem 1029.1.
+These antecedents retain credit; neither the identity nor the count-only
+product-source theorem is claimed as first proved here.
+
+For distinct positive nodes $q_1,\ldots,q_r$ define
+$$
+C(q,t)=\int_0^\infty\frac{ds}{(q+s)(t+s)},\quad
+G_{ij}=\sqrt{q_iq_j}\,C(q_i,q_j)
+=\frac{\theta_{ij}}{\sinh\theta_{ij}},\quad
+\theta_{ij}=\tfrac12\log(q_i/q_j),\quad
+c(Q)=\mathbf1^TG^{-1}\mathbf1. \tag{1151.1}
+$$
+The diagonal value of $G$ is one. Repeated eigenvalues are combined,
+so $r$ counts distinct positive eigenvalues, not their multiplicities.
+Inverses on a retained support always mean supported inverses.
+
+**Lemma 1151.1 (Exact profile and a square-root Gram proof).**
+For every $x>0$ put
+$$
+(B_x)_{ij}=\int_0^\infty\frac{ds}{(x+s)(q_i+s)(q_j+s)},\qquad
+\ell_i(x)=\frac1{\sqrt{q_i}(\sqrt x+\sqrt{q_i})}.
+$$
+Then $G$ is positive definite, $1\le c(Q)\le r$, and
+$\ell(x)\ell(x)^T\preceq c(Q)B_x$. The least constant valid for
+all $x>0$ at these fixed nodes is exactly $c(Q)$.
+For two distinct nodes, with
+$k=\sqrt{q_1q_2}\log(q_2/q_1)/(q_2-q_1)$, it is $2/(1+k)$.
+At a single node it is one. The supremum over spectra of $r$
+distinct nodes is $r$.
+
+Proof. The normalized Cauchy functions
+$\sqrt{q_i}/(s+q_i)$ are linearly independent in $L^2(ds)$: a
+vanishing linear combination is a rational function with distinct
+poles and zero residues. Their Gram is $G$, proving strict positivity.
+Scale $s=xu$, write $a_i=\sqrt{q_i/x}$, and use the exact identity
+$$
+(1+a)(1+b)B_1(a^2,b^2)=C(a^2,b^2)+2B_1(a,b). \tag{1151.2}
+$$
+Here is an independent distinct-pole verification of XIII (951.1).
+Subtract $C$ from the left side. Its integrand is
+$(a+b+ab-u)/[(1+u)(a^2+u)(b^2+u)]$.
+For distinct $1,a,b$, its residues at $-1,-a^2,-b^2$ are
+$$
+\frac1{(a-1)(b-1)},\quad
+\frac1{(1-a)(b-a)},\quad
+\frac1{(1-b)(a-b)}. \tag{1151.3}
+$$
+The residues of $[(1+u)(a+u)(b+u)]^{-1}$ at $-1,-a,-b$
+are the same, and sum to zero. The convergent integral of either
+partial-fraction sum is minus the sum of each residue times the
+logarithm of its positive pole magnitude. Squaring those magnitudes
+doubles their logarithms, proving (1151.2). Local domination of the
+integrands gives continuity at every positive coincidence, including
+$a=b$, $a=1$ and $b=1$.
+
+The matrix $[B_1(a_i,a_j)]$ is a Gram in $L^2(du/(1+u))$.
+Thus with $D=\operatorname{diag}(1+a_i)$,
+$D[B_1(a_i^2,a_j^2)]D\succeq[C(a_i^2,a_j^2)]$.
+The normalized vector $D\ell$ at $x=1$ has entries $1/a_i$.
+Congruence by $\operatorname{diag}(a_i)$ gives precisely $G$.
+The rank-one criterion $G\succeq\mathbf1\mathbf1^T/c(Q)$
+then proves the asserted bound, after scaling back by $x^{-2}$.
+This works for complex test vectors as well as real ones.
+
+For completeness, the bound $c(Q)\le r$ has a short alternative
+proof that uses only classical Euler products and Gaussian Grams.
+The entrywise square-root kernel is positive definite, since
+$$
+\left(\frac{t}{\sinh t}\right)^{1/2}
+=\prod_{n=1}^\infty\left(1+\frac{t^2}{\pi^2n^2}\right)^{-1/2}.
+$$
+Indeed each factor is the gamma average
+$\pi^{-1/2}\int_0^\infty u^{-1/2}e^{-u}
+ e^{-ut^2/(\pi n)^2}\,du$ of positive definite Gaussian kernels
+of a real difference. Finite Schur products and their pointwise
+limits preserve positivity. Realize this square-root matrix as
+$[\langle u_i,u_j\rangle]$ for unit vectors in a space of dimension
+$d\le r$. Then $G$ is the Hilbert–Schmidt Gram of
+$P_i=u_i u_i^*$. For arbitrary complex $z_i$,
+$$
+\left|\sum_i z_i\right|^2
+=\left|\left\langle I_d,\sum_i z_iP_i\right\rangle_{\rm HS}\right|^2
+\le d\left\|\sum_i z_iP_i\right\|_{\rm HS}^2
+\le r z^*Gz.
+$$
+Repeated nodes have identical Gram vectors and are combined first.
+This proves $G\succeq\mathbf1\mathbf1^T/r$. Testing a coordinate
+vector in $G\succeq\mathbf1\mathbf1^T/c(Q)$ gives $c(Q)\ge1$.
+
+As $x\to\infty$, dominated convergence gives
+$xB_x\to[C(q_i,q_j)]$, because $x/(x+s)\le1$, and
+$\sqrt x\,\ell_i(x)\to1/\sqrt{q_i}$. Any constant valid for all
+$x$ must therefore dominate $\mathbf1^TG^{-1}\mathbf1$ by the
+same rank-one criterion. For two nodes $G$ has diagonal one and
+off-diagonal $k$, yielding $c=2/(1+k)$ by its sum and difference
+eigenvectors. At coincidence combine the nodes, obtaining $c=1$.
+For $q_i$ proportional to $e^{2Li}$, all off-diagonal entries tend
+to zero as $L\to\infty$, so $c(Q)\to r$. This last sharpness is
+for pointwise kernels, not a physical trace-score lower bound. $\square$
+
+**Theorem 1151.2 (Ordinary product-source recovery at the exact profile).**
+Let $\rho=p\otimes\tau$ and let $\sigma$ be any joint density on
+$R\otimes E$ with $D(\rho\Vert\sigma)<\infty$. Put
+$$
+Q=\operatorname{Tr}_E\sigma,\quad
+\Delta=D(\rho\Vert\sigma)-D(p\Vert Q),\quad
+Y=\mathcal R_\sigma(p),\quad
+\mathcal R_\sigma(X)=\sqrt\sigma
+ ((Q^{-1/2}XQ^{-1/2})\otimes I_E)\sqrt\sigma.
+$$
+On $\operatorname{supp}Q$ the map is CPTP. With $c=c(Q)$ from
+(1151.1), $\gamma=\max(0,1-c\Delta/2)$, and $r$ the number of
+distinct positive eigenvalues of $Q$, one has
+$$
+F(\rho,Y)\ge\gamma,\qquad
+\|\rho-Y\|_1^2\le4(1-\gamma^2)\le4c\Delta\le4r\Delta.
+\tag{1151.4}
+$$
+In particular for a faithful retained qubit
+$$
+\|\rho-Y\|_1^2\le\frac8{1+k}\Delta,\qquad
+F(\rho,Y)\ge\max(0,1-\Delta/(1+k)). \tag{1151.5}
+$$
+The formula uses $k=1$ at equal eigenvalues. It gives coefficient
+six throughout $k\ge1/3$, for every product source and every joint
+reference, with no environmental-marginal or perturbation condition.
+The uniform coefficient eight persists along arbitrary supported
+spectral collapse; the rank-one supported endpoint has coefficient four.
+
+Proof. First suppose $\sigma,\tau$ faithful and restrict $R$ to
+$\operatorname{supp}Q$. Vectorize environmental matrices in $E\otimes F$
+using one fixed orthonormal basis, and define
+$$
+M=\sigma\otimes(\tau^T)^{-1},\qquad
+V\psi=\psi\otimes|\sqrt\tau\rangle,\qquad
+W=\sqrt M\,VQ^{-1/2},\qquad K=\log Q-V^*\log M V.
+$$
+Since $\operatorname{Tr}\tau=1$, $V$ is an isometry. Evaluating the
+inverse ancillary density against $|\sqrt\tau\rangle$ gives
+$V^*MV=\operatorname{Tr}_E\sigma=Q$. Also
+$$
+V^*\log M V
+=\operatorname{Tr}_E[(I\otimes\tau)\log\sigma]
+ -\operatorname{Tr}(\tau\log\tau)I,\qquad
+\Delta=\operatorname{Tr}(pK). \tag{1151.6}
+$$
+The latter is exactly the product logarithm cancellation. The displayed
+partial trace is Hermitian; it equals the sandwich by $\sqrt\tau$
+under the environmental partial trace.
+
+Now $W^*W=I$. In an eigenbasis of $\tau$ the inverse square root
+cancels the ancillary $\sqrt\tau$, giving
+$$
+W\psi=(\sqrt\sigma\otimes I_F)
+ (Q^{-1/2}\psi\otimes|I_E\rangle).
+$$
+Consequently $\operatorname{Tr}_F(VpV^*)=\rho$ and
+$\operatorname{Tr}_F(WpW^*)=Y$ for the actual ordinary Petz return.
+The Kraus trace identity is
+$\sum_e L_e^*L_e=Q^{-1/2}(\operatorname{Tr}_E\sigma)Q^{-1/2}=I$,
+where $L_e=\sqrt\sigma(Q^{-1/2}\otimes|e\rangle)$.
+No marginal of $Y$ is prescribed or replaced.
+
+Let $H=(V-W)^*(V-W)$ and take a common purification of $p$.
+The resulting unit purifications have overlap
+$z=\operatorname{Tr}(pV^*W)$ and
+$\operatorname{Re}z=1-\operatorname{Tr}(pH)/2$.
+The overlap need not be real. Root fidelity dominates $|z|$, hence
+its real part; pure-state trace distance followed by partial trace gives
+$$
+F(\rho,Y)\ge\max(0,1-\operatorname{Tr}(pH)/2),\qquad
+\|\rho-Y\|_1^2\le4\operatorname{Tr}(pH). \tag{1151.7}
+$$
+
+To compare $H,K$, use the positive spectral matrix measure
+$A(dx)=V^*1_M(dx)V$. Its exact moments are $\int A=I$ and
+$\int xA=Q$. In a full $Q$ eigenbasis, including multiplicities,
+these moments give
+$$
+H_{ij}=\int A_{ij}(dx)h_i(x)h_j(x),\qquad
+h_i(x)=1-\sqrt{x/q_i}=-(x-q_i)\ell_i(x). \tag{1151.8}
+$$
+Let $L_{ij}(x)$ be the linear interpolant of $\log x$ at $q_i,q_j$,
+or its tangent when $q_i=q_j$. The moments give
+$K_{ij}=\int A_{ij}(dx)[L_{ij}(x)-\log x]$ exactly.
+The resolvent interpolation remainder, with its sign explicit, is
+$$
+\frac1{x+s}-\left[\frac{q_j-x}{q_j-q_i}\frac1{q_i+s}
+ +\frac{x-q_i}{q_j-q_i}\frac1{q_j+s}\right]
+=\frac{(x-q_i)(x-q_j)}{(x+s)(q_i+s)(q_j+s)}.
+$$
+Integrating the logarithm representation therefore gives
+$$
+K_{ij}=\int A_{ij}(dx)(x-q_i)(x-q_j)(B_x)_{ij}. \tag{1151.9}
+$$
+The tangent follows continuously. Lemma 1151.1 extends to repeated
+nodes by combining equal-node coordinates. At each $x$, Schur multiply
+$cB_x-\ell\ell^T\succeq0$ by the positive matrix
+$\operatorname{diag}(x-q_i)A(dx)\operatorname{diag}(x-q_i)$.
+Summation over the finite spectrum of $M$ proves $H\preceq cK$.
+No division by $x-q_i$ is used; physical spectral coincidences are
+included. Trace against any $p\succeq0$ and apply (1151.7).
+The stronger nonlinear bound in (1151.4) follows from root fidelity
+and Fuchs–van de Graaf. The scalar inequality
+$1-\max(0,1-t/2)^2\le t$ for $t\ge0$ gives its linear form.
+
+Here are the supported limits. Positivity and the partial trace imply
+$\operatorname{supp}\sigma\subseteq\operatorname{supp}Q\otimes E$.
+Finite $D(\rho\Vert\sigma)$ puts $\rho$ there and makes
+$D(p\Vert Q)$ finite. Restrict to that retained support. For faithful
+$\sigma$ and singular $\tau$, replace $\tau$ by faithful densities;
+finite-dimensional entropy continuity and the fixed bounded
+$\log\sigma$ give convergence of the true loss. The recovered state
+is independent of $\tau$, so all state bounds pass to the limit.
+For singular $\sigma$, after this step use
+$\sigma_\varepsilon=(1-\varepsilon)\sigma+
+\varepsilon I/(\dim R\dim E)$ on the restricted joint space.
+Its marginal is $Q_\varepsilon=(1-\varepsilon)Q+
+\varepsilon I/\dim R$, preserving all positive multiplicities and
+all distinct-node groups. In a $\sigma$ eigenbasis the finite-source
+support condition removes zero-eigenvalue contributions, so
+$D(\rho\Vert\sigma_\varepsilon)\to D(\rho\Vert\sigma)$.
+On this retained support $Q_\varepsilon^{-1/2}\to Q^{-1/2}$;
+square roots and the ordinary return converge. Distinct nodes stay
+distinct, and strict positivity of their $G$ gives
+$c(Q_\varepsilon)\to c(Q)$. Thus every bound survives.
+An ambient CPTP completion is obtained by projecting onto
+$\operatorname{supp}Q$ and sending the complementary trace to one fixed
+density. It agrees with the displayed map on every source here.
+All constants are pointwise independent of spectral floors, so the
+uniform qubit bound also holds along sequences collapsing on either
+side. $\square$
+
+**Proposition 1151.3 (Sharp abstract compression coefficient).**
+The constant $c(Q)$ is also the least uniform constant in
+$H\preceq cK$ for all positive finite-dimensional compressions
+$V^*MV=Q$ at this fixed positive $Q$. This does not assert sharpness
+of the physical trace coefficient $4c(Q)$.
+
+Proof. The upper bound was proved above without using the tensor form
+of $M,V$. Choose one vector per distinct eigenvalue and let
+$V=(e_1,\ldots,e_r)$ in dimension $r+1$. With fixed $x>0$ set
+$$
+M_\varepsilon=\operatorname{diag}(q_1,\ldots,q_r,x)
+ +\varepsilon\sum_{i=1}^r(|i\rangle\langle r+1|
+ +|r+1\rangle\langle i|).
+$$
+The Schur complement gives positivity whenever
+$\varepsilon^2\sum_i q_i^{-1}<x$, and the compression is exactly $Q$.
+The resolvent expansion under the convergent logarithm integral gives
+$K_\varepsilon/\varepsilon^2\to B_x$ in norm.
+For the positive square root its derivative solves the Sylvester
+ equation; the $(r+1,i)$ entry is
+$1/(\sqrt x+\sqrt{q_i})$ and the compressed derivative is zero.
+Thus $H_\varepsilon/\varepsilon^2\to\ell(x)\ell(x)^T$.
+Every uniform compression constant must bound
+$\ell(x)^TB_x^{-1}\ell(x)$ for every $x$. Lemma 1151.1's
+$x\to\infty$ limit gives $c(Q)$. Multiplicity is restored by
+adding untouched coordinates. In the two-node case, sufficiently
+separated nodes have $2/(1+k)>3/2$; hence a uniform $3/2$
+comparison fails in this abstract class. The tensor form of the physical
+experiment and its final partial trace impose extra constraints, so
+this witness supplies no physical trace-score lower bound. $\square$
+
+**Corollary 1151.4 (One actual receiver and bounded collective risk).**
+Fix $\sigma,\tau$ and any finite labelled family
+$\rho_j=p_j\otimes\tau$ with finite supported losses
+$\Delta_j\le\delta$. For every integer $n\ge1$, the actual partial
+trace simulates the retained experiment exactly, while the single
+ordinary receiver $\mathcal R_\sigma^{\otimes n}$ satisfies
+$$
+\frac12\|\rho_j^{\otimes n}-\mathcal R_\sigma(p_j)^{\otimes n}\|_1
+\le\sqrt{1-\max(0,1-c(Q)\delta/2)^{2n}}. \tag{1151.10}
+$$
+For every prior and every loss in $[0,1]$, including collective
+measurements, the optimal retained risk minus the optimal joint risk
+lies between zero and the right side of (1151.10). It tends to zero
+whenever $n\delta\to0$ with bounded $c(Q)$. For nonidentical product
+experiments the product of their nonnegative fidelity lower bounds
+replaces the $n$th power.
+
+Proof. Use the common completed channel just constructed; it depends
+only on $\sigma$ and not on the label. Root fidelity is multiplicative
+on tensor products, and Fuchs–van de Graaf gives (1151.10) for the
+actual returned states. Pull a joint decision POVM back through this
+same channel on every label. Each label's loss operator is an effect,
+so its expectation changes by at most half the full trace distance.
+Forward simulation gives the opposite risk inequality. Finally
+$1-(1-u)^{2n}\le2nu$ for $u\in[0,1]$ proves the stated limit.
+The same argument gives the heterogeneous product formula. $\square$
+
+### 1151.1. Antecedents, exact replay and attribution
+
+The complete supplied root [proof](../../../replay/petz-spectrum-1151/proof.txt)
+is preserved unchanged. Its phrase "real overlap" is corrected in
+(1151.7) to "real part of the overlap"; the theorem is unchanged.
+The independently written [exact replay](../../../replay/petz-spectrum-1151/exact_replay.py)
+checks the two rational residue decompositions, zero sum of residues,
+logarithm doubling, interpolation sign and tangent, scaling, two-node
+rank-one algebra, a coherent physical compression and its actual return,
+an exact nonreal-overlap witness, and the star square-root derivative.
+Run `python3 -B exact_replay.py` with assertions enabled, Python 3 and
+SymPy 1.14.0; its [output](../../../replay/petz-spectrum-1151/exact-output.json)
+is deterministic. Infinite products, supported limits and universal
+quantifiers are proved above, not inferred from numerical examples.
+
+The prior-source comparison is fixed at the stated audit SHA.
+I Theorem 40.1 and XXI Theorem 1144.1 concern a retained off-diagonal
+reference slice; the latter removes an environmental-label restriction
+but keeps a relative-radius hypothesis. XXII Theorem 1147.1 assumes
+conditional-matrix commutation for a controlled reference. These are
+useful stronger estimates in their own classes and do not alone cover
+an arbitrary coherent joint reference at a product source.
+XIII Corollary 948.6 and Theorem 949.1 already supply the unrestricted
+spectral-count product-source bound and normalized tensor consequence.
+XIII Lemma 951.1 is exactly (1151.2); XIV (952.8) and XV (976.8)
+already give the two-node bare Gram coefficient $2/(1+k)$.
+XV (976.22) even refines the physical estimate using environmental
+columns under its additional hypotheses. XVII Theorem 1029.1 already
+identifies the same inverse normalized-Cauchy Gram functional for a
+Schur bridge. The present contribution is its application to arbitrary
+positive compressions and arbitrary product-source Petz experiments,
+with the exact uniform-in-$x$ optimality, the square-root-Gram count
+proof and explicit supported endpoints. It is `repo-derived`; no
+external-priority claim is made for the identity, the count bound, the
+two-node coefficient, Euler's product, or Gaussian/gamma positivity.
+
+For literature scope, the publication auditor read
+Carlen–Vershynina, [*Recovery and the Data Processing Inequality for
+quasi-entropies*, (1.6)](https://arxiv.org/html/1710.08080v3), which
+has a quartic error and a modular-operator-dependent constant, and
+Wilde, [*Recoverability in quantum information theory*, Theorem 4,
+(3.18)–(3.20)](https://arxiv.org/html/1505.04661v5), which optimizes
+over rotated Petz maps. These are distinct statements, and this bounded
+comparison is not an exhaustive literature-priority certification.
+Petz's quasi-entropy/Jensen framework, finite spectral calculus,
+Schur products, Cauchy–Schwarz, purification and Fuchs–van de Graaf
+are standard antecedents rather than newly claimed ingredients.
+
+Authorship: the root research author supplied the product compression,
+distinct-pole residue proof, square-root-Gram argument, profile formula
+and abstract witness. This independent publication auditor checked those
+arguments, corrected the overlap wording, expanded the supported and
+operational proofs, supplied the exact replay, and established the
+older-source attributions above. The supplied [oracle answer](../../../replay/petz-spectrum-1151/oracle-answer.txt)
+only reduced the two-node problem and left the distinct-pole inequality
+unproved. Its displayed functional line drops the measure weight and is
+not used; no oracle proof or fresh oracle review is claimed. The
+[provenance bundle](../../../replay/petz-spectrum-1151/provenance.json)
+records exact artifact hashes. General correlated sources, unrestricted
+$C(2)=6$, and physical sharpness of $4c(Q)$ remain unproved here.
+This is a proof-bearing ordinary Theory publication, with native intake;
+no Lean/kernel verification or frozen coverage is asserted.
+
+## 追加锚（本行以下为增补区）

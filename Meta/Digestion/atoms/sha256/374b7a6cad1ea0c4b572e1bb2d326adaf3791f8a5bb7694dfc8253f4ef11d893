@@ -1,0 +1,31 @@
+**Proposition 1151.3 (Sharp abstract compression coefficient).**
+The constant $c(Q)$ is also the least uniform constant in
+$H\preceq cK$ for all positive finite-dimensional compressions
+$V^*MV=Q$ at this fixed positive $Q$. This does not assert sharpness
+of the physical trace coefficient $4c(Q)$.
+
+Proof. The upper bound was proved above without using the tensor form
+of $M,V$. Choose one vector per distinct eigenvalue and let
+$V=(e_1,\ldots,e_r)$ in dimension $r+1$. With fixed $x>0$ set
+$$
+M_\varepsilon=\operatorname{diag}(q_1,\ldots,q_r,x)
+ +\varepsilon\sum_{i=1}^r(|i\rangle\langle r+1|
+ +|r+1\rangle\langle i|).
+$$
+The Schur complement gives positivity whenever
+$\varepsilon^2\sum_i q_i^{-1}<x$, and the compression is exactly $Q$.
+The resolvent expansion under the convergent logarithm integral gives
+$K_\varepsilon/\varepsilon^2\to B_x$ in norm.
+For the positive square root its derivative solves the Sylvester
+ equation; the $(r+1,i)$ entry is
+$1/(\sqrt x+\sqrt{q_i})$ and the compressed derivative is zero.
+Thus $H_\varepsilon/\varepsilon^2\to\ell(x)\ell(x)^T$.
+Every uniform compression constant must bound
+$\ell(x)^TB_x^{-1}\ell(x)$ for every $x$. Lemma 1151.1's
+$x\to\infty$ limit gives $c(Q)$. Multiplicity is restored by
+adding untouched coordinates. In the two-node case, sufficiently
+separated nodes have $2/(1+k)>3/2$; hence a uniform $3/2$
+comparison fails in this abstract class. The tensor form of the physical
+experiment and its final partial trace impose extra constraints, so
+this witness supplies no physical trace-score lower bound. $\square$
+

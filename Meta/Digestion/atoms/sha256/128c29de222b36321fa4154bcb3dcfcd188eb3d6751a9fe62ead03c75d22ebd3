@@ -1,0 +1,90 @@
+**Corollary 1151.4 (One actual receiver and bounded collective risk).**
+Fix $\sigma,\tau$ and any finite labelled family
+$\rho_j=p_j\otimes\tau$ with finite supported losses
+$\Delta_j\le\delta$. For every integer $n\ge1$, the actual partial
+trace simulates the retained experiment exactly, while the single
+ordinary receiver $\mathcal R_\sigma^{\otimes n}$ satisfies
+$$
+\frac12\|\rho_j^{\otimes n}-\mathcal R_\sigma(p_j)^{\otimes n}\|_1
+\le\sqrt{1-\max(0,1-c(Q)\delta/2)^{2n}}. \tag{1151.10}
+$$
+For every prior and every loss in $[0,1]$, including collective
+measurements, the optimal retained risk minus the optimal joint risk
+lies between zero and the right side of (1151.10). It tends to zero
+whenever $n\delta\to0$ with bounded $c(Q)$. For nonidentical product
+experiments the product of their nonnegative fidelity lower bounds
+replaces the $n$th power.
+
+Proof. Use the common completed channel just constructed; it depends
+only on $\sigma$ and not on the label. Root fidelity is multiplicative
+on tensor products, and Fuchs–van de Graaf gives (1151.10) for the
+actual returned states. Pull a joint decision POVM back through this
+same channel on every label. Each label's loss operator is an effect,
+so its expectation changes by at most half the full trace distance.
+Forward simulation gives the opposite risk inequality. Finally
+$1-(1-u)^{2n}\le2nu$ for $u\in[0,1]$ proves the stated limit.
+The same argument gives the heterogeneous product formula. $\square$
+
+### 1151.1. Antecedents, exact replay and attribution
+
+The complete supplied root [proof](../../../replay/petz-spectrum-1151/proof.txt)
+is preserved unchanged. Its phrase "real overlap" is corrected in
+(1151.7) to "real part of the overlap"; the theorem is unchanged.
+The independently written [exact replay](../../../replay/petz-spectrum-1151/exact_replay.py)
+checks the two rational residue decompositions, zero sum of residues,
+logarithm doubling, interpolation sign and tangent, scaling, two-node
+rank-one algebra, a coherent physical compression and its actual return,
+an exact nonreal-overlap witness, and the star square-root derivative.
+Run `python3 -B exact_replay.py` with assertions enabled, Python 3 and
+SymPy 1.14.0; its [output](../../../replay/petz-spectrum-1151/exact-output.json)
+is deterministic. Infinite products, supported limits and universal
+quantifiers are proved above, not inferred from numerical examples.
+
+The prior-source comparison is fixed at the stated audit SHA.
+I Theorem 40.1 and XXI Theorem 1144.1 concern a retained off-diagonal
+reference slice; the latter removes an environmental-label restriction
+but keeps a relative-radius hypothesis. XXII Theorem 1147.1 assumes
+conditional-matrix commutation for a controlled reference. These are
+useful stronger estimates in their own classes and do not alone cover
+an arbitrary coherent joint reference at a product source.
+XIII Corollary 948.6 and Theorem 949.1 already supply the unrestricted
+spectral-count product-source bound and normalized tensor consequence.
+XIII Lemma 951.1 is exactly (1151.2); XIV (952.8) and XV (976.8)
+already give the two-node bare Gram coefficient $2/(1+k)$.
+XV (976.22) even refines the physical estimate using environmental
+columns under its additional hypotheses. XVII Theorem 1029.1 already
+identifies the same inverse normalized-Cauchy Gram functional for a
+Schur bridge. The present contribution is its application to arbitrary
+positive compressions and arbitrary product-source Petz experiments,
+with the exact uniform-in-$x$ optimality, the square-root-Gram count
+proof and explicit supported endpoints. It is `repo-derived`; no
+external-priority claim is made for the identity, the count bound, the
+two-node coefficient, Euler's product, or Gaussian/gamma positivity.
+
+For literature scope, the publication auditor read
+Carlen–Vershynina, [*Recovery and the Data Processing Inequality for
+quasi-entropies*, (1.6)](https://arxiv.org/html/1710.08080v3), which
+has a quartic error and a modular-operator-dependent constant, and
+Wilde, [*Recoverability in quantum information theory*, Theorem 4,
+(3.18)–(3.20)](https://arxiv.org/html/1505.04661v5), which optimizes
+over rotated Petz maps. These are distinct statements, and this bounded
+comparison is not an exhaustive literature-priority certification.
+Petz's quasi-entropy/Jensen framework, finite spectral calculus,
+Schur products, Cauchy–Schwarz, purification and Fuchs–van de Graaf
+are standard antecedents rather than newly claimed ingredients.
+
+Authorship: the root research author supplied the product compression,
+distinct-pole residue proof, square-root-Gram argument, profile formula
+and abstract witness. This independent publication auditor checked those
+arguments, corrected the overlap wording, expanded the supported and
+operational proofs, supplied the exact replay, and established the
+older-source attributions above. The supplied [oracle answer](../../../replay/petz-spectrum-1151/oracle-answer.txt)
+only reduced the two-node problem and left the distinct-pole inequality
+unproved. Its displayed functional line drops the measure weight and is
+not used; no oracle proof or fresh oracle review is claimed. The
+[provenance bundle](../../../replay/petz-spectrum-1151/provenance.json)
+records exact artifact hashes. General correlated sources, unrestricted
+$C(2)=6$, and physical sharpness of $4c(Q)$ remain unproved here.
+This is a proof-bearing ordinary Theory publication, with native intake;
+no Lean/kernel verification or frozen coverage is asserted.
+
