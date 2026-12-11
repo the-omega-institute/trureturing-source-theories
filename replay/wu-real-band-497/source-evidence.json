@@ -1,0 +1,83 @@
+{
+  "checked_utc": "2026-12-11T12:27:12.140795+00:00",
+  "official": [
+    {
+      "url": "https://arxiv.org/abs/2610.33686",
+      "bytes": 38313,
+      "sha256": "64db260ace7dd8d66b8fbb3e0b68b1ed495ac4066a3b82a135a6163884381cc1",
+      "versions_listed": [
+        "[v1]"
+      ],
+      "submission_history_excerpt": "Submission history  From: Jinsong Wu [ view email ]            [v1] \n        Sat, 24 Oct 2026 14:09:15 UTC (39 KB) \n \n   \n   \n      \n        \n       Full-text links: \n       Access Paper: \n       \n   \nView a PDF of the paper titled Sharp Logarithmic Sobolev Inequalities for $q$-Araki-Woods Ornstein-Uhlenbeck Semigroups, by Jinsong Wu   View PDF   <a href=\"https://arxiv.org/html/2610.33686v1\" class=\"abs-butto"
+    },
+    {
+      "url": "https://arxiv.org/html/2610.33686v1",
+      "bytes": 1000582,
+      "sha256": "c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892",
+      "identical_to_preserved_official_html": true
+    }
+  ],
+  "theory": {
+    "root": "/Users/macstudio/omega/trureturing-source-theories",
+    "pin": "9b09f74bd7483c8c139af469d28445f55bd98b6e",
+    "head": "9b09f74bd7483c8c139af469d28445f55bd98b6e",
+    "files": [
+      {
+        "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md",
+        "bytes": 192051,
+        "sha256": "169e2dbb8c1a655e8cc7db9fb9f1540907e2d2faf1badb3a4c29d99270378485",
+        "working_bytes_equal_exact_pin": true
+      },
+      {
+        "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md",
+        "bytes": 440207,
+        "sha256": "d2047bbd334c0595677f9f6f2077ecd32a7d8542b64fe18eb852a3dcb6a92511",
+        "working_bytes_equal_exact_pin": true
+      },
+      {
+        "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md",
+        "bytes": 75867,
+        "sha256": "a5663347c8d36839c3ab93d2613a83d40563b8687ba7f778a8933f8bf8bbfa43",
+        "working_bytes_equal_exact_pin": true
+      }
+    ]
+  },
+  "progress": {
+    "issues": [
+      {
+        "html_url": "https://github.com/the-omega-institute/trureturing-requests/issues/1256",
+        "title": "[Formalization] Wu cubic CAR cold marginal spectral sectors",
+        "state": "open",
+        "updated_at": "2026-12-11T10:56:59Z",
+        "comments": 122
+      },
+      {
+        "html_url": "https://github.com/the-omega-institute/trureturing-requests/issues/1144",
+        "title": "[Formalization] Wu cubic inequality at all finite unequal odds with repeated middle roots",
+        "state": "open",
+        "updated_at": "2026-12-03T00:34:52Z",
+        "comments": 4
+      }
+    ],
+    "latest_1256_comment": {
+      "html_url": "https://github.com/the-omega-institute/trureturing-requests/issues/1256#issuecomment-7618194337",
+      "updated_at": "2026-12-11T10:56:59Z",
+      "body": "Scoped formalization follow-up: Theory \u00a7496, two quantitative independent-field CAR cubic boxes and the physical instantaneous R\u00e9nyi derivative.\n\nAccepted in [Theory PR #1233](https://github.com/the-omega-institute/trureturing-source-theories/pull/1233), exact merge `9976642fad2531bc046baba01687525593c16a75`: [\u00a7496 and complete proof](https://github.com/the-omega-institute/trureturing-source-theories/blob/9976642fad2531bc046baba01687525593c16a75/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md#496-two-quantitative-all-frame-cubic-boxes-and-instantaneous-physical-r\u00e9nyi-decay) \u00b7 [portable exact replay and version receipts](https://github.com/the-omega-institute/trureturing-source-theories/tree/9976642fad2531bc046baba01687525593c16a75/replay/wu-quantitative-boxes-496).\n\nSource ID: `wu-cubic-signed-cold-spectral-transfer-continuation-x`. Theorem 496.1 and its complete proof are canonical atom [`b3401594c9cb21435bdec48f66f80c33da23e95a839f2f0ee55f2a2a55299811`](https://github.com/the-omega-institute/trureturing-source-theories/blob/9976642fad2531bc046baba01687525593c16a75/Meta/Digestion/atoms/sha256/b3401594c9cb21435bdec48f66f80c33da23e95a839f2f0ee55f2a2a55299811), with [native context](https://github.com/the-omega-institute/trureturing-source-theories/blob/9976642fad2531bc046baba01687525593c16a75/Meta/Digestion/backfill/wu-cubic-signed-cold-spectral-transfer-continuation-x/context/b3401594c9cb21435bdec48f66f80c33da23e95a839f2f0ee55f2a2a55299811.json). The introduction/provenance atom is `207342f6fb77584bf4d7859fc0891187fe4ce50ad810360c5f0fe08910f72c89`. Both remain residual-open for formalization. Please add this scope to the existing request, retaining its earlier scopes.\n\nFormalize the literal signed model of Jinsong Wu, [arXiv:2610.33686v1, (3.54)](https://arxiv.org/html/2610.33686v1#S3.E54), with ordinary trace and natural logarithms. In occupation order 00,01,10,11 and zero-based matrix units retain J\u2081=Z\u2297e=E\u2080\u2081\u2212E\u2082\u2083, J\u2082=e\u2297I=E\u2080\u2082+E\u2081\u2083, d_t=diag(1,t\u00b3)/(1+t\u00b3), D=d_r\u2297d_R, G=D^(1/6), (t\u2081,t\u2082)=(R,r), a_t=1/(1+t\u00b3), b_t=1\u2212a_t, K_J(X)={J*J,X}/2\u2212J*XJ and L=\u03a3\u2c7c(2a_(t\u2c7c)K_(J\u2c7c)+2b_(t\u2c7c)K_(J\u2c7c*)). Use \u03b1(R)=3(R\u00b2\u22121)/[4(R\u00b2+R+1)log R], \u03b1(1)=1/2, M=GXG, T=Tr M\u00b3, H_D=Tr(M\u00b3log M\u00b3)\u2212T log T\u2212Tr(M\u00b3log D), E=(9/8)Tr(M\u00b2GL(X)G), and \u0394=E\u2212\u03b1(R)H_D.\n\n- For every nonzero complex Hermitian PSD X, write its ordered Gibbs-sandwiched spectrum as h(u,y,x,1), h>0. Prove the strict bound in every complex eigenframe, including rank-three and repeated-root inputs, on either of the two alternative boxes: (i) 1\u2264r\u2264R\u226421/5, 0\u2264u\u22641/2, 997/1000\u2264y\u2264x\u22641; or (ii) 1\u2264r\u2264R\u22647/5, 0\u2264u\u22641/2, 199/200\u2264y\u2264x\u22641. Prove \u0394>C\u1d62h\u00b3>h\u00b3/80 and \u0394/T>1/250 with exact C\u1d62=2933608841549827/234650000000000000 and C\u1d62\u1d62=14170863553/1040000000000. The boxes are alternatives, and the physical fields vary independently subject to their displayed ordering.\n- Preserve the pinned Theorem 34.3 mass-table anchor, the modewise auxiliary frames and controlled parity conjugation. Prove the sharper pure-energy loss coefficient (9/2)b_R and the fixed-frame continuum estimate (496.5), including the undifferentiated zero root. Establish the exact rational logarithm enclosures and strict constants; finite replay is supporting arithmetic evidence, not a replacement for the quantified proof.\n- For the actual physical density \u03c3=D^(1/2)XD^(1/2)/Tr(DX), retain the literal trace-dual generator and prove L_*C_D=C_DL, C_D(X)=D^(1/2)XD^(1/2). For \u03c3_\u03c4=exp(\u2212\u03c4L_*)\u03c3 and F(\u03c4)=D\u0303\u2083(\u03c3_\u03c4\u2225D), prove F\u2032(0)<\u2212(4\u03b1(R)/3)F(0)\u22122/375. Include singular inputs, the polynomial identity F\u2032=\u22124E/(3T), and the noncommuting Jensen comparison H_D/T\u2265F; the auxiliary M\u00b3/T does not replace the evolving physical state.\n- With the original norm N_s and B_s clock specified in \u00a7496, prove t\u2032(0)=1/[8\u03b1(R)] and the first-order bound d/d\u03b7 log N_(3+\u03b7)(exp[\u2212t(\u03b7)L]X)|_(0+)<\u22121/[2250\u03b1(R)]\u2264\u22121/1125, including R=1 by continuity. Keep the original physical time normalization.\n\nThe December 11 original author's quantitative specialization/physical transfer and independent auditor's sharper coefficient/two widened boxes are attributed separately; their exact source hashes are in `replay-inputs.json` and `replay-result.json`. The prior proof is pinned at Theory `f7793740bb84fe42c7b0242c5f57b55d00445f38`. Theorem 33.1's equal-attained-odds, all-complex-PSD, exponent-three result is inherited. Its preserved moderator receipt concerns exactly four upper-cone slabs (72,016 certified leaves, 470 disjoint, maximum depth 19); other sectors retain their separately reviewed inherited premises. This publication does not claim a new equal-odds proof or a new all-sector rerun.\n\nValidation: Portable replay from the linked sparse publication worktree passed all 34 exact rational/package checks. Scoped native ingest exited 0 with coarse_fallbacks=0 and added two residual-open atoms. A repeated ingest added zero atoms/CAS entries and made no byte changes. The manuscript is 2,916/5,000 lines; all 182,505 prior manuscript bytes, all 58 existing atom/source records, and every prior version in 57 context histories are preserved. All normal PR checks passed at head f3baca363a30913d65e6b26631fb2e472055c0bb. All 72 changed remote paths plus unchanged source metadata matched byte for byte at both submitted head and accepted merge. All three genuine first dev push workflows succeeded on the exact merge at attempt 1: [CodeQL](https://github.com/the-omega-institute/trureturing-source-theories/actions/runs/48767924744); [Theory checks](https://github.com/the-omega-institute/trureturing-source-theories/actions/runs/48767924960); [Manuscript reader](https://github.com/the-omega-institute/trureturing-source-theories/actions/runs/48767925354). Exact accepted source bytes, scope/version receipts and CI responses are retained in the durable research publication directory.\n\nThis follow-up is limited to the displayed two-mode CAR cubic boxes and instantaneous quantitative margin. No box invariance or all-time unequal-field quantitative decay is asserted. Unrestricted unequal-field cubic inputs, the remaining mode/sign/exponent quantifiers, and the exact-time equivalence in Conjecture 3.14 remain outside this result. No Lean/kernel proof, frozen status, or original-frontier resolution is claimed.\n"
+    },
+    "scope": "Targeted registration progress only; not an exhaustive literature or external-priority search.",
+    "unauthenticated_api_first_attempt": "HTTP 403 rate-limit; authenticated local gh read succeeded without windows or login."
+  },
+  "overlap": {
+    "inherited": "Real directed cell, cubic support opening/floor architecture, local Gibbs theorem, prior orbit/tubes, cubic physical transfer.",
+    "new": "Real mass-weighted stationarity floor; analytic cap threshold for energy transport; exact dense complex counterexample to normalized cubic pointwise domination.",
+    "main_scoped_search": "No matches for minimizer|kernel.open|support.open|cubic.*dominat|cap.normalized in local D5/S3/Quantum/Semigroups/Wu*.lean; no exhaustive library novelty claim."
+  },
+  "restrictions": {
+    "theory_read_only": true,
+    "builds": false,
+    "worktree": false,
+    "remote_writes": false,
+    "delegation": false,
+    "extra_pro_or_sshx_seats": false
+  }
+}

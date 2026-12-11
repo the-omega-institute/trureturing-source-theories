@@ -1,0 +1,27 @@
+{
+  "created_utc": "2026-12-11T12:29:18.649343+00:00",
+  "theory_pin": "9b09f74bd7483c8c139af469d28445f55bd98b6e",
+  "files": {
+    "proof.txt": {
+      "bytes": 19060,
+      "sha256": "987c30b3357a6a005dafb22bf43407d6b9a831629091a0678661e4584e9a2934"
+    },
+    "replay.py": {
+      "bytes": 9594,
+      "sha256": "bc3157e1fef6e0cc506b501e1ef35a0cea6ad1755d4178a6217fb2ac63e813c0"
+    },
+    "replay-result.json": {
+      "bytes": 3758,
+      "sha256": "2b58239bf4c4962bd757473c960c307b93d23f7e2bb748286c2d489f6818c864"
+    },
+    "source-evidence.json": {
+      "bytes": 10687,
+      "sha256": "05810ec492195479bc6e776e6719cb31b0708401b09ce5d36c9da394ba183124"
+    }
+  },
+  "replay_command": "python3 -B replay.py",
+  "checks": 76,
+  "scope": "Ordinary proof and exact supporting evidence. No Lean, build, independent review or remote publication.",
+  "retention": "All generated durable files are research/evidence delivery. No temporary cache or build products; original runner brief/log retained.",
+  "write_scope": "Durable wu-real-band directory, plus the two runner-required thinking artifact files."
+}

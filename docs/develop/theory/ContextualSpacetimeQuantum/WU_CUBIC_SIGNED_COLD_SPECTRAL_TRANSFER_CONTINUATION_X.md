@@ -2914,3 +2914,226 @@ Neither box is asserted invariant under the flow. The decay improvement is insta
 [wu496-receipt]: ../../../../replay/wu-quantitative-boxes-496/full-replay-receipt.json
 
 ## 追加锚（本行以下为增补区）
+
+## 497. Real-exponent minimizer compactification and a strict physical obstruction to cubic transport
+
+This append publishes the December 11 real-band author's ordinary proof and its completed independent approval at the read pin `9b09f74bd7483c8c139af469d28445f55bd98b6e`. The author supplies the real-mass weighted minimizer floor, cap-threshold comparison and dense complex witness. One independent reviewer approved the stated scope, reproduced all 76 author checks and checked the physical contraction through a separate exact code path. The preserved inputs and attribution are in the portable package. [Proof](../../../../replay/wu-real-band-497/proof.txt) · [Independent approval](../../../../replay/wu-real-band-497/audit.txt) · [Provenance](../../../../replay/wu-real-band-497/provenance.json)
+
+Jinsong Wu's original target is (3.54) with coefficient (3.55) for every finite signed-spin system, exchange-sign choice, real exponent and positive invertible input within the physical cap. Theorem 3.12 already covers the crossing range $p\le2\le r$, and the tracial case is established. The directed real cells and coefficient order below are inherited from all-real Lemmas 3.1–3.2. Cubic Proposition 34.4 and Corollary 34.5 supply the kernel-opening and reward/stationarity/cut architecture. Theorem 4.4, Theorem 15.1, VIII.459.6 and §§491–496 retain their repeated-middle, local, conjugate and restricted-sector contributions. The present floor extends that architecture over closed real bands. The unrestricted compact interior and Conjecture 3.14 remain open. [Wu v1, Remark 3.15](https://arxiv.org/html/2610.33686v1#S3.E54) · [All-real antecedents](WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md) · [Cubic antecedents](WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md)
+
+**Theorem 497.1 (Real-band whole-kernel descent and an explicit compact criterion).** Use occupation order $00,01,10,11$, ordinary trace and natural logarithms. For $0\le b_w\le b_c\le B<\infty$, put $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$ and
+
+$$
+\begin{gathered}
+d_b=\frac{\operatorname{diag}(1,e^b)}{1+e^b},\qquad D=d_{b_w}\otimes d_{b_c},\qquad
+J_w=e\otimes I=E_{02}+E_{13},\quad J_c=Z\otimes e=E_{01}-E_{23},\\
+K_J(X)=\tfrac12\{J^*J,X\}-J^*XJ,\qquad
+L=\sum_{j=w,c}\frac{2K_{J_j}+2e^{b_j}K_{J_j^*}}{1+e^{b_j}}.
+\end{gathered}
+$$
+
+For $s>1$, set $s'=s/(s-1)$, $K=ss'$, $\theta=1/s$, $G=D^{1/(2s)}$, $M=GXG$, $T=\operatorname{Tr}M^s$ and $\rho=M^s/T$. Define
+
+$$
+\begin{gathered}
+\alpha=\alpha_s=A_s(b_c)=\frac{K\sinh(b_c/(2s))\sinh(b_c/(2s'))}{b_c\sinh(b_c/2)},\qquad A_s(0)=\tfrac12,\\
+\mathcal E_s(M)=\tfrac K4\operatorname{Tr}(M^{s-1}GL(X)G),\\
+H_D(M)=\operatorname{Tr}(M^s\log M^s)-T\log T-\operatorname{Tr}(M^s\log D),\qquad
+\Phi_s(\rho)=\frac{\Delta_s(X)}T=\frac{\mathcal E_s(M)-\alpha H_D(M)}T.
+\tag{497.1}
+\end{gathered}
+$$
+
+These expressions extend continuously to every nonzero PSD input. Every global minimizer over all complex density matrices is faithful. Faithful nonnegativity implies strict positivity for every nonzero singular input.
+
+Fix $1<a\le s\le b<\infty$ and define
+
+$$
+\delta=\min\{1/b,1-1/a\},\quad K_*=\max\{a^2/(a-1),b^2/(b-1)\},\quad
+C=2K_*+1+1/\delta,\quad c_*=\frac2{1+e^B},\quad
+z=\frac{\delta c_*}{4C},\quad \eta=z^{2/\delta},\quad q_*=\eta^7.
+$$
+
+Every global minimizer satisfies $\lambda_{\min}(\rho)/\lambda_{\max}(\rho)\ge q_*$ and $\lambda_{\min}(\rho)\ge q_*/4$. Thus all-state nonnegativity at each such parameter is equivalent to nonnegativity on
+
+$$
+\mathcal C=\{\rho\ge0:\operatorname{Tr}\rho=1,\ \lambda_{\min}(\rho)/\lambda_{\max}(\rho)\ge q_*\}.
+\tag{497.2}
+$$
+
+Strictness off $D$ on $\mathcal C$ implies strictness off $D$ globally. All complex eigenframes, repeated roots and ranks are included.
+
+Proof. Congruence realizes every density by $X=G^{-1}\rho^{1/s}G^{-1}$. Also $\Phi_s(D)=0$. In a fixed complex eigenframe $M=U\operatorname{diag}(x_i)U^*$, set $p_i=x_i^s$, $w^j_{ik}=|(U^*J_jU)_{ik}|^2$ with target $i$ first, $m_j=e^{b_j}$, $u_j=m_j^{1/s}$ and
+
+$$
+\gamma_j=\frac K{2(1+m_j)},\quad A_j=\gamma_ju_j^{s-1},\quad C_j=\gamma_ju_j,\quad
+q_j=\gamma_j(m_j-1)-\alpha b_j.
+$$
+
+The actual signed generator gives the directed cell
+
+$$
+\gamma_j\big[m_jp_i+p_k-u_j^{s-1}p_i^{1-\theta}p_k^\theta-u_jp_i^\theta p_k^{1-\theta}\big]w^j_{ik}.
+\tag{497.3}
+$$
+
+For $n_i^j=\langle v_i,J_j^*J_jv_i\rangle$, its column and row sums are $n_k^j$ and $1-n_i^j$. Substituting $\log D=\sum_j[b_jJ_j^*J_j-\log(1+m_j)I]$ gives the native equality
+
+$$
+\begin{aligned}
+\Phi_s&=c+\alpha S-R/T,\qquad S=\sum_i(p_i/T)\log(T/p_i),\\
+c&=\sum_j\gamma_jm_j-\alpha\sum_j\log(1+m_j),\\
+R&=\sum_{j,i,k}\big[A_jp_i^{1-\theta}p_k^\theta+C_jp_i^\theta p_k^{1-\theta}+q_jp_k\big]w^j_{ik}.
+\end{aligned}
+\tag{497.4}
+$$
+
+All reward coefficients are nonnegative. Indeed $\alpha\le A_s(b_j)$ and, for $m>1$, $u=m^\theta$,
+
+$$
+A_s(b_j)b_j=\frac{K(u-1)(m/u-1)}{2(m-1)},\quad
+(u-1)(m/u-1)\le(\sqrt m-1)^2,\quad
+(m+1)(\sqrt m-1)^2\le(m-1)^2.
+$$
+
+Hence $0\le q_j\le\gamma_j(m_j-1)$, with the zero-field case by continuity. Weighted Young and the actual row and column sums bound each mode's reward per unit mass by
+
+$$
+\max\{(1-\theta)A_j+\theta C_j,\ \theta A_j+(1-\theta)C_j+q_j\}
+\le A_j+C_j+q_j\le2\gamma_jm_j\le K.
+\tag{497.5}
+$$
+
+The penultimate inequality uses $u+m/u\le m+1$. Therefore $0\le R/T\le2K$.
+
+To open a nonempty subset $A$ of zero roots to $\varepsilon>0$, keep the positive roots $S_+$ and the frame fixed. The mixed reward coefficients are
+
+$$
+\begin{aligned}
+c_1&=\sum_j\left[\sum_{i\in S_+,k\in A}A_jx_i^{s-1}w^j_{ik}+\sum_{i\in A,k\in S_+}C_jx_k^{s-1}w^j_{ik}\right],\\
+c_{s-1}&=\sum_j\left[\sum_{i\in S_+,k\in A}C_jx_iw^j_{ik}+\sum_{i\in A,k\in S_+}A_jx_kw^j_{ik}\right].
+\end{aligned}
+$$
+
+If a directed crossing exists, both coefficients are positive and
+
+$$
+\Phi_s(M_\varepsilon)-\Phi_s(M)
+=-\frac{c_1\varepsilon+c_{s-1}\varepsilon^{s-1}}T+o(\varepsilon+\varepsilon^{s-1})<0.
+\tag{497.6}
+$$
+
+Pure and normalization terms are $O(\varepsilon^s)$, and the entropy change is $-(\alpha|A|/T)\varepsilon^s\log(\varepsilon^s)+O(\varepsilon^s)$. Since $s>1$, its logarithmic term is $o(\varepsilon+\varepsilon^{s-1})$. At $s=2$ both displayed coefficients add. If crossings vanish, the positive logarithmic entropy term leads. A whole-kernel opening always has a crossing: otherwise the support projection would commute with both jumps and their adjoints. These generate $M_4(\mathbb C)$, since the warm pair supplies the left matrix factor and $Z\otimes I$, and multiplication by the cold jump supplies $I\otimes e$. Their commutant is scalar. Compactness and continuity now give a faithful global minimizer. If faithful nonnegativity holds, a singular zero would open to a faithful negative state, proving the asserted strictness.
+
+At a minimizer fix one eigenframe and scale its positive masses as $0<p_0\le p_1\le p_2\le p_3=1$, so $T\le4$. Positive diagonal variations remain legitimate at repeated roots. Homogeneity makes all four partial derivatives stationary. Differentiating (497.4) yields
+
+$$
+R_i:=\partial_{p_i}R=R/T+\alpha[\log(T/p_i)-S],\qquad
+p_i^\delta R_i\le C p_i^{\delta/2}.
+\tag{497.7}
+$$
+
+For the bound use $S\ge0$, $\alpha\le1/2$, $R/T\le2K_*$, $(\log4)/2<1$ and $v^{\delta/2}\log(1/v)\le2/(e\delta)\le2/\delta$. All individual reward derivatives are nonnegative. A mixed monomial crossing from $i<k$ to $l\ge k$ contributes to $R_i$ its coefficient times $t(p_l/p_i)^{1-t}$, with $t\in\{\theta,1-\theta\}$. Both exponents are at least $\delta$ and $\min(A_j,C_j)\ge\gamma_j\ge c_*$. Thus its contribution to $p_i^\delta R_i$ is at least $\delta c_*p_l^\delta$ times the directed weight, for either orientation.
+
+For a physical rank-$k$ spectral cut $P$, let $L_0=\sum_j(K_{J_j}+K_{J_j^*})$. Its four Hermitian Majoranas anticommute and square to $I$. Their sixteen words form an orthogonal trace basis. On a word of length $l$, $L_0$ has eigenvalue $l$ for even $l$ and $4-l$ for odd $l$. The empty word is its sole zero mode, so the traceless gap is one. The sum of both directed crossing weights is consequently
+
+$$
+\operatorname{Tr}(PL_0(P))\ge\operatorname{Tr}[(P-kI/4)^2]=\frac{k(4-k)}4.
+\tag{497.8}
+$$
+
+Summing (497.7) over $i<k$ and keeping crossing terms gives $kCp_{k-1}^{\delta/2}\ge\delta c_*p_k^\delta k(4-k)/4\ge\delta c_*p_k^\delta k/4$. Hence $p_{k-1}\ge\eta p_k^2$. Iterating from $p_3=1$ gives $p_2\ge\eta$, $p_1\ge\eta^3$, $p_0\ge\eta^7$. Trace normalization proves the floor. Every negative global minimum, and every zero under nonnegativity, lies in (497.2), proving both equivalences.
+
+For the actual pair $b_w=3\log2$, $b_c=B=12\log2$ and band $[8/7,8]$, these constants are $\delta=1/8$, $K_*=64/7$, $C=191/7$, $c_*=2/4097$, $z=7/12520432$, and the ratio floor is $(7/12520432)^{112}$. This is a reduction to a faithful compact interior. Its complete sign certificate remains open. $\square$
+
+**Proposition 497.2 (Cap threshold and an exact dense complex cubic-comparison obstruction).** At fixed $D,L$ and fixed normalized $\rho$, the proposed comparison $\mathcal E_s(\rho^{1/s})/\alpha_s\ge\mathcal E_3(\rho^{1/3})/\alpha_3$ for $s\ge3$ fails on the actual CAR pair at $b_w=3\log2$, $b_c=12\log2$. This candidate is introduced for testing here. Its attribution belongs to this append. It is a zero-loss comparison obstruction.
+
+Proof. Write $\beta=b_c>0$ and $z=b_j+\log(p_i/p_k)$ for a positive directed cell. Its energy divided by $\alpha_s$ is exactly
+
+$$
+\frac{2\beta\sinh(\beta/2)\sqrt{e^{b_j}p_ip_k}}{1+e^{b_j}}
+\frac{\sinh(\theta z/2)\sinh((1-\theta)z/2)}{\sinh(\theta\beta/2)\sinh((1-\theta)\beta/2)}.
+\tag{497.9}
+$$
+
+For $0<\theta<1/2$ its logarithmic $\theta$ derivative is $F_{|z|}-F_\beta$, with $F_x=(x/2)[\coth(\theta x/2)-\coth((1-\theta)x/2)]$. Setting $h(v)=v\coth v$ gives $F'_x=[h'(\theta x/2)-h'((1-\theta)x/2)]/2<0$, since $h''(v)=2\operatorname{csch}^2v(v\coth v-1)>0$. Consequently the normalized cell decreases as $s>2$ increases when $0<|z|<\beta$, increases when $|z|>\beta$, and is constant at $|z|=\beta$. The zero cell has zero energy. For $\rho=\operatorname{diag}(1,64,4096,262144)/266305$, the four nonzero physical cells have $|z|=9\log2$ or $6\log2$, both below $\beta=12\log2$.
+
+A dense complex witness is obtained by
+
+$$
+v=(1,1,1,1)^T/2,\quad \zeta=(399-40i)/401,\quad U=I+(\zeta-1)vv^*,\quad
+\rho=U\frac{\operatorname{diag}(1,64,4096,262144)}{266305}U^*.
+\tag{497.10}
+$$
+
+Here $|\zeta|=1$, so $U$ is exactly unitary. Its diagonal entries are $(801-20i)/802$ and its off-diagonal entries are $(-1-20i)/802$. The density is faithful with four distinct eigenvalues, nonreal off-diagonal entries and $[\rho,D]\ne0$. For every $s$, $X_s=D^{-1/(2s)}\rho^{1/s}D^{-1/(2s)}$ is a complex positive invertible observable with this same auxiliary $\rho$ and the same physical $D,L$. Direct evaluation of (497.3), with $T=1$, gives
+
+$$
+\begin{aligned}
+\frac{\mathcal E_3}{\alpha_3\beta}&=\frac{4687599456029}{40486658289135},\\
+\frac{\mathcal E_6}{\alpha_6\beta}&=\frac{148314893798820}{920396698439669}-\frac{77321781005\sqrt2}{2021862408093},\\
+\frac{\mathcal E_3/\alpha_3-\mathcal E_6/\alpha_6}{\beta}
+&=-\frac{626251992476411}{13805950476595035}+\frac{77321781005\sqrt2}{2021862408093}\\
+&>\frac{338755380013162}{41417851429785105}>\frac1{125}.
+\end{aligned}
+\tag{497.11}
+$$
+
+The strict bound uses $\sqrt2>7/5$. The common relative entropy, including the original mass and Gibbs subtractions, cancels exactly. Therefore $\Delta_6(X_6)/\alpha_6<\Delta_3(X_3)/\alpha_3-\beta/125$. The replay also proves both original deficits positive. In detail,
+
+$$
+D_{\rm rel}(\rho\Vert D)=\log(36873/266305)+\frac{663871281}{213576610}\log2\in(17/100,18/100),\qquad
+\mathcal E_s/\alpha_s-D_{\rm rel}(\rho\Vert D)>\tfrac12\quad(s=3,6).
+$$
+
+These bounds use the rational logarithm series and remainder described in §496, with 128 terms and $\sqrt2<99/70$. The observable $X_s$ varies with $s$. Comparisons with a controlled loss remain available as a separate question. $\square$
+
+**Corollary 497.3 (Conditional physical decay and an unconditional instantaneous witness).** For every faithful physical input and real $s>1$, normalize $\operatorname{Tr}(DX)=1$ and define
+
+$$
+\sigma=D^{1/2}XD^{1/2},\quad \sigma_t=e^{-tL_*}\sigma,\quad X_t=e^{-tL}X,\quad
+M_t=GX_tG,\quad T_t=\operatorname{Tr}M_t^s,\quad
+F_s(t)=\widetilde D_s(\sigma_t\Vert D)=\frac{\log T_t}{s-1}.
+$$
+
+The same-generator identities are
+
+$$
+F_s'(t)=-\frac4s\frac{\mathcal E_s(M_t)}{T_t},\qquad
+F_s'(t)\le-\frac{4\alpha_s}sF_s(t)-\frac4s\frac{\Delta_s(X_t)}{T_t}.
+\tag{497.12}
+$$
+
+If the sign on (497.2) is certified, then $F_s(t)\le e^{-4\alpha_st/s}F_s(0)$ for every input. This is conditional on the unsupplied compact sign certificate. For the witness (497.10) at $s=6$, the normalized actual physical state associated to $X_6$ unconditionally satisfies
+
+$$
+F_6'(0)<-\frac{2\alpha_6}3F_6(0)-\frac{\alpha_6}3.
+\tag{497.13}
+$$
+
+With Wu's original norm $N_s(X)=\|D^{1/(2s)}XD^{1/(2s)}\|_s$, clock $B_s(\beta)=\sinh((1-1/s)\beta/2)/\sinh(\beta/(2s))$, and $t(\varepsilon)=\tfrac12\log[B_{s+\varepsilon}(\beta)/B_s(\beta)]$, one has
+
+$$
+t'(0)=\frac1{4(s-1)\alpha_s},\qquad
+\left.\frac d{d\varepsilon}\log N_{s+\varepsilon}(e^{-t(\varepsilon)L}X)\right|_0
+=-\frac{\Delta_s(X)}{s^2\alpha_sT}.
+\tag{497.14}
+$$
+
+For that $s=6$ witness the last derivative is less than $-1/72$.
+
+Proof. Write $a_j=1/(1+e^{b_j})$, $r_j=1-a_j$. The literal trace dual is
+
+$$
+L_*(S)=\sum_j\big[a_j\{J_j^*J_j,S\}+r_j\{J_jJ_j^*,S\}-2a_jJ_jSJ_j^*-2r_jJ_j^*SJ_j\big].
+$$
+
+The relations $DJ_jD^{-1}=e^{-b_j}J_j$ give $L_*C_D=C_DL$, where $C_D(X)=D^{1/2}XD^{1/2}$. The dual flow is CPTP and fixes $D$. Trace differentiation of $T_t$ gives the equality in (497.12). For $\rho_t=M_t^s/T_t$, Jensen with weights $p_i|\langle v_i,e_k\rangle|^2$ gives $\log\operatorname{Tr}(\rho_t^{1/s}D^{1/s'})\ge-D_{\rm rel}(\rho_t\Vert D)/s'$. The trace equals $T_t^{-1/s}$ because $\operatorname{Tr}(DX_t)=1$. Hence $H_D(M_t)/T_t=D_{\rm rel}(\rho_t\Vert D)\ge F_s(t)$, proving the inequality. Gronwall yields the conditional global conclusion. Continuity gives its extension to singular physical inputs. The strictly greater than $1/2$ margin in Proposition 497.2 gives (497.13). Scaling $X_6$ to physical normalization preserves $\rho$ and $\Delta/T$.
+
+Finally direct differentiation gives $\partial_s\log N_s=H_D/(s^2T)$ and $\partial_t\log N_s(e^{-tL}X)=-4\mathcal E_s/(ss'T)$. Differentiating the displayed hyperbolic clock gives (497.14), including zero cap by $B_s(0)=s-1$. Substitution of the same witness margin proves $-1/72$. The physical time and signed rates are unchanged. The two observables $X_3,X_6$ determine their own physical initial states. The concrete improvement is instantaneous. $\square$
+
+The diagonal signed-Wick unitary $C_W=\operatorname{diag}(1,1,1,-1)$ commutes with $D$ and transports both jumps and the witness by conjugation to Wu's canonical degree-generator frame, as in all-real (15.2). This preserves the directed signs, rates, norm and clock. The source model belongs to Jinsong Wu. The inherited cubic floor and physical transfer retain their original authorship. The present additions are classified as `repo-derived` ordinary mathematics. The source evidence records the official v1 HTML hash `c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892` and its dated status check. The package retains the final author input bytes, manifest, source evidence, completed independent audit and exact output. [Source evidence](../../../../replay/wu-real-band-497/source-evidence.json) · [Input manifest](../../../../replay/wu-real-band-497/manifest.json)
+
+Run `python3 -B replay/wu-real-band-497/replay.py` from the repository root using the pinned SymPy and python-flint versions in `requirements.txt`. It checks 76 exact identities and rigorous Acb enclosures, including directed transition sums, signed CAR and Wick transport, energies, rational entropy bounds, the Majorana gap, the floor constants and the literal Lindblad/trace-dual contractions. The universal conclusions use the proofs above. The full compact-set sign, unrestricted four-root positivity, arbitrary mode/sign systems and Wu's norm/time equivalence remain open. Formalization remains outstanding. [Replay](../../../../replay/wu-real-band-497/replay.py) · [Exact output](../../../../replay/wu-real-band-497/replay-result.json)
+
+## 追加锚（本行以下为增补区）

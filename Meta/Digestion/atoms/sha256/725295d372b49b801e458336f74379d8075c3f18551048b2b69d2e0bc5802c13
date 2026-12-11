@@ -1,0 +1,48 @@
+**Corollary 497.3 (Conditional physical decay and an unconditional instantaneous witness).** For every faithful physical input and real $s>1$, normalize $\operatorname{Tr}(DX)=1$ and define
+
+$$
+\sigma=D^{1/2}XD^{1/2},\quad \sigma_t=e^{-tL_*}\sigma,\quad X_t=e^{-tL}X,\quad
+M_t=GX_tG,\quad T_t=\operatorname{Tr}M_t^s,\quad
+F_s(t)=\widetilde D_s(\sigma_t\Vert D)=\frac{\log T_t}{s-1}.
+$$
+
+The same-generator identities are
+
+$$
+F_s'(t)=-\frac4s\frac{\mathcal E_s(M_t)}{T_t},\qquad
+F_s'(t)\le-\frac{4\alpha_s}sF_s(t)-\frac4s\frac{\Delta_s(X_t)}{T_t}.
+\tag{497.12}
+$$
+
+If the sign on (497.2) is certified, then $F_s(t)\le e^{-4\alpha_st/s}F_s(0)$ for every input. This is conditional on the unsupplied compact sign certificate. For the witness (497.10) at $s=6$, the normalized actual physical state associated to $X_6$ unconditionally satisfies
+
+$$
+F_6'(0)<-\frac{2\alpha_6}3F_6(0)-\frac{\alpha_6}3.
+\tag{497.13}
+$$
+
+With Wu's original norm $N_s(X)=\|D^{1/(2s)}XD^{1/(2s)}\|_s$, clock $B_s(\beta)=\sinh((1-1/s)\beta/2)/\sinh(\beta/(2s))$, and $t(\varepsilon)=\tfrac12\log[B_{s+\varepsilon}(\beta)/B_s(\beta)]$, one has
+
+$$
+t'(0)=\frac1{4(s-1)\alpha_s},\qquad
+\left.\frac d{d\varepsilon}\log N_{s+\varepsilon}(e^{-t(\varepsilon)L}X)\right|_0
+=-\frac{\Delta_s(X)}{s^2\alpha_sT}.
+\tag{497.14}
+$$
+
+For that $s=6$ witness the last derivative is less than $-1/72$.
+
+Proof. Write $a_j=1/(1+e^{b_j})$, $r_j=1-a_j$. The literal trace dual is
+
+$$
+L_*(S)=\sum_j\big[a_j\{J_j^*J_j,S\}+r_j\{J_jJ_j^*,S\}-2a_jJ_jSJ_j^*-2r_jJ_j^*SJ_j\big].
+$$
+
+The relations $DJ_jD^{-1}=e^{-b_j}J_j$ give $L_*C_D=C_DL$, where $C_D(X)=D^{1/2}XD^{1/2}$. The dual flow is CPTP and fixes $D$. Trace differentiation of $T_t$ gives the equality in (497.12). For $\rho_t=M_t^s/T_t$, Jensen with weights $p_i|\langle v_i,e_k\rangle|^2$ gives $\log\operatorname{Tr}(\rho_t^{1/s}D^{1/s'})\ge-D_{\rm rel}(\rho_t\Vert D)/s'$. The trace equals $T_t^{-1/s}$ because $\operatorname{Tr}(DX_t)=1$. Hence $H_D(M_t)/T_t=D_{\rm rel}(\rho_t\Vert D)\ge F_s(t)$, proving the inequality. Gronwall yields the conditional global conclusion. Continuity gives its extension to singular physical inputs. The strictly greater than $1/2$ margin in Proposition 497.2 gives (497.13). Scaling $X_6$ to physical normalization preserves $\rho$ and $\Delta/T$.
+
+Finally direct differentiation gives $\partial_s\log N_s=H_D/(s^2T)$ and $\partial_t\log N_s(e^{-tL}X)=-4\mathcal E_s/(ss'T)$. Differentiating the displayed hyperbolic clock gives (497.14), including zero cap by $B_s(0)=s-1$. Substitution of the same witness margin proves $-1/72$. The physical time and signed rates are unchanged. The two observables $X_3,X_6$ determine their own physical initial states. The concrete improvement is instantaneous. $\square$
+
+The diagonal signed-Wick unitary $C_W=\operatorname{diag}(1,1,1,-1)$ commutes with $D$ and transports both jumps and the witness by conjugation to Wu's canonical degree-generator frame, as in all-real (15.2). This preserves the directed signs, rates, norm and clock. The source model belongs to Jinsong Wu. The inherited cubic floor and physical transfer retain their original authorship. The present additions are classified as `repo-derived` ordinary mathematics. The source evidence records the official v1 HTML hash `c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892` and its dated status check. The package retains the final author input bytes, manifest, source evidence, completed independent audit and exact output. [Source evidence](../../../../replay/wu-real-band-497/source-evidence.json) · [Input manifest](../../../../replay/wu-real-band-497/manifest.json)
+
+Run `python3 -B replay/wu-real-band-497/replay.py` from the repository root using the pinned SymPy and python-flint versions in `requirements.txt`. It checks 76 exact identities and rigorous Acb enclosures, including directed transition sums, signed CAR and Wick transport, energies, rational entropy bounds, the Majorana gap, the floor constants and the literal Lindblad/trace-dual contractions. The universal conclusions use the proofs above. The full compact-set sign, unrestricted four-root positivity, arbitrary mode/sign systems and Wu's norm/time equivalence remain open. Formalization remains outstanding. [Replay](../../../../replay/wu-real-band-497/replay.py) · [Exact output](../../../../replay/wu-real-band-497/replay-result.json)
+
