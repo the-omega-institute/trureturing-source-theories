@@ -1,0 +1,55 @@
+{
+  "source_pin": "354387b7e9f2f994d6df26a5a2bc07b94e7ed625",
+  "native_source": "wu-cubic-signed-cold-spectral-transfer-continuation-x",
+  "section": 492,
+  "portable_files": {
+    "proof.txt": "a48a4d2bd375a04f4a00e04f6ecdb47833c7c4175343b46a9efc02c7154db31e",
+    "audit.txt": "ea1e83049cc4986b6b1f639eb3f3c7efd7d193600f238d67ca456506da223254",
+    "audit_replay.py": "9f686b28040867641170a893ed313a00970be422b493dca386fad1e345c80a5e",
+    "audit_replay.json": "f5240a4d01b08efcbc5e0e56eec97649502a5c26ef56db41a20e6e50eecd1dd4",
+    "source-pin-audit.json": "1c53537dbad09d5926f663679e68ed143d819f00171457b8d9d5c91c73532f10",
+    "independent-audit.txt": "bc0408cb002b84ec07a6eaa31c0cf4240b5b5da3e095854a033a1c83fe5a79d0",
+    "margin_check.py": "dcce53e99980d1ce7e88134fa5aed1b552cfa6a703151fd5b9cefdc4e1b43cd0",
+    "margin-output.json": "473a169174cb5761088ffaf1283561b66953fce43121bdd364285ff811f36ad0"
+  },
+  "sequential_predecessors": {
+    "delivery-q61-207": {
+      "receipt_sha256": "725356397a53361075e065b82176862d817cf177bf3675615c51373f6a9f64c2",
+      "merge": "54ff6d630793348fef98301f08ee10ec8e7593bb",
+      "request_comment": "https://github.com/the-omega-institute/trureturing-requests/issues/1930#issuecomment-7604750838",
+      "first_dev_accepted": true,
+      "worktree_removed": true
+    },
+    "delivery-petz-dimension": {
+      "receipt_sha256": "aef288b82f4d8fa858a8a28241b201053931e4b078180cf1d48aacf6b7f2314f",
+      "merge": "be7a6cb6df17b7e1b0a313af216166e9c958711d",
+      "request_comment": "https://github.com/the-omega-institute/trureturing-requests/issues/1751#issuecomment-7604958752",
+      "first_dev_accepted": true,
+      "worktree_removed": true
+    }
+  },
+  "published_491": {
+    "pr": "https://github.com/the-omega-institute/trureturing-source-theories/pull/1181",
+    "merge": "f3166b61dc957f2b9443142954af5d4181b142c4",
+    "request": 1256,
+    "proof_atoms": {
+      "Proposition 491.4": "127fbf71553d5dd972236c3e6baf932a78038d79b1edd17715ef179b31685e98",
+      "Corollary 491.3": "fd3359c4618aff1580aa9930e967f0894f021d975f39bb1e90678a8854b29bb7",
+      "Theorem 491.2": "290b5527e59bf6af4104401dcc353a6fc260d0c372d161f36ddf620b548dc5fa",
+      "Lemma 491.1": "61431dc2e8cdd39c0ff4a6d32495dd0677e96a6861e909cc5bf5da399a87ee85"
+    }
+  },
+  "requirements": {
+    "python": "Python 3 with assertions enabled",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0"
+  },
+  "commands": [
+    "python3 -B audit_replay.py",
+    "python3 -B margin_check.py"
+  ],
+  "replay": "Original audit executable and JSON preserved byte for byte; 87 exact identity checks rerun with identical stdout.",
+  "authorship": "Wu supplied the original model and coefficient; \u00a7490 Pro direct answer supplied the original polar row, capacities and five-row architecture; \u00a7490/\u00a7491 authors and auditors supplied the moving-field geometry, real-power sign/Laurent identities and previous interval. Extension author sharpened the polar alignment and interval; existing independent reviewer supplied the preserved exact replay and audit. Publication owner audited the fixed pin, reran exact evidence and checked revised rational stability margins. No new Pro/sshx review.",
+  "evidence_reuse": "Existing \u00a7490/\u00a7491 portable bundles and primary-source HTML are linked, not duplicated. Existing extension audit reused; no duplicate audit commissioned.",
+  "scope": "Exact fixed-field physical Gibbs orbit v<=79/10; arbitrary complex frames; positive Gibbs-only equality. No all-input-spectra, maximal-interval, all-fields/modes/signs, unrestricted conjecture, Lean/kernel or frozen claim."
+}

@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "endpoint": "79/10",
+  "warm10_margin": "10049677/14749200000",
+  "warm32_margin": "10049677/60412723200000",
+  "cold30_margin": "1837/2048500000",
+  "cold02_margin": "3969/16388",
+  "coherence_factor_before_g_over_T": "10049677/120825446400000",
+  "quartic_factor_before_g_over_T": "913607/6041272320000000000",
+  "Z0_endpoint": "20258881/10000",
+  "old_certificate_fails_at_new_witness": true
+}

@@ -1691,3 +1691,193 @@ The first uses only Python's standard library and checks Laurent identities, all
 The new scope is the entire complex orbit of the fixed physical four-eigenvalue Gibbs spectrum on the stated real exponent band, plus an existential all-frame spectral tube by an explicitly inherited local theorem. General spectra outside the tube, all fields, all real exponents, all mode counts and signs, and Conjecture 3.14's unrestricted norm/time equivalence remain outstanding. The spectral family need not be invariant under the semigroup, so the result does not establish its global $p$-to-$r$ operator norm. No Lean/kernel verification, frozen acceptance, new Pro consensus or physical counterexample is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 492. Sharper common-frame polar transport and an extended fixed-field Wu orbit interval
+
+This append uses the fixed read-only Theory pin [`354387b7e9f2f994d6df26a5a2bc07b94e7ed625`](https://github.com/the-omega-institute/trureturing-source-theories/commit/354387b7e9f2f994d6df26a5a2bc07b94e7ed625), including the published §491 from [Theory PR #1181](https://github.com/the-omega-institute/trureturing-source-theories/pull/1181). It enlarges that theorem's sufficient exponent interval on the same physical Gibbs orbit. Earlier text, atom identities and dispositions remain unchanged; in particular Proposition 491.4 describes the boundary of its own older five-row decomposition. The [extension proof](../../../../replay/wu-polar-492/proof.txt), [existing independent audit](../../../../replay/wu-polar-492/audit.txt), [exact evidence](../../../../replay/wu-polar-492/audit_replay.json) and [provenance](../../../../replay/wu-polar-492/provenance.json) retain their roles. The existing §491 registration is request [#1256](https://github.com/the-omega-institute/trureturing-requests/issues/1256), as extracted from its delivered receipt.
+
+### 492.1. Two-plane polar alignment for the actual signed jumps
+
+Use the reference basis $(|11\rangle,|01\rangle,|10\rangle,|00\rangle)$, target index first, and the same actual signed jumps
+
+$$
+J_w=E_{10}+E_{32},\qquad J_c=-E_{20}+E_{31},\qquad
+W_{ij}=|\langle\psi_i,J_w\psi_j\rangle|^2,\quad
+C_{ij}=|\langle\psi_i,J_c\psi_j\rangle|^2.
+\tag{492.1}
+$$
+
+The frame $\Psi=(\psi_0,\psi_1,\psi_2,\psi_3)$ is an arbitrary complex orthonormal basis. All capacities and balances from Lemma 490.1 apply unchanged.
+
+**Lemma 492.1 (sharper universal common-frame polar row).** Every such complex frame satisfies
+
+$$
+\left|\sqrt{C_{21}}-\sqrt{C_{30}}\right|^2\le9(1-W_{10}),\qquad
+19W_{10}+C_{21}-\frac{19}{10}C_{30}\le19.
+\tag{492.2}
+$$
+
+**Proof.** Put $w=W_{10}$ and let $H$ be the warm-full two-plane. If $w=0$, both cold amplitudes lie in $[0,1]$, so the first inequality follows. Suppose $w>0$, set $a_0=\|P_H\psi_0\|^2>0$, and form $\theta_0=P_H\psi_0/\sqrt{a_0}$, $\theta_1=J_w\theta_0$. They are orthonormal. Their overlaps with $\psi_0,\psi_1$ have absolute values $\sqrt{a_0}$ and $\sqrt{w/a_0}$. A column phase makes the latter overlap nonnegative without changing transition probabilities or any subspace.
+
+Let $P=\operatorname{span}(\psi_0,\psi_1)$ and $P_0=\operatorname{span}(\theta_0,\theta_1)$. If $s_1,s_2$ are the singular values of their basis-overlap matrix, its nuclear norm dominates its absolute trace. Hence
+
+$$
+s_1+s_2\ge\sqrt{a_0}+\sqrt{w/a_0}\ge2w^{1/4}.
+\tag{492.3}
+$$
+
+The complementary two-planes $Q=P^\perp$, $Q_0=P_0^\perp$ have the same overlap singular values. Indeed, in the $2\times2$ block decomposition of the $4\times4$ unitary basis change, if $B$ is the upper-right block, the two diagonal block singular-value squares are the spectra of $I-BB^*$ and $I-B^*B$. These spectra coincide.
+
+Choose polar alignments independently within $P_0$ and $Q_0$, including unitary extensions when a singular value vanishes. This produces an ideal orthonormal frame $\Theta'$ satisfying
+
+$$
+\sum_{i=0}^3\|\psi_i-\theta_i'\|^2
+=4(2-s_1-s_2)\le8(1-w^{1/4}).
+\tag{492.4}
+$$
+
+Before these rotations, $P_0=\mathbb C_w^2\otimes\varphi$ and $Q_0=\mathbb C_w^2\otimes\xi$ for an orthonormal cold pair $(\varphi,\xi)$. The actual signed compression $Q_0J_cP_0$ has matrix $b\operatorname{diag}(-1,1)$, where $b=\langle\xi,e\varphi\rangle$. Independent basis rotations on its two sides preserve the property of being a scalar multiple of a $2\times2$ unitary. The two opposite off-diagonal magnitudes of any such matrix agree. Therefore the ideal amplitudes corresponding to $21$ and $30$ have the same modulus. Since $\|J_c\|=1$, subtracting each actual amplitude from its ideal counterpart yields
+
+$$
+\left|\sqrt{C_{21}}-\sqrt{C_{30}}\right|
+\le\sum_i\|\psi_i-\theta_i'\|.
+\tag{492.5}
+$$
+
+Its square is at most $32(1-w^{1/4})$ by Cauchy--Schwarz, and also at most one by contraction. For $w\le8/9$ the latter bound implies (492.2). For $8/9<w<1$, every one of $w^{1/4},w^{1/2},w^{3/4}$ is at least $w>8/9$, so
+
+$$
+\frac{1-w^{1/4}}{1-w}
+=\frac1{1+w^{1/4}+w^{1/2}+w^{3/4}}\le\frac3{11},\qquad
+\frac{96}{11}<9.
+\tag{492.6}
+$$
+
+For $w=1$, (492.4) makes all column errors zero, giving the same conclusion directly. Finally write $\sqrt{C_{21}}\le\sqrt{C_{30}}+3\sqrt{1-w}$ and use $2xy\le(9/10)x^2+(10/9)y^2$ with $x=\sqrt{C_{30}}$, $y=3\sqrt{1-w}$. This gives $C_{21}\le(19/10)C_{30}+19(1-w)$, the second inequality. All steps allow arbitrary complex phases. $\square$
+
+### 492.2. Exact closed exponent interval and positive residual margins
+
+Keep the actual fields $(b,B)=(3\log2,12\log2)$, actual odds $(8,4096)$, cap $B$, density $D=\operatorname{diag}(32768,4096,8,1)/36873$, and $T=36873/4096$. For $s>1$ put $s'=s/(s-1)$, $g=ss'/2$, $a=2^{3/s}$, $v=a+8/a$, $x=(a,1,a^{-3},a^{-4})$. The masses $x_i^s=(8,1,1/512,1/4096)$ are fixed. Define
+
+$$
+\begin{gathered}
+\widehat a_-=(79-\sqrt{3041})/20,\qquad
+\widehat a_+=(79+\sqrt{3041})/20,\\
+\widehat s_-=\frac{\log8}{\log\widehat a_+},\qquad
+\widehat s_+=\frac{\log8}{\log\widehat a_-},\\
+\mu=\frac{10049677}{14749200000},\qquad
+\eta=\frac\mu{4096}=\frac{10049677}{60412723200000},\\
+\nu=\frac{1837}{2048500000},\qquad
+\gamma=\frac{3969}{16388}.
+\tag{492.7}
+\end{gathered}
+$$
+
+Here $1<\widehat a_-<\sqrt8<\widehat a_+<8$ and $\widehat a_-\widehat a_+=8$. Consequently $v\le79/10$ is exactly $\widehat s_-\le s\le\widehat s_+$ in the physical domain. The exact exponent endpoints are those in (492.7); their decimal values, approximately $1.092607916550824$ and $11.79821290927319$, are orientation only.
+
+**Theorem 492.2 (extended physical Gibbs orbit with Gibbs-only equality).** For every real $s\in[\widehat s_-,\widehat s_+]$ and every complex frame, let $\rho_\Psi=T^{-1}\sum_i m_i|\psi_i\rangle\langle\psi_i|$. With the original density-normalized Wu deficit $\Delta_s$ of (491.2),
+
+$$
+T\Delta_s(\rho_\Psi)\ge
+g\{\mu(1-W_{10})+\eta(1-W_{32})+\nu C_{30}+\gamma C_{02}\}\ge0.
+\tag{492.8}
+$$
+
+Zero deficit holds precisely at $\rho_\Psi=D$. Thus the original signed Wu (3.54) holds for every positive invertible physical observable $X$ whose normalized powered Gibbs sandwich has this fixed spectrum, with equality precisely at $X=cI$, $c>0$. The actual fields, jumps, factor-two rates, coefficient and both entropy subtractions are those of §491; none depends on a change of physical fields with $s$.
+
+**Proof.** Use the exact centered objective $\Phi=T\Delta_s/g$, matrices $R^w,R^c$, and coefficients $A,p,h,u_0$ from (491.6), (491.9) and (491.12). Lemma 491.1 proves their full sign pattern for every finite $s>1$. Replace only the older polar row in (491.16) by Lemma 492.1, retaining its multiplier $h>0$. The new reserves and cold residual are
+
+$$
+\begin{gathered}
+d_4'=A-p-19h,\qquad d_5=(A-p)/4096,\qquad
+S^c_{30}=u_0-\frac{19}{10}h,\\
+H(v)=v^3+9v^2+49v-144,\qquad
+J(v)=73v^3+72v^2-1688v-1152,\\
+B_4(v)=\frac{4097}{8}(1755-H(v))-8J(v)-19H(v),\qquad
+B_{30}(v)=1170-\frac9{10}H(v),\\
+d_4'=\frac{9-v}{2396745}B_4(v),\qquad
+u_0-\frac{19}{10}h=\frac{9-v}{2396745}B_{30}(v).
+\tag{492.9}
+\end{gathered}
+$$
+
+These are Laurent identities inherited from the exact physical coefficients, not rounded fits. On $[4\sqrt2,79/10]$, both $H,J$ increase: $H'>0$, and $J'(28/5)>0$, $J''>0$ with $28/5<4\sqrt2$. Thus $B_4,B_{30}$ decrease. Explicitly
+
+$$
+\begin{gathered}
+8B_4(v)=7875819-100169v-42849v^2-8921v^3,\\
+B_4(79/10)=\frac{11876891}{8000}>0,\qquad
+B_{30}(79/10)=\frac{19539}{10000}>0.
+\tag{492.10}
+\end{gathered}
+$$
+
+The positive factor $9-v$ also decreases, so evaluation at this endpoint gives $d_4'\ge\mu$ and $u_0-(19/10)h\ge\nu$. Moreover $d_5=(d_4'+19h)/4096\ge\eta>0$. For the retained reverse cold residual, (491.12) gives $R^c_{02}=Z_0(4097-Z_0)/2097664$ with $Z_0=v^4-32v^2+128$. It increases from $128$ to $20258881/10000<3969$ on this interval. The identity
+
+$$
+Z_0(4097-Z_0)-128\cdot3969=(Z_0-128)(3969-Z_0)\ge0
+\tag{492.11}
+$$
+
+therefore proves $R^c_{02}\ge\gamma>0$.
+
+The full new dual identity is
+
+$$
+\begin{aligned}
+\Phi={}&\sum_{ij}S^w_{ij}W_{ij}+\sum_{ij}S^c_{ij}C_{ij}
++p(1-W_{10}-C_{10})+\frac p{4096}(1-W_{32}-C_{32})\\
+&+h\left(19-19W_{10}-C_{21}+\frac{19}{10}C_{30}\right)
++d_4'(1-W_{10})+d_5(1-W_{32}).
+\tag{492.12}
+\end{aligned}
+$$
+
+Here $S^w_{10}=S^w_{32}=0$, $S^c_{10}=S^c_{21}=S^c_{32}=0$, $S^c_{30}=u_0-(19/10)h$, and every other entry equals its corresponding $R$ entry. Every residual is nonnegative by the inherited sign lemma and (492.9). The constant cancels exactly because $p+19h+d_4'=A$ and $p/4096+d_5=A/4096$. Every displayed slack is nonnegative by the same physical capacities and Lemma 492.1. Retaining four strictly weighted terms proves (492.8), including both closed exponent endpoints.
+
+If the original deficit vanishes, (492.8) forces $W_{10}=W_{32}=1$, $C_{02}=0$. Contraction equality supplies, up to column phases, $\psi_0=|1\rangle\otimes\varphi$, $\psi_1=|0\rangle\otimes\varphi$, $\psi_2=|1\rangle\otimes\xi$, $\psi_3=|0\rangle\otimes\xi$, with $(\varphi,\xi)$ a complex orthonormal cold basis. For $\varphi=\alpha_0|1\rangle+\beta_0|0\rangle$, the actual signed cold jump gives $C_{02}=|\beta_0|^4$. Hence $\varphi$ is cold-full and $\xi$ cold-empty; the assigned distinct masses give exactly $D$. The Gibbs state has zero original deficit. Finally $Y^s/S=D$ with $Y=D^{1/(2s)}XD^{1/(2s)}$ is equivalent to $X=S^{1/s}I$. This proves the positive scalar equality ray. $\square$
+
+### 492.3. Updated quantitative stability on the larger interval
+
+Let $P_w$ be the physical warm-full projector and $\pi_w(\rho)=P_w\rho P_w+(I-P_w)\rho(I-P_w)$. The following constants are conservative and justified uniformly on the new interval.
+
+**Corollary 492.3 (coherence and Gibbs-distance margins).** Under Theorem 492.2's hypotheses,
+
+$$
+\Delta_s(\rho)\ge\frac{g\eta}{2T}\|\rho-\pi_w(\rho)\|_{\rm HS}^2,\qquad
+\Delta_s(\rho)\ge\frac{g\eta}{1100000T}\|\rho-D\|_{\rm HS}^4.
+\tag{492.13}
+$$
+
+**Proof.** Set $\varepsilon=(1-W_{10})+(1-W_{32})$. Since $\mu\ge\eta$, (492.8) gives $T\Delta_s/g\ge\eta\varepsilon+\gamma C_{02}$. The geometry of §490.3 uses only a common frame, the physical jumps, and trace-one Gibbs masses; it is independent of the exponent. Its warm spectral-projector argument gives $\|\rho-\pi_w(\rho)\|_{\rm HS}^2\le2\varepsilon$, proving the first bound.
+
+For clarity, the same product-frame construction (490.24) gives an ideal frame within $8\sqrt\varepsilon$ of $\Psi$. Let $\rho_*$ be its assigned-mass state, and let $p_0$ be its cold-full line's cold-empty probability. The cold amplitude comparison and unitary conjugation estimates (490.25) give $p_0^2\le2C_{02}+288\varepsilon$, $\|\rho-\rho_*\|_{\rm HS}\le16\sqrt\varepsilon$, and $\|\rho_*-D\|_{\rm HS}\le\sqrt{2p_0}$. Using $\varepsilon\le2$ yields
+
+$$
+\|\rho-D\|_{\rm HS}^4\le1057792\varepsilon+64C_{02}
+\le1100000\varepsilon+64C_{02}.
+\tag{492.14}
+$$
+
+The exact constants satisfy $\eta/1100000<\gamma/64$. Multiplying (492.14) by $\eta/1100000$ and applying the retained dual terms proves the second bound. This uses revised margins; the larger interval is not assigned the stronger earlier transition coefficients in (491.11). $\square$
+
+### 492.4. Antecedents, exact checks and scope
+
+The original signed-spin model, physical entropy, optimal coefficient, one-mode result, sharp $s=2$ and tracial cases, and Conjecture 3.14 are Jinsong Wu's, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1), especially (2.2), (2.4), (3.54), (3.55) and Remark 3.15. Their original primary-source evidence remains linked in §491.4. The actual two-mode signed generator and its signed-Wick transport are unchanged; all-real (15.2) retains credit for that identification.
+
+The Pro direct answer preserved in §490.5 supplied the original cubic-point polar comparison, directed capacities and five-row architecture. The §490 Codex author supplied its moving-field proof and Gibbs equality; its publication writer supplied the quantitative geometric transfer in §490.3. The §491 author supplied the centered real-power sign lemma, fixed-field Laurent reduction, $v$ invariant and earlier interval, with its independent physical-normalization audit. The earlier local and quartic antecedents listed there, including VI.403.1, VI.404.1/408.1, VI.406.1, all-real Theorem 15.1, VII.454.2 and VIII.459.6, retain credit. Conjugacy and cold-quartic sharpness are inherited mechanisms, not new results of this append.
+
+The supplied extension author sharpened the common-frame alignment estimate and row and obtained $v\le79/10$. A separate existing reviewer checked the complex two-plane argument, physical signed jumps, exact dual and equality, and supplied the independent [audit replay](../../../../replay/wu-polar-492/audit_replay.py) and its original JSON. The present publication owner audited these arguments against the fixed pin, reproduced all 87 exact checks with byte-identical JSON, and independently checked the new rational margins and stability transfer. No new Pro/sshx review occurred. This work is classified as `repo-derived`, with no exhaustive external-priority claim.
+
+With Python 3, SymPy and mpmath installed, assertions enabled, run from the repository root:
+
+```sh
+python3 -B replay/wu-polar-492/audit_replay.py
+python3 -B replay/wu-polar-492/margin_check.py
+```
+
+The first imports no author proof code. It verifies 87 exact identities, all residual entries, signed CAR and Wick transport, the exact endpoints, and the original uncentered matrix deficit on a dense genuinely complex Householder frame at $a=6/5$ and its conjugate $20/3$. Here $v=118/15>v_*$, the old cold residual is negative, and the actual original hyperbolic deficit is approximately $0.64297523629668>0$. This is evidence inside the extended theorem, not a physical counterexample. The second uses only the standard library and verifies the revised exact positive margins, endpoint polynomial data and stability constants. Finite checks support the universal written proof; they do not replace the complex geometry or continuum sign argument. Exact inputs, versions and hashes are in the manifest; earlier replay bundles and primary-source downloads are referenced rather than duplicated.
+
+The sufficient endpoint $79/10$ is conservative. The audit also brackets a later failure of this new warm reserve between $79/10$ and $1581/200$; this append claims neither a maximal dual interval nor a physical truth boundary. It proves the original inequality only on the fixed faithful four-eigenvalue Gibbs orbit, for all complex frames and the stated exact exponent interval. Arbitrary input spectra, other physical fields, modes, signs, the unrestricted conjecture and global norm/time equivalence remain outside this result. No new spectral-tube radius, Lean/kernel verification, frozen status or completion of the formalization request is asserted.
+
+## 追加锚（本行以下为增补区）

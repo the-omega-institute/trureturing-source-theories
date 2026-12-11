@@ -1,0 +1,20 @@
+**Corollary 492.3 (coherence and Gibbs-distance margins).** Under Theorem 492.2's hypotheses,
+
+$$
+\Delta_s(\rho)\ge\frac{g\eta}{2T}\|\rho-\pi_w(\rho)\|_{\rm HS}^2,\qquad
+\Delta_s(\rho)\ge\frac{g\eta}{1100000T}\|\rho-D\|_{\rm HS}^4.
+\tag{492.13}
+$$
+
+**Proof.** Set $\varepsilon=(1-W_{10})+(1-W_{32})$. Since $\mu\ge\eta$, (492.8) gives $T\Delta_s/g\ge\eta\varepsilon+\gamma C_{02}$. The geometry of §490.3 uses only a common frame, the physical jumps, and trace-one Gibbs masses; it is independent of the exponent. Its warm spectral-projector argument gives $\|\rho-\pi_w(\rho)\|_{\rm HS}^2\le2\varepsilon$, proving the first bound.
+
+For clarity, the same product-frame construction (490.24) gives an ideal frame within $8\sqrt\varepsilon$ of $\Psi$. Let $\rho_*$ be its assigned-mass state, and let $p_0$ be its cold-full line's cold-empty probability. The cold amplitude comparison and unitary conjugation estimates (490.25) give $p_0^2\le2C_{02}+288\varepsilon$, $\|\rho-\rho_*\|_{\rm HS}\le16\sqrt\varepsilon$, and $\|\rho_*-D\|_{\rm HS}\le\sqrt{2p_0}$. Using $\varepsilon\le2$ yields
+
+$$
+\|\rho-D\|_{\rm HS}^4\le1057792\varepsilon+64C_{02}
+\le1100000\varepsilon+64C_{02}.
+\tag{492.14}
+$$
+
+The exact constants satisfy $\eta/1100000<\gamma/64$. Multiplying (492.14) by $\eta/1100000$ and applying the retained dual terms proves the second bound. This uses revised margins; the larger interval is not assigned the stronger earlier transition coefficients in (491.11). $\square$
+

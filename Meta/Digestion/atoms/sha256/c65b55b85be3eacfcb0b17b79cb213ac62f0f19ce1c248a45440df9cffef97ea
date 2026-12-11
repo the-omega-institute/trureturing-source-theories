@@ -1,0 +1,46 @@
+**Lemma 492.1 (sharper universal common-frame polar row).** Every such complex frame satisfies
+
+$$
+\left|\sqrt{C_{21}}-\sqrt{C_{30}}\right|^2\le9(1-W_{10}),\qquad
+19W_{10}+C_{21}-\frac{19}{10}C_{30}\le19.
+\tag{492.2}
+$$
+
+**Proof.** Put $w=W_{10}$ and let $H$ be the warm-full two-plane. If $w=0$, both cold amplitudes lie in $[0,1]$, so the first inequality follows. Suppose $w>0$, set $a_0=\|P_H\psi_0\|^2>0$, and form $\theta_0=P_H\psi_0/\sqrt{a_0}$, $\theta_1=J_w\theta_0$. They are orthonormal. Their overlaps with $\psi_0,\psi_1$ have absolute values $\sqrt{a_0}$ and $\sqrt{w/a_0}$. A column phase makes the latter overlap nonnegative without changing transition probabilities or any subspace.
+
+Let $P=\operatorname{span}(\psi_0,\psi_1)$ and $P_0=\operatorname{span}(\theta_0,\theta_1)$. If $s_1,s_2$ are the singular values of their basis-overlap matrix, its nuclear norm dominates its absolute trace. Hence
+
+$$
+s_1+s_2\ge\sqrt{a_0}+\sqrt{w/a_0}\ge2w^{1/4}.
+\tag{492.3}
+$$
+
+The complementary two-planes $Q=P^\perp$, $Q_0=P_0^\perp$ have the same overlap singular values. Indeed, in the $2\times2$ block decomposition of the $4\times4$ unitary basis change, if $B$ is the upper-right block, the two diagonal block singular-value squares are the spectra of $I-BB^*$ and $I-B^*B$. These spectra coincide.
+
+Choose polar alignments independently within $P_0$ and $Q_0$, including unitary extensions when a singular value vanishes. This produces an ideal orthonormal frame $\Theta'$ satisfying
+
+$$
+\sum_{i=0}^3\|\psi_i-\theta_i'\|^2
+=4(2-s_1-s_2)\le8(1-w^{1/4}).
+\tag{492.4}
+$$
+
+Before these rotations, $P_0=\mathbb C_w^2\otimes\varphi$ and $Q_0=\mathbb C_w^2\otimes\xi$ for an orthonormal cold pair $(\varphi,\xi)$. The actual signed compression $Q_0J_cP_0$ has matrix $b\operatorname{diag}(-1,1)$, where $b=\langle\xi,e\varphi\rangle$. Independent basis rotations on its two sides preserve the property of being a scalar multiple of a $2\times2$ unitary. The two opposite off-diagonal magnitudes of any such matrix agree. Therefore the ideal amplitudes corresponding to $21$ and $30$ have the same modulus. Since $\|J_c\|=1$, subtracting each actual amplitude from its ideal counterpart yields
+
+$$
+\left|\sqrt{C_{21}}-\sqrt{C_{30}}\right|
+\le\sum_i\|\psi_i-\theta_i'\|.
+\tag{492.5}
+$$
+
+Its square is at most $32(1-w^{1/4})$ by Cauchy--Schwarz, and also at most one by contraction. For $w\le8/9$ the latter bound implies (492.2). For $8/9<w<1$, every one of $w^{1/4},w^{1/2},w^{3/4}$ is at least $w>8/9$, so
+
+$$
+\frac{1-w^{1/4}}{1-w}
+=\frac1{1+w^{1/4}+w^{1/2}+w^{3/4}}\le\frac3{11},\qquad
+\frac{96}{11}<9.
+\tag{492.6}
+$$
+
+For $w=1$, (492.4) makes all column errors zero, giving the same conclusion directly. Finally write $\sqrt{C_{21}}\le\sqrt{C_{30}}+3\sqrt{1-w}$ and use $2xy\le(9/10)x^2+(10/9)y^2$ with $x=\sqrt{C_{30}}$, $y=3\sqrt{1-w}$. This gives $C_{21}\le(19/10)C_{30}+19(1-w)$, the second inequality. All steps allow arbitrary complex phases. $\square$
+
