@@ -1,0 +1,2 @@
+**Corollary 26.3 (Local Lipschitz secants and tangents).** Under these same support and exterior hypotheses, $N_\sigma^0-N_\tau^0$ has infinite rank whenever $\sigma\ne\tau$, and $DN_\sigma^0[h]$ has infinite rank whenever $h\ne0$. This is Theorem 22.2 combined with Theorem 26.2. The full-domain theorem is used as already established; the transfer itself uses unique continuation and finite minors, with no additional CGO argument. Connectedness of $\Omega$ alone does not replace connectedness of its accessible exterior $\Omega\setminus K$.
+

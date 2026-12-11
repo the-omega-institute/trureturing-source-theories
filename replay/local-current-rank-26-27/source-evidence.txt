@@ -1,0 +1,290 @@
+Source evidence retained for the independent local-current rank audit.
+Public PDF files were not retained. The following are exact excerpts from extracted primary texts; Unicode/layout reflects PDF extraction.
+
+R2 classical partial Dirichlet Runge theorem and assumptions; https://arxiv.org/pdf/1708.06307v1
+Read from /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/local-current-rank-audit/sources/ruland-salo.txt
+Full extracted-text SHA-256 49b7b47dab4fe336466ec5e4b37f7dd464cb8ae43a33fcd4f9edb7a1cf7d919f
+Let us formulate this more precisely: Let D2 be a bounded Lipschitz domain in Rn, n ≥ 2,
+and consider the operator
+L :=∂iaij∂j +c,(1)
+where (aij) ∈L∞(D2, Rn×n) is a symmetric matrix function, c ∈L∞(D2), and for some K ≥ 1
+(2)
+K −1|ξ|2 ≤aij(x)ξiξj ≤K|ξ|2 for a.e. x ∈D2 and for all ξ ∈ Rn,
+‖c‖L∞(D2) ≤K,
+and if n ≥ 3 then also ‖∇aij‖L∞(D2) ≤K.
+Here we use the summation convention, and for simplicity we do not co nsider drift terms. We
+note that L is formally self-adjoint: L∗ := ∂iaij∂j +c. We also make the standing assumption
+that 0 is not a Dirichlet eigenvalue for L in D2, so that the Dirichlet problem for L (and L∗) in
+D2 is well-posed.
+Further, let D1 be another bounded Lipschitz domain in Rn so that D1 ⋐ D2 and D2 \D1
+is connected, and let Γ be a nonempty open subset of ∂D2. We will compare solutions to the
+homogeneous equation associated with ( 1) on the domains D1 and D2, where additionally the
+boundary value of the solution on D2 vanishes outside Γ. We introduce the following spaces:
+S1 := {h ∈H 1(D1) : Lw = 0 in D1},
+S2 := {h ∈H 1(D2) : Lw = 0 in D2, w|∂D2 ∈ ~H 1/2(Γ) }.
+The notation w|∂D2 ∈ ~H 1/2(Γ) is deﬁned in Section 2, and it implies that supp( w|∂D2 ) ⊂ Γ.
+In this notation, the classical Runge approximation due to Lax [ Lax56] and Malgrange [ Mal56]
+asserts the following density property:
+Theorem 1 ([Lax56], [ Mal56]). LetL be the operator from (1) and let D1,D 2, Γ and S1,S 2 be
+as above. Then for any ǫ> 0 and any h ∈S1 there exists u ∈S2 such that
+‖h −u|D1 ‖L2(D1) ≤ǫ.
+1
+
+
+
+R2 adjoint/Hahn–Banach proof, PDF p.4
+Read from /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/local-current-rank-audit/sources/ruland-salo.txt
+Full extracted-text SHA-256 49b7b47dab4fe336466ec5e4b37f7dd464cb8ae43a33fcd4f9edb7a1cf7d919f
+Proof of Theorem 1. It is enough to show that the range of A is a dense subspace in X. By the
+Hahn-Banach theorem, this will follow if we can show that any h ∈L2(D1) that satisﬁes
+(10) ( Ag,h )L2(D1) = 0 for all g ∈ ~H 1/2(Γ)
+must also satisfy (v,h )L2(D1) = 0 for all v ∈S1. But if w is the solution of ( 8), then ( 9) and ( 10)
+imply that ∂νw|Γ = 0. Thus w solves
+L∗w = 0 in D2 \D1, w |∂D2 =∂νw|Γ = 0.
+SinceD2 \D1 was assumed connected, the unique continuation principle (for inst ance the version
+in [ ARR V09, Theorem 1.9]) implies that w = 0 in D2 \D1. It follows that
+h =L∗(w|D1 ) where w|∂D1 =∂νw|∂D1 = 0.
+Now if v ∈S1, we use ( 5) to conclude that
+(v,h )L2(D1) = (v,L ∗(w|D1 ))L2(D1) = (Lv,w |D1 )L2(D1) = 0.
+Thush is L2-orthogonal to S1, which proves the theorem. □
+
+
+R3 conductivity hypotheses and local-data stability, PDF p.4; https://arxiv.org/pdf/1202.5485v1
+Read from /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/local-current-rank-audit/sources/alessandrini-kim.txt
+Full extracted-text SHA-256 8de2ea7dfc4e9b13e1cc1a21463f5b979b42356732d8e622e4ce12c33915c236
+On the unknown conductivity γ we shall assume the following a-priori regularity
+bound
+‖γ‖W 2,∞(Ω) ≤E . (2.9)
+and also that it is precisely known outside D. That is, we assume that we are given a
+reference conductivity γ0 which satisﬁes (2.5) and (2.9) and the unknown γ satisﬁes
+γ =γ0 in Ω \D . (2.10)
+Theorem 2.5 Let Ω, Σ andD satisfy the above stated assumptions. If γ1,γ 2 satisfy
+(2.5), (2.9) and (2.10), then we have
+‖γ1 −γ2‖L∞(Ω) ≤ω
+(
+‖ΛΣ
+γ1 − ΛΣ
+γ2‖L(H 1/2
+co (Σ),H −1/2
+co (Σ))
+)
+,
+whereω(t) is an increasing function of t ≥ 0 such that
+ω(t) ≤C| logt|−δfor every 0<t<e −1 , (2.11)
+here C > 0 only depends on the a-priori data λ,E,ρ 0,M 0,d 0, diam(Ω) and on n,
+whereasδ ∈ (0, 1) only depends on n.
+
+
+R3 local-to-full interior transfer, PDF p.5
+Read from /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/local-current-rank-audit/sources/alessandrini-kim.txt
+Full extracted-text SHA-256 8de2ea7dfc4e9b13e1cc1a21463f5b979b42356732d8e622e4ce12c33915c236
+Theorem 3.1 Let Ω, Σ, D and ~D satisfy the above stated assumptions. If γ1,γ 2
+satisfy (2.5), (2.9) and (2.10), then we have
+‖Λ∂~D
+γ1 − Λ∂~D
+γ2 ‖L(H 1/2(∂~D),H −1/2(∂~D)) ≤C‖ΛΣ
+γ1 − ΛΣ
+γ2‖β
+L(H 1/2
+co (Σ),H −1/2
+co (Σ))
+, (3.4)
+whereC >0,β ∈ (0, 1) only depend on λ,E,ρ 0,M 0,d 0, diam(Ω) and on n.
+5
+
+
+
+R5 actual partial Neumann experiment, §4.3; https://arxiv.org/pdf/1812.05300v1
+Read from /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/local-current-rank-audit/sources/harrach-ullrich.txt
+Full extracted-text SHA-256 6465831b48c9626433abc397e5614777e90568442a0c03a714f729374d868ad7
+4.3. Remarks and extensions. Let us comment on some extensions and gen-
+eralizations of our results. Our assumption that the background c onductivity is equal
+to 1 and that we are given measurements on the complete boundary ∂Ω have been
+merely for the ease of presentation. All our results and proofs re main valid if ∂Ω
+is replaced by an arbitrarily small open piece S ⊂ ∂Ω and we are given the partial
+Neumann-to-Dirichlet operator
+Λ(σ) : L2
+⋄(S) → L2
+⋄(S), g ↦→ug
+σ|S,
+where ug
+σ ∈ H 1
+⋄ (Ω) is the unique solution of
+∇ · σ∇ug
+σ = 0 in Ω , σ∂ νug
+σ|∂Ω =
+{
+g on S,
+0 on ∂Ω \ S.
+Also, all the results still hold when the background conductivity 1 is r eplaced by a
+known piecewise analytic function.
+Let us also note that our results require piecewise analyticity for on ly two purposes:
+the existence of localized potentials and the local deﬁniteness prop erty. Localized
+potentials exist for less regular conductivities, it only requires that the solutions of
+the corresponding elliptic EIT equations satisfy a unique continuatio n property, cf.
+[6]. Local deﬁniteness can hold for quite general functions, if addit ional assumption
+are made (e.g., that positive and negative part are separated as in ( 4.1)). However,
+the authors are not aware of any natural function classes beyon d piecewise-analytic
+functions in which a property in the spirit of theorem A.1 holds without further
+assumptions.
+
+
+R6 local Galerkin compression on fixed piecewise analytic classes, PDF p.6; https://arxiv.org/pdf/1808.04737v3
+Read from /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/local-current-rank-audit/sources/harrach-electrodes.txt
+Full extracted-text SHA-256 11f6466414c70e917e8996dc798da5ebd38d8ebfdc95baa91b406b67f5d1cd96
+Theorem 2.4 For each sequence of subspaces
+G1 ⊆ G2 ⊆ . . . L2
+⋄(Σ) with
+⋃
+n∈/C6
+Gn = L2
+⋄(Σ)
+there exists N ∈ /C6 , and c > 0 such that
+‖PGn (Λ(σ1) − Λ(σ2)) P ∗
+Gn‖ L(L2⋄(Σ)) ≥ c‖σ1 − σ2‖ L∞(Ω)
+for all σ1, σ2 ∈ F [a,b], and all n ≥ N.
+In particular, this implies that for all σ1, σ2 ∈ F [a,b] and all n ≥ N
+PGnΛ(σ1)P ∗
+Gn = PGnΛ(σ2)P ∗
+Gn if and only if σ1 = σ2.
+Proof. Theorem 2.4 will be proven in subsection 2.3. ✷
+
+
+R7 already-local secant and tangent rank; https://arxiv.org/pdf/2612.09272v1
+Read from /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-lipschitz-manuscript-prep/harrach-primary.txt
+Full extracted-text SHA-256 17e042014530b5fe649f61bae42d9ad9e4ea01dce99b11db44d959d81127092a
+Lemma 3For any two distinctσ,τ∈F +, the operatorΛ(τ)−Λ(σ)has infinite rank. For
+everyσ∈F + and every nonzeroh∈F, the operatorΛ ′(σ)halso has infinite rank.
+5
+
+=== PDF page 6 ===
+ProofLetσ∈F +, leth∈Fbe nonzero, and letV⊆L 2⋄(Σ)be a finite-dimensional subspace.
+After replacinghby−hif necessary, chooseUandBas in Lemma 2. Sinceσis piecewise
+polynomial, it satisfies the unique continuation property as stated in [19, Section 2.1]. Apply-
+ing the range argument in [18, proof of Theorem 4.1] to the virtual measurement operators
+in [17, proof of Theorem 3.6 and Section 4.3], we obtain a sequence of currentsgj∈V ⊥ with
+localized potentialsugj
+σ ∈H 1⋄(Ω)that fulfillZ
+B
+|∇ugj
+σ|2 dx→∞and
+Z
+Ω\U
+|∇ugj
+σ|2 dx→0.
+By the choice ofUandBand the derivative formula [17, Sections 2.1 and 4.3], it follows
+that, for all sufficiently largej,g=g j∈V ⊥ fulfills
+−⟨g,(Λ′(σ)h)g⟩=
+Z
+Ω
+h|∇ug
+σ|2 dx>0.
+As we can find such a currentg∈V ⊥ for every finite dimensional subspaceV,Λ ′(σ)h∈
+L(L2⋄(Σ))must have infinite rank.
+For distinctσ,τ∈F +, seth=σ−τ. Subtracting the two sums in the definition ofF
+shows thath∈F. After interchangingσandτif necessary, apply the preceding construction
+withh=σ−τand background conductivityσ. Thus, we findg∈V ⊥ as above, and the
+monotonicity estimate [17, Lemma 3.1] gives
+⟨g,(Λ(τ)−Λ(σ))g⟩≥
+Z
+Ω
+(σ−τ)|∇u g
+σ|2 dx>0.
+Again, as this holds true for every finite dimensional subspaceV,Λ(τ)−Λ(σ)must have
+infinite rank. □
+
+
+Brown/García–Zhang boundary energy input actually checked for pending §22
+Read from /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-lipschitz-manuscript-prep/brown-garcia-zhang-primary.txt
+Full extracted-text SHA-256 c4e778eab79c5ea51b6b7abdd9e39342b06724113cfec4ce5a96f095d6c17347
+Theorem 5.1. Let Ω be a Lipschitz domain. For almost every x∈ ∂Ω, we may ﬁnd a sequence
+of functions fN which are Lipschitz on ∂Ω, supported in{y :|x−y|<N−1/2}, satisfy
+‖fN‖Hs(∂Ω)≤CNs−1/2, 0≤s≤ 1,
+and so that if γ is a continuous function satisfying (5.1), and uN is the solution of the Dirichlet
+problem for divγ∇ with data fN, and ψ is a continuous function in ¯Ω, we have
+ψ(x) = lim
+N→∞
+∫
+Ω
+ψ(y)|∇uN(y)|2dy.
+
+
+Caro–Rogers all-large-null-phase existence actually checked for pending §22; https://arxiv.org/pdf/1411.8001v2
+Read from /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-lipschitz-manuscript-prep/caro-rogers-primary.txt
+Full extracted-text SHA-256 5fc62ce0f38fbf3b4a7cf348eb08e400556aef830e2c73a21a508fb86edd1aa0
+Proposition 2.5. Let γ ∈ W 1,∞(Rn) satisfy γ(x) = 1 whenever |x| > R and
+suppose that ‖∇ logγ‖L∞ <A for some A> 1. Deﬁne
+⟨
+qu,v
+⟩
+= 1
+4
+∫
+|∇ logγ|2uv − 1
+2
+∫
+∇ logγ · ∇(uv).
+Then, there is an absolute constant C such that, for every
+ζ = Reζ +iImζ ∈ Cn
+with |Reζ| = |Imζ| =τ , Reζ · Imζ = 0 andτ >CR 3A4, there exists wζ ∈X 1/2
+ζ (Ω)
+so that
+‖wζ‖X 1/2
+ζ (Ω) ≲ ‖q‖X −1/2
+ζ
+,
+2This works in the same way as for Sobolev spaces; see for examp le [15].
+
+=== PDF page 9 ===
+UNIQUENESS FOR THE CALDER ´ON PROBLEM 9
+and such that vζ =eζ·x(1 +wζ ) solves (−∆ +q)vζ = 0 in Ω.
+
+
+Caro–Rogers equation (19) averaged decay input
+Read from /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-lipschitz-manuscript-prep/caro-rogers-primary.txt
+Full extracted-text SHA-256 5fc62ce0f38fbf3b4a7cf348eb08e400556aef830e2c73a21a508fb86edd1aa0
+Haberman and Tataru proved 4 in [14] that, for λ ≥ max(|k|, 1),
+(19)
+1
+λ
+∫
+S
+∫ 2λ
+λ
+‖qj‖2
+X −1/2
+ζj
+dτdl ≲ 1
+λc−8
+0 + 1
+λ1/2Rn/2c−4
+0
++ (1 + |k|2) sup
+|y|<1
+‖∇ logγj − ∇ logγj(/squaresmallsolid−λ−1/4y)‖2
+L2,
+3See (3.17) in [8] for more details.
+4See also (3.16) from [8].
+
+=== PDF page 11 ===
+UNIQUENESS FOR THE CALDER ´ON PROBLEM 11
+
+
+R1 DOI metadata independently verified with Crossref: 10.1002/cpa.3160400305; Nicola Garofalo and Fang-Hua Lin, Unique continuation for elliptic operators: A geometric-variational approach, CPAM 40, 347–366. Wiley full text returned 403.
+
+R4 publisher abstract actually inspected at https://www.aimsciences.org/article/doi/10.3934/ipi.2008.2.251
+Abstract In this work we study localized electric potentials that have an arbitrarily high energy on some given subset of a
+domain and low energy on another. We show that such potentials exist for general $L^\infty_+$-conductivities in
+almost arbitrarily shaped subregions of a domain, as long as these regions are connected to the boundary and a unique continuation principle is satisfied. From this we deduce a simple, but new, theoretical identifiability result
+for the famous Calderón problem with partial data. We also show how to construct such potentials numerically
+and use a connection with the factorization method to derive a new non-iterative algorithm for
+the detection of inclusions in electrical impedance tomography. 
+Publisher PDF URL from metadata returned empty content; alternate static endpoints returned 404. No full-PDF theorem locator relied upon.
+
+Bounded supplementary arXiv metadata search (not a priority proof):
+Query all:Runge AND all:Neumann AND all:conductivity; results 3
+The Calderón problem for piecewise polynomial anisotropic conductivities on partitions with many flat faces http://arxiv.org/abs/2606.15977v2
+Global uniqueness and Lipschitz-stability for the inverse Robin transmission problem http://arxiv.org/abs/1808.01806v4
+Query all:"finite rank" AND all:conductivity; results 5
+Eigenstructure of the linearized electrical impedance tomography problem under radial perturbations http://arxiv.org/abs/2510.05966v2
+Query ti:"Reconstruction of the potential" AND au:Uhlmann; results 0

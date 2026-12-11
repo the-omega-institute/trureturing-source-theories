@@ -1,0 +1,17 @@
+**Lemma 26.1 (Gradient closure on an arbitrary compact set).** For each such $\alpha$,
+
+$$
+\overline{\{\nabla u_\alpha^{Eg}|_K:g\in H_0\}}^{\,L^2(K;\mathbb R^n)}
+=\overline{\{\nabla u_\alpha^f|_K:f\in H\}}^{\,L^2(K;\mathbb R^n)}. \tag{26.2}
+$$
+
+Proof. If $a\in L^2(K;\mathbb R^n)$ annihilates the left-hand set, coercivity on $V$ gives $v\in V$ with the adjoint load
+
+$$
+\int_\Omega\alpha\nabla v\cdot\nabla w=\int_K a\cdot\nabla w\quad(w\in V). \tag{26.3}
+$$
+
+The load is bounded by $\|a\|_{L^2(K)}\|\nabla w\|_{L^2(\Omega)}$, so no Poincaré inequality on $K$ is needed. Testing with $u_\alpha^f$ gives $\int_K a\cdot\nabla u_\alpha^f=\int_\Gamma f\operatorname{Tr}v\,dS$. For $f=Eg$, annihilation therefore says that $\operatorname{Tr}v$ is a single constant on all of $\Gamma_0$. Subtract that constant. Choose a boundary ball disjoint from $K$ whose boundary patch lies in $\Gamma_0$. Extend $\alpha$ positively and Lipschitz continuously across that patch, and extend $v$ by zero outside $\Omega$ in the ball. The zero trace makes this extension $H^1$; (26.3), tested with restrictions of compactly supported smooth functions in the ball, gives the homogeneous divergence equation across the patch because its right-hand side is zero. This also supplies the weak zero conormal condition without a pointwise normal derivative. Interior weak unique continuation for uniformly elliptic Lipschitz leading coefficients [Garofalo–Lin, *CPAM* 40 (1987), 347–366, DOI 10.1002/cpa.3160400305] makes the extension vanish in the ball. The same principle and connectedness propagate zero throughout $\Omega\setminus K$. Since $K\Subset\Omega$, $\operatorname{Tr}v=0$ on the whole boundary. The identity above now shows that $a$ annihilates every global gradient restriction. Equality of annihilators proves (26.2). $\square$
+
+Only the closures of these globally defined solution gradients are equated; no density among arbitrary functions or arbitrary solutions on $K$ is asserted, and approximating current norms need not be bounded. Integrals remain over $K$ itself. In particular, for irregular open $U$, support in $\overline U$ does not justify replacing $\int_{\overline U}$ by $\int_U$: $\overline U\setminus U$ can have positive volume. The adjoint load (26.3) avoids that error without imposing a Lipschitz interior set or shrinking the support class.
+

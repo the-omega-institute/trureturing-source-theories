@@ -1,0 +1,30 @@
+## 26. Actual partial-boundary Neumann rank through a common exterior
+
+Retain the bounded connected Lipschitz domain $\Omega\subset\mathbb R^n$, $n\ge3$, and the full physical Neumann operator $N_\alpha$ of §22. Let $\Gamma_0\subset\Gamma=\partial\Omega$ be nonempty and relatively open, and let $K\Subset\Omega$ be compact with $\Omega\setminus K$ connected. No regularity of $K$ or its boundary is required. With actual surface measure, set
+
+$$
+H=L^2_0(\Gamma;\mathbb R),\qquad H_0=L^2_0(\Gamma_0;\mathbb R),\qquad
+E:H_0\longrightarrow H,\quad Eg=\begin{cases}g&\text{on }\Gamma_0,\\0&\text{elsewhere.}\end{cases}
+$$
+
+Here $0$ means one total integral constraint. The isometry $E$ has adjoint
+
+$$
+E^*z=z|_{\Gamma_0}-\frac1{|\Gamma_0|}\int_{\Gamma_0}z\,dS.
+$$
+
+For real uniformly positive $\alpha\in W^{1,\infty}(\Omega)$, let $u_\alpha^f\in V=H^1(\Omega)/\mathbb R$ solve
+
+$$
+\int_\Omega\alpha\nabla u_\alpha^f\cdot\nabla w
+=\int_\Gamma f\,\operatorname{Tr}w\,dS\quad(w\in V).
+$$
+
+The actual patch experiment applies $Eg$, has zero current off $\Gamma_0$, and records its trace on $\Gamma_0$ with the single patch average removed. Thus its physical operator is exactly
+
+$$
+N_\alpha^0=E^*N_\alpha E:H_0\longrightarrow H_0. \tag{26.1}
+$$
+
+This definition uses the Neumann energy solution, rather than an inverse of a restricted Dirichlet map. Even for disconnected $\Gamma$ or $\Gamma_0$, there is one current constraint and one voltage gauge.
+

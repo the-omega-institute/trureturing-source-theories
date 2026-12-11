@@ -1,0 +1,32 @@
+**Theorem 26.2 (Exact physical rank transfer).** Suppose real uniformly positive $\sigma,\tau\in W^{1,\infty}(\Omega)$ agree a.e. on $\Omega\setminus K$. Then
+
+$$
+\operatorname{rank}(N_\sigma^0-N_\tau^0)=\operatorname{rank}(N_\sigma-N_\tau). \tag{26.4}
+$$
+
+For every real $h\in W^{1,\infty}(\Omega)$ vanishing a.e. on $\Omega\setminus K$,
+
+$$
+\operatorname{rank}DN_\sigma^0[h]=\operatorname{rank}DN_\sigma[h]. \tag{26.5}
+$$
+
+Equality means the same finite integer whenever either rank is finite, and otherwise both ranks are infinite.
+
+Proof. Symmetry of the Neumann equations gives, for $f,g\in H$,
+
+$$
+\langle g,(N_\sigma-N_\tau)f\rangle_H
+=\int_K(\tau-\sigma)\nabla u_\sigma^f\cdot\nabla u_\tau^g,\qquad
+\langle g,DN_\sigma[h]f\rangle_H
+=-\int_K h\nabla u_\sigma^f\cdot\nabla u_\sigma^g. \tag{26.6}
+$$
+
+For patch currents the same formulas with $Ef,Eg$ represent (26.1) and its derivative; voltage constants pair to zero. Compression by $E,E^*$ bounds each local rank by its full rank. Conversely, assume a local rank is at most a finite $r$. Given arbitrary finite lists of full currents, use (26.2) to approximate their gradients on $K$ separately at each required background by patch-current gradients. If $a_j\to a$, $b_j\to b$ in $L^2(K)$, then
+
+$$
+\|a_j\cdot b_j-a\cdot b\|_1
+\le\|a_j-a\|_2\|b_j\|_2+\|a\|_2\|b_j-b\|_2\longrightarrow0.
+$$
+
+The bounded contrast or direction in (26.6) preserves convergence. Hence every full bilinear matrix is an entrywise limit of local matrices of rank at most $r$, so all its $(r+1)$-minors vanish. This implies full operator rank at most $r$: $r+1$ independent image vectors would admit $r+1$ bounded separating evaluations and a nonsingular such matrix. Together with compression this proves the exact finite-rank equalities and excludes one finite rank and one infinite rank. $\square$
+
