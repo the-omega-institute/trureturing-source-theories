@@ -1,0 +1,12 @@
+## 80. Fixed-geometry instability for the continuous Kirchhoff ring at all ages
+
+This append extends the quantitative scope of §79.4 to one fixed metric
+graph and arbitrary chosen ages. The read pin is
+`9b09f74bd7483c8c139af469d28445f55bd98b6e`; §79 and its original
+qualifications, authorship and source bytes are preserved. Exact uniqueness
+is used precisely as stated in Theorem 79.2: the calibrated known arc,
+labelled coordinates, unit Kirchhoff conditions, Dirichlet leaves, bounded
+continuous real edge potentials, and the same designated clean pendant in
+both candidates. The proof below concerns fresh binary heat-effect shots;
+exact open-interval curve uniqueness remains valid.
+

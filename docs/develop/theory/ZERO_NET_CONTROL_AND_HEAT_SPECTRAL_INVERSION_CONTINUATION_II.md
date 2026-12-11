@@ -1547,3 +1547,356 @@ may continue under the existing request #1943 after normal source intake;
 this preparation performs no repository, ledger, build or remote write.
 
 ## 追加锚（本行以下为增补区）
+
+## 80. Fixed-geometry instability for the continuous Kirchhoff ring at all ages
+
+This append extends the quantitative scope of §79.4 to one fixed metric
+graph and arbitrary chosen ages. The read pin is
+`9b09f74bd7483c8c139af469d28445f55bd98b6e`; §79 and its original
+qualifications, authorship and source bytes are preserved. Exact uniqueness
+is used precisely as stated in Theorem 79.2: the calibrated known arc,
+labelled coordinates, unit Kirchhoff conditions, Dirichlet leaves, bounded
+continuous real edge potentials, and the same designated clean pendant in
+both candidates. The proof below concerns fresh binary heat-effect shots;
+exact open-interval curve uniqueness remains valid.
+
+### 80.1. One geometry inside the exact uniqueness class
+
+**Proposition 80.1 (Fixed geometry and retained uniqueness).** In the
+notation of Definition 79.1, fix
+
+$$
+L_0=L=\ell_1=1,\qquad \ell_0=\sqrt2,\qquad
+q_0=q=p_0=0.
+$$
+
+On pendant 1 compare $p_1(x)=1$ with
+$p_{1,n,a}(x)=1+a\sin(2\pi n x)$, where $n\geq1$ is an integer and
+$0<a\leq1$. Denote their graph operators by $A$ and $A_{n,a}$.
+Both belong to Theorem 79.2's exact uniqueness class, all potentials lie
+in $[0,2]$, and their coefficient sup-norm distance is $a$.
+
+*Proof.* The unchanged unknown arc and designated pendant 0 have DD
+spectra $\{\pi^2 k^2:k\geq1\}$ and
+$\{\pi^2 m^2/2:m\geq1\}$. Equality would give $m^2=2k^2$, impossible
+for positive integers. No condition is required on pendant 1's collisions.
+All four lengths and the other three edge potentials stay fixed. The
+varying potential is continuous even at its endpoints and attains both
+$1-a$ and $1+a$. Thus the designated-endpoint hypothesis and every
+physical hypothesis of Theorem 79.2 hold for both candidates. Its four
+normalized $H^1$ preparations (79.1), with $L_0=1$, still determine the
+coefficients from exact curves on any nonempty open age interval. $\square$
+
+**Lemma 80.2 (Actual form domain, spectral floor and zero-trace primitive).**
+Use arclength measure and inner products antilinear in the first entry.
+Let $\mathcal H=\bigoplus_e L^2(e)$, put
+$\mathcal L=3+\sqrt2$ and $g=\mathcal L^{-2}$, and use the common form domain
+
+$$
+\mathcal V=\{u\in\bigoplus_e H^1(e):
+u\text{ is continuous at both junctions and zero at both leaves}\}.
+$$
+
+For $B=A$ or $A_{n,a}$ its form is
+$\mathfrak h_B[u]=\sum_e\int_e(|u'|^2+V_{B,e}|u|^2)$.
+Its associated operator is $-u''+V_{B,e}u$ on edgewise $H^2$ functions
+with these traces and zero sum of into-edge derivatives at each junction,
+and $B\geq gI$. Let $W_{n,a}$ be multiplication by $a\sin(2\pi n x)$
+on pendant 1 and zero elsewhere; then $A_{n,a}=A+W_{n,a}$ on their
+common operator domain. For $u,v\in\mathcal V$,
+
+$$
+|\langle u,W_{n,a}v\rangle|
+\leq\frac{a}{\pi n}
+\bigl(\|u'\|_2\|v\|_2+\|u\|_2\|v'\|_2\bigr).
+\tag{80.1}
+$$
+
+*Proof.* Form integration by parts gives exactly the stated Kirchhoff
+conditions. Join a fixed Dirichlet leaf to a point $x$ by a simple path of
+length at most $\mathcal L$. Continuity at the junctions and the zero leaf
+trace give, by Cauchy–Schwarz along the path,
+$|u(x)|^2\leq\mathcal L\sum_e\|u'_e\|_2^2$. Integration over the graph gives
+$\|u\|_2^2\leq\mathcal L^2\|u'\|_2^2$. Nonnegative potentials prove the
+floor for both closed forms and hence both operators.
+
+The bounded multiplication $W_{n,a}$ is zero off pendant 1. On that
+pendant it has primitive
+
+$$
+F_{n,a}(x)=\frac{a(1-\cos(2\pi n x))}{2\pi n},\qquad
+F_{n,a}(0)=F_{n,a}(1)=0,\qquad
+\|F_{n,a}\|_\infty\leq\frac{a}{\pi n}.
+$$
+
+For complex $H^1$ restrictions, integration by parts yields
+$\int_0^1\overline u W_{n,a}v
+=-\int_0^1 F_{n,a}(\overline {u'}v+\overline u v')$.
+Both endpoint terms vanish, including the junction term; no zero junction
+trace for $u$ or $v$ was assumed. Cauchy–Schwarz and enlargement to
+whole-graph norms give (80.1). The argument uses the form domain and does
+not replace the Kirchhoff operator domain by independent edge domains.
+$\square$
+
+### 80.2. Bounds as a function of age and in operator norm
+
+**Lemma 80.3 (Uniform comparison of the actual heat operators).** For
+$t>0$,
+
+$$
+\|e^{-tA_{n,a}}-e^{-tA}\|
+\leq\frac{4a\sqrt t\,e^{-gt/2}}{\pi n\sqrt e}
+\leq C_0\frac an,\qquad
+C_0=\frac4{\pi e\sqrt g}.
+\tag{80.2}
+$$
+
+The difference is zero at $t=0$. These are full $\mathcal H$ operator
+bounds, with no upper bound on age.
+
+*Proof.* Nonnegative potential and spectral calculus give, for $s>0$,
+
+$$
+\|e^{-sB}\|\leq e^{-gs},\qquad
+\|(e^{-sB}u)'\|_2\leq\|B^{1/2}e^{-sB}u\|_2
+\leq\frac{e^{-gs/2}}{\sqrt{es}}\|u\|_2.
+$$
+
+For the last inequality factor
+$\sqrt\lambda e^{-s\lambda}=e^{-s\lambda/2}
+\sqrt\lambda e^{-s\lambda/2}$ and use
+$\sup_{\lambda\geq0}\sqrt\lambda e^{-s\lambda/2}=1/\sqrt{es}$.
+Bounded-perturbation Duhamel gives
+
+$$
+e^{-tA_{n,a}}-e^{-tA}
+=-\int_0^t e^{-(t-s)A_{n,a}}W_{n,a}e^{-sA}\,ds.
+$$
+
+Test against two unit vectors and apply (80.1) to the smoothed vectors
+for $0<s<t$. Each exponential product is at most $e^{-gt/2}$, so the
+integrand's absolute value is bounded by
+$\frac{a e^{-gt/2}}{\pi n\sqrt e}
+(s^{-1/2}+(t-s)^{-1/2})$. Its integral is the first bound in (80.2).
+The endpoint singularities are integrable. Finally
+$\sup_{t>0}\sqrt t\,e^{-gt/2}=1/\sqrt{eg}$, giving $C_0$. $\square$
+
+### 80.3. Binary normalization and the Hellinger bound
+
+**Lemma 80.4 (All-age sum-of-squares Hellinger bound).** Prepare any
+unit complex vector $u\in\mathcal H$ and measure the binary effect
+$e^{-tB}$. Write $p=\langle u,e^{-tA}u\rangle$ and
+$p'=\langle u,e^{-tA_{n,a}}u\rangle$. In the convention
+
+$$
+H^2(\operatorname{Ber}(p),\operatorname{Ber}(p'))
+=(\sqrt p-\sqrt {p'})^2
+ +(\sqrt{1-p}-\sqrt{1-p'})^2,
+$$
+
+the uniform bound is
+
+$$
+H^2(\operatorname{Ber}(p),\operatorname{Ber}(p'))
+\leq D_0\frac{a^2}{n^2},\qquad
+D_0=\frac{16/e^2+4/e}{\pi^2g}.
+\tag{80.3}
+$$
+
+In particular it holds for every unit packet on the measured arc,
+including all four preparations of §79.1.
+
+*Proof.* Since $B\geq gI>0$, its heat operator is an effect and
+$0\leq p,p'\leq e^{-gt}\leq1$. These are the unmodified expectations
+in the trace-one state $|u\rangle\langle u|$, without a heat-trace
+normalization or conditioning on survival. For the first square use
+$\sqrt p=\|e^{-tA/2}u\|_2$ and the half-age vector for $A_{n,a}$.
+The reverse triangle inequality and the uniform bound in (80.2) give
+$(\sqrt p-\sqrt {p'})^2\leq C_0^2a^2/n^2$.
+
+For $t>0$ put $q=1-p$, $q'=1-p'$. Both are at least $1-e^{-gt}$.
+The time-dependent bound in (80.2), together with
+$1-e^{-gt}\geq gt e^{-gt}$, gives
+
+$$
+\begin{aligned}
+(\sqrt q-\sqrt {q'})^2
+&=\frac{(p-p')^2}{(\sqrt q+\sqrt {q'})^2}\\
+&\leq\frac{16a^2t e^{-gt}/(\pi^2 e n^2)}
+{4gt e^{-gt}}
+=\frac{4a^2}{\pi^2 e g n^2}.
+\end{aligned}
+$$
+
+Thus the denominator is controlled even for arbitrarily small chosen
+positive ages. Adding the two squares proves (80.3); at $t=0$ both
+laws are the same deterministic success. $\square$
+
+### 80.4. Private randomized feedback and sup-norm impossibility
+
+**Theorem 80.5 (Arbitrary-age adaptive shot lower bound).** Fix the two
+hypotheses $A,A_{n,a}$ before drawing a hypothesis-independent private
+seed. A measurable procedure may use at most $N$ fresh independent
+binary-effect shots. At each step it may choose any unit packet on the
+known arc, any finite age $t\geq0$, or stop, as a function of its seed
+and past outcomes. Its transcript may include all actions and stopping
+markers. For the two transcript laws $P_0,P_1$, also after any common
+source-independent censoring,
+
+$$
+\operatorname{TV}(P_0,P_1)
+\leq\min\left\{1,\frac an\sqrt{ND_0}\right\},\qquad
+P_0(\mathrm{error})+P_1(\mathrm{error})
+\geq\left(1-\frac an\sqrt{ND_0}\right)_+.
+\tag{80.4}
+$$
+
+For $0\leq\eta<1/2$, testing errors both at most $\eta$ require
+
+$$
+N\geq\frac{(1-2\eta)^2 n^2}{D_0a^2}.
+\tag{80.5}
+$$
+
+*Proof.* Condition on the seed $r$, making the policy deterministic, and
+pad stopped histories by an identical deterministic symbol to depth $N$.
+At each common history the chosen action is the same for the two
+hypotheses. A shot's conditional Hellinger affinity is at least
+$1-\beta$, where $\beta=\min\{1,D_0a^2/(2n^2)\}$; a padded step's
+affinity is one. Let $P_i^r(h)$ be the conditional probability of a
+length-$k$ padded outcome history and put
+$\mathcal A_k(r)=\sum_{|h|=k}\sqrt{P_0^r(h)P_1^r(h)}$.
+Summing over the next outcome at every node gives explicitly
+
+$$
+\mathcal A_{k+1}(r)
+=\sum_{|h|=k}\sqrt{P_0^r(h)P_1^r(h)}
+ \sum_z\sqrt{K_0^r(z\mid h)K_1^r(z\mid h)}
+\geq(1-\beta)\mathcal A_k(r).
+$$
+
+As $\mathcal A_0=1$, integrating against the common seed law gives
+joint seed/history affinity at least $(1-\beta)^N$. Attaching the
+chosen actions and stop markers adds no likelihood factors. Therefore
+its sum-of-squares Hellinger distance satisfies
+
+$$
+H^2\leq2\bigl[1-(1-\beta)^N\bigr]
+\leq2N\beta\leq ND_0a^2/n^2.
+$$
+
+Cauchy–Schwarz gives $\operatorname{TV}\leq H$ in this convention.
+Hiding the seed or applying a common censoring kernel cannot increase
+TV. The testing inequality $P_0(\mathrm{error})+P_1(\mathrm{error})
+\geq1-\operatorname{TV}(P_0,P_1)$ proves (80.4)–(80.5).
+The argument allows unbounded age choices across branches and protocols;
+there is no maximum-age or total-evolution-time premise. $\square$
+
+**Corollary 80.6 (Failure of uniform recovery on a fixed bounded class).**
+For any finite shot cap $N$ and fixed $0\leq\delta<1/2$, every such
+estimator of pendant 1's potential has worst-case probability of
+sup-norm error greater than $\delta$ at least $1/2$, over the fixed
+geometry subclass of continuous potentials in $[0,2]$. The inverse
+coefficient map is discontinuous at $p_1=1$ for uniform-in-age heat
+operator data, even if those full operators are supplied.
+
+*Proof.* Set $a=1$. An estimate within $\delta$ of either candidate
+identifies it by choosing the nearer of the two potentials, since their
+separation is one. On the pair indexed by $n$, its maximum failure
+probability is at least $(1-\sqrt{ND_0}/n)_+/2$ by (80.4).
+Taking $n\to\infty$ proves the worst-case assertion. Also (80.2) gives
+$\sup_{t\geq0}\|e^{-tA_{n,1}}-e^{-tA}\|\leq C_0/n\to0$, while
+$\|p_{1,n,1}-1\|_\infty=1$. Compression to the measured arc, or retention
+of only the four exact curves, gives the same data-convergence conclusion.
+Injectivity on each of these data spaces follows from Theorem 79.2;
+this sequence proves discontinuity of its inverse in the specified
+sup-norm topologies. $\square$
+
+### 80.5. A common Hölder class and an explicit lower bound
+
+**Corollary 80.7 (Hölder-constrained minimax lower bound).** Fix
+$0<\gamma\leq1$, $M>0$ and $0\leq\eta<1/2$. Keep the same geometry
+and other three zero potentials. Let the allowed pendant potentials be
+
+$$
+\mathcal C_{\gamma,M}
+=\{V\in C([0,1]):0\leq V\leq2,\ [V]_\gamma\leq M\},\qquad
+[V]_\gamma=\sup_{x\ne y}\frac{|V(x)-V(y)|}{|x-y|^\gamma}.
+$$
+
+These are edgewise regularity conditions, consistent with §79's edge
+potentials; the other edges have seminorm zero. Set
+
+$$
+c=\min\left\{1,\frac{M}{2^{1-\gamma}(2\pi)^\gamma}\right\}.
+$$
+
+If an adaptive cap-$N$ estimator has sup-norm error at most $\varepsilon$
+with probability at least $1-\eta$ for every $V\in\mathcal C_{\gamma,M}$,
+then, whenever $0<\varepsilon\leq c/(3\cdot2^\gamma)$,
+
+$$
+N\geq
+\frac{(1-2\eta)^2 c^{2/\gamma}}
+{D_0\,2^{2+2\gamma}\,3^{2+2/\gamma}}
+\,\varepsilon^{-2-2/\gamma}.
+\tag{80.6}
+$$
+
+*Proof.* The elementary bound
+$|\sin(2\pi n x)-\sin(2\pi n y)|
+\leq\min\{2,2\pi n|x-y|\}
+\leq2^{1-\gamma}(2\pi n)^\gamma|x-y|^\gamma$
+shows that $1$ and $1+a\sin(2\pi n x)$ lie in this single class when
+$a=c n^{-\gamma}$. Their sup norms are at most two and their full
+$C^{0,\gamma}$ norms are at most $2+M$.
+
+Put $K=(c/(3\varepsilon))^{1/\gamma}\geq2$ and $n=\lfloor K\rfloor$.
+Then $K/2\leq n\leq K$, and the separation
+$a=c n^{-\gamma}\geq3\varepsilon>2\varepsilon$ lets the estimator
+induce a test with both errors at most $\eta$. Equation (80.5) yields
+
+$$
+N\geq\frac{(1-2\eta)^2}{D_0c^2}n^{2+2\gamma}
+\geq\frac{(1-2\eta)^2}{D_0c^2\,2^{2+2\gamma}}
+\left(\frac{c}{3\varepsilon}\right)^{2+2/\gamma},
+$$
+
+which is (80.6). Thus $N=\Omega(\varepsilon^{-2-2/\gamma})$ for fixed
+$\gamma,M,\eta$ on this physical experiment. No matching upper bound or
+optimal exponent is claimed. $\square$
+
+### 80.6. Sources, provenance and outstanding scope
+
+The physical topology and source comparison remain those of §79.5:
+Avdonin–Edward, [arXiv:2508.10121v1](https://arxiv.org/abs/2508.10121v1),
+Definition 1.1 and Theorem 1, use complete eigenvalue and normalized
+internal/boundary eigenfunction-derivative data. Their all-four-edge
+uniqueness theorem is not the binary-shot theorem proved here. The
+conditional known-arc uniqueness used here is exactly §79.2, with its
+classical interval Weyl/transmutation attribution, retained in the
+[original derivation](../../../replay/heat-continuous-79/author/proof.txt)
+and [provenance](../../../replay/heat-continuous-79/provenance.json).
+
+This append adapts the supplied `heat-fixed-geometry/proof.txt` and
+`heat-fixed-geometry/hellinger.txt`, with the explicit Hölder constant
+spelled out above. The assigned Codex implementation worker prepared this
+text. The Omega Institute's prior authorship and CC-BY-4.0 are retained;
+self-adjoint spectral calculus, integration by parts, bounded-perturbation
+Duhamel, Hellinger affinity and two-point testing are standard ingredients.
+This preparation adds no independent-audit, Pro-consensus, literature-wide
+priority, formalization or official-acceptance claim.
+
+The fixed-height oscillations exploit the absence of a common modulus of
+continuity; the Hölder pairs instead lie in a common bounded class and
+have decreasing separation. Both retain exact uniqueness on the same
+fixed graph. The results concern the stated independent binary
+heat-effect readouts, including arbitrary private feedback, stopping and
+source-independent censoring. They supply necessary shot lower bounds,
+not a reconstruction algorithm, a matching rate, or a claim about full
+quantum-output measurements. Stable reconstruction under coefficient
+priors, richer observations and sharp rates remain outstanding. The
+different nonunitary loop-stability problem discussed in §78.6 and §79.5
+is not resolved by these estimates.
+
+## 追加锚（本行以下为增补区）

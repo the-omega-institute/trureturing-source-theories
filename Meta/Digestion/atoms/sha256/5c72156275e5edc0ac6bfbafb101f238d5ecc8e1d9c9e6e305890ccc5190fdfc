@@ -1,0 +1,41 @@
+**Lemma 80.3 (Uniform comparison of the actual heat operators).** For
+$t>0$,
+
+$$
+\|e^{-tA_{n,a}}-e^{-tA}\|
+\leq\frac{4a\sqrt t\,e^{-gt/2}}{\pi n\sqrt e}
+\leq C_0\frac an,\qquad
+C_0=\frac4{\pi e\sqrt g}.
+\tag{80.2}
+$$
+
+The difference is zero at $t=0$. These are full $\mathcal H$ operator
+bounds, with no upper bound on age.
+
+*Proof.* Nonnegative potential and spectral calculus give, for $s>0$,
+
+$$
+\|e^{-sB}\|\leq e^{-gs},\qquad
+\|(e^{-sB}u)'\|_2\leq\|B^{1/2}e^{-sB}u\|_2
+\leq\frac{e^{-gs/2}}{\sqrt{es}}\|u\|_2.
+$$
+
+For the last inequality factor
+$\sqrt\lambda e^{-s\lambda}=e^{-s\lambda/2}
+\sqrt\lambda e^{-s\lambda/2}$ and use
+$\sup_{\lambda\geq0}\sqrt\lambda e^{-s\lambda/2}=1/\sqrt{es}$.
+Bounded-perturbation Duhamel gives
+
+$$
+e^{-tA_{n,a}}-e^{-tA}
+=-\int_0^t e^{-(t-s)A_{n,a}}W_{n,a}e^{-sA}\,ds.
+$$
+
+Test against two unit vectors and apply (80.1) to the smoothed vectors
+for $0<s<t$. Each exponential product is at most $e^{-gt/2}$, so the
+integrand's absolute value is bounded by
+$\frac{a e^{-gt/2}}{\pi n\sqrt e}
+(s^{-1/2}+(t-s)^{-1/2})$. Its integral is the first bound in (80.2).
+The endpoint singularities are integrable. Finally
+$\sup_{t>0}\sqrt t\,e^{-gt/2}=1/\sqrt{eg}$, giving $C_0$. $\square$
+

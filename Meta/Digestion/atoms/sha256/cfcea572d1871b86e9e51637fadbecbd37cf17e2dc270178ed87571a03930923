@@ -1,0 +1,52 @@
+**Corollary 80.7 (Hölder-constrained minimax lower bound).** Fix
+$0<\gamma\leq1$, $M>0$ and $0\leq\eta<1/2$. Keep the same geometry
+and other three zero potentials. Let the allowed pendant potentials be
+
+$$
+\mathcal C_{\gamma,M}
+=\{V\in C([0,1]):0\leq V\leq2,\ [V]_\gamma\leq M\},\qquad
+[V]_\gamma=\sup_{x\ne y}\frac{|V(x)-V(y)|}{|x-y|^\gamma}.
+$$
+
+These are edgewise regularity conditions, consistent with §79's edge
+potentials; the other edges have seminorm zero. Set
+
+$$
+c=\min\left\{1,\frac{M}{2^{1-\gamma}(2\pi)^\gamma}\right\}.
+$$
+
+If an adaptive cap-$N$ estimator has sup-norm error at most $\varepsilon$
+with probability at least $1-\eta$ for every $V\in\mathcal C_{\gamma,M}$,
+then, whenever $0<\varepsilon\leq c/(3\cdot2^\gamma)$,
+
+$$
+N\geq
+\frac{(1-2\eta)^2 c^{2/\gamma}}
+{D_0\,2^{2+2\gamma}\,3^{2+2/\gamma}}
+\,\varepsilon^{-2-2/\gamma}.
+\tag{80.6}
+$$
+
+*Proof.* The elementary bound
+$|\sin(2\pi n x)-\sin(2\pi n y)|
+\leq\min\{2,2\pi n|x-y|\}
+\leq2^{1-\gamma}(2\pi n)^\gamma|x-y|^\gamma$
+shows that $1$ and $1+a\sin(2\pi n x)$ lie in this single class when
+$a=c n^{-\gamma}$. Their sup norms are at most two and their full
+$C^{0,\gamma}$ norms are at most $2+M$.
+
+Put $K=(c/(3\varepsilon))^{1/\gamma}\geq2$ and $n=\lfloor K\rfloor$.
+Then $K/2\leq n\leq K$, and the separation
+$a=c n^{-\gamma}\geq3\varepsilon>2\varepsilon$ lets the estimator
+induce a test with both errors at most $\eta$. Equation (80.5) yields
+
+$$
+N\geq\frac{(1-2\eta)^2}{D_0c^2}n^{2+2\gamma}
+\geq\frac{(1-2\eta)^2}{D_0c^2\,2^{2+2\gamma}}
+\left(\frac{c}{3\varepsilon}\right)^{2+2/\gamma},
+$$
+
+which is (80.6). Thus $N=\Omega(\varepsilon^{-2-2/\gamma})$ for fixed
+$\gamma,M,\eta$ on this physical experiment. No matching upper bound or
+optimal exponent is claimed. $\square$
+

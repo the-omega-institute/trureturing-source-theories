@@ -1,0 +1,42 @@
+{
+  "section": 80,
+  "source_id": "zero-net-control-and-heat-spectral-inversion-continuation-ii",
+  "read_pin": "9b09f74bd7483c8c139af469d28445f55bd98b6e",
+  "writing_base": "a1f064cd0a5e970a455e07650ff90477da621b88",
+  "attribution": "The Omega Institute; existing CC-BY-4.0 retained",
+  "inputs": [
+    {
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-fixed-geometry/proof.txt",
+      "published": "replay/heat-fixed-geometry/proof.txt",
+      "role": "original fixed-geometry proof",
+      "bytes": 4775,
+      "sha256": "3369b8395465d4cdbdceaaa9ace13f97814737661d7ee7d54020be90e38861b4",
+      "git_blob_sha1": "f3b096f17e9f48e08766e089a94bcf5a38133ef1"
+    },
+    {
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-fixed-geometry/hellinger.txt",
+      "published": "replay/heat-fixed-geometry/hellinger.txt",
+      "role": "original Hellinger and Holder proof",
+      "bytes": 3197,
+      "sha256": "fde126634f02540a2bf5883bdc98ee787aa7f7ede6e5513aeae32ba8d0364dc8",
+      "git_blob_sha1": "b34ba0effed698b50a26cdbad5a53bbc1fa544c4"
+    },
+    {
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-hellinger-audit/audit.txt",
+      "published": "replay/heat-fixed-geometry/audit.txt",
+      "role": "independent approval covering both mathematical inputs",
+      "bytes": 13415,
+      "sha256": "be8e3079d8dd12958c34369a6aa3deaebd848beeec7947820e34271458a6cc5b",
+      "git_blob_sha1": "7bd492ca5683fb0b39bf22b22c3463f2a892381f"
+    }
+  ],
+  "prepared_append": {
+    "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-fixed-geometry-prep/append.txt",
+    "bytes": 14221,
+    "sha256": "e2ddf65f38a1dc3a4f30ffe66cf9b4564c87d852ab48c2ec1797d09eddbf7ca2",
+    "git_blob_sha1": "de699eca0b3772e133e40f6b80a864f2d5ff7a37"
+  },
+  "review": "Separate Codex CLI author and reviewer contexts; no Pro consensus or Lean/kernel acceptance claimed",
+  "physical_scope": "Same continuous calibrated labelled four-edge Kirchhoff graph and designated clean pendant as Theorem 79.2; fresh independent binary heat-effect shots",
+  "prior_scope_preserved": true
+}
