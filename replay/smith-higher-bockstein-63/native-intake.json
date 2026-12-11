@@ -1,0 +1,56 @@
+{
+  "source_id": "shared-edge-theta-smith-readouts-continuation-i",
+  "atomizer": "generic-v1",
+  "base_revision": "e0db3410cc04388b8cc6a4e60d441ad438227eac",
+  "source_sha256": "sha256:5f5bb5ddfad7991a1a16fde6fb14ba6f318c7439edd79db64f496cc4a0c90aa4",
+  "append_sha256": "b6dc3d17b0db8b2686208e4ffb7dce09031675d0982756ed6a11f4ed8a8523a8",
+  "lines": 4989,
+  "line_limit": 5000,
+  "ingest": "INGEST residual_open_added=3 skipped_existing=81 coarse_fallbacks=0 open_genres=0 cas_objects_written=5 ledger_changed=true",
+  "repeat_ingest": "INGEST residual_open_added=0 skipped_existing=84 coarse_fallbacks=0 open_genres=0 cas_objects_written=0 ledger_changed=false",
+  "byte_idempotent": true,
+  "existing_manuscript_cas_claim_source_metadata_bytes_preserved": true,
+  "existing_context_files_extended": 110,
+  "previous_context_version_objects_preserved_byte_for_byte": 863,
+  "global_tracked_atom_ownership_collisions": 0,
+  "entries": [
+    {
+      "atom_id": "348dd9c24994165eefdfe1616e0a2a060e855e6f3c3d9242a0708d1cc6f4da5a",
+      "cas_path": "Meta/Digestion/atoms/sha256/348dd9c24994165eefdfe1616e0a2a060e855e6f3c3d9242a0708d1cc6f4da5a",
+      "lead": "**theorem 63.1 (Exact two-regime coefficient-Bockstein cap).** For every prime $p$, integer $k\\ge2$, $R=\\mathbb Z/p^k$, nonzero $\\delta\\in pR$, $t=v_p(\\delta)\\in\\{1,\\ldots,k-1\\}$, and integer $1\\le j\\le k$, retain the actual simplicial complex $X$, integer boundaries $B_1,B_2$, off-mask survivor $u$, connection and conductances of \u00a7\u00a761.1, 61.4 and the preceding volume's \u00a7\u00a75, 15, 30.2. The mask has oriented source rows $(ab,ac,cb,ad,db)$, internally private upper paths $U,P$ and lower paths $L,Q$ of lengths $(4,5,4,5)$, and one original lower-to-upper vertical at each source vertex: $78$ vertices and $94$ physical edges. For every integral mask circulation $z$, extended by zero to the fixed finite ambient edge set, the input and its entire received $R$-word are fixed before the private seed. At most four distinct original coordinates are substituted; off-mask substitutions consume this same budget. Each adaptive query reads a fresh original input coordinate modulo $p^k$, normalized by its known orientation sign.",
+      "source_start_byte": 290142,
+      "source_end_byte": 306153,
+      "source_span_and_native_show_and_context_exact": true,
+      "native_readback_sha256": {
+        "show-atom": "d6802216f5a45018c92457f342f378b3c8c436e6daa24d17d18038895bc1b9be",
+        "atom-context": "5c3ececb09bcdde05067e5108f5909349b5d532c7135b145feb4bdb6ad355041"
+      }
+    },
+    {
+      "atom_id": "3ef16989d1782a1eadd1dc0bb41b01f645c14b4c97c3844339bc227c557adf45",
+      "cas_path": "Meta/Digestion/atoms/sha256/3ef16989d1782a1eadd1dc0bb41b01f645c14b4c97c3844339bc227c557adf45",
+      "lead": "## 63. Exact higher coefficient-Bockstein acquisition: four or ten original reads",
+      "source_start_byte": 289723,
+      "source_end_byte": 290142,
+      "source_span_and_native_show_and_context_exact": true,
+      "native_readback_sha256": {
+        "show-atom": "65f29fa4a58ecb6de1d52636da52bc920e838a5cf082696a48e95698f4c2e75b",
+        "atom-context": "51c6da92e484bf68f33598feb6daa312a788a0619c8ba6ad54335831c3c110f3"
+      }
+    },
+    {
+      "atom_id": "b44b25c79cfd0618b3222fa1a8316d472ff69b3a43f322a169d8c666050b31af",
+      "cas_path": "Meta/Digestion/atoms/sha256/b44b25c79cfd0618b3222fa1a8316d472ff69b3a43f322a169d8c666050b31af",
+      "lead": "## 64. Sources, compressed exact replay and scope of the higher target",
+      "source_start_byte": 306153,
+      "source_end_byte": 309419,
+      "source_span_and_native_show_and_context_exact": true,
+      "native_readback_sha256": {
+        "show-atom": "cec429317c9109b687be6b974340e1e3a9748350329cd7294d6029f782ea2887",
+        "atom-context": "0d2551194a78e1e4c82dc54972323cdc81118b975aa82a72fd9d85e0ab8284e2"
+      }
+    }
+  ],
+  "replay": "python3 -I -B replay/smith-higher-bockstein-63/replay.py",
+  "proof_status": "ordinary proof independently approved; formalization and freezing outstanding; no Lean/kernel or official mathematical acceptance"
+}

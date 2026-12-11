@@ -1,0 +1,338 @@
+INDEPENDENT SCOPED AUDIT — 12 December 2026
+Verdict: APPROVE, within the precise ordinary-mathematics scope below.
+
+Reviewed input:
+  ../smith-higher-bockstein/proof.txt
+  SHA-256 ad7a1b1fefb997c5c2f33ddc8d3aa9f431bc9e3afc8bfb04309b872fb42c66ed
+Source checkout:
+  /Users/macstudio/omega/trureturing-source-theories
+Fixed review pin:
+  d35d051981b80385436547aebbb13f3040d42715
+
+I found no blocking mathematical or certificate defect. For prime p, k>=2,
+0!=delta in p(Z/p^k), t=v_p(delta), and 1<=j<=k, the exact additional cap
+on the specified native unanimous nonconserved 48-prefix is 4 when j<=t
+and 10 when j>t. This is recovery of H modulo p^j, equivalently the explicitly
+defined coefficient-Bockstein output p^(k-j)H[u]. The result applies to every
+prescribed prefix satisfying the stated syndrome, deterministic policies,
+and pointwise almost-sure zero-error private policies with a uniform almost-
+sure hard cap, under either at-most-four or exactly-four substitutions.
+The corresponding fixed-prefix totals are 52 and 58. The attributed full-
+current/full ambient modular-response total remains 59.
+
+This is an independent serial audit, with no Lean, Pro, delegation, GitHub
+operation, new checkout or worktree. It is not a kernel proof or official
+acceptance. The full ambient simplicial face list and B2 matrix were not
+numerically reconstructed. The same-complex attachment is verified from
+the retained integral presentation and the coefficient exact sequence.
+
+1. Fixed source identity and preservation
+
+HEAD was the requested d35d051981b80385436547aebbb13f3040d42715 at the initial
+and final repository checks; git status --short was empty at both. Reads of
+the two exact pinned Git blobs matched the working files byte for byte:
+
+  SHARED_EDGE_THETA_SMITH_READOUTS.md:
+    474937a9343222180168a826ffcc479e86db0c1050de3de7e0723675a7a30717
+  SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_I.md:
+    c538434a7f1cee7c0b9c6c03c2e5af96aa6d4549935e2552d0fcc225603765cd
+
+The proof and original replay record an earlier pin, 1105aa3e4ac98693e9ed570ce4c927d17914d563.
+This is a provenance difference, not an undetected mathematical-source
+change: the manuscript hashes agree at the requested review pin. The rerun
+preserves the author's embedded earlier-pin field; independent-result.json
+records this audit's actual pin. All ten files listed in the author's
+artifacts.json were hashed independently and matched their recorded lengths
+and SHA-256 values. Neither the manuscripts nor author artifacts were changed.
+
+The source antecedents were checked in Continuation I sections 55 and 61-62,
+and the preceding volume's Theorem 5, Theorem 15.1 and section 30.2. The full
+current cap eleven is an attributed antecedent, rather than a newly rerun
+verification of the older full-current certificate. No claim of literature-
+wide priority or current remote issue status is made by this audit.
+
+2. Literal physical geometry, prefix and fibre
+
+The independent port constructs the actual oriented graph from endpoint
+incidences and private internal vertices. Rows are ab,ac,cb,ad,db; U,P are
+upper and L,Q lower, with lengths 4,5,4,5. The four verticals are lower-to-
+upper at a,b,c,d. It obtains 78 vertices, 94 edges and girth nine. All 78
+vertex equations are checked, including for integral lifts. No contracted
+path reply is used as an extra physical oracle.
+
+The ordered prefix was built independently from the first twenty segments
+and the row-wise ULQUPQ continuation, omitting the third U_ab and Q_ab. In
+the author's zero-based physical edge order the exact 48 positions are:
+  0,4,9,13,18,22,27,31,36,40,45,49,54,58,63,67,72,76,81,85,
+  1,10,14,5,19,28,32,20,23,33,37,46,50,38,41,51,55,64,
+  68,56,59,69,73,82,86,74,77,87.
+Multiplicities are (2,2,2,2) on ab and (3,2,2,3) on each other row. There
+is no vertical query. Physical vertical positions are 90,91,92,93.
+
+Head-positive incidence gives DT=0 and V=-D(U+P), with T=U+P+L+Q.
+Subtracting delta from reported U_ab produces a known conserved comparison
+current b, including its forced verticals; it uses no hidden true total or
+label. Translation by b preserves errors and physical query positions.
+Every residue solution lifts integrally by T=(-x-y,x,x,y,y), freely lifting
+x,y,U,P,L and imposing Q and V over Z. Thus this reduction applies to every
+prescribed prefix in the claim, not merely to the normalized fixture.
+
+For completeness of the 6d fibre, each changed path costs at least two
+prefix errors, so there are at most two. A single row must be ab. Two
+distinct changed rows cannot include ab, and adjoining ab forces a source
+triangle by leaf elimination with unit incidence signs. The only triangles
+are ac,cb,ab and ad,db,ab; their two error coefficients are delta and only
+the count-two P,L paths fit. Two changes on one row must be on ab and sum
+to delta. This proves the four cost-two currents, 6(d-2) same-row splits
+and eight detours over the entire ring, with no field or unit-delta step.
+
+As an independent finite check, the port enumerates every one- or two-path
+nonzero discrepancy allowed by the prefix costs and filters by incidence.
+It does not use the author's three-family formula to generate that set.
+For (d,delta)=(4,2),(8,2),(8,4),(9,6),(16,4),(27,9),(32,12),(49,7),
+the resulting complete fibres have respectively 24,48,48,54,96,162,192,294
+currents, each with an exact integral lift and the correct physical prefix
+cost. This corroborates the symbolic exhaustion; it does not replace it.
+
+3. All-parameter upper bound ten
+
+For compatible candidates at observed cost c<=4, W=sum(5-c). A fresh
+separator decreases W by at least one for every residue reply, including
+a value predicted by no candidate. Two distinct compatible currents cannot
+agree on every unread edge: that would put all their differences on the
+observed set, at distance at most c1+c2<=8. A nonzero circulation over any
+Z/d has support of minimum nonisolated degree at least two and hence contains
+a graph cycle; girth nine gives distance at least nine. Therefore the W-1
+finish exists on original fresh edges until a single current remains.
+
+The prelude's weight bounds are universal equality arguments in Z/d:
+
+* At Va=a outside {0,delta}, only four cross-layer saturated splits can
+  survive, all predicting Vb=-a. After Vb, W<=8, giving total <=9.
+* At Va=0, the saturated same-upper splits have (U,P)=(s,-s), with
+  s outside {0,delta}. Unless U[3]=delta, W<=7 after two reads. If that
+  equality holds but P[3]!=0, W<=6 after three reads.
+* At Va=delta, the symmetric same-lower split argument uses L[3],Q[3]
+  and gives the same bounds.
+* In the longest cases, all same-row splits have been removed. Before
+  Vb each of the four cost-two row currents has one future discrepancy,
+  and four saturated detours remain. A third Vb value eliminates every
+  detour and leaves W=4. Replies 0 or -delta leave exactly the four
+  advertised six-current states, with budgets (1,1,0,0) or (0,0,1,1)
+  on the row currents and zero on the two surviving detours.
+
+These deductions solve coefficients by signed additions/equalities, never
+division by delta or another possibly nonunit residue. They continue to
+hold when delta=-delta. The independent port also checks every observable
+full-R prelude at the eight above fixtures: 5,183 short terminal preludes
+and 32 long ones; all short bounds and exact long survivor sets pass.
+
+All four finishing trees were independently propagated on actual segment
+indices. Their node counts are 17,17,17,15 and maximum additional depths
+6,6,6,5. LP detours and their oppositely signed middle vertical are present
+in the complete upper game. No branch repeats a segment or touches the
+prefix. At each leaf every live candidate has the reported gain.
+
+The port explicitly propagates a third-reply symbol with one discrepancy
+against every candidate and follows the specified first child. This is
+valid uniformly: each queried column in these states has only the two
+values {0,delta} or {-delta,0}, distinct for every nonzero delta, and a
+third actual residue agrees with neither. Mapping it to the first symbol
+can only undercount costs, so correctness of the saved binary trees is
+also sufficient. The independent ternary propagation passes directly.
+Four prelude reads plus six finishing reads prove cap ten for full H mod d,
+hence for every quotient H mod p^j. This proof is not an extrapolation from
+the tested moduli.
+
+4. Exact ten lower: independently checked complete DAG
+
+The lower experiment uses precisely the ten listed integer current shapes,
+including Z,A,B,E and PP,PL,LL detours through c and through d. All actual
+verticals were independently obtained by solving physical incidence and
+then checking every vertex equation. Prefix costs are (2,2,2,2,4,4,4,4,4,4).
+Gains are (0,1,1,0,1,1,1,1,1,1) times delta. For j>t their two target
+labels are distinct. For j<=t these lower labels coincide, as they should.
+
+The independent checker reconstructs every physical column before grouping
+equal predictions. It recovers all 16 advertised groups, with capacities
+  (2,3,2,3,3,2,3,2,3,2,3,2,1,1,1,1).
+There are 34 nonconstant fresh physical coordinates and 12 constant ones.
+Each nonconstant column has integer values {0,1} or {-1,0}; scaling by
+nonzero delta is injective on that column, even at order two. Thus the same
+binary experiment embeds literally at every parameter in the claimed
+regime, without reducing replies modulo p or collapsing physical capacities.
+
+The compressed certificate hash is
+  a762b0078ba77bec8c05899e120a86f6c407da77d801ffc6b842be0d3c132adf.
+It is 203,131 bytes compressed and 1,607,793 bytes expanded, not a huge
+expanded ambient graph. It was parsed in bounded memory and no expanded
+copy was written. No other repeated source graph was expanded.
+
+The independent port uses residual budgets, rather than the author's clipped
+cost state representation. It checks schema bounds, root, every separating
+group, reply choice, physical capacity decrement, all candidate-budget
+updates, horizon descent, normalization and all pair leaves. It performs
+bottom-up losing induction and a separate root reachability traversal.
+All nodes are reachable; every nonleaf covers every available separating
+group. Results:
+  vertices: 11,177
+  directed certificate edges: 48,387
+  pair-budget leaves: 6,336
+  horizon counts h=0,...,9:
+    188,1388,2719,2915,2352,1098,398,102,16,1.
+
+The normalizations are sound. A group whose live predictions agree can be
+omitted by substituting its common honest reply; this frees rather than
+spends budget and gives a valid shortened policy on every compatible word.
+It stays constant when candidates disappear. Capping a remaining capacity
+by the horizon preserves all possible uses before that horizon. Initially
+constant and off-mask reads likewise cannot rescue a winning policy.
+
+At a pair leaf, different-label residual budgets summing to at least h allow
+every differing reply to charge a candidate with remaining budget, preserving
+both worlds for h further reads. Consequently every leaf is losing, every
+certified parent is losing, and no nine-read deterministic policy can win.
+This is a complete finite universal proof, not a solver flag or a collection
+of modular fixtures. The distinction tested is gain label, not identity of
+the current. Together with the upper bound it proves exact ten for j>t.
+
+5. Exact four for j<=t, including composite target moduli
+
+Put q=p^j with q dividing delta. The four cost-two currents reduce to zero
+and retain at most two future errors. The saturated detours reduce to zero;
+each saturated same-row split reduces to zero or an honest connector
+beta(i-j) on ab. Beta may be a zero divisor. The four-query tree uses only
+tests against 0,-x and equality of repeated replies. Its honest-connector
+case split is correct over Z/q, while a nonzero answer on a zero current
+requires three nonzero replies. Two substitutions cannot produce that.
+No inverse, field cancellation or assertion that beta is a unit is used.
+
+The independent small-policy port checks every nonzero beta on each of the
+six connector pairs for q=2,4,8,9,16,25,27 (504 honest connectors), and every
+observable reduced-zero transcript with budget two (4,975 transcripts).
+All answers and fresh physical indices pass. The author's full-residue
+enumeration separately includes corruptions invisible modulo q.
+
+For the lower bound, beta=1 gives the proof's two pairs. First components
+have prefix cost two and gain zero modulo q, second components prefix cost
+four and gain one. The two difference supports are the disjoint original
+UP and LQ unions; both vertical differences vanish. Because p divides delta,
+1 and delta-1 are units, so the claimed supports do not disappear. A first
+fresh query misses one pair's support. Following that pair's honest saturated
+word for at most three reads uses at most two additional discrepancies in
+its cost-two partner. Two different target labels then share a transcript.
+This proves no cap three for every allowed q and every translated prefix.
+
+6. Static words, exactly four, and private seeds
+
+The lower DAG and pair arguments produce an adversarial transcript against
+a fixed deterministic policy, then complete two whole words honestly away
+from the prefix and queried coordinates. Each has total discrepancy <=4;
+rerunning the deterministic policy on either fixed word reproduces the
+transcript by induction. This is a valid static worst-case construction,
+not a word changed during an experiment.
+
+For exactly four, pad with nonzero substitutions only on unqueried honest
+mask coordinates. With nine additional reads, at least 94-48-9=37 mask
+coordinates are untouched by reads, and excluding four existing errors
+leaves at least 33 available. The small lower proof leaves at least 43
+before excluding errors. Padding preserves the transcript. Upper bounds
+for at most four automatically cover exactly four. Off-mask errors consume
+budget but are not needed for padding or for either lower bound.
+
+The actual saved two-world p=2,k=2,delta=2,j=2 witness was independently
+checked for all physical conservation equations modulo four, prefix values,
+four exact substitutions, gain labels, fresh traces and a common first nine
+query/reply pairs. An independent execution of the long-branch upper policy
+on these full static words reproduces both saved ten-read traces and labels.
+The error positions are respectively (13,14,15,90) and (22,23,45,46).
+
+For private randomization, one representative per residue current and the
+fixed finite ambient word alphabet give finitely many legal input/word
+pairs. Intersect their probability-one correctness and uniform hard-cap
+events. A seed in this intersection supplies a deterministic policy correct
+on every fixed pair, contradicting the deterministic lower bound. This
+argument does not choose the experimental word after observing its seed.
+It proves the asserted almost-sure hard-cap statement, not an expected-cost
+or bounded-error assertion.
+
+7. What the label and Bockstein mean on the original complex
+
+The retained scalar construction uses integer unit pivots for digit-stage
+relations and the mixed exponent matrix [-1,3;2,-5] of determinant -1.
+With the original graph cylinder and private word discs, the source's
+relative-boundary argument identifies the actual integral homology and
+inclusion as H1(X;Z)=Z/p^k[u] and i_*[z]=p^(k-1)H(z)[u]. These are integral
+chain statements about the original X, not an inferred field presentation.
+
+Since [u] has exact order p^k, there exists an integral chain F of the
+original triangles with B2F=p^k u. For the specified coefficient sequence
+0 -> Z --p^j--> Z -> Z/p^j -> 0, F modulo p^j is a 2-cycle and the actual
+connecting homomorphism sends it to [B2F/p^j]=p^(k-j)[u]. This class has
+exact order p^j. Multiplying the domain class by H modulo p^j therefore
+gives exactly the target p^(k-j)H[u], with equality of outputs equivalent
+to equality of H modulo p^j. Choices of filling differ by an integral
+2-cycle and do not change this connecting image. Since j<=k, the output
+is also independent of the chosen integral lift of a residue input.
+
+For j>1 this target is generally NOT the old supported logical-Z inclusion.
+The proof states that distinction and does not replace the old inclusion
+or claim an increased old CSS-label order. It defines a different target
+using the original gain functional and the coefficient connecting map on
+the same X. The term higher-Bockstein here means this explicitly specified
+beta_(p^j), not an independently established higher differential in a
+Bockstein spectral sequence. No new triangles, boundary matrices, masks,
+verticals, checks, conductances or connection are introduced.
+
+This audit accepts that structural attachment after checking the retained
+integer construction. It does not supply a numerical full ambient B2/F
+certificate, an explicit expanded filling, or a Lean formalization.
+
+8. Reruns, resources, evidence and cleanup
+
+Commands, from this audit directory:
+  python3 -I -B rerun_author.py
+  python3 -I -B independent_port.py
+
+rerun_author.py executes the unchanged author replay bytes, SHA-256
+116b427052a0ce12a46306ff8cea598c60684d27196053badbd7b3738641f4a9.
+Only its two output destinations are redirected into this directory via
+Path.write_text; its code, input paths and algorithms are unchanged.
+The rerun passes 79,084 ten-policy and 36,762 four-policy observable static
+transcripts, total 115,846. The verification object matches the saved
+verification after removing elapsed seconds, and witnesses match byte for
+byte. Peak RSS is 36,175,872 bytes (34.5 MiB), elapsed about 10.41 seconds.
+
+independent_port.py imports no author checker/search code. Besides the DAG
+and upper trees, its graph, prefix, sparse fibres, integral lifts, full-R
+prelude propagation, small-regime tree and static-witness policy execution
+are independent implementations. Final measured peak RSS is 39,780,352 bytes
+(37.9 MiB), elapsed about 1.45 seconds. Both runs use a 120-second CPU soft
+limit and a 256 MiB RSS abort guard sampled every 0.5 seconds. Darwin rejected
+attempts to set small DATA/AS/RSS rlimits before execution; the documented
+RSS guard is a sampled guard, not an OS-enforced instantaneous memory cap.
+The compressed DAG input is bounded at 2 MiB expanded in the independent
+port. Observed memory was far below budget despite existing host compression
+pressure. Initial df showed 50 GiB available; this audit wrote only small
+evidence/code files and performed no cache reclamation or build.
+
+Retained evidence in this directory:
+  audit.txt
+  rerun_author.py, author-rerun.log, author-run-resource.json
+  rerun-verification.json, rerun-static-witnesses.json
+  independent_port.py, independent-port.log, independent-result.json
+
+No worktree, download, expanded DAG, build product or __pycache__ was created.
+The shared worktree is preserved and clean; neither source nor author proof
+artifacts were modified. Evidence and executable checkers are intentionally
+retained as the requested audit deliverable. Runner delivery uses atomic
+result.json.tmp -> result.json followed by completion.sentinel.tmp ->
+completion.sentinel at the specified attempt paths.
+
+Resolved write-scope incident: during final diagnostic work I accidentally
+created /tmp/diag.py and /tmp/diag.log outside the authorized directory.
+These were my own disposable diagnostic files, and both were content-checked
+and removed immediately on recognition. No such diagnostic remains; no
+repository or other owner's file was changed. This procedural breach does
+not affect the mathematical evidence above, but is disclosed rather than
+claiming perfect compliance with the requested write boundary.

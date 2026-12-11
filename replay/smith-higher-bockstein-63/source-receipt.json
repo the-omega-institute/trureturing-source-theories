@@ -1,0 +1,52 @@
+{
+  "theory_pin": "d35d051981b80385436547aebbb13f3040d42715",
+  "readonly_checkout": "/Users/macstudio/omega/trureturing-source-theories",
+  "initial_observed_head": "d35d051981b80385436547aebbb13f3040d42715",
+  "later_observed_head": "e0db3410cc04388b8cc6a4e60d441ad438227eac",
+  "tracked_status_at_later_check": "",
+  "sources": [
+    {
+      "path": "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS.md",
+      "bytes": 361960,
+      "lines": 4879,
+      "sha256": "474937a9343222180168a826ffcc479e86db0c1050de3de7e0723675a7a30717",
+      "git_blob": "9023f056310551f088962eae2d5e4aad50dba19a",
+      "working_bytes_match": true,
+      "latest_section": {
+        "number": 43,
+        "title": "Exact one-substitution adaptive current and marked-gain caps"
+      }
+    },
+    {
+      "path": "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_I.md",
+      "bytes": 289722,
+      "lines": 4931,
+      "sha256": "c538434a7f1cee7c0b9c6c03c2e5af96aa6d4549935e2552d0fcc225603765cd",
+      "git_blob": "c98b2c70c44c5c022c4ec100e158135920bece48",
+      "working_bytes_match": true,
+      "latest_section": {
+        "number": 62,
+        "title": "Sources, exact replay and scope of the four-query label result"
+      }
+    }
+  ],
+  "source_id": "shared-edge-theta-smith-readouts-continuation-i",
+  "metadata_path": "Meta/Digestion/backfill/shared-edge-theta-smith-readouts-continuation-i/source.toml",
+  "atomizer": "generic-v1",
+  "latest_sections": [
+    {
+      "number": 61,
+      "title": "Exact four-query supported-label acquisition on the nonconserved eleven-query fibre"
+    },
+    {
+      "number": 62,
+      "title": "Sources, exact replay and scope of the four-query label result"
+    }
+  ],
+  "append_lines": 58,
+  "combined_volume_lines": 4989,
+  "line_limit": 5000,
+  "earlier_author_pin": "1105aa3e4ac98693e9ed570ce4c927d17914d563",
+  "bridge": "Author and audit source hashes agree with both exact pinned blobs. Shared HEAD advanced externally during preparation; no checkout restoration or mutation.",
+  "scope": "This is a preparation-time fixed-pin source check. Portable replay consumes this receipt without re-reading Git."
+}

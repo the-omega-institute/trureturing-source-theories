@@ -1,0 +1,490 @@
+EXACT HIGHER-BOCKSTEIN QUERY CAP ON THE NATIVE NONCONSERVED 48-PREFIX
+12 December 2026. Ordinary mathematics with a finite exact lower certificate.
+No Lean/kernel verification, official acceptance, or external publication asserted.
+
+RESULT
+
+Let p be prime, k>=2, R=Z/p^k, and 0!=delta in pR. Set t=v_p(delta),
+so 1<=t<k. On precisely the native four-static-substitution fibre in
+approved Theory Continuation I 61-62, for every 1<=j<=k the exact additional
+adaptive hard query cap for H mod p^j is
+
+                      4, if j<=t;
+                     10, if t<j<=k.                         (A)
+
+This holds for every prescribed prefix, deterministic policies and pointwise
+almost-sure zero-error private policies with a uniform almost-sure hard cap.
+It holds for at most four substitutions and for exactly four substitutions.
+The actual same-complex output p^(k-j)H[u] has precisely this cap. The totals
+including the fixed prefix are 52 and 58. The attributed full-current/full
+ambient modular-response cap remains 59. Thus the higher target in the novel
+regime saves exactly one read compared with full-current acquisition.
+
+The j<=t extension is proved without a field assumption. The t<j lower
+bound is a checked finite decision-DAG proof on ten literal integral current
+shapes, not an extrapolation from a handful of moduli. Its checker reconstructs
+all native columns independently of the search program. Both the DAG and the
+four small explicit upper trees are retained with this proof.
+
+1. PIN, ANTECEDENTS, AND EXACT TARGET
+
+All shared source reads are from checkout
+  /Users/macstudio/omega/trureturing-source-theories
+whose initial verified HEAD was 1105aa3e4ac98693e9ed570ce4c927d17914d563.
+Another actor advanced shared HEAD during the run. Exact local git-object
+reads at the requested pin confirmed that BOTH manuscript blobs used here
+are byte-identical to the final working files. source-pin.json records that
+comparison, their SHA-256 hashes and the observed later HEAD; this worker
+made no checkout, repository or manuscript mutation.
+Write M for docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS.md and
+C for docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_I.md.
+C 55 supplies the full 6d fibre, original eleven-read full-current policy,
+and its original lower certificate. C 61-62 supply the order-p four-read
+label result and explicitly leave higher H mod p^j targets unclaimed.
+The author proof smith-css-label-cost/proof.txt is an attributed antecedent,
+not a new proof claimed here. M 5,15,30.2 supply the retained complex and
+integral torsion inclusion; these are unchanged.
+
+Read-only gh issue views on 12 December found Requests 1067 and 1298 OPEN.
+The last six comments of 1067 include C 54,55,56,57-58,59-60,61-62; its last
+comment attributes C 61-62 to merged Theory PR 1246 and expressly preserves
+their scope. Request 1298 supplies older scalar/CSS context. The exact fetched
+finite records are request-1067.json and request-1298.json. No issue, PR,
+manuscript or ledger was written. This is a finite source comparison, not
+a claim of literature-wide priority or an independent audit/consensus.
+
+Retain the SAME finite simplicial complex X and integer B1,B2. Its actual
+off-mask survivor u has exact order p^k in H1(X;Z). Consequently an integral
+2-chain F of its original triangles satisfies B2 F=p^k u. For the actual
+coefficient connecting map associated to
+  0 -> Z --p^j--> Z -> Z/p^j -> 0,
+
+  beta_(p^j)([F mod p^j])=p^(k-j)[u].                       (1)
+
+The right side has exact order p^j. Applying beta_(p^j) to
+(H mod p^j)[F mod p^j] therefore identifies its output exactly with H mod p^j.
+This is an actual same-complex Bockstein output. For j>1 it is generally
+NOT the original supported inclusion i_*[z]=p^(k-1)H(z)[u]; the original
+logical-Z inclusion and its order-p cap have not changed. No new filling,
+mask, coefficient relation, edge, check, connection or conductance is used.
+
+2. LITERAL NATIVE GEOMETRY, NORMALIZATION, AND WHOLE WORDS
+
+The oriented source rows are (ab,ac,cb,ad,db). On each row v->w there are
+upper paths U,P from v+ to w+ and lower paths L,Q from v- to w-, of lengths
+(4,5,4,5), internally private. Each of a,b,c,d has exactly its one original
+vertical v- -> v+. These are 78 vertices and 94 physical edges. Each read
+is a fresh original segment or vertical, normalized by its orientation.
+All mask currents extend by zero to the fixed finite ambient edge set.
+
+An integral mask circulation and its complete ambient received word are
+fixed BEFORE the private seed. At most four distinct actual coordinates
+are substituted. Off-mask substitutions are allowed and consume budget.
+The exact same ordered 48-prefix is used: all twenty first path segments,
+then the remaining ULQUPQ in UPLQULQUPQ on each row, omitting U_ab[3] and
+Q_ab[3]. Its multiplicities are (2,2,2,2) on ab and (3,2,2,3) elsewhere;
+there is no prefix vertical. The observed path values are unanimous and
+their reported totals obey DF=delta D_ab, D being head-positive incidence.
+
+Use the physical equations
+  T=U+P+L+Q,   DT=0,   V=-D(U+P),   H=sum_rows(U+Q).        (2)
+Decrease reported U_ab by delta and impose (2). This gives a known conserved
+comparison current b using observations only. Subtract b at every physical
+coordinate. The normalized prefix reports are r0=delta U_ab, all others zero.
+Every residue circulation in (2) has an integral lift: write the conserved
+totals as (-x-y,x,x,y,y), lift x,y,U,P,L, and set Q=T-U-P-L and V=-D(U+P)
+over Z. This preserves all 78 actual vertex equations, not just a contracted
+row equation. Thus every current and every translated input below is legal.
+
+C 55.1's complete normalized fibre is, with all forced verticals included:
+ I. Z=0, A=delta(U-P), B=delta(U-L), E=delta(U-Q), on ab.
+    Each has prefix cost two and may incur two future substitutions.
+II. r0-alpha i-(delta-alpha)j for unordered distinct ab paths i,j,
+    alpha not in {0,delta}. There are 6(d-2), with prefix cost four.
+III. r0-delta i-delta j, where rows are (ac,cb) or (ad,db) and
+     i,j each have path type P or L. There are eight, cost four.
+
+For completeness, every changed path costs at least two prefix coordinates,
+so there are at most two. The error-incidence sum must be delta D_ab.
+A single changed row must be ab. Two distinct changed rows cannot include ab,
+as their other endpoint would force a nonzero coefficient to vanish by a
+unit incidence sign. Adjoining ab, three source rows must form a triangle
+(otherwise a leaf forces such vanishing). Both triangle errors equal delta;
+their prefix costs permit only P,L. Two paths on the same row must be on ab
+and their errors sum to delta. This proves the list over any modulus, with
+no division. There are exactly 6d different currents. No actual target,
+honest oracle, true row total, or candidate identity is supplied.
+
+3. THE COMPOSITE-MODULUS FOUR-READ REGIME j<=t
+
+Put q=p^j. Because delta=0 mod q, every I-current reduces to zero on all
+physical edges and can have at most two future nonzero reduced replies.
+The saturated II and III currents have honest suffixes; III reduces to zero,
+and II reduces to zero or a single ab connector beta(i-j) with beta!=0 in
+Z/q. Beta need not be a unit. Its genuine verticals are still forced by (2).
+Its gain is U_ab+Q_ab; the UQ and PL pairs have gain zero, and the other
+four pairs have the indicated signed beta.
+
+The C 61.2 tree works VERBATIM with reduction mod q:
+ Read U_ab[3]=x.
+ If x=0, read Q_ab[3]=y. If y=0 return 0. Otherwise read Q_ab[4]; on a
+ mismatch return 0, else read Q_ab[5] and return y on a match, 0 otherwise.
+ If x!=0, read P_ab[3]=s. If s=-x, read U_ab[4] and return x on a match,
+ 0 otherwise. If s not in {0,-x}, return 0. If s=0, read L_ab[3]=l;
+ if l!=-x return 0, else read L_ab[4] and return x when it equals -x,
+ 0 otherwise.
+
+An honest connector containing U is identified as UP,UL,UQ by the P,L
+comparisons; a connector missing U but meeting Q has gain its Q coefficient;
+the remaining PL connector has gain zero. On a reduced-zero current a
+nonzero return requires three nonzero reads (QQQ,UPU,ULL), impossible with
+two substitutions. The ONLY relevant algebra is x!=0 => -x!=0, and equality
+comparisons with 0,-x. This holds in Z/q even for zero divisors and q=2^j.
+Return H(b)+this gain modulo q.
+
+For the three-read lower bound take beta=1 in R and the two pairs
+  (0, beta(U-P)),
+  (delta(U-L), delta U-beta L+(beta-delta)Q).                (3)
+The first components have prefix cost two and gain zero mod q; the second
+have prefix cost four and gain one mod q. Their differences are supported
+on disjoint original path unions UP and LQ. No vertical differs in either
+pair. Both coefficients beta and delta-beta are units because p|delta.
+The first fresh query misses one of these supports. Choose that pair and
+fix the second world's complete word by the prescribed prefix and honest
+suffix. Simulate the deterministic three-read policy on that fixed word.
+Impose that entire query transcript in the first world's word. At most two
+new discrepancies occur, since the first query agrees honestly. Both static
+words have at most four substitutions and different gains. This proves >=4.
+The padding and private-seed arguments in Sections 7-8 below apply unchanged.
+
+4. A TEN-READ UPPER BOUND FOR H mod d, HENCE FOR EVERY j
+
+The four I-current predictions, in units of delta, are:
+              Va  Vb    U  P  L  Q  (ab paths)
+       Z       0   0    0  0  0  0
+       A       0   0    1 -1  0  0
+       B       1  -1    1  0 -1  0
+       E       1  -1    1  0  0 -1.
+Their gains are 0,delta,delta,0 respectively. Every III detour has gain delta.
+
+Retain compatible candidates at actual cost c<=4 with weight 5-c.
+As in C 55.2, a fresh physical separator decreases total weight by at least
+one for EVERY reply, including a third value. With weight W, full current
+finishes in at most W-1 reads. Such a separator exists: the literal mask
+has girth nine, hence any distinct residue circulations differ on at least
+nine actual edges. Agreement on every unread edge would confine their
+distance to their combined observed discrepancies, at most eight. This is
+the original native argument, not a transformed coordinate oracle.
+
+Use C 55.2's exact prelude, with normalized full-R replies:
+ * Read Va=a. If a not in {0,delta}, read Vb; W<=8, so at most 9 total.
+ * If a=0, read U_ab[3]. Unless it equals delta, W<=7, so at most 8 total.
+   If it equals delta, read P_ab[3]. A nonzero reply gives W<=6, at most 8
+   total. A zero reply requires the fourth read Vb.
+ * If a=delta, read L_ab[3]. Unless it is zero, W<=7, at most 8 total.
+   If it is zero, read Q_ab[3]. A nonzero reply gives W<=6, at most 8
+   total. A zero reply requires the fourth read Vb.
+
+These weights follow directly from the complete fibre: a not in {0,delta}
+admits four saturated cross-layer splits and row costs three before Vb;
+after Vb total weight is <=8. At Va=0 the saturated same-upper splits have
+(U,P)=(s,-s), s not in {0,delta}; at Va=delta the same-lower splits have
+U=delta, (L,Q)=(-alpha,alpha-delta). Thus the displayed three-read prelude
+removes all II splits in either longest case. For a III detour with first
+path i and second path j,
+  Va=delta(1-1_(i=P)), Vb=-delta(1-1_(j=P)).
+Immediately before the fourth read all four I currents have exactly one
+future discrepancy so far, and there are four possible detours. A fourth
+reply outside {0,-delta} eliminates detours and saturates the four I currents:
+W=4, so at most 7 reads total.
+
+It remains only to replace the four W=8 longest finishes by label finishes
+of at most SIX reads. Denote D_ij^c=delta U_ab-delta i_ac-delta j_cb and
+D_ij^d=delta U_ab-delta i_ad-delta j_db. After the fourth read the exact
+remaining candidates and remaining future-error budgets are:
+
+ case | four normalized replies / queries | Z A B E | two budget-zero detours
+  1   | Va=0,U[3]=delta,P[3]=0,Vb=0       | 1 1 0 0 | D_PP^c,D_PP^d
+  2   | Va=0,U[3]=delta,P[3]=0,Vb=-delta  | 0 0 1 1 | D_PL^c,D_PL^d
+  3   | Va=delta,L[3]=0,Q[3]=0,Vb=0      | 1 1 0 0 | D_LP^c,D_LP^d
+  4   | Va=delta,L[3]=0,Q[3]=0,Vb=-delta | 0 0 1 1 | D_LL^c,D_LL^d.
+
+The LP detours in case 3 ARE included; their original middle vertical has
+the opposite sign. They are omitted only from the deliberately restricted
+lower-bound subgame in Section 5. The upper policy uses the complete fibre.
+
+Here are all four literal finishing trees. Start at node 0 of the selected
+case. Every U,P,L,Q without a row subscript is on ab. A numeric child is a
+node; output 0 or output delta is final. Each row specifies its two reply
+values in order and their children. A reply outside the two displayed values
+takes the FIRST child. This choice only undercounts discrepancies: if an
+honest candidate predicts one of the two values, any actual third value
+disagrees with it, while the substituted first symbol may agree. Thus all
+actual legal candidates remain in the abstract binary analysis below.
+
+ Case 1:
+ node  query       reply pair   first child       second child
+  0    U[4]        0,delta      1                 6
+  1    P[4]       -delta,0      2                 output 0
+  2    P[5]       -delta,0      output delta      output 0
+  6    P[4]       -delta,0      output delta      8
+  8    P[5]       -delta,0      output delta      10
+ 10    L[3]       -delta,0      output delta      12
+ 12    P_ac[3]    -delta,0      output delta      14
+ 14    P_ad[3]    -delta,0      output delta      output 0
+
+ Case 2:
+  0    L[3]       -delta,0      1                 6
+  1    L[4]       -delta,0      output delta      3
+  3    Q[3]       -delta,0      output 0          output delta
+  6    Q[3]       -delta,0      output 0          8
+  8    U[4]        0,delta      output 0          10
+ 10    P[4]       -delta,0      output delta      12
+ 12    L[4]       -delta,0      output delta      14
+ 14    Q[4]       -delta,0      output 0          output delta
+
+ Case 3:
+  0    U[3]        0,delta      1                 6
+  1    U[4]        0,delta      output 0          3
+  3    P[3]       -delta,0      output delta      output 0
+  6    P[3]       -delta,0      output delta      8
+  8    U[4]        0,delta      output 0          10
+ 10    P[4]       -delta,0      output delta      12
+ 12    L[4]       -delta,0      output delta      14
+ 14    Q[4]       -delta,0      output 0          output delta
+
+ Case 4:
+  0    L[4]       -delta,0      1                 6
+  1    Q[4]       -delta,0      2                 output delta
+  2    Q[5]       -delta,0      output 0          output delta
+  6    Q[4]       -delta,0      output 0          8
+  8    U[3]        0,delta      output 0          10
+ 10    P[3]       -delta,0      output delta      12
+ 12    Q[5]       -delta,0      output 0          output delta.
+
+These have respective maximum depths 6,6,6,5 and 17,17,17,15 total nodes
+including return leaves. They never repeat a coordinate on a branch or touch
+the prefix. Correctness can be checked by the following elementary induction:
+at a node retain each of the six displayed currents iff the number of
+binary disagreements so far is at most its displayed remaining budget;
+all retained currents at each return have that return's gain. The saved
+upper-ten-trees.json lists every node and current; verify_upper_trees in
+replay.py performs exactly this induction, without a search oracle.
+Restoring the known H(b) proves an upper cap ten for H mod d itself.
+
+5. TEN READS ARE NECESSARY IF j>t: A FINITE UNIVERSAL CERTIFICATE
+
+The simple pair Z,A differs on exactly five unread coordinates: U_ab[3,4]
+and P_ab[3,4,5]. Both retain two errors, and their gains differ by delta
+mod p^j. Four reads cannot distinguish this pair. This already rejects any
+unchanged four-read extension beyond t. The stronger ten-read lower bound
+uses the following ten integer shapes, multiplied by the actual delta:
+
+  0: Z=0
+  1: U_ab-P_ab
+  2: U_ab-L_ab
+  3: U_ab-Q_ab
+  4: U_ab-P_ac-P_cb
+  5: U_ab-P_ac-L_cb
+  6: U_ab-L_ac-L_cb
+  7: U_ab-P_ad-P_db
+  8: U_ab-P_ad-L_db
+  9: U_ab-L_ad-L_db.                                      (4)
+
+Complete every shape by its ACTUAL verticals V=-D(U+P). All are integral
+circulations on the original graph and belong to the full normalized fibre.
+Remaining future-error budgets r are (2,2,2,2,0,0,0,0,0,0). Their gain
+coefficients are lambda=(0,1,1,0,1,1,1,1,1,1). Thus their target labels are
+0 or delta mod p^j, DISTINCT exactly in this regime. This is the crucial
+change from the previously published full-current lower game, whose
+order-p labels all collapsed when p|delta. The shapes are an attributed
+C 55.3 antecedent; the different-label terminal condition and the nine-read
+losing certificate are new here.
+
+Each original unread coordinate across these ten currents has either one
+common value or exactly two values 0 and signed delta. They are distinct
+even for order-two delta. Restrict replies at the latter coordinates to
+these two ACTUAL R values. This makes a valid lower-bound subexperiment.
+No reduction of the observed alphabet to mod p is used. Orient each column
+by its sorted integer shape values, encode them as bits 0 and 1, and order
+the words by (4). The complete nonconstant query table is:
+
+ group  physical path/vertical  fresh count  shape values  prediction bits
+  0     U_ab                       2         (0,1)       0111111111
+  1     P_ab                       3         (-1,0)      1011111111
+  2     L_ab                       2         (-1,0)      1101111111
+  3     Q_ab                       3         (-1,0)      1110111111
+  4     P_ac                       3         (-1,0)      1111001111
+  5     L_ac                       2         (-1,0)      1111110111
+  6     P_cb                       3         (-1,0)      1111011111
+  7     L_cb                       2         (-1,0)      1111100111
+  8     P_ad                       3         (-1,0)      1111111001
+  9     L_ad                       2         (-1,0)      1111111110
+ 10     P_db                       3         (-1,0)      1111111011
+ 11     L_db                       2         (-1,0)      1111111100
+ 12     Va                         1         (0,1)       0011001001
+ 13     Vb                         1         (-1,0)      1100100100
+ 14     Vc                         1         (0,1)       0000010000
+ 15     Vd                         1         (0,1)       0000000010.
+
+All other unused mask coordinates and all ambient off-mask coordinates are
+constant zero on (4). Physical segments within one table row have identical
+predictions but separate capacities; querying consumes one actual segment.
+There is no path contraction or invented oracle. The explicit table is
+reconstructed from the native 78-vertex graph, not trusted as input.
+
+A state is (n,c,h): remaining capacities n, discrepancy counts c clipped
+at r_i+1, and remaining query horizon h. Live candidates satisfy c_i<=r_i.
+A state with only one live target label is won. Querying group g with bit
+a changes n_g to n_g-1 and
+  c_i -> min(r_i+1,c_i+1_(prediction[g,i]!=a)).              (5)
+
+Two elementary normalizations are exact for this game:
+ * A query whose live predictions are all the same cannot help. Any winning
+   policy can be shortened at such a node: hard-code the common reply and
+   omit that read. For any candidate and continuation word, replacing the
+   omitted coordinate by its common honest value can only reduce its error
+   count. The promoted policy therefore remains correct on all legal words.
+   This applies to initially constant/off-mask questions too. Thus a winning
+   policy exists only if one exists using separating questions throughout.
+ * Set capacities of newly constant groups to zero; cap every other n_g by h.
+   A group stays constant when the live set shrinks. At horizon h no branch
+   can use more than h coordinates of any group. These preserve the exact
+   normal-form game, including all native capacity constraints.
+
+There is also a simple certified losing leaf: if different-label live
+candidates i,l have residual budgets r_i-c_i and r_l-c_l whose sum is >=h,
+they cannot be distinguished in h reads. On a common-prediction query use
+the common reply. On a differing query choose the honest value of one and
+charge the one mismatch to the other, keeping the total remaining budget
+at least the remaining horizon. This can continue through h reads. Both
+words are completed statically as in Section 7.
+
+The retained lower-nine-certificate.json.gz is a directed acyclic losing
+certificate starting from n equal to the table capacities, c=(0,...,0), h=9.
+It has 11,177 vertices, 6,336 pair-budget leaves and the following horizon
+counts, in order h=0,...,9:
+  (188,1388,2719,2915,2352,1098,398,102,16,1).
+At EVERY non-leaf it lists EVERY available separating physical query group
+and one losing bit reply, with a child obeying (5) and the two normalizations.
+Every child has horizon h-1. The checker verifies these identities, root,
+all leaves, all live target distinctions and every edge. Backward induction
+therefore proves the nine-read root losing. It does not trust the search's
+win/loss flags, invoke its recurrence solver, or substitute a current-identity
+terminal condition. The leaf target test is specifically lambda_i!=lambda_l.
+This certificate is a finite mathematical proof for all p,k,delta,j with
+j>t: the actual-column table and its two distinct labels are identical after
+the displayed injective per-column reply relabeling. It is not an empirical
+universal inference from the replayed prime powers.
+
+6. AN EXPLICIT STATIC TIGHTNESS WITNESS
+
+For the first novel instance p=2,k=2,delta=2,j=2, static-witnesses.json gives
+two complete 94-coordinate words, each with EXACTLY four substitutions,
+and their full genuine currents. For the ten-read policy their first nine
+queried positions/replies (zero-based physical edge order) coincide:
+  (90,0),(2,2),(6,0),(91,2),(11,0),(15,0),(3,2),(7,0),(12,0).
+Their relative gain labels are 0 and 2; both tenth queries are edge 16.
+The four error positions are respectively (13,14,15,90) and (22,23,45,46).
+This is a transparent tightness example for that policy, not a substitute
+for the certificate excluding ALL nine-read policies. The first odd-prime
+novel case p=3,k=2,delta=3,j=2 also has exact cap ten by the universal proof.
+No first unresolved case remains inside the stated parameter range.
+
+7. WHY THE LOWER WORDS ARE STATIC, AND EXACTLY-FOUR PADDING
+
+Fix any deterministic policy claiming nine reads. Follow a certified losing
+reply at every separating question. A constant question gets its honest
+common reply and can be omitted by the proven normal-form lemma. A pair leaf
+is prolonged by its two-budget argument if needed. At the stopping time
+there are two live candidates of different target labels. For EACH of the
+two, fix a complete word by imposing the given 48-prefix and the entire
+common queried transcript, then use that current's honest values everywhere
+else in the finite ambient edge set. Its prefix plus queried discrepancies
+are at most four by the live-cost inequalities. The deterministic policy
+on these FIXED words reproduces that identical transcript, by induction on
+its adaptive choices. This proves indistinguishability for full static words;
+the construction does not modify a word during its experimental execution.
+
+This construction can depend on a deterministic policy, as a worst-case
+lower bound may. It does not allow an experimenter to see a private seed.
+All current shapes lift integrally, and translation by the observed b
+preserves prefix, substitution positions and label differences.
+
+To require exactly four substitutions, add nonzero changes at unqueried,
+currently honest mask coordinates until the count is four. With nine extra
+queries at least 94-48-9=37 mask coordinates are unqueried. At most four are
+already errors; at least 33 are available, far more than the four possibly
+needed. For the three-read lower proof there are at least 43 unqueried mask
+coordinates before excluding existing errors. The padding cannot change a
+query decision or output. No off-mask supply assumption is needed.
+Upper bounds for at most four automatically apply to exactly four.
+
+8. GENUINE ZERO-ERROR PRIVATE RANDOMIZATION
+
+Choose one canonical integral lift for every residue current in the finite
+6d fibre. There are finitely many complete received R-words on the fixed
+finite ambient edge set, under either substitution-count convention. For
+each fixed input/word pair take the probability-one correctness and claimed
+uniform hard-cap event. Intersect these FINITELY many probability-one events.
+A seed in the intersection gives one deterministic policy correct with the
+claimed cap on EVERY such fixed input/word pair. The deterministic lower
+bound then contradicts cap three in the small regime or cap nine in the
+novel regime. This argument uses fixed words before private randomization;
+it never chooses an experimental word in response to its realized seed.
+The target depends only on residues, so the finite representative restriction
+suffices for a lower bound on all integral input policies.
+
+9. EXACT REPLAY, SCOPE, AND ARTIFACTS
+
+Run from any directory:
+  python3 -I -B <this-directory>/replay.py
+
+It uses only Python's standard library. It reconstructs the 78 actual vertices,
+94 actual edges, ordered prefix and integral lifts; verifies the complete 6d
+fibres; checks the four upper trees by exact propagation; and verifies every
+edge of the normalized lower DAG independently of the search. It then checks
+all legal OBSERVABLE full-R adaptive transcripts for the listed bounded
+prime-power cases, with every candidate's actual residual budget, not just
+binary corruptions or mod-p reduced errors. Each such transcript has a full
+static completion. Errors off its queried set cannot affect that policy and
+only reduce the available budget. The replay also emits the exactly-four
+tightness witnesses above. verification.json records exact cases and counts.
+
+Tested (p,k,delta): (2,2,2),(2,3,2),(2,3,4),(2,4,4),(2,4,8),
+(3,2,3),(3,2,6),(3,3,9),(5,2,5). At each it checks the ten-read full-H
+policy modulo p^k, hence all its quotient targets; it checks the four-read
+tree separately at every 1<=j<=v_p(delta), including composite 4,8,9.
+Finite tests corroborate (A); its all-parameter proof is the reduction,
+explicit upper trees and uniform finite lower certificate above.
+
+Certificate SHA-256 (compressed bytes):
+  a762b0078ba77bec8c05899e120a86f6c407da77d801ffc6b842be0d3c132adf
+Upper-tree JSON SHA-256:
+  4c6e4b34f4388e20c72d26101aa184c5a41a2eed6b002349244db124a0f22fee
+
+The six-read finish and different-label nine-read lower game are new research
+in this attempt. The native geometry, integral inclusion, full-fibre theorem,
+weighted finishing lemma, ten antecedent current shapes, full-current cap
+eleven and original four-read order-p tree retain their source attributions.
+No full ambient boundary-matrix numerical reconstruction, Lean/kernel check,
+formalized result, independent audit, Pro judgment, publication or official
+acceptance is claimed. The Bockstein construction uses the original integral
+chain relation (1); it does not silently promote a scalar to the old supported
+logical-Z image.
+
+The successful replay checked 115,846 observable static transcripts in total:
+79,084 for the ten-read full-H upper policy and 36,762 for the small-regime
+four-read policies. It independently checked all 11,177 DAG vertices and
+all 66 upper-tree nodes. The inherited source attribution is The Omega
+Institute / CC-BY-4.0 as recorded by the published source and request.
+
+Unit-delta/arbitrary-prefix exact optima and other substitution budgets remain
+outside this task. Within the requested nonzero nonunit regime (A) is exact,
+including all higher orders through j=k. The shared checkout was read-only;
+no worktree, build, Pro, delegation, remote write or disposable download was
+used. Necessary research artifacts are retained in the authorized persistent
+directory; runner-owned delivery paths receive only the required worker-owned
+envelope and completion sentinel. Regenerable exploration and uncompressed
+duplicate certificate are removed after preserving the compressed certificate,
+proof, replay and successful evidence. No other owner's files are touched.
