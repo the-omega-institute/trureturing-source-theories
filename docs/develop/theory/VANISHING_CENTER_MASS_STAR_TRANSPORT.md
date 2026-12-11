@@ -2854,3 +2854,302 @@ or freezing is claimed. Scoped formalization remains pending at
 [request #1155](https://github.com/the-omega-institute/trureturing-requests/issues/1155).
 
 ## 追加锚（本行以下为增补区）
+
+## 29. Unequal sign speeds and the exact criterion for direct routing
+
+Use the original marked cell (27.1), equivalently (27.9), at Theory
+revision `bc8bd5de3ba576c754c124339ae9de36fec9c7a2`. There are finitely many
+physical half-edge labels, each of positive thermal density $m_i$,
+with $\sum_i d_i=0$. Every distinct-label arc is allowed. Write
+$v_i=d_i/m_i$. No normalization of $\sum_i m_i$ is imposed.
+
+### 29.1. Exact unequal-speed cell and all its optimizers
+
+**Theorem 29.1 (One speed per active sign).** Suppose the negative speeds
+are all $-p$ and the positive speeds all $q$, with $p,q>0$. Let $a,b>0$
+be their respective total densities, $k\ge0$ the total stationary density,
+and $A=ap=bq$. Set
+$$
+ s=(\sqrt a+\sqrt b)^2,\qquad z=\frac A{k+s}.
+$$
+Then the unrestricted marked optimum is
+$$
+ \mathcal C=-\frac{A^3}{6}(a^{-2}+b^{-2})
+       +\frac{A^3\{k(a+b)+s^2\}}{3ab(k+s)^2}.                 \tag{29.1}
+$$
+Every optimizer uses only negative-to-positive arcs, negative-to-stationary
+arcs and stationary-to-positive arcs. Negative source marginals have
+density $m_i$ on $[0,p]$, positive target marginals on $[0,q]$, and both
+stationary marginals on $[0,z]$. Their aggregate radial pairing is unique.
+Each relay direction carries mass $kz$. Freedom in assigning physical
+labels is precisely that consistent with these individual marginals and
+the radial pairing. In particular, if $k=0$, every optimizer is direct and
+$$
+                 \mathcal C=-\frac A6(p-q)^2.                 \tag{29.2}
+$$
+
+Proof. Stationary aggregation is Lemma 28.1. Put
+$$
+ X=\frac{A-(b+k)z}{a},\qquad Y=\frac{A-(a+k)z}{b}.
+$$
+Then $z<X<p$, $z<Y<q$, and
+$(X-z)(Y-z)=4z^2$. The decreasing map between the aggregate source and
+target radial laws is
+$$
+ f(x)=\begin{cases}
+ (A-(a+k)x)/b,&0\le x\le z,\\
+ (A-kz-ax)/b,&z\le x\le X,\\
+ (A-ax)/(b+k),&X\le x\le p.
+ \end{cases}                                                \tag{29.3}
+$$
+Its source law is $(a\mathbf1_{[0,p]}+k\mathbf1_{[0,z]})dx$ and
+target law $(b\mathbf1_{[0,q]}+k\mathbf1_{[0,z]})dy$; the pushforward
+identity follows by differentiating each affine piece. The seam values
+are $f(z)=Y$, $f(X)=z$, $f(0)=q$ and $f(p)=0$. No pair has both radii
+in $[0,z]$ except on null sets, so splitting each low mixture by density
+uses no stationary-to-stationary arc. Splitting each active group by
+density gives the required individual fluxes and capacities.
+
+Here is a dual on the entire unbounded radial domain. Choose $h'=f$ on
+$[0,p]$ with $h(z)=-z^2/2$, and define
+$j(y)=yf^{-1}(y)-h(f^{-1}(y))$ on $[0,q]$. Thus $j'=f^{-1}$, both
+functions are strictly concave, and $h(x)+j(f(x))=xf(x)$. Integration
+on the middle interval gives $2j(z)+z^2=4z^2-(X-z)(Y-z)=0$.
+Set $U=2h+x^2$, $W=2j+y^2$. They are strictly increasing on the active
+intervals, with $U(z)=W(z)=0$. Extend $U$ and $W$ constantly beyond
+$p$ and $q$, respectively, and extend $h=(U(p)-x^2)/2$,
+$j=(W(q)-y^2)/2$ there. These extensions remain concave: the derivative
+jumps from zero to $-p$ or $-q$ at the outer endpoint.
+
+For $0\le x\le p$, the minimum of $xy-j(y)$ is at $y=f(x)$.
+For $x>p$, it is at $y=0$ and $h(x)<h(p)=-j(0)$. This also proves
+the endpoint cases and gives
+$$
+ F(x,y):=(x+y)^2-U(x)-W(y)\ge0\quad(x,y\ge0),                 \tag{29.4}
+$$
+with equality exactly on the graph of (29.3). Write $h_p=h(p)$,
+$j_q=j(q)$. Direct integration gives the strictly positive numbers
+$$
+ h_p=\frac{A^2(k+3a+4\sqrt{ab}+b)}{2a(k+s)^2},\qquad
+ j_q=\frac{A^2(k+a+4\sqrt{ab}+3b)}{2b(k+s)^2}.                 \tag{29.5}
+$$
+Give the negative, positive and stationary labels prices
+$-\Lambda_-,+\Lambda_+,0$, where
+$\Lambda_-=2h_p+p^2/2$, $\Lambda_+=2j_q+q^2/2$. Their source and
+target capacity potentials are respectively
+$(U-U(p),0)$, $(0,W-W(q))$ and $(c_s,c_t)$, where
+$c_s(x)=\min(U(x),0)$ and $c_t(y)=\min(W(y),0)$. All are nonpositive.
+In the convention
+$\alpha_i(x)+\beta_j(y)+\lambda_j-\lambda_i\le
+(x+y)^2-(v_i^2+v_j^2)/2$, all ordered group slacks are as follows.
+Within-group rows concern distinct physical labels only.
+
+| Arc | Nonnegative dual slack |
+| --- | --- |
+| $-\to+$ | $F$ |
+| $-\to0$ | $F+W(y)-c_t(y)$ |
+| $0\to+$ | $F+U(x)-c_s(x)$ |
+| $+\to-$ | $(x+y)^2+2h_p+2j_q$ |
+| $+\to0$ | $(x+y)^2+2j_q-c_t(y)$ |
+| $0\to-$ | $(x+y)^2+2h_p-c_s(x)$ |
+| $-\to-$ | $2(h_p-h(x))+2xy+y^2$ |
+| $+\to+$ | $2(j_q-j(y))+2xy+x^2$ |
+| $0\to0$ | $(x+y)^2-c_s(x)-c_t(y)$ |
+
+The last six rows exclude all their arcs from every optimizer: the
+reverse rows are strictly positive, same-sign slack can vanish only
+at an outer endpoint paired with zero, and stationary-only slack is
+positive (including at $(0,0)$, where both clipping potentials are
+negative). The capacity bounds exclude atoms at the exceptional points.
+On a forward relay, zero slack further requires the stationary radius
+to be at most $z$. The strictly negative capacity potentials force
+saturation below $p,q,z$, respectively; zero arc slack excludes any
+extra tail. Equality in (29.4) then fixes the radial pairing. This proves
+the assertions about every optimizer, including $k=0$.
+
+The constructed plan saturates every nonzero capacity potential and
+uses only zero-slack arcs, so its objective equals the finite weak-dual
+bound. Its radial objective before speed subtraction is
+$$
+ \begin{aligned}
+ &(a+k)\int_0^z[q+x(1-(a+k)/b)]^2\,dx\\
+ &+(b+k)\int_0^z[p+y(1-(b+k)/a)]^2\,dy\\
+ &+a\int_z^X[(A-kz)/b+x(1-a/b)]^2\,dx.
+ \end{aligned}                                               \tag{29.6}
+$$
+Subtract $A(p^2+q^2)/2$. Substitution of $X,z$ and the elementary
+quadratic integral gives (29.1); setting $a=u^2,b=w^2,A=1$ reduces
+its algebra to rational identities, and cubic radius scaling restores
+$A^3$. When $k=0$, $f(x)=q-ax/b$ and (29.1) reduces to (29.2).
+When $a=b$, (29.1) is precisely (28.1), with its stationary-density
+ratio $k/a$. Its large-$k$ correction is
+$A^3(a^{-1}+b^{-1})/(3k)$, agreeing with (28.5). $\square$
+
+### 29.2. The full criterion, without speed restrictions
+
+**Theorem 29.2 (Direct optimality if and only if).** A direct sign plan
+uses only arcs from $d_i<0$ to $d_j>0$. If $d\ne0$, its restricted
+minimum equals $\mathcal C(m,d)$ if and only if there are no stationary
+labels and the speeds $|d_i|/m_i$ are constant separately within each
+sign. The two sign speeds may differ. In that case every full optimizer
+is direct. In every other nonzero case every full optimizer carries
+positive mass on non-direct arcs. If $d=0$, the empty plan is optimal.
+
+Proof. Direct cuts are fixed: their active intervals are
+$[0,|d_i|/m_i]$. The aggregate negative and positive laws have positive
+piecewise constant densities throughout the interiors of their supports.
+Their antitone quantile matching is a continuous strictly decreasing
+map $f$ between the closed supports. It uniquely minimizes the mixed
+term $2\int xy$; the second moments and speed subtraction are fixed.
+It lifts to physical labels by their densities at the given radius.
+
+Suppose negative labels $i,k$ have speeds $v_i>v_k\ge0$, where the
+case $v_k=0$ also permits a stationary label. Choose $I=[L,R]$ of
+positive length inside $(v_k,v_i)$, away from the endpoints of the
+total negative support. Then $c=\min f(I)>0$; put $D=\max f(I)$
+and $\eta=L-v_k>0$. Remove mass $\epsilon$ from label $i$ on $I$
+in a direct optimizer, as a constant fraction of that portion.
+Replace a removed pair $(i,x)\to(j,y)$ by
+$(i,x)\to(k,t)$ and $(k,u)\to(j,y)$, with independent uniforms
+$$
+ t\in[0,\delta],\qquad u\in[v_k,v_k+\delta],\qquad
+ \delta=\epsilon/m_k.
+$$
+Use the removed source and target marginals exactly. At $k$, the target
+prefix is new and the source prefix is extended from $[0,v_k]$ to
+$[0,v_k+\delta]$. At every other label the original marginal is
+preserved. Thus this is feasible for (27.1) itself; all arcs have
+different labels. No compression is needed.
+
+The cost change per removed pair, including all speed penalties, is
+$$
+ (x+t)^2+(u+y)^2-(x+y)^2-v_k^2.
+$$
+Writing $t=\delta s$, $u=v_k+\delta r$ with $r,s\in[0,1]$, this is
+$$
+ 2(v_k-x)y+2\delta\{xs+(v_k+y)r\}+\delta^2(s^2+r^2).
+$$
+Choose $\delta>0$ no larger than
+$$
+ \min\left(1,\frac{\eta c}{2(R+v_k+D+1)},
+                 \frac{m_i|I|}{2m_k}\right).
+$$
+The expression is then at most $-\eta c<0$, and the selected fraction
+is at most $1/2$. Hence the total cost decreases by at least
+$\epsilon\eta c$. This works for every positive density $m_k$,
+however small, and arbitrary fixed speeds. Transposing treats unequal
+positive speeds. If any label is stationary, take any active negative
+label and an interior $I\subset(0,v_i)$ in the same construction.
+These cases exhaust failure of the stated conditions. Conversely,
+Theorem 29.1 at $k=0$ proves sufficiency and the assertion about all
+optimizers. Attainment of the full cell from §27.1 and strict comparison
+with the direct minimum give the remaining assertion. For $d=0$ all
+costs are nonnegative. $\square$
+
+The zero-value criterion (27.2) is different: unequal sign speeds can
+give a strictly negative value while every optimizer remains direct.
+
+### 29.3. Consequence for the actual harmonic preparations
+
+**Corollary 29.3 (Every original hub requires non-direct cell traffic).**
+At preparation center zero, every hub of every model in the original
+positive circle of §25 has a strict gap between the direct restricted
+cell value and its true value. Every optimizer of its marked cell
+uses non-direct arcs.
+
+Proof. For hub parameter $r=x_i\in[-4/5,4/5]$, retain the two design
+edges and both physical endpoint labels of its loop. The thermal
+densities are $(1+r)/11,(1-r)/11,1/11,1/11$. Substituting the actual
+harmonic field and Neumann potential of §25 in (27.11) gives the signed
+outgoing speeds
+$$
+ H-Br,\quad -H-Br,\quad \frac{25r}{304},\quad\frac{25r}{304},
+ \qquad H=\frac{4075}{3876},\quad B=\frac{925}{816}.             \tag{29.7}
+$$
+The design speeds have opposite signs. At $r=0$ both loop labels
+are stationary. At $r\ne0$ they have the sign of $r$ and are slower
+than the design speed of that sign, since
+$$
+ H-(B+25/304)|r|\ge\frac{305}{3876}>0.
+$$
+Theorem 29.2 applies. At $r=0$ the exact cell value is the local
+number (28.4). At nonzero $r$, (29.1) does not apply, since one sign
+has two distinct speeds. Through Theorem 27.1 these are the actual
+local contributions to the centered continuum cubic coefficient of
+the prescribed harmonic preparations. The graph, ground metric,
+boundary observations and action remain exactly those of §§25–27;
+no auxiliary star preparation is substituted. $\square$
+
+### 29.4. A finite gap with no stationary label
+
+**Proposition 29.4 (A decisive three-ray witness).** For three unit-density
+labels and $d=(-1,1-e,e)$, $0<e\le1/20$, the direct restricted minimum
+exceeds the full marked minimum by at least $151/12000$.
+
+Proof. The exact balanced-relay plan at $(-1,1,0)$ has value $-7/75$
+by Theorem 28.2, with both third-label cuts of length $1/5$.
+Re-evaluating its speed penalties at $(-1,1-e,e)$ changes its cost
+by $e-7e^2/10$. Append a source prefix $[0,e]$ on label two and
+extend the third target prefix by $[1/5,1/5+e]$. Couple these new
+intervals by normalized products of uniforms. The prefixes, distinct
+labels and desired net fluxes hold exactly. The new radial cost is
+at most $e(1/5+2e)^2$, and its speed subtraction is nonpositive. Thus
+$$
+ \mathcal C\le-7/75+e+e(1/5+2e)^2\le-233/6000.
+$$
+For direct routing, compression fixes the negative law to density one
+on $[0,1]$. The positive aggregate quantile is $Y(u)=u/2$ for
+$u\le2e$, and $Y(u)=u-e$ thereafter. Antitone matching minimizes its
+radial cost, and $x+Y(1-x)\ge1-e$. Hence
+$$
+ \mathcal C_{\rm direct}\ge(1-e)^2-
+       \frac{1+(1-e)^3+e^3}{2}
+       =-\frac{e+e^2}{2}\ge-\frac{21}{800}.
+$$
+The two bounds differ by $151/12000$. All three speeds are nonzero.
+This unit-density fixture is an abstract marked cell; the original
+harmonic hubs have the physical densities and speeds of (29.7). $\square$
+
+### 29.5. Attribution, comparison and replay
+
+The cell, capacity equivalence, attainment, thermal normalization,
+harmonic preparations and graph-level expansion are inherited from
+§§25–27. Section 28 already supplies stationary aggregation, the
+balanced-speed formula, its zero-parameter hub specialization and the
+general large-stationary-density expansion. The additional results
+here are the unequal sign-speed formula at every finite stationary
+density, its full optimizer classification, the direct-optimality
+criterion for arbitrary finite tangent data, and (29.7)'s consequence
+throughout the actual harmonic fibre.
+
+The ordinary proofs originated on the separate `kron/unequal-proof.txt`
+and `kron/one-way-criterion.txt` research line. This independent audit
+rederived their arc slacks, integrated primal and dual, endpoint case
+and prefix-preserving insertion, and derived the uniform actual-hub
+speed separation. The independent [exact replay](../kron-exact-cell-29/replay.py) imports none of
+that line's replay or solver output. It also solves the physical
+Dirichlet and Neumann linear systems in three original fibre models,
+including a zero-parameter hub, and checks the tangent energy.
+
+The primary dynamic/static metric-graph correspondence remains the
+prior work of Erbar, Forkert, Maas and Mugnolo, arXiv:2105.05677v2,
+Theorem 3.8 and Corollary 3.18. Their §4 and Lemma 4.2 treat branching
+and monotone rearrangements in an entropy nonconvexity example. Those
+facts and classical rearrangement are not claimed as new. A bounded
+comparison of the pinned §§25–28, current Theory manuscripts and that
+primary paper found no supplier of (29.1) or Theorem 29.2. This is a
+repository-derived continuation, without a global priority assertion.
+The cubic expansion and common full boundary-data law are reused,
+not newly proved here. Run
+`python3 -B docs/develop/kron-exact-cell-29/replay.py` with SymPy installed.
+The optional `--theory-repo PATH` also verifies the immutable manuscript
+pin above. The 131 exact checks include all ordered arc slack identities,
+primal/dual integrals, the zero-stationary endpoint, insertion algebra,
+the three-ray witness and a separate physical graph reconstruction.
+The continuum and measure inequalities are the ordinary proofs above.
+Scoped formalization remains pending at
+[request #1155](https://github.com/the-omega-institute/trureturing-requests/issues/1155). No global extremizing angle, complete unequal
+speed finite-density formula, finite-separation route classification,
+Lean verification, coverage or freezing is claimed.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,42 @@
+### 29.5. Attribution, comparison and replay
+
+The cell, capacity equivalence, attainment, thermal normalization,
+harmonic preparations and graph-level expansion are inherited from
+§§25–27. Section 28 already supplies stationary aggregation, the
+balanced-speed formula, its zero-parameter hub specialization and the
+general large-stationary-density expansion. The additional results
+here are the unequal sign-speed formula at every finite stationary
+density, its full optimizer classification, the direct-optimality
+criterion for arbitrary finite tangent data, and (29.7)'s consequence
+throughout the actual harmonic fibre.
+
+The ordinary proofs originated on the separate `kron/unequal-proof.txt`
+and `kron/one-way-criterion.txt` research line. This independent audit
+rederived their arc slacks, integrated primal and dual, endpoint case
+and prefix-preserving insertion, and derived the uniform actual-hub
+speed separation. The independent [exact replay](../kron-exact-cell-29/replay.py) imports none of
+that line's replay or solver output. It also solves the physical
+Dirichlet and Neumann linear systems in three original fibre models,
+including a zero-parameter hub, and checks the tangent energy.
+
+The primary dynamic/static metric-graph correspondence remains the
+prior work of Erbar, Forkert, Maas and Mugnolo, arXiv:2105.05677v2,
+Theorem 3.8 and Corollary 3.18. Their §4 and Lemma 4.2 treat branching
+and monotone rearrangements in an entropy nonconvexity example. Those
+facts and classical rearrangement are not claimed as new. A bounded
+comparison of the pinned §§25–28, current Theory manuscripts and that
+primary paper found no supplier of (29.1) or Theorem 29.2. This is a
+repository-derived continuation, without a global priority assertion.
+The cubic expansion and common full boundary-data law are reused,
+not newly proved here. Run
+`python3 -B docs/develop/kron-exact-cell-29/replay.py` with SymPy installed.
+The optional `--theory-repo PATH` also verifies the immutable manuscript
+pin above. The 131 exact checks include all ordered arc slack identities,
+primal/dual integrals, the zero-stationary endpoint, insertion algebra,
+the three-ray witness and a separate physical graph reconstruction.
+The continuum and measure inequalities are the ordinary proofs above.
+Scoped formalization remains pending at
+[request #1155](https://github.com/the-omega-institute/trureturing-requests/issues/1155). No global extremizing angle, complete unequal
+speed finite-density formula, finite-separation route classification,
+Lean verification, coverage or freezing is claimed.
+

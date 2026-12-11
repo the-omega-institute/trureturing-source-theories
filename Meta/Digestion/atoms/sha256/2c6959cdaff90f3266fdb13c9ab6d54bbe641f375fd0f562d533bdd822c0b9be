@@ -1,0 +1,28 @@
+**Proposition 29.4 (A decisive three-ray witness).** For three unit-density
+labels and $d=(-1,1-e,e)$, $0<e\le1/20$, the direct restricted minimum
+exceeds the full marked minimum by at least $151/12000$.
+
+Proof. The exact balanced-relay plan at $(-1,1,0)$ has value $-7/75$
+by Theorem 28.2, with both third-label cuts of length $1/5$.
+Re-evaluating its speed penalties at $(-1,1-e,e)$ changes its cost
+by $e-7e^2/10$. Append a source prefix $[0,e]$ on label two and
+extend the third target prefix by $[1/5,1/5+e]$. Couple these new
+intervals by normalized products of uniforms. The prefixes, distinct
+labels and desired net fluxes hold exactly. The new radial cost is
+at most $e(1/5+2e)^2$, and its speed subtraction is nonpositive. Thus
+$$
+ \mathcal C\le-7/75+e+e(1/5+2e)^2\le-233/6000.
+$$
+For direct routing, compression fixes the negative law to density one
+on $[0,1]$. The positive aggregate quantile is $Y(u)=u/2$ for
+$u\le2e$, and $Y(u)=u-e$ thereafter. Antitone matching minimizes its
+radial cost, and $x+Y(1-x)\ge1-e$. Hence
+$$
+ \mathcal C_{\rm direct}\ge(1-e)^2-
+       \frac{1+(1-e)^3+e^3}{2}
+       =-\frac{e+e^2}{2}\ge-\frac{21}{800}.
+$$
+The two bounds differ by $151/12000$. All three speeds are nonzero.
+This unit-density fixture is an abstract marked cell; the original
+harmonic hubs have the physical densities and speeds of (29.7). $\square$
+
