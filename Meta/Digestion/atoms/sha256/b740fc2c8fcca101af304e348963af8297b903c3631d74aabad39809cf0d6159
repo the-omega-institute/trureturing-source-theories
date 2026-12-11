@@ -1,0 +1,27 @@
+### 26.4. Provenance, replay and formalization scope
+
+This is repo-derived research, with original physical-model attribution
+retained in main §6. The earlier last/two-boundary comparison and the
+fixed-depth hierarchy retain their separate authorship; literal PR #1226
+is §25's row-1 mean-acquisition theorem. No matrix holonomy is identified
+with a scalar rotor readout, and no new literature-priority claim is made.
+
+The [author proof](../../../replay/rotor-growing-depth-26/author/proof.txt)
+and [independent analytic approval](../../../replay/rotor-growing-depth-26/audit/review.txt)
+are preserved unchanged from separate supplied author and audit attempts.
+The preparation is one subsequent source-editing attempt, with no new
+oracle, delegation or additional review vote. The ordinary analytic proof
+is relative to the explicitly credited physical Fourier/local-limit inputs.
+Run `python3 -B replay/rotor-growing-depth-26/check_exact.py` from the
+published repository. Its pinned-source adapter and receipts preserve
+the exact moments, heat cancellation, summable envelope, interval constants,
+physical covariance/phase mapping and two-arm correction algebra.
+
+These small replays do not simulate huge rows, enumerate policies or prove
+the analytic supremum estimates by a grid. No numerical $J_\infty$,
+convergence rate, effective $N_r$, Lean/kernel verification, frozen coverage
+or new official mathematical acceptance is claimed. The formalization
+target remains [Requests #1121](https://github.com/the-omega-institute/trureturing-requests/issues/1121).
+Native `generic-v1` ingestion must register the new statements as outstanding;
+source preparation and independent analytic approval do not settle them.
+

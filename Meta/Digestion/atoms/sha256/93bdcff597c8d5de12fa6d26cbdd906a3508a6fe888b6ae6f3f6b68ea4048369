@@ -1,0 +1,10 @@
+## 26. Finite total feedback mass and a physical growing-depth coefficient
+
+This append uses Theory revision `69a89706fff14ae184c2e42d11af1789b3400ea7`.
+It resolves the ideal boundedness question left in main §11.5 and transfers
+the limiting mass to a genuinely growing physical suffix. It returns to
+the deterministic-cap experiment of main §§9–11. The row-1 completed-run
+mean-acquisition theorem in §25, published in Theory PR #1226, is a
+different result. Its hypotheses, constants and equality frontiers remain
+unchanged. No earlier manuscript bytes or claim numbers are replaced.
+

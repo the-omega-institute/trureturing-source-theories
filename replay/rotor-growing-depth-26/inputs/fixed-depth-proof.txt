@@ -1,0 +1,667 @@
+JOINT LAST-HORIZON SCALE AND A STRICT THIRD-BOUNDARY SEPARATION
+2026-12-03. Theory-first research; no Lean or repository mutation.
+
+1. Result, experiment, and scope
+
+Use the exact physical experiment of Theory #200, Sections 1 and 8,
+and the exact-tie subcritical design of Theory #226, Section 9. Put
+
+  L=1+sqrt(2), g=4 pi^2, mu=2 sqrt(2),
+  A=A_j=exp(-g mu j/2), w=w_j=A_j^2,
+  kappa=(L-L')^2 log(2)/(g L), B=3.27,
+  b=B^2/(L log(2)), M=M_j=floor(U/w), 0<U<T.
+
+Here L'=1-sqrt(2), T is in (0.9679,0.9680), and U=1/2 is the
+explicit numerical example. The conclusions also hold with Mw -> U.
+The two arms have equal prior probabilities. In run i, the controller
+sees its first wrapped window, selects |x_i|<=sqrt(b), then receives
+its second wrapped window. Every run is fresh conditional on the arm.
+Both windows, also on every zero-kick run, go to the decoder. The
+independent seed is revealed to the decoder. Neither momentum nor
+realized work is observed. In BOTH arms the constrained event is
+
+  {W>0}, W=sum_(i=1)^M (x_i^2+2 x_i Z_i),
+  P_0(W>0)<=alpha, P_1(W>0)<=alpha, 0<alpha=alpha_j<=1/2.          (1)
+
+Z_i is the actual pre-impulse normalized boundary momentum; the work
+is counted before the reset in arm 0. We never replace (1) by a charge,
+activation, posterior, or Gaussian-clock event.
+
+For 0<=m<=M, let R_j^(m) be the infimum of full-record Bayes error
+when the seed fixes the first M-m actions, and the remaining m actions
+are chosen at their actual observation boundaries using all available
+history and supplementary randomization. The initial mixture and the
+prefix are optimized separately for each class. R_j^(0)=R_j^ind,
+R_j^(1)=R_j^last, R_j^(2)=R_j^two. These classes are nested. Passive
+observations continue through M if the controller stops kicking.
+
+THEOREM A (uniform joint depth bound). There are constants delta>0,
+C<infinity and j_0, depending on this fixed design and U but not on
+alpha, m or j, such that for j>=j_0 and every integer
+1<=m<=M with m w<=delta,
+
+  0 <= R_j^ind-R_j^(m) <= C alpha_j m w_j.                         (2)
+
+In particular, this is o(alpha_j) for every m_j w_j -> 0, uniformly
+over arbitrarily small positive alpha_j. A concrete diverging depth is
+
+  m_j=floor(A_j^(-1/2)),
+  R_j^ind-R_j^(m_j) <= C alpha_j A_j^(3/2).                       (3)
+
+This is a bound in the actual finite experiment, not a diffusion
+replacement or an expansion with a presumed depth-uniform o(1).
+
+Here is the sharp comparison for every FIXED finite depth. For
+independent Haar u,v in R/Z define
+
+  eta=2^(-L^2),
+  a_0(theta)=sqrt(5/4-cos(theta)),
+  a_1(theta)=sqrt(1+eta^2-2 eta cos(L theta)),
+  D_theta=2 a_0(theta) cos(2 pi u)+2 a_1(theta) cos(2 pi v),
+  r_theta(s)=E(D_theta-|s|)_+,
+  I(theta)=E D_theta^2=2(a_0(theta)^2+a_1(theta)^2).
+
+All phase optimizations below range over [0,B]. Let theta_* be the
+unique maximizer of I, d=I(theta_*), c=I(0), and
+
+  f(S)=exp(-S/8)/sqrt(2 pi S).
+
+Set V_0=0 and, for m>=1, set
+
+  (T_theta v)(s)=r_theta(s)+E v(s+D_theta),
+  V_m(s)=max_theta (T_theta V_(m-1))(s),
+  J_m=integral_R V_m(s) ds-m d/2,
+  k_m(U)=f(dU) J_m/2.                                             (4)
+
+THEOREM B (sharp finite depth and first strict longer-control failure).
+For every fixed integer m>=1,
+
+  R_j^ind-R_j^(m)=alpha_j w_j [k_m(U)+o_m(1)].                    (5)
+
+The remainder is uniform over all 0<alpha_j<=1/2, with m fixed.
+For every fixed m>=1, k_m>k_(m-1), where k_0=0. In particular
+
+  R_j^(2)-R_j^(3)=alpha_j w_j [Delta_3(U)+o(1)],
+  Delta_3(U)=f(dU)/2 integral_R [V_3-T_(theta_*) V_2] ds > 0.       (6)
+
+At U=1/2 the explicit certified bound is
+
+  Delta_3(1/2) > 4 x 10^(-27).                                   (7)
+
+Thus keeping the two-boundary TOTAL coefficient k_2 as the coefficient
+for all longer suffixes already fails at depth 3, the first longer
+integer depth. We do not assert that Delta_3 equals or differs from
+the depth-2 incremental coefficient; the exact new increment is (6).
+Theorems A and B also hold when both common budgets in (1) must be
+equalities. The proof of that assertion is in Section 8 below.
+
+The explicit lower bound (7) is deliberately conservative. Formula
+(6), not that small lower bound, is the sharp coefficient. Theorem A
+does not identify the sharp dependence on diverging m; neither theorem
+claims an asymptotic for fully unrestricted causal control.
+
+2. Sources actually read and the available finite-row facts
+
+Shared-main trureturing was read only by exact objects at
+137db6d9cc50a50152ef3e5f97259746f9dd7d2f. Its checkout was not switched.
+No matching signed-work/Pell-rotor Bayes theorem was found in the
+pinned D5/docs filename search. The mathematical inputs used here are
+the following original theory and proof sources, not an unrelated
+formal declaration with a similar filename.
+
+[200] https://github.com/the-omega-institute/trureturing-source-theories/blob/281aeaea497f89110f21e6481b0a0f3a51e4c6a9/docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK.md
+  Especially Sections 1, 8.1-8.5. This is Theory PR #200's exact pin.
+
+[226] https://github.com/the-omega-institute/trureturing-source-theories/blob/0baa76c5bd2abb54cd20c840ec4c9d469b94b435/docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK.md
+  Especially Sections 9.1-9.3. This is Theory PR #226's exact pin.
+
+The local original theory file at source checkout HEAD
+5861013697a04fc19d0a3caa45e5bcdac5de9037 was compared with [226]; the
+file is identical. This check is confined to that precise file/range.
+
+The following local companions were read, all under
+/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/:
+
+  rotor-feedback-holonomy-next/proof.txt and audit.txt;
+  rotor-subcritical-leading-term-20261202/proof.txt and replay.py;
+  rotor-subcritical-feedback-20261202/proof.txt.
+
+The first supplies the sharp m=2 recursion and its audit, the second
+the m=1 local likelihood limit and deterministic-prefix local limit,
+and the third the exact work estimates, erasure argument and budget
+correction. The present new points are the depth-uniform bound (2),
+the fixed-depth hierarchy, and the explicit first extension (6)-(7).
+No holonomy identification is needed for this scalar rotor theorem.
+
+For clarity, we specify the input facts and their uniformity. Let
+k_h(t,y|z,x) be the physical wrapped two-window density conditional on
+boundary momentum z. It is the periodization of the Gaussian with
+covariance C_h-v_h v_h^T and mean v_h z+h sqrt(K_j)x e_2, where
+C_h=Sigma_j+h K_j J, v_h=sqrt(K_j)(1,h)^T, K_j=kappa L^(-2j).
+The first-window marginal m_j(t) is common to the arms and actions.
+The actual second-window kernel at the chosen kick is
+
+  p_h^x(y|t)=[integral k_h(t,y|z,x) nu(dz)]/m_j(t),
+  X=log[p_1^x(Y|t)/p_0^x(Y|t)].
+
+The square-lattice Fourier cancellation in [200], Section 8.1, gives
+uniformly in t, x and past history
+
+  |X|<=C_X A, |E_h X|<=C_1 w,
+  E_h X=(2h-1) w F_j(x^2)/2+O(w^2),
+  E_h X^2=w F_j(x^2)+O(w^2),
+  KL(p_h^x(.|t)||p_h^0(.|t))<=C_2 w x^2.                          (8)
+
+F_j converges uniformly on the compact kick range to I(theta),
+theta=sqrt(L log(2))|x|, and inf F_j>c_*>0. All constants in (8)
+are independent of the policy. Both arms obey the bounds.
+
+Given any complete observed transcript and seed, the latent momentum
+density relative to independent standard normals is a product of
+mean-one factors 1+O(A). The second moment and reciprocal moment of
+this density are <=(1+Cw)^M<=C. The actions on a fixed transcript are
+fixed numbers. Reference work is N(Q,4Q) if Q=sum x_i^2>0, and zero
+if Q=0. Cauchy-Schwarz therefore gives actual conditional bounds
+
+  P_h(W>0|transcript,seed)>=c_work>0 on Q>0,
+  P_h(W<=0|transcript,seed)<=C_work exp(-Q/16) on Q>0.              (9)
+
+These are conditional bounds for the REAL signed-work event. They
+include the dependence between the action, windows and momentum.
+
+For a deterministic whole-row schedule a of positive charge Q(a),
+its unconditional signed-work chance in either arm is exactly
+
+  p_work(Q)=Phi(sqrt(Q)/2).
+
+Write G(a)=R_j^pass-R_j(a) and
+
+  gamma_j=max_(deterministic Q(a)>0) G(a)/p_work(Q(a)).
+
+The maximum exists for all large j; every maximizer has charge
+>=rho M for a fixed rho>0. By [200], Section 8.3, and [226],
+
+  R_j^ind=R_j^pass-alpha_j gamma_j,
+  gamma_j -> Phi(-sqrt(cU)/2)-Phi(-sqrt(dU)/2)>0.                  (10)
+
+Every phase in any maximizing deterministic schedule tends uniformly
+to theta_*. This last assertion follows from [226], Section 9.2:
+replacement of one scheduled action costs only exponentially small
+work probability at large charge, whereas its fixed-phase local
+risk deficit is w f(S)[d-I(theta)]/4+o(w). Permutation invariance
+then makes the phase convergence uniform over the whole schedule.
+
+3. Prefix concentration, uniformly for the depths in Theorem A
+
+Consider a deterministic prefix of length n satisfying
+U/2<=n w<=2U. Let ell be its exact log likelihood. There is a constant
+C_prefix, uniform over n, its actions, j, both arms and real z, with
+
+  P_h(ell/A in [z,z+1])<=C_prefix A.                              (11)
+
+Here is why the local-limit proof in [226] gives this stronger
+length-uniform version, without assuming a density. For a single
+scaled increment X/A, its characteristic function has modulus
+<=exp(-c t^2) for |t|<=t_0, by its uniformly positive variance and
+uniform bound. On every fixed compact frequency band away from zero,
+the modulus is <=rho<1 for large j, uniformly over the kick. Indeed
+the two leading joint-window characters form an integer torus basis,
+so their phases are exactly independent under joint Haar. Both arm
+densities are 1+O(A). The scaled increment converges in this sense
+to D_theta, whose characteristic function has modulus strictly below
+one at every nonzero frequency, uniformly on compact theta/frequency
+sets. This argument works in arm 1 as well as in arm 0.
+
+Choose a nonnegative Schwartz majorant of [0,1] with compact Fourier
+support. Its translates majorize all intervals in (11). Independence
+of the deterministic prefix increments and Fourier inversion bound
+its expectation by
+
+  C integral_(|t|<=t_0) exp(-c n t^2) dt+C rho^n
+  <=C n^(-1/2)+C rho^n<=C A.
+
+Translation only multiplies the integrand by a unit modulus factor.
+This proves (11). It also holds under the equal mixture of the arms.
+It is important here that both arms were bounded directly: multiplying
+an all-center arm-0 bound by e^ell would not give an all-center bound.
+
+For fixed m and n=M-m, the stronger conclusion of the same source is
+
+  A^(-1) E_mix k(ell/A)
+    =f(S_j) integral k(s) ds+o(1),
+  S_j=w sum_(i<=n) F_j(x_i^2),                                    (12)
+
+uniformly over deterministic prefixes and over compact families of
+continuous tests on a common compact support. To recall the local
+normalization: under arm 0 ell tends to N(-S/2,S), whose density at
+zero is f(S). On bounded ell/A, the mixture tilt (1+exp(ell))/2 is
+1+O(A). The Fourier proof uses n w in a compact positive interval;
+replacing M-1 by M-m for fixed m leaves it valid. Equation (11)
+controls the uniform-approximation errors in (12).
+
+4. An exact suffix bound: proof of Theorem A
+
+Fix any realized completed prefix history and its log odds ell. Allow
+an arbitrary causal continuation of m runs, including dependence on
+every subsequent first window. Put tau=m w, and suppose tau is bounded
+above by a fixed constant. Let L_m=sum_(i=1)^m X_i be its exact
+continuation log likelihood. Action-selection kernels have the same
+conditional law under both arms and add no likelihood term; the first
+windows have common fresh marginals. Thus L_m is exactly this sum.
+
+Under either arm, subtract the conditional mean of each X_i at its
+actual boundary. Equation (8) gives a martingale with increments
+bounded by C A and a predictable total drift bounded in absolute
+value by C tau. The refined filtration exposes each first window,
+then the selected action, then its second window. Azuma-Hoeffding
+on this filtration gives, conditionally on the initial history,
+
+  P_h(|L_m|>C tau+z)<=2 exp[-z^2/(C tau)], z>=0.                  (13)
+
+No independent-increment assertion is being made for the suffix.
+
+Let g_pi(ell) be its reduction in conditional Bayes error relative to
+deciding immediately. For ell>=0, p=exp(ell)/(1+exp(ell)), the exact
+likelihood identity is
+
+  g_pi(ell)=(1-p) E_0(1-exp(ell+L_m))_+
+            <=E_0(-ell-L_m)_+.
+
+For ell<0 use the reverse likelihood under arm 1 to get the analogous
+bound E_1(ell+L_m)_+. Integrating the tail (13) shows, uniformly over
+all histories and all suffix policies,
+
+  0<=g_pi(ell)<=C sqrt(tau) exp[-c ell^2/tau].                    (14)
+
+For completeness, first integrate from (|ell|-C tau)_+ to infinity,
+and bound the extra contribution on |ell|<=C tau by C tau. The
+inequality (x-C tau)_+^2>=x^2/2-C^2 tau^2 and the fixed upper bound
+on tau give (14) after changing constants. This uses the exact
+likelihood crossing identity, not merely Lipschitz continuity of the
+terminal loss.
+
+Now take a deterministic prefix with n=M-m and n w>=U/2. Apply (11)
+to the envelope (14). Summing its suprema on the intervals ell/A in
+[k,k+1], using tau=m A^2 and
+sum_(k in Z) exp[-c dist(0,[k,k+1])^2/m]<=C sqrt(m), gives
+
+  E_mix g_pi(ell)<=C (A sqrt(m)) A sqrt(m)=C m w.                 (15)
+
+This holds even if the suffix policy depends on prefix features other
+than ell, since (14) is uniform over those histories. A fixed suffix
+has nonnegative decision gain. Consequently the improvement of any
+adapted suffix over any fixed suffix after this same prefix is at
+most C m w.
+
+It remains to integrate (15) with the chance budgets, retaining a
+linear alpha factor. Condition on the revealed initial seed, including
+all supplementary randomization. On this branch let Q_p be its fixed
+prefix charge, G its gain over the passive full row, H_h its actual
+arm-h chance, and H=(H_0+H_1)/2. Equation (9) implies
+
+  H>=c_work P_mix(Q>0).
+
+Choose epsilon>0 and delta>0 sufficiently small below; delta<U/4.
+For large j, m w<=delta ensures n w>=U/2.
+
+If Q_p>=epsilon M, the second bound in (9) gives
+H=1+O(exp(-epsilon M/16)), uniformly over the entire suffix. Compare
+the branch's observation risk with the deterministic schedule using
+its same prefix and m fixed theta_* kicks. That reference's gain is
+<=gamma_j by (10). Equation (15) therefore gives
+
+  G/H<=gamma_j+C m w,                                            (16)
+
+with the exponential error absorbed in C m w, since m>=1 and
+exp(-cM)=o(w).
+
+If 0<Q_p<epsilon M, then Q>0 on every transcript and H>=c_work.
+Comparing its observed law to the passive law along the same observed
+coordinates, the entropy chain rule and (8) give
+
+  G<=C sqrt(w(Q_p+m b))
+    <=C sqrt(2U epsilon+b delta).
+
+Together with the lower bound on H and the positive limit in (10),
+this is <=gamma_j/2 after epsilon,delta are chosen small enough.
+Negative branch gains already satisfy the required upper bounds.
+
+If Q_p=0, let E be the event of a first nonzero suffix request. Couple
+the branch to the all-passive experiment on the common observation
+space. In a fixed arm their laws have the same mass p_h on E and
+agree on E^c and through the first request. The entropy chain rule
+bounds the full relative entropy by C w m b p_h. Disintegrating by E
+and applying Pinsker bounds their total variation by
+C p_h sqrt(m w). Thus
+
+  G<=C P_mix(E) sqrt(m w), H>=c_work P_mix(E).
+
+The ratio is <=C sqrt(delta), again <gamma_j/2 by a smaller delta.
+If H=0, (9) forces Q=0 almost surely and this branch has zero gain.
+
+There are now constants delta,C independent of m and j for which
+(16), or a stronger inequality, holds on every branch in Theorem A.
+Averaging uses E_seed H<=alpha, which follows from the TWO separate
+inequalities in (1). Hence the total gain is <=alpha(gamma_j+Cmw).
+Subtract (10). Nesting supplies the nonnegative lower bound. This
+proves (2), and (3) follows by substitution. Notice that neither a
+small chance probability nor a large seed space changes the constants.
+
+5. The fixed-depth recursion and its local limit
+
+Let b_j,m(ell) denote the best reduction in conditional error from m
+further full runs, starting before their first window. At the first
+boundary the corresponding conditional value is also allowed to use
+that first window t. The exact one-run error reduction is
+
+  D_j(ell,t,x)=min(1-p,p)
+       -integral min((1-p)p_0^x(y|t),p p_1^x(y|t)) dy.
+
+The exact m-run recursion, conditional on t, maximizes
+
+  D_j(ell,t,x)+E_predictive[b_j,m-1(ell+X)|ell,t,x],                (17)
+
+then averages over the common t marginal. In particular D_j(ell,t,0)
+includes the information from a genuine passive second window.
+
+The two-mode conditional Haar limit in [226], Section 9.1, gives
+uniformly in t,x and bounded s,
+
+  D_j(A s,t,x)=A r_theta(s)/2+o(A),
+  X/A => D_theta under the posterior predictive law at ell=A s.    (18)
+
+The second convergence is uniform for compact families of continuous
+tests. It follows by the same two-character approximation: the log
+likelihood divided by A differs uniformly by o(1) from the two real
+leading character pairs, the two arm densities are 1+O(A), and every
+fixed nonzero integer combination of their second frequencies is
+eventually nonzero. Haar integration in y at each fixed t therefore
+converges to two independent phases, uniformly in translations.
+
+Induction in (17), with (18), proves for each fixed m
+
+  b_j,m(A s)=A V_m(s)/2+o_m(A),                                  (19)
+
+also uniformly conditional on the first t. V_m is continuous. All
+exact gains vanish for |ell|>m C_X A because even the complete suffix
+cannot cross the decision boundary. For each fixed m the limit gains
+therefore have a common compact support, and the uniformity required
+by the induction follows from compactness and continuity of
+(s,theta)->E V_(m-1)(s+D_theta). The limiting kernels may be coupled
+by the same Haar phases to verify this continuity directly.
+
+This recursion optimizes the observational objective. It does not
+claim that ell alone suffices for exact conditional work pricing.
+The exact conditional work laws are still those in (9), or the
+measure-valued updates in [200], equation (8.8). Their asymptotically
+flat cost on a large-charge prefix is what permits (19) to determine
+the constrained coefficient.
+
+For later integral calculations, symmetry gives the identity
+
+  r_theta(s)=[E|s+D_theta|-|s|]/2,
+  integral r_theta=I(theta)/2.                                   (20)
+
+Thus if theta_1,...,theta_m are fixed and the increments are
+independent, their limiting total gain is
+
+  [E|s+sum D_(theta_i)|-|s|]/2,
+
+whose integral is sum I(theta_i)/2. The same assertion follows by
+integrating successive T_theta and translation invariance. In
+particular integral T_(theta_*) V_(m-1)=d/2+integral V_(m-1).
+V_m dominates the m fixed theta_* policy, so J_m>=0.
+
+For any deterministic prefix of M-m runs, compare the optimal suffix
+to m fixed theta_* kicks. Equations (12) and (19)-(20) yield the
+observational improvement
+
+  w f(S_j) J_m/2+o_m(w),                                        (21)
+
+uniformly over the deterministic prefix. The O(A) mass bound (11)
+on the fixed decision band turns the uniform o_m(A) conditional
+remainder into o_m(w). There is no discarded passive readout in
+this subtraction: the two experiments have the same prefix and the
+same number of physical runs, and both use every suffix window.
+
+6. Constrained optimization and attainment: proof of (5)
+
+Fix m. Work branchwise as in Section 4. Prefixes with
+0<Q_p<epsilon M are excluded from competitive gain/cost ratios by
+the entropy bound there; since m is fixed their suffix contribution
+in that bound tends to zero. At Q_p=0, the same first-request
+argument gives G/H=O_m(A), excluding those branches as well.
+
+At Q_p>=epsilon M, (9) makes H=1+O(exp(-cM)). Let G_* be the gain
+of the deterministic reference with the same prefix and m fixed
+theta_* actions. By (10), G_*<=gamma_j. Equation (21) gives
+
+  G/H<=G_*+w f(S_j) J_m/2+o_m(w).                                (22)
+
+Every sequence competing with gamma_j up to o(1) must have
+S_j -> dU. Indeed S_j<=dU+o(1); the reference risk tends uniformly
+to R(S_j)=Phi(-sqrt(S_j)/2), whereas the passive risk tends to
+R(cU) and gamma_j tends to R(cU)-R(dU). A fixed deficit below dU
+would lose a fixed positive amount because R is strictly decreasing.
+Consequently (22), by a sequential limsup argument, gives uniformly
+over branches
+
+  G/H<=gamma_j+w[k_m(U)+o_m(1)].                                 (23)
+
+To be explicit about this last uniform assertion, any violation by
+epsilon w along a subsequence is itself a competitive sequence,
+so has S_j->dU. Substitution in (22), with G_*<=gamma_j, contradicts
+that violation. Averaging (23) with E H<=alpha proves the converse
+in (5), without any restriction on how fast alpha_j tends to zero.
+
+For attainment, choose a maximizing deterministic independent
+schedule in (10), before randomization. Its charge is of order M,
+its prefix S_j tends to dU, and its scheduled phases converge
+uniformly to theta_*. Replace its last m actions by the exact
+observational recursion (17). The original scheduled suffix has
+integrated limit m d/2 by (20). Equations (12) and (19) give an
+active improvement of w[k_m(U)+o_m(1)]. Its original gain was
+gamma_j p_work(Q)=gamma_j+O(exp(-cM)). Activate this new branch with
+probability alpha_j and use the entirely passive row otherwise.
+Each actual arm chance is at most alpha_j separately, since its
+active chance is at most one. This attains (5).
+
+Finite execution and finite menus suffice. For example take phase
+grids containing 0,B,theta_* and mesh tending to zero, together with
+the finitely many scheduled reference suffix actions. On each row
+use exact finite-menu recursion (17) with ordered measurable tie
+breaking. Compactness and (18) imply convergence of their fixed-m
+limits to V_m; the prefix concentration bound makes their integrated
+error o(w). There is a finite grid and exactly M physically executed
+runs at each j. All likelihoods used are those of the finite row.
+No realized latent work, infinite switching limit, or counterfactual
+momentum is consulted by the policy.
+
+7. Strict hierarchy and an explicit depth-three certificate
+
+Put S_theta=2(a_0(theta)+a_1(theta)) and S_max=max_theta S_theta.
+The support of D_theta is [-S_theta,S_theta]. Its distribution has
+positive mass in every neighborhood of either endpoint. Equation
+(20), applied to a fixed support-maximizing action, proves
+
+  V_m(s)>0 for |s|<m S_max, V_m(s)=0 for |s|>=m S_max.             (24)
+
+For the zero assertion, m increments cannot cross zero from outside
+that interval; their mean-zero martingale keeps E|s+sum D|=|s|.
+For positivity, m independent support-maximizing actions have positive
+probability to cross from every point in its interior.
+
+The sources certify S_B-S_(theta_*) in (.00060,.00061). For m>=2,
+on the positive interval
+
+  S_(theta_*)+(m-1) S_max < s < S_B+(m-1) S_max,
+
+one has T_(theta_*)V_(m-1)(s)=0. A cap increment near -S_B takes
+s into the interior of (24) for m-1, so T_B V_(m-1)(s)>0. This
+gives a strictly positive integral of V_m-T_(theta_*)V_(m-1).
+For m=1 use S_(theta_*)<s<S_B directly. Translation invariance gives
+
+  J_m-J_(m-1)
+    =integral [V_m-T_(theta_*) V_(m-1)]>0.                        (25)
+
+Subtracting (5) proves the sharp incremental comparisons, including
+(6). This strictness is against the independently optimized entire
+preceding class, not just against one fixed reference controller.
+
+We give an explicit lower bound for (6) requiring only elementary
+interval bounds. Let S_*=S_(theta_*). First,
+
+  0<=S_max-S_B<0.00000055.                                       (26)
+
+To verify it globally, on [0,2 pi/L] use
+S_theta<=2[a_0(2 pi/L)+1+eta]<S_B. On (2 pi/L,pi), both terms in
+
+  S'(theta)=sin(theta)/a_0(theta)
+             +2 eta L sin(L theta)/a_1(theta)
+
+are positive. On [pi,B], direct differentiation gives
+
+  S''=cos(theta)/a_0-sin(theta)^2/(2 a_0^3)
+       +2 eta L^2 cos(L theta)/a_1
+       -2 eta^2 L^2 sin(L theta)^2/a_1^3
+     <=cos(B)/1.5+2 eta L^2/(1-eta)<-0.45.
+
+Also S'(pi)>0 and -0.0007<S'(B)<0. Hence the global maximum is on
+[pi,B]. Strong concavity based at B yields
+
+  S_max-S_B <= (0.0007)^2/(2*0.45)
+              =0.000000544444...<0.00000055,
+
+as claimed. All numerical strict inequalities here were checked with
+50-digit interval arithmetic; the executable calculation is below.
+
+Consider the two symmetric observed-log-odds bands
+
+  S_*+2 S_max+0.0001 < |s| < S_*+2 S_max+0.0002.                  (27)
+
+They have total length 0.0002. On them T_(theta_*)V_2=0 exactly in
+the limiting problem. The fully fixed cap-cap-cap policy has total
+gain r_Y(s)=E(Y-|s|)_+, Y=D_B,1+D_B,2+D_B,3, independent copies.
+It is an admissible competitor for V_3. If each of its six Haar
+phases is within circle distance 0.0005 of zero, the probability is
+(0.001)^6=10^(-18). On this box each D_B has loss from S_B at most
+
+  (a_0(B)+a_1(B))(2 pi*0.0005)^2 < 0.000025.
+
+By S_B-S_*>0.00060 and (26), throughout (27),
+
+  Y-|s| > 0.00060-2*0.00000055-0.0002-3*0.000025
+          =0.0003239 > 0.00032.
+
+Thus r_Y(s)>0.00032*10^(-18) on both bands, and
+
+  integral [V_3-T_(theta_*)V_2] > 0.0002*0.00032*10^(-18)
+                                =6.4*10^(-26).
+
+The existing certified bound f(d/2)>0.14 now gives
+
+  Delta_3(1/2)>0.14/2 * 6.4*10^(-26)
+               =4.48*10^(-27)>4*10^(-27),
+
+proving (7). A simple limiting policy realizing this local increment
+chooses the cap at the third-last boundary on (27), commits to cap
+on its two successors, and otherwise uses theta_* followed by an
+optimal two-run suffix. Finite grids approximate that two-run rule.
+At finite j its switch tests the exact completed-prefix ell/A_j;
+it ignores the current first window if desired but still records it.
+The exact finite-grid recursion gives the matching FULL coefficient
+(6), rather than only this local lower certificate.
+
+As a consistency consequence of Theorem A and (5), k_m(U)<=C m
+for all fixed integers m with the same C: fix m and then let j tend
+to infinity in (2). The strict sequence (25) is therefore at most
+linear. No claim about its sharper large-m behavior is needed here.
+
+8. Exact saturation of both arm budgets
+
+The converse in Theorem A continues to hold for equality budgets,
+since equality-feasible policies satisfy its inequalities. Its
+nonnegative lower bound holds because the independent optimizer
+in (10), activated at alpha_j/p_work(Q), saturates both budgets and
+is contained in every suffix class.
+
+For each fixed-m attaining branch of Section 6, its fixed prefix
+charge is >=rho M-O_m(1). By (9) its two arm costs H_0,H_1 are
+1+O(exp(-cM)). Label their smaller and larger costs H_lo,H_hi.
+Add a risk-neutral branch as follows. Run passively through M-1.
+On a completed-prefix log-odds event favoring arm lo by more than
+a fixed H_*>0, use one fixed nonzero final kick; otherwise remain
+passive. For large j, |X|<=C_X A fixes the final Bayes decision on
+that event under either last action. The branch's full-row Bayes
+risk is therefore EXACTLY R_j^pass, by conditioning on the prefix.
+Its actual costs are
+
+  F_h=P_h(event) p_work(q),
+
+because its only kicked momentum is fresh and the trigger does not
+use its first window. The passive prefix limit has positive normal
+tails, and the exact likelihood change of measure makes
+F_lo-F_hi bounded below by a positive constant. Take
+
+  u=(H_hi-H_lo)/(F_lo-F_hi)=O(exp(-cM)),
+  H'=H_hi+u F_hi=H_lo+u F_lo=1+O(exp(-cM)).
+
+Use the main active branch with probability alpha_j/H', the auxiliary
+branch with probability u alpha_j/H', and the passive branch for
+the remaining probability. For all large j their probabilities fit
+for every alpha_j<=1/2. Each arm cost is exactly alpha_j, and the
+gain changes by only O(alpha_j exp(-cM))=o(alpha_j w). This proves
+(5)-(7) also under exact saturation, and the nesting assertion used
+above. The correction is the physical risk-preserving correction
+of [200], Section 8.4, not a change to the event W>0.
+
+9. Verification, limitations, and reproducible numerical inequalities
+
+The existing replay.py was run successfully, then the following
+additional calculation was run inline with Python 3 and mpmath's
+interval arithmetic. It creates no files:
+
+  from mpmath import iv
+  iv.dps=50
+  L=1+iv.sqrt(2); eta=iv.exp(-L**2*iv.log(2)); B=iv.mpf('3.27')
+  a0=lambda t:iv.sqrt(iv.mpf('1.25')-iv.cos(t))
+  a1=lambda t:iv.sqrt(1+eta**2-2*eta*iv.cos(L*t))
+  S=lambda t:2*(a0(t)+a1(t))
+  Sp=lambda t:iv.sin(t)/a0(t)+2*eta*L*iv.sin(L*t)/a1(t)
+  second_upper=iv.cos(B)/iv.mpf('1.5')+2*eta*L**2/(1-eta)
+  assert second_upper<iv.mpf('-.45')
+  assert -iv.mpf('.0007')<Sp(B)<0
+  assert Sp(iv.pi)>0
+  assert 2*(a0(2*iv.pi/L)+1+eta)<S(B)
+  excess_upper=iv.mpf('.0007')**2/(2*iv.mpf('.45'))
+  assert excess_upper<iv.mpf('.00000055')
+  loss=(a0(B)+a1(B))*(2*iv.pi*iv.mpf('.0005'))**2
+  assert loss<iv.mpf('.000025')
+  margin=(iv.mpf('.00060')-2*iv.mpf('.00000055')
+          -iv.mpf('.0002')-3*iv.mpf('.000025'))
+  assert margin>iv.mpf('.00032')
+  lower=(iv.mpf('.14')/2*(2*iv.mpf('.0001'))
+         *iv.mpf('.00032')*iv.mpf('.001')**6)
+  assert lower>iv.mpf('4e-27')
+
+Observed enclosures, rounded outward here:
+  second_upper in (-0.452363479722804,-0.452363479722802);
+  S'(B) in (-0.000697971811152,-0.000697971811150);
+  excess_upper <0.000000544445;
+  margin=0.0003239;
+  lower=4.48e-27.
+
+No numerical Bellman solution or simulation is used to prove either
+theorem. The matching coefficients in (4)-(6) are exact integrals
+and finite-depth optimizations. The uniform estimate (2) uses exact
+martingale and conditional-work inequalities. For growing m, only
+(2) is asserted; the fixed-m local remainders in (5) have not been
+promoted to depth-uniform asymptotic expansions. Neither an optimal
+unrestricted subcritical coefficient nor a sharp large-m law for J_m
+is claimed. Those remain open after these comparisons.
+
+This is a complete analytic proof relative to the explicitly cited
+finite-row results, not a Lean/kernel verification. Only this proof
+and the separate worker-result.txt were written. No worktree, build,
+download, repository change, new worker, or external mutation was
+created. The persistent requested deliverables are retained here.

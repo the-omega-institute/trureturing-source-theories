@@ -1,0 +1,60 @@
+{
+  "theory_sha": "69a89706fff14ae184c2e42d11af1789b3400ea7",
+  "section": 26,
+  "source_id": "rotor-joint-rare-signed-work-feedback-continuation-i",
+  "manuscript_path": "docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK_CONTINUATION_I.md",
+  "append_sha256": "16ae69d0de35c890e39e6af5e757001a7e805043cc592ce6ed77e0d7c7ed9d60",
+  "formalization_target": "https://github.com/the-omega-institute/trureturing-requests/issues/1121",
+  "status": "Prepared source and minimal permanent evidence; publication and native ingestion not performed.",
+  "source_relationships": {
+    "author_source_pin_recorded_in_original": "54c867f2c750996f34b751b073f30c39212cb8a3",
+    "audit_source_pin_recorded_in_original": "ba770bc4521b82e020a0b5950444d17f916e9ef3",
+    "current_reads": "Only 69a89706fff14ae184c2e42d11af1789b3400ea7; both manuscript hashes and blob identities match the original audit.",
+    "row1_predecessor": "Reuse replay/rotor-design-chance-25/author/proof.txt at the pin; SHA256 e31b81ee4d4bf94877c8b8ceaf623dbf785283ed53ad3b774914da886a2679e1.",
+    "fixed_depth_input": "inputs/fixed-depth-proof.txt, Theorem B and Sections 5-8; essential and absent from the pinned repository.",
+    "two_boundary_input": "inputs/two-boundary-proof.txt; separate credited predecessor, absent from the pinned repository.",
+    "interval_input": "Reuse docs/develop/rotor-subcritical-leading-term-20261202/replay.py at the pin; SHA256 8924aa4e133f340e8d11a5db0a9f5ebec1e15b359d59b3d298a6ddcae40adaab."
+  },
+  "transport_adaptations": [
+    "Original programs and analytic proof/review preserved byte for byte.",
+    "Author execution sets PIN/THEORY and SOURCES in memory, maps frozen predecessor reads to exact bytes, changes moving-HEAD metadata read to requested-pin read, and labels it as a pin.",
+    "Independent mathematical routines moments_and_heat, interval_constants and physical_rotor run unchanged. Its old source-location check is replaced by the adapter single-pin blob/hash checks and bundled payload checks.",
+    "No old source revision or moving checkout content is used as mathematical input."
+  ],
+  "production": {
+    "context": "Runner-labelled consensus-rnd/sshx implementation preparation; no new sshx/Pro invocation.",
+    "division": "Supplied separate author and independent audit attempts; present worker edits source and replays checks.",
+    "combination": "Serial use of one supplied APPROVE; no claim of blind multi-model consensus or additional review vote."
+  },
+  "claim_scope": {
+    "new": [
+      "finite strictly increasing total ideal feedback mass J_infinity",
+      "L1 Gaussian scaled value-difference profile",
+      "budget-independent existential physical growing-depth diagonal",
+      "actual arm-wise signed-work attaining policies, inequality and exact equality variants",
+      "lower coefficient for any diverging allowable depth, including full feedback"
+    ],
+    "outstanding": [
+      "uniform O(alpha w_j) unrestricted upper",
+      "matching K_infinity unrestricted upper and limit",
+      "effective growth modulus",
+      "numerical J_infinity and convergence rate"
+    ],
+    "inherited_unrestricted_upper": "0 <= Delta_j(alpha) <= C_+ alpha A_j sqrt(1+j) for fixed U<T.",
+    "obstruction": "Raw uncentered full-depth recursion has strictly positive limiting error; > alpha/50 eventually at U=1/2 on an admissible seeded inequality-budget test."
+  },
+  "verification": "Small exact/interval replay, exit 0; ordinary analytic approval, not Lean/kernel or official acceptance.",
+  "payload_sha256": {
+    "audit/independent_check.py": "d6b3312419185fbf62e43a525f748d6bb3d17561360efd874574b2949376b9bf",
+    "audit/review.txt": "5ac0a48c2b8f52b2de8a6c0791f9b9ca06d8f73224526d0c48d94730093d89f6",
+    "author/proof.txt": "18db6a562c685eb36974d65e34199a16fe6e262f4e86b31d65c918289f590293",
+    "author/replay.py": "66d87a9147a0643dcb7f3af7683f275cc431adcadc0faa9ef987b77c3dc6fa7e",
+    "check_exact.py": "2b2043135cff52fd49a4ca9680c815ffb9834831f26eaf20f2ca39dd110fe2dc",
+    "evidence/execution.json": "eb79df3ddfa6a8f8d6d3ac3520850bd4f09680f9e5a7280782bd40cc0a6cd6f2",
+    "evidence/replay-output.txt": "3394aa4040d4a4112a5e7c88cb843b5293d350dc1aef0311a123a91757828e6c",
+    "evidence/source-and-capacity.json": "2da980da021671122b1d15010c16c4f826641605487c995bd0f84dddf5a73866",
+    "inputs/fixed-depth-proof.txt": "73519f15a6b727f9b4e4efadb094a1dc5adce39ebfd50cbac33f159471f1c52a",
+    "inputs/two-boundary-proof.txt": "f2cbc60f46d0f3e34017a719d0eaee4f7721aef2f64128e9c3950c60607ec83a",
+    "readme.txt": "964ba0547986d30d6a4f8f55591e31b28fc12093923fcc7ff217fc6472c17bf8"
+  }
+}

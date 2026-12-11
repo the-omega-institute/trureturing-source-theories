@@ -1,0 +1,176 @@
+**theorem 26.1 (Finite mass and its scaled profile).** For the original
+action family (26.3),
+
+$$
+0<J_1<J_2<\cdots<J_\infty<\infty,\qquad
+\sqrt n\,[V_n(\sqrt n\,z)-V_n^*(\sqrt n\,z)]
+\longrightarrow J_\infty\phi_d(z)\quad\hbox{in }L^1(\mathbb R,dz).
+\tag{26.4}
+$$
+
+Proof. Strict increase is the earlier fixed-depth hierarchy theorem;
+boundedness is the additional assertion proved here. The common laws are
+centered, symmetric and supported in $[-H,H]$, with $H<5.04$. The §9
+interval certificate and the exact Haar moments give, for finite constants
+$c_0>0,C_0$, throughout $[0,B]$,
+
+$$
+\begin{gathered}
+d-I(\theta)\ge c_0|\theta-\theta_*|^2,\qquad
+|m_4(\theta)-m_4(\theta_*)|\le C_0|\theta-\theta_*|,\\
+I=2(a^2+a_1^2),\quad m_4=6(a^4+a_1^4)+24a^2a_1^2,\quad
+\kappa_4=m_4(\theta_*)-3d^2=-6(a_*^4+a_{1,*}^4).
+\end{gathered}
+\tag{26.5}
+$$
+
+For example $c_0=1/2000,C_0=60$ work. On $[\pi,B]$, $I''<-1.57$;
+the maximizer lies in $(3.22648,3.22650)$. For $\theta\le\pi$ the
+global deficit exceeds $.00565660>B^2/2000$: use the certified gap on
+$[0,2\pi/L]$ and increase on $(2\pi/L,\pi)$. Direct differentiation
+bounds $|m_4'|<57.497<60$. These are uniform action estimates.
+
+Take the even probability density $h_0(s)=2/[\pi(1+s^2)^2]$, of variance
+one, and set $h_t=h_0*\phi_{dt}$ and
+$\psi_t(s)=\mathbb E|s+Y+\sqrt{dt}N|$, with independent $Y\sim h_0$,
+$N\sim N(0,1)$. Here $\phi_{dt}$ denotes the centered Gaussian density
+of variance $dt$. Then
+
+$$
+\psi_t''=2h_t,\qquad \partial_t\psi_t=(d/2)\psi_t'',\qquad
+\int_{\mathbb R}(\psi_t-|s|)\,ds=1+dt.
+\tag{26.6}
+$$
+
+Put $L_t=\log(t+2)$ and $\rho_t=\sqrt{L_t/t}$. For $t\ge2$ and
+$0\le k\le8$, the following *relative* estimate holds on the whole line:
+
+$$
+|h_t^{(k)}(s)|\le C_k\rho_t^k h_t(s).
+\tag{26.7}
+$$
+
+Indeed $1+s^2\le2[1+(s-z)^2](1+z^2)$ yields
+$h_0(s-z)\le4(1+z^2)^2h_0(s)$ and, by the reverse inequality integrated
+over $|z|\le1$, $h_t(s)\ge c t^{-1/2}h_0(s)$. Differentiate the
+Gaussian in the convolution and split at $|z|=R\sqrt{tL_t}$.
+Inside, its Hermite polynomial is bounded by $C_kL_t^{k/2}$. Outside,
+the ratio of the unscaled integral to $h_t(s)$ is bounded by
+
+$$
+Ct^{5/2}\int_{|v|>(R/\sqrt d)\sqrt{L_t}}
+(1+|v|)^{k+4}\phi_1(v)\,dv.
+$$
+
+A fixed sufficiently large $R$ makes this bounded for every $k\le8$.
+Multiplication by $(dt)^{-k/2}$ proves (26.7). Integrating the logarithmic
+derivative compares $h_t(s+u)$ with $h_t(s)$ for bounded $u$. The heat
+equation similarly compares $h_{t+v}$ and $h_t$ for bounded $v$ at large
+$t$. Thus all ensuing Taylor estimates are relative and uniform even in
+the far tails. The smoothing density has finite variance.
+
+For sufficiently large $t$ define the fourth-cumulant correction
+
+$$
+F_t=\psi_t+\frac{\kappa_4}{24}t\psi_t^{(4)}.
+\tag{26.8}
+$$
+
+Since $F_t''=2h_t+(\kappa_4/12)t h_t^{(4)}$ and
+$t\rho_t^4=L_t^2/t\to0$, we have $F_t''\ge h_t>0$. Its slopes at the
+two infinities are $\pm1$ and $F_t-|s|\to0$. Integration by parts shows
+that $F_t''/2$ is an even probability density of variance $1+dt$; the
+correction has zero mass and second moment. Consequently
+
+$$
+F_t\ge|s|,\quad \int(F_t-|s|)=1+dt,\quad
+|F_t^{(k)}|\le Ch_t\rho_t^{k-2}\quad(k=2,4,6).
+\tag{26.9}
+$$
+
+The polynomial tails justify those integrations. The heat equation gives
+$\partial_tF_t=(d/2)F_t''+(\kappa_4/24)\psi_t^{(4)}$,
+$\partial_{tt}F_t=(d^2/4)F_t^{(4)}+(\kappa_4d/24)\psi_t^{(6)}$, and
+$\partial_{ttt}F_t=O(h_t\rho_t^4)$. Time Taylor expansion therefore gives
+
+$$
+F_{t+1}=F_t+\frac d2F_t''+\frac{m_4(\theta_*)}{24}F_t^{(4)}
++O(h_tL_t^3/t^2).
+\tag{26.10}
+$$
+
+Here replacing $\psi_t^{(4)}$ by $F_t^{(4)}$ costs
+$O(h_t t\rho_t^6)$, and $(\kappa_4+3d^2)/24=m_4(\theta_*)/24$.
+This cancellation removes the nonsummable fourth-order relative error.
+For $Tg(s)=\max_\theta\mathbb Eg(s+D_\theta)$, spatial Taylor expansion
+through degree five, symmetry and bounded support give uniformly
+
+$$
+\mathbb EF_t(s+D_\theta)
+=F_t+\frac{I(\theta)}2F_t''+\frac{m_4(\theta)}{24}F_t^{(4)}
++O(h_t\rho_t^4).
+$$
+
+Writing $\delta=|\theta-\theta_*|$, its possible advantage over (26.10)
+is bounded, before the remainders, by
+
+$$
+-\frac{c_0}2\delta^2F_t''+\frac{C_0}{24}\delta|F_t^{(4)}|
+\le C\frac{(F_t^{(4)})^2}{F_t''}\le Ch_t\rho_t^4.
+$$
+
+Also $\partial_tF_t\ge c_1h_t>0$ for large $t$. Time comparability now
+absorbs the error into a summable increment: for a fixed finite $C_1$,
+
+$$
+TF_t\le F_{t+1+\epsilon(t)},\qquad
+\epsilon(t)=C_1\log(t+2)^3/t^2\le1.
+\tag{26.11}
+$$
+
+Choose $t_0$ large enough that this holds and $\epsilon$ decreases.
+Let $t_{n+1}=t_n+1+\epsilon(t_n)$. Then $t_n\ge t_0+n$ and
+$t_n-n\le t_0+\sum_{k\ge0}\epsilon(t_0+k)=:C_2<\infty$.
+Since $|s|+2V_n=T^n|s|$, monotonicity and (26.9) imply
+
+$$
+|s|+2V_n(s)\le F_{t_n}(s),\qquad
+J_n\le[1+d(t_n-n)]/2\le(1+dC_2)/2.
+\tag{26.12}
+$$
+
+Together with the previously proved strict hierarchy this gives finite
+$J_\infty$. Strictness can also be seen from support endpoints: if
+$S_*=2(a_*+a_{1,*})$ and $S_{\max}=\max_\theta2(a+a_1)$, the cap has
+$S_B>S_*$. On $S_*+(n-1)S_{\max}<|s|<S_B+(n-1)S_{\max}$ it gives
+strict advantage over the fixed $\theta_*$ continuation; for $n=1$ the
+same assertion uses $r_B>r_*$. Hence every mass increment is positive.
+
+For the profile, let $P_*g(s)=\mathbb Eg(s+D_{\theta_*})$ and
+$e_k=V_k-r_{\theta_*}-P_*V_{k-1}\ge0$. These functions are continuous,
+integrable and compactly supported. Translation invariance gives exactly
+
+$$
+\int e_k=J_k-J_{k-1},\quad J_0=0,\qquad
+V_n-V_n^*=\sum_{k=1}^nP_*^{n-k}e_k,\qquad
+\sum_{k\ge1}\|e_k\|_1=J_\infty.
+\tag{26.13}
+$$
+
+The fixed increment has an absolutely continuous nonlattice law with
+characteristic function $\chi(t)=J_0^{\mathrm{Bes}}(2a_*t)
+J_0^{\mathrm{Bes}}(2a_{1,*}t)=O((1+|t|)^{-1})$. Splitting each cosine
+integral near its stationary points proves this decay. Near zero,
+$\chi(t)=1-dt^2/2+O(t^4)$, and $|\chi(t)|<1$ off zero. Fourier inversion
+for sufficiently many convolutions proves the density CLT: in the scaled
+Fourier integral use an integrable Gaussian bound near zero, an
+$O(\sqrt n\,\rho^n)$ compact-annulus bound, and an
+$O(\sqrt n\,R(C/R)^n/(n-1))$ bound beyond a fixed large $R>C$.
+Thus scaled densities converge uniformly; tightness upgrades this to
+$L^1$. Translation continuity then yields, for each fixed $k$,
+$\sqrt n(P_*^{n-k}e_k)(\sqrt n\,z)\to(\int e_k)\phi_d(z)$ in $L^1$.
+The scaled tail $k>K$ has norm at most $J_\infty-J_K$; the omitted
+Gaussian mass has the same bound. First let $n\to\infty$, then
+$K\to\infty$, proving (26.4), including convergence of total mass.
+This is a profile of the value difference, not a controlled-trajectory CLT.
+

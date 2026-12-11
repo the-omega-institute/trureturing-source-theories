@@ -1,0 +1,36 @@
+SOURCE 69a89706fff14ae184c2e42d11af1789b3400ea7:docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK.md f4832e1022606136276e7b620221dbb28c0fd690 7a50409297df96e9097609f2e858666c8291cec61c14ff5a5366e50920619a91
+SOURCE 69a89706fff14ae184c2e42d11af1789b3400ea7:docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK_CONTINUATION_I.md fdbcc9a86a3378103e2ba237979774684061d0b9 7c6c3e068703fb9b66ece8dde0c36915d45796835de3f06af7d2fb39737741cf
+PASS unchanged author, audit and essential predecessor hashes
+PASS pin preserves the manuscript blob identities recorded in the audit
+PASS literal #1226 row-1 proof identity; distinct from fixed-depth proof
+AUTHOR REPLAY (declared frozen-source transport adapter)
+PASS: exact Theory pin and all five source hashes
+Replay mathematical source pin: 69a89706fff14ae184c2e42d11af1789b3400ea7; Theory inputs read by exact pin
+PASS: exact second/fourth/sixth moments and fourth cumulant
+PASS: heat/expectation cancellation through fourth order
+PASS: residuals have only H6, H8, t H8, t H10 orders
+PASS: exact integrable time-error envelope identity
+Maximum phase in (3.22648, 3.22650)
+Threshold in (0.9679, 0.9680), chosen row time 0.5
+Cap support exceeds maximum-rate support by (0.00060, 0.00061)
+Two-action leading coefficient exceeds 5e-15
+PASS: inherited interval common-action maximum/support certificate
+PASS: limiting raw full-depth recursion error is >1/50 per active row
+All replay checks passed; analytic bounds remain proved in proof.txt.
+INDEPENDENT REPLAY (single-pin source verification above)
+PASS exact Haar moments, cumulant, heat derivatives and residual coefficients
+PASS completed-square factor 6250 and summable-envelope antiderivative
+PASS global c0=1/2000, C0=60, support H<5.04
+pi deficit lower: [0.0056566013407446575702045263474474099082155304816280977974736340796, 0.0056566013407446575702045263474474099082155304816280977974737185522]
+m4 derivative upper: [57.496483183893232449995521343821034116099407199702925266623092828, 57.496483183893232449995521343821034116099407199702925266623137634]
+d: [6.4888723677070384739087900772376084601982015548562343834099478606, 6.4888791513132324429419558837898324361829872621715487519691397867] T: [0.96791165126407095879534983102925134684646941460720352016632987652, 0.96791429934311774211498710354423496057852586539372504289091399017]
+PASS raw full-depth limiting error >81/4000>1/50 at U=1/2
+PHYSICAL row 1 actual retained frequencies (1, 2) (-2, -5) min(Sigma)/K [8.340913106261938480721759958199321177998312611521254031892099987, 8.340913106261938480721759958199321177998312611521254031892112433]
+PHYSICAL row 2 actual retained frequencies (2, 5) (-5, -12) min(Sigma)/K [16.681826212523876961443519916398642355996625223042508063784199974, 16.681826212523876961443519916398642355996625223042508063784224866]
+PHYSICAL row 11 actual retained frequencies (5741, 13860) (-13860, -33461) min(Sigma)/K [91.750044168881323287939359540192532957981438726733794350813103591, 91.75004416888132328793935954019253295798143872673379435081323303]
+PHYSICAL row 17 actual retained frequencies (1136689, 2744210) (-2744210, -6625109) min(Sigma)/K [141.79552280645295417226991928938846002597131439586131854216568111, 141.79552280645295417226991928938846002597131439586131854216590016]
+PASS original physical covariance/phase mapping and two-arm exact mixture algebra
+Work-law continuum bounds and full-policy quantifiers are proved in review.txt.
+ALL_PINNED_ROTOR_GROWING_DEPTH_CHECKS_PASSED
+Analytic estimates and policy quantifiers are proved in the preserved proof and review.
+No Lean, policy enumeration, numerical J_infinity or unrestricted upper is certified.

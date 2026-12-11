@@ -1,0 +1,119 @@
+Allowing feedback at the **penultimate kick** strictly improves on optimal last-kick feedback in the same subcritical Pell rotor experiment. The improvement has a sharp leading coefficient for these two policy classes. It holds under both original signed-work chance constraints, with all observation windows retained.
+
+The stopped rotor record supplies wrapped positions and their Fourier statistics. If it also selects a finite family of linear Weyl probes of a specified connection, those probes can agree exactly while the full holonomy differs. On the masked \(\mathrm{SU}(2)\) connection below, one ordered Wilson trace is a minimum supplement.
+
+## Penultimate-boundary separation
+
+Use the exact Pell tie and physical parameters of Theory #226, §9. In particular, \(L=1+\sqrt2\), \(g=4\pi^2\), \(\mu=2\sqrt2\), \(A_j=e^{-g\mu j/2}\), and \(w_j=A_j^2\). The kick bound is \(|x|\le\sqrt b\), with \(b=B^2/(L\log 2)\) and \(B=3.27\). Its phase is \(\theta=\sqrt{L\log 2}\,|x|\). Take \(M_j=\lfloor(1/2)/w_j\rfloor\), so \(U=\lim M_j w_j=1/2\). The proof also works for any fixed \(0<U<T\) in the same design, where \(T\in(0.9679,0.9680)\) is the subcritical threshold from §9. The two budgets are fixed before randomization and satisfy
+\[
+\mathbb P_h\!\left(\sum_{i=1}^{M_j}(x_i^2+2x_iZ_i)>0\right)
+\le \alpha_j,\qquad h=0,1,\qquad 0<\alpha_j\le \tfrac12 .
+\]
+The chance event uses the mechanical energy change before the reset in either arm. Each run supplies both wrapped windows, including when its kick is zero. These are the physical experiment and constraints of Theory #165, §1, with the finite-row estimates of Theory #200, §8. [Theory #165](https://github.com/the-omega-institute/trureturing-source-theories/blob/dc61a2ac7b6d79a7e3f4f996fc6a88294216475c/docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK.md) · [Theory #200](https://github.com/the-omega-institute/trureturing-source-theories/blob/281aeaea497f89110f21e6481b0a0f3a51e4c6a9/docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK.md) · [Theory #226](https://github.com/the-omega-institute/trureturing-source-theories/blob/0baa76c5bd2abb54cd20c840ec4c9d469b94b435/docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK.md#9-sharp-last-boundary-separation-at-a-fixed-subcritical-horizon)
+
+Write \(R_j^{\rm last}\) for the optimum when the seed schedules the first \(M_j-1\) kicks and the controller chooses the last kick after seeing its first window. Write \(R_j^{\rm two}\) for the optimum when the seed schedules the first \(M_j-2\) kicks and the controller chooses both remaining kicks at their actual boundaries. The controller can use the entire available history. Both optima include arbitrary revealed initial randomization and independently optimize their prefixes.
+
+Set \(\eta=2^{-L^2}\). For independent Haar \(u,v\) on \(\mathbb R/\mathbb Z\), define
+\[
+\begin{aligned}
+a_0(\theta)&=\sqrt{5/4-\cos\theta},
+&
+a_1(\theta)&=\sqrt{1+\eta^2-2\eta\cos(L\theta)},\\
+D_\theta&=2a_0(\theta)\cos(2\pi u)+2a_1(\theta)\cos(2\pi v),
+&
+r_\theta(s)&=\mathbb E(D_\theta-|s|)_+ .
+\end{aligned}
+\]
+Let \(I(\theta)=\mathbb E D_\theta^2\), let \(\theta_*\) be its unique maximizer on \([0,B]\), and put \(d=I(\theta_*)\) and \(f(S)=e^{-S/8}/\sqrt{2\pi S}\). Define
+\[
+\begin{aligned}
+V(s)&=\max_\theta r_\theta(s),\\
+C_\theta(s)&=r_\theta(s)+\mathbb E V(s+D_\theta),\\
+V_2(s)&=\max_\theta C_\theta(s),
+\end{aligned}
+\]
+where both maxima range over \([0,B]\). Then, uniformly over all the stated budget sequences,
+\[
+\boxed{\displaystyle
+R_j^{\rm last}-R_j^{\rm two}
+=\alpha_j w_j\,[\Delta+o(1)],
+\qquad
+\Delta=\frac{f(dU)}2\int_{\mathbb R}
+          [V_2(s)-C_{\theta_*}(s)]\,ds>0 .}
+\tag{1}
+\]
+The result also holds when both chance budgets are required to saturate exactly. A choice between just \(\theta_*\) and \(B\) at the penultimate kick already gives a strictly positive coefficient against the optimal last-only class.
+
+### Exact boundary risk and its local limit
+
+Abbreviate \(A=A_j\), \(w=w_j\), \(M=M_j\). Let \(\ell\) be the exact log likelihood before a fresh run, with conditional probability \(p=e^\ell/(1+e^\ell)\) of arm 1. The current first window \(t\) is fresh and has a common marginal in both arms. Write \(p_h^x(y\mid t)\) for the exact wrapped conditional density of the second window under kick \(x\). The gain from reading this window is
+\[
+D_j(\ell,t,x)=\min(1-p,p)
+-\int \min\{(1-p)p_0^x(y\mid t),p\,p_1^x(y\mid t)\}\,dy .
+\]
+In particular, \(D_j(\ell,t,0)\) includes the passive second window. The next posterior is obtained by adding \(X=\log(p_1^x(Y\mid t)/p_0^x(Y\mid t))\) to \(\ell\).
+
+The two-mode Fourier estimate and conditional Haar limit in the leading-term proof, §4, give \(|X|\le C_0 A\) and
+\[
+D_j(As,t,x)=\tfrac A2 r_\theta(s)+o(A).
+\tag{2}
+\]
+The convergence is uniform in \(t,x\) and bounded \(s\). The same Fourier estimate gives \(X/A\Rightarrow D_\theta\) under the current posterior predictive law, uniformly for compact families of continuous tests, \(t,x\) and bounded \(s\). Indeed, \(X/A\) differs uniformly by \(o(1)\) from the two leading real character pairs, and both wrapped densities are \(1+O(A)\). Integrating in \(y\) at fixed \(t\) gives the two independent Haar phases in the limit. Every fixed nonzero combination of the two second frequencies is eventually nonzero, so the convergence on trigonometric polynomials is uniform in phase translations, and uniform approximation gives the continuous tests. [Leading-term proof, §§3–5](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/rotor-subcritical-leading-term-20261202/proof.txt)
+
+With one kick left, taking the conditional supremum in (2) gives optimal gain \(A V(s)/2+o(A)\), also after averaging over the first window. With two kicks left, the exact gain from choosing \(x\) at the first of those boundaries and then optimizing the final kick is \(D_j(\ell,t,x)\) plus the conditional expectation of the last gain at \(\ell+X\). This follows by conditioning the terminal Bayes error on the penultimate second window. Thus the gain is \(A C_\theta(s)/2+o(A)\), uniformly, and optimizing the penultimate kick gives \(A V_2(s)/2+o(A)\). All the gain functions vanish outside a common bounded band in \(s\). In the exact experiment the sign of the posterior is already fixed for \(|\ell|>2C_0A\) with two runs left. The gains are attained to arbitrary precision by measurable choices from a countable dense menu containing zero, since the observation kernels and the conditional Bayes objectives are continuous in the kick. The calculation uses the exact likelihood and two exact observation kernels at every finite \(j\).
+
+For a deterministic prefix of \(n=M-2\) or \(M-1\) runs, let \(S_j=w\sum_{i\le n}F_j(x_i^2)\), where \(F_j\) is the finite-row rate from Theory #200. It converges uniformly as a function of the phase to \(I\). The local limit from the leading-term proof, §5, gives, for the equal-mixture prefix law,
+\[
+A^{-1}\mathbb E k(\ell/A)
+=f(S_j)\int_{\mathbb R}k(s)\,ds+o(1)
+\tag{3}
+\]
+for continuous compactly supported \(k\), uniformly in the deterministic prefix. The same proof works with \(M-2\) factors. Its small-frequency bound uses \(nw\to U\), and its compact-band error away from zero is \(O(A^{-1}\rho^n)\) with \(\rho<1\). The uniform \(O(A)\) mass bound on bounded bands in \(\ell/A\) controls the integrated \(o(A)\) error in (2) and in the two-run recursion. The weak limit for the prefix log likelihood is \(N(-S/2,S)\) under arm 0 along \(S_j\to S\). Consequently the deterministic prefix risk, with any fixed finite number of remaining kicks, tends to \(R(S)=\Phi(-\sqrt S/2)\). [Theory #200, §8.1](https://github.com/the-omega-institute/trureturing-source-theories/blob/281aeaea497f89110f21e6481b0a0f3a51e4c6a9/docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK.md#81-conditional-moments-and-the-continuation-estimate) · [Leading-term proof, §5](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/rotor-subcritical-leading-term-20261202/proof.txt)
+
+### Optimization under both actual work constraints
+
+For \(m=1,2\), compare a branch with its own deterministic \(M-m\) prefix followed by \(m\) fixed kicks of phase \(\theta_*\). Let \(G_*\) be the gain of that reference schedule over the exact passive row. Set
+\[
+J_1=\int_{\mathbb R}V(s)\,ds-\frac d2,\qquad
+J_2=\int_{\mathbb R}V_2(s)\,ds-d .
+\]
+The conditional recursion and (3) show that the optimal gain above the reference is \(w f(S_j)J_m/2+o(w)\). To check the reference terms, symmetry gives \(\int r_\theta=\mathbb E D_\theta^2/2\), and Lebesgue integration is invariant under each shift by \(D_\theta\). Hence the integrated gain of a fixed two-kick suffix is the sum of its integrated single-kick gains. This also holds for the scheduled suffix of a maximizing independent policy when its phases converge to \(\theta_*\).
+
+For each branch, write \(G\) for its gain and \(H=(H_0+H_1)/2\) for the average of its two actual positive-work probabilities. The conditional work estimate in Theory #200, §8.2, applies to the entire adapted row. On a fixed transcript and seed, the latent momentum law relative to independent standard normals is a product of mean-one density factors of the form \(1+O(A)\). Its second and reciprocal moments are bounded by \((1+Cw)^M\). In that reference law, the work of the fixed transcript actions has distribution \(N(Q,4Q)\) for \(Q=\sum_i x_i^2>0\). Cauchy–Schwarz therefore gives an actual conditional positive-work probability at least \(c_0>0\) on \(Q>0\), and an actual conditional nonpositive-work probability at most \(C e^{-Q/16}\). At \(Q=0\) work is exactly zero. The product tilt uses the observed windows, so it includes their dependence on the latent work and on the selected actions. [Theory #200, §8.2](https://github.com/the-omega-institute/trureturing-source-theories/blob/281aeaea497f89110f21e6481b0a0f3a51e4c6a9/docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK.md#82-erasing-early-kicks-with-an-arm-wise-probability-factor) · [Subcritical feedback proof](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/rotor-subcritical-feedback-20261202/proof.txt)
+
+Let \(Q_p\) be the deterministic prefix charge. When \(Q_p\ge\varepsilon M\), both \(H_h=1+O(e^{-\varepsilon M/16})\) for every suffix rule. The exact independent optimum is \(R_j^{\rm pass}-\alpha_j\gamma_j\), where \(\gamma_j\) is the maximum deterministic gain divided by the actual work chance \(\Phi(\sqrt Q/2)\) over deterministic schedules of positive charge. Theory #226 gives \(\gamma_j\to R(I(0)U)-R(dU)>0\). In particular \(G_*\le\gamma_j\). We have
+\[
+G/H\le G_*+\tfrac12 w f(S_j)J_m+o(w)
+\]
+uniformly on these branches. A sequence competing for the best ratio must have \(S_j\to dU\). Otherwise \(S_j\le dU+o(1)\) and the strict decrease of \(R(S)\) would keep its reference gain a fixed distance below the limit of \(\gamma_j\). This bounds the large-charge ratios by \(\gamma_j+w[f(dU)J_m/2+o(1)]\). [Theory #226, §9.2](https://github.com/the-omega-institute/trureturing-source-theories/blob/0baa76c5bd2abb54cd20c840ec4c9d469b94b435/docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK.md#92-both-budgets-and-attainment-of-the-leading-coefficient)
+
+When \(0<Q_p<\varepsilon M\), the exact conditional entropy bound of Theory #200, §8.1, and the chain rule bound the gain by \(C\sqrt{w(Q_p+mb)}\). Since \(H\ge c_0\), a sufficiently small fixed \(\varepsilon\) excludes these branches from near-optimal ratios. At \(Q_p=0\), couple the branch to the passive experiment through its first nonzero request. In either arm the trigger has the same probability under these coupled histories. After the trigger there are at most \(m\) windows with a changed conditional kernel, each within \(CA\) in total variation of its passive kernel. Thus \(G\le CA\,\mathbb P_{\rm mix}(Q>0)\), while \(H\ge c_0\mathbb P_{\rm mix}(Q>0)\). Zero-hazard branches have zero gain. Integrating the ratio bound over the revealed seed uses \(\mathbb E H\le\alpha_j\), a consequence of the two separate budget constraints.
+
+For attainment, take a maximizing independent schedule. Its charge is of order \(M\), its prefix has \(S_j\to dU\), and all its phases converge uniformly to \(\theta_*\), as proved in Theory #226, §9.2. Replace its last \(m\) actions by the adapted recursion. Equations (2)–(3) give an active gain over that schedule of \(w[f(dU)J_m/2+o(1)]\). Activate this branch with probability \(\alpha_j\) and run the passive row otherwise. Both chance bounds hold separately at each \(j\). The starting deterministic schedule has gain \(\gamma_j+O(e^{-c_1M})\), since its work chance is exponentially close to one. This matches the upper bound, uniformly even for arbitrarily small positive \(\alpha_j\). The argument keeps the deterministic run cap, the passive observations, and the work of every executed kick.
+
+Exact saturation uses the risk-preserving budget correction of Theory #200, §8.4. Let \(H_{\rm lo}\le H_{\rm hi}\) be the adapted branch's arm costs. An auxiliary branch is entirely passive until the last boundary, where it uses a fixed nonzero kick only if the passive prefix log odds favor arm \({\rm lo}\) by more than a fixed positive constant. The bounded final likelihood increment makes that kick risk-preserving on the selection event. Its costs \(F_{\rm lo},F_{\rm hi}\) have \(F_{\rm lo}-F_{\rm hi}\) bounded below by a positive constant for large \(j\). The likelihood ratio gives the strict relative gap, the passive prefix limit gives positive event probabilities, and the fresh last momentum gives the same work multiplier in both arms. Add \(u=(H_{\rm hi}-H_{\rm lo})/(F_{\rm lo}-F_{\rm hi})\) parts of the auxiliary branch per part of the adapted branch. Their common cost is \(H'=H_{\rm hi}+uF_{\rm hi}=1+O(e^{-c_2M})\). Assign them probabilities \(\alpha_j/H'\) and \(u\alpha_j/H'\), with the rest passive. Both probabilities fit for large \(j\), and each arm pays exactly \(\alpha_j\). This changes the leading risk by \(o(\alpha_j w)\). [Theory #200, §8.4](https://github.com/the-omega-institute/trureturing-source-theories/blob/281aeaea497f89110f21e6481b0a0f3a51e4c6a9/docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK.md#84-decision-preserving-suffix-deletion-and-exact-saturation)
+
+Finally, \(\int C_{\theta_*}=d/2+\int V\), so \(J_2-J_1=\int(V_2-C_{\theta_*})\). To prove strict positivity, let \(S_\theta=2(a_0(\theta)+a_1(\theta))\) and \(S_{\max}=\max_\theta S_\theta\). The supplied interval replay certifies \(S_B-S_{\theta_*}\in(0.00060,0.00061)\). For
+\[
+S_{\theta_*}+S_{\max}<s<S_B+S_{\max},
+\]
+one has \(C_{\theta_*}(s)=0\). The cap has positive probability of an increment near \(-S_B\), making \(|s+D_B|<S_{\max}\). There \(V(s+D_B)>0\), because a phase attaining \(S_{\max}\) has positive Haar mass above every strictly smaller absolute threshold. Hence \(C_B(s)>0\) on this interval. The same proof gives a strictly positive integral with \(V_2\) replaced by \(\max(C_B,C_{\theta_*})\). This proves (1) and the stated two-action separation. The new comparison is with the fully optimized last-boundary class. It strengthens the lower bound for unrestricted feedback, whose leading asymptotic remains open. [Interval replay](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/rotor-subcritical-leading-term-20261202/replay.py)
+
+## What a stopped Weyl measurement identifies
+
+The physical rotor source specifies scalar wrapped position measurements and a scalar likelihood. Its stopping law contains no map from those quantities to a framed matrix connection or its parallel transport. Thus identifying the rotor's Fourier statistics with connection Weyl probes requires an additional measurement specification. The following conclusion applies when the stopped record selects from a specified finite family of framed linear Weyl probes, with finitely many possible cuts on the connection. The family may include every possible stopping index in a given finite row. [Physical observation model, Theory #165, Definition 1.1](https://github.com/the-omega-institute/trureturing-source-theories/blob/dc61a2ac7b6d79a7e3f4f996fc6a88294216475c/docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK.md#1-hamiltonian-gibbs-reset-and-noisy-position-records)
+
+Apply Theory #139, Theorem 1, to the union of these probes and cuts on its doubled-triangle connection. This gives two smooth flat realizations on the same physical edges. All specified linear readings vanish in both realizations, and the homogeneous Magnus terms through any prescribed finite degree can be made to vanish on the cut-delimited paths. Their three marked transports, in unit quaternions and in a common tree gauge, are
+\[
+U_1=c+si,\qquad U_2=c+sj,\qquad U_{3,\pm}=c\pm sk,
+\qquad c=\cos a,\quad s=\sin a,\quad 0<a<\pi/4.
+\]
+Every word involving at most two marks has the same Wilson character in both realizations. For pairs involving the third mark, a half-turn about the other mark's axis conjugates the two pairs. Equality of the finite family of probes is pointwise. Therefore selecting probes or cutting off acquisition by a common adapted rule preserves equality of the stopped readings under a coupling of the same selector record and seed. This also holds if the rule uses the common pair characters and the matched Magnus coefficients. The two realizations can be fixed before the selector seed is drawn. [Theory #139, Theorems 1–2](https://github.com/the-omega-institute/trureturing-source-theories/blob/79e82371b17b537f80e01dadbb00ad4ed8a094fe/docs/develop/theory/FINITE_SU2_WILSON_AMBIGUITY_AND_HEAT.md)
+
+For the **full** ordered product, \(ij=k\) and \(k^2=-1\) give
+\[
+\tfrac12\operatorname{tr}(U_1U_2U_{3,\pm})=c^3\mp s^3 .
+\]
+One scalar Wilson measurement of this same three-mark loop distinguishes the realizations, with gap \(2s^3\). Zero extra measurements cannot distinguish them. With the single-mark and pair-product characters supplied, this scalar also determines the entire masked gauge class in this fiber. Writing the marked quaternions as \((a_\ell,v_\ell)\), the singles determine \(a_\ell\) and the pair products determine \(v_\ell\cdot v_m\). The resulting rank-three Gram matrix fixes the vector triple up to an orthogonal transformation. Simultaneous quaternion conjugation realizes proper rotations, leaving exactly two orientations, and the triple character determines the orientation through the signed determinant term. The reference loop is fixed by the face relation. This is an application of the existing two-orientation result to a finite family indexed by possible stopping boundaries. It gives a minimum for the masked connection, whose exterior extensions can have additional degrees of freedom. [Theory #139, Theorem 2 and Corollary 5](https://github.com/the-omega-institute/trureturing-source-theories/blob/79e82371b17b537f80e01dadbb00ad4ed8a094fe/docs/develop/theory/FINITE_SU2_WILSON_AMBIGUITY_AND_HEAT.md#theorem-2-exact-two-window-wilson-data-and-signed-three-window-separation)
+
+If the supplied Weyl data are instead the **complete coefficient table of the ordered transport itself** in a fixed \(N\)-dimensional frame, they determine its matrix. At the requested repository pin, `displacement_trace_orthogonal` gives the trace pairing \(N\delta_{ac}\delta_{bd}\) for the \(N^2\) Weyl displacement matrices. They are consequently a basis of \(M_N(\mathbb C)\), so the full table reconstructs the transport by basis expansion. This condition distinguishes an acquisition of the product from finite linear probes of the generator along its path. The rotor proof uses its original acquisition and work budget throughout. [Pinned Weyl trace pairing](https://github.com/the-omega-institute/trureturing/blob/53063ab23f55f7fbfd8237bc3742aa01d4723fa8/D5/S3/Quantum/Algebra/WeylDisplacementTrace.lean#L167)

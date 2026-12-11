@@ -1,0 +1,46 @@
+{
+  "status": "ready_for_existing_heat_publishing_owner",
+  "source_pin": "69a89706fff14ae184c2e42d11af1789b3400ea7",
+  "title": "Theory §26: finite rotor feedback mass and physical growing depth",
+  "summary": "Append finite J_infinity, its L1 Gaussian profile, and a budget-uniform growing-depth physical coefficient. Retain both real signed-work chances and the outstanding unrestricted upper.",
+  "target": {
+    "repository": "the-omega-institute/trureturing-source-theories",
+    "path": "docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK_CONTINUATION_I.md",
+    "source_id": "rotor-joint-rare-signed-work-feedback-continuation-i",
+    "section": 26,
+    "new_continuation": false
+  },
+  "capacity": {
+    "limit": 5000,
+    "before": 4560,
+    "append": 422,
+    "after": 4982,
+    "remaining": 18
+  },
+  "install": {
+    "append_file": "publication-append.md",
+    "operation": "Append exactly after the preserved final anchor; keep every original byte.",
+    "evidence_directory": "replay/rotor-growing-depth-26",
+    "evidence_destination": "replay/rotor-growing-depth-26"
+  },
+  "validation": {
+    "replay_exit_code": 0,
+    "execution_receipt": "replay/rotor-growing-depth-26/evidence/execution.json",
+    "source_and_capacity_receipt": "replay/rotor-growing-depth-26/evidence/source-and-capacity.json",
+    "append_sha256": "16ae69d0de35c890e39e6af5e757001a7e805043cc592ce6ed77e0d7c7ed9d60",
+    "native_ingestion": "Not run in read-only preparation.",
+    "formalizable_claim_labels": "Exact lowercase theorem/proposition per pinned DigestionContentDisposition; native ingestion pending."
+  },
+  "publishing_owner_next_steps": [
+    "Use the existing heat writer publishing slot. Recheck the rotor target tail and exact volume capacity against the actual publishing base. If rotor content intervened, assign the next section and update all 26.* tags and matching packet references together; open a linked continuation only if the 5000-line limit then requires it.",
+    "Install the evidence packet, append the prepared manuscript bytes, and run python3 -B replay/rotor-growing-depth-26/check_exact.py in the publishing repository.",
+    "Run make ingest SOURCE=rotor-joint-rare-signed-work-feedback-continuation-i; require exit 0 and coarse_fallbacks=0. Inspect new formalizable claims with source-scoped search-atoms/show-atom. Preserve existing atom bytes and do not invent IDs or settlement/coverage.",
+    "Use normal required checks and publication flow. Associate formalization follow-up with Requests #1121; keep the unrestricted upper outstanding."
+  ],
+  "requests_1121": {
+    "url": "https://github.com/the-omega-institute/trureturing-requests/issues/1121",
+    "proposed_addendum": "Formalize Continuation I Theorems 26.1-26.2 and Proposition 26.3: finite ideal mass and L1 Gaussian profile, existential budget-independent growing-depth diagonal with actual separate arm work probabilities (including exact saturation), and the raw full-depth obstruction. Source atoms/revision are to be filled from actual post-ingestion publication. This does not claim an unrestricted alpha*w_j upper or a matching K_infinity converse.",
+    "posted": false
+  },
+  "cleanup": "No worktree, build, download, background job or disposable tree created. Only requested permanent source/evidence and runner result/sentinel are retained."
+}
