@@ -1,0 +1,65 @@
+Exact Q6.1 quotient when an axis below its angle mixes with an always-reset axis
+
+In the same literal primitive eleven-edge game, take 0<r_X<theta_X<1
+with theta_X irrational and theta_X, r_X in K=Q(sqrt(2)). On Y take
+theta_Y in (0,1) and r_Y>=1+theta_Y, both in K. Then the value is exactly
+computable in K with closed-threshold comparison and every original
+finite horizon has a finite weighted quotient. The condition includes
+the high seam r_Y=1+theta_Y, retains all actual edges, and is distinct
+from the above-angle quadrant.
+
+By the pair maps in proof.txt, both Y pairs reset the normalized
+post-return row to C_Y. L resets to zero and the charged preparations
+are removable at the same horizon. It suffices to prove that arbitrary
+words on a single positive below-angle toll axis starting from any one
+of finitely many square seeds have only finitely many normalized phases.
+The seeds include the literal finite first returns for prescribed starts.
+The statement below allows an arbitrary real square seed.
+
+Fix theta and r on that low axis, q=1-theta and d=theta-r>0, and use
+the actual maps of §203.1 with local active and parked coordinates x,y.
+The plus map has x'=min(x+theta,1,y+d) and y'=y. The minus map sets
+u=min(x,y-r), c=(q-u)_+, x'=(u-q)_+, y'=min(1,y+c).
+Each requested uncut step has x<=y-r and the appropriate plus/minus
+threshold x<=q or x>=q. On an uncut step y is fixed and x advances by
+theta on the circle, with the two literal endpoints kept separate.
+A uniform finite bound H on consecutive uncut steps follows from the
+irrational rotation hitting the open forbidden interval (1-r,1)
+from every real starting phase. Indeed, a finite subcover of its
+backward translates gives such an H. The original closed guards are
+contained in [0,1-r], so the argument includes every physical tie.
+
+At a strict plus cut, the new active coordinate is 1 or y+d with
+unchanged parked coordinate. At a strict minus with u>=q, one must
+have x>y-r, and the active output is y+d-1 with unchanged parked
+coordinate. At a minus with u<q, the active output is zero, with the
+parked coordinate possibly increasing. Thus immediately after any cut
+the active output, in terms of the NEW parked coordinate, belongs to
+the four forms 0,1,y+d,y+d-1. Between cuts it undergoes only a sum of
+at most H uncut translations. Include the initial active values and
+all their translates as constant forms. Hence at every step x is c
+or y+c for a constant c in one finite effective set, even if y itself
+is varying. This is an identity of reachable values, not an interval
+overapproximation for the active coordinate.
+
+The parked coordinate is nondecreasing on the single-axis run. Its only
+change is on a minus with u<q. If u=y-r, the update resets y to q+r.
+If u=x=c, it replaces y by min(1,y+(q-c)) with q-c>0.
+If u=x=y+c, it resets y to min(1,q-c). These statements agree at ties.
+Consequently y can only stay fixed, reset to a value in a finite set,
+or increase by a member of a fixed finite set of strictly positive
+increments. For positive increments their minimum bounds their number
+before each reset, since y is confined to [0,1]. If there are no positive
+increments only unchanged values and the finite resets occur. This
+proves a finite reachable set for y, hence for the whole pair row, from
+all the stated seeds.
+
+For effective field inputs one may simply run exact forward reachability
+on the literal duration-one edges. Termination follows from the argument,
+without computing a quantitative rotation hitting-time bound. There are
+finitely many intermediate B rows, and an unmatched final edge keeps its
+actual physical minimum. Include R from an initial B, the finitely many
+singular initial transitions, and L. The maximum cycle mean gives the
+exact value and an attaining legal whole Alice word up to bounded
+transients. No online restriction is placed on the responding Bob walk.
+Q6.1's general primitive-graph problem remains open.

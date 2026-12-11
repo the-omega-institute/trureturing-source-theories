@@ -1,0 +1,59 @@
+**Theorem 208.4 (Strict positive strip, four/six-edge physical rate and state lower bound).** Put $t=\theta_X$, $q=1-t$ and $d=t-r_X$. Suppose
+
+$$
+0<r_X<t<1,\quad 0<a=r_Y-\theta_Y<d,\quad
+e=d-a\in(0,q),\quad0<\theta_Y<1,\quad\theta_Y\ge e,\quad e/q\notin\mathbb Q.
+\tag{208.11}
+$$
+
+The actual core rows reachable from free-start zero have closure containing
+
+$$
+L_a(z)=(0,z,z-a),\qquad t\le z\le1.
+\tag{208.12}
+$$
+
+No finite deterministic additive weighted automaton preserves every core word score. If such an automaton approximates the absolute score of every finite word within $\varepsilon>0$, its number of states is at least $\lceil(q-e)/(4\varepsilon)\rceil$. One actual Alice itinerary gives the physical lower witness
+
+$$
+\lambda=-\frac{t+\theta_Y-e}{3(4+2e/q)}\le V.
+\tag{208.13}
+$$
+
+The inequalities allow the angular contact $\theta_Y=e$. They do not claim an obstruction for the entire interval $0<a<d$ without the other hypotheses.
+
+**Proof.** The literal $Y_+R$ from zero gives $L_a(a)$ with scalar gain $-a-\theta_Y/3$. On $a\le z\le1-e$, the short word $U=X_+RY_+R$ has output $L_a(z+e)$ and gain $-(t+\theta_Y)/3$. Indeed $X_+$ caps at $z-a+d=z+e\le1$. Then $Y$ has old active $z-a$ and parked $z+e$; its coupling cap $z+e-a$ wins since $e\le\theta_Y$. Its parked value is at least $a$, so there is no lower normalization correction.
+
+On $1-e\le z\le1$, the long word $D=X_-RX_+RY_+R$ has output $L_a(z+e-q)$ and gain $(q-t-\theta_Y)/3$. The first $X_-$ sees $u=z-a-r_X\ge q$ and gives active $z+e-1\in[0,e]$ and unchanged parked $z-a$, with gain $q/3$. Since $e<q$, the next $X_+$ is uncut: its active input is below both $q$ and $z-a-r_X$, the latter comparison following from $t<1$. Its output active value is $z+e-q$, with gain $-t/3$. This value is at least $t>a$. On $Y$ the coupling cap wins since $z+e-q-a\le z-a+\theta_Y$, again following from $e\le\theta_Y$, and its gain is $-\theta_Y/3$. At $z=1-e$ both words are physical: the short output is $L_a(1)$ and the long output is $L_a(t)$. No endpoint identification is made.
+
+Starting from $z=a$, short steps enter $[t,1)$ after exactly
+
+$$
+m_e=\left\lceil\frac{t-a}{e}\right\rceil
+\tag{208.14}
+$$
+
+steps. Before entry $z<t<1-e$, so these steps are allowed, and the first entering phase is less than $t+e<1$. On $[t,1)$ choose $U$ for $z<1-e$ and $D$ otherwise. In the circle coordinate $(z-t)/q$ this is addition by irrational $e/q$. Its actual row phases are dense in (208.12), retaining physical endpoints only in the closure. In particular there are infinitely many phases in $t<z<1-e$.
+
+For those phases the common suffix $X_-R$ has gain
+
+$$
+q/3-(q-z+a+r_X),
+\tag{208.15}
+$$
+
+a strictly increasing function of $z$. The empty suffix and (208.15) give the exact residual obstruction as in Theorem 208.3.
+
+For approximate preservation write $\widehat F$ for the automaton's score. For each prefix, $\widehat F(uw)-\widehat F(u)$ differs from $G_u(w)$ by at most $2\varepsilon$. Prefixes assigned to one state therefore have true residuals differing by at most $4\varepsilon$. Equation (208.15) says that the associated phases at that state have diameter at most $4\varepsilon$. Finitely many closed intervals of those diameters must cover the closure of the dense phase set in $(t,1-e)$, an interval of length $q-e$. Their total length is at least $q-e$, proving the stated lower bound. Final outputs or state potentials cancel in the same subtraction.
+
+Let $z_0\in[t,1)$ be the first phase after entry and $\eta=(z_0-t)/q$. After $k$ subsequent macros the long count is
+
+$$
+N_k=\lfloor\eta+ke/q\rfloor,
+\quad n_k=4k+2N_k,
+\quad H_k=-k(t+\theta_Y)/3+qN_k/3.
+\tag{208.16}
+$$
+
+The finite entry word adds only a constant. Since $N_k-ke/q$ is uniformly bounded by one, both $n_k-k(4+2e/q)$ and $H_k+k(t+\theta_Y-e)/3$ are bounded. Their quotient gives (208.13), with $H_k-\lambda n_k=O(1)$. Between consecutive boundaries use at most five more edges of the same legal itinerary. Finite physical matrices and square boundary rows bound all such fragments uniformly. Thus the witness has this rate at every horizon; maximizing can only increase it. All responses remain whole offline Bob paths. $\square$
+

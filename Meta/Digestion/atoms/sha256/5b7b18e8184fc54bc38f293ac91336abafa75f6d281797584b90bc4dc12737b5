@@ -1,0 +1,41 @@
+### 208.3. Preparation closure, exact value scope, credit and replay
+
+The full original preparation closure is different from the optimum-preserving core. If both angles are irrational, independently chosen balanced preparation counts $j,k\in\{0,\ldots,m\}$, each padded separately by $U_IR$, give at the common physical time $1+4m$ the actual rows
+
+$$
+(-1-20m)\mathbf1+c(\{j\theta_X\},\{k\theta_Y\}),\qquad
+c(x,y)=(-(x+y),2x-y,2y-x)/3.
+\tag{208.18}
+$$
+
+This is the original construction of §§203 and 206; the preparations do not depend on the critical tolls. Minimum-normalizing gives $(0,x,y)$. There are $(m+1)^2$ distinct rows and their union is dense in the full square. Irrationality is required separately for each angle; no independence of a simultaneous common-clock orbit is assumed. An $L$ or $RL$ prefix handles prescribed starts. The set of finite-word rows itself is countable; these dimension statements concern its closure.
+
+Even throughout Theorem 208.2's finite mixed class, a finite deterministic quotient preserving every ORIGINAL word score would be false. Preparations with varying $X$ count and zero $Y$ count give dense $(0,x,0)$ phases because $\theta_X$ is irrational. For $0<x<\min(a,1)$ the literal suffix $Y_+R$ has score $x-a-\theta_Y/3$ by (208.3), distinguishing infinitely many residuals. Thus the finite original optimized-horizon graph is obtained after same-horizon domination, not by making all original rows finite. The core obstructions of Theorems 208.3–208.4 are stronger because they use no preparations.
+
+A finite word tree always evaluates a fixed horizon. The original three-state Bob min-plus machine already gives a finite NONDETERMINISTIC evaluator, with Alice legality also recorded. Neither residual obstruction excludes such a machine, exact dynamic programming, a finite quotient preserving only optimized scores, field membership of a value, or unrestricted pure value computation by some other method. In particular pure $X$ has a finite exact graph by Lemma 208.1 and pure above-angle $Y$ by §207; these computations survive the mixed all-word obstruction.
+
+A strict physical field fixture is
+
+$$
+\theta_X=\sqrt2/2,\quad r_X=\sqrt2/4,\quad
+\theta_Y=\sqrt2/3,\quad r_Y=\sqrt2/3+1/8.
+\tag{208.19}
+$$
+
+Here $a=1/8$, $e=\sqrt2/4-1/8\in(0,q)$ and $\theta_Y>e$. Rational and $\sqrt2$ coefficient comparison proves $e/q$ irrational. At the mixed seam take the same angles and $a=0$. The seam witness need not optimize: for this fixture the pure six-edge period $(X_-R)(X_+R)(X_-R)$ has eigenrow $(0,d,1)$ and physical rate $1/9-\sqrt2/12$, strictly above the seam rate. The exact replay also checks it exceeds (208.13) at (208.19). The eigenrow need not be physically reachable: nonexpansiveness transfers its repeated-word rate to the actual zero row after bounded discrepancy. No universal mixed no-mixing theorem or exact small-strip value formula is asserted.
+
+The [original mixed-axis draft](../../../replay/q61-mixed/author/mixed-reset-axis.txt), [seam draft](../../../replay/q61-mixed/author/mixed-seam-rotation.txt) and [positive-excess draft](../../../replay/q61-mixed/author/mixed-positive-excess-rotation.txt) retain their author bytes. The [separate mixed audit](../../../replay/q61-mixed/independent/audit.txt) supplies the finite extension $a\ge d$ and the essential original/core scope correction. Its [independent exact checker](../../../replay/q61-mixed/independent/independent_check.py) imports no supplied checker and separately expands all physical costs. It checks five finite graph fixtures, literal original horizons for all eight start roots, exact feasible cycle potentials and attaining cycles, whole offline Bob responses, seam contacts and the common-time preparation grid. Its audited source pin was `09c8d757e653656ade1402a163469f97f895b2de`; the relevant §§203 and 206 are unchanged at this section's fixed pin.
+
+The research author supplied the mixed high-reset proof and the seam/positive-strip rotation, approximate-state, pressure and reachability-discontinuity arguments. The separate mixed reviewer independently checked the earlier high-reset and seam arguments and originated the broader finite-band proof; that review did not audit the later positive-strip draft. This publication owner separately audited the latter's literal four/six-edge identities, contacts, normalized residual bound, physical duration, pressure language and order of limits, and supplied a [separate physical-matrix checker](../../../replay/q61-mixed/publication/mixed_positive_check.py) importing neither earlier checker. It also checks the angular equality $\theta_Y=e$, irrational parameters approaching $a=d$, exact wrap counts and bounded rate discrepancy, and all $3^7$ whole Bob paths for a six-edge contact. This is serial reuse and independent implementation, without a claim of an additional blind review.
+
+All executable sources, captured outputs, exact data and hashes are linked by [provenance](../../../replay/q61-mixed/provenance.json). From the replay bundle run, with Python 3 standard library and assertions enabled:
+
+```sh
+python3 -B author/mixed_checks.py
+python3 -B author/positive_excess_check.py
+python3 -B independent/independent_check.py
+python3 -B publication/mixed_positive_check.py
+```
+
+These exact finite checks supplement the universal proofs above. The earlier min-plus row/reset framework, §203's closed guards and last-cut forms, §206's physical conventions and preparation elimination, and §207's above-angle maps retain their original credit. The new results are repository-derived mathematical deductions; no exhaustive external priority claim, Lean/kernel verification or frozen acceptance is asserted. The residual unclassified part of $0<a<d$, general unequal-toll mixed optimization and unrestricted primitive-graph Q6.1/Q6.2 remain open here.
+

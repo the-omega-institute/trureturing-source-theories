@@ -1,0 +1,9 @@
+{
+  "pin": "54ff6d630793348fef98301f08ee10ec8e7593bb",
+  "manuscript": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_IV.md",
+  "manuscript_sha256": "f86cb5c9fb1a7b2188d387e5b2709f48b43d05c4881bdafc48f659e8d830e194",
+  "lines": 4817,
+  "reviewer_pin": "09c8d757e653656ade1402a163469f97f895b2de",
+  "reviewer_baseline_is_exact_prefix": true,
+  "reviewer_baseline_sha256": "ea5aecd65193077acc379cf91e8d56d051eab0f737c6178d53883d0122c8a7e5"
+}

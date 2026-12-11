@@ -1,0 +1,450 @@
+Independent mathematical audit of the original-Q6.1 mixed sectors
+Fixed Theory: 09c8d757e653656ade1402a163469f97f895b2de
+
+VERDICT
+
+The mixed always-reset result is mathematically correct, including its closed
+high seam, prescribed starts and physical odd horizons, PROVIDED “finite
+weighted quotient” means a quotient of the six-edge core computing the
+original eleven-edge OPTIMIZED horizon scores after same-horizon preparation
+elimination. It does not preserve the scores of all eleven-edge words or make
+their reachable projective rows finite. The draft's phrase “retains all actual
+edges” needs that qualification.
+
+The mixed seam construction and its rate are correct. It proves infinitely
+many inequivalent normalized continuation-score functions and hence excludes
+a single finite deterministic additive weighted automaton preserving EVERY
+legal word score. It does not exclude a nondeterministic weighted automaton,
+finite-horizon enumeration, a quotient preserving just the optimized scores,
+exact value computation or membership of the value in K.
+
+A short stronger positive result follows: with d=theta_X-r_X>0, the finite
+optimized-horizon quotient exists throughout a_Y=r_Y-theta_Y >= d, including
+the new closed band d <= a_Y < 1. A full proof appears below. The seam
+obstruction at a_Y=0 is not, by itself, stable under positive perturbation.
+This audit does not decide the entire interval 0<a_Y<d.
+
+SOURCE BOUNDARY AND REPRODUCIBILITY
+
+Audited inputs are ../q61-above-angle/mixed-reset-axis.txt,
+mixed-seam-rotation.txt and mixed_checks.py. The supplied replay.py was read
+because mixed_checks.py imports its arithmetic, physical matrices and graph
+implementation. Their captured SHA-256 hashes are in source-hashes.json.
+No oracle answer or other independent audit was used.
+
+The only Theory text consulted is sections 203 and 206 of
+docs/develop/theory/
+MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_IV.md
+in the-omega-institute/trureturing-source-theories at the fixed SHA above.
+It was obtained by read-only local git show with GIT_NO_LAZY_FETCH=1 and
+GIT_OPTIONAL_LOCKS=0. The blob ID is 84bd68989f20078d30f27679c32b496f8baacff1;
+its SHA-256 is
+ea5aecd65193077acc379cf91e8d56d051eab0f737c6178d53883d0122c8a7e5.
+The exact section extracts are fixed-theory-203.txt (source lines 2997–3303)
+and fixed-theory-206.txt (4100–4480). Section 207 and any later Theory were
+not used. No repository was modified; no clone, worktree or Lean was used.
+
+The supplied command, with assertions enabled, exited 0:
+  python3 -B ../q61-above-angle/mixed_checks.py
+Its stdout is recorded in supplied-replay-output.txt.
+
+The separate independent checker imports no supplied checker implementation:
+  python3 -B independent_check.py
+It independently expands the 99 physical costs, implements Q(sqrt(2)) with
+rational pairs and exact ordering, and reconstructs whole-row min-plus updates.
+independent-output.txt records its output. independent-results.json contains
+the actual finite states, physical labeled arcs, exact cycle potentials,
+tight cycles, horizon scores and a common-time physical preparation grid.
+These executable checks supplement the universal arguments below; bounded
+enumeration alone would not prove either finiteness or infinitude.
+
+1. ORIGINAL EDGES, OFFLINE BOB, STARTS AND TERMINALS
+
+There are exactly four critical A->B edges X+,X-,Y+,Y-, R:B->A, L:A->A,
+four charged A->B preparations UX+,UX-,UY+,UY-, and UI=R-10:A->B.
+Each has duration one. Bob's graph has all nine directed edges on 0,1,2.
+The Alice adjacency matrices [[1,4],[1,0]] and [[1,9],[1,0]] have strictly
+positive squares. The audited family therefore consists of actual primitive
+graph instances. Y exchanges BOTH row and column indices 1 and 2, including
+the column-dependent scalar shifts in (206.1).
+
+For a local angle t, q=1-t, the independent expanded critical matrices are
+
+ M+ = [[-t/3,  1-t/3,       1-t/3],
+       [-t/3,  2t/3,        1-t/3],
+       [-t/3,  2t/3-r,       -t/3]],
+
+ M- = [[ q/3,  1-2q/3,      1+q/3],
+       [-2q/3, -2q/3,       1+q/3],
+       [ q/3,  -r-2q/3,       q/3]].
+
+The preparations replace the coupling -r by 1 before subtracting 10 from
+every entry; R and L are exactly those displayed in section 206.
+
+The native row update S'_j=min_i(S_i+M_e(i,j)) retains the best whole Bob
+prefix conditional on its endpoint. Its final min_j is the minimum over
+whole legal responding Bob walks. It does not give Alice observations of
+Bob's realized walk and does not restart Bob at pair boundaries. A fixed
+prefix determines this conditional row before Bob's response is selected.
+
+For free Bob start use S=(0,0,0); for prescribed h use S_h=0 and infinity
+elsewhere. Each nonempty physical matrix makes these singular rows finite.
+For EVERY nonempty finite/singular T, R has output
+
+ (min T, min(T0+1,T1,T2+1), min(T0+1,T1+1,T2)).
+
+Thus R preserves the minimum and produces a normalized square row (0,x,y),
+0<=x,y<=1. L sends S to (min S-1)*(1,1,1).
+
+Lemma 206.1 eliminates each preparation-return pair by LL entrywise, at the
+same duration and endpoints. A final unmatched preparation is dominated by
+L at the same duration; this uses the FREE Alice terminal. The sufficient
+common fee 3+max(q_X,q_Y)/3 is far below the retained fee 10. Entrywise order
+propagates through arbitrary prefixes and suffixes, including singular
+starts. Consequently eleven-edge and core OPTIMA agree at EVERY horizon.
+The independent checker verifies all 90 single/pair entry comparisons per
+finite fixture, not merely the payoff of a selected preparation word.
+
+An initial R handles Alice B. From Alice A with prescribed Bob start, keep
+the first chosen edge and its return literal; each yields one of finitely
+many square seeds. L immediately resets to zero. An unmatched last critical
+edge has its literal minimum, equal to the minimum after appending R.
+Keeping its actual intermediate normalized B row gives duration-one graph
+states, so odd physical horizons and free Bob terminals are accounted for.
+Free Alice start means taking the maximum over its two prescribed starts.
+
+2. NATIVE MAPS AND ALL TIED GUARDS
+
+In local active/parked coordinates (x,y), set
+
+ z=min(x+t,1,y+t-r), alpha=max(0,-z),
+ u=min(x,y-r),      beta=max(0,q-u).
+
+The exact pair outputs, with scalar minimum increment g, are
+
+ plus:  g=-t/3-alpha, x'=max(z,0),   y'=min(1,y+alpha);
+ minus: g= q/3-beta,  x'=max(u-q,0), y'=min(1,y+beta).
+
+For Y exchange active and parked coordinates. This is (206.16), not an
+extension of the old constant plus gain into a negative-z region.
+
+On the below-angle X axis put d=t-r>0. Then z>=0, so plus has g=-t/3,
+x'=min(x+t,1,y+d), y'=y. Its mean-score loss, and the minus mean-score loss,
+vanish exactly on the CLOSED guards
+
+ plus:  x<=y-r and x<=q;
+ minus: x<=y-r and x>=q.
+
+Here loss is the incoming coordinate mean minus the outgoing coordinate
+mean, INCLUDING g. It is not the pair's minimum gain g. At x=q, when the
+separation condition holds, both signs are uncut and produce literal active
+coordinates 1 and 0 respectively. These endpoints must not be identified
+as physical rows. A strict cut is the complement of the requested sign's
+own closed guard. Equality u=q has beta=0 and x'=0; the two formulas for a
+minimum tied at x=y-r give the same y' update. All of these contacts are
+retained in the proofs and exact replay.
+
+3. FINITENESS OF ONE BELOW-ANGLE AXIS FROM ANY FIXED SQUARE SEED
+
+This is the essential argument in mixed-reset-axis.txt, and it is sound.
+Take one fixed real seed; finitely many seeds cause no change in the proof.
+During an uncut step y is fixed and x translates by t or -q. The physical
+closed guards imply x<=1-r. Projecting only for this argument to the circle,
+every such orbit avoids the OPEN interval (1-r,1). Irrationality of t gives
+a finite cover by backward translates of that interval. Hence a uniform
+finite H bounds every consecutive uncut run, for ALL real starting phases.
+The open forbidden interval is essential: none of its endpoints is silently
+deleted from a closed physical guard.
+
+Immediately after a strict cut, in terms of the NEW parked coordinate,
+the active value is one of
+
+  0, 1, y+d, y+d-1.
+
+A strict plus uses 1 or y+d. If a strict minus has u>=q, coupling is the
+reason for the cut, beta=0, and x'=y+d-1. If u<q, x'=0 irrespective of
+the parked update. Subsequent uncut suffixes have length at most H and
+only add t or -q. Include the seed's own active value and its bounded
+uncut translates as constant forms. Therefore at every reachable state
+
+  x=c or x=y+c, with c in ONE finite set C.
+
+This assertion concerns actual reachable values, not all points of a
+continuous chart. The scalar y is nondecreasing. Its only changes occur
+on minus steps with u<q, in the following exhaustive cases:
+
+ u=y-r:   y'=q+r, which is <1 because r<t;
+ u=x=c:   y'=min(1,y+(q-c)), where q-c>0;
+ u=x=y+c: y'=min(1,q-c).
+
+The classifications agree at ties. Thus there is a finite reset set and
+a finite set of strictly positive constant increments. If the latter is
+nonempty, let delta be its smallest element. Between resets there are at
+most floor(1/delta)+1 increment steps, including a possible final cap at 1.
+Every reset value comes from the same finite set, so the union of all
+bounded increment sums from the seed and reset values is finite. If there
+are no positive increments, the conclusion is immediate. This proves that
+y, and hence x, visit only finitely many points. Monotonicity gives an
+additional bound on actual changing resets, but is not needed beyond the
+bounded-increment argument.
+
+For K-valued seeds, direct exact forward reachability terminates without
+having to compute H. The claim for an arbitrary real fixed seed is a
+finiteness statement, not a claim to execute exact comparisons on an
+unrepresented real input.
+
+4. THE HIGH MIXED SECTOR
+
+Write a_Y=r_Y-theta_Y. If a_Y>=1, both Y pairs reset to
+C_Y=(0,1,0) in global coordinates, including the seam a_Y=1. With v the
+incoming local parked coordinate, their minimum gains are
+
+ Y+: v-a_Y-theta_Y/3;
+ Y-: v-a_Y-theta_Y/3-2/3.
+
+This follows from (206.16), equivalently the local argument for (206.9);
+it does not require the X axis to be high. At the high seam, v=1 can tie
+another physical minimizer; the returned row is still exactly C_Y.
+
+After omitting dominated preparations, every Y pair and L is a reset to
+a finite seed set. Between those resets there is only the single X axis,
+whose actual point orbit from each seed is finite by section 3 above.
+Together with the finite initial transients, there are finitely many
+normalized A rows and finitely many actual intermediate B rows. Their
+edge weights are the native increments of the conditional minimum.
+
+This one finite duration-one graph preserves every CORE word score and
+computes every ORIGINAL optimized horizon. On its reachable portion,
+maximum cycle mean is exact. An attaining graph cycle spells an ordinary
+periodic Alice word, not a strategy reacting to Bob. All its transient and
+partial-period costs are bounded. Different finite square starts differ
+by a bounded amount for every fixed suffix, by monotonicity and additive
+equivariance; the initial L/RL reset also provides legal common starts.
+Thus the same limiting value and an attaining word apply to all starts.
+For K inputs all graph weights and cycle means lie in K, and closed
+threshold comparison terminates. No claim about unrestricted Q6.1 follows.
+
+5. THE MIXED SEAM ROTATION
+
+Take 0<r_X<theta_X<1, irrational d=theta_X-r_X, a_Y=0, and theta_Y>=d.
+The supplied example theta_X=sqrt(2)/2, r_X=sqrt(2)/4,
+theta_Y=r_Y=sqrt(2)/3 satisfies the fixed Theory's irrational, distinct-angle
+and positive-toll requirements.
+
+From the actual diagonal A row (0,x,x), for x<=1-d the word X+ R produces
+(x+d,x) with gain -theta_X/3. The next Y+ R caps its active coordinate
+at x+d, since theta_Y>=d. Thus X+ R Y+ R returns to the diagonal at x+d,
+with total gain -(theta_X+theta_Y)/3.
+
+For x>=1-d, u=x-r_X>=q_X. Hence X- R has coordinates (x+d-1,x), no
+minus normalization correction, and gain q_X/3. The following Y+ R caps
+at its parked coordinate x+d-1 and gives a diagonal row there, with total
+gain (1-theta_X-theta_Y)/3.
+
+At x=1-d both requested WORDS are legal and the displayed branch formulas
+apply: plus gives the physical endpoint 1, minus gives 0. This is not an
+identification of endpoints or an assertion that the two words have equal
+scores. The independent checker also tests the angular tie theta_Y=d.
+
+Choose plus below 1-d and minus at or above it. From zero, after k macros
+the phase is {kd}, the number of minus macros is floor(kd), and the raw
+minimum is
+
+  -k(theta_X+theta_Y)/3 + floor(kd)/3.
+
+The phase orbit is dense because d is irrational. Each macro has FOUR
+physical edges, so its asymptotic score rate is exactly
+
+  -(r_X+theta_Y)/12.
+
+Choosing a macro from the prefix's computable conditional row fixes a
+legal whole Alice word in advance; no Bob observation is used.
+
+For each normalized diagonal row with 0<x<1-d, the common legal suffix
+X- R has minimum gain
+
+  q_X/3 - (1-d-x).
+
+This is strictly increasing in x. For a prefix u let F(u) be its whole-word
+minimum and define its normalized residual on suffixes by
+G_u(w)=F(uw)-F(u). Here G_u(empty)=0. A finite deterministic additive
+weighted automaton, even with final-state output weights or a change of
+state potentials, has only finitely many such residual functions at a
+given Alice vertex. Prefixes reaching distinct x in this open interval
+have distinct residuals. Equivalently, an additive offset cannot rescue
+a proposed merger: the empty suffix fixes that offset, and X- R then
+distinguishes the two rows. Therefore no such finite deterministic quotient
+preserves all legal word scores from the free-start zero row.
+
+The original three-state Bob min-plus machine is already a finite
+NONDETERMINISTIC weighted word evaluator (with Alice legality recorded as
+well). The obstruction concerns determinization to finitely many conditional
+row types with a scalar accumulator. It is not a statement that no finite
+weighted representation of any kind exists.
+
+For each fixed horizon a finite word tree exists even on this seam. The
+nonexistence assertion concerns a single finite deterministic word-score
+quotient valid for arbitrary horizons. It gives no impossibility result
+for optimizing the word scores or computing the asymptotic value.
+
+Indeed, in the displayed example the seam witness is visibly suboptimal:
+the X-only physical six-edge period (X- R)(X+ R)(X- R) has eigenrow
+(0,d,1) and rate 1/9-sqrt(2)/12. This is strictly greater than the seam
+macro rate. A virtual finite eigenrow suffices for a legal repeated word
+from the actual zero row, by bounded sup-norm discrepancy. The checker
+verifies the eigenrow identity exactly; no claim of its exact physical
+reachability is needed here.
+
+6. REACHABLE DIMENSION AND WHAT PREPARATION ELIMINATION DOES NOT SAY
+
+All physical normalized post-return rows lie in the square [0,1]^2.
+At every finite time their set is finite, and their union over words is
+countable. Statements about dimension here concern closure or containing
+charts, not the Hausdorff dimension of that countable set itself.
+
+For the original unequal irrational angles, independent balanced X and Y
+preparation counts a,b in 0,...,k, padded separately by UI R, give at the
+same physical time 1+4k the ACTUAL raw rows
+
+  (-1-20k)*(1,1,1) + c({a theta_X},{b theta_Y}),
+  c(x,y)=(-(x+y),2x-y,2y-x)/3.
+
+Their minimum-normalized rows are (0,x,y). There are (k+1)^2 distinct
+rows and the union has closure the full square. The independent indices,
+not a common-clock orbit, prove two-dimensional projective closure even
+though both angles lie in the same quadratic field. L or RL handles
+prescribed starts. This is already explicit in sections 203 and 206.
+
+Therefore the high mixed result does NOT make the original eleven-edge
+reachable rows finite or one-dimensional. Its CORE reachable rows from
+the fixed starts are finite. The seam construction witnesses a diagonal
+one-dimensional closure inside its core orbit; it does not assert that
+all core rows lie on that one diagonal. The full preparation closure
+remains two-dimensional when both angles are irrational.
+
+There is even a direct all-word obstruction in the high mixed sector:
+from a normalized preparation phase (0,x,y), the high Y+ R continuation
+has score x-a_Y-theta_Y/3. Infinitely many preparation-generated x phases
+are distinguished. Thus a finite quotient preserving every original word
+score would be false there as well. The finite graph is an exact optimizer
+after domination, not a word-preserving quotient of the full alphabet.
+The checker witnesses 49 distinct grid rows at physical horizon 25 and
+seven distinct high-Y suffix scores; the arbitrary-k proof gives infinity.
+
+The high mixed draft permits rational theta_Y. Its finite-core proof and
+algorithm still hold. The full-square preparation-density assertion above
+uses irrationality of BOTH angles, as assumed in the fixed Theory; it is
+not inferred from the draft's weaker theta_Y in (0,1) hypothesis alone.
+
+7. SHORT POSITIVE-SIDE EXTENSION: a_Y >= theta_X-r_X
+
+Keep 0<r_X<theta_X<1, theta_X irrational, d=theta_X-r_X>0, and any
+theta_Y in (0,1). Assume a=r_Y-theta_Y>=d. For K inputs the original
+optimized finite-horizon scores and value admit the same terminating
+finite-graph algorithm. The case a>=1 is section 4, so consider d<=a<=1.
+
+Every Y-minus resets to C_Y=(0,1,0), directly from (206.16), since a>=0.
+After ANY Y-plus, write the two global coordinates as (v,u). The exact
+plus map gives
+
+  v>=a,  0<=u<=v-a<=1-a.
+
+From such a row, X-plus has its coupling cap winning, because
+
+  u+d <= u+a <= v,  and  u+d<=1.
+
+Its output is (u+d,u), with gain -theta_X/3. Further X-plus actions fix
+that row. From either of these states, X-minus has u_X=u-r_X<=q_X,
+because u<=1-a<=1-d. Its normalized output is the FIXED seed
+
+  S_X=(0,0,1-d).
+
+At equality a=d,u=1-d the minus has u_X=q_X, zero normalization loss and
+the same output; the closed boundary is included.
+
+After an X-plus run, the next Y-plus produces
+
+  P_a(z)=(0,z,z-a),  z=max(u+d,a),
+
+since u+d-a<=u<u+theta_Y forces the Y coupling cap. Further Y-plus
+actions fix P_a(z). Starting specifically at P_a(z), a switch to X-plus
+and back to Y-plus therefore updates its parameter by the exact map
+
+  z -> max(z-a+d,a),   a<=z<=1.
+
+If a>d, successive switch pairs subtract the fixed positive amount
+a-d until they reach the floor a. From each initial z only finitely many
+values occur, with at most ceil((z-a)/(a-d)) changing switch pairs. If
+a=d, the parameter map is the identity. Same-axis repeated plus actions
+are already fixed after this first switch cycle.
+
+To complete all words, take the finite reset seeds 0,C_Y,S_X and the
+finitely many literal start seeds. Before the first Y action, an arbitrary
+X-only run has finitely many rows by section 3. Its first Y-plus image
+therefore has finitely many possibilities. A same-axis Y-plus run keeps
+its parked value fixed and reaches its cap after finitely many additions
+of theta_Y (at most ceil(1/theta_Y)+1 steps). Once X occurs, the maps
+above apply. Every Y-minus, L, or X-minus after a Y-plus resets to the
+finite seed list. Thus all remaining alternating plus segments visit
+only finitely many rows, including when a=d. This proves the finite
+core closure for every fixed seed, not just a sampled finite orbit.
+
+Retain intermediate B rows, singular prefixes and the unmatched final
+edge exactly as before. Lemma 206.1 supplies the original eleven-edge
+horizon optima. Exact finite-graph maximum cycle means, attainment and
+closed K-threshold decisions follow. No no-mixing formula is asserted.
+There is no additional angular restriction such as theta_Y>=d here.
+
+Equivalently, this extends the finite algorithm to the mixed quadrant
+where r_X+r_Y>=theta_X+theta_Y. It is strictly broader than requiring
+r_Y>=1+theta_Y, since 0<d<1. It neither proves a finite quotient nor an
+obstruction for the entire intervening strip 0<a_Y<d.
+
+8. RELATION TO FIXED THEORY AND EXACT EVIDENCE
+
+Section 203 supplies the low-axis native maps, closed guards, finite
+uncut lifespan and last-cut line forms. Its two-low-axis atlas consists
+of finitely many SEGMENTS; that alone does not imply finitely many actual
+points. Section 206 supplies the unrestricted plus floor, the high-axis
+reset, all-start/odd-horizon physical conventions and same-horizon
+preparation elimination. Theorem 206.4 assumes BOTH axes high and cannot
+simply be cited with one low axis. Neither audited mixed theorem is
+stated with these hypotheses in the two inspected sections. Both are
+valid deductions from their native machinery with the additional proofs
+given here. The positive-side band above is another such deduction.
+This is a fixed-source mathematical comparison, not an exhaustive
+external-priority or formal-verification claim.
+
+Supplied replay: 256 seam macros, 166 distinct witnessed suffix gains;
+65 physical states and V=1/9-sqrt(2)/12 for each of a_Y=1 and 4/3.
+
+Independent replay, all arithmetic exact:
+  * 1,284 physical pair-map checks, with low zero-loss guards, strict-cut
+    images and boundary samples, including the high seam.
+  * 256 actual macros each at theta_Y=sqrt(2)/3 and theta_Y=d, including
+    literal branch contacts; 166 distinct suffix gains in each fixture.
+  * New-band decrement/floor and minus-reset contacts at a_Y=d,
+    d+1/12 and 1.
+  * Closed physical graphs, all eight free/prescribed Alice/Bob starts,
+    original eleven-edge and core horizon scores n=0,...,4:
+       a_Y=d:       65 states, 157 physical arcs;
+       a_Y=d+1/12: 168 states, 416 physical arcs;
+       a_Y=1:       65 states, 149 physical arcs;
+       a_Y=4/3:     65 states, 149 physical arcs.
+    All four have exact V=1/9-sqrt(2)/12, an edgewise reduced-cost
+    potential upper certificate and an attaining tight physical cycle.
+    These fixture values are not claimed as a general mixed-sector formula.
+    A fifth fixture at a_Y=d and theta_Y=sqrt(2)/10<d has 85 states,
+    201 physical arcs, the same exact value and both cycle certificates;
+    all eight start conventions and original horizons 0,...,4 also pass.
+    It checks the extension without the seam's theta_Y>=d condition.
+  * 64 word/start comparisons with direct enumeration of whole legal Bob
+    paths (all two-critical-letter choices and four Bob start conventions).
+  * A 49-row original preparation grid at one physical horizon in a high
+    mixed fixture, with high-Y suffixes distinguishing its X phases.
+
+All requested mathematical conclusions have been checked or their exact
+scope qualified above. This is ordinary mathematical proof with exact
+executable evidence, without Lean/kernel or official acceptance claims.
+All created files are retained here as the requested audit/evidence;
+there are no created worktrees or external temporary materials to clean up.

@@ -1,0 +1,123 @@
+Irrational physical rotation with a strictly positive excess toll on the other axis
+
+The mixed-seam infinite-state obstruction persists on a strict parameter
+region. Keep the literal eleven-edge game and use only critical edges and
+returns. Let 0<r_X<theta_X<1, put q=1-theta_X and d=theta_X-r_X. Choose
+0<a=r_Y-theta_Y<d with 0<e=d-a<q and theta_Y+a>=d. Require e/q irrational.
+The phase row after a suitable Y-plus action can lie on the line
+  L(z)=(0,z,z-a)
+in global X coordinates. Here z is the active X and hence parked Y value.
+For a literal Y+ R from the zero row, the output is L(a), with its
+actual scalar shift retained. The following four- and six-edge macros
+preserve the line on their respective displayed input domains.
+
+For a<=z<=1-e, take X+ R Y+ R. On X, the active coordinate z is already
+at least its parked coordinate z-a. The X cap therefore gives active
+z+e<=1 and parked z-a, with gain -theta_X/3. On Y, the new parked
+coordinate is z+e and its old active coordinate is z-a. The Y cap
+wins because
+  (z+e)-a <= (z-a)+theta_Y
+follows from e<=theta_Y, itself equivalent to theta_Y+a>=d.
+There is no Y lower clipping since z+e>=a. Thus the output is L(z+e)
+and the Y gain is -theta_Y/3.
+
+For 1-e<=z<=1, take X- R X+ R Y+ R. The first X-minus sees
+u=z-a-r_X>=q. It emits active z+e-1 in [0,e], and parked z-a,
+with gain q/3. Since e<q, the next X-plus is uncut. It is below the
+parked coupling cap because z+e-1<=z-a-r_X, and below the wrap guard.
+It emits active z+e-1+theta_X=z+e-q, with gain -theta_X/3. Now Y
+reads parked z+e-q>=theta_X>a. Its cap wins as above, since z+e-q
+is no larger than z+e. Thus the output is L(z+e-q) and the Y gain
+is -theta_Y/3. Both requested branches are available at z=1-e,
+where their physical outputs are 1 and theta_X.
+
+Starting from L(a), repeated four-edge macros enter the interval
+[theta_X,1] after finitely many steps. Before entry z<theta_X<1-e,
+so each advances it by the strictly positive e. On this interval
+choose the four-edge macro for z<1-e and the six-edge macro at and
+above 1-e. In the coordinate z-theta_X modulo q the update is
+addition by e. It is an irrational rotation. In particular the
+actual normalized rows are dense on a nontrivial segment and include
+infinitely many distinct phases with theta_X<z<1-e.
+
+On this open interval the literal common two-edge suffix X- R has
+gain q/3-(q-z+a+r_X), strictly increasing in z. Thus the normalized
+continuation functions are distinct, even with prescribed phase
+normalization by the score of the empty suffix. As with the seam
+result, a finite deterministic weighted quotient preserving the score
+of every physical word cannot identify these phases. This does not
+exclude an optimization-specific reduction.
+
+In fact if such a deterministic weighted quotient approximates the
+absolute score of every finite word within eps>0, two prefixes ending
+at one quotient state have normalized suffix scores within 4 eps of
+one another. Normalize by subtracting the score of the empty suffix,
+which uses at most 2 eps error per prefix. The suffix X- R then implies
+that each quotient state covers a subset of the dense interval of
+z-values of diameter at most 4 eps. The interval has length q-e, so
+at least (q-e)/(4 eps) states are needed.
+
+A strict physical field example is
+  theta_X=sqrt(2)/2, r_X=sqrt(2)/4,
+  theta_Y=sqrt(2)/3, r_Y=sqrt(2)/3+1/8.
+There a=1/8, d=sqrt(2)/4 and e=sqrt(2)/4-1/8. Comparison of rational
+and sqrt(2) coefficients certifies that e/q is irrational. All original
+graphs are primitive. The macros consist of actual prescribed Alice
+edges, and all computations use the ordinary whole offline Bob path.
+
+The itinerary also gives an exact bounded-discrepancy lower witness for
+physical rate. Let z_0 be the first phase in [theta_X,1), and put
+eta=(z_0-theta_X)/q. After k macros the long-branch count is
+  N_k=floor(eta+k e/q).
+The total physical length is 4k+2N_k and the actual gain is
+  -k(theta_X+theta_Y)/3 + q N_k/3.
+Subtracting their respective linear means leaves uniformly bounded
+errors. The resulting physical rate is
+  -(theta_X+theta_Y-e)/(3(4+2e/q)).
+At all physical horizons between consecutive complete macros, append
+at most five legal edges from the same itinerary. Fixed finite weights
+and finite square rows bound this truncation cost. The construction
+therefore gives a valid lower bound on the true optimized value,
+with the correct duration weight for the two macro kinds.
+
+The same itinerary supplies a restricted thermodynamic pressure in
+physical time. Consider the set of all contiguous length-n physical
+words in the two-sided rotation productions for all initial phases
+z in [theta_X,1). Start the evaluation of each word at its associated
+native phase row, including its within-macro Alice vertex. Normalize
+by the starting row's minimum. On full macro boundaries the bounded
+discrepancy just proved gives score lambda n+O(1) uniformly in the
+starting phase, where lambda is the displayed physical rate. Removing
+initial and terminal pieces of at most five edges each changes the
+score by O(1) uniformly because the finitely many native matrices
+have bounded entries and all macro-boundary rows are square.
+If a physical word has more than one associated phase, use the
+supremum score over these phases, which obeys the same bound.
+
+For k whole macros, the label word is determined by the starting
+phase's interval in the circle cut at the at most k+1 preimages of
+the branch endpoints. There are O(k) such words, including contact
+conventions. For a fixed physical length n, k ranges over O(n)
+possible integers and there are at most six initial and six terminal
+cut positions. The physical word count is therefore O(n^2).
+Consequently the pressure of this actual itinerary language, defined
+by the limit of n^-1 log sum_word exp(b times score(word)), exists
+and equals b lambda for every real b. It has zero topological
+entropy and a linear pressure function. This pressure describes
+the rotation itinerary sublanguage of the original primitive graph,
+with no claim that it determines the fully optimized game's pressure.
+
+This family gives a discontinuity of infinite-horizon core reachability
+at a=d. Fix theta_X, r_X and theta_Y>d. Approach a=d from below along
+parameters with e/q irrational and 0<e<q. At a=d the finite mixed-core
+quotient proved in ../q61-mixed-review/audit.txt gives a finite set S_0
+of rows reachable from a fixed free start. At every such parameter below
+the seam the closure contains all L_a(z) with theta_X<=z<=1. Choose an
+interior z_* for which L_d(z_*) is outside S_0. Its distance from S_0
+is some positive delta. As a approaches d, L_a(z_*) approaches L_d(z_*),
+so the reachable closures stay at Hausdorff distance at least delta/2
+from S_0 for all sufficiently small e of this type. On every fixed
+finite horizon the reachable sets do converge: there are only finitely
+many fixed physical words and each normalized min-plus update is
+continuous in the entries. For the explicit itinerary the pre-rotation
+entry takes ceil((theta_X-a)/e) four-edge macros, of order 1/e.

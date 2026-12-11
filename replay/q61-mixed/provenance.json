@@ -1,0 +1,62 @@
+{
+  "theory_pin": "54ff6d630793348fef98301f08ee10ec8e7593bb",
+  "native_source": "meyerovitch-young-assignment-threshold-and-coupled-rotation-continuation-v",
+  "section": 208,
+  "prior_delivery": {
+    "pr": 1184,
+    "merge": "54ff6d630793348fef98301f08ee10ec8e7593bb"
+  },
+  "original_paper": {
+    "authors": "Meyerovitch and Young",
+    "title": "Rationality and computability of the covering radius for sofic shifts",
+    "version": "arXiv:2603.21449v1",
+    "game": "https://arxiv.org/html/2603.21449v1#S4.E6",
+    "question": "https://arxiv.org/html/2603.21449v1#S6.Thmlemma1"
+  },
+  "credit": {
+    "research_author": "Supplied mixed-reset-axis, mixed-seam-rotation and mixed-positive-excess-rotation proofs and author exact replays.",
+    "separate_mixed_reviewer": "q61-mixed-review/audit.txt and independent_check.py: independent low/high mixed proof and seam review, original finite extension a_Y>=theta_X-r_X, and exact original/core scope correction. Did not review the later positive-strip draft.",
+    "publication_owner": "Serial independent mathematical audit of the positive four/six-edge macros, deterministic residual obstruction and 4eps state bound, physical rate and restricted pressure, and infinite-time reachability discontinuity; standalone independently expanded physical-matrix replay.",
+    "antecedents": "Base/continuations full conditional rows and resets; 203 closed guards/last-cut/preparation grid; 206 literal all-toll matrices, preparation domination and physical starts/horizons; 207 above-angle maps and finite pure Y graph."
+  },
+  "reproducibility": {
+    "requires": "Python 3 standard library, assertions enabled",
+    "commands": [
+      "python3 -B author/mixed_checks.py",
+      "python3 -B author/positive_excess_check.py",
+      "python3 -B independent/independent_check.py",
+      "python3 -B publication/mixed_positive_check.py"
+    ],
+    "reused_author_outputs_byte_identical": true,
+    "reused_independent_output_and_json_byte_identical": true,
+    "new_replay_imports_no_prior_checker": true
+  },
+  "claims": {
+    "finite": "0<r_X<theta_X<1, theta_X irrational, 0<theta_Y<1, a_Y>=theta_X-r_X; finite core preserves all core words and original optimized horizons.",
+    "seam": "a_Y=0, d irrational, theta_Y>=d; dense physical diagonal and deterministic all-word obstruction.",
+    "positive_strip": "0<a_Y<d; e=d-a_Y in (0,1-theta_X), theta_Y>=e and e/(1-theta_X) irrational; dense segment, all-word obstruction, approximate state bound, physical witness rate and restricted pressure.",
+    "reachability": "Fixed irrational theta_X, positive r_X<theta_X, theta_Y>d; finite boundary at a_Y=d but discontinuous infinite-time core closure from below, continuous finite horizons."
+  },
+  "scope": "Full original preparation closure remains a square when both angles irrational. Deterministic all-word obstructions do not forbid nondeterministic evaluation, optimum-specific reductions, exact value computation or field membership. General mixed optimization and unrestricted Q6.1/Q6.2 remain open; ordinary proof and exact executable evidence, no Lean/kernel/frozen acceptance.",
+  "artifact_sha256": {
+    "author/mixed-checks-output.txt": "b62a33443083cfb44502beb3d5f49b073209461ac466b7d45f917b60ade29432",
+    "author/mixed-positive-excess-rotation.txt": "28e2b800731961adc5a79cea20c08ef2cf2d42ac24c3e2a3c9aaa38cd34abe20",
+    "author/mixed-reset-axis.txt": "aef41bfab32ddc2c5658093dfc17cf93e103dfa3943e0a409f43a808908b0956",
+    "author/mixed-seam-rotation.txt": "199d7bf93bd1bc3445d4bfbf2ec016561d1758bbfaa47e31067b01f91e88e10a",
+    "author/mixed_checks.py": "de88901ad197ea0a96fd3af9f2f9b18c2f22dec97daf6273f2dbc4891f4dd768",
+    "author/positive-excess-output.txt": "76a176c57af0c85bab27a06228c31bf701244e89ad1a8c6cb33e0a429591a5cc",
+    "author/positive_excess_check.py": "81009086c78fee1198471089916a1a2fdc8caab4c6947c45d2eb5f7f01819f0d",
+    "author/replay.py": "93c62321da49ea013c788137c4000cc6a9b797b025e8f89ac27be2c82081fd72",
+    "independent/audit.txt": "f7f94a538c11df48b774258dfe8b0f289ef0c315c3036e2f91be51637ebc3805",
+    "independent/evidence-manifest.json": "829aed74b5dd68486327c4dd9e8c2b4ea123892e516738a5ceda2c3f726d0c00",
+    "independent/independent-output.txt": "5405f91cd0d129670b01babd285f9d8d99fed78da168c75acb79af11b226f021",
+    "independent/independent-results.json": "4f17984383e4fb08f14d8d0c27f617b3cb4297b96ba122e053037de567105b85",
+    "independent/independent_check.py": "3ea2ef855c99a8d713e0d395c2c6fa46247fc7e29bbff40c87f9927fc5a6157a",
+    "independent/source-hashes.json": "bf46af160d52d859bfab29b1ba95ecfbee96640e59eb7afb85361dec50e8320d",
+    "publication/independent-publication-audit.txt": "1a630f254fa5e1397fef84f092f6da1d53a2afb23ebef0400fec621a26a8e23e",
+    "publication/mixed-positive-output.txt": "dd5df5b8b6c99f4cdadc7e0897f82b4c543de4d15999312868db6ae878126a03",
+    "publication/mixed-positive-results.json": "b34aa1565311652526b53caf8486c1dc8a587214d94ab92e89187eb50194752e",
+    "publication/mixed_positive_check.py": "e3dc52937e40cfb3212ca7d233f53a1ee99436c3833c804a732d33f6c0b200df",
+    "publication/source-pin-audit.json": "6addcfff1fbd7f662200522ebbab2b92380b7a535c6c4766d4c6fe34b5a173c8"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "completed_utc": "2026-12-11T00:02:54.529538+00:00",
+  "theory": {
+    "revision": "09c8d757e653656ade1402a163469f97f895b2de",
+    "repository": "the-omega-institute/trureturing-source-theories",
+    "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_IV.md",
+    "blob_id": "84bd68989f20078d30f27679c32b496f8baacff1",
+    "full_blob_sha256": "ea5aecd65193077acc379cf91e8d56d051eab0f737c6178d53883d0122c8a7e5",
+    "sections_read": [
+      203,
+      206
+    ]
+  },
+  "commands": [
+    {
+      "command": "python3 -B ../q61-above-angle/mixed_checks.py",
+      "exit_status": 0
+    },
+    {
+      "command": "python3 -B independent_check.py > independent-output.txt 2>&1",
+      "exit_status": 0
+    }
+  ],
+  "supplied_inputs_byte_unchanged": true,
+  "artifacts": {
+    "audit.txt": {
+      "sha256": "f7f94a538c11df48b774258dfe8b0f289ef0c315c3036e2f91be51637ebc3805",
+      "bytes": 22976
+    },
+    "final.txt": {
+      "sha256": "bbf453309d7574c98f1b556f6033238f197d93143051509082cdab49aa0b6054",
+      "bytes": 1514
+    },
+    "fixed-theory-203.txt": {
+      "sha256": "4437885083ccffb2a5e5831aaa2a190d8fe1feb132a7ebb4304dfeb66b22166e",
+      "bytes": 15879
+    },
+    "fixed-theory-206.txt": {
+      "sha256": "88f2992e52f00d5aebf436999171b7f49e955795e6ca2dee7c7bd04ad4bbeb53",
+      "bytes": 17081
+    },
+    "independent-output.txt": {
+      "sha256": "5405f91cd0d129670b01babd285f9d8d99fed78da168c75acb79af11b226f021",
+      "bytes": 1653
+    },
+    "independent-results.json": {
+      "sha256": "4f17984383e4fb08f14d8d0c27f617b3cb4297b96ba122e053037de567105b85",
+      "bytes": 396220
+    },
+    "independent_check.py": {
+      "sha256": "3ea2ef855c99a8d713e0d395c2c6fa46247fc7e29bbff40c87f9927fc5a6157a",
+      "bytes": 17304
+    },
+    "source-hashes.json": {
+      "sha256": "bf46af160d52d859bfab29b1ba95ecfbee96640e59eb7afb85361dec50e8320d",
+      "bytes": 599
+    },
+    "supplied-replay-output.txt": {
+      "sha256": "9339a89c152c1861c92b1c1e07bd9005b0c66ac36419359d8dd33253dca3f0fc",
+      "bytes": 396
+    }
+  },
+  "worktrees_created": 0,
+  "repository_writes": false,
+  "lean_run": false,
+  "external_temporary_materials_created": false
+}

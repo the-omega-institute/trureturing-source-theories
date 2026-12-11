@@ -1,0 +1,18 @@
+**Lemma 208.1 (Finite single below-angle orbit from every fixed square seed).** If $0<r<t<1$ and $t$ is irrational, all critical-return words on this one orientation from any fixed square row have only finitely many normalized rows. The result holds for any finite set of fixed real seeds. For represented $K$ inputs, exact forward reachability terminates.
+
+**Proof.** Write $d=t-r>0$. Plus in (208.3) has $g=-t/3$, $x'=\min(x+t,1,y+d)$ and $y'=y$. For the incoming coordinate mean minus the outgoing coordinate mean, including the scalar gain, the zero-loss guards are precisely
+
+$$
++:\ x\le y-r,\ x\le q;\qquad
+-:\ x\le y-r,\ x\ge q.
+\tag{208.4}
+$$
+
+They follow by substituting (208.3), as in §203.1. Each is a closed guard for its requested sign. At $x=q$ with separation, both signs are uncut and produce the distinct physical endpoints $1$ and $0$. Call the complement of a requested guard a strict cut.
+
+An uncut step keeps $y$ fixed and translates $x$ by $t$ or $-q$. On the circle it is addition by irrational $t$, and every such starting phase lies in $[0,1-r]$. The backward translates of the open forbidden interval $(1-r,1)$ cover the circle; compactness gives a finite subcover. Consequently some finite $H$ bounds every consecutive uncut run from every real phase. The circle is used only for this hitting argument; physical endpoints are not identified.
+
+Immediately after a strict plus cut, the active value is $1$ or $y+d$. A strict minus with $u\ge q$ must be coupling-cut and gives $y+d-1$ without changing $y$. If $u<q$ the active output is zero, expressed relative to the NEW parked coordinate. Thus every cut image has one of the forms $0,1,y+d,y+d-1$. Each later uncut suffix has length at most $H$ and adds only $t$ or $-q$. Include the seed and its bounded uncut translates. There is one finite set $C$ such that every reachable active value is $c$ or $y+c$, $c\in C$.
+
+The parked value is nondecreasing and changes only on minus with $u<q$. If $u=y-r$, its new value is $q+r<1$. If $u=x=c$, the update is $y\mapsto\min(1,y+q-c)$, with $q-c>0$. If $u=x=y+c$, it is $y\mapsto\min(1,q-c)$. These formulas agree at ties. They give finitely many reset values and finitely many strictly positive constant increments. Between resets at most $\lfloor1/\delta\rfloor+1$ increments can occur, including a final cap, where $\delta$ is their positive minimum. Every reset again belongs to the same finite list. All reachable values are therefore bounded sums of a finite increment alphabet from finite seeds, with a possible cap at one. If there are no positive increments only the seeds and resets occur. Hence $y$ and $x$ are finite. Exact breadth-first expansion terminates on $K$ without needing to compute $H$; no algorithm on unrepresented real inputs is asserted. $\square$
+

@@ -1,0 +1,15 @@
+**Proposition 208.5 (Restricted pressure in physical time).** Under (208.11), let $\mathcal L_n$ be the distinct length-$n$ physical edge words appearing in the two-sided rotation itineraries of Theorem 208.4 for all starting phases in $[t,1)$. For each occurrence use its associated native conditional row, including the appropriate within-macro Alice vertex, normalized by its minimum. If a word has several associated phases, define $H(w)$ as the supremum of its scores over them. Then
+
+$$
+\#\mathcal L_n=O(n^2),\qquad
+H(w)=\lambda n+O(1)\ \text{uniformly},\qquad
+\lim_{n\to\infty}\frac1n\log\sum_{w\in\mathcal L_n}e^{bH(w)}=b\lambda
+\tag{208.17}
+$$
+
+for every real $b$. This language has zero topological entropy. This is its restricted pressure, not a formula for the fully optimized game's pressure.
+
+**Proof.** The rotation count over any $k$ consecutive macros differs from $ke/q$ by at most one, uniformly in initial phase. Equation (208.16) therefore gives the uniform bounded score discrepancy on complete macro blocks. Any physical window differs from such a block by initial and terminal fragments of at most five edges each. The boundary rows lie in a compact square, and the finite set of finite matrices bounds the normalized intermediate rows and fragment scores. Applying monotonicity and additive equivariance gives a uniform $O(1)$ discrepancy for the window as well. Taking a supremum over associated phases preserves that bound.
+
+For $k$ macros the binary branch word is constant on the intervals cut by the at most $2k$ preimages of the two partition endpoints. There are $O(k)$ possibilities, including the prescribed contact convention. At physical length $n$, the number of whole macros ranges over $O(n)$ possibilities. There are at most six choices for each initial or terminal cut position. Hence $\#\mathcal L_n=O(n^2)$. It is nonzero at every $n$. For any real $b$, every summand lies between $\exp(b\lambda n-|b|C)$ and $\exp(b\lambda n+|b|C)$ for one constant $C$. The logarithm divided by $n$ tends to $b\lambda$ because $\log\#\mathcal L_n/n\to0$. At $b=0$ this also proves the entropy assertion. $\square$
+
