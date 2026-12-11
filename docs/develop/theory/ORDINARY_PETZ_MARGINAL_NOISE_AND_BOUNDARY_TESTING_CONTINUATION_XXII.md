@@ -759,3 +759,421 @@ This is a proof-bearing ordinary Theory publication, with native intake;
 no Lean/kernel verification or frozen coverage is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 1152. Sharp bounded-spectrum canonical comparison
+
+This append continues §1151, published in Theory #1189 at
+`edd91da3b688a63e3819650aac49b68ff1b4402b`, and uses the
+fixed antecedent audit revision `334b046c5e1e16858903e8624921d4f1c949d094`.
+All spaces are finite dimensional, logarithms natural, trace norms full,
+and fidelity is root fidelity. The channel is the actual environmental
+partial trace, the source is $\rho=p\otimes\tau$, the reference is
+$\sigma$, and $Q=\operatorname{Tr}_E\sigma$,
+$\Delta=D(\rho\Vert\sigma)-D(p\Vert Q)<\infty$,
+$Y=\mathcal R_\sigma(p)$. The return and loss are those of §1151.2.
+The hypotheses below concern the actual compressed spectral measure,
+not merely the spectrum of the retained marginal. No earlier source
+bytes or claims are changed by this addition.
+
+At the fixed audit pin, XV Theorem 980.1 already proves the actual
+trace bound $e^2\le6\Delta$ for EVERY retained-qubit product source,
+and XV Corollary 980.3 proves its sharp supremum six. XV Corollary
+979.2 already includes $\Delta\ge1/2$. Accordingly the new bounded
+kernel result below is a sharp statement about the canonical
+amplitude comparison, with its separate fidelity consequence; the
+six trace corollary is not a new global trace theorem. The larger
+ceiling's trace coefficient $20/3$ is weaker than that prior six,
+while its canonical amplitude/fidelity conclusion is a different
+comparison. In particular the supplied amplitude manuscript's closing
+phrase "unresolved product-source improvement" does not describe the
+state of the fixed-pin repository. General correlated-source six is
+a separate question.
+
+**Lemma 1152.1 (The physical Schur and purification bridge).**
+For faithful $\tau,\sigma$, define on $R\otimes E\otimes F$
+$M=\sigma\otimes(\tau^T)^{-1}$,
+$V\psi=\psi\otimes|\sqrt\tau\rangle$,
+$W=\sqrt M VQ^{-1/2}$, $A(dx)=V^*1_M(dx)V$,
+$H=(V-W)^*(V-W)$ and $K=\log Q-V^*\log M V$.
+If $\ell(x)\ell(x)^T\preceq c B_x$ for every point in the support
+of $A$, with $B_x,\ell$ as in Lemma 1151.1, then
+$$
+H\preceq cK,\quad \operatorname{Tr}(pK)=\Delta,\quad
+F(\rho,Y)\ge\gamma=(1-c\Delta/2)_+,\quad
+\|\rho-Y\|_1^2\le4(1-\gamma^2)\le4c\Delta. \tag{1152.1}
+$$
+
+Proof. Vectorization gives $V^*V=W^*W=I$, $V^*MV=Q$ and
+$V^*\log M V=\operatorname{Tr}_E[(I\otimes\tau)\log\sigma]
+-\operatorname{Tr}(\tau\log\tau)I$. Product-log cancellation gives
+the loss identity. In a $\tau$ eigenbasis, cancellation of the ancillary
+square root gives
+$W\psi=(\sqrt\sigma\otimes I_F)(Q^{-1/2}\psi\otimes|I_E\rangle)$.
+Thus $\operatorname{Tr}_F VpV^*=\rho$ and
+$\operatorname{Tr}_F WpW^*=Y$, with the actual ordinary Petz formula.
+The matrix measure is positive and has exact moments $\int A=I$,
+$\int xA=Q$. In a full $Q$ eigenbasis these imply
+$$
+H_{ij}=\int (x-q_i)(x-q_j)\ell_i(x)\ell_j(x)A_{ij}(dx),\qquad
+K_{ij}=\int (x-q_i)(x-q_j)(B_x)_{ij}A_{ij}(dx). \tag{1152.2}
+$$
+For the second identity interpolate $\log$ at $q_i,q_j$, using the
+tangent at equality. The resolvent remainder is
+$1/(x+s)-L_{ij}[1/(\cdot+s)](x)
+=(x-q_i)(x-q_j)/[(x+s)(q_i+s)(q_j+s)]$;
+integrating fixes the stated sign. Schur multiply the hypothesized
+positive matrix by
+$\operatorname{diag}(x-q_i)A(dx)\operatorname{diag}(x-q_i)$ and sum.
+This proves $cK-H\succeq0$ without dividing by $x-q_i$.
+Purify $p$ once and use $V,W$ on the same purification. Their overlap
+$z=\operatorname{Tr}(pV^*W)$ satisfies
+$\operatorname{Re}z=1-\operatorname{Tr}(pH)/2$. Fidelity dominates
+$|z|$ and hence this real part; the overlap need not itself be real.
+Fuchs–van de Graaf and $1-(1-u/2)_+^2\le u$ for $u\ge0$ give
+(1152.1). In particular the fidelity bound comes directly from these
+physical purifications. $\square$
+
+**Lemma 1152.2 (Sharp pointwise bounded-spectrum comparison).**
+For retained qubit eigenvalues $q_1,q_2>0$, $q_1+q_2=1$, and
+$0<x\le1$, one has $\ell\ell^T\preceq(3/2)B_x$.
+The uniform pointwise coefficient $3/2$ is sharp. More generally,
+for each ceiling $L\ge1$ and $0<x\le L$,
+$$
+\ell\ell^T\preceq c_L B_x,\qquad
+c_L=\frac{2+\nu}{1+\nu},\qquad \nu=1/L. \tag{1152.3}
+$$
+Sharpness is asserted for $L=1$, not for the larger-ceiling formula.
+
+Proof. Order $a=\sqrt{q_1/x}\le b=\sqrt{q_2/x}$. Congruence by
+$\operatorname{diag}(a(1+a),b(1+b))$ after scaling to $x=1$ turns
+the claim into $R\succeq\alpha\mathbf1\mathbf1^T$, where
+$$
+R=G+2\operatorname{diag}(a,b)[B_1(a_i,a_j)]\operatorname{diag}(a,b),
+\quad G=\begin{pmatrix}1&k\\k&1\end{pmatrix},\quad
+k=\frac{2ab\log(b/a)}{b^2-a^2},\quad
+\alpha=\frac{1+\nu}{2+\nu}. \tag{1152.4}
+$$
+Here $a_1=a,a_2=b$, $B_1(u,v)=\int_0^\infty
+[(1+s)(u+s)(v+s)]^{-1}ds$, and $k=1$ at equality.
+This is the exact square-root pole identity (1151.2), independently
+verified there by its squared and unsquared residues (1151.3).
+The added term is a positive Gram. Since $R$ is real symmetric,
+real test vectors suffice; a complex quadratic form is the sum of its
+real and imaginary quadratic forms. For $uv\le0$,
+$(u,v)G(u,v)^T=(1-k)(u^2+v^2)+k(u+v)^2\ge(u+v)^2$.
+On $uv\ge0$ use the entrywise bounds
+$$
+R_{11}\ge1,\quad R_{12}\ge k,\quad
+R_{22}\ge1+\min(b^2,1), \tag{1152.5}
+$$
+since $b/(b+s)\ge\min(b,1)/(1+s)$ and
+$2\int_0^\infty(1+s)^{-3}ds=1$.
+If $k\ge2\alpha-1$, the two eigenvectors of $G$ already give
+$G\succeq\alpha\mathbf1\mathbf1^T$. Otherwise, if $b^2\ge\nu$,
+(1152.5) and weighted Cauchy–Schwarz give the claim on the same-sign
+cone, because $\nu\le1$ and
+$(u+v)^2\le(2+\nu)(u^2+(1+\nu)v^2)/(1+\nu)$.
+In the remaining case set $\delta=\nu-b^2>0$.
+Then $a^2+b^2=1/x\ge\nu$ and $a\le b<1$, so
+$\delta\le a^2\le a/b\le k$. The last inequality follows from
+$\log(1/t)\ge(1-t^2)/2$ at $t=a/b\le1$.
+Subtract $\alpha\mathbf1\mathbf1^T$ from the same-sign lower matrix
+$\left(\begin{smallmatrix}1&k\\k&1+\nu-\delta\end{smallmatrix}\right)$.
+Its diagonals are nonnegative, and its determinant is
+$$
+2\alpha k-k^2-(1-\alpha)\delta
+\ge k(3\alpha-1-k)\ge0, \tag{1152.6}
+$$
+where $k<2\alpha-1$ gives the last sign. This proves (1152.3),
+including $\nu=1$, where $c_L=3/2$.
+For sharpness set $x=1$, $q_1\downarrow0$, $q_2\uparrow1$.
+Then $k\to0$ and $R\to\operatorname{diag}(1,2)$.
+Indeed $a^2B_1(a,a)\to0$ by dominated convergence, using for $a\le1$
+$(a/(a+s))^2/(1+s)\le(1+s)^{-3}$; the mixed term vanishes by Gram
+Cauchy–Schwarz and the second added diagonal tends to one.
+Thus $\mathbf1^TR^{-1}\mathbf1\to3/2$, the exact rank-one comparison
+criterion. All positive coincident poles follow by continuity. $\square$
+
+**Theorem 1152.3 (Physical bounded-spectrum sectors).**
+Let the retained space be a qubit and $\tau$ faithful. If its actual
+compressed spectral measure $A$ is supported in $[0,L]$, $L\ge1$,
+then, for every retained density $p$ and every reference with finite
+loss,
+$$
+\|\rho-Y\|_1^2\le4c_L\Delta,\qquad
+F(\rho,Y)\ge(1-c_L\Delta/2)_+. \tag{1152.7}
+$$
+In particular $L=1$ gives $e^2\le6\Delta$ and
+$F\ge(1-3\Delta/4)_+$, with no marginal eigenvalue floor.
+A sufficient physical condition is
+$[\sigma,I\otimes\tau]=0$ and $\sigma\preceq L I\otimes\tau$.
+It includes classical matched flags with arbitrary coherent retained
+conditional densities at $L=1$. In the commuting sector with the
+reference's environmental marginal also exactly $\tau$, $L=2$ always
+suffices, yielding $e^2\le(20/3)\Delta$.
+
+Proof. For faithful data apply Lemmas 1152.1–1152.2. To verify the
+sufficient condition, write $\tau=\sum_t tP_t$. The reference preserves
+$R\otimes P_t E$. The vectorized $V$ pairs the environmental and
+ancillary copies only within equal-$t$ blocks, and $M$ preserves these
+blocks. On them its eigenvalues are those of $\sigma_t/t$, bounded
+by $L$. Cross-block eigenvalues of $M$ have zero compressed measure.
+This proves the hypothesis on the actual $A$, including degenerate
+quantum environmental blocks. For classical flags,
+$\sigma=\sum_j\tau_j\sigma_j\otimes|j\rangle\langle j|$ and
+$\sigma_j\preceq I$, regardless of retained coherence.
+If $\operatorname{Tr}_R\sigma=\tau$, the two retained diagonal blocks
+of $\sigma$ are each bounded by $\tau$. Positive-block
+Cauchy–Schwarz gives $\sigma\preceq2\,\operatorname{pinch}_R\sigma
+\preceq2I\otimes\tau$. Commutation then supplies the asserted $L=2$
+compression bound. No separability of $\sigma$ was used.
+
+For singular $\sigma$ and faithful $\tau$, one can preserve the
+compressed ceiling without presuming that a physical regularization
+does so: use the abstract positive compression
+$M_\eta=(1-\eta)M+\eta I/2$, with the same $V$ and
+$Q_\eta=(1-\eta)Q+\eta I/2$. Its compressed measure has support in
+$[0,L]$, and $\operatorname{Tr}Q_\eta=1$. The bridge proof through
+$H_\eta\preceq c_LK_\eta$ only uses these compression moments.
+For $Q>0$, $W_\eta=\sqrt{M_\eta}VQ_\eta^{-1/2}\to W$.
+Finite relative entropy gives
+$\operatorname{Tr}(VpV^*1_{\ker M})=0$, since its environmental
+partial trace is $\rho$ supported by $\sigma$.
+Spectral calculus therefore gives
+$\operatorname{Tr}(pK_\eta)\to\Delta$ and $\operatorname{Tr}(pH_\eta)
+\to\operatorname{Tr}(pH)$. The limiting $W$ is the actual ordinary
+Petz isometry. Applying its purification bound proves (1152.7).
+If $Q$ is singular, positivity confines $\sigma$ to its retained
+support and finite loss confines $p$ there. This is a one-dimensional
+retained problem, with coefficient four by §1151, hence also (1152.7).
+For the stated sufficient condition with singular $\tau$,
+$\sigma\preceq L I\otimes\tau$ confines both states to
+$R\otimes\operatorname{supp}\tau$; restrict there first. This is also
+the zero-weight rule for matched classical flags. No unrestricted
+singular-$\tau$ compression identification is assumed. $\square$
+
+## 1153. Actual rare flags attain the canonical amplitude coefficient
+
+The constant $c(Q)$ is the inverse normalized-Cauchy Gram functional
+(1151.1). The next result strengthens abstract compression sharpness
+to the canonical amplitudes of actual product-source states. It does
+not establish trace-score sharpness.
+
+**Proposition 1153.1 (Physical amplitude attainment at fixed spectrum).**
+For each faithful retained density $Q$, the least constant valid in
+$\operatorname{Tr}(pH)\le c\Delta$ for all physical product-source
+experiments with this $Q$ is exactly $c(Q)$. Faithful references on
+two classical environmental flags suffice to approach it. Their true
+squared trace-error score tends to zero in the first limit.
+
+Proof. First let all $d$ eigenvalues be distinct. In their basis take
+$\psi=d^{-1/2}\mathbf1$, $p=\psi\psi^*$ and the real unit vector
+$v$ proportional to $\operatorname{diag}(\sqrt{q_i})G^{-1}\mathbf1$.
+For fixed $x>0$ put $X_x=I+xvv^*$ and choose
+$0<\varepsilon<\min(1,\|Q^{-1/2}X_xQ^{-1/2}\|^{-1})$.
+The actual source and reference are
+$$
+\tau_\varepsilon=\operatorname{diag}(1-\varepsilon,\varepsilon),
+\quad \rho_\varepsilon=p\otimes\tau_\varepsilon,\quad
+\sigma_\varepsilon=(Q-\varepsilon X_x)\otimes|0\rangle\langle0|
++\varepsilon X_x\otimes|1\rangle\langle1|. \tag{1153.1}
+$$
+The reference is faithful, positive, trace one and has exact retained
+marginal $Q$. Its environmental marginal can differ from the source's;
+$X_x$ is a conditional matrix, not a conditional density.
+The actual compression has matrices
+$M_0=(Q-\varepsilon X_x)/(1-\varepsilon)$ and $M_1=X_x$ at the
+source flag weights. Their weighted average is exactly $Q$.
+With $h_\varepsilon=\operatorname{Tr}(pH_\varepsilon)$,
+Fréchet differentiation at fixed $x$ gives
+$$
+\frac{\Delta_\varepsilon}{\varepsilon}\longrightarrow
+A_x=\langle\psi,[\log Q-\log X_x+
+\mathrm D\log_Q(X_x-Q)]\psi\rangle,\qquad
+\frac{h_\varepsilon}{\varepsilon}\longrightarrow
+B_x=\|(I-\sqrt{X_x}Q^{-1/2})\psi\|^2. \tag{1153.2}
+$$
+The abundant-flag contribution to $h_\varepsilon$ is $O_x(\varepsilon^2)$.
+Now $\log X_x=\log(1+x)vv^*$ and
+$\sqrt{X_x}=I+(\sqrt{1+x}-1)vv^*$. Hence
+$$
+A_x/x\to\langle\psi,\mathrm D\log_Q(vv^*)\psi\rangle,
+\qquad B_x/x\to|v^*Q^{-1/2}\psi|^2. \tag{1153.3}
+$$
+For $c_i=v_i\psi_i/\sqrt{q_i}$ the numerator is
+$|\mathbf1^Tc|^2$, the denominator is $c^*Gc$, by
+$\mathrm D\log_Q(T)=\int_0^\infty(Q+s)^{-1}T(Q+s)^{-1}ds$.
+The chosen vector makes $c$ proportional to $G^{-1}\mathbf1$, so
+$$
+\lim_{x\to\infty}\lim_{\varepsilon\downarrow0}
+\frac{h_\varepsilon}{\Delta_\varepsilon}=c(Q). \tag{1153.4}
+$$
+The limiting denominator in (1153.3) is positive; thus $A_x>0$ for
+all sufficiently large fixed $x$, as needed for the quotients.
+For repeated eigenvalues choose one vector per eigenspace, support
+$\psi$ there, and use the same construction; keep the other directions
+of $X_x$ equal to one. This includes the scalar spectrum, where $c=1$.
+The upper bound is Theorem 1151.2.
+Finally the true returned flag blocks are
+$w_j\sqrt{M_j}Q^{-1/2}pQ^{-1/2}\sqrt{M_j}$.
+For each fixed $x$, smoothness at $M_0=Q$ bounds the abundant-block
+trace error by $O_x(\varepsilon)$, while the rare block has its explicit
+factor $\varepsilon$. Thus $e_\varepsilon=O_x(\varepsilon)$ and
+$e_\varepsilon^2/\Delta_\varepsilon\to0$ whenever $A_x>0$.
+This is an amplitude obstruction in the actual Petz model, with no
+trace-score lower bound inferred from it. $\square$
+
+**Corollary 1153.2 (A direct nonlinear route to a prior six range).**
+For arbitrary product-source retained-qubit data, without a compressed
+ceiling, coefficient six holds whenever $\Delta\ge1/2$. More precisely,
+if $c=c(Q)>3/2$, it suffices that
+$\Delta\ge4/c-6/c^2$; if $c\le3/2$, it holds at every loss.
+
+Proof. Use $1\le c\le2$ and the actual purification bound
+$e^2\le4[1-(1-c\Delta/2)_+^2]$ from Theorem 1151.2.
+For $\Delta\le2/c$ this is $4c\Delta-c^2\Delta^2$; solving its
+comparison with $6\Delta$ gives the stated threshold.
+For $\Delta\ge2/c\ge1$, the bound $e^2\le4\le6\Delta$ suffices.
+The threshold is increasing on $[3/2,2]$ and equals $1/2$ at two.
+The scalar and singular supported cases have $c=1$. $\square$
+
+## 1154. Exact confluent coefficient and logarithmic canonical growth
+
+**Theorem 1154.1 (Legendre evaluation of the confluent profile).**
+Fix $r\ge1$ and let the distinct retained eigenvalues of $Q_\epsilon$
+be proportional to $e^{2j\epsilon}$, $0\le j<r$, with
+$\epsilon>0$. Then
+$$
+\lim_{\epsilon\downarrow0}c(Q_\epsilon)
+=S_r=\sum_{m=0}^{\lfloor(r-1)/2\rfloor}
+\frac{(4m+1)\binom{2m}{m}^{4}}{256^m}
+=\frac4{\pi^2}\log r+O(1). \tag{1154.1}
+$$
+For every prescribed condition-number cap strictly greater than one,
+physical product-source canonical amplitude coefficients are unbounded
+as retained dimension grows, even within that cap. This does not assert
+unbounded physical trace scores in this class.
+
+Proof. The probability measure
+$d\mu(\xi)=(\pi/4)\operatorname{sech}^2(\pi\xi/2)d\xi$ has
+characteristic function $t/\sinh t$. Substitution $y=e^{\pi\xi}$
+gives $d\mu=dy/(1+y)^2$ and the beta integral
+$B(1+it/\pi,1-it/\pi)=t/\sinh t$ by reflection of Gamma.
+Thus $G$ is the Gram of $e^{it_j\xi}$, where
+$t_j=\tfrac12\log q_j$. Common translation is unitary and does not
+change evaluation at zero, so take $t_j=j\epsilon$.
+The squared norm of evaluation at zero on this exponential span is
+$\mathbf1^TG^{-1}\mathbf1$. In the finite-difference basis
+$b_n=((e^{i\epsilon\xi}-1)/\epsilon)^n$, $0\le n<r$, evaluation
+has coordinates $(1,0,\ldots,0)$. The inequality
+$|e^{iy}-1|\le|y|$ and finite logistic moments give
+$b_n\to(i\xi)^n$ in $L^2(\mu)$. The polynomial Gram limit is positive
+definite, since its density is positive everywhere. Finite-dimensional
+inversion is continuous. The desired limit is therefore the squared
+norm of evaluation at zero on polynomials of degree less than $r$.
+
+Put $x=\xi/2$, with density
+$w(x)=(\pi/2)\operatorname{sech}^2(\pi x)$. For shifted Legendre
+polynomials $L_n(t)=P_n(1-2t)$ define
+$$
+f_n(x)=i^n n!\frac{\cosh(\pi x)}\pi
+\int_0^1 t^{-1/2+ix}(1-t)^{-1/2-ix}L_n(t)\,dt. \tag{1154.2}
+$$
+For a monomial $t^k$ the normalized integral equals
+$(1/2+ix)_k/k!$, by the beta formula. Thus $f_n$ is a polynomial
+of exact degree $n$. With $t=e^s/(1+e^s)$ the integral in (1154.2)
+is the Fourier transform, using $e^{ixs}$, of
+$g_n(s)=\sqrt{t(1-t)}L_n(t)$. Plancherel with factor $2\pi$ gives
+$$
+\int_{\mathbb R} f_n(x)\overline{f_m(x)}w(x)dx
+=i^{n-m}n!m!\int_{\mathbb R}g_n(s)g_m(s)ds
+=\frac{(n!)^2}{2n+1}\,1_{n=m}. \tag{1154.3}
+$$
+Indeed the multiplying factor before Fourier integration is
+$1/(2\pi)$, and $g_ng_m\,ds=L_n(t)L_m(t)\,dt$.
+These functions decay exponentially, so Plancherel applies directly.
+At zero the normalized integral is
+$\pi^{-1}\int_0^\pi P_n(\cos\theta)d\theta$.
+Factor the generating function as
+$(1-z e^{i\theta})^{-1/2}(1-z e^{-i\theta})^{-1/2}$ for $|z|<1$.
+The half-circle average equals the full-period average by reflection;
+only equal Fourier indices survive. Thus the average is zero for odd
+$n$ and $\binom{2m}{m}^2/16^m$ for $n=2m$.
+The polynomials $f_0,\ldots,f_{r-1}$ form an orthogonal basis, and
+summing $|f_n(0)|^2/\|f_n\|^2$ gives exactly $S_r$ in (1154.1).
+Stirling gives $\binom{2m}{m}=4^m(\pi m)^{-1/2}(1+O(m^{-1}))$,
+so the $m$th nonzero summand is $4/(\pi^2m)+O(m^{-2})$ for $m\ge1$.
+Summing proves the logarithmic rate, including its coefficient.
+
+Given a cap $\kappa>1$, for each fixed $r>1$ choose
+$0<\epsilon<\log\kappa/[2(r-1)]$ small enough that
+$|c(Q_\epsilon)-S_r|<1$. Its condition number is then less than
+$\kappa$. Proposition 1153.1 gives faithful two-flag references with
+canonical ratio arbitrarily close to this $c(Q_\epsilon)$.
+As $S_r\to\infty$ this proves the physical amplitude assertion.
+Exactly scalar $Q$ has one distinct eigenvalue and $c(Q)=1$; merging
+nodes at equality discards derivative directions retained by the
+confluent limit. There is no continuity claim across that rank change.
+$\square$
+
+### 1154.1. Audit, replay, antecedents and scope
+
+The supplied [bounded-spectrum proof](../../../replay/petz-refinements/bounded-spectrum-six.txt),
+[physical amplitude proof](../../../replay/petz-refinements/physical-amplitude-obstruction.txt),
+and [confluent proof](../../../replay/petz-refinements/confluent-log-growth.txt)
+are preserved unchanged. The independent [audit](../../../replay/petz-refinements/audit.txt)
+checks the entire chain. The supplied [Pro audit](../../../replay/petz-refinements/six-audit-answer.txt)
+certified the bounded pointwise argument conditionally on the pole identity
+and physical bridge; Lemma 1151.1 proves that identity and Lemma 1152.1
+displays the bridge. It is not represented as a Pro audit of the later
+rare-flag or Legendre results. Its receipt is preserved in the bundle.
+The source's integrable domination at $a\downarrow0$ is made explicit
+above. Abstract regularization closes the actual compressed-ceiling
+endpoint without assuming it is preserved by arbitrary physical mixing.
+
+Run `python3 -B confluent_replay.py` and
+`python3 -B independent_replay.py` in the
+[replay directory](../../../replay/petz-refinements), with assertions
+enabled, Python 3 and SymPy 1.14.0. The supplied replay obtains 24 exact
+confluent coefficients from characteristic moments. The independently
+written replay checks both residue identities, the ceiling determinants,
+121 Legendre cross-moment identities through degree ten, eleven full
+Hankel evaluation coefficients, and the rare-flag optimizer algebra.
+Their committed outputs are exact finite certificates. The universal
+kernel inequality, physical bridge, supported limits and logarithmic
+asymptotic are proved above, not inferred from these finite cases.
+
+This is `repo-derived` ordinary Theory mathematics. §1151 and its
+explicit antecedents retain credit for the exact pole identity,
+product compression, inverse-Gram functional and spectral-count bound.
+XIV Theorem 975.1 already treats a different finite spectral-ceiling
+sector using both actual marginals and an environmental condition ratio.
+XV Theorem 980.1 and Corollary 980.3 already give the global sharp
+product-source trace six; XV Corollary 979.2 already contains the
+positive-loss range of Corollary 1153.2. These trace antecedents retain
+credit and are stronger in trace scope than the bounded sector here.
+XVII Proposition 1029.2 already uses logistic Fourier Grams and confluent
+bases in the Schur-decoder setting; the normalized-Cauchy functional is
+XVII Theorem 1029.1. The new supplied results here are the sharp all-ratio
+bounded-compression amplitude coefficient, its ceiling continuation
+and fidelity consequence, actual rare-flag
+canonical attainment, and the exact confluent Legendre sum and rate.
+Beta/reflection identities, Plancherel, Legendre orthogonality and
+Stirling are classical tools; no exhaustive external-priority claim is
+made. The root research author supplied these three proofs and the
+moment replay. This publication auditor independently checked them,
+wrote the second replay, and expanded the physical and support proofs.
+Exact input/output hashes and the parent binding are in the
+[provenance bundle](../../../replay/petz-refinements/provenance.json).
+
+The proof here recovers coefficient six in the stated bounded-compression
+sector and positive-loss qubit range, with global product-source trace
+six already credited to XV §980. General correlated-source six and
+physical trace sharpness of $4c(Q)$ are not proved here. For qubits
+with $c(Q)>3/2$, the prior trace six already rules out optimality of
+$4c(Q)$. The canonical amplitude obstruction and
+its logarithmic growth supply none of those missing trace conclusions.
+This append does not complete request #1751's Lean formalization and
+asserts no Lean/kernel verification or frozen coverage.
+
+## 追加锚（本行以下为增补区）

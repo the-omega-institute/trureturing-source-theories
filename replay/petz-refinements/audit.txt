@@ -1,0 +1,105 @@
+Definitive independent audit — Petz refinements, 2026-12-11
+
+Verdict: the mathematical derivations PASS; the supplied claim that the
+small-loss product-source six remains unresolved requires an antecedent
+correction. The definitive append supplies that correction explicitly.
+Baseline antecedent pin: 334b046c5e1e16858903e8624921d4f1c949d094.
+The parent is §1151 (Theory #1189); the publication manifest binds its exact merge.
+
+1. Schur/purification bridge. The exact zeroth/first moments of the actual
+compression give both H and K, with the positive logarithmic interpolation
+remainder. Schur multiplication preserves positivity. V and W are isometries
+of the source and the actual ordinary Petz return, respectively. The overlap
+need not be real: its REAL PART is 1-Tr(pH)/2. Root fidelity dominates its
+modulus. The separate fidelity and full trace bounds consequently follow.
+The parent explicitly proves the distinct-pole identity the supplied Pro
+review withheld judgment on. The append displays the full bridge again.
+
+2. Bounded compressed spectrum. The real same/opposite-sign decomposition
+is valid for complex Loewner order by splitting real and imaginary parts.
+The same-sign diagonal and offdiagonal bounds and the determinant sign are
+correct. The limiting R=diag(1,2) proves sharpness of 3/2 for the POINTWISE
+kernel. An integrable domination for its small-a diagonal is (1+s)^(-3).
+It does not prove physical trace-score sharpness of six.
+
+3. Arbitrary ceiling. For L>=1, nu=1/L and alpha=(1+nu)/(2+nu), the initial
+k>=2alpha-1 Gram branch, b^2>=nu diagonal branch and remaining determinant
+2alpha*k-k^2-(1-alpha)*delta>=k(3alpha-1-k)>=0 all pass. The coefficient is
+c_L=(2+nu)/(1+nu). No optimality claim is made for L>1. A ceiling below one
+is covered by L=1. Commutation with I tensor tau must be used to identify
+the actual compressed support; sigma<=L I tensor tau alone is not used as
+a replacement for that identification. Matching the environmental marginal
+and retained dimension two give sigma<=2 I tensor tau by two-block pinching;
+combined with commutation this yields 20/3. Quantum degenerate blocks and
+coherent conditional densities are allowed.
+
+4. Endpoints. At faithful tau, a singular reference with finite loss is
+handled by abstract M_eta=(1-eta)M+eta I/2. Its compressed ceiling is preserved,
+Q_eta remains normalized, its loss expectation converges by the source
+support condition, and W_eta converges to the actual physical Petz isometry.
+An arbitrary physical mixing was not presumed to preserve an abstract
+compressed ceiling. Singular environmental states in the sufficient physical
+sector are treated by sigma<=L I tensor tau support reduction; unrestricted
+singular-tau compression is not claimed. Singular Q reduces to rank one.
+
+5. Actual rare flags. The two joint reference blocks are strictly positive
+for the explicit epsilon interval and have exact retained marginal Q and
+trace one. The conditional X_x is not required to be a density: the reference
+environmental marginal can differ from the source's. The Frechet expansion
+has sign Dlog_Q(X_x-Q) and gives (1153.2). The x-leading denominator is c*G*c,
+and the numerator |1^T c|^2, with c proportional to G^-1 1. Thus iterated
+physical canonical amplitude ratio attains c(Q), including repeated-spectrum
+restriction to one vector per eigenspace. For fixed x the true trace error
+is O(epsilon), while loss is epsilon*A_x+o(epsilon), A_x>0 for large x.
+Its squared trace score therefore tends to ZERO. This supplies no obstruction
+to a stronger physical trace theorem. For qubits with c(Q)>3/2, the prior
+trace six in XV 980.1 already excludes trace optimality of 4c(Q).
+
+6. Positive-loss qubit range. The nonlinear fidelity bound gives coefficient
+six for Delta>=(4c-6)/c^2 when c>3/2 and at every loss otherwise. The maximum
+of this threshold for c<=2 is 1/2. The clipped-fidelity branch is also covered.
+
+7. Confluent coefficient. The logistic characteristic function is t/sinh(t).
+Finite differences converge in L2 by finite moments and the limiting polynomial
+Gram is positive definite; evaluation has coordinates (1,0,...). The scaling
+xi=2x gives w=(pi/2)sech^2(pi*x). The beta-Legendre polynomial transform has
+norm (n!)^2/(2n+1), with the Plancherel factor 2*pi cancelling the prefactor
+1/(2*pi). Evaluation vanishes at odd n and its even normalized value is
+binom(2m,m)^2/16^m. Hence the exact sum is
+ sum_{m<=floor((r-1)/2)} (4m+1)binom(2m,m)^4/256^m.
+Stirling yields summand 4/(pi^2*m)+O(m^-2), proving (4/pi^2)log r+O(1).
+The dimension-first, epsilon-second choice gives any cap kappa>1, followed
+by the rare-flag limits. Exactly scalar Q has c=1; equality merges nodes
+and drops confluent derivative directions, so there is no contradiction.
+
+8. Decisive prior-source correction. At the FIXED baseline, XV Theorem
+980.1 already proves global finite product-source trace six, with no ceiling,
+and Corollary 980.3 proves its sharp supremum six. Corollary 979.2 already
+gives Delta>=1/2. The exact XV blob is 06e7aac2db8f54536577de36d5629b6ae146ed99
+at both the baseline and the audited local source. Later XX section 1124
+explicitly reuses the global product-source six. Therefore the supplied
+amplitude manuscript's final description of an unresolved product-source
+improvement is inaccurate against this baseline. The new contribution is
+the bounded POINTWISE canonical comparison and fidelity consequence, actual
+canonical amplitude attainment, and exact confluent rate. The bounded six
+is not a new global trace theorem; 20/3 is weaker in trace than the known six.
+Global correlated-source six remains a separate problem. The original input
+bytes remain preserved; this correction is carried by the new append.
+
+9. Replay and attribution. The supplied 24-dimensional rational moment
+replay passes unchanged. The independent SymPy replay passes both rational
+pole decompositions, the general ceiling determinants, 121 full Legendre
+cross-moment checks through degree ten, full (odd and even) Hankel evaluation
+checks for dimensions 1 through 11, and rare-flag optimizer algebra. Finite
+checks supplement the universal proofs; they do not establish the limits.
+The fixed-pin local antecedent search finds XIV Theorem 975.1 for a different
+spectral-ceiling sector, and XVII Theorem 1029.1/Proposition 1029.2 for the
+inverse Gram and logistic confluent bases in the Schur setting. §1151's
+explicit antecedent credits persist. No exhaustive external-priority claim.
+The supplied Pro audit supports the bounded kernel conditionally; it did
+not audit the later amplitude or Legendre results.
+
+Delivery scope: ordinary Theory proof, native intake and exact replay.
+No Lean/kernel acceptance or frozen coverage. General correlated-source six,
+physical trace sharpness of 4c(Q),
+and a dimension-independent physical trace obstruction are not proved here.

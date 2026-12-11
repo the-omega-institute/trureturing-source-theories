@@ -1,0 +1,14 @@
+**Corollary 1153.2 (A direct nonlinear route to a prior six range).**
+For arbitrary product-source retained-qubit data, without a compressed
+ceiling, coefficient six holds whenever $\Delta\ge1/2$. More precisely,
+if $c=c(Q)>3/2$, it suffices that
+$\Delta\ge4/c-6/c^2$; if $c\le3/2$, it holds at every loss.
+
+Proof. Use $1\le c\le2$ and the actual purification bound
+$e^2\le4[1-(1-c\Delta/2)_+^2]$ from Theorem 1151.2.
+For $\Delta\le2/c$ this is $4c\Delta-c^2\Delta^2$; solving its
+comparison with $6\Delta$ gives the stated threshold.
+For $\Delta\ge2/c\ge1$, the bound $e^2\le4\le6\Delta$ suffices.
+The threshold is increasing on $[3/2,2]$ and equals $1/2$ at two.
+The scalar and singular supported cases have $c=1$. $\square$
+

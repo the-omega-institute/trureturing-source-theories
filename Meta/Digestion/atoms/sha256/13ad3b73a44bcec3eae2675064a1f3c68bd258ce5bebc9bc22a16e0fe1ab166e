@@ -1,0 +1,64 @@
+**Proposition 1153.1 (Physical amplitude attainment at fixed spectrum).**
+For each faithful retained density $Q$, the least constant valid in
+$\operatorname{Tr}(pH)\le c\Delta$ for all physical product-source
+experiments with this $Q$ is exactly $c(Q)$. Faithful references on
+two classical environmental flags suffice to approach it. Their true
+squared trace-error score tends to zero in the first limit.
+
+Proof. First let all $d$ eigenvalues be distinct. In their basis take
+$\psi=d^{-1/2}\mathbf1$, $p=\psi\psi^*$ and the real unit vector
+$v$ proportional to $\operatorname{diag}(\sqrt{q_i})G^{-1}\mathbf1$.
+For fixed $x>0$ put $X_x=I+xvv^*$ and choose
+$0<\varepsilon<\min(1,\|Q^{-1/2}X_xQ^{-1/2}\|^{-1})$.
+The actual source and reference are
+$$
+\tau_\varepsilon=\operatorname{diag}(1-\varepsilon,\varepsilon),
+\quad \rho_\varepsilon=p\otimes\tau_\varepsilon,\quad
+\sigma_\varepsilon=(Q-\varepsilon X_x)\otimes|0\rangle\langle0|
++\varepsilon X_x\otimes|1\rangle\langle1|. \tag{1153.1}
+$$
+The reference is faithful, positive, trace one and has exact retained
+marginal $Q$. Its environmental marginal can differ from the source's;
+$X_x$ is a conditional matrix, not a conditional density.
+The actual compression has matrices
+$M_0=(Q-\varepsilon X_x)/(1-\varepsilon)$ and $M_1=X_x$ at the
+source flag weights. Their weighted average is exactly $Q$.
+With $h_\varepsilon=\operatorname{Tr}(pH_\varepsilon)$,
+Fréchet differentiation at fixed $x$ gives
+$$
+\frac{\Delta_\varepsilon}{\varepsilon}\longrightarrow
+A_x=\langle\psi,[\log Q-\log X_x+
+\mathrm D\log_Q(X_x-Q)]\psi\rangle,\qquad
+\frac{h_\varepsilon}{\varepsilon}\longrightarrow
+B_x=\|(I-\sqrt{X_x}Q^{-1/2})\psi\|^2. \tag{1153.2}
+$$
+The abundant-flag contribution to $h_\varepsilon$ is $O_x(\varepsilon^2)$.
+Now $\log X_x=\log(1+x)vv^*$ and
+$\sqrt{X_x}=I+(\sqrt{1+x}-1)vv^*$. Hence
+$$
+A_x/x\to\langle\psi,\mathrm D\log_Q(vv^*)\psi\rangle,
+\qquad B_x/x\to|v^*Q^{-1/2}\psi|^2. \tag{1153.3}
+$$
+For $c_i=v_i\psi_i/\sqrt{q_i}$ the numerator is
+$|\mathbf1^Tc|^2$, the denominator is $c^*Gc$, by
+$\mathrm D\log_Q(T)=\int_0^\infty(Q+s)^{-1}T(Q+s)^{-1}ds$.
+The chosen vector makes $c$ proportional to $G^{-1}\mathbf1$, so
+$$
+\lim_{x\to\infty}\lim_{\varepsilon\downarrow0}
+\frac{h_\varepsilon}{\Delta_\varepsilon}=c(Q). \tag{1153.4}
+$$
+The limiting denominator in (1153.3) is positive; thus $A_x>0$ for
+all sufficiently large fixed $x$, as needed for the quotients.
+For repeated eigenvalues choose one vector per eigenspace, support
+$\psi$ there, and use the same construction; keep the other directions
+of $X_x$ equal to one. This includes the scalar spectrum, where $c=1$.
+The upper bound is Theorem 1151.2.
+Finally the true returned flag blocks are
+$w_j\sqrt{M_j}Q^{-1/2}pQ^{-1/2}\sqrt{M_j}$.
+For each fixed $x$, smoothness at $M_0=Q$ bounds the abundant-block
+trace error by $O_x(\varepsilon)$, while the rare block has its explicit
+factor $\varepsilon$. Thus $e_\varepsilon=O_x(\varepsilon)$ and
+$e_\varepsilon^2/\Delta_\varepsilon\to0$ whenever $A_x>0$.
+This is an amplitude obstruction in the actual Petz model, with no
+trace-score lower bound inferred from it. $\square$
+

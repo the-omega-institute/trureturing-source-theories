@@ -1,0 +1,82 @@
+Exact confluent spectral growth of the canonical Petz constant
+
+Let c(Q) be the sharp pointwise compression coefficient in proof.txt,
+also realized by actual flagged states for canonical amplitudes in
+physical-amplitude-obstruction.txt. Fix r and choose distinct retained
+eigenvalues proportional to exp(2j epsilon), 0<=j<r. As epsilon->0,
+the condition number tends to one, but
+   c(Q) -> sum_(m=0)^floor((r-1)/2)
+          (4m+1) binom(2m,m)^4 / 256^m.                 (1)
+In particular this limit is (4/pi^2) log r+O(1). Thus for any
+prescribed condition-number cap greater than one, finite-dimensional
+product-source examples with that cap have unbounded sharp
+canonical-purification coefficient as r grows. This conclusion
+uses the actual recovery amplitude. The physical trace norm is
+a separate comparison, as the rare flag witness explicitly shows.
+
+1. Confluent Gram limit.
+
+With t_j=(1/2)log q_j, the normalized Cauchy Gram G of proof.txt is
+the Gram of exp(i t_j xi) for the probability measure
+   dmu(xi)=(pi/4) sech^2(pi xi/2) dxi.
+Indeed its characteristic function is t/sinh t. One elementary
+verification substitutes y=exp(pi xi), which changes the density
+to dy/(1+y)^2 on the positive halfline. The characteristic function
+is the beta integral B(1+it/pi,1-it/pi)=t/sinh t, by the Gamma
+reflection formula. A common translation of the nodes does not
+change G, so use nodes j epsilon. The number c(Q)=1^T G^(-1)1
+is the squared norm of the evaluation functional that assigns
+one to each exponential basis vector. In the finite-difference
+basis b_n=((exp(i epsilon xi)-1)/epsilon)^n, 0<=n<r, the values
+are 1 for n=0 and 0 elsewhere. Each b_n converges in L2(mu)
+to (i xi)^n by |exp(i y)-1|<=|y| and the finite moments. The
+limiting polynomial Gram is positive definite. Inversion on this
+fixed dimension is continuous. Consequently the limit is the
+squared norm of polynomial evaluation at zero in degree <r.
+
+2. Evaluation by the Legendre transform.
+
+Set x=xi/2, so the pushforward density is
+   w(x)=(pi/2) sech^2(pi x).
+Evaluation at zero is unchanged by the scaling. Let
+   L_n(t)=P_n(1-2t)
+be the shifted Legendre polynomial, normalized L_n(0)=1. Define
+   f_n(x)=i^n n! (cosh(pi x)/pi)
+          integral_0^1 t^(-1/2+ix)(1-t)^(-1/2-ix) L_n(t) dt.
+The beta integral for each monomial t^k shows that the scaled
+integral is the polynomial obtained by substituting
+(1/2+ix)_k/k! for t^k in L_n. Thus f_n is a polynomial of
+exact degree n, with leading coefficient real and nonzero.
+With t=exp(s)/(1+exp(s)) the integral is the Fourier transform
+of g_n(s)=sqrt(t(1-t))*L_n(t). Parseval gives
+   int f_n(x) conj(f_m(x)) w(x) dx
+      = i^(n-m) n! m! int g_n(s)g_m(s) ds
+      = i^(n-m) n! m! int_0^1 L_n(t)L_m(t) dt.
+This is zero for n!=m, and (n!)^2/(2n+1) otherwise. All functions
+g_n are square integrable and exponentially decaying, so the
+transform calculation has no boundary term.
+
+At x=0 the normalized integral in f_n is the average of
+P_n(cos theta) over 0<=theta<=pi. Apply the Legendre generating
+function in its factorized form
+   (1-rho e^(i theta))^(-1/2)(1-rho e^(-i theta))^(-1/2)
+for |rho|<1. The average over [0,pi] equals over a full period
+by cosine symmetry. Only equal Fourier indices survive, giving
+zero at odd n, and binom(2m,m)^2/16^m at n=2m. In degree <r the
+squared norm of evaluation at zero is the sum of
+|f_n(0)|^2 / ||f_n||^2. This yields (1). Central binomial Stirling
+asymptotics gives term 4/(pi^2 m)+O(1/m^2) for m>=1, proving
+the logarithmic growth.
+
+3. Actual fixed-condition reference and decision implications.
+
+For each r take an epsilon>0 small enough that the positive
+eigenvalue ratio is below the prescribed cap and c(Q) is within
+one of (1). Use the actual faithful two-flag references of
+physical-amplitude-obstruction.txt to realize H/Delta
+arbitrarily near this coefficient. The pointwise proof in
+proof.txt and the witness give an exact obstruction to a
+dimension-independent canonical comparison based only on
+condition number. At each fixed r and exactly scalar Q the
+coefficient is one. The nonuniform limit has a quantitative
+spectral-mode explanation from the normalized Legendre transform.

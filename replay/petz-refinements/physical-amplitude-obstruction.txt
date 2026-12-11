@@ -1,0 +1,58 @@
+The canonical purification coefficient is attained by an actual rare flag
+
+Fix any faithful retained Q with distinct eigenvalues and product source
+rho=p tensor tau. Define c(Q) and G as in proof.txt. A family of faithful
+joint references with one classical rare flag attains the bound
+H/Delta -> c(Q) for the canonical product/Petz purification comparison,
+in an iterated limit with Q fixed. Therefore the constant of that
+comparison cannot be reduced just by enforcing that the measure is
+from actual states. The true state trace score for this example tends
+to zero.
+
+Choose the retained source p=|psi><psi| with psi the real unit vector
+whose entries all equal 1/sqrt(d). Choose the retained real unit
+vector v proportional to diag(sqrt(q_i)) G^(-1) 1. This is nonzero.
+For x>0 set X_x=I+x vv*. On two actual environmental flags use
+   tau_epsilon=diag(1-epsilon,epsilon),
+   sigma_epsilon= (Q-epsilon X_x) tensor |0><0|
+                          +epsilon X_x tensor |1><1|.
+For fixed x and sufficiently small epsilon, sigma_epsilon is faithful
+and has trace one, and its actual retained marginal is exactly Q.
+This construction allows the environmental marginal of the reference
+to differ from the source's tau_epsilon.
+
+Here the physical compression is exactly the two conditional matrices
+M_0=(Q-epsilon X_x)/(1-epsilon) and M_1=X_x, averaged with respective
+weights 1-epsilon,epsilon. Their actual average is Q. The true loss
+is Tr p times log Q minus the same average of their logs. For fixed x,
+Fréchet differentiation in positive matrices gives
+   Delta/epsilon -> Tr p [log Q-log X_x+Dlog_Q(X_x-Q)].
+Since log X_x=log(1+x) vv*, the latter coefficient divided by x tends
+to Tr p Dlog_Q(vv*) as x->infinity. The canonical error H is the
+average of the squared norms of (I-sqrt(M_j)Q^(-1/2))psi. The zero-flag
+term is O(epsilon^2) at fixed x. The rare-flag squared norm divided
+by x tends to |v*Q^(-1/2)psi|^2 as x->infinity.
+
+For c_i=v_i psi_i/sqrt(q_i), the latter numerator is |sum c_i|^2,
+and the log derivative denominator is c* G c. By the choice of v
+the ratio is c(Q). For repeated eigenvalues one can use the same
+construction on one vector per eigenspace and restrict p to their
+span; the other eigenspace directions of X_x may remain scalar.
+This proves the announced physical attainment of the canonical
+coefficient and gives ratios approaching two for a qubit whose Q
+eigenvalue ratio is sufficiently large. For every fixed x the true
+trace error is O(epsilon) by smoothness on the abundant flag and
+by the explicit prefactor epsilon on the rare flag, so its squared
+trace error divided by Delta tends to zero before the x limit.
+Thus the example separates the actual trace score from the auxiliary
+canonical purification comparison without changing the physical map.
+
+A positive-loss range for factor six. The same real overlap gives
+   e^2 <= 4 [1-(1-c(Q) Delta/2)_+^2].
+For a qubit with c(Q)>3/2 this implies e^2<=6 Delta if
+Delta>=4/c(Q)-6/c(Q)^2. The right endpoint grows from zero to 1/2
+as c(Q) grows from 3/2 to 2. In particular every product-source
+qubit instance with Delta>=1/2 satisfies coefficient six, with
+arbitrary reference. The unresolved product-source improvement is
+therefore confined to small losses and sufficiently disparate
+retained eigenvalues outside the bounded compressed spectrum class.

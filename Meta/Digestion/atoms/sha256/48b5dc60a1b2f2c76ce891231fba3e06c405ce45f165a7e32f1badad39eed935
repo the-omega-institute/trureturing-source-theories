@@ -1,0 +1,58 @@
+**Theorem 1152.3 (Physical bounded-spectrum sectors).**
+Let the retained space be a qubit and $\tau$ faithful. If its actual
+compressed spectral measure $A$ is supported in $[0,L]$, $L\ge1$,
+then, for every retained density $p$ and every reference with finite
+loss,
+$$
+\|\rho-Y\|_1^2\le4c_L\Delta,\qquad
+F(\rho,Y)\ge(1-c_L\Delta/2)_+. \tag{1152.7}
+$$
+In particular $L=1$ gives $e^2\le6\Delta$ and
+$F\ge(1-3\Delta/4)_+$, with no marginal eigenvalue floor.
+A sufficient physical condition is
+$[\sigma,I\otimes\tau]=0$ and $\sigma\preceq L I\otimes\tau$.
+It includes classical matched flags with arbitrary coherent retained
+conditional densities at $L=1$. In the commuting sector with the
+reference's environmental marginal also exactly $\tau$, $L=2$ always
+suffices, yielding $e^2\le(20/3)\Delta$.
+
+Proof. For faithful data apply Lemmas 1152.1–1152.2. To verify the
+sufficient condition, write $\tau=\sum_t tP_t$. The reference preserves
+$R\otimes P_t E$. The vectorized $V$ pairs the environmental and
+ancillary copies only within equal-$t$ blocks, and $M$ preserves these
+blocks. On them its eigenvalues are those of $\sigma_t/t$, bounded
+by $L$. Cross-block eigenvalues of $M$ have zero compressed measure.
+This proves the hypothesis on the actual $A$, including degenerate
+quantum environmental blocks. For classical flags,
+$\sigma=\sum_j\tau_j\sigma_j\otimes|j\rangle\langle j|$ and
+$\sigma_j\preceq I$, regardless of retained coherence.
+If $\operatorname{Tr}_R\sigma=\tau$, the two retained diagonal blocks
+of $\sigma$ are each bounded by $\tau$. Positive-block
+Cauchy–Schwarz gives $\sigma\preceq2\,\operatorname{pinch}_R\sigma
+\preceq2I\otimes\tau$. Commutation then supplies the asserted $L=2$
+compression bound. No separability of $\sigma$ was used.
+
+For singular $\sigma$ and faithful $\tau$, one can preserve the
+compressed ceiling without presuming that a physical regularization
+does so: use the abstract positive compression
+$M_\eta=(1-\eta)M+\eta I/2$, with the same $V$ and
+$Q_\eta=(1-\eta)Q+\eta I/2$. Its compressed measure has support in
+$[0,L]$, and $\operatorname{Tr}Q_\eta=1$. The bridge proof through
+$H_\eta\preceq c_LK_\eta$ only uses these compression moments.
+For $Q>0$, $W_\eta=\sqrt{M_\eta}VQ_\eta^{-1/2}\to W$.
+Finite relative entropy gives
+$\operatorname{Tr}(VpV^*1_{\ker M})=0$, since its environmental
+partial trace is $\rho$ supported by $\sigma$.
+Spectral calculus therefore gives
+$\operatorname{Tr}(pK_\eta)\to\Delta$ and $\operatorname{Tr}(pH_\eta)
+\to\operatorname{Tr}(pH)$. The limiting $W$ is the actual ordinary
+Petz isometry. Applying its purification bound proves (1152.7).
+If $Q$ is singular, positivity confines $\sigma$ to its retained
+support and finite loss confines $p$ there. This is a one-dimensional
+retained problem, with coefficient four by §1151, hence also (1152.7).
+For the stated sufficient condition with singular $\tau$,
+$\sigma\preceq L I\otimes\tau$ confines both states to
+$R\otimes\operatorname{supp}\tau$; restrict there first. This is also
+the zero-weight rule for matched classical flags. No unrestricted
+singular-$\tau$ compression identification is assumed. $\square$
+

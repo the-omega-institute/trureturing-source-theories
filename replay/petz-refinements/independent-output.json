@@ -1,0 +1,55 @@
+{
+  "sympy": "1.14.0",
+  "bounded_and_ceiling_determinants": "exact pass",
+  "squared_and_unsquared_residues": "exact pass",
+  "Legendre_beta_degree_max": 10,
+  "Legendre_full_cross_moment_checks": 121,
+  "full_Hankel_evaluation_checks": [
+    {
+      "r": 1,
+      "coefficient": "1"
+    },
+    {
+      "r": 2,
+      "coefficient": "1"
+    },
+    {
+      "r": 3,
+      "coefficient": "21/16"
+    },
+    {
+      "r": 4,
+      "coefficient": "21/16"
+    },
+    {
+      "r": 5,
+      "coefficient": "6105/4096"
+    },
+    {
+      "r": 6,
+      "coefficient": "6105/4096"
+    },
+    {
+      "r": 7,
+      "coefficient": "105805/65536"
+    },
+    {
+      "r": 8,
+      "coefficient": "105805/65536"
+    },
+    {
+      "r": 9,
+      "coefficient": "458887905/268435456"
+    },
+    {
+      "r": 10,
+      "coefficient": "458887905/268435456"
+    },
+    {
+      "r": 11,
+      "coefficient": "7673018661/4294967296"
+    }
+  ],
+  "rare_flag_optimizer": "exact pass",
+  "universal_bounds_limits_and_logarithmic_rate": "analytic proof; not inferred from finite checks"
+}

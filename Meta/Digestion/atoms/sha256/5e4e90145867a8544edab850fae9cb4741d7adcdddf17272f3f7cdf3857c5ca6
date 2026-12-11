@@ -1,0 +1,29 @@
+## 1152. Sharp bounded-spectrum canonical comparison
+
+This append continues §1151, published in Theory #1189 at
+`edd91da3b688a63e3819650aac49b68ff1b4402b`, and uses the
+fixed antecedent audit revision `334b046c5e1e16858903e8624921d4f1c949d094`.
+All spaces are finite dimensional, logarithms natural, trace norms full,
+and fidelity is root fidelity. The channel is the actual environmental
+partial trace, the source is $\rho=p\otimes\tau$, the reference is
+$\sigma$, and $Q=\operatorname{Tr}_E\sigma$,
+$\Delta=D(\rho\Vert\sigma)-D(p\Vert Q)<\infty$,
+$Y=\mathcal R_\sigma(p)$. The return and loss are those of §1151.2.
+The hypotheses below concern the actual compressed spectral measure,
+not merely the spectrum of the retained marginal. No earlier source
+bytes or claims are changed by this addition.
+
+At the fixed audit pin, XV Theorem 980.1 already proves the actual
+trace bound $e^2\le6\Delta$ for EVERY retained-qubit product source,
+and XV Corollary 980.3 proves its sharp supremum six. XV Corollary
+979.2 already includes $\Delta\ge1/2$. Accordingly the new bounded
+kernel result below is a sharp statement about the canonical
+amplitude comparison, with its separate fidelity consequence; the
+six trace corollary is not a new global trace theorem. The larger
+ceiling's trace coefficient $20/3$ is weaker than that prior six,
+while its canonical amplitude/fidelity conclusion is a different
+comparison. In particular the supplied amplitude manuscript's closing
+phrase "unresolved product-source improvement" does not describe the
+state of the fixed-pin repository. General correlated-source six is
+a separate question.
+

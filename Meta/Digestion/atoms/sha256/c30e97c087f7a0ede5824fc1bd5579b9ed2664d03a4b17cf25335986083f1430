@@ -1,0 +1,61 @@
+**Lemma 1152.2 (Sharp pointwise bounded-spectrum comparison).**
+For retained qubit eigenvalues $q_1,q_2>0$, $q_1+q_2=1$, and
+$0<x\le1$, one has $\ell\ell^T\preceq(3/2)B_x$.
+The uniform pointwise coefficient $3/2$ is sharp. More generally,
+for each ceiling $L\ge1$ and $0<x\le L$,
+$$
+\ell\ell^T\preceq c_L B_x,\qquad
+c_L=\frac{2+\nu}{1+\nu},\qquad \nu=1/L. \tag{1152.3}
+$$
+Sharpness is asserted for $L=1$, not for the larger-ceiling formula.
+
+Proof. Order $a=\sqrt{q_1/x}\le b=\sqrt{q_2/x}$. Congruence by
+$\operatorname{diag}(a(1+a),b(1+b))$ after scaling to $x=1$ turns
+the claim into $R\succeq\alpha\mathbf1\mathbf1^T$, where
+$$
+R=G+2\operatorname{diag}(a,b)[B_1(a_i,a_j)]\operatorname{diag}(a,b),
+\quad G=\begin{pmatrix}1&k\\k&1\end{pmatrix},\quad
+k=\frac{2ab\log(b/a)}{b^2-a^2},\quad
+\alpha=\frac{1+\nu}{2+\nu}. \tag{1152.4}
+$$
+Here $a_1=a,a_2=b$, $B_1(u,v)=\int_0^\infty
+[(1+s)(u+s)(v+s)]^{-1}ds$, and $k=1$ at equality.
+This is the exact square-root pole identity (1151.2), independently
+verified there by its squared and unsquared residues (1151.3).
+The added term is a positive Gram. Since $R$ is real symmetric,
+real test vectors suffice; a complex quadratic form is the sum of its
+real and imaginary quadratic forms. For $uv\le0$,
+$(u,v)G(u,v)^T=(1-k)(u^2+v^2)+k(u+v)^2\ge(u+v)^2$.
+On $uv\ge0$ use the entrywise bounds
+$$
+R_{11}\ge1,\quad R_{12}\ge k,\quad
+R_{22}\ge1+\min(b^2,1), \tag{1152.5}
+$$
+since $b/(b+s)\ge\min(b,1)/(1+s)$ and
+$2\int_0^\infty(1+s)^{-3}ds=1$.
+If $k\ge2\alpha-1$, the two eigenvectors of $G$ already give
+$G\succeq\alpha\mathbf1\mathbf1^T$. Otherwise, if $b^2\ge\nu$,
+(1152.5) and weighted Cauchy–Schwarz give the claim on the same-sign
+cone, because $\nu\le1$ and
+$(u+v)^2\le(2+\nu)(u^2+(1+\nu)v^2)/(1+\nu)$.
+In the remaining case set $\delta=\nu-b^2>0$.
+Then $a^2+b^2=1/x\ge\nu$ and $a\le b<1$, so
+$\delta\le a^2\le a/b\le k$. The last inequality follows from
+$\log(1/t)\ge(1-t^2)/2$ at $t=a/b\le1$.
+Subtract $\alpha\mathbf1\mathbf1^T$ from the same-sign lower matrix
+$\left(\begin{smallmatrix}1&k\\k&1+\nu-\delta\end{smallmatrix}\right)$.
+Its diagonals are nonnegative, and its determinant is
+$$
+2\alpha k-k^2-(1-\alpha)\delta
+\ge k(3\alpha-1-k)\ge0, \tag{1152.6}
+$$
+where $k<2\alpha-1$ gives the last sign. This proves (1152.3),
+including $\nu=1$, where $c_L=3/2$.
+For sharpness set $x=1$, $q_1\downarrow0$, $q_2\uparrow1$.
+Then $k\to0$ and $R\to\operatorname{diag}(1,2)$.
+Indeed $a^2B_1(a,a)\to0$ by dominated convergence, using for $a\le1$
+$(a/(a+s))^2/(1+s)\le(1+s)^{-3}$; the mixed term vanishes by Gram
+Cauchy–Schwarz and the second added diagonal tends to one.
+Thus $\mathbf1^TR^{-1}\mathbf1\to3/2$, the exact rank-one comparison
+criterion. All positive coincident poles follow by continuity. $\square$
+
