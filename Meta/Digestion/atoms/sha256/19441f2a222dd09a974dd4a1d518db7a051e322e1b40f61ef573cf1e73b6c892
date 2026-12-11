@@ -1,0 +1,5 @@
+## 1161. Actual Schur limits across distinct retained scales
+
+This append uses Theory pin `2d094fc83ee81b573a4d462a0dea28b780aa6316`.
+All spaces are finite, logs natural, and errors full trace norms. For a physical reference $\sigma$, write $Q=\operatorname{Tr}_E\sigma$, $P=\operatorname{Tr}_E\rho$, $Y=\sqrt\sigma(Q^{-1/2}PQ^{-1/2}\otimes I)\sqrt\sigma$, $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$ and $e=\|\rho-Y\|_1$. Singular source populations use their supports; references below are faithful. The [supplied derivation](../../../replay/petz-schur-1161/source.txt) is retained separately from these statements and proofs.
+

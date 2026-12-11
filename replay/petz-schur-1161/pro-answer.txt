@@ -1,0 +1,128 @@
+Ordinary Petz  $C(2)$ : the rare-reference Gibbs–fidelity bridgeThere is an important distinction here:The proposed fidelity bridge
+\[
+F(\Omega/\operatorname{Tr}\Omega,Y)
+\geq \sqrt{\operatorname{Tr}\Omega}
+\tag{1}
+\]
+is not valid in general when  $P$  is coherent in the reference basis.Its failure does not disprove the desired estimate
+\[
+e^2\leq 6\Delta.
+\tag{2}
+\]
+The bridge is a sufficient intermediate estimate, not an equivalent formulation of (2).The appropriate next approach is to retain the polar factor of the actual Petz amplitude rather than replace it with the Gibbs exponential. Golden–Thompson controls a partition function, but does not control this polar alignment.I obtain a finite-dimensional physical counterexample to (1), with faithful  $P,A,S$ , traceless  $B$ , and a genuine source state. In that example, the coefficient-six inequality still holds.1. The structural obstructionWrite
+$$L=P\otimes I_E,\qquad
+D_0=\operatorname{diag}\bigl(\sqrt{A/a},\sqrt{S/c}\bigr),$$
+and retain the actual lower-triangular factor  $H$ .The two positive operators being compared are
+$$\Omega=\exp(\log L+\log D_0^2),
+\qquad
+Y=H^*LH.$$
+Put  $m=\operatorname{Tr}\Omega$ . By polar decomposition, the root fidelity satisfies
+$$F(\Omega/m,Y)
+=\frac{\|\sqrt{\Omega}\,H^*\sqrt L\|_1}{\sqrt m}.$$
+Consequently, (1) is equivalent to
+$$\boxed{
+\|\sqrt{\Omega}\,H^*\sqrt L\|_1\geq m.
+}
+\tag{3}$$
+This is the actual missing inequality.Golden–Thompson gives
+$$m\leq \operatorname{Tr}(D_0LD_0),$$
+but this is an upper bound on a different scalar quantity. It does not establish (3).In particular, the exact trace-zero condition
+$$\operatorname{Tr}B=0$$
+ensures normalization of the physical Petz output, but does not force the polar factor in (3) to have the required alignment.2. An explicit physical witnessHere is a rational-data example with environment dimension two.Take  $a=c=1$ , and set
+$$A=\frac1{100}
+\begin{pmatrix}
+45&21-16i\\
+21+16i&55
+\end{pmatrix},$$
+
+$$B=\frac1{100}
+\begin{pmatrix}
+34+3i&-2+21i\\
+14+8i&-34-3i
+\end{pmatrix}.$$
+In particular,
+$$\operatorname{Tr}A=1,\qquad
+\operatorname{Tr}B=0.$$
+Choose
+$$S=
+\begin{pmatrix}
+46041/111760&
+15347/782320+46041i/1564640\\
+15347/782320-46041i/1564640&
+15347/782320
+\end{pmatrix}$$
+and define
+$$C=S+B^*A^{-1}B.$$
+These choices give
+$$\operatorname{Tr}S=\frac{15347}{35560},
+\qquad
+\operatorname{Tr}(B^*A^{-1}B)=\frac{20213}{35560},$$
+hence  $\operatorname{Tr}C=1$ .The approximate eigenvalues are:MatrixEigenvalues $A$  $0.231299,\ 0.768701$  $S$  $0.016455,\ 0.415125$  $C$  $0.259202,\ 0.740798$ Thus all required positive-definiteness conditions hold.Choose the retained marginal
+$$P=
+\begin{pmatrix}
+0.22&-0.38-0.15i\\
+-0.38+0.15i&0.78
+\end{pmatrix}.$$
+Its eigenvalues are approximately
+$$0.0047223,\qquad 0.9952777.$$
+It is faithful and has nonzero coherence. In particular,
+$$[P,Q_t]\ne0\qquad(t>0),$$
+because  $Q_t=\operatorname{diag}(1,t^2)/(1+t^2)$ .Finally, take the actual source
+$$\rho=P\otimes |0\rangle\langle0|.$$
+This is a rank-two density matrix with exactly the required retained marginal.The reference
+$$\sigma_t=
+\frac1{1+t^2}
+\begin{pmatrix}
+A&tB\\
+tB^*&t^2C
+\end{pmatrix}$$
+is faithful for every  $t>0$ .Strict failure of the proposed bridgeUsing the prescribed Gibbs operator, the resulting high-precision matrix calculation gives:Gibbs partition function0.4738335552 $m=\operatorname{Tr}\Omega$ Root fidelity0.6492584242 $F(\Omega/m,Y)$ Required lower bound0.6883556894 $\sqrt m$ Fidelity deficit−0.0390972652 $F-\sqrt m$ The proposed inequality fails strictly.The corresponding polar trace-norm calculation is particularly informative:
+$$\|\sqrt\Omega H^*\sqrt L\|_1
+\simeq 0.4469207302
+<
+0.4738335552=m.$$
+The Golden–Thompson upper bound is
+$$\operatorname{Tr}(D_0LD_0)
+=p+q\operatorname{Tr}S
+=\frac{989693}{1778000}
+\simeq0.5566327334.$$
+Thus the partition-function estimate remains valid, but the required polar lower bound fails.Numerical certification qualification: the input matrices above are specified exactly by rational complex entries. The displayed signs were obtained by 70-digit spectral-functional-calculus evaluation, with a substantial separation of approximately  $3.9\times10^{-2}$ . I have not completed a formal interval-arithmetic enclosure of the matrix logarithms, exponentials and square roots. Accordingly, this is a strong reproducible rational-data counterexample candidate, rather than a claim of completed interval certification.3. The interesting point: coefficient six survives this exampleFor the same source, calculate the actual entropy loss and trace-norm error:
+$$\Delta=\operatorname{Tr}\rho(\log\rho-\log\Omega),
+\qquad
+e=\|\rho-Y\|_1.$$
+The calculation gives
+$$\begin{aligned}
+\Delta&\simeq0.9202911953,\\
+e&\simeq1.6524623000,\\
+e^2&\simeq2.7306316528,\\
+6\Delta&\simeq5.5217471717.
+\end{aligned}$$
+In particular,
+$$\boxed{e^2<6\Delta}$$
+for this example.This distinction matters. The failure of (1) only excludes the proposed route through that particular normalized Gibbs state. It does not establish a failure of ordinary Petz  $C(2)$ , nor does it provide a counterexample to the coefficient-six theorem.4. Why the polar factor is the right object to retainThere is a useful way to reformulate the problem without discarding the physical Petz amplitude.Let
+$$K=\sqrt L\,H.$$
+Then  $Y=K^*K$ . Write its polar decomposition as
+$$K=U\sqrt Y.$$
+Consequently,
+$$F(\Omega/m,Y)
+=\frac{\|\sqrt\Omega K^*\|_1}{\sqrt m}.$$
+The polar unitary  $U$  is precisely the information lost when one replaces the actual Petz amplitude with a Gibbs comparison.I would introduce the nonnegative-or-signed polar defect
+$$\mathfrak d_{\rm pol}
+=
+m-\|\sqrt\Omega H^*\sqrt L\|_1.$$
+The proposed bridge amounts to asserting
+$$\mathfrak d_{\rm pol}\leq0.$$
+The example above has
+$$\mathfrak d_{\rm pol}\simeq0.0269128250>0.$$
+A viable replacement is an entropy-compensated estimate. For example, seek a bound of the form
+$$\mathfrak d_{\rm pol}
+\leq \Psi(\Delta,\Omega,Y)$$
+where the right-hand side vanishes in the equality case and is quantitatively controlled by the original entropy loss.The important restriction is that this must be proved using the same source, reference, and Petz amplitude. An arbitrary comparison state or a rotated recovery channel would not establish the desired ordinary-Petz statement.5. Relation to the existing Petz and Gibbs literatureThere are three relevant mathematical frameworks.(a) Petz's Gibbs variational principle.Petz's variational representation of relative entropy and the Hiai–Petz Gibbs variational formula explain why
+$$\operatorname{Tr}e^{\log L+\log D_0^2}$$
+is the correct partition function for the entropy calculation.They do not imply a trace-norm lower bound involving the polar decomposition of  $H$ . In particular, Golden–Thompson is not a substitute for that missing estimate. See Petz's original variational work and the trace-inequality discussion. math.bme.hu+2(b) Universal rotated Petz recovery.Junge, Renner, Sutter, Wilde and Winter prove approximate sufficiency through a universal recovery map constructed using rotated Petz maps. Their theorem gives a powerful fidelity remainder for relative entropy loss.But it is important that their result permits a rotated/averaged recovery operation. It does not assert the same fidelity inequality for every unrotated ordinary Petz output. arXiv+1(c) The physical Gibbs-overlap calculation in the repository.There is a particularly relevant newer repository result:Conditional Gibbs and Petz overlap under the right partial trace.Its Theorem 1.8 gives an exact block-polar criterion for failure of a Gibbs/Petz root-fidelity lower bound. In that two-flag physical construction, the fidelity reduces to a sum of block trace norms, and failure occurs precisely when the aggregate polar trace-norm deficit is negative. trureturing — Discovering truthThis is not the same construction as your rare-reference chart, but it reinforces the key point: a Gibbs partition function and an ordinary Petz polar overlap are distinct quantities.6. What I would take forward from Theory §§1157–1158The earlier active-support compression analysis provides a useful diagnostic.The relevant commutation condition is support-sensitive: for nonzero retained coherences  $P_{ij}$ , the corresponding conditional supports must satisfy the appropriate cross-orthogonality condition. Trace cancellation alone is not that condition. For the present problem, this suggests retaining three distinct objects throughout the proof:The Gibbs operator  $\Omega$ , which controls the entropy variational problem.The actual Petz Gram operator  $Y=H^*LH$ .The polar overlap between their amplitudes.The first two cannot simply be identified when  $P$  is coherent.I could not retrieve the complete current text of §§1157–1158 from the accessible public/library sources, so I am using the previously established structural conclusions rather than claiming a fresh section-by-section verification.7. The narrowest next theoremI would now target the following statement, rather than trying to repair (1) directly.Rare-reference polar-defect theorem. Under the exact assumptions of the question, with faithful  $P$ , prove
+$$\boxed{
+\|\sqrt{\Omega}H^*\sqrt L\|_1
+\geq
+\operatorname{Tr}\Omega-\mathcal E_{\rm pol},
+}$$
+where  $\mathcal E_{\rm pol}$  is bounded by an explicitly identified portion of the true entropy loss.The sharp requirements are: $\mathcal E_{\rm pol}=0$  in the commuting/diagonal case.It must preserve the exact  $\operatorname{Tr}B=0$  normalization.It must be uniform over source rank and source coherence.It must not assume a fixed positive lower bound on the rare-sector population.Its contribution to the final trace-norm estimate must retain the coefficient six.A potentially useful intermediate object is the relative modular operator between  $\Omega$  and the Petz amplitude Gram operator, rather than a second Gibbs approximation.My conclusion: the proposed fidelity bridge is the wrong universal lemma. There is a concrete coherent finite-dimensional obstruction, while the coefficient-six target remains open on this evidence. The next substantive task is to quantify the polar defect against the same entropy budget, not to strengthen Golden–Thompson.I would prioritize an interval-certified version of the rational witness above, followed by a small-defect expansion of  $\mathfrak d_{\rm pol}$  around the commuting locus. That would determine whether the obstruction is merely a finite-coherence correction paid for by  $\Delta$ , or whether it can threaten the coefficient-six constant.

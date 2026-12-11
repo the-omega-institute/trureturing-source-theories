@@ -2188,3 +2188,131 @@ corollary is a related scoped formalization supplement; it neither replaces
 that all-encoder theorem nor completes either request.
 
 ## 追加锚（本行以下为增补区）
+
+## 1161. Actual Schur limits across distinct retained scales
+
+This append uses Theory pin `2d094fc83ee81b573a4d462a0dea28b780aa6316`.
+All spaces are finite, logs natural, and errors full trace norms. For a physical reference $\sigma$, write $Q=\operatorname{Tr}_E\sigma$, $P=\operatorname{Tr}_E\rho$, $Y=\sqrt\sigma(Q^{-1/2}PQ^{-1/2}\otimes I)\sqrt\sigma$, $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$ and $e=\|\rho-Y\|_1$. Singular source populations use their supports; references below are faithful. The [supplied derivation](../../../replay/petz-schur-1161/source.txt) is retained separately from these statements and proofs.
+
+**Lemma 1161.1 (Finite root-diagonal certificate).** Suppose $[P,Q]=0$, and fix a common retained eigenbasis, with populations $p_i,q_i$. Put $Z=\sqrt\sigma$, let $\Pi$ pinch that basis, and define
+
+$$
+\Omega=\operatorname{diag}_i((p_i/q_i)Z_{ii}^2),\quad m=\operatorname{Tr}\Omega,\quad\eta=-\log m,\quad
+\beta=\operatorname{Tr}(\rho-\Pi\rho)\log\sigma,\quad
+\Gamma=\sum_i\operatorname{Tr}\rho_{ii}[2\log Z_{ii}-(\log\sigma)_{ii}].
+$$
+
+Then $0<m\le1$, $\Gamma\ge0$, and $\Delta_{\rm eff}:=D(\rho\Vert\Omega)=\Delta+\beta-\Gamma$. Moreover
+
+$$
+e\le\sqrt{2(\Delta_{\rm eff}-\eta)}+2\sqrt{1-e^{-\eta}},\qquad e^2\le6\Delta_{\rm eff}.
+$$
+
+Thus $\beta\le\Gamma$ is a finite physical coefficient-six sector. For $0\le\Delta_{\rm eff}\le1$, $e^2\le(6-\Delta_{\rm eff}/3)\Delta_{\rm eff}$.
+
+Proof. Trace expansion gives the identity, since $\sum_ip_i\log(p_i/q_i)=D(P\Vert Q)$. Compression Jensen for $\log Z$ gives $\Gamma\ge0$. The amplitude $T=Z\operatorname{diag}_i\sqrt{p_i/q_i}$ has row Gram $Y$ and squared Hilbert–Schmidt norm one. Its diagonal truncation $T_0$ has row Gram $\Omega$, squared norm $m$, and $\langle T_0,T\rangle=m$. Vectorization therefore gives root fidelity $F(\Omega/m,Y)\ge\sqrt m$. Pinsker for $D(\rho\Vert\Omega/m)=\Delta_{\rm eff}-\eta$ and pure-state trace contraction give the two terms. Cauchy and $1-e^{-\eta}\le\eta$ give six. For a total budget $x\le1$, if $\eta\ge x/4$, use $1-e^{-\eta}\le\eta(1-\eta/3)$ to obtain $(6-4\eta/3)x\le(6-x/3)x$. Otherwise the squared sum divided by $x$ is at most $(\sqrt{3/2}+1)^2<17/3\le6-x/3$. The exponential inequality follows from its cubic Taylor lower bound on $[0,1]$. Zero populations remove the corresponding source blocks by positivity. $\square$
+
+**Theorem 1161.2 (Physical multiscale Schur limit).** Fix $M=(M_{ij})>0$ on $\mathbb C^d\otimes E$, $a_i=\operatorname{Tr}M_{ii}$, $\operatorname{Tr}M_{ij}=0$ for $i\ne j$, and real $\alpha_1<\cdots<\alpha_d$. Set $D_t=\operatorname{diag}_i(t^{\alpha_i}I)$ and $\sigma_t=D_tMD_t/\operatorname{Tr}(D_tMD_t)$. Its actual marginal is $Q_t=\operatorname{diag}_i(a_it^{2\alpha_i})/\sum_ja_jt^{2\alpha_j}$. For every joint source of arbitrary rank with diagonal $P=\operatorname{diag}(p_i)$, including correlated mixed sources, write $M=L^*L$ for the upper block Cholesky factor with positive diagonal $L_{ii}=\sqrt{S_i}$. Then
+
+$$
+Y_t\longrightarrow Y=L\operatorname{diag}_i(p_i/a_i)L^*,\quad
+\Delta_t\longrightarrow\Delta=D(\rho\Vert\Omega),\quad
+\Omega=\operatorname{diag}_i(p_iS_i/a_i),\quad\eta=-\log\operatorname{Tr}\Omega,
+$$
+
+and $e=\|\rho-Y\|_1\le\sqrt{2(\Delta-\eta)}+2\sqrt{1-e^{-\eta}}$, $e^2\le6\Delta$, with $e^2\le(6-\Delta/3)\Delta$ on $[0,1]$. With $\gamma=\min_i(\alpha_{i+1}-\alpha_i)>0$, return errors are $O(t^\gamma)$ in trace norm and loss errors $O(t^\gamma(1+|\log t|))$, uniformly over these sources at fixed shape and dimension.
+
+Proof. Set $H_t=\sqrt{D_tMD_t}D_t^{-1}$. Exactly $H_t^*H_t=M$, so $H_t$ is bounded; Hermiticity gives $(H_t)_{ij}=t^{\alpha_i-\alpha_j}(H_t)_{ji}^*$ for $i>j$. Its upper truncation has Gram $M+O(t^\gamma)$ and positive diagonal. Successive positive Schur pivots make the upper Cholesky map locally Lipschitz, hence $H_t=L+O(t^\gamma)$. The exact return is $H_t\operatorname{diag}(p_i/a_i)H_t^*$: reference normalization cancels against the actual $Q_t$.
+
+For the logarithm put $A_t=\operatorname{diag}_i(t^{2\alpha_i}S_i)$ and $W_t=(D_t\operatorname{diag}_i\sqrt{S_i})^{-1}LD_t=I+O(t^\gamma)$; then $D_tMD_t=W_t^*A_tW_t$. Along $W_u=I+u(W_t-I)$, the derivative is $V^*M_u+M_uV$, $V=W_u^{-1}(W_t-I)$. In an eigenbasis of $M_u$, the log divided difference multiplied by either eigenvalue is at most $1+\log\kappa(M_u)$. Thus the Hilbert–Schmidt norm of the log derivative is at most $2(1+\log\kappa(M_u))\|V\|_2=O(t^\gamma(1+|\log t|))$. Integration proves $\log(D_tMD_t)=\operatorname{diag}_i(2\alpha_i\log t+\log S_i)+O(t^\gamma(1+|\log t|))$. Exact partial trace cancels all singular log terms in the loss. Apply the amplitude argument of Lemma 1161.1 to $L\operatorname{diag}\sqrt{p_i/a_i}$ and its diagonal truncation; their squared norms are $1,m$ and overlap $m$. This proves the inequalities and uniformity, including zero populations. $\square$
+
+For varying sources in one fixed shape, $e_t\le\sqrt{6(\Delta_t+\varepsilon_t)}+O(t^\gamma)$ with $\varepsilon_t=Ct^\gamma(1+|\log t|)$. In particular six is an upper limiting score when $\varepsilon_t=o(\Delta_t)$. A positive limiting loss gives a strict gap: use the refinement for losses at most one and $e\le2$ above one. No uniform error constants for moving shapes are asserted.
+
+## 1162. Coherent retained inputs in the qubit chart
+
+Specialize to $M=(\begin{smallmatrix}A&B\\B^*&C\end{smallmatrix})>0$, $S=C-B^*A^{-1}B>0$, $a=\operatorname{Tr}A$, $c=\operatorname{Tr}C$, $\operatorname{Tr}B=0$, with exponents $0,1$. In the lower-factor convention
+
+$$
+H=\begin{pmatrix}\sqrt{A/a}&0\\B^*A^{-1/2}/\sqrt c&\sqrt{S/c}\end{pmatrix},\qquad Y=H^*(P\otimes I)H.
+$$
+
+The log/root calculations above also apply to coherent $P$: the true loss limit is $\operatorname{Tr}\rho\log\rho-\operatorname{Tr}P\log P-\operatorname{Tr}\rho\operatorname{diag}(\log(A/a),\log(S/c))$. The return error is $O(t)$ and the loss error $O(t(1+|\log t|))$ uniformly in the source. This does not identify the limiting Gibbs operator with a diagonal pinching.
+
+**Theorem 1162.1 (Common normalized Schur conditional).** If $A/a=\tau$ and $S/c=s\tau$, with a faithful environmental density $\tau$ and $0<s\le1$, every source with actual retained marginal $P$ satisfies, writing $q=P_{rr}$ and $d_0=-q\log s$,
+
+$$
+\Delta=D(\rho\Vert P\otimes\tau)+d_0,\qquad
+e\le\sqrt{2(\Delta-d_0)}+2\sqrt{1-e^{-d_0}}\le\sqrt{6\Delta}.
+$$
+
+The strict refinement of Theorem 1161.2 holds. This includes singular $P$ and requires neither a product source nor $[P,Q_t]=0$.
+
+Proof. The entropy formula gives the identity on $\operatorname{supp}P\otimes E$, which contains $\operatorname{supp}\rho$. The unit row amplitudes $(I\otimes\sqrt\tau)\sqrt{P\otimes I}$ and $H^*\sqrt{P\otimes I}$ have overlap $p+q\sqrt s$: the extra bridge contribution is a retained offdiagonal entry times $\operatorname{Tr}B/\sqrt{ac}=0$. Weighted arithmetic–geometric mean gives $p+q\sqrt s\ge s^{q/2}$. Pinsker, vectorized pure-state contraction and the scalar argument above prove the bounds. For each fixed tensor power $N$, the two component bounds become $\sqrt{2N(\Delta-d_0)}$ and $2\sqrt{1-e^{-Nd_0}}$; the diagonal multiscale analogue uses $d_0=\eta$ and $\Omega/m$. $\square$
+
+**Proposition 1162.2 (Retained-coherence debit).** More generally let $A/a=\tau_b$, $S/c=s\tau_r$, and $\rho_{ii}=p_i\eta_i$. For $p,q>0$ set $\chi=|P_{br}|/\sqrt{pq}$,
+
+$$
+g=H(P)-H(\rho)+pH(\eta_b)+qH(\eta_r),\qquad
+d_0=pD(\eta_b\Vert\tau_b)+qD(\eta_r\Vert\tau_r)-q\log s.
+$$
+
+Then $\Delta=g+d_0$ and $e^2\le(6+4\chi)\Delta$. A zero population reduces to the diagonal case.
+
+Proof. Matched-source XXI Lemma 1145.3 gives $\|\rho-Y_\eta\|_1\le\sqrt{2g}$. The real overlap of its unit amplitude with $H^*\sqrt{P\otimes I}$ is at least $p\operatorname{Tr}\sqrt{\eta_b}\sqrt{\tau_b}+q\sqrt s\operatorname{Tr}\sqrt{\eta_r}\sqrt{\tau_r}-|P_{br}|\|\sqrt{\eta_b}-\sqrt{\tau_b}\|_2\sqrt{1-s}$. The subtraction of $\sqrt{\tau_b}$ is exact by $\operatorname{Tr}B=0$. Spectral Jensen bounds the first two terms below by $e^{-d_0/2}$ and the squared Hilbert–Schmidt difference by $D(\eta_b\Vert\tau_b)$. Since $1-s\le-\log s$, the debit is at most $\chi\sqrt{pD(\eta_b\Vert\tau_b)(-q\log s)}\le\chi d_0/2$. Therefore root fidelity is at least $\max(0,e^{-d_0/2}-\chi d_0/2)$, and $1-F^2\le\min(1,(1+\chi)d_0)$. Triangle and Cauchy give the coefficient $2+4(1+\chi)$. $\square$
+
+## 1163. A bounded-source-rank physical record for one test
+
+**Theorem 1163.1 (One-sided keep-and-flag compression).** In the qubit chart with diagonal $P$, let $\operatorname{rank}\rho\le r$ and $0<\tau_0<1$. There is an environmental CPTP keep-and-flag map with output dimension at most $3r+3/\tau_0+1$. It preserves the retained source and reference marginals exactly, so its actual recomputed loss satisfies $\Delta_{T,t}\le\Delta_t$ for every $t>0$. At fixed shape and source its actual limiting residual satisfies
+
+$$
+e_T\ge e-8\sqrt{\frac{\Delta+\log r}{\log(1/\tau_0)}}.
+$$
+
+For $\Delta\ge\delta>0$, the additive error divided by $\sqrt\Delta$ is at most $8\sqrt{(1+\log r/\delta)/\log(1/\tau_0)}$. For a pure source the $\log r$ term vanishes. This is preservation of a possibly changed test, without decoder equivalence.
+
+Proof. Let $F$ be the positive projection of $\rho-Y$. Its rank is at most $r$, since any larger positive subspace meets $\ker\rho$. For an orthonormal basis $f_\ell$ of its range, keep in $K\subset E$: the at most $2r$ environmental source coefficients; $A^{-1/2}(f_\ell)_b$; the eigenvectors of $A/a$ and $S/c$ of eigenvalue at least $\tau_0$; and $A^{-1}Bv$ for each such $S/c$ eigenvector. The last three lists contribute at most $r+3/\tau_0$. Keep $K$ and trace its complement into one orthogonal flag (omit an empty flag). This is CPTP; partial trace preserves both stated marginals, and entropy data processing proves the finite-$t$ loss inequality.
+
+For the inclusion $\iota:K\to E$ set $A_K=\iota^*A\iota$, $B_K=\iota^*B\iota$, $C_K=\iota^*C\iota$, $S_K=C_K-B_K^*A_K^{-1}B_K$, $V_A=A^{1/2}\iota A_K^{-1/2}$ and $V_S=S^{1/2}\iota S_K^{-1/2}$. Exactly
+
+$$
+S_K=\iota^*S\iota+\iota^*B^*A^{-1/2}(I-V_AV_A^*)A^{-1/2}B\iota.
+$$
+
+Thus $V_A$ is isometric and $V_S$ contractive. $V=V_A\oplus V_S$ fixes the kept spectral heads: the extra inverse directions annihilate the Schur defect on every $S$ head. The included $A^{-1/2}(f_\ell)_b$ ensures $V_AV_A^*(f_\ell)_b=(f_\ell)_b$. If $T=\sqrt{P\otimes I}H$ and $T_K$ is formed from the actual compressed pivots using the original global $a,c$, direct multiplication gives $T_KV^*f_\ell=\iota_{\rm joint}^*Tf_\ell$. Consequently the output effect $V^*FV$, zero on the flag, has benchmark expectation at most $\operatorname{Tr}FY$.
+
+Let $E_h$ be the bright $A/a$ and rare $S/c$ head projection. The exact entropy identity gives $w=\operatorname{Tr}\rho(I-E_h)\le[\Delta+H(\rho)-H(P)]/\log(1/\tau_0)\le(\Delta+\log r)/\log(1/\tau_0)$. Since $V\iota_{\rm joint}^*$ is contractive and fixes the heads, its action on $\sqrt\rho$ changes that amplitude by at most $2\sqrt w$ in Hilbert–Schmidt norm and its Gram by at most $4\sqrt w$ in trace norm. Helstrom's full-norm formula doubles the test error, giving eight. All kept pivots are positive and are rooted after actual reference compression. Generally $\operatorname{Tr}B_K\ne0$: the physical flag carries the compensating trace, so the global $Q_t$ and the global denominators remain exact. $\square$
+
+## 1164. A directed physical Gibbs-affinity obstruction and scope
+
+**Proposition 1164.1 (The normalized Gibbs shortcut fails).** In the qubit chart take $a=c=1$,
+
+$$
+A=\operatorname{diag}(21/25,4/25),\quad S=\operatorname{diag}(1/50,12/25),\quad U=\operatorname{diag}(\sqrt{2/25},-\sqrt{21/50}),\quad B=A^{1/2}U,\quad C=S+U^*U,
+\quad P=\begin{pmatrix}1/5&19/50\\19/50&4/5\end{pmatrix}.
+$$
+
+For $\rho=P\otimes|0\rangle\langle0|$ the reference is faithful at every $t>0$, $Q_t=\operatorname{diag}(1,t^2)/(1+t^2)$, and the limiting Gibbs operator $\Omega_G=\exp(\log(P\otimes I)+\operatorname{diag}(\log A,\log S))$ has $m=\operatorname{Tr}\Omega_G\in(0.494,0.496)$ and unnormalized root fidelity $f=\|\sqrt{\Omega_G}\sqrt Y\|_1\in(0.465,0.467)$, with $m-f>0.028$. Hence $F(\Omega_G/m,Y)<\sqrt m$.
+
+Proof. Exactly $\operatorname{Tr}B=\sqrt{42}/25-\sqrt{42}/25=0$, $\operatorname{Tr}C=1$ and $\det P=39/2500>0$; $A,S>0$ imply $M>0$. The two environmental flags split $\Omega_G,Y$ into positive retained $2\times2$ blocks. In each block the unnormalized fidelity is $\sqrt{\operatorname{Tr}(\Omega_iY_i)+2\sqrt{\det\Omega_i\det Y_i}}$; sum these two values. The [independent rational certificate](../../../replay/petz-schur-1161/independent_interval.py) evaluates matrix Mercator and Taylor series with explicit remainders and dyadic outward rounding, proving the stated strict intervals. The [supplied Arb certificate](../../../replay/petz-schur-1161/check_gibbs_bridge.py) independently encloses the same values. Both also certify a second physical fixture with limiting product-source loss in $(0.434,0.435)$ and $m-f>0.043$, specified in the linked derivation. Strict separation persists for sufficiently small finite $t$ by the actual log/root limits. This refutes that sufficient affinity comparison, not coefficient six. $\square$
+
+At the fixed pin, XXI §1145 already supplies finite controlled-reference six for arbitrary correlated mixed sources; XXII §1147 supplies conditional-commutation and tensor receiver bounds. VI §§489–490 already use actual signed cuts and source-rank bounds, and XXII §1159.2 supplies inverse-direction repair. The new compression uses Schur heads and a contracted test, so it neither invokes decoder equivalence nor contradicts the prescribed-rule obstruction in §§1156–1159 or XII §928. XII §§918–924,926,929–931 have different bounded-reference-main and sector hypotheses; XII §913 controls a partition gap, not the failed affinity comparison. The finite certificate extends XVII §1039.2's pinching interaction by the explicit Jensen defect $\Gamma$; its aligned block-diagonal-source specialization already has a stronger coefficient-four bound from XVII §1032.4 by orthogonal mixing. Standard ingredients here are finite spectral calculus, Cholesky/Schur complements, Pinsker, purification fidelity and CPTP data processing; no external-priority claim is made.
+
+The root research author supplied the [frozen derivation](../../../replay/petz-schur-1161/source.txt) and Arb fixtures. The publication owner independently checked the algebra, limits, constants, supports and antecedents, supplied the rational interval and finite physical replays, and clarified the global flag normalization and error scale. The [Pro response](../../../replay/petz-schur-1161/pro-answer.txt) independently proposes a different rational complex counterexample, explicitly without interval certification; it is advisory and is not represented as auditing the other results. Run `python3 -B independent_interval.py` (standard library), `python3 -B physical_replay.py` (mpmath), and `python3 -B check_gibbs_bridge.py` (python-flint), with assertions enabled. The saved physical output checks complex correlated mixed sources, three scales, a zero retained population, coherent overlap and an actual compressed reference; these finite numerical checks supplement the analytic proofs. [Provenance and hashes](../../../replay/petz-schur-1161/provenance.json) distinguish these roles. This is `repo-derived` ordinary proof; Lean/kernel acceptance and frozen coverage remain pending. The scoped supplements belong to existing requests #1751 and #1152 without replacing their original targets. No unrestricted $C(2)=6$ or general decoder claim is asserted.
+
+## 追加锚（本行以下为增补区）
+
+## 1165. A strict chart-wide improvement for diagonal qubit marginals
+
+The qubit Schur log/root limit itself already appears, with the retained orientation reversed and arbitrary joint sources, in XX Lemma 1117.1. Theorem 1161.2 supplies the distinct-scale extension; its diagonal-source estimate and the following stronger chart-wide bound are separate assertions. The [late supplied addendum](../../../replay/petz-schur-1161/source-addendum.txt) is preserved byte for byte with its extraction provenance.
+
+**Theorem 1165.1 (Uniform sub-six bound in the diagonal-marginal chart).** In the fixed qubit chart of §1162 with $P=\operatorname{diag}(p,q)$ and arbitrary joint source, let $\ell(p,q)=(p-q)/(\log p-\log q)$, with $\ell(p,p)=p$ and continuous zero-population value zero. The actual limiting loss and full residual obey
+
+$$
+e^2\le[4\ell(p,q)+2p+4q]\Delta\le\frac{43}{8}\Delta.
+$$
+
+Proof. Let $g=D(\rho\Vert\Pi\rho)$, $D_b=D(\rho_{bb}/p\Vert A/a)$ and $D_r=D(\rho_{rr}/q\Vert S/c)$, the latter with an unnormalized second argument. Exactly $\Delta=g+pD_b+qD_r$, with all terms nonnegative. Write $X=\rho_{br}$ and $x=\|X\|_1$. A retained-controlled environmental unitary from the polar decomposition of $X$, then actual partial trace, sends $\rho,\Pi\rho$ to $\left(\begin{smallmatrix}p&x\\x&q\end{smallmatrix}\right),\operatorname{diag}(p,q)$. Data processing bounds $g$ below by their relative entropy. Its derivative with respect to $x^2$ is $\log((1+v)/(1-v))/v$, $v=\sqrt{(p-q)^2+4x^2}$; the positive atanh series makes this increasing and its value at zero is $1/\ell(p,q)$. Hence $\|\rho-\Pi\rho\|_1=2x\le\sqrt{4\ell g}$. The bright branch of the actual return has mass $p$ and normalized state $|b\rangle\langle b|\otimes A/a$, costing at most $p\sqrt{2D_b}$. The rare branch has mass $q$ and unit column amplitude $(A^{-1/2}B/\sqrt c,\sqrt{S/c})^{\mathsf t}$. Its overlap with $(0,\sqrt{\rho_{rr}/q})^{\mathsf t}$ is at least $e^{-D_r/2}$ by spectral Jensen, so its trace cost is at most $2q\sqrt{D_r}$. Triangle and Cauchy give the first coefficient. Zero populations follow directly from their single branch or by continuity. For $u=q-p$, that coefficient is $3+u+2u/\operatorname{atanh}u$. It is at most five for $u<0$. For $0\le u<1$, the termwise inequality $3^n\ge2n+1$ gives $\operatorname{atanh}(u)/u\ge(1-u^2/3)^{-1}$, hence the coefficient is at most $5+u-2u^2/3\le43/8$. $\square$
+
+For comparison, the addendum gives a particularly simple actual realization of the lower value $4(9/10+4/(5\log9))=5.0563827626\ldots>5$: set $p=1/10$, $q=9/10$, $A=\operatorname{diag}(1-\epsilon,\epsilon)$, $T=\operatorname{diag}(\epsilon,1-\epsilon)$, $S=(1-u)T$, $U=\sqrt u|0\rangle\langle1|$, $B=\sqrt A U$, $C=S+U^*U$, and source diagonal blocks $pA,qT$ with offdiagonal $-\kappa\sqrt u|0\rangle\langle1|$. It is faithful at sufficiently small positive $u$. For $w=1-\epsilon$, direct two-state entropy expansion gives $\Delta/u\to\kappa^2/(w\ell)+q$, while the opposing actual coherences give $e/\sqrt u\to2(\kappa+q\sqrt w)$. Choosing $\kappa=\ell\sqrt w$ yields $4w(\ell+q)$. Take the physical retained collapse first at each fixed $u,\epsilon$, then $u\downarrow0$ and $\epsilon\downarrow0$. The strict sign follows from $\exp(16/7)>9$, already certified by its rational Taylor polynomial through degree six. This coefficient value has the antecedent XVII Theorem 1043.1; this explicit fixture and limit order are a replay, not a new lower bound or sharpness claim. The [independent physical and rational replay](../../../replay/petz-schur-1161/diagonal_chart_replay.py) checks the fixture and strict rational sign. The new upper bound covers the entire fixed-profile diagonal-marginal qubit limit, beyond that antecedent's differential regime. It does not cover arbitrary coherent retained $P$ or uncontrolled moving shapes, and does not change the pending formalization status above.
+
+## 追加锚（本行以下为增补区）

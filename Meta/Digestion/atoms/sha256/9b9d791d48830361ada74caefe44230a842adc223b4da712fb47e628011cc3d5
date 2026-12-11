@@ -1,0 +1,18 @@
+**Lemma 1161.1 (Finite root-diagonal certificate).** Suppose $[P,Q]=0$, and fix a common retained eigenbasis, with populations $p_i,q_i$. Put $Z=\sqrt\sigma$, let $\Pi$ pinch that basis, and define
+
+$$
+\Omega=\operatorname{diag}_i((p_i/q_i)Z_{ii}^2),\quad m=\operatorname{Tr}\Omega,\quad\eta=-\log m,\quad
+\beta=\operatorname{Tr}(\rho-\Pi\rho)\log\sigma,\quad
+\Gamma=\sum_i\operatorname{Tr}\rho_{ii}[2\log Z_{ii}-(\log\sigma)_{ii}].
+$$
+
+Then $0<m\le1$, $\Gamma\ge0$, and $\Delta_{\rm eff}:=D(\rho\Vert\Omega)=\Delta+\beta-\Gamma$. Moreover
+
+$$
+e\le\sqrt{2(\Delta_{\rm eff}-\eta)}+2\sqrt{1-e^{-\eta}},\qquad e^2\le6\Delta_{\rm eff}.
+$$
+
+Thus $\beta\le\Gamma$ is a finite physical coefficient-six sector. For $0\le\Delta_{\rm eff}\le1$, $e^2\le(6-\Delta_{\rm eff}/3)\Delta_{\rm eff}$.
+
+Proof. Trace expansion gives the identity, since $\sum_ip_i\log(p_i/q_i)=D(P\Vert Q)$. Compression Jensen for $\log Z$ gives $\Gamma\ge0$. The amplitude $T=Z\operatorname{diag}_i\sqrt{p_i/q_i}$ has row Gram $Y$ and squared Hilbert–Schmidt norm one. Its diagonal truncation $T_0$ has row Gram $\Omega$, squared norm $m$, and $\langle T_0,T\rangle=m$. Vectorization therefore gives root fidelity $F(\Omega/m,Y)\ge\sqrt m$. Pinsker for $D(\rho\Vert\Omega/m)=\Delta_{\rm eff}-\eta$ and pure-state trace contraction give the two terms. Cauchy and $1-e^{-\eta}\le\eta$ give six. For a total budget $x\le1$, if $\eta\ge x/4$, use $1-e^{-\eta}\le\eta(1-\eta/3)$ to obtain $(6-4\eta/3)x\le(6-x/3)x$. Otherwise the squared sum divided by $x$ is at most $(\sqrt{3/2}+1)^2<17/3\le6-x/3$. The exponential inequality follows from its cubic Taylor lower bound on $[0,1]$. Zero populations remove the corresponding source blocks by positivity. $\square$
+

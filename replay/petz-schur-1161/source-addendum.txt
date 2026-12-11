@@ -1,0 +1,83 @@
+A strictly sub-six constant on the entire diagonal-marginal qubit limit
+
+In the fixed-shape qubit limit with diagonal P, define the logarithmic
+mean ell(p,q)=(p-q)/(log p-log q), with ell(p,p)=p and ell(0,1)=0.
+Then for all supported source ranks and joint coherence,
+
+    e^2 <= (4 ell(p,q)+2p+4q) Delta <= (43/8) Delta.
+
+For positive p,q, let g=D(rho||Pi rho), D_b=D(eta_b||A/a), and
+D_r=D(eta_r||S/c) using the unnormalized S/c. The exact entropy
+split gives Delta=g+p D_b+q D_r; all three terms are nonnegative.
+Let C_rho be the original bright-to-rare offdiagonal of rho. A
+controlled unitary on E (using a polar of C_rho and its unitary
+extension), followed by the actual partial trace, maps rho and
+Pi rho to the two qubit states [[p,x],[x,q]] and diag(p,q), where
+x=||C_rho||_1. By data processing g is at least their relative
+entropy. With v=p-q and eigenvalue separation sqrt(v^2+4x^2), the
+derivative of this relative entropy in x^2 is
+
+    log((1+sqrt(v^2+4x^2))/(1-sqrt(v^2+4x^2))) / sqrt(v^2+4x^2).
+
+It is increasing, with value 1/ell(p,q) at zero, as follows by the
+power series of atanh. Thus ||rho-Pi rho||_1=2x<=sqrt(4 ell g),
+also by continuity at the positive semidefinite boundary.
+
+The actual limit Y is a sum of two return branches of masses p,q.
+The bright branch is |b><b| tensor A/a, whose distance to the
+normalized bright source conditional is at most sqrt(2 D_b).
+The rare one is the row Gram of the unit amplitude column
+(A^(-1/2)B/sqrt(c), sqrt(S/c)). Its overlap with the normalized
+rare source amplitude (0,sqrt(eta_r)) is
+Tr sqrt(eta_r) sqrt(S/c)>=exp(-D_r/2), by spectral Jensen on an
+unnormalized comparison with its actual mass. Therefore the rare
+branch trace norm costs at most 2 sqrt(1-exp(-D_r))<=2 sqrt(D_r).
+Apply the triangle inequality to these three actual contributions
+and then scalar Cauchy–Schwarz with the exact loss split. If p or
+q is zero, positivity removes the offdiagonal and the same argument
+with its single branch gives the limiting endpoint constants.
+
+For the uniform constant put u=q-p. The coefficient equals
+3+u+2u/atanh(u) in the interior, with continuous endpoint limits.
+When u<0 it is at most five. When 0<=u<1, termwise comparison gives
+atanh(u)/u >= 1/(1-u^2/3), since 3^n>=2n+1. Thus the coefficient is
+at most 5+u-(2/3)u^2 <= 5+3/8=43/8, with the same bound at u=1.
+This is a uniform upper bound, without a claim that it is sharp.
+
+An actual lower coefficient above five in the same qubit chart
+
+Fix p=1/10, q=9/10 and let 0<epsilon<1/2. Work with two environment
+basis vectors e_0,e_1. Set A=diag(1-epsilon,epsilon),
+T=diag(epsilon,1-epsilon), S=(1-u)T for 0<u<1, and
+U=sqrt(u)|e_0><e_1|, B=sqrt(A)U, C=S+U*U. Then Tr A=Tr C=1,
+Tr B=0, all Schur pivots are positive, and every finite t>0 has
+exactly the marginal Q_t of the qubit chart. For the source use
+diagonal blocks p A and q T and offdiagonal block
+-x |e_0><e_1|, with x=kappa sqrt(u), kappa>=0 fixed. This has the
+exact retained P=diag(p,q) and is positive for all sufficiently
+small u because x^2<pq(1-epsilon)^2. It is faithful there.
+
+The Schur limit of the true entropy loss is
+g-q log(1-u), with g the source pinching loss. Only the two coupled
+coordinates have a nontrivial contribution to g. Their diagonal
+masses are (1-epsilon)p and (1-epsilon)q, so the scaled two-state
+calculation above gives
+
+    Delta/u -> kappa^2/((1-epsilon) ell(p,q))+q.
+
+The actual limiting return's offdiagonal is
+q sqrt(u(1-u)(1-epsilon)) |e_0><e_1|. The two diagonal residual
+blocks have trace norm O(u), whereas its offdiagonal is opposite
+to the source. Hence e/sqrt(u) -> 2(kappa+q sqrt(1-epsilon)).
+Optimizing kappa in this exact quotient gives
+
+    sup_kappa lim_(u->0) e^2/Delta = 4(1-epsilon)(ell(p,q)+q).
+
+The attaining ratio uses kappa=ell(p,q) sqrt(1-epsilon).
+Let epsilon tend to zero. Since ell(1/10,9/10)= (4/5)/log 9,
+the limiting coefficient is >5. The strict sign follows from
+log 9<16/7 (already the exponential series through degree six at
+16/7 exceeds 9). Taking t sufficiently small for each fixed u,
+epsilon transfers every strict lower approximation to actual
+faithful physical inputs. The fixed-profile upper bound 43/8
+and this lower bound therefore leave a gap for its sharp constant.

@@ -1,0 +1,10 @@
+## 1162. Coherent retained inputs in the qubit chart
+
+Specialize to $M=(\begin{smallmatrix}A&B\\B^*&C\end{smallmatrix})>0$, $S=C-B^*A^{-1}B>0$, $a=\operatorname{Tr}A$, $c=\operatorname{Tr}C$, $\operatorname{Tr}B=0$, with exponents $0,1$. In the lower-factor convention
+
+$$
+H=\begin{pmatrix}\sqrt{A/a}&0\\B^*A^{-1/2}/\sqrt c&\sqrt{S/c}\end{pmatrix},\qquad Y=H^*(P\otimes I)H.
+$$
+
+The log/root calculations above also apply to coherent $P$: the true loss limit is $\operatorname{Tr}\rho\log\rho-\operatorname{Tr}P\log P-\operatorname{Tr}\rho\operatorname{diag}(\log(A/a),\log(S/c))$. The return error is $O(t)$ and the loss error $O(t(1+|\log t|))$ uniformly in the source. This does not identify the limiting Gibbs operator with a diagonal pinching.
+

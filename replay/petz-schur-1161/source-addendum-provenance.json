@@ -1,0 +1,8 @@
+{
+  "parent_source_sha256": "bd0ae7c1157d1c2ac1408c1ec5c8ebca68decc469480356f9f9d0129e1bd1dd5",
+  "parent_source_bytes": 24277,
+  "exact_start_byte": 20046,
+  "extracted_bytes": 4231,
+  "sha256": "c084d5da8e4192648659673b94c50c80a706aa099795960a0c2b91870839a971",
+  "note": "Exact final two sections supplied during publication audit. Read alongside frozen source.txt; publication credits XX1117.1 and XVII1043.1 antecedents."
+}

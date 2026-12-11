@@ -1,0 +1,20 @@
+**Theorem 1163.1 (One-sided keep-and-flag compression).** In the qubit chart with diagonal $P$, let $\operatorname{rank}\rho\le r$ and $0<\tau_0<1$. There is an environmental CPTP keep-and-flag map with output dimension at most $3r+3/\tau_0+1$. It preserves the retained source and reference marginals exactly, so its actual recomputed loss satisfies $\Delta_{T,t}\le\Delta_t$ for every $t>0$. At fixed shape and source its actual limiting residual satisfies
+
+$$
+e_T\ge e-8\sqrt{\frac{\Delta+\log r}{\log(1/\tau_0)}}.
+$$
+
+For $\Delta\ge\delta>0$, the additive error divided by $\sqrt\Delta$ is at most $8\sqrt{(1+\log r/\delta)/\log(1/\tau_0)}$. For a pure source the $\log r$ term vanishes. This is preservation of a possibly changed test, without decoder equivalence.
+
+Proof. Let $F$ be the positive projection of $\rho-Y$. Its rank is at most $r$, since any larger positive subspace meets $\ker\rho$. For an orthonormal basis $f_\ell$ of its range, keep in $K\subset E$: the at most $2r$ environmental source coefficients; $A^{-1/2}(f_\ell)_b$; the eigenvectors of $A/a$ and $S/c$ of eigenvalue at least $\tau_0$; and $A^{-1}Bv$ for each such $S/c$ eigenvector. The last three lists contribute at most $r+3/\tau_0$. Keep $K$ and trace its complement into one orthogonal flag (omit an empty flag). This is CPTP; partial trace preserves both stated marginals, and entropy data processing proves the finite-$t$ loss inequality.
+
+For the inclusion $\iota:K\to E$ set $A_K=\iota^*A\iota$, $B_K=\iota^*B\iota$, $C_K=\iota^*C\iota$, $S_K=C_K-B_K^*A_K^{-1}B_K$, $V_A=A^{1/2}\iota A_K^{-1/2}$ and $V_S=S^{1/2}\iota S_K^{-1/2}$. Exactly
+
+$$
+S_K=\iota^*S\iota+\iota^*B^*A^{-1/2}(I-V_AV_A^*)A^{-1/2}B\iota.
+$$
+
+Thus $V_A$ is isometric and $V_S$ contractive. $V=V_A\oplus V_S$ fixes the kept spectral heads: the extra inverse directions annihilate the Schur defect on every $S$ head. The included $A^{-1/2}(f_\ell)_b$ ensures $V_AV_A^*(f_\ell)_b=(f_\ell)_b$. If $T=\sqrt{P\otimes I}H$ and $T_K$ is formed from the actual compressed pivots using the original global $a,c$, direct multiplication gives $T_KV^*f_\ell=\iota_{\rm joint}^*Tf_\ell$. Consequently the output effect $V^*FV$, zero on the flag, has benchmark expectation at most $\operatorname{Tr}FY$.
+
+Let $E_h$ be the bright $A/a$ and rare $S/c$ head projection. The exact entropy identity gives $w=\operatorname{Tr}\rho(I-E_h)\le[\Delta+H(\rho)-H(P)]/\log(1/\tau_0)\le(\Delta+\log r)/\log(1/\tau_0)$. Since $V\iota_{\rm joint}^*$ is contractive and fixes the heads, its action on $\sqrt\rho$ changes that amplitude by at most $2\sqrt w$ in Hilbert–Schmidt norm and its Gram by at most $4\sqrt w$ in trace norm. Helstrom's full-norm formula doubles the test error, giving eight. All kept pivots are positive and are rooted after actual reference compression. Generally $\operatorname{Tr}B_K\ne0$: the physical flag carries the compensating trace, so the global $Q_t$ and the global denominators remain exact. $\square$
+
