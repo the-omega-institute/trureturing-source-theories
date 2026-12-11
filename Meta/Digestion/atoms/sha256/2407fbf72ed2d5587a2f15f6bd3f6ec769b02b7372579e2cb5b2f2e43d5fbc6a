@@ -1,0 +1,18 @@
+### 26.3. The unrestricted upper remains outstanding
+
+Put $\Delta_j(\alpha)=R_j^{\mathrm{ind}}-R_j^{\mathrm{fb}}$. Main (8.2)
+gives $\Delta_j\le\alpha[G_j(\min(U_j,T_j))-G_j(U_j)
++C_+A_j\sqrt{1+j}]$. Since $U<T$, eventually $U_j\le T_j$, so
+
+$$
+0\le\Delta_j(\alpha)\le C_+\alpha A_j\sqrt{1+j},\qquad
+\liminf_j\inf_{0<\alpha\le1/2}\frac{\Delta_j(\alpha)}{\alpha w_j}
+\ge K_\infty(U).
+\tag{26.19}
+$$
+
+A uniform $O(\alpha w_j)$ unrestricted upper, a matching $K_\infty$
+upper and a limit of $\Delta_j/(\alpha w_j)$ remain open. Small-prefix
+charge and rare intervention branches require a new microscopic physical
+converse. Finite ideal mass alone supplies none of these upper statements.
+

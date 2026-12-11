@@ -4558,3 +4558,425 @@ this prose as outstanding claims; it supplies no Lean/kernel proof,
 frozen coverage or new official mathematical acceptance.
 
 ## 追加锚（本行以下为增补区）
+
+## 26. Finite total feedback mass and a physical growing-depth coefficient
+
+This append uses Theory revision `69a89706fff14ae184c2e42d11af1789b3400ea7`.
+It resolves the ideal boundedness question left in main §11.5 and transfers
+the limiting mass to a genuinely growing physical suffix. It returns to
+the deterministic-cap experiment of main §§9–11. The row-1 completed-run
+mean-acquisition theorem in §25, published in Theory PR #1226, is a
+different result. Its hypotheses, constants and equality frontiers remain
+unchanged. No earlier manuscript bytes or claim numbers are replaced.
+
+### 26.1. The original experiment and the finite-mass theorem
+
+Use main Definitions 1.1–1.2 with the exact-tie design of §9. Fix
+$0<U<T$ (in particular $U=1/2$), independently of the row index, and put
+
+$$
+L=1+\sqrt2,\quad B=3.27,\quad \eta=2^{-L^2},\quad
+A_j=e^{-4\sqrt2\pi^2j},\quad w_j=A_j^2,\quad
+M_j=\lfloor U/w_j\rfloor,\quad b=B^2/(L\log2).
+\tag{26.1}
+$$
+
+Every policy executes exactly $M_j$ fresh physical runs. Both wrapped
+windows of every run, including passive second windows, reach the decoder.
+The current first window is read before selecting $|x_i|\le\sqrt b$.
+Momentum and realized work are latent; work is counted before the arm-0
+reset. The disclosed independent seed and all observations are available.
+For each arm separately the original constraint is
+
+$$
+W=\sum_{i=1}^{M_j}(x_i^2+2x_iZ_i),\qquad
+\mathbb P_h(W>0)\le\alpha,\quad h=0,1,\quad 0<\alpha\le\tfrac12.
+\tag{26.2}
+$$
+
+Here $Z_i$ is the actual normalized pre-impulse momentum. All signed
+cancellations remain in $W$; $W=0$ is uncharged. Write $R_j^{(m)}$ for
+the class whose seed fixes its first $M_j-m$ actions and whose last $m$
+actions are causal, optimizing its own prefix and initial mixture, as in
+§11. Thus $R_j^{(0)}=R_j^{\mathrm{ind}}$ and
+$R_j^{(M_j)}=R_j^{\mathrm{fb}}$. Equality variants require both separate
+probabilities in (26.2) to equal $\alpha$.
+
+For independent Haar $u,v$, retain the *single common action* in both modes:
+
+$$
+\begin{gathered}
+a(\theta)^2=5/4-\cos\theta,\qquad
+a_1(\theta)^2=1+\eta^2-2\eta\cos(L\theta),\\
+D_\theta=2a(\theta)\cos(2\pi u)+2a_1(\theta)\cos(2\pi v),\qquad
+I(\theta)=\mathbb E D_\theta^2,\quad d=I(\theta_*),\\
+r_\theta(s)=\tfrac12(\mathbb E|s+D_\theta|-|s|),\quad V_0=0,\quad
+V_n(s)=\max_{0\le\theta\le B}\{r_\theta(s)+\mathbb EV_{n-1}(s+D_\theta)\},\\
+J_n=\int_{\mathbb R}V_n(s)\,ds-nd/2,\qquad
+V_n^*(s)=\tfrac12\left(\mathbb E\left|s+\sum_{i=1}^nD_{\theta_*,i}\right|-|s|\right),\\
+\phi_d(z)=\frac{e^{-z^2/(2d)}}{\sqrt{2\pi d}},\qquad
+f(S)=\frac{e^{-S/8}}{\sqrt{2\pi S}}.
+\end{gathered}
+\tag{26.3}
+$$
+
+The starred increments are iid; $\theta_*$ is the unique variance
+maximizer certified in §9. These are exactly the quantities in (11.18).
+
+**theorem 26.1 (Finite mass and its scaled profile).** For the original
+action family (26.3),
+
+$$
+0<J_1<J_2<\cdots<J_\infty<\infty,\qquad
+\sqrt n\,[V_n(\sqrt n\,z)-V_n^*(\sqrt n\,z)]
+\longrightarrow J_\infty\phi_d(z)\quad\hbox{in }L^1(\mathbb R,dz).
+\tag{26.4}
+$$
+
+Proof. Strict increase is the earlier fixed-depth hierarchy theorem;
+boundedness is the additional assertion proved here. The common laws are
+centered, symmetric and supported in $[-H,H]$, with $H<5.04$. The §9
+interval certificate and the exact Haar moments give, for finite constants
+$c_0>0,C_0$, throughout $[0,B]$,
+
+$$
+\begin{gathered}
+d-I(\theta)\ge c_0|\theta-\theta_*|^2,\qquad
+|m_4(\theta)-m_4(\theta_*)|\le C_0|\theta-\theta_*|,\\
+I=2(a^2+a_1^2),\quad m_4=6(a^4+a_1^4)+24a^2a_1^2,\quad
+\kappa_4=m_4(\theta_*)-3d^2=-6(a_*^4+a_{1,*}^4).
+\end{gathered}
+\tag{26.5}
+$$
+
+For example $c_0=1/2000,C_0=60$ work. On $[\pi,B]$, $I''<-1.57$;
+the maximizer lies in $(3.22648,3.22650)$. For $\theta\le\pi$ the
+global deficit exceeds $.00565660>B^2/2000$: use the certified gap on
+$[0,2\pi/L]$ and increase on $(2\pi/L,\pi)$. Direct differentiation
+bounds $|m_4'|<57.497<60$. These are uniform action estimates.
+
+Take the even probability density $h_0(s)=2/[\pi(1+s^2)^2]$, of variance
+one, and set $h_t=h_0*\phi_{dt}$ and
+$\psi_t(s)=\mathbb E|s+Y+\sqrt{dt}N|$, with independent $Y\sim h_0$,
+$N\sim N(0,1)$. Here $\phi_{dt}$ denotes the centered Gaussian density
+of variance $dt$. Then
+
+$$
+\psi_t''=2h_t,\qquad \partial_t\psi_t=(d/2)\psi_t'',\qquad
+\int_{\mathbb R}(\psi_t-|s|)\,ds=1+dt.
+\tag{26.6}
+$$
+
+Put $L_t=\log(t+2)$ and $\rho_t=\sqrt{L_t/t}$. For $t\ge2$ and
+$0\le k\le8$, the following *relative* estimate holds on the whole line:
+
+$$
+|h_t^{(k)}(s)|\le C_k\rho_t^k h_t(s).
+\tag{26.7}
+$$
+
+Indeed $1+s^2\le2[1+(s-z)^2](1+z^2)$ yields
+$h_0(s-z)\le4(1+z^2)^2h_0(s)$ and, by the reverse inequality integrated
+over $|z|\le1$, $h_t(s)\ge c t^{-1/2}h_0(s)$. Differentiate the
+Gaussian in the convolution and split at $|z|=R\sqrt{tL_t}$.
+Inside, its Hermite polynomial is bounded by $C_kL_t^{k/2}$. Outside,
+the ratio of the unscaled integral to $h_t(s)$ is bounded by
+
+$$
+Ct^{5/2}\int_{|v|>(R/\sqrt d)\sqrt{L_t}}
+(1+|v|)^{k+4}\phi_1(v)\,dv.
+$$
+
+A fixed sufficiently large $R$ makes this bounded for every $k\le8$.
+Multiplication by $(dt)^{-k/2}$ proves (26.7). Integrating the logarithmic
+derivative compares $h_t(s+u)$ with $h_t(s)$ for bounded $u$. The heat
+equation similarly compares $h_{t+v}$ and $h_t$ for bounded $v$ at large
+$t$. Thus all ensuing Taylor estimates are relative and uniform even in
+the far tails. The smoothing density has finite variance.
+
+For sufficiently large $t$ define the fourth-cumulant correction
+
+$$
+F_t=\psi_t+\frac{\kappa_4}{24}t\psi_t^{(4)}.
+\tag{26.8}
+$$
+
+Since $F_t''=2h_t+(\kappa_4/12)t h_t^{(4)}$ and
+$t\rho_t^4=L_t^2/t\to0$, we have $F_t''\ge h_t>0$. Its slopes at the
+two infinities are $\pm1$ and $F_t-|s|\to0$. Integration by parts shows
+that $F_t''/2$ is an even probability density of variance $1+dt$; the
+correction has zero mass and second moment. Consequently
+
+$$
+F_t\ge|s|,\quad \int(F_t-|s|)=1+dt,\quad
+|F_t^{(k)}|\le Ch_t\rho_t^{k-2}\quad(k=2,4,6).
+\tag{26.9}
+$$
+
+The polynomial tails justify those integrations. The heat equation gives
+$\partial_tF_t=(d/2)F_t''+(\kappa_4/24)\psi_t^{(4)}$,
+$\partial_{tt}F_t=(d^2/4)F_t^{(4)}+(\kappa_4d/24)\psi_t^{(6)}$, and
+$\partial_{ttt}F_t=O(h_t\rho_t^4)$. Time Taylor expansion therefore gives
+
+$$
+F_{t+1}=F_t+\frac d2F_t''+\frac{m_4(\theta_*)}{24}F_t^{(4)}
++O(h_tL_t^3/t^2).
+\tag{26.10}
+$$
+
+Here replacing $\psi_t^{(4)}$ by $F_t^{(4)}$ costs
+$O(h_t t\rho_t^6)$, and $(\kappa_4+3d^2)/24=m_4(\theta_*)/24$.
+This cancellation removes the nonsummable fourth-order relative error.
+For $Tg(s)=\max_\theta\mathbb Eg(s+D_\theta)$, spatial Taylor expansion
+through degree five, symmetry and bounded support give uniformly
+
+$$
+\mathbb EF_t(s+D_\theta)
+=F_t+\frac{I(\theta)}2F_t''+\frac{m_4(\theta)}{24}F_t^{(4)}
++O(h_t\rho_t^4).
+$$
+
+Writing $\delta=|\theta-\theta_*|$, its possible advantage over (26.10)
+is bounded, before the remainders, by
+
+$$
+-\frac{c_0}2\delta^2F_t''+\frac{C_0}{24}\delta|F_t^{(4)}|
+\le C\frac{(F_t^{(4)})^2}{F_t''}\le Ch_t\rho_t^4.
+$$
+
+Also $\partial_tF_t\ge c_1h_t>0$ for large $t$. Time comparability now
+absorbs the error into a summable increment: for a fixed finite $C_1$,
+
+$$
+TF_t\le F_{t+1+\epsilon(t)},\qquad
+\epsilon(t)=C_1\log(t+2)^3/t^2\le1.
+\tag{26.11}
+$$
+
+Choose $t_0$ large enough that this holds and $\epsilon$ decreases.
+Let $t_{n+1}=t_n+1+\epsilon(t_n)$. Then $t_n\ge t_0+n$ and
+$t_n-n\le t_0+\sum_{k\ge0}\epsilon(t_0+k)=:C_2<\infty$.
+Since $|s|+2V_n=T^n|s|$, monotonicity and (26.9) imply
+
+$$
+|s|+2V_n(s)\le F_{t_n}(s),\qquad
+J_n\le[1+d(t_n-n)]/2\le(1+dC_2)/2.
+\tag{26.12}
+$$
+
+Together with the previously proved strict hierarchy this gives finite
+$J_\infty$. Strictness can also be seen from support endpoints: if
+$S_*=2(a_*+a_{1,*})$ and $S_{\max}=\max_\theta2(a+a_1)$, the cap has
+$S_B>S_*$. On $S_*+(n-1)S_{\max}<|s|<S_B+(n-1)S_{\max}$ it gives
+strict advantage over the fixed $\theta_*$ continuation; for $n=1$ the
+same assertion uses $r_B>r_*$. Hence every mass increment is positive.
+
+For the profile, let $P_*g(s)=\mathbb Eg(s+D_{\theta_*})$ and
+$e_k=V_k-r_{\theta_*}-P_*V_{k-1}\ge0$. These functions are continuous,
+integrable and compactly supported. Translation invariance gives exactly
+
+$$
+\int e_k=J_k-J_{k-1},\quad J_0=0,\qquad
+V_n-V_n^*=\sum_{k=1}^nP_*^{n-k}e_k,\qquad
+\sum_{k\ge1}\|e_k\|_1=J_\infty.
+\tag{26.13}
+$$
+
+The fixed increment has an absolutely continuous nonlattice law with
+characteristic function $\chi(t)=J_0^{\mathrm{Bes}}(2a_*t)
+J_0^{\mathrm{Bes}}(2a_{1,*}t)=O((1+|t|)^{-1})$. Splitting each cosine
+integral near its stationary points proves this decay. Near zero,
+$\chi(t)=1-dt^2/2+O(t^4)$, and $|\chi(t)|<1$ off zero. Fourier inversion
+for sufficiently many convolutions proves the density CLT: in the scaled
+Fourier integral use an integrable Gaussian bound near zero, an
+$O(\sqrt n\,\rho^n)$ compact-annulus bound, and an
+$O(\sqrt n\,R(C/R)^n/(n-1))$ bound beyond a fixed large $R>C$.
+Thus scaled densities converge uniformly; tightness upgrades this to
+$L^1$. Translation continuity then yields, for each fixed $k$,
+$\sqrt n(P_*^{n-k}e_k)(\sqrt n\,z)\to(\int e_k)\phi_d(z)$ in $L^1$.
+The scaled tail $k>K$ has norm at most $J_\infty-J_K$; the omitted
+Gaussian mass has the same bound. First let $n\to\infty$, then
+$K\to\infty$, proving (26.4), including convergence of total mass.
+This is a profile of the value difference, not a controlled-trajectory CLT.
+
+### 26.2. A diagonal with actual signed-work attainment
+
+**theorem 26.2 (Budget-uniform physical growing depth).** There is a
+deterministic integer sequence $m_j\to\infty$, independent of $\alpha$,
+with $m_j\le j=o(M_j)$ eventually, such that, for inequalities or both
+exact equalities in (26.2),
+
+$$
+\sup_{0<\alpha\le1/2}\left|
+\frac{R_j^{\mathrm{ind}}-R_j^{(m_j)}}{\alpha w_j}-K_\infty(U)
+\right|\longrightarrow0,\qquad K_\infty(U)=\tfrac12 f(dU)J_\infty>0.
+\tag{26.14}
+$$
+
+Finite-menu causal physical policies attain this coefficient. It strictly
+exceeds $f(dU)J_r/2$ for every fixed $r$. For every diverging integer
+$q_j\le M_j$, including $q_j=M_j$,
+
+$$
+\liminf_{j\to\infty}\inf_{0<\alpha\le1/2}
+\frac{R_j^{\mathrm{ind}}-R_j^{(q_j)}}{\alpha w_j}\ge K_\infty(U).
+\tag{26.15}
+$$
+
+Proof. The credited fixed-depth Theorem B in the preserved
+[joint-depth proof](../../../replay/rotor-growing-depth-26/inputs/fixed-depth-proof.txt)
+states, for every fixed $r$, both budget versions satisfy uniformly in
+$0<\alpha\le1/2$ the expansion
+$(R_j^{\mathrm{ind}}-R_j^{(r)})/(\alpha w_j)=k_r+o_r(1)$, where
+$k_r=f(dU)J_r/2$, with finite-menu attainment. Its local kernel is the
+actual conditional wrapped Gaussian density, divided by its common first
+marginal. Conditional Bellman induction gives
+$b_{j,r}(A_js)=A_jV_r(s)/2+o_r(A_j)$ on a fixed decision band. The
+deterministic-prefix local limit and its uniform $O(A_j)$ band-mass bound
+give $o_r(w_j)$ after integration. The limiting prefix density at zero
+is $f(dU)$; there is no extra mixture factor. Its branchwise converse
+handles large prefix charge, small positive charge, and a first rare
+nonzero request separately before averaging the two real work budgets.
+Those fixed-$r$ bounds are not asserted uniformly at unrestricted depth.
+
+For each positive $r$ choose deterministic thresholds $N_r$, strictly
+increasing and at least $r$, so for every $j\ge N_r$: both normalized
+optima differ from $k_r$ by at most $1/r$, uniformly over all budgets;
+a finite-menu attaining policy differs by at most $2/r$; $M_j\ge j$;
+and its deterministic prefix has charge at least $\rho M_j/2$ for fixed
+$\rho>0$. These are eventual fixed-$r$ properties. Choose thresholds,
+prefixes and menus before $\alpha$, and set
+
+$$
+m_j=\max\{r\le j:N_r\le j\},\quad\max\varnothing=0.
+\tag{26.16}
+$$
+
+Then $m_j\to\infty$ and the left side of (26.14) is at most
+$1/m_j+|k_{m_j}-K_\infty|$. Every slower diverging depth $r_j\le m_j$
+also has $N_{r_j}\le j$. Taking $r_j=\min(q_j,m_j)$ and using nesting
+proves (26.15). This is an actual diagonal, with no effective polynomial
+growth modulus and no insertion of a growing depth into a fixed-depth
+remainder. No law for every $m_j=o(M_j)$ follows.
+
+For clarity, the attaining controller starts from an exact independent
+maximizing schedule and replaces its last $r$ actions by the exact
+conditional observation recursion. At log odds $\ell$ and the observed
+first window $t$, a finite-menu argmax selects $x$ to maximize
+
+$$
+D_j(\ell,t,x)+\mathbb E_{\mathrm{pred}}b_{j,r-1}(\ell+X),\quad
+D_j=\min(1-p,p)-\int\min((1-p)p_0^x,p p_1^x),\quad
+p=\frac{e^\ell}{1+e^\ell},\quad X=\log(p_1^x(Y_2\mid t)/p_0^x(Y_2\mid t)).
+\tag{26.17}
+$$
+
+The densities are the exact physical conditional densities. Menus contain
+zero and the reference suffix actions and refine the compact kick range;
+continuity gives a finite mesh with the required integrated accuracy.
+Ordered tie-breaking is measurable. The Haar phases in (26.3) enter only
+in a limit; no window is added or independently resampled. Activate the
+entire modified branch with disclosed seed probability $\alpha$, passive
+otherwise. Its actual arm costs are $\alpha H_h\le\alpha$ separately.
+
+On a complete transcript, actions are fixed and main (11.12) compares
+latent momentum with product standard Gaussians by a product of mean-one
+tilts $1+O(A_j)$. Second and reciprocal moments stay bounded because
+$M_jw_j$ stays bounded. Reference work is $N(Q,4Q)$ for $Q>0$; at $Q=0$
+it is exactly zero. Cauchy–Schwarz and $Q\ge\rho M_j/2$ yield, in each
+actual arm, $1-Ce^{-cM_j}\le H_h\le1$, uniformly over the adapted
+suffix. This retains all work signs and first-window/momentum dependence.
+
+For exact saturation label $H_{\rm lo}\le H_{\rm hi}$. An auxiliary
+branch is passive until its last kick, a fixed nonzero $x_0$ triggered by
+completed passive-prefix odds favoring arm lo by a fixed positive margin.
+The trigger ignores the last first window but that window is recorded.
+Since $|X|\le C_XA_j$, the terminal decision is fixed there for large $j$;
+the auxiliary branch has exactly the passive risk. Fresh last momentum
+gives actual costs $F_h=\mathbb P_h(\mathrm{trigger})\Phi(|x_0|/2)$.
+Exact likelihood tilting and the passive prefix normal limit give
+$F_{\rm lo}-F_{\rm hi}\ge c_*>0$. Set
+
+$$
+u=\frac{H_{\rm hi}-H_{\rm lo}}{F_{\rm lo}-F_{\rm hi}},\qquad
+H'=H_{\rm hi}+uF_{\rm hi}=H_{\rm lo}+uF_{\rm lo}.
+\tag{26.18}
+$$
+
+Use seed probabilities $\alpha/H'$, $u\alpha/H'$ and the remainder for
+main, auxiliary and passive branches. They are probabilities for every
+$\alpha\le1/2$ at large $j$, since $u=O(e^{-cM_j})$ and
+$H'=1+O(e^{-cM_j})$. Both actual arm chances equal $\alpha$ exactly.
+Risk changes by $O(\alpha e^{-cM_j})=o(\alpha w_j)$, uniformly even
+below every power of $A_j$. The auxiliary branch uses only one controlled
+final boundary and stays in the same suffix class. Every branch still
+executes $M_j$ runs. No mean-acquisition budget from §25 is imported.
+
+### 26.3. The unrestricted upper remains outstanding
+
+Put $\Delta_j(\alpha)=R_j^{\mathrm{ind}}-R_j^{\mathrm{fb}}$. Main (8.2)
+gives $\Delta_j\le\alpha[G_j(\min(U_j,T_j))-G_j(U_j)
++C_+A_j\sqrt{1+j}]$. Since $U<T$, eventually $U_j\le T_j$, so
+
+$$
+0\le\Delta_j(\alpha)\le C_+\alpha A_j\sqrt{1+j},\qquad
+\liminf_j\inf_{0<\alpha\le1/2}\frac{\Delta_j(\alpha)}{\alpha w_j}
+\ge K_\infty(U).
+\tag{26.19}
+$$
+
+A uniform $O(\alpha w_j)$ unrestricted upper, a matching $K_\infty$
+upper and a limit of $\Delta_j/(\alpha w_j)$ remain open. Small-prefix
+charge and rare intervention branches require a new microscopic physical
+converse. Finite ideal mass alone supplies none of these upper statements.
+
+**proposition 26.3 (Strict obstruction to the raw full-depth substitution).**
+At $\ell=0$, the full active physical continuation satisfies
+$b_{j,M_j}(0)\to\Phi(z)-1/2$, $z=\sqrt{dU}/2$, by main §8.1; a fixed
+maximal-rate schedule already attains this limit. In contrast §11.5 gives
+$(A_j/2)V_{M_j}(0)\to z/\sqrt{2\pi}$. Their limiting discrepancy is
+
+$$
+\delta(U)=\frac1{\sqrt{2\pi}}\int_0^z(1-e^{-t^2/2})\,dt>0.
+\tag{26.20}
+$$
+
+Proof. Use $|s|+2V_m(s)=\sqrt{2dm/\pi}+O(1)$ at $s=0$ and the exact
+physical normal limit. Subtract the two limits and integrate the Gaussian
+density. At $U=1/2$, $6.4888<d<6.4890$ implies $.9<z<1$;
+$1-e^{-t^2/2}\ge t^2/4$ on $[0,1]$ and $\sqrt{2\pi}<3$ give
+$\delta(1/2)>.9^3/36=81/4000>1/50$. Disclosed activation with probability
+$\alpha$, passivity otherwise, satisfies both actual work inequalities
+and multiplies the discrepancy by $\alpha$. Eventually the raw error
+exceeds $.02\alpha$, uniformly over positive budgets. Thus the uncentered
+local expansion cannot be extended uniformly to full depth. This does
+not exclude a future correctly centered unrestricted coefficient.
+
+### 26.4. Provenance, replay and formalization scope
+
+This is repo-derived research, with original physical-model attribution
+retained in main §6. The earlier last/two-boundary comparison and the
+fixed-depth hierarchy retain their separate authorship; literal PR #1226
+is §25's row-1 mean-acquisition theorem. No matrix holonomy is identified
+with a scalar rotor readout, and no new literature-priority claim is made.
+
+The [author proof](../../../replay/rotor-growing-depth-26/author/proof.txt)
+and [independent analytic approval](../../../replay/rotor-growing-depth-26/audit/review.txt)
+are preserved unchanged from separate supplied author and audit attempts.
+The preparation is one subsequent source-editing attempt, with no new
+oracle, delegation or additional review vote. The ordinary analytic proof
+is relative to the explicitly credited physical Fourier/local-limit inputs.
+Run `python3 -B replay/rotor-growing-depth-26/check_exact.py` from the
+published repository. Its pinned-source adapter and receipts preserve
+the exact moments, heat cancellation, summable envelope, interval constants,
+physical covariance/phase mapping and two-arm correction algebra.
+
+These small replays do not simulate huge rows, enumerate policies or prove
+the analytic supremum estimates by a grid. No numerical $J_\infty$,
+convergence rate, effective $N_r$, Lean/kernel verification, frozen coverage
+or new official mathematical acceptance is claimed. The formalization
+target remains [Requests #1121](https://github.com/the-omega-institute/trureturing-requests/issues/1121).
+Native `generic-v1` ingestion must register the new statements as outstanding;
+source preparation and independent analytic approval do not settle them.
+
+## 追加锚（本行以下为增补区）

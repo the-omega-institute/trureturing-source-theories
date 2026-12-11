@@ -1,0 +1,18 @@
+{
+  "source_pin": "69a89706fff14ae184c2e42d11af1789b3400ea7",
+  "command": [
+    "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "-B",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/rotor-growing-depth-prep/replay/rotor-growing-depth-26/check_exact.py",
+    "--repository",
+    "/Users/macstudio/omega/trureturing-source-theories"
+  ],
+  "cwd": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/rotor-growing-depth-prep",
+  "started_utc": "2026-12-11T18:30:21.166733+00:00",
+  "finished_utc": "2026-12-11T18:30:21.919207+00:00",
+  "exit_code": 0,
+  "python_version": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+  "stdout_path": "evidence/replay-output.txt",
+  "stdout_sha256": "3394aa4040d4a4112a5e7c88cb843b5293d350dc1aef0311a123a91757828e6c",
+  "scope": "Declared single-pin source transport adapter; unchanged author mathematical main and all three unchanged independent mathematical routines; no Lean or full-policy enumeration."
+}

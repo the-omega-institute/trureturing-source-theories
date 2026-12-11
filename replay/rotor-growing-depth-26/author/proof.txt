@@ -1,0 +1,446 @@
+FINITE MASS OF ROTOR FEEDBACK AND A GROWING-DEPTH FIRST COEFFICIENT
+2026-12-12. Ordinary analytic proof; no Lean or external oracle.
+Read-only Theory pin: 54c867f2c750996f34b751b073f30c39212cb8a3.
+
+1. RESULT AND EXACT SCOPE
+
+Use the original deterministic-cap signed-work rotor of main manuscript
+Definitions 1.1--1.2 and Section 9, at U=1/2, or any fixed 0<U<T.
+Thus L=1+sqrt(2), B=3.27, eta=2^(-L^2), A_j=exp(-4sqrt(2)pi^2 j),
+w_j=A_j^2, M_j=floor(U/w_j), and b=B^2/(L log 2). In both arms retain
+
+ W=sum_{i=1}^{M_j}(x_i^2+2x_i Z_i), |x_i|<=sqrt(b),
+ P_0(W>0)<=alpha_j, P_1(W>0)<=alpha_j, 0<alpha_j<=1/2.       (1)
+
+All original wrapped windows, including passive second windows, reach
+the decoder. Work is before the arm-0 reset. Momentum and realized work
+are latent. No observation is added, independently resampled, or identified
+with a matrix holonomy. The first window is actually read before acting.
+
+Let R_j^(m) optimize the class with a seed-fixed M_j-m prefix and m
+causally controlled final actions, optimizing its own prefix and revealed
+initial mixture. R_j^(0)=R_j^ind, R_j^(M_j)=R_j^fb.
+
+For independent Haar u,v, define
+
+ a(theta)^2=5/4-cos(theta),
+ b1(theta)^2=1+eta^2-2eta cos(L theta),
+ D_theta=2a(theta)cos(2pi u)+2b1(theta)cos(2pi v),
+ I(theta)=E D_theta^2, d=I(theta_*),
+ r_theta(s)=(E|s+D_theta|-|s|)/2,
+ V_0=0,
+ V_n(s)=max_{theta in [0,B]}[r_theta(s)+E V_{n-1}(s+D_theta)],
+ J_n=int_R V_n(s)ds-nd/2,
+ f(S)=exp(-S/8)/sqrt(2pi S).                                  (2)
+
+The unique variance maximizer theta_* is the one in the pinned Section 9.
+
+THEOREM 1 (bounded hierarchy; the new analytic result).
+
+             0<J_1<J_2<...<J_infinity<infinity.                (3)
+
+In particular the pinned Section 11.5 outstanding boundedness question
+has a positive answer for this original action family. Strict increase
+was already known; boundedness and convergence are proved below.
+
+There is also an evaluated profile for the growing ideal continuation.
+Let V_n^*(s)=(E|s+sum_{i=1}^n D_{theta_*,i}|-|s|)/2, with iid increments.
+With phi_d(z)=exp(-z^2/(2d))/sqrt(2pi d),
+
+ sqrt(n)[V_n(sqrt(n)z)-V_n^*(sqrt(n)z)]
+                   --> J_infinity phi_d(z) in L1(R,dz).        (4)
+
+This is a finite-mass limit, not a substitution of an unbounded depth
+into a fixed-depth remainder.
+
+THEOREM 2 (a physical growing-depth coefficient, uniform in the budget).
+There is a deterministic integer sequence m_j->infinity with m_j<=j
+eventually, independent of the budgets, for which
+
+ sup_{0<alpha<=1/2} |
+  (R_j^ind-R_j^(m_j))/(alpha w_j)-K_infinity(U)| --> 0,
+ K_infinity(U)=f(dU)J_infinity/2 in (0,infinity).                (5)
+
+The same statement holds for separate EXACT equalities in (1). Finite
+menus and genuine finite-row causal policies attain the coefficient.
+For each fixed m, K_infinity(U)>f(dU)J_m/2. Thus (5) strictly improves
+the coefficient of every fixed-depth class, including the accepted
+last/two-boundary result. Its new content is a finite limiting total
+coefficient, rather than another fixed-depth increment.
+
+For ANY diverging allowable depths q_j<=M_j, including full feedback,
+the same policies, using at most min(q_j,m_j) final boundaries, give
+
+ liminf_j inf_{0<alpha<=1/2}
+       (R_j^ind-R_j^(q_j))/(alpha w_j) >= K_infinity(U).         (6)
+
+The growth modulus in (5) is diagonal and need not be polynomial or
+computable from the existing qualitative Fourier errors. There is NO
+upper bound K_infinity for unrestricted feedback here. Establishing
+that upper bound requires a physical uniform estimate beyond (5),
+especially for small-prefix-charge and rare intervention branches.
+
+2. SOURCES, NOVELTY, AND INPUTS ACTUALLY USED
+
+The shared checkout HEAD equaled the requested pin at the initial read.
+It advanced concurrently during verification; exact git-show blob reads
+at the requested pin reproduced both original manuscript hashes. No
+checkout reset or other repository mutation was made. Read original main
+Definitions 1.1--1.2, Sections 8--9 and 11, and continuation Sections
+21--25. Also read both requested prior proofs in full:
+
+ /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/
+   crossdomain-next-dec11/rotor/proof.txt
+   rotor-feedback-holonomy-next/proof.txt
+
+The former is a finite row-1 design/opportunity result, not a growing-row
+leading coefficient. The latter gives the last/two-boundary separation.
+Further essential input is the prior joint-depth proof:
+
+ /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/
+   next-rotor-joint-stopping-scale-20261203/proof.txt
+
+Its Theorem B proves, for every FIXED r, uniformly for all alpha in (1),
+
+ (R_j^ind-R_j^(r))/(alpha w_j)=f(dU)J_r/2+o_r(1),               (7)
+
+also for both exact equality budgets, with finite-menu attaining policies.
+Its Section 7 proves strict increase of J_r. Pinned main Section 11.5
+already defines exactly (2), proves J_n=O(sqrt(n log(n+2))), and explicitly
+leaves boundedness unresolved. No claim of a new third-boundary result
+or a new strict-hierarchy argument is made here.
+
+The unique maximum and I''<-1.57 on [pi,B], with compactness away from
+theta_*, give constants c0>0,C0<infinity such that
+
+ d-I(theta)>=c0 |theta-theta_*|^2,
+ |m4(theta)-m4(theta_*)|<=C0 |theta-theta_*|,                    (8)
+
+where m4(theta)=E D_theta^4. All laws are centered, symmetric and have
+a common finite support bound H. The second assertion also follows
+directly from
+
+ I(theta)=2(a^2+b1^2),
+ m4(theta)=6(a^4+b1^4)+24a^2 b1^2,
+ kappa4:=m4(theta_*)-3d^2=-6(a(theta_*)^4+b1(theta_*)^4).         (9)
+
+These properties, rather than numerical Bellman values, carry the proof.
+
+3. A RELATIVE DERIVATIVE ESTIMATE WITH INTEGRABLE TAILS
+
+Let h0(s)=2/[pi(1+s^2)^2]. It is an even probability density of variance
+one. Set h_t=h0*phi_{dt} and psi_t(s)=E|s+Y+sqrt(dt)N|, where Y has
+density h0 and N is independent standard normal. Then
+
+ psi_t''=2h_t, partial_t psi_t=(d/2)psi_t'',
+ int_R(psi_t(s)-|s|)ds=1+dt.                                  (10)
+
+For t>=2 put L_t=log(t+2), rho_t=sqrt(L_t/t). For every fixed k<=8,
+
+                |h_t^(k)(s)|<=C_k rho_t^k h_t(s)               (11)
+
+uniformly in s,t. Here and below constants are finite and independent
+of s,t,n and all physical chance budgets.
+
+Proof of (11), including uniformity in the far tail. The elementary
+inequality 1+s^2<=2(1+(s-z)^2)(1+z^2) gives
+
+ h0(s-z)<=4(1+z^2)^2 h0(s),
+ h_t(s)>=c t^(-1/2) h0(s),                                   (12)
+
+where the second bound integrates over |z|<=1 and uses the reverse
+version of the same inequality. Differentiation of the Gaussian gives
+
+ h_t^(k)(s)=(dt)^(-k/2)
+       int (-1)^k He_k(z/sqrt(dt)) phi_{dt}(z)h0(s-z)dz.
+
+Split at |z|=R sqrt(t log(t+2)). On the inner region the Hermite
+polynomial is bounded by C_k L_t^(k/2); divide by the same positive
+convolution defining h_t. On the outer region, (12) bounds the ratio
+of the unscaled integral to h_t(s) by
+
+ C t^(5/2) int_{|v|>(R/sqrt(d))sqrt(L_t)}
+                         (1+|v|)^(k+4) phi_1(v)dv.
+
+A fixed sufficiently large R makes this bounded (indeed tending to
+zero), for all k<=8, by the Gaussian tail bound. This proves (11).
+In particular bounded spatial shifts compare h_t(s+u) and h_t(s)
+within fixed factors, by integrating |(log h_t)'|<=C rho_t.
+Likewise h_{t+v}(s) and h_t(s) are comparable for |v|<=2 and t large,
+using partial_t h_t=(d/2)h_t'' and (11). The same derivative estimates
+therefore hold on the bounded spatial/time neighborhoods used below.
+
+The polynomial tail is essential to this proof of a RELATIVE estimate:
+a Gaussian alone has unbounded fourth-derivative/density ratio as
+|s|->infinity. All integrations have finite second moments; no Cauchy
+smoothing or infinite-variance majorant is being used.
+
+4. THE FOURTH-CUMULANT SUPER-SOLUTION
+
+For t sufficiently large define
+
+             F_t=psi_t+(kappa4/24)t psi_t''''.                 (13)
+
+It is even and convex for all sufficiently large t, since
+
+ F_t''=2h_t+(kappa4/12)t h_t^(4),
+ |t h_t^(4)|/h_t<=C L_t^2/t -->0.
+
+Its slopes at +/-infinity are +/-1, F_t(s)-|s|->0 there, and
+F_t''/2 is an even probability density with variance 1+dt. The
+fourth derivative correction changes neither its mass nor second
+moment, by integration by parts. Equivalently int psi_t''''=0.
+Consequently
+
+ F_t>=|s|, int_R(F_t-|s|)ds=1+dt, F_t''>=h_t.                  (14)
+
+For k=2,4,6, (11) implies
+
+ |F_t^(k)(s)|<=C h_t(s)rho_t^(k-2),                            (15)
+
+after enlarging the lower bound on t; the extra factor t rho_t^4
+is bounded. Its time derivative satisfies
+
+ partial_t F_t=(d/2)F_t''+(kappa4/24)psi_t'''',
+ partial_tt F_t=(d^2/4)F_t''''+(kappa4 d/24)psi_t^(6),
+ partial_ttt F_t=O(h_t rho_t^4).                              (16)
+
+These identities follow by the heat equation in (10). For the last
+bound the only additional terms are constant multiples of h_t^(4),
+h_t^(6), and t h_t^(8), all covered by (11). Taylor expansion in
+time, with the time comparison after (12), gives
+
+ F_{t+1}=F_t+(d/2)F_t''+(m4(theta_*)/24)F_t''''
+                         +O(h_t L_t^3/t^2).                  (17)
+
+In detail the first two time derivatives give coefficients
+kappa4 psi_t''''/24+d^2 F_t''''/8. Replace psi_t'''' by F_t'''';
+their difference is -(kappa4/24)t psi_t^(8), bounded by
+C h_t t rho_t^6=C h_t L_t^3/t^2. The sixth-derivative/time remainders
+are O(h_t rho_t^4). The coefficient left is
+(kappa4+3d^2)/24=m4(theta_*)/24, as required. The cancellation in
+(17) is checked independently by exact algebra in replay.py.
+
+Let (Tg)(s)=max_theta E g(s+D_theta). Spatial Taylor expansion through
+degree five, symmetry, bounded support and (15) give
+
+ E F_t(s+D_theta)=F_t(s)+(I(theta)/2)F_t''(s)
+                   +(m4(theta)/24)F_t''''(s)+O(h_t rho_t^4),    (18)
+
+uniformly in theta,s. Spatial shifts of h_t are comparable by (12).
+Subtract (17). For delta=|theta-theta_*| the possible positive action
+advantage, before the remainders, is bounded using (8), (14), (15) by
+
+  -(c0/2)delta^2 F_t''+(C0/24)delta |F_t''''|
+          <=C (F_t'''')^2/F_t'' <= C h_t rho_t^4.               (19)
+
+Thus for all large t
+
+        T F_t <= F_{t+1}+C h_t L_t^3/t^2.                     (20)
+
+Also partial_t F_t>=c1 h_t>0 by (16), (14) and rho_t->0. Time
+comparability implies, for a sufficiently large fixed C1 and large t,
+
+ epsilon(t)=C1 log(t+2)^3/t^2<=1,
+                   T F_t <= F_{t+1+epsilon(t)}.                (21)
+
+This proves a pointwise super-solution on the WHOLE real line. Merely
+using sup norms or treating the two physical modes as independent
+actions would not establish (19)--(21).
+
+5. BOUNDEDNESS AND THE GROWING IDEAL PROFILE
+
+Set U_n=|s|+2V_n. Symmetry in (2) gives U_0=|s| and U_n=T U_{n-1}.
+Choose t0 large enough for (14)--(21) and for epsilon(t) to decrease,
+and recursively set
+
+             t_{n+1}=t_n+1+epsilon(t_n).
+
+Monotonicity of T and (21) imply U_n<=F_{t_n}. Since t_n>=t0+n,
+
+ t_n-n <= t0+C1 sum_{k>=0}log(t0+k+2)^3/(t0+k)^2 =:C2<infinity.
+
+Integrating the nonnegative functions in (14) now gives
+
+ int V_n <=(1+d t_n)/2,
+                  J_n <=(1+d C2)/2.                           (22)
+
+The previously proved strict increase and positivity yield (3).
+No exchange of n and a physical row index has been used in (22).
+
+For completeness the stronger profile (4) follows from a positive
+Duhamel series. Define
+
+ e_k=V_k-[r_{theta_*}+P_*V_{k-1}]>=0,
+ (P_*g)(s)=E g(s+D_{theta_*}).
+
+Translation invariance and int r_{theta_*}=d/2 give
+
+ int e_k=J_k-J_{k-1},
+ V_n-V_n^*=sum_{k=1}^n P_*^(n-k)e_k,
+                  sum_{k>=1}||e_k||_1=J_infinity.              (23)
+
+All e_k are continuous, integrable and compactly supported. The fixed
+increment law has a density and nonlattice characteristic function
+
+ chi(t)=J0(2a(theta_*)t)J0(2b1(theta_*)t)=O((1+|t|)^(-1)).
+
+The bound on each factor follows directly by dividing the cosine
+integral into O(|t|^(-1/2)) neighborhoods of its stationary points
+and integrating by parts on the complement. Near zero,
+chi(t)=1-dt^2/2+O(t^4); off zero |chi(t)|<1. Fourier inversion
+therefore proves the density CLT in L1. Specifically, in the Fourier
+integral for chi(t/sqrt(n))^n use an exp(-c t^2) majorant near zero,
+rho^n on any compact annulus in t/sqrt(n), and (C/|t/sqrt(n)|)^n
+past a sufficiently large annulus. The Fourier integrals converge in
+L1, giving uniform convergence of the scaled densities; tightness
+and compact integration upgrade this to density L1 convergence.
+
+For each fixed k, translation continuity and that density CLT imply
+
+ sqrt(n)(P_*^(n-k)e_k)(sqrt(n)z) --> (int e_k)phi_d(z) in L1.
+
+The total L1 norm of the terms with k>K in (23), even after scaling,
+is at most J_infinity-J_K. First take n->infinity at fixed K, then
+K->infinity. This proves (4), including convergence of its total mass.
+
+6. TRANSFER TO REAL POLICIES AND BOTH ACTUAL WORK BUDGETS
+
+This step uses precisely the fixed-depth physical result (7), whose
+uniformity in alpha is indispensable. Put k_r=f(dU)J_r/2. For each
+r choose N_r, strictly increasing and at least r, large enough that
+for EVERY j>=N_r and EVERY 0<alpha<=1/2:
+
+ (i) each version of the normalized optimum in (7), inequality or
+     exact-equality budgets, differs from k_r by at most 1/r;
+ (ii) the finite-menu attaining construction below differs by at
+      most 2/r in its normalized achieved improvement;
+ (iii) r<=j and its deterministic prefix has charge >=rho M_j/2.
+
+Existence follows from (7) and its constructive attainment, separately
+for each fixed r. Make N_r a deterministic choice before choosing
+alpha. Define m_j as the largest r<=j with N_r<=j, and use zero if
+that set is empty. Then m_j->infinity, m_j<=j=o(M_j), and (i) proves
+(5) since k_{m_j}->K_infinity. This is a depth-uniform conclusion
+ON THIS CHOSEN GROWTH MODULUS, not a rate claim for all m_j=o(M_j).
+
+Here is the actual attaining policy, with its costs checked explicitly.
+Choose an exact maximizing independent schedule, with gain gamma_j
+times p_work(Q), and replace its last r=m_j actions by a finite-menu
+version of the EXACT conditional observation Bellman recursion.
+The menu contains zero and the scheduled suffix actions and refines
+the physical kick interval. At log odds ell, after first window t,
+choose a maximizing action in the finite menu for
+
+ D_j(ell,t,x)+E_predictive[b_{j,r-1}(ell+X)|ell,t,x],
+ D_j=min(1-p,p)-int min((1-p)p_0^x(y|t),p p_1^x(y|t))dy,
+ X=log(p_1^x(Y_2|t)/p_0^x(Y_2|t)), p=e^ell/(1+e^ell).          (24)
+
+Here p_h^x is the exact wrapped Gaussian density from the original
+physical covariance, divided by its actual common first marginal.
+The independent Haar phases in (2) are used ONLY in taking limits;
+they are not extra measured windows in (24). Ordered tie-breaking
+makes the finite-menu controller measurable. It executes M_j actual
+runs and uses every readout. Select its finite mesh sufficiently fine
+for (ii). Such a finite menu exists by the fixed-depth proof.
+
+Activate this entire modified branch with seed probability alpha and
+run the all-passive row otherwise. Each actual arm chance is alpha H_h
+with 0<=H_h<=1, hence separately satisfies (1), however small alpha is.
+No activation/charge event is substituted for positive signed work.
+The active deterministic prefix has charge >=rho M_j/2. Conditional
+on a complete physical transcript the exact momentum density is the
+product tilt from main (11.12). Consequently, uniformly over this
+entire adapted suffix,
+
+       1-C exp(-c M_j)<=H_h=P_h(W>0 | active branch)<=1.        (25)
+
+This bound accounts for ALL actual positive and negative work,
+including cancellations and first-window/momentum dependence.
+
+For exact saturation, use the original risk-neutral correction. If
+H_lo<=H_hi, take an auxiliary row passive until its final kick, which
+is a fixed nonzero kick only when the completed passive prefix log
+odds favor arm lo by a fixed positive margin. It ignores the current
+first window in making this trigger but records that window. The
+bounded final likelihood increment fixes the terminal decision there,
+so this auxiliary branch has exactly the passive risk. Its true costs
+F_lo,F_hi satisfy F_lo-F_hi>=c_*>0 by exact likelihood tilting and
+the passive prefix normal limit. The last momentum is fresh, so each
+cost is its arm's trigger probability times Phi(|x|/2).
+
+Set u=(H_hi-H_lo)/(F_lo-F_hi), H'=H_hi+u F_hi=H_lo+u F_lo.
+Use probabilities alpha/H' and u alpha/H' for the main and auxiliary
+branches, and the rest passive. By (25), u=O(exp(-c M_j)) and H'=1+
+O(exp(-c M_j)), so these are probabilities for every alpha<=1/2
+at large j. Each arm pays EXACTLY alpha. The change in risk is
+O(alpha exp(-c M_j))=o(alpha w_j), uniformly even for alpha smaller
+than every power of A_j. The independent optimum has the same risk
+for equality and inequality budgets, as in (7).
+
+This proves the genuine policy assertion in (5). For arbitrary q_j
+in (6), use depth min(q_j,m_j), which still diverges and is below the
+same certified growth envelope: its N_r is already <=j. The same
+estimates apply. Initial mixing and the auxiliary correction preserve
+the full deterministic run cap; any resulting bound on a mean number
+of acquisitions is automatic, since exactly M_j runs are purchased
+on every branch. No opportunity budget from the DIFFERENT finite-mean
+model of the Dec. 11 proof is imported into this experiment.
+
+7. A STRICT OBSTRUCTION TO THE UNCENTERED RECURSION AT FULL DEPTH
+
+Boundedness in (3) does not license the raw substitution
+b_{j,m}(A_j s)=A_j V_m(s)/2+o(A_j) at m=M_j. There is a concrete
+order-one failure even for this same physical continuation at ell=0.
+The exact posterior-uniform comparison in main Section 8.1 gives
+
+ b_{j,M_j}(0) --> 1/2-Phi(-sqrt(dU)/2).                         (26)
+
+The earlier ideal heat comparison in main Section 11.5 gives
+U_m(0)=sqrt(2dm/pi)+O(1). Thus the raw recursion instead gives
+
+       (A_j/2)V_{M_j}(0) --> sqrt(dU)/(2sqrt(2pi)).             (27)
+
+Their difference is strictly positive. With z=sqrt(dU)/2 it equals
+
+ (1/sqrt(2pi)) int_0^z [1-exp(-t^2/2)]dt >0.                  (28)
+
+This can be embedded in admissible physical rows by running the
+observation-optimal active continuation with revealed probability
+alpha and the passive row otherwise. Each true signed-work chance
+is <=alpha. The error of the raw substitution is then alpha times
+the nonzero constant (28), not o(alpha w_j). A fixed maximal-rate
+schedule already has the exact limit (26), so no existence issue
+for an unconstrained optimal controller is needed for this test.
+Formula (28) is an analytic obstruction, not a numerical simulation.
+
+At U=1/2 the certified d in (6.4888,6.4890) gives .9<z<1. For 0<=t<=1,
+1-exp(-t^2/2)>=t^2/4, and sqrt(2pi)<3. Thus (28)>.9^3/36=
+81/4000>1/50. Eventually the failure is more than .02 alpha in this
+actual admissible seeded test, uniformly over positive alpha.
+
+It refutes extending the UNCENTERED local gain recursion uniformly
+to a full physical horizon. It does not refute a future proof of a
+correctly centered coefficient K_infinity for unrestricted feedback.
+Equations (3)--(6) are centered, and avoid precisely this substitution.
+
+8. LIMITS, CHECKS, AND CLEANUP
+
+The boundedness proof resolves a stated gap in the pinned source and
+identifies a finite limiting mass and its Gaussian profile. The
+physical coefficient is matched for a certified slowly growing suffix
+class; it is a uniform lower coefficient for arbitrary growing depth
+and unrestricted feedback. No numerical value of J_infinity, convergence
+rate of J_n, explicit polynomial physical growth modulus, or global
+matching unrestricted upper coefficient is claimed. The actual
+rare/work opportunity converse remains necessary for that last goal.
+
+replay.py checks input hashes, exact moment/cumulant and heat-correction
+algebra, an exact summable-envelope integral, and the inherited interval
+certificate for the original common-action rate maximum. It does not
+pretend that finite computation verifies the analytic supremum estimates.
+No numerical Bellman solve, long grid, Lean, Pro, delegation, remote write,
+new worktree, or repository mutation was used. Only the requested proof,
+small replay and their evidence are retained in the authorized persistent
+directory, plus the runner-mandated result/sentinel. No disposable build
+or download materials were created and no worktree requires cleanup.

@@ -1,0 +1,111 @@
+**theorem 26.2 (Budget-uniform physical growing depth).** There is a
+deterministic integer sequence $m_j\to\infty$, independent of $\alpha$,
+with $m_j\le j=o(M_j)$ eventually, such that, for inequalities or both
+exact equalities in (26.2),
+
+$$
+\sup_{0<\alpha\le1/2}\left|
+\frac{R_j^{\mathrm{ind}}-R_j^{(m_j)}}{\alpha w_j}-K_\infty(U)
+\right|\longrightarrow0,\qquad K_\infty(U)=\tfrac12 f(dU)J_\infty>0.
+\tag{26.14}
+$$
+
+Finite-menu causal physical policies attain this coefficient. It strictly
+exceeds $f(dU)J_r/2$ for every fixed $r$. For every diverging integer
+$q_j\le M_j$, including $q_j=M_j$,
+
+$$
+\liminf_{j\to\infty}\inf_{0<\alpha\le1/2}
+\frac{R_j^{\mathrm{ind}}-R_j^{(q_j)}}{\alpha w_j}\ge K_\infty(U).
+\tag{26.15}
+$$
+
+Proof. The credited fixed-depth Theorem B in the preserved
+[joint-depth proof](../../../replay/rotor-growing-depth-26/inputs/fixed-depth-proof.txt)
+states, for every fixed $r$, both budget versions satisfy uniformly in
+$0<\alpha\le1/2$ the expansion
+$(R_j^{\mathrm{ind}}-R_j^{(r)})/(\alpha w_j)=k_r+o_r(1)$, where
+$k_r=f(dU)J_r/2$, with finite-menu attainment. Its local kernel is the
+actual conditional wrapped Gaussian density, divided by its common first
+marginal. Conditional Bellman induction gives
+$b_{j,r}(A_js)=A_jV_r(s)/2+o_r(A_j)$ on a fixed decision band. The
+deterministic-prefix local limit and its uniform $O(A_j)$ band-mass bound
+give $o_r(w_j)$ after integration. The limiting prefix density at zero
+is $f(dU)$; there is no extra mixture factor. Its branchwise converse
+handles large prefix charge, small positive charge, and a first rare
+nonzero request separately before averaging the two real work budgets.
+Those fixed-$r$ bounds are not asserted uniformly at unrestricted depth.
+
+For each positive $r$ choose deterministic thresholds $N_r$, strictly
+increasing and at least $r$, so for every $j\ge N_r$: both normalized
+optima differ from $k_r$ by at most $1/r$, uniformly over all budgets;
+a finite-menu attaining policy differs by at most $2/r$; $M_j\ge j$;
+and its deterministic prefix has charge at least $\rho M_j/2$ for fixed
+$\rho>0$. These are eventual fixed-$r$ properties. Choose thresholds,
+prefixes and menus before $\alpha$, and set
+
+$$
+m_j=\max\{r\le j:N_r\le j\},\quad\max\varnothing=0.
+\tag{26.16}
+$$
+
+Then $m_j\to\infty$ and the left side of (26.14) is at most
+$1/m_j+|k_{m_j}-K_\infty|$. Every slower diverging depth $r_j\le m_j$
+also has $N_{r_j}\le j$. Taking $r_j=\min(q_j,m_j)$ and using nesting
+proves (26.15). This is an actual diagonal, with no effective polynomial
+growth modulus and no insertion of a growing depth into a fixed-depth
+remainder. No law for every $m_j=o(M_j)$ follows.
+
+For clarity, the attaining controller starts from an exact independent
+maximizing schedule and replaces its last $r$ actions by the exact
+conditional observation recursion. At log odds $\ell$ and the observed
+first window $t$, a finite-menu argmax selects $x$ to maximize
+
+$$
+D_j(\ell,t,x)+\mathbb E_{\mathrm{pred}}b_{j,r-1}(\ell+X),\quad
+D_j=\min(1-p,p)-\int\min((1-p)p_0^x,p p_1^x),\quad
+p=\frac{e^\ell}{1+e^\ell},\quad X=\log(p_1^x(Y_2\mid t)/p_0^x(Y_2\mid t)).
+\tag{26.17}
+$$
+
+The densities are the exact physical conditional densities. Menus contain
+zero and the reference suffix actions and refine the compact kick range;
+continuity gives a finite mesh with the required integrated accuracy.
+Ordered tie-breaking is measurable. The Haar phases in (26.3) enter only
+in a limit; no window is added or independently resampled. Activate the
+entire modified branch with disclosed seed probability $\alpha$, passive
+otherwise. Its actual arm costs are $\alpha H_h\le\alpha$ separately.
+
+On a complete transcript, actions are fixed and main (11.12) compares
+latent momentum with product standard Gaussians by a product of mean-one
+tilts $1+O(A_j)$. Second and reciprocal moments stay bounded because
+$M_jw_j$ stays bounded. Reference work is $N(Q,4Q)$ for $Q>0$; at $Q=0$
+it is exactly zero. Cauchy–Schwarz and $Q\ge\rho M_j/2$ yield, in each
+actual arm, $1-Ce^{-cM_j}\le H_h\le1$, uniformly over the adapted
+suffix. This retains all work signs and first-window/momentum dependence.
+
+For exact saturation label $H_{\rm lo}\le H_{\rm hi}$. An auxiliary
+branch is passive until its last kick, a fixed nonzero $x_0$ triggered by
+completed passive-prefix odds favoring arm lo by a fixed positive margin.
+The trigger ignores the last first window but that window is recorded.
+Since $|X|\le C_XA_j$, the terminal decision is fixed there for large $j$;
+the auxiliary branch has exactly the passive risk. Fresh last momentum
+gives actual costs $F_h=\mathbb P_h(\mathrm{trigger})\Phi(|x_0|/2)$.
+Exact likelihood tilting and the passive prefix normal limit give
+$F_{\rm lo}-F_{\rm hi}\ge c_*>0$. Set
+
+$$
+u=\frac{H_{\rm hi}-H_{\rm lo}}{F_{\rm lo}-F_{\rm hi}},\qquad
+H'=H_{\rm hi}+uF_{\rm hi}=H_{\rm lo}+uF_{\rm lo}.
+\tag{26.18}
+$$
+
+Use seed probabilities $\alpha/H'$, $u\alpha/H'$ and the remainder for
+main, auxiliary and passive branches. They are probabilities for every
+$\alpha\le1/2$ at large $j$, since $u=O(e^{-cM_j})$ and
+$H'=1+O(e^{-cM_j})$. Both actual arm chances equal $\alpha$ exactly.
+Risk changes by $O(\alpha e^{-cM_j})=o(\alpha w_j)$, uniformly even
+below every power of $A_j$. The auxiliary branch uses only one controlled
+final boundary and stays in the same suffix class. Every branch still
+executes $M_j$ runs. No mean-acquisition budget from §25 is imported.
+

@@ -1,0 +1,22 @@
+**proposition 26.3 (Strict obstruction to the raw full-depth substitution).**
+At $\ell=0$, the full active physical continuation satisfies
+$b_{j,M_j}(0)\to\Phi(z)-1/2$, $z=\sqrt{dU}/2$, by main §8.1; a fixed
+maximal-rate schedule already attains this limit. In contrast §11.5 gives
+$(A_j/2)V_{M_j}(0)\to z/\sqrt{2\pi}$. Their limiting discrepancy is
+
+$$
+\delta(U)=\frac1{\sqrt{2\pi}}\int_0^z(1-e^{-t^2/2})\,dt>0.
+\tag{26.20}
+$$
+
+Proof. Use $|s|+2V_m(s)=\sqrt{2dm/\pi}+O(1)$ at $s=0$ and the exact
+physical normal limit. Subtract the two limits and integrate the Gaussian
+density. At $U=1/2$, $6.4888<d<6.4890$ implies $.9<z<1$;
+$1-e^{-t^2/2}\ge t^2/4$ on $[0,1]$ and $\sqrt{2\pi}<3$ give
+$\delta(1/2)>.9^3/36=81/4000>1/50$. Disclosed activation with probability
+$\alpha$, passivity otherwise, satisfies both actual work inequalities
+and multiplies the discrepancy by $\alpha$. Eventually the raw error
+exceeds $.02\alpha$, uniformly over positive budgets. Thus the uncentered
+local expansion cannot be extended uniformly to full depth. This does
+not exclude a future correctly centered unrestricted coefficient.
+

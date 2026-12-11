@@ -1,0 +1,54 @@
+### 26.1. The original experiment and the finite-mass theorem
+
+Use main Definitions 1.1–1.2 with the exact-tie design of §9. Fix
+$0<U<T$ (in particular $U=1/2$), independently of the row index, and put
+
+$$
+L=1+\sqrt2,\quad B=3.27,\quad \eta=2^{-L^2},\quad
+A_j=e^{-4\sqrt2\pi^2j},\quad w_j=A_j^2,\quad
+M_j=\lfloor U/w_j\rfloor,\quad b=B^2/(L\log2).
+\tag{26.1}
+$$
+
+Every policy executes exactly $M_j$ fresh physical runs. Both wrapped
+windows of every run, including passive second windows, reach the decoder.
+The current first window is read before selecting $|x_i|\le\sqrt b$.
+Momentum and realized work are latent; work is counted before the arm-0
+reset. The disclosed independent seed and all observations are available.
+For each arm separately the original constraint is
+
+$$
+W=\sum_{i=1}^{M_j}(x_i^2+2x_iZ_i),\qquad
+\mathbb P_h(W>0)\le\alpha,\quad h=0,1,\quad 0<\alpha\le\tfrac12.
+\tag{26.2}
+$$
+
+Here $Z_i$ is the actual normalized pre-impulse momentum. All signed
+cancellations remain in $W$; $W=0$ is uncharged. Write $R_j^{(m)}$ for
+the class whose seed fixes its first $M_j-m$ actions and whose last $m$
+actions are causal, optimizing its own prefix and initial mixture, as in
+§11. Thus $R_j^{(0)}=R_j^{\mathrm{ind}}$ and
+$R_j^{(M_j)}=R_j^{\mathrm{fb}}$. Equality variants require both separate
+probabilities in (26.2) to equal $\alpha$.
+
+For independent Haar $u,v$, retain the *single common action* in both modes:
+
+$$
+\begin{gathered}
+a(\theta)^2=5/4-\cos\theta,\qquad
+a_1(\theta)^2=1+\eta^2-2\eta\cos(L\theta),\\
+D_\theta=2a(\theta)\cos(2\pi u)+2a_1(\theta)\cos(2\pi v),\qquad
+I(\theta)=\mathbb E D_\theta^2,\quad d=I(\theta_*),\\
+r_\theta(s)=\tfrac12(\mathbb E|s+D_\theta|-|s|),\quad V_0=0,\quad
+V_n(s)=\max_{0\le\theta\le B}\{r_\theta(s)+\mathbb EV_{n-1}(s+D_\theta)\},\\
+J_n=\int_{\mathbb R}V_n(s)\,ds-nd/2,\qquad
+V_n^*(s)=\tfrac12\left(\mathbb E\left|s+\sum_{i=1}^nD_{\theta_*,i}\right|-|s|\right),\\
+\phi_d(z)=\frac{e^{-z^2/(2d)}}{\sqrt{2\pi d}},\qquad
+f(S)=\frac{e^{-S/8}}{\sqrt{2\pi S}}.
+\end{gathered}
+\tag{26.3}
+$$
+
+The starred increments are iid; $\theta_*$ is the unique variance
+maximizer certified in §9. These are exactly the quantities in (11.18).
+

@@ -1,0 +1,47 @@
+{
+  "source_pin": "69a89706fff14ae184c2e42d11af1789b3400ea7",
+  "target_path": "docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK_CONTINUATION_I.md",
+  "source_id": "rotor-joint-rare-signed-work-feedback-continuation-i",
+  "capacity_rule": {
+    "path": "scripts/theory_capacity.py",
+    "sha256": "7a39074f363b1b5cc72158d668a7206e3b0cf18ea026fb7cea80924a4b676442",
+    "limit": 5000,
+    "method": "Exact pinned-script byte-line formula; concatenation in memory only."
+  },
+  "main_volume_lines": 4817,
+  "continuation_i_lines_before": 4560,
+  "append_lines": 422,
+  "continuation_i_lines_after": 4982,
+  "remaining_lines": 18,
+  "next_section": 26,
+  "new_continuation_needed": false,
+  "append_sha256": "16ae69d0de35c890e39e6af5e757001a7e805043cc592ce6ed77e0d7c7ed9d60",
+  "base_sha256": "7c6c3e068703fb9b66ece8dde0c36915d45796835de3f06af7d2fb39737741cf",
+  "projected_volume_sha256": "df9e3fb7050fac41433a7abbc84d46b85479667bd889ff5868060f914b5f3d64",
+  "all_existing_bytes_preserved": true,
+  "existing_final_anchor_preserved": true,
+  "append_first_block_is_heading": true,
+  "new_final_anchor_present": true,
+  "expected_formalizable_locators": [
+    "theorem/26.1",
+    "theorem/26.2",
+    "proposition/26.3"
+  ],
+  "locator_basis": "Pinned GenericAtomizer.cs and writing skill, inspected only. Native ingestion not run; no atom IDs or coarse_fallbacks result claimed.",
+  "native_ingestion_run": false,
+  "lean_run": false,
+  "repository_mutated": false,
+  "external_publication": false,
+  "continuation_25_scope": "Literal Theory #1226 is row-1 mean-acquisition design/chance extension, not the last/two-boundary result.",
+  "source_instruction_hashes": {
+    "AGENTS.md": "7cdca83b3675b8f2dde9e21f1bdbebd8f6bf072945e812b373de2672c62b4d0f",
+    "README.md": "ff9356b86d8529bc64d68352dbba3134fdd4bc6ee0af4b506ee9731bbcf526a9",
+    "skills/theory-volume-template/SKILL.md": "bfe72fd7fcdc2b0d086bf91dedc7e3982f228169fda36de43d8addf0de081dbe",
+    "skills/theory-volume-template/APPEND.md": "877b0871a06af1a5a5ab69c833ff3615454414685f13b746a4c6139331a06336",
+    "skills/codex-theory-ingest/SKILL.md": "67cbfe92b19a000764f41f6af54d0ee0011d4d62e80df65ec4940a3bab17d221",
+    "src/TheoryDigestion/Engine/Digestion/Atomizers/GenericAtomizer.cs": "0a8dced5c23495431fa6d954034eddaa5b7c6bbf1672fefe7eafd3df5b6858fd",
+    "src/TheoryDigestion/Engine/Digestion/Atomizers/MarkdownAstAtomizer.cs": "c52b7e38acccdb7128e43c2fb6b1872dad26287a71248815238c9c2f0dd24b82",
+    "src/TheoryDigestion/Engine/Digestion/DigestionContentDisposition.cs": "fcd4b0232e1043c91b694d42b240f2486999a48c914842ef20184884e5b6ea33"
+  },
+  "claim_label_check": "Exact lowercase theorem/proposition match the pinned case-sensitive FormalizableKinds. Expected locators are source-inspection predictions, not native ingestion output."
+}
