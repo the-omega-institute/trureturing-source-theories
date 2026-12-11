@@ -1,0 +1,11 @@
+**Theorem 1162.1 (Common normalized Schur conditional).** If $A/a=\tau$ and $S/c=s\tau$, with a faithful environmental density $\tau$ and $0<s\le1$, every source with actual retained marginal $P$ satisfies, writing $q=P_{rr}$ and $d_0=-q\log s$,
+
+$$
+\Delta=D(\rho\Vert P\otimes\tau)+d_0,\qquad
+e\le\sqrt{2(\Delta-d_0)}+2\sqrt{1-e^{-d_0}}\le\sqrt{6\Delta}.
+$$
+
+The strict refinement of Theorem 1161.2 holds. This includes singular $P$ and requires neither a product source nor $[P,Q_t]=0$.
+
+Proof. The entropy formula gives the identity on $\operatorname{supp}P\otimes E$, which contains $\operatorname{supp}\rho$. The unit row amplitudes $(I\otimes\sqrt\tau)\sqrt{P\otimes I}$ and $H^*\sqrt{P\otimes I}$ have overlap $p+q\sqrt s$: the extra bridge contribution is a retained offdiagonal entry times $\operatorname{Tr}B/\sqrt{ac}=0$. Weighted arithmetic–geometric mean gives $p+q\sqrt s\ge s^{q/2}$. Pinsker, vectorized pure-state contraction and the scalar argument above prove the bounds. For each fixed tensor power $N$, the two component bounds become $\sqrt{2N(\Delta-d_0)}$ and $2\sqrt{1-e^{-Nd_0}}$; the diagonal multiscale analogue uses $d_0=\eta$ and $\Omega/m$. $\square$
+

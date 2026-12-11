@@ -1,0 +1,16 @@
+**Theorem 1161.2 (Physical multiscale Schur limit).** Fix $M=(M_{ij})>0$ on $\mathbb C^d\otimes E$, $a_i=\operatorname{Tr}M_{ii}$, $\operatorname{Tr}M_{ij}=0$ for $i\ne j$, and real $\alpha_1<\cdots<\alpha_d$. Set $D_t=\operatorname{diag}_i(t^{\alpha_i}I)$ and $\sigma_t=D_tMD_t/\operatorname{Tr}(D_tMD_t)$. Its actual marginal is $Q_t=\operatorname{diag}_i(a_it^{2\alpha_i})/\sum_ja_jt^{2\alpha_j}$. For every joint source of arbitrary rank with diagonal $P=\operatorname{diag}(p_i)$, including correlated mixed sources, write $M=L^*L$ for the upper block Cholesky factor with positive diagonal $L_{ii}=\sqrt{S_i}$. Then
+
+$$
+Y_t\longrightarrow Y=L\operatorname{diag}_i(p_i/a_i)L^*,\quad
+\Delta_t\longrightarrow\Delta=D(\rho\Vert\Omega),\quad
+\Omega=\operatorname{diag}_i(p_iS_i/a_i),\quad\eta=-\log\operatorname{Tr}\Omega,
+$$
+
+and $e=\|\rho-Y\|_1\le\sqrt{2(\Delta-\eta)}+2\sqrt{1-e^{-\eta}}$, $e^2\le6\Delta$, with $e^2\le(6-\Delta/3)\Delta$ on $[0,1]$. With $\gamma=\min_i(\alpha_{i+1}-\alpha_i)>0$, return errors are $O(t^\gamma)$ in trace norm and loss errors $O(t^\gamma(1+|\log t|))$, uniformly over these sources at fixed shape and dimension.
+
+Proof. Set $H_t=\sqrt{D_tMD_t}D_t^{-1}$. Exactly $H_t^*H_t=M$, so $H_t$ is bounded; Hermiticity gives $(H_t)_{ij}=t^{\alpha_i-\alpha_j}(H_t)_{ji}^*$ for $i>j$. Its upper truncation has Gram $M+O(t^\gamma)$ and positive diagonal. Successive positive Schur pivots make the upper Cholesky map locally Lipschitz, hence $H_t=L+O(t^\gamma)$. The exact return is $H_t\operatorname{diag}(p_i/a_i)H_t^*$: reference normalization cancels against the actual $Q_t$.
+
+For the logarithm put $A_t=\operatorname{diag}_i(t^{2\alpha_i}S_i)$ and $W_t=(D_t\operatorname{diag}_i\sqrt{S_i})^{-1}LD_t=I+O(t^\gamma)$; then $D_tMD_t=W_t^*A_tW_t$. Along $W_u=I+u(W_t-I)$, the derivative is $V^*M_u+M_uV$, $V=W_u^{-1}(W_t-I)$. In an eigenbasis of $M_u$, the log divided difference multiplied by either eigenvalue is at most $1+\log\kappa(M_u)$. Thus the Hilbert–Schmidt norm of the log derivative is at most $2(1+\log\kappa(M_u))\|V\|_2=O(t^\gamma(1+|\log t|))$. Integration proves $\log(D_tMD_t)=\operatorname{diag}_i(2\alpha_i\log t+\log S_i)+O(t^\gamma(1+|\log t|))$. Exact partial trace cancels all singular log terms in the loss. Apply the amplitude argument of Lemma 1161.1 to $L\operatorname{diag}\sqrt{p_i/a_i}$ and its diagonal truncation; their squared norms are $1,m$ and overlap $m$. This proves the inequalities and uniformity, including zero populations. $\square$
+
+For varying sources in one fixed shape, $e_t\le\sqrt{6(\Delta_t+\varepsilon_t)}+O(t^\gamma)$ with $\varepsilon_t=Ct^\gamma(1+|\log t|)$. In particular six is an upper limiting score when $\varepsilon_t=o(\Delta_t)$. A positive limiting loss gives a strict gap: use the refinement for losses at most one and $e\le2$ above one. No uniform error constants for moving shapes are asserted.
+

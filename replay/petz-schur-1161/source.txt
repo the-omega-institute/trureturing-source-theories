@@ -1,0 +1,396 @@
+Schur mass and ordinary Petz in a physical collapsing qubit reference
+
+Let E be any finite-dimensional environment, with positive definite
+A on E and S=C-B* A^(-1)B on E. Put a=Tr A, c=Tr C and assume Tr B=0.
+For t>0 use the actual reference
+
+    sigma_t = [[A,t B],[t B*,t^2 C]]/(a+t^2 c)
+
+in the retained bright and rare basis. Its actual marginal is
+Q_t=diag(a,t^2 c)/(a+t^2 c). The source rho is an arbitrary joint
+density with retained marginal P=diag(p,q), p+q=1. In particular
+the offdiagonal block of rho may be nonzero and have arbitrary rank.
+Let Delta_t be the true partial-trace loss and let e_t be the
+unhalved trace residual with the true ordinary Petz return Y_t.
+
+Define the triangular factor with positive diagonal blocks and the
+unnormalized diagonal reference by
+
+    H = [[sqrt(A/a),0],[B* A^(-1/2)/sqrt(c),sqrt(S/c)]],
+    Y = H* (P tensor I) H,
+    Omega = diag(p A/a,q S/c),
+    m = Tr Omega = 1-q Tr(B* A^(-1) B)/c, eta=-log m.
+
+Then Y_t tends to Y and Delta_t tends to D(rho||Omega)=Delta,
+where the latter uses the unnormalized second argument in the
+usual trace-log definition. These limits have an O(t) trace
+error and an O(t(1+|log t|)) entropy error, with constants depending
+on the fixed blocks and uniform in rho with diagonal P. Both
+p=0 and q=0 are allowed with their supported definitions.
+The full unhalved residual e=||rho-Y||_1 satisfies
+
+    e <= sqrt(2(Delta-eta)) + 2 sqrt(1-exp(-eta)),
+    e^2 <= 6 Delta.
+
+For 0<=Delta<=1 a uniform strict refinement away from zero is
+
+    e^2 <= (6-Delta/3) Delta.
+
+Proof of the limits. Work first with the unnormalized matrix M_t.
+Its large spectral subspace converges to the bright space by the
+spectral gap of A from zero. The small spectral subspace can be
+written as an invariant graph v -> (L_t v,v). The graph equation is
+
+    A L_t + t B = L_t(t B* L_t + t^2 C).
+
+By analytic spectral projections near zero, L_t is analytic in t,
+L_0=0. The graph equation gives L_t=-t A^(-1) B + O(t^3).
+The normalized graph frame is (L_t,I)(I+L_t*L_t)^(-1/2). Its
+compression of M_t is t^2 S+O(t^4) by the graph equation. The
+normalized frame of the orthogonal large graph is
+(I,-L_t*)(I+L_t L_t*)^(-1/2), with compression A+O(t^2).
+Thus the full logarithm in the original physical basis is
+
+    log M_t = diag(log A,2 log t I+log S) + O(t(1+|log t|)).
+
+The logarithm is locally operator-norm Lipschitz at A,S, for example
+by its positive resolvent formula. The frame change is O(t), which
+accounts for the log t term in the claimed error. For the root, use
+the same diagonalization and sqrt(t^2 S+O(t^4))=t sqrt S+O(t^3).
+The bright block of sqrt M_t is sqrt A+O(t^2), the upper-right
+is t A^(-1/2)B+O(t^2), and the rare diagonal is t sqrt S+O(t^2).
+Consequently diag(a^(-1/2),t^(-1)c^(-1/2)) sqrt M_t = H+O(t).
+Multiplying on the left by sqrt(P) tensor I gives the exact
+weighted square-root factors of Y_t, with its normalization
+cancelled by Q_t. Hilbert–Schmidt product estimates give trace
+convergence uniformly over P in this fixed finite dimension.
+
+For the entropy, log(a+t^2 c) cancels between the two terms, as
+does the actual term 2 q log t, by the exact partial trace of rho.
+The remainder is
+
+    Tr rho log rho - Tr P log P
+      -Tr rho diag(log(A/a),log(S/c)) + O(t(1+|log t|)).
+
+For diagonal P, log Omega on the support is the sum of the two
+appropriate logarithms; this proves the claimed limit, including
+endpoint P by restricting its retained support.
+
+Proof of the inequality. Write the amplitudes T=sqrt(P tensor I) H
+and T_0=diag(sqrt(p A/a),sqrt(q S/c)). These satisfy T*T=Y and
+T_0*T_0=Omega, ||T||_HS^2=1, ||T_0||_HS^2=m and
+Tr(T_0*T)=m, since the bridge occupies a strictly lower block.
+The purifications represented by these two amplitudes, with T_0
+normalized by sqrt(m), have inner product sqrt(m). Hence the
+root fidelity of Y and Omega/m is at least sqrt(m). Their trace
+distance is at most 2 sqrt(1-m). Also D(rho||Omega/m)=Delta-eta,
+so quantum Pinsker and the triangle inequality give the sharper
+displayed bound. Applying ordinary Cauchy–Schwarz to the two terms,
+and using 1-exp(-eta)<=eta, yields e^2<=6 Delta.
+
+For Delta<=1 and eta>=Delta/4, use 1-exp(-eta)<=eta(1-eta/3)
+on [0,1] and Cauchy–Schwarz with coefficients 2 and 4(1-eta/3).
+This gives e^2<=(6-4 eta/3) Delta. For eta<Delta/4 and Delta>0,
+the function sqrt(2(1-u))+2 sqrt(u) increases up to u=2/3.
+At u=eta/Delta its square is at most (sqrt(3/2)+1)^2<17/3,
+which is at most 6-Delta/3. The Delta=0 case follows directly.
+
+Therefore no sequence in this fixed-shape chart with liminf Delta_t>0
+has limiting score at or above six. If the source varies and the
+actual loss may vanish, the estimate e_t<=sqrt(6(Delta_t+epsilon_t))
++O(t), epsilon_t=C t(1+|log t|), still holds uniformly with diagonal
+P. A positive limiting gap over six is excluded whenever epsilon_t
+=o(Delta_t). For an uncontrolled moving shape these error constants
+are not uniform. The full C(2) problem remains open.
+
+The same limit formulas with faithful nondiagonal P lead to the
+unnormalized Gibbs matrix exp(log(P tensor I)+diag(log(A/a),log(S/c)))
+for the entropy. The ordinary return still uses H*(P tensor I)H.
+The diagonal pinching intermediate above need not describe that Gibbs
+matrix. The separate Gibbs-return fidelity question is under review.
+
+An arbitrary number of distinct retained scales
+
+Let the retained dimension be d>=2. Use any fixed positive definite
+joint block matrix M=(M_ij) with blocks on E, a_i=Tr M_ii>0, and
+Tr M_ij=0 for i!=j. Fix real exponents alpha_1<...<alpha_d and
+let D_t=diag(t^alpha_i I_E) for t>0. A common shift of the exponents
+cancels in sigma_t=D_t M D_t/Tr(D_t M D_t). Its actual marginal is
+diagonal with populations a_i t^(2 alpha_i)/Tr(D_t M D_t). Allow any
+joint source of arbitrary rank and coherence whose retained marginal
+is P=diag(p_i). Write M=L* L for the block upper Cholesky factor
+with positive definite diagonal blocks L_ii=sqrt(S_i). Then the
+same inequality and its strict finite-loss refinement hold for the
+actual limits with
+
+    Y=L diag((p_i/a_i) I_E) L*,
+    Omega=diag(p_i S_i/a_i),
+    m=Tr Omega, eta=-log m, Delta=D(rho||Omega).
+
+This applies, in particular, to three distinct physical marginal
+scales in retained dimension three. Constants in finite-t errors
+are shape dependent. Write gamma=min_i(alpha_(i+1)-alpha_i)>0.
+The trace error is O(t^gamma) and the entropy error is
+O(t^gamma(1+|log t|)).
+
+For the root let H_t=sqrt(D_t M D_t) D_t^(-1). It has H_t*H_t=M,
+hence is bounded independently of t at fixed M. Hermiticity gives
+(H_t)_ij=t^(alpha_i-alpha_j)(H_t)_ji* for i>j. Thus its strictly
+lower blocks are O(t^gamma), with positive diagonal blocks. The
+upper truncation U_t satisfies U_t*U_t=M+O(t^gamma)>0 and is the
+unique block upper Cholesky factor with positive diagonal for that
+Gram matrix. This factor depends locally Lipschitz continuously on
+the Gram matrix, by successive block square roots and inverses of
+its positive Schur pivots. Hence H_t=L+O(t^gamma). The true return
+is H_t diag(p_i/a_i) H_t*, since the retained normalization cancels.
+
+For the logarithm put A_t=diag(t^(2 alpha_i) S_i) and
+W_t=(D_t diag_i L_ii)^(-1) L D_t=I+O(t^gamma). Then
+D_t M D_t=W_t* A_t W_t. Interpolate W_{t,u}=I+u(W_t-I) for u in
+[0,1], and let M_{t,u}=W_{t,u}* A_t W_{t,u}. Its derivative is
+V* M_{t,u}+M_{t,u} V with V=W_{t,u}^(-1)(W_t-I). In an eigenbasis
+of M_{t,u}, the Fréchet log differential multiplies by
+(log x-log y)/(x-y), using 1/x at equality. The products of this
+coefficient with either x or y are at most 1+log kappa(M_{t,u}).
+The two differentiated products with V therefore have combined
+Hilbert–Schmidt norm at most 2(1+log kappa(M_{t,u}))||V||_HS.
+Since W_{t,u} and its inverse have bounded norms uniformly in u,
+log kappa(M_{t,u})=O(1+|log t|) and ||V||_HS=O(t^gamma) at
+fixed profile and dimension. Integration gives
+
+    log(D_t M D_t) = diag(2 alpha_i log t I_E+log S_i)
+                      +O(t^gamma(1+|log t|)).
+
+The actual log Q_t cancels the singular terms in Delta_t.
+For the amplitude comparison use L diag(sqrt(p_i/a_i)) and its
+diagonal truncation. The full factor has squared HS norm one
+because each diagonal block of L*L equals M_ii. The diagonal one
+has squared norm m, and their inner product is m. The earlier
+Pinsker/fidelity proof now applies. The argument is independent
+of the number of retained scales in its leading inequality,
+including sources with zero retained populations.
+
+Coherent retained source with a common normalized Schur conditional
+
+In the qubit chart allow arbitrary P with both diagonal populations
+p,q, possibly with offdiagonal coherence. Suppose A/a=tau and
+S/c=s tau for one faithful environmental density tau and 0<s<=1.
+Keep arbitrary joint source rho with marginal P. Define d=-q log s.
+Then in the actual limit
+
+    Delta=D(rho||P tensor tau)+d,
+    e <= sqrt(2(Delta-d))+2 sqrt(1-exp(-d)) <= sqrt(6 Delta).
+
+The argument also gives the strict refinement above for Delta<=1.
+Neither a product source nor commutation between P and Q is needed.
+The repeated-scale result is not assumed in this proof.
+
+Indeed the log expansion and exact marginal cancellation give the
+displayed entropy identity, since log(A/a)=log tau and
+log(S/c)=log tau+(log s)I. The same calculation uses support inverses
+for singular P, because rho is supported on supp(P) tensor E.
+The purifications of P tensor tau and Y are the two unit amplitudes
+(I tensor sqrt(tau)) sqrt(P tensor I) and H* sqrt(P tensor I).
+Their inner product is p+q sqrt(s). The only possible extra term is
+the offdiagonal entry of P times Tr(sqrt(A/a) A^(-1/2) B/sqrt(c)),
+which is zero by Tr B=0. Weighted arithmetic-geometric mean gives
+p+q sqrt(s)>=s^(q/2)=exp(-d/2). Pinsker on the first comparison and
+Fuchs–van de Graaf on the second prove the assertion.
+
+For each finite N the same comparison applies after taking tensor
+powers. The two component bounds are sqrt(2N(Delta-d)) and
+2 sqrt(1-exp(-N d)). For a diagonal P in the multi-scale theorem
+replace d by eta, and P tensor tau by Omega/m. Both statements refer
+to the actual limiting pair, with predictable additional finite-t
+errors by telescoping within a fixed profile.
+
+One-sided finite compression of a bounded-rank source in the qubit chart
+
+Return to diagonal P. For a source of rank at most r>=1 and any
+0<tau0<1, there is a physical environmental keep-and-flag channel
+of output dimension <=3r+3/tau0+1, with both marginals exact and
+actual output loss <= actual input loss for every t. At fixed
+shape and source its limiting residual obeys
+
+    e_T >= e - 8 sqrt((Delta+log r)/log(1/tau0)).
+
+For pure rho the log r term vanishes, giving loss-relative control
+even if the fixed-shape Delta is zero. For bounded source rank and
+Delta>=delta>0 this likewise gives any prescribed relative error
+with dimension depending on r,delta and tolerance. The assertion
+concerns the physical trace residual and uses a possibly changed
+test effect. It makes no assertion of decoder equivalence.
+
+Let F be the positive spectral projection of rho-Y. Its rank is
+at most r because any higher-dimensional positive subspace would
+meet ker rho. Let f_l be an orthonormal basis of ran F. Form K by
+keeping all environmental source coefficients of a basis of supp rho
+(at most 2r), and A^(-1/2)(f_l)_b for each l. Also keep the A/a and
+S/c eigenvectors of eigenvalue >=tau0, and A^(-1)B times each such
+eigenvector of S/c. The first two normalized operators have trace
+at most one, so the dimension count follows. Use the usual CPTP
+map keeping K and tracing the complement to one orthogonal flag.
+The true reference in the kept output block is the compression of
+M_t, with the same a,c in its likelihood because P,Q are unchanged.
+
+Let iota be the environmental inclusion and A_K=iota* A iota,
+B_K=iota* B iota, C_K=iota* C iota, S_K=C_K-B_K* A_K^(-1) B_K.
+Write V_A=A^(1/2)iota A_K^(-1/2), an isometry. Direct substitution
+gives
+
+    S_K=iota* S iota + iota* B* A^(-1/2)(I-V_A V_A*) A^(-1/2) B iota.
+
+Set V_S=S^(1/2)iota S_K^(-1/2), a contraction. The A head is
+fixed by V_A under its kept identification. If v is an S head
+eigenvector, A^(-1)Bv lies in K, so the added positive Schur defect
+annihilates iota* v. Hence v is also a kept S_K eigenvector of its
+original eigenvalue, and is fixed by V_S under that identification.
+
+Put V=V_A direct_sum V_S and use the actual output effect V* F V
+on the kept sector, with zero on the flag. The limit amplitude on
+V* f_l is exactly the environmental projection of the original
+limit amplitude on f_l in each row. In the bright row this is
+A_K^(1/2)V_A*=iota* A^(1/2). In the lower-left Bridge it uses
+V_A V_A*(f_l)_b=(f_l)_b by the included inverse direction. In the
+rare diagonal it is S_K^(1/2)V_S*=iota* S^(1/2). Thus the benchmark
+expectation in this effect does not exceed the original one. The
+physical flag has no contribution because the effect vanishes there.
+
+To bound the source test error, let E_head project onto the bright
+A head and rare S head in the original joint space. From the exact
+entropy expression,
+
+    Tr rho (I-E_head) <= (Delta+S(rho)-H(p))/log(1/tau0)
+                       <= (Delta+log r)/log(1/tau0).
+
+Here S(rho) is the von Neumann entropy and H(p) the binary entropy.
+Indeed the expectation of the negative diagonal normalized log is
+Delta+S(rho)-H(p), all its eigenvalues are nonnegative, and on the
+tail they are at least log(1/tau0). The kept source is exact. Since
+V fixes the heads and is a contraction, the Hilbert–Schmidt error
+of the reconstructed amplitude V iota_joint* sqrt(rho) is at most
+2 sqrt(Tr rho (I-E_head)). The resulting source Gram trace error
+is at most 4 sqrt(Tr rho (I-E_head)); the two amplitude norms are
+at most one. The trace variational formula for the two normalized
+states doubles the test error and proves the displayed inequality.
+All limiting kept roots are those of the actual compressed reference,
+as follows from the same root calculation on A_K,B_K,C_K.
+
+A rigorous obstruction to the normalized Gibbs fidelity shortcut
+
+For general nondiagonal P consider the stronger intermediate
+inequality F(Omega/Tr Omega,Y)>=sqrt(Tr Omega) with the Gibbs Omega
+specified above. It fails already on a physical environment of
+dimension two with commuting environmental blocks. Use a=c=1,
+A=diag(21/25,4/25), S=diag(1/50,12/25), and
+U=diag(sqrt(2/25),-sqrt(21/50)); let B=A^(1/2)U, C=S+U*U.
+Then Tr B=0, S>0, M>0 and Tr C=1 exactly. Choose
+P=[[1/5,19/50],[19/50,4/5]], with determinant 39/2500, and the
+physical source P tensor |0><0|. Every t>0 has the stated faithful
+reference and the genuine Q_t. In the limiting cq flag basis,
+Omega and Y split into two honest retained 2-by-2 blocks.
+For either block the square of its unnormalized root fidelity is
+Tr(Omega_i Y_i)+2 sqrt(det Omega_i det Y_i), by the two eigenvalues
+of sqrt(Omega_i)Y_i sqrt(Omega_i). Add the two positive square roots.
+The attached directed Arb replay of the scalar logarithm, exponential
+and square-root formulas certifies Tr Omega in (0.494,0.496) and
+unnormalized root fidelity in (0.465,0.467), with gap >0.028.
+This identifies the failed sufficient comparison; the unrestricted
+ordinary coefficient-six question is distinct.
+
+A second physical witness lies below loss 2/3. Take A=diag(1/4,3/4),
+S=diag(84/125,7/250), U=diag(-sqrt(9/40),sqrt(3/40)), and again
+B=A^(1/2)U and C=S+U*U. Tr B=0 and Tr C=1 exactly. Choose
+P=[[1/10,147/500],[147/500,9/10]], positive definite. Let the
+actual source be P tensor tau, where the diagonal weights of tau
+are proportional to a_i^p s_i^q for the displayed A and S entries.
+Exact entropy cancellation gives Delta=-log(sum_i a_i^p s_i^q).
+The same directed replay gives 0.434<Delta<0.435 and proves that
+Tr Omega minus the unnormalized root fidelity exceeds 0.043.
+
+A retained-coherence bound for distinct Schur conditionals
+
+For the general qubit chart with arbitrary joint source rho, write
+p,q for its positive retained populations, z=P_br, and
+chi=|z|/sqrt(p q)<=1. Let eta_b,eta_r be its normalized diagonal
+conditionals and let tau_b=A/a, S/c=s tau_r, Tr tau_r=1. Then
+
+    g=S(P)-S(rho)+p S(eta_b)+q S(eta_r),
+    d=p D(eta_b||tau_b)+q D(eta_r||tau_r)-q log s,
+    Delta=g+d,    e^2 <= (6+4 chi) Delta.
+
+Here g>=0 is the source block-pinching loss minus the retained
+pinching loss. The exact entropy expansion proves the split. For
+the first comparison apply XXI Lemma 1145.3 to the actual source
+and its matched controlled receiver Y_eta, giving
+||rho-Y_eta||_1<=sqrt(2g). Its assumptions allow complex coherence
+and arbitrary source rank. For the second comparison use the two
+unit amplitudes diag(sqrt(eta_b),sqrt(eta_r)) sqrt(P tensor I) and
+H* sqrt(P tensor I). Their real overlap is at least
+
+    p Tr sqrt(eta_b) sqrt(tau_b)
+    +q sqrt(s) Tr sqrt(eta_r) sqrt(tau_r)
+    -|z| ||sqrt(eta_b)-sqrt(tau_b)||_HS sqrt(1-s).
+
+In the bridge term the tau_b overlap is zero, by the actual identity
+Tr B=0. The bridge's squared Hilbert–Schmidt norm is 1-s. Jensen in
+the two joint eigenbases gives the affinity estimate
+Tr sqrt(eta) sqrt(tau)>=exp(-D(eta||tau)/2). It also gives
+||sqrt(eta)-sqrt(tau)||_HS^2<=D(eta||tau). A second Jensen shows
+that the sum of the first two terms is at least exp(-d/2). By
+log(s)<=s-1 the bridge cost is at most
+chi sqrt((p D(eta_b||tau_b))(-q log s))<=chi d/2.
+Thus the root fidelity of Y_eta and Y is at least
+max(0,exp(-d/2)-chi d/2). Consequently
+1-F^2<=min(1,(1+chi)d), using exp(-d/2)>=1-d/2 and, when this
+linear lower bound is positive, (1-u)^2>=1-2u. Fuchs–van de
+Graaf then gives ||Y_eta-Y||_1<=2 sqrt((1+chi)d). Combine with
+the matched-source bound by Cauchy–Schwarz to obtain 6+4 chi.
+Zero populations reduce to the diagonal case. This upper bound
+is uniform in r and the environment for the limiting chart.
+Finite-t errors still depend on the fixed profile.
+
+An exact finite-reference coefficient-six sector in every retained dimension
+
+Let sigma be any faithful physical joint reference on R tensor E,
+with retained marginals P and Q commuting in a chosen common eigenbasis.
+Write q_i>0 and p_i>=0, and let Pi be pinching on the retained basis.
+Put Z=sqrt(sigma), Z_ii its positive definite diagonal blocks, and
+
+    Omega=diag_i((p_i/q_i) Z_ii^2), m=Tr Omega, eta=-log m,
+    beta=Tr (rho-Pi(rho)) log sigma,
+    Gamma=sum_i Tr rho_ii (2 log Z_ii - (log sigma)_ii).
+
+The original loss Delta and residual e obey at their actual physical
+finite values
+
+    D(rho||Omega)=Delta+beta-Gamma =: Delta_eff,
+    Gamma>=0,
+    e <= sqrt(2(Delta_eff-eta))+2 sqrt(1-exp(-eta)).
+
+In particular beta<=Gamma implies e^2<=6 Delta; this includes all
+sources block diagonal in the retained common eigenbasis with any
+environmental rank and arbitrary coherent references. More generally
+e^2<=6(Delta+max(0,beta-Gamma)). This is uniform at finite spectra,
+with no profile-dependent constants. The strict positive-loss
+refinement in the earlier proof applies to Delta_eff in [0,1].
+
+Proof. Since Z>0, every Z_ii>0. Positivity of rho and its exact P
+removes any source blocks with p_i=0. Then the trace of the scalar
+log(p_i/q_i) in log Omega equals D(P||Q), giving the exact identity
+in the display. Operator concavity of log gives log Z_ii >= (log Z)_ii
+under the compression to block i, so Gamma>=0. The actual return
+Y=ZZ_weight with amplitude Z diag(sqrt(p_i/q_i)) in the sense
+Y=(Z diag(sqrt(p_i/q_i)))(Z diag(sqrt(p_i/q_i)))*. This amplitude
+has squared Hilbert–Schmidt norm one by the exact reference marginal.
+Its diagonal block truncation has row Gram Omega, squared norm m,
+and inner product m because the discarded offdiagonal blocks are
+orthogonal in Hilbert–Schmidt inner product. Thus 0<m<=1 and the
+root fidelity between Omega/m and the actual Y is at least sqrt(m).
+The same two-comparison argument proves the formula.
+
+For an arbitrary coherent rho in the fixed multi-scale chart, beta
+has magnitude at most the operator-norm off-diagonal log remainder
+times ||rho-Pi(rho)||_1<=2. This finite identity therefore supplies
+an alternative direct estimate for the true finite residual in the
+loss regime dominating that remainder.

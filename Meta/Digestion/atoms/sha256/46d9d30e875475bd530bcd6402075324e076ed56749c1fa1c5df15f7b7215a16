@@ -1,0 +1,11 @@
+**Proposition 1162.2 (Retained-coherence debit).** More generally let $A/a=\tau_b$, $S/c=s\tau_r$, and $\rho_{ii}=p_i\eta_i$. For $p,q>0$ set $\chi=|P_{br}|/\sqrt{pq}$,
+
+$$
+g=H(P)-H(\rho)+pH(\eta_b)+qH(\eta_r),\qquad
+d_0=pD(\eta_b\Vert\tau_b)+qD(\eta_r\Vert\tau_r)-q\log s.
+$$
+
+Then $\Delta=g+d_0$ and $e^2\le(6+4\chi)\Delta$. A zero population reduces to the diagonal case.
+
+Proof. Matched-source XXI Lemma 1145.3 gives $\|\rho-Y_\eta\|_1\le\sqrt{2g}$. The real overlap of its unit amplitude with $H^*\sqrt{P\otimes I}$ is at least $p\operatorname{Tr}\sqrt{\eta_b}\sqrt{\tau_b}+q\sqrt s\operatorname{Tr}\sqrt{\eta_r}\sqrt{\tau_r}-|P_{br}|\|\sqrt{\eta_b}-\sqrt{\tau_b}\|_2\sqrt{1-s}$. The subtraction of $\sqrt{\tau_b}$ is exact by $\operatorname{Tr}B=0$. Spectral Jensen bounds the first two terms below by $e^{-d_0/2}$ and the squared Hilbert–Schmidt difference by $D(\eta_b\Vert\tau_b)$. Since $1-s\le-\log s$, the debit is at most $\chi\sqrt{pD(\eta_b\Vert\tau_b)(-q\log s)}\le\chi d_0/2$. Therefore root fidelity is at least $\max(0,e^{-d_0/2}-\chi d_0/2)$, and $1-F^2\le\min(1,(1+\chi)d_0)$. Triangle and Cauchy give the coefficient $2+4(1+\chi)$. $\square$
+
