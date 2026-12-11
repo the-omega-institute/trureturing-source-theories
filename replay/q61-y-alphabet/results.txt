@@ -1,0 +1,11 @@
+p -31/170 + (13/102)sqrt2 b* 93/170 + (-13/34)sqrt2 k 16 eta -1471/8670 + (104/867)sqrt2 delta 11/867 + (-13/1734)sqrt2 J 16
+numeric eta -2.513207981327814e-05 V incumbent -1.256603990663907e-05
+VERIFIED pure-X graph: 19 vertices; 38 native pair arcs; exact 17-pair eigenperiod
+VERIFIED optimizer layer sizes: [1, 3, 8, 15, 25, 37, 54, 75, 99, 130, 165, 208, 263, 325, 397, 485, 583]
+VERIFIED graph arcs: 6870 forward + 2873 reset = 9743
+VERIFIED nine whole-34-edge endpoint inequalities; seven preparation dominations; 32 first-row checks
+VERIFIED monotonicity strip; dense tied-base macro and closed contact
+EXACT PHYSICAL VALUE: -1471/17340 + (52/867)sqrt2
+VERIFIED 15 original/8 core letters; closed threshold equality and uniform tail gaps
+VERIFIED 20 rational bisection steps; exact integer contacts; 2046 weighted renewal inequalities
+ALL CHECKS PASSED

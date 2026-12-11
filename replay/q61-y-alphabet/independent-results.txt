@@ -1,0 +1,5 @@
+PASS independent Karp: 19 X states, 38 arcs, exact p_X
+PASS native 34-edge product: row identity and all nine endpoint inequalities
+PASS 15 original / 8 core letters, seven preparation dominations, 32 first-row checks
+PASS strip endpoint, closed bootstrap boundary, dense 90/92-edge macros and gains
+No author imports; no floating-point decisions; 9743-arc optimizer replay not duplicated.

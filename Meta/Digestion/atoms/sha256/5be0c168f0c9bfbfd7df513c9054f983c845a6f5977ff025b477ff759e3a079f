@@ -1,0 +1,23 @@
+### 211.1. Physical family and the common renewal bound
+
+Keep §208.1's literal matrices, three Bob vertices, all nine Bob transitions, return $R$, loop $L_{ij}=-1$, preparation fee $10$, and duration one for every physical edge. There is one X label $(t,r)$ with $0<r<t<1$ and irrational $t$, and a nonempty finite set of Y labels $(b_i,b_i+a_i)$, $1\le i\le s$, with $0<b_i<1$ and $0\le a_i<1$. Every Y label exchanges the same two indices relative to X, in both rows and columns including shifts. Retain both signs for every label, one charged preparation per critical edge, and $U_I=R-10$. Thus there are $2s+2$ critical edges, $2s+3$ preparations, $R$ and $L$: $4s+7$ original letters and $2s+4$ core letters. Alice's full/core adjacencies are
+
+$$
+\begin{pmatrix}1&4s+5\\1&0\end{pmatrix},\qquad
+\begin{pmatrix}1&2s+2\\1&0\end{pmatrix};
+$$
+
+their squares are positive. All starts are independently prescribed or free, and both terminals are free. At field inputs the positive real embedding of $K$ is specified.
+
+Write $p_X$ for the finite X boundary graph's exact pair rate and $p_i$ for (210.1)'s pure-Y rate with parameters $(b_i,a_i)$. Set
+
+$$
+\begin{aligned}
+p&=\max(p_X,p_1,\ldots,p_s),&c_X&=p-p_X,&c_i&=p+b_i/3,\\
+D_i&=(1-b_i)/3-a_i-p,&D&=\max_iD_i,&D_+&=\max(D,0).
+\end{aligned}
+\tag{211.1}
+$$
+
+Each $c$ is nonnegative and $p$ has an actual pure periodic attaining tail. Call a critical edge followed by $R$ a pair. Let $C=(0,1,0)$ be the normalized row after any Y-minus pair. A complete renewal starts at $C$, has only X pairs and Y-plus pairs before its final Y-minus, and has pair length $m$ and native scalar gain $G$.
+

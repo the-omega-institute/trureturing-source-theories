@@ -1,0 +1,11 @@
+**Lemma 211.1 (Full-alphabet renewal inequality).** For every such renewal ending in $Y_i^-$,
+
+$$
+G-mp\le D_i-n_Xc_X-\sum_j n_jc_j\le D,
+\tag{211.2}
+$$
+
+where $n_X$ and $n_j$ count its nonreset X and $Y_j^+$ pairs. A no-reset word of $k$ pairs from any square row has scalar gain at most $kp+1$.
+
+Proof. Lemma 210.2's single monotone bias $\mathcal H(s\mathbf1+(0,x,y))=s+\mathfrak h(x)$ applies to every Y label: X increments are at most $p_X$, Y-plus increments at most $-b_i/3$, and Y-minus increments at most $(1-b_i)/3-a_i$. Its oscillation is at most one. Sum these inequalities; the bias cancels at the two identical conditional rows of a renewal. For no-reset words retain the one bounded endpoint difference. These are whole-row identities; a renewal boundary does not restart Bob. $\square$
+

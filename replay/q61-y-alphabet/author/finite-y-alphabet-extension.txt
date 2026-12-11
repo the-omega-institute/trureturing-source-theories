@@ -1,0 +1,160 @@
+Several above-angle Y edge pairs with a common reset
+
+Preserve the actual three Bob vertices, return, loop, and one below-angle
+X orientation of the Q6.1 construction. Allow a finite nonempty family
+of Y orientations on the same two Bob coordinates, with literal angles
+0<b_i<1 and excess tolls 0<=a_i<1. Here all Y_i use the same global
+orientation and both signs have their own physical duration-one edge.
+The preparation family may be expanded with the same fee ten. Its
+entrywise same-horizon elimination is that of Lemma 206.1, uniformly
+over the finite alphabet. All physical starts and free terminals remain.
+
+Let p_X be the exact pure-X pair rate. Let p_i be the exact pure rate
+from formula (C) of renewal-theorem.txt for (a_i,b_i), and put
+
+    p = max(p_X, p_i for all i),
+    c_i = p+b_i/3,  c_X=p-p_X,
+    D_i = (1-b_i)/3-a_i-p,  D=max_i D_i.
+
+Then the original optimized limiting rate, eventual periodic attainment,
+H_n=nV+O(1) and closed thresholds over K=Q(sqrt(2)) are computable in
+each of the following cases:
+
+  1. Every c_i is positive.
+  2. c_X is positive, even if some c_i is zero.
+  3. The least a_i among i with c_i=0 is at least d=t-r.
+  4. D<=0, without a condition on the other differences.
+
+Case 1 is the renewal cutoff with all Y_+ counted. Case 2 counts X
+pairs along with nonzero-price Y_+ pairs. Case 3 gives zero-price Y_+
+a finite base row closure with X. The proof below specifies exactly
+when the same method depends on a remaining finite-closure problem.
+
+The bias H(S)=s+h(x) is exactly the pure-X comparison in the one-Y
+theorem. Each X has centered gain at most p-c_X. Each Y_i+ has
+centered gain at most p-c_i. Each Y_i- ends at the same actual row
+C=(1,0), with centered gain at most p+D_i. All c are nonnegative since
+each p_i is at least -b_i/3. Each pure rate is attained in the literal
+physical graph, so p is an attainable pair rate. If D<=0, summing the
+bias inequalities gives the matching upper bound on every pair word.
+
+For D>0 decide which letters have positive penalties and which base
+letters are free. In Case 1 retain both X letters as base, even when
+c_X>0, and count all Y_i+. In Cases 2 and 3 classify by the penalties
+c_X,c_i, counting positive ones. If there are no counted letters, use
+one level. Otherwise let c be the minimum positive counted penalty.
+The finite budget is J=floor(D/c). Every complete return segment from C
+to the next Y^- restarts at C, so the bias telescopes exactly and the
+excess over p times its length is at most D-jc for j counted letters.
+Every segment that can improve p thus has at most J counted letters.
+Any incomplete initial and final segment has a bounded correction,
+because it has at most one nonreset piece and H ranges in a unit strip.
+
+The base letters have finite forward closure from every finite seed set.
+In Case 1 this is Lemma 208.1. In Case 2 only zero-price Y_i+ are free.
+For such i, p_i>=-b_i/3=p forces b_i=-3p and a_i>=1/3, by the strict
+pure Y comparison for a_i<1/3. Thus all free Y pluses have the same
+angle. The letter with least a_i dominates every other free Y plus
+entrywise on its native matrix, since only the negative toll entry
+changes. One may remove the dominated letters in computing optimized
+values, with no change of horizon or endpoints. Repeating the surviving
+free plus tunes x to max(x,a_i) on the first step and translates y by
+b_i until the fixed cap x-a_i. Its closure is finite from every seed.
+If no free plus exists the base closure consists of the seeds.
+In Case 3 the same elimination leaves a single free Y plus, whose
+excess toll is at least d. Together with the two X letters these are
+a subalphabet of the literal finite-row class of Theorem 208.2, for
+arbitrary square seeds by its finite-seed argument. This supplies
+all base closures used by the algorithm.
+
+Start level zero with the base closure of C. For each successive
+level take actual images under one counted letter of the preceding
+level, then complete the base closure. Keep every Y_i- edge back to
+(0,C) and include its actual native gain. The phase graph is finite
+and all states are reached from C. The proof of the single-Y theorem
+now applies verbatim to cycles and renewal segments with their literal
+durations, giving V=max(p,q)/2, where q is the graph's exact maximum
+cycle mean. The diagonal-path average still bounds critical pair rates
+above by zero, which controls the replacement of L by X-minus and R.
+Each retained graph cycle is the whole product of its actual pair
+matrices. The proof preserves the original whole-walk Bob response,
+the preparatory elimination, and all start and terminal conventions.
+All searches use finite exact K arithmetic after finite closure is
+proved, and the comparison uses weak inequalities at threshold equality.
+
+At positive D the only remaining configuration for this particular
+argument is simultaneous equality p_X=p=-b_*/3 for a free Y plus whose
+least excess toll satisfies 1/3<=a_*<d. Higher toll free pluses are
+still dominated. The finite level obstruction then reduces to the
+base semigroup consisting of one X orientation and a single Y plus.
+This remaining configuration is genuine for the estimates, and an
+optimized-value theorem for it needs further analysis.
+
+An exact nonempty exceptional class. Take t=sqrt(2)/2 and r=1/10.
+For the pure X graph at parked y=1 every edge has nonpositive
+centered gain relative to minus one third of the active coordinate
+increment, by the coordinate mean comparison in (208.4). Every
+cycle has a strict cut because t is irrational. The graph is finite,
+so p_X<0. Conversely choose X+ for x<q=1-t and X- for x>=q. The plus
+is never capped, while the minus increment is exactly -q minus a
+clipping amount bounded by r, and its native gain is q/3. Summing
+these statements yields p_X>=-r/3=-1/30. Put b_*=-3p_X, a_*=1/3.
+The pure Y_* rate is -b_*/3 exactly. Add a second Y with b=9/10,a=0.
+Its pure rate is -1/15 by the explicit saturation formula, so p=p_X,
+but its D=(1-b)/3-p is positive. The only free Y+ has a_*=1/3<d.
+All parameters are in K and the nonempty exceptional regime is
+therefore present even on represented inputs.
+
+A strict physical renewal closes part of the tie regime.
+Suppose the two prices tie and D>0. Starting at C, repeat the free
+Y_* plus until y=1-a_* with x=1, which takes exactly
+ceil((1-a_*)/b_*) repetitions. All these pairs gain p=-b_*/3.
+For any choice of the following Y_i minus, the centered excess of
+the complete segment over p times its pair length is
+
+    min(D_i, (1+2b_i+b_*)/3 - a_*).
+
+This uses the actual min-plus normalization on the saturated row
+and the literal common reset to C. Thus if some D_i>0 and the second
+term is positive, the same physical finite segment certifies a
+strictly larger attainable pair rate p'>p. In particular this holds
+for every D>0 on the closed subregion a_*<=1/3+b_*: an index with
+D_i>0 must have b_i>b_* because every zero-price branch has a_i>=1/3.
+The rule covers the exact exceptional fixture above with a_*=1/3.
+
+Replace p by p' in the bias estimates while retaining the same h.
+Now every X pair and every Y plus has a positive penalty, since all
+lower rates fared at most p and p'>p. With c the minimum of these
+positive penalties and D' the largest reset excess relative to p',
+all improving segments have at most floor(D'/c) nonreset steps.
+There is no infinite base closure in this construction. Enumerate
+all such finite segments using actual rows and exact K arithmetic.
+With p' as the attainable comparison, the largest complete-segment
+mean or p', whichever is larger, is the exact pair optimum. The
+proof of §210 then gives physical V and every start convention.
+
+More generally the strict-improvement branch is semidecidable and
+exactly solvable by enumerating physical complete renewals until
+an improving one is found, then applying the new positive cutoff.
+The unresolved branch for this mechanism is certifying no such
+renewal in tie cases lacking an explicit upper proof.
+
+The closed lower-threshold predicate nevertheless terminates on the
+entire Y alphabet. Use pair units. For a supplied h<=p, the answer
+to whether the optimum is >=h is yes by the attained pure baseline.
+For h>p, every complete renewal of length m has G-mp<=D, so any
+segment with G/m>=h must have m<=floor(D/(h-p)), including equality.
+Enumerate those literal renewals and decide the inequality exactly.
+If none reaches h, all others are uniformly below h: their least
+possible length is floor(D/(h-p))+1, and the bias bound at that
+length is strictly below h. Initial and terminal pieces have the
+same bounded correction, so the predicate is no. This also gives
+arbitrarily precise computable real approximations by bisection.
+
+For field inputs the optimum belongs to K and has a physical
+eventually periodic optimizer on the entire alphabet: equality with
+p is attained by its pure period, while strict excess yields a finite
+renewal improvement and then the positive-incumbent cutoff. Finding
+an exact K representation uniformly still requires a terminating
+test of strict excess above p. In physical time apply the closed
+predicate to h twice the supplied threshold.

@@ -1,0 +1,135 @@
+The supplied exceptional fixture has an effective finite optimizer. In fact, its entire strip \(1/3\le a_*<d\) has the same exact value:
+\[
+\boxed{V=\frac{1040\sqrt2-1471}{17340}},
+\]
+attained by the physical period
+\[
+\boxed{(Y_*^+R)^{16}Y_1^-R}.
+\]
+The arbitrary finite-alphabet tie is not fully closed by this audit; the result below gives a new terminating case and resolves the supplied fixture.
+
+I used Theory pin `20015cb4c547fe6fcfde91de6ce2342ee25aeb5f`. The earlier all-Y partial theorem and the four sufficient cases in the [supplied extension](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-verified-wave-dec11/q61/finite-y-alphabet-extension.txt) remain valid.
+
+**The additional cutoff.** Retain the note’s baseline \(p\) and put
+\[
+D=\max_i\bigl((1-b_i)/3-a_i-p\bigr).
+\]
+Section 210’s bias gives, for every complete renewal of pair length \(m\), native gain \(G\), and identical initial/final conditional row \(C=(0,1,0)\),
+\[
+G-mp\le D.
+\]
+
+Suppose one actual renewal supplies an exact incumbent \(\eta=G_0/m_0>p\). Set
+\[
+\delta=\eta-p,\qquad M=\left\lfloor D/\delta\right\rfloor.
+\]
+Every renewal with \(m>M\) then satisfies
+\[
+G/m\le p+D/m<\eta.
+\]
+Thus enumerate only renewals of length at most \(M\), retaining their original min-plus gains and physical duration \(2m\). Their finite maximum, together with \(p\), is the exact optimum. This counts X and the formerly free Y-plus alike; it needs no finite closure of their semigroup.
+
+Initial and terminal pieces contain no reset and have gain at most \(pk+O(1)\). Consequently the cutoff controls arbitrary concatenations, all starts and free ends—not merely periodically repeated test words.
+
+There is also a **uniform terminating result on the whole boundary \(a_*=1/3\)**. From \(C\), repeat \(Y_*^+\) until reaching \((0,1,1-a_*)\), then apply any \(Y_i^-\) with \(D_i>0\). Its final gain is
+\[
+\gamma_i=(1-b_i)/3-\max(a_*-b_i,a_i),
+\]
+and, using \(p=-b_*/3\),
+\[
+\gamma_i-p
+=\min\!\left(D_i,\frac{1+2b_i+b_*}{3}-a_*\right).
+\]
+At \(a_*=1/3\), both arguments are strictly positive. Hence a strict incumbent always exists there, and the preceding finite algorithm terminates. The same criterion extends into \(a_*>1/3\).
+
+For the supplied fixture, the exact parameters are
+\[
+t=\frac{\sqrt2}{2},\quad r=\frac1{10},\quad
+p_X=p=\frac{65\sqrt2-93}{510},\quad
+b_*=\frac{93-65\sqrt2}{170},
+\]
+with \(b_1=9/10,\ a_1=0\).
+
+I verified \(p_X\) on the complete native X boundary graph: **19 vertices and 38 arcs**, with an attaining 17-pair cycle. Starting at \(C\), sixteen \(Y_*^+\) pairs give
+\[
+(0,1,16b_*),\qquad\text{gain }16p.
+\]
+Since \(16b_*>1/10\), the next \(Y_1^-\) has gain \(1/30\) and returns to \(C\). Therefore
+\[
+\eta=\frac{16p+1/30}{17}
+=\frac{1040\sqrt2-1471}{8670}>p.
+\]
+Moreover,
+\[
+D=\frac1{30}-p=17(\eta-p),
+\]
+so the exact cutoff is **17 pairs**, including equality.
+
+Two analytic deletions simplify the finite search:
+
+- Renewals ending in \(Y_*^-\) have gain at most \(mp\), because \(D_*=1/3-a_*\le0\).
+- Any renewal containing \(Y_1^+\) also loses to \(p\), because its penalty \(p+b_1/3\) exceeds \(D\).
+
+The retained nonreset alphabet is therefore \(X_+,X_-,Y_*^+\), through level 16, with \(Y_1^-\) returning to \(C\).
+
+For reproducibility, the finite certificate is defined by the exact recurrence
+\[
+F_0(C)=0,\qquad
+F_{j+1}(S')=\max_{T_e(S)=S'}\bigl(F_j(S)+g_e(S)\bigr).
+\]
+Every update uses the literal physical matrix followed by \(R\). The replay verified
+\[
+F_j(S)+g_{Y_1^-}(S)\le(j+1)\eta
+\]
+at every retained state. Equivalently,
+\(\phi(j,S)=F_j(S)-j\eta\) is a feasible potential on every retained arc.
+
+The complete layer sizes were
+\[
+1,3,8,15,25,37,54,75,99,130,165,208,263,325,397,485,583,
+\]
+giving **2,873 states and 9,743 verified arcs**. Equality is attained by the displayed period. This finite certificate, combined with the analytic cutoff, proves the all-length upper bound.
+
+Increasing \(a_*\) decreases the native Y-star matrices entrywise. Meanwhile the attaining period remains unchanged whenever
+\[
+a_*\le1-16b_*.
+\]
+Exact comparison gives \(d<1-16b_*\). Thus monotonicity extends the certified value from \(a_*=1/3\) across **every \(1/3\le a_*<d\)** in this fixture.
+
+The whole 34-edge product satisfies the actual conditional-row identity
+\[
+T_P(C)=C+17\eta\,\mathbf1.
+\]
+I additionally checked all nine endpoint inequalities, all seven preparation dominations, and singular/free initial rows. Section 210’s physical transfer therefore yields
+\[
+H_n=nV+O(1)
+\]
+for every independently prescribed/free Alice and Bob start, with both ends free.
+
+**The word-score distinction remains essential.** At \(a_*=1/3\), this same fixture has infinitely many free-base rows. Let
+\[
+e=d-\tfrac13,\quad q=1-t,\quad Z=(Y_*^+)^{44}.
+\]
+Then \(0<e<q,\ e\le44b_*<1\), and
+\[
+\frac eq=\frac2{15}+\frac{17\sqrt2}{30}\notin\mathbb Q.
+\]
+On \(L(z)=(0,z,z-1/3)\), the actual words \(X_+Z\) and \(X_-X_+Z\) implement
+\[
+z\mapsto
+\begin{cases}
+z+e,&z<1-e,\\
+z+e-q,&z\ge1-e,
+\end{cases}
+\]
+an irrational rotation of \([t,1)\). From \(C\), \(X_-X_+Z\) reaches \(L(t)\). On the nonempty interval \(t<z<1-e\), the suffix \(X_-R\) has strictly varying gain
+\[
+z-\tfrac13-r-\frac{2q}{3}.
+\]
+Hence a finite deterministic evaluator preserving every word score is impossible here. **That obstruction coexists with the finite exact value optimizer above.**
+
+For general \(a_*>1/3\), absent a certified strict renewal, I have not proved a terminating equality test for optimum \(=p\). The renewal bound nevertheless proves finite periodic attainment and membership in \(K\): equality is attained by a baseline period; strict improvement admits the finite cutoff above. This existence argument is not a uniform exact-output algorithm.
+
+Earlier authors retain attribution for the all-Y theorem, §208 closures and residual obstructions, and §210’s bias and physical transfer. This turn adds the strict-incumbent cutoff and the exact tie certificate described above.
+
+Nothing was published or modified. The replay ran in memory; no worktree, Lean build, or temporary artifacts were created.
