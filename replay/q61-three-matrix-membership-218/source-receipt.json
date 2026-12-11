@@ -1,0 +1,80 @@
+{
+  "repository": "the-omega-institute/trureturing-source-theories",
+  "local_read_only_checkout": "/Users/macstudio/omega/trureturing-source-theories",
+  "pin": "aca843a789e4e279346b38c349f39ba24a06f3fd",
+  "author_audit_pin": "1cfb207a24cbc172890aef5009f46c164ccecaff",
+  "read_mode": "git show exact commit; GIT_NO_LAZY_FETCH=1, GIT_OPTIONAL_LOCKS=0; no history traversal",
+  "files": [
+    {
+      "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md",
+      "bytes": 374282,
+      "lines": 4993,
+      "sha256": "70ea8b7ef25bdcb8397f6a369b430d0ef380583718a09582b3857ba3666f91e9",
+      "byte_identical_to_author_audit_pin": true,
+      "highest_section": 37
+    },
+    {
+      "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_I.md",
+      "bytes": 470415,
+      "lines": 4978,
+      "sha256": "f27e32e87cf2c888582bd8ada6e57d3ea35e0aa685a23069baa1eb961302563c",
+      "byte_identical_to_author_audit_pin": true,
+      "highest_section": 99
+    },
+    {
+      "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_II.md",
+      "bytes": 293382,
+      "lines": 4946,
+      "sha256": "b10e68f14498a4ddab66d30f4047e7fb6a6e753b189230898dd5de890f29f215",
+      "byte_identical_to_author_audit_pin": true,
+      "highest_section": 179
+    },
+    {
+      "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_III.md",
+      "bytes": 187666,
+      "lines": 3020,
+      "sha256": "70437ac4e5a2fc19b43e9c09c58900d248a3a5b734370776d6f3b52df7fff419",
+      "byte_identical_to_author_audit_pin": true,
+      "highest_section": 193
+    },
+    {
+      "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_IV.md",
+      "bytes": 320725,
+      "lines": 4817,
+      "sha256": "f86cb5c9fb1a7b2188d387e5b2709f48b43d05c4881bdafc48f659e8d830e194",
+      "byte_identical_to_author_audit_pin": true,
+      "highest_section": 207
+    },
+    {
+      "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_V.md",
+      "bytes": 213999,
+      "lines": 2813,
+      "sha256": "fb3a79624c450b80e3c90c9307acb423b333ba942f3c49f1feb05a550f31ecc8",
+      "byte_identical_to_author_audit_pin": true,
+      "highest_section": 217
+    }
+  ],
+  "source_metadata": {
+    "path": "Meta/Digestion/backfill/meyerovitch-young-assignment-threshold-and-coupled-rotation-continuation-v/source.toml",
+    "text": "source_id = \"meyerovitch-young-assignment-threshold-and-coupled-rotation-continuation-v\"\npath = \"docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_V.md\"\natomizer = \"generic-v1\"\ngenre_registry_check = \"no-registry\"\nunregistered_genres = []\n",
+    "sha256": "4de5b62609f5a7031a056c1561b2269fa6dab7ae13dc9532173b1c66fedcf02e"
+  },
+  "append": {
+    "section": 218,
+    "bytes": 18350,
+    "lines": 181,
+    "sha256": "1de5dda6a3c9fbb5ff3c9cc25c8c578dd9b9adf267f69e034e03c26f711d5228"
+  },
+  "capacity": {
+    "base_lines": 2813,
+    "combined_lines": 2994,
+    "limit": 5000,
+    "pass": true,
+    "combined_sha256": "c4156e4f8dbea81c97aee11d129a7e985d2ad91c0830b32940a21c89bcdc030f"
+  },
+  "prefix_preserved_in_memory": true,
+  "terminal_anchor_preserved": true,
+  "section_218_free_at_pin": true,
+  "ingestion_executed": false,
+  "native_atom_ids": null
+}

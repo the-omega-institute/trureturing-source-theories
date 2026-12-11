@@ -1,0 +1,83 @@
+{
+  "theory_pin": "aca843a789e4e279346b38c349f39ba24a06f3fd",
+  "destination": "replay/q61-three-matrix-membership-218/",
+  "claims": [
+    "Theorem 218.1",
+    "Theorem 218.2",
+    "Proposition 218.3",
+    "Proposition 218.4"
+  ],
+  "scope": "Essential unedited author proof/checker/output and independent audit/checker/output, historical source receipts, current pin receipt, preparation replay wrapper. No new independent review.",
+  "layout": "Original sibling names retained for independent checker inputs. Author replay runs with its own directory as cwd. Both programs overwrite their own approved output and wrapper verifies byte equality before and after.",
+  "files": [
+    {
+      "path": "q61-three-matrix-membership/proof.txt",
+      "bytes": 24679,
+      "sha256": "e5aecc8ba7a17a956dea5a89fae4488ec1315d1ed1dd5109a16981b714b10ed2",
+      "original_sibling_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-three-matrix-membership/proof.txt",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "q61-three-matrix-membership/replay-output.json",
+      "bytes": 32161,
+      "sha256": "e4b54d090bb88350d658fc172f0be9ffaa1b73b5ec3859bd6b81573012879a7d",
+      "original_sibling_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-three-matrix-membership/replay-output.json",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "q61-three-matrix-membership/replay.py",
+      "bytes": 8243,
+      "sha256": "b9fe9dca4a438cd8bd790c817bee2701396e1aa0e00b3d2fa1b669cff9bfdba6",
+      "original_sibling_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-three-matrix-membership/replay.py",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "q61-three-matrix-membership/source-receipt.json",
+      "bytes": 3672,
+      "sha256": "ba076c1a557c1cd2532bb749ea342f10973a1b9841b12aeb396e096047a66f6d",
+      "original_sibling_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-three-matrix-membership/source-receipt.json",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "q61-three-matrix-membership-audit/audit.txt",
+      "bytes": 18168,
+      "sha256": "ed053b17aa60d7529e61d439b4fd04e3dc66a25bcd63ca68fc3ab72e12bd0c21",
+      "original_sibling_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-three-matrix-membership-audit/audit.txt",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "q61-three-matrix-membership-audit/independent-replay-output.json",
+      "bytes": 43038,
+      "sha256": "3f0fa140c3b686f6f2afbc6cccc75b15927f670d405364a627f55f65775f3311",
+      "original_sibling_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-three-matrix-membership-audit/independent-replay-output.json",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "q61-three-matrix-membership-audit/independent_replay.py",
+      "bytes": 19015,
+      "sha256": "f0d523dd078cabee4c0955fc3efab88cf6d591aac795378179aaacf63d10401d",
+      "original_sibling_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-three-matrix-membership-audit/independent_replay.py",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "q61-three-matrix-membership-audit/source-receipt.json",
+      "bytes": 4379,
+      "sha256": "f816b6c6ab787cebfcb7316bcd393ae878dc7690c7b125ba2b14b3a54862eafb",
+      "original_sibling_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-three-matrix-membership-audit/source-receipt.json",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "replay.py",
+      "bytes": 2131,
+      "sha256": "9272e64051834fc8964b1b2103b8c8d95a2a2db161d1324657b64792dd0ed627"
+    },
+    {
+      "path": "source-receipt.json",
+      "bytes": 3464,
+      "sha256": "064a710ccc88a76445d17cde441828132538b5c7b7644dd2150a7fa4acb8cc37"
+    }
+  ],
+  "files_excluding_manifest": 10,
+  "bytes_excluding_manifest": 158950,
+  "omissions": "Duplicate author output in the audit directory, duplicate stdout/stderr, runner logs and large upstream HTML/excerpts omitted. Historical receipts describe original attempts; they do not require these omitted files in this portable packet."
+}

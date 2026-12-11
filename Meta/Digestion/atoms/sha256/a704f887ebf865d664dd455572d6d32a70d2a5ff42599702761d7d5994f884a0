@@ -1,0 +1,25 @@
+**Theorem 218.1 (A bounded three-physical-matrix class).** If $0<R\le\min(p,q)$, the reachable signed scoring graph is finite and the original value belongs to $F$, for arbitrary rewards and arbitrary finite primitive Alice control. For represented $K=\mathbb Q(\sqrt2)$ inputs, exact exploration computes $V$, an eventually periodic legal Alice word attaining its limiting rate, and all comparisons $V\ge z$, $V\le z$, $V=z$ for represented $z\in K$. Either player's start may independently be prescribed or free; both endpoints at termination remain free. No bounded uncut lifespan is assumed.
+
+*Proof.* Between strict clips write $u=|x|\in[0,R]$. Uncut $P$ requires $x\le R-p\le0$ and has $x+p\ge p-R\ge0$, hence $u'=p-u$. Similarly uncut $N$ gives $u'=q-u$, while $J$ gives $u'=u$ and a strict clip gives $u'=R$. This includes $p=R$, $q=R$, $x=0$ and endpoint contacts. The two reflections $r_p(u)=p-u$, $r_q(u)=q-u$ have, for $d=|p-q|>0$, orbit from $z$ contained in
+
+$$
+(z+d\mathbb Z)\ \cup\ (p-z+d\mathbb Z).
+\tag{218.3}
+$$
+
+Their product translates by $p-q$. Seeds $0,R$, intersected with $[0,R]$, therefore give at most $4(\lfloor R/d\rfloor+1)$ candidate magnitudes and twice as many signed differences. If $p=q$, each seed has orbit contained in $\{z,p-z\}$, giving at most four magnitudes. This is the finite two-reflection orbit lemma already used in [§63](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_I.md#63-two-physical-matrices-force-field-membership), applied to magnitude dynamics. The sign is retained in the scoring graph, and actual guards and Alice edge legality are enforced, so the over-cover introduces no fictitious paths.
+
+Explore $(\text{actual Alice vertex},x)$ from the actual initial vertex and $x=0$, retaining all edges and the true gains (218.2). The greatest reachable cycle mean $\lambda$ is a finite maximum of sums in $F$ divided by positive integer physical durations. Cycle deletion bounds all length-$n$ gains above by $n\lambda+O(1)$; a path to a maximizing cycle, its repetitions and an unfinished cycle prefix give $n\lambda-O(1)$ at every sufficiently large horizon. The bounded terminal correction $|x|/2\le R/2$ proves $V=\lambda\in F$ and limiting periodic attainment, rather than exact optimization of every finite horizon by one word.
+
+For each nonempty word, replacing only the first edge of a free-start minimizing Bob walk by the edge from a prescribed vertex to the same destination gives
+
+$$
+0\le W_{\rm fixed}(w)-W_{\rm free}(w)\le
+D:=\max_{e,i,i',j}|M_e(i,j)-M_e(i',j)|.
+\tag{218.4}
+$$
+
+Completeness ensures legality. Primitive common-length Alice connectors transfer starts: their finite incoming row changes subsequent scores by only a bounded amount, because min-plus updates are monotone, additively homogeneous and nonexpansive in sup norm. The time change is fixed. This transfers the value and an attaining periodic tail; it does not require identical score phase after the connector. Alternatively fixed Bob starts can seed the actual post-first-edge rows. Rational-pair ordering, equality, floors and finite cycle means in $K$ are effective, proving the algorithmic claims. $\square$
+
+The signed clipping normal form, physical matrices and finite weighted-cycle method are antecedents, particularly [§97, (97.8)–(97.9) and Theorem 97.1](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_I.md#97-oriented-cycle-drift-finite-physical-search-and-the-critical-width-dichotomy). Its unguarded orientation-lift criterion need not hold here: for one Alice vertex, irrational $p/q$ gives opposite translation loops of rational rank two on a sheet. The narrow physical guards supply the new reduction to two magnitude reflections. Full-guard translation occupation matching in §27 is also prior. No finiteness assertion is made for wider reflected classes.
+

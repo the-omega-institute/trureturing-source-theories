@@ -2811,3 +2811,184 @@ These are context-informed ordinary mathematical derivations and a separate exac
 The precise formalization targets for existing Requests [#1930](https://github.com/the-omega-institute/trureturing-requests/issues/1930) are Theorem 217.1, Proposition 217.2 and Corollary 217.3 with the EXACT two domains, full original graph, whole responding Bob walk, physical durations, every horizon, all twelve independently prescribed/free starts, both free terminals, and closed threshold equalities. The rest of the chamber and the all-toll family's other negative values/thresholds remain outstanding, as do arbitrary primitive graph pairs/payoffs, a terminating exact algorithm for ALL original Q6.1 inputs and universal field membership. Periodic asymptotic attainment does not settle the particular $Y^\dagger_{(H,G)}$ shift, its soficity or Q6.2.
 
 ## 追加锚（本行以下为增补区）
+
+## 218. Narrow-radius three-matrix field membership and strict pair deletion
+
+This addition uses immutable Theory `aca843a789e4e279346b38c349f39ba24a06f3fd`. It concerns the literal offline game of Tom Meyerovitch and Aidan Young, *Rationality and computability of the covering radius for sofic shifts*, [arXiv:2603.21449v1, §4 and equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6) and [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1). Alice fixes a whole legal walk before Bob minimizes over his whole responding walk. Both terminal vertices are free. The results below extend a bounded physical class; unrestricted Q6.1 remains outstanding.
+
+### 218.1. Physical matrices, finite reflection orbits and exact values
+
+Let $F\subseteq\mathbb R$ be a field, $p,q,R>0$ and $t_P,t_N,t_J\in F$, with $p,q,R\in F$. Alice has any finite primitive directed multigraph, with parallel edges retaining identity. Each edge has duration one and carries one of exactly three distinct physical matrices, all three types occurring. Bob has exactly two states and all four transitions, including both loops. Row is Bob source and column is Bob destination:
+
+$$
+Q(\delta,t)=\begin{pmatrix}t+\delta/2&t+\delta/2+R\\t-\delta/2+R&t-\delta/2\end{pmatrix},\qquad
+P=Q(p,t_P),\quad N=Q(-q,t_N),\quad
+J=\begin{pmatrix}t_J+R&t_J\\t_J&t_J+R\end{pmatrix}.
+\tag{218.1}
+$$
+
+For a whole Alice word $w=e_1\cdots e_n$, use $(T_eA)_j=\min_i(A_i+M_e(i,j))$ and $W(w;A)=\min_j(T_{e_n}\cdots T_{e_1}A)_j$. Free Bob start is $A=(0,0)$; prescribed Bob start $i$ is $A_i=0$, $A_{1-i}=+\infty$. Let $A_n$ be the maximum of $W$ over the actual legal words with the specified or free Alice start, and $V=\lim_n A_n/n$. These recurrences retain every matrix entry and follow by splitting off the last Bob edge. They give no observation of Bob's realized state to Alice.
+
+For a finite score row put $x=A_0-A_1$, $m=(A_0+A_1)/2$, and $c(y)=\operatorname{clip}_{[-R,R]}(y)$. Both incoming candidates in both columns give
+
+$$
+\begin{array}{c|c|c}
+ &x'&m'-m\\ \hline
+P&c(x+p)&t_P-|x+p-x'|/2\\
+N&c(x-q)&t_N-|x-q-x'|/2\\
+J&-c(x)&t_J-|x-c(x)|/2
+\end{array}
+\qquad W=m-|x|/2.
+\tag{218.2}
+$$
+
+All boundary ties agree. A reset for $P,N$ means a **strict** clip; equality at a guard endpoint is uncut. $J$ is a genuine slope $-1$ reflection on the positive-length interval $[-R,R]$, with no reset there. Every output lies in that strip; a fixed Bob start's first physical row has difference $+R$ or $-R$. Neither a reset nor a cycle boundary restarts Bob or discards $m$.
+
+**Theorem 218.1 (A bounded three-physical-matrix class).** If $0<R\le\min(p,q)$, the reachable signed scoring graph is finite and the original value belongs to $F$, for arbitrary rewards and arbitrary finite primitive Alice control. For represented $K=\mathbb Q(\sqrt2)$ inputs, exact exploration computes $V$, an eventually periodic legal Alice word attaining its limiting rate, and all comparisons $V\ge z$, $V\le z$, $V=z$ for represented $z\in K$. Either player's start may independently be prescribed or free; both endpoints at termination remain free. No bounded uncut lifespan is assumed.
+
+*Proof.* Between strict clips write $u=|x|\in[0,R]$. Uncut $P$ requires $x\le R-p\le0$ and has $x+p\ge p-R\ge0$, hence $u'=p-u$. Similarly uncut $N$ gives $u'=q-u$, while $J$ gives $u'=u$ and a strict clip gives $u'=R$. This includes $p=R$, $q=R$, $x=0$ and endpoint contacts. The two reflections $r_p(u)=p-u$, $r_q(u)=q-u$ have, for $d=|p-q|>0$, orbit from $z$ contained in
+
+$$
+(z+d\mathbb Z)\ \cup\ (p-z+d\mathbb Z).
+\tag{218.3}
+$$
+
+Their product translates by $p-q$. Seeds $0,R$, intersected with $[0,R]$, therefore give at most $4(\lfloor R/d\rfloor+1)$ candidate magnitudes and twice as many signed differences. If $p=q$, each seed has orbit contained in $\{z,p-z\}$, giving at most four magnitudes. This is the finite two-reflection orbit lemma already used in [§63](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_I.md#63-two-physical-matrices-force-field-membership), applied to magnitude dynamics. The sign is retained in the scoring graph, and actual guards and Alice edge legality are enforced, so the over-cover introduces no fictitious paths.
+
+Explore $(\text{actual Alice vertex},x)$ from the actual initial vertex and $x=0$, retaining all edges and the true gains (218.2). The greatest reachable cycle mean $\lambda$ is a finite maximum of sums in $F$ divided by positive integer physical durations. Cycle deletion bounds all length-$n$ gains above by $n\lambda+O(1)$; a path to a maximizing cycle, its repetitions and an unfinished cycle prefix give $n\lambda-O(1)$ at every sufficiently large horizon. The bounded terminal correction $|x|/2\le R/2$ proves $V=\lambda\in F$ and limiting periodic attainment, rather than exact optimization of every finite horizon by one word.
+
+For each nonempty word, replacing only the first edge of a free-start minimizing Bob walk by the edge from a prescribed vertex to the same destination gives
+
+$$
+0\le W_{\rm fixed}(w)-W_{\rm free}(w)\le
+D:=\max_{e,i,i',j}|M_e(i,j)-M_e(i',j)|.
+\tag{218.4}
+$$
+
+Completeness ensures legality. Primitive common-length Alice connectors transfer starts: their finite incoming row changes subsequent scores by only a bounded amount, because min-plus updates are monotone, additively homogeneous and nonexpansive in sup norm. The time change is fixed. This transfers the value and an attaining periodic tail; it does not require identical score phase after the connector. Alternatively fixed Bob starts can seed the actual post-first-edge rows. Rational-pair ordering, equality, floors and finite cycle means in $K$ are effective, proving the algorithmic claims. $\square$
+
+The signed clipping normal form, physical matrices and finite weighted-cycle method are antecedents, particularly [§97, (97.8)–(97.9) and Theorem 97.1](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_I.md#97-oriented-cycle-drift-finite-physical-search-and-the-critical-width-dichotomy). Its unguarded orientation-lift criterion need not hold here: for one Alice vertex, irrational $p/q$ gives opposite translation loops of rational rank two on a sheet. The narrow physical guards supply the new reduction to two magnitude reflections. Full-guard translation occupation matching in §27 is also prior. No finiteness assertion is made for wider reflected classes.
+
+### 218.2. A sharp closed reward interval with every-horizon bounds
+
+Put $s=\sqrt2$, $p=1$, $q=s$, $R=3/4$, $t_P=t_N=1$, $t_J=\rho$. Alice has one vertex with the three loops. Thus both graphs are primitive, Bob is complete on two states, and the actual matrices are
+
+$$
+P=\begin{pmatrix}3/2&9/4\\5/4&1/2\end{pmatrix},\quad
+N=\begin{pmatrix}1-s/2&7/4-s/2\\7/4+s/2&1+s/2\end{pmatrix},\quad
+J_\rho=\begin{pmatrix}\rho+3/4&\rho\\\rho&\rho+3/4\end{pmatrix}.
+\tag{218.5}
+$$
+
+**Theorem 218.2 (Exact value and sharp domain).** For every real $\rho$ in the closed interval $\rho_0=7/2-2s\le\rho\le1$, put $\lambda=(3+\rho)/4$. At every integer $n\ge0$ the optimized literal scores satisfy
+
+$$
+n\lambda-\tfrac12\le A_n^{\rm free}\le n\lambda,\qquad
+n\lambda-\tfrac12\le A_n^{\rm fixed}\le n\lambda+s+\tfrac34.
+\tag{218.6}
+$$
+
+Consequently $V=\lambda$ for all permitted starts, with both terminals free. The formula $V=(3+\rho)/4$ holds **exactly** on this closed interval. For represented $\rho,z\in K$, domain tests and exact output terminate and, on the domain, $V\ge z\iff3+\rho\ge4z$ and $V\le z\iff3+\rho\le4z$, including equality.
+
+*Proof.* From free zero the following are exactly the nine reached differences; entries are (successor index, true mean gain), and $*$ means a strict clip. $J$ sends every difference to its negative with gain $\rho$.
+
+$$
+\begin{array}{c|c|c|c|c}
+i&x_i&P&N&J\\ \hline
+0&0&(1,7/8)^*&(2,11/8-s/2)^*&(0,\rho)\\
+1&3/4&(1,1/2)^*&(3,1)&(2,\rho)\\
+2&-3/4&(4,1)&(2,1-s/2)^*&(1,\rho)\\
+3&3/4-s&(5,1)&(2,7/4-s)^*&(6,\rho)\\
+4&1/4&(1,3/4)^*&(2,3/2-s/2)^*&(7,\rho)\\
+5&7/4-s&(1,s/2)^*&(2,9/4-s)^*&(8,\rho)\\
+6&s-3/4&(1,5/4-s/2)^*&(2,1)&(3,\rho)\\
+7&-1/4&(1,1)&(2,5/4-s/2)^*&(4,\rho)\\
+8&s-7/4&(6,1)&(2,1/2)^*&(5,\rho)
+\end{array}
+\tag{218.7}
+$$
+
+Every listed state is reached by following the table from zero. In particular $P$ at $-1/4$ and $N$ at $s-3/4$ are uncut boundary ties. Set $a=(1-\rho)/4$, so $0\le a\le s/2-5/8<1/12$ and $\lambda=1-a$. On this exact state order use
+
+$$
+H=(-1/8+3a,\ 2a,\ a,\ a,\ 0,\ 0,\ 2a,\ 3a,\ 3a).
+\tag{218.8}
+$$
+
+Substitution in (218.7) gives $\lambda+H_i-g-H_j\ge0$ for every edge. The only tight nontrivial parameter restriction is $s-5/4-2a\ge0$, exactly $\rho\ge\rho_0$; the other slacks follow from $0\le a\le s/2-5/8<1/12$ (their full exact list is retained in the approved proof and replay). Also $H_i+|x_i|/2\ge H_0$: at nonzero states $H_i\ge0$, $|x_i|/2\ge1/8$, and $H_0\le1/8$. Telescoping, including the physical terminal minimum, gives $W(w)\le n\lambda$ for **every** word, allowing arbitrarily many resets.
+
+For the lower bound prefix $P$ from zero reaches $+R$ with mean gain $7/8$, then repeat the physical eight-edge word $C=NPJPNPJP$. Its trajectory is
+
+$$
+3/4\to3/4-s\to7/4-s\to s-7/4\to s-3/4
+\to-3/4\to1/4\to-1/4\to3/4.
+\tag{218.9}
+$$
+
+All eight steps are uncut, including contacts; gain is $6+2\rho=8\lambda$. Its prefix gain deviations from $h\lambda$, $h=0,\ldots,8$, are $0,a,2a,-a,0,a,2a,-a,0$. For $n=1+8k+h$, $0\le h<8$, the predetermined word $PC^\infty$ therefore gives $W\ge7/8+(n-1)\lambda-a-3/8=n\lambda-1/2$. This retains every unfinished period and both free Bob endpoints. At $n=0$ the score is zero. Equation (218.4) has $D=s+3/4$, from all row-entry differences of (218.5), proving the fixed-start bounds.
+
+For sharpness, the six-edge physical return $B=NPNPJP$ from $+R$ has gain $\rho+25/4-s$, returns to $+R$, and has exactly one strict reset, on its third letter. Prefix $P$ reaches it. Its rate minus $\lambda$ is
+
+$$
+\frac{\rho+25/4-s}{6}-\frac{3+\rho}{4}
+=\frac{\rho_0-\rho}{12}.
+\tag{218.10}
+$$
+
+It strictly exceeds the formula for every $\rho<\rho_0$ and ties at the left endpoint. For $\rho>1$, $J^\infty$ from physical zero has rate $\rho>\lambda$, tying at $1$. The interval is therefore exact. For example $\rho=4/5+(s-1)/100$ is an irrational interior input with $V=379/400+s/400$. $\square$
+
+**Proposition 218.3 (Strict barrier to pair deletion).** On $[\rho_0,1]$, deleting one actual Alice loop, with all remaining physical costs and endpoint conventions retained, gives
+
+$$
+V(P,N)=\frac{6-s}{5},\qquad V(P,J)=V(N,J)=\frac{1+\rho}{2}.
+\tag{218.11}
+$$
+
+For $\rho<1$ all three are strictly less than $V(P,N,J)=(3+\rho)/4$. At $\rho=4/5$ the full value is $19/20$, whereas the pair values are $(6-s)/5,9/10,9/10$. At the closed threshold $z=19/20$ the full comparison $V\ge z$ is true and every pair comparison is false.
+
+*Proof.* Restrict the actual table (218.7), retaining zero and all reached states. For $PN$ the state order is $0,3/4,-3/4,3/4-s,1/4,7/4-s$. With $\lambda_{PN}=(6-s)/5$ the potential
+
+$$
+H_{PN}=(1/8,\ 9/20-s/5,\ -1/5+s/5,\ 13/20-2s/5,\ 0,\ 17/20-3s/5)
+\tag{218.12}
+$$
+
+has, in $P,N$ order, edge slacks $(0,3/20+s/10)$, $(7/10-s/5,0)$, $(0,1/5+3s/10)$, $(0,3/10+s/5)$, $(0,(s-1)/10)$, $(8/5-11s/10,0)$, all nonnegative. The native five-edge cycle $NPNPP$ from $+R$ has gain $6-s$, including resets at letters three and five; prefix $P$ reaches its phase. There is no uncut directed cycle in this pair graph.
+
+For the reflected pairs put $b=(1-\rho)/2$, $\mu=(1+\rho)/2$. In state orders $(0,3/4,-3/4,1/4,-1/4)$ and $(0,-3/4,3/4,3/4-s,s-3/4)$, respectively, take $H_{PJ}=(7/8-\mu,0,b,0,b)$ and $H_{NJ}=(11/8-s/2-\mu,0,b,0,b)$. All twenty inequalities $\mu+H_i-g-H_j\ge0$ hold; substitution at both endpoints suffices since every slack is affine in $\rho$. The uncut cycles $JPJP$ from $+R$ and $JNJN$ from $-R$ have four physical steps and gain $2+2\rho$, reached by $P$ and $N$. Bounded end corrections and (218.4) give equality for free or prescribed Bob starts.
+
+The least full-minus-$PN$ gap is $(17-12s)/40>0$, since $289>288$. Either reflected-pair gap is $(1-\rho)/4$, positive for $\rho<1$ and zero at $1$. At $4/5$ the gaps are $(4s-5)/20>0$ and $1/20$. This disproves replacing a full value by the maximum of its two-matrix restrictions, or its closed comparison by their disjunction. It claims no minimal scalar alphabet, period or universal hardness. $\square$
+
+**Proposition 218.4 (An unattained resetting-return supremum).** At $\rho=4/5$ the best uncut simple-cycle rate is $19/20$ and the best resetting simple-cycle rate is $47/40-s/6<19/20$. Every reset-containing closed walk has rate strictly below $19/20$, but their supremum, already over first-reset self-returns from $+R$, is $19/20$ and is not attained.
+
+*Proof.* The finite graph (218.7) has 30 simple cycles, 11 uncut and 19 resetting. Exact enumeration with parallel letter edges retained gives the stated maxima; $B=NPNPJP$ attains the resetting simple maximum, with duration six and gain $141/20-s$. The table and replay make this finite computation reproducible. Any reset-containing closed walk decomposes into simple cycles, at least one resetting, and its rate is their positive-duration weighted average. It is therefore strictly below $19/20$. State zero, apart from its $J$ loop, is transient and cannot contribute a reset-containing closed walk.
+
+Nevertheless $C^kP$ from $+R$, $k\ge0$, returns to $+R$ and has its first strict reset only on its final $P$. Its true duration, gain and rate are
+
+$$
+8k+1,\qquad8k\frac{19}{20}+\frac12,\qquad
+\frac{19}{20}-\frac{9/20}{8k+1}\ \nearrow\ \frac{19}{20}.
+\tag{218.13}
+$$
+
+Finite reset profiles thus do not imply finitely many first-reset arrows or a bound on their physical durations. The expanded signed graph has nine states and 27 **unit-duration physical** edges; its cycle-mean algorithm does not require the reset supremum to be attained or separated from the uncut rate. $\square$
+
+### 218.3. Attribution, replay and precise remaining scope
+
+The supplied research `q61-three-matrix-membership/proof.txt` and the separate context-informed `q61-three-matrix-membership-audit/audit.txt` have SHA-256 `e5aecc8ba7a17a956dea5a89fae4488ec1315d1ed1dd5109a16981b714b10ed2` and `ed053b17aa60d7529e61d439b4fd04e3dc66a25bcd63ca68fc3ab72e12bd0c21`, respectively. The audit approved the stated theorems, pair values and reset analysis with their hypotheses; owner acceptance and publication are separate decisions. Its independent checker constructs successors by literal matrix column minima without importing author code. Preparation preserves the essential proof/program/output/review files byte for byte in the [replay packet](../../../replay/q61-three-matrix-membership-218/manifest.json); its [source receipt](../../../replay/q61-three-matrix-membership-218/source-receipt.json) records the requested pin, source identity and equality of the relevant volumes with the earlier author/audit pin `1cfb207a24cbc172890aef5009f46c164ccecaff`.
+
+Credit belongs to §63 and the original two-matrix ancestor proof §3 for the finite two-reflection orbit lemma, §97 for physical clipping and finite-cycle methods, and §27 for earlier translation occupation matching. §§63–65 already supply two-matrix membership, effective mortality and the later arbitrary-controller exact-value algorithm; mortality alone is not a reset-versus-uncut comparison oracle. The affine reward/displacement sufficient certificate in the ancestor fails at this example: the two equal translation rewards force slope zero and baseline $1$ on each orientation sheet, while the two $J$ crossings would force $\rho=1$. This failure is not nonmembership. §22's promised-$K$ fixed-alphabet exact-output impossibility uses complete **nine-state** Bob; §§216–217 concern the literal eleven-edge **three-state** Bob family and retain their cap and exact-negative conclusions. None is relabeled as two-state hardness or nonmembership.
+
+Meyerovitch and Young retain authorship of the original question and CC BY 4.0 paper; source licenses are unchanged and repository additions follow Apache-2.0. The earlier author and auditor checked arXiv v1; preparation makes no fresh latest-version or exhaustive literature/priority claim. The new content here is the narrow-radius magnitude reduction and the explicit sharp three-matrix/pair-deletion/reset example. This is ordinary mathematical proof and exact arithmetic evidence, without Pro, blind/model-diverse consensus, Lean/kernel acceptance or frozen coverage.
+
+The portable wrapper runs both preserved programs with assertions enabled, in their proper directories, and checks their output hashes against the approved evidence:
+
+```sh
+python3 -I -B replay/q61-three-matrix-membership-218/replay.py
+```
+
+Both use standard-library exact rational pairs in $K$ and rational-square ordering. The independent replay checks all 27 physical transitions, all simple cycles, the exact interval, all printed potentials and terminal inequalities, native-clock words, first-reset returns and a genuinely constrained primitive Alice product. It also checks 147 generic normal-form cases, 1,333 word/start cases against 115,082 complete Bob walks, and finite-horizon crosschecks. These checks support the implementation; the proofs supply the universal quantifiers. Preparation reruns are not a new independent review.
+
+Existing Requests [#1930](https://github.com/the-omega-institute/trureturing-requests/issues/1930) is the proposed formalization link for exactly Theorems 218.1–218.2 and Propositions 218.3–218.4: the three matrices (218.1), the closed radius hypothesis, actual primitive Alice control, whole offline Bob response, independent prescribed/free starts, free terminals, native unit durations, the sharp closed reward interval and every-horizon bounds, exact pair values and strictness only below $\rho=1$, and the unattained reset-return supremum with (218.13). No new request, completion, atom ID or coverage is asserted by this preparation. Arbitrary three-matrix/two-state membership, independent third interior translations, wide reflected classes, two-state hard comparison reductions and unrestricted Q6.1 remain outstanding. These results do not settle Question 6.2 or soficity of the original optimizing shift.
+
+## 追加锚（本行以下为增补区）

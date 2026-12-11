@@ -1,0 +1,113 @@
+{
+  "pin": "1cfb207a24cbc172890aef5009f46c164ccecaff",
+  "repository": "/Users/macstudio/omega/trureturing-source-theories",
+  "read_mode": "git show exact pin; no lazy fetch or optional locks",
+  "checked_at_utc": "2026-12-11T19:43:53.194662+00:00",
+  "files": [
+    {
+      "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md",
+      "sha256": "70ea8b7ef25bdcb8397f6a369b430d0ef380583718a09582b3857ba3666f91e9",
+      "bytes": 374282,
+      "sections": [
+        {
+          "number": 22,
+          "first_line": 3098,
+          "last_line": 3263
+        },
+        {
+          "number": 27,
+          "first_line": 4137,
+          "last_line": 4198
+        }
+      ]
+    },
+    {
+      "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_I.md",
+      "sha256": "f27e32e87cf2c888582bd8ada6e57d3ea35e0aa685a23069baa1eb961302563c",
+      "bytes": 470415,
+      "sections": [
+        {
+          "number": 63,
+          "first_line": 1198,
+          "last_line": 1278
+        },
+        {
+          "number": 65,
+          "first_line": 1306,
+          "last_line": 1338
+        },
+        {
+          "number": 97,
+          "first_line": 4470,
+          "last_line": 4675
+        }
+      ]
+    },
+    {
+      "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_V.md",
+      "sha256": "fb3a79624c450b80e3c90c9307acb423b333ba942f3c49f1feb05a550f31ecc8",
+      "bytes": 213999,
+      "sections": [
+        {
+          "number": 216,
+          "first_line": 2202,
+          "last_line": 2393
+        },
+        {
+          "number": 217,
+          "first_line": 2394,
+          "last_line": 2813
+        }
+      ]
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-value-membership-finite-alphabet-20261203/proof.txt",
+      "pinned_published_path": "docs/develop/q61-two-matrix-field-membership-20261203/proof.txt",
+      "byte_identical": true,
+      "sha256": "89f62be96282eaab10020953442f8f50292e16c72b8dfd2f259773ba1a36e609",
+      "bytes": 18344
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-value-membership-finite-alphabet-20261203/owner-uncut-mortality.txt",
+      "pinned_published_path": "docs/develop/q61-two-matrix-field-membership-20261203/owner-uncut-mortality.txt",
+      "byte_identical": true,
+      "sha256": "5244ed6a135e4fd3059f77188cd7ddd25f3d29453b4834149607bd492e97460b",
+      "bytes": 6083
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-three-matrix-membership/arxiv-v1.html",
+      "sha256": "584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543",
+      "fresh_GET_byte_hash_match": true
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-three-matrix-membership/arxiv-abstract.html",
+      "sha256": "4753489d53fa53d2f6601953cfefb02fa36b1b4128b0d158017da7763b400fe0",
+      "fresh_GET_byte_hash_match": true
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-three-matrix-membership/proof.txt",
+      "sha256": "e5aecc8ba7a17a956dea5a89fae4488ec1315d1ed1dd5109a16981b714b10ed2",
+      "bytes": 24679
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-three-matrix-membership/replay.py",
+      "sha256": "b9fe9dca4a438cd8bd790c817bee2701396e1aa0e00b3d2fa1b669cff9bfdba6",
+      "bytes": 8243
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-three-matrix-membership/replay-output.json",
+      "sha256": "e4b54d090bb88350d658fc172f0be9ffaa1b73b5ec3859bd6b81573012879a7d",
+      "bytes": 32161
+    }
+  ],
+  "fresh_arxiv_gets": {
+    "https://arxiv.org/html/2603.21449v1": {
+      "status": 200,
+      "sha256": "584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543"
+    },
+    "https://arxiv.org/abs/2603.21449": {
+      "status": 200,
+      "sha256": "4753489d53fa53d2f6601953cfefb02fa36b1b4128b0d158017da7763b400fe0"
+    }
+  }
+}

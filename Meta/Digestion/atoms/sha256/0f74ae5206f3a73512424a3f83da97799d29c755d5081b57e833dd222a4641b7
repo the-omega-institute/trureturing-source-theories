@@ -1,0 +1,22 @@
+**Proposition 218.3 (Strict barrier to pair deletion).** On $[\rho_0,1]$, deleting one actual Alice loop, with all remaining physical costs and endpoint conventions retained, gives
+
+$$
+V(P,N)=\frac{6-s}{5},\qquad V(P,J)=V(N,J)=\frac{1+\rho}{2}.
+\tag{218.11}
+$$
+
+For $\rho<1$ all three are strictly less than $V(P,N,J)=(3+\rho)/4$. At $\rho=4/5$ the full value is $19/20$, whereas the pair values are $(6-s)/5,9/10,9/10$. At the closed threshold $z=19/20$ the full comparison $V\ge z$ is true and every pair comparison is false.
+
+*Proof.* Restrict the actual table (218.7), retaining zero and all reached states. For $PN$ the state order is $0,3/4,-3/4,3/4-s,1/4,7/4-s$. With $\lambda_{PN}=(6-s)/5$ the potential
+
+$$
+H_{PN}=(1/8,\ 9/20-s/5,\ -1/5+s/5,\ 13/20-2s/5,\ 0,\ 17/20-3s/5)
+\tag{218.12}
+$$
+
+has, in $P,N$ order, edge slacks $(0,3/20+s/10)$, $(7/10-s/5,0)$, $(0,1/5+3s/10)$, $(0,3/10+s/5)$, $(0,(s-1)/10)$, $(8/5-11s/10,0)$, all nonnegative. The native five-edge cycle $NPNPP$ from $+R$ has gain $6-s$, including resets at letters three and five; prefix $P$ reaches its phase. There is no uncut directed cycle in this pair graph.
+
+For the reflected pairs put $b=(1-\rho)/2$, $\mu=(1+\rho)/2$. In state orders $(0,3/4,-3/4,1/4,-1/4)$ and $(0,-3/4,3/4,3/4-s,s-3/4)$, respectively, take $H_{PJ}=(7/8-\mu,0,b,0,b)$ and $H_{NJ}=(11/8-s/2-\mu,0,b,0,b)$. All twenty inequalities $\mu+H_i-g-H_j\ge0$ hold; substitution at both endpoints suffices since every slack is affine in $\rho$. The uncut cycles $JPJP$ from $+R$ and $JNJN$ from $-R$ have four physical steps and gain $2+2\rho$, reached by $P$ and $N$. Bounded end corrections and (218.4) give equality for free or prescribed Bob starts.
+
+The least full-minus-$PN$ gap is $(17-12s)/40>0$, since $289>288$. Either reflected-pair gap is $(1-\rho)/4$, positive for $\rho<1$ and zero at $1$. At $4/5$ the gaps are $(4s-5)/20>0$ and $1/20$. This disproves replacing a full value by the maximum of its two-matrix restrictions, or its closed comparison by their disjunction. It claims no minimal scalar alphabet, period or universal hardness. $\square$
+

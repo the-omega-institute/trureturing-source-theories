@@ -1,0 +1,14 @@
+**Proposition 218.4 (An unattained resetting-return supremum).** At $\rho=4/5$ the best uncut simple-cycle rate is $19/20$ and the best resetting simple-cycle rate is $47/40-s/6<19/20$. Every reset-containing closed walk has rate strictly below $19/20$, but their supremum, already over first-reset self-returns from $+R$, is $19/20$ and is not attained.
+
+*Proof.* The finite graph (218.7) has 30 simple cycles, 11 uncut and 19 resetting. Exact enumeration with parallel letter edges retained gives the stated maxima; $B=NPNPJP$ attains the resetting simple maximum, with duration six and gain $141/20-s$. The table and replay make this finite computation reproducible. Any reset-containing closed walk decomposes into simple cycles, at least one resetting, and its rate is their positive-duration weighted average. It is therefore strictly below $19/20$. State zero, apart from its $J$ loop, is transient and cannot contribute a reset-containing closed walk.
+
+Nevertheless $C^kP$ from $+R$, $k\ge0$, returns to $+R$ and has its first strict reset only on its final $P$. Its true duration, gain and rate are
+
+$$
+8k+1,\qquad8k\frac{19}{20}+\frac12,\qquad
+\frac{19}{20}-\frac{9/20}{8k+1}\ \nearrow\ \frac{19}{20}.
+\tag{218.13}
+$$
+
+Finite reset profiles thus do not imply finitely many first-reset arrows or a bound on their physical durations. The expanded signed graph has nine states and 27 **unit-duration physical** edges; its cycle-mean algorithm does not require the reset supremum to be attained or separated from the uncut rate. $\square$
+
