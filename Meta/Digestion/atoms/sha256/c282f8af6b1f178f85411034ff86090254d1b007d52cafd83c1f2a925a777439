@@ -1,0 +1,87 @@
+**Theorem 75.1 (Exact paired spectrum and its sharp integral derivative bound).**
+For every $m\geq2$ and finite $f\geq1$, the function $F_v$ determines
+exactly $n_0$, $n_{m/2}$ when $m$ is even, and
+$b_k=n_k+n_{m-k}$ for $1\leq k<m/2$.
+Equality of this one function is equivalent to equality of those data;
+it then implies equality of all labelled scalar diagonal heat functions
+and of the complete connection-Laplacian spectra. If $p$ is the least
+prime divisor of $m$, derivatives at zero through order $4m/p$ suffice.
+This derivative order is sharp uniformly over finite fibre ranks using
+actual integral multiplicities of two representations of the same rank.
+
+*Proof.* For a closed step walk in $M_U=4I-L_U$, let $\ell$ be its
+signed return-edge flow and $k_i$ its diamond cycle coordinates in
+the integral basis of §73. Its holonomy is $U^r$, with
+$r=\sum_{i=1}^d k_i$ before reduction modulo $m$. Traversals dominate
+absolute net edge flows, so a walk of length $j$, including holds, obeys
+$$
+j\geq |\ell|+
+  2\sum_{i=1}^D\bigl(|k_i|+|\ell-k_i|\bigr).
+\tag{75.2}
+$$
+Thus $\ell\ne0$ requires $j\geq2D+1$. For $\ell=0$ the bound is
+$j\geq4\sum_i|k_i|\geq4|r|$. Put $s=\lfloor m/2\rfloor$.
+Since $4s\leq2m<2D+1$, the integer group-ring coefficients through
+order $4s$ have support $|r|\leq\lfloor j/4\rfloor$:
+$$
+(M_U^j)_{vv}=\sum_r w_{j,r}U^r,\quad
+w_{j,r}=w_{j,-r}\geq0,\quad w_{4r,r}\geq1.
+\tag{75.3}
+$$
+Reversal gives symmetry, and repetition of the local diamond gives the
+last inequality. Consequently the known derivatives of $e^{4t}F_v(t)$
+recover successively $A_1,\ldots,A_s$, since
+$$
+\left.\partial_t^{4r}(e^{4t}F_v(t))\right|_{t=0}
+=fw_{4r,0}+2\sum_{h=1}^r w_{4r,h}A_h .
+\tag{75.4}
+$$
+Periodicity, reflection and finite Fourier inversion recover precisely
+the stated pair totals. Conversely diagonalizing $U$ decomposes the
+literal graph operator into scalar character blocks $L_{\zeta^k}$.
+Conjugate characters give conjugate Hermitian matrices, with identical
+real diagonal returns and spectra. This proves both directions.
+
+For the improved integral bound put $g=m/p$. Given two same-rank
+representations, let $a_k\in\mathbb Z$ be their multiplicity difference.
+Vanishing real moments through $g$ means that
+$P(X)=\sum_{k=0}^{m-1}(a_k+a_{-k})X^k$ vanishes at
+$\zeta^r$, $1\leq r\leq g$. Every nontrivial root order $n\mid m$
+is reached at $r=m/n\leq g$. Rational coefficients force vanishing at
+every conjugate root of that order. The common rank gives $P(1)=0$,
+so $P$ vanishes at all $m$ roots and is zero. Hence (75.4) only needs
+$r\leq g$. To prove sharpness take
+$$
+a_k=p\,\mathbf1_{\{p\mid k\}}-1,\qquad
+n_k^+=\max(a_k,0),\quad n_k^-=\max(-a_k,0).
+\tag{75.5}
+$$
+Both ranks equal $m(p-1)/p$. The character difference is zero except
+at frequencies $r=hg$, $1\leq h<p$, where it is $m$.
+Thus the actual heat jets agree through order $4g-1$ and differ at
+order $4g$ by the positive last coefficient of (75.4). This is an
+integer same-rank witness, not a real relaxation. $\square$
+
+Multiple shortest walks can distribute the same winding over adjacent
+diamonds; their coefficients add positively. The long return cycles do
+cause winding collisions, but only at length $2D+1$. For a private vertex
+on branch $\epsilon=0$ (baseline) or $1$ (alternate), their contribution is
+$$
+2^{D-d}\left[z^\epsilon(1+z)^{d-1}
+             +z^{-\epsilon}(1+z^{-1})^{d-1}\right].
+\tag{75.6}
+$$
+The binomial counts the other original branches, and tags each give two
+choices. Reduction at $z^m=1$ may alias even the identity. This happens
+strictly after every coefficient used above; no uniqueness of a shortest
+walk or disjointness of Schur poles was assumed.
+
+The ambiguity generally exceeds one simultaneous complex conjugation.
+For every $m\geq3$, the rank-two matrices
+$\operatorname{diag}(\zeta,\zeta)$ and
+$\operatorname{diag}(\zeta,\bar\zeta)$ are valid order-$m$ flat sources,
+are related by neither unitary conjugacy nor global conjugation, and have
+the identical heat data and full spectra just proved. The recovered
+object is exactly the realification: each conjugate eigencharacter pair
+can be exchanged independently. At $m=2$ there is no such ambiguity.
+

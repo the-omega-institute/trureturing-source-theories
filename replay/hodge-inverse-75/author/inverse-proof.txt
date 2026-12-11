@@ -1,0 +1,436 @@
+Exact one-port identifiability on the Theory 73--74 diamonds
+11 December 2026
+
+READ-ONLY SOURCE AND SCOPE
+
+Theory checkout: /Users/macstudio/omega/trureturing-source-theories
+Pinned commit: 20015cb4c547fe6fcfde91de6ce2342ee25aeb5f
+Read: ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_I.md,
+sections 73 and 74, and Smith/CSS section 30 for the earlier detector.
+The source pin includes PRs #1168 and #1173 and their replay/provenance.
+The requested ../../finite-petz-breadth-dec11/hodge/flat-connection-transfer.txt
+does not exist relative to this checkout. Its preserved author input is
+replay/hodge-connection-74/author/flat-connection-transfer.txt, SHA-256
+fc2f775bcad238adff300681fb0a0a8fc1a0fd76db895b895d7de936724872e0.
+That exact preserved input was read. No source, ledger, remote, worktree,
+CI or Lean changes are part of this work. Proofs below are written proofs;
+the accompanying standard-library computation is finite corroboration.
+
+RESULT
+
+For the fixed isolated A_m, at every fibre rank, one labelled original
+private vertex's scalar connection heat function determines precisely the
+underlying real representation. It determines the total multiplicity of
+each conjugate pair of eigencharacters, and there is no further loss.
+It generally does NOT determine the complex unitary representation up to
+unitary conjugacy and one simultaneous complex conjugation. Independent
+conjugations of individual summands are invisible. Rank two already gives
+actual inequivalent, non-globally-conjugate, isospectral examples.
+
+One incident edge's imaginary, parallel-transport-closed heat response
+supplies exactly the missing odd character data. One phase-biased coherent
+two-site scalar heat return realizes that information physically. One extra
+scalar channel is sufficient and, for a guarantee at all ranks f >= 2 and
+m >= 3, zero extra channels cannot suffice. In fact a single appropriately
+chosen exact time sample of this additional channel suffices once the
+original heat function is known. These are exact/noiseless statements,
+with no uniform noise tolerance or numerical novelty claim.
+
+1. LITERAL GRAPH, ALL FLAT ASSIGNMENTS, AND THE TWO SYMMETRIES
+
+Let d=m+1, m>=2. Use the actual graph with endpoints a_0,...,a_D and
+two length-two paths at each stage, followed by the edge a_D -> a_0.
+For the base family D=d. For the distinct-boundary lift D=d+3q with
+q=ceil(log_2(4m)); the final 3q stages are tags. Every edge has weight
+one, the maximum vertex degree is four, and N=3D+1 vertices are retained.
+No quotient graph, weighted surrogate, metric cable, or continuum limit
+is substituted for it.
+
+By Theory 74.1, after tree gauge, every flat U(f) assignment on A_m
+is exactly
+
+    first alternate edge at each original stage: U,
+    every tag chord and the return edge: I,
+    every spanning-tree edge: I,                 U^m=I.
+
+Conversely these assignments satisfy all the actual face words, including
+the lifted ones. All possible assignments, rather than only scalar ones,
+are included, because every flat assignment is gauge equivalent to this
+form. Unbased gauge equivalence is precisely unitary conjugacy of U.
+The isolated B_m admits only the trivial representation and has no
+inverse problem within its flat-assignment space.
+
+Write zeta=exp(2*pi*i/m) and
+
+    U ~ direct_sum_{k=0}^{m-1} zeta^k I_{n_k},  sum n_k=f.
+
+Let F_v(t)=Tr(exp(-t L_U))_{vv}. This is real since the diagonal heat
+block is Hermitian positive. It is equivalent to the deficit H_v in
+74.3, since the scalar reference and f are known. Diagonalizing U by a
+single common fibre basis decomposes the literal operator as
+
+    L_U ~ direct_sum_k (L_{zeta^k})^{direct_sum n_k}.
+
+Here L_z is the full N-by-N scalar magnetic graph Laplacian. Since
+L_conj(z)=conj(L_z), its real diagonal heat returns obey
+
+    h_{v,z}(t)=h_{v,conj(z)}(t).
+
+Thus F_v is unchanged by n_k <-> n_{m-k} independently for each pair.
+Simultaneous conjugation of the whole representation only performs all
+those exchanges at once. These are different equivalence relations.
+
+2. THE COMPLETE INVERSE THEOREM
+
+Put s=floor(m/2), q0=floor((m-1)/2), and
+
+    b_0=n_0,
+    b_k=n_k+n_{m-k}       (1<=k<=q0),
+    b_{m/2}=n_{m/2}       (only if m is even).
+
+THEOREM. For any one fixed original private vertex v, and any two flat
+assignments of the same rank on this same labelled A_m (base or lift),
+
+    F_v^U(t)=F_v^V(t) for every t>0
+             iff b_k(U)=b_k(V) for all the indices above.
+
+The implication from equal b's also gives equality of scalar trace returns
+at ALL labelled vertices, and equality of the complete connection-Laplacian
+spectra with multiplicity. The implication back already uses just the one
+specified private vertex. The underlying real orthogonal representations
+are isomorphic exactly when these b's agree: the real characters 1 and
+possibly -1 occur with real multiplicities 2n_0 and 2n_{m/2}, and each
+nonreal pair gives b_k copies of its real two-dimensional rotation module.
+
+Proof, including the shortest-walk issue.
+
+Set M_U=4I-L_U. Its scalar holds 4-deg(x) are nonnegative integers.
+For a closed walk w, let c(w) be its signed number of uses of the return
+edge. Its integral edge flow is uniquely
+
+    c(w) c + sum_{i=1}^D k_i(w) b_i
+
+in the cycle basis of 73.1. Its holonomy in tree gauge is U^{r(w)}, where
+r(w)=sum_{i=1}^d k_i(w); tag exponents and c(w) have trivial holonomy.
+Here r(w) is an INTEGER before reduction modulo m. The length j of a
+step walk, including any holds, satisfies
+
+ j >= |c(w)| + 2 sum_{i=1}^D ( |k_i(w)| + |c(w)-k_i(w)| ).       (1)
+
+Indeed the baseline and alternate paths have two edges each and signed
+flows c-k_i and k_i, and total traversals dominate absolute net flows.
+In particular c(w)!=0 requires j>=2D+1. If c(w)=0, (1) gives
+
+    j >= 4 sum_i |k_i(w)| >= 4 |r(w)|.                         (2)
+
+Since 4s<=2m<2D+1, every walk of length at most 4s has c(w)=0.
+Consequently, for these j, the group-ring return coefficient is
+
+    (M^j)_{vv} = sum_{r=-floor(j/4)}^{floor(j/4)} w_{j,r} U^r,
+    w_{j,r} in nonnegative integers,   w_{j,r}=w_{j,-r}.
+
+Reversing walks proves the last equality. Repeating the chosen local
+diamond r times gives w_{4r,r}=w_{4r,-r}>=1. Therefore the known derivatives
+
+    P_j = (d/dt)^j [exp(4t) F_v(t)] at t=0
+
+satisfy the strictly triangular identities
+
+    P_{4r} = f w_{4r,0} + 2 sum_{k=1}^r w_{4r,k} A_k,
+    A_k=Re Tr(U^k),                       1<=r<=s.             (3)
+
+The graph determines all w's; the nonzero last coefficient permits
+successive recovery of A_1,...,A_s. For even m, U^{m/2}=U^{-m/2};
+the two unwrapped coefficients still add to 2w_{2m,m/2}A_{m/2}.
+There is no spurious additional unknown at that endpoint.
+
+Knowing A_0=f and A_{m-r}=A_r now gives all m real character moments.
+Their finite cosine transform recovers exactly the b's:
+
+ b_0 = (1/m) sum_{r=0}^{m-1} A_r,
+ b_k = (2/m) sum_{r=0}^{m-1} A_r cos(2*pi*k*r/m), 1<=k<=q0,
+ b_{m/2} = (1/m) sum_{r=0}^{m-1} (-1)^r A_r     (m even).     (4)
+
+This proves the difficult implication. The decomposition and conjugation
+in section 1 prove the converse, and the full-spectrum assertion. All
+Taylor operations are valid for the finite matrix; ||M_U||<=4 also gives
+absolute convergence as in Theory 74.2. This proves the theorem for every
+m, every finite rank, every original private port and every valid flat
+assignment, including the distinct-boundary realization. QED.
+
+The derivative cap 4s is a sufficient uniform reconstruction bound, not
+a claim that every derivative is necessary for fixed integral multiplicities.
+Cyclotomic arithmetic can make fewer exact moments sufficient at some m.
+
+Several minimal walks can have the SAME total winding r at length 4r:
+for example positive circulation may be distributed over adjacent diamonds
+and its Euler tours may be interleaved. A unique shortest walk is neither
+asserted nor needed; all such counts are nonnegative and the local repeated
+diamond guarantees a nonzero triangular diagonal. Modulo m, the first
+independent powers are exactly r=0,...,s after pairing r with -r.
+
+There is a real long-cycle collision, but too late to spoil (3). At length
+2D+1, for a private vertex on branch epsilon=0 (baseline) or 1 (alternate),
+the walks with c(w)=+/-1 contribute the Laurent polynomial
+
+  2^{D-d} [ z^epsilon(1+z)^{d-1}
+             + z^{-epsilon}(1+z^{-1})^{d-1} ].                (5)
+
+The other d-1 original branch choices give the binomial, and each tag
+stage gives two choices. Thus many windings occur at the same length;
+at z^m=1 some even alias the identity. Its length is at least 2m+3,
+whereas the last needed triangular coefficient has order at most 2m.
+This is why discarding the long return edge without justification would
+be unsafe in general, but does not affect this recovery proof.
+
+For comparison, a literal Schur rational transfer is also available.
+For lambda>0 put tau=lambda+2 and let z_i=z on original stages and 1
+on tags. Eliminating only the degree-two private vertices of lambda I+L_z
+gives an (D+1)-by-(D+1) endpoint Schur matrix S_z with
+
+ S_{00}=S_{DD}=lambda+3-2/tau,
+ S_{ii}=lambda+4-4/tau                 (0<i<D),
+ S_{i,i-1}=-(1+z_i)/tau,
+ S_{i-1,i}=-(1+conj(z_i))/tau,
+ S_{0D}=S_{D0}=-1.
+
+For a private vertex at stage i, let eta have its only nonzero entries
+on a_{i-1},a_i: eta=(1,1) for baseline, (conj(z_i),1) for alternate.
+Then the actual diagonal resolvent is
+
+ [(lambda I+L_z)^{-1}]_{vv}
+       = 1/tau + eta^* S_z^{-1} eta / tau^2.                  (6)
+
+This is the Laplace transform of h_{v,z}. It is a rational scalar function
+and is invariant under z -> conj(z). Potential overlapping Schur poles
+do not prove or disprove identifiability; (1)--(4) prove linear independence
+of the conjugate-pair transfer functions even with such overlaps. Equation
+(6) is a transfer identity only, not a replacement for the literal graph.
+
+3. ACTUAL FIXED-RANK ISOSPECTRAL COUNTEREXAMPLES AND EXACT FIBRES
+
+For EVERY m>=3 let zeta=exp(2*pi*i/m) and take rank two
+
+    U=diag(zeta,zeta),       V=diag(zeta,conj(zeta)).           (7)
+
+Both are valid flat assignments on the same A_m and both have exact order
+m. U is scalar and V is not; neither U nor conj(U) is unitarily conjugate
+to V. Their connection graph operators are, respectively,
+
+    L_zeta direct_sum L_zeta,
+    L_zeta direct_sum conj(L_zeta).
+
+The scalar Hermitian matrix and its conjugate have the same real spectrum,
+so these operators are genuinely isospectral. All labelled scalar diagonal
+heat functions agree, not just the selected port. Adding identity summands
+gives the same obstruction at every f>=2. This is a higher-rank obstruction
+to recovery modulo ONE global conjugation, with a complete classification
+above, rather than another rank-one phase/conjugate example.
+
+For given recovered b's the number of complex unitary conjugacy classes is
+
+    product_{k=1}^{q0} (b_k+1).                              (8)
+
+Each pair can independently have n_k=0,...,b_k and n_{m-k}=b_k-n_k.
+The number after additionally quotienting by simultaneous conjugation is
+
+    [ product_k(b_k+1) + 1_{every b_k is even} ] / 2.         (9)
+
+This is Burnside's formula; the single fixed distribution, if it exists,
+has n_k=n_{m-k} in every pair. Empty products give the correct answer for
+m=2. In particular rank one does identify the class modulo conjugation,
+and m=2 has no missing odd data at any rank. These exceptions do not extend
+to the universal claim at m>=3, f>=2.
+
+4. ONE LOCAL PHASE-SENSITIVE HEAT READOUT COMPLETES THE INVERSE
+
+Choose an edge e=(a,b) incident to the chosen private vertex and orient it
+along the positive diamond cycle (alternate forward, baseline backward).
+Let T_e be its unitary transport a -> b. Define the real signed response
+
+    J_e(t) = Im Tr[ T_e^* (exp(-tL_U))_{ba} ].                (10)
+
+It is gauge invariant: the matrix inside the trace is conjugated at a.
+It is the heat propagator closed by one reverse edge transport, not an
+unclosed, frame-dependent matrix entry. This uses the connection already
+present; no phase change violating the original flatness constraint is
+made. Either private path has an incident spanning-tree edge, so e may
+be chosen there with T_e=I in tree gauge.
+
+For j steps in M_U from a to b, close the path by e^{-1}. Its total length
+is j+1. For j+1<=4q0<2D+1, (1)--(2) show that its unwrapped winding has
+absolute value at most floor((j+1)/4). Let v_{j,r} count these paths with
+the closing-edge winding r, using the same nonnegative holds. Then
+
+ (d/dt)^j [exp(4t) J_e(t)] at 0
+    = sum_{r=1}^{floor((j+1)/4)} (v_{j,r}-v_{j,-r}) C_r,
+    C_r=Im Tr(U^r).                                         (11)
+
+At j=4r-1 a winding +r would saturate (2). Saturation forces every
+traversal to agree with its net flow and all original diamond circulations
+to be nonnegative. But the final closing edge e^{-1} points negatively
+in its diamond. This is impossible, even if that diamond's net flow is
+zero, as a zero-flow edge cannot be traversed at saturation. Hence
+
+    v_{4r-1,r}=0,       v_{4r-1,-r}>=1.                     (12)
+
+The second assertion follows by the repeated negative local diamond,
+with its last e^{-1} removed. Thus (11) is strictly triangular in
+C_1,...,C_q0. No division by a possibly vanishing sine of an unknown
+phase is involved. Once these are recovered, the sine transform gives
+
+ d_k := n_k-n_{m-k}
+    = (2/m) sum_{r=0}^{m-1} C_r sin(2*pi*k*r/m), 1<=k<=q0, (13)
+
+using C_0=0, C_{m-r}=-C_r and C_{m/2}=0 when appropriate.
+Finally n_k=(b_k+d_k)/2, n_{m-k}=(b_k-d_k)/2. This recovers the entire
+unitary gauge class. The new physical information is precisely the odd
+character data; every real diagonal trace return is even and cannot
+provide it.
+
+In particular v_{3,-1}=1 and the first oriented signal is
+J_e(t)=-t^3 Im Tr U / 6 + O(t^4). Higher odd character moments first enter
+at orders 4r-1. This is a finite graph heat identity, not a metric-cable
+short-time coefficient.
+
+Physical implementation as a positive heat return.
+For h in the fibre at a, prepare the two-site coherent input
+
+    S_+ h = ( |a>h + i |b>T_e h ) / sqrt(2).
+
+It is an isometric injection. The real nonnegative scalar heat compression
+
+    Q_+(t)=Tr[ S_+^* exp(-tL_U) S_+ ]
+          = [F_a(t)+F_b(t)]/2 + J_e(t)                       (14)
+
+is an ordinary phase-biased coherent heat measurement. The first term is
+already determined at every vertex by the recovered b's and the known
+graph; hence one additional Q_+ channel yields J_e. If a differential
+implementation is preferred, the -i preparation gives Q_-, and
+J_e=(Q_+-Q_-)/2. That implementation uses two positive readings for one
+signed quadrature channel; they should not be miscounted as one positive
+reading. With the known even baseline only the +i reading is needed.
+
+In fact Q_+ as a whole function is informationally complete by itself:
+its new C_r enters at order 4r-1 by (12), and its new A_r enters at order
+4r with a positive coefficient from its diagonal returns. These can be
+recovered in interleaved order, subtracting previously recovered moments.
+For even m the final A_{m/2} is recovered at order 2m, without a C_{m/2}.
+The short-flow bounds apply also at the endpoint a or b. Consequently
+one phase-coherent two-site port can replace, as well as supplement, the
+original scalar one-site function.
+
+Exact sample count and its limits.
+For fixed m and f there are only finitely many multiplicity vectors.
+Any two different b's have nonidentical F_v with a nonzero first Taylor
+difference by (3). Any two distinct vectors with equal b's have nonidentical
+J_e (and Q_+) by (11)--(13). A nonzero analytic difference has a fixed
+nonzero sign on some sufficiently short interval 0<t<epsilon. Taking the
+minimum epsilon over this finite set gives an interval where a single
+exact F_v sample distinguishes all b's, and a single exact Q_+ sample
+distinguishes every remaining candidate. A fixed sufficiently small
+time depending on m,f can be chosen in advance, independent of the true
+assignment. The same interleaved argument shows one sufficiently small
+Q_+ sample can distinguish all complex classes by itself.
+
+This finite-candidate observation does not claim stable numerical decoding,
+a practical uniform small-time constant, or a noise-resistant minimum.
+It also explains why asserting that q0 independent real readings are
+NECESSARY would be incorrect for fixed integral multiplicities: generic
+exact scalar readings can encode a finite set. The q0 sine moments are a
+transparent sufficient linear reconstruction scheme, not a lower bound on
+exact scalar query count. The operational minimality here is zero versus
+one additional scalar readout channel (or sample), with local coherent
+phase access. Example (7) proves the zero-channel lower bound even if
+all vertices' diagonal return blocks are supplied in tree gauge: these
+blocks are h_{x,zeta}(t) I_2 in both examples. More one-site tomography
+cannot repair it. A heat-only coherent probe needs at least two spatial
+sites to guarantee this distinction; the single incident edge attains it.
+
+One fundamental Wilson trace is NOT a universal replacement.
+Even adding the entire complex number Tr U can fail at higher rank.
+For m=6, zeta=exp(pi*i/3), take rank four exponent multisets
+
+    U: {1,1,2,4},             V: {1,5,2,2}.                  (15)
+
+Both have b_1=b_2=2, so their original heat data agree. Both have
+Tr U=Tr V=i*sqrt(3), yet neither is unitarily conjugate to the other
+or its conjugate. Their Tr(U^2) and Tr(V^2) are respectively
+-2+i*sqrt(3) and -2-i*sqrt(3). They are separated by the edge quadrature
+function. For some m (e.g. odd prime m), exact cyclotomic arithmetic makes
+one Wilson trace more informative; no universal dimension-count lower
+bound on finitely many integer multiplicities is asserted. Oriented
+Wilson moments Im Tr U^r, 1<=r<=q0, always provide the alternative (13).
+
+5. WHAT THIS IDENTIFIES ABOUT INTEGRAL TORSION AND CSS
+
+The source proves H_1(A_m;Z)=C_m and pi_1(A_m)=C_m with the SAME original
+diamond generator g. Define
+
+    ell = lcm { m/gcd(m,k) : n_k>0 },
+
+with an empty contribution or k=0 contributing order 1. Conjugating k
+to -k preserves its order, so the recovered b's determine ell exactly.
+The representation has image C_ell and kernel <g^ell>, the unique subgroup
+of order m/ell of C_m. Thus the one-port scalar heat already determines
+the represented torsion quotient and the entire invisible subgroup, tests
+faithfulness (ell=m), and recovers every p-primary conductor v_p(ell).
+No odd phase readout is needed for those conclusions. It does not identify
+an unknown ambient torsion order from a trivial connection; the gadget
+and m are fixed, and A_m and B_m still share their untwisted data.
+
+For p|m, Theory 73.2 identifies [b_i] with the one nonzero F_p homology
+generator, d_Z=4, d_X=m+1. Restrict further to flat representations whose
+image has exponent p. Each eigencharacter then has
+
+    k=(m/p)*a,     a in F_p,
+    chi_a(g)=exp(2*pi*i*a/p).
+
+The explicit source cocycle x which is 1 on every first alternate edge
+and 0 elsewhere evaluates x(b_i)=1 and annihilates every face modulo p.
+The character chi_a is exactly the exponentiated cocycle a*x. In the
+oriented-edge CSS code it labels the logical X^a class paired with the
+logical Z=[b_i], with commutation phase exp(2*pi*i*a/p). Hence for such
+a promised source the recovered character multiplicities are multiplicities
+of precisely this dual logical-flux label. Ordinary one-port heat identifies
+the totals for a and -a (and the zero sector); the edge quadrature recovers
+their separate labels. For p=2 the sign ambiguity disappears. General
+p-power characters give the integral torsion conductors above, not extra
+F_p CSS logical qudits. These connections follow from the actual cycle /
+cocycle pairing. They do not infer an encoded quantum state, stabilizer
+checks, or CSS distances from an arbitrary heat experiment. The stated
+distances are the already proved source facts, not new decoding claims.
+
+6. EXACT CORROBORATION, PROVENANCE AND LIMITS
+
+Run: python3 check_exact.py > exact-output.json
+
+The standard-library replay independently builds the literal graph, keeps
+integer winding before reduction, and checks the entire original-private
+port set for m=2,...,12 in BOTH the base and actual-size tag lift graphs.
+It verifies all support bounds and positive triangular diagonals in
+(3) and (11)--(12) to the required orders, and enumerates the first long
+return-edge collision (5) on selected base/lift examples. For m=3 it uses
+the actual signed Laplacian, exact cyclotomic trace powers and Newton
+identities to produce the full characteristic polynomial of the graph
+operator in (7), and the common rank-two characteristic polynomial. It
+also checks (15) in Q[zeta]/(zeta^2-zeta+1). No floating-point eigensolver
+or numerical heat fitting is used. Arbitrary-parameter conclusions follow
+from the proofs, not extrapolation from these checks.
+
+The replay reads the pinned source and author bytes with read-only git
+show, even if the shared checkout advances, and verifies the original
+section hashes. source-excerpts.txt retains the pinned sections 73--74
+with source authorship and license for convenient review. exact-output.json
+contains 22 base/lift cases and 352 checked original private ports.
+
+Scope remains the isolated cyclic gadget, including its specified tag
+lift. Bridge-tree assemblies have free-product fundamental groups and
+independently active, possibly noncommuting generators; the recovery
+theorem is not silently extended to them. Nor is it extended to arbitrary
+flat assignments on an unfilled diamond graph, which has a free rather
+than cyclic fundamental group. Unitary diagonalization, Fourier inversion,
+tree gauge and phase interferometry are standard ingredients; no external
+priority, external reviewer, formal verification or new CSS distance claim
+is made. This work refines the exact inverse boundary of Theory 74 on the
+unchanged degree-four graph and its actual torsion-bearing complex.

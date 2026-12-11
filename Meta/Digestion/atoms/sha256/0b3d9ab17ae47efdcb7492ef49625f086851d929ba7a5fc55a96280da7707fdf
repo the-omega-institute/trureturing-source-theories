@@ -1,0 +1,24 @@
+**Corollary 75.4 (The represented torsion and its CSS flux labels).**
+The diagonal data already determine
+$$
+\ell=\operatorname{lcm}_{n_k>0}\frac{m}{\gcd(m,k)},
+\qquad \operatorname{im}\rho\cong C_\ell,\qquad
+\ker\rho=\langle g^\ell\rangle\leq C_m.
+\tag{75.11}
+$$
+They therefore determine faithfulness and every prime-primary conductor
+of this represented quotient. For a prime $p\mid m$ and the additional
+promise $U^p=I$, full character recovery gives the multiplicities of the
+dual CSS logical-flux labels $a\in\mathbb F_p$ from §73; diagonal
+recovery gives the totals for $a$ and $-a$.
+
+*Proof.* Replacing $k$ by $-k$ preserves its character order, proving
+(75.11). Under the exponent-$p$ promise each occupied
+$k=(m/p)a$ gives the character $g\mapsto e^{2\pi ia/p}$.
+The source cocycle which is one on each first alternate edge and zero
+elsewhere evaluates to one on every original diamond and annihilates
+every face modulo $p$. Its multiple by $a$ is exactly this dual label
+under the homology/cohomology pairing, or the logical Pauli commutator
+pairing with the conventional ordered sign. No encoded quantum state
+is inferred from an arbitrary supplied connection. $\square$
+

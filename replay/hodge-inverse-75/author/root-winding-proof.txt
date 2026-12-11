@@ -1,0 +1,169 @@
+Local scalar heat and one oriented heat transfer recover the cyclic character
+
+Use the literal isolated cyclic diamond gadget of Theory §§73–74.
+The d=m+1 original diamonds are in a chain, each with two length-two
+paths. The final return edge closes the chain. In the chosen tree
+gauge its holonomy is the identity and the oriented holonomies of
+the original diamonds are the same U with U^m=I. When tag stages
+are present, the tag diamonds have identity holonomy and the return
+route becomes longer. Fix a private vertex v in an original diamond.
+Set M_U=4I-L_U as in §74. Its nonnegative scalar loop factors and all
+edge factors give a walk expansion. The exact local trace heat gives
+every coefficient Tr((M_U)^j)_{vv}, after multiplication by exp(4t).
+
+For q<=floor(m/2), length 4q is less than 2d+1. A closed walk of
+length at most 4q may traverse the return edge, but its signed net
+flow on that edge is zero: nonzero net flow forces at least one
+chain traversal with length 2d, by conservation across all cuts.
+Then its net flow is an integer sum of the edge-disjoint individual
+diamond cycles. Write n_i for the coefficients, with signed holonomy
+U^(sum n_i) on the original diamonds, tags contributing zero.
+Every nonzero n_i forces at least 4|n_i| traversals, giving total
+length at least 4|sum n_i|. Loop steps and cancelling edges only
+increase length. At j=4q the coefficient is thus a known real linear
+combination of Tr(I) and Re Tr U^l for 1<=l<=q. The coefficient of
+Re Tr U^q is strictly positive, since the walk can repeat the diamond
+at v exactly q times in either orientation. Opposite walk reversal
+identifies the coefficients of the conjugates. All scalar coefficients
+are independent of U and can be calculated by walks on the literal
+known graph. Induction gives Re Tr U^q through q=floor(m/2).
+
+Because U^m=I, the recovered real trace powers give the even part
+of the cyclic character, with all remaining powers obtained by
+reflection and periodicity. Discrete Fourier inversion gives the
+total eigenvalue multiplicity in each pair {exp(2 pi i j/m),
+exp(-2 pi i j/m)}, including the singleton pairs. Conversely any
+two such representations with these same pair totals have identical
+scalar trace heat at every vertex, at all times. Diagonalize U and
+use that scalar conjugate characters give complex-conjugate matrices,
+whose diagonal heat entries are real by self-adjointness. Thus all
+labelled diagonal traces have exactly this same ambiguity. The order
+of the realized U is already fixed by the recovered pair totals.
+
+One labelled oriented transfer resolves the remaining ambiguity.
+Choose an edge e incident to v in the same original diamond and
+denote its other endpoint by w. Read the complex scalar heat transfer
+from w to v and close it by the physical edge transport from v to w.
+The trace of the resulting endomorphism of the fibre at w is
+independent of the basis used to report it. Equivalently read
+Tr( V_{w,v}(exp(-t L_U))_{v,w} ), with V_{w,v} the edge transport.
+Its coefficient at degree j is the trace sum of walks of length j
+from w to v closed by the fixed directed edge e. At j=4q-1, the
+closed length is 4q, so only powers with absolute exponent <=q enter.
+For absolute exponent q equality holds in the net-flow length bound.
+There are no cancellations, return traversals, tags or loops, and
+all nonzero n_i have the same sign. Since the final directed edge
+belongs to the chosen original diamond, this sign is forced by its
+orientation. Its coefficient is nonzero, since an oriented q-fold
+cycle can be cut at the last edge. Induction on q recovers the
+complex characters Tr U^q up to q=floor(m/2), using their conjugates
+for negative powers and the known fibre rank at q=0. The order q
+term of a complex trace can also be obtained by taking imaginary
+parts of the transfer once the local real trace powers are known.
+Fourier inversion recovers the full holonomy conjugacy class.
+
+This identifies a single additional scalar function that resolves
+the ambiguity whenever m>2. For m<=2 the diagonal record already
+recovers the class. For m>2, some holonomies U and conjugate U have
+different unitary conjugacy classes while their entire diagonal
+scalar record agrees. The oriented transfer uses a physical edge
+already on the common graph, and introduces no change to the flat
+connection or its topology. The statement concerns exact functions;
+finite noisy samples and stable inversion are separate questions.
+
+Sharp derivative orders for integral multiplicities
+
+The full character reconstruction has a lower derivative cost over
+actual finite-dimensional unitary representations. Let p be the
+smallest prime divisor of m, m>=2, and g=m/p. The diagonal record
+through derivative order 4g suffices, with the rank known. Indeed for
+two representations, let d_j be the integer differences of eigenvalue
+multiplicities at zeta^j, zeta=exp(2 pi i/m). Define
+F(X)=sum_j (d_j+d_{-j}) X^j, with indices modulo m. A vanishing
+real trace difference at q means F(zeta^q)=0. Thus F vanishes on
+every root of the same order, since its rational coefficients force
+divisibility by the corresponding cyclotomic polynomial. Every
+nontrivial root order n dividing m is reached by q=m/n<=g. The
+zero-frequency value is fixed by the common fibre rank. Therefore
+the real powers through g already determine all pair totals.
+
+This order is sharp across fibre ranks. Define integer multiplicity
+differences d_j=p-1 when j is divisible by p, and d_j=-1 otherwise.
+They sum to zero, and the positive and negative coordinates give two
+actual representations of common rank m(p-1)/p. The discrete Fourier
+transform of d_j vanishes except at q=h m/p with 1<=h<p. This follows
+by writing d_j=p*1_{p|j}-1 and summing geometric series. The first
+nonzero real trace difference occurs at q=g. Before length 4g the
+walk bound excludes that winding and every bigger representative.
+At length 4g the new character value enters with nonzero coefficient,
+as shown above. Thus no smaller derivative order suffices uniformly.
+For prime m the fourth coefficient alone distinguishes the entire
+paired spectrum among fixed fibre rank representations.
+
+Given the paired spectrum and m>=3, let n0 be the smallest divisor of
+m that is at least three. The oriented imaginary part through order
+4m/n0-1 resolves exactly the remaining signed multiplicities. If the
+paired totals coincide, the differences d_j are odd in j and their
+Fourier values are purely imaginary. They vanish automatically at
+root orders one and two. Applying the same rational polynomial
+argument to sum_j d_j X^j reduces the imaginary character check to
+q=m/n for n>=3 dividing m. Every such q<=m/n0, so the oriented walk
+calculation gives the asserted order. For sharpness let C_n(j) be the
+integer sum of all primitive n-th roots raised to j. Define
+d_j=C_{n0}(j-1)-C_{n0}(j+1). These integers are odd in j, sum to
+zero and are nonzero for n0>=3. The Fourier transform is supported
+exactly at frequencies of order n0, since C_n has exactly those
+frequencies on the m-cycle and the shifts multiply by the difference
+of conjugate roots, nonzero at those roots. Split positive and
+negative multiplicities to obtain two actual same-rank connections.
+Their diagonal records agree at every vertex and time, and their
+oriented record first separates at order 4m/n0-1. Integrality of C_n
+also follows directly by inclusion-exclusion over the divisors of n.
+
+A single algebraic observation time suffices
+
+Fix any real algebraic t_0>0. The conclusions using whole heat
+functions also follow from the corresponding exact values at t_0.
+Choose the spanning-tree gauge and diagonalize U. Each scalar block
+has entries in the cyclotomic field. Its finite Hermitian spectrum
+is algebraic. For each distinct eigenvalue lambda, the spectral
+projector is the Lagrange polynomial in L over its distinct
+eigenvalues, hence has algebraic entries even with multiplicities.
+The diagonal scalar trace and the imaginary oriented trace are each
+sums of c_lambda exp(-t lambda) with algebraic coefficients. The
+oriented edge phase is algebraic as well. For two representations
+take the difference and combine equal eigenvalues. At t_0 the
+remaining exponents -t_0 lambda are distinct algebraic numbers.
+Lindemann–Weierstrass makes their exponentials linearly independent
+over the algebraic numbers. Equality of either readout at t_0 is
+therefore exactly equality of its entire analytic function. Apply
+the character reconstruction above. One exact diagonal value at
+any positive algebraic time recovers the paired multiplicities,
+and one extra imaginary oriented value at the same time recovers
+the full unitary conjugacy class.
+
+For a terminating decoder at fixed rank with a computable exact
+input known to lie in the finite class, enumerate the possible
+integer multiplicity vectors and evaluate the candidate heat
+values with increasing rigorous precision. Terminate when the
+enclosures exclude every wrong candidate. Strict separation
+guarantees termination. This argument establishes exact
+identifiability, while explicit conditioning remains to be studied.
+
+One calibrated real quadrature of the oriented value also suffices.
+For the fixed graph and m there are m scalar character blocks.
+The real and imaginary algebraic spectral coefficients of their
+oriented transfer functions all lie in one finite real number field
+K. This field can be obtained by adjoining the finitely many real
+and imaginary coefficient parts. Choose real algebraic a outside K,
+for instance a root of x^D-2 for integer D>[K:Q], using Eisenstein.
+Read Re h(t_0)+a Im h(t_0), where h is the oriented transfer above.
+This is a scalar quadrature with a known calibration. An equality
+between two such readings gives a finite algebraic exponential sum
+with each coefficient of the form b+a c, b,c in K. The same
+Lindemann–Weierstrass argument gives b+a c=0 at every eigenvalue,
+and a outside K gives b=c=0. The full complex transfer functions
+then agree. The oriented induction up to floor(m/2) yields all
+complex character values from that function alone. Thus a single
+calibrated real oriented reading at any positive algebraic time
+identifies the entire cyclic holonomy conjugacy class.
