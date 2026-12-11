@@ -1,0 +1,29 @@
+## 209. Exact optimized rates across a full-dimensional mixed seam and a dense positive strip
+
+This append is prepared against the common Theory revision
+`128731aaafb1d3cf8100a0767498d4d5475dc534`, including §§203–208.
+It uses the literal physical game of §206.1 and §208.1. The raw-column
+method belongs to §§203–205, the same-horizon preparation elimination to
+Lemma 206.1, and the dense core rotation and the six-edge lower witness
+to §208. The additions are all-mixed-word upper certificates matching
+that lower witness on explicit parameter regions. They include a
+full-dimensional narrow box crossing the actual seam, a stronger
+fixed-angle slice, and a broader angular box with a closed affine toll floor.
+
+Meyerovitch and Young, *Rationality and computability of the covering
+radius for sofic shifts*, [arXiv:2603.21449v1, §4, displayed game before
+(6)](https://arxiv.org/html/2603.21449v1#S4.E6), define
+
+$$
+V_n(G,H,P)=\max_{p\in\mathcal W_n(H)}\min_{q\in\mathcal W_n(G)}
+                 \sum_{i=1}^n P(q_i,p_i),\qquad
+V(G,H,P)=\lim_{n\to\infty}V_n(G,H,P)/n.
+$$
+
+Thus Alice chooses one whole walk before Bob chooses one whole responding
+walk. The displayed formula fixes Bob in $G$, resolving the adjacent
+prose's $H/H$ typo. Their [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+asks for exact finite-time output and membership in $K=\mathbb Q(\sqrt2)$
+for arbitrary primitive graph pairs. The theorem below answers these
+requests on the stated family. General Q6.1 and Q6.2 remain open here.
+

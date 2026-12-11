@@ -1,0 +1,86 @@
+### 209.7. Exact output, nonduplication, attribution and portable replay
+
+At $K$ inputs, checking any of the three stated regions and returning
+(209.2) uses only rational
+field operations and ordered $K$ comparisons. For $p+q\sqrt2$, its sign
+is decided by the signs of $p,q$ and, when they oppose, comparison of
+$p^2$ and $2q^2$, retaining equality. Thus every supplied closed value
+threshold terminates. There is no limiting search or row-state
+enumeration in this output. This is compatible with §208.4's obstruction
+to a finite deterministic evaluator of EVERY core word score; that
+obstruction does not exclude an optimized-value formula.
+
+The antecedent comparison was made at the common fixed SHA above.
+Section 203 supplies the max-of-min column method; its explicit value
+slice has different angles and both tolls below angle. Section 204's
+X angle lies in $[41/100,21/50]$, disjoint from (209.1). Section 205
+requires $r\ge2t-5/6$, whereas here $r\le3/8<2t-5/6$. Sections 206–207's
+solved high-toll and both-above-angle regions exclude this below-angle X.
+Section 208.2 already computes optimized horizons on the overlap
+$a\ge d$, but asserts no formula (209.2); its finite core excludes
+$a<d$. Section 208 explicitly records (209.4) at its field fixture as
+a LOWER witness and declines an exact small-strip value formula.
+Accordingly the all-mixed upper certificates, their four-parameter regions,
+closed negative and affine floors and uniform physical bounds are the additions.
+The period, dense-strip construction and column-potential method retain
+their antecedent attribution.
+
+The research author supplied the six-column certificate, period
+calculation and $1/15$ ancestor proof. The extension author supplied
+the affine floor, ten-column narrow seam box, eleven-column fixed slice,
+static column data and exact replays. This publication audit independently
+reconstructed the affine certificate, literal matrices, whole-Bob-path
+period comparison and original/core horizon checks, integrated all three column lists
+into the ancestor's physical proof, independently checked the new base
+certificates and negative-excess horizons, and stated the necessary
+seam and positive-strip density qualifications. It is an independent implementation and mathematical
+audit after reading the supplied proofs, not a blind second discovery.
+The original problem belongs to Tom Meyerovitch and Aidan Young. These
+additions are repository-derived, with no exhaustive external priority
+claim and no Lean/kernel or frozen acceptance asserted.
+
+The portable bundle is intended for `replay/q61-209/` at publication.
+It retains the [ancestor proof](../../../replay/q61-209/author/proof.txt),
+[extension proof](../../../replay/q61-209/author/extension-proof.txt),
+their unchanged replays under `author/`, the
+[independent checker](../../../replay/q61-209/independent_check.py), and
+[exact outputs and provenance](../../../replay/q61-209/provenance.json).
+From that bundle, with Python 3 standard library and assertions enabled,
+run
+
+```sh
+python3 -B author/replay.py
+python3 -B author/verify_threshold.py
+python3 -B independent_check.py
+python3 -B seam_check.py
+```
+
+Both independent checkers import no supplied checker or discovery routine.
+The compact seam checker verifies 960 rational path comparisons, 132
+fixed-slice coordinate comparisons, both negative endpoints and four
+physical seam contacts. It also checks literal horizons zero through five
+under all twelve start conventions on thirteen fixtures, and 28,431
+whole six-edge Bob paths. The new static JSON certificates retain their
+author data; no exploration loop is committed.
+
+The earlier independent checker imports no supplied checker. It reconstructs all
+72 affine path slacks, their supporting-floor signs, 432 physical
+period competitor comparisons, the preparation domination and column
+bounds. Its exact literal game checks 12 fixtures, including eight box
+corners at the closed floor, an interior switching-line contact, an
+unbounded-toll example, the published field fixture and (209.20).
+It checks all $3^7$ whole six-edge Bob paths per fixture (26,244 total),
+original/core horizons zero through five under all 12 start conventions
+(864 bounds), and the two actual dense macro itineraries. These finite
+checks supplement the universal affine proof and induction, rather than
+replace the all-word quantifier. Captured outputs and SHA-256 identities
+are retained in the delivery bundle's manifest.
+
+The unrestricted mixed-strip optimization problem outside this region,
+a maximal no-mixing domain, arbitrary primitive-graph Q6.1 and Q6.2
+remain unresolved. Neither undecidability nor a failure of $K$ membership
+is proved. At preparation-free $a\ge d$ the preceding finite quotient
+remains the applicable horizon algorithm; in the dense part the theorem
+asserts the exact rate and uniform error bound, without a finite quotient
+preserving every optimized horizon.
+

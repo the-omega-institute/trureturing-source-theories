@@ -1,0 +1,34 @@
+ Let G=(\mathcal{V}_{G},\mathcal{E}_{G}) and H=(\mathcal{V}_{H},\mathcal{E}_{H}) be two graphs, and let P:\mathcal{E}_{G}\times\mathcal{E}_{H}\to\mathbb{Z} be a function which we will refer to as “the payoff function.” For the rest of this section we will assume that G and H are primitive. The game takes place between two players whom we name Alice and Bob. The n-turn game goes as follows: First, Alice will choose a walk p\in\mathcal{W}_{n}(H) of length n, after which Bob will choose (with full knowledge of Alice’s play) a walk q\in\mathcal{W}_{n}(H) of length n; the game will then conclude, and Bob will pay Alice \sum_{i=1}^{n}P(q_{i},p_{i}) pesos.
+
+
+ Given n\in\mathbb{N}, we define
+
+
+
+
+ V_{n}(G,H,P):=\max_{p\in\mathcal{W}_{n}(H)}\min_{q\in\mathcal{W}_{n}(G)}\sum_{i=1}^{n}P(q_{i},p_{i})
+
+
+ and
+
+
+
+  (6)
+
+ V(G,H,P):=\lim_{n\to\infty}\frac{1}{n}V_{n}(G,H,P).
+
+
+ It is known that the limit in (  6  ) exists, see for instance
+ [ 7 , Proposition 2.8]  or  [ 6 , Theorem 3.1] . The fact that the limit exists will will also follow from   Lemma   4.8   later in this article. We can think of this as the value of a kind of infinite version of the game.
+
+
+ Our main result in this section is the following:
+
+
+
+ Another point worth addressing is the assumption that the payoff function P takes rational values. There is no further difficulty generalizing to rational-valued payoff functions P:\mathcal{E}_{G}\times\mathcal{E}_{H}\to\mathbb{Q}, just by multiplying by a common denominator. However, if we consider payoff functions that take real values, the same questions remain unsolved.
+
+
+   Question 6.1   .
+
+  Does there exist an algorithm that takes as input two primitive graphs G,H, and a payoff function P:\mathcal{E}_{G}\times\mathcal{E}_{H}\to\mathbb{Q}(\sqrt{2}), and outputs an “exact value” for V(G,H,P) in finite time? Is V(G,H,P)\in\mathbb{Q}(\sqrt{2})?

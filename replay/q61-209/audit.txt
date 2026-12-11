@@ -1,0 +1,238 @@
+Independent mathematical audit: Q6.1 mixed-strip exact value and affine floor
+
+Verdict
+
+The ancestor value theorem and its all-horizon, all-start assertions are
+correct. The extension's larger CLOSED value region is also correct:
+
+  7/10 <= t <= 17/24, 7/20 <= r <= 3/8, 9/20 <= b <= 1/2,
+  a >= max(2(t-b)/3-1/9, t-2/3)
+  imply V = V_X = 1/9-t/6 and nV-5 <= H_n <= nV+1/2.
+
+There is one scope repair in the density discussion: lowering the floor
+does not automatically retain e=t-r-a < q=1-t. The integrated native
+append states the dense overlap with the extra strict requirement
+  2t-r-1 < a < t-r, (t-r-a)/(1-t) irrational,
+alongside the closed toll floor. The exact value and its threshold equality
+need no such extra requirement. No unresolved proof gap remains in the
+scoped value theorem.
+
+Sources and independence
+
+All manuscript comparisons used local git show of the EXACT common SHA
+128731aaafb1d3cf8100a0767498d4d5475dc534 in the Theory source repository,
+with GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0. No fetch or mutable-HEAD
+comparison was used. The initial attempt in the main Lean repository
+returned 'not a tree object'; the correct Theory source repository was
+then located and all three whole-file hashes matched the supplied pins.
+Sections 203--208 were read in full. source-pins.json records exact blobs
+and the extracted section hashes; extraction includes the trailing append
+separator where present, so these subsection hashes use a different
+boundary convention from the author's section-only hashes.
+
+The actual captured arXiv:2603.21449v1 HTML was read at section 4's finite
+game, equation (6), and Question 6.1. Its SHA-256 is
+584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543.
+The original extracts are retained in original-excerpts.txt. The displayed
+max over Alice walks in H then min over Bob walks in G resolves the nearby
+prose's H/H typo. Q6.1 asks for finite-time exact output and K membership
+for arbitrary primitive graphs, not a deterministic all-word quotient.
+This audit is of v1; no live latest-version or exhaustive priority claim
+is made.
+
+Both supplied proofs and supplied checker sources are preserved byte for
+byte under replay/author/. Both supplied replays passed with assertions
+enabled. A new independent_check.py imports neither supplied checker,
+uses its own affine coefficient algebra and quadratic-field physical
+matrices, and independently expands all nine costs and each preparation.
+It necessarily reuses the proposed mathematical columns, dominator table
+and path witnesses as the objects being audited. This is independent
+verification after reading the proofs, not a blind rediscovery or a claim
+of independent theorem priority. No other producing seat was queried.
+
+Critical proof checks
+
+1. All words and floor equality. Each of 72 whole-path slacks is affine in
+   (t,r,b,a). Exactly 46 have a-slope zero and 26 have slope one. The
+   zero-slope slacks are nonnegative over the rational box. For 25 positive
+   slopes, substituting f1=2(t-b)/3-1/9 yields an affine nonnegative slack;
+   for the remaining one, substituting f2=t-2/3 does so. Vertex checks apply
+   to these affine substitutions, not to a concave min or a piecewise
+   maximum sampled at corners. The actual a>=max(f1,f2) is at least the
+   supporting floor for EACH slack. Two slacks equal a-f1 and another
+   equals a-f2, so their exact zeros at equality are explicitly allowed.
+   No strict-margin or continuity argument is needed. The independent
+   checker also checks an interior f1=f2 contact, 3t+6b=5.
+
+   A minimum path cost is at most the specified whole-pair cost. Therefore
+   A_e c_j <= 2V+c_D(j). H(S)=max_j min_i(S_i+c_ji) satisfies min S<=H(S)
+   <=min S+1/3 and H(T_eR(S))<=2V+H(S) on all nonempty rows, including
+   singular Bob roots. This proves an unbounded-length upper bound by
+   induction; finite fixture enumeration is supplemental evidence only.
+
+2. Unbounded toll and columns. All column a-slopes are nonpositive; their
+   upper bound 1/3 holds at f1 and hence above max(f1,f2). The third entries
+   of nonzero columns are negative, giving H(0)=0. Thus loops have the
+   exact potential identity H(T_L(S))=min S-1. Arbitrarily large a does
+   not spoil the potential, the preparations or the attaining X period.
+
+3. Physical horizons and starts. Every word from A splits into actual
+   duration-two critical/return pairs and duration-one loops, with at most
+   one final unmatched critical edge. R preserves the terminal minimum;
+   hypothetically appending R adds one V<=0 to the bound, which gives the
+   upper bound at the ORIGINAL horizon. Alice B first uses its mandatory
+   R at minimum gain zero. Each of the four Bob roots has min S=0 and
+   H(S)<=1/3. Hence the upper bounds are nV+1/3 from A and (n-1)V+1/3
+   from B, both below nV+1/2. Horizon zero is checked directly; free Alice
+   start is a max of the two optima after the Bob whole-word minimum.
+
+4. All original preparations. All four original charged preparations and
+   U_I=R-10 remain in the game. Their uncharged entries are <2. Choosing
+   a zero diagonal entry of R proves their pair products <=-8 entrywise,
+   dominated by LL=-2. An unmatched final preparation is dominated by
+   L=-1. Replacements preserve horizon and initial vertices; only the last
+   single replacement changes the FREE Alice terminal. Entrywise order
+   propagates even for singular starts. Word-set inclusion supplies the
+   reverse optimized inequality, proving exact original/core equality at
+   each horizon. The X restriction retains all preparations and obeys the
+   same argument. This does not preserve individual preparation-word scores.
+
+5. Attainment. Independently verified all physical predecessor competitors
+   in P=X-R X+R X-R (six separate original edges). With C=(0,t-r,1), the
+   pair phases are d,d-q,3t-r-1,d, gains q/3,-t/3,q/3, and T_P(C)=C+6V.
+   Every whole period Bob response from i to j costs at least 6V+C_j-C_i.
+   These telescope on whole walks, without choosing intermediate endpoints
+   or restarting Bob. The actual L or RL prefix gives the constant -1 row
+   >=C-2. At most three X edges remain in an incomplete period, each
+   entry >=-1, giving the uniform nV-5 lower bound. Prefix-short horizons
+   are 0 or the original R, with score zero. Together with the universal
+   upper bound this proves the fixed infinite Alice word's rate at every
+   physical horizon and V=V_X.
+
+6. Actual density and the repaired scope. The ancestor's a>=1/15 estimate
+   does imply e<=q; its irrationality condition excludes e=q. The new floor
+   and even the uniform 11/180 floor need not imply e<=q. At
+   (t,r,b,a)=(17/24,7/20,1/2,1/24), a is exactly the new floor but e-q=1/40.
+   At this t,r, the lower bound a>2t-r-1=1/15 for the old density theorem
+   cannot be improved just by this certificate. Thus the extension's
+   sentence 'the strict dense-strip intersection extends in the a
+   direction at every box parameter' is too strong if it asserts a strict
+   extension at every closed-box triple. The value region does extend
+   at every triple; the dense-strip intersection is precisely qualified
+   by the extra inequalities above. No absence of density outside them
+   has been proved.
+
+   The repaired overlap is nonempty and includes actual dense rows at the
+   CLOSED NEW FLOOR. For t=sqrt(2)/2, r=37/100, b=23/50,
+   a=sqrt(2)/3-94/225=f1>f2, e/q=193/450+343sqrt(2)/900 is irrational and
+   0<e<q. Literal Y+R reaches (0,a,0). Three short entry macros enter the
+   strip, then its four/six-edge itinerary rotates by e/q. The full proof
+   gives density; 96 exact physical macros and both contact outputs are
+   checked separately. The original section 208.19 fixture is likewise
+   included, with V=1/9-sqrt(2)/12 strictly above its rotation witness by
+   (97-36sqrt(2))/918. A rational Y angle in the new fixture is permitted;
+   no full preparation-square density requiring two irrational angles
+   is inferred from it.
+
+7. Closed value threshold. The rate is an explicit field element. Ordered
+   Q(sqrt(2)) comparisons decide V>=z, including V=z, with sign-sensitive
+   rational squaring. The replay checks equal, larger and smaller supplied
+   thresholds. This is an exact rate algorithm on the region, not an
+   algorithm for all original Q6.1 instances or every finite horizon.
+
+Nonduplication and attribution
+
+203 supplies raw-column potentials and an unequal-axis half-interval with
+both tolls below their angles. 204 has a disjoint X-angle box. 205 requires
+r_X>=2t-5/6, incompatible with the present X toll box. The solved high-toll
+region of 206 and both-above-angle region of 207 exclude the present X.
+208 already supplies a finite optimized-horizon quotient for a>=d; that
+overlap is acknowledged. Its strict strip a<d has actual dense core rows,
+but it expressly leaves exact mixed optimization open. It explicitly
+records the current six-edge pure-X period only as a LOWER witness at
+208.19. Consequently the new item is its matching all-mixed upper bound,
+closed affine toll region and uniform physical bounds, not the period,
+min-plus potential method, preparation lemma or dense rotation construction.
+The append credits both supplied research contributions and the source
+paper. No Lean/kernel, frozen acceptance or general Q6.1 resolution is claimed.
+
+Deliverables and local-only boundary
+
+- theory-v-209-append.txt is native GitHub-math manuscript syntax, ready to
+  append after the existing Continuation V anchor at the pinned base. It
+  preserves the antecedent numbering and ends with the identical anchor.
+  Section 209 is provisional until the root grants its writing slot and
+  checks that no intervening append has taken the number.
+- replay/ is portable: two unchanged author sources/proofs and one new
+  independent checker, with captured outputs, source pins and manifest.
+- The ordinary scoped candidate is suitable for the stated downstream
+  formalization candidate #1930; no formalization or issue mutation was
+  attempted in this phase.
+- No worktree, build tree, downloads, remote writes, CI monitor or producing
+  seat polling was created. All newly written artifacts are in this
+  research output directory. Reproducible extracted Theory read caches
+  are removed after review; fixed blob/section hashes remain in the pins.
+
+Continuation audit: two exact seam certificates and authorized publication
+
+The preceding local-only paragraph describes the completed initial review
+phase. The user subsequently authorized native Theory publication, PR/merge
+and registration on the EXISTING trureturing-requests #1930, conditional on
+Petz #1198's owner confirming first-dev acceptance and worktree retirement.
+The owner has now recorded both, the Petz path is absent, git worktree list
+shows only the shared checkout before our own creation, and remote dev was
+7ac41f4fff1641938cb5ad0b54f2d947e3a8d986. One sparse linked Theory tree
+was created from that exact base, with the canonical Theory git-common-dir.
+No main-repository writes or Lean work are authorized or performed.
+
+Both new author certificates are correct. The ten-column certificate at
+base a=-1/16 has 120 affine whole-path slacks in (t,r,b); all 960 vertex
+inequalities pass on the FULL t,r box and 471/1000<=b<=59/125. Every column
+is <=1/3 coordinatewise, the zero column is present, and every other third
+coordinate is strictly negative. These are affine properties on the box.
+The eleven-column fixed slice at (sqrt(2)/2,sqrt(2)/4,sqrt(2)/3), a=-1/8,
+has 44 true native min-plus dominator inequalities, all 132 coordinates
+verified with independent ordered field arithmetic and all nine two-edge
+Bob competitors per coordinate. The static dominator table agrees with
+the author's table. Both original supplied replays passed exactly.
+
+For each new certificate the columns are FIXED at the respective base a.
+Every actual a above that base decreases only the Y coupling entries.
+Thus the very same Bellman inequalities remain true on the entire
+unbounded a interval, including the negative endpoint and a=0. Neither
+above-angle dynamics nor a positive-excess formula is used at a<0.
+Tolls remain positive at the bases. The common max-of-minima potential,
+loop identity, same-horizon preparation elimination, singular-start bounds
+and unmatched-edge argument apply without alteration. The attaining
+X period is unchanged. Consequently both larger closed regions have
+V=V_X=1/9-t/6 and nV-5<=H_n<=nV+1/2 at every physical horizon and start.
+
+The new standalone seam_check.py imports no author checker or exploration
+module. Its certificate inputs are static column and path data. It checks
+960 affine path comparisons, 960 native box coordinate comparisons, 132
+fixed-slice coordinates, 28,431 whole period Bob paths, 936 original/core
+horizon bounds across all twelve start conventions, actual resets and
+incomplete periods, including a=-1/8,-1/16,0 and high toll. Four separate
+seam contact calculations preserve the distinct physical 0 and 1 outputs.
+No discovery iteration is committed. Full supplied author proofs remain
+byte-preserved; original helper/checker hashes remain in provenance.
+
+The seam box is now the principal Theorem 209.1. The broader affine-floor
+box is separately Theorem 209.2; the stronger fixed-angle endpoint is
+Theorem 209.3. All share the analytic physical proof. This is an extension
+of the already audited upper bound, not a new assertion about all-word
+finite quotients. No antecedent in pinned 203--208 supplies these new
+seam value formulas; 208.3 supplies seam DENSITY, not its optimized value.
+Its hypotheses are retained: at a=0 require irrational d=t-r and d<=b<1
+with 0<r<t<1. The fixed slice satisfies them. Actual positive-strip
+density still requires ALL of 208.4, including 0<e<1-t and irrational
+e/(1-t). At the fixed slice, that density argument applies only when
+3sqrt(2)/4-1<a<sqrt(2)/4 with its irrational ratio, although the VALUE
+formula covers every a>=-1/8. No density for negative excess is asserted.
+The previous correction to the broader floor remains valid.
+
+The extension author owns the new seam-box and fixed-slice columns and
+proofs; this continuation independently verifies and integrates them.
+The Theory column, physical-control, preparation, period and rotation
+antecedents retain their previous attribution. No new mathematical gap
+was found in either new certificate or in its common-proof transfer.

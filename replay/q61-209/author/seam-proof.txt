@@ -1,0 +1,37 @@
+Exact value on and across the actual mixed seam
+
+Use the original eleven Alice edges, the same complete three-state Bob
+graph, free terminals and all prescribed/free starting conventions of
+Theory V §208. Fix t=sqrt(2)/2, r=sqrt(2)/4, b=sqrt(2)/3. For EVERY real
+Y excess a=r_Y−b ≥ −1/8, the physical optimized rate is
+  V=1/9−sqrt(2)/12,
+and the horizon scores satisfy nV−5≤H_n≤nV+1/2 as in the six-column
+theorem of ../q61/proof.txt. In particular the physical a=0 seam, where
+the same graph has an irrational rotation, is solved exactly. This
+also covers every positive excess a in the original mixed strip for
+this angular and X-toll fixture. At represented K inputs the closed
+threshold decision over K is exact.
+
+Proof. At a=−1/8 take the eleven columns specified by their exact
+coefficients in verify_seam.py. For each column c and each original
+critical-return pair A_e, the replay computes all three two-edge
+minimum values of A_e c and verifies A_e c≤rho 1+c' for one of the
+eleven columns c', where rho=2/9−sqrt(2)/6. It prints the full index
+table. All comparisons use the exact sign of a+b sqrt(2) via rational
+squares in opposite-sign cases. Use the columns fixed at a=−1/8 for
+every larger a. Increasing a decreases a single matrix entry in each
+Y action and preserves every other entry. The min-plus inequalities
+therefore continue to hold. The zero column and three coordinate
+bounds are certified in the replay. Every nonzero column has its last
+coordinate negative, ensuring H(0)=0 for the maximum-of-minima
+potential H. The proof using H in ../q61/proof.txt applies with eleven
+columns. It bounds the full unmodified graph at each physical horizon,
+including charged preparations, loops, arbitrary first Bob root and
+unmatched terminal edges. Conversely the three-pair X period is
+verified directly against all three Bob endpoints and all predecessor
+choices by the physical min-plus update on the normalized eigenrow.
+The nonexpansiveness and bounded fragment arguments in the six-column
+theorem apply verbatim and establish the same lower bound. The a=0
+hypotheses of Theory §208.3 hold because d=sqrt(2)/4 is irrational and
+d≤b<1. Density in the strictly positive subinterval is as specified by
+the angle and irrationality requirements of §208.4.

@@ -1,0 +1,1164 @@
+{
+  "status": "PASS",
+  "arithmetic": "exact Fraction coefficients and ordered Q(sqrt(2)); no supplied checker imports",
+  "affine_path_slacks": 72,
+  "a_slope_classes": [
+    46,
+    25,
+    1
+  ],
+  "ancestor_nonzero_slack_floor": "1/360",
+  "closed_floor_facets": [
+    {
+      "t_r_b": [
+        "7/10",
+        "7/20",
+        "9/20"
+      ],
+      "a": "1/18",
+      "active_floors": [
+        1
+      ],
+      "zero_path_slacks": 19
+    },
+    {
+      "t_r_b": [
+        "7/10",
+        "7/20",
+        "1/2"
+      ],
+      "a": "1/30",
+      "active_floors": [
+        2
+      ],
+      "zero_path_slacks": 18
+    },
+    {
+      "t_r_b": [
+        "7/10",
+        "3/8",
+        "9/20"
+      ],
+      "a": "1/18",
+      "active_floors": [
+        1
+      ],
+      "zero_path_slacks": 19
+    },
+    {
+      "t_r_b": [
+        "7/10",
+        "3/8",
+        "1/2"
+      ],
+      "a": "1/30",
+      "active_floors": [
+        2
+      ],
+      "zero_path_slacks": 18
+    },
+    {
+      "t_r_b": [
+        "17/24",
+        "7/20",
+        "9/20"
+      ],
+      "a": "11/180",
+      "active_floors": [
+        1
+      ],
+      "zero_path_slacks": 19
+    },
+    {
+      "t_r_b": [
+        "17/24",
+        "7/20",
+        "1/2"
+      ],
+      "a": "1/24",
+      "active_floors": [
+        2
+      ],
+      "zero_path_slacks": 18
+    },
+    {
+      "t_r_b": [
+        "17/24",
+        "3/8",
+        "9/20"
+      ],
+      "a": "11/180",
+      "active_floors": [
+        1
+      ],
+      "zero_path_slacks": 19
+    },
+    {
+      "t_r_b": [
+        "17/24",
+        "3/8",
+        "1/2"
+      ],
+      "a": "1/24",
+      "active_floors": [
+        2
+      ],
+      "zero_path_slacks": 18
+    }
+  ],
+  "physical_eigenperiod_vertex_comparisons": 432,
+  "fixtures": 12,
+  "whole_six_edge_Bob_paths": 26244,
+  "original_core_horizons_per_fixture": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "all_start_horizon_bounds_checked": 864,
+  "Alice_prefixes_enumerated": 30000,
+  "dense_fixtures": [
+    {
+      "fixture": 10,
+      "at_toll_floor": false,
+      "ratio": [
+        "1/4",
+        "3/8"
+      ],
+      "entry_macros": 3,
+      "subsequent_macros": 96
+    },
+    {
+      "fixture": 11,
+      "at_toll_floor": true,
+      "ratio": [
+        "193/450",
+        "343/900"
+      ],
+      "entry_macros": 3,
+      "subsequent_macros": 96
+    }
+  ],
+  "literal_macro_endpoint_checks": 24,
+  "density_caveat": {
+    "t_r_b": [
+      "17/24",
+      "7/20",
+      "1/2"
+    ],
+    "a": "1/24",
+    "e_minus_q": "1/40"
+  },
+  "path_slack_certificate": [
+    {
+      "column": 0,
+      "edge": 0,
+      "source": 0,
+      "path": "00",
+      "coefficients": [
+        "2/9",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 0,
+      "edge": 0,
+      "source": 1,
+      "path": "00",
+      "coefficients": [
+        "2/9",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 0,
+      "edge": 0,
+      "source": 2,
+      "path": "00",
+      "coefficients": [
+        "2/9",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 0,
+      "edge": 1,
+      "source": 0,
+      "path": "00",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 0,
+      "edge": 1,
+      "source": 1,
+      "path": "00",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 0,
+      "edge": 1,
+      "source": 2,
+      "path": "10",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 0,
+      "edge": 2,
+      "source": 0,
+      "path": "00",
+      "coefficients": [
+        "2/9",
+        "-1/3",
+        "0",
+        "1/3",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 0,
+      "edge": 2,
+      "source": 1,
+      "path": "20",
+      "coefficients": [
+        "2/9",
+        "-1/3",
+        "0",
+        "1/3",
+        "1"
+      ],
+      "support": "f1"
+    },
+    {
+      "column": 0,
+      "edge": 2,
+      "source": 2,
+      "path": "00",
+      "coefficients": [
+        "2/9",
+        "-1/3",
+        "0",
+        "1/3",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 0,
+      "edge": 3,
+      "source": 0,
+      "path": "00",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 0,
+      "edge": 3,
+      "source": 1,
+      "path": "20",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 0,
+      "edge": 3,
+      "source": 2,
+      "path": "00",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 1,
+      "edge": 0,
+      "source": 0,
+      "path": "00",
+      "coefficients": [
+        "1/9",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 1,
+      "edge": 0,
+      "source": 1,
+      "path": "00",
+      "coefficients": [
+        "1/9",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 1,
+      "edge": 0,
+      "source": 2,
+      "path": "22",
+      "coefficients": [
+        "10/9",
+        "-1",
+        "1",
+        "0",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 1,
+      "edge": 1,
+      "source": 0,
+      "path": "00",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 1,
+      "edge": 1,
+      "source": 1,
+      "path": "11",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 1,
+      "edge": 1,
+      "source": 2,
+      "path": "11",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 1,
+      "edge": 2,
+      "source": 0,
+      "path": "00",
+      "coefficients": [
+        "1/9",
+        "-1/3",
+        "0",
+        "1/3",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 1,
+      "edge": 2,
+      "source": 1,
+      "path": "22",
+      "coefficients": [
+        "10/9",
+        "-4/3",
+        "1",
+        "1/3",
+        "1"
+      ],
+      "support": "f1"
+    },
+    {
+      "column": 1,
+      "edge": 2,
+      "source": 2,
+      "path": "22",
+      "coefficients": [
+        "10/9",
+        "-4/3",
+        "1",
+        "-2/3",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 1,
+      "edge": 3,
+      "source": 0,
+      "path": "22",
+      "coefficients": [
+        "1",
+        "-4/3",
+        "1",
+        "-2/3",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 1,
+      "edge": 3,
+      "source": 1,
+      "path": "22",
+      "coefficients": [
+        "0",
+        "2/3",
+        "1",
+        "1/3",
+        "1"
+      ],
+      "support": "f1"
+    },
+    {
+      "column": 1,
+      "edge": 3,
+      "source": 2,
+      "path": "22",
+      "coefficients": [
+        "0",
+        "2/3",
+        "0",
+        "-2/3",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 2,
+      "edge": 0,
+      "source": 0,
+      "path": "01",
+      "coefficients": [
+        "1/9",
+        "-1/3",
+        "0",
+        "1/3",
+        "1"
+      ],
+      "support": "f1"
+    },
+    {
+      "column": 2,
+      "edge": 0,
+      "source": 1,
+      "path": "11",
+      "coefficients": [
+        "10/9",
+        "-4/3",
+        "0",
+        "1/3",
+        "1"
+      ],
+      "support": "f1"
+    },
+    {
+      "column": 2,
+      "edge": 0,
+      "source": 2,
+      "path": "11",
+      "coefficients": [
+        "10/9",
+        "-4/3",
+        "1",
+        "1/3",
+        "1"
+      ],
+      "support": "f1"
+    },
+    {
+      "column": 2,
+      "edge": 1,
+      "source": 0,
+      "path": "11",
+      "coefficients": [
+        "7/9",
+        "-4/3",
+        "0",
+        "1/3",
+        "1"
+      ],
+      "support": "f1"
+    },
+    {
+      "column": 2,
+      "edge": 1,
+      "source": 1,
+      "path": "11",
+      "coefficients": [
+        "16/9",
+        "-4/3",
+        "0",
+        "1/3",
+        "1"
+      ],
+      "support": "f1"
+    },
+    {
+      "column": 2,
+      "edge": 1,
+      "source": 2,
+      "path": "11",
+      "coefficients": [
+        "16/9",
+        "-4/3",
+        "1",
+        "1/3",
+        "1"
+      ],
+      "support": "f1"
+    },
+    {
+      "column": 2,
+      "edge": 2,
+      "source": 0,
+      "path": "01",
+      "coefficients": [
+        "1/9",
+        "-2/3",
+        "0",
+        "2/3",
+        "1"
+      ],
+      "support": "f1"
+    },
+    {
+      "column": 2,
+      "edge": 2,
+      "source": 1,
+      "path": "11",
+      "coefficients": [
+        "10/9",
+        "-2/3",
+        "0",
+        "2/3",
+        "1"
+      ],
+      "support": "f1"
+    },
+    {
+      "column": 2,
+      "edge": 2,
+      "source": 2,
+      "path": "01",
+      "coefficients": [
+        "1/9",
+        "-2/3",
+        "0",
+        "2/3",
+        "1"
+      ],
+      "support": "f1"
+    },
+    {
+      "column": 2,
+      "edge": 3,
+      "source": 0,
+      "path": "01",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 2,
+      "edge": 3,
+      "source": 1,
+      "path": "22",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 2,
+      "edge": 3,
+      "source": 2,
+      "path": "22",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 3,
+      "edge": 0,
+      "source": 0,
+      "path": "00",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 3,
+      "edge": 0,
+      "source": 1,
+      "path": "00",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 3,
+      "edge": 0,
+      "source": 2,
+      "path": "22",
+      "coefficients": [
+        "2",
+        "-2",
+        "1",
+        "0",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 3,
+      "edge": 1,
+      "source": 0,
+      "path": "00",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 3,
+      "edge": 1,
+      "source": 1,
+      "path": "11",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 3,
+      "edge": 1,
+      "source": 2,
+      "path": "11",
+      "coefficients": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 3,
+      "edge": 2,
+      "source": 0,
+      "path": "00",
+      "coefficients": [
+        "1/9",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 3,
+      "edge": 2,
+      "source": 1,
+      "path": "22",
+      "coefficients": [
+        "10/9",
+        "-2",
+        "1",
+        "0",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 3,
+      "edge": 2,
+      "source": 2,
+      "path": "22",
+      "coefficients": [
+        "10/9",
+        "-2",
+        "1",
+        "0",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 3,
+      "edge": 3,
+      "source": 0,
+      "path": "22",
+      "coefficients": [
+        "5/3",
+        "-7/3",
+        "1",
+        "-2/3",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 3,
+      "edge": 3,
+      "source": 1,
+      "path": "22",
+      "coefficients": [
+        "8/3",
+        "-7/3",
+        "1",
+        "1/3",
+        "1"
+      ],
+      "support": "f1"
+    },
+    {
+      "column": 3,
+      "edge": 3,
+      "source": 2,
+      "path": "22",
+      "coefficients": [
+        "8/3",
+        "-7/3",
+        "1",
+        "-2/3",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 4,
+      "edge": 0,
+      "source": 0,
+      "path": "01",
+      "coefficients": [
+        "1",
+        "-2/3",
+        "0",
+        "-1/3",
+        "1"
+      ],
+      "support": "f1"
+    },
+    {
+      "column": 4,
+      "edge": 0,
+      "source": 1,
+      "path": "11",
+      "coefficients": [
+        "2",
+        "-5/3",
+        "0",
+        "-1/3",
+        "1"
+      ],
+      "support": "f1"
+    },
+    {
+      "column": 4,
+      "edge": 0,
+      "source": 2,
+      "path": "11",
+      "coefficients": [
+        "2",
+        "-5/3",
+        "1",
+        "-1/3",
+        "1"
+      ],
+      "support": "f1"
+    },
+    {
+      "column": 4,
+      "edge": 1,
+      "source": 0,
+      "path": "11",
+      "coefficients": [
+        "5/3",
+        "-5/3",
+        "0",
+        "-1/3",
+        "1"
+      ],
+      "support": "f1"
+    },
+    {
+      "column": 4,
+      "edge": 1,
+      "source": 1,
+      "path": "11",
+      "coefficients": [
+        "8/3",
+        "-5/3",
+        "0",
+        "-1/3",
+        "1"
+      ],
+      "support": "f1"
+    },
+    {
+      "column": 4,
+      "edge": 1,
+      "source": 2,
+      "path": "11",
+      "coefficients": [
+        "8/3",
+        "-5/3",
+        "1",
+        "-1/3",
+        "1"
+      ],
+      "support": "f1"
+    },
+    {
+      "column": 4,
+      "edge": 2,
+      "source": 0,
+      "path": "01",
+      "coefficients": [
+        "1",
+        "-1",
+        "0",
+        "0",
+        "1"
+      ],
+      "support": "f1"
+    },
+    {
+      "column": 4,
+      "edge": 2,
+      "source": 1,
+      "path": "11",
+      "coefficients": [
+        "2",
+        "-1",
+        "0",
+        "0",
+        "1"
+      ],
+      "support": "f1"
+    },
+    {
+      "column": 4,
+      "edge": 2,
+      "source": 2,
+      "path": "01",
+      "coefficients": [
+        "1",
+        "-1",
+        "0",
+        "0",
+        "1"
+      ],
+      "support": "f1"
+    },
+    {
+      "column": 4,
+      "edge": 3,
+      "source": 0,
+      "path": "01",
+      "coefficients": [
+        "2/3",
+        "-1",
+        "0",
+        "0",
+        "1"
+      ],
+      "support": "f2"
+    },
+    {
+      "column": 4,
+      "edge": 3,
+      "source": 1,
+      "path": "22",
+      "coefficients": [
+        "8/3",
+        "-1",
+        "0",
+        "-1",
+        "1"
+      ],
+      "support": "f1"
+    },
+    {
+      "column": 4,
+      "edge": 3,
+      "source": 2,
+      "path": "22",
+      "coefficients": [
+        "8/3",
+        "-1",
+        "0",
+        "-2",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 5,
+      "edge": 0,
+      "source": 0,
+      "path": "02",
+      "coefficients": [
+        "17/9",
+        "-3",
+        "1",
+        "0",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 5,
+      "edge": 0,
+      "source": 1,
+      "path": "02",
+      "coefficients": [
+        "17/9",
+        "-3",
+        "1",
+        "0",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 5,
+      "edge": 0,
+      "source": 2,
+      "path": "22",
+      "coefficients": [
+        "26/9",
+        "-3",
+        "1",
+        "0",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 5,
+      "edge": 1,
+      "source": 0,
+      "path": "02",
+      "coefficients": [
+        "16/9",
+        "-3",
+        "1",
+        "0",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 5,
+      "edge": 1,
+      "source": 1,
+      "path": "11",
+      "coefficients": [
+        "16/9",
+        "-2",
+        "0",
+        "0",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 5,
+      "edge": 1,
+      "source": 2,
+      "path": "11",
+      "coefficients": [
+        "16/9",
+        "-2",
+        "0",
+        "0",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 5,
+      "edge": 2,
+      "source": 0,
+      "path": "02",
+      "coefficients": [
+        "17/9",
+        "-10/3",
+        "1",
+        "1/3",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 5,
+      "edge": 2,
+      "source": 1,
+      "path": "22",
+      "coefficients": [
+        "26/9",
+        "-10/3",
+        "1",
+        "1/3",
+        "1"
+      ],
+      "support": "f1"
+    },
+    {
+      "column": 5,
+      "edge": 2,
+      "source": 2,
+      "path": "22",
+      "coefficients": [
+        "26/9",
+        "-10/3",
+        "1",
+        "-2/3",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 5,
+      "edge": 3,
+      "source": 0,
+      "path": "22",
+      "coefficients": [
+        "23/9",
+        "-10/3",
+        "1",
+        "-2/3",
+        "0"
+      ],
+      "support": "independent"
+    },
+    {
+      "column": 5,
+      "edge": 3,
+      "source": 1,
+      "path": "22",
+      "coefficients": [
+        "32/9",
+        "-10/3",
+        "1",
+        "1/3",
+        "1"
+      ],
+      "support": "f1"
+    },
+    {
+      "column": 5,
+      "edge": 3,
+      "source": 2,
+      "path": "22",
+      "coefficients": [
+        "32/9",
+        "-10/3",
+        "1",
+        "-2/3",
+        "0"
+      ],
+      "support": "independent"
+    }
+  ]
+}

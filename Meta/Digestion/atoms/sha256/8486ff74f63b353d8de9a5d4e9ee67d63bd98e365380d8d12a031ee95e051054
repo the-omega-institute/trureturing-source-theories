@@ -1,0 +1,46 @@
+**Theorem 209.2 (A broader angular box at the closed affine toll floor).**
+Write $t=\theta_X$, $r=r_X$, $b=\theta_Y$, $a=r_Y-\theta_Y$, and suppose
+
+$$
+\frac7{10}\le t\le\frac{17}{24},\qquad
+\frac7{20}\le r\le\frac38,\qquad
+\frac9{20}\le b\le\frac12,\qquad
+ a\ge f(t,b):=\max\left(\frac{2(t-b)}3-\frac19,\ t-\frac23\right).
+\tag{209.1}
+$$
+
+Keep all eleven original edges, their original costs and all nine Bob
+transitions. For every independently prescribed or free Alice/Bob start,
+with both terminals free, the original optimized physical value and the
+X-only critical value satisfy
+
+$$
+ V=V_X=\tau:=\frac19-\frac t6.
+\tag{209.2}
+$$
+
+In the X restriction only Alice's critical edges are restricted; Bob's
+whole graph, the loop and all original preparations remain available.
+For every integer physical horizon $n\ge0$, the optimized total scores
+$H_n$ in either original game, and in their preparation-free cores, obey
+
+$$
+ n\tau-5\le H_n\le n\tau+\frac12.
+\tag{209.3}
+$$
+
+The fixed six-edge physical period
+
+$$
+ P=X_-RX_+RX_-R
+\tag{209.4}
+$$
+
+attains the rate after $L$ from Alice $A$, or $RL$ from Alice $B$.
+There is no upper bound on $a$. The constant floor $a\ge11/180$ is a
+sufficient uniform specialization, improving the ancestor's $1/15$.
+All claims hold for real inputs in (209.1); for $K$ inputs, (209.2) is a
+finite-time exact output in $K$, and comparison with any closed threshold
+$z\in K$ is the terminating field comparison $1/9-t/6\ge z$, including
+equality. This theorem does not assert an exact finite-horizon quotient.
+

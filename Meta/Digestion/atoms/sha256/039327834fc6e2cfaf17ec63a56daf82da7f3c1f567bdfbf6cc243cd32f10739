@@ -1,0 +1,54 @@
+### 209.5. Attaining six-edge period against whole Bob walks
+
+Set $q=1-t$, $d=t-r$ and $C=(0,d,1)$. The box gives $d>q>0$,
+$3t-r-1<1$, and $3t\ge2$. The literal pair-boundary active coordinates
+under (209.4) are
+
+$$
+ d\longmapsto d-q\longmapsto 3t-r-1\longmapsto d,
+\tag{209.14}
+$$
+
+with parked coordinate one throughout; the gains are $q/3,-t/3,q/3$.
+For the first minus, $\min(d,1-r)=d\ge q$. The plus does not cap at one,
+since $3t-r-1<1$. At the last minus, $3t-r-1\ge1-r$ because $3t\ge2$,
+so the coupling minimum returns $d$. All comparisons retain ties.
+At the six individual physical edges an attaining predecessor triple
+is, in order,
+$(0,1,0),(0,1,0),(0,1,0),(0,1,0),(0,2,0),(0,1,0)$.
+All their competing predecessor differences are affine and nonnegative
+at the eight vertices, giving 432 exact comparisons. Thus the SIX
+physical matrices, with every Bob competitor retained, satisfy
+
+$$
+ T_P(C)=C+6\tau\mathbf1.
+\tag{209.15}
+$$
+
+If $B_P(i,j)$ is the minimum cost of a whole six-edge Bob response from
+$i$ to $j$, (209.15) implies
+
+$$
+ B_P(i,j)\ge6\tau+C_j-C_i\quad\text{for every }i,j.
+\tag{209.16}
+$$
+
+These inequalities telescope along entire responding walks through
+repeated periods, with their actual intermediate Bob vertices. There is
+no period-boundary restart. Monotonicity and additive equivariance also
+iterate (209.15) directly.
+
+For every Bob start, the legal prefix $L$ from $A$, or $RL$ from $B$,
+produces exactly $-\mathbf1$. Since $0\le C_i\le1$, this is at least
+$C-2\mathbf1$. After $k$ periods its row is at least
+$C+(6k\tau-2)\mathbf1$. An incomplete period has at most three $X$
+edges, each with every entry at least $-1$ on this box, and nonnegative
+$R$ edges. Its score is therefore at least $6k\tau-5$. At actual horizon
+$n=m+6k+j$, where $m=1$ or $2$ and $0\le j\le5$, this is at least
+$n\tau-5$ because $\tau\le0$. The horizons before the prefix have
+score zero for the empty word or the initial $R$, and satisfy the same
+bound. This proves the lower half of (209.3) for every start. The period
+uses only X critical edges, so both $V$ and $V_X$ equal $\tau$.
+The upper bound applies to the same infinite word's finite prefixes,
+proving its attained rate at every physical horizon.
+

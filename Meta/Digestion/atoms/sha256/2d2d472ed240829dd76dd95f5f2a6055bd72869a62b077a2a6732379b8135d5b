@@ -1,0 +1,115 @@
+### 209.6. Actual seam density and the precise positive-strip overlap
+
+At $a=0$ in Theorem 209.1, $0<r<t<1$ and $d=t-r<b<1$.
+When $d$ is irrational, the ORIGINAL hypotheses of Theorem 208.3 hold.
+Its actual four-edge critical macros from zero give dense diagonal rows
+$(0,x,x)$, $0\le x\le1$. Theorem 209.3's seam has
+$d=\sqrt2/4$, so it meets this irrationality condition. The optimized
+rate is (209.2); the seam rotation's rate $-(r+b)/12$ is a lower witness,
+not an alternative optimization formula. No density for $a<0$ is asserted.
+
+For either seam theorem the VALUE formula covers every $0<a<d$.
+Actual positive-strip density still requires ALL of (208.11):
+$0<a<d$, $e=d-a\in(0,1-t)$, $0<b<1$, $b\ge e$, and irrational
+$e/(1-t)$, together with $0<r<t<1$. The new optimized-value certificates
+do not remove these hypotheses. At the fixed slice this restricts the
+positive-strip density claim to
+$3\sqrt2/4-1<a<\sqrt2/4$ with the stated irrational ratio.
+The separate density theorem at $a=0$ uses its own rotation, not a
+limit argument from this positive subinterval.
+
+The following is the precise overlap of the broader theorem with Theorem 208.4. In addition to
+(209.1), require
+
+$$
+ a\ge f(t,b),\qquad 2t-r-1<a<d=t-r,\qquad
+ \frac{d-a}{1-t}\notin\mathbb Q.
+\tag{209.17}
+$$
+
+The toll floor is included when it satisfies $a>2t-r-1$. Put $e=d-a$.
+Then $0<e<q=1-t$, and $b\ge9/20>3/10\ge q>e$.
+These are precisely the angular and positive-excess hypotheses of
+Theorem 208.4. The actual rows reached from zero by its literal
+four/six-edge critical macros have closure containing
+
+$$
+ (0,z,z-a),\qquad t\le z\le1.
+\tag{209.18}
+$$
+
+For completeness, $Y_+R$ from zero gives phase $(0,a,0)$.
+On $(0,z,z-a)$ the short macro $X_+RY_+R$ maps $z\mapsto z+e$
+with gain $-(t+b)/3$ for $a\le z\le1-e$. The long macro
+$X_-RX_+RY_+R$ maps $z\mapsto z+e-q$ with gain $(q-t-b)/3$
+for $1-e\le z\le1$. At their common contact both words are physical,
+with distinct outputs $z'=1$ and $z'=t$. After
+$\lceil(t-a)/e\rceil$ short entry macros, choosing the short word below
+$1-e$ and the long word otherwise implements irrational rotation by
+$e/q$ in coordinate $(z-t)/q$. This supplies actual density from the
+specified zero row, not density of virtual chart states.
+
+The dense overlap has nonempty interior in the four real parameters,
+with the irrational-ratio points dense in its open part. For every box
+triple $(t,r,b)$, one has $f(t,b)\le11/180<d$ and $2t-r-1<d$,
+so there are such $a$ arbitrarily close to $d$ from below. For irrational
+$t$, $b>d$ throughout this box, and Proposition 208.6's reachability
+transition at $a=d$ occurs while (209.2) stays constant on
+$[f(t,b),\infty)$.
+
+The ancestor's stronger constant floor $a\ge1/15$ automatically gave
+$e\le q$ by its box estimate, and irrationality excluded equality.
+The enlarged floor does not do that. For example
+
+$$
+ t=17/24,\quad r=7/20,\quad b=1/2,\quad a=f(t,b)=1/24
+ \quad\Longrightarrow\quad e-q=1/40>0.
+\tag{209.19}
+$$
+
+The value theorem includes this point, but Theorem 208.4 cannot certify
+its density. Thus neither a positive excess alone nor membership in the
+new value region is asserted to imply dense rows.
+
+Density and exact value do coexist ON the closed toll floor. One exact
+field fixture is
+
+$$
+ t=\sqrt2/2,\quad r=37/100,\quad b=23/50,\quad
+ a=f_1(t,b)=\sqrt2/3-94/225>f_2(t,b).
+\tag{209.20}
+$$
+
+All three box parameters are interior. Here
+
+$$
+ e=\sqrt2/6+43/900,\qquad
+ 0<e<q,\qquad
+ \frac e q=\frac{193}{450}+\frac{343}{900}\sqrt2\notin\mathbb Q.
+\tag{209.21}
+$$
+
+The exact inequalities follow by rational comparisons and squaring only
+known positive quantities. The replay checks the actual entry word and
+96 subsequent physical macros at this equality fixture. Irrational
+rotation supplies the unbounded density claim; finite macro checks
+supplement the displayed identities.
+
+The published strict fixture (208.19),
+$t=\sqrt2/2$, $r=\sqrt2/4$, $b=\sqrt2/3$, $a=1/8$, is also included.
+Its previously supplied lower period is now optimal over ALL mixed
+words, and
+
+$$
+ V=\frac19-\frac{\sqrt2}{12},\qquad
+ \lambda=\frac{10-81\sqrt2}{1836},\qquad
+ V-\lambda=\frac{97-36\sqrt2}{918}>0.
+\tag{209.22}
+$$
+
+Here $\lambda$ is §208.4's rotation itinerary rate; $97^2>2\cdot36^2$
+proves the strict sign. The new equality fixture uses a rational Y
+angle, which is allowed by Theorem 208.4; the relevant irrationality is
+$e/q$, not independent irrationality of both angles. No preparation
+closure claim requiring two irrational angles is inferred from it.
+

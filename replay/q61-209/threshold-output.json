@@ -1,0 +1,7 @@
+{
+  "threshold_independent_slacks": 46,
+  "covered_by_threshold_1": 25,
+  "covered_by_threshold_2": 1,
+  "uniform_threshold": "11/180",
+  "status": "PASS"
+}
