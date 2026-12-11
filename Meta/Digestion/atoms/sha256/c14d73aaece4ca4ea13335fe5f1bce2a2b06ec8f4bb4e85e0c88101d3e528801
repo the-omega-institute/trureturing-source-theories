@@ -1,0 +1,34 @@
+### 213.1. Literal matrices and a nonempty open chamber
+
+Keep eleven duration-one Alice edges: four critical letters $X_+,X_-,Y_+,Y_-:A\to B$, forced $R:B\to A$, loop $L:A\to A$, and the five preparations of §208.1. Bob has all nine ordered transitions on $0,1,2$. For local indices $(0,\mathrm{active},\mathrm{parked})$, angle $\theta$, toll $u$, and $a=\theta$ or $\theta-1$, the exact critical matrix is
+
+$$
+M(a)_{ij}=C(a)_{ij}+(-a,2a,-a)_j/3,\qquad
+C(a)=\begin{pmatrix}0&\min(1,1-a)&1\\-\max(0,-a)&0&1\\0&-u&0\end{pmatrix}.
+\tag{213.1}
+$$
+
+Use $(\theta,u)=(t,r)$ for X and $(b,v)$ for Y, exchanging indices $1,2$ in BOTH rows and columns of each Y matrix, including shifts. Keep
+
+$$
+R=\begin{pmatrix}0&1&1\\0&0&1\\0&1&0\end{pmatrix},\qquad L_{ij}=-1.
+\tag{213.2}
+$$
+
+Each of four preparations replaces $-u$ in C by $1$ and subtracts $10$ from every entry; the fifth is $U_I=R-10:A\to B$. None of their 45 costs is changed or removed. Original/core Alice adjacencies are $\left(\begin{smallmatrix}1&9\\1&0\end{smallmatrix}\right)$ and $\left(\begin{smallmatrix}1&4\\1&0\end{smallmatrix}\right)$, whose squares are positive; Bob's adjacency is already positive. For a whole word w, define $T_e(S)_j=\min_i(S_i+M_e(i,j))$ and $F(w;S)=\min_jT_w(S)_j$. Free Bob start is zero; a prescribed start has one zero and two infinities. Normalization subtracts a common scalar only.
+
+Write $d=t-r$, $e=b-v$, $c=3b-2$, $h=1-d-e$, $W=c+h$. The chamber consists of
+
+$$
+\begin{aligned}
+&0<r<t<1,\quad 0<v<d<b<1,\quad c>0,\quad h>0,\\
+&\ell>\max(0,1-b,1-2t+r,2-2b-d),\\
+&\ell+h<\min(2-2b-v,3-3b-d),\quad \ell+W<1-d,\\
+&d-v<1-b,\quad 1-b+d+t<1,\quad b+v<1-b+d+t,\\
+&t<2b-1,\quad c<2t,\quad \ell<2b-1<\ell+W.
+\end{aligned}
+\tag{213.3}
+$$
+
+These strict comparisons define an open set in $(t,r,b,v,\ell)$; the fixture below proves it nonempty. Irrationality assumptions used later are additional arithmetic conditions, not an assertion that irrationality itself is open.
+

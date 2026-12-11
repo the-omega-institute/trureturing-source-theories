@@ -1,0 +1,118 @@
+{
+  "publication": "\u00a7213 two-below-angle native returns",
+  "theory_base": "origin/dev",
+  "theory_pin": "0cd8590f32d08535a146314c7bc7ae3e8baa0569",
+  "arxiv": {
+    "version": "2603.21449v1",
+    "pdf_sha256": "070d7a95af3e44e2a656d160b02c4a0696bdedd1cea1e71f3552bcf2d3c736b1",
+    "text_sha256": "4f728c9f8db5cedeb38265e7cddcc1115b3dd15411ccbf6b28686a5a711475ec"
+  },
+  "accepted_section_212": {
+    "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_V.md",
+    "sha256_at_pin": "ddcbb5b1ffe8359077154b39d4f64ba9aae93776f9d233a221d03e46cfbc41d4"
+  },
+  "attribution": {
+    "original_game_and_questions": "Tom Meyerovitch and Aidan Young",
+    "supplied_research_author": "two-below-angle chamber, entry, returns, arithmetic separation and itinerary rates",
+    "independent_audit": "raw native matrices, endpoint/Lipschitz certificate, normalization ledger, clock obstruction and separate periodic-product check"
+  },
+  "correction": "gP-gM=(1-b+t)/3=1/4-sqrt(2)/45>0; author/proof.txt is preserved unchanged",
+  "scope": "Ordinary proof candidate; no Lean/kernel formalization, no unrestricted Q6.1/Q6.2 result, no claim that itinerary rho or periodic rP equals V",
+  "replay": {
+    "command": "python3 -B replay/q61-two-below-native/independent/replay.py --output replay/q61-two-below-native/independent/result.json",
+    "method": "standard-library exact Q(sqrt(2)) arithmetic; all 11 matrices, all 9 endpoint candidates, closed endpoints, entry, suffix, starts, exact clock",
+    "result": "PASS"
+  },
+  "publication_base": "13857e597e13eaadf5d138cf8776e4f03620b7b2",
+  "author_snapshot_sha256": "15400d168b12c753bb53cb26852eeca323411a46d4b6b726483bd3dd12ba5ae7",
+  "artifacts": {
+    "author/artifact-hashes.json": {
+      "sha256": "cec45f0417a22ed7213f3c2b1e78cda17339fe852c29a893482423168dc77782",
+      "bytes": 916
+    },
+    "author/exact_native.py": {
+      "sha256": "2619bf26872f67b5fac4d06217b4b9e831e7303d1e33dd55cd10dff2629a5161",
+      "bytes": 2714
+    },
+    "author/oracle-answer.txt": {
+      "sha256": "fbce4b049b8b2391c3377779f2d9a700cddfb928cb24739b98bdf5515d6f2dac",
+      "bytes": 13383
+    },
+    "author/oracle-receipt.json": {
+      "sha256": "f5c1666fc47c013ee17d3925a32b25f71a58a954ae49fff6a0fd74725effe719",
+      "bytes": 336
+    },
+    "author/proof.txt": {
+      "sha256": "15400d168b12c753bb53cb26852eeca323411a46d4b6b726483bd3dd12ba5ae7",
+      "bytes": 22647
+    },
+    "author/replay-output.txt": {
+      "sha256": "75705078f784c5335cb5b46a47dcc11aec8e0dc923f52fd617e3e17890453ebe",
+      "bytes": 532
+    },
+    "author/replay-result.json": {
+      "sha256": "48768242915ad0576b98eae5e0813810fe6a8541cf81f03e2697a202dfd391c9",
+      "bytes": 4210
+    },
+    "author/replay.py": {
+      "sha256": "1e496807c7c51e62a57728565c198a7432b026d7ca876d612d208008bc33808d",
+      "bytes": 8231
+    },
+    "author/source-check.json": {
+      "sha256": "15e2a42ab7f69e326b11d3089ed366475c0f6152d75edc45ca8f3aeed2d4f5f8",
+      "bytes": 3375
+    },
+    "author/transition-certificate.json": {
+      "sha256": "b850b75c820dd161d7af730b8c8584991ea6f995a7bae1fcba944ccce187c133",
+      "bytes": 122125
+    },
+    "author/transition-output.txt": {
+      "sha256": "0bec7ba57ce7113cde0b785dfeb14486f1c6ca4df34597f26145a7a30ad018de",
+      "bytes": 159
+    },
+    "author/transition_certificate.py": {
+      "sha256": "ed68a047b820165133971b9bf1147c23a5e4532d42520ff5fdd405bf61cd1dbe",
+      "bytes": 2811
+    },
+    "correction.txt": {
+      "sha256": "1ff9e317f392742de5399bc64d317677234beb23ab241f644e448d0399080576",
+      "bytes": 343
+    },
+    "independent/audit.txt": {
+      "sha256": "343962bd3da4d228b0d2235242b35e0f129de279510a477a3f604ede4954f018",
+      "bytes": 10082
+    },
+    "independent/input-oracle-answer.txt": {
+      "sha256": "fbce4b049b8b2391c3377779f2d9a700cddfb928cb24739b98bdf5515d6f2dac",
+      "bytes": 13383
+    },
+    "independent/input-proof.txt": {
+      "sha256": "15400d168b12c753bb53cb26852eeca323411a46d4b6b726483bd3dd12ba5ae7",
+      "bytes": 22647
+    },
+    "independent/provenance.json": {
+      "sha256": "f6e5b84547eec9d800497b812e730e6cb0618ebc6d6d98a3abe0d1c6e865d538",
+      "bytes": 3397
+    },
+    "independent/replay-output.txt": {
+      "sha256": "d23471f896b2da56634071840d6802cb7a9b22b804bd41bd76131fd7fabab0a2",
+      "bytes": 682
+    },
+    "independent/replay.py": {
+      "sha256": "0972581cf68f7a7b32db0c834237d98c595c76cc606ada5b2b4d050f138684e5",
+      "bytes": 17271
+    },
+    "independent/result.json": {
+      "sha256": "e5a3ec890680039df2391601301645f1291b9da774878eeef3d8283ea7ee8f7f",
+      "bytes": 138486
+    }
+  },
+  "validation": {
+    "native_ingest_added": 7,
+    "coarse_fallbacks": 0,
+    "idempotent_second_ingest": true,
+    "old_context_histories_preserved": 42,
+    "old_source_metadata_claim_bytes_preserved": true,
+    "manuscript_lines": 1864
+  }
+}

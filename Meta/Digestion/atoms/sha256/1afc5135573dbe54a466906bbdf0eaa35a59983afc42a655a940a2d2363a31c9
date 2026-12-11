@@ -1,0 +1,30 @@
+**Theorem 213.3 (Deterministic additive state lower bounds with the exact clock).** At (213.8), for each $k\ge1$ there are $k+1$ actual prefixes $u_0,\ldots,u_k$ of the SAME physical duration $n_k=12+10k$, all from A to A, distinguished by the common two-edge suffix S. Any deterministic additive word scorer preserving every legal word score, with arbitrary real weights and even arbitrary dependence on elapsed physical time, requires $N(n_k)\ge k+1$ control states. For uniform absolute word error $\varepsilon$, write $\delta_k=\min_{i<j}|z_i-z_j|$. Then
+
+$$
+\begin{aligned}
+N(n_k)&\ge\left\lceil\frac{k+1}{1+\lfloor4\varepsilon/\delta_k\rfloor}\right\rceil,\\
+\varepsilon<\frac1{504000k}&\quad\Longrightarrow\quad N(n_k)\ge k+1.
+\end{aligned}
+\tag{213.11}
+$$
+
+A uniform bound N for all times also obeys $N\ge\lceil W/(4\varepsilon)\rceil$ for $\varepsilon>0$. The scorer's unbounded additive score is an accumulator, not an additional register that its transition function may inspect.
+
+Proof. Take E, the first j rotation macros, then $I^{5(k-j)}$. Equation (213.5) preserves phase $z_j$ and retains the nonzero idle gain. Duration is exactly $12+10j+2\cdot5(k-j)=12+10k$. By (213.6),
+
+$$
+F(u_jS;0)-F(u_j;0)=f(z_j).
+\tag{213.12}
+$$
+
+Same-state predicted residuals agree: accumulated weights cancel, including state/time terminal outputs. Both prefixes have time $n_k$ and both extensions time $n_k+2$. Exact scores therefore separate all phases; uniform word error gives within-state residual diameter at most $4\varepsilon$. The empty suffix fixes additive offsets.
+
+For $j>i$, put $m=j-i$ and $n=\lfloor\eta+j\alpha\rfloor-\lfloor\eta+i\alpha\rfloor$, so $0\le n\le m$. Then
+
+$$
+z_j-z_i=mc-nW=\frac{-150m+3n+(180m-80n)s}{300}.
+\tag{213.13}
+$$
+
+The numerator is a nonzero algebraic integer. The difference's absolute norm is at least $1/90000$; its absolute conjugate is at most $(150+180s)m/300<7m/5$. Hence $|z_j-z_i|>1/(126000m)\ge1/(126000k)$, giving (213.11). Sorting each state's phases gives its packing bound. For uniform N, take the closed convex hull of each state class at each k; lengths are at most $4\varepsilon$. Sort the at most N intervals and extract convergent endpoint lists in the compact chart interval. Nested phase lists are dense, so the limiting intervals cover $[\ell,\ell+W]$ and $W\le4N\varepsilon$. This permits assignments changing with k. The independent replay checks 129 actual padded prefixes at time 1292 and their exact minimum separation $155/4-137s/5$, supplementing the all-k proof. $\square$
+

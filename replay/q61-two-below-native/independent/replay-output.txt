@@ -1,0 +1,9 @@
+PASS: 11 native matrices / 99 finite entries; all 9 endpoints in each product
+PASS: I,P,M and common suffix: 8 exact closed endpoint checks; no splitting
+PASS: both contact outputs, physical normalization ledger, zero entry at time 12
+PASS: 129 actual padded words at time 1292, 129 distinct common-suffix residuals
+PASS: exact norm separation, 1/(504000*k) implication; 12 start reset checks
+PASS: separate entered periodic eigenrow; rate 0 + (-13/450)*sqrt(2) > rho -45581/767460 + (-4504/2877975)*sqrt(2)
+minimum phase gap: 155/4 + (-137/5)*sqrt(2)
+maximum circular gap: 981/100 + (-104/15)*sqrt(2)
+replay SHA256: 0972581cf68f7a7b32db0c834237d98c595c76cc606ada5b2b4d050f138684e5

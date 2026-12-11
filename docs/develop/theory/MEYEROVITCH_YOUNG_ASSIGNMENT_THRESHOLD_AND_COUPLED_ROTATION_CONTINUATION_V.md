@@ -1682,3 +1682,183 @@ This publication contributes a separate mathematical audit after reading those i
 The new conclusion supplies BOTH exact finite-time output and K membership on the precise §211 physical family, including its remaining arbitrary simultaneous tie. It does not supply an algorithm or membership theorem for arbitrary primitive graph pairs in the paper's Q6.1. Q6.2 and a finite deterministic evaluator of every original word score remain outside the claim. In particular the dense unpruned rows and every-word residual obstructions of §§208 and 211.4 are compatible with this optimizer: deletion changes lengths and individual words. Native ingestion leaves these ordinary proof candidates outstanding; no Lean/kernel proof or frozen acceptance is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 213. Two below-angle native returns and a fixed-clock state obstruction
+
+This append follows §212 at immutable Theory pin `0cd8590f32d08535a146314c7bc7ae3e8baa0569`. It refutes the proposed extension of Lemma 208.1 from one below-angle orientation to two, while retaining the original physical family. It does not change §212's useful-plus optimizer. Meyerovitch and Young retain authorship of the game and [Questions 6.1–6.2 in arXiv:2603.21449v1](https://arxiv.org/html/2603.21449v1#S6). Their §4 displayed formula maximizes over Alice's whole walk before minimizing over Bob's whole responding walk. This section preserves that offline order and distinguishes word scores, itinerary rates and the optimized game value.
+
+### 213.1. Literal matrices and a nonempty open chamber
+
+Keep eleven duration-one Alice edges: four critical letters $X_+,X_-,Y_+,Y_-:A\to B$, forced $R:B\to A$, loop $L:A\to A$, and the five preparations of §208.1. Bob has all nine ordered transitions on $0,1,2$. For local indices $(0,\mathrm{active},\mathrm{parked})$, angle $\theta$, toll $u$, and $a=\theta$ or $\theta-1$, the exact critical matrix is
+
+$$
+M(a)_{ij}=C(a)_{ij}+(-a,2a,-a)_j/3,\qquad
+C(a)=\begin{pmatrix}0&\min(1,1-a)&1\\-\max(0,-a)&0&1\\0&-u&0\end{pmatrix}.
+\tag{213.1}
+$$
+
+Use $(\theta,u)=(t,r)$ for X and $(b,v)$ for Y, exchanging indices $1,2$ in BOTH rows and columns of each Y matrix, including shifts. Keep
+
+$$
+R=\begin{pmatrix}0&1&1\\0&0&1\\0&1&0\end{pmatrix},\qquad L_{ij}=-1.
+\tag{213.2}
+$$
+
+Each of four preparations replaces $-u$ in C by $1$ and subtracts $10$ from every entry; the fifth is $U_I=R-10:A\to B$. None of their 45 costs is changed or removed. Original/core Alice adjacencies are $\left(\begin{smallmatrix}1&9\\1&0\end{smallmatrix}\right)$ and $\left(\begin{smallmatrix}1&4\\1&0\end{smallmatrix}\right)$, whose squares are positive; Bob's adjacency is already positive. For a whole word w, define $T_e(S)_j=\min_i(S_i+M_e(i,j))$ and $F(w;S)=\min_jT_w(S)_j$. Free Bob start is zero; a prescribed start has one zero and two infinities. Normalization subtracts a common scalar only.
+
+Write $d=t-r$, $e=b-v$, $c=3b-2$, $h=1-d-e$, $W=c+h$. The chamber consists of
+
+$$
+\begin{aligned}
+&0<r<t<1,\quad 0<v<d<b<1,\quad c>0,\quad h>0,\\
+&\ell>\max(0,1-b,1-2t+r,2-2b-d),\\
+&\ell+h<\min(2-2b-v,3-3b-d),\quad \ell+W<1-d,\\
+&d-v<1-b,\quad 1-b+d+t<1,\quad b+v<1-b+d+t,\\
+&t<2b-1,\quad c<2t,\quad \ell<2b-1<\ell+W.
+\end{aligned}
+\tag{213.3}
+$$
+
+These strict comparisons define an open set in $(t,r,b,v,\ell)$; the fixture below proves it nonempty. Irrationality assumptions used later are additional arithmetic conditions, not an assertion that irrationality itself is open.
+
+### 213.2. Physical products, endpoint contacts and actual entry
+
+**Lemma 213.1 (Native return identities on closed intervals).** Under (213.3), put $\mathcal L(z)=(0,z+d,z)$ and let $[a]=aR$ denote an actual TWO-edge pair. Define
+
+$$
+I=[X_+],\quad P=[Y_-][Y_+][X_+][Y_-][X_+],\quad
+M=[Y_+][Y_-][X_+][X_+][X_+].
+\tag{213.4}
+$$
+
+Then $|I|=2$, $|P|=|M|=10$, and, with $g_I=-t/3$, $g_P=(2-3b-2t)/3$, $g_M=(1-2b-3t)/3$,
+
+$$
+\begin{aligned}
+T_I\mathcal L(z)&=g_I\mathbf1+\mathcal L(z),&&\ell\le z\le\ell+W,\\
+T_P\mathcal L(z)&=g_P\mathbf1+\mathcal L(z+c),&&\ell\le z\le\ell+h,\\
+T_M\mathcal L(z)&=g_M\mathbf1+\mathcal L(z-h),&&\ell+h\le z\le\ell+W.
+\end{aligned}
+\tag{213.5}
+$$
+
+At $z=\ell+h$, P and M have distinct physical output phases $\mathcal L(\ell+W)$ and $\mathcal L(\ell)$. Actual entry $E=IP$ from zero has $|E|=12$, normalized output $\mathcal L(z_0)$ with $z_0=2b-1$, and $F(E;0)=-t-1/3$. The same legal suffix $S=[X_-]$ on the entire closed chart interval satisfies
+
+$$
+T_S\mathcal L(z)=(f(z),f(z),z+(1-t)/3),\quad
+f(z)=z+d-1+(1-t)/3.
+\tag{213.6}
+$$
+
+Proof. In local coordinates, the critical raw rows directly from (213.1) are $-\theta/3+(0,\min(x+\theta,1,y+\theta-u),y)$ for plus, and $q/3+(\min(0,x-q),\min(x,y-u)-q,y)$ for minus, where $q=1-\theta$. Taking the true minimum and applying R gives (208.3). For a Y letter its active coordinate is the SECOND global coordinate, its parked coordinate the FIRST. Thus the global Y decrease in the following ledger is compatible with local parked monotonicity.
+
+The successive normalized global $(X,Y)$ pairs for P are
+
+$$
+(z+d,z)\to(z+d,z+b-1)\to(z+d,z+2b-1)\to(1,z+2b-1)
+\to(1,z+c)\to(z+c+d,z+c).
+\tag{213.7}
+$$
+
+The first minus has old-active minimum since $d>v$ and $z>1-b$. The next plus's advance is below its coupling alternative since $d>v,b<1$, and below one since $z<2-2b-v$. Both alternatives at the first X-plus exceed one by the two lower bounds on $\ell$. The second Y-minus has $z+2b-1<1-v$ and positive output $z+c$. Last X-plus takes $z+c+d<1$ by $z<3-3b-d$. All rows are square. Critical gains are $(1-b)/3,-b/3,-t/3,(1-b)/3,-t/3$; every R fixes the square row with zero gain.
+
+For M the first three pairs give $(z+d,z)\to(z+d,1)\to(z+d,z-h)\to(z-h+d,z-h)$; the last two X pairs fix the result. The initial Y-plus has BOTH advance $z+b>1$ and coupling $z+1-h>1$, the latter by $z\ge\ell+h>h$. Y-minus takes $z+d-v<1$ with positive output $z-h\ge\ell$. X-plus takes $z-h+d<1$, below its other alternative by $t+h>0$. Critical gains are $-b/3,(1-b)/3,-t/3,-t/3,-t/3$. Every minus in these two ledgers has zero normalization correction. I is its coupling cap $z+d<1$.
+
+The entry's six pair outputs are $(d,0)$, $(d+1-b,0)$, $(d+1-b,b)$, $(d+1-b+t,b)$, $(d+1-b+t,2b-1)$, $(d+2b-1,2b-1)$. The last line of (213.3) and its entry inequalities select these minima; the first Y-minus gain is $-2(1-b)/3$. Summing all gains gives $-t-1/3$. For S, $u_0=\min(z+d,z-r)=z-r$ and $\beta=1-d-z>0$, proving (213.6), including its full raw third column. All strict chamber comparisons hold at the indicated closed endpoints. $\square$
+
+At the fixture, an especially short independent certificate replaces interval splitting. For any exact full product Q, column j on $\mathcal L(z)$ is $\min(A_j,z+B_j)$, where $A_j=Q_{0j}$ and $B_j=\min(d+Q_{1j},Q_{2j})$. It is nondecreasing and 1-Lipschitz. Equality at both interval endpoints with a proposed affine function of slope zero or one forces equality throughout. The [independent replay](../../../replay/q61-two-below-native/independent/replay.py) reconstructs all matrices from (213.1), multiplies all nine endpoint pairs, and performs eight exact endpoint tests for I,P,M,S, retaining both contact outputs. Its [native ledger and products](../../../replay/q61-two-below-native/independent/result.json) record every column competitor at every physical edge and the entry. The [independent audit](../../../replay/q61-two-below-native/independent/audit.txt) resolves precisely the local/global normalization question in the supplied [Pro verdict](../../../replay/q61-two-below-native/author/oracle-answer.txt).
+
+### 213.3. Exact fixture and infinite preparation-free reachability
+
+**Theorem 213.2 (Two individually finite orientations have infinite joint closure).** Set $s=\sqrt2$ in its positive embedding and
+
+$$
+t=\frac14+\frac{2s}{15},\quad r=\frac15,\quad
+b=\frac12+\frac{s}{5},\quad v=\frac1{25},\quad\ell=\frac13.
+\tag{213.8}
+$$
+
+These satisfy every strict chamber comparison. Here $c=-1/2+3s/5$, $h=49/100-s/3$, $W=-1/100+4s/15$, $z_0=2s/5$, and
+
+$$
+\alpha=\frac cW=\frac{28350-11460s}{12791}\notin\mathbb Q.
+\tag{213.9}
+$$
+
+From actual zero, the preparation-free core has infinitely many normalized reachable rows, whose closure contains every $\mathcal L(z)$ for $\ell\le z\le\ell+W$, although each orientation separately has finite closure from every finite square seed list by Lemma 208.1.
+
+Proof. Exact rational/squared-integer comparisons verify (213.3); all positive slacks are saved in the independent certificate. Both t and b are irrational below-angle inputs, and the nonzero s coefficient in (213.9) proves irrationality. From the actual entry choose P below $\ell+h$ and M at or above it. Each step uses ten physical edges, and
+
+$$
+z_j=\ell+W\{\eta+j\alpha\},\qquad \eta=(z_0-\ell)/W\in(0,1).
+\tag{213.10}
+$$
+
+Irrational rotation is distinct and dense. The circle is only a coordinate device; it does not identify native endpoint rows. This refutes the proposed unrestricted two-axis extension of single-axis finite closure. M decreases both global coordinates by $h>0$, so §212's nondecreasing-parked proof does not extend to this family. No existing mixed-quadrant theorem is contradicted. $\square$
+
+### 213.4. Same-clock residuals and quantitative approximation
+
+**Theorem 213.3 (Deterministic additive state lower bounds with the exact clock).** At (213.8), for each $k\ge1$ there are $k+1$ actual prefixes $u_0,\ldots,u_k$ of the SAME physical duration $n_k=12+10k$, all from A to A, distinguished by the common two-edge suffix S. Any deterministic additive word scorer preserving every legal word score, with arbitrary real weights and even arbitrary dependence on elapsed physical time, requires $N(n_k)\ge k+1$ control states. For uniform absolute word error $\varepsilon$, write $\delta_k=\min_{i<j}|z_i-z_j|$. Then
+
+$$
+\begin{aligned}
+N(n_k)&\ge\left\lceil\frac{k+1}{1+\lfloor4\varepsilon/\delta_k\rfloor}\right\rceil,\\
+\varepsilon<\frac1{504000k}&\quad\Longrightarrow\quad N(n_k)\ge k+1.
+\end{aligned}
+\tag{213.11}
+$$
+
+A uniform bound N for all times also obeys $N\ge\lceil W/(4\varepsilon)\rceil$ for $\varepsilon>0$. The scorer's unbounded additive score is an accumulator, not an additional register that its transition function may inspect.
+
+Proof. Take E, the first j rotation macros, then $I^{5(k-j)}$. Equation (213.5) preserves phase $z_j$ and retains the nonzero idle gain. Duration is exactly $12+10j+2\cdot5(k-j)=12+10k$. By (213.6),
+
+$$
+F(u_jS;0)-F(u_j;0)=f(z_j).
+\tag{213.12}
+$$
+
+Same-state predicted residuals agree: accumulated weights cancel, including state/time terminal outputs. Both prefixes have time $n_k$ and both extensions time $n_k+2$. Exact scores therefore separate all phases; uniform word error gives within-state residual diameter at most $4\varepsilon$. The empty suffix fixes additive offsets.
+
+For $j>i$, put $m=j-i$ and $n=\lfloor\eta+j\alpha\rfloor-\lfloor\eta+i\alpha\rfloor$, so $0\le n\le m$. Then
+
+$$
+z_j-z_i=mc-nW=\frac{-150m+3n+(180m-80n)s}{300}.
+\tag{213.13}
+$$
+
+The numerator is a nonzero algebraic integer. The difference's absolute norm is at least $1/90000$; its absolute conjugate is at most $(150+180s)m/300<7m/5$. Hence $|z_j-z_i|>1/(126000m)\ge1/(126000k)$, giving (213.11). Sorting each state's phases gives its packing bound. For uniform N, take the closed convex hull of each state class at each k; lengths are at most $4\varepsilon$. Sort the at most N intervals and extract convergent endpoint lists in the compact chart interval. Nested phase lists are dense, so the limiting intervals cover $[\ell,\ell+W]$ and $W\le4N\varepsilon$. This permits assignments changing with k. The independent replay checks 129 actual padded prefixes at time 1292 and their exact minimum separation $155/4-137s/5$, supplementing the all-k proof. $\square$
+
+### 213.5. Itinerary rates, a strictly better periodic word and all starts
+
+**Proposition 213.4 (Actual rates without an optimality claim).** In the original eleven-edge game at (213.8), the chosen rotation itinerary has, at EVERY physical horizon, score $n\rho+O(1)$, where
+
+$$
+\rho=\frac{hg_P+cg_M}{10W}
+=-\frac{45581}{767460}-\frac{4504s}{2877975}.
+\tag{213.14}
+$$
+
+An actually entered periodic tail P has rate $r_P=-13s/450>\rho$. For every independently prescribed/free Alice/Bob start, with free terminals, the original optimized horizon scores satisfy $H_n\ge nr_P-O(1)$, and therefore $V\ge r_P>\rho$. Neither itinerary rate is asserted equal to V.
+
+Proof. Here $g_P=-13s/45$, $g_M=-1/4-4s/15$. The number of M macros is $N_k=\lfloor\eta+k\alpha\rfloor$, so $G_k=kg_P+N_k(g_M-g_P)$ and $G_k-10k\rho=(N_k-k\alpha)(g_M-g_P)$, with $|N_k-k\alpha|<1$. Fewer than ten remaining finite-cost edges give the all-horizon statement. Irrational macro frequencies and their distinct fixed-length spellings give an aperiodic tail.
+
+The periodic competitor needs a separate native product: $e=b-v$ is outside P's interval in (213.5). Exact multiplication gives normalized $T_{EP}(0)=\mathcal L(e)$ at time 22, $F(EP;0)=-7/12-19s/45$, and $T_P\mathcal L(e)=\mathcal L(e)+g_P\mathbf1$. Thus EP followed by P forever has rate $r_P=g_P/10$. The corrected identity is
+
+$$
+g_P-g_M=\frac{1-b+t}{3}=\frac14-\frac{s}{45}>0.
+\tag{213.15}
+$$
+
+Since c,h are positive, (213.14) is a strict weighted average of $g_P/10$ and $g_M/10$, so $r_P>\rho$. This corrects the local comparison $(b+t-1)/3$ in the preserved author snapshot, without altering its products or conclusion.
+
+For prescribed Bob starts, prepend L at A or RL at B. These send even a singular row to a constant row with its true scalar, then E reaches the same phase. Common-clock times become $13+10k$ and $14+10k$, and periodic entry times 23 and 24. Free Alice start may choose A. All twelve reset combinations are checked. Fixed prefixes and fragments preserve rates and provide every physical horizon; the available preparations cannot invalidate a lower bound. Every product minimizes over whole legal responding Bob paths, not concatenations of independently restarted responses. $\square$
+
+### 213.6. Attribution, immutable evidence and formalization scope
+
+The supplied research author owns the two-below-angle chamber, entry and return construction, arithmetic separation and rates. Their [proof snapshot](../../../replay/q61-two-below-native/author/proof.txt), SHA-256 `15400d168b12c753bb53cb26852eeca323411a46d4b6b726483bd3dd12ba5ae7`, is preserved verbatim, including the original erroneous comparison; (213.15) and the [linked correction](../../../replay/q61-two-below-native/correction.txt) supply the local correction without rewriting author bytes. Their native replay and transition certificate are retained separately. Sections 208–212 retain the native maps, single-axis lemma and preceding dense-row methods; continuation I §66 already has a fixed-clock residual method for a different prepared family. Meyerovitch and Young retain the source game and questions. The pinned arXiv v1 PDF/text hashes and exact Theory source hashes are in the [publication provenance](../../../replay/q61-two-below-native/provenance.json); source licenses remain unchanged, and repository contributions use Apache-2.0.
+
+This publication adds the independent endpoint proof, physical normalization ledger and explicit scope checks. It is a context-informed independent audit, not a claim of blind or model-diverse consensus. Run `python3 -B replay/q61-two-below-native/independent/replay.py`; it uses standard-library exact arithmetic and no author imports, retains all eleven native matrices, and verifies both closed contact outputs, entry, common suffix, starts and the separate periodic eigenrow. The archived [audit and ledger](../../../replay/q61-two-below-native/independent/audit.txt) resolve the Pro transition question without relying on its unperformed native replay. The symbolic chamber is proved above independently of the finite fixture's endpoint test.
+
+The formalization targets are Lemma 213.1, Theorems 213.2–213.3 and Proposition 213.4 with their exact physical hypotheses, clocks, scalar gains, endpoint contacts and offline Bob semantics. They are ordinary proof candidates pending Lean/kernel verification. A finite nondeterministic min-plus evaluator or a real row register is not excluded; an optimized-value-only quotient is not refuted. The unrestricted Q6.1 algorithm and field-membership questions, and Q6.2, remain outside this result. A nonoptimal aperiodic itinerary cannot decide them.
+
+## 追加锚（本行以下为增补区）

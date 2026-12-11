@@ -1,0 +1,150 @@
+Mathematical auditThe proposed obstruction has a sound central mechanism, and the quantitative separation argument is essentially correct. However, I would not yet certify the complete theorem from this concise version. There is one important bookkeeping ambiguity in the return-branch calculations, and the claimed verification of the physical min-plus transitions needs to be made explicit.The strongest result that the displayed argument supports is:If the physical transition identities (7), the entry identity (10), and the common-suffix identity (14) hold for the original nine-edge game, then no fixed finite deterministic additive evaluator can reproduce all exact word scores. Moreover, the stated quantitative lower bounds on the number of states follow.This is stronger than a failure of periodicity or a failure of a particular optimizing strategy. It is a continuation-distinguishability obstruction.I distinguish below between algebraically verified consequences and the remaining physical-transition obligations.1. Return rotation: the algebra is correctWrite
+$$W=c+h,\qquad \alpha=\frac cW.$$
+The two return branches give
+$$z\longmapsto
+\begin{cases}
+z+c,&z<\ell+h,\\
+z-h,&z\geq\ell+h.
+\end{cases}$$
+Since  $h=W-c$ , this is precisely rotation by  $c$  on an interval of circumference  $W$ , with the cut at  $\ell+h$ .In particular,
+$$z_j=\ell+W\{\eta+j\alpha\},
+\qquad
+\eta=\frac{z_0-\ell}{W}.$$
+The threshold condition is correct: the wrap occurs when the fractional part is at least
+$$\frac hW=1-\alpha.$$
+For the proposed fixture, direct simplification gives
+$$\begin{aligned}
+c&=-\frac12+\frac{3\sqrt2}{5},\\
+h&=\frac{49}{100}-\frac{\sqrt2}{3},\\
+W&=-\frac1{100}+\frac{4\sqrt2}{15},\\
+z_0&=\frac{2\sqrt2}{5}.
+\end{aligned}$$
+Thus
+$$\alpha=\frac{28350-11460\sqrt2}{12791}.$$
+This is irrational: its coefficient of  $\sqrt2$  is nonzero. Also,
+$$0<\eta<1,\qquad 0<\alpha<1.$$
+Consequently, the orbit is dense in the closed interval
+$$[\ell,\ell+W],$$
+and its points are pairwise distinct.The endpoint convention is also correct. At the cut, the  $M$ -branch sends  $\ell+h$  to  $\ell$ , whereas the  $P$ -branch sends  $\ell+h$  to  $\ell+W$ . These are distinct physical rows. The circle is a coordinate device, not an identification of game states.2. Exact field separation: correctYour formula (15) follows exactly:
+$$z_j-z_i
+=
+\frac{-150m+3n+(180m-80n)\sqrt2}{300},$$
+where
+$$m=j-i,\qquad
+n=\lfloor\eta+j\alpha\rfloor-
+\lfloor\eta+i\alpha\rfloor.$$
+Since  $0<\alpha<1$ ,
+$$0\leq n\leq m.$$
+The numerator is a nonzero algebraic integer. Its norm is a nonzero integer, so
+$$|z_j-z_i|\,
+|\overline{z_j-z_i}|
+\geq \frac1{90000}.$$
+For the conjugate,
+$$\begin{aligned}
+|\overline{z_j-z_i}|
+&\leq
+\frac{150m+3n+(180m-80n)\sqrt2}{300}\\
+&\leq \frac{150+180\sqrt2}{300}m\\
+&<\frac75m.
+\end{aligned}$$
+Therefore
+$$\boxed{|z_j-z_i|>\frac1{126000m}
+\geq\frac1{126000k}.}$$
+There is no missing factor of two in this norm argument.The irrationality proof and the separation estimate are independent of the numerical replay: they are exact consequences of the displayed quadratic-field expressions.3. The critical unresolved issue: translating (4) into (8) and (9)This is the part I would require a revision of before accepting the physical return theorem.Formula (4) gives the normalized local update
+$$y'=\min(1,y+\beta)$$
+for a minus letter, where  $\beta\geq0$ .But the proposed  $P$ -branch lists the first  $Y^-$  transition as
+$$(z+d,z)\longrightarrow(z+d,z+b-1).$$
+Since  $b<1$ , the second coordinate decreases.Likewise, the proposed  $M$ -branch lists
+$$(z+d,1)\longrightarrow(z+d,z-h)$$
+under  $Y^-$ , again decreasing the second coordinate.This is not automatically a contradiction: the local coordinates in (4) might be normalized coordinates, while the pairs in (8)–(9) might include accumulated scalar offsets or use a different chart gauge. But that distinction is essential.The missing bookkeeping identity is the conversion between the local normalized pair and the global pair after each physical letter.For every intermediate step, the proof should explicitly record
+$$(\text{global scalar},\text{normalized first coordinate},
+ \text{normalized second coordinate}).$$
+It must then show that the next letter is evaluated in the correct normalized chart.Without this, the displayed arrows cannot be verified from (4). In particular, one cannot infer that the claimed active branch remains active merely by checking the inequalities on the displayed global pairs.This matters twice:The  $P$ -branch must establish the second  $Y^-$  active-branch choice and the final coupling cap.The  $M$ -branch must establish the  $Y^-$  coupling branch and the subsequent  $X^+$  coupling cap.I would not discard the rotation construction on this basis. I would classify (7) as a conditional lemma pending a complete gauge-and-normalization replay.4. Chamber and fixtureThe proposed field fixture is internally consistent at the parameter level.For reference, its approximate values are:QuantityValue $t$ 0.438562 $r$ 0.200000 $d$ 0.238562 $v$ 0.040000 $b$ 0.782843 $c$ 0.348528 $h$ 0.018595 $W$ 0.367124 $\ell$ 0.333333 $z_0$ 0.565685 $\alpha$ 0.949348In particular,
+$$d>v,\quad c>0,\quad h>0,\quad W>c,$$
+and the cut is strictly interior:
+$$\ell<\ell+h<\ell+W.$$
+The fixture also satisfies the intended separation from the cited single-axis regimes, subject to the precise hypotheses of those lemmas.There is an important distinction concerning the field tests:The inequalities in (5) are algebraic sign tests in  $\mathbb Q(\sqrt2)$ .Irrationality of  $c/W$  is an algebraic coefficient test.A floating-point replay is not a proof of either.Your stated rational/squared-integer comparison procedure is appropriate. The actual certificate or its intermediate sign expressions should accompany the theorem if this is to be independently reproducible.I have not independently replayed the underlying §208.1 branch certificate. The public repository identifies the Meyerovitch–Young problem and its free-endpoint min-plus framework, but that does not itself certify these new physical transitions. GitHub+15. Entry and same-clock paddingAssuming (10) is correct, the preparation-free entry is particularly useful:
+$$E=IP,\qquad |E|=12,$$
+and
+$$T_E(0)=L(2b-1).$$
+For the fixture,
+$$z_0=\frac{2\sqrt2}{5},$$
+which lies strictly inside the proposed return interval.The same-clock construction is correct:
+$$u_j=E\,(\text{first }j\text{ macros})\,I^{5(k-j)}.$$
+Its physical duration is
+$$12+10j+2\cdot5(k-j)=12+10k.$$
+This is genuine equal-duration padding, not zero-cost padding. The scalar gain of the padding must remain in the word score.That distinction is important because the argument does not assume the scorer can ignore time or that the padding has no effect on accumulated cost.6. Common suffix and continuation separationEquation (14) is algebraically consistent with the minus update.Indeed, for  $L(z)=(0,z+d,z)$ , the relevant uncut quantity is
+$$u_0=z-r.$$
+Since
+$$z<1-d=1-t+r,$$
+we have
+$$\beta=1-t-z+r>0.$$
+Consequently,
+$$x'=0,\qquad y'=1-d.$$
+The scalar increment is
+$$\begin{aligned}
+g
+&=\frac{1-t}{3}-\beta\\
+&=z+d-1+\frac{1-t}{3}.
+\end{aligned}$$
+Thus the displayed suffix residual is
+$$\boxed{
+G_{u_j}([X^-])
+=z_j+d-1+\frac{1-t}{3}.
+}$$
+It is strictly increasing in  $z_j$ .This is the decisive observation: the suffix distinguishes the actual normalized continuation states, even after all prefixes have been brought to the same physical time.The empty suffix is also necessary. It prevents an evaluator from hiding a difference in prefix scalar costs by treating the continuation comparison as an arbitrary additive offset.7. Deterministic additive state lower boundThis part of the proof is sound.Suppose the evaluator has a finite control state, deterministic time-dependent transitions, additive edge weights, and a terminal output.If two prefixes  $u_i,u_j$  arrive at the same control state at time  $n_k$ , their accumulated additive scores cancel when the same suffix is appended.The predicted residuals must therefore agree.Exact evaluation contradicts (14), because
+$$z_i\ne z_j.$$
+Hence
+$$\boxed{N(n_k)\geq k+1.}$$
+Notice what this does and does not exclude:It excludes every fixed finite deterministic additive return quotient.It allows arbitrary real edge weights.It allows arbitrary dependence of transitions, weights and terminal outputs on physical time.It does not exclude an evaluator with an additional unrestricted real-valued row register.It does not exclude the original nondeterministic min-plus evaluator.This is an appropriate model boundary, not an overclaim about all possible finite-dimensional representations.8. Approximation lower boundsLet the scorer have uniform absolute error at most  $\varepsilon$ .For a word  $u$  and suffix  $\sigma$ , define the true residual
+$$R(u,\sigma)=F(u\sigma;0)-F(u;0).$$
+The predicted residual differs from this by at most  $2\varepsilon$ . If two prefixes share a control state at the same time, their predicted residuals for a common suffix agree. Therefore
+$$|R(u_i,\sigma)-R(u_j,\sigma)|
+\leq4\varepsilon.$$
+Applying the common suffix gives
+$$|z_i-z_j|\leq4\varepsilon.$$
+Combining this with (16), every state can contain at most
+$$1+\left\lfloor504000k\varepsilon\right\rfloor$$
+of the  $k+1$  phases. Thus
+$$\boxed{
+N(n_k)\geq
+\left\lceil
+\frac{k+1}{1+\lfloor504000k\varepsilon\rfloor}
+\right\rceil.
+}$$
+In particular,
+$$\varepsilon<\frac1{504000k}
+\quad\Longrightarrow\quad
+N(n_k)\geq k+1.$$
+Your more general bound (17) is also correct:
+$$N(n_k)\geq
+\left\lceil
+\frac{k+1}{1+\lfloor4\varepsilon/\delta_k\rfloor}
+\right\rceil.$$
+Uniform-in-time boundThe compactness argument for
+$$N\geq\left\lceil\frac{W}{4\varepsilon}\right\rceil$$
+is valid, with one detail worth making explicit.For each  $k$ , partition the first  $k+1$  phases into at most  $N$  state classes. Each class has diameter at most  $4\varepsilon$ .Take the closed convex hull of each class. Order the resulting intervals by left endpoint and pad the list with degenerate intervals if necessary. Their endpoints belong to a compact interval, so a subsequence of these ordered endpoint lists converges.The limiting intervals cover every phase in the dense orbit, hence cover its closure:
+$$[\ell,\ell+W].$$
+Each limiting interval still has length at most  $4\varepsilon$ . Consequently,
+$$W\leq4N\varepsilon.$$
+This argument does not assume that state assignments remain consistent as  $k$  changes. That is an important strength of the proof.9. Accumulated scalar gain and driftI also checked the arithmetic in (19).With
+$$N_k=\lfloor\eta+k\alpha\rfloor,$$
+the number of  $M$ -macros is exactly  $N_k$ , because  $0<\eta<1$ .Hence
+$$G_k=kg_P+N_k(g_M-g_P).$$
+The asymptotic gain per physical edge is
+$$\rho=\frac{hg_P+cg_M}{10W}.$$
+For the fixture, your expressions
+$$\begin{aligned}
+g_P&=-\frac{13\sqrt2}{45},\\
+g_M&=-\frac14-\frac{4\sqrt2}{15},\\
+g_I&=-\frac1{12}-\frac{2\sqrt2}{45}
+\end{aligned}$$
+and
+$$\rho=-\frac{45581}{767460}
+-\frac{4504\sqrt2}{2877975}$$
+are consistent.Finally,
+$$G_k-10k\rho
+=(N_k-k\alpha)(g_M-g_P),$$
+and
+$$|N_k-k\alpha|<1.$$
+Thus the deviation from the linear asymptotic gain is uniformly bounded. This is useful: the obstruction is not being manufactured by an unbounded scalar drift.10. Final verdictAlgebraic rotation and separationPassThe rotation, irrationality, field norm estimate, and quantitative phase separation are correct.Same-clock paddingPassPhysical durations match exactly, including nonzero padding costs.Suffix and additive-state argumentPass, conditional on transitionsThe residual distinguishes every phase and proves the exact finite-state obstruction.Uniform approximation boundPass, conditional on transitionsBoth finite-horizon and uniform-in-time bounds follow.Physical return identities (7)Needs clarificationThe local-to-global normalization and scalar bookkeeping in (8)–(9) must be supplied.Nine-edge Bob minimizationNot independently certifiedThe actual endpoint competitors must be checked at each transition, rather than relying on the asserted active branches.The smallest sufficient repairI would not change the construction or search for another graph.I would add one explicit intermediate-state certificate for  $P$  and  $M$ , with columnsPhysical letter and forced return.Input normalized row.All three column-minimum candidates.Winning candidate and exact strict comparison.Normalization scalar increment.Output normalized row.Accumulated global scalar.Include the two cut endpoints separately. Then prove (7) by composing these tables.This single repair would address the most consequential gap without replacing the original graph with a guarded-control construction.Overall mathematical assessment: the proposed idea is a credible and potentially strong exact finite-state obstruction. The rotation and information-separation arguments are substantially complete. The remaining issue is not the irrational rotation or the state-counting theorem; it is the faithful derivation of the physical return maps from the original game.I would describe the result at present as a conditional exact obstruction with a precise, localized transition-verification obligation, not yet as a fully established obstruction for the original Meyerovitch–Young game.The unrestricted exact game value remains open, exactly as your statement says.

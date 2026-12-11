@@ -1,0 +1,26 @@
+**Theorem 213.2 (Two individually finite orientations have infinite joint closure).** Set $s=\sqrt2$ in its positive embedding and
+
+$$
+t=\frac14+\frac{2s}{15},\quad r=\frac15,\quad
+b=\frac12+\frac{s}{5},\quad v=\frac1{25},\quad\ell=\frac13.
+\tag{213.8}
+$$
+
+These satisfy every strict chamber comparison. Here $c=-1/2+3s/5$, $h=49/100-s/3$, $W=-1/100+4s/15$, $z_0=2s/5$, and
+
+$$
+\alpha=\frac cW=\frac{28350-11460s}{12791}\notin\mathbb Q.
+\tag{213.9}
+$$
+
+From actual zero, the preparation-free core has infinitely many normalized reachable rows, whose closure contains every $\mathcal L(z)$ for $\ell\le z\le\ell+W$, although each orientation separately has finite closure from every finite square seed list by Lemma 208.1.
+
+Proof. Exact rational/squared-integer comparisons verify (213.3); all positive slacks are saved in the independent certificate. Both t and b are irrational below-angle inputs, and the nonzero s coefficient in (213.9) proves irrationality. From the actual entry choose P below $\ell+h$ and M at or above it. Each step uses ten physical edges, and
+
+$$
+z_j=\ell+W\{\eta+j\alpha\},\qquad \eta=(z_0-\ell)/W\in(0,1).
+\tag{213.10}
+$$
+
+Irrational rotation is distinct and dense. The circle is only a coordinate device; it does not identify native endpoint rows. This refutes the proposed unrestricted two-axis extension of single-axis finite closure. M decreases both global coordinates by $h>0$, so §212's nondecreasing-parked proof does not extend to this family. No existing mixed-quadrant theorem is contradicted. $\square$
+

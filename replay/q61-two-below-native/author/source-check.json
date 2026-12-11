@@ -1,0 +1,39 @@
+{
+  "fixed_pin": "0cd8590f32d08535a146314c7bc7ae3e8baa0569",
+  "scope": "shared checkout read-only; research files only written here",
+  "arxiv_url": "https://arxiv.org/abs/2603.21449",
+  "arxiv_checked": "2026-12-11",
+  "arxiv_versions": [
+    "v1"
+  ],
+  "arxiv_abs_sha256": "4753489d53fa53d2f6601953cfefb02fa36b1b4128b0d158017da7763b400fe0",
+  "pinned_source_sha256": {
+    "README.md": "daff3b8c2150dd37349f9313db099d5ab604d869d3dac4869411b655e882add9",
+    "reader/index.html": "90d4edf8b09aeae7d89cb9bdd947d130036cebcff21b6cfedf43192497475367",
+    "docs/develop/theory/MEYEROVITCH_YOUNG_QUADRATIC_INTEGER_STEP_SKEW.md": "cb63fd2012d4707f76922ab7e6fc8b08e9dd373f55dcfb07e2909eef64c859ce",
+    "docs/develop/theory/MEYEROVITCH_YOUNG_ACYCLIC_SYNCHRONIZED_ROTATION_STRIPS.md": "d0bc3d306e4087a6a46980d8debb47829157491043659d364d7db810dbcc575f",
+    "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_III.md": "70437ac4e5a2fc19b43e9c09c58900d248a3a5b734370776d6f3b52df7fff419",
+    "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_IV.md": "f86cb5c9fb1a7b2188d387e5b2709f48b43d05c4881bdafc48f659e8d830e194",
+    "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_V.md": "ddcbb5b1ffe8359077154b39d4f64ba9aae93776f9d233a221d03e46cfbc41d4",
+    "docs/develop/theory/MEYEROVITCH_YOUNG_CLOSED_SKEW_PHASE_CONTROL.md": "17ce792eb4b22e141cab06e9e1edeb20287b9c06dbcb1d1a8bec11890a97ca8a",
+    "docs/develop/theory/MEYEROVITCH_YOUNG_WEIGHTED_SYNCHRONIZED_QUADRATIC_STRIPS.md": "2341ae5fb04e84f2e1949638d98b630211e1400f29cfb62689703ae14ea314f5",
+    "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_I.md": "f27e32e87cf2c888582bd8ada6e57d3ea35e0aa685a23069baa1eb961302563c",
+    "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_II.md": "b10e68f14498a4ddab66d30f4047e7fb6a6e753b189230898dd5de890f29f215",
+    "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md": "70ea8b7ef25bdcb8397f6a369b430d0ef380583718a09582b3857ba3666f91e9",
+    "docs/develop/theory/MEYEROVITCH_YOUNG_POISSON_DEFICIENCY_CONTINUATION.md": "c7f20f48e1ed4d7070111819214785c02dfd815b8c6a2d5a6a12979dc62b9af7",
+    "docs/develop/theory/MEYEROVITCH_YOUNG_VARIABLE_POSITIVE_ADVANCES.md": "fb026587122c8ed84b7d5e2a31b0aef82dc013506372db0fb9d2a7f66df9cd21",
+    "docs/develop/theory/MEYEROVITCH_YOUNG_QUADRATIC_VECTOR_STEP_SKEW.md": "245dc610288ac19e21f6c5a6bf3730096011f651093e938e683346e282cf4e4a",
+    "replay/q61-useful-plus/author/proof.txt": "8abd9d504d8bf1ae12e9f37ce3a74a6e290604e350d38b6e160f182fbdd906c6"
+  },
+  "saved_inputs_sha256": {
+    "../q61/arxiv-2603.21449v1.pdf": "070d7a95af3e44e2a656d160b02c4a0696bdedd1cea1e71f3552bcf2d3c736b1",
+    "../q61/arxiv-2603.21449v1.txt": "4f728c9f8db5cedeb38265e7cddcc1115b3dd15411ccbf6b28686a5a711475ec",
+    "../q61/proof.txt": "8abd9d504d8bf1ae12e9f37ce3a74a6e290604e350d38b6e160f182fbdd906c6",
+    "../q61/pinned-208-211.txt": "51ab1154f7f3aa9f89a50d2b3bef0813a46ba87f0a85e1b083f1cc7972652f39"
+  },
+  "commit_blob_verification": {
+    "method": "git show <fixed-pin>:<exact-path>; GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0",
+    "live_head_moved_during_research": true,
+    "changed_comparison_blob_paths": []
+  }
+}

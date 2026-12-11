@@ -1,0 +1,45 @@
+**Lemma 213.1 (Native return identities on closed intervals).** Under (213.3), put $\mathcal L(z)=(0,z+d,z)$ and let $[a]=aR$ denote an actual TWO-edge pair. Define
+
+$$
+I=[X_+],\quad P=[Y_-][Y_+][X_+][Y_-][X_+],\quad
+M=[Y_+][Y_-][X_+][X_+][X_+].
+\tag{213.4}
+$$
+
+Then $|I|=2$, $|P|=|M|=10$, and, with $g_I=-t/3$, $g_P=(2-3b-2t)/3$, $g_M=(1-2b-3t)/3$,
+
+$$
+\begin{aligned}
+T_I\mathcal L(z)&=g_I\mathbf1+\mathcal L(z),&&\ell\le z\le\ell+W,\\
+T_P\mathcal L(z)&=g_P\mathbf1+\mathcal L(z+c),&&\ell\le z\le\ell+h,\\
+T_M\mathcal L(z)&=g_M\mathbf1+\mathcal L(z-h),&&\ell+h\le z\le\ell+W.
+\end{aligned}
+\tag{213.5}
+$$
+
+At $z=\ell+h$, P and M have distinct physical output phases $\mathcal L(\ell+W)$ and $\mathcal L(\ell)$. Actual entry $E=IP$ from zero has $|E|=12$, normalized output $\mathcal L(z_0)$ with $z_0=2b-1$, and $F(E;0)=-t-1/3$. The same legal suffix $S=[X_-]$ on the entire closed chart interval satisfies
+
+$$
+T_S\mathcal L(z)=(f(z),f(z),z+(1-t)/3),\quad
+f(z)=z+d-1+(1-t)/3.
+\tag{213.6}
+$$
+
+Proof. In local coordinates, the critical raw rows directly from (213.1) are $-\theta/3+(0,\min(x+\theta,1,y+\theta-u),y)$ for plus, and $q/3+(\min(0,x-q),\min(x,y-u)-q,y)$ for minus, where $q=1-\theta$. Taking the true minimum and applying R gives (208.3). For a Y letter its active coordinate is the SECOND global coordinate, its parked coordinate the FIRST. Thus the global Y decrease in the following ledger is compatible with local parked monotonicity.
+
+The successive normalized global $(X,Y)$ pairs for P are
+
+$$
+(z+d,z)\to(z+d,z+b-1)\to(z+d,z+2b-1)\to(1,z+2b-1)
+\to(1,z+c)\to(z+c+d,z+c).
+\tag{213.7}
+$$
+
+The first minus has old-active minimum since $d>v$ and $z>1-b$. The next plus's advance is below its coupling alternative since $d>v,b<1$, and below one since $z<2-2b-v$. Both alternatives at the first X-plus exceed one by the two lower bounds on $\ell$. The second Y-minus has $z+2b-1<1-v$ and positive output $z+c$. Last X-plus takes $z+c+d<1$ by $z<3-3b-d$. All rows are square. Critical gains are $(1-b)/3,-b/3,-t/3,(1-b)/3,-t/3$; every R fixes the square row with zero gain.
+
+For M the first three pairs give $(z+d,z)\to(z+d,1)\to(z+d,z-h)\to(z-h+d,z-h)$; the last two X pairs fix the result. The initial Y-plus has BOTH advance $z+b>1$ and coupling $z+1-h>1$, the latter by $z\ge\ell+h>h$. Y-minus takes $z+d-v<1$ with positive output $z-h\ge\ell$. X-plus takes $z-h+d<1$, below its other alternative by $t+h>0$. Critical gains are $-b/3,(1-b)/3,-t/3,-t/3,-t/3$. Every minus in these two ledgers has zero normalization correction. I is its coupling cap $z+d<1$.
+
+The entry's six pair outputs are $(d,0)$, $(d+1-b,0)$, $(d+1-b,b)$, $(d+1-b+t,b)$, $(d+1-b+t,2b-1)$, $(d+2b-1,2b-1)$. The last line of (213.3) and its entry inequalities select these minima; the first Y-minus gain is $-2(1-b)/3$. Summing all gains gives $-t-1/3$. For S, $u_0=\min(z+d,z-r)=z-r$ and $\beta=1-d-z>0$, proving (213.6), including its full raw third column. All strict chamber comparisons hold at the indicated closed endpoints. $\square$
+
+At the fixture, an especially short independent certificate replaces interval splitting. For any exact full product Q, column j on $\mathcal L(z)$ is $\min(A_j,z+B_j)$, where $A_j=Q_{0j}$ and $B_j=\min(d+Q_{1j},Q_{2j})$. It is nondecreasing and 1-Lipschitz. Equality at both interval endpoints with a proposed affine function of slope zero or one forces equality throughout. The [independent replay](../../../replay/q61-two-below-native/independent/replay.py) reconstructs all matrices from (213.1), multiplies all nine endpoint pairs, and performs eight exact endpoint tests for I,P,M,S, retaining both contact outputs. Its [native ledger and products](../../../replay/q61-two-below-native/independent/result.json) record every column competitor at every physical edge and the entry. The [independent audit](../../../replay/q61-two-below-native/independent/audit.txt) resolves precisely the local/global normalization question in the supplied [Pro verdict](../../../replay/q61-two-below-native/author/oracle-answer.txt).
+
