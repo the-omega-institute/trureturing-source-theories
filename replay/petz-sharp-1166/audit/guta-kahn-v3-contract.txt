@@ -1,0 +1,29 @@
+Guţă–Kahn, Local asymptotic normality for qubit states, quant-ph/0512075v3.
+
+Official source: https://arxiv.org/html/quant-ph/0512075v3
+
+Verified local HTML SHA256: 7eda666284ccda330ac7b116ec269f39e4d22da3574107b0ca04879bfd12b799
+
+Selected equation alttext, quoted for calibration of the cited theorem:
+
+S1.E1
+
+\rho^{\bf u}_{n}=\left[U\left(\frac{\bf u}{\sqrt{n}}\right)\left(\begin{array}[]{cc}\mu&0\\
+0&1-\mu\end{array}\right)U\left(\frac{\bf u}{\sqrt{n}}\right)^{*}\right]^{\otimes n},\quad{\bf u}\in\mathbb{R}^{2},
+
+S1.E2
+
+\phi^{\bf u}:=D(\sqrt{2\mu-1}\alpha_{\bf u})\phi^{\bf 0}D(\sqrt{2\mu-1}\alpha_{\bf u})^{*},
+
+S1.E3
+
+\begin{split}T_{n}:M\left(\left(\mathbb{C}^{2}\right)^{\otimes n}\right)\to\mathcal{T}(L^{2}(\mathbb{R})),\\
+S_{n}:\mathcal{T}(L^{2}(\mathbb{R}))\to M\left(\left(\mathbb{C}^{2}\right)^{\otimes n}\right),\end{split}
+
+S1.E4
+
+\begin{split}\lim_{n\to\infty}\,\sup_{{\bf u}\in I^{2}}\|\phi^{\bf u}-T_{n}\left(\rho^{\bf u}_{n}\right)\|_{1}=0,\\
+\lim_{n\to\infty}\,\sup_{{\bf u}\in I^{2}}\|\rho^{\bf u}_{n}-S_{n}\left(\phi^{\bf u}\right)\|_{1}=0.\\
+\end{split}
+
+Theorem 1.1 supplies both channels, uniformly on any bounded interval I squared. See the official source for its proof. U(v)=exp(i(v_x sigma_x+v_y sigma_y)); alpha_u=-u_y+i u_x; 1/2<mu<1.

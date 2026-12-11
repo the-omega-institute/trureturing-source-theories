@@ -2316,3 +2316,223 @@ Proof. Let $g=D(\rho\Vert\Pi\rho)$, $D_b=D(\rho_{bb}/p\Vert A/a)$ and $D_r=D(\rh
 For comparison, the addendum gives a particularly simple actual realization of the lower value $4(9/10+4/(5\log9))=5.0563827626\ldots>5$: set $p=1/10$, $q=9/10$, $A=\operatorname{diag}(1-\epsilon,\epsilon)$, $T=\operatorname{diag}(\epsilon,1-\epsilon)$, $S=(1-u)T$, $U=\sqrt u|0\rangle\langle1|$, $B=\sqrt A U$, $C=S+U^*U$, and source diagonal blocks $pA,qT$ with offdiagonal $-\kappa\sqrt u|0\rangle\langle1|$. It is faithful at sufficiently small positive $u$. For $w=1-\epsilon$, direct two-state entropy expansion gives $\Delta/u\to\kappa^2/(w\ell)+q$, while the opposing actual coherences give $e/\sqrt u\to2(\kappa+q\sqrt w)$. Choosing $\kappa=\ell\sqrt w$ yields $4w(\ell+q)$. Take the physical retained collapse first at each fixed $u,\epsilon$, then $u\downarrow0$ and $\epsilon\downarrow0$. The strict sign follows from $\exp(16/7)>9$, already certified by its rational Taylor polynomial through degree six. This coefficient value has the antecedent XVII Theorem 1043.1; this explicit fixture and limit order are a replay, not a new lower bound or sharpness claim. The [independent physical and rational replay](../../../replay/petz-schur-1161/diagonal_chart_replay.py) checks the fixture and strict rational sign. The new upper bound covers the entire fixed-profile diagonal-marginal qubit limit, beyond that antecedent's differential regime. It does not cover arbitrary coherent retained $P$ or uncontrolled moving shapes, and does not change the pending formalization status above.
 
 ## 追加锚（本行以下为增补区）
+
+## 1166. Exact small-loss allocation in an ordered Schur hierarchy
+
+This append keeps §§1161–1165 unchanged. Use Theorem 1161.2 with a fixed finite environment and strictly ordered real exponents. Normalize Cholesky column $j$ by $\sqrt{a_j}$: its diagonal block is $\sqrt{(1-u_j)T_j}$, where $T_j>0$, $\operatorname{Tr}T_j=1$, and $u_j=\sum_{i<j}\|U_{ij}\|_2^2<1$. Denote the resulting unit column by $V_j$. For every joint density $\rho$ with actual marginal $P=\operatorname{diag}(p_i)$,
+
+$$
+Y=\sum_jp_jV_jV_j^\dagger,\qquad X=\operatorname{diag}_i(p_iT_i),\qquad
+\Delta=D(\rho\Vert X)+\delta,\quad
+\delta=-\sum_ip_i\log(1-u_i),\quad e=\|\rho-Y\|_1.
+$$
+
+These are the actual return and loss limits, not substitutes for finite-$t$ values. The list $p$ is ordered in the reference scale basis; zero populations are allowed. Logarithms are natural, the norm is full, and the logarithmic mean $\ell$ has its continuous values $\ell(x,x)=x$, $\ell(x,0)=\ell(0,y)=0$.
+
+**Theorem 1166.1 (Sharp fixed-marginal allocation coefficient).** Let $\mathcal F(p)$ consist of nonnegative $x_{ij},y_{ij}$, $i<j$, satisfying $\sum_{j>i}x_{ij}+\sum_{k<i}y_{ki}\le p_i$. Put
+
+$$
+C(p)=\max_{\mathcal F(p)}
+\left\{2+\sum_{i<j}\bigl[-2x_{ij}+2y_{ij}+4\ell(x_{ij},y_{ij})\bigr]\right\}.
+$$
+
+Uniformly in all finite dimensions, source ranks and profiles in this limiting model,
+
+$$
+e\le\sqrt{C(p)\Delta}+4\Delta.
+$$
+
+For every fixed ordered $p$ and every fixed strictly ordered exponent list, $C(p)$ is the exact leading small-loss coefficient: $\lim_{\varepsilon\downarrow0}\sup_{0<\Delta\le\varepsilon}e^2/\Delta=C(p)$, where the supremum ranges over these physical Schur-limit data with exact $P$. Sharpness does not mean attainment at one immutable profile or in every fixed environmental dimension.
+
+Proof of the upper bound. For one ambient Hermitian contraction $M$, set $x_{ij}=p_i\operatorname{Tr}T_iM_{ij}M_{ji}$ and $y_{ij}=p_j\operatorname{Tr}T_jM_{ji}M_{ij}$. The diagonal blocks of $M^2\le I$ prove feasibility. Compress $M$ to $\operatorname{supp}X$ only inside $f(s)=\log\operatorname{Tr}\exp(\log X+sM)$. Positivity of $\rho$ places it on that support. In block spectral bases the BKM Hessian $W=f''(0)$ is bounded by
+
+$$
+W\le1-\sum_{i<j}(x_{ij}+y_{ij})+2\sum_{i<j}\ell(x_{ij},y_{ij}).
+$$
+
+Indeed diagonal contributions use $\ell(v,w)\le(v+w)/2$, and weighted Hölder at each exponent in $\ell(v,w)=\int_0^1v^rw^{1-r}\,dr$ bounds each cross pair by $2\ell(x_{ij},y_{ij})$. Subtracting the squared mean only decreases the variance. A zero population gives no off-support Hessian term, while the full ambient contraction still charges the corresponding positive vertex's budget.
+
+For $Z(s)=\operatorname{Tr}e^{\log X+sM}$, the $j$th Duhamel derivative is $j!$ times a simplex integral of traces with $j$ copies of $M$. Schatten Hölder bounds each integrand by $Z(s)$; the simplex volume is $1/j!$. Thus $|Z^{(j)}/Z|\le1$ for $j=1,2,3$, and $|f'''|\le6$, independently of spectra and dimension. Gibbs variational duality gives $\operatorname{Tr}M(\rho-X)\le D(\rho\Vert X)/s+sW/2+s^2$ for $s>0$.
+
+For column $j$, its upper Gram and removed diagonal mass cost at most $2p_ju_j$ in trace norm. The cross term with its diagonal part costs at most $2\sqrt{p_ju_j}\sqrt{\sum_{i<j}y_{ij}}$ in pairing with the same $M$, by direct-sum Hilbert–Schmidt Cauchy–Schwarz and $\sqrt{1-u_j}\le1$. Young's inequality and $\sum p_ju_j\le\delta$ give
+
+$$
+\operatorname{Tr}M(\rho-Y)\le\frac{\Delta}{s}
++s\left(\frac W2+\sum y_{ij}\right)+2\Delta+s^2.
+$$
+
+The allocation objective bounds $2W+4\sum y_{ij}$. Its maximum exists by compactness and continuity, and $C(p)\ge2$ by the zero allocation. Choose $s=2\sqrt{\Delta/C(p)}$; the remainder is $(2+4/C(p))\Delta\le4\Delta$. At $\Delta=0$ let $s\downarrow0$. Supremizing over the full ambient $M$ proves the bound; sharpness is proved next. $\square$
+
+## 1167. An explicit physical realization of every feasible allocation
+
+**Lemma 1167.1 (Common-label Cholesky realization).** Every feasible allocation in Theorem 1166.1 is realized as a spectral-profile limit of the following actual physical families. The source has exact $P$; the reference has exact $Q_t$ separately. When all $p_i>0$, the source and reference can both be faithful at finite positive parameters.
+
+Proof. Give each edge $i<j$ two globally distinct environmental labels $a_{ij},b_{ij}$, and each vertex two further distinct signed labels. A common environment of dimension $d(d+1)$ suffices. For $p_i>0$, put $T_i$ mass $x_{ij}/p_i$ at outgoing $a_{ij}$, mass $y_{ki}/p_i$ at incoming $b_{ki}$, and split its leftover mass equally on its two signed labels. For $p_i=0$ choose any faithful density, for example uniform. Mix the limiting diagonal densities with an arbitrarily small positive uniform density. This keeps the signed weights equal at positive vertices.
+
+Let $M$ swap joint coordinates $(i,a_{ij})$ and $(j,b_{ij})$ for every edge and act with opposite unit signs on each vertex's signed pair. It vanishes elsewhere. These orthogonal sectors make it a contraction with zero $X$-mean. At a fixed positive profile write $X_{ij}=p_iT_i(a_{ij})$, $Y_{ij}=p_jb_{ij}^{\,0}$, $b_{ij}^{\,0}=T_j(b_{ij})$, and let $m_{\rm sign}$ be the total $X$ mass on signed labels. Then
+
+$$
+W=m_{\rm sign}+2\sum_{i<j}\ell(X_{ij},Y_{ij}),\qquad
+\rho_h=X+h\mathcal T_X(M),\quad
+\mathcal T_X(M)=\int_0^1X^rMX^{1-r}\,dr.
+$$
+
+Define $\mathcal T_X$ on the support with zero extension. Its partial trace vanishes: each edge uses different environmental ket and bra labels, while each signed pair cancels at its own vertex. Thus $\operatorname{Tr}_E\rho_h=P$ exactly. It is faithful on $\operatorname{supp}P\otimes E$ for $h<1$ and $h^2\ell(X_{ij},Y_{ij})^2<X_{ij}Y_{ij}$ on positive endpoint pairs. If an endpoint population vanishes its edge tangent is zero.
+
+Set $U_{ij}=-h\sqrt{b_{ij}^{\,0}}|a_{ij}\rangle\langle b_{ij}|$, $u_j=h^2\sum_{i<j}b_{ij}^{\,0}<1$, and $(L_h)_{jj}=\sqrt{(1-u_j)T_j}$. Its columns have squared norm one. For $i<j$, the diagonal-edge term in $(L_h^\dagger L_h)_{ij}$ has trace zero, and products of two edges in a shared row vanish because their output labels differ. Hence
+
+$$
+\operatorname{Tr}_E(L_h^\dagger L_h)=I_d,\quad
+\sigma_{t,h}=\frac{D_tL_h^\dagger L_hD_t}{\sum_it^{2\alpha_i}}>0,\quad
+Q_t=\frac{\operatorname{diag}(t^{2\alpha_i})}{\sum_it^{2\alpha_i}}.
+$$
+
+The return is the distinct row Gram $Y_h=L_h(P\otimes I)L_h^\dagger$. Its retained masses are
+
+$$
+\pi_i=p_i(1-u_i)+\sum_{j>i}p_j\|U_{ij}\|_2^2,
+$$
+
+and need not equal $p_i$. For example $P=(0,1)$, $A=T=I/2$, $S=3I/8$, $U=|0\rangle\langle1|/2$ give $\operatorname{Tr}_E L^\dagger L=I$, source marginal $(0,1)$ and return marginal $(1/4,3/4)$. Requiring the return marginal to equal $P$ would impose an extraneous acyclic-flow conservation law, not a constraint on the physical source or reference.
+
+At the fixed positive profile, entropy differentiation gives $D(\rho_h\Vert X)=h^2W/2+O(h^3)$. With $y_0=\sum Y_{ij}$, $\delta/h^2\to y_0$ and $\operatorname{Tr}M(Y_h-X)=-2hy_0+O(h^3)$. Consequently
+
+$$
+\liminf_{h\downarrow0}\frac{e_h^2}{\Delta_h}
+\ge\frac{(W+2y_0)^2}{W/2+y_0}=2W+4y_0
+$$
+
+when the denominator is positive. As positive mixing decreases to zero, $m_{\rm sign}\to1-\sum(x+y)$, so this coefficient tends to the allocation objective. A maximizing allocation has value at least two, ensuring positive quadratic cost at sufficiently close profiles. This proves the sharpness in Theorem 1166.1, including zero populations. For $d=1$ use the two balanced signed labels; the coefficient is two.
+
+The order is fixed positive profile, $h\downarrow0$, then improved profile approximation. For each chosen profile and nonzero $h$, choose finite $t>0$ last using Theorem 1161.2, with loss error $o(h^2)$ and return error $o(h)$ along a diagonal sequence. Both exact marginals persist. No uniform spectral-floor cutoff or uniform finite-$t$ rate is used. $\square$
+
+**Corollary 1167.2 (Qubit specialization and universal small-loss constant).** For $p+q=1$,
+
+$$
+C(p,q)=
+\begin{cases}4(q+\ell(p,q)),&p\le q,\\2+4q,&p\ge q,\end{cases}
+\qquad
+C_*=\sup_{d,p}C(p)=\max_{1/2\le q\le1}4(q+\ell(1-q,q)).
+$$
+
+The maximum is unique at $q_*=0.9092575396390786\ldots$, with $C_*=5.0576914761748764\ldots$. Endpoint coefficients are $C(1,0)=2$ and $C(0,1)=4$.
+
+Proof. For one edge the objective increases with $y$, so take $y=q$. Strict concavity of $\ell(x,q)$ and $\partial_x\ell(q,q)=1/2$ give $x=\min(p,q)$. In any dimension weighted Hölder gives $\sum\ell(x,y)\le\ell(X_0,Y_0)$, where $X_0=\sum x$, $Y_0=\sum y$ and $X_0+Y_0\le1$. Homogeneity reduces the upper maximum to the boundary expression in the statement or the value two. The $q<1/2$ boundary is at most four. Strict concavity of $\ell(1-q,q)$ gives a unique maximizing derivative zero above $1/2$; in $z=2q-1$ the expression is $2+2z+2z/\operatorname{atanh}z$. Lemma 1167.1 realizes the qubit allocations and therefore the universal supremum. Supported endpoints are legitimate; full-joint faithful sources are asserted only for positive retained populations. The numerical values are directed evaluations of the exact scalar maximum. The older above-five lower value in XVII Theorem 1043.1 and §1165 is an antecedent, not a new lower-bound claim here. $\square$
+
+## 1168. Fixed-weight equality, uniform retained weights, and an all-loss gap
+
+**Proposition 1168.1 (Exact equality test and uniform specialization).** Put $r=(1-q_*)/q_*$. For any ordered probability list, $C(p)=C_*$ if and only if nonnegative $z_{ij}$, $i<j$, satisfy
+
+$$
+r\sum_{j>i}z_{ij}+\sum_{k<i}z_{ki}=p_i\quad\text{for all }i.
+$$
+
+An exact one-dimensional feasibility recursion starts at $[l,h]=[0,0]$. At vertex $i$ replace this interval by
+
+$$
+\left[g_i(\operatorname{clamp}(p_i,l,h)),\,h+p_i/r\right],
+\qquad g_i(A)=\max\{A-p_i,(p_i-A)/r\}.
+$$
+
+Feasibility is equivalent to zero belonging to the final interval. For uniform weights and $d\ge2$, with $q_d=\min(q_*,1-1/d)$,
+
+$$
+C(1/d,\ldots,1/d)=4\bigl(q_d+\ell(1-q_d,q_d)\bigr).
+$$
+
+Separately $C((1))=2$. At uniform retained weights the universal coefficient is reached exactly for integer $d\ge12$.
+
+Proof. Equality in the aggregate bound requires full budget use since $C_*>2$, the unique aggregate ratio $(1-q_*,q_*)$, and equality in Hölder. At an interior integration exponent the latter forces $x_{ij}=r y_{ij}$ on every edge, including simultaneous zero entries. Saturation of all vertex budgets gives the displayed flow equations with $z=y$; conversely they give equality. Their sum already implies $\sum z=q_*$.
+
+At vertex $i$ let $A$ be outstanding $y$-mass from earlier vertices. Consume $y\in[0,\min(A,p_i)]$ and make $(p_i-y)/r$ available for later vertices. Every earlier vertex can send to the present one, so only the total $A$ matters. The new total is $A+p_i/r-(1+1/r)y$. Its image over the convex feasible $(A,y)$ set is an interval: its minimum is the stated clamped V-shaped function and its maximum is $h+p_i/r$. Finishing at zero accounts for all edges, including the last vertex. A zero population leaves the interval unchanged.
+
+For uniform weights $Y_0\le1-1/d$. At fixed $Y_0$, the aggregate objective is maximized at $X_0=\min(Y_0,1-Y_0)$, giving $2+4Y_0$ below $1/2$ and $4(Y_0+\ell(1-Y_0,Y_0))$ above it. For $q_d=1-1/d$, the star allocation $x_{1j}=1/[d(d-1)]$, $y_{1j}=1/d$ attains the bound. If $q_d=q_*$, after vertex one the available total is $m/r$, $m=1/d$. The upper endpoint stays at least $m$; the lower decreases by $m$ until it becomes zero. Final feasibility is exactly $d-1\ge1/r$, or $1-1/d\ge q_*$. Directed signs for the scalar derivative give $S'(10/11)>0$ and $S'(11/12)<0$, so $10/11<q_*<11/12$. Thus the threshold is twelve. The separate $d=1$ value cannot be obtained by substituting into the displayed $d\ge2$ formula. $\square$
+
+**Corollary 1168.2 (Dimension-independent strict all-loss gap).** Throughout the limiting model, for every finite $d$, ordered $p$, source rank and spectrum,
+
+$$
+e^2\le(6-1/3072)\Delta.
+$$
+
+Proof. The scalar series comparison $\operatorname{atanh}(z)/z\ge(1-z^2/3)^{-1}$ follows from $3^n\ge2n+1$ and gives $C_*\le16/3$. If $0<\Delta\le1/1024$, Theorem 1166.1 gives $e/\sqrt\Delta\le\sqrt{16/3}+1/8<39/16$, whose square is less than $6-1/3072$. For $1/1024\le\Delta\le1$ apply the unchanged refinement $e^2\le(6-\Delta/3)\Delta$ of Theorem 1161.2; above one use $e\le2$. The zero case was already proved. This holds uniformly over limiting shapes; transfer to finite moving inputs requires return error $o(\sqrt{\Delta_t})$ and loss error $o(\Delta_t)$. $\square$
+
+## 1169. Critical-window decisions with the attaining qubit observable
+
+Use the four-dimensional qubit family in Lemma 1167.1 specialized as follows. Fix positive diagonal densities $A,T$, $a=A_{00}$, $b=T_{11}$, $A_{22}=A_{33}$ and $0<p,q<1$. Let $M$ swap $(b,0),(r,1)$ and have bright signs $+1,-1$ on environmental labels $2,3$, vanishing elsewhere. Set $\rho_h=X+h\mathcal T_X(M)$ and $U=-h\sqrt b|0\rangle\langle1|$. Define
+
+$$
+x=pa,\quad y=qb,\quad v=p(1-a-A_{11})+2\ell(x,y),\quad
+\alpha=v/2+y,\quad w=p(1-A_{11})+y.
+$$
+
+Then $\Delta(h)=\alpha h^2+O(h^3)$. These fixed positive profiles approach the qubit optima of Corollary 1167.2 by $b\to1$, $A_{11}\to0$, $a\to\min(1,q/p)$ with equal remaining bright weights.
+
+**Theorem 1169.1 (Measured and equal-active collective risks).** At a fixed faithful profile, if $h\downarrow0$ and integer $N$ satisfy $N\Delta(h)\to\lambda\in(0,\infty)$, the optimal equal-prior likelihood test of the repeated three-outcome spectral measurement of $M$ has limiting risk
+
+$$
+\Phi\!\left(-\frac12\sqrt{\lambda I_M/\alpha}\right),
+\qquad I_M=4\alpha^2/w.
+$$
+
+After this limit, the attaining profile approximation gives $I_M/\alpha\to C(p,q)$. If $p\ge q>0$ and $a=qb/p$, so the active masses satisfy $x=y$, the optimal collective quantum risk itself tends to
+
+$$
+\Phi\!\left(-\frac12\sqrt{\lambda I_{\rm full}/\alpha}\right),
+\qquad I_{\rm full}=8x+p(1-a-A_{11}).
+$$
+
+In its subsequent attaining profile limit $I_{\rm full}/\alpha\to(1+6q)/(1/2+q)$, equal to four at $p=q$. Equal active masses do not require equal retained populations.
+
+Proof. Under $X$ the measured baseline is $(w/2,w/2,1-w)>0$. The source and return probability derivatives are $(v/2,-v/2,0)$ and $(-y,y,0)$, respectively. Their difference is $(\alpha,-\alpha,0)$, giving $I_M$. The per-copy log likelihood has means $\pm h^2I_M/2+O(h^3)$ and variances $h^2I_M+O(h^3)$ under the two hypotheses. Its absolute size is $O(h)$, so the triangular-array Lindeberg condition holds. Since $Nh^2\to\lambda/\alpha$, the sum has normal limiting means $\pm\lambda I_M/(2\alpha)$ and variance $\lambda I_M/\alpha$. Threshold zero gives the stated risk; the limiting normal has no atom there. This establishes optimality for this specified measured experiment.
+
+When $x=y$, $X,\rho_h$ are diagonal in the coupled-pair symmetric/antisymmetric basis and the untouched coordinate basis. The linear tangent of $Y_h$ is diagonal there too. Pinch its remaining $O(h^2)$ offdiagonal to $\overline Y_h$. A fixed positive spectral floor and Taylor expansion in the first relative-entropy argument give $D(Y_h\Vert\overline Y_h)=O(h^4)$; the first derivative vanishes by the zero trace of their difference. Hence $\|Y_h^{\otimes N}-\overline Y_h^{\otimes N}\|_1\le\sqrt{2ND(Y_h\Vert\overline Y_h)}=o(1)$. The commuting pair's optimal quantum risk is its common-eigenbasis likelihood risk. The coupled baseline weights $x,x$ have derivative differences $2x,-2x$, and the two signed bright entries each contribute their baseline mass to the information; all others have zero first derivative. This gives $I_{\rm full}$ and the same normal calculation. Taking $b\to1$, $a\to q/p$, $A_{11}\to0$ gives the stated ratio.
+
+For actual finite-$t$ sources and returns, choose $t$ separately after each fixed profile and $h$, with return error $o(h^2)$ and loss error $o(h^2)$. Tensor telescoping over $N=O(h^{-2})$ changes either experiment by $o(1)$. The exact source $P$ and reference $Q_t$ are retained. No collective-optimality assertion for unequal active masses is made in this theorem; the next theorem treats a different, two-coordinate family. $\square$
+
+## 1170. Unequal active masses: a thermal Helstrom transfer
+
+For this theorem omit the signed source tangent and use only the swap on $(b,0),(r,1)$, with a two-dimensional environment. Fix $0<p<q<1$ and faithful diagonal $A,T$ such that $x=pa<y=qb$, where $a=A_{00}$, $b=T_{11}$. Keep the same physical $U=-h\sqrt b|0\rangle\langle1|$, $S=(1-h^2b)T$, $B=\sqrt A U$, $C=S+U^\dagger U$. The source is $X$ plus coupled coherence $h\ell(x,y)$. Put $w=x+y$, $\beta=y-x$, $\alpha=\ell(x,y)+y$.
+
+**Theorem 1170.1 (Thermal risk and common reverse deficiency for this physical pair).** At this fixed profile, $\Delta(h)=\alpha h^2+O(h^3)$ and $e_h^2/\Delta(h)\to4\alpha$. If $N\Delta(h)\to\lambda\in(0,\infty)$, the optimal equal-prior collective risk tends to
+
+$$
+\frac12-\frac14\|\theta_s-D(d)\theta_sD(d)^\dagger\|_1,\quad
+\theta_s=(1-s)\sum_{k\ge0}s^k|k\rangle\langle k|,\quad
+s=x/y,\quad d=\sqrt{\lambda\alpha/\beta}.
+$$
+
+Here $D$ is coherent-amplitude Weyl displacement. This risk is strictly below the midpoint position risk $\Phi(-\sqrt{\lambda\alpha/w})$, which is also the limit from repeated swap measurement. The infimum, over one common collective CPTP decoder observing only the original retained systems, of the maximum per-hypothesis half-trace reconstruction error tends to the displayed oscillator norm divided by four.
+
+Proof. The two coupled source eigenvalues give $D(\rho_h\Vert X)=h^2\ell(x,y)+O(h^4)$, and the Schur debit is $yh^2+O(h^4)$. The return coherence is $-hy\sqrt{1-h^2b}$; all diagonal changes are $O(h^2)$. Thus $(\rho_h-Y_h)/h$ tends to $\alpha$ times the swap, proving the exact trace coefficient. As $a,b\to1$ after the fixed-profile limit, it approaches the sharp value $4(\ell(p,q)+q)$.
+
+Replace $Y_h$ by its common-baseline linear comparator $X-hyM$, with $M$ the coupled swap. A fixed positive spectral floor makes the one-copy relative entropy $O(h^4)$ and the product trace error $O(\sqrt N h^2)=o(1)$. The pair splits into the coupled block of common mass $w$ and identical untouched lines. Observing these block labels preserves both states. Conditional on the active positions, $m\sim\operatorname{Bin}(N,w)$ qubits have diagonal $(y/w,x/w)$ and offdiagonals $h\ell(x,y)/w,-hy/w$. The exact half trace distance is the expectation of the conditional distances, with no extra factor $w$.
+
+In Guţă–Kahn v3 (1.1)–(1.2), $U(v)=\exp(i(v_x\sigma_x+v_y\sigma_y))$ and oscillator amplitude is $\sqrt{2\mu-1}(-u_y+iu_x)$, with $\mu=y/w$. Put $b_Q=\beta/w$. Rotation angles $-h\ell(x,y)/(wb_Q)$ and $hy/(wb_Q)$ give the stated coherences to first order. Replacing the conditional qubits by these orbit states again costs $O(\sqrt m h^2)=o(1)$. Take local parameters $\sqrt m$ times those angles. The oscillator displacement difference is
+
+$$
+\frac{\sqrt m\,h\alpha}{\sqrt{w\beta}}
+\longrightarrow\sqrt{\lambda\alpha/\beta},
+\qquad m/N\longrightarrow w,\quad Nh^2\longrightarrow\lambda/\alpha.
+$$
+
+The actual two channels in v3 Theorem 1.1 are uniform on bounded parameter boxes. On typical active-count events the parameters stay bounded and $m\to\infty$; the complement has vanishing probability and norm at most two. Trace contraction in both channel directions and trace-class continuity of Weyl displacement prove the matching trace-norm limit. Conditioning on active positions and pulling back oscillator Helstrom effects through the forward channel supplies physical collective POVMs.
+
+The inherited I §52 strictness argument applies with position variance $w/(2\beta)$. For completeness, Mehler's kernel is $K_s(u,v)=C_s\exp[-A_s(u^2+v^2)+B_suv]$, with $C_s>0$, $A_s=(1+s^2)/(2(1-s^2))$, $B_s=2s/(1-s^2)$ and $2A_s-B_s=\beta/w$. With position shift $z=\sqrt2d$, the displaced/original kernel ratio is $\exp[(\beta/w)z(u+v-z)]$. It differs from one on an open rectangle across the midpoint half-lines, for example around $(z/4,z)$. Thus the midpoint projection does not reduce the Hermitian kernel difference. Equality in the Helstrom variational bound would force that projection to contain the positive part and annihilate the negative part, hence reduce the difference. Strict improvement follows for every fixed $\lambda>0$. Its Gaussian midpoint risk has standardized half-separation $d\sqrt{\beta/w}=\sqrt{\lambda\alpha/w}$. The swap outcomes have local information $4\alpha^2/w$, giving the same classical limit.
+
+The retained source and return laws are $(p,q)$ and $(p+yh^2,q-yh^2)$, both with a fixed positive floor. Their one-copy relative entropy is $O(h^4)$, hence retained product half distance $D_{\rm ret}=o(1)$. If $D_{\rm joint}$ is the joint half distance, every common decoder has maximal half-trace error at least $(D_{\rm joint}-D_{\rm ret})/2$, while constant midpoint preparation gives at most $D_{\rm joint}/2$. These bounds prove the exact deficiency limit, by the inherited I §53 argument. This observation experiment uses source and return marginals; the reference law $Q_t$ is a separate object.
+
+As in Theorem 1169.1, choose finite $t$ last with one-copy return and loss errors $o(h^2)$. First take the fixed-profile critical-window limit, then the spectral-profile approximation; there is no uniform LAN estimate at a closing eigenvalue gap. $\square$
+
+## 1171. Sources, reproducible evidence, and the delivered scope
+
+The supplied research author proofs are preserved unchanged: [allocation and physical family](../../../replay/petz-sharp-1166/multiscale-schur-sharp-small-loss.txt), [uniform specialization](../../../replay/petz-sharp-1166/multiscale-uniform-marginal-threshold.txt), [measured and equal-active decisions](../../../replay/petz-sharp-1166/diagonal-schur-sharp-decision-transfer.txt), [qubit derivation](../../../replay/petz-sharp-1166/diagonal-schur-sharp-small-loss.txt), and [thermal transfer](../../../replay/petz-sharp-1166/diagonal-schur-thermal-helstrom.txt). The uniform source's missing $d\ge2$ qualifier is corrected in Proposition 1168.1, with $d=1$ stated separately. The [provenance manifest](../../../replay/petz-sharp-1166/provenance.json) records their exact SHA-256 values and separates the unchanged earlier audit inputs from the subsequently updated qubit proof.
+
+The physical log/root antecedents are XX Lemma 1117.1, I Theorem 77.1 and the unchanged Theorem 1161.2. The coefficient-four commutation theorem I §58 does not apply merely because retained $P,Q_t$ commute. I §§52–53 already give the Mehler and reverse-deficiency methods for a different physical pair; Theorem 1170.1 contributes the present active-copy normalization and transfer, not those general methods. [Guţă–Kahn, Local asymptotic normality for qubit states, v3, Eqs. (1.1)–(1.4), Theorem 1.1](https://arxiv.org/html/quant-ph/0512075v3) is the literature-attested LAN input; its locally checked contract and official-source hash are in the [source extract](../../../replay/petz-sharp-1166/audit/guta-kahn-v3-contract.txt). The allocation, physical realization and applications here are repo-derived ordinary mathematics. No exhaustive external-priority claim is made.
+
+The publication owner independently derived the allocation, support and common-label construction, exact three-marginal example, all-loss constants, equality recursion, threshold and conditional risks. Its [original audit](../../../replay/petz-sharp-1166/audit/multiscale-audit.txt) and [corrections](../../../replay/petz-sharp-1166/audit/proof-corrections.txt) retain the review-stage scope. The first supplied Pro review mistakenly imposed $\operatorname{Tr}_E Y=P$; the corrected Pro review withdraws that obstruction. Both are archived as attribution evidence, not substitutes for the column-Gram calculation. The separate [Pro thermal review](../../../replay/petz-sharp-1166/audit/thermal-helstrom-oracle-answer.txt) verifies active-copy LAN and deficiency but explicitly does not verify the trace witness or Mehler step. The [independent thermal audit](../../../replay/petz-sharp-1166/audit/thermal-independent-audit.txt) verifies those inherited dependencies as well.
+
+Run Python 3 with python-flint and assertions enabled: [portable replay](../../../replay/petz-sharp-1166/independent_replay.py), using 512-bit directed Arb and one thread. Its [output](../../../replay/petz-sharp-1166/replay-output.txt) certifies derivative signs at $10/11,11/12$, actual finite three-level returns with exponents $(0,1,3)$ and shared-row/shared-column edges, source and reference marginals, returned mass in zero-source rows, risk moments and the thermal calibration. The unchanged [original replay](../../../replay/petz-sharp-1166/audit/original_multiscale_replay.py) still reproduces its [original receipt](../../../replay/petz-sharp-1166/audit/original-multiscale-output.txt) byte for byte against the three preserved input manuscripts. Numerical fixtures supplement the general analytic proofs and do not establish uniform convergence rates.
+
+Formal Lean/kernel coverage remains outstanding. The scoped coefficient and all-loss results supplement request #1751, without replacing its unrestricted finite-channel target; the critical-window risk and original-retained-observation deficiency results supplement #1152 without proving its all-encoder memory obstruction for this different family. This append does not assert a uniform finite-$t$ coefficient, repeated-scale extension, arbitrary unequal-active-profile collective formula outside Theorem 1170.1, or unrestricted $C(d)$ solution.
+
+## 追加锚（本行以下为增补区）

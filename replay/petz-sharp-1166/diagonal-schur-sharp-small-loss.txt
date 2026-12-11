@@ -1,0 +1,156 @@
+Sharp small-loss ordinary Petz coefficient in the diagonal-marginal qubit Schur limit
+
+Use the physical qubit reference family and the actual partial trace from
+"Schur mass and ordinary Petz in a physical collapsing qubit reference"
+(Theory Continuation XXII, PR #1214). The root and log limit antecedent is
+Continuation I, Theorem 77.1. Write A for A/a, U for A_original^(-1/2)B/sqrt(c),
+and S for S_original/c. Then Tr A=1, Tr S=1-u with u=Tr U*U<1,
+and Tr sqrt(A) U=0. Set T=S/(1-u). For any joint source rho with
+actual retained P=diag(p,q), p+q=1, the established Schur formulas give
+
+    X = diag(p A,q T),
+    Y = p diag(A,0) + q (U,sqrt(S))^T (U*,sqrt(S)),
+    Delta = D(rho||X) - q log(1-u),   e = ||rho-Y||_1.
+
+Here the rightmost factor in Y is the adjoint of the column of operators.
+All limits use fixed blocks for each t -> 0. Source rank is arbitrary.
+Use the continuous logarithmic mean ell, with ell(x,x)=x and ell(x,0)=0.
+
+Theorem. Uniformly in the finite environment, all blocks, all source ranks,
+and P, the estimate
+
+    e <= sqrt(C(p,q) Delta) + K Delta  (0 <= Delta <= 1/2)
+
+holds for an absolute K, where
+
+    C(p,q) = 4(q+ell(p,q))  when p <= q,
+    C(p,q) = 2+4q           when p >= q.
+
+For every fixed p,q the coefficient is sharp as Delta decreases to zero
+in the family of physical Schur limits. For every 0<p,q<1 the lower
+approximation transfers to faithful sources and references at finite t
+with the exact same retained marginals. The sharp coefficient after
+taking the supremum over P is
+
+    max_{1/2 <= q <= 1} 4(q+ell(1-q,q)) = 5.057691476... .
+
+The uniform remainder is for the limiting model. No uniform estimate
+on the finite-t Schur errors is required for the finite physical lower
+approximations.
+
+Proof of the upper bound. First assume p,q>0. For any self-adjoint
+contraction M = [[J,K_0],[K_0*,L]], write
+
+    a_0 = Tr A K_0 K_0*,  b_0 = Tr T K_0* K_0,
+    x = p a_0,  y = q b_0.
+
+Let V be the second derivative at zero of
+f(s)=log Tr exp(log X+sM). In spectral bases of A and T the contribution
+to V of the two offdiagonal blocks is
+
+    2 sum_{ij} ell(p a_i,q t_j) |(K_0)_{ij}|^2 <= 2 ell(x,y).
+
+Indeed ell(x,y)=integral_0^1 x^r y^(1-r) dr. Hölder on the weighted
+sum at each r proves superadditivity in the displayed form, including
+zero weights. The two diagonal contributions before subtracting the
+nonnegative squared mean are at most Tr p A J^2+Tr q T L^2, since
+ell(v,w)<=(v+w)/2. The diagonal blocks of M^2<=I imply
+
+    V <= 1-x-y+2 ell(x,y).
+
+The scalar remainder in the Gibbs variational bound is independent of
+X and dimension. To see this, write Z(s)=Tr exp(log X+sM), G=log X+sM.
+The j-th derivative for j=1,2,3 is j! times an integral over the simplex
+r_0+...+r_j=1 of traces of products of exp(r_i G) and copies of M.
+This follows by differentiating the exponential or expanding its
+Dyson series. Noncommutative trace Hölder with exponents 1/r_i on the
+exponentials and infinity on M bounds each integrand by Z(s). Therefore
+|Z^(j)(s)/Z(s)|<=1 and |f'''(s)|<=6. In particular
+
+    Tr M(rho-X) <= D(rho||X)/s + s V/2 + s^2   (s>0).
+
+The two diagonal blocks of Y-X contribute at most 2 q u in absolute
+trace pairing with M. Cauchy-Schwarz bounds the offdiagonal contribution
+by 2 q sqrt(u(1-u)b_0). Put delta_0=-q log(1-u). Since q u<=delta_0,
+Young's inequality bounds the offdiagonal contribution by
+delta_0/s+s y. Combining the estimates for the *same* M gives
+
+    Tr M(rho-Y) <= Delta/s + s(V/2+y) + 2 Delta + s^2.
+
+Now 2V+4y <= 2-2x+2y+4 ell(x,y). This increases with y, so its maximum
+over 0<=x<=p, 0<=y<=q occurs with y=q. For x>0 the function ell(x,q)
+is strictly concave in x. Its derivative at x=q is 1/2 by the integral
+formula, so the maximum over x occurs at min(p,q). Substitution gives
+C(p,q). Choose s=2 sqrt(Delta/C(p,q)) for Delta>0 and take the
+supremum over M. The explicit remainder is (2+4/C(p,q)) Delta,
+hence K=4 suffices. When Delta=0 the formula for the loss implies
+u=0 and rho=X (for q>0), so e=0. At p=0 the actual rare compression of Y is (1-u)T and rho
+is supported on that compression. With F denoting root fidelity,
+F(rho,Y)^2=(1-u) F(rho,T)^2 >= (1-u) exp(-D(rho||T))=exp(-Delta).
+Fuchs–van de Graaf gives e<=2 sqrt(1-exp(-Delta)).
+At q=0 use ordinary Pinsker for the bright branch. These establish
+the endpoints of the same upper bound.
+
+Proof of sharpness. Fix 0<p,q<1 and use a four-dimensional physical
+environment with basis e_0,e_1,e_2,e_3. Take faithful diagonal A,T of
+trace one. Let T_11=b tend to one. Let A_00=a tend to min(1,q/p),
+with A_11 tending to zero and A_22=A_33=(1-a-A_11)/2. Choose all
+fixed profiles with strictly positive entries. Use the contraction M
+whose offdiagonal block is |e_0><e_1|, whose rare diagonal block is
+zero, and whose bright diagonal block equals +1 on e_2, -1 on e_3,
+and zero elsewhere. It is a swap on the coupled pair of coordinates,
+with the indicated diagonal signs on orthogonal coordinates. It
+has zero X-mean. Its Hessian value is
+
+    V=p(1-a-A_11)+2 ell(p a,q b).
+
+Define the logarithmic mean operator
+T_X(M)=integral_0^1 X^r M X^(1-r) dr. For small h>0 take
+rho_h=X+h T_X(M). The derivative has zero partial trace: the two
+bright signed diagonal terms cancel and the only offdiagonal
+environment entry is |e_0><e_1|. Thus rho_h is faithful for small h
+and has exactly P. The derivative of log at X is the inverse of T_X,
+as seen entrywise in an eigenbasis. Differentiating relative entropy
+at X along this trace-zero perturbation gives
+
+    D(rho_h||X) = h^2 V/2 + O(h^3),
+    Tr M(rho_h-X) = h V.
+
+Set U=-h sqrt(b) |e_0><e_1|, S=(1-h^2 b)T, B=sqrt(A)U
+and C=S+U*U. Then Tr B=0, Tr A=Tr C=1, and S>0. These are genuine
+Schur blocks for the faithful reference at each h and t>0.
+Here Delta/h^2 tends to V/2+q b. The pairing of Y-X with M is
+-2 q h b sqrt(1-h^2 b). Its diagonal contributions vanish, since
+the added bright rank-one block is supported on e_0 and the rare
+observable block is zero. Consequently
+
+    liminf_{h -> 0} e^2/Delta >= (V+2 q b)^2/(V/2+q b) = 2V+4 q b.
+
+For each fixed profile the tangent rho_h-Y_h has sign M on its
+nonzero first-order blocks. In the coupled pair it is the swap
+times ell(p a,q b)+q b>0. On the two signed coordinates it is the
+original signed diagonal tangent. Its remaining first-order entries
+vanish. Consequently the displayed liminf is an exact limit.
+
+Now approach the indicated A,T profile limit. If p<=q this is
+4(q+ell(p,q)), and if p>=q it is 2+4q. For each h and each profile,
+the established t -> 0 convergence applies to the actual finite
+CPTP partial trace, reference, and return without changing P.
+For a sequence of positive profiles and decreasing h, choose positive
+t separately at each index so the return and loss errors are o(h)
+and o(h^2), respectively. This diagonal choice transfers any strict
+lower approximation to finite, faithful physical inputs, with the
+loss arbitrarily small. For q=0 a balanced binary reference and a
+diagonal perturbation give coefficient 2. For p=0 choose rho supported
+on the rare subspace with environmental state T, use U with squared
+norm u on the same coupled pair, and let T_11 approach 1. The matching
+pairing as u decreases to zero gives ratio at least 4 T_11. This
+attains the endpoint coefficient 4 as a supremum.
+
+Scalar maximum. For q<=1/2 the coefficient is at most 4. For q>=1/2
+the derivative of q+ell(1-q,q) decreases strictly by strict
+concavity of the integral for ell, equals 1 at 1/2, and tends to
+minus infinity at 1 (also immediate from the explicit logarithm).
+Thus there is a unique interior maximum. In z=2q-1 the expression
+is 2+2z+2z/atanh(z). The quoted decimals are numerical evaluations
+of this exact one-variable maximum (q=0.9092575396...).

@@ -1,0 +1,11 @@
+## 1169. Critical-window decisions with the attaining qubit observable
+
+Use the four-dimensional qubit family in Lemma 1167.1 specialized as follows. Fix positive diagonal densities $A,T$, $a=A_{00}$, $b=T_{11}$, $A_{22}=A_{33}$ and $0<p,q<1$. Let $M$ swap $(b,0),(r,1)$ and have bright signs $+1,-1$ on environmental labels $2,3$, vanishing elsewhere. Set $\rho_h=X+h\mathcal T_X(M)$ and $U=-h\sqrt b|0\rangle\langle1|$. Define
+
+$$
+x=pa,\quad y=qb,\quad v=p(1-a-A_{11})+2\ell(x,y),\quad
+\alpha=v/2+y,\quad w=p(1-A_{11})+y.
+$$
+
+Then $\Delta(h)=\alpha h^2+O(h^3)$. These fixed positive profiles approach the qubit optima of Corollary 1167.2 by $b\to1$, $A_{11}\to0$, $a\to\min(1,q/p)$ with equal remaining bright weights.
+

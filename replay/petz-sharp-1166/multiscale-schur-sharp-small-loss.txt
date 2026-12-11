@@ -1,0 +1,200 @@
+Sharp ordinary Petz small-loss coefficients for every diagonal-marginal Schur hierarchy
+
+Use the finite-dimensional, distinctly ordered physical Schur hierarchy
+in Theory Continuation XXII §1161 (PR #1214). Normalize each upper
+Cholesky column by sqrt(a_j). Its diagonal block is
+sqrt((1-u_j) T_j), where T_j>0 is a density, and its strictly upper
+blocks are U_ij for i<j with u_j=sum_(i<j) ||U_ij||_HS^2<1.
+Write V_j for this full unit column. The actual reference is the normalized D_t L*L D_t, where L
+is the unnormalized column factor from §1161. Its marginal Q_t
+is obtained from column Gram traces. The source rho has exact
+retained marginal P=diag(p_1,...,p_d) and arbitrary coherence
+and rank. The row Gram Y of the weighted columns is the ordinary
+Petz return. Its marginal is determined by the return formula. The actual Schur limits are
+
+    Y = sum_j p_j V_j V_j*,
+    X = diag_j(p_j T_j),
+    Delta = D(rho||X) + delta,   delta = -sum_j p_j log(1-u_j).
+
+All norm and loss statements refer to the limiting pair, except the
+finite-parameter lower transfer below. Use the continuous logarithmic
+mean ell with ell(x,0)=ell(0,y)=0.
+
+For fixed p define a compact feasible set of nonnegative allocations
+x_ij,y_ij for ordered pairs i<j by the constraints
+
+    sum_(j>i) x_ij + sum_(k<i) y_ki <= p_i  for each i.
+
+Define C(p) as the maximum over this set of
+
+    2 + sum_(i<j) [-2 x_ij + 2 y_ij + 4 ell(x_ij,y_ij)].
+
+Then for every rho and fixed profile in the physical Schur hierarchy,
+
+    ||rho-Y||_1 <= sqrt(C(p) Delta) + 4 Delta.
+
+The coefficient C(p) is sharp for Delta decreasing to zero, for
+every p and distinct set of exponents. When all p_i>0, the lower
+approximations have faithful finite-t sources and references. A
+single dimension-independent constant suffices for every d>=2 and
+p, and is itself sharp over the collection:
+
+    C_* = max_(1/2<=q<=1) 4(q+ell(1-q,q))
+        = 5.057691476... .
+
+For d=1 the allocation formula gives 2 and the result is Pinsker
+with its balanced binary perturbation. For d=2 the formula gives
+the two explicit regimes of diagonal-schur-sharp-small-loss.txt.
+
+Proof of the upper bound. Let M be a self-adjoint contraction with
+blocks M_ij and set
+
+    x_ij = p_i Tr T_i M_ij M_ji,
+    y_ij = p_j Tr T_j M_ji M_ij.
+
+The diagonal blocks of M^2<=I prove feasibility. The square of the
+observable on block i gives the available budget. For the Hessian
+W of log Tr exp(log X+sM) at zero, use the support of X, compressing
+M to that support inside this log trace. The logarithmic mean
+calculation and trace Hölder remainder in the qubit proof give
+
+    W <= 1 - sum_(i<j)(x_ij+y_ij) + 2 sum_(i<j) ell(x_ij,y_ij),
+    Tr M(rho-X) <= D(rho||X)/s + s W/2 + s^2.
+
+For the first inequality, each diagonal block has arithmetic-mean
+variance at most p_i Tr T_i M_ii^2. Each pair of cross blocks has
+variance at most 2 ell(x_ij,y_ij) by weighted Hölder. If a retained
+mass is zero its pair contributes zero to the Hessian. The
+contraction bound still charges the full ambient M in its
+diagonal block inequality. The support compression is legitimate
+because positivity and the exact marginal place rho in supp X.
+
+For each column j split V_j into its j-block and its strictly
+upper part. The difference Y-X is the sum of the changed j-block
+terms, the Gram operators of the strictly upper parts, and their
+offdiagonal cross terms. The first two have total trace norms
+bounded by 2 sum_j p_j u_j<=2 delta. For the cross term of column j,
+the Cauchy-Schwarz bound in the direct sum of Hilbert-Schmidt spaces
+is
+
+    2 sqrt(p_j u_j) sqrt(sum_(i<j) y_ij),
+
+where we used sqrt(1-u_j)<=1. Young's inequality bounds the sum of
+these terms by delta/s+s sum_(i<j) y_ij. Thus
+
+    Tr M(rho-Y) <= Delta/s + s(W/2+sum y_ij) + 2 Delta+s^2.
+
+By construction 2W+4 sum y_ij<=C(p), and C(p)>=2 by the zero
+allocation. Optimize with s=2 sqrt(Delta/C(p)); Delta=0 follows
+by letting s decrease to zero. Take the supremum over M.
+
+By Hölder, sum ell(x_ij,y_ij)<=ell(X_0,Y_0), where X_0=sum x_ij,
+Y_0=sum y_ij, and X_0+Y_0<=1. When X_0+Y_0>0 introduce
+p'=X_0/(X_0+Y_0) and q'=1-p'. By homogeneity the objective is
+at most 2+(X_0+Y_0)(-2 p'+2 q'+4 ell(p',q')), hence is at most
+the maximum of 2 and the maximum on p'+q'=1. On that boundary its
+value is 4(q'+ell(p',q')). For q'<1/2 this is at most 4 since
+ell<=1/2. For q'>=1/2 the formula is the claimed C_*.
+The exactly attaining scalar q is characterized in the qubit proof.
+
+Proof of sharpness at every fixed p. Start with any feasible
+allocation, including any maximizer. Assign a distinct pair of
+environmental basis labels to every edge i<j: one label of type
+(i,ij) and one of type (j,ij). Assign two more distinct labels to
+each vertex i for its unused mass. A common finite environment
+with all these labels suffices. For p_i>0 let a limiting diagonal
+T_i put mass x_ij/p_i on its outgoing edge labels, y_ki/p_i on
+its incoming labels, and half of its remaining mass on each of
+its two unused-mass labels. For p_i=0 choose any T_i. Replace
+these limiting densities by positive diagonal T_i using
+arbitrarily small mixing with the uniform density. The two
+unused-mass labels of each vertex keep equal weights.
+
+Let M swap the two joint coordinates for each edge, supported
+on their indicated retained vertices. It acts by opposite unit
+signs on the two unused-mass coordinates of each vertex and
+vanishes on every other coordinate. These subspaces are
+orthogonal, so M is a contraction. It has zero X-mean. With
+the actual positive profiles, write b_ij for the T_j mass on
+the label of type (j,ij) and put X_ij=p_i times the T_i mass
+on (i,ij), Y_ij=p_j b_ij. The Hessian W equals twice the sum
+of ell(X_ij,Y_ij), plus the total X mass of the signed coordinates.
+In the profile limit this tends to 1-sum(x_ij+y_ij)+2 sum ell.
+The signed coordinates account for all limiting mass not allocated
+to edges.
+
+Use rho_h = X+h T_X(M) as in the qubit proof, taking the logarithmic
+mean on supp X and extending by zero. The partial trace of the
+tangent vanishes, since the two signed diagonal contributions
+cancel on each vertex and the environmental labels within each
+pair are distinct. The states are faithful on the positive-retained
+support for small h and have exactly P. Their entropy is
+D(rho_h||X)=h^2 W/2+O(h^3) and the pairing is h W.
+
+For upper Cholesky column j put, on each edge i<j,
+
+    U_ij = -h sqrt(b_ij) |(i,ij)><(j,ij)|.
+
+The j-diagonal block is sqrt((1-u_j)T_j) as above. Each column has
+squared Hilbert-Schmidt norm one. Every offdiagonal Gram block
+has trace zero. Indeed the diagonal-times-edge product has
+different source and target environmental labels and the
+edge-times-edge bridges in a shared row have orthogonal output
+labels. Call the constructed triangular factor L_h. Its positive
+diagonal blocks make it invertible. In particular for every
+finite t>0 and D_t=diag_i(t^alpha_i) tensor I,
+
+    sigma_(t,h) = D_t L_h* L_h D_t / sum_i t^(2 alpha_i),
+    Tr_E sigma_(t,h) = diag_i(t^(2 alpha_i)) / sum_i t^(2 alpha_i).
+
+Indeed Tr_E (L_h* L_h) has diagonal entries equal to the column
+norm squares, all one, and offdiagonal entries zero by the
+preceding computation. The source satisfies Tr_E rho_h=P
+separately by the tangent cancellation. In contrast, the
+return Y is the row Gram L_h (P tensor I) L_h*. Its retained
+row masses can differ from p_i. When p_i=0, a column from j>i
+can contribute positive returned mass in block i. That term
+is legitimate and participates in the actual trace residual.
+For instance with two retained states take p=(0,1), A=T=I/2
+on a two-dimensional environment, S=3I/8,
+U=|e_0><e_1|/2 and L_h=[[sqrt(A),U],[0,sqrt(S)]] for this fixture.
+Then Tr_E L_h*L_h=I, Tr_E rho=diag(0,1) for rho supported on
+the rare T, and Tr_E Y=diag(1/4,3/4).
+
+The linear contribution of this return to Tr M(Y-X) is
+-2h sum Y_ij. Directly for edge i<j, the column's sqrt((1-u_j)T_j)
+multiplies the input label by sqrt((1-u_j)b_ij). Quadratic blocks
+have zero linear tangent. With y_0=sum Y_ij we have delta/h^2 -> y_0
+and Delta/h^2 -> W/2+y_0. Thus, whenever W/2+y_0>0,
+
+    liminf e^2/Delta >= (W+2 y_0)^2/(W/2+y_0) = 2W+4 y_0.
+
+For an allocation maximizing the objective, the limiting right
+side is C(p)>=2, so the positivity condition holds at sufficiently
+close faithful profiles. This proves sharpness. Passing to finite
+t for each fixed h and positive profile uses the established
+Schur limits and retains P exactly. The d=2 maximizing qubit
+profiles, or the exact d=2 allocation formula, show that the
+uniform constant is attained as a supremum. For fixed d>2 one
+can also take p supported on a pair of vertices and then, if
+faithful P is desired, let the positive surplus masses tend to
+zero using the same feasible pair allocation. No claim of a
+uniform finite-t approximation is needed.
+
+Uniform strict gap at all losses. In every dimension and for every
+diagonal P, the same limiting residual obeys
+
+    e^2 <= (6 - 1/3072) Delta.
+
+For z in [0,1), the power series gives atanh(z)/z >= 1/(1-z^2/3).
+Indeed the coefficient inequality is 3^n >= 2n+1 for all n>=0.
+Thus the scalar expression for C_* is at most
+4+2z-(2/3)z^2 <=16/3. At 0<Delta<=1/1024 the small-loss
+proof gives e/sqrt(Delta) <=sqrt(16/3)+1/8 <39/16, whose
+square is less than 6-1/3072. At 1/1024<=Delta<=1 the
+uniform finite-loss gap (6-Delta/3) from §1161 implies the
+claimed bound. At Delta>=1 use e<=2. The endpoint Delta=0
+is already covered. This gap is for the actual limiting model
+over all finite shapes. It also excludes strictly super-six
+finite scores along any approximating sequence whose error
+in e is o(sqrt(Delta_t)) and whose error in Delta is o(Delta_t).

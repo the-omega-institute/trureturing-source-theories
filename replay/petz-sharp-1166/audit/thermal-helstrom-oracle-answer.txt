@@ -1,0 +1,217 @@
+Independent audit: Helstrom limit and reverse deficiencyConclusion: The central LAN transfer is correctly normalized. In particular, the random number of active copies does not introduce an additional factor of  $w$  into the final displacement. The proposed displacement
+$$\boxed{d=\sqrt{\frac{L\alpha}{\beta}}}$$
+is correct, provided  $N\Delta(h)\to L$  and  $\Delta(h)=\alpha h^2+O(h^3)$ .I find no missing factor of two in the Guță–Kahn rotation convention, the Weyl displacement, or the equal-prior Helstrom formula.There are, however, a few details worth making explicit in the proof, particularly the distinction between the active-copy count and the original sample size.1. Conditional active-copy normalizationThe baseline on the coupled two-coordinate subspace is
+$$X_{\mathrm{pair}}=
+\begin{pmatrix}
+y&0\\
+0&x
+\end{pmatrix},
+\qquad w=x+y.$$
+Its normalized conditional state is
+$$\rho_0=
+\begin{pmatrix}
+\mu&0\\
+0&1-\mu
+\end{pmatrix},
+\qquad
+\mu=\frac yw.$$
+The untouched coordinate lines have identical states under the two hypotheses. The coupled block therefore occurs with probability  $w$ , independently of the hypothesis.For  $N$  original copies, the number of active copies is exactly
+$$m\sim\operatorname{Bin}(N,w).$$
+In particular,
+$$\mathbb E[m]=Nw,\qquad
+\operatorname{Var}(m)=Nw(1-w),$$
+and
+$$\frac mN\longrightarrow w
+\quad\text{in probability}.$$
+This is the correct normalization. The conditional experiment has  $m$  qubits, not  $N$  qubits.Because the block decomposition is orthogonal and has the same block probabilities under both hypotheses, measuring the block labels loses no information. The exact trace distance satisfies
+$$D_{\mathrm{joint}}^{(N)}
+=
+\sum_{m=0}^{N}
+\Pr\{M=m\}\,D_m,$$
+where  $D_m$  is the conditional half trace distance of the two  $m$ -qubit experiments.There is no additional factor  $w$  multiplying  $D_m$ .2. Guță–Kahn rotation and displacementThe relevant conventions in Guță–Kahn are particularly important here.Their equation (1.1) uses
+$$U(v)=\exp(i(v_x\sigma_x+v_y\sigma_y))$$
+and the reference state
+$$\rho_0=\operatorname{diag}(\mu,1-\mu),
+\qquad
+\mu>\frac12.$$
+Their equation (1.2) gives
+$$\phi^u
+=
+D\big(\sqrt{2\mu-1}\,\alpha_u\big)
+\phi^0
+D\big(\sqrt{2\mu-1}\,\alpha_u\big)^*,$$
+where
+$$\alpha_u=-u_y+iu_x.$$
+These are exactly the conventions needed here. arXiv+1Set
+$$b_Q=2\mu-1=\frac{\beta}{w}.$$
+For a real off-diagonal entry  $c$ , the first-order expansion is
+$$e^{i\theta\sigma_y}\rho_0e^{-i\theta\sigma_y}
+=
+\begin{pmatrix}
+\mu&-\theta b_Q\\
+-\theta b_Q&1-\mu
+\end{pmatrix}
++O(\theta^2).$$
+Consequently, the two signed rotation angles are
+$$\theta_0=-\frac{hl}{w b_Q},
+\qquad
+\theta_1=\frac{hy}{w b_Q}.$$
+The signs are correct for the specified off-diagonal entries  $hl/w$  and  $-hy/w$ .In the Guță–Kahn parametrization, the local parameter is  $u_y=\sqrt m\,\theta$ . Thus the oscillator displacement parameters are
+$$z_0=\sqrt{b_Qm}\,\frac{hl}{w b_Q},$$
+
+$$z_1=-\sqrt{b_Qm}\,\frac{hy}{w b_Q}.$$
+Their difference, up to an irrelevant common sign, is
+$$\boxed{
+|z_0-z_1|
+=
+\frac{\sqrt m\,h(l+y)}
+{w\sqrt{b_Q}}
+=
+\frac{\sqrt m\,h\alpha}
+{\sqrt{w\beta}}.
+}$$
+This is the important normalization identity.Since
+$$N\Delta(h)\longrightarrow L,
+\qquad
+\Delta(h)=\alpha h^2+O(h^3),$$
+we obtain
+$$Nh^2\longrightarrow\frac L\alpha.$$
+Combining this with  $m/N\to w$ ,
+$$|z_0-z_1|
+\longrightarrow
+\alpha\sqrt{\frac{L}{\alpha\beta}}
+=
+\boxed{\sqrt{\frac{L\alpha}{\beta}}}.$$
+Thus the proposed  $d$  is correct.A useful distinction: if the scaling assumption had instead been  $Nh^2\to L$ , the answer would be  $\alpha\sqrt{L/\beta}$ . The extra conversion by  $\alpha$  is essential here.3. Fixed-profile approximation and the condition  $Nh^2=O(1)$ This part of the proof is valid, but the quantitative estimates should be stated explicitly.Fix  $x,y$ , with  $0<x<y$ . All relevant one-copy states and the straight-line interpolation between them have a strictly positive spectral lower bound for sufficiently small  $h$ .Suppose two density matrices  $\rho_h,\sigma_h$  satisfy
+$$\rho_h-\sigma_h=O(h^2).$$
+On a set of density matrices with eigenvalues bounded below by  $\kappa>0$ , relative entropy has a uniform quadratic upper bound:
+$$D(\rho_h\Vert\sigma_h)
+\le C_\kappa\|\rho_h-\sigma_h\|_2^2
+=O(h^4).$$
+Tensor additivity and Pinsker therefore give
+$$\begin{aligned}
+D(\rho_h^{\otimes m}\Vert\sigma_h^{\otimes m})
+&=O(mh^4),\\
+\frac12\|\rho_h^{\otimes m}-\sigma_h^{\otimes m}\|_1
+&=O(\sqrt m\,h^2).
+\end{aligned}$$
+Since
+$$m\le N,\qquad Nh^2=O(1),$$
+we have
+$$\sqrt m\,h^2
+\le \sqrt N\,h^2
+= h\sqrt{Nh^2}
+\longrightarrow0.$$
+This establishes both replacements:Replacing the exact physical pair by the common-baseline linear-tangent pair.Replacing the conditional qubits by the corresponding exact rotation-orbit qubits.The second replacement also requires that the quadratic remainder in the rotation approximation be uniform in the fixed profile. This follows from the positive spectral floor and the fixed values of  $x,y$ .Important qualification: This is a fixed-profile argument. Its constants need not remain uniform as  $a,b\to1$ , or as  $x/y\to1$ . That is harmless because the sharp-coefficient limit is taken after the LAN limit.4. Application of the two-way LAN theoremGuță–Kahn Theorem 1.1 supplies two channels:
+$$T_m:\mathcal T((\mathbb C^2)^{\otimes m})
+\longrightarrow\mathcal T(\mathcal H),$$
+
+$$S_m:\mathcal T(\mathcal H)
+\longrightarrow\mathcal T((\mathbb C^2)^{\otimes m}),$$
+such that, uniformly for bounded local parameters,
+$$\|T_m(\rho_m^u)-\phi^u\|_1\to0,$$
+
+$$\|\rho_m^u-S_m(\phi^u)\|_1\to0.$$
+The uniformity is over bounded intervals of the local parameter. It is precisely what the present application needs. arXiv+1Indeed, on events
+$$\left|\frac mN-w\right|\le\varepsilon_N,
+\qquad \varepsilon_N\to0,$$
+the two local parameters remain bounded, since
+$$\sqrt m\,h=O(1).$$
+The displacement difference converges to  $d$ , and displacement is trace-norm continuous on the fixed thermal state.The complement has probability tending to zero. Since half trace distance is at most one, its contribution vanishes.Therefore the original collective experiment has the limiting Helstrom error
+$$\boxed{
+P_{\mathrm{err}}^{(N)}
+\longrightarrow
+\frac12-\frac14
+\left\|
+\theta_s-D(d)\theta_sD(d)^*
+\right\|_1,
+}$$
+where
+$$s=\frac xy,\qquad
+\theta_s=(1-s)\sum_{k\ge0}s^k|k\rangle\langle k|,
+\qquad
+d=\sqrt{\frac{L\alpha}{\beta}}.$$
+The equal-prior Helstrom normalization is correct: for two density matrices  $\rho_0,\rho_1$ ,
+$$P_{\mathrm{err}}^{\mathrm{Hel}}
+=\frac12-\frac14\|\rho_0-\rho_1\|_1.$$
+Attainment by physical collective measurementsThe forward LAN channel gives an actual physical measurement construction.Let  $E$  be the optimal oscillator Helstrom effect. The corresponding qubit measurement is
+$$\{T_m^*(E),\,T_m^*(I-E)\}.$$
+Because  $T_m$  is trace-preserving and completely positive, its adjoint is unital and completely positive. Thus these are legitimate POVM effects.One first observes the active-block positions, then applies the conditional measurement to the  $m$  active qubits. This attains the limiting error. No assumption that the oscillator measurement itself is directly implementable on the original physical system is needed.5. Midpoint Gaussian comparisonThe stated thermal variance is also correctly normalized.For the thermal state  $\theta_s$ ,
+$$\operatorname{Var}(Q)
+=\frac12\frac{1+s}{1-s}
+=\frac{x+y}{2(y-x)}
+=\frac{w}{2\beta}.$$
+A real Weyl displacement  $D(d)$  translates  $Q$  by  $\sqrt2d$ . The equal-prior midpoint threshold therefore has standardized separation
+$$\frac{d}{\sqrt{2\operatorname{Var}(Q)}}
+=
+d\sqrt{\frac{\beta}{w}}
+=
+\sqrt{\frac{L\alpha}{w}}.$$
+Hence its error is
+$$\boxed{\Phi\left(-\sqrt{\frac{L\alpha}{w}}\right).}$$
+This agrees with the expression in the question.The oscillator Helstrom measurement can strictly improve on this midpoint Gaussian measurement when  $L>0$ , provided the cited nonzero off-diagonal Mehler-kernel block argument from Theory I is established for this same thermal parameter and displacement convention.The LAN calculation itself does not establish that strict inequality; it transfers whatever strict oscillator comparison has independently been proved.6. Reverse deficiency: the marginal argumentI agree with the proposed lower and upper bounds. Here it is useful to distinguish the two different trace distances.Write the joint hypotheses as  $\rho_0^{(N)},\rho_1^{(N)}$ , and their retained-system marginals as  $\eta_0^{(N)},\eta_1^{(N)}$ .Suppose the retained marginals are products of one-copy states, with one marginal equal to the common reference  $P$ , and the other differing from it by  $O(h^2)$  in its diagonal populations.The classical relative entropy estimate, using the positive population floor, gives
+$$D_{\mathrm{cl}}(P\Vert Q_h)=O(h^4).$$
+Consequently,
+$$\begin{aligned}
+D_{\mathrm{cl}}(P^{\otimes N}\Vert Q_h^{\otimes N})
+&=O(Nh^4)\\
+&\longrightarrow0.
+\end{aligned}$$
+Pinsker implies
+$$\boxed{
+\frac12\|\eta_0^{(N)}-\eta_1^{(N)}\|_1
+\longrightarrow0.
+}$$
+This is the required marginal indistinguishability.Now let  $\mathcal R_N$  be any common decoder from the retained system to the joint output, and put
+$$\sigma_i^{(N)}
+=\mathcal R_N(\eta_i^{(N)}).$$
+Define its maximum half-trace reconstruction error by
+$$\epsilon_N
+=
+\max_{i=0,1}
+\frac12\|\sigma_i^{(N)}-\rho_i^{(N)}\|_1.$$
+The triangle inequality and contractivity give
+$$\begin{aligned}
+\frac12\|\rho_0^{(N)}-\rho_1^{(N)}\|_1
+&\le
+\frac12\|\rho_0^{(N)}-\sigma_0^{(N)}\|_1\\
+&\quad+
+\frac12\|\sigma_0^{(N)}-\sigma_1^{(N)}\|_1\\
+&\quad+
+\frac12\|\sigma_1^{(N)}-\rho_1^{(N)}\|_1\\
+&\le 2\epsilon_N+
+\frac12\|\eta_0^{(N)}-\eta_1^{(N)}\|_1.
+\end{aligned}$$
+Thus
+$$\epsilon_N\ge
+\frac12\left[
+\frac12\|\rho_0^{(N)}-\rho_1^{(N)}\|_1
+-
+\frac12\|\eta_0^{(N)}-\eta_1^{(N)}\|_1
+\right].$$
+Taking limits yields
+$$\liminf_N\epsilon_N
+\ge
+\frac14
+\|\theta_s-D(d)\theta_sD(d)^*\|_1.$$
+Matching upper boundThere is a particularly simple common decoder: ignore its input and prepare
+$$\bar\rho_N=
+\frac12\big(\rho_0^{(N)}+\rho_1^{(N)}\big).$$
+Its maximum reconstruction error is exactly
+$$\begin{aligned}
+\max_i\frac12\|\bar\rho_N-\rho_i^{(N)}\|_1
+&=\frac14\|\rho_0^{(N)}-\rho_1^{(N)}\|_1.
+\end{aligned}$$
+Therefore
+$$\boxed{
+\lim_N\delta_{\mathrm{rev},N}
+=
+\frac14
+\|\theta_s-D(d)\theta_sD(d)^*\|_1.
+}$$
+This establishes the claimed reverse deficiency, for the maximum half-trace-error convention.The argument is stronger than a merely asymptotic LAN lower bound: the finite- $N$  inequality applies to every common decoder, including decoders that are not product channels and are allowed arbitrary collective processing.7. Corrections and qualificationsHere is my final audit table.ItemFindingActive-copy countCorrect:  $\operatorname{Bin}(N,w)$ Conditional diagonal stateCorrect:  $(y/w,x/w)$ Thermal parameterCorrect:  $s=x/y$ Rotation anglesCorrect, including signsGuță–Kahn local parameter $u_y=\sqrt m\,\theta$ Weyl displacementCorrectRandom-block normalizationCorrectLimiting displacement $d=\sqrt{L\alpha/\beta}$ Fixed-profile approximationCorrect under  $Nh^2=O(1)$ Equal-prior Helstrom factorCorrect:  $1/4$  multiplying the trace normPhysical POVM attainmentCorrect via the adjoint forward LAN channelMarginal indistinguishabilityCorrect under the stated product-marginal and spectral-floor assumptionsReverse deficiencyCorrect:  $1/4$  multiplying the oscillator trace normTwo qualifications should accompany the theorem.1. The sharp small-loss coefficient is a separate assertion. The LAN argument establishes the fixed-profile limit. It does not by itself prove that the two-coordinate witness has trace ratio tending to  $4\alpha$ , or that this approaches the previously established universal sharp coefficient.2. The strict oscillator improvement is a separate lemma. It must be justified using the actual Mehler-kernel calculation, not inferred merely from the existence of LAN.I could not retrieve diagonal-schur-sharp-small-loss.txt or the cited Theory I sections from the accessible Library search results. Consequently, I have not independently certified the definition and positivity properties of  $\ell(x,y)$ , the original trace-ratio calculation, or the Mehler-kernel strictness lemma.Final verdictLAN transfer verified conditionallyThe central exact local Helstrom and reverse-deficiency transfer is mathematically consistent. I find no normalization correction to the proposed oscillator displacement or limiting risks.The most important identity to preserve in the written proof is
+$$\underbrace{\sqrt{m}\,h}_{\text{active-copy scaling}}
+\underbrace{\frac{\alpha}{\sqrt{w\beta}}}_{\text{conditional LAN calibration}}
+\longrightarrow
+\underbrace{\sqrt{\frac{L\alpha}{\beta}}}_{\text{physical oscillator displacement}}.$$
+The order of limits must remain: first  $N\to\infty$  at fixed profile, then  $a,b\to1$ .The reverse deficiency proof is also complete under the stated marginal hypotheses. Its lower bound uses indistinguishability of the retained marginals, while its upper bound uses constant midpoint preparation. These two arguments match exactly.Recommendation: Approve the fixed-profile Helstrom and reverse-deficiency transfer, conditional on the stated physical-pair expansions and marginal assumptions. Do not treat this audit as independent verification of the separate sharp-witness and strict-Mehler-kernel claims.

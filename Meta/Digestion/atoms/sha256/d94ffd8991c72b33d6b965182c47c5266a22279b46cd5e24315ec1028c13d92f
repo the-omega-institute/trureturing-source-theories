@@ -1,0 +1,34 @@
+**Theorem 1166.1 (Sharp fixed-marginal allocation coefficient).** Let $\mathcal F(p)$ consist of nonnegative $x_{ij},y_{ij}$, $i<j$, satisfying $\sum_{j>i}x_{ij}+\sum_{k<i}y_{ki}\le p_i$. Put
+
+$$
+C(p)=\max_{\mathcal F(p)}
+\left\{2+\sum_{i<j}\bigl[-2x_{ij}+2y_{ij}+4\ell(x_{ij},y_{ij})\bigr]\right\}.
+$$
+
+Uniformly in all finite dimensions, source ranks and profiles in this limiting model,
+
+$$
+e\le\sqrt{C(p)\Delta}+4\Delta.
+$$
+
+For every fixed ordered $p$ and every fixed strictly ordered exponent list, $C(p)$ is the exact leading small-loss coefficient: $\lim_{\varepsilon\downarrow0}\sup_{0<\Delta\le\varepsilon}e^2/\Delta=C(p)$, where the supremum ranges over these physical Schur-limit data with exact $P$. Sharpness does not mean attainment at one immutable profile or in every fixed environmental dimension.
+
+Proof of the upper bound. For one ambient Hermitian contraction $M$, set $x_{ij}=p_i\operatorname{Tr}T_iM_{ij}M_{ji}$ and $y_{ij}=p_j\operatorname{Tr}T_jM_{ji}M_{ij}$. The diagonal blocks of $M^2\le I$ prove feasibility. Compress $M$ to $\operatorname{supp}X$ only inside $f(s)=\log\operatorname{Tr}\exp(\log X+sM)$. Positivity of $\rho$ places it on that support. In block spectral bases the BKM Hessian $W=f''(0)$ is bounded by
+
+$$
+W\le1-\sum_{i<j}(x_{ij}+y_{ij})+2\sum_{i<j}\ell(x_{ij},y_{ij}).
+$$
+
+Indeed diagonal contributions use $\ell(v,w)\le(v+w)/2$, and weighted Hölder at each exponent in $\ell(v,w)=\int_0^1v^rw^{1-r}\,dr$ bounds each cross pair by $2\ell(x_{ij},y_{ij})$. Subtracting the squared mean only decreases the variance. A zero population gives no off-support Hessian term, while the full ambient contraction still charges the corresponding positive vertex's budget.
+
+For $Z(s)=\operatorname{Tr}e^{\log X+sM}$, the $j$th Duhamel derivative is $j!$ times a simplex integral of traces with $j$ copies of $M$. Schatten Hölder bounds each integrand by $Z(s)$; the simplex volume is $1/j!$. Thus $|Z^{(j)}/Z|\le1$ for $j=1,2,3$, and $|f'''|\le6$, independently of spectra and dimension. Gibbs variational duality gives $\operatorname{Tr}M(\rho-X)\le D(\rho\Vert X)/s+sW/2+s^2$ for $s>0$.
+
+For column $j$, its upper Gram and removed diagonal mass cost at most $2p_ju_j$ in trace norm. The cross term with its diagonal part costs at most $2\sqrt{p_ju_j}\sqrt{\sum_{i<j}y_{ij}}$ in pairing with the same $M$, by direct-sum Hilbert–Schmidt Cauchy–Schwarz and $\sqrt{1-u_j}\le1$. Young's inequality and $\sum p_ju_j\le\delta$ give
+
+$$
+\operatorname{Tr}M(\rho-Y)\le\frac{\Delta}{s}
++s\left(\frac W2+\sum y_{ij}\right)+2\Delta+s^2.
+$$
+
+The allocation objective bounds $2W+4\sum y_{ij}$. Its maximum exists by compactness and continuity, and $C(p)\ge2$ by the zero allocation. Choose $s=2\sqrt{\Delta/C(p)}$; the remainder is $(2+4/C(p))\Delta\le4\Delta$. At $\Delta=0$ let $s\downarrow0$. Supremizing over the full ambient $M$ proves the bound; sharpness is proved next. $\square$
+

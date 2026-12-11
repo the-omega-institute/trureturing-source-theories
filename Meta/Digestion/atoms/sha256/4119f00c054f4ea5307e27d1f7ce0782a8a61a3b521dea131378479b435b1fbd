@@ -1,0 +1,27 @@
+**Proposition 1168.1 (Exact equality test and uniform specialization).** Put $r=(1-q_*)/q_*$. For any ordered probability list, $C(p)=C_*$ if and only if nonnegative $z_{ij}$, $i<j$, satisfy
+
+$$
+r\sum_{j>i}z_{ij}+\sum_{k<i}z_{ki}=p_i\quad\text{for all }i.
+$$
+
+An exact one-dimensional feasibility recursion starts at $[l,h]=[0,0]$. At vertex $i$ replace this interval by
+
+$$
+\left[g_i(\operatorname{clamp}(p_i,l,h)),\,h+p_i/r\right],
+\qquad g_i(A)=\max\{A-p_i,(p_i-A)/r\}.
+$$
+
+Feasibility is equivalent to zero belonging to the final interval. For uniform weights and $d\ge2$, with $q_d=\min(q_*,1-1/d)$,
+
+$$
+C(1/d,\ldots,1/d)=4\bigl(q_d+\ell(1-q_d,q_d)\bigr).
+$$
+
+Separately $C((1))=2$. At uniform retained weights the universal coefficient is reached exactly for integer $d\ge12$.
+
+Proof. Equality in the aggregate bound requires full budget use since $C_*>2$, the unique aggregate ratio $(1-q_*,q_*)$, and equality in Hölder. At an interior integration exponent the latter forces $x_{ij}=r y_{ij}$ on every edge, including simultaneous zero entries. Saturation of all vertex budgets gives the displayed flow equations with $z=y$; conversely they give equality. Their sum already implies $\sum z=q_*$.
+
+At vertex $i$ let $A$ be outstanding $y$-mass from earlier vertices. Consume $y\in[0,\min(A,p_i)]$ and make $(p_i-y)/r$ available for later vertices. Every earlier vertex can send to the present one, so only the total $A$ matters. The new total is $A+p_i/r-(1+1/r)y$. Its image over the convex feasible $(A,y)$ set is an interval: its minimum is the stated clamped V-shaped function and its maximum is $h+p_i/r$. Finishing at zero accounts for all edges, including the last vertex. A zero population leaves the interval unchanged.
+
+For uniform weights $Y_0\le1-1/d$. At fixed $Y_0$, the aggregate objective is maximized at $X_0=\min(Y_0,1-Y_0)$, giving $2+4Y_0$ below $1/2$ and $4(Y_0+\ell(1-Y_0,Y_0))$ above it. For $q_d=1-1/d$, the star allocation $x_{1j}=1/[d(d-1)]$, $y_{1j}=1/d$ attains the bound. If $q_d=q_*$, after vertex one the available total is $m/r$, $m=1/d$. The upper endpoint stays at least $m$; the lower decreases by $m$ until it becomes zero. Final feasibility is exactly $d-1\ge1/r$, or $1-1/d\ge q_*$. Directed signs for the scalar derivative give $S'(10/11)>0$ and $S'(11/12)<0$, so $10/11<q_*<11/12$. Thus the threshold is twelve. The separate $d=1$ value cannot be obtained by substituting into the displayed $d\ge2$ formula. $\square$
+

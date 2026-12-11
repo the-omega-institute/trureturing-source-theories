@@ -1,0 +1,22 @@
+**Theorem 1169.1 (Measured and equal-active collective risks).** At a fixed faithful profile, if $h\downarrow0$ and integer $N$ satisfy $N\Delta(h)\to\lambda\in(0,\infty)$, the optimal equal-prior likelihood test of the repeated three-outcome spectral measurement of $M$ has limiting risk
+
+$$
+\Phi\!\left(-\frac12\sqrt{\lambda I_M/\alpha}\right),
+\qquad I_M=4\alpha^2/w.
+$$
+
+After this limit, the attaining profile approximation gives $I_M/\alpha\to C(p,q)$. If $p\ge q>0$ and $a=qb/p$, so the active masses satisfy $x=y$, the optimal collective quantum risk itself tends to
+
+$$
+\Phi\!\left(-\frac12\sqrt{\lambda I_{\rm full}/\alpha}\right),
+\qquad I_{\rm full}=8x+p(1-a-A_{11}).
+$$
+
+In its subsequent attaining profile limit $I_{\rm full}/\alpha\to(1+6q)/(1/2+q)$, equal to four at $p=q$. Equal active masses do not require equal retained populations.
+
+Proof. Under $X$ the measured baseline is $(w/2,w/2,1-w)>0$. The source and return probability derivatives are $(v/2,-v/2,0)$ and $(-y,y,0)$, respectively. Their difference is $(\alpha,-\alpha,0)$, giving $I_M$. The per-copy log likelihood has means $\pm h^2I_M/2+O(h^3)$ and variances $h^2I_M+O(h^3)$ under the two hypotheses. Its absolute size is $O(h)$, so the triangular-array Lindeberg condition holds. Since $Nh^2\to\lambda/\alpha$, the sum has normal limiting means $\pm\lambda I_M/(2\alpha)$ and variance $\lambda I_M/\alpha$. Threshold zero gives the stated risk; the limiting normal has no atom there. This establishes optimality for this specified measured experiment.
+
+When $x=y$, $X,\rho_h$ are diagonal in the coupled-pair symmetric/antisymmetric basis and the untouched coordinate basis. The linear tangent of $Y_h$ is diagonal there too. Pinch its remaining $O(h^2)$ offdiagonal to $\overline Y_h$. A fixed positive spectral floor and Taylor expansion in the first relative-entropy argument give $D(Y_h\Vert\overline Y_h)=O(h^4)$; the first derivative vanishes by the zero trace of their difference. Hence $\|Y_h^{\otimes N}-\overline Y_h^{\otimes N}\|_1\le\sqrt{2ND(Y_h\Vert\overline Y_h)}=o(1)$. The commuting pair's optimal quantum risk is its common-eigenbasis likelihood risk. The coupled baseline weights $x,x$ have derivative differences $2x,-2x$, and the two signed bright entries each contribute their baseline mass to the information; all others have zero first derivative. This gives $I_{\rm full}$ and the same normal calculation. Taking $b\to1$, $a\to q/p$, $A_{11}\to0$ gives the stated ratio.
+
+For actual finite-$t$ sources and returns, choose $t$ separately after each fixed profile and $h$, with return error $o(h^2)$ and loss error $o(h^2)$. Tensor telescoping over $N=O(h^{-2})$ changes either experiment by $o(1)$. The exact source $P$ and reference $Q_t$ are retained. No collective-optimality assertion for unequal active masses is made in this theorem; the next theorem treats a different, two-coordinate family. $\square$
+

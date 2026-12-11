@@ -1,0 +1,4 @@
+## 1170. Unequal active masses: a thermal Helstrom transfer
+
+For this theorem omit the signed source tangent and use only the swap on $(b,0),(r,1)$, with a two-dimensional environment. Fix $0<p<q<1$ and faithful diagonal $A,T$ such that $x=pa<y=qb$, where $a=A_{00}$, $b=T_{11}$. Keep the same physical $U=-h\sqrt b|0\rangle\langle1|$, $S=(1-h^2b)T$, $B=\sqrt A U$, $C=S+U^\dagger U$. The source is $X$ plus coupled coherence $h\ell(x,y)$. Put $w=x+y$, $\beta=y-x$, $\alpha=\ell(x,y)+y$.
+
