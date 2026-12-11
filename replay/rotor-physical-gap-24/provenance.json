@@ -1,0 +1,68 @@
+{
+  "request_identifier": "#1121",
+  "request_kind": "pending formalization issue in the explicit requests repository",
+  "source_revision": "128731aaafb1d3cf8100a0767498d4d5475dc534",
+  "target_manuscript": "docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK_CONTINUATION_I.md",
+  "section_at_pin": 24,
+  "original_execution": {
+    "command": "PYTHONOPTIMIZE=0 python3 -u ../rotor/check_exact.py",
+    "exit_code": 0,
+    "assertions_enabled": true,
+    "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+    "stdout_equals_author_output": true,
+    "stdout_sha256": "9335629a5bfc302825cd87f0bed94b33dc886a0953e5402b4d0113df1d191210",
+    "stderr_bytes": 0
+  },
+  "source_inputs": [
+    {
+      "path": "inputs/rotor-main.txt",
+      "repository_path": "docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK.md",
+      "revision": "128731aaafb1d3cf8100a0767498d4d5475dc534",
+      "sha256": "7a50409297df96e9097609f2e858666c8291cec61c14ff5a5366e50920619a91",
+      "bytes": 221909
+    },
+    {
+      "path": "inputs/rotor-continuation.txt",
+      "repository_path": "docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK_CONTINUATION_I.md",
+      "revision": "128731aaafb1d3cf8100a0767498d4d5475dc534",
+      "sha256": "abfa621b8919cefa5ce445710aa7382d9baa58539d4bceb2d75870ae9e2fa857",
+      "bytes": 162265
+    },
+    {
+      "path": "inputs/antecedent-23-proof.txt",
+      "repository_path": "replay/rotor-opportunity-23/author/proof.txt",
+      "revision": "128731aaafb1d3cf8100a0767498d4d5475dc534",
+      "sha256": "9965f2cdb03024fc6ab0f6298737c0b036e28ee68d93992203fad35c20fde262",
+      "bytes": 29103
+    },
+    {
+      "path": "inputs/antecedent-23-provenance.json",
+      "repository_path": "replay/rotor-opportunity-23/provenance.json",
+      "revision": "128731aaafb1d3cf8100a0767498d4d5475dc534",
+      "sha256": "d534b9d16f52785105c5bafc2435cfd172b49f769d5d84407eba42b60abd7300",
+      "bytes": 1252
+    }
+  ],
+  "phase": "publication package; no Lean or official mathematical acceptance asserted",
+  "portable_adaptation": "Preserves author artifacts unchanged. Replaces only source acquisition, with fixed digest checks and no Git or network. Requires assertions; executes original arithmetic unchanged.",
+  "independent_replay": "No author imports; fresh rational enclosures, exact quadratic-field and probability calculations. Analytic proof carries the all-integrable physical quantifier.",
+  "antecedent_local_equals_pinned_published_bytes": true,
+  "manuscript_append_sha256": "a89b184142ab80d067e88f551e31a670dbb133d786acc7b88319a5b10a8b640f",
+  "payload_sha256": {
+    "audit.txt": "bd4f7dfad3babed1bc0f63d0917f00d0c09e819de92a421fdf11044ec53ad7a5",
+    "author/check-output.txt": "9335629a5bfc302825cd87f0bed94b33dc886a0953e5402b4d0113df1d191210",
+    "author/check_exact.py": "cb22e8956a9a5ba44cb21875b401f6a5e35ae27dc85c88d0dcab48a41a7adc3c",
+    "author/proof.txt": "58b879814730ab993557f23a0e9e4553f9e8a812550c78828911a79c7a4f64b0",
+    "check_exact.py": "3f13b3692359410e56db2af9c1bdd217210f97713b93eb513bb8ae126516f148",
+    "independent_replay.py": "39490beb60627335a5618e257e3c9842f3f1f6bd47402eabc9900d91bee5fa17",
+    "inputs/antecedent-23-proof.txt": "9965f2cdb03024fc6ab0f6298737c0b036e28ee68d93992203fad35c20fde262",
+    "inputs/antecedent-23-provenance.json": "d534b9d16f52785105c5bafc2435cfd172b49f769d5d84407eba42b60abd7300",
+    "inputs/rotor-continuation.txt": "abfa621b8919cefa5ce445710aa7382d9baa58539d4bceb2d75870ae9e2fa857",
+    "inputs/rotor-main.txt": "7a50409297df96e9097609f2e858666c8291cec61c14ff5a5366e50920619a91",
+    "readme.txt": "003f9075c0330b5385cbf046b4306aa2f33219ea6fd551760ae1894115738216"
+  },
+  "request_repository": "the-omega-institute/trureturing-requests",
+  "request_number": 1121,
+  "request_url": "https://github.com/the-omega-institute/trureturing-requests/issues/1121",
+  "publication_base": "f34647c08c577bf46e9b66a88dafdb46c60b4f7f"
+}

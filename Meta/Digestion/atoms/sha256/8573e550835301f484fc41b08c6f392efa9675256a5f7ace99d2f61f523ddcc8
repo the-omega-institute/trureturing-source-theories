@@ -1,0 +1,80 @@
+### 24.4. An actual first-window controller and a finite decoder
+
+Use the physical controller
+
+$$
+x(t)=c\,s(t),\qquad s(t)=\operatorname{sign}(\sin(4\pi t)).
+\tag{24.16}
+$$
+
+Its values at the four torus zeros are immaterial. It uses no momentum,
+real lift, work measurement or future window. Partition $t$ into $T=1024$
+equal bins and $y$ into $Y=4096$ equal bins. Each action boundary is a bin
+boundary. At cell midpoint $(t_i,y_j)$ the two phases divided by $2\pi$ are
+
+$$
+\frac{8i+4j+6}{8192},\qquad\frac{-16i-10j-13}{8192}.
+\tag{24.17}
+$$
+
+For the $+c$ action the coefficients are
+
+$$
+a_0=(u\cos h-1)-iu\sin h,\qquad
+a_1=(v\cos\widetilde h-1)+iv\sin\widetilde h;
+$$
+
+for $-c$ they are conjugated. The preserved exact checker constructs
+directed integer intervals at scale $S=2^{110}$. For each interval use the
+integer midpoint $\lfloor(\mathrm{lo}+\mathrm{hi})/2\rfloor$.
+Denote the four coefficient midpoints by $R_0,I_0,R_1,I_1$ and the
+sine/cosine table midpoints at phase index $k$ by $S_k,C_k$, with indices
+reduced modulo 8192. Define
+
+$$
+\begin{aligned}
+k_0&=8i+4j+6,& k_1&=-16i-10j-13,\\
+D_{ij}&=R_0C_{k_0}-s(t_i)I_0S_{k_0}
+       +R_1C_{k_1}-s(t_i)I_1S_{k_1}.
+\end{aligned}
+\tag{24.18}
+$$
+
+Decode arm 1 on that entire cell if $D_{ij}\ge0$, and arm 0 otherwise.
+Equations (24.17)–(24.18) and the exact interval recipes in the replay
+specify a finite decoder; exact Bayes decoding is not needed for this
+branch.
+
+The cell average of $e^{2\pi i(mt+ny)}$ is its midpoint value times
+$\operatorname{sinc}(\pi m/T)\operatorname{sinc}(\pi n/Y)$.
+The bounds $|1-\operatorname{sinc}z|\le z^2/6$ and
+$|\operatorname{sinc}z|\le1$ control its error. The replay verifies
+$r_0(c)<3/2$ and $r_1(c)<11/10$. Since the action is constant in each
+cell, the leading achieved improvement divided by $A$ is at least
+
+$$
+\begin{aligned}
+&\frac{\sum_{i,j}|D_{ij}|}{2TYS^2}-10^{-22}\\
+&\quad-\frac{\pi_{\rm upper}^2}{12}
+ \left[\frac{3/2+4(11/10)}{T^2}
+       +\frac{4(3/2)+25(11/10)}{Y^2}\right]
+>\frac{519850}{10^6}.
+\end{aligned}
+\tag{24.19}
+$$
+
+To justify the sign even near a zero, the true signed midpoint value is
+at least $|D_{ij}|/S^2$ minus its interval error, whether $D_{ij}$ is
+positive, negative or zero. Each of the four coefficient intervals and
+each used trigonometric interval has width less than $10^{-25}$.
+Their factors have magnitude less than 2, so $10^{-22}$ strictly bounds
+the resulting normalized gain error. The displayed sinc correction is
+less than $7/10^6$. All $4,194,304$ integer summands are evaluated; there
+is no sampling or floating-point quadrature. If $\gamma_s$ is this
+decoder's full physical improvement, (24.11) and (24.19) give
+
+$$
+\gamma_s>A\left(\frac{519850}{10^6}-\epsilon\right).
+\tag{24.20}
+$$
+

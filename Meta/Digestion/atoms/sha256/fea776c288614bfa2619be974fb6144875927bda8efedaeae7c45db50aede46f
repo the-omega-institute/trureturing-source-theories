@@ -1,0 +1,120 @@
+### 24.6. All integrable independent schedules and simultaneous attainment
+
+We give the unrestricted stopping argument explicitly. For any probability
+densities $q_0,q_1$, prior $p$ and $g(p)=\min(p,1-p)$,
+
+$$
+0\le g(p)-\int\min((1-p)q_0,pq_1)
+\le\min(p,1-p)\operatorname{TV}(q_0,q_1)
+\le\tfrac12\operatorname{TV}(q_0,q_1).
+\tag{24.24}
+$$
+
+For $p\le1/2$, the decrement equals
+$\int[pq_1-(1-p)q_0]_+$, which is at most
+$p\int(q_1-q_0)_+$. Exchange arms for $p\ge1/2$.
+
+Fix any independent policy, including its entire infinite seed-prescribed
+action sequence. Extend the experiment with unused fresh runs after its
+stop; keep that same sequence on the extension. Conditional on the seed
+and the completed history before purchase, the next action is fixed and
+the next physical preparation is fresh. Thus the one-run version of
+(24.24) bounds the conditional expected decrement of posterior Bayes
+loss by $\rho_I$, uniformly in the posterior and the run index. The common
+first window leaves the posterior unchanged, so the same assertion follows
+by conditioning first on that window. An observed independent Haar readout
+cannot increase this bound.
+
+Let $\mathscr G_i$ contain the seed and $i$ completed records in the extended
+experiment, $\pi_i=\mathbb P(h=1\mid\mathscr G_i)$ and $B_i=g(\pi_i)$.
+The true finite-stratum likelihood is (13.11)–(13.12). The acquired length
+is already in the record: common stopping/action indicators cancel, and
+there is no additional marginal length likelihood. Put
+
+$$
+\Delta_i=B_{i-1}-\mathbb E[B_i\mid\mathscr G_{i-1}],
+\qquad 0\le\Delta_i\le\rho_I.
+$$
+
+Only the conditional expected decrement is nonnegative; realized loss
+differences can have either sign. Purchase-before-preparation gives
+$\{\tau\ge i\}\in\mathscr G_{i-1}$. Finite telescoping therefore yields
+
+$$
+\frac12-\mathbb E_{\rm mix} B_{\tau\wedge n}
+=\sum_{i\le n}\mathbb E_{\rm mix}
+ [\mathbf1_{\tau\ge i}\Delta_i]
+\le\rho_I\mathbb E_{\rm mix}(\tau\wedge n).
+$$
+
+Both original armwise means are finite, so $\tau<\infty$ almost surely
+under both arms. Bounded convergence for $0\le B_i\le1/2$ and monotone
+convergence for the counts give, for any terminal decoder of risk $r$,
+
+$$
+\frac12-r\le\frac12-\mathbb E_{\rm mix}B_\tau
+\le\rho_I\frac{\mathbb E_0\tau+\mathbb E_1\tau}{2}
+\le m\rho_I.
+\tag{24.25}
+$$
+
+This is a deduction from both separate mean caps, not a replacement of
+them by a new mixture constraint. It does not truncate a competitor at
+its first kick or first positive contribution; it never uses or modifies
+its work. The bound actually holds without chance restrictions and
+therefore includes every original chance-feasible independent competitor,
+with arbitrary adaptive acquisition, unbounded integrable stopping and
+arbitrary infinite prescribed sequences. No uniform likelihood bound,
+deterministic cap or exponential stopping moment is used in taking the
+limit.
+
+Now disclose an independent seed with three outcomes, of probabilities
+
+$$
+\theta=\frac{\alpha}{q_s},\qquad m-\theta,\qquad1-m.
+\tag{24.26}
+$$
+
+These are exact real probabilities using the integral (24.22), not
+rounded chance estimates. The first branch purchases one run, uses
+(24.16) and the finite decoder (24.18), then stops. The second purchases
+one passive run, uses its physical Bayes decoder, then stops. The third
+stops at zero and guesses. Since $\alpha\le mp_I<mq_s$, the masses
+are nonnegative. Each purchase is made before that fresh run. Thus
+$\mathbb E_h\tau=m$ separately in both arms. Passive work is zero;
+the common-arm law (24.21) gives the two exact total-work chances
+$\theta q_s=\alpha$. This proves the four equalities in (24.4).
+
+Let $\rho_0\ge0$ be the passive one-run improvement. Equations (24.3),
+(24.20) and (24.23) imply
+
+$$
+\frac12-r(P)=\theta\gamma_s+(m-\theta)\rho_0
+\ge\theta\gamma_s
+>mA\frac{99999}{100000}(1-2\cdot10^{-20})
+                    \left(\frac{519850}{10^6}-10^{-16}\right).
+$$
+
+Combining with (24.15) and (24.25),
+
+$$
+\begin{aligned}
+\mathcal I_1(mw,\alpha)-r(P)
+&>mA\left\{\frac{99999}{100000}(1-2\cdot10^{-20})
+       \left(\frac{519850}{10^6}-10^{-16}\right)
+       -\left(\frac{519802}{10^6}+10^{-16}\right)\right\}\\
+&>mA\frac{4280149}{10^{11}}>\frac{mA}{25000}.
+\end{aligned}
+\tag{24.27}
+$$
+
+The last two inequalities are exact rational comparisons. Since
+$\mathcal F_1\le r(P)$, they prove (24.4)–(24.5).
+At $\alpha=mp_I$, continuity and compactness give a constant maximizer
+of $\rho_I$. Use it for one run with seed probability $m$, otherwise stop
+at zero, and decode by the physical Bayes rule. A nonzero constant action
+$x$ has positive-work probability $\Phi(|x|/2)\le p_I$; at $x=0$ the
+probability is zero. Hence both chances are at most $mp_I$, both means
+are $m$, and its risk attains the lower bound (24.25). This proves
+(24.6). $\square$
+

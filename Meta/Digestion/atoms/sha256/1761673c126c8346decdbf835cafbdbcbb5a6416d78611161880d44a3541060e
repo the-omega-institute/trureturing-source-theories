@@ -1,0 +1,67 @@
+**Theorem 24.1 (A strict gap under the original four constraints).**
+At the physical row (24.1), for every $0<m\le1$ and
+
+$$
+\frac{99999}{100000}mp_I\le\alpha\le mp_I,
+\tag{24.3}
+$$
+
+there exists one causal feedback policy $P=P_{m,\alpha}$ with
+
+$$
+\mathbb E_0[w\tau]=\mathbb E_1[w\tau]=mw,\qquad
+\mathbb P_0(W>0)=\mathbb P_1(W>0)=\alpha,
+\qquad
+\mathcal I_1(mw,\alpha)-r(P)>\frac{mA}{25000}.
+\tag{24.4}
+$$
+
+Consequently,
+
+$$
+\mathcal I_1(mw,\alpha)-\mathcal F_1(mw,\alpha)
+>\frac{mA_1}{25000}>0.
+\tag{24.5}
+$$
+
+Both infima are finite: the passive zero-run policy is feasible. At the
+endpoint $\alpha=mp_I$ there is also the exact independent value
+
+$$
+\mathcal I_1(mw,mp_I)=\frac12-m\rho_I,
+\tag{24.6}
+$$
+
+where $\rho_I=\rho_{I1}$ is the best full physical constant-action
+one-run improvement in (23.3). The converse in (24.4) allows rare,
+arbitrarily long acquisition branches and all later signed cancellations.
+
+The row is physically realizable, rather than merely a positive formal
+wrapped kernel. At $r_1=L$ the eigenvalues of the exact covariance (3) are
+
+$$
+(1+L^2)L^3,\qquad \lambda_{\min}=(1+L^{-2})L^{-3}>\frac8{100}.
+$$
+
+Choose $c_0=\log2$, $\sigma=1$, inverse temperature $\beta=1/2$ and
+$\gamma=1/\sqrt K$. The OU formulas (2) then give exactly $K$ and
+
+$$
+\frac VK=8\log2-4<\frac85,\qquad K<\frac{11}{1000}.
+$$
+
+Thus $\Gamma=\Sigma-VI$ has minimum eigenvalue greater than $6/100$.
+Use the three position errors and independent initial Haar angle of
+Definition 1.1, with any independent nondegenerate Gaussian $E_0$.
+The conditional covariance matrices given the pre-impulse momentum are
+
+$$
+C_0-v_0v_0^{\mathsf T}=\Sigma-K\operatorname{diag}(1,0),\qquad
+C_1-v_1v_1^{\mathsf T}=\Sigma-KI,
+$$
+
+and both have minimum eigenvalue greater than $6/100$. All resets,
+continued impulses and pre-reset mechanical work retain their original
+meaning. Since the proof uses the resulting wrapped and momentum laws,
+it also applies to any admissible realization with those same laws.
+

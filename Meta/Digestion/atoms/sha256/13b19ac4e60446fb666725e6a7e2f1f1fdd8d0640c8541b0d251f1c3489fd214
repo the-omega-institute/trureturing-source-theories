@@ -1,0 +1,64 @@
+### 24.7. Provenance, exact replay and the open asymptotic
+
+This is a repo-derived continuation. Its pending formalization is scoped through
+[trureturing-requests #1121](https://github.com/the-omega-institute/trureturing-requests/issues/1121),
+separately from this prose and replay certificate.
+The model, OU covariance, reset convention, source authorship and
+physical likelihood remain those of Definition 1.1, §6,
+(13.11)–(13.12), (14.4), (15.7), (18.1)–(18.3), (21.4)–(21.6) and §23.
+The exact main and continuation input blobs at the stated pin have
+SHA256, respectively,
+`7a50409297df96e9097609f2e858666c8291cec61c14ff5a5366e50920619a91` and
+`abfa621b8919cefa5ce445710aa7382d9baa58539d4bceb2d75870ae9e2fa857`.
+The earlier opportunity derivation incorporated in §23 has SHA256
+`9965f2cdb03024fc6ab0f6298737c0b036e28ee68d93992203fad35c20fde262`;
+its pinned published copy was checked byte for byte against the supplied
+antecedent. The full author proof of this finite-row result, its exact
+checker and its supplied output are preserved unchanged in
+[the replay bundle](../../../replay/rotor-physical-gap-24/provenance.json).
+
+The equal-prior TV identity and posterior-decrement principle are standard;
+see the Reid–Williamson and controlled-sensing antecedents recorded in
+§23.6. The thermodynamic antecedents of Sagawa–Ueda and Abreu–Seifert
+recorded there also remain attributed. No new general principle or
+literature-priority claim follows from this certificate. The specific
+addition relative to the pinned manuscripts is the row-1 common-action
+upper envelope, the explicit period-half controller with finite decoder,
+its exact signed-work chance band and the strict original-risk comparison.
+
+Run `python3 -B replay/rotor-physical-gap-24/check_exact.py` from the repository
+root, or invoke that script by absolute path from any working directory.
+Assertions must remain enabled. This portable adapter changes only source
+acquisition, using bundled exact pinned bytes instead of local absolute
+paths. It executes the preserved author's arithmetic and verifies the
+input and author hashes. That arithmetic uses directed intervals at scale
+$2^{110}$, exact rational operations, Machin's formula for $\pi$, the
+$2\operatorname{atanh}(1/3)$ series for $\log2$, integer square roots,
+alternating exponential bounds and sine/cosine Taylor bounds with explicit
+remainders. It evaluates all decoder cells, the two scalar envelopes,
+the full wrapped remainder and the final strict rational margin.
+
+The original checker was independently executed with assertions enabled;
+its output matched the supplied output byte for byte and its exit status
+was zero. The separate
+[independent replay](../../../replay/rotor-physical-gap-24/independent_replay.py)
+uses fresh rational enclosures and exact $\mathbb Q(\sqrt2)$ arithmetic to
+check the covariance/lattice identities, decoder phases, signed Fourier
+projection, the actual constants behind the chance estimate and the final
+margin. It also checks rational posterior decrements, finite adaptive
+purchase trees and an exactly summable unbounded adaptive stop with an
+infinite prescribed alternating schedule. Those probability illustrations
+supplement the analytic proof (24.24)–(24.25); they do not enumerate all
+physical policies. No Lean/kernel or official acceptance claim is made.
+
+The result is at one finite admissible row, with
+$A_1\approx5.66\cdot10^{-25}$. Letting $m\downarrow0$ gives a joint
+vanishing-opportunity/chance family at that fixed row. It gives no
+uniform-in-$j$ positive gap coefficient and no positive gap at fixed
+$U>0$ as $j\to\infty$. The fixed-positive-$U$ inner scale
+$\alpha=O(A_j^2[1+\log(1/A_j)])$, removal or sharpness of its logarithm,
+and a positive large-$j$ fixed-$U$ optimal feedback gap remain open.
+The explicit policy saturates all four original constraints; this does
+not prove that an optimal multiplier for each saturated constraint is
+positive or identify the optimal feedback policy.
+

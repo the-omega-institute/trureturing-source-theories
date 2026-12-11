@@ -1,0 +1,11 @@
+## 24. A strict physical feedback risk gap at one finite rotor row
+
+This section continues §23 at the fixed Theory revision
+`128731aaafb1d3cf8100a0767498d4d5475dc534`. It gives a positive gap
+between the original chance-inequality risks at the exact physical row
+$j=1$. The comparison retains both separate mean constraints and ranges
+over every integrable independent stopping policy. The attaining feedback
+policy uses the purchased run's actual first wrapped window. Its decoder
+has finitely many bins. The proof controls the full wrapped density;
+the two leading characters are used with an explicit remainder.
+

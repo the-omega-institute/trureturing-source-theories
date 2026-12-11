@@ -1,0 +1,66 @@
+### 24.3. An upper bound over every independent physical action
+
+For a constant action define $r_k(x)=|a_k(x)|$ and
+
+$$
+Z(r,s)=\frac12\mathbb E|r\cos\theta+s\cos\varphi|,
+\tag{24.12}
+$$
+
+where the two phases are independent uniform phases. Unimodularity in
+(24.7) makes the leading full-torus improvement exactly
+$AZ(r_0(x),r_1(x))$. The expectation is convex and even separately in
+each coefficient, so $Z$ is nondecreasing in each nonnegative argument.
+This integral identity does not give the controller two separate actions.
+
+Let $\lambda=|x|/c$ and
+
+$$
+h=\frac{4B\sqrt2}{L^2}=4\pi\sqrt Kc,\qquad
+\widetilde h=\frac52h=10\pi\sqrt Kc.
+$$
+
+The exact squared magnitudes are
+
+$$
+r_0(x)^2=1+u^2-2u\cos(h\lambda),\qquad
+r_1(x)^2=1+v^2-2v\cos(\widetilde h\lambda).
+$$
+
+For $0\le\lambda\le9/10$, $9h/10<\pi$, giving
+$r_0(x)\le r_0(9c/10)$ and $r_1(x)\le1+v$.
+For $9/10\le\lambda\le1$,
+$2\pi<9\widetilde h/10\le\widetilde h\lambda<3\pi$, so
+$r_1(x)\le r_1(c)$ and $r_0(x)\le1+u$. Therefore
+
+$$
+\sup_{|x|\le c}Z(r_0(x),r_1(x))
+\le\max\{Z(r_0(9c/10),1+v),\ Z(1+u,r_1(c))\}
+<\frac{519802}{10^6}.
+\tag{24.13}
+$$
+
+For clarity the last strict bound has an exact scalar certificate, rather
+than a numerical optimization. For $r>s>0$, set $t=(s/r)^2<1$. Integration
+over the first phase gives
+
+$$
+Z(r,s)=\frac r\pi\left[1+\sum_{j\ge1}c_jm_jt^j\right],\quad
+c_j=\frac{\binom{2j-2}{j-1}}{4^{j-1}(2j)(2j-1)},\quad
+m_j=\frac{\binom{2j}{j}}{4^j}.
+\tag{24.14}
+$$
+
+This follows by expanding $H(z)=\sqrt{1-z^2}+z\arcsin z$:
+$H(0)=1$, $H'(0)=0$, $H''(z)=(1-z^2)^{-1/2}$, and
+$\mathbb E\cos^{2j}\varphi=m_j$. All coefficients are positive and
+$c_jm_j\le1$, so the bracket tail after 60 terms is at most
+$t^{61}/(1-t)$. The replay evaluates both pairs in (24.13) with rational
+upper endpoints for their magnitudes and a rational lower endpoint for
+$\pi$, verifies $r>s>0$, and includes this tail. From (24.11),
+
+$$
+\rho_I<A\left(\frac{519802}{10^6}+\epsilon\right).
+\tag{24.15}
+$$
+

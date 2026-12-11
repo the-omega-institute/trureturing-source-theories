@@ -1,0 +1,172 @@
+INDEPENDENT AUDIT — PHYSICAL SIGNED DOUBLE ROTOR, REQUEST #1121
+2026-12-11
+
+Verdict: the finite-row strict risk gap is valid under the original four
+constraints. The supplied conclusion can be stated strictly:
+
+  I_1(m A_1^2,alpha) - F_1(m A_1^2,alpha) > m A_1/25000,
+  0<m<=1, (99999/100000)m p_I <= alpha <= m p_I.
+
+The comparison policy attains both means and both actual signed-work
+chances exactly. The independent converse ranges over all integrable
+adaptive acquisition/decoding rules and every infinite seed-prescribed
+action sequence. No material mathematical defect was found.
+
+FIXED INPUT IDENTITY AND ANTECEDENTS
+
+All shared-source reads used git show at the exact immutable pin
+128731aaafb1d3cf8100a0767498d4d5475dc534, with GIT_NO_LAZY_FETCH=1,
+GIT_OPTIONAL_LOCKS=0 and core.fsmonitor=false. No current shared working
+tree contents or moving branch served as an input. The main and
+Continuation I blobs have SHA256:
+
+  7a50409297df96e9097609f2e858666c8291cec61c14ff5a5366e50920619a91
+  abfa621b8919cefa5ce445710aa7382d9baa58539d4bceb2d75870ae9e2fa857
+
+The local finite-petz-breadth-dec11/rotor/proof.txt is byte-identical to
+the pinned replay/rotor-opportunity-23/author/proof.txt, SHA256
+9965f2cdb03024fc6ab0f6298737c0b036e28ee68d93992203fad35c20fde262.
+The pinned Section 23 contains its all-stopping decrement converse,
+full physical risk definitions and chance frontier. Section 24 is free
+at this pin. The new proof does not use a prior small-error upper bound
+as a positive-gap lower bound.
+
+The original model, authorship and work accounting are preserved from
+Definition 1.1 and Section 6. The actual selected-action kernel is (15.7);
+finite stopped likelihoods are (13.11)-(13.12); the momentum/first-window
+law is (14.4); original mean/chance policy classes are (18.2)/(20.2);
+the exact full Fourier lattice is (21.4)-(21.6). Section 23.6 supplies
+the prior literature attribution. Its bounded checks do not establish
+literature priority, and failed anti-bot access is not a paper reading.
+
+Pending formalization is associated with the explicit existing issue
+the-omega-institute/trureturing-requests #1121:
+https://github.com/the-omega-institute/trureturing-requests/issues/1121.
+
+PHYSICAL AND MATHEMATICAL CHECKS
+
+1. OU and positive noise: c0=log(2), sigma=1, beta=1/2 and gamma=1/sqrt(K)
+give exactly the specified K. The true variance ratio is 8log(2)-4.
+The smaller Sigma eigenvalue exceeds .08; K<.011; Gamma=Sigma-VI and
+both conditional covariance matrices have eigenvalues >.06. This is an
+actual row-1 OU/noisy-position realization. Gibbs reset remains after the
+impulse; its energy is not charged as impulse work. The sign of normalized
+W is the sign of mechanical work since sigma^2>0.
+
+2. Full density: the row-1 integer basis (1,2),(-2,-5) is unimodular.
+Its covariance form is exactly 2sqrt(2)(a^2+d^2), not a limiting rate.
+The two Fourier multipliers use the same actual action, and the second
+attenuation is u^5. Every nonleading point is bounded by the lattice
+theta tail, uniformly in action and current first window. The residual
+gain/A error is <10^-16. Integrating against normalized Haar is a density
+integral; it does not make the physical first window independent Haar.
+
+3. Independent action upper bound: the split at |x|/sqrt(b)=.9 covers
+the entire cap. The two monotonic phase ranges are correct. The positive
+scalar Z-series, both coefficient magnitudes and its exact 60-term tail
+give leading gain/A<.519802. No independent maximization of the two
+physical modes is used.
+
+4. Causal decoder: sign(sin(4pi t)) uses only the actual purchased first
+window. Its four discontinuities coincide with t-bin boundaries. Both
+phase-index formulas and the conjugation/sign convention in D_ij are
+correct. The fixed decoder gain is one quarter of a signed full-density
+integral, so the leading normalization is 1/(2 T Y S^2). Directed interval
+errors and the sinc cell-average error control the chosen sign even
+near a zero. All 4,194,304 terms are checked; the certified leading
+gain/A exceeds .519850. This is an attaining finite decoder, not an
+unsupported claim about the optimal feedback selector.
+
+5. Actual signed chance: for cap signs + and -, W>0 means Z>-c/2 and
+Z<c/2, respectively. The joint law of Z and the first wrapped window
+is retained exactly, common to both arms. Projecting the signed tail
+density onto sign(sin(4pi t)) leaves frequencies n=2 ell, ell odd, with
+integral 2/(pi ell). This gives the factor 4/pi in the exact q_s series.
+The first sine-tail bracket is 14377/1658880>1/128; the sum of all later
+harmonics is smaller. Thus 0<q_s-p_I<10^-20 genuinely, without numerical
+subtraction or a proxy event. The same controller and work law are used
+for the risk calculation. On its attaining paths only one impulse occurs;
+no analogous restriction is imposed on competitors.
+
+6. Every integrable independent stopping rule: after disclosing the
+seed, any infinite prescribed sequence is fixed. Unused fresh runs extend
+the sequence after stopping. A purchase is measurable before that run's
+fresh preparation. At every history the conditional expected decrement
+of posterior Bayes loss is at most rho_I. Realized decrements need not
+be nonnegative. Finite telescoping, bounded convergence for posterior
+loss and monotone convergence for counts imply
+
+  1/2-r <= rho_I (E_0 tau+E_1 tau)/2 <= m rho_I.
+
+Both original arm means are used. Their finiteness makes tau finite
+almost surely separately in both arms. The finite-stratum posterior
+already includes length and seed; there is no extra length likelihood
+or unproved optional stopping of an unbounded likelihood. Arbitrary
+later positive/negative work and cancellations are allowed, because the
+converse does not use or change work at all. Neither a deterministic
+horizon nor an exponential stopping moment is introduced.
+
+7. Exact original feasibility: the seed masses alpha/q_s,
+m-alpha/q_s,1-m are nonnegative. Their one-feedback/one-passive/zero-run
+branches are purchased before the fresh run. In each arm E tau=m and
+P(W>0)=alpha, exactly. The seed probabilities use exact real physical
+chances, not their rounded bounds. Original chance inequalities are
+therefore satisfied with equality. Saturation is not evidence that all
+optimal dual prices are positive.
+
+8. Strict margin: the displayed rounded envelope, decoder gain, ratio
+p_I/q_s and physical remainder yield an exact normalized coefficient
+larger than 4280149/10^11, which is strictly larger than 1/25000.
+The full feedback class contains this explicit controller, so comparing
+to it proves the claimed strict difference between optimal infima.
+At alpha=mp_I the constant-action maximizer mixture attains the independent
+converse. At x=0 the chance is zero, rather than Phi(0); the draft states
+this harmless endpoint distinction explicitly.
+
+EXECUTED EVIDENCE AND SMALL CHECKER QUALIFICATIONS
+
+The original ../rotor/check_exact.py ran as supplied with
+PYTHONOPTIMIZE=0, Python 3.9.6, exit 0 and empty stderr. Its fresh stdout
+is byte-identical to ../rotor/check-output.txt, SHA256
+9335629a5bfc302825cd87f0bed94b33dc886a0953e5402b4d0113df1d191210.
+
+The author checker prints the antecedent digest without asserting its
+expected value and imports two chance constants from pinned Section 23.
+These are not defects in the mathematical proof, but the portable source
+adapter asserts the exact antecedent identity, and the independent replay
+derives both chance constants afresh from the row parameters. The adapter
+also rejects optimized Python so its decisive assertions cannot silently
+disappear. Only source acquisition is replaced; the preserved author
+arithmetic is executed unchanged.
+
+The independent replay imports no author code. It checks exact covariance
+and cap-phase algebra, the decoder phase coordinates, the signed Fourier
+projection, fresh rational OU/chance/tail enclosures, the strict margin,
+16,464 rational all-prior decrements, 677 adaptive acquisition trees and
+an exactly summable genuinely unbounded adaptive stop on an infinite
+prescribed alternating schedule. Both arm means and seed thinning down
+to m=10^-40 are checked. These finite and summable illustrations supplement
+the complete analytic argument; they are not a computer enumeration of
+all physical policies. They do not compute or assert the optimal F value.
+
+SCOPE AND HANDOFF
+
+This proves a finite physical row-1 gap and a joint m->0 family at that
+fixed row. A_1 is about 5.66*10^-25. No macroscopic or uniform-in-j lower
+bound follows. A positive large-j fixed-positive-U risk gap, the inner
+alpha=O(A_j^2[1+log(1/A_j)]) regime and removal/sharpness of that logarithm
+remain open. No Lean/kernel or official mathematical acceptance is claimed.
+
+manuscript-append.txt contains the complete prepared Section 24 and a new
+append anchor. replay/rotor-physical-gap-24 is a portable bundle with exact
+author artifacts, pinned source inputs, provenance, evidence and separate
+independent replay. The writer can place the bundle at the matching
+repository path and append the manuscript after the existing anchor.
+Section numbering is pinned-state numbering; the authorized writer must
+reconcile it if an intervening append has occupied Section 24.
+
+Shared Theory remained read-only at the fixed SHA. No Lean, worktree,
+remote write, writing-slot action or CI watch was performed. All generated
+files are final local deliverables/evidence in this research directory.
+Empty stderr files are removed after recording their zero size; no owned
+temporary tree, cache, download or running job is retained.
