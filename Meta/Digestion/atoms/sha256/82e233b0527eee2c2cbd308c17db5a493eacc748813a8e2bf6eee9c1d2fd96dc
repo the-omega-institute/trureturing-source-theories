@@ -1,0 +1,24 @@
+## 1160. Antecedents, bibliography, independent checks and scope
+
+At the fixed research pin, VI §§489–490 already preserve an actual signed
+cut by adding reference resolvent directions. VI §§496–497 require a
+reference-reducing corner; VI §498 gives a square-root-tail obstruction
+for a different prescribed map with vanishing residual. VI §§504–505,510,
+IX §§699,703,715 and XII §§921–930 retain explicit reference-root,
+resolvent or corner hypotheses. XII §928 has a different isometric-decoder
+rank quantifier. They retain their attribution and are not contradicted.
+In (1159.3), the left Gram projection onto $r,e_0$ does not reduce the
+reference: its weighted $\sigma$ tail is zero while its actual $Y$ tail
+is $U^2/M$. Applying a reducing-corner identity there would violate its
+hypothesis. The current result instead proves failure of the specific
+original finite-$t$ top-$k$/source/positive-cut rule, at faithful retained
+marginals, positive entropy and arbitrarily large occupied inputs.
+No exhaustive external-priority claim is made.
+
+The external ingredients and their precise uses are standard:
+
+| Reference | Use here |
+| --- | --- |
+| G. Lindblad, “Completely positive maps and entropy inequalities,” *Communications in Mathematical Physics* 40 (1975), 147–151, [DOI 10.1007/BF01609396](https://doi.org/10.1007/BF01609396) | Finite CPTP relative-entropy data processing in Lemma 1156.1. |
+| C. W. Helstrom, “Quantum detection and estimation theory,” *Journal of Statistical Physics* 1 (1969), 231–252, [DOI 10.1007/BF01007479](https://doi.org/10.1007/BF01007479) | The equal-prior binary-risk identity; the pure rank-two norm and simulation inequalities are explicitly proved here. |
+| Finite spectral calculus, rank-one min–max interlacing, Schur complements and Lagrange interpolation | The elementary matrix steps displayed in §§1156–1159; these standard tools are not novelty claims. |

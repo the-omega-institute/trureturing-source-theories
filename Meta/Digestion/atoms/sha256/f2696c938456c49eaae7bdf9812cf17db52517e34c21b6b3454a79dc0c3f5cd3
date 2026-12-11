@@ -1,0 +1,25 @@
+## 1156. Faithful-marginal inputs and the actual singular-space record
+
+This append follows §1155 at Theory `cb798ea16b683bf3a20e8de0a91b48eb1a8d4084`.
+The research antecedent comparison is fixed independently at
+`c13819a851b589e65a6fff633c57f36d07c76b61`. It concerns a prescribed
+singular-space selection rule, and preserves all earlier manuscript bytes,
+numbering and atom metadata. In particular, “faithful” below describes
+the retained marginals and likelihood, not the ambient joint reference.
+
+For densities on $R\otimes E$, put
+
+$$
+P=\operatorname{Tr}_E\rho,\quad Q=\operatorname{Tr}_E\sigma,\quad
+W=(Q^{-1/2}PQ^{-1/2})\otimes I_E,\quad
+S=\sqrt W\sqrt\sigma,\quad Y=S^*S,\quad
+e=\|\rho-Y\|_1,\quad
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+\tag{1156.1}
+$$
+
+All logarithms are natural and norms unhalved. Source support is contained
+in reference support. For an environmental channel $T$, use the actual
+$\rho_T,\sigma_T$ and recompute
+$Y_T=\sqrt{\sigma_T}W_T\sqrt{\sigma_T}$ and $\Delta_T$.
+

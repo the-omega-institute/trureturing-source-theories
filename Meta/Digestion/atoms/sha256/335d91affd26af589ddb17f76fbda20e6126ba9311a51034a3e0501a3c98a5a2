@@ -1,0 +1,49 @@
+**Theorem 1158.2 (An actual $N\Delta$ gap at vanishing loss).**
+In (1156.3) instead set $\theta=1/k$, $p=k^{-10}$. There are physical
+choices of $s_k$ and then $t_k$ for which the same finite-$t$ top-$k$
+rule and ranks hold and
+
+$$
+\frac{\Delta_k}{\theta^2}\to1,\quad
+\frac{\Delta_{T,k}}{\theta^2}\to1-L,\quad
+\frac{e_k}{\theta}\to2,\quad
+\frac{e_{T,k}}{\theta}\to2\sqrt{1-L}.
+\tag{1158.2}
+$$
+
+Both actual squared-residual scores tend to four. If integers $N_k$
+satisfy $N_k\Delta_k\to\lambda\in(0,\infty)$, the actual collective
+Bayes-risk increase tends to
+
+$$
+\frac{\sqrt{1-e^{-\lambda}}-
+\sqrt{1-e^{-(1-L)\lambda}}}2>0.
+\tag{1158.3}
+$$
+
+The liminf of the optimal common-channel reverse deficiency is at least
+(1158.3). No restriction to product reverse decoders is imposed.
+
+Proof. For each fixed $k$, hold $\theta>0$ fixed while taking the inner
+$t$ then $s$ limits. Lemma 1156.3 still applies since
+$\theta/\sqrt M>\sqrt p+p$ for large $k$. Multiplying $\nu$ by
+$\theta$ changes none of the three coefficient spans. The rare Schur
+coefficient becomes $1+L\theta^2$. Choose the inner-limit entropy and
+squared-overlap errors to be $o(\theta^2)$; each fixed-$k$ successive
+limit permits this refinement. The input and output rare logarithms are
+$\log(1+\theta^2)$ and
+$\log((1+\theta^2)/(1+L\theta^2))$.
+The other terms $H_2(p)+p\log(fb_0)$ are $o(\theta^2)$ after choosing
+$s$ small, as is $\sqrt p+p$. Expanding these logarithms and the pure
+residual comparisons proves (1158.2).
+
+The actual pure-comparison squared overlaps $a_k,b_k$ satisfy
+$1-a_k=\theta^2+o(\theta^2)$ and
+$1-b_k=(1-L)\theta^2+o(\theta^2)$. Since
+$N_k=O(\theta^{-2})$, the telescoping error
+$2N_k(\sqrt p+p)$ vanishes. Meanwhile
+$a_k^{N_k}\to e^{-\lambda}$ and
+$b_k^{N_k}\to e^{-(1-L)\lambda}$. The pure-state norm formula proves
+the true risk limit (1158.3), and the common-channel contraction proof
+of Corollary 1158.1 gives its reverse-deficiency bound. $\square$
+

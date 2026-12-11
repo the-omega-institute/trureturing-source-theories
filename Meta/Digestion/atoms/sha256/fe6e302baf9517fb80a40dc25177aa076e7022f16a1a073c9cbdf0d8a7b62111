@@ -1,0 +1,55 @@
+**Lemma 1156.1 (The positive cut and the physical record).**
+If $\rho=|\psi\rangle\langle\psi|$ and $Y$ is a density different from
+$\rho$, then $\rho-Y$ has exactly one positive eigenvalue
+$\mu=e/2$, and its positive spectral projection has rank one.
+For any environmental subspace $K$, with projection $\Pi$, the formula
+
+$$
+T_K(X)=\Pi X\Pi\big|_K\ \oplus\
+\operatorname{Tr}((I_E-\Pi)X)|\perp\rangle\langle\perp|,
+\qquad E_T=K\oplus\mathbb C\perp
+\tag{1156.2}
+$$
+
+is CPTP. It preserves the retained partial trace of every joint operator,
+so $P_T=P,Q_T=Q$ and $0\le\Delta_T\le\Delta$.
+If both environmental coefficients of $\psi$ belong to $K$, it retains
+$\rho$ exactly under the kept inclusion.
+
+Proof. A positive subspace of dimension two would meet $\psi^\perp$,
+where the quadratic form of $\rho-Y$ equals that of $-Y\le0$.
+Thus there is at most one positive eigenvalue. Since the nonzero Hermitian
+difference has trace zero, there is exactly one, equal to half its trace
+norm. This argument includes a source coherent with a spectator and rules
+out a second positive spectator eigenvalue. For (1156.2), take the kept
+inclusion/projection and $|\perp\rangle\langle u_j|$ for an orthonormal
+basis of $K^\perp$ as Kraus operators. Their adjoint squares sum to $I_E$.
+Testing against an arbitrary retained operator proves partial-trace
+preservation. Support containment survives a CP map, and data processing
+through $\mathrm{id}_R\otimes T_K$ and then the retained partial trace
+proves the loss inequalities. The source assertion follows by substitution.
+The flag is omitted only when the discarded subspace is zero. $\square$
+
+Here is the physical family used throughout the append. Let $k\ge2$,
+$f=k-1$, $n>f$, and
+
+$$
+\begin{gathered}
+E=\mathbb Ce_0\oplus H\oplus F\oplus F',\quad
+\dim H=4,\quad\dim F=f,\quad\dim F'=n,\\
+A_0=\operatorname{diag}(1,4,16,64),\quad
+\nu=(1,1,1,1)^{\mathsf T}/2,\quad v=\theta\nu,\quad M=1+\theta^2,\\
+A=0_{e_0}\oplus sA_0\oplus f^{-1/2}I_F\oplus n^{-1/2}I_{F'},\\
+G_t=\begin{pmatrix}A&tve_0^*\\te_0v^*&te_0e_0^*\end{pmatrix},\quad
+\sigma_t=G_t^2/Z_t,\quad
+\psi=\sqrt{1-p}|r,e_0\rangle+\sqrt p|b,e_*\rangle,\quad
+\rho=|\psi\rangle\langle\psi|,
+\end{gathered}
+\tag{1156.3}
+$$
+
+where $e_*$ is a unit vector in $F$, $R=\operatorname{span}(b,r)$,
+$0<p<1$, and $s,t,\theta>0$. The displayed block matrix acts on
+$(b\otimes E)\oplus(r\otimes E)$, not on $E$. Its five-dimensional
+active joint subspace is $(b\otimes H)\oplus\mathbb C(r,e_0)$.
+

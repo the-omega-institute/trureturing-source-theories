@@ -1,0 +1,426 @@
+Combined research appendix: actual weighted-singular compression obstructions
+Independent audit of the supplied rank-one and amended full-rank constructions
+2026-12-11. Research draft only; no Theory insertion, Lean claim, freezing,
+official acceptance, external priority, worktree, or remote mutation.
+
+The mathematical claims below are sound with the stated supports, limiting
+order and channel quantifiers. The amended full-rank construction is an actual
+joint-state example, rather than an environmental matrix surrogate. It defeats
+the specified top-k rule, while a different seven-dimensional record succeeds
+exactly on the same inputs. Its actual score increases after compression.
+
+Immutable Theory comparison: c13819a851b589e65a6fff633c57f36d07c76b61.
+VI, IX and XII were read at this pin, irrespective of subsequent checkout motion.
+Their SHA-256 values are, respectively:
+86dc0efdaf4791c5658b3b4b0224ef6352e0eb61d0d88a4528032ca54042dac8
+fd46478868057b5727a4af71834022652e5ec70b6f244219b268da0fdd358bd9
+d5acfdb36ef0f39d87c5fae394cc97f5ef7cbe2128035dfae3d97403c0bb1637
+Supplied weighted-singular-compression-obstruction.txt SHA-256:
+b9c8571907b15811a702884bde55c203957738673704d6ae44e143609f605b45
+Supplied amended full-rank-singular-space-obstruction.txt, including the
+fixed-copy and small-loss addenda, SHA-256:
+7a73dce873182ea21502142f22da5346408a4177057494cc7447f11a0e88d45f
+
+Conventions. All operators below act on R tensor E unless explicitly restricted;
+R has orthonormal basis b,r. Q=Tr_E sigma, P=Tr_E rho,
+W=(Q^(-1/2) P Q^(-1/2)) tensor I, S=sqrt(W)sqrt(sigma), Y=S* S.
+The full trace residual is e=||rho-Y||_1 and the actual entropy loss is
+Delta=D(rho||sigma)-D(P||Q), with natural logarithms. After an environmental
+CPTP map T, always recompute Y_T=sqrt(sigma_T) W_T sqrt(sigma_T).
+A keep-plus-flag channel preserves Tr_E X for EVERY joint operator X:
+T(X)=Pi X Pi|_K direct-sum Tr((I-Pi)X)|flag><flag|.
+This follows from Kraus operators Pi and |flag><v_j| for a basis of K^perp.
+Thus P,Q are unchanged and physical data processing gives 0<=Delta_T<=Delta.
+Inverse powers and logarithmic expectations are restricted to their actual
+supports; a null direction never receives an artificial finite logarithm.
+
+1. Rank-one precursor, exact witness, and inverse repair
+
+Let E=Ce0 direct-sum H, A>0 preserve this split, u in H be nonzero,
+U=||u||, c>0, M=U^2+c^2. Define
+ H_t=[A,t u e0*;t e0 u*,tc e0e0*], sigma=H_t^2/Z, rho=|r,e0><r,e0|.
+For 0<t<c/<u,A^(-1)u>, H_t is positive on (b tensor E) plus C(r,e0),
+and exactly zero on r tensor H. Its positive root is H_t/sqrt(Z).
+The actual Q is diagonal, with rare entry t^2 M/Z; hence
+ S=|psi><v|, psi=|r,e0>, v=(|b,u>+c psi)/sqrt(M), e=2U/sqrt(M).
+The retained likelihood B has rank one, W=B tensor I has rank dim E,
+and S has rank one. The original source, both nonzero singular directions
+and the positive Helstrom vector have coefficient span K=span(e0,u).
+Consequently JSJ=S and JSS*J=SS* exactly, yet the actual output root changes.
+
+Set alpha=<uhat,A^2 uhat>, beta=<uhat,A u>, uhat=u/U. The coupled kept
+reference block before normalization, in (b uhat,r e0), is
+ N_t=[alpha+t^2 U^2,t beta+t^2 cU;t beta+t^2 cU,t^2 M].
+The flag is bright only: it has no rare reference population and its ordinary
+return is exactly zero. With q_t the bright coefficient of
+w_t=sqrt(N_t)psi/(t sqrt(M)), ||w_t||=1, the recomputed return is pure and
+ e_T=2q_t=2(beta+t cU)/(sqrt(M) sqrt(Tr N_t+2sqrt(det N_t))).
+Thus gamma=beta/sqrt(alpha) gives e_T->2gamma/sqrt(M), strictly below e
+when u is not an eigenvector of A. The same original signed cut also loses.
+Indeed put a=U/sqrt(M), b0=c/sqrt(M). Its positive projector is
+F=(I_plane+(rho-Y)/a)/2 on span(b uhat,psi). Then
+ Tr F(rho_T-Y_T)=a q_t^2+b0 q_t sqrt(1-q_t^2)<=q_t.
+
+The exact supported cancellation is
+ Delta=log(t^2 M)-2<psi,log H_t psi>.
+H_t has small eigenvalue tc+O(t^2), whose eigenvector has psi weight
+1-O(t^2); all remaining positive eigenvalues have fixed floors.
+Their weights are O(t^2), including the O(t^2|log t|) small-eigenweight
+correction. Hence Delta->log(M/c^2). For N_t its small eigenvalue is
+t^2(M-gamma^2)+O(t^3), giving Delta_T->log[M/(M-gamma^2)].
+
+For A=diag(1,1,2), u=e1+e2,c=1: e^2=8/3, e_T^2->12/5,
+Delta->log 3, Delta_T->log(5/2). At exact t=1/2, Z=29/4 and in
+(b0,b1,b2,r0,r1,r2),
+ sigma=(1/29)[4,0,0,0,0,0;0,5,1,3,0,0;0,1,17,5,0,0;
+              0,3,5,3,0,0;0,0,0,0,0,0;0,0,0,0,0,0].
+The actual output vector is (4 b1+4 b2+5 r0)/sqrt(57):
+ e_T^2=128/57, e^2-e_T^2=8/19,
+ Tr F(rho_T-Y_T)/Tr F(rho-Y)=52/57.
+The flag has bright reference mass 10/29 and exactly zero rare mass.
+The standard-library exact replay certifies
+ Delta in [2.938325893272335,2.938325893272336],
+ Delta_T in [1.648454118428875,1.648454118428876].
+It checks all matrix units for partial-trace preservation, Kraus completeness,
+the actual positive root, null supports, singular data and signed-test loss.
+
+For K'=Ce0 plus L containing u, and isometric V:L->H, the root block equation
+on the kept reference gives X_t/t -> (V* A^2 V)^(-1/2)V* A u. Its norm squared is
+ ||Pi_{A L}u||^2=u* A V(V* A^2 V)^(-1)V* A u=:Gamma_L^2.
+Therefore e_{T,K'}->2Gamma_L/sqrt(M) and
+Delta_{T,K'}->log[M/(M-Gamma_L^2)]. Choosing L=span(u,A^(-1)u)
+recovers BOTH original limits with at most three kept dimensions plus a flag.
+If A>=0 and u is in ran A, use A^+ and sqrt((V* A^2 V)^+) instead.
+Every x in ker(V* A^2 V) has A Vx=0; Vx is orthogonal to u and Au.
+These are exact null directions of the entire kept reference. Restricting
+before inversion proves the same formula with the range projector
+A V(V* A^2 V)^+V* A; L=span(u,A^+u) still works since AA^+u=u.
+All limits are pointwise, without a rate uniform in A.
+
+The precursor does not obstruct actual scores: limiting scores are
+(8/3)/log3=2.4273046043... and (12/5)/log(5/2)=2.6192560030... .
+The output score increases. Jensen gives Delta>=log(M/c^2), and on the
+compressed pure return Delta_T>=-log(1-e_T^2/4); both scores are below four.
+In its three-dimensional witness the flag restores output dimension three.
+It alone would not settle arbitrary large-k completions by zero singulars.
+
+2. Full-rank physical construction with occupied omitted spectators
+
+For k>=2 put f=k-1, let n>f, and set
+ E=Ce0 plus H plus F plus F', dim H=4, dim F=f, dim F'=n,
+ A0=diag(1,4,16,64), u=(1,1,1,1)/2, e_* in F.
+Let A=0 on e0, s A0 on H, f^(-1/2) I on F, n^(-1/2) I on F'.
+We allow v=theta u, M=1+theta^2; the fixed-loss family uses theta=1,
+p=(k+10)^(-2). Define the JOINT operator and pure source
+ G_t=[A,t v e0*;t e0 v*,t e0e0*], sigma=G_t^2/Z,
+ psi=sqrt(1-p)|r,e0>+sqrt(p)|b,e_*>, rho=|psi><psi|.
+The five-dimensional active JOINT block is (b tensor H) plus C(r,e0).
+Its Schur margin is 1-t<v,(s A0)^(-1)v>>0 for sufficiently small t.
+The other positive blocks are b tensor F and b tensor F'. The reference
+vanishes on b e0 and on every rare environmental mode except e0.
+
+Squaring before partially tracing gives a NONZERO joint bright--rare block
+ t(s A0 v+t v)e0*/Z, but its environmental trace is
+ t<e0,s A0 v+t v>/Z=0. Similarly the source coherence has distinct
+environmental endpoints e0,e_* and zero partial trace. Thus the ACTUAL data are
+ P=diag(p,1-p), b_t=2+s^2 Tr A0^2+t^2 theta^2,
+ Z=2+s^2 Tr A0^2+t^2(1+2theta^2), Q=diag(b_t,t^2 M)/Z,
+ W=diag(pZ/b_t,(1-p)Z/(t^2 M)) tensor I.
+P,Q are faithful, psi has Schmidt rank two, W is positive definite on the
+whole product, and its condition number diverges as t->0. The reference
+is faithful on its support, not on the entire product.
+
+The actual S=sqrt(W)G_t/sqrt(Z) on the active block is
+ [beta_t s A0,beta_t t v;gamma v*,gamma],
+ beta_t=sqrt(p/b_t), gamma=sqrt((1-p)/M).
+Its other nonzero blocks are beta_t/sqrt(f) I_F and beta_t/sqrt(n) I_F'.
+It has Hilbert--Schmidt norm one; all amplitudes and returns remain joint
+operators. This derives the likelihood from the actual Q, rather than
+postulating a weight acting on E.
+
+3. Actual selected spaces and the order of limits
+
+Fix k,p,theta>0, then s>0, and only then let t->0. Write beta=beta_0,
+h=beta^2 s^2, D=h A0^2. The limiting active benchmark is
+Y0=diag(D,0)+gamma^2 (v,1)(v,1)*. Its simple top eigenvalue lambda>=1-p
+is isolated from the other active eigenvalues, which are <=||D|| by rank-one
+interlacing. Choosing s^2 ||A0||^2<1/f puts all of them below beta^2/f.
+Since n>f, beta^2/n<beta^2/f. Consequently the actual top k singular pairs
+for sufficiently small positive t are exactly the simple active pair and the
+ENTIRE f-dimensional F cluster. This is independent of the cluster basis.
+The selected squared singular mass is at least 1-p, so the omitted mass
+vanishes with k, even though the residual discrepancy below does not.
+
+The source is pure; rho-Y has exactly one positive eigenvalue mu=e/2.
+At theta=1, comparison with the pure rare source and normalized rare return
+shows |e-sqrt(2)|<=epsilon_p, epsilon_p=2sqrt(p)+2p. This holds for every
+physical t, since the bright and rare weighted-row Gram traces are p and 1-p.
+Thus mu>0 in the parameter range used. For general fixed theta>0 the same
+bound holds about 2theta/sqrt(M), ensuring mu>0 when p is small enough.
+
+At t=0 the three H coefficients of the actual right singular vector, left
+singular vector and positive Helstrom vector are nonzero multiples of
+ x1=(lambda I-D)^(-1)u, x2=A0 x1, x3=(D+mu I)^(-1)u.
+The first is the rank-one eigenvalue equation; applying S0 gives the second.
+For the third use f_+=(Y0+mu I)^(-1)psi up to a scalar. Its active inner
+product with (v,1) cannot vanish: otherwise its active part is a nonzero
+rare vector, which has nonzero inner product with (v,1). This proves the
+nonzero H coefficient, rather than assuming genericity.
+
+All remaining coefficients lie in Ce0 plus F. The source supplies e0 and
+e_*, while the selected cluster supplies all F. The active singular vectors
+also have nonzero rare e0 coefficients. At positive t, their reference support
+forces the same coefficient pattern: each of these three joint vectors has
+ONE bright H vector and only a rare e0 coefficient (and the Helstrom vector
+may also have bright e_*). Hence there can be no fourth hidden H coefficient.
+
+The three directions are independent for every sufficiently small s>0.
+Indeed, at fixed k,p,theta, lambda and mu stay positive as s->0, and
+ lambda x1=u+(h/lambda)A0^2u+O(h^2),
+ mu x3=u-(h/mu)A0^2u+O(h^2), lambda x2=A0u+O(h).
+Subtracting the first two and dividing by h(1/lambda+1/mu) yields A0^2u
+in the limit. The limits u,A0u,A0^2u are independent by the four distinct
+nodes. Thus the limiting subspace is genuinely three-dimensional. Simplicity
+of lambda and mu, followed by fixed-s finite-t continuity, makes the actual
+positive-t three-column span converge, rather than merely its columns.
+In projection notation, with L_{s,t} the H part of the selected keep space,
+ lim_{s->0} lim_{t->0} Pi_{L_{s,t}}=Pi_{K0},
+ K0=span(u,A0u,A0^2u), K_{s,t}=Ce0 plus F plus L_{s,t}.
+The inverse order or an unspecified simultaneous limit is not used.
+
+4. Actual output root and actual entropy
+
+Identify L_{s,t} by orthonormal frames V_t->V at fixed s. On its bright
+range plus the rare e0 line, the unnormalized output reference is exactly
+ N_t=[s^2 V_t* A0^2 V_t+t^2 V_t* v v* V_t,
+      t s V_t* A0 v+t^2 V_t* v;
+      adjoint,t^2 M].
+There is also the untouched bright F block and one bright flag. In particular
+the rare flag and every unused rare row are EXACTLY zero, despite W>0.
+The flag must be retained for trace and marginal preservation.
+
+Write sqrt(N_t)=[D_t,X_t;X_t*,d_t]. Its rare-column square norm is t^2 M,
+so X_t=O(t), d_t=O(t). Its bright root tends to s sqrt(V* A0^2 V), which
+has a positive floor on the kept bright range. The off-diagonal square
+equation D_t X_t+X_t d_t=t s V_t* A0 v+O(t^2) therefore yields
+ X_t/t -> (V* A0^2 V)^(-1/2)V* A0 v,
+ Gamma_s^2=lim ||X_t/t||^2=||Pi_{A0 L_s}v||^2,
+ d_t/t -> sqrt(M-Gamma_s^2).
+These inverses are only on the three-dimensional bright range. All other
+joint null supports remain null. This proves the actual output-root formula.
+
+The normalized rare-row Gram contribution to Y_T is the pure state with
+vector sqrt(N_t)|rare>/(t sqrt(M)). The other weighted-row contributions
+have total trace p, including the bright flag. The source is retained exactly.
+Consequently, first t->0,
+ |e_T-2Gamma_s/sqrt(M)|<=epsilon_p in the limit,
+ |e-2theta/sqrt(M)|<=epsilon_p.
+These are estimates for the full optimal residual, not only for one cut.
+
+For entropy put H2(p)=-p log p-(1-p)log(1-p), b0=2+s^2 Tr A0^2.
+The active G_t has one small positive eigenvalue t+O(t^2) with rare
+weight 1-O(t^2); the other positive eigenvalues have floors at fixed s.
+The bright source e_* is an invariant eigenvector with sigma eigenvalue
+1/(fZ). The coherence in rho contributes zero to log(sigma), because these
+two reference blocks are invariant and distinct. Direct subtraction of the
+actual D(P||Q), with no entropy surrogate, gives
+ lim_{t->0} Delta=(1-p)log M+H2(p)+p log(f b0).
+For N_t the small eigenvalue divided by t^2 tends to M-Gamma_s^2>=1;
+its rare weight is 1-O(t^2). The e_* eigenvalue is unchanged. Hence
+ lim_{t->0} Delta_T=(1-p)log[M/(M-Gamma_s^2)]+H2(p)+p log(f b0).
+The eigenweight correction O(t^2|log t|) tends to zero at fixed s.
+
+The four-node loss constant is exact. Lagrange interpolation at zero gives
+ w=(4096/2835,-64/135,4/135,-1/2835),
+ sum w_i=1, sum w_i a_i^j=0 (j=1,2,3), a=(1,4,16,64).
+Thus w spans (A0 K0)^perp and
+ L=||Pi_{(A0 K0)^perp}u||^2=1/(4||w||^2)=8037225/74362436>0.
+At theta=1 the successive t,s,k limits are therefore
+ e->sqrt(2), e_T->sqrt(2(1-L)),
+ Delta->log 2, Delta_T->log[2/(1+L)],
+ d0:=lim(e-e_T)=sqrt(2)(1-sqrt(1-L))=0.0786101687137995... .
+The actual score goes from 2/log 2 to
+2(1-L)/log[2/(1+L)]=3.020805651579...; it increases. Both limits are
+below four, and the construction is not a strict-above-six example.
+
+5. Quantifiers, physical ranks, and one-copy deficiency
+
+A convenient precise theorem is: for every k>=256 there exist s_k,t_k>0
+that work for EVERY integer n>k-1, such that all spectral and support
+conditions hold and
+ log(2)/2 <= Delta <= 2log(2), e-e_T>1/32.
+To see the explicit constant, L>39/400 implies d0>7/100. For k>=256,
+2epsilon_p<=4/266+4/266^2<1/64. Choose s then t so the rare output
+comparison differs from sqrt(2(1-L)) by less than 1/64. The two comparison
+errors then give e-e_T>d0-1/32>1/32. The entropy interval follows by the
+same successive limits, leaving ample slack. The choices may also enforce
+both actual scores below four. No rate uniform in k is assumed. Parameters
+can work for all n>k-1 because the active and source-bearing blocks depend
+on the extra spectators only through their total bright reference mass one;
+their individual singular values are all below the selected F cluster.
+
+The physical stage counts, at finite strictly positive parameters, are:
+ input dim E=m=k+4+n, dim(R tensor E)=2m,
+ rank rho=1, Schmidt rank psi=2, rank P=rank Q=2,
+ rank sigma=rank S=rank Y=m, rank W=2m;
+ selected keep dim K=k+3, dim E_T=k+4 including its flag,
+ rank sigma_T=rank S_T=rank Y_T=k+4, rank W_T=2(k+4).
+The environmental marginal of sigma has full rank m: e0 is occupied by the
+rare block and every other input mode has positive bright population.
+The extra F' reference trace tends to 1/2, so those n modes are genuinely
+occupied, rather than zero padding. The dimension-reduction factor becomes
+arbitrarily large with n. Without F', the input and output dimensions would
+both be k+4, a weaker statement that should be distinguished.
+
+For h(A,B)=||A-B||_1/2 and equal priors, the Bayes-risk increase is exactly
+(e-e_T)/4. For ANY common CPTP reverse channel D, even allowing arbitrary
+joint processing, the triangle inequality and contraction imply
+ e<=e_T+2h(D rho_T,rho)+2h(D Y_T,Y).
+Thus inf_D max{h(D rho_T,rho),h(D Y_T,Y)}>1/128 in the selected family.
+This quantifies a reverse-simulation obstruction for these two experiments;
+it is not a lower bound against every possible input compression channel.
+
+6. Finite physical replay on the original modes
+
+full_rank_physical_replay.py uses mpmath at 140--260 decimal digits. It
+populates the JOINT G and sigma on every original environmental mode,
+computes the tensor partial trace, derives W from P,Q, isolates the exact
+invariant blocks, and uses actual finite-t singular and Helstrom eigenvectors.
+It retains their three H coefficients, then forms the compressed reference
+before taking its positive root. No limiting benchmark replaces the physical
+finite benchmark. Spectators are populated individually; only verified
+invariant-block eigensystems are used to avoid irrelevant large dense matrices.
+The replay checks tiny rare populations and root-column norms relatively,
+not merely by an absolute tolerance larger than those populations.
+
+Selected finite outputs (all have n>k-1):
+ k=8,n=17,s=10^-4,t=10^-24: input dim E=29, output dim E=12,
+ e-e_T=0.0781119212002883..., Delta=0.720076596330357... .
+ k=64,n=129,s=10^-6,t=10^-35: input 197, output 68,
+ e-e_T=0.0785806167980492..., Delta=0.695658351780161... .
+ k=256,n=5000,s=10^-6,t=10^-40: input 5260, joint 10520, output 260,
+ e=1.414227695378189029267563626,
+ e_T=1.335619814039928548467225121,
+ Delta=0.6933974526089352820929786728,
+ Delta_T=0.5907685021278122405537306582,
+ (e-e_T)/4=0.01965197033456512020008462624.
+Here the three normalized coefficient QR residuals are approximately
+1,0.7658824,4.8987*10^-15: retaining all three at finite t matters.
+The omitted reference mass is 0.4999999989178407... and the rare flag is zero.
+Replacing n=5000 by 513 leaves e,e_T,Delta,Delta_T unchanged at the printed
+28-digit precision. Full replay results are in full-rank-replay-output.txt.
+These are high-precision diagnostics, not interval-certified finite theorems.
+The proof of arbitrary k and the gap is the analytic argument above.
+
+7. A bounded exact alternative, including a common decoder
+
+On the SAME finite inputs keep K_exact=Ce0 plus H plus Ce_* (dimension six)
+and flag the complement. This kept joint subspace reduces sigma, contains
+psi, and commutes with W. The discarded reference is bright only,
+|b><b| tensor tau, and the discarded return is its scalar bright likelihood
+times the same operator. The kept reference root and return are unchanged;
+the discarded source is zero. Hence both the negative residual-tail norm
+and the source logarithmic expectation are unchanged: e_exact=e,
+Delta_exact=Delta and the actual score is exactly preserved with seven
+output environmental dimensions, independently of k,n.
+
+More strongly, the environmental decoder that embeds the kept block and
+prepares tau/Tr tau upon its flag restores rho,sigma AND the original Y
+exactly from rho_exact,sigma_exact,Y_exact. It is a single CPTP map: discard
+kept/flag cross terms and use the usual prepare-state Kraus completion.
+This proves exact equivalence of the relevant experiments, not only an
+accidental equality of two scalar quantities. The finite replay independently
+recomputes this alternative positive root; residual and entropy errors are
+below 10^-124 in the k=256 fixed-loss diagnostic.
+
+8. Collective consequences and the amended small-loss window
+
+For collective statements choose the finite s_k,t_k with inner-limit errors
+tending to zero as k grows; this refinement is compatible with the gap theorem.
+For each FIXED N, in the fixed-loss successive limits the pure comparison
+squared overlaps are a=1/2 and b=(1+L)/2. Telescoping changes each experiment's
+trace separation by at most 2N(sqrt(p)+p). Therefore the exact limiting
+increase in equal-prior N-copy Bayes risk is
+ [sqrt(1-2^(-N))-sqrt(1-((1+L)/2)^N)]/2>0.
+The same quantity bounds the liminf of the common-channel reverse error
+under the maximum half-trace convention. This is for each fixed N; it is
+not a positive constant uniform over N tending to infinity in that window.
+
+For the additional small-loss construction set theta=1/k and p=k^(-10),
+keeping theta fixed throughout each inner t then s limit. The same proof
+gives Gamma_s^2->theta^2(1-L), while the input and output rare logarithmic
+terms are log(1+theta^2) and log[(1+theta^2)/(1+L theta^2)].
+Choose the finite parameters so the entropy and squared-overlap errors are
+o(theta^2), possible by the established successive limits for each k.
+Since H2(p)+p log(f b0)=o(theta^2) and sqrt(p)+p=o(theta^2),
+ Delta/theta^2->1, Delta_T/theta^2->1-L,
+ e/theta->2, e_T/theta->2sqrt(1-L).
+The actual residual loss has a nonzero coefficient on the sqrt(Delta)
+scale; both actual squared-residual scores tend to four, not above six.
+
+If N_k Delta_k->lambda in (0,infinity), then N_k=O(theta^-2), so
+N_k(sqrt(p)+p)->0. The actual pure comparison squared overlaps satisfy
+1-a_k=theta^2+o(theta^2), 1-b_k=(1-L)theta^2+o(theta^2), and their powers
+converge to exp(-lambda), exp(-(1-L)lambda). It follows that the true
+collective Bayes-risk increase converges to
+ [sqrt(1-exp(-lambda))-sqrt(1-exp(-(1-L)lambda))]/2>0.
+The liminf of the optimal reverse simulation error is at least this number.
+The seven-dimensional exact alternative continues to work at every finite k.
+
+A finite diagnostic at k=256,n=5000,s=10^-6,t=10^-60,260-digit precision gives
+ Delta/theta^2=0.9999923706830781...,
+ Delta_T/theta^2=0.8919106723841840...,
+ e/theta=1.9999847413855583..., e_T/theta=1.8888140228121026... .
+For N=65536, N Delta=0.9999923706830781...; the pure-comparison risk gap is
+0.01343017943865734..., and the analytic telescoping risk-gap error is at
+most N(sqrt(p)+p)=5.960464477544484*10^-8. Thus evaluation of this bound gives
+an actual risk-gap lower bound about 0.01343011983401257. This numerical
+bound evaluation remains supplementary to the analytic collective limit.
+
+9. Antecedents, Pro attribution, and scope
+
+At the immutable pin, VI §§487--490 add actual reference polynomial or
+resolvent directions to preserve the signed cut; those directions are not
+replaced by singular data in their proofs. VI §§496--497 require a genuine
+reference-reducing corner. In the rank-one example |psi><psi| is a left Gram
+projection but does not reduce sigma: Tr(W sigma(I-|psi><psi|))=0 while
+1-Tr(|psi><psi|Y)=U^2/M. Substituting it into the reducing-corner identity
+would violate that hypothesis. VI §498 already proves a sqrt(tail)-order
+loss for a different prescribed hard map with vanishing residual; it does
+not retain all actual nonzero weighted singular directions or establish
+unbounded-k failure. VI §§504--505,510 retain relative-order/resolvent and
+reference-corner information. IX §§699,703,715 control weighted root corners,
+reducing cuts or measured coherent-cut defects. XII §§921--930 use stated
+reference-adapted directions and bounded-main hypotheses; §928's decoder-rank
+obstruction has a different quantifier. None of these inspected antecedents
+establishes the present exact-singular-span or full-rank top-k obstruction.
+Novelty here is relative to those pinned antecedents, not a global priority claim.
+
+oracle-polar-answer.txt was advisory and did not derive these examples.
+Its Gram estimate can be improved without right singulars: if J fixes the
+top k LEFT singular vectors, G=G_head+R with 0<=R<=s_{k+1}^2 I, and
+ G-JGJ=R-JRJ, -s_{k+1}^2 I<=R-JRJ<=s_{k+1}^2 I.
+For W>0 its same root argument then gives
+ | ||S_J f||^2-||S f||^2 |<=2sqrt(kappa(W))s_{k+1}
+                              <=2sqrt(kappa(W))/sqrt(k+1).
+This remains conditioned and does not contradict the current full-rank family,
+whose conditioning is unbounded. The earlier oracle-full-rank-answer.txt
+instead interpreted the displayed active matrix as acting on E and called
+G_t^2/Z its environmental marginal. That reading is inapplicable to the
+explicit amended JOINT tensor definition. The nonzero physical coherence
+and zero two-by-two off-diagonal partial trace have now both been derived.
+
+The established failure is for the stated ORIGINAL finite-t top-k singular
+pair/source/positive-cut coefficient rule, with inputs allowed to depend on k.
+The reverse lower bound quantifies over every common simulator for that
+chosen output experiment. It does not quantify over every compression rule:
+the exact seven-dimensional record is a counterexample to such a reading.
+No unrestricted compression impossibility, general Petz constant, strict
+above-six result, formal proof, or official acceptance is asserted.
+
+Research artifacts only: independent_exact_replay.py and its output certify
+the rational precursor; full_rank_physical_replay.py and its output replay
+the amended finite physical families. This is the single combined appendix.
+No shared Theory writing slot was acquired or used. No worktree or disposable
+build materials were created; the requested research sources and evidence
+remain in the persistent directory for root's later publication dispatch.

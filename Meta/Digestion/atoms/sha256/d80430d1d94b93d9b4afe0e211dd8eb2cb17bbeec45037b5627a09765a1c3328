@@ -1,0 +1,61 @@
+**Theorem 1157.2 (Arbitrarily large-$k$ failure with faithful marginals).**
+For every integer $k\ge256$ there are strictly positive $s_k,t_k$ such
+that, for every integer $n>k-1$, the actual inputs (1156.3) with
+$\theta=1,p=(k+10)^{-2}$ have the strict top-$k$ separation of
+Lemma 1156.3, and the prescribed record satisfies
+
+$$
+\frac{\log2}{2}\le\Delta\le2\log2,\qquad e-e_T>\frac1{32}.
+\tag{1157.7}
+$$
+
+It keeps both singular spaces, the exact source and the whole positive
+cut. Its kept environment has dimension $k+3$, and its output dimension
+is $k+4$ with reference rank $k+4$ and likelihood rank $2(k+4)$.
+The input environment has dimension $k+4+n$ and full reference occupation,
+with the ranks in Proposition 1156.2. The selected squared singular mass
+is at least $1-p\to1$, but the residual discrepancy does not vanish.
+The physical source and reference may depend on $k$.
+
+Parameters can be chosen with the successive limiting values
+
+$$
+\begin{aligned}
+(e,e_T)&\longrightarrow(\sqrt2,\sqrt{2(1-L)}),\\
+(\Delta,\Delta_T)&\longrightarrow
+\left(\log2,\log\frac2{1+L}\right).
+\end{aligned}
+\tag{1157.8}
+$$
+
+Proof. For fixed $k$ first choose sufficiently small $s$, then sufficiently
+small positive $t$. All support and strict singular-gap conditions then
+hold. Put $d_0=\sqrt2(1-\sqrt{1-L})$. The exact inequality
+$L>39/400$ gives $d_0>7/100$. For $k\ge256$,
+$2\epsilon_p\le4/266+4/266^2<1/64$. Choose $s$ and then $t$ so the
+rare output comparison is within $1/64$ of $\sqrt{2(1-L)}$.
+The two trace comparisons give
+$e-e_T>d_0-2\epsilon_p-1/64>d_0-1/32>1/32$.
+The entropy limits (1157.1), with $H_2(p)+p\log(2f)\to0$,
+permit the stated fixed positive window at the same parameters.
+The choices can be refined to inner-limit errors tending to zero with
+$k$, proving (1157.8). They can also keep both actual scores below four.
+This is a diagonal existence argument, not convergence at $t=0$ physical
+states or a rate uniform in $k$.
+
+These choices work for all $n>f$: all active/source-bearing blocks and
+all total discarded masses depend on $F'$ only through its total squared
+reference weight one. Each of its singular values is strictly below the
+selected $F$ cluster. The discarded reference mass from $F'$ alone is
+$1/Z_t\to1/2$ as $t,s\downarrow0$, not a zero padding. The output rank
+is four positive kept active directions, $f$ bright spectators and one
+positive bright flag. This proves the counts and arbitrary dimension
+reduction as $n$ grows. Finally the rare-row Gram alone has top eigenvalue
+$1-p$, proving the retained singular-mass bound. $\square$
+
+The limiting scores are $2/\log2$ and
+$2(1-L)/\log(2/(1+L))=3.020805651579\ldots$. The latter is larger:
+$x/[-\log(1-x)]$ decreases on $(0,1)$, and $x$ drops from $1/2$
+to $(1-L)/2$. This is a residual and experiment obstruction for the
+specified rule, not an actual score-decrease or above-six example.
+

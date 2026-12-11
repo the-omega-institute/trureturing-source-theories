@@ -1,0 +1,96 @@
+**Lemma 1157.1 (The actual kept root and its logarithmic expectation).**
+For the record in Lemma 1156.3, write $L_s=\lim_{t\downarrow0}L_{s,t}$
+and $\Gamma_s^2=\|\Pi_{A_0L_s}v\|^2$. The flag has exactly zero
+rare population and zero source population. At fixed $k,p,\theta,s$,
+
+$$
+\begin{aligned}
+\limsup_{t\downarrow0}\left|e_T-2\Gamma_s/\sqrt M\right|&\le\epsilon_p,\\
+\lim_{t\downarrow0}\Delta&=(1-p)\log M+H_2(p)+p\log(fb_0),\\
+\lim_{t\downarrow0}\Delta_T&=(1-p)\log\frac{M}{M-\Gamma_s^2}
++H_2(p)+p\log(fb_0),\quad b_0=2+s^2\operatorname{Tr}A_0^2.
+\end{aligned}
+\tag{1157.1}
+$$
+
+Here $H_2(p)=-p\log p-(1-p)\log(1-p)$, and
+$\Gamma_s^2\to\theta^2(1-L)$ as $s\downarrow0$, where
+
+$$
+L=\frac{8037225}{74362436}>0.
+\tag{1157.2}
+$$
+
+Proof. Choose orthonormal frames $V_t\to V$ for the three-dimensional
+kept $H$ ranges. Applying the channel to $G_t^2$, before normalization,
+gives the exact kept active reference
+
+$$
+N_t=\begin{pmatrix}
+s^2V_t^*A_0^2V_t+t^2V_t^*vv^*V_t&tsV_t^*A_0v+t^2V_t^*v\\
+\text{adjoint}&t^2M
+\end{pmatrix}.
+\tag{1157.3}
+$$
+
+The other blocks are untouched bright $F$ and a bright-only flag.
+Since $e_0$ is kept, the discarded rare block and the discarded
+bright--rare partial trace are exactly zero. The flag is nevertheless
+required for trace preservation.
+Write $\sqrt{N_t}=\left(\begin{smallmatrix}D_t&X_t\\X_t^*&d_t\end{smallmatrix}\right)$.
+Its rare-column square norm is $t^2M$, so $X_t,d_t=O(t)$, while
+$D_t\to s\sqrt{V^*A_0^2V}>0$. The off-diagonal square equation gives
+
+$$
+\frac{X_t}{t}\longrightarrow(V^*A_0^2V)^{-1/2}V^*A_0v,\qquad
+\left\|(V^*A_0^2V)^{-1/2}V^*A_0v\right\|^2
+=v^*A_0V(V^*A_0^2V)^{-1}V^*A_0v=\Gamma_s^2.
+\tag{1157.4}
+$$
+
+The last equality is the orthogonal range projection of $A_0V$.
+The factors $s$ cancel. Also $d_t/t\to\sqrt{M-\Gamma_s^2}$.
+The normalized rare-row Gram of the recomputed return is the pure state
+of $\sqrt{N_t}|\mathrm{rare}\rangle/(t\sqrt M)$. Its pure rare-source
+trace residual tends to $2\Gamma_s/\sqrt M$. The other weighted rows,
+including the flag, have trace $p$, by the unchanged actual marginal.
+The same source/bright-row comparison as (1156.9) proves the first line.
+Every inverse used here is on the kept bright range, not on ambient
+joint null directions.
+
+For entropy, the small active positive eigenvalue of $G_t$ is
+$t+O(t^2)$, with rare-source weight $1-O(t^2)$. The other positive
+eigenvalues have floors at fixed $s$. The source's bright vector $e_*$
+is an exact invariant reference eigenvector with eigenvalue $1/(fZ_t)$.
+Thus
+
+$$
+D(\rho\Vert\sigma_t)=\log Z_t-2(1-p)\log t+p\log f+o(1).
+\tag{1157.5}
+$$
+
+The source coherence has zero expectation against the cross terms of
+$\log\sigma_t$, because the reference blocks are invariant; the source
+itself has not been replaced by a block-diagonal mixture. Subtracting
+$p\log(pZ_t/b_t)+(1-p)\log((1-p)Z_t/(t^2M))$ proves the input limit.
+For (1157.3), the small eigenvalue divided by $t^2$ tends to
+$M-\Gamma_s^2\ge1$, by its Schur complement. To see the eigenvalue
+claim directly, its bright inverse at the small eigenvalue differs
+from the zero-shift inverse by $o(1)$, since the bright block has a
+fixed positive floor. Its eigenvector has rare weight $1-O(t^2)$.
+The logarithmic expectation error is $O(t^2|\log t|)+o(1)$.
+The bright source eigenvalue is unchanged. This proves the actual
+output entropy limit, without compressing the old benchmark or old root.
+
+For $a=(1,4,16,64)$ the interpolation weights
+
+$$
+w=(4096/2835,-64/135,4/135,-1/2835)
+\tag{1157.6}
+$$
+
+satisfy $\sum_iw_i=1$ and $\sum_iw_ia_i^j=0$ for $j=1,2,3$.
+They span $(A_0K_0)^\perp$. Since $\nu_i=1/2$,
+$\|\Pi_{(A_0K_0)^\perp}\nu\|^2=1/(4\|w\|^2)=L$.
+Projection continuity in (1156.7) finishes the proof. $\square$
+

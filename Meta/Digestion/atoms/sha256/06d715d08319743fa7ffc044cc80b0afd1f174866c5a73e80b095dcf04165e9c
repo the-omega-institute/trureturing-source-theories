@@ -1,0 +1,22 @@
+**Proposition 1159.1 (Seven dimensions restore the same experiments exactly).**
+For every finite physical input above, keep
+$K_{\mathrm{ex}}=\mathbb Ce_0\oplus H\oplus\mathbb Ce_*$ and use
+(1156.2) on its complement. This environmental output has dimension at
+most seven and exactly preserves $e,\Delta$ and the actual score.
+One common environmental decoder restores $\rho,\sigma,Y$ exactly
+from the source, reference and recomputed benchmark of this record.
+
+Proof. The six-dimensional kept environment reduces the reference and
+contains the source coefficients. The discarded reference is
+$|b\rangle\langle b|\otimes\tau$, with $\tau\ge0$, and the discarded
+benchmark is $w_b|b\rangle\langle b|\otimes\tau$, where $w_b=pZ_t/b_t$.
+The actual kept root and return are unchanged. The discarded source is
+zero; hence its negative residual norm is $w_b\operatorname{Tr}\tau$
+before and after flagging. The source logarithmic expectation is unchanged,
+as are $P,Q$, proving exact loss and residual preservation. The decoder
+embeds the kept block, discards kept/flag cross terms, and prepares
+$\tau/\operatorname{Tr}\tau$ on an environmental flag input.
+This is CPTP and recovers all three states by substitution; the zero-tail
+case omits the flag and preparation branch. It also proves exact collective
+experiment equivalence. $\square$
+

@@ -1510,3 +1510,681 @@ pending in request #1751; no kernel acceptance or frozen coverage is
 asserted. General correlated-source $C(2)$ is outside this append.
 
 ## 追加锚（本行以下为增补区）
+
+## 1156. Faithful-marginal inputs and the actual singular-space record
+
+This append follows §1155 at Theory `cb798ea16b683bf3a20e8de0a91b48eb1a8d4084`.
+The research antecedent comparison is fixed independently at
+`c13819a851b589e65a6fff633c57f36d07c76b61`. It concerns a prescribed
+singular-space selection rule, and preserves all earlier manuscript bytes,
+numbering and atom metadata. In particular, “faithful” below describes
+the retained marginals and likelihood, not the ambient joint reference.
+
+For densities on $R\otimes E$, put
+
+$$
+P=\operatorname{Tr}_E\rho,\quad Q=\operatorname{Tr}_E\sigma,\quad
+W=(Q^{-1/2}PQ^{-1/2})\otimes I_E,\quad
+S=\sqrt W\sqrt\sigma,\quad Y=S^*S,\quad
+e=\|\rho-Y\|_1,\quad
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+\tag{1156.1}
+$$
+
+All logarithms are natural and norms unhalved. Source support is contained
+in reference support. For an environmental channel $T$, use the actual
+$\rho_T,\sigma_T$ and recompute
+$Y_T=\sqrt{\sigma_T}W_T\sqrt{\sigma_T}$ and $\Delta_T$.
+
+**Lemma 1156.1 (The positive cut and the physical record).**
+If $\rho=|\psi\rangle\langle\psi|$ and $Y$ is a density different from
+$\rho$, then $\rho-Y$ has exactly one positive eigenvalue
+$\mu=e/2$, and its positive spectral projection has rank one.
+For any environmental subspace $K$, with projection $\Pi$, the formula
+
+$$
+T_K(X)=\Pi X\Pi\big|_K\ \oplus\
+\operatorname{Tr}((I_E-\Pi)X)|\perp\rangle\langle\perp|,
+\qquad E_T=K\oplus\mathbb C\perp
+\tag{1156.2}
+$$
+
+is CPTP. It preserves the retained partial trace of every joint operator,
+so $P_T=P,Q_T=Q$ and $0\le\Delta_T\le\Delta$.
+If both environmental coefficients of $\psi$ belong to $K$, it retains
+$\rho$ exactly under the kept inclusion.
+
+Proof. A positive subspace of dimension two would meet $\psi^\perp$,
+where the quadratic form of $\rho-Y$ equals that of $-Y\le0$.
+Thus there is at most one positive eigenvalue. Since the nonzero Hermitian
+difference has trace zero, there is exactly one, equal to half its trace
+norm. This argument includes a source coherent with a spectator and rules
+out a second positive spectator eigenvalue. For (1156.2), take the kept
+inclusion/projection and $|\perp\rangle\langle u_j|$ for an orthonormal
+basis of $K^\perp$ as Kraus operators. Their adjoint squares sum to $I_E$.
+Testing against an arbitrary retained operator proves partial-trace
+preservation. Support containment survives a CP map, and data processing
+through $\mathrm{id}_R\otimes T_K$ and then the retained partial trace
+proves the loss inequalities. The source assertion follows by substitution.
+The flag is omitted only when the discarded subspace is zero. $\square$
+
+Here is the physical family used throughout the append. Let $k\ge2$,
+$f=k-1$, $n>f$, and
+
+$$
+\begin{gathered}
+E=\mathbb Ce_0\oplus H\oplus F\oplus F',\quad
+\dim H=4,\quad\dim F=f,\quad\dim F'=n,\\
+A_0=\operatorname{diag}(1,4,16,64),\quad
+\nu=(1,1,1,1)^{\mathsf T}/2,\quad v=\theta\nu,\quad M=1+\theta^2,\\
+A=0_{e_0}\oplus sA_0\oplus f^{-1/2}I_F\oplus n^{-1/2}I_{F'},\\
+G_t=\begin{pmatrix}A&tve_0^*\\te_0v^*&te_0e_0^*\end{pmatrix},\quad
+\sigma_t=G_t^2/Z_t,\quad
+\psi=\sqrt{1-p}|r,e_0\rangle+\sqrt p|b,e_*\rangle,\quad
+\rho=|\psi\rangle\langle\psi|,
+\end{gathered}
+\tag{1156.3}
+$$
+
+where $e_*$ is a unit vector in $F$, $R=\operatorname{span}(b,r)$,
+$0<p<1$, and $s,t,\theta>0$. The displayed block matrix acts on
+$(b\otimes E)\oplus(r\otimes E)$, not on $E$. Its five-dimensional
+active joint subspace is $(b\otimes H)\oplus\mathbb C(r,e_0)$.
+
+**Proposition 1156.2 (Actual marginals, likelihood and ranks).**
+If $1>t\langle v,(sA_0)^{-1}v\rangle$, then (1156.3) is supported
+physical data, with pure entangled source and faithful $P,Q$. Precisely,
+
+$$
+\begin{aligned}
+b_t&=2+s^2\operatorname{Tr}A_0^2+t^2\theta^2,&
+Z_t&=2+s^2\operatorname{Tr}A_0^2+t^2(1+2\theta^2),\\
+P&=\operatorname{diag}(p,1-p),&
+Q&=Z_t^{-1}\operatorname{diag}(b_t,t^2M),\\
+W&=\operatorname{diag}\left(\frac{pZ_t}{b_t},
+\frac{(1-p)Z_t}{t^2M}\right)\otimes I_E.
+\end{aligned}
+\tag{1156.4}
+$$
+
+Writing $m=k+4+n$, the input environment has dimension $m$,
+$\operatorname{rank}\sigma_t=\operatorname{rank}S_t=
+\operatorname{rank}Y_t=m$, and $\operatorname{rank}W=2m$.
+The source has rank one and Schmidt rank two; both retained marginals
+have rank two. The environmental marginal of $\sigma_t$ has rank $m$.
+
+Proof. The active block has Schur complement
+$t-t^2\langle v,(sA_0)^{-1}v\rangle>0$. The bright $F,F'$ blocks
+are positive, and all remaining joint directions are null. Both source
+coordinates lie in this support. Squaring gives
+
+$$
+(G_t^2)_{br}=t(sA_0v+tv)e_0^*\ne0,\qquad
+\operatorname{Tr}_E(G_t^2)_{br}
+=t\langle e_0,sA_0v+tv\rangle=0.
+\tag{1156.5}
+$$
+
+Thus nonzero physical coherence does not give an off-diagonal retained
+marginal. The source coherence likewise has distinct environmental
+endpoints $e_0,e_*$. The diagonal traces give (1156.4). Since $G_t\ge0$,
+$\sqrt{\sigma_t}=G_t/\sqrt{Z_t}$. On the active joint block the actual
+weighted root, with $\beta_t=\sqrt{p/b_t}$ and
+$\gamma=\sqrt{(1-p)/M}$, is
+
+$$
+S_t^{\mathrm{act}}=
+\begin{pmatrix}\beta_t sA_0&\beta_t tv\\\gamma v^*&\gamma\end{pmatrix}.
+\tag{1156.6}
+$$
+
+Its bright spectator blocks are $\beta_t I_F/\sqrt f$ and
+$\beta_t I_{F'}/\sqrt n$, and it is zero elsewhere.
+$\|S_t\|_2^2=\operatorname{Tr}(W\sigma_t)=\operatorname{Tr}P=1$.
+The positive support has dimensions $5+f+n=m$; invertibility of $W$
+preserves this rank. The rare $e_0$ population and positive bright
+populations on $H,F,F'$ prove full environmental occupation.
+The intentional joint kernel has dimension $m$. $\square$
+
+The prescribed rule keeps the environmental coefficients of the largest
+$k$ left and right singular vectors of the actual $S_t$, the source
+vector, and the entire positive cut of $\rho-Y_t$. By Lemma 1156.1 the
+last cut is a single vector. No limiting surrogate is used for selection.
+
+**Lemma 1156.3 (Three actual coefficients and their successive span).**
+Fix $k,p,\theta$ with $p$ sufficiently small that
+$\theta/\sqrt M>\sqrt p+p$. For every sufficiently small $s>0$,
+and then sufficiently small $t>0$, the selected singular space consists
+of one simple active pair and all $F$. Its kept environment is
+
+$$
+K_{s,t}=\mathbb Ce_0\oplus F\oplus L_{s,t},\quad \dim L_{s,t}=3,
+\qquad
+\lim_{s\downarrow0}\lim_{t\downarrow0}\Pi_{L_{s,t}}
+=\Pi_{K_0},\quad K_0=\operatorname{span}(\nu,A_0\nu,A_0^2\nu).
+\tag{1156.7}
+$$
+
+The conclusion is independent of the chosen singular basis within $F$.
+
+Proof. At fixed $s$, let $t\downarrow0$ in (1156.6), put
+$\beta=\beta_0$, $h=\beta^2s^2$ and $D=hA_0^2$. Its right Gram is
+
+$$
+Y_0^{\mathrm{act}}=\operatorname{diag}(D,0)
++\gamma^2(v,1)(v,1)^*.
+\tag{1156.8}
+$$
+
+Its top eigenvalue $\lambda\ge1-p$ is simple once
+$\|D\|<1-p$, since rank-one interlacing bounds every other active
+eigenvalue by $\|D\|$. Choose $4096s^2<1/f$. Then these eigenvalues
+are below $\beta^2/f$, whereas $\beta^2/n<\beta^2/f$.
+For small $p$ the latter cluster is below $\lambda$. These strict
+inequalities persist for positive small $t$, and exactly the full
+$f$-dimensional cluster is selected.
+
+Split $Y_t$ into the rare and bright weighted-row Grams, of traces
+$1-p$ and $p$. The normalized rare Gram is the fixed pure state of
+$(v,1)/\sqrt M$ on the active block. Replacing the source by
+$|r,e_0\rangle\langle r,e_0|$ costs $2\sqrt p$ in trace norm,
+and replacing $Y_t$ by this pure rare Gram costs at most $2p$.
+Therefore, at every physical $t$ and also in the limit,
+
+$$
+\left|e-\frac{2\theta}{\sqrt M}\right|
+\le\epsilon_p:=2\sqrt p+2p.
+\tag{1156.9}
+$$
+
+In particular the positive eigenvalue $\mu=e/2$ stays positive.
+On the active block, the limiting right singular vector, its left partner,
+and the Helstrom vector have nonzero bright $H$ coefficients proportional
+to, respectively,
+
+$$
+x_1=(\lambda I-D)^{-1}\nu,\quad x_2=A_0x_1,
+\quad x_3=(D+\mu I)^{-1}\nu.
+\tag{1156.10}
+$$
+
+The first follows from the rank-one eigenvalue equation; applying $S_0$
+gives the second, with nonzero factor $\beta s$. For the third use
+$f_+\propto(Y_0+\mu I)^{-1}\psi$. If its active inner product with
+$(v,1)$ were zero, its active part would be a nonzero rare vector,
+contradicting that zero inner product. Thus its bright coefficient is
+nonzero. Its possible $e_*$ component is already in $F$.
+The source supplies $e_0,e_*$, and the cluster supplies all $F$.
+Each active singular vector has only a bright $H$ coefficient and a rare
+$e_0$ coefficient; the Helstrom vector has that same pattern plus $e_*$.
+Their finite-$t$ supports have the same pattern. Hence there are at most
+three $H$ directions, with no hidden fourth coefficient.
+
+As $s\downarrow0$, $\lambda,\mu$ have positive fixed-parameter floors,
+and the convergent resolvent expansions give
+
+$$
+\lambda x_1=\nu+(h/\lambda)A_0^2\nu+O(h^2),\quad
+\mu x_3=\nu-(h/\mu)A_0^2\nu+O(h^2),\quad
+\lambda x_2=A_0\nu+O(h).
+\tag{1156.11}
+$$
+
+The difference of the first two vectors divided by
+$h(1/\lambda+1/\mu)$ tends to $A_0^2\nu$. Together with the other
+two columns this gives the independent limits
+$\nu,A_0\nu,A_0^2\nu$, by the four distinct nodes.
+Thus the three directions have rank three for all sufficiently small
+positive $s$. Their projection tends to $\Pi_{K_0}$; merely taking
+individual column limits would miss this assertion.
+At each such fixed $s$, simplicity and rank-three continuity give the
+finite-$t$ projection limit in (1156.7). This proves the stated order
+of limits through physical $t>0$. $\square$
+
+## 1157. Recomputed roots, actual output entropy, and the uniform gap
+
+**Lemma 1157.1 (The actual kept root and its logarithmic expectation).**
+For the record in Lemma 1156.3, write $L_s=\lim_{t\downarrow0}L_{s,t}$
+and $\Gamma_s^2=\|\Pi_{A_0L_s}v\|^2$. The flag has exactly zero
+rare population and zero source population. At fixed $k,p,\theta,s$,
+
+$$
+\begin{aligned}
+\limsup_{t\downarrow0}\left|e_T-2\Gamma_s/\sqrt M\right|&\le\epsilon_p,\\
+\lim_{t\downarrow0}\Delta&=(1-p)\log M+H_2(p)+p\log(fb_0),\\
+\lim_{t\downarrow0}\Delta_T&=(1-p)\log\frac{M}{M-\Gamma_s^2}
++H_2(p)+p\log(fb_0),\quad b_0=2+s^2\operatorname{Tr}A_0^2.
+\end{aligned}
+\tag{1157.1}
+$$
+
+Here $H_2(p)=-p\log p-(1-p)\log(1-p)$, and
+$\Gamma_s^2\to\theta^2(1-L)$ as $s\downarrow0$, where
+
+$$
+L=\frac{8037225}{74362436}>0.
+\tag{1157.2}
+$$
+
+Proof. Choose orthonormal frames $V_t\to V$ for the three-dimensional
+kept $H$ ranges. Applying the channel to $G_t^2$, before normalization,
+gives the exact kept active reference
+
+$$
+N_t=\begin{pmatrix}
+s^2V_t^*A_0^2V_t+t^2V_t^*vv^*V_t&tsV_t^*A_0v+t^2V_t^*v\\
+\text{adjoint}&t^2M
+\end{pmatrix}.
+\tag{1157.3}
+$$
+
+The other blocks are untouched bright $F$ and a bright-only flag.
+Since $e_0$ is kept, the discarded rare block and the discarded
+bright--rare partial trace are exactly zero. The flag is nevertheless
+required for trace preservation.
+Write $\sqrt{N_t}=\left(\begin{smallmatrix}D_t&X_t\\X_t^*&d_t\end{smallmatrix}\right)$.
+Its rare-column square norm is $t^2M$, so $X_t,d_t=O(t)$, while
+$D_t\to s\sqrt{V^*A_0^2V}>0$. The off-diagonal square equation gives
+
+$$
+\frac{X_t}{t}\longrightarrow(V^*A_0^2V)^{-1/2}V^*A_0v,\qquad
+\left\|(V^*A_0^2V)^{-1/2}V^*A_0v\right\|^2
+=v^*A_0V(V^*A_0^2V)^{-1}V^*A_0v=\Gamma_s^2.
+\tag{1157.4}
+$$
+
+The last equality is the orthogonal range projection of $A_0V$.
+The factors $s$ cancel. Also $d_t/t\to\sqrt{M-\Gamma_s^2}$.
+The normalized rare-row Gram of the recomputed return is the pure state
+of $\sqrt{N_t}|\mathrm{rare}\rangle/(t\sqrt M)$. Its pure rare-source
+trace residual tends to $2\Gamma_s/\sqrt M$. The other weighted rows,
+including the flag, have trace $p$, by the unchanged actual marginal.
+The same source/bright-row comparison as (1156.9) proves the first line.
+Every inverse used here is on the kept bright range, not on ambient
+joint null directions.
+
+For entropy, the small active positive eigenvalue of $G_t$ is
+$t+O(t^2)$, with rare-source weight $1-O(t^2)$. The other positive
+eigenvalues have floors at fixed $s$. The source's bright vector $e_*$
+is an exact invariant reference eigenvector with eigenvalue $1/(fZ_t)$.
+Thus
+
+$$
+D(\rho\Vert\sigma_t)=\log Z_t-2(1-p)\log t+p\log f+o(1).
+\tag{1157.5}
+$$
+
+The source coherence has zero expectation against the cross terms of
+$\log\sigma_t$, because the reference blocks are invariant; the source
+itself has not been replaced by a block-diagonal mixture. Subtracting
+$p\log(pZ_t/b_t)+(1-p)\log((1-p)Z_t/(t^2M))$ proves the input limit.
+For (1157.3), the small eigenvalue divided by $t^2$ tends to
+$M-\Gamma_s^2\ge1$, by its Schur complement. To see the eigenvalue
+claim directly, its bright inverse at the small eigenvalue differs
+from the zero-shift inverse by $o(1)$, since the bright block has a
+fixed positive floor. Its eigenvector has rare weight $1-O(t^2)$.
+The logarithmic expectation error is $O(t^2|\log t|)+o(1)$.
+The bright source eigenvalue is unchanged. This proves the actual
+output entropy limit, without compressing the old benchmark or old root.
+
+For $a=(1,4,16,64)$ the interpolation weights
+
+$$
+w=(4096/2835,-64/135,4/135,-1/2835)
+\tag{1157.6}
+$$
+
+satisfy $\sum_iw_i=1$ and $\sum_iw_ia_i^j=0$ for $j=1,2,3$.
+They span $(A_0K_0)^\perp$. Since $\nu_i=1/2$,
+$\|\Pi_{(A_0K_0)^\perp}\nu\|^2=1/(4\|w\|^2)=L$.
+Projection continuity in (1156.7) finishes the proof. $\square$
+
+**Theorem 1157.2 (Arbitrarily large-$k$ failure with faithful marginals).**
+For every integer $k\ge256$ there are strictly positive $s_k,t_k$ such
+that, for every integer $n>k-1$, the actual inputs (1156.3) with
+$\theta=1,p=(k+10)^{-2}$ have the strict top-$k$ separation of
+Lemma 1156.3, and the prescribed record satisfies
+
+$$
+\frac{\log2}{2}\le\Delta\le2\log2,\qquad e-e_T>\frac1{32}.
+\tag{1157.7}
+$$
+
+It keeps both singular spaces, the exact source and the whole positive
+cut. Its kept environment has dimension $k+3$, and its output dimension
+is $k+4$ with reference rank $k+4$ and likelihood rank $2(k+4)$.
+The input environment has dimension $k+4+n$ and full reference occupation,
+with the ranks in Proposition 1156.2. The selected squared singular mass
+is at least $1-p\to1$, but the residual discrepancy does not vanish.
+The physical source and reference may depend on $k$.
+
+Parameters can be chosen with the successive limiting values
+
+$$
+\begin{aligned}
+(e,e_T)&\longrightarrow(\sqrt2,\sqrt{2(1-L)}),\\
+(\Delta,\Delta_T)&\longrightarrow
+\left(\log2,\log\frac2{1+L}\right).
+\end{aligned}
+\tag{1157.8}
+$$
+
+Proof. For fixed $k$ first choose sufficiently small $s$, then sufficiently
+small positive $t$. All support and strict singular-gap conditions then
+hold. Put $d_0=\sqrt2(1-\sqrt{1-L})$. The exact inequality
+$L>39/400$ gives $d_0>7/100$. For $k\ge256$,
+$2\epsilon_p\le4/266+4/266^2<1/64$. Choose $s$ and then $t$ so the
+rare output comparison is within $1/64$ of $\sqrt{2(1-L)}$.
+The two trace comparisons give
+$e-e_T>d_0-2\epsilon_p-1/64>d_0-1/32>1/32$.
+The entropy limits (1157.1), with $H_2(p)+p\log(2f)\to0$,
+permit the stated fixed positive window at the same parameters.
+The choices can be refined to inner-limit errors tending to zero with
+$k$, proving (1157.8). They can also keep both actual scores below four.
+This is a diagonal existence argument, not convergence at $t=0$ physical
+states or a rate uniform in $k$.
+
+These choices work for all $n>f$: all active/source-bearing blocks and
+all total discarded masses depend on $F'$ only through its total squared
+reference weight one. Each of its singular values is strictly below the
+selected $F$ cluster. The discarded reference mass from $F'$ alone is
+$1/Z_t\to1/2$ as $t,s\downarrow0$, not a zero padding. The output rank
+is four positive kept active directions, $f$ bright spectators and one
+positive bright flag. This proves the counts and arbitrary dimension
+reduction as $n$ grows. Finally the rare-row Gram alone has top eigenvalue
+$1-p$, proving the retained singular-mass bound. $\square$
+
+The limiting scores are $2/\log2$ and
+$2(1-L)/\log(2/(1+L))=3.020805651579\ldots$. The latter is larger:
+$x/[-\log(1-x)]$ decreases on $(0,1)$, and $x$ drops from $1/2$
+to $(1-L)/2$. This is a residual and experiment obstruction for the
+specified rule, not an actual score-decrease or above-six example.
+
+## 1158. Reverse deficiency and the collective small-loss window
+
+Write $h(A,B)=\|A-B\|_1/2$, and define reverse deficiency of the actual
+binary pairs as
+$\delta_{\mathrm{rev}}=\inf_D\max\{h(D\rho_T,\rho),h(DY_T,Y)\}$,
+where $D$ is any common CPTP map between the joint carriers.
+
+**Corollary 1158.1 (One-copy and fixed-copy operational gaps).**
+The increase in optimal equal-prior Bayes risk is $(e-e_T)/4$,
+and $\delta_{\mathrm{rev}}\ge(e-e_T)/4>1/128$ in Theorem 1157.2.
+For every fixed positive integer $N$, the refined sequence in (1157.8)
+has limiting $N$-copy Bayes-risk increase
+
+$$
+\frac{\sqrt{1-2^{-N}}-
+\sqrt{1-((1+L)/2)^N}}2>0,
+\tag{1158.1}
+$$
+
+and this is a lower bound on the liminf of its reverse deficiency.
+
+Proof. Helstrom's formula for a density pair is $R^*=1/2-e/4$.
+Contraction and two triangle inequalities give
+$e\le e_T+2h(D\rho_T,\rho)+2h(DY_T,Y)$ for every common $D$.
+These statements concern the pair $(\rho,Y)$ and its actual recomputed
+pair, not $(\rho,\sigma)$ testing. The pure comparison squared overlaps
+are $1/2$ initially and $(1+L)/2$ after the successive limits.
+For unit vectors of squared overlap $a$, the $N$-copy full trace norm
+is $2\sqrt{1-a^N}$: their projector difference has trace zero,
+rank at most two, and squared trace norm determined by
+$\operatorname{Tr}(P-Q)^2=2(1-a^N)$. Tensor telescoping changes each experiment's trace separation
+from its pure comparison by at most $2N(\sqrt p+p)$.
+This vanishes for fixed $N$, proving (1158.1). Apply the same contraction
+argument at each $N$ to obtain the deficiency liminf. $\square$
+
+**Theorem 1158.2 (An actual $N\Delta$ gap at vanishing loss).**
+In (1156.3) instead set $\theta=1/k$, $p=k^{-10}$. There are physical
+choices of $s_k$ and then $t_k$ for which the same finite-$t$ top-$k$
+rule and ranks hold and
+
+$$
+\frac{\Delta_k}{\theta^2}\to1,\quad
+\frac{\Delta_{T,k}}{\theta^2}\to1-L,\quad
+\frac{e_k}{\theta}\to2,\quad
+\frac{e_{T,k}}{\theta}\to2\sqrt{1-L}.
+\tag{1158.2}
+$$
+
+Both actual squared-residual scores tend to four. If integers $N_k$
+satisfy $N_k\Delta_k\to\lambda\in(0,\infty)$, the actual collective
+Bayes-risk increase tends to
+
+$$
+\frac{\sqrt{1-e^{-\lambda}}-
+\sqrt{1-e^{-(1-L)\lambda}}}2>0.
+\tag{1158.3}
+$$
+
+The liminf of the optimal common-channel reverse deficiency is at least
+(1158.3). No restriction to product reverse decoders is imposed.
+
+Proof. For each fixed $k$, hold $\theta>0$ fixed while taking the inner
+$t$ then $s$ limits. Lemma 1156.3 still applies since
+$\theta/\sqrt M>\sqrt p+p$ for large $k$. Multiplying $\nu$ by
+$\theta$ changes none of the three coefficient spans. The rare Schur
+coefficient becomes $1+L\theta^2$. Choose the inner-limit entropy and
+squared-overlap errors to be $o(\theta^2)$; each fixed-$k$ successive
+limit permits this refinement. The input and output rare logarithms are
+$\log(1+\theta^2)$ and
+$\log((1+\theta^2)/(1+L\theta^2))$.
+The other terms $H_2(p)+p\log(fb_0)$ are $o(\theta^2)$ after choosing
+$s$ small, as is $\sqrt p+p$. Expanding these logarithms and the pure
+residual comparisons proves (1158.2).
+
+The actual pure-comparison squared overlaps $a_k,b_k$ satisfy
+$1-a_k=\theta^2+o(\theta^2)$ and
+$1-b_k=(1-L)\theta^2+o(\theta^2)$. Since
+$N_k=O(\theta^{-2})$, the telescoping error
+$2N_k(\sqrt p+p)$ vanishes. Meanwhile
+$a_k^{N_k}\to e^{-\lambda}$ and
+$b_k^{N_k}\to e^{-(1-L)\lambda}$. The pure-state norm formula proves
+the true risk limit (1158.3), and the common-channel contraction proof
+of Corollary 1158.1 gives its reverse-deficiency bound. $\square$
+
+## 1159. A bounded exact alternative and the rational precursor
+
+**Proposition 1159.1 (Seven dimensions restore the same experiments exactly).**
+For every finite physical input above, keep
+$K_{\mathrm{ex}}=\mathbb Ce_0\oplus H\oplus\mathbb Ce_*$ and use
+(1156.2) on its complement. This environmental output has dimension at
+most seven and exactly preserves $e,\Delta$ and the actual score.
+One common environmental decoder restores $\rho,\sigma,Y$ exactly
+from the source, reference and recomputed benchmark of this record.
+
+Proof. The six-dimensional kept environment reduces the reference and
+contains the source coefficients. The discarded reference is
+$|b\rangle\langle b|\otimes\tau$, with $\tau\ge0$, and the discarded
+benchmark is $w_b|b\rangle\langle b|\otimes\tau$, where $w_b=pZ_t/b_t$.
+The actual kept root and return are unchanged. The discarded source is
+zero; hence its negative residual norm is $w_b\operatorname{Tr}\tau$
+before and after flagging. The source logarithmic expectation is unchanged,
+as are $P,Q$, proving exact loss and residual preservation. The decoder
+embeds the kept block, discards kept/flag cross terms, and prepares
+$\tau/\operatorname{Tr}\tau$ on an environmental flag input.
+This is CPTP and recovers all three states by substitution; the zero-tail
+case omits the flag and preparation branch. It also proves exact collective
+experiment equivalence. $\square$
+
+**Proposition 1159.2 (Exact rank-one witness and inverse-direction repair).**
+There are supported data with rank-one retained likelihood and rank-one
+weighted amplitude for which keeping every nonzero left/right singular
+direction and the positive cut still changes the recomputed residual.
+For $A=\operatorname{diag}(1,1,2)$, $u=e_1+e_2$, $c=1$, define on the
+joint bright/rare decomposition
+
+$$
+H_t=\begin{pmatrix}A&tu e_0^*\\te_0u^*&tc e_0e_0^*\end{pmatrix},\quad
+\sigma=H_t^2/\operatorname{Tr}H_t^2,\quad
+\rho=|r,e_0\rangle\langle r,e_0|,\quad 0<t<2/3.
+\tag{1159.1}
+$$
+
+The minimal coefficient space is $K=\operatorname{span}(e_0,u)$.
+At $t=1/2$, the exact values are
+
+$$
+e^2=8/3,\quad e_T^2=128/57,\quad e^2-e_T^2=8/19,
+\quad \frac{\operatorname{Tr}F(\rho_T-Y_T)}{\operatorname{Tr}F(\rho-Y)}
+=52/57,
+\tag{1159.2}
+$$
+
+where $F$ is the original positive cut. As $t\downarrow0$,
+$\Delta\to\log3$ and $\Delta_T\to\log(5/2)$.
+For the same general block construction with positive $A$, nonzero $u$
+perpendicular to $e_0$, $c>0$ and $M=\|u\|^2+c^2$, keeping also
+$A^{-1}u$ recovers both original residual and entropy limits.
+
+Proof. The Schur condition is $c>t\langle u,A^{-1}u\rangle$.
+The actual retained rare population is $t^2M/Z$, the cross marginal
+vanishes, and direct multiplication gives
+
+$$
+S=|r,e_0\rangle\langle v|,\quad
+v=(|b,u\rangle+c|r,e_0\rangle)/\sqrt M,\quad e=2\|u\|/\sqrt M.
+\tag{1159.3}
+$$
+
+Thus both original singular directions and the positive cut have exactly
+the claimed coefficient span; $JSJ=S$ and $JSS^*J=SS^*$.
+Put $U=\|u\|$, $\alpha=\langle\widehat u,A^2\widehat u\rangle$,
+$\beta=\langle\widehat u,Au\rangle$. The actual kept reference block is
+$N_t=\left(\begin{smallmatrix}\alpha+t^2U^2&t\beta+t^2cU\\
+t\beta+t^2cU&t^2M\end{smallmatrix}\right)$ before normalization.
+Its positive root is
+$(N_t+\sqrt{\det N_t}I)/\sqrt{\operatorname{Tr}N_t+2\sqrt{\det N_t}}$.
+The actual return is the pure state of $\sqrt{N_t}|\mathrm{rare}\rangle/
+(t\sqrt M)$; the flag has zero rare mass and zero return.
+For the specified rational witness $Z=29/4$, the joint reference in
+$(b0,b1,b2,r0,r1,r2)$ is
+
+$$
+\sigma=\frac1{29}\begin{pmatrix}
+4&0&0&0&0&0\\0&5&1&3&0&0\\0&1&17&5&0&0\\
+0&3&5&3&0&0\\0&0&0&0&0&0\\0&0&0&0&0&0
+\end{pmatrix}.
+\tag{1159.4}
+$$
+
+The output vector is $(4b1+4b2+5r0)/\sqrt{57}$ under the kept
+inclusion, giving (1159.2) by the pure-state formula and
+$F=(I_{\mathrm{plane}}+(\rho-Y)/\sqrt{2/3})/2$.
+The flag reference has bright mass $10/29$ and zero rare mass.
+The small eigenvalue/root argument used in Lemma 1157.1 gives, generally,
+
+$$
+\Delta\to\log(M/c^2),\quad
+e_T\to\frac{2\beta}{\sqrt{M\alpha}},\quad
+\Delta_T\to\log\frac{M}{M-\beta^2/\alpha}.
+\tag{1159.5}
+$$
+
+For any kept $K'=\mathbb Ce_0\oplus L$ containing $u$, the same
+block equation replaces $\beta^2/\alpha$ by
+$\Gamma_L^2=\|\Pi_{AL}u\|^2$. Taking
+$L=\operatorname{span}(u,A^{-1}u)$ gives $\Gamma_L=U$ and recovers
+both limits. If $A\ge0$ and $u\in\operatorname{ran}A$, use $A^+u$:
+for an inclusion $V$ of $L$, the range projector is
+$AV(V^*A^2V)^+V^*A$. Every vector in the kernel of $V^*A^2V$ maps
+under $V$ into $\ker A$ and is orthogonal to $u,Au$; it is an exact
+null direction of the kept reference for all $t$. Restricting the root
+block equation to the complementary support justifies the Moore--Penrose
+formula without an ambient inverse or a logarithm on the kernel. $\square$
+
+The precursor's actual score increases too; its limiting input/output
+scores are $(8/3)/\log3$ and $(12/5)/\log(5/2)$, both below four.
+Jensen gives $\Delta\ge\log(M/c^2)$ and
+$\Delta_T\ge-\log(1-e_T^2/4)$. Its three-dimensional input and
+keep-plus-flag output have the same dimension, unlike Theorem 1157.2.
+
+## 1160. Antecedents, bibliography, independent checks and scope
+
+At the fixed research pin, VI §§489–490 already preserve an actual signed
+cut by adding reference resolvent directions. VI §§496–497 require a
+reference-reducing corner; VI §498 gives a square-root-tail obstruction
+for a different prescribed map with vanishing residual. VI §§504–505,510,
+IX §§699,703,715 and XII §§921–930 retain explicit reference-root,
+resolvent or corner hypotheses. XII §928 has a different isometric-decoder
+rank quantifier. They retain their attribution and are not contradicted.
+In (1159.3), the left Gram projection onto $r,e_0$ does not reduce the
+reference: its weighted $\sigma$ tail is zero while its actual $Y$ tail
+is $U^2/M$. Applying a reducing-corner identity there would violate its
+hypothesis. The current result instead proves failure of the specific
+original finite-$t$ top-$k$/source/positive-cut rule, at faithful retained
+marginals, positive entropy and arbitrarily large occupied inputs.
+No exhaustive external-priority claim is made.
+
+The external ingredients and their precise uses are standard:
+
+| Reference | Use here |
+| --- | --- |
+| G. Lindblad, “Completely positive maps and entropy inequalities,” *Communications in Mathematical Physics* 40 (1975), 147–151, [DOI 10.1007/BF01609396](https://doi.org/10.1007/BF01609396) | Finite CPTP relative-entropy data processing in Lemma 1156.1. |
+| C. W. Helstrom, “Quantum detection and estimation theory,” *Journal of Statistical Physics* 1 (1969), 231–252, [DOI 10.1007/BF01007479](https://doi.org/10.1007/BF01007479) | The equal-prior binary-risk identity; the pure rank-two norm and simulation inequalities are explicitly proved here. |
+| Finite spectral calculus, rank-one min–max interlacing, Schur complements and Lagrange interpolation | The elementary matrix steps displayed in §§1156–1159; these standard tools are not novelty claims. |
+
+The two DOI bibliographic records were checked against Crossref at
+publication. The supplied root research manuscripts are preserved unchanged
+as [the full-rank proof](../../../replay/petz-singular-compression-1156/full-rank-source.txt)
+and [rank-one source](../../../replay/petz-singular-compression-1156/rank-one-source.txt).
+The independent publication owner rederived the physical tensor trace,
+rank-one positive cut, finite singular spaces, moving-span limit, output
+root/entropy, exact interpolation constant, quantified deficiency and
+collective limits; its [combined audit](../../../replay/petz-singular-compression-1156/independent-appendix.txt)
+preserves the audit-stage provenance.
+
+The [CLI-brokered Pro rereview](../../../replay/petz-singular-compression-1156/pro-physical-review.txt)
+and its [receipt](../../../replay/petz-singular-compression-1156/pro-physical-review-receipt.json)
+checked the main physical chain after correcting an earlier interpretation
+of the joint operator as environmental. Its suggestion of a second positive
+spectator eigenvalue is not used: Lemma 1156.1 proves the opposite for a pure
+source. Its isolated numerical output-entropy approximation is replaced by
+the exact formula (1157.8), approximately $0.590516779595457$.
+The later small-loss collective addendum is independently derived here;
+the supplied rereview is not represented as reviewing that later addendum.
+The earlier polar response was advisory and did not derive either obstruction.
+Its conditioned Gram bound can be sharpened: fixing top left singulars gives
+$G-JGJ=R-JRJ$, $0\le R\le s_{k+1}^2I$, so
+$\|G-JGJ\|\le s_{k+1}^2$, without right-singular retention.
+This does not remove the present unbounded likelihood conditioning.
+
+Run the unchanged [standard-library exact replay](../../../replay/petz-singular-compression-1156/independent_exact_replay.py)
+and [finite physical replay](../../../replay/petz-singular-compression-1156/full_rank_physical_replay.py)
+with assertions enabled, using Python 3 and mpmath for the latter.
+The [exact output](../../../replay/petz-singular-compression-1156/independent-replay-output.txt)
+certifies the rational witness, Kraus completeness, every matrix-unit partial
+trace, actual positive root, signed cut, null-support repair and rational
+logarithm enclosures. The [physical output](../../../replay/petz-singular-compression-1156/full-rank-replay-output.txt)
+uses 140–260 decimal digits and populates up to 5,260 ORIGINAL occupied
+environmental modes on a 10,520-dimensional joint carrier. It computes the
+actual finite singular/Helstrom coefficients before compression and then
+recomputes the positive root and supported entropies. It obtains at
+$k=256,n=5000,s=10^{-6},t=10^{-40}$ the residual gap
+$0.07860788133826048\ldots$, actual losses
+$0.6933974526089353\ldots$ and $0.5907685021278122\ldots$.
+For the small-loss case with $t=10^{-60}$, $N=65536$, the evaluated
+pure-comparison risk gap is $0.01343017943865734\ldots$, with analytic
+risk-gap error at most $N(\sqrt p+p)<5.961\cdot10^{-8}$.
+These are high-precision diagnostics, not interval-certified general
+matrix theorems. Universal assertions and limits are proved above.
+The [provenance manifest](../../../replay/petz-singular-compression-1156/provenance.json)
+records exact input and replay hashes and distinguishes the supplied root
+proof, independent CLI audit and Pro's limited review role.
+
+The mathematical status is `repo-derived` ordinary proof. The reverse
+lower bounds quantify over every common simulator of the prescribed output
+experiment; they do not quantify over every original compression rule.
+Proposition 1159.1 supplies an exact bounded alternative. No general
+correlated-source $C(2)=6$, strict-above-six obstruction, Lean/kernel
+acceptance or frozen coverage is asserted. Formalization of these exact
+scoped statements remains pending. The existing [request #1751](https://github.com/the-omega-institute/trureturing-requests/issues/1751)
+has an original uniform-coefficient target and later actual-compression
+supplements. The binary small-loss [request #1152](https://github.com/the-omega-institute/trureturing-requests/issues/1152)
+targets the distinct Gibbs family of I Theorem 89.1, including arbitrary
+copywise caps and a collective decoder. The present prescribed-encoder
+corollary is a related scoped formalization supplement; it neither replaces
+that all-encoder theorem nor completes either request.
+
+## 追加锚（本行以下为增补区）

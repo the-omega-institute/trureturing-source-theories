@@ -1,0 +1,92 @@
+**Proposition 1159.2 (Exact rank-one witness and inverse-direction repair).**
+There are supported data with rank-one retained likelihood and rank-one
+weighted amplitude for which keeping every nonzero left/right singular
+direction and the positive cut still changes the recomputed residual.
+For $A=\operatorname{diag}(1,1,2)$, $u=e_1+e_2$, $c=1$, define on the
+joint bright/rare decomposition
+
+$$
+H_t=\begin{pmatrix}A&tu e_0^*\\te_0u^*&tc e_0e_0^*\end{pmatrix},\quad
+\sigma=H_t^2/\operatorname{Tr}H_t^2,\quad
+\rho=|r,e_0\rangle\langle r,e_0|,\quad 0<t<2/3.
+\tag{1159.1}
+$$
+
+The minimal coefficient space is $K=\operatorname{span}(e_0,u)$.
+At $t=1/2$, the exact values are
+
+$$
+e^2=8/3,\quad e_T^2=128/57,\quad e^2-e_T^2=8/19,
+\quad \frac{\operatorname{Tr}F(\rho_T-Y_T)}{\operatorname{Tr}F(\rho-Y)}
+=52/57,
+\tag{1159.2}
+$$
+
+where $F$ is the original positive cut. As $t\downarrow0$,
+$\Delta\to\log3$ and $\Delta_T\to\log(5/2)$.
+For the same general block construction with positive $A$, nonzero $u$
+perpendicular to $e_0$, $c>0$ and $M=\|u\|^2+c^2$, keeping also
+$A^{-1}u$ recovers both original residual and entropy limits.
+
+Proof. The Schur condition is $c>t\langle u,A^{-1}u\rangle$.
+The actual retained rare population is $t^2M/Z$, the cross marginal
+vanishes, and direct multiplication gives
+
+$$
+S=|r,e_0\rangle\langle v|,\quad
+v=(|b,u\rangle+c|r,e_0\rangle)/\sqrt M,\quad e=2\|u\|/\sqrt M.
+\tag{1159.3}
+$$
+
+Thus both original singular directions and the positive cut have exactly
+the claimed coefficient span; $JSJ=S$ and $JSS^*J=SS^*$.
+Put $U=\|u\|$, $\alpha=\langle\widehat u,A^2\widehat u\rangle$,
+$\beta=\langle\widehat u,Au\rangle$. The actual kept reference block is
+$N_t=\left(\begin{smallmatrix}\alpha+t^2U^2&t\beta+t^2cU\\
+t\beta+t^2cU&t^2M\end{smallmatrix}\right)$ before normalization.
+Its positive root is
+$(N_t+\sqrt{\det N_t}I)/\sqrt{\operatorname{Tr}N_t+2\sqrt{\det N_t}}$.
+The actual return is the pure state of $\sqrt{N_t}|\mathrm{rare}\rangle/
+(t\sqrt M)$; the flag has zero rare mass and zero return.
+For the specified rational witness $Z=29/4$, the joint reference in
+$(b0,b1,b2,r0,r1,r2)$ is
+
+$$
+\sigma=\frac1{29}\begin{pmatrix}
+4&0&0&0&0&0\\0&5&1&3&0&0\\0&1&17&5&0&0\\
+0&3&5&3&0&0\\0&0&0&0&0&0\\0&0&0&0&0&0
+\end{pmatrix}.
+\tag{1159.4}
+$$
+
+The output vector is $(4b1+4b2+5r0)/\sqrt{57}$ under the kept
+inclusion, giving (1159.2) by the pure-state formula and
+$F=(I_{\mathrm{plane}}+(\rho-Y)/\sqrt{2/3})/2$.
+The flag reference has bright mass $10/29$ and zero rare mass.
+The small eigenvalue/root argument used in Lemma 1157.1 gives, generally,
+
+$$
+\Delta\to\log(M/c^2),\quad
+e_T\to\frac{2\beta}{\sqrt{M\alpha}},\quad
+\Delta_T\to\log\frac{M}{M-\beta^2/\alpha}.
+\tag{1159.5}
+$$
+
+For any kept $K'=\mathbb Ce_0\oplus L$ containing $u$, the same
+block equation replaces $\beta^2/\alpha$ by
+$\Gamma_L^2=\|\Pi_{AL}u\|^2$. Taking
+$L=\operatorname{span}(u,A^{-1}u)$ gives $\Gamma_L=U$ and recovers
+both limits. If $A\ge0$ and $u\in\operatorname{ran}A$, use $A^+u$:
+for an inclusion $V$ of $L$, the range projector is
+$AV(V^*A^2V)^+V^*A$. Every vector in the kernel of $V^*A^2V$ maps
+under $V$ into $\ker A$ and is orthogonal to $u,Au$; it is an exact
+null direction of the kept reference for all $t$. Restricting the root
+block equation to the complementary support justifies the Moore--Penrose
+formula without an ambient inverse or a logarithm on the kernel. $\square$
+
+The precursor's actual score increases too; its limiting input/output
+scores are $(8/3)/\log3$ and $(12/5)/\log(5/2)$, both below four.
+Jensen gives $\Delta\ge\log(M/c^2)$ and
+$\Delta_T\ge-\log(1-e_T^2/4)$. Its three-dimensional input and
+keep-plus-flag output have the same dimension, unlike Theorem 1157.2.
+

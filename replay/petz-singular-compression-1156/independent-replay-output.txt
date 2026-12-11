@@ -1,0 +1,14 @@
+PASS: exact physical support, all-operator marginal preservation, Kraus completeness
+PASS: full nonzero singular span and original signed cut retained; left Gram identical
+PASS: actual positive compressed root; rare flag exactly null; C(Y) differs from Y_T
+Exact finite t=1/2: e^2=8/3; e_T^2=128/57; difference=8/19
+Exact finite signed-cut retention=52/57; squared residual retention=16/19
+Certified Delta   = [2.938325893272335, 2.938325893272336]
+Certified Delta_T = [1.648454118428875, 1.648454118428876]
+Certified score   = [0.907546257129726, 0.907546257129727]
+Certified score_T = [1.362254496490318, 1.362254496490319]
+Analytic input entropy limit log(3) enclosed by [1.098612288668109, 1.098612288668110]
+Analytic output entropy limit log(5/2) enclosed by [0.916290731874155, 0.916290731874156]
+Analytic limiting input/output scores: [2.427304604338233, 2.427304604338234] [2.619256003049499, 2.619256003049500]
+PASS: inverse-direction range projector, Moore--Penrose support, exact null directions
+Scope: specified channel; no all-CPTP obstruction, no above-six seed, no formal acceptance

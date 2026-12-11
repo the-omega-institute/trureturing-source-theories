@@ -1,0 +1,7 @@
+## 1158. Reverse deficiency and the collective small-loss window
+
+Write $h(A,B)=\|A-B\|_1/2$, and define reverse deficiency of the actual
+binary pairs as
+$\delta_{\mathrm{rev}}=\inf_D\max\{h(D\rho_T,\rho),h(DY_T,Y)\}$,
+where $D$ is any common CPTP map between the joint carriers.
+
