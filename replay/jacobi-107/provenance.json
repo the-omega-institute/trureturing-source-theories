@@ -1,0 +1,228 @@
+{
+  "status": "Prepared; publication and acceptance remain with owner",
+  "theory_repository": "the-omega-institute/trureturing-source-theories",
+  "theory_pin": "307658b0a57b45aeb397a3619837766bea533645",
+  "immutable_read_checkout": "/Users/macstudio/omega/trureturing-source-theories",
+  "read_protocol": "git --no-optional-locks show <pin>:<path>; GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0",
+  "byte_exact_evidence": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/jacobi-rotated-critical/proof.txt",
+      "packet_path": "proof.txt",
+      "bytes": 28917,
+      "sha256": "5e758bb0768adc276271f530feba0b6f59e391b0c467ed2674a9362789b1cccb"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/jacobi-rotated-critical-audit/audit.txt",
+      "packet_path": "audit.txt",
+      "bytes": 14846,
+      "sha256": "26b0dd023e3141da5b160b5ea7bfdb29fbe8499a9aa65bbdeadc7dcbfc077c0c"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/jacobi-rotated-critical/literature-receipts.json",
+      "packet_path": "literature-receipts.json",
+      "bytes": 10986,
+      "sha256": "93388cc873780b8711fc05231c4b56ef0a1e9db071023549a366cd8edbfb257b"
+    }
+  ],
+  "original_author_source_receipts": [
+    {
+      "repository": "/Users/macstudio/omega/trureturing-source-theories",
+      "commit": "a50b6437e6fb48e4fd22225e85ed7179a0bf349a",
+      "path": "docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md",
+      "bytes": 413905,
+      "sha256": "944cd02c9147a44e832ebb00db9048704279df68827d665a9be04edb8d98d077"
+    },
+    {
+      "repository": "/Users/macstudio/omega/trureturing-source-theories",
+      "commit": "a50b6437e6fb48e4fd22225e85ed7179a0bf349a",
+      "path": "docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF_CONTINUATION_I.md",
+      "bytes": 307185,
+      "sha256": "e91c5a97a27c54b8fe530a37f303e1d24a0ddcf79a17dd025ef4b12647704d6b"
+    },
+    {
+      "repository": "/Users/macstudio/omega/trureturing-source-theories",
+      "commit": "a50b6437e6fb48e4fd22225e85ed7179a0bf349a",
+      "path": "docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF_CONTINUATION_II.md",
+      "bytes": 21658,
+      "sha256": "9949dc1fa567924c0bce74e58d13ba8c031daaea6dc8da595465818f7c3dbaf2"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/jacobi-least-favorable-switch/proof.txt",
+      "bytes": 24712,
+      "sha256": "7210a9db7185dec7def82018be6d08d35f859fb845e2a123d5a4a48bed5a7b6f"
+    }
+  ],
+  "original_author_result": {
+    "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/jacobi-rotated-critical/runner-result.json",
+    "bytes": 7754,
+    "sha256": "f2a1084194cad97b6a60ded06c6479242804f0ca5d19dda4cac26512a465bb78",
+    "verdict": "propose"
+  },
+  "original_audit_result": {
+    "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/jacobi-rotated-critical-audit/runner-result.json",
+    "bytes": 11518,
+    "sha256": "a76a4a980cd71e765cdb1eebc4afba87857a0ccc45fa2c37e1ad6592441c1938",
+    "verdict": "approve"
+  },
+  "new_pin_sources": [
+    {
+      "commit": "307658b0a57b45aeb397a3619837766bea533645",
+      "path": "docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md",
+      "bytes": 413905,
+      "sha256": "944cd02c9147a44e832ebb00db9048704279df68827d665a9be04edb8d98d077"
+    },
+    {
+      "commit": "307658b0a57b45aeb397a3619837766bea533645",
+      "path": "docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF_CONTINUATION_I.md",
+      "bytes": 307185,
+      "sha256": "e91c5a97a27c54b8fe530a37f303e1d24a0ddcf79a17dd025ef4b12647704d6b"
+    },
+    {
+      "commit": "307658b0a57b45aeb397a3619837766bea533645",
+      "path": "docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF_CONTINUATION_II.md",
+      "bytes": 54407,
+      "sha256": "602cb97f8e5c44fe644b0f3746f1f33fb1eb851cd1be8c10820cd6c86a5c0d60"
+    },
+    {
+      "commit": "307658b0a57b45aeb397a3619837766bea533645",
+      "path": "docs/develop/theory/JACOBI_KMS_ADAPTIVE_SPIN_SHELLS.md",
+      "bytes": 131919,
+      "sha256": "8f45969711158f34d85fa9fd090a3afb71721884b81c78c8ba9947bd418c7a2e"
+    },
+    {
+      "commit": "307658b0a57b45aeb397a3619837766bea533645",
+      "path": "replay/jacobi-106/proof.txt",
+      "bytes": 24712,
+      "sha256": "7210a9db7185dec7def82018be6d08d35f859fb845e2a123d5a4a48bed5a7b6f"
+    },
+    {
+      "commit": "307658b0a57b45aeb397a3619837766bea533645",
+      "path": "replay/jacobi-106/citation-extracts.txt",
+      "bytes": 36920,
+      "sha256": "39b7befbbf3c821c3dcb9160f356926a922ad127b17611ad40065926c52df28a"
+    },
+    {
+      "commit": "307658b0a57b45aeb397a3619837766bea533645",
+      "path": "AGENTS.md",
+      "bytes": 566,
+      "sha256": "7cdca83b3675b8f2dde9e21f1bdbebd8f6bf072945e812b373de2672c62b4d0f"
+    },
+    {
+      "commit": "307658b0a57b45aeb397a3619837766bea533645",
+      "path": "skills/theory-volume-template/SKILL.md",
+      "bytes": 11083,
+      "sha256": "bfe72fd7fcdc2b0d086bf91dedc7e3982f228169fda36de43d8addf0de081dbe"
+    },
+    {
+      "commit": "307658b0a57b45aeb397a3619837766bea533645",
+      "path": "skills/theory-volume-template/APPEND.md",
+      "bytes": 2810,
+      "sha256": "877b0871a06af1a5a5ab69c833ff3615454414685f13b746a4c6139331a06336"
+    },
+    {
+      "commit": "307658b0a57b45aeb397a3619837766bea533645",
+      "path": "scripts/theory_capacity.py",
+      "bytes": 1628,
+      "sha256": "7a39074f363b1b5cc72158d668a7206e3b0cf18ea026fb7cea80924a4b676442"
+    }
+  ],
+  "script_changes": [
+    {
+      "name": "replay.py",
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/jacobi-rotated-critical/replay.py",
+      "original": {
+        "bytes": 12729,
+        "sha256": "a029f1a5c5f7715051647e3d3bfb4cc148f6c2b46d8650b73aa1325b61fb75c1"
+      },
+      "portable": {
+        "bytes": 12783,
+        "sha256": "c326f5835de90035c6572c9cd5812d5d6254b8a11e344b00f0b650b4868aed9f"
+      },
+      "exact_replacements": [
+        {
+          "before": "OUT = Path(__file__).resolve().parent",
+          "after": "OUT = Path(__file__).resolve().parent\nREPO = Path(os.environ.get(\"JACOBI_THEORY_REPO\", str(OUT.parents[1])))"
+        },
+        {
+          "before": "cwd=receipt[\"repository\"],",
+          "after": "cwd=REPO,"
+        }
+      ],
+      "all_function_asts_unchanged": true,
+      "functions": [
+        "check",
+        "middle",
+        "spin",
+        "direct_spin",
+        "outcomes",
+        "phi",
+        "loss",
+        "bisect",
+        "finite_correction",
+        "gamma"
+      ]
+    },
+    {
+      "name": "independent_check.py",
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/jacobi-rotated-critical-audit/independent_check.py",
+      "original": {
+        "bytes": 14193,
+        "sha256": "a2c53e12a4357ea5118a6a4d54cb9c6e240777c5525cca7b7f9b886e7ec1386a"
+      },
+      "portable": {
+        "bytes": 14065,
+        "sha256": "14bc761bd79ca6cd41b2147eafaf1c41a8df5492ccd6bc3fe0846739908ce264"
+      },
+      "exact_replacements": [
+        {
+          "before": "REPO = Path('/Users/macstudio/omega/trureturing-source-theories')",
+          "after": "REPO = Path(os.environ.get(\"JACOBI_THEORY_REPO\", str(OUT.parents[1])))"
+        },
+        {
+          "before": "PIN = '1cfb207a24cbc172890aef5009f46c164ccecaff'",
+          "after": "PIN = '307658b0a57b45aeb397a3619837766bea533645'"
+        },
+        {
+          "before": "PROOF = Path('/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/jacobi-rotated-critical/proof.txt')",
+          "after": "PROOF = OUT / 'proof.txt'"
+        }
+      ],
+      "all_function_asts_unchanged": true,
+      "functions": [
+        "check",
+        "mul",
+        "power",
+        "spin_diagonal",
+        "rotated",
+        "rows",
+        "phi",
+        "loss",
+        "logspin",
+        "gamma"
+      ]
+    }
+  ],
+  "roles": {
+    "author": "Completed sibling jacobi-rotated-critical; ordinary analytic proof and bounded replay.",
+    "independent_audit": "Completed sibling jacobi-rotated-critical-audit; separate derivation and no author-code imports; approved within fixed-PVM scope.",
+    "preparation": "This worker: serial rendering, immutable reference checks and portable replay plumbing; no further independent mathematical review.",
+    "owner": "Final publication decision and any subsequent ingestion/Requests action."
+  },
+  "attribution": "Separate sequential Codex executions of the same model family. No Pro, model-diversity consensus, formal/kernel verification or official acceptance. Existing authorship and source licenses retained.",
+  "replay_dependencies": {
+    "python": "3",
+    "mpmath": "1.3.0",
+    "repository": "Existing Theory objects at immutable pin; no automatic fetch."
+  },
+  "run_from_packet": "Set JACOBI_THEORY_REPO to an existing Theory checkout if packet is not in its replay/ tree; run python3 -B replay.py and python3 -B independent_check.py. Outputs stay in this packet.",
+  "existing_evidence_reused_without_duplication": [
+    "replay/jacobi-106/citation-extracts.txt",
+    "replay/jacobi-106/proof.txt",
+    "replay/jacobi-105/"
+  ],
+  "limitations": [
+    "Numerical supplements are rounded, not interval or physical inverse-chart certificates.",
+    "Uniform asymptotics and physical realization depend on analytic proofs and inherited hypotheses.",
+    "No unrestricted optimum, axis optimization, growing parameters or independent lambda=0 novelty."
+  ]
+}

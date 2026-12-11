@@ -1,0 +1,23 @@
+**Corollary 107.4 (One fixed negative axis strictly improves both branches).** There exist $q_*<0$ and $a_*>0$, depending only on the fixed physical parameters and continuum interval, such that for every fixed $q\in(q_*,0)$,
+
+$$
+H_j(q)\le H_j(0)-a_*|q|<H_j(0),\quad j=1,2,\qquad
+H_1(0)=(g_1-K_{g_1})S^2,\quad H_2(0)=(g_2-K_{g_2})(S-1)^2.
+\tag{107.17}
+$$
+
+For each fixed finite $x_1,x_2$ and each fixed positive finite $\lambda$, the projection (107.15) eventually has strictly smaller worst actual cut-null rejection than the optimum over **all** null-axis-PVM postprocessings at the identical physical budgets. The same fixed negative $q$ works pointwise for all these pairs and scales. No uniform positive gap or common finite-$m$ cutoff over unbounded thresholds or $\lambda\downarrow0$ is asserted.
+
+*Proof.* For $0<A\le e^{-1}$ and $0\le z\le M$, the variational formula gives $0\le\Phi(A,z)\le A[1+\log\max(1,M)+\log(1/A)+\log2]$. Consequently, uniformly on the two bounded positive $s$ intervals,
+
+$$
+\ell_g(q;s)-\ell_g(0;s)
+=2K_gsq-(g+K_g)q^2+\Phi(q^2,Z_g(s-q)^2)
+=2K_gsq+o(|q|).
+\tag{107.18}
+$$
+
+Since $s\ge C-1>0$ and both gaps are positive, choose $a_*=(C-1)\min_jK_{g_j}>0$ and then a sufficiently small negative interval. Every loss decreases by at least $a_*|q|$; taking maxima proves (107.17), without assuming fixed maximizers or endpoint maximization for arbitrary $q$. The sign agrees with §95 after its convention change $v=-q$.
+
+The Gaussian union probability is strictly increasing in each finite coordinate: its first partial derivative is the positive $Z_1$ marginal density times $\Pr\{Z_2>y_2\mid Z_1=y_1\}>0$, and similarly for the second. Thus (107.17) and $\lambda\delta>0$ give a strictly positive limiting risk gap. Theorem 107.3 at $q=0$ matches the entire null-axis postprocessing class, while (107.15) attains the smaller rotated limit, proving eventual strict superiority. For common budgets the continuous strictly increasing profile $x\mapsto\Gamma(x+\lambda\delta H_1(q),x+\lambda\delta H_2(q))$ has a unique crossing for every $0<\varepsilon<1$; its rotated crossing is strictly larger, giving a strict square-root common-exponent improvement. $\square$
+

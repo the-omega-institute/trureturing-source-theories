@@ -1,0 +1,46 @@
+{
+  "status": "passed",
+  "execution": "Two bounded single-process Python replays; no builds/network/Pro/delegates.",
+  "theory_pin": "307658b0a57b45aeb397a3619837766bea533645",
+  "author": {
+    "exit_code": 0,
+    "total_checks": 3747,
+    "checks": {
+      "exact_rational": 3346,
+      "numerical": 397,
+      "source_integrity": 4
+    },
+    "entire_output_matches_supplied": true,
+    "output": {
+      "bytes": 4284,
+      "sha256": "5a35cb6076c3a6391365f6ee859ba80fea289776a81c9660622d6e0c2403e7ba"
+    },
+    "supplied_output": {
+      "bytes": 4284,
+      "sha256": "5a35cb6076c3a6391365f6ee859ba80fea289776a81c9660622d6e0c2403e7ba"
+    }
+  },
+  "independent": {
+    "exit_code": 0,
+    "total_checks": 2451,
+    "checks": {
+      "exact_rational": 2272,
+      "high_precision": 128,
+      "asymptotic_numeric": 46,
+      "source": 5
+    },
+    "all_mathematical_output_fields_match_supplied": true,
+    "excluded_metadata_field": "sources: updated immutable commit and local proof lookup only",
+    "output": {
+      "bytes": 10342,
+      "sha256": "aa84d1a987b75de4ba1de198778dae5f85ef9f7d07f3155ede640c62e21357ea"
+    },
+    "supplied_output": {
+      "bytes": 10319,
+      "sha256": "2f7b6fd00d6ae6493704d01f6e7ec51e209654fecf1071b194ef7b10b3684489"
+    }
+  },
+  "script_function_asts_unchanged": true,
+  "only_source_path_plumbing_modified": true,
+  "numerical_scope": "Rounded supplements. No interval certificate, physical chart radius, asymptotic proof by sampling, kernel or official acceptance."
+}

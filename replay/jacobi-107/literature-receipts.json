@@ -1,0 +1,95 @@
+{
+  "primary_records": [
+    {
+      "url": "https://arxiv.org/abs/1709.07268",
+      "status": "read",
+      "bytes": 42551,
+      "sha256": "4a607b047124df88e78b4c8e357651e4740582d8165a009fdf74b0ef4e5e5cbd",
+      "scope": "original arXiv abstract/version record, not full text",
+      "title": "Title: On Composite Quantum Hypothesis Testing",
+      "authors": "Authors: Mario Berta , Fernando G. S. L. Brandao , Christoph Hirche",
+      "abstract": "Abstract: We extend quantum Stein's lemma in asymmetric quantum hypothesis testing to composite null and alternative hypotheses. As our main result, we show that the asymptotic error exponent for testing convex combinations of quantum states $\\rho^{\\otimes n}$ against convex combinations of quantum states $\\sigma^{\\otimes n}$ can be written as a regularized quantum relative entropy formula. We prove that in general such a regularization is needed but also discuss various settings where our formula as well as extensions thereof become single-letter. This includes an operational interpretation of the relative entropy of coherence in terms of hypothesis testing. For our proof, we start from the composite Stein's lemma for classical probability distributions and lift the result to the non-commutative setting by using elementary properties of quantum entropy. Finally, our findings also imply an improved recoverability lower bound on the conditional quantum mutual information in terms of the regularized quantum relative entropy -- featuring an explicit and universal recovery map."
+    },
+    {
+      "url": "https://arxiv.org/abs/2011.04645",
+      "status": "read",
+      "bytes": 45229,
+      "sha256": "80220fde0358b24ac53447a349102cbd91d0d2e568f1407691ef1e5d8c888b43",
+      "scope": "original arXiv abstract/version record, not full text",
+      "title": "Title: On the error exponents of binary state discrimination with composite hypotheses",
+      "authors": "Authors: Mil\u00e1n Mosonyi , Zsombor Szil\u00e1gyi , Mih\u00e1ly Weiner",
+      "abstract": "Abstract: The trade-off between the two types of errors in binary state discrimination may be quantified in the asymptotics by various error exponents. In the case of simple i.i.d. hypotheses, each of these exponents is equal to a divergence (pseudo-distance) of the two states. In the case of composite hypotheses, represented by sets of states $R,S$, one always has the inequality $\\mathrm{e}(R\\|S)\\le \\mathrm{E}(R\\|S)$, where $\\mathrm{e}$ is the exponent, $\\mathrm{E}$ is the corresponding divergence, and the question is whether equality holds. The relation between the composite exponents and the worst pairwise exponents may be influenced by a number of factors: the type of exponents considered; whether the problem is classical or quantum; the cardinality and the geometric properties of the sets representing the hypotheses; and, on top of the above, possibly whether the underlying Hilbert space is finite- or infinite-dimensional. Our main contribution in this paper is clarifying this landscape considerably: We exhibit explicit examples for hitherto unstudied cases where the above inequality fails to hold with equality, while we also prove equality for various general classes of state discrimination problems. In particular, we show that equality may fail for any of the error exponents even in the classical case, if the system is allowed to be infinite-dimensional, and the alternative hypothesis contains countably infinitely many states. Moreover, we show that in the quantum case strict inequality is the generic behavior in the sense that, starting from any pair of non-commuting density operators of any dimension, and for any of the exponents, it is possible to construct an example with a simple null-hypothesis and an alternative hypothesis consisting of only two states, such that strict inequality holds for the given exponent."
+    },
+    {
+      "url": "https://arxiv.org/abs/0806.1091",
+      "status": "read",
+      "bytes": 40551,
+      "sha256": "ac9c94e5b8e1e0ffb7912b2c63b45faf19f191deb41f0117daedc2a546dcee4a",
+      "scope": "original arXiv abstract/version record, not full text",
+      "title": "Title: Universal approximation of multi-copy states and universal quantum lossless data compression",
+      "authors": "Authors: Masahito Hayashi",
+      "abstract": "Abstract: We have proven that there exists a quantum state approximating any multi-copy state universally when we measure the error by means of the normalized relative entropy. While the qubit case was proven by Krattenthaler and Slater (IEEE Trans. IT, 46, 801-819 (2000); quant-ph/9612043 ), the general case has been open for more than ten years. For a deeper analysis, we have solved the mini-max problem concerning `approximation error' up to the second order. Furthermore, we have applied this result to quantum lossless data compression, and have constructed a universal quantum lossless data compression."
+    },
+    {
+      "url": "https://arxiv.org/abs/1208.1400",
+      "status": "read",
+      "bytes": 42665,
+      "sha256": "80de800491f4eb4cd1502d2e93c09c5021d6577ae1e1d40cda2006a69992d213",
+      "scope": "original arXiv abstract/version record, not full text",
+      "title": "Title: Second-order asymptotics for quantum hypothesis testing",
+      "authors": "Authors: Ke Li",
+      "abstract": "Abstract: In the asymptotic theory of quantum hypothesis testing, the minimal error probability of the first kind jumps sharply from zero to one when the error exponent of the second kind passes by the point of the relative entropy of the two states in an increasing way. This is well known as the direct part and strong converse of quantum Stein's lemma. Here we look into the behavior of this sudden change and have make it clear how the error of first kind grows smoothly according to a lower order of the error exponent of the second kind, and hence we obtain the second-order asymptotics for quantum hypothesis testing. This actually implies quantum Stein's lemma as a special case. Meanwhile, our analysis also yields tight bounds for the case of finite sample size. These results have potential applications in quantum information theory. Our method is elementary, based on basic linear algebra and probability theory. It deals with the achievability part and the optimality part in a unified fashion."
+    },
+    {
+      "url": "https://arxiv.org/abs/1208.1478",
+      "status": "read",
+      "bytes": 41970,
+      "sha256": "a14cee53b0ea016e81af71ec518f610f8f45147ff09e3e4c1c0b4af5e00002bd",
+      "scope": "original arXiv abstract/version record, not full text",
+      "title": "Title: A Hierarchy of Information Quantities for Finite Block Length Analysis of Quantum Tasks",
+      "authors": "Authors: Marco Tomamichel , Masahito Hayashi",
+      "abstract": "Abstract: We consider two fundamental tasks in quantum information theory, data compression with quantum side information as well as randomness extraction against quantum side information. We characterize these tasks for general sources using so-called one-shot entropies. We show that these characterizations - in contrast to earlier results - enable us to derive tight second order asymptotics for these tasks in the i.i.d. limit. More generally, our derivation establishes a hierarchy of information quantities that can be used to investigate information theoretic tasks in the quantum domain: The one-shot entropies most accurately describe an operational quantity, yet they tend to be difficult to calculate for large systems. We show that they asymptotically agree up to logarithmic terms with entropies related to the quantum and classical information spectrum, which are easier to calculate in the i.i.d. limit. Our techniques also naturally yields bounds on operational quantities for finite block lengths."
+    },
+    {
+      "url": "https://arxiv.org/abs/quant-ph/0608074",
+      "status": "read",
+      "bytes": 43095,
+      "sha256": "8e71898682c9d54966ff48e548fd745be3b559d9b1c715241427f0ac78742e4c",
+      "scope": "original arXiv abstract/version record, not full text",
+      "title": "Title: Optimal estimation of qubit states with continuous time measurements",
+      "authors": "Authors: Madalin Guta , Bas Janssens , Jonas Kahn",
+      "abstract": "Abstract: We propose an adaptive, two steps strategy, for the estimation of mixed qubit states. We show that the strategy is optimal in a local minimax sense for the trace norm distance as well as other locally quadratic figures of merit. Local minimax optimality means that given $n$ identical qubits, there exists no estimator which can perform better than the proposed estimator on a neighborhood of size $n^{-1/2}$ of an arbitrary state. In particular, it is asymptotically Bayesian optimal for a large class of prior distributions. We present a physical implementation of the optimal estimation strategy based on continuous time measurements in a field that couples with the qubits. The crucial ingredient of the result is the concept of local asymptotic normality (or LAN) for qubits. This means that, for large $n$, the statistical model described by $n$ identically prepared qubits is locally equivalent to a model with only a classical Gaussian distribution and a Gaussian state of a quantum harmonic oscillator. The term `local' refers to a shrinking neighborhood around a fixed state $\\rho_{0}$. An essential result is that the neighborhood radius can be chosen arbitrarily close to $n^{-1/4}$. This allows us to use a two steps procedure by which we first localize the state within a smaller neighborhood of radius $n^{-1/2+\\epsilon}$, and then use LAN to perform optimal estimation."
+    }
+  ],
+  "broader_search": [
+    {
+      "provider": "OpenAlex",
+      "queries": [
+        "second order composite quantum hypothesis testing",
+        "Schur measurement rotated qubit moderate deviations hypothesis testing",
+        "Jacobi KMS critical Schur occupation hypothesis testing"
+      ],
+      "outcome": "All three requests returned HTTP 429; no search evidence of absence."
+    },
+    {
+      "provider": "Crossref",
+      "query": "second order composite quantum hypothesis testing",
+      "outcome": "HTTP 429; no search evidence of absence."
+    },
+    {
+      "provider": "Crossref",
+      "query": "Schur rotated qubit hypothesis testing",
+      "outcome": "Query succeeded but returned six irrelevant items, not evidence of priority.",
+      "returned_dois": [
+        "10.2172/2311113",
+        "10.4135/9781529630176.n2",
+        "10.4135/9781529630213.n3",
+        "10.4135/9781529630176.n1",
+        "10.4135/9781529630183.n1",
+        "10.4135/9781529630213.n2"
+      ]
+    }
+  ],
+  "inherited_primary_extracts": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/jacobi-least-favorable-switch/citation-extracts.txt",
+  "limitation": "Bounded prior-art review; no exhaustive worldwide priority claim."
+}

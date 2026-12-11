@@ -1,0 +1,69 @@
+### 107.1. Fixed faithful experiment, exact roots and actual costs
+
+Retain the entire physical chart of §106.1, preceding-volume Proposition 2.1 and Continuation I (103.1)–(103.4), including all original smallness, faithful-interior and positive-bond restrictions. There is one connected zero-onsite Jacobi half-line reference $H_0$, at inverse temperature one, with hopping $t_{\rm ref}>0$ except $0<s_{\rm ref}<t_{\rm ref}$ on bond $(4,5)$. The retained inclusion $E$ starts at site $2$ and $O$ observes sites $1,2$. Every preparation uses the same analytic inverse branch on the four onsite and first-two-bond coordinates of the ordinary Gaussian Petz experiment
+
+$$
+\begin{gathered}
+D_0=f_0(H_0),\quad B_0=E^*D_0E,\quad A_0=g_0(D_0)E g_0(B_0)^{-1},\\
+C_W=f_0(H_0+W),\quad R_W=D_0+A_0(E^*C_WE-B_0)A_0^*,\\
+\mathcal F(W)=(O^*C_WO,O^*R_WO),\qquad
+f_0(x)=(1+e^x)^{-1},\quad g_0(x)=\sqrt{x(1-x)}.
+\end{gathered}\tag{107.1}
+$$
+
+Work inside the same compact faithful interior subchart. The reference, interaction, temperature, retention, observation and recovery map are fixed; none is refitted to a label. The analytic physical realization is inherited, without asserting a numerically certified inverse radius. Orbital diagonal notation retains the spatial correlations and positive preparation bonds.
+
+With natural logarithms and $(H,L)$ orbital order, use the parameters of (106.2):
+
+$$
+\begin{gathered}
+V=p(1-p),\quad \alpha=p^2,\quad\beta=(1-p)^2,\quad
+\delta=\beta-\alpha=1-2p>0,\quad\xi=\log(\beta/\alpha),\\
+\theta=\log[p/(1-p)],\quad \rho=\operatorname{diag}(V,\beta,\alpha,V),\\
+I_1(t)=\log(1-p+pe^t)-pt,\quad I_2(t)=\log[1+2V(\cosh t-1)],\\
+I_1(a)=I_2(b)=I>0,\quad0<a<\xi,\quad b>0,\quad g_1=\xi-a,\quad g_2=\xi.
+\end{gathered}\tag{107.2}
+$$
+
+Fix admissible finite $C>2,D>0$, put $S=C+D$, $s_1(c)=c,s_2(c)=c-1$, and retain **every** $c\in[C,S]$. Assume $h_m\to0$ and $\lambda_m=\sqrt m h_m^2\to\lambda\in(0,\infty)$. For all sufficiently large $m$, take the nearby exact roots, uniformly in $c$,
+
+$$
+\begin{gathered}
+I_1(t_1)+\delta(\xi-t_1)\sin^2(ch_m)=I,\qquad
+I_2(t_2)+\delta\xi\sin^2((c-1)h_m)=I,\\
+q_1(t)=(1-p,\ell(\theta+t)),\quad q_2(t)=(\ell(-\theta+t),\ell(\theta+t)),\quad\ell(x)=(1+e^{-x})^{-1},\\
+L_{j,c,m}=\operatorname{Rot}(-s_j(c)h_m)\operatorname{diag}q_j(t_j)
+\operatorname{Rot}(-s_j(c)h_m)^{\mathsf T},\\
+W_{j,c,m}=\mathcal F^{-1}(\operatorname{diag}(1-p,p),L_{j,c,m}),\quad
+\tau_{j,c,m}=\operatorname{Dens}(L_{j,c,m}),\\
+\operatorname{Dens}(L)=\det(I-L)\oplus[L-\det(L)I_2]\oplus\det L.
+\end{gathered}\tag{107.3}
+$$
+
+Thus every full-density entropy $D(\rho\Vert\tau_{j,c,m})$ is **exactly** $I$. The implicit-function theorem gives $t_1=a+O(h_m^2)$ and $t_2=b+O(h_m^2)$ uniformly. The complete ordered eigenmass vectors, with $g_1(t)=\xi-t,g_2(t)=\xi$, are
+
+$$
+\begin{gathered}
+Q_1^{\rm eig}(t)=(V,\beta,\alpha e^t,Ve^t)/Z_1(t),\quad Z_1(t)=1-p+pe^t,\\
+Q_2^{\rm eig}(t)=(Ve^{-t},\beta,\alpha,Ve^t)/Z_2(t),\quad Z_2(t)=1+2V(\cosh t-1),\\
+Q_j^{\rm eig}=(u_j,B_j,A_j,w_j),\quad B_j>A_j>0,\quad B_jA_j=u_jw_j.
+\end{gathered}\tag{107.4}
+$$
+
+Use **one** physical cut $N_m$ for the reference and every preparation, delete $(N_m,N_m+1)$ and recompute (107.1) with the cut reference and retained compression. The actual states obey exactly the inherited estimates (106.4): $e^{-KB_m}\tau_{j,c,m}\preceq\widehat\tau_{j,c,m}\preceq e^{KB_m}\tau_{j,c,m}$ and $\eta_m:=\sup_{j,c}D_{\rm tr}(\widehat\rho_{j,c,m}^{\otimes m},\rho^{\otimes m})\le K\sqrt mB_m=o(1)$, with $B_m=o(m^{-1/2})$. The sufficient logarithmic cut in §106.1 still applies. Actual cut nulls may differ; $mB_m\to0$ is unnecessary. Here $B_m=o(|h_m|)$, preserving the inherited leading nonzero commutators. No vacuum or double sector is removed.
+
+For fixed finite $q\in\mathbb R$, use the particle-pattern/Schur/number PVM of Continuation I §92.4, now with number axis at angle $-qh_m$ as in Theorem 103.2. Write its physical projections as $\Pi^{(q)}_{m,y}$ and allow every $T_m(t)=\sum_y t(y)\Pi^{(q)}_{m,y}$ with $0\le t(y)\le1$. Define $\pi_{q,m}(R_1,R_2)$ as the infimum of $\sup_{j,c}\operatorname{Tr}\widehat\rho_{j,c,m}^{\otimes m}(I-T_m)$ subject to $\operatorname{Tr}\widehat\tau_{j,c,m}^{\otimes m}T_m\le e^{-R_j}$ for **each** $j,c$. One original label is used for the whole $m$-copy row. Costs are never summed over labels or imposed on powers of a one-copy mixture. Set $R_j=mI+\sqrt m x_j$ for fixed finite real $x_1,x_2$.
+
+Retain the loss already introduced in Continuation I (103.8), with continuous endpoint conventions:
+
+$$
+\begin{gathered}
+K_g=1-e^{-g},\quad Z_g=e^g+e^{-g}-2,\quad H(t)=-t\log t-(1-t)\log(1-t),\\
+\Phi(A,z)=\max_{0\le x\le A}\{x(1+\log(z/x))+AH(x/A)\},\quad\Phi(0,z)=\Phi(A,0)=0,\\
+\ell_g(q;s)=g(s^2-q^2)-K_g(s-q)^2+\Phi(q^2,Z_g(s-q)^2),\\
+H_j(q)=\max_{c\in[C,S]}\ell_{g_j}(q;s_j(c)).
+\end{gathered}\tag{107.5}
+$$
+
+Here $H_j(q)$ denotes a loss supremum, not a Hamiltonian or entropy. For arbitrary $q$ the full interval maximum is retained. All parameters and the finite axis are fixed before the copy limit.
+

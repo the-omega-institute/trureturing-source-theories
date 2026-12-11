@@ -1,0 +1,34 @@
+**Theorem 107.3 (Finite-critical optimum for each fixed rotated PVM).** Under §107.1, for every fixed finite $q,x_1,x_2$ and $0<\lambda<\infty$, define $\Gamma(y_1,y_2)=\Pr\{Z_1\le y_1\text{ or }Z_2\le y_2\}$ using (107.11). Then
+
+$$
+\pi_{q,m}(mI+\sqrt m x_1,mI+\sqrt m x_2)
+\longrightarrow\Gamma(x_1+\lambda\delta H_1(q),x_2+\lambda\delta H_2(q)).
+\tag{107.14}
+$$
+
+The explicit physical accepting projection
+
+$$
+T^{\rm acc}_{q,m}=\sum_{y:\ \mathcal L_{j,c,m}(y)\ge R_j+KmB_m+2\log(m+1)\ \forall j,c}
+\Pi^{(q)}_{m,y}
+\tag{107.15}
+$$
+
+has every actual cut whole-row cost at most $e^{-R_j}/(m+1)^2$ and worst actual cut-null rejection converging to (107.14).
+
+*Proof.* Uncut, accept iff every score is at least $R_j$. Continuity in $c$ on the compact interval makes the conjunction measurable. For **each** label, change of measure gives $Q_{j,c,m}(\mathrm{accept})=E_{P_m}[e^{-\mathcal L_{j,c,m}}1_{\mathrm{accept}}]\le e^{-R_j}$, without a continuum cardinality penalty. By (107.11), $(\inf_c\mathcal L_{j,c,m}-mI)/\sqrt m=W_{j,m}-\delta\lambda_mH_j(q)+o_{P_m}(1)$. The nonsingular Gaussian has zero boundary mass, giving the upper bound.
+
+Conversely choose a maximizer $c_j$ of each compact branch loss. Any randomized feasible postprocessing $t$ satisfies $E_{P_m}[t1_{\{\mathcal L_{j,c_j,m}<R_j-\gamma_m\}}]\le e^{-\gamma_m}$, where $\gamma_m\to\infty$ and $\gamma_m=o(\sqrt m)$. The union of these **two** events gives a lower bound on rejection equal to its null probability minus $2e^{-\gamma_m}$. The same joint CLT proves the matching lower bound for all postprocessings.
+
+Writing $\pi^{\rm uncut}_{q,m}$ for the uncut optimum, tensor Loewner order and uniform null trace distance give
+
+$$
+\begin{aligned}
+\pi^{\rm uncut}_{q,m}(R_1-KmB_m,R_2-KmB_m)-\eta_m
+&\le\pi_{q,m}(R_1,R_2)\\
+&\le\pi^{\rm uncut}_{q,m}(R_1+KmB_m,R_2+KmB_m)+\eta_m.
+\end{aligned}\tag{107.16}
+$$
+
+Indeed cut feasibility implies uncut cost at most $e^{KmB_m-R_j}$, and uncut feasibility at $R_j+KmB_m$ implies actual cut feasibility at $R_j$. Both $K\sqrt mB_m$ and $\eta_m$ vanish; bracketing shifted normalized thresholds proves (107.14). The additional $2\log(m+1)$ in (107.15) gives its claimed exact actual costs, while the entire threshold slack is $o(\sqrt m)$. The same trace bound transfers rejection to each actual cut null and hence their worst case. $\square$
+

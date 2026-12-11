@@ -1,0 +1,26 @@
+[
+  {
+    "commit": "307658b0a57b45aeb397a3619837766bea533645",
+    "path": "docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md",
+    "bytes": 413905,
+    "sha256": "944cd02c9147a44e832ebb00db9048704279df68827d665a9be04edb8d98d077"
+  },
+  {
+    "commit": "307658b0a57b45aeb397a3619837766bea533645",
+    "path": "docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF_CONTINUATION_I.md",
+    "bytes": 307185,
+    "sha256": "e91c5a97a27c54b8fe530a37f303e1d24a0ddcf79a17dd025ef4b12647704d6b"
+  },
+  {
+    "commit": "307658b0a57b45aeb397a3619837766bea533645",
+    "path": "docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF_CONTINUATION_II.md",
+    "bytes": 54407,
+    "sha256": "602cb97f8e5c44fe644b0f3746f1f33fb1eb851cd1be8c10820cd6c86a5c0d60"
+  },
+  {
+    "commit": "307658b0a57b45aeb397a3619837766bea533645",
+    "path": "replay/jacobi-106/proof.txt",
+    "bytes": 24712,
+    "sha256": "7210a9db7185dec7def82018be6d08d35f859fb845e2a123d5a4a48bed5a7b6f"
+  }
+]

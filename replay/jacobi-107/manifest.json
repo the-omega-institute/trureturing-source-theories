@@ -1,0 +1,56 @@
+{
+  "theory_pin": "307658b0a57b45aeb397a3619837766bea533645",
+  "purpose": "Compact publication replay for section 107; manifest excludes itself.",
+  "files": [
+    {
+      "path": "audit.txt",
+      "bytes": 14846,
+      "sha256": "26b0dd023e3141da5b160b5ea7bfdb29fbe8499a9aa65bbdeadc7dcbfc077c0c"
+    },
+    {
+      "path": "independent-verification.json",
+      "bytes": 10342,
+      "sha256": "aa84d1a987b75de4ba1de198778dae5f85ef9f7d07f3155ede640c62e21357ea"
+    },
+    {
+      "path": "independent_check.py",
+      "bytes": 14065,
+      "sha256": "14bc761bd79ca6cd41b2147eafaf1c41a8df5492ccd6bc3fe0846739908ce264"
+    },
+    {
+      "path": "literature-receipts.json",
+      "bytes": 10986,
+      "sha256": "93388cc873780b8711fc05231c4b56ef0a1e9db071023549a366cd8edbfb257b"
+    },
+    {
+      "path": "proof.txt",
+      "bytes": 28917,
+      "sha256": "5e758bb0768adc276271f530feba0b6f59e391b0c467ed2674a9362789b1cccb"
+    },
+    {
+      "path": "provenance.json",
+      "bytes": 9934,
+      "sha256": "7955d07a901912826417b74004a3fb036b9e1c18f975c7c13868dd706a329d88"
+    },
+    {
+      "path": "replay-receipt.json",
+      "bytes": 1518,
+      "sha256": "ef10fc191e13fcf8d2a466a44606d841e4291b533d8ff373bc8cacf045203cb5"
+    },
+    {
+      "path": "replay.py",
+      "bytes": 12783,
+      "sha256": "c326f5835de90035c6572c9cd5812d5d6254b8a11e344b00f0b650b4868aed9f"
+    },
+    {
+      "path": "source-receipts.json",
+      "bytes": 958,
+      "sha256": "70eb0ff48500255588d7c1f9ae0ab03f306d5a1f7c97ddfe94846faa518aa834"
+    },
+    {
+      "path": "verification.json",
+      "bytes": 4284,
+      "sha256": "5a35cb6076c3a6391365f6ee859ba80fea289776a81c9660622d6e0c2403e7ba"
+    }
+  ]
+}
