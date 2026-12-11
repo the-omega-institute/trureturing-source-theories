@@ -1,0 +1,30 @@
+**Theorem 1170.1 (Thermal risk and common reverse deficiency for this physical pair).** At this fixed profile, $\Delta(h)=\alpha h^2+O(h^3)$ and $e_h^2/\Delta(h)\to4\alpha$. If $N\Delta(h)\to\lambda\in(0,\infty)$, the optimal equal-prior collective risk tends to
+
+$$
+\frac12-\frac14\|\theta_s-D(d)\theta_sD(d)^\dagger\|_1,\quad
+\theta_s=(1-s)\sum_{k\ge0}s^k|k\rangle\langle k|,\quad
+s=x/y,\quad d=\sqrt{\lambda\alpha/\beta}.
+$$
+
+Here $D$ is coherent-amplitude Weyl displacement. This risk is strictly below the midpoint position risk $\Phi(-\sqrt{\lambda\alpha/w})$, which is also the limit from repeated swap measurement. The infimum, over one common collective CPTP decoder observing only the original retained systems, of the maximum per-hypothesis half-trace reconstruction error tends to the displayed oscillator norm divided by four.
+
+Proof. The two coupled source eigenvalues give $D(\rho_h\Vert X)=h^2\ell(x,y)+O(h^4)$, and the Schur debit is $yh^2+O(h^4)$. The return coherence is $-hy\sqrt{1-h^2b}$; all diagonal changes are $O(h^2)$. Thus $(\rho_h-Y_h)/h$ tends to $\alpha$ times the swap, proving the exact trace coefficient. As $a,b\to1$ after the fixed-profile limit, it approaches the sharp value $4(\ell(p,q)+q)$.
+
+Replace $Y_h$ by its common-baseline linear comparator $X-hyM$, with $M$ the coupled swap. A fixed positive spectral floor makes the one-copy relative entropy $O(h^4)$ and the product trace error $O(\sqrt N h^2)=o(1)$. The pair splits into the coupled block of common mass $w$ and identical untouched lines. Observing these block labels preserves both states. Conditional on the active positions, $m\sim\operatorname{Bin}(N,w)$ qubits have diagonal $(y/w,x/w)$ and offdiagonals $h\ell(x,y)/w,-hy/w$. The exact half trace distance is the expectation of the conditional distances, with no extra factor $w$.
+
+In Guţă–Kahn v3 (1.1)–(1.2), $U(v)=\exp(i(v_x\sigma_x+v_y\sigma_y))$ and oscillator amplitude is $\sqrt{2\mu-1}(-u_y+iu_x)$, with $\mu=y/w$. Put $b_Q=\beta/w$. Rotation angles $-h\ell(x,y)/(wb_Q)$ and $hy/(wb_Q)$ give the stated coherences to first order. Replacing the conditional qubits by these orbit states again costs $O(\sqrt m h^2)=o(1)$. Take local parameters $\sqrt m$ times those angles. The oscillator displacement difference is
+
+$$
+\frac{\sqrt m\,h\alpha}{\sqrt{w\beta}}
+\longrightarrow\sqrt{\lambda\alpha/\beta},
+\qquad m/N\longrightarrow w,\quad Nh^2\longrightarrow\lambda/\alpha.
+$$
+
+The actual two channels in v3 Theorem 1.1 are uniform on bounded parameter boxes. On typical active-count events the parameters stay bounded and $m\to\infty$; the complement has vanishing probability and norm at most two. Trace contraction in both channel directions and trace-class continuity of Weyl displacement prove the matching trace-norm limit. Conditioning on active positions and pulling back oscillator Helstrom effects through the forward channel supplies physical collective POVMs.
+
+The inherited I §52 strictness argument applies with position variance $w/(2\beta)$. For completeness, Mehler's kernel is $K_s(u,v)=C_s\exp[-A_s(u^2+v^2)+B_suv]$, with $C_s>0$, $A_s=(1+s^2)/(2(1-s^2))$, $B_s=2s/(1-s^2)$ and $2A_s-B_s=\beta/w$. With position shift $z=\sqrt2d$, the displaced/original kernel ratio is $\exp[(\beta/w)z(u+v-z)]$. It differs from one on an open rectangle across the midpoint half-lines, for example around $(z/4,z)$. Thus the midpoint projection does not reduce the Hermitian kernel difference. Equality in the Helstrom variational bound would force that projection to contain the positive part and annihilate the negative part, hence reduce the difference. Strict improvement follows for every fixed $\lambda>0$. Its Gaussian midpoint risk has standardized half-separation $d\sqrt{\beta/w}=\sqrt{\lambda\alpha/w}$. The swap outcomes have local information $4\alpha^2/w$, giving the same classical limit.
+
+The retained source and return laws are $(p,q)$ and $(p+yh^2,q-yh^2)$, both with a fixed positive floor. Their one-copy relative entropy is $O(h^4)$, hence retained product half distance $D_{\rm ret}=o(1)$. If $D_{\rm joint}$ is the joint half distance, every common decoder has maximal half-trace error at least $(D_{\rm joint}-D_{\rm ret})/2$, while constant midpoint preparation gives at most $D_{\rm joint}/2$. These bounds prove the exact deficiency limit, by the inherited I §53 argument. This observation experiment uses source and return marginals; the reference law $Q_t$ is a separate object.
+
+As in Theorem 1169.1, choose finite $t$ last with one-copy return and loss errors $o(h^2)$. First take the fixed-profile critical-window limit, then the spectral-profile approximation; there is no uniform LAN estimate at a closing eigenvalue gap. $\square$
+

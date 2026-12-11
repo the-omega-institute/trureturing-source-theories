@@ -1,0 +1,444 @@
+INDEPENDENT PETZ MATHEMATICAL AUDIT — 11 December 2026, second wave
+
+Verdict
+
+The fixed-ordered-p allocation maximum is the exact sharp small-loss
+coefficient of the stated distinct-scale Schur limit. Its upper estimate,
+matching physical Cholesky realization (including zero p_i), universal
+constant and strict all-loss gap pass. Both decision-risk statements pass
+with their stated conditional orders. The equality criterion, feasibility
+recursion and uniform-marginal threshold pass for d>=2. One endpoint
+correction is needed in the optional manuscript: its uniform formula
+must exclude d=1, where the coefficient is 2, not 0.
+
+The earlier broker's rejection of physical attainment is invalid. Its
+first failure is imposing Tr_E Y=P on the ordinary return. That is not a
+physical marginal constraint. No repair to the proposed Cholesky family
+is required to meet the actual source and reference constraints.
+
+1. Inputs, attribution, and scope
+
+The supplied manuscript author is credited with the allocation theorem,
+its Cholesky family, the two risk statements, the equality recursion and
+the uniform-weight formula. This file independently derives/checks those
+claims and adds the d=1 correction. It does not reattribute those results
+to the reviewer or the broker.
+
+Local manuscript bytes audited:
+  multiscale-schur-sharp-small-loss.txt
+    SHA256 e5a9933f27395fd92ef7d528d269b4c5b5865dfc93c6a1cb41eec2710a6720e0
+  diagonal-schur-sharp-decision-transfer.txt
+    SHA256 c83e85382f3f0423fe3396def1986deab95bd39b074e2801953e15499fb156e4
+  multiscale-uniform-marginal-threshold.txt
+    SHA256 210fb4984b5bc4503cb06976e48c5c0c8e0f09a65409cb078a446d38fe11f01d
+
+The two supplied broker answers were read to identify the objection and
+its later correction. Neither was used as proof of the theorem. The
+replay is new, self-contained code; it imports no worker's proof/replay.
+The earlier objection file multiscale-sharp-oracle-answer.txt has SHA256
+  4fe119e7aa1e7be4de7a2ba79251fef80fbea4791d7f509afa0921d5b0a7c8af;
+the later multiscale-marginals-oracle-answer.txt has SHA256
+  805e73fa7b45a6a643b027bda862c8f3782f222abe663633ad86f081b735b5ef.
+
+All prior Theory references are restricted to input pin
+  2d094fc83ee81b573a4d462a0dea28b780aa6316.
+The pinned ordinary-Petz Continuation I has SHA256
+  c599c938c463e9391be6d1b1eb5f83b9c62fe9089bc0ee9f44d62f1150af311b;
+the pinned Continuation XXII has SHA256
+  f9ffaa7eeac6e6a659b755dc8f2297e538e1ec1419f22fd6fec027e66d70f24f.
+Section 1161 is absent at that pin. References to it in the new manuscripts
+therefore identify the supplied local Schur packet; this audit makes no
+claim about its subsequent publication or PR status.
+
+The root/log hierarchy mechanism is attributed to pinned I Theorem 77.1
+and the supplied Schur packet. Pinned I Theorem 58.1 assumes source-
+likelihood commutation; diagonal P,Q alone do not satisfy that hypothesis.
+Pinned I Theorem 77.1 studies pure coherent retained Gibbs minimizers,
+not the present arbitrary sources with diagonal retained P. The new
+allocation and risk formulas neither follow directly from nor contradict
+those differently quantified antecedents. No wider literature-priority,
+Lean/kernel, frozen-coverage, or unrestricted C(d) claim is made.
+
+2. Upper estimate and exact allocation problem
+
+Here p is an ORDERED probability list in the reference scale order.
+L has unit Hilbert--Schmidt column norms, positive diagonal blocks
+sqrt((1-u_j)T_j), and upper blocks U_ij. Write
+  X=diag(p_i T_i), Omega=diag(p_i(1-u_i)T_i),
+  Y=L(P tensor I)L*,
+  Delta=D(rho||X)-sum_i p_i log(1-u_i)=D(rho||Omega).
+Every source rho has exact marginal P and is supported on supp X. The
+limiting Y has trace one, but need not have retained marginal P.
+
+For ONE full ambient Hermitian contraction M, define
+  x_ij=p_i Tr T_i M_ij M_ji,
+  y_ij=p_j Tr T_j M_ji M_ij, i<j.
+Diagonal blocks of M^2<=I give every vertex budget, so the allocation is
+feasible. For the log-partition Hessian W use the compression of M to
+supp X. In block eigenbases the BKM formula and weighted Holder give
+  W<=1-sum(x_ij+y_ij)+2sum ell(x_ij,y_ij).
+This remains true at zero retained populations: the corresponding
+off-support variance is zero, while the FULL ambient M still charges
+the positive vertex's budget. Compressing M for the entropy argument
+does not remove its separate role in testing the return.
+
+The partition remainder is uniform. In the jth Duhamel derivative of
+Z(s)=Tr exp(log X+sM), Schatten Holder bounds each simplex integrand by
+Z(s), using the contraction bound on every M. For j=1,2,3 this gives
+|Z^(j)/Z|<=1, hence |(log Z)'''|<=6. Gibbs variational duality yields
+  Tr M(rho-X)<=D(rho||X)/s+sW/2+s^2, s>0.
+There is no number-of-edges, dimension, rank or eigenvalue-floor factor.
+
+For column j separate its diagonal and upper parts. The upper Gram and
+the removed diagonal mass have combined trace norm <=2 p_j u_j. All
+other changes are the diagonal-to-upper cross terms. Direct-sum
+Hilbert--Schmidt Cauchy--Schwarz bounds their pairing by
+  2sqrt(p_j u_j) sqrt(sum_(i<j)y_ij).
+Young's inequality, summed over columns, costs at most delta/s+s sum y,
+where delta=-sum p_j log(1-u_j)>=sum p_j u_j. Therefore
+  Tr M(rho-Y)<=Delta/s+s(W/2+sum y)+2Delta+s^2.
+Maximizing the resulting 2W+4sum y gives exactly the manuscript's
+objective over its compact nonnegative allocation polytope. Continuity
+of ell at zero ensures that the maximum exists, not merely a supremum.
+The zero allocation shows C(p)>=2. Optimizing in s proves
+  e<=sqrt(C(p)Delta)+(2+4/C(p))Delta<=sqrt(C(p)Delta)+4Delta.
+This actually holds for all finite Delta. At Delta=0 the same estimate
+follows by s->0. No small-eigenvalue Taylor expansion of rho is used.
+
+For aggregate X0=sum x, Y0=sum y, X0+Y0<=1 and
+sum ell(x,y)<=ell(X0,Y0). Homogeneity reduces the universal upper
+coefficient to max of 2 and the boundary expression
+4(q+ell(1-q,q)); the q<1/2 part is <=4. Its unique maximum is C_*.
+This is a bound on the limiting model over all finite d, spectra and
+source ranks, not a uniform bound on finite-t Schur approximation errors.
+
+3. Matching construction, shared environment, and all three marginals
+
+Use ONE common environment with two globally distinct labels per edge
+and two globally distinct signed labels per vertex. The same edge labels
+are used in the source swap M and the Cholesky block U_ij. Edges sharing
+a retained vertex still have different environmental labels. This is
+essential: arbitrarily reusing labels would require a new Gram check.
+The proposed label assignment needs only d(d+1) environmental labels.
+
+The limiting T_i distributions obey the vertex budgets. Mixing each
+with a positive uniform distribution makes them faithful while keeping
+the two signed weights equal. For p_i=0 choose any faithful T_i; do not
+divide by p_i. The disjoint edge swaps and signed coordinates make M a
+Hermitian contraction with zero X-mean. The tangent T_X(M), defined on
+supp X and zero elsewhere, has zero partial trace: each edge matrix
+unit has different environmental ket and bra, and each signed pair
+cancels at its retained vertex. Thus rho_h=X+h T_X(M) has EXACT P.
+
+For each edge with positive endpoint masses a,b, source positivity is
+guaranteed by h^2 ell(a,b)^2<ab; on signed coordinates require h<1.
+For zero endpoint mass the tangent is exactly zero, not a positive
+off-support perturbation. The source is faithful on supp(P) tensor E
+for all sufficiently small h. Full-joint faithfulness is asserted only
+when every p_i>0. The cutoff in h can depend on the fixed positive
+profile. It need not, and generally will not, remain uniform under a
+spectral-boundary approximation.
+
+Now U_ij=-h sqrt(b_ij)|a_ij><b_ij_label|, where b_ij is the T_j weight
+at that edge's input label. Each incoming set of labels is disjoint,
+so u_j=h^2 sum_(i<j)b_ij<=h^2<1. The triangular L_h is invertible.
+For i<j, (L_h*L_h)_ij has a diagonal-edge term with zero trace.
+The edge-edge products U_ki*U_kj in a shared row are exactly zero,
+since their output labels differ. Thus, EXACTLY,
+  Tr_E L_h*L_h=I_d,
+  Tr_E sigma_(t,h)=diag(t^(2alpha_i))/sum_k t^(2alpha_k),
+  Tr_E rho_h=P.
+The ordinary return is instead the ROW Gram L_h(P tensor I)L_h*.
+For these labels its retained marginal is diagonal, with entries
+  pi_i=p_i(1-u_i)+sum_(j>i)p_j ||U_ij||_HS^2.
+There is no requirement that pi_i=p_i.
+
+The manuscript's explicit fixture checks exactly: A=T=I/2,
+S=3I/8, U=|e0><e1|/2 gives column traces (1,1), zero offdiagonal
+column trace, source marginal (0,1), and limiting return marginal
+(1/4,3/4). Every finite t reference is faithful with
+Q_t=(1,t^2)/(1+t^2). Even at t=1/2 the ACTUAL ordinary return has
+bright retained mass
+  1/[8(1/2+(5/8)t^2+(sqrt(3)/2)t)]>0,
+while the source's bright marginal is zero. The directed replay
+evaluates this finite expression as well as the exact limiting fixture.
+
+This identifies the first logical failure of the earlier broker report:
+after correctly calculating the row masses, it says 'The required exact
+marginal is P.' Its acyclic-flow conclusion follows only from that false
+extra premise. The reference is constrained through its COLUMN Gram,
+not the weighted return's ROW Gram. The source constraint was verified
+separately. The zero-support objection in that report also confuses a
+vanishing source Hessian ell(0,y)=0 with the surviving return bridge.
+Such an edge has an O(h) bridge residual even though it transfers only
+O(h^2) retained probability. The later broker correction agrees with
+these distinctions; the independent calculations above establish them.
+
+4. Attainment, spectra, and the finite-t order
+
+At a fixed faithful profile let W be the actual source Hessian and
+y0=sum p_j b_ij. Then D(rho_h||X)=h^2 W/2+O(h^3) on its fixed
+support, delta/h^2->y0, and
+  Tr M(rho_h-Y)=h(W+2y0)+O(h^3).
+Hence, when W/2+y0>0,
+  liminf_(h->0) e^2/Delta >=2W+4y0.
+The unsigned mass introduced by positive mixing has no leading signed
+contribution, but disappears as mixing decreases to zero. In that
+profile limit,
+  W->1-sum(x+y)+2sum ell(x,y),
+so the lower coefficient becomes exactly the allocation objective.
+For a maximizing allocation it is C(p)>=2, ensuring a positive quadratic
+cost at sufficiently close fixed positive profiles. This proves the
+matching lower bound, including zero p_i. Combined with the upper bound,
+  lim_(epsilon->0+) sup_{0<Delta<=epsilon, exact ordered P} e^2/Delta=C(p).
+The supremum is over allowed physical Schur-limit data, not over sources
+for one immutable nonzero-bridge profile or separately in every fixed
+environmental dimension.
+
+Useful zero-population checks: C(1,0,...,0)=2, while C(e_k)=4 for k>1.
+For the latter, all budget can be incoming y from an earlier zero-mass
+row; no source coherence in that zero row is needed. Thus the scale
+order matters and zero populations cannot simply be deleted and the
+remaining vector treated as a shorter hierarchy.
+
+Distinct real exponents are fixed first. Put H_t=sqrt(D_t M D_t)D_t^-1.
+Its Gram is M, and Hermiticity forces its strictly lower blocks to
+vanish in the scale limit. The positive-diagonal upper factor is then
+the unique Cholesky factor L. For the logarithm, write
+D_t M D_t=W_t* diag(t^(2alpha_i)S_i) W_t with W_t=I+O(t^gamma),
+gamma the minimum positive exponent gap. The Frechet log differential
+along this congruence costs O(1+|log t|) at a fixed profile. The exact
+source marginal cancels the singular diagonal logarithms. This proves
+the same fixed-profile return and entropy limits for arbitrary distinct
+gaps; repeated exponents are outside this theorem.
+
+For sharpness the iterated statement is: fix a positive mixing profile,
+take h->0, then improve the profile approximation. For an actual finite
+example choose the profile and nonzero h first, then t>0 sufficiently
+small for the desired quotient error. A diagonal sequence may choose
+t_n last at each profile,h_n. These are conditional limits, not uniform
+estimates in d, eigenvalues, exponent gaps, h and t simultaneously.
+
+5. Uniform strict all-loss gap independently derived
+
+Let m=Tr Omega=sum p_i(1-u_i), eta=-log m. The weighted upper
+Cholesky amplitude and its diagonal truncation have squared norms one
+and m and inner product m. Their normalized purification overlap is
+sqrt(m), so fidelity of Y and Omega/m is at least sqrt(m). Since
+  D(rho||Omega/m)=Delta-eta>=0,
+Pinsker, fidelity-to-trace distance and triangle give
+  e<=sqrt(2(Delta-eta))+2sqrt(1-exp(-eta)).
+This proof is independent of d and permits zero p_i. In particular eta
+is -log(sum p_i(1-u_i)), not the generally larger delta used earlier.
+
+For Delta<=1 and eta>=Delta/4, use
+1-exp(-eta)<=eta(1-eta/3) and Cauchy--Schwarz to get
+e^2<=(6-4eta/3)Delta<=(6-Delta/3)Delta. For eta<Delta/4,
+the bound with 1-exp(-eta)<=eta is at most
+(sqrt(3/2)+1)^2 Delta<(17/3)Delta<=(6-Delta/3)Delta.
+Thus the finite-loss refinement used in the new manuscript is valid;
+the earlier broker left this premise unchecked, but no such dependency
+is left unresolved here.
+
+Coefficientwise 3^n>=2n+1 gives C_*<=16/3. For Delta<=1/1024,
+e/sqrt(Delta)<=sqrt(16/3)+1/8<39/16. Exactly,
+(37/16)^2-16/3=11/768>0 and
+6-1/3072-(39/16)^2=179/3072>0. For Delta between 1/1024 and 1,
+the preceding finite-loss refinement supplies the required gap. For
+Delta>=1 use e<=2. Therefore, in the entire limiting hierarchy,
+  e^2<=(6-1/3072)Delta.
+Transfer to moving finite inputs needs the explicitly stated relative
+errors o(sqrt(Delta_t)) in e and o(Delta_t) in loss. It does not follow
+from an uncontrolled simultaneous shape/scale limit.
+
+6. First risk claim: the sharp-family measurement
+
+Use separate notation for the classical measurement laws; they are not
+the retained marginals P and Q_t. At a fixed faithful qubit profile put
+x=p A_00, y=q T_11, r0=p(1-A_00-A_11), v=r0+2ell(x,y),
+alpha=v/2+y and w=p(1-A_11)+y. The three spectral outcomes of M
+have baseline (w/2,w/2,1-w), with all entries positive. The source
+derivative is (v/2,-v/2,0), and the return derivative is (-y,y,0).
+Thus their derivative difference is (alpha,-alpha,0), and
+  I_M=4alpha^2/w.
+These formulas follow from the actual common swap and signed-coordinate
+observable, not from a postulated optimal test.
+
+For log likelihood l_h, finite-alphabet Taylor expansion gives means
++/-h^2 I_M/2+O(h^3) and variances h^2 I_M+O(h^3). Normalization
+cancels the first-order and pure second-derivative normalization terms.
+Since max|l_h|=O(h), the triangular-array Lindeberg condition holds.
+If N Delta(h)->L>0, then N h^2->L/alpha. Under the two hypotheses
+the sum log likelihood has limiting means +/-L I_M/(2alpha) and
+variance L I_M/alpha. Its optimal equal-prior threshold risk therefore is
+  Phi(-sqrt(L I_M/alpha)/2).
+This is the exact limit for the specified repeated measurement followed
+by its classical likelihood-ratio test. It is not a claim that this
+measurement is collectively optimal for an arbitrary quantum pair.
+After this fixed-profile limit, the attaining spectral approximation
+gives w->1 and I_M/alpha->C(p,q), exactly as claimed.
+
+7. Second risk claim: equal active masses and collective optimality
+
+For p>=q>0 choose x=y by A_00=q T_11/p. A faithful profile with equal
+signed bright weights and positive leftover mass exists, including at
+p=q. In the coupled-pair +/- basis, X and rho_h are diagonal. The
+linear return tangent is also diagonal. Pinch only the remaining
+O(h^2) return offdiagonal to form Ybar_h. All states retain a fixed
+positive lower eigenvalue while h->0 at this fixed profile.
+
+Let E=Y_h-Ybar_h. Taylor expansion of D(Ybar_h+E||Ybar_h) in its first
+argument has zero first derivative because Tr E=0, and a bounded second
+derivative on that positive spectral neighborhood. Hence
+D(Y_h||Ybar_h)=O(h^4). By additivity and quantum Pinsker,
+  ||Y_h^tensor N-Ybar_h^tensor N||_1
+    <=sqrt(2N D(Y_h||Ybar_h))=O(h)->0,
+when N=O(h^-2). The optimal collective equal-prior risk changes by at
+most one quarter of this trace distance. The commuting product pair's
+optimal quantum test is exactly its common-eigenbasis likelihood test.
+
+The two coupled baseline probabilities are x,x, with derivative
+differences +2x,-2x. Each signed bright entry has derivative difference
+equal to its baseline with its respective sign; all other first
+derivatives vanish. Therefore
+  I_full=8x+r0,
+  optimal collective risk -> Phi(-sqrt(L I_full/alpha)/2).
+After the profile boundary limit,
+  I_full/alpha -> (1+6q)/(1/2+q).
+At p=q this becomes four. For p>q it generally exceeds the measured
+boundary information C(p,q)=2+4q; their difference is
+2q(1-2q)/(1/2+q)>0. This is consistent: the first measurement groups
+coupled and signed coordinates with different likelihood slopes.
+No collective-optimality statement for unequal active masses x!=y has
+been established or is needed. Equal active masses are not the same
+assumption as equal retained populations.
+
+For either risk assertion choose each actual finite t after fixing its
+profile and h so that ||Y_(t,h)-Y_h||_1=o(h^2) and
+Delta_(t,h)-Delta(h)=o(h^2). With N=O(h^-2), tensor telescoping changes
+the experiment by o(1); the loss condition transfers N Delta->L.
+For the collective result the O(h^4) bound is NOT uniform as the
+faithful profile approaches a spectral boundary. The valid order is
+fixed profile, h/N limit, then profile approximation (or a justified
+diagonal choice of h,N,t sufficiently late at each profile).
+
+8. Equality at C_* and the exact recursion
+
+Let q_* be the unique scalar maximizer and r=(1-q_*)/q_*>0. Equality
+in the aggregate upper bound requires X0+Y0=1 (because C_*>2),
+the unique ratio (X0,Y0)=(1-q_*,q_*), and equality in logarithmic-mean
+superadditivity. Equality in Holder at an interior exponent forces
+x_ij=r y_ij for EVERY edge, including the assertion that a one-sided
+zero edge cannot coexist with the positive aggregate ratio. All vertex
+budgets are saturated. Conversely these conditions give equality.
+Writing z_ij=y_ij proves precisely
+  r sum_(j>i)z_ij+sum_(k<i)z_ki=p_i.
+Summing already implies sum z=q_*, so no additional total constraint
+is missing. This is equality of sharp coefficients, not attainment by
+one finite faithful density at nonzero loss.
+
+For feasibility, the available outstanding y-mass A from earlier
+vertices is sufficient state information: every earlier vertex can
+send to every later one, with no edge capacity. At vertex i consume
+0<=y<=min(A,p_i) and create (p_i-y)/r. The new A is the stated
+linear expression. If reachable A values form [l,h], the feasible
+(A,y) set is convex, so its image is an interval. The least new A at
+fixed A is max(A-p_i,(p_i-A)/r), minimized by clamping p_i to [l,h].
+The greatest is h+p_i/r. This proves the recursion and its sufficiency,
+not merely necessity. At the final vertex the condition A_final=0
+automatically forbids any unused outgoing capacity. A p_i=0 step
+leaves the interval unchanged, so all zero-weight positions are covered.
+
+9. Uniform marginals, directed threshold, and the d=1 repair
+
+For d>=2 put m=1/d. Then Y0<=1-m because vertex one has no incoming
+y. At fixed Y0, optimizing X0 under X0+Y0<=1 gives the piecewise
+envelope 2+4Y0 for Y0<=1/2, and 4(Y0+ell(1-Y0,Y0)) for Y0>=1/2.
+The latter increases up to q_*. Consequently the claimed upper value
+holds with q_d=min(q_*,1-1/d).
+
+When q_d=1-1/d, the star allocation
+x_1j=1/[d(d-1)], y_1j=1/d saturates each vertex and has a common
+edge ratio, so it attains the bound. When q_d=q_*, the recursion
+starts at A=m/r. Its upper endpoint remains >=m; its lower endpoint
+decreases by m until the interval contains m and then becomes zero.
+After d vertices feasibility is exactly d-1>=1/r, equivalently
+1-1/d>=q_*. Thus the formula is exact for every uniform P with d>=2.
+
+For S(q)=4(q+ell(1-q,q)), set z=2q-1 and a=atanh(z). Then
+  S'(q)=4+4/a-4z/[(1-z^2)a^2].
+At q=10/11 this involves only a=(log 10)/2, and at q=11/12 only
+a=(log 11)/2. New directed 512-bit Arb calculations prove
+  S'(10/11)=+0.005332653566103024098582484716430061...>0,
+  S'(11/12)=-0.252803363021700826493952619181227250...<0.
+Strict concavity therefore gives 10/11<q_*<11/12. Equality to the
+universal coefficient at uniform retained weights occurs precisely at
+integer d>=12. The replay independently propagates the recursion:
+for d=11 its final lower endpoint is
+0.0018363018536942677881813769416501...>0; for d=12 it is exactly zero.
+
+The optional text does not explicitly restrict its uniform formula to
+d>=2. At d=1 it instead produces q_d=0 and coefficient zero, contrary
+to Pinsker's sharp coefficient two and the main manuscript's explicit
+d=1 paragraph. The first failure in that extension is replacing the
+piecewise envelope by its Y0>=1/2 boundary branch when Y0=0. Repair:
+state the formula for d>=2 and list C((1))=2 separately. This has no
+effect on the d=12 threshold or on any nontrivial hierarchy.
+
+10. Exact reproducible multi-edge and risk evidence
+
+independent_replay.py uses 512-bit FLINT Arb, one thread, rational data
+and explicitly defined logarithms/square roots. It decomposes the actual
+36-dimensional physical carrier into disjoint two-coordinate edge
+sectors and scalar complements on a shared 12-dimensional environment.
+It computes the ACTUAL finite reference roots and ordinary return
+weighted by p_i/t^(2alpha_i), and subtracts the actual retained entropy.
+No limiting return is substituted in the finite scores.
+
+At exponents (0,1,3), h=10^-6, mixing=10^-4, t=10^-18 it certifies:
+  uniform p=(1/3,1/3,1/3), star allocation near its exact optimum:
+    actual Delta=1.1474754831508929793036211709... *10^-12,
+    actual e^2/Delta=4.5899019327768934505772929009...,
+    fixed-profile leading coefficient=4.5899019326019102260578803526....
+  p=(1/5,3/10,1/2), all three allocations strictly positive:
+    (x01,y01)=(1/10,1/5), (x02,y02)=(1/10,2/5),
+    (x12,y12)=(1/10,1/10),
+    actual Delta=1.1605850413368650599634785712... *10^-12,
+    actual score=4.6423401655298468770211822733....
+  p=(0,0,1), two return edges entering zero-source rows:
+    actual returned masses in each earlier row are
+      4.9995833333333333333333333333... *10^-13>0,
+    actual score=3.9997000002646447722195875925....
+The two positive-p examples have faithful full joint sources and
+references. The zero-p example has a faithful reference and a source
+faithful on its exact retained support. Column-Gram zero offdiagonal
+traces and source marginal cancellations are checked structurally and
+with exact rational sums, including edges sharing a row and a column.
+
+The same replay evaluates the actual three-outcome laws, their log-
+likelihood moments and I_M, plus the equal-active return's pinching
+entropy. For its p=4/5 equal-active example,
+D(Y_h||Ybar_h)/h^4 approaches the exact coefficient 0.19960024995;
+the product trace-error
+bound is about 7.56*10^-4 at h=10^-3 and 7.56*10^-5 at h=10^-4.
+The directed signs, risk moment diagnostics and finite physical examples
+are reproducible certificates at their stated inputs. General sharpness,
+uniformity and risk convergence are justified by the proofs above,
+not by extrapolating a finite numerical sample.
+
+11. Publication scope and cleanup
+
+Publishable ordinary proof after the d=1 repair and explicit conditional
+orders in proof-corrections.txt. The new results are the exact ordered-p
+multiscale allocation coefficient, its physically valid matching family,
+the equality/threshold characterization and the specifically quantified
+risk transfers. The manuscript's universal number is a supremum/leading
+coefficient; it is not asserted to be an exact finite-loss global score.
+No uniform finite-t approximation or arbitrary-profile collective
+optimality has been shown. All prior references here are pinned.
+
+Only this assigned multiscale-audit directory was written. No git write,
+PR, worktree, Lean invocation, download, other-owner file edit or CI
+query occurred. The audit, corrections, warrant, replay and output are
+retained as the requested evidence. No temporary build material is
+needed; any own Python bytecode cache is removed at closeout.

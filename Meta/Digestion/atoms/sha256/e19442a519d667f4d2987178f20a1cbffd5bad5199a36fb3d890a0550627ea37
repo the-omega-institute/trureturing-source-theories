@@ -1,0 +1,8 @@
+**Corollary 1168.2 (Dimension-independent strict all-loss gap).** Throughout the limiting model, for every finite $d$, ordered $p$, source rank and spectrum,
+
+$$
+e^2\le(6-1/3072)\Delta.
+$$
+
+Proof. The scalar series comparison $\operatorname{atanh}(z)/z\ge(1-z^2/3)^{-1}$ follows from $3^n\ge2n+1$ and gives $C_*\le16/3$. If $0<\Delta\le1/1024$, Theorem 1166.1 gives $e/\sqrt\Delta\le\sqrt{16/3}+1/8<39/16$, whose square is less than $6-1/3072$. For $1/1024\le\Delta\le1$ apply the unchanged refinement $e^2\le(6-\Delta/3)\Delta$ of Theorem 1161.2; above one use $e\le2$. The zero case was already proved. This holds uniformly over limiting shapes; transfer to finite moving inputs requires return error $o(\sqrt{\Delta_t})$ and loss error $o(\Delta_t)$. $\square$
+

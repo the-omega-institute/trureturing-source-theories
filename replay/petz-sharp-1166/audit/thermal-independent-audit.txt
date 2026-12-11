@@ -1,0 +1,136 @@
+INDEPENDENT THERMAL TRANSFER REVIEW — 11 December 2026
+
+PASS for the fixed-profile Helstrom limit and retained-observation reverse
+deficiency, including the separately checked trace witness and strict
+Mehler comparison. This is ordinary mathematical verification. No uniform
+spectral-boundary LAN estimate or unrestricted Petz constant is claimed.
+
+Author input diagonal-schur-thermal-helstrom.txt is preserved unmodified:
+SHA256 ced83c59af6c4315ecc7fc80874de8f262a451a4323354b7c0ec96aedbd29935.
+The supplied Pro answer, SHA256
+40a0d9b05781c1d7445dce17e01fd19b05e9e6fa5d55e4f687c7ae821179b1b2,
+checked the active-copy LAN and deficiency argument but explicitly did
+not verify the physical trace witness or Mehler strictness. The following
+checks fill those dependencies independently; they are not attributed to
+that answer. The inherited method and bibliographic attribution are
+Theory Continuation I Theorems 52.1 and 53.1, consulted at research pin
+2d094fc83ee81b573a4d462a0dea28b780aa6316.
+
+External contract actually read: Guţă–Kahn, Local asymptotic normality for
+qubit states, arXiv:quant-ph/0512075v3, official HTML
+https://arxiv.org/html/quant-ph/0512075v3
+SHA256 7eda666284ccda330ac7b116ec269f39e4d22da3574107b0ca04879bfd12b799.
+The exact equation alttext for (1.1)--(1.4) is quoted in the adjacent
+contract extract. Theorem 1.1 provides TWO trace-preserving CP channels,
+with trace-norm convergence uniform on any bounded local parameter box.
+The conventions are U(v)=exp(i(v_x sigma_x+v_y sigma_y)), thermal ratio
+(1-mu)/mu, and coherent amplitude sqrt(2mu-1)(-u_y+i u_x).
+
+Physical witness and trace coefficient
+
+Fix 0<p<q<1, positive diagonal A,T, a=A00, b=T11, x=pa<y=qb,
+w=x+y, beta=y-x, l=ell(x,y), alpha=l+y. On the coupled coordinates
+(bright e0, rare e1) the source block is [[x,hl],[hl,y]]; all other
+source entries are unchanged from X=diag(pA,qT). Thus its exact
+retained marginal is P=diag(p,q), since Tr |e0><e1|=0. For
+h^2 l^2<xy it is faithful. Put U=-h sqrt(b)|e0><e1|,
+S=(1-h^2 b)T, B=sqrt(A)U, C=S+U*U. Tr B=0 and Tr A=Tr C=1;
+the finite reference is faithful with exact Q_t=(1,t^2)/(1+t^2).
+Its limit is the distinct row Gram Y, whose retained marginal is
+(p+yh^2,q-yh^2), not P and not Q_t.
+
+The two coupled source eigenvalues give
+D(rho_h||X)=h^2 l+O(h^4). The Schur debit is
+-q log(1-h^2 b)=y h^2+O(h^4), so Delta=alpha h^2+O(h^4).
+The return's offdiagonal is -hy sqrt(1-h^2 b). All its diagonal
+changes are O(h^2). Hence (rho_h-Y)/h tends to alpha times the
+swap, its trace norm tends to 2alpha, and e^2/Delta->4alpha.
+This is an exact trace-norm limit, not an assertion that a squared
+pairing lower bound must be attained. For a,b->1 after the fixed-profile
+limit it tends to 4(ell(p,q)+q), the sharp diagonal qubit coefficient.
+
+Conditional LAN calibration
+
+Replace Y by X-hy times the swap. Its difference is O(h^2), and fixed
+profile positivity gives D(Y||Y_linear)=O(h^4). The N-copy trace error
+is O(sqrt(N)h^2)=o(1) for N Delta->L in (0,infinity).
+The source and linear return have a common orthogonal block law, with
+active mass w. Conditional on its observed positions, m~Bin(N,w)
+copies have normalized baseline diag(mu,1-mu), mu=y/w, in reversed
+coordinate order. Their offdiagonals are hl/w and -hy/w. The other
+blocks are identical. The exact half trace distance is an expectation
+over m, with NO extra prefactor w outside that expectation.
+
+Writing b_Q=2mu-1=beta/w, expansion of exp(i theta sigma_y)
+gives offdiagonal -theta b_Q. The orbit comparators thus have angles
+-hl/(w b_Q) and +hy/(w b_Q). Their O(h^2) errors have conditional
+product trace cost O(sqrt(m)h^2)<=O(sqrt(N)h^2)=o(1).
+Set u_y=sqrt(m)theta in the actual v3 contract. The oscillator
+displacement difference is
+  sqrt(m) h alpha/(w sqrt(b_Q))
+  =sqrt(m)h alpha/sqrt(w beta).
+Since m/N->w and Nh^2->L/alpha, this tends to sqrt(L alpha/beta).
+On typical active-count events parameters stay bounded and m->infinity;
+the two-way LAN contract and trace contraction give both matching norm
+bounds. Atypical events have vanishing probability and norm at most two.
+Strong continuity of Weyl displacement gives trace-class continuity by
+finite-rank approximation. Thus the exact collective error tends to
+  1/2-||theta_s-D(d)theta_sD(d)*||_1/4,
+  s=x/y, d=sqrt(L alpha/beta).
+Condition on active positions and pull back oscillator Helstrom effects
+through the forward LAN channel to obtain actual finite-dimensional
+collective POVMs. The reverse LAN channel proves optimality, not just
+attainment of a lower risk bound.
+
+Mehler strictness checked separately
+
+For 0<s<1 the thermal kernel is positive and equals
+K_s(u,v)=C_s exp[-A_s(u^2+v^2)+B_s uv], with
+  A_s=(1+s^2)/(2(1-s^2)), B_s=2s/(1-s^2),
+  2A_s-B_s=(1-s)/(1+s)=beta/w.
+For real coherent displacement d, position translation is z=sqrt(2)d.
+The displaced/original kernel ratio is exactly
+  exp[(beta/w) z(u+v-z)].
+Let E be the midpoint half-line projection u<z/2. The difference kernel
+has a nonzero block from E to I-E: on an open rectangle around
+(u,v)=(z/4,z) its ratio is strictly greater than one, so its continuous
+kernel is nonzero with constant sign there. Thus E does not reduce
+A0=theta_s-D(d)theta_sD(d)*. If E attained the Helstrom variational
+maximum, equality in Tr(E A0)<=Tr(A0)_+ would force
+Tr((I-E)(A0)_+)=Tr(E(A0)_-)=0. Positivity forces E(A0)_+=(A0)_+
+and E(A0)_-=0 and their adjoints, hence E would reduce A0. Contradiction.
+Therefore the oscillator Helstrom effect strictly improves the midpoint
+position test for every fixed L>0. This is the inherited I Theorem 52.1
+proof with the present beta/w; it is not a new general LAN consequence.
+
+The position variance is (1+s)/(2(1-s))=w/(2beta). Its midpoint risk is
+Phi(-d sqrt(beta/w))=Phi(-sqrt(L alpha/w)). The swap measurement's
+classical local information is 4alpha^2/w, so it has the same Gaussian
+limit. The positive thermal gap implies eventual strict improvement
+along every fixed-profile positive-window sequence.
+
+Common reverse deficiency and limit order
+
+The source and return retained marginals differ diagonally by O(h^2),
+and both tend to the positive P. Their relative entropy is O(h^4),
+so their product half trace distance D_ret is o(1). For any COMMON
+collective CPTP decoder, its maximum per-hypothesis half-trace error is
+at least (D_joint-D_ret)/2 by contraction and two triangle inequalities.
+Ignoring the input and preparing the midpoint of the two joint product
+states gives the upper bound D_joint/2. Thus the infimum converges to
+||theta_s-D(d)theta_sD(d)*||_1/4. This is deficiency for observation of
+the binary SOURCE/RETURN pair through retained partial trace. It is not
+an observation experiment with the reference sigma or its Q_t law.
+
+Every spectral-floor and orbit approximation is at one fixed faithful
+profile with x<y. First take h->0 and N Delta->L; only then may a,b->1
+(or use a justified sufficiently-late diagonal choice). There is no
+claim of uniform LAN constants as x/y->1. For actual finite-t ordinary
+returns choose t last at each profile,h with return error o(h^2) and
+loss error o(h^2). Tensor telescoping and the loss normalization then
+preserve the risk and deficiency limits, without changing exact P,Q_t.
+
+The portable replay supplements these proofs with a directed calibration,
+the exact trace-witness quotient, and a strictly nonzero Mehler cross-
+midpoint ratio. It does not approximate an infinite oscillator trace
+norm or substitute a numerical matrix truncation for the LAN theorem.

@@ -1,0 +1,91 @@
+Local testing transfer for the attaining physical Schur families
+
+Use the four-dimensional environment attaining family in
+diagonal-schur-sharp-small-loss.txt with a fixed faithful profile.
+Write x=p A_00, y=q T_11, w=p(1-A_11)+y, and
+v=p(1-A_00-A_11)+2 ell(x,y).
+Set alpha=v/2+y, so that Delta(h)=alpha h^2+O(h^3).
+
+1. A concrete measurement in the critical loss window
+
+The spectral measurement of the attaining contraction M has three
+outcomes +1, -1, and 0. Under X the probabilities are (w/2,w/2,1-w).
+The two sign probabilities each contain half of the coupled-pair
+weight x+y and one of the equally weighted remaining bright levels.
+Write P_h and Q_h for the resulting laws under rho_h and Y_h.
+The derivative of P_h at zero is (v/2,-v/2,0); that of Q_h is
+(-y,y,0). This follows directly from the swap on the coupled pair,
+the signed diagonal entries on the two remaining bright levels,
+and the fact that all carrier changes in Y_h other than the
+bridge are quadratic. The probability derivative difference is
+(alpha,-alpha,0). Hence its local classical information is
+
+    I_M = sum_j (P'_0(j)-Q'_0(j))^2/P_0(j) = 4 alpha^2/w.
+
+For any h decreasing to zero and integers N with N Delta(h) -> L
+in (0,infinity), the equal-prior likelihood-ratio test of these
+actual repeated outcomes has limiting Bayes risk
+
+    Phi(-sqrt(L I_M/alpha)/2).
+
+To verify this formula, write l_h(j)=log(P_h(j)/Q_h(j)).
+Each outcome has a positive fixed baseline probability.
+Taylor expansion and sum_j(P_h(j)-Q_h(j))=0 give
+E_P l_h = h^2 I_M/2+O(h^3), E_Q l_h = -h^2 I_M/2+O(h^3),
+and Var_{P,Q}(l_h)=h^2 I_M+O(h^3). The triangular-array Lindeberg
+condition is immediate from max_j |l_h(j)|=O(h). The product
+log-likelihood under each hypothesis tends to its normal limit,
+with means of opposite sign and variance L I_M/alpha.
+The limiting densities have no atom at threshold zero.
+When the attaining profile approaches the prescribed spectral
+boundary, w tends to one and I_M/alpha tends to the sharp
+trace coefficient C(p,q). In particular the same physical family
+approaches Phi(-sqrt(L C(p,q))/2) with this explicit measurement.
+These are fixed-profile limits followed by profile approximation.
+
+2. Matching collective risk in the equal active mass family
+
+For p>=q>0 choose A_00=q T_11/p so x=y>0, and keep the profile
+faithful as above. In the eigenbasis consisting of the coupled
+pair's symmetric and antisymmetric vectors and the untouched
+coordinate vectors, both X and rho_h are diagonal. Suppress the
+offdiagonal of Y_h in that basis to obtain Ybar_h. The linear
+tangent of Y_h is also diagonal there, since at the coupled
+pair it is just -y times the swap. Thus ||Y_h-Ybar_h||=O(h^2).
+All involved states have a fixed positive lower spectral bound
+for small h. Taylor's formula for relative entropy in the first
+argument then gives D(Y_h||Ybar_h)=O(h^4): the trace-zero
+difference kills the first derivative at Ybar_h and the
+logarithm differential is bounded under the positive lower bound.
+Quantum Pinsker and tensor additivity show that replacing
+Y_h^tensor(N) by Ybar_h^tensor(N) changes trace distance by o(1).
+The product pair with Ybar_h now commutes, so its exact collective
+Bayes risk is the classical likelihood-ratio risk of the common
+eigenbasis.
+
+In the coupled pair, the two baseline probabilities are x,x, and
+the first derivative differences are +2x and -2x. On each of the
+two remaining signed bright entries the differences are the
+baseline probability with the respective sign. Every other
+difference vanishes. Consequently the information of the full
+common eigenbasis is
+
+    I_full = 8 x + p(1-A_00-A_11),
+
+and the exact limiting collective risk is
+Phi(-sqrt(L I_full/alpha)/2). Approaching the attaining profile
+gives I_full/alpha -> (1+6q)/(1/2+q). This includes equal retained
+populations, where it yields 4. No collective optimality for
+unequal active masses is asserted here.
+
+3. Actual finite ordinary returns
+
+For each h and each fixed profile in either part, the t-dependent
+physical reference and marginal from the Schur theorem can be
+chosen with ||Y_(t,h)-Y_h||_1=o(h^2) and
+Delta_(t,h)-Delta(h)=o(h^2). The choice is possible separately at
+each h by the proven fixed-block limits, and keeps P exact.
+Trace telescoping over N=O(h^-2) changes either decision experiment
+by o(1). Thus the claimed risks hold for actual finite partial
+traces and ordinary Petz returns. The tests use the original
+Hilbert space with a fixed finite environmental dimension.

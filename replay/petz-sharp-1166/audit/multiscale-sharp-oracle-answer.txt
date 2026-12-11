@@ -1,0 +1,146 @@
+VerdictSharpness proof has a fatal obstruction Upper-bound optimization checks outThe principal defect is the exact retained-marginal constraint on the proposed Cholesky reference. The edge construction does not preserve that marginal. In fact, with the stated upper-triangular column orientation, exact diagonal marginal preservation forces every strictly upper Cholesky block to vanish.This is stronger than a missing error estimate: it rules out the proposed nontrivial sharpness construction, including when every  $p_i>0$ .I separate the conclusions below.1. Exact marginal constraint: the decisive obstructionWrite the  $i$ -th component of column  $j$  as
+$$V_{ij}=
+\begin{cases}
+0&i>j,\\
+\sqrt{1-u_j}\,T_j^{1/2}&i=j,\\
+U_{ij}&i<j.
+\end{cases}$$
+Since
+$$Y=\sum_jp_jV_jV_j^*,$$
+its retained diagonal marginal at vertex  $i$  has trace
+$$\operatorname{Tr}Y_{ii}
+=p_i(1-u_i)+\sum_{j>i}p_j\|U_{ij}\|_{\rm HS}^2.$$
+The required exact marginal is  $P=\operatorname{diag}(p_i)$ . Consequently,
+$$\boxed{
+p_i\sum_{k<i}\|U_{ki}\|_{\rm HS}^2
+=
+\sum_{j>i}p_j\|U_{ij}\|_{\rm HS}^2.
+}
+\tag{1}$$
+Define nonnegative edge flows
+$$f_{ij}=p_j\|U_{ij}\|_{\rm HS}^2,\qquad i<j.$$
+Equation (1) becomes
+$$\boxed{
+\sum_{k<i}f_{ki}=\sum_{j>i}f_{ij}.
+}
+\tag{2}$$
+But the directed graph with edges  $i\to j$ ,  $i<j$ , is acyclic.At vertex  $1$ , equation (2) gives
+$$\sum_{j>1}f_{1j}=0.$$
+Thus every  $f_{1j}=0$ .At vertex  $2$ , all incoming flows are already zero, so every outgoing flow is zero. Induction gives
+$$f_{ij}=0\qquad(i<j).$$
+Therefore, whenever the retained masses are positive,
+$$\boxed{U_{ij}=0\quad\text{for every }i<j.}$$
+The same conclusion holds on the positive-mass support when some  $p_i=0$ , and exact zero marginal additionally forbids any positive-mass column from placing mass in a zero-mass retained block.This contradicts the proposed construction, which requires
+$$\|U_{ij}\|_{\rm HS}^2=h^2b_{ij}$$
+with nonzero edge allocations.Direct check on the proposed allocationFor the proposed choice
+$$b_{ij}=\frac{y_{ij}}{p_j},
+\qquad
+\|U_{ij}\|_{\rm HS}^2=h^2b_{ij},$$
+the two sides of (1) are respectively
+$$h^2\sum_{k<i}y_{ki},
+\qquad
+h^2\sum_{j>i}y_{ij}.$$
+Thus the construction would require the additional constraints
+$$\boxed{
+\sum_{k<i}y_{ki}=\sum_{j>i}y_{ij}
+\quad\text{for every }i.
+}
+\tag{3}$$
+These are absent from the proposed compact allocation problem.Moreover, adding (3) does not repair the construction: nonnegative flow conservation on this ordered acyclic graph forces all  $y_{ij}=0$ .This is the fundamental orientation problem.2. Zero weights make the failure particularly explicitSuppose  $p_i=0$  and  $p_j>0$ , with  $i<j$ .The allocation constraints allow
+$$y_{ij}>0,$$
+because  $y_{ij}$  consumes the budget at vertex  $j$ , not vertex  $i$ .But the proposed Cholesky block has
+$$\|U_{ij}\|_{\rm HS}^2
+=h^2\frac{y_{ij}}{p_j}>0.$$
+It therefore contributes positive retained marginal mass at vertex  $i$ , contradicting  $P_i=0$ .There is a second manifestation of the same problem. The proposed swap observable connects a zero-support coordinate to a positive-support coordinate. Compression to  $\operatorname{supp}X$  removes that cross block. Its logarithmic-mean Hessian contribution is
+$$\ell(0,y_{ij})=0.$$
+It cannot realize the claimed positive-edge tangent contribution.Thus zero weights cannot be handled by simply choosing arbitrary  $T_i$  at zero-mass vertices.3. The source tangent and Hessian calculationThese portions are substantially better.For a faithful  $X$ , put
+$$\Omega_X(M)
+=\left.\frac{d}{ds}e^{\log X+sM}\right|_{s=0}.$$
+If  $\operatorname{Tr}(XM)=0$ , then
+$$\operatorname{Tr}\Omega_X(M)=0,
+\qquad
+\operatorname{Tr}(M\Omega_X(M))=W,$$
+where  $W$  is the Hessian of the log-partition function.In an eigenbasis of  $X$ , the matrix entries are
+$$(\Omega_X(M))_{ab}
+=\ell(\lambda_a,\lambda_b)M_{ab}.$$
+Consequently,
+$$D(X+h\Omega_X(M)\|X)
+=\frac{h^2}{2}W+O(h^3),$$
+provided the perturbation remains positive.The swap calculation for an edge with endpoint masses  $x,y>0$  indeed gives
+$$W_{\rm edge}=2\ell(x,y).$$
+The signed-coordinate construction also correctly gives zero mean and contributes its total mass to the Hessian.The partial-trace cancellation of the proposed tangent is valid under the stipulated distinct environmental labels.However, these tangent calculations do not establish the existence of the claimed physical reference. The exact-marginal obstruction occurs before the tangent can be used to establish sharpness.4. Upper bound: coefficient bookkeepingAssuming the stated physical hierarchy and its Hessian estimate, the upper-bound argument has consistent constants.The contraction inequalities give
+$$W\le
+1-\sum_{i<j}(x_{ij}+y_{ij})
++2\sum_{i<j}\ell(x_{ij},y_{ij}).$$
+Hence
+$$2W+4\sum_{i<j}y_{ij}
+\le
+2+\sum_{i<j}
+\big[-2x_{ij}+2y_{ij}+4\ell(x_{ij},y_{ij})\big]
+\le C(p).$$
+The column cross-term estimate also has the correct orientation:
+$$2\sqrt{p_ju_j}
+\sqrt{\sum_{i<j}y_{ij}}
+\le
+\frac{p_ju_j}{s}
++s\sum_{i<j}y_{ij}.$$
+Since
+$$\sum_jp_ju_j\le\delta\le\Delta,$$
+the resulting estimate is
+$$\operatorname{Tr}M(\rho-Y)
+\le
+\frac{\Delta}{s}
++\frac{sC(p)}4+2\Delta+s^2.$$
+Taking
+$$s=2\sqrt{\frac{\Delta}{C(p)}}$$
+gives
+$$\operatorname{Tr}M(\rho-Y)
+\le
+\sqrt{C(p)\Delta}
++\left(2+\frac4{C(p)}\right)\Delta.$$
+Because  $C(p)\ge2$ ,
+$$\boxed{
+\|\rho-Y\|_1
+\le\sqrt{C(p)\Delta}+4\Delta.
+}$$
+So the advertised remainder coefficient  $4$  is valid.The support compression is also legitimate: positivity and the exact source marginal imply
+$$\operatorname{supp}\rho\subseteq\operatorname{supp}X.$$
+5. Compact allocation maximum and universal constantThe allocation set is compact, so its maximum exists.The logarithmic mean is jointly concave and homogeneous. Thus
+$$\sum_{i<j}\ell(x_{ij},y_{ij})
+\le\ell\left(\sum x_{ij},\sum y_{ij}\right).$$
+Writing  $X_0=\sum x_{ij}$ ,  $Y_0=\sum y_{ij}$ , the objective is bounded by
+$$2+X_0+Y_0
+\left[
+-2\frac{X_0}{X_0+Y_0}
++2\frac{Y_0}{X_0+Y_0}
++4\ell\left(
+\frac{X_0}{X_0+Y_0},
+\frac{Y_0}{X_0+Y_0}
+\right)
+\right],$$
+where the expression is understood with the common factor  $X_0+Y_0$  distributed over the bracket.Since  $X_0+Y_0\le1$ , this gives the claimed boundary reduction, including the zero-allocation value  $2$ .The resulting universal scalar maximum is
+$$C_*=4\max_{1/2\le q\le1}
+\big[q+\ell(1-q,q)\big].$$
+The numerical value quoted is consistent with the scalar expression.In particular, the zero-weight issue does not invalidate the upper estimate or the abstract compact optimization. It invalidates the proposed identification of that optimization with physically attainable sharpness.6. All-loss uniform gapThe scalar inequality is correct.Set  $z=2q-1$ . Then
+$$\ell(1-q,q)=\frac{z}{2\operatorname{atanh}z}.$$
+The power-series comparison gives
+$$\frac{\operatorname{atanh}z}{z}
+\ge\frac1{1-z^2/3},$$
+so
+$$C_*
+\le
+\max_{0\le z\le1}
+\left(4+2z-\frac23z^2\right)
+=\frac{16}{3}.$$
+For  $0<\Delta\le1/1024$ ,
+$$\frac{e}{\sqrt\Delta}
+\le\sqrt{\frac{16}{3}}+\frac18
+<\frac{39}{16}.$$
+In particular,
+$$e^2<
+\left(\frac{39}{16}\right)^2\Delta
+<
+\left(6-\frac1{3072}\right)\Delta.$$
+For  $1/1024\le\Delta\le1$ , the supplied §1161 estimate
+$$e^2\le(6-\Delta/3)\Delta$$
+implies the desired gap. For  $\Delta\ge1$ ,  $e\le2$  suffices.Thus the all-loss conclusion follows from the stated §1161 finite-loss premise. I have not independently verified that external premise here.Final mathematical assessmentComponentVerdictLog-partition source tangentCorrect under faithfulness and positivityLogarithmic-mean edge HessianCorrectContraction feasibilityCorrectUpper-bound Young inequalityCorrectCoefficient  $C(p)$  in upper boundCorrectCompact allocation maximumCorrect as an optimization problemUniversal scalar bound  $C_*$ CorrectSmall-loss uniform gapCorrectAll-loss gapFollows from the supplied §1161 estimateExact physical marginal of proposed referenceFailsSharpness for fixed positive  $p$ Not established; proposed construction impossible as writtenSharpness with zero weightsFails even more directlyThe essential correction: the proposed upper-triangular Cholesky construction and the exact diagonal retained marginal are incompatible with nonzero offdiagonal blocks. The missing condition is not merely another inequality on the allocations; it is an acyclic flow-conservation identity that forces all edge flows to vanish.Therefore the theorem's upper bound may survive intact, but the claimed sharp coefficient  $C(p)$ , its fixed-profile sharpness, and the claimed attainment of  $C_*$  are not proved by this argument. A different physical realization, or a different Cholesky orientation/hierarchy with genuinely compatible marginal constraints, is necessary.I would not accept the stated sharpness theorem in its current form.

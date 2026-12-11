@@ -1,0 +1,41 @@
+**Lemma 1167.1 (Common-label Cholesky realization).** Every feasible allocation in Theorem 1166.1 is realized as a spectral-profile limit of the following actual physical families. The source has exact $P$; the reference has exact $Q_t$ separately. When all $p_i>0$, the source and reference can both be faithful at finite positive parameters.
+
+Proof. Give each edge $i<j$ two globally distinct environmental labels $a_{ij},b_{ij}$, and each vertex two further distinct signed labels. A common environment of dimension $d(d+1)$ suffices. For $p_i>0$, put $T_i$ mass $x_{ij}/p_i$ at outgoing $a_{ij}$, mass $y_{ki}/p_i$ at incoming $b_{ki}$, and split its leftover mass equally on its two signed labels. For $p_i=0$ choose any faithful density, for example uniform. Mix the limiting diagonal densities with an arbitrarily small positive uniform density. This keeps the signed weights equal at positive vertices.
+
+Let $M$ swap joint coordinates $(i,a_{ij})$ and $(j,b_{ij})$ for every edge and act with opposite unit signs on each vertex's signed pair. It vanishes elsewhere. These orthogonal sectors make it a contraction with zero $X$-mean. At a fixed positive profile write $X_{ij}=p_iT_i(a_{ij})$, $Y_{ij}=p_jb_{ij}^{\,0}$, $b_{ij}^{\,0}=T_j(b_{ij})$, and let $m_{\rm sign}$ be the total $X$ mass on signed labels. Then
+
+$$
+W=m_{\rm sign}+2\sum_{i<j}\ell(X_{ij},Y_{ij}),\qquad
+\rho_h=X+h\mathcal T_X(M),\quad
+\mathcal T_X(M)=\int_0^1X^rMX^{1-r}\,dr.
+$$
+
+Define $\mathcal T_X$ on the support with zero extension. Its partial trace vanishes: each edge uses different environmental ket and bra labels, while each signed pair cancels at its own vertex. Thus $\operatorname{Tr}_E\rho_h=P$ exactly. It is faithful on $\operatorname{supp}P\otimes E$ for $h<1$ and $h^2\ell(X_{ij},Y_{ij})^2<X_{ij}Y_{ij}$ on positive endpoint pairs. If an endpoint population vanishes its edge tangent is zero.
+
+Set $U_{ij}=-h\sqrt{b_{ij}^{\,0}}|a_{ij}\rangle\langle b_{ij}|$, $u_j=h^2\sum_{i<j}b_{ij}^{\,0}<1$, and $(L_h)_{jj}=\sqrt{(1-u_j)T_j}$. Its columns have squared norm one. For $i<j$, the diagonal-edge term in $(L_h^\dagger L_h)_{ij}$ has trace zero, and products of two edges in a shared row vanish because their output labels differ. Hence
+
+$$
+\operatorname{Tr}_E(L_h^\dagger L_h)=I_d,\quad
+\sigma_{t,h}=\frac{D_tL_h^\dagger L_hD_t}{\sum_it^{2\alpha_i}}>0,\quad
+Q_t=\frac{\operatorname{diag}(t^{2\alpha_i})}{\sum_it^{2\alpha_i}}.
+$$
+
+The return is the distinct row Gram $Y_h=L_h(P\otimes I)L_h^\dagger$. Its retained masses are
+
+$$
+\pi_i=p_i(1-u_i)+\sum_{j>i}p_j\|U_{ij}\|_2^2,
+$$
+
+and need not equal $p_i$. For example $P=(0,1)$, $A=T=I/2$, $S=3I/8$, $U=|0\rangle\langle1|/2$ give $\operatorname{Tr}_E L^\dagger L=I$, source marginal $(0,1)$ and return marginal $(1/4,3/4)$. Requiring the return marginal to equal $P$ would impose an extraneous acyclic-flow conservation law, not a constraint on the physical source or reference.
+
+At the fixed positive profile, entropy differentiation gives $D(\rho_h\Vert X)=h^2W/2+O(h^3)$. With $y_0=\sum Y_{ij}$, $\delta/h^2\to y_0$ and $\operatorname{Tr}M(Y_h-X)=-2hy_0+O(h^3)$. Consequently
+
+$$
+\liminf_{h\downarrow0}\frac{e_h^2}{\Delta_h}
+\ge\frac{(W+2y_0)^2}{W/2+y_0}=2W+4y_0
+$$
+
+when the denominator is positive. As positive mixing decreases to zero, $m_{\rm sign}\to1-\sum(x+y)$, so this coefficient tends to the allocation objective. A maximizing allocation has value at least two, ensuring positive quadratic cost at sufficiently close profiles. This proves the sharpness in Theorem 1166.1, including zero populations. For $d=1$ use the two balanced signed labels; the coefficient is two.
+
+The order is fixed positive profile, $h\downarrow0$, then improved profile approximation. For each chosen profile and nonzero $h$, choose finite $t>0$ last using Theorem 1161.2, with loss error $o(h^2)$ and return error $o(h)$ along a diagonal sequence. Both exact marginals persist. No uniform spectral-floor cutoff or uniform finite-$t$ rate is used. $\square$
+

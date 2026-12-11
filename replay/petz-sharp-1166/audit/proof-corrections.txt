@@ -1,0 +1,54 @@
+PUBLICATION CORRECTIONS AND PRECISE QUALIFICATIONS
+
+1. Required endpoint repair in multiscale-uniform-marginal-threshold.txt:
+   State its uniform formula for d>=2. Add C((1))=2 for d=1.
+   Substituting d=1 into the displayed formula gives zero incorrectly.
+   The failed step is using the Y0>=1/2 branch of the aggregate envelope
+   at Y0=0. The threshold d=12 and all d>=2 conclusions are unchanged.
+
+2. Preserve the three distinct marginals:
+   Tr_E rho_h=P;
+   Tr_E sigma_(t,h)=diag(t^(2alpha_i))/sum t^(2alpha_i);
+   Tr_E Y has entries p_i(1-u_i)+sum_(j>i)p_j||U_ij||_HS^2.
+   The earlier broker's first false premise was 'The required exact
+   marginal is P' applied to Y. Its acyclic flow-conservation argument
+   is valid only under this extra, inapplicable condition. Withdraw its
+   rejection of sharpness; no new Cholesky orientation is needed.
+
+3. State that p is an ordered probability list in the distinct-scale
+   reference basis. Zero entries cannot be deleted without changing the
+   hierarchy: C(e1)=2, while C(ek)=4 for k>1. Define T_X on supp X with
+   zero extension. A zero/positive edge has zero source BKM tangent but
+   can have a nonzero return bridge; this is not a support violation.
+   Full-joint faithful sources are claimed only when every p_i>0.
+
+4. Use the same common environmental labels for M, T_i and U_ij.
+   Distinct edge output labels in a shared row make U_ki*U_kj=0.
+   Do not conflate distinct retained copies with distinct environmental
+   labels. The source marginal cancellation needs different environmental
+   ket and bra labels in each source edge.
+
+5. Preserve conditional orders. For sharpness: fixed positive profile,
+   h->0, then spectral-profile approximation; finite t is chosen last
+   for each profile and nonzero h. Source positivity requires h<1 and
+   h^2 ell(a,b)^2<ab on positive endpoint pairs. These cutoffs are not
+   uniform as profile eigenvalues vanish. Distinct exponents are fixed.
+
+6. In the decision result the first risk is the optimal classical test
+   of the specified M outcomes. Collective optimality is proved only for
+   equal active masses x=y, with p>=q>0, by the commuting approximation.
+   Equal active masses need not mean p=q. Keep h/N limits at a fixed
+   faithful profile before the profile boundary limit. For finite-t
+   transfer require ||Y_(t,h)-Y_h||_1=o(h^2) and loss error o(h^2);
+   per-copy errors merely o(h) do not justify N=O(h^-2) telescoping.
+
+7. Equality C(p)=C_* and 'reached at uniform d>=12' concern sharp
+   small-loss coefficients/suprema, not a finite faithful nonzero-loss
+   pair attaining equality. The strict all-loss gap concerns the whole
+   limiting model; a finite moving-family version requires its stated
+   relative error controls. No unrestricted C(d) or unequal-active-mass
+   collective-optimality result is implied.
+
+No change is needed to the allocation objective, physical family,
+K=4, C_*, the all-loss gap 1/3072, either risk formula, the feasibility
+recursion, or the exact d=12 threshold after the d>=2 qualification.

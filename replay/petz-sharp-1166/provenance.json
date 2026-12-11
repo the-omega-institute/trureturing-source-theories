@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "research_input_pin": "2d094fc83ee81b573a4d462a0dea28b780aa6316",
+  "publication_base": "9d97fe29dee55daedbdc8f76733a2037dbcd2473",
+  "antecedent_pr": 1214,
+  "sources": {
+    "multiscale-schur-sharp-small-loss.txt": "e5a9933f27395fd92ef7d528d269b4c5b5865dfc93c6a1cb41eec2710a6720e0",
+    "multiscale-uniform-marginal-threshold.txt": "210fb4984b5bc4503cb06976e48c5c0c8e0f09a65409cb078a446d38fe11f01d",
+    "diagonal-schur-sharp-decision-transfer.txt": "c83e85382f3f0423fe3396def1986deab95bd39b074e2801953e15499fb156e4",
+    "diagonal-schur-sharp-small-loss.txt": "cf2b50b0fbd9426715f75e86e75340baef259216541f1ecc531d3ece854e678a",
+    "diagonal-schur-thermal-helstrom.txt": "ced83c59af6c4315ecc7fc80874de8f262a451a4323354b7c0ec96aedbd29935"
+  },
+  "official_lan_source": {
+    "url": "https://arxiv.org/html/quant-ph/0512075v3",
+    "html_sha256": "7eda666284ccda330ac7b116ec269f39e4d22da3574107b0ca04879bfd12b799"
+  },
+  "roles": {
+    "author": "Supplied research proofs, preserved without edits.",
+    "independent_reviewer": "This publication owner checked the allocation, witnesses, risks, thermal active-copy calibration, inherited Mehler strictness and trace-witness proof.",
+    "pro": "Upper-bound and corrected marginal reviews; thermal LAN/deficiency review explicitly did not certify Mehler strictness or trace-witness expansions."
+  },
+  "receipt_scope": "The archived original multiscale replay reads the three unchanged manuscripts from its parent directory. Its archived output is the earlier receipt. The current portable replay adapts that input path and adds independently derived thermal checks; its output is separate. The updated qubit input is not represented as the older 7105-byte first-audit input.",
+  "ordinary_math_scope": true,
+  "claims": {
+    "1169.1": {
+      "atom_id": "250abdfb3fd3e7f8bfaf46c9e97f09437aa2ef59df0f4b744d74ad7c0a18b158",
+      "lead": "**Theorem 1169.1 (Measured and equal-active collective risks).** At a fixed faithful profile, if $h\\downarrow0$ and integer $N$ satisfy $N\\Delta(h)\\to\\lambda\\in(0,\\infty)$, the optimal equal-prior likelihood test of the repeated three-outcome spectral measurement of $M$ has limiting risk",
+      "bytes": 2917
+    },
+    "1167.1": {
+      "atom_id": "26793ce9d4616ba680b4a0b7017a2a9cab821f669de09e2b4611c2157f55336a",
+      "lead": "**Lemma 1167.1 (Common-label Cholesky realization).** Every feasible allocation in Theorem 1166.1 is realized as a spectral-profile limit of the following actual physical families. The source has exact $P$; the reference has exact $Q_t$ separately. When all $p_i>0$, the source and reference can both be faithful at finite positive parameters.",
+      "bytes": 3989
+    },
+    "1167.2": {
+      "atom_id": "3a411b132582e2aacf7ca5e1ea7d04c598750d61f44430d3eece5a559980b545",
+      "lead": "**Corollary 1167.2 (Qubit specialization and universal small-loss constant).** For $p+q=1$,",
+      "bytes": 1352
+    },
+    "1168.1": {
+      "atom_id": "4119f00c054f4ea5307e27d1f7ce0782a8a61a3b521dea131378479b435b1fbd",
+      "lead": "**Proposition 1168.1 (Exact equality test and uniform specialization).** Put $r=(1-q_*)/q_*$. For any ordered probability list, $C(p)=C_*$ if and only if nonnegative $z_{ij}$, $i<j$, satisfy",
+      "bytes": 2467
+    },
+    "1170.1": {
+      "atom_id": "71b02c430a7c15e1e3fb3d266aa5d6beaad9eeb8432058ad7b836c4eda9a9f0f",
+      "lead": "**Theorem 1170.1 (Thermal risk and common reverse deficiency for this physical pair).** At this fixed profile, $\\Delta(h)=\\alpha h^2+O(h^3)$ and $e_h^2/\\Delta(h)\\to4\\alpha$. If $N\\Delta(h)\\to\\lambda\\in(0,\\infty)$, the optimal equal-prior collective risk tends to",
+      "bytes": 4736
+    },
+    "1166.1": {
+      "atom_id": "d94ffd8991c72b33d6b965182c47c5266a22279b46cd5e24315ec1028c13d92f",
+      "lead": "**Theorem 1166.1 (Sharp fixed-marginal allocation coefficient).** Let $\\mathcal F(p)$ consist of nonnegative $x_{ij},y_{ij}$, $i<j$, satisfying $\\sum_{j>i}x_{ij}+\\sum_{k<i}y_{ki}\\le p_i$. Put",
+      "bytes": 2914
+    },
+    "1168.2": {
+      "atom_id": "e19442a519d667f4d2987178f20a1cbffd5bad5199a36fb3d890a0550627ea37",
+      "lead": "**Corollary 1168.2 (Dimension-independent strict all-loss gap).** Throughout the limiting model, for every finite $d$, ordered $p$, source rank and spectrum,",
+      "bytes": 765
+    }
+  },
+  "native_ingest": "residual_open_added=11 skipped_existing=47 coarse_fallbacks=0 open_genres=0 cas_objects_written=41 ledger_changed=true",
+  "replay_precision_bits": 512,
+  "replay_threads": 1,
+  "artifact_sha256": {
+    "audit/guta-kahn-v3-contract.txt": "ec920be05a58e863f06f08015d5f628b460626e9019ea163ff691c294be202bf",
+    "audit/multiscale-audit.txt": "e88164c00c2cd82bf7cceaf4dcd654b76bf7824c1cdeef42300ff331ec669812",
+    "audit/multiscale-marginals-oracle-answer.txt": "805e73fa7b45a6a643b027bda862c8f3782f222abe663633ad86f081b735b5ef",
+    "audit/multiscale-sharp-oracle-answer.txt": "4fe119e7aa1e7be4de7a2ba79251fef80fbea4791d7f509afa0921d5b0a7c8af",
+    "audit/original-multiscale-output.txt": "f60a83a078f89857a2deccbf9badba15979efb57930dd6122e8ccccde03f37df",
+    "audit/original_multiscale_replay.py": "d7aa81282552b06c2545f16b640a45a062093b4cf281ed0e64bff9ad266dbacb",
+    "audit/proof-corrections.txt": "e958f4f6d1bf3f1e9585420163822334aee999a36ea29716b32d8a2f2c248887",
+    "audit/thermal-helstrom-oracle-answer.txt": "40a0d9b05781c1d7445dce17e01fd19b05e9e6fa5d55e4f687c7ae821179b1b2",
+    "audit/thermal-helstrom-oracle-receipt.json": "b8044266254cff1802ec02a6ca03278c722ce7dd6b561c986a4a2cc19c8ea4c1",
+    "audit/thermal-independent-audit.txt": "64576df4495a1b7d06a246e1b19c52d6cc9fb6a30cd0298d2a5d29cb491d3cc3",
+    "diagonal-schur-sharp-decision-transfer.txt": "c83e85382f3f0423fe3396def1986deab95bd39b074e2801953e15499fb156e4",
+    "diagonal-schur-sharp-small-loss.txt": "cf2b50b0fbd9426715f75e86e75340baef259216541f1ecc531d3ece854e678a",
+    "diagonal-schur-thermal-helstrom.txt": "ced83c59af6c4315ecc7fc80874de8f262a451a4323354b7c0ec96aedbd29935",
+    "independent_replay.py": "cc93f18e3e8e6a2f143cbd865a8c67a183f42cda9430cc5797b0a54c715c74b4",
+    "multiscale-schur-sharp-small-loss.txt": "e5a9933f27395fd92ef7d528d269b4c5b5865dfc93c6a1cb41eec2710a6720e0",
+    "multiscale-uniform-marginal-threshold.txt": "210fb4984b5bc4503cb06976e48c5c0c8e0f09a65409cb078a446d38fe11f01d",
+    "replay-output.txt": "050fa74d27f5f1cad1901a417eda68a8a150028829787249eb531678d31a22d7"
+  }
+}

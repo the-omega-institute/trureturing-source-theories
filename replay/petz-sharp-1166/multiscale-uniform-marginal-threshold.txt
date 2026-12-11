@@ -1,0 +1,65 @@
+Exact fixed-weight equality criterion and uniform retained weights
+
+Assume the sharp allocation theorem in multiscale-schur-sharp-small-loss.txt.
+Let q_* uniquely maximize 4(q+ell(1-q,q)), p_*=1-q_*, and r=p_*/q_*.
+Its value C_* is the uniform sharp small-loss coefficient over all
+diagonal-marginal Schur hierarchies.
+
+For every fixed weight list (p_1,...,p_d), equality C(p)=C_* is equivalent
+to the existence of nonnegative z_ij, i<j, with
+
+    r sum_(j>i) z_ij + sum_(k<i) z_ki = p_i   for every i.
+
+Indeed equality in the reduction to the two aggregated masses requires
+full use of the total budget, since C_*>2. The unique optimal ratio
+therefore has total X_0=p_*, Y_0=q_*. Equality in the Hölder bound for
+the logarithmic mean then forces x_ij=r y_ij on every pair, including
+zero entries. This follows by equality in Hölder at any r' in (0,1),
+or by strictly positive integration of the Hölder deficit. All vertex
+budgets must be saturated. Conversely, any allocation of the displayed
+form gives that ratio and saturates all three inequalities.
+
+There is an elementary exact feasibility test for this system.
+In units of y-mass, let A be the total still available from preceding
+vertices at the time vertex i is processed. Choose any inward mass
+y in [0,min(A,p_i)]. Spend y from previously available entries and make
+the new outgoing mass (p_i-y)/r available for later vertices. Thus the
+new remaining total is A+p_i/r-(1+1/r)y. The choice and spending are
+valid because every earlier vertex can send to the current one. The
+flow exists exactly when A can start at zero and end at zero.
+If the possible totals before this step form [l,h], the new totals
+form the interval
+
+    [ g_i(clamp(p_i,l,h)), h+p_i/r ],
+    g_i(A) = max(A-p_i,(p_i-A)/r).
+
+The admissible set of (A,y) is compact and convex, so its linear image
+is an interval. The formula minimizes the piecewise linear
+g_i over A in [l,h] and maximizes at A=h,y=0. This gives a finite
+test using one sequence of interval endpoints. It also works when
+some p_i=0.
+
+For uniform retained weights p_i=1/d, set q_d=min(q_*,1-1/d).
+Then the exact small-loss coefficient at this marginal is
+
+    C(1/d,...,1/d) = 4(q_d+ell(1-q_d,q_d)).
+
+For the upper estimate, no y-allocation is available at vertex 1,
+so Y_0<=1-1/d. At fixed Y_0 the aggregate objective
+2-2X_0+2Y_0+4ell(X_0,Y_0) is maximal under X_0+Y_0<=1 at
+X_0=min(Y_0,1-Y_0), by concavity of ell in its first argument.
+This gives 2+4Y_0 until 1/2 and the increasing branch of the
+scalar coefficient until q_*, so the stated bound follows.
+If q_d=1-1/d, assign all outgoing x from the first vertex,
+with x_1j=1/(d(d-1)) and y_1j=1/d for every j>1.
+This attains the aggregate bound since all edge ratios coincide.
+If q_d=q_*, apply the interval test. With m=1/d, after vertex 1
+the interval is the singleton m/r. The upper endpoint is at least
+m thereafter. The lower endpoint decreases by m at each further
+step while it exceeds m, then becomes zero and stays zero.
+The lower endpoint after vertex d is therefore zero exactly when
+d-1>=1/r, which is equivalent to 1-1/d>=q_*. The flow realizes
+the constant at the uniform marginal using the physical sharpness
+construction in the allocation theorem. In particular q_* is
+between 10/11 and 11/12, so the universal coefficient is reached
+at a uniform retained marginal precisely in dimensions d>=12.

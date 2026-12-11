@@ -1,0 +1,105 @@
+VerdictThe physical-realization obstruction does not survive the corrected marginal requirements. The multi-edge sharpness construction is compatible with the actual partial-trace constraints, including when some retained masses  $p_i$  vanish.The essential distinction is:
+$$\operatorname{Tr}_E\rho_h=P,\qquad
+\operatorname{Tr}_E\sigma_{t,h}=Q_t,$$
+are the physical constraints. There is no requirement that the ordinary Petz return satisfy
+$$\operatorname{Tr}_E Y=P.$$
+Indeed, imposing the latter would incorrectly eliminate precisely the return-mass transfer that contributes to the sharp coefficient.I find no surviving flow-conservation obstruction in the supplied construction. Here is the detailed audit.1. The reference marginal is exactly correctWrite the block upper-triangular factor as
+$$(L_h)_{ij}=
+\begin{cases}
+\sqrt{(1-u_j)T_j},&i=j,\\
+U_{ij},&i<j,\\
+0,&i>j.
+\end{cases}$$
+For  $i<j$ , the proposed edge operator is
+$$U_{ij}=-h\sqrt{b_{ij}}\,
+|(i,ij)\rangle\langle(j,ij)|.$$
+The diagonal column has squared norm  $1-u_j$ , and its strictly upper part has squared norm
+$$\sum_{i<j}\|U_{ij}\|_2^2
+=h^2\sum_{i<j}b_{ij}=u_j.$$
+Consequently every column has squared norm one.The important additional condition is the vanishing of the environmental partial traces of the off-diagonal Gram blocks.There are two possible contributions to  $(L_h^*L_h)_{ij}$ :The diagonal-edge product has environmental ket and bra labels  $(i,ij)$  and  $(j,ij)$ , which are orthogonal.Products of two edge operators sharing a row have distinct output labels, by the distinct-edge-label construction.Thus
+$$\operatorname{Tr}_E(L_h^*L_h)_{ij}=0
+\qquad(i\ne j).$$
+On the diagonal,
+$$\operatorname{Tr}_E(L_h^*L_h)_{jj}
+=(1-u_j)+u_j=1.$$
+Therefore
+$$\boxed{\operatorname{Tr}_E(L_h^*L_h)=I_d.}$$
+It follows exactly, not merely asymptotically, that
+$$\operatorname{Tr}_E
+\frac{D_tL_h^*L_hD_t}{\operatorname{Tr}(D_t^2)}
+=
+\frac{D_t^2}{\operatorname{Tr}(D_t^2)}
+=Q_t.$$
+This is the correct reference-marginal verification.2. The source marginal is also exactly correctThe limiting source is
+$$X=\bigoplus_i p_iT_i.$$
+For each edge, the observable exchanges two coordinates carrying distinct environmental labels. Its logarithmic-mean tangent therefore has zero environmental partial trace.The only diagonal contributions come from the two unused-mass coordinates at each vertex. Their  $T_i$ -weights are equal, whereas the observable acts with opposite signs. Hence their partial traces cancel vertex by vertex.Writing the logarithmic-mean superoperator as  $\mathcal T_X$ , we obtain
+$$\operatorname{Tr}_E\mathcal T_X(M)=0.$$
+Thus
+$$\rho_h=X+h\mathcal T_X(M)$$
+satisfies
+$$\boxed{\operatorname{Tr}_E\rho_h=P}$$
+for every sufficiently small  $h$ , exactly.Positivity follows by restricting to  $\operatorname{supp}X$ . In particular, if all  $p_i>0$  and all  $T_i$  are positive definite, then  $X$  is positive definite and  $\rho_h$  is faithful for sufficiently small  $h$ .There is no need for the Petz return to share this marginal.3. The multi-edge Hessian realizes the desired allocationFor an edge  $i<j$ , define
+$$X_{ij}=p_i\,T_i(i,ij),\qquad
+Y_{ij}=p_j\,T_j(j,ij).$$
+The two-dimensional edge sector of  $X$  has diagonal entries  $X_{ij},Y_{ij}$ . Since  $M$  exchanges its coordinates, its contribution to the Hessian of the log-partition function is
+$$2\ell(X_{ij},Y_{ij}).$$
+The two unused coordinates contribute their total mass.Consequently,
+$$W=
+m_{\mathrm{unused}}
++2\sum_{i<j}\ell(X_{ij},Y_{ij}).$$
+In the limiting allocation profile,
+$$X_{ij}\longrightarrow x_{ij},
+\qquad
+Y_{ij}\longrightarrow y_{ij},$$
+and therefore
+$$W\longrightarrow
+1-\sum_{i<j}(x_{ij}+y_{ij})
++2\sum_{i<j}\ell(x_{ij},y_{ij}).$$
+This is exactly the Hessian required by the proposed coefficient.The vertex budgets are also correct. At vertex  $i$ , the outgoing labels consume
+$$\sum_{j>i}\frac{x_{ij}}{p_i},$$
+and the incoming labels consume
+$$\sum_{k<i}\frac{y_{ki}}{p_i}.$$
+Their total is at most one by the allocation constraint. Splitting the remainder equally between the two signed coordinates completes the density.The labels are disjoint, so the different edge swaps commute as supported operators and their direct sum, together with the signed coordinates, remains a self-adjoint contraction.4. Zero retained masses: the important caseThis is where the corrected formulation makes the most substantial difference.Suppose  $p_i=0$ .The allocation constraints imply
+$$x_{ij}=0\quad(j>i),
+\qquad
+y_{ki}=0\quad(k<i).$$
+But they do not imply
+$$y_{ij}=0\quad(j>i).$$
+In fact,  $y_{ij}$  can be positive when  $p_i=0$ , because it is funded by vertex  $j$ .For such an edge,
+$$X_{ij}=0,\qquad Y_{ij}>0.$$
+The logarithmic-mean convention gives
+$$\ell(0,Y_{ij})=0.$$
+Thus the edge contributes nothing to the source Hessian. Nevertheless, its Cholesky operator
+$$U_{ij}=-h\sqrt{b_{ij}}\,
+|(i,ij)\rangle\langle(j,ij)|$$
+is perfectly legitimate.Its weighted column contributes to the Petz return in row  $i$ , even though the source has zero retained mass there.This is not a defect. It is exactly the return-mass transfer that the sharpness construction needs.In particular, the two-level example
+$$P=\operatorname{diag}(0,1),\qquad
+\operatorname{Tr}_E Y=
+\operatorname{diag}(1/4,3/4)$$
+is entirely consistent with the construction. It demonstrates why identifying the Petz-return marginal with  $P$  would be an erroneous extra condition.For zero-mass vertices, choosing arbitrary  $T_i$  is harmless: all allocations funded by that vertex vanish, and any unused column contributions are multiplied by  $p_i=0$  in the return and in the loss.5. The sharpness coefficient survives the correctionThe return cross term on edge  $i<j$  is
+$$-2h\,p_jb_{ij}\sqrt{1-u_j}.$$
+With  $Y_{ij}=p_jb_{ij}$ , this is
+$$-2hY_{ij}+O(h^3).$$
+The diagonal and quadratic edge contributions have zero pairing with the chosen observable.Writing  $y_0=\sum_{i<j}Y_{ij}$ , the asymptotic relations are therefore
+$$\operatorname{Tr}M(\rho_h-Y)
+=h(W+2y_0)+O(h^3),$$
+and
+$$\frac{\Delta}{h^2}
+\longrightarrow \frac W2+y_0.$$
+Whenever the denominator is positive,
+$$\begin{aligned}
+\liminf_{h\to0}
+\frac{\|\rho_h-Y\|_1^2}{\Delta}
+&\ge
+\frac{(W+2y_0)^2}{W/2+y_0}\\
+&=2W+4y_0.
+\end{aligned}$$
+Substitution of the limiting Hessian gives
+$$\boxed{
+2+\sum_{i<j}
+\left[-2x_{ij}+2y_{ij}
++4\ell(x_{ij},y_{ij})\right].
+}$$
+Maximizing over the feasible allocations yields precisely  $C(p)$ .The positivity condition is not problematic: for an allocation maximizing the objective, the limiting expression is  $C(p)\ge2$ . Hence
+$$W/2+y_0>0$$
+for sufficiently close positive profiles.Finally, for each fixed  $h$  and positive profile, the established Schur limiting transfer can be taken in  $t$ , preserving the source marginal  $P$  and reference marginal  $Q_t$  exactly.6. Remaining qualificationsI would distinguish three points when promoting this argument to a fully formal proof.1. Zero-support logarithmic means. Explicitly define  $\mathcal T_X(M)$  on  $\operatorname{supp}X$ , with zero extension. In particular, an edge with  $X_{ij}=0<Y_{ij}$  has zero tangent contribution. This is essential, not just a continuity convention.2. The order of approximation. First fix a positive profile approximation, then take  $h\to0$ , and finally let the profile mixing tend to zero. This avoids needing a uniform Taylor remainder as eigenvalues approach zero.3. Finite-parameter transfer. State the transfer separately for each fixed positive profile and  $h$ . The argument does not establish a uniform approximation in  $t,h$ , nor does it need one.These are proof-presentation requirements, not physical-realizability obstructions.Final mathematical verdictSharpness construction survivesThe distinction between the reference marginal and the Petz-return marginal resolves the earlier flow-conservation concern.The multi-edge construction has all the necessary properties:Exact source marginal  $P$ .Exact reference marginal  $Q_t$ .Positive invertible triangular column factor.Orthogonal environmental labels ensuring vanishing off-diagonal Gram partial traces.A single self-adjoint contraction realizing all edge contributions simultaneously.Valid zero-retained-mass sectors, including positive return mass entering a zero-mass row.The claimed coefficient  $C(p)$  recovered from the small-loss ratio.I find no remaining obstruction to the claimed fixed- $p$  sharpness from the physical partial-trace requirements.The uniform scalar constant  $C_*$  then follows from the allocation optimization, provided the independent two-level maximizing calculation and the stated upper-bound Hessian estimates are established as claimed.One important conceptual point should be retained in the final manuscript: the sharpness mechanism is not marginal-preserving Petz recovery. It is precisely the possibility that ordinary Petz return transfers retained mass between rows while the source and reference themselves continue to satisfy their respective, different marginal constraints.

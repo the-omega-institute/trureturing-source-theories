@@ -1,0 +1,12 @@
+## 1166. Exact small-loss allocation in an ordered Schur hierarchy
+
+This append keeps §§1161–1165 unchanged. Use Theorem 1161.2 with a fixed finite environment and strictly ordered real exponents. Normalize Cholesky column $j$ by $\sqrt{a_j}$: its diagonal block is $\sqrt{(1-u_j)T_j}$, where $T_j>0$, $\operatorname{Tr}T_j=1$, and $u_j=\sum_{i<j}\|U_{ij}\|_2^2<1$. Denote the resulting unit column by $V_j$. For every joint density $\rho$ with actual marginal $P=\operatorname{diag}(p_i)$,
+
+$$
+Y=\sum_jp_jV_jV_j^\dagger,\qquad X=\operatorname{diag}_i(p_iT_i),\qquad
+\Delta=D(\rho\Vert X)+\delta,\quad
+\delta=-\sum_ip_i\log(1-u_i),\quad e=\|\rho-Y\|_1.
+$$
+
+These are the actual return and loss limits, not substitutes for finite-$t$ values. The list $p$ is ordered in the reference scale basis; zero populations are allowed. Logarithms are natural, the norm is full, and the logarithmic mean $\ell$ has its continuous values $\ell(x,x)=x$, $\ell(x,0)=\ell(0,y)=0$.
+

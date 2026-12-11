@@ -1,0 +1,13 @@
+**Corollary 1167.2 (Qubit specialization and universal small-loss constant).** For $p+q=1$,
+
+$$
+C(p,q)=
+\begin{cases}4(q+\ell(p,q)),&p\le q,\\2+4q,&p\ge q,\end{cases}
+\qquad
+C_*=\sup_{d,p}C(p)=\max_{1/2\le q\le1}4(q+\ell(1-q,q)).
+$$
+
+The maximum is unique at $q_*=0.9092575396390786\ldots$, with $C_*=5.0576914761748764\ldots$. Endpoint coefficients are $C(1,0)=2$ and $C(0,1)=4$.
+
+Proof. For one edge the objective increases with $y$, so take $y=q$. Strict concavity of $\ell(x,q)$ and $\partial_x\ell(q,q)=1/2$ give $x=\min(p,q)$. In any dimension weighted Hölder gives $\sum\ell(x,y)\le\ell(X_0,Y_0)$, where $X_0=\sum x$, $Y_0=\sum y$ and $X_0+Y_0\le1$. Homogeneity reduces the upper maximum to the boundary expression in the statement or the value two. The $q<1/2$ boundary is at most four. Strict concavity of $\ell(1-q,q)$ gives a unique maximizing derivative zero above $1/2$; in $z=2q-1$ the expression is $2+2z+2z/\operatorname{atanh}z$. Lemma 1167.1 realizes the qubit allocations and therefore the universal supremum. Supported endpoints are legitimate; full-joint faithful sources are asserted only for positive retained populations. The numerical values are directed evaluations of the exact scalar maximum. The older above-five lower value in XVII Theorem 1043.1 and §1165 is an antecedent, not a new lower-bound claim here. $\square$
+
