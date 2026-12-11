@@ -1,0 +1,47 @@
+{
+  "pin": "6d31b66ebf679de0fd73befed7cbe80d45ced0eb",
+  "path": "docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_II.md",
+  "blob": "a609227f93e92d08b41221846c724501b82f7ed8",
+  "sha256": "191c3554b17c39075b98cc987676e288fc13c98aed464b0ae6f20525acdd0e76",
+  "base_lines": 4357,
+  "base_bytes": 209198,
+  "actual_last_section": 85,
+  "current_cap": 5000,
+  "capacity_source": "scripts/theory_capacity.py",
+  "capacity_source_sha256": "7a39074f363b1b5cc72158d668a7206e3b0cf18ea026fb7cea80924a4b676442",
+  "capacity_checkout_head": "6d31b66ebf679de0fd73befed7cbe80d45ced0eb",
+  "audit_original_pin": "39dd831c3a0b1db8eb3c8801ab9e869103029c79",
+  "audit_pin_manuscript_equals_requested_pin": true,
+  "inputs": [
+    {
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/heat-short-age-sharp-pair/proof.txt",
+      "path": "supplied/sharp-pair-proof.txt",
+      "sha256": "811e2789420f71f847d70d24d0f12a2378728712b5518ed8bc22e23b02cf3c03",
+      "bytes": 7875
+    },
+    {
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/heat-short-age-sharp-pair-audit/audit.txt",
+      "path": "supplied/sharp-pair-audit.txt",
+      "sha256": "7c24f5d84771e2ff9a71db32e8db762af5cf2fef55c8437ab20fe0b5842086fe",
+      "bytes": 21760
+    },
+    {
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/heat-randomized-distinct-ages/proof.txt",
+      "path": "supplied/randomized-proof.txt",
+      "sha256": "4a9ac3e28c598459d25ac89db5dc03ca9dcaf588fcf02ef623acc4bad9efcb82",
+      "bytes": 18926
+    },
+    {
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/heat-randomized-distinct-ages-audit/audit.txt",
+      "path": "supplied/randomized-audit.txt",
+      "sha256": "8d66b941b5781b95562ae774be65c9bad114f7649ce64e0b8c5a5214a5fe4482",
+      "bytes": 12092
+    },
+    {
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/heat-randomized-distinct-ages/inversion-correction.txt",
+      "path": "supplied/inversion-correction.txt",
+      "sha256": "1188d875c28c7ce1789cd35d6f58ba3a2c7731e9ed8a40ad4c1328efceef6df4",
+      "bytes": 611
+    }
+  ]
+}

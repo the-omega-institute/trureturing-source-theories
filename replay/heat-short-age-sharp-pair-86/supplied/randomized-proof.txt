@@ -1,0 +1,408 @@
+Randomized heat-setting/shot tradeoff and a causal short-cap refinement
+
+Research result: PROPOSE. Ordinary mathematical proof; no independent
+review, Lean verification, publication or official acceptance is claimed.
+The original Theory and the two supplied sibling directories are read-only.
+
+Source pin: trureturing-source-theories
+39dd831c3a0b1db8eb3c8801ab9e869103029c79,
+docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_II.md.
+Blob a609227f93e92d08b41221846c724501b82f7ed8; SHA-256
+191c3554b17c39075b98cc987676e288fc13c98aed464b0ae6f20525acdd0e76.
+The mathematical antecedents are Definition 84.1, (84.32)--(84.33),
+Lemma 84.3 and the actual published section 85. The supplied preparation
+and APPROVE audit establish the narrower scope of Proposition 85.2.
+The present proofs do not use its age-dependent antipodal pair.
+
+1. Literal experiment and explicit constants
+
+Keep the four-edge graph: two unit ring arcs between v_0 and v_1,
+the length-sqrt(2) clean pendant at v_0, and the length-one varying
+pendant p_1 at v_1. Unit coefficients, continuous Kirchhoff junctions,
+Dirichlet leaves and zero potentials on the other three edges remain.
+The entire target class, not merely the lower-bound subfamilies below, is
+
+ C = {U in C([0,1]): 1/2 <= U <= 3/2, U=1 off K, [U]_gamma <= M},
+ K=[1/4,3/4], 0<gamma<=1, M>0,
+ [U]_gamma = sup_{x!=y} |U(x)-U(y)|/|x-y|^gamma.
+
+Use exactly the common form A_U of (84.2) and exactly the normalized
+nonnegative real packet on I=[1/4,3/8] in the calibrated arc e_0:
+
+ f(x)=sqrt(30) w^(-5/2)(x-1/4)(3/8-x) 1_I(x), w=1/8,
+
+zero on the other edges. A shot at t returns a fresh Bernoulli variable
+of mean p_U(t)=<f,exp(-t A_U)f>. Reference subtraction below is solely
+an analysis of these actual probabilities. There is no new physical
+effect, packet, oracle, normalization or geometry.
+
+Fix 0<alpha<1/2. Accuracy means exactly
+
+ sup_{U in C} P_U(||U_hat-U||_infty > epsilon) <= alpha.       (1)
+
+All logarithms are natural. Set
+
+ g=(3+sqrt(2))^(-2), d=1/4, E_f=640,
+ A_0=1/(2 E_f)=1/1280, b=min{1/2,M/8}.                     (2)
+
+The conservative distance d is the published distance from K to the
+whole calibrated arc. It is valid for the smaller fixed packet support.
+No claim that this d is the optimal fixed-packet distance is needed.
+
+2. Main randomized nonadaptive theorem
+
+A randomized nonadaptive design draws a seed S independently of U.
+Conditional on S=s it specifies a finite list of distinct ages
+t_1(s),...,t_{D_s}(s) in [0,A] and positive integer repetition counts
+m_1(s),...,m_{D_s}(s), before seeing any outcomes. The order of all
+shots is also prescribed by the seed. Set N_s=sum_i m_i(s). All
+estimator coins can be included in S. The age distribution may be
+continuous or discrete, correlated across ages, and have infinite
+support; counts and the number of settings may also depend on S.
+An equivalent design may include repeated ages in its original list;
+combine them first. Age zero can be omitted without losing information.
+
+Suppose the seed expectations D_bar=E D_S and N_bar=E N_S are finite.
+These are also the expected resource counts under every U because
+the design is nonadaptive. A deterministic cap D_S<=D, N_S<=N is a
+special case. Empty designs are permitted.
+
+THEOREM A. Let 0<A<=A_0. For any integer n>=1 put
+
+ a=b n^(-gamma), F_n=((1-alpha)n-1) log 2,
+ lambda=(2a/sqrt(g)) sqrt(A) exp(-d^2/A).                   (3)
+
+If epsilon<a and a design as above satisfies (1), then
+
+ F_n <= lambda^2 N_bar,                                   (4)
+ F_n <= D_bar log(1+lambda sqrt(N_bar/D_bar)).              (5)
+
+Interpret the right side of (5) as zero when D_bar=0. For F_n>0
+this case is impossible. For D_bar>0 the explicit consequence is
+
+ N_bar >= [g/(4a^2 A)] exp(2d^2/A)
+           max{ F_n, D_bar [exp(F_n/D_bar)-1]^2 }.         (6)
+
+The same necessary bounds hold with any finite deterministic resource
+caps D,N in place of D_bar,N_bar. More generally a bound on either
+mean can replace that mean in (4)--(5), by monotonicity.
+
+For an explicit accuracy choice, take
+
+ n=floor((b/(2 epsilon))^(1/gamma)).                       (7)
+
+For sufficiently small epsilon this has n>=1, epsilon<a, a comparable
+to epsilon, and F_n is positive and comparable to epsilon^(-1/gamma).
+Consequently (6) implies, for fixed class and risk constants c,C>0,
+
+ N_bar >= [c/(epsilon^2 A)] exp(2d^2/A)
+          max{epsilon^(-1/gamma),
+              D_bar[exp(c epsilon^(-1/gamma)/D_bar)-1]^2}.
+                                                               (8)
+
+The explicit formula (6), rather than the unspecified constants in
+(8), is the primary quantitative statement. For small D_bar it
+contains an exponential penalty in n/D_bar, in addition to the
+short-cap penalty. It applies to the entire class C by testing a
+single physical packing fixed before S is drawn. It makes no claim
+that this tradeoff is optimal, and does not replace the separate
+exponential precision lower already proved in section 82.
+
+3. Physical packing, heat difference and variance
+
+For j=1,...,n define centers and continuous tents on the actual pendant:
+
+ c_j=1/4+(j-1/2)/(2n),
+ psi_{j,n}(x)=max{1-8n|x-c_j|,0}.
+
+Their supports are the central halves of the n equal cells of K.
+They are disjoint, have height one, and are strictly inside K. For
+theta in {-1,+1}^n set
+
+ U_theta=1+a sum_j theta_j psi_{j,n} on p_1.               (9)
+
+The other three potentials remain zero. Every signed sum h of these
+tents has sup norm at most one and global Lipschitz constant at most
+8n, since it is continuous piecewise linear with those slope bounds.
+For r=|x-y|,
+
+ |h(x)-h(y)| <= min{8nr,2}
+             <= (8nr)^gamma 2^(1-gamma).
+
+Thus [U_theta]_gamma <= b 8^gamma 2^(1-gamma)<=8b<=M.
+Also a<=b<=1/2, and U_theta=1 off K. This checks membership in the
+literal C, including gamma=1 and the global seminorm, without an
+unspecified smooth-bump constant. Distinct vertices have distance 2a
+in sup norm. Let Theta be uniform on this finite packing, chosen
+independently of S. Its entropy is n log 2. The same prior and the
+same potentials serve every seed and every age list.
+
+Let U_*=1 on p_1. From the actual-graph Davies--Gaffney estimate
+(84.32), the two factors in bounded-perturbation Duhamel cross the
+same distance d, so for any U,V in C and t>0,
+
+ |p_U(t)-p_V(t)|
+ <= ||U-V||_infty integral_0^t
+       exp[-d^2/(4s)-d^2/(4(t-s))] ds
+ <= ||U-V||_infty t exp(-d^2/t).                           (10)
+
+This repeats the analytic estimate on the unchanged Kirchhoff graph;
+it does not use an approximate heat kernel. In particular
+
+ |p_{U_theta}(t)-p_*(t)| <= a t exp(-d^2/t).               (11)
+
+The spectral floor A_U>=gI gives p_U(t)<=exp(-gt). The packet belongs
+to the common form domain, with h_U(f,f)=640 independently of U.
+The spectral theorem and 1-exp(-x)<=x give
+
+ p_U(t)>=1-640t>=1/2              (0<t<=A_0),
+ 1-p_U(t)>=1-exp(-gt)>=gt/2.
+
+Here gt<=1. Therefore, for all U in the full class,
+
+ p_U(t)(1-p_U(t)) >= gt/4,         0<t<=A_0.               (12)
+
+The uniform lower variance is available because the packet is fixed
+and has the specified finite energy. We do not extend this argument
+to arbitrary packets of unbounded energy.
+
+4. A binomial channel lemma with no additive cost per setting
+
+LEMMA. Let J=[l,u] be a compact subinterval of (0,1), let P be any
+random parameter in J, and conditional on P observe m independent
+Bernoulli(P) variables, m>=1. For their success count K,
+
+ I(P;K) <= log Z_m(J),
+ Z_m(J):=sum_{k=0}^m sup_{p in J} binom(m,k)p^k(1-p)^(m-k)
+ <= 1+(sqrt(m)/2) integral_l^u dp/sqrt(p(1-p))
+  = 1+sqrt(m)[arcsin(sqrt(u))-arcsin(sqrt(l))].            (13)
+
+The same upper bound applies if P is a function of any latent world.
+
+Proof. Write B_k(p) for the binomial probabilities. Their derivatives
+sum to zero, and
+
+ sum_k |B'_k(p)|
+ = E_p|K-mp|/[p(1-p)] <= sqrt(m/[p(1-p)]).
+
+For each k, sup_J B_k <= B_k(l)+integral_l^u (B'_k)_+ dp.
+Summing and using sum (B'_k)_+=(1/2)sum|B'_k| proves the second
+inequality in (13). The normalized maximum-likelihood distribution
+Q(k)=sup_J B_k/Z_m(J) has KL(Bin(m,p)||Q)<=log Z_m(J) for every
+p in J. Averaging over the world and using
+
+ E KL(P_{K|world}||Q) = I(world;K)+KL(P_K||Q)
+
+proves the information bound. This also covers a singleton interval.
+In particular there is no unjustified +O(1) per setting in (13). Q is
+only a comparison probability measure in this proof; it is never a
+physical observation or a replacement readout. End of proof.
+
+For the heat packing use the following known containing interval:
+
+ J_t=[p_*(t)-a t exp(-d^2/t),p_*(t)+a t exp(-d^2/t)]
+       intersect [1/2,exp(-gt)].                          (14)
+
+It contains every packing probability, including p_*(t), is compact
+inside (0,1), and has length at most 2a t exp(-d^2/t).
+Every p in J_t has p(1-p)>=gt/4 by the endpoints in (14).
+Consequently the angular length in (13) is bounded by
+
+ (1/2) integral_{J_t} dp/sqrt(p(1-p))
+ <= (2a/sqrt(g)) sqrt(t) exp(-d^2/t).
+
+Thus, with m shots at age t,
+
+ log Z_m(J_t)
+ <= log(1+(2a/sqrt(g))sqrt(mt) exp(-d^2/t)).               (15)
+
+As a complementary small-signal bound, the elementary inequality
+KL(Ber(p)||Ber(q))<= (p-q)^2/[q(1-q)], (11) and (12) imply
+
+ KL(Ber(p_{U_theta}(t))||Ber(p_*(t)))
+ <= (4a^2/g)t exp(-2d^2/t).                               (16)
+
+5. Proof of Theorem A, including the seed quantifiers
+
+For fixed S=s, the data are independent Bernoulli shots with ages and
+counts fixed. The counts K_i are sufficient for Theta: conditional on
+each count, all corresponding bit arrangements have the same probability
+under every world. Hence retaining the full ordered binary replies
+gives exactly the same information as retaining these counts and S.
+
+Use the product of the comparison measures Q in (13) over the ages.
+Conditional independence given Theta and S yields
+
+ I(Theta;data | S=s)
+ <= sum_i log(1+(2a/sqrt(g)) sqrt(m_i t_i) exp(-d^2/t_i)).  (17)
+
+There is no assertion of unconditional independence between the counts.
+The increasing function sqrt(t) exp(-d^2/t) is at most its value at A.
+Also x -> log(1+lambda sqrt(x)) is concave on [0,infinity).
+Jensen applied to the m_i therefore bounds (17) by
+
+ D_s log(1+lambda sqrt(N_s/D_s)).                          (18)
+
+For D_s=0 the actual data carry zero information. The function
+(D,N) -> D log(1+lambda sqrt(N/D)) is the concave perspective of the
+preceding concave function. It is increasing in both nonnegative
+arguments (with its continuous value zero at D=0 and finite N).
+Averaging (18) over S and applying Jensen proves
+
+ I(Theta;S,data) <= D_bar log(1+lambda sqrt(N_bar/D_bar)).  (19)
+
+This uses independence I(Theta;S)=0. Finite conditional experiments
+with integrable counts suffice even if the seed support is uncountable.
+All functions in (14)--(18) are measurable in the ages. There is no
+interchange of a seed-wise adversarial pair with a fixed adversary.
+
+Alternatively compare each shot with its true physical reference
+Bernoulli(p_*(t_i)). Equation (16), conditional independence and averaging
+give I(Theta;S,data)<=lambda^2 N_bar. This proves the desired two upper
+bounds on mutual information.
+
+Decode any estimate to its nearest packing element, with a fixed tie
+rule. Because epsilon<a and packing separation is 2a, accuracy (1)
+makes this finite decoding error at most alpha under every world,
+hence also under the uniform prior. Fano's elementary entropy bound
+H(Theta|S,data)<=log 2+alpha log(2^n) gives
+
+ I(Theta;S,data)>=(1-alpha)n log 2-log 2=F_n.              (20)
+
+Combining (19)--(20) and its KL counterpart proves (4)--(5).
+Exponentiating (5) and using lambda^(-2)=g exp(2d^2/A)/(4a^2 A)
+gives (6). Monotonicity of the perspective justifies replacing means
+by caps. For (7), if x=(b/(2epsilon))^(1/gamma)>=2 then
+x/2<=n<=x and 2epsilon<=a<=2^(gamma+1)epsilon<=4epsilon.
+For large n, F_n is bounded above and below by positive multiples
+of n. This proves (8). End of proof of Theorem A.
+
+6. A fully causal expected-shot theorem with the doubled heat exponent
+
+Set kappa_alpha=(1-2alpha)log((1-alpha)/alpha)>0. A causal policy may
+choose each age in [0,A], stop, and randomize as a measurable function
+of its seed and preceding replies, still using exactly f. No restriction
+on the number of new distinct ages is imposed in this theorem.
+
+THEOREM B. For 0<A<=A_0 and 0<epsilon<b/2, every such policy satisfying
+(1) obeys
+
+ sup_{U in C} E_U N >= [g kappa_alpha/(64 epsilon^2 A)]
+                         exp(2d^2/A).                    (21)
+
+The same bound holds for every deterministic uniform cap. When the
+worst expected count is finite, a single pair U_-,U_+ fixed before all
+seed coins more precisely satisfies
+
+ E_{U_-} sum_{j=1}^N t_j exp(-2d^2/t_j)
+       >= g kappa_alpha/(64 epsilon^2),                  (22)
+
+with the summand defined to be zero at t_j=0. Thus the lower applies
+to the actual causal age allocation, not just its maximum allowed age.
+
+Proof. Use the one-cell tent psi=psi_{1,1}, set
+U_-=1-2epsilon psi and U_+=1+2epsilon psi on p_1. Both are in the
+literal C by the same bound [psi]_gamma<=8 and 2epsilon<b.
+Their distance is 4epsilon, and they are independent of the policy
+and its seed. Their probability difference is bounded by
+4epsilon t exp(-d^2/t) by (10). Combining with (12) gives
+
+ KL(Ber(p_{U_-}(t))||Ber(p_{U_+}(t)))
+ <= (64epsilon^2/g) t exp(-2d^2/t).                       (23)
+
+If the worst expected count is infinite, (21) is automatic. Otherwise
+stopping is almost surely finite under both worlds. Include the seed
+in the transcript. At any common realized history the rule selecting
+the next age, continuing, stopping or applying private coins is the
+same source-independent kernel, so it contributes no conditional KL.
+The conditional active binary reply contributes at most (23).
+
+Apply the KL chain rule to the transcript truncated after r possible
+shots, with identical padding after stop. Then let r tend to infinity.
+The increasing finite transcript sigma-fields generate the completed
+stopped transcript, so relative entropy increases to the full transcript
+entropy. Monotone convergence for the nonnegative exposure sum yields
+
+ KL(P_-^transcript||P_+^transcript)
+ <= (64epsilon^2/g) E_{U_-} sum_{j=1}^N
+                           t_j exp(-2d^2/t_j).           (24)
+
+The terminal estimate is a measurable function of that transcript and
+its private seed. Nearest-member classification has both errors at
+most alpha. Binary data processing, with the event of selecting U_-,
+therefore requires the left side of (24) to be at least kappa_alpha:
+the binary divergence is minimized at success probabilities 1-alpha
+and alpha. This proves (22). Since t exp(-2d^2/t) increases in t,
+(21) follows. Expected cost is treated directly, without replacing
+it by a pathwise bound. End of proof.
+
+The factor exp(2d^2/A) in (21) improves the exp(d^2/A) consequence of
+the total-variation coupling in published (84.30) for this fixed packet.
+Its reason is the quadratic Bernoulli KL and the actual order-t
+failure probability. It is a short-cap statement, not a claimed exact
+asymptotic constant in the exponent. The fixed-packet scope matters.
+The preexisting section-82 precision lower exp(c epsilon^(-1/gamma))
+still also applies. One may take the maximum of it and (21).
+
+7. Physical obstruction to an exact-oracle finite-packing argument
+
+PROPOSITION C. For every n and A>0, the explicit 2^n physically
+separated potentials (9) can all be identified with zero error from
+ONE randomized nonadaptive age T uniform on (0,A), if the actual scalar
+probability p_U(T) is supplied with infinite precision and the target
+is known to be this finite family. The exceptional set of ages is
+the same null set for all the members of the packing.
+
+Proof. Spectral calculus makes p_U(z) holomorphic for Re z>0, as
+in section 85. If two heat curves agree identically on a nonempty
+open real interval, the identity theorem makes them agree for all
+positive ages. Their true Abel coordinates Q_U(k) then agree for all
+positive k. Apply Lemma 84.3 for arbitrarily large m: its moment
+discrepancy is zero, so ||U-V||_infty<=C_0 m^(-gamma) and U=V.
+Thus distinct packing members give nonidentical analytic heat curves.
+For each pair their equality times form a discrete, hence countable,
+subset of (0,A). The finite union over all pairs has Lebesgue measure
+zero. At every other T the one scalar p_U(T) separates the entire
+finite family. Select the unique exactly matching family member,
+defaulting to U_* outside that event. This is Borel because the
+candidate heat functions are continuous and the family is finite.
+It succeeds simultaneously for every family member with probability
+one. End of proof.
+
+This is a physical counterexample to the proposed assertion that a
+fixed finite epsilon-packing by itself forces many randomized ages
+with exact probabilities. It uses the actual graph and heat functions,
+not synthetic real-number encodings. It is NOT a counterexample to a
+possible randomized-age lower for uniform recovery over the entire
+uncountable C. That full-class exact-probability problem remains open
+here. In particular, Theorem A deliberately concerns finite fresh
+Bernoulli shots, and (5) becomes vacuous when their number tends to
+infinity. Proposition C explains why the finite-prior proof cannot
+be promoted to an exact-probability lower by dropping the shot budget.
+No pair from fixed-age Borsuk--Ulam is reused across policy seeds.
+
+8. Checks, provenance and retained scope
+
+verify.py performs read-only access to the exact Theory Git blob,
+checks its identity and the supplied proof/audit hashes, computes
+the packet norm and form energy exactly, checks rational tent geometry,
+and tests the binomial likelihood-normalization step by exact rational
+arithmetic for a collection of sample sizes and parameter intervals.
+It also checks the derivative L1 identity and score second moment at
+rational parameters. These finite checks corroborate algebra; the general
+analytic, statistical and causal proofs are supplied above and are
+not replaced by numerical graph simulations.
+
+All new results are derived here from the attributed Theory antecedents.
+The finite-energy spectral estimate, binomial information-radius lemma,
+explicit tent packing and fixed-pair KL argument are written out so the
+new claim can be reviewed without an external consultation. The sibling
+APPROVE is evidence only for its own prior deterministic theorem, not an
+independent audit of this continuation. No Pro or delegated review was
+used. No external source was fetched or external message posted.
+
+No Lean, worktree, repository edit, ingestion or publication was made.
+Only this authorized research directory and the required runner artifact
+directory were written. There are no temporary downloads or source
+trees to clean up. The proof, replay script, provenance and check result
+are intentionally retained as the requested persistent research output.

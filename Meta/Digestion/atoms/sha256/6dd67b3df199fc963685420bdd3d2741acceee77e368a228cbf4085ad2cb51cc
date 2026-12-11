@@ -1,0 +1,16 @@
+**Corollary 86.3 (Whole-class causal lower only).** For each fixed $\varepsilon$ satisfying (86.4), every uniformly accurate reconstruction policy with this packet, arbitrary private causal ages in $[0,A]$ and stopping obeys, for $0<A\leq A_0$,
+
+$$
+\sup_{U\in\mathcal C}\mathbb E_U N\geq
+\frac{g\kappa_\alpha}{64\varepsilon^2 A}e^{2d_\varepsilon^2/A},
+\qquad
+\liminf_{A\downarrow0}A\log N_{\rm exp}^f(\varepsilon,A)\geq2d_\varepsilon^2,
+\qquad
+\liminf_{\varepsilon\downarrow0}\liminf_{A\downarrow0}A\log N_{\rm exp}^f(\varepsilon,A)\geq\frac{121}{32}.
+\tag{86.12}
+$$
+
+All three bounds hold also for hard-cap budgets. If the worst expected count is finite, the actual pair $U_\pm$ also obeys the weighted exposure lower (86.11).
+
+Proof. Their $4\varepsilon$ separation makes the two closed $\varepsilon$-balls disjoint. Nearest-pair classification of a uniformly accurate estimate has both errors at most $\alpha$, so apply Theorem 86.2's causal lower. Take the inner limit with the pair fixed and then use $w_\varepsilon\to0$ and $2(11/8)^2=121/32$. These are necessary whole-class bounds; the matching binary upper is only for two known alternatives. No full-class equality, joint $\varepsilon(A)$ limit or arbitrary-packet exponent follows. $\square$
+

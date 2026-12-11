@@ -1,0 +1,71 @@
+**Theorem 86.4 (Pre-seed packing tradeoff).** A seed $S$, independent of $U$, fixes a finite list of distinct positive ages $t_i(S)\leq A$, positive integer counts $m_i(S)$, their shot order and estimator coins before observing any replies. Allow any measurable seed distribution, including uncountable support; empty lists are allowed. Combine repeated ages and omit age zero. Put $D_S=\#\{t_i(S)\}$, $N_S=\sum_i m_i(S)$ and assume $\overline D=\mathbb E D_S$, $\overline N=\mathbb E N_S$ finite. Let $0<A\leq A_0$, $n\geq1$ integer, and
+
+$$
+b=\min\{\tfrac12,M/8\},\quad a_n=bn^{-\gamma},\quad
+F_n=((1-\alpha)n-1)\log2,\quad d=\tfrac78,\quad
+\lambda_n=\frac{2a_n}{\sqrt g}\sqrt A\,e^{-d^2/A}.
+\tag{86.13}
+$$
+
+If $\varepsilon<a_n$ and the design reconstructs the entire $\mathcal C$ with risk at most $\alpha$, then
+
+$$
+F_n\leq\lambda_n^2\overline N,\qquad
+F_n\leq\overline D\log(1+\lambda_n\sqrt{\overline N/\overline D}).
+\tag{86.14}
+$$
+
+The second right side is zero when $\overline D=0$, which is impossible if $F_n>0$. For $\overline D>0$ and **only when $F_n\geq0$** (in particular for every $n\geq2$), squaring the inverted inequality is valid and yields
+
+$$
+\overline N\geq\frac{g}{4a_n^2A}e^{2(7/8)^2/A}
+\max\left\{F_n,\ \overline D\,[e^{F_n/\overline D}-1]^2\right\}.
+\tag{86.15}
+$$
+
+Alternatively replace $F_n$ by $F_n^+=\max\{F_n,0\}$ in both terms of (86.15) for an all-$n$ statement. Finite deterministic caps can replace either or both means in (86.14)–(86.15). This is a necessary finite-shot tradeoff, without an optimality assertion or a causal distinct-age conclusion.
+
+Proof. On the actual pendant take
+
+$$
+c_j=\tfrac14+\frac{j-1/2}{2n},\quad
+\psi_{j,n}(y)=\max\{1-8n|y-c_j|,0\},\quad
+U_\theta=1+a_n\sum_{j=1}^n\theta_j\psi_{j,n},\qquad \theta\in\{-1,1\}^n.
+\tag{86.16}
+$$
+
+These are disjoint tents in the central halves of the $n$ cells of $K$. Every signed sum $h$ has $\|h\|_\infty\leq1$, global Lipschitz constant $8n$, and $|h(x)-h(y)|\leq\min\{8n|x-y|,2\}\leq(8n|x-y|)^\gamma2^{1-\gamma}$. Therefore $[U_\theta]_\gamma\leq b8^\gamma2^{1-\gamma}\leq8b\leq M$, and all pointwise and support conditions in the full class hold, including $\gamma=1$. Distinct vertices have sup distance $2a_n$. Fix this physical packing and its uniform prior $\Theta$ before drawing $S$; no adversary depends on the seed.
+
+Let $U_*=1$ on $p_1$ and zero on the other edges. Lemma 86.1 gives $|p_\theta(t)-p_*(t)|\leq a_n t e^{-d^2/t}$ with the sharpened physical $d=7/8$. The nearest tent support is actually another $1/(8n)$ away, but this uniform $d$ requires no change to the packing. The interval
+
+$$
+J_t=[p_*(t)-a_nt e^{-d^2/t},p_*(t)+a_nt e^{-d^2/t}]
+\cap[1/2,e^{-gt}]
+\tag{86.17}
+$$
+
+contains all its probabilities and $p_*(t)$, is compact inside $(0,1)$, has length at most $2a_nt e^{-d^2/t}$, and every parameter in it has variance at least $gt/4$.
+
+Here is the binomial information bound without an additive cost per age. For $m$ Bernoulli replies with parameter in $J=[l,u]\subset(0,1)$, let $B_k(p)=\binom{m}{k}p^k(1-p)^{m-k}$ and $Z=\sum_{k=0}^m\sup_J B_k$. Since $\sum_k B'_k=0$ and $\sum_k|B'_k(p)|=\mathbb E_p|K-mp|/[p(1-p)]\leq\sqrt{m/[p(1-p)]}$, integrate each positive derivative from $l$ to its maximizing point to get
+
+$$
+Z\leq1+\frac{\sqrt m}{2}\int_l^u\frac{dp}{\sqrt{p(1-p)}}.
+\tag{86.18}
+$$
+
+The comparison law $Q(k)=\sup_J B_k/Z$ obeys $\operatorname{KL}(\operatorname{Bin}(m,p)\Vert Q)\leq\log Z$. The information-radius identity then bounds the information about any latent world by $\log Z$. This includes singleton intervals. For (86.17), $(1/2)\int_{J_t}[p(1-p)]^{-1/2}\,dp\leq(2a_n/\sqrt g)\sqrt t\,e^{-d^2/t}$, so the contribution of age $t$ with $m$ shots is at most $\log(1+(2a_n/\sqrt g)\sqrt{mt}\,e^{-d^2/t})$. The comparison distribution is solely a proof device; reference subtraction changes no observation.
+
+Conditional on $S=s$, the per-age success counts are sufficient and independent given $\Theta$. The product comparison laws therefore bound information by the sum of these logarithms. The heat factor increases with $t$; concavity of $x\mapsto\log(1+\lambda_n\sqrt x)$ then gives $D_s\log(1+\lambda_n\sqrt{N_s/D_s})$. Its perspective is concave and increasing in both resources, with continuous value zero at $D=0$ for finite $N$. Jensen over $S$ bounds $I(\Theta;S,\mathrm{data})$ by the second right side in (86.14). This uses $I(\Theta;S)=0$ and does not require unconditional independence of the counts. Finite seed means suffice.
+
+Alternatively compare to the actual reference product Bernoulli law: $\operatorname{KL}(\operatorname{Ber}(p_\theta(t))\Vert\operatorname{Ber}(p_*(t)))\leq(4a_n^2/g)t e^{-2d^2/t}$ by (86.3). Conditional summation and averaging give $I(\Theta;S,\mathrm{data})\leq\lambda_n^2\overline N$. Since $\varepsilon<a_n$, nearest-packing decoding has error at most $\alpha$. Fano gives $I\geq(1-\alpha)n\log2-\log2=F_n$, proving (86.14). For $F_n\geq0$ exponentiate, subtract one and then square nonnegative sides to obtain (86.15). For $n=1$, $F_1=-\alpha\log2<0$: that squaring is invalid unless the positive-part replacement is made. Monotonicity justifies replacing means by caps. $\square$
+
+For the cofinal choice $n=\lfloor(b/(2\varepsilon))^{1/\gamma}\rfloor$, sufficiently small $\varepsilon$ gives $n\geq2$, $2\varepsilon\leq a_n\leq4\varepsilon$ and $F_n\asymp\varepsilon^{-1/\gamma}$. Thus for fixed class and risk constants $c>0$ and $\overline D>0$, (86.15) implies
+
+$$
+\overline N\geq\frac{c}{\varepsilon^2A}e^{49/(32A)}
+\max\left\{\varepsilon^{-1/\gamma},\ \overline D\,[e^{c\varepsilon^{-1/\gamma}/\overline D}-1]^2\right\}.
+\tag{86.19}
+$$
+
+The exact formula (86.15) is primary. The separate full-class precision lower of §82 still applies; no claim that (86.19) captures its optimal dependence or improves its precision exponent is made.
+

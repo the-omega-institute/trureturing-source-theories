@@ -1,0 +1,9 @@
+In (6), impose F_n >= 0 before squaring the inverted logarithmic
+inequality. For the stated alpha in (0,1/2) this holds for each n>=2.
+Equivalently substitute F_n^+=max(F_n,0) for F_n in both terms of
+the maximum in (6). The unsquared information inequalities (4) and
+(5), the cofinal epsilon specialization, the separate causal theorem,
+and the exact-probability finite-packing proposition are unchanged.
+This records the independent audit's R1 correction without modifying
+the hashed author proof. The fixed-packet distance sharpening uses the
+actual subarc I and is treated in the separate sharp-pair proof.

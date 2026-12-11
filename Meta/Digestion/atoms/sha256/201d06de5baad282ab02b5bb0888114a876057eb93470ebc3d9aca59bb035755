@@ -1,0 +1,21 @@
+### 86.1. The fixed packet and its physical separation
+
+Keep the full Definition 84.1 graph: two unit ring arcs between $v_0,v_1$, the clean length-$\sqrt2$ pendant $p_0$ at $v_0$, and the unit pendant $p_1$ at $v_1$. Both leaves are Dirichlet; both junctions are continuous Kirchhoff, with all conductivity, density and derivative coefficients one. The potentials on the two arcs and $p_0$ are zero. Only the potential on $p_1$, in coordinate $y$ from $v_1$, varies in
+
+$$
+\mathcal C=\{U\in C([0,1]):\tfrac12\leq U\leq\tfrac32,\ U=1\text{ off }K,\ [U]_\gamma\leq M\},
+\quad K=[\tfrac14,\tfrac34],\quad 0<\gamma\leq1,\ M>0.
+\tag{86.1}
+$$
+
+Here $[U]_\gamma=\sup_{x\ne y}|U(x)-U(y)|/|x-y|^\gamma$ is global on $[0,1]$. Use exactly the common form $h_U$ and operator $A_U$ of (84.2), including continuity and zero leaf values in the form domain, and the original packet on $e_0$, oriented from $v_0$ to $v_1$:
+
+$$
+f(x)=\sqrt{30}\,w^{-5/2}(x-\tfrac14)(\tfrac38-x)\mathbf1_I(x),
+\quad I=[\tfrac14,\tfrac38],\quad w=\tfrac18,
+\quad g=(3+\sqrt2)^{-2},\quad A_0=\tfrac1{1280}.
+\tag{86.2}
+$$
+
+It is zero on the other edges. Every shot is the original fresh Bernoulli observation with parameter $p_U(t)=\langle f,e^{-tA_U}f\rangle$, $0\leq t\leq A$. Fix $0<\alpha<1/2$ and retain precisely the uniform reconstruction risk (84.5). Write $N_{\rm exp}^f,N_{\rm cap}^f$ for Definition 84.1's whole-class budgets in $\mathcal F_f$. All new bounds here concern this fixed packet.
+

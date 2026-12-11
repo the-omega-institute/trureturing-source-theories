@@ -1,0 +1,141 @@
+Physical distance and the exact short-age binary exponent on the four-edge heat graph
+
+Candidate continuation of the fixed-packet short-age KL bound in
+../heat-randomized-distinct-ages/proof.txt, with the unchanged graph and
+packet in Theory Definition 84.1 and §§83–85. Coordinates on e0 go from
+v0 to v1, so the nearest vertex v1 is at distance 5/8 from the closed
+packet support I=[1/4,3/8]. The distance from I to all perturbations
+supported in K=[1/4,3/4] on p1 is 7/8. The other unit arc cannot shorten
+the path from any x∈I to v1. In the randomized nonadaptive finite-shot
+bound, Davies–Gaffney with projection onto I therefore allows d=7/8
+for the identical physical fixed packet and unchanged packing.
+
+Choose epsilon>0 sufficiently small that 2 epsilon≤1/2 and
+    w_e=2(2 epsilon/M)^(1/gamma) < 1/2.
+Set a=3/4-w_e, take the nonnegative symmetric triangular tent psi
+on [a,3/4] of peak one, and fix U_-=1-2 epsilon psi, U_+=1+2 epsilon psi.
+The tent extended by zero obeys
+    |psi(x)-psi(y)| <= min(1,(2/w_e)|x-y|)
+                      <= (2/w_e)^gamma |x-y|^gamma.
+Thus U_-,U_+ both lie in the actual class and their distance is
+4 epsilon. They are fixed independently of any private policy, seed,
+or age. The physical support separation for this pair is
+    d_e=5/8+a=11/8-w_e.
+For small ages the candidate causal stopped KL lower gives directly
+    sup_U E_U N >= g (1-2 alpha) log((1-alpha)/alpha)
+                     exp(2 d_e^2/A)/(64 epsilon^2 A).
+The same stronger distance applies to the expected weighted age lower.
+For the whole target class this implies, with epsilon fixed in this
+range, liminf as A tends to zero of A log N_exp^f(epsilon,A) at least
+2 d_e^2. The sequential limit inferior as epsilon then tends to zero
+is at least 121/32. These are lower bounds for the full class.
+
+Here is a matching theorem for the actual fixed binary subexperiment:
+if 0<alpha<1/2 and N_exp,pair^f(A), N_cap,pair^f(A) are the optimal expected
+and hard-cap fresh-shot budgets for distinguishing U_-,U_+ at maximum
+error alpha, with the same fixed packet and arbitrary private causal
+ages capped at A, then
+   lim_{A downarrow 0} A log N_exp,pair^f(A)
+ = lim_{A downarrow 0} A log N_cap,pair^f(A) = 2 d_e^2.
+A deterministic repeated-single-age test attains this logarithmic
+exponent. The tent pair stays fixed as A tends to zero.
+
+1. Physical logarithmic asymptotics of the two probabilities
+
+Let p_±(t)=<f,e^(-t A_±)f>. The actual Duhamel identity is
+    p_-(t)-p_+(t)
+      =4 epsilon ∫_0^t ∫_(p1) psi(y)
+            [e^(-s A_-)f](y)[e^(-(t-s) A_+)f](y) dy ds.
+All factors are nonnegative on the Kirchhoff graph. The Davies–Gaffney
+upper bound with actual support separation gives
+    p_-(t)-p_+(t) <= 4 epsilon t exp(-d_e^2/t).
+We prove the opposite logarithmic bound via a killed physical star.
+
+At v1 take the initial length L=7/8 on each of its three incident edges,
+with Dirichlet cut ends. Along the calibrated arm radial coordinate
+r=1-x, and on p1 radial coordinate s=y. Domain domination for the
+nonnegative Kirchhoff heat kernel means the original graph kernel,
+restricted to these interior points, dominates the kernel of this
+additional Dirichlet killing. This follows either from the killed-path
+construction of the metric graph diffusion at the cut points, or from the
+Dirichlet heat comparison principle on the star applied to nonnegative
+boundary values inherited from the original graph heat solution. The
+bounded potential in either physical channel lies between zero and
+3/2, so its killed kernel in turn dominates exp(-3t/2) times the
+zero-potential killed-star kernel by the potential comparison principle.
+
+For two distinct arms and interior r,s∈(0,L), split the three-vector of
+functions into the constant-arm subspace and its orthogonal complement.
+The constant-arm subspace has Neumann boundary at 0, the orthogonal
+subspace has Dirichlet at 0, and both have Dirichlet at L. The off-arm
+kernel is (K_ND-K_DD)/3. Set g_t(z)=(4 pi t)^(-1/2)exp(-z²/(4t)).
+The ordinary odd/even reflection series give its exact expression
+   (2/3) [ sum_{m even} g_t(r+s+2mL)
+                     - sum_{m odd} g_t(r-s+2mL) ].
+For example the first series comes from the even m terms of the
+r+s image, whereas the second comes from the odd m terms of the
+r-s image. The remaining Dirichlet and mixed boundary requirements
+can also be verified term by term before taking the initial delta limit.
+
+Uniformly for r,s in any compact interval inside (0,L), the negative
+terms have shortest absolute length 2L-|r-s| strictly above r+s by
+the uniform distance margin 2(L-max(r,s)). The positive leading term
+is (2/3)g_t(r+s). Therefore as t tends to zero the killed off-arm kernel
+is bounded below by (1/3)g_t(r+s), uniformly on these compacts.
+The exponentially smaller image tails are bounded by summing the
+Gaussian series with step 4L; the uniform positive length margin
+makes their ratio to g_t(r+s) tend to zero.
+
+Given nu>0, choose nondegenerate compact x-interval and y-interval
+within the interiors where f>0 and psi>0, respectively, sufficiently near
+3/8 and a that 1-x+y≤d_e+nu; both radial coordinates lie in (0,L).
+Restrict the Duhamel integral to these intervals and to
+s_time/t in [1/2-eta,1/2+eta] for any 0<eta<1/2. The two heat lower
+bounds just proved yield
+   p_-(t)-p_+(t) >= C_(nu,eta,epsilon)
+        exp( -(d_e+nu)^2 /[(1-4 eta^2)t] )
+for sufficiently small t. For example the prefactor from the two
+Gaussian normalizations contributes a factor comparable to t^-1,
+canceled by the length 2 eta t of the time interval. The positive
+integrals of f and psi over the selected compacts yield a positive
+constant independent of t. The exponent follows from
+(1/4)(1/s_time+1/(t-s_time)) ≤ 1/[(1-4 eta²)t].
+Then eta and nu can be taken arbitrarily small. Combining with
+Davies–Gaffney proves
+    lim_{t downarrow 0} t log(p_-(t)-p_+(t)) = -d_e².
+
+2. Binary tests and causal budget
+
+Since the common packet lies in the form domain, the spectral theorem
+gives 1-p_±(t)=h_±(f,f)t+o(t)=640 t+o(t). The potential term is zero
+because f is on e0, disjoint from p1. Also exactly 1-p_±(t)≤640 t,
+by 1-exp(-t lambda)≤t lambda for every lambda≥0. With the original
+uniform spectral lower bound g and 0<t≤1/1280, the probability
+variance is at least (g/4)t, as in the earlier proof.
+
+For causal lower bounds use the conditional KL chain rule for the
+same fixed pair up to any finite stopped prefix. The difference bound
+above and the variance lower give Bernoulli KL at most
+    (64 epsilon²/g) t exp(-2 d_e²/t).
+Integrate along the actual controlled transcript under U_-, including
+the private seed, which has the same distribution under both labels.
+The error-alpha terminal binary decision has KL at least
+(1-2 alpha)log((1-alpha)/alpha). Increasing the finite prefix to the
+actual stopped transcript gives the claimed expected budget bound,
+with finite expected budgets implying almost sure stopping. In case
+of infinite expectation the lower bound holds directly.
+
+For the upper bound use only the actual age t=A. For the two Bernoulli
+laws at A define H²=sum over the two outcomes of the squared difference
+of square roots. Then
+   H² ≥ (p_-(A)-p_+(A))²/(2560 A),
+from their complementary outcome probabilities at most 640 A.
+The likelihood-ratio test at threshold one has each error at most
+the N-fold affinity (1-H²/2)^N≤exp(-N H²/2). This inequality follows
+by summing the smaller of the two likelihoods on each corresponding
+decision region and bounding it there by the geometric mean.
+A cap N=ceil[(2/H²)log(1/alpha)] suffices. The logarithmic difference
+estimate and the expected lower prove the exact binary exponent.
+If required to use strictly interior ages, t=A(1-A) for small A
+has the same asymptotic exponent. No whole-class reconstruction
+upper with this exponent has been proved here.
