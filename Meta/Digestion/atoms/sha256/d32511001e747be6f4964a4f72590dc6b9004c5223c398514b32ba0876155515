@@ -1,0 +1,44 @@
+**Lemma 1152.1 (The physical Schur and purification bridge).**
+For faithful $\tau,\sigma$, define on $R\otimes E\otimes F$
+$M=\sigma\otimes(\tau^T)^{-1}$,
+$V\psi=\psi\otimes|\sqrt\tau\rangle$,
+$W=\sqrt M VQ^{-1/2}$, $A(dx)=V^*1_M(dx)V$,
+$H=(V-W)^*(V-W)$ and $K=\log Q-V^*\log M V$.
+If $\ell(x)\ell(x)^T\preceq c B_x$ for every point in the support
+of $A$, with $B_x,\ell$ as in Lemma 1151.1, then
+$$
+H\preceq cK,\quad \operatorname{Tr}(pK)=\Delta,\quad
+F(\rho,Y)\ge\gamma=(1-c\Delta/2)_+,\quad
+\|\rho-Y\|_1^2\le4(1-\gamma^2)\le4c\Delta. \tag{1152.1}
+$$
+
+Proof. Vectorization gives $V^*V=W^*W=I$, $V^*MV=Q$ and
+$V^*\log M V=\operatorname{Tr}_E[(I\otimes\tau)\log\sigma]
+-\operatorname{Tr}(\tau\log\tau)I$. Product-log cancellation gives
+the loss identity. In a $\tau$ eigenbasis, cancellation of the ancillary
+square root gives
+$W\psi=(\sqrt\sigma\otimes I_F)(Q^{-1/2}\psi\otimes|I_E\rangle)$.
+Thus $\operatorname{Tr}_F VpV^*=\rho$ and
+$\operatorname{Tr}_F WpW^*=Y$, with the actual ordinary Petz formula.
+The matrix measure is positive and has exact moments $\int A=I$,
+$\int xA=Q$. In a full $Q$ eigenbasis these imply
+$$
+H_{ij}=\int (x-q_i)(x-q_j)\ell_i(x)\ell_j(x)A_{ij}(dx),\qquad
+K_{ij}=\int (x-q_i)(x-q_j)(B_x)_{ij}A_{ij}(dx). \tag{1152.2}
+$$
+For the second identity interpolate $\log$ at $q_i,q_j$, using the
+tangent at equality. The resolvent remainder is
+$1/(x+s)-L_{ij}[1/(\cdot+s)](x)
+=(x-q_i)(x-q_j)/[(x+s)(q_i+s)(q_j+s)]$;
+integrating fixes the stated sign. Schur multiply the hypothesized
+positive matrix by
+$\operatorname{diag}(x-q_i)A(dx)\operatorname{diag}(x-q_i)$ and sum.
+This proves $cK-H\succeq0$ without dividing by $x-q_i$.
+Purify $p$ once and use $V,W$ on the same purification. Their overlap
+$z=\operatorname{Tr}(pV^*W)$ satisfies
+$\operatorname{Re}z=1-\operatorname{Tr}(pH)/2$. Fidelity dominates
+$|z|$ and hence this real part; the overlap need not itself be real.
+Fuchs–van de Graaf and $1-(1-u/2)_+^2\le u$ for $u\ge0$ give
+(1152.1). In particular the fidelity bound comes directly from these
+physical purifications. $\square$
+

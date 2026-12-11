@@ -1,0 +1,77 @@
+**Theorem 1154.1 (Legendre evaluation of the confluent profile).**
+Fix $r\ge1$ and let the distinct retained eigenvalues of $Q_\epsilon$
+be proportional to $e^{2j\epsilon}$, $0\le j<r$, with
+$\epsilon>0$. Then
+$$
+\lim_{\epsilon\downarrow0}c(Q_\epsilon)
+=S_r=\sum_{m=0}^{\lfloor(r-1)/2\rfloor}
+\frac{(4m+1)\binom{2m}{m}^{4}}{256^m}
+=\frac4{\pi^2}\log r+O(1). \tag{1154.1}
+$$
+For every prescribed condition-number cap strictly greater than one,
+physical product-source canonical amplitude coefficients are unbounded
+as retained dimension grows, even within that cap. This does not assert
+unbounded physical trace scores in this class.
+
+Proof. The probability measure
+$d\mu(\xi)=(\pi/4)\operatorname{sech}^2(\pi\xi/2)d\xi$ has
+characteristic function $t/\sinh t$. Substitution $y=e^{\pi\xi}$
+gives $d\mu=dy/(1+y)^2$ and the beta integral
+$B(1+it/\pi,1-it/\pi)=t/\sinh t$ by reflection of Gamma.
+Thus $G$ is the Gram of $e^{it_j\xi}$, where
+$t_j=\tfrac12\log q_j$. Common translation is unitary and does not
+change evaluation at zero, so take $t_j=j\epsilon$.
+The squared norm of evaluation at zero on this exponential span is
+$\mathbf1^TG^{-1}\mathbf1$. In the finite-difference basis
+$b_n=((e^{i\epsilon\xi}-1)/\epsilon)^n$, $0\le n<r$, evaluation
+has coordinates $(1,0,\ldots,0)$. The inequality
+$|e^{iy}-1|\le|y|$ and finite logistic moments give
+$b_n\to(i\xi)^n$ in $L^2(\mu)$. The polynomial Gram limit is positive
+definite, since its density is positive everywhere. Finite-dimensional
+inversion is continuous. The desired limit is therefore the squared
+norm of evaluation at zero on polynomials of degree less than $r$.
+
+Put $x=\xi/2$, with density
+$w(x)=(\pi/2)\operatorname{sech}^2(\pi x)$. For shifted Legendre
+polynomials $L_n(t)=P_n(1-2t)$ define
+$$
+f_n(x)=i^n n!\frac{\cosh(\pi x)}\pi
+\int_0^1 t^{-1/2+ix}(1-t)^{-1/2-ix}L_n(t)\,dt. \tag{1154.2}
+$$
+For a monomial $t^k$ the normalized integral equals
+$(1/2+ix)_k/k!$, by the beta formula. Thus $f_n$ is a polynomial
+of exact degree $n$. With $t=e^s/(1+e^s)$ the integral in (1154.2)
+is the Fourier transform, using $e^{ixs}$, of
+$g_n(s)=\sqrt{t(1-t)}L_n(t)$. Plancherel with factor $2\pi$ gives
+$$
+\int_{\mathbb R} f_n(x)\overline{f_m(x)}w(x)dx
+=i^{n-m}n!m!\int_{\mathbb R}g_n(s)g_m(s)ds
+=\frac{(n!)^2}{2n+1}\,1_{n=m}. \tag{1154.3}
+$$
+Indeed the multiplying factor before Fourier integration is
+$1/(2\pi)$, and $g_ng_m\,ds=L_n(t)L_m(t)\,dt$.
+These functions decay exponentially, so Plancherel applies directly.
+At zero the normalized integral is
+$\pi^{-1}\int_0^\pi P_n(\cos\theta)d\theta$.
+Factor the generating function as
+$(1-z e^{i\theta})^{-1/2}(1-z e^{-i\theta})^{-1/2}$ for $|z|<1$.
+The half-circle average equals the full-period average by reflection;
+only equal Fourier indices survive. Thus the average is zero for odd
+$n$ and $\binom{2m}{m}^2/16^m$ for $n=2m$.
+The polynomials $f_0,\ldots,f_{r-1}$ form an orthogonal basis, and
+summing $|f_n(0)|^2/\|f_n\|^2$ gives exactly $S_r$ in (1154.1).
+Stirling gives $\binom{2m}{m}=4^m(\pi m)^{-1/2}(1+O(m^{-1}))$,
+so the $m$th nonzero summand is $4/(\pi^2m)+O(m^{-2})$ for $m\ge1$.
+Summing proves the logarithmic rate, including its coefficient.
+
+Given a cap $\kappa>1$, for each fixed $r>1$ choose
+$0<\epsilon<\log\kappa/[2(r-1)]$ small enough that
+$|c(Q_\epsilon)-S_r|<1$. Its condition number is then less than
+$\kappa$. Proposition 1153.1 gives faithful two-flag references with
+canonical ratio arbitrarily close to this $c(Q_\epsilon)$.
+As $S_r\to\infty$ this proves the physical amplitude assertion.
+Exactly scalar $Q$ has one distinct eigenvalue and $c(Q)=1$; merging
+nodes at equality discards derivative directions retained by the
+confluent limit. There is no continuity claim across that rank change.
+$\square$
+

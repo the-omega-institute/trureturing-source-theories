@@ -1,0 +1,100 @@
+The all-ratio coefficient six at bounded compressed spectral support
+
+Keep the physical product-source setup of proof.txt with two retained
+eigenvalues q_1,q_2, and normalization q_1+q_2=1. Suppose the actual
+compressed matrix measure A is supported on 0<x<=1. Then
+   H <= (3/2) K,
+   ||rho-Y||_1^2 <= 6 Delta,
+   F(rho,Y) >= max(0,1-3 Delta/4).
+The statement includes arbitrary source p. No lower bound on either
+marginal eigenvalue or on the nonzero spectral points x is required.
+
+For an actual joint reference a sufficient condition, at faithful
+environmental tau, is that sigma commutes with I tensor tau and
+sigma <= I tensor tau. In a common environmental spectral block
+the nonzero compressed eigenvalues are those of sigma divided by
+that environmental eigenvalue. Indeed V places the environmental
+input and auxiliary vector in the same spectral block, and M
+preserves those blocks. Hence they are <=1. This includes any
+classical-environment reference sigma=sum_j tau_j sigma_j tensor
+|j><j| with matched environmental marginal tau, where the sigma_j
+are arbitrary retained densities with arbitrary complex coherence.
+It also includes the commuting positive reference above when
+degenerate environmental eigenspaces retain genuinely quantum blocks.
+
+Pointwise proof. Fix x<=1, let a=sqrt(q_1/x)<=b=sqrt(q_2/x), and
+normalize the square-root identity by diag(a(1+a),b(1+b)). Its positive
+matrix is
+   R = G + 2 diag(a,b) B_1(a,b) diag(a,b),
+where G=[[1,k],[k,1]] and B_1 denotes the two-node Gram matrix.
+The normalized ell vector is (1,1). Need R >= (2/3) 11^T.
+The matrix is real symmetric, so real coefficient vectors suffice.
+If the two entries u,v have opposite signs, u^2+v^2>=(u+v)^2 and
+   (u,v)G(u,v)^T=(1-k)(u^2+v^2)+k(u+v)^2 >= (u+v)^2.
+The added Gram term is positive.
+
+If both entries have the same sign, the first diagonal is at
+least 1, the off-diagonal at least k, and the second diagonal at
+least 1+min(b^2,1). For the last fact use
+   b/(b+s) >= min(b,1)/(1+s),
+and integrate its square against 2 ds/(1+s). If b>=1, the diagonal
+bounds 1,2 alone give (u+v)^2<=(3/2)(u^2+2v^2).
+For b<1, set delta=1-b^2. Since x<=1, a^2+b^2>=1 and
+   delta<=a^2 <= (a/b)^2 <= a/b <= k.
+The final inequality follows from
+log(1/t)>=(1-t^2)/2 for t=a/b<=1 and
+k=2t log(1/t)/(1-t^2). On same signs we may use the entrywise
+lower quadratic matrix [[1,k],[k,2-delta]].
+Subtracting (2/3)11^T gives diagonal 1/3 and 4/3-delta, and
+its determinant is (4k-3k^2-delta)/3 >=0 since 0<=k<=1.
+This proves the required pointwise comparison. All endpoints use
+continuous formulas. The Schur integration and true purification
+arguments in proof.txt now give the assertions.
+
+The pointwise constant 3/2 is sharp in this bounded-support domain.
+Take x=1 and q_1->0, q_2->1. The normalized matrix R tends to
+diag(1,2). The added first diagonal tends to zero because
+a^2 B_1(a,a)=integral (a/(a+s))^2 ds/(1+s) and dominated convergence
+for 0<a<=1. The mixed added term vanishes by Schwarz, and
+k->0. Thus its inverse quadratic form at the ones vector tends
+to 1+1/2. This is a statement about the pointwise kernel.
+
+For classical flags allow zero tau_j by restricting the environmental
+support under the matching requirement. To pass from faithful
+conditional sigma_j to positive ones at finite loss, regularize
+each sigma_j by mixing with I_R/2 at the same weights. This preserves
+the sufficient support hypotheses on the actual compression and
+the Petz output and loss converge on supported data. For the commuting
+sufficient condition in general, one can mix sigma with
+I_R/2 tensor tau with tau held fixed under the same support reduction.
+
+Uniform continuation for a larger spectral ceiling.
+
+For any L>=1 with compressed spectral support x<=L, set nu=1/L.
+The same method yields
+   H <= (2+nu)/(1+nu) K,
+   e^2 <= 4(2+nu)/(1+nu) Delta.
+To check this, put alpha=(1+nu)/(2+nu). When k>=2alpha-1,
+G >= alpha 11^T suffices. For k<2alpha-1, the opposite-sign cone
+is as above. On the same-sign cone the diagonal lower bounds
+are 1 and 1+min(b^2,1). When b^2>=nu this directly gives alpha.
+Otherwise use delta=nu-b^2. Now a^2+b^2>=nu gives
+delta<=a^2<=a/b<=k, since a<=b<1. Subtract alpha 11^T
+from the entrywise lower matrix [[1,k],[k,1+nu-delta]].
+Its determinant is
+   2alpha k-k^2-(1-alpha)delta >= k(3alpha-1-k)>=0,
+the last step using k<2alpha-1 and alpha>0. The diagonals are
+nonnegative, as delta<=nu and alpha<1. Thus the same integrated
+comparison applies at each spectral point.
+
+For a retained qubit with [sigma,I tensor tau]=0 and with BOTH
+physical environmental marginals exactly tau, one always has
+sigma<=2 I tensor tau. In a retained basis the block-diagonal
+pinching of sigma has each diagonal block <=tau, and the
+two-block pinching inequality bounds sigma by twice its pinching
+by positive-block Cauchy–Schwarz. As in the block restriction
+above, the actual compressed spectral points are now <=2.
+Therefore this larger matched-environment commuting sector has
+the uniform trace bound (20/3) Delta even for a genuinely
+entangled joint reference. Scalar regularization on each matched
+environment block preserves the relevant inequalities.

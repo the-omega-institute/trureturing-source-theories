@@ -1,0 +1,72 @@
+{
+  "baseline_antecedent_pin": "334b046c5e1e16858903e8624921d4f1c949d094",
+  "parent": {
+    "section": 1151,
+    "pull_request": 1189,
+    "merge_commit": "edd91da3b688a63e3819650aac49b68ff1b4402b"
+  },
+  "append_sha256": "ef2d6203f2b238ac9968dff6e9afc0c8ffca29baf54e2c58345b1b70cc307b0b",
+  "authorship": {
+    "supplied": "root research author: three proofs and confluent moment replay",
+    "independent": "publication auditor: audit, second replay, physical bridge and support expansions"
+  },
+  "scope": "ordinary mathematical proof; canonical amplitude sharpness is distinct from physical trace-score sharpness",
+  "files": {
+    "audit.txt": {
+      "sha256": "b1709d9455d129bcfb92a1fcbafb50f08c68c31bbd9ff1e099f2e3e2504ac73a",
+      "bytes": 6867
+    },
+    "bounded-spectrum-six.txt": {
+      "sha256": "79e080863f541b0228cd3dd9633f860eaf3f0e099e8de38e63eba355f151cbb1",
+      "bytes": 5152
+    },
+    "confluent-log-growth.txt": {
+      "sha256": "5f193f20fd4452c4033557117c626f3c16dca02520c0ed1e4c68e440b959af48",
+      "bytes": 4164
+    },
+    "confluent-replay-output.txt": {
+      "sha256": "13bee74cc6477f695c4dfaf9e0bea464edc1afc3834cf2db1c04b92babdb92c8",
+      "bytes": 451
+    },
+    "confluent_replay.py": {
+      "sha256": "01c33097e727e650c3c62249ae0f6c21f5bfddd4e78697944504f7c76ae65fb0",
+      "bytes": 1847
+    },
+    "independent-output.json": {
+      "sha256": "50596a5c4b3f9907f4f613d6047536fbca26ce645b6c8ef37864cc806522cccb",
+      "bytes": 1061
+    },
+    "independent_replay.py": {
+      "sha256": "1621d58c7f1ec7e1f50ea00910970a937f46614021a8d712ab49a53bc696d650",
+      "bytes": 3347
+    },
+    "physical-amplitude-obstruction.txt": {
+      "sha256": "3b86604138b77c964e45c2764c372b79792df4f3209f8632fe63df6a066f5c59",
+      "bytes": 3340
+    },
+    "six-audit-answer.txt": {
+      "sha256": "04febeb23b3d268cbea11ddf4ef7921594423118a84b6c2a5c8c403d170adc82",
+      "bytes": 11063
+    },
+    "six-audit-receipt.json": {
+      "sha256": "e31a71223012ed309636c612d7f9cc0f954cfab29c44a5b1227d2c692ef64ce1",
+      "bytes": 336
+    }
+  },
+  "parent_dependency_inputs": {
+    "proof.txt": "9e735c7375e161aeaf852e8ab921ebf3330af6bed668de14dc480d6a3cd1b019",
+    "native-append.txt": "780a068b98f7457a46387b3c5d35bd955ef407ab3c2fc2b32075a276875a4d17",
+    "exact_replay.py": "8d0b4f5cef33ed7a20b57919d4d3de2bda193e866e3e3c68df1d12b9e0427f34"
+  },
+  "prior_trace_six": {
+    "baseline_XV_blob": "06e7aac2db8f54536577de36d5629b6ae146ed99",
+    "theorem": "980.1",
+    "sharpness": "980.3",
+    "positive_loss": "979.2"
+  },
+  "parent_replay_rerun": {
+    "result": "exact pass",
+    "output_sha256": "30c41cecbb22548164a21f5c74373dfe9008a126960b0fe17da7ce16410022e5"
+  },
+  "publication_base": "fd2ede80f2ab0debbdd06f5e980e920f911200cc"
+}

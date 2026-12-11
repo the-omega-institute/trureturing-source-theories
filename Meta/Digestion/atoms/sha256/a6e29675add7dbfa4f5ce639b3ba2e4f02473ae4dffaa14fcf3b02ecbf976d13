@@ -1,0 +1,60 @@
+### 1154.1. Audit, replay, antecedents and scope
+
+The supplied [bounded-spectrum proof](../../../replay/petz-refinements/bounded-spectrum-six.txt),
+[physical amplitude proof](../../../replay/petz-refinements/physical-amplitude-obstruction.txt),
+and [confluent proof](../../../replay/petz-refinements/confluent-log-growth.txt)
+are preserved unchanged. The independent [audit](../../../replay/petz-refinements/audit.txt)
+checks the entire chain. The supplied [Pro audit](../../../replay/petz-refinements/six-audit-answer.txt)
+certified the bounded pointwise argument conditionally on the pole identity
+and physical bridge; Lemma 1151.1 proves that identity and Lemma 1152.1
+displays the bridge. It is not represented as a Pro audit of the later
+rare-flag or Legendre results. Its receipt is preserved in the bundle.
+The source's integrable domination at $a\downarrow0$ is made explicit
+above. Abstract regularization closes the actual compressed-ceiling
+endpoint without assuming it is preserved by arbitrary physical mixing.
+
+Run `python3 -B confluent_replay.py` and
+`python3 -B independent_replay.py` in the
+[replay directory](../../../replay/petz-refinements), with assertions
+enabled, Python 3 and SymPy 1.14.0. The supplied replay obtains 24 exact
+confluent coefficients from characteristic moments. The independently
+written replay checks both residue identities, the ceiling determinants,
+121 Legendre cross-moment identities through degree ten, eleven full
+Hankel evaluation coefficients, and the rare-flag optimizer algebra.
+Their committed outputs are exact finite certificates. The universal
+kernel inequality, physical bridge, supported limits and logarithmic
+asymptotic are proved above, not inferred from these finite cases.
+
+This is `repo-derived` ordinary Theory mathematics. §1151 and its
+explicit antecedents retain credit for the exact pole identity,
+product compression, inverse-Gram functional and spectral-count bound.
+XIV Theorem 975.1 already treats a different finite spectral-ceiling
+sector using both actual marginals and an environmental condition ratio.
+XV Theorem 980.1 and Corollary 980.3 already give the global sharp
+product-source trace six; XV Corollary 979.2 already contains the
+positive-loss range of Corollary 1153.2. These trace antecedents retain
+credit and are stronger in trace scope than the bounded sector here.
+XVII Proposition 1029.2 already uses logistic Fourier Grams and confluent
+bases in the Schur-decoder setting; the normalized-Cauchy functional is
+XVII Theorem 1029.1. The new supplied results here are the sharp all-ratio
+bounded-compression amplitude coefficient, its ceiling continuation
+and fidelity consequence, actual rare-flag
+canonical attainment, and the exact confluent Legendre sum and rate.
+Beta/reflection identities, Plancherel, Legendre orthogonality and
+Stirling are classical tools; no exhaustive external-priority claim is
+made. The root research author supplied these three proofs and the
+moment replay. This publication auditor independently checked them,
+wrote the second replay, and expanded the physical and support proofs.
+Exact input/output hashes and the parent binding are in the
+[provenance bundle](../../../replay/petz-refinements/provenance.json).
+
+The proof here recovers coefficient six in the stated bounded-compression
+sector and positive-loss qubit range, with global product-source trace
+six already credited to XV §980. General correlated-source six and
+physical trace sharpness of $4c(Q)$ are not proved here. For qubits
+with $c(Q)>3/2$, the prior trace six already rules out optimality of
+$4c(Q)$. The canonical amplitude obstruction and
+its logarithmic growth supply none of those missing trace conclusions.
+This append does not complete request #1751's Lean formalization and
+asserts no Lean/kernel verification or frozen coverage.
+

@@ -1,0 +1,176 @@
+VerdictThe proposed two-pole argument has a sound and useful core. In particular, the pointwise all-ratio estimate  $R\succeq \frac23\mathbf1\mathbf1^T$  is correct, including the delicate small-eigenvalue regime. The constant  $3/2$  is also sharp for the stated pointwise kernel problem.I do not, however, regard the complete physical theorem as independently closed yet. There are two separate proof obligations:Verify the exact  $B_1$  partial-fraction identity from its defining integral, including coincident-pole limits.Supply the actual Schur-integration and purification argument connecting the pointwise kernel estimate to the physical trace norm and fidelity.The second obligation matters: a sharp pointwise kernel estimate does not, by itself, establish the asserted fidelity bound.Here is the detailed audit.1. The normalized Cauchy kernelFor  $a,b>0$ ,
+$$C(a^2,b^2)
+=\int_0^\infty\frac{ds}{(a^2+s)(b^2+s)}.$$
+Direct integration gives
+$$C(a^2,b^2)
+=\frac{2\log(b/a)}{b^2-a^2}.$$
+On the diagonal,
+$$C(a^2,a^2)=\frac1{a^2}.$$
+Consequently, the diagonally normalized kernel is
+$$G(a,b)=abC(a^2,b^2)
+=\frac{2ab\log(b/a)}{b^2-a^2}.$$
+Writing  $t=a/b$ , this becomes
+$$\boxed{
+G(a,b)=\frac{\log(a/b)}
+{\sinh(\log(a/b))}.
+}$$
+The diagonal value is defined continuously as  $G(a,a)=1$ .This calculation is correct.2. The square-root positive-definiteness argumentThere is a particularly clean proof of the general rank-one bound.Use the infinite product
+$$\frac{\sinh t}{t}
+=\prod_{n=1}^{\infty}
+\left(1+\frac{t^2}{\pi^2n^2}\right).$$
+Therefore
+$$\sqrt{\frac{t}{\sinh t}}
+=
+\prod_{n=1}^{\infty}
+\left(1+\frac{t^2}{\pi^2n^2}\right)^{-1/2}.$$
+Every factor is positive definite on  $\mathbb R$ . Indeed, for  $\alpha>0$ ,
+$$(1+t^2/\alpha^2)^{-1/2}
+=
+\frac1{\Gamma(1/2)}
+\int_0^\infty
+u^{-1/2}e^{-u}
+e^{-ut^2/\alpha^2}\,du.$$
+The integrand is a positive mixture of Gaussian positive-definite functions.Finite products are positive definite, and their pointwise limit is positive definite. Thus the entrywise square root of  $G$  is positive semidefinite.Let
+$$\sqrt{G_{ij}}=\langle v_i,v_j\rangle$$
+for unit vectors  $v_i$  in some finite-dimensional complex Hilbert space of dimension  $r$ .The matrices
+$$P_i=v_iv_i^*$$
+are rank-one orthogonal projectors, and
+$$\operatorname{Tr}(P_iP_j)=G_{ij}.$$
+Since  $\operatorname{Tr}P_i=1$ , projection onto the normalized identity  $I/\sqrt r$  in Hilbert–Schmidt space gives
+$$\boxed{
+G\succeq\frac1r\mathbf1\mathbf1^T.
+}$$
+This proof is valid. Notice that the ambient Hilbert–Schmidt space has dimension  $r^2$ ; the denominator is nevertheless  $r$ , because the identity has squared Hilbert–Schmidt norm  $r$ .For two nodes, the exact stronger estimate is
+$$G=
+\begin{pmatrix}1&k\\k&1\end{pmatrix},
+\qquad 0\le k\le1,$$
+and hence
+$$\boxed{
+G\succeq\frac{1+k}{2}\mathbf1\mathbf1^T.
+}$$
+Correct.3. Audit of the sharper  $3/2$  estimateThis is the most important part of the proposed improvement.The required statement is
+$$R\succeq\frac23
+\begin{pmatrix}1&1\\1&1\end{pmatrix},$$
+where
+$$R=G+2\operatorname{diag}(a,b)
+B_1(a,b)\operatorname{diag}(a,b).$$
+I will assume here that  $B_1(a,b)$  is the positive Gram kernel specified in the underlying construction. Its precise integral definition is still needed to certify the preceding partial-fraction identity.Put  $0<a\le b$ .Case A: opposite signs.For  $uv\le0$ ,
+$$\begin{aligned}
+(u,v)G(u,v)^T
+&=(1-k)(u^2+v^2)+k(u+v)^2\\
+&\ge (u+v)^2.
+\end{aligned}$$
+The additional Gram term is positive semidefinite. Thus
+$$(u,v)R(u,v)^T
+\ge (u+v)^2
+\ge \frac23(u+v)^2.$$
+Correct.Case B: same signs.By homogeneity, take  $u,v\ge0$ .The diagonal entries satisfy
+$$R_{11}\ge1,\qquad R_{12}\ge k.$$
+For the second diagonal, the integral representation gives
+$$2b^2 B_1(b,b)
+=
+2\int_0^\infty
+\left(\frac b{b+s}\right)^2
+\frac{ds}{1+s}.$$
+The elementary inequality
+$$\frac b{b+s}
+\ge
+\frac{\min(b,1)}{1+s}$$
+implies
+$$R_{22}\ge1+\min(b^2,1).$$
+This is correct.If  $b\ge1$ , then
+$$(u+v)^2
+\le\frac32(u^2+2v^2),$$
+so the required result follows immediately.Now suppose  $b<1$ , and set
+$$\delta=1-b^2,\qquad t=a/b.$$
+Because  $a^2+b^2=1/x\ge1$ ,
+$$\delta\le a^2
+\le (a/b)^2
+\le a/b=t.$$
+Meanwhile
+$$k=\frac{2t\log(1/t)}{1-t^2}.$$
+Using
+$$\log(1/t)\ge\frac{1-t^2}{2},$$
+we obtain
+$$k\ge t\ge\delta.$$
+It remains to check
+$$\begin{pmatrix}
+1&k\\k&2-\delta
+\end{pmatrix}
+\succeq\frac23\mathbf1\mathbf1^T.$$
+The difference is
+$$\begin{pmatrix}
+1/3&k-2/3\\
+k-2/3&4/3-\delta
+\end{pmatrix}.$$
+Its determinant is
+$$\frac{4k-3k^2-\delta}{3}.$$
+Since  $0\le k\le1$  and  $\delta\le k$ ,
+$$4k-3k^2-\delta
+\ge3k(1-k)\ge0.$$
+Both diagonal entries are nonnegative. This proves the desired PSD inequality.Pointwise proof passesThere is no apparent gap in the two-case argument. In particular, the transition through  $b=1$ ,  $a=b$ , and the limiting  $a\to0$  is handled by continuous extension.4. Sharpness of  $3/2$ Your limiting example is also correct.Take
+$$x=1,\qquad a\to0,\qquad b\to1.$$
+Then
+$$k\to0.$$
+For the first added diagonal,
+$$a^2B_1(a,a)
+=
+\int_0^\infty
+\left(\frac a{a+s}\right)^2
+\frac{ds}{1+s}.$$
+The integrand tends to zero almost everywhere and is dominated by  $1/(1+s)$  only after taking care near zero. A convenient rigorous argument is to split the integral:
+$$\int_0^a+\int_a^1+\int_1^\infty.$$
+The first two pieces are  $O(a)$  and  $O(a\log(1/a))$ , respectively, and the last is  $O(a^2)$ .Thus the integral tends to zero.The mixed added entry tends to zero by Cauchy–Schwarz for the Gram kernel.Consequently,
+$$R\longrightarrow
+\begin{pmatrix}1&0\\0&2\end{pmatrix}.$$
+Therefore
+$$\mathbf1^TR^{-1}\mathbf1\longrightarrow
+1+\frac12=\frac32.$$
+Since
+$$\sup_{R\succeq c\mathbf1\mathbf1^T}
+\mathbf1^TR^{-1}\mathbf1\le c^{-1},$$
+the coefficient  $3/2$  cannot be improved uniformly.This establishes sharpness of the pointwise constant, not necessarily sharpness of the physical trace-distance constant.5. The actual physical compressionYour proposed sufficient condition is natural and, at the block level, correct.Suppose
+$$[\sigma,I_R\otimes\tau]=0,
+\qquad
+0\preceq\sigma\preceq I_R\otimes\tau.$$
+Write the environmental spectral decomposition
+$$\tau=\sum_j\tau_j P_j,
+\qquad \tau_j>0.$$
+Commutation gives
+$$\sigma=\bigoplus_j\sigma_j$$
+on the corresponding environmental blocks, and the operator inequality gives
+$$0\preceq\sigma_j\preceq\tau_j I.$$
+Consequently,
+$$0\preceq \frac{\sigma_j}{\tau_j}\preceq I.$$
+Thus the normalized block spectrum is contained in  $[0,1]$ .This establishes the advertised spectral-window condition, provided the compression really is block preserving and uses the matched environmental input in each block. That last identification must be explicit in the physical definition of the compression map; it should not be inferred merely from commutation.The classical flagged case follows immediately:
+$$\sigma=\sum_j\tau_j\sigma_j\otimes|j\rangle\langle j|.$$
+No diagonality restriction on the retained densities  $\sigma_j$  is necessary.6. The remaining gap: from the kernel to the actual trace normThis is where I would require one additional displayed theorem.The pointwise result establishes
+$$H\le\frac32K$$
+in the notation of the proposed spectral-window argument.But the physical conclusion
+$$\|\rho-Y\|_1^2\le6\Delta$$
+requires the exact chain of implications from the compressed kernel to the physical trace norm.In particular, the proof must specify:The precise spectral measure and its normalization.The quadratic form represented by  $H$ .The map taking that quadratic form into the physical trace norm.The role of purification and the direction of the relevant norm inequalities.The passage from faithful finite-dimensional approximants to nonfaithful limiting states.I would not accept an argument that simply replaces the kernel estimate by a trace-norm estimate without exhibiting these steps.There is also an important distinction concerning the fidelity assertion.The usual Fuchs–van de Graaf inequality alone does not yield
+$$F(\rho,Y)\ge1-\frac34\Delta$$
+from
+$$\|\rho-Y\|_1^2\le6\Delta.$$
+For example, for classical distributions
+$$p=(1,0),\qquad q=(1-\varepsilon,\varepsilon),$$
+the root fidelity is  $\sqrt{1-\varepsilon}$ , whereas the squared trace distance is  $\varepsilon^2$ . A quadratic lower bound on fidelity cannot be inferred from trace distance alone.The fidelity conclusion therefore needs its own purification or overlap argument, with the fidelity convention explicitly specified.This is a proof obligation, not a counterexample to your claimed physical theorem.7. A possible improvement: use the actual trace normThere is one promising direction beyond the pointwise constant.Instead of applying a generic purification inequality after obtaining the quadratic-form estimate, retain the actual block structure of the difference
+$$\rho-Y.$$
+For a Hermitian block matrix
+$$X=\begin{pmatrix}A&B\\B^*&D\end{pmatrix},$$
+one has
+$$\|X\|_1
+\le
+\|A\|_1+\|D\|_1+2\|B\|_1.$$
+More importantly, if the off-diagonal block has a factorization
+$$B=UV^*,$$
+then
+$$\|B\|_1
+\le\|U\|_2\|V\|_2.$$
+This is potentially stronger than converting everything into a single Hilbert–Schmidt quadratic form.For the two-pole setting, the useful refinement would be to preserve the two spectral contributions separately:
+$$\|X\|_1
+\le
+\sum_i\|X_{ii}\|_1
++
+2\sum_{i<j}\|X_{ij}\|_1,$$
+and use the actual Gram correlations before applying Cauchy–Schwarz.The goal would be to replace a uniform worst-case estimate by a weighted estimate involving the actual eigenvalues  $q_1,q_2$  and compressed support.I cannot responsibly claim a constant smaller than six from the information supplied. The pointwise sharpness calculation only rules out improving the  $3/2$  coefficient within this particular pointwise comparison.Final audit tableClaimVerdictNormalized Cauchy kernel formulaCorrectEntrywise square-root positive definitenessCorrectGeneral  $G\succeq\mathbf1\mathbf1^T/r$ CorrectTwo-node  $G\succeq(1+k)\mathbf1\mathbf1^T/2$ CorrectTwo-pole pointwise  $R\succeq2\mathbf1\mathbf1^T/3$ CorrectPointwise constant  $3/2$  is sharpCorrectSpectral-window consequence of the commuting reference conditionCorrect, subject to explicit compression identificationPhysical  $\|\rho-Y\|_1^2\le6\Delta$ Requires the full Schur/purification bridgeFidelity lower boundRequires a separate overlap proofNonfaithful-state regularizationPlausible, but continuity on the precise supported domain must be demonstratedMy conclusion: the new mathematical contribution is sound: the all-ratio two-pole estimate closes the pointwise kernel problem with the sharp coefficient  $3/2$ . It is a genuine improvement over the generic rank-two coefficient  $2$ .I would accept this as a pointwise kernel theorem, but would not yet certify the complete physical theorem or its fidelity corollary without the missing bridge.The most useful next step is to write the Schur-integration and purification argument as one explicit lemma, retaining the actual trace norm of the two compressed blocks rather than passing through an abstract norm envelope.
