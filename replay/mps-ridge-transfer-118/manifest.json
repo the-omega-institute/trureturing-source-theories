@@ -1,0 +1,162 @@
+{
+  "schema": "mps-ridge-transfer-118-packet-v1",
+  "theory_pin": "9a721fa6bf18f55b528bf1927644cd4c5650b30b",
+  "original_pin": "1105aa3e4ac98693e9ed570ce4c927d17914d563",
+  "audit_pin": "e0db3410cc04388b8cc6a4e60d441ad438227eac",
+  "sources": [
+    {
+      "path": "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md",
+      "snapshot": "sources/base.txt.gz",
+      "bytes": 386291,
+      "sha256": "b12ee8e95bb276fce600b453f83b969bd26cba49f227ff32440dc4d0eaea67d9",
+      "git_blob": "2e0f0df8a056cc830d4134b79f863ba555f81efd",
+      "pins": [
+        "1105aa3e4ac98693e9ed570ce4c927d17914d563",
+        "e0db3410cc04388b8cc6a4e60d441ad438227eac",
+        "9a721fa6bf18f55b528bf1927644cd4c5650b30b"
+      ],
+      "pins_byte_equal": true
+    },
+    {
+      "path": "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_I.md",
+      "snapshot": "sources/continuation-i.txt.gz",
+      "bytes": 335037,
+      "sha256": "76e3a6dbb3b46133c8eb25fc9a849a78c541cbe96c16915f0e7fb0af0602fd5d",
+      "git_blob": "03bd70b0ad0751e0889ae55597886db80927b41c",
+      "pins": [
+        "1105aa3e4ac98693e9ed570ce4c927d17914d563",
+        "e0db3410cc04388b8cc6a4e60d441ad438227eac",
+        "9a721fa6bf18f55b528bf1927644cd4c5650b30b"
+      ],
+      "pins_byte_equal": true
+    },
+    {
+      "path": "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_II.md",
+      "snapshot": "sources/continuation-ii.txt.gz",
+      "bytes": 298237,
+      "sha256": "d18b08e0d4596ad3118bed3323b1394d7376829f42a4bd3dda5397284dbd9228",
+      "git_blob": "04509d236e34e0cc17b8e054e3035aa586b91792",
+      "pins": [
+        "1105aa3e4ac98693e9ed570ce4c927d17914d563",
+        "e0db3410cc04388b8cc6a4e60d441ad438227eac",
+        "9a721fa6bf18f55b528bf1927644cd4c5650b30b"
+      ],
+      "pins_byte_equal": true
+    }
+  ],
+  "rendering_instructions": [
+    {
+      "path": "skills/theory-volume-template/SKILL.md",
+      "bytes": 11083,
+      "sha256": "bfe72fd7fcdc2b0d086bf91dedc7e3982f228169fda36de43d8addf0de081dbe"
+    },
+    {
+      "path": "skills/theory-volume-template/APPEND.md",
+      "bytes": 2810,
+      "sha256": "877b0871a06af1a5a5ab69c833ff3615454414685f13b746a4c6139331a06336"
+    },
+    {
+      "path": "skills/theory-volume-template/TEMPLATE.md",
+      "bytes": 3918,
+      "sha256": "e10b6c593bca364fe2720211fdea3db131a2119f5b322bc9e8d0d40ad92acb7a"
+    },
+    {
+      "path": "skills/codex-theory-ingest/SKILL.md",
+      "bytes": 1224,
+      "sha256": "67cbfe92b19a000764f41f6af54d0ee0011d4d62e80df65ec4940a3bab17d221"
+    },
+    {
+      "path": "scripts/theory_capacity.py",
+      "bytes": 1628,
+      "sha256": "7a39074f363b1b5cc72158d668a7206e3b0cf18ea026fb7cea80924a4b676442"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 566,
+      "sha256": "7cdca83b3675b8f2dde9e21f1bdbebd8f6bf072945e812b373de2672c62b4d0f"
+    }
+  ],
+  "files": {
+    "README.txt": {
+      "bytes": 3678,
+      "sha256": "3af939aa4a7a51008c87d9b2feafbc5a5d1d316ef22e0f0f5b0560d6d94adb58"
+    },
+    "author/brief.txt": {
+      "bytes": 1524,
+      "sha256": "0a6a2e437e03d96324dcf68812dadf179c18f26f5b778dcbeeb5674b9d8d6b1d"
+    },
+    "author/checks.py": {
+      "bytes": 12431,
+      "sha256": "08dc5f97e91fb83b0b5db7fa62049ee83fe59ab8fa3295c0aed63689266166c8"
+    },
+    "author/checks.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "author/checks.stdout.log": {
+      "bytes": 299,
+      "sha256": "436ad8fc2069875f3ac435e191581a64babe9377a4922672f2f285128e416e33"
+    },
+    "author/proof.txt": {
+      "bytes": 21832,
+      "sha256": "730c6dfd2c8b949dbe049fe8a7f2343e8518287a3bd0458805f902392e2a3c67"
+    },
+    "author/verification.json": {
+      "bytes": 10198,
+      "sha256": "da2ad8f8f3cc17ff41fa3f7ef208e2ffefa176aa9f53783c29917a5177447537"
+    },
+    "independent/audit.txt": {
+      "bytes": 14168,
+      "sha256": "4be0faadfe754276c703657b2af648a8aacced225a5a6c351f826c2707c6c5d3"
+    },
+    "independent/brief.txt": {
+      "bytes": 1083,
+      "sha256": "4ad52e71c93e490b25ec4c409b2c56e3ea07f189c7034fff06eaca8f2d582de8"
+    },
+    "independent/independent-recheck.json": {
+      "bytes": 3470,
+      "sha256": "ec9d582954b1a376e438c704f06fd4cfc9b3ce7debb8f84a5c3d40c2a61a137c"
+    },
+    "independent/independent-recheck.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "independent/independent_recheck.py": {
+      "bytes": 8618,
+      "sha256": "8c3d51efb437b1779a10559b7e9dfda35ba91afd0e0811aaec2fbceacee0fcf1"
+    },
+    "independent/minimal-replay.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "independent/minimal-replay.stdout.log": {
+      "bytes": 10002,
+      "sha256": "23da16be6b34e445e3369817c4f64d0acf5034e4fd4f4a5bcec63924dbcaa45e"
+    },
+    "independent/verification.json": {
+      "bytes": 2783,
+      "sha256": "2d797024ebc60a1ac9a02c33f45958b9f7f2dde4cdbe37f033f926aa6c3f0b86"
+    },
+    "requirements.txt": {
+      "bytes": 47,
+      "sha256": "93664d892c17f7db611db1f57f389fee09d16c0e6ee00937f8c63064406ca450"
+    },
+    "run.py": {
+      "bytes": 7201,
+      "sha256": "8c7c8c2d4462dfcd9d1133439994d13d2d89a443eee3aacddd27a65253a4456a"
+    },
+    "sources/base.txt.gz": {
+      "bytes": 136553,
+      "sha256": "de7cf3ce0c89fb33685f0a9a23dc6cee32ef581d5fdbdb7142dd5f0cfccb0cc4"
+    },
+    "sources/continuation-i.txt.gz": {
+      "bytes": 111164,
+      "sha256": "049d10e1922cb6d5ab4c1783543a6c3c5bc70236626b6b221693933cd7f419e5"
+    },
+    "sources/continuation-ii.txt.gz": {
+      "bytes": 106249,
+      "sha256": "6878acd493cdc9dbc34b638359d67e026db418102b7fccd3894986d346316df5"
+    }
+  },
+  "adaptation": "Source-data and machine-specific input path reads only; exact checker bytes and all mathematical operations preserved. Author main output writer is bypassed."
+}

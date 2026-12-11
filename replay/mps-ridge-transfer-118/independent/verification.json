@@ -1,0 +1,78 @@
+{
+  "status": "passed",
+  "theory_pin": "e0db3410cc04388b8cc6a4e60d441ad438227eac",
+  "original_pin": "1105aa3e4ac98693e9ed570ce4c927d17914d563",
+  "source_pins_byte_identical": true,
+  "source": [
+    {
+      "path": "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md",
+      "bytes": 386291,
+      "sha256": "b12ee8e95bb276fce600b453f83b969bd26cba49f227ff32440dc4d0eaea67d9",
+      "pins_equal": true
+    },
+    {
+      "path": "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_I.md",
+      "bytes": 335037,
+      "sha256": "76e3a6dbb3b46133c8eb25fc9a849a78c541cbe96c16915f0e7fb0af0602fd5d",
+      "pins_equal": true
+    },
+    {
+      "path": "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_II.md",
+      "bytes": 298237,
+      "sha256": "d18b08e0d4596ad3118bed3323b1394d7376829f42a4bd3dda5397284dbd9228",
+      "pins_equal": true
+    }
+  ],
+  "target_sha256": {
+    "proof.txt": "730c6dfd2c8b949dbe049fe8a7f2343e8518287a3bd0458805f902392e2a3c67",
+    "checks.py": "08dc5f97e91fb83b0b5db7fa62049ee83fe59ab8fa3295c0aed63689266166c8",
+    "verification.json": "da2ad8f8f3cc17ff41fa3f7ef208e2ffefa176aa9f53783c29917a5177447537"
+  },
+  "author_replay": {
+    "method": "Unchanged source_checks, rate_checks, deletion_checks, physical_checks callbacks; main output writer bypassed to preserve target bytes.",
+    "all_mathematical_fields_equal": {
+      "source": true,
+      "rates": true,
+      "deletion": true,
+      "physical": true
+    },
+    "elapsed_seconds": 125.591805166,
+    "stderr_bytes": 0,
+    "physical_fixtures": 3,
+    "noncommuting_deletion_controls": 9
+  },
+  "independent_recheck": {
+    "status": "passed",
+    "elapsed_seconds": 143.124829375,
+    "physical_supply": [
+      3,
+      7
+    ],
+    "global_even_cells": 38,
+    "blockwise_even_cells": 0,
+    "gauge_signs": 8,
+    "character_difference": "[+/- 2.98e-78]",
+    "physical_deletion_controls": 3,
+    "noncommuting_projection_controls": 3,
+    "stderr_bytes": 0
+  },
+  "limits": "Scientific audit and diagnostic finite arithmetic, not a kernel proof, original-low-band existence proof, asymptotic auxiliary rate, or all-supply E verdict.",
+  "artifacts": {
+    "audit.txt": {
+      "bytes": 14168,
+      "sha256": "4be0faadfe754276c703657b2af648a8aacced225a5a6c351f826c2707c6c5d3"
+    },
+    "independent_recheck.py": {
+      "bytes": 8618,
+      "sha256": "8c3d51efb437b1779a10559b7e9dfda35ba91afd0e0811aaec2fbceacee0fcf1"
+    },
+    "independent-recheck.json": {
+      "bytes": 3470,
+      "sha256": "ec9d582954b1a376e438c704f06fd4cfc9b3ce7debb8f84a5c3d40c2a61a137c"
+    },
+    "minimal-replay.stdout.log": {
+      "bytes": 10002,
+      "sha256": "23da16be6b34e445e3369817c4f64d0acf5034e4fd4f4a5bcec63924dbcaa45e"
+    }
+  }
+}

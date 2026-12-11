@@ -1,0 +1,467 @@
+Original MPS: a uniform source-bearing Wiener reduction to finite 3x3 transfer matrices
+
+Status and exact scope
+======================
+This proves a relative upper/lower reduction, not the missing rate-E bound
+and not a physical counterexample. It applies to h=1, even T, every legal
+supply S=(ell_1,...,ell_B) with positive integer lengths and B=o(T), and
+EVERY closed endpoint tuple z=((v_b,v_b))_b. There is one common physical
+frame throughout the supply under each hypothesis and the two hypothesis
+frames have independent probability Haar measures. Block lengths may grow
+unequally and need not have positive limiting proportions. The actual
+subsector is the ONE globally even aggregate directed-count mask, as in
+original §§115--117. No parity is imposed separately on a true block.
+
+The original four extreme deletions, original central cutoffs, original
+spectral ridge p=exp(-ET), and true low bands (p,T^(-3/2)) are retained on
+the original side of every comparison. Here E=E_pair(1). Null orientation
+masses are 1/2, and the duplicate alternative circle has merged mass one.
+The result is uniform in every p<=t<=1 and in all these closed endpoint
+tuples on each specified B=o(T) sequence. It does not cover ordered open
+endpoints, other masks, other contrasts, or arbitrary priors at the energy
+level. No such extension is implied.
+
+Source pin: Theory 1105aa3e4ac98693e9ed570ce4c927d17914d563.
+All three read source volumes are byte-identical to the pinned blobs.
+Their SHA-256 values are recorded in verification.json. Antecedents are
+§§90,92--94,100,109,111,115--117 and the supplied abstract square-root
+ridge obstruction. That abstract obstruction is not used as an MPS
+counterexample. The new points here are the ridge-uniform positive-deletion
+lemma, the Wiener parity comparison at its exact ridge rescaling, and the
+resulting TWO-SIDED low/low reduction to an explicit finite transfer score.
+
+1. Actual model and the auxiliary score
+======================================
+Vertices are 0,1,2 and (i,j) means the column transition j -> i. Use EXACTLY
+
+ q_{delta,sigma,ij}(theta)
+ = (74+3*1_{i=j})/225
+   + sigma(1-delta) sin(2pi(i-j)/3)/225
+   + (1+delta) cos(theta+2pi(i+j)/3)/225,
+
+with delta=0 or 1, sigma=+/-1 for the null, and one merged alternative.
+For labels a,b in {0+,0-,1}, define the positive real transfer
+
+ H_ab(theta,phi)_ij = sqrt(q_a,ij(theta) q_b,ij(phi)),
+ U_ab,z(theta,phi)
+   = 3^(-B) product_b [H_ab(theta,phi)^(ell_b)]_(v_b,v_b).       (1)
+
+This is legal path summation with exactly one stationary factor 1/3 per
+true block. No seam preparation or block normalization occurs in (1).
+Let X_+, X_- and Y be the full, UNMASKED angular synthesis maps on the
+closed tuple. Word reversal R in each true block satisfies X_-=R X_+ and
+RY=Y, with R=R*=R^(-1). Put Z_U=(X_++X_-)/2. Thus its actual Gram and
+complete source kernels on probability Haar L^2 of the doubled angle are
+
+ A_U=(U_++,z+U_+-,z)/2,    C_U=U_11,z,    D_U=U_+1,z.         (2)
+
+This is the source-bearing even orientation component of the ORIGINAL
+two-circle null, with its original half masses; the other orientation
+component has zero TOTAL source. It is not an added orientation prior.
+All Fourier matrices below use negative first and positive second index,
+retain complex entries, and use the original probability-Haar convention.
+
+Define enlarged AUXILIARY Fourier cutoffs
+
+ m_0=ceil(T/12000),             m_1=ceil(T/6000).               (3)
+
+Compress (2) to |k|<=m_0 and |l|<=m_1, and call the resulting finite
+matrices A_F,C_F,D_F. They are ordinary Gram matrices of unmasked physical
+Fourier columns. They need no polynomial parity memory and have at most
+(2m_0+1)+(2m_1+1) labels per endpoint tuple. They are an auxiliary score,
+not a change in the original central deletion or experiment. In particular
+the original four deleted polynomial extremes are NOT reinserted on the
+original side. Set
+
+ J_T(t) = (1/64) sum_closed_z (64t) Tr[
+   (A_F+64t I)^(-1) D_F (C_F+64t I)^(-1) D_F* ].              (4)
+
+Every entry in (4) is the actual double Fourier coefficient of a product
+of powers of the LITERAL 3x3 transfers (1). No individual class eigenvector
+or low-band inverse is used in the definition of J_T.
+
+On the ORIGINAL side, use exactly Definition 94.1 with the sole global
+mask epsilon=0, four distinct extreme deletions, and
+
+ n_0=ceil(T/18000),             n_1=ceil(T/9000).
+
+Write the corresponding reduced null and alternative central syntheses
+as Z,Y; A=Z*Z, C=Y*Y, D=Z*Y. Let
+
+ P_0=1_(p,1](A), P_1=1_(p,1](C),
+ L_0=1_(p,u)(A), L_1=1_(p,u)(C),       u=T^(-3/2).
+
+Use precisely the seven-edge cut tuples and witness-plane patterns of
+§§98--100, put N=sum_b floor(ell_b/7), tau=1/100, and let P_B retain fewer
+than tau N informative windows, P_G=I-P_B. These are the original physical
+projections, not a positive law on filtered angular kernels. Set
+
+ D_G=Z*P_G Y,   D_B=Z*P_B Y,
+ G_T(t)=sum_closed_z W_t(L_0 D_G L_1),
+ W_t(S)=t sum_ab |S_ab|^2/[(lambda_a+t)(mu_b+t)].                (5)
+
+G_T is a direct sum of actual sectors; the sum is a norm square, so its
+square root obeys the Hilbert-space triangle inequality across sectors.
+The eigenbases in (5) are the two TRUE original central class eigenbases.
+Neither a Rayleigh quotient nor an eigenbasis of an unrelated compression
+is substituted for them. The spectral projections in (5) include the
+original above-ridge cut.
+
+2. Native weighted bound and explicit two-sided reduction
+========================================================
+First, there is a direct stronger WEIGHTED good-source estimate. Let
+Phi_E,G(t) be the full globally even, reversal-reduced Wiener energy with
+the ACTUAL physical P_G insertion, before the original positive central
+column deletion. Let Phi_c,G(t) be the corresponding central quantity
+W_t(D_G), before the two original spectral cuts. For every T>=10, every
+legal true supply, and EVERY t>0 (even below p),
+
+ 0<=Phi_E,G(t)-Phi_c,G(t)<=tau_c(T).                         (N)
+
+This is a nontrivial native bound uniform in the full clock and ridge:
+the error is O(poly(T) exp(-Gamma T)) with Gamma>E, with no inverse-ridge
+loss and no dimension factor. It controls precisely the original physical
+good-pattern cross source, includes its signed complex phases, and does
+not assume P_G commutes with reversal or either class state. Its proof is
+(13)--(14) with K=P_G. Thus the ACTUAL good-source weighted energy is
+stable at rate strictly faster than E under the original central deletion.
+This is distinct from a bound on the unweighted deletion source, which
+would generally lose a factor 1/t at an exponentially small ridge.
+
+For the full two-sided low/low reduction define the following budgets.
+Put R_0=79/72 and
+
+ kappa=(125/128)^(1/4),       alpha=-log(kappa),
+ Delta_T=R_0^B kappa^(T-3B),
+ Gamma=917/17910000,
+ eta=571/5970000,
+ tau_c(T)=4*144^9(1+79^2 T^2)75^(-T)
+                    +4(200/199)^9 exp(-Gamma T),
+ eps_par(T,t)=p[ (R_0^B Delta_T/32+Delta_T^2)/t
+                          +R_0^(2B) Delta_T/(2048 t^2) ],
+ eps_T(t)=tau_c(T)+eps_par(T,t)+(1/16)exp(-eta T).              (6)
+
+Define
+
+ d_c(T)=3^B (T/3000+6),
+ H_T=p[d_c(T)+R_0^(2B) T^(3/2)],
+ c_x=13814/13819,
+ p_x=3098986675611904/77883695068359375,
+ D_tau=D_Bern(1/100 || p_x),
+ b_T(t)=c_x^(-B) sqrt(p/t) exp(-N D_tau).                      (7)
+
+For T>=10 with p<u, the following finite inequalities hold SIMULTANEOUSLY for
+every p<=t<=1:
+
+ [ sqrt((J_T(t)-eps_T(t)-H_T)_+) - b_T(t) ]_+^2
+       <= G_T(t)
+       <= [sqrt(J_T(t)+eps_T(t))+b_T(t)]^2.                   (8)
+
+The same bounds hold for each individual closed tuple, using the same
+(global, conservative) error budgets. One can sum any chosen subset of
+closed tuples instead of all of them and retain these budgets.
+
+For every specified even-T legal sequence with B=o(T),
+
+ sup_(p<=t<=1) eps_T(t)=o(p),
+ sup_(p<=t<=1) b_T(t)^2=o(p),
+ H_T=exp(-ET+o(T)).                                           (9)
+
+Consequently the following ORIGINAL low/low assertion is equivalent to
+the concrete auxiliary-transfer assertion, with one remainder uniform in
+t and closed endpoint tuples on the specified sequence:
+
+ sup_(p<=t<=1) G_T(t) <= exp(-ET+o(T))
+  iff
+ sup_(p<=t<=1) J_T(t) <= exp(-ET+o(T)).                       (10)
+
+Since the number of closed tuples is 3^B=exp(o(T)), sum and maximum
+versions of (10) are equivalent. Moreover, if along any subsequence the
+actual computed auxiliary transfer score satisfies
+
+ J_T(t_T)=exp(-a T+o(T)),  a<E,  p<=t_T<=1,
+
+then the ORIGINAL physical good low/low source satisfies the SAME rate
+G_T(t_T)=exp(-aT+o(T)). Thus (8) transports a genuine source-bearing
+obstruction as well as a rate-E upper bound. No such subsequence is proved
+in this note. Unlike a spectral-rank or Rayleigh argument, (8) is a lower
+bound on the actual source energy after BOTH true low spectral cuts.
+
+3. Ridge-uniform deletion lemma
+==============================
+For positive finite-rank physical operators Q_0,Q_1 and a physical
+contraction K, define
+
+ B_t(Q_0,Q_1;K)=t Tr[f_t(Q_0) K f_t(Q_1) K*],
+ f_t(x)=x/(x+t),       t>0.                                  (11)
+
+For any synthesis pair Z,Y with Q_0=ZZ*, Q_1=YY*, the exact push-through
+identity Z(A+t)^(-1)Z*=f_t(Q_0), and its right-class counterpart, imply
+
+ B_t(Q_0,Q_1;K)
+  = t ||(A+t)^(-1/2) Z*K Y (C+t)^(-1/2)||_F^2.               (12)
+
+No class operators commute here. Trace cyclicity and the separate
+push-through identities suffice.
+
+If 0<=Q'_i<=Q_i, then, for EVERY t>0,
+
+ 0<= B_t(Q_0,Q_1;K)-B_t(Q'_0,Q'_1;K)
+      <= Tr(Q_0-Q'_0)+Tr(Q_1-Q'_1).                          (13)
+
+PROOF. The function f_t is operator monotone because
+f_t(Q)=I-t(Q+tI)^(-1), so its difference on a positive increment is
+positive. It is also a positive contraction. For Q(s)=Q'+sD, D>=0,
+
+ d/ds Tr f_t(Q(s)) = t Tr[(Q(s)+t)^(-1) D (Q(s)+t)^(-1)]
+                   <= Tr(D)/t.
+
+Thus Tr[f_t(Q)-f_t(Q')]<=Tr(Q-Q')/t. In the first argument, pair the
+positive difference with K f_t(Q_1) K*<=I and multiply by t; this costs
+at most Tr(Q_0-Q'_0). The other argument is identical. Change the two
+arguments sequentially to prove (13). Everything is supported in a
+finite-dimensional common physical span, so the inverse identities and
+differentiation are ordinary matrix statements. This also proves (13)
+for the finite-rank operators on angular synthesis spaces via (12).
+
+The constant in (13) is independent of t, dimension, smallest eigenvalue,
+and K. In particular it applies to the actual P_G despite the SIGNED
+filtered angular kernel in §117. Positive physical state deletion is not
+positive conditional angular law. This lemma is stronger, for this
+Wiener functional, than using a global 1/t inverse bound for the deletion.
+
+4. Original central deletion costs o(p), uniformly in the ridge
+==============================================================
+The full globally even features are the literal polynomials
+
+ 3^(-B/2) sqrt(N_z(n)) product_e q_delta,sigma,e(theta)^(n_e/2),
+                 n == 0 (mod 2).
+
+On this mask the stripped factor is exactly one. Their full physical
+coefficient states S_delta have positive central substates Q_delta made
+by EXACTLY the original deleted extremes and central labels. Sections
+92--93, equation (109.2), give
+
+ sum_delta,sectors Tr(S_delta-Q_delta) <= tau_c(T).            (14)
+
+Restriction to closed endpoints and compression by the physical projector
+(I+R)/2 onto the reversal-even null subspace can only decrease this
+positive trace budget. Apply that projector to both full and central
+null states; their difference remains positive. The latter compression agrees
+with Z=(X+RX)/2, so it retains the original null half masses. The physical state of this
+reduced synthesis is P_+ S_null,+ P_+, with P_+=(I+R)/2; this identity
+holds for full and central syntheses even though P_+ need not commute
+with the one-orientation state. Apply (13)
+with K=I to the full even and original central states. If Phi_E(t) is the
+full globally even source-bearing Wiener energy, and Phi_c(t) is the
+UNPROJECTED original central one, then
+
+ 0<=Phi_E(t)-Phi_c(t)<=tau_c(T),       for every t>0.           (15)
+
+Applying the SAME (13) to K=P_G also proves (N) directly. This uses
+positive trace deletion of class states, not a claim that the good source
+or its angular kernel is positive.
+
+This has no 1/t or dimension factor and makes no spectral-gap assumption
+at either p or u. Gamma>E by the exact source bracket, so tau_c=o(p).
+
+5. Single global parity comparison for the actual Wiener functional
+==================================================================
+Keep the SAME angular synthesis spaces for full unmasked and full even
+features, extending by zero when needed. The character formula is
+
+ H_z,0(M,N)=3^(-B)/512 sum_s product_b
+                                  [(s o H(M,N))^(ell_b)]_v_b,v_b.
+
+There is ONE sign matrix s across all true blocks. Exactly eight signs
+are gauges s_ij=gamma eta_i eta_j. For even total T and closed endpoints
+the gauge contributions are all positive and total H_z(M,N)/64.
+Proposition 90.2 controls the other 504 contributions by
+
+ |H_z,0-H_z/64|
+   <= 3^(-B) R_0^B kappa^(T-3B) rho(H)^T.                   (16)
+
+Squaring (16), summing closed endpoint tuples, and integrating probability
+Haar angles gives the conservative direct-sum bounds
+
+ ||A_E-A_U/64||_op <= Delta_T,
+ ||C_E-C_U/64||_op <= Delta_T,
+ ||D_E-D_U/64||_F  <= Delta_T sqrt(p),
+ ||D_U||_F <= R_0^B sqrt(p).                                (17)
+
+One may first apply the (90.21) bounds to the original two-circle null
+and then its constant unitary orientation change. Compression to the
+source-bearing component cannot increase any norm in (17). This is why
+the averaging in (2) and the original half masses are exact. This does
+not presume that P_G commutes with reversal.
+
+For completeness the Wiener perturbation calculation is explicit. Let
+(a,c,d)=(A_U,C_U,D_U)/64, F=D_E-d, and R_A=(A+tI)^(-1).
+The positive inverse product on Frobenius matrices has norm <=t^(-2).
+Changing the source costs at most
+
+ (2||d||_F||F||_F+||F||_F^2)/t
+ <= p(R_0^B Delta_T/32+Delta_T^2)/t.                         (18)
+
+The inverse-product resolvent identity, changing the two class inverses
+one at a time, has norm at most 2Delta_T/t^3. Multiplying by t||d||_F^2
+costs at most p R_0^(2B) Delta_T/(2048t^2). No inverse of a compressed
+subblock has been substituted. Hence
+
+ |Phi_E(t) -(1/64)Phi_U(64t)| <= eps_par(T,t).                 (19)
+
+The 64t is mandatory: exactly
+W_t(A_U/64,C_U/64,D_U/64)=Phi_U(64t)/64.
+For t>=p, (18)--(19) imply
+
+ eps_par(T,t) <= R_0^B Delta_T/32+Delta_T^2
+                       + R_0^(2B) Delta_T/(2048p).           (20)
+
+Since alpha>=3/512>2E and log Delta_T=-alpha T+O(B), (20) is o(p)
+UNIFORMLY on the whole original ridge interval for B=o(T). No complex
+continuation of the parity character error has been used; (16) is a
+real-torus estimate, followed by Hilbert norm and resolvent estimates.
+
+6. Finite auxiliary truncation, using common complex-angle physical norms
+=======================================================================
+This step is a genuine physical amplitude estimate BEFORE inverses.
+For delta=0,1 set Y_delta=4/[5(1+delta)] and b_delta=(1+delta)/225.
+For complex doubled angle theta+iY put
+
+ m_delta=8/25-b_delta(cosh Y_delta-1),
+ L_delta=1+3 b_delta^2 sinh^2(Y_delta)/(4m_delta).
+
+The real parts of each physical q column sum to one, each is at least
+m_delta>0, and the three imaginary sine squares sum to 3/2. Thus
+|x+iy|<=x+y^2/(2m_delta) gives sum_i |q_ij|<=L_delta.
+The principal square roots are holomorphic and periodic in this strip.
+In each true block the SAME complex angle is used on every transition;
+ordinary nonnegative modulus-transfer path summation gives
+
+ sum_z ||v_delta,z(theta+iY_delta)||^2 <= L_delta^T.           (21)
+
+There is still one stationary factor per true block. Null orientation
+averaging cannot increase this bound. Shifted Parseval gives the full
+unmasked physical Fourier-tail trace through the integer cutoff in (3):
+
+ Tr tail_delta <=2 L_delta^T exp[-2(m_delta_index+1)Y_delta].
+
+Here m_delta_index denotes the integer cutoff (3), not the entry lower
+bound m_delta above. To avoid numerical assumptions, use
+sinh Y<=(9/8)Y and cosh Y-1<=(9/16)Y^2 on [0,4/5]. Then
+
+ m_delta>=199/625,
+ b_delta sinh Y_delta <=1/250,
+ log L_delta<=3/79600,
+ 2(m_delta_index+1)Y_delta >=T/7500.
+
+Consequently each class tail is <=2exp(-eta T), with
+
+ eta=1/7500-3/79600=571/5970000>E.                           (22)
+
+All endpoint sums are already included in (21); no factor 9^B or 3^B
+is charged. Apply (13) with K=I to the full unmasked physical states
+and these Fourier substates at ridge q=64t. This proves
+
+ 0<=(1/64)Phi_U(64t)-J_T(t)<=(1/16)exp(-eta T)                (23)
+
+for EVERY t>0. Combining (15), (19), and (23) proves the uniform estimate
+
+ |Phi_c(t)-J_T(t)|<=eps_T(t).                               (24)
+
+This compares the actual physical geometric transfer and its complex
+modulus control before any inverses; it does not assert a signed Loewner
+comparison between geometric and arithmetic angular kernels.
+
+7. Recovering the ACTUAL two-sided low source
+============================================
+In the true class eigenbases, d_ab=sqrt(lambda_a mu_b)<u_a,v_b>, where
+the supported physical eigenvectors within each class are orthonormal.
+For t>=p a row with lambda_a<=p contributes at most p to W_t(D):
+its summands are lambda_a [t/(lambda_a+t)] [mu_b/(mu_b+t)]
+|<u_a,v_b>|^2, and Bessel bounds their sum by lambda_a<=p.
+The same argument applies to a column with mu_b<=p. Therefore removing those rows and columns costs
+at most p times the total central label dimensions. The original reduced
+closed/even central spaces obey
+
+ sum_closed_z (dim A+dim C)
+ <=3^B[(T/9000+3)+(T/4500+3)]=d_c(T).                        (25)
+
+Among the remaining above-p pairs, if lambda>=u OR mu>=u, then
+
+ t/[(lambda+t)(mu+t)]<=1/u.
+
+The true full even real-angle cross kernel is nonnegative and at most
+the unsigned one; its squared Haar integral is bounded by the literal
+Perron estimate R_0^(2B)p. Positive central deletion cannot increase that
+unweighted cross trace. Thus ||D||_F^2<=R_0^(2B)p. This proof uses actual
+path positivity BEFORE Fourier/spectral filtering; it never takes an
+entrywise modulus of a projected source. It follows that, if
+L_T(t)=sum_closed_z W_t(L_0 D L_1), then
+
+ 0<=Phi_c(t)-L_T(t)<=H_T.                                   (26)
+
+For the PHYSICAL bad-pattern source, §100.6, (100.18), and contraction
+to the present orientation/mask/central component give
+
+ sum_closed_z ||D_B||_F^2
+ <=c_x^(-2B) p exp[-2ND_tau].                               (27)
+
+Unlike the finite one-block notation in §117, N here is the ACTUAL sum
+of floor(ell_b/7) over true blocks. No window straddles a true preparation.
+No local parity reset occurs. The weighted Hilbert norm triangle
+inequality, then the true spectral cuts and the elementary inverse bound,
+give
+
+ |sqrt(L_T(t))-sqrt(G_T(t))| <=b_T(t).                       (28)
+
+Equations (24), (26), (28) prove exactly (8), including its lower bound.
+The upper bound on bad squared source in (27) is used only after the
+legitimate physical source estimate, not inferred from a sign for D_G.
+
+8. Rates and original quantifiers
+=================================
+All error statements are uniform in t before taking limits. Exact gaps
+from the pinned source and elementary rational estimates are
+
+ Gamma-158/3110321 =22384357/55705849110000 >0,
+ eta-158/3110321 =832733291/18568616370000 >0,
+ 3/512-2*(158/3110321)=9169171/1592484352 >0,
+ 2D_tau/7 >= (p_x-1/100)^2/[7p_x(1-p_x)]
+          >0.00331819 >158/3110321>=E.                      (29)
+
+Also N=T/7+O(B), uniformly over the legal lengths. Equations (20),(22),
+(29) prove eps=o(p), b^2=o(p) on every specified B=o(T) sequence. Equation
+(25) and the factor R_0^(2B) prove H_T=p exp(o(T)). These estimates do not
+require a fixed B or positive limiting ell_b/T. They establish (9).
+Use (8) in each direction to prove (10). If J has rate a<E along an
+actual subsequence, then eps+H=o(J), b=o(sqrt(J)); both sides of (8) are
+J(1+o(1)). This proves the stated source-bearing lower-rate transfer.
+
+9. What is and is not established
+=================================
+Established: the native all-t weighted good-source bound (N), and an
+explicit, ridge-uniform TWO-SIDED native reduction of the
+original good low/low question on all closed/even sparse growing-block
+supplies to finite matrices computed solely from 3x3 path powers. Parity
+and original central deletion contribute o(exp(-ET)) uniformly over the
+entire relevant ridge interval; there is no low-cutoff spectral-gap
+hypothesis. A failure with exponent below E in those literal finite scores
+would be a physical source-bearing failure after the actual low cuts.
+
+Not established: the upper rate of J_T, a failing unbounded sequence, an
+all-endpoint/all-mask theorem, other contrast, unrestricted minimax
+exponent, or the original W5/(61.5) conclusion. The eigenvalue-pair
+source distribution inside the auxiliary Grams remains the mathematical
+obstacle. No positive conditional angular law, abstract-to-MPS inference,
+Pro concurrence, independent review, Lean/kernel proof, or official
+acceptance is claimed.
+
+Verification is in checks.py and verification.json. The exact source
+bytes and rational rate gaps are checked, alongside noncommuting exact
+matrix tests of (13), actual legal-count global-even Gram controls and
+512-character/3x3 transfer reconstructions. Diagnostic small-T ridges
+are labelled as such; they are not nonempty original low-band certificates.
+All authored work is in the assigned persistent continuation directory;
+the required result envelope/sentinel are published separately at the
+runner-designated attempt path. No repository bytes were modified.
