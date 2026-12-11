@@ -1,0 +1,67 @@
+### 494.1. Original functional and the new input interval
+
+All traces are ordinary, all logarithms natural. Fix a finite real $s>1$, and put $q=\max(s,s/(s-1))\ge2$, $q'=q/(q-1)$ and $g=ss'/2=qq'/2$. Choose finite actual fields satisfying
+
+$$
+0<b\le\log4,\qquad r=e^{b/q},\quad\delta=r-1,\qquad
+R=e^{B/q}\ge\frac{256q}{\delta},\qquad M=r^q=e^b,\quad N=R^q=e^B.
+\tag{494.1}
+$$
+
+In the ordered physical basis $(|11\rangle,|01\rangle,|10\rangle,|00\rangle)$ use exactly the signed jumps, factor-two generator and fixed reference of (493.2):
+
+$$
+\begin{gathered}
+J_w=E_{10}+E_{32},\qquad J_c=-E_{20}+E_{31},\qquad
+K_J(X)=\tfrac12\{J^*J,X\}-J^*XJ,\\
+L=\frac{2K_{J_w}+2M K_{J_w^*}}{1+M}
+ +\frac{2K_{J_c}+2N K_{J_c^*}}{1+N},\qquad
+T_D=(M+1)(1+1/N),\quad D=\operatorname{diag}(M,1,M/N,1/N)/T_D.
+\end{gathered}
+\tag{494.2}
+$$
+
+Indices are target first. For every real input parameter and every complex eigenframe set
+
+$$
+\begin{gathered}
+r-\frac{\delta^2}{256q}\le k\le r,\qquad P=k^q,\qquad
+x=(k,1,k/R,1/R),\quad m_i=x_i^q,\quad T=(P+1)(1+1/N),\\
+U\in U(4),\qquad \rho=U\operatorname{diag}(m_i)U^*/T,\qquad
+W_{ij}=|(U^*J_wU)_{ij}|^2,\quad C_{ij}=|(U^*J_cU)_{ij}|^2,\\
+H(k)=\frac{P}{P+1}\log(P/M)+\log\frac{M+1}{P+1}.
+\end{gathered}
+\tag{494.3}
+$$
+
+The last expression is binary relative entropy, strictly positive for $k<r$ and zero exactly at $k=r$. For any actual exponent $p>1$, retain the original functional (493.4), including both entropy subtractions:
+
+$$
+\begin{aligned}
+G_p&=D^{1/(2p)},\quad Y=G_pXG_p,\quad S=\operatorname{Tr}Y^p,\\
+\Delta_{\mathrm{hom},p}(X)
+&=\frac{pp'}4\operatorname{Tr}(Y^{p-1}G_pL(X)G_p)
+-\alpha_p(B)\{\operatorname{Tr}(Y^p\log Y^p)-S\log S-\operatorname{Tr}(Y^p\log D)\},\\
+\alpha_p(B)&=\frac{pp'\sinh(B/(2p))\sinh(B/(2p'))}{B\sinh(B/2)}.
+\end{aligned}
+\tag{494.4}
+$$
+
+Define $\Delta_p(\rho)$ at $X=G_p^{-1}\rho^{1/p}G_p^{-1}$, so $S=1$. For general positive invertible $X$, $\Delta_{\mathrm{hom},p}(X)=S\Delta_p(Y^p/S)$.
+
+Define exact centered costs at exponent $q$ by
+
+$$
+\begin{gathered}
+\gamma_u=(1+u^q)^{-1},\quad
+E_u(a,d)=\frac{(ua-d)((ua)^{q-1}-d^{q-1})}{1+u^q},\quad
+\phi_q(u)=\frac{(u-1)(u^{q-1}-1)}{u^q-1},\\
+f_c=\phi_q(R),\quad f_w=f_c\frac{\log r}{\log R},\quad a_B=\alpha_q(B)/g=f_c/B,\\
+G^w_{ij}=E_r(x_i,x_j)-f_wm_i,\qquad
+G^c_{ij}=E_R(x_i,x_j)-f_cm_i,\\
+y_i^a=G^a_{ii}/2,\quad R^a_{ij}=G^a_{ij}-y_i^a-y_j^a,\qquad
+h=-R^c_{21},\quad\nu=R^c_{30}.
+\end{gathered}
+\tag{494.5}
+$$
+

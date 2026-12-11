@@ -1,0 +1,80 @@
+{
+  "theory_input_pin": "013239407c694e15684b9d12a7ef6c59b9e9e998",
+  "source_id": "wu-cubic-signed-cold-spectral-transfer-continuation-x",
+  "source_path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md",
+  "section": "494",
+  "theorem": "494.1",
+  "theorem_atom": "52a7d05e23263f6a811c88d90f4b5e93828d1aab4d5c97e56c753e0e77122cb3",
+  "classification": "repo-derived",
+  "author_stage": "supplied wu/proof.txt and exact fixtures, preserved unchanged",
+  "publication_stage": "independent continuum/source audit, byte-identical replay, 20 additional symbolic checks; no new Pro/sshx or additional agent",
+  "source_preservation": {
+    "prefix_bytes": 143601,
+    "prefix_sha256": "608062ee3e0e1399decd2e565cd71e48062e22839cf3e03841644592c240bd91",
+    "total_bytes": 161761,
+    "total_sha256": "ce1dd87d518a30fb52a0382943a9c7f1ff011108bc1a7bc47172ee57e78c6a5d",
+    "lines": 2453,
+    "existing_atom_metadata_and_context_files": "byte-identical; optional native old-context refresh versions excluded"
+  },
+  "ingest": {
+    "command": "make ingest SOURCE=wu-cubic-signed-cold-spectral-transfer-continuation-x",
+    "exit_code": 0,
+    "residual_open_added": 4,
+    "skipped_existing": 41,
+    "coarse_fallbacks": 0
+  },
+  "independent_official_reads": [
+    {
+      "label": "abs",
+      "url": "https://arxiv.org/abs/2610.33686",
+      "status": 200,
+      "bytes": 38313,
+      "sha256": "64db260ace7dd8d66b8fbb3e0b68b1ed495ac4066a3b82a135a6163884381cc1",
+      "independently_read": "2026-12-11"
+    },
+    {
+      "label": "v1",
+      "url": "https://arxiv.org/html/2610.33686v1",
+      "status": 200,
+      "bytes": 1000582,
+      "sha256": "c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892",
+      "independently_read": "2026-12-11"
+    }
+  ],
+  "environment": {
+    "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+    "sympy": "1.14.0"
+  },
+  "files": {
+    "independent-audit.txt": {
+      "bytes": 6804,
+      "sha256": "7735b54665bb070ecbd62ad71ddbd66c530dabb085530080579dbdfe31c8c66e"
+    },
+    "independent-check-output.json": {
+      "bytes": 908,
+      "sha256": "51041b24abdc4bd568abda911eb5ac6bc2a8fabc4780a38844eea6a7e1f0488c"
+    },
+    "independent_check.py": {
+      "bytes": 3583,
+      "sha256": "f5d17903e2276ea7f14e9cf570aab3d1cb898c9e2ba391c45c47045ef9b8f9ee"
+    },
+    "primary-source-check.json": {
+      "bytes": 1884,
+      "sha256": "44153611f6ee7f240220c550160d96f0d5b02cda00d8da5333705caa9e303050"
+    },
+    "proof.txt": {
+      "bytes": 19520,
+      "sha256": "4fad523a6909553ba5058df2774db3640f887acdf66796d225f368837a02a533"
+    },
+    "replay-output.json": {
+      "bytes": 4557,
+      "sha256": "d57138df0361c1d7df8630d46962e80d3b143f2afaf09a04e7a9c4b0b9934078"
+    },
+    "replay.py": {
+      "bytes": 9486,
+      "sha256": "4f23dd75331dce3fda1cba8f7668ec0e42ab605b04b7784d11ec4b2573a43212"
+    }
+  },
+  "formalization": "pending; existing the-omega-institute/trureturing-requests#1256",
+  "scope": "exact original signed Wu (3.54) on the stated nonreference spectral layer; no unrestricted norm/time theorem or formal verification"
+}

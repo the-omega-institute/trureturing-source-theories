@@ -2189,3 +2189,265 @@ python3 -B replay/wu-noncompact-field-493/independent_check.py
 The [manifest](../../../../replay/wu-noncompact-field-493/provenance.json) records exact bytes, commands and source pins. Arbitrary input spectra outside inherited local tubes, the old fixed-field endpoint sectors, other mode counts and signs, and unrestricted Conjecture 3.14 remain outstanding. An isospectral subset need not be semigroup invariant; no global norm/time theorem follows from this result alone. No original physical counterexample, Lean/kernel verification, frozen status or completion of the formalization request is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 494. An explicit nonreference input-spectral layer on the noncompact field sector
+
+This append extends §493 beyond the physical reference spectrum, with the physical fields, reference and generator fixed while the input odds vary. The author's [complete proof](../../../../replay/wu-input-spectral-494/proof.txt), [exact replay](../../../../replay/wu-input-spectral-494/replay.py), [original output](../../../../replay/wu-input-spectral-494/replay-output.json) and [primary-source check](../../../../replay/wu-input-spectral-494/primary-source-check.json) are preserved byte for byte. Their immutable Theory input is `013239407c694e15684b9d12a7ef6c59b9e9e998`. Historical statements about read-only work and absent worktrees in that proof describe its authorship stage; this append is its subsequent independent audit and publication. Earlier manuscript and ledger bytes are unchanged.
+
+### 494.1. Original functional and the new input interval
+
+All traces are ordinary, all logarithms natural. Fix a finite real $s>1$, and put $q=\max(s,s/(s-1))\ge2$, $q'=q/(q-1)$ and $g=ss'/2=qq'/2$. Choose finite actual fields satisfying
+
+$$
+0<b\le\log4,\qquad r=e^{b/q},\quad\delta=r-1,\qquad
+R=e^{B/q}\ge\frac{256q}{\delta},\qquad M=r^q=e^b,\quad N=R^q=e^B.
+\tag{494.1}
+$$
+
+In the ordered physical basis $(|11\rangle,|01\rangle,|10\rangle,|00\rangle)$ use exactly the signed jumps, factor-two generator and fixed reference of (493.2):
+
+$$
+\begin{gathered}
+J_w=E_{10}+E_{32},\qquad J_c=-E_{20}+E_{31},\qquad
+K_J(X)=\tfrac12\{J^*J,X\}-J^*XJ,\\
+L=\frac{2K_{J_w}+2M K_{J_w^*}}{1+M}
+ +\frac{2K_{J_c}+2N K_{J_c^*}}{1+N},\qquad
+T_D=(M+1)(1+1/N),\quad D=\operatorname{diag}(M,1,M/N,1/N)/T_D.
+\end{gathered}
+\tag{494.2}
+$$
+
+Indices are target first. For every real input parameter and every complex eigenframe set
+
+$$
+\begin{gathered}
+r-\frac{\delta^2}{256q}\le k\le r,\qquad P=k^q,\qquad
+x=(k,1,k/R,1/R),\quad m_i=x_i^q,\quad T=(P+1)(1+1/N),\\
+U\in U(4),\qquad \rho=U\operatorname{diag}(m_i)U^*/T,\qquad
+W_{ij}=|(U^*J_wU)_{ij}|^2,\quad C_{ij}=|(U^*J_cU)_{ij}|^2,\\
+H(k)=\frac{P}{P+1}\log(P/M)+\log\frac{M+1}{P+1}.
+\end{gathered}
+\tag{494.3}
+$$
+
+The last expression is binary relative entropy, strictly positive for $k<r$ and zero exactly at $k=r$. For any actual exponent $p>1$, retain the original functional (493.4), including both entropy subtractions:
+
+$$
+\begin{aligned}
+G_p&=D^{1/(2p)},\quad Y=G_pXG_p,\quad S=\operatorname{Tr}Y^p,\\
+\Delta_{\mathrm{hom},p}(X)
+&=\frac{pp'}4\operatorname{Tr}(Y^{p-1}G_pL(X)G_p)
+-\alpha_p(B)\{\operatorname{Tr}(Y^p\log Y^p)-S\log S-\operatorname{Tr}(Y^p\log D)\},\\
+\alpha_p(B)&=\frac{pp'\sinh(B/(2p))\sinh(B/(2p'))}{B\sinh(B/2)}.
+\end{aligned}
+\tag{494.4}
+$$
+
+Define $\Delta_p(\rho)$ at $X=G_p^{-1}\rho^{1/p}G_p^{-1}$, so $S=1$. For general positive invertible $X$, $\Delta_{\mathrm{hom},p}(X)=S\Delta_p(Y^p/S)$.
+
+Define exact centered costs at exponent $q$ by
+
+$$
+\begin{gathered}
+\gamma_u=(1+u^q)^{-1},\quad
+E_u(a,d)=\frac{(ua-d)((ua)^{q-1}-d^{q-1})}{1+u^q},\quad
+\phi_q(u)=\frac{(u-1)(u^{q-1}-1)}{u^q-1},\\
+f_c=\phi_q(R),\quad f_w=f_c\frac{\log r}{\log R},\quad a_B=\alpha_q(B)/g=f_c/B,\\
+G^w_{ij}=E_r(x_i,x_j)-f_wm_i,\qquad
+G^c_{ij}=E_R(x_i,x_j)-f_cm_i,\\
+y_i^a=G^a_{ii}/2,\quad R^a_{ij}=G^a_{ij}-y_i^a-y_j^a,\qquad
+h=-R^c_{21},\quad\nu=R^c_{30}.
+\end{gathered}
+\tag{494.5}
+$$
+
+**Theorem 494.1 (all-complex nonreference spectral layer, strict scalar payment and sharp original coefficient).** For every finite $s>1$, every actual field pair (494.1), every real $k$ in (494.3), and every $U\in U(4)$, the literal original signed Wu deficit satisfies
+
+$$
+\frac{T\Delta_s(\rho)}g
+\ge\frac{T H(k)}{3q}
++\frac{\delta^2}{32}\left[(1-W_{10})+\frac{1-W_{32}}N\right]
++(\nu-kh)C_{30}+R^c_{02}C_{02}\ge0.
+\tag{494.6}
+$$
+
+Here $h$, $\nu-kh$ and $R^c_{02}$ are strictly positive. The deficit is strictly positive whenever $k<r$; equality occurs exactly when $k=r$ and $\rho=D$. In observable coordinates it is exactly $X=cI$, $c>0$. The coefficient $\alpha_s(B)$ in (494.4) is sharp even on this enlarged family. The same assertion holds for Wu's actual signed-Wick degree generator under all-real (15.2), with unchanged norms, coefficient and physical time.
+
+**Proof.** First take exponent $q\ge2$. The modular identity $G_qJG_q^{-1}=u^{-1/2}J$ for the actual mode field gives the conjugated mode operator on $Y_0=T^{1/q}\rho^{1/q}$:
+
+$$
+\frac{\{J^*J,Y_0\}+u^q\{JJ^*,Y_0\}
+-2uJ^*Y_0J-2u^{q-1}JY_0J^*}{1+u^q}.
+$$
+
+Contracting with $Y_0^{q-1}/2$ gives the directed energy cell $E_u(a,d)$ of (494.5), including the original $qq'/4$ factor. The intrinsic spectral logarithm is independent of $U$, whereas
+
+$$
+\log D=(b-\log T_D)I-bJ_wJ_w^*-BJ_cJ_c^*.
+$$
+
+At $U=I$, the input is the product of $\operatorname{diag}(P,1)/(P+1)$ with the unchanged cold density, so its relative entropy is $H(k)$. With $q_i^a=\sum_j V^a_{ij}$, $V^w=W,V^c=C$, and reference empty occupations $q^{w,0}=(0,1,0,1)$, $q^{c,0}=(0,0,1,1)$, the exact entropy is therefore
+
+$$
+D(\rho\|D)=H(k)+\frac bT\sum_i m_i(q_i^w-q_i^{w,0})
++\frac BT\sum_i m_i(q_i^c-q_i^{c,0}).
+\tag{494.7}
+$$
+
+This keeps the changing mass $T$ and its logarithm. It never replaces $D$ by the input diagonal. Consequently the full affine expression is
+
+$$
+\Phi:=T\Delta_q(\rho)/g
+=K+\sum_{ij}(G^w_{ij}W_{ij}+G^c_{ij}C_{ij}),\qquad
+K=f_w(1+1/N)+f_c(P+1)/N-T a_BH(k).
+\tag{494.8}
+$$
+
+The signed CAR imply $\sum_j(V^a_{ij}+V^a_{ji})=1$, counting loops twice, so centering adds exactly $\sum_{a,i}y_i^a$ to the constant and makes each centered diagonal zero.
+
+For fixed physical $u,f$, a centered cell at $(a,d)$ equals $d^qF(a/d)$, where
+
+$$
+\begin{gathered}
+F(z)=A_0z^q-\gamma_u u^{q-1}z^{q-1}-\gamma_u uz+B_0,\\
+A_0=\{\gamma_u(u^q-1+u^{q-1}+u)-f\}/2,\quad
+B_0=\{\gamma_u(1-u^q+u^{q-1}+u)+f\}/2.
+\end{gathered}
+\tag{494.9}
+$$
+
+At $f=\phi_q(u)$, writing $Q=u^{q-1}$ gives $A_0=\gamma_u uQ(u+Q-2)/(uQ-1)>0$, $B_0=\gamma_u(2uQ-u-Q)/(uQ-1)>0$, and roots $1,1/u$. Whenever $A_0>0$, the derivative of $F'(z)/z^{q-2}$ is $qA_0+(q-2)\gamma_u uz^{1-q}>0$ with negative and positive limiting signs. Thus $F$ has one strict minimum, and at the thermal coefficient its sign is that of $(z-1)(uz-1)$.
+
+The field hypotheses give $1<r\le2$, $0<\delta\le1$, $M\le4$, $R\ge512>r^2$ and $\log R>6$. Hence $0<f_c<1$, $0<f_w<\delta/6$ and $\phi_q(r)\ge\delta/(r+1)\ge\delta/3$. The last inequality follows by monotonicity in $Q=r^{q-1}\ge r$ of $\delta(Q-1)/(rQ-1)$, whose derivative is $\delta^2/(rQ-1)^2$.
+
+For warm coefficients $f=f_w<\phi_q(r)$, one has $A_0>0$ and $B_0\ge1/10$: indeed $1-M+M/r+r\ge r+4/r-3\ge1$ and $2(1+M)\le10$. Also $B_0<2$. With $\tau=r/R\le1/256$, the bounds $\gamma_rr^{q-1}<1$, $\gamma_rr\le1$ imply $F_w(\tau)\ge1/10-2\tau\ge59/640>0$.
+
+Put $A(k)=-R^w_{10}$. At the reference endpoint,
+
+$$
+A(r)=\tfrac12(M-1)(\phi_q(r)-f_w)>\delta^2/6.
+$$
+
+The physical $A_0,B_0$ stay fixed as the input changes. Explicitly $A(k)=\gamma_rr^{q-1}k+\gamma_rr k^{q-1}-A_0-B_0k^q$, so on $[1,r]$, $|A'(k)|\le1+4(q-1)+8q<12q$. The interval (494.3) therefore gives
+
+$$
+A(k)>23\delta^2/192,\qquad k>1,\qquad F_w(1/k)=-A(k)/k^q<0.
+\tag{494.10}
+$$
+
+The unique-minimum argument, $F_w(1)=0$ and $F_w(\tau)>0$ now show that only warm entries $10,32$ are negative, with $R^w_{32}=-A(k)/N$. Every other off-diagonal warm entry is strictly positive: its ratio is either above $1$ or at most $\tau$. The thermal cold sign rule gives exactly negative entries $10,21,32$, off-diagonal zeros $20,31$, and strict positivity elsewhere.
+
+Let $p=-R^c_{10}$, $\gamma=(1+N)^{-1}$ and $\ell=A_0^c/N>0$. The thermal zero at $1/R$ gives $B_0^c=2\gamma-\ell$, whence
+
+$$
+\begin{aligned}
+h&=\gamma(k+k^{q-1}-2)-\ell(k^q-1),\\
+\nu&=\ell+(2\gamma-\ell)k^q-\gamma(k+k^{q-1}),\\
+\nu-kh&=(k-1)\{\gamma(k^{q-1}-k)+\ell(k^q-1)\}>0.
+\end{aligned}
+\tag{494.11}
+$$
+
+This is strict also at $q=2$. Matching uses the input ratio $k$, while the coefficients retain physical $R$. The thermal formulas give $A_0^c\le4/R$, $\gamma R^{q-1}\le1/R$, $\gamma R\le R^{1-q}$. On $[1/k,1]$, $|F_c'|\le5q/R$; on $[1/R,k/R]$, using $k^{q-1},k^{q-2}\le4$ and $R\ge16$, $|F_c'|\le[16q/R+4(q-1)+1]/R^{q-1}\le5q/R^{q-1}$. The two thermal zeros yield
+
+$$
+\begin{gathered}
+0<p\le5qk^{q-1}(k-1)/R\le20q\delta/R\le5\delta^2/64,\\
+0<h\le5q(k-1)/N,\quad R^c_{32}=-p/N,\quad
+\kappa=9k/(k-1),\quad \kappa h\le45kq/N\le90q/R^2\le45\delta^2/65536,\\
+A(k)-p>\delta^2/24,\quad
+d_4:=A(k)-p-\kappa h>\delta^2/32,\quad
+d_5:=(A(k)-p)/N>\delta^2/(32N).
+\end{gathered}
+\tag{494.12}
+$$
+
+These estimates have no upper cutoff on $q$ or $B$.
+
+Lemma 492.1 applies to every complex common frame for these exact signed jumps, including singular polar factors. For completeness, if $w=W_{10}>0$ and $a=\|P_H\psi_0\|^2$, the ideal orthonormal pair $\theta_0=P_H\psi_0/\sqrt a$, $\theta_1=J_w\theta_0$ has diagonal overlap moduli $\sqrt a,\sqrt{w/a}$. The overlap singular values satisfy $s_1+s_2\ge2w^{1/4}$. Complementary two-planes have the same overlap singular values, from the equal spectra of $I-BB^*$ and $I-B^*B$ for the square offblock of a unitary. Polar alignment on both planes, extended unitarily in singular cases, gives total squared frame error at most $8(1-w^{1/4})$.
+
+The signed cold compression between the two ideal product planes is a scalar times $\operatorname{diag}(-1,1)$. Independent complex basis rotations make it a scalar times a two-by-two unitary, whose opposite off-diagonal moduli agree. Contraction and Cauchy–Schwarz bound the squared actual modulus difference by $32(1-w^{1/4})$, and separately by $1$. For $w\le8/9$ the latter suffices; otherwise $(1-w^{1/4})/(1-w)\le3/11$ and $96/11<9$. At $w=1$ the error is zero; at $w=0$ contraction suffices. Weighted Young with parameter $k-1>0$ gives
+
+$$
+|\sqrt{C_{21}}-\sqrt{C_{30}}|^2\le9(1-W_{10}),\qquad
+C_{21}\le k C_{30}+\kappa(1-W_{10}).
+\tag{494.13}
+$$
+
+For $|z|^2+|v|^2=1$, the signed CAR give $A^*A+AA^*=I$ for $A=zJ_w+vJ_c$. Thus $\|A\|\le1$ and maximization of a scalar matrix element gives $W_{ij}+C_{ij}\le1$, including loops. All balances, capacities and polar rows hold in the same physical frame.
+
+It remains to pay the new scalar entropy. At $U=I$, cold energy vanishes and
+
+$$
+\Phi_0/T=E_r(1,k)/(1+P)-a_B H(k).
+\tag{494.14}
+$$
+
+For $\eta=r-k>0$, the mean-value inequality for $t^{q-1}$ and direct differentiation of the true binary entropy give
+
+$$
+\begin{gathered}
+\frac{E_r(1,k)}{1+P}\ge\frac{(q-1)k^{q-2}\eta^2}{(1+M)(1+P)},\\
+H'(t)=\frac{q^2t^{q-1}\log(t/r)}{(1+t^q)^2},\qquad
+0<H(k)\le\frac{q^2r^{q-1}\eta^2}{2k(1+P)^2}.
+\end{gathered}
+\tag{494.15}
+$$
+
+For the entropy bound integrate from $k$ to $r$ and use $\log(r/t)\le(r-t)/k$. Since $q\eta/r\le1/256$, real Bernoulli gives $(k/r)^{q-1}\ge255/256$, $P/M\ge255/256$ and $(1+P)/(1+M)\ge P/M$. The ratio of the two bounds in (494.15) is at least
+
+$$
+\frac{2(q-1)}{q^2}(k/r)^{q-1}\frac{1+P}{1+M}
+\ge\frac1q(255/256)^2>\frac1{2q}.
+$$
+
+As $a_B=f_c/(q\log R)<1/(6q)$, (494.14) proves $\Phi_0\ge T H(k)/(3q)$, strictly for $k<r$. At $k=r$ both sides vanish.
+
+Define $S^w,S^c$ from the centered costs by zeroing $S^w_{10},S^w_{32},S^c_{10},S^c_{21},S^c_{32}$, setting $S^c_{30}=\nu-kh$, and retaining all other entries. Every entry is nonnegative and $S^c_{02}=R^c_{02}>0$. The complete exact dual is
+
+$$
+\begin{aligned}
+\Phi={}&\Phi_0+\sum_{ij}(S^w_{ij}W_{ij}+S^c_{ij}C_{ij})\\
+&+p(1-W_{10}-C_{10})+(p/N)(1-W_{32}-C_{32})\\
+&+h\{\kappa(1-W_{10})-C_{21}+kC_{30}\}
++d_4(1-W_{10})+d_5(1-W_{32}).
+\end{aligned}
+\tag{494.16}
+$$
+
+The variable coefficients follow from their definitions. For the constant evaluate (494.8) at $U=I$, where $W_{10}=W_{32}=C_{20}=C_{31}=1$, all other entries vanish and the two forward cold costs are zero. Thus $K+\sum_{a,i}y_i^a=\Phi_0+A(k)(1+1/N)=\Phi_0+p+p/N+\kappa h+d_4+d_5$. In particular no scalar entropy or mass constant is omitted. Keeping the displayed reserves proves (494.6) at $q$.
+
+Zero deficit forces $H(k)=0$, $W_{10}=W_{32}=1$ and $C_{02}=0$. The first gives $k=r$. Equality in the warm contractions yields, up to phases, $\psi_0=|1\rangle\otimes\varphi$, $\psi_1=|0\rangle\otimes\varphi$, $\psi_2=|1\rangle\otimes\xi$, $\psi_3=|0\rangle\otimes\xi$, with $\varphi\perp\xi$. Writing $\varphi=\alpha|1\rangle+\beta|0\rangle$, the literal signed cold jump gives $C_{02}=|\beta|^4$. Hence $\rho=D$. Conversely $D$ gives zero, and $Y^s/S=D$ is equivalent to $X=S^{1/s}I$.
+
+For conjugate exponents keep the same $D,\rho,L$ and actual fields. At arbitrary input masses the mixed directed energy terms are $H_a^{1-1/p}m_i^{1-1/p}m_j^{1/p}$ and $H_a^{1/p}m_i^{1/p}m_j^{1-1/p}$, where $H_a$ is the actual mode odds. They exchange under $p\leftrightarrow p'$. The other terms, $g_p$, $\alpha_p(B)$ and the relative entropy are unchanged, so $\Delta_p(\rho)=\Delta_{p'}(\rho)$. This proves the assertion at the actual $s$, followed by homogeneous transport to $X$.
+
+Finally, at $k=r$, keep the warm Gibbs basis and rotate the cold basis by $\theta$. With $z=\sin^2\theta$ and $Q=R^{q-1}$, direct two-by-two calculation gives
+
+$$
+D(\rho_\theta\|D)=\frac{B(N-1)}{N+1}z,\qquad
+\Delta_s(\rho_\theta)=g\frac{(R-1)(Q-1)(R+Q)}{(N+1)^2}z^2.
+\tag{494.17}
+$$
+
+Its positive quartic coefficient proves that energy/entropy tends to $\alpha_s(B)$ as nonzero $z\downarrow0$, so any larger coefficient fails within this same family. In the present reference order $C_{\rm Wick}=\operatorname{diag}(-1,1,1,1)$ commutes with $D$. The identification all-real (15.2) transports $L$ to Wu's signed-Wick degree generator, preserving (494.4), the original sandwiched norms and all complex frames. The replay checks all sixteen signed-Wick words at symbolic actual $M,N$. $\square$
+
+### 494.2. Scope, precedence, independent evidence and remaining questions
+
+For example $q=s=3$ (also actual $s=3/2$), $r=3/2$, $R=(3/2)^{20}$ and $k=4607/3072$ give a nonreference four-distinct-positive-level spectrum. The actual fields stay $b=3\log(3/2)$, $B=60\log(3/2)$ as $k$ varies. For each finite $s>1$ and fixed $b\in(0,\log4]$, the theorem covers the entire finite ray $B\ge q\log[256q/(e^{b/q}-1)]$. It does not assert that one fixed finite pair of fields meets this sufficient bound for every $s$.
+
+The pin-scoped audit compared X.487–493, IX.479–481, VIII.459.6 and all-real §§15–16. X.487 is a loop sector at fixed cubic reference spectrum; X.488 is its fixed full orbit; X.489 is a fixed-field $10^{-15}$ root thickening. X.490 gives a compact moving cubic rectangle and existential spectral tube; X.491–492 give compact exponent bands and inherited compact tubes at fixed actual fields $(3\log2,12\log2)$. X.493 covers the present noncompact fields only at $k=r$. The present explicit interval, entropy identity (494.7), scalar payment (494.15) and full scalar-remainder dual (494.16) are additional input-spectral scope uniform as $B$ grows without bound. All-real Theorem 15.1 has an upper cap and is local in the observable. IX.479–481 allow independent roots but constrain their frames to the two-corner geometry and their cubic field/root boxes. Older fixed compact faithful-density cold-limit statements do not cover low masses tending to zero with $B$. No exhaustive literature-priority or disjointness claim is made; classification is `repo-derived`.
+
+Wu supplies the original signed model, rates, norm, entropy, hyperbolic coefficient and Conjecture 3.14, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1), especially (2.1), (2.4), (3.53)–(3.55). Fresh independent official abstract and v1 HTML reads match the supplied primary-source hashes exactly; only v1, submitted 24 October 2026, is listed. The Pro direct answer preserved in §490 supplies the capacity/polar/five-row architecture, its local author the moving-field certificate, §491 real-power centering and normalization, §492 the sharper complex polar row, §493 noncompact estimates and adaptive matching, and VIII.459.6/all-real (15.2) conjugacy and signed-Wick transport. Cold-quartic sharpness is inherited. The supplied author contributes the explicit nonreference interval, derivative reserves, strict scalar entropy payment and full new dual. The publication owner independently audited those arguments and the original source, reproduced all 179 author checks byte for byte, and added [20 independent symbolic checks](../../../../replay/wu-input-spectral-494/independent_check.py), including the sharp coefficient identity, entropy derivative, scalar ratio and arbitrary-mass conjugacy. No new Pro/sshx or additional-agent review occurred. The [audit](../../../../replay/wu-input-spectral-494/independent-audit.txt) records the reasoning and source scope.
+
+With Python 3, SymPy and assertions enabled, run from the repository root:
+
+```sh
+python3 -B replay/wu-input-spectral-494/replay.py
+python3 -B replay/wu-input-spectral-494/independent_check.py
+```
+
+The author replay has 21 fixtures, 12 off-reference, 36 literal exponent/frame cases, rigorous rational log enclosures and symbolic signed-Wick action on all sixteen basis words. These finite identities support the written continuum proof and do not substitute for it. The [manifest](../../../../replay/wu-input-spectral-494/provenance.json) records exact bytes, independent primary-source reads and attribution.
+
+Wu's original norm is $\|X\|_{p,D}=(\operatorname{Tr}|D^{1/(2p)}XD^{1/(2p)}|^p)^{1/p}$ and the original conjectured time condition is $e^{-2t}\le B_p(B)/B_v(B)$, $1<p\le v<\infty$, with $B_p(B)=\sinh((1-1/p)B/2)/\sinh(B/(2p))$. There is no norm, rate or time rescaling. This result proves a sector of sufficient inequality (3.54). Its spectral family is not asserted semigroup invariant, and it does not establish unrestricted Conjecture 3.14 or its global norm/time equivalence. Input spectra outside the stated interval, the equal-maximum transition, other modes/signs and old fixed-field endpoint sectors remain outside this result. No Lean/kernel proof, frozen status, official acceptance or completion of the existing formalization request [#1256](https://github.com/the-omega-institute/trureturing-requests/issues/1256) is claimed.
+
+## 追加锚（本行以下为增补区）

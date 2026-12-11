@@ -1,0 +1,117 @@
+Independent publication audit, 11 December 2026
+
+Verdict: mathematically sound on the supplied quantified sector. No genuine
+mathematical flaw or weakening of the supplied theorem was found. This is
+an analytic audit with exact computer replay, not a Lean/kernel receipt.
+
+The complete supplied proof, replay, original replay output and primary-source
+check are preserved exactly. Its statements about read-only Theory work and
+absence of a worktree describe its authoring stage. The present audit then
+created one source-specific sparse linked Theory tree and published an append.
+No additional agent or new Pro/sshx review was used or attributed.
+
+Original source and physical normalization
+
+Fresh independent reads of the official abstract and v1 HTML matched the
+author's byte counts and SHA-256 hashes exactly. Only v1, submitted 24 October
+2026 14:09:15 UTC, is listed. I directly checked Wu (2.1), (2.2), (2.4),
+(3.20)--(3.27), Conjecture 3.14, Remark 3.15 and (3.53)--(3.55), including
+the ordinary trace, mass subtraction, pp'/4 factor, hyperbolic coefficient,
+factor-two diagonal rate and unchanged exp(-2t) time curve.
+
+The all-real (15.2) identifies the bare signed-CAR generator with Wu's actual
+signed-Wick degree generator by a diagonal unitary commuting with D. The
+author replay verifies the degree action on all sixteen words at symbolic
+actual physical odds. Thus a bare jump is not silently substituted for Wu's
+original Wick generator. This transport preserves both the deficit and norms.
+
+Fixed-pin overlap and quantifiers
+
+All four Theory source hashes in the supplied primary-source check match
+013239407c694e15684b9d12a7ef6c59b9e9e998. I checked X.487--493, IX.479--481,
+VIII.459.6 and all-real 15--16. The former compact tubes and local observable
+theorem do not supply the explicit input odds interval uniformly on the
+unbounded cold-field ray. IX's independent roots come with a two-corner
+frame constraint. X.493 supplies only the physical reference spectrum.
+This is a repository-derived extension, without exhaustive priority claims.
+
+The theorem quantifies: each finite s>1; q=max(s,s'); each finite pair
+0<b<=log4, R=exp(B/q)>=256q/(exp(b/q)-1); every real input k in the exact
+closed interval; every complex U(4) eigenframe. Physical b,B,D,L stay fixed
+as k varies. The lower bound on B depends on q. One finite field pair is
+not claimed to satisfy this certificate for all s simultaneously. The
+reference/input spectra are distinct for k<r and four positive distinct
+levels remain. No upper cutoff on B or q is introduced. The equal-maximum
+transition and unrestricted input spectra are not established.
+
+Continuum proof audit
+
+1. The modular conjugation and directed energy cell retain pp'/4 and both
+   signed jumps. At U=I the true matrix relative entropy is binary H(k),
+   not zero; at an arbitrary frame only log-D occupations change. This
+   proves (8)/(494.7), including changing T and log T. The affine K keeps
+   the exact term -T a_B H(k).
+
+2. For q>=2, F'(z)/z^(q-2) is strictly increasing with the stated limiting
+   signs, including q=2. Thermal roots at 1 and 1/u give all cold signs.
+   The warm B0 floor, small-ratio sign and F(1/k)<0 give exactly the two
+   warm negative entries. Physical A0,B0 stay fixed when differentiating
+   A(k); the estimate |A'|<12q gives the 23/192 reserve. The two cold
+   derivative intervals give p<=5 delta^2/64 and kappa h<=45 delta^2/65536.
+   Hence both retained delta^2/32 transition floors follow strictly.
+   The identity nu-kh=(k-1)[gamma(k^(q-1)-k)+ell(k^q-1)] is strictly
+   positive, even when q=2; it uses input k rather than physical r.
+
+3. The polar proof is over complex planes, with unitary extensions of
+   singular polar factors. Complementary overlaps have equal singular
+   spectra. Signed cold compression becomes a scalar times a 2x2 unitary,
+   with equal opposite off-diagonal moduli. For w>8/9 the denominator
+   1+w^(1/4)+w^(1/2)+w^(3/4)>1+3(8/9)=11/3, so 96/11<9. The w=0,1
+   cases are accounted for. The same signed CAR prove capacities and
+   balances, including loops, on the same common frame.
+
+4. H'(t)=q^2 t^(q-1) log(t/r)/(1+t^q)^2 and integration give the stated
+   entropy upper bound. Dividing the energy lower bound by it gives
+   [2(q-1)/q^2](k/r)^(q-1)(1+P)/(1+M), at least (255/256)^2/q>1/(2q).
+   Since a_B<1/(6q), Phi0>T H(k)/(3q) whenever k<r. Both are zero at
+   k=r. This verifies the strict nonreference payment, rather than
+   inferring it from finite fixtures or substituting a reference entropy.
+
+5. Expanding every term of (23)/(494.16) reproduces the centered variable
+   coefficients. Its constant is checked at the input diagonal, with
+   Phi0 retained. Every slack is a genuine common-frame constraint.
+   No scalar or entropy remainder is dropped.
+
+6. Equality forces H(k)=0, W10=W32=1 and C02=0. The warm contractions
+   give the product frame; C02=|beta|^4 forces its physical cold basis.
+   Hence rho=D and the original observable is precisely X=cI, c>0.
+   Conjugate transfer exchanges the two mixed energy terms at fixed
+   masses and fixed actual odds. g, alpha and entropy are unchanged.
+
+7. Independently calculating the cold product rotation gives exactly
+   (24)/(494.17): entropy is linear in z=sin^2 theta and the deficit
+   is g(R-1)(R^(q-1)-1)(R+R^(q-1)) z^2/(N+1)^2. The coefficient is
+   positive. Thus the original alpha_s(B) is sharp on the same family,
+   since it includes k=r. This is the inherited sharpness mechanism.
+
+Replay and publication checks
+
+An independent process executed the supplied replay with assertions enabled:
+179 exact checks; 21 fixtures, 12 off-reference; 36 literal exponent/frame
+cases; and all sixteen symbolic signed-Wick words. The JSON is byte-identical
+to the supplied replay-output.json. A second independent program imports no
+author code and checks 20 symbolic/rational identities, including the scalar
+ratio, genuine entropy derivative, cold sharpness and arbitrary-mass conjugacy.
+Neither program is used as a substitute for the continuum proof above.
+
+The manuscript is a strict byte-prefix extension of its pinned 143601-byte
+input, remains below 5000 lines, and preserves numbering/attribution. Native
+source-specific ingest succeeded with coarse_fallbacks=0. Its optional new
+context versions for existing atoms were excluded from this publication so
+all existing context, atom, ledger and source metadata bytes remain exact;
+new entries retain the native writer's contexts and residual-open status.
+
+The spectral family is not asserted semigroup invariant. A sector of (3.54)
+does not prove the unrestricted original norm/time conjecture. Formalization
+follow-up belongs to the actual existing requests issue #1256 and is pending;
+there is no claim of Lean verification, freezing or official acceptance.
