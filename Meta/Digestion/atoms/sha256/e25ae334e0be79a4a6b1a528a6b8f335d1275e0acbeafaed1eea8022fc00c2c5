@@ -1,0 +1,16 @@
+**Theorem 118.2 (Native all-scale weighted good-source stability).** Let $\Phi_{E,G}(t)$ be the full globally even, reversal-reduced Wiener energy with the ACTUAL physical insertion $P_G$, before the original positive central column deletion; let $\Phi_{c,G}(t)=\sum_zW_t(D_G)$ be its central version before either spectral cut. For every even $T\ge10$, every legal true supply with closed endpoints and EVERY $t>0$, even below $p$,
+
+$$
+ 0\le\Phi_{E,G}(t)-\Phi_{c,G}(t)\le\tau_c(T).
+ \tag{118.10}
+$$
+
+*Proof.* The full global-even features are exactly $3^{-B/2}\sqrt{N_z(n)}\prod_eq_{\delta,\sigma,e}(\theta)^{n_e/2}$, $n\equiv0\pmod2$. Their full physical coefficient states $S_\delta$ and the ORIGINAL central substates $Q_\delta$ satisfy $S_\delta-Q_\delta\ge0$ and the total trace budget (109.2), equal to (118.9). Restrict to closed endpoints and compress the null states by $P_+=(I+R)/2$. Positivity and the trace budget are preserved. The compressed states are $P_+S_{0,+}P_+$ and $P_+Q_{0,+}P_+$, the actual full and central states of $(X_++RX_+)/2$. This identity needs no commutation with $S_{0,+}$. Apply Lemma 118.1 with $K=P_G$. It proves (118.10) directly, including signed complex source phases. With $K=I$ it also gives, for the full even total-source energy $\Phi_E$,
+
+$$
+ 0\le\Phi_E(t)-\Phi_c(t)\le\tau_c(T)\qquad(t>0).
+ \tag{118.11}
+$$
+
+Since $\Gamma>E$, this is $o(p)$ without inverse-ridge or dimension loss. Positive deletion of PHYSICAL states is used; no positive conditional law for a filtered angular kernel is asserted. Thus §117's sign obstruction is respected. $\square$
+

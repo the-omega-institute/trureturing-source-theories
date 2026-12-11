@@ -1,0 +1,237 @@
+Independent scientific audit: MPS physical ridge continuation
+Verdict: APPROVE, confined to the stated closed-endpoint / global-even / h=1 transfer result.
+The original all-supply E verdict, original W5/(61.5), and any attained physical slower asymptotic rate remain OPEN.
+
+Audited target
+--------------
+/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/mps-physical-ridge-continuation/proof.txt
+SHA-256: 730c6dfd2c8b949dbe049fe8a7f2343e8518287a3bd0458805f902392e2a3c67
+Author checks.py SHA-256: 08dc5f97e91fb83b0b5db7fa62049ee83fe59ab8fa3295c0aed63689266166c8
+
+Source identity
+---------------
+I read the relevant source statements directly by git show at immutable Theory
+pin e0db3410cc04388b8cc6a4e60d441ad438227eac, not from mutable working-tree
+content. All three MPS volumes are byte-identical to the target's cited original
+pin 1105aa3e4ac98693e9ed570ce4c927d17914d563:
+base: 386291 bytes, b12ee8e95bb276fce600b453f83b969bd26cba49f227ff32440dc4d0eaea67d9
+Continuation I: 335037 bytes, 76e3a6dbb3b46133c8eb25fc9a849a78c541cbe96c16915f0e7fb0af0602fd5d
+Continuation II: 298237 bytes, d18b08e0d4596ad3118bed3323b1394d7376829f42a4bd3dda5397284dbd9228
+Primary checks: §§90,92-94,100.6,109.1,111.1,115.1-2,116.2-3,117.
+
+1. Original data, orientation and legal supplies: PASS
+-----------------------------------------------------
+The literal chart in proof (1) is Definition 94.1's chart with r=1/75:
+C_ij=(74+3*1_(i=j))/225, B_ij=sin(2*pi*(i-j)/3)/225,
+A_ij=exp(2*pi*i*(i+j)/3)/450. I independently reconstructed C,B,A
+from the original real frame u_j-i v_j=sqrt(2/3)*omega^j.
+The convention is j -> i. U_ab,z=3^(-B) product_b[H_ab^ell_b]_(v_b,v_b)
+is exactly the unnormalized legal-path overlap. It has one, and only one,
+stationary factor 1/3 per TRUE block, and one common frame over the supply
+under each hypothesis. The hypothesis angular priors are independent
+probability Haar measures. Endpoint sectors are not normalized.
+
+For closed endpoints, blockwise word reversal R preserves the physical space,
+legal multiplicities and the single global even mask, sends X_+ to X_-, and
+fixes Y at h=1. The original W_0=[X_+,X_-]/sqrt(2) under the constant unitary
+orientation change becomes [Z,Z_odd], with Z=(X_++X_-)/2. Consequently
+A=(H+B_rev)/2 and D=F, exactly with the original two half masses. The duplicate
+alternative circle has mass one. The odd TOTAL cross source is zero. It is
+not asserted that the odd good-pattern source is zero or that P_G commutes
+with R. The target studies the explicitly stated even orientation component.
+The good/bad norm bounds can be contracted from the full original orientation
+label space without such commutation.
+
+On epsilon=0, alpha_epsilon=1, the stripped root is one and degree d=T/2.
+The original distinct extreme indices are {d,d-1,-d,-d+1}. The original
+central labels are their surviving complement intersected with
+|k|<=ceil(T/18000), |l|<=ceil(T/9000). The two original low bands are OPEN:
+(p,T^(-3/2)) on each TRUE original central class spectrum, p=exp(-ET).
+The proof retains the >p cuts and includes all intermediate scales. It uses
+no unrelated Rayleigh quotient or auxiliary Gram eigenbasis for these bands.
+The Fourier sign convention is negative first, positive second; complex
+entries are retained.
+
+The asymptotic supply quantifier is each specified sequence of positive
+integer true lengths, even T, B=o(T). Neither B log T=o(T), a fixed B, positive
+limiting block fractions, nor a linear longest block is needed. The estimates
+involve exp(O(B)) and polynomial T only. There are 3^B closed tuples. Results
+are uniform in t and tuples on the specified sequence, not one universal
+remainder over all B=o(T) sequences. Other endpoints, masks, contrasts and
+energy-level arbitrary priors are outside the claimed scope.
+
+2. Physical ridge-uniform positive deletion (11)-(15), (N): PASS
+--------------------------------------------------------------
+For f_t(Q)=Q(Q+tI)^(-1), f_t is positive, <=I and operator monotone.
+For Q=Q'+D, D>=0, the resolvent derivative and cyclic trace give
+Tr[f_t(Q)-f_t(Q')] <= Tr(D)/t. For any contraction K,
+K f_t(C) K*<=I. Thus changing the first argument of
+B_t(Q,C;K)=t Tr[f_t(Q) K f_t(C) K*] costs a nonnegative amount <=Tr(D).
+The analogous second change costs <=Tr(C-C'). Summing proves (13) for
+noncommuting states, independently of t, dimension and smallest eigenvalue.
+Push-through Z(A+tI)^(-1)Z*=f_t(ZZ*) proves (12).
+
+The physical trace deletions from §§92-93/(109.2) are positive, and their
+total trace is <=tau_c. Restriction to endpoint/mask sectors and compression
+by P_+=(I+R)/2 preserve this positive order and decrease total trace. This
+identifies the full/central reduced null states with the Z syntheses.
+Taking K=P_G is therefore legitimate and proves (N) for every t>0, even below
+p. No positivity of a FILTERED angular kernel or positive conditional law
+is used. Section 117's sign obstruction is entirely consistent with this.
+The original deletion budget is exactly
+4*144^9*(1+79^2*T^2)*75^(-T)+4*(200/199)^9*exp(-Gamma*T).
+Since Gamma>E, it is o(p). This is a native stability bound, not a solution
+of the good low-source upper-rate problem.
+
+3. Single global parity and exact Wiener rescaling (16)-(20): PASS
+-----------------------------------------------------------------
+The character formula has ONE sign matrix shared across all true blocks.
+Of 512 signs exactly 8 are gauges gamma*eta_i*eta_j. For even total T and
+closed endpoints their product is positive even when individual true blocks
+have odd lengths. They contribute U/64. The other 504 terms are controlled
+by Proposition 90.2 with Delta=R_0^B*kappa^(T-3B), R_0=79/72,
+kappa=(125/128)^(1/4). Squared real-torus integration gives the direct-sum
+same-class operator error <=Delta, cross-source HS error <=Delta*sqrt(p),
+and unsigned cross-source norm <=R_0^B*sqrt(p). Restricting to closed tuples
+or the orientation component can only reduce these norm budgets.
+
+Let d=D_U/64. Changing the source in the inverse product costs
+p*(R_0^B*Delta/32+Delta^2)/t. Changing the two class inverses sequentially
+costs <=2*Delta/t^3 as a superoperator, hence
+p*R_0^(2B)*Delta/(2048*t^2). These are exactly eps_par in (6).
+Most importantly,
+W_t(A_U/64,C_U/64,D_U/64)=(1/64)*Phi_U(64t),
+not Phi_U(t)/64. No complex parity continuation was assumed.
+For t>=p the supremum is bounded by
+R_0^B*Delta/32+Delta^2+R_0^(2B)*Delta/(2048*p).
+Since alpha=-log(kappa)>=3/512>2E, this is o(p) for B=o(T).
+The inverse-ridge losses have therefore been paid explicitly.
+
+4. Finite transfer-score approximation (21)-(24): PASS
+----------------------------------------------------
+The auxiliary m_0=ceil(T/12000), m_1=ceil(T/6000) cutoffs belong only to the
+unmasked Fourier score J_T; they do not replace the original central data.
+Their matrices are double Fourier coefficients of the literal 3x3 transfer
+powers, with the stated orientation averages. No independent block frame,
+per-block parity reset, seam preparation, filtered modulus source or low-mode
+inverse enters their definition.
+
+For Y_delta=4/[5(1+delta)] and b_delta=(1+delta)/225, Re q>=m_delta>0,
+so principal square roots are holomorphic and periodic in the required strip.
+The real column sum is one, and the three imaginary sine squares sum to 3/2.
+Thus column sums of |q| are <=L_delta=1+3*b_delta^2*sinh(Y_delta)^2/(4*m_delta).
+Actual path summation over endpoints, with existing stationary factors,
+bounds the total shifted physical squared norm by L_delta^T, without a 3^B
+or 9^B loss. Orientation reduction is a contraction. Shifted Parseval yields
+per-class tail <=2*L_delta^T*exp(-2*(m_delta_index+1)*Y_delta).
+The exact conservative constants are m_delta>=199/625,
+b_delta*sinh(Y_delta)<=1/250, log L_delta<=3/79600, and cutoff decay
+>=T/7500. Hence each class tail <=2*exp(-eta*T),
+eta=1/7500-3/79600=571/5970000>E.
+Applying the physical positive-deletion lemma at q=64t gives
+0<=(1/64)*Phi_U(64t)-J_T(t)<=(1/16)*exp(-eta*T).
+Combining it with parity and original central deletion proves (24), with
+exactly eps_T=tau_c+eps_par+(1/16)*exp(-eta*T).
+
+5. BOTH finite low/low bounds (8): PASS
+-------------------------------------
+In the TRUE class eigenbases D_ab=sqrt(lambda_a*mu_b)<u_a,v_b>.
+For each row lambda_a<=p, Bessel gives weighted contribution <=lambda_a<=p;
+columns mu_b<=p have the analogous bound. The total central label dimension
+is <=d_c=3^B*(T/3000+6). Eigenvalues are <=1 since the states are contractions.
+Among above-p pairs, lambda>=u OR mu>=u implies weight
+ t/((lambda+t)(mu+t))<=1/u=T^(3/2).
+The full real even overlap kernel is nonnegative and <=the original unsigned
+kernel; its squared Haar integral is <=R_0^(2B)*p. Positive class-state
+central deletion decreases the unweighted cross trace. Thus
+0<=Phi_c-L_T<=H_T=p*[d_c+R_0^(2B)*T^(3/2)].
+This counts boundary eigenvalues lambda=p and lambda=u in the appropriate
+complements and hence matches exactly the OPEN low bands.
+
+Theorem 100.6/(100.18), with N=sum_b floor(ell_b/7), gives
+sum_z||D_B||_F^2<=c_x^(-2B)*p*exp(-2*N*D_tau).
+This physical estimate precedes the spectral cuts. After those cuts and the
+inverse bound W_t(S)<=||S||_F^2/t, weighted triangle yields
+|sqrt(L_T)-sqrt(G_T)|<=b_T=c_x^(-B)*sqrt(p/t)*exp(-N*D_tau).
+Combining Phi_c in [J_T-eps_T,J_T+eps_T] and L_T in [Phi_c-H_T,Phi_c]
+proves BOTH directions exactly:
+ [sqrt((J_T-eps_T-H_T)_+)-b_T]_+^2 <= G_T
+ <= [sqrt(J_T+eps_T)+b_T]^2.
+The missing mixed term is retained by the square roots; the argument never
+assumes orthogonality of good/bad source after spectral filtering.
+All direct-sum arguments also apply to any subset of closed endpoint tuples
+with the same conservative total budgets.
+
+6. E-scale remainder, equivalence and conditional slower transfer: PASS
+---------------------------------------------------------------------
+The exact rational margins are
+Gamma-Emax=22384357/55705849110000>0,
+eta-Emax=832733291/18568616370000>0,
+3/512-2*Emax=9169171/1592484352>0,
+Emax=158/3110321.
+p_x=3098986675611904/77883695068359375,
+c_x=13814/13819, tau=1/100.
+Bernoulli curvature on [tau,p_x] gives
+2*D_tau/7 >=(p_x-tau)^2/[7*p_x*(1-p_x)]
+=86129515937358619480152030724081/25956763263048367845010123431415808
+>0.00331819>Emax.
+Together with T/7-B<=N<=T/7, these imply uniformly for p<=t<=1:
+sup eps_T=o(p), sup b_T^2=o(p), H_T=p*exp(o(T)).
+H_T is an E-scale remainder, NOT generally o(p). This distinction is essential
+and is stated correctly in (9). It permits BOTH directions of (10), with one
+o(T) remainder uniform in t and tuples on the specified supply sequence.
+Sum/max versions agree at this rate because log(3^B)=o(T).
+
+If actual J_T(t_T)=exp(-a*T+o(T)) along an unbounded subsequence, with a<E,
+then eps_T+H_T=o(J_T), b_T=o(sqrt(J_T)), so both bounds imply
+G_T(t_T)=J_T(t_T)*(1+o(1)), and the same rate a. The proof does not produce
+such a subsequence, an upper rate for J_T, or a physical slower rate. A finite
+nonzero good source or Section 117's sign change does not supply that premise.
+No all-endpoint/all-mask/all-contrast/minimax E conclusion follows.
+
+7. Replay and independent checks
+--------------------------------
+I read the entire author checker before execution. I executed its four
+unchanged mathematical callbacks source_checks, rate_checks, deletion_checks,
+physical_checks via runpy with __name__ different from __main__, solely to
+avoid its main() writing into the read-only target directory. No mathematical
+routine or constant was changed. Output was redirected into this audit
+directory. It completed in 125.591805166 seconds; stderr was empty. EVERY
+source, rates, deletion and physical field equals the original verification
+JSON exactly, including the three Gram hashes, nine exact noncommuting
+controls, three physical fixtures, complex-source fixture and interval strings.
+Proof/checker SHA-256 values match the original receipt. This is reexecution
+of the author checker, not an independent implementation of its whole replay.
+
+I additionally wrote independent_recheck.py without importing the author
+checker. It reconstructs the chart from u,v, checks every source byte at both
+pins and the rational rate constants, and tests the legal supply (3,7) with
+closed tuple ((0,0),(0,0)). This fixture is important: each true block has odd
+length, so imposing even parity separately on blocks gives zero, while the
+single aggregate even mask has nonzero legal counts (including ten 0-loops).
+It independently constructs full/central algebraic coefficient Grams, checks
+original orientation source equality and Hermiticity, tests the positive
+Wiener deletion at three diagnostic ridges, and checks the ONE 512-character
+transfer reconstruction at 256-bit ball precision, including exactly 8 gauges.
+A distinct exact rational noncommuting physical projection checks the deletion
+lemma at three ridges. The independent run PASSED in 143.124829375 seconds,
+with 38 aggregate-even legal count cells versus zero per-block-even cells,
+exactly eight gauge signs, and a zero-containing character difference
+[+/- 2.98e-78]. Its stderr was empty. These are diagnostic finite checks, not nonempty
+original-low-band or asymptotic numerical certificates. The added diagnostic
+initially used a vector commuting with the chosen projection and correctly
+failed its own noncommutation assertion; replacing that vector fixes the
+fixture. This was not a failure of any author claim.
+
+Disposition and workspace
+-------------------------
+No mathematical correction is required for the target's stated claims.
+APPROVE the native bound (N) and finite/two-sided reduction (8)-(10), with all
+the stated scope and unresolved-rate limits retained. This is a scientific
+text audit plus bounded replay, not Lean/kernel or official acceptance.
+No worktree, compilation, Pro, delegation, network operation or repository
+mutation was used. Only the assigned persistent audit directory and the
+explicitly required runner-owned result/sentinel paths are written. No build
+products or disposable copies were created. Audit/replay evidence is retained
+as the requested deliverable; the target materials and source trees remain
+untouched.

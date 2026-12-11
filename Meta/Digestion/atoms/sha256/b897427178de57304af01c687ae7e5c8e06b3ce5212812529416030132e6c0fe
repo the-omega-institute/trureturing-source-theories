@@ -1,0 +1,65 @@
+### 118.1. Original physical data and a finite auxiliary score
+
+Fix $h=1$, even $T$, and a true stationary supply $\mathcal S=(\ell_1,\ldots,\ell_B)$ of positive integer lengths summing to $T$. Every endpoint tuple considered here is CLOSED: $z=((v_b,v_b))_{b=1}^B$, $v_b\in\{0,1,2\}$. Under each hypothesis there is one common physical frame throughout the entire supply; the two hypothesis frames have independent probability Haar measures. Null orientation masses remain $1/2,1/2$, and the duplicate alternative circle is merged to mass one. No endpoint sector is normalized. The only mask is the ONE globally even aggregate directed-count mask $\epsilon=0$; no parity is imposed separately on a true block.
+
+Use exactly Definition 94.1's doubled-angle chart, with $(i,j)$ denoting $j\to i$:
+
+$$
+ q_{\delta,\sigma,ij}(\theta)
+ =\frac{74+3\mathbf1_{i=j}}{225}
+ +\frac{\sigma(1-\delta)\sin(2\pi(i-j)/3)}{225}
+ +\frac{(1+\delta)\cos(\theta+2\pi(i+j)/3)}{225}.
+ \tag{118.1}
+$$
+
+Here $\delta=0,1$, the null has $\sigma=\pm1$, and the alternative is independent of $\sigma$. Write $E=E_{\rm pair}(1)$, $p=e^{-ET}$ and $u=T^{-3/2}$. The original bracket is $2/49375\le E\le E_{\max}:=158/3110321$. For labels $a,b\in\{0+,0-,1\}$ define the literal positive real transfer and its legal-path kernel by
+
+$$
+ H_{ab}(\theta,\phi)_{ij}=\sqrt{q_{a,ij}(\theta)q_{b,ij}(\phi)},\qquad
+ U_{ab,z}(\theta,\phi)=3^{-B}\prod_{b'=1}^B
+       [H_{ab}(\theta,\phi)^{\ell_{b'}}]_{v_{b'},v_{b'}}.
+ \tag{118.2}
+$$
+
+There is exactly one stationary factor $1/3$ per TRUE block, with no internal preparation. Let $X_+,X_-,Y$ be the full unmasked angular syntheses. Word reversal in each true block is a physical self-adjoint involution $R$, with $X_-=RX_+$ and $RY=Y$. Thus $Z_U=(X_++X_-)/2$ is the source-bearing even orientation synthesis, and its full kernels are
+
+$$
+ A_U=(U_{++,z}+U_{+-,z})/2,\qquad C_U=U_{11,z},\qquad D_U=U_{+1,z}.
+ \tag{118.3}
+$$
+
+These expressions retain the original null half masses. The odd TOTAL source vanishes; an odd good-pattern source is not asserted to vanish. No commutation of $P_G$ with $R$ or a class state is assumed.
+
+Take double Fourier coefficients with negative first and positive second index, retaining all complex entries and probability Haar normalization. Compress (118.3) to $|k|\le m_0=\lceil T/12000\rceil$, $|l|\le m_1=\lceil T/6000\rceil$, obtaining $A_F,C_F,D_F$ for each closed tuple. Define
+
+$$
+ J_T(t)=\frac1{64}\sum_{z\ {\rm closed}}(64t)
+ \operatorname{Tr}\!\left[(A_F+64tI)^{-1}D_F(C_F+64tI)^{-1}D_F^*\right].
+ \tag{118.4}
+$$
+
+This auxiliary score has at most $(2m_0+1)+(2m_1+1)$ labels per tuple. Its entries are computed solely from powers of the literal $3\times3$ matrices (118.2). It uses ordinary unmasked physical Fourier columns, with no polynomial parity memory, class eigenvectors or low-band inverses in its definition. Its enlarged cutoffs do not change the original experiment.
+
+On the ORIGINAL side retain exactly Definition 94.1: on the global even mask the stripped root is one, $d=T/2$, the four distinct deleted extremes are $\{d,d-1,-d,-d+1\}$, and the surviving labels are intersected with $|k|\le n_0=\lceil T/18000\rceil$, $|l|\le n_1=\lceil T/9000\rceil$. None of these deletions is undone. Let $Z,Y$ denote the resulting even-null and alternative central syntheses, with $A=Z^*Z$, $C=Y^*Y$, $D=Z^*Y$, and keep the TRUE original projections
+
+$$
+ P_0=\mathbf1_{(p,1]}(A),\quad P_1=\mathbf1_{(p,1]}(C),\qquad
+ L_0=\mathbf1_{(p,u)}(A),\quad L_1=\mathbf1_{(p,u)}(C).
+ \tag{118.5}
+$$
+
+The low bands are OPEN at both ends. In particular eigenvalues equal to $p$ or $u$ are in their complements. Use precisely §§98–100's seven-edge cut tuples and witness-plane patterns. Put $N=\sum_b\lfloor\ell_b/7\rfloor$, $\tau=1/100$; $P_B$ retains fewer than $\tau N$ informative windows and $P_G=I-P_B$. No window straddles a true preparation. Define the actual physical sources and energies in the two true class eigenbases by
+
+$$
+ \begin{aligned}
+ D_G&=Z^*P_GY,\qquad D_B=Z^*P_BY,\qquad D=D_G+D_B,\\
+ W_t(S)&=t\sum_{a,b}\frac{|S_{ab}|^2}{(\lambda_a+t)(\mu_b+t)},\\
+ \Phi_c(t)&=\sum_zW_t(D),\quad
+ L_T(t)=\sum_zW_t(L_0DL_1),\quad
+ G_T(t)=\sum_zW_t(L_0D_GL_1).
+ \end{aligned}
+ \tag{118.6}
+$$
+
+Here $W_t$ always uses $A,C$ of its own original sector. These sums are squared Hilbert norms on the direct sum of sectors, so their square roots obey the triangle inequality. Neither an unrelated compressed eigenbasis nor a Rayleigh quotient replaces the true original bands.
+

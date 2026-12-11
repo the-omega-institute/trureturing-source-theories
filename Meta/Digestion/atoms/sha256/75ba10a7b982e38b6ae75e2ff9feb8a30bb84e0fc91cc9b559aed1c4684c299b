@@ -1,0 +1,47 @@
+**Corollary 118.4 (Rate equivalence and conditional slower physical transfer).** On EACH specified even-$T$ legal supply sequence with $B=o(T)$,
+
+$$
+ \sup_{p\le t\le1}\varepsilon_T(t)=o(p),\qquad
+ \sup_{p\le t\le1}b_T(t)^2=o(p),\qquad
+ H_T=e^{-ET+o(T)}.
+ \tag{118.19}
+$$
+
+The last term is at the $E$ scale and is NOT generally $o(p)$. There is one remainder uniform over the full ridge interval and all closed endpoint tuples on the specified sequence. No universal remainder over all $B=o(T)$ sequences is asserted. With that interpretation,
+
+$$
+ \sup_{p\le t\le1}G_T(t)\le e^{-ET+o(T)}
+ \quad\Longleftrightarrow\quad
+ \sup_{p\le t\le1}J_T(t)\le e^{-ET+o(T)}.
+ \tag{118.20}
+$$
+
+Sum and maximum versions over closed tuples are equivalent at this rate. If an ACTUAL computed auxiliary score on an unbounded subsequence satisfies $J_T(t_T)=e^{-aT+o(T)}$, $a<E$, $p\le t_T\le1$, then $G_T(t_T)=J_T(t_T)(1+o(1))=e^{-aT+o(T)}$. The same implications apply to a specified tuple or chosen subset.
+
+*Proof.* Exact margins are
+
+$$
+ \begin{aligned}
+ \Gamma-E_{\max}&=22384357/55705849110000>0,\\
+ \eta-E_{\max}&=832733291/18568616370000>0,\\
+ 3/512-2E_{\max}&=9169171/1592484352>0,\\
+ \frac{2D_\tau}{7}&\ge\frac{(p_\times-1/100)^2}{7p_\times(1-p_\times)}
+ =\frac{86129515937358619480152030724081}{25956763263048367845010123431415808}
+ >0.00331819>E_{\max}.
+ \end{aligned}
+ \tag{118.21}
+$$
+
+Moreover $\alpha\ge3/512$, $T/7-B\le N\le T/7$, and, for every $t\ge p$,
+
+$$
+ \varepsilon_{\rm par}(T,t)
+ \le R_0^B\Delta_T/32+\Delta_T^2+R_0^{2B}\Delta_T/(2048p).
+$$
+
+Since $\log\Delta_T=-\alpha T+O(B)$, these bounds prove (118.19). Only $e^{O(B)}$ and polynomial-$T$ losses occur. Neither $B\log T=o(T)$, fixed $B$, positive limiting block fractions nor a linear longest block is required. The number of closed tuples is $3^B=e^{o(T)}$. Apply both finite inequalities (118.13) to prove (118.20). If $a<E$, then $\varepsilon_T+H_T=o(J_T)$ and $b_T=o(\sqrt{J_T})$, so both bounds are $J_T(1+o(1))$. $\square$
+
+The concrete unresolved mathematical step in this closed/global-even/$h=1$ component is the upper rate of $J_T$ in (118.20), equivalently the actual good low/low source rate, with the stated uniformity. No upper rate for $J_T$ and no slower unbounded physical subsequence are proved here. The native bound (118.10) is stability under central deletion, not that missing rate. The eigenvalue-pair source distribution inside the auxiliary Grams remains uncontrolled. The supplied abstract square-root-ridge obstruction is not used as an MPS counterexample.
+
+The broader original W5 remains exactly (111.23): for each fixed contrast and EACH specified legal sparse supply sequence, $\max_{\nu,\,0\le m\le\lfloor ET/\log2\rfloor}\Phi_\nu(2^{-m})\le e^{-ET+o(T)}$ with ONE remainder uniform over ALL original sectors and scales. Here $\nu$ includes every original endpoint and mask, with original orientation interactions. The present reduction treats only closed endpoints, the sole global even mask and $h=1$; it makes no ordered-open-endpoint, other-mask, other-contrast or energy-level arbitrary-prior extension. It establishes neither original (61.5), the unrestricted minimax exponent, an attained slower physical rate nor a new all-sector full-floor interval. Earlier original quantifiers and conditional transfers remain outstanding.
+

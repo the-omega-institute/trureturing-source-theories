@@ -1,0 +1,104 @@
+**Theorem 118.3 (Both physical low/low bounds).** For even $T\ge10$ with $p<u$, the following finite inequalities hold SIMULTANEOUSLY for every $p\le t\le1$:
+
+$$
+ \left[\sqrt{(J_T(t)-\varepsilon_T(t)-H_T)_+}-b_T(t)\right]_+^2
+ \le G_T(t)
+ \le\left[\sqrt{J_T(t)+\varepsilon_T(t)}+b_T(t)\right]^2.
+ \tag{118.13}
+$$
+
+Here $x_+=\max\{x,0\}$. The same bounds hold for each individual closed tuple, or for sums over ANY chosen subset of closed tuples, with the same conservative total budgets. Both cuts in $G_T$ are the TRUE original cuts (118.5).
+
+*Proof, parity comparison.* Keep the same full angular label spaces for unmasked and global-even features, extending by zero as needed. There is ONE sign matrix $s$ over all true blocks:
+
+$$
+ U_{z,0}(M,N)=\frac{3^{-B}}{512}\sum_{s\in\{\pm1\}^9}
+       \prod_b[(s\circ H(M,N))^{\ell_b}]_{v_b,v_b}.
+$$
+
+Exactly eight signs are gauges $s_{ij}=\gamma\eta_i\eta_j$. Closed endpoints and even TOTAL $T$ make all eight gauge contributions positive, even when individual lengths are odd; their sum is $U_z/64$. Proposition 90.2 bounds the other 504 signs by
+
+$$
+ |U_{z,0}-U_z/64|
+ \le3^{-B}R_0^B\kappa^{T-3B}\rho(H)^T.
+$$
+
+Squared real-torus integration and summation over tuples, followed by the constant unitary orientation change and contraction, give
+
+$$
+ \begin{aligned}
+ \|A_E-A_U/64\|_{\rm op},\ \|C_E-C_U/64\|_{\rm op}&\le\Delta_T,\\
+ \|D_E-D_U/64\|_F&\le\Delta_T\sqrt p,\qquad
+ \|D_U\|_F\le R_0^B\sqrt p.
+ \end{aligned}
+ \tag{118.14}
+$$
+
+The class-operator bounds are on the direct sum, and the cross bounds are total Frobenius bounds. Put $d=D_U/64$ and $F=D_E-d$. The positive inverse product on Frobenius matrices has norm at most $t^{-2}$. Changing the source costs at most $(2\|d\|_F\|F\|_F+\|F\|_F^2)/t$, the first term of $\varepsilon_{\rm par}$. Changing the two class inverses one at a time has superoperator norm at most $2\Delta_T/t^3$; multiplying by $t\|d\|_F^2$ gives its second term. Hence
+
+$$
+ \left|\Phi_E(t)-\frac1{64}\Phi_U(64t)\right|
+ \le\varepsilon_{\rm par}(T,t),\qquad
+ W_t(A_U/64,C_U/64,D_U/64)=\frac1{64}\Phi_U(64t).
+ \tag{118.15}
+$$
+
+In the last identity $W_t(A,C,D)$ denotes the full Wiener functional of that triple, sectorwise or summed. The scale is exactly $64t$, not $t$. No inverse of an unrelated compressed block or complex continuation of the parity error is used.
+
+*Proof, finite auxiliary tails.* Write $Y_\delta=4/[5(1+\delta)]$, $\beta_\delta=(1+\delta)/225$ and
+
+$$
+ a_\delta=8/25-\beta_\delta(\cosh Y_\delta-1),\qquad
+ M_\delta=1+\frac{3\beta_\delta^2\sinh^2Y_\delta}{4a_\delta}.
+$$
+
+In the complex strip the real entries are at least $a_\delta>0$ and each real column sums to one. The three imaginary sine squares sum to $3/2$. The estimate $|x+iy|\le x+y^2/(2a_\delta)$ therefore gives column modulus sum at most $M_\delta$. Principal square roots are holomorphic and periodic in the strip. Use the SAME complex angle on every transition of each true block. Nonnegative modulus-transfer path summation, with the existing stationary factors, yields
+
+$$
+ \sum_{z\ {\rm closed}}\|v_{\delta,z}(\theta+iY_\delta)\|^2\le M_\delta^T.
+$$
+
+Null orientation averaging is a contraction. Shifted Parseval bounds the Fourier-tail trace past $m_\delta$ by $2M_\delta^T e^{-2(m_\delta+1)Y_\delta}$. On $[0,4/5]$, $\sinh Y\le(9/8)Y$ and $\cosh Y-1\le(9/16)Y^2$ give
+
+$$
+ a_\delta\ge199/625,\quad \beta_\delta\sinh Y_\delta\le1/250,\quad
+ \log M_\delta\le3/79600,\quad
+ 2(m_\delta+1)Y_\delta\ge T/7500,\quad
+ 1/7500-3/79600=\eta.
+$$
+
+Each class tail is at most $2e^{-\eta T}$, already summed over endpoints; there is no $3^B$ or $9^B$ loss. Apply Lemma 118.1 to the unmasked full and Fourier-substate physical operators at ridge $64t$:
+
+$$
+ 0\le\frac1{64}\Phi_U(64t)-J_T(t)\le\frac1{16}e^{-\eta T},\qquad
+ |\Phi_c(t)-J_T(t)|\le\varepsilon_T(t).
+ \tag{118.16}
+$$
+
+This proves the second comparison using (118.11) and (118.15). It controls physical amplitudes before inverses, without a signed Loewner comparison between geometric and arithmetic angular kernels.
+
+*Proof, both true low cuts.* In the original class eigenbases, $D_{ab}=\sqrt{\lambda_a\mu_b}\langle u_a,v_b\rangle$, with orthonormal supported eigenvectors within each class. At $t\ge p$ a row $\lambda_a\le p$ contributes at most $\lambda_a\le p$, by Bessel's inequality; the same holds for columns $\mu_b\le p$. The total central label dimensions satisfy
+
+$$
+ \sum_{z\ {\rm closed}}(\dim A+\dim C)
+ \le3^B[(T/9000+3)+(T/4500+3)]=d_c(T).
+$$
+
+Among remaining above-$p$ pairs, $\lambda\ge u$ OR $\mu\ge u$ implies $t/[(\lambda+t)(\mu+t)]\le1/u$. The full even real cross kernel is nonnegative and at most the unsigned one; its squared Haar integral is at most $R_0^{2B}p$ by the actual Perron bound. Positive central deletion cannot increase the unweighted cross trace, so $\|D\|_F^2\le R_0^{2B}p$. This positivity is used BEFORE Fourier or spectral filtering. Consequently
+
+$$
+ 0\le\Phi_c(t)-L_T(t)\le H_T.
+ \tag{118.17}
+$$
+
+Theorem 100.6/(100.18), contracted to the actual orientation, mask and central component, gives
+
+$$
+ \sum_{z\ {\rm closed}}\|D_B\|_F^2
+ \le c_\times^{-2B}p\,e^{-2ND_\tau},\qquad
+ |\sqrt{L_T(t)}-\sqrt{G_T(t)}|\le b_T(t).
+ \tag{118.18}
+$$
+
+The second inequality follows AFTER the physical estimate by the true spectral cuts, $W_t(S)\le\|S\|_F^2/t$ and the weighted Hilbert norm triangle inequality. It keeps the mixed term; good/bad orthogonality is not presumed to survive the cuts. Combining (118.16)–(118.18) proves both sides of (118.13). Every step restricts to any subset of closed tuples with the same global budgets. $\square$
+

@@ -4304,3 +4304,324 @@ The credited inputs are §§87,90,93–94,98–100,109–111,114–116: the orig
 The [portable bundle](../../../replay/mps-good-pattern-117/README.txt) preserves one copy of the [author proof](../../../replay/mps-good-pattern-117/author/proof.txt), script and certificate and the [independent audit](../../../replay/mps-good-pattern-117/independent/audit.txt), checkers and results; its manifest records byte hashes and source prefixes. It reuses the existing §116 carrier without copying it. The audit recorded full author replay and a separate $600\times600$ reconstruction with shifted origins, reversed transform order, independent resolvent-difference filters and entrywise norms, plus exact witness-family and scalar checks. The preparation's observed replay receipt records fresh execution of all four checks and field comparisons. Reconstruction from all twelve older §116 scale enclosures is distinguished from recomputing those older matrix inverses. From a Theory checkout containing the bundle, install `python-flint==0.6.0` and run `python3 -B replay/mps-good-pattern-117/run.py --repo . --output /new/output-directory`. All preserved snapshots remain byte-exact; only path, output and verified source-identity plumbing is adapted in memory.
 
 ## 追加锚（本行以下为增补区）
+
+## 118. A uniform physical ridge reduction to literal three-state transfers
+
+This `repo-derived` append renders *Original MPS: a uniform source-bearing Wiener reduction to finite 3x3 transfer matrices* and its independently approving scientific audit. Its base is Theory `9a721fa6bf18f55b528bf1927644cd4c5650b30b`, read by immutable Git operations. All three MPS volumes at that base are byte-identical to the author's pin `1105aa3e4ac98693e9ed570ce4c927d17914d563` and the audit's pin `e0db3410cc04388b8cc6a4e60d441ad438227eac`. This extends §§115–117 to every specified sparse closed supply and gives both directions of a finite transfer reduction. It does not change any earlier text or settle W5.
+
+### 118.1. Original physical data and a finite auxiliary score
+
+Fix $h=1$, even $T$, and a true stationary supply $\mathcal S=(\ell_1,\ldots,\ell_B)$ of positive integer lengths summing to $T$. Every endpoint tuple considered here is CLOSED: $z=((v_b,v_b))_{b=1}^B$, $v_b\in\{0,1,2\}$. Under each hypothesis there is one common physical frame throughout the entire supply; the two hypothesis frames have independent probability Haar measures. Null orientation masses remain $1/2,1/2$, and the duplicate alternative circle is merged to mass one. No endpoint sector is normalized. The only mask is the ONE globally even aggregate directed-count mask $\epsilon=0$; no parity is imposed separately on a true block.
+
+Use exactly Definition 94.1's doubled-angle chart, with $(i,j)$ denoting $j\to i$:
+
+$$
+ q_{\delta,\sigma,ij}(\theta)
+ =\frac{74+3\mathbf1_{i=j}}{225}
+ +\frac{\sigma(1-\delta)\sin(2\pi(i-j)/3)}{225}
+ +\frac{(1+\delta)\cos(\theta+2\pi(i+j)/3)}{225}.
+ \tag{118.1}
+$$
+
+Here $\delta=0,1$, the null has $\sigma=\pm1$, and the alternative is independent of $\sigma$. Write $E=E_{\rm pair}(1)$, $p=e^{-ET}$ and $u=T^{-3/2}$. The original bracket is $2/49375\le E\le E_{\max}:=158/3110321$. For labels $a,b\in\{0+,0-,1\}$ define the literal positive real transfer and its legal-path kernel by
+
+$$
+ H_{ab}(\theta,\phi)_{ij}=\sqrt{q_{a,ij}(\theta)q_{b,ij}(\phi)},\qquad
+ U_{ab,z}(\theta,\phi)=3^{-B}\prod_{b'=1}^B
+       [H_{ab}(\theta,\phi)^{\ell_{b'}}]_{v_{b'},v_{b'}}.
+ \tag{118.2}
+$$
+
+There is exactly one stationary factor $1/3$ per TRUE block, with no internal preparation. Let $X_+,X_-,Y$ be the full unmasked angular syntheses. Word reversal in each true block is a physical self-adjoint involution $R$, with $X_-=RX_+$ and $RY=Y$. Thus $Z_U=(X_++X_-)/2$ is the source-bearing even orientation synthesis, and its full kernels are
+
+$$
+ A_U=(U_{++,z}+U_{+-,z})/2,\qquad C_U=U_{11,z},\qquad D_U=U_{+1,z}.
+ \tag{118.3}
+$$
+
+These expressions retain the original null half masses. The odd TOTAL source vanishes; an odd good-pattern source is not asserted to vanish. No commutation of $P_G$ with $R$ or a class state is assumed.
+
+Take double Fourier coefficients with negative first and positive second index, retaining all complex entries and probability Haar normalization. Compress (118.3) to $|k|\le m_0=\lceil T/12000\rceil$, $|l|\le m_1=\lceil T/6000\rceil$, obtaining $A_F,C_F,D_F$ for each closed tuple. Define
+
+$$
+ J_T(t)=\frac1{64}\sum_{z\ {\rm closed}}(64t)
+ \operatorname{Tr}\!\left[(A_F+64tI)^{-1}D_F(C_F+64tI)^{-1}D_F^*\right].
+ \tag{118.4}
+$$
+
+This auxiliary score has at most $(2m_0+1)+(2m_1+1)$ labels per tuple. Its entries are computed solely from powers of the literal $3\times3$ matrices (118.2). It uses ordinary unmasked physical Fourier columns, with no polynomial parity memory, class eigenvectors or low-band inverses in its definition. Its enlarged cutoffs do not change the original experiment.
+
+On the ORIGINAL side retain exactly Definition 94.1: on the global even mask the stripped root is one, $d=T/2$, the four distinct deleted extremes are $\{d,d-1,-d,-d+1\}$, and the surviving labels are intersected with $|k|\le n_0=\lceil T/18000\rceil$, $|l|\le n_1=\lceil T/9000\rceil$. None of these deletions is undone. Let $Z,Y$ denote the resulting even-null and alternative central syntheses, with $A=Z^*Z$, $C=Y^*Y$, $D=Z^*Y$, and keep the TRUE original projections
+
+$$
+ P_0=\mathbf1_{(p,1]}(A),\quad P_1=\mathbf1_{(p,1]}(C),\qquad
+ L_0=\mathbf1_{(p,u)}(A),\quad L_1=\mathbf1_{(p,u)}(C).
+ \tag{118.5}
+$$
+
+The low bands are OPEN at both ends. In particular eigenvalues equal to $p$ or $u$ are in their complements. Use precisely §§98–100's seven-edge cut tuples and witness-plane patterns. Put $N=\sum_b\lfloor\ell_b/7\rfloor$, $\tau=1/100$; $P_B$ retains fewer than $\tau N$ informative windows and $P_G=I-P_B$. No window straddles a true preparation. Define the actual physical sources and energies in the two true class eigenbases by
+
+$$
+ \begin{aligned}
+ D_G&=Z^*P_GY,\qquad D_B=Z^*P_BY,\qquad D=D_G+D_B,\\
+ W_t(S)&=t\sum_{a,b}\frac{|S_{ab}|^2}{(\lambda_a+t)(\mu_b+t)},\\
+ \Phi_c(t)&=\sum_zW_t(D),\quad
+ L_T(t)=\sum_zW_t(L_0DL_1),\quad
+ G_T(t)=\sum_zW_t(L_0D_GL_1).
+ \end{aligned}
+ \tag{118.6}
+$$
+
+Here $W_t$ always uses $A,C$ of its own original sector. These sums are squared Hilbert norms on the direct sum of sectors, so their square roots obey the triangle inequality. Neither an unrelated compressed eigenbasis nor a Rayleigh quotient replaces the true original bands.
+
+### 118.2. Positive deletion in the physical Wiener functional
+
+**Lemma 118.1 (Ridge-uniform deletion for every physical contraction).** For positive finite-rank physical operators $Q_0,Q_1$, a contraction $K$ and $t>0$, put
+
+$$
+ f_t(x)=\frac{x}{x+t},\qquad
+ \mathcal B_t(Q_0,Q_1;K)=t\operatorname{Tr}[f_t(Q_0)Kf_t(Q_1)K^*].
+$$
+
+If $0\le Q'_i\le Q_i$, then
+
+$$
+ 0\le\mathcal B_t(Q_0,Q_1;K)-\mathcal B_t(Q'_0,Q'_1;K)
+ \le\operatorname{Tr}(Q_0-Q'_0)+\operatorname{Tr}(Q_1-Q'_1).
+ \tag{118.7}
+$$
+
+For syntheses $Q_0=ZZ^*$, $Q_1=YY^*$, $A=Z^*Z$, $C=Y^*Y$, one has exactly
+
+$$
+ \mathcal B_t(Q_0,Q_1;K)
+ =t\left\|(A+tI)^{-1/2}Z^*KY(C+tI)^{-1/2}\right\|_F^2.
+ \tag{118.8}
+$$
+
+*Proof.* The identity $Z(A+tI)^{-1}Z^*=f_t(Q_0)$, its right-class counterpart and trace cyclicity prove (118.8), without commuting the class states. Since $f_t(Q)=I-t(Q+tI)^{-1}$, it is operator monotone and a positive contraction. For $Q(s)=Q'+sD$, $D\ge0$,
+
+$$
+ \frac{d}{ds}\operatorname{Tr}f_t(Q(s))
+ =t\operatorname{Tr}[(Q(s)+tI)^{-1}D(Q(s)+tI)^{-1}]
+ \le\operatorname{Tr}(D)/t.
+$$
+
+Pair the positive difference in the first argument with $Kf_t(Q_1)K^*\le I$ and multiply by $t$; the cost is at most $\operatorname{Tr}D$. Change the other argument in the same manner. All operators may be restricted to their finite-dimensional common physical span. This proves (118.7), with constants independent of ridge, dimension, smallest eigenvalue and $K$. $\square$
+
+Set $\Gamma=917/17910000$ and retain the EXACT original deletion budget
+
+$$
+ \tau_c(T)=4\,144^9(1+79^2T^2)75^{-T}
+              +4(200/199)^9e^{-\Gamma T}.
+ \tag{118.9}
+$$
+
+**Theorem 118.2 (Native all-scale weighted good-source stability).** Let $\Phi_{E,G}(t)$ be the full globally even, reversal-reduced Wiener energy with the ACTUAL physical insertion $P_G$, before the original positive central column deletion; let $\Phi_{c,G}(t)=\sum_zW_t(D_G)$ be its central version before either spectral cut. For every even $T\ge10$, every legal true supply with closed endpoints and EVERY $t>0$, even below $p$,
+
+$$
+ 0\le\Phi_{E,G}(t)-\Phi_{c,G}(t)\le\tau_c(T).
+ \tag{118.10}
+$$
+
+*Proof.* The full global-even features are exactly $3^{-B/2}\sqrt{N_z(n)}\prod_eq_{\delta,\sigma,e}(\theta)^{n_e/2}$, $n\equiv0\pmod2$. Their full physical coefficient states $S_\delta$ and the ORIGINAL central substates $Q_\delta$ satisfy $S_\delta-Q_\delta\ge0$ and the total trace budget (109.2), equal to (118.9). Restrict to closed endpoints and compress the null states by $P_+=(I+R)/2$. Positivity and the trace budget are preserved. The compressed states are $P_+S_{0,+}P_+$ and $P_+Q_{0,+}P_+$, the actual full and central states of $(X_++RX_+)/2$. This identity needs no commutation with $S_{0,+}$. Apply Lemma 118.1 with $K=P_G$. It proves (118.10) directly, including signed complex source phases. With $K=I$ it also gives, for the full even total-source energy $\Phi_E$,
+
+$$
+ 0\le\Phi_E(t)-\Phi_c(t)\le\tau_c(T)\qquad(t>0).
+ \tag{118.11}
+$$
+
+Since $\Gamma>E$, this is $o(p)$ without inverse-ridge or dimension loss. Positive deletion of PHYSICAL states is used; no positive conditional law for a filtered angular kernel is asserted. Thus §117's sign obstruction is respected. $\square$
+
+### 118.3. The two-sided finite reduction
+
+Define the following explicit budgets, all retaining their original constants:
+
+$$
+ \begin{aligned}
+ R_0&=79/72,\quad \kappa=(125/128)^{1/4},\quad
+ \alpha=-\log\kappa,\quad \Delta_T=R_0^B\kappa^{T-3B},\\
+ \eta&=571/5970000,\\
+ \varepsilon_{\rm par}(T,t)
+ &=p\left[\frac{R_0^B\Delta_T/32+\Delta_T^2}{t}
+              +\frac{R_0^{2B}\Delta_T}{2048t^2}\right],\\
+ \varepsilon_T(t)&=\tau_c(T)+\varepsilon_{\rm par}(T,t)
+                          +\frac1{16}e^{-\eta T},\\
+ d_c(T)&=3^B(T/3000+6),\qquad
+ H_T=p[d_c(T)+R_0^{2B}T^{3/2}],\\
+ c_\times&=13814/13819,\qquad
+ p_\times=3098986675611904/77883695068359375,\\
+ D_\tau&=D_{\rm Bern}(1/100\Vert p_\times),\qquad
+ b_T(t)=c_\times^{-B}\sqrt{p/t}\,e^{-ND_\tau}.
+ \end{aligned}
+ \tag{118.12}
+$$
+
+**Theorem 118.3 (Both physical low/low bounds).** For even $T\ge10$ with $p<u$, the following finite inequalities hold SIMULTANEOUSLY for every $p\le t\le1$:
+
+$$
+ \left[\sqrt{(J_T(t)-\varepsilon_T(t)-H_T)_+}-b_T(t)\right]_+^2
+ \le G_T(t)
+ \le\left[\sqrt{J_T(t)+\varepsilon_T(t)}+b_T(t)\right]^2.
+ \tag{118.13}
+$$
+
+Here $x_+=\max\{x,0\}$. The same bounds hold for each individual closed tuple, or for sums over ANY chosen subset of closed tuples, with the same conservative total budgets. Both cuts in $G_T$ are the TRUE original cuts (118.5).
+
+*Proof, parity comparison.* Keep the same full angular label spaces for unmasked and global-even features, extending by zero as needed. There is ONE sign matrix $s$ over all true blocks:
+
+$$
+ U_{z,0}(M,N)=\frac{3^{-B}}{512}\sum_{s\in\{\pm1\}^9}
+       \prod_b[(s\circ H(M,N))^{\ell_b}]_{v_b,v_b}.
+$$
+
+Exactly eight signs are gauges $s_{ij}=\gamma\eta_i\eta_j$. Closed endpoints and even TOTAL $T$ make all eight gauge contributions positive, even when individual lengths are odd; their sum is $U_z/64$. Proposition 90.2 bounds the other 504 signs by
+
+$$
+ |U_{z,0}-U_z/64|
+ \le3^{-B}R_0^B\kappa^{T-3B}\rho(H)^T.
+$$
+
+Squared real-torus integration and summation over tuples, followed by the constant unitary orientation change and contraction, give
+
+$$
+ \begin{aligned}
+ \|A_E-A_U/64\|_{\rm op},\ \|C_E-C_U/64\|_{\rm op}&\le\Delta_T,\\
+ \|D_E-D_U/64\|_F&\le\Delta_T\sqrt p,\qquad
+ \|D_U\|_F\le R_0^B\sqrt p.
+ \end{aligned}
+ \tag{118.14}
+$$
+
+The class-operator bounds are on the direct sum, and the cross bounds are total Frobenius bounds. Put $d=D_U/64$ and $F=D_E-d$. The positive inverse product on Frobenius matrices has norm at most $t^{-2}$. Changing the source costs at most $(2\|d\|_F\|F\|_F+\|F\|_F^2)/t$, the first term of $\varepsilon_{\rm par}$. Changing the two class inverses one at a time has superoperator norm at most $2\Delta_T/t^3$; multiplying by $t\|d\|_F^2$ gives its second term. Hence
+
+$$
+ \left|\Phi_E(t)-\frac1{64}\Phi_U(64t)\right|
+ \le\varepsilon_{\rm par}(T,t),\qquad
+ W_t(A_U/64,C_U/64,D_U/64)=\frac1{64}\Phi_U(64t).
+ \tag{118.15}
+$$
+
+In the last identity $W_t(A,C,D)$ denotes the full Wiener functional of that triple, sectorwise or summed. The scale is exactly $64t$, not $t$. No inverse of an unrelated compressed block or complex continuation of the parity error is used.
+
+*Proof, finite auxiliary tails.* Write $Y_\delta=4/[5(1+\delta)]$, $\beta_\delta=(1+\delta)/225$ and
+
+$$
+ a_\delta=8/25-\beta_\delta(\cosh Y_\delta-1),\qquad
+ M_\delta=1+\frac{3\beta_\delta^2\sinh^2Y_\delta}{4a_\delta}.
+$$
+
+In the complex strip the real entries are at least $a_\delta>0$ and each real column sums to one. The three imaginary sine squares sum to $3/2$. The estimate $|x+iy|\le x+y^2/(2a_\delta)$ therefore gives column modulus sum at most $M_\delta$. Principal square roots are holomorphic and periodic in the strip. Use the SAME complex angle on every transition of each true block. Nonnegative modulus-transfer path summation, with the existing stationary factors, yields
+
+$$
+ \sum_{z\ {\rm closed}}\|v_{\delta,z}(\theta+iY_\delta)\|^2\le M_\delta^T.
+$$
+
+Null orientation averaging is a contraction. Shifted Parseval bounds the Fourier-tail trace past $m_\delta$ by $2M_\delta^T e^{-2(m_\delta+1)Y_\delta}$. On $[0,4/5]$, $\sinh Y\le(9/8)Y$ and $\cosh Y-1\le(9/16)Y^2$ give
+
+$$
+ a_\delta\ge199/625,\quad \beta_\delta\sinh Y_\delta\le1/250,\quad
+ \log M_\delta\le3/79600,\quad
+ 2(m_\delta+1)Y_\delta\ge T/7500,\quad
+ 1/7500-3/79600=\eta.
+$$
+
+Each class tail is at most $2e^{-\eta T}$, already summed over endpoints; there is no $3^B$ or $9^B$ loss. Apply Lemma 118.1 to the unmasked full and Fourier-substate physical operators at ridge $64t$:
+
+$$
+ 0\le\frac1{64}\Phi_U(64t)-J_T(t)\le\frac1{16}e^{-\eta T},\qquad
+ |\Phi_c(t)-J_T(t)|\le\varepsilon_T(t).
+ \tag{118.16}
+$$
+
+This proves the second comparison using (118.11) and (118.15). It controls physical amplitudes before inverses, without a signed Loewner comparison between geometric and arithmetic angular kernels.
+
+*Proof, both true low cuts.* In the original class eigenbases, $D_{ab}=\sqrt{\lambda_a\mu_b}\langle u_a,v_b\rangle$, with orthonormal supported eigenvectors within each class. At $t\ge p$ a row $\lambda_a\le p$ contributes at most $\lambda_a\le p$, by Bessel's inequality; the same holds for columns $\mu_b\le p$. The total central label dimensions satisfy
+
+$$
+ \sum_{z\ {\rm closed}}(\dim A+\dim C)
+ \le3^B[(T/9000+3)+(T/4500+3)]=d_c(T).
+$$
+
+Among remaining above-$p$ pairs, $\lambda\ge u$ OR $\mu\ge u$ implies $t/[(\lambda+t)(\mu+t)]\le1/u$. The full even real cross kernel is nonnegative and at most the unsigned one; its squared Haar integral is at most $R_0^{2B}p$ by the actual Perron bound. Positive central deletion cannot increase the unweighted cross trace, so $\|D\|_F^2\le R_0^{2B}p$. This positivity is used BEFORE Fourier or spectral filtering. Consequently
+
+$$
+ 0\le\Phi_c(t)-L_T(t)\le H_T.
+ \tag{118.17}
+$$
+
+Theorem 100.6/(100.18), contracted to the actual orientation, mask and central component, gives
+
+$$
+ \sum_{z\ {\rm closed}}\|D_B\|_F^2
+ \le c_\times^{-2B}p\,e^{-2ND_\tau},\qquad
+ |\sqrt{L_T(t)}-\sqrt{G_T(t)}|\le b_T(t).
+ \tag{118.18}
+$$
+
+The second inequality follows AFTER the physical estimate by the true spectral cuts, $W_t(S)\le\|S\|_F^2/t$ and the weighted Hilbert norm triangle inequality. It keeps the mixed term; good/bad orthogonality is not presumed to survive the cuts. Combining (118.16)–(118.18) proves both sides of (118.13). Every step restricts to any subset of closed tuples with the same global budgets. $\square$
+
+### 118.4. Exact rates, uniformity and the remaining W5
+
+**Corollary 118.4 (Rate equivalence and conditional slower physical transfer).** On EACH specified even-$T$ legal supply sequence with $B=o(T)$,
+
+$$
+ \sup_{p\le t\le1}\varepsilon_T(t)=o(p),\qquad
+ \sup_{p\le t\le1}b_T(t)^2=o(p),\qquad
+ H_T=e^{-ET+o(T)}.
+ \tag{118.19}
+$$
+
+The last term is at the $E$ scale and is NOT generally $o(p)$. There is one remainder uniform over the full ridge interval and all closed endpoint tuples on the specified sequence. No universal remainder over all $B=o(T)$ sequences is asserted. With that interpretation,
+
+$$
+ \sup_{p\le t\le1}G_T(t)\le e^{-ET+o(T)}
+ \quad\Longleftrightarrow\quad
+ \sup_{p\le t\le1}J_T(t)\le e^{-ET+o(T)}.
+ \tag{118.20}
+$$
+
+Sum and maximum versions over closed tuples are equivalent at this rate. If an ACTUAL computed auxiliary score on an unbounded subsequence satisfies $J_T(t_T)=e^{-aT+o(T)}$, $a<E$, $p\le t_T\le1$, then $G_T(t_T)=J_T(t_T)(1+o(1))=e^{-aT+o(T)}$. The same implications apply to a specified tuple or chosen subset.
+
+*Proof.* Exact margins are
+
+$$
+ \begin{aligned}
+ \Gamma-E_{\max}&=22384357/55705849110000>0,\\
+ \eta-E_{\max}&=832733291/18568616370000>0,\\
+ 3/512-2E_{\max}&=9169171/1592484352>0,\\
+ \frac{2D_\tau}{7}&\ge\frac{(p_\times-1/100)^2}{7p_\times(1-p_\times)}
+ =\frac{86129515937358619480152030724081}{25956763263048367845010123431415808}
+ >0.00331819>E_{\max}.
+ \end{aligned}
+ \tag{118.21}
+$$
+
+Moreover $\alpha\ge3/512$, $T/7-B\le N\le T/7$, and, for every $t\ge p$,
+
+$$
+ \varepsilon_{\rm par}(T,t)
+ \le R_0^B\Delta_T/32+\Delta_T^2+R_0^{2B}\Delta_T/(2048p).
+$$
+
+Since $\log\Delta_T=-\alpha T+O(B)$, these bounds prove (118.19). Only $e^{O(B)}$ and polynomial-$T$ losses occur. Neither $B\log T=o(T)$, fixed $B$, positive limiting block fractions nor a linear longest block is required. The number of closed tuples is $3^B=e^{o(T)}$. Apply both finite inequalities (118.13) to prove (118.20). If $a<E$, then $\varepsilon_T+H_T=o(J_T)$ and $b_T=o(\sqrt{J_T})$, so both bounds are $J_T(1+o(1))$. $\square$
+
+The concrete unresolved mathematical step in this closed/global-even/$h=1$ component is the upper rate of $J_T$ in (118.20), equivalently the actual good low/low source rate, with the stated uniformity. No upper rate for $J_T$ and no slower unbounded physical subsequence are proved here. The native bound (118.10) is stability under central deletion, not that missing rate. The eigenvalue-pair source distribution inside the auxiliary Grams remains uncontrolled. The supplied abstract square-root-ridge obstruction is not used as an MPS counterexample.
+
+The broader original W5 remains exactly (111.23): for each fixed contrast and EACH specified legal sparse supply sequence, $\max_{\nu,\,0\le m\le\lfloor ET/\log2\rfloor}\Phi_\nu(2^{-m})\le e^{-ET+o(T)}$ with ONE remainder uniform over ALL original sectors and scales. Here $\nu$ includes every original endpoint and mask, with original orientation interactions. The present reduction treats only closed endpoints, the sole global even mask and $h=1$; it makes no ordered-open-endpoint, other-mask, other-contrast or energy-level arbitrary-prior extension. It establishes neither original (61.5), the unrestricted minimax exponent, an attained slower physical rate nor a new all-sector full-floor interval. Earlier original quantifiers and conditional transfers remain outstanding.
+
+### 118.5. Attribution and exact portable evidence
+
+The credited inputs are the original stationary model and priors, pair bracket, parity transfer, positive trace deletion, pattern projections and source bound, orientation reduction and true spectral bands in §§90,92–94,98–100,109,111,115–117. The supplied author contributes the ridge-uniform physical deletion lemma, its native good-source application, exact Wiener parity comparison, finite transfer approximation and TWO-SIDED source-bearing low/low reduction. The independent audit approves precisely that scope without mathematical correction. This rendering preserves their authorship. Existing external/source attribution in the earlier volumes is retained; this is `repo-derived`, with no new external literature-priority claim.
+
+Provenance: the supplied proof and audit were sequential products of their respective author and independent scientific reviewer. The retained artifacts identify separate author and independent scientific-audit roles; exact historical model versions are not established by those artifacts. This preparation uses the user-designated Q6.1 lone writing slot, `theory-volume-template` and `codex-theory-ingest`; it adds no new review seat, delegation, Pro consultation or consensus vote. The recorded independent APPROVE is confined to (118.10), (118.13) and (118.19)–(118.20). No Lean/kernel verification, frozen coverage, official acceptance or publication is claimed by this preparation.
+
+The small [portable packet](../../../replay/mps-ridge-transfer-118/README.txt) retains the byte-exact [author proof](../../../replay/mps-ridge-transfer-118/author/proof.txt), [checker](../../../replay/mps-ridge-transfer-118/author/checks.py) and verification JSON, together with the byte-exact [audit](../../../replay/mps-ridge-transfer-118/independent/audit.txt), [independent checker](../../../replay/mps-ridge-transfer-118/independent/independent_recheck.py), replay output and verification receipts. Its manifest lists every file's hash and length. The proof SHA-256 is `730c6dfd2c8b949dbe049fe8a7f2343e8518287a3bd0458805f902392e2a3c67`; the audit SHA-256 is `4be0faadfe754276c703657b2af648a8aacced225a5a6c351f826c2707c6c5d3`.
+
+The author's unchanged checks cover exact rational rate gaps, 36 scalar assertions including the $64t$ scale, nine exact noncommuting deletion/push-through controls for three contractions, and legal-count physical fixtures $(8)$, $(4,4)$ and $(2,2,2,2)$ at 256-bit ball precision. They retain complex source entries and reconstruct the ONE 512-character/$3\times3$ transfer filter. The audit reran all four author callbacks and matched every source, rates, deletion and physical field, including all three Gram hashes and interval strings. This is replay of the author implementation, distinguished from the separate independent implementation.
+
+The independent script imports no author checker. It reconstructs the chart from the original real frame, rechecks exact rate constants, and uses supply $(3,7)$ at closed tuple $((0,0),(0,0))$: both true lengths are odd, so per-block even resetting gives zero cells, while ONE aggregate even mask has 38 legal count cells. It independently constructs full/central algebraic Grams, checks Hermiticity and orientation-source equality, runs three diagnostic physical deletion ridges and three exact noncommuting projection controls, and verifies all 512 characters at 256 bits, with eight gauges and zero-containing difference $[\pm2.98\cdot10^{-78}]$. These finite diagnostic ridges certify identities and inequalities, not nonempty original low bands or an asymptotic rate.
+
+The packet includes one compressed data snapshot of each pinned source volume for offline identity checks, not a checkout. In base/I/II order their SHA-256 values are `b12ee8e95bb276fce600b453f83b969bd26cba49f227ff32440dc4d0eaea67d9`, `76e3a6dbb3b46133c8eb25fc9a849a78c541cbe96c16915f0e7fb0af0602fd5d`, `d18b08e0d4596ad3118bed3323b1394d7376829f42a4bd3dda5397284dbd9228`. Install the versions in `requirements.txt` if needed, then run `python3 -B replay/mps-ridge-transfer-118/run.py --output /new/output-directory`. The adapter verifies hashes, routes only the recorded immutable source reads and machine-specific input paths to the packet, bypasses the author's output-writing main, and executes the exact unchanged mathematical routines of both checkers. It compares every mathematical result field with the preserved receipts, excluding only elapsed time from the independent result; all mathematical fields, including diagnostic machine floats and interval strings, must match exactly. The preparation's observed fresh replay and append-only/capacity checks are in its publication envelope. Ingestion and remote publication remain the publication owner's actions.
+
+## 追加锚（本行以下为增补区）

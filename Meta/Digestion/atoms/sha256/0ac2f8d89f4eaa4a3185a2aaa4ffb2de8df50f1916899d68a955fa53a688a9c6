@@ -1,0 +1,41 @@
+**Lemma 118.1 (Ridge-uniform deletion for every physical contraction).** For positive finite-rank physical operators $Q_0,Q_1$, a contraction $K$ and $t>0$, put
+
+$$
+ f_t(x)=\frac{x}{x+t},\qquad
+ \mathcal B_t(Q_0,Q_1;K)=t\operatorname{Tr}[f_t(Q_0)Kf_t(Q_1)K^*].
+$$
+
+If $0\le Q'_i\le Q_i$, then
+
+$$
+ 0\le\mathcal B_t(Q_0,Q_1;K)-\mathcal B_t(Q'_0,Q'_1;K)
+ \le\operatorname{Tr}(Q_0-Q'_0)+\operatorname{Tr}(Q_1-Q'_1).
+ \tag{118.7}
+$$
+
+For syntheses $Q_0=ZZ^*$, $Q_1=YY^*$, $A=Z^*Z$, $C=Y^*Y$, one has exactly
+
+$$
+ \mathcal B_t(Q_0,Q_1;K)
+ =t\left\|(A+tI)^{-1/2}Z^*KY(C+tI)^{-1/2}\right\|_F^2.
+ \tag{118.8}
+$$
+
+*Proof.* The identity $Z(A+tI)^{-1}Z^*=f_t(Q_0)$, its right-class counterpart and trace cyclicity prove (118.8), without commuting the class states. Since $f_t(Q)=I-t(Q+tI)^{-1}$, it is operator monotone and a positive contraction. For $Q(s)=Q'+sD$, $D\ge0$,
+
+$$
+ \frac{d}{ds}\operatorname{Tr}f_t(Q(s))
+ =t\operatorname{Tr}[(Q(s)+tI)^{-1}D(Q(s)+tI)^{-1}]
+ \le\operatorname{Tr}(D)/t.
+$$
+
+Pair the positive difference in the first argument with $Kf_t(Q_1)K^*\le I$ and multiply by $t$; the cost is at most $\operatorname{Tr}D$. Change the other argument in the same manner. All operators may be restricted to their finite-dimensional common physical span. This proves (118.7), with constants independent of ridge, dimension, smallest eigenvalue and $K$. $\square$
+
+Set $\Gamma=917/17910000$ and retain the EXACT original deletion budget
+
+$$
+ \tau_c(T)=4\,144^9(1+79^2T^2)75^{-T}
+              +4(200/199)^9e^{-\Gamma T}.
+ \tag{118.9}
+$$
+

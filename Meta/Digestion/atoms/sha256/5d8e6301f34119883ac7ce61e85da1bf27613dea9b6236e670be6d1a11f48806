@@ -1,0 +1,24 @@
+### 118.3. The two-sided finite reduction
+
+Define the following explicit budgets, all retaining their original constants:
+
+$$
+ \begin{aligned}
+ R_0&=79/72,\quad \kappa=(125/128)^{1/4},\quad
+ \alpha=-\log\kappa,\quad \Delta_T=R_0^B\kappa^{T-3B},\\
+ \eta&=571/5970000,\\
+ \varepsilon_{\rm par}(T,t)
+ &=p\left[\frac{R_0^B\Delta_T/32+\Delta_T^2}{t}
+              +\frac{R_0^{2B}\Delta_T}{2048t^2}\right],\\
+ \varepsilon_T(t)&=\tau_c(T)+\varepsilon_{\rm par}(T,t)
+                          +\frac1{16}e^{-\eta T},\\
+ d_c(T)&=3^B(T/3000+6),\qquad
+ H_T=p[d_c(T)+R_0^{2B}T^{3/2}],\\
+ c_\times&=13814/13819,\qquad
+ p_\times=3098986675611904/77883695068359375,\\
+ D_\tau&=D_{\rm Bern}(1/100\Vert p_\times),\qquad
+ b_T(t)=c_\times^{-B}\sqrt{p/t}\,e^{-ND_\tau}.
+ \end{aligned}
+ \tag{118.12}
+$$
+

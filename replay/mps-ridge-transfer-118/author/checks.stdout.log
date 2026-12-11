@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "elapsed_seconds": 127.431799542,
+  "physical_fixtures": 3,
+  "exact_deletion_controls": 9,
+  "verification": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/mps-physical-ridge-continuation/verification.json"
+}
