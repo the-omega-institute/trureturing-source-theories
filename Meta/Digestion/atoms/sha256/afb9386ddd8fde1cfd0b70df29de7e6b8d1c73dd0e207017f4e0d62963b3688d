@@ -1,0 +1,15 @@
+### 105.2. A finite tree with exact original budgets
+
+For $X,Y>0$ let $X\#_tY=X^{1/2}(X^{-1/2}YX^{-1/2})^tX^{1/2}$. Choose fixed $w\in(0,1)$ and put
+
+$$
+\begin{gathered}
+\beta=\frac w{2-w},\qquad r=\frac{1-w}{2-w},\\
+A_m=\tau_{1,C+D,m},\quad B_m^{\rm lab}=\tau_{2,C,m},\quad E_m^{\rm lab}=\tau_{2,C+D,m},\\
+S_{0,m}=A_m\#_wE_m^{\rm lab},\qquad
+S_{n+1,m}=(S_{n,m}\#_{1/2}A_m)\#_\beta B_m^{\rm lab}.
+\end{gathered}\tag{105.5}
+$$
+
+Here $B_m$ without the superscript still denotes the cutoff error in (105.4). The iteration depth $n$ is finite and fixed independently of $m$ and of the physical cut position $N_m$.
+

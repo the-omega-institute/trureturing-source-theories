@@ -1,0 +1,104 @@
+{
+  "status": "PASS",
+  "precision_digits": 65,
+  "check_count": 13,
+  "checks": [
+    {
+      "name": "32-dimensional ordinary Petz sandwich None",
+      "passed": true
+    },
+    {
+      "name": "Petz trace normalization None",
+      "passed": true
+    },
+    {
+      "name": "faithful input and return None",
+      "passed": true
+    },
+    {
+      "name": "32-dimensional ordinary Petz sandwich 4",
+      "passed": true
+    },
+    {
+      "name": "Petz trace normalization 4",
+      "passed": true
+    },
+    {
+      "name": "faithful input and return 4",
+      "passed": true
+    },
+    {
+      "name": "common decoupled tail drops out",
+      "passed": true
+    },
+    {
+      "name": "reusing uncut reference changes actual return",
+      "passed": true
+    },
+    {
+      "name": "positive finite cut error 6",
+      "passed": true
+    },
+    {
+      "name": "positive finite cut error 8",
+      "passed": true
+    },
+    {
+      "name": "positive finite cut error 10",
+      "passed": true
+    },
+    {
+      "name": "positive finite cut error 12",
+      "passed": true
+    },
+    {
+      "name": "observed cutoff decay",
+      "passed": true
+    }
+  ],
+  "full_fock_rows": [
+    {
+      "cut_bond": null,
+      "sandwich_error": "9.6439359917872956029025116800238627e-67"
+    },
+    {
+      "cut_bond": [
+        4,
+        5
+      ],
+      "sandwich_error": "1.1869459682199748434341552836952446e-66"
+    }
+  ],
+  "wrong_uncut_reference_error": "2.8237442444055695939964696825563252e-13",
+  "cutoff_rows": [
+    {
+      "cut_bond": [
+        6,
+        7
+      ],
+      "observed_symbol_error": "2.7249053639565191244705809427939767e-17"
+    },
+    {
+      "cut_bond": [
+        8,
+        9
+      ],
+      "observed_symbol_error": "5.7669613596505335466995158761226799e-23"
+    },
+    {
+      "cut_bond": [
+        10,
+        11
+      ],
+      "observed_symbol_error": "1.2205159739998715325222426486325163e-28"
+    },
+    {
+      "cut_bond": [
+        12,
+        13
+      ],
+      "observed_symbol_error": "2.5830921767600655526817882970443428e-34"
+    }
+  ],
+  "scope": "Finite algebra and common-reference/cut verification. These arbitrary small perturbations are not the exact entropy-tied 104.2 family. They do not certify a half-line inverse radius or an asymptotic contour constant."
+}

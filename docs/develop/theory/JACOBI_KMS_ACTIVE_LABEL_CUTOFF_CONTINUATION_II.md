@@ -1,0 +1,272 @@
+# Jacobi KMS active-label cutoff — Continuation II
+
+This append-only successor continues [Continuation I, §§91–104](JACOBI_KMS_ACTIVE_LABEL_CUTOFF_CONTINUATION_I.md), whose 4,962 lines leave insufficient capacity for this proof. Existing numbering, manuscript bytes and source attribution are retained. The atomizer is `generic-v1`; corrections and further results belong after the terminal append anchor. These are ordinary mathematical proofs and finite supporting checks. Lean/kernel coverage and frozen acceptance remain outstanding.
+
+## 105. Three original labels strictly improve the optimized pair converse
+
+This section continues §104 at immutable Theory revision `013b719c03379627d4afb6152c666f40ed6ed67f`. It publishes the [original author proof](../../../replay/jacobi-105/proof.txt), with its [independent audit](../../../replay/jacobi-105/audit.txt) and [minor numerical correction](../../../replay/jacobi-105/correction.txt). It improves a converse within the original physical continuum; the sharp unrestricted coefficient and matching achievability remain open. The existing formalization track is [request #1126](https://github.com/the-omega-institute/trureturing-requests/issues/1126).
+
+### 105.1. Literal physical family and fixed-parameter limits
+
+Retain [preceding-volume Proposition 2.1](JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md) and every smallness, positive-bond inverse-chart and faithful-collar hypothesis of (104.1)–(104.3). At inverse temperature one, $H_0$ is the connected zero-onsite Jacobi half-line, with hopping $t_{\rm ref}>0$ except $0<s_{\rm ref}<t_{\rm ref}$ on $(4,5)$. The retained inclusion $E$ starts at physical site $2$, and $O$ observes physical sites $1,2$. The fixed reference and actual ordinary Petz map are
+
+$$
+\begin{gathered}
+D_0=f_0(H_0),\quad B_0=E^*D_0E,\quad A_0=g_0(D_0)E g_0(B_0)^{-1},\\
+C_W=f_0(H_0+W),\quad R_W=D_0+A_0(E^*C_WE-B_0)A_0^*,\quad
+\mathcal F(W)=(O^*C_WO,O^*R_WO),\\
+f_0(x)=(1+e^x)^{-1},\qquad g_0(x)=\sqrt{x(1-x)}.
+\end{gathered}\tag{105.1}
+$$
+
+All preparations use this one fixed $\mathcal F^{-1}$, with four onsite and first-two-bond coordinates, on a compact faithful interior subchart. In the fixed $(H,L)$ orbital order put
+
+$$
+\begin{gathered}
+V=p(1-p),\quad \delta=1-2p>0,\quad \theta=\log\frac p{1-p},\quad
+\xi=-2\theta,\quad \rho=\operatorname{diag}(V,(1-p)^2,p^2,V),\\
+I_1(t)=\log(1-p+pe^t)-pt,\quad I_2(t)=\log(1+2V(\cosh t-1)),\\
+I_1(a)=I_2(b)=I>0,\quad 0<a<\xi,\quad u=(\xi-a)/2,\quad v=\xi/2,\quad d=v-u>0.
+\end{gathered}\tag{105.2}
+$$
+
+Fix finite $D>0$ and sufficiently large finite $C>2$ before $m\to\infty$. Write $\Lambda=\{1,2\}\times[C,C+D]$, $s_1(c)=c$, $s_2(c)=c-1$. Assume $h_m\to0$, $\sqrt m\,h_m^2\to\infty$, and set $M_m=mh_m^2$. Either sign of $h_m$ is allowed. For each original label use the unique nearby **exact** roots
+
+$$
+\begin{gathered}
+I_1(t_1)+\delta(\xi-t_1)\sin^2(ch_m)=I,\qquad
+I_2(t_2)+\delta\xi\sin^2((c-1)h_m)=I,\\
+q_1(t)=(1-p,(1+e^{-\theta-t})^{-1}),\quad
+q_2(t)=((1+e^{\theta-t})^{-1},(1+e^{-\theta-t})^{-1}),\\
+L_{j,c,m}=\operatorname{Rot}(-s_j(c)h_m)\operatorname{diag}q_j(t_j)
+\operatorname{Rot}(-s_j(c)h_m)^{\mathsf T},\\
+W_{j,c,m}=\mathcal F^{-1}(\operatorname{diag}(1-p,p),L_{j,c,m}),\quad
+\tau_{j,c,m}=\operatorname{Dens}(L_{j,c,m}),\\
+\operatorname{Dens}(L)=\det(I-L)\oplus[L-\det(L)I_2]\oplus\det L.
+\end{gathered}\tag{105.3}
+$$
+
+The common uncut null is $\rho$ and every full-density center is exactly $D(\rho\Vert\tau_{j,c,m})=I$. The first branch has middle half-gap $u+O_{C,D}(h_m^2)$; the second has exactly $v$. All four Fock sectors and positive preparation bonds remain present. Arbitrarily large finite $C$ is compatible with the fixed chart because its angles still tend to zero. This does not assert a physical realization of arbitrary numerical $u,v$ outside the inherited chart.
+
+Choose one physical cut $N_m$ for the reference and every preparation, delete $(N_m,N_m+1)$, and recompute (105.1) with that cut reference and its retained compression. Denote the actual cut states by $\widehat\rho_{\lambda,m},\widehat\tau_{\lambda,m}$. The inherited uniform bounds are
+
+$$
+e^{-K B_m}\tau_{\lambda,m}\preceq\widehat\tau_{\lambda,m}\preceq e^{K B_m}\tau_{\lambda,m},\qquad
+\sup_\lambda D_{\rm tr}(\widehat\rho_{\lambda,m}^{\otimes m},\rho^{\otimes m})
+\le K\sqrt m B_m=o(1),\quad B_m=o(m^{-1/2}).\tag{105.4}
+$$
+
+One sufficient choice is $N_m-4-(\log m)/(2\kappa)\to\infty$ for the contour rate $B_m\le C_0e^{-\kappa(N_m-4)}$. Cut nulls need not coincide. Define $H_m^\varepsilon(C,D)$ exactly as in §104: the largest $R$ attainable by a physical effect $0\preceq T\preceq I$ with every separate cost $\operatorname{Tr}\widehat\tau_{\lambda,m}^{\otimes m}T\le e^{-R}$ and worst cut-null rejection at most $\varepsilon$. One original label is chosen for the entire tensor row.
+
+### 105.2. A finite tree with exact original budgets
+
+For $X,Y>0$ let $X\#_tY=X^{1/2}(X^{-1/2}YX^{-1/2})^tX^{1/2}$. Choose fixed $w\in(0,1)$ and put
+
+$$
+\begin{gathered}
+\beta=\frac w{2-w},\qquad r=\frac{1-w}{2-w},\\
+A_m=\tau_{1,C+D,m},\quad B_m^{\rm lab}=\tau_{2,C,m},\quad E_m^{\rm lab}=\tau_{2,C+D,m},\\
+S_{0,m}=A_m\#_wE_m^{\rm lab},\qquad
+S_{n+1,m}=(S_{n,m}\#_{1/2}A_m)\#_\beta B_m^{\rm lab}.
+\end{gathered}\tag{105.5}
+$$
+
+Here $B_m$ without the superscript still denotes the cutoff error in (105.4). The iteration depth $n$ is finite and fixed independently of $m$ and of the physical cut position $N_m$.
+
+**Lemma 105.1 (Three whole-row costs).** For every integer $n\ge0$, every row and every integer $\ell\ge1$,
+
+$$
+S_{n,m}^{\otimes\ell}\preceq(1-w)A_m^{\otimes\ell}
++w(1-r^n)(B_m^{\rm lab})^{\otimes\ell}+wr^n(E_m^{\rm lab})^{\otimes\ell}.\tag{105.6}
+$$
+
+*Proof.* The mean respects direct sums and tensor powers, is monotone, and satisfies $X\#_tY\preceq(1-t)X+tY$. Apply this arithmetic bound at every node directly on the $\ell$-copy carrier. One cycle multiplies the previous leaf coefficients by $r=(1-\beta)/2$ and adds $(r,\beta,0)$. Starting from $(1-w,0,w)$, the identities $r(1-w)+r=1-w$ and $rw+\beta=w$ give (105.6). Its right side consists of whole powers of the three true preparations. Tracing against any positive effect transfers their separate equal budgets to $S_{n,m}^{\otimes m}$ without a prefactor or any commutation assumption. The synthetic mean is not normalized or asserted to be a physical return. $\square$
+
+If $E_m^{\rm lab}=B_m^{\rm lab}$ then every cycle equals $A_m\#_wB_m^{\rm lab}$ exactly. Indeed, with $G_t=A\#_tB$,
+
+$$
+G_s\#_qG_t=G_{(1-q)s+qt},\qquad (1-\beta)w/2+\beta=w.\tag{105.7}
+$$
+
+Congruence reduction to powers of $A^{-1/2}BA^{-1/2}$ proves the geodesic identity even for noncommuting $A,B$.
+
+### 105.3. Angular attenuation and the exact sign threshold
+
+Put $H=u+wd$, $J=u+wd/2$ and
+
+$$
+z=\frac{\sinh(wd)}{\sinh d}\frac{\sinh v}{\sinh H},\qquad
+\chi=\frac{\sinh(wd/2)}{\sinh(wd)}
+\frac{\sinh((1-w)d)}{\sinh((1-w/2)d)},\qquad
+e_n=wv r^n-Hz\chi^n.\tag{105.8}
+$$
+
+**Lemma 105.2 (Strict attenuation and eventual gain).** For every $0<u<v$ and $0<w<1$, $0<\chi<r<1$ and $Hz>wv$. The influence of the third label's axis on $S_{n,m}$ to first order in $h_m$ is $z\chi^n$. Writing $\mathcal A=Hz/(wv)>1$ and $\kappa_{\rm loop}=\log(r/\chi)>0$, one has exactly
+
+$$
+e_n=wv r^n[1-\exp(\log\mathcal A-n\kappa_{\rm loop})],\qquad
+e_n>0\ \Longleftrightarrow\ n>\frac{\log\mathcal A}{\kappa_{\rm loop}}.\tag{105.9}
+$$
+
+Equality and the opposite strict inequality hold at and below the real threshold respectively. The minimal strictly positive integer depth is its floor plus one.
+
+*Proof.* On determinant-one middle matrices, (104.8) gives the first-order output axis for gaps $x,y$ and axes $s,q$ as $(1-z_0)s+z_0q$, where
+
+$$
+z_0=\frac{\sinh(t(y-x))}{\sinh(y-x)}\frac{\sinh y}{\sinh((1-t)x+ty)}.
+$$
+
+The base gaps in one cycle are $H\to J\to H$. The two retained-axis factors have product $\chi$; the intermediate $\sinh H/\sinh J$ cancels its inverse. The initial third-label response is $z$. Strict convexity of $\sinh$ and $\sinh0=0$ make the first factor of $\chi$ strictly smaller than $1/2$ and the second strictly smaller than $(1-w)/(1-w/2)$. Their product is less than $r$. For $f(x)=x\coth x$ and $\mathcal R=\sinh u\sinh v/\sinh d$, the identity from (104.4) gives
+
+$$
+Hz-wv=\mathcal R[(1-w)f(u)+wf(v)-f(H)]>0,
+$$
+
+since $f''(x)=2\operatorname{csch}^2x(x\coth x-1)>0$. Factoring $e_n$ proves every sign assertion. $\square$
+
+There is no depth uniform over near-coincident gaps. For fixed $u>0,w\in(0,1)$ and $d\downarrow0$, $\log(\chi/r)=-wd^2/6+O(d^4)$ and $\log\mathcal A=(1-w)(\coth u-1/u)d+O(d^2)$, so the threshold is $6(1-w)(\coth u-1/u)/(wd)+O(1)$. After becoming positive, $e_n/(wv r^n)\to1$ while $e_n\to0$; optimal depth is not evaluated.
+
+### 105.4. Exact full-density coefficient
+
+For positive gaps $x,y$ and weight $t$, use $P_{x,y;t},Q_{x,y;t}$ from (104.4), with their analytic signed-gap continuation for $y<x$. Explicitly let $d_0=y-x$, $H_0=(1-t)x+ty$ and
+
+$$
+\begin{gathered}
+a_0=\frac{\sinh((1-t)d_0)}{\sinh d_0},\quad b_0=\frac{\sinh(td_0)}{\sinh d_0},\\
+a'_0=\frac{(1-t)\cosh((1-t)d_0)-a_0\cosh d_0}{\sinh d_0},\quad
+b'_0=\frac{t\cosh(td_0)-b_0\cosh d_0}{\sinh d_0},\\
+\mathcal R_0=\frac{\sinh x\sinh y}{\sinh d_0},\quad
+z_0=\frac{b_0\sinh y}{\sinh H_0},\quad
+T_0=-\frac{2\mathcal R_0(a'_0\cosh x+b'_0\cosh y)}{\sinh H_0},\\
+P_{x,y;t}=4(H_0z_0-ty),\qquad Q_{x,y;t}=2ty-2H_0z_0^2-T_0.
+\end{gathered}\tag{105.10}
+$$
+
+At $x=y$ the removable values are $z_0=t$, $P=0$ and $Q=2t(1-t)(x-\sinh x\cosh x)$. Represent a leaf by $(x,s,K)=(\text{half-gap},\text{axis},0)$, and define
+
+$$
+(x,s,K)\operatorname{JOIN}_t(y,q,L)
+=\big((1-t)x+ty,(1-z_0)s+z_0q,
+(1-t)K+tL+P_{x,y;t}s(s-q)+Q_{x,y;t}(s-q)^2\big).\tag{105.11}
+$$
+
+Start with $(u,C+D,0),(v,C-1,0),(v,C+D-1,0)$ and perform the joins in (105.5). Call the final third coordinate $K_n(C,D;w)$.
+
+**Proposition 105.3 (Full Fock expansion and affine displacement).** For the exact family (105.3),
+
+$$
+I-D(\rho\Vert S_{n,m})=\delta K_n(C,D;w)h_m^2+O_{C,D,n,w}(h_m^4),\qquad
+K_n(C,D;w)=C[(D+1)P_w+4De_n]+b_n(D;w),\tag{105.12}
+$$
+
+where $P_w=P_{u,v;w}$ and $b_n$ is the recurrence (105.11) with the polynomial offsets $(D,-1,D-1)$, equivalently its value at $C=0$.
+
+*Proof.* Let $\alpha=(1-w,w(1-r^n),wr^n)$. Direct-sum compatibility makes the vacuum and double-sector logarithms the exact weighted scalar logs. The identity $\det(X\#_tY)=(\det X)^{1-t}(\det Y)^t$ makes the middle logarithmic defect traceless. Therefore, on the complete Fock carrier,
+
+$$
+\Delta=\log S_{n,m}-\sum_i\alpha_i\log\tau_i,\qquad
+I-D(\rho\Vert S_{n,m})=\operatorname{Tr}\rho\Delta=\delta\Delta_{HH}.\tag{105.13}
+$$
+
+Scalar middle masses cancel; no conditioning on one particle occurs. The single-join angular expansion (104.9) supplies the last two terms of (105.11), and telescoping the subtree defects supplies the weighted prior coefficients. At aligned axes the defect vanishes identically for arbitrary gaps and scalar masses. Analyticity on the faithful chart, simultaneous angle reversal and the even exact roots imply that inserting their $O(h_m^2)$ gap shifts affects this diagonal defect only at order $h_m^4$. This proves the first expansion uniformly on the fixed compact label interval, including coincident or reversed intermediate gaps.
+
+For the affine assertion remove the common rotation $-Ch_m$ and let $q_i$ be the three remaining offsets and $s_{\rm out}$ the output axis. The first off-diagonal logarithmic defect is $2[\sum_i\alpha_i x_iq_i-Hs_{\rm out}]h_m$. Rotating back contributes $4C[\sum_i\alpha_i x_iq_i-Hs_{\rm out}]h_m^2$ to its $HH$ entry. There is no $C^2$ term because the zeroth-order defect vanishes. When the third leaf equals $B_m^{\rm lab}$, (105.7) gives the bracket $(Hz-wv)(D+1)$. Raising only its offset by $D$ changes the weighted sum by $wv r^nD$ and the output term by $Hz\chi^nD$. Since $P_w=4(Hz-wv)$, (105.12) follows. These offset coordinates do not assert a physical experiment at $C=0$. $\square$
+
+### 105.5. Strict improvement over all single two-label means
+
+Let $w_*\in(0,1/2)$ be the unique maximizer of $P_w$ from (104.6), characterized by $f'(u+w_*d)=(f(v)-f(u))/d$, and set $P_*=P_{w_*}$. Choose a fixed integer $n$ satisfying (105.9) at $w=w_*$. The optimized pair envelope is exactly
+
+$$
+K_{\rm pair}(C,D)=\max_{0\le w\le1}\{(C+D)(D+1)P_w+(D+1)^2Q_w\}
+=C(D+1)P_*+O_D(1).\tag{105.14}
+$$
+
+This is Theorem 104.1's maximum over both original label coordinates and all weights, not merely the midpoint or the fixed weight $w_*$. For completeness its global coordinate step uses the continuous endpoint extension of $Q_w/P_w$. With $K_0=\max_{[0,1]}|Q_w/P_w|$, $C>D+1+2K_0(D+1)$ makes $F_w(s,t)=P_ws(s-t)+Q_w(s-t)^2$ strictly increasing in $s$ and decreasing in $t$ on $[C,C+D]\times[C-1,C+D-1]$, uniformly in interior $w$. Same-branch coefficients are nonpositive. Strict concavity of $P_w$ and bounded $Q''_w$ give the optimized weight and expansion (104.6).
+
+**Theorem 105.4 (Strict three-label physical converse).** For every source-admissible pair $0<u<v$ and every fixed finite $D>0$, the finite depth just chosen has, for every sufficiently large fixed finite $C$,
+
+$$
+K_3:=K_n(C,D;w_*)>K_{\rm pair}(C,D),\qquad
+K_3-K_{\rm pair}=4De_n C+O_D(1),\quad e_n>0.\tag{105.15}
+$$
+
+With the original exact entropy roots, full Fock states and physical common cuts, for every fixed $0<\varepsilon<1$,
+
+$$
+H_m^\varepsilon(C,D)\le mI-\delta K_3M_m+o(M_m).\tag{105.16}
+$$
+
+More strongly, if $R_m=mI-kM_m+o(M_m)$ with $k<\delta K_3$, the rejection of every family-feasible collective effect tends to one under every actual cut null, uniformly over labels and effects. All parameters $u,v,D,n,C$ are fixed before the copy limit; the successive large-$C$ comparison holds $D$ fixed.
+
+*Proof.* Proposition 105.3 and (105.14) give the positive slope gain (105.15), including optimization of the finite-$C$ pair weight. An explicit sufficient bound can be given. Put
+
+$$
+\overline Q=4v+\frac{4\sinh v\cosh d(\cosh u+\cosh v)}{\sinh^2d},\quad
+B_{\rm pair}=D(D+1)P_*+(D+1)^2\overline Q.
+$$
+
+The positive interpolation coefficients give $0\le z_w\le1$; their derivatives in (104.4) have absolute value at most $2\cosh d/\sinh d$. Hence $|Q_w|\le\overline Q$, and $K_{\rm pair}\le C(D+1)P_*+B_{\rm pair}$. In addition to the coordinate threshold above and $C>2$, it suffices to take $C>(B_{\rm pair}-b_n)/(4De_n)$.
+
+For the physical converse, an actual-cut feasible effect has all three uncut costs at threshold $R'_m=R_m-KmB_m$ by (105.4). Lemma 105.1 supplies that cost for $S_{n,m}^{\otimes m}$. If the true densities are at least $\gamma I$, monotonicity gives $S_{n,m}\succeq\gamma I$, and the arithmetic bound gives $S_{n,m}\preceq I$. Its spectral log-ratio law against $\rho$ has mean $mD(\rho\Vert S_{n,m})$ and variance $O(m)$, including when $S_{n,m}$ is unnormalized. Equation (104.14) applies to every effect:
+
+$$
+\sqrt{\Pr\{L_m\le R'_m-g\}}\le
+\sqrt{\operatorname{Tr}\rho^{\otimes m}(I-T)}+e^{-g/2}.
+$$
+
+By (105.12), $R'_m-mD(\rho\Vert S_{n,m})=(\delta K_3-k)M_m+o(M_m)$. Choose $g$ a fixed smaller positive multiple of $M_m$. Chebyshev makes the probability tend to one since $m/M_m^2=1/(mh_m^4)\to0$. Rejection under $\rho^{\otimes m}$ tends to one, and (105.4) transfers this uniformly to every actual cut null. At fixed $\varepsilon$, the quantitative threshold bound is
+
+$$
+H_m^\varepsilon\le mI-\delta K_3M_m
++O(mh_m^4)+O_\varepsilon(\sqrt m)+O(mB_m).
+$$
+
+Every error is $o(M_m)$: $mB_m=o(\sqrt m)=o(M_m)$ and $mh_m^4=o(M_m)$. Neither $mB_m=o(1)$ nor $mh_m^4=o(\sqrt m)$ is required. The exact entropy must remain the center of any finer $\sqrt m$ expansion. The physical common-cut commutators survive because $B_m=o(|h_m|)$. $\square$
+
+The independently attainable readout of Theorem 103.2 therefore strengthens (104.15) to
+
+$$
+\delta K_3\le\liminf_m\frac{mI-H_m^\varepsilon}{M_m}
+\le\limsup_m\frac{mI-H_m^\varepsilon}{M_m}
+\le\delta\inf_q L_D(C,q),\qquad K_3>K_{\rm pair}.\tag{105.17}
+$$
+
+### 105.6. Zero width, continuum activity and attribution
+
+At $D=0$ the third label is exactly the second and (105.7) collapses the tree to one weighted mean. Every finite binary mean tree whose leaves use only the two original operators likewise collapses to $A\#_tB$ at its aggregate $B$ weight. The broader all-tensor comparison obstruction is published: [Frenkel–Mosonyi–Vrana–Weiner, arXiv:2503.13379v5, Theorem V.2](https://arxiv.org/html/2503.13379v5) implies that a positive $X$ satisfying $\operatorname{Tr}X^{\otimes\ell}F\le\max(\operatorname{Tr}A^{\otimes\ell}F,\operatorname{Tr}B^{\otimes\ell}F)$ for every $\ell\ge1$ and every positive $F$ obeys $X\preceq A\#_tB$ for some $t$. Operator monotonicity of log then prevents an entropy gain beyond the pair envelope in that class. This does not evaluate the unrestricted testing optimum or comparisons admissible only at the current tensor length.
+
+For positive width the three distinct labels are finite witnesses. They are not an identified support of a least-favorable whole-power mixture. As in §104.6, continuity makes constraints on a dense subset equivalent to the whole continuum; deleting finitely many individual points leaves the exponent unchanged. No point-deletion essentiality is asserted.
+
+The literature-attested comparison framework and tensor properties retain [Mosonyi–Szilágyi–Weiner, arXiv:2011.04645v2, §IV.A, (IV.95)–(IV.97), Lemma IV.1](https://arxiv.org/html/2011.04645v2), and [Frenkel–Mosonyi–Vrana–Weiner v5, §§I.2, IV–VI, IX](https://arxiv.org/html/2503.13379v5). The latter version is dated 6 October 2026 and explicitly discusses the many admissible multivariate means; a general description remains open already for three operators. Ordinary Gaussian Petz retains [Swingle–Wang, arXiv:1811.04956v3, Eq. (7), §III](https://arxiv.org/html/1811.04956v3#S1.E7). Physical realization, common-cut estimates, spectral triangle and readout are inherited from the preceding volumes.
+
+The addition relative to these inspected fixed-pin antecedents is the specific stationary cycle, its strict angular-versus-weight attenuation, exact eventual third-label gain, full-density recurrence and strict physical improvement over (104.5). Finite iteration and general multivariate admissibility are not new framework results. No worldwide priority claim is made.
+
+### 105.7. Exact and numerical support, provenance and remaining work
+
+For the exact analytic fixture $u=\log R$, $v=3\log R$, $w=1/2$, $R>1$,
+
+$$
+r=\tfrac13,\qquad \chi=\frac R{R^2+R+1},\qquad
+z=1-\frac{R^2}{(R^2+1)^2},\qquad
+\frac{e_1}{u}=\frac{(R-1)^4}{2(R^2+1)^2}>0.
+$$
+
+At $R=2$, $z=21/25$, $\chi=2/7$, $e_1=\log2/50$. These rational and polynomial identities are exact; this fixture is not a certified physical chart instance.
+
+The separate full-density illustration takes $p=.4$, $a=.2$, the exact tied $b=0.142307479971596779\ldots$, $C=100$, $D=3$, $w_*=0.4988267956621368415\ldots$, and $n=8$. The first positive-slope depth is $7$, $e_8=5.011599060262936777\ldots\times10^{-8}$, and
+
+$$
+K_{\rm pair}=1.4119851911097918906856864004\ldots,\quad
+K_3=1.4120187496403898637040059083\ldots,\quad
+K_3-K_{\rm pair}=0.0000335585305979730183195079\ldots .
+$$
+
+All four density sectors and exact entropy roots are used. The normalized coefficient errors at $h=10^{-7}$ and $h=5\times10^{-8}$ are $1.693311750019142135\ldots\times10^{-9}$ and $4.233279370188332071\ldots\times10^{-10}$, with the same value for negative $h$. Thus the original proof's first rounded error should read $1.6933\times10^{-9}$, rather than $1.6934\times10^{-9}$; its original bytes are preserved and the correction is linked above.
+
+The portable [author replay](../../../replay/jacobi-105/replay.py) retains all 97 checks. The separately derived [independent replay](../../../replay/jacobi-105/independent_check.py) retains all 336 checks using determinant/trace matrix jets instead of the author's logarithmic-jet recurrence; it checks exact loop weights, the sign threshold, complete densities, optimized pair weight, scalar cancellation, fourth-order errors and a direct 16-dimensional tensor inequality with a complex noncommuting effect. The [finite Petz replay](../../../replay/jacobi-105/finite_petz_check.py) has 13 checks including the full 32-dimensional ordinary Petz sandwich before and after one common deletion and the effect of incorrectly reusing the uncut reference. Its small arbitrary perturbations are not a certified inverse image of the exact tied family. Decimal calculations are high precision, not directed interval certificates or an infinite-half-line inverse-radius certification. The analytic hypotheses and proofs above supply the general physical theorem.
+
+The [provenance receipt](../../../replay/jacobi-105/provenance.json) records the immutable source and original author/audit hashes, versioned paper checks and the publication-only replay changes. Author construction and independent audit were sequential separate Codex executions of the same model family; this is not a model-diversity or consensus claim. The writing and intake skills organize publication and do not supply the mathematical proof. Raw author proof, attribution and existing manuscript bytes are retained.
+
+The sharp unrestricted coefficient and its existence for every fixed $C,D$, matching achievability, optimal depth or multivariate witness, and unrestricted least-favorable mixture support remain open. The result does not exchange the $m,C$ limits or allow growing depth or width. Formalization and Lean/kernel coverage are outstanding on request #1126; no acceptance or closure of that request is claimed.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,26 @@
+### 105.4. Exact full-density coefficient
+
+For positive gaps $x,y$ and weight $t$, use $P_{x,y;t},Q_{x,y;t}$ from (104.4), with their analytic signed-gap continuation for $y<x$. Explicitly let $d_0=y-x$, $H_0=(1-t)x+ty$ and
+
+$$
+\begin{gathered}
+a_0=\frac{\sinh((1-t)d_0)}{\sinh d_0},\quad b_0=\frac{\sinh(td_0)}{\sinh d_0},\\
+a'_0=\frac{(1-t)\cosh((1-t)d_0)-a_0\cosh d_0}{\sinh d_0},\quad
+b'_0=\frac{t\cosh(td_0)-b_0\cosh d_0}{\sinh d_0},\\
+\mathcal R_0=\frac{\sinh x\sinh y}{\sinh d_0},\quad
+z_0=\frac{b_0\sinh y}{\sinh H_0},\quad
+T_0=-\frac{2\mathcal R_0(a'_0\cosh x+b'_0\cosh y)}{\sinh H_0},\\
+P_{x,y;t}=4(H_0z_0-ty),\qquad Q_{x,y;t}=2ty-2H_0z_0^2-T_0.
+\end{gathered}\tag{105.10}
+$$
+
+At $x=y$ the removable values are $z_0=t$, $P=0$ and $Q=2t(1-t)(x-\sinh x\cosh x)$. Represent a leaf by $(x,s,K)=(\text{half-gap},\text{axis},0)$, and define
+
+$$
+(x,s,K)\operatorname{JOIN}_t(y,q,L)
+=\big((1-t)x+ty,(1-z_0)s+z_0q,
+(1-t)K+tL+P_{x,y;t}s(s-q)+Q_{x,y;t}(s-q)^2\big).\tag{105.11}
+$$
+
+Start with $(u,C+D,0),(v,C-1,0),(v,C+D-1,0)$ and perform the joins in (105.5). Call the final third coordinate $K_n(C,D;w)$.
+

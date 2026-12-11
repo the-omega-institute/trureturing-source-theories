@@ -1,0 +1,4 @@
+## 105. Three original labels strictly improve the optimized pair converse
+
+This section continues §104 at immutable Theory revision `013b719c03379627d4afb6152c666f40ed6ed67f`. It publishes the [original author proof](../../../replay/jacobi-105/proof.txt), with its [independent audit](../../../replay/jacobi-105/audit.txt) and [minor numerical correction](../../../replay/jacobi-105/correction.txt). It improves a converse within the original physical continuum; the sharp unrestricted coefficient and matching achievability remain open. The existing formalization track is [request #1126](https://github.com/the-omega-institute/trureturing-requests/issues/1126).
+
