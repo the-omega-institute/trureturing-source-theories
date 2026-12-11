@@ -1,0 +1,5 @@
+**Theorem 17.1 (Model-dependent finite-band one-current design).** Let $\Omega\subset\mathbb R^n$ be bounded, connected and $C^\infty$, $n\ge3$, with access to its entire boundary $\Gamma$. Let $O\subset\mathbb R^d$ be open, $d\ge1$, and $K\subset O$ nonempty and compact. Let $p\mapsto\sigma_p$ be a strictly positive injective immersion in $C^2(O;C^2(\overline\Omega))$. Assume either:
+
+- all $\sigma_p$ agree with one fixed smooth positive coefficient on one fixed collar of the entire boundary, as in Theorem 14.1; or
+- both $\sigma_p$ and every first parameter tangent $D\sigma_p[v]$ belong to $C^\infty(\overline\Omega)$, as in Theorem 16.1, without common boundary jets or collars.
+

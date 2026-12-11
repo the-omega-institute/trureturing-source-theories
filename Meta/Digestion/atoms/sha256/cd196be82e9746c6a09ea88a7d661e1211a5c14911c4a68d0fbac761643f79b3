@@ -1,0 +1,81 @@
+**Theorem 18.1 (Quantitative common-current confidence).** Use Theorem 17.1's compact operator family, covering constant $M$, $\nu=2d$, $r=\nu+1$, and a fixed adequate band $H_L$ of dimension $m$. Write
+
+$$
+k=r+1,\quad s=\min_{A\in\mathcal C}s_k(B_A)>0,\quad
+f=Qx,\quad x\sim N(0,I_m),
+$$
+
+where $Q$ is a fixed positive-definite covariance square root on $H_L$. Let $G$ have independent $N(0,1)$ matrix entries, independently of $x$, in an $H$-orthonormal basis of $H_L$. Thus its $r$ rows are independent standard Gaussian physical test functions, all applied to the single response to $f$. Set
+
+$$
+\begin{aligned}
+q_-&=s_{\min}(Q)>0,&\beta&=\max(1,\|Q\|_{\mathrm{op}}),&D&=(r+1)m,\\
+v_r&=\frac1{2^{r/2}\Gamma(r/2+1)},&
+\mu_{k,r}&=2^{-r/2}\frac{\Gamma((k-r)/2)}{\Gamma(k/2)},&
+C_*&=v_r(sq_-)^{-r}\mu_{k,r},\\
+S_\nu&=\sum_{j=1}^{\infty}4^{j\nu}e^{-4^{j-2}},&&
+C_{\rm lin}&=M\beta^\nu C_*\big[2^r+2^{D/2}S_\nu\big].
+\end{aligned}
+$$
+
+Then, for $0<\varepsilon\le1/2$,
+
+$$
+\mathbb P\{b(f,G)\le\varepsilon\}\le C_{\rm lin}\varepsilon.
+$$
+
+In particular, for any prescribed failure probability $0<\xi<1$, the deterministic choice
+
+$$
+c_\xi=\min\{1/2,\ \xi/\max(1,C_{\rm lin})\}
+$$
+
+gives, with probability at least $1-\xi$, simultaneously for all $p,q\in K$ and $v\in\mathbb R^d$,
+
+$$
+|p-q|\le c_\xi^{-1}\|T_{f,G}(p)-T_{f,G}(q)\|_2,\qquad
+\|DT_{f,G}(p)[v]\|_2\ge c_\xi|v|.
+$$
+
+For conductivity $L^\infty$ loss multiply the inverse constant by the finite model factor $L_K$ satisfying $\|\sigma_p-\sigma_q\|_\infty\le L_K|p-q|$. All constants are fixed before sampling. They depend on the compact model, band, exhaustion and Gaussian covariance; their functional dependence on $\xi$ is explicit, while numerical values require separate geometry and spectral estimates.
+
+Proof. The first $k$ singular values of $B_AQ$ are at least $sq_-$, so $\|B_AQx\|$ stochastically dominates $sq_-\chi_k$. Direct integration of the chi density gives
+$\mathbb E\chi_k^{-r}=\mu_{k,r}<\infty$ because $k>r$. For deterministic nonzero $u$, $Gu$ has law $\|u\|Z_r$. Integrating the maximum Gaussian density over the radius-$t$ ball gives $\mathbb P\{\|Gu\|\le t\}\le v_rt^r\|u\|^{-r}$. Conditioning on the **one common** $x$ therefore proves, uniformly in $A$,
+
+$$
+\mathbb P(E_A(t))\le C_*t^r,\qquad E_A(t)=\{\|GB_AQx\|\le t\}.
+$$
+
+The extra rank $k=r+1$ is essential to this inverse-moment argument: at $k=r$ that moment diverges. No independence between operators or parameter pairs is used.
+
+Stack $z=(x,\operatorname{vec}G)\sim N(0,I_D)$ and put $W=\|z\|$. The exact Gaussian density identity
+
+$$
+e^{W^2/4}\,d\gamma_{I_D}(z)=2^{D/2}\,d\gamma_{2I_D}(z)
+$$
+
+doubles the covariance of both independent factors. Their bilinear product is multiplied by two in law. Hence the joint weighted small-ball estimate is
+
+$$
+\mathbb E\big[e^{W^2/4}{\bf1}_{E_A(t)}\big]
+ \le2^{D/2}C_*(t/2)^r.
+$$
+
+Partition into $S_0=\{W\le1\}$ and $S_j=\{2^{j-1}<W\le2^j\}$, $j\ge1$. On $S_j$, including $j=0$,
+
+$$
+\|G(B_A-B_{A'})Qx\|
+ \le\tfrac12\|Q\|_{\mathrm{op}}W^2\|A-A'\|
+ \le\beta4^j\|A-A'\|.
+$$
+
+Choose, before sampling, a deterministic net of mesh $\delta_j=\varepsilon/(\beta4^j)$ in $\mathcal C$, of size at most $M\beta^\nu4^{j\nu}\varepsilon^{-\nu}$. A minimizer with value at most $\varepsilon$ has a net representative of value at most $2\varepsilon$. On $S_0$ the ordinary small-ball bound and union bound give $M\beta^\nu C_*2^r\varepsilon^{r-\nu}$. On $S_j$, $j\ge1$, the weighted estimate gives for each net center
+
+$$
+\mathbb P(E_A(2\varepsilon)\cap S_j)
+ \le e^{-4^{j-2}}\mathbb E[e^{W^2/4}{\bf1}_{E_A(2\varepsilon)}]
+ \le e^{-4^{j-2}}2^{D/2}C_*\varepsilon^r.
+$$
+
+Summing the deterministic nets and shells proves the stated constant, since $r-\nu=1$. The series converges: its successive-term ratio is $4^\nu e^{-3\cdot4^{j-2}}\to0$. Once that ratio is at most $1/2$ at $j=J$, the tail from $J$ is at most twice its first term. Thus the displayed constant is evaluable from the fixed model constants without any hidden $\varepsilon$ dependence. The shell and small-ball event are dependent; their joint bound comes from the density identity, not a product of marginal probabilities. The tilt is an integration device and does not change the physical sampling law. Letting $\varepsilon\downarrow0$ proves the almost-sure positivity used in Theorem 17.1. Substitution of $c_\xi$ proves the confidence claim.
+

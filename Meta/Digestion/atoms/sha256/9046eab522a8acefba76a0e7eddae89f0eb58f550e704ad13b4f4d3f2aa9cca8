@@ -1,0 +1,20 @@
+**Corollary 18.2 (Optional whole-band powers).** For any integer $k>\nu$, choose an adequate finite $L$ with $s_k=\min_A s_k(B_A)>0$, and retain the complete projected voltage from the same one current $f=Qx$. Put
+
+$$
+a_L(f)=\min_{A\in\mathcal C}\|B_Af\|,\qquad
+D_k=\frac{(s_kq_-)^{-k}}{2^{k/2}\Gamma(k/2+1)}.
+$$
+
+Then
+
+$$
+\begin{aligned}
+\mathbb P\{a_L(f)\le\varepsilon\}&\le C_{{\rm whole},k}\varepsilon^{k-\nu},\\
+C_{{\rm whole},k}&=M\beta^\nu D_k\left[2^k+
+2^{(m+k)/2}\sum_{j=1}^\infty2^{j\nu}e^{-4^{j-2}}\right],
+\qquad 0<\varepsilon\le1/2.
+\end{aligned}
+$$
+
+Indeed chi domination gives $\mathbb P\{\|B_AQx\|\le t\}\le D_kt^k$. Tilting only $x$ gives weighted bound $2^{m/2}D_k(t/\sqrt2)^k$. On its dyadic norm shells the Lipschitz constant is at most $\beta2^j$; nets of mesh $\varepsilon/(\beta2^j)$ give the displayed sum exactly as above. Thus any fixed desired power $a>0$ follows by choosing an integer $k\ge\nu+a$, with $L$ and constants allowed to depend on $k$. This does not give arbitrary powers for the fixed $r=2d+1$ scalar recorder, whose established bound is linear. Nor does one fixed finite band have arbitrarily large rank. The full physical voltage dominates its projection and inherits any such fixed-band lower bound.
+

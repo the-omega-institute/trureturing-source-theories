@@ -1,0 +1,51 @@
+LOCAL DRAFT ONLY. No issue, comment, registration or status change has been posted.
+
+Suggested addition to existing Requests #1994:
+https://github.com/the-omega-institute/trureturing-requests/issues/1994
+
+Prepare formalization of the addition-only §§17–19 following accepted Theory
+#1271, revision 8b33d16d96088953a18f8bce39f53decf03b475a, in the same official
+source scalar-euclidean-neumann-finite-data-alias:
+docs/develop/theory/SCALAR_EUCLIDEAN_NEUMANN_FINITE_DATA_ALIAS.md.
+These are prospective locators, not published claims or issued native atoms.
+
+Theorem 17.1: for the stated compact C^2 positive injective-immersion model,
+retain either the fixed common full-boundary collar or the separate smooth
+collar-free value AND first-tangent hypotheses of accepted Theorem 16.1.
+Formalize the normalized secant/tangent compact set, its 2d entropy exponent,
+and compact-operator compression with a uniform rank-(2d+2) singular margin.
+Select the finite spatial band after the compact model. Use one actual current
+and 2d+1 actual scalar whole-voltage functionals of its same physical response.
+Retain full boundary surface measure, the one global current/gauge condition,
+and the additional admissible componentwise-constant modes on disconnected
+boundaries. Prove generic injectivity, immersion and compact inverse Lipschitz
+stability for these finite profiles.
+
+Theorem 18.1: use a centered current f=Qx with positive-definite Q, independent
+of the 2d+1 independent standard Gaussian voltage rows. Prove the rank-(r+1)
+inverse moment, pointwise r-dimensional small balls, and the dyadic joint
+Gaussian-tilt estimate, yielding P{b<=epsilon}<=C_lin*epsilon. The deterministic
+confidence modulus is min(1/2,xi/max(1,C_lin)), uniformly for all parameter pairs
+and tangents in K. Keep the model factor for conductivity L-infinity error.
+
+Corollary 18.2 is an optional whole-projected-voltage task: with finite rank
+k>2d obtain power k-2d by tilting only the single current. Larger k may require
+a larger band. Arbitrary whole-band powers are not claimed for the fixed
+2d+1-row recorder. All constants and bandwidth remain model dependent.
+
+Retain explicit Harrach 2612.09272v1 Lemmas 1/3, Theorem 1/Corollary 1 and APSS
+2608.14324v2 §1.5, Theorems 3.2/3.4, Lemma 5.2 and Propositions 5.1/5.3 credits.
+This is the specified compact smooth/full-boundary theorem; preserve the
+different universal piecewise-polynomial/local-access scope of Harrach.
+
+Keep all six existing #1994 targets EXACTLY as registered after #1271; the
+byte-exact registration is requests-targets.json and the original native-target
+records and issue body are in packet.zip. Keep #1146 (Theorem 10.1 dependency
+of Theorem 12.2) and #1139 as the same cross-links. No existing target is replaced,
+closed or relabeled. Any later publication must use its actual accepted revision
+and writer-issued atoms for the new claims; no such IDs exist in this preparation.
+
+Author inputs and both audits are retained in packet.zip. The sharper proof is
+the quantitative audit's validated-bound.txt. This preparation performs no build,
+ingestion, repository write or external post, and asserts no Lean/kernel proof,
+frozen coverage or official acceptance of the continuation.

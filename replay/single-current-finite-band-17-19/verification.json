@@ -1,0 +1,283 @@
+{
+  "status": "pass",
+  "checks": [
+    {
+      "check": "deliverable: theory-append.txt",
+      "passed": true
+    },
+    {
+      "check": "deliverable: theory-append.patch",
+      "passed": true
+    },
+    {
+      "check": "deliverable: requests-targets.json",
+      "passed": true
+    },
+    {
+      "check": "deliverable: requests-supplement.txt",
+      "passed": true
+    },
+    {
+      "check": "deliverable: source-receipt.json",
+      "passed": true
+    },
+    {
+      "check": "deliverable: verify.py",
+      "passed": true
+    },
+    {
+      "check": "compact archive identity",
+      "passed": true
+    },
+    {
+      "check": "archive member set",
+      "passed": true
+    },
+    {
+      "check": "evidence: accepted/atoms/762c368926fd1c8bac37b779d945bdc1f476a57fd954e1f6177794690c85386c",
+      "passed": true
+    },
+    {
+      "check": "evidence: accepted/atoms/7e696159ed3784f82821b5b235952b368bdf4ca900c65c6e6567eaa66aaceb9d",
+      "passed": true
+    },
+    {
+      "check": "evidence: accepted/atoms/ae3ac313f3d280f368675104246a89fb0292ff0ca2dbd3f1dc67a7cbf675878d",
+      "passed": true
+    },
+    {
+      "check": "evidence: accepted/atoms/cbb231aa5287c488c0a185cc534a2bf5debfd4c9a843a11322b763cb0bb61a19",
+      "passed": true
+    },
+    {
+      "check": "evidence: accepted/atoms/d65018aeda68a2d01b57b2a7c3ef0b87f0193603b916c00eda6fabd8076ae7ea",
+      "passed": true
+    },
+    {
+      "check": "evidence: accepted/atoms/e8d829a015b396966c3441fa6ccc9a3739cb2feb327bb92f3d8213aad62215d6",
+      "passed": true
+    },
+    {
+      "check": "evidence: accepted/native-targets.json",
+      "passed": true
+    },
+    {
+      "check": "original unchanged: accepted/native-targets.json",
+      "passed": true
+    },
+    {
+      "check": "evidence: accepted/publication-receipt.json",
+      "passed": true
+    },
+    {
+      "check": "original unchanged: accepted/publication-receipt.json",
+      "passed": true
+    },
+    {
+      "check": "evidence: accepted/request-body.txt",
+      "passed": true
+    },
+    {
+      "check": "original unchanged: accepted/request-body.txt",
+      "passed": true
+    },
+    {
+      "check": "evidence: accepted/source.txt",
+      "passed": true
+    },
+    {
+      "check": "evidence: author/finite-boundary-bandwidth.txt",
+      "passed": true
+    },
+    {
+      "check": "original unchanged: author/finite-boundary-bandwidth.txt",
+      "passed": true
+    },
+    {
+      "check": "evidence: author/gaussian-confidence-no-log.txt",
+      "passed": true
+    },
+    {
+      "check": "original unchanged: author/gaussian-confidence-no-log.txt",
+      "passed": true
+    },
+    {
+      "check": "evidence: author/single-current-quantitative-probability.txt",
+      "passed": true
+    },
+    {
+      "check": "original unchanged: author/single-current-quantitative-probability.txt",
+      "passed": true
+    },
+    {
+      "check": "evidence: finite-band-audit/audit.txt",
+      "passed": true
+    },
+    {
+      "check": "original unchanged: finite-band-audit/audit.txt",
+      "passed": true
+    },
+    {
+      "check": "evidence: finite-band-audit/input-manifest.json",
+      "passed": true
+    },
+    {
+      "check": "original unchanged: finite-band-audit/input-manifest.json",
+      "passed": true
+    },
+    {
+      "check": "evidence: finite-band-audit/verification.json",
+      "passed": true
+    },
+    {
+      "check": "original unchanged: finite-band-audit/verification.json",
+      "passed": true
+    },
+    {
+      "check": "evidence: primary/apss-v2-excerpts.txt",
+      "passed": true
+    },
+    {
+      "check": "original unchanged: primary/apss-v2-excerpts.txt",
+      "passed": true
+    },
+    {
+      "check": "evidence: primary/harrach-v1-primary-text.txt",
+      "passed": true
+    },
+    {
+      "check": "original unchanged: primary/harrach-v1-primary-text.txt",
+      "passed": true
+    },
+    {
+      "check": "evidence: quantitative-audit/audit.txt",
+      "passed": true
+    },
+    {
+      "check": "original unchanged: quantitative-audit/audit.txt",
+      "passed": true
+    },
+    {
+      "check": "evidence: quantitative-audit/input-manifest.json",
+      "passed": true
+    },
+    {
+      "check": "original unchanged: quantitative-audit/input-manifest.json",
+      "passed": true
+    },
+    {
+      "check": "evidence: quantitative-audit/validated-bound.txt",
+      "passed": true
+    },
+    {
+      "check": "original unchanged: quantitative-audit/validated-bound.txt",
+      "passed": true
+    },
+    {
+      "check": "evidence: quantitative-audit/verification.json",
+      "passed": true
+    },
+    {
+      "check": "original unchanged: quantitative-audit/verification.json",
+      "passed": true
+    },
+    {
+      "check": "evidence: quantitative-audit/verify-artifacts.py",
+      "passed": true
+    },
+    {
+      "check": "original unchanged: quantitative-audit/verify-artifacts.py",
+      "passed": true
+    },
+    {
+      "check": "accepted #1271 source identity",
+      "passed": true
+    },
+    {
+      "check": "official source patch headers",
+      "passed": true
+    },
+    {
+      "check": "one addition-only hunk; every prior byte preserved",
+      "passed": true
+    },
+    {
+      "check": "proposal hash and size",
+      "passed": true
+    },
+    {
+      "check": "exact Requests #1994 registration",
+      "passed": true
+    },
+    {
+      "check": "exact accepted Requests body",
+      "passed": true
+    },
+    {
+      "check": "six exact native targets",
+      "passed": true
+    },
+    {
+      "check": "accepted native atom: theorem/12.1",
+      "passed": true
+    },
+    {
+      "check": "accepted native atom: theorem/12.2",
+      "passed": true
+    },
+    {
+      "check": "accepted native atom: theorem/13.1",
+      "passed": true
+    },
+    {
+      "check": "accepted native atom: proposition/13.2",
+      "passed": true
+    },
+    {
+      "check": "accepted native atom: theorem/14.1",
+      "passed": true
+    },
+    {
+      "check": "accepted native atom: theorem/16.1",
+      "passed": true
+    },
+    {
+      "check": "retained finite-band audit verification",
+      "passed": true
+    },
+    {
+      "check": "retained quantitative algebra/integrity verification",
+      "passed": true
+    },
+    {
+      "check": "author input matches audited snapshot: finite-boundary-bandwidth.txt",
+      "passed": true
+    },
+    {
+      "check": "author input matches audited snapshot: single-current-quantitative-probability.txt",
+      "passed": true
+    },
+    {
+      "check": "retained primary identity: https://arxiv.org/html/2608.14324v2",
+      "passed": true
+    },
+    {
+      "check": "retained primary identity: https://arxiv.org/pdf/2612.09272v1",
+      "passed": true
+    }
+  ],
+  "accepted_revision": "8b33d16d96088953a18f8bce39f53decf03b475a",
+  "append_bytes": 16102,
+  "proposed_source_bytes": 114812,
+  "proposed_source_lines": 777,
+  "removed_source_bytes": 0,
+  "prior_atom_targets_preserved": 6,
+  "scope": "Local patch, exact byte provenance and retained audit verification only. Analytic arguments are in the append and saved audits; no new PDE audit, build, formal proof, ingestion, external action or acceptance.",
+  "cleanup": {
+    "worktrees_created": 0,
+    "temporary_extractions": 0,
+    "downloads": 0,
+    "background_jobs": 0,
+    "retained": "Only compact deliverable, pinned prior source/Requests and audited evidence."
+  }
+}

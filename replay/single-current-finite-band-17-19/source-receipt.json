@@ -1,0 +1,70 @@
+{
+  "status": "prepared-only",
+  "repository": "the-omega-institute/trureturing-source-theories",
+  "source_id": "scalar-euclidean-neumann-finite-data-alias",
+  "path": "docs/develop/theory/SCALAR_EUCLIDEAN_NEUMANN_FINITE_DATA_ALIAS.md",
+  "accepted_pr": 1271,
+  "accepted_revision": "8b33d16d96088953a18f8bce39f53decf03b475a",
+  "immutable_source_url": "https://github.com/the-omega-institute/trureturing-source-theories/blob/8b33d16d96088953a18f8bce39f53decf03b475a/docs/develop/theory/SCALAR_EUCLIDEAN_NEUMANN_FINITE_DATA_ALIAS.md",
+  "accepted_source": {
+    "packet_member": "accepted/source.txt",
+    "bytes": 98710,
+    "sha256": "0375c07eb584afcd58413231d635ee2c310ca124a87502f1cf8b1f9ae884b35f",
+    "lines": 591
+  },
+  "append": {
+    "file": "theory-append.txt",
+    "bytes": 16102,
+    "sha256": "8d2ef5f27e39f09c660101f73580d773c4557b92e2ccab1949363985abf87a71",
+    "sections": [
+      17,
+      18,
+      19
+    ],
+    "prospective_claims": [
+      "theorem/17.1",
+      "theorem/18.1",
+      "corollary/18.2"
+    ],
+    "issued_atom_ids": null
+  },
+  "proposal": {
+    "operation": "append_bytes",
+    "bytes": 114812,
+    "sha256": "8b1c08f4fc464a084a7e3f9199f4ce83662adf11d5a8e4526e3a7788aa42fb08",
+    "lines": 777,
+    "prior_prefix_byte_exact": true,
+    "patch": "theory-append.patch"
+  },
+  "requests": {
+    "number": 1994,
+    "url": "https://github.com/the-omega-institute/trureturing-requests/issues/1994",
+    "registration_file": "requests-targets.json",
+    "registration_byte_exact": true,
+    "registration_sha256": "2c654352e70c7ee5828190a92de3a1b1262ce75654fbc4b2dfb16800d59f2fd4",
+    "prior_body_packet_member": "accepted/request-body.txt",
+    "prior_body_sha256": "0d1258abc5f5d37c7e32757f85e6e2cba69198716de153d2d0d474853a7a0aed",
+    "native_records_packet_member": "accepted/native-targets.json",
+    "targets": {
+      "theorem/12.1": "e8d829a015b396966c3441fa6ccc9a3739cb2feb327bb92f3d8213aad62215d6",
+      "theorem/12.2": "d65018aeda68a2d01b57b2a7c3ef0b87f0193603b916c00eda6fabd8076ae7ea",
+      "theorem/13.1": "762c368926fd1c8bac37b779d945bdc1f476a57fd954e1f6177794690c85386c",
+      "proposition/13.2": "cbb231aa5287c488c0a185cc534a2bf5debfd4c9a843a11322b763cb0bb61a19",
+      "theorem/14.1": "7e696159ed3784f82821b5b235952b368bdf4ca900c65c6e6567eaa66aaceb9d",
+      "theorem/16.1": "ae3ac313f3d280f368675104246a89fb0292ff0ca2dbd3f1dc67a7cbf675878d"
+    },
+    "cross_links": [
+      1146,
+      1139
+    ],
+    "draft": "requests-supplement.txt",
+    "external_action_performed": false
+  },
+  "audit_scope": {
+    "prior_comparison_revision": "d340c9075fd104beb6d5715450a3c86f501b9bb0",
+    "PDE_inputs": "accepted #1271 sections 13-16",
+    "quantitative_strengthening": "quantitative-audit/validated-bound.txt",
+    "new_independent_audit": false,
+    "formal_verification": false
+  }
+}
