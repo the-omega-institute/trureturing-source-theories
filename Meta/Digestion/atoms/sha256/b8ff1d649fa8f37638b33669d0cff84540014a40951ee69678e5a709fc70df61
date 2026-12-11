@@ -1,0 +1,86 @@
+**theorem 500.1 (Bell-sector descent, with ties and a complex collar).**
+For every positive probability vector $p$ with $\min p/\max p\ge1/3$,
+and every real $s\in[3,4]$,
+
+$$
+(U_B^*\mathcal G_sU_B)_{01}>\frac{226929}{13110400}>\frac1{100},
+\qquad D\Phi_s(\rho_B)[-H_B]<-\frac1{50}.
+\tag{500.5}
+$$
+
+The same holds for $V\rho_BV^*$ in direction $-VH_BV^*$, where
+$V=\operatorname{diag}(1,e^{i\phi_w})\otimes
+\operatorname{diag}(1,e^{i\phi_c})$.
+The entire compact phase sector has one uniform relatively open
+neighborhood among complex trace-one densities containing no local minima,
+simultaneously for $s\in[3,4]$. No numerical radius is asserted.
+
+Proof. Direct transformation of the literal jumps gives
+
+$$
+U_B^*J_wU_B=\tfrac12
+\begin{pmatrix}0&0&1&-1\\0&0&1&-1\\1&-1&0&0\\1&-1&0&0\end{pmatrix},\quad
+U_B^*J_cU_B=\tfrac12
+\begin{pmatrix}0&0&1&1\\0&0&1&1\\-1&1&0&0\\1&-1&0&0\end{pmatrix}.
+\tag{500.6}
+$$
+
+Write $S_r(I)=\sum_{k\in I}p_k^r$,
+$B_{il}=d_a(p_i,p_l)S_\theta(O)-d_\theta(p_i,p_l)S_a(O)$,
+where $O$ is the opposite Bell pair. With $\Delta_j=U_j-V_j$,
+$\Sigma=\sum_j(U_j+V_j)$, the FULL Bell gradient is
+
+$$
+\begin{aligned}
+g_{01}&=(q_w+q_c)/2-(\Delta_w+\Delta_c)B_{01}/4,\\
+g_{23}&=(q_w-q_c)/2-(\Delta_w-\Delta_c)B_{23}/4,\\
+g_{ii}&=c-(q_w+q_c)/2-\alpha_s(\log p_i+1)\\
+&\quad-\tfrac\Sigma4[a p_i^{-\theta}S_\theta(O_i)
++\theta p_i^{-a}S_a(O_i)].
+\end{aligned}
+\tag{500.7}
+$$
+
+All cross-block entries vanish. Hence its differential on an arbitrary
+Hermitian trace-zero tangent in this frame is
+$\sum_i g_{ii}H_{ii}+2g_{01}\Re H_{01}+2g_{23}\Re H_{23}$.
+Imaginary directions have not been omitted; ties use the stated limits.
+Putting $m=\min p$, $M=\max p$, the mean-value formula yields
+$B_{01}\le2a(M/m)^\theta\le(3/2)3^{1/3}<87/40$.
+The native coefficient ordering and elementary power bounds give
+
+$$
+\frac{q_w}{K}>\frac{19}{72},\quad q_c\ge0,\quad
+0\le\frac{\Delta_w}{K}<\frac{47}{270},\quad
+0\le\frac{\Delta_c}{K}\le\frac{252}{4097},\quad K\ge\frac92.
+\tag{500.8}
+$$
+
+Indeed $\alpha_s/K<1/(2\beta)$ follows from
+$\sinh(b\theta)\sinh(b(1-\theta))
+=[\cosh b-\cosh(b(1-2\theta))]/2<\sinh b/2$, $b=\beta/2$.
+Use $\beta_w=\beta/4$, $2^{1/4}<6/5$,
+$8^{1/4}>5/3$, and $3^{1/3}<29/20$ for the other bounds.
+Consequently
+
+$$
+g_{01}>\frac94\left[\frac{19}{72}
+-\frac{87}{80}\left(\frac{47}{270}+\frac{252}{4097}\right)\right]
+=\frac{226929}{13110400}.
+$$
+
+Trace pairing with $-H_B$ proves (500.5). Here $H_B$ has operator norm
+one and Hilbert–Schmidt norm $\sqrt2$. Since $m\ge1/12$, the path stays
+faithful for $|t|<1/12$. Physical phases preserve $D,L,\Phi_s$.
+Compactness of the probability sector, phase torus and exponent band,
+and continuity of the full derivative, give some $\eta\in(0,1/24)$
+such that every density within HS distance $\eta$ has a derivative
+less than $-1/100$ in a direction attached to a nearby sector point.
+This is a full complex collar, including all hypothesis boundaries. $\square$
+
+“Projection-free” in the source proposal describes the descent certificate:
+it imposes no additional chosen spectral-cut hypothesis and uses a direction
+that need not commute with the state. Bell diagonality itself prescribes
+eigenvectors and commuting projections. Theorem 500.1 is a Bell/phase-sector
+theorem with a collar, not an arbitrary-frame first-order exclusion.
+

@@ -1,0 +1,171 @@
+{
+  "status": "prepared_not_ingested",
+  "sole_writer_required": true,
+  "source_id": "wu-cubic-signed-cold-spectral-transfer-continuation-x",
+  "atomizer": "generic-v1",
+  "source_toml": {
+    "prepared": "source.toml",
+    "existing_path": "Meta/Digestion/backfill/wu-cubic-signed-cold-spectral-transfer-continuation-x/source.toml",
+    "action": "Already registered: retain exact existing bytes",
+    "bytes": 267,
+    "lines": 5,
+    "sha256": "282d997e60d438746108533bf859ec5a327bba06d6a0348acd713a5e839a126d"
+  },
+  "target": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md",
+  "immutable_base": "307658b0a57b45aeb397a3619837766bea533645",
+  "base": {
+    "bytes": 257369,
+    "lines": 4347,
+    "sha256": "5838118e419fd5f3adc8336a6561496c1b0468896eb27e5b87099fc0ff7bf0c5"
+  },
+  "operation": "Append exact append.md bytes after existing terminal anchor; never replace base bytes",
+  "append": {
+    "prepared": "append.md",
+    "bytes": 22614,
+    "lines": 555,
+    "sha256": "aef8c8290c62314a3a93b8631267ab9caebf0cb899ff732bdbfd551488c5eae1"
+  },
+  "expected_combined": {
+    "bytes": 279983,
+    "lines": 4902,
+    "sha256": "bfe09f88ae3de290f9c5556803b703d842221e4b38213876eb606b0ede04aa2f"
+  },
+  "rebase_rule": "If manuscript bytes differ, stop applying this exact-base patch; sole writer must reconcile current numbering/capacity and regenerate append metadata without changing old atoms",
+  "expected_formalizable_locators": [
+    "theorem/500.1",
+    "theorem/500.2",
+    "lemma/500.3",
+    "theorem/500.4",
+    "theorem/500.5",
+    "corollary/500.6"
+  ],
+  "commands_for_sole_writer_after_acceptance": [
+    "make ingest SOURCE=wu-cubic-signed-cold-spectral-transfer-continuation-x",
+    "make search-atoms SOURCE=wu-cubic-signed-cold-spectral-transfer-continuation-x TEXT=500.",
+    "make show-atom SOURCE=wu-cubic-signed-cold-spectral-transfer-continuation-x ATOM_ID=<actual-new-atom-id>",
+    "make atom-context SOURCE=wu-cubic-signed-cold-spectral-transfer-continuation-x ATOM_ID=<actual-new-atom-id>",
+    "make ingest SOURCE=wu-cubic-signed-cold-spectral-transfer-continuation-x"
+  ],
+  "acceptance_evidence_required": [
+    "ingest exit 0 and coarse_fallbacks=0",
+    "Actual text/context for all six exact target locators and matching hypotheses",
+    "No deletion/replacement or byte change of prior atoms/records; preserve existing source.toml",
+    "Second ingestion has no new semantic changes",
+    "capacity <=5000; addition-only manuscript diff"
+  ],
+  "generated_atom_ids": null,
+  "ledger_writes_prepared": false,
+  "ingestion_executed": false,
+  "packet_copy_plan": [
+    {
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/wu-faithful-cut-optimization/proof.txt",
+      "prepared": "packet/wu-faithful-cut-optimization/proof.txt",
+      "publication": "replay/wu-faithful-cut-optimization-500/wu-faithful-cut-optimization/proof.txt",
+      "bytes": 26747,
+      "lines": 605,
+      "sha256": "a79c52a756799f3985c7bafa2d4c7acaafa43f54dfbcaeddaa07d42ce9803e89"
+    },
+    {
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/wu-faithful-cut-optimization/replay.py",
+      "prepared": "packet/wu-faithful-cut-optimization/replay.py",
+      "publication": "replay/wu-faithful-cut-optimization-500/wu-faithful-cut-optimization/replay.py",
+      "bytes": 11342,
+      "lines": 301,
+      "sha256": "6d2462ad802539034180e723c7779fdb1da608df2a5b4c55090b95a4bf259574"
+    },
+    {
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/wu-faithful-cut-optimization/replay-result.json",
+      "prepared": "packet/wu-faithful-cut-optimization/replay-result.json",
+      "publication": "replay/wu-faithful-cut-optimization-500/wu-faithful-cut-optimization/replay-result.json",
+      "bytes": 2936,
+      "lines": 91,
+      "sha256": "d7d9f890765ed5fce0f073ce879796980ff665c92a15e3618bc14c28084b51f7"
+    },
+    {
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/wu-faithful-cut-optimization/source-evidence.json",
+      "prepared": "packet/wu-faithful-cut-optimization/source-evidence.json",
+      "publication": "replay/wu-faithful-cut-optimization-500/wu-faithful-cut-optimization/source-evidence.json",
+      "bytes": 4436,
+      "lines": 105,
+      "sha256": "6826cb7ca0da949bc6dd43530449d6c6d4f949fad256839825cd1745c11bc68d"
+    },
+    {
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/wu-faithful-cut-optimization/runner-result.json",
+      "prepared": "packet/wu-faithful-cut-optimization/runner-result.json",
+      "publication": "replay/wu-faithful-cut-optimization-500/wu-faithful-cut-optimization/runner-result.json",
+      "bytes": 5648,
+      "lines": 85,
+      "sha256": "7c362f0c28ac5b2ed0f9474d0b1beda74c69e132bb6d82d4f81f97b265ff78bb"
+    },
+    {
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/wu-faithful-cut-optimization-audit/audit.txt",
+      "prepared": "packet/wu-faithful-cut-optimization-audit/audit.txt",
+      "publication": "replay/wu-faithful-cut-optimization-500/wu-faithful-cut-optimization-audit/audit.txt",
+      "bytes": 9364,
+      "lines": 163,
+      "sha256": "fba68100e839de7316c0d57667fa4a64c5ae31e65eefa11997191f0e64230829"
+    },
+    {
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/wu-faithful-cut-optimization-audit/independent_replay.py",
+      "prepared": "packet/wu-faithful-cut-optimization-audit/independent_replay.py",
+      "publication": "replay/wu-faithful-cut-optimization-500/wu-faithful-cut-optimization-audit/independent_replay.py",
+      "bytes": 12861,
+      "lines": 249,
+      "sha256": "8f1ced1912e6ad66438f18344f2b7e7ac9a77119941ef8f079f719da2065541c"
+    },
+    {
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/wu-faithful-cut-optimization-audit/independent-result.json",
+      "prepared": "packet/wu-faithful-cut-optimization-audit/independent-result.json",
+      "publication": "replay/wu-faithful-cut-optimization-500/wu-faithful-cut-optimization-audit/independent-result.json",
+      "bytes": 7557,
+      "lines": 289,
+      "sha256": "a3ceccb09c157ced91fe9bbf0ad2d45a2c0da7af6a1e244ca6f1062c6114aa5c"
+    },
+    {
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/wu-faithful-cut-optimization-audit/pin-verification.json",
+      "prepared": "packet/wu-faithful-cut-optimization-audit/pin-verification.json",
+      "publication": "replay/wu-faithful-cut-optimization-500/wu-faithful-cut-optimization-audit/pin-verification.json",
+      "bytes": 866,
+      "lines": 11,
+      "sha256": "e85c0253f209d364d4d47512d005a5655713f110e22aad830cc3545864449bdf"
+    },
+    {
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/wu-faithful-cut-optimization-audit/runner-result.json",
+      "prepared": "packet/wu-faithful-cut-optimization-audit/runner-result.json",
+      "publication": "replay/wu-faithful-cut-optimization-500/wu-faithful-cut-optimization-audit/runner-result.json",
+      "bytes": 6906,
+      "lines": 106,
+      "sha256": "8fa48b8c313ed7b394ba5e8c260ac6237c122ba7eabc3eb73abff7680c32b22b"
+    }
+  ],
+  "prepared_file_copy_plan": [
+    {
+      "prepared": "append.md",
+      "publication": "replay/wu-faithful-cut-optimization-500/append.md"
+    },
+    {
+      "prepared": "source-bridge.json",
+      "publication": "replay/wu-faithful-cut-optimization-500/source-bridge.json"
+    },
+    {
+      "prepared": "formalization-targets.json",
+      "publication": "replay/wu-faithful-cut-optimization-500/formalization-targets.json"
+    },
+    {
+      "prepared": "replay-author.json",
+      "publication": "replay/wu-faithful-cut-optimization-500/replay-author.json"
+    },
+    {
+      "prepared": "replay-independent.json",
+      "publication": "replay/wu-faithful-cut-optimization-500/replay-independent.json"
+    },
+    {
+      "prepared": "native-ingest.json",
+      "publication": "replay/wu-faithful-cut-optimization-500/native-ingest.json"
+    },
+    {
+      "prepared": "publication.json",
+      "publication": "replay/wu-faithful-cut-optimization-500/publication.json"
+    }
+  ]
+}

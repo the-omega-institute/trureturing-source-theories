@@ -1,0 +1,605 @@
+LITERAL WU: PROJECTION-FREE STATIONARITY EXCLUSION, STRONGER CUTS,
+AND EXACT LIMITS OF THE SPECTRAL-HESSIAN OBJECTIVE
+Terminal mathematical proposal, 12 December 2026.
+Immutable Theory read: a50b6437e6fb48e4fd22225e85ed7179a0bf349a.
+
+RESULT AND SCOPE
+
+The principal new exclusion has NO hypothesis prescribing an eigenprojection.
+For the actual two-CAR jumps and fields below, every Bell-diagonal density
+with spectral ratio at least 1/3 is nonstationary for every real s in [3,4].
+An actual off-diagonal derivative is strictly less than -1/50 in a specified
+unit-norm physical direction. The entire compact sector, including its
+degeneracies, has a uniform full-complex neighborhood with no local minima.
+The neighborhood exists analytically; a numerical radius is not claimed.
+
+There are two additional advances and an obstruction:
+
+* The accepted warm-cut threshold 1/25 is enlarged to 1/4, at unchanged
+  spectral ratio >=1/2 and real band [3,4]. A sharp elementary compression
+  identity replaces a loose rounding estimate. All cold orientations are
+  retained. Optimizing over all commuting rank-two projections makes this
+  an intrinsic test, with no preselected physical cold direction.
+* A concrete faithful complex, distinct-spectrum density passes EVERY
+  binary spectral cut, of ranks one, two and three, but has a strictly
+  negative multilevel spectral second variation. This holds throughout
+  the explicit REAL interval [3, 3000001/1000000], not just at a sample.
+* A second faithful complex, distinct-spectrum family has a strictly
+  positive ENTIRE spectral Hessian on [3,4]. The first-order Bell theorem
+  still excludes it. Thus even optimizing the TRUE spectral Hessian over
+  every trace-zero spectral variation cannot cover all such nonminima.
+  No improvement of a sufficient spectral-cut upper bound can remove
+  this obstruction: the actual spectral quadratic form is positive.
+
+These are explicit exclusion certificates for the original minimizer
+problem, not new global nonnegativity or equality theorems. Both displayed
+near-uniform examples have original deficit between 43/100 and 9/20 at
+s=3. The uncovered faithful compact sign problem remains open. No
+disjointness from every earlier positive-deficit sector is asserted.
+
+1. FIXED SOURCE, ORIGINAL FUNCTIONAL, AND ANTECEDENTS
+
+Wu's arXiv:2610.33686v1, Conjecture 3.14, is the original sharp norm/time
+conjecture. Remark 3.15 proposes (3.54) with (3.55) for every finite
+signed-spin system, real s>1 and positive invertible input. Wu's tracial,
+one-mode and crossing-two results are inherited. The present claims concern
+the following literal unequal-temperature two-CAR instance only.
+
+Occupation order is 00,01,10,11, with ordinary trace, natural logarithms,
+and unnormalized Hilbert--Schmidt norm. Put
+
+  e=|0><1|, N=e*e, Z=I-2N,
+  J_w=e tensor I=E_02+E_13,
+  J_c=Z tensor e=E_01-E_23,
+  beta_w=3 log 2, beta_c=beta=12 log 2,
+  z_w=8, z_c=4096,
+  D=diag(1,4096,8,32768)/36873,
+  K_V(X)={V*V,X}/2-V*XV,
+  L=sum_j 2(K_(J_j)+z_j K_(J_j* ))/(1+z_j).
+
+The minus sign in J_c is retained. In Wu's backward Wick gauge, conjugate
+the jumps AND the input by C=diag(1,1,1,-1); C commutes with D. This is
+the inherited identification, not replacement of CAR by a tensor-product
+generator at fixed input.
+
+For real s>1 let theta=1/s, a=1-theta, K=s^2/(s-1), G=D^(1/(2s)),
+M=GXG, T=Tr M^s, rho=M^s/T, and
+
+  alpha_s=K sinh(beta/(2s))sinh(beta/(2s'))/[beta sinh(beta/2)],
+  E_s(X)=(K/4)Tr[M^(s-1)G L(X)G],
+  H_D(X)=Tr(M^s log M^s)-T log T-Tr(M^s log D),
+  Phi_s(rho)=[E_s(X)-alpha_s H_D(X)]/T.                 (1)
+
+Every density is realized by X=G^-1 rho^(1/s) G^-1 with T=1. Every faithful
+density below therefore gives a positive invertible ORIGINAL input. Both
+entropy subtractions and the physical factor K/4 are present.
+
+Read at the exact requested Theory SHA:
+  continuation X, sections 497--499, especially (498.1)--(498.12),
+  (499.3)--(499.9) and Theorem 499.4/Lemma 499.5/Corollary 499.6;
+  the all-real volume, coefficient order and signed-Wick identification;
+  the earlier cubic minimizer/physical-bridge context in the rank-two
+  and unequal-temperatures volume.
+Also read the requested continuation-dec12/wu-minimal-sign/proof.txt,
+wu-warm-commutant-audit/{candidate-proof.txt,audit.txt}, and
+wu-sharp-mass-audit/audit.txt. Their authors retain the curvature formula,
+faithful floor, warm rounding, and optimal four-mass factor credit.
+
+The exact spectral Hessian, its all-eigenlabel optimization, and full
+stationarity are already in accepted section 499. The contribution here
+is NOT invention of those necessary conditions: it is the proved new
+regions they exclude, the attained improvement over the former cut
+threshold, and exact physical separations between binary, spectral and
+full first-order tests.
+
+The pinned Library catalog has no Wu/Araki/spectral-Hessian/logarithmic-
+Sobolev match. Directly relevant Mathlib infrastructure was located in
+Analysis/InnerProductSpace/Rayleigh.lean, including
+IsSelfAdjoint.hasEigenvector_of_isMinOn and
+LinearMap.IsSymmetric.hasEigenvalue_iInf_of_finiteDimensional, together
+with Analysis/Matrix/Hermitian.lean and LinearAlgebra/Matrix/PosDef.lean.
+These are Rayleigh and PSD antecedents, not a native Wu sign theorem.
+The cubic manuscript also cites the existing main-library physical energy
+and entropy bridges and Lieb trace concavity. No global entropy convexity,
+lossless cubic-to-real transfer, or invalid conditional induction is used.
+No exhaustive external novelty or literature-priority claim is made.
+
+2. EXACT NECESSARY EQUATIONS USED BELOW
+
+In any complex eigenframe rho=U diag(p_i)U*, sum p_i=1, set
+
+  w^j_il=|(U*J_j U)_il|^2, target index first,
+  gamma_j=K/[2(1+z_j)],
+  U_j=gamma_j z_j^(1-theta), V_j=gamma_j z_j^theta,
+  q_j=gamma_j(z_j-1)-alpha_s beta_j >=0.
+
+The native reward equality is Phi=c+alpha_s S-R, with
+
+  S=-sum p_i log p_i,
+  c=sum gamma_j z_j-alpha_s sum log(1+z_j),
+  R=sum_(j,i,l)[U_j p_i^(1-theta)p_l^theta
+                +V_j p_i^theta p_l^(1-theta)+q_j p_l]w^j_il.
+
+For real f centered by sum p_i f_i=0, the genuine affine path
+rho(t)=U diag(p_i(1+t f_i))U* has
+
+  Phi_s''(0)=E_p,s(f)-alpha_s Var_p(f),
+  E_p,s(f)=sum_(j,i,l)c^j_il(f_i-f_l)^2,
+  c^j_il=[z_j^(1-theta)p_i^(1-theta)p_l^theta
+            +z_j^theta p_i^theta p_l^(1-theta)]w^j_il/[2(1+z_j)].  (2)
+
+For uncentered f, use Var_p(f)=sum p_i f_i^2-(sum p_i f_i)^2; energy
+is unchanged by adding constants. Equivalently, minimize E/Var over all
+nonconstant f. A value below alpha_s excludes a local minimum. This is a
+three-dimensional generalized Rayleigh minimization at four distinct
+eigenvalues. All binary cuts are only finitely many particular directions.
+At ties, every fixed eigenframe and every splitting direction in the
+tied space remains admissible; one must not select a favorable frame to
+claim positivity in every commuting direction.
+
+For the full first derivative, let P_(r,rho)=D(rho^r). In the rho frame
+it multiplies entry il by
+
+  d_r(p_i,p_l)=(p_i^r-p_l^r)/(p_i-p_l),
+  with d_r(p,p)=r p^(r-1).                              (3)
+
+By the accepted formula, modulo a scalar matrix, the gradient is
+
+  G_phi=cI-q_w N_w-q_c N_c-alpha_s(log rho+I)
+   -sum_j U_j[P_(a,rho)(J_j rho^theta J_j*)
+                  +P_(theta,rho)(J_j* rho^a J_j)]
+   -sum_j V_j[P_(theta,rho)(J_j rho^a J_j*)
+                  +P_(a,rho)(J_j* rho^theta J_j)].       (4)
+
+All local minima require G_phi scalar. Formula (3), including its tie
+limit, makes (4) continuous and requires no derivative of an eigenbasis.
+
+3. PROJECTION-FREE BELL-SECTOR STATIONARITY EXCLUSION
+
+Let U_B have columns Phi+, Phi-, Psi+, Psi-, where
+
+  Phi+=(00+11)/sqrt2, Phi-=(00-11)/sqrt2,
+  Psi+=(01+10)/sqrt2, Psi-=(01-10)/sqrt2.
+
+For any p_i>0 summing to one, put rho_B=U_B diag(p)U_B*. No ordering of
+the four masses is required. Define the Hermitian physical matrix
+
+  H_B=U_B(E_01+E_10)U_B*.
+
+It has trace zero and operator norm one. It need not commute with rho_B.
+
+THEOREM A. For every real s in [3,4] and every such p with
+min p_i/max p_i >=1/3,
+
+  (U_B* G_phi U_B)_01 > 226929/13110400 >1/100,
+  D Phi_s(rho_B)[-H_B] < -1/50.                        (5)
+
+Consequently rho_B is not a local or global minimum. The same holds
+after conjugation by any physical phase symmetry
+V=diag(1,exp(i phi_w)) tensor diag(1,exp(i phi_c)), using direction
+-V H_B V*. The entire resulting compact sector has a uniform relatively
+open neighborhood among complex trace-one densities with no local minima,
+simultaneously for all s in [3,4]. Tied masses and all hypothesis boundaries
+are included.
+
+Proof. The literal matrices in the Bell frame are
+
+  U_B*J_w U_B=(1/2)[[0,0,1,-1],[0,0,1,-1],
+                            [1,-1,0,0],[1,-1,0,0]],
+  U_B*J_c U_B=(1/2)[[0,0,1,1],[0,0,1,1],
+                            [-1,1,0,0],[1,-1,0,0]].
+
+Both N_w and N_c have entry 01 equal to -1/2. The logarithm of rho is
+diagonal in this frame. Define S_r=p_2^r+p_3^r. Multiplying these ACTUAL
+jump matrices and applying (3)--(4) gives exactly
+
+  (U_B*G_phi U_B)_01
+   =(q_w+q_c)/2
+    -[(U_w-V_w)+(U_c-V_c)]
+        [d_a(p_0,p_1) S_theta-d_theta(p_0,p_1) S_a]/4. (6)
+
+In particular no independently attainable transition-table assumption
+enters. Formula (6) holds also when p_0=p_1.
+
+Write m=min p_i, M=max p_i, R=M/m<=3. Since 0<a<1, the scalar mean-value
+formula gives d_a(p_0,p_1)<=a m^(-theta). The other divided difference is
+positive, so the square bracket in (6) is at most
+
+  2a (M/m)^theta <=2(3/4)3^(1/3) <2(87/80),            (7)
+
+where (29/20)^3>3. All U_j-V_j are nonnegative since theta<=1/2.
+
+For b=beta/2, the hyperbolic identity
+
+  sinh(b theta)sinh(b(1-theta))
+    =[cosh b-cosh(b(1-2theta))]/2 <sinh b/2
+
+gives alpha_s/K <1/(2 beta). Since beta_w=beta/4,
+
+  q_w/K =7/18-alpha_s beta_w/K >7/18-1/8=19/72.        (8)
+
+Use q_c>=0 from the native coefficient ordering. On theta in [1/4,1/3],
+
+  (U_w-V_w)/K
+    =[8^(1-theta)-8^theta]/18 <(24/5-5/3)/18=47/270,
+  (U_c-V_c)/K <=(512-8)/(2*4097)=252/4097.             (9)
+
+Here 2^(1/4)<6/5 and 8^(1/4)>5/3 follow by fourth powers. Combining
+(6)--(9), and K>=9/2, proves
+
+  (U_B*G_phi U_B)_01
+   > (9/4)[19/72-(87/80)(47/270+252/4097)]
+    =226929/13110400 >1/100.
+
+The bracket is positive, so using the lower bound for K is legitimate.
+Trace pairing with -H_B gives -2 times the real entry, proving (5).
+In fact m>=M/3>=1/12, so rho_B-tH_B stays faithful for |t|<1/12. Its
+negative first derivative supplies an actual smaller-deficit endpoint
+for all sufficiently small positive t, at the same D,L,s.
+
+Physical V commutes with D and changes each J_j by a scalar phase,
+preserving the generator and functional. Thus the same derivative holds
+for the phased states and directions. The set of p with ratio>=1/3,
+the phase torus, and [3,4] are compact; m>=1/12 uniformly. The directional
+derivative is continuous on a neighborhood of their image. The strict
+uniform margin therefore supplies eta>0, which may be chosen <1/24,
+such that every density at HS distance <eta from this sector has a
+directional derivative < -1/100, for every s in [3,4]. One may use the
+direction belonging to any nearby sector point. This proves a full complex
+collar without a spectral-projection condition. No size for eta is
+inferred from numerical continuity. QED.
+
+4. A MUCH LARGER INTRINSIC CUT EXCLUSION
+
+For every projection P and every CAR partial isometry J with
+JJ*+J*J=I, direct trace expansion gives
+
+  ||[P,J]||_HS^2=Tr P-2||PJP||_HS^2.                  (10)
+
+In particular it is <=2 for rank-two P. This upper bound for the ACTUAL
+cold jump is sharp: take P=I tensor |0><0|. Unlike the previous rounded
+comparison, it has no term growing with the warm commutator.
+
+Let M=max p_i and r=min p_i/M. For a commuting rank-two P let
+A=Tr(rho P), w=||[P,J_w]||_HS. The true cut variation H=rho(P-AI) has
+
+  Phi_s''(0) <=M[h_w(s) w^2+2h_c(s)]-alpha_s A(1-A),
+  h_j(s)=[z_j^theta+z_j^(1-theta)]/[2(1+z_j)].         (11)
+
+The sharp inherited four-mass factor is
+
+  M/[A(1-A)] <= C(r)=(1+3r)/[2r(1+r)].               (12)
+
+For all real s in [3,4], convexity and symmetry in theta give
+
+  h_c(s)<=260/4097,
+  h_w(s)<[(6/5)^3+4(6/5)]/18=136/375,
+  alpha_s>=alpha_3=255/(1456 log2)>1/4.               (13)
+
+The last bound, as in section 499, follows from coefficient monotonicity
+for s>2 and log2<7/10. Thus any actual cut with
+
+  C(r)[(136/375) w^2+520/4097] <=1/4                 (14)
+
+has strictly negative curvature. Define intrinsically
+
+  W_2(rho)=min{||[P,J_w]||_HS^2 :
+      P=P*=P^2, Tr P=2, [P,rho]=0}.
+
+The minimizing set is nonempty and compact, including at degeneracies.
+Equation (14) can use W_2(rho) instead of a prescribed w^2.
+
+THEOREM B. At the literal fields, for every real s in [3,4], every faithful
+complex rho with spectral ratio >=1/2 and W_2(rho)<=1/16 is excluded from
+local and global minima. Its minimizing cut has
+
+  Phi_s''(0)<-2527/16592850<-1/7000.                  (15)
+
+Proof. With C(1/2)=5/3, the exact rational margin is
+
+  1/4-(5/3)[(136/375)/16+520/4097]=2527/3687300.
+
+Also A(1-A)>=2/9, proving (15). Strictness comes from alpha_s>1/4.
+The actual path rho+t rho(P-AI) is trace one and faithful for |t|<1,
+also at ties. No rounded projection is substituted in that path. QED.
+
+This replaces 1/25 by 1/4 in the warm COMMUTATOR norm, not its square.
+All cold orientations are retained. Even the polar product cuts at w=0
+now admit r>=2/5: C(2/5)=55/28 and
+
+  1/4-(55/28)(520/4097)=79/114716>0.                 (16)
+
+For strict attained coverage beyond the old existential cut condition,
+put c=143/145, z=24/145, q_+=(I+cY+zZ)/2, q_-=(I+cY-zZ)/2, where
+Y=i(e*-e), and form the physical warm-block density
+
+  rho_new=diag(8q_++6(I-q_+), 7q_-+5(I-q_-))/26.
+
+It is faithful, nonreal, has four distinct eigenvalues 8,7,6,5 over 26,
+and ratio 5/8. Its six rank-two spectral cuts, paired with their
+complements, have squared warm norms
+
+  1152/21025, 2, 2-1152/21025.
+
+The first is <1/16 but all are >1/625. Thus the new theorem applies and
+no alternative spectral cut satisfies the accepted 1/25 bound. The
+minimum squared distance to any phase-equatorial product cut is
+2(1-c)=4/145>1/10000; the other choices give distance 2 or larger.
+Hence this is not rescued by the old equatorial tube either. Assigning
+this density its original Gibbs-congruent input realizes every asserted
+variation. This proves strict density-region coverage, not merely a
+comparison between two chosen projections.
+
+5. AN EXACT MULTILEVEL EXCLUSION THAT EVERY BINARY CUT MISSES
+
+The following calculation uses the true spectral energy, not (11).
+It explicitly separates full spectral optimization from all binary cuts.
+
+Set u=43/50 and let the rows of a real orthogonal matrix U_R be
+
+  (1,1,sqrt(u),0)/sqrt(u+2),
+  (sqrt(u),sqrt(u),-2,0)/sqrt(2(u+2)),
+  (1,-1,0,0)/sqrt2,
+  (0,0,0,1).
+
+Their pairwise orthogonality and norms follow immediately by multiplication.
+Write the first, third and second row-transposes as a_vec,b_vec,c_vec,
+and d_vec=e_3. In this actual frame
+
+  U_R*J_w U_R=a_vec b_vec^T+c_vec d_vec^T,
+  U_R*J_c U_R=a_vec c_vec^T-b_vec d_vec^T.             (17)
+
+The relative minus sign is still the true cold CAR sign. The first-three
+columns and last column in (17) are disjoint, so every directed squared
+entry is rational. On the first three entries,
+
+  a_vec^2=(1,1,u)/(u+2), b_vec^2=(1/2,1/2,0),
+  c_vec^2=(u,u,4)/[2(u+2)].
+
+Let V=I tensor diag(1,i) and U=V U_R. V is a physical phase symmetry,
+so its actual jumps give the same squared weights as (17). Set
+
+  epsilon=1/1000000,
+  x_i=1+i epsilon, i=0,1,2,3,
+  T=sum x_i^3, p_i=x_i^3/T,
+  rho_*=U diag(p)U*,
+  f=(1,1,-26/25,-24/25), f_c=f-(sum p_i f_i)1,
+  H_*=U diag(p_i (f_c)_i) U*.
+
+The four p_i are distinct, positive and of ratio >1/3. The density is
+genuinely nonreal: before V, its entry 01 is a nonzero real multiple of
+p_0+p_1-2p_2; after V it is nonzero imaginary. It does not commute with D.
+The direction H_* is Hermitian, nonzero, trace zero and commuting with
+rho_*. The path rho_*+tH_* is faithful for sufficiently small |t|.
+
+THEOREM C. For every real s in [3,3000001/1000000],
+
+  D^2 Phi_s(rho_*)[H_*,H_*]<-1/20000,
+
+whereas EVERY nontrivial binary spectral cut has energy/variance
+strictly greater than alpha_s+1/5000. The first assertion excludes a
+local or global minimum; the binary-cut tests exclude nothing here.
+
+Proof. At uniform masses 1/4, the true energy/variance quotient is
+the ordinary Rayleigh quotient of a graph with unordered edge weights
+
+  b_il=h_w(w^w_il+w^w_li)+h_c(w^c_il+w^c_li).
+
+At s=3, h_w=1/3, h_c=136/4097. Directly from (17) its six weights are
+
+  b_01=1774750/14784627,
+  b_02=b_12=1766285/29569254,
+  b_03=b_13=13795/206778,
+  b_23=100/429.
+
+For the displayed f,
+
+  R_f=sum_(i<l)b_il(f_i-f_l)^2/sum_i f_i^2
+     =4672154585/18495568377.                          (18)
+
+The minimum among ALL seven binary directions modulo complements is
+
+  R_cut=3738970/14784627,                             (19)
+
+attained by {0,1}|{2,3}. These fractions are respectively below and above
+alpha_3. Rigorous logarithm arithmetic gives
+
+  252669/1000000 <alpha_3<252670/1000000.              (20)
+
+To justify both the distinct spectrum and the real interval, let
+lambda=(1+3 epsilon)^3. Every p_i is between 1/(4 lambda) and lambda/4.
+For every real theta in (0,1), every geometric mean in (2) obeys the
+same bounds. Moreover, using Var_p(f)=min_c sum p_i(f_i-c)^2 gives
+
+  lambda^-1 Var_uniform(f)<=Var_p(f)<=lambda Var_uniform(f).
+
+Consequently for EVERY direction and EVERY real s>1 the true quotient
+at p lies between lambda^-2 and lambda^2 times its uniform-mass quotient
+in this same frame. This comparison does not change the generator or
+input, and makes no assertion of lossless exponent transport.
+
+For s in [3,4], h_j are increasing. Their derivatives satisfy
+
+  0<=h_j'(s)<=beta_j h_j(s)/s^2<1.
+
+For Hermitian F, JJ*+J*J=I implies
+||[F,J]||_HS^2<=2 Tr F^2. Thus the derivative of any uniform Rayleigh
+quotient above is at most 4. Also 0<=alpha_s'<1 on [3,4]: write
+g(t)=(beta/2)coth(beta t/2)-1/t. It is increasing and lies in
+(0,beta/2), and
+alpha_s'/alpha_s=[g(1-theta)-g(theta)]/s^2; use alpha_s<=1/2,
+beta<42/5 and s>=3. These inequalities treat the full real interval.
+
+Put delta=1/1000000. Exact rational evaluation, with
+lambda^2=(1+3/1000000)^6<50001/50000, gives
+
+  252669/1000000-lambda^2(R_f+4 delta)>1/20000,
+  R_cut/lambda^2-(252670/1000000+delta)>1/5000.        (21)
+
+The first proves the negative quotient margin throughout the stated band;
+the second, using h_j increasing, proves that all binary cuts pass there.
+Finally Var_uniform(f)=1251/1250 and
+Var_p(f)>=(1251/1250)/lambda>1, proving the claimed Hessian magnitude.
+Since the spectrum is distinct, every spectral projection is a subset
+of these four eigenspaces; the seven tests exhaust all binary cuts.
+All comparisons and margins are strict. QED.
+
+Continuity at this distinct-spectrum density also supplies an open set
+of complex frames and spectra with the same separation, on a sufficiently
+small closed subinterval of the displayed real band. No large numerical
+coverage volume or maximal interval is claimed.
+
+6. EXACT OBSTRUCTION TO THE ENTIRE SPECTRAL-HESSIAN METHOD
+
+Use the SAME distinct p_i=x_i^3/T as section 5, but replace U_R by U_B,
+and again set U=V U_B, V=I tensor diag(1,i). Denote the resulting density
+by rho_B*. It is faithful and nonreal; for example its physical entry
+03 before V is (p_0-p_1)/2, and V makes it imaginary.
+
+THEOREM D. For every real s in [3,4] and EVERY nonconstant eigenlabel
+variation f, the actual spectral Hessian at rho_B* satisfies
+
+  D^2 Phi_s[U diag(p_i(f_i-E_p f))U*, same]
+       >(3/100) Var_p(f)>0.                          (22)
+
+Nevertheless Theorem A excludes rho_B* by an explicit strictly negative
+FIRST derivative. Thus a spectral-only exclusion cannot remove this
+family, even after optimizing all eigenlabel directions or all binary
+cuts exactly.
+
+Proof. The squared entries of the two literal Bell-frame jump matrices
+in section 3 coincide: every edge between {0,1} and {2,3} has directed
+weight 1/4 in both directions, and the other weights vanish. At uniform
+masses, the Rayleigh graph is K_(2,2), with edge weight (h_w+h_c)/2.
+Its three positive Laplacian eigenvalues are
+
+  h_w+h_c, h_w+h_c, 2(h_w+h_c).
+
+The mass comparison used in section 5, valid for all real theta, bounds
+the true minimum quotient at p below by (h_w+h_c)/lambda^2.
+On [3,4], h_w>=1/3, and coefficient monotonicity gives
+
+  alpha_s<=alpha_4=1022/(5265 log2)
+         <511/1755<3/10,
+
+where log2>2/3 follows already from the first positive atanh term.
+Exact arithmetic gives
+
+  1/(3 lambda^2)-3/10>3/100,
+
+proving (22). Since p is distinct, all commuting Hermitian directions
+are precisely the spectral ones just tested; permutations and phases
+of the eigenvectors add no directions. Every rank-two spectral cut has
+squared warm commutator 1, 1 or 2 (modulo complements), so none lies in
+the old or the newly expanded warm-commuting region. On the other hand
+rho_B* belongs to Theorem A's ratio>=1/3 Bell sector. The noncommuting
+direction from that theorem is therefore essential to this certificate.
+
+At EXACT uniform density, other choices inside the four-dimensional
+degenerate eigenspace can give negative spectral curvature. This does
+not affect (22): its spectrum is explicitly DISTINCT. It would be
+incorrect to use a single Bell frame at I/4 as an obstruction to all
+commuting directions. QED.
+
+This is an obstruction to covering all nonminima with the proposed
+spectral-cut or spectral-Hessian objective, not an obstruction to Wu's
+inequality or to the full stationary-Hessian program. Theorem A supplies
+the additional necessary boundary that actually removes this sector.
+
+7. NATIVE DEFICIT, GLOBAL MINIMUM, DEGENERACIES, AND CLOCK
+
+The exact replay computes the actual directed energy cells in section 2
+for rho_* and rho_B* at s=3. Because p_i=x_i^3/T, the mixed monomials are
+the rational numbers x_i^2 x_l/T and x_i x_l^2/T. The relative entropy
+is evaluated as
+
+  D_rel(rho||D)=sum p_i log p_i+log36873
+           -log2[3 sum p_i n_i^w+12 sum p_i n_i^c],
+  n_l^j=sum_i w^j_il.
+
+These are ACTUAL occupations, not freely chosen marginals. The same
+replay encloses each native value as
+
+  43/100<Phi_3(rho_*)<9/20,
+  43/100<Phi_3(rho_B*)<9/20.                          (23)
+
+The logarithms use binary scaling and
+log v=2 sum_(k>=0)y^(2k+1)/(2k+1), y=(v-1)/(v+1),
+with a positive geometric upper tail. All accepted signs use fractions;
+no decimal or floating-point value certifies a theorem.
+
+Thus neither negative curvature nor a negative first derivative is a
+negative deficit or a counterexample to (3.54). It instead gives a
+faithful path to a smaller native deficit. Every endpoint is realized
+by its own positive input X(t)=G^-1 rho(t)^(1/s) G^-1 at the SAME fields,
+cap, jumps, exponent and clock. It need not remain inside a sufficient
+test region. Theorem C's eigenlabel Hessian is true even though the
+displayed point is not assumed stationary. Two-sided Taylor averaging
+still gives at least one smaller endpoint in that case.
+
+Accepted Theorems 498.2/499.2 give a faithful spectral floor q and a compact
+candidate domain C_q containing every global minimum. The explicit
+regions excluded above contain no local minima and hence no global
+minimum. Removing them from C_q therefore preserves the EXACT global
+minimum value and still leaves an attaining point. This does not assume
+the deficit's sign. It does not strengthen the abstract full-gradient /
+full-Hessian necessary conditions of 499.7: the new regions are explicit
+certificates of their failure. Strict coverage is relative to the older
+explicit cut regions, and to binary-only or spectral-only tests, as proved
+by the attained examples above.
+
+For all statements that allow degeneracy, directions are matrices fixed
+at the point, not derivatives of a selected eigenbasis. The Bell derivative
+uses divided differences with their exact tie limit. The cut theorem uses
+a projection commuting with rho, including a choice in a tied eigenspace.
+The multilevel and spectral-obstruction fixtures deliberately have four
+distinct eigenvalues, so their exhaustive spectral claims are not artifacts
+of missing choices at a tie. The real continuum [3,4], and the smaller
+explicit continuum in Theorem C, are proved analytically.
+
+The unchanged original norm clock is
+
+  N_s(X)=||D^(1/(2s)) X D^(1/(2s))||_s,
+  B_s(beta)=sinh((1-1/s)beta/2)/sinh(beta/(2s)),
+  tau(s,r,beta)=(1/2)log[B_r(beta)/B_s(beta)].
+
+Its inherited exact infinitesimal identity remains
+
+  d/deta log N_(s+eta)(exp[-tau(s,s+eta,beta)L]X)|_0
+     =-Phi_s(rho)/(s^2 alpha_s).                     (24)
+
+The VALUE in (24), not a Hessian or gradient, determines norm-clock sign.
+No integration of (24) to a global conjecture resolution is supplied.
+
+The remaining obligation is still to establish the sign, and desired
+equality classification, on the faithful full-matrix stationary,
+nonnegative-full-Hessian candidates outside known positive regions.
+Theorems A--D give new explicit pruning and an exact boundary for the
+straightforward cut strategy; they do not close the remaining compact
+region, arbitrary signs/modes, other fields, or all real exponents.
+
+8. REPLAY, PROVENANCE, AND TERMINAL DISPOSITION
+
+Run python3 -B replay.py in this directory. It uses only the Python
+standard library, exact fractions and deterministic finite checks.
+replay-result.json retains the successful output. It checks the literal
+CAR signs, all coefficient margins, the attained cut enlargement, the
+physical row orthogonality and directed weights, the seven binary cuts,
+the true distinct-mass nonbinary direction, real-interval margin bounds,
+the Bell gradient margin and spectral obstruction, and both original
+deficit enclosures. The universal conclusions use the proofs above;
+finite arithmetic is not substituted for a continuum proof.
+
+source-evidence.json records immutable source-byte and prior hashes and
+the directly read Mathlib antecedents. All explicit Theory Git reads
+disable lazy fetch and optional locks. The shared checkout was read-only.
+No GitHub operation, repository edit, worktree, Lean build, Pro request,
+delegation or external publication occurred. Mathematical acceptance and
+publication remain with the owner; this is an ordinary analytic proposal,
+without an inferred independent audit, Lean/kernel or official acceptance.
+
+All new durable work is retained in this assigned directory. The only
+additional writes are the runner-mandated result envelope and completion
+sentinel in its exact attempt directory, published by atomic rename.
+No owned worktree, downloaded tree, compiler cache or disposable build
+artifact was created; none requires retirement.

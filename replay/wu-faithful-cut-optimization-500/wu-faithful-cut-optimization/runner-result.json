@@ -1,0 +1,85 @@
+{
+  "conclusion": {
+    "verdict": "propose",
+    "stage": "thinking",
+    "title": "Literal Wu: Bell-sector stationarity exclusion, expanded cut threshold, and exact spectral obstructions",
+    "immutable_theory_sha": "a50b6437e6fb48e4fd22225e85ed7179a0bf349a",
+    "physical_model": {
+      "warm_jump": "e tensor I",
+      "cold_jump": "Z tensor e",
+      "fields": [
+        "3 log 2",
+        "12 log 2"
+      ],
+      "cap": "12 log 2",
+      "normalization": "Original Wu (3.54)-(3.55), including both entropy subtractions, native factor and clock"
+    },
+    "results": [
+      {
+        "name": "Projection-free Bell-sector exclusion",
+        "scope": "Every Bell-diagonal faithful density of spectral ratio >=1/3; all real s in [3,4]; physical phase copies and a uniform full-complex open collar; ties included",
+        "certificate": "Exact off-diagonal gradient entry >226929/13110400>1/100, hence an explicit physical trace-zero direction has derivative <-1/50",
+        "projection_hypothesis": false,
+        "collar_radius": "Exists by compactness and continuity; no numerical radius claimed"
+      },
+      {
+        "name": "Expanded physical cut region",
+        "scope": "Every faithful complex density of spectral ratio >=1/2 and intrinsic minimum rank-two spectral warm-commutator norm <=1/4; all real s in [3,4]; ties and all cold orientations included",
+        "certificate": "Native second derivative <-2527/16592850<-1/7000",
+        "strict_improvement": "Accepted threshold 1/25 replaced by 1/4; exact distinct-spectrum complex witness misses every old rank-two cut",
+        "additional_scope": "Warm-commuting product cuts admit spectral ratio >=2/5"
+      },
+      {
+        "name": "True multilevel spectral exclusion beyond every binary cut",
+        "scope": "Explicit faithful complex distinct-spectrum physical density; all real s in [3,3000001/1000000]",
+        "certificate": "Native multilevel second derivative <-1/20000, while every nontrivial binary spectral cut has energy/variance >alpha_s+1/5000",
+        "uniform_Rayleigh": "4672154585/18495568377",
+        "uniform_minimum_binary_Rayleigh": "3738970/14784627"
+      },
+      {
+        "name": "Exact obstruction to spectral-only coverage",
+        "scope": "Explicit faithful complex distinct-spectrum phased Bell family; all real s in [3,4]",
+        "certificate": "Entire actual spectral Hessian > (3/100) times spectral variance, in every commuting direction; full first-order condition nevertheless fails by the Bell exclusion",
+        "degeneracy_guard": "Distinct masses prevent changing the eigenframe inside tied eigenspaces; uniform density alone is not used as the obstruction"
+      }
+    ],
+    "global_deficit_check": {
+      "at_s": "3",
+      "nonbinary_fixture": "43/100 < Phi_3 < 9/20",
+      "Bell_fixture": "43/100 < Phi_3 < 9/20",
+      "meaning": "Negative curvature and a descending first derivative are exclusions, not negative deficits or counterexamples"
+    },
+    "global_minimum_consumer": "Excluded regions contain no local minima and no global minima. Removing them from the accepted faithful floor domain preserves the exact global minimum value. The abstract full stationarity/Hessian conditions are inherited from accepted section 499.",
+    "limitations": [
+      "No global nonnegativity, equality classification, all-state compact certificate or resolution of Conjecture 3.14.",
+      "No claim that the excluded examples lie outside every previously proved positivity sector.",
+      "The obstruction limits spectral-only exclusion of nonminima; it is not an obstruction to the full stationary-Hessian program.",
+      "Ordinary analytic proposal and exact replay only; no independent new audit, Lean/kernel verification or official acceptance.",
+      "Owner decides mathematical acceptance and publication."
+    ],
+    "verification": {
+      "replay": "python3 -B replay.py",
+      "checks_passed": 57,
+      "arithmetic": "Python standard-library exact fractions and rigorous rational logarithm enclosures",
+      "numerical_search": false,
+      "library_antecedents": "Mathlib Rayleigh quotient/eigenvalue and Hermitian/PSD infrastructure located; no matching Wu entry in pinned Library catalog"
+    },
+    "artifacts": {
+      "proof.txt": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/wu-faithful-cut-optimization/proof.txt",
+      "replay.py": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/wu-faithful-cut-optimization/replay.py",
+      "replay-result.json": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/wu-faithful-cut-optimization/replay-result.json",
+      "source-evidence.json": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/wu-faithful-cut-optimization/source-evidence.json"
+    },
+    "proof_sha256": "a79c52a756799f3985c7bafa2d4c7acaafa43f54dfbcaeddaa07d42ce9803e89",
+    "resource_boundary": {
+      "repository_edits": false,
+      "github_writes": false,
+      "worktree_created": false,
+      "lean_build": false,
+      "pro": false,
+      "delegation": false,
+      "owned_temporary_material": "No disposable build/download tree created. Durable proof/replay/evidence retained in assigned directory; publication .tmp files consumed by atomic rename."
+    }
+  },
+  "log_ref": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/wu-faithful-cut-optimization/proof.txt"
+}

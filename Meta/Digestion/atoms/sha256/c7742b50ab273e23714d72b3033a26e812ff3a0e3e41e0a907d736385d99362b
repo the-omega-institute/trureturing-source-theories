@@ -1,0 +1,7 @@
+### 500.B. A noncommuting Bell descent certificate
+
+Let $U_B$ have columns $\Phi_+,\Phi_-,\Psi_+,\Psi_-$, with
+$\Phi_\pm=(00\pm11)/\sqrt2$ and $\Psi_\pm=(01\pm10)/\sqrt2$.
+Set $\rho_B=U_B\operatorname{diag}(p)U_B^*$ and
+$H_B=U_B(E_{01}+E_{10})U_B^*$.
+

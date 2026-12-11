@@ -1,0 +1,63 @@
+**theorem 500.4 (multilevel descent while every binary cut passes).**
+For the fixture (500.16), throughout the explicit real interval
+$s\in[3,3000001/1000000]$,
+
+$$
+D^2\Phi_s(\rho_*)[H_*,H_*]<-1/20000,
+\qquad \mathcal R_{p,s}(\mathbf1_A)>\alpha_s+1/5000
+\quad(\varnothing\ne A\subsetneq\{0,1,2,3\}).
+\tag{500.17}
+$$
+
+Consequently it is no local or global minimum, though none of its binary
+spectral cuts detects that failure, including ranks one, two and three.
+
+Proof. At uniform masses the quotient is the ordinary graph Rayleigh
+quotient with unordered edge weights
+$b_{il}=h_w(w^w_{il}+w^w_{li})+h_c(w^c_{il}+w^c_{li})$.
+At $s=3$, $h_w=1/3$, $h_c=136/4097$, and the six ACTUAL weights are
+
+$$
+b_{01}=\frac{1774750}{14784627},\quad
+b_{02}=b_{12}=\frac{1766285}{29569254},\quad
+b_{03}=b_{13}=\frac{13795}{206778},\quad b_{23}=\frac{100}{429}.
+\tag{500.18}
+$$
+
+They give $R_f=4672154585/18495568377$. The seven binary quotients,
+using masks $1,\ldots,7$ on labels $0,1,2$ and complementing to omit
+label $3$, are exactly
+
+$$
+\frac{1619660}{4928209},\ \frac{1619660}{4928209},\
+\frac{3738970}{14784627},\ \frac{20850340}{44353881},\
+\frac{7090535}{14784627},\ \frac{7090535}{14784627},\
+\frac{1060}{2169}.
+\tag{500.19}
+$$
+
+Their minimum $R_{\rm cut}=3738970/14784627$ is attained at
+$\{0,1\}|\{2,3\}$. Rational logarithm bounds give
+$252669/10^6<\alpha_3<252670/10^6$.
+On $[3,4]$, $0\le h_j'(s)\le\beta_jh_j(s)/s^2<1$.
+For Hermitian $F$, the CAR identity implies
+$\|[F,J]\|_{\mathrm{HS}}^2\le2\operatorname{Tr}F^2$;
+therefore every uniform quotient has derivative between $0$ and $4$.
+Also $0\le\alpha_s'<1$: the increasing function
+$g(t)=(\beta/2)\coth(\beta t/2)-1/t$ lies in $(0,\beta/2)$ and
+$\alpha_s'/\alpha_s=[g(1-\theta)-g(\theta)]/s^2$;
+use $\alpha_s\le1/2$ and $\beta<42/5$.
+With $\delta=10^{-6}$, exact fractions give
+
+$$
+\frac{252669}{10^6}-\lambda^2(R_f+4\delta)>\frac1{20000},\qquad
+\frac{R_{\rm cut}}{\lambda^2}
+-\left(\frac{252670}{10^6}+\delta\right)>\frac1{5000}.
+\tag{500.20}
+$$
+
+Lemma 500.3 proves both quotient assertions on the entire real interval.
+Finally $\operatorname{Var}_{\rm unif}(f)=1251/1250$, so
+$\operatorname{Var}_p(f)\ge(1251/1250)/\lambda>1$, proving the Hessian
+magnitude. Distinct eigenvalues make the seven tests exhaustive. $\square$
+
