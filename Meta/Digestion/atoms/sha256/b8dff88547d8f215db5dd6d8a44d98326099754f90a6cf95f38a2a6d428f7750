@@ -1,0 +1,32 @@
+## 1150. Sources, verification, and remaining scope
+
+The author inputs are preserved verbatim in the [portable source bundle](../../../replay/petz-dimension/provenance.json):
+[orbit proof](../../../replay/petz-dimension/orbit/proof.txt),
+[exact orbit certificate](../../../replay/petz-dimension/orbit/exact_gap.py),
+and [balanced Hessian proof](../../../replay/petz-dimension/hessian/proof.txt).
+The existing [independent orbit review](../../../replay/petz-dimension/audit/orbit-review-evidence.txt)
+and its recovered original-frame executable/output are reused rather
+than commissioning a duplicate entropy audit. Its older-pin graph
+dependency is supplied here by XXI Lemma 1145.3 at PR #1183.
+The [publication audit](../../../replay/petz-dimension/audit/independent-audit.txt)
+checks that dependency, the arbitrary-witness quadratic dual and global
+block row sum. The [exact Hessian supplement](../../../replay/petz-dimension/audit/hessian_check.py)
+checks the cubic coefficients, explicit remainder and cyclic witnesses.
+
+Provenance: the root research author supplied the orbit, graph and
+balanced Hessian proofs and rational entropy witness; a separate Codex
+reviewer supplied the original-frame exact/ball orbit evidence; the
+publication owner independently derived the balanced dual and checked
+the pinned matched-qubit dependency. The earlier GPT Pro orbit answer
+did not establish coefficient two or the later entropy obstruction and
+is not evidence for either. This publication is `repo-derived` with the
+antecedents cited above; no external novelty determination is claimed.
+The native writing/intake skills are used for publication only.
+
+The mixed-orbit trace coefficient two at $d\ge3$ remains open. A balanced
+Hessian estimate does not by itself yield a finite nonlinear $C(d)$.
+The graph theorem supplies a finite controlled-reference bound at fixed
+degree (in particular at fixed $d$), not a bound for arbitrary joint
+references. Unrestricted ordinary-Petz $C(d)$ and this request's Lean
+formalization are not settled by these prose results.
+

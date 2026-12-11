@@ -1,0 +1,2 @@
+All exact rational checks passed.
+349/100000 < D(rho || Y) - Delta < 351/100000.

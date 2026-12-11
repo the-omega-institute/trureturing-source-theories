@@ -1,0 +1,90 @@
+**Theorem 1149.1 (Balanced matched Hessian coefficient two).**
+Let $R_0=\operatorname{diag}_i A_i$ be faithful with
+$\operatorname{Tr}A_i=1/d$, $d\ge2$. For a Hermitian retained-off-diagonal
+$C$, put $R(t)=R_0+tC$ and match the controlled reference conditionals
+to $\sigma_i=dA_i$. Define
+
+$$
+\mathcal M_{ij}=\operatorname{LM}(L_{A_i},R_{A_j}),\quad \ell=1/d,\quad
+S_{ij}=\sqrt{\sigma_i}\sqrt{\sigma_j},\quad
+X_{ij}=C_{ij}-(\operatorname{Tr}C_{ij})S_{ij},\quad X_{ii}=0.
+$$
+
+For the actual ordinary return, $R(t)-Y(t)=tX$, and its true loss has
+expansion $\Delta(t)=t^2Q(C)+O(t^3)$, where
+
+$$
+Q(C)=\sum_{i<j}\bigl[\langle C_{ij},\mathcal M_{ij}^{-1}C_{ij}\rangle
+-|\operatorname{Tr}C_{ij}|^2/\ell\bigr],\qquad
+\|X\|_1^2\le2Q(C). \tag{1149.1}
+$$
+
+The coefficient is sharp at every fixed $d\ge2$, independently of the
+environmental dimension and mutual commutators of its conditionals.
+
+**Proof.** The BKM second derivative of $\operatorname{Tr}R\log R$ at
+the block-diagonal base, minus that of its actual marginal $I_d/d$,
+gives $Q(C)$. The factor $1/2$ in Taylor cancels the two ordered
+off-diagonal blocks. First derivatives vanish. The return is affine
+in $P(t)$ with fixed diagonal blocks, giving the exact residual $tX$.
+Use Hilbert–Schmidt inner products conjugate-linear in the first entry.
+For one pair abbreviate $\mathcal M=\mathcal M_{ij}$ and put
+
+$$
+\mathcal J=(L_{A_i}+R_{A_j})/2,\quad
+\mathcal G(Z)=\sqrt{A_i}Z\sqrt{A_j},\quad
+\mathcal B=\mathcal J-\mathcal M,\quad \mathcal H=\mathcal M-\mathcal G.
+$$
+
+These operators diagonalize together. For positive scalars $x,y$,
+$\sqrt{xy}\le\operatorname{LM}(x,y)\le((x+y)/2+\sqrt{xy})/2$.
+The upper inequality, writing $x/y=e^{2u}$, is
+$2\sinh u/u\le\cosh u+1$, equivalent to $2\tanh(u/2)\le u$
+for $u\ge0$; evenness covers $u<0$. The lower inequality follows
+from $\sinh u/u\ge1$. Consequently $0\preceq\mathcal H\preceq\mathcal B$
+and $\mathcal H^2\preceq\mathcal B^2$.
+
+For an arbitrary matrix witness $U$, not necessarily unitary, set
+$\alpha=\langle U,S_{ij}\rangle$, $b=U-\bar\alpha I$,
+$s=\langle I,\mathcal MI\rangle$, $z=\langle I,\mathcal MU\rangle$,
+$\nu=\langle U,\mathcal MU\rangle$, and $j=\langle U,\mathcal JU\rangle$.
+Here $\langle I,\mathcal JI\rangle=\ell$ and $\mathcal GI=\ell S_{ij}$.
+Cauchy in the common eigenbasis yields
+$|z-\ell\bar\alpha|^2\le(\ell-s)(j-\nu)$.
+For $K=\mathcal M^{-1}-|I\rangle\langle I|/\ell\succeq0$ and $s<\ell$,
+the rank-one inverse formula therefore gives
+
+$$
+\langle b,K^{-1}b\rangle
+=\nu-\ell|\alpha|^2+\frac{|z-\ell\bar\alpha|^2}{\ell-s}
+\le j-\ell|\alpha|^2\le j. \tag{1149.2}
+$$
+
+If $s=\ell$, then $\mathcal BI=\mathcal HI=0$,
+$\mathcal MI=\ell S_{ij}$ and $\langle I,\mathcal Mb\rangle=0$.
+Thus $K\mathcal Mb=b$ and positive quadratic Cauchy gives the same bound,
+with $\langle b,\mathcal Mb\rangle=\nu-\ell|\alpha|^2\le j$.
+In either case
+$|\langle U,X_{ij}\rangle|^2\le
+\langle C_{ij},KC_{ij}\rangle\langle U,\mathcal JU\rangle$.
+
+Now take one global Hermitian unitary $U$ with
+$\operatorname{Tr}UX=\|X\|_1$, extending the sign by $+1$ on the kernel.
+Pair summation and Cauchy give
+$\|X\|_1^2\le4Q(C)\sum_{i<j}\langle U_{ij},\mathcal J_{ij}U_{ij}\rangle$.
+The last sum is
+
+$$
+\frac12\sum_i\operatorname{Tr}A_i\sum_{j\ne i}U_{ij}U_{ij}^*
+\le\frac12\sum_i\operatorname{Tr}A_i=\frac12,
+$$
+
+because $U_{ji}=U_{ij}^*$ and the global unitary has normalized block
+rows. This proves (1149.1). For sharpness at every $d$, let $E$ have
+dimension two, take the product base $I_{2d}/(2d)$ and, in environment-first
+order, take $C=\left(\begin{smallmatrix}0&S\\S^*&0\end{smallmatrix}\right)$
+with $S$ a cyclic permutation on the $d$ retained labels. It has zero
+retained diagonal blocks and zero retained marginal, and $C^2=I_{2d}$.
+The return stays the base, the squared error is $4d^2t^2$, and
+$Q(C)=2d^2$, including odd $d$. $\square$
+

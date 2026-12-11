@@ -1,0 +1,79 @@
+**Theorem 1147.1 (Conditional commutation and the fixed receiver).**
+If $[\rho,M]=0$ and the true loss is finite, then
+
+$$
+\|\rho-Y\|_1\le2\sqrt{1-e^{-\Delta}},\qquad
+\|\rho^{\otimes n}-Y^{\otimes n}\|_1
+\le2\sqrt{1-e^{-n\Delta}}. \tag{1147.1}
+$$
+
+For any finite labelled experiment $\{\rho_j\}$ with one such fixed
+reference and $[\rho_j,M]=0$ for every label, $N^{\otimes n}$ gives
+an exact forward simulation and the single receiver
+$\mathcal R_B^{\otimes n}$ has maximum error at most
+$2\sqrt{1-e^{-n\max_j\Delta_j}}$. For every prior, collective decision
+and loss in $[0,1]$, the optimal retained risk minus the optimal joint
+risk lies in $[0,\sqrt{1-e^{-n\max_j\Delta_j}}]$.
+If also $[M,D_0]=0$, then $D(\rho\Vert Y)=\Delta$ and
+$\|\rho-Y\|_1^2\le2\Delta$.
+
+**Proof.** On $\operatorname{supp}M$ define
+$A=M^{-1/2}\rho M^{-1/2}$, and set it to zero on the complement.
+Then $[A,M]=0$, $\rho=MA$, $\operatorname{Tr}MA=\operatorname{Tr}MD_0=1$,
+and $\Delta=\operatorname{Tr}MA(\log A-\log D_0)$.
+Take joint eigenvectors $v_a$ of $M,A$ with eigenvalues $m_a,a_a$,
+and eigenvectors $u_b$ of $D_0$ with eigenvalues $b_b$. The weights
+$w_{ab}=m_aa_a|\langle v_a,u_b\rangle|^2$ sum to one. Scalar Jensen gives
+
+$$
+c:=\operatorname{Tr}M\sqrt A\sqrt{D_0}
+=\sum_{w_{ab}>0}w_{ab}e^{-(\log a_a-\log b_b)/2}
+\ge e^{-\Delta/2}.
+$$
+
+The two unit Hilbert–Schmidt amplitudes $\sqrt M\sqrt A$ and
+$\sqrt M\sqrt{D_0}$ have row states $\rho,Y$ and overlap $c$.
+Vectorizing them, contracting pure-state trace distance and tensoring
+the same amplitudes prove (1147.1). For singular states,
+$\operatorname{supp}\rho\subseteq\operatorname{supp}P\otimes E$:
+positivity makes every joint vector over $\ker P$ lie in $\ker\rho$.
+Thus $w_{ab}>0$ never meets $a_a=0$ or $b_b=0$. Finite loss also
+places $\rho$ in $\operatorname{supp}M$, so the same weighted proof applies.
+Zero reference populations can be treated only on the common supported
+retained domain; a fixed reset supplies an ambient channel extension.
+For decisions, pull a joint POVM back through the common receiver.
+Each label's loss operator is an effect, so its expectation changes
+by at most half the full trace norm. Data processing gives the other
+risk inequality. This uses every actual $P_j$; it does not assert
+$N(Y_j)=P_j$. The extra commutation permits product logarithms in $Y$;
+their cancellation gives the relative-entropy identity, then Pinsker. $\square$
+
+The coefficient-four bound is a specialization of continuation V,
+Theorem 462.1, using the normalized reference $M/d$; changing the $q_i$
+does not change $Y$ or $\Delta$. Tensorization and collective-risk
+antecedents are V Corollary 465.1 and VI Corollary 474.1.
+The proof above displays the conditional-matrix hypothesis and extends
+the same fixed receiver to arbitrary finite label families.
+
+For controlled $W=\operatorname{diag}_iU_i$, take
+$\rho=W(Z\otimes\omega)W^*$ and $\tau_i=U_i\omega U_i^*$.
+Then $M=W(I\otimes\omega)W^*$ commutes with $\rho$, even if distinct
+$\tau_i$ do not commute. Direct partial trace and entropy cancellation give
+
+$$
+P_{ij}=Z_{ij}\operatorname{Tr}(\omega U_j^*U_i),\qquad
+\Delta=H(P)-H(Z). \tag{1147.2}
+$$
+
+One fixed $W,\omega$ works for every source $Z$ in an experiment.
+Theorem 1147.1 also covers conditionals outside this common-unitary orbit
+and several environmental spectral sectors, provided $[\rho,M]=0$.
+For pure $\omega$, the isometry $V|i\rangle=|i\rangle U_i|\omega\rangle$
+identifies $\rho$ with $Z$ and $Y$ with $\Phi^*\Phi(Z)$, where
+$\Phi(Z)=Z\circ G$, $G_{ij}=\operatorname{Tr}(\omega U_j^*U_i)$.
+The Schur channel and its adjoint are unital and trace preserving.
+Operator Jensen gives $\log\Phi^*(P)\succeq\Phi^*(\log P)$, whence
+$D(\rho\Vert Y)\le H(P)-H(Z)$ and coefficient two by Pinsker.
+Identity regularization and lower semicontinuity give the supported limit.
+This is also a rank-one instance of VIII Theorem 651.1.
+

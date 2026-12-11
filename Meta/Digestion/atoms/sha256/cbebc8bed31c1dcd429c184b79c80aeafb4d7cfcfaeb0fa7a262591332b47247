@@ -1,0 +1,11 @@
+# Ordinary Petz marginal noise and boundary testing, continuation XXII
+
+This volume continues [XXI §§1145–1146](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XXI.md#1145-finite-six-for-every-controlled-retained-qubit-reference).
+Its antecedent audit is fixed at Theory `354387b7e9f2f994d6df26a5a2bc07b94e7ed625`
+(PR #1183). Earlier manuscript and atom bytes are unchanged. New claims
+use the native `generic-v1` intake and retain their full proofs.
+All spaces are finite dimensional, logarithms natural, and trace norms
+are full norms. Inverses and logarithms use the stated supports.
+This is ordinary mathematical prose with finite exact certificates;
+Lean formalization and frozen coverage are separate resources.
+

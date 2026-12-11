@@ -1,0 +1,3 @@
+Exact original-frame reconstruction and commutation checks passed.
+Independent Lagrange spectral-projector enclosure: [0.0035000492059717015234426368589484435778790078042071 +/- 4.20e-53] + [+/- 6.80e-54]j
+Contained in rational decimal interval [0.003500049205971701523442636858948443577879007804, 0.003500049205971701523442636858948443577879007805]: True
