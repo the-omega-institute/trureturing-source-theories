@@ -1,0 +1,39 @@
+**Theorem 115.1 (Polynomial localization through both original projections).** For every fixed integer $m\ge0$, let $R_b=D_p-\sum_{j=1}^m b_j\mathcal Q^jD_p$. Eventually on the specified sequence, uniformly for $s_0\le s\le E$,
+
+$$
+ c_mT^{-1}e^{-ET}\le
+ \inf_{b\in\mathbb C^m}\|H_0R_bH_1\|_F^2
+ \le C_me^{-ET}.
+ \tag{115.3}
+$$
+
+The lower bound holds for every coefficient vector, including arbitrarily large $T$-dependent complex coefficients. The positive constants depend on the fixed degree and supply sequence; no growing-degree or growing-$B$ uniformity is asserted.
+
+*Proof.* Write $\bar A=\sqrt T A$, $\bar C=\sqrt T C$ and $V_j=\mathcal Q^jD_p$. Equation (114.3) gives
+
+$$
+ \|\bar A\|+\|\bar C\|\le K,\qquad
+ \|D_p\|_F\le Ke^{-ET/2},\qquad \|\mathcal Q\|\le K_Q.
+ \tag{115.4}
+$$
+
+The ridge terms vanish uniformly for $s\ge s_0$. By (114.5), the actual kernels of $\bar A V_j\bar C$, multiplied by $e^{ET/2}$ and evaluated at $(\theta_*+x/\sqrt T,\phi_*+y/\sqrt T)$, converge in $L^2([-1,1]^2)$ to $d_*h_j$. The finite Gram of $h_0,\ldots,h_m$ is positive definite. These are the actual profiles with $k_0=9^{-B}/128$, $k_1=9^{-B}/64$, and $d_*=(3^{-B}/64)\prod_b(\Pi_*)_{v_bv_b}>0$ from (114.2). Their established limits already include the central deletions and BOTH original ridge projections, using (114.4).
+
+The extra truncation satisfies $\|\bar A(1-H_0)\|,\|(1-H_1)\bar C\|\le T^{-1}$. Since the left and right class multiplications commute with $\mathcal Q$, for fixed $j$,
+
+$$
+ \|\bar A(V_j-H_0V_jH_1)\bar C\|_F
+ \le K_jT^{-1}e^{-ET/2}.
+ \tag{115.5}
+$$
+
+Conversion from the global Frobenius norm to the locally normalized $L^2$ norm costs at most $2\pi\sqrt T e^{ET/2}$, so this error is $O(T^{-1/2})$. The truncated finite Gram has the same positive definite limit. Therefore, for every $c\in\mathbb C^{m+1}$,
+
+$$
+ \left\|\bar A H_0\left(\sum_{j=0}^m c_jV_j\right)H_1\bar C\right\|_F^2
+ \ge c_mT^{-1}e^{-ET}\sum_{j=0}^m|c_j|^2.
+ \tag{115.6}
+$$
+
+Here the two-angle probability-Haar Jacobian is exactly $(2\pi)^{-2}T^{-1}$. Bounded postfilter norms remove $\bar A,\bar C$. Set $c_0=1$, $c_j=-b_j$ for the lower bound; $b=0$ and (115.4) give the upper bound. Since $u\gg p$ eventually, these polynomial bands lie in the original above-ridge spaces and are source-bearing. No Rayleigh quotient has been substituted for a spectral projection. More generally, the same argument works for positive $u_T$ with $Tu_T\to0$, since its local error is $O(Tu_T)$. It does not establish capture at a fixed multiple of $T^{-1/2}$. $\square$
+

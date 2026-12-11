@@ -1,0 +1,12 @@
+### 115.2. Galerkin coefficients and the weighted split
+
+For any matrix on the projected spaces, define the EXACT weighted remainder
+
+$$
+ W_t(R)=t\langle R,\mathcal M_t^{-1}R\rangle
+ =t\sum_{a,b}\frac{|R_{ab}|^2}{(\lambda_a+t)(\mu_b+t)},
+ \tag{115.7}
+$$
+
+where the entries are in the true class eigenbases. The four $H_0/H_1$ rectangles add without cross terms.
+

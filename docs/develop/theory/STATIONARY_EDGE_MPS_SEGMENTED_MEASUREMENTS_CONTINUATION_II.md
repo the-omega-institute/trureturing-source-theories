@@ -3821,3 +3821,253 @@ The submitted exact replay was rerun unchanged with only output writes redirecte
 The scoped formalization parent is [#1136](https://github.com/the-omega-institute/trureturing-requests/issues/1136). Existing request [#1856](https://github.com/the-omega-institute/trureturing-requests/issues/1856) supplies the physical Galerkin residual interface; [#1842](https://github.com/the-omega-institute/trureturing-requests/issues/1842) supplies the Haar energy equivalence. The original floor request [#1241](https://github.com/the-omega-institute/trureturing-requests/issues/1241) remains unresolved by this obstruction. The audited author proof has SHA-256 `8f8236d1f002270f200b6734e0cfb9a44485317a6c79d70cfea333c51abdace1`; its mathematical authorship is retained. Exact input and replay hashes are preserved in the audit checkpoint.
 
 ## 追加锚（本行以下为增补区）
+
+## 115. Polynomial spectral localization and a rational weighted remainder for the original MPS
+
+This `repo-derived` append continues §114 and the exact original experiment at Theory pin `9d97fe29dee55daedbdc8f76733a2037dbcd2473`. It localizes the fixed-degree obstruction after BOTH original projections, and constructs a rational trial with a small full weighted remainder. The variational part of that trial retains the unknown Wiener rate. Neither result establishes a new full-floor interval, resolves (111.23), or contradicts the original physical assertion (61.5). The different experiment in §§112–113 is not an input.
+
+### 115.1. The unchanged physical source and polynomial bands
+
+For the localization, use exactly Theorem 114.1: $r=1/75$, $h=1$, fixed $B\ge1$, closed true endpoints $z=((v_b,v_b))_{b=1}^B$, even $T\to\infty$, and $\ell_b/T\to\lambda_b>0$. A single frame is shared across the true blocks. Keep ONE global even directed-edge-count mask, all legal multiplicities $N_z(n)$, and the original count feature
+
+$$
+ 3^{-B/2}\sqrt{N_z(n)}\prod_e q_{\delta,\sigma,e}^{n_e/2},
+ \qquad n\equiv0\pmod2.
+$$
+
+An edge $(i,j)$ means $j\to i$. The angular mass is $d\theta/(2\pi)$; the null orientations each have mass $1/2$, and the duplicate alternative circles merge to mass one. The blockwise reversal unitary gives §114's source-bearing $A=(H+B_{\rm rev})/2$, $C=Y^*Y$, $D=X^*Y$, with an exactly source-free odd null block. Before that unitary, each null source has its original factor $1/\sqrt2$; the reduced source has none. The squared stationary factor remains $3^{-B}$. No endpoint sector is normalized, and no parity reset or preparation is inserted inside a true block.
+
+The central labels are exactly the four-extreme deletion of Definition 94.1 intersected with $|k|\le\lceil T/18000\rceil$ and $|l|\le\lceil T/9000\rceil$. Retain its original complex source coefficient with negative first Fourier index and positive second index. Put $E=E_{\rm pair}(1)$, $p=e^{-ET}$, and retain the ORIGINAL projections
+
+$$
+ P_0=\mathbf1_{(p,1]}(A),\qquad P_1=\mathbf1_{(p,1]}(C),\qquad
+ D_p=P_0DP_1.
+ \tag{115.1}
+$$
+
+Below, $A,C$ denote the restrictions to these two ranges. For a fixed $s_0>0$ with $s_0\le s\le E$, set
+
+$$
+ \begin{gathered}
+ t=e^{-sT},\quad u=T^{-3/2},\quad
+ H_0=\mathbf1_{[u,\infty)}(A),\quad H_1=\mathbf1_{[u,\infty)}(C),\\
+ \mathcal LX=AX+XC+pX,\qquad
+ \mathcal M_tX=(A+tI)X(C+tI),\qquad
+ \mathcal Q=\sqrt T\,\mathcal L\ \text{or}\ T\mathcal M_t.
+ \end{gathered}
+ \tag{115.2}
+$$
+
+These additional $H_0,H_1$ are analysis projections commuting with the original cuts; they do not change the physical preparation. Operator norms of superoperators mean the induced norms on the Hilbert space of Frobenius matrices.
+
+**Theorem 115.1 (Polynomial localization through both original projections).** For every fixed integer $m\ge0$, let $R_b=D_p-\sum_{j=1}^m b_j\mathcal Q^jD_p$. Eventually on the specified sequence, uniformly for $s_0\le s\le E$,
+
+$$
+ c_mT^{-1}e^{-ET}\le
+ \inf_{b\in\mathbb C^m}\|H_0R_bH_1\|_F^2
+ \le C_me^{-ET}.
+ \tag{115.3}
+$$
+
+The lower bound holds for every coefficient vector, including arbitrarily large $T$-dependent complex coefficients. The positive constants depend on the fixed degree and supply sequence; no growing-degree or growing-$B$ uniformity is asserted.
+
+*Proof.* Write $\bar A=\sqrt T A$, $\bar C=\sqrt T C$ and $V_j=\mathcal Q^jD_p$. Equation (114.3) gives
+
+$$
+ \|\bar A\|+\|\bar C\|\le K,\qquad
+ \|D_p\|_F\le Ke^{-ET/2},\qquad \|\mathcal Q\|\le K_Q.
+ \tag{115.4}
+$$
+
+The ridge terms vanish uniformly for $s\ge s_0$. By (114.5), the actual kernels of $\bar A V_j\bar C$, multiplied by $e^{ET/2}$ and evaluated at $(\theta_*+x/\sqrt T,\phi_*+y/\sqrt T)$, converge in $L^2([-1,1]^2)$ to $d_*h_j$. The finite Gram of $h_0,\ldots,h_m$ is positive definite. These are the actual profiles with $k_0=9^{-B}/128$, $k_1=9^{-B}/64$, and $d_*=(3^{-B}/64)\prod_b(\Pi_*)_{v_bv_b}>0$ from (114.2). Their established limits already include the central deletions and BOTH original ridge projections, using (114.4).
+
+The extra truncation satisfies $\|\bar A(1-H_0)\|,\|(1-H_1)\bar C\|\le T^{-1}$. Since the left and right class multiplications commute with $\mathcal Q$, for fixed $j$,
+
+$$
+ \|\bar A(V_j-H_0V_jH_1)\bar C\|_F
+ \le K_jT^{-1}e^{-ET/2}.
+ \tag{115.5}
+$$
+
+Conversion from the global Frobenius norm to the locally normalized $L^2$ norm costs at most $2\pi\sqrt T e^{ET/2}$, so this error is $O(T^{-1/2})$. The truncated finite Gram has the same positive definite limit. Therefore, for every $c\in\mathbb C^{m+1}$,
+
+$$
+ \left\|\bar A H_0\left(\sum_{j=0}^m c_jV_j\right)H_1\bar C\right\|_F^2
+ \ge c_mT^{-1}e^{-ET}\sum_{j=0}^m|c_j|^2.
+ \tag{115.6}
+$$
+
+Here the two-angle probability-Haar Jacobian is exactly $(2\pi)^{-2}T^{-1}$. Bounded postfilter norms remove $\bar A,\bar C$. Set $c_0=1$, $c_j=-b_j$ for the lower bound; $b=0$ and (115.4) give the upper bound. Since $u\gg p$ eventually, these polynomial bands lie in the original above-ridge spaces and are source-bearing. No Rayleigh quotient has been substituted for a spectral projection. More generally, the same argument works for positive $u_T$ with $Tu_T\to0$, since its local error is $O(Tu_T)$. It does not establish capture at a fixed multiple of $T^{-1/2}$. $\square$
+
+### 115.2. Galerkin coefficients and the weighted split
+
+For any matrix on the projected spaces, define the EXACT weighted remainder
+
+$$
+ W_t(R)=t\langle R,\mathcal M_t^{-1}R\rangle
+ =t\sum_{a,b}\frac{|R_{ab}|^2}{(\lambda_a+t)(\mu_b+t)},
+ \tag{115.7}
+$$
+
+where the entries are in the true class eigenbases. The four $H_0/H_1$ rectangles add without cross terms.
+
+**Proposition 115.2 (Actual fixed-degree coefficients and weighted localization).** For $m\ge1$, let $X_G$ be the Galerkin solution for $\mathcal Q$ in $\operatorname{span}\{D_p,\mathcal QD_p,\ldots,\mathcal Q^{m-1}D_p\}$, and write $R_G=D_p-\mathcal QX_G=D_p-\sum_{j=1}^m b_j\mathcal Q^jD_p$. Then
+
+$$
+ \|b\|_2\le C_mT,\qquad \|R_G\|_F^2\le C_mT^2e^{-ET}.
+ \tag{115.8}
+$$
+
+For $m=0$ put $R_G=D_p$. For either operator in (115.2),
+
+$$
+ c_me^{-(E+s)T}\le W_t(H_0R_GH_1)
+ \le C_mT^5e^{-(E+s)T}.
+ \tag{115.9}
+$$
+
+The lower bound holds for every $R_b$; the infimum over $b$ has upper bound $C_mT^3e^{-(E+s)T}$. Moreover,
+
+$$
+ \begin{aligned}
+ W_t(R_G)-W_t((1-H_0)R_G(1-H_1))&\le C_mT^{7/2}e^{-ET},\\
+ W_t(D_p)-W_t((1-H_0)D_p(1-H_1))&\le CT^{3/2}e^{-ET}.
+ \end{aligned}
+ \tag{115.10}
+$$
+
+All uniformities and physical hypotheses are those of Theorem 115.1.
+
+*Proof.* Set $\mu_j=\langle D_p,\mathcal Q^jD_p\rangle$. Galerkin orthogonality gives the genuine equation, rather than the least-squares normal equation,
+
+$$
+ Hb=v,\qquad H_{ij}=\mu_{i+j-1},\quad v_i=\mu_{i-1},\quad 1\le i,j\le m.
+ \tag{115.11}
+$$
+
+Since $0<\mathcal Q\le K_QI$, (115.6), also with its constant column omitted, implies
+
+$$
+ z^*Hz\ge K_Q^{-1}\left\|\sum_{i=1}^m z_i\mathcal Q^iD_p\right\|_F^2
+ \ge c_mT^{-1}e^{-ET}\|z\|_2^2.
+$$
+
+Also $|v_i|\le K_ie^{-ET}$, proving (115.8). These are coefficients for the RESCALED operator: the $j$th residual coefficient for unscaled $\mathcal L$ or $\mathcal M_t$ is multiplied by $T^{j/2}$ or $T^j$, respectively. Rescaling $X_G$ gives the original solve trial and the same residual.
+
+On high/high the weight in (115.7) is at most $t/u^2=T^3t$. On the whole projected space, (115.4) and $s\ge s_0$ imply $\mathcal M_t^{-1}\succeq cTI$ eventually. Theorem 115.1 and (115.8) give (115.9), with its lower bound for every $b$. Taking $b=0$ gives the restricted infimum upper bound. On every rectangle containing at least one high eigenvalue, the weight is at most $1/u=T^{3/2}$. Summing these orthogonal contributions and using (115.8) proves (115.10). $\square$
+
+Thus the actual fixed-degree high/high weighted obstruction has rate $E+s$, although a crude global inverse bound would suggest $E-s$. Every part of the bare-source Wiener energy with at least one eigenvalue $\ge T^{-3/2}$ already has a rate-$E$ upper bound on this physical sector. The remaining uncontrolled part is the ACTUAL low/low source
+
+$$
+ p<\lambda<T^{-3/2},\qquad p<\mu<T^{-3/2},
+ \tag{115.12}
+$$
+
+with the weights (115.7). This includes intermediate scales. The local Gaussian limit and (115.5) give no source-energy bound there, nor a complete polynomial/deep separation.
+
+### 115.3. A rational trial for the full weighted remainder
+
+The next construction applies in EVERY original central sector of Definition 94.1, with or without the two original projections; it needs no closed-endpoint or local-limit hypothesis. Use $A,C,D_p$ on the projected spaces, or replace them throughout by the full original central $A,C,D$. All original endpoint, parity and orientation weights, as well as all complex source phases, remain included.
+
+**Theorem 115.3 (Explicit rational weighted remainder).** For any $0<t\le1$, put
+
+$$
+ \begin{gathered}
+ M=\lceil\log_2(1/t)\rceil,\quad k=M+1,\quad n=(M+1)(M+2),\\
+ \sigma_j=2^{j-M}\quad(0\le j\le M+1),\qquad
+ \rho(x)=\prod_{j=0}^{M+1}\frac{\sigma_j-x}{\sigma_j+x},\qquad
+ r(x)=\rho(x)^k,\quad f(x)=\frac{1-r(x)}x,\\
+ U=A+tI,\quad V=C+tI,\qquad X=f(U)D_pf(V).
+ \end{gathered}
+ \tag{115.13}
+$$
+
+The singularity of $f$ at zero is removable. Its exact scalar rational type is $(n-2,n)$ PER CLASS. There are $M+2$ distinct class shifts $t+\sigma_j$, each of multiplicity $M+1$, and the smallest shift satisfies $t+2^{-M}\ge3t/2$. The residual $R=D_p-\mathcal M_tX$ satisfies
+
+$$
+ \begin{aligned}
+ W_t(R)&\le9\,3^{-2M-2}\|D_p\|_F^2/t\\
+ &\le(2/9)^M\|D_p\|_F^2
+ \le t^\alpha\|D_p\|_F^2\le t^2\|D_p\|_F^2,\\
+ \alpha&=\frac{\log(9/2)}{\log2},\qquad 2<\alpha<3.
+ \end{aligned}
+ \tag{115.14}
+$$
+
+For the original source, $R_0=79/72$ and (109.5)'s bare-source upper estimate give, at $t=e^{-sT}$,
+
+$$
+ W_t(R)\le R_0^{2B}e^{-(E+\alpha s)T}.
+ \tag{115.15}
+$$
+
+This bound holds throughout $0<s\le E$, without first locating the endpoints of an uncovered interval. Direct summation over all original sectors costs at most $64\,9^B$; for $B=o(T)$ the total overhead is $e^{o(T)}$. The per-class degrees are $O((sT+1)^2)$, with $O(sT+1)$ distinct shifts. No low-precision or uniform conditioning claim is made.
+
+*Proof.* Since the actual class Grams are positive contractions, each eigenvalue $x$ of $U$ or $V$ belongs to $[t,1+t]\subset[2^{-M},2]$. A dyadic shift lies in $[x,2x]$, giving one Cayley factor of modulus at most $1/3$; every other factor has modulus at most one. Hence $\|r(U)\|,\|r(V)\|\le\varepsilon=3^{-M-1}$. This includes $t=1$, when $M=0$. Also $2^{-M}\le t<2^{1-M}$, so the smallest shift is at least $3t/2$.
+
+List the shifts cyclically $k$ times as $\sigma'_1,\ldots,\sigma'_n$. Put $\mathrm{Den}(x)=\prod_i(x+\sigma'_i)$ and $\mathrm{Num}(x)=\prod_i(\sigma'_i-x)$. Since $n$ is even, their leading $x^n$ terms cancel, whereas the $x^{n-1}$ coefficient of $\mathrm{Den}-\mathrm{Num}$ is $2\sum_i\sigma'_i>0$. Its constant term is zero. Thus $f=(\mathrm{Den}-\mathrm{Num})/(x\mathrm{Den})$ has numerator degree exactly $n-2$ after the removable zero is canceled. There is no cancellation at a negative pole, proving the stated type and multiplicities. This sharpens the author's valid upper type $(n-1,n)$.
+
+The EXACT residual identity is
+
+$$
+ R=r(U)D_p+D_pr(V)-r(U)D_pr(V),\qquad
+ \|R\|_F\le(2\varepsilon+\varepsilon^2)\|D_p\|_F\le3\varepsilon\|D_p\|_F.
+ \tag{115.16}
+$$
+
+Since $\mathcal M_t\succeq t^2I$, this gives the first bound in (115.14). Next $1/t\le2^M$, and $(2/9)^M=(2^{-M})^\alpha\le t^\alpha$. The comparison $\alpha>2$ follows from $9/2>4$. Alternatively, $9^{-M}\le8^{-M}\le t^3$ gives the final $t^2$ bound directly, without logarithmic constants. The upper bound $\|D_p\|_F^2\le R_0^{2B}e^{-ET}$, also valid for the unprojected bare source, gives (115.15).
+
+There is a finite shifted-solve formula with no division by $U$ or $V$ at the target shift:
+
+$$
+ f(x)=\sum_{i=1}^n\frac2{\sigma'_i+x}
+       \prod_{h<i}\frac{\sigma'_h-x}{\sigma'_h+x}.
+ \tag{115.17}
+$$
+
+It follows by telescoping $1-\prod_i v_i=\sum_i(1-v_i)\prod_{h<i}v_h$, with $v_i=(\sigma'_i-x)/(\sigma'_i+x)$. Its poles in each original class variable are precisely $-(t+\sigma_j)$; it does not invoke the target inverse at shift $t$. $\square$
+
+### 115.4. The variational term and the unresolved original floor
+
+**Proposition 115.4 (Exact variational status).** With the rational trial of Theorem 115.3 and $\delta=2\varepsilon+\varepsilon^2<1$, the original projected Wiener quantity satisfies
+
+$$
+ \begin{aligned}
+ \Phi^>(t)&=t\bigl[2\operatorname{Re}\langle D_p,X\rangle
+                  -\langle X,\mathcal M_tX\rangle\bigr]+W_t(R),\\
+ 0&\le W_t(R)\le\delta^2\Phi^>(t),\\
+ (1-\delta^2)\Phi^>(t)&\le
+ t\bigl[2\operatorname{Re}\langle D_p,X\rangle-\langle X,\mathcal M_tX\rangle\bigr]
+ \le\Phi^>(t),\qquad 1-\delta^2\ge32/81.
+ \end{aligned}
+ \tag{115.18}
+$$
+
+*Proof.* Completion of the square gives the first identity. In the true class eigenbases,
+
+$$
+ R_{ab}=\bigl[r(\lambda_a+t)+r(\mu_b+t)
+              -r(\lambda_a+t)r(\mu_b+t)\bigr](D_p)_{ab}.
+$$
+
+The scalar multiplier has modulus at most $\delta$, which proves the second line and then the third. Since $\varepsilon\le1/3$, $\delta\le7/9$ and $1-\delta^2\ge32/81$. $\square$
+
+Consequently, a rate-$E$ upper bound for the rational variational value is equivalent up to fixed constants to the still unknown rate-$E$ bound for $\Phi^>(t)$. Bounding the bracket in (115.18) by $e^{-ET+o(T)}/t$, uniformly over all original sectors and relevant scales, remains necessary for W5. The rational theorem controls the FULL weighted REMAINDER, not that source-sensitive variational term. Equations (115.10)–(115.12) isolate the remaining low/low energy on the closed/even localization sector, without bounding it. There is no full-floor asymptotic interval or strict original physical violation here. The all-sector asymptotic criterion (111.23), (61.5), and the unrestricted minimax exponent remain unresolved; the one-sector finite certificate (111.14) is not extrapolated. The physical transfer of §§90–94,106 retains its original uniform-energy hypothesis.
+
+### 115.5. Source attribution, independent audit and replay boundary
+
+This append renders the 11 December 2026 author note *Original MPS: polynomial spectral localization and a rational weighted remainder*. Its mathematical authorship and attribution to §114's local profiles, Gram nonsingularity, exact physical kernels, central deletions and original two-projection argument are retained. The author adds the polynomial localization, Galerkin coefficient bound, weighted split and displayed elementary Cayley-product construction. The independent audit accepts those bounds and supplies the sharper exact rational type. This is repository-derived mathematics; no external literature-priority claim or exhaustive literature search is asserted.
+
+The six supplied files are preserved byte-for-byte under [replay/mps-weighted-ridge-115](../../../replay/mps-weighted-ridge-115). The exact author source and check files are [proof.txt](../../../replay/mps-weighted-ridge-115/author/proof.txt), SHA-256 `5523ff08ee2c0b3f87718e3ec99ddfabd2cb1ffdd71cafbd6dfa6a0f54b17cb3`; [checks.py](../../../replay/mps-weighted-ridge-115/author/checks.py), `555b09105fced077811e48042a12115cfd536d71df8b87c040b3a873ccd29ce0`; and [verification.json](../../../replay/mps-weighted-ridge-115/author/verification.json), `201e49481a1c7e98891f4ea9a2b265a7fcd0bdf696e25656be88c1e8b99b4ddf`. The research input was `renewal-wu-compression-dec11/mps-weighted-ridge` in the assigned persistent research workspace.
+
+The exact independent [verdict](../../../replay/mps-weighted-ridge-115/independent/mps-weighted-ridge-independent-verdict.txt) has SHA-256 `cb35af6e59e9500c1881065d7caa3cafdfda1b2f3025833595496b1bedfe5126`; its [checker](../../../replay/mps-weighted-ridge-115/independent/mps-weighted-ridge-independent-checks.py) has `2697aae6517509f3cd30705746cf54b9ca21b1cf41602d38fca77abf75a8011f`; and its [results](../../../replay/mps-weighted-ridge-115/independent/mps-weighted-ridge-independent-checks.json) have `f1c193b3db8dc2301036f8c2a4030557430ea69b2a4a3f080390e723b02e5923`. These three artifacts were relocated unchanged from the shared checkout to the assigned `mps-weighted-ridge-audit` directory after the read-only audit; paths inside the preserved files describe that original execution, not a new output destination.
+
+All three source volumes were read at the exact research pin. Their complete SHA-256 digests are, respectively, base `b12ee8e95bb276fce600b453f83b969bd26cba49f227ff32440dc4d0eaea67d9`, Continuation I `76e3a6dbb3b46133c8eb25fc9a849a78c541cbe96c16915f0e7fb0af0602fd5d`, and Continuation II before this append `bbf165b64b7e570c38ab1752032acb0229ce7d15a25a0258b2de2a52b96ab372`. The append is prepared on current `origin/dev` while preserving every earlier byte and registered record. The original files, their hashes and their local paths remain recorded in the supplied provenance; publication does not replace that provenance with the drafting revision.
+
+The author replay reports 483 exact scalar checks and four physical rational controls. The independent replay imports no author verification code: it derives the literal Definition 94.1 chart in an exact algebraic field, uses a legal-count dynamic program with one global parity filter after true-block composition, and reconstructs all 54 entries of the original central $A,C,D$ fixtures for supplies $(8)$ and $(4,4)$, with closed vertices $(0)$ and $(0,1)$. The exact entry hashes match the author fixtures. There are 18 and 16 retained even-count cells, and six nonreal source entries in the second fixture. It passes 798 exact scalar assertions, four exact degree-two genuine Galerkin controls distinguished from least squares, and eight 256-bit Arb rational-residual/completion-of-square controls at $t=1,1/2,3/10,1/8$.
+
+These finite controls are UNPROJECTED at diagnostic ridges. They do not certify a nonempty original above-ridge band at small $T$ or replace the asymptotic proof. The exact scripts retain their original local path constants; their stored execution provenance and outputs are preserved. The publication replay invokes the exact routines with path constants rebound in memory, without modifying the snapshots or invoking their output-writing entry points. No Lean/kernel verification, frozen coverage or official mathematical acceptance is claimed.
+
+Existing formalization thread [#1856](https://github.com/the-omega-institute/trureturing-requests/issues/1856) owns the physical residual/Galerkin interface and can track (115.3)–(115.11), the rational remainder and (115.18). Existing floor thread [#1241](https://github.com/the-omega-institute/trureturing-requests/issues/1241) retains the unresolved all-sector source-energy and physical transfer question. This append supplies scoped lemmas for those threads, not a claim that either broader request is complete.
+
+## 追加锚（本行以下为增补区）
