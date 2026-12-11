@@ -1,0 +1,12 @@
+{
+  "theory_pin": "432baf5b31db3e2966de0128c4427d8cc401b53a",
+  "target": "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_II.md",
+  "github_git_blob": "ab0a64335560c16e2d9d9d640b53c72278c56293",
+  "bytes": 334755,
+  "lines": 4806,
+  "sha256": "4e9179332ff11d57f4e23719f26aaf6868349a02f2848d253ec90ef6eaa36835",
+  "remote_file_matches_local_immutable_object": true,
+  "section_120_absent": true,
+  "current_target_volume": "Continuation II",
+  "remaining_lines": 194
+}

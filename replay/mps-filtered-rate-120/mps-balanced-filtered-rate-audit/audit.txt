@@ -1,0 +1,324 @@
+Independent scientific review: mps-balanced-filtered-rate
+Verdict: APPROVE within the stated one-true-block, closed/global-even scope.
+Owner acceptance is reserved to the owner. No blocking mathematical defect found.
+
+Reviewed inputs
+---------------
+Theory pin: aca843a789e4e279346b38c349f39ba24a06f3fd.
+The three MPS source volumes were read with immutable git show operations and
+were independently confirmed byte-identical to this checkout. Their digests,
+and the exact digests of proof.txt, checks.py and verification.json reviewed
+here, are in independent-verification.json. Accepted source §§118.1 and
+119.1--119.3 are the physical definitions and prior estimates used below.
+No writing/intake/retirement operation, repository write, worktree, Lean,
+Oracle, external post or delegate was used.
+
+1. Physical representation, Fourier phases and the two resolvents
+--------------------------------------------------------------
+For one block rooted at v the matrix-power path expansion is exactly
+(H^T)vv/3, with H_ij=sqrt(q_a,ij(theta) q_b,ij(phi)), j->i. The exponent T
+here is a matrix power, not a transpose. Grouping actual closed words by
+directed count gives x_n(theta)=sqrt(N_v(n)/3) product_e q_e(theta)^(n_e/2)
+on the one global even mask. No internal preparation or parity reset occurs.
+
+With central synthesis row coefficients z_n,k and y_n,l, the original Gram
+convention gives D_kl=sum_n conjugate(z_n,k)y_n,l, so u_n=conjugate(z_n,.)
+and v_n=conjugate(y_n,.) in column coordinates. All complex coefficients
+must be retained. The null row is the arithmetic orientation average
+(x_++x_-)/2; this retains the original two half masses in the even sector.
+It is not a new mixture or a frame-dependent preparation.
+
+Fix the three loops and three unordered edge totals. Alternative symmetry
+q_1,ij(theta)=q_1,ji(theta) holds at the same angle. Consequently the WHOLE
+alternative row function in a fibre is proportional to sqrt(N_v(n)). Let
+M_f=sum_{n in f}N_v(n), where the sum runs over legal globally even counts
+at this same root, and g_f=sum_n sqrt(N_v(n)/M_f)e_n. The g_f are orthonormal
+and the range of Y is contained in their span. Thus, after any original
+central Fourier deletion,
+
+  v_n=sqrt(N_v(n)/M_f)w_f,  w_f=Y* g_f,  C=sum_f w_f w_f*.
+
+The exact proportionality survives Fourier extraction, including its phase;
+it is stronger than a norm or pointwise kernel comparison. From C>=w_fw_f*
+and A>=u_nu_n*, conjugation by the respective inverse square roots gives
+
+  v_n*(C+tI)^-1 v_n <= min(b_n/t,N_v(n)/M_f),
+  u_n*(A+tI)^-1 u_n <= min(a_n/t,1).
+
+The rank-one energy is t times the product of these leverages. Using the
+first alternative on one side and the second on the other proves BOTH
+bounds b_n and a_n N_v(n)/M_f, for every t>0. Each original L_i commutes
+with its own resolvent and is an orthogonal contraction. Thus both true
+open cuts (exp(-ET),T^-3/2) can be inserted without changing the bound.
+No simultaneous diagonalization, scalar inverse substitution, or positivity
+of the cut source is needed. These are the actual A,C, not auxiliary Grams.
+
+Independent exact finite verification uses Q(sqrt(3),i) arithmetic, all
+three roots, T=8, the original central labels {-1,0,1}, and rational
+t=1,1/100,1/10^8. It checks 486 full-phase coefficient identities and 162
+leverage/rank-one inequalities, computing both FULL matrix inverses exactly
+and checking their products with A+tI,C+tI equal the identity. Individual
+count sources have nonreal entries at each root. The finite fixture does
+not certify nonempty original low bands or any asymptotic exponent.
+
+2. Parity-preserving rounding and the uniform multiplicity gain
+-------------------------------------------------------------
+If J(tau)<E, Pinsker and the official E upper bracket give
+r=||tau-tau_j N_ij||_1<1/90 for a physical alternative N with N_ij>=8/25.
+Balance implies tau_i>=8/25-r and each tau_ij>= (8/25)(8/25-r)-r>2/25.
+This is uniform on the WHOLE retained set J<E, including types approaching
+J=E. No fixed interior neighbourhood of a selected ray is assumed.
+
+Balance on three vertices makes
+d=n10-n01=n21-n12=n02-n20. Since all entries are even, d is even and each
+undirected total s_e is congruent to d modulo 4. Choosing d'=0 or 2 with
+this residue makes (s_e+d')/2,(s_e-d')/2 both even. This replaces all three
+directed pairs consistently, preserves both margins and fibre, and changes
+each entry from its symmetrization by at most one. For T>=100 all rounded
+entries are at least 7T/100. In particular the support is complete and
+there is a closed Euler word at EVERY prescribed root. Naive division of
+undirected totals by two would not in general preserve evenness.
+
+Queue proof of the quantitative lower bound: choose the outgoing destination
+queues, and reserve an edge to root v as the final edge at each other vertex.
+The fraction retained is product_{w!=v}n'_{v,w}/n'_w >=(7/100)^2>1/1000.
+Walking from v stops only at v by balance. If any nonroot has leftovers,
+its last reserved edge into v is unused; the unused edge set is balanced,
+contradicting that v has no unused outgoing edge. Thus every retained queue
+exhausts all edges. Recovery of the queues from the word is unique.
+
+For completeness, the multinomial type bound used here is valid with the
+stated slack: under empirical probabilities k_i/m, the type k is a mode
+of the multinomial law (compare factorial ratios coordinate by coordinate).
+There are at most (m+1)^3 types. Hence the queue count at each vertex is
+at least (m+1)^-3 exp(m H(k/m)), and the product is at least
+(T+1)^-9 exp(T H(n'/T)).
+
+Both endpoints of the six-entry entropy interpolation have the same
+margins, all changed entries stay >=.07, and the fixed-margin derivative
+-log(tau_ij/tau_j)-1 has absolute value <4. Thus the entropy loss is <=24/T.
+Balance also makes symmetrization preserve margins, and symmetry of log
+tau^s gives H(tau^s)-H(tau)=D(tau||tau^s)=K. Together with the accepted
+queue upper bound this proves
+
+  N_v(n)/M_f <=1000 exp(24)(T+1)^9 exp(-TK).
+
+Insert the accepted a_n,b_n <=exp(-TI_0,1)/3 into the rank-one inequality.
+The prefactor above is >=1, so the resulting exponent is exactly
+F=max(I1,I0+K). Triangle inequality and Cauchy--Schwarz cost at most the
+square of the number of counts, <=(T+1)^18, proving (A) with power 27.
+Summing squared sector norms over the three roots cancels 1/3 exactly.
+The separate rank-one estimate retains power 9. These are not coherent
+sums of endpoint amplitudes. An independent exact rounding check includes
+896 cases, 512 with odd naive symmetrized entries; the general proof above
+is what establishes arbitrary T and admissible count sequences.
+
+3. Independently rederived entropy duality and branch sign
+--------------------------------------------------------
+For ANY positive 3x3 matrix M choose its positive LEFT Perron vector l and
+put P_ij=M_ij l_i/(rho l_j). Because j->i indexes a column, P is column
+stochastic. For balanced tau with margin m_j=tau_j, the log l_i-log l_j
+terms cancel, and direct expansion yields
+
+  D(tau||m_j P_ij) = -H(tau)-sum tau_ij log M_ij + log rho.
+
+This fixes both the Perron-vector side and the sign of log rho. For
+M=Q^s N^(1-s), it gives sD_Q+(1-s)D_N=D_P-log rho, including the boundary
+of the balanced-flow polytope by the usual zero-term convention.
+
+For an unordered pair of total mass h, the binary entropy variational
+identity is
+
+  K_pair >= alpha(tau_forward-tau_reverse)-h log cosh(alpha).
+
+Choose forward according to the ACTUAL null orientation sigma. Its Q entry
+is x+s0, reverse x-s0, s0=sqrt(3)/450; N is symmetric in that same pair.
+Thus k_forward=alpha-log cosh alpha, k_reverse=-alpha-log cosh alpha.
+For M_ij=sqrt(Q_ij N_ij)exp(-k_ij/2), the preceding identity gives
+
+  (D_Q+D_N+K)/2 >= -H-sum tau log M = D_P-log rho >= -log rho.
+
+The forward multiplier is sqrt(cosh alpha)exp(-alpha/2), so the larger
+forward H entry is suppressed. Reversing sigma reverses which edges receive
+this multiplier. This is the required sign; the opposite tilt would not
+prove the displayed mean deficit. The pairwise variational inequality
+holds for every tau, regardless of its own current sign. Select physical
+minimizers of I0,I1 on the compact angle circles and obtain the asserted
+bound for F. The physical stationary factor remains 1/3 throughout; the
+Doob law is solely an entropy proof device.
+
+4. Uniform transfer bound and the NONNORMAL Schur complement
+-----------------------------------------------------------
+Independent exact Laurent arithmetic in independent theta,phi variables
+verifies both branches, double stochasticity, alternative symmetry, the
+signed forward/reverse difference, and the two chart identities
+
+  sum_diag(Q-N)^2=(3/2)R2/225^2,
+  sum_off (Q-N)^2=(3R2+9/2)/225^2,
+  R2=5-4cos(theta-phi),  1<=R2<=9.
+
+For a=72/225, b_o=76/225, b_d=79/225, H=sqrt(Q N) has row AND column sums
+<=1. The Hellinger denominator bound gives
+1-(sum H)/3 >= L=157/7204800. Matched-pair symmetry and the derivative
+of sqrt(QN) give H_forward-H_reverse>=s0 sqrt(a/b_o).
+With alpha=1/250, z=alpha/2, c=sqrt(cosh alpha), f=c cosh z, therefore
+
+  a0=e^T M e <=1-B,
+  B=L+c sinh(z)s0 sqrt(a/b_o)-2b_o(f-1), e=(1,1,1)/sqrt(3).
+
+The row/column deficits of H are bounded above by global
+V/(8a)<= (45/50625)/(8a). Each row/column has one forward and one reverse
+edge, whose H values differ in absolute value by at most b_o-a. It follows
+that every row/column sum of M differs from one by <d0=1/2500. The exact
+rational upper bound independently obtained is 1087963019/2812500000000.
+
+All M entries exceed 19/60 and lie between 5/16 and 17/48. Hence rho>19/20
+and ||M-ee^T||_2<=||M-ee^T||_F<1/16. Let Pi=I-ee^T. In the orthogonal
+splitting span(e) plus its complement, b=Pi M^T e, d=Pi M e have norms
+<=d0 and K0=Pi M Pi restricted to the complement has norm <=1/16. Both
+row and column control are needed here. The positive right Perron vector
+has a nonzero e component, and its complementary equation yields EXACTLY
+
+  rho=a0+b^T(rho I-K0)^-1d.
+
+Even though K0 need not be normal, the Neumann series in Euclidean operator
+norm gives ||(rho I-K0)^-1|| <=1/(rho-||K0||)<8/7. Applying Cauchy--Schwarz
+to this scalar relation proves rho<1-B+(8/7)d0^2. No eigenvalue-distance
+resolvent estimate, symmetric Rayleigh principle or angular-operator
+Loewner claim is being used.
+
+The independent certificate uses exact Fraction arithmetic with the
+positive exponential series and a rational geometric bound on its tail,
+not Arb, to verify all hyperbolic bounds. Rational squares verify the
+square-root bounds. The certified mean deficit and final deficit are
+
+  B0=106499999431/4221562500000000,
+  delta=B0-(8/7)(1/2500)^2=740096396017/29550937500000000,
+  delta-1/40000=1322958517/29550937500000000 >4.47e-8.
+
+Consequently rho<1-delta<exp(-1/40000), and the duality proves a UNIFORM
+F>1/40000 for every balanced tau, including boundary flows. This numerical
+rate certificate is an entropy argument; the physical resolvents were
+already bounded separately in section 1 above.
+
+5. Analytic C_min gap and certified classical comparison
+------------------------------------------------------
+I also checked the separate analytic argument. For H_s=Q^sN^(1-s), the
+endpoint derivatives of g=-log rho are the stationary entropies with
+stationary mass 1/3. The Hessian bounds give endpoint slope magnitudes
+<=V/(6a); Hellinger loss at 1/2 gives max g>=aV/(24b^2). Concavity forces
+any maximizing s and 1-s to be >=a^2/(4b^2)=1296/6241>1/5.
+
+The left Perron vector ratio and rho<=1 imply every Doob P entry is
+>=a^2/b>2/7. The null cycle affinity is >=3sqrt(3)/79>1/16 in absolute
+value, and the alternative affinity is zero. Thus the Doob stationary
+flow has common cycle current |J_P|>=s/588. Its entries are >=4/49.
+The Dobrushin coefficient <=1/7 implies stationarity stability
+||tau-F^P||_1<=(13/6)||tau-mP||_1. Antisymmetrization is an l1 contraction,
+so k+(13/6)r>=3|J_P|>=1/980. Pinsker and weighted Cauchy--Schwarz give
+D_P+sK>=9/167589800>1/20000000. The entropy identity then yields the
+claimed independent bound F>=C_min+1/20000000. All factors and signs,
+including stationary mass 1/3 in the endpoint slope, are consistent.
+
+For the stronger stated comparison, the independent native Arb replay
+uses 160 bits and 12 positive iterations, rather than the author's 120
+bits and 8 iterations. At the attainable pair theta=phi=0, sigma=+1, the
+Collatz ratios certify 0.000022259<g(s)<0.000022270 at .49,.50,.51.
+No convergence or eigensolver assumption is needed for Collatz. Concavity
+puts the supporting slope at .50 in [-0.0000011,0.0000011], so its tangent
+bounds the ENTIRE interval 0<=s<=1 by 0.000022820. Taking one attainable
+pair is in the correct direction for an upper bound on C_min. Thus
+
+  C_min<1141/50000000=0.000022820,
+  1/40000-C_min>0.00000218>1/500000.
+
+The independent rational checks also verify 1/40000<2/49375<=E and the
+coarser analytic C_min upper bound in the sibling. No optimized floating
+pair or sampled spectral radius is used in these rigorous comparisons.
+
+6. Explicit ray, arbitrary ridges and source subtraction
+------------------------------------------------------
+The supplied integer A0 sums to 100000000; each row sum equals the
+corresponding column sum, and all entries are positive. For EVERY integer
+m>=1, n=2mA0, T=200000000m is a legal globally even count at every closed
+root (complete support gives an Euler circuit). Its law is exactly fixed.
+
+I independently enclose both null orientation minima and the alternative
+minimum using native Arb at 160 bits on an 8192-point angular grid. If a
+global periodic minimum is at theta*, f'(theta*)=0 and the closest grid
+point is within pi/8192. Since |f''|<=r+r^2 with r=(1+delta)/72, the cost
+at that grid point is at most the minimum plus
+(r+r^2)pi^2/(2*8192^2). Every grid value exceeds the claimed lower bound
+by more than this rigorous remainder; a sampled value below the claimed
+upper bound establishes the upper bound. Both sigma branches are included.
+Thus this is a global enclosure, not a grid diagnostic or local optimizer.
+
+The resulting certified intervals are exactly the claimed ones:
+
+  .000022265<I0<.000022271,
+  .000022260<I1<.000022272,
+  .00001125629<K<.00001125631,
+  .00003352<F<.00003352731.
+
+The K enclosure is centered at .0000112562999835836791969991800449711.
+Both costs lie below the lower official E bracket, so J<E. In this
+interval I0+K>I1, and the rank-one bound has exactly polynomial power 9.
+There is no issue of primitive versus even ray indices: the explicit
+factor 2 ensures the global even mask for every m.
+
+All-ridge inequalities are algebraic in arbitrary t>0, with constants
+independent of t. They therefore cover ANY positive sequence t_T,
+including exp(-s_T T), all fixed 0<=s<=E, or numerical underflow values.
+They also apply uniformly to admissible retained count laws drifting with
+T; the proof does not rely on only the displayed rational ray. Fibre
+rounding was proved only where J<E; other counts use the accepted tail.
+
+On the actual one-block supply, accepted §119 gives
+D_G=D_<+D_tail-D_B, Q_tail<=(T+1)^18 exp(-ET), and
+Q_B<=exp(-(2Delta/7)T+O(1)), with 2Delta/7>E. These bounds hold with the
+original true low cuts and every ridge. The weighted direct-sum Hilbert
+norm inequality gives Q_G<=3Q_<+3Q_tail+3Q_B. Since beta=1/40000<E,
+this proves sup_t G_T(t)<=exp(-beta T+O(log T)) on this supply.
+
+Nothing here proves an E rate, matching lower exponent, nonempty low-band
+asymptotic, or slower-rate physical counterexample. A rank-one count
+subcomponent does not establish the rate of the coherent aggregate.
+Arbitrary growing-block supplies, open endpoints, other masks/contrasts,
+and unrestricted W5 are outside the reviewed claims.
+
+7. Evidence separation and nonblocking editorial comment
+------------------------------------------------------
+The sibling verification.json was independently replayed by invoking its
+functions in memory without running main() or writing the sibling files.
+Its complete JSON values reproduce exactly (after the ordinary tuple-to-
+JSON-array serialization). Independent arithmetic is preserved separately
+in independent_check.py, independent-verification.json and its run log.
+
+Rigorous: all-length derivations above; exact rational constants; exact
+Laurent chart identities; exact algebraic finite Fourier/phase/inverse
+checks; Arb global angular enclosures with a derivative remainder; Arb
+Collatz bounds plus concavity over the entire Chernoff interval.
+
+Diagnostics only in the sibling: numpy finite resolvent checks, floating
+matrix-power/character reconstructions, 18 sampled tilted-transfer radii,
+and reported floating minimum-grid samples. None supplies the all-ridge,
+all-length or uniform angular argument. My independent check uses no
+floating eigensolver. Finite exact checks remain finite consistency
+checks even though their arithmetic is rigorous.
+
+Nonblocking comment C1, proof.txt:435--439: the phrase "a separate exact
+finite-word calculation ... both resolvents" compresses two evidence
+classes too much. Its exact algebra concerns coefficients/fibres/phases;
+the sibling resolvent fixture is floating, as checks.py and verification
+already label correctly. Suggested wording: "exact finite-word fibre and
+phase identities, with separate floating checks of both full resolvents."
+The all-t proof of the resolvents is sound independently, and this audit
+also supplies exact inverse checks, so this wording issue does not block
+the mathematical approval.
+
+Cleanup: no worktree or repository artifact was created. Only durable
+audit evidence is retained in this authorized audit directory and the
+required result/sentinel files in the runner attempt directory. Broad
+read-only discovery/status commands from this audit were canceled when
+unneeded; exact pinned file reads succeeded. No other owner's work was
+touched. No temporary downloads or test copies remain.

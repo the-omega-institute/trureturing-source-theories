@@ -1,0 +1,451 @@
+An exact undirected-fibre leverage improvement for the actual MPS
+
+Result and scope
+================
+Theory pin: aca843a789e4e279346b38c349f39ba24a06f3fd, especially accepted
+118--119. The sibling physical-ridge proof and revised count-filter note
+are inputs. The classical count/Chernoff minimum C_min is an ANTECEDENT.
+This note does not claim a new proof of that barrier or an E-rate solution.
+
+There is a new all-ridge bound for the actual one-true-block supply (T),
+at every prescribed closed root v. It retains the single global even mask,
+the original null half masses and even orientation, the common frame in
+each class, both original central deletions, both original resolvents and
+both true open spectral cuts (p,T^(-3/2)), p=exp(-E T).
+
+For a balanced flow tau let tau^s=(tau+tau^T)/2 and
+
+ K(tau)=D(tau||tau^s)=H(tau^s)-H(tau),
+ F(tau)=max{ I1(tau), I0(tau)+K(tau) }.
+
+For every even T>=100, any set S of admissible counts with J(tau)<E,
+and EVERY t>0,
+
+ W_{v,t}(L0 D_S L1)
+ <= (1000 exp(24)/3) (T+1)^27 exp[-T inf_{n in S} F(n/T)].       (A)
+
+The same estimate summed over the three closed roots has no factor 1/3.
+In particular it holds at every truly exponential t=exp(-sT), including
+all 0<=s<=E, and not only at diagnostic polynomial ridges.
+
+The new variational rate has the rigorous bounds
+
+       F(tau) >=1/40000 > C_min+1/500000.                     (B)
+
+for EVERY balanced flow, not just a fixed count neighbourhood. These are
+deliberately conservative uniform certificates. Using the accepted
+tail and bad-source bounds, the actual original good low/low energy on
+the supply (T), summed over closed roots, therefore satisfies
+
+ sup_{t>0} G_T(t) <= exp[-beta T+O(log T)],
+       beta=1/40000=0.000025 < E.                             (C)
+
+This strictly improves the inherited count-only C_min upper rate for this
+actual family. It does NOT prove beta=E or an exact limiting exponent.
+The stronger computable rate inf F in (A) is available for restricted
+balanced sources.
+
+A concrete rational balanced ray below has a certified filtered upper
+rate 0.00003352, whereas its inherited raw-count bound is below 0.000022272.
+This is an exponential upper bound, not a matching lower bound. It is
+important not to confuse a source subcomponent with the coherent total.
+
+1. Literal transfer, counts and the two resolvents
+================================================
+Use precisely (118.1), with i,j indexing j -> i:
+
+ q_{delta,sigma,ij}(theta)=(74+3 1_{i=j})/225
+       +sigma(1-delta) sin(2pi(i-j)/3)/225
+       +(1+delta) cos(theta+2pi(i+j)/3)/225.
+
+For every actual pair a,b the unmasked one-block kernel is exactly
+
+ U_ab,v(theta,phi)=(1/3)[H_ab(theta,phi)^T]_{vv},
+ H_ab,ij=sqrt(q_a,ij(theta) q_b,ij(phi)).
+
+Its path expansion has multiplicity N_v(n): the coefficient of x^n in
+[(x_ij)_{ij}^T]_{vv}. Its global-even restriction selects n_ij even for
+ALL nine edges, once, with no internal resets. In that restriction the
+row function is exactly
+
+ x_{delta,sigma,n}(theta)=sqrt(N_v(n)/3) prod q_e(theta)^(n_e/2).
+
+The original central Fourier maps, with negative first and positive
+second index in their Grams, produce u_n=Z*e_n, v_n=Y*e_n. Here Z is the
+actual orientation AVERAGE, not a new prior. Write A=Z*Z, C=Y*Y and
+D_S=sum_{n in S}u_n v_n*. Every expression below uses THESE Grams:
+
+ W_t(S)=t ||(A+tI)^(-1/2) S (C+tI)^(-1/2)||_F^2.
+
+No transfer eigenvalue or entrywise kernel bound is used as a Loewner
+comparison. The transfer expansion supplies exact physical row identities.
+
+2. Exact alternative fibre cap, with the full complex phase
+=========================================================
+Partition admissible directed counts into fibres f by all three loop
+counts and the three unordered off-diagonal totals n_ij+n_ji. The
+alternative has q_1,ij(theta)=q_1,ji(theta), pointwise in the SAME angle.
+Consequently within a fibre
+
+ x_{1,n}(theta)=sqrt(N_v(n)/M_f) x_{1,f}(theta),
+       M_f=sum_{m in f} N_v(m).
+
+This is an exact equality of functions, not a squared-norm comparison.
+Let g_f=sum_{n in f}sqrt(N_v(n)/M_f)e_n. The g_f are orthonormal physical
+vectors. After the ORIGINAL Fourier extraction, including every deletion,
+
+ v_n=sqrt(N_v(n)/M_f) w_f,  w_f=Y*g_f,
+       C=sum_f w_f w_f* >= w_f w_f*.
+
+Thus the actual right resolvent leverage obeys, for every t>0,
+
+ v_n*(C+tI)^(-1)v_n <= min{ b_n/t, N_v(n)/M_f }.               (1)
+
+The actual left leverage is <=min{a_n/t,1}. Therefore the rank-one
+filtered energy, with or without the two true low cuts, is bounded by
+
+ W_t(L0 u_n v_n* L1) <= min{ b_n, a_n N_v(n)/M_f }.            (2)
+
+Both resolvents were used; replacing either by a pointwise Perron value
+would not prove (1). All complex Fourier phases in v_n are retained.
+The physical vectors g_f are a proof device. No extra measurement,
+preparation, frame integration, or change to the source is performed.
+
+3. Actual endpoint multiplicities and the directional entropy gain
+=================================================================
+If J(tau)<E, the accepted bracket E<=158/3110321<1/18000 and Pinsker
+give ||tau-tau_j N_ij||_1<1/90 for a physical alternative N.
+Every N_ij>=8/25. Balance gives tau_i>=8/25-1/90, and hence
+
+ tau_ij >= (8/25)(8/25-1/90)-1/90 > 2/25.                   (3)
+
+Write the three consistently oriented differences as
+
+ d=n_10-n_01=n_21-n_12=n_02-n_20.
+
+They are equal by balance, and even. Each undirected total s_e satisfies
+s_e=d (mod 4). Choose d'=0 or 2 with d'=d (mod 4), and set the forward
+and reverse counts to (s_e+d')/2 and (s_e-d')/2, leaving loops unchanged.
+Call this count n'. All its entries are even; it is balanced, has the
+same margins and undirected fibre, and each entry differs from n^s by
+at most one. For T>=100, every entry is at least 7T/100. It is a legal
+single Euler circuit at ANY prescribed root v. This explicitly handles
+the often overlooked parity of the symmetrized count.
+
+At each vertex choose an ordered queue with the prescribed outgoing
+multiset. Require the final destination at each w!=v to be v. The fraction
+of queues satisfying this is prod_{w!=v} n'_{v w}/n'_w >=1/1000.
+The resulting walk from v exhausts all edges: it stops only at v by
+balance; any leftover queue at w!=v would still contain its reserved last
+edge into v, contradicting the balance of unused edges and exhaustion of
+v's outgoing queue. Distinct queue choices give distinct actual words.
+The multinomial type lower bound therefore gives
+
+ N_v(n') >= (1/1000)(T+1)^(-9) exp[T H(n'/T)].
+
+Since margins are fixed, entropy derivatives along these six changed
+entries have absolute value less than 4 throughout the segment in (3).
+Thus T H(n'/T)>=T H(tau^s)-24. With the accepted queue upper bound
+N_v(n)<=exp[T H(tau)] we obtain the UNIFORM bound
+
+ N_v(n)/M_f <=1000 exp(24)(T+1)^9 exp[-T K(tau)].             (4)
+
+Accepted (119.7) bounds a_n and b_n by (1/3)exp(-T I0) and
+(1/3)exp(-T I1). Insert (4) into (2). Sum the rank-one terms using the
+weighted Hilbert norm triangle inequality and Cauchy--Schwarz. There are
+at most (T+1)^9 terms. This proves (A), including the exponent 27.
+The cuts commute with their own resolvents and contract the norm. No
+source positivity after the cuts, or count/pattern commutation, is used.
+
+4. A uniform strictly positive improvement over the antecedent C_min
+===================================================================
+Fix any physical null Q and alternative N. Set H_s,ij=Q_ij^s N_ij^(1-s),
+rho_s=rho(H_s), and C(Q,N)=max_s[-log rho_s]. Choose a maximizing s.
+Use the actual positive left Perron vector l to form the stochastic Doob
+matrix P_ij=H_s,ij l_i/(rho_s l_j). For balanced tau, the credited entropy
+identity is
+
+ s D_Q(tau)+(1-s)D_N(tau)=D_P(tau)+C(Q,N).                   (5)
+
+There are useful UNIFORM constants here, all from the literal 3x3 chart:
+
+ a=72/225 <= Q_ij,N_ij <=79/225=b.
+
+Both Q and N are doubly stochastic. The endpoint slopes of -log rho_s
+are the stationary relative entropies with stationary law 1/3. Let
+V=sum_ij(Q_ij-N_ij)^2>0. The entropy Hessian bound on entries >=a gives
+each endpoint slope in absolute value at most V/(6a), including the
+factor 1/3 for the actual stationary law. At s=1/2 the column deficit is
+
+ 1-sum_i sqrt(Q_ij N_ij)
+   =(1/2)sum_i(sqrt(Q_ij)-sqrt(N_ij))^2
+   >=sum_i(Q_ij-N_ij)^2/(8b).
+
+A positive right Perron vector of H_(1/2), normalized to sum one, has
+every component >=a/(3b). Thus
+
+ C(Q,N)>=-log rho_(1/2)>=1-rho_(1/2)>=a V/(24b^2).
+
+Concavity and the two endpoint tangent lines imply
+
+ s,1-s >= a^2/(4b^2)=1296/6241 >1/5.
+
+This argument bounds the optimizer for EACH actual physical pair, rather
+than estimating it from one least-favourable numerical sample. The
+extrema are strictly interior. Also rho_s<=1 and max l/min l<=b/a, so
+
+             P_ij>=a^2/b=576/1975>2/7.                     (6)
+
+The consistently oriented null triangle has each matched edge x+s0
+against x-s0, s0=sqrt(3)/450. Hence its absolute cycle log affinity is
+at least 6s0/b=3sqrt(3)/79>1/16. N is symmetric. The Doob factors cancel
+around a cycle, so P has absolute cycle affinity >=s/16.
+
+Let pi be the stationary law of P and F^P_ij=pi_j P_ij. By (6), pi_i>=2/7,
+so each stationary edge flow is >=4/49. Three-state balance makes all
+three consistently oriented antisymmetric edge differences the SAME
+current J_P. Orient its sign positively. Then its cycle affinity obeys
+
+ s/16 <= sum_edges log(1+J_P/F^P_reverse)
+        <=3 J_P/(4/49),
+
+and therefore
+
+              |J_P| >=s/588 >=1/2940.                       (7)
+
+This is a bound on the auxiliary Doob flow only. The actual preparation
+and stationary factor remain the physical 1/3.
+
+For any balanced tau write R=tau-tau_j P_ij, r=||R||_1 and
+k=||tau-tau^s||_1. Pinsker gives D_P>=r^2/2 and K>=k^2/2. Because every
+entry of P is >=2/7, its Dobrushin contraction coefficient is <=1/7.
+Stationarity stability therefore gives
+
+ ||tau_j-pi||_1 <=(7/6)r,
+ ||tau-F^P||_1 <=(13/6)r.
+
+Antisymmetrization is a contraction in entrywise l1. On a three-state
+balanced flow, ||F^P-(F^P)^s||_1=3|J_P|. It follows that
+
+          k+(13/6)r >=3|J_P| >=1/980.                       (8)
+
+Consequently
+
+ D_P+sK >= (r^2+s k^2)/2
+ >= [s/(2(1+s(13/6)^2))] (1/980)^2
+ >= 9/167589800 > 1/20000000.                               (9)
+
+For the minimizing physical frames Q,N of I0(tau),I1(tau),
+
+ F(tau)=max{D_N,D_Q+K}
+ >=s(D_Q+K)+(1-s)D_N
+ =C(Q,N)+D_P+sK >=C_min+1/20000000.
+
+For completeness the displayed beta is strictly below E, as can be
+certified without numerical optimization. At the physical pair with both
+angles zero, V=sum(Q-N)^2=9/50625. Scalar log-Jensen with entries in [a,b]
+gives the arithmetic/geometric deficit
+
+ s x+(1-s)y-x^s y^(1-s) <= b s(1-s)(x-y)^2/(2a^2).
+
+A normalized right Perron vector of H_s has components <=b/(3a).
+Summing deficits with these weights yields
+
+ 1-rho_s <= b^2 V/(24a^3)=6241/223948800=:x0,
+ C_min <=C(Q(0),N(0))<=-log(1-x0)<x0/(1-x0)
+       =6241/223942559.
+
+The exact rational inequalities
+6241/223942559+1/20000000 < 2/49375 <=E and 1/40000<2/49375
+prove beta<E.
+
+This proves an independent analytic C_min+1/20000000 bound. Notice that
+the strict obstruction is precisely the
+nonzero actual null cycle affinity. The alternative fibre is symmetric,
+so a balanced flow cannot simultaneously eliminate its directional
+entropy and be a stationary Doob flow. The proof uses genuine Loewner
+control in (1); the scalar Perron root appears only in the entropy proof.
+
+4a. An explicit 1/40000 bound from the actual positive 3x3 transfer
+================================================================
+Here is a stronger numerical bound which requires no optimization over
+physical frames and no assumed Loewner domination of angular kernels.
+Let alpha=1/250, z=alpha/2, c=sqrt(cosh alpha), f=c cosh z. Orient the
+three off-diagonal pairs according to the sign of the ACTUAL null
+orientation. Define a scalar edge array k_alpha by
+
+ k_alpha,forward=alpha-log cosh alpha,
+ k_alpha,reverse=-alpha-log cosh alpha,   k_alpha,loop=0.
+
+The binary relative-entropy variational formula in each undirected pair
+gives K(tau)>=sum_ij tau_ij k_alpha,ij. Thus for every physical Q,N,
+
+ (D_Q+D_N+K)/2 >= -log rho(M),
+ M_ij=sqrt(Q_ij N_ij) exp[-k_alpha,ij/2].                    (11)
+
+This follows by the balanced-flow Doob entropy identity for the LITERAL
+positive 3x3 matrix M. Since F>= (I0+I1+K)/2, proving rho(M)<=exp(-1/40000)
+for every pair of frames proves the numerical part of (B). The true class
+resolvents have already been controlled in (1)--(2); this new Perron
+calculation is an entropy bound, not a substitute for those resolvents.
+
+Put b_d=79/225, b_o=76/225, a=72/225 and s0=sqrt(3)/450. Both physical
+off-diagonal entries lie in [a,b_o], diagonal entries in [a,b_d]. Write
+H_ij=sqrt(Q_ij N_ij). Its row and column sums are at most one. If
+R2=|exp(i theta)-2 exp(i phi)|^2>=1, the exact chart identities give
+
+ sum_diag(Q-N)^2=(3/2)R2/225^2,
+ sum_off(Q-N)^2=(3R2+9/2)/225^2.
+
+The diagonal/off-diagonal Hellinger denominator bounds therefore give
+
+ 1-(1/3)sum_ij H_ij >= L,
+       L=[(3/2)/b_d+(15/2)/b_o]/(24*225^2).
+
+Within each matched forward/reverse pair N is symmetric and Q=x+/-s0,
+so H_forward-H_reverse>=s0 sqrt(a/b_o). Consequently, with
+e=(1,1,1)/sqrt(3),
+
+ e^T M e <=1-B,
+       B=L+c sinh(z) s0 sqrt(a/b_o)-2 b_o(f-1).              (12)
+
+Controlling the Perron root by this mean alone would be invalid. The
+following explicit matrix estimate supplies the missing control.
+Orthogonality of the same chart gives sum_ij(Q-N)^2<=45/50625. Every row
+and column deficit of H is at most (45/50625)/(8a). In a given row or
+column there is one forward and one reverse off-diagonal entry, and
+their absolute difference is at most b_o-a. Hence every row and column
+sum of M differs from one in absolute value by at most
+
+ (45/50625)/(8a)+2 b_o(f-1)+c sinh(z)(b_o-a) <1/2500=:d0.     (13)
+
+All entries of M are within 1/48 of 1/3, and every entry exceeds 19/60.
+Thus rho(M)>19/20. Decompose M relative to span(e) and its orthogonal
+complement:
+
+             M=[[a0,b^T],[d,K0]].
+
+Here a0=e^T M e, ||b||,||d||<=d0 by (13), and ||K0||<=1/16, since
+||M-ee^T||<=||M-ee^T||_F<=3*(1/48)=1/16. In the Perron eigenvalue
+equation the e-component of the positive right eigenvector is nonzero.
+Solving its complementary equation gives the exact Schur relation and
+then the Euclidean resolvent bound
+
+ rho(M)=a0+b^T(rho(M)I-K0)^(-1)d
+ <=a0+d0^2/(rho(M)-||K0||)
+ <1-B+(8/7)d0^2.                                           (14)
+
+This argument does not require M to be symmetric or normal. It does not
+compare individual entries of a filtered angular operator.
+
+All constants in this estimate admit short rational certificates:
+
+ sqrt(3)>433/250,  sqrt(18/19)>973/1000,
+ f-1<600001/10^11,  c sinh(z)<200001/10^8,
+ c exp(z)<1003/1000,  c sinh(z)>=1/500.
+
+The accompanying checker encloses the three hyperbolic constants in Arb;
+they can equivalently be verified by their convergent positive series.
+The other inequalities are rational squares and arithmetic. In particular
+
+ B >= L+(1/500)(433/112500)(973/1000)
+                -2 b_o(600001/10^11)=:B0,
+ B0-(8/7)(1/2500)^2 >1/40000.                               (15)
+
+The margin in the last inequality is greater than 4.47*10^(-8).
+The same constants verify (13), and the stated entry bounds follow from
+a exp(-z)>=a(1-z)>19/60 and b_o c exp(z)<17/48, together with
+a(1-z)>5/16 and b_d<17/48. Equations (11)--(15) prove
+
+                  F(tau)>1/40000
+
+for every balanced tau and every physical frame pair.
+
+4b. Certified comparison with the actual classical minimum
+=========================================================
+The following three-point certificate proves the strict comparison in
+(B) with a larger numerical gap than the independent analytic estimate
+of section 4. It computes the ACTUAL positive 3x3 transfer at the physical
+pair Q=q_(0,+)(0), N=q_1(0), with s=49/100,1/2,51/100. No optimization of
+an unphysical transfer or replacement of the source is involved.
+
+For g(s)=-log rho(Q^s N^(1-s)), Arb with Collatz positive trial vectors
+certifies at EACH of these three points
+
+                 0.000022259 < g(s) <0.000022270.            (16)
+
+The trial vector is obtained by eight positive matrix-vector products,
+renormalizing by its component sum. For any resulting positive vector v,
+min_i(Hv)_i/v_i <=rho(H)<=max_i(Hv)_i/v_i, regardless of whether the
+iteration has converged. Thus the checker requires only rigorous
+inequalities on the three final component ratios, with no eigensolver
+or convergence assumption.
+
+Concavity of g puts every supporting slope at 1/2 between its two adjacent
+secant slopes. The certified bounds (16) bound those slopes in absolute
+value by 0.0000011. The supporting line at 1/2 therefore gives
+
+ C_min <= max_s g(s)
+       <0.000022270+(1/2)*0.0000011=0.000022820.
+
+Consequently 1/40000-C_min>0.00000218>1/500000. This proves the strict
+comparison in (B). Both the entire-s interval maximum and the frame
+restriction are in the correct direction: a single attainable frame pair
+upper-bounds C_min, and concavity bounds its whole Chernoff interval.
+
+5. Original good source and a certified concrete balanced ray
+===========================================================
+For the actual one-block supply use the accepted decomposition
+D_G=D_<+D_tail-D_B, with the original seven-edge patterns. Section 119
+gives Q_tail<=(T+1)^18 exp(-ET) and Q_B<=exp[-(2Delta/7)T+O(1)], with
+2Delta/7>0.00331819>E. Combine the weighted Hilbert norm inequality with
+(A)--(B). This proves (C), for all t>0, all original cuts, and all three
+closed roots. It does not enlarge the supply scope to open endpoints,
+other masks, contrasts, or arbitrary growing-block supplies.
+
+For a concrete source family take the integer balanced matrix
+
+ A0=[[11629676,10787706,10915964],
+     [10915964,11296476,11120887],
+     [10787706,11249145,11296476]],     sum A0=100000000.
+
+For every integer m>=1 let n=2m A0, T=200000000 m. This is globally even,
+strictly positive and balanced, with an Euler circuit at each prescribed
+closed root. Its law tau=A0/100000000 is constant. Independently enclosing
+both physical orientation minima and the alternative minimum gives
+
+ 0.000022265 < I0(tau) < 0.000022271,
+ 0.000022260 < I1(tau) < 0.000022272,
+ 0.00001125629 < K(tau) < 0.00001125631.
+
+In particular J<E, even using the LOWER official bracket E>=2/49375.
+The new rate F lies strictly between 0.00003352 and 0.00003352731.
+The SINGLE actual rank-one count source therefore obeys
+
+ sup_{t>0} W_t(L0 u_n v_n* L1)
+ <= (1000 exp(24)/3)(T+1)^9 exp(-0.00003352 T).               (10)
+
+The bound is uniform even when t=exp(-sT) and its numerical value would
+underflow machine arithmetic. No numerical ridge has replaced that t.
+The upper bound is strictly stronger than the inherited rate J for this
+balanced ray. A matching filtered lower exponent is NOT established.
+
+6. Verification and remaining question
+======================================
+checks.py validates the immutable source pin, exact constants and rational
+flow, an Arb enclosure of both angular costs using a periodic grid and
+a rigorous second-derivative remainder, and a separate exact finite-word
+calculation of the actual fibre identity, both resolvents, and complex
+Fourier phase. It also verifies the tilted-transfer Schur constants and
+the three-point whole-interval classical comparison, and reconstructs
+the literal positive 3x3 transfer.
+The small fixture is an identity check; its low band is not represented
+as a nonempty asymptotic certificate. The all-length proof above is what
+covers the physical exponential ridge and original low cuts.
+
+The E-rate target for the aggregate balanced source is still open. No
+physical slower-rate counterexample, exact limiting exponent, external
+priority, independent review, Lean build, publication or official owner
+acceptance is claimed. All new files are in the requested research and
+runner paths; the Theory checkout is read only. No worktree, Oracle,
+delegation or external post was used.

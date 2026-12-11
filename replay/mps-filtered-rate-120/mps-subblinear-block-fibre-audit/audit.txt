@@ -1,0 +1,296 @@
+Independent scientific audit: segmented undirected count-fibre transfer
+
+Verdict: APPROVE the transfer, with the numerical rate CONDITIONAL on the
+separate balanced-flow certificate F(tau) >= 1/40000. No fatal mathematical
+gap was found in the segmented extension. This audit does not approve that
+numerical certificate, its comparison with C_min, or an E-rate conclusion.
+It supplies explicit uniform constants for the extension's asymptotic steps.
+
+Audited input
+
+Extension: sibling mps-subblinear-block-fibre/proof.txt, 104 lines,
+SHA-256 db8a793a4f844aa5872d230d1b78456a420d4c9f44db489a4f2fa002f5afebf8.
+Related base read: sibling mps-balanced-filtered-rate/proof.txt,
+SHA-256 aa6aa9c00ad5a240ebcb70ee13a2aa9ae8daaf42070750288c011974c31868de.
+Theory: immutable commit 108d29641ac1d238cd89029acfcb62ea00e6d085,
+docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_II.md,
+SHA-256 4e9179332ff11d57f4e23719f26aaf6868349a02f2848d253ec90ef6eaa36835.
+I read §§118–119 from that exact Git object, not an assumed current checkout.
+The replay records a separate hash of §118 through the volume's end.
+
+The scope is h=1, even T, positive true lengths summing to T, prescribed
+closed roots, the one aggregate globally even directed-count mask, original
+half-mass null orientation average, original central labels/deletions, and
+the original sector Grams A,C. The true spectral projections remain
+1_(exp(-ET),T^(-3/2))(A) and 1_(exp(-ET),T^(-3/2))(C), open at both ends.
+The ridge t is arbitrary and positive. No alternative preparation or frame
+is introduced. The quantitative transfer is uniform over lengths, roots
+and retained counts as a function of T,B. Its o(T) interpretation is on
+each specified sequence B(T)=o(T), as in §118.4 and §119.3.
+
+1. Interior, circulation and aggregate parity (extension lines 21–31)
+
+The claimed interior bound can be checked without the numerical base rate.
+For J(tau)<E, choose an alternative physical N attaining I1. Pinsker and
+E<=158/3110321<1/18000 give
+
+ r=||tau-tau_j N_ij||_1 < sqrt(2E) < 1/90.
+
+All N_ij >=8/25. Since the counts of each closed block are balanced, so is
+tau. Thus every outgoing margin tau_j is at least 8/25-r, and
+
+ tau_ij >= (8/25)(8/25-1/90)-1/90 =329/3750 >2/25.
+
+Use alpha=2/25 below. In the three-state balanced polytope, the consistently
+oriented differences n_10-n_01, n_21-n_12, n_02-n_20 coincide, say with d.
+Every count is even, so d is even and each unordered total s_e satisfies
+s_e=d (mod 4). Consequently d'=d mod 4 in {0,2} makes
+
+ q_e=(s_e-d')/2
+
+an even nonnegative integer for large T. Put q_e in both directions and
+add d' along one directed triangle. This produces n' in the SAME globally
+even fibre, with original loops and outgoing margins. Its off-diagonal
+entries differ from T tau^s by at most one. Negative d is harmless:
+d' is the nonnegative residue, not an assertion about the sign of d.
+Balance is essential to these facts and is supplied by closed endpoints.
+
+2. Arbitrary true length partitions and constrained rounding (lines 33–61)
+
+Here are sufficient explicit bounds, removing any hidden dependence on
+the smallest length, largest block fraction or root distribution. Assume
+L=floor(sqrt(T/B))>=650. This holds eventually on every B=o(T) sequence.
+Let k<=B be the number of long blocks, S the total short length and TL=T-S.
+Then S<=BL<=sqrt(TB), S/T<=1/650<1/25, and at least one long block exists.
+Give each short block the single word looping at its EXACT prescribed root.
+If S_i is the consumed loop count at root i, put G_i=n_ii-S_i and G=sum G_i.
+Then
+
+ G_i >= T/25,       G>=T/5,       TL=2 sum_e q_e+3d'+G.
+
+Independently round each vector l_b q_e/TL by floors plus unit increments
+at strictly fractional cells. Its sum is the integer q_e, so there are
+enough such cells and |q_be-l_b q_e/TL|<1. No per-block parity is imposed.
+Choose ANY one long block for the d'-fold triangle; let u_b be its indicator.
+Writing eps_be=q_be-l_b q_e/TL, the exact residual identity is
+
+ R_b-l_b G/TL =3d'(l_b/TL-u_b)-2 sum_e eps_be.
+
+Its absolute value is at most 12, independent of B,T, allocation and root.
+Thus R_b>=l_b/5-12>0 for l_b>=650, and sum_b R_b=G exactly.
+Independent rounding of the pair budgets therefore causes no unaccounted
+length or row-sum obstruction.
+
+For loop transportation the fractional table x_bi=R_b G_i/G has integral
+row and column sums. After flooring, its fractional entries form a
+feasible fractional bipartite flow with integral deficits and unit cell
+capacities. Integral maximum flow saturates these deficits. Integral cells
+have no edge and stay fixed. Hence an integer table G_bi exists with the
+EXACT required row/column sums and |G_bi-x_bi|<1. Furthermore
+
+ |G_bi-l_b G_i/TL| <=1+12 G_i/G <=13.
+
+Each loop is therefore at least l_b/25-13 >=l_b/50. Since
+q_e>=alpha T-1, each oriented pair entry is at least
+
+ q_be >=alpha l_b-2 >=l_b/50.
+
+Adding the triangle can only increase its forward entries. Thus all nine
+entries of every long-block matrix are at least l_b/50. Each matrix is
+balanced (symmetric pairs plus a circulation), has exact length l_b, and
+is strongly connected. Together with the short words these matrices sum
+EXACTLY to n'. Prescribed roots cause no further condition. These estimates
+establish the extension's uniform positivity claims rather than assuming
+that each original block has a positive limiting fraction of T.
+
+3. Rooted last-exit count and entropy loss (lines 63–90)
+
+For a positive balanced block matrix m at root v, choose the outgoing
+multiset queue at every origin j. Impose that the final destination in
+each queue j!=v is v. The exact proportion of permitted queues is
+
+ product_(j!=v) m_vj/m_j >=(1/50)^2=1/2500.
+
+Starting at v and consuming queues cannot get stuck at a different vertex,
+by balance. If it stopped at v with leftovers, the unused counts would
+also be balanced and v would have no unused outgoing edge. Any nonempty
+queue elsewhere would still contain its reserved final edge into v, a
+contradiction. All permitted queues therefore exhaust the block. Distinct
+queue choices give distinct vertex words, with no division by cyclic
+rotation: these are words at a prescribed start and prescribed length.
+
+The outgoing multinomial type bound yields, uniformly over every root,
+
+ N_v(m) >=(1/2500)(l+1)^(-9) exp[l H(m/l)].
+
+The short blocks each contribute one word. Long-block choices multiply,
+since all boundaries and roots remain the true prescribed ones. Their
+aggregate n' is globally even even when individual counts or lengths are
+odd. This is a subset of the ORIGINAL masked fibre, not an unmasked or
+individually-even replacement.
+
+For completeness, the entropy comparison admits an explicit bound. Put
+sigma=tau^s. For each long block m_b constructed above, the loop errors
+relative to l_b sigma are at most 13+l_b S/TL; the off-diagonal errors are
+at most 3+l_b(S+1)/TL. Consequently
+
+ ||m_b-l_b sigma||_1 <=57+9l_b(S+1)/TL,
+ sum_long ||m_b-l_b sigma||_1 <=57k+9(S+1).
+
+On the segment between m_b/l_b and sigma, every entry is at least 1/50.
+The derivative of conditional outgoing entropy is log(tau_j/tau_ij),
+between zero and log 50<4. Since H(sigma)<=log 3, it follows that
+
+ sum_long l_b H(m_b/l_b)
+ >=T H(sigma)-228B-38S-36.
+
+Concavity gives sum_long log(l_b+1)<=k log(1+TL/k)
+<=B log(1+T/B). Define the conservative explicit error
+
+ D(T,B)=38 sqrt(TB)+(228+log 2500)B
+        +9B log(1+T/B)+36.
+
+If M_f denotes multiplicity in the fibre among ONLY globally-even legal
+counts at the same true lengths and roots, the construction proves
+
+ log M_f >=T H(tau^s)-D(T,B).
+
+No circular assertion of realizability is used: these words construct a
+legal member of that fibre. The aggregate queue injection in §119.2 gives
+N_z(n)<=exp[T H(tau)], despite true block resets, since the concatenated
+queues plus original starts/lengths reconstruct a tuple uniquely. Thus
+
+ N_z(n)/M_f <=exp[-T K(tau)+D(T,B)].
+
+The identity H(tau^s)-H(tau)=D(tau||tau^s) is valid here: balance makes the
+outgoing margins of tau and tau^s identical, and log(tau^s_ij) is symmetric.
+For B/T->0, D(T,B)/T->0; in particular B log(1+T/B)=o(T). The larger and
+unnecessary condition B log T=o(T) is not being assumed. The constants and
+threshold above are sufficient, not optimized finite-size rate estimates.
+
+4. Exact physical fibre cap, both resolvents and endpoint weights
+
+By the literal alternative chart q_1,ij(theta)=q_1,ji(theta), all row
+functions in a fibre are proportional at the SAME physical angle. At a
+fixed sector z, let r_n=N_z(n)/M_f and
+
+ g_f=sum_(n in f) sqrt(r_n)e_(z,n),      w_f=Y* g_f.
+
+The g_f are orthonormal physical vectors. The exact alternative row
+identity survives original Fourier extraction and every original central
+deletion, including their complex phases. Therefore
+
+ v_n=sqrt(r_n) w_f,      C=sum_f w_f w_f* >=w_f w_f*.
+
+The equality uses all admissible even counts, and requires neither count/
+pattern commutation nor a source positivity assumption. A=Z*Z and C=Y*Y
+are the TOTAL original class Grams, not pattern-compressed substitutes.
+For all t>0 their two inverse leverage factors satisfy
+
+ u_n*(A+tI)^(-1)u_n <=min(1,a_n/t),
+ v_n*(C+tI)^(-1)v_n <=min(r_n,b_n/t).
+
+Their product times t gives
+
+ W_(z,t)(L0 u_n v_n* L1) <=min(b_n,a_n r_n).
+
+The cuts commute with their own resolvents and contract each factor, so
+their exact open endpoints and actual eigenbases cause no loss. This
+controls the filtered score at EVERY positive ridge, including the whole
+exponential interval, its endpoints and the original discrete scales.
+It is not a Perron-to-Loewner inference or an approximation of either
+inverse, spectral threshold or physical angular kernel.
+
+Insert §119.7's actual row bounds
+a_n<=3^(-B)exp(-T I0), b_n<=3^(-B)exp(-T I1). For
+F(tau)=max{I1(tau),I0(tau)+K(tau)}, triangle inequality and Cauchy–Schwarz
+over at most (T+1)^9 counts give the explicit bound
+
+ W_(z,t)(L0 D_S L1)
+ <=(T+1)^18 3^(-B) exp[D(T,B)-T inf_(n in S) F(n/T)]
+
+for any retained S with J<E and all t>0, when L>=650. There are 3^B closed
+root tuples. Summing SQUARED sector norms cancels 3^(-B) exactly. No extra
+square of the number of endpoint tuples is introduced. The B log and O(B)
+losses above count words and queues, not new physical stationary factors.
+
+Throughout, each hypothesis has one angle across ALL true transitions.
+The product of block word counts is purely combinatorial; no product of
+independently optimized or integrated block frames is substituted. The
+stationary law stays the physical 1/3 per true block. No auxiliary Doob
+stationary law enters this transfer.
+
+5. Conditional numerical conclusion and exact limits of approval
+
+Unconditionally within the accepted §§118–119 setup, the new transfer
+above establishes the segmented variational upper exponent inf F on the
+retained balanced band, with D(T,B)+18 log(T+1)=o(T) on each sparse sequence.
+
+If the separately reviewed base establishes the POINTWISE certificate
+
+ F(tau)>=beta=1/40000 for balanced tau with J(tau)<E,
+
+then Q_<(t)<=exp[-beta T+o(T)] uniformly for every t>0 on each actual
+closed B=o(T) supply sequence. §119.10 gives
+
+ Q_G(t)<=3Q_<(t)+3(T+1)^18 exp(-ET)
+          +(3/4)c_x^(-2B) exp(-2N Delta),
+
+where N is the actual sum of floor(l_b/7). Since beta<E and
+2Delta/7>E, this proves sup_(t>0) Q_G(t)<=exp[-T/40000+o(T)] CONDITIONAL
+on that pointwise certificate. The true filters and original good source
+are exactly those of §§118–119. No additional endpoint factor belongs in
+the already summed bad-source estimate. The decomposition is of the TOTAL
+source first, followed by bad subtraction; no good/count commutation is used.
+
+A one-block filtered-rate theorem alone, without its uniform balanced-flow
+certificate or an equivalent replacement, would not logically supply this
+last numerical step. This audit does not need the base's C_min comparison.
+There is no new E-rate proof, matching lower rate, all-endpoint/all-mask
+result, different-contrast result, unrestricted W5 result, Lean/kernel
+verification, official acceptance or publication.
+
+6. Independent exact replay and delivery
+
+independent_replay.py imports no author implementation and uses only the
+Python standard library. replay.json records all inputs, hashes and results.
+The completed run PASSED:
+
+* 65 integer allocation cases, including d'=0 and 2, negative original
+  circulation, equal lengths, lengths 1 and L-1, almost all blocks short,
+  a single dominant long block, mixed prescribed roots, triangle reserved
+  in the first or last long block, and many odd per-block counts. Maximum
+  B was 2000 and maximum T was 18583805512; 47 cases had an odd long-block
+  count. Exact row/column/length/aggregate/parity and 12/13-error bounds
+  were checked, as were entrywise positivity and the entropy-distance bound.
+* Four additional transportation tables included zero rows/columns and
+  integral cells. All required margins and strict rounding errors passed.
+* 15 physical cases at T=10 independently enumerate actual closed words:
+  all nine root pairs for (3,7), and mixed-root supplies (4,6), (1,3,6),
+  (1,1,8), (2,3,5), (3,3,4), (5,5). The (3,7), roots (0,0) case has 38
+  even count cells and 243 retained words even though per-block even
+  resetting would retain none. Roots (0,2) have 31 cells and 152 words.
+* The literal chart is expanded in exact integer Laurent polynomials in
+  Z[w,sqrt(3)], w=exp(2 pi i/3); the null orientation average removes the
+  odd sqrt(3) part. Original central coefficients and Grams lie in Q(w),
+  retain complex cross entries, and use denominator 3^B 450^T. Negative-
+  first/positive-second Fourier convention and full phase are preserved.
+  Alternative fibre coefficient identities hold exactly in all cases.
+* 597 exact two-resolvent tests verify both leverage bounds and their
+  combined rank-one inequality, using the ACTUAL central A,C, at three
+  rational diagnostic ridges. These are not nonempty original low-band
+  or asymptotic rate certificates: at this small T the original p exceeds u.
+  The true-cut and all-ridge conclusions above are analytic.
+* Nine exact dynamic-programming rooted Euler counts (three positive count
+  matrices, all roots) dominate the reserved last-exit queue counts. The
+  multinomial entropy inequality is checked as an exact rational inequality
+  using exp(l H)=product_j n_j^(n_j)/product_ij n_ij^(n_ij).
+
+Reproduce with:
+python3 -B /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/mps-subblinear-block-fibre-audit/independent_replay.py
+
+No author proof or repository file was edited. No worktree, compiler,
+external post, Pro call or delegation was used. No build/cache/download
+temporary products were created. The audit, independent checker and exact
+replay receipt are deliberately retained in the authorized persistent audit
+directory; the required result/sentinel are in the designated attempt path.

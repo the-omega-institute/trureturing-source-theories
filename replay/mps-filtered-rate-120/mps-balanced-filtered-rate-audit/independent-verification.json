@@ -1,0 +1,148 @@
+{
+  "sources": {
+    "pin": "aca843a789e4e279346b38c349f39ba24a06f3fd",
+    "working_source_matches": true,
+    "volumes": [
+      {
+        "path": "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md",
+        "bytes": 386291,
+        "sha256": "b12ee8e95bb276fce600b453f83b969bd26cba49f227ff32440dc4d0eaea67d9"
+      },
+      {
+        "path": "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_I.md",
+        "bytes": 335037,
+        "sha256": "76e3a6dbb3b46133c8eb25fc9a849a78c541cbe96c16915f0e7fb0af0602fd5d"
+      },
+      {
+        "path": "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_II.md",
+        "bytes": 334755,
+        "sha256": "4e9179332ff11d57f4e23719f26aaf6868349a02f2848d253ec90ef6eaa36835"
+      }
+    ],
+    "reviewed_sha256": {
+      "proof.txt": "aa6aa9c00ad5a240ebcb70ee13a2aa9ae8daaf42070750288c011974c31868de",
+      "checks.py": "a401164b6a1f364116594d49550eed82bfe57dd95d2791cb8aa877fe7ac7176e",
+      "verification.json": "0a466194a547debe02bf41020bfaf3805369f0379dca44db9a941f7959271e00"
+    }
+  },
+  "constants": {
+    "arithmetic": "exact Fraction; positive exp series with rigorous tail",
+    "L": "157/7204800",
+    "B_lower": "106499999431/4221562500000000",
+    "row_column_error_upper": "1087963019/2812500000000",
+    "schur_rate_lower": "740096396017/29550937500000000",
+    "margin_above_beta": "1322958517/29550937500000000",
+    "analytic_gap": "9/167589800",
+    "optimizer_lower": "1296/6241",
+    "hyperbolic_bounds_proved_without_Arb": true
+  },
+  "rounding": {
+    "exact_cases": 896,
+    "naive_symmetrization_odd_cases": 512,
+    "all_length_proof": "balance fixes a common even circulation d; totals equal d modulo 4"
+  },
+  "chart_identities": {
+    "both_null_branches": true,
+    "independent_angle_variables": true,
+    "identities": [
+      "double stochasticity",
+      "alternative pointwise symmetry",
+      "signed forward-minus-reverse = sigma sqrt(3)/225",
+      "diagonal square difference = 3R2/(2*225^2)",
+      "off-diagonal square difference = (3R2+9/2)/225^2"
+    ]
+  },
+  "exact_fixture": {
+    "arithmetic": "exact Q(sqrt(3),i), including both full 3x3 inverses",
+    "roots": [
+      {
+        "root": 0,
+        "length": 8,
+        "counts": 18,
+        "fibres": 15,
+        "exact_full_phase_coefficient_equalities": 162,
+        "exact_resolvent_and_rank_one_checks": 54,
+        "nonreal_individual_source_entries": 92
+      },
+      {
+        "root": 1,
+        "length": 8,
+        "counts": 18,
+        "fibres": 15,
+        "exact_full_phase_coefficient_equalities": 162,
+        "exact_resolvent_and_rank_one_checks": 54,
+        "nonreal_individual_source_entries": 86
+      },
+      {
+        "root": 2,
+        "length": 8,
+        "counts": 18,
+        "fibres": 15,
+        "exact_full_phase_coefficient_equalities": 162,
+        "exact_resolvent_and_rank_one_checks": 54,
+        "nonreal_individual_source_entries": 86
+      }
+    ],
+    "scope": "finite identity checks; all-ridge/all-length statement is analytic"
+  },
+  "angular_and_classical": {
+    "arithmetic": "python-flint 0.6.0 native Arb",
+    "precision_bits": 160,
+    "angular_costs": [
+      {
+        "delta": 0,
+        "grid": 8192,
+        "samples": 16384,
+        "lower": "4453/200000000",
+        "upper": "22271/1000000000",
+        "absolute_second_derivative_upper": "73/5184",
+        "remainder": "[1.0354943407899573329981546432086839065799363957e-9 +/- 2.96e-56]",
+        "min_grid_lower": "[2.2269335381326746215006140813438089956386689694e-5 +/- 1.16e-52]"
+      },
+      {
+        "delta": 1,
+        "grid": 8192,
+        "samples": 8192,
+        "lower": "1113/50000000",
+        "upper": "87/3906250",
+        "absolute_second_derivative_upper": "37/1296",
+        "remainder": "[2.0993583895467628121058477697929481941620628296e-9 +/- 1.88e-56]",
+        "min_grid_lower": "[2.2269221247935014656141366157314945145174028263e-5 +/- 2.16e-52]"
+      }
+    ],
+    "K": "[1.125629998358367919699918004497112852446313e-5 +/- 3.20e-48]",
+    "F_lower": "0.00003352",
+    "F_upper": "0.00003352731",
+    "classical_collatz_receipts": [
+      {
+        "s": "49/100",
+        "ratios": [
+          "[0.999977739661237908099820788466525738284095 +/- 5.32e-43]",
+          "[0.999977739661237908099820680057357715533760 +/- 6.60e-43]",
+          "[0.999977739661237908099820656946137313577563 +/- 6.10e-43]"
+        ]
+      },
+      {
+        "s": "1/2",
+        "ratios": [
+          "[0.999977730970985602264077912212261080133037 +/- 5.10e-43]",
+          "[0.999977730970985602264077806256978928812330 +/- 4.80e-43]",
+          "[0.999977730970985602264077782945658551709132 +/- 3.25e-43]"
+        ]
+      },
+      {
+        "s": "51/100",
+        "ratios": [
+          "[0.999977740096006959475721725244418066868893 +/- 5.45e-43]",
+          "[0.999977740096006959475721621866801858013113 +/- 4.84e-43]",
+          "[0.999977740096006959475721598399449189290126 +/- 6.15e-43]"
+        ]
+      }
+    ],
+    "Cmin_upper": "1141/50000000",
+    "claimed_integer_ray": "n=2m A0, T=200000000m, m any positive integer",
+    "float_eigensolver_or_polynomial_ridge_used": false
+  },
+  "status": "pass",
+  "elapsed_seconds": 1.843482667
+}

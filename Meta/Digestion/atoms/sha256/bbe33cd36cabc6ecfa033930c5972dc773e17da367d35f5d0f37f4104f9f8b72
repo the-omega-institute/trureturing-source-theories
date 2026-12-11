@@ -1,0 +1,25 @@
+### 120.1. The same real physical experiment and both true cuts
+
+Keep the original REAL ordered orthonormal frame $W=(u_1,u_2)$ of $\mathbf1^\perp\subset\mathbb R^3$, both orientations, $P=\mathbf1\mathbf1^{\mathsf T}/3$, $Q=I-P$, and $M(W,\delta)=P+Q/75+(u_1u_2^{\mathsf T}+\delta u_2u_1^{\mathsf T})/75$. Fix $h=1$. The doubled-angle chart is exactly
+
+$$
+ q_{\delta,\sigma,ij}(\theta)=\frac{74+3\mathbf1_{i=j}}{225}
+ +\frac{\sigma(1-\delta)\sin(2\pi(i-j)/3)}{225}
+ +\frac{(1+\delta)\cos(\theta+2\pi(i+j)/3)}{225},\qquad j\longrightarrow i.
+ \tag{120.1}
+$$
+
+For even $T$, prescribe positive TRUE block lengths $\ell_b$ summing to $T$, and unnormalized CLOSED tuples $z=((v_b,v_b))_{b=1}^B$. Each hypothesis uses ONE common frame throughout all blocks; the two frames have independent probability Haar priors. Keep null masses $1/2,1/2$, merged alternative mass one, and the ONE globally even aggregate directed-count mask. There is no per-block parity reset or frame resampling. The actual row function is $3^{-B/2}\sqrt{N_z(n)}\prod_e q_e(\theta)^{n_e/2}$, with the null orientation average. Retain Definition 94.1's $d=T/2$, four distinct extreme deletions, empty low-degree convention and labels $K_0=\{|k|\le\lceil T/18000\rceil\}\cap[-d+2,d-2]$, $K_1=\{|l|\le\lceil T/9000\rceil\}\cap[-d+2,d-2]$. Fourier extraction keeps its negative first and positive second index and all complex phases.
+
+With the ORIGINAL central syntheses $Z=(X_++RX_+)/2,Y$, use $`A=Z^*Z`$, $`C=Y^*Y`$, $`u_n=Z^*e_{z,n}`$, $`v_n=Y^*e_{z,n}`$, $a_n=\|u_n\|^2$, $b_n=\|v_n\|^2$, and precisely
+
+$$
+ \begin{gathered}
+ E=E_{\rm pair}(1),\quad 2/49375\le E\le158/3110321,\quad p=e^{-ET},\quad u=T^{-3/2},\\
+ L_0=\mathbf1_{(p,u)}(A),\quad L_1=\mathbf1_{(p,u)}(C),\qquad
+ W_{z,t}(S)=t\|(A+tI)^{-1/2}S(C+tI)^{-1/2}\|_F^2.
+ \end{gathered}\tag{120.2}
+$$
+
+Both spectral intervals are OPEN at both ends, in their actual class eigenbases. All ridges below are arbitrary $t>0$, including $t<p$ and $t=e^{-sT}$ for every $0\le s\le E$. Let $H,I_0,I_1,J=\max(I_0,I_1)$ be exactly (119.6), on balanced flows $\mathcal F$. Put $\tau^s=(\tau+\tau^{\mathsf T})/2$, $K(\tau)=D(\tau\Vert\tau^s)=H(\tau^s)-H(\tau)$, and $F(\tau)=\max\{I_1(\tau),I_0(\tau)+K(\tau)\}$.
+

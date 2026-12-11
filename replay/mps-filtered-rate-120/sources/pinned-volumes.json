@@ -1,0 +1,23 @@
+{
+  "pin": "432baf5b31db3e2966de0128c4427d8cc401b53a",
+  "volumes": {
+    "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md": {
+      "bytes": 386291,
+      "lines": 4987,
+      "sha256": "b12ee8e95bb276fce600b453f83b969bd26cba49f227ff32440dc4d0eaea67d9",
+      "working_bytes_equal": true
+    },
+    "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_I.md": {
+      "bytes": 335037,
+      "lines": 4956,
+      "sha256": "76e3a6dbb3b46133c8eb25fc9a849a78c541cbe96c16915f0e7fb0af0602fd5d",
+      "working_bytes_equal": true
+    },
+    "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_II.md": {
+      "bytes": 334755,
+      "lines": 4806,
+      "sha256": "4e9179332ff11d57f4e23719f26aaf6868349a02f2848d253ec90ef6eaa36835",
+      "working_bytes_equal": true
+    }
+  }
+}
