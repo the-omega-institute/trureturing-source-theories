@@ -1,0 +1,484 @@
+Independent auditOverall verdict: The central scale-invariant logarithmic comparison is mathematically sound. In particular, the noncommuting weighted-resolvent differential and the three-lines interpolation work without a common eigenbasis. The positive-matrix parallel-sum argument is also valid, provided its commuting hypotheses are stated at the two specific applications.I find no fundamental obstruction to the proposed dimension-free estimates.There are, however, several points that deserve explicit qualification:The root estimate uses an intermediate Hilbert–Schmidt bound that should be written out.The three-lines argument needs the precise unitary-conjugacy calculation, not merely the assertion that  $L_u$  commutes with  $\Theta$ .The parallel-sum inequality is general, but replacing its right-hand side by a spectral minimum is valid here because of particular commutation relations.The risk-transfer conclusions are conditional on the inherited Schur gap and exact entropy identity; they do not follow from (5) alone.The two sharpness examples have different scopes: one demonstrates diagonal second-order loss, the other demonstrates first-order logarithmic loss from coherence.I will separate these issues.1. Weighted-resolvent differentialThis is the most important analytic component.For  $X>0$ , the Fréchet derivative of the logarithm is
+$$D\log_X(H)
+=
+\int_0^\infty
+(X+rI)^{-1}H(X+rI)^{-1}\,dr.$$
+Putting
+$$H=XV+V^*X$$
+gives two adjoint contributions. Consider the first:
+$$I_X(V)=
+\int_0^\infty
+(X+r)^{-1}XV(X+r)^{-1}\,dr.$$
+Define
+$$T=X^{v/2}VX^{-v/2}.$$
+The proposed factorization is correct:
+$$\begin{aligned}
+I_X(V)
+={}&\int_0^\infty
+\left[
+r^{(v-1)/2}X^{1-v/2}(X+r)^{-1}
+\right]\\
+&\qquad T
+\left[
+r^{(1-v)/2}X^{v/2}(X+r)^{-1}
+\right]\,dr.
+\end{aligned}$$
+Indeed, the middle powers cancel:
+$$X^{1-v/2}X^{v/2}VX^{-v/2}X^{v/2}
+=XV.$$
+The important point is that this is an operator factorization, not a scalar commutation argument involving  $V$ .The Cauchy–Schwarz stepLet the two bracketed operators be  $P_r,Q_r$ . For unit vectors  $\xi,\eta$ ,
+$$|\langle \xi,I_X(V)\eta\rangle|
+\leq
+\|T\|
+\left(\int_0^\infty\|P_r^*\xi\|^2dr\right)^{1/2}
+\left(\int_0^\infty\|Q_r\eta\|^2dr\right)^{1/2}.$$
+By spectral calculus,
+$$\begin{aligned}
+\int_0^\infty P_r^*P_r\,dr
+&=
+\int_0^\infty
+r^{v-1}X^{2-v}(X+r)^{-2}\,dr\\
+&=B(v,2-v)I.
+\end{aligned}$$
+The scalar verification uses  $r=\lambda u$ :
+$$\int_0^\infty
+\frac{r^{v-1}\lambda^{2-v}}{(\lambda+r)^2}\,dr
+=
+\int_0^\infty\frac{u^{v-1}}{(1+u)^2}\,du.$$
+Likewise,
+$$\int_0^\infty Q_rQ_r^*\,dr
+=B(v,2-v)I.$$
+The second equality uses the substitution  $u\mapsto1/u$ .Consequently,
+$$\|I_X(V)\|
+\leq B(v,2-v)\|T\|.$$
+Adding the adjoint contribution proves
+$$\boxed{
+\|D\log_X(XV+V^*X)\|
+\leq
+2B(v,2-v)
+\|X^{v/2}VX^{-v/2}\|.
+}$$
+Finally,
+$$B(v,2-v)
+=\Gamma(v)\Gamma(2-v)
+=\frac{\pi(1-v)}{\sin(\pi v)}
+\leq \frac1v,
+\qquad 0<v\leq1.$$
+Verified The differential inequality is valid, dimension-free, and genuinely noncommutative.One useful observation: this argument is stronger than a scalar interpolation estimate. It controls the operator norm of the full Fréchet differential, not merely its matrix elements in an eigenbasis of  $X$ .2. The three-lines interpolationThis part is also correct, with one detail worth making explicit.Set
+$$N=\operatorname{diag}(A,t^2S),
+\qquad
+\Theta=
+\begin{pmatrix}
+0&tR\\
+0&0
+\end{pmatrix},
+\qquad R=A^{-1}B.$$
+Because  $\Theta^2=0$ ,
+$$L_u=I+u\Theta$$
+has inverse  $I-u\Theta$ .Expanding gives
+$$X_u=L_u^*NL_u
+=
+\begin{pmatrix}
+A&utB\\
+utB^*&t^2(S+u^2B^*A^{-1}B)
+\end{pmatrix}.$$
+Thus
+$$X_0=N,\qquad X_1=M_t,$$
+and
+$$X_u'=X_u\Theta+\Theta^*X_u.$$
+So the path is exactly adapted to the logarithmic differential.The boundary normsDefine
+$$U_u=N^{1/2}L_uX_u^{-1/2}.$$
+Then
+$$U_u^*U_u
+=
+X_u^{-1/2}L_u^*NL_uX_u^{-1/2}
+=I.$$
+In finite dimension,  $U_u$  is unitary.Now,
+$$\begin{aligned}
+U_u^*N^{1/2}\Theta N^{-1/2}U_u
+&=
+X_u^{1/2}L_u^{-1}
+\Theta L_uX_u^{-1/2}\\
+&=
+X_u^{1/2}\Theta X_u^{-1/2}.
+\end{aligned}$$
+The last equality follows from  $L_u\Theta=\Theta L_u$ .Therefore,
+$$\boxed{
+\|X_u^{1/2}\Theta X_u^{-1/2}\|
+=
+\|N^{1/2}\Theta N^{-1/2}\|
+=J.
+}$$
+Also,
+$$\|\Theta\|=t\|R\|=\epsilon.$$
+These are precisely the two boundary estimates needed.Applying three-linesFor fixed  $u$ , consider
+$$F_u(z)=X_u^{z/2}\Theta X_u^{-z/2}.$$
+This is analytic in the strip  $0<\Re z<1$ , continuous on its boundary, and bounded there.For  $z=iy$ , imaginary powers are unitary, so
+$$\|F_u(iy)\|=\epsilon.$$
+For  $z=1+iy$ ,
+$$\|F_u(1+iy)\|=J.$$
+The three-lines theorem therefore yields
+$$\boxed{
+\|X_u^{v/2}\Theta X_u^{-v/2}\|
+\leq
+\epsilon^{1-v}J^v.
+}$$
+This is uniform in  $u$ .Integrating the differential inequality along the path gives
+$$\boxed{
+\|\log M_t-\log N\|
+\leq
+\frac{2}{v}\epsilon^{1-v}J^v,
+\qquad 0<v\leq\frac12.
+}$$
+In fact, the differential argument permits  $0<v\leq1$ ; restricting to  $1/2$  is a choice for the subsequent optimization, not an analytic necessity.Recovering the stated logarithmic constantLet
+$$m=\max\left(2,\log_+(J/\epsilon)\right),
+\qquad v=\frac1m.$$
+Then
+$$\begin{aligned}
+\|\log M_t-\log N\|
+&\leq 2m\epsilon
+\left(\frac J\epsilon\right)^{1/m}\\
+&\leq 2e\epsilon m.
+\end{aligned}$$
+The last inequality also holds when  $J/\epsilon<1$ .Thus the claimed constant is correct.Important distinction: This establishes an operator-norm estimate for the logarithmic difference. No spectral lower bound on  $A$ ,  $S$ , or the environmental density is needed.3. Root estimate: a missing intermediate justificationI agree with the proposed estimate, but I would strengthen its written proof.Recall
+$$H_t=
+\begin{pmatrix}
+D_t&X_t\\
+tX_t^*&F_t
+\end{pmatrix},
+\qquad
+H=
+\begin{pmatrix}
+\sqrt A&U\\
+0&\sqrt S
+\end{pmatrix},
+\qquad U=\sqrt A R.$$
+The first useful identity comes from
+$$H_t^*H_t=
+\begin{pmatrix}
+A&B\\
+B^*&C
+\end{pmatrix}.$$
+Its diagonal blocks give
+$$D_t^2+t^2X_tX_t^*=A$$
+and
+$$X_t^*X_t+F_t^2=C.$$
+Since  $D_t\leq\sqrt A$ , we obtain
+$$\begin{aligned}
+\|\sqrt A-D_t\|_2^2
+&\leq \operatorname{Tr}(A-D_t^2)\\
+&=t^2\|X_t\|_2^2.
+\end{aligned}$$
+The inequality follows by expanding the Hilbert–Schmidt square and using positivity of  $\sqrt A-D_t$ .This is the missing ingredient in the displayed Hölder estimate.The off-diagonal identity is
+$$\sqrt A(U-X_t)
+=
+(D_t-\sqrt A)X_t+tX_tF_t.$$
+Multiplication by  $U^*=R^*\sqrt A$ , followed by trace Hölder, yields
+$$\begin{aligned}
+|\operatorname{Tr}U^*(U-X_t)|
+&\leq K\left(
+\|\sqrt A-D_t\|_2\|X_t\|_2
++t\|X_t\|_2\|F_t\|_2
+\right)\\
+&\leq tK\left(
+\|X_t\|_2^2+\|X_t\|_2\|F_t\|_2
+\right)\\
+&\leq 2tK.
+\end{aligned}$$
+Here we used
+$$\|X_t\|_2^2+\|F_t\|_2^2
+=\operatorname{Tr}C=1.$$
+Combining with the positive-root trace inequality,
+$$\|X_t-U\|_2^2+
+\|F_t-\sqrt S\|_2^2
+\leq4tK.$$
+The two remaining block errors satisfy
+$$\|D_t-\sqrt A\|_2^2\leq t^2,
+\qquad
+\|tX_t^*\|_2^2\leq t^2.$$
+Therefore,
+$$\boxed{
+\|H_t-H\|_2^2
+\leq 2t^2+4tK.
+}$$
+This proves the first part of (5).Verified, with a proof-writing correctionThe correction matters because the factor  $t$  in front of the first Hölder contribution is not automatic; it comes from the additional diagonal-block estimate above.4. Positive-matrix parallel-sum argumentThis is the place where I would be most careful about the wording.The general statement is valid:
+$$0\leq Z\leq X,\qquad Z\leq Y$$
+implies
+$$\boxed{
+Z\leq 2(X^{-1}+Y^{-1})^{-1}.
+}$$
+For invertible  $Z$ ,
+$$X^{-1}\leq Z^{-1},
+\qquad
+Y^{-1}\leq Z^{-1}.$$
+Adding,
+$$X^{-1}+Y^{-1}\leq2Z^{-1}.$$
+Inverting reverses order:
+$$(X^{-1}+Y^{-1})^{-1}\geq\frac12 Z.$$
+The singular case follows by regularization.This is the operator parallel-sum inequality.The rare blockYou have
+$$V_x\leq\epsilon^2xI,
+\qquad
+V_x\leq J^2S.$$
+The crucial observation is that
+$$\epsilon^2xI
+\quad\text{and}\quad J^2S$$
+commute.Consequently, their parallel sum satisfies
+$$2\left((\epsilon^2xI)^{-1}
++(J^2S)^{-1}\right)^{-1}
+\leq
+2\min(\epsilon^2xI,J^2S).$$
+Thus
+$$V_x\leq2\min(\epsilon^2xI,J^2S).$$
+This is valid even if  $S$  has an arbitrary spectrum and no lower spectral bound.After  $x=sy$ , the scalar spectral estimate becomes
+$$\begin{aligned}
+\|L_{22}\|
+&\leq
+2\int_0^\infty
+\frac{\min(\epsilon^2y,J^2)}
+{(1+y)^2}\,dy\\
+&=
+2\epsilon^2\log\left(1+\frac{J^2}{\epsilon^2}\right).
+\end{aligned}$$
+The integral identity is exact.The bright blockHere the two upper bounds are
+$$t^2R_rJ_rR_r^*
+\leq \frac{\epsilon^2}{r}G_r^2$$
+and
+$$t^2R_rJ_rR_r^*
+\leq J^2 A(A+rI)^{-2}.$$
+Both right-hand sides are functions of  $A$ .They therefore commute, which again permits the spectral-minimum reduction.On an eigenvalue  $a>0$  of  $A$ , put  $r=ay$ . The resulting integral is
+$$2\int_0^\infty
+\frac{\min(\epsilon^2/y,J^2)}
+{(1+y)^2}\,dy.$$
+The substitution  $y\mapsto1/y$  makes this exactly the rare-block integral.Hence
+$$\boxed{
+\max(\|L_{11}\|,\|L_{22}\|)
+\leq
+2\epsilon^2
+\log\left(1+\frac{J^2}{\epsilon^2}\right).
+}$$
+The important qualificationThe parallel-sum inequality itself does not require commutation.However, the subsequent identity
+$$(X^{-1}+Y^{-1})^{-1}
+\leq\min(X,Y)$$
+is not a general noncommutative operator-order statement.It is valid in the two applications here because the relevant upper bounds commute.This distinction should be retained in any reusable lemma.VerifiedThe argument genuinely accommodates noncommuting active blocks. It does not require  $A,B,S$  to share a spectral basis.5. Entropy comparison and risk transferThe logarithmic estimate gives
+$$\|\log M_t-\log N\|\leq b.$$
+For a normalized source state,
+$$\left|
+\operatorname{Tr}\rho(\log M_t-\log N)
+\right|
+\leq b.$$
+Using the stipulated exact entropy identity,
+$$\Delta_t-\Delta_0
+=
+-\operatorname{Tr}\rho(\log M_t-\log N),$$
+we obtain
+$$\boxed{|\Delta_t-\Delta_0|\leq b.}$$
+This step is correct, conditional on the exact cancellation identity and normalization of  $\rho$ .Ordinary trace residualSuppose the inherited Schur inequality is
+$$\|\rho-Y_0\|_1
+\leq
+\sqrt{c\Delta_0},
+\qquad
+c=6-\frac1{3072}.$$
+Then
+$$\begin{aligned}
+\|\rho-Y_t\|_1
+&\leq
+\|\rho-Y_0\|_1+\|Y_0-Y_t\|_1\\
+&\leq
+\sqrt{c(\Delta_t+b)}+2a,
+\end{aligned}$$
+provided the physical-amplitude comparison gives
+$$\|Y_t-Y_0\|_1\leq2a.$$
+This is the asserted transfer.The numerical coefficient is preserved. In particular, the comparison does not silently replace the Schur coefficient by  $6$ .Moving profilesThe stated conditions are
+$$b=o(\Delta_t),
+\qquad
+t^2+tK=o(\Delta_t).$$
+Since
+$$a^2=2t^2+4tK,$$
+they imply
+$$a=o(\sqrt{\Delta_t}).$$
+Consequently,
+$$\|\rho-Y_t\|_1
+\leq
+\sqrt{c\Delta_t}(1+o(1)).$$
+This is enough to transfer a strict-super-six exclusion, assuming the original contradiction has a fixed strict margin above the inherited Schur threshold.One qualification: if the excess over the threshold itself tends to zero, the relative-error hypotheses alone do not guarantee exclusion. The margin must dominate the error terms.Multiple copiesFor normalized physical amplitudes  $\psi_t,\psi_0$ ,
+$$\|\psi_t-\psi_0\|_2\leq a.$$
+Tensor telescoping gives
+$$\|\psi_t^{\otimes N}-\psi_0^{\otimes N}\|_2
+\leq\sqrt N\,a$$
+when using the sharper fidelity estimate, or the corresponding bound obtained from the one-copy overlap.The induced trace-distance comparison is
+$$\boxed{
+\|\mathcal E_t^{\otimes N}
+-\mathcal E_0^{\otimes N}\|_1
+\leq 2\sqrt N\,a
+}$$
+in the stated unhalved convention.If
+$$N\Delta_t=O(1)$$
+and
+$$a=o(\sqrt{\Delta_t}),$$
+then
+$$\sqrt N\,a=o(1).$$
+Thus the critical-window comparison is justified.This is an important consequence: the argument controls the actual physical experiments, not merely the one-copy entropy functional.6. Second-order diagonal entropy estimateThe proposed improvement is mathematically meaningful.The global estimate is
+$$b=2e\epsilon\max(2,\log_+(J/\epsilon)).$$
+The diagonal estimate is
+$$b_{\mathrm{diag}}
+=
+2\epsilon^2
+\log(1+J^2/\epsilon^2).$$
+For fixed  $J>0$  and  $\epsilon\to0$ ,
+$$b=O(\epsilon\log(J/\epsilon)),$$
+whereas
+$$b_{\mathrm{diag}}
+=
+O(\epsilon^2\log(J/\epsilon)).$$
+The improvement is a full factor of order  $\epsilon$ .For block-diagonal sources, the expectation only samples  $L_{11},L_{22}$ , so the second-order estimate applies directly.For a general source, write
+$$\rho=
+\begin{pmatrix}
+\rho_{11}&\rho_{12}\\
+\rho_{21}&\rho_{22}
+\end{pmatrix}.$$
+The diagonal contribution is controlled by  $b_{\mathrm{diag}}$ . The off-diagonal contribution is bounded using
+$$\left|
+\operatorname{Tr}\rho_{21}L_{12}
++
+\operatorname{Tr}\rho_{12}L_{21}
+\right|
+\leq
+2\|\rho_{12}\|_1\|L_{12}\|.$$
+Since
+$$\|L_{12}\|\leq b,$$
+the improved expectation estimate follows:
+$$\boxed{
+|\text{loss error}|
+\leq
+\min\left\{
+b,\,
+b_{\mathrm{diag}}+2\|\rho_{12}\|_1b
+\right\}.
+}$$
+The second-order improvement is therefore genuinely a statement about the source's block coherence, not a universal replacement of the operator-norm logarithmic estimate.7. Audit of the sharpness examplesThese examples are particularly useful because they show why the two different error scales are necessary.Take
+$$A=C=aI_2,\qquad a=\frac12,$$
+and
+$$B=b_1|0\rangle\langle1|,
+\qquad 0<b_1<\frac12.$$
+Then
+$$S=
+\begin{pmatrix}
+a&0\\
+0&a-b_1^2/a
+\end{pmatrix}>0.$$
+Both  $K$  and  $J$  remain fixed as  $t\to0$ .The nontrivial spectral problem reduces to
+$$\begin{pmatrix}
+a&tb_1\\
+tb_1&t^2a
+\end{pmatrix}.$$
+Its eigenvalues satisfy
+$$\lambda_+\to a,
+\qquad
+\frac{\lambda_-}{t^2}\to a-\frac{b_1^2}{a}.$$
+The rotation angle obeys
+$$\theta_t\sim \frac{b_1}{a}t.$$
+Example A: pure rare sourceThe off-diagonal logarithm is
+$$(\log M_t)_{12}
+=
+tb_1
+\frac{\log\lambda_+-\log\lambda_-}
+{\lambda_+-\lambda_-}.$$
+Since
+$$\log\lambda_+-\log\lambda_-
+=
+2\log(1/t)+O(1),$$
+we obtain
+$$\boxed{
+\frac{(\log M_t)_{12}}
+{t\log(1/t)}
+\longrightarrow
+\frac{2b_1}{a}.
+}$$
+For the rare diagonal entry,
+$$\begin{aligned}
+(\log M_t)_{22}-\log(t^2S_{22})
+={}&
+\log\frac{\lambda_-}{t^2(a-b_1^2/a)}\\
+&+\sin^2\theta_t(\log\lambda_+-\log\lambda_-).
+\end{aligned}$$
+The first term is  $O(t^2)$ . The second satisfies
+$$\boxed{
+\frac{
+(\log M_t)_{22}-\log(t^2S_{22})
+}{
+t^2\log(1/t)
+}
+\longrightarrow
+2\left(\frac{b_1}{a}\right)^2.
+}$$
+Thus the diagonal logarithmic discrepancy is genuinely of order
+$$t^2\log(1/t).$$
+This confirms the sharpness of the second-order diagonal scale.Example B: faithful coherent sourceTake
+$$\rho=
+\frac14 I_4+
+z\left(
+|A,0\rangle\langle C,1|
++
+|C,1\rangle\langle A,0|
+\right),
+\qquad 0<z<\frac14.$$
+This is strictly positive.Its retained marginal is
+$$P=\frac12 I_2.$$
+The off-diagonal contribution to the logarithmic expectation is
+$$2z(\log M_t)_{12}.$$
+Therefore,
+$$\boxed{
+\frac{\Delta_0-\Delta_t}
+{t\log(1/t)}
+\longrightarrow
+\frac{4zb_1}{a},
+}$$
+with the sign corresponding to the stipulated entropy convention.The diagonal contribution is only
+$$O(t^2\log(1/t)),$$
+so it cannot cancel this leading term.This example proves that the global first-order logarithmic scale cannot generally be improved to second order when joint coherence is allowed.Both asymptotic mechanisms verified8. Environmental spectators and arbitrary-rank tailsThe scale-invariance claims also check out.Under a common faithful environmental tensor factor  $\tau>0$ ,
+$$A'=A\otimes\tau,\quad
+B'=B\otimes\tau,\quad
+C'=C\otimes\tau,\quad
+S'=S\otimes\tau.$$
+Then
+$$(A')^{-1}B'
+=
+A^{-1}B\otimes I,$$
+and
+$$(A')^{-1/2}B'(S')^{-1/2}
+=
+A^{-1/2}BS^{-1/2}\otimes I.$$
+Hence
+$$K'=K,\qquad J'=J.$$
+No environmental spectral floor is introduced.The same reasoning applies to common scalar rescaling.For direct sums with weights  $w_i$ , the operator norms of block-diagonal operators are
+$$\left\|\bigoplus_i T_i\right\|
+=
+\sup_i\|T_i\|.$$
+The normalized trace estimates combine with the weights, while the operator-norm logarithmic estimate remains controlled by the uniform bounds on  $K,J$ .Thus arbitrarily small weights do not create a hidden inverse-weight loss.There is one condition worth preserving in the formulation: the blockwise  $K,J$  bounds must be uniform. Merely having finite weighted averages of these quantities is not enough to establish the asserted operator-norm bounds.9. Final assessment and remaining proof obligationsComponentVerdictQualificationWeighted-resolvent differentialValidFull noncommutative proofThree-lines interpolationValidExplicit unitary conjugacy neededLogarithmic estimateValidConstants check exactlyRoot estimateValidWrite out the missing diagonal HS estimateParallel-sum inequalityValidGeneral operator-order statementSpectral-minimum reductionsValidRequire the specific commutationsSecond-order diagonal estimateValidDoes not replace global operator boundEntropy risk transferValid conditionallyRequires inherited exact identitiesMultiple-copy comparisonValid conditionallyRequires normalized amplitude comparisonSharpness examplesValidDistinguish coherent and block-diagonal scopesSpectator invarianceValidUniform blockwise  $K,J$  requiredThree improvements I would make before treating this as a finished theorem1. State the root diagonal estimate as a separate lemma.The inequality
+$$\|\sqrt A-D_t\|_2^2
+\leq t^2\|X_t\|_2^2$$
+is essential. It should not be hidden inside the Hölder estimate.2. State a commuting parallel-sum corollary separately.A useful reusable formulation is:For  $0\leq Z\leq X,Y$ , with  $X,Y>0$  commuting,
+$$Z\leq2\min(X,Y).$$
+Then explicitly identify the two commuting pairs in the bright and rare applications. This avoids accidentally suggesting a false general noncommutative minimum inequality.3. Separate the global and source-dependent risk theorems.The strongest formulation is to retain both estimates:
+$$\boxed{
+|\Delta_t-\Delta_0|
+\leq
+2e\epsilon\max(2,\log_+(J/\epsilon))
+}$$
+and
+$$\boxed{
+|\Delta_t-\Delta_0|
+\leq
+\min\left\{
+b,\,
+2\epsilon^2\log(1+J^2/\epsilon^2)
++2\|\rho_{12}\|_1b
+\right\}.
+}$$
+This makes the role of coherence explicit and prevents the second-order estimate from being misapplied to arbitrary coherent sources.One limitation of this audit: I have audited the mathematical supplement as supplied, rather than independently reconstructing the inherited schur-rank-uniform.txt theorem and its original physical reference-limit identities. Those identities and the accepted Schur gap remain hypotheses of the risk-transfer conclusions.Bottom lineThe main result survives the independent mathematical audit.The strongest contribution is the congruence-adapted interpolation:
+$$\boxed{
+\|\log M_t-\log\operatorname{diag}(A,t^2S)\|
+\leq
+\frac2v\epsilon^{1-v}J^v.
+}$$
+It avoids environmental spectral floors, retains arbitrary finite environmental rank, and accommodates noncommuting active blocks.The parallel-sum argument then supplies a genuinely stronger diagonal estimate, while the coherent two-coordinate example demonstrates why that improvement cannot extend indiscriminately to arbitrary sources.I would classify this as a valid scale-invariant comparison theorem with a few proof-presentation repairs, not a counterexample or a fundamentally incomplete analytic route.

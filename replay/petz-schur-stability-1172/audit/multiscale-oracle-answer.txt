@@ -1,0 +1,279 @@
+VerdictMain finite-scale argument is sound, with qualificationsI find no substantive obstruction in the nilpotent shear reduction, the weighted three-lines interpolation, the logarithmic resolvent estimate, or the polar Sylvester argument. The proposed constants  $a$  and  $b$  are consistent with the estimates in the proof.The normalization and entropy identities also check out for arbitrary coherent retained marginal  $P$ , not merely diagonal  $P$ .There are, however, several points that need to be made explicit before treating the theorem as a fully closed statement:The polar integral estimate must retain the factor  $2^{-1}$  from the two square-function integrals before accounting for the adjoint term.The tensor trace-distance estimate requires the normalized-amplitude argument to be stated precisely.Environmental spectator invariance is an invariance of the shear estimates under appropriate tensor extensions, not an unconditional invariance under arbitrary enlargement of the physical environment.The Schur-gap conclusion has exactly the hypotheses of the underlying Schur theorem; the new polar comparison does not extend those hypotheses.I give the calculations below.1. Block normalization and physical referenceWrite  $Z=\sum_i d_i^2$ . Since  $D$  is scalar on each retained block,
+$$\operatorname{Tr}(DMD)
+=\sum_i d_i^2\operatorname{Tr}M_{ii}
+=Z.$$
+Consequently,
+$$\sigma=\frac{DMD}{Z}$$
+is correctly normalized, and its retained marginal is
+$$Q=\frac{\operatorname{diag}(d_i^2)}{Z}.$$
+The important point is that the assumptions concern  $M_{ii}$ , not  $S_i$ . In fact,
+$$M_{ii}=S_i+\sum_{k<i}L_{ki}^{*}L_{ki}.$$
+Thus one must not silently infer  $\operatorname{Tr}S_i=1$ .For  $W=P\otimes I$ , block multiplication gives
+$$\begin{aligned}
+\operatorname{Tr}(WM)
+&=\sum_{i,j}P_{ij}\operatorname{Tr}M_{ji}\\
+&=\sum_iP_{ii}\\
+&=1.
+\end{aligned}$$
+Here the off-diagonal trace assumptions are essential.Also,
+$$H_D^*H_D
+=D^{-1}\sqrt{DMD}\sqrt{DMD}D^{-1}
+=M.$$
+It follows that
+$$\boxed{
+\|H_D\sqrt W\|_2
+=\|L\sqrt W\|_2=1.
+}$$
+This works for arbitrary  $P$ , including coherent  $P$ .Normalization verdict: correct.2. Exact scale and entropy identitySet
+$$N=\operatorname{diag}(d_i^2S_i).$$
+The physical entropy loss, with the actual reference and retained marginal, is
+$$\Delta_D
+=
+\operatorname{Tr}\rho\log\rho
+-\operatorname{Tr}P\log P
+-\operatorname{Tr}\rho\log\sigma
++\operatorname{Tr}P\log Q.$$
+Substitution of the normalized reference gives
+$$\begin{aligned}
+\Delta_D
+={}&\operatorname{Tr}\rho\log\rho
+-\operatorname{Tr}P\log P\\
+&-\operatorname{Tr}\rho\log(DMD)
++\operatorname{Tr}P\operatorname{diag}(2\log d_i).
+\end{aligned}$$
+On the other hand,
+$$\operatorname{Tr}\rho\log N
+=
+\operatorname{Tr}\rho\operatorname{diag}
+(2\log d_i+\log S_i).$$
+The retained marginal identity implies
+$$\operatorname{Tr}\rho\operatorname{diag}(2\log d_i)
+=
+\operatorname{Tr}P\operatorname{diag}(2\log d_i).$$
+Therefore
+$$\boxed{
+\Delta_D-\Delta_0
+=
+-\operatorname{Tr}\rho
+\left[\log(DMD)-\log N\right].
+}$$
+This identity is exact. In particular, there is no missing normalization term involving  $Z$ .The scale comparison is therefore reduced to an operator-norm estimate on the logarithmic difference.3. Shear construction and nilpotent boundsThe defining relation is
+$$N^{1/2}(I+\Theta)=LD.$$
+Its diagonal blocks agree, while for  $i<j$ ,
+$$\Theta_{ij}
+=\frac{d_j}{d_i}S_i^{-1/2}L_{ij}.$$
+Conjugating by  $N^{1/2}$  gives
+$$\widetilde\Theta_{ij}=L_{ij}S_j^{-1/2}.$$
+In particular, the scale parameters cancel exactly.Because  $\Theta$  is strictly upper triangular,
+$$\Theta^d=0.$$
+For
+$$L_u=I+u\Theta,\qquad
+K_u=L_u^{-1}\Theta,$$
+the finite expansion is
+$$K_u=\sum_{j=1}^{d-1}(-u)^{j-1}\Theta^j.$$
+Hence
+$$\|K_u\|\leq\varepsilon_d.$$
+Likewise,
+$$\|N^{1/2}K_uN^{-1/2}\|
+\leq J_d.$$
+These bounds do not involve an environmental dimension or a minimum eigenvalue.Weighted conjugation identityLet
+$$A_u=N^{1/2}L_u=V_uB_u,
+\qquad B_u=(A_u^*A_u)^{1/2}.$$
+Then
+$$V_u=N^{1/2}L_uB_u^{-1}.$$
+Since  $L_u$  commutes with  $K_u$ ,
+$$\begin{aligned}
+V_u(B_uK_uB_u^{-1})V_u^*
+&=N^{1/2}L_uK_uL_u^{-1}N^{-1/2}\\
+&=N^{1/2}K_uN^{-1/2}.
+\end{aligned}$$
+Thus
+$$\boxed{
+\|B_uK_uB_u^{-1}\|\leq J_d.
+}$$
+This is an important and correct step. It avoids introducing a condition number for  $B_u$ .4. Three-lines interpolation and logarithmic differentialFor fixed  $u$ , consider
+$$F(z)=B_u^zK_uB_u^{-z}.$$
+On the two boundaries of the strip  $0\leq\operatorname{Re}z\leq1$ , imaginary powers of  $B_u$  are unitary.Consequently,
+$$\|F(it)\|\leq\varepsilon_d,
+\qquad
+\|F(1+it)\|\leq J_d.$$
+Three-lines gives
+$$\boxed{
+\|B_u^vK_uB_u^{-v}\|
+\leq
+\varepsilon_d^{1-v}J_d^v.
+}$$
+This is valid in finite dimensions, including when the spectrum of  $B_u$  becomes arbitrarily poorly conditioned.The differential identity is
+$$X_u=A_u^*A_u,$$
+
+$$X_u'=X_uK_u+K_u^*X_u.$$
+Applying the logarithm differential formula gives the asserted estimate
+$$\left\|\frac{d}{du}\log X_u\right\|
+\leq
+2B(v,2-v)
+\varepsilon_d^{1-v}J_d^v.$$
+The numerical inequality
+$$B(v,2-v)\leq\frac1v,
+\qquad 0<v\leq1,$$
+is valid. For example, it follows from
+$$B(v,2-v)=\Gamma(v)\Gamma(2-v)$$
+and the bounds  $\Gamma(v)\leq1/v$  and  $\Gamma(2-v)\leq1$ .Choose
+$$v=\frac1m.$$
+Since
+$$\left(\frac{J_d}{\varepsilon_d}\right)^{1/m}
+\leq e,$$
+integration over  $u\in[0,1]$  gives
+$$\boxed{
+\|\log X_1-\log X_0\|
+\leq 2em\varepsilon_d=b.
+}$$
+Since  $X_0=N$  and  $X_1=DMD$ , the entropy estimate follows.Logarithmic differential verdict: correct.5. Polar differential and the constantsThis is the most delicate part of the proposed proof.Write
+$$A_u=V_uB_u,
+\qquad
+\Omega_u=V_u^*V_u'.$$
+We have
+$$V_u^*A_u'=\Omega_uB_u+B_u'=B_uK_u.$$
+Taking adjoints and subtracting gives
+$$B_u\Omega_u+\Omega_uB_u
+=
+B_uK_u-K_u^*B_u.$$
+The Sylvester solution is indeed
+$$\Omega_u
+=
+\int_0^\infty
+e^{-rB_u}
+(B_uK_u-K_u^*B_u)
+e^{-rB_u}\,dr.$$
+There is no sign error.Square-function estimatePut
+$$T=B_u^vK_uB_u^{-v}.$$
+The first term of the integral becomes
+$$\int_0^\infty
+B_u^{1-v}e^{-rB_u}
+T B_u^ve^{-rB_u}\,dr.$$
+Introduce the two square functions
+$$F_r=r^{(1-2v)/2}B_u^{1-v}e^{-rB_u},$$
+
+$$G_r=r^{(2v-1)/2}B_u^ve^{-rB_u}.$$
+Their exact square integrals are
+$$\int_0^\infty F_r^*F_r\,dr
+=
+\frac{\Gamma(2-2v)}{2^{2-2v}}I,$$
+
+$$\int_0^\infty G_rG_r^*\,dr
+=
+\frac{\Gamma(2v)}{2^{2v}}I.$$
+Thus operator Cauchy–Schwarz gives, for the first integral,
+$$\|I_1\|
+\leq
+\frac12
+\sqrt{\Gamma(2v)\Gamma(2-2v)}
+\|T\|.$$
+The adjoint integral has the same bound. Adding the two yields
+$$\boxed{
+\|\Omega_u\|
+\leq
+\sqrt{\Gamma(2v)\Gamma(2-2v)}
+\varepsilon_d^{1-v}J_d^v.
+}$$
+This is precisely the constant claimed in the theorem.One detail worth correcting in the exposition: the factor  $1/2$  must appear in the estimate for each individual integral. It disappears only after summing the two terms.Now, with  $z=2v$ ,
+$$\Gamma(2v)\Gamma(2-2v)
+=
+\frac{(1-2v)\pi}{\sin(2\pi v)}.$$
+For  $0<v\leq1/2$ ,
+$$\Gamma(2v)\Gamma(2-2v)
+\leq\frac{\pi}{4v}.$$
+Therefore
+$$\begin{aligned}
+\|\Omega_u\|
+&\leq
+\sqrt{\frac{\pi}{4v}}\,
+\varepsilon_d^{1-v}J_d^v\\
+&\leq
+\frac e2\sqrt{\pi m}\,\varepsilon_d\\
+&=a.
+\end{aligned}$$
+Since  $V_0=I$  and  $V_u'=V_u\Omega_u$ ,
+$$\|V_1-I\|
+\leq\int_0^1\|\Omega_u\|\,du
+\leq a.$$
+Finally,
+$$LD=V_1\sqrt{DMD}$$
+implies
+$$H_D=V_1^*L.$$
+Consequently,
+$$\boxed{
+\|(H_D-L)\sqrt W\|_2
+\leq a\|L\sqrt W\|_2
+=a.
+}$$
+Polar differential verdict: correct, with the square-function bookkeeping clarification above.6. Tensor experiments and trace distanceLet
+$$U=H_D\sqrt W,\qquad V=L\sqrt W.$$
+Both have unit Hilbert–Schmidt norm, and
+$$\|U-V\|_2\leq a.$$
+Their overlap satisfies
+$$\operatorname{Re}\operatorname{Tr}(U^*V)
+=
+1-\frac12\|U-V\|_2^2
+\geq1-\frac{a^2}{2}.$$
+By the purification characterization of root fidelity,
+$$F(Y_D,Y_0)\geq\max(0,1-a^2/2).$$
+For  $N_c$  independent copies,
+$$F(Y_D^{\otimes N_c},Y_0^{\otimes N_c})
+=F(Y_D,Y_0)^{N_c}.$$
+Using Fuchs–van de Graaf,
+$$\begin{aligned}
+\|Y_D^{\otimes N_c}-Y_0^{\otimes N_c}\|_1
+&\leq 2\sqrt{1-F^{2N_c}}\\
+&\leq 2\sqrt{N_c}\,a.
+\end{aligned}$$
+The final inequality follows from Bernoulli's inequality when  $a^2/2\leq1$ ; outside that range the estimate is trivial.Thus the claimed unhalved trace error is correct.The comparison in both directions uses the identity CPTP map: the two experiments have the same input space, and the bound controls their output states directly.7. Environmental spectator invarianceThere is a useful exact invariance here.Suppose a common faithful spectator state  $\tau$  is appended, with  $\operatorname{Tr}\tau=1$ , by replacing the blocks with their tensor products with  $\tau$ .Then
+$$S_i\longmapsto S_i\otimes\tau,
+\qquad
+L_{ij}\longmapsto L_{ij}\otimes\sqrt{\tau}.$$
+Consequently,
+$$\Theta_{ij}\longmapsto\Theta_{ij}\otimes I,$$
+and similarly
+$$\widetilde\Theta_{ij}
+\longmapsto
+\widetilde\Theta_{ij}\otimes I.$$
+Therefore
+$$\|\Theta\|,\quad
+\|\widetilde\Theta\|,\quad
+\varepsilon_d,\quad J_d$$
+are unchanged.The trace normalization is also preserved because  $\operatorname{Tr}\tau=1$ .This establishes the claimed dimension-free behavior under faithful normalized spectator extensions.An important qualification: arbitrary enlargement of the environment is not automatically covered. Tensoring with an unnormalized identity changes the trace hypotheses, and a singular spectator can destroy strict positivity of the diagonal blocks. The theorem does not claim invariance under those operations.8. Schur-gap transferFor diagonal  $P$ , suppose the original Schur result gives
+$$\|\rho-Y_0\|_1
+\leq\sqrt{c_0\Delta_0},
+\qquad
+c_0=6-\frac1{3072}.$$
+The entropy estimate gives
+$$\Delta_0\leq\Delta_D+b.$$
+Therefore
+$$\begin{aligned}
+\|\rho-Y_D\|_1
+&\leq
+\|\rho-Y_0\|_1+\|Y_0-Y_D\|_1\\
+&\leq
+\sqrt{c_0(\Delta_D+b)}+2a.
+\end{aligned}$$
+This proves (3).The result is a genuine transfer theorem, but the coefficient  $c_0$  is inherited. The polar argument does not independently establish a Schur gap for arbitrary coherent  $P$ .For the coherent case, the actual coefficient hypotheses of §1162 must still be checked.9. Asymptotic interpretation and exact limitationsFor fixed retained dimension  $d$ , suppose  $J$  remains bounded and  $\varepsilon\to0$ .Then
+$$\varepsilon_d=O(\varepsilon),
+\qquad
+J_d=O(1),$$
+and
+$$m=O(1+|\log\varepsilon|).$$
+Hence
+$$a=O\left(\varepsilon\sqrt{1+|\log\varepsilon|}\right),$$
+
+$$b=O\left(\varepsilon(1+|\log\varepsilon|)\right).$$
+In particular,
+$$a^2=O(\varepsilon^2(1+|\log\varepsilon|)).$$
+Thus
+$$\varepsilon^2(1+|\log\varepsilon|)
+=o(\Delta_D)$$
+implies both
+$$a=o(\sqrt{\Delta_D}),
+\qquad
+b=o(\Delta_D).$$
+The stated asymptotic criterion follows.There are three limits to emphasize.First: finite retained dimension. The polynomial bounds use nilpotence of order at most  $d$ . Although the environmental dimension disappears, the result is not a uniform theorem over arbitrary growing retained dimension unless the actual quantities  $\varepsilon_d,J_d$  are controlled.Second: the shear is scale-relative. The theorem controls the two explicitly defined shears, not arbitrary off-diagonal block norms. In particular, small unweighted  $L_{ij}$  alone does not imply small  $\varepsilon$ .Third: the entropy comparison is additive. The error  $b$  cannot be discarded when the target entropy loss is comparable to or smaller than  $b$ . The asymptotic condition is substantive, not cosmetic.Final audit tableComponentVerdictPhysical normalizationCorrectReturn-amplitude normalizationCorrectExact entropy identityCorrectShear and weighted shearCorrectNilpotent inverse expansionCorrectWeighted conjugationCorrectThree-lines interpolationCorrectLogarithmic differentialCorrectPolar Sylvester equationCorrectPolar square-function constantCorrect, clarify intermediate  $1/2$ Dimension-free norm boundsCorrectTensor trace-distance transferCorrectEnvironmental spectator invarianceCorrect under normalized faithful tensor extensionDiagonal-source Schur transferCorrectCoherent-source extensionConditional on inherited hypothesesGrowing retained dimensionNot automatically uniformOverall conclusion: I do not find a substantive mathematical counterexample to the finite-scale theorem as stated. The central improvement is legitimate: the polar comparison is linear in the shear, up to a square-root logarithm, rather than merely of square-root order in the shear.The most valuable editorial improvement would be to expand the polar square-function calculation by two lines, explicitly showing the factor  $1/2$  for each of the two adjoint integrals. This makes the exact constant
+$$\boxed{a=\frac e2\sqrt{\pi m}\,\varepsilon_d}$$
+independently auditable without leaving a potentially confusing factor-of-two gap.I would classify the result as mathematically supported, subject to the stated inherited Schur-gap hypotheses and the spectator-extension qualification, rather than as an unconditional extension of the Schur theorem.

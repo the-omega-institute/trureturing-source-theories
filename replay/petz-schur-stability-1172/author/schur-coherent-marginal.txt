@@ -1,0 +1,40 @@
+Finite-scale transfer for coherent retained marginals
+
+The two root and logarithm stability theorems for the physical qubit
+Schur chart also hold for arbitrary retained density P, with
+    W=P tensor I,
+    Delta_0=Tr rho log rho - Tr P log P
+                -Tr rho diag(log A,log S).
+This quantity is nonnegative by fixed-profile convergence of the actual
+loss from §1162. It includes singular P, using the zero-eigenvalue
+convention for entropy. The off-diagonal entries of P are arbitrary.
+The root formula Y_t=H_t W H_t* remains exact because it follows by
+retaining the actual matrix Q_t^-1/2 P Q_t^-1/2 without replacing P by
+its diagonal. The normalized amplitude condition uses
+    Tr(W H_t* H_t)=Tr(W H* H)=Tr P=1,
+since both column Grams are [[A,B],[B*,C]] and Tr B=0.
+The exact entropy cancellation uses only Tr rho_bb=p and Tr rho_rr=q,
+since Q_t is diagonal. Hence
+    Delta_t-Delta_0=-Tr rho [log M_t-log diag(A,t^2 S)]
+for every coherent P. All root, log, single-copy and tensor-power
+comparison estimates above remain valid. The limiting coefficient used
+in the score estimate must come from the corresponding coherent sector.
+
+In particular suppose S=s A, 0<s<=1. Under the scale-invariant bridge
+parameters K,J in schur-scale-invariant.txt, the physically recomputed
+finite loss and return have the following estimate. Put d0=-P_rr log s,
+and a,b as in (5). Then
+    ||rho-Y_t||_1 <= sqrt(2(Delta_t+b-d0))
+                  +2 sqrt(1-exp(-d0))+2a.
+The first radical is nonnegative because Delta_0>=d0 by §1162.1.
+When the loss tends to zero and a=o(sqrt Delta_t), b=o(Delta_t),
+the limsup of the finite, physically recomputed score is at most six,
+even for coherent marginals and arbitrary changes of environmental
+rank. For positive lower loss the accepted strict-gap refinement in
+§1162.1 applies before adding the same finite errors. None of these
+estimates impose a lower positive retained eigenvalue or require that
+the actual return share the source marginal. For general S=s tau_r
+without the common conditional, Proposition 1162.2 similarly gives
+    ||rho-Y_t||_1 <= sqrt((6+4 chi)(Delta_t+b))+2a
+with its stated retained-coherence parameter chi. If chi tends to zero
+in the same relative regime, the limsup is at most six.

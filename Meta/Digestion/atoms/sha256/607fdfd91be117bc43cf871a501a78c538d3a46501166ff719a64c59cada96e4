@@ -1,0 +1,4 @@
+## 1173. Scale-invariant logarithms and the source coherence distinction
+
+Set $K=\|A^{-1}B\|$, $J=\|A^{-1/2}BS^{-1/2}\|$, $\varepsilon=tK$. These operator norms are unchanged by common positive scalar rescaling, faithful normalized environmental tensor spectators, or adjoining a faithful uncoupled spectator. Uniform blockwise bounds also survive direct sums with arbitrary common positive weights. They require no common spectral basis. The condition in (1172.3) can deteriorate under such spectators.
+

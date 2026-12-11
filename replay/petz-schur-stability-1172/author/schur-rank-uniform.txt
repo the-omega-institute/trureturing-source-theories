@@ -1,0 +1,178 @@
+Rank-uniform finite-scale Schur transfer for the ordinary Petz pair
+Theory input 013b719c03379627d4afb6152c666f40ed6ed67f, Continuation XXII §§1161–1170.
+
+Let A,C>0 have trace one on an arbitrary finite environment E. Let B have
+trace zero and let S=C-B* A^-1 B>0. Write U=A^-1/2 B and R=A^-1 B.
+For 0<t<=1 take the physical reference sigma_t=M_t/(1+t^2) with
+M_t=[[A,tB],[tB*,t^2 C]]. The retained reference marginal is exactly
+Q_t=diag(1,t^2)/(1+t^2). Let rho have its actual retained P=diag(p,q).
+All source ranks and endpoints p=0 or q=0 are allowed. Throughout,
+||.||_2 denotes Hilbert–Schmidt norm, ||.|| the operator norm, and trace
+distance without a factor 1/2 means ||.||_1.
+
+Put H_t=sqrt(M_t) diag(I,t^-1 I)=[[D_t,X_t],[t X_t*,F_t]],
+H=[[sqrt A,U],[0,sqrt S]], W=P tensor I. Then Y_t=H_t W H_t*
+is the actual ordinary return, and Y_0=H W H* is the Schur return.
+Let Delta_t be the actual entropy loss, Delta_0=D(rho||diag(pA,qS))
+with the second argument permitted to be unnormalized and restricted
+to its support. These are the quantities in accepted §1161.
+
+A. Rank-uniform root transfer under a moving spectral-tail bound
+
+For a>0 let E_a=1_[a,infty)(A). Then
+
+ ||H_t-H||_2^2 <= 2t^2 ||U||_2^2 + 2t ||A^-1/2 E_a U||_2 ||U||_2
+                       + 4 ||(I-E_a)U||_2 ||U||_2.              (1)
+
+In particular on any sequence t->0, with arbitrary changing finite
+E and faithful reference shapes, H_t-H tends to zero in HS if
+||1_[0,M t^2)(A) U||_2 tends to zero for each M>0. The proof uses
+no lower bound on eigenvalues, rank or retained populations. When
+this tail condition holds, choose a=M t^2 in (1), use ||U||_2<=1,
+take the sequence limit for fixed M, and let M go to infinity.
+
+Proof. The squared-root block identity gives D_t^2=A-t^2 X_t X_t*
+and F_t^2=C-X_t*X_t. The 22-block of the inverse of M_t is t^-2 S^-1.
+Compression Jensen for sqrt on M_t^-1, followed by compression Jensen
+for inversion on sqrt M_t, gives F_t>=sqrt S. Explicitly, with
+C_2 compression to block 2, (C_2 sqrt M_t)^-1<=C_2 M_t^-1/2
+<=sqrt(C_2 M_t^-1)=t^-1 S^-1/2. Consequently
+||X_t||_2<=||U||_2 and
+||F_t-sqrt S||_2^2<=||U||_2^2-||X_t||_2^2, by trace expansion and
+F_t>=sqrt S. Likewise D_t<=sqrt A and
+||D_t-sqrt A||_2^2<=t^2 ||X_t||_2^2.
+
+For r>0 write S_r=C-B*(A+rI)^-1 B. Then S<=S_r<=C<=I.
+The block resolvent formula, together with the square-root integral,
+gives the exact identities
+
+ X_t = (1/pi) integral r^(1/2) (A+rI)^-1 B (rI+t^2 S_r)^-1 dr,
+ U-X_t = (1/pi) integral r^(-1/2) (A+rI)^-1 B
+                       t^2 S_r (rI+t^2 S_r)^-1 dr.            (2)
+
+Integrals are over (0,infty). The first identity follows from the
+off-diagonal block of M_t(M_t+rI)^-1. For the second subtract from
+the inverse-root formula for U. For any spectral projection E' of A,
+||(A+rI)^-1 E' B||_2<=||E' R||_2 and
+||t^2 S_r (rI+t^2 S_r)^-1||<=t^2/(r+t^2).
+The integral of r^(-1/2) t^2/(r+t^2) is pi t. Therefore
+||E'(U-X_t)||_2<=t||E' R||_2. Combine this high-row estimate and
+Cauchy–Schwarz on the other rows with
+
+ ||U-X_t||_2^2+||F_t-sqrt S||_2^2
+       <=2 Re Tr U*(U-X_t).
+This proves (1), including the t X_t* block.
+
+B. Rank-uniform finite loss and return under a relative bridge condition
+
+Assume in addition that R*R<=kappa S for a given finite kappa>=0.
+Set
+
+ a_t=t sqrt(2+kappa+(4kappa/pi)^2),
+ b_t=t sqrt(kappa)(2+log(t^-2))
+                +kappa t^2(1+log(1+t^-2)).                   (3)
+
+Then ||H_t-H||_2<=a_t and |Delta_t-Delta_0|<=b_t uniformly in
+environment dimension, all source ranks, all p,q, and all positive
+spectra. The first inequality uses O(t), even when both pivots have
+arbitrarily small eigenvalues. For the second, write N_t=diag(A,t^2 S).
+
+Proof of the logarithmic estimate. Let L=log M_t-log N_t, and let R_r
+=(A+rI)^-1 B. In the inverse formula put J_r=(rI+t^2 S_r)^-1.
+Then L_11=-t^2 integral R_r J_r R_r* dr,
+L_12=t integral R_r J_r dr, and L_22 is the integral of
+(rI+t^2 S)^-1-J_r. Since R_r=A(A+rI)^-1 R,
+||A(A+rI)^-1||<=min(1,1/r).
+The assumption implies R*R<=kappa S_r. Thus
+||R J_r R*||<=kappa max_{0<=s<=1} s/(r+t^2 s)<=kappa/(r+t^2).
+Integrate from zero to one with factor one and from one to infinity
+with factor r^-2. This proves
+  -L_11>=0, ||L_11||<=kappa t^2(log(1+t^-2)+1/2).
+
+For L_22 change variables r=t^2 x. Put V_x=S_(t^2 x)-S
+=U* [t^2 x(A+t^2 x)^-1] U. The assumption and A<=I imply
+0<=V_x<=kappa min(t^2 x,1) S. The matrix inverse inequality
+K^-1-(K+V)^-1 <= K^-1 V K^-1 for K>0,V>=0 follows by congruence
+from 1-(1+u)^-1<=u. Therefore
+
+ 0<=L_22 <= kappa integral min(t^2 x,1) S (xI+S)^-2 dx.
+
+For 0<s<=1 integrate up to t^-2 using
+integral_0^b x/(x+s)^2 dx <= log(1+b/s) and above t^-2 using
+s/(x+s)^2<=s/x^2. This gives kappa t^2[s log(1+t^-2/s)+s].
+Since s log(1+c/s) is increasing in s>0 for c>0, the bound
+||L_22||<=kappa t^2(1+log(1+t^-2)) follows.
+
+For the off-diagonal integral, use
+||R J_r||<=sqrt(kappa) max_{0<=s<=1} sqrt(s)/(r+t^2 s).
+For r<=t^2 the maximum is 1/(2t sqrt r).
+For r>=t^2 it is 1/(r+t^2). Including A(A+rI)^-1 and
+integrating on (0,t^2), (t^2,1), (1,infty) gives
+||L_12||<=t sqrt(kappa)(2+log(t^-2)). The norm of the off-diagonal
+Hermitian matrix is ||L_12||. Using the maximum of the two diagonal
+norms proves ||L||<=b_t.
+
+The exact identity is Delta_t=Delta_0-Tr rho L. It follows by
+normalization cancellation and Tr_E rho=P, which cancels q log t^2.
+This applies on the support of P including its endpoints. It proves
+the loss estimate.
+
+Proof of the improved root estimate. Use (2) with E'=I and
+||R||_2^2<=kappa Tr S<=kappa. The diagonal rare-root integral is
+
+ F_t-sqrt S=(1/pi) integral x^(1/2)
+                       [(xI+S)^-1-(xI+S+V_x)^-1] dx.
+Bounding as above gives 0<=F_t-sqrt S <= (4kappa/pi)t S.
+Indeed integral_0^infty x^(-3/2) min(t^2 x,1) dx=4t.
+It follows that ||F_t-sqrt S||_2<=(4kappa/pi)t, using Tr S<=1
+and monotonicity of the positive HS norm. Together with the D_t and
+t X_t* estimates already shown this proves (3).
+
+C. Consequences for actual scores and the critical experiment
+
+Write C(p,q) for the exact coefficient in §1166 specialized to two
+levels. The finite physical bounded-return and loss estimates imply
+
+ ||rho-Y_t||_1 <= sqrt(C(p,q)(Delta_t+b_t))
+                             +4(Delta_t+b_t)+2a_t.           (4)
+
+A separate uniform all-loss gap, e_0^2<=c_0 Delta_0 with
+c_0=6-1/3072 from §1168, gives
+ ||rho-Y_t||_1 <= sqrt(c_0(Delta_t+b_t)) + 2a_t.
+Thus along variable shapes, ranks and populations, the physical
+score stays strictly below six eventually if a_t=o(sqrt Delta_t)
+and b_t=o(Delta_t). This is a concrete exclusion of one simultaneous
+escape regime. It uses the stated relative bridge bound rather than
+claiming a rank-independent bound for all references.
+
+Both H_t sqrt W and H sqrt W have unit HS norm by their column
+Gram identities. Their difference has HS norm at most a_t.
+The associated purifications give root fidelity at least
+max(0,1-a_t^2/2). For N copies the actual pair rho^tensor N,Y_t^tensor N
+and Schur pair rho^tensor N,Y_0^tensor N are compared by the identity
+channel in either direction with unhalved trace error at most
+2 sqrt N a_t, by multiplicativity and the root fidelity trace bound.
+Consequently every fixed-profile critical-window transfer with
+bounded N Delta_t extends quantitatively to moving profiles wherever
+these error bounds give a_t=o(sqrt Delta_t), b_t=o(Delta_t).
+
+D. An exact obstruction to dropping bridge-tail control from (1)
+
+Take E=C^2, A=diag(t^4,1-t^4), C=I/2, and
+B=(t^2/2)|0><1| for 0<t<1. All traces and positivity assumptions hold,
+and U=(1/2)|0><1| and S=diag(1/2,1/4). Use p=q=1/2 and, for example,
+the faithful source diag(pA,qC). The only mixed two coordinates of
+M_t are bright 0 and rare 1. The exact 2x2 root formula gives their
+X_t entry as (t^2/2)/sqrt(t^4+t^2/2+t^3), tending to zero. The
+unweighted bright trace of Y_t tends to p, whereas the Schur Y_0 has
+bright trace p+q/4. By the binary projection inequality, their
+unhalved trace difference has liminf at least q/2=1/4.
+The example is a genuine physical sequence in environmental dimension
+two. It isolates rare mass paired with bright eigenvalues far below
+t^2. General arbitrary-scale Schur replacement or a conclusion about
+a strict-super-six score cannot be inferred from this example.
+
+Credit. §1161 establishes fixed-profile multiscale convergence.
+§§1166–1170 establish the sharp limiting score and its statistical
+applications. These notes supply finite error bounds in a moving,
+rank-unbounded regime and one exact obstruction to a uniform replacement.

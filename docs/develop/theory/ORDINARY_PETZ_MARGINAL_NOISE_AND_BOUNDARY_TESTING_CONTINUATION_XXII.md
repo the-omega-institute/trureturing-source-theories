@@ -2536,3 +2536,246 @@ Run Python 3 with python-flint and assertions enabled: [portable replay](../../.
 Formal Lean/kernel coverage remains outstanding. The scoped coefficient and all-loss results supplement request #1751, without replacing its unrestricted finite-channel target; the critical-window risk and original-retained-observation deficiency results supplement #1152 without proving its all-encoder memory obstruction for this different family. This append does not assert a uniform finite-$t$ coefficient, repeated-scale extension, arbitrary unequal-active-profile collective formula outside Theorem 1170.1, or unrestricted $C(d)$ solution.
 
 ## 追加锚（本行以下为增补区）
+
+## 1172. Finite Schur stability without an environmental spectral floor
+
+This append uses Theory `013b719c03379627d4afb6152c666f40ed6ed67f` and preserves §§1161–1171. All spaces are finite, logs natural, fidelity is root fidelity, and trace norms have no factor $1/2$. For $A,C>0$ on one environment, assume $\operatorname{Tr}A=\operatorname{Tr}C=1$, $\operatorname{Tr}B=0$, and $S=C-B^\dagger A^{-1}B>0$. Put
+
+$$
+\begin{gathered}
+U=A^{-1/2}B,\quad R=A^{-1}B,\quad
+M_t=\begin{pmatrix}A&tB\\tB^\dagger&t^2C\end{pmatrix},\quad
+\sigma_t=M_t/(1+t^2),\quad Q_t=\operatorname{diag}(1,t^2)/(1+t^2),\quad 0<t\le1,\\
+H_t=\sqrt{M_t}\operatorname{diag}(I,t^{-1}I)
+=\begin{pmatrix}D_t&X_t\\tX_t^\dagger&F_t\end{pmatrix},\quad
+H=\begin{pmatrix}\sqrt A&U\\0&\sqrt S\end{pmatrix}.
+\end{gathered}
+$$
+
+For any joint density $\rho$ with its actual retained marginal $P$, including coherent or singular $P$, let $W=P\otimes I$, $Y_t=H_tWH_t^\dagger$, $Y_0=HWH^\dagger$, and
+
+$$
+\Delta_0=\operatorname{Tr}\rho\log\rho-\operatorname{Tr}P\log P
+-\operatorname{Tr}\rho\operatorname{diag}(\log A,\log S).
+$$
+
+The actual ordinary loss is $\Delta_t=D(\rho\Vert\sigma_t)-D(P\Vert Q_t)$. Exactly $H_t^\dagger H_t=H^\dagger H=(\begin{smallmatrix}A&B\\B^\dagger&C\end{smallmatrix})$, so both return amplitudes have unit Hilbert–Schmidt norm. Reference normalization cancels against the actual $Q_t$ in the Petz formula even for coherent $P$. With $N_t=\operatorname{diag}(A,t^2S)$,
+
+$$
+\Delta_t-\Delta_0=-\operatorname{Tr}\rho\,[\log M_t-\log N_t].
+\tag{1172.1}
+$$
+
+Indeed the singular scalar term is $P_{rr}\log t^2$ on both sides. Zero eigenvalues of $P$ use $0\log0=0$; no logarithm is taken outside the source support. For diagonal $P=\operatorname{diag}(p,q)$, $\Delta_0=D(\rho\Vert\operatorname{diag}(pA,qS))$, where unnormalized relative entropy has no added trace correction. The returned marginal need not equal $P$.
+
+**Lemma 1172.1 (Moving spectral tails and a relative bridge bound).** Write $\|\cdot\|_2$ for the Hilbert–Schmidt norm and $\|\cdot\|$ for the operator norm. For $E_a=\mathbf1_{[a,\infty)}(A)$,
+
+$$
+\|H_t-H\|_2^2\le2t^2\|U\|_2^2
++2t\|A^{-1/2}E_aU\|_2\|U\|_2
++4\|(I-E_a)U\|_2\|U\|_2.
+\tag{1172.2}
+$$
+
+Consequently, on any sequence of changing finite environments and faithful shapes with $t\to0$, the condition $\|\mathbf1_{[0,Mt^2)}(A)U\|_2\to0$ for every fixed $M>0$ implies $\|H_t-H\|_2\to0$. Separately, if $R^\dagger R\le\kappa S$, then
+
+$$
+\begin{gathered}
+\|H_t-H\|_2\le a_\kappa=t\sqrt{2+\kappa+(4\kappa/\pi)^2},\\
+\|\log M_t-\log N_t\|\le b_\kappa
+=t\sqrt\kappa(2+\log t^{-2})+\kappa t^2(1+\log(1+t^{-2})).
+\end{gathered}
+\tag{1172.3}
+$$
+
+Proof. The square identities give $D_t^2=A-t^2X_tX_t^\dagger$ and $F_t^2=C-X_t^\dagger X_t$. Compression Jensen, first for inversion and then for the square root on $M_t^{-1}$, gives $(tF_t)^{-1}\le(M_t^{-1/2})_{22}\le t^{-1}S^{-1/2}$. Hence $F_t\ge\sqrt S$, $D_t\le\sqrt A$, $\|X_t\|_2\le\|U\|_2\le1$, and
+
+$$
+\|D_t-\sqrt A\|_2^2\le t^2\|X_t\|_2^2,\qquad
+\|U-X_t\|_2^2+\|F_t-\sqrt S\|_2^2
+\le2\Re\operatorname{Tr}U^\dagger(U-X_t).
+$$
+
+Put $S_r=C-B^\dagger(A+rI)^{-1}B$, $J_r=(rI+t^2S_r)^{-1}$. Block inversion and the positive-root integral give the exact noncommutative identities
+
+$$
+\begin{aligned}
+X_t&=\pi^{-1}\int_0^\infty r^{1/2}(A+rI)^{-1}B J_r\,dr,\\
+U-X_t&=\pi^{-1}\int_0^\infty r^{-1/2}(A+rI)^{-1}B\,t^2S_rJ_r\,dr.
+\end{aligned}
+\tag{1172.4}
+$$
+
+The second follows by subtracting from the inverse-root formula for $U$ and using $I-rJ_r=t^2S_rJ_r$. Since $S\le S_r\le C\le I$, $\|t^2S_rJ_r\|\le t^2/(r+t^2)$, whose integral against $r^{-1/2}$ is $\pi t$. Thus $\|E'(U-X_t)\|_2\le t\|E'R\|_2$ for every spectral row projection of $A$. Split the last pairing at $E_a$; on low rows use $\|U-X_t\|_2\le2\|U\|_2$. The two remaining blocks cost at most $2t^2\|U\|_2^2$, proving (1172.2). Set $a=Mt^2$, take the sequence limit at fixed $M$, then let $M\to\infty$; the high-row contribution is at most $2/\sqrt M$.
+
+For (1172.3), $\|R\|_2^2\le\kappa\operatorname{Tr}S\le\kappa$. Put $V_x=S_{t^2x}-S\le\kappa\min(t^2x,1)S$. The rare-root difference is
+$\pi^{-1}\int_0^\infty x^{1/2}[(xI+S)^{-1}-(xI+S+V_x)^{-1}]\,dx$, between zero and $(4\kappa/\pi)tS$ by the inverse inequality $K^{-1}-(K+V)^{-1}\le K^{-1}VK^{-1}$ and $\int_0^\infty x^{-3/2}\min(t^2x,1)\,dx=4t$. Its HS norm is at most $(4\kappa/\pi)t$; add the other three squared block bounds.
+
+For $L=\log M_t-\log N_t$ and $R_r=(A+rI)^{-1}B$,
+
+$$
+L_{11}=-t^2\int R_rJ_rR_r^\dagger\,dr\le0,\quad
+L_{12}=t\int R_rJ_r\,dr,\quad
+L_{22}=\int[(rI+t^2S)^{-1}-J_r]\,dr\ge0.
+$$
+
+The 11 norm is at most $\kappa t^2[\log(1+t^{-2})+1/2]$, using $R_r=A(A+rI)^{-1}R$ and $\|RJ_rR^\dagger\|\le\kappa/(r+t^2)$. The 22 norm is at most $\kappa t^2[1+\log(1+t^{-2})]$, by the inverse inequality, $V_x$ above and increasing $s\log(1+t^{-2}/s)$ on $0<s\le1$. For 12 use $\|RJ_r\|\le\sqrt\kappa\max_{0\le s\le1}\sqrt{s}/(r+t^2s)$: its scalar maximum is $1/(2t\sqrt r)$ below $t^2$ and $1/(r+t^2)$ above. Splitting at $t^2,1$ gives $t\sqrt\kappa(2+\log t^{-2})$. The Hermitian off-diagonal block norm is $\|L_{12}\|$, and the diagonal block norm is the maximum of its two norms. This proves $b_\kappa$. $\square$
+
+## 1173. Scale-invariant logarithms and the source coherence distinction
+
+Set $K=\|A^{-1}B\|$, $J=\|A^{-1/2}BS^{-1/2}\|$, $\varepsilon=tK$. These operator norms are unchanged by common positive scalar rescaling, faithful normalized environmental tensor spectators, or adjoining a faithful uncoupled spectator. Uniform blockwise bounds also survive direct sums with arbitrary common positive weights. They require no common spectral basis. The condition in (1172.3) can deteriorate under such spectators.
+
+**Theorem 1173.1 (Congruence log bounds).** If $\varepsilon>0$, put $m=\max(2,\log_+(J/\varepsilon))$ and $b=2e\varepsilon m$. Then
+
+$$
+\|H_t-H\|_2^2\le2t^2+4\varepsilon,\qquad
+\|L\|\le b,\qquad
+\max(\|L_{11}\|,\|L_{22}\|)\le b_{\rm diag}
+=2\varepsilon^2\log(1+J^2/\varepsilon^2).
+\tag{1173.1}
+$$
+
+For arbitrary joint source, $|\Delta_t-\Delta_0|\le\min\{b,b_{\rm diag}+2\|\rho_{12}\|_1b\}$. In particular $b_{\rm diag}$ alone applies when $\rho_{12}=0$, a stronger assumption than diagonal $P$. If $K=0$ both errors vanish exactly.
+
+Proof. From the off-diagonal square identity,
+$\sqrt A(U-X_t)=(D_t-\sqrt A)X_t+tX_tF_t$. Since $U=\sqrt A R$, trace Hölder and the previous diagonal estimate bound $|\operatorname{Tr}U^\dagger(U-X_t)|$ by $tK(\|X_t\|_2^2+\|X_t\|_2\|F_t\|_2)\le2tK$. Add the two other squared block errors to obtain the root bound.
+
+For $X>0$, any $V$ and $0<v<1$, the log differential satisfies
+
+$$
+\|D\log_X(XV+V^\dagger X)\|
+\le2\mathrm B(v,2-v)\|X^{v/2}VX^{-v/2}\|,
+\qquad \mathrm B(v,2-v)\le1/v.
+\tag{1173.2}
+$$
+
+Indeed factor the resolvent integral for one half around $T=X^{v/2}VX^{-v/2}$ with square functions $r^{(v-1)/2}X^{1-v/2}(X+rI)^{-1}$ and $r^{(1-v)/2}X^{v/2}(X+rI)^{-1}$. The integrals of their squares both equal $\mathrm B(v,2-v)I$. Cauchy–Schwarz on two unit test vectors and the adjoint half prove the inequality. Substitution $r=x/(1-x)$ bounds the beta integral by $1/v$.
+
+Now $N=N_t$, $\Theta=(\begin{smallmatrix}0&tR\\0&0\end{smallmatrix})$ and $X_u=(I+u\Theta)^\dagger N(I+u\Theta)$ interpolate $N$ to $M_t$. Here $\Theta^2=0$, $X'_u=X_u\Theta+\Theta^\dagger X_u$, and $N^{1/2}(I+u\Theta)X_u^{-1/2}$ is unitary. Its conjugacy gives $\|X_u^{1/2}\Theta X_u^{-1/2}\|=J$, while $\|\Theta\|=\varepsilon$. Three-lines on $X_u^{z/2}\Theta X_u^{-z/2}$ therefore bounds the interpolated norm by $\varepsilon^{1-v}J^v$. Integrating (1173.2) gives $\|L\|\le(2/v)\varepsilon^{1-v}J^v$; choose $v=1/m$.
+
+For the diagonal refinement, if $0\le Z\le X,Y$ with $X,Y>0$, inverse order and regularization give $Z\le2(X^{-1}+Y^{-1})^{-1}$. When $X,Y$ commute this is at most twice their joint spectral minimum. For the rare correction, $V_x\le\varepsilon^2xI$ and $V_x\le J^2S$. These two upper bounds commute. The inverse inequality bounds $L_{22}$ by a function of $S$ whose value at eigenvalue $s$, after $x=sy$, is at most
+
+$$
+2\int_0^\infty\frac{\min(\varepsilon^2y,J^2)}{(1+y)^2}\,dy
+=2\varepsilon^2\log(1+J^2/\varepsilon^2).
+$$
+
+For the bright correction put $G_r=A(A+rI)^{-1}$. Its positive integrand is bounded above by both $(\varepsilon^2/r)G_r^2$ and $J^2A(A+rI)^{-2}$, which commute. On eigenvalue $a$, substitute $r=ay$, then $y\mapsto1/y$ to obtain the same integral. Thus $-L_{11},L_{22}\ge0$ with the asserted norms. The source off-diagonal expectation costs at most $2\|\rho_{12}\|_1\|L_{12}\|\le2\|\rho_{12}\|_1b$. Apply (1172.1). $\square$
+
+The source distinction is necessary even at fixed faithful shape. Take $A=C=I_2/2$, $B=\beta|0\rangle\langle1|$, $0<\beta<1/2$, and $a=1/2$. In the coupled coordinates the log off-diagonal divided by $t\log(1/t)$ tends to $2\beta/a$. Its rare diagonal discrepancy divided by $t^2\log(1/t)$ tends to $2(\beta/a)^2$: the exact eigenvalues satisfy $\lambda_+\to a$, $\lambda_-/t^2\to a-\beta^2/a$, and the mixing angle is $t\beta/a+O(t^3)$. The determinant makes the remaining rare log term $O(t^2)$. A pure rare source exhibits the second order. The faithful source $I_4/4+z(|b,0\rangle\langle r,1|+\mathrm{adjoint})$, $0<z<1/4$, has exact $P=I_2/2$ and $(\Delta_0-\Delta_t)/(t\log(1/t))\to4z\beta/a$. Hence diagonal retained populations alone do not justify a second-order loss scale.
+
+## 1174. Modular polar control and its Fourier refinement
+
+Use an upper block Cholesky factor $L$ on $\mathbb C^d\otimes E$, with diagonal $\sqrt{S_i}>0$, $M=L^\dagger L$, $\operatorname{Tr}M_{ii}=1$ and $\operatorname{Tr}M_{ij}=0$ for $i\ne j$. For any $D=\operatorname{diag}(d_iI)$, $d_i>0$, the physical reference is $\sigma_D=DMD/\sum_i d_i^2$, with exact marginal $Q_D=\operatorname{diag}(d_i^2)/\sum_i d_i^2$. Define
+
+$$
+\begin{gathered}
+N=\operatorname{diag}(d_i^2S_i),\quad N^{1/2}(I+\Theta)=LD,\quad
+\widetilde\Theta=N^{1/2}\Theta N^{-1/2},\\
+\Theta_{ij}=(d_j/d_i)S_i^{-1/2}L_{ij},\quad
+\widetilde\Theta_{ij}=L_{ij}S_j^{-1/2}\quad(i<j),\\
+\varepsilon=\|\Theta\|,\quad J=\|\widetilde\Theta\|,\quad
+\varepsilon_d=\sum_{j=1}^{d-1}\varepsilon^j,\quad J_d=\sum_{j=1}^{d-1}J^j.
+\end{gathered}
+$$
+
+All lower blocks of the shears vanish. For any actual retained density $P$, set $W=P\otimes I$, $H_D=\sqrt{DMD}D^{-1}$, $Y_D=H_DWH_D^\dagger$, $Y_0=LWL^\dagger$ and $\Delta_0=\operatorname{Tr}\rho\log\rho-\operatorname{Tr}P\log P-\operatorname{Tr}\rho\operatorname{diag}(\log S_i)$. The exact normalization and entropy identity (1172.1) hold with these quantities.
+
+**Theorem 1174.1 (Environment-independent polar and log comparison).** If $\Theta\ne0$, put $m=\max(2,\log_+(J_d/\varepsilon_d))$ and
+
+$$
+\begin{gathered}
+b=2e m\varepsilon_d,\qquad
+a=\min\left\{\frac e2\sqrt{\pi m}\,\varepsilon_d,
+2e\varepsilon_d\left[\frac{\log(1+\pi m)}\pi+\frac1{10}\right]\right\}.
+\end{gathered}
+\tag{1174.1}
+$$
+
+Then $\|(H_D-L)\sqrt W\|_2\le a$ and $\|\log(DMD)-\log N\|\le b$, so $|\Delta_D-\Delta_0|\le b$. If $\Theta=0$ both errors are zero. These bounds are uniform in environmental dimension, source rank and spectra for the displayed shear quantities; growing retained dimension requires control of $\varepsilon_d,J_d$ themselves.
+
+Proof. Put $L_u=I+u\Theta$, $A_u=N^{1/2}L_u=V_u B_u$ with $B_u=(A_u^\dagger A_u)^{1/2}$ and unitary $V_u$. Nilpotence gives
+
+$$
+K_u=L_u^{-1}\Theta=\sum_{j=1}^{d-1}(-u)^{j-1}\Theta^j,\quad
+A'_u=A_uK_u,\quad \|K_u\|\le\varepsilon_d,\quad
+\|B_uK_uB_u^{-1}\|=\|N^{1/2}K_uN^{-1/2}\|\le J_d.
+$$
+
+The equality follows by unitary conjugacy with $V_u$ and the commutation of $K_u,L_u$. Three-lines gives $\|B_u^vK_uB_u^{-v}\|\le\varepsilon_d^{1-v}J_d^v$. Apply (1173.2) to $X_u=B_u^2$, take $v=1/m$ and integrate for the log bound.
+
+For the polar derivative $\Omega_u=V_u^\dagger V'_u$, subtract adjoints to obtain
+
+$$
+B_u\Omega_u+\Omega_uB_u=B_uK_u-K_u^\dagger B_u,\quad
+\Omega_u=\int_0^\infty e^{-rB_u}(B_uK_u-K_u^\dagger B_u)e^{-rB_u}\,dr.
+$$
+
+Around $T=B_u^vK_uB_u^{-v}$, the first half has square functions $r^{(1-2v)/2}B_u^{1-v}e^{-rB_u}$ and $r^{(2v-1)/2}B_u^ve^{-rB_u}$. Their squared integrals are $\Gamma(2-2v)I/2^{2-2v}$ and $\Gamma(2v)I/2^{2v}$. The product of their norm square roots is $\sqrt{\Gamma(2v)\Gamma(2-2v)}/2$; the adjoint half supplies the factor two. For $0<v\le1/2$, the reflection formula and $\sin(\pi z)\ge2\min(z,1-z)$ give $\Gamma(2v)\Gamma(2-2v)\le\pi/(4v)$. With $v=1/m$, $\|\Omega_u\|\le(e/2)\sqrt{\pi m}\varepsilon_d$.
+
+For the sharper bound, in a spectral basis of $B_u$ the first half is the Schur multiplier of $T$ by $g_v(\log\lambda_i-\log\lambda_j)$, where $g_v(x)=e^{(1-v)x}/(1+e^x)$. In the Fourier convention $\widehat g(w)=\int g(x)e^{-iwx}\,dx$, the convergent Euler beta integral gives $\widehat g_v(w)=\pi/\sin(\pi(v+iw))$. Fourier inversion expresses the multiplier as an integral of unitary conjugations of $T$, of norm at most
+
+$$
+C_v\|T\|,\quad C_v=\int_0^\infty
+\frac{dw}{\sqrt{\sin^2(\pi v)+\sinh^2(\pi w)}}
+\le\frac{\log(1+\pi/v)}\pi+\frac1{10}.
+$$
+
+On $[0,1]$ use $\sin(\pi v)\ge2v$, $\sinh(\pi w)\ge\pi w$ and $\operatorname{asinh}(\pi/(2v))\le\log(1+\pi/v)$. Above one use $2e^{-\pi w}/(1-e^{-2\pi})$, whose integral is less than $1/10$. Adding the adjoint half and taking $v=1/m$ proves the second bound in the minimum. Since $V_0=I$, integration bounds $\|V_1-I\|$ by $a$. Finally $LD=V_1\sqrt{DMD}$, so $H_D=V_1^\dagger L$ and $\|L\sqrt W\|_2=1$ proves the amplitude estimate. $\square$
+
+For bounded retained size and bounded $J$, the Fourier amplitude bound is $O(\varepsilon\log(2+|\log\varepsilon|))$ as $\varepsilon\to0$. No matching lower bound for this logarithmic factor is asserted. The log bound remains first order up to a logarithm.
+
+## 1175. Actual scores, coherent sectors, tensor transfer and an obstruction
+
+**Corollary 1175.1 (Finite physical and moving-profile transfer).** Let $a$ bound the difference of the two normalized amplitudes, as above, and let $b$ bound the actual loss difference. For diagonal $P$, in either the qubit or multiscale setting,
+
+$$
+\begin{aligned}
+\|\rho-Y_D\|_1&\le\sqrt{C(P)(\Delta_D+b)}+4(\Delta_D+b)+2a,\\
+\|\rho-Y_D\|_1&\le\sqrt{(6-1/3072)(\Delta_D+b)}+2a.
+\end{aligned}
+\tag{1175.1}
+$$
+
+Here $C(P)$ is precisely §1166.1's allocation coefficient. For positive actual losses, $a=o(\sqrt{\Delta_D})$ and $b=o(\Delta_D)$ imply an eventual strict score below six. In the qubit case with bounded $J$ and $\varepsilon\to0$, the sufficient rate $\varepsilon^2(1+|\log\varepsilon|)=o(\Delta_t)$ is available when the JOINT source is block diagonal: use $b_{\rm diag}$ from (1173.1) and the polar amplitude. For a general coherent joint source use the first-order $b$, or the displayed source-coherence expectation bound, rather than substituting $b_{\rm diag}$.
+
+For arbitrary coherent $P$ in the qubit chart, the stability estimates still hold. If $S=sA$, $0<s\le1$, put $d_0=-P_{rr}\log s$. The inherited common-conditional theorem gives
+
+$$
+\|\rho-Y_t\|_1\le\sqrt{2(\Delta_t+b-d_0)}
++2\sqrt{1-e^{-d_0}}+2a.
+\tag{1175.2}
+$$
+
+Thus the limiting score is at most six under the same relative errors. For general conditionals, §1162.2 instead gives $\sqrt{(6+4\chi)(\Delta_t+b)}+2a$ with its exact retained-coherence parameter $\chi$; a uniform sub-six coherent-sector claim does not follow.
+
+For $n$ copies the actual and Schur binary experiments, with the identical true source, have two-way identity-channel unhalved trace error at most
+
+$$
+2\sqrt{1-\max(0,1-a^2/2)^{2n}}\le\min(2,2\sqrt n\,a).
+\tag{1175.3}
+$$
+
+Proof. The two amplitudes $T_D,T_0$ have unit HS norm, real overlap $1-\|T_D-T_0\|_2^2/2$, and root fidelity at least $\max(0,1-a^2/2)$. Their Gram difference has trace norm at most $2a$. Apply §§1166.1,1168.2 or the stated coherent-sector bound, and $\Delta_0\le\Delta_D+b$, for the one-copy inequalities. Fidelity multiplicativity proves (1175.3). If $n\Delta_D$ stays bounded and the relative errors vanish, then $\sqrt n a\to0$ and $n|\Delta_D-\Delta_0|\to0$. Any limit independently proved for that moving Schur sequence therefore transfers to the actual sequence. These estimates do not establish uniform moving-profile LAN or extend the fixed-profile Gaussian/thermal formulas of §§1169–1170 to closing profile gaps. $\square$
+
+**Proposition 1175.2 (Failure of unrestricted uniform Schur replacement).** On $E=\mathbb C^2$ take $A=\operatorname{diag}(t^4,1-t^4)$, $C=I/2$, $B=(t^2/2)|0\rangle\langle1|$, $p=q=1/2$ and the faithful source $\rho_t=\operatorname{diag}(pA,qC)$. Then $U=|0\rangle\langle1|/2$, $S=\operatorname{diag}(1/2,1/4)$ and
+
+$$
+\|H_t-H\|_2^2\longrightarrow1-1/\sqrt2,\quad
+\|Y_t-Y_0\|_1\longrightarrow1/(2\sqrt2),\quad
+\Delta_t\longrightarrow0,\quad\Delta_0=(\log2)/4.
+$$
+
+Proof. The coupled coordinates of $M_t$ have entries $t^4,t^3/2,t^2/2$, determinant $t^6/4$ and positive-root denominator $g=\sqrt{t^4+t^2/2+t^3}$. Thus the only $X_t$ entry is $(t^2/2)/g\to0$ and $F_{t,11}\to1/\sqrt2$, proving the root limit. On this pair, $Y_0-Y_t\to(q/4)(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix})$, giving the trace norm $q/\sqrt2$. The actual bright mass tends to $p$, whereas the Schur bright mass is $p+q/4$; even their binary projection gives the lower bound $q/2$. The exact two-eigenvalue log formula gives $\Delta_t\to0$, while $qD(C\Vert S)=(q/2)\log2$. For each fixed $M>0$ the low-row tail norm eventually equals $1/2$, and the minimal $\kappa$ in (1172.3) is $t^{-4}$. Faithful spectator padding with core weight $w$ scales the squared root error, return norm and losses by $w$, preserving the obstruction in dimensions three and five. This is not an above-six physical-score claim. $\square$
+
+## 1176. Sources, checks and scope of the stability append
+
+The five [author proofs](../../../replay/petz-schur-stability-1172/provenance.json) are preserved byte for byte. The publication owner independently checked the resolvent identities and norm orders, both diagonal logarithmic orders, nilpotent shear conjugacy, polar square-function constants, Fourier normalization and integrable multiplier bound, coherent-source cancellation, exact physical marginals, fidelity tensorization and obstruction. The two archived broker reviews independently validate the scale-invariant log/diagonal estimate and modular polar core; the first explicitly does not audit the inherited root theorem, and neither is represented as auditing the later Fourier refinement. The earlier audit's broad critical-window wording is qualified in Corollary 1175.1. The Fourier refinement is proved here, rather than left as a conjectural improvement.
+
+Run Python 3 with python-flint and assertions enabled: [complex directed replay](../../../replay/petz-schur-stability-1172/complex_replay.py) and [shear/diagonal replay](../../../replay/petz-schur-stability-1172/stability_replay.py). The former retains the separately derived 256-bit, single-thread complex checks in environmental dimensions 2–5, 36 actual physical source cases, both certified full matrix resolvent integrals, zero populations, a two-copy comparison, closing pivots at fixed $\kappa$, and faithful dimensional changes of the exact obstruction. The latter checks the new scale-invariant, diagonal-source, multiscale and Fourier estimates with actual noncommuting blocks and coherent retained inputs. Their outputs, input hashes, independent audit and distinct review roles are linked in the provenance manifest. Directed finite fixtures supplement the analytic proofs; they do not prove uniform statistical asymptotics.
+
+The fixed-shape actual Schur limit and normalization cancellation already occur in VIII §660, XX Lemma 1117.1 and §1161.2. The sharp limiting coefficients and strict all-loss gap belong to §§1166–1168; the present append supplies finite error bounds under explicit moving spectral/shear control. XI §§896–905 already treat noncommuting tails, measured actual bridges, localized spectra and common finite-copy recovery in their own charts. No blanket inclusion of those hypotheses is asserted. The resonance obstructions of VIII §662 and XIII §943.2 prevent unjustified coefficient-two/four or exponential-affinity substitutions; none is used here. Standard ingredients are positive-matrix functional calculus, three-lines interpolation, polar/Sylvester differentiation and Fourier inversion. These scoped results are repo-derived ordinary mathematics, with no exhaustive external-priority assertion.
+
+Lean/kernel formalization and frozen coverage remain pending. The finite diagonal-sector exclusion and coherent-sector comparisons supplement request #1751 without resolving its unrestricted finite-channel target. The identity-channel copy comparison supplements #1152 without proving its original all-encoder environment-cap obstruction, a new moving-profile LAN theorem, or any unrestricted collective-risk formula. Exact physical source/reference marginals and actual reference roots remain part of every statement.
+
+## 追加锚（本行以下为增补区）

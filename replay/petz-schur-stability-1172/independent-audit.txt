@@ -1,0 +1,101 @@
+Independent publication audit, Theory base 013b719c03379627d4afb6152c666f40ed6ed67f
+
+All five author manuscripts in author/ were read and independently checked.
+They are preserved unchanged; provenance.json binds their bytes and roles.
+This audit supersedes no old theorem and does not claim Lean/kernel coverage.
+
+Original rank-uniform proof: PASS. The two block resolvent integrals retain
+the correct order K_r B S_r J_r and the correct sign. Compression Jensen
+gives F_t>=sqrt(S); positive trace expansion, not operator squaring, pays
+the HS estimates. The tail limit fixes M before the sequence limit and
+then sends M to infinity. Both the relative-kappa log and amplitude
+constants have no environmental rank factor. Exact reference normalization,
+source and reference marginals, entropy cancellation and source supports
+are preserved. A returned marginal equal to P is not required.
+
+Scale-invariant proof: PASS. The differential bound is
+2 B(v,2-v)||X^(v/2) V X^(-v/2)||. Each squared resolvent function
+integrates to the same beta constant. Unit conjugacy along the congruence
+path, followed by three-lines, gives epsilon^(1-v) J^v. For the root
+estimate the missing factor t is supplied by
+||D_t-sqrt(A)||_2<=t||X_t||_2. The parallel-sum order is general;
+joint spectral minima are used only for the two commuting upper bounds.
+Both diagonal log blocks have norm at most
+2 epsilon^2 log(1+J^2/epsilon^2). This is an entropy improvement for
+rho_12=0, not merely for diagonal retained P. The first-order coherent
+and second-order diagonal two-coordinate log examples have the printed
+leading constants. For general joint coherence the first-order global
+bound, or its explicit source-coherence refinement, remains necessary.
+
+Modular polar proof: PASS. The nilpotent inverse is the finite polynomial
+in Theta. B_u K_u B_u^-1 is unitarily conjugate to
+N^(1/2) K_u N^(-1/2); no pivot inverse norm is introduced. The two
+polar square-function integrals have denominators 2^(2-2v) and
+2^(2v); their product's square root supplies a factor 1/2 before
+adding the adjoint half. This gives the stated (e/2)sqrt(pi m)
+epsilon_d bound, together with the first-order log bound. Environmental
+dimension disappears; growing retained size requires control of the
+actual polynomial quantities epsilon_d,J_d. Tensor spectators are
+faithful normalized densities; arbitrary enlargement is not promised.
+
+Coherent-marginal proof: PASS with inherited coefficient hypotheses.
+Tr(W H*H)=Tr P=1 uses all off-diagonal block traces, and the actual
+entropy identity only needs the diagonal populations because Q is diagonal.
+The common conditional S=sA supplies the inherited coherent six bound.
+The general conditional instead supplies 6+4 chi. Neither the diagonal
+allocation coefficient nor the uniform sub-six gap is asserted for all
+coherent P. Singular retained P is allowed on its support.
+
+Fourier refinement: FULLY CHECKED AND INCLUDED. It was supplied after
+the broker reviews, and those reviews are not credited with auditing it.
+For g_v(x)=exp((1-v)x)/(1+exp x), Fourier transform with exp(-iwx)
+is pi/sin(pi(v+iw)). The inverse multiplier norm is its L1 norm
+divided by 2pi, equal to C_v. The factor two in a_F comes from
+the two adjoint halves. The integral over [0,1] is bounded by
+asinh(pi/(2v))/pi, and the remaining exponential tail is below 1/10.
+This proves the stated minimum amplitude bound; no matching lower order
+or statistical universality is asserted.
+
+Moving-profile qualification: the normalized amplitudes imply root
+fidelity >= max(0,1-a^2/2). The copy error is at most 2sqrt(n)a.
+For bounded n Delta and a=o(sqrt(Delta)), b=o(Delta), identity-channel
+two-way experiment error vanishes and n(Delta-Delta_0)->0. Only limits
+independently proved for that moving Schur sequence transfer. The fixed-
+profile LAN, Gaussian and thermal formulas do not become uniform at
+closing profile gaps. Section 1175 states this qualification explicitly.
+
+Obstruction: PASS, strengthened. The exact 2x2 root gives full return
+gap -> q/sqrt(2), not just its valid binary-projection lower bound q/2.
+At p=q=1/2 the actual loss tends to zero while the Schur loss is
+(log 2)/4. Faithful padding in dimensions three and five preserves this
+failure of uniform replacement. The low-row tail stays positive and the
+minimal relative kappa diverges. No above-six actual score follows.
+
+Novelty: fixed-profile Schur limits, normalized return amplitudes and
+the limiting allocation/all-loss coefficients are earlier results. XI
+896--905 already handle measured actual bridges, noncommuting tails and
+tensor recovery under their own hypotheses. VIII 662 and XIII 943.2
+already forbid certain resonance/affinity shortcuts. This append adds
+the displayed explicit finite reference comparisons and their controlled
+moving-profile consequences, not an unrestricted Petz constant, all-
+encoder memory obstruction or new uniform LAN theorem.
+
+Directed evidence: complex_replay.py runs at 256 bits, one thread. Its
+65 records include 36 actual physical cases in dimensions 2,3,5, a
+dimension-4 closing-pivot sequence at fixed kappa, both full matrix
+resolvent integrals, singular populations, a two-copy trace comparison,
+and exact obstruction/padding checks. The integral HS errors are below
+2.781e-35 and 1.601e-37. The original pre-publication script/output are
+also retained unchanged in audit/. The portable version changes only
+input lookup and pinned hash provenance, removing local repository reads.
+
+stability_replay.py runs at 384 bits, one thread. Its 29 records check
+dense complex noncommuting qubit blocks, block-diagonal sources, joint
+coherence with diagonal P, coherent retained P, and a three-retained-level
+construction with shared-row edges and exact complex trace compensation.
+It checks actual loss/root comparisons, nilpotence and unitary conjugacy,
+both polar bounds, the two distinct entropy orders, certified Fourier
+integrability and Fourier transform normalization. HS upper bounds on
+the shear operator norms are declared explicitly. Both scripts exited 0
+with assertions enabled and terminal PASS. Finite certificates supplement
+the general analytic proof, not uniform statistical asymptotics.

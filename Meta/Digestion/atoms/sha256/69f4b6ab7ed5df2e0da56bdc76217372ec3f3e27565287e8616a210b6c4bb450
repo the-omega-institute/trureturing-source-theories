@@ -1,0 +1,31 @@
+**Corollary 1175.1 (Finite physical and moving-profile transfer).** Let $a$ bound the difference of the two normalized amplitudes, as above, and let $b$ bound the actual loss difference. For diagonal $P$, in either the qubit or multiscale setting,
+
+$$
+\begin{aligned}
+\|\rho-Y_D\|_1&\le\sqrt{C(P)(\Delta_D+b)}+4(\Delta_D+b)+2a,\\
+\|\rho-Y_D\|_1&\le\sqrt{(6-1/3072)(\Delta_D+b)}+2a.
+\end{aligned}
+\tag{1175.1}
+$$
+
+Here $C(P)$ is precisely §1166.1's allocation coefficient. For positive actual losses, $a=o(\sqrt{\Delta_D})$ and $b=o(\Delta_D)$ imply an eventual strict score below six. In the qubit case with bounded $J$ and $\varepsilon\to0$, the sufficient rate $\varepsilon^2(1+|\log\varepsilon|)=o(\Delta_t)$ is available when the JOINT source is block diagonal: use $b_{\rm diag}$ from (1173.1) and the polar amplitude. For a general coherent joint source use the first-order $b$, or the displayed source-coherence expectation bound, rather than substituting $b_{\rm diag}$.
+
+For arbitrary coherent $P$ in the qubit chart, the stability estimates still hold. If $S=sA$, $0<s\le1$, put $d_0=-P_{rr}\log s$. The inherited common-conditional theorem gives
+
+$$
+\|\rho-Y_t\|_1\le\sqrt{2(\Delta_t+b-d_0)}
++2\sqrt{1-e^{-d_0}}+2a.
+\tag{1175.2}
+$$
+
+Thus the limiting score is at most six under the same relative errors. For general conditionals, §1162.2 instead gives $\sqrt{(6+4\chi)(\Delta_t+b)}+2a$ with its exact retained-coherence parameter $\chi$; a uniform sub-six coherent-sector claim does not follow.
+
+For $n$ copies the actual and Schur binary experiments, with the identical true source, have two-way identity-channel unhalved trace error at most
+
+$$
+2\sqrt{1-\max(0,1-a^2/2)^{2n}}\le\min(2,2\sqrt n\,a).
+\tag{1175.3}
+$$
+
+Proof. The two amplitudes $T_D,T_0$ have unit HS norm, real overlap $1-\|T_D-T_0\|_2^2/2$, and root fidelity at least $\max(0,1-a^2/2)$. Their Gram difference has trace norm at most $2a$. Apply §§1166.1,1168.2 or the stated coherent-sector bound, and $\Delta_0\le\Delta_D+b$, for the one-copy inequalities. Fidelity multiplicativity proves (1175.3). If $n\Delta_D$ stays bounded and the relative errors vanish, then $\sqrt n a\to0$ and $n|\Delta_D-\Delta_0|\to0$. Any limit independently proved for that moving Schur sequence therefore transfers to the actual sequence. These estimates do not establish uniform moving-profile LAN or extend the fixed-profile Gaussian/thermal formulas of §§1169–1170 to closing profile gaps. $\square$
+

@@ -1,0 +1,39 @@
+**Theorem 1173.1 (Congruence log bounds).** If $\varepsilon>0$, put $m=\max(2,\log_+(J/\varepsilon))$ and $b=2e\varepsilon m$. Then
+
+$$
+\|H_t-H\|_2^2\le2t^2+4\varepsilon,\qquad
+\|L\|\le b,\qquad
+\max(\|L_{11}\|,\|L_{22}\|)\le b_{\rm diag}
+=2\varepsilon^2\log(1+J^2/\varepsilon^2).
+\tag{1173.1}
+$$
+
+For arbitrary joint source, $|\Delta_t-\Delta_0|\le\min\{b,b_{\rm diag}+2\|\rho_{12}\|_1b\}$. In particular $b_{\rm diag}$ alone applies when $\rho_{12}=0$, a stronger assumption than diagonal $P$. If $K=0$ both errors vanish exactly.
+
+Proof. From the off-diagonal square identity,
+$\sqrt A(U-X_t)=(D_t-\sqrt A)X_t+tX_tF_t$. Since $U=\sqrt A R$, trace Hölder and the previous diagonal estimate bound $|\operatorname{Tr}U^\dagger(U-X_t)|$ by $tK(\|X_t\|_2^2+\|X_t\|_2\|F_t\|_2)\le2tK$. Add the two other squared block errors to obtain the root bound.
+
+For $X>0$, any $V$ and $0<v<1$, the log differential satisfies
+
+$$
+\|D\log_X(XV+V^\dagger X)\|
+\le2\mathrm B(v,2-v)\|X^{v/2}VX^{-v/2}\|,
+\qquad \mathrm B(v,2-v)\le1/v.
+\tag{1173.2}
+$$
+
+Indeed factor the resolvent integral for one half around $T=X^{v/2}VX^{-v/2}$ with square functions $r^{(v-1)/2}X^{1-v/2}(X+rI)^{-1}$ and $r^{(1-v)/2}X^{v/2}(X+rI)^{-1}$. The integrals of their squares both equal $\mathrm B(v,2-v)I$. Cauchy–Schwarz on two unit test vectors and the adjoint half prove the inequality. Substitution $r=x/(1-x)$ bounds the beta integral by $1/v$.
+
+Now $N=N_t$, $\Theta=(\begin{smallmatrix}0&tR\\0&0\end{smallmatrix})$ and $X_u=(I+u\Theta)^\dagger N(I+u\Theta)$ interpolate $N$ to $M_t$. Here $\Theta^2=0$, $X'_u=X_u\Theta+\Theta^\dagger X_u$, and $N^{1/2}(I+u\Theta)X_u^{-1/2}$ is unitary. Its conjugacy gives $\|X_u^{1/2}\Theta X_u^{-1/2}\|=J$, while $\|\Theta\|=\varepsilon$. Three-lines on $X_u^{z/2}\Theta X_u^{-z/2}$ therefore bounds the interpolated norm by $\varepsilon^{1-v}J^v$. Integrating (1173.2) gives $\|L\|\le(2/v)\varepsilon^{1-v}J^v$; choose $v=1/m$.
+
+For the diagonal refinement, if $0\le Z\le X,Y$ with $X,Y>0$, inverse order and regularization give $Z\le2(X^{-1}+Y^{-1})^{-1}$. When $X,Y$ commute this is at most twice their joint spectral minimum. For the rare correction, $V_x\le\varepsilon^2xI$ and $V_x\le J^2S$. These two upper bounds commute. The inverse inequality bounds $L_{22}$ by a function of $S$ whose value at eigenvalue $s$, after $x=sy$, is at most
+
+$$
+2\int_0^\infty\frac{\min(\varepsilon^2y,J^2)}{(1+y)^2}\,dy
+=2\varepsilon^2\log(1+J^2/\varepsilon^2).
+$$
+
+For the bright correction put $G_r=A(A+rI)^{-1}$. Its positive integrand is bounded above by both $(\varepsilon^2/r)G_r^2$ and $J^2A(A+rI)^{-2}$, which commute. On eigenvalue $a$, substitute $r=ay$, then $y\mapsto1/y$ to obtain the same integral. Thus $-L_{11},L_{22}\ge0$ with the asserted norms. The source off-diagonal expectation costs at most $2\|\rho_{12}\|_1\|L_{12}\|\le2\|\rho_{12}\|_1b$. Apply (1172.1). $\square$
+
+The source distinction is necessary even at fixed faithful shape. Take $A=C=I_2/2$, $B=\beta|0\rangle\langle1|$, $0<\beta<1/2$, and $a=1/2$. In the coupled coordinates the log off-diagonal divided by $t\log(1/t)$ tends to $2\beta/a$. Its rare diagonal discrepancy divided by $t^2\log(1/t)$ tends to $2(\beta/a)^2$: the exact eigenvalues satisfy $\lambda_+\to a$, $\lambda_-/t^2\to a-\beta^2/a$, and the mixing angle is $t\beta/a+O(t^3)$. The determinant makes the remaining rare log term $O(t^2)$. A pure rare source exhibits the second order. The faithful source $I_4/4+z(|b,0\rangle\langle r,1|+\mathrm{adjoint})$, $0<z<1/4$, has exact $P=I_2/2$ and $(\Delta_0-\Delta_t)/(t\log(1/t))\to4z\beta/a$. Hence diagonal retained populations alone do not justify a second-order loss scale.
+
