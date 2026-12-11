@@ -1,0 +1,16 @@
+**Proposition 212.4 (Strict and equality certificates inside the formerly residual tie).** Put
+
+$$
+t=\sqrt2/2,\quad r=8/25,\quad
+p=2/9-\sqrt2/6,\quad b=\sqrt2/2-2/3,\quad a=19/50.
+\tag{212.11}
+$$
+
+Then $1/3+b<a<t-r$. Add a second Y label $(b_1,b_1+a_1)$. For $(b_1,a_1)=(9/10,0)$ the exact physical value is $7/80-\sqrt2/16>p/2$, attained by $(Y_*^+R)^3Y_1^-R$ of physical length eight. For $b_1=9/200$ and $a_1=107/1125+\sqrt2/6$, the exact value is $p/2=1/9-\sqrt2/12$, attained by $X_-RX_+RX_-R$ after a finite entry. Both are original fifteen-letter games; the equality case has $D=1/1000>0$. In both, $e=t-r-a$ satisfies $0<e<1-t$, $b\ge e$, and $e/(1-t)=3\sqrt2/10-2/5\notin\mathbb Q$. Thus Theorem 208.4 gives dense actual unpruned rows in these very games, alongside their finite useful optimizers.
+
+Proof and finite evidence. Direct exact reconstruction of each X-boundary graph gives six states and Karp mean p. The pure-Y formula gives $p_* =p$ and $p_1<p$ in both cases. The budget is $J=0$. Complete useful closure gives 1,490 vertices and 6,698 arcs in each graph, deleting 752 unhelpful U transitions. Independent exact potentials verify every arc at the stated rate. The eight-edge product at C and six-edge product at $(0,t-r,1)$ respectively satisfy the full row eigenidentity and all nine whole-period endpoint inequalities. Theorem 212.1 and the graph bounds prove the all-length assertions.
+
+The independent checker also completes two counter-level stress fixtures: keep (212.11), set $\varepsilon=1/100$, $b_1=b+\varepsilon$ and $a_1=1/3-(J+1)\varepsilon/3$ for $J=1,2$. Exact pure-Y comparison retains the same base p, and $D=Jc_1$ holds exactly. Complete graphs have layer sizes $(1490,4510)$ and $(1490,4445,10115)$, hence 6,000/16,050 vertices and 27,584/74,965 arcs. These tests exercise counted-letter images followed by fresh complete useful closures at the CLOSED budget contacts; no cutoff on uncounted word length is used.
+
+Across the strict/equality fixtures, 2,386 exact whole-renewal replays test scan-time row dominance after prior deletions, including long words with many X cuts and counted pluses. Closed X/plus guard contacts, scalar gains, all preparation dominations, singular/free first rows, physical alphabets and unmatched-edge minimum preservation are checked from literal matrices. These finite checks supplement the universal closure and renewal proofs; they do not infer the all-length quantifier from sampled lengths. $\square$
+

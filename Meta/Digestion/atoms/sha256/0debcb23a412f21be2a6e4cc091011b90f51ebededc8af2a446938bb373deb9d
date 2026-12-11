@@ -1,0 +1,31 @@
+**Lemma 212.2 (Centered componentwise deletion, including equality).** At a square row $S=s\mathbf1+(0,x,y)$, the exact native map satisfies
+
+$$
+T_U(S)-p\mathbf1=
+\begin{cases}
+s\mathbf1+(0,x,\min(y+b,x-a)),&x\ge a,\\
+s\mathbf1+(x-a,x,x-a),&x<a.
+\end{cases}
+\tag{212.2}
+$$
+
+Retain U precisely when $x>a$ and $y<x-a$. Otherwise its centered output is componentwise at most S, including both contacts $x=a$ and $y=x-a$. Scan a complete renewal from C, testing this guard at the current retained row and skipping every unhelpful U. If the original and retained pair lengths and scalar gains are $(m,G)$ and $(m',G')$, then
+
+$$
+m'=m-k\ge1,\qquad G-mp\le G'-m'p,
+\tag{212.3}
+$$
+
+where k is the number of deleted pairs. Counted letters and the final Y-minus remain.
+
+Proof. Equation (212.2) is the full-row identity of Lemma 210.2 with its scalar normalization retained. A retained U has gain p, keeps x fixed and strictly increases y. Each map $S\mapsto T_e(S)-p\mathbf1$ preserves componentwise order and commutes with common scalar additions. Induct over the original word. Applying a kept letter preserves domination; at a skipped U, (212.2) at the retained row puts its unchanged row above the original successor. The induction uses the current retained row, even after previous deletions changed it. Both final Y-minus maps have normalized output C, so terminal domination is exactly (212.3).
+
+Write $E=G-mp$, $E'=G'-m'p$. If $G/m>p$, then $E'\ge E>0$ and $m'\le m$, hence $G'/m'=p+E'/m'\ge G/m$. More generally, if every retained renewal has mean at most $\lambda\ge p$, then
+
+$$
+G\le mp+m'(\lambda-p)\le m\lambda.
+\tag{212.4}
+$$
+
+This proves the necessary length comparison even when $\lambda=p$ or $E\le0$. If an original renewal meets a closed threshold $h\ge p$, its retained version does too, since $G'\ge G-kp\ge m'h+k(h-p)$. No Bob endpoint has been observed or restarted. $\square$
+

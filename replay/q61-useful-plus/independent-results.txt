@@ -1,0 +1,5 @@
+{"fixture": "strict", "X_states": 6, "states": 1490, "arcs": 6698, "dropped": 752, "value": ["7/80", "-1/16"], "potential_updates": 27, "cut_probes": 50, "deletion_words": 1193, "deletion_steps": 1808}
+{"fixture": "equality", "X_states": 6, "states": 1490, "arcs": 6698, "dropped": 752, "value": ["1/9", "-1/12"], "potential_updates": 41, "cut_probes": 50, "deletion_words": 1193, "deletion_steps": 1763}
+{"counted_budget": 1, "states": 6000, "arcs": 27584, "layers": [1490, 4510]}
+{"counted_budget": 2, "states": 16050, "arcs": 74965, "layers": [1490, 4445, 10115]}
+PASS independent native graphs, exact strict/equality values, multiple cuts, counted closure and physical transfer

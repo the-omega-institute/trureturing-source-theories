@@ -1,0 +1,11 @@
+**Theorem 212.1 (Terminating exact output on the entire §211 family).** Keep exactly §211.1's physical data: one X label with $0<r<t<1$ and irrational t, a nonempty finite set of same-orientation Y labels $(b_i,b_i+a_i)$ with $0<b_i<1$, $0\le a_i<1$, both signs, their charged preparations and $U_I$, return R and loop L. All nine Bob transitions remain, every physical edge has duration one, and the preparation charge is ten. For represented inputs in $K=\mathbb Q(\sqrt2)$ in its positive real embedding, an algorithm terminates with the exact two rational coefficients of $V\in K$, an actual eventually periodic attaining Alice word, and comparison with any supplied field threshold, including equality. Every independently prescribed/free pair of starts, with both terminals free, satisfies $H_n=nV+O(1)$ at every physical horizon. The original/core Alice alphabets have $4s+7$ and $2s+4$ letters.
+
+Use $p,p_X,c_i,D_i,D$ from (211.1). The standard cases of Theorem 211.2 already supply this result except when
+
+$$
+p_X=p=-b/3,\qquad b=b_*>0.
+\tag{212.1}
+$$
+
+Among zero-price Y-plus labels choose the least excess $a=a_*$. They all have angle b. Larger excess decreases the literal native matrices entrywise, so replacing such a plus by the chosen plus U improves the full conditional row at the same duration. Here U denotes its critical-return pair. This replacement concerns optimization; it need not preserve the discarded word's score.
+

@@ -1526,3 +1526,159 @@ The companion [replay.py](../../../replay/q61-y-alphabet/replay.py) is the recov
 These are repo-derived ordinary mathematical results, without an exhaustive external priority claim. Uniform exact field representation for the residual arbitrary tie, a finite deterministic evaluator for every original word, unrestricted primitive-graph Q6.1 and Q6.2, and a universal mixed no-mixing theorem are not proved here. No Lean/kernel verification or frozen acceptance is claimed; native ingestion leaves the formalizable statements outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+## 212. Exact finite-alphabet output by useful-plus deletion
+
+This append uses immutable Theory pin `2d094fc83ee81b573a4d462a0dea28b780aa6316`, including §§208–211. It closes §211.2's remaining simultaneous tie for that physical family. The earlier bytes and their historical statements of scope remain unchanged. The original game and both quantifiers of [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1) belong to Tom Meyerovitch and Aidan Young. Their displayed §4 formula maximizes over Alice's whole walk in H before minimizing over Bob's whole responding walk in G, with free terminals. A fresh abstract and v1 HTML read on 11 December 2026 found only v1, submitted 22 March 2026. The adjacent prose's H/H typo is resolved by that displayed formula.
+
+### 212.1. Exact-output statement and the length comparison
+
+**Theorem 212.1 (Terminating exact output on the entire §211 family).** Keep exactly §211.1's physical data: one X label with $0<r<t<1$ and irrational t, a nonempty finite set of same-orientation Y labels $(b_i,b_i+a_i)$ with $0<b_i<1$, $0\le a_i<1$, both signs, their charged preparations and $U_I$, return R and loop L. All nine Bob transitions remain, every physical edge has duration one, and the preparation charge is ten. For represented inputs in $K=\mathbb Q(\sqrt2)$ in its positive real embedding, an algorithm terminates with the exact two rational coefficients of $V\in K$, an actual eventually periodic attaining Alice word, and comparison with any supplied field threshold, including equality. Every independently prescribed/free pair of starts, with both terminals free, satisfies $H_n=nV+O(1)$ at every physical horizon. The original/core Alice alphabets have $4s+7$ and $2s+4$ letters.
+
+Use $p,p_X,c_i,D_i,D$ from (211.1). The standard cases of Theorem 211.2 already supply this result except when
+
+$$
+p_X=p=-b/3,\qquad b=b_*>0.
+\tag{212.1}
+$$
+
+Among zero-price Y-plus labels choose the least excess $a=a_*$. They all have angle b. Larger excess decreases the literal native matrices entrywise, so replacing such a plus by the chosen plus U improves the full conditional row at the same duration. Here U denotes its critical-return pair. This replacement concerns optimization; it need not preserve the discarded word's score.
+
+**Lemma 212.2 (Centered componentwise deletion, including equality).** At a square row $S=s\mathbf1+(0,x,y)$, the exact native map satisfies
+
+$$
+T_U(S)-p\mathbf1=
+\begin{cases}
+s\mathbf1+(0,x,\min(y+b,x-a)),&x\ge a,\\
+s\mathbf1+(x-a,x,x-a),&x<a.
+\end{cases}
+\tag{212.2}
+$$
+
+Retain U precisely when $x>a$ and $y<x-a$. Otherwise its centered output is componentwise at most S, including both contacts $x=a$ and $y=x-a$. Scan a complete renewal from C, testing this guard at the current retained row and skipping every unhelpful U. If the original and retained pair lengths and scalar gains are $(m,G)$ and $(m',G')$, then
+
+$$
+m'=m-k\ge1,\qquad G-mp\le G'-m'p,
+\tag{212.3}
+$$
+
+where k is the number of deleted pairs. Counted letters and the final Y-minus remain.
+
+Proof. Equation (212.2) is the full-row identity of Lemma 210.2 with its scalar normalization retained. A retained U has gain p, keeps x fixed and strictly increases y. Each map $S\mapsto T_e(S)-p\mathbf1$ preserves componentwise order and commutes with common scalar additions. Induct over the original word. Applying a kept letter preserves domination; at a skipped U, (212.2) at the retained row puts its unchanged row above the original successor. The induction uses the current retained row, even after previous deletions changed it. Both final Y-minus maps have normalized output C, so terminal domination is exactly (212.3).
+
+Write $E=G-mp$, $E'=G'-m'p$. If $G/m>p$, then $E'\ge E>0$ and $m'\le m$, hence $G'/m'=p+E'/m'\ge G/m$. More generally, if every retained renewal has mean at most $\lambda\ge p$, then
+
+$$
+G\le mp+m'(\lambda-p)\le m\lambda.
+\tag{212.4}
+$$
+
+This proves the necessary length comparison even when $\lambda=p$ or $E\le0$. If an original renewal meets a closed threshold $h\ge p$, its retained version does too, since $G'\ge G-kp\ge m'h+k(h-p)$. No Bob endpoint has been observed or restarted. $\square$
+
+### 212.2. Complete finite useful-plus closure
+
+**Lemma 212.3 (Finite useful closure from every finite seed list).** Fix $0<r<t<1$ with irrational t, $0<b<1$, $0\le a<1$, and any finite set of square seeds. Under the two native X pairs and U restricted to $x>a$, $y<x-a$, only finitely many normalized rows are reachable. Exact forward expansion at field inputs terminates. This lemma requires no further relation among a, b, $d=t-r$ and $p_X$.
+
+Proof. Put $q=1-t$, $d=t-r$, $u=\min(x,y-r)$. The literal pair maps are
+
+$$
+\begin{aligned}
+X_+:&\quad x'=\min(x+t,1,y+d),\quad y'=y,\quad g=-t/3,\\
+X_-:&\quad x'=\max(u-q,0),\quad y'=\min(1,y+(q-u)_+),\quad
+g=q/3-(q-u)_+.
+\end{aligned}
+\tag{212.5}
+$$
+
+All retained maps make y nondecreasing. Use §208.1's closed uncut X guards: $x\le y-r$, and $x\le q$ for plus or $x\ge q$ for minus. An uncut step keeps y and translates x by t or $t-1$. Its input lies in $[0,1-r]$. The inverse translates of the open forbidden arc $(1-r,1)$ cover the circle by irrationality; a finite subcover bounds every uncut run by some H. Physical zero and one stay distinct. In particular a physical phase one cannot be an uncut input, so using the circle for this bound loses no endpoint case.
+
+After a strict X cut the active coordinate, expressed using the NEW y, is $0,1,y+d$ or $y+d-1$. A minus with $u<q$ outputs zero; a coupling cut with $u\ge q$ outputs $y+d-1$ with y unchanged. Plus cuts output one or $y+d$. Let
+
+$$
+\mathcal T=\{nt-k:0\le k\le n\le H\},\qquad
+\mathcal C=(\{0,1,d,d-1\}\cup\{x_0:\text{seed }(x_0,y_0)\})+\mathcal T.
+\tag{212.6}
+$$
+
+These are finite sets. Every X row in a run starting at a seed, or starting with a strict cut, has active coordinate c or $y+c$ for some $c\in\mathcal C$.
+
+There is no accumulating new coefficient alphabet at switches. After any nonempty retained U run, $x-y\ge a\ge0$, whence $x>y-r$. The next requested X step is necessarily a STRICT coupling cut. Direct substitution gives its plus image $x'=\min(1,y+d)$ with unchanged y, and its minus image
+
+$$
+x'=\max(y+d-1,0),\qquad y'=\max(y,1-d).
+\tag{212.7}
+$$
+
+Thus it forgets the old active phase, and the SAME set $\mathcal C$ works for every X run.
+
+For this finiteness proof only, group consecutive retained U pairs into maximal nonempty blocks. The executable graph retains every individual pair. In a block x is fixed and
+
+$$
+y_{\rm out}=\min(y_{\rm in}+kb,x-a),\qquad 1\le k\le N=\lceil1/b\rceil.
+\tag{212.8}
+$$
+
+At its input, x is c or $y_{\rm in}+c$. A nonsaturated block adds kb. A saturated block with $x=c$ resets y to the fixed target $c-a$; a saturated block with $x=y_{\rm in}+c$ adds the positive constant $c-a$. For X-minus changes, the winning branch $u=y-r$ resets y to $1-d$. If $u=x=c$, a change is $y\mapsto\min(1,y+q-c)$ with $q-c>0$; if $u=x=y+c$, it resets to $\min(1,q-c)$. Tied winning branches agree on the native output. Capping at one is a fixed reset. Equation (212.7) covers the first X after each U block.
+
+Consequently, at X steps and U-block boundaries, every changing y update is a positive increment from the finite alphabet
+
+$$
+\mathcal I=\{b\}\cup\{q-c>0:c\in\mathcal C\}\cup\{c-a>0:c\in\mathcal C\},
+\tag{212.9}
+$$
+
+or an increase to a fixed target in
+
+$$
+\mathcal R=\bigl(\{1,1-d\}\cup\{\min(1,q-c):c\in\mathcal C\}
+\cup\{c-a:c\in\mathcal C\}\bigr)\cap[0,1].
+\tag{212.10}
+$$
+
+Count kb as k copies of b. With $\delta=\min\mathcal I>0$, monotonicity and $y\le1$ allow at most $\lfloor1/\delta\rfloor$ increment events along a path. Each fixed reset target can strictly increase y at most once, so there are at most $|\mathcal R|$ changing resets. Thus y is a seed/reset target plus a bounded sum from a finite alphabet. In particular a constant saturation with an arbitrarily small increase is charged to its fixed reset target; it is not falsely bounded below by $\delta$. Every U block strictly increases y, so there are at most $B=\lfloor1/\delta\rfloor+|\mathcal R|$ blocks and at most NB useful U pairs. Intermediate block rows add $jb$ for $0\le j\le N$ to finitely many inputs and keep x fixed. The X rows use (212.6), proving finiteness of every row, not just the block boundaries.
+
+At K inputs an H can also be computed by enumerating inverse open arcs until their union covers the circle, checking endpoints and intervening cells by exact field order. Irrationality proves termination. A strict maximum-gap certificate for the rotated endpoints is another sufficient terminating test. The algorithm may instead expand exact successors without computing H: the proven finiteness guarantees termination. No unrepresented-real algorithm is claimed. $\square$
+
+### 212.3. Counted letters, every reset, and equality recognition
+
+Proof of Theorem 212.1. In the simultaneous tie, if $D\le0$ use Theorem 211.2's direct value. Otherwise let P be all positive-price Y-plus labels, $c=\min_{i\in P}c_i$ and $J=\lfloor D/c\rfloor$. If P were empty, all Y labels would have angle b and excess at least $1/3$ by the pure-Y formula; then $D_i=1/3-a_i\le0$, contrary to $D>0$. Thus c is defined and positive. X is uncounted in this tie. Lemma 211.1 bounds any renewal with more than J counted occurrences strictly below p. Equality at the budget floor remains retained.
+
+At level zero take the COMPLETE useful closure of C under Lemma 212.3. From EVERY vertex at level $j<J$, take EVERY positive-price Y-plus successor at level $j+1$ and close their finite seed list completely under the same X and guarded U maps. Keep equal rows at distinct counter levels separate. Keep both X arcs and every useful U arc at each level, all permitted counted arcs, and EVERY original Y-minus from EVERY vertex back to $(0,C)$, with its own native gain. This finite graph has pair-duration one on every arc, physical duration two. All vertices are actually reachable from C; a counted letter can change the row arbitrarily within the square, which is why closure from every finite seed list was proved.
+
+Compute its maximum cycle mean $\mu$ in ordered K and set $\lambda=\max(p,\mu)$. Every retained renewal is a closed graph walk. Every renewal over the count budget has mean at most p. For a renewal within budget, first replace dominated zero-price pluses, then use Lemma 212.2. Its retained renewal is in the graph, with the same counted occurrences and final reset. Equation (212.4) proves its original mean is at most $\lambda$. These cover ALL renewal lengths. Conversely p has a pure attaining tail, and an attaining graph cycle is an actual conditional-row cycle reachable by a finite path from C. The renewal identity (211.3) therefore gives exactly $\lambda$.
+
+This is also a terminating certificate when $\lambda=p$. A finite graph with no positive cycle at weights $g-p$ admits a potential v with $g(u,w)+v_u-v_w\le p$ on EVERY arc: take longest centered paths from an added zero source, deleting nonpositive cycles. A finite cycle-mean algorithm decides this condition and finds an attaining cycle when $\mu>p$. All cycle means are sums in K divided by positive integers, so exact coefficients and all closed comparisons terminate. Neither membership plus approximation nor a search for a strict incumbent is being substituted for equality recognition.
+
+For completeness, the all-length renewal upper bound gives every square pair word of length k a gain at most $k\lambda+O(1)$: complete renewals use their proved bound with no constant per renewal, and the initial/final incomplete parts use the common bias of §210.2. Three constant Bob-vertex paths and the zero diagonal sums of all critical matrices and R give $\lambda\le0$; also $\lambda\ge p_X\ge-t/3>-1/3$.
+
+The physical transfer preserves the original clock and scope. Preparation-return pairs are dominated entrywise by LL at the SAME duration; an unmatched final preparation is dominated by L using the free Alice terminal. Fee ten suffices for every label. To bound arbitrary loop interleavings without charging an error per loop, every entry of the X-minus pair matrix is greater than $-1$, since its critical entries are at least $-r-2(1-t)/3>-1$ and R is nonnegative. Replace l loops by these pairs, improving the full row and changing physical length from n to $n+l$. If necessary add a hypothetical final R; it preserves the terminal minimum. The no-loop upper bound is $(n+l+\epsilon)\lambda/2+O(1)\le n\lambda/2+O(1)$, with $\epsilon\in\{0,1\}$, because $\lambda\le0$. The constant is independent of l.
+
+From Alice B retain the forced initial R. From a singular Bob start, the literal first pair or L gives one of finitely many square seeds. For lower attainment L or RL gives a common finite constant row; one Y-minus reaches C and a finite graph path reaches the attaining cycle. If p wins, use the prior pure period and bounded comparison of finite rows. An unmatched final critical edge has the same minimum after its hypothetical return. Every partial final period has bounded length and cost, permitted by free terminals. These bounded corrections give $H_n=n\lambda/2+O(1)$ for all physical n and all stated starts, uniformly over their finitely many conventions. The entire argument concerns whole responding Bob paths through actual intermediate vertices. It never restarts Bob at a renewal or period boundary. This proves Theorem 212.1. $\square$
+
+### 212.4. Exact tied replays and independent stress cases
+
+**Proposition 212.4 (Strict and equality certificates inside the formerly residual tie).** Put
+
+$$
+t=\sqrt2/2,\quad r=8/25,\quad
+p=2/9-\sqrt2/6,\quad b=\sqrt2/2-2/3,\quad a=19/50.
+\tag{212.11}
+$$
+
+Then $1/3+b<a<t-r$. Add a second Y label $(b_1,b_1+a_1)$. For $(b_1,a_1)=(9/10,0)$ the exact physical value is $7/80-\sqrt2/16>p/2$, attained by $(Y_*^+R)^3Y_1^-R$ of physical length eight. For $b_1=9/200$ and $a_1=107/1125+\sqrt2/6$, the exact value is $p/2=1/9-\sqrt2/12$, attained by $X_-RX_+RX_-R$ after a finite entry. Both are original fifteen-letter games; the equality case has $D=1/1000>0$. In both, $e=t-r-a$ satisfies $0<e<1-t$, $b\ge e$, and $e/(1-t)=3\sqrt2/10-2/5\notin\mathbb Q$. Thus Theorem 208.4 gives dense actual unpruned rows in these very games, alongside their finite useful optimizers.
+
+Proof and finite evidence. Direct exact reconstruction of each X-boundary graph gives six states and Karp mean p. The pure-Y formula gives $p_* =p$ and $p_1<p$ in both cases. The budget is $J=0$. Complete useful closure gives 1,490 vertices and 6,698 arcs in each graph, deleting 752 unhelpful U transitions. Independent exact potentials verify every arc at the stated rate. The eight-edge product at C and six-edge product at $(0,t-r,1)$ respectively satisfy the full row eigenidentity and all nine whole-period endpoint inequalities. Theorem 212.1 and the graph bounds prove the all-length assertions.
+
+The independent checker also completes two counter-level stress fixtures: keep (212.11), set $\varepsilon=1/100$, $b_1=b+\varepsilon$ and $a_1=1/3-(J+1)\varepsilon/3$ for $J=1,2$. Exact pure-Y comparison retains the same base p, and $D=Jc_1$ holds exactly. Complete graphs have layer sizes $(1490,4510)$ and $(1490,4445,10115)$, hence 6,000/16,050 vertices and 27,584/74,965 arcs. These tests exercise counted-letter images followed by fresh complete useful closures at the CLOSED budget contacts; no cutoff on uncounted word length is used.
+
+Across the strict/equality fixtures, 2,386 exact whole-renewal replays test scan-time row dominance after prior deletions, including long words with many X cuts and counted pluses. Closed X/plus guard contacts, scalar gains, all preparation dominations, singular/free first rows, physical alphabets and unmatched-edge minimum preservation are checked from literal matrices. These finite checks supplement the universal closure and renewal proofs; they do not infer the all-length quantifier from sampled lengths. $\square$
+
+### 212.5. Attribution, preservation and remaining questions
+
+The supplied [author proof](../../../replay/q61-useful-plus/author/proof.txt) owns the centered deletion and finite useful-plus closure, together with the general optimizer proof and the strict/equality fixtures. It is preserved verbatim with SHA-256 `8abd9d504d8bf1ae12e9f37ce3a74a6e290604e350d38b6e160f182fbdd906c6`. Its [standalone replay](../../../replay/q61-useful-plus/author/replay.py), exact results and static certificates are preserved under `author/`. Sections 208–211 and their authors retain the literal physical maps, single-X closure, monotone bias, renewal bound, pure rates, standard finite cases, dense-row obstructions and physical transfer. Meyerovitch and Young retain authorship of the original game and questions. The arXiv material retains its source license; these repository contributions use the repository's Apache-2.0 license.
+
+This publication contributes a separate mathematical audit after reading those inputs, the explicit nonpositive-excess/equality comparison (212.4), integration with every counter level and original reset, and an [independently implemented checker](../../../replay/q61-useful-plus/independent_check.py). It imports no author or preceding repository checker and computes the native strict/equality potentials independently. The [provenance manifest](../../../replay/q61-useful-plus/provenance.json) pins the supplied and independent artifacts and captured results. Run `python3 -B independent_check.py`, `python3 -B author/replay.py --fixture strict` and `python3 -B author/replay.py --fixture equality` from that bundle, with assertions enabled. Author replays regenerate their own result/certificate files. No model-diverse or separate-human review is claimed.
+
+The new conclusion supplies BOTH exact finite-time output and K membership on the precise §211 physical family, including its remaining arbitrary simultaneous tie. It does not supply an algorithm or membership theorem for arbitrary primitive graph pairs in the paper's Q6.1. Q6.2 and a finite deterministic evaluator of every original word score remain outside the claim. In particular the dense unpruned rows and every-word residual obstructions of §§208 and 211.4 are compatible with this optimizer: deletion changes lengths and individual words. Native ingestion leaves these ordinary proof candidates outstanding; no Lean/kernel proof or frozen acceptance is asserted.
+
+## 追加锚（本行以下为增补区）
