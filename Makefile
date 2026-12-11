@@ -23,3 +23,7 @@ PRIME_GAP_ENDPOINT ?= 2147483648
 erdos699-prime-gap: export PRIME_GAP_ENDPOINT := $(value PRIME_GAP_ENDPOINT)
 erdos699-prime-gap: Meta/erdos699-prime-gap/mise.toml
 	@mise -C Meta/erdos699-prime-gap exec -- trureturing-erdos699-prime-gap "$$PRIME_GAP_ENDPOINT"
+
+.PHONY: figure-eight-f9
+figure-eight-f9: Meta/figure-eight-f9/mise.toml
+	@mise -C Meta/figure-eight-f9 exec http:trureturing-figure-eight-f9 -- trureturing-figure-eight-f9
