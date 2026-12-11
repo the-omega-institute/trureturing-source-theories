@@ -1,0 +1,393 @@
+INDEPENDENT REVIEW: CONTINUOUS KIRCHHOFF RING AND FINITE-AGE LOWER BOUND
+11 December 2026. Ordinary mathematical audit, not a formal/kernel check.
+
+VERDICT: APPROVE within the explicit scopes below. No material mathematical
+defect found. Two nonblocking qualifications concern a descriptive field
+added to checks.json and the interpretation of the stability conclusion.
+
+1. Authority, independence, and source comparison
+
+Reviewed the complete heat-continuous-ring/proof.txt, check.py, checks.json,
+normalization-note.txt and heat-continuous-stability/instability.txt in the
+parent research directory. Input byte lengths, SHA-256 digests and exact
+Git-blob SHA-1 identities are recorded in this audit's checks.json. The
+author's proof and script match the hashes in the submitted checks.json.
+No reviewed input was changed.
+
+The source-research authority is the immutable Theory commit
+9976642fad2531bc046baba01687525593c16a75. I read its original Git objects,
+not a floating replacement. The two relevant manuscript identities are:
+
+ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_II.md
+  blob bebcb61f7d1ac35095fa9814609039feed19c8d0
+  SHA256 3f1120785e344984f37a68266b2a2e8e4db1b5a47dcfdc0be50530bb064689f9
+PASSIVE_METRIC_GRAPH_DIFFUSION_CONTINUATION_I.md
+  blob ebc0a98c760c49dd48f62a8860404b080f1838c5
+  SHA256 1283c66111465239ef4865c6bbf488170511b45d0812eef4c0210002641f7c5f
+
+The first pinned manuscript ends at section 77: section 78 is not silently
+attributed to this earlier pin. For the accepted section-78 predecessor I
+read heat-inverse/proof.txt, particularly section 5, and its accepted
+heat-inverse-audit/review-result.json and audit.txt. The predecessor proof
+SHA256 is d7625d363ea9563dae8a4e18ca510bf81f14d0c18a86a290c85f8eaa545ee83c;
+the acceptance SHA256 is
+7cce32ec03b2d305d917317134dda1b4fca630b3ba8b41c23efde940ade52743.
+These local accepted files have exact blob identities in checks.json. No
+newer repository manuscript is relied upon. The predecessor establishes
+the scalar four-preparation DN interface; its acceptance expressly does
+not establish the new continuous length/potential theorem. I independently
+rederived the interface and the new analytic steps below.
+
+I read the saved ORIGINAL arXiv:2508.10121v1 HTML, including section 1,
+Definition 1.1, Theorem 1, section 2 and Proposition 3. Its SHA256 is
+796d1615c2a1bfc7515e53a8c979d176f32c7cc172b32a3007551158fb02b802.
+original-source-excerpts.txt was extracted directly from that original,
+not copied from the author's paraphrase. Avdonin--Edward assume the
+four-edge ring, two Dirichlet leaves, unit Kirchhoff conditions, four
+unknown positive lengths, and bounded continuous real edge potentials.
+Their data include ALL eigenvalues and the two normalized-eigenfunction
+derivatives, one at a boundary leaf and one along a selected cycle edge
+at an internal junction. Their vertex derivative points into the edge;
+the present outward-domain DN derivative has the opposite sign. Their
+Theorem 1 is already a solved, different-data inverse theorem and needs
+no arc/pendant noncollision condition. Proposition 3 uses an interval
+boundary response, not four local heat correlations supplied for free.
+
+The candidate does not import their spectral derivative data. It instead
+assumes one calibrated known physical arc and explicitly specified local
+heat correlations, and proves conditional recovery of its three unknown
+intervals. Its physical collision counterexample therefore does not
+contradict the source. The source's general-graph extension is described
+as future work; this audit does not certify its current literature-wide
+status. The author's bounded saved searches and saved abstract history
+do not establish exhaustive novelty or exclude a newer publisher text.
+No new network request was made in this review.
+
+Pinned passive-graph sections 84--86 and 89--91 already study unknown
+lengths, rational loads, collisions and distributed-cable obstructions.
+Their lumped capacities/loads, cable coefficients and observation schemes
+are different. Nothing in this audit declares unknown length, scalar Weyl
+uniqueness, gluing, or collision phenomena novel in general. The new scoped
+transfer here is to actual arbitrary bounded continuous potentials on
+the three specified unit-coefficient intervals.
+
+2. Actual physical model and equation (1)
+
+The form in proof section 1 has exactly the correct domain: edge H1,
+continuity at the two junctions, and zero trace at both leaves. Its
+operator is -u''+q u with the sum of derivatives INTO the incident edges
+zero. On the finite compact graph it is self-adjoint, lower bounded and
+has compact resolvent. No lumped admittance, Robin replacement, vertex
+mass, boundary control, or extra measurement is inserted.
+
+Only L0,q0 and the packet calibration on the measured arc are known.
+L,l0,l1 are arbitrary positive unknown lengths and the other three
+potentials are arbitrary bounded continuous real functions subject to the
+specified spectral condition. Each candidate has a finite potential bound;
+no uniform bound, common lower length, coefficient truncation or finite
+candidate list is used in uniqueness. Potentials are identified a.e.,
+hence pointwise on open edges by continuity. Isolated vertex values are
+correctly excluded unless fixed by a continuous endpoint extension.
+
+The normalized polynomial packet has integral of its square equal to one.
+Disjoint supports give unit norms for both coherent sums. These exact
+preparations and y_b(t)=<psi_b,e^{-tH}psi_b> are retained throughout.
+For signed potentials these are positive heat correlations that may
+exceed one; they are NOT universally Bernoulli probabilities. The proof
+states this explicitly and does not normalize or shift H to conceal it.
+For the nonnegative subclass used by the sampling result, 0<=e^{-tH}<=I,
+so the same formula really is a binary-effect probability. The statistical
+result is not asserted for the entire signed-potential class.
+
+For a lower-bounded H every scalar correlation is holomorphic on Re t>0.
+Equality on a nonempty open real age interval extends to all positive
+ages. For a comparison choose kappa above both finite lower-bound
+thresholds, then its Laplace transform is the actual compressed resolvent.
+This is exact analytic uniqueness, without finite-noise continuation or
+an algorithmic uniform threshold claim.
+
+Polarization has the correct minus sign for the +i preparation under an
+antilinear-first inner product. At negative real energy the scalar real
+operator has real symmetric compressed resolvent, making the fourth curve
+redundant. Sufficiency of the stated four experiments is valid; their
+minimality is neither needed nor claimed.
+
+The inhomogeneous Dirichlet term on the known arc has outward derivative
+-B* j, where B h=b0 h0+b1 h1. This follows directly by integration by
+parts. Consequently the original Kirchhoff equation gives
+(E0+Lambda)h=B* j and
+R_compressed=R_D+B(E0+Lambda)^(-1)B*.
+There is a plus sign in this resolvent correction. Both E0+Lambda and its
+inverse are positive definite on a sufficiently negative ray.
+
+For arbitrary known bounded q0, b0,b1 are strictly positive on the
+interior once kappa^2>||q0||. Their Wronskian is 1/s0(L0,-kappa^2)>0.
+Thus b1/b0 is strictly increasing. Integration against the two ordered
+nonnegative separated packets proves det W>0 by the exact double-integral
+formula (11); symmetry of q0 is not assumed. Hence (12) really recovers
+the full ordered two-endpoint DN, not a trace or a fictitious boundary
+observation. Meromorphic continuation is justified by equality on that
+negative ray. Inversion is not demanded at its exceptional poles.
+
+3. Signed residues, one designated clean lead, and normalization
+
+Solving endpoint interpolation for -u''+Vu=zu with transfer entries
+(c,s;c',D) and determinant one gives exactly
+A=[[c/s,-1/s],[-1/s,D/s]]. A rooted Dirichlet pendant contributes c/s
+only at its junction. Thus Lambda=A_arc+diag(m0,m1) for the TRUE physical
+complement. In particular Lambda01=-1/s_arc, with numerator exactly -1.
+Every arc DD zero is simple and is an uncancelled offdiagonal pole.
+The observed offdiagonal determines the entire s_arc and its spectrum;
+its logarithmic negative-energy growth also determines the unknown arc
+length. No known-arc DD noncollision assumption enters this argument.
+
+The differentiated ODE and Wronskian give alpha_n=D_n dot(s)(L,lambda_n)
+and c(L,lambda_n)D_n=1. Therefore
+Res A=(1/alpha_n)[[1,-D_n],[-D_n,D_n^2]].
+Diagonal residues are positive and the offdiagonal is SIGNED, nonzero,
+and equal to -D_n/alpha_n. This remains correct for zero or negative
+eigenvalues. Green's identity gives Im(h*Ah)=-Im z ||u_h||^2; A and m
+are anti-Herglotz, so their negatives have the positive spectral measure.
+There is no lost norming sign or arbitrary offdiagonal scale.
+
+At an arc pole, if lead 0 is the designated clean lead, the observable
+Res Lambda00 is EXACTLY 1/alpha_n. Together with the signed cross residue
+this gives D_n=-Res Lambda01/Res Lambda00 and also the other arc residue
+(Res Lambda01)^2/Res Lambda00. This is sufficient even if lead 1 collides
+at any or all arc poles. Both compared candidates must obey the same
+designated condition. The proof does not assert injectivity on the union
+of candidates with an unspecified different clean endpoint.
+
+Under the stronger two-clean-lead condition, the residue determinant is
+a*r+b*ell+ell*r for a,b>0 and nonnegative lead residues ell,r. It vanishes
+exactly when both lead residues vanish. Thus among the stated four-edge
+models that condition is forced for every competitor sharing the DN.
+No analogous identification test for an unspecified single clean lead is
+claimed. These are all-pole exact statements, not robust numerical tests.
+
+For fixed positive length and bounded V, variational comparison with
+constant potentials +/-||V|| yields m(-kappa^2)=kappa+O(1/kappa), and
+the same holds at the other endpoint. This is an absolute normalization,
+not just a leading ratio. It removes both possible affine Herglotz terms.
+
+The proof's stronger direct identity also checks out: with normalized DD
+eigenfunctions f_n=s(.,lambda_n)/sqrt(alpha_n),
+integral f_n u_z=1/[sqrt(alpha_n)(lambda_n-z)].
+Lagrange and Parseval give (19), with exactly its stated sign. Absolute
+convergence follows by Cauchy--Schwarz for the two coefficient sequences.
+Two interval m functions with identical poles and residues differ only
+by a constant in this identity, and fixed negative-axis asymptotics force
+it to vanish. Formula (18) forms a convergent difference BEFORE taking
+the kappa limit; splitting its individually divergent summands would be
+invalid but is expressly not done here. There is no unremoved entire
+factor, affine term, or unobserved residue allocation in the clean case.
+
+4. Classical scalar Weyl uniqueness, including unknown length
+
+Pole growth lambda_n=(n*pi/d)^2+O(1), by bounded-potential min--max,
+recovers d, including when finitely many low eigenvalues are nonpositive.
+Residues give all rooted norming constants alpha_n. The transformation
+operator argument supplied for these data is valid, not a graph inverse
+theorem invoked with missing hypotheses.
+
+In particular equation (20) is the correct Goursat integral equation.
+Its rectangular integration stays in xi+eta<=d. Picard factorial bounds
+give a continuous kernel for bounded V. Its antisymmetry implies K(x,0)=0;
+K(x,x)=one-half integral_0^x V, and K_xx-K_tt=V(x)K. These are the right
+boundary conditions and sign for the sine-solution transmutation.
+Uniformly bounded smooth L1 approximation justifies the bounded-potential
+case: the double integral of the potential difference is bounded by
+d times its L1 norm. The Volterra inverse has a continuous kernel.
+
+For two potentials with common lambda_n,alpha_n, the composed Volterra
+map takes a complete orthonormal DD eigenbasis to the other one. It is
+unitary and is I plus a quasinilpotent continuous Volterra operator. Its
+spectrum is {1}; the unitary spectral theorem then forces it to equal I.
+The initial-value solutions agree. At a sufficiently negative energy
+s_V(x,z)>0 for x>0, so the two ODEs give equality of the potentials a.e.
+This proves the classical rooted, oriented scalar uniqueness actually
+needed, with length previously recovered. It uses no finite-dimensional
+coefficient assumption. My independent exact check also verifies the
+nonconstant V(x)=g*x transformation through order x^12, symbolically in
+g and z; that finite check corroborates, rather than replaces, this proof.
+
+Recovering the actual arc allows subtraction of its actual interval DN
+from Lambda, leaving exactly the two rooted pendant Weyl functions.
+Applying the same scalar uniqueness recovers both unknown pendant lengths
+and potentials. A difference of arbitrary anti-Herglotz functions is not
+assumed anti-Herglotz: the physical decomposition supplies that fact here.
+
+5. Exact collision alias and calibrated orientation
+
+Coordinate reversal gives F_ref=J F^(-1) J=(D,s;c',c). Hence the two
+arc diagonals swap and the offdiagonal is unchanged. Put a=c/s,b=D/s.
+The actual models
+  X: arc V,  lead 0 V^r, lead 1 V;
+  Y: arc V^r, lead 0 V, lead 1 V^r
+with all three lengths d have identical Lambda=[[a+b,-1/s],[-1/s,a+b]]
+at all nonpoles, hence meromorphically. All three DD spectra coincide.
+This is an exact physical construction, not just a positive residue
+allocation asserted to be realizable by an unknown inverse theorem.
+
+Gluing to the identical known arc proves equality of its ENTIRE compressed
+resolvent. Uniqueness of Laplace transforms of the bounded-below spectral
+measures then proves equality of the compressed heat semigroups, including
+all four actual preparations and all ages. Hidden modes need not be
+observed or reconstructed for this implication.
+
+The explicit d=L0=1, V=x, V^r=1-x, q0=2+x example is distinct physically
+under the calibrated orientation. An isometry fixing the calibrated
+known arc fixes its two junctions, and therefore fixes the coordinate on
+the unknown connecting interval. It cannot turn x into 1-x. Swapping
+junctions would reverse q0 and the calibration. Even without calibration,
+q0's nonsymmetry prevents that potential-preserving swap; its range [2,3]
+also prevents exchanging it with the other arc of range [0,1]. A pendant
+cannot replace an arc because its terminal vertex degrees differ.
+Every potential is nonnegative, so the alias also consists of genuine
+binary heat effects. It is not a phase/gauge ambiguity or a modified
+coupling. Symmetric V would fail to give a distinct pair, as acknowledged.
+
+6. Weighted form, Duhamel, and adaptive minimax bound
+
+The instability pair uses the SAME topology, the SAME calibrated measured
+arc, and the SAME designated clean pendant at both hypotheses. Arc length
+one with q=0 and clean pendant length sqrt(2) with q=0 have disjoint DD
+spectra. Moving a smooth height-one bump out to (d,d+1) on the other
+pendant, of common length L>d+1, leaves that condition unchanged. All
+potentials are nonnegative and bounded by one. This is a subset of the
+proved uniqueness class, not the collision-alias family. It is legitimate
+to fix several unknown parameters when proving a minimax lower bound for
+the larger class. The procedure could even be told their common geometry
+and the two candidate potentials: the binary testing bound still applies.
+
+Here is the explicit weighted argument. Set psi=min(dist(.,S),d). It is
+continuous on the graph and edgewise 1-Lipschitz, equals zero on S and
+equals d on B. Multiplication by exp(+/-gamma psi) preserves the FORM
+domain, including vertex continuity and Dirichlet leaves. It need not
+preserve the strong operator's Kirchhoff derivative domain. The real part
+of the conjugated derivative product is
+  |u'|^2-gamma^2|psi'|^2|u|^2.
+The mixed terms are purely imaginary, and nonnegative potential contributes
+nonnegative energy. Thus the conjugated form is bounded below in real
+part by -gamma^2||u||^2. Energy evolution, or its closed-form semigroup
+version, gives ||e^{gamma psi}e^{-uH_i}e^{-gamma psi}||<=e^{gamma^2 u}.
+Optimizing gamma=d/(2u) gives precisely
+  ||1_B e^{-uH_i}1_S|| <= exp(-d^2/(4u)).
+There is no graph-size, total-volume, vertex-degree or hidden Q constant.
+
+The perturbation is multiplication by a bump b, 0<=b<=1, supported in B,
+on the SAME Hilbert space for each compared pair. Bounded-perturbation
+Duhamel and self-adjointness imply for every unit complex phi on S
+  |<phi,(e^{-tH1}-e^{-tH0})phi>|
+  <= integral_0^t ||1_B e^{-(t-s)H1}phi||
+                   ||1_B e^{-sH0}phi|| ds
+  <= t exp(-d^2/t).
+The last constant follows from
+1/s+1/(t-s)-4/t=(t-2s)^2/[t*s*(t-s)]>=0, for 0<s<t.
+This includes the literal four normalized preparations, and even permits
+any unit packet on the measured arc. No ideal point impulse is used.
+
+For fresh independent binary-effect shots, a private randomized policy
+chooses the same action kernel at a matching observed prefix and seed.
+Its next conditional Bernoulli TV is at most
+epsilon=T exp(-d^2/T), since t exp(-d^2/t) is increasing. A common-prefix
+maximal coupling fails with probability at most N epsilon; more precisely
+use min(1,N epsilon). This controls the FULL transcript, including selected
+ages and packets. Stopping at N, identical terminal padding, and
+source-independent censoring are data processing. Therefore the sum of
+the two testing errors is at least max(0,1-N T exp(-d^2/T)). Both errors
+<=alpha<1/2 require N>=(1-2alpha)exp(d^2/T)/T. The constants and exponent
+in instability.txt are correct. My exact adaptive tree check is only a
+fixture; the preceding coupling proof applies to arbitrary such policies.
+
+The optional stronger two-clean-pendant subclass is also nonempty for
+every d. Keep the bump fixed as L varies beyond its support. Each rooted
+Dirichlet eigenvalue is strictly decreasing in L; its shape derivative is
+-|s'(L,lambda)|^2/integral s^2<0. Thus for each arc eigenvalue and each
+pendant eigenvalue index, at most one L is forbidden in each hypothesis.
+A countable union cannot exhaust (d+1,infinity). Choosing L outside it
+puts BOTH hypotheses in the stronger NC class. This step is not needed
+for the designated-clean-lead result.
+
+The two potentials are distance one in the common-coordinate sup norm.
+An estimator accurate to any fixed delta<1/2 induces a test by selecting
+the nearer candidate. For every finite cap N and age bound T>0, d can be
+made arbitrarily large. Hence no such policy has a uniform success
+guarantee 1-alpha, alpha<1/2, over this unbounded-length uniqueness class.
+Indeed its worst-case testing/estimation failure has lower bound 1/2 in
+the limiting two-point argument. This remains true if common L is supplied
+to the policy, since the TV bound holds for every policy for that pair.
+
+This is a necessary lower bound, not a matched minimax rate. It is not a
+failure theorem at one fixed bounded geometry, for unlimited/adaptively
+unbounded ages, for exact real-valued noiseless observations, for other
+noise laws, or for full quantum output/collective measurements. Exact
+noiseless open-age-interval uniqueness and this finite-sample Bernoulli
+impossibility are consistent. It also implies the absence of a uniform
+sup-data-to-sup-potential modulus on bounded ages for this family, but
+does not supply a stochastic upper design on the full continuous class.
+
+7. Scope and nonblocking comments
+
+(a) The topology and unit coefficients are fixed. 'Unknown graph' here
+means the three specified lengths and potentials; arbitrary topology,
+vertex conditions, densities, multiplicities, magnetic fields or fibre
+rank are not recovered. The known measured arc and orientation are real
+priors, not conclusions. NC is an exact spectral disjointness condition,
+not a quantitative conditioning promise. The designated version restricts
+both candidates at the SAME endpoint. Neither its hypotheses nor the
+response-rank test prove arbitrary-complement uniqueness.
+
+(b) In instability.txt's final paragraph, the phrase about requiring a
+uniform geometric bound or other data should be read as the need to
+exclude the present remote-bump family or enrich observations. The proof
+does not show that a diameter bound alone suffices for stable inversion,
+or that geometry bounds and new data exhaust possible remedies. Additional
+coefficient/support priors or a weaker local loss can also change the
+question. This does not affect the stated fixed-N impossibility theorem.
+
+(c) The submitted checks.json has ONE extra descriptive field:
+provenance.approved_predecessor.[normalization-note.txt].role =
+"caller-supplied research guidance, not independent review".
+The exact check.py does not emit it. All numerical values, proof/script
+hashes, source hashes and other computed fields reproduce exactly. Treat
+this as an explanatory provenance annotation, not generated test output.
+There is no mathematical discrepancy and no author input was repaired.
+
+(d) Classical Weyl uniqueness, gluing, Herglotz normalization and the
+weighted semigroup estimate are attributed ingredients. The proved
+advance is the conditional continuous three-interval recovery from the
+literal local correlations, together with a real collision obstruction
+and a bounded-age sampling obstruction on a uniqueness subclass. It does
+not resolve Avdonin--Edward's already-solved different-data theorem, the
+general unknown-graph programme, or Bondarenko's different nonunitary
+loop-stability problem. No literature-wide priority, Pro consensus,
+Lean/kernel verification or official acceptance is claimed by this audit.
+
+8. Checks, artifacts, and cleanup
+
+Run: env PYTHONDONTWRITEBYTECODE=1 python3 independent_check.py
+The independent identities cover endpoint DN signs, transfer reversal,
+the actual collision assignment, signed residues, both clean-lead
+extractions, packet normalization/polarization, a rational factor of the
+actual packet matrix, nonconstant-potential transmutation, the weighted
+form and Duhamel exponent, and an exact adaptive Bernoulli transcript.
+The author's exact source is replayed with ONLY its final JSON output
+redirected into this directory. The submitted checks.json is preserved;
+every computed field matches, with the sole annotation described above.
+Continuous ODE/BVP fixtures also replay with their reported errors. None
+of the finite or floating checks is used as the proof of an infinite-pole,
+analytic-continuation, or continuum uniqueness assertion.
+
+checks.json records immutable input identities, pinned source blobs and
+preservation. author-replay.json and author-replay.stdout.txt retain the
+replay; original-source-excerpts.txt retains directly extracted source
+passages. review-result.json is the durable structured review. The sshx
+result and completion sentinel are separately atomically published in
+the assigned attempt directory after the audit is complete.
+
+No build, worktree, worker, oracle call, repository mutation, network
+request, download, archive or temporary test tree was created. All reviewed
+inputs remain unchanged and the shared checkout is clean at verification.
+Only requested durable audit evidence and runner-required artifacts are
+retained. There is no task-owned disposable worktree or cache to retire.

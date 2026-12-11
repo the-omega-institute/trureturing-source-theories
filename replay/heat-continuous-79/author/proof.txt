@@ -1,0 +1,682 @@
+FOUR LOCAL HEAT CURVES ON A CALIBRATED RING ARC:
+CONTINUOUS LENGTH/POTENTIAL UNIQUENESS AND A PHYSICAL COLLISION ALIAS
+11 December 2026. Thinking-stage proposal; ordinary mathematical proof.
+
+Author of this derivation: the assigned Codex research worker. The existing
+Theory material is attributed to The Omega Institute, CC-BY-4.0. Classical
+interval inverse spectral theory, polarization and resolvent gluing are
+reused explicitly; no outside priority or formal acceptance is asserted.
+The assignment supplied the residue/Herglotz route. The caller's
+normalization-note.txt, read during final checking, also supplies the
+fixed-normalization and designated-clean-lead refinements. These inputs
+are acknowledged as supplied research guidance, not independent review.
+
+READ-ONLY THEORY PIN: 9976642fad2531bc046baba01687525593c16a75 in
+/Users/macstudio/omega/trureturing-source-theories. Immutable Git objects
+at this pin, rather than a movable working copy, are the source authority.
+The explicit assignment overrides the unrelated topics and older SHA in
+the inherited harness. No worktree, build, worker, Pro or remote write.
+
+RESULT
+
+Keep the literal four-edge Kirchhoff Schrodinger ring of Avdonin--Edward:
+two junctions joined by two interval arcs, and one Dirichlet pendant at
+each junction. One physical arc is known and calibrated. Its other arc
+and both pendants have genuinely unknown positive lengths and arbitrary
+bounded continuous real edge potentials. Four specified normalized packet
+heat correlations on the known arc determine its complement's TRUE full
+two-endpoint DN function. If the unknown arc's DD spectrum is disjoint
+from the DD spectrum of each pendant, these data uniquely determine all
+three unknown lengths and potentials, in the stated oriented coordinates.
+In fact disjointness from just one designated pendant suffices. No length
+bound, finite-dimensional coefficient prior or uniform spectral gap is
+imposed. Exact observations on any nonempty open age interval suffice.
+
+At collisions, uniqueness can actually fail. A nonsymmetric continuous
+arc potential and its reflection, assigned with opposite reflected/original
+potentials to the two pendants, give two distinct physical graphs with the
+same complementary DN function and the same heat semigroup compressed to
+the known arc. The example uses nonnegative potentials and ordinary unit
+Kirchhoff conditions. Thus it is stronger than an algebraic warning about
+unresolved residue splits. The conditional theorem is not extended across
+collisions, nor to arbitrary unknown graph geometry or noisy stability.
+
+1. EXACT PHYSICAL MODEL, DATA AND QUANTIFIERS
+
+Name the junctions v_0,v_1. The known measured arc e_0=[0,L_0], oriented
+v_0 to v_1, has known L_0>0 and known bounded continuous real q_0. The other
+arc a=[0,L] is oriented v_0 to v_1 and has unknown L>0 and bounded
+continuous real q.
+The pendants p_j=[0,l_j], j=0,1, are oriented from v_j to a Dirichlet
+leaf, with unknown l_j>0 and bounded continuous real p_j. All conductivities,
+densities and derivative coefficients equal one. There are no vertex
+masses, delta couplings, magnetic fields, extra edges or ideal loads.
+Closed-edge continuity is allowed but unnecessary: potentials may be
+bounded continuous on the open edges without endpoint limits. The proof
+uses their real L-infinity representatives; arbitrary values assigned at
+the vertices do not enter H. Recovered potentials agree almost everywhere,
+hence pointwise on the open edges by continuity, and also at any endpoints
+where continuous extensions are specified.
+
+On H = direct sum of the four edge L2 spaces use the closed form
+
+  h[u] = sum_e integral_e (|u'|^2+q_e |u|^2),
+
+with H1 edge functions continuous at the junctions and zero at the leaves.
+Its self-adjoint operator is H_e u=-u''+q_e u on the edges, with continuity
+and zero sum of derivatives pointing from each junction INTO its incident
+edges. This is the actual Kirchhoff Schrodinger operator. It has compact
+resolvent and lower bound -Q, where Q=max_e ||q_e||_infinity is finite
+for each candidate. The bound is not assumed known or uniform in the class.
+
+Fix two nonnegative real unit-norm H1 packets phi_I,phi_J supported in
+ordered, separated compact subintervals I,J of (0,L_0): sup I < inf J.
+They are known, nonzero, and extended by zero off e_0. A literal scaled
+version of the approved packets is w=L_0/8, I=[L_0/4,3L_0/8],
+J=[5L_0/8,3L_0/4], with each profile
+
+  phi(u)=sqrt(30) w^(-5/2) u(w-u), 0<=u<=w,
+
+zero otherwise. Its L2 norm is one. The two packets are orthogonal.
+Use the four actual unit preparations
+
+  psi_I=phi_I, psi_J=phi_J,
+  psi_R=(phi_I+phi_J)/sqrt(2),
+  psi_+=(phi_I+i phi_J)/sqrt(2).
+
+Data are the four absolutely calibrated functions
+
+  y_b(t)=<psi_b, exp(-tH) psi_b>,  b=I,J,R,+, t>0.       (1)
+
+The inner product is antilinear in its first entry. The preparation phases,
+packet profiles, absolute L2 normalization, coordinate order and clock are
+known. These are genuine positive rank-one states and the actual continuum
+semigroup. For arbitrary signed potentials exp(-tH) need not be an effect
+bounded by I; (1) is a heat correlation, not an asserted Bernoulli probability.
+If H>=0 it is a probability in the prior effect interpretation. We neither
+change H nor restrict signed potentials in order to use that interpretation.
+
+Let Sigma_a, Sigma_0, Sigma_1 denote the DD spectra of the isolated unknown
+arc and the two isolated pendants, respectively. The main class satisfies
+
+  Sigma_a intersect Sigma_0 = empty,
+  Sigma_a intersect Sigma_1 = empty.                    (NC)
+
+The pendants may have common DD eigenvalues with each other. The stronger
+result below only needs Sigma_a intersect Sigma_0=empty for a designated
+endpoint 0. The same version holds with 0,1 interchanged. In the designated-
+lead version both compared candidates obey that chosen condition. For
+(NC), section 4 gives a response test forcing any competitor with the
+same DN to satisfy (NC) as well. No disjointness with the known arc's
+DD spectrum is required.
+
+THEOREM. For every fixed calibrated (L_0,q_0,phi_I,phi_J) as above, the
+map from the three unknown positive lengths and continuous real potentials
+satisfying (NC) to the four curves (1) is injective. Equality of the curves
+on any nonempty open interval contained in (0,infinity) already implies
+the same conclusion. The conclusion is oriented, labelled equality of all
+unknown lengths and potentials, not just equality of a response or a
+spectral equivalence class. It remains true under the one-designated-lead
+condition specified above.
+
+2. INTERVAL DN CONVENTION, POLES AND NORMALIZATION
+
+For an interval [0,d] with bounded continuous real potential V define the entire
+fundamental solutions of -u''+Vu=zu by
+
+  c(0,z)=1, c'(0,z)=0, s(0,z)=0, s'(0,z)=1.
+
+Primes mean coordinate derivatives; a dot below means d/dz. Write
+c=c(d,z), s=s(d,z), c'=c'(d,z), d_s=s'(d,z) when displaying matrices.
+The Wronskian identity is c d_s-c' s=1. The OUTWARD NORMAL DN map is
+
+  A_V(z) h = (-u'(0),u'(d)), u(0)=h_0,u(d)=h_1,
+  A_V(z) = [[c/s,-1/s],[-1/s,d_s/s]].                   (2)
+
+This outward normal points out of the interval, opposite to the derivative
+pointing from a boundary vertex into an incident edge. In particular for
+V=0 and z=-kappa^2, (2) is
+
+  kappa [[coth(kappa d),-csch(kappa d)],
+         [-csch(kappa d),coth(kappa d)]].              (3)
+
+For a pendant rooted at coordinate 0 and Dirichlet at d its scalar outward
+normal DN function is m_V(z)=c(d,z)/s(d,z). The other diagonal of (2) is
+the same scalar DN for the reflected potential V^r(x)=V(d-x).
+
+All zeros lambda_n of s(d,z) are real simple DD eigenvalues. Put
+alpha_n=integral_0^d s(x,lambda_n)^2 dx>0 and
+D_n=s'(d,lambda_n), which is nonzero. Differentiating the ODE and using
+Lagrange's identity gives
+
+  alpha_n = D_n dot s(d,lambda_n),
+  c(d,lambda_n) D_n=1.
+
+Thus the residue at z=lambda_n of (2) is exactly
+
+  R_n=(1/alpha_n) [[1,-D_n],[-D_n,D_n^2]],              (4)
+
+and Res m_V=1/alpha_n>0. The offdiagonal residue -D_n/alpha_n is NEVER
+zero, including at a negative or zero DD eigenvalue. Every arc DD pole is
+therefore present in its offdiagonal. Positive diagonal residues cannot
+cancel when scalar DN functions are added. Notice the sign: these DN
+functions are anti-Herglotz, not Herglotz. Indeed integration by parts gives
+
+  Im(h* A_V(z) h) = - Im z integral_0^d |u|^2,
+  Im m_V(z)       = - Im z integral_0^d |u_(1,0)|^2.     (5)
+
+Their negatives are Herglotz. Formula (4) is consistent with the positive
+measure convention r_n/(lambda_n-z) for -m_V, hence positive residues
+r_n for m_V written as r_n/(z-lambda_n).
+
+Large negative energy has a FIXED normalization, stronger than a leading
+ratio. If ||V||<=B and kappa^2>B, variational minimization with traces
+(1,0) gives
+
+  a_- coth(a_- d) <= m_V(-kappa^2) <= a_+ coth(a_+ d),
+  a_-=sqrt(kappa^2-B), a_+=sqrt(kappa^2+B).
+
+The same bounds hold for the other diagonal, using (0,1). Consequently
+
+  m_V(-kappa^2)=kappa+O(kappa^(-1)),
+  (A_V)_(11)(-kappa^2)=kappa+O(kappa^(-1)).             (6)
+
+This uses the literal unit derivative coefficient and no unknown boundary
+coupling. In particular no unknown constant is allowed in (6). The
+constants can depend on V,d; no uniform positive lower length is asserted.
+Comparison of positive initial-value solutions also gives
+
+  sinh(a_- d)/a_- <= s(d,-kappa^2) <= sinh(a_+ d)/a_+,
+  lim_(kappa->infinity) log s(d,-kappa^2)/kappa=d.      (7)
+
+3. FOUR HEAT CURVES GIVE THE TRUE COMPLEMENT DN
+
+Each scalar heat correlation is holomorphic for Re t>0: this follows from
+the spectral theorem for a lower-bounded self-adjoint H, or from the
+normally convergent scalar spectral expansion on compact subsets of that
+half-plane. Equality on a nonempty real open age interval therefore extends
+to all t>0. This is exact uniqueness by analyticity, without a noisy
+continuation claim.
+
+For kappa sufficiently large that -kappa^2 lies below the spectra of the
+whole graph and the separated intervals, the data give
+
+  hat y_b(kappa)=integral_0^infinity exp(-kappa^2 t)y_b(t)dt
+                =<psi_b,(H+kappa^2)^(-1)psi_b>.        (8)
+
+The integrals converge since |y_b(t)|<=exp(Qt). In a uniqueness comparison
+choose kappa above both candidates' finite lower-bound thresholds. A known
+uniform bound Q is unnecessary. If obtaining (8) operationally from exact
+data, any common tail on which the displayed integrals converge suffices.
+
+Set M_ab=<phi_a,(H+kappa^2)^(-1)phi_b>, a,b=I,J. Polarization gives
+
+  M_II=hat y_I, M_JJ=hat y_J,
+  Re M_IJ=hat y_R-(hat y_I+hat y_J)/2,
+  Im M_IJ=(hat y_I+hat y_J)/2-hat y_+.                 (9)
+
+In the present scalar real-potential problem M_IJ is real, so the fourth
+curve is redundant and supplies a consistency check. The four preparations
+requested in the assignment are sufficient; minimality of four is not
+claimed. At real negative energy (9) reconstructs a Hermitian matrix;
+only after this reconstruction do we use entrywise meromorphic continuation.
+
+Let E_0(z) be the known interval DN on e_0 and R_D,0(z) its known DD
+resolvent. Let b_0(x,z),b_1(x,z) be its homogeneous solutions with endpoint
+values (1,0),(0,1). Remove only the OPEN interior of e_0 to define the
+complement, retaining v_0,v_1 as ordered boundary vertices. Keep actual
+Dirichlet conditions at both leaves. Let Lambda(z) be its outward-normal
+DN matrix at those two junctions. No boundary condition of the physical
+heat experiment has been changed by this analytic decomposition.
+
+For sufficiently negative real z, C(z)=(E_0(z)+Lambda(z))^(-1) is positive
+definite. Both DN energies are strictly positive once kappa^2 exceeds all
+potential bounds. For a forcing j on e_0, write the actual graph solution
+on e_0 as u=R_D,0(z)j+b_0 h_0+b_1 h_1. Green's identity gives outward
+normal derivative -integral b_i j for the Dirichlet-forced term. The sum
+of outward normals from e_0 and its complement must vanish, exactly the
+physical Kirchhoff condition. Therefore
+
+  (E_0+Lambda)h=(integral b_0 j, integral b_1 j)^T,
+  G_e0(z;x,y)=G_D,0(z;x,y)+sum_ij b_i(x,z)C_ij(z)b_j(y,z).  (10)
+
+Define the known matrices
+
+  W_ai(z)=integral_e0 phi_a(x)b_i(x,z)dx,
+  D_ab(z)=<phi_a,R_D,0(z)phi_b>.
+
+Equation (10) says M-D=W C W^T. The packet map W is invertible at every
+sufficiently negative real energy, without assuming a symmetric q_0.
+To prove this choose kappa^2>||q_0||. The b_i are strictly positive in
+the interval by the one-dimensional maximum principle. With s_0 the
+known fundamental solution,
+
+  b_0 b_1'-b_0' b_1=1/s_0(L_0,-kappa^2)>0,
+  (b_1/b_0)'=1/[s_0(L_0,-kappa^2)b_0^2]>0.
+
+Consequently the determinant has the EXACT positive integral expression
+
+  det W = integral_I integral_J phi_I(x)phi_J(y)b_0(x)b_0(y)
+                    [(b_1/b_0)(y)-(b_1/b_0)(x)] dy dx >0. (11)
+
+Positivity on separated supports and nonzero nonnegative packets make
+the last inequality strict. The same proof works for the scaled original
+polynomial packets. Arbitrary sign-changing or coincident packets would
+not justify this invertibility statement.
+
+The exact reconstruction formula is thus
+
+  C=W^(-1)(M-D)W^(-T),
+  Lambda=C^(-1)-E_0.                                  (12)
+
+Every inverse in (12) exists on a sufficiently negative real ray. This is
+the full scalar two-endpoint physical DN, with both endpoint labels and
+signs fixed by the calibrated arc. There is no trace over unresolved fibres
+and no inversion of an averaged higher-rank compliance. The equality of
+two such reconstructed functions on that ray gives equality of their
+meromorphic continuations by the identity theorem. Possible zeros of C
+and poles of Lambda elsewhere are treated meromorphically; the procedure
+does not require an inverse at a pole. It does not pretend to recover
+individual normalized eigenfunction derivatives merely by polarization.
+
+4. EXACT DN DECOMPOSITION AND EXTRACTION OF ARC SPECTRAL DATA
+
+The complement consists of the single connecting arc and two pendants.
+They meet only at its boundary vertices. By addition of their boundary
+energies, with m_j the rooted pendant scalar DN and c,s,d_s the unknown
+arc functions, its DN is exactly
+
+  Lambda(z) = [[c/s+m_0, -1/s],[-1/s,d_s/s+m_1]].       (13)
+
+There is no extra factor or uncertain sign in the offdiagonal; unit
+conductivity, density and vertex conditions fix it. Hence
+
+  s(L,z)=-1/Lambda_01(z)                               (14)
+
+as a meromorphic identity, including removable continuations of the
+right side. Formula (14) determines the entire DD fundamental solution,
+its real simple zero set Sigma_a and the offdiagonal residues there.
+In particular it determines the arc length from
+
+  L=lim_(kappa->infinity) -log|Lambda_01(-kappa^2)|/kappa, (15)
+
+by (7). Alternatively, ordered arc poles lambda_n satisfy
+lambda_n=(n pi/L)^2+O(1) by min--max against the free DD interval, so
+L=lim n pi/sqrt(lambda_n). Negative and zero low eigenvalues cause no
+problem. One DD spectrum alone is not asserted to determine q.
+
+Under (NC), both m_j are holomorphic at every lambda_n in Sigma_a.
+Thus the residues
+
+  r_n^0=Res_(z=lambda_n) Lambda_00(z),
+  r_n^1=Res_(z=lambda_n) Lambda_11(z)                   (16)
+
+are exactly the diagonal arc residues in (4), not merely upper bounds.
+They are positive, satisfy
+
+  r_n^0 r_n^1=(Res Lambda_01)^2,
+  alpha_n=1/r_n^0, D_n=-(Res Lambda_01)/r_n^0,          (17)
+
+and provide a response-level consistency check. The sign of D_n is fixed,
+including its alternation; it has not been replaced by an absolute value.
+
+Moreover, (NC) itself has an exact DN signature. At an arc pole write its
+positive arc diagonal residues as a,b and offdiagonal as d, so ab=d^2.
+Let ell,r>=0 be the possible lead residues, zero exactly when the respective
+lead is holomorphic there. The total residue matrix then has determinant
+
+  (a+ell)(b+r)-d^2 = a r+b ell+ell r.
+
+It is zero if and only if ell=r=0. Thus all residues of Lambda at the
+arc poles located by (14) have rank one exactly when (NC) holds. Every
+competitor with the same DN has the same arc poles and residue ranks;
+if one model satisfies (NC), all such competitors do. This does not make
+an infinite-pole/noiseless test numerically stable, or give a corresponding
+test for one designated clean lead in the weaker theorem.
+
+The full route in the question now has genuine scalar Weyl data: the arc
+endpoint diagonal has ALL its poles and the ACTUAL residues. It is not
+enough simply to know the pole locations or a determinant. The next two
+lemmas make the reconstruction and normalization step explicit.
+
+5. POLES, RESIDUES AND THE FIXED NORMALIZATION REMOVE AMBIGUITY
+
+LEMMA 1. Among regular finite-interval unit-coefficient DN functions
+m_V=c/s, the poles {lambda_n}, residues {r_n=1/alpha_n}, and normalization
+(6) determine m_V uniquely. For every nonpole z it is reconstructed by
+
+  m_V(z)=lim_(kappa->infinity) [ kappa
+       +sum_n r_n {1/(z-lambda_n)+1/(kappa^2+lambda_n)} ]. (18)
+
+For each kappa sufficiently large the sum in braces converges; the limit
+is understood after forming that convergent sum, not after separating its
+two individually divergent parts.
+
+Proof. A direct Green/Parseval argument avoids an unproved entire-function
+ambiguity. Let u_z(0)=1,u_z(d)=0 be the homogeneous solution, and fix real
+z_0 below the DD spectrum. For the normalized real DD eigenfunctions
+f_n=s(.,lambda_n)/sqrt(alpha_n), integration by parts gives
+
+  integral f_n u_z=1/[sqrt(alpha_n)(lambda_n-z)].
+
+Lagrange's identity and Parseval therefore give, initially below the
+spectrum and then by continuation,
+
+  m_V(z)-m_V(z_0)
+    =(z_0-z) integral u_(z_0)u_z
+    =sum_n r_n {1/(z-lambda_n)-1/(z_0-lambda_n)}.       (19)
+
+The series converges absolutely by Cauchy--Schwarz applied to the two
+L2 expansion coefficient sequences. The same conclusion holds at complex
+nonpoles by the DD resolvent expansion and analytic continuation. If two
+regular interval m functions have the same poles and residues, (19) makes
+their difference constant. Their difference tends to zero on the negative
+axis by (6), so that constant vanishes. Substituting z_0=-kappa^2 in
+(19), and m_V(-kappa^2)=kappa+O(kappa^(-1)), proves (18).
+
+Equivalently, the Herglotz representation for -m has a pure point measure
+with precisely these masses, since it is meromorphic across every real
+interval away from its poles. Two functions with the same measure can
+only differ by an affine function A+Bz. Their negative-axis difference
+is O(kappa^(-1)), forcing both A and B to vanish. Merely imposing
+m(-kappa^2)/kappa->1 would not remove an additive constant. The stronger
+fixed normalization (6), or the direct identity (19), is essential. QED.
+
+6. SELF-CONTAINED SCALAR WEYL UNIQUENESS INCLUDING UNKNOWN LENGTH
+
+LEMMA 2. A function m_V=c(d,z)/s(d,z) for d>0, real bounded continuous V,
+determines both d and V in the coordinate measured from the rooted end.
+
+Proof. Its poles are the DD eigenvalues and its positive residues are
+1/alpha_n by (4). Ordered pole growth gives d by min--max, as in section
+4. It remains to justify the classical eigenvalues/norming-constants
+uniqueness on the now common interval, rather than invoke a missing
+inverse theorem for a graph.
+
+Here is a standard transformation-operator proof of that scalar fact.
+For real bounded V on (0,d), there is a continuous Volterra kernel
+K_V(x,t), 0<=t<=x<=d, such that the bounded invertible operator
+
+  T_V f(x)=f(x)+integral_0^x K_V(x,t)f(t)dt
+
+takes the free initial-value solution sin(sqrt(z)x)/sqrt(z) to s_V(x,z),
+with the entire interpretation at z=0. For completeness it can be
+constructed without spectral inverse theory as follows. Put
+h(x)=(1/2)integral_0^x V, and on xi,eta>=0, xi+eta<=d solve
+
+  F(xi,eta)=h(xi)-h(eta)
+      +integral_0^xi integral_0^eta V(a+b) F(a,b) db da. (20)
+
+Picard iteration converges uniformly: the n-fold integral is bounded by
+a constant times ||V||^n xi^n eta^n/(n!)^2. Uniqueness and symmetry give
+F(eta,xi)=-F(xi,eta). Define
+K_V(x,t)=F((x+t)/2,(x-t)/2). It has K(x,0)=0,
+K(x,x)=h(x), and K_xx-K_tt=V(x)K in the weak sense. For smooth V,
+differentiation under the integral verifies the asserted transformation
+of the ODE and its two initial values. Smooth approximation in L1 with
+uniformly bounded L-infinity norms, in (20) and the ODE integral equation,
+proves the same identity for bounded V. Indeed h converges uniformly and
+the double integral of |V_n(a+b)-V(a+b)| over any such rectangle is at
+most d ||V_n-V||_1; the same convergent Picard bounds then give uniform
+kernel convergence. Volterra iteration gives a continuous kernel
+for T_V^(-1) and factorial bounds on its Neumann series.
+
+Now suppose V and V_tilde have the same lambda_n and alpha_n. On the
+common interval, T=T_(V_tilde) T_V^(-1) is I+Vop with a continuous
+Volterra kernel and maps s_V(.,z) to s_(V_tilde)(.,z) for every z. It
+therefore maps the orthonormal basis
+s_V(.,lambda_n)/sqrt(alpha_n) to the corresponding orthonormal basis
+for V_tilde. Completeness here is the ordinary compact self-adjoint DD
+Sturm--Liouville spectral theorem. Hence T is unitary. A continuous
+Volterra operator Vop is quasinilpotent: if its kernel is bounded by M,
+its nth power has norm at most (Md)^n/n!. Thus the spectrum of T is
+{1}. The spectral theorem for a unitary operator forces T=I.
+
+The two initial-value solutions consequently agree for all x,z. Their
+ODEs imply (V-V_tilde)s_V=0. For one sufficiently negative z the solution
+s_V(x,z) is strictly positive for every x>0, by comparison or its convex
+initial-value equation. It follows that V=V_tilde almost everywhere,
+hence pointwise on (0,d) for continuous representatives, and also at
+endpoints where continuous extensions are specified. This proves scalar
+Weyl uniqueness, including length,
+using no finite coefficient assumption. This is a proof of a classical
+fact, not a new priority claim for scalar inverse spectral theory. QED.
+
+7. COMPLETION OF THE CONTINUOUS RECOVERY AND A STRONGER CONDITION
+
+Under (NC), extract the residues (16) from the reconstructed Lambda.
+Apply Lemma 1 to recover the scalar arc endpoint m_a=c/s, using the
+arc poles located by the offdiagonal, and r_n^0. Lemma 2 recovers the
+unknown length L and actual continuous q, in orientation v_0 to v_1.
+Solving its initial-value ODE then gives the whole A_q in (2), including
+its other diagonal. This agrees with reconstructing that diagonal from
+r_n^1 and (6). Thus all of the proposed pole/Herglotz route is justified;
+neither an arbitrary zero-free entire factor nor an affine DN term remains.
+
+Subtract the recovered ACTUAL interval DN:
+
+  m_0=Lambda_00-(A_q)_00,
+  m_1=Lambda_11-(A_q)_11.                              (21)
+
+These are the true pendants' scalar DN functions by (13); we need not
+claim an arbitrary difference of anti-Herglotz functions is anti-Herglotz.
+Lemma 2 applied to each recovers l_0,p_0 and l_1,p_1. This proves the
+theorem with all three lengths and all continuous potentials unknown.
+
+Only r_n^0 was needed to recover q. Consequently the same proof works
+if just Sigma_a intersect Sigma_0=empty for a designated lead 0. Poles
+of lead 1 may then coincide arbitrarily with arc poles: after the actual
+arc is known, subtraction (21) handles them meromorphically. The lead 0
+residue also immediately yields the other arc residue as
+(Res Lambda_01)^2/r_n^0 by rank one, if both scalar reconstructions are
+desired before recovering q. The lead 0
+condition can be interchanged with lead 1, using the reflected arc.
+This strengthens the sufficient condition, but does not assert uniqueness
+on a union of candidates with different unspecified clean endpoints, or
+when neither designated endpoint is known clean. Nor is (NC) asserted
+necessary for every individual instance.
+
+A nonempty admissible class exists with no finite-dimensional prior:
+for example arc/lead lengths 1,sqrt(2),sqrt(3), all three potentials zero,
+have mutually disjoint DD spectra because equality would require an
+integer square ratio equal to 2,3 or 3/2. More generally the theorem
+quantifies over every continuous potential tuple satisfying its spectral
+condition; the free example is not a restriction of that quantifier.
+
+Downstream implication: the approved local heat-to-DN interface now
+actually recovers continuous unknown distributed coefficients and physical
+lengths on the external source's ring topology, on a precisely specified
+noncollision class. It does not merely classify a finite source list or
+recover canonical lumped response coordinates.
+
+8. COLLISIONS: RESIDUE LIMIT AND AN EXACT PHYSICAL NONUNIQUENESS
+
+At a common arc/pendant DD pole, the observed diagonal residue includes
+the pendant residue. If the arc residue matrix has diagonal entries
+a,b>0 and offdiagonal d, then ab=d^2. If both pendants collide, observed
+residues are A=a+ell, B=b+r with ell,r>0, and d. For any
+
+  d^2/B < a' < A,
+  b'=d^2/a', ell'=A-a', r'=B-b',
+
+all residues remain positive and give the same A,B,d. Such algebraic
+splits alone do not prove realizability by whole interval potentials.
+The following exact continuous construction DOES prove realizability.
+
+Choose any d>0 and nonsymmetric real continuous V on [0,d]. Its reflection
+is V^r(x)=V(d-x). If its transfer matrix is
+
+  F_V(z)=[[c,s],[c',d_s]], det F_V=1,
+
+coordinate reversal gives exactly
+
+  F_(V^r)=J F_V^(-1) J=[[d_s,s],[c',c]], J=diag(1,-1).
+
+In particular s_(V^r)=s_V and, writing a=c/s,b=d_s/s,
+
+  A_V=[[a,-1/s],[-1/s,b]],
+  A_(V^r)=[[b,-1/s],[-1/s,a]],
+  m_V=a, m_(V^r)=b.                                   (22)
+
+Use these two literal complements, all three unknown edges of length d:
+
+  Model X: arc V,   pendant at v_0 V^r, pendant at v_1 V;
+  Model Y: arc V^r, pendant at v_0 V,   pendant at v_1 V^r.
+
+The potentials on each pendant are expressed from its junction toward
+its Dirichlet leaf. Applying (13) and (22) gives the exact identity
+
+  Lambda_X(z)=Lambda_Y(z)
+       =[[a+b,-1/s],[-1/s,a+b]]                        (23)
+
+for every nonpole, hence meromorphically. All three unknown-edge DD
+spectra coincide; (NC) fails at every arc pole. The known measured arc
+is attached with exactly the same q_0,L_0 in both models. Equations
+(10) and (23) imply equality of the entire compressed resolvents on
+e_0, not just the four packet quadratic forms. Laplace uniqueness then
+implies equality of the compressed heat semigroups for all t>0. For
+example one may apply uniqueness to each scalar matrix element, whose
+spectral measures have finite total variation and support bounded below,
+or use the holomorphic functional calculus. Thus every preparation and
+observation supported on the known arc has identical heat data.
+
+A completely explicit physical instance is d=L_0=1,
+
+  V(x)=x, V^r(x)=1-x, q_0(x)=2+x.
+
+All potentials are bounded continuous and nonnegative, so both complete
+Kirchhoff H are nonnegative and their heat semigroups are effects. The
+unknown arc potentials differ at every x other than 1/2. The calibrated
+oriented known arc fixes the endpoint labels; moreover its nonsymmetric
+q_0 prevents a swap of v_0,v_1 from being a potential-preserving graph
+isometry. The arc cannot be interchanged with a pendant because their
+endpoint degrees differ. This is genuine labelled physical nonuniqueness,
+not gauge, sign calibration, a changed vertex condition, or a nonphysical
+scalar load. Constant or symmetric V would not give a distinct pair.
+
+9. EXTERNAL SOURCE, PRIOR OVERLAP AND EXACT STATUS BOUNDARY
+
+The actual external source is S. A. Avdonin and J. K. Edward, "An inverse
+problem on a metric graph with cycle", arXiv:2508.10121v1, submitted
+13 August 2025. A fresh GET of its unversioned abstract page on
+11 December 2026 lists only v1. Its current accessible original HTML
+was retrieved directly and is byte-identical to the preceding worker's
+saved v1 (SHA-256 796d1615c2a1bfc7515e53a8c979d176f32c7cc172b32a3007551158fb02b802).
+The saved source, excerpt and manifest are in sources/. The inherited
+Crossref check records a 2 March 2026 book chapter publication,
+DOI 10.1515/9783111579313-003. A separately revised publisher full text
+has not been verified; a bibliographic date is not evidence of an extra
+theorem. The source comparison below is to the latest accessible arXiv
+version, exactly v1, not an imagined later revision.
+
+Definition 1.1 and Theorem 1 of that source recover ALL FOUR positive
+lengths and bounded continuous real edge potentials from the complete
+eigenvalues together with normalized-eigenfunction derivative data
+{omega_n^2, partial phi_1^n(v_1), partial phi_3^n(v_2)}. The second
+derivative observation is along a specified ring edge at an INTERNAL
+junction adjacent to the measured boundary leaf. Its derivative points
+from the vertex into its edge, the opposite of the outward-domain normal
+used in (2). Its operator is the same unit Kirchhoff Schrodinger model
+with Dirichlet leaves used here. It has no length/noncollision restriction.
+This is already a solved theorem, not an open conjecture resolved here.
+
+Our data and prior differ: one entire physical arc is known, the actual
+four observations are normalized distributed local heat correlations,
+and the remaining unknown intervals obey (NC), or the designated-lead
+weaker condition. The three other lengths and potentials are continuously
+unknown. We do not derive the source's complete normalized-eigenfunction
+derivative list, invoke its theorem with absent data, or claim its stronger
+all-four-edge/no-collision conclusion from our observations. Indeed (23)
+proves that such an unconditional conclusion from known-arc heat data
+would be false even on this fixed topology.
+
+The source's section 2 says extension to general graphs requires further
+BC/leaf-peeling developments and is planned in subsequent work. It also
+credits Yurko with four boundary-condition spectra at known lengths, and
+Kurasov, Spectral Geometry of Graphs (2023), section 23.3, with magnetic
+Weyl-matrix uniqueness from two magnetic flows under disjoint spectra of
+the two cycle edges. Those data, disjointness conditions and available
+controls are different from ours: (NC) separates the UNKNOWN arc from
+pendants, not the two cycle arcs. Our proof adds no magnetic flow. The
+source's Proposition 3 itself uses classical scalar interval inverse
+uniqueness; it is not a priority opportunity for rediscovering that fact.
+
+For additional scalar attribution, Kravchenko--Torba, "A practical method
+for recovering Sturm--Liouville problems from the Weyl function",
+arXiv:2101.08930v2 (15 April 2021), introduction, explicitly attributes
+Weyl-function uniqueness to Marchenko; sections 2.1, 2.4 and 2.6 treat
+spectral data, transmutation and Gel'fand--Levitan. Its boundary convention
+need not coincide with ours; Lemmas 1--2 give the exact convention and a
+proof here. Their theorem is not claimed as our contribution.
+
+Prior Theory at the frozen pin has section 77 of
+ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_II.md: fixed
+unit-length, zero-potential cyclic cables, finite-order bundle holonomy
+and the normalized coherent packets. The immediately preceding research
+proof heat-inverse/proof.txt, section 5, and its approval in
+heat-inverse-audit/review-result.json establish the direct four-preparation
+rank-one DN interface; the approval explicitly excludes a continuous
+length/potential theorem. We reuse that gluing/polarization principle,
+and extend the packet invertibility argument to arbitrary known q_0.
+The finite-prior signed path coefficients, arithmetic, shot rates and
+high-rank claims are not imported into this scalar continuous problem.
+
+PASSIVE_METRIC_GRAPH_DIFFUSION_CONTINUATION_I.md, sections 84--86 and
+89--91 at the same pin already contain unknown cable lengths, rational
+canonical passive loads, collision methods, distributed-cable aliases
+and explicit comparisons with Avdonin--Edward. They have lumped masses,
+grounds or constant cable material/response priors, rather than arbitrary
+continuous unit Schrodinger potentials on these three physical intervals.
+Our claim is the concrete transfer and residue separation above; it is
+not that unknown metric lengths or collision aliases were never studied.
+
+Fresh bounded arXiv metadata searches are retained, including a cycle/
+inverse/heat query (33 results) and partial/local-known-edge query (3
+results), all returned entries within the requested limits. The latter
+found the scalar Weyl paper just cited and partial inverse tree papers.
+The former includes the 2025 cycle-stability paper, the 2026 compact-graph
+optimization paper and finite-graph SU(2) inverse spectra. They do not on
+their face assert this local continuous heat theorem; the earlier worker
+also read the relevant distinct models. These are bounded overlap checks,
+not an exhaustive novelty certificate. No literature-wide priority claim
+or assertion that this exact conditional theorem was an externally posed
+named open problem is made.
+
+In particular Bondarenko's arXiv:2509.02104v1 section 7 open UNIFORM LOOP
+STABILITY condition, with known lengths, spectral/sign data and nonunitary
+matching a outside {-1,0,1}, is not solved by this exact-data uniqueness
+theorem. We have neither its operator nor a uniform stability estimate.
+
+Precisely advanced condition: the earlier missing continuous unknown
+length/potential quantifier is supplied on this literal source topology,
+with an actually sufficient calibrated local observation set and a stated
+arc/lead noncollision class. Remaining: stable noisy reconstruction and
+conditioning, alternatives that distinguish the physical collision aliases,
+recovery without a known arc, higher-rank fibre tomography, and arbitrary
+unknown topology. At unrestricted collisions, known-arc observation alone
+is decisively obstructed by (23), so that part requires richer data/prior.
+
+10. CHECKS, EVIDENCE AND CLEANUP
+
+check.py and checks.json contain bounded exact symbolic identities and
+numerical continuous-ODE checks. The symbolic checks include transfer
+reversal, the Kirchhoff collision identity, rank-one positive residue
+factorization, and the packet determinant for a free arc. Continuous-ODE
+fixtures check a nonsymmetric known potential's packet matrix, actual
+inhomogeneous BVP gluing with unit Kirchhoff signs, and the explicit
+V=x versus 1-x alias. A free-interval pole-series calculation has a proved
+tail bound. Floating checks corroborate; the universal arguments above,
+especially analytic continuation and all-pole uniqueness, do not rest on
+finite precision or finitely many computed eigenvalues.
+
+Source/provenance hashes and the immutable pin are recorded in checks.json.
+This is self-checked thinking-stage work, awaiting the owner's independent
+review; no fresh independent approval, Lean/kernel check, official
+acceptance, publication or Pro consensus is claimed. Existing approval
+applies to the predecessor interface only.
+
+Only proof and essential source/check artifacts are retained in the assigned
+durable directory. The runner-required JSON and completion sentinel are
+the only task-owned artifacts elsewhere. No worktree, build tree, archive,
+temporary checkout or downloaded dependency was created; there is nothing
+of that kind to retire. The shared repository was read only throughout.

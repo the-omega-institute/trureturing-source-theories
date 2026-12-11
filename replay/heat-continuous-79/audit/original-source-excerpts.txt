@@ -1,0 +1,39 @@
+Read directly from the saved original HTML, not from author excerpts.
+Original arXiv:2508.10121v1, SHA256 796d1615c2a1bfc7515e53a8c979d176f32c7cc172b32a3007551158fb02b802.
+No new network request made.
+
+S1
+1 Introduction v 2 v_{2}\quad e 1 e_{1} v 1 v_{1} v 3 v_{3} e 4 e_{4} v 4 v_{4} e 3 e_{3} e 2 e_{2} Figure 1: A ring with two attached edges Our inverse problem is considered on a metric graph consisting of a ring with two edges attached to two different points of the ring, see Figure 1.
+This graph Ω = { V , E } \Omega=\{V,E\} consists of four vertices, V = { v i , i = 1 , … , 4 } V=\{v_{i},i=1,...,4\} , and four edges, E = { e j , j = 1 , … , 4 } E=\{e_{j},j=1,...,4\} . We denote the boundary vertices { v 1 , v 4 } \{v_{1},v_{4}\} as Γ \Gamma .
+Denote the length of e j e_{j} by l j l_{j} . We will often identify edge e j e_{j} with the interval ( 0 , l j ) (0,l_{j}) , with arclength parametrization x x .
+We denote by ϕ j \phi_{j} the restriction of function ϕ \phi to the edge e j . e_{j}. Assume q j q_{j} is a bounded, continuous,
+real valued function for all j j . Let { ( ω n 2 , φ n ) : n ≥ 1 } \{(\omega_{n}^{2},\varphi^{n}):n\geq 1\} be the eigenvalues and normalized eigenfunctions
+of the Laplacian on Ω \Omega , with Dirichlet conditions at the boundary, and Kirchhoff-Neumann (KN) conditions at the interior vertices; thus φ n \varphi^{n} solves the following eigenvalue problem: − d 2 ​ φ n d ​ x 2 + q ⁡ ( x ) ​ φ n = ω n 2 ​ φ n on { Ω ∖ V } , -\frac{d^{2}\varphi^{n}}{dx^{2}}+q(x)\varphi^{n}={\omega}_{n}^{2}\,\varphi^{n}\quad\rm{on}\ \ \{\Omega\setminus V\}, (1.1) ∑ j ∈ J ⁡ ( v i ) ∂ φ j n ​ ( v i ) = 0 , v i ∈ V ∖ Γ , φ n | Γ = 0 , \sum_{j\in J(v_{i})}\partial\varphi^{n}_{j}(v_{i})=0,\ v_{i}\in V\setminus\Gamma,\ \varphi^{n}|_{\Gamma}=0, (1.2) φ n ​ continuous on ​ Ω . \varphi^{n}\mbox{ continuous on }\Omega. (1.3) Here φ j n \varphi^{n}_{j} is the restriction of φ n \varphi^{n} to edge e j e_{j} , and ∂ φ j n ​ ( v i ) \partial\varphi^{n}_{j}(v_{i}) denotes the derivative of φ n \varphi^{n} at v i v_{i} pointing away from v i v_{i} along e j e_{j} . Definition 1.1 . The data for the inverse problem, i.e. the items we are assumed to know, are the spectral data { ω n 2 , ∂ φ 1 n ( v 1 ) , ∂ φ 3 n ( v 2 ) : n ∈ ℕ } . \{\omega_{n}^{2},\partial\varphi^{n}_{1}(v_{1}),\partial\varphi^{n}_{3}(v_{2}):n\in\mathbb{N}\}. The inverse problem is then to determine the unknown quantities: { ( q j , l j ) : j = 1 , … , 4 } . \{(q_{j},l_{j}):j=1,...,4\}. Theorem 1 . From the data above, one can recover the set { ( l j , q j ​ ( x ) ) ; j = 1 , … , 4 } \{(l_{j},q_{j}(x));j=1,...,4\} .
+
+S2
+2 Literature review Inverse problems for differential equations on metric graphs attracted the attention of the mathematical and physical communities since the 1990s. (The book by Berkolaiko and Kuchment [ 1 ] contains an excellent list of references concerning direct and inverse spectral problem on metric graphs.)
+The first question to be asked when studying inverse problems is how to establish the uniqueness result, i.e. to characterize spectral, or scattering, or dynamical data ensuring a unique solution of the inverse problem. It was shown that inverse boundary spectral and scattering problems for differential equations on graphs with cycles do not, in general, have a unique solution [ 2 , 4 , 3 , 5 ] .
+The results on stable identification are known only for trees, and, almost exclusively for the case of boundary inputs (controls) and observations (inverse problem on trees with internal observations was studied in [ 6 ] ).
+It was proved that inverse problem on a tree and is solvable if the actuators and sensors are placed at
+all or all but one of the boundary vertices. There are two groups of uniqueness results in this direction: for trees with a priori
+known topology and lengths of the edges [ 7 , 8 , 9 ] and for trees with unknown topology [ 10 , 11 , 12 , 13 ] .
+The most significant result of [ 10 , 11 ] is developing a constructive and robust procedure for the recovery tree’s parameters, which became known as the leaf-peeling (LP) method .
+This method was extended to boundary inverse problems for various types of PDEs on trees
+in a series of our subsequent papers [ 14 , 15 , 16 , 17 , 18 , 19 ] .
+Our identification procedure is recursive and allows
+recalculating efficiently the inverse data from the
+original tree to the smaller trees, “pruning” leaves step by step up to the rooted
+edge. Because of its recursive nature, this procedure may serve as a basis for developing
+effective numerical algorithms, see, e.g. [ 20 , 21 ] as examples of successful numerical realizations. The LP method is based on the powerful boundary control (BC) method in inverse theory, see [ 25 , 26 , 23 , 22 ] ,
+which uses deep connections between controllability and identifiability of distributed parameter systems.
+The characteristic feature of the BC and LP methods is their locality . Specifically, for inverse problems on graphs, recovering the topology and other parameters of a subgraph by the LP method requires only the
+data related to that subgraph. This property gives the LP method an advantage over other methods and allows us to
+extend our
+approach to graphs with cycles. Solving control and inverse problems for differential equations on general graphs requires new developments of the BC and LP methods.
+In this paper we solve inverse spectral problem for a particular graph with cycle; however, the method we develop can be extended to general graphs, and we plan to do this in our subsequent work. Now we describe two results from the literature concerning inverse problems on the graph presented in Figure 1.
+V. Yurko (see [ 28 ] Sec. 3.1), considered the spectral problem
+( 1.1 )–( 1.3 ) together with three other spectral problems which differs by the boundary conditions: 1 ) φ 1 n ( v 1 ) = 0 , ∂ φ 4 n ( v 4 ) = 0 , 2 ) ∂ φ 1 n ( v 1 ) = 0 , φ 4 n ( v 4 ) = 0 , 3 ) ∂ φ 1 n ( v 1 ) = 0 , ∂ φ 4 n ( v 4 ) = 0 . 1)\;\varphi^{n}_{1}(v_{1})=0,\,\partial\varphi^{n}_{4}(v_{4})=0,\ 2)\;\partial\varphi^{n}_{1}(v_{1})=0,\,\varphi^{n}_{4}(v_{4})=0,\ 3)\;\partial\varphi^{n}_{1}(v_{1})=0,\,\partial\varphi^{n}_{4}(v_{4})=0. Assuming the lengths of all edges are known, he recovered the unknown potentials on all edges from the spectra of these four problems. P. Kurasov (see [ 27 ] Sec 23.3), considered the magnetic Schrödinger equation. As inverse data he took the Weyl matrix function (i.e. Dirichlet-to Neumann map computed on the graph boundary) known at two values of the magnetic flow. He assumed that spectra of the Dirichlet operators on the edges forming the cycle have no common points and proved the uniqueness of the inverse problem recovering the potential on the graph. The statement of our inverse problem and the method of its solution are quite different from these two works. We prove uniqueness for our problem, and our method does not require any conditions on the lengths of the sides. Furthermore, our constructive proof provides an algorithm to recover
+the lengths of the edges and the potential using the minimal possible data (observations).
+
+Thmprop3
+Proposition 3 . Let T > l . T>l. Then the response operator R R defined on L 2 ​ ( 0 , 2 ​ T ) L^{2}(0,2T) by ( R ​ f ) ​ ( t ) = u x f , − ​ ( 0 , t ) , t ∈ ( 0 , 2 ​ T ) , (Rf)(t)=u^{f,-}_{x}(0,t),\ t\in(0,2T), with the domain { f ∈ H 1 ​ ( 0 , 2 ​ T ) : f ⁡ ( 0 ) = 0 } \{f\in H^{1}(0,2T):\;f(0)=0\} uniquely determines l , q . l,q.

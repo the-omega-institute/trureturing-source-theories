@@ -1,0 +1,28 @@
+{
+  "query": "(all:\"quantum graph\" AND (all:\"local heat\" OR all:\"partial inverse\" OR all:\"known edge\")) OR (all:\"Sturm-Liouville\" AND all:\"cycle\" AND all:\"partial\")",
+  "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22quantum+graph%22+AND+%28all%3A%22local+heat%22+OR+all%3A%22partial+inverse%22+OR+all%3A%22known+edge%22%29%29+OR+%28all%3A%22Sturm-Liouville%22+AND+all%3A%22cycle%22+AND+all%3A%22partial%22%29&start=0&max_results=60&sortBy=submittedDate&sortOrder=descending",
+  "total": "3",
+  "entries": [
+    {
+      "id": "http://arxiv.org/abs/2101.08930v2",
+      "title": "A practical method for recovering Sturm-Liouville problems from the Weyl function",
+      "published": "2021-01-22T03:28:36Z",
+      "updated": "2021-04-15T02:11:03Z",
+      "summary": "In the paper we propose a direct method for recovering the Sturm-Liouville potential from the Weyl-Titchmarsh $m$-function given on a countable set of points. We show that using the Fourier-Legendre series expansion of the transmutation operator integral kernel the problem reduces to an infinite linear system of equations, which is uniquely solvable if so is the original problem. The solution of this linear system allows one to reconstruct the characteristic determinant and hence to obtain the eigenvalues as its zeros and to compute the corresponding norming constants. As a result, the original inverse problem is transformed to an inverse problem with a given spectral density function, for which the direct method of solution from arXiv:2010.15275 is applied.\n  The proposed method leads to an efficient numerical algorithm for solving a variety of inverse problems. In particular, the problems in which two spectra or some parts of three or more spectra are given, the problems in which the eigenvalues depend on a variable boundary parameter (including spectral parameter dependent boundary conditions), problems with a partially known potential and partial inverse problems on quantum graphs."
+    },
+    {
+      "id": "http://arxiv.org/abs/1711.05659v1",
+      "title": "An inverse problem for Sturm-Liouville operators on trees with partial information given on the potentials",
+      "published": "2017-11-15T16:40:08Z",
+      "updated": "2017-11-15T16:40:08Z",
+      "summary": "We consider Sturm-Liouville operators on geometrical graphs without cycles (trees) with singular potentials from the class $W_2^{-1}$. We suppose that the potentials are known on a part of the graph, and study the so-called partial inverse problem, which consists in recovering the potentials on the remaining part of the graph from some parts of several spectra. The main results of the paper are the uniqueness theorem and a constructive procedure for the solution of the partial inverse problem. Our method is based on the completeness and the Riesz-basis property of special systems of vector functions, and the reduction of the partial inverse problem to the complete one on a part of the graph."
+    },
+    {
+      "id": "http://arxiv.org/abs/1509.01534v2",
+      "title": "Partial inverse problems for Sturm-Liouville operators on trees",
+      "published": "2015-09-04T17:25:50Z",
+      "updated": "2016-09-11T08:27:42Z",
+      "summary": "In this paper, inverse spectral problems for Sturm-Liouville operators on a tree (a graph without cycles) are studied. We show that if the potential on an edge is known a priori, then b - 1 spectral sets uniquely determine the potential functions on a tree with b external edges. Constructive solutions, based on the method of spectral mappings, are provided for the considered inverse problems."
+    }
+  ]
+}

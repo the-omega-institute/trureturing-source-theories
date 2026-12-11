@@ -1,0 +1,238 @@
+{
+  "query": "ti:inverse AND (all:graph OR all:graphs) AND (all:cycle OR all:cycles OR all:heat)",
+  "url": "https://export.arxiv.org/api/query?search_query=ti%3Ainverse+AND+%28all%3Agraph+OR+all%3Agraphs%29+AND+%28all%3Acycle+OR+all%3Acycles+OR+all%3Aheat%29&start=0&max_results=80&sortBy=submittedDate&sortOrder=descending",
+  "total": "33",
+  "entries": [
+    {
+      "id": "http://arxiv.org/abs/2611.29644v1",
+      "title": "Inverse spectra and Wilson traces of $SU(2)$ connections on finite graphs",
+      "published": "2026-11-22T17:46:13Z",
+      "updated": "2026-11-22T17:46:13Z",
+      "summary": "We study a fixed $SU(2)$ connection on a known finite labelled simple graph through its full Laplacian spectra with independently variable positive edge weights. This family is equivalent to all vertex-simple cycle traces. For connected graphs, it determines every vertex gauge class exactly for trees and graphs with a single cyclic block that is a cycle, a theta graph, or a subdivision of a simple three-vertex-connected cubic graph. For arbitrary graphs, we describe the full fibers, including degenerate connections, and give criteria for generic uniqueness and Wilson observability under restricted edge controls."
+    },
+    {
+      "id": "http://arxiv.org/abs/2610.18081v2",
+      "title": "Optimization Inverse Spectral Problem for the Schr\u00f6dinger Operator on a Compact Graph",
+      "published": "2026-10-13T10:03:58Z",
+      "updated": "2026-10-23T14:10:32Z",
+      "summary": "We study the optimization inverse spectral problem (OISP) for the first $m$ eigenvalues of the Schr\u00f6dinger operator on a compact metric graph. We prove the existence of a solution for every strictly increasing finite set of prescribed eigenvalues. On a graph without cycles, we obtain a representation of the optimal correction as a linear combination of squared eigenfunctions, provided that the selected eigenvalues are simple and separated from the next eigenvalue. On a graph with cycles, under the same simplicity and separation assumptions, we obtain a strong limiting representation of the optimal potential in terms of eigenfunctions of approximating operators.\n  For a graph with a cycle, we give a counterexample with simple eigenvalues and linearly dependent squared eigenfunctions. We also prove that linear dependence of the squares of nonzero restrictions to an edge of eigenfunctions corresponding to distinct eigenvalues forces the potential on that edge to have an analytic representative"
+    },
+    {
+      "id": "http://arxiv.org/abs/2610.13798v2",
+      "title": "On the failure of additivity of inversion numbers for dijoins",
+      "published": "2026-10-09T16:13:29Z",
+      "updated": "2026-10-15T10:43:02Z",
+      "summary": "Let $D$ be an oriented graph. For $X \\subseteq V(D)$, the inversion of $X$ in $D$ is the oriented graph that is obtained via changing the direction of all edges which have both endpoints in $X$. The inversion number of $D$, $\\operatorname{inv}(D)$, is the minimum number of inversions necessary in order to remove all cycles from $D$. A dijoin $D_1 \\to D_2$ is the oriented graph obtained by taking disjoint copies of $D_1,D_2$ and adding edges from all $v \\in V(D_1)$ to each $u \\in V(D_2)$.\n  It was conjectured by Bang-Jensen, da Silva and Havet that $\\operatorname{inv}(D_1 \\to D_2) = \\operatorname{inv}(D_1) + \\operatorname{inv}(D_2)$ for all $D_1, D_2$. This was disproved by simultaneous constructions of various $D_1$, $D_2$ with $\\operatorname{inv}(D_1 \\to D_2) = \\operatorname{inv}(D_1)+\\operatorname{inv}(D_2)-1$. However, no known constructions achieved more than this gain of 1. Moreover, all of the constructions exploit a gap of 1 between $\\operatorname{inv}(D)$ and the minimum rank of a family of related matrices, a gap that can never be more than 1, suggesting that perhaps something close to the original conjecture might be true.\n  We prove that in fact additivity fails badly. In particular, for all $\\varepsilon>0$ we show that there exist tournaments $D_1$, $D_2$ with arbitrarily large inversion numbers such that $\\operatorname{inv}(D_1 \\to D_2) \\leq \\left(\\frac{1}{2} +\\varepsilon\\right)(\\operatorname{inv}(D_1)+\\operatorname{inv}(D_2))$."
+    },
+    {
+      "id": "http://arxiv.org/abs/2607.15568v1",
+      "title": "On Generalized von Neumann Inverse Graphs of Finite Commutative Regular Rings",
+      "published": "2026-07-17T02:23:06Z",
+      "updated": "2026-07-17T02:23:06Z",
+      "summary": "Let $R$ be a ring with identity. The generalized von Neumann inverse graph of $R$, denoted by $\u0393_{Reg}(R)$, is defined as the graph whose vertex set is $Reg(R)$, where two distinct vertices $a,b \\in R$ are adjacent if and only if $aba=a$ or $bab=b$. In this work, we consider the reduced graph $\u0393'_{Reg}(R)$ obtained by restricting the vertex set to $Reg(R)\\setminus{0_R}$, so that $\u0393_{Reg}(R) \\cong K_1 + \u0393'_{Reg}(R)$, allowing the analysis to focus on its nontrivial structure. We investigate the structure of $\u0393'_{Reg}(R)$ for finite commutative von Neumann regular rings and establish several results describing its graph-theoretic properties in relation to the algebraic structure of $R$. In particular, we derive conditions that characterize connectivity, acyclicity, and planarity, and examine structural features such as vertex degrees, girth, and the existence of pendant vertices, along with their algebraic implications. We also identify circumstances under which $\u0393'_{Reg}(R)$ exhibits specific graph classes, including paths, cycles, and wheels, as well as the presence of certain induced subgraphs. Furthermore, an explicit algorithm is provided to construct $\u0393'_{Reg}(R)$, and connections with the inclusion ideal graph of $R$ are discussed, offering additional insight into the interplay between ring-theoretic properties and graph structures."
+    },
+    {
+      "id": "http://arxiv.org/abs/2605.02514v1",
+      "title": "Graphons, Geometry, and Dynamics: Forward and Inverse Perspectives",
+      "published": "2026-05-04T12:10:33Z",
+      "updated": "2026-05-04T12:10:33Z",
+      "summary": "  In this work, we explore the interplay between graph limit theory, the geometry of underlying probability spaces, spectral theory, and network dynamical systems. We investigate two primary questions concerning forward and inverse perspectives: first, whether a graphon retains information about the geometry of the space on which it is defined, and second, whether spectral properties can distinguish graphons that originate from different geometric spaces. To address these questions, we differentiate between combinatorial equivalence and geometric structure, highlighting how these concepts are captured simultaneously by the class of pure graphons. Furthermore, we construct explicit examples of isospectral graphons -- graphons whose integral operators share the same spectrum -- that differ in their underlying geometry. By utilizing the heat kernels of Neumann- and Dirichlet-isospectral drums, we demonstrate that these graphons are not combinatorially equivalent. Finally, we establish new connections between the geometric aspects of graph limit theory and dynamical systems by analyzing a continuum Kuramoto model with graphon-defined interactions. We demonstrate that while isospectrality implies identical stability properties in certain cases, this correspondence breaks down when the differing boundary conditions of our specific Neumann and Dirichlet constructions are considered."
+    },
+    {
+      "id": "http://arxiv.org/abs/2603.15543v1",
+      "title": "Drazin Inverses and Walk Structure of Oriented Dutch Windmill Graphs",
+      "published": "2026-03-16T17:07:06Z",
+      "updated": "2026-03-16T17:07:06Z",
+      "summary": "We investigate the Drazin invertibility of adjacency matrices associated with a class of oriented graphs known as oriented Dutch windmill graphs. By analyzing walks of prescribed lengths and exploiting the structure of the minimal polynomial, we obtain explicit expressions for the Drazin inverse and determine its index. The approach combines combinatorial enumeration with algebraic matrix analysis, offering a constructive characterization that generalizes known results for paths, cycles, and bipartite graphs. Beyond its intrinsic theoretical value, the framework provides insight into discrete models governed by cyclic feedback and may serve as a basis for symbolic computation of generalized inverses in structured networks."
+    },
+    {
+      "id": "http://arxiv.org/abs/2509.15999v1",
+      "title": "Inverse Optimization Latent Variable Models for Learning Costs Applied to Route Problems",
+      "published": "2025-09-19T14:10:51Z",
+      "updated": "2025-09-19T14:10:51Z",
+      "summary": "Learning representations for solutions of constrained optimization problems (COPs) with unknown cost functions is challenging, as models like (Variational) Autoencoders struggle to enforce constraints when decoding structured outputs. We propose an Inverse Optimization Latent Variable Model (IO-LVM) that learns a latent space of COP cost functions from observed solutions and reconstructs feasible outputs by solving a COP with a solver in the loop. Our approach leverages estimated gradients of a Fenchel-Young loss through a non-differentiable deterministic solver to shape the latent space. Unlike standard Inverse Optimization or Inverse Reinforcement Learning methods, which typically recover a single or context-specific cost function, IO-LVM captures a distribution over cost functions, enabling the identification of diverse solution behaviors arising from different agents or conditions not available during the training process. We validate our method on real-world datasets of ship and taxi routes, as well as paths in synthetic graphs, demonstrating its ability to reconstruct paths and cycles, predict their distributions, and yield interpretable latent representations."
+    },
+    {
+      "id": "http://arxiv.org/abs/2509.02104v1",
+      "title": "Stability of the inverse Sturm-Liouville problem on a graph with a cycle",
+      "published": "2025-09-02T08:59:58Z",
+      "updated": "2025-09-02T08:59:58Z",
+      "summary": "In this paper, the Sturm-Liouville operators on a graph with a cycle are considered. We study the inverse spectral problem, which consists in the recovery of the potentials from several spectra and a sequence of signs related to the quasiperiodic problem on the loop. The local stability of this inverse problem on the whole graph is proved. In addition, we investigate its uniform stability."
+    },
+    {
+      "id": "http://arxiv.org/abs/2508.10121v1",
+      "title": "An inverse problem on a metric graph with cycle",
+      "published": "2025-08-13T18:36:21Z",
+      "updated": "2025-08-13T18:36:21Z",
+      "summary": "Consider a quantum graph consisting of a ring with two attached edges, and assume Kirchhoff-Neumann conditions hold at the internal vertices. Associated to this graph is a Schr\u00f6dinger type operator $L=-\u0394+q(x)$ with Dirichlet boundary conditions at the two boundary nodes. Let $\\{ \u03c9_n^2, \\ \\varphi_n(x)\\}$ be the eigenvalues and associated normalized eigenfunctions. Let $v_1$ be a boundary vertex, and $v_2$ the adjacent internal vertex. Assume we know the following data: $\\{ \u03c9_n^2,\\partial_x \\varphi_n(v_1),\\partial_x\\varphi_n(v_2)\\}.$ Here $\\partial_x\\varphi_n(v_2)$ refers to an outward normal derivative at $v_2$ along one of the edges incident to the other internal vertex. From this data we determine the following unknown quantities: the lengths of edges and the potential functions on each edge."
+    },
+    {
+      "id": "http://arxiv.org/abs/2505.07466v1",
+      "title": "On inverse dynamical and spectral problems for the wave and Schr\u00f6dinger equations on finite trees. The leaf peeling method",
+      "published": "2025-05-12T11:54:34Z",
+      "updated": "2025-05-12T11:54:34Z",
+      "summary": "Interest in inverse dynamical, spectral and scattering problems for differential equations on graphs is motivated by possible applications to nano-electronics and quantum waveguides and by a variety of other classical and quantum applications. Recently a new effective leaf peeling method has been proposed by S. Avdonin and P. Kurasov \\cite{AK} for solving inverse problems on trees (graphs without cycles). It allows recalculating efficiently the inverse data from the original tree to the smaller trees, `removing' leaves step by step up to the rooted edge. In this paper we describe the main step of the spectral and dynamical versions of the peeling algorithm -- recalculating the inverse data for the `peeled tree'."
+    },
+    {
+      "id": "http://arxiv.org/abs/2410.09736v1",
+      "title": "Inverse Fiedler vector problem of a graph",
+      "published": "2024-10-13T06:00:34Z",
+      "updated": "2024-10-13T06:00:34Z",
+      "summary": "Given a graph and one of its weighted Laplacian matrix, a Fiedler vector is an eigenvector with respect to the second smallest eigenvalue. The Fiedler vectors have been used widely for graph partitioning, graph drawing, spectral clustering, and finding the characteristic set. This paper studies how the graph structure can control the possible Fiedler vectors for different weighted Laplacian matrices. For a given tree, we characterize all possible Fiedler vectors among its weighted Laplacian matrix. As an application, the characteristic set can be anywhere on a tree, except for the set containing a single leaf. For a given cycle, we characterize all possible eigenvectors corresponding to the second or the third smallest eigenvalue."
+    },
+    {
+      "id": "http://arxiv.org/abs/2405.20000v3",
+      "title": "Combining physics-informed graph neural network and finite difference for solving forward and inverse spatiotemporal PDEs",
+      "published": "2024-05-30T12:39:38Z",
+      "updated": "2024-09-09T08:03:19Z",
+      "summary": "The great success of Physics-Informed Neural Networks (PINN) in solving partial differential equations (PDEs) has significantly advanced our simulation and understanding of complex physical systems in science and engineering. However, many PINN-like methods are poorly scalable and are limited to in-sample scenarios. To address these challenges, this work proposes a novel discrete approach termed Physics-Informed Graph Neural Network (PIGNN) to solve forward and inverse nonlinear PDEs. In particular, our approach seamlessly integrates the strength of graph neural networks (GNN), physical equations and finite difference to approximate solutions of physical systems. Our approach is compared with the PINN baseline on three well-known nonlinear PDEs (heat, Burgers and FitzHugh-Nagumo). We demonstrate the excellent performance of the proposed method to work with irregular meshes, longer time steps, arbitrary spatial resolutions, varying initial conditions (ICs) and boundary conditions (BCs) by conducting extensive numerical experiments. Numerical results also illustrate the superiority of our approach in terms of accuracy, time extrapolability, generalizability and scalability. The main advantage of our approach is that models trained in small domains with simple settings have excellent fitting capabilities and can be directly applied to more complex situations in large domains."
+    },
+    {
+      "id": "http://arxiv.org/abs/2401.08161v1",
+      "title": "Graph Structure of an Inversive Pseudorandom Number Generator over Ring $\\mathbb{Z}_{p^{e}}$",
+      "published": "2024-01-16T07:07:17Z",
+      "updated": "2024-01-16T07:07:17Z",
+      "summary": "Generating random and pseudorandom numbers with a deterministic system is a long-standing challenge in theoretical research and engineering applications. Several pseudorandom number generators based on the inversive congruential method have been designed as attractive alternatives to those based on the classical linear congruential method. This paper discloses the least period of sequences generated by iterating an inversive pseudorandom number generator over the ring $\\mathbb{Z}_e$ by transforming it into a two-order linear congruential recurrence relation. Depending on whether the sequence is periodic or ultimately periodic, all states in the domain can be attributed to two types of objects: some cycles of different lengths and one unilateral connected digraph whose structure remains unchanged concerning parameter $e$. The graph structure of the generator over the ring $\\mathbb{Z}_e$ is precisely disclosed with rigorous theoretical analysis and verified experimentally. The adopted analysis methodology can be extended to study the graph structure of other nonlinear maps."
+    },
+    {
+      "id": "http://arxiv.org/abs/2310.13884v1",
+      "title": "The inverse nullity pair problem and the strong nullity interlacing property",
+      "published": "2023-10-21T01:19:33Z",
+      "updated": "2023-10-21T01:19:33Z",
+      "summary": "The inverse eigenvalue problem studies the possible spectra among matrices whose off-diagonal entries have their zero-nonzero patterns described by the adjacency of a graph $G$. In this paper, we refer to the $i$-nullity pair of a matrix $A$ as $(\\operatorname{null}(A), \\operatorname{null}(A(i))$, where $A(i)$ is the matrix obtained from $A$ by removing the $i$-th row and column. The inverse $i$-nullity pair problem is considered for complete graphs, cycles, and trees. The strong nullity interlacing property is introduced, and the corresponding supergraph lemma and decontraction lemma are developed as new tools for constructing matrices with a given nullity pair."
+    },
+    {
+      "id": "http://arxiv.org/abs/2204.04974v4",
+      "title": "Drazin-Inverse and heat capacity for driven random walks on the ring",
+      "published": "2022-04-11T09:42:27Z",
+      "updated": "2023-07-26T12:35:29Z",
+      "summary": "We apply single and double tree-like representations of Markov jump processes on $\\mathbb{Z}_N$ for obtaining their nonequilibrium heat capacity and for taking the diffusion limit $N\\uparrow \\infty$. The main tool is a graphical representation of the Drazin-inverse of the backward generator. In that way, the combination of algebraic and graph-theoretical approaches enables an exact computation of an important nonequilibrium quantity (excess heat) for Markov jump processes."
+    },
+    {
+      "id": "http://arxiv.org/abs/2203.04317v2",
+      "title": "MICDIR: Multi-scale Inverse-consistent Deformable Image Registration using UNetMSS with Self-Constructing Graph Latent",
+      "published": "2022-03-08T18:07:47Z",
+      "updated": "2023-07-26T13:43:04Z",
+      "summary": "Image registration is the process of bringing different images into a common coordinate system - a technique widely used in various applications of computer vision, such as remote sensing, image retrieval, and, most commonly, medical imaging. Deep learning based techniques have been applied successfully to tackle various complex medical image processing problems, including medical image registration. Over the years, several image registration techniques have been proposed using deep learning. Deformable image registration techniques such as Voxelmorph have been successful in capturing finer changes and providing smoother deformations. However, Voxelmorph, as well as ICNet and FIRE, do not explicitly encode global dependencies (i.e. the overall anatomical view of the supplied image) and, therefore, cannot track large deformations. In order to tackle the aforementioned problems, this paper extends the Voxelmorph approach in three different ways. To improve the performance in case of small as well as large deformations, supervision of the model at different resolutions has been integrated using a multi-scale UNet. To support the network to learn and encode the minute structural co-relations of the given image-pairs, a self-constructing graph network (SCGNet) has been used as the latent of the multi-scale UNet - which can improve the learning process of the model and help the model to generalise better. And finally, to make the deformations inverse-consistent, cycle consistency loss has been employed. On the task of registration of brain MRIs, the proposed method achieved significant improvements over ANTs and VoxelMorph, obtaining a Dice score of 0.8013 \\pm 0.0243 for intramodal and 0.6211 \\pm 0.0309 for intermodal, while VoxelMorph achieved 0.7747 \\pm 0.0260 and 0.6071 \\pm 0.0510, respectively"
+    },
+    {
+      "id": "http://arxiv.org/abs/2201.02579v2",
+      "title": "Incidence and Laplacian matrices of wheel graphs and their inverses",
+      "published": "2022-01-06T17:14:13Z",
+      "updated": "2022-01-10T21:19:31Z",
+      "summary": "It has been an open problem to find the Moore-Penrose inverses of the incidence, Laplacian, and signless Laplacian matrices of families of graphs except trees and unicyclic graphs. Since the inverse formulas for an odd unicyclic graph and an even unicyclic graph are quite different, we consider wheel graphs as they are formed from odd or even cycles. In this article solve the open problem for wheel graphs. This work has an interesting connection to inverses of circulant matrices."
+    },
+    {
+      "id": "http://arxiv.org/abs/2201.02580v1",
+      "title": "The Inverse of the Incidence Matrix of a Unicyclic Graph",
+      "published": "2022-01-06T16:59:00Z",
+      "updated": "2022-01-06T16:59:00Z",
+      "summary": "The vertex-edge incidence matrix of a (connected) unicyclic graph G is a square matrix which is invertible if and only if the cycle of G is an odd cycle. A combinatorial formula of the inverse of the incidence matrix of an odd unicyclic graph was known. A combinatorial formula of the Moore-Penrose inverse of the incidence matrix of an even unicyclic graph is presented solving an open problem."
+    },
+    {
+      "id": "http://arxiv.org/abs/2107.00494v2",
+      "title": "Inverse problems for discrete heat equations and random walks for a class of graphs",
+      "published": "2021-07-01T14:37:00Z",
+      "updated": "2023-01-04T08:14:11Z",
+      "summary": "We study the inverse problem of determining a finite weighted graph $(X,E)$ from the source-to-solution map on a vertex subset $B\\subset X$ for heat equations on graphs, where the time variable can be either discrete or continuous. We prove that this problem is equivalent to the discrete version of the inverse interior spectral problem, provided that there does not exist a nonzero eigenfunction of the weighted graph Laplacian vanishing identically on $B$. In particular, we consider inverse problems for discrete-time random walks on finite graphs. We show that under a novel geometric condition (called the Two-Points Condition), the graph structure and the transition matrix of the random walk can be uniquely recovered from the distributions of the first passing times on $B$, or from the observation on $B$ of one realization of the random walk."
+    },
+    {
+      "id": "http://arxiv.org/abs/2105.04137v5",
+      "title": "On the inversion number of oriented graphs",
+      "published": "2021-05-10T06:37:38Z",
+      "updated": "2022-12-18T23:18:44Z",
+      "summary": "Let $D$ be an oriented graph. The inversion of a set $X$ of vertices in $D$ consists in reversing the direction of all arcs with both ends in $X$. The inversion number of $D$, denoted by ${\\rm inv}(D)$, is the minimum number of inversions needed to make $D$ acyclic. Denoting by $\u03c4(D)$, $\u03c4' (D)$, and $\u03bd(D)$ the cycle transversal number, the cycle arc-transversal number and the cycle packing number of $D$ respectively, one shows that ${\\rm inv}(D) \\leq \u03c4' (D)$, ${\\rm inv}(D) \\leq 2\u03c4(D)$ and there exists a function $g$ such that ${\\rm inv}(D)\\leq g(\u03bd(D))$. We conjecture that for any two oriented graphs $L$ and $R$, ${\\rm inv}(L\\rightarrow R) ={\\rm inv}(L) +{\\rm inv}(R)$ where $L\\rightarrow R$ is the dijoin of $L$ and $R$. This would imply that the first two inequalities are tight. We prove this conjecture when ${\\rm inv}(L)\\leq 1$ and ${\\rm inv}(R)\\leq 2$ and when ${\\rm inv}(L) ={\\rm inv}(R)=2$ and $L$ and $R$ are strongly connected. We also show that the function $g$ of the third inequality satisfies $g(1)\\leq 4$.\n  We then consider the complexity of deciding whether ${\\rm inv}(D)\\leq k$ for a given oriented graph $D$. We show that it is NP-complete for $k=1$, which together with the above conjecture would imply that it is NP-complete for every $k$. This contrasts with a result of Belkhechine et al. which states that deciding whether ${\\rm inv}(T)\\leq k$ for a given tournament $T$ is polynomial-time solvable."
+    },
+    {
+      "id": "http://arxiv.org/abs/2103.11420v2",
+      "title": "An inverse-type problem for cycles in local Cayley distance graphs",
+      "published": "2021-03-21T15:19:39Z",
+      "updated": "2021-05-08T06:53:30Z",
+      "summary": "Let $E$ be a proper symmetric subset of $S^{d-1}$, and $C_{\\mathbb{F}_q^d}(E)$ be the Cayley graph with the vertex set $\\mathbb{F}_q^d$, and two vertices $x$ and $y$ are connected by an edge if $x-y\\in E$. Let $k\\ge 2$ be a positive integer. We show that for any $\u03b1\\in (0, 1)$, there exists $q(\u03b1, k)$ large enough such that if $E\\subset S^{d-1}\\subset \\mathbb{F}_q^d$ with $|E|\\ge \u03b1q^{d-1}$ and $q\\ge q(\u03b1, k)$, then for each vertex $v$, there are at least $c(\u03b1, k)q^{\\frac{(2k-1)d-4k}{2}}$ cycles of length $2k$ with distinct vertices in $C_{\\mathbb{F}_q^d}(E)$ containing $v$. This result is the inverse version of a recent result due to Iosevich, Jardine, and McDonald (2021)."
+    },
+    {
+      "id": "http://arxiv.org/abs/2010.14283v1",
+      "title": "Associahedra, cyclohedra and inversion of power series",
+      "published": "2020-10-27T13:32:49Z",
+      "updated": "2020-10-27T13:32:49Z",
+      "summary": "We introduce the Hopf monoid of sets of cycles and paths, which contains the Fa\u00e0 di Bruno Hopf monoid as a submonoid. We give cancellation-free and grouping-free formulas for its antipode, one in terms of tubings and one in terms of \\emph{pointed} noncrossing partitions. We provide an explicit description of the group of characters of this Hopf monoid in terms of pairs of power series. Using graph associahedra, we relate paths and cycles to associahedra and cyclohedra, respectively. We give formulas for inversion in the group of characters in terms of the faces of these polytopes."
+    },
+    {
+      "id": "http://arxiv.org/abs/2007.07042v3",
+      "title": "Inverse Tur\u00e1n numbers",
+      "published": "2020-07-14T14:02:19Z",
+      "updated": "2021-01-27T14:06:07Z",
+      "summary": "For given graphs $G$ and $F$, the Tur\u00e1n number $ex(G,F)$ is defined to be the maximum number of edges in an $F$-free subgraph of $G$. Foucaud, Krivelevich and Perarnau and later independently Briggs and Cox introduced a dual version of this problem wherein for a given number $k$, one maximizes the number of edges in a host graph $G$ for which $ex(G,H) < k$.\n  Addressing a problem of Briggs and Cox, we determine the asymptotic value of the inverse Tur\u00e1n number of the paths of length $4$ and $5$ and provide an improved lower bound for all paths of even length. Moreover, we obtain bounds on the inverse Tur\u00e1n number of even cycles giving improved bounds on the leading coefficient in the case of $C_4$. Finally, we give multiple conjectures concerning the asymptotic value of the inverse Tur\u00e1n number of $C_4$ and $P_{\\ell}$, suggesting that in the latter problem the asymptotic behavior depends heavily on the parity of $\\ell$."
+    },
+    {
+      "id": "http://arxiv.org/abs/1905.05067v1",
+      "title": "Dynamic Matrix Inverse: Improved Algorithms and Matching Conditional Lower Bounds",
+      "published": "2019-05-13T14:47:53Z",
+      "updated": "2019-05-13T14:47:53Z",
+      "summary": "The dynamic matrix inverse problem is to maintain the inverse of a matrix undergoing element and column updates. It is the main subroutine behind the best algorithms for many dynamic problems whose complexity is not yet well-understood, such as maintaining the largest eigenvalue, rank and determinant of a matrix and maintaining reachability, distances, maximum matching size, and $k$-paths/cycles in a graph. Understanding the complexity of dynamic matrix inverse is a key to understand these problems.\n  In this paper, we present (i) improved algorithms for dynamic matrix inverse and their extensions to some incremental/look-ahead variants, and (ii) variants of the Online Matrix-Vector conjecture [Henzinger et al. STOC'15] that, if true, imply that these algorithms are tight. Our algorithms automatically lead to faster dynamic algorithms for the aforementioned problems, some of which are also tight under our conjectures, e.g. reachability and maximum matching size (closing the gaps for these two problems was in fact asked by Abboud and V. Williams [FOCS'14]). Prior best bounds for most of these problems date back to more than a decade ago [Sankowski FOCS'04, COCOON'05, SODA'07; Kavitha FSTTCS'08; Mucha and Sankowski Algorithmica'10; Bosek et al. FOCS'14].\n  Our improvements stem mostly from the ability to use fast matrix multiplication ``one more time'', to maintain a certain transformation matrix which could be maintained only combinatorially previously (i.e. without fast matrix multiplication). Oddly, unlike other dynamic problems where this approach, once successful, could be repeated several times (``bootstrapping''), our conjectures imply that this is not the case for dynamic matrix inverse and some related problems. However, when a small additional ``look-ahead'' information is provided we can perform such repetition to drive the bounds down further."
+    },
+    {
+      "id": "http://arxiv.org/abs/1711.09216v2",
+      "title": "On the Inverse of Forward Adjacency Matrix",
+      "published": "2017-11-25T08:31:44Z",
+      "updated": "2018-03-06T11:38:31Z",
+      "summary": "During routine state space circuit analysis of an arbitrarily connected set of nodes representing a lossless LC network, a matrix was formed that was observed to implicitly capture connectivity of the nodes in a graph similar to the conventional incidence matrix, but in a slightly different manner. This matrix has only 0, 1 or -1 as its elements. A sense of direction (of the graph formed by the nodes) is inherently encoded in the matrix because of the presence of -1. It differs from the incidence matrix because of leaving out the datum node from the matrix. Calling this matrix as forward adjacency matrix, it was found that its inverse also displays useful and interesting physical properties when a specific style of node-indexing is adopted for the nodes in the graph. The graph considered is connected but does not have any closed loop/cycle (corresponding to closed loop of inductors in a circuit) as with its presence the matrix is not invertible. Incidentally, by definition the graph being considered is a tree. The properties of the forward adjacency matrix and its inverse, along with rigorous proof, are presented."
+    },
+    {
+      "id": "http://arxiv.org/abs/1711.05659v1",
+      "title": "An inverse problem for Sturm-Liouville operators on trees with partial information given on the potentials",
+      "published": "2017-11-15T16:40:08Z",
+      "updated": "2017-11-15T16:40:08Z",
+      "summary": "We consider Sturm-Liouville operators on geometrical graphs without cycles (trees) with singular potentials from the class $W_2^{-1}$. We suppose that the potentials are known on a part of the graph, and study the so-called partial inverse problem, which consists in recovering the potentials on the remaining part of the graph from some parts of several spectra. The main results of the paper are the uniqueness theorem and a constructive procedure for the solution of the partial inverse problem. Our method is based on the completeness and the Riesz-basis property of special systems of vector functions, and the reduction of the partial inverse problem to the complete one on a part of the graph."
+    },
+    {
+      "id": "http://arxiv.org/abs/1706.07193v1",
+      "title": "Continuum Limit of Posteriors in Graph Bayesian Inverse Problems",
+      "published": "2017-06-22T07:39:51Z",
+      "updated": "2017-06-22T07:39:51Z",
+      "summary": "We consider the problem of recovering a function input of a differential equation formulated on an unknown domain $M$. We assume to have access to a discrete domain $M_n=\\{x_1, \\dots, x_n\\} \\subset M$, and to noisy measurements of the output solution at $p\\le n$ of those points. We introduce a graph-based Bayesian inverse problem, and show that the graph-posterior measures over functions in $M_n$ converge, in the large $n$ limit, to a posterior over functions in $M$ that solves a Bayesian inverse problem with known domain.\n  The proofs rely on the variational formulation of the Bayesian update, and on a new topology for the study of convergence of measures over functions on point clouds to a measure over functions on the continuum. Our framework, techniques, and results may serve to lay the foundations of robust uncertainty quantification of graph-based tasks in machine learning. The ideas are presented in the concrete setting of recovering the initial condition of the heat equation on an unknown manifold."
+    },
+    {
+      "id": "http://arxiv.org/abs/1602.03102v1",
+      "title": "Cycle-based Cluster Variational Method for Direct and Inverse Inference",
+      "published": "2016-02-09T18:03:58Z",
+      "updated": "2016-02-09T18:03:58Z",
+      "summary": "We elaborate on the idea that loop corrections to belief propagation could be dealt with in a systematic way on pairwise Markov random fields, by using the elements of a cycle basis to define region in a generalized belief propagation setting. The region graph is specified in such a way as to avoid dual loops as much as possible, by discarding redundant Lagrange multipliers, in order to facilitate the convergence, while avoiding instabilities associated to minimal factor graph construction. We end up with a two-level algorithm, where a belief propagation algorithm is run alternatively at the level of each cycle and at the inter-region level. The inverse problem of finding the couplings of a Markov random field from empirical covariances can be addressed region wise. It turns out that this can be done efficiently in particular in the Ising context, where fixed point equations can be derived along with a one-parameter log likelihood function to minimize. Numerical experiments confirm the effectiveness of these considerations both for the direct and inverse MRF inference."
+    },
+    {
+      "id": "http://arxiv.org/abs/1509.01534v2",
+      "title": "Partial inverse problems for Sturm-Liouville operators on trees",
+      "published": "2015-09-04T17:25:50Z",
+      "updated": "2016-09-11T08:27:42Z",
+      "summary": "In this paper, inverse spectral problems for Sturm-Liouville operators on a tree (a graph without cycles) are studied. We show that if the potential on an edge is known a priori, then b - 1 spectral sets uniquely determine the potential functions on a tree with b external edges. Constructive solutions, based on the method of spectral mappings, are provided for the considered inverse problems."
+    },
+    {
+      "id": "http://arxiv.org/abs/1311.2862v1",
+      "title": "Inverse scattering problem for Sturm-Liouville operator on non-compact A-graph. Uniqueness result",
+      "published": "2013-11-12T18:08:55Z",
+      "updated": "2013-11-12T18:08:55Z",
+      "summary": "In a finite-dimensional Euclidian space we consider a connected metric graph with the following property: each two cycles can have at most one common point. Such graphs are called A-graphs. On noncompact A-graph we consider a scattering problem for Sturm-Liouville differential operator with standard matching conditions in the internal vertices. Transport, spectral and scattering problems for differential operators on graphs appear frequently in mathematics, natural sciences and engineering. In particular, direct and inverse problems for such operators are used to construct and study models in mechanics, nano-electronics, quantum computing and waveguides. The most complete results on (both direct and inverse) spectral problems were achieved in the case of Sturm-Liouville operators on compact graphs, in the noncompact case there are no similar general results. In this paper, we establish some properties of the spectral characteristics and investigate the inverse problem of recovering the operator from the scattering data. A uniqueness theorem for such inverse problem is proved."
+    },
+    {
+      "id": "http://arxiv.org/abs/1309.5360v3",
+      "title": "An inverse problem for the differential operator on the graph with a cycle with different orders on different edges",
+      "published": "2013-09-20T19:48:28Z",
+      "updated": "2014-01-12T18:12:00Z",
+      "summary": "We consider a variable order differential operator on a graph with a cycle. We study the inverse spectral problem for this operator by the system of spectra. The main results of the paper are the uniqueness theorem and the constructive procedure for the solution of the inverse problem."
+    },
+    {
+      "id": "http://arxiv.org/abs/1202.2491v1",
+      "title": "Analysis of inverse stochastic resonance and the long-term firing of Hodgkin-Huxley neurons with Gaussian white noise",
+      "published": "2012-02-12T06:22:12Z",
+      "updated": "2012-02-12T06:22:12Z",
+      "summary": "In previous articles we have investigated the firing properties of the standard Hodgkin-Huxley (HH) systems of ordinary and partial differential equations in response to input currents composed of a drift (mean) and additive Gaussian white noise. For certain values of the mean current, as the noise amplitude increased from zero, the firing rate exhibited a minimum and this phenomenon was called inverse stochastic resonance (ISR). Here we analyse the underlying transitions from a stable equilibrium point to the limit cycle and vice-versa. Focusing on the case of a mean input current density $\u03bc=6.8$ at which repetitive firing occurs and ISR had been found to be pronounced, some of the properties of the corresponding stable equilibrium point are found. A linearized approximation around this point has oscillatory solutions from whose maxima spikes tend to occur. A one dimensional diffusion is also constructed for small noise based on the correlations between the pairs of HH variables and the small magnitudes of the fluctuations in two of them.\n  Properties of the basin of attraction of the limit cycle (spike) are investigated heuristically and also the nature of distribution of spikes at very small noise corresponding to trajectories which do not ever enter the basin of attraction of the equilibrium point. Long term trials of duration 500000 ms are carried out for values of the noise parameter $\u03c3$ from 0 to 2.0, with results appearing in Section 3. The graph of mean spike count versus $\u03c3$ is divided into 4 regions $R_1,...,R_4,$ where $R_3$ contains the minimum associated with ISR."
+    },
+    {
+      "id": "http://arxiv.org/abs/1010.0094v1",
+      "title": "An Inverse Spectral Theorem",
+      "published": "2010-10-01T08:35:27Z",
+      "updated": "2010-10-01T08:35:27Z",
+      "summary": "We prove a substantial extension of an inverse spectral theorem of Ambarzumyan, and show that it can be applied to arbitrary compact Riemannian manifolds, compact quantum graphs and finite combinatorial graphs, subject to the imposition of Neumann (or Kirchhoff) boundary conditions."
+    }
+  ]
+}
