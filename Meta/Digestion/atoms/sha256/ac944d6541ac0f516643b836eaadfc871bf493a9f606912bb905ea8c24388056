@@ -1,0 +1,75 @@
+**Proposition 82.8 (Causal expected-shot testing and estimation).** For the
+pair in (82.1), every private causal binary heat policy with finite worst
+expected shot count satisfies (82.15) for its full stopped transcript.
+Uniform sup-norm accuracy at risk $0\le\alpha<1/2$ therefore forces (82.2)
+for all sufficiently small $\varepsilon$, both on the fixed subclass and
+on the original class. Every deterministic uniform cap obeys the same bound.
+
+Proof.
+
+Fix the pair from (82.1) before drawing the seed. For every permitted
+unit complex packet and finite age, the actual Bernoulli parameters obey
+
+$$
+|p_V(t,u)-p_W(t,u)|\le\delta_n:=Ce^{-cn}.
+$$
+
+This follows directly from the compressed operator norm, without
+normalizing the probabilities or replacing the readout by a vector.
+Couple the two seeds identically. Until the first different binary
+reply, the two histories, next queries and stopping decisions agree.
+When both continue at a matching history, couple the next Bernoulli
+replies maximally; the conditional mismatch probability is at most
+$\delta_n$.
+
+Let $N_V$ denote the shot count under V in this coupling. For every j,
+
+$$
+\begin{aligned}
+\mathbb P(\text{first mismatch is at shot }j)&\le\delta_n\mathbb P(\text{histories agree before }j,\ N_V\ge j)\\
+&\le\delta_n\mathbb P_V(N\ge j).
+\end{aligned}
+$$
+
+If the worst expected count is infinite, (82.2) is immediate. Otherwise
+the counts are finite almost surely under both hypotheses. On the event
+of no mismatch the full stopped transcripts, including decisions and
+the terminal estimate, agree. The coupling inequality and the tail-sum
+formula, including possible stopping before any shot, therefore give
+
+$$
+\operatorname{TV}(\mathbb P_V,\mathbb P_W)\le\delta_n\sum_{j\ge1}\mathbb P_V(N\ge j)=\delta_n\mathbb E_VN.\tag{82.15}
+$$
+
+The nonnegative sum is justified by monotone convergence; there is no
+replacement of expected cost by a pathwise cap. Hiding the seed,
+recording actions or stop markers, or applying a common
+source-independent censoring kernel cannot increase TV. The estimate
+is thus valid for the same completed-transcript experiment as §81.4.
+
+Choose
+
+$$
+n=\left\lfloor\left(\frac{2b}{3\varepsilon}\right)^{1/\gamma}\right\rfloor.
+$$
+
+For sufficiently small epsilon this exceeds $n_0$ and is at least half
+the expression inside the floor. The pair has separation at least
+$3\varepsilon>2\varepsilon$. Assign an estimate to the nearer candidate, with
+any fixed tie rule. Uniform epsilon accuracy with risk alpha makes
+both resulting testing errors at most alpha, so
+
+$$
+\operatorname{TV}(\mathbb P_V,\mathbb P_W)\ge1-2\alpha.
+$$
+
+Combining this with (82.15) gives
+
+$$
+\sup_{U\in\mathcal K_{\gamma,M}}\mathbb E_UN\ge(1-2\alpha)C^{-1}e^{cn}\ge\exp(c_\alpha\varepsilon^{-1/\gamma}).
+$$
+
+after decreasing $\varepsilon_0$ and the positive exponential constant.
+A deterministic uniform cap bounds this supremum from above, so it
+must obey the same necessary lower bound. This proves (82.2).
+

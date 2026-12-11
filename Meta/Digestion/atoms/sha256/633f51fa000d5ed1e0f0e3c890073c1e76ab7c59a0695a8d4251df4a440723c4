@@ -1,0 +1,83 @@
+**Lemma 82.4 (Entire endpoint data and zero-free-line modulus).** The endpoint
+solutions defined below are entire of order at most $1/2$, have real Taylor
+coefficients continuous in $V$, obey the uniform growth bound (82.8), and
+satisfy (82.9) with one $\sigma_0>0$ for the entire fixed compact class.
+
+Proof.
+
+On the actual $p_1$ coordinate $0\le x\le1$, beginning at v, define $c_V(x,z)$
+and $s_V(x,z)$ by
+
+$$
+u''=(V-z)u,\qquad(c_V(0,z),c'_V(0,z))=(1,0),\qquad(s_V(0,z),s'_V(0,z))=(0,1).
+$$
+
+Write $c_V(z)=c_V(1,z)$ and $s_V(z)=s_V(1,z)$. The first-order system's
+Picard series converges uniformly on compact z-disks: the jth iterated
+integral is bounded by a constant to the jth power divided by j! on
+each such disk. Thus these endpoint functions are entire in z. For
+$q=\sqrt{1+|z|}$, the vector $(u,u\prime/q)$ solves a system with matrix
+
+$$
+\begin{pmatrix}0&q\\(V-z)/q&0\end{pmatrix},
+$$
+
+whose norm is at most Cq uniformly on [0,1]. Both scaled initial vectors
+have bounded norm. Gronwall gives
+
+$$
+|c_V(z)|+|s_V(z)|\le C\exp(C\sqrt{1+|z|}).\tag{82.8}
+$$
+
+The entire order is at most 1/2. The reality of V gives
+$c_V(\bar z)=\overline{c_V(z)}$ and $s_V(\bar z)=\overline{s_V(z)}$; hence their
+Taylor coefficients at zero are real. The Volterra equations and
+Gronwall also imply continuity in V in the uniform norm, uniformly
+on every compact z-disk. Cauchy's coefficient formula then proves
+continuity of every Taylor coefficient in V.
+
+There exists $\sigma_0>0$ such that
+
+$$
+|s_V(a+iy)|\ge\sigma_0\qquad(V\in\mathcal K_{\gamma,M},\ y\in\mathbb R).\tag{82.9}
+$$
+
+First, $s_V(z)=0$ exactly at the isolated pendant's DD eigenvalues:
+a nonzero solution with zero values at both ends is a scalar multiple
+of $s_V(x,z)$. Self-adjointness makes these eigenvalues real, and the
+Dirichlet Poincaré inequality gives $\lambda_1^{DD}\ge\pi^2+1/2$. Our choice
+$a<\pi^2$ excludes zeros on the entire line. For any fixed Y_0, compactness
+of $\mathcal K_{\gamma,M}$, continuity in V and y, and this absence of zeros give
+a positive minimum for $|y|\le Y_0$.
+
+To control unbounded y uniformly, let $\kappa^2=-z$ with $\operatorname{Re}\kappa=r>0$.
+For large |y|, $r\ge c\sqrt{|y|}$ and $|\kappa|$ is comparable to $\sqrt{|y|}$.
+The exact Volterra equation is
+
+$$
+s_V(x,z)=\frac{\sinh(\kappa x)}\kappa+\int_0^x\frac{\sinh(\kappa(x-t))}\kappa V(t)s_V(t,z)\,dt.
+$$
+
+Since $|\sinh(\kappa h)|\le e^{rh}$ for $h\ge0$, Gronwall gives
+
+$$
+e^{-rx}|s_V(x,z)|\le|\kappa|^{-1}\exp(\|V\|_\infty/|\kappa|).
+$$
+
+Substitution back in the integral gives
+
+$$
+\left|s_V(1,z)-\frac{\sinh\kappa}\kappa\right|\le C\frac{e^r}{|\kappa|^2}.
+$$
+
+Also $|\sinh\kappa|\ge\sinh r\ge e^r/3$ for sufficiently large r.
+Increasing Y_0 uniformly therefore yields
+
+$$
+|s_V(a+iy)|\ge\frac{e^r}{6|\kappa|},\qquad |y|\ge Y_0.
+$$
+
+This lower bound tends uniformly to infinity as |y| grows. Together
+with the compact portion it proves (82.9). It is the modulus that has
+a positive lower bound; no real positivity of a complex $s_V$ is asserted.
+

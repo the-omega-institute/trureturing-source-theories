@@ -1,0 +1,61 @@
+**Proposition 82.7 (Antipodal physical alternatives).** For every fixed
+$0<\gamma\le1$ and $M>0$, the fixed compact class $\mathcal K_{\gamma,M}$
+contains, for every sufficiently large integer $n$, alternatives symmetric
+about $1$ with exactly the separation and all-age compressed error in (82.1).
+All lengths, the other three potentials and the distance $d=1/4$ are fixed.
+
+Proof.
+
+Fix a real nonnegative $\psi\in C_c^\infty((1/4,3/4))$ with maximum
+one, regarded as zero on all of R. Split K into n cells of length
+$\ell/n$, where $\ell=1/2$, and in the jth cell put
+
+$$
+\psi_{j,n}(x)=\psi\left(\frac{n(x-1/4)}\ell-(j-1)\right),\qquad j=1,\ldots,n.
+$$
+
+These supports are disjoint, with gaps at least $\ell/(2n)$. Define, for
+$x=(x_1,\ldots,x_n)\in[-1,1]^n$,
+
+$$
+V_x(r)=1+bn^{-\gamma}\sum_{j=1}^nx_j\psi_{j,n}(r).
+$$
+
+The variable r here is the pendant coordinate. Choose
+$b>0$ once, small enough that $b\le1/2$ and $bC_{\psi,\gamma}\le M$. Such a
+constant $C_{\psi,\gamma}$ independent of n exists as follows. On one
+support, or between a support and its zero complement, the scaled
+global Hölder estimate is $b\ell^{-\gamma}[\psi]_\gamma$. Between two
+different supports, the difference is at most $2bn^{-\gamma}$ and their
+distance is at least $\ell/(2n)$; the quotient is therefore at most
+$2b(2/\ell)^\gamma$. These cases also cover signed coefficients $x_j$.
+They prove that every V_x belongs to $\mathcal K_{\gamma,M}$, including $\gamma=1$.
+
+Map x to the first m real Taylor coefficients of each of $c_{V_x}$
+and $s_{V_x}$. This is a continuous map
+
+$$
+\mathcal F:\partial([-1,1]^n)\longrightarrow\mathbb R^{2m}.
+$$
+
+Set $\kappa_0=1/(8B)$ and $L=\kappa_0n$. For all sufficiently large n,
+$L\ge1$ and $2\lceil B\kappa_0n\rceil\le n-1$. The map
+
+$$
+S^{n-1}\longrightarrow\partial([-1,1]^n),\qquad v\longmapsto v/\|v\|_\infty,
+$$
+
+is an odd homeomorphism, with inverse $x\mapsto x/\|x\|_2$. Compose F
+with it, pad by zero coordinates if $2m<n-1$, and apply Borsuk–Ulam
+on $S^{n-1}$. There is a boundary point x with $\mathcal F(x)=\mathcal F(-x)$.
+
+Since $\|x\|_\infty=1$ and every bump has height one,
+
+$$
+\|V_x-V_{-x}\|_\infty=2bn^{-\gamma}.
+$$
+
+The equality of the two Taylor lists permits (82.14), with
+$L=\kappa_0n$. Taking $V_n=V_x$ and $W_n=V_{-x}$ proves (82.1), with
+some $c>0$. All other edge potentials and every length are unchanged.
+

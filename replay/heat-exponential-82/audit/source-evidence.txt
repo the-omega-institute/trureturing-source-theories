@@ -1,0 +1,113 @@
+Source evidence for the independent single-claim heat audit
+
+Authoritative repository, read only:
+  /Users/macstudio/omega/trureturing-source-theories
+  HEAD and requested source pin:
+  18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5
+
+The following working-file bytes were compared with the exact pinned
+git show bytes and found identical. Git reads used GIT_NO_LAZY_FETCH=1
+and GIT_OPTIONAL_LOCKS=0. No historical traversal or fetch was needed.
+
+1. docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_II.md
+   104440 bytes
+   SHA-256: 5b2009fa18ce6dd216ad3c863251357f3114fae2070822b63d578c035e0245b2
+   Read §§79–81. Especially Definition 79.1 (literal four-edge experiment,
+   antilinear-first inner product and calibrated packet curves), Theorem
+   79.2 (designated clean pendant; actual interval and pendant DN in
+   equation (79.2)), Proposition 80.1 (fixed lengths and retained
+   uniqueness), Lemma 80.2 (form domain and g), Lemma 80.4 (literal
+   binary effect), Theorem 80.5 (causal private seed), Proposition 81.1
+   (whole-arc unit complex packet, all finite ages, no energy bound),
+   Theorem 81.5 (expected cost and completed transcripts), Corollary
+   81.6 (same fixed Hölder class and polynomial necessary rate), and
+   §81.6 (existing attribution and scope). No curve uniqueness theorem
+   is substituted for a quantitative statistical estimate.
+
+2. docs/develop/theory/RECURSIVE_RELATIONAL_OBSERVATION.md
+   2935712 bytes
+   SHA-256: b3ced54793bbc3a0892954961b56e631b5b5965d407bbe384178d9cb6116d39f
+   Read Theorem 15.6 and its proof (lines 3425–3480 at this pin).
+   It already states the minimum continuous real auxiliary dimension
+   for the antipodal quotient and explicitly proves the Borsuk–Ulam
+   antipodal-coincidence obstruction for maps S^k -> R^m, m<=k,
+   by padding coordinates. It credits Matoušek, Theorem 2.1.1 BU1a,
+   pp. 23–24, and Hatcher, Corollary 2B.7, p. 176. This audit uses
+   that classical coincidence form after the cube homeomorphism;
+   it does not claim to invent the topological obstruction.
+
+Candidate inputs, not authoritative mathematical evidence:
+  heat-entire-transfer-proof.txt
+  9260 bytes; SHA-256
+  0bd298fe0534ec09abcb6c6ba08be9ff60a6414f71565105758ef752f7f30594
+
+  heat-contour-proof-coordinator.txt
+  10398 bytes; SHA-256
+  3dfe9fe60bb3c32a406366698867e621bddf0221d42700a2e679a72a585292cb
+
+  heat-entire-pro/answer.txt
+  10784 bytes; SHA-256
+  d8886f8e07cd2f3a917f3cfadbeed645093f0a24eb0078065c680c7d8caaebc8
+
+The supplied earlier opinion was independently checked at each bridge.
+No new oracle or Pro request was made. The expanded proof is the
+auditor's direct analytic reconstruction of this scoped argument.
+
+External antecedents actually checked:
+
+A. Niculae Mandache, Exponential instability in an inverse problem
+   for the Schrödinger equation, Inverse Problems 17 (2001), no. 5,
+   1435–1444. DOI: 10.1088/0266-5611/17/5/313.
+   https://doi.org/10.1088/0266-5611/17/5/313
+   Live Crossref record read at:
+   https://api.crossref.org/works/10.1088/0266-5611/17/5/313
+   Confirms author, title, volume, issue, pages and DOI; online date
+   30 August 2001 and print date October 2001.
+
+   The live publisher article request returned HTTP 403. A previously
+   saved original publisher HTML was read directly from
+   /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/crossdomain-dec06-round11/calderon-review/sources/mandache-original.html
+   SHA-256: 99df7e4a5081bf28b5a64704bdc5f1984f373d2c9f8864dc51a78be529469a87
+   The saved object is article/abstract HTML, not the full paper PDF.
+   It states determination of the potential from the Schrödinger DN
+   map is severely ill posed and that logarithmic stability is optimal
+   up to the exponent. The compression/net/packing attribution to
+   Mandache is additionally explicit in KRS's original Theorem 3.3.
+   No exact unverified theorem number or ring result is attributed to
+   the inaccessible full Mandache article.
+
+B. Herbert Koch, Angkana Rüland, Mikko Salo, On instability mechanisms
+   for inverse problems. Exact version arXiv:2012.01855v4, revised
+   23 June 2025; first submission 3 December 2020. Ars Inveniendi
+   Analytica (2025), Revised Paper No. 1, 94 pp.
+   DOI: 10.15781/kvf0-ds86.
+   https://arxiv.org/abs/2012.01855v4
+   https://arxiv.org/html/2012.01855v4
+   Both original pages were retrieved and read, with relevant portions
+   extracted directly from the v4 HTML (math alttext retained).
+
+   §1.1: analytic smoothing as an instability mechanism, with
+   Mandache and Di Cristo–Rondi as earlier Calderón antecedents.
+   §3.1, Theorem 3.3 ([Ma01]): a compact parameter set with more
+   epsilon-separated points than a delta-net for its image yields
+   parameters separated by epsilon whose images differ by at most
+   2delta. The proof is the pigeonhole argument and explicitly
+   identifies itself as Mandache's second instability step.
+   Lemma 3.7(b): polynomial parameter entropy and exponential data
+   entropy compression imply a logarithmic lower bound for an inverse
+   modulus. This supplies context, not the sharper topological
+   finite-moment matching used here.
+   §5.2: backward heat equation, a different unknown and measurement
+   model. It is not a theorem about the fresh binary pendant-potential
+   experiment being audited. No such direct application is asserted.
+   A search of the full v4 HTML text for Borsuk/antipod found no
+   occurrence; this is only a bounded text search, not a priority proof.
+
+Project antecedent search also included manuscript searches for the
+Kirchhoff graph, Mandache/KRS references, entire pendant transfer and
+pendant Taylor matching. Related passive graph diffusion and nonlinear
+Calderón manuscripts contain background DN elimination or separate
+instability results; they were not assumed to prove the present
+single-pendant statistical bound. The exact mathematical antecedents
+needed here are identified above. No exhaustive literature search,
+novelty certification or official acceptance is inferred.

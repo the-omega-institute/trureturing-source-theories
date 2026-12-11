@@ -1,0 +1,119 @@
+Verdict: APPROVE.
+
+Approved claim: on the actual fixed four-edge Kirchhoff ring of Theory
+§§79–81 at 18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5, for every fixed
+0<gamma<=1 and M>0, uniform sup-norm accuracy epsilon with fixed risk
+alpha<1/2 in the original causal fresh binary heat-effect experiment
+requires worst-case expected shots at least exp(c_alpha epsilon^(-1/gamma))
+for sufficiently small epsilon. A deterministic uniform cap obeys the
+same necessary bound. No logarithmic loss is needed for this separated
+single-pendant problem. The attached complete proof establishes this
+on a localized compact subclass of the original C_{gamma,M}, with
+fixed support distance 1/4 from the whole observed arc.
+
+No substantive mathematical defect found in the candidate mechanism.
+The supplied Pro opinion was treated as an input to check, not as
+verification. Its three requested expansions are correct and are
+included in append-ready-proof.txt, together with the actual scalar
+core reduction and all statistical quantifiers. Approval applies to
+the single scoped claim above, not the draft's suggested general
+transfer language or a claim of literature priority.
+
+Independent checks and their implications:
+
+1. Actual pin and physical model. HEAD was the requested pin. The
+two relevant current manuscript files were compared byte for byte
+with git show at that pin, with no lazy fetching or optional locks.
+Theorem 79.2, equation (79.2), Lemma 80.2 and Proposition 81.1 give
+the geometry, correct DN sign, spectral floor and experiment used.
+The other arc and designated pendant 0 retain their disjoint DD
+spectra; pendant 1 may collide freely. The perturbations leave all
+lengths and all other edge potentials unchanged. Edgewise potential
+continuity does not require equality across a vertex.
+
+2. Spectral line. The explicit choice a=1/[2(3+sqrt(2))²]=g/2
+satisfies 0<a<min(g,pi²). There is no need to change the physical
+floor. The DD lower bound on the varied pendant is actually pi²+1/2.
+
+3. Weak conjugation. With antilinear-first forms the perturbation is
+-xi f' conj(phi')u + xi f' conj(phi)u' - xi²(f')² conj(phi)u.
+For B=(A_V+|y|)^(-1/2), the sandwiched inverse is uniformly bounded
+when xi=theta sqrt(|y|). The exact identity is
+e^(xi f)R_V(z)e^(-xi f)=B T_xi^(-1)B. It follows by solving the
+weak equation, without assuming operator-domain preservation or
+commutation of B with the weights. Continuous vertex multipliers
+preserve the actual Kirchhoff form domain. The two off-diagonal
+factors give |y|^(-2) exp(-c sqrt(|y|)), with fixed c>0.
+
+4. Fourier inversion. Duhamel makes the compressed semigroup
+difference norm continuous at zero with value zero; its exponential
+weight extended by zero to negative ages is norm L¹. The bounded
+perturbation resolvent identity gives an L¹ Fourier transform.
+Norm-valued inversion therefore includes every age, including zero.
+No individual-semigroup norm continuity at zero is presumed.
+
+5. Actual pendant elimination. Coordinate x begins at v_1, hence
+u'(0)=-m_V u(v_1), m_V=c_V/s_V. The pendant weak boundary term is
+-conj(phi(v_1))u'(0)=+m_V conj(phi(v_1))u(v_1). This matches the
+positive diagonal addition in the source's equation (79.2). Reduced
+core inversion is equivalent to the full graph problem, including
+vertex form-dual sources. The difference is precisely
+(m_W-m_V) k_V(z) k_W(z)^T, with bilinear transpose. Uniform trace
+and form-resolvent estimates bound both factors on the whole line.
+Auxiliary vertex sources do not enlarge the observation experiment.
+
+6. Denominator. The whole line contains no zero of s_V. Compactness
+of the closed bounded Hölder family proves the uniform bound on its
+bounded portion. The uniform large-imaginary-frequency Volterra
+estimate gives |s_V|>=exp(Re sqrt(-z))/(6|sqrt(-z)|). Thus
+inf_{V,y}|s_V(a+iy)|>0. This is a modulus bound, not an incorrect
+claim that a complex denominator is real positive.
+
+7. Entire data and dimension. The scaled first-order system yields
+uniform entire order at most 1/2 for both endpoint solutions. Their
+Taylor coefficients are real and depend continuously on V. At
+R=A L², matching M=ceil(BL) coefficients of EACH solution suffices:
+there are at most 2M real constraints, including degree zero, not
+4M and not O(L log L). The quotient is formed only on its zero-free
+line. B absorbs the numerator's extra exponential growth.
+
+8. Antipodal physical pair. The cube boundary, not the Euclidean
+sphere alone, ensures an amplitude coordinate of absolute value
+one. Its odd homeomorphism with S^(n-1) permits Borsuk–Ulam when
+2M<=n-1. Disjoint smooth bumps at scale 1/n, with coefficients in
+[-1,1] and amplitude b n^(-gamma), have uniform edgewise Hölder
+seminorm, including gamma=1 and opposite signed neighboring bumps.
+The antipodal pair has separation exactly 2b n^(-gamma), remains
+between 1/2 and 3/2, and differs only in the fixed interior K.
+
+9. Original probability and stopping. The observed parameter remains
+<u,e^(-tA_V)u>, not a heat trace, survival-conditioned law or a
+surrogate vector measurement. Uniform compressed operator error
+delta_n bounds the Bernoulli total variation for every permitted
+query, including all complex unit packets and arbitrary finite
+ages. Common-seed maximal coupling until the first different reply
+gives TV(full stopped laws)<=delta_n E_V N by the tail-sum formula.
+With finite worst expected cost, both stopping times are almost
+surely finite; otherwise the desired bound is already immediate.
+Nearest-candidate testing at separation >2epsilon gives TV>=1-2alpha.
+Taking n proportional to epsilon^(-1/gamma) proves the exact exponent.
+
+Attribution and limits. External antecedents were searched and checked
+as detailed in source-evidence.txt. Mandache's DOI and publisher
+abstract are verified; the inaccessible full original article is
+not claimed as directly read. KRS v4 §1.1, §3.1/Theorem 3.3 and
+Lemma 3.7(b) explicitly supply the analytic-compression antecedent
+and Mandache attribution. KRS's backward heat problem is different.
+Theory §§79–81 supply the actual experiment and earlier necessary
+rates. Recursive Relational Observation Theorem 15.6 supplies the
+already recorded project Borsuk–Ulam obstruction and its classical
+references. The present audit asserts no literature-wide priority.
+
+Delivered proof: append-ready-proof.txt, proposed §82, complete analytic
+proof with all requested expansions. This is a mathematical audit,
+not a numerical test or formal acceptance. No builds, PR operations,
+Pro calls, repository writes or separate worktree were performed.
+The manuscript pin is unchanged. No new worktree or disposable build
+products were created. Only requested audit deliverables and the
+runner's explicitly required result/sentinel are written; the audit
+deliverables are retained as the task's persistent evidence.

@@ -1,0 +1,91 @@
+**Lemma 82.3 (Separated Kirchhoff resolvent tail).** Uniformly over the same
+class, the actual Kirchhoff form gives (82.6) for $Y=|y|\ge1$ and the
+integrated tail (82.7) for $R\ge1$, with $d=1/4$,
+$\theta=1/32$ and $c_0=2\theta d$.
+
+Proof.
+
+Fix $Y=|y|\ge1$, $z=a+iy$, and any bounded real 1-Lipschitz function f on
+the metric graph. For real $\xi\ge0$ put $M_f=e^{\xi f}$. Multiplication by
+$M_f$ and $M_f^{-1}$ preserves D in both directions: the multipliers have
+one common value at each junction and preserve the zero leaf traces.
+Only form-domain preservation is used; preservation of the Kirchhoff
+operator domain by a multiplier is neither assumed nor needed.
+
+The weak form of $M_f(A_V-z)M_f^{-1}$ is
+
+$$
+t_\xi(\phi,u)=h_V(M_f\phi,M_f^{-1}u)-z\langle\phi,u\rangle.
+$$
+
+With the antilinear-first convention, direct differentiation gives
+
+$$
+t_\xi(\phi,u)-t_0(\phi,u)=\sum_e\int_e\left[-\xi f'\overline{\phi'}u+\xi f'\overline\phi u'-\xi^2(f')^2\overline\phi u\right].\tag{82.4}
+$$
+
+The potential and mass terms cancel their weights exactly. Let
+$B=(A_V+Y)^{-1/2}$. Then B maps H bijectively onto D equipped with the
+$(A_V+Y)$ form norm, and
+
+$$
+\|B\|\le Y^{-1/2},\qquad\|(Bh)'\|\le\|h\|.
+$$
+
+Define the bounded sandwiched operator $T_\xi$ on H by
+
+$$
+\langle h,T_\xi k\rangle=t_\xi(Bh,Bk).
+$$
+
+Its unperturbed inverse is bounded uniformly: by spectral calculus,
+
+$$
+T_0=(A_V-z)(A_V+Y)^{-1},\qquad\|T_0^{-1}\|=\sup_{\lambda\ge g}\frac{\lambda+Y}{|\lambda-a-iy|}\le3.
+$$
+
+Indeed $\lambda-a\ge\lambda/2$, so $\lambda+Y\le2(\lambda-a)+Y$, and
+Cauchy–Schwarz bounds this last expression by $\sqrt5|\lambda-a-iy|$.
+Formula (82.4) gives
+
+$$
+\|T_\xi-T_0\|\le\frac{2\xi}{\sqrt Y}+\frac{\xi^2}Y.
+$$
+
+Choose $\theta=1/32$ and $\xi=\theta\sqrt Y$. Then
+$3(2\theta+\theta^2)=195/1024<1/2$. Neumann inversion gives $\|T_\xi^{-1}\|\le6$.
+The precise recovery of the weighted resolvent is
+
+$$
+M_fR_V(z)M_f^{-1}=BT_\xi^{-1}B.\tag{82.5}
+$$
+
+For completeness, $u=BT_\xi^{-1}Bh$ solves $t_\xi(\phi,u)=\langle\phi,h\rangle$
+for every phi in D, because each phi can be written Bk. Replacing phi
+by $M_f^{-1}\psi$ shows that $M_f^{-1}u$ solves the original resolvent equation
+with source $M_f^{-1}h$. This proves (82.5), without commuting B with
+either multiplier. It follows that $\|M_fR_V(z)M_f^{-1}\|\le6/Y$.
+
+Take $f(x)=\min(d,\operatorname{dist}(x,K))$, which is zero on K and d on $e_0$. Then
+
+$$
+\|PR_V(a+iy)1_K\|\le6Y^{-1}e^{-\theta d\sqrt Y}.
+$$
+
+The choice -f, or the adjoint estimate at conjugate z, gives the reverse
+direction with the same bound. The proof is uniform over V, W and both
+signs of y. The localized resolvent identity therefore implies
+
+$$
+\|S_{V,W}(a+iy)\|\le36\|Q\|Y^{-2}e^{-2\theta d\sqrt Y}.\tag{82.6}
+$$
+
+In particular, with $c_0=2\theta d>0$, for every $R\ge1$,
+
+$$
+\int_{|y|>R}\|S_{V,W}(a+iy)\|\,dy\le72\|Q\|R^{-1}e^{-c_0\sqrt R}\le72e^{-c_0\sqrt R}.\tag{82.7}
+$$
+
+All constants are uniform on the fixed class. This is a genuine
+separation estimate through the graph, using its continuous vertex form.
+

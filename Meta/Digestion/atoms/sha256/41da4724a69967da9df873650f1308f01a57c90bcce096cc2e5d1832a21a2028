@@ -1,0 +1,58 @@
+**Theorem 82.1 (Fixed-ring exponential adaptive shot cost).** There exist $b,c,C>0$ and $n_0$, depending only on this fixed class
+and geometry, such that for every integer $n\ge n_0$ there are $V_n,W_n$ in
+$\mathcal K_{\gamma,M}$, symmetric about the baseline 1, with
+
+$$
+\begin{aligned}
+\|V_n-W_n\|_\infty&=2b n^{-\gamma},\\
+\sup_{t\ge0}\|P(e^{-tA_{V_n}}-e^{-tA_{W_n}})P\|&\le C e^{-cn}.
+\end{aligned}\tag{82.1}
+$$
+
+For every fixed $0\le\alpha<1/2$, there are $c_\alpha>0$ and $\varepsilon_0>0$ such
+that every measurable estimator in the original causal experiment with
+
+$$
+\mathbb P_V(\|\widehat V-V\|_\infty\le\varepsilon)\ge1-\alpha\qquad\text{for every }V\in\mathcal K_{\gamma,M}
+$$
+
+satisfies, for $0<\varepsilon<\varepsilon_0$,
+
+$$
+\sup_{V\in\mathcal K_{\gamma,M}}\mathbb E_V N\ge\exp(c_\alpha\varepsilon^{-1/\gamma}).\tag{82.2}
+$$
+
+The same conclusion holds on the larger original class $\mathcal C_{\gamma,M}$.
+It also bounds any deterministic uniform shot cap. N counts fresh binary
+shots, with expectations over both the private seed and the replies under
+the indicated V. At each active step the policy may select any unit complex
+u in $PH$ and any finite age $t\ge0$, or stop, using its seed and previous
+replies. All later private coins may be included in the initial seed.
+
+The success probability is exactly
+
+$$
+p_V(t,u)=\langle u,e^{-tA_V}u\rangle.
+$$
+
+These are probabilities because $0\le e^{-tA_V}\le e^{-gt}I\le I$. There is no
+survival conditioning, heat-trace normalization, packet energy restriction,
+maximum age, or total-evolution-time restriction. At age zero every shot
+succeeds deterministically. The alternatives are fixed before the private
+seed is drawn. All statements below retain this experiment and stopping rule.
+
+The untouched arc a and designated clean pendant $p_0$ have DD spectra
+$\{\pi^2k^2:k\ge1\}$ and $\{\pi^2m^2/2:m\ge1\}$. Their intersection is empty since
+$m^2=2k^2$ has no positive integer solution. Thus every constructed potential
+remains in Theorem 79.2's exact labelled uniqueness class. No restriction
+on collisions involving the varying pendant $p_1$ is imposed.
+
+Proof of Theorem 82.1. Lemmas 82.2–82.6 establish the Fourier, separation,
+scalar impedance and entire-coefficient estimates in the stated physical model.
+Proposition 82.7 constructs the pair in (82.1) inside the fixed compact subclass.
+Proposition 82.8 applies to every permitted private causal policy and proves
+(82.2), including worst expected cost and deterministic caps. Its final testing
+argument applies unchanged to a uniformly accurate estimator on the larger
+original class, since that class contains the subclass. The detailed proofs of
+all these steps follow.
+

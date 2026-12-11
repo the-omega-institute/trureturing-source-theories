@@ -1,0 +1,96 @@
+**Lemma 82.5 (Actual scalar impedance reduction).** On $\operatorname{Re}z=a$,
+eliminating only the varying pendant adds the positive scalar form term
+$m_V(z)\overline{\phi(v)}u(v)$ to the core. The auxiliary form-dual vectors
+$k_V(z)=PR_V(z)\delta_v$ are uniformly bounded, and the exact compressed
+bilinear rank-one identity (82.11) and bound (82.12) hold.
+
+Proof.
+
+Remove the interior of pendant $p_1$ and retain v as a core vertex. The
+core still contains both arcs and $p_0$ with their original conditions.
+For a source supported on the core, the unique pendant extension of
+an attachment value $u(v)$ at a line point $z=a+iy$ is
+
+$$
+u(x)=u(v)[c_V(x,z)-m_V(z)s_V(x,z)],\qquad m_V(z)=\frac{c_V(z)}{s_V(z)},\qquad u'(0)=-m_V(z)u(v).
+$$
+
+For any $H^1$ test function with the same vertex value and zero leaf trace,
+integration by parts along the pendant gives
+
+$$
+\int_0^1\bigl[\overline{\phi'}u'+(V-z)\overline\phi u\bigr]=-\overline{\phi(v)}u'(0)=+m_V(z)\overline{\phi(v)}u(v).\tag{82.10}
+$$
+
+Thus the reduced core form is exactly
+
+$$
+t_V^{\rm core}(z)(\phi,u)=h_{\rm core}(\phi,u)-z\langle\phi,u\rangle_{\rm core}+m_V(z)\overline{\phi(v)}u(v).
+$$
+
+The scalar sign is positive. In terms of the physical into-edge
+derivatives, the pendant contributes $-m_Vu(v)$, so the core derivatives
+sum to $+m_Vu(v)$. This is the same condition encoded by (82.10), and
+agrees with the rooted pendant DN and the positive diagonal addition
+in the existing equation (79.2).
+
+The reduced equation is equivalent to the full Kirchhoff equation:
+restriction of a full solution gives the reduced equation, and the
+unique pendant extension of a reduced solution gives the full equation.
+This also proves invertibility for core form-dual sources. Indeed such
+a source extends to the full form dual by restricting test functions
+to the core; the full form resolvent is invertible since $a<g$.
+
+Point evaluation at v is a bounded form-dual datum. Let $\delta_v(\phi)=\overline{\phi(v)}$ and let $k_V(z)=PR_V(z)\delta_v$, using the full form-dual
+resolvent. This is an auxiliary proof datum, not an extra observation.
+The uniform graph trace inequality and $V\ge0$ give
+
+$$
+|u(v)|\le C\|(A_V+1)^{1/2}u\|.
+$$
+
+The form-dual-to-form extension of the resolvent satisfies
+
+$$
+\|R_V(a+iy)\|_{\mathcal D_V^*\to\mathcal D_V}\le\sup_{\lambda\ge g}\frac{\lambda+1}{|\lambda-a-iy|}\le2(1+1/g),
+$$
+
+where $\mathcal D_V$ has norm $\|(A_V+1)^{1/2}u\|$ and $\mathcal D_V^*$ is its dual with the
+H pairing. Hence $\|R_V(a+iy)\delta_v\|_{\mathcal D_V}\le C$ and $\|k_V(a+iy)\|\le C$,
+uniformly in V and y. These form norms are uniformly equivalent to
+the fixed graph $H^1$ norm.
+
+Subtract the two reduced core equations for a source f in $PH$. If
+$u_W$ is its solution under W, then
+
+$$
+u_V-u_W=(m_W-m_V)u_W(v)R_V(z)\delta_v
+$$
+
+on the core. Real-coefficient resolvents are symmetric for the bilinear
+pairing $\int uf$, even at complex z. Explicitly the form
+$t_V^{\rm core}(z)(\bar\phi,u)$ is complex bilinear and symmetric, so testing
+the equations for $u_W$ and $R_W\delta_v$ against each other gives
+
+$$
+u_W(v)=\int_{e_0}k_W(z,x)f(x)\,dx.
+$$
+
+It follows that the exact compressed identity is
+
+$$
+S_{V,W}(z)f=(m_W(z)-m_V(z))k_V(z)\int_{e_0}k_W(z,x)f(x)\,dx.\tag{82.11}
+$$
+
+Thus this is a bilinear transpose at the same z, not a Hermitian
+adjoint at that z. Equivalently its second factor is the adjoint of
+$k_W(\bar z)$. Cauchy–Schwarz and the uniform vector bounds give
+
+$$
+\|S_{V,W}(a+iy)\|\le C|m_V(a+iy)-m_W(a+iy)|.\tag{82.12}
+$$
+
+The identity passes through the real Kirchhoff core; it does not treat
+the pendant as separately measured or impose new decoupled vertex
+conditions on the physical graph.
+

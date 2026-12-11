@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "source_id": "zero-net-control-and-heat-spectral-inversion-continuation-ii",
+  "source_path": "docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_II.md",
+  "section": 82,
+  "authorship": "The Omega Institute",
+  "license": "CC-BY-4.0",
+  "source_revision_read_by_auditor": "18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5",
+  "review": {
+    "verdict": "APPROVE",
+    "scope": "Fixed separated single-pendant compact Holder subclass; exponential adaptive fresh-binary heat shot lower bound, deterministic uniform caps and worst expected cost.",
+    "earlier_pro_verdict": "PROPOSE, with requested technical clarifications subsequently expanded and independently audited.",
+    "not_a_lean_or_official_acceptance": true
+  },
+  "publication_transform": "The complete approved plain-text proof is retained verbatim. The manuscript renders its equations using GitHub math delimiters, adds canonical claim leads and a forward-reference proof outline, and links these exact inputs. Mathematical hypotheses and conclusions are unchanged.",
+  "original_manuscript": {
+    "bytes": 104440,
+    "sha256": "5b2009fa18ce6dd216ad3c863251357f3114fae2070822b63d578c035e0245b2",
+    "git_blob_sha1": "635575a2f207d97d0daa926dfd7bb1cfdc7f7a5c"
+  },
+  "rendered_append": {
+    "bytes": 28425,
+    "sha256": "4866b65e9f86c3786e2b202c7abdc283e56c839ef67cbc6998223517f053b9ec",
+    "git_blob_sha1": "7258293ba4ce43ed4a725fd373776b73df1ca020"
+  },
+  "inputs": {
+    "audit/append-ready-proof.txt": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/heat-entire-audit/append-ready-proof.txt",
+      "bytes": 23428,
+      "sha256": "6c837ce8891767f9b0cd6219428ec2e4bfd0fdc77d7f453b8ce93d17747da841",
+      "git_blob_sha1": "923e8df39c386626b21f79e81c6b27c80df99e9d"
+    },
+    "audit/audit.txt": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/heat-entire-audit/audit.txt",
+      "bytes": 6843,
+      "sha256": "b135002ae4f1271cd095a8f36d7a907a1ab8b00db049e0b8155e408bc5ef35e1",
+      "git_blob_sha1": "cf99f05eaa56dbd770c14da897c29688dbd28016"
+    },
+    "audit/source-evidence.txt": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/heat-entire-audit/source-evidence.txt",
+      "bytes": 6061,
+      "sha256": "cc59687279a8e96393dc34c4eac869f5799b1d83d3db65ae44cff76403b3eb4a",
+      "git_blob_sha1": "75bdd3399d8a478e0768ac163b465f9dab337c1b"
+    },
+    "pro/answer.txt": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/heat-entire-pro/answer.txt",
+      "bytes": 10784,
+      "sha256": "d8886f8e07cd2f3a917f3cfadbeed645093f0a24eb0078065c680c7d8caaebc8",
+      "git_blob_sha1": "a8721c5f7ec457417691046d91d50857458709b9"
+    }
+  },
+  "limits": [
+    "No matching upper bound or optimality claim",
+    "No general multiedge transfer theorem",
+    "No collective quantum-output observations",
+    "No literature-wide priority",
+    "No inverse discontinuity on the fixed Holder ball",
+    "No Lean/kernel verification or frozen coverage"
+  ],
+  "external_antecedents": "See exact source-evidence.txt and manuscript section 82.9. Inaccessible full Mandache article is not represented as directly read; checked publisher abstract and KRS v4 scope are distinguished."
+}

@@ -1,0 +1,58 @@
+**Lemma 82.6 (Linear real Taylor matching).** There exist fixed $A,B>0$ such
+that, for every sufficiently large $L$, equality of the Taylor coefficients
+of degrees $0,\ldots,m-1$ of both endpoint solutions, where
+$m=\lceil BL\rceil$, implies (82.14). This requires at most $2m$ continuous
+real constraints, with frequency cutoff $R=AL^2$.
+
+Proof.
+
+Let $L\ge1$ and $R=AL^2$, with $A\ge1$ fixed large enough that
+$c_0\sqrt A\ge3$. By (82.7), the Fourier tail is at most $Ce^{-3L}$.
+Increasing the lower threshold on L ensures $R\ge a$. By (82.8), on $|z|\le4R$,
+
+$$
+|c_V(z)|+|s_V(z)|\le C\exp(D_A L),
+$$
+
+where $D_A$ is fixed. If the first m Taylor coefficients, of degrees
+$0,\ldots,m-1$, of both c and s agree for V and W, Cauchy's estimate and
+the geometric sum give on $|z|\le2R$
+
+$$
+|c_V(z)-c_W(z)|+|s_V(z)-s_W(z)|\le C\exp(D_A L)2^{-m}.\tag{82.13}
+$$
+
+For $|y|\le R$ the line points satisfy $|a+iy|\le2R$. Using (82.9) and
+
+$$
+m_V-m_W=\frac{(c_V-c_W)s_W+c_W(s_W-s_V)}{s_Vs_W},
+$$
+
+we obtain
+
+$$
+\sup_{|y|\le R}|m_V(a+iy)-m_W(a+iy)|\le C\exp(2D_A L)2^{-m}.
+$$
+
+Choose $B\ge(2D_A+4)/\log2$ and put $m=\lceil BL\rceil$. Then this bound is
+at most $Ce^{-4L}$. Combining (82.12), integration over a line segment
+of length $2R$, and (82.7), gives
+
+$$
+\int_{\mathbb R}\|S_{V,W}(a+iy)\|\,dy\le C[Re^{-4L}+e^{-3L}]\le Ce^{-2L}.
+$$
+
+Formula (82.3) proves
+
+$$
+\sup_{t\ge0}\|F_{V,W}(t)\|\le Ce^{-2L}\le Ce^{-L}.\tag{82.14}
+$$
+
+There are at most $2m$ real constraints: m coefficients of c and m of s.
+Their reality is why no additional real-imaginary factor is needed.
+Possible relations between coefficients only decrease the dimension.
+The order-at-most-1/2 entire growth allows $m=O(L)$ when $R=O(L^2)$.
+Here m is the coefficient count; M remains the fixed Hölder bound.
+No continuation of the meromorphic quotient m through its DD poles
+is used. This linear constraint count is the source of the exponent.
+
