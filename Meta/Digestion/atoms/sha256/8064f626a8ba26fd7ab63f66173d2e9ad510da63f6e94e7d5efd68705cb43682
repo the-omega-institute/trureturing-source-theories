@@ -1,0 +1,44 @@
+**Theorem 16.1 (Exact native four-read value and private-seed cap-three gap).**
+For the actual experiment (16.1), put
+
+$$
+I=[1/20000,1/10000],\qquad
+B(c)=\frac{104857600c}{2093347843}
+       +\frac{2009552547934699}{2009613929280000},\qquad
+g=\frac{262144}{52333696075\sqrt{14}}>0.
+\tag{16.2}
+$$
+
+There exist $T_0>0$ and $C<\infty$ such that, simultaneously for every
+$m_0\in[0,1]$, $c\in I$, $0<T<T_0$, $\delta=cT^3$ and integer $N\ge4$,
+
+$$
+\begin{aligned}
+R_N^+(T,\delta)=R_\infty^+(T,\delta)
+ &=R_N^?(T,\delta)=R_\infty^?(T,\delta)=r(T,c),\\
+\left|\sqrt{14}\,r(T,c)-B(c)\right|&\le CT,\\
+R_3^\ell(T,cT^3)-r(T,c)&\ge g-C\sqrt T,
+\qquad \ell\in\{+,?\}.
+\tag{16.3}
+\end{aligned}
+$$
+
+The exact $r(T,c)$ is specified by the attained native chord and dual
+in (19.1)–(19.4). Four deterministic ages
+$(0,Ts_1(T,c),Ts_2(T,c),T)$ attain it, with
+$(s_1,s_2)=(1/4,3/4)+O(T)$ uniformly in $c$. After reducing $T_0$ if
+necessary, every causal policy of cap at most three has strictly larger
+worst-fixed-input expected loss, including all private randomized Borel
+policies with repeats and stopping. Thus four is the minimum hard cap.
+The whole-record lower alternatives and their complete analytic error
+curves are chosen before the seed. Every finite deterministic design
+omitting one of the four contacts has strictly larger risk. This includes,
+for small $T$, designs whose normalized ages tend to the six degree-five
+Chebyshev extrema. No numerical value of $T_0$ is asserted.
+
+Proof. Sections 17–20 construct and certify the exact value. Section 21
+proves the uniform lower bound for the actual private-seed policy class.
+All upper bounds hold on the largest mass slab $m_0=0$, while all lower
+pairs and priors have mass one and therefore remain admissible at
+$m_0=1$. This proves the stated common uniformity in the mass bound.
+

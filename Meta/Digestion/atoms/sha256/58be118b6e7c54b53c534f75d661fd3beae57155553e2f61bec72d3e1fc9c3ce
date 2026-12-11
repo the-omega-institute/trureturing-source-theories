@@ -1,0 +1,96 @@
+## 18. Exact native verification of the positivity face
+
+The vertex and centered matrices are
+
+$$
+\begin{gathered}
+L_+=\begin{pmatrix}
+24&-17/2&-7&-17/2\\
+-17/2&25087/1024&-8191/1024&-8\\
+-7&-8191/1024&23&-8193/1024\\
+-17/2&-8&-8193/1024&25089/1024
+\end{pmatrix},\\
+J=\begin{pmatrix}32&-\sqrt2&0\\-\sqrt2&63/2&\sqrt3/1024\\
+0&\sqrt3/1024&65/2\end{pmatrix}.
+\tag{18.1}
+\end{gathered}
+$$
+
+The centered orthonormal basis is
+$((3,-1,-1,-1)/\sqrt{12},u,(0,-1,0,1)/\sqrt2)$.
+Direct multiplication gives the first matrix from the second. Both
+vertex Laplacians have strictly negative off-diagonals and kill
+$\mathbf1$; the Sylvester minors of $J$ are positive. Also
+$0<q<\gamma^2/M$. These are the actual positive conservative physical
+graphs. The heat flow preserves nonnegativity and mass.
+
+Temporarily use starred targets $X^*=\sqrt{14}\,X$. Put
+$\epsilon=1/10000$ and $k_j(t)=b^\top e^{-tL_+}e_j$. The affine family is
+
+$$
+\begin{aligned}
+g(t;z)&=k_3(t)-k_1(t)+z_0(k_0(t)-k_3(t))
+ +z_2(k_2(t)-k_3(t))+D_0+\epsilon t+D_2t^2,\\
+p^+&=(z_0,0,z_2,1-z_0-z_2)^\top,\qquad p^-=e_1,
+\qquad z=(z_0,z_2,D_0,D_2).
+\tag{18.2}
+\end{aligned}
+$$
+
+Both masses are one. Take $\alpha_1^+=\epsilon$, $\alpha_1^-=0$ and
+$\alpha_0^\pm=1/40\pm D_0/2$, $\alpha_2^\pm=\pm D_2/2$.
+These are strict native offset and quadratic lifts whenever
+$|D_0|<1/20$, $|D_2|<1/10$. All bounds use the same endpoint masses.
+Let $b_j^\top=b^\top(-L_+)^j/j!$ and
+
+$$
+A=\left[b_j^\top(e_0-e_3),\ b_j^\top(e_2-e_3),\
+\mathbf1_{j=0},\ \mathbf1_{j=2}\right]_{j=0}^3,
+\qquad \det A=-\frac{2093347843}{131072}\ne0.
+\tag{18.3}
+$$
+
+The unique point with first four jets $(0,0,0,64c)$ is
+
+$$
+\begin{aligned}
+z_0(c)&=\frac{12582912c}{2093347843}
+       +\frac{224231427}{669871309760000},\\
+z_2(c)&=\frac{119399219197}{2009613929280000}
+       -\frac{272629760c}{2093347843},\qquad D_0(c)=-z_0(c),\\
+D_2(c)&=\frac{6329395200c}{2093347843}
+       -\frac{84609066084987}{54875857695539200}.
+\tag{18.4}
+\end{aligned}
+$$
+
+At both ends of $I$, and also at $c'=1/5000$, exact rational inequalities
+give $z_0,z_2,1-z_0-z_2>0$, $|D_0|<1/20$, $|D_2|<1/10$.
+Affineness proves these strict inequalities throughout $I$. The small
+positive temperature margins are retained. The starred target on this
+family is $2-5z_0-z_2$, and its tangent jet coefficients are
+
+$$
+(a_0,a_1,a_2,a_3)=
+\left(0,-\frac{12346654699}{100480696464},0,
+\frac{3276800}{2093347843}\right).
+\tag{18.5}
+$$
+
+Subtracting $a_1\ell_1+a_3\ell_3$ from the starred target gives spatial
+row $(r,-3r,r,r)$, where $r=2093271043/4186695686>0$, and calibration
+row $(0,-a_1,0)$. Its maximum on an absolute native set is
+$r-\epsilon a_1$, and its minimum is $-3r$. Both occur at mass one
+for every $m_0\in[0,1]$. The maximizing temperature has $p_1=0$,
+the minimizing temperature is $e_1$, and the two slopes have their stated
+extreme values. Offset and quadratic coefficients remain free. All
+unused spatial, mass and slope directions have strict support gaps.
+Thus (18.2) with these strict inequalities is the relative interior of
+an exposed four-dimensional signal face and the normal is in the
+relative interior of its normal cone. Equations (18.3)–(18.5) verify
+Proposition 17.1. Finally
+$2B(c)=4r-\epsilon a_1+64ca_3$, which gives (16.2).
+For $m_0=1/2$, the old parent §27 baseline already has
+$J=117231905935427/2949120000>1$ at $c=0$; its strict reserve cannot
+certify this new face.
+

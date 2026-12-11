@@ -1,0 +1,55 @@
+## 22. Authored artifacts, audit and compact exact replay
+
+The ordinary proof was developed by the research author on 11 December
+2026 and independently audited by a separate Codex mathematical-audit
+run before this publication conversion. No additional multi-view or
+Pro consensus is claimed. The audit verified the native face, both
+calibration lifts, full dual normal, component separation and the actual
+pre-seed prior comparison against the immutable parent pin. This append
+retains its scope and adds the audit's explicit full-space normal estimate
+and the equivalent calibration-only implementation of the §40 priors.
+The additions are repository-derived ordinary mathematics. Neither the
+new statistical claims nor the replay are represented as Lean/kernel
+verification; formalization remains open in the existing
+[request #1246](https://github.com/the-omega-institute/trureturing-requests/issues/1246).
+
+The [author's proof](../four-vertex-exact-positivity-face-20261211/author/proof.txt)
+is preserved byte-for-byte with SHA-256
+`a72b0bfb265cdd27f366012ae86650c8d967120f864e8b608fdacff86cee8af9`.
+Its [native replay](../four-vertex-exact-positivity-face-20261211/author/replay.py),
+[source receipt](../four-vertex-exact-positivity-face-20261211/author/sources.json)
+and [verification](../four-vertex-exact-positivity-face-20261211/author/verification.json)
+are likewise unchanged. The [independent audit](../four-vertex-exact-positivity-face-20261211/audit.txt)
+and [independent verification](../four-vertex-exact-positivity-face-20261211/independent-verification.json)
+retain their actual evidence. The audit's only operational correction
+was that the original replay labels its pin without enforcing pinned
+source bytes. The saved [pinned-byte receipt](../four-vertex-exact-positivity-face-20261211/source-pin.json)
+independently verified the six tracked antecedents against the actual
+Git commit objects. The author replay's machine-specific source paths
+are retained as historical provenance, rather than silently rewritten.
+
+For a portable exact premise replay, run
+`OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B docs/develop/four-vertex-exact-positivity-face-20261211/exact_replay.py`
+with SymPy installed. This compact extraction retains the native rational
+checks from the authored replay, reads no repository or external file,
+writes no file and prints its exact receipt. It checks the graph,
+tangent determinant, every displayed leading parameter, strict native
+margins, all component supports and positive gaps, the native dual
+gradient identities, and failure of the old reserve.
+
+The full native replay passed six 100-digit heat diagnostics at
+$T=2^{-24},2^{-32},2^{-48}$ and both ends of $I$; its saved output was
+reproduced byte-for-byte. A separate direct spectral calculation at
+110 digits checked six instances at $T=2^{-32},2^{-40}$ and the endpoints
+and midpoint of $I$, cross-checking matrix exponentials, native margins,
+contact signs, calibration moments, primal/dual equality and finite-time
+mixed-label dual separation. The largest saved identity/contact defect
+was below $1.34\cdot10^{-71}$. At $T=2^{-32}$ the two endpoint risks are
+approximately $0.26725374809263005$ and $0.26725441745994636$.
+These floating roots are diagnostics, not certified enclosures or a
+numerical uniform horizon. The continuum norm, exact existence,
+uniformity and arbitrary-causal lower bounds follow from §§17–21.
+Tied components, singular tangent restrictions, saturation boundary
+layers, $c\to0$ and varying graph parameters remain outside this append.
+The finer-noise regimes in parent §§28–29 are retained.
+

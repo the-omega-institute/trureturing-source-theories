@@ -1,0 +1,11 @@
+## 17. A regular physical-face continuation criterion
+
+Use the six-dimensional signal space $\mathcal S$ and target functional
+$\mathcal L$ of pinned parent §38. Thus $\ell_j$ is the $j$th Taylor
+coefficient and
+$\mathcal S=\operatorname{span}\{1,t,t^2,e^{-\mu_1t},e^{-\mu_2t},e^{-\mu_3t}\}$,
+with three distinct positive physical rates. For a known label let $K$
+be its actual compact convex signal chord polytope, retaining all native
+mass-dependent calibration constraints. It is full dimensional in
+$\mathcal S$, including at fixed mass, by the zero-mass six-jet inverse.
+

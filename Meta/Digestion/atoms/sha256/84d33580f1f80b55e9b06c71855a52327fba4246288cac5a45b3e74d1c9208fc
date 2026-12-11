@@ -1,0 +1,44 @@
+## 16. Exact four-read recovery on a native positivity and mass face
+
+This append uses a new fixed parameter window in the original physical
+four-vertex quadratic-calibration experiment. Its immutable baseline is
+Theory `013b719c03379627d4afb6152c666f40ed6ed67f`, specifically
+[parent §§27–29 and §§38–40](https://github.com/the-omega-institute/trureturing-source-theories/blob/013b719c03379627d4afb6152c666f40ed6ed67f/docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md).
+All earlier sections of this volume keep their own parameter conventions.
+The present face has both masses at their upper bound and temperatures
+on native positivity boundaries. It is outside the strict reserve of
+parent §27. The cubic limits and the pre-seed Gaussian method are inherited;
+the addition is an attained exact finite-time certificate on this face.
+
+Write $b=e_0$, $x=(-3,0,1,2)^\top/\sqrt{14}$,
+$u=(0,1,-2,1)^\top/\sqrt6$ and $U=I-2uu^\top$. The plus graph is the
+original unit-capacity graph with $M=256$, $\gamma=1$ and
+$q=\sqrt3/1024$; its explicit Laplacian is (18.1) below, and
+$L_-=UL_+U$. The reflection fixes $b,x,\mathbf1$ and need not preserve
+nonnegative coordinates. A native input in label $i$ consists of
+
+$$
+\begin{gathered}
+p\ge0,\qquad m=\mathbf1^\top p\in[m_0,1],\qquad
+0\le\alpha_0\le m/20,\qquad
+0\le\alpha_1\le m/10000,\qquad |\alpha_2|\le m/20,\\
+Y(t)=b^\top e^{-tL_i}p+\alpha_0+\alpha_1t+\alpha_2t^2+e(t),
+\quad 0\le t\le T,\quad e\text{ Borel},\quad |e(t)|\le\delta.
+\tag{16.1}
+\end{gathered}
+$$
+
+For $\ell=+$ the label is known to be plus; for $\ell=?$ it is unknown
+in $\{+,-\}$. Let $R_N^\ell$ be the infimum, over all jointly Borel
+causal policies with pathwise query cap $N$ and Borel terminal estimates,
+of the supremum over fixed admissible inputs in (16.1) of expected
+absolute error for $x^\top p$. Expectation is over the policy's independent
+private seed, which includes any terminal randomization. Ages in $[0,T]$
+may depend on the seed and preceding replies; repetitions and early
+stopping are allowed. A repeat returns the same record value. The
+complete native parameter, label and single error curve are fixed before
+the seed. There is no fresh independent observation noise. Let
+$R_\infty^\ell$ denote the corresponding whole-record risk; the proofs
+give explicit finite-data upper bounds and indistinguishable whole
+records, so need no extra convention for uncountable record access.
+
