@@ -1,0 +1,80 @@
+{
+  "packet": "mps-count-rate-119",
+  "format_version": 1,
+  "theory_pin": "54c867f2c750996f34b751b073f30c39212cb8a3",
+  "target": "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_II.md",
+  "reserved_section": 119,
+  "preceding_section_dependency": 118,
+  "source_volumes": [
+    {
+      "path": "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md",
+      "bytes": 386291,
+      "sha256": "b12ee8e95bb276fce600b453f83b969bd26cba49f227ff32440dc4d0eaea67d9",
+      "local_bytes_equal_pin": true
+    },
+    {
+      "path": "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_I.md",
+      "bytes": 335037,
+      "sha256": "76e3a6dbb3b46133c8eb25fc9a849a78c541cbe96c16915f0e7fb0af0602fd5d",
+      "local_bytes_equal_pin": true
+    },
+    {
+      "path": "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS_CONTINUATION_II.md",
+      "bytes": 298237,
+      "sha256": "d18b08e0d4596ad3118bed3323b1394d7376829f42a4bd3dda5397284dbd9228",
+      "local_bytes_equal_pin": true
+    }
+  ],
+  "byte_exact_inputs": {
+    "author/proof.txt": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/mps-physical-count-rate-filter-revised.txt",
+    "independent/final-audit.txt": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/mps-count-rate-final-audit/audit.txt",
+    "independent/earlier-audit.txt": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/mps-count-rate-audit/audit.txt",
+    "independent/independent_checks.py": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/mps-count-rate-audit/independent_checks.py",
+    "independent/expected.json": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/mps-count-rate-audit/independent-checks.json",
+    "attributed/balanced-count-audit.txt": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/mps-balanced-count-audit/audit.txt"
+  },
+  "roles": {
+    "supplied_author": "approved finite actual filtered count-rate reduction",
+    "earlier_independent_audit": "COMMENT with precision amendments, plus small exact checker",
+    "final_independent_audit": "APPROVE revised proof scope",
+    "balanced_count_audit": "attributed raw antecedent and filtered-lower exclusion only",
+    "preparation": "editorial rendering and replay, no new independent scientific verdict",
+    "historical_model_versions": "not established by the retained artifacts"
+  },
+  "files": {
+    "README.txt": {
+      "bytes": 2708,
+      "sha256": "442f1f88c96f4acf2d6a8f87427a2b539cb995a9fa9467c466235714b448494d"
+    },
+    "attributed/balanced-count-audit.txt": {
+      "bytes": 16350,
+      "sha256": "e0f82ae4e855ea30f9b7675af80d9500d75f4b015d55669cdeb6df950475bda6"
+    },
+    "author/proof.txt": {
+      "bytes": 5872,
+      "sha256": "23715b3584ea9b6baa7d71e09605752dc53ecd57f323f18abd92aa23e590430f"
+    },
+    "independent/earlier-audit.txt": {
+      "bytes": 7042,
+      "sha256": "0ce69a58a664a1c9e74d63a6bdfeb8d9414a6f6c7a8de39f9003837cae3ee1f0"
+    },
+    "independent/expected.json": {
+      "bytes": 2108,
+      "sha256": "bc658393d730ca8e1bca8cf1bc93a1f0d90a727087836016c826f439f9993117"
+    },
+    "independent/final-audit.txt": {
+      "bytes": 8640,
+      "sha256": "af78634d493afce26ea6cfb8f1c6089bbcf020a973457b7e7f82d5099d791ef2"
+    },
+    "independent/independent_checks.py": {
+      "bytes": 7720,
+      "sha256": "20e8b257eed47d8387a8387619eaf68a4907d6bd50bbac0548e39e3e283b4e94"
+    },
+    "run.py": {
+      "bytes": 4510,
+      "sha256": "9050aff95bcdd3f10e2219b5283b06cf0f2164bde73353a7f78916d87a294bb8"
+    }
+  },
+  "manifest_integrity": "This manifest excludes itself; outer publication envelope hashes it.",
+  "source_snapshots_copied": false
+}

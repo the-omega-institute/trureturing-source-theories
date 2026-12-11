@@ -1,0 +1,87 @@
+Final focused mathematical audit, 12 December 2026
+
+Verdict: APPROVE the two precision fixes and the revised finite filtered count-rate reduction, with the exact scope below. No further mathematical repair is required for that scope.
+
+Reviewed candidate:
+  mps-physical-count-rate-filter-revised.txt (27 lines)
+  SHA-256 23715b3584ea9b6baa7d71e09605752dc53ecd57f323f18abd92aa23e590430f
+Prior requested amendments:
+  mps-count-rate-audit/audit.txt, items 1 and 3.
+Read-only Theory checkout:
+  /Users/macstudio/omega/trureturing-source-theories
+  Pin and observed HEAD: 54c867f2c750996f34b751b073f30c39212cb8a3
+Git status was clean, and all three MPS manuscript files were verified unchanged against that exact pin. Their SHA-256 values, in base / Continuation I / Continuation II order, are:
+  b12ee8e95bb276fce600b453f83b969bd26cba49f227ff32440dc4d0eaea67d9
+  76e3a6dbb3b46133c8eb25fc9a849a78c541cbe96c16915f0e7fb0af0602fd5d
+  d18b08e0d4596ad3118bed3323b1394d7376829f42a4bd3dda5397284dbd9228
+
+1. Common span containment: CONFIRMED (candidate line 5).
+
+The revision says both true central synthesis ranges are CONTAINED IN the common span of the orthonormal count-average vectors e_c. It no longer asserts that these ranges equal that generally larger span. Amplitudes are constant within each legal count class; the original Fourier restrictions act on label columns and preserve this property. If P_cnt=sum_c e_c e_c*, then P_cnt Z=Z and P_cnt Y=Y, so
+  D=Z*Y=Z*P_cnt Y=sum_c (Z*e_c)(Y*e_c)*.
+This is the required exact decomposition. It introduces no physical full-count measurement and requires no commutation with P_good or P_bad.
+
+Continuation I (90.5)-(90.10), Definition 94.1 and (94.1), and Continuation II (111.1), (116.1), and section 117 supply the literal model. The weights remain 3^(-B/2)sqrt(N_z(n)); the even null synthesis is Z=(X+RX)/2, not an orthogonal sum of orientation rows. Blockwise reversal preserves closed endpoints, legal multiplicities, and the single global even mask; q_(0,-)=q_(0,+)^transpose and q_1 is symmetric. Only the odd TOTAL source is source-free; no assertion is made that a pattern projection preserves that cancellation.
+
+Here the original labels are |k|<=ceil(T/18000) and |l|<=ceil(T/9000), intersected with [-d+2,d-2], d=T/2, with Definition 94.1's empty low-degree convention. The cuts are L0=1_(p,T^(-3/2))(A), L1=1_(p,T^(-3/2))(C), p=exp(-ET), inside the original above-p projections. These are not section 116.1's enlarged unpinched labels. All formulas use the negative-first, positive-second Fourier coefficient convention.
+
+2. The finite count bound: CONFIRMED (candidate lines 7-21).
+
+A>=u_c u_c* and C>=v_c v_c* imply
+  ||(A+tI)^(-1/2)u_c||^2<=min(1,a_c/t),
+and the corresponding estimate with b_c. Triangle inequality followed by Cauchy-Schwarz and
+  t min(1,a/t)min(1,b/t)<=min(a,b)
+give W_t(D_S)<=|S|sum_S min(a_c,b_c), for every t>0. The true spectral cuts commute with the two resolvents and contract this weighted norm.
+
+The outgoing-queue injection is valid for the prescribed true-block lengths and starts, with origin j indexing a COLUMN of q. It gives N_z(n)<=exp(T H(tau)). Parseval contraction, the single common angle within each hypothesis, and convexity for the even orientation average give
+  a_c<=3^(-B)exp(-T I0(tau)),
+  b_c<=3^(-B)exp(-T I1(tau)).
+The hypothesis-angle optimizations are independent. At most (T+1)^9 admissible count classes yield the displayed (T+1)^18 bound. Summing the physical energies over the 3^B closed endpoint tuples cancels the factor 3^(-B). This finite count estimate itself needs no B=o(T) assumption. No positivity of a localized kernel is used.
+
+3. All-t scalar weight and quantitative bad subtraction: CONFIRMED (candidate line 21).
+
+For lambda,mu>p and every t>0,
+  t/((lambda+t)(mu+t)) <= t/(p+t)^2 <= 1/(4p),
+because (p+t)^2-4pt=(p-t)^2>=0. This proves the claimed all-t extension, including t<p. It relies on the actual above-p cuts; it is not an assertion about arbitrary unprojected zero modes.
+
+Theorem 100.6, especially (100.18), bounds the squared DIRECT-SUM bad source, including parity and central contraction, by
+  B_T^2=c^(-2B)exp(-ET-2N Delta),
+where c=13814/13819, p_cross=3098986675611904/77883695068359375, Delta=D_Bern(1/100||p_cross), and N=sum_b floor(ell_b/7). Restricting to closed/global-even sectors and the even orientation component is a contraction. Consequently, with one common t,
+  sum_z W_t(L0,z D_B,z L1,z)
+    <= B_T^2/(4p)=R_T:=c^(-2B)exp(-2N Delta)/4,
+for every t>0. There is no additional factor 3^B: the cited source estimate already sums physical sectors.
+
+The exponent margin was independently checked by exact rational arithmetic. Bernoulli curvature gives
+  2 Delta/7 >= (p_cross-1/100)^2/[7 p_cross(1-p_cross)]
+   =86129515937358619480152030724081 /
+    25956763263048367845010123431415808
+   >0.00331819 >158/3110321 >= E.
+For each specified B=o(T) supply, N=T/7+O(B) and log(c^(-2B))=o(T). Thus R_T=o(exp(-ET)), uniformly over ALL t>0. This confirms the requested explicit subtraction rather than leaving a conditional smallness assumption.
+
+4. Both directions of the E-rate equivalence: CONFIRMED (candidate lines 21-24).
+
+Let Q_X(t)=sum_z W_t(L0,z D_X,z L1,z) for the actual closed/global-even direct sum, and K_T=(T+1)^18 exp(-ET). The partition is made on D_total:
+  D_total=D_<+D_tail,
+  D_G=D_<+D_tail-D_B,
+where D_< retains ALL admissible types with max(I0,I1)<E and D_tail has max(I0,I1)>=E. The count estimate gives Q_tail(t)<=K_T uniformly for every t>0. The weighted direct-sum Hilbert norm gives
+  |sqrt(Q_G(t))-sqrt(Q_<(t))|<=sqrt(K_T)+sqrt(R_T).
+In particular the two explicit directions are
+  Q_G(t)<=3 Q_<(t)+3K_T+3R_T,
+  Q_<(t)<=3 Q_G(t)+3K_T+3R_T.
+Taking the supremum over the SAME t-domain proves
+  sup_t Q_G(t)<=exp(-ET+o(T))
+    if and only if
+  sup_t Q_<(t)<=exp(-ET+o(T)),
+with one remainder uniform in t on each specified B=o(T) supply. This holds on the original domain p<=t<=1 and also on all t>0 for these above-p low cuts. The same reasoning works sectorwise.
+
+This is equivalence of rate-E UPPER targets. It proves no lower bound, equality of exact exponents, equality of leading coefficients, or little-o equivalence of the two energies. The boundary tail is only polynomial times exp(-ET). Changing the partition threshold to E+eta, for fixed eta>0, makes THAT count tail o(exp(-ET)); it also changes the retained count set. No identification D_<=Z*P_good P_<Y and no count/pattern commutation is used.
+
+5. Exact contribution and remaining boundary.
+
+The approved new contribution in this review is the actual Fourier/spectral-filtered finite count bound and its uniform quantitative reduction of the good low/low upper target to the strictly-below-E count subsource. The raw UNFILTERED strictly-below-E class-rate phenomenon is treated as an ATTRIBUTED ANTECEDENT, using the companion balanced-count audit only for scope and naming. Its count/Chernoff background is already attributed there to pinned Theory sections 24, 53-54 and 63-64. No new priority claim or re-audit of that raw theorem is made here. Raw min(a_c,b_c) is not a lower bound for a filtered Wiener source.
+
+The model is h=1, the original positive q, actual unnormalized CLOSED endpoint tuples, ONE GLOBAL even directed-count mask, one common Haar frame under each hypothesis with independent hypothesis priors, the original orientation masses, central/extreme Fourier deletions, and true class low spectral cuts. The finite count bound permits arbitrary B; the negligible bad remainder and rate equivalence use each specified B=o(T) supply. The residual D_< includes T-dependent count types approaching the boundary max(I0,I1)=E. Its actual weighted low/low energy is STILL unbounded at the requested rate. The revision does not solve this residual problem, all-parity or ordered-open-endpoint cases, other contrasts, arbitrary priors, unrestricted W5, the native minimax exponent, or asymptotic (61.5). Sections 115-117's finite and conditional results are not extrapolated.
+
+Verification and delivery boundary.
+
+This was terminal mathematical review plus an exact rational exponent-margin check. No builds, large-clock replay, external writes, network actions, worktree, Pro call, delegation, Lean/kernel verification or official acceptance were performed or claimed. The shared checkout was read-only. Only this authorized persistent audit and the explicitly required runner result/sentinel were written. No worktree, download, scratch tree, build cache or background job was created; there is no disposable material to clean. Audit and runner artifacts are retained as deliverables.

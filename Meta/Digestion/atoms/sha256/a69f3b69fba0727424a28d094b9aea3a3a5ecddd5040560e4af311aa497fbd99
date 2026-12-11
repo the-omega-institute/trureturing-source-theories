@@ -1,0 +1,18 @@
+### 119.2. Physical type costs, stationary weights and endpoint sum
+
+For $\tau=n/T$ put $\tau_j=\sum_i\tau_{ij}$ and
+
+$$
+ \begin{aligned}
+ H(\tau)&=-\sum_{ij}\tau_{ij}\log(\tau_{ij}/\tau_j),\\
+ I_0(\tau)&=\min_{\sigma=\pm1,\theta}\sum_{ij}\tau_{ij}
+       \log\frac{\tau_{ij}}{\tau_jq_{0,\sigma,ij}(\theta)},\\
+ I_1(\tau)&=\min_\phi\sum_{ij}\tau_{ij}
+       \log\frac{\tau_{ij}}{\tau_jq_{1,ij}(\phi)},\qquad
+ J(\tau)=\max\{I_0(\tau),I_1(\tau)\}.
+ \end{aligned}
+ \tag{119.6}
+$$
+
+Zero terms are omitted. The two hypothesis angles optimize independently; each remains common to all true blocks under its hypothesis. Actual closed counts lie in the balanced-flow polytope $\mathcal F=\{\tau\ge0:\sum_{ij}\tau_{ij}=1,\ \sum_i\tau_{ij}=\sum_i\tau_{ji}\}$.
+

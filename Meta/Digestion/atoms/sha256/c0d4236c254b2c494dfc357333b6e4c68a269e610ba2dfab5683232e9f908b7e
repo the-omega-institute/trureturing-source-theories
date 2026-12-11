@@ -1,0 +1,4 @@
+## 119. A finite count-rate reduction of the actual filtered MPS source
+
+This `repo-derived` append renders the supplied *A finite-dimensional count-rate filter for the physical MPS Wiener source*, with the precision fixes approved by its final independent audit. The read-only Theory base is `54c867f2c750996f34b751b073f30c39212cb8a3`; §118 is reserved for the separately publishing auxiliary-transfer result. The present argument uses the actual original Grams and sources directly, preserves all earlier text, and proves equivalence of upper-rate targets without estimating the retained low/low source.
+

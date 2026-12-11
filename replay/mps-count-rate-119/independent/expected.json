@@ -1,0 +1,87 @@
+{
+  "method": "standard-library exact Fractions in Q(sqrt(3),i); tiny legal-word enumeration",
+  "fixtures": [
+    {
+      "lengths": [
+        8
+      ],
+      "closed_vertices": [
+        0
+      ],
+      "word_tuples": 2187,
+      "count_classes": 288,
+      "queue_reconstruction_and_entropy": true,
+      "even_count_classes": 18,
+      "original_cuts": [
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          -1,
+          0,
+          1
+        ]
+      ],
+      "physical_vs_normalized_count_A_C_D_exact": true,
+      "A_equals_H_plus_B_over_2_exact": true,
+      "reversal_and_zero_odd_source_exact": true,
+      "negative_first_positive_second_fourier_exact": true,
+      "retained_global_even_tuples_with_odd_true_blocks": 0,
+      "nonreal_source_entries": 0
+    },
+    {
+      "lengths": [
+        4,
+        4
+      ],
+      "closed_vertices": [
+        0,
+        1
+      ],
+      "word_tuples": 729,
+      "count_classes": 205,
+      "queue_reconstruction_and_entropy": true,
+      "even_count_classes": 16,
+      "original_cuts": [
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          -1,
+          0,
+          1
+        ]
+      ],
+      "physical_vs_normalized_count_A_C_D_exact": true,
+      "A_equals_H_plus_B_over_2_exact": true,
+      "reversal_and_zero_odd_source_exact": true,
+      "negative_first_positive_second_fourier_exact": true,
+      "retained_global_even_tuples_with_odd_true_blocks": 35,
+      "nonreal_source_entries": 6
+    },
+    {
+      "lengths": [
+        2,
+        3,
+        2
+      ],
+      "closed_vertices": [
+        2,
+        0,
+        1
+      ],
+      "word_tuples": 81,
+      "count_classes": 62,
+      "queue_reconstruction_and_entropy": true
+    }
+  ],
+  "scalar_leverage_cases": 100,
+  "bad_source_curvature_lower_D_over_7": "86129515937358619480152030724081/51913526526096735690020246862831616",
+  "bad_source_actual_2D_over_7_approx": 0.00469629782150653,
+  "bad_source_2D_over_7_exceeds_pair_upper_exact": true,
+  "scope": "small identity checks only; no large-clock numerical replay or build"
+}

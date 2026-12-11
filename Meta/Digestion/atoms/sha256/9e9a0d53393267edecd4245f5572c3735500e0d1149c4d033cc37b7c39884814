@@ -1,0 +1,38 @@
+### 119.1. The original count coordinates and ridge leverage
+
+Fix the positive chart (116.1), $h=1$, even $T$, and a true stationary supply $(\ell_1,\ldots,\ell_B)$ with positive lengths summing to $T$. Endpoints are unnormalized CLOSED tuples $z=((v_b,v_b))_{b=1}^B$. Each hypothesis has one common Haar frame throughout the supply; the hypothesis frames are independently integrated with probability Haar measure $d\theta/(2\pi)$. Keep the null orientation masses $1/2,1/2$ and merged alternative mass one. Impose only the ONE globally even aggregate directed-count mask, with no parity reset inside the supply. Transition $j\to i$ indexes a COLUMN of $q$.
+
+Use Definition 94.1's actual central labels
+
+$$
+ K_0=\{|k|\le\lceil T/18000\rceil\}\cap[-d+2,d-2],\quad
+ K_1=\{|l|\le\lceil T/9000\rceil\}\cap[-d+2,d-2],\quad d=T/2,
+ \tag{119.1}
+$$
+
+with its empty low-degree convention and four-extreme deletion. These are the original labels, including the deletions, rather than §116's enlarged unpinched labels. Blockwise rooted reversal $R$ preserves the legal closed tuples and global mask; $q_{0,-}=q_{0,+}^{\mathsf T}$ and $q_1=q_1^{\mathsf T}$. For the central syntheses write
+
+$$
+ X_-=RX_+,\quad RY=Y,\quad Z=(X_++RX_+)/2,\quad
+ A=Z^*Z=(H+B_{\rm rev})/2,\quad C=Y^*Y,\quad D=Z^*Y=F,
+ \tag{119.2}
+$$
+
+where $H=X_+^*X_+$, $B_{\rm rev}=X_+^*RX_+$ and $F=X_+^*Y$. Thus the even null row is the orientation AVERAGE, retaining the original masses. Only the odd TOTAL source is asserted to vanish; pattern projections need not preserve that cancellation. Fourier extraction has negative first and positive second index, so an entry is $\overline{z_{n,k}}y_{n,l}$, retaining complex phases.
+
+For each admissible aggregate count $n=(n_{ij})$, $\sum n_{ij}=T$, $n_{ij}\equiv0\pmod2$, let $N_z(n)$ be its number of actual legal word tuples and $e_{z,n}$ their normalized physical word sum. Before central deletion its coordinate in each orientation is exactly
+
+$$
+ 3^{-B/2}\sqrt{N_z(n)}\prod_{ij}q_{\delta,\sigma,ij}(\theta)^{n_{ij}/2}.
+ \tag{119.3}
+$$
+
+Central Fourier projections preserve constancy within each count class. Consequently both central synthesis ranges are CONTAINED IN the common span of the orthonormal $e_{z,n}$; equality with that generally larger span is unnecessary. With $u_n=Z^*e_{z,n}$, $v_n=Y^*e_{z,n}$, $a_n=\|u_n\|^2$, $b_n=\|v_n\|^2$, one has the exact decomposition $D=\sum_nu_nv_n^*$. This is an algebraic decomposition of the original source, with no additional count measurement.
+
+Set $E=E_{\rm pair}(1)$, $p=e^{-ET}$, $u=T^{-3/2}$, and keep the true open low cuts $L_0=\mathbf1_{(p,u)}(A)$, $L_1=\mathbf1_{(p,u)}(C)$ inside the original above-$p$ projections. For any source matrix $S$ use the SAME original Grams to define
+
+$$
+ W_{z,t}(S)=t\|(A+tI)^{-1/2}S(C+tI)^{-1/2}\|_F^2\qquad(t>0).
+ \tag{119.4}
+$$
+

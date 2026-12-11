@@ -4625,3 +4625,182 @@ The independent script imports no author checker. It reconstructs the chart from
 The packet includes one compressed data snapshot of each pinned source volume for offline identity checks, not a checkout. In base/I/II order their SHA-256 values are `b12ee8e95bb276fce600b453f83b969bd26cba49f227ff32440dc4d0eaea67d9`, `76e3a6dbb3b46133c8eb25fc9a849a78c541cbe96c16915f0e7fb0af0602fd5d`, `d18b08e0d4596ad3118bed3323b1394d7376829f42a4bd3dda5397284dbd9228`. Install the versions in `requirements.txt` if needed, then run `python3 -B replay/mps-ridge-transfer-118/run.py --output /new/output-directory`. The adapter verifies hashes, routes only the recorded immutable source reads and machine-specific input paths to the packet, bypasses the author's output-writing main, and executes the exact unchanged mathematical routines of both checkers. It compares every mathematical result field with the preserved receipts, excluding only elapsed time from the independent result; all mathematical fields, including diagnostic machine floats and interval strings, must match exactly. The preparation's observed fresh replay and append-only/capacity checks are in its publication envelope. Ingestion and remote publication remain the publication owner's actions.
 
 ## 追加锚（本行以下为增补区）
+
+## 119. A finite count-rate reduction of the actual filtered MPS source
+
+This `repo-derived` append renders the supplied *A finite-dimensional count-rate filter for the physical MPS Wiener source*, with the precision fixes approved by its final independent audit. The read-only Theory base is `54c867f2c750996f34b751b073f30c39212cb8a3`; §118 is reserved for the separately publishing auxiliary-transfer result. The present argument uses the actual original Grams and sources directly, preserves all earlier text, and proves equivalence of upper-rate targets without estimating the retained low/low source.
+
+### 119.1. The original count coordinates and ridge leverage
+
+Fix the positive chart (116.1), $h=1$, even $T$, and a true stationary supply $(\ell_1,\ldots,\ell_B)$ with positive lengths summing to $T$. Endpoints are unnormalized CLOSED tuples $z=((v_b,v_b))_{b=1}^B$. Each hypothesis has one common Haar frame throughout the supply; the hypothesis frames are independently integrated with probability Haar measure $d\theta/(2\pi)$. Keep the null orientation masses $1/2,1/2$ and merged alternative mass one. Impose only the ONE globally even aggregate directed-count mask, with no parity reset inside the supply. Transition $j\to i$ indexes a COLUMN of $q$.
+
+Use Definition 94.1's actual central labels
+
+$$
+ K_0=\{|k|\le\lceil T/18000\rceil\}\cap[-d+2,d-2],\quad
+ K_1=\{|l|\le\lceil T/9000\rceil\}\cap[-d+2,d-2],\quad d=T/2,
+ \tag{119.1}
+$$
+
+with its empty low-degree convention and four-extreme deletion. These are the original labels, including the deletions, rather than §116's enlarged unpinched labels. Blockwise rooted reversal $R$ preserves the legal closed tuples and global mask; $q_{0,-}=q_{0,+}^{\mathsf T}$ and $q_1=q_1^{\mathsf T}$. For the central syntheses write
+
+$$
+ X_-=RX_+,\quad RY=Y,\quad Z=(X_++RX_+)/2,\quad
+ A=Z^*Z=(H+B_{\rm rev})/2,\quad C=Y^*Y,\quad D=Z^*Y=F,
+ \tag{119.2}
+$$
+
+where $H=X_+^*X_+$, $B_{\rm rev}=X_+^*RX_+$ and $F=X_+^*Y$. Thus the even null row is the orientation AVERAGE, retaining the original masses. Only the odd TOTAL source is asserted to vanish; pattern projections need not preserve that cancellation. Fourier extraction has negative first and positive second index, so an entry is $\overline{z_{n,k}}y_{n,l}$, retaining complex phases.
+
+For each admissible aggregate count $n=(n_{ij})$, $\sum n_{ij}=T$, $n_{ij}\equiv0\pmod2$, let $N_z(n)$ be its number of actual legal word tuples and $e_{z,n}$ their normalized physical word sum. Before central deletion its coordinate in each orientation is exactly
+
+$$
+ 3^{-B/2}\sqrt{N_z(n)}\prod_{ij}q_{\delta,\sigma,ij}(\theta)^{n_{ij}/2}.
+ \tag{119.3}
+$$
+
+Central Fourier projections preserve constancy within each count class. Consequently both central synthesis ranges are CONTAINED IN the common span of the orthonormal $e_{z,n}$; equality with that generally larger span is unnecessary. With $u_n=Z^*e_{z,n}$, $v_n=Y^*e_{z,n}$, $a_n=\|u_n\|^2$, $b_n=\|v_n\|^2$, one has the exact decomposition $D=\sum_nu_nv_n^*$. This is an algebraic decomposition of the original source, with no additional count measurement.
+
+Set $E=E_{\rm pair}(1)$, $p=e^{-ET}$, $u=T^{-3/2}$, and keep the true open low cuts $L_0=\mathbf1_{(p,u)}(A)$, $L_1=\mathbf1_{(p,u)}(C)$ inside the original above-$p$ projections. For any source matrix $S$ use the SAME original Grams to define
+
+$$
+ W_{z,t}(S)=t\|(A+tI)^{-1/2}S(C+tI)^{-1/2}\|_F^2\qquad(t>0).
+ \tag{119.4}
+$$
+
+**Lemma 119.1 (Count leverage at every ridge).** For any set $S$ of admissible counts in a fixed sector, $D_S=\sum_{n\in S}u_nv_n^*$ satisfies, for EVERY $t>0$,
+
+$$
+ W_{z,t}(L_0D_SL_1)\le W_{z,t}(D_S)
+ \le |S|\sum_{n\in S}\min(a_n,b_n).
+ \tag{119.5}
+$$
+
+*Proof.* Since $A=\sum_nu_nu_n^*\succeq u_nu_n^*$, conjugation by $(A+tI)^{-1/2}$ gives squared leverage at most one; the inverse norm gives at most $a_n/t$. The analogous right leverage is at most $\min(1,b_n/t)$. Triangle inequality and Cauchy–Schwarz bound the squared norm of the rank-one sum by $|S|$ times the sum of squared rank-one norms. Finally
+
+$$
+ t\min(1,a/t)\min(1,b/t)\le\min(a,b).
+$$
+
+Each spectral cut commutes with its own resolvent and contracts Frobenius norm. No positivity of a filtered angular kernel is used. $\square$
+
+### 119.2. Physical type costs, stationary weights and endpoint sum
+
+For $\tau=n/T$ put $\tau_j=\sum_i\tau_{ij}$ and
+
+$$
+ \begin{aligned}
+ H(\tau)&=-\sum_{ij}\tau_{ij}\log(\tau_{ij}/\tau_j),\\
+ I_0(\tau)&=\min_{\sigma=\pm1,\theta}\sum_{ij}\tau_{ij}
+       \log\frac{\tau_{ij}}{\tau_jq_{0,\sigma,ij}(\theta)},\\
+ I_1(\tau)&=\min_\phi\sum_{ij}\tau_{ij}
+       \log\frac{\tau_{ij}}{\tau_jq_{1,ij}(\phi)},\qquad
+ J(\tau)=\max\{I_0(\tau),I_1(\tau)\}.
+ \end{aligned}
+ \tag{119.6}
+$$
+
+Zero terms are omitted. The two hypothesis angles optimize independently; each remains common to all true blocks under its hypothesis. Actual closed counts lie in the balanced-flow polytope $\mathcal F=\{\tau\ge0:\sum_{ij}\tau_{ij}=1,\ \sum_i\tau_{ij}=\sum_i\tau_{ji}\}$.
+
+**Theorem 119.2 (Actual filtered finite count bound).** In each closed sector,
+
+$$
+ a_n\le3^{-B}e^{-TI_0(n/T)},\qquad b_n\le3^{-B}e^{-TI_1(n/T)}.
+ \tag{119.7}
+$$
+
+For any closed set $\Omega$ of count laws and any sectorwise choices $S_z$ with $n/T\in\Omega$, simultaneously for all $t>0$,
+
+$$
+ \begin{aligned}
+ W_{z,t}(L_0D_{S_z}L_1)&\le (T+1)^{18}3^{-B}e^{-T\inf_{\tau\in\Omega}J(\tau)},\\
+ \sum_{z\ {\rm closed}}W_{z,t}(L_{0,z}D_{S_z}L_{1,z})
+ &\le (T+1)^{18}e^{-T\inf_{\tau\in\Omega}J(\tau)}.
+ \end{aligned}
+ \tag{119.8}
+$$
+
+This finite estimate permits arbitrary $B$ and all prescribed true-block lengths.
+
+*Proof.* At each origin $j$, record the ordered queue of outgoing destinations along the successive true blocks. Given these queues, each prescribed block start and its length reconstruct its path uniquely; only the start is reset at an original boundary. Therefore
+
+$$
+ N_z(n)\le\prod_j\frac{n_j!}{\prod_i n_{ij}!}\le e^{TH(\tau)}.
+$$
+
+For a single orientation, the full squared angular row norm is $3^{-B}N_z(n)\int\prod q_{ij}(\theta)^{n_{ij}}\,d\theta/(2\pi)$. Bound the integral by its maximum and use $TH+\sum n_{ij}\log q_{ij}=-TD(\tau\Vert\tau_jq_{ij})$. Convexity of squared norm for $(X_++X_-)/2$ gives the null minimum over its two orientations. Original Fourier deletion is an orthogonal contraction, proving (119.7). There are at most $(T+1)^9$ counts per sector; Lemma 119.1 gives the square of this bound. Summing the physical energies over the $3^B$ closed tuples cancels $3^{-B}$ exactly. This is a sum of squared direct-sum norms with a common ridge, not a coherent sum of endpoint sources. $\square$
+
+### 119.3. Quantitative subtraction of the actual bad source
+
+Use precisely §100.6's original seven-edge witness patterns, cutoff $1/100$, and $N=\sum_b\lfloor\ell_b/7\rfloor$. Define
+
+$$
+ c_\times=13814/13819,\quad
+ p_\times=3098986675611904/77883695068359375,\quad
+ \Delta=D_{\rm Bern}(1/100\Vert p_\times),\quad
+ R_T=\tfrac14c_\times^{-2B}e^{-2N\Delta},\quad K_T=(T+1)^{18}e^{-ET}.
+ \tag{119.9}
+$$
+
+Let $P_B,P_G$ be the actual bad/good physical pattern projections, $D_B=Z^*P_BY$, $D_G=Z^*P_GY$. Partition the TOTAL source first: $D=D_<+D_{\rm tail}$, where $D_<$ retains every admissible count with $J(n/T)<E$ and $D_{\rm tail}$ retains $J(n/T)\ge E$. In particular $D_G=D_<+D_{\rm tail}-D_B$. No count/pattern commutation or identity with $Z^*P_GP_<Y$ is asserted. Write $Q_X(t)=\sum_z W_{z,t}(L_{0,z}D_{X,z}L_{1,z})$.
+
+**Corollary 119.3 (Equivalent upper-rate targets with an all-ridge remainder).** For every $t>0$,
+
+$$
+ \begin{gathered}
+ Q_{\rm tail}(t)\le K_T,\qquad Q_B(t)\le R_T,\\
+ |\sqrt{Q_G(t)}-\sqrt{Q_<(t)}|\le\sqrt{K_T}+\sqrt{R_T},\\
+ Q_G(t)\le3Q_<(t)+3K_T+3R_T,\qquad
+ Q_<(t)\le3Q_G(t)+3K_T+3R_T.
+ \end{gathered}
+ \tag{119.10}
+$$
+
+On EACH specified legal even-$T$ supply sequence with $B=o(T)$, $R_T=o(e^{-ET})$, and hence
+
+$$
+ \sup_{t>0}Q_G(t)\le e^{-ET+o(T)}
+ \quad\Longleftrightarrow\quad
+ \sup_{t>0}Q_<(t)\le e^{-ET+o(T)}.
+ \tag{119.11}
+$$
+
+The equivalence also holds with both suprema over the original interval $p\le t\le1$. There is one remainder uniform in the common ridge on the specified sequence; no universal remainder over all sparse sequences is claimed. Sectorwise versions hold with the same conservative total budgets.
+
+*Proof.* The tail estimate is Theorem 119.2. The direct-sum bound (100.18), contracted to the closed/global-even sectors, actual even orientation and original central labels, gives
+
+$$
+ \sum_z\|D_{B,z}\|_F^2\le c_\times^{-2B}e^{-ET-2N\Delta}.
+$$
+
+For eigenvalues in the true cuts, $\lambda,\mu>p$, and EVERY $t>0$,
+
+$$
+ \frac{t}{(\lambda+t)(\mu+t)}\le\frac{t}{(p+t)^2}\le\frac1{4p},
+ \qquad (p+t)^2-4pt=(p-t)^2\ge0.
+$$
+
+This proves $Q_B\le R_T$, with no additional endpoint factor: (100.18) already sums the physical sectors. The weighted direct-sum Hilbert norm gives (119.10), including both directions and the mixed-source terms. Finally $T/7-B\le N\le T/7$ and Bernoulli curvature gives the exact margin
+
+$$
+ \frac{2\Delta}{7}\ge\frac{(p_\times-1/100)^2}{7p_\times(1-p_\times)}
+ =\frac{86129515937358619480152030724081}{25956763263048367845010123431415808}
+ >0.00331819>\frac{158}{3110321}\ge E.
+ \tag{119.12}
+$$
+
+For the curvature bound, $D_{\rm Bern}(x\Vert p_\times)$ has second derivative $1/[x(1-x)]\ge1/[p_\times(1-p_\times)]$ on $1/100\le x\le p_\times<1/2$. Thus $\log R_T\le-(2\Delta/7)T+O(B)$, proving the negligible bad remainder. Since $K_T=e^{-ET+o(T)}$, the two finite inequalities prove (119.11). $\square$
+
+The boundary count tail has only a polynomial-times-$e^{-ET}$ bound. Thus (119.11) asserts neither equality of exact exponents or leading coefficients, a lower bound, nor little-o equivalence of the energies. A fixed cutoff $J\ge E+\eta$, $\eta>0$, instead gives $(T+1)^{18}e^{-(E+\eta)T}=o(e^{-ET})$ for THAT tail and changes the retained set.
+
+### 119.4. Attributed antecedent, remaining question and evidence
+
+The raw count/Chernoff barrier is an attributed antecedent, not a new priority claim. Base §§24,53–54,63–64 already supply its count multiplicities, Haar arcs and Perron-flow argument. The balanced-count audit records the two-family identity $\min_{\tau\in\mathcal F}J(\tau)=C_{\min}$, where $C_{\min}=\min_{Q,N}\max_{0\le s\le1}[-\log\rho((Q_{ij}^sN_{ij}^{1-s})_{ij})]$ for the original independently chosen frame families, with $E/2\le C_{\min}<E$. Positive rational balanced flows give growing one-block globally even legal counts at each prescribed closed root, with RAW row overlap $\min(a_n^{\rm raw},b_n^{\rm raw})$ of Chernoff order. The physical stationary law is still $1/3$; a tilted Doob stationary law is only an auxiliary variational tool. A source summand has squared Frobenius norm $a_nb_n$, not $\min(a_n,b_n)$, and Fourier/spectral contraction supplies no lower bound from raw row mass. The parity-measurement transfers of §§89–90 do not change that limitation.
+
+The retained $D_<$ includes all admissible types approaching $J=E$ from below. Its ACTUAL weighted low/low upper rate remains unproved. The present result treats $h=1$, closed endpoints, the single global even mask and the original independent Haar priors; it resolves neither ordered open endpoints, other masks or contrasts, unrestricted W5/(111.23), the native minimax exponent nor (61.5). Earlier §§115–117 remain finite or conditional within their stated scope. The auxiliary-transfer result reserved for §118 is separate.
+
+Credit for the filtered count reduction belongs to the supplied author; the earlier independent audit requested span containment and quantitative bad subtraction, and the final independent audit APPROVED the revised scope. The present preparation is an editorial rendering with light replay, using `theory-volume-template` and `codex-theory-ingest`; it adds no scientific review seat or consensus vote. Historical author/reviewer model versions are not established by the retained evidence. Original source attribution and licenses are preserved; no external literature-priority conclusion, Lean/kernel verification, official acceptance or publication is claimed.
+
+The [small replay packet](../../../replay/mps-count-rate-119/README.txt) preserves the byte-exact [approved proof](../../../replay/mps-count-rate-119/author/proof.txt), [final audit](../../../replay/mps-count-rate-119/independent/final-audit.txt), earlier audit/checker/result and attributed balanced-count audit; its [manifest](../../../replay/mps-count-rate-119/manifest.json) records hashes and the three immutable source identities. The proof hash is `23715b3584ea9b6baa7d71e09605752dc53ecd57f323f18abd92aa23e590430f`. Run `python3 -B replay/mps-count-rate-119/run.py --output /new/output-directory` with Python's standard library. The unchanged earlier exact checker compares word and count Grams on supplies $(8)$ and $(4,4)$, retaining 18 and 16 even count classes, 35 globally even tuples with odd true-block parities and six nonreal source entries in the latter. It also checks reversal, the negative-first Fourier convention, queue recovery and 100 scalar leverage cases. The adapter compares its exact fields with the preserved receipt and separately checks the all-ridge weight, including $t<p$, and the rational margin (119.12). These are finite identity/scalar checks, with the entropy calculation and one diagnostic logarithm using machine floats; they establish no growing-clock filtered energy bound.
+
+## 追加锚（本行以下为增补区）

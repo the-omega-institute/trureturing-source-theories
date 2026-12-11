@@ -1,0 +1,28 @@
+**Theorem 119.2 (Actual filtered finite count bound).** In each closed sector,
+
+$$
+ a_n\le3^{-B}e^{-TI_0(n/T)},\qquad b_n\le3^{-B}e^{-TI_1(n/T)}.
+ \tag{119.7}
+$$
+
+For any closed set $\Omega$ of count laws and any sectorwise choices $S_z$ with $n/T\in\Omega$, simultaneously for all $t>0$,
+
+$$
+ \begin{aligned}
+ W_{z,t}(L_0D_{S_z}L_1)&\le (T+1)^{18}3^{-B}e^{-T\inf_{\tau\in\Omega}J(\tau)},\\
+ \sum_{z\ {\rm closed}}W_{z,t}(L_{0,z}D_{S_z}L_{1,z})
+ &\le (T+1)^{18}e^{-T\inf_{\tau\in\Omega}J(\tau)}.
+ \end{aligned}
+ \tag{119.8}
+$$
+
+This finite estimate permits arbitrary $B$ and all prescribed true-block lengths.
+
+*Proof.* At each origin $j$, record the ordered queue of outgoing destinations along the successive true blocks. Given these queues, each prescribed block start and its length reconstruct its path uniquely; only the start is reset at an original boundary. Therefore
+
+$$
+ N_z(n)\le\prod_j\frac{n_j!}{\prod_i n_{ij}!}\le e^{TH(\tau)}.
+$$
+
+For a single orientation, the full squared angular row norm is $3^{-B}N_z(n)\int\prod q_{ij}(\theta)^{n_{ij}}\,d\theta/(2\pi)$. Bound the integral by its maximum and use $TH+\sum n_{ij}\log q_{ij}=-TD(\tau\Vert\tau_jq_{ij})$. Convexity of squared norm for $(X_++X_-)/2$ gives the null minimum over its two orientations. Original Fourier deletion is an orthogonal contraction, proving (119.7). There are at most $(T+1)^9$ counts per sector; Lemma 119.1 gives the square of this bound. Summing the physical energies over the $3^B$ closed tuples cancels $3^{-B}$ exactly. This is a sum of squared direct-sum norms with a common ridge, not a coherent sum of endpoint sources. $\square$
+
