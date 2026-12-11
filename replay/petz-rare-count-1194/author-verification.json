@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "arithmetic": "exact fractions, all principal minors; no floating point in acceptance conditions",
+  "checks": 477,
+  "principal_minors_checked": 402,
+  "bounds": {
+    "full": {
+      "lower_rational": "6490270810971408320567780753/6432040000000000000000000000",
+      "upper_rational": "2522633139/2500000000",
+      "decimal_for_readability": [
+        1.0090532414244016,
+        1.0090532556
+      ],
+      "interval_width": "91178015679432219247/6432040000000000000000000000"
+    },
+    "collapsed": {
+      "lower_rational": "6491187469693691657607278303/6432040000000000000000000000",
+      "upper_rational": "126149471223/125000000000",
+      "decimal_for_readability": [
+        1.0091957558867313,
+        1.009195769784
+      ],
+      "interval_width": "89387787702392721697/6432040000000000000000000000"
+    }
+  },
+  "count_advantage_lower_rational": "916567544267657607278303/6432040000000000000000000000",
+  "certificate_sha256": "3ee25e40aacacda068e2c7cc8bea90815998053789ac1a26bf506f42e5c75e77"
+}

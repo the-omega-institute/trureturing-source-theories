@@ -1,0 +1,51 @@
+**lemma 1195.1 (Finite primal and dual certificates).** Let $S,Q$ be
+densities, let $V=V^*=V^{-1}$ fix $S$, and let the three targets
+$(S,Q,VQV)$ have observed probability laws $(p,r,r)$ on finitely many
+outcomes. Suppose densities $B_k$ satisfy $VB_kV=B_k$. Set
+$H_0=S-\sum p_kB_k$, $H_1=Q-\sum r_kB_k$.
+If rational Hermitian matrices $Z_j$ satisfy $Z_j\succeq0$ and
+$Z_j-H_j\succeq0$ for $j=0,1$, the common preparation channel has
+maximum full-norm error at most $U=\max_j2\operatorname{Tr}Z_j$.
+Independently, if $\eta\in[0,1]$, Hermitian $D_0,D_1$ and real
+$\gamma_k$ satisfy
+
+$$
+\begin{aligned}
+-\eta I&\preceq D_0\preceq\eta I,&
+-(1-\eta)I&\preceq D_1\preceq(1-\eta)I,\\
+G_k:=p_kD_0+r_k(D_1+VD_1V)/2&\preceq\gamma_kI,
+\end{aligned} \tag{1195.1}
+$$
+
+every common decoder has maximum error at least
+
+$$
+L=\operatorname{Tr}(D_0S)+\operatorname{Tr}(D_1Q)-\sum_k\gamma_k.
+\tag{1195.2}
+$$
+
+Proof. Each $H_j$ has trace zero. Its positive spectral projection $\Pi$
+gives $\operatorname{Tr}(H_j)_+=\operatorname{Tr}\Pi H_j
+\le\operatorname{Tr}\Pi Z_j\le\operatorname{Tr}Z_j$, hence
+$\|H_j\|_1\le2\operatorname{Tr}Z_j$. Parity makes the third error
+equal to the second. For arbitrary decoder densities $C_k$, put
+$S'=\sum p_kC_k$, $W=\sum r_kC_k$ and denote its three errors by
+$e_0,e_+,e_-$. Trace-norm duality and (1195.1) give
+
+$$
+\begin{aligned}
+\max_i e_i&\ge\eta e_0+(1-\eta)(e_++e_-)/2\\
+&\ge\operatorname{Tr}D_0(S-S')+
+ \tfrac12\operatorname{Tr}D_1(Q-W)
+ +\tfrac12\operatorname{Tr}(VD_1V)(VQV-W)\\
+&=\operatorname{Tr}D_0S+\operatorname{Tr}D_1Q-
+  \sum_k\operatorname{Tr}G_kC_k\ge L.
+\end{aligned}
+$$
+
+Only positivity and unit trace of $C_k$ enter the last inequality.
+The converse covers complex Hermitian outputs without a parity or reality
+ansatz. Negative $\gamma_k$ are permitted. Real symmetric PSD witnesses
+are also Hermitian PSD, so exact rational principal-minor checks suffice.
+No strong duality or optimizer accuracy is assumed. $\square$
+

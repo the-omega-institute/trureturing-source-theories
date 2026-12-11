@@ -1,0 +1,48 @@
+**proposition 1194.1 (Exact full-count formulation and endpoint coarsening).**
+Write $P_b=(I+bX)/2$, $Q_s=(I+cbX+saZ)/2$,
+$S_N=P_b^{\otimes N}$, $Q_{s,N}=Q_s^{\otimes N}$ and
+
+$$
+p_k=\binom Nk m^k(1-m)^{N-k},\quad m=(1-b)/2,\qquad
+r_k=\binom Nk n^k(1-n)^{N-k},\quad n=(1-cb)/2.
+\tag{1194.3}
+$$
+
+Then $\delta_f$ equals the attained minimum over density matrices
+$B_0,\ldots,B_N$ on $R^{\otimes N}$ of
+
+$$
+\max\left\{\left\|S_N-\sum_kp_kB_k\right\|_1,
+ \left\|Q_{+,N}-\sum_kr_kB_k\right\|_1,
+ \left\|Q_{-,N}-\sum_kr_kB_k\right\|_1\right\}. \tag{1194.4}
+$$
+
+For $\delta_m$ impose $B_1=\cdots=B_N$. At the auxiliary endpoint
+$b=1$, $\delta_f(N,c,1)=\delta_m(N,c,1)$ for every $N\ge1$, $0<c<1$.
+At every faithful point and every $N$, retained phase-sign testing has
+equal-prior error exactly $1/2$.
+
+Proof. The controlled unitary $U=|+1\rangle\langle+1|\otimes I+
+|-1\rangle\langle-1|\otimes X$ fixes $\rho$ and sends each return to
+the product of a fair flag and $Q_s$. Discarding flags and, conversely,
+reinserting independent fair flags and undoing $U^{\otimes N}$ are
+exact channels on this entire labelled experiment. Retained states
+are diagonal Bernoulli products with count laws $p,r,r$. Measure the
+count; its reverse prepares the uniform mixture of all $X$-basis words
+with that count, under either law. These are CPTP maps on whole carriers.
+
+Given any physical reverse, precede it by this word preparation and
+follow it by controlled flag removal. Its outputs on the classical
+counts are arbitrary densities $B_k$, and contractivity bounds its
+reduced errors by the physical errors. Conversely measure count,
+prepare $B_k$, reinsert fair flags and undo $U^{\otimes N}$; this is
+one physical CPTP reverse attaining the reduced errors. This proves
+both inequalities in (1194.4), with no restriction on quantum outputs
+or on flag coherences of competitors. Compactness gives attainment.
+The merged decoder has exactly two densities, giving the stated equality
+constraint. At $b=1$ the source is concentrated at zero. On a positive
+merged record sample $r$ conditioned on positive count; on zero return
+zero. This reverses the merge for all three labels, including $N=1$.
+Finally $TY^{(+)}=TY^{(-)}=(I+cbX)/2$, so every retained POVM has identical
+phase laws at every copy number. $\square$
+

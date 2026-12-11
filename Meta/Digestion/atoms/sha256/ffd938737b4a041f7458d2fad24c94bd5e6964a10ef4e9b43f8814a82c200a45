@@ -1,0 +1,13 @@
+**proposition 1197.2 (A source/return decision gap, separately scoped).**
+At (1196.1), the retained-minus-joint equal-prior source/return Bayes
+error at two copies is greater than $442559/25728160>0.01720$.
+
+Proof. Direct block eigenvalues give
+$\|\rho-Y^{(s)}\|_1^2=a^2+(1-c)^2b^2=26476101/16080100>(32/25)^2$.
+Joint two-copy distance is at least this one-copy distance by contraction.
+Exact retained count sufficiency gives two-copy distance
+$\sum_k|p_k-r_k|=38952261/32160200<32/25$.
+The equal-prior error is $1/2-\|A-B\|_1/4$; subtraction proves the
+bound. This binary testing witness is distinct from every reverse
+deficiency in (1197.1). $\square$
+

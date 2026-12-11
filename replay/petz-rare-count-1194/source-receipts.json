@@ -1,0 +1,58 @@
+{
+  "reads": [
+    {
+      "repository": "/Users/macstudio/omega/trureturing",
+      "pin": "7e8f550901d25e17307f7c53ee7955b5c77a4646",
+      "path": "Library/Divergence/jencova2024recoverability.md",
+      "sha256": "a19844facce829ad29dc2237f7796d77249a32b8585da8e7b4e1ef2d5cbe9a87"
+    },
+    {
+      "repository": "/Users/macstudio/omega/trureturing",
+      "pin": "7e8f550901d25e17307f7c53ee7955b5c77a4646",
+      "path": "Library/Divergence/jencovapetz2006sufficiency.md",
+      "sha256": "e0e24839fa5dc83b5434852156ebf0770e8c6c69c224a1675115510849bf3342"
+    },
+    {
+      "repository": "/Users/macstudio/omega/trureturing",
+      "pin": "7e8f550901d25e17307f7c53ee7955b5c77a4646",
+      "path": "Library/Divergence/frenkel2023integral.md",
+      "sha256": "795be74ac30a4272421529e5b313fea80285fd5576f62965239e3c66c9f6c5ee"
+    },
+    {
+      "repository": "/Users/macstudio/omega/trureturing",
+      "pin": "7e8f550901d25e17307f7c53ee7955b5c77a4646",
+      "path": "D5/S3/Quantum/Recovery/BKMFlagRefinementPetz.lean",
+      "sha256": "e6857c09ffb03c0245c899887e9b5b270d6c61feb930716f7d936352976bb9b9"
+    },
+    {
+      "repository": "/Users/macstudio/omega/trureturing",
+      "pin": "7e8f550901d25e17307f7c53ee7955b5c77a4646",
+      "path": "D5/S3/Quantum/Divergence/ForwardHockeyStickIntegral.lean",
+      "sha256": "a24c3f7d5b2d1f8a54ff0c8436c18f30bcd416bfa1f491727b1ae1c1047230d6"
+    },
+    {
+      "repository": "/Users/macstudio/omega/trureturing",
+      "pin": "7e8f550901d25e17307f7c53ee7955b5c77a4646",
+      "path": "D5/S3/Quantum/Measurements/FiniteLabelRecordDilation.lean",
+      "sha256": "80a2a440787120bd4f132eec2da82f68349c749b18264c95bd3b5b38f0211be3"
+    },
+    {
+      "repository": "/Users/macstudio/omega/trureturing/.lake/packages/mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Probability/Distributions/Poisson/PoissonLimitThm.lean",
+      "sha256": "1faa5ef5b9bb81f6ffb8146b6007e64e66b2a1d6683e73b9ec5019d3ca8f7377"
+    },
+    {
+      "repository": "/Users/macstudio/omega/trureturing-source-theories",
+      "pin": "d5ef7edc52fdf894dd1efe387d4a63070d76acb4",
+      "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md",
+      "sections": "121-125",
+      "sha256_entire_blob": "c599c938c463e9391be6d1b1eb5f83b9c62fe9089bc0ee9f44d62f1150af311b"
+    },
+    {
+      "local_precursor": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-three-state-sharp-collective/proof.txt",
+      "sha256": "ffe956dc2d073ee9f181f3e42f3a5b9307dcfbc7e82e763041a86d43578be93a"
+    }
+  ],
+  "scope": "Read-only exact Git blobs; no exhaustive worldwide priority claim; no builds."
+}

@@ -1,0 +1,79 @@
+**theorem 1196.1 (Certified finite rare-count separation).** For the
+original physical states (1194.1) at (1196.1), put
+
+$$
+\begin{aligned}
+L_f&=6490270810971408320567780753/D,&
+U_f&=2522633139/2500000000,\\
+L_m&=6491187469693691657607278303/D,&
+U_m&=126149471223/125000000000.
+\end{aligned} \tag{1196.3}
+$$
+
+Then $L_f\le\delta_f\le U_f$ and $L_m\le\delta_m\le U_m$.
+Both interval widths are less than $1.5\cdot10^{-8}$. In particular,
+
+$$
+\begin{gathered}
+1.00905324<\delta_f<1.00905326,\qquad
+1.00919575<\delta_m<1.00919578,\\
+\delta_m-\delta_f\ge
+\frac{916567544267657607278303}{D}>0.0001425.
+\end{gathered} \tag{1196.4}
+$$
+
+Each upper bound is achieved or improved by one explicitly specified
+CPTP reverse. Its exact rational preparations and all primal/dual
+witnesses are the complete [certificate](../../../replay/petz-rare-count-1194/certificate.json).
+
+Proof. Apply Proposition 1194.1 and Lemma 1195.1 to (1196.2).
+The certificate's `full` packet supplies three $4\times4$ preparations,
+two positive-part majorants, $\eta,D_0,D_1$ and three $\gamma_k$.
+Its `collapsed` packet supplies two preparations and two $\gamma_k$,
+using exactly $(p_0,p_1+p_2)$ and $(r_0,r_1+r_2)$.
+Every preparation has trace one and is fixed by $V$. The five density
+PSD tests, eight $Z_j,Z_j-H_j$ tests, eight contraction tests and five
+outcome-cap tests are 26 symmetric $4\times4$ inequalities. All 15
+nonempty principal minors of each are nonnegative rational numbers;
+the [standalone replay](../../../replay/petz-rare-count-1194/replay.py)
+checks all 390, every matrix shape and every outcome cardinality.
+It additionally reconstructs both actual Petz returns, reference roots,
+normalizations, all four retained words and the tensor targets using
+exact fractions. Its complete finite matrix data, not rounded eigenvalues,
+are the numerical premises of this certificate proof.
+
+The individual $2\operatorname{Tr}Z_j$ values are
+
+$$
+\begin{aligned}
+\text{full: }&252263311397/250000000000,\quad
+              2522633139/2500000000,\\
+\text{merged: }&504597879893/500000000000,\quad
+                126149471223/125000000000.
+\end{aligned}
+$$
+
+Their maxima are $U_f,U_m$; evaluating (1195.2) gives $L_f,L_m$.
+The exact widths are respectively $91178015679432219247/D$ and
+$89387787702392721697/D$. Subtracting the full upper bound from
+the merged lower bound proves (1196.4).
+
+For completeness the physical full reverse measures count effects of
+ranks $1,2,1$, prepares the three certified two-qubit densities,
+inserts the two-flag density $I_4/4$ and undoes $U$ on each flag/qubit
+pair, with the fixed tensor permutation restoring pair order. The merged
+reverse uses effects of ranks $1,3$ and its two densities. Both recipes
+are CPTP on every retained input and serve all three labels. The reduced
+quantum output dimension is four; the physical output dimension is 16.
+
+The source minus probability is $1/20$, $Nm=1/10$,
+$p_1+p_2=39/400$, $p_2=1/400$ and $N\Delta=2\log(401/40)>0$.
+Thus no rare outcome is missing. The two positive counts have different
+source/return likelihood ratios. More strongly, a stochastic reverse of
+the merge would have zero-record column
+$(1,365/11989,-365/11989)$, obtained by solving its two input-law equations,
+which is impossible. A quantum reverse would give such a map by measuring
+its output count. The certified deficiency gap additionally proves that
+this lost information matters for the common reconstruction objective.
+$\square$
+

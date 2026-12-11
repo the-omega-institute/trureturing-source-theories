@@ -1,0 +1,53 @@
+## 1194. A faithful rare-count experiment with one common physical reverse
+
+This append uses immutable Theory `39dd831c3a0b1db8eb3c8801ab9e869103029c79`.
+It continues XXII §1193 without revising earlier claims. The physical
+antecedents are main §28, I §§121–125, II §§140–143 and IX §§757–761.
+All errors below use the **full trace norm**. The new content is a
+certified finite faithful optimum interval and a strictly positive cost
+of merging nonzero counts. Neither count sufficiency nor the endpoint
+solution is claimed as new. The observation identifies source versus
+recoveries; it contains no information about the recovery's phase sign.
+
+Let $E=R=\mathbb C^2$, let $X,Z$ be Pauli matrices on $R$, and let
+$T=\operatorname{Tr}_E$ be the actual physical encoder. For $0<c,b<1$
+put $a=\sqrt{1-c^2}$ and, for $s\in\{+1,-1\}$, set
+
+$$
+\begin{aligned}
+\rho&=\sum_{j=\pm1}|j\rangle\langle j|\otimes(I+bX)/4,\\
+\sigma^{(s)}&=\sum_{j=\pm1}|j\rangle\langle j|\otimes(I+sj aZ)/4,\\
+Y^{(s)}&=\mathcal R_{\sigma^{(s)},T}(T\rho)
+ =\sum_{j=\pm1}|j\rangle\langle j|\otimes(I+cbX+sj aZ)/4.
+\end{aligned} \tag{1194.1}
+$$
+
+Here the ordinary Petz map is
+$\mathcal R_{\sigma,T}(B)=\sqrt\sigma[I_E\otimes
+(T\sigma)^{-1/2}B(T\sigma)^{-1/2}]\sqrt\sigma$.
+Since $T\sigma^{(s)}=I/2$, direct multiplication gives (1194.1).
+Every state displayed is faithful and has trace one: the source,
+reference and return block determinants are respectively
+$(1-b^2)/16$, $c^2/16$ and $c^2(1-b^2)/16$.
+The actual retained states are $T\rho=(I+bX)/2$ and
+$TY^{(+)}=TY^{(-)}=(I+cbX)/2$. The source therefore differs from
+either return, and the two joint returns are distinct and noncommuting:
+their controlled qubit Bloch vectors $(cb,0,\pm a)$ are not parallel.
+The actual prescribed-reference loss is $\Delta=-\log c$ for either
+reference. Indeed the source joint-minus-retained entropy term is
+$-\log2$, the reference log expectation is $-\log4+\log c$,
+and the retained reference log expectation is $-\log2$.
+
+For $N\ge1$ put $A_0=\rho$, $A_\pm=Y^{(\pm)}$ and define
+
+$$
+\delta_f(N,c,b)=\inf_{K\ {\rm CPTP}}\max_{i=0,+,-}
+ \|K((TA_i)^{\otimes N})-A_i^{\otimes N}\|_1. \tag{1194.2}
+$$
+
+The same unknown label is used on all copies; $K$ is one global channel
+from dimension $2^N$ to dimension $4^N$. Define $\delta_m$ by allowing
+the reverse to read only whether the retained $X$-basis minus count is
+zero. This is an extra observation restriction after $T^{\otimes N}$.
+There is no change to the physical encoder or to its preparations.
+

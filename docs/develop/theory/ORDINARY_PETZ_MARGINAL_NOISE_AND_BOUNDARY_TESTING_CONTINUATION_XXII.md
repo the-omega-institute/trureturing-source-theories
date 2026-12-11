@@ -4400,3 +4400,399 @@ is the specified binary Gibbs copywise-cap obstruction. Neither is
 resolved by this append; no Requests or publication state is changed.
 
 ## 追加锚（本行以下为增补区）
+
+## 1194. A faithful rare-count experiment with one common physical reverse
+
+This append uses immutable Theory `39dd831c3a0b1db8eb3c8801ab9e869103029c79`.
+It continues XXII §1193 without revising earlier claims. The physical
+antecedents are main §28, I §§121–125, II §§140–143 and IX §§757–761.
+All errors below use the **full trace norm**. The new content is a
+certified finite faithful optimum interval and a strictly positive cost
+of merging nonzero counts. Neither count sufficiency nor the endpoint
+solution is claimed as new. The observation identifies source versus
+recoveries; it contains no information about the recovery's phase sign.
+
+Let $E=R=\mathbb C^2$, let $X,Z$ be Pauli matrices on $R$, and let
+$T=\operatorname{Tr}_E$ be the actual physical encoder. For $0<c,b<1$
+put $a=\sqrt{1-c^2}$ and, for $s\in\{+1,-1\}$, set
+
+$$
+\begin{aligned}
+\rho&=\sum_{j=\pm1}|j\rangle\langle j|\otimes(I+bX)/4,\\
+\sigma^{(s)}&=\sum_{j=\pm1}|j\rangle\langle j|\otimes(I+sj aZ)/4,\\
+Y^{(s)}&=\mathcal R_{\sigma^{(s)},T}(T\rho)
+ =\sum_{j=\pm1}|j\rangle\langle j|\otimes(I+cbX+sj aZ)/4.
+\end{aligned} \tag{1194.1}
+$$
+
+Here the ordinary Petz map is
+$\mathcal R_{\sigma,T}(B)=\sqrt\sigma[I_E\otimes
+(T\sigma)^{-1/2}B(T\sigma)^{-1/2}]\sqrt\sigma$.
+Since $T\sigma^{(s)}=I/2$, direct multiplication gives (1194.1).
+Every state displayed is faithful and has trace one: the source,
+reference and return block determinants are respectively
+$(1-b^2)/16$, $c^2/16$ and $c^2(1-b^2)/16$.
+The actual retained states are $T\rho=(I+bX)/2$ and
+$TY^{(+)}=TY^{(-)}=(I+cbX)/2$. The source therefore differs from
+either return, and the two joint returns are distinct and noncommuting:
+their controlled qubit Bloch vectors $(cb,0,\pm a)$ are not parallel.
+The actual prescribed-reference loss is $\Delta=-\log c$ for either
+reference. Indeed the source joint-minus-retained entropy term is
+$-\log2$, the reference log expectation is $-\log4+\log c$,
+and the retained reference log expectation is $-\log2$.
+
+For $N\ge1$ put $A_0=\rho$, $A_\pm=Y^{(\pm)}$ and define
+
+$$
+\delta_f(N,c,b)=\inf_{K\ {\rm CPTP}}\max_{i=0,+,-}
+ \|K((TA_i)^{\otimes N})-A_i^{\otimes N}\|_1. \tag{1194.2}
+$$
+
+The same unknown label is used on all copies; $K$ is one global channel
+from dimension $2^N$ to dimension $4^N$. Define $\delta_m$ by allowing
+the reverse to read only whether the retained $X$-basis minus count is
+zero. This is an extra observation restriction after $T^{\otimes N}$.
+There is no change to the physical encoder or to its preparations.
+
+**proposition 1194.1 (Exact full-count formulation and endpoint coarsening).**
+Write $P_b=(I+bX)/2$, $Q_s=(I+cbX+saZ)/2$,
+$S_N=P_b^{\otimes N}$, $Q_{s,N}=Q_s^{\otimes N}$ and
+
+$$
+p_k=\binom Nk m^k(1-m)^{N-k},\quad m=(1-b)/2,\qquad
+r_k=\binom Nk n^k(1-n)^{N-k},\quad n=(1-cb)/2.
+\tag{1194.3}
+$$
+
+Then $\delta_f$ equals the attained minimum over density matrices
+$B_0,\ldots,B_N$ on $R^{\otimes N}$ of
+
+$$
+\max\left\{\left\|S_N-\sum_kp_kB_k\right\|_1,
+ \left\|Q_{+,N}-\sum_kr_kB_k\right\|_1,
+ \left\|Q_{-,N}-\sum_kr_kB_k\right\|_1\right\}. \tag{1194.4}
+$$
+
+For $\delta_m$ impose $B_1=\cdots=B_N$. At the auxiliary endpoint
+$b=1$, $\delta_f(N,c,1)=\delta_m(N,c,1)$ for every $N\ge1$, $0<c<1$.
+At every faithful point and every $N$, retained phase-sign testing has
+equal-prior error exactly $1/2$.
+
+Proof. The controlled unitary $U=|+1\rangle\langle+1|\otimes I+
+|-1\rangle\langle-1|\otimes X$ fixes $\rho$ and sends each return to
+the product of a fair flag and $Q_s$. Discarding flags and, conversely,
+reinserting independent fair flags and undoing $U^{\otimes N}$ are
+exact channels on this entire labelled experiment. Retained states
+are diagonal Bernoulli products with count laws $p,r,r$. Measure the
+count; its reverse prepares the uniform mixture of all $X$-basis words
+with that count, under either law. These are CPTP maps on whole carriers.
+
+Given any physical reverse, precede it by this word preparation and
+follow it by controlled flag removal. Its outputs on the classical
+counts are arbitrary densities $B_k$, and contractivity bounds its
+reduced errors by the physical errors. Conversely measure count,
+prepare $B_k$, reinsert fair flags and undo $U^{\otimes N}$; this is
+one physical CPTP reverse attaining the reduced errors. This proves
+both inequalities in (1194.4), with no restriction on quantum outputs
+or on flag coherences of competitors. Compactness gives attainment.
+The merged decoder has exactly two densities, giving the stated equality
+constraint. At $b=1$ the source is concentrated at zero. On a positive
+merged record sample $r$ conditioned on positive count; on zero return
+zero. This reverses the merge for all three labels, including $N=1$.
+Finally $TY^{(+)}=TY^{(-)}=(I+cbX)/2$, so every retained POVM has identical
+phase laws at every copy number. $\square$
+
+## 1195. Exact trace-norm certificates against all quantum decoders
+
+**lemma 1195.1 (Finite primal and dual certificates).** Let $S,Q$ be
+densities, let $V=V^*=V^{-1}$ fix $S$, and let the three targets
+$(S,Q,VQV)$ have observed probability laws $(p,r,r)$ on finitely many
+outcomes. Suppose densities $B_k$ satisfy $VB_kV=B_k$. Set
+$H_0=S-\sum p_kB_k$, $H_1=Q-\sum r_kB_k$.
+If rational Hermitian matrices $Z_j$ satisfy $Z_j\succeq0$ and
+$Z_j-H_j\succeq0$ for $j=0,1$, the common preparation channel has
+maximum full-norm error at most $U=\max_j2\operatorname{Tr}Z_j$.
+Independently, if $\eta\in[0,1]$, Hermitian $D_0,D_1$ and real
+$\gamma_k$ satisfy
+
+$$
+\begin{aligned}
+-\eta I&\preceq D_0\preceq\eta I,&
+-(1-\eta)I&\preceq D_1\preceq(1-\eta)I,\\
+G_k:=p_kD_0+r_k(D_1+VD_1V)/2&\preceq\gamma_kI,
+\end{aligned} \tag{1195.1}
+$$
+
+every common decoder has maximum error at least
+
+$$
+L=\operatorname{Tr}(D_0S)+\operatorname{Tr}(D_1Q)-\sum_k\gamma_k.
+\tag{1195.2}
+$$
+
+Proof. Each $H_j$ has trace zero. Its positive spectral projection $\Pi$
+gives $\operatorname{Tr}(H_j)_+=\operatorname{Tr}\Pi H_j
+\le\operatorname{Tr}\Pi Z_j\le\operatorname{Tr}Z_j$, hence
+$\|H_j\|_1\le2\operatorname{Tr}Z_j$. Parity makes the third error
+equal to the second. For arbitrary decoder densities $C_k$, put
+$S'=\sum p_kC_k$, $W=\sum r_kC_k$ and denote its three errors by
+$e_0,e_+,e_-$. Trace-norm duality and (1195.1) give
+
+$$
+\begin{aligned}
+\max_i e_i&\ge\eta e_0+(1-\eta)(e_++e_-)/2\\
+&\ge\operatorname{Tr}D_0(S-S')+
+ \tfrac12\operatorname{Tr}D_1(Q-W)
+ +\tfrac12\operatorname{Tr}(VD_1V)(VQV-W)\\
+&=\operatorname{Tr}D_0S+\operatorname{Tr}D_1Q-
+  \sum_k\operatorname{Tr}G_kC_k\ge L.
+\end{aligned}
+$$
+
+Only positivity and unit trace of $C_k$ enter the last inequality.
+The converse covers complex Hermitian outputs without a parity or reality
+ansatz. Negative $\gamma_k$ are permitted. Real symmetric PSD witnesses
+are also Hermitian PSD, so exact rational principal-minor checks suffice.
+No strong duality or optimizer accuracy is assumed. $\square$
+
+## 1196. A finite faithful optimum interval and a strict cost of merging counts
+
+Fix
+
+$$
+N=2,\qquad (a_0,c_0,b_0)=(399/401,40/401,9/10),\qquad
+D=6432040000000000000000000000.
+\tag{1196.1}
+$$
+
+In the $X$-basis word order $++,+-,-+,--$, controlled flag removal gives
+
+$$
+\begin{gathered}
+P=\operatorname{diag}(19/20,1/20),\quad
+Q_+=\frac1{802}\begin{pmatrix}437&399\\399&365\end{pmatrix},\\
+S=P\otimes P,\quad Q=Q_+\otimes Q_+,\quad
+V=\operatorname{diag}(1,-1,-1,1),\quad Q_{-,2}=VQV,\\
+p=(361,38,1)/400,\qquad r=(190969,319010,133225)/643204.
+\end{gathered} \tag{1196.2}
+$$
+
+**theorem 1196.1 (Certified finite rare-count separation).** For the
+original physical states (1194.1) at (1196.1), put
+
+$$
+\begin{aligned}
+L_f&=6490270810971408320567780753/D,&
+U_f&=2522633139/2500000000,\\
+L_m&=6491187469693691657607278303/D,&
+U_m&=126149471223/125000000000.
+\end{aligned} \tag{1196.3}
+$$
+
+Then $L_f\le\delta_f\le U_f$ and $L_m\le\delta_m\le U_m$.
+Both interval widths are less than $1.5\cdot10^{-8}$. In particular,
+
+$$
+\begin{gathered}
+1.00905324<\delta_f<1.00905326,\qquad
+1.00919575<\delta_m<1.00919578,\\
+\delta_m-\delta_f\ge
+\frac{916567544267657607278303}{D}>0.0001425.
+\end{gathered} \tag{1196.4}
+$$
+
+Each upper bound is achieved or improved by one explicitly specified
+CPTP reverse. Its exact rational preparations and all primal/dual
+witnesses are the complete [certificate](../../../replay/petz-rare-count-1194/certificate.json).
+
+Proof. Apply Proposition 1194.1 and Lemma 1195.1 to (1196.2).
+The certificate's `full` packet supplies three $4\times4$ preparations,
+two positive-part majorants, $\eta,D_0,D_1$ and three $\gamma_k$.
+Its `collapsed` packet supplies two preparations and two $\gamma_k$,
+using exactly $(p_0,p_1+p_2)$ and $(r_0,r_1+r_2)$.
+Every preparation has trace one and is fixed by $V$. The five density
+PSD tests, eight $Z_j,Z_j-H_j$ tests, eight contraction tests and five
+outcome-cap tests are 26 symmetric $4\times4$ inequalities. All 15
+nonempty principal minors of each are nonnegative rational numbers;
+the [standalone replay](../../../replay/petz-rare-count-1194/replay.py)
+checks all 390, every matrix shape and every outcome cardinality.
+It additionally reconstructs both actual Petz returns, reference roots,
+normalizations, all four retained words and the tensor targets using
+exact fractions. Its complete finite matrix data, not rounded eigenvalues,
+are the numerical premises of this certificate proof.
+
+The individual $2\operatorname{Tr}Z_j$ values are
+
+$$
+\begin{aligned}
+\text{full: }&252263311397/250000000000,\quad
+              2522633139/2500000000,\\
+\text{merged: }&504597879893/500000000000,\quad
+                126149471223/125000000000.
+\end{aligned}
+$$
+
+Their maxima are $U_f,U_m$; evaluating (1195.2) gives $L_f,L_m$.
+The exact widths are respectively $91178015679432219247/D$ and
+$89387787702392721697/D$. Subtracting the full upper bound from
+the merged lower bound proves (1196.4).
+
+For completeness the physical full reverse measures count effects of
+ranks $1,2,1$, prepares the three certified two-qubit densities,
+inserts the two-flag density $I_4/4$ and undoes $U$ on each flag/qubit
+pair, with the fixed tensor permutation restoring pair order. The merged
+reverse uses effects of ranks $1,3$ and its two densities. Both recipes
+are CPTP on every retained input and serve all three labels. The reduced
+quantum output dimension is four; the physical output dimension is 16.
+
+The source minus probability is $1/20$, $Nm=1/10$,
+$p_1+p_2=39/400$, $p_2=1/400$ and $N\Delta=2\log(401/40)>0$.
+Thus no rare outcome is missing. The two positive counts have different
+source/return likelihood ratios. More strongly, a stochastic reverse of
+the merge would have zero-record column
+$(1,365/11989,-365/11989)$, obtained by solving its two input-law equations,
+which is impossible. A quantum reverse would give such a map by measuring
+its output count. The certified deficiency gap additionally proves that
+this lost information matters for the common reconstruction objective.
+$\square$
+
+## 1197. Every binary restriction, a robust physical window and a decision witness
+
+**corollary 1197.1 (Strict ternary separation throughout a nearby window).**
+For any $0<c,b<1$, $a=\sqrt{1-c^2}$, put
+$R=|a-a_0|+|b-b_0|+|c-c_0|$. For $R\le10^{-6}$,
+
+$$
+\begin{aligned}
+L_f-4R&\le\delta_f(2,c,b)\le U_f+4R,\\
+L_m-4R&\le\delta_m(2,c,b)\le U_m+4R,\\
+\delta_m-\delta_f&>0.000134,\\
+\delta_f-\max_{J\subset\{0,+,-\},\ |J|=2}\delta_J&>0.009049.
+\end{aligned} \tag{1197.1}
+$$
+
+Here each $\delta_J$ is separately optimized over one common reverse for
+that pair. At the base point the last gap is $>0.009053$. The base
+certified channels realize the displayed perturbed upper bounds.
+
+Proof. For any two density targets $A,B$, the constant channel preparing
+$(A+B)/2$ has maximum error $\|A-B\|_1/2\le1$. This covers exactly the
+three pairs $\{0,+\},\{0,-\},\{+,-\}$, while $L_f-1>0.009053$.
+The recovered pair alone has value $a\sqrt{1+(cb)^2}$: the difference
+of its two tensor targets has eigenvalues $\pm a\sqrt{1+(cb)^2},0,0$.
+Identical retained laws force the midpoint radius, and a constant channel
+attains it. At the fixture its square is $25806004497/25856961601<1$;
+the replay checks the cubic spectral identity and squared trace exactly.
+
+Under the fixed controlled unitary the one-copy source changes by
+$|b-b_0|$ and each recovered target by at most
+$|a-a_0|+|cb-c_0b_0|\le R$. Tensor telescoping bounds each two-copy
+target change by $2R$; partial trace and the fixed count merge give the
+same input bound. Every fixed reverse's worst error changes by at most
+$4R$, uniformly over channels. Infima in both directions give the first
+two lines. Thus the gaps are at least $L_m-U_f-8R>0.000134$ and
+$L_f-1-4R>0.009049$. This window contains a relative open neighborhood
+on the faithful physical parameter surface. $\square$
+
+**proposition 1197.2 (A source/return decision gap, separately scoped).**
+At (1196.1), the retained-minus-joint equal-prior source/return Bayes
+error at two copies is greater than $442559/25728160>0.01720$.
+
+Proof. Direct block eigenvalues give
+$\|\rho-Y^{(s)}\|_1^2=a^2+(1-c)^2b^2=26476101/16080100>(32/25)^2$.
+Joint two-copy distance is at least this one-copy distance by contraction.
+Exact retained count sufficiency gives two-copy distance
+$\sum_k|p_k-r_k|=38952261/32160200<32/25$.
+The equal-prior error is $1/2-\|A-B\|_1/4$; subtraction proves the
+bound. This binary testing witness is distinct from every reverse
+deficiency in (1197.1). $\square$
+
+## 1198. Antecedents, the actual phase law, provenance and precise targets
+
+The current endpoint ordinary proof is IX §§757–761, including the
+credited sharp scalar/quartic solution, rank transition, uniform
+fourth-order refinement and faithful transfer. Its observed laws are
+$(1,0)$ and $(q_N,1-q_N)$, with
+$q_N=((1+c)/2)^N$, $t_N=c^N$, and its finite faithful tolerance is
+$2N(1-b)$. At our fixture that tolerance is $0.4$, whereas Theorem
+1196.1 directly bounds the faithful optimum within $1.5\cdot10^{-8}$
+and separates count coarsening. No endpoint coefficient or rank transition
+is reattributed here. In particular $t_N$ is not replaced by $q_N^2$
+at finite $N$.
+
+I §§121–125 already identify, in both CPTP directions at fixed known
+$N\Delta\to\lambda$, $N(1-b)\to\nu<\infty$, the retained laws
+$\operatorname{Poi}(\nu/2)$ versus
+$\operatorname{Poi}((\nu+\lambda)/2)$, identical for both returns.
+Their floor-attainment phase law is exactly the criterion
+$f(x_\nu(u))\le\sqrt{1-q^4}$ and the regimes of I §§123–124,
+with $q=e^{-\lambda/2}$. It is not a phase-sign observation law.
+II Proposition 140.1 already supplies an exact finite count/Schur SDP;
+II Theorem 141.1 proves inclusive eventual physical floor attainment
+on its specified known-support sequence. II §§144–165 address common
+decoders across varying supports and retain the actual source law.
+Those advances supersede the historical blanket finite-attainment
+open remarks in I §125 within their own hypotheses. Our finite-$N=2$
+certificates neither reprove them nor determine a general finite-$b$
+formula, the positive-opening above-floor limiting value, or an
+unknown-parameter simulator.
+
+IX §756 instead concerns the commuting triple source/reference/return,
+with coincident retained source/return laws and half-norm deficiency.
+XVIII Theorem 1076.4 has a different triple and a compressed phase
+register in addition to the qubit. Its stated Gaussian deficiency law
+applies to that physical path and that register. Neither result permits
+adding a readable phase sign after the complete partial trace here.
+The latest XXII §§1190–1193 concern score-paid environment erasure with
+their own head/tail and likelihood hypotheses; they do not evaluate
+the present swapped-reference ternary minimax problem. XXII is the
+current append volume at this pin, while the relevant endpoint proof
+remains in IX and the positive-support criterion in I.
+
+The mathematical status is `repo-derived`. The supplied author proof
+is preserved as [author-proof.txt](../../../replay/petz-rare-count-1194/author-proof.txt),
+SHA-256 `252fa00bfdae521481a0da6469c41d0ba22cbb198a5f71c529ebc80d20611093`.
+The independently approving [audit](../../../replay/petz-rare-count-1194/audit.txt)
+checks the physical model, both converse packets, all binary restrictions
+and the window. The certificate is unchanged, SHA-256
+`3ee25e40aacacda068e2c7cc8bea90815998053789ac1a26bf506f42e5c75e77`.
+Its original replay passed 477 checks and 402 minors; the independent
+validator passed 700 checks and 519 minors, including all 390 critical
+ones. The portable replay preserves the latter validation with only
+input/output paths and explanatory documentation adapted. All acceptance
+arithmetic uses standard-library fractions and permutation determinants.
+The author's older Theory pin and the requested pin have identical bytes
+for the four audited antecedent volumes, as recorded in the receipts.
+
+The original source comparison distinguishes Jenčová's 2024 pairwise
+recoverability results (Theorems 2 and 5), Jenčová–Petz's exact sufficiency
+structure (2006, Theorem 5), and Frenkel's affine-pencil entropy integral
+(2023, Theorem 6) from this three-target minimax certificate. These are
+antecedents, not outside-priority claims. A future main-repository proof
+can reuse `partialTracePetz`, `partialTracePetz_joint` and `traceNorm_joint`
+in `D5/S3/Quantum/Recovery/BKMFlagRefinementPetz.lean`; independent binary
+profile integrals and a perfect label-record dilation do not supply a
+common ternary decoder. No Poisson approximation is needed here.
+
+The matching existing [Requests #1285](https://github.com/the-omega-institute/trureturing-requests/issues/1285)
+tracks I §§121–124 and its latest endpoint supplement explicitly lists
+IX §§757–761. Proposed additional formalization targets are
+`proposition/1194.1` (both exact channel directions and endpoint reversal),
+`lemma/1195.1` (full trace-norm certificates for arbitrary quantum outputs),
+`theorem/1196.1` (the complete rational fixture and physical decoders),
+`corollary/1197.1` (all three binary restrictions and the quantified window),
+and `proposition/1197.2` (the separate decision witness), with precisely
+the displayed hypotheses. Their numbers and locators are provisional;
+canonical atom IDs and queue updates require owner publication/intake.
+The original Poisson, spin and threshold formalization targets remain.
+Requests #1751 (unrestricted retained-rank-two coefficient) and #1152
+(the specified binary Gibbs copywise-cap obstruction) are different
+targets, and neither is resolved. Unrestricted $C(2)=6$, global priority,
+Lean/kernel acceptance and frozen coverage are not asserted.
+
+The author proof and independently supplied audit retain their authorship
+and source attribution. This single Codex editorial preparation checked
+the pinned successors and reran the portable exact packet; it obtained
+no new reviewer or Pro response. Publication remains the owner's decision.
+
+## 追加锚（本行以下为增补区）

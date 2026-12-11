@@ -1,0 +1,153 @@
+{
+  "verdict": "approve",
+  "summary": "The original finite two-copy physical theorem, both rational primal/dual certificates, strict count gain, ternary separation from every binary restriction, and stated robust window pass independent review.",
+  "owner_acceptance": "Not performed; owner decides acceptance.",
+  "theory_pin": "39dd831c3a0b1db8eb3c8801ab9e869103029c79",
+  "author_theory_pin": "d5ef7edc52fdf894dd1efe387d4a63070d76acb4",
+  "relevant_theory_blobs_byte_identical": true,
+  "audit_directory": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/three-state-rare-support-deficiency-audit",
+  "report": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/three-state-rare-support-deficiency-audit/audit.txt",
+  "independent_validator": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/three-state-rare-support-deficiency-audit/validate.py",
+  "independent_validation": {
+    "status": "PASS",
+    "arithmetic": "standard-library Fraction; permutation determinants; no author code imported",
+    "checks": 700,
+    "matrix_counts": {
+      "physical": 11,
+      "primal": 13,
+      "dual": 13
+    },
+    "principal_minor_counts": {
+      "physical": 129,
+      "primal": 195,
+      "dual": 195
+    },
+    "bounds": {
+      "full": {
+        "lower": "6490270810971408320567780753/6432040000000000000000000000",
+        "upper": "2522633139/2500000000",
+        "width": "91178015679432219247/6432040000000000000000000000",
+        "decimal_lower": "1.009053241424401639381561798900504350097",
+        "decimal_upper": "1.0090532556",
+        "individual_primal_error_bounds": [
+          "252263311397/250000000000",
+          "2522633139/2500000000"
+        ]
+      },
+      "collapsed": {
+        "lower": "6491187469693691657607278303/6432040000000000000000000000",
+        "upper": "126149471223/125000000000",
+        "width": "89387787702392721697/6432040000000000000000000000",
+        "decimal_lower": "1.009195755886731372567222576818552123432",
+        "decimal_upper": "1.009195769784",
+        "individual_primal_error_bounds": [
+          "504597879893/500000000000",
+          "126149471223/125000000000"
+        ]
+      }
+    },
+    "strict_count_gain_lower": "916567544267657607278303/6432040000000000000000000000",
+    "robust_count_gain_lower": "865111224267657607278303/6432040000000000000000000000",
+    "ternary_minus_every_binary_lower": "58230810971408320567780753/6432040000000000000000000000",
+    "robust_ternary_minus_every_binary_lower": "58205082811408320567780753/6432040000000000000000000000",
+    "recovered_pair_radius_squared": "25806004497/25856961601",
+    "source_return_one_copy_norm_squared": "26476101/16080100",
+    "source_return_retained_two_copy_full_norm": "38952261/32160200",
+    "source_return_two_copy_equal_prior_risk_gap_strict_lower": "442559/25728160",
+    "impossible_coarsening_reverse_zero_column": [
+      "1",
+      "365/11989",
+      "-365/11989"
+    ],
+    "certificate_sha256": "3ee25e40aacacda068e2c7cc8bea90815998053789ac1a26bf506f42e5c75e77",
+    "note": "CPTP coverage, arbitrary N reductions and Lipschitz transfer are proved in audit.txt, not inferred from numeric checks."
+  },
+  "author_replay": {
+    "status": "PASS",
+    "exit_code": 0,
+    "checks": 477,
+    "principal_minors_checked": 402,
+    "verification_byte_identical": true,
+    "original_inputs_modified": false
+  },
+  "obligations": {
+    "original_source_references_and_ordinary_petz_outputs": "PASS",
+    "partial_trace_channel_and_all_physical_traces": "PASS",
+    "three_common_labels_and_unobservable_phase_sign": "PASS",
+    "exact_fair_flag_removal_and_insertion": "PASS",
+    "X_count_sufficiency_all_N": "PASS; explicit measurement and uniform word preparation",
+    "merged_record_exact_definition_and_b1_reverse": "PASS",
+    "merged_record_not_exactly_sufficient_at_fixture": "PASS; necessary reverse has negative column entry",
+    "complete_outcomes_dimensions_and_matrix_cardinalities": "PASS",
+    "primal_for_one_CPTP_reverse_per_packet": "PASS",
+    "dual_converse_for_every_CPTP_reverse": "PASS; no real-output or symmetry assumption on competitors",
+    "strict_count_gain": "PASS",
+    "ternary_vs_all_three_binary_restrictions": "PASS",
+    "robust_R_le_one_millionth_window": "PASS",
+    "source_return_gap_and_norm_factors": "PASS"
+  },
+  "blocking_findings": [],
+  "nonblocking_comments": [
+    {
+      "id": "N1",
+      "topic": "Source pin attribution",
+      "detail": "Proof cites d5ef7...; all four relevant source blobs are byte-identical at required 39dd831... . Update citation or retain audit receipts."
+    },
+    {
+      "id": "N2",
+      "topic": "Replay reuse hardening",
+      "detail": "Add explicit gamma length and matrix shape checks; directly check merged displayed upper endpoint and width. All actual packet cardinalities and inequalities passed the independent validator."
+    }
+  ],
+  "scope_limits": [
+    "No readable phase sign is claimed or established.",
+    "Certified finite-N interval, not an exact closed-form optimum.",
+    "No general finite-b formula, positive-nu above-floor limiting formula, C(2)=6 result, global priority determination or Lean validation."
+  ],
+  "input_receipts": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/three-state-rare-support-deficiency/proof.txt",
+      "bytes": 18510,
+      "sha256": "252fa00bfdae521481a0da6469c41d0ba22cbb198a5f71c529ebc80d20611093"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/three-state-rare-support-deficiency/certificate.json",
+      "bytes": 9832,
+      "sha256": "3ee25e40aacacda068e2c7cc8bea90815998053789ac1a26bf506f42e5c75e77"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/three-state-rare-support-deficiency/replay.py",
+      "bytes": 6598,
+      "sha256": "5b17c171c0b7b3a298b7e084661b6d77f0375aff85e233b7e7bfd38f56912de4"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/three-state-rare-support-deficiency/verification.json",
+      "bytes": 1038,
+      "sha256": "d1eb4d4ed088d9a8b77e9d0b351ab78767cc5cca342187ee740ae68aa253739e"
+    }
+  ],
+  "artifacts": {
+    "audit.txt": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/three-state-rare-support-deficiency-audit/audit.txt",
+    "validate.py": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/three-state-rare-support-deficiency-audit/validate.py",
+    "independent-verification.json": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/three-state-rare-support-deficiency-audit/independent-verification.json",
+    "independent-validation.log": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/three-state-rare-support-deficiency-audit/independent-validation.log",
+    "author-verification.json": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/three-state-rare-support-deficiency-audit/author-verification.json",
+    "author-replay.log": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/three-state-rare-support-deficiency-audit/author-replay.log",
+    "input-receipts.json": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/three-state-rare-support-deficiency-audit/input-receipts.json",
+    "pinned-source-receipts.json": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/three-state-rare-support-deficiency-audit/pinned-source-receipts.json",
+    "pinned-source-excerpts.txt": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/three-state-rare-support-deficiency-audit/pinned-source-excerpts.txt"
+  },
+  "cleanup": {
+    "worktree_created": false,
+    "temporary_author_replay_directory_removed": true,
+    "python_cache_created": false,
+    "retained": "Input snapshots and review artifacts retained as reproducible audit evidence."
+  },
+  "constraints": {
+    "shared_repo_read_only": true,
+    "no_Lean": true,
+    "no_Oracle": true,
+    "no_delegation": true,
+    "no_external_posts": true
+  }
+}

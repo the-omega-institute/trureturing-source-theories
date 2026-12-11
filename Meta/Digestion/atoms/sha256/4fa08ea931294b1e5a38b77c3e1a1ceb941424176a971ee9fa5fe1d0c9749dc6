@@ -1,0 +1,36 @@
+**corollary 1197.1 (Strict ternary separation throughout a nearby window).**
+For any $0<c,b<1$, $a=\sqrt{1-c^2}$, put
+$R=|a-a_0|+|b-b_0|+|c-c_0|$. For $R\le10^{-6}$,
+
+$$
+\begin{aligned}
+L_f-4R&\le\delta_f(2,c,b)\le U_f+4R,\\
+L_m-4R&\le\delta_m(2,c,b)\le U_m+4R,\\
+\delta_m-\delta_f&>0.000134,\\
+\delta_f-\max_{J\subset\{0,+,-\},\ |J|=2}\delta_J&>0.009049.
+\end{aligned} \tag{1197.1}
+$$
+
+Here each $\delta_J$ is separately optimized over one common reverse for
+that pair. At the base point the last gap is $>0.009053$. The base
+certified channels realize the displayed perturbed upper bounds.
+
+Proof. For any two density targets $A,B$, the constant channel preparing
+$(A+B)/2$ has maximum error $\|A-B\|_1/2\le1$. This covers exactly the
+three pairs $\{0,+\},\{0,-\},\{+,-\}$, while $L_f-1>0.009053$.
+The recovered pair alone has value $a\sqrt{1+(cb)^2}$: the difference
+of its two tensor targets has eigenvalues $\pm a\sqrt{1+(cb)^2},0,0$.
+Identical retained laws force the midpoint radius, and a constant channel
+attains it. At the fixture its square is $25806004497/25856961601<1$;
+the replay checks the cubic spectral identity and squared trace exactly.
+
+Under the fixed controlled unitary the one-copy source changes by
+$|b-b_0|$ and each recovered target by at most
+$|a-a_0|+|cb-c_0b_0|\le R$. Tensor telescoping bounds each two-copy
+target change by $2R$; partial trace and the fixed count merge give the
+same input bound. Every fixed reverse's worst error changes by at most
+$4R$, uniformly over channels. Infima in both directions give the first
+two lines. Thus the gaps are at least $L_m-U_f-8R>0.000134$ and
+$L_f-1-4R>0.009049$. This window contains a relative open neighborhood
+on the faithful physical parameter surface. $\square$
+
