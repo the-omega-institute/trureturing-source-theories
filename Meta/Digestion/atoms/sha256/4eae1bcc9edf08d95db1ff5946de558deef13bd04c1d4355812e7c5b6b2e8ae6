@@ -1,0 +1,13 @@
+**Proposition 214.2 (Zero-face separation of optimization from all-word scoring).** On the whole certified face $b=18/23$ of $\mathcal E$, Theorem 214.1 gives exact value zero with the legal periodic attaining tail (214.17). At its point $(t,r,v)=(t_0,r_0,v_0)$, the preparation-free physical game also has dense actual normalized chart rows and infinitely many distinct same-clock word residuals. In particular every deterministic additive scorer preserving ALL native word scores requires at least $k+1$ control states at physical time $12+10k$ for every $k\ge1$, even with time-dependent transitions and outputs as in Theorem 213.3.
+
+Proof. All strict chamber comparisons (213.3) hold on this face. The SAME physical entry E, idle I and ten-edge return words P,M of Lemma 213.1 apply with their original gains and both closed contacts. At the specified point,
+
+$$
+c=\frac8{23},\quad W=c+1-t+r-b+v=\frac{1277}{2300}-\frac{2s}{15}>0,\quad z_0=\frac{13}{23},\quad \frac cW\notin\mathbb Q.
+\tag{214.18}
+$$
+
+Indeed c is nonzero rational and W has nonzero s coefficient. The physically entered rotation by c modulo W is distinct and dense, with the endpoints still distinct native rows. Pad its j-th prefix by $I^{5(k-j)}$: the actual physical times all equal $12+10k$, and phase is preserved. The same literal suffix $[X_-]$ has residual $f(z)=z+d-1+(1-t)/3$ by (213.6), which separates the distinct phases. Same-state additive residuals would agree after cancellation of accumulated score; hence the state lower bound follows. This repeats the qualitative all-k argument of §213 with the new exact arithmetic, and does NOT transfer its fixture-specific numerical separation constant. The Y angle is rational here; no irrationality of that angle is assumed. $\square$
+
+At the original center, Theorems 213.2–213.3 already give the dense orbit and deterministic all-word obstruction for the IDENTICAL game now optimized by Theorem 214.1. Neither result excludes a nondeterministic min-plus evaluator or a real row register. The 33-column potential proves a universal inequality; it is not an exact finite-state evaluator of arbitrary word scores. Thus neither the center obstruction nor the zero-face obstruction is an optimized-value impossibility theorem.
+

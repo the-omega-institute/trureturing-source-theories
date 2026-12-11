@@ -1,0 +1,26 @@
+**Theorem 214.1 (Exact original optimized value and all starts).** At every real parameter point in $\mathcal B\cup\mathcal E$, for all twelve independently prescribed/free Alice/Bob start conventions,
+
+$$
+H_n=nV+O(1),\qquad V=\frac{18-23b}{138}=\frac3{23}-\frac b6.
+\tag{214.6}
+$$
+
+The error is uniformly bounded on these compact domains and over the start conventions. On $\mathcal B$ the stronger explicit bounds hold for EVERY integer $n\ge0$:
+
+$$
+nV-3\le H_n\le nV+\frac12.
+\tag{214.7}
+$$
+
+On $\mathcal E$ only the independently verified bounded-error statement is asserted here. In particular the entire closed face $b=18/23$ has $V=0$. At the center, $V=13/276-s/30<0$, strictly exceeding the earlier periodic lower rate $-13s/450$ of Proposition 213.4. The same value holds in the unchanged six-edge core.
+
+For represented inputs in $K=\mathbb Q(s)$, write $b=\beta_0+\beta_1s$, with rational coefficients. A complete exact output is
+
+$$
+(V_0,V_1)=\left(\frac3{23}-\frac{\beta_0}{6},-\frac{\beta_1}{6}\right),\qquad
+V\le z\ \Longleftrightarrow\ 18-23b\le138z.
+\tag{214.8}
+$$
+
+Thus membership in the displayed domains, both output coefficients, and comparison with every represented CLOSED threshold $z\in K$, including equality, terminate using exact field arithmetic in the positive embedding. For this fixed certificate these tasks have polynomial bit complexity in the rational input lengths. This is an algorithm for the specified family; the real-parameter identity does not assert an arbitrary exact-real input algorithm.
+

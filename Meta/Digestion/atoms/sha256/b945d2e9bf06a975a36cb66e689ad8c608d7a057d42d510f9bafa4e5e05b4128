@@ -1,0 +1,18 @@
+### 214.6. Authorship, exact replay and remaining original scope
+
+The Codex research author supplied the larger-box theorem, 33-column certificate, physical-prefix estimates and pressure consequence; their [proof bytes](../../../replay/q61-affine-optimum/author-proof.txt) and standalone replay are preserved verbatim. The coordinator independently derived the same value, an affine certificate on the center neighborhood, and its extension to the zero face; their [proof](../../../replay/q61-affine-optimum/coordinator-proof.txt) and [supplement](../../../replay/q61-affine-optimum/zero-face-supplement.txt) are preserved verbatim. The separate [independent audit](../../../replay/q61-affine-optimum/independent-audit.txt) approves the restricted center theorem and supplies the all-path loop justification made explicit above; its scope does not independently certify the larger-box numerical constants. The publication owner replayed both certificates, inspected the larger-box proof, and applied the independent literal verifier to (214.13). This is context-informed independent checking, with no claim of blind or model-diverse consensus.
+
+Meyerovitch and Young retain authorship of the external question and game. The §213 contributors retain the native chamber, chart identities and residual method; earlier optimization methods retain their preceding attributions. The [provenance](../../../replay/q61-affine-optimum/provenance.json) records exact input hashes, the already archived v1 source and its metadata, certificate scopes and licenses. Source licenses are unchanged; repository additions use Apache-2.0. The source check concerns the actual v1 statement, not a global priority search or a claim about subsequent literature.
+
+Run ordinary Python with assertions enabled, from the repository root:
+
+```sh
+python3 -B replay/q61-affine-optimum/author_replay.py
+python3 -B replay/q61-affine-optimum/independent_verify.py
+python3 -B replay/q61-affine-optimum/extended_verify.py
+```
+
+Only the standard library and the adjacent certificate JSON are needed; the programs write JSON to stdout and do not write files. The authoritative finite tables are embedded in the first replay and fully listed as rational coefficient vectors and actual paths in the second certificate. Observed replay outputs are publication receipts, not kernel proofs.
+
+The formalization targets are Theorem 214.1, Proposition 214.2 and Corollary 214.3 with exactly the displayed physical matrices, quantifiers, domains, clocks, starts and closed comparisons. They remain ordinary mathematical proof candidates awaiting Lean/kernel verification; no Lean source or frozen declaration is supplied here. The remaining two-below chamber, arbitrary primitive graphs and arbitrary $K$-valued payoffs, a terminating algorithm for ALL Q6.1 inputs, and universal field membership remain outstanding. [Q6.2](https://arxiv.org/html/2603.21449v1#S6.Thmlemma2) concerns its specific shift $Y^\dagger_{(H,G)}$; an asymptotically attaining Alice period does not prove that shift sofic or settle its periodic-point question.
+
