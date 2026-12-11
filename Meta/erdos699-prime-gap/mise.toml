@@ -1,0 +1,16 @@
+# Source 06c571a2cb4ac02dd9fe5b30238be7a772dfba39
+[tools."http:trureturing-erdos699-prime-gap"]
+version = "0.1.0-alpha.1.pr.3019"
+bin = "trureturing-erdos699-prime-gap"
+
+[tools."http:trureturing-erdos699-prime-gap".platforms.linux-arm64]
+url = "https://github.com/the-omega-institute/trureturing-experiments/releases/download/erdos699-prime-gap-v0.1.0-alpha.1.pr.3019/trureturing-erdos699-prime-gap-linux-aarch64.tar.gz"
+checksum = "sha256:baf92ba86a06f297c5f19c5193482d9ea20e8df2b6edeee11bc502dc20093a7b"
+
+[tools."http:trureturing-erdos699-prime-gap".platforms.linux-x64]
+url = "https://github.com/the-omega-institute/trureturing-experiments/releases/download/erdos699-prime-gap-v0.1.0-alpha.1.pr.3019/trureturing-erdos699-prime-gap-linux-x86_64.tar.gz"
+checksum = "sha256:eba9e1ef1be1dcc5605b97a8cd3aad8d1f8712e0fc90cf0d5887edf2891c71a0"
+
+[tools."http:trureturing-erdos699-prime-gap".platforms.macos-arm64]
+url = "https://github.com/the-omega-institute/trureturing-experiments/releases/download/erdos699-prime-gap-v0.1.0-alpha.1.pr.3019/trureturing-erdos699-prime-gap-macos-aarch64.tar.gz"
+checksum = "sha256:ec9671376f992bc178fa7bdc0d05f72ac3a4b08eca1c1d53fdec0bc4f9300521"
