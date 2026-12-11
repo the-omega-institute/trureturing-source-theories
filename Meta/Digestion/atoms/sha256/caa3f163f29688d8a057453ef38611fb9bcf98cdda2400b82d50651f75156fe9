@@ -1,0 +1,26 @@
+## 114. A fixed-degree residual obstruction for the original projected source
+
+This append uses Theory `013239407c694e15684b9d12a7ef6c59b9e9e998`, Definition 94.1 and §§109–111. It concerns the original real three-state family of base §1, with $r=1/75$ and $h=1$. The dimension-45 lifted example in §§112–113 is a different experiment. The result limits one residual certificate; the original common-floor assertion (61.5) remains open in its uncovered band.
+
+Fix $B\ge1$, closed true endpoints $z=((v_b,v_b))_{b=1}^B$ and positive block lengths with even $T=\sum_b\ell_b\to\infty$ and $\ell_b/T\to\lambda_b>0$. Keep the single GLOBAL even directed-count mask. Both hypothesis priors are the original independent probability Haar frames: each null circle has mass $1/2$, and the merged alternative circle has mass one, with angular measure $d\theta/(2\pi)$. One frame is shared across all true blocks under each hypothesis. No sector is normalized and no preparation or parity reset is inserted at an internal cut. In actual count coordinates the full features are
+
+$$
+ f_\sigma(\theta)[n]=3^{-B/2}\sqrt{N_z(n)}\prod_e q_{0,\sigma,e}(\theta)^{n_e/2},
+ \qquad g(\phi)[n]=3^{-B/2}\sqrt{N_z(n)}\prod_e q_{1,e}(\phi)^{n_e/2},
+ \qquad n\equiv0\pmod2.
+$$
+
+Here $N_z(n)$ counts legal tuples in the TRUE blocks, edge $(i,j)$ means $j\to i$, and the Laurent chart is exactly Definition 94.1. Reversal inside each closed block preserves this mask, sends $f_+$ to $f_-$ and fixes $g$. Thus the unitary orientation reduction (111.1) holds on this supply: with full syntheses $X,Y$, the source-bearing block is $A=(X^*X+X^*RX)/2$, $C=Y^*Y$, $D=X^*Y$, while the odd block has exactly zero cross source. This retains both original half masses. Apply the original four distinct extreme deletions and rounded cutoffs $n_0=\lceil T/18000\rceil$, $n_1=\lceil T/9000\rceil$ and henceforth use $A,C,D$ for the central matrices. In particular the complete complex source is
+
+$$
+ D_{kl}=3^{-B}[\zeta^{-k}\xi^l]\Psi_{z,0}
+       \big((q_{0,+,e}(\zeta)q_{1,e}(\xi))_e\big).
+$$
+
+The memory in $\Psi$ is shared across every true block. Before the orientation change each null-circle source has its original factor $1/\sqrt2$; the reduced source above has none. Set $E=E_{\rm pair}(1)$, $p=e^{-ET}$ and use the ORIGINAL projections
+
+$$
+ P_0=\mathbf1_{(p,1]}(A),\quad P_1=\mathbf1_{(p,1]}(C),\quad
+ D^>=P_0DP_1,\quad A^>=A|_{\operatorname{ran}P_0},\quad C^>=C|_{\operatorname{ran}P_1}.
+$$
+
