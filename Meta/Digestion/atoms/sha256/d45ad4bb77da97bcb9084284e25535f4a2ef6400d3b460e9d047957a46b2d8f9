@@ -1,0 +1,92 @@
+**Lemma 1155.1 (Actual Kraus sectors and nonnegative affine log charges).**
+Split $B$ into $B\cap\operatorname{supp}\tau$ and $B\cap\ker\tau$.
+For each nonempty positive-source sector $j$, let
+$m_j=\operatorname{Tr}\tau_j$, $Q_j=\operatorname{Tr}_E(P_j\sigma P_j)$
+(with environmental projections understood), and on
+$R\otimes E\otimes\overline{j}$ set
+
+$$
+M_j=\sigma\otimes(\tau_j^T)^{-1},\quad
+V_jv=v\otimes|\sqrt{\tau_j}\rangle,\quad
+W_j=\sqrt{M_j}V_jQ^{-1/2},\quad A_j(dx)=V_j^*1_{M_j}(dx)V_j.
+$$
+
+Let $\mathcal L_Q=D\log(Q)$ be the Fréchet derivative and define
+
+$$
+\delta_j=\operatorname{Tr}p\{m_j\log Q+
+ \mathcal L_Q(Q_j-m_jQ)\}
+ -\int_{x>0}\log x\,\operatorname{Tr}(pA_j(dx)),\qquad
+h_j=\operatorname{Tr}p(V_j-W_j)^*(V_j-W_j).
+\tag{1155.1}
+$$
+
+On the zero-source sector use $\delta_j=\operatorname{Tr}p\mathcal L_Q(Q_j)$
+and $h_j=\beta_j=\operatorname{Tr}Y_j$. These are finite nonnegative
+charges, their sum is $\Delta$, and, on grouping the bad sectors,
+
+$$
+h_G\le c_L\delta_G,\qquad h_B\le2\delta_B,\qquad
+\delta_G+\delta_B=\Delta.
+\tag{1155.2}
+$$
+
+Proof. In an eigenbasis of $\tau_j$, direct contraction gives
+$V_j^*V_j=m_jI$, $V_j^*M_jV_j=Q_j$, and
+$W_j^*W_j=Q^{-1/2}Q_jQ^{-1/2}$. Cancellation of the ancillary inverse
+square root gives Kraus columns
+$\sqrt\sigma(Q^{-1/2}\otimes|f\rangle)$, one for each basis vector
+$f$ of $j$. Hence tracing the ancillary space from $V_jpV_j^*$ and
+$W_jpW_j^*$ gives exactly $\rho_j,Y_j$. This calculation inserts
+$P_j$ between the two square roots; it never moves it through
+$\sqrt\sigma$. In particular $\sum m_j=\sum\beta_j=1$.
+
+The logarithmic integral is
+$\operatorname{Tr}(\rho_j\log\sigma)-\operatorname{Tr}(\tau_j\log\tau_j)$,
+using the logarithm of the commuting tensor factors on their support.
+It is finite: $0\preceq\rho_j\preceq\rho$ and finite relative entropy
+imply $\operatorname{supp}\rho_j\subseteq\operatorname{supp}\sigma$.
+Equivalently $\operatorname{Tr}(pA_j(\{0\}))=0$. Summing (1155.1),
+using $\sum Q_j=Q$ and $\mathcal L_Q(Q)=I$, gives precisely $\Delta$;
+the two $\operatorname{Tr}p\log p$ terms in the loss cancel.
+
+Here is the affine comparison, including repeated nodes and the singular
+endpoint. Diagonalize $Q$ with positive eigenvalues $q_i$. Its logarithmic
+derivative multiplies entry $(i,k)$ by
+$(\log q_i-\log q_k)/(q_i-q_k)$, with value $1/q_i$ at equal nodes.
+For $x>0$ write $L_{ik}(x)$ for the linear interpolant of $\log$ at
+$q_i,q_k$, or its tangent at equality, and let $B_x,\ell(x)$ be as
+in Lemma 1151.1. The resolvent remainder there gives exactly
+
+$$
+L_{ik}(x)-\log x=(x-q_i)(x-q_k)(B_x)_{ik}.
+\tag{1155.3}
+$$
+
+The matrix on the right is a positive Gram. Its Schur product with
+$A_j(dx)$ is positive. The two moments $\int A_j=m_jI$ and
+$\int xA_j=Q_j$ identify its integral paired against $p$ with
+(1155.1), including the affine derivative term. Likewise the amplitude
+integrand is $A_{j,ik}(dx)(1-\sqrt{x/q_i})(1-\sqrt{x/q_k})$.
+Lemma 1151.1 gives $h_j\le c(Q)\delta_j$ with $c(Q)\le2$, and
+Lemma 1152.2 gives $h_G\le c_L\delta_G$ under its measure ceiling.
+When the retained support has dimension one the scalar coefficient one
+suffices. Equal eigenvalues are combined as in §1151.
+
+At a zero spectral atom $A_0$, apply these pointwise comparisons with
+$x=\eta>0$ and let $\eta\downarrow0$. The divergent part in the paired
+charge is exactly $-\log\eta\operatorname{Tr}(pA_0)=0$. The interpolant
+part and amplitude part have finite limits, giving exactly (1155.1)
+and $\operatorname{Tr}(pA_0)=0$ for that amplitude atom. This proves
+nonnegativity and the comparison at the endpoint. A finite matrix
+$\log M_j$ on its kernel is not asserted or needed.
+
+For a zero-source sector, $\mathcal L_Q(Q_j)\succeq0$ by its resolvent
+integral. Its multiplier is $G_{ik}/\sqrt{q_iq_k}$, where
+$G_{ik}=t/\sinh t$, $t=(\log q_i-\log q_k)/2$, including value one
+at coincidence. The exact profile inequality
+$c(Q)G-\mathbf1\mathbf1^T\succeq0$, Schur multiplied by
+$Q^{-1/2}Q_jQ^{-1/2}\succeq0$ and paired with $p$, gives
+$\beta_j\le c(Q)\delta_j\le2\delta_j$. Summing the bad components
+proves (1155.2). $\square$
+

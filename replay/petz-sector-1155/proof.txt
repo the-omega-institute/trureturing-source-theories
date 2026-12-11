@@ -1,0 +1,48 @@
+A source spectral sector bound for the actual ordinary Petz return
+
+Let R be a qubit, E a finite-dimensional Hilbert space, rho=p⊗tau a product density, and sigma an arbitrary joint density with D(rho||sigma)<∞. Use Q=Tr_E sigma, Δ=D(rho||sigma)−D(p||Q), Y=sqrt(sigma)(Q^(-1/2)pQ^(-1/2)⊗I)sqrt(sigma), and e=||rho−Y||_1. Take the inverse on supp Q. Let the orthogonal decomposition E=G⊕B reduce tau, assume G⊆supp tau, take epsilon=Tr tau_B, and write P_G,P_B for the projections. There is no restriction on coherences of sigma across these projections. Put G_+=G∩supp tau. On R⊗E⊗overline{G_+} write V_G v=v⊗|sqrt(tau_{G_+})⟩, with the first vectorized environmental factor embedded in E, and M_G=sigma⊗(tau_{G_+}^T)^(-1). Require the positive matrix measure V_G*1_{M_G}(dx)V_G to have support in [0,L], with L≥1. If G is empty the requirement is vacuous. Put c_L=(2L+1)/(L+1). Define rho_T=p⊗tau_T and Y_T=sqrt(sigma)(Q^(-1/2)pQ^(-1/2)⊗P_T)sqrt(sigma), so the two positive contributions sum to the original state and to the actual ordinary return, respectively. Write beta_B=Tr Y_B.
+
+Theory XV Theorem 980.1 and Corollary 980.3 already prove the global sharp six for all product sources. The new quantities are the sector charges, the improvement when the bad sector has little source mass relative to its loss, and the collective comparison calibrated by beta_B. The nonnegative charges δ_G,δ_B defined in the proof sum to the true loss Δ and satisfy
+      e² ≤ 4c_L δ_G + 2 min(4δ_B, epsilon+beta_B)
+         ≤ 4c_L δ_G + min(8δ_B, 2[epsilon+(sqrt(epsilon)+sqrt(2δ_B))²]),
+      beta_B ≤ (sqrt(epsilon)+sqrt(2δ_B))².
+At L=1 this strengthens the prior six whenever 6δ_B>2(epsilon+beta_B). The charge-only sufficient condition for strict improvement is epsilon < ((3−2sqrt(2))/2)δ_B. For pure environmental tau, choose G=supp tau. Then epsilon=0 and M_G=sigma has spectrum in [0,1]. The refinement becomes e²≤6Δ−6δ_B+2beta_B≤6Δ−2δ_B for every p and arbitrary coherent reference sigma. The prior uniform coefficient is retained by taking the smaller of the two bounds.
+
+Proof. Positivity confines sigma to supp Q⊗E, and finite entropy confines p to supp Q. Work on this support with Q=diag(q_i)>0 and q_i≤1. Split B into B∩supp tau and B∩ker tau, and ignore empty sectors. On each sector j of positive tau support put m_j=Tr tau_j, P_j the projection, Q_j=Tr_E[(I⊗P_j)sigma(I⊗P_j)], and use F_j a copy of the sector with
+      M_j = sigma ⊗ (tau_j^T)^(-1)  on R⊗E⊗F_j,
+      V_j v = v ⊗ |sqrt(tau_j)⟩,
+      W_j = sqrt(M_j) V_j Q^(-1/2).
+The vectorization uses an eigenbasis of tau_j. Direct contraction of the vectorized factors gives V_j*V_j=m_j I, V_j*M_j V_j=Q_j, and W_j*W_j=Q^(-1/2)Q_j Q^(-1/2). Tracing F_j from V_j p V_j* and W_j p W_j* gives rho_j and Y_j. In the second expression the tau_j inverse cancels its vectorized square root, and the Kraus factors are sqrt(sigma)(Q^(-1/2)⊗|f⟩) over the original orthonormal basis of the sector. Thus beta_j=Tr Y_j=Tr(p Q^(-1/2)Q_j Q^(-1/2)). For the unsupported sector use m_j=0, rho_j=0, and the same actual Y_j and beta_j. Normalization gives Σ_j m_j=Σ_j beta_j=1.
+
+Let L_Q be the Fréchet derivative of log at Q. In its eigenbasis its multiplier is the divided difference of log, including the derivative on equal nodes. Let A_j(dx)=V_j*1_{M_j}(dx)V_j. Define the supported sector charge by pairing
+      δ_j = Tr(p [m_j log Q + L_Q(Q_j−m_jQ)]) − ∫ log x Tr(p A_j(dx)).
+Finite entropy gives supp rho⊆supp sigma. Each rho_j is positive and bounded above by rho, so Tr(p A_j({0}))=0. The integral is over positive x and can be obtained by a continuous cutoff on log. For an unsupported sector put δ_j=Tr(p L_Q(Q_j)). In the supported formula the log spectral integral is Tr(rho_j log sigma)−Tr(tau_j log tau_j). This follows from log of commuting tensor factors, evaluated on the supported vectorized source. Summing the charges gives Δ because Σ_j m_j=1, Σ_j Q_j=Q, and the log p terms cancel in Δ.
+
+The pointwise comparison of Theory XXII §§1151–1152 applies with the affine term explicit. For each positive spectral atom x, set
+      (B_x)_{ik}=∫₀∞ ds/[(x+s)(q_i+s)(q_k+s)].
+The matrix with entries (x−q_i)(x−q_k)(B_x)_{ik} is positive semidefinite by the Gram integral. Multiplying entrywise by A_j(dx) gives exactly the sector charge after pairing with p and summing. Indeed those entries are the linear interpolant of log at q_i,q_k evaluated at x, less log x. The moments ∫ A_j=m_j I and ∫ xA_j=Q_j produce the three terms in the formula for δ_j. At x=0, the paired log term vanishes because Tr(p A_j({0}))=0. The rest of the paired formula and the Gram inequality follow by substituting a positive x and sending it to zero. Hence δ_j≥0, including on the physical singular endpoint.
+
+Put h_j=Tr(p(V_j−W_j)*(V_j−W_j)). Its spectral formula is the pairing of A_j(dx) entrywise multiplied by (1−sqrt(x/q_i))(1−sqrt(x/q_k)). The exact profile from §1151 gives h_j≤c(Q)δ_j with c(Q)≤2 for the retained support dimension at most two. On G use instead Lemma 1152.2 to get h_G≤c_L δ_G. If the retained support has dimension one the scalar pointwise coefficient is one. For the unsupported sector put h_j=beta_j. The resolvent expression gives L_Q(Q_j)⪰0. Its multiplier in the Q basis equals G_{ik}/sqrt(q_i q_k) for G_{ik}=t/sinh(t), t=(log q_i−log q_k)/2, with value one at t=0. Since c(Q)G−11^T is positive semidefinite by the profile definition and its repeated-node extension, Schur multiplication by Q^(-1/2)Q_j Q^(-1/2) gives beta_j≤c(Q)δ_j. Sum all the B components to define δ_B and h_B. This proves h_B≤2δ_B.
+
+For any union T of sectors put m_T=Tr rho_T, beta_T=Tr Y_T, and h_T the sum of their amplitude errors. Use a common purification of p with V_j and W_j on each supported sector. On the unsupported sector take any purification of Y_j and the zero vector for rho_j. Use auxiliary orthogonal sector labels and trace them away. The resulting amplitudes purify the positive operator sums rho_T,Y_T even when the Y_j overlap in R⊗E, and they have squared norms m_T,beta_T and squared difference h_T. If their overlap is z, the unnormalized pure-state difference has norm sqrt((m_T+beta_T)²−4|z|²). Since 2 Re z=m_T+beta_T−h_T, its squared norm is at most 2(m_T+beta_T)h_T−h_T². Define e_T=||rho_T−Y_T||_1. Contraction, positivity, and the vector triangle inequality give
+      e_T² ≤ 2(m_T+beta_T)h_T,      e_T ≤ m_T+beta_T,
+      sqrt(beta_T) ≤ sqrt(m_T)+sqrt(h_T).
+These include zero masses.
+
+By the triangle inequality e≤e_G+e_B. Use scalar Cauchy–Schwarz with the weights m_T+beta_T, of total 2. This gives e² ≤ 4h_G+2 min(2h_B, epsilon+beta_B), which proves the two claimed bounds. Subtracting 4c_L Δ and using c_L≥1.5 yields
+      e²−4c_L Δ ≤ 4epsilon+4sqrt(2epsilon δ_B)−2δ_B
+                  = 8epsilon−2(sqrt(δ_B)−sqrt(2epsilon))².
+At L=1 the middle expression is nonpositive if epsilon≤((3−2sqrt(2))/2)δ_B, including δ_B=0. At epsilon=0 it is at most −2δ_B.
+
+Corollary. Suppose lambda_max(tau)=1−epsilon. Let G be any one-dimensional top eigenspace, B its perpendicular complement. Choose L=1/(1−epsilon). Then M_G=sigma/(1−epsilon) has spectrum within [0,L]. The bound with actual beta_B implies
+      e² ≤ (6+2epsilon/(2−epsilon))Δ−2δ_B+4epsilon+4sqrt(2epsilon δ_B).
+Thus along arrays with epsilon→0, epsilon=o(Δ), and δ_B/Δ→s>0, limsup e²/Δ≤6−2s even if the retained gap closes simultaneously and the reference retains cross-sector coherence. In the reducing classical flag case, take G to be any collection of source-positive flags whose matrix ratios sigma_j/tau_j satisfy the ceiling one. Then epsilon is exactly the source probability of the positive flags in B, which can also include zero-source flags.
+
+Collective comparison. For integer n≥1 write m=1−epsilon and nu=1−beta_B. The differences rho^⊗n−rho_G^⊗n and Y^⊗n−Y_G^⊗n are positive and have masses 1−m^n and 1−nu^n, since rho and Y are each sums of two positive blocks. Tensoring the G amplitudes and using triangle and contraction gives
+      e_n=||rho^⊗n−Y^⊗n||_1
+         ≤ 2−m^n−nu^n+sqrt((m^n+nu^n)²−4((m+nu−c_Lδ_G)/2)_+^(2n)).
+In fact the G overlap has real part (m+nu−h_G)/2, and the norm formula uses the squared norms m^n and nu^n. No environmental measurement is used in this upper bound. If sigma also reduces G⊕B, the projection on G^⊗n measures whether any B occurs. It gives the lower bound 2|m^n−nu^n|. At epsilon=0 and with this reduction, additivity of the norm on the observable blocks gives the exact decomposition e_n=1−nu^n+||rho_G^⊗n−Y_G^⊗n||_1. With L=1, n beta_B→b and n δ_G→g finite, the limiting lower bound is 2(1−e^(−b)) and the limsup upper bound is
+      1−e^(−b) + sqrt((1+e^(−b))²−4e^(−b−1.5g)).
+They agree when g=0. This regime is attained with p any density, tau supported in G, sigma_G=(1−beta_B)Q⊗tau, and sigma_B=beta_B Q⊗omega for any density omega in B. Indeed Y_G=(1−beta_B)rho, δ_B=beta_B, and δ_G=−log(1−beta_B)−beta_B. For beta_B=b/n with b>0, the exact equal-prior Helstrom risk is (1−b/n)^n/2 and tends to e^(−b)/2.
+
+Antecedents. Theory XXII §§1151–1152 supplies the pointwise compression comparison when the full retained mean of the matrix measure is Q. Here each measure is tied to a Kraus input sector and can have a strictly subnormalized first moment. The affine log defect is allocated to actual sectors and its unsupported component is controlled by the profile's logarithmic-mean Gram matrix. The unnormalized Helstrom bound and positivity of the actual sector contributions then replace control of the exceptional amplitude by actual source and return mass. General ordinary Petz C(2) for correlated sources remains open.

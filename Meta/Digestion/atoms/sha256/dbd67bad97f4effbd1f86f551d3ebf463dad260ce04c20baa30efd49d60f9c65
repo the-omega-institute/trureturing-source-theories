@@ -1,0 +1,40 @@
+## 1155. Source-sector charges and actual-mass refinement with coherent references
+
+The antecedent audit for this append is fixed at Theory
+`128731aaafb1d3cf8100a0767498d4d5475dc534`. Earlier source and atom
+bytes are preserved. All spaces are finite dimensional, logarithms are
+natural, trace norms are full, and $F$ denotes root fidelity.
+XV Theorem 980.1 and Corollary 980.3 already give the global sharp
+product-source qubit trace coefficient six. This append allocates the
+true loss to Kraus input sectors and retains their actual return masses;
+it does not claim that earlier global theorem or general $C(2)$.
+
+Let $R$ be a qubit, $\rho=p\otimes\tau$, and let $\sigma$ be any joint
+density with $D(\rho\Vert\sigma)<\infty$. Write
+
+$$
+Q=\operatorname{Tr}_E\sigma,\quad
+\Delta=D(\rho\Vert\sigma)-D(p\Vert Q),\quad
+Y=\sqrt\sigma(Q^{-1/2}pQ^{-1/2}\otimes I_E)\sqrt\sigma,\quad
+e=\|\rho-Y\|_1.
+$$
+
+All retained operators below act on $\operatorname{supp}Q$. Positivity
+puts $\sigma$ in $\operatorname{supp}Q\otimes E$ and finite entropy puts
+$p$ in $\operatorname{supp}Q$, so $Q>0$ on this domain. Let
+$E=G\oplus B$ reduce $\tau$, with $G\subseteq\operatorname{supp}\tau$;
+empty $G$ is allowed. Set $\epsilon=\operatorname{Tr}\tau_B$ and, for
+$T=G,B$, define the positive contributions
+
+$$
+\rho_T=p\otimes\tau_T,\qquad
+Y_T=\sqrt\sigma(Q^{-1/2}pQ^{-1/2}\otimes P_T)\sqrt\sigma,\qquad
+\beta_T=\operatorname{Tr}Y_T.
+$$
+
+They sum to $\rho,Y$ respectively, without any assumption that $\sigma$
+reduces $G\oplus B$. These are input Kraus sectors, not presumed output
+blocks. Suppose the compressed measure $A_G$ in the next lemma is
+supported in $[0,L]$, $L\ge1$; the requirement is vacuous for empty $G$.
+Put $c_L=(2L+1)/(L+1)$.
+

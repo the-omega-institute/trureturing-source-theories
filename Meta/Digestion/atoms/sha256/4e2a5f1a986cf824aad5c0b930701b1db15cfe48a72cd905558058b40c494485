@@ -1,0 +1,124 @@
+**Proposition 1155.3 (Tensor Helstrom bound and an observable reducing case).**
+Put $m=1-\epsilon$, $\nu=1-\beta_B$. For every integer $n\ge1$,
+
+$$
+\begin{aligned}
+e_n:=\|\rho^{\otimes n}-Y^{\otimes n}\|_1&\le U_n,\\
+U_n&=2-m^n-\nu^n+
+\sqrt{(m^n+\nu^n)^2-4\left(\frac{(m+\nu-c_L\delta_G)_+}{2}\right)^{2n}}.
+\end{aligned}
+\tag{1155.8}
+$$
+
+In particular the optimal equal-prior error satisfies
+$R_n^*=1/2-e_n/4\ge1/2-U_n/4$.
+This upper trace bound needs no environmental measurement or reduction
+of $\sigma$. If $\sigma$ also reduces $G\oplus B$, the actual projection
+onto $G^{\otimes n}$ gives
+
+$$
+e_n\ge2|m^n-\nu^n|,\qquad
+R_n^*\le R_{n,\mathrm{proj}}=\frac{1-|m^n-\nu^n|}{2},
+\tag{1155.9}
+$$
+
+where the decision direction is chosen according to the sign of
+$m^n-\nu^n$. In this reducing case with $\epsilon=0$,
+
+$$
+e_n=1-\nu^n+\|\rho_G^{\otimes n}-Y_G^{\otimes n}\|_1.
+\tag{1155.10}
+$$
+
+If also $L=1$, $n\beta_B\to b$ and $n\delta_G\to g$ are finite,
+then $\liminf e_n\ge2(1-e^{-b})$ and
+
+$$
+\limsup e_n\le1-e^{-b}+
+\sqrt{(1+e^{-b})^2-4e^{-b-3g/2}}.
+\tag{1155.11}
+$$
+
+The bounds agree at $g=0$, so $R_n^*\to e^{-b}/2$ there.
+
+Proof. Tensor expansion of a sum of positive operators shows that
+$\rho^{\otimes n}-\rho_G^{\otimes n}$ and
+$Y^{\otimes n}-Y_G^{\otimes n}$ are positive, with traces
+$1-m^n$ and $1-\nu^n$. Tensor the $G$ purifications from (1155.7).
+Their overlap is $z_G^n$ and
+$\operatorname{Re}z_G=(m+\nu-h_G)/2\ge(m+\nu-c_L\delta_G)/2$.
+The pure-state norm formula, contraction and triangle inequality give
+(1155.8). Its radicand is nonnegative because the overlap lower bound
+is at most $|z_G|\le\sqrt{m\nu}$. The standard Helstrom identity gives
+the stated lower bound on optimal risk.
+
+Under reduction, $Y_G,Y_B$ really are supported on the observable
+$G,B$ output blocks. The two-outcome projection has source and return
+probabilities $m^n,\nu^n$. Its classical full trace difference is
+$2|m^n-\nu^n|$, and its optimal binary decision risk is (1155.9).
+This is an attainable upper bound on optimal risk, distinct from the
+lower risk bound following (1155.8). Without reduction, Kraus sector
+labels alone do not supply this measurement. At $\epsilon=0$ every
+block with a $B$ outcome has zero source and positive returned mass;
+norm additivity proves (1155.10). Finally $\nu^n\to e^{-b}$ and
+$[(1+\nu-(3/2)\delta_G)/2]^{2n}\to e^{-b-3g/2}$, giving (1155.11).
+
+For actual attainment, let $\tau$ be pure on $G$, let $\omega$ be any
+density on $B$, and take
+$\sigma=(1-\beta)Q\otimes\tau+\beta Q\otimes\omega$, $0<\beta<1$.
+Its actual marginal is $Q$ and $Y_G=(1-\beta)\rho$,
+$\delta_B=\beta$, $\delta_G=-\log(1-\beta)-\beta$.
+The projection is optimal since the difference is positive on
+$G^{\otimes n}$ and negative on its complement. Exactly
+$e_n=2[1-(1-\beta)^n]$ and $R_n^*=(1-\beta)^n/2$.
+For $\beta=b/n$, $n\delta_G\to0$ and the risk tends to $e^{-b}/2$.
+The case $b=0$ follows by the zero-perturbation limit. $\square$
+
+### 1155.1. Antecedents, authorship, replay, and scope
+
+The supplied root [proof](../../../replay/petz-sector-1155/proof.txt)
+is preserved byte for byte. The publication auditor independently checked
+the Kraus contraction, affine remainder, singular pairing, mass Cauchy
+step, and tensor and observable calculations, and wrote the
+[exact replay](../../../replay/petz-sector-1155/exact_replay.py).
+Run `python3 -B exact_replay.py` with assertions enabled, Python 3 and
+SymPy 1.14.0. Its deterministic [output](../../../replay/petz-sector-1155/exact-output.json)
+checks the resolvent identity and tangent, a rational coherent reference
+with complex noncommuting source, both Kraus moments and actual return,
+charge summation, supported and unsupported charges using rational log
+enclosures, a nonzero singular zero atom annihilating the source,
+near-pure coefficient and threshold algebra, complex tensor overlaps
+through four copies, and the actual reducing projection and rare-flag
+risk. Universal matrix inequalities and limits are proved above rather
+than inferred from these finite checks. The [audit](../../../replay/petz-sector-1155/audit.txt)
+and [provenance](../../../replay/petz-sector-1155/provenance.json) give the
+fixed-source comparison and exact input hashes.
+
+At the fixed pin, XXII §§1151–1152 already give the physical Kraus
+compression, exact profile/logarithmic-mean Gram, divided differences,
+support limits, and the ceiling coefficient $c_L$. XV Theorem 976.2,
+especially (976.22), already retains good/bad environmental columns and
+actual amplitude masses under its prescribed-environmental-marginal
+hypotheses. It is an antecedent to sector improvements, not the present
+subnormalized affine charge identity for arbitrary coherent references.
+XV Theorem 980.1 and Corollary 980.3 retain credit for the global sharp
+trace six, including a source environment different from the reference's.
+XXII Corollary 1151.4 already tensorizes normalized fidelity bounds.
+XIX Theorem 1098.2 and XX (1122.16) already give the subnormalized
+rank-two Helstrom formula and physical flag measurements. Purification,
+Schur products, the Fréchet derivative of log, and Helstrom's identity
+are standard ingredients. No exact antecedent to the charge allocation
+and actual-mass combination (1155.1)–(1155.6) was found in the pinned
+Petz manuscripts; this is `repo-derived`, with no exhaustive external
+novelty claim. The reducing reappend example is an elementary attainment
+example, not a claimed new testing mechanism.
+
+The root research author supplied the sector-charge proof and proposed
+bounds; the publication auditor supplied the independent audit/replay
+and the explicit endpoint and risk-direction details above. No oracle
+or additional reviewer participation is claimed. The native writing and
+intake skills are publication tools, not mathematical referees.
+This is ordinary proof-bearing Theory prose. Lean formalization remains
+pending in request #1751; no kernel acceptance or frozen coverage is
+asserted. General correlated-source $C(2)$ is outside this append.
+
