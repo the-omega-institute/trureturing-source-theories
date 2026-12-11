@@ -1,0 +1,40 @@
+### 104.1. Exact preparations and the order of limits
+
+Retain preceding-volume Proposition 2.1's smallness and inverse-chart hypotheses. At inverse temperature one, let $H_0$ be its connected zero-onsite Jacobi half-line, with positive hopping $t_{\rm ref}$ except for $0<s_{\rm ref}<t_{\rm ref}$ on $(4,5)$. Let $E$ retain sites $2,3,\ldots$ and $O$ observe physical sites $1,2$. With $f_0(x)=(1+e^x)^{-1}$ and $g_0(x)=\sqrt{x(1-x)}$, the fixed reference and actual ordinary Petz map are
+
+$$
+\begin{gathered}
+D_0=f_0(H_0),\quad B_0=E^*D_0E,\quad A_0=g_0(D_0)E g_0(B_0)^{-1},\quad C_W=f_0(H_0+W),\\
+R_W=D_0+A_0(E^*C_WE-B_0)A_0^*,\qquad
+\mathcal F(W)=(O^*C_WO,O^*R_WO).
+\end{gathered}\tag{104.1}
+$$
+
+Use the common $(H,L)$ orbital order of (91.2). Put $V=p(1-p)$, $\delta=1-2p>0$, $\xi=2\log((1-p)/p)$, $\theta=\log(p/(1-p))$, $K=\operatorname{diag}(1-p,p)$ and $\rho=\operatorname{diag}(V,(1-p)^2,p^2,V)$. Let $I_1(t)=\log(1-p+pe^t)-pt$, $I_2(t)=\log(1+2V(\cosh t-1))$, and choose the sufficiently small positive tilts with $I_1(a)=I_2(b)=I>0$, $a<\xi$. Write $u=(\xi-a)/2$, $v=\xi/2$, so $0<u<v$.
+
+Fix finite $D\ge0$ and sufficiently large admissible $C>2$ **before** $m\to\infty$. Assume $h_m\to0$, $\sqrt m\,h_m^2\to\infty$, and put $M_m=mh_m^2$, $\Lambda=\{1,2\}\times[C,C+D]$, $s_1(c)=c$, $s_2(c)=c-1$. The exact roots and returned symbols are
+
+$$
+\begin{gathered}
+I_1(t_1)+\delta(\xi-t_1)\sin^2(ch_m)=I,\qquad
+I_2(t_2)+\delta\xi\sin^2((c-1)h_m)=I,\\
+q_1(t)=(1-p,(1+e^{-\theta-t})^{-1}),\quad
+q_2(t)=((1+e^{\theta-t})^{-1},(1+e^{-\theta-t})^{-1}),\\
+L_{j,c,m}=\operatorname{Rot}(-s_j(c)h_m)\operatorname{diag}q_j(t_j(c,m))\operatorname{Rot}(-s_j(c)h_m)^{\mathsf T},\\
+W_{j,c,m}=\mathcal F^{-1}(K,L_{j,c,m}),\quad
+\tau_{j,c,m}=\operatorname{Dens}(L_{j,c,m}),\quad
+\operatorname{Dens}(L)=\det(I-L)\oplus[L-\det(L)I_2]\oplus\det L.
+\end{gathered}\tag{104.2}
+$$
+
+The implicit function theorem is uniform in $c$ on this compact interval: $t_1=a+O_{C,D}(h_m^2)$ and $t_2=b+O_{C,D}(h_m^2)$. Each uncut Gibbs null is exactly $\rho$, and each full-density entropy is exactly $D(\rho\Vert\tau_{j,c,m})=I$. These are actual preparations in one compact faithful interior subchart, not densities fitted by changing a recovery channel. Positive preparation bonds and nonzero physical-site hopping persist. Every null-return pair and the two returns at the same $c$ have nonzero leading commutators. No assertion that every pair of distinct continuum returns fails to commute is needed.
+
+Delete the same physical bond $(N_m,N_m+1)$ in $H_0$ and in **every** $H_0+W_{j,c,m}$, and recompute (104.1) with that cut reference and its retained compression. Denote the resulting observed densities by $\widehat\rho_{\lambda,m},\widehat\tau_{\lambda,m}$. By (103.4), uniformly in $\lambda$, for a fixed $K_0'>0$,
+
+$$
+e^{-K_0'B_m}\tau_{\lambda,m}\preceq\widehat\tau_{\lambda,m}\preceq e^{K_0'B_m}\tau_{\lambda,m},\quad
+\eta_m:=\sup_\lambda D_{\rm tr}(\widehat\rho_{\lambda,m}^{\otimes m},\rho^{\otimes m})\le K_0'\sqrt m B_m=o(1),\quad B_m=o(m^{-1/2}).\tag{104.3}
+$$
+
+In particular $mB_m=o(\sqrt m)=o(M_m)$ and $B_m=o(|h_m|)$. A sufficient common cut is $N_m-4-(\log m)/(2\kappa)\to\infty$ for the uniform contour exponent in (103.4); necessity is not asserted. The actual cut nulls need not be identical. Define $H_m^\varepsilon(C,D)$ as in §103: maximize $R$ over all physical effects $0\preceq T\preceq I$ with $\operatorname{Tr}\widehat\tau_\lambda^{\otimes m}T\le e^{-R}$ for every label and $\sup_\lambda\operatorname{Tr}\widehat\rho_\lambda^{\otimes m}(I-T)\le\varepsilon$. A label is fixed for an entire tensor row.
+

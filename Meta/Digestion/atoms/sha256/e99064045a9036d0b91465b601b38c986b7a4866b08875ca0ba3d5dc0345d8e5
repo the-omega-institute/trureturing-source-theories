@@ -1,0 +1,19 @@
+### 104.6. Comparison, continuum activity and the open boundary
+
+The actual all-label readout of Theorem 103.2 supplies the independent attainable upper side of the loss bracket
+
+$$
+\delta K_{\rm pair}(C,D)\le\liminf_m\frac{mI-H_m^\varepsilon}{M_m}
+\le\limsup_m\frac{mI-H_m^\varepsilon}{M_m}\le\delta\inf_q L_D(C,q).\tag{104.15}
+$$
+
+By Corollary 103.3 its right side is $\delta C\max\{L_A(D),L_B(D)\}+O_D(1)$, whereas the left side is $\delta C(D+1)P_*+O_D(1)$. For $D>D_*$ that specified readout has two branch-2 leading endpoints. The mean envelope instead always uses the cross-branch endpoints above. Neither competition identifies the active set of an unrestricted least-favorable whole-power mixture. The genuine quantum mixture of Theorem 103.1 remains the all-effects spectral object.
+
+At every finite row, each alternative cost and each cut-null rejection is continuous in $c$. Imposing them on a dense subset of each branch is exactly equivalent to imposing them on the whole continuum. If $D>0$, deleting finitely many individual labels, including the maximizing endpoints, leaves the feasible set and exponent unchanged. Endpoint witnesses are therefore not individually essential preparations in the point-deletion sense. At $D=0$ there are two discrete labels, and this dense-set deletion argument does not apply.
+
+The inverse physical realization and same-cut bounds are inherited from preceding-volume Proposition 2.1 and §§5,52, and §§91–103 here. Ordinary Gaussian Petz retains [Swingle–Wang, Eq. (7), §III](https://arxiv.org/abs/1811.04956). Weighted-mean comparison and its compound-testing use retain [Mosonyi–Szilágyi–Weiner, §IV.A, (IV.95)–(IV.97)](https://arxiv.org/abs/2011.04645) and [Frenkel–Mosonyi–Vrana–Weiner, §§II, IV–V](https://arxiv.org/abs/2503.13379). Whole-power mixture context retains [Berta–Brandão–Hirche, Theorem 1.1](https://arxiv.org/abs/1709.07268); the Schur envelope provenance remains that in §103. The addition here is the explicit all-weight angular coefficient, its strictly concave Jensen-gap reduction and nonmidpoint maximizer, the sharp two-coordinate continuum envelope, its constant term, and the uniform actual-cut consequence. No new general operator mean, Gaussian recovery theorem or composite Stein theorem is claimed.
+
+The author replay was rerun without changing its audited bytes; all 774 checks passed. Portable [author replay](../../../replay/jacobi-104/replay.py), [independent replay](../../../replay/jacobi-104/independent_check.py), [audit](../../../replay/jacobi-104/audit.txt) and [provenance](../../../replay/jacobi-104/provenance.json) accompany this section. The publication copy changes only repository/output plumbing, source-hash assertions and compact reporting. The separate independent replay passed 765 checks: exact derivative identities, a different trace-invariant derivation of the angular coefficient, full-density exact calibration and fourth-order remainders, same-branch signs, the four-outcome variance, complex noncommuting budget/tensor comparisons, the spectral triangle inequality, and the actual ordinary Petz sandwich on complete finite Fock matrices before and after the same cut. These finite computations support the proofs; they do not certify an infinite-half-line inverse radius. The inherited analytic chart and contour estimates remain explicit hypotheses.
+
+The sharp unrestricted coefficient, its existence for every fixed $C,D$, the support of unrestricted least-favorable whole-power mixtures, and equality of the two sides of (104.15) remain open. No unrestricted label switch, exchanged $m,C$ limits, growing width, independently refitted recovery, Lean/kernel verification or official acceptance is asserted.
+

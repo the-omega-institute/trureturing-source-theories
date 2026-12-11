@@ -1,0 +1,22 @@
+**Theorem 104.1 (Sharp two-label mean envelope and an all-effects obstruction).** For every fixed $D\ge0$ and sufficiently large admissible fixed $C$, the maximum $M_m$-scale loss over all original label pairs and all single weighted-geometric-mean converses is $\delta K_{\rm pair}(C,D)$, where
+
+$$
+K_{\rm pair}(C,D)=\max_{0\le w\le1}\{(C+D)(D+1)P_w+(D+1)^2Q_w\}.\tag{104.5}
+$$
+
+Its maximizing pair is uniquely $(1,C+D),(2,C)$, up to exchanging the pair and replacing $w$ by $1-w$. Its weight $w_{C,D}$ is unique for sufficiently large $C$. There is a unique $w_*\in(0,1/2)$ such that
+
+$$
+f'(u+w_*d)=\frac{f(v)-f(u)}d,\quad
+w_{C,D}=w_*-\frac{D+1}{C+D}\frac{Q'_{w_*}}{P''_{w_*}}+O_D(C^{-2}),\quad
+K_{\rm pair}=C(D+1)P_*+D(D+1)P_*+(D+1)^2Q_*+O_D(C^{-1}),\tag{104.6}
+$$
+
+where $P_*=P_{w_*}>P_{1/2}>0$, $Q_*=Q_{w_*}$. For every $0<\varepsilon<1$,
+
+$$
+H_m^\varepsilon(C,D)\le mI-\delta K_{\rm pair}(C,D)M_m+o(M_m).\tag{104.7}
+$$
+
+More strongly, if $R_m=mI-kM_m+o(M_m)$ with $k<\delta K_{\rm pair}$, then $\inf_{T\ {\rm family\ feasible}}\inf_{\lambda\in\Lambda}\operatorname{Tr}\widehat\rho_{\lambda,m}^{\otimes m}(I-T)\to1$. Thus the conclusion applies uniformly to every actual cut null and every feasible coherent effect. This is sharpness within the stated mean-converse class, not unrestricted attainability.
+

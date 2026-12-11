@@ -1,0 +1,18 @@
+### 104.2. The optimized weighted-mean theorem
+
+Put $d=v-u$, $\mathcal R=\sinh u\sinh v/\sinh d$, $H_w=u+wd$, and $f(x)=x\coth x$. For $0\le w\le1$ define
+
+$$
+\begin{gathered}
+a_w=\frac{\sinh((1-w)d)}{\sinh d},\quad b_w=\frac{\sinh(wd)}{\sinh d},\quad
+\dot a_w=\frac{(1-w)\cosh((1-w)d)-a_w\cosh d}{\sinh d},\quad
+\dot b_w=\frac{w\cosh(wd)-b_w\cosh d}{\sinh d},\\
+z_w=\frac{b_w\sinh v}{\sinh H_w},\quad
+T_w=-\frac{2\mathcal R(\dot a_w\cosh u+\dot b_w\cosh v)}{\sinh H_w},\\
+P_w=4(H_wz_w-wv)=4\mathcal R[(1-w)f(u)+wf(v)-f(H_w)],\qquad
+Q_w=2wv-2H_wz_w^2-T_w.
+\end{gathered}\tag{104.4}
+$$
+
+The dots differentiate the hyperbolic interpolation functions with respect to $d$ holding $w$ fixed; they do not differentiate the entire expression while varying $u,v$. These functions are analytic near $[0,1]$, and $P_0=P_1=Q_0=Q_1=0$.
+

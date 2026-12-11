@@ -1,0 +1,20 @@
+### 104.4. Global optimization and strict improvement
+
+The Jensen identity in (104.4) follows from $\sinh(wd)=\sinh(H_w-u)$ and $\mathcal R^{-1}=\coth u-\coth v$. For $x>0$,
+
+$$
+f''(x)=2\operatorname{csch}^2x(x\coth x-1)>0,\qquad
+f'''(x)=2\operatorname{csch}^2x[3\coth x-x(2+3\operatorname{csch}^2x)]<0.\tag{104.11}
+$$
+
+For the second sign, the negative bracket multiplied by $\sinh^2x$ is $G(x)=x(\cosh(2x)+2)-\tfrac32\sinh(2x)$; $G(0)=0$ and $G'(x)=4\sinh x(x\cosh x-\sinh x)>0$. Thus $P_w>0$ inside $(0,1)$ and $P''_w=-4\mathcal R d^2f''(H_w)<0$. The unique stationary equation is the first equation of (104.6). Since $f'$ is strictly concave, its integral average on $[u,v]$ is strictly below its midpoint value. Since $f'$ is increasing, $w_*<1/2$. This proves $P_*>P_{1/2}>0$ for every $0<u<v$, including the original zero-width pair.
+
+To optimize both label coordinates, set $F_w(s,t)=P_ws(s-t)+Q_w(s-t)^2$ on $[C,C+D]\times[C-1,C+D-1]$. The ratio $Q_w/P_w$ extends continuously to both weight endpoints: $Q$ is analytic and vanishes there, while strict convexity gives $P'_0>0$, $P'_1<0$. Let $K_0=\max_{[0,1]}|Q_w/P_w|$ using these extensions. If $C>D+1+2K_0(D+1)$, then, for every interior weight and every point of the rectangle,
+
+$$
+\partial_sF_w=P_w(2s-t)+2Q_w(s-t)>0,\qquad
+\partial_tF_w=-P_ws-2Q_w(s-t)<0.\tag{104.12}
+$$
+
+Here $|s-t|\le D+1$, $2s-t\ge C-D+1$, $s\ge C$. This proves the unique cross-endpoint pair uniformly in $w$, even when other pairs have negative separation. For large $C$ its maximum is positive, excluding the same-branch pairs and the zero-weight endpoints. The objective in (104.5) has strictly negative second derivative for sufficiently large $C$, because $\max P''<0$ and $Q''$ is bounded. Its unique interior stationary equation is $(C+D)(D+1)P'_w+(D+1)^2Q'_w=0$. The implicit function theorem at $w_*$ proves (104.6); the change of maximum caused by the weight correction is $O_D(C^{-1})$. In particular the optimized loss exceeds the midpoint envelope by $C(D+1)(P_*-P_{1/2})+O_D(1)>0$ eventually. All large-$C$ statements follow the copy limit and hold $D$ fixed.
+
