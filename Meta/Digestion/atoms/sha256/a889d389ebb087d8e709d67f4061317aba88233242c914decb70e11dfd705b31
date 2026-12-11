@@ -1,0 +1,30 @@
+### 116.1. The same physical experiment and a finite all-sector certificate
+
+Use the column transitions and tensors of §§1,94, with $r=1/75$, $h=1$, $\delta\in\{0,1\}$, $P=\mathbf1\mathbf1^T/3$, and a real orthonormal frame $(u_1,u_2)$ in $\mathbf1^\perp$:
+
+$$
+ M(W,\delta)=P+r(I-P)+r(u_1u_2^T+\delta u_2u_1^T),\qquad
+ B_{ij}(M)=\sqrt{M_{ij}}|i\rangle\langle j|.
+$$
+
+Fix $T=600000$ and supply $\mathcal S=(T)$, with one stationary preparation and one frame throughout the block. For each of the NINE original ordered endpoint sectors $z=(i,j)$, the unnormalized path column is
+
+$$
+ v_{\delta,\sigma,z}(\theta)[x]=3^{-1/2}\prod_{t=1}^T
+ \sqrt{q_{\delta,\sigma,x_tx_{t-1}}(\theta)},\quad x_0=j,\ x_T=i,
+ \qquad
+ q_{\delta,\sigma,ij}(\theta)=\frac{74+3\mathbf1_{i=j}}{225}
+ +\frac{\sigma(1-\delta)}{225}\sin\frac{2\pi(i-j)}3
+ +\frac{1+\delta}{225}\cos\left(\theta+\frac{2\pi(i+j)}3\right).
+ \tag{116.1}
+$$
+
+The two null orientations $\sigma=\pm1$ have Haar mass $1/2$ each with angular measure $d\theta/(2\pi)$; the duplicate alternative circles merge with mass one. Endpoints are not normalized. There is no internal seam, extra preparation, frame resampling or parity reset. Set $E=E_{\rm pair}(1)$ as in (111.2), $p=e^{-ET}$, and retain its exact bracket $2/49375\le E\le158/3110321$. Thus
+
+$$
+ 2^{-44}<p_{\rm lo}:=e^{-600000\cdot158/3110321}\le p
+ \le p_{\rm hi}:=e^{-600000\cdot2/49375},\qquad
+ p_{\rm lo}>5.79515434181657\cdot10^{-14}.
+ \tag{116.2}
+$$
+

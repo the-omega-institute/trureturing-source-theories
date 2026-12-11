@@ -1,0 +1,10 @@
+Enclosed literal physical kernels: H++
+Enclosed literal physical kernels: H+-
+Enclosed literal physical kernels: C
+Enclosed literal physical kernels: D+
+Certified all sampled Wiener inverses: closed endpoints
+Certified all sampled Wiener inverses: open endpoints, both orientations
+Certified all sampled Wiener inverses: original even/closed central source
+PASS: finite original physical theorem only; asymptotic W5 remains open
+Original full physical Haar Bayes error upper: [5.002640347189756605396218019253641300882642318572188651778924292791410264001e-11 +/- 9.53e-88]
+Original even/closed continuous Wiener upper: [3.542837091423244870936432373965302729171747280582988185942711341553653428998e-15 +/- 2.24e-91]

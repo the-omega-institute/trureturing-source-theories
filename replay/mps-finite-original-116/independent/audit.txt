@@ -1,0 +1,280 @@
+INDEPENDENT SCIENTIFIC REVIEW — APPROVE WITH THE STATED FINITE SCOPE
+11 December 2026
+Theory pin: f7793740bb84fe42c7b0242c5f57b55d00445f38
+
+Decisive verdict
+===============
+APPROVE the finite theorem in mps/proof.txt, supported by check.py and
+derive_bounds.py. I found no mathematical defect in its physical model,
+analytic enclosures, source/projection handling, continuous-scale bridge,
+POVM, or conversion to individual frames and arbitrary independent priors.
+This is a computer-assisted finite result, not a resolution of the original
+asymptotic problem or a Lean/kernel or official acceptance claim.
+
+Precisely: at r=1/75, h=1, the true one-block supply (600000) admits one
+fixed real binary collective POVM whose conditional error is <4.1e-8 at
+EVERY original null frame (both orientations) and EVERY alternative frame.
+All nine unnormalized ordered endpoint sectors and their physical parity
+coherences are included. For EVERY independent Borel prior pair, including
+atomic, singular and supply-dependent pairs, the actual physical floor obeys
+
+  F_pi(q) < 2.05e-8 q                         for EVERY q>0,
+  F_pi(exp(-sT)) < 400000 exp(-(E_pair(1)+s)T)
+                                             for EVERY s>=0, T=600000.
+
+Separately, for every closed endpoint at that same true supply, the ORIGINAL
+global-even central source, with the ORIGINAL cutoffs and BOTH ORIGINAL
+spectral projections, satisfies
+
+  Phi_projected(t) <= Phi_unprojected(t) < 3.543e-15 < p/5
+                         for EVERY p<=t<=1, p=exp(-E_pair(1)T).
+
+Its actual low/low positive subsum is therefore bounded throughout that
+range. The projected source is genuinely nonzero; its squared Frobenius
+norm is >1.44099e-21. This does not assert that the low/low subsum is nonzero.
+
+The unresolved condition is still (111.23): one rate-E remainder uniform
+over ALL original sectors and Wiener scales along each specified legal
+B=o(T) supply sequence. In the closed/even localization of §115, the
+asymptotic source energy with p<lambda,mu<T^(-3/2), including intermediate
+scales, remains uncontrolled. There is no T-uniform prefactor, variable-B
+theorem, new asymptotic full-floor interval, unrestricted minimax exponent,
+or physical counterexample here. A finite prefactor at one clock cannot be
+read as an o(T) statement. The submitted proof respects that distinction.
+
+Pinned source and actual physical object
+========================================
+The shared checkout HEAD equalled the requested SHA and was clean. I read
+the pinned §111 (in particular (111.1), (111.14), (111.21)–(111.23)), §115
+(especially (115.1), (115.7), (115.10)–(115.12), (115.18)), Definition 94.1,
+Propositions 90.2 and 94.3, base §§1 and 14/20, and the cited pair brackets.
+This review accepts the already published source lemmas in their stated
+scope; it does not claim to reprove every inherited result in the volumes.
+
+The physical kernel really is (sqrt(q(theta) o q'(phi))^600000)_ij /3.
+The power sums every legal path with its correct multiplicity, and /3 is
+the squared stationary preparation factor. There is one true preparation,
+one frame throughout the block, no artificial seam, no parity reset and
+no trace normalization of endpoints. The source is the full complex
+negative-first/positive-second Fourier coefficient, not its modulus or a
+diagonal proxy. The continuous doubled-angle chart parameterizes the real
+physical frame classes; Haar masses are 1/2,1/2 for the null and one for
+the merged alternative.
+
+I independently reconstructed transitions from original real frames:
+u_i=sqrt(2/3)cos(2*pi*i/3), v_i=-sqrt(2/3)sin(2*pi*i/3),
+beta=theta/2-sigma*pi/4,
+x=cos(beta)u+sin(beta)v, y=sigma(-sin(beta)u+cos(beta)v),
+q=P+(I-P)/75+(xy^T+delta*yx^T)/75.
+Substitution gives exactly the submitted Laurent chart. A separate small
+Arb check compared all 36 entries for delta=0,1 and sigma=+1,-1 at theta=3/7;
+every difference contained zero. The independent torus calculation below
+uses this original-frame construction rather than importing the chart code.
+
+The exact permutation rule pi(i)=epsilon*i+t transports the three closed
+and six ORDERED open sectors with identical spectra and energy, retaining
+or exchanging the null orientations as required. Open endpoints keep both
+null orientations in ONE physical sector: the full 202-by-202 Gram has
+blocks H_ij/2, H_ji/2, B_ij/2 and its adjoint, and the source stacks
+F_ij,F_ji divided by sqrt(2). No orientation cross interaction is dropped.
+For closed endpoints reversal is a unitary involution and fixes alternative
+columns. The even Gram is (H+B)/2, its source is F, and the odd source is
+exactly zero. The unitary retains both original half masses.
+
+Cutoffs and projections
+=======================
+The unpinched physical POVM calculation uses |k|<=50 and |l|<=90. Its
+Fourier series may be infinite; these larger cutoffs are NOT mislabeled
+as the original central covariance.
+
+The distinct original even/closed theorem uses ceil(T/18000)=34 and
+ceil(T/9000)=67. For the zero global mask d=T/2=300000, so all four extreme
+deletions are outside those central intervals. For epsilon=0 the Definition
+94.1 feature has no stripped odd-edge factor, alpha_epsilon=1, and is exactly
+the physical globally even-count feature.
+
+Proposition 90.2 with B=1, even T and closed endpoints gives the TRUE even
+kernel U/64 plus an error at most
+
+  (79/216)(125/128)^((T-3)/4) < 3.780e-1546.
+
+The eight gauge terms have positive signs here. There is one 512-character
+filter, not one per artificial block. A real-torus Fourier coefficient has
+error at most the same number; division by 64 and addition of that bound
+therefore enclose the original even matrices. No unproved complex parity
+continuation is substituted.
+
+P0=1_(p,1](A), P1=1_(p,1](C), Dp=P0 D P1 retain the actual ridge p.
+In the TRUE class eigenbases, projected and low/low energies are positive
+subsum restrictions of the unprojected source energy. This establishes the
+comparison used by the proof without computing eigenvectors or pretending
+that an arbitrary projection commutes with inversion. The source-free odd
+block remains source-free under its original spectral projections.
+
+Analytic tails and interval certificate
+========================================
+For |Im theta|<=Y the entry real parts are >=m_delta(Y)>0. The principal
+square roots are holomorphic and periodic on that strip. The real parts
+of each column sum to one. Since the squared imaginary parts sum to
+(3/2)b_delta^2 sinh(Y)^2, the elementary inequality
+|x+iy|<=x+y^2/(2m), x>=m>0, gives the submitted column-sum bound L_delta.
+Path summation gives total squared column norm <=L_delta^T and fixed
+endpoint norm squared <=L_delta^T/3. Consequently the complexified bilinear
+kernel bound is (L_delta L_delta')^(T/2)/3. This is a bound on the full
+physical amplitudes, not merely even-count polynomial features.
+
+Shifted Parseval bounds each signed Fourier tail. The summed positive
+deletion trace is <=2L_delta^T exp(-2(n+1)Y), already summed over endpoints
+and weighted over orientations. There is NO missing factor nine. Weighted
+Cauchy–Schwarz gives the pointwise squared tail
+4L_delta^T exp(-2(n+1)Y)/(1-exp(-2Y)), for each individual orientation.
+Independent Arb reconstruction obtained:
+
+  tau0 = 2.64414506353914848...e-26,
+  tau1 = 6.98380213943614839...e-24,
+  b0   = 6.62607073683069500...e-26,
+  b1   = 2.53646975575551916...e-23.
+
+For the submitted 384 grid, summing every nonzero Fourier translate in
+each coordinate gives M[b_left+b_right+b_left*b_right]. The reported
+alias bounds, <4.377e-107, <1.628e-43 and <4.080e-43, are all strictly
+below the separately added real and imaginary radii 1e-39. Grid copying
+uses the exact simultaneous-angle/physical-permutation identity. Hermitian
+averaging is justified by exact symmetry. The DFT normalization and signs
+are correct. Ball inverses enclose full matrices with all complex entries;
+there is no floating eigensolver, Perron-power approximation or unjustified
+spectral division. Positive contractions and the positive shift justify
+the denominators even when the unshifted matrices have kernels.
+
+For lambda,mu>0, lambda+mu<=2,
+integral_0^1 dt/((lambda+t)(mu+t)) >=1/(lambda+mu).
+Thus K<=integral_0^1 Phi(t)dt/t. Zero modes have zero source. The ACTUAL
+source identity d_ab=sqrt(lambda_a mu_b)<u_a,v_b> and Bessel's inequality
+give Phi(t)<=181t per endpoint. The entire omitted interval (0,2^-48)
+therefore costs <=9*181*2^-48, not an unexamined deep-scale sample.
+
+Each positive spectral term has logarithmic derivative in [-1,1]. If
+endpoint upper bounds are U,V and the scale ratio is r, the interval
+integral is bounded by min((r-1)U,(r-1)V,2sqrt(rUV)), and its maximum by
+sqrt(rUV). These inequalities cover EVERY intervening scale. My separate
+scalar code used upper endpoints of every saved enclosure and obtained
+
+  closed integral upper = 7.465811419988922446...e-13,
+  open integral upper   = 7.465811432018037475...e-13,
+  rank tail             = 5.787370582766016014...e-12,
+  total K upper         = 1.250660086797351523...e-11,
+  even continuous upper = 3.542837091423244870...e-15.
+
+The pair brackets give
+5.7951543418165745...e-14 <= p <= 2.7860882597117606...e-11 and
+2^-44 < p_lo <= p. Hence the even interval [2^-44,1] covers the full
+original [p,1], and the independently checked bound is <p_lo/5<=p/5.
+This does not replace the actual spectral projection threshold by either
+endpoint of the bracket.
+
+For the moment argument, a row lambda<=p contributes at most p*t01 to
+t11 and a column mu<=p at most p*t10. The union bound and p<=p_hi give
+the stated positive margin. On the retained rectangle
+lambda*mu<=Tr(A)Tr(C), so the denominator in the source lower bound is
+justified. My independent matrix calculation obtained
+
+  t11-p_hi(t10+t01) = 2.171634852620276208...e-27 >0,
+  corresponding source norm lower = 1.440992649723264014...e-21.
+
+POVM, all frames, all priors and all clocks
+===========================================
+The Fourier Parseval decomposition is positive: rho_H=Q+Delta, Delta>=0.
+On the supported range, E0=(Q0+Q1)^(-1/2)Q0(Q0+Q1)^(-1/2), completed as
+a positive contraction, and E1=I-E0 form a true collective physical POVM.
+Conjugate indices are retained together, making Q and the supported
+square-root effect real. The homogeneous square-root error inequality is
+valid for these subnormalized states; its sum error is <=8K. Adding
+positive tail traces gives Haar Bayes error <5.003e-11.
+
+For each individual frame, a vector Fourier polynomial of degree n has
+pointwise squared norm <=(2n+1) times its Haar mean squared norm. The null
+orientation mass 1/2 costs a factor two before this inequality; the merged
+alternative costs no such factor. Applying an effect square root and
+adding the pointwise tail with ||x+y||^2<=2||x||^2+2||y||^2 gives
+
+  null error <=32*101*K+2*b0 <4.043e-8,
+  alt error  <=16*181*K+2*b1 <3.622e-8.
+
+The SAME effect works at every real frame, so integrating these inequalities
+against any two Borel probability measures gives error <4.1e-8. No unknown
+Haar-domination constant, density premise or interpolation from finitely
+many physical frames is used. The any-effect physical inequality K_pi/2
+<=R_pi(E) then gives K_pi<8.2e-8. For every x,q>0,
+q^2/(x+q)^2<=q/(4x), because (x-q)^2>=0. Applying this to the SAME original
+source weights gives F_pi(q)<=q*K_pi/4<2.05e-8*q. Finally
+2.05e-8<400000*exp(-600000*158/3110321)<=400000*p.
+This proves the stated finite all-q/all-s bound and its individual-frame
+and all-prior quantifiers. It supplies no extrapolation in T or B.
+
+Native replay and independent reconstruction
+=============================================
+Both author scripts were copied byte-for-byte into the assigned audit
+subdirectory native-replay and actually executed with python-flint 0.6.0,
+256-bit Arb, one thread. Actual exits were zero:
+
+  check.py:         100.898 seconds,
+  derive_bounds.py: 11.648 seconds, including 882 exact scalar assertions.
+
+The full check-result mathematical fields reproduced exactly; only elapsed
+time changed. The bounds-result fields reproduced exactly except the hash
+of that timestamp-dependent input. See native-comparison.json and the
+actual stdout/stderr, execution.json and computed JSON files in native-replay.
+The two duplicate source copies were removed after the completed replay;
+their byte equality and hashes are recorded, and originals are untouched.
+
+independent_recheck.py imports NO author verification code. At 256 bits and
+one thread it constructs q from the original real physical frames, evaluates
+every point of a DIFFERENT 400-by-400 grid with distinct left and right
+origins (2*pi/(7*400), 4*pi/(11*400)), performs no symmetry copying, reverses
+the transform order, corrects both origin phases, and uses shifted linear
+solves rather than forming both submitted inverse matrices. Its alias bounds
+are <1.209e-112 for H/B, <2.705e-46 for C, <6.778e-46 for F, below its added
+entry radii 1e-41. It recovers every retained matrix entry for representative
+closed and both ordered open endpoints, then independently checks nine
+selected inverse traces: closed/open m=0,8,48 and even/closed m=12,16,44.
+Every interval overlaps the corresponding submitted interval. All four
+source moments also overlap. These checks include the largest sampled full
+score, the two scales surrounding the largest even score, and the deepest
+sampled scales. Runtime was 42.348 seconds, maximum RSS 262651904 bytes.
+The actual process exit was zero; stderr is empty.
+
+The scalar integral/tail/frame/floor reconstruction uses EVERY submitted
+scale enclosure, explicitly as input; the independent matrix solve checks
+are SELECTED scales, not a claim of a second complete 13-scale computation.
+The full native replay covers every submitted scale. Those complementary
+roles are kept distinct. No large CPU/memory sweep or Lean build was used.
+
+Frozen inputs and outputs
+===========================
+Reviewed input SHA-256:
+  proof.txt:
+    c52d46f81ffce9547c224eb6bcc0cb6e905084b04349ef8ad96e1f721b5d10ba
+  check.py:
+    70d806313ddae8f4d73955a218ddc889c9c1625eb3f736c0ca5f0afc6a0d1edf
+  derive_bounds.py:
+    5d6ca7e00f8e72300be160b09a143a45ed4ef9e7dab040ea28adf7b6872d4a65
+  check-result.json:
+    b878d83825e46bc5fa19367081e9997a59e1d9748df22d23320137db29e32bf8
+
+Pinned source volume SHA-256 (base, Continuation I, Continuation II):
+  b12ee8e95bb276fce600b453f83b969bd26cba49f227ff32440dc4d0eaea67d9
+  76e3a6dbb3b46133c8eb25fc9a849a78c541cbe96c16915f0e7fb0af0602fd5d
+  1d680f7572b169167c38d9c32701ab94a3c23c252d3491d0f561bd2358f666f1
+
+Independent checker SHA-256:
+  bae2846daf3b4f1623a0778bf73594bc8937055a79231d161c878daed6057474
+
+The audit and all replay artifacts are under the assigned persistent
+mps-audit directory. The requested result envelope and completion sentinel
+are published only in the designated sshx attempt directory. No shared
+repository or author file, GitHub resource, other research pipeline or
+external application was modified. No worktree was created; no review job
+is left running. Replay evidence and the independent checker are retained
+as the requested review deliverables; redundant native script copies were
+cleaned up. This is an independent Codex scientific audit, not an Oracle
+or additional multi-reviewer consensus or a literature-priority search.

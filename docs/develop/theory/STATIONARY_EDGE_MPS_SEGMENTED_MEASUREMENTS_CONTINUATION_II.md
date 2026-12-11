@@ -4071,3 +4071,129 @@ These finite controls are UNPROJECTED at diagnostic ridges. They do not certify 
 Existing formalization thread [#1856](https://github.com/the-omega-institute/trureturing-requests/issues/1856) owns the physical residual/Galerkin interface and can track (115.3)–(115.11), the rational remainder and (115.18). Existing floor thread [#1241](https://github.com/the-omega-institute/trureturing-requests/issues/1241) retains the unresolved all-sector source-energy and physical transfer question. This append supplies scoped lemmas for those threads, not a claim that either broader request is complete.
 
 ## 追加锚（本行以下为增补区）
+
+## 116. A finite all-endpoint physical POVM and the original projected even source
+
+This `repo-derived` append renders the author result *Original stationary MPS: a finite all-sector energy and physical POVM certificate*, independently approved in the linked scientific audit, at research pin `f7793740bb84fe42c7b0242c5f57b55d00445f38`. It proves a finite original-model result at ONE clock and ONE true block, and separately controls §115's actual projected even/closed source at that clock. All preceding bytes, definitions, source versions and outstanding asymptotic claims are retained.
+
+### 116.1. The same physical experiment and a finite all-sector certificate
+
+Use the column transitions and tensors of §§1,94, with $r=1/75$, $h=1$, $\delta\in\{0,1\}$, $P=\mathbf1\mathbf1^T/3$, and a real orthonormal frame $(u_1,u_2)$ in $\mathbf1^\perp$:
+
+$$
+ M(W,\delta)=P+r(I-P)+r(u_1u_2^T+\delta u_2u_1^T),\qquad
+ B_{ij}(M)=\sqrt{M_{ij}}|i\rangle\langle j|.
+$$
+
+Fix $T=600000$ and supply $\mathcal S=(T)$, with one stationary preparation and one frame throughout the block. For each of the NINE original ordered endpoint sectors $z=(i,j)$, the unnormalized path column is
+
+$$
+ v_{\delta,\sigma,z}(\theta)[x]=3^{-1/2}\prod_{t=1}^T
+ \sqrt{q_{\delta,\sigma,x_tx_{t-1}}(\theta)},\quad x_0=j,\ x_T=i,
+ \qquad
+ q_{\delta,\sigma,ij}(\theta)=\frac{74+3\mathbf1_{i=j}}{225}
+ +\frac{\sigma(1-\delta)}{225}\sin\frac{2\pi(i-j)}3
+ +\frac{1+\delta}{225}\cos\left(\theta+\frac{2\pi(i+j)}3\right).
+ \tag{116.1}
+$$
+
+The two null orientations $\sigma=\pm1$ have Haar mass $1/2$ each with angular measure $d\theta/(2\pi)$; the duplicate alternative circles merge with mass one. Endpoints are not normalized. There is no internal seam, extra preparation, frame resampling or parity reset. Set $E=E_{\rm pair}(1)$ as in (111.2), $p=e^{-ET}$, and retain its exact bracket $2/49375\le E\le158/3110321$. Thus
+
+$$
+ 2^{-44}<p_{\rm lo}:=e^{-600000\cdot158/3110321}\le p
+ \le p_{\rm hi}:=e^{-600000\cdot2/49375},\qquad
+ p_{\rm lo}>5.79515434181657\cdot10^{-14}.
+ \tag{116.2}
+$$
+
+**Theorem 116.1 (One fixed collective POVM on all nine original sectors).** In this exact experiment there is a single real binary collective POVM $\mathsf E=(\mathsf E_0,\mathsf E_1)$ on the supplied edges, independent of the unknown frame and of the priors, whose conditional errors obey
+
+$$
+ \sup_{\text{all null frames}}R_0(\mathsf E)<4.043\cdot10^{-8},\qquad
+ \sup_{\text{all alternative frames}}R_1(\mathsf E)<3.622\cdot10^{-8}.
+ \tag{116.3}
+$$
+
+Both null orientations and all physical parity coherences are included. With both Haar priors its equal-prior Bayes error is $<5.003\cdot10^{-11}<2000p$. No efficient implementation is asserted.
+
+*Proof.* Write $a_{\delta,\sigma,z,k}$ for the Fourier coefficients of the FULL columns (116.1), which need not be finite Fourier polynomials. At cutoffs $n_0=50,n_1=90$, define the positive Fourier substates $Q_\delta=\sum_{z,\sigma,|k|\le n_\delta}w_{\delta,\sigma}|a_{\delta,\sigma,z,k}\rangle\langle a_{\delta,\sigma,z,k}|$. Parseval gives $\rho_{\delta,H}=Q_\delta+\Delta_\delta$, $\Delta_\delta\succeq0$. These enlarged unpinched cutoffs are NOT Definition 94.1's original central covariance.
+
+For $Y_0=4/5,Y_1=2/5$, put $b_\delta=(1+\delta)/225$, $m_\delta(Y)=8/25-b_\delta(\cosh Y-1)>0$, and $L_\delta(Y)=1+3b_\delta^2\sinh^2Y/(4m_\delta(Y))$. On the strip, $\operatorname{Re}q\ge m_\delta$, its real column sums are one, and the three sine squares sum to $3/2$. The inequality $|x+iy|\le x+y^2/(2m)$ for $x\ge m>0$ gives $\sum_i|q_{ij}|\le L_\delta$. Principal square roots are holomorphic and periodic there. True path summation gives $\sum_z\|v_{\delta,\sigma,z}(\theta+iy)\|^2\le L_\delta^T$. Shifted Parseval and weighted Cauchy–Schwarz therefore give, respectively,
+
+$$
+ \operatorname{Tr}\Delta_\delta\le\tau_\delta:=2L_\delta^T e^{-2(n_\delta+1)Y_\delta},\qquad
+ \sup_\theta\sum_z\|v_{\delta,\sigma,z}-v_{\delta,\sigma,z,n}\|^2
+ \le\beta_\delta:=\frac{2\tau_\delta}{1-e^{-2Y_\delta}}.
+ \tag{116.4}
+$$
+
+The trace bound already sums all endpoints with their orientation weights; no extra factor nine is charged. The certificate proves $\tau_0<2.645\cdot10^{-26}$, $\tau_1<6.984\cdot10^{-24}$, $\beta_0<6.627\cdot10^{-26}$ and $\beta_1<2.537\cdot10^{-23}$.
+
+The exact endpoint kernel is $U_{ab,ij}(\theta,\phi)=(\sqrt{q_a(\theta)\circ q_b(\phi)}^{\,T})_{ij}/3$, with entrywise square root and direct matrix power. For $\pi(i)=\epsilon i+t$ modulo three, substitution in (116.1) gives $q_{\delta,\sigma,\pi(i)\pi(j)}(\theta)=q_{\delta,\sigma\epsilon,ij}(\epsilon\theta+4\pi\epsilon t/3)$. Hence there are three identical closed energies and six identical ORDERED open energies. With $H,B,C,F$ the $++$, $+-$, alternative and cross Fourier matrices, an open endpoint retains the full null Gram $\frac12\left(\begin{smallmatrix}H_{ij}&B_{ij}\\B_{ij}^*&H_{ji}\end{smallmatrix}\right)$ and source $2^{-1/2}\binom{F_{ij}}{F_{ji}}$. No cross-orientation interaction is discarded. Closed-endpoint reversal gives the exact source-bearing Gram $(H+B)/2$ and source $F$, with exactly source-free odd block as in (111.1).
+
+For each retained actual Gram pair $A,C$ and its complete signed source $D$, use the TRUE eigenbases to define
+
+$$
+ \Phi_z(t)=t\operatorname{Tr}[(A+tI)^{-1}D(C+tI)^{-1}D^*],\qquad
+ K_z=\sum_{a,b}\frac{|d_{ab}|^2}{\lambda_a+\mu_b}.
+ \tag{116.5}
+$$
+
+Actual syntheses give $d_{ab}=\sqrt{\lambda_a\mu_b}\langle u_a,v_b\rangle$; zero modes have zero source. Positive contractions imply $\lambda+\mu\le2$, whence $\int_0^1dt/((\lambda+t)(\mu+t))\ge1/(\lambda+\mu)$ and $K_z\le\int_0^1\Phi_z(t)dt/t$. Bessel's inequality gives $\Phi_z(t)\le181t$. Each positive spectral term has logarithmic derivative in $[-1,1]$. On a scale interval of ratio $r$, endpoint upper bounds $U,V$ therefore bound its integral by $\min\{(r-1)U,(r-1)V,2\sqrt{rUV}\}$ and its maximum by $\sqrt{rUV}$.
+
+The author checker encloses every Gram entry using direct $3\times3$ powers on a $384\times384$ grid at 256-bit Arb precision. The strip kernel majorant is $(L_\delta L_{\delta'})^{T/2}/3$. Summing every nonzero alias in each coordinate gives entry errors $<4.377\cdot10^{-107}$ for $H,B$, $<1.628\cdot10^{-43}$ for $C$ and $<4.080\cdot10^{-43}$ for $F$, below the added real and imaginary entry radii $10^{-39}$. Full ball inverses at $t=2^{-m}$, $m=0,4,\ldots,48$, and the preceding continuous interpolation give
+
+$$
+ \int_{2^{-48}}^1\Phi_{\rm closed}(t)\frac{dt}t<7.465812\cdot10^{-13},\quad
+ \int_{2^{-48}}^1\Phi_{\rm open}(t)\frac{dt}t<7.465812\cdot10^{-13},\qquad
+ K:=\sum_zK_z<1.250661\cdot10^{-11}.
+ \tag{116.6}
+$$
+
+The last bound uses the UNROUNDED interval endpoints, multiplicities three and six, and the entire omitted interval bounded by $9\cdot181\cdot2^{-48}<5.787371\cdot10^{-12}$. It is an actual inverse-weighted energy bound, with all intervening and smaller scales covered, not a sampled-scale inference or a solve-remainder bound.
+
+On the supported range take $\mathsf E_0=(Q_0+Q_1)^{-1/2}Q_0(Q_0+Q_1)^{-1/2}$, completed as a real positive contraction on the complement, and $\mathsf E_1=I-\mathsf E_0$. Conjugate Fourier labels occur together, so this POVM can be real. The homogeneous square-root inequality of §§14,20 bounds the sum error on the substates by $8K$; adding positive tails bounds Haar Bayes error by $4K+(\tau_0+\tau_1)/2<5.003\cdot10^{-11}$. A vector Fourier polynomial of degree $n$ has pointwise squared norm at most $(2n+1)$ times its Haar mean squared norm. The individual null mass $1/2$ costs a factor two. Applying an effect square root and $\|x+y\|^2\le2\|x\|^2+2\|y\|^2$ gives the pointwise bounds $32\cdot101K+2\beta_0<4.043\cdot10^{-8}$ and $16\cdot181K+2\beta_1<3.622\cdot10^{-8}$. The exact unrounded certificate proves both strict comparisons. $\square$
+
+**Corollary 116.2 (The same-source floor for every independent original prior pair).** At this same $T$ and supply, for EVERY independent pair $\pi_0,\pi_1$ of Borel probability priors on the original full frame classes, including atomic, singular and supply-dependent priors, the SAME POVM has equal-prior error $<4.1\cdot10^{-8}$. With the actual unnormalized endpoint eigenpairs of those physical mixtures, the original common floor (13.1) satisfies
+
+$$
+ F_\pi(q)=\sum_{z,a,b}\frac{q^2\lambda_a\mu_b|\langle u_a,v_b\rangle|^2}{(\lambda_a+\mu_b+q)^2}
+ <2.05\cdot10^{-8}q\quad(\text{EVERY }q>0),\qquad
+ F_\pi(e^{-sT})<400000e^{-(E+s)T}\quad(\text{EVERY }s\ge0).
+ \tag{116.7}
+$$
+
+*Proof.* Integrate (116.3) against each prior; no Haar density or domination assumption is needed. The general physical inequality $K_\pi/2\le R_\pi(\mathsf E)$ gives $K_\pi<8.2\cdot10^{-8}$ for $K_\pi=\sum_{z,a,b}\lambda_a\mu_b|\langle u_a,v_b\rangle|^2/(\lambda_a+\mu_b)$. For $x,q>0$, $q^2/(x+q)^2\le q/(4x)$ since $(x-q)^2\ge0$. Apply this to the SAME source weights to obtain $F_\pi(q)\le qK_\pi/4$. The certified scalar comparison $2.05\cdot10^{-8}<400000p_{\rm lo}\le400000p$ proves the second bound. $\square$
+
+### 116.2. The actual original even/closed source and both ridge projections
+
+**Proposition 116.3 (Continuous finite comparison for §115's original source).** At the same true supply $(600000)$, for EACH closed endpoint $(v,v)$ retain ONE GLOBAL even directed-count mask, its original feature $3^{-1/2}\sqrt{N_z(n)}\prod_eq_e^{n_e/2}$ for $n\equiv0\pmod2$, and Definition 94.1's four-extreme deletion and ORIGINAL central labels $|k|\le34$, $|l|\le67$. Use the source-bearing $A=(H+B)/2$, $C$, $D=F$ with the original complex coefficient convention (negative first Fourier index, positive second), and the ORIGINAL projections $P_0=\mathbf1_{(p,1]}(A)$, $P_1=\mathbf1_{(p,1]}(C)$, $D_p=P_0DP_1$ at $p=e^{-ET}$. Then
+
+$$
+ \Phi_{\rm projected}(t)\le\Phi_{\rm unprojected}(t)
+ <3.543\cdot10^{-15}<p/5\quad(\text{EVERY }p\le t\le1),\qquad
+ \|D_p\|_F^2>1.44099\cdot10^{-21}.
+ \tag{116.8}
+$$
+
+The positive low/low subsum with $p<\lambda,\mu<T^{-3/2}$ is bounded by the same upper bound throughout this range. Its nonzeroness is not asserted. For ANY actual projected trial $X$, including §115's rational trial, its variational term $t[2\operatorname{Re}\langle D_p,X\rangle-\langle X,(A+tI)X(C+tI)\rangle]$ is at most $\Phi_{\rm projected}(t)$.
+
+*Proof.* At $d=T/2=300000$, the four deleted extremes are outside these central intervals; the even-mask stripped factor in Definition 94.1 is exactly one. The eight gauge terms of the SINGLE 512-character filter have positive signs at even $T$ and closed endpoints. Proposition 90.2 bounds the actual even kernel minus $U/64$ by $e_{\rm par}=(79/216)(125/128)^{(T-3)/4}<3.780\cdot10^{-1546}$. Real-torus integration gives the SAME Fourier-coefficient error. Restrict the enclosed full matrices, divide by 64 and add this radius to enclose the original even matrices; no complex parity continuation is assumed. Reversal still preserves this global mask and keeps the odd block source-free.
+
+Full ball inverses at $m=0,4,\ldots,44$ and the continuous maximum bound above give an unrounded upper $3.5428370914232448709\ldots\cdot10^{-15}$ on $[2^{-44},1]$, covering $[p,1]$ by (116.2), and smaller than $p_{\rm lo}/5$. In the TRUE class eigenbases, the projected energy and low/low energy are positive subsum restrictions of the unprojected energy. This proves the comparison without substituting a bracket endpoint for the actual ridge or assuming arbitrary compression commutes with inversion. Completion of the square gives the variational comparison.
+
+For $t_{ij}=\operatorname{Tr}(D^*A^iDC^j)$, $i,j\in\{0,1\}$, the moment certificate gives $t_{11}-p_{\rm hi}(t_{10}+t_{01})>2.17163485262027\cdot10^{-27}$. Rows with $\lambda\le p$ and columns with $\mu\le p$ contribute at most $p_{\rm hi}(t_{10}+t_{01})$ to $t_{11}$. On the retained rectangle $\lambda\mu\le\operatorname{Tr}(A)\operatorname{Tr}(C)$. Dividing the positive margin by these traces proves the squared-source lower bound. The exact permutation identity transfers it to all three closed endpoints. $\square$
+
+### 116.3. Exact remaining quantifiers, attribution and portable evidence
+
+The UNRESOLVED original criterion remains (111.23): on EACH specified legal supply sequence with $B=o(T)$, one needs $\max_{\nu,\,0\le m\le\lfloor ET/\log2\rfloor}\Phi_\nu(2^{-m})\le e^{-ET+o(T)}$ with ONE remainder uniform over ALL original sectors and Wiener scales on that sequence. In §115's closed/even localization, the actual energy with $p<\lambda,\mu<T^{-3/2}$, including intermediate scales, still lacks this asymptotic control. The finite prefactor 400000 at ONE clock supplies no $T$-uniform prefactor, $o(T)$ remainder, growing-degree bound, variable-$B$ theorem or other-contrast theorem. It determines no unrestricted minimax exponent, new asymptotic full-floor interval or physical failure of (61.5). The original broader problem retains every fixed contrast and legal sparse supply quantifier. The Gaussian local limit and §115's small weighted remainder are not used as a deep-band source-energy bound; §§112–113 concern a different experiment.
+
+The physical model, original projections, orientation masses, pair brackets, parity gap, square-root measurement inequality and Wiener formulation are credited inputs from base §§1,14,20,55,61, Continuation I §§89–94 and Continuation II §§106–115. The author contributes the finite ALL-ENDPOINT unpinched inverse-energy/POVM certificate, the original even/closed comparisons, and the pointwise all-prior consequence. The standard strip/Parseval mechanism is specialized with the displayed constants. The independent Codex scientific audit approves precisely this finite scope. No Pro review, worldwide priority search, Lean/kernel verification, frozen coverage or official mathematical acceptance is claimed.
+
+The byte-preserved [author proof](../../../replay/mps-finite-original-116/author/proof.txt), [full checker](../../../replay/mps-finite-original-116/author/check.py), [symmetry/floor derivation](../../../replay/mps-finite-original-116/author/derive_bounds.py), exact interval outputs and source-status reads are published with the independent [audit](../../../replay/mps-finite-original-116/independent/audit.txt), [checker](../../../replay/mps-finite-original-116/independent/independent_recheck.py), results and full native replay evidence. Their complete byte hashes, lengths and research pin are in [manifest.json](../../../replay/mps-finite-original-116/manifest.json). In particular the original proof hash is `c52d46f81ffce9547c224eb6bcc0cb6e905084b04349ef8ad96e1f721b5d10ba`; the independent audit hash is `6a61f09c21ae75a4231b28a4db65a4430d9dccd2786fa2ee5066a5bf45d354c5`. The three pinned source hashes are base `b12ee8e95bb276fce600b453f83b969bd26cba49f227ff32440dc4d0eaea67d9`, Continuation I `76e3a6dbb3b46133c8eb25fc9a849a78c541cbe96c16915f0e7fb0af0602fd5d`, and Continuation II `1d680f7572b169167c38d9c32701ab94a3c23c252d3491d0f561bd2358f666f1`.
+
+The independent audit reran both EXACT author scripts in full, reproducing every mathematical field (elapsed time and the resulting input-file hash are distinguished). Its own implementation imports NO author verification code: it rebuilds the original real frames, uses all points of a DIFFERENT $400\times400$ grid with distinct left/right origins, reverses transform order, performs shifted solves, and independently checks nine selected matrix scores plus all four source moments. Every compared interval overlaps. Its scalar reconstruction uses EVERY author scale enclosure. Selected independent matrix scales and a complete author replay are distinct evidence, not two independent full-scale computations.
+
+For an offline portable replay, install `python-flint==0.6.0` and `sympy==1.14.0`, then run `python3 -B replay/mps-finite-original-116/run.py --output /new/output-directory` from a checkout containing this append. The adapter verifies all snapshot hashes and the exact pinned byte prefixes of the three source volumes, rebinds only output/input path globals and the source-hash callback in memory, and actually runs the unchanged numerical routines at 256 bits and one thread. It writes outside the snapshots and checks equality of mathematical result fields. Existing source-status reads identify [#1241](https://github.com/the-omega-institute/trureturing-requests/issues/1241), whose prior §115 follow-up links [#1856](https://github.com/the-omega-institute/trureturing-requests/issues/1856). These threads receive bounded formalization follow-ups for (116.3), (116.7) and (116.8); the all-sector asymptotic request stays open.
+
+## 追加锚（本行以下为增补区）
