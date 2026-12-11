@@ -1,0 +1,4 @@
+## 496. Two quantitative all-frame cubic boxes and instantaneous physical Rényi decay
+
+This append specializes and sharpens [Theorem 34.3, §34.4, (34.15)][wu496-base] at Theory `f7793740bb84fe42c7b0242c5f57b55d00445f38`. Jinsong Wu's original signed model, one-qubit theorem, coefficient and norm are those of [arXiv:2610.33686v1][wu496-wu]. Ordinary trace and natural logarithms are used throughout.
+

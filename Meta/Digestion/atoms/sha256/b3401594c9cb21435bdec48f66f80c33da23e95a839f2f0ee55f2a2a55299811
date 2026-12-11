@@ -1,0 +1,109 @@
+**Theorem 496.1 (two alternative boxes and their physical decay).** In occupation order $00,01,10,11$, with zero-based matrix units, put
+
+$$
+\begin{aligned}
+e&=|0\rangle\langle1|,\quad Z=\operatorname{diag}(1,-1),\quad J_1=Z\otimes e=E_{01}-E_{23},\quad J_2=e\otimes I=E_{02}+E_{13},\\
+d_t&=\operatorname{diag}(1,t^3)/(1+t^3),\quad D=d_r\otimes d_R,\quad G=D^{1/6},\quad (t_1,t_2)=(R,r),\\
+a_t&=(1+t^3)^{-1},\quad b_t=1-a_t,\quad K_J(X)=\tfrac12\{J^\ast J,X\}-J^\ast XJ,\quad L=\sum_{j=1}^2(2a_{t_j}K_{J_j}+2b_{t_j}K_{J_j^\ast}),\\
+\alpha(R)&=\frac{3(R^2-1)}{4(R^2+R+1)\log R}\ (R>1),\qquad \alpha(1)=\tfrac12.
+\end{aligned} \tag{496.1}
+$$
+
+For every nonzero complex Hermitian $X\succeq0$, set $M=GXG$, $T=\operatorname{Tr}M^3$ and
+
+$$
+H_D(M)=\operatorname{Tr}(M^3\log M^3)-T\log T-\operatorname{Tr}(M^3\log D),\quad
+\mathcal E(M)=\tfrac98\operatorname{Tr}(M^2GL(X)G),\quad \Delta(X)=\mathcal E(M)-\alpha(R)H_D(M).
+$$
+
+Use $0\log0=0$ and write the ordered spectrum of $M$ as $h(u,y,x,1)$, $h>0$. Suppose either
+
+$$
+\begin{array}{ll}
+\mathrm{(i)}&1\le r\le R\le21/5,\quad 0\le u\le1/2,\quad 997/1000\le y\le x\le1,\\
+\mathrm{(ii)}&1\le r\le R\le7/5,\quad 0\le u\le1/2,\quad 199/200\le y\le x\le1.
+\end{array} \tag{496.2}
+$$
+
+Then, in every complex eigenframe, including singular and repeated-root inputs,
+
+$$
+\Delta(X)>C_i h^3>h^3/80,\qquad \Delta(X)/T>1/250,\qquad
+C_{\mathrm i}=\frac{2933608841549827}{234650000000000000},\quad
+C_{\mathrm{ii}}=\frac{14170863553}{1040000000000}. \tag{496.3}
+$$
+
+The boxes are alternatives. No additional detuning or phase restriction is imposed. For the actual density $\sigma=D^{1/2}XD^{1/2}/\operatorname{Tr}(DX)$ and trace-dual Schrödinger flow $\sigma_\tau=e^{-\tau L_\ast}\sigma$, let
+
+$$
+F(\tau)=\widetilde D_3(\sigma_\tau\Vert D)
+=\tfrac12\log\operatorname{Tr}\big[(D^{-1/3}\sigma_\tau D^{-1/3})^3\big].
+$$
+
+Its right derivative satisfies $F'(0)<-(4\alpha(R)/3)F(0)-2/375$. With $s'=s/(s-1)$, $\beta=3\log R$ and the original Gibbs norm and clock
+
+$$
+N_s(X)=\|D^{1/(2s)}XD^{1/(2s)}\|_s,\quad
+B_s(\beta)=\frac{\sinh(\beta/(2s'))}{\sinh(\beta/(2s))},\quad B_s(0)=s-1,\quad
+t(\eta)=\tfrac12\log\frac{B_{3+\eta}(\beta)}{B_3(\beta)},
+$$
+
+one also has
+
+$$
+\left.\frac{d}{d\eta}\log N_{3+\eta}(e^{-t(\eta)L}X)\right|_{0+}
+<-\frac1{2250\alpha(R)}\le-\frac1{1125}. \tag{496.4}
+$$
+
+Proof. Scale to $h=1$ and put $p=u^3$, $d=2-y^3-x^3$ and $I(p)=p\log p+(3+p)\log(3+p)-2(1+p)\log(1+p)-4\log2$. The inherited mass-table anchor in Theorem 34.3 gives $\Delta(M_0)\ge\alpha(R)I(p)$ for $M_0=I+(u-1)vv^\ast$ in the original frame, where $v$ is its smallest-root eigenvector. Here and below $\Delta(M)$ denotes $\Delta(G^{-1}MG^{-1})$. That anchor uses Wu's one-qubit inequality on each mode separately, with the physical Gibbs field and controlled parity conjugation; the two auxiliary mode frames need not coincide.
+
+For $w^{(j)}_{ik}=|\langle v_i,J_jv_k\rangle|^2$, target first, the physical directed energy is $\mathcal E_j=\gamma_t\sum_{ik}(t x_i-x_k)^2(t x_i+x_k)w^{(j)}_{ik}$, $\gamma_t=9/[4(1+t^3)]$. The column sums are $n_i=\langle v_i,J_j^\ast J_jv_i\rangle$ and the row sums are $1-n_i$. Thus the pure coefficient of each decreased cubed root is
+
+$$
+\gamma_t[t^3(1-n_i)+n_i]\le\tfrac94 b_t\le\tfrac94 b_R.
+$$
+
+The mixed monomials decrease when roots decrease, so their negative contributions improve. Lowering two unit roots of $M_0$ to $y,x$ therefore loses at most $(9/2)b_Rd$ in energy. Along that fixed-frame path, $\partial H_D/\partial(x_i^3)=\log(x_i^3/T)-\langle v_i,\log D\,v_i\rangle\ge-\log((3+p)/y^3)$, so the entropy increases by at most $d\log((3+p)/y^3)$. The fixed zero root, when present, is never differentiated. This sharpens (34.15) to
+
+$$
+\Delta(M)\ge\alpha(R)\left[I(p)-d\log\frac{3+p}{y^3}\right]-\tfrac92 b_Rd. \tag{496.5}
+$$
+
+Here $I'(p)=\log[p(3+p)/(1+p)^2]<0$ for $0<p<1$. Also $\alpha$ decreases from $1/2$: its reciprocal is $(2\beta/9)[\coth(\beta/6)+\coth(\beta/3)]$, and $z\coth z$ increases because $\sinh(2z)>2z$. Exact rational logarithm enclosures give
+
+$$
+\begin{gathered}
+I(1/8)>329/1250,\quad \log[(25/8)/(997/1000)^3]<2297/2000,\quad
+\log[(25/8)/(199/200)^3]<231/200,\\
+\log(21/5)<1437/1000,\quad \alpha(21/5)>19/50,\qquad
+\log(7/5)<337/1000,\quad \alpha(7/5)>49/100.
+\end{gathered}
+$$
+
+These are reproduced by the [bounded rational replay][wu496-replay]: for $q\ge1$, put $z=(q-1)/(q+1)$ and $S_N=2\sum_{k=0}^{N-1}z^{2k+1}/(2k+1)$. Then $S_N\le\log q\le S_N+2z^{2N+1}/[(2N+1)(1-z^2)]$. Use $N=96$ and reverse endpoints under $\log q=-\log(1/q)$ or negative coefficients. For (i), use $d\le8973027/500000000$, $b_R\le9261/9386$ and $\alpha>19/50$ in (496.5). For (ii), use $d\le119401/4000000$, $(9/2)b_R\le343/104$ and $\alpha>49/100$. In each case the bracket after substitution is positive; exact substitution yields the stated $C_i$, with excesses over $1/80$ respectively $483841549827/234650000000000000$ and $1170863553/1040000000000$. Homogeneity restores $h^3$, and $T/h^3\le3+u^3\le25/8$ proves (496.3).
+
+For the physical transfer, the literal trace dual is
+
+$$
+L_\ast(S)=\sum_j\big[a_{t_j}\{J_j^\ast J_j,S\}+b_{t_j}\{J_jJ_j^\ast,S\}-2a_{t_j}J_jSJ_j^\ast-2b_{t_j}J_j^\ast SJ_j\big].
+$$
+
+The relations $DJ_jD^{-1}=t_j^{-3}J_j$ and $b_t=t^3a_t$ give $L_\ast C_D=C_DL$, $C_D(X)=D^{1/2}XD^{1/2}$. The dual flow is CPTP and fixes $D$. Normalize $\operatorname{Tr}(DX)=1$, preserving all spectral ratios and $\Delta/T$. For $X_\tau=e^{-\tau L}X$, $M_\tau=GX_\tau G$ and $T_\tau=\operatorname{Tr}M_\tau^3$, one has $F=\tfrac12\log T_\tau$ and polynomial differentiation gives $F'=-(4/3)\mathcal E(M_\tau)/T_\tau$, also at singular inputs.
+
+To compare entropy with the actual divergence, set $\rho=M_\tau^3/T_\tau$. Diagonalize $\rho,D$ with eigenvalues $p_i,d_k$ and squared overlaps $w_{ik}$. Jensen with probability weights $p_iw_{ik}$ on $p_i>0$ gives $\log\operatorname{Tr}(\rho^{1/3}D^{2/3})\ge-(2/3)D_{\rm rel}(\rho\Vert D)$. Since $\operatorname{Tr}(D^{2/3}M_\tau)=1$, the left side equals $-(1/3)\log T_\tau$. Hence $H_D(M_\tau)/T_\tau\ge F(\tau)$, and (496.3) proves the strict derivative bound at zero. The auxiliary $\rho$ is used only for this comparison; the evolving physical state remains $\sigma_\tau$.
+
+Finally direct norm differentiation gives $\partial_s\log N_s(X)|_3=H_D(M)/(9T)$ and $\partial_\tau\log N_3(e^{-\tau L}X)|_0=-8\mathcal E(M)/(9T)$. The original clock satisfies $t'(0)=1/(8\alpha(R))$, including $\beta=0$ by continuity. Their sum is $-\Delta/(9\alpha(R)T)$, proving (496.4). $\square$
+
+The December 11 original author (`wu/proof.txt`) supplies the quantitative specialization and physical transfer; the independent auditor (`wu-audit/theorem.txt`, `audit.txt`) supplies the sharper pure-energy estimate and the two widened boxes. Their exact SHA-256 versions are retained in the [replay result][wu496-result]. The mass-table mechanism is inherited from Theorem 34.3; this is a `repo-derived` quantitative specialization, without an external-priority claim. The replay checks rational constants, not a sampled replacement for the continuum proof.
+
+Provenance of the inherited equal-odds result: [Theorem 33.1 at the same pin][wu496-equal] already covers every finite equal attained cap, every complex PSD input and exponent three. Its source programs and approvals are present in the durable research archive (SHA-256 `eddadf47e7a6e377c48b71f76c55c3947b00706615a970e0d8197f34aef5a960`). The moderator's [repinned four-slab receipt][wu496-receipt], preserved byte for byte from `wu/full-replay-receipt.json`, records 72,016 certified and 470 disjoint leaves, maximum depth 19, matching §33.2.2. These are the four matched upper-cone replays; the other sectors retain their separately reviewed inherited premises. This append does not claim a new equal-odds proof or a new all-sector rerun.
+
+Neither box is asserted invariant under the flow. The decay improvement is instantaneous, and the norm conclusion is first order at exponent three. Unrestricted unequal-field cubic inputs and the remaining quantifiers over mode counts, signs, exponents and the exact-time equivalence in Wu's Conjecture 3.14 are not settled by this append. This is an ordinary mathematical proof; no Lean or frozen acceptance is claimed.
+
+[wu496-base]: https://github.com/the-omega-institute/trureturing-source-theories/blob/f7793740bb84fe42c7b0242c5f57b55d00445f38/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md#344-a-uniform-bound-on-an-independently-varying-spectral-box
+[wu496-equal]: https://github.com/the-omega-institute/trureturing-source-theories/blob/f7793740bb84fe42c7b0242c5f57b55d00445f38/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md#33-wus-equal-odds-cubic-inequality-for-two-car-modes-at-all-temperatures
+[wu496-wu]: https://arxiv.org/html/2610.33686v1#S3.E54
+[wu496-replay]: ../../../../replay/wu-quantitative-boxes-496/replay.py
+[wu496-result]: ../../../../replay/wu-quantitative-boxes-496/replay-result.json
+[wu496-receipt]: ../../../../replay/wu-quantitative-boxes-496/full-replay-receipt.json
+

@@ -1,0 +1,48 @@
+{
+  "theory_pin": "f7793740bb84fe42c7b0242c5f57b55d00445f38",
+  "append_anchor": "## 追加锚（本行以下为增补区）",
+  "target": {
+    "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md",
+    "sha256": "297da962974fafeb6a309a39a3f8f8e0509cee1b3876b317e6c50ffee6629a61",
+    "lines": 2801,
+    "last_section": 495,
+    "terminal_anchor_verified": true
+  },
+  "original_volume": {
+    "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md",
+    "sha256": "d2047bbd334c0595677f9f6f2077ecd32a7d8542b64fe18eb852a3dcb6a92511",
+    "lines": 4970,
+    "remaining_lines": 30,
+    "reason_not_appended": "Only 30 lines remain; use the existing continuation X after section 495."
+  },
+  "source_sha256": {
+    "wu/proof.txt": "849e738c2a1d324497863a52a8875075200d83296011a2192e1f8c3b0879a442",
+    "wu/replay.py": "3a0b9ee182e1bbf1185b65a16698f00898d6b3fe77fe83291a90cc9fdaaf4c6f",
+    "wu-audit/theorem.txt": "66c3b8a881bab75fcd600efc9386f5c3d21ab6b60780ce5a29a5f278d0f17d4b",
+    "wu-audit/audit.txt": "8ec32a64ac84974ff3d08030d4ab5a114644b8809b4dcd24a67900f5125f8559",
+    "wu-audit/audit-check.py": "17901320baf02e33243d9d221fc69a57c10b7cf74921b8f23c21efa1717a5e1f",
+    "wu-audit/audit-check.json": "db3c192c6cbc47aa29ebb4eb4f23c4e0191585682440c7cc491b1bad22327af3"
+  },
+  "source_base": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers",
+  "preserved_replay_sha256": {
+    "full-replay-receipt.json": "749c8fbd9ea668117cf325e44aa03120407bed49e825bb60a0b56b08ef782746",
+    "full-upper.log": "e5e4f1fea3ddc0e791a6f1945b485f5d8412846d907e0e9fd706a0f452d3f307"
+  },
+  "durable_archive": {
+    "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-cubic-join-cold-band/replay-materials.zip",
+    "sha256": "eddadf47e7a6e377c48b71f76c55c3947b00706615a970e0d8197f34aef5a960",
+    "digest_verified": true,
+    "copied_or_extracted": false
+  },
+  "inherited_independent_audit": {
+    "check_count": 155,
+    "energy_fixtures": 24,
+    "matrix_unit_intertwining_tests": 64,
+    "reexecuted_in_preparation": false
+  },
+  "publication_mapping": {
+    "manuscript": "Append append.txt bytes after the pinned target terminal anchor; preserve its entire prefix.",
+    "artifacts": "Copy append.txt as the source snapshot, replay.py, replay-inputs.json, replay-result.json, replay.log, full-replay-receipt.json and full-upper.log to replay/wu-quantitative-boxes-496/; retain all relative filenames.",
+    "status": "Prepared only; not published or ingested."
+  }
+}

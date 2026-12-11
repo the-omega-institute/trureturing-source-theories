@@ -1,0 +1,145 @@
+{
+  "status": "PASS",
+  "check_count": 34,
+  "checks": [
+    "unchanged preserved bytes: full-replay-receipt.json",
+    "unchanged preserved bytes: full-upper.log",
+    "heading is first block",
+    "exact terminal append anchor",
+    "only new section and terminal anchor",
+    "pinned target plus payload within 5000 lines",
+    "next section after pinned 495",
+    "positive pinned target anchor boundary",
+    "I(1/8)>329/1250",
+    "i: log endpoint enclosure",
+    "i: strict lower alpha",
+    "i: strict upper entropy cost",
+    "i: positive bracket",
+    "i: exact rational C",
+    "i: exact excess",
+    "i: absolute margin",
+    "i: normalized margin",
+    "ii: log endpoint enclosure",
+    "ii: strict lower alpha",
+    "ii: strict upper entropy cost",
+    "ii: positive bracket",
+    "ii: exact rational C",
+    "ii: exact excess",
+    "ii: absolute margin",
+    "ii: normalized margin",
+    "normalized margin from h^3/80",
+    "instantaneous additive decay",
+    "sharp clock slope at alpha=1/2",
+    "preserved moderator receipt PASS",
+    "preserved log matches receipt",
+    "four matched upper slabs",
+    "certified leaves",
+    "disjoint leaves",
+    "maximum depth"
+  ],
+  "replay_script_sha256": "dd1a7253f09fbdc90a36450b2ba2eacff9473bd35ffb5aa2b230cbabc64618c3",
+  "manuscript_sha256": "b6ba327e80903765441600572f8885746d156ad99e394b4a0a3e000022c9aa47",
+  "manuscript_lines": 115,
+  "projected_target_lines": 2916,
+  "I_interval": [
+    "32900173723377/125000000000000",
+    "263201389787017/1000000000000000"
+  ],
+  "boxes": [
+    {
+      "box": "i",
+      "R_max": "21/5",
+      "y_min": "997/1000",
+      "d_max": "8973027/500000000",
+      "alpha_lower": "19/50",
+      "loss_coefficient": "83349/18772",
+      "entropy_cost_upper": "2297/2000",
+      "C": "2933608841549827/234650000000000000",
+      "excess": "483841549827/234650000000000000",
+      "log_R_interval": [
+        "717542262644661/500000000000000",
+        "1435084525289323/1000000000000000"
+      ],
+      "alpha_R_interval": [
+        "380750957679901/1000000000000000",
+        "190375478839951/500000000000000"
+      ],
+      "entropy_cost_interval": [
+        "57422390512463/50000000000000",
+        "1148447810249261/1000000000000000"
+      ]
+    },
+    {
+      "box": "ii",
+      "R_max": "7/5",
+      "y_min": "199/200",
+      "d_max": "119401/4000000",
+      "alpha_lower": "49/100",
+      "loss_coefficient": "343/104",
+      "entropy_cost_upper": "231/200",
+      "C": "14170863553/1040000000000",
+      "excess": "1170863553/1040000000000",
+      "log_R_interval": [
+        "84118059155303/250000000000000",
+        "336472236621213/1000000000000000"
+      ],
+      "alpha_R_interval": [
+        "49079120564947/100000000000000",
+        "490791205649471/1000000000000000"
+      ],
+      "entropy_cost_interval": [
+        "1154471908658997/1000000000000000",
+        "577235954329499/500000000000000"
+      ]
+    }
+  ],
+  "provenance": {
+    "theory_pin": "f7793740bb84fe42c7b0242c5f57b55d00445f38",
+    "append_anchor": "## 追加锚（本行以下为增补区）",
+    "target": {
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md",
+      "sha256": "297da962974fafeb6a309a39a3f8f8e0509cee1b3876b317e6c50ffee6629a61",
+      "lines": 2801,
+      "last_section": 495,
+      "terminal_anchor_verified": true
+    },
+    "original_volume": {
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md",
+      "sha256": "d2047bbd334c0595677f9f6f2077ecd32a7d8542b64fe18eb852a3dcb6a92511",
+      "lines": 4970,
+      "remaining_lines": 30,
+      "reason_not_appended": "Only 30 lines remain; use the existing continuation X after section 495."
+    },
+    "source_sha256": {
+      "wu/proof.txt": "849e738c2a1d324497863a52a8875075200d83296011a2192e1f8c3b0879a442",
+      "wu/replay.py": "3a0b9ee182e1bbf1185b65a16698f00898d6b3fe77fe83291a90cc9fdaaf4c6f",
+      "wu-audit/theorem.txt": "66c3b8a881bab75fcd600efc9386f5c3d21ab6b60780ce5a29a5f278d0f17d4b",
+      "wu-audit/audit.txt": "8ec32a64ac84974ff3d08030d4ab5a114644b8809b4dcd24a67900f5125f8559",
+      "wu-audit/audit-check.py": "17901320baf02e33243d9d221fc69a57c10b7cf74921b8f23c21efa1717a5e1f",
+      "wu-audit/audit-check.json": "db3c192c6cbc47aa29ebb4eb4f23c4e0191585682440c7cc491b1bad22327af3"
+    },
+    "source_base": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers",
+    "preserved_replay_sha256": {
+      "full-replay-receipt.json": "749c8fbd9ea668117cf325e44aa03120407bed49e825bb60a0b56b08ef782746",
+      "full-upper.log": "e5e4f1fea3ddc0e791a6f1945b485f5d8412846d907e0e9fd706a0f452d3f307"
+    },
+    "durable_archive": {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-cubic-join-cold-band/replay-materials.zip",
+      "sha256": "eddadf47e7a6e377c48b71f76c55c3947b00706615a970e0d8197f34aef5a960",
+      "digest_verified": true,
+      "copied_or_extracted": false
+    },
+    "inherited_independent_audit": {
+      "check_count": 155,
+      "energy_fixtures": 24,
+      "matrix_unit_intertwining_tests": 64,
+      "reexecuted_in_preparation": false
+    },
+    "publication_mapping": {
+      "manuscript": "Append append.txt bytes after the pinned target terminal anchor; preserve its entire prefix.",
+      "artifacts": "Copy append.txt as the source snapshot, replay.py, replay-inputs.json, replay-result.json, replay.log, full-replay-receipt.json and full-upper.log to replay/wu-quantitative-boxes-496/; retain all relative filenames.",
+      "status": "Prepared only; not published or ingested."
+    }
+  },
+  "execution_scope": "Exact rational constants and append/package checks only; moderator slab replay is attributed reused evidence; no slabs rerun. Continuum and physical identities are proved in append.txt, not by sampling."
+}

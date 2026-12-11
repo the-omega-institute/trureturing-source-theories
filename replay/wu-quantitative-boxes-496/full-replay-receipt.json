@@ -1,0 +1,43 @@
+{
+  "scope": "Wu Theorem 33.1, four upper-cone middle-band slabs only",
+  "status": "PASS",
+  "archive": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-cubic-join-cold-band/replay-materials.zip",
+  "archive_sha256": "eddadf47e7a6e377c48b71f76c55c3947b00706615a970e0d8197f34aef5a960",
+  "log_sha256": "e5e4f1fea3ddc0e791a6f1945b485f5d8412846d907e0e9fd706a0f452d3f307",
+  "boxes": [
+    [
+      "23/20",
+      "6/5",
+      "1/128",
+      2330,
+      26,
+      13
+    ],
+    [
+      "11/10",
+      "23/20",
+      "1/128",
+      4720,
+      66,
+      16
+    ],
+    [
+      "53/50",
+      "11/10",
+      "1/128",
+      27218,
+      200,
+      19
+    ],
+    [
+      "1049/1000",
+      "53/50",
+      "1/128",
+      37748,
+      178,
+      18
+    ]
+  ],
+  "certified": 72016,
+  "disjoint": 470
+}
