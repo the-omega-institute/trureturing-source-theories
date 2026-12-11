@@ -1,0 +1,32 @@
+{
+  "audit_source_pin": "334b046c5e1e16858903e8624921d4f1c949d094",
+  "section": 1151,
+  "classification": "repo-derived; no external priority claim",
+  "author": "Root research author supplied proof.txt; preserved byte for byte.",
+  "publisher": "Independent Codex publication auditor; source audit, overlap correction, exact replay and native ingestion.",
+  "oracle_role": "Reduction only; not a distinct-pole proof. Weight-dropped line unused.",
+  "command": "python3 -B exact_replay.py",
+  "assertions_required": true,
+  "sympy": "1.14.0",
+  "novelty": "Direct arbitrary-compression spectral-profile application and uniform-in-x optimality; older identity, count theorem, two-node coefficient and spectral function credited in native source.",
+  "prior_source_sha256": {
+    "ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md": "c599c938c463e9391be6d1b1eb5f83b9c62fe9089bc0ee9f44d62f1150af311b",
+    "ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_V.md": "03a191f9a8420c80f75ee6f9b89c41348f65b8a2d529c2445fcb567b03c8fa47",
+    "ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIII.md": "282890b934416962353142f9b9f95d6c84ca991f23bbcf394e1fed21c6c8ed1d",
+    "ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIV.md": "57e5c52134fd6a06cdc516d47977809543c88dc041272279bcd727e97d5620e8",
+    "ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XV.md": "988c3d27c107ea0466574d1522db44c959d41181dcd943babcc6bf2e2bf89dee",
+    "ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XVII.md": "bc46d2e4542b4312872bfe0f1ef95344396b41bef2cf65b0acae3ed9ee57c89f",
+    "ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XXI.md": "dcb7be2be49625970396b677a76aca598c0dd5db1c96e696dc6ccbb0a97e1f47",
+    "ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XXII.md": "cfad5ccb5b546f4f3f2f97c7637a1d02bba9b5bc5180b7d476fad99aefd463eb"
+  },
+  "artifacts": {
+    "proof.txt": "9e735c7375e161aeaf852e8ab921ebf3330af6bed668de14dc480d6a3cd1b019",
+    "oracle-answer.txt": "1198092fb8382e38703fa063838a016202242d7d2992fb6f38d9bdfc01bc7cca",
+    "oracle-receipt.json": "8d6a6815bd55fbe2a408c4146331ae714024444db8a428ad9405ddbe5687503e",
+    "exact_replay.py": "8d0b4f5cef33ed7a20b57919d4d3de2bda193e866e3e3c68df1d12b9e0427f34",
+    "exact-output.json": "30c41cecbb22548164a21f5c74373dfe9008a126960b0fe17da7ce16410022e5",
+    "audit.txt": "169f53470cb47d15d9c1650fd4732a41f80c6f1767788b9964461a2c36bb54c2"
+  },
+  "proof_scope": "Ordinary finite-dimensional mathematical proof, not Lean/kernel or frozen coverage. Physical trace sharpness and unrestricted correlated-source C(2)=6 unproved.",
+  "license": "Supplied original research contribution under the existing Theory repository license; no third-party text reproduced."
+}

@@ -1,0 +1,169 @@
+Finite ordinary Petz recovery for every product source and every reference
+
+Fix a finite retained Hilbert space R, environmental Hilbert space E,
+product source rho=p tensor tau, and arbitrary joint reference sigma.
+The channel is the actual partial trace over E. Write Q=Tr_E sigma,
+Delta=D(rho||sigma)-D(p||Q), and Y=R_sigma(p) for the ordinary Petz
+return. All trace norms are unhalved and all logarithms natural.
+If Q has r distinct positive eigenvalues on its support, then
+   ||rho-Y||_1^2 <= 4 r Delta.
+For a full-rank two-dimensional Q with eigenvalues q_1,q_2, define
+   k=sqrt(q_1 q_2) (log q_2-log q_1)/(q_2-q_1),
+with k=1 on the diagonal. The stronger estimates are
+   ||rho-Y||_1^2 <= 8 Delta/(1+k),
+   F(rho,Y) >= max(0,1-Delta/(1+k)).
+In particular the uniform factor eight holds even with spectrum
+collapse on either side. A factor six holds throughout the exact
+marginal window k>=1/3, for arbitrary p and arbitrary coherent sigma.
+Neither matching the environmental marginals nor any small relative
+perturbation is required, though both can be imposed. In dimensions
+one or two there is no extra dependence on the environment dimension
+or on a reference spectral floor.
+
+1. Compression of the actual partial trace experiment.
+
+First suppose sigma,tau faithful. Vectorize environmental matrices
+in E tensor a copy F of E. Define M=sigma tensor transpose(tau)^(-1)
+on R tensor E tensor F and the isometry V psi=psi tensor |sqrt(tau)>.
+Then V* M V=Q, because evaluation against the inverse ancillary tau
+gives the unweighted partial trace on E. In addition
+   V* log M V = Tr_E((I tensor tau) log sigma) - Tr(tau log tau) I.
+Thus Delta=Tr p K for K=log Q-V*log M V by the product log identity.
+
+Define W=sqrt(M) V Q^(-1/2), another isometry. In an eigenbasis for
+tau, sqrt(tau) on the ancillary copy is cancelled by its inverse,
+so W psi=(sqrt(sigma) tensor I_F)(Q^(-1/2)psi tensor |I_E>).
+This is exactly the Stinespring isometry of R_sigma, and tracing F
+from V p V* gives rho. Therefore unit purifications using a common
+purification of p have real overlap 1-(Tr p H)/2 for
+   H=(V-W)*(V-W).
+Fuchs–van de Graaf via this purification gives
+   F(rho,Y)>=max(0,1-Tr(p H)/2),
+   ||rho-Y||_1^2<=4 Tr(p H).
+This comparison keeps the true recovered state, trace, and marginals.
+
+2. Exact matrix-valued moment reduction.
+
+In a Q eigenbasis let A(dx)=V*1_M(dx)V. It is a positive matrix measure,
+with zeroth and first moments I and diag(q_i). The (i,j) kernel for H is
+   h_i(x) h_j(x),    h_i(x)=1-sqrt(x/q_i)
+using these exact moments. For K use the linear interpolant of log x
+at q_i,q_j (the tangent at a repeated value), minus log x. Integration
+against A_ij(dx) gives exactly K_ij, since offdiagonal moments vanish.
+Its divided difference, or the integrated resolvent formula, gives
+   K_ij = int A_ij(dx) (x-q_i)(x-q_j) B_x(q_i,q_j),
+   B_x(q,r)=int_0^infty ds/((x+s)(q+s)(r+s)).
+The sign follows by factorizing the resolvent interpolation remainder.
+Also h_i(x)=-(x-q_i) ell_i(x) with
+   ell_i(x)=1/(sqrt(q_i)(sqrt(x)+sqrt(q_i))).
+Consequently any pointwise Loewner inequality ell ell*<=c B_x yields
+H<=c K by congruence, the positive Schur product with A(dx), and
+summation over the positive spectrum of M. This includes x=q_i:
+no division by x-q_i occurs in the integrated proof.
+
+3. The exact square-root change of variables for the Gram kernel.
+
+Scale x to one and write a_i=sqrt(q_i/x). For any a,b>0 put
+   C(q,r)=int_0^infty ds/((q+s)(r+s)).
+The identity is
+  (1+a)(1+b) B_1(a^2,b^2) = C(a^2,b^2) + 2 B_1(a,b).
+For distinct a,b,1, subtract C on the left. The resulting
+integrand is (a+b+ab-s)/((1+s)(a^2+s)(b^2+s)). The partial fraction
+coefficients at poles -1,-a^2,-b^2 are respectively
+  1/((a-1)(b-1)),  1/((1-a)(b-a)),  1/((1-b)(a-b)).
+These are exactly the coefficients at -1,-a,-b in the rational
+integrand for B_1(a,b). They sum to zero. Integrating over the positive
+halfline gives minus each coefficient times the log of its pole
+magnitude. Squaring the pole magnitudes doubles these logs. Positive
+coincident arguments follow by continuity of the Gram integrals.
+The matrix with entries B_1(a_i,a_j) is positive, being a Gram matrix
+in L^2(ds/(1+s)). Therefore
+   D B_1(q_i/x,q_j/x) D >= C(q_i/x,q_j/x),   D_ii=1+a_i.
+The vector D ell in this x=1 normalization has entries 1/a_i.
+It remains to bound the normalized C matrix
+   G_ij=a_i a_j C(a_i^2,a_j^2)=t_ij/sinh t_ij,
+   t_ij=log(a_i/a_j),
+with continuous diagonal value 1.
+
+4. General retained rank and the sharp two-node kernel.
+
+G has a positive definite entrywise square root. Indeed Euler's
+product for sinh gives
+   (t/sinh t)^(1/2) = product_(n>=1)(1+t^2/(pi n)^2)^(-1/2).
+Each factor is positive definite, as the gamma integral averages
+Gaussian positive definite kernels. Finite Schur products and the
+pointwise infinite-product limit keep positivity. Regard this square
+root matrix as the Gram of unit vectors u_i. Then G is the
+Hilbert–Schmidt Gram of the projectors u_i u_i*. The u_i corresponding
+to repeated a_i coincide, so their span has dimension at most r.
+The identity on that span has squared Hilbert–Schmidt norm at most r
+and pairing one with every projector. Cauchy–Schwarz gives
+   G >= (1/r) 11*, and hence ell ell* <= r B_x
+after undoing the diagonal congruences and scaling.
+
+For two eigenvalues G=[[1,k],[k,1]], so the stronger exact comparison
+   G >= ((1+k)/2) 11*
+follows from its two eigenvectors. It holds at coincidence. This proves
+ell ell* <= 2/(1+k) B_x for every physical x and the two stated bounds.
+For fixed q_1/q_2, the two-node pointwise coefficient is sharp uniformly
+over x. Indeed x B_x(q_i,q_j) increases to C(q_i,q_j), and
+sqrt(x) ell_i(x) tends to 1/sqrt(q_i) as x tends to infinity.
+The limiting comparison on the normalized C matrix is equality
+along the all-ones vector. This is a sharpness result for the pointwise
+kernel coefficient and no lower bound on the sharp physical trace
+coefficient follows from it alone.
+
+5. Supported limits and decision transfer.
+
+If Q is singular, the positive joint reference and the source with
+finite loss are supported on supp(Q) tensor E. Restrict there. For
+faithful sigma allow singular tau by approximating tau with faithful
+densities, keeping p fixed, then taking the limit of entropy and
+the ordinary return. To permit singular sigma at finite loss,
+regularize it on the same retained support using a scalar density.
+In its eigenbasis the finite-source supported entropy converges,
+and the ordinary Petz formula converges since Q is invertible on
+that support. Scalar regularization preserves multiplicities and
+does not create new distinct positive Q eigenvalues. These limits
+prove the statements throughout the indicated support.
+
+The same ordinary return map serves every label p in an experiment
+with fixed tau and reference sigma. The actual partial trace simulates
+in one direction exactly. Tensor the physical purifications and return
+channels in the other direction. For n independent copies with label
+loss at most delta, bounded collective risk increases by at most
+   sqrt(1-max(0,1-c delta/2)^(2n)),
+for loss functions in [0,1], uniformly over all priors and labels,
+with c=r or 2/(1+k) as above. For nonidentical product experiments
+one can use the product of the corresponding nonnegative affinities.
+This uses the actual recovery on every copy and gives vanishing reverse
+error in the regime n delta -> 0.
+
+6. The exact coefficient of this pointwise method and an abstract witness.
+
+On the r distinct eigenvalues, the matrix G is positive definite:
+C(q_i,q_j) is the Gram of linearly independent Cauchy functions
+1/(s+q_i). Let c(Q)=1^T G^(-1) 1 on these nodes. Then
+G>=11^T/c(Q) is exact and the same proof yields H<=c(Q)K, with
+c(Q)<=r. The x->infinity limit shows that this is the least coefficient
+valid for the pointwise kernel at this fixed Q. This retains the full
+spectral profile when there are three or more distinct eigenvalues.
+
+The two-node improvement cannot be made uniformly 3/2 for the
+abstract compression comparison H<=c K. Fix distinct q>0,r>0,
+and put V=(e_1,e_2) in dimension three. For a fixed x>0 consider
+   M_epsilon=diag(q,r,x)+epsilon*(|1><3|+|2><3|+adjoint).
+For all sufficiently small real epsilon it is positive definite
+and V* M_epsilon V=diag(q,r) exactly. Resolvent expansion or the
+Schur complement gives
+   K_epsilon/epsilon^2 -> [B_x(q_i,q_j)]_(ij)
+in norm. The first derivative of the positive square root, computed
+by the Sylvester equation, has (3,i) entry 1/(sqrt(x)+sqrt(q_i)).
+Thus H_epsilon/epsilon^2 -> ell(x) ell(x)^T. In the direction
+B_x^(-1)ell(x), the ratio tends to its sharp pointwise value at x.
+Taking x->infinity gives 2/(1+k). In particular, q/r sufficiently
+extreme disproves a uniform 3/2 comparison in this larger abstract
+class, using bona fide exact zeroth and first compression moments.
+This witness does not supply a product-source physical trace-score
+lower bound: the tensor structure of M and V and the final partial
+trace are additional conditions in the Petz experiment.

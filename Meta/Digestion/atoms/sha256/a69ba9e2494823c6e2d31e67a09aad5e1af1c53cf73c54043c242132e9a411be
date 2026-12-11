@@ -1,0 +1,27 @@
+**Corollary 1151.4 (One actual receiver and bounded collective risk).**
+Fix $\sigma,\tau$ and any finite labelled family
+$\rho_j=p_j\otimes\tau$ with finite supported losses
+$\Delta_j\le\delta$. For every integer $n\ge1$, the actual partial
+trace simulates the retained experiment exactly, while the single
+ordinary receiver $\mathcal R_\sigma^{\otimes n}$ satisfies
+$$
+\frac12\|\rho_j^{\otimes n}-\mathcal R_\sigma(p_j)^{\otimes n}\|_1
+\le\sqrt{1-\max(0,1-c(Q)\delta/2)^{2n}}. \tag{1151.10}
+$$
+For every prior and every loss in $[0,1]$, including collective
+measurements, the optimal retained risk minus the optimal joint risk
+lies between zero and the right side of (1151.10). It tends to zero
+whenever $n\delta\to0$ with bounded $c(Q)$. For nonidentical product
+experiments the product of their nonnegative fidelity lower bounds
+replaces the $n$th power.
+
+Proof. Use the common completed channel just constructed; it depends
+only on $\sigma$ and not on the label. Root fidelity is multiplicative
+on tensor products, and Fuchs–van de Graaf gives (1151.10) for the
+actual returned states. Pull a joint decision POVM back through this
+same channel on every label. Each label's loss operator is an effect,
+so its expectation changes by at most half the full trace distance.
+Forward simulation gives the opposite risk inequality. Finally
+$1-(1-u)^{2n}\le2nu$ for $u\in[0,1]$ proves the stated limit.
+The same argument gives the heterogeneous product formula. $\square$
+

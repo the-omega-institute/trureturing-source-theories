@@ -1,0 +1,84 @@
+**Lemma 1151.1 (Exact profile and a square-root Gram proof).**
+For every $x>0$ put
+$$
+(B_x)_{ij}=\int_0^\infty\frac{ds}{(x+s)(q_i+s)(q_j+s)},\qquad
+\ell_i(x)=\frac1{\sqrt{q_i}(\sqrt x+\sqrt{q_i})}.
+$$
+Then $G$ is positive definite, $1\le c(Q)\le r$, and
+$\ell(x)\ell(x)^T\preceq c(Q)B_x$. The least constant valid for
+all $x>0$ at these fixed nodes is exactly $c(Q)$.
+For two distinct nodes, with
+$k=\sqrt{q_1q_2}\log(q_2/q_1)/(q_2-q_1)$, it is $2/(1+k)$.
+At a single node it is one. The supremum over spectra of $r$
+distinct nodes is $r$.
+
+Proof. The normalized Cauchy functions
+$\sqrt{q_i}/(s+q_i)$ are linearly independent in $L^2(ds)$: a
+vanishing linear combination is a rational function with distinct
+poles and zero residues. Their Gram is $G$, proving strict positivity.
+Scale $s=xu$, write $a_i=\sqrt{q_i/x}$, and use the exact identity
+$$
+(1+a)(1+b)B_1(a^2,b^2)=C(a^2,b^2)+2B_1(a,b). \tag{1151.2}
+$$
+Here is an independent distinct-pole verification of XIII (951.1).
+Subtract $C$ from the left side. Its integrand is
+$(a+b+ab-u)/[(1+u)(a^2+u)(b^2+u)]$.
+For distinct $1,a,b$, its residues at $-1,-a^2,-b^2$ are
+$$
+\frac1{(a-1)(b-1)},\quad
+\frac1{(1-a)(b-a)},\quad
+\frac1{(1-b)(a-b)}. \tag{1151.3}
+$$
+The residues of $[(1+u)(a+u)(b+u)]^{-1}$ at $-1,-a,-b$
+are the same, and sum to zero. The convergent integral of either
+partial-fraction sum is minus the sum of each residue times the
+logarithm of its positive pole magnitude. Squaring those magnitudes
+doubles their logarithms, proving (1151.2). Local domination of the
+integrands gives continuity at every positive coincidence, including
+$a=b$, $a=1$ and $b=1$.
+
+The matrix $[B_1(a_i,a_j)]$ is a Gram in $L^2(du/(1+u))$.
+Thus with $D=\operatorname{diag}(1+a_i)$,
+$D[B_1(a_i^2,a_j^2)]D\succeq[C(a_i^2,a_j^2)]$.
+The normalized vector $D\ell$ at $x=1$ has entries $1/a_i$.
+Congruence by $\operatorname{diag}(a_i)$ gives precisely $G$.
+The rank-one criterion $G\succeq\mathbf1\mathbf1^T/c(Q)$
+then proves the asserted bound, after scaling back by $x^{-2}$.
+This works for complex test vectors as well as real ones.
+
+For completeness, the bound $c(Q)\le r$ has a short alternative
+proof that uses only classical Euler products and Gaussian Grams.
+The entrywise square-root kernel is positive definite, since
+$$
+\left(\frac{t}{\sinh t}\right)^{1/2}
+=\prod_{n=1}^\infty\left(1+\frac{t^2}{\pi^2n^2}\right)^{-1/2}.
+$$
+Indeed each factor is the gamma average
+$\pi^{-1/2}\int_0^\infty u^{-1/2}e^{-u}
+ e^{-ut^2/(\pi n)^2}\,du$ of positive definite Gaussian kernels
+of a real difference. Finite Schur products and their pointwise
+limits preserve positivity. Realize this square-root matrix as
+$[\langle u_i,u_j\rangle]$ for unit vectors in a space of dimension
+$d\le r$. Then $G$ is the Hilbert–Schmidt Gram of
+$P_i=u_i u_i^*$. For arbitrary complex $z_i$,
+$$
+\left|\sum_i z_i\right|^2
+=\left|\left\langle I_d,\sum_i z_iP_i\right\rangle_{\rm HS}\right|^2
+\le d\left\|\sum_i z_iP_i\right\|_{\rm HS}^2
+\le r z^*Gz.
+$$
+Repeated nodes have identical Gram vectors and are combined first.
+This proves $G\succeq\mathbf1\mathbf1^T/r$. Testing a coordinate
+vector in $G\succeq\mathbf1\mathbf1^T/c(Q)$ gives $c(Q)\ge1$.
+
+As $x\to\infty$, dominated convergence gives
+$xB_x\to[C(q_i,q_j)]$, because $x/(x+s)\le1$, and
+$\sqrt x\,\ell_i(x)\to1/\sqrt{q_i}$. Any constant valid for all
+$x$ must therefore dominate $\mathbf1^TG^{-1}\mathbf1$ by the
+same rank-one criterion. For two nodes $G$ has diagonal one and
+off-diagonal $k$, yielding $c=2/(1+k)$ by its sum and difference
+eigenvectors. At coincidence combine the nodes, obtaining $c=1$.
+For $q_i$ proportional to $e^{2Li}$, all off-diagonal entries tend
+to zero as $L\to\infty$, so $c(Q)\to r$. This last sharpness is
+for pointwise kernels, not a physical trace-score lower bound. $\square$
+

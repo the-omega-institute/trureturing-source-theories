@@ -1,0 +1,105 @@
+The scalar (one-dimensional) case can be proved exactly, including its equality point. There is also a useful reduction of the two-dimensional problem to a single determinant inequality. I cannot, however, presently certify the full two-dimensional determinant inequality, so I will distinguish the proved part from the remaining lemma rather than present an unverified algebraic assertion as a proof.The important distinction is that the desired constant  $2$  is a statement about the entire two-dimensional Cauchy-function span, not merely about its two coordinate directions.1. Exact reduction to a  $2\times2$  determinantWrite
+$$I_x(q)=\int_0^\infty\frac{ds}{(x+s)(q+s)}
+=\frac{\log(q/x)}{q-x},$$
+with  $I_x(x)=1/x$ .Differentiation gives
+$$B_{ii}=-I_x'(q_i)
+=\frac{\log(q_i/x)-(q_i-x)/q_i}{(q_i-x)^2},$$
+and, for  $q_1\ne q_2$ ,
+$$B_{12}=
+\frac{I_x(q_1)-I_x(q_2)}{q_2-q_1}.$$
+The matrix  $B$  is positive definite when  $q_1\ne q_2$ , because it is the Gram matrix of two linearly independent functions:
+$$f_i(s)=\frac1{s+q_i}$$
+in  $L^2(ds/(x+s))$ .Consequently, the desired inequality
+$$\ell\ell^T\preceq 2B$$
+is equivalent, by the rank-one determinant lemma, to
+$$\boxed{\ell^TB^{-1}\ell\le 2.}
+\tag{1}$$
+Equivalently, writing  $D=\det B$ ,
+$$\boxed{
+B_{22}\ell_1^2-2B_{12}\ell_1\ell_2
++B_{11}\ell_2^2\le 2D.
+}
+\tag{2}$$
+This is a particularly useful exact target: no operator-theoretic estimates remain.There is also a useful scaling reduction. Put
+$$u=\sqrt{q_1/x},\qquad v=\sqrt{q_2/x}.$$
+Then
+$$B_{ij}=x^{-2}\mathcal B_{ij}(u^2,v^2),
+\qquad
+\ell_i=x^{-1}\frac1{u_i(1+u_i)}.$$
+Thus (1) is independent of  $x$ . It suffices to establish it for  $x=1$ .2. The coincident-eigenvalue case is provedSuppose  $q_1=q_2=q$ . The supported span is one-dimensional, and the required inequality reduces to
+$$\frac1{q(\sqrt x+\sqrt q)^2}
+\le
+2\int_0^\infty
+\frac{ds}{(x+s)(q+s)^2}.
+\tag{3}$$
+Set  $t=q/x$ . The right-hand integral is
+$$x^{-2}
+\frac{\log t-(t-1)/t}{(t-1)^2},$$
+with its continuous limiting value at  $t=1$ .After multiplying by positive factors, (3) becomes
+$$\log t-1+\frac1t
+\ge
+\frac{(t-1)^2}{2t(1+\sqrt t)^2}.$$
+Since
+$$\frac{(t-1)^2}{t(1+\sqrt t)^2}
+=\frac{(\sqrt t-1)^2}{t},$$
+the inequality is equivalent to
+$$2\log r-1+r^{-2}
+-\frac{(r-1)^2}{2r^2}\ge0,
+\qquad r=\sqrt t.$$
+Define
+$$F(r)=2\log r-1+r^{-2}
+-\frac{(r-1)^2}{2r^2}.$$
+Direct differentiation gives
+$$F'(r)=\frac{(2r+1)(r-1)}{r^3}.$$
+Therefore  $F$  decreases on  $(0,1)$ , increases on  $(1,\infty)$ , and
+$$F(1)=0.$$
+This proves (3), with equality precisely at  $q=x$ .In particular, the degeneracy is completely harmless: the supported-span formulation is correct and its scalar constant is actually attained.3. An exact integral representation of the functionalThere is another useful observation.Define
+$$d\mu_x(s)=\frac{ds}{x+s},
+\qquad
+r_x(s)=\frac{\sqrt x}{\pi\sqrt s}.$$
+The elementary beta-integral identity gives
+$$\int_0^\infty
+\frac{\sqrt x\,ds}
+{\pi\sqrt s(x+s)(q+s)}
+=
+\frac1{\sqrt q(\sqrt x+\sqrt q)}.$$
+Thus
+$$\ell_i=\langle f_i,r_x\rangle_{L^2(\mu_x)}$$
+in the improper-integral sense.For
+$$f=a_1f_1+a_2f_2,$$
+we obtain
+$$a^T\ell
+=
+\frac{\sqrt x}{\pi}
+\int_0^\infty
+\frac{f(s)}{\sqrt s}\,ds,$$
+whereas
+$$a^TBa
+=
+\int_0^\infty\frac{|f(s)|^2}{x+s}\,ds.$$
+Hence the exact missing analytic theorem is:Two-pole Cauchy functional inequality. For all  $x,q_1,q_2>0$  and all real  $a_1,a_2$ ,
+$$\boxed{
+\frac{x}{\pi^2}
+\left(
+\int_0^\infty
+\frac{a_1/(s+q_1)+a_2/(s+q_2)}
+{\sqrt s}\,ds
+\right)^2
+\le
+2\int_0^\infty
+\frac{
+\left(a_1/(s+q_1)+a_2/(s+q_2)\right)^2
+}{x+s}\,ds.
+}
+\tag{4}$$
+The restriction to the two-pole space is essential. The corresponding functional is not bounded on the whole ambient  $L^2(\mu_x)$ .This formulation suggests an approach through rational-function extremal inequalities or a sharp two-dimensional weighted Hardy inequality.4. What the literature establishesThe relevant classical background is the integral representation of logarithmic operator convexity and the Jensen mechanism behind Petz quasi-entropies.Petz, 1986, Quasi-entropies for finite quantum systems, Reports on Mathematical Physics 23, 57–65. This develops the operator-convex Jensen framework for quasi-entropies. It does not establish (4). math.bme.hu+1Hiai and Petz, The Semicircle Law, Free Random Variables and Entropy. The operator-monotone integral representations provide relevant background, but are not a proof of this particular two-pole norm bound. EMS PressThe NIST Digital Library of Mathematical Functions gives the standard Stieltjes-transform framework underlying the integral representation. dlmf.nist.govI did not identify a published theorem that directly implies (4). In particular, the usual operator Jensen inequality does not automatically provide the sharp constant  $2$  on this restricted span.5. Why the factor  $6$  does not follow from this argumentThere are two distinct inequalities here.The pointwise kernel estimate supplies a quadratic-form comparison. Its contribution to the product-source argument is the constant  $2$ , leading to
+$$e^2\le 8\Delta$$
+through the stated Hilbert–Schmidt and trace-distance comparisons.To improve this to
+$$e^2\le6\Delta,$$
+one needs an additional improvement of the integrated estimate by a factor  $3/4$ .Importantly, that improvement cannot be inferred merely by observing that the moment identities hold:
+$$\int A(dx)=I,\qquad
+\int xA(dx)=Q.$$
+They are already responsible for the exact factorization of the logarithmic Jensen gap. A further improvement must use additional structure of the integrated matrix-valued measure, or a sharper conversion from the quadratic Gram estimate to the trace-norm error.The appropriate next target is therefore an inequality of the form
+$$\operatorname{Tr}p\,\mathcal G[A]
+\le \frac34\,\mathcal G_{\rm pointwise}[A]$$
+for the particular admissible measures  $A$ , where  $\mathcal G$  is the error functional arising in the Petz recovery estimate. This is not established by (4), and it would be misleading to claim that it is.6. Precise statusClaimStatusIntegral representation of  $\ell_i$ ProvedGram representation of  $B$ ProvedRank-one determinant reductionProvedCoincident-pole caseProvedDistinct-pole inequality (4)Unresolved hereProduct-source factor  $8$ Conditional on (4) and the stated comparisonProduct-source factor  $6$ Not establishedGeneral correlated-source extensionNot claimedMy recommendation for the next mathematical step: attack (2) directly after setting  $x=1$ , using the divided-difference formula for  $B_{12}$ . This is a two-variable scalar inequality involving only logarithms and square roots. It is substantially more focused than attempting a new operator Jensen argument, and it preserves the exact constant rather than introducing an unnecessary estimate.The main unresolved issue is not the Petz-map representation or the logarithmic integral identity. It is the sharp norm of one explicit functional on a two-dimensional Cauchy space.

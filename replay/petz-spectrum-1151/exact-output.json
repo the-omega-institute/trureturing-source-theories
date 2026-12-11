@@ -1,0 +1,20 @@
+{
+  "sympy": "1.14.0",
+  "residues_and_log_doubling": "exact pass",
+  "resolvent_interpolation_sign_and_tangent": "exact pass",
+  "scaling_and_two_node_coefficient": "exact pass",
+  "physical_compression_and_actual_return": "exact pass",
+  "nonreal_overlap_correction": "exact pass",
+  "Q_entries": [
+    [
+      "45/94",
+      "9/47"
+    ],
+    [
+      "9/47",
+      "49/94"
+    ]
+  ],
+  "abstract_star_root_derivative": "exact pass",
+  "limits_and_all_parameter_positivity": "analytic proof in section 1151; not inferred from samples"
+}

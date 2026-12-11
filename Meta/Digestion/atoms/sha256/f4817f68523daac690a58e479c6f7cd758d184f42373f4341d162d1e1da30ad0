@@ -1,0 +1,133 @@
+**Theorem 1151.2 (Ordinary product-source recovery at the exact profile).**
+Let $\rho=p\otimes\tau$ and let $\sigma$ be any joint density on
+$R\otimes E$ with $D(\rho\Vert\sigma)<\infty$. Put
+$$
+Q=\operatorname{Tr}_E\sigma,\quad
+\Delta=D(\rho\Vert\sigma)-D(p\Vert Q),\quad
+Y=\mathcal R_\sigma(p),\quad
+\mathcal R_\sigma(X)=\sqrt\sigma
+ ((Q^{-1/2}XQ^{-1/2})\otimes I_E)\sqrt\sigma.
+$$
+On $\operatorname{supp}Q$ the map is CPTP. With $c=c(Q)$ from
+(1151.1), $\gamma=\max(0,1-c\Delta/2)$, and $r$ the number of
+distinct positive eigenvalues of $Q$, one has
+$$
+F(\rho,Y)\ge\gamma,\qquad
+\|\rho-Y\|_1^2\le4(1-\gamma^2)\le4c\Delta\le4r\Delta.
+\tag{1151.4}
+$$
+In particular for a faithful retained qubit
+$$
+\|\rho-Y\|_1^2\le\frac8{1+k}\Delta,\qquad
+F(\rho,Y)\ge\max(0,1-\Delta/(1+k)). \tag{1151.5}
+$$
+The formula uses $k=1$ at equal eigenvalues. It gives coefficient
+six throughout $k\ge1/3$, for every product source and every joint
+reference, with no environmental-marginal or perturbation condition.
+The uniform coefficient eight persists along arbitrary supported
+spectral collapse; the rank-one supported endpoint has coefficient four.
+
+Proof. First suppose $\sigma,\tau$ faithful and restrict $R$ to
+$\operatorname{supp}Q$. Vectorize environmental matrices in $E\otimes F$
+using one fixed orthonormal basis, and define
+$$
+M=\sigma\otimes(\tau^T)^{-1},\qquad
+V\psi=\psi\otimes|\sqrt\tau\rangle,\qquad
+W=\sqrt M\,VQ^{-1/2},\qquad K=\log Q-V^*\log M V.
+$$
+Since $\operatorname{Tr}\tau=1$, $V$ is an isometry. Evaluating the
+inverse ancillary density against $|\sqrt\tau\rangle$ gives
+$V^*MV=\operatorname{Tr}_E\sigma=Q$. Also
+$$
+V^*\log M V
+=\operatorname{Tr}_E[(I\otimes\tau)\log\sigma]
+ -\operatorname{Tr}(\tau\log\tau)I,\qquad
+\Delta=\operatorname{Tr}(pK). \tag{1151.6}
+$$
+The latter is exactly the product logarithm cancellation. The displayed
+partial trace is Hermitian; it equals the sandwich by $\sqrt\tau$
+under the environmental partial trace.
+
+Now $W^*W=I$. In an eigenbasis of $\tau$ the inverse square root
+cancels the ancillary $\sqrt\tau$, giving
+$$
+W\psi=(\sqrt\sigma\otimes I_F)
+ (Q^{-1/2}\psi\otimes|I_E\rangle).
+$$
+Consequently $\operatorname{Tr}_F(VpV^*)=\rho$ and
+$\operatorname{Tr}_F(WpW^*)=Y$ for the actual ordinary Petz return.
+The Kraus trace identity is
+$\sum_e L_e^*L_e=Q^{-1/2}(\operatorname{Tr}_E\sigma)Q^{-1/2}=I$,
+where $L_e=\sqrt\sigma(Q^{-1/2}\otimes|e\rangle)$.
+No marginal of $Y$ is prescribed or replaced.
+
+Let $H=(V-W)^*(V-W)$ and take a common purification of $p$.
+The resulting unit purifications have overlap
+$z=\operatorname{Tr}(pV^*W)$ and
+$\operatorname{Re}z=1-\operatorname{Tr}(pH)/2$.
+The overlap need not be real. Root fidelity dominates $|z|$, hence
+its real part; pure-state trace distance followed by partial trace gives
+$$
+F(\rho,Y)\ge\max(0,1-\operatorname{Tr}(pH)/2),\qquad
+\|\rho-Y\|_1^2\le4\operatorname{Tr}(pH). \tag{1151.7}
+$$
+
+To compare $H,K$, use the positive spectral matrix measure
+$A(dx)=V^*1_M(dx)V$. Its exact moments are $\int A=I$ and
+$\int xA=Q$. In a full $Q$ eigenbasis, including multiplicities,
+these moments give
+$$
+H_{ij}=\int A_{ij}(dx)h_i(x)h_j(x),\qquad
+h_i(x)=1-\sqrt{x/q_i}=-(x-q_i)\ell_i(x). \tag{1151.8}
+$$
+Let $L_{ij}(x)$ be the linear interpolant of $\log x$ at $q_i,q_j$,
+or its tangent when $q_i=q_j$. The moments give
+$K_{ij}=\int A_{ij}(dx)[L_{ij}(x)-\log x]$ exactly.
+The resolvent interpolation remainder, with its sign explicit, is
+$$
+\frac1{x+s}-\left[\frac{q_j-x}{q_j-q_i}\frac1{q_i+s}
+ +\frac{x-q_i}{q_j-q_i}\frac1{q_j+s}\right]
+=\frac{(x-q_i)(x-q_j)}{(x+s)(q_i+s)(q_j+s)}.
+$$
+Integrating the logarithm representation therefore gives
+$$
+K_{ij}=\int A_{ij}(dx)(x-q_i)(x-q_j)(B_x)_{ij}. \tag{1151.9}
+$$
+The tangent follows continuously. Lemma 1151.1 extends to repeated
+nodes by combining equal-node coordinates. At each $x$, Schur multiply
+$cB_x-\ell\ell^T\succeq0$ by the positive matrix
+$\operatorname{diag}(x-q_i)A(dx)\operatorname{diag}(x-q_i)$.
+Summation over the finite spectrum of $M$ proves $H\preceq cK$.
+No division by $x-q_i$ is used; physical spectral coincidences are
+included. Trace against any $p\succeq0$ and apply (1151.7).
+The stronger nonlinear bound in (1151.4) follows from root fidelity
+and Fuchs–van de Graaf. The scalar inequality
+$1-\max(0,1-t/2)^2\le t$ for $t\ge0$ gives its linear form.
+
+Here are the supported limits. Positivity and the partial trace imply
+$\operatorname{supp}\sigma\subseteq\operatorname{supp}Q\otimes E$.
+Finite $D(\rho\Vert\sigma)$ puts $\rho$ there and makes
+$D(p\Vert Q)$ finite. Restrict to that retained support. For faithful
+$\sigma$ and singular $\tau$, replace $\tau$ by faithful densities;
+finite-dimensional entropy continuity and the fixed bounded
+$\log\sigma$ give convergence of the true loss. The recovered state
+is independent of $\tau$, so all state bounds pass to the limit.
+For singular $\sigma$, after this step use
+$\sigma_\varepsilon=(1-\varepsilon)\sigma+
+\varepsilon I/(\dim R\dim E)$ on the restricted joint space.
+Its marginal is $Q_\varepsilon=(1-\varepsilon)Q+
+\varepsilon I/\dim R$, preserving all positive multiplicities and
+all distinct-node groups. In a $\sigma$ eigenbasis the finite-source
+support condition removes zero-eigenvalue contributions, so
+$D(\rho\Vert\sigma_\varepsilon)\to D(\rho\Vert\sigma)$.
+On this retained support $Q_\varepsilon^{-1/2}\to Q^{-1/2}$;
+square roots and the ordinary return converge. Distinct nodes stay
+distinct, and strict positivity of their $G$ gives
+$c(Q_\varepsilon)\to c(Q)$. Thus every bound survives.
+An ambient CPTP completion is obtained by projecting onto
+$\operatorname{supp}Q$ and sending the complementary trace to one fixed
+density. It agrees with the displayed map on every source here.
+All constants are pointwise independent of spectral floors, so the
+uniform qubit bound also holds along sequences collapsing on either
+side. $\square$
+
