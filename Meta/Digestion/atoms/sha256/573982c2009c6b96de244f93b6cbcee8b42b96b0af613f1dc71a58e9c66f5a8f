@@ -1,0 +1,18 @@
+### 27.3. Exact fixed-kick detuning and the actual mass minimizer
+
+For the actual joint wrapped density $f_h^x(t,y)$, with common first
+marginal $m_{1,j}(t)$, put $p_h^x(y\mid t)=f_h^x(t,y)/m_{1,j}(t)$ and
+
+$$
+m_j(x)=\int_{\mathbb T^2}\sqrt{f_0^xf_1^x}\,dt\,dy.
+\tag{27.11}
+$$
+
+This mass is positive, continuous and even on the compact action interval.
+Choose its smallest nonnegative actual minimizer $\widehat x_j$ and set
+$\widehat\theta_j=\sqrt{L\log2}\,\widehat x_j$,
+$\widehat m_j=m_j(\widehat x_j)$. The choice is made before the first
+window, rather than as a function of it. Reflection $(t,y)\mapsto(-t,-y)$
+also preserves the whole normalized Hellinger increment law for $x$ and
+$-x$. Below $\theta=\sqrt{L\log2}|x|\in[0,B]$.
+

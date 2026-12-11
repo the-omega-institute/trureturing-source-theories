@@ -1,0 +1,34 @@
+**corollary 27.2 (Armwise saturation and adapted prefixes).** If both
+$h_h\le\alpha$ and $g_\pi\ge\alpha\gamma_j-\alpha r$, $r\ge0$, then
+uniformly over $0<\alpha\le1/2$, with $\epsilon=\epsilon_j(H)$,
+
+$$
+\begin{gathered}
+(\alpha-h)+\mathcal L_H+p_H\le C\alpha(\epsilon+r),\\
+|\mathbb P_h(C_H)-\alpha|+|\mathbb P_h(E)-\alpha|+|h_h-\alpha|
+ \le C\alpha(\epsilon+r),\qquad
+\mathbb P_h(E,W\le0)\le C\alpha(\epsilon+r),\quad h=0,1,\\
+\mathbb P_{\rm mix}(C_H,(\tau-1)w>t\text{ or }|\ell_\tau|>z)
+ \le C\alpha(\epsilon+r)(1/t+1/z^2),\quad t>0,\ 0<z\le1,\\
+\mathbb P_{\rm mix}(E,Q_n\le H)
+ \le C\alpha(\epsilon+r)(1+1/(nw)),\qquad 1\le n\le M.
+\end{gathered}
+\tag{27.10}
+$$
+
+Proof. Substitute the gain lower bound into (27.5), using the positive
+lower bound on $\gamma_j$. Both arm constraints give
+$\alpha-h_h\le2(\alpha-h)$. Apply
+$(1-r_H)P_h(C_H)\le h_h\le P_h(C_H)+P_h(0<Q\le H)$ and
+$P_h(0<Q\le H)\le2p_H$. Subtract $h_h$ from $P_h(E)$ for the latent-work
+exception. Markov gives the next line. In the last line, either total
+$Q\le H$ or $\tau>n$, in which case $(\tau-1)w\ge nw$.
+The displayed range $1\le n\le M$ is the audit correction; no charge
+beyond the cap is used. Choosing $H=32\log(1/A)$ gives
+$\epsilon=O(A\sqrt{\log(1/A)})$. For $r=0$, the exposure cutoff
+$\sqrt{\bar\epsilon}$ and odds cutoff $\bar\epsilon^{1/4}$ leave
+$O(\alpha\sqrt{\bar\epsilon})$ exceptional mass, where
+$\bar\epsilon=A\sqrt{\log(1/A)}$. The §26 growing-depth lower makes the
+near-optimal class nonempty. These errors are much larger than $\alpha w$;
+activation closeness is a conclusion, not a substituted work constraint.
+

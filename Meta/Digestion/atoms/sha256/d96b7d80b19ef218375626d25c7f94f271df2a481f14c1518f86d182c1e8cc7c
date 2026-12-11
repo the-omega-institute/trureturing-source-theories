@@ -1,0 +1,7 @@
+### 27.5. Fixed-source limits and the conditional tail equivalence
+
+Keep exactly $D_\theta,r_\theta,V_k,V_k^*,P_*,J_k,J_\infty$ from
+Continuation I (26.3), with $P_*f(s)=\mathbb Ef(s+D_{\theta_*})$.
+Set $e_k=V_k-r_{\theta_*}-P_*V_{k-1}\ge0$; then
+$\int e_k=J_k-J_{k-1}$ and $J_0=0$.
+

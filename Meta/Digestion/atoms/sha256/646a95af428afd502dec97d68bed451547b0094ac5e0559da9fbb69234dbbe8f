@@ -1,0 +1,55 @@
+**theorem 27.4 (Finite-row mass recentering).** Uniformly on $[0,B]$,
+
+$$
+\begin{gathered}
+m_j(\theta)=1-wI_j(\theta)/8+O_{C^2}(w^2),\qquad
+c|\theta-\theta_j|^2\le d_j-I_j(\theta)\le C|\theta-\theta_j|^2,\\
+\widehat\theta_j-\theta_j=O(w),\quad
+d_j-I_j(\widehat\theta_j)=O(w^2),\quad
+0\le m_j(\theta_j)-\widehat m_j\le Cw^3.
+\end{gathered}
+\tag{27.16}
+$$
+
+The nonnegative mass minimizer is unique and interior for all sufficiently
+large $j$. If $\widehat P$ is its exact physical operator, then
+
+$$
+\begin{aligned}
+\int(P_{\rm old}^M-\widehat P^M)\rho_0
+ &=4(m_{\rm old}^M-\widehat m_j^M)
+ =\tfrac U2e^{-dU/8}C_{\rm det}L^{-4j}+o(L^{-4j}),\\
+\int P_{x_1}\cdots P_{x_M}\rho_0
+ &=4\prod_i m_j(x_i)\ge4\widehat m_j^M
+ \quad\text{for every deterministic schedule.}
+\end{aligned}
+\tag{27.17}
+$$
+
+Disclosed independent mixtures preserve the last inequality. It is an
+integrated observation-only statement, not pointwise risk optimality.
+
+Proof. In the original lattice map $z=(-L)^j(n-mL)$ write
+$z=a+b'L^{-1}$, $r=a^2+(b')^2$. At the exact tie $q_L(z)=\mu r$,
+and the frozen-action Fourier coefficient is exactly
+$A^r\exp[-ghK_jmn-2\pi i h\sqrt{K_j}nx]$.
+The inverse map bounds $\sqrt{K_j}(|m|+|n|)\le C\sqrt r$.
+Every fixed number of action and transformed torus derivatives therefore
+adds only polynomial weights in $r$; the covariance correction is at
+most $e^{Cr}$. Summing the weighted shells gives
+$f_h=1+AL_h+A^2S_h+O_{C^k}(A^4)$: unit vectors, diagonals, and no
+squared-length-three shell. The densities are uniformly bounded away
+from zero. In the square-root expansion all integrated linear terms
+vanish by normalization; the quadratic term is
+$-A^2\int(L_1-L_0)^2/8=-wI_j/8$. Three unit vectors cannot sum to zero,
+nor can a unit and a diagonal. Thus the cubic integrals vanish, also
+after action differentiation, and the remainder is $O_{C^2}(A^4)$.
+The limiting global gap and strict curvature give the quadratic gap in
+(27.16), first locally and then by compactness away from the maximum.
+The mass expansion localizes every minimizer near $\theta_*$; there
+$m_j''\ge cw$. Since $m_j'(\theta_j)=O(w^2)$, strong convexity gives
+the displacement and Taylor gives the other estimates. Finally
+$w=o(L^{-4j})$ and convolution prove (27.17). This removes exactly the
+deterministic term (27.15), without asserting anything about the new
+adaptive tail. The mass argmin and rate argmax remain different definitions.
+

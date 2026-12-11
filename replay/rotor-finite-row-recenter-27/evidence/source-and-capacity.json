@@ -1,0 +1,77 @@
+{
+  "PASS": true,
+  "theory_pin": "d5ef7edc52fdf894dd1efe387d4a63070d76acb4",
+  "repository_read_only": true,
+  "base_inputs": {
+    "main": {
+      "path": "docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK.md",
+      "lines": 4818,
+      "sha256": "7a50409297df96e9097609f2e858666c8291cec61c14ff5a5366e50920619a91"
+    },
+    "continuation_i": {
+      "path": "docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK_CONTINUATION_I.md",
+      "lines": 4982,
+      "sha256": "df9e3fb7050fac41433a7abbc84d46b85479667bd889ff5868060f914b5f3d64"
+    }
+  },
+  "install": {
+    "new_volume": {
+      "source": "publication-append.md",
+      "destination": "docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK_CONTINUATION_II.md",
+      "operation": "Create new file, do not append this file to Continuation I.",
+      "lines": 732,
+      "sha256": "310c190440cf4b64485ebe8dbc009dec2f1d316a62ad486d7ac00453bbbcd812",
+      "absent_at_pin": true
+    },
+    "navigation_append": {
+      "source": "continuation-i-link-append.txt",
+      "destination": "docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK_CONTINUATION_I.md",
+      "operation": "Append exact bytes after existing final anchor.",
+      "append_lines": 9,
+      "append_sha256": "a079e82aa36dcfca2f8b7338a1b0b33d1bfd9421d785354e08f6ca9459219580",
+      "before": 4982,
+      "after": 4991,
+      "remaining": 9,
+      "candidate_sha256": "bf391ac2e562cd4f8f1473b10ed8be5ef4b76a49a205d2751fd90fd746b5d837",
+      "existing_prefix_byte_identical": true
+    },
+    "replay_directory": "replay/rotor-finite-row-recenter-27"
+  },
+  "new_claim_locators": [
+    "theorem/27.1",
+    "corollary/27.2",
+    "proposition/27.3",
+    "theorem/27.4",
+    "proposition/27.5",
+    "theorem/27.6",
+    "theorem/27.7"
+  ],
+  "native_new_atom_ids": null,
+  "existing_request_targets_verified": [
+    {
+      "locator": "theorem/26.1",
+      "atom_id": "01b08c90c93ecd556000fa3b82fcf9743b37dffdca4911b7dccbea6da4cdd049",
+      "status_sha256": "ccc03363c7d29ff6ef80692bf12f876a6c380c7d1818290967faeddeeee0817e",
+      "residual_open_at_pin": true,
+      "coverage_gids": []
+    },
+    {
+      "locator": "theorem/26.2",
+      "atom_id": "429e95f8f4c9850a454fede62be5d86890701cb695485053802ae3992f0427a6",
+      "status_sha256": "3ae8f95ecf90ceb8faf579a39cf5fa8bcd4170131633a18cb10c5bc5b62bff11",
+      "residual_open_at_pin": true,
+      "coverage_gids": []
+    },
+    {
+      "locator": "proposition/26.3",
+      "atom_id": "085e34ab15048f2f73ed501cc49a079e93f0ef39e87fad4361293280c395343d",
+      "status_sha256": "bb022d0652535102f2112236d3ef7e0cc3b703539e591c6c272fe9868a18d01f",
+      "residual_open_at_pin": true,
+      "coverage_gids": []
+    }
+  ],
+  "native_ingestion": "Not run: read-only preparation; actual new atom IDs and source metadata must come from scoped native writer during publication.",
+  "replay_exit_code": 0,
+  "replay_elapsed_seconds": 2.312,
+  "payload_file_count": 8
+}

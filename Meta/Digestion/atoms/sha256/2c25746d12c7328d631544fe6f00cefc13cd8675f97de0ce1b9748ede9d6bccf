@@ -1,0 +1,106 @@
+**theorem 27.1 (Cost-relative localization).** Use the Bayes decoder for
+any full causal policy $\pi$. Define on its actual records
+
+$$
+\begin{gathered}
+g_\pi=R_{\rm pass}-R(\pi),\quad h_h=\mathbb P_h(W>0),\quad
+h=(h_0+h_1)/2,\quad Q_i=\sum_{k\le i}x_k^2,\quad Q=Q_M,\\
+E=\{Q>0\},\quad C_H=\{Q>H\},\quad
+\tau=\min\{i:Q_i>H\}\text{ on }C_H,\quad
+p_H=\mathbb P_{\rm mix}(0<Q\le H),\\
+\mathcal L_H=\mathbb E_{\rm mix}\mathbf1_{C_H}
+ [ (\tau-1)w+\min(\ell_\tau^2,1)],\qquad
+\epsilon_j(H)=A\sqrt H+e^{-H/16}.
+\end{gathered}
+\tag{27.4}
+$$
+
+Here $\mathbb P_{\rm mix}=(\mathbb P_0+\mathbb P_1)/2$, and $\ell_\tau$
+is actual arm-1/arm-0 log odds just before the crossing second window,
+including its already read first window. There are positive constants
+$H_0,a_0,b_0,C,j_0$, depending only on the fixed design and $U<T$, such that
+for $j\ge j_0$ and $H_0\le H\le bM$,
+
+$$
+g_\pi-\gamma_j h+a_0\mathcal L_H+b_0p_H
+ \le Ch\epsilon_j(H).
+\tag{27.5}
+$$
+
+There is no positive lower bound on $h$, $\alpha$ or seed-branch mass.
+
+Proof. Conditional on the complete record and seed, the true latent
+momentum density relative to product standard Gaussians $\nu$ is the
+product of the physical mean-one ratios
+$k_h(t_i,y_i\mid z_i,x_i)/f_h^{x_i}(t_i,y_i)$.
+Main §§8.2 and 11.2 give second and reciprocal first moments at most
+$C_*$: each factor is $1+O(A)$ and $Mw$ stays bounded. This includes
+first-window dependence; normalization cancels the common first marginal.
+Only under $\nu$ is work $N(Q,4Q)$ after fixing this record. Cauchy–Schwarz
+therefore gives, in the true conditional law on $Q>0$,
+
+$$
+\mathbb P_h(W>0\mid\text{record})\ge c_{\rm work}=1/(4C_*),\qquad
+\mathbb P_h(W\le0\mid\text{record})\le C_{\rm tail}e^{-Q/16}.
+\tag{27.6}
+$$
+
+In particular $\mathbb P_h(E)\le h_h/c_{\rm work}$.
+On common raw record and seed coordinates reconstruct the original
+virtual requests. Erase requests strictly before the first one crossing
+virtual charge $H$, but execute the crossing request. Suppressed squared
+actions total at most $H\mathbf1_E$. The event $E$ is decided before any
+altered second-window kernel; the two laws have the same armwise mass
+$p_h$ on $E$ and coincide on $E^c$. Physical entropy and Pinsker conditional
+on $E$ give
+
+$$
+\operatorname{KL}(P_h\Vert\widetilde P_h)\le CwHp_h,\qquad
+\operatorname{TV}(P_h,\widetilde P_h)
+ \le Cp_hA\sqrt H\le Ch_hA\sqrt H.
+\tag{27.7}
+$$
+
+The case $p_h=0$ is exact. Stopping and restricting records preserve this
+bound. Global Pinsker would lose the necessary linear rare factor.
+If $q=P_{\rm mix}(C_H)$, $p=p_H$, $r_H=C_{\rm tail}e^{-H/16}\le1/2$,
+then (27.6) gives
+
+$$
+h\ge(1-r_H)q+c_{\rm work}p,\qquad
+\widetilde q\le h-c_{\rm work}p+Ch(e^{-H/16}+A\sqrt H).
+\tag{27.8}
+$$
+
+Retain the negative small-charge term. The posterior-uniform physical
+continuation input, main (11.11), includes an already read first window:
+
+$$
+\mathcal H_j(u,\ell)=\int_{c_ju}^{d_ju}
+ \frac{e^{-s/8-\ell^2/(2s)}}{4\sqrt{2\pi s}\cosh(\ell/2)}\,ds,
+\qquad
+G_j(U_j)-\mathcal H_j(u,\ell)
+ \ge k_1(U_j-u)+k_2\min(\ell^2,1).
+\tag{27.9}
+$$
+
+For fixed $U<T$, $G_j'$ has a uniformly positive infimum on $(0,U_j]$
+and tends positively to infinity at zero. Also
+$\mathcal H_j(u,\ell)\le G_j(U_j)e^{-\ell^2/(2d_jU_j)}/\cosh(\ell/2)$.
+Half the sum of these two deficits proves (27.9). Constants need not
+remain uniform as $U$ approaches $T$.
+The erased policy is passive through the triggering first window;
+$M-\tau+1$ runs remain, including the crossing run. Splicing passive
+continuation, (27.9) and (27.3) yield
+$g_\pi\le\gamma_j\widetilde q-k\widetilde{\mathcal L}_H+ChA\sqrt H$.
+The continuation error $CA$ is weighted by $\widetilde q\le Ch$.
+To return to actual odds use the stopped arm densities $a,b$ and
+$F(a,b)=(a-b)^2/[2(a+b)]$, continuously extended at zero.
+Its derivatives are bounded by $3/2$, and
+$F=(a+b)\tanh(\log(b/a)/2)^2/2$, comparable to the odds penalty.
+Its integral and the bounded delay loss transport in total variation,
+so $\mathcal L_H\le C\widetilde{\mathcal L}_H+ChA\sqrt H$.
+Combining this with (27.8) proves (27.5). At $h=0$, (27.6) makes $E$
+null, and all terms vanish. This reuses the credited physical erasure,
+latent-work and continuation machinery; it retains its audited scope.
+

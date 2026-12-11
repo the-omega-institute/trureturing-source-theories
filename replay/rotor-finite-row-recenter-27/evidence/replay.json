@@ -1,0 +1,514 @@
+{
+  "PASS": true,
+  "all_math_outputs_match_original_receipts": true,
+  "author_finite_checks": {
+    "exact_kernel_checks": {
+      "exact_posterior_horizon_instances": 24,
+      "hellinger_mass": "11/14",
+      "reference_integral_at_depth_4": "14641/9604",
+      "strict_after_first_window_instances": 2
+    },
+    "finite_row_detuning": {
+      "I_second_derivative": "-1.966332822514668860",
+      "beta_prime": "-1.334535364479091917",
+      "original_integer_frequency_checks": [
+        {
+          "deficit_over_L_to_minus_4j": "0.453064125167",
+          "j": 4,
+          "rate_deficit": "3.402112804757E-7"
+        },
+        {
+          "deficit_over_L_to_minus_4j": "0.452836203870",
+          "j": 5,
+          "rate_deficit": "1.000984688304E-8"
+        },
+        {
+          "deficit_over_L_to_minus_4j": "0.452869748598",
+          "j": 8,
+          "rate_deficit": "2.553591242422E-13"
+        },
+        {
+          "deficit_over_L_to_minus_4j": "0.452869551103",
+          "j": 9,
+          "rate_deficit": "7.517067490804E-15"
+        },
+        {
+          "deficit_over_L_to_minus_4j": "0.452869580172",
+          "j": 12,
+          "rate_deficit": "1.917521549461E-19"
+        }
+      ],
+      "positive_detuning_coefficient": "0.452869580025549451",
+      "status": "Decimal diagnostics; the nonzero sign and asymptotic lower bound are proved analytically in audit.txt",
+      "theta_star": "3.226489345077549900"
+    },
+    "optimizer_counterexample": {
+      "channels": {
+        "A": {
+          "gain": "9/25",
+          "mass": "16/25",
+          "risk": "7/50"
+        },
+        "B": {
+          "gain": "63/200",
+          "mass": "51/100",
+          "risk": "37/200"
+        }
+      },
+      "same_actual_work_chance": "Phi(1/2)",
+      "scope": "Auxiliary finite positive channel with independent latent Gaussian work, not a rotor counterexample.",
+      "strict_gain_cost_ratio_gap": "9/(200 Phi(1/2))"
+    },
+    "original_integer_basis": [
+      {
+        "determinant": 1,
+        "frequencies": [
+          [
+            2,
+            5
+          ],
+          [
+            -5,
+            -12
+          ]
+        ],
+        "j": 2
+      },
+      {
+        "determinant": -1,
+        "frequencies": [
+          [
+            5,
+            12
+          ],
+          [
+            -12,
+            -29
+          ]
+        ],
+        "j": 3
+      },
+      {
+        "determinant": 1,
+        "frequencies": [
+          [
+            12,
+            29
+          ],
+          [
+            -29,
+            -70
+          ]
+        ],
+        "j": 4
+      },
+      {
+        "determinant": -1,
+        "frequencies": [
+          [
+            29,
+            70
+          ],
+          [
+            -70,
+            -169
+          ]
+        ],
+        "j": 5
+      },
+      {
+        "determinant": 1,
+        "frequencies": [
+          [
+            70,
+            169
+          ],
+          [
+            -169,
+            -408
+          ]
+        ],
+        "j": 6
+      },
+      {
+        "determinant": -1,
+        "frequencies": [
+          [
+            169,
+            408
+          ],
+          [
+            -408,
+            -985
+          ]
+        ],
+        "j": 7
+      },
+      {
+        "determinant": 1,
+        "frequencies": [
+          [
+            408,
+            985
+          ],
+          [
+            -985,
+            -2378
+          ]
+        ],
+        "j": 8
+      },
+      {
+        "determinant": -1,
+        "frequencies": [
+          [
+            985,
+            2378
+          ],
+          [
+            -2378,
+            -5741
+          ]
+        ],
+        "j": 9
+      },
+      {
+        "determinant": 1,
+        "frequencies": [
+          [
+            2378,
+            5741
+          ],
+          [
+            -5741,
+            -13860
+          ]
+        ],
+        "j": 10
+      },
+      {
+        "determinant": -1,
+        "frequencies": [
+          [
+            5741,
+            13860
+          ],
+          [
+            -13860,
+            -33461
+          ]
+        ],
+        "j": 11
+      },
+      {
+        "determinant": 1,
+        "frequencies": [
+          [
+            13860,
+            33461
+          ],
+          [
+            -33461,
+            -80782
+          ]
+        ],
+        "j": 12
+      },
+      {
+        "determinant": -1,
+        "frequencies": [
+          [
+            33461,
+            80782
+          ],
+          [
+            -80782,
+            -195025
+          ]
+        ],
+        "j": 13
+      },
+      {
+        "determinant": 1,
+        "frequencies": [
+          [
+            80782,
+            195025
+          ],
+          [
+            -195025,
+            -470832
+          ]
+        ],
+        "j": 14
+      },
+      {
+        "determinant": -1,
+        "frequencies": [
+          [
+            195025,
+            470832
+          ],
+          [
+            -470832,
+            -1136689
+          ]
+        ],
+        "j": 15
+      }
+    ],
+    "rare_mass_checks": {
+      "conditional_tv_scaling": "TV=p/6, not an additive sqrt(p) error",
+      "exact_rare_exponents": [
+        1,
+        80,
+        5000
+      ]
+    },
+    "risk_correction_checks": {
+      "exact_square_completion": true,
+      "gaussian_normalization_diagnostics": [
+        {
+          "U": 0.5,
+          "error_over_w_squared": 0.000115583553394593,
+          "w": 0.01
+        },
+        {
+          "U": 0.5,
+          "error_over_w_squared": 0.00011560688073074948,
+          "w": 0.001
+        },
+        {
+          "U": 0.5,
+          "error_over_w_squared": 0.00011560886688494442,
+          "w": 0.0001
+        },
+        {
+          "U": 0.75,
+          "error_over_w_squared": 0.0013937282680235555,
+          "w": 0.01
+        },
+        {
+          "U": 0.75,
+          "error_over_w_squared": 0.0013925447318057134,
+          "w": 0.001
+        },
+        {
+          "U": 0.75,
+          "error_over_w_squared": 0.0013924260306040948,
+          "w": 0.0001
+        }
+      ]
+    },
+    "signed_odd_moment_parity": {
+      "exact_haar_moments": {
+        "1": "0",
+        "2": "13/2",
+        "3": "0",
+        "4": "723/8",
+        "5": "0",
+        "6": "25025/16"
+      },
+      "signed_fifth_moment_cancellation": true
+    }
+  },
+  "elapsed_seconds": 2.312,
+  "independent_finite_checks": {
+    "exact_shell_algebra": {
+      "fractional_power_cases": [
+        {
+          "A2": "125/48",
+          "A4": "2375917/2257920",
+          "mgf_argument": "-2"
+        },
+        {
+          "A2": "25/48",
+          "A4": "12052811/33868800",
+          "mgf_argument": "-1"
+        },
+        {
+          "A2": "0",
+          "A4": "0",
+          "mgf_argument": "-1/2"
+        },
+        {
+          "A2": "-25/144",
+          "A4": "-8641757/33868800",
+          "mgf_argument": "0"
+        },
+        {
+          "A2": "-125/1296",
+          "A4": "-292839619/1646023680",
+          "mgf_argument": "1/3"
+        },
+        {
+          "A2": "0",
+          "A4": "0",
+          "mgf_argument": "1/2"
+        },
+        {
+          "A2": "25/48",
+          "A4": "16248377/11289600",
+          "mgf_argument": "1"
+        },
+        {
+          "A2": "125/48",
+          "A4": "80512391/6773760",
+          "mgf_argument": "2"
+        }
+      ],
+      "odd_Haar_moments_zero": [
+        1,
+        3,
+        5
+      ],
+      "scope": "Exact rational shell algebra; no author code and no physical-channel replacement.",
+      "variance": "25/18"
+    },
+    "integer_detuning": {
+      "C_det": "0.4528695800255494507086793",
+      "I_second": "-1.96633282251466886025773",
+      "beta_prime": "-1.334535364479091917113805",
+      "detuning": [
+        {
+          "j": 4,
+          "rate_deficit_over_eps_squared": "0.453064125167108678252"
+        },
+        {
+          "j": 5,
+          "rate_deficit_over_eps_squared": "0.452836203870416645646"
+        },
+        {
+          "j": 8,
+          "rate_deficit_over_eps_squared": "0.4528697485981546607093"
+        },
+        {
+          "j": 9,
+          "rate_deficit_over_eps_squared": "0.4528695511030647705492"
+        },
+        {
+          "j": 12,
+          "rate_deficit_over_eps_squared": "0.452869580171626333226"
+        }
+      ],
+      "integer_bases_checked": 20,
+      "theta_star": "3.226489345077549900301775"
+    },
+    "physical_mass": {
+      "A": "3.20541754932079776e-49",
+      "Newton_shift_over_w": "-0.5891917824191383876647",
+      "cases": [
+        {
+          "mass_C2_residuals_over_w2": [
+            "-0.308793813737605313",
+            "-1.35032425010598386e-258",
+            "-0.0314580423080810742"
+          ],
+          "theta": "0.0"
+        },
+        {
+          "mass_C2_residuals_over_w2": [
+            "-0.465071681467335543",
+            "0.147311558833671493",
+            "0.0661750859195194255"
+          ],
+          "theta": "3.206562005603346438366"
+        },
+        {
+          "mass_C2_residuals_over_w2": [
+            "-0.455614919468464648",
+            "0.150490376428009515",
+            "0.0340301567606698156"
+          ],
+          "theta": "3.27"
+        }
+      ],
+      "mass_improvement_over_w3": "0.04339737996007633895366",
+      "physical_j": 2,
+      "retained_squared_lengths": [
+        1,
+        2,
+        4
+      ],
+      "scope": "High precision finite Fourier/quadrature diagnostics, not a certified exact argmin or full physical-horizon simulation.",
+      "torus_grid": [
+        16,
+        16
+      ]
+    },
+    "risk_correction": {
+      "Gaussian_exact_normalization": true,
+      "diagnostics": [
+        {
+          "risk_remainder_over_w2": "0.00011260264073399126866",
+          "w": "0.01"
+        },
+        {
+          "risk_remainder_over_w2": "0.00011257990586937228721",
+          "w": "0.001"
+        },
+        {
+          "risk_remainder_over_w2": "0.00011257763299958384362",
+          "w": "0.0001"
+        }
+      ],
+      "square_completion": true
+    }
+  },
+  "limitations": [
+    "Finite algebra and labeled quadrature diagnostics do not certify analytic uniformity or an exact physical argmin.",
+    "No physical full-horizon simulation, policy enumeration, adaptive tail vanishing or local full-feedback limit.",
+    "No new mathematical review vote, ingestion, Lean, coverage, settlement or external write."
+  ],
+  "preserved_payload_sha256": {
+    "attributed/localization-audit.txt": "67dcf215543e569d55bbae7b76bec23dddc023e0a249e909069e2a242cddbfc5",
+    "attributed/localization-proof.txt": "9b6006df0d3ae99fec38d808a26fbe4730820d135abe23121d90a47b3ebe9d79",
+    "audit/independent_check.py": "884186cdea951949520cd0a6d97c421e89cc4717e8d36f9fb81c5eb4b41de04d",
+    "audit/original-verification.json": "f8fddfaf5ae45618bb9c3bc66a3fe55eb8d1703f8087dbb316b34738e102a3a1",
+    "audit/review.txt": "5f17ef148301cceaf9d1baff3f6bb62128acbaf893efe1edffd5382e5fc723f9",
+    "author/check.py": "ec487fee87cf9483ee46ede26c5d52afd46ab66942d6cb215d0304480c3869c5",
+    "author/original-verification.json": "ecabb0298a11d44c2b23e9bfb90b6210cef74fe703484d18f803232bc5f86862",
+    "author/proof.txt": "472f0974672bbf05cb099e2f0e0f2c243057a178aadb1c8a84725edac6a08311"
+  },
+  "source_inputs": {
+    "docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK.md": {
+      "blob_oid": "f4832e1022606136276e7b620221dbb28c0fd690",
+      "sha256": "7a50409297df96e9097609f2e858666c8291cec61c14ff5a5366e50920619a91"
+    },
+    "docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK_CONTINUATION_I.md": {
+      "blob_oid": "2568b5be50d619690991eb8ca57a5ce3d9a4c429",
+      "sha256": "df9e3fb7050fac41433a7abbc84d46b85479667bd889ff5868060f914b5f3d64"
+    },
+    "replay/rotor-growing-depth-26/audit/review.txt": {
+      "blob_oid": "f26dc3fe834f75b4e1e8b5148c109922e88bd142",
+      "sha256": "5ac0a48c2b8f52b2de8a6c0791f9b9ca06d8f73224526d0c48d94730093d89f6"
+    },
+    "replay/rotor-growing-depth-26/author/proof.txt": {
+      "blob_oid": "8156a83b34294f72b521eedc02fce3a96c1da28a",
+      "sha256": "18db6a562c685eb36974d65e34199a16fe6e262f4e86b31d65c918289f590293"
+    },
+    "replay/rotor-growing-depth-26/inputs/fixed-depth-proof.txt": {
+      "blob_oid": "91663d44dc9f0a324c99649938e4aaa176162518",
+      "sha256": "73519f15a6b727f9b4e4efadb094a1dc5adce39ebfd50cbac33f159471f1c52a"
+    },
+    "skills/theory-volume-template/APPEND.md": {
+      "blob_oid": "9a01d6cc526aa46e1fb8c01050ccd02049d08049",
+      "sha256": "877b0871a06af1a5a5ab69c833ff3615454414685f13b746a4c6139331a06336"
+    },
+    "skills/theory-volume-template/SKILL.md": {
+      "blob_oid": "5b5d7b02ae0065c773c58d8dc74e3e038002e88e",
+      "sha256": "bfe72fd7fcdc2b0d086bf91dedc7e3982f228169fda36de43d8addf0de081dbe"
+    },
+    "skills/theory-volume-template/TEMPLATE.md": {
+      "blob_oid": "656da526cfba95853485c64d5b31c9fb10d0e83f",
+      "sha256": "e10b6c593bca364fe2720211fdea3db131a2119f5b322bc9e8d0d40ad92acb7a"
+    }
+  },
+  "theory_pin": "d5ef7edc52fdf894dd1efe387d4a63070d76acb4",
+  "transport": {
+    "author": "ROOT/PIN/ENV overridden for explicit pinned source checks only.",
+    "independent": "All four original mathematical functions run without modifications.",
+    "modules": "Original bytes executed under non-main names.",
+    "provenance": "Local absolute-path/HEAD/status provenance functions are not called; manifest checks verify the exact portable payload and pinned sources."
+  }
+}

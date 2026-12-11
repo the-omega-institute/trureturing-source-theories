@@ -1,0 +1,458 @@
+CENTERED FULL-HORIZON ROTOR CONVERSE: RELATIVE ACTIVATION LOCALIZATION
+AND AN EXACT POSITIVE PHYSICAL SOURCE FORMULA
+2026-12-12. Proposed intermediate results; owner decides acceptance.
+
+1. RESULT, INPUTS, AND SCOPE
+
+The immutable Theory input is
+  108d29641ac1d238cd89029acfcb62ea00e6d085
+in the common read-only source checkout. Main denotes
+  docs/develop/theory/ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK.md
+and Continuation denotes its CONTINUATION_I companion. The main bytes
+have SHA256 7a50409297df96e9097609f2e858666c8291cec61c14ff5a5366e50920619a91;
+the continuation bytes have SHA256
+df9e3fb7050fac41433a7abbc84d46b85479667bd889ff5868060f914b5f3d64.
+The sibling rotor-full-feedback/proof.txt and rotor-full-feedback-audit/
+review.txt, and published replay/rotor-growing-depth-26, are inputs.
+Theory PR #1258 merged the growing-depth result at
+a50b6437e6fb48e4fd22225e85ed7179a0bf349a. This attempt publishes nothing.
+
+Use precisely the deterministic-cap original experiment of Continuation
+26.1--26.2 and main Definitions 1.1--1.2: fixed 0<U<T, A=A_j,
+w=A^2, M=floor(U/w), U_j=Mw, all M fresh runs, all wrapped windows
+recorded, and the actual first window read before the action. The
+independent seed is disclosed. Work is
+  W=sum_i (x_i^2+2x_i Z_i),  |x_i|<=sqrt(b),
+and P_0(W>0)<=alpha, P_1(W>0)<=alpha, separately. Momentum and
+realized work remain latent, and work precedes the arm-0 reset.
+Nothing is conditioned on an observed work value. No window or Haar
+phase is added to the experiment. This is not the completed-run
+mean-acquisition model of Continuation 23--25.
+
+For a policy pi always use its Bayes decoder and write
+  g=Rpass-R(pi), h_h=P_h(W>0), h=(h_0+h_1)/2,
+  gamma_j=max_a [Rpass-R(a)]/Phi(sqrt(Q(a))/2), Q(a)>0.
+The exact independent gain is alpha gamma_j, including equalities.
+Main (11.3) gives gamma_j=G_j(U_j)+O(A), bounded above and away from
+zero. All estimates below are for the exact finite-row quantities,
+not a replacement of Rpass or gamma_j by their limits.
+
+THEOREM A (a cost-relative localization inequality for FULL feedback).
+There are positive constants H0,a,b0,C and j0, depending only on the
+fixed physical design and U<T, with the following property. For j>=j0,
+any full causal policy, and H0<=H<=bM, define on its ACTUAL records
+  Q_i=sum_{k<=i}x_k^2, Q=Q_M, E={Q>0}, C_H={Q>H},
+  tau=min{i:Q_i>H} on C_H,
+  ell_tau=the actual arm-1/arm-0 log odds just before Y2_tau,
+  L_H=E_mix[1_{C_H}{(tau-1)w+min(ell_tau^2,1)}],
+  p_H=P_mix(0<Q<=H),
+  epsilon_j(H)=A sqrt(H)+exp(-H/16).
+The first window at tau is included in this stopped record; it does
+not change arm odds. P_mix=(P_0+P_1)/2. Then
+
+  g-gamma_j h + a L_H + b0 p_H <= C h epsilon_j(H).          (A1)
+
+This estimate is homogeneous in actual work cost h. It is valid
+without any lower bound on h or on a seed-branch probability. At h=0
+all terms vanish. It is a necessary-condition converse, not a matching
+O(alpha w) bound.
+
+COROLLARY A1 (near-optimal full feedback cannot hide in rare, late,
+imbalanced, or small-charge branches). Suppose both costs are <=alpha
+and g>=alpha gamma_j-alpha r, where r>=0. Put epsilon=epsilon_j(H).
+Uniformly over 0<alpha<=1/2,
+
+  (alpha-h)+L_H+p_H <= C alpha(epsilon+r).                  (A2)
+
+If epsilon+r is small, each arm separately satisfies
+
+  |P_h(C_H)-alpha|+|P_h(E)-alpha|+|h_h-alpha|
+       <= C alpha(epsilon+r).                             (A3)
+
+Consequently the ACTUAL latent-work exception also satisfies
+  P_h(E,W<=0)<=C alpha(epsilon+r), h=0,1.                  (A3a)
+This is a conclusion for near-optimal policies, not a replacement
+of either original signed-work constraint by an activation budget.
+
+For t>0 and 0<z<=1,
+
+  P_mix(C_H, (tau-1)w>t or |ell_tau|>z)
+       <= C alpha(epsilon+r)(1/t+1/z^2).                   (A4)
+
+For every deterministic n>=1,
+
+  P_mix(E,Q_n<=H)<=C alpha(epsilon+r)(1+1/(nw)).             (A5)
+
+Thus (A5) treats all small-prefix-charge branches, including adapted
+ones, at any specified prefix duration. It is a probability estimate
+relative to alpha, not just an unconditional o(1) assertion.
+
+For the explicit budget-independent choice H=32 log(1/A), set
+  epsilon_bar=A sqrt(log(1/A)).
+Then epsilon=O(epsilon_bar). Any policy matching or improving the
+independent optimum has r=0. In either arm its activation probability,
+large-charge probability and actual positive-work probability are
+alpha[1+O(epsilon_bar)]. Apart from O(alpha sqrt(epsilon_bar)) mass,
+its threshold crossing occurs by physical exposure sqrt(epsilon_bar)
+and with |ell_tau|<=epsilon_bar^(1/4). All constants are independent
+of how rapidly alpha tends to zero. In particular a fixed positive
+exposure with charge still <=H is excluded on all but O(alpha
+epsilon_bar) activated records.
+
+THEOREM B (exact centered sources at a full PHYSICAL horizon).
+There is an exact positive source decomposition for observation-only
+causal design, using the original wrapped kernels. It gives a full-
+horizon Gaussian LOWER measure with mass exp(-dU/8)J_infinity, and
+an exact tail criterion for the corresponding integrated upper.
+Its full statement and proof are in Section 4 below. The observation-
+only optimization is a comparison problem, not a new permission or
+extra observation in the work-constrained experiment.
+
+These are intermediate results. They do not prove that unrestricted
+(Rind-Rfb)/(alpha w) is bounded, converges, or has coefficient K_infinity.
+No new obstruction to an uncentered recursion is asserted or reproved.
+
+2. EXACT PHYSICAL INGREDIENTS AND A STRICT OPPORTUNITY DEFICIT
+
+We use main (8.3)--(8.6), (11.10)--(11.12), and the exact independent
+identity (11.3). Here are the required versions, including their
+probability spaces.
+
+On a complete original wrapped transcript and seed, actions are fixed.
+The conditional latent momentum density, relative to product standard
+Gaussians nu, is
+  D_h(z|record)=product_i k_h(t_i,y_i|z_i,x_i)/f_h^{x_i}(t_i,y_i).
+Each factor is mean one and 1+O(A), uniformly in z, actions and record.
+Its second moment and reciprocal first moment are 1+O(w). Since Mw
+stays bounded, both product moments are bounded by a fixed C_*. This
+is the genuine conditional law for the physical covariance in main (4).
+Action-selection functions introduce no arm likelihood factor.
+
+Under nu, fixed-record work is N(Q,4Q) when Q>0, and exactly zero
+when Q=0. Cauchy--Schwarz therefore gives, in EACH actual arm,
+  c_*<=P_h(W>0|record)<=1,                    Q>0,
+  P_h(W<=0|record)<=C_*' exp(-Q/16),          Q>0.             (2.1)
+For example c_*=1/(4C_*) works, because the reference positive-work
+probability is at least 1/2. No fresh momentum is secretly supplied
+to the controller. Negative work and cancellation remain in (2.1).
+
+For the exact posterior at an actual boundary, every causal
+continuation of n runs improves on the same passive continuation
+by at most
+  H_j(nw,ell)+C A,
+  H_j(u,ell)=integral_{c_j u}^{d_j u}
+    exp(-s/8-ell^2/(2s))/(4 sqrt(2pi s) cosh(ell/2)) ds.      (2.2)
+The estimate is uniform in the current first window, history, n<=M,
+and posterior. We use it as the published physical continuation
+estimate, not as a microscopic equality.
+
+There are k1,k2>0, uniformly for large j, such that for 0<=u<=U_j
+and all real ell,
+  G_j(U_j)-H_j(u,ell)
+       >= k1(U_j-u)+k2 min(ell^2,1).                         (2.3)
+
+Proof of (2.3). G_j'(u)>0 for 0<u<T_j. Since U<T and rates
+converge with 0<c<d, its infimum on (0,U_j] is bounded away from
+zero uniformly for large j. Near zero it tends to +infinity with
+a uniform positive leading coefficient. Thus
+  G_j(U_j)-H_j(u,ell)>=G_j(U_j)-G_j(u)>=k(U_j-u).
+Also
+  H_j(u,ell)<=G_j(U_j) exp(-ell^2/(2d_j U_j))/cosh(ell/2).
+The strictly positive lower bound on G_j(U_j) and boundedness of
+d_j U_j give a uniform multiple of min(ell^2,1) for this second
+deficit. Add one half of each bound. This proves (2.3), including
+u=0 by continuity. Strict subcriticality is used here; the theorem
+is not asserted uniformly as U approaches T.
+
+3. PROOF OF THEOREM A: RETAIN THE LOST MASS AND THE LOST OPPORTUNITY
+
+Realize all policy randomization by the disclosed independent seed.
+On common observation and seed coordinates run the request functions
+of pi with their virtual action history. Form the erased policy
+pi_tilde by executing zero up to, but not including, the first request
+that makes cumulative VIRTUAL squared charge exceed H. Execute that
+request and every later request. Suppressed charge is <=H 1_E on
+every coordinate record. The crossing request is NOT suppressed.
+
+Let P_h and Ptilde_h be the original and erased full observable laws.
+E and C_H are the same coordinate events in the two laws: virtual
+requests always mean the original policy's request functions. Under
+P_h they equal the actual events Q>0 and Q>H. The two laws agree
+through the first nonzero request, have the same probability p_h of
+E, and agree on E^c. Conditional physical KL per altered action is
+<=C w x^2 by main (8.4). Chain rule and disintegration by E give
+  KL(P_h||Ptilde_h)<=C w H p_h,
+  TV(P_h,Ptilde_h)<=C p_h A sqrt(H)
+                    <=C h_h A sqrt(H).                    (3.1)
+The last step uses (2.1). This is conditional Pinsker on E. Applying
+global Pinsker would lose the rare-event factor and is insufficient.
+The estimates hold after stopping at the trigger as well.
+
+Put q=P_mix(C_H), p=P_mix(E\C_H)=p_H, qtilde=Ptilde_mix(C_H),
+and delta=(TV(P_0,Ptilde_0)+TV(P_1,Ptilde_1))/2.
+For r_H=C_*' exp(-H/16), choose H0 so r_H<=1/2. Exact work (2.1)
+gives the strengthened cost comparison
+  h >= (1-r_H)q+c_* p.                                    (3.2)
+Consequently
+  qtilde <= h-c_* p+C h[exp(-H/16)+A sqrt(H)].               (3.3)
+Indeed qtilde<=q+delta, q<=(h-c_*p)/(1-r_H), and dropping the
+extra negative multiple of p preserves the claimed bound.
+
+Until the triggering first window pi_tilde is genuinely passive.
+Its stopped-prefix laws agree with the fully passive experiment
+with the same trigger rule. On no trigger the full observations
+also agree with passivity. Conditional Bayes risks can therefore
+be spliced at the trigger, using its passive posterior ell_tilde.
+This is a risk decomposition at an observable stopping time, not
+conditioning the work constraints on that time. Set
+  Ltilde=E_Ptilde_mix[1_{C_H}{(tau-1)w+min(ell_tilde^2,1)}].
+There are n=M-tau+1 runs left, including the triggering run, and
+U_j-nw=(tau-1)w. By (2.2)--(2.3),
+  g(pi_tilde)<=G_j(U_j)qtilde-k Ltilde+C A qtilde.
+Bayes error is Lipschitz in the two arm laws. Returning to pi
+costs at most C delta. Since qtilde<=C h and gamma_j=G_j(U_j)+O(A),
+  g<=gamma_j qtilde-k Ltilde+C h A sqrt(H).                  (3.4)
+Here H>=H0>0 absorbs a plain A term. Combine (3.3)--(3.4), and use
+the uniform positive lower bound on gamma_j, to obtain
+  g-gamma_j h+k Ltilde+b1 p_H<=C h epsilon_j(H).             (3.5)
+This is already a relative stability inequality, with no additive
+budget-independent remainder.
+
+It remains to put ACTUAL posterior odds in (3.5). This matters:
+ell_tilde must not be silently identified with the original odds.
+Consider the stopped two-arm subprobability laws restricted to C_H,
+including the first window, on the common stopped coordinate space.
+Their armwise TV distances are <=C delta. If their densities are
+a,b, define
+  F(a,b)=(a-b)^2/[2(a+b)],  F(0,0)=0.
+Its partial derivatives have absolute value <=3/2, so its integral
+is Lipschitz in the two density L1 distances. But
+  F(a,b)=(a+b)/2 * tanh(log(b/a)/2)^2.
+The two functions tanh(ell/2)^2 and min(ell^2,1) are comparable
+above and below by absolute positive constants on the whole line.
+The delay is bounded by U_j, and hence its expectation changes by
+at most C delta. It follows that
+  L_H <= C Ltilde+C delta.                                 (3.6)
+The actual stopped density ratio is precisely exp(ell_tau), since
+the seed and the deterministic trigger rule add no likelihood.
+Using (3.6) in (3.5), and reducing the positive coefficient if
+necessary, proves (A1) entirely in terms of original physical laws.
+
+To prove (A2), write
+  g-gamma_j h=(g-alpha gamma_j)+gamma_j(alpha-h),
+use h<=alpha and the assumed lower gain. Nonnegativity of all
+remaining terms proves (A2). For (A3), apply (2.1) separately:
+  (1-r_H)P_h(C_H)<=h_h<=P_h(C_H)+P_h(0<Q<=H).
+Each arm's small-charge mass is at most 2p_H. Also
+alpha-h_h<=2(alpha-h), because both h_h<=alpha. This proves
+(A3), including activation E=C_H union {0<Q<=H}. Markov applied
+to L_H proves (A4). Since {W>0} is a subset of E, subtracting h_h
+from P_h(E) proves (A3a). Finally, on E with Q_n<=H, either 0<Q<=H or
+tau>n. In the latter case (tau-1)w>=nw. This proves (A5).
+
+No optimal policy need exist. The result applies to arbitrary
+near-infimizing policies, with their specified r. By published
+Theorem 26.2 there are genuine feasible policies with
+  g-alpha gamma_j >=alpha w[K_infinity(U)-o(1)]>0
+for all large j, uniformly in alpha, for either budget convention.
+Thus the r=0 regime is nonempty. Any policies sufficiently close
+to the unrestricted optimum also lie in it. The theorem therefore
+constrains the actual unresolved optimization, not an empty class.
+
+4. THEOREM B: A CENTERED EXACT KERNEL, POSITIVE SOURCES, AND ESCAPE MASS
+
+For the following comparison only, omit work prices and minimize
+observation error at every posterior. This defines a value function
+of the original observation experiment and supplies lower risks;
+it does not enlarge the sigma-field available to any controller.
+The cost-relative Theorem A remains necessary for transferring an
+observation-only upper to the original work-constrained ratio.
+
+Write m1_j(t) for the common physical first-window density and
+p_h^x(y|t) for the exact conditional second-window wrapped density.
+For bounded functions f on R, set
+  (H_j^{t,x} f)(ell)=integral sqrt(p_0^x p_1^x)
+         f(ell+log(p_1^x/p_0^x)) dy,
+  (T_j f)(ell)=integral m1_j(t) inf_{|x|<=sqrt(b)}
+         (H_j^{t,x}f)(ell) dt.                              (4.1)
+An action is chosen AFTER t and BEFORE y. The kernel in (4.1)
+is substochastic; it is an analytic Hellinger weight, not an
+additional physical randomization or an observed latent variable.
+Its exact exponential harmonic identities are
+  H_j^{t,x} exp(ell/2)=exp(ell/2),
+  H_j^{t,x} exp(-ell/2)=exp(-ell/2).                         (4.2)
+These follow by integrating p_1 and p_0, respectively.
+
+Put rho_0(ell)=exp(-|ell|/2), rho_n=T_j rho_{n-1}.
+Then the exact optimal observation-only conditional risk is
+  v_{j,n}(ell)=rho_n(ell)/[2 cosh(ell/2)].                   (4.3)
+Indeed the predictive density is (p_0+exp(ell)p_1)/(1+exp(ell));
+multiplying the next risk by this density cancels its cosh to
+give sqrt(p_0p_1)/cosh(ell/2). This proves (4.3) by induction.
+Fresh runs make posterior odds a sufficient state for this
+observation-only optimization. Compactness, positivity and
+continuity of the wrapped densities give measurable argmin rules,
+or equivalently the usual dense finite-menu limit.
+
+Choose a fixed physical reference kick a_* whose limiting phase
+is theta_* (for example a_*=theta_*/sqrt(L log 2)). Define
+  P_j=integral m1_j(t) H_j^{t,a_*} dt,
+  rho_n^*=P_j^n rho_0,
+  delta_n=rho_n^*-rho_n,
+  e_{j,n}=P_j rho_{n-1}-T_j rho_{n-1} >=0.                  (4.4)
+P_j is translation invariant. It is the EXACT physical reference,
+not a Gaussian replacement. The identities are
+
+  delta_n=P_j delta_{n-1}+e_{j,n},
+  delta_M=sum_{k=1}^M P_j^{M-k} e_{j,k},                   (4.5)
+  integral delta_M=sum_{k=1}^M m_j^{M-k} integral e_{j,k},
+  m_j=(P_j 1)(0).                                         (4.6)
+
+All terms in (4.5)--(4.6) are nonnegative. Each e_{j,k} is
+continuous and supported in |ell|<=k C_X A. Outside that interval
+no k-run likelihood can cross zero, and (4.2) makes both values
+equal exp(-|ell|/2). Thus all integrals for a finite row are genuine
+finite integrals. Formula (4.5) follows just by subtracting the
+two recursions, not by passing to a small-noise limit.
+
+Here is the full-horizon finite-source limit. For each fixed r,
+as j->infinity with M=floor(U/w),
+
+  (1/w) sum_{k=1}^r P_j^{M-k} e_{j,k}(ell) d ell
+    => exp(-dU/8) J_r phi_{dU}(ell) d ell.                 (4.7)
+
+The arrow means convergence of finite measures against bounded
+continuous tests; phi_S is the N(0,S) density. In particular, for
+every bounded nonnegative continuous psi,
+
+  liminf_j (1/w) integral psi(ell) delta_M(ell) d ell
+    >= exp(-dU/8) J_infinity integral psi(ell)phi_{dU}(ell)dell.
+                                                               (4.8)
+
+Proof. The published fixed-depth physical expansion, in its original
+order of limits, gives for fixed k, uniformly on the common compact
+scaled support,
+  e_{j,k}(A s)/A -> e_k(s),
+  e_k=V_k-r_* - P_* V_{k-1},
+  integral e_{j,k}/w -> integral e_k=J_k-J_{k-1}.            (4.9)
+Here P_* is the ideal theta_* increment kernel. To check the
+normalization, rho_0(A s)-rho_k(A s)=A V_k(s)+o(A);
+the factor 2 in (4.3) is essential. The conditional physical
+Fourier expansion is uniform in t, so optimization AFTER the first
+window is preserved in (4.9). The compact support bound makes its
+integral convergence valid. Thus w^{-1}e_{j,k}(ell)dell tends
+to (J_k-J_{k-1})delta_0.
+
+Normalize the exact reference Hellinger increment law by its mass
+m_j. Main (8.3) and exponential tilting give
+  m_j=1-w F_j(a_*^2)/8+O(w^2),
+  E_normalized X=O(w^2),
+  E_normalized X^2=w F_j(a_*^2)+O(w^2), |X|<=C_X A.          (4.10)
+For example E_0[X exp(X/2)]=E_0 X+E_0 X^2/2+O(w^2)=O(w^2).
+These are averaged over the ACTUAL first-window law, not Haar
+resampling. Since F_j(a_*^2)->d, for fixed k the triangular-array
+Lindeberg theorem, or its elementary characteristic-function proof,
+gives
+  normalized P_j^{M-k} => N(0,dU),
+  m_j^{M-k}->exp(-dU/8).
+The sources in (4.9) have shrinking supports. Convolution proves
+(4.7); as a measure in ell, P_j translates by minus the reference
+increment, whose limiting centered Gaussian is unchanged by reflection.
+Positivity in (4.5) gives its lower bound with J_r. Take
+first j->infinity at fixed r and ONLY THEN r->infinity, using the
+already proved finite J_infinity. This proves (4.8).
+
+There is an exact integrated-upper criterion. Define the physical
+discounted escape mass
+  T_{j,r}=(1/w)sum_{k=r+1}^M m_j^{M-k} ||e_{j,k}||_1 >=0.    (4.11)
+Then
+
+  integral delta_M/w -> exp(-dU/8)J_infinity
+    IF AND ONLY IF lim_{r->infinity}limsup_{j->infinity}T_{j,r}=0.
+                                                               (4.12)
+
+In that case the ENTIRE measure delta_M(ell)dell/w converges
+weakly to the Gaussian measure in (4.8). Necessity and sufficiency
+both follow from (4.6), (4.7) with psi=1, and positivity. The
+limsup tail, for fixed r under the asserted total-mass limit, is
+exactly exp(-dU/8)(J_infinity-J_r). Conversely the tail bounds the
+omitted measure against every bounded test by its sup norm.
+This criterion is stated as an equivalence, not as an estimate
+already supplied by finite IDEAL mass.
+
+The published ideal Gaussian profile supplies a useful precise
+target for this test. Define the analytic centered comparator
+  C_j(ell)=A exp(-dMw/8)[V_M(ell/A)-V_M^*(ell/A)].
+Theorem 26.1 directly implies
+  C_j/w -> exp(-dU/8)J_infinity phi_{dU} in L1(dell).         (4.13)
+This uses the already proved profile, without redoing its proof:
+put ell=A sqrt(M) z and use Mw->U. Equations (4.7)--(4.12)
+explain exactly what is still required to identify the centered
+PHYSICAL mass with (4.13). No claim that delta_M-C_j is small
+has been inserted into the experiment or into the proof.
+
+Finally at a specified posterior, including ell=0, the exact risk
+difference is delta_M(ell)/[2cosh(ell/2)]. Its putative Gaussian
+profile would give at zero
+  w * exp(-dU/8)J_infinity/[2sqrt(2pi dU)]=w K_infinity(U).
+Weak measure convergence alone does NOT give this pointwise
+statement. A local kernel or equicontinuity estimate is additionally
+required, as well as the cost-centered transfer for arbitrary
+activation. These gaps are not hidden in (4.12).
+
+5. WHAT THIS ADVANCES, WHAT CONSUMES IT, AND WHAT IS STILL MISSING
+
+(A1) strengthens the existing unrestricted upper by retaining two
+nonnegative losses which that upper discards: actual small-charge
+work cost and strict time/posterior opportunity deficit. It proves
+relative saturation, early activation and balanced trigger odds for
+every near-optimal full causal policy, separately for arbitrarily
+small common budgets and with no fixed deterministic prefix. It
+rules out macroscopic small-prefix-charge and delayed rare-activation
+branches as sources of the unresolved optimal correction. It is
+not a new order estimate for Delta itself.
+
+(4.5)--(4.12) are exact PHYSICAL centered identities and a source-
+escape reduction at the full horizon. The Gaussian target and
+finite total ideal source mass are the inputs already established
+in 26.1, not new claims of this attempt. The finite-source physical
+propagation (4.7) is proved without exchanging a fixed-depth error
+with a diverging depth. Reference killing exp(-dU/8) and the
+cosh normalization remain visible throughout.
+
+The separate theoretical problem directly consuming Theorem B is
+unconstrained observation-only causal experiment design at a full
+physical horizon: its integrated centered upper is exactly the
+escape-mass question (4.12), and its pointwise second-order upper
+also needs local smoothing. The work-constrained converse then
+consumes Theorem A to control activation and prefix charge. This
+is a concrete dependency, not a claimed new implication for matrix
+holonomy, Wilson reconstruction, heat acquisition or a different
+mean-exposure experiment. No distinct cross-domain manuscript was
+verified to satisfy the hypotheses of these estimates.
+
+The remaining quantitative separation is substantial:
+  epsilon_bar=A sqrt(log(1/A)) >> w.
+Thus throwing away the exceptional O(alpha epsilon_bar) mass in
+(A2)--(A5) would destroy the desired alpha w remainder. A matching
+upper still needs a cost-centered microscopic verification estimate
+on those exceptional branches, together with physical source-tail
+and local smoothing bounds. We claim neither a uniform O(alpha w)
+upper nor failure of such an upper. In particular ideal finite mass
+has not been used to silently bound the physical tails (4.11).
+
+6. VERIFICATION AND ARTIFACT HYGIENE
+
+check.py reads the exact pinned blobs with lazy fetch disabled,
+checks predecessor and published payload hashes, checks exact
+rational binary-experiment instances of (4.1)--(4.5) and the risk
+conjugation, and checks the elementary bounded-gradient and
+opportunity-deficit algebra. It is a consistency replay, not a
+numerical certification of an infinite supremum or an independent
+review. The analytic proofs above carry the quantified theorems.
+
+No builds, clones, worktrees, Git changes, external writes, Pro or
+delegation were used. Only this permitted persistent directory and
+the required runner-owned artifact paths were written. There are
+no downloaded or disposable build materials. Proof, replay and
+verification evidence are retained here for the owner's decision.

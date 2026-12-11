@@ -4980,3 +4980,12 @@ Native `generic-v1` ingestion must register the new statements as outstanding;
 source preparation and independent analytic approval do not settle them.
 
 ## 追加锚（本行以下为增补区）
+
+## Continuation to finite-row physical centers
+
+The deterministic-cap rotor analysis following §26 continues in
+[Continuation II, §27](ROTOR_JOINT_RARE_SIGNED_WORK_FEEDBACK_CONTINUATION_II.md#27-cost-relative-localization-and-a-finite-row-physical-center).
+It retains the signed-work localization, corrects the limiting-kick center,
+and leaves the adaptive microscopic upper outstanding.
+
+## 追加锚（本行以下为增补区）
