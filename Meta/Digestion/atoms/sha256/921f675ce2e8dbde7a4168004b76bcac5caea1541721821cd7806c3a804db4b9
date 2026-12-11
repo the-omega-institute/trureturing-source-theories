@@ -1,0 +1,113 @@
+**Proposition 57.2 (Single-row unanimous continuation).** Every legal
+unanimous forty-read transcript with $\sigma=\delta D_e\ne0$ has a
+full-current continuation of at most sixteen physical queries. If
+$e\ne ab$, thirteen suffice.
+
+**Proof.** Decrease reported $U_e$ by $\delta$ to obtain a known
+conserved comparison current $C$, including its forced verticals.
+Subtract $C$ at each queried original coordinate. The normalized reports
+are $r^0=\delta U_e$. The four cost-two currents, with all their verticals,
+are
+
+$$
+Z=0,\quad A=\delta(U_e-P_e),\quad
+B=\delta(U_e-L_e),\quad E=\delta(U_e-Q_e).
+\tag{57.2}
+$$
+
+Query the original verticals at the tail and head of $e$, obtaining
+normalized observed replies $a,b$, in this order. Their predictions and
+those of the later horizontal probes are
+
+| current | tail vertical | head vertical | $U_e$ | $L_e$ |
+| --- | ---: | ---: | ---: | ---: |
+| $Z$ | $0$ | $0$ | $0$ | $0$ |
+| $A$ | $0$ | $0$ | $\delta$ | $0$ |
+| $B$ | $\delta$ | $-\delta$ | $\delta$ | $-\delta$ |
+| $E$ | $\delta$ | $-\delta$ | $\delta$ | $0$ |
+
+These predictions do not declare either reply truthful for a cost-two
+current, which still has two substitutions available.
+
+For a saturated detour with first selected path $i$ and last selected
+path $j$, the endpoint predictions are
+
+$$
+a=\delta(1-\mathbf1_{i\text{ upper}}),\qquad
+b=-\delta(1-\mathbf1_{j\text{ upper}}).
+\tag{57.3}
+$$
+
+This also holds on peripheral rows: reverse the known signs of reversed
+detour coordinates and incidence columns together. It is an invertible
+normalization of each actual reply, leaving $V=-D(U+P)$ unchanged.
+Each ordinary endpoint reply selects a layer, with two paths per layer.
+Thus each detour contributes exactly four saturated survivors when
+$a\in\{0,\delta\}$ and $b\in\{0,-\delta\}$.
+
+If $a\notin\{0,\delta\}$, only four cross-layer same-row splits survive
+among the saturated candidates; all predict $b=-a$. The four currents
+(57.2) have cost three after the first endpoint. At the second endpoint,
+reply $-a$ makes them cost four and gives $W=8$ including the four
+splits; reply $0$ or $-\delta$ gives $W=6$ with no split; any other
+reply gives $W=4$. Finish in at most $2+7=9$ queries. If $a$ is ordinary
+but $b\notin\{0,-\delta\}$, no saturated candidate survives and $W=6$.
+
+For two ordinary replies the weights of $(Z,A,B,E)$ are
+
+| $(a,b)$ | low-cost weights |
+| --- | --- |
+| $(0,0)$ | $(3,3,1,1)$ |
+| $(0,-\delta)$ | $(2,2,2,2)$ |
+| $(\delta,0)$ | $(2,2,2,2)$ |
+| $(\delta,-\delta)$ | $(1,1,3,3)$ |
+
+Their sum is eight. The only unspecialized same-row amplitude families
+are, respectively at the equal-layer endpoint pairs,
+
+$$
+F_0(t)=t(U_e-P_e),\qquad
+F_1(t)=\delta U_e-tL_e+(t-\delta)Q_e,
+\qquad t\notin\{0,\delta\}.
+\tag{57.4}
+$$
+
+They have zero cost allowance. Within $F_0$ only $U_e,P_e$ vary; within
+$F_1$ only $L_e,Q_e$ vary, including comparison of their actual verticals.
+They are absent at $d=2$ and have one member at $d=3$.
+
+If $a=0$, read a third original $U_e$ segment and put $u=\delta$.
+If $a=\delta$, read a third original $L_e$ segment and put $u=0$.
+All surviving detours predict $u$. A reply different from $u$ eliminates
+them. The other distinguished value, zero in the $U$ case or $-\delta$
+in the $L$ case, leaves low-cost weight five and no amplitude-family
+member. Any third residue leaves low-cost weight four and at most one
+saturated amplitude member. In either case $W\le5$ after three queries.
+
+A reply $u$ eliminates both possible amplitude families and leaves
+low-cost weight seven. For $e\ne ab$ just four detours remain, so
+$W=11$ and $3+10=13$ post-prefix queries suffice. For $e=ab$ eight
+remain and $W=15$. Read a third original $P_{ac}$ segment if $a=0$,
+or a third original $L_{ac}$ segment if $a=\delta$. Exactly two of
+the eight detours predict $-\delta$ there; the other six and all four
+low-cost currents predict zero. The weights after this fourth probe are
+
+| reply | $W$ |
+| --- | ---: |
+| $0$ | $13$ |
+| $-\delta$ | $5$ |
+| any other residue | $3$ |
+
+Indeed the first reply deletes two saturated candidates. The second
+deletes six and subtracts one from each of the four low-cost weights,
+leaving $2+(7-4)=5$. A third reply deletes all eight and leaves $7-4=3$.
+The longest branch costs $4+(13-1)=16$ after forty.
+
+Every prelude uses a fresh coordinate: after the prefix, path capacities
+are $(2,3,2,3)$ per row and vertical capacities are one. In the shared-row
+case the fourth probe has physical ID 24 or 29 in the replay's indexing;
+the third is ID 2 or 11, and the endpoint IDs are 90,91. The finishing
+rule of Lemma 57.1 respects the remaining capacities automatically.
+All tests use equality or disequality, including $\delta=-\delta$,
+and all costs are actual observed disagreements. $\square$
+

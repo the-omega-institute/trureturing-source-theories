@@ -1,0 +1,79 @@
+**Lemma 57.1 (Complete forty-read fibres on the original mask).** Orient
+the source rows as $(ab,ac,cb,ad,db)$ and use the original twenty paths
+$(U,P,L,Q)$, of lengths $(4,5,4,5)$ on each row, together with the four
+single lower-to-upper verticals. Work over $R=\mathbb Z/d$, $d\ge2$.
+Read one segment of every path and then a second, different segment of
+every path. If the two replies on each path agree, let $r$ be these
+observed coefficients, let $F_e=\sum_{q\text{ in }e}r_q$, and put
+$\sigma=DF$. Every compatible current is exactly
+
+$$
+h=r-\varepsilon,\qquad
+\sum_qD_{\operatorname{row}(q)}\varepsilon_q=\sigma,
+\qquad |\operatorname{supp}\varepsilon|\le2,
+\qquad V=-D(U+P).
+\tag{57.1}
+$$
+
+Its observed discrepancy count is $2|\operatorname{supp}\varepsilon|$.
+For $\sigma=0$ there are exactly $1+30(d-1)$ currents: the reporting
+current at cost zero and all others at cost four. For
+$\sigma=\delta D_e$, $\delta\ne0$, there are exactly $6d+24$ currents
+if $e=ab$, and $6d+8$ for each other row. Four have cost two and all
+others cost four. At any other legal syndrome all candidates cost four;
+each compatible pair of distinct source rows contributes exactly sixteen
+currents, with uniquely determined nonzero error amplitudes.
+
+Every current here lifts integrally. At every later transcript, retain
+candidates with actual mismatch count $c\le4$ and weight $5-c$. A list
+of total weight $W$ is recoverable in at most $W-1$ additional fresh
+original-coordinate queries.
+
+**Proof.** A nonzero change to a reported coefficient disagrees with
+both observed segments. With budget four, at most two coefficients
+change. Conservation is exactly (57.1), and the genuine verticals are
+forced. Lemma 45.1 proves integral lifting: lift the source cycle totals,
+lift $U,P,L$ freely, and set $Q=T-U-P-L$ and $V=-D(U+P)$ over the
+integers. There is no division in $R$.
+
+For zero syndrome a nonzero change on one path cannot be conserved.
+Two distinct source rows form a forest; an exclusive endpoint equation
+forces a nonzero coefficient to vanish. Thus the two changed paths lie
+on the same row with opposite nonzero amplitudes. There are five rows,
+six unordered pairs per row and $d-1$ amplitudes, giving $30(d-1)$.
+
+For a single-row syndrome the one-path errors are $\varepsilon_i=\delta$
+on any of its four paths. Two changes on that row satisfy
+$\varepsilon_i=\alpha$, $\varepsilon_j=\delta-\alpha$ with
+$\alpha\notin\{0,\delta\}$, giving $6(d-2)$ choices. Two distinct changed
+rows cannot include $e$, by the exclusive endpoint equation. Otherwise
+their union with $e$ has no leaf and hence is a source triangle. They
+form a two-row detour around $e$. Orient the detour from the tail of $e$
+to its head; each detour error is $\delta$, with a known minus sign if
+its original row orientation is reversed. There are sixteen path choices
+per detour. Row $ab$ has two such detours; every other row has one.
+The counts are $4+6(d-2)+32=6d+24$ and $4+6(d-2)+16=6d+8$.
+Distinct horizontal errors give distinct physical currents.
+
+For other nonzero syndromes zero or one changed path is impossible,
+and two changes on a common row would again give a single-row syndrome.
+For two distinct rows, each has an exclusive endpoint, determining its
+nonzero amplitude by a unit incidence sign. Every pair therefore gives
+exactly $4\cdot4$ horizontal choices, all saturated at cost four.
+These arguments hold for nonunits and modular torsion.
+
+Finally the full physical distance is nine, not a distance of compressed
+path symbols. As in Lemma 45.1, any nonzero circulation support contains
+a circuit: a forest vanishes by leaf deletion over $R$. A two-horizontal-
+path circuit on one layer has length at least $4+5=9$, a cross-layer
+one uses two original endpoint verticals and has length at least ten,
+and three horizontal paths have length at least twelve. A $U-P$
+connector attains nine. If two live currents agreed on all unused
+physical coordinates, their full distance would be at most the sum of
+their observed costs, at most eight. There is therefore an unused
+separator. Query the first one in a fixed physical ordering. At least
+one live weight decreases for every residue reply; discard cost five.
+The honest candidate survives with weight at least one, so $W-1$
+queries suffice, exactly as in Lemma 45.4. This argument also prevents
+exhausting a path or reusing an original vertical. $\square$
+

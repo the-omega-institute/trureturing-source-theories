@@ -1,0 +1,118 @@
+All unanimous 40-read branches admit physical recovery by query 56
+
+Use the original shared-edge theta fixture and the physical prefix in
+proof.txt: read two different original segments per path, with the
+observed replies equal on each of the 20 paths. Work over any Z/d. This
+proof extends the early endpoint-vertical method to every observed row
+syndrome, including zero and syndromes other than delta D_ab. Any
+marked path belongs to a different branch.
+
+Let F be the observed path totals and sigma=D F. A candidate differs
+from the reported horizontal values on at most two paths, costing two
+substitutions for each discrepancy. If it differs on two paths it is
+saturated and all later replies must equal that candidate's prediction.
+The true verticals are still V=-D(U+P).
+
+1. Zero syndrome.
+
+The reporting current H exists with all reported horizontal values
+and their forced verticals. Subtract it. Its initial discrepancy count
+is zero. Any different candidate must change two paths on the same
+source row, by opposite nonzero amounts. Indeed two distinct columns
+of the simple graph incidence are independent under this assertion:
+each of two distinct edges has an endpoint untouched by the other,
+whose equation kills its nonzero coefficient. These two-path candidates
+are saturated.
+
+Read actual V_a,V_b at queries 41 and 42. A same-layer pair (U,P or
+L,Q) has zero vertical differences. A cross-layer pair has nonzero
+opposite vertical differences precisely at the two endpoints of its
+row. The vertices a,b form a vertex cover of all five rows.
+
+If both vertical replies are nonzero, only ab cross-layer candidates
+can survive, at most four with the observed amplitude. H has cost
+two and weight three. The weighted finish after these two reads
+uses at most 4+3-1=6 more queries. If exactly one vertical reply is
+nonzero, only the two rows incident to that endpoint but not the
+other can survive, with at most eight saturated candidates in total.
+The reporting current has weight four and the weighted finish uses
+at most 8+4-1=11 more queries. Observed verticals inconsistent with
+those candidates can only reduce the counts.
+
+If both vertical replies are zero, the only surviving competitors
+are same-layer pairs. For each of five rows, read one unused U
+segment and one unused L segment, in any fixed order. Each probe
+tests exactly one candidate pair. If all ten replies are zero, all
+competitors are eliminated. At the first nonzero reply, at most one
+saturated competitor remains, since the row, layer and amplitude
+are determined and no saturated candidate from another pair can
+give a nonzero reply at this coordinate. H has at most weight four.
+Finish in at most four more queries. Even if the first nonzero is
+the tenth probe, the total after the 40-read prefix is at most
+2+10+4=16. This accounts for third residues and all errors on the
+original coordinates using the actual discrepancy count.
+
+2. A nonzero scalar single-edge syndrome.
+
+If sigma=delta D_ab the proof.txt policy already gives 56. If the
+edge e is any of ac,cb,ad,db, the full graph has exactly one
+two-row detour around e. Repeat the endpoint-vertical queries at
+the endpoints of e and choose the fresh U_e/L_e probe by the first
+reply, with the two endpoints oriented tail to head. If needed,
+reverse signs on oriented coordinates of the detour so that its
+two row incidences sum to D_e. This is a known invertible sign
+convention for physical replies, with the forced vertical formula
+unchanged when D and the corresponding coefficients change sign.
+The same normalized four cost-two types and the same-row splits
+then have exactly the tables of proof.txt. The derivation applies
+verbatim to the detour assignment: each endpoint's vertical selects
+one of two layers on its incident detour row, with two possible
+paths per layer. There are at most four saturated detours after a
+normal pair of vertical replies, one half of the shared-edge case.
+When the chosen U_e/L_e reply equals the detour prediction, the
+remaining total weight is thus at most 7+4=11 after three probes.
+When it differs, no detour survives and the earlier W<=5 bound applies.
+All other branches of that proof stay bounded by the same W. The
+weighted finish here uses at most 3+10=13 post-prefix queries.
+
+3. All other possible syndromes.
+
+No candidate can differ on zero or one path, so all surviving
+candidates differ on exactly two paths and are saturated. Their rows
+must be distinct, since two discrepancies on one row give a scalar
+single-edge syndrome or zero. Each possible row pair is detected by
+testing whether sigma is a sum of nonzero multiples of its two
+incidence columns. Every compatible pair supports uniquely computed
+coefficients, because each of the two rows has an exclusive endpoint.
+Let E_sigma be the union of the rows of all compatible pairs.
+
+If sigma has four nonzero vertex components, the rows in each pair
+must be disjoint. The only two matchings are {ac,db} and {ad,cb},
+so |E_sigma|<=4. If the support has size three, the two rows must
+share a vertex and there is no cancellation there; both edges are
+in the induced three-vertex graph, with at most three distinct
+rows in the union. If the support has size two, its endpoints
+cannot be joined by an existing row, because sigma sums to zero
+and would be a scalar single-edge syndrome. The only missing pair
+is cd. The two changed rows must trace a path from c to d via a or b,
+with cancellation at the intermediate vertex, so the union has
+at most four rows. No support of size one is possible; zero was
+handled separately. These classifications hold under arbitrary
+modular torsion, since they use the observed zero/nonzero status
+and only the unit incidence coefficients.
+
+Now read one unused physical segment on each of the four paths
+of every e in E_sigma. At most 16 probes are needed. These replies
+are truthful because every compatible candidate was saturated.
+Every other horizontal coefficient equals the reported value,
+and the genuine vertical vector follows from conservation. This
+recovers the full current by query 56.
+
+Together with the original endpoint proof, every legal static word
+whose first two reads on every path agree is recovered in at most
+56 physical queries, independent of its observed syndrome and modulus.
+Each read is a fresh original coordinate, and the physical upper
+bounds use the same weighted finish and integral lift as proof.txt.
+This statement does not impose unanimity on a global adversary.
+A policy for the marked-pair branches remains the exact unfinished
+part of the unrestricted bound.

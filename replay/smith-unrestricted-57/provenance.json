@@ -1,0 +1,60 @@
+{
+  "source_pin": "54ff6d630793348fef98301f08ee10ec8e7593bb",
+  "author_source_pin": "354387b7e9f2f994d6df26a5a2bc07b94e7ed625",
+  "native_source": "shared-edge-theta-smith-readouts-continuation-i",
+  "sections": [
+    57,
+    58
+  ],
+  "portable_files": {
+    "author/marked-closure.txt": "28e755baf578c6add80908a5776610beb1c15a56b7f1077f2f64a7465c31697d",
+    "author/early_vertical_result.json": "7532f5f7a71398eddf394424ad6341f1a587b84d08b23a2bb9288769f66798e5",
+    "author/early_vertical_check.py": "107aa45a245c1b6332ee7f95f2efc9f4ab4139a8e8e9d6ed2cbaf5b36938feb8",
+    "author/proof.txt": "4dc4516e9c43daf1874c694c27dce348e09340f3880bf69115318206e23fd67a",
+    "author/unanimous-all-syndromes.txt": "ae08dc26e5c057bc4fd47d8ce76d535e70bbc73faaf925f65ca183182a8e291b",
+    "independent-audit.txt": "14eae6dc877abb939f83fb3e7ac9b0cb5784377228e6c283d91aa80f6a101471",
+    "independent_replay.py": "8453bf31662586d6f1265c3402be2e830bda1583a57616204cce644a4357f3ee",
+    "independent-result.json": "f0ec4d8f07d4c6cd01915d7d12eb9313f1cd00540222bda26d5747205802f67a",
+    "replay-witnesses.json": "bc9052fa38d9bd13292dea54cd2cba18610224c39786d77f7ee060537c7f8404",
+    "source-pin-audit.json": "4479940b5d9ba119f817736de3ea733aae1178e03976ae9d2ec9208f1253a90d",
+    "author-replay-readback.json": "374b71075b49ff60e54f4354ba11111eb661a05f04d869ace266253468abf509"
+  },
+  "sequential_predecessors": {
+    "delivery-petz-dimension": {
+      "receipt_sha256": "aef288b82f4d8fa858a8a28241b201053931e4b078180cf1d48aacf6b7f2314f",
+      "merge": "be7a6cb6df17b7e1b0a313af216166e9c958711d",
+      "request_comment": "https://github.com/the-omega-institute/trureturing-requests/issues/1751#issuecomment-7604958752",
+      "first_dev_accepted": true,
+      "worktree_removed": true
+    },
+    "delivery-wu-polar": {
+      "receipt_sha256": "9dab67f78a1faf2949bcebff0bd41660ba9f0fb6dc5c87baeb07d94bca522b37",
+      "merge": "affc336ac15d53692ef543dfdf1cc2783dab53a4",
+      "request_comment": "https://github.com/the-omega-institute/trureturing-requests/issues/1256#issuecomment-7605113973",
+      "first_dev_accepted": true,
+      "worktree_removed": true
+    },
+    "delivery-q61-mixed": {
+      "receipt_sha256": "26be26a6f2c5cd3fbd8c725e72801d4480aaa16bf37e2fe2c75d93533f79b0bb",
+      "merge": "b526af2e689105b9f71adeee45057c910913c480",
+      "request_comment": "https://github.com/the-omega-institute/trureturing-requests/issues/1930#issuecomment-7605381335",
+      "first_dev_accepted": true,
+      "worktree_removed": true
+    }
+  },
+  "requirements": "Python 3.9+ standard library, assertions enabled",
+  "python_runtime": "3.9.6",
+  "commands": [
+    "python3 -I -B independent_replay.py"
+  ],
+  "author_early_checker": "Preserved verbatim as historical evidence. Its original relative dependency is the \u00a755 program with SHA-256 06094a96d392f7aaa25305eef74e29c947d8a315eaa5f54cd2db7064a0a795e4 and its saved result. It was rerun in its original research layout; stdout was byte-identical. The new independent executable is self-contained and imports no author code.",
+  "authorship": "First Codex author: common-row early endpoint proof/checker; root: complete other-unanimous and marked closure; separate publication owner: fixed-pin audit, exact original-coordinate replay and combined full proof. No new delegated agent.",
+  "pro_review": {
+    "available": false,
+    "failure": "context_length_exceeded / prompt_too_long@typing",
+    "approval_claimed": false
+  },
+  "scope_correction": "Response equality is asserted at the specified prime-power precision. Section 56 fixed pair/CSS count is not used as an adaptive full-current bound. Original conditional-source unfinished statements remain historical; new combined append closes their question.",
+  "scope": "Exact unrestricted full-current cap 56 on the literal native fixture for every d>=2, including private-seed scope. Entire original ambient response cap 56 at p^k via Proposition 45.8. No scalar change, attached forest generalization, adaptive quantum recovery, Lean/kernel or frozen claim.",
+  "evidence": "18924 static words, 3669 separate exhaustive marked lists, exact unanimous counts, genuine physical capacity/distance. Finite tests corroborate universal proofs."
+}

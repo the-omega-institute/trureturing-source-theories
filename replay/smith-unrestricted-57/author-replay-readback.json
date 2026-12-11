@@ -1,0 +1,6 @@
+{
+  "author_replay_exact_stdout": true,
+  "program_sha256": "107aa45a245c1b6332ee7f95f2efc9f4ab4139a8e8e9d6ed2cbaf5b36938feb8",
+  "result_sha256": "7532f5f7a71398eddf394424ad6341f1a587b84d08b23a2bb9288769f66798e5",
+  "invoked_old_minimax": false
+}
