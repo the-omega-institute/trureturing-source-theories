@@ -1,0 +1,110 @@
+Verdict: APPROVE the restricted exact-value theorem, with the loop-domination justification completed below. No claim of resolving unrestricted Q6.1 or Q6.2 is approved.
+
+Independent review target and provenance
+
+Read-only Theory HEAD was f7793740bb84fe42c7b0242c5f57b55d00445f38. I read §§213.1–213.6 of docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_V.md, including the literal critical matrices, both-coordinate Y permutation, all five charged preparations, return, loop, chamber and fixture. The manuscript SHA-256 is 265b8592776fe92486aa3c55f6b9684e601daa2f8d17e0b45332b3b96afd7bb6.
+
+I checked the original Meyerovitch–Young arXiv:2603.21449v1, §4 equation (6), its endpoint-aware concatenation identity, and Questions 6.1–6.2. The original displayed definition is
+  V_n = max_{p in W_n(H)} min_{q in W_n(G)} sum_i P(q_i,p_i),
+  V = lim_n V_n/n.
+Alice chooses her whole walk before Bob chooses his whole responding walk. Q6.1 asks for a terminating exact algorithm for arbitrary primitive G,H with Q(sqrt(2))-valued P, and asks whether their value always belongs to that field. The paper's integer/rational theorem does not answer this question. Free endpoints are the original convention; the independently prescribed starts below are an additional verified conclusion. The displayed definition, rather than a prose graph-label typo, fixes Bob's graph.
+
+Original sources read locally:
+  /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/compact-petz-and-open-q61-dec11/q61/arxiv-2603.21449v1.html
+  /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-frontiers-dec10/q61-asymmetric-toll-review/pinned-sources/arxiv-2603.21449v1.tex
+The latter SHA-256 is 8a1eabed4a8769df3a65d7053241dd17b161d9bb3621218c768dea0e0145f7b8. The saved original v1 PDF at renewal-wu-compression-dec11/q61/arxiv-2603.21449v1.pdf under the same research root has SHA-256 070d7a95af3e44e2a656d160b02c4a0696bdedd1cea1e71f3552bcf2d3c736b1. Source URL: https://arxiv.org/html/2603.21449v1 . These are version-specific original-scope checks, not a priority search or a claim about later literature.
+
+The reviewed author proof.txt SHA-256 is 88ebfb80c86bd84f549b8a556a5d1c26313249eefc940fa0f48a926551e45f22. The saved affine_certificate.json was copied byte-for-byte into this review directory, SHA-256 850023967a251efb0a39d8d222f21f16d6ffa4fb34a16ffba28c921b854143b9. No author Python script was imported, executed or used as the verifier implementation. I read the claimed proof and certificate; this is an independent implementation and derivation, not a blind review or extra-seat consensus.
+
+Approved theorem, with all parameters and clocks fixed
+
+Use exactly the eleven duration-one Alice edges and nine Bob transitions of (213.1)–(213.2). Alice has four critical and five preparation edges A->B, forced R:B->A and L:A->A. Bob has all transitions between 0,1,2. The Alice adjacency [[1,9],[1,0]] has strictly positive square; the preparation-free adjacency [[1,4],[1,0]] also does. Bob's adjacency is positive. The preparations retain the column shifts and replace the local coupling entry -u by 1 before subtracting 10; the fifth is R-10. Y exchanges indices 1 and 2 in BOTH matrix indices, including the column shifts.
+
+Let s be the positive sqrt(2), ell=1/3, and let (t,r,b,v) lie anywhere in the CLOSED real box of sup-norm radius 1/10000000 about
+  (1/4+2s/15, 1/5, 1/2+s/5, 1/25).
+The whole box satisfies all 23 atomic strict comparisons in (213.3). This box has four independent real parameter directions; ell is fixed. Put
+  lambda = 6/23 - b/3 < 0   (per TWO physical edges),
+  V = lambda/2 = 3/23 - b/6 (per ONE physical edge).
+For every n, for each independently prescribed/free Alice start and prescribed/free Bob start, with both terminals free, the maximized offline horizon score is
+  H_n = n V + O(1).
+The constants can be chosen uniformly over this compact box and the finitely many start conventions. In particular the original free-start game has this value. At the fixture,
+  V = 13/276 - sqrt(2)/30.
+For parameter inputs in Q(sqrt(2)) this gives two exact rational output coefficients and a terminating exact comparison with any Q(sqrt(2)) threshold, including equality. The same analytic identity holds for real parameters in the box; no general exact-real input algorithm is asserted.
+
+Independent finite verification
+
+Replay from this directory with:
+  python3 -B independent_verify.py > replay.json
+An optional first argument selects a certificate path. Use ordinary Python execution, without -O (the verifier uses assertions). Only the standard library is needed. The verifier embeds the literal matrix formulas independently and reads only the certificate JSON. Every affine form uses the order (1,t,r,b,v); the 99 stored coefficient vectors are grouped consecutively into 33 columns with three Bob coordinates each. The stored pair_rate string is checked against the independently specified lambda, not evaluated as code.
+
+For a rational affine form f=f0+ft*t+fr*r+fb*b+fv*v, the verifier computes its EXACT whole-box minimum as
+  f(center) - (|ft|+|fr|+|fb|+|fv|)/10000000.
+This is the minimum over the entire box, not a sampled or floating-point estimate. The center lies in Q(sqrt(2)); opposite-sign coefficients of a+b*sqrt(2) are compared by the exact rational sign of a^2-2b^2. All subsequent comparisons and affine identities are exact. The branches used in the literal min/max formulas are justified by the separately checked strict inequalities 0<t,b<1.
+
+The replay passes:
+  23 strict chamber comparisons and lambda<0;
+  33 affine columns, one zero column, 132 unique (column,pair) transitions;
+  396 upper actual-two-edge-path inequalities;
+  621 lower path competitor inequalities, then the affine eigenidentity;
+  45 preparation-entry bounds, 45 preparation-return bounds,
+  45 final-preparation bounds, 27 loop-replacement path bounds;
+  return nonnegativity and row-minimum zero;
+  8 actual reset cases (Alice A or B times free/0/1/2 Bob starts).
+Free Alice start can choose A, so these cases also give all 12 independently prescribed/free combinations. The 621 count is 23 steps times 3 output coordinates times 9 predecessor/intermediate competitors, including the 69 selected paths themselves. replay.json records a selected actual path and resulting affine row for every destination at every lower step, as well as counts and exact positive margins.
+
+Why the finite upper certificate proves the infinite word bound
+
+Treat S as a row with at least one finite coordinate; the other coordinates may be +infinity. Write (S M)_q=min_p(S_p+M_pq). For a critical edge e, A_e=M_e R is its actual two-edge min-plus product. Write c_j for a fixed certificate column. A witness record is [j,e,i,paths]. It chooses ONE dominator i for the entire pair (j,e), before considering any predecessor p. Its p-th path [k,l] is the genuine Bob path p->k->l, with cost
+  M_e(p,k)+R(k,l)+c_j(l) <= lambda+c_i(p).
+All three predecessor inequalities use that same i. They hold throughout the box. Thus A_e c_j <= lambda*1+c_i componentwise. A witness need not minimize and the columns need not remain true products of their discovery words. Neither is needed.
+
+Define Phi(S)=max_j min_p(S_p+c_j(p)). The zero column gives min S<=Phi(S); finiteness of the columns gives Phi(S)<=min S+C on the whole box, including singular initial rows. By associativity of the actual path minima,
+  Phi(S A_e)
+    = max_j min_p(S_p+(A_e c_j)_p)
+    <= lambda+Phi(S).
+Consequently every word of m critical-return pairs satisfies
+  min(S A_word) <= m*lambda+Phi(S).
+There is no interchange of Alice's max with Bob's whole-path min, no restart of Bob at pair boundaries, and no finite-reachable-row hypothesis. This is a value bound; the 33 columns are not an exact finite-state scorer for every word.
+
+Physical preparations, loops, initial returns and odd horizons
+
+For each preparation U, U(p,j)<=-7 on the box and R(j,j)=0. The diagonal path therefore proves (U R)(p,j)<=-7<=-2=(L L)(p,j). Replacing a preparation-return block by two L loops increases the componentwise response row and preserves its physical length. A final unmatched preparation is componentwise <=L and can be replaced at the same length.
+
+For the next replacement the inequality direction is reversed: L<=M_Xminus R. Here the proof.txt sentence about just choosing k=j is insufficient on its own, since exhibiting one expensive path does not lower-bound a minimum. The complete justification is that EVERY X-minus literal entry is >-1 throughout the box and EVERY R entry is nonnegative. Therefore EVERY path M_Xminus(p,k)+R(k,j) is >-1. The independent replay explicitly checks all 27 such inequalities. Replacing any one L by the legal pair X-minus R increases the row and adds one physical edge. This completes the local proof without modifying the target or certificate.
+
+If Alice starts at B, retain the actual row S'=S R and remove that one forced initial R from the remaining spelling. At A take S'=S. After preparation replacements the word consists of L loops, critical-return pairs and possibly one final critical edge. Replace its q loops by X-minus R. Complete a final critical edge by R if necessary. Every row of R has minimum zero, so appending R preserves the TRUE free-terminal minimum. If delta is the initial-B indicator and epsilon the final-completion indicator, the resulting pair word has
+  2m = n-delta+q+epsilon >= n-1.
+All replacements increase the score. Since lambda<0,
+  F(original word;S) <= m*lambda+Phi(S')
+                     <= n*lambda/2 + Phi(S')-delta*lambda/2.
+This handles arbitrary preparation/loop counts, singular Bob starts, both Alice starts, odd n and every final edge. The possible S' are finite in number for the stated start conventions, so the bound is uniform. Small/empty horizons are absorbed into the constant. Negative lambda is essential for this direction of the duration argument.
+
+Periodic lower attainment, with no fictitious entry state
+
+Let E=(0,1,b-v). The 23-pair word is encoded by
+  ---+----+---+----+---+-
+where each sign means the corresponding literal Y-minus or Y-plus edge FOLLOWED BY the forced R. Its physical period is 46 edges. At each step the independent verifier chooses one path at the exact center for each destination, then proves its cost <= every one of the nine candidate costs throughout the box. These comparisons certify the actual row minimum and propagate affine rows. The final coefficient identity is
+  E A_word = E + 23*lambda*1.
+It is an identity of rational affine coefficients, not only a center evaluation.
+
+E is a comparison eigenrow; it need not be physically prepared. The chamber implies 0<b-v<1, so its coordinates lie in [0,1]. An actual L from A, or R L from B, sends any of the stipulated Bob starts to the constant row (-1,-1,-1) with its true scalar. Then
+  E-2*1 <= (-1,-1,-1) <= E-1*1.
+Min-plus monotonicity and common-additive equivariance propagate this sandwich through every repetition, giving the lower rate lambda/2. Each incomplete period has at most 45 edges. The finite literal costs have a uniform absolute bound on the compact parameter box, so partial periods and the one/two-edge reset only add a uniformly bounded error at EVERY physical horizon. This supplies the matching lower bound for all start conventions. From free Alice start A the pure periodic word also has this asymptotic rate from the zero Bob row by the same sandwich. A prescribed singular Bob row becomes finite after one period, which likewise proves pure-periodic attainment from A without a reset if desired. Starting B requires its forced prefix. No assertion that every finite prefix is horizon-optimal is made.
+
+Theory PR interpretation and remaining quantifiers
+
+Publish the theorem with the explicit matrix family, four-parameter closed box, ell=1/3, positive field embedding, free terminals, physical one-edge clock and exact offline max/min order. Include the affine coordinate convention and single-dominator quantifier order, the actual path meaning of each witness, the displayed Phi argument, the completed ALL-path loop justification, and the negative-rate duration inequality. Preserve the literal author proof/certificate bytes if archived and link this correction instead of silently rewriting their provenance. The verifier and copied certificate form a portable replay; replay.json is the observed successful exact output, not Lean/kernel verification.
+
+The new conclusion determines the actual optimized value where §213.4 previously supplied only lower rates, and shows an asymptotically optimal periodic Alice word. At the fixture it is strictly greater than the earlier r_P=-13*sqrt(2)/450: the difference is 13/276-sqrt(2)/225>0 (exact squared-rational comparison). Combined with the existing pinned §213.3 theorem for this IDENTICAL physical game, this separates exact optimized-value computation and periodic attainment from its deterministic all-word fixed-clock state obstruction. The latter theorem is inherited from §213; its entire all-k argument was not independently re-certified in this new replay.
+
+Remaining original quantifiers: arbitrary primitive graph pairs, arbitrary Q(sqrt(2))-valued payoff functions, a terminating algorithm for all such inputs, and universal field membership remain OPEN here. Outside this box, and without the fixed literal graph/payoff family, no optimized-value formula is proved. The broad chamber (213.3) alone is not certified to have this same optimizer. The 33-column certificate proves inequalities rather than finite exact evaluation of all words. The original Q6.2 soficity and periodic-point questions for the specific shift Y-dagger of equation (19) are not answered by this asymptotic Alice-word result. No arbitrary-real exact algorithm, formal Lean proof or priority claim is supplied.
+
+Scope and cleanup: review evidence only. No Theory file, source ledger or author input was changed; no publishing, Lean build, extra seat, clone or worktree was used. This persistent review directory retains the requested audit, independent verifier, byte-identical certificate and replay output as acceptance evidence. No disposable build/download tree was created, and no cleanup of another owner's files was attempted. The runner-owned attempt directory receives only the required worker-owned result envelope and completion sentinel.
+
+Final replay and integrity checks
+
+The final ordinary-Python exact replay exited 0. It additionally checks that the eigenrow coordinate b-v stays strictly between 0 and 1 over the box and that the center value strictly exceeds the prior periodic lower rate. An inconsistent affine-column mutation and a changed attaining word were both rejected in memory; no mutation was saved. The copied certificate was verified byte-identical to the author input.
+Final read-only git status was clean, HEAD remained f7793740bb84fe42c7b0242c5f57b55d00445f38, and the manuscript hash remained unchanged.
+independent_verify.py SHA-256 0ebd43fe38a1a5743c01e6ed438af2c53e229e1969bd571f1d66f8475bbcf274
+affine_certificate.json SHA-256 850023967a251efb0a39d8d222f21f16d6ffa4fb34a16ffba28c921b854143b9
+replay.json SHA-256 8bcb91621a9aeec4de317b850a5e070d3b51499e8027c163b44f56e68b0e4416

@@ -1,0 +1,48 @@
+### 214.1. Literal original game and two certified closed domains
+
+Keep Bob's complete directed graph on $0,1,2$, including loops, and all eleven duration-one Alice edges: four critical edges $X_+,X_-,Y_+,Y_-:A\to B$, five charged preparations $A\to B$, the compulsory return $R:B\to A$, and $L:A\to A$. For local indices $(0,\mathrm{active},\mathrm{parked})$, angle $\theta$, toll $u$, and $a=\theta$ or $\theta-1$, set
+
+$$
+C_u(a)=\begin{pmatrix}0&\min(1,1-a)&1\\-\max(0,-a)&0&1\\0&-u&0\end{pmatrix},\qquad
+M(a)_{ij}=C_u(a)_{ij}+(-a,2a,-a)_j/3.
+\tag{214.1}
+$$
+
+X uses $(\theta,u)=(t,r)$; Y uses $(b,v)$ and exchanges indices $1,2$ in BOTH rows and columns, including the shifts. The return and loop are
+
+$$
+R=\begin{pmatrix}0&1&1\\0&0&1\\0&1&0\end{pmatrix},\qquad L_{ij}=-1.
+\tag{214.2}
+$$
+
+Each critical preparation replaces the local entry $-u$ in $C_u$ by $1$, retains its shifts, and subtracts $10$ from every entry; the fifth is $U_I=R-10$. Thus all 99 original payoffs are retained. Original/core Alice adjacencies are $\left(\begin{smallmatrix}1&9\\1&0\end{smallmatrix}\right)$ and $\left(\begin{smallmatrix}1&4\\1&0\end{smallmatrix}\right)$, whose squares are positive; Bob's adjacency is positive. These are the original primitive graphs, with the original physical clock.
+
+Write $s=\sqrt2>0$, $\ell=1/3$ and
+
+$$
+p_0=(t_0,r_0,b_0,v_0)=\left(\frac14+\frac{2s}{15},\frac15,\frac12+\frac{s}{5},\frac1{25}\right).
+\tag{214.3}
+$$
+
+Define two CLOSED real parameter domains:
+
+$$
+\begin{aligned}
+\mathcal B&=\{(t,r,b,v):\|(t,r,b,v)-p_0\|_\infty\le1/16000\},\\
+\mathcal E&=\{(t,r,b,v): |t-t_0|,|r-r_0|,|v-v_0|\le10^{-7},\quad18/23\le b\le b_0+10^{-7}\}.
+\end{aligned}
+\tag{214.4}
+$$
+
+They overlap in a full-dimensional center neighborhood. Every point satisfies every strict comparison (213.3), so both orientations remain in the two-below-angle chamber. No conclusion is extrapolated to the rest of that chamber.
+
+For a conditional Bob row with at least one finite entry, use
+
+$$
+T_e(S)_j=\min_i(S_i+M_e(i,j)),\quad F(w;S)=\min_jT_w(S)_j,\quad
+H_n=\max_{w\text{ legal},\ |w|=n}F(w;S_{\rm initial}).
+\tag{214.5}
+$$
+
+Free Bob start means $S_{\rm initial}=0$; prescribed start means one zero and two $+\infty$ entries. Alice's start is independently prescribed at A or B, or free; both terminals are free. Dynamic programming in (214.5) follows by splitting a whole responding walk at its final edge. It preserves all Bob endpoints and never restarts Bob between blocks.
+

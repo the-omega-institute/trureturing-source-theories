@@ -1,0 +1,63 @@
+### 214.2. A whole-word upper certificate and physical duration reductions
+
+Proof of Theorem 214.1. Put $\lambda=2V=6/23-b/3$ and let $A_e=M_e\otimes R$ be the literal min-plus product for each critical pair $[e]=eR$. The portable replay directory [q61-affine-optimum](../../../replay/q61-affine-optimum/) contains two finite certificates obtained independently: the author's embedded rational affine columns and paths in [author_replay.py](../../../replay/q61-affine-optimum/author_replay.py) for $\mathcal B$, and the coordinator's [affine_certificate.json](../../../replay/q61-affine-optimum/affine_certificate.json) for $\mathcal E$ and its center subbox. Each has 33 columns $c_j$, including the zero column. Every coordinate is a rational affine form in the order $(1,t,r,b,v)$.
+
+For EACH column j and EACH critical label e, ONE dominator $D_e(j)$ is chosen before considering the three input coordinates. For each input coordinate i, its stored pair $(k,l)$ is an actual Bob path $i\to k\to l$, satisfying
+
+$$
+M_e(i,k)+R(k,l)+(c_j)_l\le\lambda+(c_{D_e(j)})_i.
+\tag{214.9}
+$$
+
+These are 396 inequalities per certificate. The exhibited paths need not minimize. Since the actual pair minimizes over all nine paths, (214.9) implies $A_ec_j\le\lambda\mathbf1+c_{D_e(j)}$. Set
+
+$$
+\Phi(S)=\max_j\min_i(S_i+(c_j)_i).
+\tag{214.10}
+$$
+
+The zero column and uniformly bounded columns give $\min S\le\Phi(S)\le\min S+C$, also for singular rows. Associativity of finite path minima, with the SAME incoming Bob coordinate retained, gives
+
+$$
+\Phi(T_{eR}(S))=\max_j\min_i(S_i+(A_ec_j)_i)\le\lambda+\Phi(S).
+\tag{214.11}
+$$
+
+Hence every m-pair word has score at most $m\lambda+\Phi(S)$. This bounds Alice's entire outer maximum at all lengths; it uses neither forward reachable-row finiteness nor an interchange of the two players' choices.
+
+The continuum checks are exact. For $f=f_0+f_tt+f_rr+f_bb+f_vv$, its minimum on $\mathcal B$ is
+
+$$
+f(p_0)-\frac{|f_t|+|f_r|+|f_b|+|f_v|}{16000}.
+\tag{214.12}
+$$
+
+On $\mathcal E$, choose $b_*=18/23$ if $f_b\ge0$, otherwise $b_*=b_0+10^{-7}$; the minimum is
+
+$$
+f(p_0)+f_b(b_*-b_0)-10^{-7}(|f_t|+|f_r|+|f_v|).
+\tag{214.13}
+$$
+
+Both expressions lie in K. Opposite signs in $a+bs$ are decided by exact rational square comparison; no floating-point tolerance decides an inequality. Zero identities and path ties are retained, including all boundary contacts. The larger-box replay finds 102 identically zero upper slacks and 294 strictly positive ones. The independent replay checks the coordinator certificate without importing its discovery or author code; [extended_verify.py](../../../replay/q61-affine-optimum/extended_verify.py) changes only the domain minimum (214.13) and the rate test from negative to nonpositive.
+
+The original preparations and loops require physical comparisons. Every preparation U satisfies $U\le L$ and $U\otimes R\le L\otimes L$, entrywise on both domains: a preparation entry is at most $-7$, and the return's diagonal is zero. Thus a preparation-return may be replaced by LL at the SAME duration; a final unmatched preparation may be replaced by L because Alice's terminal is free. Prefix/suffix monotonicity preserves this comparison, including singular Bob starts. Conversely core words are original words, so original and core optimized scores agree at every horizon.
+
+For the remaining loops, $L\le M_{X_-}\otimes R$ holds because EVERY literal $X_-$ entry exceeds $-1$ and EVERY return entry is nonnegative. The independent verifier checks all 27 paths. Exhibiting only one expensive path would not prove this lower bound on a minimum. Replace each of q loops by $[X_-]$, increasing the row and adding q physical edges. Retain the actual initial row $S'=S$ at A or $S'=T_R(S)$ at B; let $\delta\in\{0,1\}$ mark that forced initial R. Complete an unmatched final critical edge by R if needed, marking $\epsilon\in\{0,1\}$; R preserves the true minimum. The resulting pair word has
+
+$$
+2m=n-\delta+q+\epsilon\ge n-1.
+\tag{214.14}
+$$
+
+Throughout $\mathcal B$, $\lambda<0$; throughout $\mathcal E$, $\lambda\le0$. Therefore its upper bound $m\lambda+\Phi(S')$ is at most $nV+O(1)$ uniformly. This duration argument remains valid at $\lambda=0$ and includes arbitrary loop counts, preparations and odd horizons.
+
+For the sharper bound on $\mathcal B$, the author's columns satisfy $\min S\le\Phi(S)\le\min S+1/3$ and $\Phi(0)=0$. Thus $\Phi(T_L(S))=\min S-1\le\Phi(S)-1$. If a core word starting at A has k pairs after hypothetically completing its final critical edge, l loops and final-completion indicator $\epsilon$, its real length is $n=2k+l-\epsilon$ and
+
+$$
+F(w;S)\le k\lambda-l+\Phi(S)\le(n+\epsilon)V+l(-1-V)+1/3\le nV+1/3.
+\tag{214.15}
+$$
+
+Here $-1/6<V<0$ on the entire larger box. At B the initial R preserves minimum zero, giving $H_n\le nV+1/3-V<nV+1/2$. Empty horizons and free Alice starts obey the same bound. These numerical column/slope checks are part of the larger-box replay and are not presumed for $\mathcal E$.
+

@@ -1,0 +1,53 @@
+{
+  "theory_pin": "f7793740bb84fe42c7b0242c5f57b55d00445f38",
+  "append": "214 only; previous manuscript bytes preserved",
+  "source": {
+    "authors": [
+      "Tom Meyerovitch",
+      "Aidan Young"
+    ],
+    "title": "Rationality and computability of the covering radius for sofic shifts",
+    "arxiv": "2603.21449v1",
+    "submission": "2026-03-22T23:37:47Z",
+    "license": "CC BY 4.0",
+    "url": "https://arxiv.org/html/2603.21449v1",
+    "snapshot": "replay/q61-206/arxiv-v1.html",
+    "snapshot_sha256": "584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543",
+    "scope_read": [
+      "section 4 equation (6)",
+      "Questions 6.1 and 6.2"
+    ],
+    "metadata_snapshot": "replay/q61-206/arxiv-current.html",
+    "priority_claim": false
+  },
+  "contributors": {
+    "author": "Codex research author, q61/proof.txt: larger closed 1/16000 box, explicit all-horizon constants, pressure consequence",
+    "coordinator": "Independent coordinator derivation, q61-centered/proof.txt and q61-zero-face/supplement.txt: exact center certificate and closed zero-face extension",
+    "reviewer": "Independent Codex mathematical audit; terminal exit 0; literal verifier imports no author code; center radius 1/10000000 only",
+    "publisher": "Publication owner: author replay and proof inspection, independent center replay and exact domain-extension replay; linked all-path loop justification"
+  },
+  "certificate_domains": {
+    "author_replay.py": "closed sup-norm radius 1/16000, all starts, nV-3 <= H_n <= nV+1/2",
+    "independent_verify.py": "closed sup-norm radius 1/10000000, all starts, nV+O(1)",
+    "extended_verify.py": "t,r,v within closed 1/10000000; b in [18/23,b0+1/10000000], all starts, nV+O(1) only"
+  },
+  "value": "(18-23*b)/138",
+  "lean_status": "ordinary proof candidates; no Lean/kernel verification or freezing",
+  "remaining": "arbitrary primitive-graph Q6.1 algorithm and field membership; rest of two-below chamber; Q6.2",
+  "repository_license": "Apache-2.0",
+  "preserved_files_sha256": {
+    "independent_verify.py": "0ebd43fe38a1a5743c01e6ed438af2c53e229e1969bd571f1d66f8475bbcf274",
+    "author_replay.py": "93b2e5d9c8ae59f659848ad8aa0bf989c905963e2e66501a77f78c26f5221786",
+    "affine_certificate.json": "850023967a251efb0a39d8d222f21f16d6ffa4fb34a16ffba28c921b854143b9",
+    "extended_verify.py": "35d1a65de54bff946b895ec913380832ebed182e2044bffaa252241e69f96808",
+    "zero-face-supplement.txt": "bee14f006876b7155ba4880fdfb77197ff9ef4f9bd3cf1fe8a822a069f2c3d7a",
+    "author-proof.txt": "5505106352361e3f4894e4eca17bc03533a9292e3f504371252339e44d61ce4d",
+    "coordinator-proof.txt": "88ebfb80c86bd84f549b8a556a5d1c26313249eefc940fa0f48a926551e45f22",
+    "independent-audit.txt": "8bacacfdfdbec92a220e8642cc722f1bff13763874f6e2607be442747eda60fe"
+  },
+  "original_derivation_inputs_sha256": {
+    "q61-centered/affine_verify.py": "4240489f654ccea7ccdfa1c03e3312300729e678ce9773f3f5f6f0f15aaa3d53",
+    "q61-centered/affine_certificate.json": "850023967a251efb0a39d8d222f21f16d6ffa4fb34a16ffba28c921b854143b9",
+    "q61-zero-face/extend_box.py": "66467d14ca40c418ffb428b574b8b74cb407c5154dc7c9cb79f3610901f078ac"
+  }
+}

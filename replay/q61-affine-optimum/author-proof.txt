@@ -1,0 +1,468 @@
+EXACT OPTIMIZATION IN THE TWO-BELOW NATIVE RETURN CHAMBER
+11 December 2026. Ordinary mathematical proof and finite exact certificate.
+Theory pin: f7793740bb84fe42c7b0242c5f57b55d00445f38.
+
+RESULT
+
+There is a four-dimensional open box, centered at the literal fixture of
+pinned section 213, on which the full original eleven-edge offline game
+has the closed exact value
+
+                         V = tau = (18-23b)/138.                    (1)
+
+The box is explicit. With s=sqrt(2)>0 set
+
+ p*=(t*,r*,b*,v*)=(1/4+2s/15, 1/5, 1/2+s/5, 1/25),
+ epsilon=1/16000,
+ B={p in R^4 : max_i |p_i-p*_i| < epsilon}.                         (2)
+
+The proof also holds on its closed box. In particular B is genuinely
+open in all four physical parameters, not a common-angle or fixed-toll
+slice. It is contained in the strict native return chamber of section
+213, with ell=1/3. For independently prescribed or free Alice and Bob
+starts, both terminal vertices free, and every integer n>=0,
+
+                  n tau - 3 <= H_n <= n tau + 1/2.                 (3)
+
+Here H_n is Alice's maximum over all legal length-n physical words of
+Bob's minimum over all whole responding length-n walks. The five charged
+preparations, the loop, and unmatched final critical edges are included.
+An actual eventual periodic optimizing word is L Q^infinity from Alice
+A, or R L Q^infinity from Alice B, where brackets mean an original
+critical edge followed by its compulsory physical R:
+
+ Q=[Y+][Y-]^3 [Y+][Y-]^4 [Y+][Y-]^3 [Y+][Y-]^4 [Y+][Y-]^4.           (4)
+
+There are 23 pairs and 46 physical edges in Q. Bob still has all three
+vertices and all nine directed edges; no Bob path is fixed by fiat.
+At the central fixture,
+
+                  V=(65-46sqrt(2))/1380
+                   =13/276-sqrt(2)/30 <0.                         (5)
+
+For represented p in B intersect Q(sqrt(2))^4, (1) gives finite-time
+exact value output, membership in Q(sqrt(2)), and comparison with every
+represented closed threshold z, including equality: compare 18-23b with
+138z. Membership in this explicit box can also be tested by four exact
+field absolute-value comparisons. For this fixed finite certificate, exact
+verification and threshold comparison take polynomial bit complexity in
+the represented input coefficient lengths: there are only constantly many
+rational field operations and comparisons, each with polynomial-sized
+integer operands. This is a subcase of Q6.1, not an algorithm for arbitrary
+graph pairs. Equation (3) is a bounded-error finite-horizon statement; neither
+H_n=n tau nor a finite quotient computing every H_n is asserted.
+
+WHAT IS ADVANCED RELATIVE TO THE PIN
+
+Sections 208--212 give finite mixed-quadrant/renewal results, with the
+other axis at or above its angle, and preceding sufficient no-mixing
+regions. Section 213 has two below-angle axes and an infinite actual
+normalized-row orbit at exactly the center (2). Its same-time residual
+argument excludes deterministic additive scoring of every native word;
+it does not exclude exact optimization of Alice's outer maximum. The
+pinned section explicitly leaves its full optimized value unidentified.
+The upper certificate below applies to every word and identifies that
+value in a full-dimensional neighborhood. It is not an inference from
+a periodic lower bound. The 33-column potential is a finite proof of a
+uniform inequality; it does not evaluate arbitrary word scores and does
+not contradict the section 213 residual obstruction. At the center the
+old irrational return ratio and the new exact optimum coexist.
+
+1. SOURCE GAME AND LITERAL PHYSICAL MATRICES
+
+The offline cached arXiv:2603.21449v1 is Meyerovitch--Young, Rationality
+and computability of the covering radius for sofic shifts. Its displayed
+formula (6), preceding Theorem C, maximizes Alice's whole H-walk before
+minimizing Bob's whole G-walk. Q6.1 asks exact computation and field
+membership for arbitrary primitive graph pairs with Q(sqrt(2)) payoffs.
+The adjacent H/H prose typo is resolved by that displayed formula. Only
+offline original-source checks were made in this attempt; no independent
+priority claim or claim about later publications is made.
+
+Alice has vertices A,B. Critical edges X+,X-,Y+,Y- go A to B; R:B to A
+is compulsory. L:A to A has all nine costs -1. Bob's graph is the complete
+directed graph on 0,1,2, including loops. In local indices
+(0,active,parked), for angle theta, toll u and h=theta or theta-1, use
+
+ C_u(h) = [[0,min(1,1-h),1],[-max(0,-h),0,1],[0,-u,0]],
+ M(h)_ij = C_u(h)_ij + (-h,2h,-h)_j/3.                             (6)
+
+X uses (theta,u)=(t,r). Y uses (b,v), exchanging indices 1,2 in BOTH
+rows and columns, including the shifts. Retain
+
+ R=[[0,1,1],[0,0,1],[0,1,0]],       L_ij=-1.                        (7)
+
+For each critical edge there is a charged preparation A to B: replace
+its local C entry -u by 1, then subtract 10 from all nine entries. The
+fifth preparation is U_I=R-10, also A to B. These are precisely the eleven
+original Alice edges and 99 payoffs. Every physical edge has duration one.
+Alice's full/core adjacencies are [[1,9],[1,0]], [[1,4],[1,0]]; their
+squares are strictly positive. Bob's adjacency is already positive.
+All original primitive graph hypotheses are preserved.
+
+For a row S with finite minimum (possibly +infinity at some coordinates),
+
+ T_e(S)_j=min_i(S_i+M_e(i,j)),     F(w;S)=min_j T_w(S)_j.             (8)
+
+Free Bob start is S=0; prescribed start h has S_h=0 and the other two
+coordinates +infinity. Splitting a whole Bob walk at its last edge proves
+(8) by induction. Intermediate normalization or a potential below never
+restarts Bob or observes his actual vertex. Alice's fixed infinite word
+(4) is chosen before any responding Bob walk.
+
+For every such row, R preserves its minimum and produces
+(min S)1+(0,x,y), with x,y in [0,1]. This follows directly from (7): its
+first column is all zero; its other two column minima lie between min S
+and min S+1. Also T_L(S)=(min S-1)1. The maps commute with scalar shifts
+and preserve coordinatewise order, including nonempty singular rows.
+
+2. THE FINITE TROPICAL SUPER-EIGENFUNCTION CERTIFICATE
+
+Put lambda=2tau=(18-23b)/69 and A_e=M_e tensor R, where tensor is min-plus
+multiplication. Appendix A freezes 33 affine columns c_0,...,c_32. Define
+
+             H(S)=max_{0<=j<33} min_i(S_i+(c_j)_i).                (9)
+
+Appendix B gives, for every j and each of the four critical labels e,
+a dominator D_e(j), and three literal two-edge Bob paths i -> k -> l.
+For the listed path for source i the following affine slack is
+nonnegative on the entire closed box (2):
+
+ lambda+(c_D)_i - M_e(i,k) - R(k,l) - (c_j)_l >=0.                 (10)
+
+All 396 inequalities have been checked exactly; 102 are polynomial
+identities and 294 have strictly positive minimum on the closed box.
+Since the min-plus product takes the minimum over all nine such paths,
+(10) implies, coordinatewise,
+
+                      A_e c_j <= lambda 1+c_D.                   (11)
+
+The exhibited paths need not be minimizing. Consequently there is no
+unstated branch-stability assumption in this upper certificate.
+Row/column duality and (11) give, for every incoming conditional row,
+
+ H(T_eR(S)) = max_j min_i(S_i+(A_e c_j)_i)
+             <= lambda + H(S).                                 (12)
+
+This applies to arbitrary words, arbitrary real rows, and all ties.
+The zero column c_32 is included. Every column coordinate is <=1/3 and
+every column has a coordinate <=0, throughout the same closed box. Hence
+
+             min S <= H(S) <= min S+1/3,       H(0)=0.            (13)
+
+These 132 additional affine comparisons are part of the replay. In
+particular (12) controls the outer maximum, without enumerating forward
+reachable rows or making any finite-reachability assumption.
+
+Here is the exact universal verification rule, which makes the finite
+tables a certificate over a continuum rather than a sample computation.
+For an affine form f=a0+at*t+ar*r+ab*b+av*v with rational coefficients,
+its minimum over the CLOSED box is exactly
+
+ f(p*) - epsilon*(|at|+|ar|+|ab|+|av|),                            (14)
+
+a represented member of Q(sqrt(2)). The replay constructs every slack
+from (6),(7), Appendices A--B and tests (14) by rational/squared-integer
+order in the positive sqrt(2) embedding. No float or tolerance decides
+any comparison. This verifies all real points of the box, including
+its boundary, by an exact formula for the minimum of every affine slack.
+For reference, the smallest strictly positive margin among all box
+checks in the replay is
+
+                   sqrt(2)/5 - 104023/368000 >0.                  (15)
+
+Positivity follows, for example, by the exact integer square comparison
+2*368000^2 > 5^2*104023^2. Zero affine forms are accepted as identities,
+which is essential for a sharp equality certificate.
+
+3. A MATCHING NATIVE PERIOD, INCLUDING EVERY BOB COMPETITOR
+
+Let
+
+                    S*=(0,1,9b-7-v).                            (16)
+
+All its coordinates lie in [0,1] on the closed box. Multiplying the
+literal 46 matrices in (4), with the Y permutation in (6), gives
+
+                    T_Q(S*)=S*+23lambda 1.                      (17)
+
+For completeness this is checked at the level of EVERY physical edge:
+from the three incoming affine coordinates take the three candidates
+for each output column, choose a candidate at p*, and verify every rival
+minus that candidate is nonnegative throughout (2) using (14). There
+are 414 rival inequalities across the 46 edges, with equality retained.
+The resulting affine row is exactly (17), as a polynomial identity,
+not just at the central fixture. This is a min over all Bob walks.
+The normalized rows at pair boundaries provide a short additional ledger.
+Their first two entries are always (0,1); their third entries, starting
+at j=0 and ending at j=23, are
+
+ j    third coordinate              j    third coordinate
+ 0    9b-7-v                       12   21b-16-v
+ 1    10b-7-v                      13   22b-17-v
+ 2    11b-8-v                      14   23b-17-v
+ 3    12b-9-v                      15   b-v
+ 4    13b-10-v                     16   2b-1-v
+ 5    14b-10-v                     17   3b-2-v
+ 6    15b-11-v                     18   4b-3-v
+ 7    16b-12-v                     19   5b-3-v
+ 8    17b-13-v                     20   6b-4-v
+ 9    18b-14-v                     21   7b-5-v
+10    19b-14-v                     22   8b-6-v
+11    20b-15-v                     23   9b-7-v.
+
+Every plus pair has scalar gain -b/3; every minus pair has gain
+(1-b)/3, including the coupling cut at j=15. Their sum is
+5(-b/3)+18(1-b)/3=(18-23b)/3=23lambda. Each R preserves the
+listed normalized row. This ledger is derived from all native minima,
+not an assigned Bob response. The replay checks the complete rival
+inequalities also at the intermediate critical-edge times.
+
+The same replay separately forms the complete 3x3 product at p*, verifies
+(17), and checks its eight simple Bob cycle means against 23lambda.
+No exhaustive long Bob-path enumeration is used.
+
+Let S_j=T_{Q[1:j]}(S*) for 0<=j<=46, where j counts PHYSICAL edges.
+Every one of the 141 coordinate comparisons
+
+                    (S_j)_i - j tau >= -1                      (18)
+
+holds throughout the closed box by the same exact affine test. After
+k periods and j more edges, shift equivariance of (8) gives score at
+least (46k+j)tau-1 when the initial comparison row is S*. Thus (17)
+and (18) control all finite partial periods, not only a subsequence of
+physical times.
+
+4. PREPARATIONS, LOOPS, STARTS, AND FREE ENDPOINTS
+
+Retain all five preparation matrices U. The replay verifies entrywise,
+throughout the full box,
+
+                        U <= L,       U tensor R <= L tensor L.  (19)
+
+Each final comparison has nine entries and each pair comparison has
+nine entries, for 90 inequalities. In the pair comparison one exhibited
+intermediate Bob vertex is sufficient for each upper bound. An actual
+preparation followed by its compulsory R may therefore be replaced by
+LL with the SAME two physical edges and Alice endpoints A,A, increasing
+or preserving every incoming/outgoing conditional score. A last unmatched
+preparation is replaced by L at the SAME one physical edge; the Alice
+terminal changes from B to A and is free. Prefix and suffix monotonicity
+of (8), even for singular starts, preserves this domination. The reverse
+inclusion of core words gives equality of optimized original and core
+finite-horizon scores at every n and start. This does NOT identify the
+scores of individual discarded preparation words.
+
+For loops, (13) gives H(T_L(S))=min S-1 <= H(S)-1. Throughout (2),
+
+                         -1 < tau <0,   tau>-1/6.               (20)
+
+Consider any core word starting at A. Suppose it has k critical-return
+pairs (count a final unmatched critical as a pair by hypothetically
+appending R), l loops, and delta=1 if the final critical was unmatched,
+otherwise 0. Its real physical length is n=2k+l-delta. R preserves the
+terminal minimum, so (12),(13) give its exact terminal score at most
+
+ k lambda-l+H(S_initial)
+ <= (n+delta)tau+l(-1-tau)+1/3
+ <= n tau+1/3.                                                   (21)
+
+For any prescribed or free Bob start, H(S_initial)<=1/3, including the
+singular rows. If Alice starts at B, its first edge is R; this preserves
+minimum zero and gives a finite square row, again H<=1/3. Apply (21)
+to the remaining n-1 edges. The bound is n tau+1/3-tau<n tau+1/2.
+Free Alice start takes the maximum of the two bounds. The n=0 case is
+immediate. By (19) these upper bounds include all original preparations.
+
+For the lower bound use the ACTUAL word LQ^infinity from A, or RLQ^infinity
+from B. After its prefix of length p=1 or 2, every independently prescribed
+or free Bob start gives precisely -1*1. Since S*<=1 coordinatewise,
+-1*1 >= S*-2*1. Monotonicity and shift equivariance with (17),(18) give,
+for every n>=p, the actual word's score at least
+
+                         (n-p)tau-3 >= n tau-3.                  (22)
+
+For n<p the empty word or the forced initial R has score zero, so the
+same bound holds. Free Alice start can use the A word. This proves (3)
+for every physical horizon and all starts, with no fabricated physical
+entry into S*, no removed charge, and no resetting of Bob between periods.
+Dividing (3) by n proves existence of the common limit (1) directly.
+It is not necessary to appeal to a rational-payoff existence theorem for
+this irrational-payoff instance.
+
+5. THE BOX REALLY LIES IN SECTION 213'S OPEN CHAMBER
+
+Using d=t-r, e=b-v, c=3b-2, h=1-d-e, W=c+h and ell=1/3, the replay
+verifies all the following STRICTLY on the CLOSED box:
+
+ 0<r<t<b<1,  0<v<d<b,  c>0, h>0,
+ ell>max(0,1-b,1-2t+r,2-2b-d),
+ ell+h<min(2-2b-v,3-3b-d),
+ ell+W<1-d,
+ d-v<1-b, 1-b+d+t<1, b+v<1-b+d+t,
+ t<2b-1, c<2t, ell<2b-1<ell+W.                                  (23)
+
+These are precisely the strict return inequalities, with harmless extra
+ordering t<b. It also verifies t<1/2 and v<2b-5/6, excluding the earlier
+upper-angle no-mixing cone, and b>18/23, making (1) strictly negative.
+At p*, c/W=(28350-11460sqrt(2))/12791 is irrational, so the previously
+proved dense native return orbit and fixed-clock word-score obstruction
+apply to this exact optimized-value fixture. No density assertion is
+needed for every point of the box. At irrational t,b in the represented
+box the old single-axis hypotheses remain applicable as well.
+
+6. OBJECT-PRESERVING DOWNSTREAM CONSEQUENCE: ZERO-TEMPERATURE PRESSURE
+
+Keep the SAME original eleven-edge Alice graph, SAME literal matrices,
+S_initial=0, and free Alice start. For beta>0 define the actual offline-score
+partition sum, with each physical Alice word counted once,
+
+ Z_n(beta)=sum_{w legal, |w|=n} exp(beta F(w;0)),
+ N_n=# {w legal : |w|=n}.
+
+Preparation words stay in this sum; their domination does not remove their
+multiplicity. Equations (21),(22) give for every n>=1
+
+ tau-3/n <= log Z_n(beta)/(beta n)
+          <= tau+1/(2n)+log N_n/(beta n).                         (24)
+
+Perron--Frobenius applied only to the primitive PHYSICAL Alice adjacency
+[[1,9],[1,0]] gives log N_n/n -> log Lambda_H, where
+Lambda_H=(1+sqrt(37))/2. Hence the lower and upper asymptotic normalized
+pressures both lie in
+
+                 [tau, tau+log Lambda_H/beta].                  (25)
+
+Sending beta to infinity proves that BOTH zero-temperature pressure
+limits equal the exact game value (1), with the explicit error in (25).
+This consequence uses the same object, costs, starts and real physical
+clock. It asserts neither a positive-temperature closed formula nor
+existence of a positive-temperature pressure limit without extra proof.
+A uniform cost shift by -tau on every physical edge yields exact zero
+limiting value and the matching bounded finite-horizon bounds as well.
+
+7. REPLAY, PROVENANCE, AND REMAINING ORIGINAL FRONTIER
+
+Run, with assertions enabled:
+  OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 python3 -B replay.py
+
+replay.py is a standalone standard-library exact verifier. It embeds both
+finite tables and writes no files. Its JSON stdout is retained separately
+as replay-output.txt. The only floating value printed is a labeled decimal
+for orientation; no float enters any certificate comparison. The replay
+takes a bounded collection of small rational/field operations, not an
+exhaustive growing word search. It checks all 12 independent start
+conventions on actual prefix words as a finite supplement to the universal
+proof in section 4. No Lean build, kernel check, Pro dispatch, external
+review or repository/GitHub write occurred in this attempt.
+
+The source formulas and residual obstruction are credited to the pinned
+Meyerovitch--Young continuation volumes and their preserved contributors;
+Meyerovitch and Young own the external game and questions. The finite
+33-column optimization certificate and its open box are the result of
+this attempt. No blind or model-diverse independent review is claimed.
+The discovery used bounded short forward dominance and one-axis cycle
+exploration only to FIND candidates; neither is an inference in this proof.
+
+Read sources were byte-checked against the exact pin above. SHA-256:
+  continuation V:
+    265b8592776fe92486aa3c55f6b9684e601daa2f8d17e0b45332b3b96afd7bb6
+  continuation IV:
+    f86cb5c9fb1a7b2188d387e5b2709f48b43d05c4881bdafc48f659e8d830e194
+  replay/q61-two-below-native/independent/replay.py:
+    0972581cf68f7a7b32db0c834237d98c595c76cc606ada5b2b4d050f138684e5
+  replay/q61-two-below-native/correction.txt:
+    1ff9e317f392742de5399bc64d317677234beb23ab241f644e448d0399080576
+  replay/q61-206/arxiv-v1.html (offline primary-source snapshot):
+    584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543
+
+The exact pinned section 213 includes a linked correction to its author's
+old gP-gM comparison; the present proof does not use that comparison.
+
+Remaining: the rest of the two-below parameter chamber, any global exact
+finite-horizon optimized quotient, arbitrary primitive graph pairs in
+Q6.1, general field membership, and the full Q6.2 soficity/periodicity
+questions. A local periodic optimizer is not a general periodicity theorem.
+The upper potential is not a lower-bound argument for an optimized-value
+impossibility. Equation (1) decisively settles the optimized limiting
+value on the explicit new open box, and no larger original scope is claimed.
+
+APPENDIX A. FROZEN AFFINE COLUMNS
+
+In the following table x=X+, X=X-, y=Y+, Y=Y-. Words are only discovery
+labels, not a new control graph. The columns themselves are the displayed
+affine formulas, valid for all real parameters in (2), with numbering fixed.
+0: (1/3; -56/3 + 23*b + -1*v; -56/3 + 23*b)
+1: (22/69; -530/69 + 9*b + -1*v; -530/69 + 9*b)
+2: (7/23; -177/23 + 9*b + -1*v; -338/23 + 18*b)
+3: (-172/69 + 8/3*t + -1*r + 7/3*b; -310/69 + 14/3*t + 7/3*b; -310/69 + 14/3*t + -1*r + 7/3*b)
+4: (20/69; -256/69 + 4*b + -1*v; -256/69 + 4*b)
+5: (19/69; -533/69 + 9*b + -1*v; -740/69 + 13*b)
+6: (-7/23 + -5/3*t + 5/3*b; -76/23 + 10/3*t + 5/3*b; -76/23 + 10/3*t + -1*r + 5/3*b)
+7: (6/23; -178/23 + 9*b + -1*v; -408/23 + 22*b)
+8: (17/69; -259/69 + 4*b + -1*v; -466/69 + 8*b)
+9: (16/69; -536/69 + 9*b + -1*v; -950/69 + 17*b)
+10: (-8/69 + -1*t + 1*b; -146/69 + 2*t + 1*b; -146/69 + 2*t + -1*r + 1*b)
+11: (5/23; -64/23 + 3*b + -1*v; -64/23 + 3*b)
+12: (14/69; -538/69 + 9*b + -1*v; -676/69 + 12*b)
+13: (13/69; -539/69 + 9*b + -1*v; -1160/69 + 21*b)
+14: (5/69 + -1/3*t + 1/3*b; -64/69 + 2/3*t + 1/3*b; -64/69 + 2/3*t + -1*r + 1/3*b)
+15: (4/23; -88/23 + 4*b + -1*v; -134/23 + 7*b)
+16: (11/69; -541/69 + 9*b + -1*v; -886/69 + 16*b)
+17: (10/69; -128/69 + 2*b + -1*v; -128/69 + 2*b)
+18: (2/69 + -1/3*t + 1/3*b; -274/69 + 2/3*t + 13/3*b + -1*v; -274/69 + -1/3*t + 13/3*b)
+19: (3/23; -181/23 + 9*b + -1*v; -204/23 + 11*b)
+20: (-59/23 + 3*t + -1*r + 2*b; -82/23 + 4*t + 2*b; -82/23 + 3*t + -1*r + 2*b)
+21: (8/69; -544/69 + 9*b + -1*v; -1096/69 + 20*b)
+22: (7/69; -269/69 + 4*b + -1*v; -338/69 + 6*b)
+23: (2/23; -182/23 + 9*b + -1*v; -274/23 + 15*b)
+24: (-26/69 + -4/3*t + 4/3*b; -164/69 + 8/3*t + 4/3*b; -164/69 + 5/3*t + -1*r + 4/3*b)
+25: (5/69; -64/69 + 1*b + -1*v; -64/69 + 1*b)
+26: (-1/23 + -1/3*t + 1/3*b; -70/23 + 2/3*t + 10/3*b + -1*v; -70/23 + -1/3*t + 10/3*b)
+27: (4/69; -548/69 + 9*b + -1*v; -548/69 + 10*b)
+28: (1/23; -183/23 + 9*b + -1*v; -344/23 + 19*b)
+29: (-13/69 + -2/3*t + 2/3*b; -82/69 + 4/3*t + 2/3*b; -82/69 + 1/3*t + -1*r + 2/3*b)
+30: (2/69; -274/69 + 4*b + -1*v; -274/69 + 5*b)
+31: (1/69; -551/69 + 9*b + -1*v; -758/69 + 14*b)
+32: (0; 0; 0)
+
+APPENDIX B. DOMINATOR AND LITERAL PATH TABLE
+
+Each cell is D: kl/kl/kl, with paths for sources 0,1,2 in that order.
+Path kl means i -> k on the critical edge, then k -> l on R, and terminal
+column value (c_j)_l. The columns below are x=X+, X=X-, y=Y+, Y=Y-.
+
+j       x                  X                  y                  Y
+0    14:00/11/22        0:11/11/11         27:01/11/22        0:22/22/22       
+1    14:00/11/22        0:11/11/11         27:00/11/22        0:22/22/22       
+2    14:00/11/22        0:11/11/11         28:00/11/22        0:22/22/22       
+3    18:02/11/22        0:11/11/11         17:02/11/22        0:22/22/22       
+4    18:00/11/22        0:11/11/11         30:00/11/22        0:22/22/22       
+5    14:00/11/22        0:11/11/11         31:00/11/22        0:22/22/22       
+6    20:02/11/22        0:11/11/11         25:02/11/22        0:22/22/22       
+7    14:00/11/22        0:11/11/11         32:00/00/00        0:00/22/22       
+8    17:00/11/22        0:11/11/11         32:00/11/00        1:00/22/22       
+9    10:00/11/11        0:11/11/11         31:00/11/00        2:00/11/22       
+10   24:00/11/22        0:11/11/11         32:00/11/22        0:22/22/22       
+11   26:00/11/22        0:11/11/11         32:00/11/00        4:00/22/22       
+12   10:00/11/11        0:11/11/11         30:00/11/00        5:00/11/22       
+13   10:00/11/11        0:11/11/11         30:00/11/00        7:00/11/22       
+14   29:00/11/22        0:11/11/11         32:00/11/00        0:00/22/22       
+15   14:00/11/11        0:11/11/11         28:00/11/00        8:00/11/22       
+16   6:00/11/11         0:11/11/11         28:00/11/00        9:00/11/22       
+17   32:00/11/22        0:11/11/11         32:00/11/00        11:00/22/22      
+18   32:00/11/22        1:11/11/11         25:00/11/22        0:22/22/22       
+19   6:00/11/11         0:11/11/11         27:00/11/00        12:00/11/22      
+20   32:00/00/22        3:00/11/11         17:00/11/22        0:22/22/22       
+21   6:00/11/11         0:11/11/11         25:00/11/00        13:00/11/22      
+22   10:00/11/11        0:11/11/11         25:00/11/00        15:00/11/22      
+23   6:00/11/11         0:11/11/11         23:00/11/00        16:00/11/22      
+24   32:00/00/22        6:00/11/11         25:00/11/22        0:22/22/22       
+25   32:00/00/22        6:00/11/11         25:00/11/00        17:00/22/22      
+26   32:00/00/22        6:00/11/11         25:00/11/00        18:00/22/22      
+27   3:00/11/11         0:11/11/11         22:00/11/00        19:00/11/22      
+28   3:00/11/11         0:11/11/11         22:00/11/00        21:00/11/22      
+29   29:00/00/22        10:00/11/11        25:00/11/00        0:00/22/22       
+30   6:00/11/11         0:11/11/11         21:00/11/00        22:00/11/22      
+31   1:00/11/11         0:11/11/11         21:00/11/00        23:00/11/22      
+32   32:00/00/00        14:00/00/10        25:00/00/00        25:00/20/00      

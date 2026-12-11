@@ -1,0 +1,28 @@
+### 214.3. Legal 46-edge periods and every physical horizon
+
+For $\mathcal B$, the author's attaining period and comparison row are
+
+$$
+\begin{aligned}
+Q_a&=[Y_+][Y_-]^3[Y_+][Y_-]^4[Y_+][Y_-]^3[Y_+][Y_-]^4[Y_+][Y_-]^4,\\
+S_a&=(0,1,9b-7-v),\qquad T_{Q_a}(S_a)=S_a+23\lambda\mathbf1.
+\end{aligned}
+\tag{214.16}
+$$
+
+There are 23 pairs, hence 46 physical edges. The replay checks all 414 predecessor comparisons at the individual physical edges and the affine eigenidentity, plus all 141 inequalities $(T_{Q_a[1:j]}S_a)_i-jV\ge-1$, $0\le j\le46$. Its complete central min-plus product is also reconstructed and its eight simple Bob cycle means checked. Thus the minimum is over ALL legal responding walks, including intermediate competitors, rather than an assigned Bob response.
+
+For $\mathcal E$, the independently certified period $Q_c$ has signed pair spelling
+
+$$
+\texttt{---+----+---+----+---+-},\qquad
+S_c=(0,1,b-v),\qquad T_{Q_c}(S_c)=S_c+23\lambda\mathbf1,
+\tag{214.17}
+$$
+
+where each sign is the corresponding literal Y edge followed by R. The independent replay checks all 621 two-edge predecessor/intermediate competitors and the identity of every affine coefficient, throughout $\mathcal E$. Both periods have five plus and eighteen minus pairs; their total scalar gain is $5(-b/3)+18(1-b)/3=23\lambda$.
+
+The eigenrows are comparison rows, requiring no fictitious preparation. An ACTUAL L from A, or RL from B, sends every stipulated Bob start to $-\mathbf1$. Both comparison rows have coordinates in $[0,1]$ on their respective domains. Monotonicity and common-additive equivariance sandwich the real row between two scalar shifts of the comparison row. Repeating the respective period therefore gives the lower rate V; at most 45 remaining physical edges have uniformly bounded cost on each compact domain. The actual eventually periodic words $LQ_a^\infty$, $RLQ_a^\infty$ or $LQ_c^\infty$, $RLQ_c^\infty$ give $nV-O(1)$ at EVERY horizon and all starts. No Bob reset occurs within the tail.
+
+On $\mathcal B$, the sharper prefix inequalities following (214.16) give, after the actual prefix of length $p=1$ or 2, score at least $(n-p)V-3\ge nV-3$. For $n<p$ the empty word or initial R has score zero. Together with (214.15) this proves (214.7); together with the independent extended upper/lower bounds it proves (214.6). Dividing by n proves existence of the limiting value directly. It does not assert $H_n=nV$ or finite-horizon optimality of every period prefix. $\square$
+
