@@ -1,0 +1,10 @@
+## 25. An explicit physical design interval and wider finite-row chance budgets
+
+This section continues the actual row-1 experiment of §24 at fixed Theory
+revision `013b719c03379627d4afb6152c666f40ed6ed67f`. It widens the
+chance-budget region and proves stability on an explicit interval of the
+original noise-design parameter. The physical experiment, authorship,
+signed impulse work and observation boundary remain those of Definition
+1.1 in the preceding manuscript and (18.2), (20.2), (23.1), (24.1)–(24.2).
+Earlier manuscript bytes, numbering and claims are unchanged.
+

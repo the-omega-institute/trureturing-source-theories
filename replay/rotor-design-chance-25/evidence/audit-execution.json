@@ -1,0 +1,62 @@
+[
+  {
+    "command": [
+      "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "-B",
+      "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/crossdomain-next-dec11/rotor-audit/snapshot/antecedent-24/check_exact.py"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 5.947302333,
+    "stdout_file": "native-24-stdout.txt",
+    "stdout_sha256": "9335629a5bfc302825cd87f0bed94b33dc886a0953e5402b4d0113df1d191210",
+    "stderr_bytes": 0,
+    "byte_identical_to_reference": true,
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "assertions_enabled": true
+  },
+  {
+    "command": [
+      "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "-B",
+      "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/crossdomain-next-dec11/rotor-audit/snapshot/check_extension.py"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 3.740398375,
+    "stdout_file": "extension-stdout.txt",
+    "stdout_sha256": "95ea49decb15fe267d4a3a561117ad7a87701687776e62d0c0fb6f733dced4a2",
+    "stderr_bytes": 0,
+    "byte_identical_to_reference": true,
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "assertions_enabled": true
+  },
+  {
+    "command": [
+      "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "-B",
+      "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/crossdomain-next-dec11/rotor-audit/snapshot/antecedent-24/independent_replay.py"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 95.803861459,
+    "stdout_file": "antecedent-independent-stdout.txt",
+    "stdout_sha256": "90550da1c5ac15b71a5557f5eeec3d61cf410174813326f31c9156c76e5cb359",
+    "stderr_bytes": 0,
+    "byte_identical_to_reference": true,
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "assertions_enabled": true
+  }
+]

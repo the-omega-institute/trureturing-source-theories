@@ -1,0 +1,64 @@
+### 25.6. Independent converse over all adaptive integrable acquisition
+
+For densities $Q_0,Q_1$, prior $\pi$ and $b(\pi)=\min(\pi,1-\pi)$,
+the conditional expected Bayes-loss decrement satisfies
+
+$$
+0\le b(\pi)-\int\min((1-\pi)Q_0,\pi Q_1)
+\le\min(\pi,1-\pi)\operatorname{TV}(Q_0,Q_1)
+\le\frac12\operatorname{TV}(Q_0,Q_1).
+\tag{25.20}
+$$
+
+For $\pi\le1/2$, write the decrement as
+$\int[\pi Q_1-(1-\pi)Q_0]_+\le\pi\int(Q_1-Q_0)_+$;
+exchange arms otherwise. Condition on the disclosed independent seed,
+fixing its entire infinite action sequence, and extend after stopping
+by unused fresh runs with that sequence. Before each purchase, the
+next action is fixed. Its full fresh two-window experiment has
+$\operatorname{TV}/2\le\rho_I(s)$, so (25.20) applies directly to
+every history and prior. No unconditional bound is applied after a
+selected first window. The initial Haar readout only supplies independent
+randomization; the common first marginal cannot update the arm posterior.
+
+Let $\mathscr G_i$ contain the seed and $i$ completed extended records,
+$\pi_i$ their true arm posterior, and $B_i=b(\pi_i)$. Common action
+and stopping indicators cancel in the original stopped-transcript
+likelihood (13.11)–(13.12). Length is already in the stopped record,
+so no extra marginal-length likelihood is added. Set
+$\Delta_i=B_{i-1}-\mathbb E_{\rm mix}(B_i\mid\mathscr G_{i-1})$.
+Then $0\le\Delta_i\le\rho_I(s)$ and
+$\{\tau\ge i\}\in\mathscr G_{i-1}$. Finite telescoping gives
+
+$$
+\frac12-\mathbb E_{\rm mix}B_{\tau\wedge n}
+=\sum_{i\le n}\mathbb E_{\rm mix}
+[\mathbf1_{\{\tau\ge i\}}\Delta_i]
+\le\rho_I(s)\mathbb E_{\rm mix}(\tau\wedge n).
+$$
+
+Both armwise means are finite, so $\tau<\infty$ almost surely under
+both arms. Bounded convergence of $B_{\tau\wedge n}$ and monotone
+convergence of counts yield, for every decoder risk $r$,
+
+$$
+\frac12-r\le\rho_I(s)\frac{\mathbb E_0\tau+\mathbb E_1\tau}{2}
+\le m\rho_I(s).
+\tag{25.21}
+$$
+
+The final inequality is deduced from both original means, not a new
+averaged constraint. Realized loss increments need not be nonnegative.
+No unbounded-likelihood optional stopping, deterministic competitor
+truncation or exponential moment is used. Work does not enter this
+bound, so all later signed cancellations are allowed.
+
+Uniform Fourier convergence gives continuity in a constant action on
+$[-c,c]$, hence a maximizer of $\rho_I(s)$ exists. A disclosed seed
+buys one run there with probability $m$ and otherwise stops at zero.
+Both means are $m$ and risk is $1/2-m\rho_I(s)$. A nonzero constant
+action has positive-work chance $\Phi(|x|/2)\le p$; at $x=0$ this
+chance is zero. The policy is feasible for $\alpha\ge mp$, proving
+the equality in (25.6). The passive value is likewise exactly
+$1/2-m\rho_0(s)$ for every $0\le m\le1$.
+

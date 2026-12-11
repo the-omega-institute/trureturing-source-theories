@@ -1,0 +1,58 @@
+### 25.1. Original physical parameters, policies and the statement
+
+Keep exactly
+
+$$
+L=1+\sqrt2,\quad L'=1-\sqrt2=-L^{-1},\quad g=4\pi^2,
+\quad B=\frac{327}{100},\quad
+b=\frac{B^2}{L\log2},\quad c=\sqrt b,\quad p=\Phi(c/2),
+$$
+
+$$
+\kappa=\frac{8\log2}{gL},\quad K=\kappa L^{-2},\quad
+A=e^{-4\pi^2\sqrt2},\quad w=A^2,\quad \delta=10^{-9}.
+\tag{25.1}
+$$
+
+The row index is $j=1$. For each real $|s|\le\delta$, choose
+$r_1=L e^s$ in the original covariance (3). Writing a lattice frequency
+as $\xi=(m_{\rm lat},n)^{\mathsf T}$ avoids confusing it with the
+opportunity parameter $m$ below. With
+$z=-L(n-m_{\rm lat}L)$ and $z'=L^{-1}(n-m_{\rm lat}L')$, its covariance is
+
+$$
+\xi^{\mathsf T}\Sigma_s\xi
+=e^sLz^2+e^{-s}L^{-1}(z')^2.
+\tag{25.2}
+$$
+
+This is a design interval at row 1, not an interval of integer indices.
+It embeds in the allowed moving-tie family by setting $r_j=L$ for $j\ge2$.
+$A,w,K,b$ remain fixed throughout; the perturbed rows are not asserted to
+remain exact two-mode ties. In particular the original scaled mean cap
+$mw$ is exactly the unscaled mean cap $m$ under both arms.
+
+Let $\mathcal I_s,\mathcal F_s$ denote the original independent and
+feedback infima for this design. The unknown arm is fixed for the whole
+experiment, with equal prior. Purchase precedes fresh preparation; a
+purchased kick can use the actual first wrapped window. Stopping follows
+completed runs and permits zero acquisitions. The independent disclosed
+seed prescribes the entire infinite action sequence in $\mathcal I_s$;
+acquisition and decoding remain arbitrarily adaptive. In $\mathcal F_s$
+actions may also use past records and the actual current first window.
+Under each $h=0,1$ separately require
+
+$$
+\mathbb E_h[w\tau]\le mw,\qquad \mathbb E_h\tau<\infty,
+\qquad \mathbb P_h(W>0)\le\alpha,\qquad
+W=\sum_{i\le\tau}(x_i^2+2x_iZ_i),\quad |x_i|\le c.
+\tag{25.3}
+$$
+
+Momentum, realized work, real lifts and future windows remain latent.
+The impulse is executed before either reset or continuation, and reset
+energy is outside this impulse-work account. Every negative contribution
+and later signed cancellation remains in $W$. Competitors have no
+deterministic run cap, exponential stopping moment or first-activation
+restriction.
+

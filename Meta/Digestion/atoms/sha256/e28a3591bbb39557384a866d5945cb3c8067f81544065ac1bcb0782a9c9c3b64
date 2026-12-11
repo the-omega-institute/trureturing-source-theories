@@ -1,0 +1,71 @@
+### 25.5. Exact correlated first-window and signed-work law
+
+Put $a=c/2$, $k=2\pi\sqrt K$ and
+
+$$
+S_s=(\Sigma_s)_{11}=e^sL^5+e^{-s}L^{-5},\qquad
+v_s=2\pi^2(S_s-K),\qquad
+I(\zeta)=\int_a^\infty\sin(\zeta z)\phi(z)\,dz.
+$$
+
+The actual common-arm joint law is exactly
+
+$$
+\phi(z)\operatorname{wrapped}N(\sqrt Kz,S_s-K)(t)\,dz\,dt.
+\tag{25.17}
+$$
+
+For $+c$ the mechanical impulse has positive work iff $Z>-a$; for
+$-c$ it has positive work iff $Z<a$. The signed joint tail density
+$\mathfrak d_s(t)$ has Fourier coefficients
+$-2i e^{-n^2v_s}I(nk)$, $n\ge1$, and hence the absolutely convergent
+sine expansion $4\sum_{n\ge1}e^{-n^2v_s}I(nk)\sin(2\pi nt)$.
+The integral of $\operatorname{sign}(\sin(4\pi t))\sin(2\pi nt)$
+is $2/(\pi\ell)$ when $n=2\ell$ with positive odd $\ell$, and zero
+otherwise. Both constant cap signs have unconditional chance $p$.
+Consequently this same feedback controller has exact actual chance
+
+$$
+q_s=p+\frac12\int_{\mathbb T}
+\operatorname{sign}(\sin(4\pi t))\mathfrak d_s(t)\,dt
+=p+\frac4\pi\sum_{\substack{\ell\ge1\\\ell\ {\rm odd}}}
+\frac{e^{-4\ell^2v_s}I(2\ell k)}\ell.
+\tag{25.18}
+$$
+
+The correlation between first window and momentum is retained. For the
+single-impulse attaining branch this is also its TOTAL-work event in
+both arms; competitors are not restricted to one impulse.
+
+Since $S_0=L^5+L^{-5}>80$, (25.7) gives $S_s>.99(80)$ and $v_s>20$.
+The unchanged parameter bounds $k^2<175/432$, $a^2<106929/64000$
+and Gaussian tail integration give
+
+$$
+I(2k)\ge2k\phi(a)\left[1-\frac{4k^2(a^2+2)}6\right],
+\qquad |I(2\ell k)|\le2\ell k\phi(a).
+$$
+
+Here $\sin u\ge u-u^3/6$ for $u\ge0$ and
+$\int_a^\infty z^3\phi(z)\,dz=(a^2+2)\phi(a)$. The bracket exceeds
+
+$$
+1-\frac{4(175/432)(106929/64000+2)}6
+=\frac{14377}{1658880}>\frac1{128}.
+$$
+
+All later odd harmonics relative to the first exponential have absolute
+sum bounded by
+$e^{-32v_s}/(1-e^{-4v_s})<2^{-32}/(1-2^{-4})<1/128$.
+This proves $q_s>p$ analytically. Using $k<1$, $\phi(a)<1$ and
+$\pi>3$ gives the additional exact bound
+
+$$
+0<q_s-p<\frac83\frac{2^{-80}}{1-2^{-80}}<10^{-20},
+\qquad \frac p{q_s}>1-2\cdot10^{-20}.
+\tag{25.19}
+$$
+
+The latter follows from $p>1/2$. No nearby floating-point probabilities
+are subtracted, and the seed denominator below is the exact real $q_s$.
+

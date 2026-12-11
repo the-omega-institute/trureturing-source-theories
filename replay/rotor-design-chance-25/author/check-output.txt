@@ -1,0 +1,13 @@
+PASS immutable Theory inputs 013b719c03379627d4afb6152c666f40ed6ed67f and byte-identical executed antecedent
+PASS physical OU/noise and both conditional covariances at row 1
+PASS exact original common-action phases and attenuation factors
+PASS every independent common action: 102 envelopes give leading rho_I/A < 519758/1000000
+PASS 12 positive terms: passive rho_0/A > 3367/10000 before full wrapped error
+PASS physical covariances and exact common signed-work law throughout |log(r_1/L)|<=10^-9
+PASS uniform density displacement < 500 A |s| per arm, gain displacement < 250 A |s|
+PASS exact rational uniform margin > 1/60000, all 0<m<=1
+PASS chance-inequality region: (2499/2500)m Phi(sqrt(b)/2)<=alpha<=1
+PASS four exact saturations for alpha<=m q_s(r); alpha>m q_s(r) uses chance slack
+PASS certified mixture boundary (rho_I-rho_0)/(gamma_s-rho_0) < (2499/2500)p_I/q_s
+LIMIT: analytic proof carries all integrable policies; no Lean/kernel or optimal-F claim
+ALL EXTENSION EXACT CHECKS PASSED

@@ -1,0 +1,45 @@
+### 25.9. Attribution, independent audit and portable exact replay
+
+This is a repo-derived continuation of the original physical rotor
+model. Definition 1.1 and the source discussion in §6 of the preceding
+manuscript retain their original authorship and attribution. Classical
+Gaussian periodization, Bayes-risk decrements, controlled sensing and
+feedback thermodynamics remain antecedents, rather than sources of
+this new finite-row constant certificate. No global priority claim or
+settlement of a separately stated external conjecture is made.
+
+The [original derivation](../../../replay/rotor-design-chance-25/author/proof.txt)
+and [original extension checker](../../../replay/rotor-design-chance-25/author/check_extension.py)
+retain their audited bytes. The [independent audit](../../../replay/rotor-design-chance-25/audit.txt)
+identified one endpoint display correction: the original derivation's
+(18) must use a non-strict inequality when $s=0$. Equation (25.15)
+incorporates that correction; it changes no theorem or constant.
+The [exact correction](../../../replay/rotor-design-chance-25/proof-correction.diff)
+is retained alongside the original. The independent calculation uses
+fresh rational directed intervals and imports no author code.
+
+Run with Python 3, assertions enabled and no numerical dependencies:
+
+```sh
+python3 -B replay/rotor-design-chance-25/check_exact.py
+python3 -B replay/rotor-design-chance-25/independent_check.py
+```
+
+The first checks the pinned input hashes, runs the unchanged portable
+§24 replay, and executes the extension's unchanged arithmetic with only
+its input locations adapted. It verifies the 102 common-action envelopes,
+12-term passive lower bound, physical design/chance constants and final
+rational margin. The accepted §24 bundle is reused by relative path;
+its older pre-§24 source pin is distinguished from the new frozen
+through-§24 input. All $4,194,304$ decoder cells were replayed natively
+in the independent audit with one computational thread. The original
+§24 independent replay was also executed successfully. Their stdout
+matched their references byte for byte. The fresh extension check
+independently verified the scalar intervals and exact margins.
+
+The analytic arguments (25.14)–(25.21) and (25.25) carry the continuum
+and arbitrary integrable-stopping quantifiers. Finite arithmetic examples
+do not enumerate all physical policies. Native source intake registers
+this prose as outstanding claims; it supplies no Lean/kernel proof,
+frozen coverage or new official mathematical acceptance.
+

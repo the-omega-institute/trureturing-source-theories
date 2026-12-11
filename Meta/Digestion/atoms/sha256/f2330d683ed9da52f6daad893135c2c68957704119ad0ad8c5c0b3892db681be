@@ -1,0 +1,53 @@
+### 25.8. Exact feasibility frontiers and remaining scope
+
+For this three-branch family before capping $\theta$ at $m$, its
+improvement exceeds the universal independent opportunity envelope iff
+
+$$
+\frac{\alpha}{mq_s}>t_{\rm crit}(s)
+:=\frac{\rho_I(s)-\rho_0(s)}{\gamma(s)-\rho_0(s)}.
+\tag{25.24}
+$$
+
+The denominator is positive because
+$\gamma(s)>\rho_I(s)\ge\rho_0(s)$. The certified bounds give
+$t_{\rm crit}(s)<(D-P)/(G-P)<t_{\min}<1$. This is a threshold for
+this mixture versus the envelope, not a characterization of optimal
+feedback risk below it.
+
+There is separately a sharp equality-feasibility obstruction for the
+independent class. For every finite physical path,
+$\mathbf1_{\{W>0\}}\le\sum_{i\le\tau}
+\mathbf1_{\{x_i^2+2x_iZ_i>0\}}$, with cancellations retained.
+Conditional at purchase, the independent action is fixed before fresh
+momentum, with positive-contribution chance at most $p$. Tonelli gives,
+separately in each arm,
+
+$$
+\mathbb P_h(W>0)\le p\mathbb E_h\tau\le mp.
+\tag{25.25}
+$$
+
+Constant cap zero/one mixtures of probability $\alpha/p$ attain both
+chances exactly for $0\le\alpha\le mp$. Thus the independent exact
+chance equalities are feasible iff $\alpha\le mp$. Our feedback policy
+also attains both means and both chances on the nonempty additional
+interval $mp<\alpha\le mq_s$, where independent exact equality is
+impossible. The risk theorem compares the original nonempty
+chance-INEQUALITY classes, rather than an empty equality class.
+
+The full feedback equality frontier from §23 remains exact for the
+perturbed physical law:
+$p_F(s)=p+(1/2)\int|\mathfrak d_s(t)|\,dt$.
+The cap-sign selector maximizing that signed joint tail proves
+attainability, and the same pathwise union bound gives necessity under
+all integrable stopping. Here only $q_s\le p_F(s)$ is needed; our
+controller need not maximize work chance.
+
+Letting $m\to0$ gives an arbitrary joint vanishing-opportunity/chance
+family in this finite-row region, including $m$ smaller than every
+power of $A$. The result proves no interval of integer rows, no optimal
+full-feedback policy, and no macroscopic gap. The fixed-positive-$U$,
+large-$j$ inner scale $\alpha=O(A_j^2[1+\log(1/A_j)])$, logarithmic
+sharpness and a positive fixed-$U$ asymptotic feedback gap remain open.
+

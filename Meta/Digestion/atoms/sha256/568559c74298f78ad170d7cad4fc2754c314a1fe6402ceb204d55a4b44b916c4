@@ -1,0 +1,48 @@
+### 25.7. A common feasible policy and the exact strict margin
+
+Set $\theta=\min(\alpha/q_s,m)$. A disclosed three-outcome seed has
+masses $\theta$, $m-\theta$, $1-m$. On the first branch purchase one
+run, use the unchanged §24 feedback controller and finite decoder,
+then stop. On the second purchase one passive run and use its actual
+Bayes decoder. On the third stop at zero and guess with error $1/2$.
+All masses are nonnegative and purchases precede fresh preparation.
+In each arm the mean is $m$. The latter two branches have $W=0$;
+(25.18) gives the exact two work chances
+$\theta q_s=\min(\alpha,mq_s)$.
+
+For $t=\theta/m$, (25.4) and (25.19) imply
+
+$$
+t\ge t_{\min}:=\frac{2499}{2500}(1-2\cdot10^{-20}).
+$$
+
+The attained improvement is exactly
+$\theta\gamma(s)+(m-\theta)\rho_0(s)$. Equations (25.16),
+(25.21) and $G>P$ give
+
+$$
+\begin{aligned}
+\mathcal I_s(mw,\alpha)-r(P)
+&\ge m[t\gamma(s)+(1-t)\rho_0(s)-\rho_I(s)]\\
+&>mA[tG+(1-t)P-D]\\
+&\ge mA[t_{\min}G+(1-t_{\min})P-D]
+>\frac{mA}{60000}.
+\end{aligned}
+\tag{25.22}
+$$
+
+The last comparison is exact rational arithmetic:
+
+$$
+t_{\min}G+(1-t_{\min})P-D
+=\frac{45599999999499990846163}{2500000000000000000000000000}
+>\frac1{60000}.
+\tag{25.23}
+$$
+
+Every $m>0$ preserves strictness. Since $\mathcal F_s\le r(P)$,
+this completes Theorem 25.1. At $s=0$, the downward strip width from
+$mp$ is $.0004mp$, forty times the $.00001mp$ certified in §24.
+This wider-region bound does not supersede §24's stronger numerical
+gap on its narrower original region. $\square$
+

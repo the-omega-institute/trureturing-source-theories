@@ -1,0 +1,11 @@
+--- ../rotor/proof.txt
++++ ../rotor/proof.txt
+@@ -248,7 +248,7 @@
+ Normal convergence of the derivative series follows from the same bound.
+ Thus for both arms and every frozen allowed action,
+ 
+- ||M_h^s(.,.;x)-M_h^0(.,.;x)||_infinity <500 A |s|.       (18)
++ ||M_h^s(.,.;x)-M_h^0(.,.;x)||_infinity <=500 A |s|.      (18)
+ 
+ The bound is uniform in the action and first window. It remains valid
+ after evaluating the same Borel selector x(t), even though that selector

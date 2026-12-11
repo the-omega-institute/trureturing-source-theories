@@ -1,0 +1,41 @@
+**Theorem 25.1 (A uniform finite-row physical feedback gap).** For every
+real $|s|\le10^{-9}$, every real $0<m\le1$, and every real
+
+$$
+\frac{2499}{2500}mp\le\alpha\le1,
+\tag{25.4}
+$$
+
+there is one policy $P=P_{s,m,\alpha}$, common to both original arms,
+with
+
+$$
+\begin{aligned}
+\mathbb E_0\tau&=\mathbb E_1\tau=m,\\
+\mathbb P_0(W>0)&=\mathbb P_1(W>0)=\min(\alpha,mq_s),\\
+\mathcal I_s(mw,\alpha)-r(P)&>\frac{mA}{60000}.
+\end{aligned}
+\tag{25.5}
+$$
+
+Here $q_s$ is the exact physical chance (25.18), satisfying
+$0<q_s-p<10^{-20}$. Consequently
+$\mathcal I_s(mw,\alpha)-\mathcal F_s(mw,\alpha)>mA/60000>0$.
+All four constraints in (25.3) are equalities throughout
+$(2499/2500)mp\le\alpha\le mq_s$; above $mq_s$ the displayed policy
+has chance slack. For every $\alpha\in[0,1]$,
+
+$$
+\mathcal I_s(mw,\alpha)\ge\frac12-m\rho_I(s),
+\qquad
+\mathcal I_s(mw,\alpha)=\frac12-m\rho_I(s)
+\quad\hbox{if }\alpha\ge mp,
+\tag{25.6}
+$$
+
+where $\rho_I(s)$ is the best full physical constant-action one-run
+improvement, as in (23.3). The converse ranges over every integrable
+independent stopping policy in (25.3), including rare arbitrarily long
+branches. At $m=0$ both inequality risks are $1/2$. There is no positive
+lower cutoff on $m$ in the strict result. The proof occupies §§25.2–25.7.
+

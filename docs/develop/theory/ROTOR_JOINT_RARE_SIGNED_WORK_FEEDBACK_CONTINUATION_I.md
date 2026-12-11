@@ -3959,3 +3959,602 @@ not prove that an optimal multiplier for each saturated constraint is
 positive or identify the optimal feedback policy.
 
 ## 追加锚（本行以下为增补区）
+
+## 25. An explicit physical design interval and wider finite-row chance budgets
+
+This section continues the actual row-1 experiment of §24 at fixed Theory
+revision `013b719c03379627d4afb6152c666f40ed6ed67f`. It widens the
+chance-budget region and proves stability on an explicit interval of the
+original noise-design parameter. The physical experiment, authorship,
+signed impulse work and observation boundary remain those of Definition
+1.1 in the preceding manuscript and (18.2), (20.2), (23.1), (24.1)–(24.2).
+Earlier manuscript bytes, numbering and claims are unchanged.
+
+### 25.1. Original physical parameters, policies and the statement
+
+Keep exactly
+
+$$
+L=1+\sqrt2,\quad L'=1-\sqrt2=-L^{-1},\quad g=4\pi^2,
+\quad B=\frac{327}{100},\quad
+b=\frac{B^2}{L\log2},\quad c=\sqrt b,\quad p=\Phi(c/2),
+$$
+
+$$
+\kappa=\frac{8\log2}{gL},\quad K=\kappa L^{-2},\quad
+A=e^{-4\pi^2\sqrt2},\quad w=A^2,\quad \delta=10^{-9}.
+\tag{25.1}
+$$
+
+The row index is $j=1$. For each real $|s|\le\delta$, choose
+$r_1=L e^s$ in the original covariance (3). Writing a lattice frequency
+as $\xi=(m_{\rm lat},n)^{\mathsf T}$ avoids confusing it with the
+opportunity parameter $m$ below. With
+$z=-L(n-m_{\rm lat}L)$ and $z'=L^{-1}(n-m_{\rm lat}L')$, its covariance is
+
+$$
+\xi^{\mathsf T}\Sigma_s\xi
+=e^sLz^2+e^{-s}L^{-1}(z')^2.
+\tag{25.2}
+$$
+
+This is a design interval at row 1, not an interval of integer indices.
+It embeds in the allowed moving-tie family by setting $r_j=L$ for $j\ge2$.
+$A,w,K,b$ remain fixed throughout; the perturbed rows are not asserted to
+remain exact two-mode ties. In particular the original scaled mean cap
+$mw$ is exactly the unscaled mean cap $m$ under both arms.
+
+Let $\mathcal I_s,\mathcal F_s$ denote the original independent and
+feedback infima for this design. The unknown arm is fixed for the whole
+experiment, with equal prior. Purchase precedes fresh preparation; a
+purchased kick can use the actual first wrapped window. Stopping follows
+completed runs and permits zero acquisitions. The independent disclosed
+seed prescribes the entire infinite action sequence in $\mathcal I_s$;
+acquisition and decoding remain arbitrarily adaptive. In $\mathcal F_s$
+actions may also use past records and the actual current first window.
+Under each $h=0,1$ separately require
+
+$$
+\mathbb E_h[w\tau]\le mw,\qquad \mathbb E_h\tau<\infty,
+\qquad \mathbb P_h(W>0)\le\alpha,\qquad
+W=\sum_{i\le\tau}(x_i^2+2x_iZ_i),\quad |x_i|\le c.
+\tag{25.3}
+$$
+
+Momentum, realized work, real lifts and future windows remain latent.
+The impulse is executed before either reset or continuation, and reset
+energy is outside this impulse-work account. Every negative contribution
+and later signed cancellation remains in $W$. Competitors have no
+deterministic run cap, exponential stopping moment or first-activation
+restriction.
+
+**Theorem 25.1 (A uniform finite-row physical feedback gap).** For every
+real $|s|\le10^{-9}$, every real $0<m\le1$, and every real
+
+$$
+\frac{2499}{2500}mp\le\alpha\le1,
+\tag{25.4}
+$$
+
+there is one policy $P=P_{s,m,\alpha}$, common to both original arms,
+with
+
+$$
+\begin{aligned}
+\mathbb E_0\tau&=\mathbb E_1\tau=m,\\
+\mathbb P_0(W>0)&=\mathbb P_1(W>0)=\min(\alpha,mq_s),\\
+\mathcal I_s(mw,\alpha)-r(P)&>\frac{mA}{60000}.
+\end{aligned}
+\tag{25.5}
+$$
+
+Here $q_s$ is the exact physical chance (25.18), satisfying
+$0<q_s-p<10^{-20}$. Consequently
+$\mathcal I_s(mw,\alpha)-\mathcal F_s(mw,\alpha)>mA/60000>0$.
+All four constraints in (25.3) are equalities throughout
+$(2499/2500)mp\le\alpha\le mq_s$; above $mq_s$ the displayed policy
+has chance slack. For every $\alpha\in[0,1]$,
+
+$$
+\mathcal I_s(mw,\alpha)\ge\frac12-m\rho_I(s),
+\qquad
+\mathcal I_s(mw,\alpha)=\frac12-m\rho_I(s)
+\quad\hbox{if }\alpha\ge mp,
+\tag{25.6}
+$$
+
+where $\rho_I(s)$ is the best full physical constant-action one-run
+improvement, as in (23.3). The converse ranges over every integrable
+independent stopping policy in (25.3), including rare arbitrarily long
+branches. At $m=0$ both inequality risks are $1/2$. There is no positive
+lower cutoff on $m$ in the strict result. The proof occupies §§25.2–25.7.
+
+### 25.2. Actual Gaussian realization on the whole closed interval
+
+Equation (25.2) implies the Loewner bounds
+
+$$
+e^{-\delta}\Sigma_0\preceq\Sigma_s\preceq e^\delta\Sigma_0.
+\tag{25.7}
+$$
+
+Section 24 gives $\lambda_{\min}(\Sigma_0)>.08$ and $K<.011$.
+Since $e^{-\delta}\ge1-\delta>.99$, the least eigenvalue of $\Sigma_s$
+exceeds $.0792$. Choose $c_0=\log2$, $\sigma=1$, $\beta=1/2$ and
+$\gamma=1/\sqrt K$. The actual OU integrals (2) give precisely $K$ and
+$V/K=8\log2-4<1.6$. Therefore
+
+$$
+\lambda_{\min}(\Gamma_s)>.0792-1.6(.011)=.0616>.06,
+\qquad \Gamma_s=\Sigma_s-VI.
+$$
+
+The two conditional covariance matrices given the pre-impulse momentum,
+$\Sigma_s-K\operatorname{diag}(1,0)$ and $\Sigma_s-KI$, each have
+least eigenvalue greater than $.0792-.011>.06$. The independent position
+errors, nondegenerate $E_0$ and initial Haar angle in Definition 1.1
+realize these matrices. Thus both physical arms and the exact regression
+on $Z$ are retained, not merely a positive formal Fourier series.
+
+Let $M_h^s(t,y;x)$ be the full normalized wrapped densities. Their
+first marginal $f_s(t)>0$ is common to both arms and independent of $x$.
+For a Borel selector $x(t)$ the selected density is exactly
+$M_h^s(t,y;x(t))$: its $y$ integral is $f_s(t)$. No action likelihood is
+appended. The independent initial Haar readout adds no arm information.
+
+### 25.3. Refined common-action envelopes and useful passive information
+
+At $s=0$ use precisely the unimodular map of (24.7),
+
+$$
+(m_{\rm lat},n)=(a-2d,2a-5d),\qquad q=a^2+d^2.
+$$
+
+Equations (24.8)–(24.11) give the full density difference
+$2AG_x+R_x$, uniformly in every allowed $x,t,y$, with
+$\|R_x\|_\infty/(4A)<\epsilon=10^{-16}$. Hence both a Bayes
+improvement and a fixed signed-decoder improvement, after division by
+$A$, differ from their leading calculations by less than $\epsilon$.
+This bound remains valid after substituting a first-window selector.
+
+Put $u=e^{-2gK}$, $v=u^5$, $h=4B\sqrt2/L^2$ and
+$\widetilde h=5h/2$. For the common argument $\lambda=|x|/c$, let
+
+$$
+r(\lambda)^2=1+u^2-2u\cos(h\lambda),\qquad
+z(\lambda)^2=1+v^2-2v\cos(\widetilde h\lambda).
+$$
+
+Unimodularity makes the leading constant-action improvement
+$A Z(r,z)$, where
+
+$$
+Z(R,S)=\frac12\mathbb E|R\cos\theta+S\cos\phi|
+\tag{25.8}
+$$
+
+for two independent uniform phases. It is nondecreasing in each
+nonnegative coefficient, since the expectation is convex and even in
+each coefficient. The following 102 envelopes cover every
+$\lambda\in[0,1]$:
+
+$$
+\begin{array}{c|c}
+[0,.9]&Z(r(.9),1+v)\\
+[.9,.99]&Z(1+u,z(.99))\\
+[i/10000,(i+1)/10000],\ 9900\le i\le9999
+ &Z(r(i/10000),z((i+1)/10000)).
+\end{array}
+\tag{25.9}
+$$
+
+Indeed $.9h<\pi$, so $r$ increases on $[0,.9]$.
+On $[.9,1]$, $2\pi<.9\widetilde h\le\lambda\widetilde h<3\pi$,
+so $z$ increases. Finally $\pi<.99h\le\lambda h<2\pi$ on $[.99,1]$,
+so $r$ decreases there. Directed intervals verify all these strict
+endpoint inequalities. No separate action is chosen for either mode.
+
+For $R>S>0$, integrating the first phase and expanding
+$\sqrt{1-\zeta^2}+\zeta\arcsin\zeta$ gives
+
+$$
+Z(R,S)=\frac R\pi\left[1+\sum_{k\ge1}c_k m_k(S/R)^{2k}\right],
+\quad
+c_k=\frac{\binom{2k-2}{k-1}}{4^{k-1}(2k)(2k-1)},\quad
+m_k=\frac{\binom{2k}{k}}{4^k}.
+\tag{25.10}
+$$
+
+All coefficients are positive and at most one. With $t=(S/R)^2<1$,
+the tail after term 60 is at most $t^{61}/(1-t)$. The exact checker
+uses upper magnitude endpoints and a lower $\pi$ endpoint. Each
+envelope is strictly less than $519758/10^6$, proving
+
+$$
+\frac{\rho_I(0)}A<\frac{519758}{10^6}+\epsilon.
+\tag{25.11}
+$$
+
+For the passive action the leading magnitudes are $R=1-v>S=1-u>0$.
+Retaining the first 12 positive terms of (25.10), using lower magnitude
+endpoints and an upper $\pi$ endpoint, gives a value greater than
+$3367/10000$. Monotonicity and the full wrapped error yield
+
+$$
+\frac{\rho_0(0)}A>\frac{3367}{10000}-\epsilon.
+\tag{25.12}
+$$
+
+Keep the same controller $x(t)=c\operatorname{sign}(\sin(4\pi t))$
+and the same $1024\times4096$ finite decoder (24.17)–(24.18), with
+the exact coefficient recipes at scale $2^{110}$. Values at the finitely
+many action zeros are immaterial. The unchanged §24 replay evaluates
+all $4,194,304$ integer cells and its exact cell correction. Thus, with
+$\gamma(0)$ this fixed decoder's full physical improvement,
+
+$$
+\frac{\gamma(0)}A>\frac{519850}{10^6}-\epsilon.
+\tag{25.13}
+$$
+
+This is an attained finite-decoder improvement, not a claim that the
+full-feedback optimizer is known.
+
+### 25.4. A full wrapped-profile perturbation before maximization
+
+In the same coordinates $z=a+d/L$, $z'=a-dL$. Set
+$\mu=2\sqrt2$ and $C=g\mu/2=4\pi^2\sqrt2$, so $55<C<60$ and
+$A=e^{-C}<10^{-24}$. The entire lattice satisfies
+
+$$
+Q_s=e^sLz^2+e^{-s}L^{-1}(z')^2,\quad Q_0=\mu q,
+\quad |\partial_sQ_s|\le e^\delta\mu q,
+\quad Q_s\ge e^{-\delta}\mu q.
+$$
+
+The exact Fourier coefficient in arm $h_{\rm arm}\in\{0,1\}$ is
+
+$$
+e^{-gQ_s/2}e^{-h_{\rm arm}gKm_{\rm lat}n}
+e^{-2\pi i h_{\rm arm}n\sqrt Kx}.
+\tag{25.14}
+$$
+
+The shift and arm attenuation are independent of $s$. At each of the
+four $q=1$ frequencies, $m_{\rm lat}n=2$ or $10$, so attenuation is
+at most one. Each coefficient derivative has magnitude at most
+$Ce^\delta A e^{C(1-e^{-\delta})}<120A$, because
+$1-e^{-\delta}\le\delta$ and $e^{61\delta}<2$.
+
+For every point, $|m_{\rm lat}n|\le15q$ and $gK<2/5$, whence
+$e^{-h_{\rm arm}gKm_{\rm lat}n}\le e^{6q}<1024^q$.
+Using $e^{C(1-e^{-\delta})}<2$ and $e^\delta<2$ bounds the
+sum of the $q\ge2$ derivatives by
+
+$$
+120\sum_{a^2+d^2\ge2}q(2048A)^q
+<2400(2048A)^2<A.
+$$
+
+Multiplicity is included in this lattice sum. To justify the middle
+inequality, (24.10) and $q\le2^{q-1}$ imply
+
+$$
+\sum_{a^2+d^2\ge2}qt^q
+\le\frac12\sum_{a^2+d^2\ge2}(2t)^q<20t^2
+\quad(2t\le.01).
+$$
+
+The same bound proves normal convergence of the derivative series.
+The full derivative is $<480A+A<500A$, uniformly in $x,t,y$. Integrating
+in $s$ gives on the whole closed interval
+
+$$
+\|M_h^s(\cdot,\cdot;x)-M_h^0(\cdot,\cdot;x)\|_\infty
+\le500A|s|.
+\tag{25.15}
+$$
+
+It is strict for $s\ne0$ and equals zero at $s=0$. Since the bound
+already holds for every action and first window, it remains valid at
+the same discontinuous Borel selector $x(t)$. The $L^1$ triangle
+inequality and the factor $1/4$ in an improvement bound the displacement
+of $\gamma,\rho_0,\rho_I$ by $250A|s|$. For $\rho_I$ take the
+supremum after the action-uniform bound. There is no coupling of an
+adaptive multirun work law in this step.
+
+Combining with (25.11)–(25.13), throughout the closed design interval,
+
+$$
+\begin{aligned}
+\rho_I(s)/A&<D:=519758/10^6+10^{-16}+250\delta,\\
+\gamma(s)/A&>G:=519850/10^6-10^{-16}-250\delta,\\
+\rho_0(s)/A&>P:=3367/10000-10^{-16}-250\delta.
+\end{aligned}
+\tag{25.16}
+$$
+
+In particular $G>D>P>0$. The fixed feedback decoder is not retuned.
+
+### 25.5. Exact correlated first-window and signed-work law
+
+Put $a=c/2$, $k=2\pi\sqrt K$ and
+
+$$
+S_s=(\Sigma_s)_{11}=e^sL^5+e^{-s}L^{-5},\qquad
+v_s=2\pi^2(S_s-K),\qquad
+I(\zeta)=\int_a^\infty\sin(\zeta z)\phi(z)\,dz.
+$$
+
+The actual common-arm joint law is exactly
+
+$$
+\phi(z)\operatorname{wrapped}N(\sqrt Kz,S_s-K)(t)\,dz\,dt.
+\tag{25.17}
+$$
+
+For $+c$ the mechanical impulse has positive work iff $Z>-a$; for
+$-c$ it has positive work iff $Z<a$. The signed joint tail density
+$\mathfrak d_s(t)$ has Fourier coefficients
+$-2i e^{-n^2v_s}I(nk)$, $n\ge1$, and hence the absolutely convergent
+sine expansion $4\sum_{n\ge1}e^{-n^2v_s}I(nk)\sin(2\pi nt)$.
+The integral of $\operatorname{sign}(\sin(4\pi t))\sin(2\pi nt)$
+is $2/(\pi\ell)$ when $n=2\ell$ with positive odd $\ell$, and zero
+otherwise. Both constant cap signs have unconditional chance $p$.
+Consequently this same feedback controller has exact actual chance
+
+$$
+q_s=p+\frac12\int_{\mathbb T}
+\operatorname{sign}(\sin(4\pi t))\mathfrak d_s(t)\,dt
+=p+\frac4\pi\sum_{\substack{\ell\ge1\\\ell\ {\rm odd}}}
+\frac{e^{-4\ell^2v_s}I(2\ell k)}\ell.
+\tag{25.18}
+$$
+
+The correlation between first window and momentum is retained. For the
+single-impulse attaining branch this is also its TOTAL-work event in
+both arms; competitors are not restricted to one impulse.
+
+Since $S_0=L^5+L^{-5}>80$, (25.7) gives $S_s>.99(80)$ and $v_s>20$.
+The unchanged parameter bounds $k^2<175/432$, $a^2<106929/64000$
+and Gaussian tail integration give
+
+$$
+I(2k)\ge2k\phi(a)\left[1-\frac{4k^2(a^2+2)}6\right],
+\qquad |I(2\ell k)|\le2\ell k\phi(a).
+$$
+
+Here $\sin u\ge u-u^3/6$ for $u\ge0$ and
+$\int_a^\infty z^3\phi(z)\,dz=(a^2+2)\phi(a)$. The bracket exceeds
+
+$$
+1-\frac{4(175/432)(106929/64000+2)}6
+=\frac{14377}{1658880}>\frac1{128}.
+$$
+
+All later odd harmonics relative to the first exponential have absolute
+sum bounded by
+$e^{-32v_s}/(1-e^{-4v_s})<2^{-32}/(1-2^{-4})<1/128$.
+This proves $q_s>p$ analytically. Using $k<1$, $\phi(a)<1$ and
+$\pi>3$ gives the additional exact bound
+
+$$
+0<q_s-p<\frac83\frac{2^{-80}}{1-2^{-80}}<10^{-20},
+\qquad \frac p{q_s}>1-2\cdot10^{-20}.
+\tag{25.19}
+$$
+
+The latter follows from $p>1/2$. No nearby floating-point probabilities
+are subtracted, and the seed denominator below is the exact real $q_s$.
+
+### 25.6. Independent converse over all adaptive integrable acquisition
+
+For densities $Q_0,Q_1$, prior $\pi$ and $b(\pi)=\min(\pi,1-\pi)$,
+the conditional expected Bayes-loss decrement satisfies
+
+$$
+0\le b(\pi)-\int\min((1-\pi)Q_0,\pi Q_1)
+\le\min(\pi,1-\pi)\operatorname{TV}(Q_0,Q_1)
+\le\frac12\operatorname{TV}(Q_0,Q_1).
+\tag{25.20}
+$$
+
+For $\pi\le1/2$, write the decrement as
+$\int[\pi Q_1-(1-\pi)Q_0]_+\le\pi\int(Q_1-Q_0)_+$;
+exchange arms otherwise. Condition on the disclosed independent seed,
+fixing its entire infinite action sequence, and extend after stopping
+by unused fresh runs with that sequence. Before each purchase, the
+next action is fixed. Its full fresh two-window experiment has
+$\operatorname{TV}/2\le\rho_I(s)$, so (25.20) applies directly to
+every history and prior. No unconditional bound is applied after a
+selected first window. The initial Haar readout only supplies independent
+randomization; the common first marginal cannot update the arm posterior.
+
+Let $\mathscr G_i$ contain the seed and $i$ completed extended records,
+$\pi_i$ their true arm posterior, and $B_i=b(\pi_i)$. Common action
+and stopping indicators cancel in the original stopped-transcript
+likelihood (13.11)–(13.12). Length is already in the stopped record,
+so no extra marginal-length likelihood is added. Set
+$\Delta_i=B_{i-1}-\mathbb E_{\rm mix}(B_i\mid\mathscr G_{i-1})$.
+Then $0\le\Delta_i\le\rho_I(s)$ and
+$\{\tau\ge i\}\in\mathscr G_{i-1}$. Finite telescoping gives
+
+$$
+\frac12-\mathbb E_{\rm mix}B_{\tau\wedge n}
+=\sum_{i\le n}\mathbb E_{\rm mix}
+[\mathbf1_{\{\tau\ge i\}}\Delta_i]
+\le\rho_I(s)\mathbb E_{\rm mix}(\tau\wedge n).
+$$
+
+Both armwise means are finite, so $\tau<\infty$ almost surely under
+both arms. Bounded convergence of $B_{\tau\wedge n}$ and monotone
+convergence of counts yield, for every decoder risk $r$,
+
+$$
+\frac12-r\le\rho_I(s)\frac{\mathbb E_0\tau+\mathbb E_1\tau}{2}
+\le m\rho_I(s).
+\tag{25.21}
+$$
+
+The final inequality is deduced from both original means, not a new
+averaged constraint. Realized loss increments need not be nonnegative.
+No unbounded-likelihood optional stopping, deterministic competitor
+truncation or exponential moment is used. Work does not enter this
+bound, so all later signed cancellations are allowed.
+
+Uniform Fourier convergence gives continuity in a constant action on
+$[-c,c]$, hence a maximizer of $\rho_I(s)$ exists. A disclosed seed
+buys one run there with probability $m$ and otherwise stops at zero.
+Both means are $m$ and risk is $1/2-m\rho_I(s)$. A nonzero constant
+action has positive-work chance $\Phi(|x|/2)\le p$; at $x=0$ this
+chance is zero. The policy is feasible for $\alpha\ge mp$, proving
+the equality in (25.6). The passive value is likewise exactly
+$1/2-m\rho_0(s)$ for every $0\le m\le1$.
+
+### 25.7. A common feasible policy and the exact strict margin
+
+Set $\theta=\min(\alpha/q_s,m)$. A disclosed three-outcome seed has
+masses $\theta$, $m-\theta$, $1-m$. On the first branch purchase one
+run, use the unchanged §24 feedback controller and finite decoder,
+then stop. On the second purchase one passive run and use its actual
+Bayes decoder. On the third stop at zero and guess with error $1/2$.
+All masses are nonnegative and purchases precede fresh preparation.
+In each arm the mean is $m$. The latter two branches have $W=0$;
+(25.18) gives the exact two work chances
+$\theta q_s=\min(\alpha,mq_s)$.
+
+For $t=\theta/m$, (25.4) and (25.19) imply
+
+$$
+t\ge t_{\min}:=\frac{2499}{2500}(1-2\cdot10^{-20}).
+$$
+
+The attained improvement is exactly
+$\theta\gamma(s)+(m-\theta)\rho_0(s)$. Equations (25.16),
+(25.21) and $G>P$ give
+
+$$
+\begin{aligned}
+\mathcal I_s(mw,\alpha)-r(P)
+&\ge m[t\gamma(s)+(1-t)\rho_0(s)-\rho_I(s)]\\
+&>mA[tG+(1-t)P-D]\\
+&\ge mA[t_{\min}G+(1-t_{\min})P-D]
+>\frac{mA}{60000}.
+\end{aligned}
+\tag{25.22}
+$$
+
+The last comparison is exact rational arithmetic:
+
+$$
+t_{\min}G+(1-t_{\min})P-D
+=\frac{45599999999499990846163}{2500000000000000000000000000}
+>\frac1{60000}.
+\tag{25.23}
+$$
+
+Every $m>0$ preserves strictness. Since $\mathcal F_s\le r(P)$,
+this completes Theorem 25.1. At $s=0$, the downward strip width from
+$mp$ is $.0004mp$, forty times the $.00001mp$ certified in §24.
+This wider-region bound does not supersede §24's stronger numerical
+gap on its narrower original region. $\square$
+
+### 25.8. Exact feasibility frontiers and remaining scope
+
+For this three-branch family before capping $\theta$ at $m$, its
+improvement exceeds the universal independent opportunity envelope iff
+
+$$
+\frac{\alpha}{mq_s}>t_{\rm crit}(s)
+:=\frac{\rho_I(s)-\rho_0(s)}{\gamma(s)-\rho_0(s)}.
+\tag{25.24}
+$$
+
+The denominator is positive because
+$\gamma(s)>\rho_I(s)\ge\rho_0(s)$. The certified bounds give
+$t_{\rm crit}(s)<(D-P)/(G-P)<t_{\min}<1$. This is a threshold for
+this mixture versus the envelope, not a characterization of optimal
+feedback risk below it.
+
+There is separately a sharp equality-feasibility obstruction for the
+independent class. For every finite physical path,
+$\mathbf1_{\{W>0\}}\le\sum_{i\le\tau}
+\mathbf1_{\{x_i^2+2x_iZ_i>0\}}$, with cancellations retained.
+Conditional at purchase, the independent action is fixed before fresh
+momentum, with positive-contribution chance at most $p$. Tonelli gives,
+separately in each arm,
+
+$$
+\mathbb P_h(W>0)\le p\mathbb E_h\tau\le mp.
+\tag{25.25}
+$$
+
+Constant cap zero/one mixtures of probability $\alpha/p$ attain both
+chances exactly for $0\le\alpha\le mp$. Thus the independent exact
+chance equalities are feasible iff $\alpha\le mp$. Our feedback policy
+also attains both means and both chances on the nonempty additional
+interval $mp<\alpha\le mq_s$, where independent exact equality is
+impossible. The risk theorem compares the original nonempty
+chance-INEQUALITY classes, rather than an empty equality class.
+
+The full feedback equality frontier from §23 remains exact for the
+perturbed physical law:
+$p_F(s)=p+(1/2)\int|\mathfrak d_s(t)|\,dt$.
+The cap-sign selector maximizing that signed joint tail proves
+attainability, and the same pathwise union bound gives necessity under
+all integrable stopping. Here only $q_s\le p_F(s)$ is needed; our
+controller need not maximize work chance.
+
+Letting $m\to0$ gives an arbitrary joint vanishing-opportunity/chance
+family in this finite-row region, including $m$ smaller than every
+power of $A$. The result proves no interval of integer rows, no optimal
+full-feedback policy, and no macroscopic gap. The fixed-positive-$U$,
+large-$j$ inner scale $\alpha=O(A_j^2[1+\log(1/A_j)])$, logarithmic
+sharpness and a positive fixed-$U$ asymptotic feedback gap remain open.
+
+### 25.9. Attribution, independent audit and portable exact replay
+
+This is a repo-derived continuation of the original physical rotor
+model. Definition 1.1 and the source discussion in §6 of the preceding
+manuscript retain their original authorship and attribution. Classical
+Gaussian periodization, Bayes-risk decrements, controlled sensing and
+feedback thermodynamics remain antecedents, rather than sources of
+this new finite-row constant certificate. No global priority claim or
+settlement of a separately stated external conjecture is made.
+
+The [original derivation](../../../replay/rotor-design-chance-25/author/proof.txt)
+and [original extension checker](../../../replay/rotor-design-chance-25/author/check_extension.py)
+retain their audited bytes. The [independent audit](../../../replay/rotor-design-chance-25/audit.txt)
+identified one endpoint display correction: the original derivation's
+(18) must use a non-strict inequality when $s=0$. Equation (25.15)
+incorporates that correction; it changes no theorem or constant.
+The [exact correction](../../../replay/rotor-design-chance-25/proof-correction.diff)
+is retained alongside the original. The independent calculation uses
+fresh rational directed intervals and imports no author code.
+
+Run with Python 3, assertions enabled and no numerical dependencies:
+
+```sh
+python3 -B replay/rotor-design-chance-25/check_exact.py
+python3 -B replay/rotor-design-chance-25/independent_check.py
+```
+
+The first checks the pinned input hashes, runs the unchanged portable
+§24 replay, and executes the extension's unchanged arithmetic with only
+its input locations adapted. It verifies the 102 common-action envelopes,
+12-term passive lower bound, physical design/chance constants and final
+rational margin. The accepted §24 bundle is reused by relative path;
+its older pre-§24 source pin is distinguished from the new frozen
+through-§24 input. All $4,194,304$ decoder cells were replayed natively
+in the independent audit with one computational thread. The original
+§24 independent replay was also executed successfully. Their stdout
+matched their references byte for byte. The fresh extension check
+independently verified the scalar intervals and exact margins.
+
+The analytic arguments (25.14)–(25.21) and (25.25) carry the continuum
+and arbitrary integrable-stopping quantifiers. Finite arithmetic examples
+do not enumerate all physical policies. Native source intake registers
+this prose as outstanding claims; it supplies no Lean/kernel proof,
+frozen coverage or new official mathematical acceptance.
+
+## 追加锚（本行以下为增补区）
