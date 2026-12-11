@@ -1,0 +1,50 @@
+### 82.9. Antecedents and precise scope
+
+Mandache, N., Exponential instability in an inverse problem for the
+Schrödinger equation, Inverse Problems 17 (2001), 1435–1444,
+[DOI 10.1088/0266-5611/17/5/313](https://doi.org/10.1088/0266-5611/17/5/313), is an antecedent for exponential
+inverse instability and the separation-versus-compression method.
+The publisher abstract and bibliographic data were checked; direct
+reading of the full original publisher article is not asserted here.
+
+Koch, H., Rüland, A., and Salo, M., On instability mechanisms for inverse
+problems, [arXiv:2012.01855v4](https://arxiv.org/html/2012.01855v4) (23 June 2025), Ars Inveniendi Analytica
+(2025), Revised Paper No. 1, [DOI 10.15781/kvf0-ds86](https://doi.org/10.15781/kvf0-ds86): §1.1 discusses
+analytic smoothing; §3.1, Theorem 3.3, explicitly attributes its abstract
+packing/net instability principle to Mandache; Lemma 3.7(b) relates
+exponential data compression to logarithmic inverse moduli. Their §5.2
+treats backward heat instability, a different inverse problem from
+estimating a pendant potential by the present binary heat-effect shots.
+These portions were checked in the exact v4 original HTML. None is
+invoked as a theorem about this ring or its statistical experiment.
+
+Theory §§79–81 are the project antecedents for the exact physical
+class, designated clean-pendant uniqueness condition, fixed metric,
+spectral floor, arbitrary-age binary normalization, localized examples,
+private feedback and expected-cost quantifiers. In particular the
+present exponential lower bound continues the earlier polynomial
+necessary rate of Corollary 81.6; it does not repeal exact noiseless
+curve uniqueness. [Recursive Relational Observation, Theorem 15.6](RECURSIVE_RELATIONAL_OBSERVATION.md),
+already records the Borsuk–Ulam obstruction for continuous real
+auxiliary coordinates. The use here is its antipodal-coincidence form
+on a cube boundary. That project theorem credits Matoušek, Using the
+Borsuk–Ulam Theorem, Theorem 2.1.1 (BU1a), pp. 23–24, and Hatcher,
+Algebraic Topology, Corollary 2B.7, p. 176. Borsuk–Ulam itself, weak
+form conjugation, Fourier inversion, interval entire-solution estimates,
+Kirchhoff elimination and maximal coupling are established tools.
+
+The specific proved transfer combines real Taylor matching of the
+two entire solutions on the single varying pendant, the actual scalar
+Kirchhoff impedance, and fixed positive-distance resolvent decay, then
+returns to the unchanged Bernoulli experiment. The supplied entire
+draft and companion high-frequency draft are inputs; the supplied
+Pro opinion is a prior review, not a premise of this proof. Existing
+source authorship and CC-BY-4.0 attribution are retained.
+
+This is a lower bound on shots. It establishes neither a matching
+upper bound nor an optimal exponent, a multiedge transfer theorem,
+collective quantum-output observations, or literature-wide priority.
+It makes no build, Lean/kernel, frozen-coverage, publication or official
+acceptance claim. On this shrinking-amplitude Hölder class it does not
+assert inverse discontinuity.
+

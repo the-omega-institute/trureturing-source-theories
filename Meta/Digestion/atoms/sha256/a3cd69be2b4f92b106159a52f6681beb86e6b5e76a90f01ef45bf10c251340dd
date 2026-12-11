@@ -1,0 +1,46 @@
+### 82.1. Statement in the original physical experiment
+
+Fix the four-edge graph of Proposition 81.1. The arcs $e_0$ and a each have
+length one and join $v_0$ to $v_1$. Pendant $p_0$ has length $\sqrt2$, begins at $v_0$
+and ends at a Dirichlet leaf. Pendant $p_1$ has length one, begins at $v=v_1$
+and ends at the other Dirichlet leaf. The potentials on $e_0,a,p_0$ are zero;
+the potential V on $p_1$ is the only variable coefficient. Conductivity,
+density and derivative coefficients are one. Vertex conditions are continuity
+and zero sum of into-edge derivatives. There are no other edges, vertex
+masses, delta couplings or magnetic fields. Potentials are continuous on
+each closed edge; their values on different incident edges need not agree.
+
+Write H for the direct sum of the edge $L^2$ spaces in arclength measure, P for
+compression to the whole calibrated arc $e_0$, and
+
+$$
+\mathcal D=\{u\in\bigoplus_e H^1(e):u\text{ is continuous at both junctions and zero at both Dirichlet leaves}\}.
+$$
+
+Use inner products antilinear in the first entry. The common closed form is
+
+$$
+h_V(\phi,u)=\sum_e\int_e\bigl[\overline{\phi'}u'+V_e\overline\phi u\bigr].
+$$
+
+and $A_V$ is its self-adjoint Kirchhoff operator. Put
+
+$$
+\ell_{\rm tot}=3+\sqrt2,\qquad g=\ell_{\rm tot}^{-2},\qquad a=\frac1{2(3+\sqrt2)^2}=\frac g2.
+$$
+
+Then $0<a<\min(g,\pi^2)$. A path from a Dirichlet leaf and Cauchy–Schwarz give
+$\|u\|^2\le\ell_{\rm tot}^2\|u\prime\|^2$. Every nonnegative potential considered below
+therefore satisfies $A_V\ge g$, with the same g.
+
+Fix $0<\gamma\le1$ and $M>0$. Set $K=[1/4,3/4]$ in the coordinate of $p_1$ and let
+
+$$
+\mathcal K_{\gamma,M}=\{V\in C([0,1]):\tfrac12\le V\le\tfrac32,\ V=1\text{ off }K,\ [V]_\gamma\le M\}.
+$$
+
+Here $[V]_\gamma=\sup_{x\ne y}|V(x)-V(y)|/|x-y|^\gamma$, so this is a compact
+subset of $C([0,1])$, and its full Hölder norms are at most $3/2+M$. The graph
+distance from K to the closure of $e_0$ is $d=1/4$, independent of precision.
+This subclass lies in the original $\mathcal C_{\gamma,M}$ of Corollary 81.6.
+

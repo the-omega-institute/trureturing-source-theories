@@ -1,0 +1,58 @@
+**Lemma 82.2 (Difference Fourier inversion).** For every $V,W\in\mathcal K_{\gamma,M}$,
+the compressed heat difference has a norm-continuous exponentially weighted
+zero extension to $\mathbb R$, both it and its Fourier transform are norm
+integrable, and (82.3) holds for every $t\ge0$, including zero.
+
+Proof.
+
+Write $R_V(z)=(A_V-z)^{-1}$, for $\operatorname{Re}z=a$, and
+
+$$
+\begin{aligned}
+S_{V,W}(z)&=P(R_V(z)-R_W(z))P,\\
+F_{V,W}(t)&=P(e^{-tA_V}-e^{-tA_W})P,\qquad t\ge0.
+\end{aligned}
+$$
+
+Let Q be multiplication by $W-V$, zero on the other edges. It is bounded,
+supported in K, and $\|Q\|\le1$. Bounded perturbation gives the common operator
+domain and the Duhamel estimate
+
+$$
+\|F_{V,W}(t)\|\le t\|V-W\|_\infty e^{-gt}.
+$$
+
+For $t>0$ each heat operator is continuous in operator norm. The estimate
+at zero gives $F_{V,W}(0)=0$ and norm continuity there. Consequently
+
+$$
+G(t)=\begin{cases}e^{at}F_{V,W}(t),&t\ge0,\\0,&t<0.\end{cases}
+$$
+
+is norm continuous on R and belongs to $L^1(\mathbb R;\mathcal B(PH))$. In particular its
+range is separable for Bochner integration. The Laplace formula yields
+
+$$
+\int_{\mathbb R}e^{iyt}G(t)\,dt=S_{V,W}(a+iy).
+$$
+
+This formula follows either by the two norm-integrable Laplace integrals,
+or first on scalar matrix elements and then by the uniform integrable
+norm bounds. The resolvent identity and the common floor give
+
+$$
+S_{V,W}(z)=PR_V(z)QR_W(z)P,\qquad\|S_{V,W}(a+iy)\|\le\frac{\|Q\|}{(g-a)^2+y^2}.
+$$
+
+Thus the transform also belongs to $L^1(\mathbb R;\mathcal B(PH))$. Norm-valued Fourier
+inversion now holds at every real t, since G is continuous. Equivalently,
+one may apply scalar Fourier inversion to arbitrary matrix elements and
+use the absolutely convergent operator integral. For every $t\ge0$,
+
+$$
+F_{V,W}(t)=\frac{e^{-at}}{2\pi}\int_{\mathbb R}e^{-iyt}S_{V,W}(a+iy)\,dy.\tag{82.3}
+$$
+
+The use of the difference is essential to its stated continuity at zero;
+no norm continuity of an individual heat semigroup at zero is needed.
+

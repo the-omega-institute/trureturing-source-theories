@@ -1,0 +1,159 @@
+Verdict: PROPOSE, with two technical clarificationsThe new entire-function argument appears mathematically sound. In particular, matching the Taylor coefficients of  $c_V$  and  $s_V$  separately, before forming their quotient, genuinely removes the logarithmic loss. The dimension count is linear in the frequency parameter, and the Borsuk–Ulam construction then gives the claimed exponential scale.I do not find a fatal defect in the proposed rank-one reduction, the vertical-line lower bound, or the expected-stopping argument.There are, however, a few places where the proof should be made more explicit before treating the theorem as closed.1. Rank-one Kirchhoff impedance identityVerifiedThe boundary sign is correct.For the pendant solution
+$$u(x)=u(0)(c_V(x,z)-m_V(z)s_V(x,z)),
+\qquad m_V=c_V(1,z)/s_V(1,z),$$
+we have
+$$u'(0)=-m_V(z)u(0).$$
+Integration by parts gives the boundary contribution
+$$-u'(0)v(0)=m_V(z)u(0)v(0).$$
+Thus eliminating the pendant adds precisely the positive rank-one form
+$$m_V(z)\,\delta_v\otimes\delta_v.$$
+Writing  $R_V^{\rm core}$  for the reduced core resolvent, the resolvent identity gives
+$$R_V^{\rm core}-R_W^{\rm core}
+=(m_W-m_V)
+ R_V^{\rm core}\delta_v
+ \otimes
+ R_W^{\rm core}\delta_v.$$
+After restriction to  $I$ , this is exactly the proposed identity.The bilinear transpose, rather than the Hermitian adjoint, is appropriate: the differential operator with real coefficients is complex symmetric under the bilinear pairing.There is also no apparent problem using  $\delta_v$  as a form-dual source. Point evaluation is continuous on the one-dimensional graph form domain.Useful explicit justification. State the uniform estimate
+$$\|R_V(a+iy)\delta_v\|_{H^1(\Gamma)}
+\le C$$
+in the appropriate form norm. It follows from
+$$\sup_{\lambda\ge g}
+\frac{\lambda+1}{|\lambda-a-iy|}\le C$$
+and the uniform trace inequality. This makes the asserted uniform boundedness of the two rank-one vectors immediate.2. Uniform lower bound for the pendant denominatorVerifiedThis is an important part of the argument, and the proposed proof works.The zero set of  $s_V(1,z)$  is exactly the Dirichlet–Dirichlet spectrum of the isolated pendant:
+$$-u''+Vu=zu,\qquad u(0)=u(1)=0.$$
+Since  $V\ge 1/2$ ,
+$$\lambda_1^{DD}(V)\ge \pi^2+\frac12.$$
+Consequently, if  $a<\pi^2$ , the vertical line  $a+i\mathbb R$  contains no zero of  $s_V$ .For bounded  $y$ , compactness of the uniformly bounded  $C^\gamma$  family in  $C^0$ , together with continuous dependence of ODE solutions, gives
+$$\inf_{V}\inf_{|y|\le Y_0}
+|s_V(a+iy)|>0.$$
+For large  $y$ , the proposed Volterra estimate is also correct.With
+$$\kappa^2=-a-iy,\qquad \Re\kappa>0,$$
+the integral equation implies
+$$e^{-x\Re\kappa}|s_V(x,a+iy)|
+\le \frac1{|\kappa|}
+\exp\left(\frac{\|V\|_\infty}{|\kappa|}\right).$$
+The difference from the free solution satisfies
+$$\left|s_V(1,z)-\frac{\sinh\kappa}{\kappa}\right|
+\le C\frac{e^{\Re\kappa}}{|\kappa|^2}.$$
+Meanwhile,
+$$|\sinh\kappa|
+\ge \sinh(\Re\kappa)
+\ge \frac13e^{\Re\kappa}$$
+for sufficiently large  $|y|$ .Therefore
+$$|s_V(a+iy)|
+\ge \frac{e^{\Re\kappa}}{6|\kappa|}$$
+after increasing the frequency threshold.This proves more than the required positive lower bound.Minor clarification: Specify that the common spectral floor  $g$  is chosen so that
+$$0<a=g/2<\pi^2.$$
+If the initially stated physical lower bound does not satisfy this, simply decrease it. This does not affect the semigroup argument.3. Entire order and Taylor dimensionVerified — this is the decisive improvementThe first-order system after scaling the derivative by
+$$q=\sqrt{1+|z|}$$
+has coefficient norm  $O(q)$ . Gronwall therefore gives
+$$|c_V(z)|+|s_V(z)|
+\le C e^{C\sqrt{1+|z|}}.$$
+Thus both endpoint functions are entire of order at most  $1/2$ .Now take
+$$R=A L^2.$$
+On the disk  $|z|\le4R$ , their uniform bound is
+$$C e^{C_A L}.$$
+If the first  $M$  Taylor coefficients agree, Cauchy's estimate gives, for  $|z|\le2R$ ,
+$$|c_V(z)-c_W(z)|
++
+|s_V(z)-s_W(z)|
+\le C e^{C_A L}2^{-M}.$$
+The counting convention is correct: matching coefficients of degrees  $0,\ldots,M-1$  imposes  $M$  real constraints per function.For the quotient,
+$$m_V-m_W
+=
+\frac{c_Vs_W-c_Ws_V}{s_Vs_W}.$$
+The numerator can be written
+$$(c_V-c_W)s_W+c_W(s_W-s_V).$$
+The additional entire-function factor costs at most another exponential in  $L$ . The denominator has the uniform positive lower bound established above.Hence, choosing
+$$M=\lceil BL\rceil$$
+with sufficiently large fixed  $B$ , indeed gives
+$$\sup_{|y|\le R}
+|m_V(a+iy)-m_W(a+iy)|
+\le C e^{-3L}.$$
+There is no need to continue the quotient through its poles. In fact, avoiding that operation is one of the strengths of this construction.Important distinction: The argument uses the order- $1/2$  growth of the two entire functions, not merely analyticity in a fixed neighborhood of the spectral line. That is precisely why the logarithmic loss disappears.4. High-frequency damping and Fourier inversionVerified, subject to writing out the form conjugationThe weighted resolvent estimate has the right scaling.Let
+$$B=(A_V+Y)^{-1/2},\qquad Y=|y|.$$
+The unperturbed sandwiched operator has inverse norm bounded by
+$$\sup_{\lambda\ge g}
+\frac{\lambda+Y}{|\lambda-a-iy|}
+\le C.$$
+For a Lipschitz multiplier  $e^{\xi f}$ , the conjugation error, after sandwiching, is bounded by
+$$C\left(\frac{\xi}{\sqrt Y}
++\frac{\xi^2}{Y}\right).$$
+Taking  $\xi=k\sqrt Y$  with sufficiently small fixed  $k$  permits a Neumann-series inversion.One detail worth spelling out is the recovery of the weighted resolvent from the sandwiched inverse. If  $T$  denotes the sandwiched conjugated form operator, then
+$$e^{\xi f}R_V(z)e^{-\xi f}
+=B T^{-1}B.$$
+This yields the desired  $C/Y$  bound. It avoids an implicit assumption that  $B$  commutes with the multiplier.Choosing  $f$  equal to the separation distance on  $I$  and zero on  $J$  gives
+$$\|1_I R_V(z)1_J\|
+\le C Y^{-1}e^{-kd\sqrt Y}.$$
+The resolvent identity then yields
+$$\|S_{V,W}(a+iy)\|
+\le CY^{-2}e^{-c\sqrt Y}.$$
+Consequently,
+$$\int_{|y|>R}\|S_{V,W}(a+iy)\|\,dy
+\le C e^{-c'\sqrt R}.$$
+There is no missing  $t=0$  contribution: the difference of the two compressed semigroups vanishes at zero.For the chosen  $R=AL^2$ , take  $A$  sufficiently large that the tail is  $O(e^{-2L})$ . The low-frequency integral is
+$$O(R e^{-3L})=O(e^{-2L}).$$
+Fourier inversion therefore gives the stronger intermediate estimate
+$$\sup_{t\ge0}
+\left\|1_I(e^{-tA_V}-e^{-tA_W})1_I\right\|
+\le C e^{-2L},$$
+and hence certainly the claimed  $Ce^{-L}$ .5. Borsuk–Ulam construction and exact exponentVerifiedThere are  $2M$  real matching constraints:
+$$\mathcal F(x)=
+\big(
+c_{V_x}^{(0)},\ldots,c_{V_x}^{(M-1)},
+s_{V_x}^{(0)},\ldots,s_{V_x}^{(M-1)}
+\big).$$
+The map
+$$\mathcal F:\partial[-1,1]^n\longrightarrow\mathbb R^{2M}$$
+is continuous.The cube boundary is antipodally homeomorphic to  $S^{n-1}$ . Therefore Borsuk–Ulam applies whenever
+$$2M\le n-1.$$
+With  $L=kn$ ,
+$$2\lceil Bkn\rceil\le n-1$$
+holds for all sufficiently large  $n$  by choosing  $k<1/(2B)$ .The antipodal pair then satisfies
+$$\|V_x-V_{-x}\|_\infty
+=2b n^{-\gamma}.$$
+The uniform  $C^\gamma$  bound is preserved by the scaled disjoint bump family, including for  $\gamma=1$ .Combining the estimates gives
+$$\boxed{
+\|V_x-V_{-x}\|_\infty\ge c n^{-\gamma},
+\qquad
+\sup_{t\ge0}\|\cdots\|\le Ce^{-kn}.
+}$$
+Thus the exponential scale is genuinely  $n$ , not  $n/\log n$ .6. Expected stopping and adaptive binary shotsVerifiedThe coupling argument correctly handles private randomized stopping.Couple the two experiments using the same private seed. Until the first differing observation, both policies have identical histories and therefore make identical stopping decisions and choose identical queries.At each common query, maximal coupling bounds the probability of a differing Bernoulli observation by  $\delta$ .Summing over the possible first mismatch gives
+$$\operatorname{TV}(\mathbb P_V,\mathbb P_W)
+\le \delta\sum_{j\ge1}\mathbb P_V(N\ge j)
+=\delta\,\mathbb E_V N.$$
+This is the correct expected-stopping inequality. It does not require a deterministic stopping cap, nor does it require the two expected stopping counts to be equal.If both estimators have error at most  $\epsilon$  with probability at least  $1-\alpha$ , and the potentials are separated by at least  $3\epsilon$ , nearest-neighbor testing gives
+$$\operatorname{TV}(\mathbb P_V,\mathbb P_W)
+\ge1-2\alpha.$$
+Choose
+$$n=\left\lfloor c_1\epsilon^{-1/\gamma}\right\rfloor$$
+with  $c_1$  sufficiently small. Then the separation is at least  $3\epsilon$ , while
+$$\delta\le Ce^{-kn}.$$
+It follows that
+$$\mathbb E_V N
+\ge \frac{1-2\alpha}{C}e^{kn}.$$
+Therefore
+$$\boxed{
+\sup_{U\in\{V,W\}}\mathbb E_U N
+\ge \exp(c_\alpha\epsilon^{-1/\gamma})
+}$$
+after adjusting constants and the small- $\epsilon$  threshold.The exponent is exactly the claimed one.7. What I would change before accepting the written proofI recommend three small additions.1. Make the spectral-line choice explicit. State  $0<a<\min(g,\pi^2)$ , with  $a$  chosen strictly below the physical spectral floor and the isolated pendant's first DD eigenvalue.2. Write the sandwiched conjugation identity. Explicitly identify
+\[
+e^{\xi f}R_V(z)e^{-\xi f}=BT^{-1}B.
+\]
+This closes the only potentially nontrivial functional-analytic shorthand in the high-frequency argument.3. State the full Fourier inversion hypotheses. Include
+\[
+F(t)=1_I(e^{-tA_V}-e^{-tA_W})1_I,
+\]
+\[
+F(0)=0,\qquad e^{at}F(t)\in
+L^1(\mathbb R;\mathcal B(L^2(I))),
+\]
+after extension by zero to negative  $t$ , and
+\[
+S(a+i\cdot)\in
+L^1(\mathbb R;\mathcal B(L^2(I))).
+\]
+These justify norm-valued Fourier inversion at every age.None of these changes alters the dimension count or the exponent.Final assessmentComponentAssessmentPendant entire-function constructionValidOrder- $1/2$  growthValidUniform vertical-line denominator boundValidKirchhoff rank-one identityValidUniform rank-one vector boundsValid, with trace estimate statedLinear Taylor constraint countValidBorsuk–Ulam antipodal matchingValidPhysical  $C^\gamma$  separationValidUniform all-age semigroup estimateValidAdaptive expected-stopping lower boundValidRecommendation: PROPOSE.The central improvement is real: the old geometric-disk matching loses a logarithm, whereas matching the two entire pendant endpoint functions requires only  $O(L)$  real constraints at frequency scale  $R\asymp L^2$ . The resulting Borsuk–Ulam construction has  $n\asymp L$ , producing the full exponent
+$$\boxed{\exp(c_\alpha\epsilon^{-1/\gamma})}.$$
+I find no mathematical reason in the supplied argument to retain the previous logarithmic loss. The conclusion remains specific to this separated single-pendant reduction and does not establish a general multiedge transfer theorem.

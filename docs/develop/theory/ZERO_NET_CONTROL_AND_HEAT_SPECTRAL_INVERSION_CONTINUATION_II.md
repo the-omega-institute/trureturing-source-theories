@@ -2336,3 +2336,712 @@ official acceptance, Lean/kernel verification or literature-wide
 priority is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 82. Entire pendant transfer and exponential shot cost on the fixed ring
+
+This continuation uses exactly the graph, coordinates, form domain and fresh
+binary heat-effect experiment of Theory §§79–81, read at source revision
+18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5. It strengthens the necessary sample
+rate on a Hölder class. The alternatives constructed below are supported away
+from the observed arc by one fixed positive graph distance. Existing source
+bytes, numbering, authorship and licenses are retained by this append.
+
+The [approved proof input](../../../replay/heat-exponential-82/audit/append-ready-proof.txt),
+[independent APPROVE audit](../../../replay/heat-exponential-82/audit/audit.txt),
+[source evidence](../../../replay/heat-exponential-82/audit/source-evidence.txt), and
+[earlier Pro opinion](../../../replay/heat-exponential-82/pro/answer.txt) are preserved
+verbatim with their identities in [provenance](../../../replay/heat-exponential-82/provenance.json).
+The publication below renders that proof as mathematics and names its canonical
+formalization targets; the approval concerns this scoped mathematical claim.
+
+### 82.1. Statement in the original physical experiment
+
+Fix the four-edge graph of Proposition 81.1. The arcs $e_0$ and a each have
+length one and join $v_0$ to $v_1$. Pendant $p_0$ has length $\sqrt2$, begins at $v_0$
+and ends at a Dirichlet leaf. Pendant $p_1$ has length one, begins at $v=v_1$
+and ends at the other Dirichlet leaf. The potentials on $e_0,a,p_0$ are zero;
+the potential V on $p_1$ is the only variable coefficient. Conductivity,
+density and derivative coefficients are one. Vertex conditions are continuity
+and zero sum of into-edge derivatives. There are no other edges, vertex
+masses, delta couplings or magnetic fields. Potentials are continuous on
+each closed edge; their values on different incident edges need not agree.
+
+Write H for the direct sum of the edge $L^2$ spaces in arclength measure, P for
+compression to the whole calibrated arc $e_0$, and
+
+$$
+\mathcal D=\{u\in\bigoplus_e H^1(e):u\text{ is continuous at both junctions and zero at both Dirichlet leaves}\}.
+$$
+
+Use inner products antilinear in the first entry. The common closed form is
+
+$$
+h_V(\phi,u)=\sum_e\int_e\bigl[\overline{\phi'}u'+V_e\overline\phi u\bigr].
+$$
+
+and $A_V$ is its self-adjoint Kirchhoff operator. Put
+
+$$
+\ell_{\rm tot}=3+\sqrt2,\qquad g=\ell_{\rm tot}^{-2},\qquad a=\frac1{2(3+\sqrt2)^2}=\frac g2.
+$$
+
+Then $0<a<\min(g,\pi^2)$. A path from a Dirichlet leaf and Cauchy–Schwarz give
+$\|u\|^2\le\ell_{\rm tot}^2\|u\prime\|^2$. Every nonnegative potential considered below
+therefore satisfies $A_V\ge g$, with the same g.
+
+Fix $0<\gamma\le1$ and $M>0$. Set $K=[1/4,3/4]$ in the coordinate of $p_1$ and let
+
+$$
+\mathcal K_{\gamma,M}=\{V\in C([0,1]):\tfrac12\le V\le\tfrac32,\ V=1\text{ off }K,\ [V]_\gamma\le M\}.
+$$
+
+Here $[V]_\gamma=\sup_{x\ne y}|V(x)-V(y)|/|x-y|^\gamma$, so this is a compact
+subset of $C([0,1])$, and its full Hölder norms are at most $3/2+M$. The graph
+distance from K to the closure of $e_0$ is $d=1/4$, independent of precision.
+This subclass lies in the original $\mathcal C_{\gamma,M}$ of Corollary 81.6.
+
+**Theorem 82.1 (Fixed-ring exponential adaptive shot cost).** There exist $b,c,C>0$ and $n_0$, depending only on this fixed class
+and geometry, such that for every integer $n\ge n_0$ there are $V_n,W_n$ in
+$\mathcal K_{\gamma,M}$, symmetric about the baseline 1, with
+
+$$
+\begin{aligned}
+\|V_n-W_n\|_\infty&=2b n^{-\gamma},\\
+\sup_{t\ge0}\|P(e^{-tA_{V_n}}-e^{-tA_{W_n}})P\|&\le C e^{-cn}.
+\end{aligned}\tag{82.1}
+$$
+
+For every fixed $0\le\alpha<1/2$, there are $c_\alpha>0$ and $\varepsilon_0>0$ such
+that every measurable estimator in the original causal experiment with
+
+$$
+\mathbb P_V(\|\widehat V-V\|_\infty\le\varepsilon)\ge1-\alpha\qquad\text{for every }V\in\mathcal K_{\gamma,M}
+$$
+
+satisfies, for $0<\varepsilon<\varepsilon_0$,
+
+$$
+\sup_{V\in\mathcal K_{\gamma,M}}\mathbb E_V N\ge\exp(c_\alpha\varepsilon^{-1/\gamma}).\tag{82.2}
+$$
+
+The same conclusion holds on the larger original class $\mathcal C_{\gamma,M}$.
+It also bounds any deterministic uniform shot cap. N counts fresh binary
+shots, with expectations over both the private seed and the replies under
+the indicated V. At each active step the policy may select any unit complex
+u in $PH$ and any finite age $t\ge0$, or stop, using its seed and previous
+replies. All later private coins may be included in the initial seed.
+
+The success probability is exactly
+
+$$
+p_V(t,u)=\langle u,e^{-tA_V}u\rangle.
+$$
+
+These are probabilities because $0\le e^{-tA_V}\le e^{-gt}I\le I$. There is no
+survival conditioning, heat-trace normalization, packet energy restriction,
+maximum age, or total-evolution-time restriction. At age zero every shot
+succeeds deterministically. The alternatives are fixed before the private
+seed is drawn. All statements below retain this experiment and stopping rule.
+
+The untouched arc a and designated clean pendant $p_0$ have DD spectra
+$\{\pi^2k^2:k\ge1\}$ and $\{\pi^2m^2/2:m\ge1\}$. Their intersection is empty since
+$m^2=2k^2$ has no positive integer solution. Thus every constructed potential
+remains in Theorem 79.2's exact labelled uniqueness class. No restriction
+on collisions involving the varying pendant $p_1$ is imposed.
+
+Proof of Theorem 82.1. Lemmas 82.2–82.6 establish the Fourier, separation,
+scalar impedance and entire-coefficient estimates in the stated physical model.
+Proposition 82.7 constructs the pair in (82.1) inside the fixed compact subclass.
+Proposition 82.8 applies to every permitted private causal policy and proves
+(82.2), including worst expected cost and deterministic caps. Its final testing
+argument applies unchanged to a uniformly accurate estimator on the larger
+original class, since that class contains the subclass. The detailed proofs of
+all these steps follow.
+
+### 82.2. Difference Fourier inversion, including age zero
+
+**Lemma 82.2 (Difference Fourier inversion).** For every $V,W\in\mathcal K_{\gamma,M}$,
+the compressed heat difference has a norm-continuous exponentially weighted
+zero extension to $\mathbb R$, both it and its Fourier transform are norm
+integrable, and (82.3) holds for every $t\ge0$, including zero.
+
+Proof.
+
+Write $R_V(z)=(A_V-z)^{-1}$, for $\operatorname{Re}z=a$, and
+
+$$
+\begin{aligned}
+S_{V,W}(z)&=P(R_V(z)-R_W(z))P,\\
+F_{V,W}(t)&=P(e^{-tA_V}-e^{-tA_W})P,\qquad t\ge0.
+\end{aligned}
+$$
+
+Let Q be multiplication by $W-V$, zero on the other edges. It is bounded,
+supported in K, and $\|Q\|\le1$. Bounded perturbation gives the common operator
+domain and the Duhamel estimate
+
+$$
+\|F_{V,W}(t)\|\le t\|V-W\|_\infty e^{-gt}.
+$$
+
+For $t>0$ each heat operator is continuous in operator norm. The estimate
+at zero gives $F_{V,W}(0)=0$ and norm continuity there. Consequently
+
+$$
+G(t)=\begin{cases}e^{at}F_{V,W}(t),&t\ge0,\\0,&t<0.\end{cases}
+$$
+
+is norm continuous on R and belongs to $L^1(\mathbb R;\mathcal B(PH))$. In particular its
+range is separable for Bochner integration. The Laplace formula yields
+
+$$
+\int_{\mathbb R}e^{iyt}G(t)\,dt=S_{V,W}(a+iy).
+$$
+
+This formula follows either by the two norm-integrable Laplace integrals,
+or first on scalar matrix elements and then by the uniform integrable
+norm bounds. The resolvent identity and the common floor give
+
+$$
+S_{V,W}(z)=PR_V(z)QR_W(z)P,\qquad\|S_{V,W}(a+iy)\|\le\frac{\|Q\|}{(g-a)^2+y^2}.
+$$
+
+Thus the transform also belongs to $L^1(\mathbb R;\mathcal B(PH))$. Norm-valued Fourier
+inversion now holds at every real t, since G is continuous. Equivalently,
+one may apply scalar Fourier inversion to arbitrary matrix elements and
+use the absolutely convergent operator integral. For every $t\ge0$,
+
+$$
+F_{V,W}(t)=\frac{e^{-at}}{2\pi}\int_{\mathbb R}e^{-iyt}S_{V,W}(a+iy)\,dy.\tag{82.3}
+$$
+
+The use of the difference is essential to its stated continuity at zero;
+no norm continuity of an individual heat semigroup at zero is needed.
+
+### 82.3. Separated high frequencies on the actual Kirchhoff form
+
+**Lemma 82.3 (Separated Kirchhoff resolvent tail).** Uniformly over the same
+class, the actual Kirchhoff form gives (82.6) for $Y=|y|\ge1$ and the
+integrated tail (82.7) for $R\ge1$, with $d=1/4$,
+$\theta=1/32$ and $c_0=2\theta d$.
+
+Proof.
+
+Fix $Y=|y|\ge1$, $z=a+iy$, and any bounded real 1-Lipschitz function f on
+the metric graph. For real $\xi\ge0$ put $M_f=e^{\xi f}$. Multiplication by
+$M_f$ and $M_f^{-1}$ preserves D in both directions: the multipliers have
+one common value at each junction and preserve the zero leaf traces.
+Only form-domain preservation is used; preservation of the Kirchhoff
+operator domain by a multiplier is neither assumed nor needed.
+
+The weak form of $M_f(A_V-z)M_f^{-1}$ is
+
+$$
+t_\xi(\phi,u)=h_V(M_f\phi,M_f^{-1}u)-z\langle\phi,u\rangle.
+$$
+
+With the antilinear-first convention, direct differentiation gives
+
+$$
+t_\xi(\phi,u)-t_0(\phi,u)=\sum_e\int_e\left[-\xi f'\overline{\phi'}u+\xi f'\overline\phi u'-\xi^2(f')^2\overline\phi u\right].\tag{82.4}
+$$
+
+The potential and mass terms cancel their weights exactly. Let
+$B=(A_V+Y)^{-1/2}$. Then B maps H bijectively onto D equipped with the
+$(A_V+Y)$ form norm, and
+
+$$
+\|B\|\le Y^{-1/2},\qquad\|(Bh)'\|\le\|h\|.
+$$
+
+Define the bounded sandwiched operator $T_\xi$ on H by
+
+$$
+\langle h,T_\xi k\rangle=t_\xi(Bh,Bk).
+$$
+
+Its unperturbed inverse is bounded uniformly: by spectral calculus,
+
+$$
+T_0=(A_V-z)(A_V+Y)^{-1},\qquad\|T_0^{-1}\|=\sup_{\lambda\ge g}\frac{\lambda+Y}{|\lambda-a-iy|}\le3.
+$$
+
+Indeed $\lambda-a\ge\lambda/2$, so $\lambda+Y\le2(\lambda-a)+Y$, and
+Cauchy–Schwarz bounds this last expression by $\sqrt5|\lambda-a-iy|$.
+Formula (82.4) gives
+
+$$
+\|T_\xi-T_0\|\le\frac{2\xi}{\sqrt Y}+\frac{\xi^2}Y.
+$$
+
+Choose $\theta=1/32$ and $\xi=\theta\sqrt Y$. Then
+$3(2\theta+\theta^2)=195/1024<1/2$. Neumann inversion gives $\|T_\xi^{-1}\|\le6$.
+The precise recovery of the weighted resolvent is
+
+$$
+M_fR_V(z)M_f^{-1}=BT_\xi^{-1}B.\tag{82.5}
+$$
+
+For completeness, $u=BT_\xi^{-1}Bh$ solves $t_\xi(\phi,u)=\langle\phi,h\rangle$
+for every phi in D, because each phi can be written Bk. Replacing phi
+by $M_f^{-1}\psi$ shows that $M_f^{-1}u$ solves the original resolvent equation
+with source $M_f^{-1}h$. This proves (82.5), without commuting B with
+either multiplier. It follows that $\|M_fR_V(z)M_f^{-1}\|\le6/Y$.
+
+Take $f(x)=\min(d,\operatorname{dist}(x,K))$, which is zero on K and d on $e_0$. Then
+
+$$
+\|PR_V(a+iy)1_K\|\le6Y^{-1}e^{-\theta d\sqrt Y}.
+$$
+
+The choice -f, or the adjoint estimate at conjugate z, gives the reverse
+direction with the same bound. The proof is uniform over V, W and both
+signs of y. The localized resolvent identity therefore implies
+
+$$
+\|S_{V,W}(a+iy)\|\le36\|Q\|Y^{-2}e^{-2\theta d\sqrt Y}.\tag{82.6}
+$$
+
+In particular, with $c_0=2\theta d>0$, for every $R\ge1$,
+
+$$
+\int_{|y|>R}\|S_{V,W}(a+iy)\|\,dy\le72\|Q\|R^{-1}e^{-c_0\sqrt R}\le72e^{-c_0\sqrt R}.\tag{82.7}
+$$
+
+All constants are uniform on the fixed class. This is a genuine
+separation estimate through the graph, using its continuous vertex form.
+
+### 82.4. Entire pendant data and a nonzero denominator on the line
+
+**Lemma 82.4 (Entire endpoint data and zero-free-line modulus).** The endpoint
+solutions defined below are entire of order at most $1/2$, have real Taylor
+coefficients continuous in $V$, obey the uniform growth bound (82.8), and
+satisfy (82.9) with one $\sigma_0>0$ for the entire fixed compact class.
+
+Proof.
+
+On the actual $p_1$ coordinate $0\le x\le1$, beginning at v, define $c_V(x,z)$
+and $s_V(x,z)$ by
+
+$$
+u''=(V-z)u,\qquad(c_V(0,z),c'_V(0,z))=(1,0),\qquad(s_V(0,z),s'_V(0,z))=(0,1).
+$$
+
+Write $c_V(z)=c_V(1,z)$ and $s_V(z)=s_V(1,z)$. The first-order system's
+Picard series converges uniformly on compact z-disks: the jth iterated
+integral is bounded by a constant to the jth power divided by j! on
+each such disk. Thus these endpoint functions are entire in z. For
+$q=\sqrt{1+|z|}$, the vector $(u,u\prime/q)$ solves a system with matrix
+
+$$
+\begin{pmatrix}0&q\\(V-z)/q&0\end{pmatrix},
+$$
+
+whose norm is at most Cq uniformly on [0,1]. Both scaled initial vectors
+have bounded norm. Gronwall gives
+
+$$
+|c_V(z)|+|s_V(z)|\le C\exp(C\sqrt{1+|z|}).\tag{82.8}
+$$
+
+The entire order is at most 1/2. The reality of V gives
+$c_V(\bar z)=\overline{c_V(z)}$ and $s_V(\bar z)=\overline{s_V(z)}$; hence their
+Taylor coefficients at zero are real. The Volterra equations and
+Gronwall also imply continuity in V in the uniform norm, uniformly
+on every compact z-disk. Cauchy's coefficient formula then proves
+continuity of every Taylor coefficient in V.
+
+There exists $\sigma_0>0$ such that
+
+$$
+|s_V(a+iy)|\ge\sigma_0\qquad(V\in\mathcal K_{\gamma,M},\ y\in\mathbb R).\tag{82.9}
+$$
+
+First, $s_V(z)=0$ exactly at the isolated pendant's DD eigenvalues:
+a nonzero solution with zero values at both ends is a scalar multiple
+of $s_V(x,z)$. Self-adjointness makes these eigenvalues real, and the
+Dirichlet Poincaré inequality gives $\lambda_1^{DD}\ge\pi^2+1/2$. Our choice
+$a<\pi^2$ excludes zeros on the entire line. For any fixed Y_0, compactness
+of $\mathcal K_{\gamma,M}$, continuity in V and y, and this absence of zeros give
+a positive minimum for $|y|\le Y_0$.
+
+To control unbounded y uniformly, let $\kappa^2=-z$ with $\operatorname{Re}\kappa=r>0$.
+For large |y|, $r\ge c\sqrt{|y|}$ and $|\kappa|$ is comparable to $\sqrt{|y|}$.
+The exact Volterra equation is
+
+$$
+s_V(x,z)=\frac{\sinh(\kappa x)}\kappa+\int_0^x\frac{\sinh(\kappa(x-t))}\kappa V(t)s_V(t,z)\,dt.
+$$
+
+Since $|\sinh(\kappa h)|\le e^{rh}$ for $h\ge0$, Gronwall gives
+
+$$
+e^{-rx}|s_V(x,z)|\le|\kappa|^{-1}\exp(\|V\|_\infty/|\kappa|).
+$$
+
+Substitution back in the integral gives
+
+$$
+\left|s_V(1,z)-\frac{\sinh\kappa}\kappa\right|\le C\frac{e^r}{|\kappa|^2}.
+$$
+
+Also $|\sinh\kappa|\ge\sinh r\ge e^r/3$ for sufficiently large r.
+Increasing Y_0 uniformly therefore yields
+
+$$
+|s_V(a+iy)|\ge\frac{e^r}{6|\kappa|},\qquad |y|\ge Y_0.
+$$
+
+This lower bound tends uniformly to infinity as |y| grows. Together
+with the compact portion it proves (82.9). It is the modulus that has
+a positive lower bound; no real positivity of a complex $s_V$ is asserted.
+
+### 82.5. The actual core impedance and compressed rank-one identity
+
+**Lemma 82.5 (Actual scalar impedance reduction).** On $\operatorname{Re}z=a$,
+eliminating only the varying pendant adds the positive scalar form term
+$m_V(z)\overline{\phi(v)}u(v)$ to the core. The auxiliary form-dual vectors
+$k_V(z)=PR_V(z)\delta_v$ are uniformly bounded, and the exact compressed
+bilinear rank-one identity (82.11) and bound (82.12) hold.
+
+Proof.
+
+Remove the interior of pendant $p_1$ and retain v as a core vertex. The
+core still contains both arcs and $p_0$ with their original conditions.
+For a source supported on the core, the unique pendant extension of
+an attachment value $u(v)$ at a line point $z=a+iy$ is
+
+$$
+u(x)=u(v)[c_V(x,z)-m_V(z)s_V(x,z)],\qquad m_V(z)=\frac{c_V(z)}{s_V(z)},\qquad u'(0)=-m_V(z)u(v).
+$$
+
+For any $H^1$ test function with the same vertex value and zero leaf trace,
+integration by parts along the pendant gives
+
+$$
+\int_0^1\bigl[\overline{\phi'}u'+(V-z)\overline\phi u\bigr]=-\overline{\phi(v)}u'(0)=+m_V(z)\overline{\phi(v)}u(v).\tag{82.10}
+$$
+
+Thus the reduced core form is exactly
+
+$$
+t_V^{\rm core}(z)(\phi,u)=h_{\rm core}(\phi,u)-z\langle\phi,u\rangle_{\rm core}+m_V(z)\overline{\phi(v)}u(v).
+$$
+
+The scalar sign is positive. In terms of the physical into-edge
+derivatives, the pendant contributes $-m_Vu(v)$, so the core derivatives
+sum to $+m_Vu(v)$. This is the same condition encoded by (82.10), and
+agrees with the rooted pendant DN and the positive diagonal addition
+in the existing equation (79.2).
+
+The reduced equation is equivalent to the full Kirchhoff equation:
+restriction of a full solution gives the reduced equation, and the
+unique pendant extension of a reduced solution gives the full equation.
+This also proves invertibility for core form-dual sources. Indeed such
+a source extends to the full form dual by restricting test functions
+to the core; the full form resolvent is invertible since $a<g$.
+
+Point evaluation at v is a bounded form-dual datum. Let $\delta_v(\phi)=\overline{\phi(v)}$ and let $k_V(z)=PR_V(z)\delta_v$, using the full form-dual
+resolvent. This is an auxiliary proof datum, not an extra observation.
+The uniform graph trace inequality and $V\ge0$ give
+
+$$
+|u(v)|\le C\|(A_V+1)^{1/2}u\|.
+$$
+
+The form-dual-to-form extension of the resolvent satisfies
+
+$$
+\|R_V(a+iy)\|_{\mathcal D_V^*\to\mathcal D_V}\le\sup_{\lambda\ge g}\frac{\lambda+1}{|\lambda-a-iy|}\le2(1+1/g),
+$$
+
+where $\mathcal D_V$ has norm $\|(A_V+1)^{1/2}u\|$ and $\mathcal D_V^*$ is its dual with the
+H pairing. Hence $\|R_V(a+iy)\delta_v\|_{\mathcal D_V}\le C$ and $\|k_V(a+iy)\|\le C$,
+uniformly in V and y. These form norms are uniformly equivalent to
+the fixed graph $H^1$ norm.
+
+Subtract the two reduced core equations for a source f in $PH$. If
+$u_W$ is its solution under W, then
+
+$$
+u_V-u_W=(m_W-m_V)u_W(v)R_V(z)\delta_v
+$$
+
+on the core. Real-coefficient resolvents are symmetric for the bilinear
+pairing $\int uf$, even at complex z. Explicitly the form
+$t_V^{\rm core}(z)(\bar\phi,u)$ is complex bilinear and symmetric, so testing
+the equations for $u_W$ and $R_W\delta_v$ against each other gives
+
+$$
+u_W(v)=\int_{e_0}k_W(z,x)f(x)\,dx.
+$$
+
+It follows that the exact compressed identity is
+
+$$
+S_{V,W}(z)f=(m_W(z)-m_V(z))k_V(z)\int_{e_0}k_W(z,x)f(x)\,dx.\tag{82.11}
+$$
+
+Thus this is a bilinear transpose at the same z, not a Hermitian
+adjoint at that z. Equivalently its second factor is the adjoint of
+$k_W(\bar z)$. Cauchy–Schwarz and the uniform vector bounds give
+
+$$
+\|S_{V,W}(a+iy)\|\le C|m_V(a+iy)-m_W(a+iy)|.\tag{82.12}
+$$
+
+The identity passes through the real Kirchhoff core; it does not treat
+the pendant as separately measured or impose new decoupled vertex
+conditions on the physical graph.
+
+### 82.6. Linear real constraint count at the quadratic frequency scale
+
+**Lemma 82.6 (Linear real Taylor matching).** There exist fixed $A,B>0$ such
+that, for every sufficiently large $L$, equality of the Taylor coefficients
+of degrees $0,\ldots,m-1$ of both endpoint solutions, where
+$m=\lceil BL\rceil$, implies (82.14). This requires at most $2m$ continuous
+real constraints, with frequency cutoff $R=AL^2$.
+
+Proof.
+
+Let $L\ge1$ and $R=AL^2$, with $A\ge1$ fixed large enough that
+$c_0\sqrt A\ge3$. By (82.7), the Fourier tail is at most $Ce^{-3L}$.
+Increasing the lower threshold on L ensures $R\ge a$. By (82.8), on $|z|\le4R$,
+
+$$
+|c_V(z)|+|s_V(z)|\le C\exp(D_A L),
+$$
+
+where $D_A$ is fixed. If the first m Taylor coefficients, of degrees
+$0,\ldots,m-1$, of both c and s agree for V and W, Cauchy's estimate and
+the geometric sum give on $|z|\le2R$
+
+$$
+|c_V(z)-c_W(z)|+|s_V(z)-s_W(z)|\le C\exp(D_A L)2^{-m}.\tag{82.13}
+$$
+
+For $|y|\le R$ the line points satisfy $|a+iy|\le2R$. Using (82.9) and
+
+$$
+m_V-m_W=\frac{(c_V-c_W)s_W+c_W(s_W-s_V)}{s_Vs_W},
+$$
+
+we obtain
+
+$$
+\sup_{|y|\le R}|m_V(a+iy)-m_W(a+iy)|\le C\exp(2D_A L)2^{-m}.
+$$
+
+Choose $B\ge(2D_A+4)/\log2$ and put $m=\lceil BL\rceil$. Then this bound is
+at most $Ce^{-4L}$. Combining (82.12), integration over a line segment
+of length $2R$, and (82.7), gives
+
+$$
+\int_{\mathbb R}\|S_{V,W}(a+iy)\|\,dy\le C[Re^{-4L}+e^{-3L}]\le Ce^{-2L}.
+$$
+
+Formula (82.3) proves
+
+$$
+\sup_{t\ge0}\|F_{V,W}(t)\|\le Ce^{-2L}\le Ce^{-L}.\tag{82.14}
+$$
+
+There are at most $2m$ real constraints: m coefficients of c and m of s.
+Their reality is why no additional real-imaginary factor is needed.
+Possible relations between coefficients only decrease the dimension.
+The order-at-most-1/2 entire growth allows $m=O(L)$ when $R=O(L^2)$.
+Here m is the coefficient count; M remains the fixed Hölder bound.
+No continuation of the meromorphic quotient m through its DD poles
+is used. This linear constraint count is the source of the exponent.
+
+### 82.7. Cube Borsuk–Ulam and the full Hölder separation
+
+**Proposition 82.7 (Antipodal physical alternatives).** For every fixed
+$0<\gamma\le1$ and $M>0$, the fixed compact class $\mathcal K_{\gamma,M}$
+contains, for every sufficiently large integer $n$, alternatives symmetric
+about $1$ with exactly the separation and all-age compressed error in (82.1).
+All lengths, the other three potentials and the distance $d=1/4$ are fixed.
+
+Proof.
+
+Fix a real nonnegative $\psi\in C_c^\infty((1/4,3/4))$ with maximum
+one, regarded as zero on all of R. Split K into n cells of length
+$\ell/n$, where $\ell=1/2$, and in the jth cell put
+
+$$
+\psi_{j,n}(x)=\psi\left(\frac{n(x-1/4)}\ell-(j-1)\right),\qquad j=1,\ldots,n.
+$$
+
+These supports are disjoint, with gaps at least $\ell/(2n)$. Define, for
+$x=(x_1,\ldots,x_n)\in[-1,1]^n$,
+
+$$
+V_x(r)=1+bn^{-\gamma}\sum_{j=1}^nx_j\psi_{j,n}(r).
+$$
+
+The variable r here is the pendant coordinate. Choose
+$b>0$ once, small enough that $b\le1/2$ and $bC_{\psi,\gamma}\le M$. Such a
+constant $C_{\psi,\gamma}$ independent of n exists as follows. On one
+support, or between a support and its zero complement, the scaled
+global Hölder estimate is $b\ell^{-\gamma}[\psi]_\gamma$. Between two
+different supports, the difference is at most $2bn^{-\gamma}$ and their
+distance is at least $\ell/(2n)$; the quotient is therefore at most
+$2b(2/\ell)^\gamma$. These cases also cover signed coefficients $x_j$.
+They prove that every V_x belongs to $\mathcal K_{\gamma,M}$, including $\gamma=1$.
+
+Map x to the first m real Taylor coefficients of each of $c_{V_x}$
+and $s_{V_x}$. This is a continuous map
+
+$$
+\mathcal F:\partial([-1,1]^n)\longrightarrow\mathbb R^{2m}.
+$$
+
+Set $\kappa_0=1/(8B)$ and $L=\kappa_0n$. For all sufficiently large n,
+$L\ge1$ and $2\lceil B\kappa_0n\rceil\le n-1$. The map
+
+$$
+S^{n-1}\longrightarrow\partial([-1,1]^n),\qquad v\longmapsto v/\|v\|_\infty,
+$$
+
+is an odd homeomorphism, with inverse $x\mapsto x/\|x\|_2$. Compose F
+with it, pad by zero coordinates if $2m<n-1$, and apply Borsuk–Ulam
+on $S^{n-1}$. There is a boundary point x with $\mathcal F(x)=\mathcal F(-x)$.
+
+Since $\|x\|_\infty=1$ and every bump has height one,
+
+$$
+\|V_x-V_{-x}\|_\infty=2bn^{-\gamma}.
+$$
+
+The equality of the two Taylor lists permits (82.14), with
+$L=\kappa_0n$. Taking $V_n=V_x$ and $W_n=V_{-x}$ proves (82.1), with
+some $c>0$. All other edge potentials and every length are unchanged.
+
+### 82.8. Causal binary observations with private stopping
+
+**Proposition 82.8 (Causal expected-shot testing and estimation).** For the
+pair in (82.1), every private causal binary heat policy with finite worst
+expected shot count satisfies (82.15) for its full stopped transcript.
+Uniform sup-norm accuracy at risk $0\le\alpha<1/2$ therefore forces (82.2)
+for all sufficiently small $\varepsilon$, both on the fixed subclass and
+on the original class. Every deterministic uniform cap obeys the same bound.
+
+Proof.
+
+Fix the pair from (82.1) before drawing the seed. For every permitted
+unit complex packet and finite age, the actual Bernoulli parameters obey
+
+$$
+|p_V(t,u)-p_W(t,u)|\le\delta_n:=Ce^{-cn}.
+$$
+
+This follows directly from the compressed operator norm, without
+normalizing the probabilities or replacing the readout by a vector.
+Couple the two seeds identically. Until the first different binary
+reply, the two histories, next queries and stopping decisions agree.
+When both continue at a matching history, couple the next Bernoulli
+replies maximally; the conditional mismatch probability is at most
+$\delta_n$.
+
+Let $N_V$ denote the shot count under V in this coupling. For every j,
+
+$$
+\begin{aligned}
+\mathbb P(\text{first mismatch is at shot }j)&\le\delta_n\mathbb P(\text{histories agree before }j,\ N_V\ge j)\\
+&\le\delta_n\mathbb P_V(N\ge j).
+\end{aligned}
+$$
+
+If the worst expected count is infinite, (82.2) is immediate. Otherwise
+the counts are finite almost surely under both hypotheses. On the event
+of no mismatch the full stopped transcripts, including decisions and
+the terminal estimate, agree. The coupling inequality and the tail-sum
+formula, including possible stopping before any shot, therefore give
+
+$$
+\operatorname{TV}(\mathbb P_V,\mathbb P_W)\le\delta_n\sum_{j\ge1}\mathbb P_V(N\ge j)=\delta_n\mathbb E_VN.\tag{82.15}
+$$
+
+The nonnegative sum is justified by monotone convergence; there is no
+replacement of expected cost by a pathwise cap. Hiding the seed,
+recording actions or stop markers, or applying a common
+source-independent censoring kernel cannot increase TV. The estimate
+is thus valid for the same completed-transcript experiment as §81.4.
+
+Choose
+
+$$
+n=\left\lfloor\left(\frac{2b}{3\varepsilon}\right)^{1/\gamma}\right\rfloor.
+$$
+
+For sufficiently small epsilon this exceeds $n_0$ and is at least half
+the expression inside the floor. The pair has separation at least
+$3\varepsilon>2\varepsilon$. Assign an estimate to the nearer candidate, with
+any fixed tie rule. Uniform epsilon accuracy with risk alpha makes
+both resulting testing errors at most alpha, so
+
+$$
+\operatorname{TV}(\mathbb P_V,\mathbb P_W)\ge1-2\alpha.
+$$
+
+Combining this with (82.15) gives
+
+$$
+\sup_{U\in\mathcal K_{\gamma,M}}\mathbb E_UN\ge(1-2\alpha)C^{-1}e^{cn}\ge\exp(c_\alpha\varepsilon^{-1/\gamma}).
+$$
+
+after decreasing $\varepsilon_0$ and the positive exponential constant.
+A deterministic uniform cap bounds this supremum from above, so it
+must obey the same necessary lower bound. This proves (82.2).
+
+### 82.9. Antecedents and precise scope
+
+Mandache, N., Exponential instability in an inverse problem for the
+Schrödinger equation, Inverse Problems 17 (2001), 1435–1444,
+[DOI 10.1088/0266-5611/17/5/313](https://doi.org/10.1088/0266-5611/17/5/313), is an antecedent for exponential
+inverse instability and the separation-versus-compression method.
+The publisher abstract and bibliographic data were checked; direct
+reading of the full original publisher article is not asserted here.
+
+Koch, H., Rüland, A., and Salo, M., On instability mechanisms for inverse
+problems, [arXiv:2012.01855v4](https://arxiv.org/html/2012.01855v4) (23 June 2025), Ars Inveniendi Analytica
+(2025), Revised Paper No. 1, [DOI 10.15781/kvf0-ds86](https://doi.org/10.15781/kvf0-ds86): §1.1 discusses
+analytic smoothing; §3.1, Theorem 3.3, explicitly attributes its abstract
+packing/net instability principle to Mandache; Lemma 3.7(b) relates
+exponential data compression to logarithmic inverse moduli. Their §5.2
+treats backward heat instability, a different inverse problem from
+estimating a pendant potential by the present binary heat-effect shots.
+These portions were checked in the exact v4 original HTML. None is
+invoked as a theorem about this ring or its statistical experiment.
+
+Theory §§79–81 are the project antecedents for the exact physical
+class, designated clean-pendant uniqueness condition, fixed metric,
+spectral floor, arbitrary-age binary normalization, localized examples,
+private feedback and expected-cost quantifiers. In particular the
+present exponential lower bound continues the earlier polynomial
+necessary rate of Corollary 81.6; it does not repeal exact noiseless
+curve uniqueness. [Recursive Relational Observation, Theorem 15.6](RECURSIVE_RELATIONAL_OBSERVATION.md),
+already records the Borsuk–Ulam obstruction for continuous real
+auxiliary coordinates. The use here is its antipodal-coincidence form
+on a cube boundary. That project theorem credits Matoušek, Using the
+Borsuk–Ulam Theorem, Theorem 2.1.1 (BU1a), pp. 23–24, and Hatcher,
+Algebraic Topology, Corollary 2B.7, p. 176. Borsuk–Ulam itself, weak
+form conjugation, Fourier inversion, interval entire-solution estimates,
+Kirchhoff elimination and maximal coupling are established tools.
+
+The specific proved transfer combines real Taylor matching of the
+two entire solutions on the single varying pendant, the actual scalar
+Kirchhoff impedance, and fixed positive-distance resolvent decay, then
+returns to the unchanged Bernoulli experiment. The supplied entire
+draft and companion high-frequency draft are inputs; the supplied
+Pro opinion is a prior review, not a premise of this proof. Existing
+source authorship and CC-BY-4.0 attribution are retained.
+
+This is a lower bound on shots. It establishes neither a matching
+upper bound nor an optimal exponent, a multiedge transfer theorem,
+collective quantum-output observations, or literature-wide priority.
+It makes no build, Lean/kernel, frozen-coverage, publication or official
+acceptance claim. On this shrinking-amplitude Hölder class it does not
+assert inverse discontinuity.
+
+## 追加锚（本行以下为增补区）
