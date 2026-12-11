@@ -3,7 +3,7 @@ import texmath from 'markdown-it-texmath'
 import katex from 'katex'
 import DOMPurify from 'dompurify'
 import GithubSlugger, { slug } from 'github-slugger'
-import { main, theories, isManuscript, validPath, owner, readerUrl, sourceUrl, resolveLink } from './links.mjs'
+import { main, theories, isManuscript, validPath, owner, readerUrl, sourceUrl, resolveLink, authorGuide } from './links.mjs'
 
 const $ = id => document.getElementById(id)
 const site = new URL('./', location.href)
@@ -118,6 +118,17 @@ async function openDocument(path, sourceFiles) {
   if (!response.ok) throw new Error(`Could not load ${path} (HTTP ${response.status})`)
   const article = $('document')
   article.replaceChildren(formatMarkdown(await response.text(), { path, repo }, sourceFiles))
+  const guide = authorGuide(path)
+  if (guide) {
+    const paragraph = document.createElement('p')
+    const link = document.createElement('a')
+    link.href = guide
+    link.textContent = 'Original programs and reproduction commands'
+    paragraph.append(link)
+    const title = article.querySelector('h1')
+    if (title) title.after(paragraph)
+    else article.prepend(paragraph)
+  }
   article.hidden = false
   displayMath(article)
   document.title = (article.querySelector('h1')?.textContent || path) + ' · Trureturing'

@@ -13,6 +13,10 @@ This repository owns theory manuscripts and the working record of their digestio
 
 [Read theory manuscripts and literature notes together](https://the-omega-institute.github.io/trureturing-source-theories/). The reader follows references across both repositories.
 
+## Reproducing mathematical experiments
+
+The manuscript reader links to the preserved author programs and runnable examples for [CFMP](https://github.com/the-omega-institute/trureturing-experiments/blob/8f34ab6e21dd646bbc2cebb801c094ae96a6fdf4/experiments/cfmp-fibonacci/author/README.md), [finite-field RT](https://github.com/the-omega-institute/trureturing-experiments/blob/8f34ab6e21dd646bbc2cebb801c094ae96a6fdf4/experiments/figure-eight-f9/author/README.md), [rectangular-grid transport](https://github.com/the-omega-institute/trureturing-experiments/blob/8f34ab6e21dd646bbc2cebb801c094ae96a6fdf4/experiments/grid-parity-transport/README.md), [Erdős 272](https://github.com/the-omega-institute/trureturing-experiments/blob/e018a7fc8ff2c74d26b37b616991fe7a4c2e7257/experiments/erdos272/author/README.md), [Erdős 699](https://github.com/the-omega-institute/trureturing-experiments/blob/e018a7fc8ff2c74d26b37b616991fe7a4c2e7257/experiments/erdos699-lucas/author/README.md), and [Kneser embeddings](https://github.com/the-omega-institute/trureturing-experiments/blob/e018a7fc8ff2c74d26b37b616991fe7a4c2e7257/experiments/kneser-embeddings/author/README.md). The reproduction commands use the listed directory in the experiments repository.
+
 ## Riemann hypothesis
 
 Trureturing includes the compact form of Levent Alpöge’s proof in D5. Use `import D5.S3.Zeros.GRH` for Mathlib’s `RiemannHypothesis` and the theorems on nonvanishing and critical-strip zeros of Dirichlet L-functions. The Golden Observer survey records a separate research route with its own claims. [D5 entry](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/D5/S3/Zeros/GRH.lean) · [Frozen declarations](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json)
