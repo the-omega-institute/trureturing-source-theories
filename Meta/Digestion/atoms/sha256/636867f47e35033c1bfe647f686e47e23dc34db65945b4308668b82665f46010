@@ -1,0 +1,133 @@
+**Theorem 216.1 (All finite real tolls, closed natural diagonal cap).** In exactly the physical game specified below, for $0<t,b<1$ and finite real $r,v$, the optimized limiting value exists and is the same for all twelve independent prescribed/free choices of Alice's and Bob's starts, with both ends free. Define
+
+$$
+\rho(\theta)=\begin{cases}1/q,&\theta=p/q\text{ rational in lowest terms},\\0,&\theta\text{ irrational}.\end{cases}
+$$
+
+Then
+
+$$
+V\le0,\qquad V=0\ \Longleftrightarrow\ V\ge0\ \Longleftrightarrow\ r\le\rho(t)\ \text{or}\ v\le\rho(b).
+\tag{216.1}
+$$
+
+If both reverse inequalities are strict, the finite scalar-cover certificate in the proof gives $V\le-a/(3T)<0$. For represented $\mathbb Q(\sqrt2)$ inputs its $a$, integer $T$ and positive gap are exactly computable. The statement over real parameters does not posit an algorithm for arbitrary exact-real representations.
+
+Proof. In local coordinates $(0,\mathrm{active},\mathrm{parked})$, for angle $\theta$, toll $u$ and $\delta\in\{\theta,\theta-1\}$, put
+
+$$
+\begin{gathered}
+A_\delta=\max(0,-\delta),\quad B_\delta=\min(1,1-\delta),\\
+C_u(\delta)=\begin{pmatrix}0&B_\delta&1\\-A_\delta&0&1\\0&-u&0\end{pmatrix},\qquad
+d(\delta)=\tfrac13(-\delta,2\delta,-\delta),\\
+M_u(\delta)_{ij}=C_u(\delta)_{ij}+d(\delta)_j,\qquad
+R=\begin{pmatrix}0&1&1\\0&0&1\\0&1&0\end{pmatrix},\qquad L_{ij}=-1.
+\end{gathered}
+\tag{216.2}
+$$
+
+$X$ uses $(\theta,u)=(t,r)$; $Y$ uses $(b,v)$ and interchanges indices 1 and 2 in BOTH rows and columns, including the column shift $d$. There are four critical Alice edges $X_+,X_-,Y_+,Y_-$ from A to B, compulsory $R$ from B to A, and loop $L$ from A to A. The other five A-to-B edges are preparations: four are (216.2) with $-u$ replaced by 1 and then 10 subtracted from EVERY entry, and the fifth is $R-10$. Every one of the eleven edges has duration one. Alice's adjacency is $\left(\begin{smallmatrix}1&9\\1&0\end{smallmatrix}\right)$ with positive square; Bob has all nine ordered edges including loops, hence positive adjacency. Both graphs are primitive at every parameter considered.
+
+For an incoming score row $S$ define
+
+$$
+(T_eS)_j=\min_i(S_i+M_e(i,j)),\qquad F(w;S)=\min_j(T_wS)_j.
+\tag{216.3}
+$$
+
+This is the exact whole-response recurrence, retaining every intermediate Bob endpoint; $R$ never restarts Bob. A free start is $(0,0,0)$, and a prescribed Bob start has one zero and two infinities. Every first physical edge makes that row finite. Write $m(S)$ for the mean of a finite row. The three diagonal candidates, whether or not they win, show $m(T_eS)\le m(S)$ on critical edges and $R$, since their diagonal sums are zero. Each preparation decreases the mean by at least 10, and $L$ by at least 1. Thus $F(w;0)\le m(T_w0)\le0$ at EVERY horizon. A prescribed Bob start gives only a bounded initial error after its first edge.
+
+The value limit can also be justified directly. Let $a_n$ be the maximal free-start score of legal length-$n$ Alice words. Monotonicity and common-additive equivariance give $F(uw;0)\ge F(u;0)+F(w;0)$ for concatenable words. Primitivity supplies a common connector length $k$ for every ordered Alice vertex pair. At a fixed input let $C$ bound absolute physical costs. Repeat an optimal length-$n$ word with these connectors and pad to later horizons: the connector costs at worst $kC$ per copy, so
+
+$$
+\liminf_{m\to\infty}a_m/m\ge(a_n-kC)/(n+k).
+$$
+
+Taking $n$ along an upper-limit subsequence proves existence. The same bounded connectors handle prescribed Alice starts; after one edge each singular Bob row is finite and differs from the free-start row by bounded coordinatewise constants. These bounds prove independence of all twelve starts. Both terminals throughout are free.
+
+For any nonempty singular or finite row, the literal return has the form
+
+$$
+T_RS=s\mathbf1+(0,x,y),\quad s=\min S,\quad 0\le x,y\le1.
+\tag{216.4}
+$$
+
+Its first column minimum is $s$ and the others are between $s$ and $s+1$. Also $T_LS=(\min S-1)\mathbf1$. At a square row $s\mathbf1+(0,x,y)$ in the selected local coordinates, equality of critical input and output means holds precisely when all three diagonal candidates win. Substitution gives the CLOSED guards
+
+$$
+0\le x,y\le1,\qquad x\le y-u,\qquad A_\delta\le x\le B_\delta.
+\tag{216.5}
+$$
+
+Indeed column 0 requires $x\ge A_\delta,y\ge0$; the active column requires $x\le B_\delta,x\le y-u$; the parked column requires $y\le1,y-x\le1$, the latter redundant on the square. On these guards the raw update has projective coordinates $(x+\delta,y)$ and the actual column shift $d(\delta)$. It is again a square row fixed by $R$. A critical-return pair has zero mean loss precisely here, since its two nonnegative losses must separately vanish. At $x=1-\theta$ both signs are permitted: their physical outputs 1 and 0 are distinct. No identification of physical endpoints on a circle is made.
+
+For sufficiency select an axis with angle $\theta$ and toll $u\le\rho(\theta)$. Let $E$ have coordinate 0 equal to zero, selected active coordinate zero and parked coordinate one. Starting at $z_0=0$, set $z_n=\{n\theta\}$, using plus when $z_n<1-\theta$ and minus otherwise, and put an actual $R$ after every sign. For reduced rational $p/q$ the phases are $0,1/q,\ldots,(q-1)/q$ in rotation order, so $z_n\le1-1/q\le1-u$, INCLUDING $u=1/q$. For irrational $\theta$ the assumption is $u\le0$, and $z_n<1\le1-u$. Thus all guards hold and all returns are tight. The actual unnormalized virtual row at every pair boundary, and just before $R$, is
+
+$$
+(-z_n/3,\ 2z_n/3,\ 1-z_n/3)
+\tag{216.6}
+$$
+
+in local coordinates. Its mean is $1/3$ and its minimum is at least $-1/3$. In the rational case the $q$-pair, $2q$-physical-edge product fixes $E$ exactly, with zero accumulated raw shift. The irrational word is explicitly specified and need not be periodic.
+
+$E$ need not be physically prepared. The actual prefix $L$ from A, or $RL$ from B, sends EVERY allowed Bob start to $-\mathbf1$. The sandwich $E-2\mathbf1\le-\mathbf1\le E-\mathbf1$ propagates by (216.3) through every physical prefix, giving a lower score at least $-7/3$ after entry, including unmatched final critical edges. Initial prefix horizons are bounded as well. The mean upper cap now gives $V=0$. This chooses Alice's complete word without observing Bob or prescribing any intermediate endpoint.
+
+For necessity assume $r>\rho(t)$ and $v>\rho(b)$. Choose
+
+$$
+0<a\le1/12,\qquad6a\le r-\rho(t),\qquad6a\le v-\rho(b).
+\tag{216.7}
+$$
+
+For each axis $i$ write $(\theta_i,u_i)=(t,r)$ or $(b,v)$ and $g_i=u_i-3a>\rho(\theta_i)$. Choose an integer $H_i\ge1$ whose distinct phases $\{j\theta_i\}$, $0\le j<H_i$, have largest circular gap STRICTLY smaller than $g_i$. For rational $p/q$, $H_i=q$ works. For $g_i>1$, $H_i=1$ works with gap one. For an irrational angle, density of its forward orbit supplies finite segments with arbitrarily small maximum gap. For completeness the usual pigeonhole construction gives a nonzero rotation step arbitrarily close to zero; its forward or backward multiples give arbitrarily fine circle nets, and negative iterates are limits of positive iterates. A sufficiently long forward segment therefore contains the required net. Enumeration of finite segments terminates. The strict gap excludes $H_i$ consecutive rotated phases from EVERY closed real interval of length $1-g_i$: for $0<g_i\le1$ its open circular complement would force a gap at least $g_i$; if $g_i>1$ the interval is empty. Translations and closed contacts are included.
+
+Set the real parameter $u_{\min}=\min(r,v)$ and the integers
+
+$$
+\begin{gathered}
+R_{\max}=1+\left\lfloor\frac{1+2a}{u_{\min}-a}\right\rfloor,\qquad
+B=R_{\max}(\max(H_X,H_Y)-1),\\N=B+1,\qquad T=2N+2.
+\end{gathered}
+\tag{216.8}
+$$
+
+The denominator is positive. We claim every $N$-pair critical-return word from EVERY real square seed loses more than $a/3$ in mean. Suppose otherwise. For each physical critical or return edge with diagonal shift $d$, define its nonnegative column deficits $D_j=S_j+d_j-(T_eS)_j$. Their sum is three times that edge's mean loss. Accumulate the pre-edge deficits as $E_k$ and set $Z_k=S_k+E_k$. Then
+
+$$
+Z_{k+1}=Z_k+d_k,\qquad E_k\ge0,\qquad\sum_jE_{k,j}\le a.
+\tag{216.9}
+$$
+
+For an off-diagonal $C_{ij}$ the actual column minimum gives $S_j-S_i\le C_{ij}+D_j$. Consequently
+
+$$
+Z_j-Z_i\le C_{ij}+D_j+E_{k,j}-E_{k,i}\le C_{ij}+a.
+\tag{216.10}
+$$
+
+The last step uses $D_j+E_{k,j}\le\sum_l(E_{k,l}+D_l)\le a$ and $E_{k,i}\ge0$. There is ONE total deficit budget over all columns and times, not a new error $a$ at each step. In local projective coordinates $(x,y)$ of $Z$, every critical input satisfies
+
+$$
+-a\le x,y\le1+a,\qquad x\le y-u_i+a,\qquad A_\delta-a\le x\le B_\delta+a.
+\tag{216.11}
+$$
+
+After $x\mapsto x+\delta$ the coordinates remain in this expanded square. Since $u_i>a$, the active input is strictly below the parked coordinate. Each move preserves that parked maximum, hence never decreases $\max(x,y)$. At an orientation switch the next active input is the old parked maximum; the next parked coordinate must exceed it by at least $u_{\mathrm{next}}-a$. Thus the preceding move increased the maximum by at least $u_{\min}-a$. Distinct switches charge distinct preceding moves. The maximum stays in $[-a,1+a]$, so there are at most $\lfloor(1+2a)/(u_{\min}-a)\rfloor$ switches and $R_{\max}$ constant-axis runs. This uses a bounded monotone maximum, without assuming finitely many reachable rows.
+
+Within a run the parked coordinate stays fixed, the active phases rotate by $\theta_i$ modulo one regardless of chosen signs, and (216.11) puts every active input in
+
+$$
+J_i=[-a,1-u_i+2a],\qquad |J_i|=1-u_i+3a=1-g_i.
+$$
+
+The strict cover bound permits at most $H_i-1$ moves per run. Thus there are at most $B$ pairs, contradicting $N=B+1$. This is a universal argument over all real seeds and all controls, including all tied predecessors, rather than finite sampling.
+
+Now take ANY physical word of length $T$ and any finite incoming row. If it contains a loop or preparation, that edge alone loses at least 1 or 10, greater than $a/3$, while all other losses are nonnegative. Otherwise it alternates critical edges and $R$. From A discard the first pair; from B discard the first $R$. Equation (216.4) supplies a square seed and at least $N$ full pairs remain within $T=2N+2$ edges. Extra edges have nonnegative loss. Every length-$T$ physical block therefore loses more than $a/3$. For free Bob start,
+
+$$
+F(w;0)\le m(T_w0)\le-\lfloor |w|/T\rfloor a/3,\qquad V\le-\frac a{3T}<0.
+\tag{216.12}
+$$
+
+For prescribed Bob start process the first edge, obtaining a finite row with bounded initial mean, then use the same blocks. All Alice starts were included. This proves the strict reverse case and completes (216.1). $\square$
+

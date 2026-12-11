@@ -1,0 +1,60 @@
+{
+  "fixed_theory_sha": "18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5",
+  "sources": [
+    {
+      "pinned_path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md",
+      "sha256": "70ea8b7ef25bdcb8397f6a369b430d0ef380583718a09582b3857ba3666f91e9",
+      "bytes": 374282
+    },
+    {
+      "pinned_path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_IV.md",
+      "sha256": "f86cb5c9fb1a7b2188d387e5b2709f48b43d05c4881bdafc48f659e8d830e194",
+      "bytes": 320725
+    },
+    {
+      "pinned_path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_V.md",
+      "sha256": "192e15c023052320b60d27f7bc501694f4ac5cfe56600fe51b89a6fa1b4d2031",
+      "bytes": 162147
+    },
+    {
+      "pinned_path": "replay/q61-206/arxiv-v1.html",
+      "sha256": "584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543",
+      "bytes": 676204,
+      "live_v1_matches": true
+    }
+  ],
+  "current_paper_version_check": {
+    "checked_utc": "2026-12-11T14:53:09.895263+00:00",
+    "receipts": [
+      {
+        "url": "https://arxiv.org/abs/2603.21449",
+        "status": 200,
+        "sha256": "4753489d53fa53d2f6601953cfefb02fa36b1b4128b0d158017da7763b400fe0",
+        "bytes": 37843
+      },
+      {
+        "url": "https://arxiv.org/html/2603.21449v1",
+        "status": 200,
+        "sha256": "584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543",
+        "bytes": 676204
+      }
+    ],
+    "priority_claim": false
+  },
+  "original_q61": "A terminating exact-value algorithm and Q(sqrt(2)) membership for arbitrary primitive graph pairs and Q(sqrt(2)) payoffs.",
+  "scope": "Exact closed mean-cap comparison on the stated native family; negative exact values and arbitrary negative thresholds are not computed.",
+  "precedents": [
+    "Theory 2.2 mean-cap tightness and physical comparison",
+    "Theory 27.1 rational closed rotation widths",
+    "Theory 203.1 maximum/switch lifespan argument",
+    "Theory 206/208 all-toll physical maps and starts",
+    "Theory 213 literal both-index Y and chamber",
+    "Theory 214--215 original optimized box/slabs and zero contact"
+  ],
+  "external_priority_claim": false,
+  "independent_review_claim": false,
+  "pro_invocations": 0,
+  "lean_builds": 0,
+  "repo_mutations": 0,
+  "cleanup": "Removed own discovery script/output and redundant full source/download copies after preserving exact source excerpts and hashes. No worktree created."
+}

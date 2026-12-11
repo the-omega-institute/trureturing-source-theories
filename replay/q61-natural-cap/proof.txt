@@ -1,0 +1,530 @@
+NATIVE-CAP: an all-toll closed-cap decision and a strict native separation
+
+Read-only Theory source: 18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5.
+Author of this derivation: the Codex worker assigned q61-unrestricted.
+Status: ordinary mathematical proof with an exact standard-library replay.
+No Lean/kernel verification, independent review, or priority claim is made.
+
+RESULT AND ORIGINAL OBLIGATION
+
+For precisely the eleven-edge, three-state Bob game in Theory 213--215,
+with one angle t for X and one angle b for Y, the CLOSED comparison V >= 0
+has a terminating exact decision for ALL represented Q(sqrt(2)) tolls.
+The theorem holds for every real t,b in (0,1) and finite real r,v; its
+algorithm uses represented field inputs. There is no upper bound on either
+toll, no relation between a toll and its angle, and no neighborhood restriction. Positive tolls are included; allowing
+zero or negative tolls simply extends the same literal matrix formulas to
+other admissible payoffs of the original graph game.
+
+For 0 < theta < 1 define
+
+  rho(theta) = 1/q, if theta = p/q is rational in lowest terms;
+               0,   if theta is irrational.
+
+The exact criterion is
+
+  V = 0  <=>  V >= 0  <=>  r <= rho(t) OR v <= rho(b).               (A)
+
+Always V <= 0. If both strict reverse inequalities hold, a finite certificate
+constructed below gives an explicit eta > 0 in Q(sqrt(2)) with V <= -eta.
+Thus this is an equality-preserving finite decision at the natural zero cap;
+it is NOT an algorithm for arbitrary thresholds below that cap. It does not
+compute the negative value or settle its field membership. Applying a common
+physical cost shift tau gives the same decision for V_shifted >= tau,
+including equality. One must actually shift every physical edge to make this
+last statement; varying an unrelated comparison threshold is different.
+
+A concrete consumer is the zero-rate face of Theory 214--215. With
+
+  t = 1/4 + 2 sqrt(2)/15, r = 1/5, b = 18/23,
+
+(A) gives V = 0 exactly for v <= 1/23, over the ENTIRE finite real toll line.
+For v > 1/23 it gives V < 0. In particular, v = 1/23 and v = 1/20 are BOTH
+inside the strict native chamber (213.3), yet their closed zero-threshold
+answers differ. At the latter point we certify
+
+  V <= -1/2561280 < 0.                                            (B)
+
+The original 46-edge word of 215, evaluated at v = 1/20, has physical rate
+-3/21160, as an all-endpoint product calculation below confirms. Its constant
+Bob responses cost zero, but its true whole-period Bob minimum is negative.
+This supplies an explicit warning against extrapolating the earlier zero-face
+formula independently of toll or evaluating only constant Bob responses.
+It is not a mixed-axis improvement counterexample to a best-axis conjecture.
+
+The remaining original Q6.1 obligation is a terminating exact value algorithm
+and universal Q(sqrt(2)) membership for arbitrary primitive graph pairs and
+payoffs. Even within the present family, negative levels and a general exact
+value formula in the two-below region remain unresolved by this proof.
+
+1. SOURCE CONVENTIONS AND PHYSICAL DATA
+
+The external game and Question 6.1 belong to Tom Meyerovitch and Aidan Young,
+Rationality and computability of the covering radius for sofic shifts,
+arXiv:2603.21449v1 (22 March 2026), Section 4 equation (6) and Section 6.
+Alice chooses a WHOLE legal walk before Bob minimizes over his WHOLE legal
+responding walk. Bob's initial and final vertices are free in the original
+comparison. We also prove transfer to independently prescribed starts.
+
+For local indices (0,active,parked), angle theta, toll u, and
+  delta = theta or theta - 1,
+let A_delta = max(0,-delta), B_delta = min(1,1-delta), and
+
+  C_u(delta) = [ 0       B_delta  1 ]
+               [-A_delta  0      1 ]
+               [ 0       -u      0 ],
+  d(delta) = (-delta, 2 delta, -delta)/3,
+  M(delta)_(i,j) = C_u(delta)_(i,j) + d(delta)_j.                    (1)
+
+X uses (theta,u) = (t,r). Y uses (b,v) and interchanges indices 1 and 2
+in BOTH rows and columns, including the column shift d. This is not a
+one-index relabelling. Retain literally
+
+  R = [0 1 1; 0 0 1; 0 1 0],     L_(i,j) = -1.                    (2)
+
+There are four critical Alice edges X+,X-,Y+,Y- from A to B, compulsory R
+from B to A, and L from A to A. Retain all five preparations A to B:
+four use (1) with the entry -u replaced by 1 and then subtract 10 from EVERY
+entry; the fifth is R-10. All eleven edges have duration ONE. All 99 costs
+are present. Alice's adjacency is [1 9; 1 0], whose square is positive;
+Bob has all nine ordered edges including loops, so its adjacency is positive.
+Both graphs are primitive for every parameter in the theorem.
+
+For an incoming Bob score row S, define
+
+  T_e(S)_j = min_i(S_i + M_e(i,j)),
+  F(w;S) = min_j T_w(S)_j.                                         (3)
+
+This recurrence splits whole responding paths at their last edge and keeps
+all intermediate Bob endpoints. It does not restart Bob at a return. Free
+Bob start is exactly (0,0,0). A prescribed start has one zero and two
+infinities; its first physical edge produces a finite row. Alice's start
+can be A, B, or free, independently. Both terminals remain free.
+
+Write m(S) for the mean of a finite row. Every critical matrix and R has
+zero diagonal sum. Using the three diagonal candidates, without asserting
+that they win, gives m(T_e S) <= m(S). Each preparation gives mean decrease
+at least 10 and L at least 1. Hence F(w;0) <= m(T_w 0) <= 0 at EVERY horizon.
+For a prescribed Bob start, its first edge leaves a bounded finite row at
+the fixed input, and the same assertion thereafter gives an O(1) upper bound.
+
+A return has the exact form
+
+  T_R S = s*1 + (0,x,y),  s = min S, 0 <= x,y <= 1.                  (4)
+
+Indeed its first column minimum is s and its other two column minima lie
+between s and s+1. This holds for every nonempty singular or finite row.
+The loop sends every allowed initial row with minimum zero to -1*1;
+more generally T_L S = (min S - 1)*1.
+
+The limiting optimized value exists for these primitive, finite-cost games.
+Here is a direct justification. Let a_n be the maximum free-start payoff
+over legal length-n Alice words. For concatenable words,
+F(uw;0) >= F(u;0)+F(w;0), by monotonicity and constant equivariance of (3).
+Primitivity supplies a fixed length k connecting every ordered Alice vertex
+pair. If C bounds absolute costs, optimal length-n words can be repeated
+with these connectors, at a loss at most kC per connector. Bounded padding
+to any later horizon then gives
+liminf a_m/m >= (a_n-kC)/(n+k). Taking n along an upper-limit subsequence
+proves existence of lim a_n/n. The same connectors and bounded finite-row
+comparisons after the first edge prove independence of prescribed starts.
+Alternatively the all-toll almost-additivity in Theory 206.2 applies.
+Below our bounds concern the actual finite horizons, so they also prove the
+needed limiting comparisons directly.
+
+2. CLOSED ZERO-LOSS GUARDS, WITH BOTH ENDPOINTS RETAINED
+
+For a square input S = s*1+(0,x,y) in local coordinates, equality of the
+critical edge's mean with the incoming mean holds exactly when all THREE
+diagonal candidates win their own columns. Substituting (1), the guards are
+
+  0 <= x,y <= 1,
+  x <= y-u,
+  A_delta <= x <= B_delta.                                        (5)
+
+The other cross inequality y-x <= 1 is redundant on the square. The update
+on this closed set is (x,y) -> (x+delta,y), with its raw column shift d(delta),
+not with zero scalar cost. The resulting square row is fixed by R. The same
+formula applies to Y in its exchanged local coordinates.
+
+At x = 1-theta both signs can be legal: plus gives physical coordinate 1,
+minus gives physical coordinate 0. Those are distinct Bob rows. A circle
+coordinate will be used only to bound orbit lengths or select one legal
+word; the physical endpoints are never identified by the game.
+
+In particular a critical-return pair has zero mean loss exactly under (5).
+If total pair loss is zero, its two nonnegative physical losses both vanish,
+so this statement does not omit loss at R.
+
+3. SUFFICIENCY IN (A): ACTUAL WORDS FROM THE LITERAL ZERO START
+
+Suppose one selected axis has angle theta and toll u <= rho(theta). Let
+E be the row with coordinate 0 equal to zero, its selected active coordinate
+zero, and its parked coordinate one. Choose successive signs so that the
+active phase z_n = {n theta} remains in [0,1): use plus when z_n < 1-theta,
+minus otherwise. Insert the actual R after each sign.
+
+If theta = p/q is rational in lowest terms, its phases are exactly
+{0,1/q,...,(q-1)/q}, in rotation order. Their maximum is 1-1/q <= 1-u.
+If theta is irrational, the assumption is u <= 0, and every z_n < 1 <= 1-u.
+In both cases (5) holds for every requested critical edge, including equality
+when u=1/q. Every return is tight. If D_n is the sum of the selected delta's,
+then D_n=z_n, and the ACTUAL, unnormalized virtual row at pair boundaries is
+
+  coordinate 0:       -z_n/3,
+  active coordinate:   2 z_n/3,
+  parked coordinate:   1-z_n/3.                                  (6)
+
+Its mean is 1/3 and its minimum is in [-1/3,0]. The same form holds just
+before the compulsory R, so the bound includes unmatched final critical
+edges. For rational theta the q-pair product fixes E exactly; the word has
+2q physical edges and zero accumulated raw shift. For irrational theta this
+is a specified infinite rotation word, not a claimed periodic word.
+
+E need not be physically prepared. From Alice A use the ACTUAL prefix L;
+from B use the ACTUAL prefix RL. For every independently prescribed or free
+Bob start these prefixes give precisely -1*1. Coordinatewise
+
+  E - 2*1 <= -1*1 <= E - 1*1.
+
+Monotonicity and common-additive equivariance of (3) propagate this sandwich
+through EVERY finite prefix of the chosen word. Equation (6) therefore gives
+actual score >= -7/3 at all subsequent physical horizons. The few prefix
+horizons have bounded score as well. This proves V >= 0 from physical starts;
+the mean cap proves equality. No Bob endpoint was observed or prescribed
+between periods, and no physical scalar was deleted. The selected word is
+fully specified before any Bob response, even in the irrational case.
+
+4. A FINITE EXACT REJECTION CERTIFICATE WHEN BOTH AXES FAIL THE TEST
+
+Assume now
+
+  r > rho(t),   v > rho(b).                                       (7)
+
+In particular r,v are strictly positive. Choose an exact a > 0 such that
+
+  a <= 1/12,
+  6a <= r-rho(t),   6a <= v-rho(b).                                (8)
+
+For field inputs one may take the minimum of these three displayed bounds.
+The number a is a total COLUMN-DEFICIT budget; the mean-loss budget is a/3.
+For axis i with angle theta_i and toll u_i, put
+
+  g_i = u_i - 3a > rho(theta_i).                                  (9)
+
+A scalar cover certificate is an integer H_i >= 1 and the H_i distinct
+points {j theta_i}, 0 <= j < H_i, with
+
+  largest circular gap between consecutive sorted points < g_i.   (10)
+
+This STRICT test retains all closed contact cases. If theta_i=p/q is
+rational, H_i=q works, since the largest gap is 1/q < g_i. If g_i>1,
+H_i=1 already works with largest gap one. If theta_i is irrational, the
+successive finite orbit segments eventually have arbitrarily small largest
+gap, so enumeration finds (10) in finite time. One elementary proof is the
+usual pigeonhole construction of a nonzero rotation step of arbitrarily
+small distance from zero; its forward or backward multiples give arbitrarily
+fine finite circle nets. Negative iterates are limits of positive iterates,
+so a sufficiently long initial forward segment contains such a net.
+Equivalently this is elementary density of an irrational circle rotation.
+
+All tests in (8)--(10) are exact ordered-field arithmetic and integer floors.
+For a field x, its floor can be found by integer doubling and bisection with
+exact comparisons in the positive embedding. Sorting the phases and checking
+the finite gap list is a finite certificate verification. No transcendental
+oracle or growing enumeration of Alice words is used.
+
+The role of (10) is this: no H_i consecutive rotation points can ALL lie in
+any real closed interval J of length 1-g_i. If that length is negative the
+claim is immediate. Otherwise, for 0<g_i<=1, such an interval projects to a
+closed circle arc whose open complement has length g_i. H_i rotated points
+in that arc would leave a circular gap of at least g_i, contrary to (10).
+The g_i=1 case is a singleton and the same argument applies. Arbitrary
+starting phases translate the same finite gap list.
+
+Define exact integers
+
+  u_min = min(r,v),
+  R_max = 1 + floor((1+2a)/(u_min-a)),
+  B = R_max * (max(H_X,H_Y)-1),
+  N = B+1,                 T = 2N+2.                             (11)
+
+The denominator u_min-a is positive by (8).
+
+Claim: every N-pair critical-return word from EVERY real square row loses
+more than a/3 in mean. This is a universal statement, not finite sampling.
+
+To prove it, suppose a word loses at most a/3. For each physical critical
+edge or R with diagonal shift d, define its three actual column deficits
+
+  D_j = S_j+d_j - (T_e S)_j >= 0.
+
+Their sum is three times that physical edge's mean loss. Accumulate these
+vectors as E_k and set Z_k=S_k+E_k, initially E_0=0. Then
+
+  Z_(k+1) = Z_k+d_k,
+  E_k >= 0,   sum_j (E_k)_j <= a.                                (12)
+
+The raw virtual row follows only the designated diagonal shifts; R has
+zero shift. For any off-diagonal entry C_(i,j), the actual column minimum
+implies S_j-S_i <= C_(i,j)+D_j. Hence at the same input
+
+  Z_j-Z_i <= C_(i,j)+D_j+(E_k)_j-(E_k)_i <= C_(i,j)+a.              (13)
+
+The last inequality uses the single total budget over ALL columns and
+physical times, so it does not accumulate a new a at each edge.
+
+In local projective coordinates (x,y) of Z, (13) at every critical input
+therefore gives
+
+  -a <= x,y <= 1+a,
+  x <= y-u_i+a,
+  A_delta-a <= x <= B_delta+a.                                   (14)
+
+After the virtual critical shift x->x+delta the coordinates are again in
+[-a,1+a], by the last two inequalities. Thus all intermediate pair maxima
+lie in that range. Since u_i-a>0, the active coordinate is strictly smaller
+than the parked one at every input. A step cannot decrease max(x,y), because
+it leaves that parked maximum unchanged.
+
+At a switch of orientation, the next active coordinate is the old parked
+maximum. The new parked coordinate must exceed it by at least u_next-a.
+The preceding move has consequently increased the maximum by at least
+u_min-a. Distinct switches charge distinct preceding moves. Since the
+maximum stays in [-a,1+a], there are at most
+floor((1+2a)/(u_min-a)) switches, hence at most R_max constant-axis runs.
+This is the bounded, well-founded switch count; it does not require actual
+forward-state finiteness.
+
+Within a constant-axis run the parked coordinate is fixed and the active
+input phases rotate by theta_i modulo one, regardless of the choices of
+plus versus minus. Equation (14) puts every active input in
+
+  J_i = [-a, 1-u_i+2a],   length(J_i)=1-u_i+3a=1-g_i.               (15)
+
+By (10) the run has at most H_i-1 moves. Thus at most B critical pairs
+are possible under the assumed total budget, contradicting N=B+1.
+This proves the claim, including every tied physical predecessor choice.
+
+Now consider ANY physical Alice word of length T, from any finite incoming
+Bob row. If it contains L or a preparation, that edge alone loses at least
+1 or 10 in mean, greater than a/3, and all other losses are nonnegative.
+Otherwise the word alternates critical edges and R. From A, discard its
+first pair; (4) gives a square row and N pairs remain within T=2N+2 edges.
+From B, discard the first R; again N pairs fit. Remaining physical edges
+have nonnegative mean loss. Thus every length-T physical block loses more
+than a/3 in mean, with no restriction to zero-loss words or to a discovered
+subset of Alice controls.
+
+Partition any long actual word into such blocks. For free Bob start,
+
+  F(w;0) <= m(T_w 0) <= -floor(|w|/T)*a/3.
+
+Taking Alice's WHOLE-word maximum and dividing by length gives
+
+  V <= -a/(3T) < 0.                                               (16)
+
+For prescribed Bob start, process its first edge, obtaining a finite row
+with bounded mean; the same proof gives (16) after a bounded initial error.
+Alice's independently prescribed/free start was already included in the
+physical block argument. This completes necessity in (A) and gives the
+announced finite exact rejection certificate without an exponential
+all-word piecewise-linear minimization.
+
+5. EXACT ALGORITHM AND ITS LIMITED THRESHOLD SCOPE
+
+At represented field inputs theta=A+B sqrt(2), rationality is exactly B=0.
+For rational theta use its reduced positive denominator q; for irrational
+use cutoff zero. Test r<=rho(t) and v<=rho(b) by exact field signs. Opposite
+signs in A+B sqrt(2) are compared by squaring rationals, so equality is
+retained exactly. A successful test supplies the rotation word in section 3
+and exact value zero. Otherwise construct (8)--(11), and output (16).
+Every certificate construction terminates for the mathematical reason given
+above. No polynomial bound on the expanded cover/period length is asserted;
+the boolean classification itself needs only rationality and field tests.
+
+For any represented tau, add tau to ALL 99 physical costs, including R,
+preparations, and L. A length-n responding walk then gains precisely n*tau;
+therefore the actual optimized value becomes tau+V. Equation (A) decides the
+closed comparison with tau for this shifted family. A negative certificate
+becomes V_shifted <= tau-a/(3T). This is an original-type primitive graph
+instance and preserves the physical clock.
+
+For an unshifted input with a separately supplied negative threshold z,
+this proof alone does NOT decide V>=z in all cases. In particular reporting
+only the strict upper bound (16) as an exact negative value would be false.
+An exact-value obstruction and a closed-threshold obstruction are distinct;
+no undecidability or universal impossibility is concluded here.
+
+6. STRICT PARAMETER SEPARATION WITHIN THE ORIGINAL CHAMBER
+
+Fix the parameters displayed before (B), ell=1/3, and consider
+
+  v_0=1/25,  v_c=1/23,  v_h=1/20.
+
+The exact replay verifies every strict inequality (213.3) at all three
+points using rational/sqrt(2) comparisons, including d=t-r, e=b-v,
+c=3b-2, h=1-d-e, and W=c+h. Thus the separation does not escape the native
+two-below-angle chamber. X remains irrational with positive toll; Y remains
+below angle. Its rational rotation has spacing 1/23. Equation (A) yields
+zero at v_c, including the tight coupling contact, and strict negativity at
+v_h. This broadens the old zero face from its small v-neighborhood and
+also gives a counterexample to continuing that zero face independently of v.
+
+At v_c the q=23 rotation word is exactly the native cyclic word from 215:
+
+  Q = [Y+][Y-]^3[Y+][Y-]^4[Y+][Y-]^3[Y+][Y-]^4[Y+][Y-]^4,
+  spelling +---+----+---+----+----,
+
+where EVERY bracket includes its actual R and has two physical edges.
+The comparison row is E=(0,1,0). Its product fixes E. The diagonal tight
+guards and all competing Bob transitions are checked in replay.py; actual
+L or RL entry is treated by the sandwich, not by resetting Bob to E.
+
+At v_h, reconstructing the SAME 46-edge product with all Bob endpoints gives
+
+  Q_high = [ -3/460    457/460   -3/460   ]
+           [ -463/460  -3/460    -463/460 ]
+           [ -3/460    457/460   -3/460   ].                       (17)
+
+All eight simple cycle means in this full-period graph equal -3/460.
+Furthermore T_Q_high(E)=E-(3/460)*1. Consequently actual LQ^infinity or
+RLQ^infinity attains rate -3/(460*46)=-3/21160 at every physical horizon,
+up to bounded error. This is a lower witness for the global optimum, NOT
+its asserted exact value. A concrete 46-edge Bob path from vertex 0 back
+to vertex 0 of cost -3/460 is recorded in replay-output.json. It changes
+Bob state inside the period; constant-state paths cost zero. In particular
+neither the old product transcript nor its constant-response diagnosis
+can be extended to this toll without a new native calculation.
+
+For the all-word strict bound choose
+
+  a=1/920,
+  g_X=1/5-3/920=181/920,
+  g_Y=1/20-3/920=43/920.
+
+Seven X rotation points have largest gap
+
+  5t-2 = -3/4 + 2 sqrt(2)/3 < 181/920.
+
+All 23 Y rotation points have largest gap 1/23=40/920 < 43/920.
+These inequalities are exact; replay records both sorted point lists and
+ALL circular gaps. Here u_min-a=45/920, so
+
+  R_max=1+floor(922/45)=21,
+  B=21*(23-1)=462,  N=463,  T=928.
+
+The mean-loss floor is a/3=1/2760 and (16) gives (B). In particular the
+strict negative bound is certified for arbitrary whole Alice words including
+X controls, all preparations, arbitrary loops, and all free Bob endpoints.
+It is not inferred from the negative rate of Q alone.
+
+7. REAL DOWNSTREAM TRANSFER AND THE EXACT REMAINING FRONTIER
+
+For a fixed irrational t and positive r, the ENTIRE zero set as a function
+of b and positive v is now exactly
+
+  { (b,v): b=p/q in lowest terms, 0<p<q, 0<v<=1/q }.
+
+For a fixed positive v this is the finite rational set with q<=1/v;
+all other b in (0,1) have strictly negative value. This makes the native
+closed-cap comparison and the location of every rational zero contact
+computable outside the small boxes in 214--215. No exact formula for the
+negative regions is needed for this consumer. With a uniformly shifted
+physical input it decides equality with any named cap tau as in section 5.
+
+There is also a consumer on the unchanged eleven-edge offline-score
+partition sum. Let Z_n(beta)=sum_w exp(beta F(w;0)), with physical words
+counted once and free starts/terminals, and let Lambda=(1+sqrt(37))/2.
+For beta>0,
+
+  H_n/n <= log Z_n(beta)/(beta*n)
+         <= H_n/n + log(number of physical words)/(beta*n).
+
+The last normalized word count tends to log Lambda by the positive
+adjacency square. Thus both lower and upper asymptotic normalized pressures
+lie in [V,V+log(Lambda)/beta] and both zero-temperature limits equal V.
+Consequently (A) decides whether this zero-temperature limit is zero or
+strictly negative, retaining every preparation's multiplicity. This does
+not assert existence of a fixed-positive-temperature pressure limit.
+
+The current common-clock infinite residual family and the periodic optimizer
+in the old box remain intact. Our rejection certificate is a near-tight
+lifespan certificate at the mean cap. It is not a quotient preserving all
+word scores, nor a claim that all forward reachable rows become finite.
+No new universal no-mixing formula or mixed improvement is claimed. The
+rational positive branch gives a periodic attaining word; the irrational
+nonpositive-toll branch gives an explicit rotation word and no periodicity
+claim. Q6.2's particular shift and its soficity are untouched.
+
+For the arbitrary original Q6.1 input, one still needs either an exact
+value algorithm with a correct finite output representation or a separate
+resolution of field membership. For this native family specifically, the
+next unsolved obligation is equality at an arbitrary negative level (or an
+exact optimized value) in the remaining two-below region. A reduction that
+uses only the sign of V relative to its mean cap has not solved that task.
+
+8. PRECEDENTS, REPLAY AND ATTRIBUTION
+
+All Theory reads used git show/grep at the stated pin with
+GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0. The checkout was never modified.
+The relevant preceding tools are credited as follows:
+
+* The original source game and Q6.1/Q6.2: Meyerovitch and Young, arXiv v1.
+* Theory 2.2: mean-cap tightness, compact block losses, physical zero-start
+  comparison, and arbitrary-input versus finite-horizon guard distinctions.
+* Theory 27.1 and its antecedent full-guard proof: the rational/irrational
+  closed rotation-width distinction. Our scalar spacing observation is a
+  specialization of that standard mechanism, not a priority claim.
+* Theory 203.1: positive-toll smaller-coordinate guards, the monotone
+  maximum and bounded axis switches, and scalar forbidden-arc lifespans.
+  That theorem assumes both angles irrational and below-angle positive
+  tolls, and computes a block gap by finite affine minimization.
+* Theory 206 and 208: all-toll native physical formulas, literal starts,
+  charged preparations, and single-axis finite versus joint infinite rows.
+* Theory 213: BOTH-index Y, exact native two-below chamber and residuals.
+  Theory 214--215: optimized box/slabs, closed zero face and actual period.
+
+The present scope extension is their all-finite-toll closed-cap criterion,
+including rational angular contacts and a two-scalar-cover near-tight
+certificate which avoids enumerating all physical words in a long block.
+The exact separation (17) uses the same native object and free endpoints.
+These are derivations from the attributed mechanisms. No claim of new
+external priority or independently reviewed consensus is made.
+
+The live arXiv abstract and v1 HTML were retrieved successfully in this
+attempt. The abstract displayed only v1, dated 22 March 2026. The live v1
+HTML SHA-256 equals the pinned replay/q61-206/arxiv-v1.html snapshot:
+584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543.
+The exact Q6.1 text asks for an exact algorithm in finite time and asks
+whether V belongs to Q(sqrt(2)); it does not itself assert a solution.
+This is a source/current-version check, not a comprehensive later-literature
+or global-priority search. See source-context.txt and provenance.json.
+
+Run the finite exact replay, with assertions enabled:
+
+  PYTHONDONTWRITEBYTECODE=1 python3 -B replay.py
+
+It imports only the Python standard library and writes JSON to stdout.
+The durable observed stdout is replay-output.json. All field comparisons
+use rational arithmetic and squared-rational signs, never floats. It checks
+the whole strict chamber at the three separated points, both scalar covers,
+all native period products and eight cycle means, a literal closed Bob path,
+physical shifts, actual L/RL starts, and a separate integral finite-grid
+comparison using literal all-Bob-edge minima and directed-cycle detection.
+The grid checks supplement, rather than prove, the universal theorem.
+The main proof of the all-word negative gap is sections 2--4 above.
+
+The reusable cap decision plus certificate constructor is also executable:
+
+  python3 -B replay.py --decide '{"t":["1/4","2/15"],"r":["1/5","0"],"b":["18/23","0"],"v":["1/20","0"]}'
+
+Each pair encodes A+B sqrt(2). The output answers the stated CLOSED
+comparison V>=0 and, on a rejection, supplies a strictly negative upper
+bound. Replacing v by ["1/23","0"] returns equality with exact value zero.
+No claimed full-value algorithm is hidden in that output.
+
+All delivery files are in the assigned durable output directory. No branch,
+checkout, worktree, build, GitHub operation, Pro invocation, or other worker's
+file write was used. Temporary discovery scripts and redundant downloaded
+full sources are removed after preservation of source excerpts and hashes.

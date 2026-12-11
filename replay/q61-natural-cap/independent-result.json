@@ -1,0 +1,586 @@
+{
+  "status": "PASS",
+  "independent_of_author_code": true,
+  "guards": {
+    "exact_cases": 1000,
+    "wrap_outputs": [
+      [
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "0"
+      ]
+    ]
+  },
+  "nearby_points": [
+    {
+      "label": "old_face",
+      "b": [
+        "18/23",
+        "0"
+      ],
+      "v": [
+        "1/25",
+        "0"
+      ],
+      "Y_cutoff": [
+        "1/23",
+        "0"
+      ],
+      "closed_zero": true,
+      "smallest_chamber_slack": [
+        "-11/30",
+        "4/15"
+      ],
+      "period_pairs": 23
+    },
+    {
+      "label": "closed_contact",
+      "b": [
+        "18/23",
+        "0"
+      ],
+      "v": [
+        "1/23",
+        "0"
+      ],
+      "Y_cutoff": [
+        "1/23",
+        "0"
+      ],
+      "closed_zero": true,
+      "smallest_chamber_slack": [
+        "-11/30",
+        "4/15"
+      ],
+      "period_pairs": 23
+    },
+    {
+      "label": "v_below_contact",
+      "b": [
+        "18/23",
+        "0"
+      ],
+      "v": [
+        "999/23000",
+        "0"
+      ],
+      "Y_cutoff": [
+        "1/23",
+        "0"
+      ],
+      "closed_zero": true,
+      "smallest_chamber_slack": [
+        "-11/30",
+        "4/15"
+      ],
+      "period_pairs": 23
+    },
+    {
+      "label": "v_above_contact",
+      "b": [
+        "18/23",
+        "0"
+      ],
+      "v": [
+        "1001/23000",
+        "0"
+      ],
+      "Y_cutoff": [
+        "1/23",
+        "0"
+      ],
+      "closed_zero": false,
+      "smallest_chamber_slack": [
+        "-11/30",
+        "4/15"
+      ],
+      "all_word_certificate": {
+        "a": [
+          "1/138000",
+          "0"
+        ],
+        "covers": [
+          {
+            "H": 7,
+            "largest_gap": [
+              "-3/4",
+              "2/3"
+            ],
+            "target": [
+              "9199/46000",
+              "0"
+            ]
+          },
+          {
+            "H": 23,
+            "largest_gap": [
+              "1/23",
+              "0"
+            ],
+            "target": [
+              "87/2000",
+              "0"
+            ]
+          }
+        ],
+        "max_runs": 23,
+        "forbidden_pairs": 507,
+        "physical_block": 1016,
+        "upper": [
+          "-1/420624000",
+          "0"
+        ]
+      }
+    },
+    {
+      "label": "high_toll",
+      "b": [
+        "18/23",
+        "0"
+      ],
+      "v": [
+        "1/20",
+        "0"
+      ],
+      "Y_cutoff": [
+        "1/23",
+        "0"
+      ],
+      "closed_zero": false,
+      "smallest_chamber_slack": [
+        "-11/30",
+        "4/15"
+      ],
+      "all_word_certificate": {
+        "a": [
+          "1/920",
+          "0"
+        ],
+        "covers": [
+          {
+            "H": 7,
+            "largest_gap": [
+              "-3/4",
+              "2/3"
+            ],
+            "target": [
+              "181/920",
+              "0"
+            ]
+          },
+          {
+            "H": 23,
+            "largest_gap": [
+              "1/23",
+              "0"
+            ],
+            "target": [
+              "43/920",
+              "0"
+            ]
+          }
+        ],
+        "max_runs": 21,
+        "forbidden_pairs": 463,
+        "physical_block": 928,
+        "upper": [
+          "-1/2561280",
+          "0"
+        ]
+      }
+    },
+    {
+      "label": "b_left_nearby",
+      "b": [
+        "17999/23000",
+        "0"
+      ],
+      "v": [
+        "1/25",
+        "0"
+      ],
+      "Y_cutoff": [
+        "1/23000",
+        "0"
+      ],
+      "closed_zero": false,
+      "smallest_chamber_slack": [
+        "-11/30",
+        "4/15"
+      ],
+      "all_word_certificate": {
+        "a": [
+          "919/138000",
+          "0"
+        ],
+        "covers": [
+          {
+            "H": 14,
+            "largest_gap": [
+              "1/2",
+              "-4/15"
+            ],
+            "target": [
+              "8281/46000",
+              "0"
+            ]
+          },
+          {
+            "H": 23000,
+            "largest_gap": [
+              "1/23000",
+              "0"
+            ],
+            "target": [
+              "921/46000",
+              "0"
+            ]
+          }
+        ],
+        "max_runs": 31,
+        "forbidden_pairs": 712970,
+        "physical_block": 1425942,
+        "upper": [
+          "-919/590339988000",
+          "0"
+        ]
+      }
+    },
+    {
+      "label": "b_right_nearby",
+      "b": [
+        "18001/23000",
+        "0"
+      ],
+      "v": [
+        "1/25",
+        "0"
+      ],
+      "Y_cutoff": [
+        "1/23000",
+        "0"
+      ],
+      "closed_zero": false,
+      "smallest_chamber_slack": [
+        "-11/30",
+        "4/15"
+      ],
+      "all_word_certificate": {
+        "a": [
+          "919/138000",
+          "0"
+        ],
+        "covers": [
+          {
+            "H": 14,
+            "largest_gap": [
+              "1/2",
+              "-4/15"
+            ],
+            "target": [
+              "8281/46000",
+              "0"
+            ]
+          },
+          {
+            "H": 23000,
+            "largest_gap": [
+              "1/23000",
+              "0"
+            ],
+            "target": [
+              "921/46000",
+              "0"
+            ]
+          }
+        ],
+        "max_runs": 31,
+        "forbidden_pairs": 712970,
+        "physical_block": 1425942,
+        "upper": [
+          "-919/590339988000",
+          "0"
+        ]
+      }
+    }
+  ],
+  "spelling": "+---+----+---+----+----",
+  "high_period_matrix": [
+    [
+      [
+        "-3/460",
+        "0"
+      ],
+      [
+        "457/460",
+        "0"
+      ],
+      [
+        "-3/460",
+        "0"
+      ]
+    ],
+    [
+      [
+        "-463/460",
+        "0"
+      ],
+      [
+        "-3/460",
+        "0"
+      ],
+      [
+        "-463/460",
+        "0"
+      ]
+    ],
+    [
+      [
+        "-3/460",
+        "0"
+      ],
+      [
+        "457/460",
+        "0"
+      ],
+      [
+        "-3/460",
+        "0"
+      ]
+    ]
+  ],
+  "all_eight_cycle_means": [
+    {
+      "vertices": [
+        0
+      ],
+      "mean": [
+        "-3/460",
+        "0"
+      ]
+    },
+    {
+      "vertices": [
+        1
+      ],
+      "mean": [
+        "-3/460",
+        "0"
+      ]
+    },
+    {
+      "vertices": [
+        2
+      ],
+      "mean": [
+        "-3/460",
+        "0"
+      ]
+    },
+    {
+      "vertices": [
+        0,
+        1
+      ],
+      "mean": [
+        "-3/460",
+        "0"
+      ]
+    },
+    {
+      "vertices": [
+        0,
+        2
+      ],
+      "mean": [
+        "-3/460",
+        "0"
+      ]
+    },
+    {
+      "vertices": [
+        1,
+        2
+      ],
+      "mean": [
+        "-3/460",
+        "0"
+      ]
+    },
+    {
+      "vertices": [
+        0,
+        1,
+        2
+      ],
+      "mean": [
+        "-3/460",
+        "0"
+      ]
+    },
+    {
+      "vertices": [
+        0,
+        2,
+        1
+      ],
+      "mean": [
+        "-3/460",
+        "0"
+      ]
+    }
+  ],
+  "constant_state_costs": [
+    [
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "0"
+    ]
+  ],
+  "closed_Bob_path": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    0,
+    0
+  ],
+  "closed_Bob_path_cost": [
+    "-3/460",
+    "0"
+  ],
+  "physical_period_rate": [
+    "-3/21160",
+    "0"
+  ],
+  "all_word_high_certificate": {
+    "a": [
+      "1/920",
+      "0"
+    ],
+    "covers": [
+      {
+        "H": 7,
+        "largest_gap": [
+          "-3/4",
+          "2/3"
+        ],
+        "target": [
+          "181/920",
+          "0"
+        ]
+      },
+      {
+        "H": 23,
+        "largest_gap": [
+          "1/23",
+          "0"
+        ],
+        "target": [
+          "43/920",
+          "0"
+        ]
+      }
+    ],
+    "max_runs": 21,
+    "forbidden_pairs": 463,
+    "physical_block": 928,
+    "upper": [
+      "-1/2561280",
+      "0"
+    ]
+  },
+  "physical_entry_cases": 8,
+  "irrational_nonpositive_toll_prefix_pairs": 120,
+  "reduced_rational_denominator_test": "PASS",
+  "equal_angles_test": "PASS",
+  "arbitrary_high_toll_certificate": {
+    "a": [
+      "1/12",
+      "0"
+    ],
+    "covers": [
+      {
+        "H": 1,
+        "largest_gap": [
+          "1",
+          "0"
+        ],
+        "target": [
+          "11/4",
+          "0"
+        ]
+      },
+      {
+        "H": 1,
+        "largest_gap": [
+          "1",
+          "0"
+        ],
+        "target": [
+          "11/4",
+          "0"
+        ]
+      }
+    ],
+    "max_runs": 1,
+    "forbidden_pairs": 1,
+    "physical_block": 4,
+    "upper": [
+      "-1/144",
+      "0"
+    ]
+  },
+  "all_99_physical_costs_and_uniform_shift": "PASS"
+}

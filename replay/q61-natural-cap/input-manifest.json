@@ -1,0 +1,64 @@
+{
+  "recorded_utc": "2026-12-11T15:21:31.408685+00:00",
+  "theory_pin": "18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5",
+  "reviewed_inputs": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-unrestricted/proof.txt",
+      "bytes": 27104,
+      "sha256": "e19b32248c0813391f7e38edeaf43038572ee71c697a96b365edbdbefd60a446"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-unrestricted/replay.py",
+      "bytes": 12721,
+      "sha256": "189ca8839ef7fcac9cb83b5319b602951c5588aaa9aa3476b08e4c14e7f981a2"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-unrestricted/replay-output.json",
+      "bytes": 16668,
+      "sha256": "268867b0c626d821e8914e9b33c18bfaf70095bdedc14b52accac8e9b614ab34"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-cap-audit/audit.txt",
+      "bytes": 16754,
+      "sha256": "c7c914f91b78d058c5159582695ca6fa4390d1d80667c577395686b20bec679a"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-cap-audit/independent_check.py",
+      "bytes": 15097,
+      "sha256": "a2d08a715fb6a2cb055aa50df79420c572b5158b947ce1ed34e6179dfab1d90a"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-cap-audit/independent-result.json",
+      "bytes": 8799,
+      "sha256": "239bc5036e364cb44c9504ee0626d9e98ad25ebd16623bfb577c637ce45ec91f"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-cap-audit/author-replay-rerun.json",
+      "bytes": 16668,
+      "sha256": "268867b0c626d821e8914e9b33c18bfaf70095bdedc14b52accac8e9b614ab34"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-cap-audit/pinned-source-check.json",
+      "bytes": 51233,
+      "sha256": "7976ea124fc48b44769842fb8398ae47ab0842079bb71c26fc20bedb56a2030c"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-cap-audit/external-check.json",
+      "bytes": 10072,
+      "sha256": "3488fd660a401797e6ef2fdfb009b0008144245fe5a7d7fa1389834b85876c96"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-cap-audit/assignment-cap-clarification.json",
+      "bytes": 764,
+      "sha256": "3421a7e44a1af420a6e64c441bb55d3c54d42810582d5ee2a9dd819c93d052aa"
+    }
+  ],
+  "no_author_code_imported_by_independent_checker": true,
+  "source_writes": false,
+  "external_service_writes": false,
+  "pro_invocations": 0,
+  "lean_builds": 0,
+  "worktrees_created": 0
+}

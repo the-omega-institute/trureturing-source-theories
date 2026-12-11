@@ -1,0 +1,18 @@
+{
+  "checked_utc": "2026-12-11T14:53:09.895263+00:00",
+  "receipts": [
+    {
+      "url": "https://arxiv.org/abs/2603.21449",
+      "status": 200,
+      "sha256": "4753489d53fa53d2f6601953cfefb02fa36b1b4128b0d158017da7763b400fe0",
+      "bytes": 37843
+    },
+    {
+      "url": "https://arxiv.org/html/2603.21449v1",
+      "status": 200,
+      "sha256": "584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543",
+      "bytes": 676204
+    }
+  ],
+  "priority_claim": false
+}

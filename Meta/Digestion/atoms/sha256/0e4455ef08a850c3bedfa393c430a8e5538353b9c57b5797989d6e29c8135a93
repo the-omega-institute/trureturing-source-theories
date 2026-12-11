@@ -1,0 +1,6 @@
+## 216. The literal eleven-edge game's all-toll natural diagonal-cap comparison
+
+This append extends the cap comparison of the literal §§213–215 game to $0<t,b<1$ and all finite real tolls $r,v$. There is still exactly ONE angle per orientation: both $X$ signs use $t$, both $Y$ signs use $b$. All eleven physical Alice edges, all 99 Bob costs and duration-one clocks are retained. Zero and negative tolls extend the same displayed payoff formulas; they are not points of the strict positive chamber (213.3). No previous manuscript statement or byte is revised. The preceding small slabs keep their stated domains.
+
+The external game and Question 6.1 are due to Tom Meyerovitch and Aidan Young, *Rationality and computability of the covering radius for sofic shifts*, [arXiv:2603.21449v1](https://arxiv.org/html/2603.21449v1), equation (6) and §6. Alice first chooses her WHOLE legal walk; Bob then minimizes over his WHOLE responding walk. This section proves a comparison with the designated diagonal cap, not a formula for a negative optimized value or a decision at an independently supplied negative threshold. Its independently approved [exact author proof](../../../replay/q61-natural-cap/proof.txt) and [audit](../../../replay/q61-natural-cap/audit.txt) remain available verbatim.
+

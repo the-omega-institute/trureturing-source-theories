@@ -1,0 +1,22 @@
+**Corollary 216.3 (Native rational toll contact and strict same-word separation).** Fix $t=1/4+2\sqrt2/15$, $r=1/5$, $b=18/23$. On the entire finite real $v$ line, $V=0$ exactly for $v\le1/23$ and $V<0$ for $v>1/23$. The points $v=1/25,1/23,1/20$ all satisfy the strict original chamber (213.3). At $v=1/20$,
+
+$$
+-\frac3{21160}\le V\le-\frac1{2561280}<0.
+\tag{216.13}
+$$
+
+The same cyclic 23-pair word of §215 attains zero at contact; beyond contact its actual whole-Bob rate is negative even though all three constant-state responses cost zero.
+
+Proof. $t$ is irrational and $r>0$, whereas $b$ has reduced denominator 23; apply Theorem 216.1. Exact field signs in the replay verify EVERY chamber inequality, including those involving $d=t-r,e=b-v,c=3b-2,h=1-d-e,W=c+h$ and $\ell=1/3$, at the three stated points. At $v=1/23$ the rotation word is `+---+----+---+----+----`, each sign a literal $Y$ edge followed by $R$, hence 46 physical edges. Its product fixes $E=(0,1,0)$; the actual $L/RL$ sandwich proves free-endpoint attainment. At $v=1/20$ the full all-endpoint product is
+
+$$
+Q=\frac1{460}\begin{pmatrix}-3&457&-3\\-463&-3&-463\\-3&457&-3\end{pmatrix}.
+\tag{216.14}
+$$
+
+All eight simple cycle means are $-3/460$ and $T_QE=E-(3/460)\mathbf1$. Actual entry and bounded intermediate prefixes give rate $-3/21160$, a lower witness for the optimized value. The replay also records a 46-edge Bob response from 0 back to 0 with cost $-3/460$, independently resummed by the audit checker. It changes Bob states INSIDE the period. Constant-state paths cost zero; the negative diagonal product entries already minimize over internal responding paths and are not constant-state costs.
+
+For the all-word upper bound take $a=1/920$, $g_X=181/920$, $g_Y=43/920$. Seven $X$ phases have largest gap $5t-2=-3/4+2\sqrt2/3<181/920$; the 23 $Y$ phases have gap $1/23=40/920<43/920$. Thus $R_{\max}=1+\lfloor922/45\rfloor=21$, $N=21(23-1)+1=463$, $T=928$, and $a/(3T)=1/2561280$. This upper bound holds for ALL physical Alice words, including mixed orientations, preparations and loops; it is not inferred from the selected negative period. Neither endpoint of (216.13) is asserted to be the exact optimized value. $\square$
+
+For a fixed irrational $t$ and positive $r$, the complete positive-toll zero set is therefore $b=p/q$ reduced, $0<p<q$, $0<v\le1/q$. At fixed positive $v$ this leaves finitely many rational $b$ with $q\le1/v$. This is a direct cap consumer beyond the small boxes of §§214–215. It gives no formula on their negative complement.
+

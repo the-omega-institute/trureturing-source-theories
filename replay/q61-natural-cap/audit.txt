@@ -1,0 +1,302 @@
+VERDICT: APPROVE, scoped to the stated literal source family.
+
+Object reviewed
+--------------
+The q61-unrestricted proof.txt (SHA-256
+e19b32248c0813391f7e38edeaf43038572ee71c697a96b365edbdbefd60a446)
+and replay.py (SHA-256
+189ca8839ef7fcac9cb83b5319b602951c5588aaa9aa3476b08e4c14e7f981a2),
+in the sibling q61-unrestricted directory, against immutable Theory commit
+18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5.
+
+This is a context-informed independent ordinary mathematical audit. I read
+the assigned proof and replay, independently read the pinned source and live
+arXiv, reran the assigned replay, and wrote an independent exact calculation
+without importing author code. I did not consult another worker's review or
+runner conclusion, use Pro, create a worktree, build Lean, or write to an
+external service. Finite tests supplement the universal argument below;
+they are not substituted for it or described as kernel verification.
+
+Accepted statement and indispensable hypotheses
+----------------------------------------------
+For 0<t,b<1, finite real r,v, and exactly the specified eleven duration-one
+Alice edges and all 99 payoffs, let rho(theta)=1/q for reduced rational
+theta=p/q, and rho(theta)=0 for irrational theta. With Alice choosing her
+whole legal walk before Bob minimizes his whole response, the optimized
+limiting value satisfies
+
+  V <= 0,
+  V=0 iff V>=0 iff r<=rho(t) or v<=rho(b).
+
+The proof also gives an effective strictly negative upper bound for the
+opposite case on represented Q(sqrt(2)) inputs. The real-parameter theorem
+does not claim an algorithm for arbitrary exact-real representations.
+
+The matrices, both-index Y permutation, forced R, constant -1 loop,
+preparations with their retained shifts and fee 10, and physical durations
+are essential to this statement. Both terminals are free as stated. The
+same limiting comparison holds for independently fixed/free starts of
+Alice and Bob. There is no missing restriction requiring positive tolls,
+tolls below their angles, unequal angles, two irrational angles, a small
+parameter neighborhood, or a bound on positive tolls. Zero and negative
+tolls are an explicitly declared extension of the same literal payoffs;
+they are not points of the strict positive chamber (213.3).
+
+Mathematical verification
+------------------------
+1. Physical row and cap. The update min_i(S_i+M_ij) is exactly whole-walk
+dynamic programming, retaining every Bob endpoint. For a finite incoming
+row each critical edge and R has diagonal sum zero. The sum of its three
+column minima is therefore at most the incoming sum. A preparation has
+diagonal sum -30, and L has diagonal sum -3. Thus every physical edge has
+nonnegative mean loss; a preparation loses at least 10 and L at least 1.
+For the actual free row zero this gives the cap at every horizon, not just
+on a selected return subsystem. A prescribed Bob start becomes finite
+after its first edge, with an input-dependent bounded initial error.
+
+The actual R map has first column min S and the other columns between
+min S and min S+1. Thus every return really supplies a square row
+s*1+(0,x,y), 0<=x,y<=1, and does not reset Bob. Alice's graph has adjacency
+[[1,9],[1,0]] with positive square; Bob's complete adjacency is positive.
+The connector/superadditivity argument establishes the value limit for
+every fixed finite parameter input and the independence of starts.
+
+2. Closed guards and equality. In local active/parked coordinates the
+three diagonal candidates all win precisely when
+
+  0<=x,y<=1, x<=y-u, A_delta<=x<=B_delta.
+
+To see that these suffice, column zero requires x>=A_delta and y>=0;
+the active column requires x<=B_delta and x<=y-u; the parked column
+requires y<=1 and y-x<=1. The last inequality is redundant in the square.
+Since all column deficits are nonnegative, equality of their sum forces
+all of them to vanish. The raw shift then translates x by delta, leaves
+y fixed projectively, and produces another square row fixed by R. Both
+losses in a tight critical-return pair vanish individually. At x=1-theta
+the two closed sign guards produce the distinct physical outputs 1 and 0;
+no circle identification has replaced a physical Bob row.
+
+3. Sufficiency, including the rational equality. Use the actual virtual
+row E with active coordinate 0 and parked coordinate 1, and the prescribed
+rotation signs. For reduced p/q the input phases have maximum 1-1/q.
+Consequently u=1/q is allowed with equality. Irrational phases remain
+below 1, so u<=0 also permits every requested sign. The physical row at
+pair boundaries, and immediately before R, is
+
+  (-z/3, 2z/3, 1-z/3) in local coordinates.
+
+Its mean is 1/3 and minimum is at least -1/3. The rational q-pair word
+returns E exactly; no periodicity is claimed on the irrational branch.
+Actual L from A or RL from B sends every allowed Bob starting row to
+-1*1. The coordinatewise sandwich E-2*1<=-1*1<=E-1*1 propagates through
+every physical prefix, yielding the stated uniform lower bound -7/3.
+This proves equality at the cap from actual starts without preparing E
+or prescribing Bob's endpoints between periods.
+
+4. Necessity and the bounded-switch certificate. Suppose both tolls are
+strictly above their cutoffs. Choose 0<a<=1/12 with
+6a<=r-rho(t), 6a<=v-rho(b). Then u_min-a>0 and
+g_i=u_i-3a>rho(theta_i). A finite initial orbit segment with largest
+circular gap strictly below g_i exists: take the full rational period,
+or use density for an irrational angle. The strict gap test excludes H_i
+successive phases from every closed interval of length 1-g_i, including
+translated intervals and their endpoints. If g_i>1 the interval is empty
+and H_i=1 works. No computable real oracle is needed on field inputs.
+
+The potentially delicate part of the argument is valid. If a critical-pair
+word loses at most a/3 in mean, accumulate its actual column deficits as
+E_k, and put Z_k=S_k+E_k. Then Z follows only the literal diagonal shifts
+and sum_j E_k,j<=a throughout. At a critical input,
+
+  Z_j-Z_i <= C_ij + D_j + E_k,j-E_k,i <= C_ij+a.
+
+Here E_k is the PRE-edge accumulation. The last inequality holds because
+D_j+E_k,j <= sum_l(E_k,l+D_l) <= a, while E_k,i>=0.
+There is one total deficit budget, not a new error of a per edge. This
+gives the relaxed guards
+
+  -a<=x,y<=1+a, x<=y-u_i+a, A_delta-a<=x<=B_delta+a.
+
+The virtual output also lies in this expanded square. Since u_i>a, an
+active input is strictly below its parked input, so max(x,y) never falls.
+At each orientation switch the preceding move raised the maximum by at
+least u_min-a: the new active coordinate is the old parked maximum, and
+the next coupling guard requires the new parked coordinate to exceed it
+by that amount. Distinct switches charge distinct preceding moves.
+Total available increase is at most 1+2a. Thus there are at most
+
+  R_max=1+floor((1+2a)/(u_min-a))
+
+constant-axis runs. Within such a run the parked coordinate is fixed and
+every active input belongs to [-a,1-u_i+2a], of length 1-g_i. Hence at
+most H_i-1 moves occur in each run. This proves the universal contradiction
+at N=R_max*(max H_i-1)+1 pairs. It concerns every square seed and every
+choice of controls, with tied column predecessors retained.
+
+For an arbitrary finite row and a physical block of T=2N+2 edges, a loop
+or preparation already exceeds the loss budget. Otherwise, after the
+initial pair from A or the initial R from B, N full pairs remain and the
+square-row argument applies. Extra edges have nonnegative mean loss.
+Partitioning actual long words gives
+
+  V <= -a/(3T) < 0.
+
+This treats all physical Alice words, including mixed axes and every
+charged preparation. It does not infer global negativity from a selected
+negative periodic witness. R_max, B, N and T are integers; u_min in the
+same displayed list is a real/field parameter, despite the proof's casual
+wording "exact integers" for that list. That wording is harmless.
+
+Independent exact checks and the native zero specialization
+----------------------------------------------------------
+The assigned replay reran with exit status zero and JSON-identical output
+to replay-output.json. Its 900 integral-grid cases comprise 756 zero-cycle
+cases and 144 negative cases. That replay does not itself prove a theorem
+over all real seeds; the argument in sections 1-4 above supplies that proof.
+
+independent_check.py uses its own rational-pair field arithmetic, expanded
+physical matrices, and endpoint dynamic programming, with no author imports.
+It passed 1,000 exact guard tests (including wrap and coupling contacts),
+the independently checked 99 costs, eight start/entry combinations, 120-pair
+irrational zero/negative-toll prefixes, equal rational angles, reduction of
+2/6 to 1/3, high tolls with H_i=1, and uniform physical shifts.
+
+Fix t=1/4+2sqrt(2)/15, r=1/5, b=18/23. All the following points satisfy
+every strict inequality of (213.3), checked by exact signs in Q(sqrt(2)):
+
+  v=1/25              : V=0.
+  v=999/23000         : V=0.
+  v=1/23=1000/23000   : V=0, INCLUDING equality.
+  v=1001/23000        : V<=-1/420624000<0.
+  v=1/20             : V<=-1/2561280<0.
+
+With v=1/25, the nearby b values 17999/23000 and 18001/23000 are also
+strictly in that chamber. Each has reduced denominator 23000, not 23,
+and hence cutoff 1/23000. For each, an exact independent cover certificate
+gives V<=-919/590339988000<0. Their full rational orbit was checked as
+an integer-residue permutation. The X cover in these two cases uses 14
+points; reusing the seven-point high-fixture cover would be unjustified.
+The independent checker initially attempted that reuse, rejected its own
+strict-gap test, and was corrected before producing the PASS result.
+This was a test-fixture issue in the reviewer's code, not an author defect.
+
+At v=1/20 the source word +---+----+---+----+---- has 23 literal Y/R pairs,
+46 physical edges. Independently reconstructing all nine endpoint entries
+gives exactly
+
+  Q = (1/460) * [[  -3, 457,   -3],
+                 [-463,  -3, -463],
+                 [  -3, 457,   -3]].
+
+All eight simple cycle means are -3/460, and E=(0,1,0) satisfies
+E Q=E-(3/460)*1. Thus the period's real all-Bob asymptotic rate is
+-3/21160. A 47-vertex closed Bob path from 0 back to 0 is recorded with
+that exact one-period cost -3/460 and independently resummed edge by edge.
+All three physical constant-state paths instead cost zero. The period's
+diagonal entries are minima over internal paths, not the costs of staying
+in the same state throughout the 46 physical edges.
+
+The global optimized V at this point therefore obeys the valid bracket
+
+  -3/21160 <= V <= -1/2561280 < 0.
+
+Neither endpoint is asserted to be its exact value. The zero-face formula
+of source sections 214-215 was restricted to its small toll slab; this new
+point is outside that slab even though it remains in (213.3). There is no
+contradiction with the published source. The old selected product formula
+cannot simply be extrapolated in v. At v=1/23 the same spelling fixes E,
+and the physical-entry comparison proves true optimized equality.
+
+The independent high-point certificate is a=1/920, H_X=7, H_Y=23,
+g_X=181/920, g_Y=43/920. The exact largest X gap is
+-3/4+2sqrt(2)/3<181/920, and the Y gap is 1/23=40/920<43/920.
+R_max=21, N=463, T=928, giving the stated all-word bound.
+
+Moving physical cap, arbitrary thresholds, and a terminology qualification
+------------------------------------------------------------------------
+Adding tau to EVERY one of the 99 physical entries adds exactly n*tau to
+every length-n Bob response. Thus V_shifted=tau+V, and the theorem decides
+V_shifted>=tau, retaining equality, on precisely that uniformly shifted
+family. R, L and preparations must also be shifted. Shifting only critical
+pairs or deleting a scalar during normalization would change the problem.
+
+An independently supplied negative threshold z for an unshifted game is a
+different task. Subtracting z from every payoff also moves the family's
+diagonal cap to -z; the present theorem compares with that moved cap, not
+with an arbitrary new zero threshold. The negative certificate is an upper
+bound rather than an exact value. Neither general field membership nor
+Q6.1's unrestricted exact algorithm follows. Q6.2's specific shift and
+soficity are likewise untouched.
+
+Keep "mean cap" precise: zero here is the DESIGNATED DIAGONAL mean upper
+bound. It need not equal the minimized-permutation assignment bound of
+source Theorem 2.2 on every all-toll input. For example t=b=1/2, r=v=3
+gives critical assignment weights -2/3 and -5/6 on each axis, R weight 0,
+L weight -1, and preparation weights at most -10. The computed assignment
+cycle cap is therefore -1/3, whereas the diagonal cap is zero. This exact
+calculation is in assignment-cap-clarification.json. The reviewed proof
+does not require an optimal assignment or claim equality with that tighter
+bound; the qualification prevents an overbroad reading in a source append.
+
+Source, version, antecedents, and attribution
+-------------------------------------------
+I read pinned objects directly with GIT_NO_LAZY_FETCH=1 and
+GIT_OPTIONAL_LOCKS=0. No working-tree advancement is needed for this audit.
+The three main manuscript byte hashes match the author's provenance:
+
+  base volume:     70ea8b7ef25bdcb8397f6a369b430d0ef380583718a09582b3857ba3666f91e9
+  Continuation IV: f86cb5c9fb1a7b2188d387e5b2709f48b43d05c4881bdafc48f659e8d830e194
+  Continuation V:  192e15c023052320b60d27f7bc501694f4ac5cfe56600fe51b89a6fa1b4d2031
+
+The relevant mechanisms are already present in source Theorem 2.2 (column
+deficits and physical-start transfer), Theorem 27.1 (closed rational versus
+irrational rotation widths), Theorem 203.1 (monotone maximum, bounded axis
+switches and strict subcap for irrational below-angle tolls), sections 206
+and 208 (literal all-toll maps and starts), and sections 213-215 (both-index
+Y convention, strict chamber, optimized local slabs and actual period).
+The new result removes the old irrational/below-angle restrictions for
+this cap test and supplies the scalar-cover near-tight certificate and
+native toll-contact separation. It is a source-derived extension, not a
+new attribution of the original question or a universal no-mixing theorem.
+
+Fresh read-only downloads of https://arxiv.org/abs/2603.21449 and
+https://arxiv.org/html/2603.21449v1 returned HTTP 200. The abstract lists
+only v1, submitted 22 March 2026 at 23:37:47 UTC. The live v1 HTML hash
+584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543
+equals pinned replay/q61-206/arxiv-v1.html (676204 bytes). The displayed
+game preceding equation (6) puts Alice in H and Bob in G, with whole-walk
+max then min; the neighboring H/H prose typo is not a convention change.
+Theorem C already treats integer payoffs, and the paper explicitly extends
+that result to rational payoffs by scaling. Q6.1 still asks for finite-time
+exact output and Q(sqrt(2)) membership for arbitrary primitive graph pairs.
+The paper cites Young's Adversarial ergodic optimisation, Proposition 2.8,
+and Meyerovitch-Young's Non-alternating mean payoff games, Theorem 3.1, for
+limit existence. The reviewed proof gives its own connector justification.
+I have not independently audited those separate external antecedent papers.
+This version and cited-source check is not a comprehensive external priority
+search or a claim about all subsequent literature.
+
+Disposition and durable artifacts
+---------------------------------
+No actual omitted hypothesis or mathematical counterexample was found for
+the stated criterion. APPROVE its use as an ordinary source-scoped theorem
+with the qualifications above. Do not promote this approval to Lean/kernel
+acceptance, unrestricted exact-value computation, exact negative optimized
+values, a finite all-word scorer, external priority, or independent-model
+consensus.
+
+Durable artifacts in this q61-cap-audit directory:
+  audit.txt                         this review
+  independent_check.py              separate exact checker
+  independent-result.json           observed independent PASS
+  author-replay-rerun.json           fresh assigned-replay stdout
+  pinned-source-check.json          immutable source hashes and excerpts
+  external-check.json               live version hashes and quoted excerpts
+  assignment-cap-clarification.json  exact scope clarification
+  input-manifest.json               frozen reviewed-input/artifact hashes
+
+No worktree or build products were created. No temporary download copies,
+Python bytecode or other regenerable staging material remains. Durable
+review evidence is retained here as requested. Only the explicitly required
+result.json and completion.sentinel are published outside this directory,
+in the runner-owned attempt path, using temporary files and atomic renames.
