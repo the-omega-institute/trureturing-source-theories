@@ -1,0 +1,37 @@
+**Theorem 81.4 (Uniform one-shot bound).** In the sum-of-squares
+convention $H^2(\operatorname{Ber}(p),\operatorname{Ber}(q))=
+(\sqrt p-\sqrt q)^2+(\sqrt{1-p}-\sqrt{1-q})^2$, set
+
+$$
+D=\frac{R^2}{(2\pi)^4}\left[\frac54+\frac1{8eb_0g}\right].
+\qquad
+\sup_{\substack{t\geq0\ \mathrm{finite}\\u\in P\mathcal H,\ \|u\|=1}}
+H^2(\operatorname{Ber}(p_A(t,u)),\operatorname{Ber}(p_B(t,u)))
+\leq D\frac{a^2}{n^4}.
+\tag{81.3}
+$$
+
+*Proof.* Write $T(s)=e^{-sA}$, $S(s)=e^{-sB}$. For $t>0$, the full
+half-age vectors and (81.2) give
+
+$$
+(\sqrt{p_A}-\sqrt{p_B})^2
+=(\|T(t/2)u\|-\|S(t/2)u\|)^2
+\leq R^2\delta^2e^{-\kappa t-4b_0/t}.
+$$
+
+This holds even for complex packets with arbitrarily small success
+probabilities; no success-probability floor is assumed. For
+$q_C=1-p_C\geq1-e^{-gt}$, (81.2) gives
+
+$$
+(\sqrt{q_A}-\sqrt{q_B})^2
+\leq\frac{R^2\delta^2e^{-2\kappa t-2b_0/t}}{4(1-e^{-gt})}.
+$$
+
+Use $(1-e^{-gt})^{-1}\leq1+(gt)^{-1}$ and
+$\sup_{t>0}t^{-1}e^{-2b_0/t}=1/(2eb_0)$, then
+$\delta\leq a/(2\pi n)^2$. At zero age both laws are deterministic
+success. This proves the bound at arbitrarily short and long ages.
+$\square$
+

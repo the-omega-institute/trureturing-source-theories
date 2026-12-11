@@ -1,0 +1,39 @@
+An expected-shot version of the same lower bound
+
+Take the fixed pair of actual hypotheses and the uniform one-step
+squared Hellinger bound delta of either companion proof. Use the
+sum-of-squares convention. Allow any stopping time tau for the adaptive
+policy, with E_0 tau and E_1 tau finite, and condition on a common private
+seed r sampled before play. Let P^r_k and Q^r_k be the padded conditional
+history laws to k steps, and A_k(r) their Hellinger affinity. For each
+fixed seed and history h, the active event is a function of (r,h).
+The next observation has squared Hellinger distance at most delta
+if the policy runs a fresh shot, and zero otherwise. Therefore
+   A_k(r)-A_(k+1)(r)
+     <= (delta/2) sum_{h active} sqrt(P^r_k(h) Q^r_k(h))
+     <= (delta/4)[P^r(tau>k)+Q^r(tau>k)].
+These formulas also apply to initial stopping and padded histories.
+Integrate over the seed, sum for k=0,...,N-1, multiply by two, and
+obtain H^2(P_N,Q_N) <= (delta/2)[E_0 min(tau,N)+E_1 min(tau,N)] for
+the joint seed and padded observations. The projection to the
+observed transcript, including the choices, has no larger distance.
+
+The expected shot bound ensures finite stopping almost surely under
+both hypotheses. The completed transcript law truncated at N, with
+a distinct unfinished marker, agrees with the full one except on
+{tau>N}. On the common measurable space of seed and padded histories,
+one may alternatively map each history that has stopped by N to its
+full transcript, and all unfinished histories to the marker. The
+distance to the actual full transcript then tends to zero in total
+variation, hence in Hellinger, since each tail probability tends
+to zero. Thus the full laws satisfy
+   H^2(P,Q) <= (delta/2)(E_0 tau+E_1 tau).
+The same bound holds after common censoring. In particular
+   max(E_0 tau,E_1 tau) >= (1-2 eta)^2/delta
+when both errors are at most eta<1/2. Substitution of the separated
+second primitive yields the same Omega(eps^(-2-4/gamma)) lower bound
+for the worst-case expected number of adaptive binary shots in the
+actual Hölder class, with no deterministic cap. The inequality also
+applies with the older Section 80 one-step bound. No claim is made
+about observations of a different quantum output instead of the
+individual binary effects.

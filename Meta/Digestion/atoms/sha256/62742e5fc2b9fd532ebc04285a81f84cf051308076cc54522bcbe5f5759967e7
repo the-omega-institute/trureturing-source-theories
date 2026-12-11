@@ -1,0 +1,59 @@
+**Lemma 81.3 (Full output for restricted input).** With the same fixed
+constants, put
+
+$$
+R=L\left[1+\frac{20}{3g}+\frac{4\sqrt\pi}{\sqrt{eg}}\right].
+\qquad
+\|(e^{-tB}-e^{-tA})P\|\leq R\delta e^{-\kappa t-b_0/t}
+\quad(t>0).
+\tag{81.2}
+$$
+
+The difference is zero at $t=0$. Constants are independent of $n,a,t,u$.
+
+*Proof.* Write $S(r)=e^{-rB}$, $T(s)=e^{-sA}$. Bounded-perturbation
+Duhamel gives $S(t)-T(t)=-\int_0^tS(t-s)WT(s)\,ds$.
+In its pairing against $v\in\mathcal H$, $u\in P\mathcal H$, let
+$x=S(t-s)v$, $z=T(s)u$, $J(s)=\langle x,Gz\rangle$.
+For $0<s<t$ the actual strong domains and two spatial integrations give
+
+$$
+\begin{aligned}
+\langle x,Wz\rangle
+&=-\langle Bx,Gz\rangle-\langle x,GAz\rangle
+ +2\int_KG\overline{x'}z'+\langle x,G(V_B+V_A)z\rangle,\\
+J'(s)&=\langle Bx,Gz\rangle-\langle x,GAz\rangle.
+\end{aligned}
+$$
+
+There are no spatial boundary terms. Integrating first on truncated
+time intervals and using $GP=0$ gives the exact identity
+
+$$
+\begin{aligned}
+\langle v,(S(t)-T(t))u\rangle
+={}&\langle v,GT(t)u\rangle
+ +2\int_0^t\langle S(t-s)v,GAT(s)u\rangle\,ds\\
+&-2\int_0^t\!\int_KG\overline{(S(t-s)v)'}(T(s)u)'\,ds\\
+&-\int_0^t\langle S(t-s)v,G(V_B+V_A)T(s)u\rangle\,ds.
+\end{aligned}
+$$
+
+The initial endpoint is zero; the terminal vector $GT(t)u$ is retained.
+Since $|V_B+V_A|\leq3$ on $K$, the absolute pairing for unit inputs
+is at most, with $E(s)=e^{-\kappa s-b_0/s}$,
+
+$$
+\delta L\left[E(t)+5\int_0^te^{-g(t-s)}E(s)\,ds
+ +\frac2{\sqrt e}\int_0^t(t-s)^{-1/2}e^{-g(t-s)/2}E(s)\,ds\right].
+$$
+
+All integrals are absolutely convergent: the only output derivative
+has the integrable exponent $-1/2$, and Lemma 81.2 controls the input
+endpoint. Strong continuity justifies the endpoint limits in the
+identity. Since $e^{-b_0/s}\leq e^{-b_0/t}$, the two convolutions are
+bounded by $E(t)/(g-\kappa)$ and
+$E(t)\sqrt\pi/\sqrt{g/2-\kappa}$. This is exactly (81.2).
+No derivative of the varying potential or nonintegrable
+$\|Be^{-(t-s)B}\|$ bound has been used. $\square$
+

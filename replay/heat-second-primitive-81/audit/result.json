@@ -1,0 +1,94 @@
+{
+  "conclusion": {
+    "verdict": "approve",
+    "summary": "The no-log all-age binary Hellinger bound H^2 <= D a^2/n^4 and necessary adaptive Holder sample exponent 2+4/gamma are valid on the literal fixed Kirchhoff ring.",
+    "theory_pin": "8b9e42838d2f5511ccfb5bfa266de8257502de63",
+    "primary_proof": {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-separated-oscillation/proof.txt",
+      "sha256": "ad7eef5ae1139f1ecd05b9ef6abbc08f10d3d59e3e946fdec16e39bab79aea8d",
+      "decision": "approve all displayed constants, including (3.3), (4.4), (5.3), (6.1), and (7.1)"
+    },
+    "alternate_proofs": [
+      {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-second-primitive/proof.txt",
+        "sha256": "320542ecb8baea9c9084385e650c3c4e5c0d1199a756765de581ee446d18cbd5",
+        "decision": "approve weaker logarithmic bound; this file alone does not prove the no-log result"
+      },
+      {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-second-primitive/no-log.txt",
+        "sha256": "597593a80322a3f2bbb9afeeb91609b9b44b379e51617c67167d0f6a1fe795a3",
+        "decision": "approve no-log derivation read with proof.txt, with uniform implicit existence constants; no numerical alternate C supplied"
+      }
+    ],
+    "approved_constants": {
+      "g": "(3+sqrt(2))^(-2)",
+      "d": "1/8",
+      "c": "d^2/16",
+      "b0": "d^2/32",
+      "kappa": "g/4",
+      "C0": "2^(1/4)",
+      "C2": "sqrt(3 sqrt(2)/e)",
+      "C1": "sqrt(2 C0 C2)+2 ||theta_prime||_infinity C0",
+      "L": "(C0+C2+2 C1)(1+2/(e c))",
+      "R": "L[1+20/(3g)+4 sqrt(pi)/sqrt(e g)]",
+      "D": "R^2/(2pi)^4 [5/4+1/(8 e b0 g)]",
+      "L_chi": "2pi+3||chi_prime||+3||chi_second||/(2pi)+||chi_third||/(4pi^2)",
+      "c_gamma": "min(1,M/[2^(1-gamma) L_chi^gamma])",
+      "holder_lower_constant": "(1-2eta)^2 c_gamma^(4/gamma)/[D 2^(4+2gamma) 3^(2+4/gamma)]",
+      "holder_accuracy_range": "0<epsilon<=c_gamma/(3*8^gamma), 0<gamma<=1, M>0, 0<=eta<1/2",
+      "n_and_a": "integer n>=4, 0<a<=1 for the normalized primary family",
+      "theta": "any fixed real smooth compactly supported cutoff inside U=(1/8,7/8), equal to one on K=[1/4,3/4], with 0<=theta<=1"
+    },
+    "checks": {
+      "common_domain": "actual edgewise H1 Kirchhoff form and edgewise H2 strong domain; bounded multiplication preserves the latter",
+      "positivity_and_uniqueness": "0<=V<=2, common floor g; same designated clean pendant and disjoint unchanged DD spectra",
+      "second_primitive": "W=F_second exactly, support inside pendant K, F and F_prime zero near both endpoints, ||W||=a and ||F||<=a/(2pi n)^2",
+      "wave_and_davies": "finite propagation energy proof, Gaussian cosine differentiation constants, and form-domain weighted Davies estimate checked",
+      "local_derivatives": "proved by baseline finite propagation and local cutoff integration; alternate Taylor proof also valid uniformly without potential derivatives",
+      "time_endpoints": "exact J time derivative checked against two heat factors; nonzero terminal F T(t)u retained; only integrable output first derivative remains",
+      "success_probability": "full-output restricted-input half-age vector bound avoids a false positive success denominator for complex packets",
+      "failure_probability": "denominator >=4(1-exp(-gt)); separated small-age exponential absorbs inverse-time loss",
+      "all_ages": "zero, arbitrarily small positive, every finite large age included; no age or total-time cutoff",
+      "regularity": "all unit complex L2 known-arc packets allowed with no energy bound; smooth adverse potentials are members of the actual continuous class, and Holder family uses the unchanged fixed edgewise class",
+      "adaptive_affinity": "fixed deterministic pair before independent seed; conditional node affinity recursion, capped stopping padding and common censoring checked",
+      "holder": "exact amplitude, common seminorm, floor choice and explicit exponent 2+4/gamma checked"
+    },
+    "bounds": {
+      "restricted_full_output": "||(exp(-tB)-exp(-tA))P||<=R delta exp(-kappa t-b0/t), delta<=a/(2pi n)^2",
+      "binary": "H^2(Ber(p_A),Ber(p_B))<=D a^2/n^4 in sum-of-squares convention",
+      "transcript": "TV<=min(1,(a/n^2)sqrt(ND)); testing errors both <=eta require N>=(1-2eta)^2 n^4/(D a^2)",
+      "holder": "N>=holder_lower_constant epsilon^(-2-4/gamma)",
+      "reviewer_supplementary_global_bound": "||(exp(-tB)-exp(-tA))||<=C_G delta exp(-gt/2), C_G=4+(8log(2)+2pi)/e+6/(e g), for the same [0,2] potentials and compact second primitive"
+    },
+    "overlap_search": {
+      "scope": "pinned human-readable Theory, Library and replay; relevant existing sibling heat research artifacts; bounded local search only",
+      "finding": "no identical stronger Kirchhoff binary-shot theorem found",
+      "nearest_prior": "Theory 79.4 bounded-age remote bump and 80.2--80.5 first-primitive H^2=O(a^2/n^2), Holder exponent 2+2/gamma",
+      "external_prior": "Avdonin-Edward arXiv:2508.10121v1 Definition 1.1 and Theorem 1 use full eigenvalue and normalized internal/boundary derivative data; not this binary-shot theorem",
+      "attribution": "retain Section 79 classical Weyl/transmutation attribution and existing Omega Institute authorship/licenses"
+    },
+    "scope_limits": [
+      "necessary lower bound, no matching upper rate or optimality claim",
+      "fresh independent binary-effect shots with deterministic finite cap",
+      "not collective quantum-output or expected-budget-only protocols",
+      "restricted input arc for primary stronger vector bound",
+      "no literature-wide priority, kernel proof, or official acceptance claim"
+    ],
+    "blocking_findings": [],
+    "artifacts": {
+      "audit": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-second-primitive-audit/audit.txt",
+      "source_digests": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-second-primitive-audit/input-identities.json",
+      "durable_result": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-second-primitive-audit/result.json"
+    },
+    "operations": {
+      "build": false,
+      "worktree": false,
+      "remote_write": false,
+      "source_edit": false,
+      "delegation": false,
+      "final_source_recheck": "unchanged; Theory clean at requested pin",
+      "cleanup": "no disposable worktree, download or build product created; durable review evidence intentionally retained"
+    }
+  },
+  "log_ref": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-second-primitive-audit/audit.txt"
+}

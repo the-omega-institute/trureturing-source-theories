@@ -1,0 +1,297 @@
+{
+  "schema": "heat-section81-preparation-receipt-v1",
+  "status": "prepared; analytic verification complete; not published",
+  "created_utc": "2026-12-11T14:04:59.950377+00:00",
+  "theory": {
+    "repository": "/Users/macstudio/omega/trureturing-source-theories",
+    "pin": "8b9e42838d2f5511ccfb5bfa266de8257502de63",
+    "manuscript": "docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_II.md",
+    "read_command": [
+      "git",
+      "-C",
+      "/Users/macstudio/omega/trureturing-source-theories",
+      "show",
+      "8b9e42838d2f5511ccfb5bfa266de8257502de63:docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_II.md"
+    ],
+    "environment": {
+      "GIT_NO_LAZY_FETCH": "1",
+      "GIT_OPTIONAL_LOCKS": "0"
+    },
+    "read_exit_code": 0,
+    "pinned_volume": {
+      "bytes": 86567,
+      "sha256": "bd430b508fab8f12d0773eae1f59b78aafc094f3ae576f804600e5afaa147559"
+    },
+    "sections": {
+      "79": {
+        "start_byte_zero_based": 53125,
+        "end_byte_exclusive": 72301,
+        "first_line_one_based": 1179,
+        "bytes": 19176,
+        "sha256": "d9d41541fca5423c0a1ac6c114dbd17e2223c4725d46e9fe589bbc856768a19b",
+        "matches_independent_audit": true,
+        "boundary": "raw contiguous bytes ending at the section final newline; excludes the following blank separator and append anchor"
+      },
+      "80": {
+        "start_byte_zero_based": 72346,
+        "end_byte_exclusive": 86523,
+        "first_line_one_based": 1551,
+        "bytes": 14177,
+        "sha256": "983679da0dbb85b836d02ca9833d000afa5307b1589b717f2bd8876a23f1b967",
+        "matches_independent_audit": true,
+        "boundary": "raw contiguous bytes ending at the section final newline; excludes the following blank separator and append anchor"
+      }
+    },
+    "working_tree_bytes_used_instead_of_pin": false,
+    "lazy_fetch_permitted": false,
+    "network_calls": 0
+  },
+  "inputs": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-separated-oscillation/proof.txt",
+      "role": "primary approved analytic proof",
+      "bytes": 21422,
+      "sha256": "ad7eef5ae1139f1ecd05b9ef6abbc08f10d3d59e3e946fdec16e39bab79aea8d"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-second-primitive-audit/audit.txt",
+      "role": "separate-context independent finite-cap verification",
+      "bytes": 19506,
+      "sha256": "2967a4ab34bd626067ad0e7ddb878f10cc1fea15805fa583c3e807608ffabe8d"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-second-primitive-audit/input-identities.json",
+      "role": "independent source identity manifest",
+      "bytes": 3096,
+      "sha256": "06edeaa57d04be19c83bd2804665875aec178dc047942ed6cb13c54936462d3c"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-second-primitive-audit/result.json",
+      "role": "independent structured approval and constants",
+      "bytes": 6855,
+      "sha256": "b1afa96566612558b3cb137e02aa8cf8fcee5e67f29a825d41d222b8a1d67e07"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-second-primitive/expected-shots.txt",
+      "role": "expected-shot proposal checked in this preparation",
+      "bytes": 2272,
+      "sha256": "ffbc2ca0264e60f46fda50dad52105838256ab63f4dbffbbdb747775f631b2c6"
+    }
+  ],
+  "audit_manifest_source_checks": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-separated-oscillation/proof.txt",
+      "read_method": "durable local source bytes",
+      "bytes": 21422,
+      "sha256": "ad7eef5ae1139f1ecd05b9ef6abbc08f10d3d59e3e946fdec16e39bab79aea8d",
+      "matches_independent_audit_manifest": true
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-second-primitive/proof.txt",
+      "read_method": "durable local source bytes",
+      "bytes": 5249,
+      "sha256": "320542ecb8baea9c9084385e650c3c4e5c0d1199a756765de581ee446d18cbd5",
+      "matches_independent_audit_manifest": true
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-second-primitive/no-log.txt",
+      "read_method": "durable local source bytes",
+      "bytes": 4064,
+      "sha256": "597593a80322a3f2bbb9afeeb91609b9b44b379e51617c67167d0f6a1fe795a3",
+      "matches_independent_audit_manifest": true
+    },
+    {
+      "path": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_II.md",
+      "read_method": "exact-SHA git show with GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0",
+      "bytes": 86567,
+      "sha256": "bd430b508fab8f12d0773eae1f59b78aafc094f3ae576f804600e5afaa147559",
+      "matches_independent_audit_manifest": true
+    },
+    {
+      "path": "/Users/macstudio/omega/trureturing-source-theories/replay/heat-fixed-geometry/proof.txt",
+      "read_method": "exact-SHA git show with GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0",
+      "bytes": 4775,
+      "sha256": "3369b8395465d4cdbdceaaa9ace13f97814737661d7ee7d54020be90e38861b4",
+      "matches_independent_audit_manifest": true
+    },
+    {
+      "path": "/Users/macstudio/omega/trureturing-source-theories/replay/heat-fixed-geometry/hellinger.txt",
+      "read_method": "exact-SHA git show with GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0",
+      "bytes": 3197,
+      "sha256": "fde126634f02540a2bf5883bdc98ee787aa7f7ede6e5513aeae32ba8d0364dc8",
+      "matches_independent_audit_manifest": true
+    },
+    {
+      "path": "/Users/macstudio/omega/trureturing-source-theories/replay/heat-fixed-geometry/provenance.json",
+      "read_method": "exact-SHA git show with GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0",
+      "bytes": 2301,
+      "sha256": "e17d93858243b5743f8786cab6746a91322b622b0d1ddecf243f3db16b814ec0",
+      "matches_independent_audit_manifest": true
+    },
+    {
+      "path": "/Users/macstudio/omega/trureturing-source-theories/replay/heat-continuous-79/stability/instability.txt",
+      "read_method": "exact-SHA git show with GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0",
+      "bytes": 4723,
+      "sha256": "1d3ab7ac7bef3321ddc3d33a9a59f521a0b043d4e101d3095530e8a8fd5ba1d3",
+      "matches_independent_audit_manifest": true
+    },
+    {
+      "path": "/Users/macstudio/omega/trureturing-source-theories/replay/heat-continuous-79/sources/avdonin-edward-2508.10121v1.html",
+      "read_method": "exact-SHA git show with GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0",
+      "bytes": 300248,
+      "sha256": "796d1615c2a1bfc7515e53a8c979d176f32c7cc172b32a3007551158fb02b802",
+      "matches_independent_audit_manifest": true
+    },
+    {
+      "path": "/Users/macstudio/omega/trureturing-source-theories/replay/heat-continuous-79/sources/avdonin-edward-excerpts.txt",
+      "read_method": "exact-SHA git show with GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0",
+      "bytes": 7022,
+      "sha256": "9d3b7e1bac0eff573c9b4d0a6214732531c357986d08ba4d5fd21dcc1f635803",
+      "matches_independent_audit_manifest": true
+    }
+  ],
+  "verification": {
+    "type": "ordinary mathematical verification; file/hash/format checks only; no numerical or executable proof substituted",
+    "independent_audit": {
+      "verdict": "approve",
+      "distinct_reviewer_context": true,
+      "number_of_supplied_independent_audits": 1,
+      "approved_scope": "primary no-log all-age Hellinger bound, explicit L/R/D/L_chi/c_gamma and Holder constant, finite deterministic shot caps",
+      "expected_shots_in_supplied_audit": false
+    },
+    "physical_model": {
+      "lengths": {
+        "known_arc": 1,
+        "other_arc": 1,
+        "designated_pendant_0": "sqrt(2)",
+        "pendant_1": 1
+      },
+      "baseline_potentials": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "varying_edge": "pendant 1 only, 1+G_second",
+      "coefficients": "unit conductivities, densities, derivative coefficients; no masses, delta couplings or magnetic fields",
+      "domains": "actual common edgewise H1 continuous-junction Dirichlet-leaf form domain; edgewise H2 Kirchhoff operator domain",
+      "noncollision": "same designated pendant 0 in both candidates; pi^2*j^2 != pi^2*l^2/2 for positive integers",
+      "edge_continuity": "continuous closed-edge potentials; no equality of incident potential traces imposed",
+      "observations": "literal unnormalized exp(-tC) binary effect probabilities"
+    },
+    "quantifiers": {
+      "family": "every integer n>=4 and 0<a<=1, deterministic normalization m_n; pair fixed before independent seed",
+      "packets": "all unit complex L2 vectors supported entirely on the known arc, including the four literal H1 preparations; no derivative-energy, positivity, H2 or point-impulse approximation premise",
+      "ages": "every finite t>=0; no maximum age or total evolution-time budget",
+      "policy": "arbitrary measurable private randomized feedback and stopping; fresh independent binary-effect shot on each active step; common source-independent censoring allowed",
+      "constants": "fixed graph and cutoffs only; independent of n,a,t,packet,policy,seed"
+    },
+    "analytic_checks": [
+      "normalized compact second primitive: ||W||=a, ||G||<=a/(2*pi*n)^2, G and G_prime vanish near both endpoints",
+      "baseline finite propagation with Kirchhoff flux cancellation and L2 extension by dense smooth arc packets",
+      "Gaussian and local derivative estimates with approved constants; no derivative of the varying potential used",
+      "exact twice-spatially-integrated Duhamel plus time transfer retains terminal full-space G exp(-tA)u",
+      "absolute time endpoint integrability: output derivative order one only, separated short-age input factor",
+      "half-age full-output reverse triangle estimate for success, including complex packets with arbitrarily small success probability",
+      "failure denominator >=4(1-exp(-g*t)); short-age exponential absorbs inverse-time factor",
+      "same edgewise Holder class, exact amplitude separation and original epsilon range; estimator-to-test reduction checked"
+    ],
+    "constants": {
+      "g": "(3+sqrt(2))^(-2)",
+      "d": "1/8",
+      "c": "d^2/16",
+      "b0": "d^2/32",
+      "kappa": "g/4",
+      "C0": "2^(1/4)",
+      "C2": "sqrt(3*sqrt(2)/e)",
+      "C1": "sqrt(2*C0*C2)+2*||theta_prime||_infty*C0",
+      "L": "(C0+C2+2*C1)*(1+2/(e*c))",
+      "R": "L*(1+20/(3*g)+4*sqrt(pi)/sqrt(e*g))",
+      "D": "R^2/(2*pi)^4*(5/4+1/(8*e*b0*g))",
+      "L_chi": "2*pi+3*||chi_prime||+3*||chi_second||/(2*pi)+||chi_third||/(4*pi^2)",
+      "c_gamma": "min(1,M/(2^(1-gamma)*L_chi^gamma))",
+      "theta": "any fixed real C_c^infty((1/8,7/8)) cutoff in [0,1], equal to one on [1/4,3/4]"
+    },
+    "expected_shots": {
+      "decision": "valid; included in append Theorem 81.5 and Corollary 81.6",
+      "checked_independently_of_proposal_verdict": true,
+      "independence_description": "preparation worker directly checked the padded affinity proof; this is not a second separately supplied reviewer audit",
+      "one_step_bound": "Delta=D*a^2/n^4 in sum-of-squares Hellinger convention",
+      "finite_expectation_hypotheses": [
+        "m0=E_A[tau]<infinity",
+        "m1=E_B[tau]<infinity"
+      ],
+      "expectations_include": "common private seed and outcomes, under each respective hypothesis",
+      "active_deficit": "A_k(r)-A_(k+1)(r) <= (Delta/2)*sum_active sqrt(P0^r(h)*P1^r(h)) <= (Delta/4)*(P0^r(tau>k)+P1^r(tau>k))",
+      "finite_prefix": "H^2(P0_N,P1_N) <= (Delta/2)*(E_A[min(tau,N)]+E_B[min(tau,N)])",
+      "completed_limit": "finite expectations imply a.s. stopping under both; prefix-to-completed transcript map with unfinished marker has each TV error <=P_i(tau>N)->0; H^2<=2TV, H triangle inequality, data processing and monotone convergence give completed-law bound",
+      "completed_bound": "H^2(P0,P1) <= (Delta/2)*(m0+m1)",
+      "testing_consequence": "errors each <=eta<1/2 imply (m0+m1)/2 >= (1-2*eta)^2/Delta, hence max(m0,m1) >= same",
+      "not_claimed": "the lower bound for each expectation separately, or a conclusion from only one finite expectation",
+      "class_budget": "sup_{V in C_gamma,M} E_V[tau]; a finite uniform expectation bound suffices without deterministic cap; infinite supremum is trivial"
+    },
+    "holder_lower_bound": {
+      "parameters": "0<gamma<=1; M>0; 0<=eta<1/2",
+      "accuracy": "for every V in the fixed C_gamma,M class, P_V(||Vhat-V||_infty<=epsilon)>=1-eta",
+      "epsilon_range": "0<epsilon<=c_gamma/(3*8^gamma)",
+      "pair_selection": "K=(c_gamma/(3*epsilon))^(1/gamma), n=floor(K), a=c_gamma*n^(-gamma); K>=8, K/2<=n<=K, a>=3*epsilon>2*epsilon",
+      "constant": "(1-2*eta)^2*c_gamma^(4/gamma)/(D*2^(4+2*gamma)*3^(2+4/gamma))",
+      "rate": "Omega(epsilon^(-2-4/gamma))",
+      "costs": [
+        "deterministic uniform shot cap",
+        "worst expected shot count over the same class"
+      ]
+    },
+    "format": {
+      "Theory_append_number": 81,
+      "subsections": 6,
+      "display_tags": [
+        "81.1",
+        "81.2",
+        "81.3",
+        "81.4",
+        "81.5",
+        "81.6",
+        "81.7"
+      ],
+      "balanced_display_delimiters": true,
+      "terminal_append_anchor": true,
+      "no_trailing_whitespace": true,
+      "self_contained_analytic_argument": true
+    },
+    "limits": [
+      "necessary lower bounds only; no matching upper rate or optimality",
+      "no inverse-discontinuity inference on a fixed Holder ball from shrinking amplitudes",
+      "no collective quantum-output measurements",
+      "no literature-wide priority, Pro consensus, kernel verification or official acceptance",
+      "expected-shot result not attributed to the earlier finite-cap independent audit"
+    ],
+    "final_recheck": {
+      "time_utc": "2026-12-11T14:06:22.305838+00:00",
+      "all_five_task_input_hashes_unchanged": true,
+      "pinned_volume_exact_show_unchanged": true,
+      "append_hash_updated_after_final_clarity_edits": true
+    }
+  },
+  "deliverables": {
+    "append": {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-second-primitive-prep/append.txt",
+      "bytes": 17872,
+      "sha256": "45908c6572bd45b0ffa6ac5e8b1c7654d2f28d1d291343a66d05b908a1ad8622",
+      "lines": 435
+    },
+    "receipt": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-second-primitive-prep/input-verification-receipt.json"
+  },
+  "operations": {
+    "worktrees_created": 0,
+    "Lean_or_build_jobs": 0,
+    "subagents": 0,
+    "source_tree_writes": 0,
+    "remote_or_external_service_writes": 0,
+    "generated_proof_code": 0,
+    "downloads": 0,
+    "permitted_local_writes": "assigned research append/receipt plus runner-required result envelope and completion sentinel",
+    "cleanup": "no disposable worktree, download, build product or generated proof code created; append and verification evidence retained in assigned durable directory"
+  },
+  "remaining_for_coordinator": "review and delivery/source intake; this worker did not publish"
+}

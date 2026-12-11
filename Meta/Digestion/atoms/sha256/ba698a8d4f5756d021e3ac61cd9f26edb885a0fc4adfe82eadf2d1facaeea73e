@@ -1,0 +1,10 @@
+## 81. Separated second primitives and no-log adaptive heat lower bounds
+
+This append strengthens §80's necessary binary-shot lower bound on the
+same fixed graph, from exponent $2+2/\gamma$ to $2+4/\gamma$, and includes
+expected stopping costs. The read pin for the actual §§79–80 is
+`8b9e42838d2f5511ccfb5bfa266de8257502de63`. Exact uniqueness retains
+Theorem 79.2's designated-pendant hypothesis. All probabilities below
+come from the physical heat semigroup. The independent verification and
+its precise scope are cited in §81.6.
+

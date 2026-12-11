@@ -1,0 +1,71 @@
+{
+  "theory_pin": "8b9e42838d2f5511ccfb5bfa266de8257502de63",
+  "pinned_source_equals_working_bytes": true,
+  "sources": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-separated-oscillation/proof.txt",
+      "bytes": 21422,
+      "sha256": "ad7eef5ae1139f1ecd05b9ef6abbc08f10d3d59e3e946fdec16e39bab79aea8d"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-second-primitive/proof.txt",
+      "bytes": 5249,
+      "sha256": "320542ecb8baea9c9084385e650c3c4e5c0d1199a756765de581ee446d18cbd5"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/heat-second-primitive/no-log.txt",
+      "bytes": 4064,
+      "sha256": "597593a80322a3f2bbb9afeeb91609b9b44b379e51617c67167d0f6a1fe795a3"
+    },
+    {
+      "path": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_II.md",
+      "bytes": 86567,
+      "sha256": "bd430b508fab8f12d0773eae1f59b78aafc094f3ae576f804600e5afaa147559"
+    },
+    {
+      "path": "/Users/macstudio/omega/trureturing-source-theories/replay/heat-fixed-geometry/proof.txt",
+      "bytes": 4775,
+      "sha256": "3369b8395465d4cdbdceaaa9ace13f97814737661d7ee7d54020be90e38861b4"
+    },
+    {
+      "path": "/Users/macstudio/omega/trureturing-source-theories/replay/heat-fixed-geometry/hellinger.txt",
+      "bytes": 3197,
+      "sha256": "fde126634f02540a2bf5883bdc98ee787aa7f7ede6e5513aeae32ba8d0364dc8"
+    },
+    {
+      "path": "/Users/macstudio/omega/trureturing-source-theories/replay/heat-fixed-geometry/provenance.json",
+      "bytes": 2301,
+      "sha256": "e17d93858243b5743f8786cab6746a91322b622b0d1ddecf243f3db16b814ec0"
+    },
+    {
+      "path": "/Users/macstudio/omega/trureturing-source-theories/replay/heat-continuous-79/stability/instability.txt",
+      "bytes": 4723,
+      "sha256": "1d3ab7ac7bef3321ddc3d33a9a59f521a0b043d4e101d3095530e8a8fd5ba1d3"
+    },
+    {
+      "path": "/Users/macstudio/omega/trureturing-source-theories/replay/heat-continuous-79/sources/avdonin-edward-2508.10121v1.html",
+      "bytes": 300248,
+      "sha256": "796d1615c2a1bfc7515e53a8c979d176f32c7cc172b32a3007551158fb02b802"
+    },
+    {
+      "path": "/Users/macstudio/omega/trureturing-source-theories/replay/heat-continuous-79/sources/avdonin-edward-excerpts.txt",
+      "bytes": 7022,
+      "sha256": "9d3b7e1bac0eff573c9b4d0a6214732531c357986d08ba4d5fd21dcc1f635803"
+    }
+  ],
+  "section_byte_digests": {
+    "79": {
+      "bytes": 19176,
+      "sha256": "d9d41541fca5423c0a1ac6c114dbd17e2223c4725d46e9fe589bbc856768a19b",
+      "first_line": 1179
+    },
+    "80": {
+      "bytes": 14177,
+      "sha256": "983679da0dbb85b836d02ca9833d000afa5307b1589b717f2bd8876a23f1b967",
+      "first_line": 1551
+    }
+  },
+  "final_input_recheck": "all recorded source bytes and digests unchanged",
+  "final_theory_head": "8b9e42838d2f5511ccfb5bfa266de8257502de63",
+  "final_theory_status": "clean"
+}

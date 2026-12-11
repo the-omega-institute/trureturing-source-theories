@@ -1,0 +1,64 @@
+{
+  "section": 81,
+  "source_id": "zero-net-control-and-heat-spectral-inversion-continuation-ii",
+  "writing_base": "3b52f5b104fb768ad2f3bb4e50fc7a3375e08673",
+  "read_pin": "8b9e42838d2f5511ccfb5bfa266de8257502de63",
+  "files": [
+    {
+      "original": "heat-separated-oscillation/proof.txt",
+      "published": "replay/heat-second-primitive-81/author/proof.txt",
+      "bytes": 21422,
+      "sha256": "ad7eef5ae1139f1ecd05b9ef6abbc08f10d3d59e3e946fdec16e39bab79aea8d",
+      "git_blob_sha1": "100d6f220c4f5acd788e593cf59401cdc4b0abb3"
+    },
+    {
+      "original": "heat-second-primitive-audit/audit.txt",
+      "published": "replay/heat-second-primitive-81/audit/audit.txt",
+      "bytes": 19506,
+      "sha256": "2967a4ab34bd626067ad0e7ddb878f10cc1fea15805fa583c3e807608ffabe8d",
+      "git_blob_sha1": "e86e8cc2ed524085c626339adb6719262f68dd7d"
+    },
+    {
+      "original": "heat-second-primitive-audit/input-identities.json",
+      "published": "replay/heat-second-primitive-81/audit/input-identities.json",
+      "bytes": 3096,
+      "sha256": "06edeaa57d04be19c83bd2804665875aec178dc047942ed6cb13c54936462d3c",
+      "git_blob_sha1": "90657c558f0ddee78c7836b9d29acfb90529a436"
+    },
+    {
+      "original": "heat-second-primitive-audit/result.json",
+      "published": "replay/heat-second-primitive-81/audit/result.json",
+      "bytes": 6855,
+      "sha256": "b1afa96566612558b3cb137e02aa8cf8fcee5e67f29a825d41d222b8a1d67e07",
+      "git_blob_sha1": "d2b579b2df56c9d5341075d7e436c9e457ff24af"
+    },
+    {
+      "original": "heat-second-primitive/expected-shots.txt",
+      "published": "replay/heat-second-primitive-81/expected-shots.txt",
+      "bytes": 2272,
+      "sha256": "ffbc2ca0264e60f46fda50dad52105838256ab63f4dbffbbdb747775f631b2c6",
+      "git_blob_sha1": "32e5f5bcc263c2398f66aefa2068fabbdd94b8c5"
+    },
+    {
+      "original": "heat-second-primitive-prep/append.txt",
+      "published": "replay/heat-second-primitive-81/append.txt",
+      "bytes": 17872,
+      "sha256": "45908c6572bd45b0ffa6ac5e8b1c7654d2f28d1d291343a66d05b908a1ad8622",
+      "git_blob_sha1": "2ef08a7b4d65ae1c4385fb69fa9e7df3f2227e67"
+    },
+    {
+      "original": "heat-second-primitive-prep/input-verification-receipt.json",
+      "published": "replay/heat-second-primitive-81/input-verification-receipt.json",
+      "bytes": 15422,
+      "sha256": "639b723760afebbc11ba1e23bf840b8093a4bc074dc6ac3c582008804431fecd",
+      "git_blob_sha1": "3ec95819c819b13571ae0773736e360af128adc6"
+    }
+  ],
+  "authorship": "The Omega Institute; existing CC-BY-4.0 retained",
+  "verification": "One separate-context mathematical audit approves the primary no-log finite-cap theorem. The preparation independently rederives the expected-shot extension; that extension is not attributed to the finite-cap audit.",
+  "exact_append": true,
+  "sections_79_80_preserved": true,
+  "scope": "Same calibrated continuous Kirchhoff graph; all unit complex known-arc L2 packets; literal unnormalized heat-effect Bernoulli shots at all finite ages; adaptive stopping and same fixed Holder class.",
+  "limits": "Necessary bounds only; no matching upper rate, optimality, collective output measurement, inverse discontinuity on a Holder ball, literature-wide priority, Lean/kernel verification or frozen coverage.",
+  "note": "Retained original paths and absolute paths in source evidence identify the historical author/reviewer workspace; copies are verbatim."
+}

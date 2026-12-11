@@ -1,0 +1,39 @@
+### 81.6. Independent verification, attribution and remaining scope
+
+The primary derivation is `heat-separated-oscillation/proof.txt`
+(SHA-256 `ad7eef5ae1139f1ecd05b9ef6abbc08f10d3d59e3e946fdec16e39bab79aea8d`).
+The separate-context independent verification
+`heat-second-primitive-audit/audit.txt`, dated 11 December 2026
+(SHA-256 `2967a4ab34bd626067ad0e7ddb878f10cc1fea15805fa583c3e807608ffabe8d`),
+approves the actual domains, finite propagation and local derivatives,
+retained time endpoint, all-age half-vector argument, explicit constants
+$L,R,D,L_\chi,c_\gamma$ and (81.7)'s constant for finite caps.
+That review expressly excluded expected-budget policies. The expected-shot
+extension in §81.4 was separately checked during this preparation from
+`heat-second-primitive/expected-shots.txt`: the active-history deficit,
+both expectation quantifiers and the completed-transcript limit are
+proved above. The local input/verification receipt records exact hashes
+and the §79–80 byte ranges read with no-lazy-fetch `git show` at the pin.
+There is one supplied independent audit, not multi-reviewer consensus.
+
+The topology and prior source comparison remain §79.5's. Avdonin–Edward,
+[arXiv:2508.10121v1](https://arxiv.org/abs/2508.10121v1), Definition 1.1
+and Theorem 1, use full eigenvalue and normalized internal/boundary
+eigenfunction-derivative data; that is a different observation theorem.
+Theorem 79.2's classical interval Weyl/transmutation attribution and the
+Omega Institute's existing authorship and CC-BY-4.0 are retained.
+Integration by parts, spectral calculus, finite propagation, Duhamel,
+affinity and two-point testing are standard ingredients.
+
+These are necessary lower bounds for fresh binary heat-effect shots,
+including private feedback, stopping and common censoring. The stronger
+vector estimate restricts inputs to the calibrated arc and bounds the
+full output; it does not infer a full-vector bound from a compression.
+Noiseless exact-curve uniqueness is consistent with these statistical
+obstructions. Decreasing amplitudes on a Hölder ball do not establish
+inverse discontinuity there. Stable reconstruction, matching upper
+rates, optimality and collective quantum-output observations remain
+outside the result. This is a prepared analytic append; no publication,
+official acceptance, Lean/kernel verification or literature-wide
+priority is asserted.
+
