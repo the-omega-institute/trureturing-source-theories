@@ -1,0 +1,324 @@
+INDEPENDENT REVIEW: THREE-STATE RARE-SUPPORT DEFICIENCY
+12 December 2026
+
+Verdict: APPROVE the stated finite-N theorem and its quantified robust window.
+No blocking mathematical or numerical defect was found. This is a review
+recommendation; acceptance remains the owner's decision. In particular the
+approval concerns count information about source versus return, and does not
+assert observation of the phase sign. The author's explicit qualification on
+this point is necessary and correct.
+
+1. Scope, immutable sources, and reproducibility
+
+Audited sibling proof.txt, certificate.json, replay.py, verification.json.
+Byte snapshots are in inputs/; input-receipts.json records original absolute
+paths, lengths and SHA-256 digests. The certificate digest is
+3ee25e40aacacda068e2c7cc8bea90815998053789ac1a26bf506f42e5c75e77.
+The proof digest is
+252fa00bfdae521481a0da6469c41d0ba22cbb198a5f71c529ebc80d20611093.
+
+Used exact Git blobs at the requested immutable Theory pin
+39dd831c3a0b1db8eb3c8801ab9e869103029c79, not the moving working tree.
+Read main volume section 28, Continuation I sections 121-125, Continuation IX
+section 756 and Continuation XVIII section 1076. Saved the relevant text in
+pinned-source-excerpts.txt, with full-blob SHA-256 receipts in
+pinned-source-receipts.json. All four blobs are byte-identical to the
+corresponding blobs at the author's cited d5ef7edc52fdf894dd1efe387d4a63070d76acb4.
+Thus the differing citation does not change any inspected mathematical input.
+The local sharp-collective predecessor's physical endpoint reduction and its
+2N(1-b) transfer agree with the attribution; this audit does not re-prove that
+predecessor's entire scalar/quartic solution or make a global novelty claim.
+
+Reproduce the independent exact validation with:
+  python3 -B /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/three-state-rare-support-deficiency-audit/validate.py
+
+This program imports only Python's standard library and no author code.
+It builds physical data independently from the fixed parameters, checks exact
+matrix dimensions and all outcome cardinalities, and evaluates determinants
+by the permutation formula, independently of the author's elimination code.
+Its result is independent-verification.json; stdout is preserved in
+independent-validation.log. Every numerical acceptance condition uses Fraction;
+decimal strings in the output are for readability.
+
+Result: PASS, 700 conditions, 519 principal minors in total: 129 physical-state
+minors and 390 critical primal/dual minors. All 26 critical 4x4 matrix
+inequalities were checked. Separately, running an unmodified copy of the
+author replay with a copied certificate produced verification.json byte for
+byte identical to the supplied file: PASS, 477 checks, 402 principal minors.
+The regenerated author output is author-verification.json and its stdout is
+author-replay.log. The isolated replay directory was removed after comparison.
+
+2. Original physical experiment, normalization and labels
+
+The source and references are precisely those in pinned (121.1): E and R
+both have dimension two, T=Tr_E, rho has two blocks (I+bX)/4, and sigma^(s)
+has blocks (I+s j aZ)/4 for j=+1,-1. Each block has trace 1/2, each full
+state trace one, and T sigma^(s)=I/2. At the fixture a=399/401, c=40/401,
+b=9/10, a^2+c^2=1 and all three parameters are strictly between zero and one.
+The references are actual density matrices used in the ordinary Petz formula.
+There is no arbitrary replacement benchmark.
+
+For sigma_+, its square root is diag(20,1)/sqrt(802), and the whitening
+factor is 2 T rho. Multiplication gives Y_j=(I+cbX+s j aZ)/4 exactly;
+the other block/reference follows by exchanging the diagonal entries.
+The independent validator checked both recovered labels and both references.
+Source block determinant is (1-b^2)/16>0, reference block determinant
+c^2/16>0, recovered block determinant c^2(1-b^2)/16>0. Consequently all
+full physical states are faithful and trace one. The prescribed-reference
+entropy calculation in pinned section 28 gives Delta=-log c for either
+reference, so N Delta=2 log(401/40)>0 is the actual finite loss here.
+
+The three reconstruction labels are rho,Y^(+),Y^(-), with one label fixed
+across both copies. The two sigma references are not additional reconstruction
+labels. T rho=(I+bX)/2 and T Y^(+)=T Y^(-)=(I+cbX)/2. Thus every retained
+POVM, at any N, has identical laws for the phase signs. Equal-prior sign
+discrimination has error exactly 1/2. The phase targets themselves are
+distinct and noncommuting; their controlled qubit Bloch vectors are
+(cb,0,+a),(cb,0,-a). Source and return are also physically distinct, since
+their retained states already differ by full norm (1-c)b>0.
+
+The controlled unitary I in the plus flag and X in the minus flag fixes rho
+and converts both recovered states simultaneously to a fair independent
+flag times their respective Q_s. Discarding those flags and restoring fair
+flags followed by inverse U are exact CPTP channels for all three labels.
+The identities hold at finite b, rather than only at the pure endpoint.
+
+Carrier accounting: one-copy physical dimension 4; two-copy physical output
+dimension 16; two-copy retained input dimension 4. After removing independent
+flags, the quantum target dimension is 4, not a three-dimensional pure-state
+span. The two-copy flag density is I_4/4, of trace one. Tensor permutations
+and the X/Z basis changes are fixed unitaries and add no observation.
+
+3. Sufficient count, coarsening and its failure after support opens
+
+Both retained experiments are diagonal Bernoulli products in the same X basis.
+For every integer N>=1 the count k=0,...,N has laws
+  p_k=C(N,k)m^k(1-m)^(N-k), m=(1-b)/2,
+  r_k=C(N,k)n^k(1-n)^(N-k), n=(1-cb)/2,
+with the same r for the two recovered labels. Conditional on k, every word
+has probability 1/C(N,k) under either law. Count measurement and uniform
+preparation of those words are CPTP maps defined on the whole input carrier
+and exactly recover all retained labeled states. No quantum target is
+dephased by this input sufficiency argument.
+
+Together with the exact flag channels, this proves equality (6) in BOTH
+directions. For any physical K, first prepare a retained word from the count,
+apply K, then remove its flags with the controlled unitary. This gives
+arbitrary density preparations A_k and cannot increase error. Conversely,
+measure count, prepare A_k, restore fair flags and undo U; this is a physical
+decoder and cannot increase the reduced errors. Compactness of the finite
+product of density spaces gives attainment. This covers flag coherences,
+complex outputs, correlations, and unrestricted whole-copy reverse channels.
+
+At N=2 the word order is ++,+-,-+,--. The count effects have ranks 1,2,1,
+cover all four words and sum to I_4. Precisely
+  p=(361,38,1)/400,
+  r=(190969,319010,133225)/643204.
+Both laws sum to one. The rare-source quantities are m=1/20, Nm=1/10,
+P(k>0)=39/400 and P(k=2)=1/400; none is a missing or zero outcome.
+
+The merged record has effects M_0,M_1+M_2 of ranks 1,3. Its laws are
+(p_0,p_1+p_2),(r_0,r_1+r_2). Every decoder of this record has exactly two
+trace-one output densities. In full-count notation this is A_1=A_2,
+and imposes no other output restriction. This is an extra observation
+restriction on the reverse, not a change to the original partial trace T.
+
+At b=1 the source is delta_0. On a positive merged record, sampling the
+recovery count conditioned on k>0 reverses the merge for all labels; on
+record zero output zero. For 0<c<1 that conditional law is defined for
+every N>=1. This proves equality (7) including the N=1 case.
+
+At the fixture p_1/r_1 differs from p_2/r_2. More explicitly, a stochastic
+map from the merged law back to the full count laws would be uniquely
+determined by its action on the two distinct input laws. Its column for
+the zero record would be (1,365/11989,-365/11989), which is impossible.
+An arbitrary quantum reverse cannot repair this: measuring its output in
+the count basis would supply such a stochastic reverse. This separately
+confirms loss of exact sufficiency here. The certified objective gap below
+establishes the stronger claim that the loss matters for this reverse task.
+
+4. Exact primal certificate and the implemented CPTP reverse
+
+The independent construction gives P=diag(19/20,1/20) and
+  Q_+=(1/802)[[437,399],[399,365]],
+  S=P tensor P, Q=Q_+ tensor Q_+,
+  Q_{-,2}=V Q V, V=diag(1,-1,-1,1).
+These are exactly the certificate targets. The source obeys VSV=S.
+There are three 4x4 preparations in the full packet and two in the merged
+packet, with no omitted count. Each matrix is real symmetric PSD, trace
+one, and fixed by V. The prescribed measurement/preparation/flag insertion/
+inverse-unitary recipe therefore gives ONE CPTP map on every input, serving
+all three labels, in each packet.
+
+For H=S-sum p_k A_k or H=Q-sum r_k A_k, trace H=0. Each of the two supplied
+Z matrices in each packet satisfies Z>=0 and Z-H>=0. For the positive
+spectral projection Pi of H,
+  Tr H_+=Tr Pi H <= Tr Pi Z <= Tr Z.
+Thus ||H||_1=2 Tr H_+ <= 2 Tr Z. This is the exact trace-norm primal
+inequality, with no factor-of-two omission or numerical eigensolver premise.
+Parity of every preparation makes the negative-phase error equal to the
+positive-phase error, so the two checked contrasts cover all three labels.
+
+The individual full-packet upper bounds are
+  source: 252263311397/250000000000,
+  either recovery: Uf=2522633139/2500000000.
+The individual merged-packet upper bounds are
+  source: 504597879893/500000000000,
+  either recovery: Um=126149471223/125000000000.
+The certificates establish attainment of error at most these maxima; they
+do not assert exact equality of a channel's actual error with its majorant.
+
+5. Dual converse for every CPTP reverse
+
+Both packets have eta in [0,1], exactly two 4x4 real symmetric matrices
+D0,D1, and one gamma per outcome (three or two respectively). All four
+contraction inequalities eta I +/- D0>=0 and (1-eta)I +/- D1>=0 hold.
+Every outcome satisfies
+  gamma_k I-p_k D0-r_k(D1+V D1 V)/2 >= 0.
+Gamma scalars may be negative: they are spectral upper bounds, not
+probabilities. Their signs impose no additional feasibility requirement.
+
+For any decoder's density outputs A_k, including complex Hermitian ones,
+write S'=sum p_k A_k, W=sum r_k A_k. Trace-norm duality bounds its maximum
+error below by the convex combination with weights eta,(1-eta)/2,(1-eta)/2,
+and thence by
+  Tr D0(S-S') + [Tr D1(Q-W)+Tr V D1 V(V Q V-W)]/2
+  = Tr D0 S+Tr D1 Q-sum_k Tr G_k A_k
+  >= Tr D0 S+Tr D1 Q-sum_k gamma_k.
+The last inequality uses only A_k>=0 and Tr A_k=1. Real symmetric PSD
+constraints also define Hermitian PSD matrices on complex vectors, so this
+does not assume real or parity-invariant competitors. The exact equivalence
+in section 3 transfers this lower bound to every original physical K.
+The merged packet applies the same argument to the exact merged laws.
+No solver reliability, strong duality theorem, or symmetry ansatz about
+the minimizing competitor is needed.
+
+Coverage of critical numerical obligations: five preparation PSD tests,
+eight majorant PSD tests (Z and Z-H), eight dual-contraction PSD tests,
+and five outcome-cap PSD tests. These are 26 symmetric 4x4 matrices, each
+with all 2^4-1=15 principal minors: 390 exact minor inequalities. The
+independent validator explicitly checks all list lengths before iteration,
+all dimensions, symmetries, traces, probabilities, and bound evaluations.
+
+6. Certified intervals, all binary restrictions and robust neighborhood
+
+Put D=6432040000000000000000000000. The exact dual evaluations are
+  Lf=6490270810971408320567780753/D,
+  Lm=6491187469693691657607278303/D.
+They give Lf<=delta_full<=Uf and Lm<=delta_merge<=Um, where
+  Lf approximately 1.009053241424401639381561798900504350097,
+  Uf exactly 1.0090532556,
+  Lm approximately 1.009195755886731372567222576818552123432,
+  Um exactly 1.009195769784.
+The decimal lower endpoints are rounded renderings; the fractions are
+authoritative. Both rational widths are strictly below 1.5e-8. All four
+strict endpoints in (A),(B) and all fractions in (8) check exactly.
+
+In particular
+  delta_merge-delta_full >= Lm-Uf
+   =916567544267657607278303/D
+   >0.0001425.
+The gap uses the merged LOWER bound minus the full UPPER bound, with the
+correct orientation. Comparing two candidate decoders would not suffice.
+
+There are exactly three binary restrictions: {0,+},{0,-},{+,-}. For ANY
+two density targets A,B the constant CPTP preparation (A+B)/2 gives full
+norm error ||A-B||_1/2<=1 on both, whatever their observed laws. Therefore
+each of these three optimized binary deficiencies is at most one, while
+  delta_full-max_J delta_J >= Lf-1 > 0.009053.
+This compares separately optimized binary problems with a single ternary
+channel; no binary test or decoder is substituted into the ternary problem.
+
+The recovered pair has identical inputs, hence its optimized value is half
+the full distance of its two targets, attained by the constant midpoint.
+At N=2 this radius is d2=a sqrt(1+(cb)^2), with
+  d2^2=25806004497/25856961601<1.
+Independently checked the difference's cubic identity H^3=d2^2 H and
+Tr H^2=2 d2^2: its spectrum is +d2,-d2,0,0. This checks formula (17)
+and its normalization without approximate eigenvalues.
+
+For perturbations on the same physical curve a=sqrt(1-c^2), let
+R=|a-a0|+|b-b0|+|c-c0|. Source qubits change by |b-b0|, recovered qubits
+by sqrt((a-a0)^2+(cb-c0b0)^2)<=R. Here |cb-c0b0| is bounded by
+|c-c0|+|b-b0| because b,c are in (0,1). The fixed controlled unitary
+and fair flags preserve these bounds. Tensor telescoping gives joint
+two-copy changes <=2R; partial trace and the fixed merge measurement give
+input changes <=2R. For EVERY fixed CPTP decoder its worst error changes
+by <=4R. The decoder spaces are the same, so infima in both directions
+obey the same bound. This also shows the supplied base decoders realize
+the claimed perturbed upper bounds; no reoptimization is presumed.
+
+For R<=10^-6,
+  delta_merge-delta_full >= Lm-Uf-8/10^6
+   =865111224267657607278303/D
+   >0.000134,
+  delta_full-max_J delta_J >= Lf-1-4/10^6
+   =58205082811408320567780753/D
+   >0.009049.
+This proves all of (11), and a quantitative robust ternary/binary gap.
+The closed window contains a relative open physical neighborhood of the
+fixture; the result is not an isolated boundary equality.
+
+7. Source/return decision gap and source comparisons
+
+The one-copy physical source/return difference has full norm squared
+  a^2+(1-c)^2 b^2=26476101/16080100.
+For either sign each block is traceless with determinant minus this
+quantity divided by 16, verifying the full-norm formula directly. The
+one-copy retained distance is (1-c)b=3249/4010. These are not confused
+with Delta or the two-recovery radius.
+
+At two copies, exact sufficiency gives retained source/return distance
+  sum_k |p_k-r_k|=38952261/32160200.
+The joint two-copy distance is at least the one-copy joint distance by
+partial-trace contraction. The latter is strictly greater than 32/25,
+whereas the retained two-copy distance is smaller than 32/25. Consequently
+the retained-minus-joint equal-prior source/return Bayes error is strictly
+greater than 442559/25728160>0.01720. This auxiliary audit witness confirms
+a genuine source/return information gap in the original experiment. It
+is a binary testing statement, kept separate from reverse deficiencies.
+
+Pinned section 28 and Continuation I identify exactly this physical source
+and pair of swapped-reference ordinary returns. The count sufficiency in
+the proof is already an ingredient of section 121; the new certificate
+supplies a direct finite-b optimum interval and strict coarsening cost.
+The old endpoint transfer allowance is 2N(1-b)=0.4 at this fixture, so it
+does not establish either small certified interval or the coarsening gain.
+Sections 122-125 concern the positive-nu limiting criterion and do not
+supply the finite-b numbers checked here.
+
+Section 756 uses a different commuting source/reference/return triple,
+retained source/return coincidence, and a half-norm deficiency. Section
+1076 has a different source/reference/return triple and a decoder that
+receives a qubit PLUS a phase register. Neither result licenses inserting
+such a register after the partial trace in this task. The proof's source
+comparisons and full-norm convention are consistent with these texts.
+
+8. Nonblocking comments and limits of the verdict
+
+(a) The proof's provenance section names d5ef7... rather than this audit's
+39dd831... . The relevant four blobs are byte-identical. Updating the
+citation, or referring to the attached receipts, would simplify provenance;
+there is no mathematical discrepancy to repair.
+
+(b) The author's replay is adequate for this exact packet, but its general
+input validation can be hardened: gamma iteration uses zip without an
+explicit gamma cardinality check, matrix helpers do not uniformly reject
+wrong shapes, and it does not directly assert the displayed merged upper
+endpoint or the <1.5e-8 width. All actual lengths, shapes and missing
+display inequalities pass the independent validator. This is a reuse/
+regression-hardening suggestion, not a defect in the supplied certificate.
+
+This approval establishes the stated finite fixture and robust inequalities,
+not a general finite-b formula, a positive-nu above-floor limiting formula,
+an observed phase sign, C(2)=6, global priority, or Lean/kernel acceptance.
+The proof itself keeps these scope boundaries explicit.
+
+All original input hashes were rechecked unchanged after validation. No
+worktree, Lean build, Oracle call, delegate, external post, source edit or
+ledger mutation was used. All audit writes are inside the requested audit
+directory and the required runner attempt. Isolated author-replay temporary
+files were cleaned; no worktree or generated Python cache remains. Input
+snapshots, source receipts/excerpts, validator and results are intentionally
+retained as reproducible audit evidence. Initial df showed 45 GiB available;
+this audit did not require cache recovery or other owners' material.

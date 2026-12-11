@@ -1,0 +1,150 @@
+SCOPED SOURCE AND FORMALIZATION-CONSUMER COMPARISON
+12 December 2026
+
+The requested Theory source was read by exact git show at
+ d5ef7edc52fdf894dd1efe387d4a63070d76acb4
+from the common read-only checkout. No checkout, Git write, build or
+worktree was used. pinned-sections.txt contains §§28,756,1076;
+pinned-support-opening.txt contains the closest additional §§121--125.
+The local sharp-collective proof was read completely; its SHA256 is
+ffe956dc2d073ee9f181f3e42f3a5b9307dcfbc7e82e763041a86d43578be93a.
+
+Closest source claims
+
+1. The old scalar/quartic solution exactly solves the b=1 endpoint,
+   using the ALL-PLUS versus COMPLEMENT statistic. Its finite-b theorem
+   gives an additive 2N(1-b) bound in both directions. It does not
+   identify the exact finite-b reverse value or show that retaining
+   the individual nonzero counts helps. The new fixture keeps N=2
+   and b=9/10, so that old tolerance is 0.4. The new certified width
+   is <1.5e-8 and the strict count-coarsening cost is >0.0001425.
+
+2. Theory Continuation I §§121--125: same source and swapped references,
+   two-sided Schur/spin and count-to-Poisson channel limits at fixed
+   N Delta ->lambda and N(1-b)->nu. It proves the limiting pair-floor
+   attainment criterion and its strict support-opening transition.
+   It expressly leaves finite-N physical questions and above-floor
+   values open. Our proof neither reclaims that limit nor replaces
+   it with a one-sided informal statistic. It constructs exact
+   finite channels and certifies a finite above-floor value.
+
+3. §756: source, reference and ordinary return, retained source/return
+   laws IDENTICAL, half-trace convention, TV(Bin(N,p),Bin(N,w))/2
+   bounds up to e^(-N/8). This is a different commuting physical
+   triple. Its common midpoint construction does not give our value.
+
+4. §1076: multiphase original-versus-compressed experiments, including
+   recomputation of the ordinary Petz return and a global exact
+   decoder on a retained qubit PLUS the compressed phase register.
+   That additional observed register is not an input to our reverse.
+   Its sharp finite four and asymptotic triple theorem do not license
+   a phase-sign observation after the full partial trace in §28.
+
+Original Literature, not only secondary notes
+
+Read public original texts via GET, with URLs, HTML hashes and bounded
+excerpts saved in original-literature-excerpts.json. These reads send
+no messages and make no remote mutation.
+
+* Anna Jenčová, Recoverability of quantum channels via hypothesis
+  testing, https://arxiv.org/html/2303.11707,
+  DOI 10.1007/s11005-024-01775-2.
+  Theorem 2 characterizes exact sufficiency of a PAIR via entropy
+  equality and Petz-type recoveries. Theorem 5 bounds recovery of
+  a PAIR when all contrasts ||Phi(rho)-s Phi(sigma)||_1 are nearly
+  preserved, with one state recovered exactly and a Hilbert-projective
+  factor. Corollary 1 is a finite-interval entropy/profile formula
+  under two-sided scalar Loewner bounds. These are not a finite-copy
+  value or attaining common reverse for rho,Y^(+),Y^(-) from two
+  different references. Applying pair results independently does
+  not give ONE ternary reverse. Our dual §5 evaluates a simultaneous
+  channel obstruction directly instead.
+
+* Anna Jenčová and Dénes Petz, Sufficiency in quantum statistical
+  inference, https://arxiv.org/html/math-ph/0412093,
+  DOI 10.1007/s00220-005-1510-7.
+  Section 4 Theorem 5 and Corollary 1 describe exact sufficiency by
+  block/tensor decomposition and blockwise Kraus structure. They
+  explain the status of exact statistical channels, rather than
+  asserting a numerical positive-error ternary value. We explicitly
+  construct our sufficient count and common independent fair-flag
+  channels in both directions; no approximate-sufficiency theorem
+  is presumed to furnish them.
+
+* Péter E. Frenkel, Integral formula for quantum relative entropy
+  implies data processing inequality,
+  https://arxiv.org/html/2208.12194,
+  DOI 10.22331/q-2023-09-07-1102.
+  Theorem 6 expresses finite-matrix relative entropy by the negative
+  part of the affine pencil, including a trace correction. This is
+  an entropy/binary-profile interface. The present proof uses the
+  trace norm's elementary duality for an explicit ternary channel
+  certificate and does not infer a ternary decoder from independent
+  binary profiles or entropy loss alone.
+
+No exhaustive external priority claim follows from this comparison.
+The exact trace-norm certificate method is standard finite-dimensional
+convex duality, proved directly in proof.txt. The newly supplied
+content is the specified original finite-b physical fixture, matching
+rational bounds, actual preparations, strict value of retaining rare
+counts, and robust physical neighborhood.
+
+Mathlib and main-repository consumers
+
+The working main checkout moved during read-only work. For stable
+attribution all final comparisons below were reread as exact blobs at
+ main pin 7e8f550901d25e17307f7c53ee7955b5c77a4646.
+source-receipts.json records file hashes. Mathlib pin is
+ 56a005855ea17e0b0958f73ec801ae140b0a1679.
+
+* D5/S3/Quantum/Recovery/BKMFlagRefinementPetz.lean:
+  partialTracePetz, petzBlocks, partialTracePetz_joint are the actual
+  ordinary-Petz partial-trace interface used in physical equation (1).
+  traceNorm_joint is the block trace-norm identity; refine_binary_testing
+  proves preservation of each weighted binary norm under a specified
+  exact flag refinement. refine_ordinaryPetz, refine_petz_error and
+  refine_entropy_loss concern that refinement and its entropy budget.
+  They do not compute this finite-b common ternary reverse. A future
+  formalization can consume these definitions while adding the count
+  measurement/preparation equivalence and the small rational certificate.
+
+* D5/S3/Quantum/Divergence/ForwardHockeyStickIntegral.lean:
+  integral_forwardProfile_eq_umegaki and
+  integral_forwardProfile_sub_eq_umegaki_sub concern normalized affine
+  testing profiles and their entropy integrals. They do not identify
+  common ternary reverse deficiency with independently preserved binary
+  quantities. The fixture is a concrete regression example for keeping
+  those interfaces distinct.
+
+* D5/S3/Quantum/Measurements/FiniteLabelRecordDilation.lean:
+  HasPerfectLabelRecord and perfectLabelRecord_iff characterize a
+  specified perfect pure-environment label-record dilation. Such a
+  record is not available for the two phase signs here: the actual
+  retained densities are exactly equal. This formal consumer guards
+  against inserting an extra readable phase label into the model.
+
+* Mathlib/Probability/Distributions/Poisson/PoissonLimitThm.lean:
+  tendsto_choose_mul_pow_of_tendsto_mul_atTop gives the pointwise
+  binomial-to-Poisson probability limit. It is not a two-way Le Cam
+  comparison, a trace-norm uniform experiment limit, or a common
+  ternary quantum reconstruction theorem. No Poisson limiting theorem
+  is needed for the present finite construction. If §121 is later
+  formalized, its tail and two-way channel arguments remain necessary
+  in addition to this Mathlib probability limit.
+
+A targeted name/text search of the inspected recovery area did not
+locate a matching common ternary reverse-deficiency theorem. This is
+not a claim to have searched all of Mathlib or all of D5 semantically.
+No Lean compilation, declaration, freezing, official acceptance or
+independent review is claimed.
+
+Concrete downstream use
+
+The finite-copy kernel implementing the original §121 support-opening
+experiment cannot reuse the b=1 all-plus/complement reduction without
+an objective-preservation proof. Our actual faithful example loses
+>0.0001425 in optimized common reverse error under that coarsening.
+The preserved full count and the certificate provide an exact test
+fixture for that consumer and for any proposed finite-N optimizer.
+The observation has no phase-sign information; any implementation
+that branches on an observed +/- phase has changed the experiment.

@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "arithmetic": "standard-library Fraction; permutation determinants; no author code imported",
+  "checks": 700,
+  "matrix_counts": {
+    "physical": 11,
+    "primal": 13,
+    "dual": 13
+  },
+  "principal_minor_counts": {
+    "physical": 129,
+    "primal": 195,
+    "dual": 195
+  },
+  "bounds": {
+    "full": {
+      "lower": "6490270810971408320567780753/6432040000000000000000000000",
+      "upper": "2522633139/2500000000",
+      "width": "91178015679432219247/6432040000000000000000000000",
+      "decimal_lower": "1.009053241424401639381561798900504350097",
+      "decimal_upper": "1.0090532556",
+      "individual_primal_error_bounds": [
+        "252263311397/250000000000",
+        "2522633139/2500000000"
+      ]
+    },
+    "collapsed": {
+      "lower": "6491187469693691657607278303/6432040000000000000000000000",
+      "upper": "126149471223/125000000000",
+      "width": "89387787702392721697/6432040000000000000000000000",
+      "decimal_lower": "1.009195755886731372567222576818552123432",
+      "decimal_upper": "1.009195769784",
+      "individual_primal_error_bounds": [
+        "504597879893/500000000000",
+        "126149471223/125000000000"
+      ]
+    }
+  },
+  "strict_count_gain_lower": "916567544267657607278303/6432040000000000000000000000",
+  "robust_count_gain_lower": "865111224267657607278303/6432040000000000000000000000",
+  "ternary_minus_every_binary_lower": "58230810971408320567780753/6432040000000000000000000000",
+  "robust_ternary_minus_every_binary_lower": "58205082811408320567780753/6432040000000000000000000000",
+  "recovered_pair_radius_squared": "25806004497/25856961601",
+  "source_return_one_copy_norm_squared": "26476101/16080100",
+  "source_return_retained_two_copy_full_norm": "38952261/32160200",
+  "source_return_two_copy_equal_prior_risk_gap_strict_lower": "442559/25728160",
+  "impossible_coarsening_reverse_zero_column": [
+    "1",
+    "365/11989",
+    "-365/11989"
+  ],
+  "certificate_sha256": "3ee25e40aacacda068e2c7cc8bea90815998053789ac1a26bf506f42e5c75e77",
+  "note": "CPTP coverage, arbitrary N reductions and Lipschitz transfer are proved in audit.txt, not inferred from numeric checks."
+}

@@ -1,0 +1,396 @@
+RARE SUPPORT REALLY CHANGES THE FINITE-COPY COMMON REVERSE
+An exact two-copy separating fixture in the original ordinary-Petz family
+12 December 2026. All deficiencies and errors use FULL trace norm.
+
+Main result and its precise interpretation
+
+For the ORIGINAL source and two flag-swapped-reference recoveries of
+Theory §28 and the local sharp-collective proof, the following faithful
+physical point has an optimized ternary reverse deficiency determined
+to a rigorously certified interval of width less than 1.5e-8:
+
+    N=2, a=399/401, c=40/401, b=9/10,
+    1.00905324 < delta_full < 1.00905326.                 (A)
+
+A single explicit physical CPTP reverse attaining the certified upper
+bound is supplied. If that reverse is allowed to read only whether the
+retained X-basis count is zero, and must merge the two nonzero counts,
+its optimized deficiency instead satisfies
+
+    1.00919575 < delta_merge < 1.00919578.                (B)
+
+Thus delta_merge-delta_full > 0.0001425. Every two-label restriction
+has optimized reverse deficiency at most 1, whereas delta_full>1.009053.
+These are simultaneous-channel statements, not an identification of
+three independently optimized binary tests with a ternary reverse.
+
+The support opening is literal: the source minus probability on each
+retained copy is m=(1-b)/2=1/20. At these N=2 copies, Nm=1/10, the
+probability of any minus is 39/400, and count two occurs with probability
+1/400. The optimal decoder can profit from distinguishing count one
+from count two. At b=1 that distinction is EXACTLY dispensable, for
+every N,c. The example therefore separates a support-opening finite
+experiment from its old all-plus/complement reduction.
+
+There is an essential wording qualification. NO observed outcome in
+this original symmetric family can reveal the sign of the phase:
+TY^(+)=TY^(-) exactly, at every physical point and every N. The useful
+rare label here is the retained count, informative about source versus
+recovery. Calling it an observed positive/negative phase would be false.
+This note establishes the finite-N separating-fixture alternative in
+the question; it does not manufacture sign information absent from the
+physical experiment.
+
+1. Complete physical experiment, with no changed preparation
+
+Let E and R be two-dimensional, E have the classical basis j=+1,-1,
+and let X,Z be Pauli matrices on R. The physical encoder is exactly
+T=Tr_E on E tensor R. For any 0<c,b<1 put a=sqrt(1-c^2), and define
+
+ rho = sum_j |j><j| tensor (I+bX)/4,
+ sigma^(s) = sum_j |j><j| tensor (I+s j aZ)/4, s=+1,-1.
+
+All these matrices have trace one and are positive definite. Since
+T sigma^(s)=I/2, their ACTUAL ordinary Petz maps give
+
+ Y^(s) = sqrt(sigma^(s)) [I_E tensor 2T rho] sqrt(sigma^(s))
+       = sum_j |j><j| tensor (I+cbX+s j aZ)/4.             (1)
+
+Each recovered block is faithful: a^2+c^2 b^2<1. The three targets
+are rho,Y^(+),Y^(-), with one unknown label fixed across all N copies.
+They have retained states
+
+ T rho=(I+bX)/2,  TY^(+) = TY^(-)=(I+cbX)/2.              (2)
+
+The loss against either actual reference is Delta=-log c. At the
+fixture N Delta=2 log(401/40), a finite positive actual loss, rather
+than a benchmark entropy substituted for the prescribed-reference loss.
+The states are physically distinct and the two recovered states do
+not commute. For example the normalized one-copy recovered qubit Bloch
+vectors after the unitary below are (cb,0,+a),(cb,0,-a), with cb*a>0.
+
+For arbitrary N>=1, define
+
+ delta_full(N,c,b) = inf_K max_{i=0,+,-}
+       || K((T A_i)^(tensor N)) - A_i^(tensor N) ||_1,
+       A_0=rho, A_+=Y^(+), A_-=Y^(-),                    (3)
+
+where K is ONE CPTP map on the whole retained N-copy input, independent
+of i. No restriction of product form, classical output or preservation
+of a marginal is imposed.
+
+Let M_N measure the retained X-basis word and keep only whether its
+minus count is zero. Define delta_merge by replacing the input of K
+in (3) by this two-outcome record. This is an additional processing
+restriction on the reverse, NOT a different physical T.
+
+2. Exact channels in both directions, valid at finite b and N
+
+The controlled unitary
+
+ U=|+1><+1| tensor I + |-1><-1| tensor X
+
+fixes rho and sends Y^(s) to a fair independent flag times the qubit
+Q_s=(I+cbX+s aZ)/2. The source becomes a fair flag times
+P_b=(I+bX)/2. Consequently, applying U^(tensor N) and discarding flags
+is a CPTP channel from the physical joint triple to
+
+       (S_N,Q_{+,N},Q_{-,N})
+       =(P_b^(tensor N),Q_+^(tensor N),Q_-^(tensor N)).   (4)
+
+Conversely insert N independent fair flags and undo the same U on
+each copy. This CPTP map reproduces every physical target EXACTLY.
+There is no endpoint approximation or large-N limit here.
+
+On the retained side the X-basis minus count k is an exact sufficient
+statistic for ALL THREE labels. Its laws are
+
+ p_k=binom(N,k)m^k(1-m)^(N-k), m=(1-b)/2,
+ r_k=binom(N,k)n^k(1-n)^(N-k), n=(1-cb)/2,               (5)
+
+with r the law for both phases. Measuring the count is one channel.
+Preparing the uniform mixture of the X-basis words with that count is
+a common reverse channel, because conditional word probabilities are
+uniform under both Bernoulli products. These channels are defined on
+all inputs: measurement discards coherences; preparation reads the
+classical count. They recover the diagonal retained states exactly.
+
+Composition and trace-norm contractivity in BOTH directions prove
+
+ delta_full(N,c,b)= min_{A_0,...,A_N densities on R^(tensor N)}
+       max{ ||S_N-sum_k p_k A_k||_1,
+            ||Q_{+,N}-sum_k r_k A_k||_1,
+            ||Q_{-,N}-sum_k r_k A_k||_1 }.              (6)
+
+Finite-dimensional compactness gives a minimum. Formula (6) is an
+exact finite-rank channel construction on the actual physical carrier,
+not a classical replacement of its quantum targets. It does not
+require the output of a competitor to commute or to preserve count.
+For delta_merge require A_1=...=A_N in (6).
+
+At b=1 the source law is a point mass at count zero. The recovery
+law conditional on positive count is known and the SAME for both
+phases. On a nonzero merged record sample that conditional count;
+on a zero record output zero. This recovers the full count laws for
+all three labels. Thus for EVERY N>=1 and 0<c<1,
+
+             delta_full(N,c,1)=delta_merge(N,c,1).       (7)
+
+This is precisely the exact endpoint reduction used by the prior
+sharp-collective proof. For b<1 its reversal need not exist, and (A),(B)
+prove that reusing it can actually change the optimized deficiency.
+
+3. Fully quantified certificate theorem and an open neighborhood
+
+THEOREM. Use (1)--(6) with N=2 and
+
+         (a0,c0,b0)=(399/401,40/401,9/10).
+
+Let D=6432040000000000000000000000. Then
+
+ Lf=6490270810971408320567780753/D,
+ Uf=2522633139/2500000000,
+ Lm=6491187469693691657607278303/D,
+ Um=126149471223/125000000000
+
+satisfy
+
+ Lf <= delta_full(2,c0,b0) <= Uf,
+ Lm <= delta_merge(2,c0,b0) <= Um.                       (8)
+
+In each line a single explicit CPTP reverse attains the UPPER bound
+or better, with density matrices given as exact rational entries in
+certificate.json. These inequalities imply (A),(B),
+
+ delta_merge-delta_full > 0.0001425,
+ delta_full-max_{two-label restrictions J} delta_J > 0.009053. (9)
+
+For EVERY 0<c,b<1, a=sqrt(1-c^2), satisfying
+
+ R=|a-a0|+|b-b0|+|c-c0| <= 10^(-6),                    (10)
+
+the SAME original physical construction satisfies
+
+ Lf-4R <= delta_full(2,c,b) <= Uf+4R,
+ Lm-4R <= delta_merge(2,c,b) <= Um+4R,
+ delta_merge(2,c,b)-delta_full(2,c,b)>0.000134,
+ delta_full(2,c,b)>1.                                  (11)
+
+The base channels in certificate.json remain explicit channels at
+these perturbed parameters and attain the respective upper bounds
+in (11). In particular this is a robust separating fixture, not a
+boundary equality at a singular state.
+
+PROOF of the certificate assertions follows in §§4--6. The exact
+replay checks 402 principal minors and 477 conditions, all with Python
+fractions. Its acceptance inequalities use NO floating point. The
+rational matrices, their principal minors and the displayed fractions
+are the finite proof certificate; optimization software is not a premise.
+
+4. Concrete four-dimensional data and the attaining physical channel
+
+Use the retained X-basis product ordering ++,+-,-+,--. After (4),
+
+ P_b0=diag(19/20,1/20),
+ Q_+ = (1/802) [[437,399],[399,365]],
+ S=P_b0 tensor P_b0, Q=Q_+ tensor Q_+,
+ V=diag(1,-1,-1,1), Q_{-,2}=V Q V.            (12)
+
+Here V is the tensor square of the original X Pauli. The count laws are exactly
+
+ p=(361,38,1)/400,
+ r=(190969,319010,133225)/643204.                        (13)
+
+The certificate fields full.preparations supply three real symmetric
+rational 4 by 4 matrices A_0,A_1,A_2. They have trace one, all their
+principal minors are nonnegative, and V A_k V=A_k. For orientation
+ONLY, in the ordering ++,--,(+- + -+)/sqrt(2),(+- - -+)/sqrt(2),
+their approximate entries before the minute rational safety mixture
+are
+
+ A0_even=[[.7379824080,.4383943309],
+          [.4383943309,.2604257065]],
+ A0_odd_symmetric=.0000000054, A0_singlet=.0015918801;
+ A1_even=[[.2298412790,.2156600229],
+          [.2156600229,.2023537539]],
+ A1_odd_symmetric=.5678049666, A1_singlet=.0000000005;
+ A2_even=[[.0000001154,.0000001096],
+          [.0000001096,.0000001051]],
+ A2_odd_symmetric=.9999997783, A2_singlet=.0000000012.
+
+These decimals do NOT define the channel or certify positivity;
+use the exact product-basis matrices in certificate.json. In
+particular count two calls for an almost pure symmetric odd quantum
+preparation, very different from the count-one preparation. Counts
+are used to choose QUANTUM output densities, including their even
+coherences; no measurement of those coherences is imposed.
+
+The complete physical reverse on every retained input Z is:
+measure the three count effects M_k; prepare sum_k Tr(M_k Z) A_k
+on two qubits; insert the fair flag density I_4/4; undo U on each
+flag/qubit pair, with the fixed tensor permutation restoring pair
+ordering. Measurement, trace-one preparation, tensoring a density,
+and unitary conjugation are all CPTP. This specifies its action on
+arbitrary coherent inputs, not only the three tested states. The
+same channel serves source and both phase labels.
+
+For the merged reverse use collapsed.preparations, two rational
+matrices, on the two effects M_0 and M_1+M_2. No individual label
+enters either implementation.
+
+5. Matching converse against EVERY common quantum reverse
+
+Here is a general finite certificate principle. Let S,Q be densities,
+let V=V*=V^(-1) fix S and send Q to the other target, and let their
+observed laws be p,r,r. For eta in [0,1], choose real symmetric
+D0,D1 and real scalars gamma_k satisfying
+
+ -eta I <= D0 <= eta I,
+ -(1-eta) I <= D1 <= (1-eta) I,
+ G_k := p_k D0 + r_k(D1+V D1 V)/2 <= gamma_k I.         (14)
+
+Then EVERY common decoder obeys
+
+ max error >= Tr(D0 S)+Tr(D1 Q)-sum_k gamma_k.           (15)
+
+Indeed let A_k be its preparations, S'=sum p_k A_k,
+W=sum r_k A_k, and let e0,e+,e- be its errors. Trace-norm duality
+and (14) give
+
+ max(e0,e+,e-) >= eta e0+(1-eta)(e++e-)/2
+ >= Tr D0(S-S')
+       +[Tr D1(Q-W)+Tr(V D1 V)(V Q V-W)]/2
+ =Tr D0 S+Tr D1 Q-sum_k Tr G_k A_k
+ >=Tr D0 S+Tr D1 Q-sum_k gamma_k.
+
+The last step uses only A_k>=0, Tr A_k=1. This proves a lower bound
+for arbitrary quantum outputs. Physical decoders with flag coherences
+or other correlations are covered by the exact target-side channel
+of §2. No structural ansatz on the competitor was used.
+
+For the full problem, certificate.json gives eta,D0,D1,gamma_0,1,2
+satisfying (14) as exact rational PSD inequalities. Evaluating (15)
+is exactly Lf. For the merged problem use p'=(p0,p1+p2),
+r'=(r0,r1+r2); its second certificate evaluates to Lm. In particular
+this is a converse for all channels that merge the two positive
+counts, rather than merely a comparison with one poor decoder.
+
+For the upper certificates put H0=S-sum p_k A_k,
+H1=Q-sum r_k A_k. They are traceless. Each rational matrix Z_j in
+trace_positive_majorants satisfies
+
+           Z_j>=0, Z_j-H_j>=0.                         (16)
+
+If Pi is the positive spectral projection of H_j, then
+Tr(H_j)_+=Tr Pi H_j<=Tr Pi Z_j<=Tr Z_j. Hence
+||H_j||_1=2Tr(H_j)_+<=2Tr Z_j. The maximum of these two rational
+trace bounds is exactly Uf, or Um in the merged case. Because
+V A_k V=A_k, the negative-phase error equals the positive-phase
+error. Thus (16) bounds all three errors of ONE channel.
+
+All of (14),(16) are finite rational symmetric PSD checks.
+Nonnegativity of ALL principal minors is equivalent to positive
+semidefiniteness for a real symmetric matrix. The replay enumerates
+these minors using exact elimination and checks every identity and
+inequality just used. This proves (8), including complete physical
+attainment of its upper bound, without trusting a numerical solver.
+
+6. Binary separation, robustness, and what the rare count says
+
+For any two target density matrices A,B, the constant CPTP preparation
+(A+B)/2 reconstructs each with error ||A-B||_1/2<=1. This applies to
+every two-label restriction here. The full certified lower bound Lf
+is greater than 1.00905324, proving the second assertion of (9).
+
+The recovered pair alone has exactly the value
+
+ d2=a sqrt(1+(cb)^2).                                  (17)
+
+To verify it, write the difference of Q_+^(tensor 2) and
+Q_-^(tensor 2) in the exchange-symmetric X-basis. It connects the
+symmetric odd vector to the two even vectors with entries
+ a(1+cb)/sqrt(2), a(1-cb)/sqrt(2); its nonzero eigenvalues are
+plus/minus a sqrt(1+(cb)^2). Thus half its full norm is (17).
+Identical retained laws force this radius as a lower bound, and
+preparing the midpoint attains it. At (12), d2^2<1 exactly.
+Independent binary discrimination of these targets uses effects;
+(9) concerns reverse simulations and permits a different optimized
+map for EACH two-label restriction only in the comparison. It never
+uses those separate maps as a purported common ternary decoder.
+
+For robustness, on the controlled qubits the source changes in full
+norm by |b-b0|. The two recovered qubits change by at most
+|a-a0|+|cb-c0b0|<=R. Telescoping tensor products bounds each two-copy
+joint target change by 2R, and partial trace gives the same bound
+for retained inputs. For ANY decoder its worst reconstruction error
+therefore changes by at most 4R. Taking infima in both directions
+proves (11) for delta_full. Applying the fixed merged-count channel
+first proves the same statement for delta_merge. Subtract the bounds
+and use Lm-Uf>0.0001425 and 8R<=0.000008. This proves all the
+quantified claims of the theorem, including strict ternary separation
+on its stated physical neighborhood.
+
+Equation (2) rules out phase-sign information much more generally
+than this fixture: every POVM on any number of retained copies has
+identical outcome laws under the two phases. Their equal-prior
+binary discrimination error is exactly 1/2. There cannot be an
+occasionally observed outcome exclusive to one of these phase labels.
+The finite support-opening gain established above instead uses that
+the source law on counts one and two ceases to vanish at b<1. Those
+counts have different source-to-recovery likelihood ratios. A reverse
+which merges them loses useful information about how much weight to
+allocate to different quantum preparations. This is the actual finite
+common-channel mechanism; no side information was added to T.
+
+7. Relation to the requested precursors and remaining scope
+
+Read-only Theory pin: d5ef7edc52fdf894dd1efe387d4a63070d76acb4.
+The exact source excerpts and source-receipts.json fix all cited bytes.
+
+* Main §28 supplies precisely (1),(2), the b=1 endpoint experiment,
+  binary sharp value, and ternary floor threshold. The local
+  petz-three-state-sharp-collective/proof.txt, SHA256
+  ffe956dc2d073ee9f181f3e42f3a5b9307dcfbc7e82e763041a86d43578be93a,
+  supplies the full pure-endpoint scalar/quartic solution and the
+  two-sided faithful estimate 2N(1-b). These are credited antecedents.
+  At THIS fixture that tolerance is 0.4, far too wide to prove either
+  interval (8) or the count-information advantage; (8) is a direct
+  finite-b physical result instead.
+* Continuation I §§121--125 already prove the exact two-way Poisson
+  support-opening limit and the floor-attainment criterion. They list
+  the finite-N problem and above-floor optimized value as outstanding.
+  Neither that limiting criterion nor the b=1 scalar solution yields
+  (8). This note establishes a finite-N above-floor value to certified
+  precision, not the complete fixed-positive-nu limiting formula.
+* §756 is a DIFFERENT commuting source/reference/return triple with
+  half trace norm and binomial-TV bounds up to e^(-N/8). It is not the
+  source/two-flag-swapped-recoveries experiment. Its midpoint and
+  reference-classification construction motivate checking common
+  channels but are not imported as a solution of this problem.
+* §1076 supplies exact global phase-compression channels and a
+  different three-label asymptotic simulation result. Its decoder
+  handles a retained qubit together with a phase register, whereas
+  our input in (3) is only the actual retained state after tracing E.
+  That register must not be inserted into (3). Its existence elsewhere
+  does not make the hidden sign here observable.
+
+The original Literature, local Mathlib and formalization-consumer
+comparison is in source-comparison.txt; no existing inspected claim
+states (8) or the strict finite-b count-merging separation. This is
+a bounded repository/literature comparison, not a worldwide priority
+claim. The new result is an ordinary finite-dimensional proof with
+an exact rational certificate. It is not Lean verified, frozen or
+independently reviewed in this attempt.
+
+The unrestricted C(2)=6 question, a general closed-form finite-b
+ternary optimum, the entire positive-nu above-floor Poisson value,
+and physical models that genuinely retain sign information remain
+outside this theorem. A useful next consumer is a finite-copy
+implementation of the §121 support-opening channel: it must retain
+the full sufficient count (or prove that its proposed coarsening
+preserves the reconstruction objective), since (8) rules out the
+unqualified old two-outcome reduction once support opens.
+
+Reproduce: python3 -B replay.py from this directory. It requires only
+the Python standard library and certificate.json, writes verification.json,
+and verifies both physical Petz blocks and both primal/converse packets.

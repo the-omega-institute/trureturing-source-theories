@@ -1,0 +1,22 @@
+## 1196. A finite faithful optimum interval and a strict cost of merging counts
+
+Fix
+
+$$
+N=2,\qquad (a_0,c_0,b_0)=(399/401,40/401,9/10),\qquad
+D=6432040000000000000000000000.
+\tag{1196.1}
+$$
+
+In the $X$-basis word order $++,+-,-+,--$, controlled flag removal gives
+
+$$
+\begin{gathered}
+P=\operatorname{diag}(19/20,1/20),\quad
+Q_+=\frac1{802}\begin{pmatrix}437&399\\399&365\end{pmatrix},\\
+S=P\otimes P,\quad Q=Q_+\otimes Q_+,\quad
+V=\operatorname{diag}(1,-1,-1,1),\quad Q_{-,2}=VQV,\\
+p=(361,38,1)/400,\qquad r=(190969,319010,133225)/643204.
+\end{gathered} \tag{1196.2}
+$$
+

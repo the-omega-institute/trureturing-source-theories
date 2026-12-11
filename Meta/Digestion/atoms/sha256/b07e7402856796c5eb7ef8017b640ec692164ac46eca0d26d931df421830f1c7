@@ -1,0 +1,88 @@
+## 1198. Antecedents, the actual phase law, provenance and precise targets
+
+The current endpoint ordinary proof is IX §§757–761, including the
+credited sharp scalar/quartic solution, rank transition, uniform
+fourth-order refinement and faithful transfer. Its observed laws are
+$(1,0)$ and $(q_N,1-q_N)$, with
+$q_N=((1+c)/2)^N$, $t_N=c^N$, and its finite faithful tolerance is
+$2N(1-b)$. At our fixture that tolerance is $0.4$, whereas Theorem
+1196.1 directly bounds the faithful optimum within $1.5\cdot10^{-8}$
+and separates count coarsening. No endpoint coefficient or rank transition
+is reattributed here. In particular $t_N$ is not replaced by $q_N^2$
+at finite $N$.
+
+I §§121–125 already identify, in both CPTP directions at fixed known
+$N\Delta\to\lambda$, $N(1-b)\to\nu<\infty$, the retained laws
+$\operatorname{Poi}(\nu/2)$ versus
+$\operatorname{Poi}((\nu+\lambda)/2)$, identical for both returns.
+Their floor-attainment phase law is exactly the criterion
+$f(x_\nu(u))\le\sqrt{1-q^4}$ and the regimes of I §§123–124,
+with $q=e^{-\lambda/2}$. It is not a phase-sign observation law.
+II Proposition 140.1 already supplies an exact finite count/Schur SDP;
+II Theorem 141.1 proves inclusive eventual physical floor attainment
+on its specified known-support sequence. II §§144–165 address common
+decoders across varying supports and retain the actual source law.
+Those advances supersede the historical blanket finite-attainment
+open remarks in I §125 within their own hypotheses. Our finite-$N=2$
+certificates neither reprove them nor determine a general finite-$b$
+formula, the positive-opening above-floor limiting value, or an
+unknown-parameter simulator.
+
+IX §756 instead concerns the commuting triple source/reference/return,
+with coincident retained source/return laws and half-norm deficiency.
+XVIII Theorem 1076.4 has a different triple and a compressed phase
+register in addition to the qubit. Its stated Gaussian deficiency law
+applies to that physical path and that register. Neither result permits
+adding a readable phase sign after the complete partial trace here.
+The latest XXII §§1190–1193 concern score-paid environment erasure with
+their own head/tail and likelihood hypotheses; they do not evaluate
+the present swapped-reference ternary minimax problem. XXII is the
+current append volume at this pin, while the relevant endpoint proof
+remains in IX and the positive-support criterion in I.
+
+The mathematical status is `repo-derived`. The supplied author proof
+is preserved as [author-proof.txt](../../../replay/petz-rare-count-1194/author-proof.txt),
+SHA-256 `252fa00bfdae521481a0da6469c41d0ba22cbb198a5f71c529ebc80d20611093`.
+The independently approving [audit](../../../replay/petz-rare-count-1194/audit.txt)
+checks the physical model, both converse packets, all binary restrictions
+and the window. The certificate is unchanged, SHA-256
+`3ee25e40aacacda068e2c7cc8bea90815998053789ac1a26bf506f42e5c75e77`.
+Its original replay passed 477 checks and 402 minors; the independent
+validator passed 700 checks and 519 minors, including all 390 critical
+ones. The portable replay preserves the latter validation with only
+input/output paths and explanatory documentation adapted. All acceptance
+arithmetic uses standard-library fractions and permutation determinants.
+The author's older Theory pin and the requested pin have identical bytes
+for the four audited antecedent volumes, as recorded in the receipts.
+
+The original source comparison distinguishes Jenčová's 2024 pairwise
+recoverability results (Theorems 2 and 5), Jenčová–Petz's exact sufficiency
+structure (2006, Theorem 5), and Frenkel's affine-pencil entropy integral
+(2023, Theorem 6) from this three-target minimax certificate. These are
+antecedents, not outside-priority claims. A future main-repository proof
+can reuse `partialTracePetz`, `partialTracePetz_joint` and `traceNorm_joint`
+in `D5/S3/Quantum/Recovery/BKMFlagRefinementPetz.lean`; independent binary
+profile integrals and a perfect label-record dilation do not supply a
+common ternary decoder. No Poisson approximation is needed here.
+
+The matching existing [Requests #1285](https://github.com/the-omega-institute/trureturing-requests/issues/1285)
+tracks I §§121–124 and its latest endpoint supplement explicitly lists
+IX §§757–761. Proposed additional formalization targets are
+`proposition/1194.1` (both exact channel directions and endpoint reversal),
+`lemma/1195.1` (full trace-norm certificates for arbitrary quantum outputs),
+`theorem/1196.1` (the complete rational fixture and physical decoders),
+`corollary/1197.1` (all three binary restrictions and the quantified window),
+and `proposition/1197.2` (the separate decision witness), with precisely
+the displayed hypotheses. Their numbers and locators are provisional;
+canonical atom IDs and queue updates require owner publication/intake.
+The original Poisson, spin and threshold formalization targets remain.
+Requests #1751 (unrestricted retained-rank-two coefficient) and #1152
+(the specified binary Gibbs copywise-cap obstruction) are different
+targets, and neither is resolved. Unrestricted $C(2)=6$, global priority,
+Lean/kernel acceptance and frozen coverage are not asserted.
+
+The author proof and independently supplied audit retain their authorship
+and source attribution. This single Codex editorial preparation checked
+the pinned successors and reran the portable exact packet; it obtained
+no new reviewer or Pro response. Publication remains the owner's decision.
+
