@@ -1,0 +1,269 @@
+**theorem 1186.1 (four-outcome filtered-tail codec).** Let $d\ge1$,
+$n=4d$, and let $V_1,V_2$ be arbitrary unitary $d\times d$ matrices.
+On $E_h=\mathbb C^4\otimes\mathbb C^d$ define
+
+$$
+\begin{gathered}
+D=\operatorname{diag}(-3/4,-1/4,1/4,3/4)\otimes I_d,\qquad
+R_0=\sqrt{I_n-D^2},\\
+C_4=\frac1{\sqrt3}
+\begin{pmatrix}0&1&1&1\\-1&0&1&-1\\-1&-1&0&1\\-1&1&-1&0\end{pmatrix},\\
+U=(C_4\otimes I_d)\operatorname{diag}(I_d,V_1,V_2,I_d),\qquad
+C=R_0U,\qquad
+S=\begin{pmatrix}D&C\\C^*&-U^*DU\end{pmatrix}.
+\end{gathered} \tag{1186.1}
+$$
+
+Choose $0<q\le1/2$, $0<t<1$, put $Q_q=\operatorname{diag}(q,1-q)$,
+$A_q=\sqrt{Q_q}\otimes I_n$, and set
+
+$$
+\begin{aligned}
+\sigma_h&=Q_q\otimes I_n/n,\\
+\rho_h&=A_q(I_{2n}+tS)A_q/n=\sigma_h+tH_q,\\
+H_q&=\frac1n\begin{pmatrix}
+qD&\sqrt{q(1-q)}C\\
+\sqrt{q(1-q)}C^*&-(1-q)U^*DU
+\end{pmatrix}.
+\end{aligned} \tag{1186.2}
+$$
+
+Let $E=E_c\oplus E_h$, $\dim E_c=r<\infty$. For $0<\theta<1$, let
+$A_c,B_c$ be positive operators on $R\otimes E_c$, each of trace
+$1-\theta$, with $\operatorname{supp}A_c\subseteq\operatorname{supp}B_c$.
+They may be singular, correlated and noncommuting. Define
+$\rho=A_c\oplus\theta\rho_h$ and
+$\sigma=B_c\oplus\theta\sigma_h$. For $\theta=1$ omit the head and
+take $r=0$. Use their actual global quantities (1185.1), not the isolated
+tail likelihood $I_R$.
+
+There is an environmental CPTP map to dimension $r+4$ and a CPTP reverse
+such that the completed decoder (1185.3) satisfies
+
+$$
+\begin{gathered}
+P_T=P,\quad Q_T=Q,\quad 0\le\Delta_T\le\Delta,\quad
+\mathcal D_\sigma(\sigma_T)=\sigma,\quad
+\mathcal D_\sigma(Y_T)=Y,\quad M(Y)=Y_T,\\
+\Delta\ge\theta d_D(t)\ge\frac5{32}\theta t^2>0,\qquad
+ d_D(t)=\frac{d(3t/4)+d(t/4)}2,\\
+ d(x)=\frac{(1+x)\log(1+x)+(1-x)\log(1-x)}2,\\
+q_{\rm dec}\le\theta t\left[q+4\bar r\sqrt{q(1-q)}\right]
+\le5\theta t\sqrt q\le\sqrt{160\theta q}\sqrt\Delta,
+\qquad \bar r=\frac{\sqrt7+\sqrt{15}}8\le1,\\
+\delta=\theta D(\rho_h\Vert\mathcal E_h\rho_h)
+\le\frac{\theta t^2B(q)}{2(1-t)},\qquad
+\frac\delta\Delta\le\frac{16B(q)}{5(1-t)},\\
+B(q)=\frac{5q}{16}+\frac{11}{8}q(1-q)\ell(q),\qquad
+\ell(q)=\frac{\log((1-q)/q)}{1-2q},\qquad \ell(1/2)=2.
+\end{gathered} \tag{1186.3}
+$$
+
+Here $\mathcal E_h$ is the expectation constructed in the proof, extended
+as identity on the retained factor when acting on joint matrices.
+All bounds are uniform in $d,V_1,V_2$, the head spectra, $\|L\|$ and
+the smallest eigenvalue of the global retained reference. In particular
+$B(q)=O(q\log(1/q))$ as $q\downarrow0$. No expander-gap hypothesis is
+required; inherited expander choices are among the allowed unitaries.
+
+Proof. First verify physical attainability. Direct multiplication gives
+$C_4C_4^*=I_4$, hence $U$ is unitary. Since $R_0$ commutes with $D$,
+$S=S^*$ and $S^2=I_{2n}$. Its diagonal retained traces vanish because
+$\operatorname{Tr}D=\operatorname{Tr}U^*DU=0$. The diagonal
+$d\times d$ blocks of $U$ vanish, so $\operatorname{Tr}R_0U=0$ also.
+Thus $\operatorname{Tr}_{E_h}S=0$. Both tail states are faithful
+densities with actual marginal $Q_q$, and
+
+$$
+(1-t)\sigma_h\le\rho_h\le(1+t)\sigma_h,\qquad
+\frac{\|D\|_1}{n}=\frac12,\quad
+\frac{\|D\|_2^2}{n}=\frac5{16},\quad
+\frac{\|C\|_1}{n}=\bar r,\quad
+\frac{\|C\|_2^2}{n}=\frac{11}{16}.
+\tag{1186.4}
+$$
+
+For the channel, let $P_j=U^*(|j\rangle\langle j|\otimes I_d)U$,
+$j=1,\ldots,4$. These are orthogonal rank-$d$ projections summing to
+$I_n$, the spectral projections of $U^*DU$. Set
+
+$$
+\begin{aligned}
+T_h(X)&=\sum_{j=1}^4\operatorname{Tr}(P_jX)|j\rangle\langle j|,\\
+J_h(Z)&=\sum_{j=1}^4\langle j|Z|j\rangle P_j/d,\\
+\mathcal E_h(X)=J_hT_h(X)&=\sum_{j=1}^4
+ \frac{\operatorname{Tr}(P_jX)}dP_j.
+\end{aligned} \tag{1186.5}
+$$
+
+Measurement and state preparation make $T_h,J_h$ CPTP.
+Their composite is the unital trace-preserving Hilbert–Schmidt orthogonal
+conditional expectation onto $\operatorname{span}\{P_j\}$. It fixes
+$I_n$ and $U^*DU$.
+On the whole environment, first measure the orthogonal head/tail split,
+retain the head isometrically, and apply $T_h$ to the tail. This defines
+$T$ on all matrices, discarding cross-summand coherences. A Kraus family
+is the head projection into the output head and
+$|j\rangle\langle u_{ja}|$, for an orthonormal basis $(u_{ja})_{a=1}^d$
+of each $\operatorname{ran}P_j$; their adjoint products sum to $I_E$.
+The output dimension is $r+4$. Define $J$ by the reverse split, retaining
+the head and applying $J_h$ on tail labels; it too is CPTP on all output
+matrices. Write $\mathcal E=\mathrm{id}_R\otimes JT$.
+
+Environmental trace preservation proves the marginal assertion for every
+joint input. On the selected pair, $\mathcal E$ fixes $\sigma$ and is
+the tracial expectation onto the direct sum of the full head algebra and
+$\mathcal B(R)\otimes\operatorname{span}\{P_j\}$. On the tail,
+$T_h(I_n/n)=I_4/4$. Substitution in the supported term of (1185.3)
+cancels the $Q_q$ roots and gives $\mathrm{id}_R\otimes J_h$;
+on the head it is identity on $\operatorname{supp}B_c$. Source support
+containment and the outside reference roots put $\rho_T,\sigma_T,Y_T$
+in these supported sectors. Consequently
+
+$$
+\mathcal D_\sigma(\rho_T)=\mathcal E\rho,\qquad
+\mathcal D_\sigma(\sigma_T)=\sigma,\qquad
+\mathcal D_\sigma(Y_T)=Y.
+\tag{1186.6}
+$$
+
+Agreement with $\mathrm{id}_R\otimes J$ is asserted on these physical
+labels; the ambient completed decoder need not agree with it on arbitrary
+off-support operators. Direct evaluation of the actual tail return gives
+
+$$
+Y_{h,\mathrm{global}}=
+\theta\sqrt{Q_q}L\sqrt{Q_q}\otimes I_n/n,\qquad
+Y_{T,h}=\theta\sqrt{Q_q}L\sqrt{Q_q}\otimes I_4/4.
+\tag{1186.7}
+$$
+
+The head is unchanged. Thus this class also has the forward identity
+$M(Y)=Y_T$, while $\mathcal E(Y)=Y$. The remaining general decoder and
+entropy assertions follow from (1185.3)–(1185.4).
+
+To bound the true loss below, pinch the tail source in the retained
+$Q_q$ eigenbasis. The reference is fixed, so DPI bounds its divergence
+below by that of the pinched source. Its two conditional states are
+$(I+tD)/n$ and $(I-tU^*DU)/n$. The spectrum of $D$ is symmetric, so each
+conditional divergence is exactly $d_D(t)$. Since $d(0)=d'(0)=0$ and
+$d''(x)=1/(1-x^2)\ge1$, one obtains $d_D(t)\ge5t^2/32$.
+For $\theta<1$, write
+$p_c=\operatorname{Tr}_{E_c}A_c/(1-\theta)$ and
+$q_c=\operatorname{Tr}_{E_c}B_c/(1-\theta)$. Direct-sum entropy and
+joint convexity at the actual retained pair give
+
+$$
+\begin{aligned}
+\Delta
+&=(1-\theta)D\left(\frac{A_c}{1-\theta}\middle\Vert
+                         \frac{B_c}{1-\theta}\right)
+  +\theta D(\rho_h\Vert\sigma_h)-D(P\Vert Q)\\
+&\ge(1-\theta)\left[
+D\left(\frac{A_c}{1-\theta}\middle\Vert\frac{B_c}{1-\theta}\right)
+-D(p_c\Vert q_c)\right]+\theta D(\rho_h\Vert\sigma_h)\\
+&\ge\theta d_D(t).
+\end{aligned} \tag{1186.8}
+$$
+
+The bracket is nonnegative by partial-trace DPI. Head logarithms are on
+their supports and both terms are finite. At $\theta=1$ only the tail
+term remains. Global equality $P=Q$ was not used.
+
+For source reconstruction the head is exact, and the bottom tail residual
+vanishes because $\mathcal E_h(U^*DU)=U^*DU$. The normalized tail residual is
+
+$$
+\rho_h-\mathcal E_h\rho_h
+=\frac tn\begin{pmatrix}
+q(D-\mathcal E_hD)&\sqrt{q(1-q)}(C-\mathcal E_hC)\\
+\sqrt{q(1-q)}(C-\mathcal E_hC)^*&0
+\end{pmatrix}.
+\tag{1186.9}
+$$
+
+The actual joint residual is $\theta$ times this matrix, with zero head.
+Trace-norm contraction gives
+$\|D-\mathcal E_hD\|_1\le2\|D\|_1=n$ and
+$\|C-\mathcal E_hC\|_1\le2\|C\|_1=2n\bar r$.
+For complex non-Hermitian $C$, contraction follows by trace-norm duality
+from operator-norm contraction of the adjoint unital CP map. A Hermitian
+off-diagonal block matrix with entries $B,B^*$ has trace norm
+$2\|B\|_1$. The block triangle inequality therefore proves the first
+source bound in (1186.3). Use $q\le\sqrt q$, $1-q\le1$, $\bar r\le1$
+for the second. Squaring and applying (1186.8) gives
+$q_{\rm dec}^2\le160\theta q\Delta$. No bound on the return's rare
+population or on $L$ enters this calculation.
+
+For the actual debit, the decoded tail states have blocks
+$\sum_j X_j\otimes P_j/d$. The compressed states have the same retained
+matrices $X_j$ on scalar labels. Their relative entropies agree because
+the $\log d$ multiplicity terms cancel. The head is unchanged, so
+
+$$
+D(\rho_T\Vert\sigma_T)=D(\mathcal E\rho\Vert\sigma),\qquad
+\delta=D(\rho\Vert\mathcal E\rho)
+       =\theta D(\rho_h\Vert\mathcal E_h\rho_h).
+\tag{1186.10}
+$$
+
+Indeed the supported logarithms of $\sigma$ and $\mathcal E\rho$
+belong to the expectation algebra. Trace orthogonality gives
+$D(\rho\Vert\sigma)-D(\mathcal E\rho\Vert\sigma)
+=D(\rho\Vert\mathcal E\rho)$; the direct sums cancel common masses.
+Support containment on the head and faithfulness on the tail justify
+all logarithms. The retained subtraction $D(P\Vert Q)$ is identical
+before and after compression. Thus (1186.10) is the removed Umegaki
+loss itself.
+
+For the quantitative bound let
+$g_Z(X)=\operatorname{Tr}X\,\mathrm D\log_Z[X]$ for Hermitian $X$ and
+$Z>0$. In a $Z$ eigenbasis its coefficients are
+$(\log z_a-\log z_b)/(z_a-z_b)$, continued as $1/z_a$ at equality.
+Equivalently,
+
+$$
+g_Z(X)=\int_0^\infty
+\operatorname{Tr}X(Z+sI)^{-1}X(Z+sI)^{-1}\,ds.
+\tag{1186.11}
+$$
+
+If $Z\ge c\sigma_h$, inverse order gives
+$(Z+sI)^{-1}\le c^{-1}(\sigma_h+(s/c)I)^{-1}$.
+Vectorizing the quadratic form in (1186.11) represents it by the positive
+tensor product of this inverse and its transpose. Tensor-product order
+bounds the integrand by $c^{-2}$ times the reference integrand at $s/c$;
+the change of variable $s=cu$ yields
+$g_Z(X)\le c^{-1}g_{\sigma_h}(X)$, without a commutativity assumption.
+
+Put $X=H_q-\mathcal E_hH_q$. Both endpoints $\rho_h$ and
+$\mathcal E_h\rho_h$, and their joining segment, are at least
+$(1-t)\sigma_h$. For $f(Z)=\operatorname{Tr}Z\log Z$, the Bregman
+remainder between equal-trace endpoints is their relative entropy.
+Taylor integration has second derivative $t^2g_Z(X)$ and kernel integral
+$1/2$, hence
+
+$$
+D(\rho_h\Vert\mathcal E_h\rho_h)
+\le\frac{t^2}{2(1-t)}g_{\sigma_h}(X).
+\tag{1186.12}
+$$
+
+In the retained eigenbasis the surviving diagonal metric weight is $n/q$,
+and the off-diagonal weight is $n\ell(q)$. Consequently the exact metric is
+
+$$
+\begin{aligned}
+g_{\sigma_h}(X)
+&=\frac qn\|D-\mathcal E_hD\|_2^2
+ +\frac{2q(1-q)\ell(q)}n\|C-\mathcal E_hC\|_2^2\\
+&\le\frac{5q}{16}+\frac{11}{8}q(1-q)\ell(q)=B(q).
+\end{aligned} \tag{1186.13}
+$$
+
+The inequality uses Hilbert–Schmidt projection contraction and (1186.4).
+The diagonal weight $q$ and coherent weight $q(1-q)\ell(q)$ are distinct.
+The logarithm cannot be discarded when $q\downarrow0$. Combining
+(1186.10)–(1186.13) proves the debit bound; dividing by (1186.8) proves
+the ratio bound. This completes the ordinary proof. $\square$
+

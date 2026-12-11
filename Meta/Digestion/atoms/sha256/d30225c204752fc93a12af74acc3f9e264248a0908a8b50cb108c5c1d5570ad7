@@ -1,0 +1,32 @@
+**proposition 1188.1 (faithful simultaneous-collapse arrays below six).**
+Take $\theta=1$, $r=0$, $q_j=j^{-2}$, $t_j=j^{-1}$, $j\ge2$, and
+arbitrary $d_j\to\infty$. Then the physical pair of Theorem 1186.1 has
+both joint ranks $2n_j$, global $\lambda_{\min}(Q)=q_j\to0$, and
+
+$$
+\Delta_j\asymp j^{-2},\qquad
+q_{{\rm dec},j}/\sqrt{\Delta_j}\le\sqrt{160}/j,\qquad
+\delta_j/\Delta_j=O(\log j/j^2).
+\tag{1188.1}
+$$
+
+For every fixed $\Lambda>0$,
+$N_j=\lfloor\Lambda/\Delta_j\rfloor$ is positive for all sufficiently
+large $j$, has $N_j\Delta_j\to\Lambda$, and has vanishing common reverse deficiency under
+(1187.4). Its ordinary score is at most two.
+
+Proof. The lower loss bound is (1186.3). The same entropy-Hessian integration
+starting at $\sigma_h$ gives
+$D(\rho_h\Vert\sigma_h)\le t^2/[2(1-t)]$:
+$g_{\sigma_h}(H_q)\le\operatorname{Tr}H_q\sigma_h^{-1}H_q=1$.
+For the first inequality, the reciprocal logarithmic mean is bounded by
+the arithmetic mean of reciprocals, applied to the symmetric eigenbasis
+sum. For the equality, substitute $H_q=A_qSA_q/n$ and $S^2=I$.
+Here $P=Q_q$, so $\Delta=D(\rho_h\Vert\sigma_h)$ and the two-sided
+bounds give $\Delta_j\asymp j^{-2}$. Faithfulness, ranks and the other
+bounds follow from Theorem 1186.1. Since $\Delta_j\to0$, rounding the
+copy count changes $N_j\Delta_j$ by at most $\Delta_j$.
+The tail's actual return is $\sigma_h$, and Pinsker gives
+$\|\rho_h-\sigma_h\|_1^2/\Delta\le2$. This is no above-six witness.
+$\square$
+

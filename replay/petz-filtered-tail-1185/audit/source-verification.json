@@ -1,0 +1,135 @@
+{
+  "pin": "18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5",
+  "all_six_manifest_sources_match": true,
+  "network_access_used": false,
+  "sources": [
+    {
+      "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md",
+      "sha256": "62dc6d586d3401efda8804165990de1eb2cf9bd31974cad63f6af8d4b57b5de8",
+      "bytes": 481627,
+      "verified_from_immutable_object": true
+    },
+    {
+      "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_IV.md",
+      "sha256": "c1aef273c43136d3e1515c66bd0a7daf571b7e05b7ba8abe5b84c0991305adb1",
+      "bytes": 354411,
+      "verified_from_immutable_object": true,
+      "cited_section_lines": [
+        {
+          "line": 4668,
+          "heading": "## 367. The inherited hard block and an unconditional exact-score separation"
+        },
+        {
+          "line": 4721,
+          "heading": "## 368. Compensated seed twins at the exact original retained pair and score"
+        },
+        {
+          "line": 4815,
+          "heading": "## 369. A one-copy decision consumer and the earlier construction's qualification"
+        },
+        {
+          "line": 4823,
+          "heading": "## 370. Attribution, review, source overlap and outstanding targets"
+        }
+      ]
+    },
+    {
+      "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_VI.md",
+      "sha256": "86dc0efdaf4791c5658b3b4b0224ef6352e0eb61d0d88a4528032ca54042dac8",
+      "bytes": 287221,
+      "verified_from_immutable_object": true,
+      "cited_section_lines": [
+        {
+          "line": 1987,
+          "heading": "## 486. Appendix: signed physical compression with the actual ordinary return"
+        },
+        {
+          "line": 2368,
+          "heading": "## 491. Exact binary environment drift without reference commutation"
+        },
+        {
+          "line": 3016,
+          "heading": "## 504. Any proposed multiplicity quotient: exact Pythagoras and source stability"
+        },
+        {
+          "line": 3040,
+          "heading": "## 505. Weighted resolvent control of the recomputed ordinary benchmark"
+        },
+        {
+          "line": 3078,
+          "heading": "## 506. Strict-score budgets and one common environment-only collective decoder"
+        },
+        {
+          "line": 3270,
+          "heading": "## 511. Appendix: actual entropy retention for the inherited expander"
+        },
+        {
+          "line": 3336,
+          "heading": "## 512. A positive-part integral for the actual lost entropy"
+        },
+        {
+          "line": 3384,
+          "heading": "## 513. Measured Fisher information and collective reverse deficiency"
+        },
+        {
+          "line": 3446,
+          "heading": "## 514. A physical keep-plus-flag construction and the width criterion"
+        },
+        {
+          "line": 3527,
+          "heading": "## 515. Conditional strict twins, provenance and remaining questions"
+        },
+        {
+          "line": 3559,
+          "heading": "## 516. A commutator gap on the retained-traceless blocks"
+        },
+        {
+          "line": 3604,
+          "heading": "## 517. Bell projections bound the logarithmic width rate"
+        },
+        {
+          "line": 3640,
+          "heading": "## 518. A variance deficit for arbitrary joint environmental acquisition"
+        },
+        {
+          "line": 3689,
+          "heading": "## 519. Necessary and sufficient coherent width, with actual entropy and reverse error"
+        },
+        {
+          "line": 3739,
+          "heading": "## 521. Paying for physical erasure with the true removed loss"
+        },
+        {
+          "line": 3794,
+          "heading": "## 522. One flag erases a balanced tracial tail"
+        },
+        {
+          "line": 3907,
+          "heading": "## 523. Conditional compensated twins with a strictly larger score"
+        },
+        {
+          "line": 3933,
+          "heading": "## 524. Attribution and remaining scope"
+        }
+      ]
+    },
+    {
+      "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XXII.md",
+      "sha256": "4fc244bd5a73c79b8ab2bf2ce9d395e1969fb5551da40e1c38b8b0cad55e3df7",
+      "bytes": 193348,
+      "verified_from_immutable_object": true
+    },
+    {
+      "path": "Library/Divergence/meiburg2026relative.md",
+      "sha256": "c41f497cb3a4382d42f3c68a65b7b0bd1188d9c7b1bfc6ee75e2f374953b184a",
+      "bytes": 8312,
+      "verified_from_immutable_object": true
+    },
+    {
+      "path": "Library/QuantumStates/meiburg2026singulartensorrecovery.md",
+      "sha256": "cf1758a8febe81599641a57ae54be12d1c5855d69dc0fb0862e69908968e482e",
+      "bytes": 13021,
+      "verified_from_immutable_object": true
+    }
+  ]
+}

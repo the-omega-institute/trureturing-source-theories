@@ -1,0 +1,505 @@
+FOUR-OUTCOME DECODING OF A COLLAPSING, FILTERED EXPANDER TAIL
+Ordinary finite-dimensional mathematics, 11 December 2026.
+Author: this Codex CLI attempt. No Lean or independent audit is claimed.
+Read-only Theory SHA: 18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5.
+
+RESULT AND ITS EXACT LIMIT
+
+Theorem A below gives an environmental codec of dimension r+4 for an
+arbitrary r-dimensional head and an arbitrarily large filtered expander
+tail of mass theta. It uses the existing completed reference Petz decoder.
+Writing q for the smaller retained population OF THAT TAIL, it proves
+
+  q_dec <= sqrt(160 theta q) sqrt(Delta),
+  0 <= delta := Delta-Delta_T
+       <= theta t^2 B(q)/(2(1-t)),
+  delta/Delta <= 16 B(q)/(5(1-t)),
+  B(q) = 5q/16 + (11/8)q(1-q) log((1-q)/q)/(1-2q).
+
+At q=1/2 the quotient in B is interpreted as 2. These are actual source
+error and Umegaki debit, with the original reference and actual retained
+pair preserved. B(q)=O(q log(1/q)) as q goes to zero. No factor involving
+the smallest eigenvalue of the GLOBAL retained reference is suppressed.
+The source error also has the sharper explicit bound in (A4).
+
+Consequently this tail can be removed at a fixed finite cap on the
+sqrt(Delta) scale through simultaneous loss collapse, marginal collapse,
+and arbitrary environment rank escape. In every bounded N Delta window
+the same decoder has reverse deficiency tending to zero. The tail alone
+has score at most two. If the WHOLE physical input is strict above six,
+the explicit criterion (A9) preserves its strict score; existence of such
+a head or of any above-six input is NOT asserted.
+
+This is a positive result for a specified class. It does not establish
+k(eta) for arbitrary strict inputs, and does not give a strict-excess
+counterexample. It excludes using this particular retained filtering of
+the known balanced expander as an obstruction at marginal collapse.
+
+1. PRECEDENTS AND WHAT IS NOT BEING REPROVED
+
+All Theory locators below mean the SHA printed above, in
+docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING*.md.
+
+* Base Definition 2.1 and Open Problem 8.1 define the actual ordinary
+  return and the open unrestricted retained-qubit coefficient C(2)=6.
+* VI Definition 486.1 and Proposition 486.2 give the completed reference
+  decoder, unchanged marginals, 0<=Delta_T<=Delta, and exact reverse
+  transport of the RECOMPUTED ordinary benchmark.
+* VI Theorem 491.1: for F=I_R tensor Pi, S=sqrt(sigma), K=FS(I-F),
+  t_F=Tr F(rho-Y), j=Tr W K K* - Tr W K* K, the actual binary flag
+  expectation is t_F-j and e_T>=e-2(e/2-t_F)-2 max(j,0).
+  Corollary 491.2 is the conditional two-flag strict-score transfer.
+  The sign and the original joint cut are part of that antecedent.
+* Theory PR #1235, accepted a9c8402f4c2e612920fbeea2ac624f3ee81aa0cc,
+  is already included in the pin. XXII 1178.1 explicitly credits its
+  cap-two semidefinite-block result to VI 491.1--491.2. XXII 1179--1182
+  give the actual-debit/tail/near-flag criteria and the specified-encoder
+  reverse defect >=1/800. That fixture is below six, not an all-encoder
+  obstruction. The inspected Dec11 owner-review and delivery receipt
+  agree with these qualifications.
+* IV 367--370 already give all-small-cap expander recovery obstructions
+  and conditional strict twins, with a separate bounded encoder that
+  preserves strict score. VI 511--515 already prove their entropy loss
+  and positive copywise reverse deficiency on a bounded N Delta window.
+  VI 516--519 also cover joint environmental acquisition. None of these
+  inherited obstruction theorems is a new result of this attempt.
+* VI 504--506 already supply the exact-reference quotient Pythagoras,
+  source stability, and common collective decoder mechanism. Those
+  mechanisms are reused, not claimed as new here. VI 514 uses the same
+  tracial conditional-expectation/Pythagorean
+  mechanism used below, but keeps almost all of the balanced expander
+  environment. Here the dominant retained block has four spectral
+  values: measuring those four values gives a different fixed cap when
+  the retained population q collapses.
+* Sibling Dec11 checkpoints inspected include next-verified-wave-dec11/
+  petz/{weighted-singular-compression-obstruction.txt,
+  full-rank-singular-space-obstruction.txt}. Their prescribed singular
+  truncation fails even in a small-loss N Delta window, but their SAME
+  family has a successful bounded record. Also inspected were
+  next-original-wave-dec11/petz-helstrom-krylov/proof.txt,
+  crossdomain-next-dec11/petz/schur-rank-uniform.txt and
+  continued-frontiers-dec11/petz/physical-amplitude-obstruction.txt.
+  No prescribed-encoder failure is upgraded here to an all-encoder one.
+
+The project Library/Divergence/meiburg2026relative.md supplies supported
+DPI antecedents, and Library/QuantumStates/meiburg2026singulartensorrecovery.md
+supplies product-reference support/tensor-log antecedents. Original
+source landing pages were fetched for Petz quant-ph/0209053, Hastings
+0706.0556, Frenkel 2208.12194 and Junge--Renner--Sutter--Wilde--Winter
+1509.07127; see literature-check.json. Their roles are equality/recovery,
+expander existence, entropy calculus, and the distinction between ordinary
+and averaged recovery. The proof below uses no expander existence theorem:
+it holds for EVERY choice of the unitaries in the displayed construction,
+including the inherited expander choices. The actual construction/gap is
+credited to IV 367, not attributed directly to Hastings. No exhaustive
+current-literature or priority claim is made.
+
+2. PHYSICAL DATA, COMPLETION, AND THE TWO WEIGHTS
+
+Use retained-first order R tensor E with dim R=2. All logarithms are
+natural; ||.||_1 is unhalved and h(A,B)=||A-B||_1/2. A density has trace
+one. Inverses are supported inverses. Let rho,sigma be supported joint
+densities, and define
+
+  P=Tr_E rho, Q=Tr_E sigma, L=Q^(-1/2)P Q^(-1/2), W=L tensor I,
+  Y=sqrt(sigma) W sqrt(sigma),
+  Delta=D(rho||sigma)-D(P||Q), e=||rho-Y||_1.                 (2.1)
+
+Every environmental CPTP T, M=id_R tensor T, preserves P,Q. Set
+rho_T=M rho, sigma_T=M sigma and RECOMPUTE
+
+  Y_T=sqrt(sigma_T)(L tensor I)sqrt(sigma_T),
+  Delta_T=D(rho_T||sigma_T)-D(P||Q), e_T=||rho_T-Y_T||_1.
+
+The inherited decoder, with p_T=supp sigma_T, is
+
+  D_sigma(Z)=sqrt(sigma) M*(sigma_T^(-1/2)Z sigma_T^(-1/2))
+                 sqrt(sigma) + Tr((I-p_T)Z) sigma.          (2.2)
+
+It is CPTP: the first term has trace Tr p_T Z, and the second restores
+the missing trace. The Kraus support relation p_T K sqrt(sigma)=
+K sqrt(sigma) permits cancellation of the supported projections. With
+M*(L tensor I)=L tensor I this proves
+
+  D_sigma(sigma_T)=sigma, D_sigma(Y_T)=Y,
+  0<=Delta_T<=Delta, Delta_T=0 => e_T=0.                    (2.3)
+
+Define q_dec=||rho-D_sigma(rho_T)||_1. Then
+
+  e_T>=e-q_dec.                                           (2.4)
+
+Indeed e<=q_dec+||D_sigma(rho_T-Y_T)||_1<=q_dec+e_T.
+This is a source-reconstruction residual. It is NOT the ordinary score
+residual rho-Y, and does not assume M(Y)=Y_T in general.
+
+For physical scalar or matrix flags A_i=alpha_i rho_i and B_i=beta_i
+sigma_i, the physical score residual is
+
+  F_i=A_i-sqrt(B_i)(L tensor I)sqrt(B_i)
+     = beta_i[(alpha_i/beta_i)rho_i-Y_i],
+  Y_i=sqrt(sigma_i)(L tensor I)sqrt(sigma_i).
+
+Equivalently, on positive-source flags it is
+alpha_i[rho_i-(beta_i/alpha_i)Y_i]. The beta-weighted and alpha-weighted
+normalized residuals are different matrices; their physical weighted
+products agree. Also the SOURCE population of a retained rare sector is
+not its likelihood-weighted RETURN population. In Theorem A's tail these
+two masses are theta q and theta q L_00 respectively. L_00 may diverge.
+No estimate below replaces the second mass by the first. Exact reverse
+transport of Y is what avoids that false substitution.
+
+For a threshold s>0 put delta=Delta-Delta_T and ell=e-e_T. The exact sign
+is
+
+  (e_T^2-s Delta_T)-(e^2-s Delta)
+       = s delta-2e ell+ell^2.                             (2.5)
+
+The actual entropy debit HELPS the output surplus. Decoder bounds are
+sufficient conditions for score retention, not necessary ones.
+
+3. THE FILTERED TAIL, INCLUDING PHYSICAL ATTAINABILITY
+
+Let d>=1, n=4d and define the following matrices on E_h=C^4 tensor C^d:
+
+  D=diag(-3/4,-1/4,1/4,3/4) tensor I_d,
+  R_0=sqrt(I-D^2),
+  C_4=(1/sqrt(3))*[[0,1,1,1],[-1,0,1,-1],
+                    [-1,-1,0,1],[-1,1,-1,0]],
+  U=(C_4 tensor I_d) diag(I_d,V_1,V_2,I_d), C=R_0 U,
+  S=[[D,C],[C*,-U* D U]],                                (3.1)
+
+where V_1,V_2 are arbitrary unitaries of dimension d. Direct multiplication
+gives C_4 C_4*=I, U U*=I, S=S*, S^2=I and Tr_E S=0. For the latter,
+Tr D=Tr U*DU=0 and Tr R_0 U=0 because U has zero diagonal d-by-d blocks.
+The quantitative identities needed below are
+
+  ||D||_1/n=1/2, ||D||_2^2/n=5/16,
+  ||C||_1/n=(sqrt(7)+sqrt(15))/8=:r_bar<=1,
+  ||C||_2^2/n=11/16.                                    (3.2)
+
+Choose 0<q<=1/2, 0<t<1, Q_q=diag(q,1-q), A_q=sqrt(Q_q) tensor I_n,
+and put
+
+  sigma_h=Q_q tensor I_n/n,
+  rho_h=A_q(I+tS)A_q/n=sigma_h+t H_q,
+  H_q=(1/n)*[[qD,sqrt(q(1-q))C],
+             [sqrt(q(1-q))C*,-(1-q)U*DU]].                (3.3)
+
+These are faithful densities, have the SAME actual marginal Q_q and
+satisfy (1-t)sigma_h<=rho_h<=(1+t)sigma_h. No limiting nonpositive
+matrix or unattained asymptotic experiment is used. The tail alone has
+ordinary return sigma_h, loss D(rho_h||sigma_h)>0, and score <=2 by
+Pinsker. The construction is legitimate for unbounded n and q,t tending
+to zero at arbitrary rates. The following theorem does not require any
+relation between n, q and t beyond its displayed inequalities.
+
+4. THEOREM A: A FIXED CAP FOR AN ARBITRARY HEAD PLUS THIS TAIL
+
+Let E=E_c direct_sum E_h, dim E_c=r<infinity. Let A_c,B_c be positive
+subdensities on R tensor E_c, each of trace 1-theta, 0<theta<=1, with
+supp A_c subset supp B_c. If theta=1 omit the head and take r=0. Set
+
+  rho=A_c direct_sum theta rho_h,
+  sigma=B_c direct_sum theta sigma_h.                     (A1)
+
+The head can be correlated, coherent, singular and noncommuting. Define
+the actual global P,Q,L,Y,Delta by (2.1); these are NOT replaced by the
+tail's own Q_q or L_h=I. There is one environmental CPTP T to dimension
+r+4, with the same channel on source and reference, such that
+
+  P_T=P, Q_T=Q, 0<=Delta_T<=Delta,
+  D_sigma(sigma_T)=sigma, D_sigma(Y_T)=Y,
+  M(Y)=Y_T,                                               (A2)
+
+where the last equality holds in this specified class. Its actual
+completed decoder agrees on all physical labels with the explicit
+environmental decoder constructed below. Moreover
+
+  Delta >= theta d_D(t) >= (5/32)theta t^2 >0,
+  d_D(t)=[d(3t/4)+d(t/4)]/2,
+  d(x)=[(1+x)log(1+x)+(1-x)log(1-x)]/2,                   (A3)
+
+  q_dec <= theta t [q+4 r_bar sqrt(q(1-q))]
+          <=5 theta t sqrt(q)
+          <=sqrt(160 theta q) sqrt(Delta),                (A4)
+
+  delta=theta D(rho_h||E_h rho_h)
+       <=theta t^2 B(q)/(2(1-t)),
+  delta/Delta<=16 B(q)/(5(1-t)),                          (A5)
+
+where E_h is the trace-preserving conditional expectation in the proof
+and B is the function in the opening statement. Empty unused output
+sectors can be omitted. Every bound is uniform in d,V_1,V_2, the head's
+spectra, the global likelihood norm and the global retained spectrum.
+
+Proof, construction of the channel and its actual decoder.
+Let P_j=U*(|j><j| tensor I_d)U, j=1,...,4. They are orthogonal rank-d
+projections summing to I_n and are the four spectral projections of
+U*DU. On the tail define
+
+  T_h(X)=sum_j Tr(P_j X)|j><j|,
+  J_h(Z)=sum_j <j|Z|j> P_j/d,
+  E_h(X)=J_h T_h(X)=sum_j [Tr(P_j X)/d] P_j.               (A6)
+
+Both are CPTP by measurement and state preparation. E_h is the unital,
+trace-preserving Hilbert--Schmidt orthogonal conditional expectation
+onto span{P_j}. It fixes I and U*DU. On the full environment first make
+the orthogonal head/tail split, retain the head isometrically, and apply
+T_h to the tail. This is CPTP on ALL environmental matrices; it kills
+cross-summand coherences. Its Kraus operators are the head projection
+and |j><u_ja| for an orthonormal basis (u_ja) of each ran P_j. Their
+adjoint squares sum to I_E. The corresponding environmental J retains
+the head and applies J_h on the tail. This proves the cap and the exact
+retained marginals on every joint input, not just on the selected pair.
+
+For the tail reference, T_h(I_n/n)=I_4/4. In (2.2) its Q_q roots cancel
+and the supported environmental reverse is exactly J_h, independent
+of Q_q. On the head it is the identity on supp B_c. Thus the completed
+ordinary decoder agrees with id_R tensor J on rho_T,sigma_T,Y_T.
+Write E=id_R tensor JT on the actual block-diagonal input. Then E fixes
+sigma, and is a tracial conditional expectation onto the direct sum
+of the full head algebra and B(R) tensor span{P_j}. Since L tensor I
+is also in this algebra, it fixes Y. Direct evaluation of the tail gives
+
+  Y_h,global=theta sqrt(Q_q)L sqrt(Q_q) tensor I_n/n,
+  Y_T,h=theta sqrt(Q_q)L sqrt(Q_q) tensor I_4/4.
+
+Consequently the forward equality in (A2) is also true. The general
+identities (2.3), or these direct formulas, prove the remaining (A2).
+
+Proof of the true-loss lower bound (A3).
+First pinch rho_h in the retained eigenbasis of Q_q. The reference is
+unchanged, so DPI bounds D(rho_h||sigma_h) below by the pinched loss.
+Its two conditionals are (I+tD)/n and (I-tU*DU)/n. D has symmetric
+spectrum, so both conditional divergences are exactly d_D(t), giving
+the same value after weighting by q,1-q. Since d''(x)=1/(1-x^2)>=1,
+d_D(t)>=5t^2/32.
+
+When theta<1, put p_c=Tr_E A_c/(1-theta) and q_c=Tr_E B_c/(1-theta).
+Direct-sum entropy and joint convexity at the retained pair give
+
+  Delta=(1-theta)D(A_c/(1-theta)||B_c/(1-theta))
+            +theta D(rho_h||sigma_h)-D(P||Q)
+       >=(1-theta)[D(A_c/(1-theta)||B_c/(1-theta))
+                         -D(p_c||q_c)]
+            +theta D(rho_h||sigma_h)
+       >=theta d_D(t).
+
+Both head entropies are finite on their support. Their nonnegative
+partial-trace defect justifies the last step. At theta=1 only the tail
+term remains. This proves (A3) without assuming equal GLOBAL marginals.
+
+Proof of the source residual (A4).
+The head is decoded exactly. Since E_h fixes the bottom block U*DU,
+the difference of the tail source and its decoded image has blocks
+
+  (t/n)*[[q(D-E_hD),sqrt(q(1-q))(C-E_hC)],
+          [sqrt(q(1-q))(C-E_hC)*,0]].
+
+Trace-norm contraction gives ||D-E_hD||_1<=2||D||_1=n and
+||C-E_hC||_1<=2||C||_1=2n r_bar. For the latter statement one may use
+trace-norm duality and that E_h is a unital CP self-adjoint expectation,
+or the rank-one coefficient formula in (A6); it applies also to complex
+non-Hermitian C. A Hermitian matrix with off-diagonal B,B* and zero
+diagonal has trace norm 2||B||_1. The block triangle inequality proves
+the first bound of (A4). Since q<=sqrt(q), r_bar<=1 and 1-q<=1, the
+second follows. Squaring it and applying (A3) proves the last bound.
+The benchmark's possibly large likelihood-weighted rare population
+does not enter this source residual.
+
+Proof of the entropy identity and estimate (A5).
+On the tail the decoded source has scalar environmental blocks. Both
+it and sigma_h have the form sum_j X_j tensor P_j/d. The compressed
+states have the same X_j, on one-dimensional flags. The scalar log d
+terms cancel in their relative entropy. The head is unchanged, hence
+
+  D(rho_T||sigma_T)=D(E rho||sigma).
+
+All logarithms of sigma and E rho belong to the expectation algebra
+(on their supports). Trace orthogonality gives the exact Pythagorean
+identity D(rho||sigma)-D(E rho||sigma)=D(rho||E rho). Decomposing the
+two environmental summands cancels their common masses and yields
+delta=theta D(rho_h||E_h rho_h), as stated. This is the ACTUAL removed
+loss; the retained entropy subtraction is the original D(P||Q) on both
+sides. It is not a continuity allowance or an auxiliary Schur loss.
+
+For completeness, let g_Z(X)=Tr X Dlog_Z[X] for Hermitian X and Z>0.
+In an eigenbasis of Z it is the sum of |X_ab|^2 times the logarithmic
+divided difference (log z_a-log z_b)/(z_a-z_b), with 1/z_a on the
+diagonal. It is also the integral of Tr X(Z+s)^(-1)X(Z+s)^(-1) over s>0.
+If Z>=c sigma_h then g_Z(X)<=c^(-1)g_sigma_h(X). One proof expands
+in vectorized matrices: inverse order and the monotonicity of tensor
+products of positive matrices compare the resolvent quadratic forms
+with c^(-2) times the form at sigma_h+s/c, then change variables.
+
+Let X=H_q-E_h H_q. Both rho_h and E_h rho_h are >=(1-t)sigma_h.
+The line segment joining them has the same lower bound. Entropy's
+second derivative on that line is t^2 g_Z(X); its first derivative
+in the Bregman difference is exactly the relative-entropy linear term.
+Taylor's integral formula therefore gives
+
+  D(rho_h||E_h rho_h)
+          <= t^2 g_sigma_h(X)/(2(1-t)).                   (A7)
+
+There is no Taylor remainder and no spectral floor uniform in n,q.
+The retained diagonal weight in g_sigma_h(X) is n/q, while its
+off-diagonal weight is n ell(q), ell(q)=log((1-q)/q)/(1-2q).
+Since E_h is an HS orthogonal projection, (3.2) now gives
+
+  g_sigma_h(X)
+     = (q/n)||D-E_hD||_2^2
+          +[2q(1-q)ell(q)/n]||C-E_hC||_2^2
+     <= 5q/16+(11/8)q(1-q)ell(q)=B(q).                   (A8)
+
+These are two DISTINCT weighted residual contributions, q times the
+diagonal HS residual and q(1-q)ell(q) times the coherent HS residual.
+Replacing the second weight by q is unjustified at collapse: ell(q)
+diverges. This is also distinct from either normalization of the
+physical score residual discussed in Section 2. Equations (A7),(A8)
+prove the entropy upper bound, and (A3) proves the ratio bound. QED.
+
+5. STRICT-SCORE AND COLLECTIVE CONSUMERS
+
+Corollary A.1. Suppose the ACTUAL full pair (A1) satisfies
+e^2>(6+eta)Delta, eta>0. Put
+a_eta=sqrt(6+eta)-sqrt(6+eta/2). If
+
+  sqrt(160 theta q)<=a_eta,                              (A9)
+
+then the cap-r+4 codec has Delta_T>0 and e_T^2/Delta_T>6+eta/2.
+No source rank, tail dimension or global retained floor is assumed.
+Proof: (2.4),(A4) imply e_T>=e-a_eta sqrt(Delta)
+>sqrt(6+eta/2)sqrt(Delta). Zero output loss would contradict (2.3).
+Divide by 0<Delta_T<=Delta. More generally one may use the weaker
+actual-debit criterion
+
+  q_dec/sqrt(Delta)<=sqrt(6+eta)
+                  -sqrt(6+eta/2)sqrt(1-delta/Delta),       (A10)
+
+or directly (2.5), with its POSITIVE debit term. These are sufficient
+conditions; failure of (A9) does not make an obstruction.
+
+Corollary A.2 (explicit reverse deficiency in the true copy window).
+For every N>=1 the SAME decoder tensor power is exact on sigma_T^N
+and Y_T^N, and on the source has half-trace error at most
+
+  h(rho^N,D_sigma^N(rho_T^N))
+     <=sqrt(N delta/2)
+     <=sqrt( [8 B(q)/(5(1-t))] N Delta ).                 (A11)
+
+Here X^N means X tensor ... tensor X. Indeed D_sigma(rho_T)=E rho,
+D(rho||E rho)=delta and additivity plus Pinsker prove the first bound.
+The second is (A5). This is a concrete upper bound for the optimized
+common reverse deficiency of (rho_T^N,Y_T^N) toward (rho^N,Y^N),
+and also for the source/reference experiment. The forward deficiency
+is EXACTLY ZERO because this class has M(Y)=Y_T and M sigma=sigma_T.
+
+For arbitrary arrays with r bounded, n unbounded, q->0, t<=t_*<1 and
+N Delta bounded, B(q)->0 makes (A11) tend to zero. This includes
+Delta->0 and arbitrarily fast environment rank escape. Thus a positive
+bounded-N Delta reverse obstruction cannot survive for THIS family
+and THIS admissible codec. It is an upper bound over all decoders by
+exhibiting one; no inference from small one-copy trace error alone is
+used. The distinct coherent BKM weight in (A8) supplies the needed
+relative-entropy control.
+
+6. NONVACUOUS ARRAYS, THE REFERENCE WEIGHT, AND STRICT ATTAINABILITY
+
+An unconditional fully faithful array is obtained with theta=1, r=0,
+q_j=1/j^2, t_j=1/j, j>=2, and arbitrary d_j->infinity (at any rate).
+Use arbitrary V_1,V_2 or the available inherited expander choices.
+The upper bound
+
+  D(rho_h||sigma_h)<=t^2/(2(1-t))
+
+follows by the same Hessian integration at sigma_h: the BKM form of
+H_q is at most its right-logarithmic quadratic form
+Tr H_q sigma_h^(-1)H_q=1 (use S^2=I). The logarithmic mean dominates
+the harmonic mean, so the eigenbasis inequality is valid. Together
+with (A3), Delta is of order j^(-2), both joint ranks are 2n_j,
+lambda_min(Q)=q_j->0, q_dec/sqrt(Delta)<=sqrt(160)/j, and
+delta/Delta=O(log(j)/j^2). Taking N_j=floor(Lambda/Delta_j) gives
+N_j Delta_j->Lambda>0 and a vanishing reverse deficiency by (A11).
+This is a genuine simultaneous-collapse and rank-escape example.
+Its score is <=2, explicitly outside the strict class.
+
+The two population weights can separate drastically even in (A1).
+For instance take r=1, theta=1/2, B_c=Q_q/2 and A_c=|0><0|/2.
+Then global Q=Q_q and P=diag((1+q)/2,(1-q)/2), so
+L_00=(1+q)/(2q). The tail's source rare mass is q/2->0 while its
+actual return rare mass is (1+q)/4->1/4. The head is supported and
+all reference matrices are faithful. All decoder bounds remain valid.
+This fixture explains why a source-tail estimate alone would NOT
+bound the ordinary return tail. It supplies no strict above-six seed.
+
+Conditional nonemptiness in the strict domain is precise as follows.
+If a faithful finite strict seed (rho_0,sigma_0) of head dimension r
+exists, set xi_q=Q_q tensor I_r/r and
+
+  A_c=rho_0-theta xi_q, B_c=sigma_0-theta xi_q.
+
+For theta<r min(lambda_min rho_0,lambda_min sigma_0), both head blocks
+are positive of mass 1-theta, uniformly in q. Appending the theta tail
+gives EXACTLY the seed's original P,Q. As theta->0, uniformly for
+0<q<=1/2 and 0<t<=t_*<1, the head roots/logarithms and the actual
+retained likelihood converge to the seed's, the tail loss is bounded
+by theta t_*^2/(2(1-t_*)), and its source/return norms are O(theta).
+For the return use theta Tr(Q_q L)<=theta ||L||; L is the fixed seed
+likelihood. Thus true loss and error converge to the seed's uniformly,
+and a strict margin persists for sufficiently small fixed theta.
+For that theta, taking q small enough for (A9) proves strict-score
+retention for arbitrarily large n using cap r+4. This is conditional
+on a supplied seed, not a construction of one. The global seed Q
+stays fixed in this illustration. If a variable strict head is used
+to make GLOBAL Q collapse as well, its physical positivity and strict
+score must be supplied; Theorem A itself needs no global floor.
+
+7. THE EXACT OBLIGATION STILL OPEN
+
+The unrestricted DECODER assertion at the strict-transfer coefficient
+must first be distinguished from score-only localization. Define U to
+mean: for every eta>0 there is a finite k(eta) such that every supported
+retained-qubit pair with e^2>(6+eta)Delta>0 has an environmental codec
+of that cap with q_dec<=a_eta sqrt(Delta). IV Theorem 368.1 ALREADY
+proves the following implication: existence of one finite seed with
+score >6 implies failure of U, for one positive margin eta chosen in
+that theorem. Indeed its hard twins at every cap have
+q_dec>=theta g/2>a_eta sqrt(Delta). Conversely absence of all strict
+seeds makes U vacuously true. Thus U is equivalent to exclusion of
+strict seeds (and, with the established sharp lower bound, to C(2)=6).
+This logical reduction is inherited, not a new resolution of C(2).
+It concerns the displayed small coefficient a_eta; it does not rule
+out a coarse decoder with a larger error coefficient.
+
+Score-only localization using the HELPFUL actual debit is a genuinely
+different remaining question: does every such strict input admit a
+uniform-cap environmental CPTP map with recomputed output score
+>6+eta/2? IV 368's specified encoder itself preserves strict score
+while failing the decoder budget, so its decoder obstruction does not
+answer that question. Neither does the positive result of this note.
+Theorem A requires a reducing head/tail decomposition, an r bounded
+independently of the input, a tracial environmental reference on the
+tail, and a four-spectral-value dominant retained block as in (3.1).
+Nothing here proves that arbitrary strict inputs admit this structure
+or approximation to it with the required weighted errors. Reference
+coherence between these environmental summands, arbitrary dominant
+spectral complexity, and arbitrary correlated sources remain outside
+the theorem. A strict all-encoder obstruction at simultaneous GLOBAL
+marginal collapse and a specified small-loss copy window also remains
+unconstructed here; inherited fixed-margin/fixed-loss strict twins
+and balanced low-score small-loss expanders have their stated scopes.
+
+The downstream gain is therefore specific: the known balanced-expander
+obstruction, including its tensor experiment, cannot simply be retained-
+filtered to supply that missing collapse obstruction. Its filtered tail
+has the explicit fixed-cap reverse (A6),(A11), and can be attached to
+any bounded head without changing the proof or introducing ||L||.
+This is stronger than showing failure of a particular truncation rule,
+and weaker than settling general strict-excess localization or C(2)=6.
+
+Verification: replay.py checks the complex finite matrices and decoder
+identities exactly in symbolic arithmetic, including the actual global
+likelihood, both weights, and the HS constants. It also gives directed
+scalar enclosures for B(q) and the copy-window bound. Analytic arguments
+above establish all quantifiers and the entropy inequalities; finite
+fixtures do not certify expander gaps, strict seeds, or novelty.

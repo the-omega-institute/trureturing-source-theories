@@ -1,0 +1,189 @@
+{
+  "base": "1105aa3e4ac98693e9ed570ce4c927d17914d563",
+  "source_id": "ordinary-petz-marginal-noise-and-boundary-testing-continuation-xxii",
+  "source_path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XXII.md",
+  "prior_source_bytes": 193348,
+  "prior_source_sha256": "4fc244bd5a73c79b8ab2bf2ce9d395e1969fb5551da40e1c38b8b0cad55e3df7",
+  "append_bytes": 30335,
+  "append_sha256": "d51e3758e876f8a45d090ff2a09950b7e590c222dff940053f2d302994add75d",
+  "separator_hex": "0a",
+  "combined_source_sha256": "a44da008da0f5328f5853e31888952f1c4dc6d8a3b69c38e8007b3c78ebaa265",
+  "combined_source_bytes": 223684,
+  "combined_source_lines": 3958,
+  "sections": [
+    1185,
+    1186,
+    1187,
+    1188,
+    1189
+  ],
+  "sparse_cas_paths": 131,
+  "reviewed_manifests_verified": true,
+  "publication": "Ordinary Petz Continuation XXII, sections 1185-1189",
+  "status": "ordinary mathematical proof; Lean/kernel formalization and frozen coverage pending",
+  "roles": {
+    "author": "Supplied Codex CLI author, exact proof.txt and exact replay.py preserved in author/.",
+    "independent_audit": "Supplied independent Codex CLI audit approving Theorem A and Corollaries A.1-A.2 with explicit scope and novelty qualifications; exact bytes and execution evidence in audit/.",
+    "editorial_preparation": "Supplied single Codex CLI rendering, exact appendix SHA-256 recorded in preparation-envelope.json; not a new review.",
+    "publication_owner": "One Codex CLI implementation attempt; current canonical source/hash reconciliation, exact appended bytes, fresh replay of both bundled unchanged scripts, native scoped ingestion/readbacks, protected PR and merged-byte/dev-workflow/Requests verification. No new reviewer, Pro, delegation or Lean."
+  },
+  "scope": "Reducing equal-mass head/tail split; bounded supported head; tracial environmental tail reference; displayed four-valued dominant block. Per-copy cap r+4; tensor cap (r+4)^N. Uniform bounded-N Delta reverse limit requires t<=t_*<1. Strict consumer assumes an actual strictly super-six full pair; no strict seed or unrestricted C(2) conclusion.",
+  "reference_and_benchmark": "Actual global P,Q,L and recomputed ordinary return Y_T. Completed reference reverse is exact on sigma_T and Y_T; class-specific forward benchmark transport M(Y)=Y_T. Source and return rare populations remain distinct.",
+  "antecedents": [
+    "IV Theorem 368.1: inherited conditional decoder-budget obstruction and cap r+1 strict-score encoder.",
+    "VI 486.1-486.2: completed reference decoder; VI 491.1-491.2: inherited conditional cap-two strict transfer.",
+    "VI 504-506 and 514: entropy, Hessian and common tensor mechanisms; VI 521.1 signed surplus and 525.1 physical normalization.",
+    "XXII 1177-1184 / Theory #1235: previous scoped supplement."
+  ],
+  "source_reconciliation": "The six immutable sources recorded in author/pinned-sources.json and audit/source-verification.json match canonical base 1105aa3e4ac98693e9ed570ce4c927d17914d563 byte-for-byte; historical pins and original input paths remain unchanged in the archived artifacts.",
+  "reproduce": {
+    "requirements": "Python 3 with SymPy 1.14.0; run from repository root with assertions enabled. Independent replay reads bundled audit/author-replay-stdout.json. No network, Lean or new checkout required.",
+    "commands": [
+      "python3 -B replay/petz-filtered-tail-1185/author/replay.py",
+      "python3 -B replay/petz-filtered-tail-1185/audit/independent_check.py"
+    ],
+    "finite_boundary": "6031 author scalar/entry checks plus 1608 independent equalities and directed rational scalar bounds. Finite checks supplement ordinary quantified proofs; no expander-gap or strict-seed certification."
+  },
+  "request_tracking": {
+    "repository": "the-omega-institute/trureturing-requests",
+    "issue": 1751,
+    "scope_check": "OPEN retained-rank-two finite-CPTP coefficient issue; previous scoped Theory supplements. Add exact theorem 1186.1 and tensor corollary 1187.2 as a PENDING scoped supplement, preserve original coefficient/Blueprint target. Issue 1152 remains a separate specified binary Gibbs obstruction, not resolved here."
+  },
+  "files": {
+    "audit/audit.txt": {
+      "bytes": 15549,
+      "sha256": "75643dc9cea02f1de44fcb4e13f1594af34e85f1926aed85f343b147a26c4a86"
+    },
+    "audit/author-replay-receipt.json": {
+      "bytes": 141,
+      "sha256": "1866a17909c6e6b9e0922207e71925bcc276a2ed685af74c95792793b81bf9fd"
+    },
+    "audit/author-replay-stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "audit/author-replay-stdout.json": {
+      "bytes": 1988,
+      "sha256": "5fe399f2f3518de494ca9025302c337dd5417674c796d9f0a1f3908d237d7ddd"
+    },
+    "audit/evidence-manifest.json": {
+      "bytes": 1494,
+      "sha256": "a1321d44c5275b4d7a6804db94d1670d451c9ad76600c52c4027852c297e0a63"
+    },
+    "audit/independent-output.json": {
+      "bytes": 869,
+      "sha256": "364c7a6a83bf6a19b2f114da111bb31d98194f498f1e1ad5316e61924365bc74"
+    },
+    "audit/independent-receipt.json": {
+      "bytes": 285,
+      "sha256": "4877da677d44ea37a3a84e63223d793e44e748d45dae1230035292c2ef5c937a"
+    },
+    "audit/independent-stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "audit/independent_check.py": {
+      "bytes": 7842,
+      "sha256": "ec90d1d17287c228b183b41601ee4c41d678aa7284e8d8a6a06b380302d496b5"
+    },
+    "audit/input-manifest.json": {
+      "bytes": 757,
+      "sha256": "fcee0606838dcbda553627e1dc2b751fcef33f016120820feff9ca3820f33b74"
+    },
+    "audit/source-verification.json": {
+      "bytes": 4775,
+      "sha256": "fe2e746cf81ffb399ffe02c129e3bfab0c73467e218cde94cf1ee4c050a99e90"
+    },
+    "author/literature-check.json": {
+      "bytes": 11416,
+      "sha256": "00aa228d984cf7424232e106fd026aae4440019014fbbeb4475f3b503614a513"
+    },
+    "author/pinned-sources.json": {
+      "bytes": 1352,
+      "sha256": "8cdda634fbeed2b7941648f25e72f0b2d1e3c06c2df82ba048aa847fdc67db1b"
+    },
+    "author/proof.txt": {
+      "bytes": 25466,
+      "sha256": "29702b7a65c83bd2f803d89a0f0ab92f707b30e4bfcd3cdb7809876369b5efef"
+    },
+    "author/replay-output.json": {
+      "bytes": 1988,
+      "sha256": "5fe399f2f3518de494ca9025302c337dd5417674c796d9f0a1f3908d237d7ddd"
+    },
+    "author/replay.py": {
+      "bytes": 9444,
+      "sha256": "4734e2bb11306130c36d652f4a33e5064cfb736230e7610e762b5602ef0967b4"
+    },
+    "preparation-envelope.json": {
+      "bytes": 6485,
+      "sha256": "392ad2d2ecf35d69a8ad8630fdcee591b9948b3f276343d0e8686408756e71bd"
+    },
+    "publication-checks.json": {
+      "bytes": 3840,
+      "sha256": "f2b1377a4a83aa9b5f2e8d2c9f8bf2885201a4b8a7d0acc6755a9ecc4be62a7f"
+    },
+    "publication-replay-receipt.json": {
+      "bytes": 718,
+      "sha256": "808adda31eb98fcbc6ff22d5a5d308279effead7a977102b9d35fb4499ef679a"
+    },
+    "publication-source-reconciliation.json": {
+      "bytes": 2071,
+      "sha256": "b809236460412960c9740a2291ad63f78ceb34541849adb41a66c05e9e88bf88"
+    }
+  },
+  "native_intake": {
+    "first_ingest": "INGEST residual_open_added=15 skipped_existing=81 coarse_fallbacks=0 open_genres=0 cas_objects_written=21 ledger_changed=true",
+    "second_ingest": "INGEST residual_open_added=0 skipped_existing=89 coarse_fallbacks=0 open_genres=0 cas_objects_written=0 ledger_changed=false",
+    "second_ingest_all_scoped_ledger_and_cas_bytes_unchanged": true,
+    "preservation": {
+      "existing_context_records_extended": 87,
+      "existing_context_versions_preserved": 450,
+      "other_existing_ledger_records_unchanged": 88
+    },
+    "all_15_new_atoms_have_exact_source_slices": true,
+    "all_15_new_atom_ids_have_no_prior_global_registration": true,
+    "formalization_targets": [
+      {
+        "atom_id": "1880186cbde22e24943a21f0bfd931b149d859a1a1d2bd0543c048d18ff17059",
+        "lead": "**theorem 1186.1 (four-outcome filtered-tail codec).** Let $d\\ge1$,",
+        "bytes": 10711,
+        "context_path": "Meta/Digestion/backfill/ordinary-petz-marginal-noise-and-boundary-testing-continuation-xxii/context/1880186cbde22e24943a21f0bfd931b149d859a1a1d2bd0543c048d18ff17059.json",
+        "exact_source_slice": true,
+        "prior_registration_collisions": 0,
+        "native_show_atom_exact": true,
+        "native_atom_context_exact": true
+      },
+      {
+        "atom_id": "a5daaf7fc7badf7115ec1d2ebc89606d506eaa999c0db0eba98c6358b5949026",
+        "lead": "**corollary 1187.2 (explicit common reverse in a bounded true-loss window).**",
+        "bytes": 2089,
+        "context_path": "Meta/Digestion/backfill/ordinary-petz-marginal-noise-and-boundary-testing-continuation-xxii/context/a5daaf7fc7badf7115ec1d2ebc89606d506eaa999c0db0eba98c6358b5949026.json",
+        "exact_source_slice": true,
+        "prior_registration_collisions": 0,
+        "native_show_atom_exact": true,
+        "native_atom_context_exact": true
+      },
+      {
+        "atom_id": "d30225c204752fc93a12af74acc3f9e264248a0908a8b50cb108c5c1d5570ad7",
+        "lead": "**proposition 1188.1 (faithful simultaneous-collapse arrays below six).**",
+        "bytes": 1466,
+        "context_path": "Meta/Digestion/backfill/ordinary-petz-marginal-noise-and-boundary-testing-continuation-xxii/context/d30225c204752fc93a12af74acc3f9e264248a0908a8b50cb108c5c1d5570ad7.json",
+        "exact_source_slice": true,
+        "prior_registration_collisions": 0,
+        "native_show_atom_exact": true,
+        "native_atom_context_exact": true
+      },
+      {
+        "atom_id": "dbb110e323edafe884ac2f8d5949bc6864292697037791cd2289f0e7a568d021",
+        "lead": "**corollary 1187.1 (strict transfer under a supplied premise).** For the",
+        "bytes": 1196,
+        "context_path": "Meta/Digestion/backfill/ordinary-petz-marginal-noise-and-boundary-testing-continuation-xxii/context/dbb110e323edafe884ac2f8d5949bc6864292697037791cd2289f0e7a568d021.json",
+        "exact_source_slice": true,
+        "prior_registration_collisions": 0,
+        "native_show_atom_exact": true,
+        "native_atom_context_exact": true
+      }
+    ],
+    "lean_kernel_or_frozen_coverage_claimed": false
+  }
+}

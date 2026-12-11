@@ -1,0 +1,22 @@
+**产地。** The ordinary argument is by the Codex CLI author identified in
+`petz-decoder/proof.txt`; the separate Codex CLI audit in
+`petz-tail-audit/audit.txt` approves the restricted theorem and both
+corollaries with scope and novelty qualifications. The sequence was author
+proof, independent audit, then this single Codex CLI editorial rendering.
+This preparation uses the local `theory-volume-template` and
+`codex-theory-ingest` instructions in the runner's implementation stage.
+No additional reviewer, Pro or delegation was used for this rendering;
+the supplied audit is not represented as a new review or a different-model
+consensus. Original author/reviewer bytes and source licenses remain at
+their supplied durable paths; no authorship is reassigned.
+
+Reviewed byte identities (SHA-256; file names relative to the supplied
+`continuation-dec12` input directory) are:
+
+| Input | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `petz-decoder/proof.txt` | 25466 | `29702b7a65c83bd2f803d89a0f0ab92f707b30e4bfcd3cdb7809876369b5efef` |
+| `petz-decoder/replay.py` | 9444 | `4734e2bb11306130c36d652f4a33e5064cfb736230e7610e762b5602ef0967b4` |
+| `petz-tail-audit/audit.txt` | 15549 | `75643dc9cea02f1de44fcb4e13f1594af34e85f1926aed85f343b147a26c4a86` |
+| `petz-tail-audit/independent_check.py` | 7842 | `ec90d1d17287c228b183b41601ee4c41d678aa7284e8d8a6a06b380302d496b5` |
+

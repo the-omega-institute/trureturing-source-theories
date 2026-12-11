@@ -1,0 +1,22 @@
+{
+  "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+  "sympy": "1.14.0",
+  "results": [
+    {
+      "script": "replay/petz-filtered-tail-1185/author/replay.py",
+      "exit_code": 0,
+      "matches_supplied_json": true,
+      "elapsed_seconds": 22.732,
+      "stdout_sha256": "5fe399f2f3518de494ca9025302c337dd5417674c796d9f0a1f3908d237d7ddd",
+      "stderr_bytes": 0
+    },
+    {
+      "script": "replay/petz-filtered-tail-1185/audit/independent_check.py",
+      "exit_code": 0,
+      "matches_supplied_json": true,
+      "elapsed_seconds": 5.567,
+      "stdout_sha256": "364c7a6a83bf6a19b2f114da111bb31d98194f498f1e1ad5316e61924365bc74",
+      "stderr_bytes": 0
+    }
+  ]
+}

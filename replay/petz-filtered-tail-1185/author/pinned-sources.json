@@ -1,0 +1,36 @@
+{
+  "pin": "18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5",
+  "read_only": true,
+  "sources": [
+    {
+      "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md",
+      "sha256": "62dc6d586d3401efda8804165990de1eb2cf9bd31974cad63f6af8d4b57b5de8",
+      "bytes": 481627
+    },
+    {
+      "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_IV.md",
+      "sha256": "c1aef273c43136d3e1515c66bd0a7daf571b7e05b7ba8abe5b84c0991305adb1",
+      "bytes": 354411
+    },
+    {
+      "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_VI.md",
+      "sha256": "86dc0efdaf4791c5658b3b4b0224ef6352e0eb61d0d88a4528032ca54042dac8",
+      "bytes": 287221
+    },
+    {
+      "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XXII.md",
+      "sha256": "4fc244bd5a73c79b8ab2bf2ce9d395e1969fb5551da40e1c38b8b0cad55e3df7",
+      "bytes": 193348
+    },
+    {
+      "path": "Library/Divergence/meiburg2026relative.md",
+      "sha256": "c41f497cb3a4382d42f3c68a65b7b0bd1188d9c7b1bfc6ee75e2f374953b184a",
+      "bytes": 8312
+    },
+    {
+      "path": "Library/QuantumStates/meiburg2026singulartensorrecovery.md",
+      "sha256": "cf1758a8febe81599641a57ae54be12d1c5855d69dc0fb0862e69908968e482e",
+      "bytes": 13021
+    }
+  ]
+}

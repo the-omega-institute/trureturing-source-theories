@@ -3287,3 +3287,671 @@ replace that family's all-encoder, copywise or collective quantifiers.
 Both requests and unrestricted Base Open Problem 8.1 remain outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+## 1185. Four-outcome decoding of a collapsing filtered expander tail
+
+This append renders Theorem A and Corollaries A.1–A.2 of the 11 December
+2026 manuscript `petz-decoder/proof.txt`, with the qualifications of the
+independent `petz-tail-audit/audit.txt`. It supplies a positive codec for
+a specified reducing head/tail class: the head has bounded environmental
+dimension, the tail reference is environmentally tracial, and the tail's
+dominant retained block has four spectral values. The source reconstruction
+error and the actual Umegaki debit vanish on their respective loss scales
+as the tail's retained population collapses. No earlier claim is amended.
+
+All Theory locators in this append refer to
+[`88a0f6fefcc0336b510499074308610a5435762b`](https://github.com/the-omega-institute/trureturing-source-theories/tree/88a0f6fefcc0336b510499074308610a5435762b/docs/develop/theory).
+As in the [#1235 publication](https://github.com/the-omega-institute/trureturing-source-theories/pull/1235),
+**Base** denotes `ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md`,
+and **VI**, for example, denotes its `_CONTINUATION_VI.md` volume.
+The latest location at this pin is XXII §1184. This prepared append follows
+its final append anchor, with provisional consecutive §§1185–1189; preparation
+does not reserve these numbers. The six cited manuscript/Library files are
+byte-identical to the author/audit pin
+`18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5`.
+
+Use retained-first order $R\otimes E$, with $R=\mathbb C^2$, natural
+logarithms, unhalved trace norm, and $h(A,B)=\|A-B\|_1/2$. A density has
+trace one; inverses and logarithms are evaluated on their supports.
+For densities with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$,
+put
+
+$$
+\begin{gathered}
+P=\operatorname{Tr}_E\rho,\qquad Q=\operatorname{Tr}_E\sigma,\qquad
+L=Q^{-1/2}PQ^{-1/2},\qquad W=L\otimes I_E,\\
+Y=\sqrt\sigma W\sqrt\sigma,\qquad
+e=\|\rho-Y\|_1,\qquad
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+\end{gathered} \tag{1185.1}
+$$
+
+Here $D(A\Vert B)=\operatorname{Tr}A(\log A-\log B)$ on supported
+positive matrices. For an environmental CPTP map $T$ put
+$M=\mathrm{id}_R\otimes T$, $\rho_T=M\rho$, $\sigma_T=M\sigma$ and
+recompute the ordinary return:
+
+$$
+Y_T=\sqrt{\sigma_T}(L\otimes I_{E_T})\sqrt{\sigma_T},\qquad
+e_T=\|\rho_T-Y_T\|_1,\qquad
+\Delta_T=D(\rho_T\Vert\sigma_T)-D(P\Vert Q),\qquad
+\delta=\Delta-\Delta_T.
+\tag{1185.2}
+$$
+
+The actual global $P,Q,L$ are unchanged by $T$, even on inputs other than
+the selected pair. Both returns have trace $\operatorname{Tr}LQ=1$.
+The general inherited identities are $0\le\Delta_T\le\Delta$ and
+$\Delta_T=0\Rightarrow\rho_T=Y_T$ (VI 486.1–486.2). In general
+$M(Y)$ need not be $Y_T$.
+
+The completed reference decoder is the inherited supported Petz map,
+with a specified ambient completion. Writing $p_T=\operatorname{supp}\sigma_T$,
+set
+
+$$
+\mathcal D_\sigma(Z)=\sqrt\sigma\,
+ M^*(\sigma_T^{-1/2}Z\sigma_T^{-1/2})\sqrt\sigma
+ +\operatorname{Tr}((I-p_T)Z)\sigma.
+\tag{1185.3}
+$$
+
+Both terms are CP. The adjoint of the first takes identity to
+$\sigma_T^{-1/2}M(\sigma)\sigma_T^{-1/2}=p_T$, so its trace is
+$\operatorname{Tr}p_T Z$; the second supplies the missing trace.
+Thus this map is CPTP on the ambient output algebra, including singular
+references. If $K_a=I_R\otimes V_a$ are Kraus operators of $M$, positivity
+of $\sigma_T=\sum_aK_a\sigma K_a^*$ gives
+$p_TK_a\sqrt\sigma=K_a\sqrt\sigma$. This cancels the supported
+projections in (1185.3). Moreover
+$(L\otimes I_{E_T})K_a=K_a(L\otimes I_E)$ and
+$M^*(L\otimes I_{E_T})=L\otimes I_E$. Consequently
+
+$$
+\mathcal D_\sigma(\sigma_T)=\sigma,\qquad
+\mathcal D_\sigma(Y_T)=Y,\qquad
+q_{\rm dec}:=\|\rho-\mathcal D_\sigma(\rho_T)\|_1,
+\qquad e_T\ge e-q_{\rm dec}.
+\tag{1185.4}
+$$
+
+The last inequality follows by the triangle inequality and CPTP trace
+contraction applied to $\rho_T-Y_T$. It concerns source reconstruction,
+not the score residual $\rho-Y$.
+
+The physical normalization distinction of VI 525.1 remains in force.
+On a flag with source $A_i=\alpha_i\rho_i$ and reference
+$B_i=\beta_i\sigma_i$, define
+$Y_i=\sqrt{\sigma_i}(L\otimes I)\sqrt{\sigma_i}$. For positive weights,
+
+$$
+A_i-\sqrt{B_i}(L\otimes I)\sqrt{B_i}
+=\beta_i[(\alpha_i/\beta_i)\rho_i-Y_i]
+=\alpha_i[\rho_i-(\beta_i/\alpha_i)Y_i].
+\tag{1185.5}
+$$
+
+The normalized bracketed matrices differ; only the weighted physical
+products agree. In the tail below, the source rare mass is $\theta q$
+whereas the return rare mass is $\theta qL_{00}$. The proof never
+substitutes one for the other.
+
+## 1186. The explicit cap and its source-error and actual-debit bounds
+
+**theorem 1186.1 (four-outcome filtered-tail codec).** Let $d\ge1$,
+$n=4d$, and let $V_1,V_2$ be arbitrary unitary $d\times d$ matrices.
+On $E_h=\mathbb C^4\otimes\mathbb C^d$ define
+
+$$
+\begin{gathered}
+D=\operatorname{diag}(-3/4,-1/4,1/4,3/4)\otimes I_d,\qquad
+R_0=\sqrt{I_n-D^2},\\
+C_4=\frac1{\sqrt3}
+\begin{pmatrix}0&1&1&1\\-1&0&1&-1\\-1&-1&0&1\\-1&1&-1&0\end{pmatrix},\\
+U=(C_4\otimes I_d)\operatorname{diag}(I_d,V_1,V_2,I_d),\qquad
+C=R_0U,\qquad
+S=\begin{pmatrix}D&C\\C^*&-U^*DU\end{pmatrix}.
+\end{gathered} \tag{1186.1}
+$$
+
+Choose $0<q\le1/2$, $0<t<1$, put $Q_q=\operatorname{diag}(q,1-q)$,
+$A_q=\sqrt{Q_q}\otimes I_n$, and set
+
+$$
+\begin{aligned}
+\sigma_h&=Q_q\otimes I_n/n,\\
+\rho_h&=A_q(I_{2n}+tS)A_q/n=\sigma_h+tH_q,\\
+H_q&=\frac1n\begin{pmatrix}
+qD&\sqrt{q(1-q)}C\\
+\sqrt{q(1-q)}C^*&-(1-q)U^*DU
+\end{pmatrix}.
+\end{aligned} \tag{1186.2}
+$$
+
+Let $E=E_c\oplus E_h$, $\dim E_c=r<\infty$. For $0<\theta<1$, let
+$A_c,B_c$ be positive operators on $R\otimes E_c$, each of trace
+$1-\theta$, with $\operatorname{supp}A_c\subseteq\operatorname{supp}B_c$.
+They may be singular, correlated and noncommuting. Define
+$\rho=A_c\oplus\theta\rho_h$ and
+$\sigma=B_c\oplus\theta\sigma_h$. For $\theta=1$ omit the head and
+take $r=0$. Use their actual global quantities (1185.1), not the isolated
+tail likelihood $I_R$.
+
+There is an environmental CPTP map to dimension $r+4$ and a CPTP reverse
+such that the completed decoder (1185.3) satisfies
+
+$$
+\begin{gathered}
+P_T=P,\quad Q_T=Q,\quad 0\le\Delta_T\le\Delta,\quad
+\mathcal D_\sigma(\sigma_T)=\sigma,\quad
+\mathcal D_\sigma(Y_T)=Y,\quad M(Y)=Y_T,\\
+\Delta\ge\theta d_D(t)\ge\frac5{32}\theta t^2>0,\qquad
+ d_D(t)=\frac{d(3t/4)+d(t/4)}2,\\
+ d(x)=\frac{(1+x)\log(1+x)+(1-x)\log(1-x)}2,\\
+q_{\rm dec}\le\theta t\left[q+4\bar r\sqrt{q(1-q)}\right]
+\le5\theta t\sqrt q\le\sqrt{160\theta q}\sqrt\Delta,
+\qquad \bar r=\frac{\sqrt7+\sqrt{15}}8\le1,\\
+\delta=\theta D(\rho_h\Vert\mathcal E_h\rho_h)
+\le\frac{\theta t^2B(q)}{2(1-t)},\qquad
+\frac\delta\Delta\le\frac{16B(q)}{5(1-t)},\\
+B(q)=\frac{5q}{16}+\frac{11}{8}q(1-q)\ell(q),\qquad
+\ell(q)=\frac{\log((1-q)/q)}{1-2q},\qquad \ell(1/2)=2.
+\end{gathered} \tag{1186.3}
+$$
+
+Here $\mathcal E_h$ is the expectation constructed in the proof, extended
+as identity on the retained factor when acting on joint matrices.
+All bounds are uniform in $d,V_1,V_2$, the head spectra, $\|L\|$ and
+the smallest eigenvalue of the global retained reference. In particular
+$B(q)=O(q\log(1/q))$ as $q\downarrow0$. No expander-gap hypothesis is
+required; inherited expander choices are among the allowed unitaries.
+
+Proof. First verify physical attainability. Direct multiplication gives
+$C_4C_4^*=I_4$, hence $U$ is unitary. Since $R_0$ commutes with $D$,
+$S=S^*$ and $S^2=I_{2n}$. Its diagonal retained traces vanish because
+$\operatorname{Tr}D=\operatorname{Tr}U^*DU=0$. The diagonal
+$d\times d$ blocks of $U$ vanish, so $\operatorname{Tr}R_0U=0$ also.
+Thus $\operatorname{Tr}_{E_h}S=0$. Both tail states are faithful
+densities with actual marginal $Q_q$, and
+
+$$
+(1-t)\sigma_h\le\rho_h\le(1+t)\sigma_h,\qquad
+\frac{\|D\|_1}{n}=\frac12,\quad
+\frac{\|D\|_2^2}{n}=\frac5{16},\quad
+\frac{\|C\|_1}{n}=\bar r,\quad
+\frac{\|C\|_2^2}{n}=\frac{11}{16}.
+\tag{1186.4}
+$$
+
+For the channel, let $P_j=U^*(|j\rangle\langle j|\otimes I_d)U$,
+$j=1,\ldots,4$. These are orthogonal rank-$d$ projections summing to
+$I_n$, the spectral projections of $U^*DU$. Set
+
+$$
+\begin{aligned}
+T_h(X)&=\sum_{j=1}^4\operatorname{Tr}(P_jX)|j\rangle\langle j|,\\
+J_h(Z)&=\sum_{j=1}^4\langle j|Z|j\rangle P_j/d,\\
+\mathcal E_h(X)=J_hT_h(X)&=\sum_{j=1}^4
+ \frac{\operatorname{Tr}(P_jX)}dP_j.
+\end{aligned} \tag{1186.5}
+$$
+
+Measurement and state preparation make $T_h,J_h$ CPTP.
+Their composite is the unital trace-preserving Hilbert–Schmidt orthogonal
+conditional expectation onto $\operatorname{span}\{P_j\}$. It fixes
+$I_n$ and $U^*DU$.
+On the whole environment, first measure the orthogonal head/tail split,
+retain the head isometrically, and apply $T_h$ to the tail. This defines
+$T$ on all matrices, discarding cross-summand coherences. A Kraus family
+is the head projection into the output head and
+$|j\rangle\langle u_{ja}|$, for an orthonormal basis $(u_{ja})_{a=1}^d$
+of each $\operatorname{ran}P_j$; their adjoint products sum to $I_E$.
+The output dimension is $r+4$. Define $J$ by the reverse split, retaining
+the head and applying $J_h$ on tail labels; it too is CPTP on all output
+matrices. Write $\mathcal E=\mathrm{id}_R\otimes JT$.
+
+Environmental trace preservation proves the marginal assertion for every
+joint input. On the selected pair, $\mathcal E$ fixes $\sigma$ and is
+the tracial expectation onto the direct sum of the full head algebra and
+$\mathcal B(R)\otimes\operatorname{span}\{P_j\}$. On the tail,
+$T_h(I_n/n)=I_4/4$. Substitution in the supported term of (1185.3)
+cancels the $Q_q$ roots and gives $\mathrm{id}_R\otimes J_h$;
+on the head it is identity on $\operatorname{supp}B_c$. Source support
+containment and the outside reference roots put $\rho_T,\sigma_T,Y_T$
+in these supported sectors. Consequently
+
+$$
+\mathcal D_\sigma(\rho_T)=\mathcal E\rho,\qquad
+\mathcal D_\sigma(\sigma_T)=\sigma,\qquad
+\mathcal D_\sigma(Y_T)=Y.
+\tag{1186.6}
+$$
+
+Agreement with $\mathrm{id}_R\otimes J$ is asserted on these physical
+labels; the ambient completed decoder need not agree with it on arbitrary
+off-support operators. Direct evaluation of the actual tail return gives
+
+$$
+Y_{h,\mathrm{global}}=
+\theta\sqrt{Q_q}L\sqrt{Q_q}\otimes I_n/n,\qquad
+Y_{T,h}=\theta\sqrt{Q_q}L\sqrt{Q_q}\otimes I_4/4.
+\tag{1186.7}
+$$
+
+The head is unchanged. Thus this class also has the forward identity
+$M(Y)=Y_T$, while $\mathcal E(Y)=Y$. The remaining general decoder and
+entropy assertions follow from (1185.3)–(1185.4).
+
+To bound the true loss below, pinch the tail source in the retained
+$Q_q$ eigenbasis. The reference is fixed, so DPI bounds its divergence
+below by that of the pinched source. Its two conditional states are
+$(I+tD)/n$ and $(I-tU^*DU)/n$. The spectrum of $D$ is symmetric, so each
+conditional divergence is exactly $d_D(t)$. Since $d(0)=d'(0)=0$ and
+$d''(x)=1/(1-x^2)\ge1$, one obtains $d_D(t)\ge5t^2/32$.
+For $\theta<1$, write
+$p_c=\operatorname{Tr}_{E_c}A_c/(1-\theta)$ and
+$q_c=\operatorname{Tr}_{E_c}B_c/(1-\theta)$. Direct-sum entropy and
+joint convexity at the actual retained pair give
+
+$$
+\begin{aligned}
+\Delta
+&=(1-\theta)D\left(\frac{A_c}{1-\theta}\middle\Vert
+                         \frac{B_c}{1-\theta}\right)
+  +\theta D(\rho_h\Vert\sigma_h)-D(P\Vert Q)\\
+&\ge(1-\theta)\left[
+D\left(\frac{A_c}{1-\theta}\middle\Vert\frac{B_c}{1-\theta}\right)
+-D(p_c\Vert q_c)\right]+\theta D(\rho_h\Vert\sigma_h)\\
+&\ge\theta d_D(t).
+\end{aligned} \tag{1186.8}
+$$
+
+The bracket is nonnegative by partial-trace DPI. Head logarithms are on
+their supports and both terms are finite. At $\theta=1$ only the tail
+term remains. Global equality $P=Q$ was not used.
+
+For source reconstruction the head is exact, and the bottom tail residual
+vanishes because $\mathcal E_h(U^*DU)=U^*DU$. The normalized tail residual is
+
+$$
+\rho_h-\mathcal E_h\rho_h
+=\frac tn\begin{pmatrix}
+q(D-\mathcal E_hD)&\sqrt{q(1-q)}(C-\mathcal E_hC)\\
+\sqrt{q(1-q)}(C-\mathcal E_hC)^*&0
+\end{pmatrix}.
+\tag{1186.9}
+$$
+
+The actual joint residual is $\theta$ times this matrix, with zero head.
+Trace-norm contraction gives
+$\|D-\mathcal E_hD\|_1\le2\|D\|_1=n$ and
+$\|C-\mathcal E_hC\|_1\le2\|C\|_1=2n\bar r$.
+For complex non-Hermitian $C$, contraction follows by trace-norm duality
+from operator-norm contraction of the adjoint unital CP map. A Hermitian
+off-diagonal block matrix with entries $B,B^*$ has trace norm
+$2\|B\|_1$. The block triangle inequality therefore proves the first
+source bound in (1186.3). Use $q\le\sqrt q$, $1-q\le1$, $\bar r\le1$
+for the second. Squaring and applying (1186.8) gives
+$q_{\rm dec}^2\le160\theta q\Delta$. No bound on the return's rare
+population or on $L$ enters this calculation.
+
+For the actual debit, the decoded tail states have blocks
+$\sum_j X_j\otimes P_j/d$. The compressed states have the same retained
+matrices $X_j$ on scalar labels. Their relative entropies agree because
+the $\log d$ multiplicity terms cancel. The head is unchanged, so
+
+$$
+D(\rho_T\Vert\sigma_T)=D(\mathcal E\rho\Vert\sigma),\qquad
+\delta=D(\rho\Vert\mathcal E\rho)
+       =\theta D(\rho_h\Vert\mathcal E_h\rho_h).
+\tag{1186.10}
+$$
+
+Indeed the supported logarithms of $\sigma$ and $\mathcal E\rho$
+belong to the expectation algebra. Trace orthogonality gives
+$D(\rho\Vert\sigma)-D(\mathcal E\rho\Vert\sigma)
+=D(\rho\Vert\mathcal E\rho)$; the direct sums cancel common masses.
+Support containment on the head and faithfulness on the tail justify
+all logarithms. The retained subtraction $D(P\Vert Q)$ is identical
+before and after compression. Thus (1186.10) is the removed Umegaki
+loss itself.
+
+For the quantitative bound let
+$g_Z(X)=\operatorname{Tr}X\,\mathrm D\log_Z[X]$ for Hermitian $X$ and
+$Z>0$. In a $Z$ eigenbasis its coefficients are
+$(\log z_a-\log z_b)/(z_a-z_b)$, continued as $1/z_a$ at equality.
+Equivalently,
+
+$$
+g_Z(X)=\int_0^\infty
+\operatorname{Tr}X(Z+sI)^{-1}X(Z+sI)^{-1}\,ds.
+\tag{1186.11}
+$$
+
+If $Z\ge c\sigma_h$, inverse order gives
+$(Z+sI)^{-1}\le c^{-1}(\sigma_h+(s/c)I)^{-1}$.
+Vectorizing the quadratic form in (1186.11) represents it by the positive
+tensor product of this inverse and its transpose. Tensor-product order
+bounds the integrand by $c^{-2}$ times the reference integrand at $s/c$;
+the change of variable $s=cu$ yields
+$g_Z(X)\le c^{-1}g_{\sigma_h}(X)$, without a commutativity assumption.
+
+Put $X=H_q-\mathcal E_hH_q$. Both endpoints $\rho_h$ and
+$\mathcal E_h\rho_h$, and their joining segment, are at least
+$(1-t)\sigma_h$. For $f(Z)=\operatorname{Tr}Z\log Z$, the Bregman
+remainder between equal-trace endpoints is their relative entropy.
+Taylor integration has second derivative $t^2g_Z(X)$ and kernel integral
+$1/2$, hence
+
+$$
+D(\rho_h\Vert\mathcal E_h\rho_h)
+\le\frac{t^2}{2(1-t)}g_{\sigma_h}(X).
+\tag{1186.12}
+$$
+
+In the retained eigenbasis the surviving diagonal metric weight is $n/q$,
+and the off-diagonal weight is $n\ell(q)$. Consequently the exact metric is
+
+$$
+\begin{aligned}
+g_{\sigma_h}(X)
+&=\frac qn\|D-\mathcal E_hD\|_2^2
+ +\frac{2q(1-q)\ell(q)}n\|C-\mathcal E_hC\|_2^2\\
+&\le\frac{5q}{16}+\frac{11}{8}q(1-q)\ell(q)=B(q).
+\end{aligned} \tag{1186.13}
+$$
+
+The inequality uses Hilbert–Schmidt projection contraction and (1186.4).
+The diagonal weight $q$ and coherent weight $q(1-q)\ell(q)$ are distinct.
+The logarithm cannot be discarded when $q\downarrow0$. Combining
+(1186.10)–(1186.13) proves the debit bound; dividing by (1186.8) proves
+the ratio bound. This completes the ordinary proof. $\square$
+
+## 1187. Conditional strict-score transfer and one common tensor reverse
+
+**corollary 1187.1 (strict transfer under a supplied premise).** For the
+actual full pair of Theorem 1186.1, suppose
+$e^2>(6+\eta)\Delta$, $\eta>0$. Set
+$a_\eta=\sqrt{6+\eta}-\sqrt{6+\eta/2}$. If
+
+$$
+\sqrt{160\theta q}\le a_\eta,
+\tag{1187.1}
+$$
+
+then the displayed cap-$r+4$ codec has $\Delta_T>0$ and
+$e_T^2/\Delta_T>6+\eta/2$. A more permissive sufficient condition is
+
+$$
+\frac{q_{\rm dec}}{\sqrt\Delta}
+\le\sqrt{6+\eta}
+-\sqrt{6+\eta/2}\sqrt{1-\delta/\Delta}.
+\tag{1187.2}
+$$
+
+Proof. Equations (1185.4) and (1186.3), under (1187.1), give
+$e_T\ge e-a_\eta\sqrt\Delta>
+\sqrt{6+\eta/2}\sqrt\Delta$. Zero output loss would force $e_T=0$.
+Divide by $0<\Delta_T\le\Delta$. Under (1187.2) the same argument gives
+$e_T>\sqrt{(6+\eta/2)(\Delta-\delta)}$, and again excludes zero loss.
+The exact inherited signed-surplus identity (VI Lemma 521.1), with
+$\lambda=e-e_T$ and any threshold $s>0$, is
+
+$$
+(e_T^2-s\Delta_T)-(e^2-s\Delta)
+=s\delta-2e\lambda+\lambda^2.
+\tag{1187.3}
+$$
+
+The debit has a positive sign. These are sufficient tests; failure of a
+test gives no obstruction. This strict-transfer algebra consumes the
+previous decoder/error-budget mechanism and supplies no strict seed.
+$\square$
+
+**corollary 1187.2 (explicit common reverse in a bounded true-loss window).**
+For every integer $N\ge1$, the same completed decoder tensor power is
+exact on $\sigma_T^{\otimes N}$ and $Y_T^{\otimes N}$, and
+
+$$
+\begin{aligned}
+h\left(\rho^{\otimes N},
+ \mathcal D_\sigma^{\otimes N}(\rho_T^{\otimes N})\right)
+&\le\sqrt{N\delta/2}\\
+&\le\sqrt{\frac{8B(q)}{5(1-t)}\,N\Delta}.
+\end{aligned} \tag{1187.4}
+$$
+
+This bounds the optimized common reverse deficiency for either binary
+experiment $(\rho_T^{\otimes N},Y_T^{\otimes N})$ toward
+$(\rho^{\otimes N},Y^{\otimes N})$, or the analogous source/reference
+experiment. Here deficiency means the infimum over one common CPTP reverse
+of the maximum half-trace label error; joint decoders are allowed.
+The forward deficiency is zero for both experiments. More strongly, one
+common reverse supplies the displayed error bound simultaneously for the
+source, reference and actual-return triple.
+
+Proof. Equation (1186.6) gives the decoded source $(\mathcal E\rho)^{\otimes N}$.
+Relative-entropy additivity and (1186.10) give
+$D(\rho^{\otimes N}\Vert(\mathcal E\rho)^{\otimes N})=N\delta$.
+Natural-log Pinsker gives the first inequality, and (1186.3) the second.
+The other two labels are exact by (1185.4). The common forward
+$M^{\otimes N}$ is exact on all labels because this class has
+$M(Y)=Y_T$. The environment-only reverse
+$(\mathrm{id}_R\otimes J)^{\otimes N}$ also agrees on the physical labels.
+No tensor conclusion is inferred merely from small one-copy trace error.
+$\square$
+
+For any array in this class with $r$ uniformly bounded, $q\to0$,
+$t\le t_*<1$ and bounded $N\Delta$, the right side of (1187.4) tends
+to zero uniformly in the tail dimension and the global reference spectrum.
+This includes simultaneous $\Delta\to0$ and arbitrary rank escape.
+The cap $r+4$ is per copy: the displayed tensor encoder has total output
+environment dimension $(r+4)^N$, not a fixed joint register for all $N$.
+Thus retained filtering of this particular balanced-expander construction
+cannot supply a positive reverse-deficiency floor in that window.
+
+## 1188. Nonvacuity, the two populations, and the conditional seed boundary
+
+**proposition 1188.1 (faithful simultaneous-collapse arrays below six).**
+Take $\theta=1$, $r=0$, $q_j=j^{-2}$, $t_j=j^{-1}$, $j\ge2$, and
+arbitrary $d_j\to\infty$. Then the physical pair of Theorem 1186.1 has
+both joint ranks $2n_j$, global $\lambda_{\min}(Q)=q_j\to0$, and
+
+$$
+\Delta_j\asymp j^{-2},\qquad
+q_{{\rm dec},j}/\sqrt{\Delta_j}\le\sqrt{160}/j,\qquad
+\delta_j/\Delta_j=O(\log j/j^2).
+\tag{1188.1}
+$$
+
+For every fixed $\Lambda>0$,
+$N_j=\lfloor\Lambda/\Delta_j\rfloor$ is positive for all sufficiently
+large $j$, has $N_j\Delta_j\to\Lambda$, and has vanishing common reverse deficiency under
+(1187.4). Its ordinary score is at most two.
+
+Proof. The lower loss bound is (1186.3). The same entropy-Hessian integration
+starting at $\sigma_h$ gives
+$D(\rho_h\Vert\sigma_h)\le t^2/[2(1-t)]$:
+$g_{\sigma_h}(H_q)\le\operatorname{Tr}H_q\sigma_h^{-1}H_q=1$.
+For the first inequality, the reciprocal logarithmic mean is bounded by
+the arithmetic mean of reciprocals, applied to the symmetric eigenbasis
+sum. For the equality, substitute $H_q=A_qSA_q/n$ and $S^2=I$.
+Here $P=Q_q$, so $\Delta=D(\rho_h\Vert\sigma_h)$ and the two-sided
+bounds give $\Delta_j\asymp j^{-2}$. Faithfulness, ranks and the other
+bounds follow from Theorem 1186.1. Since $\Delta_j\to0$, rounding the
+copy count changes $N_j\Delta_j$ by at most $\Delta_j$.
+The tail's actual return is $\sigma_h$, and Pinsker gives
+$\|\rho_h-\sigma_h\|_1^2/\Delta\le2$. This is no above-six witness.
+$\square$
+
+**example 1188.2 (source and return populations).** The populations can
+separate even with a bounded head.
+Take $r=1$, $\theta=1/2$, $B_c=Q_q/2$ and
+$A_c=|0\rangle\langle0|/2$. The actual global marginals are
+$Q=Q_q$ and $P=\operatorname{diag}((1+q)/2,(1-q)/2)$, so
+$L_{00}=(1+q)/(2q)$. The tail's rare source mass is $q/2\to0$, while
+its actual rare return mass is $(1+q)/4\to1/4$. The head is supported
+and the reference is faithful. The codec bounds remain valid because
+the return is transported exactly, without a small-return-tail estimate.
+This fixture supplies no strict seed either.
+
+**remark 1188.3 (conditional seed attachment).** Suppose
+a faithful finite seed $(\rho_0,\sigma_0)$ on
+$R\otimes\mathbb C^r$ is supplied, with positive true loss and score
+strictly above six. Put $\xi_q=Q_q\otimes I_r/r$ and
+
+$$
+A_c=\rho_0-\theta\xi_q,\qquad
+B_c=\sigma_0-\theta\xi_q,\qquad
+0<\theta<\min\{1,r\lambda_{\min}(\rho_0),
+                    r\lambda_{\min}(\sigma_0)\}.
+\tag{1188.2}
+$$
+
+Since $\|\xi_q\|\le1/r$, both head blocks are positive with mass
+$1-\theta$, uniformly in $q$. Appending the $\theta$ tail restores
+exactly the seed's original retained $P,Q$. As $\theta\downarrow0$,
+head roots and supported logarithms converge uniformly for
+$0<q\le1/2$; the actual likelihood is the seed's fixed $L$.
+For $0<t\le t_*<1$, the tail divergence is bounded by
+$\theta t_*^2/[2(1-t_*)]$, its source trace is $\theta$, and its return
+trace is $\theta\operatorname{Tr}(Q_qL)\le\theta\|L\|$.
+Thus the actual loss and error converge uniformly to those of the seed.
+A strict margin persists for sufficiently small fixed $\theta$.
+Taking $q$ small enough for (1187.1) then proves strict-score retention
+at cap $r+4$ for arbitrary $n$. This is conditional nonemptiness of the
+strict subcase, not construction of a seed. Its global $Q$ stays fixed.
+A variable strict head producing simultaneous global marginal collapse,
+small loss and rank escape would need a separate positivity and strictness
+proof; no such strict array is supplied here.
+
+## 1189. Antecedents, reviewed provenance, target and outstanding scope
+
+**文献表态。** Theorem 1186.1 and its displayed consumers are
+`repo-derived`. The specific additional content is the four-spectral-value
+measurement preserving $U^*DU$, attached to an arbitrary bounded head,
+with the global-likelihood-independent normalized source bound
+$\sqrt{160\theta q}$, relative actual-debit bound
+$16B(q)/[5(1-t)]$, and explicit bounded-$N\Delta$ reverse bound.
+The independent audit did not locate this filtered-tail statement in the
+specified antecedents. That is a local source comparison, not an exhaustive
+Theory search or an external-priority claim.
+
+VI 486.1–486.2 supplies the actual retained quantities and supported
+completed reference decoder. VI 491.1–491.2 already gives the signed binary
+drift $t_F-j$ and conditional two-flag strict transfer, with the original
+joint-cut sign deficit. XXII Corollary 1178.1 explicitly credits that
+antecedent, including arbitrary block dimensions and singular support.
+The present cap-$r+4$ construction neither replaces those hypotheses nor
+reproves cap two as a new result. VI §§504–506 supplies quotient Pythagoras,
+source stability and the common collective-decoder mechanism. VI §514
+already uses tracial conditional expectations, exact entropy cancellation,
+Hessian integration and tensor Pinsker. VI Lemma 521.1 supplies (1187.3),
+VI §523 already exhibits strict-score improvement with positive decoder
+error, and VI 525.1 supplies correlated-tail mass normalization and the
+local source-decoder mechanism. These mechanisms retain their attribution.
+
+IV §§367–370 gives the inherited balanced hard block, all-small-cap
+recovery obstructions and conditional strict twins. VI §§511–515 proves
+actual loss and copywise reverse-deficiency floors in its balanced
+$Q=I/2$ window; VI §§516–519 treats joint environmental acquisition.
+Their hypotheses differ from this retained filter: the preserved dominant
+bottom block leaves residual metric weights $q$ and
+$q(1-q)\ell(q)$, both tending to zero. There is no contradiction and
+no new expander construction or gap proof. The positive theorem holds
+for every displayed unitary choice.
+
+In particular IV Theorem 368.1 already proves, conditional on a finite
+above-six seed, hard twins defeating every bounded-cap reference-exact
+reverse at the specified small coefficient $a_\eta$, for one fixed
+positive margin chosen there. Its preliminary faithful-seed smoothing
+reduction is explicit at the pin. This known conditional decoder obstruction
+is not a new theorem of this append. The same theorem's item 4 and
+(368.6)–(368.7) gives a cap-$r+1$ encoder retaining strict score while
+violating that decoder budget. Thus decoder-budget obstruction does not
+refute score-only localization. The author's logical reduction of a
+universal decoder assertion at that coefficient to absence of strict seeds
+is inherited; it is not a resolution of $C(2)=6$.
+
+The author records Library antecedents
+`Library/Divergence/meiburg2026relative.md` (supported DPI) and
+`Library/QuantumStates/meiburg2026singulartensorrecovery.md`
+(product-reference supports and tensor logarithms). Its
+`literature-check.json` records landing-page checks for Petz
+[quant-ph/0209053](https://arxiv.org/abs/quant-ph/0209053), Hastings
+[0706.0556](https://arxiv.org/abs/0706.0556), Frenkel
+[2208.12194](https://arxiv.org/abs/2208.12194), and
+Junge–Renner–Sutter–Wilde–Winter
+[1509.07127](https://arxiv.org/abs/1509.07127).
+Their recorded roles are equality/recovery, expander existence, entropy
+calculus and the ordinary-versus-averaged recovery distinction. This
+rendering performs no new external-literature verification; it attributes
+the actual hard construction and gap to IV §367 and its audit, rather
+than directly to Hastings.
+
+**产地。** The ordinary argument is by the Codex CLI author identified in
+`petz-decoder/proof.txt`; the separate Codex CLI audit in
+`petz-tail-audit/audit.txt` approves the restricted theorem and both
+corollaries with scope and novelty qualifications. The sequence was author
+proof, independent audit, then this single Codex CLI editorial rendering.
+This preparation uses the local `theory-volume-template` and
+`codex-theory-ingest` instructions in the runner's implementation stage.
+No additional reviewer, Pro or delegation was used for this rendering;
+the supplied audit is not represented as a new review or a different-model
+consensus. Original author/reviewer bytes and source licenses remain at
+their supplied durable paths; no authorship is reassigned.
+
+Reviewed byte identities (SHA-256; file names relative to the supplied
+`continuation-dec12` input directory) are:
+
+| Input | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `petz-decoder/proof.txt` | 25466 | `29702b7a65c83bd2f803d89a0f0ab92f707b30e4bfcd3cdb7809876369b5efef` |
+| `petz-decoder/replay.py` | 9444 | `4734e2bb11306130c36d652f4a33e5064cfb736230e7610e762b5602ef0967b4` |
+| `petz-tail-audit/audit.txt` | 15549 | `75643dc9cea02f1de44fcb4e13f1594af34e85f1926aed85f343b147a26c4a86` |
+| `petz-tail-audit/independent_check.py` | 7842 | `ec90d1d17287c228b183b41601ee4c41d678aa7284e8d8a6a06b380302d496b5` |
+
+**核验边界。** The supplied audit actually reran the author replay and
+records 6,031 exact scalar/entry checks at $n=4,8$, including the global
+likelihood, both populations, physical return, decoder and HS constants.
+Its additional independent singular-head fixture records 1,608 exact
+entry equalities: $r=2$, head reference rank three, global $P\ne Q$,
+off-diagonal $L$, and output reference rank eleven in dimension twelve,
+including the completion on the support complement. Independent rational
+log bounds check the displayed scalar enclosures at $q=10^{-2},10^{-4},
+10^{-8}$. These are the supplied audit's execution results, not fresh
+replays by this rendering attempt. Finite checks do not prove the
+quantified entropy inequalities, expander gaps, strict seeds or novelty;
+the ordinary proofs above supply the quantified statements. Exact Git
+blob comparison at the new pin confirms all six cited manuscript/Library
+hashes from the audit manifest. No Lean/kernel verification, frozen
+coverage, intake or official acceptance is claimed by preparation.
+
+**Formalization target and queue.** The precise proposed primary target is
+Theorem 1186.1: for every displayed finite physical pair and arbitrary
+$V_1,V_2$, construct the common environmental CPTP encoder and completed
+reference reverse, prove transport of all physical labels, the true-loss
+lower bound and every source/debit constant in (1186.3). Corollary 1187.2
+is its tensor consequence. This is a proposed ordinary-proof formalization
+target, not an existing frozen declaration or registered atom. Source intake
+and a canonical atom ID remain for a publication owner; no queue entry is
+created here.
+
+The reducing environmental split, bounded head dimension, tracial tail
+reference and specified four-valued dominant block are substantive
+hypotheses. The uniform tensor-window limit additionally requires
+$t\le t_*<1$. No argument puts arbitrary strict inputs in this class or
+approximates them with the required weighted errors. Cross-summand reference
+coherence, arbitrary dominant spectral complexity and arbitrary correlated
+tails remain outside the result. A strict simultaneous global-collapse,
+small-loss, rank-escape obstruction has not been constructed.
+XXII Open hypothesis 1183.1 (unrestricted strict-excess score localization),
+existence or exclusion of above-six seeds, and Base Open Problem 8.1
+($C(2)=6$) remain open. As in #1235, this is a scoped supplement to
+[request #1751](https://github.com/the-omega-institute/trureturing-requests/issues/1751)
+(the unrestricted finite-channel retained-rank-two coefficient) and
+[request #1152](https://github.com/the-omega-institute/trureturing-requests/issues/1152)
+(the specified binary Gibbs copywise-cap obstruction), and resolves
+neither request. No request or external publication state is changed.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "exact_scalar_or_entry_checks": 6031,
+  "fixtures": [
+    {
+      "n": 4,
+      "output_environment_dimension": 5,
+      "diagonal_hs_residual_per_n": "5/18",
+      "coherent_hs_residual_per_n": "11/16",
+      "source_rare_mass": "3/25",
+      "global_return_rare_mass": "351/3175"
+    },
+    {
+      "n": 8,
+      "output_environment_dimension": 5,
+      "diagonal_hs_residual_per_n": "5/18",
+      "coherent_hs_residual_per_n": "11/16",
+      "source_rare_mass": "3/25",
+      "global_return_rare_mass": "351/3175"
+    }
+  ],
+  "rational_directed_scalars": [
+    {
+      "q": "1/100",
+      "B_directed": [
+        "0.06695262138771133201",
+        "0.06695262138771133202"
+      ],
+      "sqrtDelta_error_coefficient_upper": [
+        "1.26491106406735173279",
+        "1.26491106406735173280"
+      ],
+      "reverse_half_error_upper_NDelta_le_3_t_le_half": [
+        "0.80171389243422044332",
+        "0.80171389243422044333"
+      ]
+    },
+    {
+      "q": "1/10000",
+      "B_directed": [
+        "0.00129778471659745286",
+        "0.00129778471659745287"
+      ],
+      "sqrtDelta_error_coefficient_upper": [
+        "0.12649110640673517327",
+        "0.12649110640673517328"
+      ],
+      "reverse_half_error_upper_NDelta_le_3_t_le_half": [
+        "0.11161869592203425969",
+        "0.11161869592203425970"
+      ]
+    },
+    {
+      "q": "1/100000000",
+      "B_directed": [
+        "0.00000025640936262468",
+        "0.00000025640936262469"
+      ],
+      "sqrtDelta_error_coefficient_upper": [
+        "0.00126491106406735173",
+        "0.00126491106406735174"
+      ],
+      "reverse_half_error_upper_NDelta_le_3_t_le_half": [
+        "0.00156892634664505882",
+        "0.00156892634664505883"
+      ]
+    }
+  ],
+  "scope": "Exact physical algebra, actual decoder/benchmark and scalar bounds. Analytic proof supplies arbitrary dimensions and entropy inequalities. No expander-gap or strict-seed certificate; no approximate numerical assertion."
+}

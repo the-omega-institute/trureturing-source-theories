@@ -1,0 +1,94 @@
+**Base** denotes `ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md`,
+and **VI**, for example, denotes its `_CONTINUATION_VI.md` volume.
+The latest location at this pin is XXII §1184. This prepared append follows
+its final append anchor, with provisional consecutive §§1185–1189; preparation
+does not reserve these numbers. The six cited manuscript/Library files are
+byte-identical to the author/audit pin
+`18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5`.
+
+Use retained-first order $R\otimes E$, with $R=\mathbb C^2$, natural
+logarithms, unhalved trace norm, and $h(A,B)=\|A-B\|_1/2$. A density has
+trace one; inverses and logarithms are evaluated on their supports.
+For densities with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$,
+put
+
+$$
+\begin{gathered}
+P=\operatorname{Tr}_E\rho,\qquad Q=\operatorname{Tr}_E\sigma,\qquad
+L=Q^{-1/2}PQ^{-1/2},\qquad W=L\otimes I_E,\\
+Y=\sqrt\sigma W\sqrt\sigma,\qquad
+e=\|\rho-Y\|_1,\qquad
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+\end{gathered} \tag{1185.1}
+$$
+
+Here $D(A\Vert B)=\operatorname{Tr}A(\log A-\log B)$ on supported
+positive matrices. For an environmental CPTP map $T$ put
+$M=\mathrm{id}_R\otimes T$, $\rho_T=M\rho$, $\sigma_T=M\sigma$ and
+recompute the ordinary return:
+
+$$
+Y_T=\sqrt{\sigma_T}(L\otimes I_{E_T})\sqrt{\sigma_T},\qquad
+e_T=\|\rho_T-Y_T\|_1,\qquad
+\Delta_T=D(\rho_T\Vert\sigma_T)-D(P\Vert Q),\qquad
+\delta=\Delta-\Delta_T.
+\tag{1185.2}
+$$
+
+The actual global $P,Q,L$ are unchanged by $T$, even on inputs other than
+the selected pair. Both returns have trace $\operatorname{Tr}LQ=1$.
+The general inherited identities are $0\le\Delta_T\le\Delta$ and
+$\Delta_T=0\Rightarrow\rho_T=Y_T$ (VI 486.1–486.2). In general
+$M(Y)$ need not be $Y_T$.
+
+The completed reference decoder is the inherited supported Petz map,
+with a specified ambient completion. Writing $p_T=\operatorname{supp}\sigma_T$,
+set
+
+$$
+\mathcal D_\sigma(Z)=\sqrt\sigma\,
+ M^*(\sigma_T^{-1/2}Z\sigma_T^{-1/2})\sqrt\sigma
+ +\operatorname{Tr}((I-p_T)Z)\sigma.
+\tag{1185.3}
+$$
+
+Both terms are CP. The adjoint of the first takes identity to
+$\sigma_T^{-1/2}M(\sigma)\sigma_T^{-1/2}=p_T$, so its trace is
+$\operatorname{Tr}p_T Z$; the second supplies the missing trace.
+Thus this map is CPTP on the ambient output algebra, including singular
+references. If $K_a=I_R\otimes V_a$ are Kraus operators of $M$, positivity
+of $\sigma_T=\sum_aK_a\sigma K_a^*$ gives
+$p_TK_a\sqrt\sigma=K_a\sqrt\sigma$. This cancels the supported
+projections in (1185.3). Moreover
+$(L\otimes I_{E_T})K_a=K_a(L\otimes I_E)$ and
+$M^*(L\otimes I_{E_T})=L\otimes I_E$. Consequently
+
+$$
+\mathcal D_\sigma(\sigma_T)=\sigma,\qquad
+\mathcal D_\sigma(Y_T)=Y,\qquad
+q_{\rm dec}:=\|\rho-\mathcal D_\sigma(\rho_T)\|_1,
+\qquad e_T\ge e-q_{\rm dec}.
+\tag{1185.4}
+$$
+
+The last inequality follows by the triangle inequality and CPTP trace
+contraction applied to $\rho_T-Y_T$. It concerns source reconstruction,
+not the score residual $\rho-Y$.
+
+The physical normalization distinction of VI 525.1 remains in force.
+On a flag with source $A_i=\alpha_i\rho_i$ and reference
+$B_i=\beta_i\sigma_i$, define
+$Y_i=\sqrt{\sigma_i}(L\otimes I)\sqrt{\sigma_i}$. For positive weights,
+
+$$
+A_i-\sqrt{B_i}(L\otimes I)\sqrt{B_i}
+=\beta_i[(\alpha_i/\beta_i)\rho_i-Y_i]
+=\alpha_i[\rho_i-(\beta_i/\alpha_i)Y_i].
+\tag{1185.5}
+$$
+
+The normalized bracketed matrices differ; only the weighted physical
+products agree. In the tail below, the source rare mass is $\theta q$
+whereas the return rare mass is $\theta qL_{00}$. The proof never
+substitutes one for the other.
+
