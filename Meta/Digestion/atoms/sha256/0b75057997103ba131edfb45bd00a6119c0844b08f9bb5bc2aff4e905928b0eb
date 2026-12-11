@@ -1,0 +1,13 @@
+### 492.1. Two-plane polar alignment for the actual signed jumps
+
+Use the reference basis $(|11\rangle,|01\rangle,|10\rangle,|00\rangle)$, target index first, and the same actual signed jumps
+
+$$
+J_w=E_{10}+E_{32},\qquad J_c=-E_{20}+E_{31},\qquad
+W_{ij}=|\langle\psi_i,J_w\psi_j\rangle|^2,\quad
+C_{ij}=|\langle\psi_i,J_c\psi_j\rangle|^2.
+\tag{492.1}
+$$
+
+The frame $\Psi=(\psi_0,\psi_1,\psi_2,\psi_3)$ is an arbitrary complex orthonormal basis. All capacities and balances from Lemma 490.1 apply unchanged.
+

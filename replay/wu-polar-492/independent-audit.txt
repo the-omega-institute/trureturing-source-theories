@@ -1,0 +1,72 @@
+PASS — publication audit at fixed Theory pin
+354387b7e9f2f994d6df26a5a2bc07b94e7ed625.
+
+The pinned X manuscript has SHA-256
+2b6ae1bd5fa5a382e35a3662831feeee1552b8324ade1fe460177faa32ba4a4a,
+equal to the delivered §491 receipt. Its actual registration request is
+#1256. No earlier manuscript, source bytes or ledger disposition is edited.
+
+Inputs read in full: wu-polar-extension/proof.txt, audit.txt,
+audit_replay.py, audit_replay.json. The supplied replay completed all 87
+exact identity checks and reproduced the original JSON byte for byte.
+The proof SHA-256 in that output equals the actual author's proof hash.
+The exact output is evidence, not a substitute for the following audit.
+
+Complex geometry: w>0 implies nonzero warm-full projection. The ideal
+warm pair has overlap magnitudes sqrt(a0),sqrt(w/a0); column phases align
+the diagonals without changing transitions. The nuclear norm bounds their
+sum below and arithmetic-geometric mean gives 2*w^(1/4). Complementary
+two-plane cosines agree via I-BB* and I-B*B. Both polar extensions exist
+even with zero singular values. Their combined squared column error is
+4(2-s1-s2), at most 8(1-w^(1/4)). The compressed literal signed cold map
+is b*diag(-1,1), hence scalar-unitary after arbitrary independent basis
+rotations; its opposite off-diagonal moduli agree. Comparing both actual
+amplitudes costs the sum of all four column errors. Cauchy gives the
+32 estimate; contraction gives 1. Splitting at w=8/9 proves constant 9,
+and w=0,1 are separately valid. Weighted Young at 9/10 gives exactly
+the 19,-19/10 row. This argument uses no real-frame restriction.
+
+Physical functional: the same Jw=E10+E32, Jc=-E20+E31, actual odds 8,4096,
+fields 3log2,12log2, cap 12log2, and fixed masses 8,1,1/512,1/4096 are
+used. §491's original ss'/4 contraction, factor-two rates, hyperbolic
+coefficient, Gibbs subtraction and mass subtraction remain the definition.
+The new row changes only d4=A-p-19h and the cold30 residual u0-19h/10.
+The same multiplier h cancels C21, and p+19h+d4=A cancels the constant.
+The full sign lemma remains valid over the larger interval. All residuals
+and slacks are nonnegative; no absolute-value or sign repair was made.
+
+Exact margins: B4 and B30 decrease over [4sqrt(2),79/10], are strictly
+positive at its right endpoint, and so is 9-v. Thus d4>=mu and
+cold30>=nu from exact endpoint evaluation; d5=(d4+19h)/4096>=mu/4096.
+Z0 increases from 128 to 20258881/10000<3969, and
+Z0(4097-Z0)-128*3969=(Z0-128)(3969-Z0)>=0 gives cold02>=3969/16388.
+The separate standard-library margin checker verifies the rational
+values and monotonicity starting data. The old 1/50 warm10 margin is
+not transferred to the enlarged interval.
+
+Stability: the geometric estimates in §490.3 depend only on frame,
+physical jumps and Gibbs mass bounds, not cubic powers. Their
+HS-coherence square <=2 eps and HS-distance fourth <=1100000 eps+64C02
+remain applicable with the present fixed masses. Combining them with
+eta eps+gamma C02 proves the stated new constants. The rational
+comparison eta/1100000<gamma/64 is checked independently.
+
+Equality: positive weights force W10=W32=1 and C02=0. The two warm pairs
+then have one orthogonal cold basis, and the literal signed jump makes
+C02=|beta0|^4, forcing the physical Gibbs arrangement. Distinct masses
+remove any nonphysical equality ambiguity for the density. The powered
+Gibbs sandwich then gives exactly X=cI with c>0; equality includes the
+closed exponent endpoints.
+
+Endpoints: solving a^2-(79/10)a+8<=0 gives (79±sqrt(3041))/20.
+The decreasing map s=log8/log a reverses these endpoints. Both a roots
+lie strictly between 1 and 8; their product is 8. Decimal endpoints
+are orientation only. 79/10 is sufficient and conservative, not maximal.
+
+The complex witness's original deficit is positive beyond the old dual
+boundary. No claim covers arbitrary input spectra or all fields, modes,
+signs and exponents. This is ordinary repo-derived Theory publication,
+not Lean/kernel, frozen or official formalization acceptance. Credits in
+the append retain Wu, the original Pro direct contribution, §490/§491
+authors and auditors, and the preceding local, quartic and conjugacy
+results. No new Pro/sshx review was commissioned or claimed.

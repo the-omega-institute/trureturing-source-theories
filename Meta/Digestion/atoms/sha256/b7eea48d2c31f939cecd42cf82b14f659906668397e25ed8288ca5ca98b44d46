@@ -1,0 +1,20 @@
+### 492.2. Exact closed exponent interval and positive residual margins
+
+Keep the actual fields $(b,B)=(3\log2,12\log2)$, actual odds $(8,4096)$, cap $B$, density $D=\operatorname{diag}(32768,4096,8,1)/36873$, and $T=36873/4096$. For $s>1$ put $s'=s/(s-1)$, $g=ss'/2$, $a=2^{3/s}$, $v=a+8/a$, $x=(a,1,a^{-3},a^{-4})$. The masses $x_i^s=(8,1,1/512,1/4096)$ are fixed. Define
+
+$$
+\begin{gathered}
+\widehat a_-=(79-\sqrt{3041})/20,\qquad
+\widehat a_+=(79+\sqrt{3041})/20,\\
+\widehat s_-=\frac{\log8}{\log\widehat a_+},\qquad
+\widehat s_+=\frac{\log8}{\log\widehat a_-},\\
+\mu=\frac{10049677}{14749200000},\qquad
+\eta=\frac\mu{4096}=\frac{10049677}{60412723200000},\\
+\nu=\frac{1837}{2048500000},\qquad
+\gamma=\frac{3969}{16388}.
+\tag{492.7}
+\end{gathered}
+$$
+
+Here $1<\widehat a_-<\sqrt8<\widehat a_+<8$ and $\widehat a_-\widehat a_+=8$. Consequently $v\le79/10$ is exactly $\widehat s_-\le s\le\widehat s_+$ in the physical domain. The exact exponent endpoints are those in (492.7); their decimal values, approximately $1.092607916550824$ and $11.79821290927319$, are orientation only.
+

@@ -1,0 +1,17 @@
+Audit passed: two-plane transport, arbitrary complex phases, literal signed jumps, the sharpened dual row, residuals, and Gibbs-only equality all check out.
+
+The exact exponent interval is
+\[
+\left[
+\frac{\log8}{\log((79+\sqrt{3041})/20)},
+\frac{\log8}{\log((79-\sqrt{3041})/20)}
+\right].
+\]
+
+The replay passes **87 exact checks**. A complex witness at \(a=6/5\), \(v=118/15>v_*\), gives a directly computed original deficit \(\Delta_s\approx0.6429752363>0\).
+
+Two qualifications: \(79/10\) is conservative, and the extension requires updated quantitative stability margins.
+
+[Full audit](audit.txt) · [Exact replay](audit_replay.py) · [Passing output](audit_replay.json)
+
+`proof.txt` is unchanged. All writes stayed here; no networking, Lean, or worktree was used.

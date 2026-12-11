@@ -1,0 +1,62 @@
+**Theorem 492.2 (extended physical Gibbs orbit with Gibbs-only equality).** For every real $s\in[\widehat s_-,\widehat s_+]$ and every complex frame, let $\rho_\Psi=T^{-1}\sum_i m_i|\psi_i\rangle\langle\psi_i|$. With the original density-normalized Wu deficit $\Delta_s$ of (491.2),
+
+$$
+T\Delta_s(\rho_\Psi)\ge
+g\{\mu(1-W_{10})+\eta(1-W_{32})+\nu C_{30}+\gamma C_{02}\}\ge0.
+\tag{492.8}
+$$
+
+Zero deficit holds precisely at $\rho_\Psi=D$. Thus the original signed Wu (3.54) holds for every positive invertible physical observable $X$ whose normalized powered Gibbs sandwich has this fixed spectrum, with equality precisely at $X=cI$, $c>0$. The actual fields, jumps, factor-two rates, coefficient and both entropy subtractions are those of §491; none depends on a change of physical fields with $s$.
+
+**Proof.** Use the exact centered objective $\Phi=T\Delta_s/g$, matrices $R^w,R^c$, and coefficients $A,p,h,u_0$ from (491.6), (491.9) and (491.12). Lemma 491.1 proves their full sign pattern for every finite $s>1$. Replace only the older polar row in (491.16) by Lemma 492.1, retaining its multiplier $h>0$. The new reserves and cold residual are
+
+$$
+\begin{gathered}
+d_4'=A-p-19h,\qquad d_5=(A-p)/4096,\qquad
+S^c_{30}=u_0-\frac{19}{10}h,\\
+H(v)=v^3+9v^2+49v-144,\qquad
+J(v)=73v^3+72v^2-1688v-1152,\\
+B_4(v)=\frac{4097}{8}(1755-H(v))-8J(v)-19H(v),\qquad
+B_{30}(v)=1170-\frac9{10}H(v),\\
+d_4'=\frac{9-v}{2396745}B_4(v),\qquad
+u_0-\frac{19}{10}h=\frac{9-v}{2396745}B_{30}(v).
+\tag{492.9}
+\end{gathered}
+$$
+
+These are Laurent identities inherited from the exact physical coefficients, not rounded fits. On $[4\sqrt2,79/10]$, both $H,J$ increase: $H'>0$, and $J'(28/5)>0$, $J''>0$ with $28/5<4\sqrt2$. Thus $B_4,B_{30}$ decrease. Explicitly
+
+$$
+\begin{gathered}
+8B_4(v)=7875819-100169v-42849v^2-8921v^3,\\
+B_4(79/10)=\frac{11876891}{8000}>0,\qquad
+B_{30}(79/10)=\frac{19539}{10000}>0.
+\tag{492.10}
+\end{gathered}
+$$
+
+The positive factor $9-v$ also decreases, so evaluation at this endpoint gives $d_4'\ge\mu$ and $u_0-(19/10)h\ge\nu$. Moreover $d_5=(d_4'+19h)/4096\ge\eta>0$. For the retained reverse cold residual, (491.12) gives $R^c_{02}=Z_0(4097-Z_0)/2097664$ with $Z_0=v^4-32v^2+128$. It increases from $128$ to $20258881/10000<3969$ on this interval. The identity
+
+$$
+Z_0(4097-Z_0)-128\cdot3969=(Z_0-128)(3969-Z_0)\ge0
+\tag{492.11}
+$$
+
+therefore proves $R^c_{02}\ge\gamma>0$.
+
+The full new dual identity is
+
+$$
+\begin{aligned}
+\Phi={}&\sum_{ij}S^w_{ij}W_{ij}+\sum_{ij}S^c_{ij}C_{ij}
++p(1-W_{10}-C_{10})+\frac p{4096}(1-W_{32}-C_{32})\\
+&+h\left(19-19W_{10}-C_{21}+\frac{19}{10}C_{30}\right)
++d_4'(1-W_{10})+d_5(1-W_{32}).
+\tag{492.12}
+\end{aligned}
+$$
+
+Here $S^w_{10}=S^w_{32}=0$, $S^c_{10}=S^c_{21}=S^c_{32}=0$, $S^c_{30}=u_0-(19/10)h$, and every other entry equals its corresponding $R$ entry. Every residual is nonnegative by the inherited sign lemma and (492.9). The constant cancels exactly because $p+19h+d_4'=A$ and $p/4096+d_5=A/4096$. Every displayed slack is nonnegative by the same physical capacities and Lemma 492.1. Retaining four strictly weighted terms proves (492.8), including both closed exponent endpoints.
+
+If the original deficit vanishes, (492.8) forces $W_{10}=W_{32}=1$, $C_{02}=0$. Contraction equality supplies, up to column phases, $\psi_0=|1\rangle\otimes\varphi$, $\psi_1=|0\rangle\otimes\varphi$, $\psi_2=|1\rangle\otimes\xi$, $\psi_3=|0\rangle\otimes\xi$, with $(\varphi,\xi)$ a complex orthonormal cold basis. For $\varphi=\alpha_0|1\rangle+\beta_0|0\rangle$, the actual signed cold jump gives $C_{02}=|\beta_0|^4$. Hence $\varphi$ is cold-full and $\xi$ cold-empty; the assigned distinct masses give exactly $D$. The Gibbs state has zero original deficit. Finally $Y^s/S=D$ with $Y=D^{1/(2s)}XD^{1/(2s)}$ is equivalent to $X=S^{1/s}I$. This proves the positive scalar equality ray. $\square$
+

@@ -1,0 +1,28 @@
+{
+  "source_pin": "354387b7e9f2f994d6df26a5a2bc07b94e7ed625",
+  "theory_blobs": {
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md": {
+      "sha256": "2b6ae1bd5fa5a382e35a3662831feeee1552b8324ade1fe460177faa32ba4a4a",
+      "bytes": 110516
+    },
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md": {
+      "sha256": "a5663347c8d36839c3ab93d2613a83d40563b8687ba7f778a8933f8bf8bbfa43",
+      "bytes": 75867
+    }
+  },
+  "published_491_request": 1256,
+  "published_491_pr": "https://github.com/the-omega-institute/trureturing-source-theories/pull/1181",
+  "published_491_proof_atoms": {
+    "Proposition 491.4": "127fbf71553d5dd972236c3e6baf932a78038d79b1edd17715ef179b31685e98",
+    "Corollary 491.3": "fd3359c4618aff1580aa9930e967f0894f021d975f39bb1e90678a8854b29bb7",
+    "Theorem 491.2": "290b5527e59bf6af4104401dcc353a6fc260d0c372d161f36ddf620b548dc5fa",
+    "Lemma 491.1": "61431dc2e8cdd39c0ff4a6d32495dd0677e96a6861e909cc5bf5da399a87ee85"
+  },
+  "author_artifacts": {
+    "proof.txt": "a48a4d2bd375a04f4a00e04f6ecdb47833c7c4175343b46a9efc02c7154db31e",
+    "audit.txt": "ea1e83049cc4986b6b1f639eb3f3c7efd7d193600f238d67ca456506da223254",
+    "audit_replay.py": "9f686b28040867641170a893ed313a00970be422b493dca386fad1e345c80a5e",
+    "audit_replay.json": "f5240a4d01b08efcbc5e0e56eec97649502a5c26ef56db41a20e6e50eecd1dd4"
+  },
+  "exact_stdout_byte_identical": true
+}

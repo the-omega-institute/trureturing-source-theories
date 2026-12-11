@@ -1,0 +1,19 @@
+### 492.4. Antecedents, exact checks and scope
+
+The original signed-spin model, physical entropy, optimal coefficient, one-mode result, sharp $s=2$ and tracial cases, and Conjecture 3.14 are Jinsong Wu's, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1), especially (2.2), (2.4), (3.54), (3.55) and Remark 3.15. Their original primary-source evidence remains linked in §491.4. The actual two-mode signed generator and its signed-Wick transport are unchanged; all-real (15.2) retains credit for that identification.
+
+The Pro direct answer preserved in §490.5 supplied the original cubic-point polar comparison, directed capacities and five-row architecture. The §490 Codex author supplied its moving-field proof and Gibbs equality; its publication writer supplied the quantitative geometric transfer in §490.3. The §491 author supplied the centered real-power sign lemma, fixed-field Laurent reduction, $v$ invariant and earlier interval, with its independent physical-normalization audit. The earlier local and quartic antecedents listed there, including VI.403.1, VI.404.1/408.1, VI.406.1, all-real Theorem 15.1, VII.454.2 and VIII.459.6, retain credit. Conjugacy and cold-quartic sharpness are inherited mechanisms, not new results of this append.
+
+The supplied extension author sharpened the common-frame alignment estimate and row and obtained $v\le79/10$. A separate existing reviewer checked the complex two-plane argument, physical signed jumps, exact dual and equality, and supplied the independent [audit replay](../../../../replay/wu-polar-492/audit_replay.py) and its original JSON. The present publication owner audited these arguments against the fixed pin, reproduced all 87 exact checks with byte-identical JSON, and independently checked the new rational margins and stability transfer. No new Pro/sshx review occurred. This work is classified as `repo-derived`, with no exhaustive external-priority claim.
+
+With Python 3, SymPy and mpmath installed, assertions enabled, run from the repository root:
+
+```sh
+python3 -B replay/wu-polar-492/audit_replay.py
+python3 -B replay/wu-polar-492/margin_check.py
+```
+
+The first imports no author proof code. It verifies 87 exact identities, all residual entries, signed CAR and Wick transport, the exact endpoints, and the original uncentered matrix deficit on a dense genuinely complex Householder frame at $a=6/5$ and its conjugate $20/3$. Here $v=118/15>v_*$, the old cold residual is negative, and the actual original hyperbolic deficit is approximately $0.64297523629668>0$. This is evidence inside the extended theorem, not a physical counterexample. The second uses only the standard library and verifies the revised exact positive margins, endpoint polynomial data and stability constants. Finite checks support the universal written proof; they do not replace the complex geometry or continuum sign argument. Exact inputs, versions and hashes are in the manifest; earlier replay bundles and primary-source downloads are referenced rather than duplicated.
+
+The sufficient endpoint $79/10$ is conservative. The audit also brackets a later failure of this new warm reserve between $79/10$ and $1581/200$; this append claims neither a maximal dual interval nor a physical truth boundary. It proves the original inequality only on the fixed faithful four-eigenvalue Gibbs orbit, for all complex frames and the stated exact exponent interval. Arbitrary input spectra, other physical fields, modes, signs, the unrestricted conjecture and global norm/time equivalence remain outside this result. No new spectral-tube radius, Lean/kernel verification, frozen status or completion of the formalization request is asserted.
+

@@ -1,0 +1,74 @@
+A sharper common-frame polar inequality extends the signed real-exponent
+Gibbs orbit theorem at fixed fields (3 log 2,12 log 2)
+
+Use the physical jumps, original Wu (3.54) normalization, Gibbs spectrum
+and all-complex frame of Theory X §491 (Theory PR #1181). Use its notation
+for W, C, A,p,h,u_0,d_5, and v=a+8/a. We prove the same exact physical
+deficit theorem for the whole closed interval v<=79/10, corresponding
+to s about [1.09260791655,11.7982129093]. This uses both original signed
+CAR modes and the same fields rather than varying them with s.
+
+Let w=W10. We prove the uniform estimate
+  |sqrt(C21)-sqrt(C30)|^2 <= 9(1-w).
+For w=0 it follows from both amplitudes being in [0,1]. For w>0 let
+a0=||P_H psi0||^2 and choose the ideal vectors
+theta0=P_H psi0/sqrt(a0), theta1=J_w theta0 as in §491. The absolute
+overlaps of psi0,psi1 with theta0,theta1 are sqrt(a0),sqrt(w/a0).
+Align the latter scalar's phase. Let P span the two actual vectors and
+P0 span the two ideal vectors. The cosines s1,s2 of their principal
+angles satisfy
+  s1+s2 >= sqrt(a0)+sqrt(w/a0) >= 2 w^(1/4).
+For the first inequality use the nuclear norm of the actual-to-ideal
+basis-overlap matrix, which dominates the absolute trace after aligning
+the diagonals. The orthogonal complements Q,Q0 have the same cosines:
+in the 2x2 block decomposition of the 4x4 basis-change unitary, the
+diagonal blocks have singular values from I-BB* and I-B*B for the
+same square off-diagonal block B.
+
+Use the polar alignments on both the P and the Q bases. The four
+resulting ideal unit vectors theta_i' have
+  sum_i ||psi_i-theta_i'||^2 =4(2-s1-s2)<=8(1-w^(1/4)).
+Indeed for each two-plane the trace of the aligned overlap is s1+s2,
+and polar extension covers singular values zero. The ideal compressed
+cold map Q0 J_c P0 is a scalar multiple of a 2x2 unitary: before basis
+rotations it is the matrix b diag(-1,1) supplied by the signed CAR.
+Changing to any independently aligned bases preserves this property.
+Thus its two opposite offdiagonal magnitudes coincide. Comparing each
+actual matrix element with its ideal one and using ||J_c||=1 gives
+  |sqrt(C21)-sqrt(C30)| <= sum_i ||psi_i-theta_i'||.
+By Cauchy the square is at most 32(1-w^(1/4)), and it is at most one
+by contraction. If w<=8/9 the bound by one suffices. If w>8/9,
+  (1-w^(1/4))/(1-w)=1/(1+w^(1/4)+w^(1/2)+w^(3/4))<=3/11
+when w<1, and w=1 follows directly. Since 96/11<9 the stated estimate
+holds on the entire physical domain.
+
+Applying weighted Young with parameter 9/10 to
+sqrt(C21)<=sqrt(C30)+3 sqrt(1-W10) yields the exact upper row
+  19 W10 + C21 - (19/10) C30 <= 19.
+Substitute this one row for §491's 64-row in the published five-row
+dual, with the same multiplier h. The warm reserve is now
+d4'=A-p-19 h, and the cold residual at 30 is u_0-(19/10)h.
+Every other coefficient and sign analysis is unchanged. The constant
+cancels with the updated d4' because p+19h+d4'=A.
+
+Put H(v)=v^3+9v^2+49v-144 and J(v)=73v^3+72v^2-1688v-1152. The exact
+identities from §491 give
+  d4' = (9-v)/2396745 * [(4097/8)(1755-H)-8J-19H],
+  u_0-(19/10)h = (9-v)/2396745 * [1170-(9/10)H].
+Both bracket polynomials are decreasing on [4sqrt(2),79/10], since
+H'>0 and J'>0 there. At 79/10 their exact values are 11876891/8000
+and 19539/10000. The first reserve is uniformly at least
+10049677/14749200000, and the second is strictly positive. The reserve
+d5=(A-p)/4096 is positive since A-p=d4'+19h. The strict residual on
+C02 remains positive since 128<= Z0(v)<4097 on this compact interval,
+where Z0=v^4-32v^2+128 and the published formula is
+Rc02=Z0(4097-Z0)/2097664.
+
+All original nonnegative terms are consequently retained, with positive
+coefficients on 1-W10, 1-W32 and C02. The proof of Gibbs-only equality
+then applies unchanged: W10=W32=1 implies the warm pairs span orthogonal
+cold vectors, and C02=0 forces the physical Gibbs arrangement. The
+observable equality ray is the scalar ray in the ordinary physical
+observable X. This proves Wu (3.54) for a larger compact interval on
+this exact faithful spectral orbit. Arbitrary input spectra and mode
+count remain outside this theorem.

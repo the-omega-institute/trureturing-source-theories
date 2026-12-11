@@ -1,0 +1,4 @@
+### 492.3. Updated quantitative stability on the larger interval
+
+Let $P_w$ be the physical warm-full projector and $\pi_w(\rho)=P_w\rho P_w+(I-P_w)\rho(I-P_w)$. The following constants are conservative and justified uniformly on the new interval.
+
