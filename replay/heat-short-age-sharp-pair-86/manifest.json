@@ -1,0 +1,76 @@
+{
+  "format": 1,
+  "request": "Requests #1943",
+  "source_id": "zero-net-control-and-heat-spectral-inversion-continuation-ii",
+  "source_path": "docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_II.md",
+  "theory_pin": "6d31b66ebf679de0fd73befed7cbe80d45ced0eb",
+  "theory_blob": "a609227f93e92d08b41221846c724501b82f7ed8",
+  "theory_sha256": "191c3554b17c39075b98cc987676e288fc13c98aed464b0ae6f20525acdd0e76",
+  "section": 86,
+  "attribution": "The Omega Institute / CC-BY-4.0",
+  "status": "Offline preparation only; not ingested or published",
+  "audit_scope": "Sharp-pair APPROVE; randomized scoped COMMENT/R1 resolved by explicit F_n>=0 or positive-part inversion. Neither author proof nor audit was modified.",
+  "geometry": "Full four-edge Definition 84.1 graph, whole global Holder class and original fixed packet. Packing distance 7/8; far-tent actual distance 11/8-w_epsilon.",
+  "files": {
+    "README.txt": {
+      "sha256": "b81b8de0d9f16d318309249416d2d0aa056a081ca956c4162f33818463f98f35",
+      "bytes": 3495
+    },
+    "pinned/base-volume.txt": {
+      "sha256": "191c3554b17c39075b98cc987676e288fc13c98aed464b0ae6f20525acdd0e76",
+      "bytes": 209198
+    },
+    "pinned/identity.json": {
+      "sha256": "b4695da42962d2b1801c1324a06830228cb2881688f08e87727d69263d088767",
+      "bytes": 2428
+    },
+    "pinned/source.toml": {
+      "sha256": "1f261866e0a7a4d6643b68eb4e80c4ecad8220f6bee371d62cad6551b8f8a3d7",
+      "bytes": 254
+    },
+    "pinned/theory_capacity.py": {
+      "sha256": "7a39074f363b1b5cc72158d668a7206e3b0cf18ea026fb7cea80924a4b676442",
+      "bytes": 1628
+    },
+    "publication/request-targets.json": {
+      "sha256": "a67750a792663bedfcc6ffd8b580289675c25340745a3547cc40d10671aca20f",
+      "bytes": 21706
+    },
+    "publication/request-targets.txt": {
+      "sha256": "7d3fcfeb075267f55ad2b8ac0cf0eb8f3b9d8430ba155e4a4fb62010dd11d39a",
+      "bytes": 4983
+    },
+    "publication/theory-append.md": {
+      "sha256": "3fbb8d16701664da491cc2270c0f84635db4044011dba17fdf15f15d105ccded",
+      "bytes": 21838
+    },
+    "publication/theory-append.patch": {
+      "sha256": "63e3208324519a17ff33edc3b7cdc4e70c05c21c73123c92d2044077d3ec5584",
+      "bytes": 22993
+    },
+    "supplied/inversion-correction.txt": {
+      "sha256": "1188d875c28c7ce1789cd35d6f58ba3a2c7731e9ed8a40ad4c1328efceef6df4",
+      "bytes": 611
+    },
+    "supplied/randomized-audit.txt": {
+      "sha256": "8d66b941b5781b95562ae774be65c9bad114f7649ce64e0b8c5a5214a5fe4482",
+      "bytes": 12092
+    },
+    "supplied/randomized-proof.txt": {
+      "sha256": "4a9ac3e28c598459d25ac89db5dc03ca9dcaf588fcf02ef623acc4bad9efcb82",
+      "bytes": 18926
+    },
+    "supplied/sharp-pair-audit.txt": {
+      "sha256": "7c24f5d84771e2ff9a71db32e8db762af5cf2fef55c8437ab20fe0b5842086fe",
+      "bytes": 21760
+    },
+    "supplied/sharp-pair-proof.txt": {
+      "sha256": "811e2789420f71f847d70d24d0f12a2378728712b5518ed8bc22e23b02cf3c03",
+      "bytes": 7875
+    },
+    "verify.py": {
+      "sha256": "08f4d3d2435f5b780a014898da72d411d7ab348ed376788e17839e97c1812263",
+      "bytes": 10198
+    }
+  }
+}

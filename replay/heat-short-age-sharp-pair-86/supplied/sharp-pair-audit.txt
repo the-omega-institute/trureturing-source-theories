@@ -1,0 +1,435 @@
+INDEPENDENT MATHEMATICAL AUDIT — APPROVE
+Original four-edge heat experiment; 12 December 2026 (Asia/Singapore)
+
+Object audited: sibling heat-short-age-sharp-pair/proof.txt, 141 lines,
+SHA-256 811e2789420f71f847d70d24d0f12a2378728712b5518ed8bc22e23b02cf3c03.
+The original proof has not been edited. This audit independently derives
+the analytic and statistical steps; it does not inherit a sibling verdict.
+
+Source pin: trureturing-source-theories
+39dd831c3a0b1db8eb3c8801ab9e869103029c79,
+docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_II.md,
+Git blob a609227f93e92d08b41221846c724501b82f7ed8,
+SHA-256 191c3554b17c39075b98cc987676e288fc13c98aed464b0ae6f20525acdd0e76.
+The pinned manuscript is retained as theory-pinned.txt with its existing
+The Omega Institute attribution and CC-BY-4.0 license. Definition 84.1,
+(84.32)–(84.33), §§83–85 and the related §77 testing theorem were read.
+No build, worktree, Pro consultation, delegation or external post was used.
+
+Verdict and scope
+
+APPROVE the stated fixed-packet physical distances, fixed tent construction,
+exact killed-star identity, heat-gap logarithmic phase, causal lower bounds
+and matching expected/hard-cap binary exponent. No blocking mathematical
+error was found. The full class receives necessary lower bounds only.
+The sharp equality is for a known, fixed two-element subexperiment with
+the original packet f. It is not a sharp reconstruction theorem for the
+whole Hölder class or for arbitrary calibrated-arc packet choices.
+
+The exact scope was not located in the inspected current Theory or public
+literature searches. This is a specific repo-derived application of
+established heat-kernel, Duhamel and testing tools, not a claim to invent
+those tools or a certified literature-wide priority claim. Details below.
+
+1. Literal experiment and physical distance (proof lines 3–31)
+
+Definition 84.1 has two unit ring arcs between v0,v1, a clean length-sqrt(2)
+Dirichlet pendant at v0 and a unit Dirichlet pendant p1 at v1. The junctions
+are continuous Kirchhoff, all derivative/density coefficients are one,
+and only the potential on p1 varies. The full target is
+
+ C={U continuous on [0,1]: 1/2<=U<=3/2, U=1 off K, [U]_gamma<=M},
+ K=[1/4,3/4], 0<gamma<=1, M>0,
+
+with the global Hölder seminorm. The packet is exactly
+
+ f(x)=sqrt(30) w^(-5/2)(x-1/4)(3/8-x) 1_[1/4,3/8](x), w=1/8,
+
+on e0 and zero on the other edges. Its norm squared is 1 and its common
+form energy is 640. Each shot has the actual Bernoulli parameter
+<f,exp(-t A_U)f>; there is no replacement observation.
+The coordinate orientation is explicitly fixed from v0 to v1 in pinned
+Definition 79.1 (lines 1194–1195) and again in §83.2 (line 3184);
+Definition 83.1 identifies this f with that original oriented packet.
+
+For x in I=[1/4,3/8] and y on p1, the direct path through v1 has length
+1-x+y. The alternative through v0 and the other ring arc has length
+x+1+y, larger by 2x>0. Pendant excursions cannot shorten a path. Hence
+
+ dist(I,K)=1-3/8+1/4=7/8.
+
+This is the uniform separation from I to K. A perturbation supported in
+a proper subset of K can have a larger distance. In particular the
+unchanged n-tent packing of the randomized sibling is actually supported
+at least 1/(8n) farther away at its nearest endpoint. Using 7/8 is still
+valid, uniformly in n, without changing that packing or its prior.
+
+The Davies–Gaffney proof transports literally: use the continuous,
+edgewise 1-Lipschitz weight min{d,dist(.,I)}, with d=dist(I,K), and
+replace the whole-arc projection P in (84.32) by 1_I. Multiplication by
+exp(xi rho) preserves the common FORM domain. The real conjugated form
+is bounded below by -xi^2||z||^2 because the actual potential is
+nonnegative. Thus ||1_K exp(-s A_U)1_I||<=exp(-d^2/(4s)). No preservation
+of the stronger Kirchhoff operator domain is being assumed.
+
+The replacement d=7/8 is specific to the fixed packet/support experiment.
+For the family allowing arbitrary packets on the whole calibrated arc,
+dist(e0,K)=1/4, as correctly stated in Proposition 84.6. The present
+fixed-packet constants must not be transferred to that larger policy family.
+
+2. Exact fixed pre-seed alternatives (proof lines 13–23)
+
+Fix epsilon>0 BEFORE the age cap, policy, private seed and outcomes. It is
+enough to require epsilon<=1/4 and epsilon<(M/2)4^(-gamma). Set
+
+ w_e=2(2epsilon/M)^(1/gamma), a=3/4-w_e,
+ c=(a+3/4)/2,
+ psi(y)=max{1-(2/w_e)|y-c|,0},
+ U_-(y)=1-2epsilon psi(y), U_+(y)=1+2epsilon psi(y) on p1.
+
+The other three physical edge potentials are zero. Since 0<w_e<1/2,
+a>1/4 and supp(psi)=[a,3/4] is contained in K. The zero extension is
+globally Lipschitz with constant 2/w_e and has range [0,1]. Consequently
+
+ |psi(x)-psi(y)|<=min{1,(2/w_e)|x-y|}
+                  <=(2/w_e)^gamma |x-y|^gamma,
+ [U_±]_gamma<=2epsilon(2/w_e)^gamma=M.
+
+The pointwise bounds follow from 2epsilon<=1/2. At both tent endpoints
+the perturbation is zero, so continuity and U=1 off K hold even though
+the right support endpoint equals the endpoint of K. The exact sup-norm
+separation is 4epsilon. It follows that the two closed epsilon-balls
+are disjoint and uniform epsilon-reconstruction implies a binary test
+with both errors at most alpha.
+
+The pair's exact physical support distance is
+
+ d_e=1-3/8+a=11/8-w_e.
+
+The pair depends on epsilon, gamma and M, and is held fixed throughout
+A downarrow 0. It does not depend on a policy's realized seed, sampled
+ages, feedback history or stopping time. It is not the age-list-dependent
+Borsuk–Ulam pair from Proposition 85.2. No exchange of those quantifiers
+is used in either the expected-cost or hard-cap lower bound.
+
+3. Killed equal-arm Kirchhoff heat kernel (proof lines 54–87)
+
+The initial L=7/8 of each of the three edges incident to v1 is an
+embedded three-arm star, cut strictly before v0 on either ring arc and
+before the original leaf on p1. Impose extra Dirichlet conditions at the
+three cuts, retaining the original Kirchhoff condition at v1. Source
+coordinates are r=1-x in [5/8,3/4], and target coordinates are s=y in
+[a,3/4], all strictly below L. The killed problem is used for analysis;
+it does not change the experiment or its observations.
+
+For the zero-potential star let P_c=J/3 project the arm vectors onto the
+constant vector. Continuity and Kirchhoff conditions give Neumann at
+the centre in P_c, and Dirichlet at the centre in its orthogonal
+complement. Both sectors have Dirichlet at L. Therefore its full kernel
+matrix is P_c K_ND+(Id-P_c)K_DD. For distinct arms this is
+
+ k_off(t;r,s)=(K_ND(t;r,s)-K_DD(t;r,s))/3.
+
+With g_t(z)=(4 pi t)^(-1/2)exp(-z^2/(4t)), the individual interval kernels
+are
+
+ K_ND=sum_(m in Z) (-1)^m [g_t(r-s+2mL)+g_t(r+s+2mL)],
+ K_DD=sum_(m in Z)          [g_t(r-s+2mL)-g_t(r+s+2mL)].
+
+Subtracting gives exactly the author's identity, with BOTH sums over
+all integers of their stated parity:
+
+ k_off=(2/3)[sum_(m even) g_t(r+s+2mL)
+                    -sum_(m odd) g_t(r-s+2mL)].
+
+All these Gaussian series converge absolutely for t>0, locally uniformly
+with the derivatives needed for the boundary conditions. In particular
+the sign pattern is correct; a same-sign sum of all images would not be
+the killed-star kernel.
+
+The leading positive image has length r+s. The shortest negative image
+has absolute length 2L-|r-s|, with the exact positive gap
+
+ (2L-|r-s|)-(r+s)=2(L-max{r,s}).
+
+On any compact product strictly inside (0,L)^2 this is uniformly positive.
+The remaining negative images lie in two arithmetic progressions of
+step 4L. Comparing their Gaussian series to g_t(r+s) shows that their
+ratio tends uniformly to zero. Discarding the other POSITIVE images,
+but keeping this bound for the negative ones, proves
+
+ k_off(t;r,s)>=(1/3)g_t(r+s)
+
+for all sufficiently small t, uniformly on the chosen compact sets.
+
+4. Domain and potential comparison (proof lines 54–65)
+
+This comparison is valid for the original continuous Kirchhoff diffusion.
+For nonnegative initial data supported inside the star, subtract the
+killed solution with the SAME restricted potential from the original
+solution restricted to the star. The difference has zero initial data,
+the same Kirchhoff condition at v1, and nonnegative inherited values at
+the three cuts. The parabolic comparison principle, equivalently killing
+the original diffusion on its first hit of a cut, gives domination of
+the killed solution. By kernel continuity at interior points it gives
+the pointwise kernel domination used in the proof.
+
+The restricted potential is between 0 and 3/2 on every arm. The killed
+semigroup with this potential dominates exp(-3t/2) times the killed
+zero-potential semigroup. This follows from the positive semigroup
+potential comparison or directly from the Feynman–Kac weight. Combining,
+
+ k_original,U(t;x,y)>=exp(-3t/2) k_off(t;1-x,y)
+
+for the source and target arms in question. The directions of BOTH
+inequalities are correct. No monotonicity assertion for arbitrary
+self-adjoint vertex couplings is needed, and no termwise deletion of
+signed Kirchhoff path weights is used.
+
+5. Duhamel logarithmic phase (proof lines 45–105)
+
+Let Delta(t)=p_-(t)-p_+(t). The bounded multiplication perturbation is
+A_+-A_-=4epsilon psi. Self-adjointness and bounded-perturbation Duhamel
+give exactly
+
+ Delta(t)=4epsilon int_0^t int_p1 psi(y)
+           [exp(-s A_-)f](y)[exp(-(t-s) A_+)f](y) dy ds.
+
+All factors are nonnegative. Cauchy–Schwarz and the two actual-graph
+Davies–Gaffney factors across d_e give
+
+ 0<=Delta(t)<=4epsilon int_0^t
+ exp[-d_e^2/(4s)-d_e^2/(4(t-s))]ds
+ <=4epsilon t exp(-d_e^2/t).
+
+For the reverse logarithmic bound, fix nu>0 and 0<eta<1/2 first. Choose
+nondegenerate compact intervals X inside (1/4,3/8) near 3/8 and Y
+inside (a,3/4) near a so that 1-x+y<=D=d_e+nu on X times Y. Both
+int_X f>0 and int_Y psi>0. The killed-star comparison implies, for
+tau=s or t-s and y in Y,
+
+ [exp(-tau A_±)f](y)>=c_X tau^(-1/2)
+                         exp(-D^2/(4tau)) exp(-3tau/2),
+
+for sufficiently small positive tau. The constants may depend on the
+fixed intervals and epsilon; they are independent of t. Restrict the
+time integral to s/t in [1/2-eta,1/2+eta]. The product normalizations
+give a factor comparable to t^(-1), cancelled by this interval's length
+2eta t. Since
+
+ (1/4)(1/s+1/(t-s))<=1/[(1-4eta^2)t],
+
+we obtain Delta(t)>=C_(nu,eta,epsilon)
+exp[-(d_e+nu)^2/((1-4eta^2)t)]. The bounded factor exp(-3t/2) can be
+absorbed into the positive constant for small t. Taking t downarrow 0
+first, and then nu,eta downarrow 0, proves
+
+ lim_(t downarrow 0) t log Delta(t)=-d_e^2.
+
+The zeros of f and psi at their nearest support endpoints do not change
+this logarithmic limit: the restricted intervals have positive integrals
+and are fixed before t tends to zero. This proof asserts no polynomial
+prefactor or uniform joint (epsilon,t) asymptotic.
+
+6. Causal expected-cost lower (proof lines 109–126)
+
+The form-domain spectral theorem gives 1-p_±(t)=640t+o(t), with the exact
+bound 1-p_±(t)<=640t. With g=(3+sqrt(2))^(-2), the original floor A_U>=gI
+also gives p_±(t)<=exp(-gt). For 0<t<=A0=1/1280,
+
+ p_±(t)>=1/2, 1-p_±(t)>=gt/2,
+ p_±(t)(1-p_±(t))>=gt/4.
+
+Consequently the one-shot conditional Bernoulli divergence satisfies
+
+ KL(Ber(p_-(t))||Ber(p_+(t)))
+ <=Delta(t)^2/[p_+(t)(1-p_+(t))]
+ <=(64epsilon^2/g)t exp(-2d_e^2/t).
+
+At age zero the laws are the same deterministic bit; define the right
+side there to be zero. Include the source-independent private seed in
+the transcript. At a common realized history, actions and stopping are
+the same kernels under both labels, so only the active binary reply
+contributes conditional KL. Apply the chain rule to r-shot padded
+prefixes. If the worst expected count is finite, stopping is almost
+surely finite under both labels. These increasing prefix sigma-fields
+generate the entire stopped transcript. Entropy convergence and monotone
+convergence of the nonnegative exposure sum give
+
+ KL(P_-^transcript||P_+^transcript)
+ <=(64epsilon^2/g) E_- sum_(j<=N) t_j exp(-2d_e^2/t_j).
+
+An error-alpha terminal decision forces the left side to be at least
+kappa_alpha=(1-2alpha)log((1-alpha)/alpha)>0 by binary data processing.
+Thus, in this finite-budget case,
+
+ E_- sum_(j<=N) t_j exp(-2d_e^2/t_j)
+ >=g kappa_alpha/(64epsilon^2).
+
+Since t exp(-2d_e^2/t) increases with t, for 0<A<=A0 this proves
+
+ max{E_- N,E_+ N}>=g kappa_alpha exp(2d_e^2/A)/(64epsilon^2 A).
+
+The same lower holds for sup_(U in C) E_U N when the policy reconstructs
+the whole class. Infinite worst expectation makes the count lower bound
+automatic. Hard caps bound worst expectation. This treats expected cost
+directly, without replacing it by a deterministic cap or ignoring long
+stopping tails.
+
+7. Attaining binary cap and the exact limits (proof lines 128–141)
+
+For the known two-point experiment take every shot at t=A. With the
+author's squared Hellinger convention, the complementary outcome alone
+gives
+
+ H^2>=Delta(A)^2/[sqrt(1-p_-(A))+sqrt(1-p_+(A))]^2
+     >=Delta(A)^2/(2560 A).
+
+Both failure probabilities are <=640A, explaining the constant. The
+one-shot affinity is 1-H^2/2. The threshold-one likelihood-ratio test on
+N independent replies has EACH conditional error at most the product
+affinity: on its error region the smaller likelihood is bounded by the
+geometric mean. Thus N=ceil[(2/H^2)log(1/alpha)] suffices.
+
+The heat-gap limit implies limsup_(A downarrow 0) A log N_cap,pair^f(A)
+<=2d_e^2. The expected-cost lower implies the reverse liminf for the
+expected minimax budget. Since N_exp,pair^f<=N_cap,pair^f, both limits
+exist and equal 2d_e^2. They use the maximum of the two conditional
+errors and the maximum of the two expected counts, with alpha fixed
+strictly between zero and one half. No equal-prior replacement of those
+criteria is needed. The age A(1-A) is a valid strict-interior substitute
+for small A and has the same limit because A/[A(1-A)] tends to one.
+
+For the FULL class, what is proved is only
+
+ liminf_(A downarrow 0) A log N_exp^f(epsilon,A)>=2(11/8-w_e)^2,
+
+also for N_cap^f, and hence
+
+ liminf_(epsilon downarrow 0) liminf_(A downarrow 0)
+                 A log N_exp^f(epsilon,A)>=121/32.
+
+The order of limits is essential. The pair is fixed in the inner limit
+and may change with epsilon in the outer limit. No equality for either
+full-class budget, joint epsilon(A) limit, arbitrary-packet constant,
+randomized exact-probability age lower, or optimal whole-class number of
+distinct ages follows. The binary upper is an upper for the two known
+alternatives only. These distinctions are preserved in the candidate.
+
+8. Theory and literature overlap
+
+The common Theory checkout was read only. Its manuscript at initial
+HEAD dbe0cc92ce8925f85a590b56751a1dc8c00f619a has precisely the pinned
+manuscript bytes. A read-only GitHub lookup also resolves current dev at
+6d31b66ebf679de0fd73befed7cbe80d45ced0eb; the current manuscript is byte-identical to the pin, as recorded in
+theory-current-remote.json. No local pull or
+historical lazy fetch was performed.
+
+Theory already supplies the original experiment and the following nearby
+results; they must be attributed rather than presented as new here:
+
+ - §§82–84: full-class causal expected/cap complexity
+   exp(Theta(max{epsilon^(-1/gamma),A^(-1)})), with unspecified constants;
+   the remote-bump TV lower uses whole-arc separation 1/4 and exp(d^2/A).
+ - §85: a deterministic common quadrature with linearly many ages, and a
+   deterministic fixed-age-list Borsuk–Ulam lower. Its pair can depend on
+   that list and is not a pre-seed pair for randomized age policies.
+ - §77, Theorem 77.5: fixed-packet Bernoulli variance of order t and
+   KL transfer from a Gaussian heat separation to a doubled exponent,
+   including private adaptive ages with a hard cap, for a different
+   finite flat-connection cable/multiplicity problem.
+ - METRIC_GRAPH_CAUSAL_HEAT_HORIZONS: sharp causal Gaussian-noise heat
+   horizons in a different positive-length-lead/core realization.
+ - METRIC_HIDDEN_BETTI_SENSOR_AND_FREQUENCY_COUNTS_CONTINUATION_I,
+   Corollary 75.6: a fixed-known-pair doubled heat exponent for a different
+   star/return experiment with Gaussian observation noise and nuisance.
+
+None of these inspected results already states the original four-edge
+potential tent pair's phase -d_e^2, its exact Bernoulli expected AND cap
+constant 2d_e^2, or the resulting original-class lower constant 121/32.
+The unpublished randomized sibling already supplies the fixed-pair
+stopped-KL mechanism; the current contribution sharpens its physical
+distance, places a legal tent near the far endpoint, and proves the
+matching positive physical heat phase and binary upper. Generic doubling
+of a known scalar separation is not itself new to Theory.
+
+The independent public search used seven arXiv API queries, sorted by
+submission time, retrieved in this audit through 12 December 2026. All
+seven returned complete result sets (24,0,4,17,3,2,5 records respectively;
+each query allowed 100). Queries and complete returned abstracts are in
+literature-search.json, with the raw feeds and hashes. The newest
+metric-graph heat-kernel hits concern stochastic comparison and
+semilinear evolution, rather than this inverse Bernoulli experiment.
+These are metadata/abstract searches, not an exhaustive full-text census.
+
+Primary sources were retrieved and inspected separately:
+
+ - Kostrykin, Potthoff, Schrader, Heat kernels on metric graphs and a
+   trace formula, arXiv:math-ph/0701009v1. The standard scattering entry
+   2/deg(v)-delta is in saved source lines 714–718; Corollary 3.4's
+   absolutely convergent heat walk expansion is at lines 1097–1110.
+   The star kernel/image mechanism is classical and also follows by
+   specializing this general expansion. The exact original potential
+   testing/minimax assertion is not this paper's claim.
+ - Haeseler, Heat kernel estimates and related inequalities on metric
+   graphs, arXiv:1101.3010v1: intrinsic metric, Kirchhoff Dirichlet forms,
+   Harnack inequalities and Gaussian estimates. General Gaussian bounds
+   do not on their own identify this exact phase coefficient.
+ - Bolte, Egger, Rueckriemen, Heat-kernel and resolvent asymptotics for
+   Schrodinger operators on metric graphs, arXiv:1406.1045v2: heat-trace
+   and resolvent asymptotics under their regularity hypotheses. This is
+   not the exact fixed-packet Hölder-tent Bernoulli subexperiment.
+ - Kaufmann, Cappe, Garivier, On the Complexity of Best Arm Identification
+   in Multi-Armed Bandit Models, arXiv:1407.4443v2, Lemma 1 (saved source
+   lines 418–427): stopped expected-KL change of measure. This attests the
+   standard statistical mechanism, not the present graph coefficient.
+   The present proof supplies its own finite-prefix argument for a
+   continuum of ages rather than assuming a finite-arm statement covers it.
+ - Keller, Lenz, Muench, Schmidt, Telcs, arXiv:1509.01993v2, describes
+   discrete graph short-time powers and contrasts them with strongly
+   local Varadhan behavior. Discrete graph-distance powers must not be
+   substituted for arclength Gaussian phases on the present metric graph.
+
+Primary text files, authoritative arXiv metadata and hashes are retained.
+An initially guessed Kaufmann version v6 returned 404; the authoritative
+API identified v2, which was then retrieved and read. There is no missing
+primary-source dependency in the proof. Auxiliary Crossref queries gave
+irrelevant rankings for two queries and a 429 for a third; this weak
+auxiliary search is not used as evidence of absence or priority.
+
+Conclusion on overlap: the ingredients, including the killed-star
+identity and the statistical exponent-doubling argument, are established.
+The exact stated four-edge, fixed-packet, fixed pre-seed far-tent,
+expected-and-cap scope was not found already supplied. It is appropriate
+to describe this as an audited repo-derived sharp binary specialization
+and full-class lower refinement, with literature attribution and the
+stated search limit. It is not appropriate to claim a new general heat
+kernel theorem or exact full-class minimax constant.
+
+9. Validation, presentation and artifact hygiene
+
+check_math.py independently confirms the exact packet normalization and
+energy, rational path distances and 121/32 arithmetic, the image parity
+coefficients, and the Gaussian time-allocation algebra. Thirty-six
+independent eigenfunction-versus-image evaluations agree with maximum
+absolute discrepancy below 6.3e-17; nine sample small-time ratios confirm
+the leading-image bound. checks.json records them. These finite checks
+corroborate calculations; the PDE, comparison, entropy and asymptotic
+proofs above supply the general justification. There was no Lean/kernel
+verification, build or official acceptance in this audit.
+
+Nonblocking presentation refinements: display 0<A<=1/1280 beside the
+finite-A expected-count formula; write the outer/inner liminf in the
+order displayed above; define the binary expected budget explicitly as
+the infimum of max{E_-N,E_+N}; and say that both image sums run over all
+integers of their stated parity. Add attribution to the classical
+kernel and KL ingredients when this continuation is published. These
+points do not require weakening or changing the candidate theorem.
+
+All writes are confined to the requested absolute audit directory and
+the runner-owned artifact directory. No common Theory file or sibling
+proof was edited. No worktree or extracted source tree was created.
+Downloads were unpacked in memory; retained primary text and search feeds
+are the requested review evidence. Regenerable Python bytecode is removed
+at completion. No own running task is left behind. The retained audit,
+source snapshots, scripts and check receipts form the persistent delivery.

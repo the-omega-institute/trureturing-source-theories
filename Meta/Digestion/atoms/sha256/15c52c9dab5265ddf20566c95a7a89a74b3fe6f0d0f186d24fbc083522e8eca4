@@ -1,0 +1,84 @@
+**Theorem 86.2 (Known-pair expected and cap exponent).** Fix $0<\varepsilon\leq1/4$ sufficiently small that
+
+$$
+w_\varepsilon=2(2\varepsilon/M)^{1/\gamma}<\tfrac12,
+\quad a_\varepsilon=\tfrac34-w_\varepsilon,\quad
+\psi(y)=\max\{1-(2/w_\varepsilon)|y-(a_\varepsilon+3/4)/2|,0\},
+\quad U_\pm=1\pm2\varepsilon\psi,
+\quad d_\varepsilon=\tfrac58+a_\varepsilon=\tfrac{11}8-w_\varepsilon.
+\tag{86.4}
+$$
+
+Only $p_1$ has these potentials. Both belong to the full $\mathcal C$, have sup-norm separation $4\varepsilon$, and are fixed before any policy, private seed or age cap. Put $\Delta(t)=p_-(t)-p_+(t)$. Then
+
+$$
+\lim_{t\downarrow0}t\log\Delta(t)=-d_\varepsilon^2.
+\tag{86.5}
+$$
+
+For the known two-element experiment, let $N_{\rm exp,pair}^f(A)$ be the infimum of $\max_\pm\mathbb E_\pm N$ over private causal age/stopping policies using $f$, ages in $[0,A]$, and decisions with each conditional error at most $\alpha$. Define $N_{\rm cap,pair}^f(A)$ by a uniform almost-sure shot cap. With the pair held fixed as $A\downarrow0$,
+
+$$
+\lim_{A\downarrow0}A\log N_{\rm exp,pair}^f(A)
+=\lim_{A\downarrow0}A\log N_{\rm cap,pair}^f(A)=2d_\varepsilon^2.
+\tag{86.6}
+$$
+
+Proof. The zero-extended tent obeys $|\psi(x)-\psi(y)|\leq\min\{1,(2/w_\varepsilon)|x-y|\}\leq(2/w_\varepsilon)^\gamma|x-y|^\gamma$. Thus $[U_\pm]_\gamma\leq M$, and their range, support and continuity satisfy (86.1). Their actual support separation is $d_\varepsilon$ in (86.4), greater than the uniform distance to all of $K$.
+
+Positivity and Duhamel give the exact identity
+
+$$
+\Delta(t)=4\varepsilon\int_0^t\int_{p_1}\psi(y)
+[e^{-sA_-}f](y)[e^{-(t-s)A_+}f](y)\,dy\,ds,
+\qquad 0\leq\Delta(t)\leq4\varepsilon t e^{-d_\varepsilon^2/t}.
+\tag{86.7}
+$$
+
+For a reverse logarithmic bound, cut each of the three arms incident to $v_1$ at length $L=7/8$ and impose Dirichlet killing there, retaining Kirchhoff at the centre. This is an embedded physical star inside the unchanged graph. The original nonnegative heat kernel dominates this killed kernel by the parabolic comparison principle (equivalently, killing the original diffusion at first hit of a cut). The restricted potential is between zero and $3/2$, so its killed kernel dominates $e^{-3t/2}$ times the zero-potential killed kernel.
+
+For distinct arms with radial coordinates $r,s\in(0,L)$, decomposition into constant arm vectors and their orthogonal complement gives the zero-potential kernel $k_{\rm off}=(K_{ND}-K_{DD})/3$. With $G_t(z)=(4\pi t)^{-1/2}e^{-z^2/(4t)}$, the reflection formulae are
+
+$$
+\begin{aligned}
+K_{ND}&=\sum_{m\in\mathbb Z}(-1)^m[G_t(r-s+2mL)+G_t(r+s+2mL)],\\
+K_{DD}&=\sum_{m\in\mathbb Z}[G_t(r-s+2mL)-G_t(r+s+2mL)],\\
+k_{\rm off}&=\tfrac23\left[\sum_{m\ {\rm even}}G_t(r+s+2mL)-\sum_{m\ {\rm odd}}G_t(r-s+2mL)\right].
+\end{aligned}
+\tag{86.8}
+$$
+
+Both parity sums run over all integers of that parity. The Gaussian series converge absolutely and locally uniformly with the required derivatives; reflection verifies both end conditions and the initial delta limit. The leading positive image is $(2/3)G_t(r+s)$. The shortest negative image has length $2L-|r-s|$, exceeding $r+s$ by $2(L-\max\{r,s\})$. On compact subsets of $(0,L)^2$ this margin is positive uniformly. The two negative image tails have step $4L$, so their ratio to the leading Gaussian tends uniformly to zero. Consequently $k_{\rm off}\geq G_t(r+s)/3$ there for sufficiently small $t$.
+
+Fix $\nu>0$, $0<\eta<1/2$. Choose compact nondegenerate intervals $X\subset(1/4,3/8)$ near $3/8$ and $Y\subset(a_\varepsilon,3/4)$ near $a_\varepsilon$, with $1-x+y\leq d_\varepsilon+\nu$ on $X\times Y$. Their $f$ and $\psi$ integrals are positive, and the radial coordinates $r=1-x$, $s=y$ lie strictly below $L$. Restrict (86.7) to these intervals and $s/t\in[1/2-\eta,1/2+\eta]$. Each heat factor has the lower bound just obtained. The Gaussian prefactors are comparable to $t^{-1}$ in their product and the time interval has length $2\eta t$. Since $(1/s+1/(t-s))/4\leq[(1-4\eta^2)t]^{-1}$ there,
+
+$$
+\Delta(t)\geq C_{\nu,\eta,\varepsilon}
+\exp\!\left[-\frac{(d_\varepsilon+\nu)^2}{(1-4\eta^2)t}\right]
+\quad\text{for sufficiently small }t,
+\qquad C_{\nu,\eta,\varepsilon}>0.
+\tag{86.9}
+$$
+
+Take $t\downarrow0$ first and then $\nu,\eta\downarrow0$ to prove (86.5). The endpoint zeros of $f,\psi$ cause no change in this logarithmic argument; no polynomial prefactor or uniform joint $(\varepsilon,t)$ asymptotic is asserted.
+
+Let $\kappa_\alpha=(1-2\alpha)\log((1-\alpha)/\alpha)>0$. By (86.3) and (86.7), one active reply at $0<t\leq A_0$ has conditional divergence
+
+$$
+\operatorname{KL}(\operatorname{Ber}(p_-(t))\Vert\operatorname{Ber}(p_+(t)))
+\leq\frac{64\varepsilon^2}{g}\,t e^{-2d_\varepsilon^2/t}.
+\tag{86.10}
+$$
+
+Include the source-independent private seed in the stopped transcript. At every common history the age, coin and stop kernels are identical under both labels and contribute zero conditional KL. Apply the chain rule to padded finite prefixes and then increase the prefix length. When both expected counts are finite, stopping is almost surely finite; entropy convergence along the increasing transcript sigma-fields and monotone convergence of nonnegative exposure sums give
+
+$$
+\kappa_\alpha\leq\operatorname{KL}(P_-^{\rm tr}\Vert P_+^{\rm tr})
+\leq\frac{64\varepsilon^2}{g}\mathbb E_-\sum_{j\leq N}t_j e^{-2d_\varepsilon^2/t_j}.
+\tag{86.11}
+$$
+
+The summand at zero is defined to be zero. The first inequality follows by data processing to the terminal decision, whose two errors are at most $\alpha$. Because $t e^{-2d_\varepsilon^2/t}$ increases, for $0<A\leq A_0$ the worst expected count is at least $g\kappa_\alpha e^{2d_\varepsilon^2/A}/(64\varepsilon^2 A)$. Infinite worst expectation makes this count lower bound automatic. This is a direct expected-cost argument.
+
+For the upper bound use only age $A$. The spectral form identity gives $1-p_\pm(t)=640t+o(t)$ and exactly $1-p_\pm(t)\leq640t$. With $H^2=\sum_{b=0,1}(\sqrt{P_-(b)}-\sqrt{P_+(b)})^2$, the complementary outcome alone gives $H^2\geq\Delta(A)^2/(2560A)$. A threshold-one likelihood-ratio test on $N$ independent shots has each error at most the product affinity $(1-H^2/2)^N\leq e^{-NH^2/2}$, since on each error region its probability is bounded by the geometric mean of the likelihoods. Hence $N=\lceil(2/H^2)\log(1/\alpha)\rceil$ suffices. Equation (86.5), the expected lower and $N_{\rm exp,pair}^f\leq N_{\rm cap,pair}^f$ prove (86.6). Ages $A(1-A)$ give the same limit if strict interior ages are required. $\square$
+

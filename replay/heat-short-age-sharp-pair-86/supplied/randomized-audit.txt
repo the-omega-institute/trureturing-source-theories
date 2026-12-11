@@ -1,0 +1,214 @@
+Independent audit: COMMENT -- (6) needs one endpoint qualification.
+
+Input: ../heat-randomized-distinct-ages/proof.txt, SHA-256
+4a9ac3e28c598459d25ac89db5dc03ca9dcaf588fcf02ef623acc4bad9efcb82.
+Theory pin: 39dd831c3a0b1db8eb3c8801ab9e869103029c79;
+docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_II.md;
+blob a609227f93e92d08b41221846c724501b82f7ed8; SHA-256
+191c3554b17c39075b98cc987676e288fc13c98aed464b0ae6f20525acdd0e76.
+I read published section 85 and Definition 84.1, Lemma 84.3,
+(84.32)-(84.33) directly. Theory attribution: The Omega Institute,
+CC-BY-4.0. No sibling APPROVE is treated as review of this continuation.
+
+R1 (medium): proof lines 70-84 and 272-274 allow n>=1, but deriving
+(6) requires F_n>=0. For n=1, F_1=-alpha log 2<0. Exponentiating
+(5) gives lambda sqrt(N_bar/D_bar)>=exp(F_1/D_bar)-1<0; squaring
+this is invalid. Taking the max in (6) does not fix it: its squared
+term is positive. For n>=2, F_n>0 since alpha<1/2, and (6) follows.
+Minimal correction: restrict (6) to n>=2/F_n>=0, or replace F_n by
+F_n^+=max(F_n,0) there. Equations (4)-(5) need no change; (7)-(8)
+already use positive F_n. Retaining literal (6) for n=1 requires an
+additional argument. No counterexample to that physical claim is asserted.
+
+Replay witness to the INVALID INFERENCE ONLY: alpha=1/4, n=1, D=N=1,
+a=1/2, A=A0 and the stated g,d satisfy both (4) and (5), while
+lambda^2 N=4.958834423704605e-72 < D[exp(F_1/D)-1]^2
+=0.025313950679118433. This resource-only witness does not satisfy,
+and is not claimed to satisfy, full-class uniform accuracy.
+
+1. Physics and constants.
+
+The graph, class, form and packet match (84.1)-(84.4), (85.1)-(85.2).
+The conservative d=1/4 is the distance from K to the whole calibrated
+arc; restricting the packet support cannot reduce it. The published
+g=(3+sqrt(2))^-2 is consistent also with the elementary Poincare bound
+||u||_2^2 <= (total length)^2 ||u'||_2^2 from a Dirichlet leaf;
+total length is 3+sqrt(2), and actual potentials are nonnegative.
+Polynomial integration gives integral_0^w u^2(w-u)^2 du=w^5/30 and
+integral_0^w(w-2u)^2 du=w^3/3. Thus ||f||_2^2=1 and h_U(f,f)=10/w^2
+=640 for w=1/8. Zero extension is in the common FORM domain; membership
+in the operator domain is unnecessary.
+
+Tent radii are 1/(8n), centers have spacing 1/(2n), gaps are 1/(4n),
+and extreme supports lie strictly inside K. Every signed sum h has
+|h|<=1, Lip(h)<=8n globally, including gaps and support endpoints.
+For 0<gamma<=1, min(8nr,2)<=(8nr)^gamma 2^(1-gamma). Hence
+[U_theta]_gamma <= b 8^gamma 2^(1-gamma)=b 2^(1+2gamma)<=8b<=M.
+With b=min(1/2,M/8)>0 and a=b n^-gamma, pointwise bounds and U=1
+off K follow, including gamma=1 and n=1. Distinct vertices have
+sup distance exactly 2a, attained at a differing center. This one
+finite packing and its uniform prior are fixed before all seed coins.
+
+Apply (84.32) in both directions inside bounded-perturbation Duhamel:
+|p_U(t)-p_V(t)| <= ||U-V||_infty integral_0^t
+ exp[-d^2/(4s)-d^2/(4(t-s))]ds <= ||U-V||_infty t exp(-d^2/t).
+Here 1/s+1/(t-s)>=4/t; there is no extra factor 2. Integration endpoints
+have measure zero, and the difference is zero at t=0. The reference
+coefficient is a; the causal-pair coefficient is 4epsilon.
+
+The packet spectral measure has mass 1 and first moment 640, so
+1-p_U(t)<=640t. The floor gives p_U(t)<=e^-gt. Thus, for
+0<t<=A0=1/1280, p_U(t)>=1/2 and
+1-p_U(t)>=1-e^-gt>=gt/2, since g<1 and gA0<1.
+Consequently p_U(t)(1-p_U(t))>=gt/4, also at A0. This is a fixed
+finite-energy packet bound, not a claim for arbitrary packets.
+
+2. Binomial information radius.
+
+For m>=1, 0<l<=u<1, B_k(p)=binom(m,k)p^k(1-p)^(m-k),
+B'_k=B_k(k-mp)/(p(1-p)), sum B'_k=0, and
+sum|B'_k|=E|K-mp|/(p(1-p))<=sqrt(m/(p(1-p))).
+For each k, sup_[l,u]B_k<=B_k(l)+integral_l^u(B'_k)_+dp.
+Since sum(B'_k)_+=(1/2)sum|B'_k|,
+Z_m<=1+(sqrt(m)/2) integral_l^u dp/sqrt(p(1-p))
+   =1+sqrt(m)[arcsin(sqrt(u))-arcsin(sqrt(l))].
+All maxima are positive; Q_k=sup B_k/Z_m is a probability measure,
+and B_k(p)/Q_k<=Z_m. Thus KL(Bin(m,p)||Q)<=log Z_m. For any latent
+world W determining p, the exact identity
+E_W KL(P_{K|W}||Q)=I(W;K)+KL(P_K||Q)
+proves (13), with no additive cost per setting. If l=u, Z_m=1 and
+I=0. The cases m=1 and k=0,m need no exceptions; l=0 or u=1 are
+excluded by the lemma.
+
+For t>0, J_t contains p_* and all packing probabilities. Its intersection
+with [1/2,e^-gt] is nonempty, compact and strictly inside (0,1).
+Every p in J_t has variance >=gt/4, not only physical family members.
+Its length is <=2a t e^(-d^2/t), so its angular length is at most
+(length J_t)/sqrt(gt)<=(2a/sqrt(g))sqrt(t)e^(-d^2/t), giving (15).
+The elementary KL<=chi_squared inequality gives
+KL(Ber(p)||Ber(q))<=(p-q)^2/[q(1-q)], hence (16) with coefficient
+4a^2/g. At age zero p=1 for every U, so information and KL are exactly
+zero; omit this age before using any interior-interval/variance division.
+
+3. Random-design Jensen, information and accuracy.
+
+Given S=s, ages, counts, order and estimator coins are fixed. Counts
+are sufficient because conditional bit arrangements within an age are
+uniform independently of the world. Product NML comparison laws and
+independence GIVEN Theta justify (17); no unconditional independence
+of counts is used. The heat factor sqrt(t)e^(-d^2/t) increases to its
+value at A. For f(x)=log(1+lambda sqrt(x)), x>0,
+f''(x)=-lambda(1+2lambda sqrt(x)) /
+ [4x^(3/2)(1+lambda sqrt(x))^2]<0, with continuous f(0)=0.
+Jensen over repetitions gives H(D_s,N_s)=D_s f(N_s/D_s).
+This concave perspective extends continuously to H(0,N)=0 for finite N.
+For positive arguments, H_N=f'(N/D)>0 and
+H_D=log(1+y)-y/[2(1+y)]>=0, y=lambda sqrt(N/D).
+These facts prove Jensen over the seed and monotone replacement by
+resource caps. Finite means suffice despite uncountable seed support;
+maximizers are measurably clamp(k/m,l,u). Empty designs carry no data;
+in an actual positive-repetition design D_s=0 implies N_s=0. Keeping
+uninformative age-zero costs only enlarges the final bounds.
+
+Independence of the fixed prior and S gives I(Theta;S)=0. Comparing
+instead with the physical reference product law gives I<=lambda^2 N_bar,
+since t e^(-2d^2/t) increases. Nearest-packing decoding succeeds on the
+CLOSED epsilon-success event because epsilon<a strictly. Fano gives
+F_n=((1-alpha)n-1)log 2 exactly as stated, valid but negative at n=1.
+For F_n>=0, inversion gives (6), using
+lambda^-2=g exp(2d^2/A)/(4a^2 A). R1 is the missing qualification.
+For (7), x=(b/(2epsilon))^(1/gamma)>=2 gives x/2<=n<=x and
+2epsilon<=a<=2^(gamma+1)epsilon<=4epsilon. For sufficiently small
+epsilon, F_n is positive and of order epsilon^-1/gamma, proving (8)
+with fixed class/risk constants. No claim at epsilon=a, A=0 or infinite
+mean counts is needed. D_bar=0 is impossible when F_n>0; in fact the
+fixed pair already rules out accurate empty designs for epsilon<a.
+
+4. Causal stopped KL.
+
+The pair 1 +/- 2epsilon psi_{1,1} is fixed before every policy seed.
+For 0<epsilon<b/2 both amplitudes are <b, so the full-class membership
+bounds apply. Separation is 4epsilon. Duhamel and the variance floor
+give one-shot KL <= (4epsilon)^2 t^2 e^(-2d^2/t)/(gt/4)
+=(64epsilon^2/g)t e^(-2d^2/t), confirming (23).
+Infinite worst expected count makes (21) automatic. Otherwise stopping
+is a.s. finite under both worlds. Include seed and selected ages in the
+padded transcript: at a common history all age, stop and coin kernels
+are source-independent, hence contribute zero conditional KL. Only an
+active reply contributes; its contribution at age zero is zero.
+The finite-prefix chain rule bounds KL by the P_- expectation of the
+partial exposure sum. Relative entropy increases along the increasing
+prefix sigma-fields to their generated sigma-field; nonnegative exposure
+sums converge monotonically. The stopped record and terminal estimate
+are measurable in this limit. This proves (24) for expected cost without
+replacing it by a deterministic cap.
+
+For the event E of classifying to U_-, accuracy gives P_-(E)>=1-alpha
+and P_+(E)<=alpha. Binary divergence is minimized at those boundary
+probabilities, giving kappa_alpha=(1-2alpha)log((1-alpha)/alpha)>0.
+Hence (22) has coefficient g/(64epsilon^2); monotonicity of
+t e^(-2d^2/t) yields (21), coefficient g kappa_alpha/(64epsilon^2 A)
+and exponent 2d^2/A. All claimed endpoints, including A=A0 and the
+zero-age exposure defined by continuity, are covered. No causal
+new-distinct-age lower is inferred; the fixed-packet scope matters.
+
+5. Exact probabilities and quantifiers.
+
+Spectral calculus gives holomorphic p_U(z) on Re z>0. Agreement on
+an open positive-age interval implies agreement at every positive age
+by the identity theorem. The true Abel identity (85.6) gives equality
+of all Q_U(k). Apply Lemma 84.3 for arbitrarily large integers m with
+an admissible cutoff, e.g. floor(y_*m/4) once m is large. Zero moment
+discrepancy gives ||U-V||_infty<=C0 m^-gamma, forcing U=V. Thus the
+ACTUAL physical curves for distinct packing members are nonidentical;
+no cyclic-packet assumption or artificial real-number encoding is used.
+
+Each pairwise difference has discrete, countable zeros in (0,A).
+Accumulation at 0 or A is harmless. The finite union of these sets is
+one COMMON null set for the entire fixed family. For T uniform on
+(0,A), outside that set theta->p_{U_theta}(T) is injective. Knowing T
+and its EXACT real-valued probability identifies the unique match.
+Matching graphs are Borel; defaulting to U_* elsewhere defines a Borel
+estimator into C. Proposition C therefore succeeds simultaneously for
+every member of this known finite family, for every finite n and every
+A>0, without the A0 restriction.
+
+The experiments and quantifiers must remain distinct:
+* A: uniform risk over all C; one packing fixed before S; randomized
+  nonadaptive ages; finite expected numbers of fresh Bernoulli shots.
+* B: uniform risk over all C; one fixed pair before S; arbitrary causal
+  ages and stopping; lower bound on worst expected fresh-shot count.
+* C: target known to lie in one fixed finite family; one randomized
+  age and an infinite-precision probability, not one binary shot.
+* Published 85.2: each deterministic finite age list has a pair that
+  may depend on that list, fixed before estimator coins; their exact
+  probability vectors coincide even with unlimited repetitions.
+There is no conflict. An uncountable union of pairwise exceptional sets
+need not be null; full-class one-age recovery and the full-class
+randomized-age exact-probability lower remain unsettled here. For
+D_bar>0, the upper information bound in (5) diverges as shots tend to
+infinity, so it cannot supply an exact-probability distinct-age lower.
+No Borsuk--Ulam pair is moved outside an impermissible seed quantifier.
+
+Replay and disposition.
+
+python3 replay.py writes replay.json here. Independent checks passed:
+pinned byte identities; exact packet integrals; 142 signed tent families;
+36 binomial interval/sample-size pairs and 108 endpoint/score cases;
+an information-radius identity and both random-design Jensen steps;
+a finite stopped-chain-rule example; and reproduction of R1. Rational
+checks are exact; logarithmic comparisons are floating-point corroboration.
+Generic statistical examples are not heat-graph simulations. The general
+analytic, Jensen, stopped-limit and exact-probability arguments are the
+proofs above, not consequences of finite testing. The author's verifier
+was read but not run because it writes into the author's directory.
+
+(4)-(5), (7)-(8), B and C pass this ordinary mathematical audit; (6)
+passes for n>=2. Its n=1 endpoint needs R1 resolved before unqualified
+approval of the whole proof. This is not Lean/kernel verification or
+official acceptance. No Oracle, delegation, external consultation/post,
+worktree, build, source edit or repository content write was performed.
+Only audit.txt, replay.py and replay.json were created here, plus required
+runner artifacts. No temporary source trees, downloads or build products
+were created or remain to clean. The audit and replay are intentionally
+retained in the requested persistent directory.

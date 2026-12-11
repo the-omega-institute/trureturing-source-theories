@@ -1,0 +1,14 @@
+**Lemma 86.1 (Physical distance, heat contrast and variance).** The packet has $\|f\|_2=1$, $h_U(f,f)=640$ for every $U\in\mathcal C$, and $\operatorname{dist}(I,K)=d=7/8$. If $U-V$ is supported in a closed $J\subset K$ and $d_J=\operatorname{dist}(I,J)$, then
+
+$$
+|p_U(t)-p_V(t)|\leq\|U-V\|_\infty t e^{-d_J^2/t}\quad(t>0),
+\qquad p_U(t)(1-p_U(t))\geq gt/4\quad(0<t\leq A_0).
+\tag{86.3}
+$$
+
+Proof. Polynomial integration gives $\|f\|_2^2=1$ and $\int|f'|^2=10/w^2=640$; the potential term vanishes on its support. The two possible simple ring routes from $x\in I$ to $y\in p_1$ have lengths $1-x+y$ and $x+1+y$. The first is shorter by $2x>0$; pendant excursions cannot shorten either route. Minimizing gives $1-3/8+1/4=7/8$.
+
+For the actual graph, the continuous edgewise 1-Lipschitz weight $\rho=\min\{d_J,\operatorname{dist}(\cdot,I)\}$ preserves the common form domain under exponential multiplication. Nonnegative potentials give the conjugated real-form lower bound $-\xi^2\|z\|^2$. The Davies–Gaffney argument of (84.32) thus gives $\|\mathbf1_J e^{-sA_U}\mathbf1_I\|\leq e^{-d_J^2/(4s)}$. No Kirchhoff operator-domain preservation is needed. Apply this to both heat factors in bounded-perturbation Duhamel and use $1/s+1/(t-s)\geq4/t$ to obtain (86.3).
+
+The spectral floor $A_U\geq gI$ and the form-energy identity give $p_U(t)\leq e^{-gt}$ and $1-p_U(t)\leq640t$. For $0<t\leq A_0$, $p_U(t)\geq1/2$ and $1-p_U(t)\geq1-e^{-gt}\geq gt/2$, proving the variance bound. At age zero all worlds return the same deterministic bit. The distance $7/8$ uses $I$; it does not replace the whole-arc distance $1/4$ for arbitrary packets in Proposition 84.6. $\square$
+
