@@ -1,0 +1,148 @@
+{
+  "status": "pass",
+  "scope": "Exact finite algebra and input integrity; infinite-dimensional/PDE and probability claims are proved in proof.txt, not numerically validated or formally verified.",
+  "theory": {
+    "repository": "/Users/macstudio/omega/trureturing-source-theories",
+    "revision": "8b33d16d96088953a18f8bce39f53decf03b475a",
+    "path": "docs/develop/theory/SCALAR_EUCLIDEAN_NEUMANN_FINITE_DATA_ALIAS.md",
+    "sha256": "0375c07eb584afcd58413231d635ee2c310ca124a87502f1cf8b1f9ae884b35f",
+    "lines": 591,
+    "access": "read-only git show with GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0"
+  },
+  "raw_three_by_three_determinant": "-16",
+  "secant_dual_checks": [
+    {
+      "d": 1,
+      "eta": 1,
+      "absolute_normalized_determinant": "2",
+      "dual_increment_zero_and_derivative_identity": true
+    },
+    {
+      "d": 2,
+      "eta": 1,
+      "absolute_normalized_determinant": "1",
+      "dual_increment_zero_and_derivative_identity": true
+    },
+    {
+      "d": 3,
+      "eta": 1,
+      "absolute_normalized_determinant": "1/2",
+      "dual_increment_zero_and_derivative_identity": true
+    },
+    {
+      "d": 4,
+      "eta": 1,
+      "absolute_normalized_determinant": "1/4",
+      "dual_increment_zero_and_derivative_identity": true
+    },
+    {
+      "d": 5,
+      "eta": 1,
+      "absolute_normalized_determinant": "1/8",
+      "dual_increment_zero_and_derivative_identity": true
+    },
+    {
+      "d": 6,
+      "eta": 1,
+      "absolute_normalized_determinant": "1/16",
+      "dual_increment_zero_and_derivative_identity": true
+    },
+    {
+      "d": 7,
+      "eta": 1,
+      "absolute_normalized_determinant": "1/32",
+      "dual_increment_zero_and_derivative_identity": true
+    },
+    {
+      "d": 8,
+      "eta": 1,
+      "absolute_normalized_determinant": "1/64",
+      "dual_increment_zero_and_derivative_identity": true
+    }
+  ],
+  "moment_checks": [
+    {
+      "n": 3,
+      "moments": 3,
+      "vandermonde_identity_and_nonzero": true
+    },
+    {
+      "n": 3,
+      "moments": 5,
+      "vandermonde_identity_and_nonzero": true
+    },
+    {
+      "n": 3,
+      "moments": 7,
+      "vandermonde_identity_and_nonzero": true
+    },
+    {
+      "n": 4,
+      "moments": 3,
+      "vandermonde_identity_and_nonzero": true
+    },
+    {
+      "n": 4,
+      "moments": 5,
+      "vandermonde_identity_and_nonzero": true
+    },
+    {
+      "n": 4,
+      "moments": 7,
+      "vandermonde_identity_and_nonzero": true
+    },
+    {
+      "n": 7,
+      "moments": 3,
+      "vandermonde_identity_and_nonzero": true
+    },
+    {
+      "n": 7,
+      "moments": 5,
+      "vandermonde_identity_and_nonzero": true
+    },
+    {
+      "n": 7,
+      "moments": 7,
+      "vandermonde_identity_and_nonzero": true
+    }
+  ],
+  "inputs": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/ntd-infinite-rank-cgo/finite-boundary-bandwidth.txt",
+      "sha256": "705f31101f839605e4c3aa5f7822dd17e0255a16f5217f086da44528d41ba20a"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/ntd-infinite-rank-cgo/gaussian-confidence-no-log.txt",
+      "sha256": "6e9a0cabfec7197ef8c7815e89eed6c187b7382d790a469941b25138df8897a7"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/ntd-infinite-rank-cgo/single-current-quantitative-probability.txt",
+      "sha256": "d1cacfcca8b309969cda9a09aed0134c7701ae7d6acc8f9928edc7407f1a8a9b"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-quantitative-probability-audit/validated-bound.txt",
+      "sha256": "e12015d1e516b2ba20e24e62c1391390cf6d261215b1c0fa7eba9dea3419a12b"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-quantitative-probability-audit/sources/apss-v2-primary-excerpts.txt",
+      "sha256": "f15160f2c409e1e517953e07c42ed0b8875885ac1b8a09de69b5bf0f8d93836f"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/finite-boundary-bandwidth-audit/sources/harrach-2612.09272v1.txt",
+      "sha256": "6b76ad065309f04919129c00829670e752b89a94a97ff2e14235a149cde3e081"
+    }
+  ],
+  "proof": {
+    "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-finite-band-sharpness/proof.txt",
+    "sha256": "18de0c4e00dbd4e2fb858105b3ec2986fb62648d0174d584cfb77818a7a37574",
+    "bytes": 21750
+  },
+  "builds": false,
+  "external_writes": false,
+  "oracle": false,
+  "delegation": false,
+  "extra_checkout_or_worktree": false,
+  "temporary_packages_or_trees_created": false,
+  "independent_audit_of_new_proof": false
+}

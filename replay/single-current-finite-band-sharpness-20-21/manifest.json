@@ -1,0 +1,94 @@
+{
+  "status": "prepared-only",
+  "source_id": "scalar-euclidean-neumann-finite-data-alias",
+  "source_path": "docs/develop/theory/SCALAR_EUCLIDEAN_NEUMANN_FINITE_DATA_ALIAS.md",
+  "accepted_revision": "8b33d16d96088953a18f8bce39f53decf03b475a",
+  "accepted_source_sha256": "0375c07eb584afcd58413231d635ee2c310ca124a87502f1cf8b1f9ae884b35f",
+  "accepted_source_url": "https://github.com/the-omega-institute/trureturing-source-theories/blob/8b33d16d96088953a18f8bce39f53decf03b475a/docs/develop/theory/SCALAR_EUCLIDEAN_NEUMANN_FINITE_DATA_ALIAS.md",
+  "predecessor": {
+    "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-finite-band-prep/theory-append.txt",
+    "sha256": "8d2ef5f27e39f09c660101f73580d773c4557b92e2ccab1949363985abf87a71",
+    "merge_status": "Handled by separate active writer; not polled or asserted here."
+  },
+  "sections": [
+    20,
+    21
+  ],
+  "prospective_claims": [
+    "theorem/20.1",
+    "theorem/21.1"
+  ],
+  "issued_atom_ids": null,
+  "inputs": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-finite-band-sharpness/proof.txt",
+      "bytes": 21750,
+      "sha256": "18de0c4e00dbd4e2fb858105b3ec2986fb62648d0174d584cfb77818a7a37574"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-finite-band-sharpness/verification.json",
+      "bytes": 4992,
+      "sha256": "699f955cf3a6f7c219abec49f2d3248485d7cb7b17e80b26011d30c3fe1ef0ab"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/finite-current-radial-spectral-realization.txt",
+      "bytes": 5905,
+      "sha256": "e3ab282a80374ec29d98b524c1032550f29adadbdf3c16088c5fde774ac0805a"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-finite-band-prep/theory-append.txt",
+      "bytes": 16102,
+      "sha256": "8d2ef5f27e39f09c660101f73580d773c4557b92e2ccab1949363985abf87a71"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-finite-band-prep/source-receipt.json",
+      "bytes": 2838,
+      "sha256": "a677f52cb7f8fce7428dbf15bb451812a3bafe7e60e0b51dcf085a4124a4b886"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-finite-band-prep/requests-targets.json",
+      "bytes": 1336,
+      "sha256": "2c654352e70c7ee5828190a92de3a1b1262ce75654fbc4b2dfb16800d59f2fd4"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/single-current-quantitative-probability-audit/sources/apss-v2-primary-excerpts.txt",
+      "bytes": 8988,
+      "sha256": "f15160f2c409e1e517953e07c42ed0b8875885ac1b8a09de69b5bf0f8d93836f"
+    }
+  ],
+  "files": {
+    "theory-append.txt": {
+      "bytes": 12577,
+      "sha256": "5683236020902954c19722e03f689be9a404056b642302f3a7eacc8297f0bc75"
+    },
+    "theory-append.patch": {
+      "bytes": 13915,
+      "sha256": "5f07b50f5d781cd1385d7a96945617fa6893843cd32c4d6c64e9cbdc0a6359f4"
+    },
+    "requests-supplement.txt": {
+      "bytes": 3605,
+      "sha256": "d82bd034ef9b0fcd77bdc9c5e8770ceb15a42b990437ede5b5b6ecbd6e27bb7f"
+    },
+    "requests-targets.json": {
+      "bytes": 1975,
+      "sha256": "9d689b26fdf7f8d8c7736713fbe1645c6b2c4468dccbcb320626de5e3f2ea56d"
+    },
+    "verification.json": {
+      "bytes": 5653,
+      "sha256": "72a4eb4493127b5f2362ae94f27e084853af2bdb9ebf6686a2ee5b8bc9f0672f"
+    },
+    "verify.py": {
+      "bytes": 13625,
+      "sha256": "decaf3f3038e14eedbc37bfb4b973333076d422389e964b59a7adb840606087a"
+    }
+  },
+  "acceptance": "Preparation only; no new independent audit, native ingestion, formal coverage or official acceptance.",
+  "cleanup": {
+    "worktrees_created": 0,
+    "temporary_packages": 0,
+    "downloads": 0,
+    "background_jobs": 0,
+    "temporary_extractions": 0,
+    "retained": "Compact deliverable and validation files only; no disposable material created."
+  }
+}

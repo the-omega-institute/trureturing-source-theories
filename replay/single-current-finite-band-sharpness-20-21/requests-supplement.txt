@@ -1,0 +1,55 @@
+LOCAL PREPARATION ONLY — no Requests action has been performed.
+
+After the separate writer accepts §§17–19, and only after a later writer merges
+this §§20–21 addition, supplement existing Requests #1994:
+https://github.com/the-omega-institute/trureturing-requests/issues/1994
+
+Retain every existing target at accepted #1271, Theory revision
+8b33d16d96088953a18f8bce39f53decf03b475a, and the #1146/#1139 cross-links.
+Also retain the actual accepted §§17–19 targets from their writer. This draft
+neither replaces those targets nor claims that the pending upper continuation
+has merged. It has no newly issued atom or accepted revision.
+
+Proposed supplemental tasks, in source scalar-euclidean-neumann-finite-data-alias:
+
+1. theorem/20.1 — exact local realization of arbitrary distinct positive radial
+harmonic-degree eigenvalues near (1/ell_i). Formalize the physically normalized
+Neumann derivative, positivity of the smooth-cutoff monomial moment Gram matrix,
+the explicit Gram-inverse dual perturbations, derivative identity and analytic
+IFT. Retain positive smooth scalar conductivities, one fixed annulus/collar,
+actual surface measure and global current/voltage gauge. Equality is exact,
+not a first-order interpolation.
+
+2. theorem/21.1 — one family and K fixed before the design, F(t,z)=(t,z,t²,t³,tz),
+the signed normalized determinant -2^(2-d)*eta^(2d+1) in the specified orders,
+and the conditional first-2d-row IFT. Prove the fixed-current lower tail and
+the joint lower tail c*epsilon^(r-2d), using all coordinates of full H_L and
+genuine Gaussian rows of one complete physical voltage. For r<=2d preserve
+positive-probability separated exact aliases, not almost-sure aliasing. Retain
+the fixed-current matching upper bound, and for each r>2d select an adequate
+finite L_r for joint matching via rank r+1, inverse chi moments and Gaussian
+tilt. Do not claim a single finite band for all r. Include the deterministic
+midpoint-noise ambiguity on the constructed separated-pair event. Preserve
+Gaussian-design scope and the distinction from optimized deterministic rows.
+
+Resolve immutable URLs using the ACTUAL merge SHA C and ACTUAL emitted digester
+records, after verifying the accepted manuscript matches the reviewed bytes:
+
+  source: https://github.com/the-omega-institute/trureturing-source-theories/blob/C/docs/develop/theory/SCALAR_EUCLIDEAN_NEUMANN_FINITE_DATA_ALIAS.md
+  atom:   https://github.com/the-omega-institute/trureturing-source-theories/blob/C/Meta/Digestion/atoms/sha256/H
+  context: use the exact writer-emitted source/claim context path and its hash,
+           at C, if available; do not infer a digest or context path.
+
+For theorem/20.1 and theorem/21.1 obtain H by exact source ID plus claim locator,
+check each CAS object's bytes hash to H, verify the relevant source/context
+binding, then insert those exact links into one supplemental comment. Link the
+actual writer-preserved proof/preparation receipt at C if one is included.
+Do not use dev/main/HEAD URLs or substitute this local append's SHA for H.
+Verify the posted body and exact immutable targets by readback. All of this
+post-merge publication work belongs to the authorized writer, not this attempt.
+
+Keep APSS 2608.14324v2 §1.5, Proposition 5.1 and independent-pair Theorems 3.2/3.4
+attribution, as well as §19's Harrach/classical antecedent credits. Proposed
+Theorem 18.1 itself gives r=2d+1; the new proof states its arbitrary-r extension.
+No Lean/kernel proof, official acceptance, formal coverage or new independent
+audit of the lower-bound argument is claimed by this preparation.

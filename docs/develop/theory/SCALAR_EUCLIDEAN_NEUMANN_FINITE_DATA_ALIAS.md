@@ -775,3 +775,153 @@ The order of quantifiers is essential: fix the compact model and $K$, then selec
 The author inputs are `finite-boundary-bandwidth.txt`, `single-current-quantitative-probability.txt` and `gaussian-confidence-no-log.txt`. The finite-band audit approves the bridge and supplies the compact-operator singular-value witness. The quantitative audit approves the earlier logarithmic estimate and independently proves the sharper dyadic Gaussian-tilt estimate in `validated-bound.txt`; Theorem 18.1 and Corollary 18.2 use that audited strengthening. Both audits' Theory comparisons used `d340c9075fd104beb6d5715450a3c86f501b9bb0`; this continuation is prepared after accepted #1271 at `8b33d16d96088953a18f8bce39f53decf03b475a`, using the accepted §§13–16 as its PDE inputs. Exact input bytes, audit conclusions, algebra-only verification and the accepted source/Requests identities are retained in the accompanying continuation packet. No new PDE audit, Lean/kernel proof, ingestion, claim atom, frozen coverage or official acceptance of this continuation is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 20. Exact local realization of radial Neumann eigenvalues
+
+This addition is prepared after the proposed §§17–19. References to their theorem numbers are conditional on their merge with the stated content; the fixed accepted source for this preparation is `8b33d16d96088953a18f8bce39f53decf03b475a`. The lower construction below does not depend on that merge.
+
+**Theorem 20.1 (Prescribed finite radial spectrum).** Fix $n\ge3$, $m\ge1$, $0<a<b<1$, and distinct positive integers $\ell_1,\ldots,\ell_m$. On the unit ball there is a real-analytic map $s\mapsto\sigma_s$, for $s$ in a neighborhood of $0\in\mathbb R^m$, into positive smooth radial scalar conductivities, equal to $1$ outside $a<|x|<b$, whose physical Neumann-to-Dirichlet eigenvalues satisfy exactly
+
+$$
+N_{\sigma_s}Y=\big(\ell_i^{-1}+s_i\big)Y
+\quad\text{for every degree-}\ell_i\text{ spherical harmonic }Y.
+$$
+
+The realization is an embedding, and may be restricted so that $1/2<\sigma_s<3/2$. The boundary inner product is the actual $L^2(S^{n-1},dS)$ inner product, with total-zero current and boundary-mean-zero voltage.
+
+Proof. For a real degree-$\ell$ harmonic of boundary norm one, the background solution is $u=\rho^\ell Y/\ell$. Rotation symmetry makes $N_\sigma$ scalar on each harmonic degree for radial $\sigma$. The variational derivative gives
+
+$$
+D\lambda_\ell(1)[h]
+=-\int_{B^n}h|\nabla u|^2\,dx
+=-c_\ell\int_a^b h(\rho)\rho^{2\ell+n-3}\,d\rho,
+\qquad c_\ell=\frac{2\ell+n-2}{\ell}>0.
+$$
+
+Indeed the radial and angular terms contribute $\ell^2$ and $\ell(\ell+n-2)$ before division by $\ell^2$. Choose $\chi\in C_c^\infty((a,b))$, nonnegative and positive on an interval, and put
+
+$$
+q_i(\rho)=\rho^{2\ell_i+n-3},\qquad
+M_{ij}=\int_a^b\chi q_iq_j\,d\rho,\qquad
+h_j=-\frac{\chi}{c_{\ell_j}}\sum_{v=1}^m(M^{-1})_{vj}q_v.
+$$
+
+The Gram matrix $M$ is positive definite: a nonzero linear combination of these distinct monomials cannot vanish on an interval. Thus $D\lambda_{\ell_i}(1)[h_j]=\delta_{ij}$, including the sign and Neumann normalization. On the finite affine family $\widetilde\sigma_A=1+\sum_j A_jh_j$, the analytic map
+$\Psi(A)=(\lambda_{\ell_i}(\widetilde\sigma_A)-\ell_i^{-1})_i$ has $D\Psi(0)=I_m$. Its analytic local inverse gives $\sigma_s=\widetilde\sigma_{\Psi^{-1}(s)}$ and the exact identities. Positivity follows by shrinking the domain. The eigenvalue coordinates supply a continuous inverse and injective differential. Analytic dependence and the derivative used here are also APSS [arXiv:2608.14324v2, Proposition 5.1](https://arxiv.org/html/2608.14324v2#S5.Thmtheorem1).
+
+## 21. Sharp Gaussian recorder tails on one fixed physical model
+
+**Theorem 21.1 (Sharpness for a common-current Gaussian recorder).** For each $n\ge3$ and $d\ge1$, there exist one real-analytic embedded $d$-parameter family of positive smooth radial conductivities on $B^n$, equal to $1$ on a fixed boundary collar, and one compact parameter cube $K$, fixed before any design is sampled, with the following properties. Put $k=2d$, $m=2d+1$, and let $H_L$ be the span of **all** real spherical harmonics of degrees $1,\ldots,L$, including their full multiplicities. For $L\ge m$, write $N=\dim H_L$, and define
+
+$$
+T_{f,G}(p)=\big(\langle g_i,N_{\sigma_p}f\rangle\big)_{i=1}^r,
+\qquad
+\kappa(f,G)=\inf_{p\ne q\in K}
+\frac{\|T_{f,G}(p)-T_{f,G}(q)\|_2}{|p-q|}.
+$$
+
+There is one fixed current $f_0$ in the selected degrees such that, for every $L\ge m$ and every integer $r>k$, independent standard Gaussian rows $g_i\in H_L$ satisfy
+
+$$
+c\varepsilon^{r-k}\le
+\mathbb P_G\{\kappa(f,G)\le\varepsilon\}
+\le C\varepsilon^{r-k},\qquad 0<\varepsilon\le\varepsilon_0,
+$$
+
+uniformly for $f$ in a sufficiently small closed neighborhood of $f_0$ in $H_L$. If $f$ is itself standard Gaussian in **all** $N$ coordinates, independently of the rows, the lower bound holds for every $L\ge m$. For each fixed $r>k$ there is a deterministic finite $L_r\ge m$ for which the joint probability also has the matching upper bound, hence is comparable to $\varepsilon^{r-k}$. The family, $K$ and $f_0$ are unchanged when $r$ or $L$ changes. Constants $c,C,\varepsilon_0>0$ may depend on $n,d,L,r$ and the fixed model choices, but not on $\varepsilon$ or on $f$ within the stated neighborhood; $L_r$ is chosen before sampling.
+
+For every $1\le r\le k$, there is instead a positive probability of an **exact alias between separated interior parameters**, both for $f=f_0$ (uniformly nearby) and for the joint Gaussian design. This asserts positive probability, not almost-sure aliasing. The lower bounds and positive-alias conclusions extend to fixed independent nonsingular Gaussian laws with arbitrary means, with constants allowed to depend on those laws; the two-sided statements above use standard laws.
+
+Proof. Use Theorem 20.1 with $\ell_i=i$, and choose one real normalized harmonic $Y_i$ of each selected degree. On $O=(-2,2)^d$, with $p=(t,z)$ and $z\in\mathbb R^{d-1}$, set
+
+$$
+F(t,z)=(t,z,t^2,t^3,tz)\in\mathbb R^m,\quad
+\sigma_p=\sigma_{\eta F(p)},\quad
+K=[-3/2,3/2]^d,\quad f_0=\sum_{i=1}^mY_i.
+$$
+
+For $d=1$ omit $z,tz$. Fix $\eta>0$ sufficiently small on $[-2,2]^d$. The first $d$ coordinates of $F$ give the parameter itself, proving the embedded-model assertions. In the selected harmonic coordinates the **whole** voltage is exactly
+
+$$
+N_{\sigma_p}f_0=(1/i)_{i=1}^m+\eta F(p).
+$$
+
+Its other coordinates vanish. For arbitrary $f\in H_L$, radial symmetry still gives $N_{\sigma_p}f\in H_L$, so every row acts on the same complete physical voltage without a truncation error.
+
+Put $p_+=(1,0)$, $p_-=(-1,0)$ and $v(f,p,q)=(N_{\sigma_p}-N_{\sigma_q})f/|p-q|$. Order the pair variables as $x=(p_t,q_t,p_{z_1},q_{z_1},\ldots)$ at $x_0=(p_+,p_-)$. In the voltage coordinate order $(t,t^2,t^3,z_1,tz_1,\ldots)$, the matrix $[v,D_xv]$ at $(f_0,x_0)$ is block diagonal, with blocks
+
+$$
+\eta\begin{pmatrix}1&0&0\\0&1&1\\1&1&-1\end{pmatrix},
+\qquad
+\frac\eta2\begin{pmatrix}1&-1\\1&1\end{pmatrix}
+\quad(d-1\text{ blocks}).
+$$
+
+Its signed determinant in precisely these row/column orders is
+$-2^{2-d}\eta^{2d+1}\ne0$. In particular this includes differentiation of the denominator. The unnormalized three-column check, in $(t,t^2,t^3)$ coordinates, is $\det[(2,0,2),(1,-2,3),(1,2,3)]=-16$.
+
+There are therefore $k$ physical rows $X_0$ annihilating $v_0=v(f_0,x_0)$ and dual to the $k$ columns $D_xv$. Extend them by zero on the remaining coordinates only to specify this deterministic center. The parameter-dependent IFT gives, for **all full-dimensional** $(f,X)$ in fixed small boxes about $(f_0,X_0)$,
+
+$$
+x=\phi(f,X),\qquad Xv(f,\phi(f,X))=0.
+$$
+
+Shrink to closed boxes of positive volume so the endpoints stay in disjoint interior neighborhoods, their separation lies in $[3/2,5/2]$, and $b\le\|\bar v(f,X)\|\le B$ for fixed $0<b\le B<\infty$, where $\bar v=v(f,\phi(f,X))$. These boxes are independent of $\varepsilon$. For fixed $f$ in the first box the event that the first $k$ Gaussian rows $X$ lie in the second has fixed positive probability. Conditional on $(f,X)$, the remaining $s=r-k$ standard rows satisfy
+
+$$
+Y\bar v\ \stackrel{\rm law}{=}\ \|\bar v\|Z_s,\qquad Z_s\sim N(0,I_s).
+$$
+
+Uniformly on the boxes, $\mathbb P\{\|Y\bar v\|\le\varepsilon\mid f,X\}\ge c_s\varepsilon^s$ for small $\varepsilon$, by integrating its density on a ball. This proves the fixed-current lower bound. Integrating also over the full-dimensional current box proves the joint lower bound. No sampled coordinate is removed, and no row is conditioned to annihilate a prescribed vector on a null event. For arbitrary fixed means and nonsingular covariances the conditional outputs need not be centered; positive density on compact sets gives the same lower power.
+
+For $r=k$ the IFT itself gives an exact alias on an open row event. For $1\le r<k$, retain the first $r$ dual rows, freeze the last $k-r$ pair variables at $x_0$, and solve the first $r$ equations: their derivative is $I_r$. This again holds on open sets of all $rN$ row coordinates and of the current, proving the positive-probability exact aliases with the same separation. The $r=0$ assertion is immediate.
+
+For the fixed-current upper bound, projection onto the selected harmonics gives $\|v(f,p,q)\|\ge\eta/2$ for every pair when the selected coefficients of $f$ remain in $[1/2,3/2]$. The voltage secants and limiting tangents have covering number $O(\delta^{-k})$, uniformly on the compact current box: write a near secant as $(p,u,t)\mapsto\int_0^1D(N_{\sigma_\cdot}f)(p-atu)[u]\,da$, of dimension $d+(d-1)+1=k$, and use bounded second derivatives. Fixed-vector Gaussian row small balls are $O(\varepsilon^r)$. On dyadic shells of $\|G\|_F$, nets of mesh $\varepsilon/2^j$ and the Gaussian density tilt give the convergent factor $\sum_{j\ge1}2^{jk}e^{-4^{j-2}}$. This proves the upper power $r-k$ without a logarithmic loss.
+
+For the joint upper comparison, let $\mathcal C$ be the compact normalized operator secant/tangent set of this fixed model. Accepted Theorems 13.1 and 14.1 give infinite rank for every member. The finite compression argument of proposed Theorem 17.1 gives, for each fixed $r>k$, an $L_r\ge m$ with
+
+$$
+s_*:=\min_{A\in\mathcal C}s_{r+1}(P_{L_r}A|_{H_{L_r}})>0.
+$$
+
+The proof of proposed Theorem 18.1 applies with this $r$, not just $r=k+1$. Explicitly, put $B_A=P_{L_r}A|_{H_{L_r}}$. Then $\mathcal N(\mathcal C,\delta)\le M\delta^{-k}$, and conditioning on the one current gives $\mathbb P\{\|GB_Af\|\le t\}\le C_*t^r$, where
+
+$$
+C_*=\frac{s_*^{-r}}{2^{r/2}\Gamma(r/2+1)}
+\,2^{-r/2}\frac{\Gamma(1/2)}{\Gamma((r+1)/2)}.
+$$
+
+Here the inverse chi moment is finite because $r+1>r$. Stacking $z=(f,\operatorname{vec}G)$, of dimension $D=(r+1)N$, the exact identity $e^{\|z\|^2/4}d\gamma_I=2^{D/2}d\gamma_{2I}$ and bilinear scaling give the weighted bound $2^{D/2}C_*(t/2)^r$. Nets of mesh $\varepsilon/4^j$ on the dyadic $\|z\|$ shells consequently give
+
+$$
+\mathbb P\{\kappa(f,G)\le\varepsilon\}
+\le M C_*\left[2^r+2^{D/2}\sum_{j\ge1}4^{jk}e^{-4^{j-2}}\right]
+\varepsilon^{r-k}.
+$$
+
+This also bounds the stronger failure event including all unit tangents. The displayed argument states the upper extension explicitly; Theorem 18.1 itself is only the $r=2d+1$ case. It does not assert one fixed band works for all $r$. In a fixed $N$-dimensional band, a small-current event already precludes joint upper powers greater than $N$.
+
+There is a direct deterministic noise consequence on the event constructed for the lower bound, whose probability is at least $c\varepsilon^{r-k}$: the witnessing pair is at distance at least $3/2$, while its data distance is at most $(5/2)\varepsilon$. Its midpoint datum lies within noise radius $(5/4)\varepsilon$ of both readings. For every reconstruction map $R:\mathbb R^r\to\mathbb R^d$, therefore,
+
+$$
+\sup_{p\in K,\ \|e\|\le(5/4)\varepsilon}
+\|R(T_{f,G}(p)+e)-p\|\ge3/4.
+$$
+
+For exact aliases the same ambiguity holds at zero noise. This is a deterministic statement for each such design, not a prior or an average risk over unknown parameters. On $K$, parameter distance and conductivity $L^\infty$ distance are comparable: bounded derivatives give one direction; the first $d$ spectral coordinates equal $\eta p$, and the finite coefficient chart and its inverse are Lipschitz on a small compact neighborhood, giving the other.
+
+Thus at an adequate band the confidence margin has order $\xi^{1/(r-2d)}$; in particular proposed Theorem 18.1's linear rate at $r=2d+1$ is attained. The example rules out a better exponent, or almost-sure recovery with $r\le2d$, for guarantees over all such models based only on dimension under this Gaussian design. It is not an impossibility for optimized deterministic rows: for $f_0$, the first $d$ selected voltage coordinates already recover $p$ linearly. No constants or cutoffs uniform over all models are asserted.
+
+APSS (Alberti–Poletti–Sanna–Santacesaria), [arXiv:2608.14324v2, §1.5](https://arxiv.org/html/2608.14324v2#S1.SS5), asks about one physical input and confidence-dependent stability; its Theorems 3.2/3.4 use independent current/test pairs. This addition concerns one finite-band current with several scalar rows of its same voltage and preserves §19's Harrach and classical transversality credits. It is based on the agreeing author derivations `single-current-finite-band-sharpness/proof.txt` and `finite-current-radial-spectral-realization.txt`; no new independent audit, formal proof or official acceptance is asserted here. Earlier finite-data alias quantifiers are unchanged.
+
+## 追加锚（本行以下为增补区）
+
+## Source attribution and scope for §§17–21
+
+Alberti–Sanna–Santacesaria, *Inverse Problems with a Single Random Experiment*, [arXiv:2612.13517v1](https://arxiv.org/abs/2612.13517v1), already establishes the qualitative one-current finite-band result in [Theorem A.4, pp.36–37](https://arxiv.org/pdf/2612.13517v1#page=36). For $n\ge3$ on a bounded $C^{1,1}$ domain, its model is an embedded second-countable $C^2$ manifold of positive $W^{2,\infty}$ conductivities, with compact $K$. At sufficiently large cutoff, one current and $2d+1$ scalar rows give almost-sure simultaneous recovery and inverse Lipschitz stability on $K$. A.4 allows separate strongly converging finite-rank input and output operators and arbitrary absolutely continuous joint laws of the finite-dimensional current and recorder rows; independence is unnecessary, and there is no norm-ball restriction on the current. Its preceding Theorems 3.1/3.2 (p.10) give one-current uniqueness and compact stability before finite-dimensional sampling; Proposition 6.7 (pp.23–24) gives both conductivity-secant and nonzero-tangent infinite rank in that regularity class.
+
+This updates the literature attribution of §§17–19 as well as §§20–21, while retaining their exact text. The qualitative finite-band conclusion in the overlapping $W^{2,\infty}$ setting is credited to A.4, with no novelty claim here. The earlier APSS v2 §1.5 question is historical context, not the latest status of that qualitative question. The conditional references to §§17–19 in the prepared append are discharged by accepted Theory [#1272](https://github.com/the-omega-institute/trureturing-source-theories/pull/1272), revision `59becf5ca66dc6364ed0b70ea2398349f15722b8`. The APSS, Harrach and classical dimension/transversality credits in the preserved text remain applicable.
+
+The quantitative result has the scope stated in Theorem 21.1: exact radial spectral realization, one smooth physical family fixed before sampling, matching standard-Gaussian small-modulus power $\varepsilon^{r-2d}$ for fixed current near $f_0$ at every $L\ge2d+1$, joint lower bounds at every such band, and joint matching upper bounds at an adequate band $L_r$ chosen separately for each fixed $r>2d$. It does not assert one band for all $r$. For $r\le2d$, separated exact aliases have positive probability; the midpoint-noise consequence concerns those same designs and every reconstruction. Lower and exact-alias assertions extend to the fixed nonsingular Gaussian laws stated there. Sharpness is for these Gaussian random designs, with all harmonic coordinates retained, and makes no impossibility claim for optimized deterministic rows. ASS v1 §1.4 (p.4) explicitly calls its stability results qualitative and gives no bound on the law of the random Lipschitz constants. The quantitative upper/lower comparison here is separate from its qualitative A.4 result. The [first author derivation](../../../replay/single-current-finite-band-sharpness-20-21/proofs/single-current-finite-band-sharpness/proof.txt) and [radial realization derivation](../../../replay/single-current-finite-band-sharpness-20-21/proofs/finite-current-radial-spectral-realization.txt) are preserved with the [preparation manifest](../../../replay/single-current-finite-band-sharpness-20-21/manifest.json). No new independent audit or Lean/kernel proof is claimed.
+
+## 追加锚（本行以下为增补区）

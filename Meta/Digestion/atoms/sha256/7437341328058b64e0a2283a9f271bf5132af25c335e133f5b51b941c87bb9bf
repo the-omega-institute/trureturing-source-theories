@@ -1,0 +1,29 @@
+**Theorem 20.1 (Prescribed finite radial spectrum).** Fix $n\ge3$, $m\ge1$, $0<a<b<1$, and distinct positive integers $\ell_1,\ldots,\ell_m$. On the unit ball there is a real-analytic map $s\mapsto\sigma_s$, for $s$ in a neighborhood of $0\in\mathbb R^m$, into positive smooth radial scalar conductivities, equal to $1$ outside $a<|x|<b$, whose physical Neumann-to-Dirichlet eigenvalues satisfy exactly
+
+$$
+N_{\sigma_s}Y=\big(\ell_i^{-1}+s_i\big)Y
+\quad\text{for every degree-}\ell_i\text{ spherical harmonic }Y.
+$$
+
+The realization is an embedding, and may be restricted so that $1/2<\sigma_s<3/2$. The boundary inner product is the actual $L^2(S^{n-1},dS)$ inner product, with total-zero current and boundary-mean-zero voltage.
+
+Proof. For a real degree-$\ell$ harmonic of boundary norm one, the background solution is $u=\rho^\ell Y/\ell$. Rotation symmetry makes $N_\sigma$ scalar on each harmonic degree for radial $\sigma$. The variational derivative gives
+
+$$
+D\lambda_\ell(1)[h]
+=-\int_{B^n}h|\nabla u|^2\,dx
+=-c_\ell\int_a^b h(\rho)\rho^{2\ell+n-3}\,d\rho,
+\qquad c_\ell=\frac{2\ell+n-2}{\ell}>0.
+$$
+
+Indeed the radial and angular terms contribute $\ell^2$ and $\ell(\ell+n-2)$ before division by $\ell^2$. Choose $\chi\in C_c^\infty((a,b))$, nonnegative and positive on an interval, and put
+
+$$
+q_i(\rho)=\rho^{2\ell_i+n-3},\qquad
+M_{ij}=\int_a^b\chi q_iq_j\,d\rho,\qquad
+h_j=-\frac{\chi}{c_{\ell_j}}\sum_{v=1}^m(M^{-1})_{vj}q_v.
+$$
+
+The Gram matrix $M$ is positive definite: a nonzero linear combination of these distinct monomials cannot vanish on an interval. Thus $D\lambda_{\ell_i}(1)[h_j]=\delta_{ij}$, including the sign and Neumann normalization. On the finite affine family $\widetilde\sigma_A=1+\sum_j A_jh_j$, the analytic map
+$\Psi(A)=(\lambda_{\ell_i}(\widetilde\sigma_A)-\ell_i^{-1})_i$ has $D\Psi(0)=I_m$. Its analytic local inverse gives $\sigma_s=\widetilde\sigma_{\Psi^{-1}(s)}$ and the exact identities. Positivity follows by shrinking the domain. The eigenvalue coordinates supply a continuous inverse and injective differential. Analytic dependence and the derivative used here are also APSS [arXiv:2608.14324v2, Proposition 5.1](https://arxiv.org/html/2608.14324v2#S5.Thmtheorem1).
+

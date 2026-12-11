@@ -1,0 +1,46 @@
+{
+  "status": "local-plan-only; merge and emitted immutable IDs pending",
+  "number": 1994,
+  "url": "https://github.com/the-omega-institute/trureturing-requests/issues/1994",
+  "preserved_accepted_revision": "8b33d16d96088953a18f8bce39f53decf03b475a",
+  "preserved_exact_targets": {
+    "theorem/12.1": "e8d829a015b396966c3441fa6ccc9a3739cb2feb327bb92f3d8213aad62215d6",
+    "theorem/12.2": "d65018aeda68a2d01b57b2a7c3ef0b87f0193603b916c00eda6fabd8076ae7ea",
+    "theorem/13.1": "762c368926fd1c8bac37b779d945bdc1f476a57fd954e1f6177794690c85386c",
+    "proposition/13.2": "cbb231aa5287c488c0a185cc534a2bf5debfd4c9a843a11322b763cb0bb61a19",
+    "theorem/14.1": "7e696159ed3784f82821b5b235952b368bdf4ca900c65c6e6567eaa66aaceb9d",
+    "theorem/16.1": "ae3ac313f3d280f368675104246a89fb0292ff0ca2dbd3f1dc67a7cbf675878d"
+  },
+  "preserved_cross_links": [
+    1146,
+    1139
+  ],
+  "pending_predecessor_claims_to_retain_after_merge": [
+    "theorem/17.1",
+    "theorem/18.1",
+    "corollary/18.2"
+  ],
+  "supplemental_targets": [
+    {
+      "source_id": "scalar-euclidean-neumann-finite-data-alias",
+      "locator": "theorem/20.1",
+      "accepted_revision": null,
+      "atom_sha256": null,
+      "context_path": null,
+      "resolution": "Use actual merged SHA and exact writer-emitted source/claim bindings."
+    },
+    {
+      "source_id": "scalar-euclidean-neumann-finite-data-alias",
+      "locator": "theorem/21.1",
+      "accepted_revision": null,
+      "atom_sha256": null,
+      "context_path": null,
+      "resolution": "Use actual merged SHA and exact writer-emitted source/claim bindings."
+    }
+  ],
+  "source_path": "docs/develop/theory/SCALAR_EUCLIDEAN_NEUMANN_FINITE_DATA_ALIAS.md",
+  "immutable_atom_path_template": "Meta/Digestion/atoms/sha256/{verified_emitted_atom_sha256}",
+  "merge_scope": "Verify accepted predecessor content before finalizing sections 20-21.",
+  "post_merge_action_plan": "requests-supplement.txt",
+  "external_action_performed": false
+}

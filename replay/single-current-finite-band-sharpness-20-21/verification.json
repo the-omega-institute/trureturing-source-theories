@@ -1,0 +1,217 @@
+{
+  "status": "pass",
+  "scope": "Exact rational finite algebra and byte/patch integrity; ordinary analytic/PDE/probability proofs are in the manuscript, not formally verified.",
+  "base": {
+    "revision": "8b33d16d96088953a18f8bce39f53decf03b475a",
+    "sha256": "0375c07eb584afcd58413231d635ee2c310ca124a87502f1cf8b1f9ae884b35f",
+    "bytes": 98710,
+    "lines": 591
+  },
+  "predecessor": {
+    "sha256": "8d2ef5f27e39f09c660101f73580d773c4557b92e2ccab1949363985abf87a71",
+    "bytes": 16102,
+    "accepted_in_this_attempt": false
+  },
+  "conditional_predecessor_source": {
+    "sha256": "8b1c08f4fc464a084a7e3f9199f4ce83662adf11d5a8e4526e3a7788aa42fb08",
+    "bytes": 114812,
+    "lines": 777
+  },
+  "proposed_combined_source": {
+    "sha256": "fdf4ce67afc24bff3d1f398f3899f15feb59ba2a68d09709085c6cdf78422b82",
+    "bytes": 127389,
+    "lines": 917
+  },
+  "prefix_byte_exact": true,
+  "unified_patch_replayed_in_memory": true,
+  "raw_three_column_determinant": "-16",
+  "normalized_signed_determinant": "-2^(2-d)*eta^(2d+1)",
+  "normalized_orders": {
+    "rows": "t,t^2,t^3,z1,tz1,...",
+    "columns": "v,pt,qt,pz1,qz1,..."
+  },
+  "secant_checks": [
+    {
+      "d": 1,
+      "signed_determinant_at_eta_1": "-2",
+      "annihilation_and_duality": true
+    },
+    {
+      "d": 2,
+      "signed_determinant_at_eta_1": "-1",
+      "annihilation_and_duality": true
+    },
+    {
+      "d": 3,
+      "signed_determinant_at_eta_1": "-1/2",
+      "annihilation_and_duality": true
+    },
+    {
+      "d": 4,
+      "signed_determinant_at_eta_1": "-1/4",
+      "annihilation_and_duality": true
+    },
+    {
+      "d": 5,
+      "signed_determinant_at_eta_1": "-1/8",
+      "annihilation_and_duality": true
+    },
+    {
+      "d": 6,
+      "signed_determinant_at_eta_1": "-1/16",
+      "annihilation_and_duality": true
+    },
+    {
+      "d": 7,
+      "signed_determinant_at_eta_1": "-1/32",
+      "annihilation_and_duality": true
+    },
+    {
+      "d": 8,
+      "signed_determinant_at_eta_1": "-1/64",
+      "annihilation_and_duality": true
+    },
+    {
+      "d": 9,
+      "signed_determinant_at_eta_1": "-1/128",
+      "annihilation_and_duality": true
+    },
+    {
+      "d": 10,
+      "signed_determinant_at_eta_1": "-1/256",
+      "annihilation_and_duality": true
+    }
+  ],
+  "gram_inverse_checks": [
+    {
+      "n": 3,
+      "degrees": [
+        1,
+        2,
+        3
+      ],
+      "gram_positive_determinant": true,
+      "physical_derivative_identity": true
+    },
+    {
+      "n": 3,
+      "degrees": [
+        1,
+        3,
+        5
+      ],
+      "gram_positive_determinant": true,
+      "physical_derivative_identity": true
+    },
+    {
+      "n": 3,
+      "degrees": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "gram_positive_determinant": true,
+      "physical_derivative_identity": true
+    },
+    {
+      "n": 4,
+      "degrees": [
+        1,
+        2,
+        3
+      ],
+      "gram_positive_determinant": true,
+      "physical_derivative_identity": true
+    },
+    {
+      "n": 4,
+      "degrees": [
+        1,
+        3,
+        5
+      ],
+      "gram_positive_determinant": true,
+      "physical_derivative_identity": true
+    },
+    {
+      "n": 4,
+      "degrees": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "gram_positive_determinant": true,
+      "physical_derivative_identity": true
+    },
+    {
+      "n": 7,
+      "degrees": [
+        1,
+        2,
+        3
+      ],
+      "gram_positive_determinant": true,
+      "physical_derivative_identity": true
+    },
+    {
+      "n": 7,
+      "degrees": [
+        1,
+        3,
+        5
+      ],
+      "gram_positive_determinant": true,
+      "physical_derivative_identity": true
+    },
+    {
+      "n": 7,
+      "degrees": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "gram_positive_determinant": true,
+      "physical_derivative_identity": true
+    }
+  ],
+  "gram_check_limit": "Interval-weight exact algebra only; smooth-cutoff Gram positivity is proved by polynomial independence in Theorem 20.1.",
+  "quantifiers_checked": [
+    "Family, compact cube, eta and f0 fixed before Gaussian design and epsilon.",
+    "Full harmonic multiplicities and every Gaussian coordinate retained.",
+    "Lower bound for all L>=2d+1; joint matching upper uses L_r selected for each r.",
+    "Theorem 18.1 as proposed is only r=2d+1; general-r proof stated explicitly.",
+    "For r<=2d exact separated aliases have positive probability, not probability one.",
+    "No sampled row is conditioned to vanish on a fixed voltage vector.",
+    "Noise statement uses the constructed separated-pair event and every reconstruction.",
+    "Sharpness concerns Gaussian random-design guarantees over the model class, not optimal deterministic designs."
+  ],
+  "mathematical_discrepancy": {
+    "source": "../finite-current-radial-spectral-realization.txt",
+    "finding": "The phrase nondegenerate Gaussian rows give a centered Gaussian output requires zero row means.",
+    "resolution": "Centered calculation restricted to standard laws; arbitrary fixed means use uniform positive-density lower bounds.",
+    "effect": "No change to the claimed lower power or exact-alias conclusion."
+  },
+  "conditional_claim_locations": {
+    "theorem/20.1": {
+      "local_addition_line": 6,
+      "conditional_combined_source_line": 783
+    },
+    "theorem/21.1": {
+      "local_addition_line": 37,
+      "conditional_combined_source_line": 814
+    }
+  },
+  "new_independent_audit": false,
+  "formal_verification": false,
+  "builds": false,
+  "repo_writes": false,
+  "external_actions": false,
+  "oracle": false,
+  "delegation": false
+}
