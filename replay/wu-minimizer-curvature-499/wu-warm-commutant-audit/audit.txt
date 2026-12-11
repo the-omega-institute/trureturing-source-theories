@@ -1,0 +1,310 @@
+TERMINAL INDEPENDENT MATHEMATICAL AUDIT
+Verdict: APPROVE the stated near-warm-commuting cut exclusion on [3,4].
+No mathematical correction is required. The scope comparison below is
+essential: this supplements, rather than contains, the previous [3,6]
+neighborhood theorem. This is an ordinary analytic audit with exact replay,
+not Lean/kernel verification, external priority review or official acceptance.
+
+1. Inputs, fixed source and independent verification
+
+Candidate: ../wu-warm-commutant-cut.txt, especially lines 5--20.
+Approved premise: ../wu-minimal-sign/proof.txt, Theorem 1 and equation (8).
+The precise input byte hashes and lengths are in replay-result.json.
+
+The sole Theory checkout used was
+  /Users/macstudio/omega/trureturing-source-theories
+at HEAD 88a0f6fefcc0336b510499074308610a5435762b, initially clean.
+All explicit Git reads in the replay disable lazy fetch and optional locks.
+I read the native physical definitions and directed cells in continuation
+X, 497.1, 497.3 and 498.1--498.3, and the all-real volume's Lemmas 3.1--3.2
+and (15.2), at this exact pin. The two manuscript hashes are respectively
+  1c07e0794c2b0385c9d74ae01c97468ee5ca031c0017040df73d397408ba2ceb
+  a5663347c8d36839c3ab93d2613a83d40563b8687ba7f778a8933f8bf8bbfa43.
+They match the earlier proof's receipts, although that proof names a prior
+read anchor. No alternate Theory checkout or historical fetch was needed.
+
+The independent_replay.py written for this audit exited 0 and passed 69
+exact checks. It uses rational/Gaussian-rational arithmetic, symbolic
+identities and exact radicals, without floating-point assertions. It does
+not run or copy the author's checker. Prior audit receipts were read for
+context; the conclusions here rest on the displayed derivations and the
+new independent replay, not a vote inherited from those receipts.
+
+2. Exact warm block and orthogonal projection
+
+All HS norms here are sqrt(Tr T* T), using ordinary, unnormalized trace.
+For a Hermitian projection P=[A B; B* D] and J_w=[0 I; 0 0],
+
+  [P,J_w]=[-B* A-D; 0 B*],
+  c_w^2 := ||[P,J_w]||_HS^2 = ||A-D||_HS^2+2||B||_HS^2.
+
+For N=(A+D)/2, E(P)=I tensor N. The warm diagonal blocks of P-E(P)
+are (A-D)/2 and (D-A)/2, whose sum is zero. Hence its complex HS
+inner product with I tensor T is zero for EVERY T in M_2. E really is
+the HS orthogonal projection onto I tensor M_2, with no missing factor:
+
+  delta^2 := ||P-E(P)||_HS^2
+           = ||A-D||_HS^2/2+2||B||_HS^2 <= c_w^2.
+
+This is the joint *-commutant of e tensor I and e* tensor I. The full
+complex commutant of the nonnormal e tensor I alone is larger, but for
+Hermitian P commutation with e tensor I also implies commutation with its
+adjoint. The proof correctly projects onto I tensor M_2 and does not need
+the false assertion that this is the entire complex commutant of e alone.
+
+3. Rank-two product rounding, including the auxiliary tie
+
+The positive partial trace map gives 0<=N<=I. Rank P=2 gives Tr N=1.
+Write its eigenvalues as beta and 1-beta, with 1/2<=beta<=1. Since
+P^2=P and E is HS orthogonal,
+
+  delta^2=Tr P^2-Tr E(P)^2=2-2Tr N^2=4beta(1-beta).
+
+If q is a rank-one projection on a largest-eigenvalue line of N,
+
+  ||E(P)-I tensor q||_HS^2=4(1-beta)^2,
+  ||P-I tensor q||_HS^2=4beta(1-beta)+4(1-beta)^2
+                      =4(1-beta) <= 2delta^2 <= 2c_w^2.
+
+The second equality is Pythagoras in the HS inner product; it is not a
+triangle inequality. The inequality uses only beta>=1/2. At beta=1/2 any
+rank-one q works and gives equality in the factor-two rounding estimate.
+That auxiliary tie cannot actually occur under c_w<=1/100, since it
+would force delta^2=1<=c_w^2. At beta=1, P already equals I tensor q.
+
+This q is a comparison projection. It need not commute with rho and is
+never substituted for the original spectral P in the density variation.
+Rank two is material: it supplies exactly Tr N=1 and the paired spectrum.
+
+4. Every cold Bloch direction and the physical CAR signs
+
+Keep the physical occupation basis fixed. For every complex rank-one q,
+
+  q=(I+xX+yY+zZ)/2, x^2+y^2+z^2=1,
+  ||[q,e]||_HS^2=(x^2+y^2)/2+z^2=(1+z^2)/2 <= 1.
+
+Equivalently this is 2|q_01|^2+(q_00-q_11)^2. No reality, equatorial
+condition, phase alignment or rotation of the physical e is assumed.
+The norm ranges from 1/sqrt(2) at the equator to 1 at either pole.
+With the literal J_c=Z tensor e,
+
+  [I tensor q,J_c]=Z tensor [q,e],
+  ||[I tensor q,J_c]||_HS^2=2||[q,e]||_HS^2=1+z^2 <= 2.
+
+Thus, since ||J_c||op=1,
+
+  ||[P,J_c]||_HS <= sqrt(2)+2||P-I tensor q||_HS
+                  <= sqrt(2)(1+2c_w).
+
+Both jumps have norm one. Their actual matrices are E_02+E_13 and
+E_01-E_23; the minus sign is retained throughout the audit. They satisfy
+the CAR and adjoint CAR relations. The physical reference is exactly
+D=diag(1,4096,8,32768)/36873 at fields (3log2,12log2). C=diag(1,1,1,-1)
+commutes with D and conjugates the backward Wick jumps e tensor Z and
+I tensor e into these forward jumps. Transport conjugates the generator,
+state and cut together; it does not delete signs at fixed input or change
+the physical rates. No arbitrary-sign or arbitrary-field theorem is added.
+
+5. The genuine pure spectral direction, including rho ties
+
+The hypothesis on P is essential: it is an orthogonal rank-two projection
+commuting with rho, with a subspace choice allowed inside tied eigenspaces.
+Simultaneously diagonalize P and rho, set a=Tr rho P and f_i=1_A(i)-a.
+Then H=rho(P-aI) is Hermitian, nonzero, trace zero and commutes with rho.
+The actual affine path rho(t)=rho+tH has eigenmass factors 1+t(1-a) on P
+and 1-ta on its complement. It is faithful for |t|<1, including every
+allowed tie, and realizes physical positive inputs
+X(t)=G^-1 rho(t)^(1/s) G^-1 with the original G,L,D and s.
+
+The inherited formula also follows directly from the pinned directed
+cells: differentiating the two mixed monomials contributes
+theta(1-theta)K=1, while -alpha Tr rho log rho contributes
+-alpha sum_i p_i f_i^2. Constants and linear occupation terms vanish.
+Thus for this actual direction,
+
+  Phi_s''(0) = sum_{j,i,l} c^j_il(f_i-f_l)^2-alpha_s a(1-a),
+  c^j_il=[z_j^(1-theta)p_i^(1-theta)p_l^theta
+          +z_j^theta p_i^theta p_l^(1-theta)]w^j_il/[2(1+z_j)].
+
+Bounding each geometric mean by p_max and using the exact crossing-weight
+identity gives, without a symmetrization factor error,
+
+  Phi_s''(0) <= p_max sum_j h_j ||[P,J_j]||_HS^2-alpha_s a(1-a),
+  h_j=(z_j^theta+z_j^(1-theta))/(2(1+z_j)).
+
+No eigenvector differentiation or smooth choice of tied eigenbases is
+required. This does not give a Hessian formula for an arbitrary P failing
+to commute with rho, and the rounded product q does not change that fact.
+
+The independent replay also directly differentiates
+(9/8)Tr M(t)^2 G L(G^-1 M(t) G^-1)G / T at s=3 on a newly constructed
+complex nonproduct cut. Its second derivative agrees exactly with the
+directed eigenlabel expression. For that fixture c_w^2 is
+8000000/1000002000001, and the native curvature is strictly below
+-11013787989876057763879591/241378406285754437255529666 < -1/400.
+This finite fixture supports the normalization and physical derivation;
+the continuum argument is the analytic one below.
+
+6. Mass constants, logarithm bound, interval and strict rational margin
+
+Let M=p_max. The other three masses are at least M/2, so M<=2/5.
+For either rank-two side, if M>=1/3 its mass is at least M>=1/3;
+if M<=1/3 its complementary mass is at most 2M<=2/3. Thus both sides
+have mass at least 1/3, a lies in [1/3,2/3], and a(1-a)>=2/9.
+These bounds include spectral-ratio equality. Their sharp extremizers
+need not be simultaneously attainable; taking their conservative bounds
+in the curvature estimate is valid.
+
+For real s in [3,4], theta lies in [1/4,1/3]. The function
+z^theta+z^(1-theta) is convex and symmetric about 1/2, and decreases
+on this interval for z>1. Its cold maximum is at theta=1/4, giving
+
+  h_c <= (8+512)/(2*4097)=260/4097.
+
+The warm bound h_w<=1/2 follows from the same convex function on [0,1].
+The worst cold direction is a pole, whose product commutator norm is
+sqrt(2), whereas the previous equatorial central cut has cold norm one.
+The shorter exponent interval compensates for this extra cold cost.
+
+For b=beta_cap/2=6log2, the entropy coefficient is
+
+  alpha(theta)=[sinh(b theta)/theta]
+               [sinh(b(1-theta))/(1-theta)]/[beta_cap sinh b].
+
+The log derivative is g(theta)-g(1-theta), where
+g(t)=b coth(bt)-1/t and g'(t)=1/t^2-b^2/sinh(bt)^2>0.
+Hence alpha decreases with theta below 1/2, so alpha_s>=alpha_3 here.
+At s=3 the hyperbolic arguments are 2log2,4log2 and 6log2, and
+
+  alpha_3=(9/2)(15/8)(255/32)/[(12log2)(4095/128)]
+         =255/(1456log2)>1275/5096>1/4.
+
+The strict logarithm inequality log2<7/10 is rigorous: the atanh series
+with x=1/3 gives log2=2sum_{k>=0}x^(2k+1)/(2k+1), and after its first
+term the remainder is at most 2x^3/[3(1-x^2)]=1/36. Thus log2<25/36<7/10.
+The replay independently gives a tighter 12-term rational enclosure with
+an exact geometric remainder. No decimal approximation certifies a sign.
+
+For c_w<=1/100, cold norm squared is at most 2(51/50)^2 and warm cost
+h_w c_w^2 is at most 1/20000. Therefore
+
+  Phi_s''(0)
+    < (2/5)[(260/4097)2(51/50)^2+1/20000]-1/18
+    = -294511/108450000
+    < -1/400.
+
+The exact excess below the requested threshold is
+
+  294511/108450000-1/400 = 11693/54225000 > 0.
+
+Strictness is already supplied by alpha_s>1/4 and positive cut variance.
+The endpoints s=3 and s=4, commutator equality 1/100 and ratio equality
+1/2 are all covered. This proves a real interval, not a finite grid.
+The replacement h_c=260/4097 is unavailable on the whole old [3,6] band;
+this argument does not establish all-Bloch exclusion on (4,6]. It also
+does not show that such an extension is mathematically false.
+
+7. Exact new scope relative to the approved equatorial neighborhood
+
+The old theorem uses s in [3,6] and a spectral P with
+||P-P0||_HS<=1/100, P0=I tensor (I+X)/2. The supplement uses s in [3,4]
+and ||[P,J_w]||_HS<=1/100, without a preselected cold q. In particular
+it covers every product cut I tensor q on the ENTIRE cold Bloch sphere
+and the stated stability neighborhood, provided that the actual cut P
+is spectral for rho. Rounding q need not be spectral for rho.
+
+The old statement is explicitly centered at real equatorial P0. Its
+phase-equatorial versions also follow from the genuine physical symmetry
+I tensor diag(1,exp(i phi)): this commutes with D, fixes J_w, and multiplies
+J_c by a phase, preserving the generator. The comparison below remains
+true even if all those valid equatorial copies are included in the old scope.
+
+On the overlap [3,4], the two density regions are INCOMPARABLE, not nested.
+Here are exact witnesses that check the existential spectral-cut condition
+over every possible rank-two cut, rather than just comparing selected P's.
+
+(a) New but not old: rho_new=diag(8,6,7,5)/26 has four distinct masses,
+ratio 5/8>1/2 and top-two spectral projection P=diag(1,0,1,0)=I tensor
+|0><0|. Its warm commutator is zero. Every spectral rank-two projection
+is diagonal; each has squared distance 2 from P0 (and from every phase-
+equatorial I tensor q). Thus none belongs to the previous 1/100 tube.
+
+(b) Old but not new: set t=1/250, c=(1-t^2)/(1+t^2), b=2t/(1+t^2),
+q_+=(I+cX+bZ)/2, q_-=(I+cX-bZ)/2, and
+
+  P_old=diag(q_+,q_-),
+  rho_old=diag(8q_++6(I-q_+), 7q_-+5(I-q_-))/26.
+
+The density has the same distinct masses 8,7,6,5 over 26 and ratio 5/8.
+Its top-two spectral projection is P_old, with
+
+  ||P_old-P0||_HS^2=4/62501 < 1/10000,
+  ||[P_old,J_w]||_HS^2=500000/3906375001 > 1/10000.
+
+Its six possible rank-two spectral cuts have squared warm commutator
+norms 2 (twice), 500000/3906375001 (twice) and
+7812250002/3906375001 (twice). Thus no alternative spectral cut meets
+the supplement's threshold. These are actual density-region witnesses.
+
+For a useful guaranteed overlap, the Hermitian block identities imply
+||[P-P0,J_w]||_HS<=sqrt(2)||P-P0||_HS. Hence the old central tube with
+radius 1/(100sqrt(2)) is contained in the new commutator tube on [3,4].
+The full old radius 1/100 is not contained, as witness (b) proves.
+The new theorem adds orientations on [3,4]; the approved equatorial
+neighborhood remains available on [3,6]. Neither theorem replaces the
+other or proves a new all-state positivity sector disjoint from all old
+positivity results. Some newly filtered states can already have known
+positive deficits by independent sufficient theorems.
+
+8. Hessian sign is not deficit sign or the original norm-clock sign
+
+Negative curvature rules out an unconstrained local minimum of the
+original physical deficit: a local minimum must have nonnegative second
+derivative on every two-sided admissible path. Equivalently, Taylor's
+theorem gives a smaller average of the two endpoint values for small t,
+so at least one endpoint has smaller deficit. No first-order stationarity
+is needed to obtain the negative curvature or this two-endpoint descent.
+The endpoints need not stay in the auxiliary ratio/commutator test region;
+they do stay in the original physical faithful density domain.
+
+This says nothing about whether Phi_s(rho) itself is positive or negative.
+A direct exact illustration in the same fields is s=3, rho=I/4, with
+the polar spectral cut I tensor |0><0|. Independent physical evaluation
+and rational logarithm enclosures give
+
+  Phi_3(I/4)>43/100>0,
+  Phi_3''(0)=68/4097-alpha_3/4 < -1/25.
+
+This is a positive native deficit with a negative native Hessian.
+The original clock derivative remains -Phi_s/(s^2 alpha_s), depending on
+the VALUE, not Phi_s''. No negative deficit, counterexample to (3.54),
+all-state sign theorem, equality classification or global conjecture
+resolution follows from this supplement. The retained faithful full-
+matrix stationary PSD-Hessian candidates still require a sign proof.
+
+9. Terminal disposition and resource boundary
+
+The supplement's theorem, rounding, every-direction cold estimate, real
+interval, physical signs and exact margin are approved. There are no
+unresolved mathematical blockers within its stated hypotheses. Read the
+word 'extension' as the additional orientation region in section 7, not
+an exponent enlargement or a superset of the prior entire neighborhood.
+
+The code, exact result, stdout log, reviewed candidate byte copy and this
+audit are retained in the assigned durable audit directory. There were no
+builds, worktrees, downloads, Pro calls, delegation, network operations,
+external mutations or Theory edits. No owned worktree or disposable tree
+exists to clean up. The only writes outside that audit directory are the
+explicitly required runner result.json and completion.sentinel, each
+published by writing its .tmp first and atomically renaming it. The replay
+verified unchanged candidate/prior proof bytes and unchanged clean Theory
+HEAD/status after all mathematical computation.
+
+Final source-boundary check at publication: after the successful replay, the
+shared checkout HEAD advanced to 1105aa3e4ac98693e9ed570ce4c927d17914d563.
+Its final observed status was clean. This audit made no checkout writes. The replay
+had already verified both its initial and final HEAD at the requested pin.
+I then re-read both manuscript blobs explicitly at 88a0f6fefcc0336b510499074308610a5435762b
+and verified their hashes again, together with both input proofs. The fixed
+mathematical source and approval are unchanged. No attempt was made to reset
+or interfere with the shared checkout. See final-source-verification.json.

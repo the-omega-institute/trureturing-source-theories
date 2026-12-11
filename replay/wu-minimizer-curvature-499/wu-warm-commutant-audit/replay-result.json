@@ -1,0 +1,142 @@
+{
+  "status": "passed",
+  "check_count": 69,
+  "checks": [
+    "single Theory checkout at requested HEAD",
+    "Theory checkout initially clean",
+    "working source equals pinned blob docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md",
+    "working source equals pinned blob docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md",
+    "literal cold CAR sign",
+    "physical CAR anticommutator",
+    "physical adjoint CAR anticommutator",
+    "Wick gauge preserves Gibbs density",
+    "warm Wick transport",
+    "cold Wick transport",
+    "jump norm squared is one 0",
+    "jump norm squared is one 1",
+    "exact warm commutator block matrix",
+    "generic complex warm HS identity",
+    "generic HS projection distance",
+    "distance dominated by warm commutator",
+    "orthogonality to all I tensor M2",
+    "projection preserves trace",
+    "rank-two distance from projection traces",
+    "rank-two product rounding exact identity",
+    "rounding factor two residual",
+    "rank-one Bloch projector identity",
+    "all cold Bloch directions exact commutator",
+    "Bloch unit-sphere reduction",
+    "signed cold product factor two",
+    "physical cold norm north",
+    "physical cold norm south",
+    "physical cold norm equator real",
+    "physical cold norm equator imaginary",
+    "eigenmass monomial second derivative",
+    "loop second derivative zero",
+    "native K cancellation",
+    "alpha3 exact physical normalization",
+    "exact rational log2 enclosure",
+    "one-term log2 upper certificate",
+    "strict entropy coefficient bound",
+    "cold s4 exact endpoint",
+    "cold s3 coefficient below s4",
+    "final rational upper bound",
+    "final rational margin",
+    "mass maximum bound is sharp",
+    "rank-two variance bound is sharp",
+    "new-only faithful distinct-root density",
+    "new-only top-two spectral cut",
+    "new-only density has no old cut",
+    "old-only faithful distinct masses",
+    "old-only top-two spectral projection",
+    "old-only cut in previous tube",
+    "old-only cut outside new tube",
+    "old-only density has no new cut",
+    "complex fixture unitarity",
+    "complex fixture physical spectral cut",
+    "complex fixture within warm threshold",
+    "complex fixture spectral ratio",
+    "complex fixture nonreal and noncommuting",
+    "fixture partial trace is cold diagonal",
+    "fixture projection trace identity",
+    "fixture rounding and threshold factor",
+    "literal signed physical second derivative equals eigenlabel formula",
+    "complex fixture native curvature strict margin",
+    "actual variation trace zero Hermitian commuting",
+    "tie fixture admits every cold cut",
+    "uniform physical energy normalization",
+    "positive native deficit at negative-curvature point",
+    "same point polar cut negative Hessian",
+    "input unchanged /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/wu-warm-commutant-cut.txt",
+    "input unchanged /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/wu-minimal-sign/proof.txt",
+    "Theory HEAD unchanged",
+    "Theory status unchanged"
+  ],
+  "theory_pin": "88a0f6fefcc0336b510499074308610a5435762b",
+  "theory_sources": {
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md": {
+      "bytes": 221746,
+      "sha256": "1c07e0794c2b0385c9d74ae01c97468ee5ca031c0017040df73d397408ba2ceb"
+    },
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md": {
+      "bytes": 75867,
+      "sha256": "a5663347c8d36839c3ab93d2613a83d40563b8687ba7f778a8933f8bf8bbfa43"
+    }
+  },
+  "inputs": {
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/wu-warm-commutant-cut.txt": {
+      "bytes": 3039,
+      "sha256": "c4152fa59e40825585f71ded39b5b4edee501a3318721eb8b5891bcf082d043a"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/wu-minimal-sign/proof.txt": {
+      "bytes": 20233,
+      "sha256": "6a6f6257ee8e2d0ad68205248c77f44cb1e11cbc4c941adf9e6852ff189f8374"
+    }
+  },
+  "arithmetic": "Exact rational, Gaussian rational, symbolic identities and exact radicals; no floating-point assertions.",
+  "log2_enclosure": [
+    "346617686907988864/500063617986634845",
+    "6932353738160839627/10001272359732696900"
+  ],
+  "alpha3_coefficient_of_inverse_log2": "255/1456",
+  "alpha_uniform_strict_lower_bound": "1/4",
+  "cold_coefficient_upper": "260/4097",
+  "curvature_strict_upper_bound": "-294511/108450000",
+  "excess_below_negative_one_over_400": "11693/54225000",
+  "scope_witnesses": {
+    "new_only_density": "diag(8,6,7,5)/26",
+    "new_only_all_old_distance_squared": "2",
+    "old_only_parameter": "1/250",
+    "old_only_projection_distance_squared": "4/62501",
+    "old_only_minimum_warm_commutator_squared": "500000/3906375001",
+    "old_only_all_warm_commutator_squared": [
+      "2",
+      "500000/3906375001",
+      "7812250002/3906375001",
+      "7812250002/3906375001",
+      "500000/3906375001",
+      "2"
+    ]
+  },
+  "complex_fixture": {
+    "parameter": "1/1000",
+    "mass_numerators": [
+      64000,
+      59319,
+      54872,
+      50653
+    ],
+    "warm_commutator_squared": "8000000/1000002000001",
+    "literal_energy_second_derivative": "35391308558619389980/2109545422084515541203",
+    "cut_variance": "817036974/3273098521",
+    "native_curvature_strict_upper": "-11013787989876057763879591/241378406285754437255529666"
+  },
+  "uniform_state": {
+    "native_deficit_rational_lower_bound": "322033890896822585541409531340698439400844099455553740988291263054415114592173952049244656750885374640168483/745045578118602398030313013586585720925631972989889144769975017941780432233734258830173848139451889830854656",
+    "deficit_lower_bound_exceeds": "43/100",
+    "polar_curvature_upper_is_below": "-1/25"
+  },
+  "scope": "Finite exact checks support the independent analytic continuum audit in audit.txt; they are not a grid proof.",
+  "sympy_version": "1.14.0",
+  "replay_sha256": "b395106cd00cfffeb9547dae4183e14c47649244e133e51ffee2295c69f7f43a"
+}

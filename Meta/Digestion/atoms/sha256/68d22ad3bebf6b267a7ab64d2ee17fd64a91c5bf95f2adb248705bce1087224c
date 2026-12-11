@@ -1,0 +1,129 @@
+### 499.A. Original quantifiers, physical normalization and inherited credit
+
+Jinsong Wu's [arXiv:2610.33686v1, Conjecture 3.14][wu499-wu] concerns a
+$q$-Araki–Woods Ornstein–Uhlenbeck semigroup with $\|A\|<\infty$ and asserts,
+for every $1<p\le r<\infty$, the sharp equivalence
+
+$$
+\|\Phi_t\|_{p\to r}\le1
+\quad\Longleftrightarrow\quad
+e^{-2t}\le\frac{B_p(\beta)}{B_r(\beta)}.
+$$
+
+Remark 3.15 proposes the sufficient inequality (3.54), with coefficient
+(3.55), for every finite signed-spin system, every choice of commutation
+signs, every real $s>1$, and every positive invertible input with
+$1\le\mu_j^4\le e^\beta$. Wu already establishes the crossing range
+$p\le2\le r$ and the tracial case. Those results and the original model
+and conjecture retain Wu's credit. The statements below do not discharge
+the remaining quantifiers of Remark 3.15 or Conjecture 3.14.
+
+Use $m\ge1$, $d=2^m$, arbitrary
+$\varepsilon_{ij}=\varepsilon_{ji}\in\{-1,1\}$ for $i\ne j$, and the full
+finite-field range $0\le\beta_j\le\beta\le B<\infty$, with
+$z_j=e^{\beta_j}=\mu_j^4$. Trace is ordinary trace and logarithms are
+natural. On occupation coordinates put
+
+$$
+\begin{aligned}
+e&=|0\rangle\langle1|,\qquad N=e^*e,\qquad Z=I-2N,\\
+J_j&=\left(\prod_{i<j:\,\varepsilon_{ij}=-1}Z_i\right)e_j,
+\qquad N_j=J_j^*J_j,\qquad Q_j=I-N_j,\\
+D&=\bigotimes_{j=1}^m\frac{\operatorname{diag}(1,z_j)}{1+z_j},\\
+\mathcal K_V(X)&=\tfrac12\{V^*V,X\}-V^*XV,\qquad
+L=\sum_j\frac{2}{1+z_j}(\mathcal K_{J_j}+z_j\mathcal K_{J_j^*}).
+\end{aligned}
+\tag{499.1}
+$$
+
+This is the native degree generator in §498's forward gauge, with
+rate-one coherence and rate-two population normalization. Wu's backward
+Wick jumps $A_j=e_j\prod_{k>j:\,\varepsilon_{jk}=-1}Z_k$ are conjugate
+to these jumps by
+
+$$
+C|x\rangle=(-1)^{\sum_{i<j:\,\varepsilon_{ij}=-1}x_ix_j}|x\rangle.
+$$
+
+Here $C=C^*=C^{-1}$ commutes with $D$. Simultaneously conjugating
+$\rho$ and $X$ by $C$ transports every assertion to the original Wick
+frame. No signed jump is replaced by an unsigned one at fixed input.
+
+For every real $s>1$, write $s'=s/(s-1)$, $\theta=1/s$,
+$K=s^2/(s-1)=ss'$, and set
+
+$$
+\begin{aligned}
+G&=D^{1/(2s)},\quad M=GXG,\quad T=\operatorname{Tr}M^s,
+\quad \rho=M^s/T,\\
+\alpha=\alpha_s=A_s(\beta)
+&=\frac{K\sinh(\beta/(2s))\sinh(\beta/(2s'))}
+{\beta\sinh(\beta/2)},\qquad A_s(0)=\tfrac12,\\
+E_s(X)&=\frac K4\operatorname{Tr}[M^{s-1}G L(X)G],\\
+H_D(X)&=\operatorname{Tr}(M^s\log M^s)-T\log T
+-\operatorname{Tr}(M^s\log D),\\
+\Phi_s(\rho)&=\frac{E_s(X)-\alpha H_D(X)}{T}.
+\end{aligned}
+\tag{499.2}
+$$
+
+The two entropy subtractions and the factor $ss'/4$ are retained.
+Every density is realized by $X=G^{-1}\rho^{1/s}G^{-1}$, with $T=1$;
+faithful densities give actual positive invertible inputs. The functional
+extends continuously to all densities, and $\Phi_s(D)=0$.
+
+In any complex eigenframe $\rho=U\operatorname{diag}(p_i)U^*$, with
+$\sum_i p_i=1$, use target index first and define
+
+$$
+\begin{aligned}
+w^j_{il}&=|(U^*J_jU)_{il}|^2,\qquad
+\gamma_j=\frac{K}{2(1+z_j)},\\
+U_j&=\gamma_jz_j^{1-\theta},\quad V_j=\gamma_jz_j^\theta,
+\quad q_j=\gamma_j(z_j-1)-\alpha\beta_j,\\
+c&=\sum_j\gamma_jz_j-\alpha\sum_j\log(1+z_j),
+\qquad S=-\sum_i p_i\log p_i,\\
+R&=\sum_{j,i,l}
+\left[U_jp_i^{1-\theta}p_l^\theta
++V_jp_i^\theta p_l^{1-\theta}+q_jp_l\right]w^j_{il},\\
+\Phi_s&=c+\alpha S-R.
+\end{aligned}
+\tag{499.3}
+$$
+
+$U_j$ is a scalar; $U$ is the eigenframe. The exact reward identity and
+nonnegativity of its coefficients are inherited from Lemma 498.1,
+using the coefficient ordering of all-real Lemmas 3.1–3.2. In particular
+the weights come from one common complex frame and the literal jumps;
+they are never treated as independently attainable transition tables.
+For clarity, the actual transformed generator for mode $j$ is
+
+$$
+\begin{aligned}
+\mathcal B_j(M)
+&=a_j\{N_j,M\}+b_j\{Q_j,M\}
+-2a_jt_jJ_j^*MJ_j-2a_jt_j^{s-1}J_jMJ_j^*,\\
+a_j&=(1+z_j)^{-1},\quad b_j=z_j/(1+z_j),\quad t_j=z_j^\theta.
+\end{aligned}
+$$
+
+Indeed $GJ_jG^{-1}=t_j^{-1/2}J_j$. Contracting
+$(K/4)\operatorname{Tr}M^{s-1}\mathcal B_j(M)$ gives the directed cell
+$\gamma_j[z_jp_i+p_l-z_j^{1-\theta}p_i^{1-\theta}p_l^\theta
+-z_j^\theta p_i^\theta p_l^{1-\theta}]w^j_{il}$.
+The row and column sums of $w^j$ are respectively the empty occupation
+of label $i$ and occupied occupation of label $l$. Combining them with
+$\log D=\sum_j[\beta_jN_j-\log(1+z_j)I]$ proves (499.3).
+
+Theorem 498.2 supplies existence, faithfulness and the quantitative
+spectral floor for every global minimizer, without assuming its sign.
+Its paired derivative/Markov argument and whole-kernel descent are prior
+results, not contributions of this append. All-real (15.2) and
+III.Theorem 80.2 supply native signed-Wick identification; IX.Theorem
+474.4 supplies the same-jump tracial gap. The local Gibbs theorem
+(all-real Theorem 15.1) is not used as a global theorem. Equal-actual-odds
+two-CAR cubic Theorem 33.1 retains its existing positivity scope, which
+does not include the unequal fields and entire real interval below.
+The §497 obstruction to lossless cubic transport and the IX.§475
+obstruction to unrestricted conditional induction remain in force.
+

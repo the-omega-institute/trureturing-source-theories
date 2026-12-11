@@ -1,0 +1,10 @@
+{
+  "requested_read_pin": "88a0f6fefcc0336b510499074308610a5435762b",
+  "replay_initial_and_final_head_checks": "passed at requested pin",
+  "final_observed_shared_checkout_head": "1105aa3e4ac98693e9ed570ce4c927d17914d563",
+  "final_observed_shared_checkout_status": "",
+  "explicit_pinned_blob_hashes_reverified": true,
+  "candidate_and_prior_proof_hashes_reverified": true,
+  "audit_checkout_mutations": 0,
+  "interpretation": "Shared checkout HEAD advanced after the successful replay. Substantive source reads and final blob verification use explicit immutable requested-pin objects; no checkout reset or mutation was attempted."
+}

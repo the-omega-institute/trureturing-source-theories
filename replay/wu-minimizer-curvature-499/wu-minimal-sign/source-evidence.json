@@ -1,0 +1,54 @@
+{
+  "checked_utc": "2026-12-11T15:13:53.372810+00:00",
+  "theory_pin": "18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5",
+  "read_only": true,
+  "pinned_files": [
+    {
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md",
+      "bytes": 221746,
+      "sha256": "1c07e0794c2b0385c9d74ae01c97468ee5ca031c0017040df73d397408ba2ceb"
+    },
+    {
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md",
+      "bytes": 75867,
+      "sha256": "a5663347c8d36839c3ab93d2613a83d40563b8687ba7f778a8933f8bf8bbfa43"
+    },
+    {
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md",
+      "bytes": 440207,
+      "sha256": "d2047bbd334c0595677f9f6f2077ecd32a7d8542b64fe18eb852a3dcb6a92511"
+    },
+    {
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IX.md",
+      "bytes": 210570,
+      "sha256": "873ab9806d807ea3766b2bf2ea871bffd402485bb5ec140783e25fc96caf1dc7"
+    }
+  ],
+  "official": [
+    {
+      "url": "https://arxiv.org/abs/2610.33686",
+      "bytes": 38313,
+      "sha256": "64db260ace7dd8d66b8fbb3e0b68b1ed495ac4066a3b82a135a6163884381cc1",
+      "history_excerpt": "Submission history From: Jinsong Wu [ view email ] [v1] Sat, 24 Oct 2026 14:09:15 UTC (39 KB) Full-text links: Access Paper: View a PDF of the paper titled Sharp Logarithmic Sobolev Inequalities for $q$-Araki-Woods Ornstein-Uhlenbeck Semigroups, by Jinsong Wu View PDF HTML (experimental) TeX Source view license Current browse context: math.OA <\u00a0prev | next\u00a0> new | recent | 2026-10 Change to browse"
+    },
+    {
+      "url": "https://arxiv.org/html/2610.33686v1",
+      "bytes": 1000582,
+      "sha256": "c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892",
+      "conjecture_3_14": "Conjecture 3.14 . Suppose that { \u03a6 t } t \u2265 0 \\{\\Phi_{t}\\}_{t\\geq 0} is a q q -Araki-Woods Ornstein-Uhlenbeck semigroup with \u2016 A \u2016 < \u221e \\|A\\|<\\infty .\nFor 1 < p \u2264 r < \u221e , 1<p\\leq r<\\infty, (3.53) \u2016 \u03a6 t \u2016 p \u2192 r \u2264 1 if and only if e \u2212 2 \u200b t \u2264 B p \u200b ( \u03b2 ) B r \u200b ( \u03b2 ) . \\|\\Phi_{t}\\|_{p\\to r}\\leq 1\\quad\\text{ if and only if }\\quad e^{-2t}\\leq\\frac{B_{p}(\\beta)}{B_{r}(\\beta)}.\\qquad",
+      "remark_3_15": "Remark 3.15 . The conjecture is proved here when p \u2264 2 \u2264 r p\\leq 2\\leq r , and in the tracial case by the sharp Gross curve.\nSuppose that for every finite signed-spin system with 1 \u2264 \u03bc j 4 \u2264 e \u03b2 1\\leq\\mu_{j}^{4}\\leq e^{\\beta} as above, every choice of its commutation signs, every 1 < s < \u221e 1<s<\\infty , and every positive invertible x \u2208 \u0393 \u27e8 1 , \u2026 , n \u27e9 x\\in\\Gamma_{\\langle 1,\\ldots,n\\rangle} , (3.54) \u2130 s , \u03c4 n \u03b5 \u200b ( x ) \u2265 \u03b1 s \u2217 \u200b ( \u03b2 ) \u200b Ent s , \u03c4 n \u03b5 \u2061 ( x ) , \\mathcal{E}_{s,\\tau_{n}^{\\varepsilon}}(x)\\geq\\alpha_{s}^{*}(\\beta)\\Ent_{s,\\tau_{n}^{\\varepsilon}}(x), where (3.55) \u03b1 s \u2217 \u200b ( \u03b2 ) = s \u200b s \u2032 \u200b sinh \u2061 ( \u03b2 / ( 2 \u200b s ) ) \u200b sinh \u2061 ( \u03b2 / ( 2 \u200b s \u2032 ) ) \u03b2 \u200b sinh \u2061 ( \u03b2 / 2 ) , \u03b1 s \u2217 \u200b ( 0 ) = 1 2 . \\alpha_{s}^{*}(\\beta)=\\frac{ss^{\\prime}\\sinh(\\beta/(2s))\\sinh(\\beta/(2s^{\\prime}))}{\\beta\\sinh(\\beta/2)},\\qquad\\alpha_{s}^{*}(0)=\\frac{1}{2}. Then Conjecture 3.14 holds.\nHowever, a proof for one qubit is insufficient to establish\u00a0( 3.54 ) for arbitrary signs."
+    }
+  ],
+  "no_external_priority_claim": true,
+  "library_search": {
+    "path": "Library",
+    "terms": [
+      "Wu",
+      "logarithmic Sobolev",
+      "signed.spin",
+      "spectral.*Hessian"
+    ],
+    "pin": "18c7dafc4c75c5f2d8b3f353e89c9a69581ed6a5",
+    "matches": 0
+  }
+}

@@ -1,0 +1,71 @@
+**Corollary 499.6 (expanded physical exclusion at $w\le1/25$).**
+In the literal two-CAR system (499.10), for every real $s\in[3,4]$,
+every faithful complex density of ratio at least $1/2$, and every
+orthogonal rank-two spectral projection $P$, including choices within
+tied eigenspaces, the hypothesis $w=\|[P,J_w]\|_{\mathrm{HS}}\le1/25$
+implies, for $H=\rho(P-\operatorname{Tr}(\rho P)I)$,
+
+$$
+\left.\frac{d^2}{dt^2}\Phi_s(\rho+tH)\right|_{t=0}
+<-\frac{11861}{27654750}<-\frac1{2500}.
+\tag{499.20}
+$$
+
+Consequently all these states are excluded from local and global minima.
+The exponent endpoints, ratio equality and commutator equality are included.
+
+Proof. Complementing $P$ reverses $H$ and preserves curvature, so use
+$a=\min\{\operatorname{Tr}(\rho P),1-\operatorname{Tr}(\rho P)\}$.
+Lemma 499.5 gives $M/[a(1-a)]\le C(1/2)=5/3$. The rounding proof of
+(499.18) has no dependence on the old $1/100$ threshold. The energy
+part $E_{\mathrm{cut}}$ of (499.4) thus satisfies
+
+$$
+\frac{E_{\mathrm{cut}}}{a(1-a)}
+\le\frac53\left[\frac{260}{4097}\,2(1+2w)^2+\frac{w^2}{2}\right]
+\le U:=\frac{762257}{3072750}<\frac14.
+$$
+
+The bracket increases for $w\ge0$, so the last bound is its exact value
+at $w=1/25$. Since $1/4-U=11861/6145500$,
+$a(1-a)\ge2/9$ and $\alpha_s>1/4$,
+
+$$
+\Phi_s''(0)<-a(1-a)(1/4-U)
+\le-\frac{11861}{27654750}
+=-\frac1{2500}-\frac{7991}{276547500}<-\frac1{2500}.
+$$
+
+This uses the actual spectral direction, not the comparison product cut.
+Sharpness of the mass factor asserts no simultaneous attainment of the
+energy bounds. $\square$
+
+Theorem 499.4 and Corollary 499.6 cover every cold Bloch direction because
+$P=I\otimes q$ has $w=0$ for every complex rank-one cold $q$, whenever
+that actual cut is spectral for $\rho$. Theorem 499.3 remains available on
+its full $[3,6]$ interval. No all-Bloch extension to $(4,6]$ is proved.
+Even the stronger exclusions concern curvature and do not establish a
+positive or negative value of $\Phi_s$, the remaining global sign/equality
+on $\mathcal K_q$, Wu (3.54), or Conjecture 3.14.
+
+Provenance of these separate refinements is the supplied
+`wu-warm-commutant-cut.txt` and `wu-sharp-mass-factor.txt`, approved in
+`wu-warm-commutant-audit/audit.txt` and `wu-sharp-mass-audit/audit.txt`.
+The warm audit used immutable pin
+`88a0f6fefcc0336b510499074308610a5435762b`; the sharp-mass audit used
+`1105aa3e4ac98693e9ed570ce4c927d17914d563`. Their manuscript bytes agree
+with the source receipts above and with publication base
+`d35d051981b80385436547aebbb13f3040d42715`. Original proof/audit/replay
+bytes and pins are retained in `replay/wu-minimizer-curvature-499/`,
+including the prepared append and its envelope. Fresh author and curvature
+replays passed 35 and 57 checks. The warm replay passed 69 checks in an
+execution copy changing only its checkout ROOT and HEAD-binding PIN to
+this byte-identical publication base; its historical original is unchanged.
+A separate publication replay recomputes the sharp-factor identities and
+rational margin. These are supporting exact calculations and ordinary
+analytic reviews, with no additional independent review of this rendering,
+Lean/kernel verification, frozen coverage or official mathematical acceptance.
+The refinement authors and their auditors retain their respective credit;
+Wu and the inherited §498 and other antecedents retain the credit above.
+
+

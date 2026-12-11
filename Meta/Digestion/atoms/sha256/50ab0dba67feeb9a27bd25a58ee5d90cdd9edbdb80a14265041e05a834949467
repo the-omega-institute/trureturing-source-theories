@@ -1,0 +1,71 @@
+**Theorem 499.1 (native entropy–spectral-cut curvature filter).**
+For every system in (499.1), every real $s>1$, every faithful complex
+density, every complex eigenframe, and every real vector $f$ satisfying
+$\sum_i p_if_i=0$, the trace-one affine density path
+
+$$
+\rho(t)=U\operatorname{diag}(p_i(1+tf_i))U^*
+$$
+
+is positive for sufficiently small $|t|$, and
+
+$$
+\begin{aligned}
+\left.\frac{d^2}{dt^2}\Phi_s(\rho(t))\right|_{t=0}
+&=\sum_{j,i,l}c^j_{il}(f_i-f_l)^2-\alpha\sum_i p_if_i^2,\\
+c^j_{il}
+&=\frac{z_j^{1-\theta}p_i^{1-\theta}p_l^\theta
++z_j^\theta p_i^\theta p_l^{1-\theta}}{2(1+z_j)}w^j_{il}.
+\end{aligned}
+\tag{499.4}
+$$
+
+Every faithful local minimum must have this form nonnegative for all
+such $f$ and all eigenframes. Equivalently, for each frame,
+
+$$
+\begin{aligned}
+C_{il}&=\sum_j(c^j_{il}+c^j_{li})\ (i\ne l),\quad C_{ii}=0,\\
+\mathsf H&=\operatorname{diag}(C\mathbf1)-C
+-\alpha[\operatorname{diag}(p)-pp^\top]\succeq0,
+\qquad \mathsf H\mathbf1=0.
+\end{aligned}
+$$
+
+For every spectral subset $A$, writing $a=\sum_{i\in A}p_i$, a local
+minimum therefore satisfies the cut inequality
+
+$$
+\sum_{j,\,i\in A,\,l\notin A}(c^j_{il}+c^j_{li})
+\ge\alpha a(1-a).
+\tag{499.5}
+$$
+
+Loops, all eigenlabel directions, either orientation, and repeated
+eigenvalues are included; within any repeated eigenspace the frame can
+be chosen arbitrarily.
+
+Proof. For positive $u,v$ and $0<\tau<1$, direct differentiation gives
+
+$$
+\left.\frac{d^2}{dt^2}
+[(u(1+tf))^{1-\tau}(v(1+tg))^\tau]\right|_{t=0}
+=-\tau(1-\tau)u^{1-\tau}v^\tau(f-g)^2.
+$$
+
+The constant and $q_jp_l$ terms have zero second derivative. The entropy
+term contributes $-\alpha\sum_i p_if_i^2$. Since
+$K\theta(1-\theta)=1$, (499.3) gives (499.4), with no extra factor of
+two or change of clock. No eigenvector differentiation is involved.
+Subtracting the $p$-mean from any $f$ leaves the energy form invariant
+and makes its entropy part
+$f^\top[\operatorname{diag}(p)-pp^\top]f$. Symmetrizing the directed
+coefficients gives $\mathsf H$, and $f=\mathbf1_A-a\mathbf1$ gives
+(499.5). A local minimum on a two-sided admissible affine path has
+nonnegative second derivative. At a tie, a fixed frame still defines
+such a path. Loops contribute zero because $f_i-f_i=0$. $\square$
+
+Cut tests are necessary subtests of spectral Hessian positivity.
+Spectral positivity is itself a necessary subtest of the full matrix
+Hessian condition; neither implication is reversed here.
+

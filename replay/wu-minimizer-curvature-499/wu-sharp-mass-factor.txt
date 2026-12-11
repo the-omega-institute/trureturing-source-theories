@@ -1,0 +1,10 @@
+Optimal four-mass factor for a rank-two Wu cut
+
+This supplement strengthens the fixed two-CAR warm-commutant test. Write M=p_max for four masses with p_min≥rM, 0<r≤1, and a for the smaller of the two masses on a split into two pairs. Then M≤1/(1+3r), a≤1/2, and a≥max(2rM,1−2M). Since x(1−x) is increasing on [0,1/2], 
+  M/[a(1−a)] ≤ (1+3r)/(2r(1+r)).
+To see this, split M at 1/(2+2r). In the lower part use a≥1−2M, giving ratio at most 1/[2(1−2M)]≤(1+r)/(2r). In the upper part use a≥2rM, giving at most 1/[2r(1−2rM)]≤(1+3r)/(2r(1+r)). The latter also majorizes the former because r≥r². Equality in the overall bound is attained by one mass M and three masses rM, with two small ones in one side. Thus this is the optimal purely spectral mass factor. At r=1/2 it equals 5/3.
+
+Use the actual projection rounding and commutator bound of wu-warm-commutant-cut.txt. Set w=||[P,J_w]||_HS. The weighted cut energy divided by a(1−a) is bounded above by 
+  (5/3)[(260/4097)·2(1+2w)² + w²/2]
+for the literal (3 log 2,12 log 2) fields and all s∈[3,4]. If w≤1/25 this upper bound is below 1/4, the uniform entropy coefficient lower bound. The actual Φ_s'' is then at most (2/9) times the negative difference between the two bounds, since a(1−a)≥2/9. Directed rational evaluation gives a strict upper bound below −1/2500. This expands the near-commuting exclusion to four times the earlier warm commutator threshold. It still concerns the specified faithful spectral ratio and actual physical cut variation.
+

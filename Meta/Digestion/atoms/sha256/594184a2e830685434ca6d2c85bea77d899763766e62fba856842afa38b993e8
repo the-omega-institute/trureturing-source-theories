@@ -1,0 +1,13 @@
+## 499. Native minimizer stationarity and curvature, with a faithful two-CAR exclusion
+
+This append continues §498 at Theory revision
+[`88a0f6fefcc0336b510499074308610a5435762b`][wu499-pin]. It renders the
+supplied December 11 `wu-minimal-sign/proof.txt`, Theorems 1–3, together
+with the limited independent approval in `wu-curvature-audit/audit.txt`.
+Theorem 499.1 is the native spectral second-variation formula; Theorem
+499.2 transfers the exact global minimum to faithful full-matrix
+stationary points with nonnegative constrained Hessian; Theorem 499.3
+excludes a specified faithful two-CAR region by an explicit negative
+second variation. Existing text and claims, including §498, are not
+revised. Global sign and equality remain outstanding.
+
