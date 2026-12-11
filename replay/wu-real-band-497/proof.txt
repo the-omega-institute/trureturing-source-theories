@@ -1,0 +1,412 @@
+REAL-EXPONENT BOUNDARY COMPACTIFICATION AND A PHYSICAL OBSTRUCTION TO
+POINTWISE CUBIC TRANSPORT
+
+Research proposal, 11 December 2026. Ordinary mathematics; no Lean/kernel
+acceptance, independent referee approval or solution of Wu's conjecture is
+claimed. All Theory references below mean the read-only revision
+9b09f74bd7483c8c139af469d28445f55bd98b6e.
+
+1. Original target, source and antecedents
+
+Jinsong Wu, arXiv:2610.33686v1, Remark 3.15, asks for (3.54) for every
+finite signed-spin system, every exchange-sign choice, all 1<s<infinity,
+and all positive invertible inputs, with 1<=mu_j^4<=exp(beta). Its
+coefficient is precisely (3.55). This sufficient program would imply
+Conjecture 3.14's equivalence ||Phi_t||_{p->r}<=1 iff
+exp(-2t)<=B_p(beta)/B_r(beta), for all 1<p<=r<infinity and bounded A.
+Theorem 3.12 already proves p<=2<=r; the tracial case is also established.
+These are inherited, not new claims here.
+
+The current official abstract lists only v1 (24 October 2026). Its live
+HTML has SHA256 c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892,
+identical to the preserved official bytes. The official-source check and
+read-only GitHub progress checks are recorded in source-evidence.json.
+Request #1256 remains open, including the now-published X.496 follow-up;
+request #1144 also remains open. Open request status is not a mathematical
+test of the results below. No exhaustive external-priority claim is made.
+
+Actual local inputs:
+* WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING, Lemma 3.2:
+  directed real-power cells. Its Theorem 4.4 and Theorem 15.1 already give
+  all-real repeated-middle positivity and a uniform local Gibbs theorem.
+* WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES, Proposition 34.4 and
+  Corollary 34.5: cubic kernel opening and an explicit cubic minimizer
+  floor. The generalization below retains their reward/stationarity/cut
+  architecture, using powers of the masses to handle all real exponents.
+  It does not claim a better cubic numerical floor.
+* Continuation X.491--495: all-complex fixed-Gibbs orbits/tubes on real
+  bands and noncompact-field special input classes. X.496 adds cubic
+  strict boxes and an instantaneous physical Renyi consequence.
+  Those results do not already give the all-state compact criterion or
+  the exact physical failure of the comparison stated in section 5.
+* All-real (15.2): signed-Wick unitary identification. The CAR realization
+  used here is carried to Wu's degree generator by the diagonal Wick
+  unitary, commuting with D; no rate, cap, norm or clock is rescaled.
+
+2. Exact physical system
+
+Use occupation order 00,01,10,11, ordinary trace and natural logarithms.
+Let 0<=b_w<=b_c<=B<infinity, d_b=diag(1,exp(b))/(1+exp(b)),
+D=d_{b_w} tensor d_{b_c}, e=|0><1|, Z=diag(1,-1), and
+
+  J_w=e tensor I=E02+E13,   J_c=Z tensor e=E01-E23.
+  K_J(X)={J*J,X}/2-J*XJ,
+  L=sum_j [2 K_{J_j}+2 exp(b_j) K_{J_j*}]/[1+exp(b_j)].
+
+Thus this is the actual complex CAR pair, with factor-two rates.
+In the canonical signed-Wick frame put C_W=diag(1,1,1,-1) and
+L_W=Ad(C_W) L Ad(C_W). All statements and the concrete witness
+transport by rho -> C_W rho C_W and X -> C_W X C_W, since C_W D=D C_W.
+This specifies the witness for either physical coordinate convention.
+For s>1 let s'=s/(s-1), K=ss', theta=1/s, G=D^{1/(2s)}, M=GXG,
+T=Tr M^s, rho=M^s/T, and
+
+  E_s(M)=K/4 Tr(M^{s-1} G L(X) G),
+  H_D(M)=Tr(M^s log M^s)-T log T-Tr(M^s log D),
+  alpha=A_s(b_c)=K sinh(b_c/(2s)) sinh(b_c/(2s')) /
+                       [b_c sinh(b_c/2)],   A_s(0)=1/2,
+  Delta_s(X)=E_s(M)-alpha H_D(M).
+
+Set Phi_s(rho)=Delta_s(X)/T; it depends only on rho, with the actual
+fields and s fixed. Congruence realizes every density by X=G^{-1}rho^{1/s}G^{-1}.
+The scalar observable gives rho=D and Phi_s(D)=0. Zero roots are allowed
+by continuity, with 0 log 0=0.
+
+For a fixed complex eigenframe, put M=U diag(x_i)U*, p_i=x_i^s and
+w^j_{ik}=|(U*J_j U)_{ik}|^2, target first. Define
+
+  m_j=exp(b_j), u_j=exp(b_j/s), gamma_j=K/[2(1+m_j)],
+  A_j=gamma_j u_j^{s-1}, C_j=gamma_j u_j,
+  q_j=gamma_j(m_j-1)-alpha b_j.
+
+The letter C_j here is a coefficient, not a unitary or transition matrix.
+The exact directed cell is
+
+ gamma_j [m_j p_i+p_k-u_j^{s-1}p_i^{1-theta}p_k^theta
+                            -u_j p_i^theta p_k^{1-theta}].       (2.1)
+
+Writing n^j_i=<v_i,J_j*J_j v_i>, the column sums of w^j are n^j_i and
+row sums are 1-n^j_i. Substitution of log D gives the exact identity
+
+ Phi_s = c + alpha S - R/T,
+ S=sum_i (p_i/T) log(T/p_i),
+ c=sum_j gamma_j m_j-alpha sum_j log(1+m_j),
+ R=sum_{j,i,k}[A_j p_i^{1-theta}p_k^theta
+                         +C_j p_i^theta p_k^{1-theta}+q_j p_k]w^j_{ik}.
+                                                               (2.2)
+
+All reward coefficients are nonnegative. For q_j this uses
+alpha<=A_s(b_j), as in all-real Lemma 3.1. If m>1 and u=m^theta,
+
+ A_s(b_j)b_j=K (u-1)(m/u-1)/[2(m-1)],
+ (u-1)(m/u-1)<= (sqrt(m)-1)^2,
+ (m+1)(sqrt(m)-1)^2 <= (m-1)^2.
+
+These prove 0<=q_j<=gamma_j(m_j-1), including b_j=0 by continuity.
+Young's inequality bounds each mode's reward per unit mass by
+
+ max{(1-theta)A_j+theta C_j,
+             theta A_j+(1-theta)C_j+q_j}
+ <=A_j+C_j+q_j<=2 gamma_j m_j<=K.                 (2.3)
+
+Here u+m/u<=m+1 for 1<=u<=m. Thus 0<=R/T<=2K, uniformly in frame,
+rank and actual fields. No assertion of deficit positivity is used.
+
+3. Whole-kernel descent at every real exponent
+
+Proposition. Fix finite actual fields and s>1. Open any nonempty subset
+A of zero roots of M to epsilon>0, keeping all positive roots and the
+same complex eigenframe fixed. Let S be the positive-root labels. Put
+
+ c_1=sum_j [sum_{i in S,k in A} A_j x_i^{s-1}w^j_{ik}
+                        +sum_{i in A,k in S} C_j x_k^{s-1}w^j_{ik}],
+ c_{s-1}=sum_j [sum_{i in S,k in A} C_j x_i w^j_{ik}
+                        +sum_{i in A,k in S} A_j x_k w^j_{ik}].
+
+If a crossing exists, both coefficients are positive and
+
+ Phi_s(M_epsilon)-Phi_s(M)
+   =-[c_1 epsilon+c_{s-1}epsilon^{s-1}]/T
+                           +o(epsilon+epsilon^{s-1}).            (3.1)
+
+Here Phi_s(M) abbreviates the normalized deficit; the denominator is
+the old T. In particular it strictly decreases for small epsilon,
+whether s<2, s=2 or s>2. If all such crossings vanish, the change is
+
+ -(alpha |A|/T) epsilon^s log(epsilon^s)+O(epsilon^s)>0.            (3.2)
+
+Proof. The mixed terms of R in (2.2) supply exactly the two negative
+changes in (3.1). All new pure terms and normalization terms are
+O(epsilon^s). The spectral entropy change has leading
+-(alpha |A|/T)epsilon^s log(epsilon^s). Since s>1,
+epsilon^s |log epsilon|=o(epsilon+epsilon^{s-1}). If no crossings
+occur, only the entropy term has logarithmic order, giving (3.2).
+
+For the whole kernel, absence of crossings would make its support
+projection commute with J_w,J_c and their adjoints. These generate
+M_4(C): J_w and its adjoint generate the left matrix factor, which
+supplies Z tensor I; multiplication with J_c then supplies I tensor e.
+The commutant is scalar. A nonzero proper support cannot commute with
+the whole algebra. Hence a whole-kernel opening always descends.
+
+Consequences. Every global minimizer of Phi_s on the density matrices
+is faithful. Also, if faithful nonnegativity holds at these parameters,
+every nonzero singular input has strict positive deficit: a zero
+singular value would open to a negative faithful value. This boundary
+statement is conditional on faithful nonnegativity; it is not a proof
+of singular positivity without that premise.
+
+4. An explicit all-state compact criterion, uniform on real bands
+
+Theorem. Fix 1<a<=s<=b<infinity and 0<=b_w<=b_c<=B<infinity. Set
+
+  delta=min{1/b,1-1/a},
+  K_*=max{a^2/(a-1),b^2/(b-1)},
+  C=2K_*+1+1/delta, c_*=2/(1+exp(B)),
+  z=delta c_* /(4C), eta=z^{2/delta}, q_*=eta^7.
+
+Every global minimizer rho of the original normalized deficit obeys
+
+  lambda_min(rho)/lambda_max(rho) >= q_*,
+  lambda_min(rho)>=q_*/4.                                    (4.1)
+
+Consequently all-state nonnegativity at any of these parameters is
+equivalent to nonnegativity on the explicit compact set
+
+  {rho>=0: Tr rho=1, lambda_min(rho)/lambda_max(rho)>=q_*}.       (4.2)
+
+No eigenframe, phase, rank chart or ordering exception is omitted.
+Strictness off D on this compact set implies strictness off D globally.
+
+Proof. Compactness and continuity give a global minimum, which is at
+most zero. Section 3 makes every minimizer faithful. Work in one of
+its complex eigenframes, scale its masses so
+0<p_0<=p_1<=p_2<=p_3=1, and let T=sum p_i<=4. Although the roots may
+tie, varying the four positive diagonal entries in this fixed frame
+is always legitimate. Homogeneity makes the ratio stationary in all
+four entries, including the one scaled to one. Differentiating (2.2),
+
+ dR/dp_i = R/T + alpha[log(T/p_i)-S].                        (4.3)
+
+Use 0<=S, alpha<=1/2 and (2.3). Since p_i<=1, delta<=theta,1-theta,
+and v^{delta/2}log(1/v)<=2/(e delta)<=2/delta,
+
+ p_i^delta dR/dp_i
+ <=p_i^delta[2K_*+(1/2)log4+(1/2)log(1/p_i)]
+ <= C p_i^{delta/2}.                                      (4.4)
+
+The harmless rational bound (log4)/2<1 explains the chosen C. All
+individual derivatives of R are nonnegative.
+
+For a cell crossing from a small index i<k to a large index l>=k,
+the derivative in p_i of each mixed monomial is its coefficient
+times either theta(p_l/p_i)^{1-theta} or
+(1-theta)(p_l/p_i)^theta. The same observation applies when the cell
+orientation is reversed. Since min(A_j,C_j)>=gamma_j>=c_*,
+its weighted derivative p_i^delta dR/dp_i is at least
+delta c_* p_l^delta times its directed crossing weight. Ratios are
+at least one; using delta for both exponents therefore lowers it.
+
+For the physical rank-k spectral cut P, let
+L0=sum_j(K_{J_j}+K_{J_j*}). Its four Hermitian Majoranas anticommute
+and square to I. On a Majorana word of length l, L0 has eigenvalue
+l for even l, and 4-l for odd l. Their 16 words form an orthogonal
+basis under ordinary trace, with the empty word as the sole zero
+eigenvector. Hence its traceless spectral gap is one. The sum of
+both directed crossing weights equals Tr(P L0(P)), and therefore
+
+ crossing >= Tr(P-kI/4)^2=k(4-k)/4.                         (4.5)
+
+Sum (4.4) over i=0,...,k-1. Keep only crossing terms on the other
+side. For k=1,2,3 this yields
+
+  k C p_{k-1}^{delta/2}
+     >=delta c_* p_k^delta k(4-k)/4
+     >=delta c_* p_k^delta k/4.
+
+Thus p_{k-1}>=eta p_k^2. Starting from p_3=1 gives
+p_2>=eta, p_1>=eta^3, p_0>=eta^7, proving (4.1).
+If a negative state existed, a global negative minimizer in (4.2)
+would exist. If nonnegativity holds, every zero is itself a global
+minimizer and obeys (4.1), proving the strictness assertion.
+
+Concrete same-field band. For the actual pair b_w=3 log2,
+b_c=B=12 log2, and the closed real band [8/7,8], the constants are
+
+  delta=1/8, K_*=64/7, C=191/7, c_*=2/4097,
+  z=7/12520432,
+  lambda_min(rho)/lambda_max(rho)>=(7/12520432)^112.          (4.6)
+
+This gives a finite, explicit all-state reduction on precisely the
+fixed physical pair of X.491--492. It is a theorem about where any
+counterexample minimum must occur, not a completed certificate on
+that compact set. The very small floor is not offered as a practical
+complete mesh, nor as an improvement over Corollary 34.5 at s=3.
+The new argument is the real-mass derivative weighting p_i^delta;
+it is not a continuity-only thickening of the cubic theorem.
+
+5. A strict physical obstruction to a natural cubic transport
+
+Candidate reduction under examination: at fixed D,L and fixed
+normalized density rho, prove E_s(rho^{1/s})/alpha_s >=
+E_3(rho^{1/3})/alpha_3, for s>=3. The relative entropy is independent
+of s, so this would transfer every cubic pointwise deficit certificate
+to that whole half-line (and by conjugacy to its dual half-line).
+This is a candidate proposed for testing here, not attributed to Wu
+or to any antecedent theorem. It is false on the actual CAR pair.
+
+First, an analytic reason. For positive eigenvalues p_i,p_k set
+z=b_j+log(p_i/p_k), theta=1/s, and beta=b_c>0. The contribution of
+one directed cell divided by alpha_s is exactly
+
+ [2 beta sinh(beta/2) sqrt(exp(b_j)p_i p_k)/(1+exp(b_j))]
+ * sinh(theta z/2)sinh((1-theta)z/2)
+   /[sinh(theta beta/2)sinh((1-theta)beta/2)].                (5.1)
+
+The quotient is positive when z!=0. For 0<theta<1/2 its logarithmic
+theta derivative is F_|z|-F_beta, where
+F_x=(x/2)[coth(theta x/2)-coth((1-theta)x/2)].
+This is strictly decreasing in x>0: with h(v)=v coth v,
+F'_x=[h'(theta x/2)-h'((1-theta)x/2)]/2<0 because
+h''(v)=2 csch(v)^2(v coth v-1)>0. Therefore cells with 0<|z|<beta
+DECREASE as s increases above two, while cells with |z|>beta
+increase; at |z|=beta they are constant. A universal one-sided
+cubic comparison ignores this change of sign at the cap.
+
+For example rho=diag(1,64,4096,262144)/266305 has four distinct
+positive eigenvalues. Its four nonzero physical transition cells
+have |z|=9 log2 (warm) and 6 log2 (cold), both below beta=12 log2.
+Thus its cap-normalized energy strictly decreases for every s>2.
+This analytic family alone already refutes the candidate.
+
+The following dense complex example avoids relying on a commuting
+frame. Let v=(1,1,1,1)^T/2, zeta=(399-40i)/401, and
+
+  U=I+(zeta-1)vv*,
+  rho=U diag(1,64,4096,262144)U*/266305.                      (5.2)
+
+Since |zeta|=1, U is exactly unitary. All its entries are nonzero;
+its diagonals are (801-20i)/802 and its off-diagonals (-1-20i)/802.
+This rho is faithful, has four distinct eigenvalues, has nonreal
+off-diagonal entries, and does not commute with the actual D.
+For every s, X_s=D^{-1/(2s)}rho^{1/s}D^{-1/(2s)} is a bona fide
+complex positive invertible physical observable for the SAME D,L.
+The normalized density is fixed; the observable X_s varies with s.
+No assertion involving a single fixed X across different s is made.
+
+The exact directed energies at s=3 and s=6 are
+
+ E_3/(alpha_3 beta)=4687599456029/40486658289135,
+ E_6/(alpha_6 beta)=148314893798820/920396698439669
+                            -77321781005 sqrt(2)/2021862408093.
+
+Hence
+
+ (E_3/alpha_3-E_6/alpha_6)/beta
+ = -626251992476411/13805950476595035
+                             +77321781005 sqrt(2)/2021862408093
+ >338755380013162/41417851429785105 >1/125.                  (5.3)
+
+The first strict rational bound uses sqrt(2)>7/5. All entries, signed
+CAR, unitarity, noncommutation, transition sums and energies are
+replayed exactly in replay.py. The entropy terms cancel in this
+comparison, including both original mass and Gibbs subtractions:
+
+ Delta_6(X_6)/alpha_6 < Delta_3(X_3)/alpha_3-beta/125.         (5.4)
+
+In fact both displayed original deficits are strictly positive,
+as the separate rational-log certificate in the replay verifies.
+Thus (5.3)--(5.4) refute a load-bearing transport, NOT (3.54).
+They also do not rule out a comparison with an explicitly controlled
+loss. A compact cubic certificate with sufficient extra margin may
+still be usable after such a loss is proved; mere pointwise domination
+is unavailable.
+
+6. Same-generator physical information and exact clock
+
+The following differential identities hold for all faithful physical
+inputs and real s>1. Their derivation extends X.496's cubic transfer;
+the algebraic form itself is not represented as a new global decay
+theorem. Normalize Tr(DX)=1 and put
+
+ sigma=D^{1/2}XD^{1/2}, sigma_t=exp(-t L_*)sigma,
+ X_t=exp(-tL)X, M_t=D^{1/(2s)}X_tD^{1/(2s)}, T_t=Tr M_t^s,
+ F_s(t)=Dtilde_s(sigma_t||D)=log(T_t)/(s-1).
+
+The literal trace dual has, per mode,
+ a{J*J,S}+b{JJ*,S}-2a J S J*-2b J* S J,
+where a=1/(1+exp(b_j)), b=1-a. Modular detailed balance gives
+L_* C_D=C_D L, C_D(X)=D^{1/2}XD^{1/2}; the dual is CPTP and fixes D.
+Ordinary trace differentiation yields exactly
+
+ F_s'(t)=-(4/s) E_s(M_t)/T_t.                              (6.1)
+
+For rho_t=M_t^s/T_t, Jensen with weights p_i|<v_i,e_k>|^2 gives
+
+ log Tr(rho_t^{1/s}D^{1/s'})>=-Drel(rho_t||D)/s'.
+
+But the trace on the left equals T_t^{-1/s}, since Tr(DX_t)=1.
+Thus H_D(M_t)/T_t=Drel(rho_t||D)>=F_s(t), and
+
+ F_s'(t)<=-(4 alpha_s/s)F_s(t)
+                         -(4/s) Delta_s(X_t)/T_t.          (6.2)
+
+Consequently the all-state criterion of section 4, if certified
+nonnegative on its explicit compact set, gives actual all-time
+physical Renyi decay F_s(t)<=exp(-4 alpha_s t/s)F_s(0) for every
+input. This consequence is conditional: that compact sign certificate
+has not been supplied. A positive pointwise margin gives the actual
+instantaneous strict improvement in (6.2), without invariance claims.
+
+There is also an unconditional concrete decay test in the present
+exact example. Replay gives E_6/alpha_6-Drel(rho||D)>1/2, so for
+the physical state sigma_6 from X_6 after normalization,
+
+ F_6'(0)<-(2 alpha_6/3)F_6(0)-alpha_6/3.                   (6.3)
+
+Normalization changes neither the auxiliary rho nor Delta/T.
+This is a same-generator physical test, not evolution of the
+auxiliary rho in (5.2) by a fictitious linear flow.
+
+Finally use exactly Wu's norm N_s(X)=||D^{1/(2s)}XD^{1/(2s)}||_s and
+
+ B_s(beta)=sinh((1-1/s)beta/2)/sinh(beta/(2s)),
+ t(eta)=(1/2)log[B_{s+eta}(beta)/B_s(beta)].
+
+At zero cap B_s(0)=s-1. Direct differentiation gives
+t'(0)=1/[4(s-1)alpha_s]. At fixed X, partial_s log N_s=H_D/(s^2 T),
+and partial_t log N_s(exp(-tL)X)=-4E_s/(ss'T). Therefore
+
+ d/deta log N_{s+eta}(exp(-t(eta)L)X)|_0
+                         =-Delta_s(X)/(s^2 alpha_s T).     (6.4)
+
+For the explicit s=6 example it is strictly less than -1/72.
+The physical time is unchanged throughout. These conclusions concern
+the actual sigma_s associated to each X_s; they do not identify the
+two different sigma_3 and sigma_6 as one initial physical state.
+
+7. Delivery and exact unresolved quantifiers
+
+New proved mechanisms: real-exponent whole-kernel descent; an
+explicit field-uniform compact all-state criterion on every closed
+real exponent band; analytic subthermal/superthermal transport signs;
+and an exact dense-complex, four-eigenvalue physical counterexample
+to cap-normalized pointwise cubic domination at the fixed odds 8,4096.
+A quantitative physical instantaneous decay/norm test is supplied
+on that same generator. This is repo-derived ordinary mathematics.
+
+Not proved: sign on the full compact set of section 4, unrestricted
+four-root positivity even for this pair, arbitrary fields/exponents
+without the stated compactification bounds, arbitrary mode/sign
+systems, or Wu's unrestricted norm/time equivalence. The floor does
+not erase the hard interior problem; (5.3) explains why a zero-loss
+cubic-to-real reduction cannot erase it either. No original physical
+counterexample, Lean verification, frozen acceptance, independent
+multi-agent/Pro review, external novelty priority or global norm
+bound from a non-invariant spectral family is claimed.
+
+Source bytes and the Theory checkout are unchanged. No build,
+worktree, remote write or delegation is used. Durable files in this
+directory are the research delivery and reproducible evidence, not
+temporary build products. The sshx thinking-stage envelope is a
+separate runner-required artifact; it is not a mathematical approval.

@@ -1,0 +1,125 @@
+**Theorem 497.1 (Real-band whole-kernel descent and an explicit compact criterion).** Use occupation order $00,01,10,11$, ordinary trace and natural logarithms. For $0\le b_w\le b_c\le B<\infty$, put $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$ and
+
+$$
+\begin{gathered}
+d_b=\frac{\operatorname{diag}(1,e^b)}{1+e^b},\qquad D=d_{b_w}\otimes d_{b_c},\qquad
+J_w=e\otimes I=E_{02}+E_{13},\quad J_c=Z\otimes e=E_{01}-E_{23},\\
+K_J(X)=\tfrac12\{J^*J,X\}-J^*XJ,\qquad
+L=\sum_{j=w,c}\frac{2K_{J_j}+2e^{b_j}K_{J_j^*}}{1+e^{b_j}}.
+\end{gathered}
+$$
+
+For $s>1$, set $s'=s/(s-1)$, $K=ss'$, $\theta=1/s$, $G=D^{1/(2s)}$, $M=GXG$, $T=\operatorname{Tr}M^s$ and $\rho=M^s/T$. Define
+
+$$
+\begin{gathered}
+\alpha=\alpha_s=A_s(b_c)=\frac{K\sinh(b_c/(2s))\sinh(b_c/(2s'))}{b_c\sinh(b_c/2)},\qquad A_s(0)=\tfrac12,\\
+\mathcal E_s(M)=\tfrac K4\operatorname{Tr}(M^{s-1}GL(X)G),\\
+H_D(M)=\operatorname{Tr}(M^s\log M^s)-T\log T-\operatorname{Tr}(M^s\log D),\qquad
+\Phi_s(\rho)=\frac{\Delta_s(X)}T=\frac{\mathcal E_s(M)-\alpha H_D(M)}T.
+\tag{497.1}
+\end{gathered}
+$$
+
+These expressions extend continuously to every nonzero PSD input. Every global minimizer over all complex density matrices is faithful. Faithful nonnegativity implies strict positivity for every nonzero singular input.
+
+Fix $1<a\le s\le b<\infty$ and define
+
+$$
+\delta=\min\{1/b,1-1/a\},\quad K_*=\max\{a^2/(a-1),b^2/(b-1)\},\quad
+C=2K_*+1+1/\delta,\quad c_*=\frac2{1+e^B},\quad
+z=\frac{\delta c_*}{4C},\quad \eta=z^{2/\delta},\quad q_*=\eta^7.
+$$
+
+Every global minimizer satisfies $\lambda_{\min}(\rho)/\lambda_{\max}(\rho)\ge q_*$ and $\lambda_{\min}(\rho)\ge q_*/4$. Thus all-state nonnegativity at each such parameter is equivalent to nonnegativity on
+
+$$
+\mathcal C=\{\rho\ge0:\operatorname{Tr}\rho=1,\ \lambda_{\min}(\rho)/\lambda_{\max}(\rho)\ge q_*\}.
+\tag{497.2}
+$$
+
+Strictness off $D$ on $\mathcal C$ implies strictness off $D$ globally. All complex eigenframes, repeated roots and ranks are included.
+
+Proof. Congruence realizes every density by $X=G^{-1}\rho^{1/s}G^{-1}$. Also $\Phi_s(D)=0$. In a fixed complex eigenframe $M=U\operatorname{diag}(x_i)U^*$, set $p_i=x_i^s$, $w^j_{ik}=|(U^*J_jU)_{ik}|^2$ with target $i$ first, $m_j=e^{b_j}$, $u_j=m_j^{1/s}$ and
+
+$$
+\gamma_j=\frac K{2(1+m_j)},\quad A_j=\gamma_ju_j^{s-1},\quad C_j=\gamma_ju_j,\quad
+q_j=\gamma_j(m_j-1)-\alpha b_j.
+$$
+
+The actual signed generator gives the directed cell
+
+$$
+\gamma_j\big[m_jp_i+p_k-u_j^{s-1}p_i^{1-\theta}p_k^\theta-u_jp_i^\theta p_k^{1-\theta}\big]w^j_{ik}.
+\tag{497.3}
+$$
+
+For $n_i^j=\langle v_i,J_j^*J_jv_i\rangle$, its column and row sums are $n_k^j$ and $1-n_i^j$. Substituting $\log D=\sum_j[b_jJ_j^*J_j-\log(1+m_j)I]$ gives the native equality
+
+$$
+\begin{aligned}
+\Phi_s&=c+\alpha S-R/T,\qquad S=\sum_i(p_i/T)\log(T/p_i),\\
+c&=\sum_j\gamma_jm_j-\alpha\sum_j\log(1+m_j),\\
+R&=\sum_{j,i,k}\big[A_jp_i^{1-\theta}p_k^\theta+C_jp_i^\theta p_k^{1-\theta}+q_jp_k\big]w^j_{ik}.
+\end{aligned}
+\tag{497.4}
+$$
+
+All reward coefficients are nonnegative. Indeed $\alpha\le A_s(b_j)$ and, for $m>1$, $u=m^\theta$,
+
+$$
+A_s(b_j)b_j=\frac{K(u-1)(m/u-1)}{2(m-1)},\quad
+(u-1)(m/u-1)\le(\sqrt m-1)^2,\quad
+(m+1)(\sqrt m-1)^2\le(m-1)^2.
+$$
+
+Hence $0\le q_j\le\gamma_j(m_j-1)$, with the zero-field case by continuity. Weighted Young and the actual row and column sums bound each mode's reward per unit mass by
+
+$$
+\max\{(1-\theta)A_j+\theta C_j,\ \theta A_j+(1-\theta)C_j+q_j\}
+\le A_j+C_j+q_j\le2\gamma_jm_j\le K.
+\tag{497.5}
+$$
+
+The penultimate inequality uses $u+m/u\le m+1$. Therefore $0\le R/T\le2K$.
+
+To open a nonempty subset $A$ of zero roots to $\varepsilon>0$, keep the positive roots $S_+$ and the frame fixed. The mixed reward coefficients are
+
+$$
+\begin{aligned}
+c_1&=\sum_j\left[\sum_{i\in S_+,k\in A}A_jx_i^{s-1}w^j_{ik}+\sum_{i\in A,k\in S_+}C_jx_k^{s-1}w^j_{ik}\right],\\
+c_{s-1}&=\sum_j\left[\sum_{i\in S_+,k\in A}C_jx_iw^j_{ik}+\sum_{i\in A,k\in S_+}A_jx_kw^j_{ik}\right].
+\end{aligned}
+$$
+
+If a directed crossing exists, both coefficients are positive and
+
+$$
+\Phi_s(M_\varepsilon)-\Phi_s(M)
+=-\frac{c_1\varepsilon+c_{s-1}\varepsilon^{s-1}}T+o(\varepsilon+\varepsilon^{s-1})<0.
+\tag{497.6}
+$$
+
+Pure and normalization terms are $O(\varepsilon^s)$, and the entropy change is $-(\alpha|A|/T)\varepsilon^s\log(\varepsilon^s)+O(\varepsilon^s)$. Since $s>1$, its logarithmic term is $o(\varepsilon+\varepsilon^{s-1})$. At $s=2$ both displayed coefficients add. If crossings vanish, the positive logarithmic entropy term leads. A whole-kernel opening always has a crossing: otherwise the support projection would commute with both jumps and their adjoints. These generate $M_4(\mathbb C)$, since the warm pair supplies the left matrix factor and $Z\otimes I$, and multiplication by the cold jump supplies $I\otimes e$. Their commutant is scalar. Compactness and continuity now give a faithful global minimizer. If faithful nonnegativity holds, a singular zero would open to a faithful negative state, proving the asserted strictness.
+
+At a minimizer fix one eigenframe and scale its positive masses as $0<p_0\le p_1\le p_2\le p_3=1$, so $T\le4$. Positive diagonal variations remain legitimate at repeated roots. Homogeneity makes all four partial derivatives stationary. Differentiating (497.4) yields
+
+$$
+R_i:=\partial_{p_i}R=R/T+\alpha[\log(T/p_i)-S],\qquad
+p_i^\delta R_i\le C p_i^{\delta/2}.
+\tag{497.7}
+$$
+
+For the bound use $S\ge0$, $\alpha\le1/2$, $R/T\le2K_*$, $(\log4)/2<1$ and $v^{\delta/2}\log(1/v)\le2/(e\delta)\le2/\delta$. All individual reward derivatives are nonnegative. A mixed monomial crossing from $i<k$ to $l\ge k$ contributes to $R_i$ its coefficient times $t(p_l/p_i)^{1-t}$, with $t\in\{\theta,1-\theta\}$. Both exponents are at least $\delta$ and $\min(A_j,C_j)\ge\gamma_j\ge c_*$. Thus its contribution to $p_i^\delta R_i$ is at least $\delta c_*p_l^\delta$ times the directed weight, for either orientation.
+
+For a physical rank-$k$ spectral cut $P$, let $L_0=\sum_j(K_{J_j}+K_{J_j^*})$. Its four Hermitian Majoranas anticommute and square to $I$. Their sixteen words form an orthogonal trace basis. On a word of length $l$, $L_0$ has eigenvalue $l$ for even $l$ and $4-l$ for odd $l$. The empty word is its sole zero mode, so the traceless gap is one. The sum of both directed crossing weights is consequently
+
+$$
+\operatorname{Tr}(PL_0(P))\ge\operatorname{Tr}[(P-kI/4)^2]=\frac{k(4-k)}4.
+\tag{497.8}
+$$
+
+Summing (497.7) over $i<k$ and keeping crossing terms gives $kCp_{k-1}^{\delta/2}\ge\delta c_*p_k^\delta k(4-k)/4\ge\delta c_*p_k^\delta k/4$. Hence $p_{k-1}\ge\eta p_k^2$. Iterating from $p_3=1$ gives $p_2\ge\eta$, $p_1\ge\eta^3$, $p_0\ge\eta^7$. Trace normalization proves the floor. Every negative global minimum, and every zero under nonnegativity, lies in (497.2), proving both equivalences.
+
+For the actual pair $b_w=3\log2$, $b_c=B=12\log2$ and band $[8/7,8]$, these constants are $\delta=1/8$, $K_*=64/7$, $C=191/7$, $c_*=2/4097$, $z=7/12520432$, and the ratio floor is $(7/12520432)^{112}$. This is a reduction to a faithful compact interior. Its complete sign certificate remains open. $\square$
+

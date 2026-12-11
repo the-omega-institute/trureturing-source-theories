@@ -1,0 +1,41 @@
+{
+  "research_pin": "9b09f74bd7483c8c139af469d28445f55bd98b6e",
+  "publication_base": "2f8232659cbab42951162854a7e53f475db0ceb1",
+  "section": 497,
+  "classification": "repo-derived ordinary mathematics",
+  "author": "December 11 wu-real-band author supplies the real-mass weighted floor, analytic cap-threshold comparison, exact dense complex witness and real-exponent physical identities.",
+  "independent_approval": "One completed independent reviewer in wu-real-band-audit/audit.txt. The reviewer reproduced all 76 author checks and ran a separate matrix contraction checker. No extra review seat is claimed.",
+  "antecedents": "Wu v1 directed cells and normalization, all-real Lemmas 3.1-3.2, Theorem 4.4 and Theorem 15.1, cubic Proposition 34.4 and Corollary 34.5, VIII.459.6 and X.491-496 retain their scope and attribution.",
+  "replay_command": "python3 -B replay/wu-real-band-497/replay.py",
+  "files": {
+    "audit.txt": {
+      "bytes": 16994,
+      "sha256": "ce6d418d386d28df64941e2a3583506dd6f060287713738bd515ed263def8931"
+    },
+    "requirements.txt": {
+      "bytes": 34,
+      "sha256": "a71385a6a7c80ed05a9c981afaa08f60e8eaf47e0e8b63696fc46058b03c666c"
+    },
+    "replay.py": {
+      "bytes": 9594,
+      "sha256": "bc3157e1fef6e0cc506b501e1ef35a0cea6ad1755d4178a6217fb2ac63e813c0"
+    },
+    "manifest.json": {
+      "bytes": 1111,
+      "sha256": "2a49c7099e2f8b14a57d4d381336eb96a6a8d6b72de4d709d3b0ab1cf0e7f076"
+    },
+    "replay-result.json": {
+      "bytes": 3758,
+      "sha256": "2b58239bf4c4962bd757473c960c307b93d23f7e2bb748286c2d489f6818c864"
+    },
+    "source-evidence.json": {
+      "bytes": 10687,
+      "sha256": "05810ec492195479bc6e776e6719cb31b0708401b09ce5d36c9da394ba183124"
+    },
+    "proof.txt": {
+      "bytes": 19060,
+      "sha256": "987c30b3357a6a005dafb22bf43407d6b9a831629091a0678661e4584e9a2934"
+    }
+  },
+  "scope": "Finite exact and rigorous Acb supporting certificates. The manuscript gives the universal ordinary proofs. Full compact-set sign, unrestricted Wu inequality and exact-time iff remain open. No Lean or frozen status."
+}

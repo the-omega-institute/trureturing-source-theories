@@ -1,0 +1,316 @@
+Independent ordinary-mathematical review, 11 December 2026
+
+VERDICT: APPROVE, limited to the exact claims and restrictions in the
+terminal wu-real-band/proof.txt. No blocking mathematical error found.
+This approves a real-exponent minimizer compactification, a counterexample
+to a proposed energy comparison, and the stated conditional/instantaneous
+physical consequences. It does not approve an all-state sign certificate,
+Wu's unrestricted inequality/conjecture, or a Lean/kernel acceptance claim.
+This is one independent reviewer; no subdelegation or additional seats.
+
+The reviewed directory is
+/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/wu-real-band.
+The Theory source is read at exact pin
+9b09f74bd7483c8c139af469d28445f55bd98b6e.
+The three requested files are not themselves tracked Theory blobs; they
+are the supplied terminal research siblings, identified below by hashes.
+The relevant Theory/source working bytes were compared to git show of
+that exact pin. All six comparisons in source-check.json passed.
+
+1. Physical normalization and equations (2.1)--(2.3), proof lines 46--113.
+
+These formulas retain the signed J_w=e tensor I and J_c=Z tensor e,
+ordinary trace, original Gibbs weights, original factor-two rates and
+the actual cold-cap A_s(b_c). The diagonal C_W commutes with D and sends
+the jumps to e tensor Z and I tensor e, respectively. Transporting both
+the observable/state and generator therefore preserves all quantities.
+It does not license replacing a signed jump by an unsigned jump.
+
+Here is an independent derivation of the central cell. Put m=e^{b_j},
+u=m^{1/s}, a=1/(1+m), N=J*J and P=JJ*=I-N. Modular covariance gives
+
+ G L_j(G^{-1} M G^{-1}) G
+ = a{N,M}+ma{P,M}-2au J* M J-2au^{s-1} J M J*.
+
+Contract this with (ss'/4)M^{s-1} in any complex eigenbasis of M. The
+column sums of w_ik=|(U*JU)_ik|^2 are n_k and its row sums are 1-n_i.
+The resulting directed cell, target i first, is exactly
+
+ gamma[m p_i+p_k-u^{s-1}p_i^{1-theta}p_k^theta
+                       -u p_i^theta p_k^{1-theta}].
+
+Also log D=sum_j[-log(1+m_j) I+b_j N_j]. Combining the pure cell terms
+with the entropy field gives Phi=c+alpha S-R/T, including precisely the
+q_j p_k term in (2.2), with q_j=gamma_j(m_j-1)-alpha b_j. Both the mass
+subtraction and the Gibbs subtraction are needed for this identity.
+
+The inherited monotonicity alpha<=A_s(b_j) is available in all-real
+Lemma 3.1, including b_j=0 by continuity. Directly,
+
+ A_s(b_j)b_j=K(u-1)(m/u-1)/(2(m-1)).
+
+The two displayed inequalities involving sqrt(m) in the author proof
+bound this by gamma(m-1). Thus every reward coefficient is nonnegative.
+Applying weighted Young to the mixed monomials and then the actual row
+and column sums gives the maximum in (2.3). Finally
+u+m/u<=m+1 implies A+C+q<=2 gamma m<=K. Summing the two modes gives
+0<=R/T<=2K. These arguments require no reality, parity or rank chart
+restriction on the eigenframe, and no assumed positivity of the deficit.
+
+2. Whole-kernel descent, proof lines 115--157.
+
+Opening zero roots to epsilon supplies exactly the negative terms
+-c_1 epsilon and -c_{s-1}epsilon^{s-1} in the reward. Pure/normalization
+changes have order epsilon^s. The entropy contribution is
+-(alpha |A|/T)epsilon^s log(epsilon^s)+O(epsilon^s).
+Because s>1 this is smaller than epsilon+epsilon^{s-1}. This proves
+(3.1) for s below, at and above two. At s=2 both mixed terms have the
+same order and their coefficients add; none is discarded.
+
+If crossings vanish, both mixed coefficients vanish, and the positive
+entropy contribution dominates, as in (3.2). It is essential to separate
+a partial opening from opening the whole kernel. The independent matrix
+check confirms that support |11> has zero crossing to |00>, but total
+crossing two to its whole kernel. There is no universal partial-opening
+descent claim here.
+
+For the whole kernel, zero crossings in both directions force the
+support projection to commute with each jump and adjoint. J_w,J_w*
+generate the left M_2; multiplying J_c by the available Z tensor I
+recovers I tensor e. The generated algebra is M_4, so a nonzero proper
+support cannot have zero crossing. Every global minimizer is consequently
+faithful. Strict positivity of every nonzero singular input follows
+only under the explicitly stated premise of faithful nonnegativity.
+All normalized statements concern M nonzero, so T>0.
+
+3. Uniform floor and all-state compact criterion, proof lines 159--246.
+
+This proof is valid uniformly on each stated finite field cap and closed
+exponent band inside (1,infinity). The normalized deficit is jointly
+continuous on densities, including zero eigenvalues; s-1 is bounded
+away from zero on such a band. A minimizer exists and is faithful by
+the preceding argument. Fixing one of its complex eigenframes and
+varying positive diagonal masses is legitimate even at repeated roots.
+Degree-zero homogeneity makes every partial derivative vanish; fixing
+p_3=1 is only a subsequent choice of scale, not a lost stationarity
+equation. Differentiation gives exactly
+
+ R_i=R/T+alpha[log(T/p_i)-S].
+
+K=s^2/(s-1) has its maximum on [a,b] at an endpoint and is at least
+four. Hence gamma_j>=2/(1+exp(B))=c_*. With delta<=theta,1-theta,
+alpha<=1/2, S>=0, T<=4 and (log 4)/2<1, the claimed estimate
+
+ p_i^delta R_i <= (2K_*+1+1/delta)p_i^{delta/2}
+
+follows from p_i^{delta/2}log(1/p_i)<=2/(e delta). All monomial
+derivatives of R are nonnegative. For any directed crossing between a
+small mass p_i and a larger mass p_l, the mixed derivative contains
+a coefficient at least delta c_* and a factor (p_l/p_i)^t, t>=delta.
+Multiplying by p_i^delta bounds this below by delta c_* p_l^delta.
+This justifies dropping all noncrossing derivatives without reversing
+an inequality.
+
+The spectral cut is for the actual signed jumps. Its Majoranas are
+J_w+J_w*, i(J_w-J_w*), J_c+J_c*, i(J_c-J_c*), which anticommute and
+square to I. One has L0=2 Id-(1/2)sum_a Ad(m_a). Its word eigenvalues
+are l for even l and 4-l for odd l: respectively 0,3,2,1,4 at lengths
+0,1,2,3,4, with multiplicities 1,4,6,4,1. Nonempty words are traceless
+and the 16 words are orthogonal, so the traceless gap is one. The
+author's exact replay checks all these words and orthogonality.
+For a rank-k cut P, the directed crossing sum is Tr(P L0(P)), giving
+the lower bound k(4-k)/4 in the ordinary trace normalization. This
+step is already present in cubic Corollary 34.5; it is not new here.
+
+Combining these estimates gives
+p_{k-1}>=eta p_k^2, eta=(delta c_*/(4C))^{2/delta}.
+Iteration from p_3=1 gives p_2>=eta, p_1>=eta^3, p_0>=eta^7.
+After normalizing the trace, lambda_max>=1/4 yields
+lambda_min>=eta^7/4. Thus the proposed compact criterion is equivalent
+to all-state nonnegativity. If it is nonnegative and strict off D
+there, every possible global zero is a minimizer and lies there, which
+also justifies the strictness assertion. This is a reduction to a
+compact interior problem, not its sign solution.
+
+For [8/7,8], B=12 log 2, I independently recover delta=1/8,
+K_*=64/7, C=191/7, c_*=2/4097 and z=7/12520432. The density ratio
+floor is z^112. It is very small and does not improve the cited
+cubic numerical floor. No uniform claim as s approaches one/infinity
+or B tends to infinity follows from it.
+
+4. Strict physical obstruction, proof lines 248--323.
+
+Factoring the directed cell into hyperbolic sines gives (5.1), with
+z=b_j+log(p_i/p_k) and the exact same D,L and cold cap beta. The
+logarithmic theta derivative is F_|z|-F_beta. Its derivative in the
+positive argument is [h'(theta x/2)-h'((1-theta)x/2)]/2<0 for theta<1/2,
+because h(v)=v coth v has h''>0. Thus as s increases above two,
+subthermal cells decrease and superthermal cells increase; zero cells
+remain zero and cells at the cap remain constant. The diagonal example
+has the stated 9 log 2 and 6 log 2 magnitudes, both below the cap.
+
+For the dense complex example, |(399-40i)/401|=1 proves unitarity.
+Its eigenvalues are positive and distinct, and direct exact computation
+confirms nonreal off-diagonals and [rho,D]!=0. The original checker
+and my separate exact operator-contraction program both give
+
+ E_3/(alpha_3 beta)=4687599456029/40486658289135,
+ E_6/(alpha_6 beta)=148314893798820/920396698439669
+                         -77321781005 sqrt(2)/2021862408093.
+
+The gap lower bound using sqrt(2)>7/5 is exactly
+338755380013162/41417851429785105>1/125. No decimal predicate is
+needed. The entropy is exactly
+
+ log(36873/266305)+(663871281/213576610)log 2.
+
+The rational atanh series and geometric tail in replay.py rigorously
+enclose these logarithms, reversing bounds correctly when the argument
+is below one. They establish 17/100<H<18/100. Together with
+sqrt(2)<99/70, they prove E_6/alpha_6-H>1/2 (the recorded safe lower
+bound is approximately 0.71308438849), and also the cubic margin>1/2.
+Thus (5.3)--(5.4) are strict on the literal physical system while both
+original deficits are positive.
+
+The conflict boundary is precise: fixed normalized auxiliary rho,
+fixed D,L, and varying X_s. This refutes the tested zero-loss
+cap-normalized cubic pointwise domination. It supplies no negative
+Wu deficit, no failure for a single fixed X across exponents, and no
+identification of sigma_3 and sigma_6 as one initial physical state.
+It also leaves comparisons with an explicit controlled loss open.
+
+5. Physical decay and clock, proof lines 325--386.
+
+The stated trace-dual generator is correct. I independently verified
+L_* C_D=C_D L on all 16 matrix units, retaining both signed jumps and
+all rates; L(I)=0 and L_*(D)=0 also hold exactly. Thus the physical
+sigma_t is obtained from X_t by the same sandwich and the auxiliary
+rho_t is not assigned a fictitious linear evolution.
+
+Differentiation of Tr M_t^s yields F_s'=-(4/s)E_s/T, with the exact
+source prefactor K/4. For Jensen, use the probability weights
+p_i |<v_i,e_k>|^2 and exp[-log(p_i/d_k)/s']; this gives the claimed
+log trace bound. Normalization makes that trace T^{-1/s}, hence
+H_D/T>=log T/(s-1)=F_s. Equation (6.2) follows with its displayed
+negative deficit term and original time normalization. Integrating
+the claimed all-time estimate requires all-state nonnegativity.
+The proof explicitly leaves the compact sign certificate unavailable,
+so this is a valid conditional implication, not an unconditional
+global decay theorem or a claim of spectral-family invariance.
+
+The exact s=6 margin>1/2 gives (6.3) at time zero after normalization.
+The original source B_s clock has
+t'(0)=1/[4(s-1)alpha_s], including beta=0 by continuity. Combining
+partial_s log N_s=H_D/(s^2 T) and partial_t log N_s=-4E_s/(ss'T)
+gives exactly -Delta/(s^2 alpha_s T). At s=6 the bound is <-1/72.
+These are same-generator physical consequences with different initial
+sigma_s for different exponents, exactly as the proof discloses.
+
+One nonblocking wording clarification: at proof line 339, 'the dual
+is CPTP and fixes D' refers to the dual semigroup exp(-t L_*), not
+the generator L_* itself. The generator annihilates D; its semigroup
+fixes D and is CPTP. The preceding definition of sigma_t makes the
+intended meaning clear. Clarify this wording in publication; no
+mathematical change to the argument or terminal files is required.
+
+6. Antecedents, genuine additional scope, and status.
+
+The search was targeted, not an exhaustive literature-priority search.
+I read the pinned all-real volume, the cubic Proposition 34.4 and
+Corollary 34.5 in the rank-two/unequal-temperature volume, the relevant
+Continuation X sections 491--496 and VIII.459.6, and searched the Wu
+Theory manuscripts for kernel opening, minimizer floors, and cubic
+domination. I also read/searched local main WuConjugateExponentEnergy
+and WuAlignedRealPowerOrbit as auxiliary overlap sources; their observed
+main HEAD and exact file hashes are recorded in source-check.json.
+No build or frozen-acceptance inference was made from those files.
+
+Overlap to mark explicitly:
+* all-real Lemmas 3.1--3.2 already give coefficient order and real
+  directed cells. Theorem 4.4 already gives repeated-middle positivity,
+  and Theorem 15.1 a uniform local Gibbs neighborhood. Section 16
+  already gives the sharp local clock and differential norm argument.
+* Cubic Proposition 34.4 already gives the partial/whole-kernel
+  distinction, full-algebra descent and conditional singular
+  strictness. Corollary 34.5 already gives faithful minimizers,
+  reward/stationarity/cut architecture, the exact signed-Majorana gap,
+  and the cubic iterated floor. These must not be marketed as newly
+  established at s=3 by this delivery.
+* VIII.459.6 and main WuConjugateExponentEnergy already give
+  fixed-density conjugate-exponent transport. That does not imply the
+  false ordering across arbitrary different exponents tested here.
+* X.491--495 give different, restricted orbit/input-spectral sectors;
+  X.496 supplies cubic instantaneous physical Renyi/clock consequences.
+  Such restricted sectors do not certify the full compact interior.
+
+Additional scope supported by this review is the real-mass weighted
+extension of kernel descent and the explicit field-uniform minimizer
+floor for each closed real band, plus the analytic cap-threshold sign
+and exact dense-complex transport counterexample. The physical formulas
+extend the inherited cubic identities to arbitrary faithful real-s
+inputs, with the extra instantaneous numerical test on this witness.
+I found no antecedent in the targeted sources already stating the full
+real-band floor or this exact comparison counterexample. This is not
+a claim of external priority or of a new general hypercontractivity
+theorem.
+
+I parsed the preserved official Wu v1 HTML directly and checked its
+hash. Equations (2.1),(2.3),(2.4),(3.20),(3.21),(3.26),(3.27),
+(3.54),(3.55), Theorem 3.12, Conjecture 3.14 and Remark 3.15 match the
+claimed normalization/status. Extracts are in original-v1-excerpts.txt.
+The preserved abstract lists only v1, dated 24 October 2026. The supplied
+source-evidence.json reports the live check at 2026-12-11T12:27:12Z and
+open requests #1256 and #1144, including the #1256 X.496 follow-up.
+I inspected that supplied evidence, without a new remote status lookup.
+It is a dated progress snapshot, not proof acceptance or global novelty.
+
+The remaining mathematics includes the full compact-set sign at these
+two physical fields, unrestricted four-root positivity, all modes and
+exchange signs, and Wu's full norm/time equivalence. Arbitrary complex
+phase and rank issues are not excluded from the compactification;
+they remain in its still-unsolved faithful interior. Only a global
+minimizer, not every hypothetical negative state, has the proved floor.
+
+7. Reproduction, hashes and work scope.
+
+Copied proof.txt and replay.py into this audit directory and ran
+python3 -B replay.py. Exit 0, 76 checks, no stderr; the 3,758-byte
+stdout reproduces the original replay-result.json byte for byte.
+The author's finite exact/symbolic checks and rigorous Acb residual
+enclosures support the universal ordinary proofs; no sampling or
+floating-point output was used as a substitute for a universal proof.
+
+Also ran independent_check.py, which imports no author checker. It
+computes energies by exact matrix contraction of the conjugated
+operator, not by squared transition weights, checks all 16 basis
+cases of physical detailed balance, independently recovers the entropy
+field coefficient and rational energy gap, and checks the partial
+opening example. Exit 0, no stderr, PASS; independent-result.json
+records its method and exact results. This is an independent code
+path within one reviewer, not an additional independent reviewer.
+
+Terminal input SHA-256 values:
+proof.txt (19060 bytes):
+987c30b3357a6a005dafb22bf43407d6b9a831629091a0678661e4584e9a2934
+replay.py (9594 bytes):
+bc3157e1fef6e0cc506b501e1ef35a0cea6ad1755d4178a6217fb2ac63e813c0
+manifest.json (1111 bytes):
+2a49c7099e2f8b14a57d4d381336eb96a6a8d6b72de4d709d3b0ab1cf0e7f076
+replay-result.json (3758 bytes):
+2b58239bf4c4962bd757473c960c307b93d23f7e2bb748286c2d489f6818c864
+source-evidence.json (10687 bytes):
+05810ec492195479bc6e776e6719cb31b0708401b09ce5d36c9da394ba183124
+
+Every manifest-listed input matched its declared size/hash. The manifest
+itself is separately hashed above; its lack of its own recursive hash
+is expected. Final immutability verification is in final-check.json.
+Source/evidence SHA-256 values are recorded in source-check.json,
+including Wu v1 HTML c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892.
+
+All review writes are in wu-real-band-audit, with only the explicitly
+required result.json/completion.sentinel publication in the runner
+attempt directory as the contract's exception. No source input was
+edited, no build, worktree, install, remote write or subdelegation was
+performed. No temporary build/cache/download materials or new worktree
+were created. The audit inputs, scripts, outputs and review are retained
+as the requested durable evidence; there are no remaining owned jobs.
