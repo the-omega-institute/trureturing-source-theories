@@ -1,0 +1,170 @@
+Independent mathematical audit, 11 December 2026
+
+VERDICT. The finite fixture proves the claimed fixed-clock deterministic
+additive word-score obstruction. Independent native products discharge
+the physical-transition obligation left by Pro. The symbolic chamber also
+works, by the separate derivation below. The periodic improvement works
+after correcting one arithmetic typo: gP-gM=(1-b+t)/3, NOT (b+t-1)/3.
+Its positivity, strict improvement and the main theorem remain valid.
+
+Inputs/independence. I read the supplied Pro verdict first. input-proof.txt
+and input-oracle-answer.txt preserve the audited inputs; provenance.json
+pins their hashes, arXiv v1 and accepted section 212. The proof changed
+during reading; the final observed change only corrected theta notation
+in (7a), and is included in the snapshot. replay.py imports no author or
+previous checker. Author code was read for context but neither imported
+nor executed as evidence. All arithmetic is exact in positive Q(sqrt(2)),
+using rational pairs and squared rational comparisons, without tolerance.
+
+SHORT NATIVE CERTIFICATE. For a compounded finite 3x3 matrix Q, column j
+on L(z)=(0,z+d,z) is min(A_j,z+B_j), where A_j=Q_0j and
+B_j=min(d+Q_1j,Q_2j). This is nondecreasing and 1-Lipschitz. Endpoint
+equality with a constant target forces equality throughout the closed
+interval by monotonicity. Endpoint equality with z+C forces equality by
+the Lipschitz bounds from BOTH ends. Apply this to the FULL raw row,
+retaining its scalar, rather than only its normalized phase.
+
+The independently reconstructed literal equation-(1) products give the
+following compact envelopes at the exact fixture. Each column means
+gain+min(A_j,z+B_j); these are fixture formulas, not universal chamber
+formulas. result.json contains every full raw 3x3 product.
+  I, gain gI: (A,B)=(0,0), (1,d), (1,0).
+  P, gain gP:       (0,b-1), (1-h,c+d), (e,c).
+  M, gain gM:       (0,-h), (1-h,d-h), (e,-h).
+  S=[X-], gain (1-t)/3: (0,d-1), (t,d-1), (1,0).
+Eight exact endpoint checks therefore prove (7) and (14):
+  I on [ell,ell+W]:      T_I L(z)=gI*1+L(z).
+  P on [ell,ell+h]:      T_P L(z)=gP*1+L(z+c).
+  M on [ell+h,ell+W]:    T_M L(z)=gM*1+L(z-h).
+  S on [ell,ell+W]:      T_S L(z)=(f(z),f(z),z+(1-t)/3),
+    f(z)=z+d-1+(1-t)/3, normalized output (0,0,1-d).
+At the common input ell+h, P outputs phase L(ell+W), M outputs L(ell),
+with distinct physical rows and their own scalars. Actual entry E=IP from
+zero has time 12, phase L(z0), z0=2b-1, and scalar -t-1/3. Endpoint and
+entry traces record all nine candidates at each original physical edge.
+
+Pro's concern is coordinate order: in global (X,Y), a Y letter's ACTIVE
+coordinate is Y and PARKED coordinate is X. Decreasing Y under Y-minus
+does not violate monotonicity of the local parked coordinate. Every minus
+in the two return ledgers has beta=0; every critical output is already
+square and R fixes it with zero gain. There is no hidden gauge or reset.
+
+SYMBOLIC CHAMBER, SEPARATELY. Directly from (1), the local critical raw
+outputs from (0,x,y), with q=1-theta, are
+  plus:  -theta/3+(0,min(x+theta,1,y+theta-u),y),
+  minus: q/3+(min(0,x-q),min(x,y-u)-q,y).
+Taking their true minimum and applying R gives (4). The following branch
+checks prove (7) universally under (5), independently of fixture replay.
+
+For P: first Y-minus uses min(z,z+d-v)=z>1-b, producing (z+d,z+b-1).
+Y-plus takes active advance z+2b-1; its coupling alternative is larger
+since d>v and b<1, and its cap is larger since z<2-2b-v. The first X-plus
+caps at one because z>1-2t+r and z>2-2b-d. The second Y-minus takes the
+old active value z+2b-1<1-v, and its output is z+c>0. Last X-plus takes
+z+c+d<1 since z<3-3b-d. All outputs are square. Gains are
+(1-b)/3,-b/3,-t/3,(1-b)/3,-t/3, summing to gP.
+
+For M: first Y-plus has BOTH z+b>1 and coupling z+d+b-v=z+1-h>1,
+the latter using z>=ell+h>h. This necessary second comparison is implicit
+in the author's prose. The next Y-minus takes z+d-v<1, outputting
+z-h>=ell>0. X-plus takes z-h+d<1, below its active alternative by t+h.
+The two remaining X-plus pairs fix L(z-h), where
+ell<=z-h<=ell+c<ell+W. Gains are -b/3,(1-b)/3,-t/3,-t/3,-t/3,
+summing to gM. I is immediate from its coupling cap z+d<1.
+
+Entry follows independently: initial X-plus gives (d,0); first Y-minus
+has beta=1-b and output (d+1-b,0), since d<b. Y-plus gives
+(d+1-b,b); X-plus takes d+1-b+t<1 and below b+d by t<2b-1.
+Next Y-minus takes b rather than d+1-b+t-v, by b+v<1-b+d+t.
+Last X-plus takes z0+d<1 rather than d+1-b+2t, by c<2t.
+The gains sum to -t-1/3. For S, u0=z-r and beta=1-d-z>0, proving (14).
+All comparisons hold at the closed interval ends by the strict (5).
+
+Every (5) slack is strictly positive at the fixture (saved in result.json),
+so these identities hold in a nonempty OPEN chamber of (t,r,b,v,ell).
+Infinite reachability additionally assumes irrational c/W, and the
+single-axis antecedents assume irrational t,b. These arithmetic restrictions
+are not themselves open real conditions. The fixture supplies all three,
+including alpha=(28350-11460*sqrt(2))/12791.
+
+ALL-k AND ERROR BOUND. The legal rule P below ell+h, M otherwise gives
+z_j=ell+W*{eta+j*alpha}, eta=(z0-ell)/W in (0,1): a distinct dense orbit.
+E, first j macros, then 5(k-j) copies of I has EXACTLY 12+10k physical
+edges. Each macro has ten, I has two, and the nonzero padding cost -t/3
+is retained. Every prefix ends at Alice A. The common TWO-edge suffix S
+has residual f(z_j), strictly increasing in phase. Same-state predicted
+residuals cancel accumulated additive weights even with arbitrary time
+dependence: prefixes share time n_k and extensions share time n_k+2.
+Therefore exact scoring needs N(n_k)>=k+1. Uniform absolute word error
+epsilon allows residual error 2epsilon and within-state diameter 4epsilon.
+
+For j>i, m=j-i and n=floor(eta+j*alpha)-floor(eta+i*alpha), 0<=n<=m,
+  z_j-z_i=[-150m+3n+(180m-80n)*sqrt(2)]/300.
+The numerator is a nonzero algebraic integer, so the difference has absolute
+norm >=1/90000. Its conjugate is bounded by
+(150+180*sqrt(2))*m/300<7m/5. Hence
+|z_j-z_i|>1/(126000m)>=1/(126000k), proving that
+epsilon<1/(504000k) forces k+1 states at time 12+10k.
+The packing bound (17) follows by sorting phases within each state. The
+proof's compact interval-cover argument also correctly gives the uniform
+bound N>=ceil(W/(4epsilon)), despite state assignments changing with k.
+The model's transitions must not read the accumulated additive score as
+an unrestricted register; standard deterministic additive scorers satisfy
+this. Unrestricted row registers and nondeterministic min-plus evaluators
+are outside the obstruction.
+
+The replay checks 129 ACTUAL padded words at physical time 1292, all their
+distinct residuals and pairwise norm separations, with 6 P and 122 M.
+It obtains delta_128=155/4-137*sqrt(2)/5 and maximum circular gap
+981/100-104*sqrt(2)/15. Finite checks supplement the all-k proof above.
+
+RATE AND SEPARATE PERIODIC LOWER BOUND. The M count is
+N_k=floor(eta+k*alpha), giving gain kgP+N_k(gM-gP) and
+rho=(h*gP+c*gM)/(10W)=-45581/767460-4504*sqrt(2)/2877975.
+The error from 10k*rho is (N_k-k*alpha)(gM-gP), uniformly bounded.
+Every remaining physical fragment has fewer than ten finite-cost edges,
+so F(w[1:n])=n*rho+O(1) at EVERY horizon. The replay supplies the bound
+|F(E)-12rho|+|gM-gP|+9(C+|rho|) for n>=12, C=max absolute entry among
+the used core matrices; enlarge it for earlier horizons. Irrational macro
+frequency, with distinct equal-length spellings, excludes a periodic tail.
+
+The new periodic assertion needs a SEPARATE calculation: e=b-v is outside
+the P interval above. Full products give normalized T_EP(0)=L(e),
+F(EP)=-7/12-19*sqrt(2)/45 at time 22, and
+T_P L(e)=L(e)+gP*1. Thus the entered word EP followed by P forever has
+rate rP=-13*sqrt(2)/450. Correctly gP-gM=(1-b+t)/3
+=1/4-sqrt(2)/45>0. With c,h>0, rho is a strict weighted average of
+gP/10 and gM/10, so rP>rho. Consequently H_n>=n*rP-O(1) at every
+physical horizon. This certifies a lower bound, not an optimized value.
+
+SEMANTICS/SCOPE. Native multiplication minimizes over WHOLE legal Bob
+paths with specified endpoints, by induction splitting at an intermediate
+vertex. The free-start row and final minimum implement the original
+offline order Alice's whole word first, Bob's whole response second.
+No normalization restarts Bob, chooses a boundary endpoint, or observes
+his realized walk. The rotation rule specifies a computable Alice word
+using its mathematical prefix. All eleven duration-one Alice edges,
+all nine Bob transitions, charged preparations, primitive adjacencies and
+free terminals are preserved. Core words stay legal in the original game.
+L from A or RL from B resets prescribed/free Bob starts with its true
+scalar. All 12 combinations are checked: fixed times become 13+10k or
+14+10k, periodic entries 23 or 24; fixed offsets preserve the rates.
+
+The pinned arXiv v1 page-7 formula has max over H then min over G,
+resolving the nearby H/H typo. Its Q6.1 exact computation and field
+membership questions for ARBITRARY primitive pairs, and Q6.2, remain
+unresolved here. Accepted section 212's saved append was verified included
+at Theory pin 0cd8590f32d08535a146314c7bc7ae3e8baa0569. Its useful-plus
+closure uses a nondecreasing parked coordinate and above-angle Y tolls
+b+a. This two-below-angle fixture has a return decreasing both coordinates:
+it refutes the proposed general extension, not section 212. Prior dense-row
+and fixed-clock residual methods retain their attribution. This audit
+makes no exhaustive priority, fresh version-check or official acceptance claim.
+
+Run: python3 -B replay.py --output result.json
+replay-output.txt captures success; result.json holds exact matrices,
+products, endpoint traces, slacks and results (pairs mean a+b*sqrt(2)).
+The replay is portable with Python's standard library alone. Only requested
+persistent audit artifacts were written. No Lean, WT, remote writes, CI
+queries or other-owner operations occurred. No temporary artifacts or
+generated caches remain; preexisting runner/brief/final files were untouched.

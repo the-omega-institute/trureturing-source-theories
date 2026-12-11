@@ -1,0 +1,79 @@
+{
+  "theory_pin": "0cd8590f32d08535a146314c7bc7ae3e8baa0569",
+  "pinned_source": {
+    "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_V.md",
+    "bytes": 113225,
+    "sha256": "ddcbb5b1ffe8359077154b39d4f64ba9aae93776f9d233a221d03e46cfbc41d4",
+    "saved_section_212_append_included": true
+  },
+  "inputs": {
+    "q61-generalization/proof.txt": {
+      "bytes": 22647,
+      "sha256": "15400d168b12c753bb53cb26852eeca323411a46d4b6b726483bd3dd12ba5ae7"
+    },
+    "q61-generalization/oracle-answer.txt": {
+      "bytes": 13383,
+      "sha256": "fbce4b049b8b2391c3377779f2d9a700cddfb928cb24739b98bdf5515d6f2dac"
+    },
+    "q61/arxiv-2603.21449v1.pdf": {
+      "bytes": 435734,
+      "sha256": "070d7a95af3e44e2a656d160b02c4a0696bdedd1cea1e71f3552bcf2d3c736b1"
+    },
+    "q61/arxiv-2603.21449v1.txt": {
+      "bytes": 47461,
+      "sha256": "4f728c9f8db5cedeb38265e7cddcc1115b3dd15411ccbf6b28686a5a711475ec"
+    },
+    "q61/pinned-208-211.txt": {
+      "bytes": 94714,
+      "sha256": "51ab1154f7f3aa9f89a50d2b3bef0813a46ba87f0a85e1b083f1cc7972652f39"
+    },
+    "q61-audit/append.txt": {
+      "bytes": 18511,
+      "sha256": "590aa73a0adc4ce72c8e02603fd602783ebf95b4a08081886213cd565a94a9e6"
+    },
+    "q61/proof.txt": {
+      "bytes": 19628,
+      "sha256": "8abd9d504d8bf1ae12e9f37ce3a74a6e290604e350d38b6e160f182fbdd906c6"
+    }
+  },
+  "audit_input": "input-proof.txt",
+  "supplied_verdict": "input-oracle-answer.txt",
+  "verdict": "Main obstruction, symbolic chamber and periodic lower bound validated; correct gP-gM to (1-b+t)/3.",
+  "independence": "Context-informed independent derivation and implementation; no author checker imported or executed; no subagents.",
+  "validation": "Exact Q(sqrt(2)) raw matrix multiplication; eight closed endpoint checks; full physical replay of 129 padded words at time 1292; no floats.",
+  "command": "python3 -B replay.py --output result.json",
+  "exit_code": 0,
+  "scope": "Ordinary mathematical and executable audit, no Lean/kernel/official acceptance; no unrestricted Q6.1/Q6.2 resolution.",
+  "operations": "Writes only in requested persistent audit directory; exact pinned git-show read with no lazy fetch; no WT, network write, CI queries, or other-owner actions.",
+  "artifacts": {
+    "audit.txt": {
+      "bytes": 10082,
+      "sha256": "343962bd3da4d228b0d2235242b35e0f129de279510a477a3f604ede4954f018"
+    },
+    "replay.py": {
+      "bytes": 17271,
+      "sha256": "0972581cf68f7a7b32db0c834237d98c595c76cc606ada5b2b4d050f138684e5"
+    },
+    "result.json": {
+      "bytes": 138486,
+      "sha256": "e5a3ec890680039df2391601301645f1291b9da774878eeef3d8283ea7ee8f7f"
+    },
+    "replay-output.txt": {
+      "bytes": 682,
+      "sha256": "d23471f896b2da56634071840d6802cb7a9b22b804bd41bd76131fd7fabab0a2"
+    },
+    "input-proof.txt": {
+      "bytes": 22647,
+      "sha256": "15400d168b12c753bb53cb26852eeca323411a46d4b6b726483bd3dd12ba5ae7"
+    },
+    "input-oracle-answer.txt": {
+      "bytes": 13383,
+      "sha256": "fbce4b049b8b2391c3377779f2d9a700cddfb928cb24739b98bdf5515d6f2dac"
+    }
+  },
+  "source_update_during_audit": {
+    "final_observed_proof_matches_saved_snapshot": true,
+    "change_since_first_saved_snapshot": "Only plus formula (7a) notation t -> theta; included in final input-proof.txt.",
+    "periodic_gain_difference_typo_present_in_final_snapshot": true
+  }
+}

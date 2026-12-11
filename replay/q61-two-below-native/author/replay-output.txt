@@ -1,0 +1,8 @@
+PASS exact universal native branch intervals, both endpoint contacts, irrationality
+PASS actual entry, all 177147 whole Bob paths for a ten-edge macro
+PASS 129 distinct reachable rows at physical time 1292, same two-edge separator
+PASS all prescribed/free starts, every original matrix, primitive graphs, exact clock
+rotation ratio = 28350/12791 + (-11460/12791)sqrt(2)
+physical itinerary rate = -45581/767460 + (-4504/2877975)sqrt(2)
+exact min separation = 155/4 + (-137/5)sqrt(2)
+exact max circle gap = 981/100 + (-104/15)sqrt(2)

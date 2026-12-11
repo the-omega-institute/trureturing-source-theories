@@ -1,0 +1,4 @@
+## 213. Two below-angle native returns and a fixed-clock state obstruction
+
+This append follows §212 at immutable Theory pin `0cd8590f32d08535a146314c7bc7ae3e8baa0569`. It refutes the proposed extension of Lemma 208.1 from one below-angle orientation to two, while retaining the original physical family. It does not change §212's useful-plus optimizer. Meyerovitch and Young retain authorship of the game and [Questions 6.1–6.2 in arXiv:2603.21449v1](https://arxiv.org/html/2603.21449v1#S6). Their §4 displayed formula maximizes over Alice's whole walk before minimizing over Bob's whole responding walk. This section preserves that offline order and distinguishes word scores, itinerary rates and the optimized game value.
+

@@ -1,0 +1,23 @@
+**Proposition 213.4 (Actual rates without an optimality claim).** In the original eleven-edge game at (213.8), the chosen rotation itinerary has, at EVERY physical horizon, score $n\rho+O(1)$, where
+
+$$
+\rho=\frac{hg_P+cg_M}{10W}
+=-\frac{45581}{767460}-\frac{4504s}{2877975}.
+\tag{213.14}
+$$
+
+An actually entered periodic tail P has rate $r_P=-13s/450>\rho$. For every independently prescribed/free Alice/Bob start, with free terminals, the original optimized horizon scores satisfy $H_n\ge nr_P-O(1)$, and therefore $V\ge r_P>\rho$. Neither itinerary rate is asserted equal to V.
+
+Proof. Here $g_P=-13s/45$, $g_M=-1/4-4s/15$. The number of M macros is $N_k=\lfloor\eta+k\alpha\rfloor$, so $G_k=kg_P+N_k(g_M-g_P)$ and $G_k-10k\rho=(N_k-k\alpha)(g_M-g_P)$, with $|N_k-k\alpha|<1$. Fewer than ten remaining finite-cost edges give the all-horizon statement. Irrational macro frequencies and their distinct fixed-length spellings give an aperiodic tail.
+
+The periodic competitor needs a separate native product: $e=b-v$ is outside P's interval in (213.5). Exact multiplication gives normalized $T_{EP}(0)=\mathcal L(e)$ at time 22, $F(EP;0)=-7/12-19s/45$, and $T_P\mathcal L(e)=\mathcal L(e)+g_P\mathbf1$. Thus EP followed by P forever has rate $r_P=g_P/10$. The corrected identity is
+
+$$
+g_P-g_M=\frac{1-b+t}{3}=\frac14-\frac{s}{45}>0.
+\tag{213.15}
+$$
+
+Since c,h are positive, (213.14) is a strict weighted average of $g_P/10$ and $g_M/10$, so $r_P>\rho$. This corrects the local comparison $(b+t-1)/3$ in the preserved author snapshot, without altering its products or conclusion.
+
+For prescribed Bob starts, prepend L at A or RL at B. These send even a singular row to a constant row with its true scalar, then E reaches the same phase. Common-clock times become $13+10k$ and $14+10k$, and periodic entry times 23 and 24. Free Alice start may choose A. All twelve reset combinations are checked. Fixed prefixes and fragments preserve rates and provide every physical horizon; the available preparations cannot invalidate a lower bound. Every product minimizes over whole legal responding Bob paths, not concatenations of independently restarted responses. $\square$
+

@@ -1,0 +1,2 @@
+PASS: 20 original physical steps, 60 endpoint minima, 180 candidate affine slacks
+PASS: both closed endpoints, local Y permutation, every scalar normalization

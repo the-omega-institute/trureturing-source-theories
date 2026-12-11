@@ -1,0 +1,454 @@
+Two below-angle native rotations: a fixed-clock finite-quotient obstruction
+Ordinary mathematical research proof, 11 December 2026.
+Read-only Theory pin: 0cd8590f32d08535a146314c7bc7ae3e8baa0569.
+
+RESULT AND PRECISE EXTENSION REFUTED
+
+Section 208.1 proves finite normalized reachability for ONE below-angle
+orientation from every finite seed list. Section 212.3 adds only a useful
+plus whose parked coordinate is nondecreasing. The proposed extension E
+is that TWO below-angle orientations, each individually satisfying the
+single-axis finite-closure lemma and its uniform uncut-run bound, still
+have finite joint closure from a finite seed list. A corresponding stronger
+proposal is a finite deterministic additive quotient preserving every
+native return-word score, possibly equipped with the exact physical clock.
+
+Both proposals are false for the original eleven-edge primitive graph
+family. We give an open, explicitly described parameter chamber and an
+exact K=Q(sqrt(2)) fixture. Its actual preparation-free core contains an
+irrational rotation between two strict-cut returns on a single diagonal
+chart. The returns each have TEN original physical edges. Native padding
+makes k+1 distinct residuals occur at ONE physical time 12+10k. Thus even
+an arbitrary time-dependent deterministic additive scorer needs at least
+k+1 control states there. In the explicit fixture, uniform absolute error
+less than 1/(504000k) still requires k+1 states at that time.
+
+This is a reachable native counterexample, not a value-only impossibility
+or a counterexample to field membership. We also compute the exact rate
+of its particular aperiodic itinerary and an all-horizon lower bound for
+the literal original game. We do not assert that this itinerary optimizes
+that game. No Lean or publication claim is made.
+
+1. SOURCE AND PHYSICAL SEMANTICS
+
+The saved arXiv:2603.21449v1 PDF/text in ../q61/ is Meyerovitch and Young,
+Rationality and computability of the covering radius for sofic shifts.
+Its page 7 displayed formula preceding (6), and (7), maximize over Alice's
+whole walk in H BEFORE minimizing over Bob's whole response in G. Page 19
+Q6.1 asks for finite-time exact output for arbitrary primitive graph pairs
+with K payoffs, and separately whether the value belongs to K. The current
+arXiv abstract page was checked on 11 December 2026: only v1, submitted
+22 March 2026, 23:37:47 UTC, is listed. The adjacent H/H prose typo is
+resolved by the displayed formula. This construction retains that formula.
+
+Alice has vertices A,B. The four native critical letters X+,X-,Y+,Y-
+go A->B. R:B->A is forced. L:A->A has all entries -1. Bob has all nine
+ordered transitions on states 0,1,2. For an axis with angle theta and
+toll u, put a=theta for plus and a=theta-1 for minus. In LOCAL indices
+(0,active,parked) the critical matrix is
+
+ M(a)_{ij}=C(a)_{ij}+(-a,2a,-a)_j/3,
+ C(a)=[[0,min(1,1-a),1],[-max(0,-a),0,1],[0,-u,0]].       (1)
+
+X uses (theta,u)=(t,r). Y uses (b,v) and exchanges indices 1,2 in
+BOTH rows and columns, including shifts. Retain
+
+ R=[[0,1,1],[0,0,1],[0,1,0]],    L_ij=-1.                 (2)
+
+There are five charged preparations A->B: for each critical matrix
+replace the coupling entry -u of C by 1 and subtract 10 from every
+entry; the fifth is UI=R-10. These are retained, without altering any
+of their 45 costs. Including four critical matrices, R,L gives eleven
+Alice edges and 99 payoff entries. All edges have physical duration ONE.
+The original and core Alice adjacencies are [[1,9],[1,0]] and [[1,4],[1,0]];
+their squares are positive. Bob's adjacency is positive already. Both
+original primitive graphs are therefore preserved.
+
+For a fixed whole Alice word w use
+
+ T_e(S)_j=min_i(S_i+M_e(i,j)),    F(w;S)=min_j T_w(S)_j.    (3)
+
+The initial row is (0,0,0) for free Bob start, and has one 0 and two
+infinities for a prescribed start. Induction splitting a path at its
+last edge identifies (3) with the minimum over whole legal Bob walks.
+A normalized row means subtracting its minimum as bookkeeping only;
+it never restarts Bob. All terminal Bob vertices and Alice vertices
+are free. Alice's itinerary below is a single computable word determined
+by its mathematical prefix, with no observation of Bob's actual vertex.
+
+For a local square row s*1+(0,x,y), 0<=x,y<=1, a critical letter AND R
+give, with q=1-theta and u0=min(x,y-u),
+
+ plus:  g=-theta/3,
+        x'=min(x+theta,1,y+theta-u), y'=y;
+ minus: beta=max(q-u0,0),
+        g=q/3-beta, x'=max(u0-q,0), y'=min(1,y+beta).       (4)
+
+Here 0<u<theta. These formulas are the literal three column minima,
+followed by R; they include all ties. Section 208.1 supplies them.
+The new result is an explicit strict-cut return rotation for two such
+below-angle axes; no additional guarded-control graph is substituted.
+
+2. A STRICT PARAMETER CHAMBER AND ITS TWO TEN-EDGE RETURNS
+
+Write
+ d=t-r, e=b-v, c=3b-2, h=1-d-e, W=c+h.
+Assume the following FINITE list of strict comparisons, with a real ell:
+
+ 0<r<t<1,                  0<v<d<b<1,
+ c>0, h>0,
+ ell>max(0,1-b,1-2t+r,2-2b-d),
+ ell+h<min(2-2b-v,3-3b-d),
+ ell+W<1-d,
+ d-v<1-b,                 1-b+d+t<1,
+ b+v<1-b+d+t,             t<2b-1,             c<2t,
+ ell<2b-1<ell+W.                                          (5)
+
+The selected field fixture in section 3 satisfies all comparisons
+strictly, so this chamber contains an open neighbourhood in the five
+real parameters. For the infinite-orbit conclusion assume c/W irrational;
+t,b may also be required irrational to stay within the hypotheses of
+both antecedent single-axis lemmas. Every field comparison in (5),
+including testing rationality of the represented ratio c/W, is exact.
+
+Let [a] denote the actual physical pair aR, not a new duration-one edge.
+Put L(z)=(0,z+d,z), and define
+
+ I=[X+],
+ P=[Y-][Y+][X+][Y-][X+],
+ M=[Y+][Y-][X+][X+][X+].                                  (6)
+
+I has physical duration 2; P,M each have duration 10. From (4),(5),
+
+ T_I(L(z))=L(z)+gI*1,       gI=-t/3,
+             ell<=z<=ell+W;
+ T_P(L(z))=L(z+c)+gP*1,     gP=(2-3b-2t)/3,
+             ell<=z<=ell+h;
+ T_M(L(z))=L(z-h)+gM*1,     gM=(1-2b-3t)/3,
+             ell+h<=z<=ell+W.                             (7)
+
+Here T is the WHOLE physical min-plus product, with all nine Bob
+endpoint competitors present. These identities do not assign a Bob
+path by fiat.
+
+Proof of (7). I fixes L(z) projectively since its coupling cap z+d
+wins, with z+d<1. For P, the successive global coordinate pairs are
+
+ (z+d,z)
+ ->(z+d,z+b-1)
+ ->(z+d,z+2b-1)
+ ->(1,z+2b-1)
+ ->(1,z+c)
+ ->(z+c+d,z+c).                                           (8)
+
+The first Y- is uncut: d>v and z>1-b. The next Y+ advances by b
+without hitting 1. The first X+ caps at 1 because z>1-2t+r and
+z>2-2b-d. The second Y- has its old active branch winning by
+z<2-2b-v, and has zero normalization correction since c>0,z>0.
+The last X+ takes its coupling cap, below 1 by z<3-3b-d. Summing
+its two Y-minus gains, one Y-plus gain and two X-plus gains gives gP.
+All these inequalities hold on the CLOSED indicated interval by (5).
+
+For M the first three pairs give
+
+ (z+d,z)->(z+d,1)->(z+d,z-h)->(z-h+d,z-h).                  (9)
+
+The initial Y+ caps at 1 by z>1-b and d>v. The Y-minus coupling
+branch wins since z+d<1, and its correction is zero since z>=ell+h>h.
+The next X+ takes its coupling cap. The final two X+ pairs are exactly
+I on the resulting chart and leave it fixed. Their gains give gM.
+This proves (7), including both endpoints. At z=ell+h, P outputs
+L(ell+W), while M outputs L(ell). They are DISTINCT physical rows.
+The circle used below does not identify them as native states. QED.
+
+
+Explicit normalization ledger for (8)--(9). All pairs in those displays
+are GLOBAL normalized (X-coordinate,Y-coordinate); for a Y letter its
+ACTIVE coordinate is the second one and its PARKED coordinate is the
+first one. In particular a Y-minus may decrease the second global
+coordinate while leaving its parked first coordinate fixed. Formula (4)'s
+nondecreasing local parked coordinate does not prohibit that decrease.
+Every critical step in (8)--(9) already gives a square row, so its R
+has exactly zero scalar gain and fixes that normalized row.
+
+Here is the scalar ledger (gains are per critical physical edge; R adds 0):
+
+ P step  critical gain    normalized output (X,Y)          cumulative gain
+ 1 Y-    (1-b)/3          (z+d,z+b-1)                     (1-b)/3
+ 2 Y+    -b/3             (z+d,z+2b-1)                    (1-2b)/3
+ 3 X+    -t/3             (1,z+2b-1)                      (1-2b-t)/3
+ 4 Y-    (1-b)/3          (1,z+c)                         (2-3b-t)/3
+ 5 X+    -t/3             (z+c+d,z+c)                     gP
+
+ M step  critical gain    normalized output (X,Y)          cumulative gain
+ 1 Y+    -b/3             (z+d,1)                         -b/3
+ 2 Y-    (1-b)/3          (z+d,z-h)                       (1-2b)/3
+ 3 X+    -t/3             (z-h+d,z-h)                     (1-2b-t)/3
+ 4 X+    -t/3             (z-h+d,z-h)                     (1-2b-2t)/3
+ 5 X+    -t/3             (z-h+d,z-h)                     gM
+
+For independent physical verification before normalization, in LOCAL
+indices the three column minima of the critical matrix (1), from
+s*1+(0,x,y), are
+
+ plus:  s-theta/3 + (0, min(x+theta,1,y+theta-u), y),
+ minus: s+(1-theta)/3
+              +(min(0,x-(1-theta)), min(x,y-u)-(1-theta), y). (7a)
+
+On EVERY minus in the two tables beta=0: both x and min(x,y-u)
+are at least 1-theta. Thus the minimum of the first three raw entries
+in (7a) is its displayed scalar, and the normalized row is exactly
+the tabulated row. Plus already has nonnegative active output.
+Each tabulated row is in [0,1]^2 with first Bob component zero; (2)
+fixes it. This explicitly gives the actual scalar and all coordinates
+after each of the TEN physical edges, not merely after the product.
+Using the local Y permutation is essential in these statements.
+The separate transition-certificate.json records every one of the nine
+candidates at each physical edge, an attaining predecessor in each
+column, and all rival slacks at BOTH closed interval endpoints. Since
+all candidate slacks on these branches are affine in z, these exact
+endpoint inequalities prove the entire intervals, with no sampling
+assumption. transition_certificate.py verifies the symbolic coefficients.
+
+Entry from the literal zero row is E=IP, of physical length 12. Direct
+application of (4) gives
+
+ normalized T_E(0)=L(z0),  z0=2b-1,
+ F(E;0)=-t-1/3.                                          (10)
+
+For clarity the phases after the initial X+ and the five pairs of P are
+
+ (d,0), (d+1-b,0), (d+1-b,b),
+ (d+1-b+t,b), (d+1-b+t,2b-1), (d+2b-1,2b-1).
+
+The entry-specific comparisons in (5) verify every winning minimum:
+d<b, d-v<1-b, 1-b+d+t<1, t<2b-1,
+b+v<1-b+d+t, c<2t, and z0+d<1. The latter follows from (5).
+Thus the seed is actually reachable without preparations or a virtual
+initial row. By ell<z0<ell+W it lies strictly inside the rotation interval.
+
+3. EXACT QUADRATIC FIXTURE AND INFINITE REACHABILITY
+
+Take s=sqrt(2) in its positive real embedding and
+
+ t=1/4+2s/15, r=1/5, b=1/2+s/5, v=1/25, ell=1/3.         (11)
+
+Then
+
+ d=1/20+2s/15,           e=23/50+s/5,
+ c=-1/2+3s/5,           h=49/100-s/3,
+ W=-1/100+4s/15,        z0=2s/5,
+ alpha=c/W=(28350-11460s)/12791 in (0,1).                 (12)
+
+The coefficient of s is nonzero, so alpha is irrational. All of (5)
+are strict exact field inequalities. The replay verifies them with
+rational and squared-integer comparisons; no tolerance is used.
+Here both r<t and v<b, with different irrational angles. This is outside
+§§208–212's mixed below/above-angle family. Also t<1/2 and
+v<2b-5/6, so the upper-angle no-mixing cone of §205 does not apply.
+The earlier common-angle envelopes and §203.2 complementary slice
+likewise do not cover (11). We make no exclusion claim about every
+possible undiscovered optimizing certificate for this fixture.
+
+From z in [ell,ell+W), choose P if z<ell+h and M otherwise. Then
+
+ z_{j+1}=z_j+c-W*1_{z_j>=ell+h},
+ z_j=ell+W*{eta+j*alpha}, eta=(z0-ell)/W in (0,1).          (13)
+
+Irrational rotation has distinct dense phases in this interval.
+Consequently the actual preparation-free core, from literal zero,
+has infinitely many reachable normalized rows whose closure contains
+EVERY L(z), ell<=z<=ell+W. A finite seed list consisting only of zero
+already refutes E. Each single orientation separately still has finite
+closure by §208.1, after exchanging coordinates for Y.
+
+The strict-cut return M DECREASES both coordinates by h>0, while P
+INCREASES both by c>0. Thus §212.3's nondecreasing parked-coordinate
+argument fails at its first use. Neither bounded individual uncut runs
+nor a finite last-cut chart atlas bounds repeated return translations.
+This does not contradict §203.1, which already supplies a finite atlas
+and decisions on its finite branch, without asserting every branch finite.
+
+4. SAME PHYSICAL TIME AND A QUANTITATIVE RESIDUAL LOWER BOUND
+
+For each k>=1 and 0<=j<=k, take E followed by the first j macros of
+(13), then I repeated 5(k-j) times. Call the resulting actual word u_j.
+Every u_j starts at A and ends at A and has EXACTLY n_k=12+10k physical
+edges. Its normalized row is L(z_j). Padding preserves that phase by (7),
+but its true scalar cost is retained; this is not zero-cost padding.
+
+All these phases satisfy z_j<1-d. The SAME legal two-edge suffix [X-]
+has, by (4), residual
+
+ G_{u_j}([X-]):=F(u_j[X-];0)-F(u_j;0)
+              =z_j+d-1+(1-t)/3.                          (14)
+
+Indeed min(x,y-r)=z_j-r; beta=1-t-z_j+r>0 and the normalized output
+is (0,0,1-d). Equation (14) is strictly increasing in z_j. Hence all
+k+1 normalized continuation functions are distinct AT THE SAME TIME.
+The empty suffix fixes a possible additive offset.
+
+Consider a deterministic additive word scorer with finitely many control
+states, arbitrary real edge weights, state terminal outputs, and even
+transitions, weights and outputs depending arbitrarily on the exact
+elapsed physical time. Its only unbounded datum besides time is the
+accumulated additive score. It must preserve the score of the SAME legal
+word. Prefixes u_i,u_j that have the same state at n_k have identical
+predicted residuals for a common suffix, because their accumulated
+weights cancel. Formula (14) therefore forces at least k+1 states at
+n_k. No fixed finite deterministic additive return quotient exists.
+An additional unrestricted real-valued row register would be a different
+model; the original three-state nondeterministic min-plus evaluator is
+not excluded.
+
+For a scorer with absolute error at most epsilon on every finite legal
+word, each predicted residual differs from its true residual by at most
+2epsilon. Thus phases in one common state at n_k must be within 4epsilon.
+This remains valid with arbitrary time dependence, since both prefixes
+and both suffix extensions are compared at the same respective times.
+
+There is an explicit field-specific separation bound. For j>i put
+m=j-i and n=floor(eta+j*alpha)-floor(eta+i*alpha). Then 0<=n<=m and
+
+ z_j-z_i=mc-nW
+   =[-150m+3n+(180m-80n)s]/300.                           (15)
+
+This is nonzero. Its norm is a nonzero integer divided by 90000,
+so has absolute value at least 1/90000. The conjugate has absolute
+value at most (150+180s)m/300<7m/5. Therefore
+
+ |z_j-z_i|>1/(126000m)>=1/(126000k).                       (16)
+
+In particular epsilon<1/(504000k) requires k+1 states at physical time
+12+10k. More generally, if delta_k is the minimum exact pairwise gap,
+a state holds at most 1+floor(4epsilon/delta_k) such phases, giving
+
+ N(n_k)>=ceil((k+1)/(1+floor(4epsilon/delta_k))).            (17)
+
+This is a finite exact comparator for each represented epsilon in K;
+strict/equality cases follow from the displayed non-strict within-state
+bound. A uniformly bounded N over all times also satisfies
+N>=ceil(W/(4epsilon)) for epsilon>0: sort the assigned phases, take the
+closed convex hull of each of the at most N state classes, each of diameter
+at most 4epsilon, extract convergent endpoint lists along k->infinity,
+and use the density of the nested phase lists to cover [ell,ell+W].
+Their total length must be at least W. This argument permits completely
+different state assignments at every physical time.
+
+The replay checks k=128: all 129 rows at n_k=1292 are distinct. Their
+exact minimum gap and maximum circular gap are respectively
+
+ delta_128=155/4-137s/5>0,
+ gap_128=981/100-104s/15>0.                                (18)
+
+The finite checks supplement the all-k proof (13)--(17).
+
+5. EXACT ITINERARY RATE, STARTS, AND EVERY PHYSICAL HORIZON
+
+In the fixture,
+
+ gP=-13s/45,             gM=-1/4-4s/15, gI=-1/12-2s/45.
+
+The count of M in the first k macros is N_k=floor(eta+k*alpha).
+With D=gM-gP, the exact accumulated scalar gain after those macros is
+
+ G_k=k*gP+N_k*D,
+ rho=(h*gP+c*gM)/(10W)
+     =-45581/767460-(4504/2877975)s,
+ G_k-10k*rho=(N_k-k*alpha)D,   |N_k-k*alpha|<1.            (19)
+
+Consequently E followed by the chosen infinite macro sequence has
+F(w[1:n];0)=n*rho+O(1) at EVERY original physical horizon n.
+For macro endpoints this follows from (10),(19). Between them fewer
+than ten physical edges remain. All matrices are finite, the boundary
+phase stays in a compact segment, and hence these fragments contribute
+a bounded cost. The two macro labels both have irrational limiting
+frequencies alpha and 1-alpha, so this fixed-block itinerary is aperiodic.
+Its rate rho is an exact represented field element, not a clock average
+computed by rounding unequal return times.
+
+There is a strict native competitor, so no optimality of this rotation
+can be inferred. Exact multiplication also gives
+
+ normalized T_{EP}(0)=L(e),  T_P(L(e))=L(e)+gP*1.
+
+Thus EP followed by P forever has rate gP/10=-13sqrt(2)/450.
+Since gP-gM=(b+t-1)/3>0 at (11), equation (19) is a strict convex
+combination and gP/10>rho. Hence V>=-13sqrt(2)/450>rho from each start.
+This supplies an actual strict countercheck against mistaking the dense
+itinerary for an optimizer. It does not determine V.
+
+For a prescribed Bob start, prepend L at Alice A, or RL at Alice B.
+L sends even a singular row to (min S-1)*1. After that, E reaches EXACTLY
+the same L(z0), differing only by the true scalar prefix cost. This
+works independently for all three prescribed Bob states and free Bob
+start, and independently for each prescribed/free Alice start. The
+scorer lower bounds likewise survive with time n_k increased by this
+fixed prefix length (13 from A, 14 from B); for free Alice start A
+is allowed. Both terminals remain free. A finite last fragment is
+always legal. Thus the original optimized horizon scores satisfy
+
+ H_n >= n*rho-O(1)                                        (20)
+
+for every one of these start conventions, uniformly over their finite
+list. No upper bound identifying the optimum with rho is asserted.
+The five preparations remain available in H_n; their presence cannot
+invalidate this lower bound or the all-word residual counterexample.
+
+6. SOURCE COMPARISON, EXACT REPLAY, AND LIMIT OF THE RESULT
+
+The pinned Theory title/section index and all Meyerovitch--Young volumes
+were searched before claiming this extension. The relevant antecedents are:
+
+ * Native row recursion, rotation and finite-chart reductions: base volume,
+   §§203 and 206; no new claim for the generic idea of a line-chart atlas.
+ * §203.1: finite atlas for two unequal below-angle axes and exact finite
+   branch handling. It does not assert all chart return orbits are finite.
+ * §§199--205: symmetric/common-angle or special unequal-angle no-mixing
+   certificates. The explicit fixture is outside their stated parameter
+   regions; no general no-mixing conjecture is refuted here.
+ * §208.1: one below-angle axis has finite closure from every finite seed.
+ * §§208.3--208.4, 211.4: mixed below/above-angle dense physical rows and
+   time-independent deterministic word-score obstructions already exist.
+ * §212.3: useful-plus closure uses a single nondecreasing parked coordinate.
+ * Continuation I §66 already has fixed-clock residual lower bounds for a
+   DIFFERENT prepared physical family. The residual method and arbitrary
+   clock quantifier themselves are inherited, not claimed as new.
+
+The new specialization is the strict two-below-angle parameter chamber,
+actual native entry, opposite ten-edge last-cut returns, native idle
+padding, and the explicit quadratic separation bound at one physical time.
+It rules out precisely E and a joint finite deterministic return-word
+quotient in this physical regime. It does not claim an exhaustive external
+literature priority search, unrestricted Q6.1 computation or membership,
+value-only quotient impossibility, or a counterexample to optimal periodic
+attainment. In particular an aperiodic nonoptimal itinerary alone says
+nothing about Q6.2.
+
+Run, in THIS research directory, with Python 3 standard library only:
+
+ python3 -B replay.py
+
+exact_native.py implements its own rational-pair field, positive embedding
+order and literal physical matrices; it imports no prior author/checker.
+replay.py exactly verifies all chamber comparisons and irrationality, pulls
+back and splits EVERY affine branch crossing for the complete native
+products on the CLOSED parameter intervals, checks their full output rows,
+retains all guard endpoints, verifies the actual zero entry and all start
+resets, an actually entered strictly better periodic competitor, and checks k=128 at a common time with (14). It also explicitly
+expands all 3^11=177147 whole Bob paths for the ten-edge P macro, including
+free endpoints, as a separate check on the min-plus recurrence. Primitive
+adjacencies, all eleven matrix identities and original fees remain present.
+replay-result.json and replay-output.txt retain the exact results.
+
+A supplied independent mathematical audit in oracle-answer.txt accepted
+the rotation arithmetic and quantitative residual arguments conditionally
+and requested an explicit local/global normalization ledger. Formula
+(7a), the ten-edge tables and the separate all-candidate certificate above
+resolve that localized obligation. That audit did not independently run
+the native replay; no claim of its later acceptance, reviewer consensus,
+Lean verification or official acceptance is made. The shared checkout moved during research; all comparison hashes were
+therefore reverified against exact git-show blobs at the FIXED supplied
+pin (see source-check.json), with no checkout mutation or lazy fetch.
+All repository access was read-only; all new artifacts are confined to this research directory. The saved
+sibling PDF/text and earlier proofs have not been modified.

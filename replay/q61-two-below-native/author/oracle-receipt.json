@@ -1,0 +1,10 @@
+{
+  "task_id": "35e0082d-7785-49aa-8dcf-2fb6ff275ce1",
+  "conversation_id": null,
+  "pool": "chrono-chatgpt-pro-pool",
+  "model_label": "chatgpt-6-pro",
+  "observed_model_switcher": "gpt_6_pro",
+  "observed_model_effort": "pro",
+  "chatgpt_url": "https://chatgpt.com/c/6b1b9c69-99d4-83ec-957f-033b377d2e70",
+  "usage_estimated": true
+}
