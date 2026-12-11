@@ -1,0 +1,323 @@
+INDEPENDENT REVIEW — COMMON SCHUR READOUT AT A LABEL SWITCH
+12 December 2026, Singapore
+
+VERDICT: APPROVE, within the explicitly stated fixed-PVM scope.
+
+The exact-center theorem (14), its uniform error bound (15), the finite-
+quartic Gaussian law (21), the marginal binary switch (24), and the strict
+quadratic-centering obstruction (26) are valid under the inherited analytic
+physical-chart, faithfulness and common-cut assumptions. No substantive
+mathematical correction is needed. The conclusion does not establish
+matching achievability for arbitrary coherent effects or identify an
+unrestricted least-favorable label or whole-power mixture. The proof
+explicitly preserves those boundaries.
+
+Reviewed input:
+ /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/
+ dec11-original-frontiers/continuation-dec12/
+ jacobi-least-favorable-switch/proof.txt
+ SHA256 7210a9db7185dec7def82018be6d08d35f859fb845e2a123d5a4a48bed5a7b6f
+Replay SHA256:
+ 0249e7eab0cc6453b6b6d906710436efb58a0ec49179b66c3b90ff0c0b63ce61
+Immutable Theory source:
+ 54c867f2c750996f34b751b073f30c39212cb8a3
+
+1. Source identity and comparison with the accepted result
+
+All source reads used the exact pin through git show/ls-tree, with lazy
+fetch and optional locks disabled. The shared checkout's observed HEAD
+was ba770bc4521b82e020a0b5950444d17f916e9ef3; it was never used as the
+mathematical source revision and was not changed by this review.
+
+The five source hashes in the author replay match immutable objects:
+ P, original Jacobi volume: 413905 bytes,
+ 944cd02c9147a44e832ebb00db9048704279df68827d665a9be04edb8d98d077;
+ Q, Continuation I: 307185 bytes,
+ e91c5a97a27c54b8fe530a37f303e1d24a0ddcf79a17dd025ef4b12647704d6b;
+ R, Continuation II:
+ 9949dc1fa567924c0bce74e58d13ba8c031daaea6dc8da595465818f7c3dbaf2;
+ published original independent audit:
+ 2a0985064a663662e8acecfa369d772e581f226c3b7d92828791e610e4c3cc0d;
+ its numerical correction:
+ 43b9b868f45bd9715b657bd3e40d875bba18a27f4503ff82ebe4c8e27565be0c.
+The supplied original §105 author proof also matches its published hash,
+7748c24c2396e4376cd046fb8bc8f721433d552cae56d043237f2b761fbc34be.
+
+Theory accepted #1225 is the source-theories PR, not Requests issue #1225:
+ https://github.com/the-omega-institute/trureturing-source-theories/pull/1225
+It merged into dev at 2026-12-11T09:07:08Z, merge commit
+50f35cd57bb0519cf6a641ded16c79c5b8252bf6. The GitHub PR-file blob IDs
+for all 62 changed files match their blobs at the requested review pin.
+The read-only receipt is accepted-1225-receipt.json.
+
+Q (103.1)–(103.4) and R (105.1)–(105.4) specify exactly the physical
+experiment used here: a single connected Jacobi reference, inverse
+temperature one, retention from physical site 2, observation on sites
+1,2, one fixed six-coordinate inverse chart, ordinary Petz recovery,
+full 1+2+1 Fock density, and one common deletion with the reference and
+retained compression recomputed. The new proof does not replace the
+retained compression by a fresh Gibbs state or refit the recovery map.
+The spatially correlated physical states are not converted into
+site-product preparations by writing their orbital occupations.
+
+Q (92.16) supplies the exact common Schur PVM probabilities. Theorem
+103.2 supplies its leading mh^2 optimum over all classical postprocessings
+and all continuum costs. Q §104 already warns that a second-order angular
+entropy expansion need not be accurate at sqrt(m) scale. Accepted §105
+strictly improves the optimized single-pair converse with three original
+labels, at fixed finite depth and sufficiently large fixed C; it leaves
+the unrestricted optimum, matching achievability and least-favorable
+mixture support open. The current proof supplies an exact-center measured
+Gaussian law and an explicit strict obstruction for this one PVM; it does
+not close those §105 questions or merely restate its three-vs-two result.
+
+Minor citation-location note only: proof lines 52 and 111 refer to
+"§103.2" for the PVM. The PVM result is Theorem 103.2 in subsection
+103.3; subsection 103.2 contains the all-effects spectral criterion.
+The named theorem and its q=0 specialization are otherwise unambiguous.
+
+2. Exact centers and full normalized outcome laws
+
+For a return with middle eigenvalues B>A, g=log(B/A), and
+z=sin^2(sh), direct rotation gives b'=B[1-(1-e^-g)z]. Keeping both
+scalar sectors gives det M=AB=uw. The device q^sharp=(u,b',AB/b',w)
+is subnormalized by exactly |x|^2/b'. It must not be used as an actual
+alternative probability distribution. The proof correctly uses it
+only inside an algebraic score, and all testing costs use the normalized
+Schur outcome laws (9).
+
+The true null expectation of the middle log density is
+ beta log B + alpha log A - delta*g*z.
+The score device's middle log expectation is
+ beta log B + alpha log A + delta*log[1-(1-e^-g)z].
+Consequently, using the exact physical entropy-root equations,
+ d_j(c,h)=I-delta*{g*z+log[1-(1-e^-g)z]}
+exactly. No scalar-sector term has been omitted. This is an exact
+analytic center, not an exact finite-m identity for measured entropy.
+
+The endpoint reduction is valid uniformly on each fixed interval.
+Writing K=1-e^-g and kappa=g-K, G_z=g-K/(1-Kz)>0 whenever
+z<kappa/(gK), and G_g=Kz(1-z)/(1-Kz)>=0. On branch 1 the nearby
+root obeys dt/dz=-delta*(xi-t)/(I1'(t)-delta*z)<0 for all sufficiently
+small z, uniformly in c, so dg/dz>0. Branch 2 has constant gap xi.
+For small |h|, sin^2(ch) and sin^2((c-1)h) increase with c on the
+fixed positive interval. Thus both minimal means occur at c=S.
+At h=0 the within-branch means coincide, which causes no difficulty.
+
+The log-likelihood remainder can be checked without asymptotics:
+ L_lambda - sum_v N_v f_lambda(v)
+   = -log[F_(d,k)/(b')^d] + k log[AB/(b')^2].
+The multinomial count marginal is exact: summing
+v_(l,r)=binom(l,r)-binom(l,r-1) through min(N_H,N_L) telescopes to
+binom(l,N_L). Conditional on pattern and spin degree, k is exactly
+truncated geometric with ratio alpha/beta<1. The i=0 summand bounds
+F from below; positive summands and bounded density ratios bound it
+from above by exp{K(k+1)log(m+1)} times (b')^d. This bound remains
+valid for growing k, with K independent of m,c,h.
+
+Taking L=ceil(3 log(m+1)/xi) loses O(m^-3) null mass and leaves a
+uniform O(log^2(m+1)) likelihood error. Applying the same bound with
+L=k and using the bounded geometric mean gives the asserted actual
+measured-entropy identity m*d_j(c,h)+O(log(m+1)). There is no fixed
+thermal truncation loss or concealed adjustment of epsilon.
+
+3. Matching upper/lower bounds, continuum quantifiers and the cut
+
+The four-point score coefficients are analytic in h^2. Uniformly over
+c in [C,S], f_j(c,h)-f_j(S,h)=O(h^2). Thus their centered score-sum
+difference divided by sqrt(m) is bounded by
+ K h^2 ||(N-mP)/sqrt(m)||,
+whose expected norm is bounded. The possibly large deterministic
+mean differences are handled by d_j(c,h)>=d_j(S,h); they are not
+incorrectly required to be o(sqrt(m)). This is the reason the proof
+works for every sequence h_m->0.
+
+At zero angle the centered scores are -a(X_L-p) and
+-b(X_H+X_L-1). Independent orbital Bernoulli occupations give
+ Sigma=V[[a^2,ab],[ab,2b^2]], det Sigma=V^2*a^2*b^2>0.
+The covariance and bounded third moments of the endpoint triangular
+score sums are uniform for small h. The dimension-two convex-set
+Berry–Esseen bound applies to upper rectangles and their complements.
+Sigma_m=Sigma+O(h^2) and the fixed positive covariance floor yield
+an O(h^2) Gaussian total-variation comparison. None of this claims
+joint diagonalization of noncommuting quantum logarithms.
+
+For every pair of real budgets R1,R2 there is the following finite
+classical sandwich. The rule accepting iff ALL exact continuum
+likelihoods exceed their branch threshold meets EVERY separate
+normalized alternative cost by change of measure. For the converse,
+any randomized postprocessing t(y) meeting the two endpoint costs has
+ E_P[t 1{L_(j,S)<R_j-gamma}]<=exp(-gamma).
+Hence its rejection is at least the endpoint UNION probability minus
+2 exp(-gamma). This lower bound holds for every postprocessing of
+the fixed PVM; it does not require the likelihood-threshold rule to
+be a finite-row optimizer.
+
+Continuity on the compact label interval makes the all-label rule
+measurable. No mesh approximation, union of label-dependent exceptional
+events or one-copy mixture is used. The uniform score approximation
+sandwiches its risk by the same endpoint union event, up to vanishing
+boundary margins. Gaussian anti-concentration is uniform over both
+thresholds. Taking gamma=2 log(m+1), and applying Markov to the centered
+c-dependent remainder at margin |h|, gives exactly the advertised rate
+ K[|h|+log^2(m+1)/sqrt(m)+sqrt(m)B_m].
+The h=0 centered c-remainder is identically zero. Thus the uniformity
+in all real R1,R2, including divergent normalized thresholds, is valid.
+
+For the actual common cut, tensor Loewner order gives factors
+exp(+-KmB_m). If pi_0 is the ideal PVM risk and eta_m=Ksqrt(m)B_m,
+then directly
+ pi_0(R1-KmB_m,R2-KmB_m)-eta_m
+ <= pi_cut(R1,R2)
+ <= pi_0(R1+KmB_m,R2+KmB_m)+eta_m.
+The upper threshold tightening enforces every actual cut cost. The
+lower inequality applies to every actual-cut feasible postprocessing.
+Uniform trace-distance transport controls the worst actual cut null;
+the nulls need not be equal. Normalizing the threshold shifts costs
+only Ksqrt(m)B_m=o(1), as claimed. There is no need for mB_m=o(1),
+and no stronger cut requirement is introduced.
+
+These finite inequalities and uniform probability bounds prove (14)
+and (15). Strict continuous Gaussian crossings then justify (22) and
+the exact-center exponent formulas, with an eventual vanishing margin
+chosen slowly enough to enforce the finite-row epsilon constraint.
+
+4. Quartic split, switch, obstruction and order of limits
+
+At fixed physical p and sufficiently small fixed a>0, g1=xi-a<g2=xi.
+Because kappa is strictly increasing, formula (16) gives finite S>1
+and the exact tie kappa(g1)S^2=kappa(g2)(S-1)^2. Moreover
+ S~2*kappa(xi)/[(1-e^-xi)*a] as a->0,
+so C=S-1>2 can be ensured. One first chooses admissible a,b,C,D
+and then takes the copy limit. Here D=1 is a genuine positive fixed
+width, not a shrinking-width or diagonal-limit construction. The
+stronger sufficiently-large-C threshold for §105's strict tree
+comparison is not invoked for this new theorem.
+
+Differentiating the exact branch-1 root in z gives
+ t1=a-delta*g1*z/I1'(a)+O(z^2).
+Since kappa'(g)=1-e^-g, the z^2 correction to G is
+ delta*g1*(1-e^-g1)/I1'(a) -(1-e^-g1)^2/2.
+Converting z=sin^2(sh) adds -kappa(g)*s^4/3. This independently yields
+exactly J1,J2,Q1,Q2 in (18). J2<0, whereas
+ J1=delta*xi*(1-e^-xi)/(V*a)+O(1)>0
+for sufficiently small fixed admissible a. The explicit rational
+lower certificate at p=2/5,a=1/50 is also correct: the stated lower
+bound is strictly greater than 341/78, because log(9/4)>10/13.
+The numerical fixture is not asserted to certify a physical inverse
+radius; the analytic small-a construction supplies physical existence
+under the inherited open-chart hypotheses.
+
+For k_m=sqrt(m)h_m^4->k<infinity, the discarded normalized remainder
+is O(k_m*h_m^2)->0. Thus the two Gaussian boundaries are exactly
+x+delta*Q1*k and x+delta*Q2*k. This produces (21), not the minimum
+of the two binary CDFs. The centered quartic coefficients are opposite
+in sign even though every true uncut entropy is exactly I.
+
+The small-a expansion
+ b=a/sqrt(2)+delta*a^2/(6sqrt(2))+O(a^3)
+is correct, so sigma2>sigma1 for sufficiently small fixed a. Solving
+B1=B2 gives precisely (24). Branch 2 is marginally worse below that
+error level and branch 1 above it. At k=0 the switch is epsilon=1/2;
+at positive finite k it is strictly below 1/2.
+
+At either binary quantile an additional open rectangle has positive
+mass under the nonsingular joint Gaussian. Hence the common crossing
+is strictly below BOTH binary coefficients for every fixed finite k
+and epsilon in (0,1), including the switch itself. Both constraints
+continue to influence the crossing. "Marginally worse" therefore
+cannot be replaced by "the only binding constraint".
+
+If k_m->infinity, the first normalized boundary is
+ x+delta*Q1*k_m[1+O(h_m^2)]->+infinity;
+the second tends to -infinity. The uniform-in-threshold form of (14)
+proves rejection ->1 for every finite x. This does not extrapolate
+a finite-k limit formula to k=infinity. It uses the exact-center
+theorem and a sign-stable relative quartic expansion. The example
+h_m=m^-1/10 satisfies the original supercritical angle condition.
+When higher normalized powers diverge, retaining the exact root and
+logarithm, rather than truncating at h^4, is necessary. Relative to
+m*d1(h_m), the second boundary escapes to -infinity and the restored
+law is Phi(x/sigma1), as in (443)–(446) of the proof's line numbering.
+
+No simultaneous a_m->0, C_m->infinity or growing D_m is used. All
+constants may depend on the fixed small a and fixed interval; no
+uniformity in those additional limits is asserted. Neither the width
+limit in §103 nor the successive large-C limit in §§104–105 is
+interchanged with the copy limit here.
+
+5. Actual least-favorable quantifiers and attribution
+
+The full continuum is imposed in the upper bound. The two endpoint
+labels (1,S),(2,S) witness the matching PVM converse at sqrt(m) scale.
+This proves their asymptotic sufficiency for this risk comparison,
+not that deleting an isolated endpoint changes the experiment.
+Continuity lets a dense subset, or the interval with finitely many
+points removed, impose the same finite-row cost constraints.
+
+The binary switch is a statement about this null-axis PVM and its
+marginal measured experiments. For finite k both branch constraints
+matter; at k_m->infinity only branch 1 remains at finite distance
+from the exact smaller center. There is no claimed unique finite-row
+worst label, no proof of the support of an unrestricted least-favorable
+whole-power mixture, and no all-effects Gaussian converse. Accepted
+§105's third-label witnesses are likewise not a least-favorable
+mixture-support theorem. These distinctions are preserved rather
+than silently weakened or promoted.
+
+Physical inversion, ordinary Gaussian Petz, common-cut transport,
+Schur decomposition, and the leading PVM loss retain their stated
+antecedents. The elementary finite information-spectrum inequalities
+are proved here; no fixed memoryless-mixture theorem is improperly
+applied to the triangular quantum experiment. The named joint
+Gaussian crossing principle and earlier label switches are not claimed
+as new. The new scoped contributions are the exact analytic readout
+centers, continuum-uniform sqrt(m) risk theorem, entropy-tied quartic
+split and resulting finite-scale switch/strict centering obstruction.
+This review checks those claims against the cited sources; it does
+not make a worldwide priority claim.
+
+6. Replays and retained evidence
+
+A byte-identical copy of replay.py was run with Python -B and numerical
+thread counts fixed at one, writing only in this audit directory.
+All 1,415 checks passed. Every mathematical output field exactly
+matches the author's saved verification.json; the observed shared
+checkout HEAD field was excluded from that equality comparison.
+See author-replay-receipt.json, author-replay.stdout.txt and
+verification.json. Exact rational assertions are distinguished from
+75-digit decimal supplements in the replay itself.
+
+independent_check.py imports no author code and passes 737 additional
+checks: 725 exact rational checks and 12 decimal checks at 100-digit
+working precision. It constructs the Schur diagonal through homogeneous
+polynomial coefficient extraction, checks full rational Fock powers
+through m=6 and the multiplicative likelihood remainder, and solves
+finite randomized two-cost testing problems with exact primal and dual
+witnesses. The latter verify both finite likelihood bounds. A strict
+two-cost fixture at m=2 has common optimal acceptance 333/625, strictly
+below its two single-cost optima 56967/105625 and 765702/1425625.
+
+Separately, complex Cauchy coefficient extraction from complete physical
+density diagonals and exact implicit roots recovers h^2/h^4 coefficients
+at (p,a)=(.4,.02) and (.48,.0001). The quartic relative errors are below
+4.2e-66 in these checks. These decimal calculations are not directed
+interval certificates. Exact finite tests and numerical jets supplement
+the analytic uniform proof; they do not prove a continuum theorem by
+sampling or certify an inverse-chart radius. Details are in
+independent-verification.json and independent.stdout.txt.
+
+For the author's switch fixture, the replay reproduces
+ epsilon*=Phi(-1)=0.1586552539314570514...,
+ B1=B2=-0.00980437347784877154...,
+ x_common=-0.01232678534613623279... .
+The strict common gap is consistent with the full-support argument,
+not a substitute for it.
+
+Cleanup and authority: no build, worktree, repository/remote write,
+Pro or delegation was used. All new review evidence is retained in
+the authorized persistent audit directory. The byte-identical replay
+copy is a retained reproducibility artifact. No downloaded papers,
+disposable test trees or cache products remain. Only the explicitly
+required result envelope and completion sentinel are additionally
+published in the runner attempt directory.

@@ -1,0 +1,169 @@
+{
+  "theory_pin": "69a89706fff14ae184c2e42d11af1789b3400ea7",
+  "request": {
+    "repository": "the-omega-institute/trureturing-requests",
+    "number": 1126,
+    "url": "https://github.com/the-omega-institute/trureturing-requests/issues/1126"
+  },
+  "proposed_section": 106,
+  "target": "docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF_CONTINUATION_II.md",
+  "source_id": "jacobi-kms-active-label-cutoff-continuation-ii",
+  "original_inputs": {
+    "jacobi-least-favorable-switch/proof.txt": {
+      "packet_path": "proof.txt",
+      "bytes": 24712,
+      "sha256": "7210a9db7185dec7def82018be6d08d35f859fb845e2a123d5a4a48bed5a7b6f",
+      "byte_identical": true
+    },
+    "jacobi-switch-audit/audit.txt": {
+      "packet_path": "audit.txt",
+      "bytes": 17298,
+      "sha256": "da1fcf654cdaf83a551aeb8f7775b2a8bc0069ab211391509996172c5ff2dd72",
+      "byte_identical": true
+    },
+    "jacobi-switch-audit/independent_check.py": {
+      "packet_path": "independent_check.py",
+      "bytes": 10759,
+      "sha256": "c3fd923fa6f1406dfe5c501d847b594498dd0fd4cf040f38a92df12412fb19ef",
+      "byte_identical": true
+    },
+    "jacobi-least-favorable-switch/citation-extracts.txt": {
+      "packet_path": "citation-extracts.txt",
+      "bytes": 36920,
+      "sha256": "39b7befbbf3c821c3dcb9160f356926a922ad127b17611ad40065926c52df28a",
+      "byte_identical": true
+    },
+    "jacobi-least-favorable-switch/citation-receipts.json": {
+      "packet_path": "citation-receipts.json",
+      "bytes": 1146,
+      "sha256": "e01d3bd8ef8b745636f8335dd74629c0443681085ec3d0e57221a8d4cfd84507",
+      "byte_identical": true
+    },
+    "jacobi-least-favorable-switch/replay.py": {
+      "bytes": 18195,
+      "sha256": "0249e7eab0cc6453b6b6d906710436efb58a0ec49179b66c3b90ff0c0b63ce61",
+      "packet_path": "replay.py",
+      "byte_identical": false,
+      "changes": "Only pin, repository/output plumbing and original-proof source lookup; no mathematical checks changed."
+    }
+  },
+  "pinned_sources": [
+    {
+      "path": "docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF.md",
+      "commit": "69a89706fff14ae184c2e42d11af1789b3400ea7",
+      "blob": "22ac33bf377b8ef1fd7dd6face6978b43a928413",
+      "bytes": 413905,
+      "sha256": "944cd02c9147a44e832ebb00db9048704279df68827d665a9be04edb8d98d077"
+    },
+    {
+      "path": "docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF_CONTINUATION_I.md",
+      "commit": "69a89706fff14ae184c2e42d11af1789b3400ea7",
+      "blob": "ce2818e2904da3c962badca8041aab7b04c8ea2e",
+      "bytes": 307185,
+      "sha256": "e91c5a97a27c54b8fe530a37f303e1d24a0ddcf79a17dd025ef4b12647704d6b"
+    },
+    {
+      "path": "docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF_CONTINUATION_II.md",
+      "commit": "69a89706fff14ae184c2e42d11af1789b3400ea7",
+      "blob": "78566f6f5c0fa317591d91da17bae2197e769a4d",
+      "bytes": 21658,
+      "sha256": "9949dc1fa567924c0bce74e58d13ba8c031daaea6dc8da595465818f7c3dbaf2"
+    },
+    {
+      "path": "replay/jacobi-105/proof.txt",
+      "commit": "69a89706fff14ae184c2e42d11af1789b3400ea7",
+      "blob": "95ce71e9c64c748a99d85aa527c56704dce597e5",
+      "bytes": 22975,
+      "sha256": "7748c24c2396e4376cd046fb8bc8f721433d552cae56d043237f2b761fbc34be"
+    },
+    {
+      "path": "replay/jacobi-105/audit.txt",
+      "commit": "69a89706fff14ae184c2e42d11af1789b3400ea7",
+      "blob": "3c134551682f0a3f1c2df428b8082d834b3b1af3",
+      "bytes": 23579,
+      "sha256": "2a0985064a663662e8acecfa369d772e581f226c3b7d92828791e610e4c3cc0d"
+    },
+    {
+      "path": "replay/jacobi-105/correction.txt",
+      "commit": "69a89706fff14ae184c2e42d11af1789b3400ea7",
+      "blob": "cb3a87af110c02848f69ff79e4677d9409bba194",
+      "bytes": 1621,
+      "sha256": "43b9b868f45bd9715b657bd3e40d875bba18a27f4503ff82ebe4c8e27565be0c"
+    },
+    {
+      "path": "replay/jacobi-105/provenance.json",
+      "commit": "69a89706fff14ae184c2e42d11af1789b3400ea7",
+      "blob": "96ecd7893a9b89c2904a64125b09b94b6d23acda",
+      "bytes": 3666,
+      "sha256": "4472c42e8894d2cf1e64450b039c1ebddc9880522a4e8c2f06307188778fa699"
+    },
+    {
+      "path": "AGENTS.md",
+      "commit": "69a89706fff14ae184c2e42d11af1789b3400ea7",
+      "blob": "79ccfcddb460b4be4beb49a3689730bec66de40d",
+      "bytes": 566,
+      "sha256": "7cdca83b3675b8f2dde9e21f1bdbebd8f6bf072945e812b373de2672c62b4d0f"
+    },
+    {
+      "path": "skills/theory-volume-template/SKILL.md",
+      "commit": "69a89706fff14ae184c2e42d11af1789b3400ea7",
+      "blob": "5b5d7b02ae0065c773c58d8dc74e3e038002e88e",
+      "bytes": 11083,
+      "sha256": "bfe72fd7fcdc2b0d086bf91dedc7e3982f228169fda36de43d8addf0de081dbe"
+    },
+    {
+      "path": "skills/theory-volume-template/APPEND.md",
+      "commit": "69a89706fff14ae184c2e42d11af1789b3400ea7",
+      "blob": "9a01d6cc526aa46e1fb8c01050ccd02049d08049",
+      "bytes": 2810,
+      "sha256": "877b0871a06af1a5a5ab69c833ff3615454414685f13b746a4c6139331a06336"
+    },
+    {
+      "path": "Meta/Digestion/backfill/jacobi-kms-active-label-cutoff-continuation-ii/source.toml",
+      "commit": "69a89706fff14ae184c2e42d11af1789b3400ea7",
+      "blob": "37e9549301996757f7e4cda9776db15a09f1315f",
+      "bytes": 226,
+      "sha256": "48a67cfdc1cef053488d69d4e1ffcb29224bbbef0243a382782fa93a37c26940"
+    },
+    {
+      "path": "LICENSE",
+      "commit": "69a89706fff14ae184c2e42d11af1789b3400ea7",
+      "blob": "c8127b6cfb95fe67c5061682fcf764265dd6cb48",
+      "bytes": 11349,
+      "sha256": "45404ee75576b053a86e89e545fd6987a607107cf4d846fa78dcb6a233d53447"
+    }
+  ],
+  "ancestry": {
+    "section": 105,
+    "publication": "https://github.com/the-omega-institute/trureturing-source-theories/pull/1225",
+    "merge_commit_from_supplied_audit": "50f35cd57bb0519cf6a641ded16c79c5b8252bf6",
+    "source_of_merge_receipt": "supplied audit; not independently queried over network in preparation",
+    "pinned_105_proof": "replay/jacobi-105/proof.txt",
+    "pinned_105_audit": "replay/jacobi-105/audit.txt",
+    "pinned_105_correction": "replay/jacobi-105/correction.txt",
+    "pinned_105_provenance": "replay/jacobi-105/provenance.json",
+    "inheritance": "Exact roots/full Fock physical family/common cut (105.1)-(105.4); §105 all-effects three-label converse remains distinct from new fixed-PVM theorem."
+  },
+  "attribution": {
+    "construction": "Supplied Dec 12 Codex author proof",
+    "review": "Supplied sequential independent Codex audit, same model family; no model-diversity or consensus claim",
+    "preparation": "Serial rendering and replay-plumbing adaptation; no additional independent review seat",
+    "antecedents": "§§92.4, 103.3 (Theorem 103.2), 104-105; Swingle–Wang; Keyl–Werner; Han; Han–Nomura; Bentkus; operator-mean credits retained in §105",
+    "license": "Existing notices retained. Repository LICENSE at this pin is Apache-2.0, Copyright 2026 The Omega Institute; no new or substituted license asserted."
+  },
+  "publication_changes": [
+    "Append-only §106 after immutable §105 anchor, with new terminal anchor.",
+    "Original proof and audit copied byte-exact; citation extracts/receipts copied byte-exact.",
+    "The proof’s citation to §103.2 for the PVM is rendered as Theorem 103.2 in §103.3, as clarified by audit.",
+    "Portable replay now reads only the requested current pin and its published §105 proof; no HEAD or old-pin reads; all mathematics unchanged.",
+    "Independent replay remains byte-exact."
+  ],
+  "scope": "All classical randomized postprocessings of the literal null-axis Schur occupation PVM on the original Fock tensor powers; every continuum alternative cost and worst actual common-cut null rejection.",
+  "open": [
+    "Unrestricted coherent optimum/its coefficient and existence for fixed C,D",
+    "Matching unrestricted achievability to §105",
+    "Unrestricted least-favorable whole-power mixture support",
+    "Lean/kernel formalization and official acceptance"
+  ],
+  "authority": "Preparation only. Sole publishing slot belongs to existing heat writer; no shared-repository or external mutation authorized."
+}

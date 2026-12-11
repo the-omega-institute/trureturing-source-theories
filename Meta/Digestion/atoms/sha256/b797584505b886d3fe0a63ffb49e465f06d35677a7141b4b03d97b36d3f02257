@@ -1,0 +1,4 @@
+### 106.6. Strict obstruction to a quadratic-centered square-root window
+
+When $k_m\to0$, (106.30) becomes $\Gamma(x,x)$. Within the supercritical regime a sufficient angle window is $m^{-1/4}\ll|h_m|\ll m^{-1/8}$. At $h_m=H m^{-1/8}$ with fixed $H>0$, $k=H^4$ and the two opposite, nonzero quartic shifts in (106.30) remain; in particular the error-level switch (106.32) changes despite exact equality of the quantum entropies.
+

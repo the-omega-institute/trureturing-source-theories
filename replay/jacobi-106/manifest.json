@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "packet": "replay/jacobi-106",
+  "theory_pin": "69a89706fff14ae184c2e42d11af1789b3400ea7",
+  "files": {
+    "audit.txt": {
+      "bytes": 17298,
+      "sha256": "da1fcf654cdaf83a551aeb8f7775b2a8bc0069ab211391509996172c5ff2dd72"
+    },
+    "citation-extracts.txt": {
+      "bytes": 36920,
+      "sha256": "39b7befbbf3c821c3dcb9160f356926a922ad127b17611ad40065926c52df28a"
+    },
+    "citation-receipts.json": {
+      "bytes": 1146,
+      "sha256": "e01d3bd8ef8b745636f8335dd74629c0443681085ec3d0e57221a8d4cfd84507"
+    },
+    "independent-receipt.json": {
+      "bytes": 523,
+      "sha256": "27f216dff4e496cf9e4ee22571c9e9b10d3b6b469cafa3fb8b59a1c2bba8e86b"
+    },
+    "independent-verification.json": {
+      "bytes": 54265,
+      "sha256": "8bc5614816f2768ed0288123acb8e63f4afda93bf29af9edff146ac2aa41e48b"
+    },
+    "independent_check.py": {
+      "bytes": 10759,
+      "sha256": "c3fd923fa6f1406dfe5c501d847b594498dd0fd4cf040f38a92df12412fb19ef"
+    },
+    "proof.txt": {
+      "bytes": 24712,
+      "sha256": "7210a9db7185dec7def82018be6d08d35f859fb845e2a123d5a4a48bed5a7b6f"
+    },
+    "provenance.json": {
+      "bytes": 8059,
+      "sha256": "c45724753d9ff03bcd327555d953ed459d7f9be380e252695a53ad8cfdaf553c"
+    },
+    "replay-receipt.json": {
+      "bytes": 1139,
+      "sha256": "b1fdb95bb98d8dea3ee797acb01d412f922afaf55c8f0368150afc379f8a4aa9"
+    },
+    "replay.py": {
+      "bytes": 18146,
+      "sha256": "30835ddc948b522d88f8516280e3e4f944b4a10418ad0420b80bfcc7f833f1d2"
+    },
+    "verification.json": {
+      "bytes": 174879,
+      "sha256": "2464aae6a58ea5ffc0d93290778dfab98b70e8525093a07b2fb9a6ecc3473328"
+    }
+  },
+  "self_hash": "Manifest is hashed in publication-envelope.json; no recursive self-entry."
+}

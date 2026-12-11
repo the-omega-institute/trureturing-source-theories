@@ -1,0 +1,51 @@
+**Theorem 106.2 (Exact-center continuum-uniform PVM error).** Under (106.1)–(106.4), for every $h_m\to0$, uniformly over all real $R_1,R_2$,
+
+$$
+\begin{aligned}
+\pi_{\rm PVM,m}(R_1,R_2)
+&=\Gamma\left(\frac{R_1-md_1(h_m)}{\sqrt m},
+                 \frac{R_2-md_2(h_m)}{\sqrt m}\right)+e_m(R_1,R_2),\\
+\sup_{R_1,R_2}|e_m(R_1,R_2)|
+&\le K\left[|h_m|+\frac{\log^2(m+1)}{\sqrt m}+\sqrt m B_m\right]=o(1).
+\end{aligned}\tag{106.20}
+$$
+
+The rate is not claimed optimal. It compares actual rejection errors across switches, with every continuum cost and the worst actual cut null.
+
+*Proof.* First work uncut. Accept precisely when $\mathcal L_{j,c,m}\ge R_j$ for **all** $j,c$. Continuity on the compact interval makes this measurable. For every separate normalized alternative, change of measure on this same outcome space gives cost at most $e^{-R_j}$. Neither a union penalty nor a one-copy mixture is introduced.
+
+The means satisfy $d_j(c,h)\ge d_j(h)$. Equations (106.10), (106.15)–(106.16) therefore imply that both endpoint scores exceeding their normalized thresholds by a vanishing margin force acceptance except on a vanishing-probability event, uniformly over the entire continuum. This proves the upper risk bound.
+
+For the converse retain just the two genuine endpoint alternatives $(1,S),(2,S)$. For any randomized postprocessing $t$ at their costs and any $\gamma>0$,
+
+$$
+E_{P_m}\!\left[t\,1_{\{\mathcal L_{j,S,m}<R_j-\gamma\}}\right]
+\le e^{-\gamma}.
+\tag{106.21}
+$$
+
+Hence rejection is at least the probability of the union of the two displayed likelihood events minus $2e^{-\gamma}$. Take $\gamma=2\log(m+1)$. The uniform score bound and joint Gaussian convergence give the matching lower bound for every postprocessing, without claiming that the threshold rule is a finite-row optimizer.
+
+For the rate, outside null mass $O(m^{-3})$, the normalized deterministic error is $K\log^2(m+1)/\sqrt m$. Markov's inequality puts $K h_m^2\|(N-mP)/\sqrt m\|$ below a margin $K|h_m|$ except with probability $O(|h_m|)$; at $h_m=0$ it is identically zero. Moving either Gaussian coordinate boundary by $\eta$ changes $\Gamma$ by at most $K\eta$, uniformly in both thresholds. Combine this anti-concentration with Berry–Esseen and the moving-covariance comparison.
+
+Finally let $\pi_{0,m}$ denote uncut PVM risk. Tensor Loewner order in (106.4) gives the finite sandwich
+
+$$
+\begin{aligned}
+\pi_{0,m}(R_1-KmB_m,R_2-KmB_m)-\eta_m
+&\le\pi_{\rm PVM,m}(R_1,R_2)\\
+&\le\pi_{0,m}(R_1+KmB_m,R_2+KmB_m)+\eta_m.
+\end{aligned}\tag{106.22}
+$$
+
+Tightening the internal thresholds meets every actual cut cost; the lower comparison holds for every actual-cut feasible postprocessing. Uniform trace-distance transport controls worst rejection over the actual, possibly unequal cut nulls. After division by $\sqrt m$, the threshold shift is $K\sqrt m B_m$, absorbed by the same anti-concentration estimate. This proves (106.20). $\square$
+
+For a common budget define $H_{\rm PVM,m}^{\varepsilon}=\sup\{R:\pi_{\rm PVM,m}(R,R)\le\varepsilon\}$, with $0<\varepsilon<1$. If $\Delta_m=\sqrt m(d_2-d_1)\to\Delta\in\mathbb R$ and $x_\varepsilon(\Delta)$ solves $\Gamma(x,x-\Delta)=\varepsilon$, then
+
+$$
+H_{\rm PVM,m}^{\varepsilon}=md_1(h_m)+\sqrt m\,x_\varepsilon(\Delta)+o(\sqrt m).
+\tag{106.23}
+$$
+
+Every finite crossing is unique and strict by positive definiteness of $\Sigma$. A moving crossing $x_\varepsilon(\Delta_m)$ also works on compact $\Delta_m$ ranges. If $\Delta_m\to+\infty$, the coefficient relative to $md_1$ is $\sigma_1\Phi^{-1}(\varepsilon)$; if $\Delta_m\to-\infty$, use $md_2$ and $\sigma_2\Phi^{-1}(\varepsilon)$, where $\sigma_1=a\sqrt V$, $\sigma_2=b\sqrt{2V}$ and $\Phi$ is the standard normal CDF. These conclusions evaluate the measured problem.
+

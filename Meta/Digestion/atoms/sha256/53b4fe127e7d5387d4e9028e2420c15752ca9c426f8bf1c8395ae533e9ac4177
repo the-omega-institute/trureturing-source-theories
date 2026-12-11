@@ -1,0 +1,59 @@
+### 106.1. The unchanged physical family and positive-width common cut
+
+Keep every smallness, faithfulness and positive-bond inverse-chart hypothesis of preceding-volume Proposition 2.1, (103.1)–(103.4) and (105.1)–(105.4). At inverse temperature one, the single connected zero-onsite Jacobi half-line reference has hopping $t_{\rm ref}>0$ except $0<s_{\rm ref}<t_{\rm ref}$ on bond $(4,5)$. The retained inclusion $E$ starts at physical site $2$ and $O$ observes sites $1,2$. All preparations use the same six-coordinate analytic inverse branch of
+
+$$
+\begin{gathered}
+D_0=f_0(H_0),\quad B_0=E^*D_0E,\quad A_0=g_0(D_0)E g_0(B_0)^{-1},\\
+C_W=f_0(H_0+W),\quad R_W=D_0+A_0(E^*C_WE-B_0)A_0^*,\\
+\mathcal F(W)=(O^*C_WO,O^*R_WO),\qquad
+f_0(x)=(1+e^x)^{-1},\quad g_0(x)=\sqrt{x(1-x)}.
+\end{gathered}\tag{106.1}
+$$
+
+This is the inherited analytic physical realization, on one compact faithful interior subchart; it is not a numerical inverse-radius certificate. The four onsite and first-two-bond coordinates, reference, temperature, interaction, retention, observation and ordinary Petz map remain fixed. Orbital diagonal notation does not make these spatially correlated physical preparations site products.
+
+Use natural logarithms and the fixed $(H,L)$ orbital order. Put
+
+$$
+\begin{gathered}
+V=p(1-p),\quad\alpha=p^2,\quad\beta=(1-p)^2,\quad
+\delta=\beta-\alpha=1-2p>0,\\
+\xi=\log(\beta/\alpha),\quad\theta=\log\frac p{1-p},\quad
+\rho=\operatorname{diag}(V,\beta,\alpha,V),\\
+I_1(t)=\log(1-p+pe^t)-pt,\quad I_2(t)=\log[1+2V(\cosh t-1)],\\
+I_1(a)=I_2(b)=I>0,\qquad 0<a<\xi,\quad b>0,\quad g_1=\xi-a,\quad g_2=\xi.
+\end{gathered}\tag{106.2}
+$$
+
+Fix finite $C>2$ and $D>0$ before the copy limit and write $S=C+D$, $\Lambda=\{1,2\}\times[C,S]$, $s_1(c)=c$, $s_2(c)=c-1$. For every sufficiently small real $h$, take the nearby **exact** roots and full Fock states
+
+$$
+\begin{gathered}
+I_1(t_1)+\delta(\xi-t_1)\sin^2(ch)=I,\qquad
+I_2(t_2)+\delta\xi\sin^2((c-1)h)=I,\\
+q_1(t)=(1-p,\ell(\theta+t)),\quad
+q_2(t)=(\ell(-\theta+t),\ell(\theta+t)),\qquad \ell(x)=(1+e^{-x})^{-1},\\
+L_{j,c,h}=\operatorname{Rot}(-s_j(c)h)\operatorname{diag}q_j(t_j)
+\operatorname{Rot}(-s_j(c)h)^{\mathsf T},\\
+W_{j,c,h}=\mathcal F^{-1}(\operatorname{diag}(1-p,p),L_{j,c,h}),\quad
+\tau_{j,c,h}=\operatorname{Dens}(L_{j,c,h}),\\
+\operatorname{Dens}(L)=\det(I-L)\oplus[L-\det(L)I_2]\oplus\det L.
+\end{gathered}\tag{106.3}
+$$
+
+Thus the common uncut null is $\rho$ and $D(\rho\Vert\tau_{j,c,h})=I$ exactly on the full four-dimensional carrier. No vacuum or double-occupancy mass is conditioned away. One original label is chosen for the entire $m$-copy row, and the same accepting effect must meet every separate alternative cost.
+
+Choose **one physical cut** $N_m$ for the reference and every preparation, delete $(N_m,N_m+1)$, and recompute (106.1) with that cut reference and its retained compression. Write the actual states as $\widehat\rho_{\lambda,m},\widehat\tau_{\lambda,m}$ and set $\tau_{\lambda,m}=\tau_{j,c,h_m}$. Retain the uniform inherited estimates
+
+$$
+\begin{gathered}
+e^{-K B_m}\tau_{\lambda,m}\preceq\widehat\tau_{\lambda,m}
+\preceq e^{K B_m}\tau_{\lambda,m},\\
+\eta_m:=\sup_\lambda D_{\rm tr}(\widehat\rho_{\lambda,m}^{\otimes m},\rho^{\otimes m})
+\le K\sqrt m B_m,\qquad B_m=o(m^{-1/2}),
+\end{gathered}\tag{106.4}
+$$
+
+where $D_{\rm tr}=\frac12\|\cdot\|_1$. If $B_m\le K_0e^{-\kappa_0(N_m-4)}$, it suffices that $N_m-4-(\log m)/(2\kappa_0)\to\infty$. Actual cut nulls need not coincide. No condition $mB_m=o(1)$ or enlarged thermal tail window is imposed. Except where an additional scale is stated, the theorem below holds for **every** sequence $h_m\to0$.
+

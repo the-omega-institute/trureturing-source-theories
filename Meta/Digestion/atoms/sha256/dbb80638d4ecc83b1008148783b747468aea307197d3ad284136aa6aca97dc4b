@@ -1,0 +1,41 @@
+**Proposition 106.3 (Entropy-tied quartic split).** For the fixed admissible choice (106.24), let
+
+$$
+\begin{gathered}
+J_1=\frac{\delta g_1K(g_1)}{I_1'(a)}-\frac{K(g_1)^2}{2}-\frac{\kappa(g_1)}3,
+\qquad J_2=-\frac{K(g_2)^2}{2}-\frac{\kappa(g_2)}3,\\
+Q_1=S^4J_1,\qquad Q_2=(S-1)^4J_2.
+\end{gathered}\tag{106.25}
+$$
+
+Then for sufficiently small fixed physical $a$,
+
+$$
+d_j(h)=I-\delta[A_*h^2+Q_jh^4+O(h^6)],\qquad Q_1>0>Q_2.
+\tag{106.26}
+$$
+
+*Proof.* Expanding the exact branch-1 root in $z$ gives
+
+$$
+\begin{aligned}
+t_1(z)&=a-\frac{\delta g_1}{I_1'(a)}z+O(z^2),\\
+G(g_1(t_1(z)),z)&=\kappa(g_1)z+
+\left[\frac{\delta g_1K(g_1)}{I_1'(a)}-\frac{K(g_1)^2}{2}\right]z^2+O(z^3),\\
+G(g_2,z)&=\kappa(g_2)z-\frac{K(g_2)^2}{2}z^2+O(z^3).
+\end{aligned}\tag{106.27}
+$$
+
+Insert $\sin^2(sh)=s^2h^2-s^4h^4/3+O(h^6)$ and the exact quadratic tie. This proves the coefficients. The second sign is immediate, while $I_1'(a)=Va+O(a^2)$ gives $J_1=\delta\xi K(\xi)/(Va)+O(1)>0$.
+
+For an explicit sufficient bound, if $0<a\le\xi/2$ then $I_1'(a)\le a/4$, $g_1\ge\xi/2$ and $K(g_1)\ge K(\xi/2)$, so
+
+$$
+J_1\ge\frac{2\delta\xi K(\xi/2)}a-\frac12-\frac\xi3.
+\tag{106.28}
+$$
+
+Taking $a<2\delta\xi K(\xi/2)/(1/2+\xi/3)$ suffices, in addition to all inherited physical-chart and small-$a$ hypotheses. The algebraic fixture $p=2/5,a=1/50$ has $K(\xi/2)=1/3$ and $\xi=\log(9/4)>10/13$, making the lower bound strictly greater than $341/78>0$. The logarithm inequality follows from the derivative $(x-1)^2/[x(x+1)^2]$ of $\log x-2(x-1)/(x+1)$. This exact rational sign check is not a certificate that this numerical fixture lies in the physical inverse chart. Physical existence follows from the analytic sufficiently-small-$a$ construction. $\square$
+
+Every true uncut quantum entropy remains exactly $I$. The strict opposite quartic signs are a readout effect, not an entropy-root calibration error.
+

@@ -1,0 +1,71 @@
+**Lemma 106.1 (Exact centers and uniform score representation).** For every small $h$, uniformly in the fixed continuum,
+
+$$
+\begin{gathered}
+d_j(c,h):=\sum_vP(v)f_{j,c,h}(v)
+=I-\delta G(g_j(t_j),\sin^2(s_j(c)h)),\\
+d_j(h):=d_j(S,h)=\min_{c\in[C,S]}d_j(c,h).
+\end{gathered}\tag{106.9}
+$$
+
+For the normalized uncut PVM laws $P_m,Q_{\lambda,m}$ and exact log likelihood $\mathcal L_{\lambda,m}=\log(P_m/Q_{\lambda,m})$, there are counts $N=(n_0,N_H,N_L,n_2)$ having exactly $\operatorname{Multinomial}(m;V,\beta,\alpha,V)$ marginal such that, on $\{k\le L\}$,
+
+$$
+\sup_\lambda\left|\mathcal L_{\lambda,m}-\sum_vN_vf_{\lambda,h}(v)\right|
+\le K(L+1)\log(m+1),\qquad
+P_m\{k>L\}\le\frac{e^{-\xi(L+1)}}{1-e^{-\xi}}.
+\tag{106.10}
+$$
+
+Moreover the actual unconditioned measured entropy satisfies
+
+$$
+D(P_m\Vert Q_{j,c,m})=m d_j(c,h)+O(\log(m+1))
+\tag{106.11}
+$$
+
+uniformly. Equation (106.9) is an exact analytic center, not an exact finite-$m$ equality between measured entropy and $md_j$.
+
+*Proof.* The true middle log expectation under $\rho$ is $\beta\log B+\alpha\log A-\delta gz$. The expression using $q^\sharp$ is $\beta\log B+\alpha\log A+\delta\log(1-Kz)$. Subtract and retain both scalar sectors and the exact quantum entropy $I$, obtaining (106.9).
+
+For the endpoint assertion,
+
+$$
+G_z=g-\frac K{1-Kz}>0,\quad
+G_g=\frac{Kz(1-z)}{1-Kz}\ge0,\quad
+\frac{dt_1}{dz}=-\frac{\delta(\xi-t_1)}{I_1'(t_1)-\delta z}<0.
+\tag{106.12}
+$$
+
+The first sign holds for sufficiently small $z$, for example $z<(g-K)/(gK)$. On the nearby branch-1 root the denominator in (106.12) stays positive, so $g_1(t_1)=\xi-t_1$ increases with $z$; branch 2 has constant gap $\xi$. For small $|h|$, both $\sin^2(ch)$ and $\sin^2((c-1)h)$ increase with $c$. Compactness makes all signs uniform, proving the minimum at $S$. At $h=0$ all within-branch means coincide.
+
+For an individual pattern, §92.4's exact formula (92.16) is
+
+$$
+\begin{aligned}
+p_y&=V^{n_0+n_2}v_{l,r}(\alpha\beta)^r\beta^{d-k}\alpha^k,\\
+q_{\lambda,y}&=u^{n_0}w^{n_2}v_{l,r}(AB)^rF_{d,k}(M),\\
+F_{d,k}(M)&=\sum_{i=0}^{\min(k,d-k)}\binom{d-k}{i}\binom ki
+(b')^{d-k-i}(a')^{k-i}|x|^{2i}.
+\end{aligned}\tag{106.13}
+$$
+
+Aggregating patterns multiplies both laws by the same multinomial factor. No normalization, sector or multiplicity is removed. For $k\le L$, the $i=0$ term and uniform positive diagonal floors give a lower bound for $F_{d,k}/(b')^d$ whose logarithm is $-O(L)$. Each positive summand is bounded using $\binom ni\le(m+1)^L$, and there are at most $L+1$ terms. Hence
+
+$$
+|\log F_{d,k}-d\log b'|\le K(L+1)\log(m+1).
+\tag{106.14}
+$$
+
+Conditional on the pattern and degree, $k$ has the exact truncated geometric law of ratio $q=\alpha/\beta=e^{-\xi}<1$, giving the tail bound in (106.10). Put $N_H=r+d-k$, $N_L=r+k$. Summing $v_{l,r}$ through $\min(N_H,N_L)$ telescopes to $\binom l{N_L}$; the count marginal is exactly the asserted multinomial. Direct cancellation in the full likelihood gives
+
+$$
+\mathcal L_{\lambda,m}-\sum_vN_v f_{\lambda,h}(v)
+=-\log\frac{F_{d,k}(M)}{(b')^d}+k\log\frac{AB}{(b')^2}.
+\tag{106.15}
+$$
+
+This proves the remaining bound in (106.10). Applying the bound with $L=k$ and using the uniformly bounded geometric mean of $k$ gives (106.11). $\square$
+
+Take $L_m=\lceil3\log(m+1)/\xi\rceil$. Its lost mass is $O(m^{-3})$ and the deterministic likelihood remainder is $O(\log^2(m+1))=o(\sqrt m)$. Thus no fixed part of $\varepsilon$ is sacrificed to a fixed-$L$ thermal truncation.
+

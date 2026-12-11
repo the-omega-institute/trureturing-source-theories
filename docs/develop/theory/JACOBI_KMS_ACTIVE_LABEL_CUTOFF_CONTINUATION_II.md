@@ -270,3 +270,437 @@ The [provenance receipt](../../../replay/jacobi-105/provenance.json) records the
 The sharp unrestricted coefficient and its existence for every fixed $C,D$, matching achievability, optimal depth or multivariate witness, and unrestricted least-favorable mixture support remain open. The result does not exchange the $m,C$ limits or allow growing depth or width. Formalization and Lean/kernel coverage are outstanding on request #1126; no acceptance or closure of that request is claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 106. One common Schur readout through a label switch: exact centers and a quartic obstruction
+
+This section appends to §105 at immutable Theory revision `69a89706fff14ae184c2e42d11af1789b3400ea7`. It renders the [supplied author proof](../../../replay/jacobi-106/proof.txt) and its [independent audit](../../../replay/jacobi-106/audit.txt), preserving their fixed-measurement scope. The result matches **all classical postprocessings of one literal collective PVM**, with every cost in the original positive-width continuum and worst rejection over the actual common-cut nulls. It supplies an attainable guarantee for the coherent problem, but its converse and obstruction apply to that PVM class. The unrestricted coherent optimum, matching achievability to §105 and unrestricted least-favorable support remain outstanding.
+
+The ancestry is the actual published §105 and [its preserved proof, audit, correction and provenance](../../../replay/jacobi-105/provenance.json), together with preceding-volume Proposition 2.1 and Continuation I §§92.4, 103–104. In particular, the PVM coefficient is **Theorem 103.2 in subsection 103.3**; subsection 103.2 is the distinct all-effects spectral criterion. The addition here is an exact analytic center and a continuum-uniform square-root error theorem, followed by an entropy-tied quartic split, marginal binary switch and strict obstruction to quadratic recentering. It does not re-prove or promote §105's three-label converse into an optimum theorem. The existing formalization track is [Requests #1126](https://github.com/the-omega-institute/trureturing-requests/issues/1126); the exact proposed target is specified in §106.8.
+
+### 106.1. The unchanged physical family and positive-width common cut
+
+Keep every smallness, faithfulness and positive-bond inverse-chart hypothesis of preceding-volume Proposition 2.1, (103.1)–(103.4) and (105.1)–(105.4). At inverse temperature one, the single connected zero-onsite Jacobi half-line reference has hopping $t_{\rm ref}>0$ except $0<s_{\rm ref}<t_{\rm ref}$ on bond $(4,5)$. The retained inclusion $E$ starts at physical site $2$ and $O$ observes sites $1,2$. All preparations use the same six-coordinate analytic inverse branch of
+
+$$
+\begin{gathered}
+D_0=f_0(H_0),\quad B_0=E^*D_0E,\quad A_0=g_0(D_0)E g_0(B_0)^{-1},\\
+C_W=f_0(H_0+W),\quad R_W=D_0+A_0(E^*C_WE-B_0)A_0^*,\\
+\mathcal F(W)=(O^*C_WO,O^*R_WO),\qquad
+f_0(x)=(1+e^x)^{-1},\quad g_0(x)=\sqrt{x(1-x)}.
+\end{gathered}\tag{106.1}
+$$
+
+This is the inherited analytic physical realization, on one compact faithful interior subchart; it is not a numerical inverse-radius certificate. The four onsite and first-two-bond coordinates, reference, temperature, interaction, retention, observation and ordinary Petz map remain fixed. Orbital diagonal notation does not make these spatially correlated physical preparations site products.
+
+Use natural logarithms and the fixed $(H,L)$ orbital order. Put
+
+$$
+\begin{gathered}
+V=p(1-p),\quad\alpha=p^2,\quad\beta=(1-p)^2,\quad
+\delta=\beta-\alpha=1-2p>0,\\
+\xi=\log(\beta/\alpha),\quad\theta=\log\frac p{1-p},\quad
+\rho=\operatorname{diag}(V,\beta,\alpha,V),\\
+I_1(t)=\log(1-p+pe^t)-pt,\quad I_2(t)=\log[1+2V(\cosh t-1)],\\
+I_1(a)=I_2(b)=I>0,\qquad 0<a<\xi,\quad b>0,\quad g_1=\xi-a,\quad g_2=\xi.
+\end{gathered}\tag{106.2}
+$$
+
+Fix finite $C>2$ and $D>0$ before the copy limit and write $S=C+D$, $\Lambda=\{1,2\}\times[C,S]$, $s_1(c)=c$, $s_2(c)=c-1$. For every sufficiently small real $h$, take the nearby **exact** roots and full Fock states
+
+$$
+\begin{gathered}
+I_1(t_1)+\delta(\xi-t_1)\sin^2(ch)=I,\qquad
+I_2(t_2)+\delta\xi\sin^2((c-1)h)=I,\\
+q_1(t)=(1-p,\ell(\theta+t)),\quad
+q_2(t)=(\ell(-\theta+t),\ell(\theta+t)),\qquad \ell(x)=(1+e^{-x})^{-1},\\
+L_{j,c,h}=\operatorname{Rot}(-s_j(c)h)\operatorname{diag}q_j(t_j)
+\operatorname{Rot}(-s_j(c)h)^{\mathsf T},\\
+W_{j,c,h}=\mathcal F^{-1}(\operatorname{diag}(1-p,p),L_{j,c,h}),\quad
+\tau_{j,c,h}=\operatorname{Dens}(L_{j,c,h}),\\
+\operatorname{Dens}(L)=\det(I-L)\oplus[L-\det(L)I_2]\oplus\det L.
+\end{gathered}\tag{106.3}
+$$
+
+Thus the common uncut null is $\rho$ and $D(\rho\Vert\tau_{j,c,h})=I$ exactly on the full four-dimensional carrier. No vacuum or double-occupancy mass is conditioned away. One original label is chosen for the entire $m$-copy row, and the same accepting effect must meet every separate alternative cost.
+
+Choose **one physical cut** $N_m$ for the reference and every preparation, delete $(N_m,N_m+1)$, and recompute (106.1) with that cut reference and its retained compression. Write the actual states as $\widehat\rho_{\lambda,m},\widehat\tau_{\lambda,m}$ and set $\tau_{\lambda,m}=\tau_{j,c,h_m}$. Retain the uniform inherited estimates
+
+$$
+\begin{gathered}
+e^{-K B_m}\tau_{\lambda,m}\preceq\widehat\tau_{\lambda,m}
+\preceq e^{K B_m}\tau_{\lambda,m},\\
+\eta_m:=\sup_\lambda D_{\rm tr}(\widehat\rho_{\lambda,m}^{\otimes m},\rho^{\otimes m})
+\le K\sqrt m B_m,\qquad B_m=o(m^{-1/2}),
+\end{gathered}\tag{106.4}
+$$
+
+where $D_{\rm tr}=\frac12\|\cdot\|_1$. If $B_m\le K_0e^{-\kappa_0(N_m-4)}$, it suffices that $N_m-4-(\log m)/(2\kappa_0)\to\infty$. Actual cut nulls need not coincide. No condition $mB_m=o(1)$ or enlarged thermal tail window is imposed. Except where an additional scale is stated, the theorem below holds for **every** sequence $h_m\to0$.
+
+### 106.2. The literal PVM and its exact analytic centers
+
+Use the null-axis Schur occupation PVM of §92.4, equivalently the $q=0$ specialization of Theorem 103.2. First measure vacuum/single/double patterns. On the $l$ single slots measure the Schur label $r$, degree $d=l-2r$, and the null-axis excitation $k=0,\ldots,d$ on $\operatorname{Sym}^d(\mathbb C^2)$, retaining all multiplicities
+
+$$
+v_{l,r}=\binom lr-\binom l{r-1},\qquad 0\le r\le\lfloor l/2\rfloor.
+\tag{106.5}
+$$
+
+These physical collective projections $\Pi_{m,y}$, including entangled spin sectors, act on the original Fock tensor power. The sequence of PVMs depends on $\rho,m$ alone, independently of $h,c,j$, threshold and error level. The allowed accepting effects in this section are exactly
+
+$$
+T_m(t)=\sum_y t(y)\Pi_{m,y},\qquad 0\le t(y)\le1.
+\tag{106.6}
+$$
+
+For a return write its vacuum/double masses as $u,w$, middle eigenvalues as $B>A>0$, middle matrix as $M=\left(\begin{smallmatrix}b'&x\\\overline x&a'\end{smallmatrix}\right)$, and $g=\log(B/A)$. With $z=\sin^2(s_j(c)h)$ and $K(g)=1-e^{-g}$,
+
+$$
+b'=B[1-K(g)z],\qquad \det M=AB=uw,\qquad
+G(g,z)=gz+\log[1-K(g)z].\tag{106.7}
+$$
+
+Define four positive numbers and score coefficients
+
+$$
+q^\sharp=(u,b',AB/b',w),\quad P=(V,\beta,\alpha,V),\quad
+f_{j,c,h}(v)=\log\frac{P(v)}{q^\sharp_{j,c,h}(v)}.
+\tag{106.8}
+$$
+
+This $q^\sharp$ is only an algebraic score device. Its sum is $1-|x|^2/b'$, generally less than one; it is neither a physical density nor a measured alternative outcome law. All testing below uses the normalized PVM laws.
+
+**Lemma 106.1 (Exact centers and uniform score representation).** For every small $h$, uniformly in the fixed continuum,
+
+$$
+\begin{gathered}
+d_j(c,h):=\sum_vP(v)f_{j,c,h}(v)
+=I-\delta G(g_j(t_j),\sin^2(s_j(c)h)),\\
+d_j(h):=d_j(S,h)=\min_{c\in[C,S]}d_j(c,h).
+\end{gathered}\tag{106.9}
+$$
+
+For the normalized uncut PVM laws $P_m,Q_{\lambda,m}$ and exact log likelihood $\mathcal L_{\lambda,m}=\log(P_m/Q_{\lambda,m})$, there are counts $N=(n_0,N_H,N_L,n_2)$ having exactly $\operatorname{Multinomial}(m;V,\beta,\alpha,V)$ marginal such that, on $\{k\le L\}$,
+
+$$
+\sup_\lambda\left|\mathcal L_{\lambda,m}-\sum_vN_vf_{\lambda,h}(v)\right|
+\le K(L+1)\log(m+1),\qquad
+P_m\{k>L\}\le\frac{e^{-\xi(L+1)}}{1-e^{-\xi}}.
+\tag{106.10}
+$$
+
+Moreover the actual unconditioned measured entropy satisfies
+
+$$
+D(P_m\Vert Q_{j,c,m})=m d_j(c,h)+O(\log(m+1))
+\tag{106.11}
+$$
+
+uniformly. Equation (106.9) is an exact analytic center, not an exact finite-$m$ equality between measured entropy and $md_j$.
+
+*Proof.* The true middle log expectation under $\rho$ is $\beta\log B+\alpha\log A-\delta gz$. The expression using $q^\sharp$ is $\beta\log B+\alpha\log A+\delta\log(1-Kz)$. Subtract and retain both scalar sectors and the exact quantum entropy $I$, obtaining (106.9).
+
+For the endpoint assertion,
+
+$$
+G_z=g-\frac K{1-Kz}>0,\quad
+G_g=\frac{Kz(1-z)}{1-Kz}\ge0,\quad
+\frac{dt_1}{dz}=-\frac{\delta(\xi-t_1)}{I_1'(t_1)-\delta z}<0.
+\tag{106.12}
+$$
+
+The first sign holds for sufficiently small $z$, for example $z<(g-K)/(gK)$. On the nearby branch-1 root the denominator in (106.12) stays positive, so $g_1(t_1)=\xi-t_1$ increases with $z$; branch 2 has constant gap $\xi$. For small $|h|$, both $\sin^2(ch)$ and $\sin^2((c-1)h)$ increase with $c$. Compactness makes all signs uniform, proving the minimum at $S$. At $h=0$ all within-branch means coincide.
+
+For an individual pattern, §92.4's exact formula (92.16) is
+
+$$
+\begin{aligned}
+p_y&=V^{n_0+n_2}v_{l,r}(\alpha\beta)^r\beta^{d-k}\alpha^k,\\
+q_{\lambda,y}&=u^{n_0}w^{n_2}v_{l,r}(AB)^rF_{d,k}(M),\\
+F_{d,k}(M)&=\sum_{i=0}^{\min(k,d-k)}\binom{d-k}{i}\binom ki
+(b')^{d-k-i}(a')^{k-i}|x|^{2i}.
+\end{aligned}\tag{106.13}
+$$
+
+Aggregating patterns multiplies both laws by the same multinomial factor. No normalization, sector or multiplicity is removed. For $k\le L$, the $i=0$ term and uniform positive diagonal floors give a lower bound for $F_{d,k}/(b')^d$ whose logarithm is $-O(L)$. Each positive summand is bounded using $\binom ni\le(m+1)^L$, and there are at most $L+1$ terms. Hence
+
+$$
+|\log F_{d,k}-d\log b'|\le K(L+1)\log(m+1).
+\tag{106.14}
+$$
+
+Conditional on the pattern and degree, $k$ has the exact truncated geometric law of ratio $q=\alpha/\beta=e^{-\xi}<1$, giving the tail bound in (106.10). Put $N_H=r+d-k$, $N_L=r+k$. Summing $v_{l,r}$ through $\min(N_H,N_L)$ telescopes to $\binom l{N_L}$; the count marginal is exactly the asserted multinomial. Direct cancellation in the full likelihood gives
+
+$$
+\mathcal L_{\lambda,m}-\sum_vN_v f_{\lambda,h}(v)
+=-\log\frac{F_{d,k}(M)}{(b')^d}+k\log\frac{AB}{(b')^2}.
+\tag{106.15}
+$$
+
+This proves the remaining bound in (106.10). Applying the bound with $L=k$ and using the uniformly bounded geometric mean of $k$ gives (106.11). $\square$
+
+Take $L_m=\lceil3\log(m+1)/\xi\rceil$. Its lost mass is $O(m^{-3})$ and the deterministic likelihood remainder is $O(\log^2(m+1))=o(\sqrt m)$. Thus no fixed part of $\varepsilon$ is sacrificed to a fixed-$L$ thermal truncation.
+
+### 106.3. Joint Gaussian law and a matching measured-risk theorem
+
+Uniform analyticity in $h^2$ gives $f_{j,c,h}-f_{j,S,h}=O(h^2)$. Consequently, for
+
+$$
+W_{j,m}=m^{-1/2}\sum_v(N_v-mP_v)f_{j,S,h_m}(v),
+\tag{106.16}
+$$
+
+the supremum over $c$ of the difference from the centered $c$-score is bounded by $K h_m^2\|(N-mP)/\sqrt m\|$. The norm has bounded expectation. This difference is $o_{P_m}(1)$ for every $h_m\to0$, even when the deterministic differences of means exceed $\sqrt m$.
+
+At $h=0$ the two centered scores are $-a(X_L-p)$ and $-b(X_H+X_L-1)$, with independent Bernoulli orbital occupations of means $p$ and $1-p$. Thus
+
+$$
+W_m\Longrightarrow Z\sim N(0,\Sigma),\qquad
+\Sigma=V\begin{pmatrix}a^2&ab\\ab&2b^2\end{pmatrix},\qquad
+\det\Sigma=V^2a^2b^2>0.
+\tag{106.17}
+$$
+
+These are ordinary joint scores on the common normalized PVM outcome space. No joint diagonalization of noncommuting quantum log densities is asserted. Bounded four-point scores, a covariance floor and the two-dimensional convex-set Berry–Esseen bound give rectangle error $O(m^{-1/2})$ relative to the moving covariance $\Sigma_m$. Since $\Sigma_m=\Sigma+O(h_m^2)$, its Gaussian law differs in total variation from $N(0,\Sigma)$ by $O(h_m^2)$.
+
+Allow two separate branch budgets $R_1,R_2\in\mathbb R$. Define $\pi_{\rm PVM,m}(R_1,R_2)$ as the infimum, over (106.6) satisfying
+
+$$
+\operatorname{Tr}\widehat\tau_{j,c,m}^{\otimes m}T_m(t)\le e^{-R_j}
+\quad\text{for every }j,c,
+\tag{106.18}
+$$
+
+of $\sup_\lambda\operatorname{Tr}\widehat\rho_{\lambda,m}^{\otimes m}(I-T_m(t))$. Write
+
+$$
+\Gamma(x_1,x_2)=\Pr\{Z_1\le x_1\ \text{or}\ Z_2\le x_2\}.
+\tag{106.19}
+$$
+
+**Theorem 106.2 (Exact-center continuum-uniform PVM error).** Under (106.1)–(106.4), for every $h_m\to0$, uniformly over all real $R_1,R_2$,
+
+$$
+\begin{aligned}
+\pi_{\rm PVM,m}(R_1,R_2)
+&=\Gamma\left(\frac{R_1-md_1(h_m)}{\sqrt m},
+                 \frac{R_2-md_2(h_m)}{\sqrt m}\right)+e_m(R_1,R_2),\\
+\sup_{R_1,R_2}|e_m(R_1,R_2)|
+&\le K\left[|h_m|+\frac{\log^2(m+1)}{\sqrt m}+\sqrt m B_m\right]=o(1).
+\end{aligned}\tag{106.20}
+$$
+
+The rate is not claimed optimal. It compares actual rejection errors across switches, with every continuum cost and the worst actual cut null.
+
+*Proof.* First work uncut. Accept precisely when $\mathcal L_{j,c,m}\ge R_j$ for **all** $j,c$. Continuity on the compact interval makes this measurable. For every separate normalized alternative, change of measure on this same outcome space gives cost at most $e^{-R_j}$. Neither a union penalty nor a one-copy mixture is introduced.
+
+The means satisfy $d_j(c,h)\ge d_j(h)$. Equations (106.10), (106.15)–(106.16) therefore imply that both endpoint scores exceeding their normalized thresholds by a vanishing margin force acceptance except on a vanishing-probability event, uniformly over the entire continuum. This proves the upper risk bound.
+
+For the converse retain just the two genuine endpoint alternatives $(1,S),(2,S)$. For any randomized postprocessing $t$ at their costs and any $\gamma>0$,
+
+$$
+E_{P_m}\!\left[t\,1_{\{\mathcal L_{j,S,m}<R_j-\gamma\}}\right]
+\le e^{-\gamma}.
+\tag{106.21}
+$$
+
+Hence rejection is at least the probability of the union of the two displayed likelihood events minus $2e^{-\gamma}$. Take $\gamma=2\log(m+1)$. The uniform score bound and joint Gaussian convergence give the matching lower bound for every postprocessing, without claiming that the threshold rule is a finite-row optimizer.
+
+For the rate, outside null mass $O(m^{-3})$, the normalized deterministic error is $K\log^2(m+1)/\sqrt m$. Markov's inequality puts $K h_m^2\|(N-mP)/\sqrt m\|$ below a margin $K|h_m|$ except with probability $O(|h_m|)$; at $h_m=0$ it is identically zero. Moving either Gaussian coordinate boundary by $\eta$ changes $\Gamma$ by at most $K\eta$, uniformly in both thresholds. Combine this anti-concentration with Berry–Esseen and the moving-covariance comparison.
+
+Finally let $\pi_{0,m}$ denote uncut PVM risk. Tensor Loewner order in (106.4) gives the finite sandwich
+
+$$
+\begin{aligned}
+\pi_{0,m}(R_1-KmB_m,R_2-KmB_m)-\eta_m
+&\le\pi_{\rm PVM,m}(R_1,R_2)\\
+&\le\pi_{0,m}(R_1+KmB_m,R_2+KmB_m)+\eta_m.
+\end{aligned}\tag{106.22}
+$$
+
+Tightening the internal thresholds meets every actual cut cost; the lower comparison holds for every actual-cut feasible postprocessing. Uniform trace-distance transport controls worst rejection over the actual, possibly unequal cut nulls. After division by $\sqrt m$, the threshold shift is $K\sqrt m B_m$, absorbed by the same anti-concentration estimate. This proves (106.20). $\square$
+
+For a common budget define $H_{\rm PVM,m}^{\varepsilon}=\sup\{R:\pi_{\rm PVM,m}(R,R)\le\varepsilon\}$, with $0<\varepsilon<1$. If $\Delta_m=\sqrt m(d_2-d_1)\to\Delta\in\mathbb R$ and $x_\varepsilon(\Delta)$ solves $\Gamma(x,x-\Delta)=\varepsilon$, then
+
+$$
+H_{\rm PVM,m}^{\varepsilon}=md_1(h_m)+\sqrt m\,x_\varepsilon(\Delta)+o(\sqrt m).
+\tag{106.23}
+$$
+
+Every finite crossing is unique and strict by positive definiteness of $\Sigma$. A moving crossing $x_\varepsilon(\Delta_m)$ also works on compact $\Delta_m$ ranges. If $\Delta_m\to+\infty$, the coefficient relative to $md_1$ is $\sigma_1\Phi^{-1}(\varepsilon)$; if $\Delta_m\to-\infty$, use $md_2$ and $\sigma_2\Phi^{-1}(\varepsilon)$, where $\sigma_1=a\sqrt V$, $\sigma_2=b\sqrt{2V}$ and $\Phi$ is the standard normal CDF. These conclusions evaluate the measured problem.
+
+### 106.4. An admissible tied quadratic loss with a strict quartic split
+
+Write $\kappa(g)=g-1+e^{-g}>0$. Choose a sufficiently small positive physical $a$ and its exactly entropy-tied $b$, then set **once, before the copy limit**,
+
+$$
+\begin{gathered}
+S=\frac{\sqrt{\kappa(g_2)}}{\sqrt{\kappa(g_2)}-\sqrt{\kappa(g_1)}},\qquad
+D=1,\quad C=S-1,\\
+A_*=\kappa(g_1)S^2=\kappa(g_2)(S-1)^2.
+\end{gathered}\tag{106.24}
+$$
+
+At fixed physical $p$, $S\sim2\kappa(\xi)/[K(\xi)a]\to\infty$ as $a\downarrow0$. Thus $C>2$ and any fixed finite lower bound on $C$ can be met. The chosen $S$ is finite, $S h_m\to0$, and every preparation eventually stays in the same physical chart. This is a genuinely positive fixed width. It uses neither a simultaneous $a_m\to0,C_m\to\infty$ limit nor a growing width, and it does not impose §105's separate sufficiently-large-$C$ optimization for the strict tree comparison.
+
+**Proposition 106.3 (Entropy-tied quartic split).** For the fixed admissible choice (106.24), let
+
+$$
+\begin{gathered}
+J_1=\frac{\delta g_1K(g_1)}{I_1'(a)}-\frac{K(g_1)^2}{2}-\frac{\kappa(g_1)}3,
+\qquad J_2=-\frac{K(g_2)^2}{2}-\frac{\kappa(g_2)}3,\\
+Q_1=S^4J_1,\qquad Q_2=(S-1)^4J_2.
+\end{gathered}\tag{106.25}
+$$
+
+Then for sufficiently small fixed physical $a$,
+
+$$
+d_j(h)=I-\delta[A_*h^2+Q_jh^4+O(h^6)],\qquad Q_1>0>Q_2.
+\tag{106.26}
+$$
+
+*Proof.* Expanding the exact branch-1 root in $z$ gives
+
+$$
+\begin{aligned}
+t_1(z)&=a-\frac{\delta g_1}{I_1'(a)}z+O(z^2),\\
+G(g_1(t_1(z)),z)&=\kappa(g_1)z+
+\left[\frac{\delta g_1K(g_1)}{I_1'(a)}-\frac{K(g_1)^2}{2}\right]z^2+O(z^3),\\
+G(g_2,z)&=\kappa(g_2)z-\frac{K(g_2)^2}{2}z^2+O(z^3).
+\end{aligned}\tag{106.27}
+$$
+
+Insert $\sin^2(sh)=s^2h^2-s^4h^4/3+O(h^6)$ and the exact quadratic tie. This proves the coefficients. The second sign is immediate, while $I_1'(a)=Va+O(a^2)$ gives $J_1=\delta\xi K(\xi)/(Va)+O(1)>0$.
+
+For an explicit sufficient bound, if $0<a\le\xi/2$ then $I_1'(a)\le a/4$, $g_1\ge\xi/2$ and $K(g_1)\ge K(\xi/2)$, so
+
+$$
+J_1\ge\frac{2\delta\xi K(\xi/2)}a-\frac12-\frac\xi3.
+\tag{106.28}
+$$
+
+Taking $a<2\delta\xi K(\xi/2)/(1/2+\xi/3)$ suffices, in addition to all inherited physical-chart and small-$a$ hypotheses. The algebraic fixture $p=2/5,a=1/50$ has $K(\xi/2)=1/3$ and $\xi=\log(9/4)>10/13$, making the lower bound strictly greater than $341/78>0$. The logarithm inequality follows from the derivative $(x-1)^2/[x(x+1)^2]$ of $\log x-2(x-1)/(x+1)$. This exact rational sign check is not a certificate that this numerical fixture lies in the physical inverse chart. Physical existence follows from the analytic sufficiently-small-$a$ construction. $\square$
+
+Every true uncut quantum entropy remains exactly $I$. The strict opposite quartic signs are a readout effect, not an entropy-root calibration error.
+
+### 106.5. The finite-quartic common error and marginal binary switch
+
+Retain $h_m\to0$ and the supercritical condition $\sqrt m h_m^2\to\infty$ of the original comparison problem. Suppose $k_m=\sqrt m h_m^4\to k<\infty$. At the common threshold
+
+$$
+R_m=mI-\delta A_*mh_m^2+\sqrt m\,x,
+\tag{106.29}
+$$
+
+(106.20) and (106.26) have remaining normalized error $O(k_mh_m^2)\to0$.
+
+**Corollary 106.4 (Joint crossing through the switch).** With the fixed physical parameters above,
+
+$$
+\begin{gathered}
+\pi_{\rm PVM,m}(R_m,R_m)\longrightarrow
+F_k(x):=\Gamma(x+\delta Q_1k,x+\delta Q_2k),\\
+H_{\rm PVM,m}^{\varepsilon}=mI-\delta A_*mh_m^2+
+\sqrt m\,x_\varepsilon(k)+o(\sqrt m),\qquad F_k(x_\varepsilon(k))=\varepsilon.
+\end{gathered}\tag{106.30}
+$$
+
+The crossing is unique and strict. A sufficiently slowly vanishing threshold margin enforces the finite-row rejection constraint, so this is a matching exponent statement at level $\varepsilon$, as well as a limiting risk comparison.
+
+For each branch alone the measured binary coefficient is
+
+$$
+B_j(\varepsilon,k)=-\delta Q_jk+\sigma_j\Phi^{-1}(\varepsilon),\qquad
+\sigma_1=a\sqrt V,\quad\sigma_2=b\sqrt{2V}.
+\tag{106.31}
+$$
+
+For sufficiently small fixed physical $a$, $b=a/\sqrt2+\delta a^2/(6\sqrt2)+O(a^3)$, so $\sigma_2>\sigma_1$. Their marginally worse-branch ranking switches exactly at
+
+$$
+\varepsilon_*(k)=\Phi\left(-\frac{\delta k(Q_1-Q_2)}{\sigma_2-\sigma_1}\right).
+\tag{106.32}
+$$
+
+Branch 2 has the smaller measured binary coefficient below $\varepsilon_*(k)$, branch 1 above it, and the two agree at equality. At $k=0$ the switch is $1/2$; at $k>0$ it lies strictly below $1/2$. Nevertheless, for every finite $k\ge0$ and every $0<\varepsilon<1$, including the switching error,
+
+$$
+x_\varepsilon(k)<\min_{j=1,2}B_j(\varepsilon,k).
+\tag{106.33}
+$$
+
+*Proof.* Theorem 106.2 and the normalized remainder above prove (106.30); nonsingularity gives strict crossings. Equation (106.31) is its single-coordinate specialization. Expanding $I_1(a)=I_2(b)$ to cubic order proves the stated $b$ expansion; solving $B_1=B_2$ yields (106.32) and its orientation. At either binary quantile its own coordinate rejects with probability $\varepsilon$, and the other coordinate rejects on an additional open rectangle of strictly positive Gaussian mass where the first accepts. Thus $F_k$ at either binary coefficient is greater than $\varepsilon$, proving (106.33). $\square$
+
+Both costs influence the finite-$k$ common crossing even at the binary switch. The law is the **joint union probability**, not the minimum of two binary quantiles. The marginal ranking here concerns this PVM's measured experiments; it does not identify the all-effects binary centers or a unique unrestricted least-favorable preparation or whole-power mixture.
+
+### 106.6. Strict obstruction to a quadratic-centered square-root window
+
+When $k_m\to0$, (106.30) becomes $\Gamma(x,x)$. Within the supercritical regime a sufficient angle window is $m^{-1/4}\ll|h_m|\ll m^{-1/8}$. At $h_m=H m^{-1/8}$ with fixed $H>0$, $k=H^4$ and the two opposite, nonzero quartic shifts in (106.30) remain; in particular the error-level switch (106.32) changes despite exact equality of the quantum entropies.
+
+**Corollary 106.5 (Quadratic-recentering obstruction and exact-center restoration).** If $k_m=\sqrt m h_m^4\to\infty$, then for **every finite real** $x$,
+
+$$
+\pi_{\rm PVM,m}\big(mI-\delta A_*mh_m^2+\sqrt m x,
+                        mI-\delta A_*mh_m^2+\sqrt m x\big)\longrightarrow1.
+\tag{106.34}
+$$
+
+For example $h_m=m^{-1/10}$ satisfies the original supercritical angle condition. Keeping the exact center instead yields
+
+$$
+\begin{gathered}
+\pi_{\rm PVM,m}(md_1(h_m)+\sqrt m x,md_1(h_m)+\sqrt m x)
+\longrightarrow\Phi(x/\sigma_1),\\
+H_{\rm PVM,m}^{\varepsilon}=md_1(h_m)+\sqrt m\,\sigma_1\Phi^{-1}(\varepsilon)+o(\sqrt m).
+\end{gathered}\tag{106.35}
+$$
+
+*Proof.* At the quadratic center, the first normalized argument of (106.20) is $x+\delta Q_1k_m[1+O(h_m^2)]\to+\infty$ and the second is $x+\delta Q_2k_m[1+O(h_m^2)]\to-\infty$. The uniform-in-threshold theorem gives (106.34). This uses the exact-center theorem and sign-stable relative expansion, rather than substituting $k=\infty$ into a finite-$k$ limit. Also
+
+$$
+\sqrt m(d_2-d_1)=\delta(Q_1-Q_2)k_m[1+O(h_m^2)]\longrightarrow+\infty.
+\tag{106.36}
+$$
+
+Relative to $md_1$ the second Gaussian boundary therefore escapes to $-\infty$, proving (106.35) and its strict single-coordinate crossing. $\square$
+
+An order-$mh_m^2$ formula with an unspecified $o(mh_m^2)$ remainder cannot establish the quadratic-centered $\sqrt m$ window, even with exact quantum entropy calibration. A stricter angle window or the exact analytic center is necessary **for this readout**. If higher normalized powers also diverge, retain the exact roots and logarithm in (106.9), rather than a quartic truncation. The obstruction does not establish failure of unrestricted coherent effects.
+
+### 106.7. Endpoint quantifiers, ancestry, credit and reproducible evidence
+
+The upper construction imposes the full positive-width continuum. The two actual right-endpoint labels $(1,S),(2,S)$ witness the matching PVM converse at square-root scale. This is asymptotic sufficiency for the risk comparison, not uniqueness of a finite-row worst label or point-deletion essentiality. At each finite row the costs are continuous in $c$, so a dense subset, including the interval with finitely many points removed, imposes the same constraints. For finite $k$, both branch constraints continue to affect the common crossing; when $k_m\to\infty$, only branch 1 stays at finite distance from the smaller exact center. None of these statements identifies unrestricted least-favorable mixture support.
+
+The physical connected collar, inverse realization, full Fock formula, same-cut Loewner transport, Schur PVM and its leading measured loss belong to the preceding volumes and actual §105 ancestry. §105's construction is an all-effects three-original-label converse at fixed finite depth and sufficiently large fixed $C$, strictly stronger than its optimized pair-mean envelope; it still leaves the unrestricted optimum and matching achievability open. The present null-axis theorem has its own fixed-parameter quantifiers and supplies an attainable measured guarantee. It neither assumes nor claims that its tied $C=S-1,D=1$ choice meets every extra threshold of §105's strict tree comparison.
+
+Ordinary Gaussian Petz retains Brian Swingle and Yixu Wang, *Recovery Map for Fermionic Gaussian Channels*, [arXiv:1811.04956v3, Eq. (7), §III](https://arxiv.org/html/1811.04956v3#S1.E7), DOI [10.1063/1.5093326](https://doi.org/10.1063/1.5093326). General spectrum-estimation Schur antecedents include Michael Keyl and Reinhard F. Werner, *Estimating the spectrum of a density operator*, [quant-ph/0102027v1](https://arxiv.org/abs/quant-ph/0102027v1); the specific normalized spin diagonal used here is (92.16).
+
+The classical information-spectrum antecedent retains Te Sun Han and Ryo Nomura, *First- and Second-Order Hypothesis Testing for Mixed Memoryless Sources with General Mixture*, [arXiv:1703.06279v2, Theorem II.2 and Corollary VI.1](https://arxiv.org/html/1703.06279v2), DOI [10.3390/e20030174](https://doi.org/10.3390/e20030174); their Theorem II.2 credits Han's general information-spectrum formula. See also Han, *Information-Spectrum Methods in Information Theory*, Springer, 2003. The triangular measured laws here are not asserted to satisfy a fixed-memoryless-mixture theorem's full hypotheses: the necessary finite inequalities are proved in (106.21) and the common change-of-measure argument. The convex-set Berry–Esseen input is Bentkus, *On the dependence of the Berry–Esseen bound on dimension*, J. Statist. Plann. Inference **113** (2003), 385–402, already cited in §90. The geometric-mean framework retains the Mosonyi–Szilágyi–Weiner and Frenkel–Mosonyi–Vrana–Weiner attributions and exact versioned references in §105.6; no new mean theorem is claimed.
+
+The preserved [citation extracts](../../../replay/jacobi-106/citation-extracts.txt) and [receipts](../../../replay/jacobi-106/citation-receipts.json) document the supplied author's primary-source checks; this preparation made no new network or exhaustive priority search. Established joint Gaussian crossing principles, earlier binary switches and §105 are credited antecedents. The scoped additions are (106.9), (106.20), (106.24)–(106.26), and their finite-quartic switch and strict centering obstruction.
+
+The [portable author replay](../../../replay/jacobi-106/replay.py) passed all **1,415** checks. Its only publication changes are the source pin, portable repository selection and lookup of the already-published original §105 proof; mathematical functions and checks are unchanged. It reads immutable objects only at `69a89706fff14ae184c2e42d11af1789b3400ea7`, with lazy fetch and optional locks disabled, and records their hashes. The [replay receipt](../../../replay/jacobi-106/replay-receipt.json) confirms exact equality to supplied mathematical output, excluding source metadata and the changed pin detail. Exact rational checks cover full Schur normalization, multiplicities, multinomial coupling, thermal tails, complete-density likelihood identities and polynomial Taylor/sign identities. The 75-digit decimal checks supplement entropy-root, quartic and Gaussian calculations; they are not directed interval certificates.
+
+The byte-identical, independently derived [audit replay](../../../replay/jacobi-106/independent_check.py) passed **737** checks: **725 exact rational** checks and **12 decimal** checks at 100-digit precision, with all saved output fields matching the supplied audit. It imports no author code. Its homogeneous-polynomial Schur diagonals, complete Fock powers through $m=6$, exact finite randomized two-cost primal/dual witnesses and complex Cauchy extraction from physical density diagonals are preserved in the [independent output](../../../replay/jacobi-106/independent-verification.json). The strict two-cost $m=2$ fixture has common optimal acceptance $333/625$, below both binary optima $56967/105625$ and $765702/1425625$. Finite tests and decimal jets support the analytic proofs; they do not prove uniform continuum quantifiers by sampling or certify a half-line inverse radius.
+
+For the separate algebraic fixture $p=.4,a=.02$, the replay gives $S=45.83513352445718\ldots$, $Q_1=78325849.23342508\ldots$, $Q_2=-967567.40323124\ldots$. At $k=(\sigma_2-\sigma_1)/[\delta(Q_1-Q_2)]$, the switch is $\varepsilon_* =\Phi(-1)=0.1586552539314570514\ldots$, the two binary coefficients equal $-0.00980437347784877154\ldots$, and the common crossing is $-0.01232678534613623279\ldots$. An independently evaluated conditional Gaussian integral checks this strict gap. These numerical values carry no physical inverse-chart certification.
+
+Run from `replay/jacobi-106/` in the Theory checkout, or set `JACOBI_THEORY_REPO` to an existing checkout containing the immutable source objects:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  VECLIB_MAXIMUM_THREADS=1 python3 -B replay.py
+PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  VECLIB_MAXIMUM_THREADS=1 python3 -B independent_check.py
+```
+
+Original proof/audit bytes, paper-check extracts, portable scripts, successful outputs and compact provenance form the permanent replay packet. No extra §105 evidence tree is duplicated: its original proof/audit/correction/provenance are referenced at their existing published paths and pinned hashes. The original construction and audit were sequential separate Codex executions of the same model family; this is not a model-diversity or consensus claim. This serial preparation adds rendering and reproducibility plumbing, not another independent review. Existing attribution and license notices remain in force.
+
+### 106.8. Exact target for Requests #1126 and the open coherent problem
+
+The request is **`the-omega-institute/trureturing-requests#1126`**, at [this exact issue](https://github.com/the-omega-institute/trureturing-requests/issues/1126), inherited from §105. The proposed source target is **§106 of `docs/develop/theory/JACOBI_KMS_ACTIVE_LABEL_CUTOFF_CONTINUATION_II.md`**, source ID **`jacobi-kms-active-label-cutoff-continuation-ii`**, atomizer **`generic-v1`**. The new scoped formalization targets are Lemma 106.1 (exact center and normalized score/tail bounds), Theorem 106.2 (all-postprocessing PVM risk with full continuum and actual cuts), Proposition 106.3 (admissible quadratic tie and strict quartic split), Corollary 106.4 (joint crossing, marginal switch and strict two-cost gap), and Corollary 106.5 (quadratic-recentering obstruction and exact-center restoration). They correspond respectively to author-proof equations (7)–(13), (14)–(15), (16)–(20), (21)–(25), and (26) plus the exact-center conclusion. No atom ID is invented before ingestion.
+
+These ordinary mathematical proofs and finite replays do not constitute Lean/kernel coverage, a frozen theorem, official acceptance or closure of Requests #1126. In particular, even the fixed-measurement claims above remain to be formally verified there. Separately, the unrestricted scientific target remains the coherent all-effects risk/exponent with every original whole-row cost and worst actual cut-null rejection: the sharp coefficient and its existence for each fixed $C,D$, matching coherent achievability to §105's converse, optimal multivariate witness/depth, and unrestricted least-favorable whole-power mixture support. The genuine quantum-mixture spectral object in Theorem 103.1 remains the relevant all-effects criterion. Neither the measured Gaussian law nor its marginal label ranking evaluates it.
+
+All parameters are fixed before the copy limit. No exchanged $m,C$ limits, growing depth/width, independently refitted recovery map, unique unrestricted label or worldwide priority claim is supplied. §105 and its correction retain their exact prior bytes and scope; §106 adds the fixed-measurement result and makes the finer centering requirement explicit.
+
+## 追加锚（本行以下为增补区）

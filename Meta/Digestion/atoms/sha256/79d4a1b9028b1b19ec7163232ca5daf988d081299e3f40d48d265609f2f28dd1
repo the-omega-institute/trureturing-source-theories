@@ -1,0 +1,39 @@
+**Corollary 106.4 (Joint crossing through the switch).** With the fixed physical parameters above,
+
+$$
+\begin{gathered}
+\pi_{\rm PVM,m}(R_m,R_m)\longrightarrow
+F_k(x):=\Gamma(x+\delta Q_1k,x+\delta Q_2k),\\
+H_{\rm PVM,m}^{\varepsilon}=mI-\delta A_*mh_m^2+
+\sqrt m\,x_\varepsilon(k)+o(\sqrt m),\qquad F_k(x_\varepsilon(k))=\varepsilon.
+\end{gathered}\tag{106.30}
+$$
+
+The crossing is unique and strict. A sufficiently slowly vanishing threshold margin enforces the finite-row rejection constraint, so this is a matching exponent statement at level $\varepsilon$, as well as a limiting risk comparison.
+
+For each branch alone the measured binary coefficient is
+
+$$
+B_j(\varepsilon,k)=-\delta Q_jk+\sigma_j\Phi^{-1}(\varepsilon),\qquad
+\sigma_1=a\sqrt V,\quad\sigma_2=b\sqrt{2V}.
+\tag{106.31}
+$$
+
+For sufficiently small fixed physical $a$, $b=a/\sqrt2+\delta a^2/(6\sqrt2)+O(a^3)$, so $\sigma_2>\sigma_1$. Their marginally worse-branch ranking switches exactly at
+
+$$
+\varepsilon_*(k)=\Phi\left(-\frac{\delta k(Q_1-Q_2)}{\sigma_2-\sigma_1}\right).
+\tag{106.32}
+$$
+
+Branch 2 has the smaller measured binary coefficient below $\varepsilon_*(k)$, branch 1 above it, and the two agree at equality. At $k=0$ the switch is $1/2$; at $k>0$ it lies strictly below $1/2$. Nevertheless, for every finite $k\ge0$ and every $0<\varepsilon<1$, including the switching error,
+
+$$
+x_\varepsilon(k)<\min_{j=1,2}B_j(\varepsilon,k).
+\tag{106.33}
+$$
+
+*Proof.* Theorem 106.2 and the normalized remainder above prove (106.30); nonsingularity gives strict crossings. Equation (106.31) is its single-coordinate specialization. Expanding $I_1(a)=I_2(b)$ to cubic order proves the stated $b$ expansion; solving $B_1=B_2$ yields (106.32) and its orientation. At either binary quantile its own coordinate rejects with probability $\varepsilon$, and the other coordinate rejects on an additional open rectangle of strictly positive Gaussian mass where the first accepts. Thus $F_k$ at either binary coefficient is greater than $\varepsilon$, proving (106.33). $\square$
+
+Both costs influence the finite-$k$ common crossing even at the binary switch. The law is the **joint union probability**, not the minimum of two binary quantiles. The marginal ranking here concerns this PVM's measured experiments; it does not identify the all-effects binary centers or a unique unrestricted least-favorable preparation or whole-power mixture.
+
