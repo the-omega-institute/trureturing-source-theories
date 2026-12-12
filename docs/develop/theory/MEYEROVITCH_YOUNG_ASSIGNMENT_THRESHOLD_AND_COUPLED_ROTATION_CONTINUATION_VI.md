@@ -468,3 +468,515 @@ The zero-premium family was independently obtained in `q61-phase-potential.txt` 
 The strict families decide all represented field comparisons by their displayed values, but no general exact-value algorithm or field-membership theorem for arbitrary failing-cap controllers follows. Theorem 252.1 retains a continuous phase optimization; it asserts neither a finite reachable-phase quotient nor a periodic optimizer for the general model. The original starts, finite physical durations and offline Bob minimum remain in every claim. General Q6.1, arbitrary Bob graphs, Q6.2, Lean/kernel and frozen coverage are not asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 254. Exact optimization with a supplied finite potential template
+
+**theorem 254.1 (exact optimization with a supplied finite potential template).** In the one-coordinate phase system of the proof below, given a finite breakpoint template over $K=\mathbb Q(\sqrt2)$, one can decide whether the optimum Bellman bound on the template equals the true long-time game value. Equality yields the exact value in $K$ and every closed $K$ threshold decision. Strictness yields a certified positive rational gap below the bound. The conclusions transfer to the stated primitive physical Alice graphs with complete two-state Bob, fixed starts and free terminal. The explicit offset-reflection family has a true optimum strictly below the earlier affine cycle cap.
+
+Proof. The proof uses the ordered-field finite LP, the existing guarded-translation result of III §182, and the exact completed-block reduction in §252. Meyerovitch and Young retain attribution for the original question.
+
+```text
+Q6.1: decidable finite potential templates on continuous phase,
+including clipped branches, and a new offset-reflection exact family
+12 December 2026. Ordinary mathematical proposal for independent review.
+
+0. Pin, attribution, and the exact new quantifier
+
+All repository sources used below were read, without modification, from
+/Users/macstudio/omega/trureturing-source-theories at immutable HEAD
+68de81b4275c9cbc3232c24d5fa666ec93ff3500.
+Write K = Q(sqrt(2)) in its positive real embedding.
+
+The original offline graph game belongs to Tom Meyerovitch and Aidan
+Young, Rationality and computability of the covering radius for sofic
+shifts, arXiv:2603.21449v1, Section 4, equation (6), and Question 6.1,
+https://arxiv.org/html/2603.21449v1 . Their authorship and CC BY 4.0
+attribution are retained. Alice fixes the entire legal physical walk;
+Bob subsequently minimizes over his entire responding walk. Terminals
+are free. All original edges have duration one.
+
+Precise pinned antecedents, all in docs/develop/theory/:
+(A) MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_III.md,
+    Sections 182.1--182.4, Theorem 182.1: decidable closed bounded
+    one-coordinate guarded-translation viability, with arbitrary finite
+    modes, signed or zero increments, and singleton guards. Its proof
+    supplies an effective finite-track MSO interpretation of the bounded
+    K lattice, including reachability to definable interval sets.
+    Sections 182.5--182.6 supply physical row comparison and the older
+    affine orientation-cycle cap. We reuse these results, not claim them.
+    The effective word-theory input credited there is An. A. Muchnik,
+    Yu. L. Pritykin and A. L. Semenov, Sequences close to periodic,
+    arXiv:0903.5316v1, Theorem 3.1.6. Sections 184--187 already give
+    exact subcap values, true uncut comparisons and reset accounting
+    for their different three-matrix reflected family (184.1); no claim
+    to originate subcap exact values or regeneration is made here.
+(B) MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_V.md,
+    Convention 229.1 and Theorem 229.2: literal centered rows, attainable
+    count envelopes at every specified incoming row, simultaneous column
+    dominance, and offline composition. Sections 239--240 keep even
+    hub-changing excursions and all their physical reflection edges.
+(C) MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_VI.md,
+    Sections 241--245: physical model, baseline, endpoint-envelope cap,
+    closed phase test and boundary-piece accounting. Theorems 249.1--251.1
+    give the existing particular subcap potential families. Theorem 252.1
+    gives a finite WHOLE-completed-block alphabet above both baselines;
+    Section 253 explicitly leaves its continuous-phase optimization open.
+    This is the pinned current result referred to in the brief as #1318.
+(D) MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md,
+    Theorem 19.1: continuous affine-chart Bellman feasibility and physical
+    regeneration for a supplied rotation conjugacy; exact finite K-LP
+    interval checks are already used there.
+(E) MEYEROVITCH_YOUNG_WEIGHTED_SYNCHRONIZED_QUADRATIC_STRIPS.md,
+    Sections 12, 14, 16--18: affine rigidity, complete-edge physical LPs,
+    real reset returns, and actual clock accounting under their supplied
+    exchange/additivity/cover hypotheses.
+(F) MEYEROVITCH_YOUNG_VARIABLE_POSITIVE_ADVANCES.md,
+    Theorems 19.1 and 22.1: supplied separated or finitely marked translation
+    losses and exact reset optimization for their respective classes.
+
+The new inference is NOT the invention of PL potentials, LP checking,
+rotation MSO, or row comparison. It is the following unrestricted finite
+TEMPLATE quantifier and its application after (C)'s block cutoff:
+
+  For every finite primitive Alice graph with finite K-valued 2-by-2
+  matrices and complete two-state Bob, and every supplied finite K-valued
+  breakpoint template, decide whether ANY continuous potential affine on
+  that template certifies the true value. Coefficients and the candidate
+  value may initially be quantified over R. If such a certificate exists,
+  compute the true value in K and decide every closed K threshold.
+
+The test includes arbitrary clipped branches and arbitrary tight-mode
+graphs; it assumes neither an uncut rate formula, a rotation conjugacy,
+an affine-rigidity theorem, separated positive losses, nor periodicity.
+A deterministic finite-depth template rule makes this a decidable
+subfamily of ORIGINAL inputs, rather than merely an enumerated promise.
+Sections 7--8 give a new four-matrix offset-reflection parameter family
+in that subfamily, strictly below the older optimal affine cycle cap.
+No priority outside the inspected pinned antecedents is asserted.
+
+1. General finite physical phase system
+
+For a finite row A=(m+x/2,m-x/2), actual min-plus multiplication by
+Q=(q_ij) gives
+  b_j(x)=min(x/2+q_0j,-x/2+q_1j),
+  f_Q(x)=b_0(x)-b_1(x),  g_Q(x)=(b_0(x)+b_1(x))/2.                (1)
+The new row has phase f_Q(x), center m+g_Q(x), and terminal payoff
+m+g_Q(x)-|f_Q(x)|/2. Induction at Bob's last edge proves that this
+is the whole offline minimum, with both terminal states free.
+
+Both functions in (1) are continuous and piecewise affine over K.
+On each formula interval f_Q has slope -1, 0, or 1; g_Q is affine.
+The only column switches are q_1j-q_0j. Moreover
+  |f_Q(x)| <= max_i |q_i0-q_i1|                              (2)
+for every real x, by comparing the two column minima using a minimizing
+row index in each direction. For a finite nonempty alphabet let B be
+the maximum on the right in (2), replacing B=0 by B=1. Then I=[-B,B]
+contains zero and is invariant under every physical edge.
+
+The abstract system used in Sections 2--5 has a finite directed mode
+multigraph with a directed cycle, a positive integer duration tau_e on
+each edge, and total maps f_e:I->I and gains g_e:I->R. All are continuous
+finite K-piecewise-affine functions, and every formula slope of f_e is
+in {-1,0,1}. A mode-compatible word is allowed from every x in I and
+obeys x_{i+1}=f_{e_i}(x_i). Its gain is sum g_{e_i}(x_i), its duration
+is sum tau_{e_i}. Let v be the limsup of maximal gain/duration over all
+finite words as their durations tend to infinity, with any starting
+mode and phase. This is a finite real number. Each edge has its ACTUAL
+duration; no connector is a zero-time edge.
+
+This includes actual finite matrix words as macros: their min-plus
+product is again a finite 2-by-2 K matrix, but tau is their original
+word length. It also includes (C)'s attainable completed-block envelopes
+  f_e(x)=-clip_I(x+D_e),
+  g_e(x)=k_e lambda+hD_e+j_e rho-dist(x+D_e,I)/2,
+  tau_e=k_e+j_e,
+where even hub changes and the final odd first return retain all their
+original edges. Section 6 specifies the transfer back to the original
+game; abstract v is not silently identified with an unrelated game.
+
+2. The best bound on a fixed potential template is an exact finite LP
+
+For EACH mode v supply a finite ordered set T_v subset I cap K containing
+-B,B. Let P(T) be all real continuous functions phi_v on I that are affine
+between consecutive points of T_v, with no sign or slope restriction.
+Unknowns are their knot values theta_v,a and a real number c. Impose
+  ell_e(x):=c tau_e+phi_w(f_e(x))-phi_v(x)-g_e(x) >= 0
+                 for every e:v->w and every real x in I.        (3)
+Normalize one chosen knot value to zero, using the invariance under a
+common additive constant. Extra finite linear bounds, such as a global
+1/2-Lipschitz constraint, could be added, but are not needed here.
+
+For each edge refine its source by T_v, by its actual formula cuts, and
+by the inverse images of T_w on every nonconstant formula piece. Constant
+pieces evaluate phi_w at the exact constant output. The refinement is
+finite over K and independent of the unknown knot VALUES. On each
+closed refined interval (3) is affine in x, and its two endpoint tests
+are linear inequalities in (c,theta) over K. Continuity makes endpoint
+tests valid from either adjoining piece. Singleton contacts are retained.
+
+This finite K-LP is feasible: choose all potentials zero and c at least
+max_e,x g_e(x)/tau_e. Its infimum is finite: any feasible potential is
+bounded and telescopes along any infinite mode walk, so c>=v, while v
+is bounded below by min_e,x g_e(x)/tau_e. A finite feasible real LP with
+finite optimal value attains its optimum. Ordered-field elimination or
+exact LP over K returns the optimum c_T in K and an optimal phi in P(T)
+with K-valued knot values. Linear feasibility and optimization here have
+the same answer over K and R (Fourier--Motzkin elimination and exact
+back-substitution suffice). Thus
+                       v <= c_T.                              (4)
+This step is finite optimization, not a search over rational guesses.
+
+3. Tight paths with both isometries and resets are decidable
+
+Fix the exact optimizer (c_T,phi). Refine as in Section 2. Each loss is a
+nonnegative K-affine function on a closed interval. Its zero set is an
+effectively computable closed interval, singleton, or empty. Every tight
+transition consequently has a closed K interval guard and is either
+  x -> s x+d,  s in {1,-1}, d in K,                            (5)
+or a constant reset x->a, a in I cap K. All retain their original mode
+endpoints and edge identities. Duplicated contacts represent the SAME
+actual transition, never a manufactured one.
+
+Here is a complete terminating decision for an infinite tight path.
+
+(i) First discard resets and lift the isometries by o in {1,-1}, y=o x.
+For an edge (5), o'=o s and
+       y'=y+o'd,  with guard o J_e.                            (6)
+All modes, increments and closed guards meet (A)'s Theorem 182.1.
+If this isometry-only system has arbitrarily long paths, that theorem
+gives an infinite tight real path, and the answer is YES.
+
+(ii) Otherwise construct a finite graph R whose vertices are the lifted
+constant reset pieces. Assign a constant piece orientation update o'=o;
+this is just deterministic auxiliary bookkeeping and loses no physical
+path. A reset vertex r ends at a specified lifted mode and exact phase
+y_r in K. Put an arc r->r' exactly if an isometry-only finite path,
+possibly empty, leads from that post-reset state to the source mode and
+closed input guard of r'. This relation is decidable:
+clear denominators of all guards, increments AND reset outputs as in
+(A). A path starting at y_r remains in the scaled bounded K lattice.
+The finite-track rotation-word interpretation of (A), Sections
+182.2--182.4, defines the exact source point, target interval, and each
+edge relation. Finite reachability from that point to some vertex of
+that interval is an MSO sentence, using the usual intersection of all
+edge-closed sets containing the point. The effective generalized almost
+periodic word decision in (A), Section 182.3, decides it. This uses the
+proved interpretation of Theorem 182.1, not just its yes/no viability
+interface. A positive reachability answer can also be realized by finite
+word enumeration from the exact reset output; hence bridge words are
+recoverable without prescribing a length bound.
+
+Return YES iff R has a directed cycle. Indeed a cycle concatenates actual
+finite isometry bridges and the actual resets. Each reset fixes its
+output phase, so this concatenation returns to the same mode and phase.
+Conversely any infinite tight path in this case has infinitely many
+resets: otherwise its suffix would contradict the negative answer in
+(i). Its successive resets give an infinite walk in finite R, hence a
+cycle. This proves both directions and termination.
+
+It would be WRONG to apply (A)'s finite-degree reverse-path argument
+directly to resets: a constant map can have infinitely many predecessors
+in the dense lattice. The finite reset graph above is the required repair.
+
+Bridge accounting: for every tight step, including every bridge step,
+  g_e(x)=c_T tau_e+phi_w(x')-phi_v(x).
+Thus a chosen reset cycle gains EXACTLY c_T times the sum of ALL its
+original durations. We never take a reset-graph mean counting a bridge
+as one time unit, nor optimize bridge rewards independently of phase.
+No optimization of a separate uncut surrogate has been substituted.
+
+4. Equality, strict rejection with a rational gap, and existential form
+
+Theorem 1. For EVERY abstract system in Section 1 and EVERY finite template
+in Section 2, the algorithm above decides c_T=v. On equality it computes
+v=c_T in K. On strictness it computes a rational epsilon>0 with
+v<=c_T-epsilon. Equivalently it decides the following existential statement:
+  there exist c in R and phi in P(T) satisfying (3), such that their
+  zero-loss graph has an infinite real path.                    (7)
+No promise of a solution or of a periodic optimizer is required.
+
+Proof. A tight infinite path telescopes (3) to gain c_T times duration
+plus a bounded potential difference. Because tau_e>=1, its durations
+tend to infinity, proving v>=c_T; combine (4).
+
+If no infinite tight path exists, there is some N>=1 with no tight word
+of N edges from any mode and phase in I. Otherwise finite branching of
+edge labels chooses nested prefixes feasible at every depth; their
+closed feasibility sets in compact I have nonempty intersection, giving
+an infinite tight path. Losses are continuous and nonnegative. Therefore
+  delta_N=min_{compatible |w|=N, x in I} sum_{e in w}ell_e(x_e)>0. (8)
+There are finitely many words, and each composed loss is continuous
+finite K-piecewise-affine; exact subdivision and endpoint evaluation
+compute delta_N. Enumerate N until (8) is positive. This terminates on
+this branch. Write tau_max=max tau_e. Chunks of N macro edges lose at
+least delta_N in duration at most N tau_max. The final shorter chunk
+has nonnegative loss; telescoping the bounded potentials gives
+  v <= c_T-delta_N/(N tau_max) < c_T.                          (9)
+Choose by ordered arithmetic a rational
+0<epsilon<delta_N/(N tau_max). This is a genuine physical-time gap.
+
+Finally any solution of (7) certifies v=c by the same two bounds. Since
+c_T<=c and v<=c_T, it follows c_T=v. Conversely c_T=v implies tight
+viability for EVERY optimal LP potential, since (9) forbids its failure.
+Thus testing one K-valued optimizer decides existence even of arbitrary
+REAL-valued coefficients and a real c in (7). This proves the theorem.
+
+In particular, at equality all five comparisons <,<=,=,>=,> with ANY
+represented z in K are decidable by comparing z with c_T. Singleton
+guards and equality of thresholds are included. A negative answer is
+only rejection by this template; it does not give the exact lower v.
+
+5. A decidable subfamily of original inputs without a supplied potential
+
+For any fixed integer d>=0, the following is an effective template rule
+on each finite complete-two-state physical input. Choose I by (2).
+At every mode start with {-B,0,B} and all outgoing column switches inside
+I. For d rounds add inverse images of all target-mode cuts on all
+nonconstant formula pieces, retaining source-mode cuts and all endpoints.
+Ignore empty inverse images; constant pieces need no new cut. Each round
+is finite and exact over K. Call the resulting template T_d.
+
+Define C_d to be the set of these physical inputs for which c_{T_d}=V.
+Theorem 1 and Section 6 give a terminating membership decision on EVERY
+input, and exact V in K on members. Thus C_d is a genuinely decidable
+subfamily of the original inputs. One may instead supply an arbitrary
+finite template as additional data. The theorem does NOT decide whether
+there exists SOME finite K breakpoint set at some unbounded depth, nor
+assert that the union of C_d exhausts all inputs. No finite all-word
+phase quotient is claimed.
+
+6. Original quantifiers, native horizons, and the #1318 block application
+
+For original physical edges tau=1, the phase system (1) is exact. Starting
+with the literal zero row gives F_0(w)=center-|phase|/2. Terminal correction
+is uniformly bounded by B/2. If a phase-x row is normalized by its minimum,
+its coordinates lie between 0 and B. Min-plus monotonicity and scalar
+equivariance give for every legal concatenation
+  F_0(u)+F_0(v) <= F_0(uv) <= F_0(u)+F_0(v)+B.                 (10)
+For free Alice starts the maxima satisfy A_{n+m}<=A_n+A_m+B. Fekete's
+lemma applied to A_n+B gives the finite limiting value V; finite payoffs
+bound it on both sides. Primitivity gives a common positive length L_0
+and an actual connector of that length between every ordered pair of
+Alice vertices. Prepending its bounded-score connector compares every
+prescribed Alice start with the free-start maxima at length n-L_0 and
+therefore gives the same limit.
+
+Virtual rows used in Sections 1--4 cause no change to this game. For any
+two finite rows A,C and any fixed whole suffix word w,
+  ||T_w(A)-T_w(C)||_infinity <= ||A-C||_infinity.               (11)
+Coordinatewise order and common scalar equivariance prove this directly
+at every actual matrix. A connector reaching the chosen virtual path's
+initial Alice vertex has fixed length and a finite resulting row. Its
+sup-norm difference from the virtual row stays bounded through the
+ENTIRE predetermined suffix. Consequently the abstract limsup v equals
+the physical V. If tight viability supplies an infinite path, then for
+EACH prescribed Alice start choose its fixed connector to that path.
+That connector followed by the same predetermined physical suffix
+attains V, with O(1) score error at all native horizons. The connector
+and its bounded error may depend on the prescribed start.
+
+For a prescribed Bob initial state, modify only the first edge of any
+free-start minimizing response, keeping its destination and all later
+edges. Complete Bob makes this legal. Its cost changes by at most
+  D_0=max_{e,j}|q_0j(e)-q_1j(e)|.
+Thus 0<=F_fixed(w)-F_free(w)<=D_0 for EVERY nonempty word. All limits,
+thresholds and all-horizon assertions above hold for all four independent
+free/prescribed start conventions, with free terminals. No finite-row
+lemma is applied to a singular initial fixed-Bob row.
+
+For the precise supplied-controller class of (C), Theorem 252.1, take
+its ACTUAL witness r_0>beta=max(lambda,rho), with 0<|h|<=1/2 and W>=p+q,
+and construct its B_252 exactly as stated there, including every feasible
+ordered hub pair's physical replacement and real duration. Enumerate
+all completed-block tuples of duration <=B_252 and their attainable
+envelopes from (B). Apply Sections 2--4 to this finite alphabet with
+tau=k+j, not tau=1. Theorem 252.1 proves its optimized v equals the full
+original V, for all starts; hence our test decides whether ANY potential
+on the supplied template is exact for that ORIGINAL game, even when
+the endpoint cap fails (P). On YES return V=c_T and all closed thresholds.
+On NO return c_T and a rational strict gap, leaving the lower V open.
+
+For completeness, use of count envelopes in this paragraph is legitimate
+even for potentials not monotone in phase. For each fixed sequence of
+tuples, construct the envelope trajectory from its chosen virtual row.
+At that incoming row one ordering attains BOTH columns and dominates
+every competing ordering. Monotonicity propagates the componentwise
+dominance through later envelopes, so the resulting whole original word
+bounds the score of every competing ordering. Our potential telescopes
+only along this composed envelope trajectory. We do NOT compare phi at
+the phase of a dominated row. The chosen orderings and subsequent edge
+choices depend on computed virtual rows, and can all be fixed before
+Bob chooses his response. Every constituent edge and partial last block
+has bounded length; all-horizon transfer is therefore preserved.
+
+This settles a finite-template exact-value condition on the non-discrete
+finite-block problem beyond the mere alphabet reduction. It does not
+settle exact optimization for EVERY finite completed-block alphabet.
+
+7. A new offset-reflection family, strict below the old affine cap
+
+Theorem 2. Let p,q,h,t in K satisfy
+  0<q<p, p/q irrational, 0<h<=1/2, hp/3<=t<hp.                (12)
+Alice has one vertex and four distinct duration-one loops P,N,J,K0.
+Bob has two vertices and all four transitions, including both loops.
+Thus both graphs are primitive. Use these LITERAL payoff matrices:
+
+  P = [[hp+p/2, hp+3p/2], [hp+p/2, hp-p/2]],
+  N = [[-hq-q/2, -hq-q/2+p], [-hq+q/2+p, -hq+q/2]],
+  J = [[p,0], [0,p]],
+  K0= [[t+3p/4, t-p/4], [t+p/4, t+5p/4]].                  (13)
+
+For all original start conventions and free terminals, the exact value is
+                         V=(hp+t)/2.                          (14)
+The older optimum affine orientation-cycle cap of (A), Section 182.6,
+is Lambda_*=hp, strictly larger than V. This is an independently biased
+reflection, not the common-center/common-reward J of (C)'s examples.
+The family lies in C_1 from Section 5. From the literal free-Bob zero
+row its reachable phase set is dense in a nontrivial interval, and there
+is also an actual optimizing infinite word with a dense phase subset
+and infinitely many reflections.
+
+Proof of the universal upper bound. Use I=[-p,p]. Direct minima in (13)
+give P: f=clip_I(x+p), g=hp-dist(x+p,I)/2;
+N: f=clip_I(x-q), g=-hq-dist(x-q,I)/2;
+J: f=-x, g=0;
+K0: f=-clip_{[-p/2,3p/2]}(x)+p/2,
+    g=t-dist(x,[-p/2,3p/2])/2.                               (15)
+These maps all preserve I. Set L=(hp+t)/2 and c=L-t=(hp-t)/2.
+Then 0<c<=t and 2c/p<=1/2 by (12). Define the continuous PL potential
+  phi(x)=(2t/p)(x+p)              for -p<=x<=-p/2,
+         t                       for -p/2<=x<=0,
+         t+(2c/p)x               for 0<=x<=p/2,
+         L                       for p/2<=x<=p.              (16)
+Its range is [0,L]. We prove g_e(x)-L<=phi(f_e(x))-phi(x) for EVERY
+real x in I, not just reached phases.
+
+For N, g_N<=-hq<0, and for J, g_J=0. Their left sides are <=-L,
+whereas any potential difference is >=-L. They satisfy the inequality.
+
+For P at x in [-p,-p/2], the potential difference is affine with values
+t and c at the two endpoints, so is >=c=g_P-L. At x in [-p/2,0] it
+is exactly c. At x in [0,p/2], the difference is c-(2c/p)x, whereas
+g_P-L=c-x/2; the inequality follows from 2c/p<=1/2. At x in [p/2,p]
+the difference is zero and c-x/2<=c-p/4<=0. This includes every contact.
+
+For K0 at x<-p/2, its output is p, its gain is <=t, and the potential
+difference is >=L-t=c>=0, while g_K0-L<=-c. On [-p/2,0] its potential
+difference is c. On [0,p/2] it runs affinely from c to -c. On [p/2,p]
+it is exactly -c. All these differences are >=-c=t-L=g_K0-L on the
+uncut domain. This exhausts I, including endpoints.
+
+Summing gives center gain <=nL+osc(phi)=nL+L for every virtual word.
+For the literal zero row phi(0)=t and final correction <=0, even
+F_0(w)<=nL+L-t. Thus the whole offline outer maximum has V<=L.
+
+Actual lower bound, with native time. From the literal zero row the
+four edges P K0 P K0 have successive phases
+                 p, -p/2, p/2, 0.
+Every step is uncut, including P's first closed endpoint contact.
+The center gain is 2hp+2t=4L, so its min-plus row is exactly (4L,4L).
+Its repetitions give F_0=nL at every multiple of four and nL+O(1)
+at all other native horizons. The first-edge Bob comparison gives every
+fixed Bob start. Alice has only one start. This proves (14).
+
+Strict old-cap separation. On the reachable orientation lift, the P
+self-loop has uncut center reward hp and translation offsets +p and -p
+on the two sheets. Both sheets are reachable because J is a reflection.
+At a trial slope a in [-1/2,1/2], their two cycle lines give
+               Lambda(a)>=hp+p|a|.
+At a=0 every letter's uncut center reward is <=hp, since the four are
+hp,-hq,0,t. Hence Lambda(0)=hp and Lambda_*=hp. From t<hp,
+               Lambda_*-V=(hp-t)/2=c>0.
+This conclusion concerns the old affine cycle cap, not an invented
+endpoint-envelope cap for the different four-letter model.
+
+Template membership. Rule T_0 contains -p,-p/2,0,p. The uncut K0 branch
+has inverse image p/2 of the target cut 0. Thus T_1 contains all five
+knots of (16), possibly more; interpolation on a refinement represents
+the same potential. The feasible cap L and actual attaining word imply
+c_{T_1}=V. No general existence claim for other templates is used.
+
+8. Nondiscrete actual phases and actual bridge accounting in Theorem 2
+
+Let a=(p+q)/2. The centered interval [-a,a) is contained in I. At a phase
+x in that band choose P if x<a-p and N otherwise. Both steps are uncut,
+remain in the band, and are rotation by p modulo p+q. Since p/q is
+irrational, its actual zero-start orbit is dense. Its center gain over
+any run is h(x_final-x_initial), and is bounded on this band.
+
+One can retain this density AT THE OPTIMAL RATE, not only in the game's
+nonoptimizing reachable set. The actual four-edge word PPJP maps every
+phase of I to zero: PP reaches p, J sends p to -p, and the last P reaches
+zero. All four edges and their gains are counted. Starting at zero, at
+stage j=1,2,... use j^3 copies of the four-edge optimizer PK0PK0, then
+the first j steps of the centered rotation policy starting at zero,
+then PPJP. Each stage again ends at zero. Its exploring run has bounded
+center gain, its bridge has uniformly bounded gain and duration four,
+and its optimizing part gains exactly 4j^3 L. Through stage J the
+optimizing time is order J^4 and the other actual time is O(J^2).
+The maximal nonoptimizing length within a stage is j+4=o(j^4), so the
+same convergence holds at EVERY partial horizon. Terminal correction
+is bounded. The resulting predetermined physical word therefore has
+rate L and contains all prefixes of a dense actual rotation orbit.
+It has infinitely many J and K0 reflections. It uses no observation of
+Bob's realized path and no zero-time return from the exploration.
+
+For a concrete represented input take
+       p=sqrt(2), q=1, h=1/4, t=1/5.
+Indeed hp/3=sqrt(2)/12<1/5<sqrt(2)/4=hp, and
+       V=1/10+sqrt(2)/8,
+       Lambda_*=sqrt(2)/4,
+       Lambda_*-V=sqrt(2)/8-1/10>0.                           (17)
+Neither J nor K0 componentwise dominates the other here: their rowwise
+differences are t-p/4 and t+p/4, with opposite signs. Both P and N are
+also retained and make the nondiscrete physical rotation. Thus the
+example is not an appeal to the old common-reflection formula or a
+finite reachable phase table. All closed threshold comparisons follow
+exactly from (14) or (17).
+
+9. Exact replay, evidence limits, and remaining quantifier
+
+Run python3 -B replay.py from this research directory. It imports only
+the standard library. All proof decisions use rational pairs in K and
+rational-square sign comparisons; no floating comparison is accepted.
+For (17) the exact physical matrices and (16) yield 23 endpoint tests on
+19 closed affine intervals, covering the entire phase strip for all
+four letters. Midpoints check the claimed affine refinements. Separate
+literal complete-Bob enumeration checks 1,023 word/start cases against
+18,724 responses. It verifies the literal zero-row period, the actual
+four-edge bridge, 1,000 native attaining horizons, and 1,000 distinct
+uncut physical phases. replay-result.json records these results and
+full SHA-256 digests of every source listed in Section 0.
+
+The replay does not implement the general K-LP or MSO decider; those
+termination and correctness claims are mathematical consequences proved
+in Sections 2--4 using (A). The replay is corroboration of the explicit
+new family, not an inference from finite samples to the universal theorem.
+The continuous-family proof in Section 7 has no numerical assumptions.
+
+Newly settled: fixed arbitrary finite breakpoint templates admit a
+terminating exact-value/strict-rejection test, including existential
+REAL knot coefficients, continuous non-discrete phase, and constant
+clipping resets; this composes with the true completed-block duration
+cutoff. A concrete offset-reflection parameter family has an exact
+strictly sub-affine-cap value and every closed threshold is decided.
+
+Unsettled: no theorem that some finite template always suffices, no
+unbounded-depth template membership decision, no exact lower value on
+the generic rejection branch, and no universal Q6.1 or arbitrary-Bob
+algorithm or field-membership assertion. The finite-depth C_d classes
+and the displayed family are the asserted decidable subfamilies.
+No Q6.2, Lean/kernel acceptance, official acceptance, external priority,
+or independent review is claimed. No repository mutation, build,
+worktree, sub-agent or Oracle was used for this attempt.
+```
+
+$\square$
+
+## 255. Source and scope of the append
+
+The proof uses the ordered-field finite LP, the existing guarded-translation result of III §182, and the exact completed-block reduction in §252. Meyerovitch and Young retain attribution for the original question.
+
+The mathematical proof and its independent audit have SHA-256 digests `1b9ca3d4397a7aa16843d43bf9fc7308bfdd6f87c757d7939a8a7c6b7e66db75` and `c2d6619d6a01372f5289b28da701f4e2dc7f809b0eef1f04026d2cb2fa249b4d`. The existence of a finite tight template on general input and the original general graph-pair question remain open.
+
+## 追加锚（本行以下为增补区）

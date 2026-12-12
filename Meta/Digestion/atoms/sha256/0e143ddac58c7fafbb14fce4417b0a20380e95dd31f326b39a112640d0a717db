@@ -1,0 +1,6 @@
+## 255. Source and scope of the append
+
+The proof uses the ordered-field finite LP, the existing guarded-translation result of III §182, and the exact completed-block reduction in §252. Meyerovitch and Young retain attribution for the original question.
+
+The mathematical proof and its independent audit have SHA-256 digests `1b9ca3d4397a7aa16843d43bf9fc7308bfdd6f87c757d7939a8a7c6b7e66db75` and `c2d6619d6a01372f5289b28da701f4e2dc7f809b0eef1f04026d2cb2fa249b4d`. The existence of a finite tight template on general input and the original general graph-pair question remain open.
+
