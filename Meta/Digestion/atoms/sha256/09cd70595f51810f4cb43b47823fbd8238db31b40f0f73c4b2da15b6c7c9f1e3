@@ -1,0 +1,11 @@
+**corollary 245.1 (central tilt with reflection baseline no larger).** On the entire range $\rho\le\lambda$ membership in the following exact-value class is decidable: the baseline branch of §241, or its strict branch satisfying $(P)$. The algorithm returns $V=\lambda$ in the first case and $V=U$ in the second. On the strict branch failing $(P)$ it returns the cap and rational strict gap, leaving the exact lower value open.
+
+Proof. If there is no odd first return then §241 gives $V=\lambda$. Otherwise let $r$ be the actual shortest odd first-return length. Exactly,
+
+$$
+\rho\le\lambda-A/r\ \Longrightarrow\ V=\lambda,\qquad
+\lambda-A/r<\rho\le\lambda\ \Longrightarrow\ V>\lambda=\beta.
+$$
+
+Equality is included in the first branch. In the second enumerate §241's self-loop blocks: a shortest odd excursion $v\to w$, a translation loop $\gamma$ at $w$, a translation path $z:w\to v$, ordered as $\gamma^n,z,\mathrm{odd}$. Translation counts form an arithmetic progression. With $s=\operatorname{sign}(h)$, irrational rotation provides counts $D=s(W+e)$ with $e>0$ arbitrarily small. Their excess tends to $A+r(\rho-\lambda)>0$, so exact enumeration terminates with a strict witness. The sharp ordering realizes its field reward physically; at $|h|=1/2$ the outside-displacement deficit vanishes and the same search works. Apply Theorem 244.1. For $\rho>\lambda$ that theorem still applies whenever a strict witness above $\beta$ is supplied or found, but completeness of that witness search is not asserted. $\square$
+

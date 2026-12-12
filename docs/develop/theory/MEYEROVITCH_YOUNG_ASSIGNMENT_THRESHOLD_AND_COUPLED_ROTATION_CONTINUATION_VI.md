@@ -143,3 +143,177 @@ Literature status is `repo-derived`; original paper authorship and license remai
 These results retain the finite primitive physical controller, strong connectivity of both supplied subgraphs, nonempty interface, interchangeable labels, wide irrational translation matrices, original offline quantifier order, all true edge durations and free terminals. They give no global exact-value algorithm or field-membership conclusion after removing (C), no limiting quadratic coefficient, no assertion about every maximizing word or its duration, and no unrestricted Q6.1/Q6.2 solution. The local linear branch has a physical periodic attaining cycle; baseline periodic attainment is not asserted. This ordinary analytical continuation supplements [Requests #1930](https://github.com/the-omega-institute/trureturing-requests/issues/1930).
 
 ## 追加锚（本行以下为增补区）
+
+## 243. Physical endpoint blocks and a finite envelope cap
+
+The original offline objective is that of Tom Meyerovitch and Aidan Young, *Rationality and computability of the covering radius for sofic shifts*, [arXiv:2603.21449v1](https://arxiv.org/html/2603.21449v1), §4 equation (6), Question 6.1 (CC BY 4.0). Alice fixes a whole legal walk before Bob minimizes over whole responding walks, with free terminal vertices. The source displayed formula determines graph ownership. This append uses V §§229–232, 239–240, VI §§241–242 and III Theorem 182.1 at Theory `78bdcf5b00ffd914a49cd967eeb58b8adf86266c`. The new inference is a finite endpoint-envelope cap, an exact closed phase-viability criterion for equality, and a computable strict gap otherwise, retaining all actual clocks and even hub changes.
+
+Keep precisely the supplied decomposition of §241: $G_T,G_J$ are strongly connected, cover the controller vertices and partition its edges; their union is primitive; $S=V_T\cap V_J\ne\varnothing$. Every translation position permits interchangeable $P,N$ labels; every reflection edge carries $J$. Bob has two vertices and all four transitions. Every physical edge has duration one. Use source-row/destination-column matrices
+
+$$
+Q(d,t)=\begin{pmatrix}t+d/2&t+d/2+R\\t-d/2+R&t-d/2\end{pmatrix},\quad
+P=Q(p,t_P),\quad N=Q(-q,t_N),\quad J=\begin{pmatrix}\rho+R&\rho\\\rho&\rho+R\end{pmatrix}.
+$$
+
+Assume all parameters represented in $K=\mathbb Q(\sqrt2)$, $p,q,R>0$, $W=2R\ge p+q$, $p/q$ irrational, $t_P=\lambda+hp$, $t_N=\lambda-hq$, $0<|h|\le1/2$. Put $A=|h|W>0$, $\beta=\max(\lambda,\rho)$, $m=|S|$. In this range the translation baseline is $\lambda$.
+
+A completed block is exactly the §239/241 sequence of translations and even reflection first returns in their legal order, followed by one odd first return. A first return ends at its first hub, possibly a different hub. For endpoints $u,w$, translation count $k=a+b$, total positive odd reflection count $j$, displacement $D=ap-bq$, translation reward $T=k\lambda+hD$ and actual duration $\tau=k+j$, write
+
+$$
+H(a,b)=T-\tfrac12(|D|-W)_+,\qquad r_e=H(a,b)+j\rho,\qquad r_e-\beta\tau\le A.
+$$
+
+Supply a feasible hub self-loop block, its skeleton and counts, with $r_e/\tau=\beta+\eta$, $\eta\in K$, $\eta>0$. This is a finite witness. It is physically repeatable: take phase $x=-D/2$ if $|D|\le W$, otherwise $x=-\operatorname{sign}(D)R$, use the sharp ordering of V §229.2, and then the odd excursion. Even excursions preserve phase, including hub-changing ones. The block fixes this phase and realizes its envelope reward.
+
+Choose an integer $B\ge1$ with $B\eta\ge2mA$. Form the finite multigraph $\Gamma_B$ on $S$, retaining every feasible tuple $(u,w,k,j)$ with $k+j\le B$, every $a=0,\ldots,k$, and one physical skeleton per tuple. Each arc has duration $\tau$ and reward $r_e$. Enumerating physical unlabelled skeletons, or the §239 parity first-return automaton with bounded counters, constructs it exactly. Full even-excursion costs and endpoints remain. Define
+
+$$
+U=\max\left(\beta,\max_{C\text{ directed simple cycle in }\Gamma_B}\frac{\sum_{e\in C}r_e}{\sum_{e\in C}\tau_e}\right).
+$$
+
+**lemma 243.1 (finite cap and potentials).** $U\in K$ is computable and $U\ge\beta+\eta$. It equals the supremum of scalar cycle ratios over all completed-block tuples without a cutoff. With $w_e=r_e-U\tau_e$, there are computable potentials
+
+$$
+0\le\psi(v)\le(m-1)A,\qquad c_e=\psi(w)-\psi(u)-w_e\ge0\quad(e:u\to w\text{ short}).
+$$
+
+For every long block $\tau>B$, the same definition gives $c_e\ge\eta\tau-mA>\eta\tau/2$.
+
+Proof. The witness obeys $\eta\tau\le A$, so it is included and supplies the lower bound on $U$. A simple hub cycle has at most $m$ arcs and excess over $\beta$ at most $mA$. If one arc has duration $>B$, its ratio is $<\beta+\eta/2<U$. Every other simple cycle is already in $\Gamma_B$. Decompose general cycles with their actual durations. Short weights have no positive cycle. Add a nonphysical zero-weight root to all hubs and let $\psi$ be maximum path weight; deleting nonpositive cycles leaves a simple path. Every arc weight is at most $A$, yielding the potential bound and inequalities. For a long block use $r_e\le\beta\tau+A$, $U\ge\beta+\eta$ and the same potential range to obtain the asserted time-proportional slack. $\square$
+
+## 244. Exact physical phase viability and equality at the cap
+
+Write a finite incoming Bob row as $(c+x/2,c-x/2)$ with $x\in I=[-R,R]$. Literal column minima give translation phase $\operatorname{clip}_I(x+d)$ and center gain $t-\operatorname{dist}(x+d,I)/2$; a $J$ edge negates phase and gains $\rho$. By V §229.2, even excursions allow the same sharp translation ordering. For every block its attainable row envelope is
+
+$$
+f_e(x)=-\operatorname{clip}_I(x+D),\qquad g_e(x)=T+j\rho-\tfrac12\operatorname{dist}(x+D,I).
+$$
+
+At each specified incoming phase this dominates both output columns for every other ordering on the given skeleton. It need not be one ordering valid for all phases. Successive envelopes can nevertheless be realized by a predetermined physical word, choosing orders from the virtual phases before Bob responds; monotonicity dominates the original word.
+
+Put $d_e=\operatorname{clip}_{[-W,W]}D$ and $A_e=I\cap(I-d_e)$. This is a closed nonempty interval, a singleton if $|D|\ge W$. Directly in the three displacement ranges,
+
+$$
+r_e-g_e(x)=\tfrac12\operatorname{dist}(x,A_e),\qquad x'=-x-d_e\quad(x\in A_e).
+$$
+
+Call a short arc critical when $c_e=0$. Lift those arcs by $o\in\{1,-1\}$ and $y=ox$:
+
+$$
+(u,o,y)\longrightarrow(w,-o,y+od_e),\qquad y\in oA_e,\quad y,y+od_e\in I.
+$$
+
+This is exactly the finite-mode, bounded one-coordinate closed guarded-translation problem of III Theorem 182.1. All data lie in $K$, including singleton contacts. Its unit edge lengths are used only for viability. Rewards and means continue to use $\tau_e$. Let condition $(P)$ mean that this critical lifted graph has an infinite real path. The cited theorem decides $(P)$, equivalently arbitrarily long finite paths. No finite-state feasible-word language or periodic phase orbit is assumed. Unlike the old condition $(C)$, $(P)$ does not require every minimum-clock graph $C_k$ to contain a cycle.
+
+**theorem 244.1 (exact endpoint-envelope equality criterion).** Under §243's model and supplied strict witness,
+
+$$
+V=U\quad\Longleftrightarrow\quad(P).
+$$
+
+On equality the exact original value is the computed $U\in K$, and all five comparisons with a represented field threshold are decidable. On failure a terminating exact search returns rational $\varepsilon>0$ with $V\le U-\varepsilon$. The conclusions hold for all four independently free/prescribed Alice and Bob start conventions, at all large physical horizons.
+
+Proof. Every envelope block, short or long, has the exact identity
+
+$$
+g_e(x)=U\tau_e+\psi(w)-\psi(u)-c_e-\tfrac12\operatorname{dist}(x,A_e).
+$$
+
+All losses are nonnegative by Lemma 243.1. Before the first and after the last visit to $S$ there are at most two pure-type pieces. The unfinished middle following the last odd return contains translations and even excursions. As in §241 these pieces together have center gain at most $\beta$ times their physical length plus $3A$. The terminal correction $-|x|/2$ is nonpositive. Replace completed blocks by their attainable envelopes, retain the genuine boundary matrices, and telescope the bounded potentials. This gives the uniform all-word upper bound $V\le U$. No even excursion has been deleted or made zero-time and no hubs identified.
+
+If $(P)$ holds, use its infinite tight path. Every whole-block prefix gains exactly $U$ times its duration plus the bounded potential difference. Block lengths are at most $B$, so partial physical blocks have uniformly bounded errors as well; the free terminal correction is bounded. A fixed legal Alice connector reaches the initial hub. The actual row after the connector need not equal the chosen virtual finite row: min-plus monotonicity and scalar equivariance preserve their initial sup-norm error under the whole predetermined suffix. Thus the same rate $U$ holds from the literal zero row. Translation paths connect all hubs and an odd excursion flips the sheet, so both needed orientations are available; alternatively change the auxiliary orientation globally. For prescribed Bob start, replace the first edge of a free-start optimum by the edge from the prescribed start with the same destination. Complete two-state Bob makes this legal with bounded error, at most $R+\max(p,q)$, independently of the word. Fixed Alice connectors give the other starts. This uses whole offline minima, with no observation of Bob's chosen edge. Hence $V=U$.
+
+If $(P)$ fails, some $N$ admits no zero-loss word of $N$ short blocks: otherwise finite branching of labels and compactness of $I$ with closed guards produce an infinite tight path. For each compatible $N$-arc word, minimize over $x\in I$ the continuous piecewise-affine loss
+
+$$
+L_N(x)=\sum\left[c_e+\tfrac12\operatorname{dist}(x_e,A_e)\right],\qquad x_{e+1}=f_e(x_e).
+$$
+
+Pull back clipping and guard endpoints, subdivide intervals and evaluate endpoints over $K$. The minimum $\delta_N$ over this finite word family is positive exactly when it has no zero; if the family is empty set $\delta_N=1$ (the bound is vacuous). Searching $N$ for positive minimum terminates on the negative branch. Partition a completed-block sequence into $N$-short-block chunks and long blocks, attaching to each long block the preceding remainder of fewer than $N$ short blocks. Leave only a final remainder of duration at most $(N-1)B$ uncharged. A chunk loses at least $\delta_N$ in duration at most $NB$; a long block of duration $\tau>B$ with its remainder has duration at most $N\tau$ and loses more than $\eta\tau/2$. Thus apart from that bounded remainder, loss per unit physical time is at least
+
+$$
+\varepsilon_0=\min\left(\frac{\delta_N}{NB},\frac\eta{2N}\right)>0.
+$$
+
+Exact order finds rational $0<\varepsilon<\varepsilon_0$. Since $\varepsilon<\eta\le U-\beta$, the unmatched and boundary pieces have gain at most $(U-\varepsilon)$ times duration plus $3A$. Summing gives $F(w)\le(U-\varepsilon)|w|+O(1)$ uniformly over all words/horizons and starts. Long blocks cannot evade the short-path obstruction by rare bridges: they lose proportionally to their real duration. This proves the strict alternative and the theorem. $\square$
+
+## 245. A decidable exact-value class without a supplied witness
+
+**corollary 245.1 (central tilt with reflection baseline no larger).** On the entire range $\rho\le\lambda$ membership in the following exact-value class is decidable: the baseline branch of §241, or its strict branch satisfying $(P)$. The algorithm returns $V=\lambda$ in the first case and $V=U$ in the second. On the strict branch failing $(P)$ it returns the cap and rational strict gap, leaving the exact lower value open.
+
+Proof. If there is no odd first return then §241 gives $V=\lambda$. Otherwise let $r$ be the actual shortest odd first-return length. Exactly,
+
+$$
+\rho\le\lambda-A/r\ \Longrightarrow\ V=\lambda,\qquad
+\lambda-A/r<\rho\le\lambda\ \Longrightarrow\ V>\lambda=\beta.
+$$
+
+Equality is included in the first branch. In the second enumerate §241's self-loop blocks: a shortest odd excursion $v\to w$, a translation loop $\gamma$ at $w$, a translation path $z:w\to v$, ordered as $\gamma^n,z,\mathrm{odd}$. Translation counts form an arithmetic progression. With $s=\operatorname{sign}(h)$, irrational rotation provides counts $D=s(W+e)$ with $e>0$ arbitrarily small. Their excess tends to $A+r(\rho-\lambda)>0$, so exact enumeration terminates with a strict witness. The sharp ordering realizes its field reward physically; at $|h|=1/2$ the outside-displacement deficit vanishes and the same search works. Apply Theorem 244.1. For $\rho>\lambda$ that theorem still applies whenever a strict witness above $\beta$ is supplied or found, but completeness of that witness search is not asserted. $\square$
+
+## 246. An exact family requiring an even hub change
+
+The controller topology is the triangular example of VI Proposition 241.3; the weights and global exact-value family below are the new specialization. Let $G_T$ be $u\to v\to z\to u$, every position permitting $P,N$. Let $G_J$ have exactly $u\to x\to v$, $v\to y\to u$ and $v\to v$, with $x,y$ outside $G_T$. There are five vertices and $S=\{u,v\}$. Both subgraphs are strongly connected and the union primitive. Its reflection first returns are exactly the two length-two cross-hub even paths and the odd length-one loop at $v$. Every completed block ends at $v$; after the first, every block starts there.
+
+**theorem 246.1 (exact value outside the all-count clock condition).** For any represented parameters
+
+$$
+p>0,\quad 2p/5<q<p,\quad p/q\text{ irrational},\quad0<h<5/14,\quad
+W=2p,\quad R=p,\quad\lambda=\rho=0,\quad t_P=hp,\quad t_N=-hq,
+$$
+
+the literal original value is $V=2hp/5$. Condition $(C)$ fails, but $(P)$ holds with $B=20$. The optimizer uses an even hub-changing excursion with its full cost.
+
+Proof. Here $A=2hp$ and $W\ge p+q$. At translation count one the sole minimum-cost arc is $u\xrightarrow{T}v\xrightarrow{J}v$, so $C_1=\{u\to v\}$ is nonempty acyclic. The recurrent $v\to v$ minimum reflection count is $j_{\min}(k)=1$ if $k\equiv0\pmod3$, and $3$ otherwise. Indeed cost one permits only the final $v$ loop, requiring translations to return to $v$. For residue one use $v\to y\to u$, then the $k$ translations to $v$, then the loop; for residue two translate $v\to u$, then $u\to x\to v$, then the loop. Every extra even excursion costs at least two.
+
+Put $v_*=2hp/5$. All recurrent rewards obey $H(a,b)\le2hp$. At $k=0$ the rate is zero; at $k=1$, $j\ge3$ gives at most $hp/4<v_*$. At $k=2$, $j\ge3$ gives at most $v_*$, attained by $a=2,b=0,j=3,D=W$. At $k=3$, $j\ge1$; the only potentially competitive counts satisfy
+
+$$
+\frac{H(3,0)}4\le\frac{p(3h-1/2)}4<\frac{2hp}5,\qquad
+\frac{H(2,1)}4\le\frac{h(2p-q)}4<\frac{2hp}5.
+$$
+
+These strict inequalities are respectively $h<5/14$ and $q>2p/5$. Counts $a\le1$ have $D\le p$ and $H\le hp$, giving at most $hp/4$. At $k=4$, $j\ge3$ gives at most $2hp/7$; at $k\ge5$, $j\ge1$ gives at most $2hp/6$. In these divisions assume a nonnegative reward; any negative numerator has rate at most zero at every larger duration. Thus these bounds cover every actual $j$, not only minimum clocks. A first block starting at $u$ occurs only once and contributes at most $A$ excess. Unfinished/boundary pieces have bounded excess above zero. This proves the all-length upper rate $v_*$.
+
+Repeat the five actual edges $v\xrightarrow{P}z\xrightarrow{P}u\xrightarrow{J}x\xrightarrow{J}v\xrightarrow{J}v$. From phase $-p$ the translations pass through $0$ to $p$, the even $u\to v$ excursion preserves $p$, and the final reflection returns to $-p$, gaining $2hp$ in five time units. Bounded row/connector comparisons give the same lower rate at every large physical horizon and for every start. The orientation lift closes after ten edges. This proves $V=v_*$.
+
+Use this block as witness with $\eta=2hp/5$, $m=2$, $A=2hp$; $B=20$ satisfies $B\eta=2mA$. Every arc ends at $v$, so simple cycles are $v$ loops, and the above bounds give $U=v_*$. The maximum-path potentials are $\psi(u)=0$, $\psi(v)=hp/5$. The $u\to v$ tuple $(k,j,a)=(1,1,1)$ has weight $hp/5$. Other such arcs have no larger weight: $k=0$ has negative weight, $k=2$ needs $j\ge3$ and has weight at most zero, $k=3$ cannot use $j=1$ and has negative weight, and $k\ge4$ has duration at least five and reward at most $2hp$. The recurrent critical tuple is precisely $(2,3,2)$, with guard $\{-p\}$ and physical fixed phase $-p$. Its lift alternates $(v,+,-p)$ and $(v,-,p)$; the other critical arc is transient. Thus $(P)$ holds. $\square$
+
+For $p=3,q=\sqrt2,h=1/4$, the actual matrices and values are
+
+$$
+P=\begin{pmatrix}9/4&21/4\\9/4&-3/4\end{pmatrix},\quad
+N=\begin{pmatrix}-3\sqrt2/4&3-3\sqrt2/4\\3+\sqrt2/4&\sqrt2/4\end{pmatrix},\quad
+J=\begin{pmatrix}3&0\\0&3\end{pmatrix},\quad V=3/10,\quad A=3/2,\quad \psi(v)=3/20.
+$$
+
+From the literal zero row at $v$, $j\ge1$ repetitions have phase $-3$, center $3(j-1)/2$ and free-terminal score $F((PPJJJ)^j)=3j/2-3$.
+
+## 247. A strict phase obstruction to the scalar endpoint cap
+
+**proposition 247.1 (the added-loop controller).** Add exactly one original $J$ self-loop at $u$ to the concrete fixture of §246. Then the finite endpoint-envelope cap is $U=9/20$, but
+
+$$
+\frac3{10}\le V\le\frac{1431}{3200}<\frac9{20}.
+$$
+
+The exact lower value in this interval is not asserted.
+
+Proof. Both subgraphs stay strongly connected and the union primitive. Odd first returns are now the loops at $u,v$, and even cross-hub clocks stay two. The old physical five-edge witness still supplies $\eta=3/10$, $B=20$. Both $C_1=\{u\to v\}$ and $C_2=\{v\to u\}$ are nonempty acyclic. Take $\psi(u)=3/20$, $\psi(v)=0$. The potential inequalities at $U=9/20$ hold for every count and length: for $k\ge4$, $r_e\le3/2$, $\tau\ge5$, so weight is at most $-3/4<-3/20$; at $k=0$, cost-one hub loops have weight $-9/20$ and cross-hub blocks have $j\ge3$; at $k=1$, only $u\to v$ has $j=1$, maximum reward $3/4$ and weight $-3/20$, while all other tuples have $j\ge3$; at $k=2$, only $v\to u$ has $j=1$, maximum reward $3/2$ and weight $3/20$, while all other tuples have $j\ge3$ and weight at most $-3/4$; at $k=3$, reward at most $3/2$ and duration at least four give weight at most $-3/10$. Negative rewards obey these shifted-weight bounds directly.
+
+The only critical arcs are $A:u\to v$ with $(k,j,a)=(1,1,1)$, $D=3$, guard $[-3,0]$, tight map $x'=-x-3$; and $B:v\to u$ with $(2,1,2)$, $D=6$, guard $\{-3\}$, map $x'=-3$. In the second arc $H=3/2$ forces those counts uniquely. Their scalar cycle has reward $9/4$ in duration five, proving the cap exactly. A tight path must alternate them. After $B$, phase at $u$ is $-3$; $A$ sends it to $0$ at $v$, disabling $B$. Three tight arcs are possible, four are not. Therefore $(P)$ fails. Endpoint-dependent cycle means alone do not compute the true value.
+
+For an explicit gap, the minimum positive slack among noncritical arcs of duration at most twenty is $\sigma=9/20$. Here is a direct exhaustive-by-count certificate: $k\ge4$ gives slack at least $3/5$; for $k=0$ cost-one loops have slack $9/20$ and other tuples have more; for $k=1$ the other cost-one label has slack $(3+\sqrt2)/4$, while cost at least three gives slack at least $9/10$; for $k=2$ other cost-one counts give at least $(3+\sqrt2)/4$, and cost at least three gives at least $3/5$; for $k=3$, cost-one arcs are hub loops with $H\le(6-\sqrt2)/4$, giving slack at least $(6+5\sqrt2)/20>9/20$, while cross-hub cost at least three gives at least $21/20$. Equality is attained by a cost-one $J$ loop.
+
+Any four-short-block word containing a noncritical arc loses at least $\sigma$. The actual clipping maps give, on all $x\in[-3,3]$, $L_{ABAB}(x)=3/2+|x|/2$ and $L_{BABA}(x)=3+x/2$, both with minimum $3/2$. Hence $\delta_4\ge9/20$ (in fact equality, using a $u$ loop followed by $ABA$ from phase zero). Theorem 244.1 gives $\varepsilon_0\ge9/1600$, so choose $\varepsilon=9/3200$ to get the upper bound. The five-edge witness gives the lower bound. $\square$
+
+## 248. Antecedents, exact replay and the remaining lower-value branch
+
+The paired-sign certificate V §231.2 fails on the $v$ loop and alphabet dominance §231.1 fails for $h<1/2$. Condition $(C)$ fails at $C_1$. The old optimal III §182.6 matrix cycle cap also does not return §246's value: on both reachable orientation sheets the all-$P$ triangle gives lines $hp+ap$ and $hp-ap$ at trial slope $a$, so $\Lambda(a)\ge hp+p|a|$. At $a=0$ every original edge has uncut center reward at most $hp$, hence $\Lambda_*=hp>2hp/5$ (concretely $3/4>3/10$). This is a new exact lower-value family beyond that older equality-only output. The new construction first groups physical clocks, then tests phase attainability. The graph topology itself is inherited from VI Proposition 241.3.
+
+The source authors own the ordinary analytic deduction; this editor compacts it. V §229.2 supplies the sharp row ordering, §§230–232 the prior clock/continuous-phase distinctions, and III Theorem 182.1 the existing MSO/rotation-word viability decision, including singleton guards and both orientations. That theorem is applied as a mathematical result, not reimplemented by replay. VI §§241–242 supply the baseline and onset. No external priority or general Q6.1 solution is claimed.
+
+The complete proof, standard-library exact replay, independent audit and independent physical-edge replay remain in persistent research storage. Exact input digests: `q61/proof.txt` SHA-256 `f614332bdb03cadade44cb5b35b6abb5738702b961eab8a9b913ed22d5876dd4`; `q61/replay.py` SHA-256 `cd882b32c6210eb6c5c9acf3a0faf54c19e1e509d0d3f1231396e1cedfd2faf7`; `q61/replay-result.json` SHA-256 `c0bb2d23a7ee9334cd91643dc595673895375741f77698e5b28a3d5f3b2d0d3e`; `q61-audit/audit.txt` SHA-256 `a773e8b69ac7921afdd99286502863708c2ff517a3e273b18b5249eadb414c2a`; `q61-audit/independent-check.py` SHA-256 `197af9f587ce2c487ae01b689cbe7a30126dca80ee2d899dd630feef213396fe`; `q61-audit/independent-check.stdout.json` SHA-256 `ff7cf132fffda454c6f7dffe5114dba97bd282c266fc129987ca57b2b5196c42`. Replay checks the explicit fixtures, clocks through $B=20$, caps/slacks, exact phase contacts, literal offline matrices and scores. The independent check enumerates individual physical edges and propagates rational affine domains/losses over the whole interval. These finite checks corroborate the examples; the analytical proof supplies the universal cutoff, equality and strict-gap assertions. Production uses the supplied independent audit and one serial native Theory writer, with no extra agent, Oracle or Lean invocation.
+
+For every stated model with $\rho\le\lambda$, the baseline is decided by §241, and on its strict branch this algorithm terminates, computes $U\in K$, decides equality versus strictness and returns a rational gap on strictness. Only on equality does it compute the full value and all closed field-threshold comparisons. Computing the exact lower $V$ and deciding its field membership on the branch failing $(P)$ remain open. For $\rho>\lambda$, absent a strict witness above both baselines there is no new complete search claim. Higher-dimensional Bob and arbitrary original Q6.1 remain open. No periodic optimizer, finite-state phase reduction, Lean/kernel or frozen coverage is asserted.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,34 @@
+**theorem 246.1 (exact value outside the all-count clock condition).** For any represented parameters
+
+$$
+p>0,\quad 2p/5<q<p,\quad p/q\text{ irrational},\quad0<h<5/14,\quad
+W=2p,\quad R=p,\quad\lambda=\rho=0,\quad t_P=hp,\quad t_N=-hq,
+$$
+
+the literal original value is $V=2hp/5$. Condition $(C)$ fails, but $(P)$ holds with $B=20$. The optimizer uses an even hub-changing excursion with its full cost.
+
+Proof. Here $A=2hp$ and $W\ge p+q$. At translation count one the sole minimum-cost arc is $u\xrightarrow{T}v\xrightarrow{J}v$, so $C_1=\{u\to v\}$ is nonempty acyclic. The recurrent $v\to v$ minimum reflection count is $j_{\min}(k)=1$ if $k\equiv0\pmod3$, and $3$ otherwise. Indeed cost one permits only the final $v$ loop, requiring translations to return to $v$. For residue one use $v\to y\to u$, then the $k$ translations to $v$, then the loop; for residue two translate $v\to u$, then $u\to x\to v$, then the loop. Every extra even excursion costs at least two.
+
+Put $v_*=2hp/5$. All recurrent rewards obey $H(a,b)\le2hp$. At $k=0$ the rate is zero; at $k=1$, $j\ge3$ gives at most $hp/4<v_*$. At $k=2$, $j\ge3$ gives at most $v_*$, attained by $a=2,b=0,j=3,D=W$. At $k=3$, $j\ge1$; the only potentially competitive counts satisfy
+
+$$
+\frac{H(3,0)}4\le\frac{p(3h-1/2)}4<\frac{2hp}5,\qquad
+\frac{H(2,1)}4\le\frac{h(2p-q)}4<\frac{2hp}5.
+$$
+
+These strict inequalities are respectively $h<5/14$ and $q>2p/5$. Counts $a\le1$ have $D\le p$ and $H\le hp$, giving at most $hp/4$. At $k=4$, $j\ge3$ gives at most $2hp/7$; at $k\ge5$, $j\ge1$ gives at most $2hp/6$. In these divisions assume a nonnegative reward; any negative numerator has rate at most zero at every larger duration. Thus these bounds cover every actual $j$, not only minimum clocks. A first block starting at $u$ occurs only once and contributes at most $A$ excess. Unfinished/boundary pieces have bounded excess above zero. This proves the all-length upper rate $v_*$.
+
+Repeat the five actual edges $v\xrightarrow{P}z\xrightarrow{P}u\xrightarrow{J}x\xrightarrow{J}v\xrightarrow{J}v$. From phase $-p$ the translations pass through $0$ to $p$, the even $u\to v$ excursion preserves $p$, and the final reflection returns to $-p$, gaining $2hp$ in five time units. Bounded row/connector comparisons give the same lower rate at every large physical horizon and for every start. The orientation lift closes after ten edges. This proves $V=v_*$.
+
+Use this block as witness with $\eta=2hp/5$, $m=2$, $A=2hp$; $B=20$ satisfies $B\eta=2mA$. Every arc ends at $v$, so simple cycles are $v$ loops, and the above bounds give $U=v_*$. The maximum-path potentials are $\psi(u)=0$, $\psi(v)=hp/5$. The $u\to v$ tuple $(k,j,a)=(1,1,1)$ has weight $hp/5$. Other such arcs have no larger weight: $k=0$ has negative weight, $k=2$ needs $j\ge3$ and has weight at most zero, $k=3$ cannot use $j=1$ and has negative weight, and $k\ge4$ has duration at least five and reward at most $2hp$. The recurrent critical tuple is precisely $(2,3,2)$, with guard $\{-p\}$ and physical fixed phase $-p$. Its lift alternates $(v,+,-p)$ and $(v,-,p)$; the other critical arc is transient. Thus $(P)$ holds. $\square$
+
+For $p=3,q=\sqrt2,h=1/4$, the actual matrices and values are
+
+$$
+P=\begin{pmatrix}9/4&21/4\\9/4&-3/4\end{pmatrix},\quad
+N=\begin{pmatrix}-3\sqrt2/4&3-3\sqrt2/4\\3+\sqrt2/4&\sqrt2/4\end{pmatrix},\quad
+J=\begin{pmatrix}3&0\\0&3\end{pmatrix},\quad V=3/10,\quad A=3/2,\quad \psi(v)=3/20.
+$$
+
+From the literal zero row at $v$, $j\ge1$ repetitions have phase $-3$, center $3(j-1)/2$ and free-terminal score $F((PPJJJ)^j)=3j/2-3$.
+

@@ -1,0 +1,10 @@
+**lemma 243.1 (finite cap and potentials).** $U\in K$ is computable and $U\ge\beta+\eta$. It equals the supremum of scalar cycle ratios over all completed-block tuples without a cutoff. With $w_e=r_e-U\tau_e$, there are computable potentials
+
+$$
+0\le\psi(v)\le(m-1)A,\qquad c_e=\psi(w)-\psi(u)-w_e\ge0\quad(e:u\to w\text{ short}).
+$$
+
+For every long block $\tau>B$, the same definition gives $c_e\ge\eta\tau-mA>\eta\tau/2$.
+
+Proof. The witness obeys $\eta\tau\le A$, so it is included and supplies the lower bound on $U$. A simple hub cycle has at most $m$ arcs and excess over $\beta$ at most $mA$. If one arc has duration $>B$, its ratio is $<\beta+\eta/2<U$. Every other simple cycle is already in $\Gamma_B$. Decompose general cycles with their actual durations. Short weights have no positive cycle. Add a nonphysical zero-weight root to all hubs and let $\psi$ be maximum path weight; deleting nonpositive cycles leaves a simple path. Every arc weight is at most $A$, yielding the potential bound and inequalities. For a long block use $r_e\le\beta\tau+A$, $U\ge\beta+\eta$ and the same potential range to obtain the asserted time-proportional slack. $\square$
+

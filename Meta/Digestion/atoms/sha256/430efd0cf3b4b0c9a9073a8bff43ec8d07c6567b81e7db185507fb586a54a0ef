@@ -1,0 +1,24 @@
+## 244. Exact physical phase viability and equality at the cap
+
+Write a finite incoming Bob row as $(c+x/2,c-x/2)$ with $x\in I=[-R,R]$. Literal column minima give translation phase $\operatorname{clip}_I(x+d)$ and center gain $t-\operatorname{dist}(x+d,I)/2$; a $J$ edge negates phase and gains $\rho$. By V §229.2, even excursions allow the same sharp translation ordering. For every block its attainable row envelope is
+
+$$
+f_e(x)=-\operatorname{clip}_I(x+D),\qquad g_e(x)=T+j\rho-\tfrac12\operatorname{dist}(x+D,I).
+$$
+
+At each specified incoming phase this dominates both output columns for every other ordering on the given skeleton. It need not be one ordering valid for all phases. Successive envelopes can nevertheless be realized by a predetermined physical word, choosing orders from the virtual phases before Bob responds; monotonicity dominates the original word.
+
+Put $d_e=\operatorname{clip}_{[-W,W]}D$ and $A_e=I\cap(I-d_e)$. This is a closed nonempty interval, a singleton if $|D|\ge W$. Directly in the three displacement ranges,
+
+$$
+r_e-g_e(x)=\tfrac12\operatorname{dist}(x,A_e),\qquad x'=-x-d_e\quad(x\in A_e).
+$$
+
+Call a short arc critical when $c_e=0$. Lift those arcs by $o\in\{1,-1\}$ and $y=ox$:
+
+$$
+(u,o,y)\longrightarrow(w,-o,y+od_e),\qquad y\in oA_e,\quad y,y+od_e\in I.
+$$
+
+This is exactly the finite-mode, bounded one-coordinate closed guarded-translation problem of III Theorem 182.1. All data lie in $K$, including singleton contacts. Its unit edge lengths are used only for viability. Rewards and means continue to use $\tau_e$. Let condition $(P)$ mean that this critical lifted graph has an infinite real path. The cited theorem decides $(P)$, equivalently arbitrarily long finite paths. No finite-state feasible-word language or periodic phase orbit is assumed. Unlike the old condition $(C)$, $(P)$ does not require every minimum-clock graph $C_k$ to contain a cycle.
+

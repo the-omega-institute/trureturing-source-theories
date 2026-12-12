@@ -1,0 +1,16 @@
+**proposition 247.1 (the added-loop controller).** Add exactly one original $J$ self-loop at $u$ to the concrete fixture of §246. Then the finite endpoint-envelope cap is $U=9/20$, but
+
+$$
+\frac3{10}\le V\le\frac{1431}{3200}<\frac9{20}.
+$$
+
+The exact lower value in this interval is not asserted.
+
+Proof. Both subgraphs stay strongly connected and the union primitive. Odd first returns are now the loops at $u,v$, and even cross-hub clocks stay two. The old physical five-edge witness still supplies $\eta=3/10$, $B=20$. Both $C_1=\{u\to v\}$ and $C_2=\{v\to u\}$ are nonempty acyclic. Take $\psi(u)=3/20$, $\psi(v)=0$. The potential inequalities at $U=9/20$ hold for every count and length: for $k\ge4$, $r_e\le3/2$, $\tau\ge5$, so weight is at most $-3/4<-3/20$; at $k=0$, cost-one hub loops have weight $-9/20$ and cross-hub blocks have $j\ge3$; at $k=1$, only $u\to v$ has $j=1$, maximum reward $3/4$ and weight $-3/20$, while all other tuples have $j\ge3$; at $k=2$, only $v\to u$ has $j=1$, maximum reward $3/2$ and weight $3/20$, while all other tuples have $j\ge3$ and weight at most $-3/4$; at $k=3$, reward at most $3/2$ and duration at least four give weight at most $-3/10$. Negative rewards obey these shifted-weight bounds directly.
+
+The only critical arcs are $A:u\to v$ with $(k,j,a)=(1,1,1)$, $D=3$, guard $[-3,0]$, tight map $x'=-x-3$; and $B:v\to u$ with $(2,1,2)$, $D=6$, guard $\{-3\}$, map $x'=-3$. In the second arc $H=3/2$ forces those counts uniquely. Their scalar cycle has reward $9/4$ in duration five, proving the cap exactly. A tight path must alternate them. After $B$, phase at $u$ is $-3$; $A$ sends it to $0$ at $v$, disabling $B$. Three tight arcs are possible, four are not. Therefore $(P)$ fails. Endpoint-dependent cycle means alone do not compute the true value.
+
+For an explicit gap, the minimum positive slack among noncritical arcs of duration at most twenty is $\sigma=9/20$. Here is a direct exhaustive-by-count certificate: $k\ge4$ gives slack at least $3/5$; for $k=0$ cost-one loops have slack $9/20$ and other tuples have more; for $k=1$ the other cost-one label has slack $(3+\sqrt2)/4$, while cost at least three gives slack at least $9/10$; for $k=2$ other cost-one counts give at least $(3+\sqrt2)/4$, and cost at least three gives at least $3/5$; for $k=3$, cost-one arcs are hub loops with $H\le(6-\sqrt2)/4$, giving slack at least $(6+5\sqrt2)/20>9/20$, while cross-hub cost at least three gives at least $21/20$. Equality is attained by a cost-one $J$ loop.
+
+Any four-short-block word containing a noncritical arc loses at least $\sigma$. The actual clipping maps give, on all $x\in[-3,3]$, $L_{ABAB}(x)=3/2+|x|/2$ and $L_{BABA}(x)=3+x/2$, both with minimum $3/2$. Hence $\delta_4\ge9/20$ (in fact equality, using a $u$ loop followed by $ABA$ from phase zero). Theorem 244.1 gives $\varepsilon_0\ge9/1600$, so choose $\varepsilon=9/3200$ to get the upper bound. The five-edge witness gives the lower bound. $\square$
+

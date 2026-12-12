@@ -1,0 +1,32 @@
+**theorem 244.1 (exact endpoint-envelope equality criterion).** Under §243's model and supplied strict witness,
+
+$$
+V=U\quad\Longleftrightarrow\quad(P).
+$$
+
+On equality the exact original value is the computed $U\in K$, and all five comparisons with a represented field threshold are decidable. On failure a terminating exact search returns rational $\varepsilon>0$ with $V\le U-\varepsilon$. The conclusions hold for all four independently free/prescribed Alice and Bob start conventions, at all large physical horizons.
+
+Proof. Every envelope block, short or long, has the exact identity
+
+$$
+g_e(x)=U\tau_e+\psi(w)-\psi(u)-c_e-\tfrac12\operatorname{dist}(x,A_e).
+$$
+
+All losses are nonnegative by Lemma 243.1. Before the first and after the last visit to $S$ there are at most two pure-type pieces. The unfinished middle following the last odd return contains translations and even excursions. As in §241 these pieces together have center gain at most $\beta$ times their physical length plus $3A$. The terminal correction $-|x|/2$ is nonpositive. Replace completed blocks by their attainable envelopes, retain the genuine boundary matrices, and telescope the bounded potentials. This gives the uniform all-word upper bound $V\le U$. No even excursion has been deleted or made zero-time and no hubs identified.
+
+If $(P)$ holds, use its infinite tight path. Every whole-block prefix gains exactly $U$ times its duration plus the bounded potential difference. Block lengths are at most $B$, so partial physical blocks have uniformly bounded errors as well; the free terminal correction is bounded. A fixed legal Alice connector reaches the initial hub. The actual row after the connector need not equal the chosen virtual finite row: min-plus monotonicity and scalar equivariance preserve their initial sup-norm error under the whole predetermined suffix. Thus the same rate $U$ holds from the literal zero row. Translation paths connect all hubs and an odd excursion flips the sheet, so both needed orientations are available; alternatively change the auxiliary orientation globally. For prescribed Bob start, replace the first edge of a free-start optimum by the edge from the prescribed start with the same destination. Complete two-state Bob makes this legal with bounded error, at most $R+\max(p,q)$, independently of the word. Fixed Alice connectors give the other starts. This uses whole offline minima, with no observation of Bob's chosen edge. Hence $V=U$.
+
+If $(P)$ fails, some $N$ admits no zero-loss word of $N$ short blocks: otherwise finite branching of labels and compactness of $I$ with closed guards produce an infinite tight path. For each compatible $N$-arc word, minimize over $x\in I$ the continuous piecewise-affine loss
+
+$$
+L_N(x)=\sum\left[c_e+\tfrac12\operatorname{dist}(x_e,A_e)\right],\qquad x_{e+1}=f_e(x_e).
+$$
+
+Pull back clipping and guard endpoints, subdivide intervals and evaluate endpoints over $K$. The minimum $\delta_N$ over this finite word family is positive exactly when it has no zero; if the family is empty set $\delta_N=1$ (the bound is vacuous). Searching $N$ for positive minimum terminates on the negative branch. Partition a completed-block sequence into $N$-short-block chunks and long blocks, attaching to each long block the preceding remainder of fewer than $N$ short blocks. Leave only a final remainder of duration at most $(N-1)B$ uncharged. A chunk loses at least $\delta_N$ in duration at most $NB$; a long block of duration $\tau>B$ with its remainder has duration at most $N\tau$ and loses more than $\eta\tau/2$. Thus apart from that bounded remainder, loss per unit physical time is at least
+
+$$
+\varepsilon_0=\min\left(\frac{\delta_N}{NB},\frac\eta{2N}\right)>0.
+$$
+
+Exact order finds rational $0<\varepsilon<\varepsilon_0$. Since $\varepsilon<\eta\le U-\beta$, the unmatched and boundary pieces have gain at most $(U-\varepsilon)$ times duration plus $3A$. Summing gives $F(w)\le(U-\varepsilon)|w|+O(1)$ uniformly over all words/horizons and starts. Long blocks cannot evade the short-path obstruction by rare bridges: they lose proportionally to their real duration. This proves the strict alternative and the theorem. $\square$
+
