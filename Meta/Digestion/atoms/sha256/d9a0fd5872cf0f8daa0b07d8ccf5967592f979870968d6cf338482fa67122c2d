@@ -1,0 +1,49 @@
+**theorem 549.1 (off-balance sector over a field rectangle).** For $B>0$, $|q_w-1/2|,|q_c-1/2|\le\delta\le1/4$ and every real $s>1$,
+
+$$
+\Phi_s(\rho)\ge\alpha[S(\rho)-S(D)-(4B+16/3)\delta]. \tag{549.1}
+$$
+
+In particular, for independently varying fields $3\log2\le b\le4\log2$, $12\log2\le B\le16\log2$, all complex densities with $499/1000\le q_w,q_c\le501/1000$ and $S(\rho)\ge1/2$ obey $\Phi_s>\alpha/16>5/608$ for every real $s>1$. This sector has interior in the full 15-dimensional trace-one Hermitian state space. The same faithful complex four-root density of §544 satisfies this conclusion for every such exponent and field pair, with its own observable $X_{s,b,B}$.
+
+Proof. Let $q_t^G=(1+e^t)^{-1}$, $u_t(q)=t+\log(q/(1-q))$ and $R_{t,B}(q)=|q-q_t^G|\min(|u_t(q)|,B)$. Factoring $x=e^tq$, $y=1-q$ in $x+y-x^ay^\theta-x^\theta y^a$ gives exactly
+
+$$
+Cf_{e^t,s}(q)=A_s(|u_t(q)|)(q-q_t^G)u_t(q).
+$$
+
+The product is nonnegative. Besides decreasing $A_s(v)$, $vA_s(v)$ increases for $v>0$, since
+
+$$
+vA_s(v)=K/[\coth(\theta v/2)+\coth(av/2)].
+$$
+
+Thus $A_s(v)/A_s(B)\ge\min(1,B/v)$, continuously at zero, and $Cf_{e^t,s}(q)/\alpha\ge R_{t,B}(q)$. On $|q-1/2|\le\delta\le1/4$, the logit derivative is at most $16/3$. The truncated absolute value is 1-Lipschitz and at most $B$, while $|1/2-q_t^G|\le1/2$. Since $R_{t,B}(1/2)=d(t)$ for $0\le t\le B$,
+
+$$
+|R_{t,B}(q)-d(t)|\le(B+8/3)\delta,\qquad
+|H(q_w,q_c)-h(b)-h(B)|\le2B\delta.
+$$
+
+Together with (548.1) these prove (549.1) for the entire real exponent range, without dephasing.
+
+Gibbs entropy decreases with field, and $\eta(t)=\log(1+e^{-t})+t/(1+e^t)$ gives
+
+$$
+S(D)\le\eta(3\log2)+\eta(12\log2)
+<1/8+7/30+1/4096+42/(5\cdot4097)
+=90777103/251719680<3/8.
+$$
+
+Here $\log(1+x)<x$ and $\log2<7/10$; the latter follows from $e^{7/10}>1+7/10+(7/10)^2/2+(7/10)^3/6=12013/6000>2$. Since $B<56/5$, the bracket in (549.1) is greater than $1/8-752/15000=1123/15000>1/16$. The inherited coefficient bound $\alpha\ge1/(2+B/2)>5/38$ gives the strict margin. At $I/4$ the entropy and occupation conditions have strict margins, so continuity supplies full state-space interior.
+
+Precisely the §544 fixture is
+
+$$
+H_0=\frac12\begin{pmatrix}1&1&1&1\\1&-1&1&-1\\1&1&-1&-1\\1&-1&-1&1\end{pmatrix},\quad
+U=\operatorname{diag}(1,1,1,i)H_0,\quad
+\rho_*=U\operatorname{diag}(1,32,59049,100000)U^*/159082.
+$$
+
+Its diagonal is $1/4$ and eigenvalues are positive and distinct. With $p=100000/159082\in(1/2,2/3)$, merging the other three eigenvalues gives $S(\rho_*)\ge h_2(p)>h_2(2/3)=\log3-(2/3)\log2>8/15>1/2$; $\log3>1$ follows from the strict atanh-series bound. Therefore the same density works across the whole domain for either literal sign. Its observable is $X_{s,b,B}=D^{-1/(2s)}\rho_*^{1/s}D^{-1/(2s)}$, $T=1$, and varies with the parameters. The inherited nonclassicality/four-root properties are not premises of this proof. $\square$
+

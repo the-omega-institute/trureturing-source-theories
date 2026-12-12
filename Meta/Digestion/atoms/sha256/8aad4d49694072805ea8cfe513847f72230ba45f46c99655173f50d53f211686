@@ -1,0 +1,35 @@
+**theorem 550.1 (uniform cold strip).** For every $3\log2\le b\le4\log2$, $48\log2\le B<\infty$, every real $s\in[6/5,6]$, and every complex two-mode density with $49/100\le q_w,q_c\le51/100$, one has $\Phi_s(\rho)>2/125$. There is no entropy, rank, spectrum or eigenframe restriction. Each of the two actual physical signs is allowed separately.
+
+Proof. Now $a,\theta\in[1/6,5/6]$. The balanced warm scalar increases with $b$, by
+
+$$
+f_{e^b,s}(1/2)=\frac{(1-e^{-\theta b})(1-e^{-ab})}{2(1+e^{-b})}.
+$$
+
+Convexity and symmetry of $e^{\theta b}+e^{ab}$ put its minimum at $b=3\log2$, $\theta=1/6$ or $5/6$, giving $f_{e^b,s}(1/2)\ge1/2-5\sqrt2/18>3/28$. The strict rational comparison uses $\sqrt2<99/70$, whose square follows from $9800<9801$. For $m_0=\min(a,\theta)$, $f_{e^B,s}(1/2)\ge1/2-e^{-m_0B}\ge1/2-1/256$. The exact ratio satisfies $0<(\alpha/C)B<1$, because $e^{aB}+e^{\theta B}>2$. Moreover
+
+$$
+H(1/2,1/2)=h(b)+B/2+\log(1+e^{-B}),\qquad
+h(b)\le\log(17/4)<(9/4)\log2.
+$$
+
+The last inequality is $(17/4)^4<2^9$. Also $\log(1+e^{-B})/B<2^{-48}/(48\log2)<10^{-6}$ using $\log2>1/2$. Hence
+
+$$
+F_s(1/2,1/2)>3/28-1/256-3/64-10^{-6}. \tag{550.1}
+$$
+
+For $q\in[49/100,51/100]$, $v(q)=q^a(1-q)^\theta\le51/100$ by AM–GM, and
+
+$$
+|v'|=v|a/q-\theta/(1-q)|\le(51/100)(5/6)/(49/100)=85/98.
+$$
+
+The difference of two nonnegative quantities is at most their maximum in absolute value; this justifies this derivative bound. The exchanged powers have the same bound. Convexity gives $z^a+z^\theta\le z+1$, so $|f'_{z,s}|\le183/98$. Also $(\alpha/C)(b+B)<1+b/B\le13/12$. Moving both occupations by $1/100$ loses at most $(2\cdot183/98+13/12)/100$. Exact subtraction in (550.1) leaves
+
+$$
+4810037/588000000>1/125.
+$$
+
+Finally (548.1), $S(\rho)\ge0$ and $C\ge2$ give the claimed strict deficit. These bounds hold at every finite cold field in the displayed noncompact strip; no sampling or hidden field compactness is used. $\square$
+
