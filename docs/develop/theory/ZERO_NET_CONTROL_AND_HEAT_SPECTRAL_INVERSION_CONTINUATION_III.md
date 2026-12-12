@@ -638,3 +638,9 @@ Independent ordinary-mathematical audit `other-audit/gaussian-audit.txt`: SHA-25
 The Gaussian audit is conditional on the separately audited exact-data bounds. Its two requested clarifications are applied in the formal statement and attribution above: the infimum-over-policies risk quantifier and the I §70 methodological antecedent. The exact-data publication receipt separately verifies delivery and approval of §§91–92.
 
 ## 追加锚（本行以下为增补区）
+
+## 96. Notation correction to the Gaussian crossover sentence
+
+The final provenance paragraph of §95 contains a publication-generator control-character escape where the LaTeX command `\asymp` was intended. Its structural-to-noise crossover sentence is to be read as follows: the crossover occurs at $\sigma\asymp\epsilon^D$, where $D=4q-3$, and the risk saturates at order $\epsilon$ when $\sigma$ reaches order $\epsilon$. This is the direct comparison of the two terms in Corollary 94.1. The corollary's displayed risk formula, hypotheses and complete proof in §94 are correct. This appended notation correction preserves every previously published source and atom byte. It is an editorial correction by the publication seat; it introduces no new mathematical theorem or independent-review claim.
+
+## 追加锚（本行以下为增补区）
