@@ -1,0 +1,141 @@
+{
+  "status": "PASS",
+  "literal_periods": [
+    {
+      "epsilon": [
+        "1/4",
+        "0"
+      ],
+      "modes": 1,
+      "counts": [
+        3,
+        0
+      ],
+      "rate": [
+        "1/16",
+        "0"
+      ],
+      "period_length": 4,
+      "first_omitted_length": 4
+    },
+    {
+      "epsilon": [
+        "1/4",
+        "0"
+      ],
+      "modes": 2,
+      "counts": [
+        5,
+        3
+      ],
+      "rate": [
+        "-1/18",
+        "1/18"
+      ],
+      "period_length": 18,
+      "first_omitted_length": 10
+    },
+    {
+      "epsilon": [
+        "1/10",
+        "0"
+      ],
+      "modes": 1,
+      "counts": [
+        3,
+        0
+      ],
+      "rate": [
+        "1/40",
+        "0"
+      ],
+      "period_length": 4,
+      "first_omitted_length": 4
+    },
+    {
+      "epsilon": [
+        "1/10",
+        "0"
+      ],
+      "modes": 2,
+      "counts": [
+        5,
+        3
+      ],
+      "rate": [
+        "-13/180",
+        "1/18"
+      ],
+      "period_length": 18,
+      "first_omitted_length": 16
+    },
+    {
+      "epsilon": [
+        "1/20",
+        "0"
+      ],
+      "modes": 1,
+      "counts": [
+        3,
+        0
+      ],
+      "rate": [
+        "1/80",
+        "0"
+      ],
+      "period_length": 4,
+      "first_omitted_length": 4
+    },
+    {
+      "epsilon": [
+        "1/20",
+        "0"
+      ],
+      "modes": 2,
+      "counts": [
+        15,
+        17
+      ],
+      "rate": [
+        "-7/55",
+        "1/11"
+      ],
+      "period_length": 66,
+      "first_omitted_length": 38
+    },
+    {
+      "epsilon": [
+        "1/40",
+        "0"
+      ],
+      "modes": 1,
+      "counts": [
+        3,
+        0
+      ],
+      "rate": [
+        "1/160",
+        "0"
+      ],
+      "period_length": 4,
+      "first_omitted_length": 4
+    },
+    {
+      "epsilon": [
+        "1/40",
+        "0"
+      ],
+      "modes": 2,
+      "counts": [
+        15,
+        17
+      ],
+      "rate": [
+        "-169/1320",
+        "1/11"
+      ],
+      "period_length": 66,
+      "first_omitted_length": 46
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+## 221. Finite-controller linear and quadratic onset at the centered cap
+
+This append preserves all preceding bytes and claims. Its exact alphabet is the centered physical model of §§218–220; it does not change the order of optimization or the legal native durations. The following theorem separates the new onset law from the inherited closed-cap criterion of §182.
+
+Use the three actual matrices P=Q(p,t_P), N=Q(-q,t_N), J_rho of Theory Continuation V §§218–220, pinned at cfe7c178694016d48d41ba83ce53f87604cfae83. Allow any finite primitive Alice controller, all four Bob transitions, the whole Alice word followed by the whole minimizing Bob response, either start convention, arbitrary free endpoints, and native unit durations. The original problem is Meyerovitch–Young, arXiv:2603.21449v1, Question 6.1. The inputs p,q,R, t_P,t_N belong to K=Q(sqrt(2)), p,q,R>0, and p/q is irrational. Write W=2R, h=(t_P-t_N)/(p+q), lambda=(q t_P+p t_N)/(p+q). Assume 0<|h|<1/2, put s=sign h, and vary the true J reward around rho_c=lambda-W|h|.
+
