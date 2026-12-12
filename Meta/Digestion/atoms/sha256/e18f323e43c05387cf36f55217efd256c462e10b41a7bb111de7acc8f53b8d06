@@ -1,0 +1,16 @@
+**proposition 525.2 (Explicit coherent state outside every warm-classical basis).** With $X=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ and $\varepsilon=1/(2\cdot10^{11})$, the state
+
+$$
+\rho_\varepsilon=\rho_*+\varepsilon(UXU^T\otimes Z)
+$$
+
+lies in Theorem 525.1's ball and has positive warm discord and nonzero occupation-parity commutator.
+
+Proof. The perturbation is traceless and has norm $\varepsilon$. In the warm $U$ basis its off-diagonal cold block is $\varepsilon Z$. Since $\operatorname{Tr}Z=0$, its warm marginal stays $U\operatorname{diag}(t,b)U^T$, with $t\ne b$, and
+
+$$
+\|[\rho_\varepsilon,(\operatorname{Tr}_c\rho_\varepsilon)\otimes I]\|_{\rm HS}^2=4\varepsilon^2(b-t)^2>0.
+$$
+
+Every warm-classical density commutes with its warm marginal tensored with $I$, so no warm basis removes this coherence. The exact matrix checker verifies this equality and nonzero occupation-parity commutators for both the center and perturbation. $\square$
+

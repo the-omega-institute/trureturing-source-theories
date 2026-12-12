@@ -1,0 +1,31 @@
+## 524. Independently reproducible rational continuum certificate
+
+The packet's `replay.py` uses only standard-library fractions and integer arithmetic. For the constant comparisons put $r_l=1028113826656066/10^{15}$, $r_h=1028113826656067/10^{15}$, $s_l=2828427124746190/10^{15}$ and $s_h=2828427124746191/10^{15}$. Integer powers verify $r_l^{25}<2<r_h^{25}$ and $s_l^2<8<s_h^2$. Set $U_l=256r_l^4+8r_l^{21}$ and $U_h=256r_h^4+8r_h^{21}$. Exact rational comparisons give
+
+$$
+\frac{2(s_l-1)}{s_l+1}-\frac{K_*(4097-U_l)}{8\cdot4095}>\frac{211}{500},\qquad
+\frac{K_*U_h}{2\cdot4097}<\frac{337}{2000},\qquad
+(1/8)^8(7/8)^{17}<(939/2000)^{25}.
+$$
+
+For $1\le x\le2$, $q=(x-1)/(x+1)$, use
+
+$$
+L(x)=2\sum_{j=0}^{39}\frac{q^{2j+1}}{2j+1},\qquad
+U(x)=L(x)+\frac{2q^{81}}{81(1-q^2)},\qquad L(x)\le\log x\le U(x).
+$$
+
+For $x<1$ invert and negate; for $x>2$ reduce by powers of two and add the corresponding brackets at two. These positive-series bounds work at every rational argument used here. On a closed rational interval $[l,h]\subset[1/8,1/2]$, put
+
+$$
+\begin{aligned}
+B_l&=lL(9l)+(1-l)L(9(1-l)/8),& C_l&=211B_l/(1500U(2)),\\
+t_*&=\min(\max(8/25,l),h),& M_h&=(337/2000)v_h,\\
+A_h&=(211/500)(1-2h),& F(l,h)&=C_l-\max(0,4M_h-A_h)^2/(16M_h).
+\end{aligned}
+$$
+
+Here $v_h$ is the upper dyadic bracket, denominator $2^{64}$, of $(t_*^8(1-t_*)^{17})^{1/25}$; integer bisection verifies both 25th-power bounds. The maximum of $V$ is at $8/25$. Also $D_{\rm bin}(t\Vert1/9)$ increases above $1/9$, and the loss increases with $M$ and decreases with $A\ge0$. Thus, requiring $B_l>0$, $M_h>0$, $A_h\ge0$, $F(l,h)>1/100000$ certifies the entire interval.
+
+Start with $[1/8,1/2]$ and bisect exact midpoints whenever a leaf fails, with permitted depth below 22. The exact run terminates at 90 accepted closed leaves, maximum depth 8. The saved receipt lists them all; replay verifies the first and last endpoints and every exact adjacency. There is no uncovered boundary or sampled-exponent inference. This finite certificate proves the continuum inequality in §523.
+

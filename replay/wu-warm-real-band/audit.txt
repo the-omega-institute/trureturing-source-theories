@@ -1,0 +1,194 @@
+APPROVE — the stated static positive sectors, with the scope and precedence
+qualifications below. No mathematical repair of Theorems A or B is required.
+Independent audit dated 12 December 2026.
+
+Audited proof.txt SHA-256:
+7f815856fd32bc23d560628864fc7fe385df058e4fef06a09d0b6e1974d15737
+Theory pin: 27670b791901b9399bd7304529419775ffc4e8d9.
+At initial inspection the local Theory HEAD was exactly this pin. All four
+source-manifest hashes and byte lengths were checked against local pinned
+Git blobs. All 18 Wu manuscripts in docs/develop/theory/ContextualSpacetimeQuantum
+then matched their pinned blobs byte-for-byte. During finalization the
+shared checkout advanced externally to 00947c402ef0d1758991efa9fd82f7cb60539fe5.
+The retained checker therefore reads and searches pinned blobs directly;
+its source evidence is independent of the current checkout. No network
+or historical fetch was used. The review uses the pinned one-qubit theorem and equality lemma as
+inherited mathematical inputs; it is not a new formal verification of them.
+
+1. Original signs, coefficient, normalization, and time scope
+
+Equations (1)-(4) match XI.(501.1)-(501.2) and (511.1)-(511.3):
+J_w=E_02+E_13 and J_c=E_01-E_23, the factor 2/(1+z_j) in L,
+the prefactor K/4 in the homogeneous energy, the actual product Gibbs D,
+and alpha=A_s(beta_c). Both mass-normalization and Gibbs entropy
+subtractions are present. The inverse density/input map is correct.
+For unnormalized input, its homogeneous deficit is T Phi_s(rho).
+Faithful densities correspond to positive invertible inputs; singular
+densities are continuous extensions. Original backward signed-Wick
+coordinates, when used, require simultaneous conjugation of input and
+jumps by C=diag(1,1,1,-1), as already specified in the pinned sources.
+This is unitary transport, not deletion of a CAR sign at a fixed state.
+
+The author's s=5/2 calculation applies the actual Gibbs-conjugated
+Lindblad operator in Q[r]/(r^5-2) and verifies exact equality with (2),
+coefficient by coefficient. Its rational enclosure gives Phi>1/1000;
+the approximate 0.0031873458971266354 is diagnostic only. Independently,
+the retained checker verifies both CAR relations and finds distinct
+signed and unsigned cold mixed traces in all seven tested exponent
+fixtures. Thus the cold sign is materially present in the evidence.
+
+TIME SCOPE: these are static instances of Wu (3.54), not a new assertion
+of Conjecture 3.14's norm equivalence at any semigroup time. The symbol t
+in (5)-(20) is a warm block mass, not elapsed time. There is no clock
+rescaling: the associated semigroup is e^(-uL) with the displayed L.
+The proof does not establish invariance of the warm-classical family or
+the ball along an exponent-changing semigroup trajectory. Consequently
+one cannot infer a sharp-time norm theorem for every starting point of
+these sectors merely by integrating this static result. The author's
+closing statement that Conjecture 3.14 remains open is correct.
+
+2. Complete analytic reduction over the real band
+
+The direct-sum entropy identity (8) is valid for arbitrary complex U
+and independently chosen complex conditional frames. The actual warm
+occupation is t+(1-2t)p; the marginal eigenvalue is not substituted for
+that occupation. In the warm mixed traces, the conditional overlap is
+nonnegative and at most one by Schatten Holder. Since its coefficient
+in the energy is negative, G_w>=0 has the correct direction.
+
+For the cold jump, the squared entries of U*ZU are 1-k and k,
+k=4p(1-p). The rank-one cold trace gives precisely A_i D_j or C_i B_j.
+Subtracting the unrotated mixed traces produces the two FACTORIZED
+products in (9) with the displayed positive prefactors. This is valid
+for every real s>1, not just cubic powers or real conditional frames.
+
+On s in [2,25/8], theta in [8/25,1/2]. The rectangular product minimum
+is -t^theta(1-t)^(1-theta); both cold orientations obey this bound.
+It remains valid at zero block masses by continuity and is attained by
+the stated opposite pure cold conditionals at t=1/2. Equations
+(11)-(12) then bound the entire finite cold half-line, not an infinite-
+temperature limit: z^r/(1+z) decreases for z>=4096 and all the required
+r; K and z^theta+z^(1-theta) attain their stated band maxima.
+
+The reciprocal coth formula proves coefficient decrease in beta.
+The displayed increasing function g proves coefficient increase in s
+for s>=2. Bounding the warm and cold coefficients separately therefore
+gives (14); it does not assume monotonicity of their difference.
+The rational root and constant comparisons (15) are correct. Hence
+(16) holds uniformly in s, finite beta_c>=12 log 2, t, p, and frames.
+
+The low-mass coefficient is exactly 57/1000000. The quadratic minimum
+in (18) correctly includes both the boundary and interior-vertex cases
+on the full interval p in [0,1]. Equality analysis forces t=1/9,p=0,
+then both cold conditional deficits vanish, so the pinned sharp qubit
+equality lemma gives rho=D. The converse is immediate.
+
+Finally theta<->1-theta swaps the two mixed terms and leaves K and
+alpha invariant. The conjugate image of [2,25/8] is [25/17,2]. This
+establishes the entire closed band, including endpoints, analytically.
+Finite matrix fixtures support these identities but are not the proof
+of continuum quantifiers.
+
+3. Interval program and exact rerun
+
+The author's 40-term atanh series and remainder bound enclose log at
+every positive rational argument used. Reciprocal bounds reverse signs
+correctly. Integer root bisection verifies both 25th-power inequalities.
+V has its unique maximum at 8/25; D_bin is increasing above 1/9.
+The minimized loss increases with M and decreases with A>=0. Thus
+using the lower left-end entropy, maximum V, and right-end A in (20)
+gives a legitimate interval lower bound. Positivity of the entropy
+lower bound is explicitly asserted before its coefficient is bounded.
+
+The exact author replay exited 0. Its stdout is byte-identical to the
+saved exact-evidence.json (SHA-256 c43c3ca5b7991f7b9f835e9ccc5b7f505541a2d092d60e5e24a11085b3c40a90).
+It regenerates 90 accepted closed leaves, maximum depth 8, and checks
+both endpoints and exact adjacency. Every leaf exceeds 1/100000.
+No float, optimizer, sampled-exponent test, or unchecked coverage
+assumption is used for acceptance.
+
+The separate audit-check.py imports no author code. Its 48-term log
+bounds, 80-bit root brackets and uniform partition into 256 closed
+cells independently certify the same full scalar interval. Its minimum
+certified bound exceeds 188368211/10^12. It also verifies the cold
+rotation identity exactly at s=2,3,3/2,5/2,5/3,25/8,25/17.
+
+4. Full real four-spectrum ball
+
+The rotations in (21) are exactly orthogonal. The center is faithful,
+trace one and real symmetric, with sorted spectrum
+(1,32,1024,7776)/8833. Its least gap is 31/8833. The independent scalar
+evaluation of (23) exceeds 12343541/(5*10^11), hence exceeds 1/100000.
+
+At operator radius 10^(-11), Weyl's bounds keep every eigenvalue
+positive and all four distinct. The whole segment has eigenvalues at
+least m=1/17666 and at most one. The resolvent proof of (26) supplies
+the claimed operator Lipschitz estimate for noncommuting matrices.
+Using jump rank two gives 4 delta/m for each mixed trace and the
+correct K(1+2/m) bound for each energy. The trace derivative of A log A
+and the true log D give entropy variation at most 88 delta. The exact
+total Lipschitz bound is 22086117/68 < 400000 uniformly on the band.
+Thus the boundary-inclusive ball has Phi>6/10^6>1/200000.
+
+This is a ball in the full nine-dimensional real trace-one symmetric
+affine space, without additional block or parity constraints. Theorem
+B proves the closed ball; its interior is the advertised open sector.
+The traceless perturbation direction in (29) squares to I and has norm
+one. Its nonzero warm-marginal commutator has squared HS norm exactly
+46009089/780218890000000000000000000000. This rules out every warm
+classical basis, because the unchanged warm marginal is nondegenerate.
+The center and perturbed state both have nonzero occupation-parity
+commutators. The perturbation is inside the ball and retains four roots.
+
+5. Precedence and duplication at the pin
+
+The cubic warm-classical sign, arbitrary block masses and complex cold
+conditionals at these fields are ALREADY IV.Theorem 247.1; its rotation
+identity is IV.Lemma 246.1. Neither is new at s=3 (nor its conjugate
+s=3/2 after the already available symmetry). The new mathematical step
+is the factorized cold loss bound, combined with uniform constants and
+the scalar certificate to reach the stated noninteger exponent band
+for the entire warm-classical class and the whole stated cold half-line.
+The older Young bound is not being silently interpolated.
+
+Other relevant prior scopes were checked: III.154-155 and IX.472 give
+last/cold-qubit classical comparisons, which do not remove the first/
+warm-qubit CAR rotation loss; IV.209-210 has restricted assigned block
+spectra; the all-real volume has repeated-middle positivity, four-root
+thickenings, exceptional-orbit neighborhoods and the Gibbs-ray local
+theorem (especially 4.4, 6.1, 7.1-7.2, 11.2-12.3, 15.1-16.1);
+V.299-302 has sufficiently-cold compact sectors; VI.403 and X.489-490
+have other neighborhoods at cubic exponent; VIII.467 uses small warm
+fields, not beta_w=3 log 2. XI.517-520 supplies a parity-pinching
+obstruction, not unrestricted real four-root positivity.
+
+Pinned searches across docs/ and replay/, plus comparison of those
+quantifiers, found no prior duplicate of Theorem A's full quantified
+band statement or Theorem B's specified center, uniform numerical
+radius and lower bound. Full-matrix real/complex neighborhoods and
+four-root positive states already exist at the pin: Theorem B must not
+be described as their first existence proof. Some points of this ball
+or band can overlap older sufficient sectors. Neither this audit nor
+the author proves that every point is outside their union; “new” is
+approved for the stated quantified certificate, not a disjointness or
+worldwide-priority claim. No unrestricted full real four-spectrum sign
+or complete cold/warm-gap theorem follows.
+
+Nonessential wording: “the two bounds agree” at t=1/8 should mean that
+both apply there, not that their numerical right-hand sides are equal.
+This does not affect either theorem.
+
+6. Retained evidence and constraints
+
+Run /opt/homebrew/bin/python3.12 -B audit-check.py > audit-evidence.json.
+The compact JSON records hashes, the exact author replay, independent
+scalar/matrix checks, pin verification and search coverage. The report,
+checker and that JSON are the only files created by this audit. Author
+files remain unchanged. The repository's tracked status was clean at the
+recorded checks; the external HEAD advance above is not an audit write.
+No network, worktree, build, package installation,
+external agent or Oracle was used. No temporary tree or research copy
+was created, and no temporary products require cleanup. Retained audit
+files are the requested delivery and reproducible minimal evidence.
+This is an ordinary independent mathematical audit, not Lean/kernel
+acceptance, a publication action or official conjecture acceptance.

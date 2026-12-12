@@ -1,0 +1,101 @@
+{
+  "verdict": "PASS",
+  "source_pin": "27670b791901b9399bd7304529419775ffc4e8d9",
+  "author_files_sha256": {
+    "proof.txt": "7f815856fd32bc23d560628864fc7fe385df058e4fef06a09d0b6e1974d15737",
+    "replay.py": "590334d4df8b4d7afe0252aaf6eff96c6ac1c5e3e3073736d4be4dd781d756b7",
+    "exact-evidence.json": "c43c3ca5b7991f7b9f835e9ccc5b7f505541a2d092d60e5e24a11085b3c40a90",
+    "source-evidence.json": "ad65d67328b6375a193db0a2f37487c3ddfacbd00c60a45e06a2a11c5a03d338"
+  },
+  "author_replay_exit": 0,
+  "author_replay_stdout_sha256": "c43c3ca5b7991f7b9f835e9ccc5b7f505541a2d092d60e5e24a11085b3c40a90",
+  "author_saved_evidence_json_equal": true,
+  "author_leaf_count": 90,
+  "author_maximum_depth": 8,
+  "independent_scalar": {
+    "partition": "256 equal closed cells on [1/8,1/2]",
+    "minimum_certified_floor12": "188368211/1000000000000",
+    "center_certified_floor12": "12343541/500000000000",
+    "ball_lipschitz_upper": "22086117/68"
+  },
+  "independent_matrix": {
+    "exact_cold_identity_exponents": [
+      "2",
+      "3",
+      "3/2",
+      "5/2",
+      "5/3",
+      "25/8",
+      "25/17"
+    ],
+    "signed_and_unsigned_traces_distinct": true,
+    "center_spectrum": [
+      "1/8833",
+      "32/8833",
+      "1024/8833",
+      "7776/8833"
+    ],
+    "coherent_discord_commutator_HS_squared": "46009089/780218890000000000000000000000"
+  },
+  "verified_pinned_Wu_manuscript_sha256": {
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md": "a5663347c8d36839c3ab93d2613a83d40563b8687ba7f778a8933f8bf8bbfa43",
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6",
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_GLOBAL_MARGINAL_SECTORS.md": "a3ff6a9f996860256edfdd874ddcf6a9a9dae51ab270127d4a29de3be4b3d94e",
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_LOGARITHMIC_BANDS.md": "d5e96af08720342235989cf5b72e118ff23e164d8c1c82960329a804ddcbc668",
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md": "d2047bbd334c0595677f9f6f2077ecd32a7d8542b64fe18eb852a3dcb6a92511",
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md": "8aedff959bbee8831d5d6244d22fcca65750cbd3b90408926965524f8081e6f5",
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION.md": "452aa57493332fc16156d0a9977de0062a650798f1605b1f26a633f414db998d",
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_II.md": "e779164a504342ba004c6c1fbbb21c6d109b1fed8d4fd3bd47601b5f29d971b1",
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md": "b5545ec6bf9f114a938ef4618297ac93cf031ab5f1ba8f3a9464e99aa20cef40",
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md": "cb3eab03dd34f149a4b4061835dd0247e8a798f3e98c49bd1f3c6e608076eb76",
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IX.md": "873ab9806d807ea3766b2bf2ea871bffd402485bb5ec140783e25fc96caf1dc7",
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_V.md": "794287b717a530907b2fb799d804602c91bee6c798aa2a02d7ce55441691f003",
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_VI.md": "10b36663400026320b660279dbbdc9e9f06df8ce2222ebbfcd1e2d9e597439c9",
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_VII.md": "7d88c2cd0c5acc6bc57b4a9a3bbbe1843432e68df4880053591045a6a86bf8aa",
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_VIII.md": "1aee88a08d14a4c643a0074ce09cfe9430ba4d9f5be40a7c4e41579ef4a4b899",
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md": "bfe09f88ae3de290f9c5556803b703d842221e4b38213876eb606b0ede04aa2f",
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_XI.md": "13af3a0515eb37b01c4217a5914fd291ddf64ebee697f1fc319ebd26556842b6",
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_WARM_OCCUPATION_BOUNDARIES.md": "437cbdca801a6ae52cc7d5db24bdac0c0b076659487c246ca720290f9452b0b2"
+  },
+  "pinned_docs_and_replay_search": {
+    "warm.classical": {
+      "Wu_matching_lines": 39,
+      "files": [
+        "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md",
+        "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md",
+        "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IX.md",
+        "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_VIII.md",
+        "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md",
+        "docs/develop/wu-cold-orbit-transverse-20261207/certificate.json",
+        "docs/develop/wu-cold-orbit-transverse-20261207/replay.py",
+        "docs/develop/wu-phase-complete-orbit-20261205/discord/oracle-discord.request.json",
+        "docs/develop/wu-phase-complete-orbit-20261205/discord/oracle-discord.sse",
+        "docs/develop/wu-phase-complete-orbit-20261205/discord/oracle-discord.txt",
+        "docs/develop/wu-phase-complete-orbit-20261205/discord/proof.txt",
+        "docs/develop/wu-phase-complete-orbit-20261205/discord/review/audit.txt",
+        "docs/develop/wu-phase-complete-orbit-20261205/discord/review/terminal/result.json",
+        "replay/wu-moving-field-490/author/stability-transfer.txt",
+        "replay/wu-orbit-488-489/fixed-orbit/author-append.txt",
+        "replay/wu-orbit-488-489/fixed-orbit/source-evidence.json"
+      ]
+    },
+    "(^|[^0-9])25/17([^0-9]|$)": {
+      "Wu_matching_lines": 0,
+      "files": []
+    },
+    "(^|[^0-9])337/2000([^0-9]|$)": {
+      "Wu_matching_lines": 0,
+      "files": []
+    },
+    "(^|[^0-9])211/500([^0-9]|$)": {
+      "Wu_matching_lines": 0,
+      "files": []
+    }
+  },
+  "author_files_unchanged": true,
+  "shared_checkout_HEAD_before": "00947c402ef0d1758991efa9fd82f7cb60539fe5",
+  "shared_checkout_HEAD_after": "00947c402ef0d1758991efa9fd82f7cb60539fe5",
+  "tracked_status_before": "",
+  "tracked_status_after": "",
+  "audit_checker_sha256": "795bf2b1a41c80cdf046c264cc675d9f89be7e378e80341a0ae4563645ba2162"
+}

@@ -1,0 +1,41 @@
+**lemma 523.1 (Uniform surplus and scalar completion).** On the entire physical and exponent range of Theorem 521.1, with $c_0=211/(1500\log2)$, $\kappa_0=211/500$ and $\mu_0=337/2000$,
+
+$$
+\Phi_s(\rho)\ge H_s+c_0D_{\rm bin}(t\Vert1/9)+\kappa_0(1-2t)p-4\mu_0V(t)p(1-p).
+$$
+
+Proof. It suffices to work with $s\ge2$. The identity
+
+$$
+A_s(\beta)^{-1}=\frac\beta K[\coth(\beta\theta/2)+\coth(\beta a/2)]
+$$
+
+and increase of $x\coth x$ imply decrease in $\beta$ and $A_s\le1/2$. For fixed $\beta>0$, define $g(v)=(\beta/2)\coth(\beta v/2)-1/v$. Then $g'(v)=1/v^2-(\beta/2)^2\operatorname{csch}^2(\beta v/2)>0$, and $d\log A_s/ds=[g(a)-g(\theta)]/s^2\ge0$. This is the coefficient monotonicity used in XI.518. Consequently
+
+$$
+3\log2[A_s(\beta_w)-A_s(\beta_c)]\ge\kappa_*=
+\frac{2(\sqrt8-1)}{\sqrt8+1}-\frac{K_*(4097-U_*)}{8\cdot4095}>\kappa_0.
+$$
+
+Here the exact identity $\beta A_s(\beta)=K(z+1-z^a-z^\theta)/(2(z-1))$ proves the formula. Combining §522 gives the claimed bound.
+
+For $t\le1/8$, $V$ increases and $V(1/8)<939/2000$. Hence
+
+$$
+\kappa_0(1-2t)-4\mu_0V(t)\ge\frac34\frac{211}{500}-4\frac{337}{2000}\frac{939}{2000}=\frac{57}{1000000}.
+$$
+
+Drop the nonnegative quadratic term in $p$ to obtain Theorem 521.1's low-mass estimate. For $t\in[1/8,1/2]$, set $A=\kappa_0(1-2t)$, $M=\mu_0V(t)>0$. Completing the square over the full interval gives
+
+$$
+\min_{0\le p\le1}\{Ap-4Mp(1-p)\}=-\frac{\max(0,4M-A)^2}{16M}.
+$$
+
+When $4M>A$ the vertex lies in $[0,1/2]$. Section 524 proves on the whole closed interval, without an unverified optimizer,
+
+$$
+c_0D_{\rm bin}(t\Vert1/9)-\frac{\max(0,4M-A)^2}{16M}>1/100000.
+$$
+
+If equality $\Phi_s=0$ holds, the high-mass bound excludes $t\ge1/8$, and the low-mass bound forces $t=1/9$, $p=0$, $H_s=0$. Both weights are positive, so both cold one-qubit deficits vanish. The inherited sharp equality case gives $\sigma_0=\sigma_1=d_c$, hence $\rho=D$; conversely $D$ has zero energy and entropy deficit. Conjugate symmetry completes the band. $\square$
+

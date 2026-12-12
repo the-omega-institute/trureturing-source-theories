@@ -1356,3 +1356,254 @@ The independent checker retains all mathematical checks unchanged; only its fina
 **Remaining original positivity conjecture.** No negative native input has been found. The assertion still required is $\Phi_s(\rho)\ge0$ for every finite original mode count, every permitted original sign pattern, every $0\le\beta_j\le\beta<\infty$, every real $s>1$ and every trace-one positive density, equivalently Wu's original normalized positive-input inequality, with the original coefficient and clock. The real-input premise identified in §§506–508 has not been proved. Theorem 514.1 only optimizes the stated homomorphic class, and (514.4) needs its explicit debt removed; a real-even sign theorem alone or a parity-pinch step with the wrong inequality direction would leave the unrestricted real all-CAR problem open. Neither unrestricted real four-root sign, the entire two-CAR cubic cold/warm gap, general full-matrix stationary/Hessian sign, arbitrary-sign all-mode positivity, equality theory nor Conjecture 3.14 is resolved here. Different even reductions or collective arguments remain possible. Native intake identifies exact theorem atoms but supplies no Lean/kernel proof, frozen coverage or official acceptance. Requests #1256 retains the original conjecture and its original physical quantifiers.
 
 ## 追加锚（本行以下为增补区）
+
+## 521. Original signed Wu model and the real-exponent warm-classical sector
+
+This append follows §§501–520 without changing their bytes or claims. Jinsong Wu, [arXiv:2610.33686v1](https://arxiv.org/html/2610.33686v1), Theorem 3.1, Conjecture 3.14, Remark 3.15 and (3.54)–(3.55), supplies the original model, coefficient, one-qubit sign and conjecture. The claims below are repo-derived relative to the pinned antecedents, with no exhaustive literature-priority assertion. The full argument and exact rational evidence are preserved in [the portable packet](../../../../replay/wu-warm-real-band/proof.txt).
+
+Use ordinary trace, natural logarithms, occupation order $00,01,10,11$, and $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$. Retain the literal two-CAR jumps, including the cold sign and both orientations:
+
+$$
+J_w=e\otimes I=E_{02}+E_{13},\quad J_c=Z\otimes e=E_{01}-E_{23},\quad
+z_j=e^{\beta_j},\quad d_j=\operatorname{diag}(1,z_j)/(1+z_j),\quad D=d_w\otimes d_c.
+$$
+
+For $s>1$ put $\theta=1/s$, $a=1-\theta$, $K=(a\theta)^{-1}$ and
+
+$$
+\alpha=A_s(\beta_c)=\frac{K\sinh(\beta_c\theta/2)\sinh(\beta_ca/2)}{\beta_c\sinh(\beta_c/2)},\qquad
+\Phi_s(\rho)=E_w(\rho)+E_c(\rho)-\alpha D_{\rm rel}(\rho\Vert D),
+$$
+
+$$
+E_j(\rho)=\frac{K}{2(1+z_j)}\left[z_j\operatorname{Tr}(\rho J_jJ_j^*)+\operatorname{Tr}(\rho J_j^*J_j)
+-z_j^a\operatorname{Tr}(\rho^aJ_j\rho^\theta J_j^*)-z_j^\theta\operatorname{Tr}(\rho^\theta J_j\rho^aJ_j^*)\right].
+$$
+
+This is the native normalization of §§501, 511, not a replacement functional. In fact, with $G=D^{\theta/2}$, $X=D^{-\theta/2}\rho^\theta D^{-\theta/2}$, $M=GXG$, $T=\operatorname{Tr}M^s$ and
+
+$$
+\mathcal K_V(X)=\{V^*V,X\}/2-V^*XV,\qquad
+\mathcal L=\sum_{j=w,c}\frac{2(\mathcal K_{J_j}+z_j\mathcal K_{J_j^*})}{1+z_j},
+$$
+
+its original homogeneous deficit is
+
+$$
+\frac K4\operatorname{Tr}(M^{s-1}G\mathcal L(X)G)
+-\alpha\left[\operatorname{Tr}(M^s\log M^s)-T\log T-\operatorname{Tr}(M^s\log D)\right].
+$$
+
+For $T=1$ this equals $\Phi_s(\rho)$; in general it is $T\Phi_s(M^s/T)$. Both entropy subtractions are present. Faithful densities correspond to positive invertible inputs; singular densities are included only by continuous extension, with $0\log0=0$. Exchange of $a,\theta$ gives $\Phi_s=\Phi_{s/(s-1)}$ with the corresponding original input.
+
+**theorem 521.1 (Complete warm-classical real-exponent sector).** Fix $\beta_w=3\log2$ and any finite $\beta_c\ge12\log2$, with the actual cap $\beta_c$ in $\alpha$. For every real $s\in[25/17,25/8]$, every $U\in U(2)$, arbitrary independent cold qubit densities $\sigma_0,\sigma_1$, and every $t\in[0,1/2]$, put $b=1-t$, $p=|U_{01}|^2=|U_{10}|^2$ and
+
+$$
+\rho=(U\otimes I)\operatorname{diag}(t\sigma_0,b\sigma_1)(U^*\otimes I).
+$$
+
+Then $\Phi_s(\rho)\ge0$, with equality exactly at $\rho=D$. All ranks, arbitrary conditional spectra, independent complex conditional frames and arbitrary common complex warm bases are allowed; no repeated-middle restriction applies. Uniformly over all these choices, if $t\ge1/8$ then $\Phi_s(\rho)>1/100000$. If $t\le1/8$, then
+
+$$
+\Phi_s(\rho)\ge H_s+\frac{211}{1500\log2}D_{\rm bin}(t\Vert1/9)+\frac{57}{1000000}p,
+\qquad H_s\ge0,
+$$
+
+where $H_s$ is defined in §522. Both estimates apply at $t=1/8$. No infinite-field or zero-temperature limit is taken.
+
+Proof. Sections 522–524 establish the statement directly for $s\in[2,25/8]$ and hence, by conjugate symmetry, on the whole closed band. The proof does not interpolate the old cubic Young bound. $\square$
+
+## 522. Exact common rotation and the improved cold loss
+
+**lemma 522.1 (Real-power identity and uniform loss).** Set $\tau=U\operatorname{diag}(t,b)U^*$, $\delta_j(S)=E_j^{(1)}(S)-\alpha D_{\rm rel}(S\Vert d_j)$ and
+
+$$
+G_w=E_w(\rho)-E_w^{(1)}(\tau),\qquad H_s=G_w+t\delta_c(\sigma_0)+b\delta_c(\sigma_1).
+$$
+
+Then $H_s\ge0$ and, with $k=4p(1-p)$,
+
+$$
+\Phi_s(\rho)=H_s+\delta_w(\tau)+kR_c,
+$$
+
+$$
+R_c=\frac K{2(1+z_c)}\left[
+ z_c^a(t^aA_0-b^aA_1)(t^\theta D_0-b^\theta D_1)
++z_c^\theta(t^\theta C_0-b^\theta C_1)(t^aB_0-b^aB_1)\right],
+$$
+
+where $A_i=(\sigma_i^a)_{00}$, $B_i=(\sigma_i^a)_{11}$, $C_i=(\sigma_i^\theta)_{00}$ and $D_i=(\sigma_i^\theta)_{11}$. For $\theta\in[8/25,1/2]$,
+
+$$
+R_c\ge-\mu(s,z_c)t^\theta(1-t)^{1-\theta},\quad
+\mu(s,z)=\frac{K(z^a+z^\theta)}{2(1+z)}<\frac{337}{2000},\quad
+ t^\theta(1-t)^{1-\theta}\le V(t):=t^{8/25}(1-t)^{17/25}.
+$$
+
+Proof. Direct-sum entropy gives
+
+$$
+D_{\rm rel}(\rho\Vert D)=D_{\rm rel}(\tau\Vert d_w)+\sum_i t_iD_{\rm rel}(\sigma_i\Vert d_c),\qquad
+D_{\rm rel}(\tau\Vert d_w)=D_{\rm bin}(t\Vert1/9)+(3\log2)(1-2t)p.
+$$
+
+Each warm mixed qubit term acquires a factor $\operatorname{Tr}(\sigma_i^a\sigma_j^\theta)\in[0,1]$ by positivity and Schatten Hölder. Its coefficient is negative, while the pure term depends only on $\tau$; thus $G_w\ge0$. Wu's sharp one-qubit theorem and coefficient order give $\delta_c\ge0$ and
+
+$$
+\delta_w(\tau)\ge[A_s(\beta_w)-A_s(\beta_c)]D_{\rm rel}(\tau\Vert d_w).
+$$
+
+The squared entries of $U^*ZU$ are $1-k$ on the diagonal and $k$ off it. Substitution of $\operatorname{Tr}(\sigma_i^a e\sigma_j^\theta e^*)=A_iD_j$ gives the displayed identity, retaining the actual signed cold jump. The affine term is unchanged because the cold marginal is unchanged. This derives the identity for every real exponent directly, extending IV.246.1's cubic identity.
+
+All $A_i,B_i,C_i,D_i$ lie in $[0,1]$. The first pair of factors lies in $[-b^a,t^a]\times[-b^\theta,t^\theta]$, whose product is bounded below by $-t^\theta b^a$; the other pair has the same bound. At $t=1/2$ the bound is sharp for every finite cold field and every real $s>1$: take $\sigma_0=|1\rangle\langle1|$, $\sigma_1=|0\rangle\langle0|$, giving both products $-1/2$. It improves IV.246.2's high-mass cubic loss.
+
+For $z\ge4096$ and $r\in[8/25,17/25]$, $z^r/(1+z)$ decreases, since its derivative has sign $r-(1-r)z<0$. Also $K$ and $z^\theta+z^{1-\theta}$ increase as $s$ runs from $2$ to $25/8$. Thus with $K_*=625/136$, $U_*=4096^{17/25}+4096^{8/25}$, one has $\mu\le K_*U_*/(2\cdot4097)<337/2000$. The last inequality is certified in §524. $\square$
+
+## 523. Warm surplus and the full scalar interval
+
+**lemma 523.1 (Uniform surplus and scalar completion).** On the entire physical and exponent range of Theorem 521.1, with $c_0=211/(1500\log2)$, $\kappa_0=211/500$ and $\mu_0=337/2000$,
+
+$$
+\Phi_s(\rho)\ge H_s+c_0D_{\rm bin}(t\Vert1/9)+\kappa_0(1-2t)p-4\mu_0V(t)p(1-p).
+$$
+
+Proof. It suffices to work with $s\ge2$. The identity
+
+$$
+A_s(\beta)^{-1}=\frac\beta K[\coth(\beta\theta/2)+\coth(\beta a/2)]
+$$
+
+and increase of $x\coth x$ imply decrease in $\beta$ and $A_s\le1/2$. For fixed $\beta>0$, define $g(v)=(\beta/2)\coth(\beta v/2)-1/v$. Then $g'(v)=1/v^2-(\beta/2)^2\operatorname{csch}^2(\beta v/2)>0$, and $d\log A_s/ds=[g(a)-g(\theta)]/s^2\ge0$. This is the coefficient monotonicity used in XI.518. Consequently
+
+$$
+3\log2[A_s(\beta_w)-A_s(\beta_c)]\ge\kappa_*=
+\frac{2(\sqrt8-1)}{\sqrt8+1}-\frac{K_*(4097-U_*)}{8\cdot4095}>\kappa_0.
+$$
+
+Here the exact identity $\beta A_s(\beta)=K(z+1-z^a-z^\theta)/(2(z-1))$ proves the formula. Combining §522 gives the claimed bound.
+
+For $t\le1/8$, $V$ increases and $V(1/8)<939/2000$. Hence
+
+$$
+\kappa_0(1-2t)-4\mu_0V(t)\ge\frac34\frac{211}{500}-4\frac{337}{2000}\frac{939}{2000}=\frac{57}{1000000}.
+$$
+
+Drop the nonnegative quadratic term in $p$ to obtain Theorem 521.1's low-mass estimate. For $t\in[1/8,1/2]$, set $A=\kappa_0(1-2t)$, $M=\mu_0V(t)>0$. Completing the square over the full interval gives
+
+$$
+\min_{0\le p\le1}\{Ap-4Mp(1-p)\}=-\frac{\max(0,4M-A)^2}{16M}.
+$$
+
+When $4M>A$ the vertex lies in $[0,1/2]$. Section 524 proves on the whole closed interval, without an unverified optimizer,
+
+$$
+c_0D_{\rm bin}(t\Vert1/9)-\frac{\max(0,4M-A)^2}{16M}>1/100000.
+$$
+
+If equality $\Phi_s=0$ holds, the high-mass bound excludes $t\ge1/8$, and the low-mass bound forces $t=1/9$, $p=0$, $H_s=0$. Both weights are positive, so both cold one-qubit deficits vanish. The inherited sharp equality case gives $\sigma_0=\sigma_1=d_c$, hence $\rho=D$; conversely $D$ has zero energy and entropy deficit. Conjugate symmetry completes the band. $\square$
+
+## 524. Independently reproducible rational continuum certificate
+
+The packet's `replay.py` uses only standard-library fractions and integer arithmetic. For the constant comparisons put $r_l=1028113826656066/10^{15}$, $r_h=1028113826656067/10^{15}$, $s_l=2828427124746190/10^{15}$ and $s_h=2828427124746191/10^{15}$. Integer powers verify $r_l^{25}<2<r_h^{25}$ and $s_l^2<8<s_h^2$. Set $U_l=256r_l^4+8r_l^{21}$ and $U_h=256r_h^4+8r_h^{21}$. Exact rational comparisons give
+
+$$
+\frac{2(s_l-1)}{s_l+1}-\frac{K_*(4097-U_l)}{8\cdot4095}>\frac{211}{500},\qquad
+\frac{K_*U_h}{2\cdot4097}<\frac{337}{2000},\qquad
+(1/8)^8(7/8)^{17}<(939/2000)^{25}.
+$$
+
+For $1\le x\le2$, $q=(x-1)/(x+1)$, use
+
+$$
+L(x)=2\sum_{j=0}^{39}\frac{q^{2j+1}}{2j+1},\qquad
+U(x)=L(x)+\frac{2q^{81}}{81(1-q^2)},\qquad L(x)\le\log x\le U(x).
+$$
+
+For $x<1$ invert and negate; for $x>2$ reduce by powers of two and add the corresponding brackets at two. These positive-series bounds work at every rational argument used here. On a closed rational interval $[l,h]\subset[1/8,1/2]$, put
+
+$$
+\begin{aligned}
+B_l&=lL(9l)+(1-l)L(9(1-l)/8),& C_l&=211B_l/(1500U(2)),\\
+t_*&=\min(\max(8/25,l),h),& M_h&=(337/2000)v_h,\\
+A_h&=(211/500)(1-2h),& F(l,h)&=C_l-\max(0,4M_h-A_h)^2/(16M_h).
+\end{aligned}
+$$
+
+Here $v_h$ is the upper dyadic bracket, denominator $2^{64}$, of $(t_*^8(1-t_*)^{17})^{1/25}$; integer bisection verifies both 25th-power bounds. The maximum of $V$ is at $8/25$. Also $D_{\rm bin}(t\Vert1/9)$ increases above $1/9$, and the loss increases with $M$ and decreases with $A\ge0$. Thus, requiring $B_l>0$, $M_h>0$, $A_h\ge0$, $F(l,h)>1/100000$ certifies the entire interval.
+
+Start with $[1/8,1/2]$ and bisect exact midpoints whenever a leaf fails, with permitted depth below 22. The exact run terminates at 90 accepted closed leaves, maximum depth 8. The saved receipt lists them all; replay verifies the first and last endpoints and every exact adjacency. There is no uncovered boundary or sampled-exponent inference. This finite certificate proves the continuum inequality in §523.
+
+## 525. An explicit coherent full real four-spectrum ball
+
+For $a^2+b^2=c^2$ let $R(a,b;c)=c^{-1}\left(\begin{smallmatrix}a&-b\\b&a\end{smallmatrix}\right)$. Define
+
+$$
+U=V_0=R(9999,200;10001),\quad V_1=R(2499,100;2501),\quad
+W=(U\otimes I)\operatorname{diag}(V_0,V_1),\quad
+\rho_*=W\operatorname{diag}(1,1024,32,7776)W^T/8833.
+$$
+
+Its warm-classical parameters are $t=1025/8833$, $b=7808/8833$, $p=40000/100020001$,
+$\sigma_0=V_0\operatorname{diag}(1,1024)V_0^T/1025$ and $\sigma_1=V_1\operatorname{diag}(32,7776)V_1^T/7808$. Here $1/9<t<1/8$, and the same rational logarithm brackets certify
+
+$$
+c_0D_{\rm bin}(1025/8833\Vert1/9)+(57/1000000)p>1/100000.
+$$
+
+Thus Theorem 521.1 gives this strict lower bound at the center uniformly over the real band and the whole stated finite cold half-line. For the following ball fix the cold field at its original value.
+
+**theorem 525.1 (Full real four-spectrum positive ball).** At $\beta_w=3\log2$, $\beta_c=12\log2$, every real trace-one symmetric $4\times4$ matrix satisfying
+
+$$
+\|\rho-\rho_*\|_{\rm op}\le10^{-11}
+$$
+
+is faithful with four distinct eigenvalues and satisfies $\Phi_s(\rho)>1/200000$ for every real $s\in[25/17,25/8]$. In particular the result contains an open ball in the full real trace-one symmetric space; it does not require a warm-classical decomposition.
+
+Proof. The center's least eigenvalue and smallest gap are $1/8833$ and $31/8833$. Weyl's inequality preserves positivity and simple spectrum in the closed ball. On the whole line segment the least eigenvalue is at least $m=1/17666$, and the operator norm is at most one. The positive resolvent formula for $0<r<1$ gives
+
+$$
+A^r=\frac{\sin\pi r}{\pi}\int_0^\infty u^{r-1}A(A+u)^{-1}\,du,\qquad
+\|A^r-B^r\|_{\rm op}\le rm^{r-1}\|A-B\|_{\rm op}\le m^{-1}\|A-B\|_{\rm op}.
+$$
+
+Differentiate along the positive segment; the resolvent norm bound integrates to the scalar derivative at $m$. No commutation assumption is needed. Write $\delta=\|\rho-\rho_*\|_{\rm op}$. Each jump has rank two and norm one. Its pure trace braces change by at most $2(1+z_j)\delta$. Changing the powers one at a time bounds each mixed trace by $4\delta/m$. Young's inequality $z^a+z^\theta\le z+1$ bounds each energy change by $K(1+2/m)\delta$.
+
+Since $|\log\lambda|\le\log17666<10$, trace differentiation bounds the entropy change by $44\delta$. The exact Gibbs matrix is $D=\operatorname{diag}(1,4096,8,32768)/36873$ and $\|\log D\|_{\rm op}=\log36873<11$, so the Gibbs term changes by at most $44\delta$. The rational series checks these logarithm bounds. Since $\alpha\le1/2$ and $K\le625/136<5$ on the entire conjugate band,
+
+$$
+|\Phi_s(\rho)-\Phi_s(\rho_*)|\le[2K(1+35332)+44]\delta<400000\delta.
+$$
+
+Consequently $\Phi_s(\rho)>10^{-5}-400000\cdot10^{-11}=6\cdot10^{-6}>1/200000$, uniformly on the entire band. $\square$
+
+**proposition 525.2 (Explicit coherent state outside every warm-classical basis).** With $X=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ and $\varepsilon=1/(2\cdot10^{11})$, the state
+
+$$
+\rho_\varepsilon=\rho_*+\varepsilon(UXU^T\otimes Z)
+$$
+
+lies in Theorem 525.1's ball and has positive warm discord and nonzero occupation-parity commutator.
+
+Proof. The perturbation is traceless and has norm $\varepsilon$. In the warm $U$ basis its off-diagonal cold block is $\varepsilon Z$. Since $\operatorname{Tr}Z=0$, its warm marginal stays $U\operatorname{diag}(t,b)U^T$, with $t\ne b$, and
+
+$$
+\|[\rho_\varepsilon,(\operatorname{Tr}_c\rho_\varepsilon)\otimes I]\|_{\rm HS}^2=4\varepsilon^2(b-t)^2>0.
+$$
+
+Every warm-classical density commutes with its warm marginal tensored with $I$, so no warm basis removes this coherence. The exact matrix checker verifies this equality and nonzero occupation-parity commutators for both the center and perturbation. $\square$
+
+## 526. Antecedents, exact native receipts and remaining scope
+
+The pinned source revision is `27670b791901b9399bd7304529419775ffc4e8d9`. XI.501 and XI.511 supply the exact native density normalization and signed jumps; IV.246.1 supplies the earlier cubic common-warm-rotation identity and entropy split, IV.246.2 the older loss bound, and IV.247.1 the full cubic warm-classical theorem. The all-real repeated-middle volume, Lemmas 3.1 and 11.1, supplies coefficient order and the sharp one-qubit inequality including equality; Wu v1 Theorem 3.1 is the original one-qubit source. XI.518 supplies coefficient monotonicity, rederived here. The new cases relative to those inputs are the stated noninteger real band for all warm-classical spectra and finite cold fields at least $12\log2$, and the explicit full-dimensional real ball at the fixed original fields. Existing cubic results, and their conjugate $s=3/2$ cases under the inherited symmetry, are antecedents, not newly claimed results. Other pinned antecedents include III.154–155 and IX.472 (cold-qubit classical comparisons), IV.209–210 (assigned block spectra), V.299–302 (sufficiently-cold compact sectors), VI.403 and X.489–490 (other cubic neighborhoods), VIII.467 (small warm fields), and the all-real volume’s repeated-middle, four-root thickening, exceptional-orbit and Gibbs-ray local sectors, especially 4.4, 6.1, 7.1–7.2, 11.2–12.3 and 15.1–16.1. Full-matrix neighborhoods and four-root positive states already exist there. No first-existence claim is made for such states, and some points of the present band or ball may overlap earlier sufficient sectors; no disjointness from their union is asserted.
+
+With Python 3.12 or newer, run `python3.12 -B replay/wu-warm-real-band/replay.py` and `python3.12 -B replay/wu-warm-real-band/audit-portable.py` from the repository. The standard-library-only packet preserves the original proof, checker, exact output, source-read hashes, terminal independent audit and its essential exact evidence. The checker regenerates the 90-leaf continuum certificate and all constant and ball comparisons. At $s=5/2$, putting $Q=W\operatorname{diag}(1,4,2,6)W^T$ gives $\rho_*=Q^5/8833$, so both mixed trace orientations are rational traces of $Q^3,J,Q^2,J^*$ divided by 8833. Direct signed matrix multiplication checks the cold rotation identity in both orientations and all CAR anticommutators.
+
+The checker also applies the actual homogeneous Lindblad operator to the Gibbs-unsandwiched input at $M=Q^2$ in $\mathbb Q[r]/(r^5-2)$, $r=2^{1/5}$. The common scalar in $D^{1/5}=36873^{-1/5}\operatorname{diag}(1,r^{12},r^3,r^{15})$ cancels in the sandwich. Equality of the normalized energy with the density formula is checked coefficient by coefficient. Fifth-root bisection and rational logarithm brackets independently certify $\Phi_{5/2}(\rho_*)>1/1000$ (diagnostic value about $0.0031873458971266354$). The actual empty occupations are about $q_c=0.00518392525716$, $w=0.116349219681$; they are diagonal occupations, not marginal eigenvalues. Acceptance predicates use no floating point. These exact finite checks support the analytic proofs; they alone do not replace continuum quantifiers.
+
+The independent audit gives APPROVE for these static quantified sectors, with no mathematical repair required. Its boundary wording clarification is incorporated: both bounds apply at $t=1/8$, without asserting equality of their numerical right-hand sides. Its time-scope and precedence qualifications are incorporated above and below. The full verdict and exact byte hashes are recorded in the portable provenance before remote publication. Preparation is a source-publication task; no Lean/kernel proof, frozen declaration or official mathematical acceptance is asserted. Existing authorship and source licensing remain intact; no personal author identity or external priority is invented.
+
+The unrestricted real four-spectrum sign, the rest of the cubic cold/warm gap, arbitrary full real densities outside these sectors, arbitrary sign patterns and mode counts, and Wu's full Conjecture 3.14 remain open. XI.511–520's parity-pinch and all-CAR amplification obstructions remain in force; no pinching minimizer or removal of the parity tax is claimed. These are static instances of Wu (3.54). The symbol $t$ is a warm block mass; elapsed time is $u$ in the unchanged semigroup $e^{-u\mathcal L}$. Neither sector is proved invariant along an exponent-changing semigroup trajectory, so integrating the static result does not supply a sharp-time norm theorem. Backward signed-Wick coordinates require simultaneous conjugation of input and jumps by $C=\operatorname{diag}(1,1,1,-1)$, never deletion of a CAR sign at a fixed state. Requests #1256 retains the original physical quantifiers and conjecture; the publication supplement identifies only the new native theorem atoms.
+
+## 追加锚（本行以下为增补区）

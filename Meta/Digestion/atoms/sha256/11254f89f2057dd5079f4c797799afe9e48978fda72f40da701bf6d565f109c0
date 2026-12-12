@@ -1,0 +1,19 @@
+## 525. An explicit coherent full real four-spectrum ball
+
+For $a^2+b^2=c^2$ let $R(a,b;c)=c^{-1}\left(\begin{smallmatrix}a&-b\\b&a\end{smallmatrix}\right)$. Define
+
+$$
+U=V_0=R(9999,200;10001),\quad V_1=R(2499,100;2501),\quad
+W=(U\otimes I)\operatorname{diag}(V_0,V_1),\quad
+\rho_*=W\operatorname{diag}(1,1024,32,7776)W^T/8833.
+$$
+
+Its warm-classical parameters are $t=1025/8833$, $b=7808/8833$, $p=40000/100020001$,
+$\sigma_0=V_0\operatorname{diag}(1,1024)V_0^T/1025$ and $\sigma_1=V_1\operatorname{diag}(32,7776)V_1^T/7808$. Here $1/9<t<1/8$, and the same rational logarithm brackets certify
+
+$$
+c_0D_{\rm bin}(1025/8833\Vert1/9)+(57/1000000)p>1/100000.
+$$
+
+Thus Theorem 521.1 gives this strict lower bound at the center uniformly over the real band and the whole stated finite cold half-line. For the following ball fix the cold field at its original value.
+

@@ -1,0 +1,37 @@
+{
+  "repository": "/Users/macstudio/omega/trureturing-source-theories",
+  "pin": "27670b791901b9399bd7304529419775ffc4e8d9",
+  "reads": [
+    {
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_XI.md",
+      "sha256": "13af3a0515eb37b01c4217a5914fd291ddf64ebee697f1fc319ebd26556842b6",
+      "bytes": 69064,
+      "working_bytes_equal_pin": true
+    },
+    {
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md",
+      "sha256": "cb3eab03dd34f149a4b4061835dd0247e8a798f3e98c49bd1f3c6e608076eb76",
+      "bytes": 388888,
+      "working_bytes_equal_pin": true
+    },
+    {
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md",
+      "sha256": "a5663347c8d36839c3ab93d2613a83d40563b8687ba7f778a8933f8bf8bbfa43",
+      "bytes": 75867,
+      "working_bytes_equal_pin": true
+    },
+    {
+      "path": "replay/wu-real-exponent-491/wu-v1.html",
+      "sha256": "c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892",
+      "bytes": 1000582,
+      "working_bytes_equal_pin": true
+    }
+  ],
+  "antecedents": {
+    "native_definition": "XI \u00a7\u00a7501 and 511, especially (511.1)-(511.3)",
+    "existing_cubic_sector": "IV Lemmas 246.1-246.2, Theorem 247.1 and Corollary 247.2",
+    "one_qubit_input": "Wu v1 Theorem 3.1; all-real volume Lemmas 3.1 and 11.1",
+    "scope_boundary": "XI \u00a7520"
+  },
+  "novelty_scope": "New relative to the specified pinned predecessors; no worldwide priority claim."
+}

@@ -1,0 +1,25 @@
+**theorem 525.1 (Full real four-spectrum positive ball).** At $\beta_w=3\log2$, $\beta_c=12\log2$, every real trace-one symmetric $4\times4$ matrix satisfying
+
+$$
+\|\rho-\rho_*\|_{\rm op}\le10^{-11}
+$$
+
+is faithful with four distinct eigenvalues and satisfies $\Phi_s(\rho)>1/200000$ for every real $s\in[25/17,25/8]$. In particular the result contains an open ball in the full real trace-one symmetric space; it does not require a warm-classical decomposition.
+
+Proof. The center's least eigenvalue and smallest gap are $1/8833$ and $31/8833$. Weyl's inequality preserves positivity and simple spectrum in the closed ball. On the whole line segment the least eigenvalue is at least $m=1/17666$, and the operator norm is at most one. The positive resolvent formula for $0<r<1$ gives
+
+$$
+A^r=\frac{\sin\pi r}{\pi}\int_0^\infty u^{r-1}A(A+u)^{-1}\,du,\qquad
+\|A^r-B^r\|_{\rm op}\le rm^{r-1}\|A-B\|_{\rm op}\le m^{-1}\|A-B\|_{\rm op}.
+$$
+
+Differentiate along the positive segment; the resolvent norm bound integrates to the scalar derivative at $m$. No commutation assumption is needed. Write $\delta=\|\rho-\rho_*\|_{\rm op}$. Each jump has rank two and norm one. Its pure trace braces change by at most $2(1+z_j)\delta$. Changing the powers one at a time bounds each mixed trace by $4\delta/m$. Young's inequality $z^a+z^\theta\le z+1$ bounds each energy change by $K(1+2/m)\delta$.
+
+Since $|\log\lambda|\le\log17666<10$, trace differentiation bounds the entropy change by $44\delta$. The exact Gibbs matrix is $D=\operatorname{diag}(1,4096,8,32768)/36873$ and $\|\log D\|_{\rm op}=\log36873<11$, so the Gibbs term changes by at most $44\delta$. The rational series checks these logarithm bounds. Since $\alpha\le1/2$ and $K\le625/136<5$ on the entire conjugate band,
+
+$$
+|\Phi_s(\rho)-\Phi_s(\rho_*)|\le[2K(1+35332)+44]\delta<400000\delta.
+$$
+
+Consequently $\Phi_s(\rho)>10^{-5}-400000\cdot10^{-11}=6\cdot10^{-6}>1/200000$, uniformly on the entire band. $\square$
+
