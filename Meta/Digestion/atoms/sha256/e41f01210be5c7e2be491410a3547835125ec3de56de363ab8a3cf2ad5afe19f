@@ -1,0 +1,8 @@
+## 1286. Provenance and scope
+
+The actual supported Gibbs pressure is defined in §§1276–1278. The comparison here tests both sufficient conditions of §1280 on the same physical source. The irreducible symmetry fixes the retained marginal for the pressure and reduces it to the ordinary Gibbs variational principle. The general faithful coefficient-six inequality and same-input environmental localization remain open. [Requests #1751](https://github.com/the-omega-institute/trureturing-requests/issues/1751)
+
+Author proof SHA-256 `8c632eb329ed61b9c27a01ea1e11eeef9f41aff0f490167c684dbe1a2e5267bb`.
+
+Independent audit SHA-256 `a2e1b9f05fec370b52604a1c2c7309389ef777507443cd338f8ff21f8a2254ea`.
+
