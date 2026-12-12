@@ -1,0 +1,408 @@
+**theorem 111.1 (exact arbitrary late triples on the physical three-node family).** Use the fixed positive-network realization and losses of §99 with $q=3$, and the single prior (107.1). There exist $s_0,S_0,c,C,\epsilon_0>0$, with $s_0<S_0$, such that every jointly measurable causal policy and estimator with at most one normalized age in $(0,s_0]$, at most three finite normalized ages in $[S_0,\infty)$, and no other reads has prior expected error at least $c\epsilon^3$ for every fixed private seed. Here $0<\epsilon<\epsilon_0$ also satisfies the physical positivity cutoff. The minimax order is $\Theta(\epsilon^3)$, including when all four distinct reads are mandatory and the three late ages must exceed any prescribed finite lower function of $\epsilon$. No lower bound on differences or upper bound on ratios of distinct late ages is needed. The exact centered response matrix and the fixed nonzero balanced-current dissipation have the same order with their respective fixed factors.
+
+Proof. The following argument gives the exact output coordinates, causal disintegration, residual estimate and attaining order. The logarithmic curvature coordinate extends the Class B proof of §109 from separated to arbitrary finite late triples.
+
+```text
+ONE SMALL AND THREE ARBITRARY EXACT LATE READS FOR q=3
+An ordinary mathematical proof; proposed extension after Theory #1321
+Date: 2026-12-12
+
+1. Exact source, attribution, and newly settled condition
+
+Only the shared read-only checkout
+  /Users/macstudio/omega/trureturing-source-theories
+at HEAD 68de81b4275c9cbc3232c24d5fa666ec93ff3500 was used.
+No repository mutation, build, worktree, additional agent, or Oracle was used.
+The inherited sources are by The Omega Institute, CC-BY-4.0:
+
+[II] docs/develop/theory/
+     ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_II.md,
+     sections 87-89, especially (6)-(10) in section 87.
+     SHA256 9ac94f11f04e1ba1cd7494a17f567dbaa9ae8f4a53bda24256962d370fb2a2d2.
+[III] docs/develop/theory/
+      ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_III.md.
+      SHA256 aae73e752682770e8b8cb62c38e9fc50389665df4aff32ae526392e62f2359aa.
+
+Read first: [III] sections 103-105 (bounded cluster/relative cone inverse)
+and 106-110 (separated-pair exact inverse). Precise inherited ingredients:
+  * sections 90,99 and [II] 87: physical positive-network model and loss;
+  * section 107, (107.1)-(107.2): explicit prior and B product chart;
+  * sections 104,108: causal sequential-coarea disintegration;
+  * section 109, Class B: early-answer residual polynomial argument and
+    one-node Radau upper estimator.
+The classical Chebyshev/Rolle, Hermite-Genocchi and Radau ingredients retain
+their inherited attribution; the pinned approximation reference is Tobias
+Jawecki, arXiv:2410.04885. No external priority is asserted.
+
+NEW HERE: an exact normalized logarithmic-curvature coordinate, with a
+uniform C^1 estimate for EVERY sorted triple of finite late ages r<T<U.
+It removes T >= (1+eta)r from section 109 Class B altogether. Thus it covers
+one small read plus three arbitrary late reads, including triples in a
+single cluster and two lower late reads followed by a single outlier.
+There is no upper-age, ratio, diameter, or positive separation restriction.
+This proof does not assert a theorem for four arbitrary late reads, or for
+an early read at an arbitrary intermediate normalized age.
+
+2. Complete theorem and physical quantifiers
+
+Fix a>0 and the fixed masses, labelled ports, frame, and norm of [III] 99
+with q=3 hidden vertices. In normalized law coordinates write
+  nu = w delta_l + v delta_z + p delta_b,
+  0<l<z<b<1, w,v,p>0, w+v+p=1,
+  F(t)=w exp(-lt)+v exp(-zt)+p exp(-bt),
+  R_epsilon(nu)=integral (a+epsilon x)^(-1) dnu(x).
+The upper bound will hold for all probability laws on at most three nodes
+in [0,1]; the lower prior uses strictly interior three-node laws.
+
+There exist s0>0, S0>max(1,s0), epsilon0>0, c,C>0 such that for every
+0<epsilon<epsilon0 within the physical positivity cutoff, every jointly
+measurable causal policy and estimator with one small read
+  0<sigma<=s0
+and three distinct late reads whose sorted values satisfy only
+  S0<=r<T<U<infinity
+obeys, FOR EVERY FIXED PRIVATE SEED xi,
+  integral |Rhat_xi(nu)-R_epsilon(nu)| dpi(nu) >= c epsilon^3.       (2.1)
+Here pi is exactly the single normalized-coordinate prior (107.1) of [III]:
+uniform in independent coordinates (l,z,b,w,v) with
+  |l-1/8|, |z-1/2|, |b-7/8|, |w-1/2|, |v-1/3| <= h=1/100,
+  p=1-w-v.
+This prior is fixed before policy, seed, and epsilon. For each known epsilon
+it is pushed through the ORIGINAL positive-network realization. The
+algorithm may depend on epsilon, and all of its coins are in an independent
+seed. The numerical order r<T<U does not prescribe causal query order;
+the small read can occur anywhere in that order.
+
+The same lower bound holds for policies with AT MOST one read in (0,s0]
+and AT MOST three reads in [S0,infinity), and no other reads, including
+repetitions and early stopping. Both experiments have minimax risk
+  inf_policy sup_nu E_xi |Rhat-R_epsilon(nu)| = Theta(epsilon^3).    (2.2)
+The assertion also holds if every late read must exceed any prescribed
+finite L(epsilon), in particular any L(epsilon)->infinity. Constants do
+not depend on L, policy, seed, epsilon, ages, gaps, or ratios. They can
+depend on a, the fixed boxes, and fixed physical loss factors.
+
+For clarity the preserved physical realization is as follows. Let H be
+total mass, M the diagonal mass matrix, z_stat=M^(1/2)1/sqrt(H),
+P0=I-z_stat z_stat^T, and B=M^(-1/2)J_port. Take the fixed frame E with
+first column e in ran(P0 B), and the Householder U_nu from [II] 87 mapping
+the first coordinate vector to (sqrt(w),sqrt(v),sqrt(p)). Set
+  L_nu=aP0+epsilon E U_nu diag(l,z,b) U_nu^T E^T,
+  c_ij=-sqrt(m_i m_j)(L_nu)_ij.
+For epsilon<(a/2) min_(i<j) sqrt(m_i m_j)/H, every c_ij is strictly
+positive, with the same complete topology, labels, and masses. Put
+  V=B^T e e^T B !=0, C_phys=B^T P0 B-V.
+Then the full actual matrix at physical age t/epsilon is exactly
+  H_stat+exp(-at/epsilon) C_phys
+        +V exp(-at/epsilon) F(t),
+and the centered DC target is C_phys/a+V R_epsilon. Every finite exact
+matrix read is equivalent to F(t), including every exponentially small
+term. Nothing below replaces, truncates, or adds noise to this experiment.
+The centered matrix minimax order transfers by a norming functional for V
+and by the affine upper estimator. For at least two ports and a prescribed
+nonzero balanced current j, choose e=Bj/||Bj|| as in the source; dissipation
+equals ||Bj||^2 R_epsilon, so the same order has that fixed loss factor.
+
+3. A simplex kernel whose logarithmic derivative is uniformly bounded
+
+For u=T-r>0, v_age=U-r>u, define the fixed known kernel
+  Delta={(alpha,beta):alpha,beta>=0, alpha+beta<=1},
+  d(alpha,beta)=u alpha+v_age beta,
+  K_D(u,v_age)=2 integral_Delta exp(-D d(alpha,beta)) d alpha d beta.
+It is strictly positive for every finite triple, including continuous
+time-collision limits. Fix the reference D_*=3/8 and let K_*=K_(D_*).
+
+For every u,v_age>=0 and D>0, define E_D using probability density
+2 exp(-D d)/K_D on Delta. Then
+  partial_D log K_D=-E_D d,       0<=E_D d<=2/D.                  (3.1)
+Proof: the first identity is differentiation of a finite integral. Apply
+the divergence theorem on Delta to
+  (alpha,beta) exp(-D d(alpha,beta)).
+Its divergence is (2-D d)exp(-D d). Flux through the coordinate faces is
+zero and flux through alpha+beta=1 is nonnegative. Consequently
+  2 integral exp(-D d)-D integral d exp(-D d)>=0,
+which proves (3.1). This also covers zero offsets by continuity.
+In particular, for D in any fixed compact subinterval of (0,infinity),
+  |log(K_D/K_*)| <= 2 |log(D/D_*)| <= C,
+  |partial_D log K_D| <= C.                                      (3.2)
+There is NO dependence on either age offset. This is the main estimate
+that replaces the separated-pair requirement.
+
+4. Exact three-late coordinates, uniform in all time configurations
+
+In this section all C^1 norms refer to law coordinates with times held
+fixed. All estimates hold on the full compact prior box, hence in the B
+chart below, with fixed positive gaps and weights. Write
+  A=log w, D=z-l, E_gap=b-z, B_gap=b-l, alpha_0=v/w, beta_0=p/w,
+  L(t)=log F(t)=A-lt+V_tail(t),
+  V_tail(t)=log(1+alpha_0 exp(-Dt)+beta_0 exp(-B_gap t)).
+Fix any r<T<U. Define exactly from the THREE RAW ANSWERS
+  L0=(L(T)-L(U))/(U-T),
+  A0=L(T)+T L0,
+  C2=2 L[r,T,U],
+  Z=L0-(1/r) log(C2/K_*(T-r,U-r)).                              (4.1)
+The brackets denote the usual second divided difference. In particular
+  L[r,T,U]=((L(U)-L(T))/(U-T)-(L(T)-L(r))/(T-r))/(U-r).
+Strict convexity of log F gives C2>0, so this definition is valid for every
+interior three-node law and every distinct finite triple.
+
+We claim uniformly for r sufficiently large,
+  ||(L0,A0,Z)-(l,log w,z)||_(C^1) <= C/r.                       (4.2)
+No time gaps enter the constant.
+
+First, integral divided differences give
+  L0-l=-integral_0^1 V_tail'(T+q(U-T)) dq,
+  A0-A=V_tail(T)+T(L0-l).
+The value and first law derivatives of V_tail and V_tail' are bounded
+by a fixed polynomial in t times exp(-g t), where g>0 is a fixed lower
+bound on D and E_gap. Taking the supremum for t>=T proves
+  ||L0-l||_(C^1)+||A0-A||_(C^1) <= C exp(-cT).                  (4.3)
+This estimates a divided difference by an integral, not by inverse gaps;
+it also has no upper-U restriction.
+
+For the curvature use the following exact identity:
+  L''(t)=(v/w)D^2 exp(-Dt) [1+e(t)],
+  1+e(t)=
+    [1+(p/v)(B_gap^2/D^2)exp(-E_gap t)
+       +(p/w)(E_gap^2/D^2)exp(-B_gap t)]
+    /[1+(v/w)exp(-Dt)+(p/w)exp(-B_gap t)]^2.                    (4.4)
+It follows either by differentiating log F or from the tilted-variance
+formula. All three atoms appear in (4.4). On the fixed box,
+  |e(t)|+|nabla_law e(t)| <= C(1+t)^k exp(-g t)
+for a fixed integer k, and therefore their supremum over t>=r is at most
+C exp(-c r). The same bounds hold after smooth conversion to B coordinates.
+
+Hermite-Genocchi, with its area-1/2 simplex normalization, gives exactly
+  C2=2 integral_Delta L''(r+d) d alpha d beta
+     =(v/w)D^2 exp(-Dr) K_D [1+e_bar],                         (4.5)
+where e_bar=E_D[e(r+d)]. It satisfies
+  ||e_bar||_(C^1)<=C exp(-c r).                                (4.6)
+Indeed the value is bounded by the supremum of e. Differentiating its
+normalized weighted average, for each law coordinate j, gives
+  partial_j e_bar=E_D[partial_j e(r+d)]
+                 -(partial_j D) Cov_D(d,e(r+d)).
+The covariance has absolute value at most 2(E_D d) sup|e|, and (3.1)
+bounds it uniformly, even when U/r is unbounded. This proves (4.6).
+
+Taking logarithms in the exact factorization (4.5), for large r,
+  log(C2/K_*)=log(v/w)+2log D-Dr+log(K_D/K_*)+log(1+e_bar).
+The expression other than -Dr has uniformly bounded C^1 norm by (3.2),
+(4.6), and compactness of the law box. Consequently
+  Z=z+(L0-l)
+       -[log(v/w)+2log D+log(K_D/K_*)+log(1+e_bar)]/r.
+This and (4.3) prove (4.2). We have bounded the exact map's approximation
+error; we have not replaced its data by the leading curvature term.
+
+At every fixed distinct triple (4.1) is an invertible transformation of
+the raw answers on its image. Given (L0,A0,Z), recover
+  L(T)=A0-T L0, L(U)=A0-U L0,
+  C2=K_* exp(r(L0-Z)),
+  L(r)=L(T)+(T-r)[L0+(U-r)C2/2],
+and then exponentiate all three logs. These formulae verify signs and all
+factors of 2. The transformation's Jacobian is nonzero, however small its
+entries might be. In particular it remains invertible for arbitrarily
+small positive within-triple gaps. The kernel integral is known from the
+times and D_* alone, not from the unknown law.
+
+5. The inherited B chart and a uniform exact product inverse
+
+As in [III] 107, set theta=(mu,l,A,z), mu=M1, A=log w, and leave b free.
+Set W0=1-exp(A), H0=mu-exp(A)l, and reconstruct
+  v=(W0 b-H0)/(b-z), p=(H0-W0 z)/(b-z).                         (5.1)
+Use the product box
+  theta_*=(3/8,1/8,log(1/2),1/2),
+  ||theta-theta_*||_infinity<=d0=10^(-5),
+  b in calB=[7/8-h/4,7/8+h/4].
+This box lies strictly inside the prior box. To check the only tight
+weight margin, at theta_* one has p=(1/16)/(b-1/2); moving b by h/4
+changes v by less than .0012, and the four radius-d0 changes add less
+than .0001. All other margins are larger. The prior density in this chart
+is a fixed positive constant times exp(A)/(b-z), bounded above and below.
+Restriction to this box is a submeasure of the SAME pi; a different prior
+is not selected after seeing the seed or transcript.
+
+The exact early coordinate Y=(1-F(sigma))/sigma obeys
+  ||Y-mu||_(C^1)<=C sigma
+uniformly for 0<sigma<=s0, including sigma tending to zero. This follows
+directly by integrating x integral_0^1 exp(-sigma u x)du against the law.
+Thus for EVERY fixed legal four-age list the exact offline output map
+  H_t(theta,b)=(Y,L0,A0,Z)=theta+E_t(theta,b)
+satisfies on the entire box
+  ||E_t||_(C^1)<=C(s0+1/S0)=:delta.                            (5.2)
+The output map and its inverse use ALL four original answers.
+
+Choose s0 small and S0 large so this error is small compared to the fixed
+box margins and ||D_theta E_t||<1/4. For every y in the fixed inner output
+box ||y-theta_*||_infinity<=d0/2 and every b in calB, solve
+  theta=y-E_t(theta,b).
+The contraction mapping theorem on a small closed ball about y gives a
+solution. It is unique throughout the full theta box, since the map's
+theta Lipschitz constant is less than one. The complete fixed-answer
+fibre in this restricted box is therefore the graph theta=theta_t,y(b),
+for every b in calB, and
+  |theta_t,y(b)-y|+|partial_b theta_t,y(b)| <= C delta.            (5.3)
+Its theta Jacobian determinant is bounded above and below by fixed positive
+constants. An actual input in the further inner theta box of radius d0/4
+has H_t output in this inner y box for EVERY legal age list. This input
+set has fixed positive prior mass, independent of policy and seed.
+
+6. Why arbitrary measurable causal feedback preserves these fibres
+
+Here we spell out the inherited [III] 104/108 disintegration mechanism to
+specify what is conditioned on. Fix the entire private seed. At any smooth
+law and any list of k<=4 distinct positive ages, the k raw observation
+gradients have full row rank on the mass-one three-node law manifold.
+To see this, adjoin the mass row in independent unnormalized weights and
+node coordinates. A row relation would give a nonzero function in the
+span of 1 and k distinct exponentials having a double zero at all three
+nodes: value zero from weight derivatives and derivative zero from the
+node derivatives, as all weights are positive. Such an exponential
+polynomial has at most k<=4 zeros with multiplicity, by divide/differentiate
+and Rolle induction, whereas here it would have six. Restricting back to
+mass one removes precisely the mass row, proving the assertion.
+
+Disintegrate the restricted prior successively by coarea. On a fibre of
+the earlier answers the next age is a fixed numerical parameter, even
+when the policy is merely measurable. Its new observation is a smooth
+submersion on that previous fibre. Gram-Schmidt of the successive rows
+shows that the product of the tangential Jacobians is the normal Jacobian
+of the full raw-answer map with that full list held fixed. The intermediate
+conditioning normalizers depend only on that past and hence are constant
+on the final transcript. On a graph theta=theta_tau(b), the graph surface
+factor cancels the same factor in coarea. Thus for almost every full
+transcript tau the conditional b density is proportional to
+  rho(theta_tau(b),b) / |det D_theta Q_t(theta_tau(b),b)|,          (6.1)
+where Q_t is the four-raw-answer map at the full transcript's fixed list.
+This is an almost-everywhere conditional-measure assertion, not pointwise
+conditioning on a null transcript. Measurable kernels follow by a countable
+parameterized submersion atlas with the times as additional parameters,
+ordinary Borel integration in each chart, and a disjoint Borel refinement.
+This construction never differentiates the policy.
+
+For inner-output transcripts, the inverse (5.3) is the COMPLETE restricted
+prior fibre, since H_t is an invertible output transform and its theta
+solution is unique on the full box. Every point on that graph has the same
+chronological transcript: induct on the policy's queries, using the same
+seed and already matched raw answers to get the same next age. This covers
+lower numerical ages requested after higher ones as well as any interleaving
+of the early read. Offline use of sorted ages does not condition away any
+causal branch indicator.
+
+Replace Q_t by H_t in (6.1). The determinant of the fixed-age output
+transformation is constant on the full fibre, because both times and all
+raw answers there are fixed. It cancels from density ratios, even if very
+large or very small. The density rho and |det D_theta H_t| are bounded
+above and below by positive constants. Hence the normalized conditional
+density on the ENTIRE calB satisfies
+  c_b <= f_tau(b) <= C_b,                                       (6.2)
+uniformly in the legal ages, policy, and seed. The set of full transcripts
+for which this holds has probability bounded below uniformly: it contains
+all transcripts produced by inputs in the fixed further inner theta box,
+by (5.2). Restricting pi to the chart box costs only its fixed positive mass.
+
+7. Target separation at the epsilon^3 scale
+
+The rest is the section 109 Class B argument, included to retain its
+quantifiers and its crucial residual-relative error control. Write
+  f_epsilon(x)=1/(a+epsilon x),
+  h_sigma(x)=1/a+[epsilon/(a^2 sigma)](exp(-sigma x)-1).
+This h is in span(1,exp(-sigma x)) and matches f,f' at zero. Its integral
+is fixed on a full exact fibre because the early raw answer is fixed.
+For A_op=partial_x(partial_x+sigma), exactly
+  A_op f=(p0+p1 x)/(a+epsilon x)^3,
+  p0=2epsilon^2-a sigma epsilon, p1=-sigma epsilon^2,
+  N=max(|p0|,|p1|)>0.
+Evaluating this polynomial at -a/epsilon yields
+  2epsilon^2<=N(1+a/epsilon),
+  N>=2epsilon^3/(a+epsilon)>=c_a epsilon^3.                     (7.1)
+This is an identity of a polynomial, not an input outside the physical
+interval. It is valid uniformly even near cancellation of p0.
+
+Define J_s g(x)=integral_0^x exp(-s(x-u))g(u)du. The zero initial jets give
+  f-h_sigma=J_0 J_sigma A_op f
+           =a^(-3)[p0 x^2/2+p1 x^3/6]
+             +O((sigma+epsilon)N) in C[0,1].                    (7.2)
+Indeed ||J_s||<=1, ||J_sigma-J_0||<=C sigma, and replacing the denominator
+by a^(-3) costs C epsilon N. No estimate on h_sigma's potentially large
+individual coefficients is used.
+
+In the ideal B chart with theta fixed, put
+  K0=mu-exp(A)l-(1-exp(A))z >0.
+Its central value is 1/16, so it has a fixed positive lower bound. Formula
+(5.1) gives exactly
+  M2=w l^2+W0 z^2+K0(b+z),
+  M3=w l^3+W0 z^3+K0(b^2+bz+z^2).
+Thus M2 is affine in b with slope K0, and M3 is quadratic with leading
+coefficient K0. For y in the compact inner output box set
+  P_(y,p)(b)=a^(-3)[p0 M2(y,b)/2+p1 M3(y,b)/6].
+If p1!=0 it is a nonconstant quadratic. If p1=0 and N>0, it is a nonconstant
+affine polynomial. Compactness in y and in the coefficient vectors with
+max(|p0|,|p1|)=1, and continuity of L1 distance from constants, imply
+  inf_c integral_calB |P_(y,p)(b)-c| db >= c_* N, c_*>0.           (7.3)
+The distance is positive at every normalized coefficient vector since its
+polynomial is nonconstant; compactness makes the bound uniform.
+
+Fix a full inner-output transcript tau. Its sigma and answers are fixed.
+Along its exact graph (5.3), the moments differ from their ideal y values
+by at most C delta. Combining this with (7.2) gives
+  R_epsilon(nu_tau(b))-integral h_sigma dnu_tau(b)
+      =P_(y,p)(b)+e_target(b),
+  sup_b |e_target(b)| <= C(delta+s0+epsilon)N.                    (7.4)
+Every error is relative to N. Choose s0 sufficiently small, then S0
+sufficiently large, and then epsilon0 sufficiently small so the L1 error
+in (7.4) is at most c_*N/2. These choices also ensure all chart inversions
+and positivity assumptions above. They are independent of the policy,
+late ages, their gaps, epsilon, and private seed.
+
+Both the estimator and integral h_sigma dnu are constant on the full
+transcript fibre. Equations (6.2)-(7.4) therefore give conditional expected
+loss at least c N>=c'epsilon^3 for EVERY estimate. Integrate over the
+uniformly positive-probability inner-output event under the chart submeasure.
+All omitted risk is nonnegative. This proves (2.1) under the single pi,
+for every fixed seed. Tonelli then averages over ANY independent seed law,
+and supremum over a physical input chosen before that seed is at least the
+prior average. No adversary sees the seed or the selected age list.
+
+8. Upper bound, repeated queries, early stops, and late lower functions
+
+For the upper bound query sigma=2epsilon/a and use
+  Rhat=[1+F(2epsilon/a)]/(2a).
+Expansion through degree two matches the constant, M1 and M2 terms of
+R_epsilon. Taylor remainders on [0,1] give uniform O(epsilon^3) error on
+ALL laws on at most three nodes there (indeed on every probability law
+there). For epsilon sufficiently small, sigma<=s0. Ask any three distinct
+finite late ages above max(S0,L(epsilon)) if they are mandatory. Their
+exact replies remain in the transcript; this particular estimator ignores
+them. The lower bound allowed the estimator to use all of them.
+
+For at-most counts, simulate a repeated request from its stored exact
+answer, spend an unused distinct actual query in that same band, and omit
+the extra answer only from the old policy simulation. After its stopping
+time, pad to exactly one small and three distinct late reads. Fixed
+countable dense lists in each legal band supply measurable unused choices;
+when needed choose the late list above max(S0,L(epsilon)). This makes a
+more informative experiment respecting both quotas. Lower bounds for it
+imply those for the original policy with unchanged original estimate.
+The upper strategy respects the at-most quotas as well. This proves all
+theorem variants and the claimed minimax order.
+
+9. Precise outcome and verification boundary
+
+Newly settled original condition: the one-small/three-late common-prior
+Theta(epsilon^3) result now quantifies over ALL finite triples r<T<U
+above S0, with no middle or other relative gap. For example it includes
+  (sigma,L,L+1,L^4),
+  (sigma,L,L+exp(-L^2),L+2exp(-L^2)),
+and (sigma,L,L^2,L^3) for large L, including arbitrary epsilon-dependent L.
+The first two are not in section 109 Class B for any fixed positive eta.
+All extremely late exact contributions and measurable causal feedback are
+preserved. The unchanged pre-seed prior is explicitly (107.1).
+
+The full four-late arbitrary-age minimax question remains open in this
+artifact; no conclusion is drawn about it from a technical obstruction.
+This is a proposed ordinary proof with a separate numerical consistency
+replay, not an independent review, external priority claim, Lean/kernel
+verification, official acceptance, or publication.
+```
+
+$\square$
+
