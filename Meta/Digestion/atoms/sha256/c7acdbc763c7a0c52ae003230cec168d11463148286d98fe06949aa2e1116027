@@ -1,0 +1,18 @@
+**corollary 545.1 (static native gate derivative).** At every faithful input covered by Theorem 543.1, let $N_s(X)=\|D^{1/(2s)}XD^{1/(2s)}\|_s$ and
+
+$$
+B_p(B)=\frac{\sinh((1-1/p)B/2)}{\sinh(B/(2p))},\quad
+u(\varepsilon)=\tfrac12\log\frac{B_{s+\varepsilon}(B)}{B_s(B)}.
+$$
+
+Then
+
+$$
+\left.\frac d{d\varepsilon}\log N_{s+\varepsilon}(e^{-u(\varepsilon)L}X)\right|_0
+=-\frac{\Phi_s(\rho)}{s^2\alpha_s^*(B)}<-\frac2{3125}.
+$$
+
+Proof. Direct differentiation gives $u'(0)=1/[4(s-1)\alpha_s^*(B)]$, $\partial_s\log N_s=H_D/(s^2T)$ and $\partial_u\log N_s(e^{-uL}X)|_0=-4E_s/(ss'T)$, with $H_D$ and $E_s$ exactly the homogeneous entropy and energy in §541. Substitution gives $-\Delta_s/(s^2\alpha T)$. The identity $\alpha^{-1}=(B/K)[\coth(B\theta/2)+\coth(Ba/2)]$ and $\coth v\ge1/v$ imply $\alpha\le1/2$. Use $s\le5$ and $\Phi_s>1/125$. $\square$
+
+No invariance of the occupation box along an exponent-changing flow is asserted. Thus this static infinitesimal statement does not integrate to the global sharp norm/time iff. Time remains Wu's physical $u$.
+

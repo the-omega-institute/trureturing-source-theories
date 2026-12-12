@@ -2400,3 +2400,183 @@ inputs and the original sharp-time problem have their prior scope.
 No Lean/kernel or frozen acceptance is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 541. Original Wu normalization on a balanced occupation fibre
+
+This append concerns the original unassisted inequality (3.54) in Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1](https://arxiv.org/html/2610.33686v1), Theorem 3.1, Conjecture 3.14 and Remark 3.15. Antecedents are read at Theory `78bdcf5b00ffd914a49cd967eeb58b8adf86266c`: X §§491–500, XI §§501, 511–540, the all-real repeated-middle/four-root thickening, and Global marginal sectors, Theorem 39.1 in §39.2. The directed-cell normalization and physical clock are inherited. The new deduction is a strict full-complex arbitrary-spectrum occupation box over an entire real exponent interval at explicit finite unequal fields.
+
+Use occupation order $00,01,10,11$, ordinary trace and natural logarithms. Put $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$, $N=e^*e$, $J_w=e\otimes I$, and either $J_c=Z\otimes e$ (CAR) or $J_c=I\otimes e$ (positive exchange). Thus the CAR jump is $E_{01}-E_{23}$ and the warm jump is $E_{02}+E_{13}$. Fix
+
+$$
+z_w=8,\quad z_c=4096,\quad B=12\log2,\quad D=\frac{\operatorname{diag}(1,4096,8,32768)}{36873},\qquad
+L=\sum_{j=w,c}\frac{2(K_{J_j}+z_jK_{J_j^*})}{1+z_j},\quad
+K_V(X)=\tfrac12\{V^*V,X\}-V^*XV.
+$$
+
+At the CAR sign, $C=\operatorname{diag}(1,1,1,-1)$ transfers this forward gauge to Wu's backward signed-Wick gauge: conjugate both input and jumps by $C$. Since $CD=DC$, occupations, functionals and time are preserved. One never removes the minus sign at fixed input.
+
+**proposition 541.1 (literal homogeneous original deficit).** For real $s>1$, let $\theta=1/s$, $a=1-\theta$, $K=1/(a\theta)=ss'$, $G=D^{\theta/2}$, $M=GXG$, $T=\operatorname{Tr}M^s$ and $\rho=M^s/T$. With
+
+$$
+\alpha=\alpha_s^*(B)=\frac{ss'\sinh(B/(2s))\sinh(B/(2s'))}{B\sinh(B/2)},
+$$
+
+the original deficit is
+
+$$
+\begin{aligned}
+\Delta_s(X)&=\frac K4\operatorname{Tr}(M^{s-1}GL(X)G)
+-\alpha\{\operatorname{Tr}(M^s\log M^s)-T\log T-\operatorname{Tr}(M^s\log D)\}\\
+&=T\Phi_s(\rho),\qquad \Phi_s(\rho)=E_w(\rho)+E_c(\rho)-\alpha D(\rho\Vert D),\\
+E_j(\rho)&=\frac K{2(1+z_j)}\{z_j\operatorname{Tr}(\rho J_jJ_j^*)+\operatorname{Tr}(\rho J_j^*J_j)
+-z_j^a\operatorname{Tr}(\rho^aJ_j\rho^\theta J_j^*)-z_j^\theta\operatorname{Tr}(\rho^\theta J_j\rho^aJ_j^*)\}.
+\end{aligned}
+$$
+
+Proof. The identity $GJ_jG^{-1}=z_j^{-\theta/2}J_j$ gives the two gain terms $-2z_j^\theta J_j^*MJ_j/(1+z_j)$ and $-2z_j^aJ_jMJ_j^*/(1+z_j)$ after sandwiching $L$. The anticommutators give the displayed pure terms. Trace against $(K/4)M^{s-1}$, and use $M^s=T\rho$ for the entropy. Both mass-normalization and Gibbs subtractions are retained. Every faithful density is realized by the positive invertible original input $X_s=D^{-\theta/2}\rho^\theta D^{-\theta/2}$ with $T=1$. Powers and $t\log t$ extend continuously to zero. The actual empty occupation is $q_j=\operatorname{Tr}(\rho J_jJ_j^*)$; for either sign $J_jJ_j^*=I-N_j$, $J_j^*J_j=N_j$, so the other occupation is $1-q_j$. $\square$
+
+## 542. An occupation estimate without a spectral or coherence hypothesis
+
+**lemma 542.1 (physical weighted Hölder bound).** For every complex density $\rho$, every physical jump with $JJ^*+J^*J=I$, $q=\operatorname{Tr}(\rho JJ^*)$ and $0<\theta<1$, $a=1-\theta$,
+
+$$
+\operatorname{Tr}(\rho^aJ\rho^\theta J^*)\le q^a(1-q)^\theta,\qquad
+\operatorname{Tr}(\rho^\theta J\rho^aJ^*)\le q^\theta(1-q)^a.
+$$
+
+Proof. In any complex eigenframe $\rho=U\operatorname{diag}(p_i)U^*$ put $w_{ik}=|(U^*JU)_{ik}|^2$. Scalar weighted Hölder bounds $\sum_{ik}w_{ik}p_i^ap_k^\theta$ by $(\sum w_{ik}p_i)^a(\sum w_{ik}p_k)^\theta=q^a(1-q)^\theta$. Exchange the exponents for the second bound. Zero eigenvalues are allowed. The weights come from the actual jump; they are not independent transition tables. $\square$
+
+Write $C_s=K/2$ and
+
+$$
+r_s=\frac\alpha{C_s}=\frac{4097-4096^a-4096^\theta}{4095B},\qquad 0<r_sB<1.
+$$
+
+The identity is the hyperbolic coefficient identity; strict convexity gives $4096^a+4096^\theta<4097$ and AM–GM gives this sum at least $128>2$. Define
+
+$$
+\begin{aligned}
+f_z(q)&=\frac{zq+1-q-z^aq^a(1-q)^\theta-z^\theta q^\theta(1-q)^a}{1+z},\\
+H(q_w,q_c)&=\log36873-3(\log2)(1-q_w)-12(\log2)(1-q_c),\\
+F_s(q_w,q_c)&=f_8(q_w)+f_{4096}(q_c)-r_sH(q_w,q_c).
+\end{aligned}
+$$
+
+Since $D(\rho\Vert D)=H(q_w,q_c)-S(\rho)$ and $S(\rho)\ge0$, Proposition 541.1 and Lemma 542.1 give $\Phi_s(\rho)\ge C_sF_s(q_w,q_c)$. This is an estimate of the original entropy, paid for by both actual mode energies.
+
+## 543. A continuum certificate and the full complex balanced box
+
+**theorem 543.1 (strict original balanced-occupation sector).** For every real $s\in[5/4,5]$ and every complex $4\times4$ density $\rho$ satisfying $q_w,q_c\in[499/1000,501/1000]$, for either literal exchange sign,
+
+$$
+\Phi_s(\rho)>\frac{413}{50000}>\frac1{125}.
+$$
+
+There is no assumption on eigenvectors, spectrum, multiplicities, rank, marginal coherence, parity or classical decomposition. Equivalently, for every nonzero positive $X$ whose weighted density lies in this box, $\Delta_s(X)>(413/50000)\operatorname{Tr}((GXG)^s)$; faithful densities give the original positive invertible inputs. Singular densities use the continuous extension of the same functionals. Around any faithful density with both occupations strictly inside the box, the sector contains an open set in the full 15-dimensional trace-one Hermitian space.
+
+Proof. Now $\theta,a\in[1/5,4/5]$. Set $\ell=\log2$, $x=8^\theta+8^a$, $P(x)=x^4-32x^2+128$, and
+
+$$
+A_0=\frac{4097[\log36873-(15/2)\ell]}{4095\cdot12\ell}.
+$$
+
+Since $8^\theta8^a=8$, $4096^\theta+4096^a=P(x)$, and exactly
+
+$$
+F_s(1/2,1/2)=F(A_0,x),\qquad F(A,x)=1-A-\frac{x}{18}+\frac{(2A-1)P(x)}{8194}.
+$$
+
+Here $1/2<A_0<16/25$. For a rational upper certificate put $u=4105/32768$, so $36873=32768(1+u)$. The positive atanh series gives $\log2>56/81$, and the alternating logarithm series gives $\log(1+u)<u-u^2/2+u^3/3$. Hence
+
+$$
+A_0<\frac{4097}{4095}\left(\frac58+\frac{u-u^2/2+u^3/3}{12(56/81)}\right)
+=\frac{4128127755915940333}{6454784165928763392}<\frac{16}{25}.
+$$
+
+The lower bound follows from $\log36873>15\log2$. Convexity and symmetry give $4\sqrt2\le x\le2^{3/5}+2^{12/5}<3397/500<7$: for $r_+=1148699/10^6$, exact integer arithmetic gives $r_+^5>2$ and $r_+^3+4r_+^2<3397/500$. On $4\sqrt2\le x\le7$, $P(x)\le P(7)=961<4097$ and $0<P'(x)=4x^3-64x\le924$. For $1/2\le A\le2/3$,
+
+$$
+\partial_AF=-1+P(x)/4097<0,\qquad \partial_xF\le-1/18+924/(3\cdot8194)<0.
+$$
+
+Consequently the entire real exponent interval, including both endpoints, satisfies
+
+$$
+F_s(1/2,1/2)>F(16/25,3397/500)=\frac{1067188718991503}{115228125000000000}>\frac9{1000}.
+$$
+
+For $q\in[499/1000,501/1000]$ and $h(q)=q^a(1-q)^\theta$, weighted AM–GM gives $h(q)\le501/1000$, while
+
+$$
+|h'(q)|=h(q)\left|\frac aq-\frac\theta{1-q}\right|\le\frac{501}{1000}\frac{800}{499}=\frac{2004}{2495}.
+$$
+
+Use $|v-w|\le\max(v,w)$ for nonnegative $v,w$; the exchanged exponents have the same bound. Since $z^a+z^\theta\le z+1$, $|f_z'(q)|\le1+2004/2495<181/100$. Also $r_s(3\ell+12\ell)<5/4$. Moving both occupations from $1/2$ along a segment in the box gives
+
+$$
+F_s(q_w,q_c)>\frac9{1000}-\left(2\frac{181}{100}+\frac54\right)\frac1{1000}=\frac{413}{100000}.
+$$
+
+Finally $K\ge4$, so $C_s\ge2$. Apply §542. $\square$
+
+## 544. A faithful nonreal four-root input and an older-certificate obstruction
+
+**proposition 544.1 (an explicit original input at exponent five).** Let
+
+$$
+H=\tfrac12\begin{pmatrix}1&1&1&1\\1&-1&1&-1\\1&1&-1&-1\\1&-1&-1&1\end{pmatrix},\quad
+U=\operatorname{diag}(1,1,1,i)H,\quad Q=U\operatorname{diag}(1,2,9,10)U^*,\quad \rho_*=Q^5/159082.
+$$
+
+This is faithful with distinct eigenvalues $(1,32,59049,100000)/159082$ and both empty occupations $1/2$. It is neither warm-classical in any basis nor occupation-parity diagonal. Its positive invertible original input is $X_*=D^{-1/10}(Q/159082^{1/5})D^{-1/10}$, with $T=1$. For both physical signs,
+
+$$
+\frac{862086018}{10^9}<\Phi_5(\rho_*)<\frac{862086019}{10^9}.
+$$
+
+Proof. Every diagonal entry of $\rho_*$ is $1/4$. Direct exact multiplication, with $\rho_w=\operatorname{Tr}_c\rho_*$ and $\Pi=Z\otimes Z$, gives
+
+$$
+\|[\rho_*,\rho_w\otimes I]\|_{\rm HS}^2=\frac{22012359877808105}{330810142561662841}>0,\quad
+\|[\rho_*,\Pi]\|_{\rm HS}^2=\frac{6741403145}{6326770681}>0.
+$$
+
+Warm-classical states commute with their own warm marginal tensored with $I$. The spectrum also differs from Gibbs, repeated-middle and two-plus-two spectra. For the native energy identity put $t=2^{1/10}$, $G_0=\operatorname{diag}(1,t^{12},t^3,t^{15})$, $X_0=G_0^{-1}QG_0^{-1}$. In $\mathbb Q[i,t]/(i^2+1,t^{10}-2)$, coefficientwise calculation of the literal jumps and $L$ identifies $[25/(16\cdot159082)]\operatorname{Tr}(Q^4G_0L(X_0)G_0)$ with the two energies of §541; the mixed traces are $\operatorname{Tr}(Q^4JQJ^*)/159082$ and $\operatorname{Tr}(QJQ^4J^*)/159082$. The scalar difference between $G_0$ and $D^{1/10}$ cancels. Each sign is checked separately, retaining CAR anticommutation. Rational root/logarithm enclosures give the displayed interval (diagnostically, $\alpha_5\simeq0.3042015163$, $D(\rho_*\Vert D)\simeq4.6551485932$, energy $\simeq2.2781892789$). $\square$
+
+There is a stronger comparison than failure of exact repeated-middle membership. For the same frame and $M=Q$, let $M_+=U\operatorname{diag}(1,9,9,10)U^*$, $d=59017$, $S=159050$, $f(v)=v\log v$, and $J_+=f(S+9^5)-f(S+2^5)-f(9^5)+f(2^5)$. In the older all-real root-opening notation, $\sum_jk_j=(25/8)(8/9+4096/4097)-\alpha_5\log36873$. Exact rational enclosures give
+
+$$
+\frac{\Delta_5(M_+)-d\sum_jk_j-\alpha_5J_+}{159082}<-\frac14
+$$
+
+(diagnostically $-0.2915962030\ldots$). Here $\Delta_5(M_+)$ means the homogeneous deficit with weighted root $M_+$. Thus even that older exact-anchor first-line certificate is negative; its smaller frame-independent bounds cannot certify this input. The original deficit is positive by §543. This is an obstruction to a certificate, not a counterexample to the original inequality.
+
+## 545. Strict contraction at the unchanged native infinitesimal gate
+
+**corollary 545.1 (static native gate derivative).** At every faithful input covered by Theorem 543.1, let $N_s(X)=\|D^{1/(2s)}XD^{1/(2s)}\|_s$ and
+
+$$
+B_p(B)=\frac{\sinh((1-1/p)B/2)}{\sinh(B/(2p))},\quad
+u(\varepsilon)=\tfrac12\log\frac{B_{s+\varepsilon}(B)}{B_s(B)}.
+$$
+
+Then
+
+$$
+\left.\frac d{d\varepsilon}\log N_{s+\varepsilon}(e^{-u(\varepsilon)L}X)\right|_0
+=-\frac{\Phi_s(\rho)}{s^2\alpha_s^*(B)}<-\frac2{3125}.
+$$
+
+Proof. Direct differentiation gives $u'(0)=1/[4(s-1)\alpha_s^*(B)]$, $\partial_s\log N_s=H_D/(s^2T)$ and $\partial_u\log N_s(e^{-uL}X)|_0=-4E_s/(ss'T)$, with $H_D$ and $E_s$ exactly the homogeneous entropy and energy in §541. Substitution gives $-\Delta_s/(s^2\alpha T)$. The identity $\alpha^{-1}=(B/K)[\coth(B\theta/2)+\coth(Ba/2)]$ and $\coth v\ge1/v$ imply $\alpha\le1/2$. Use $s\le5$ and $\Phi_s>1/125$. $\square$
+
+No invariance of the occupation box along an exponent-changing flow is asserted. Thus this static infinitesimal statement does not integrate to the global sharp norm/time iff. Time remains Wu's physical $u$.
+
+## 546. Attribution, exact evidence and remaining original quantifiers
+
+The supplied research author owns this repo-derived deduction; the publication editor compacts its ordinary proof. Weighted scalar Hölder and entropy nonnegativity are standard. Wu's one-qubit, crossing-range and tracial theorems are inherited. Global marginal sectors, Theorem 39.1 in §39.2 already covers this box at $s=3$; $s=3/2,2$ are not new. XI §§521–533 stop at $25/8$ and impose warm-classical/coherence hypotheses. The fixture at $s=5$ fails warm classicality independently of the exponent. X §§491, 494–495 restrict fields or spectra; XI §534 requires an extremely polarized equatorial warm marginal, whereas the fixture's smaller warm marginal eigenvalue is greater than $1/10$. The CAR warm-occupation sectors of dimension-free occupation transfer Theorem 41.1 and warm occupation boundaries Theorem 65.1 also already contain this box at the cubic exponent. IX Theorem 472.1 and Corollary 472.2 supply an all-real last-mode-classical family. The fixture fails cold classicality as well: $\|[\rho_*,I\otimes\rho_c]\|_{\rm HS}^2=2830587639979399745/640448435999379260176>0$. For this fixture $C\rho_*C$ is its entrywise conjugate, so these nonzero commutators survive the gauge transfer. XI §§539–540 use a different conditional entropy. Earlier existential cold/local-Gibbs results keep their scope; no radius or exhaustive disjointness/literature claim is inferred.
+
+The full proof, author replay, independent audit and independent replay remain in the persistent `dec12-arbitrary-clocks-and-entropy` research workspace. Exact input digests: `wu/proof.txt` SHA-256 `6b1aa26c5e5664794d57f9125e26e82e5e76b6b7653e5868bdd9d889926ca4e3`; `wu/replay.py` SHA-256 `baf356530f7d08ac5b8757605f42053d6a6beabe3f21b65f648706bac69d92af`; `wu/replay-result.json` SHA-256 `1a7eaebf3f101d9722c1ec1908683e47c5fa8a453b7e7198fde5f7ea5a40ed8d`; `wu/source-evidence.json` SHA-256 `a80f476b04ad653b7562a9871967eb8d7331abb91a96bdb165c2088f5ec6b585`; `wu-audit/audit.txt` SHA-256 `f2f7f9a94f2fd85f38ca00fe9ef780c5c1426defcddb723aff019c12bad2f455`; `wu-audit/independent_replay.py` SHA-256 `a533694f73556dfaa6b1b1da71fdb9645285b2978a44211331b38edacf1e2dc3`; `wu-audit/independent-result.json` SHA-256 `908be4006aa53ddcacf6a0732f4ceb8cd5a553ee2797435ff732e83b8456e5c1`. The replay uses exact fractions, a positive tenth-root bracket of denominator $2^{100}$, and logarithms scaled to $1\le y\le2$ with $q=(y-1)/(y+1)$: $\log y=2\sum_{j=0}^{63}q^{2j+1}/(2j+1)$ with positive tail at most $2q^{129}/[129(1-q^2)]$; inversion handles negative logs. Coefficient signs control interval evaluation. Decimal values are diagnostics. The analytic proof establishes the continuum/all-frame theorem; finite replay is corroboration. Production uses the supplied independent audit and one serial native Theory writer, with no additional agent, Oracle or Lean invocation.
+
+Unsettled original obligations remain densities outside this box, exponents outside $[5/4,5]$ except prior coverage, other finite field pairs, more than two modes with arbitrary signs, equality beyond this strict sector, and the full Conjecture 3.14 sharp norm/time iff. The original sufficient program quantifies over every finite signed-spin system, every sign choice, every $1<s<\infty$ and every positive invertible input at its actual cap. This append settles precisely the explicit two-mode slice above. It changes neither entropy nor energy, introduces no passive memory or induction premise, and asserts no Lean/kernel or frozen coverage.
+
+## 追加锚（本行以下为增补区）

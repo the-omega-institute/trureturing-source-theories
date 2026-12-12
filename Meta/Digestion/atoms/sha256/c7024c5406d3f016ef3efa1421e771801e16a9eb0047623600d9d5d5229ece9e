@@ -1,0 +1,30 @@
+**proposition 544.1 (an explicit original input at exponent five).** Let
+
+$$
+H=\tfrac12\begin{pmatrix}1&1&1&1\\1&-1&1&-1\\1&1&-1&-1\\1&-1&-1&1\end{pmatrix},\quad
+U=\operatorname{diag}(1,1,1,i)H,\quad Q=U\operatorname{diag}(1,2,9,10)U^*,\quad \rho_*=Q^5/159082.
+$$
+
+This is faithful with distinct eigenvalues $(1,32,59049,100000)/159082$ and both empty occupations $1/2$. It is neither warm-classical in any basis nor occupation-parity diagonal. Its positive invertible original input is $X_*=D^{-1/10}(Q/159082^{1/5})D^{-1/10}$, with $T=1$. For both physical signs,
+
+$$
+\frac{862086018}{10^9}<\Phi_5(\rho_*)<\frac{862086019}{10^9}.
+$$
+
+Proof. Every diagonal entry of $\rho_*$ is $1/4$. Direct exact multiplication, with $\rho_w=\operatorname{Tr}_c\rho_*$ and $\Pi=Z\otimes Z$, gives
+
+$$
+\|[\rho_*,\rho_w\otimes I]\|_{\rm HS}^2=\frac{22012359877808105}{330810142561662841}>0,\quad
+\|[\rho_*,\Pi]\|_{\rm HS}^2=\frac{6741403145}{6326770681}>0.
+$$
+
+Warm-classical states commute with their own warm marginal tensored with $I$. The spectrum also differs from Gibbs, repeated-middle and two-plus-two spectra. For the native energy identity put $t=2^{1/10}$, $G_0=\operatorname{diag}(1,t^{12},t^3,t^{15})$, $X_0=G_0^{-1}QG_0^{-1}$. In $\mathbb Q[i,t]/(i^2+1,t^{10}-2)$, coefficientwise calculation of the literal jumps and $L$ identifies $[25/(16\cdot159082)]\operatorname{Tr}(Q^4G_0L(X_0)G_0)$ with the two energies of §541; the mixed traces are $\operatorname{Tr}(Q^4JQJ^*)/159082$ and $\operatorname{Tr}(QJQ^4J^*)/159082$. The scalar difference between $G_0$ and $D^{1/10}$ cancels. Each sign is checked separately, retaining CAR anticommutation. Rational root/logarithm enclosures give the displayed interval (diagnostically, $\alpha_5\simeq0.3042015163$, $D(\rho_*\Vert D)\simeq4.6551485932$, energy $\simeq2.2781892789$). $\square$
+
+There is a stronger comparison than failure of exact repeated-middle membership. For the same frame and $M=Q$, let $M_+=U\operatorname{diag}(1,9,9,10)U^*$, $d=59017$, $S=159050$, $f(v)=v\log v$, and $J_+=f(S+9^5)-f(S+2^5)-f(9^5)+f(2^5)$. In the older all-real root-opening notation, $\sum_jk_j=(25/8)(8/9+4096/4097)-\alpha_5\log36873$. Exact rational enclosures give
+
+$$
+\frac{\Delta_5(M_+)-d\sum_jk_j-\alpha_5J_+}{159082}<-\frac14
+$$
+
+(diagnostically $-0.2915962030\ldots$). Here $\Delta_5(M_+)$ means the homogeneous deficit with weighted root $M_+$. Thus even that older exact-anchor first-line certificate is negative; its smaller frame-independent bounds cannot certify this input. The original deficit is positive by §543. This is an obstruction to a certificate, not a counterexample to the original inequality.
+

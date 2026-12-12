@@ -1,0 +1,27 @@
+**lemma 542.1 (physical weighted Hölder bound).** For every complex density $\rho$, every physical jump with $JJ^*+J^*J=I$, $q=\operatorname{Tr}(\rho JJ^*)$ and $0<\theta<1$, $a=1-\theta$,
+
+$$
+\operatorname{Tr}(\rho^aJ\rho^\theta J^*)\le q^a(1-q)^\theta,\qquad
+\operatorname{Tr}(\rho^\theta J\rho^aJ^*)\le q^\theta(1-q)^a.
+$$
+
+Proof. In any complex eigenframe $\rho=U\operatorname{diag}(p_i)U^*$ put $w_{ik}=|(U^*JU)_{ik}|^2$. Scalar weighted Hölder bounds $\sum_{ik}w_{ik}p_i^ap_k^\theta$ by $(\sum w_{ik}p_i)^a(\sum w_{ik}p_k)^\theta=q^a(1-q)^\theta$. Exchange the exponents for the second bound. Zero eigenvalues are allowed. The weights come from the actual jump; they are not independent transition tables. $\square$
+
+Write $C_s=K/2$ and
+
+$$
+r_s=\frac\alpha{C_s}=\frac{4097-4096^a-4096^\theta}{4095B},\qquad 0<r_sB<1.
+$$
+
+The identity is the hyperbolic coefficient identity; strict convexity gives $4096^a+4096^\theta<4097$ and AM–GM gives this sum at least $128>2$. Define
+
+$$
+\begin{aligned}
+f_z(q)&=\frac{zq+1-q-z^aq^a(1-q)^\theta-z^\theta q^\theta(1-q)^a}{1+z},\\
+H(q_w,q_c)&=\log36873-3(\log2)(1-q_w)-12(\log2)(1-q_c),\\
+F_s(q_w,q_c)&=f_8(q_w)+f_{4096}(q_c)-r_sH(q_w,q_c).
+\end{aligned}
+$$
+
+Since $D(\rho\Vert D)=H(q_w,q_c)-S(\rho)$ and $S(\rho)\ge0$, Proposition 541.1 and Lemma 542.1 give $\Phi_s(\rho)\ge C_sF_s(q_w,q_c)$. This is an estimate of the original entropy, paid for by both actual mode energies.
+
