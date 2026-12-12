@@ -1,0 +1,165 @@
+{
+  "all_supported_css_labels_equal": true,
+  "certificate": {
+    "all_nodes_reachable": true,
+    "compressed_bytes": 187903,
+    "edges": 36709,
+    "expanded_bytes": 1723251,
+    "horizons": {
+      "1": 25,
+      "2": 410,
+      "3": 1678,
+      "4": 4082,
+      "5": 4667,
+      "6": 2222,
+      "7": 618,
+      "8": 124,
+      "9": 16,
+      "10": 1
+    },
+    "nodes": 13843,
+    "sha256": "be03c7a1117c00f66f1d7e29dbbc7610c2cd2d64bcec4b167a9d389b2545df33",
+    "volume_leaves": 9909
+  },
+  "constant_fresh_coordinates": [
+    21,
+    34,
+    35,
+    39,
+    52,
+    53,
+    57,
+    70,
+    71,
+    75,
+    88,
+    89
+  ],
+  "fixed_prior": {
+    "complete_modular_fixture_words": 18000,
+    "exact_four": true,
+    "fixtures": [
+      {
+        "complete_words": 2250,
+        "delta": 2,
+        "distinct_full_current_targets": 10,
+        "k": 2,
+        "p": 2
+      },
+      {
+        "complete_words": 2250,
+        "delta": 2,
+        "distinct_full_current_targets": 10,
+        "k": 3,
+        "p": 2
+      },
+      {
+        "complete_words": 2250,
+        "delta": 4,
+        "distinct_full_current_targets": 10,
+        "k": 3,
+        "p": 2
+      },
+      {
+        "complete_words": 2250,
+        "delta": 8,
+        "distinct_full_current_targets": 10,
+        "k": 4,
+        "p": 2
+      },
+      {
+        "complete_words": 2250,
+        "delta": 3,
+        "distinct_full_current_targets": 10,
+        "k": 2,
+        "p": 3
+      },
+      {
+        "complete_words": 2250,
+        "delta": 6,
+        "distinct_full_current_targets": 10,
+        "k": 2,
+        "p": 3
+      },
+      {
+        "complete_words": 2250,
+        "delta": 9,
+        "distinct_full_current_targets": 10,
+        "k": 3,
+        "p": 3
+      },
+      {
+        "complete_words": 2250,
+        "delta": 5,
+        "distinct_full_current_targets": 10,
+        "k": 2,
+        "p": 5
+      }
+    ],
+    "prior_worlds": 2250,
+    "shape_world_counts": [
+      561,
+      561,
+      561,
+      561,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "formalization": false,
+  "full_current_and_full_hodge_risk_lower": {
+    "denominator": 2250,
+    "numerator": 1
+  },
+  "gain_and_higher_coefficient_bockstein_ten_read_zero_error": "inherited Theorem 63.1",
+  "hard_cap": 10,
+  "informative_fresh_coordinates": [
+    2,
+    3,
+    6,
+    7,
+    8,
+    11,
+    12,
+    15,
+    16,
+    17,
+    24,
+    25,
+    26,
+    29,
+    30,
+    42,
+    43,
+    44,
+    47,
+    48,
+    60,
+    61,
+    62,
+    65,
+    66,
+    78,
+    79,
+    80,
+    83,
+    84,
+    90,
+    91,
+    92,
+    93
+  ],
+  "network": false,
+  "physical_edges": 94,
+  "pin": "68c58f89f8ff752eed829672d93f76b2945c5a8a",
+  "prefix_reads": 48,
+  "search_or_solver_imported": false,
+  "source_files_verified": 4,
+  "status": "PASS",
+  "vertices": 78,
+  "writes": false
+}

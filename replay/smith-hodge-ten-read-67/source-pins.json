@@ -1,0 +1,27 @@
+{
+  "commit": "68c58f89f8ff752eed829672d93f76b2945c5a8a",
+  "repository": "/Users/macstudio/omega/trureturing-source-theories",
+  "files": {
+    "source-main.txt": {
+      "repository_path": "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS.md",
+      "sha256": "474937a9343222180168a826ffcc479e86db0c1050de3de7e0723675a7a30717",
+      "bytes": 361960
+    },
+    "source-continuation-i.txt": {
+      "repository_path": "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_I.md",
+      "sha256": "5f5bb5ddfad7991a1a16fde6fb14ba6f318c7439edd79db64f496cc4a0c90aa4",
+      "bytes": 309462
+    },
+    "source-continuation-ii.txt": {
+      "repository_path": "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_II.md",
+      "sha256": "5a2f783f5108ac987974c5ab6141a748a20672ad15e5ec765ff2f2535e3ab64c",
+      "bytes": 16101
+    },
+    "accepted-worlds.json": {
+      "repository_path": "replay/smith-hodge-bounded-error-65/worlds.json",
+      "sha256": "f0f79f5cf0808b1f2cfc56dd0ae43337d47f11d538eacf1e43d75d3cbc3673e1",
+      "bytes": 9086
+    }
+  },
+  "attribution": "The Omega Institute / CC-BY-4.0; antecedent authorship retained"
+}

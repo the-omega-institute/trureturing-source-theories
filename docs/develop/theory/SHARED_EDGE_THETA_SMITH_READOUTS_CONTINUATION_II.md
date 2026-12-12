@@ -74,3 +74,80 @@ Continue the existing [Requests #1067](https://github.com/the-omega-institute/tr
 The supplied independent audit approves the original result; it is context-informed and not blind or model-diverse consensus. This preparation uses the repository's `theory-volume-template` skill, renders that proof, and reruns its supplied checker; it adds no further independent review, Pro judgment or delegated seat. The bound does not settle exact nine-read minimax risk. The existing zero-error caps remain four for $j\le t$, ten for higher gain/Bockstein, and eleven for full current/response on this prefix. Unit syndromes, arbitrary prefixes, other budgets, expected-query bounds and general absolute zero testing remain outside the result. No numerical full ambient $B_2/F$ reconstruction, Lean/kernel verification, official acceptance, literature-wide priority or quantum recovery theorem is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 67. A fixed exact-four prior at the ten-read hard cap
+
+This append extends §65's fixed-world method from nine to ten additional original-coordinate reads for full current and the entire ambient response. Write M for the original volume, C for Continuation I and D for this volume through §66, all pinned at Theory `68c58f89f8ff752eed829672d93f76b2945c5a8a`. C §§55, 61, 63 and D §65 retain their original scopes and attribution.
+
+**theorem 67.1 (Ten-read quantitative full-current and whole-Hodge obstruction).** For every prime $p$, $k\ge2$, $R=\mathbb Z/p^k$, $0\ne\delta\in pR$ and $t=v_p(\delta)$, retain the original simplicial complex $X$, integer $B_1,B_2$, off-mask survivor $u$, connection, conductances and zero extension $i$ of M and C. The original theta mask has rows $(ab,ac,cb,ad,db)$, path lengths $(U,P,L,Q)=(4,5,4,5)$ per row and four shared lower-to-upper verticals: $78$ vertices and $94$ physical edges. Condition on any prescribed C §55 unanimous nonconserved ordered $48$-prefix with reported totals $DF=\delta D_{ab}$: all twenty first segments, then row-wise remaining `ULQUPQ` occurrences of `UPLQULQUPQ`, omitting $U_{ab}[3],Q_{ab}[3]$. Each occurrence uses its next fresh segment; counts are $(2,2,2,2)$ on $ab$, $(3,2,2,3)$ elsewhere, with no vertical read.
+
+An integral mask circulation and its entire received ambient $R$-word are fixed before the private seed. Each continuation query reads a fresh original input coordinate with its known orientation sign. Off-mask substitutions consume the same four-error budget. For either at most four or exactly four static substitutions, every private randomized policy with one uniform almost-sure additional hard cap ten on every legal fixed world has worst-fixed-world error at least $1/2250$ for each of
+
+$$
+ i(z)\bmod p^k,\qquad A_pi(z),\qquad
+ A_p=I+p\Delta_1,\quad \Delta_1=B_1^{\mathsf T}B_1+B_2B_2^{\mathsf T}\pmod{p^k},
+$$
+
+where the second target is the entire original ambient vector, including all off-mask output coordinates. Full current and full response have identical achievable randomized risk-versus-cap functions on this fibre. For every $t<j\le k$, the gain $H(z)\bmod p^j$ and the actual coefficient-Bockstein output $p^{k-j}H(z)[u]$ have inherited zero-error cap ten on the full legal fibre by C §63.1. Thus for $0\le\varepsilon<1/2250$ full current and full response have minimum cap eleven, using the inherited eleven-read upper policy of C §§55, 61; the higher gain/Bockstein targets admit cap ten. The inherited cap four for $j\le t$ is unchanged. These upper policies and zero-error caps are antecedents, not new zero-error results.
+
+*Proof.* Use $T=U+P+L+Q$, $DT=0$, $V=-D(U+P)$ and $H=\sum_e(U_e+Q_e)$. Decrease the reported $U_{ab}$ by $\delta$ and impose its forced verticals to obtain the known conserved comparison $b$. After subtracting $b$, the prefix reports $\delta$ on its two $U_{ab}$ segments and zero elsewhere. Every residue circulation lifts integrally: lift $x=T_{ac},y=T_{ad}$, set $T=(-x-y,x,x,y,y)$, lift $U,P,L$, and define $Q=T-U-P-L$, $V=-D(U+P)$ over $\mathbb Z$. Adding an integral lift of $b$ translates all worlds below to the prescribed prefix without changing coordinates or discrepancies.
+
+Take ten original integral shapes, including all forced verticals, and scale them by $\delta$:
+
+$$
+ Z=0,\quad A=U_{ab}-P_{ab},\quad B=U_{ab}-L_{ab},\quad E=U_{ab}-Q_{ab},\quad
+ C^v_{ij}=U_{ab}-i_{av}-j_{vb},\quad v=c,d,\quad(i,j)=(P,P),(P,L),(L,L).
+$$
+
+Their prefix costs are $(2,2,2,2,4,4,4,4,4,4)$ and gain coefficients $(0,1,1,0,1,1,1,1,1,1)$. Distinct horizontal supports make all ten full residue currents distinct for every nonzero $\delta$, including order two, without division. Among the $46$ fresh mask coordinates, exactly $34$ coordinates $Q^*$ vary across the ten honest shapes. Each has alphabet $\{0,s_q\delta\}$ for a coordinate-specific $s_q\in\{-1,1\}$; the other twelve are identically zero.
+
+For each of $Z,A,B,E$ and every unordered pair of distinct coordinates in $Q^*$, start with the prescribed prefix and honest suffix, then exchange the two letters at precisely that pair. For each of the six saturated detours use its honest suffix. All off-mask received coordinates are zero before translation. This defines a policy-independent prior of $4\binom{34}{2}+6=2250$ complete words, each with its fixed integral input. Every word has exactly four discrepancies: two prefix and two suffix, or four prefix and none. Multiplication by any nonzero $\delta$ preserves these counts because each local two-letter encoding is injective. No world depends on a seed, stopping time or query choice.
+
+Here is the complete finite loss witness for ten physical reads, refining C §55.3's full-current game rather than C §63's scalar game or D §65's ninety-world game. Encode each coordinate's two letters by $0,1$; its ten honest prediction bits define a type. Grouping equal columns gives $16$ types of total capacity $34$. A query consumes one original coordinate of its type, never a path total. Let $r=(2,2,2,2,0,0,0,0,0,0)$. A node $(n,c,h)$ records remaining capacities, clipped suffix discrepancy counts and horizon. Current $i$ is live iff $c_i\le r_i$. A reply $a\in\{0,1\}$ to type $q$ updates
+
+$$
+ n'_q=n_q-1,\qquad c'_i=\min(r_i+1,c_i+\mathbf1_{\mathrm{pred}(q,i)\ne a}),\qquad h'=h-1.
+$$
+
+The compressed certificate in [the ten-read replay packet](../../../replay/smith-hodge-ten-read-67/) has $13{,}843$ reachable nodes, $36{,}709$ directed query edges and $9{,}909$ volume leaves. Every node has at least two live currents and $\sum_q n_q=24+h$. Every nonleaf covers every available type separating live predictions, giving one losing reply child with exactly the displayed update. A volume leaf verifies
+
+$$
+ \sum_{i\ \mathrm{live}}\ \sum_{a=0}^{\min(h,r_i-c_i)}\binom ha>2^h.
+$$
+
+For each live current every adaptive binary mismatch pattern of weight at most its residual budget generates a different length-$h$ transcript. Correct full-current recovery requires disjoint transcript sets for distinct current identities, contradicting that inequality. Early stops can be padded with fresh coordinates and their unchanged output, since $24+h$ coordinates remain. A type constant on live predictions can be simulated with the common honest reply and omitted; this charges no live current. The same applies to the twelve constant mask coordinates and off-mask queries. Omitting these queries only grants more horizon in this lower game. This is not a claim of stochastic irrelevance under every prior. Backward induction proves every certified node losing; the root has the full capacities, $c=0$ and $h=10$.
+
+To realize the game inside the already fixed prior, a live cost-two shape fills its missing part of two suffix flips at unread coordinates of $Q^*$. At most ten informative coordinates were read, leaving at least $34-10=24$, while at most two flips are missing. Saturated detours need no padding. Other queried coordinates were simulated honestly. Hence every such completion is an existing prior member with exactly four errors, and replaying the policy on it follows the same transcript. At a losing leaf two different full-current identities share a transcript, either directly or by the volume argument, so at least one fixed world is misclassified. This also applies when the hard cap is guaranteed only on the prior: every simulated prefix completes inside it, so an eleventh read would already violate that guarantee.
+
+For a randomized policy intersect only the $2250$ probability-one cap events. Almost every seed, including private output randomness, then gives a deterministic cap-ten policy on all prior worlds. Therefore
+
+$$
+ \frac1{2250}\sum_w\Pr_{\rm seed}(\mathrm{error\ on\ fixed}\ w)
+ =\mathbb E_{\rm seed}\!\left[\frac1{2250}\sum_w\mathbf1_{\mathrm{error}(w,\mathrm{seed})}\right]\ge\frac1{2250}.
+$$
+
+Some fixed world has risk at least $1/2250$; its selection may depend on the policy law, never its realized seed. No correctness events are intersected. The exact-four construction proves both error-count conventions and concerns a hard cap, not expected queries.
+
+For the whole ambient response set $G_p=\sum_{a=0}^{k-1}(-p\Delta_1)^a$. On the entire ambient edge module, $G_pA_p=A_pG_p=I-(-p\Delta_1)^k=I\bmod p^k$. A correct full response yields $i(z)$ by $G_p$, while current yields response by $A_p$, with no new query. Since these maps are inverse on the entire ambient module, both conversions preserve each correct/incorrect event. Thus the achievable risks coincide under the identical input-coordinate oracle, received word, prefix and seed. For cycles $x=i(z)$, $A_px-x=B_2(pB_2^{\mathsf T}x)$ on the same complex.
+
+The original $H_1(X;\mathbb Z)=\mathbb Z/p^k[u]$ and original triangle chain $B_2F=p^ku$ give
+
+$$
+ \beta_{p^j}\big((H\bmod p^j)[F\bmod p^j]\big)=p^{k-j}H[u].
+$$
+
+The image of $[F\bmod p^j]$ has exact order $p^j$, so this output is equivalent to $H\bmod p^j$. C §63.1 supplies its ten-read upper policy on the entire prescribed fibre, and C §§55, 61 supply full-current/response cap eleven. These inherited policies with the lower bound prove the claimed error-range separation. Moreover all $2250$ worlds have the same original supported CSS label $i_*[z]=p^{k-1}H(z)[u]$, since their relative gains are $0$ or $\delta$ and $p^{k-1}\delta=0$. The quantitative obstruction lies inside one actual supported CSS class. This asserts no quantum recovery channel or correctability of the whole mask erasure.
+
+## 68. Ten-read sources, exact replay and formalization scope
+
+The new `repo-derived` ordinary-mathematics result is the fixed $2250$-world exact-four prior and its ten-read positive-error transfer. Geometry, normalization, integral lifting, the full-current structural game and eleven-read upper policy are credited to C §§55, 61; higher coefficient-Bockstein acquisition to C §63; the ninety-world bounded-error method and $1/90$ nine-read bound to D §65. The Omega Institute / CC-BY-4.0 and antecedent authorship are retained. No claim of literature-wide priority is made.
+
+The supplied source is `smith/proof.txt`; its independent approval is section B of `one-read-and-smith-audit.txt`. The audit's named receipt defect was corrected by freezing `smith/replay.py` to ten reads and regenerating matching `smith/verification.json`: four pinned payloads verified, PASS. Proof, audit, frozen program and result hashes, and all four pinned payload identities at `68c58f89f8ff752eed829672d93f76b2945c5a8a`, are retained in [source-receipt.json](../../../replay/smith-hodge-ten-read-67/source-receipt.json). M, C and D are mathematical source dependencies. The fourth payload, the existing §65 `worlds.json`, is an antecedent research-reproduction fixture, not an input to the ten-read certificate or prior construction.
+
+Run `python3 -I -B replay/smith-hodge-ten-read-67/replay.py` from the repository, or use its absolute path from any directory. The portable wrapper retains the frozen program verbatim and replaces only its full-source loading block with explicit receipt-only handling. It checks the compressed certificate and all mathematical fields against the corrected frozen result; it does not claim to load or authenticate the four source preimages. No manuscript snapshots are duplicated. The $187{,}903$-byte certificate (about $184$ KiB), SHA-256 `be03c7a1117c00f66f1d7e29dbbc7610c2cd2d64bcec4b167a9d389b2545df33`, expands only in memory. The standard-library checker reconstructs geometry, all $2250$ whole integer words, all node updates, coverage, volume inequalities and reachability; eight prime-power fixtures check $18{,}000$ modular words and the common supported CSS labels. It uses no solver, search, network or writes. Uniformity in all prime powers follows from the proof's injective physical alphabets and integral lifting, not fixture extrapolation. Ambient Hodge and coefficient-Bockstein transfers are symbolic arguments using the pinned original matrices and homology, not a numerical reconstruction of full ambient $B_2,F$.
+
+The exact additional formalization target for [Requests #1067](https://github.com/the-omega-institute/trureturing-requests/issues/1067) is `shared-edge-theta-smith-readouts-continuation-ii`, locator `theorem/67.1`: every translated prescribed prefix; ten-current physical geometry; the policy-independent exact-four prior; certificate/volume induction with fresh-coordinate capacities; completion inside the fixed prior; finite intersection of cap events and integration over seeds; and whole ambient Hodge, actual coefficient-Bockstein and common supported CSS transfers. Search and reuse existing trureturing results before proving missing scope. Native atom IDs are provided by scoped ingestion and publication readback; no Lean/kernel or frozen coverage is claimed here.
+
+The supplied independent approval is context-informed, not blind or model-diverse consensus. This rendering and portable source-loading adaptation add no further independent review or Pro judgment. The later weighted nine-read calculation remains a separate research checkpoint with review pending and is not included. No exact global minimax value, new zero-error theorem, sharp claim at $\varepsilon=1/2250$, unit-syndrome result, arbitrary-prefix optimum, other error budget, expected-query result, general absolute zero-test bound, new spectral-sequence differential or quantum recovery theorem is asserted.
+
+## 追加锚（本行以下为增补区）

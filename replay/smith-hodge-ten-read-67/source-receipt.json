@@ -1,0 +1,40 @@
+{
+  "theory_pin": "68c58f89f8ff752eed829672d93f76b2945c5a8a",
+  "attribution": "The Omega Institute / CC-BY-4.0; antecedent authorship retained",
+  "approved_proof": {
+    "origin": "smith/proof.txt",
+    "bytes": 14537,
+    "sha256": "e003357715abd837a8c15adefb5111c9f16735cd369073183811363e9b0aa2e9"
+  },
+  "independent_audit": {
+    "origin": "one-read-and-smith-audit.txt",
+    "section": "B",
+    "sha256": "928f2011703dcd18ccfe25be19d84c387c934a13a8c425dd2acbf70beb13153b",
+    "verdict": "APPROVE ten-read mathematics; named receipt defect corrected by frozen replay and regenerated verification.json"
+  },
+  "frozen_replay_sha256": "9ca7d4cea43ca28b255070648e81145855a79d81aca31754e785ee589786d28e",
+  "corrected_verification_sha256": "277b5c35f9123056f240521ef362818c2af2eae4d2521caec79645da49e7072c",
+  "frozen_source_preimages_verified": 4,
+  "portable_source_preimages_loaded": 0,
+  "source_dependencies": {
+    "mathematical": [
+      "source-main.txt",
+      "source-continuation-i.txt",
+      "source-continuation-ii.txt"
+    ],
+    "antecedent_research_fixture_only": [
+      "accepted-worlds.json"
+    ],
+    "fourth_payload_required_for_portable_ten_read_replay": false
+  },
+  "portable_adaptation": "Remove only the three-line source-preimage verification loop; retain pinned source identities as receipts. The wrapper omits source_files_verified from mathematical result comparison and output, and explicitly reports zero preimages loaded. All mathematical checker code remains unchanged.",
+  "source_receipt_scope": "Four payload hashes and lengths retain the approved reference identities; portable replay does not authenticate their full preimages. No source snapshots or weighted nine-read fixture included.",
+  "manuscript": {
+    "path": "docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_II.md",
+    "preserved_prefix_bytes": 16101,
+    "preserved_prefix_sha256": "5a2f783f5108ac987974c5ab6141a748a20672ad15e5ec765ff2f2535e3ab64c",
+    "append_sha256": "16ac76d97d962ee2ee40d3c7a33ea283d0a489687657679de04f40b743062f53",
+    "sha256": "968db9b942e32e227b9b8b410d76617c2cc61ed15fa7e3654f7bcef455324c34"
+  },
+  "review_scope": "Supplied section-B approval covers ten-read result; no new independent review is claimed for rendering or portable source-loading adaptation. Weighted nine-read research remains pending and excluded."
+}
