@@ -1,0 +1,26 @@
+**theorem 1265.1 (all phase-discarding environmental encoders).** Let $\mathcal P_V(X)=\Pi X\Pi+\Pi^\perp X\Pi^\perp$. For every environmental CPTP encoder $T_{\rm out}=T_{\rm out}\mathcal P_V$, of any finite output dimension and allowed to depend on $n,m$, recompute the ordinary return from its actual output reference and the same $P,Q$. Uniformly over these encoders, ranks and output dimensions,
+
+$$
+0\le\Delta_T\le\beta,\qquad e_T^2\le2\Delta_T,\qquad
+\frac{\Delta_T}{\Delta}\to0,\qquad\frac{e_T}{\sqrt\Delta}\to0.
+\tag{1265.1}
+$$
+
+All output registers count, and the encoder has no retained-control access. This class includes refinements within the phase spaces, spectral measurement, flag grouping and quantum postprocessing; it excludes encoders preserving the relevant phase coherence.
+
+Proof. Let $\eta_0=T_{\rm out}(\Pi)$ and $\eta_1=T_{\rm out}(\eta)$. The actual output pair is exactly
+
+$$
+\rho_T=(1-\epsilon)b\otimes\eta_0+\epsilon Z_RbZ_R\otimes\eta_1,\qquad
+\sigma_T=(b\otimes\eta_0+Z_RbZ_R\otimes\eta_1)/2.
+$$
+
+These states are classical in the retained $X_R$ basis; the environmental conditionals may be quantum and noncommuting. The actual lifted likelihood $L\otimes I$ commutes with both states, so the inherited coefficient-two theorem VI 470.1 applies to the genuinely recomputed return and gives $e_T^2\le2\Delta_T$. The output pair is a CPTP preparation of (1262.4), with $f_l\mapsto\eta_l$, so actual pair DPI and the unchanged marginal subtraction give $0\le\Delta_T\le\Delta_M=\beta$. Consequently
+
+$$
+e_T/\sqrt\Delta\le\sqrt{2\beta/\Delta}\to0,\qquad
+\Delta_T/\Delta\le\beta/\Delta\to0.
+$$
+
+When $\Delta_T>0$, $e_T^2/\Delta_T\le2$. For $M$ itself (1263.1)–(1263.2) give $e_M^2/\Delta_M\le64\epsilon^2/\log(1/\epsilon)\to0$. No forward transport of a return is used. $\square$
+

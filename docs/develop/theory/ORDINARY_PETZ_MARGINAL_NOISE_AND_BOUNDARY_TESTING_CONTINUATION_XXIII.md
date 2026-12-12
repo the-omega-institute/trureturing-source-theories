@@ -4215,3 +4215,238 @@ The complete author proof and independent `VERDICT: APPROVE.` audit remain in pe
 This theorem uses $N_m\Delta_m\to\Lambda\in(0,\infty)$ and the stated dimension-scale limit. It asserts no finite-$m$ exact dimension law or convergence rate, no assertion that each suboptimal encoder has a ternary gap, no retained-control access, no reference-exact reverse, no coherent-family extension and no Lean/kernel or frozen coverage. The general unrestricted ordinary Petz problem retains its prior scope.
 
 ## 追加锚（本行以下为增补区）
+
+## 1262. A faithful irreducible coherent pair at every environmental rank
+
+This append uses Theory read pin `083131d03947731637f8a985caae1ae197795992` and continues §§1243–1247 after §1261. Traces are ordinary, logarithms natural, and trace norms unhalved. The retained system is $R=\mathbb C^2$; the environment is $E=\mathbb C^n$. The construction obstructs the phase-pinching reduction at genuine vanishing ordinary Petz loss. The precise encoder class is stated in §1265.
+
+**lemma 1262.1 (exact faithful inputs and genuine reverse decoder).** For every integer $n,m\ge2$, both joint inputs and the decoded source below are faithful, the joint ranks are $2n$, and the reference has no nontrivial reducing environmental subspace. The decoder is one source-independent CPTP map, recovers the reference and the genuinely recomputed ordinary return, and has a faithful decoded source.
+
+Proof. Put $a=1/m$, $\epsilon=2^{-m^4}$, $c=1-2\epsilon^2$, $r=1-2\epsilon$. On $E$ let $\Pi=|0\rangle\langle0|$, $V=\Pi-\Pi^\perp$. For $n=2$ take $d_1=1/2$. For $n\ge3$ take $d_1=1/3$, $Z_n=\sum_{j=2}^{n-1}2^{-j}$, and $d_j=2^{-j}/(6Z_n)$ for $j\ge2$. These positive distinct rationals sum to $1/2$. Define
+
+$$
+\begin{aligned}
+D_E&=\operatorname{diag}(d_1,\ldots,d_{n-1}),&T&=\operatorname{diag}(1/2,D_E),\\
+H&=\sum_jd_j(|0\rangle\langle j|+|j\rangle\langle0|),&\tau&=T+aH,\quad G=\sqrt\tau,\\
+\eta&=0\oplus2D_E,&\omega&=(1-\epsilon)\Pi+\epsilon\eta,\\
+b&=(I+cX_R)/2,&W&=|0\rangle\langle0|_R\otimes I+|1\rangle\langle1|_R\otimes V,\\
+\sigma&=W(b\otimes\tau)W^*,&\rho&=W(b\otimes\omega)W^*.
+\end{aligned} \tag{1262.1}
+$$
+
+All input entries are exactly rational. The arrowhead $T^{-1/2}HT^{-1/2}$ has off-diagonal vector $(\sqrt{2d_j})_j$ of norm one, so
+
+$$
+(1-a)T\le\tau\le(1+a)T. \tag{1262.2}
+$$
+
+Thus $b,\tau,\omega,\rho,\sigma$ are faithful densities. If an environmental projection $F$ commutes with $\sigma$, its retained blocks force commutation with $\tau$ and $\tau V$; invertibility gives $[F,V]=0$. The simple spectrum of $D_E$ then makes its $\Pi^\perp$ block diagonal, and the nonzero couplings $ad_j$ force all diagonal entries to equal its $\Pi$ entry. Hence $F=0,I$. Also $\tau\ne V\tau V$, so the reference is nonproduct, including after an environmental basis change. This excludes a head-free product-block representation and every decomposition with a nonzero product-block tail, even after an environmental unitary change of coordinates. Theorem 1244.1 still formally applies by retaining the entire environment as its arbitrary head, with charged dimension $r=n$; that application gives no uniform bound on the whole output dimension as $n$ grows.
+
+The actual marginals, likelihood, return and loss are
+
+$$
+Q=I/2,\quad P=(I+crX_R)/2,\quad L=I+crX_R,\quad
+Y=\sqrt\sigma(L\otimes I)\sqrt\sigma,\quad
+e=\|\rho-Y\|_1,\quad\Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+\tag{1262.3}
+$$
+
+Indeed $\operatorname{Tr}\tau V=0$, $\operatorname{Tr}\omega V=r$. The smaller eigenvalue of $P$ is $u=\epsilon+\epsilon^2(1-2\epsilon)$. No eigenvalue floor is uniform in $n,m$.
+
+Let $M$ have environmental Kraus matrices $|f_0\rangle\langle0|$ and $|f_1\rangle\langle j|$, $1\le j<n$. It is CPTP on all matrices, with entire output dimension two, and
+
+$$
+M\rho=(1-\epsilon)b\oplus\epsilon Z_RbZ_R,\qquad
+M\sigma=b/2\oplus Z_RbZ_R/2. \tag{1262.4}
+$$
+
+Set $U_0=I_R,U_1=Z_R$, $\Pi_0=\Pi,\Pi_1=\Pi^\perp$. The controlled decoder inherited from XVIII §1076 and XXIII §1245 is
+
+$$
+J(Z)=W\left[\sum_{l=0}^1U_l^*Z_{ll}U_l\otimes2G\Pi_lG\right]W^*.
+\tag{1262.5}
+$$
+
+Each $2G\Pi_lG$ is a density since $\operatorname{Tr}\tau\Pi_l=1/2$. This defines a CPTP map on every input by discarding flag coherences. It gives $J(M\sigma)=\sigma$ and $J(Y_M)=Y$, where $Y_M$ uses $M\sigma$ and the same actual $P,Q$. To check cancellation, use $W^*(L\otimes I)W=\sum_lU_l^*LU_l\otimes\Pi_l$ and insert the return block $U_l\sqrt b\,U_l^*LU_l\sqrt b\,U_l^*/2$ into (1262.5). There is no forward-return identity $M(Y)=Y_M$ asserted. Moreover
+
+$$
+J(M\rho)=W(b\otimes\kappa)W^*,\qquad
+\kappa=2G[(1-\epsilon)\Pi+\epsilon\Pi^\perp]G>0. \tag{1262.6}
+$$
+
+The source phase masses $(1-\epsilon,\epsilon)$ differ from the reference masses $(1/2,1/2)$, so the weighted fibre condition §1245.2 fails. $\square$
+
+## 1263. Exact true entropy loss and rank-uniform resolvent bounds
+
+**proposition 1263.1 (true loss tends to zero uniformly in rank).** The pair of §1262 obeys $a^2/8\le\Delta\le3a^2$. Its true removed loss is $\delta$ below, whereas the measured loss $\beta$ is negligible relative to $a^2$, uniformly in $n$.
+
+Proof. Write $h(x)=-x\log x-(1-x)\log(1-x)$ and
+
+$$
+\begin{aligned}
+\beta&=h(u)-h(\epsilon)>0,\\
+\delta_0&=-\log2-\langle0|\log\tau|0\rangle,\\
+\delta_1&=\operatorname{Tr}_{\Pi^\perp}\eta[\log D_E-(\log\tau)_{\Pi^\perp}],\\
+\delta&=(1-\epsilon)\delta_0+\epsilon\delta_1.
+\end{aligned}
+$$
+
+Unitary/product logarithms and the diagonal $\omega$ give exactly
+
+$$
+\begin{aligned}
+D(\rho\Vert\sigma)&=D(\omega\Vert\tau)=\log2-h(\epsilon)+\delta,\\
+D(P\Vert Q)&=\log2-h(u),&\Delta&=\delta+\beta,\\
+\Delta_M&=\beta,&\Delta-\Delta_M&=\delta,\\
+S:=D(M\rho\Vert M\sigma)&=\log2-h(\epsilon),&e_M&=r(1-c^2).
+\end{aligned} \tag{1263.1}
+$$
+
+The last identity follows because the two residual blocks are respectively plus and minus $r(1-c^2)I_R/4$. All mass logarithms and the actual marginal subtraction are retained. Since $u\le2\epsilon$, $u-\epsilon=\epsilon^2r\ge\epsilon^2/2$ and $h'(2\epsilon)\ge\log(1/\epsilon)/2$ for $\epsilon\le1/16$, integration gives
+
+$$
+\tfrac14\epsilon^2\log(1/\epsilon)\le\beta\le\epsilon^2\log(1/\epsilon).
+\tag{1263.2}
+$$
+
+Define the finite positive scalar integrals
+
+$$
+B_n=\sum_jd_j^2\int_0^\infty\frac{ds}{(s+1/2)^2(s+d_j)},\qquad
+C_n=\sum_j2d_j^3\int_0^\infty\frac{ds}{(s+d_j)^2(s+1/2)}.
+$$
+
+Since $\sum d_j=1/2$, $d_j\le1/2$ and $\sum d_j^2\ge1/9$,
+
+$$
+2/9\le2\sum_jd_j^2\le B_n\le1/2,\qquad0<C_n\le4\sum_jd_j^2\le1.
+\tag{1263.3}
+$$
+
+For the lower $B_n$ bound replace $s+d_j$ by $s+1/2$; for the upper use $s+d_j\ge2d_j(s+1/2)$ and $\int_0^\infty(s+1/2)^{-3}ds=2$. For $C_n$ use $(s+1/2)^{-1}\le2$ and integrate $(s+d_j)^{-2}$.
+
+Let $R_0=(T+sI)^{-1}$, $R_a=(\tau+sI)^{-1}$. The exact identity
+
+$$
+R_a-R_0=-aR_0HR_0+a^2R_0HR_aHR_0
+$$
+
+has linear term of zero trace against both $\Pi$ and $\eta$. Integrating the logarithm formula, (1262.2) gives $R_0/(1+a)\le R_a\le R_0/(1-a)$ and therefore
+
+$$
+\frac{a^2B_n}{1+a}\le\delta_0\le\frac{a^2B_n}{1-a},\qquad
+\frac{a^2C_n}{1+a}\le\delta_1\le\frac{a^2C_n}{1-a}. \tag{1263.4}
+$$
+
+The positive quadratic integrands have exactly the displayed traces. Thus $\delta\ge(15/16)(2/9)(2/3)a^2=5a^2/36>a^2/8$ and $\delta\le2a^2$. Equation (1263.2) gives $\beta\le a^2$ and $\beta/a^2\le m^6\log2\,2^{-2m^4}\to0$. For instance $2^k\ge k^2$ for integers $k\ge4$ suffices. These prove all bounds without a smallest-$d_j$ factor. $\square$
+
+## 1264. Genuine residual scale and divergent faithful decoded-source entropy
+
+**theorem 1264.1 (faithful small-loss obstruction).** For every sequence of ranks $n=n_m\ge2$, including diverging ranks, the actual pair satisfies
+
+$$
+\Delta\to0,\qquad
+\frac49\le\liminf\frac{e^2}{\Delta}\le\limsup\frac{e^2}{\Delta}\le4,\qquad
+\chi_{\rm dec}:=D(\rho\Vert J(M\rho))\to\infty.
+\tag{1264.1}
+$$
+
+The source-decoding trace error has the same nonzero $\sqrt\Delta$ order. Every finite point is faithful; no universal finite $K$ bounds $\chi_{\rm dec}$ by either $K\Delta$ or $K(\Delta-\Delta_M)$ on this family.
+
+Proof. Set $v=\sqrt2G|0\rangle$, $\kappa_0=|v\rangle\langle v|=2G\Pi G$, $g=\Pi^\perp G|0\rangle$, $e_0=\|\Pi-\kappa_0\|_1$. Since $\|v\|=1$, the pure-state trace formula gives
+
+$$
+e_0^2=4(1-2G_{00}^2)=8\|g\|^2\ge2a^2\sum_jd_j^2\ge2a^2/9.
+\tag{1264.2}
+$$
+
+For the inequality, the off-diagonal column of $G^2=\tau$ is $a(d_j)_j=(G_{00}I+\Pi^\perp G\Pi^\perp)g$; both summands have norm at most one. Jensen's scalar exponential inequality in a $\tau$ eigenbasis gives $G_{00}\ge\exp(\langle0|\log\tau|0\rangle/2)$, hence $2G_{00}^2\ge e^{-\delta_0}$ and
+
+$$
+e_0^2\le4\delta_0. \tag{1264.3}
+$$
+
+After undoing $W$ and using the $X_R$ eigenbasis, $\sqrt bX_R\sqrt b=bX_R$ gives the exact actual residual
+
+$$
+e=(1-\epsilon^2)\|\omega-\tau-crGVG\|_1+
+\epsilon^2\|\omega-\tau+crGVG\|_1. \tag{1264.4}
+$$
+
+The matrices $\tau\pm crGVG$ are normalized densities. Also $\|GVG\|_1\le1$, $\|\omega-\Pi\|_1=2\epsilon$, $1-cr\le2\epsilon+2\epsilon^2$, so comparison with $\Pi-(\tau+GVG)=\Pi-\kappa_0$ gives $|e-e_0|\le8\epsilon$. In fact $e\ge a/3$, $e^2/\Delta\ge1/27$ at every finite point: $8\epsilon\le a/12$ follows from $2^{m^4}\ge m^8\ge96m$. For the asymptotic lower bound, (1263.4) gives
+
+$$
+\Delta/a^2\le(1+\epsilon)/(2(1-a))+\beta/a^2\longrightarrow\text{at most }1/2,
+$$
+
+while (1264.2) gives $\liminf e^2/a^2\ge2/9$. For the upper bound use $\Delta\ge(1-\epsilon)\delta_0$, (1264.3), $\delta_0\ge2a^2/[9(1+a)]$ and $|e-e_0|\le8\epsilon$. All errors are uniform in rank. Convex decompositions in (1262.6) similarly give $|\|\rho-J(M\rho)\|_1-e_0|\le4\epsilon$.
+
+To prove entropy divergence, measure $\omega,\kappa$ by $F=I-|v\rangle\langle v|$ and $I-F$. The decoded probability $q=\operatorname{Tr}F\kappa$ obeys $0<q\le\epsilon$, whereas the source probability obeys $p=\operatorname{Tr}F\omega\ge(1-\epsilon)e_0^2/4\ge(1-\epsilon)a^2/18$. Binary DPI yields
+
+$$
+\chi_{\rm dec}=D(\omega\Vert\kappa)\ge p\log(1/q)-h(p)
+\ge(1-\epsilon)m^2\log2/18-\log2\longrightarrow\infty.
+\tag{1264.5}
+$$
+
+Thus small true loss and faithfulness cannot pay this source entropy. Also $S\to\log2$, so $S/\Delta\to\infty$. The product auxiliary source with controlled-coordinate retained marginal $b$ is $\sigma$ itself; its entropy from the actual source is $S+\delta\to\log2$, not the removed loss $\delta$. This preserves §1245's fibre theorem and identifies its missing phase charge. $\square$
+
+## 1265. The full quantum-output phase-pinching class loses the scale
+
+**theorem 1265.1 (all phase-discarding environmental encoders).** Let $\mathcal P_V(X)=\Pi X\Pi+\Pi^\perp X\Pi^\perp$. For every environmental CPTP encoder $T_{\rm out}=T_{\rm out}\mathcal P_V$, of any finite output dimension and allowed to depend on $n,m$, recompute the ordinary return from its actual output reference and the same $P,Q$. Uniformly over these encoders, ranks and output dimensions,
+
+$$
+0\le\Delta_T\le\beta,\qquad e_T^2\le2\Delta_T,\qquad
+\frac{\Delta_T}{\Delta}\to0,\qquad\frac{e_T}{\sqrt\Delta}\to0.
+\tag{1265.1}
+$$
+
+All output registers count, and the encoder has no retained-control access. This class includes refinements within the phase spaces, spectral measurement, flag grouping and quantum postprocessing; it excludes encoders preserving the relevant phase coherence.
+
+Proof. Let $\eta_0=T_{\rm out}(\Pi)$ and $\eta_1=T_{\rm out}(\eta)$. The actual output pair is exactly
+
+$$
+\rho_T=(1-\epsilon)b\otimes\eta_0+\epsilon Z_RbZ_R\otimes\eta_1,\qquad
+\sigma_T=(b\otimes\eta_0+Z_RbZ_R\otimes\eta_1)/2.
+$$
+
+These states are classical in the retained $X_R$ basis; the environmental conditionals may be quantum and noncommuting. The actual lifted likelihood $L\otimes I$ commutes with both states, so the inherited coefficient-two theorem VI 470.1 applies to the genuinely recomputed return and gives $e_T^2\le2\Delta_T$. The output pair is a CPTP preparation of (1262.4), with $f_l\mapsto\eta_l$, so actual pair DPI and the unchanged marginal subtraction give $0\le\Delta_T\le\Delta_M=\beta$. Consequently
+
+$$
+e_T/\sqrt\Delta\le\sqrt{2\beta/\Delta}\to0,\qquad
+\Delta_T/\Delta\le\beta/\Delta\to0.
+$$
+
+When $\Delta_T>0$, $e_T^2/\Delta_T\le2$. For $M$ itself (1263.1)–(1263.2) give $e_M^2/\Delta_M\le64\epsilon^2/\log(1/\epsilon)\to0$. No forward transport of a return is used. $\square$
+
+## 1266. Closed two-qubit formulas and exact asymptotics
+
+**corollary 1266.1 (the rank-two environment subfamily).** For $n=2$ the genuine score tends to two, and $\chi_{\rm dec}=(\log2)m^2/4+o(m^2)$.
+
+Proof. Here $\tau=(I+aX_E)/2$. Put $s=\sqrt{1-a^2}$; direct two-dimensional functional calculus in the formulas above gives
+
+$$
+\begin{aligned}
+\delta&=-\tfrac12\log(1-a^2),&\Delta&=\delta+h(u)-h(\epsilon),\\
+e&=(1-\epsilon^2)\sqrt{a^2+r^2(1-cs)^2}+\epsilon^2\sqrt{a^2+r^2(1+cs)^2},\\
+\kappa&=(I+aX_E+rsZ_E)/2.
+\end{aligned}
+$$
+
+Set $R_*=(a^2+r^2s^2)^{1/2}$, $\lambda_\pm=(1\pm R_*)/2$, $w_*=(1-r^2s/R_*)/2$. Spectral evaluation gives
+
+$$
+\chi_{\rm dec}=-h(\epsilon)-(1-w_*)\log\lambda_+-w_*\log\lambda_-.
+$$
+
+Since $w_*=a^2/4+O(a^4+\epsilon)$, $\lambda_-=\epsilon(1-a^2)(1+O(\epsilon))$ and $\log(1/\epsilon)=m^4\log2$, the stated entropy asymptotic follows. The source entropy and $\lambda_+$ contribution have lower order. The displayed exact residual and $\delta\sim a^2/2$, $\beta=o(a^2)$ give $e^2/\Delta\to2$, $e/\sqrt\Delta\to\sqrt2$ and $\delta/\Delta\to1$. These are finite radical/logarithm expressions in exact rational inputs; for stable evaluation one may use $\lambda_-=\epsilon(1-\epsilon)(1-a^2)/\lambda_+$. $\square$
+
+## 1267. Attribution, audit pins and the remaining unrestricted question
+
+The Omega Institute's existing authorship and CC-BY-4.0 license remain. Base Definition 2.1 and Open Problem 8.1 supply the ordinary return and unrestricted $C(2)$ question. XVIII §1076 and XXIII §§1245–1246 supply the controlled decoder and entropy-relative fibre route; its singular boundary fixture is antecedent. VI §§535–541 already establish sharp square-root decoding order, and VI 470.1 supplies the retained-classical coefficient two used here. The present research contribution is their fully faithful irreducible arbitrary-rank boundary at true $\Delta\to0$, divergent finite decoded-source entropy and uniform failure of the specified entire phase-pinching class. It does not claim a first square-root decoder counterexample or alter the original multiscale results §§1248–1261.
+
+Compact publication of the retained research source `petz/obstruction.txt` (SHA-256 `0d92083aaaff4dabdd254e7e1019e939bec7fca5bd18367ed74256118eec0884`), independently reviewed in `petz-audit/audit.txt` (SHA-256 `3055791cb9b14ad0a5e5517421fa89233ec58344a58a11b500b6ed3b987cd534`). The audit approves the mathematical core subject to the exact §1244 all-head wording qualification, adopted in §1262 and explicitly authorized by the caller marker. Irreducibility concerns the reference and the common pair, not the source alone: rho has its two product phase flags. No uniform quantitative irreducibility gap or positive eigenvalue floor is assumed. The caller marker pins these exact files before publication. The long source and audit remain byte-retained; the compact source preserves their physical inputs, entropy subtractions, loss and output quantifiers.
+
+There is no above-six seed: the two-qubit score tends to two and every rank sequence has limsup at most four. This neither refutes XXII hypothesis 1183.1 nor settles unrestricted $C(2)=6$. It gives no arbitrary-compression or all-environmental-encoder obstruction: the identity encoder preserves the coherence. It does not assert a Gaussian/dimension law, external priority, Lean/kernel verification or frozen coverage. Exact analytic proofs establish the quantifiers; the author's finite numerical diagnostics are corroboration. Long original research and independent audit bytes remain in persistent research storage. This publisher uses their approved scope and one serial native writer, with no Lean, Oracle or additional agent.
+
+## 追加锚（本行以下为增补区）

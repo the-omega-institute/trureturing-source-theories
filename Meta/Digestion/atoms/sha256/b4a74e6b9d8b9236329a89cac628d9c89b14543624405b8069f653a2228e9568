@@ -1,0 +1,62 @@
+**proposition 1263.1 (true loss tends to zero uniformly in rank).** The pair of §1262 obeys $a^2/8\le\Delta\le3a^2$. Its true removed loss is $\delta$ below, whereas the measured loss $\beta$ is negligible relative to $a^2$, uniformly in $n$.
+
+Proof. Write $h(x)=-x\log x-(1-x)\log(1-x)$ and
+
+$$
+\begin{aligned}
+\beta&=h(u)-h(\epsilon)>0,\\
+\delta_0&=-\log2-\langle0|\log\tau|0\rangle,\\
+\delta_1&=\operatorname{Tr}_{\Pi^\perp}\eta[\log D_E-(\log\tau)_{\Pi^\perp}],\\
+\delta&=(1-\epsilon)\delta_0+\epsilon\delta_1.
+\end{aligned}
+$$
+
+Unitary/product logarithms and the diagonal $\omega$ give exactly
+
+$$
+\begin{aligned}
+D(\rho\Vert\sigma)&=D(\omega\Vert\tau)=\log2-h(\epsilon)+\delta,\\
+D(P\Vert Q)&=\log2-h(u),&\Delta&=\delta+\beta,\\
+\Delta_M&=\beta,&\Delta-\Delta_M&=\delta,\\
+S:=D(M\rho\Vert M\sigma)&=\log2-h(\epsilon),&e_M&=r(1-c^2).
+\end{aligned} \tag{1263.1}
+$$
+
+The last identity follows because the two residual blocks are respectively plus and minus $r(1-c^2)I_R/4$. All mass logarithms and the actual marginal subtraction are retained. Since $u\le2\epsilon$, $u-\epsilon=\epsilon^2r\ge\epsilon^2/2$ and $h'(2\epsilon)\ge\log(1/\epsilon)/2$ for $\epsilon\le1/16$, integration gives
+
+$$
+\tfrac14\epsilon^2\log(1/\epsilon)\le\beta\le\epsilon^2\log(1/\epsilon).
+\tag{1263.2}
+$$
+
+Define the finite positive scalar integrals
+
+$$
+B_n=\sum_jd_j^2\int_0^\infty\frac{ds}{(s+1/2)^2(s+d_j)},\qquad
+C_n=\sum_j2d_j^3\int_0^\infty\frac{ds}{(s+d_j)^2(s+1/2)}.
+$$
+
+Since $\sum d_j=1/2$, $d_j\le1/2$ and $\sum d_j^2\ge1/9$,
+
+$$
+2/9\le2\sum_jd_j^2\le B_n\le1/2,\qquad0<C_n\le4\sum_jd_j^2\le1.
+\tag{1263.3}
+$$
+
+For the lower $B_n$ bound replace $s+d_j$ by $s+1/2$; for the upper use $s+d_j\ge2d_j(s+1/2)$ and $\int_0^\infty(s+1/2)^{-3}ds=2$. For $C_n$ use $(s+1/2)^{-1}\le2$ and integrate $(s+d_j)^{-2}$.
+
+Let $R_0=(T+sI)^{-1}$, $R_a=(\tau+sI)^{-1}$. The exact identity
+
+$$
+R_a-R_0=-aR_0HR_0+a^2R_0HR_aHR_0
+$$
+
+has linear term of zero trace against both $\Pi$ and $\eta$. Integrating the logarithm formula, (1262.2) gives $R_0/(1+a)\le R_a\le R_0/(1-a)$ and therefore
+
+$$
+\frac{a^2B_n}{1+a}\le\delta_0\le\frac{a^2B_n}{1-a},\qquad
+\frac{a^2C_n}{1+a}\le\delta_1\le\frac{a^2C_n}{1-a}. \tag{1263.4}
+$$
+
+The positive quadratic integrands have exactly the displayed traces. Thus $\delta\ge(15/16)(2/9)(2/3)a^2=5a^2/36>a^2/8$ and $\delta\le2a^2$. Equation (1263.2) gives $\beta\le a^2$ and $\beta/a^2\le m^6\log2\,2^{-2m^4}\to0$. For instance $2^k\ge k^2$ for integers $k\ge4$ suffices. These prove all bounds without a smallest-$d_j$ factor. $\square$
+
