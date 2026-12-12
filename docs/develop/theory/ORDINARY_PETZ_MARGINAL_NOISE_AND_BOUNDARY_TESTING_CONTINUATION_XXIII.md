@@ -2786,3 +2786,553 @@ The separate `six-bound.txt` and `two-projections.txt` are not published as nove
 Research author: the independently assigned petz research seat, 12 December 2026. Theory comparisons use immutable `8d87be68f9f2ed17b8799411fafba68c58151c61`. The full supplied proof is retained in the persistent research workspace at `dec12-marginal-and-exact/petz/proof.txt`, SHA-256 `d6e89b123f344cfbff96c3731cd1d5a5332898e5ede86243ba386db63f897fc5`. This is an ordinary analytical Theory result; no Lean/kernel, frozen or full-conjecture acceptance is claimed. The transverse proof is retained at `dec12-marginal-and-exact/petz-transverse/proof.txt`, SHA-256 `38ede13dd31a83689b088371f137b0949e860cfe529857ad654e6ac665c255b7`, approved by `new-audit/audit.txt`.  Independently APPROVED in `petz-second-audit/controlled-species-verdict.txt` (SHA-256 `47b7f25365fee4762626a3f44ac4856731cdb6673980f79a131e756fb8c2c791`), `new-audit/audit.txt` (SHA-256 `cb4cfb652049287a5cafcde2d42e8234ba065759b9b3cd9d694bd73fcf48fe2f`). Existing manuscript and atom bytes are preserved.
 
 ## 追加锚（本行以下为增补区）
+
+## 1241. Nonproduct sources in the controlled spectral measurement fibre
+
+This extends §1238's source sector at the actual ordinary Petz loss; the controlled reference and the charged head remain explicit. The notation and complete proof below are supplied by the Petz research author at immutable Theory pin `3472de2ad6214a9a769b006ce3b4c710349bfa9a`. Pinsker, the controlled spectral decoder, and the bounded flag grouping are inherited ingredients. Literature status is `repo-derived` relative to those stated antecedents; no external priority is asserted.
+
+**theorem 1241.1 (exact source-fibre debit and conditional strict-score localization).** In the finite supported qubit setting, let the reference have the controlled species form (2) below and let the actual source satisfy the measured-block condition (7), with matching species masses and arbitrary positive-compatible cross-head/species coherences. With the actual retained $P,Q$ and ordinary return recomputed after the physical environmental channel, the auxiliary controlled source $\rho_0$ satisfies $\chi=D(\rho\Vert\rho_0)=\Delta-\Delta_M$. The decoder reconstructs the actual source within $\sqrt{2\chi}+t\sqrt S$, exactly recovers the reference and genuine return, and has output environment dimension at most $r+K(t)$. Under the explicit entropy budget and small true-loss debit in (16),(18),(19), a supplied score above $6+\eta$ localizes above $6+\eta/2$. With no head, (17) supplies the stated whole-environment budget. The refined head/tail estimate (21a), its small-tail-mass corollary, and the quantified obstruction (23)–(25) have exactly the hypotheses below. No above-six seed is assumed or exhibited.
+
+Proof. Complete author text follows; its own internal numbering is local to this proof.
+
+```text
+ORDINARY PETZ LOCALIZATION WITH NONPRODUCT SOURCES IN A CONTROLLED
+SPECTRAL MEASUREMENT FIBER
+12 December 2026. Ordinary finite-dimensional mathematics.
+
+READ PIN AND THE PREVIOUSLY OPEN INFERENCE
+
+All shared Theory reads were from /Users/macstudio/omega/trureturing-source-
+theories at HEAD 3472de2ad6214a9a769b006ce3b4c710349bfa9a, checked before
+reading. No repository mutation, Lean, Oracle, or additional agent was used.
+The recent prior was read first: XXIII 1221--1240, especially 1238 and
+1231--1235, and the author/audit records in dec12-marginal-and-exact.
+The older source-coherence statement XVI Proposition 1018.2 was also read.
+
+The new inference is an actual bounded-output CPTP localization theorem
+for a larger source sector than XXIII 1238 (the recent controlled-species
+delivery referred to as #1299 in the brief). Only the reference and an
+auxiliary source have the controlled product form. The actual source may
+have arbitrary cross-species/head coherences and arbitrary nonproduct
+correlations inside a species, subject to the measured-block condition
+(7). Its departure from the auxiliary source has an EXACT entropy debit
+chi, including for a coherent reference. The ordinary reference decoder
+then has error at most sqrt(2 chi), and chi is part of the TRUE loss,
+not a reference eigenvalue floor or an unscaled norm tolerance.
+
+The six-threshold conclusion has an explicit small chi/Delta condition.
+An entire environment is compressed when there is no unrepresented head
+and the stated retained-entropy/loss ratio is bounded. No above-six seed
+is assumed or constructed. The arbitrary coherent-reference/head problem
+and unrestricted C(2)=6 remain open. A sharp quantified example below
+also shows why chi=o(Delta) cannot simply be inferred for all actual
+pairs, even at a fixed faithful reference.
+
+1. CONVENTIONS AND THE PINNED INGREDIENT
+
+All spaces are finite; R=C^2. Logs are natural, ||.||_1 is unhalved, and
+all inverse powers and logarithms are supported. For actual normalized
+rho,sigma with supp rho contained in supp sigma, set
+
+ P=Tr_E rho, Q=Tr_E sigma>0, L=Q^(-1/2) P Q^(-1/2),
+ Y=sqrt(sigma)(L tensor I)sqrt(sigma),
+ e=||rho-Y||_1, Delta=D(rho||sigma)-D(P||Q).                 (1)
+
+Only Q is inverted; P and global states may be singular. There is no
+uniform positive spectral minimum. If Q has rank one, the joint states
+live on that retained line, P=Q, Y=sigma, and e^2<=2 Delta; such inputs
+are irrelevant to a strict score above six.
+
+The following is the pinned XXIII 1238 Theorem A and its proof, used
+as an ingredient, not claimed anew. Suppose
+
+ rho_0=A_h direct-sum direct-sum_j theta_j W_j(a_j tensor tau_j)W_j*,
+ sigma=B_h direct-sum direct-sum_j theta_j W_j(b_j tensor tau_j)W_j*,
+ W_j=F_j tensor I+G_j tensor V_j, F_j+G_j=I_R,             (2)
+
+where F_j,G_j are rank-one orthogonal projections, V_j is unitary,
+tau_j,a_j,b_j are densities, D(a_j||b_j)<infinity, theta_j>0,
+Theta=sum theta_j<=1, Tr A_h=Tr B_h=1-Theta. Put r=dim E_h and
+
+ S=sum_j theta_j D(a_j||b_j).
+
+For 0<t<=1 define
+
+ d(t)=1/(1+exp(256/t^2)),
+ H(t)=1+(ceil(128 sqrt(3)/t^2)+1)^3,
+ J(t)=(ceil(12 sqrt(3)/(t d(t)))+1)^3,
+ K(t)=1+H(t)J(t).                                         (3)
+
+There is ONE environmental CPTP encoder C=id_R tensor T with output
+environment dimension at most r+K(t), and a common completed JOINT
+CPTP decoder D, such that the actual recomputed return Y_C satisfies
+
+ D(C sigma)=sigma, D(Y_C)=Y,
+ ||rho_0-D(C rho_0)||_1<=t sqrt(S),
+ 0<=Delta_C<=Delta_0,
+ ||C rho_0-Y_C||_1>=||rho_0-Y||_1-t sqrt(S).                (4)
+
+Here P,Q,L in (4) are those of rho_0,sigma, and
+Delta_0=D(rho_0||sigma)-D(P||Q). The encoder is the controlled spectral
+measurement, followed by deterministic flag grouping, retaining the
+actual head. It discards all cross-summand operators.
+
+Two exact facts from the pinned proof matter. If
+V_j=sum_l z_jl Pi_jl, set w_jl=Tr tau_j Pi_jl and
+U_jl=F_j+z_jl G_j. The spectral output blocks of (2) are
+theta_j w_jl U_jl a_j U_jl* and theta_j w_jl U_jl b_j U_jl*.
+The spectral decoder on a flag X_jl prepares
+
+ W_j[U_jl* X_jl U_jl tensor
+       sqrt(tau_j)Pi_jl sqrt(tau_j)/w_jl]W_j*.             (5)
+
+It recovers rho_0,sigma and the genuinely recomputed spectral return
+exactly, for arbitrary L, with no likelihood/control alignment. It also
+preserves the joint relative entropy of rho_0,sigma exactly. Zero w
+outcomes have zero actual matrices and can be assigned to another flag.
+
+In grouping qubit reference flags b_i with weights p_i, b_G is their
+weighted mean. The decoder branches are sqrt(p_i/p_G) B_i, with
+B_i=sqrt(b_i)b_G^(-1/2); a reset on the orthogonal support completes a
+CPTP map. For EVERY positive L,
+
+ B_i sqrt(b_G)Lsqrt(b_G)B_i*=sqrt(b_i)Lsqrt(b_i).            (6)
+
+Thus reverse recovery is exact even when forward return transport fails.
+The flag count (3) and source error in (4) use the pinned sharp qubit
+reference Pinsker constant
+ D(a||b)>=log((1-s)/s)/(4(1-2s)) ||a-b||_1^2,
+ s=lambda_min(b), with continuous value 1/2 at s=1/2.
+It puts all nearly pure references into one group, then groups regular
+reference Bloch vectors and source differences at scale sqrt(S).
+This gives the finite cap without a source entropy ceiling, species
+count, phase count, spectral floor, or a bound on ||L||. For completeness,
+the sharp constant follows by convexity of f(sqrt(v)), where
+f(z)=((1+z)log(1+z)+(1-z)log(1-z))/2: its derivative in v is
+atanh(sqrt(v))/(2sqrt(v)), an increasing function. Its tangent at
+(1-2s)^2 is exactly the displayed inequality. For pure b, finite
+entropy forces a=b. We use this established grouping with its actual
+source-entropy S; we do not replace S by Delta without a proof below.
+
+2. THE LARGER SOURCE SECTOR
+
+Fix the actual reference sigma in (2). The actual source rho is NOT
+required to reduce on E=E_h direct-sum direct-sum_j E_j. Assume its
+diagonal head block is A_h, its diagonal j block has trace theta_j,
+and write that block as theta_j W_j x_j W_j*, where x_j is ANY density
+on R tensor E_j. Across these blocks rho can have arbitrary entries
+consistent with positivity and its supported finite entropy.
+
+The only within-species source condition is that there is a qubit
+density a_j with, for every spectral projector of V_j,
+
+ Tr_E[(I tensor Pi_jl)x_j(I tensor Pi_jl)]=w_jl a_j.
+                                                               (7)
+
+No product assumption on x_j is made. Summing (7) gives Tr_E x_j=a_j.
+No condition Tr_R x_j=tau_j is imposed: that environmental marginal
+may differ coherently from tau_j. Degenerate phase spaces may contain
+arbitrary correlations that their trace in (7) does not see. There
+is no bound on their dimension. Source coherences between species and
+the head are not constrained separately.
+
+Define rho_0 by (2) using these a_j and the actual A_h. Define
+
+ chi=D(rho||rho_0).                                        (8)
+
+It is finite under the stated assumptions, as proved below. This is an
+actual, computable entropy charge, not a presumed approximation error.
+
+THEOREM 1 (exact debit and source reconstruction).
+For EVERY such actual pair, at its true P,Q,L, and EVERY 0<t<=1, the
+same physical encoder and decoder supplied by (3)--(6) obey
+
+ C rho=C rho_0, P_0=P, Q_C=Q, P_C=P,
+ D(C sigma)=sigma, D(Y_C)=Y,
+ Delta_0=Delta-chi>=0,
+ 0<=Delta_C<=Delta-chi,
+ ||rho-D(C rho)||_1<=sqrt(2 chi)+t sqrt(S),
+ e_C>=e-sqrt(2 chi)-t sqrt(S),
+ dim E'<=r+K(t).                                          (9)
+
+All Y_C and Delta_C are recomputed from C rho,C sigma. In particular
+Delta-chi is the loss immediately after the controlled spectral
+measurement; chi is EXACTLY its entropy debit for the actual pair.
+The reconstruction decoder is a proof device acting jointly on R,E';
+the encoder acts on E alone and identically on the two labels.
+
+More explicitly, let P_split be the environmental pinching into the
+head and species and put nu_j=Tr_R x_j. Then
+
+ chi=D(rho||P_split rho)
+       +sum_j theta_j [ I(R:E)_(x_j)+D(nu_j||tau_j) ],     (10)
+
+where I(R:E)_x=D(x||x_R tensor x_E). Every term is nonnegative. Thus
+(9) quantifies both cross-head/species coherence and non-controlled
+within-species residual at the true physical loss scale.
+
+PROOF.
+First consider supports. Finite D(rho||sigma) implies supported head
+and species blocks. In the controlled coordinates x_j is supported
+on supp b_j tensor supp tau_j, hence a_j is supported on b_j and
+D(a_j||b_j)<infinity. Positivity of any bipartite density confines it
+to the tensor product of its marginal supports: if a vector is in
+the kernel of a marginal, the corresponding positive diagonal
+compression has zero trace, so its square-root rows and columns
+vanish. Consequently
+ supp x_j subset supp a_j tensor supp nu_j
+          subset supp a_j tensor supp tau_j.
+Pinching also gives supp rho subset supp(P_split rho); for example
+rho<=m P_split rho for m nonzero summands. Hence supp rho subset
+supp rho_0. Every relative entropy below is finite on its support.
+
+In controlled coordinates,
+ log(a_j tensor tau_j)-log(b_j tensor tau_j)
+      =(log a_j-log b_j) tensor I
+on the source support. Trace pairing this expression against x_j
+depends only on Tr_E x_j=a_j. On the head rho_0 equals the actual
+source block. Cross-summand entries do not pair with block-diagonal
+logarithms. Therefore direct subtraction gives the EXACT identity
+
+ D(rho||sigma)-D(rho||rho_0)=D(rho_0||sigma).              (11)
+
+No theta_j logarithm is missing: both logs in each subtraction have
+the same theta_j. The head term is exactly D(A_h||B_h).
+
+The same trace argument with P_split rho in place of sigma gives
+ D(rho||rho_0)=D(rho||P_split rho)
+                 +sum_j theta_j D(x_j||a_j tensor tau_j).
+The ordinary product-reference entropy identity gives
+ D(x_j||a_j tensor tau_j)=I(R:E)_(x_j)+D(nu_j||tau_j),
+proving (10), including singular marginal supports.
+
+Let M be the controlled spectral measurement, preserving the head,
+and tracing each Pi_jl subspace into its flag. W_j acts on that
+subspace as U_jl tensor I. Condition (7) consequently gives
+
+ (M rho)_jl=theta_j w_jl U_jl a_j U_jl*=(M rho_0)_jl.     (12)
+
+Both sources have the same head output, and all cross-head/species
+entries are discarded. Thus M rho=M rho_0. Since environmental
+channels preserve retained partial traces on EVERY input, P_0=P.
+The actual likelihood and actual input benchmark are therefore the
+same for rho and rho_0. Entropy preservation for the controlled pair
+in (2) and (11) imply
+
+ D(M rho||M sigma)=D(rho_0||sigma),
+ Delta_M=Delta-chi.                                     (13)
+
+Full-output DPI gives Delta_M>=0. Grouping the measured flags yields
+C rho=C rho_0, and DPI gives 0<=Delta_C<=Delta_M.
+
+The reference and genuine return identities in (9) are (5),(6);
+they depend on sigma and the ACTUAL L and are unaffected by changing
+the source inside the fiber (12). Natural-log Pinsker applied to the
+normalized actual rho,rho_0 gives ||rho-rho_0||_1<=sqrt(2 chi).
+Use (4), C rho=C rho_0, and the trace triangle inequality to obtain
+ ||rho-D(C rho)||_1<=sqrt(2 chi)+t sqrt(S).
+Finally, because D is CPTP and D(Y_C)=Y,
+ e<=||rho-D(C rho)||_1+||D(C rho)-D(Y_C)||_1
+   <=sqrt(2 chi)+t sqrt(S)+e_C.
+This proves all of (9). No identity C(Y)=Y_C was used. END PROOF.
+
+3. THE TRUE ENTROPY BUDGET AND STRICT-SCORE LOCALIZATION
+
+Two alternative physical budgets suffice; neither is assumed for
+arbitrary inputs outside this sector.
+
+(A) Equal aggregate retained tails. If
+
+ sum_j theta_j Tr_E W_j(a_j tensor tau_j)W_j*
+   =sum_j theta_j Tr_E W_j(b_j tensor tau_j)W_j*=R_t,     (14)
+
+then S<=Delta-chi. Indeed erase the whole tail to one flag, keeping
+the head. For rho_0,sigma the output is A_h direct-sum R_t,
+B_h direct-sum R_t, at the same ACTUAL P,Q. Its loss Delta_er>=0
+by DPI, and direct-sum logarithms give
+
+ Delta=chi+S+Delta_er.                                   (15)
+
+The actual rho has the same erased output by (12), so Delta_er is
+also its actual erased loss. This pays S with genuine loss, without
+using a head-only DPI statement at the wrong marginal.
+
+(B) A supplied entropy ratio. More generally assume, for a specified
+B>=1,
+
+ S<=B Delta.                                             (16)
+
+If there is NO unrepresented head (r=0), this follows from the
+actual retained condition
+
+ D(P||Q)<=(B-1)Delta,                                     (17)
+
+because D(rho_0||sigma)=S=Delta-chi+D(P||Q)<=Delta+D(P||Q).
+Thus the entire-environment conclusion uses the same actual retained-
+entropy/true-loss ratio as the old controlled theorem. Case (A) uses B=1.
+
+THEOREM 2 (uniform strict-score preservation in the larger sector).
+Fix eta>0, B>=1, and put
+
+ g_eta=sqrt(6+eta)-sqrt(6+eta/2),
+ t_eta,B=min(1,g_eta/(4 sqrt(B))),
+ c_eta=min(1/2,g_eta^2/8).                                (18)
+
+EVERY actual pair of Theorem 1 satisfying (16),
+
+ 0<Delta<infinity, e^2>(6+eta)Delta, chi<=c_eta Delta      (19)
+
+has ONE environmental CPTP output with
+
+ 0<Delta_C<=Delta-chi,
+ e_C^2>(6+eta/2)Delta_C,
+ dim E'<=r+K(t_eta,B), P_C=P, Q_C=Q.                     (20)
+
+For r=0 and (17), this is a cap on the ENTIRE original environment,
+independent of its dimension, all phase/species counts, Delta and
+every positive reference eigenvalue. The actual source need not
+have ANY controlled product representation. With r>0 its full
+unrepresented head dimension is still charged.
+
+PROOF.
+Equations (16),(18),(19) imply
+ sqrt(2 chi)<=g_eta sqrt(Delta)/2,
+ t_eta,B sqrt(S)<=g_eta sqrt(Delta)/4.
+Theorem 1 yields
+ e_C>(sqrt(6+eta)-3g_eta/4)sqrt(Delta)
+     >sqrt(6+eta/2)sqrt(Delta).
+If Delta_C=0, supported equality in relative-entropy DPI gives the
+ordinary Petz equality C rho=Y_C, contrary to this positive residual.
+Thus Delta_C>0; Delta_C<=Delta gives (20). END PROOF.
+
+There is also an exact, less conservative debit test. Under the
+STRONGER budget S<=B(Delta-chi), which includes case (A), for a fixed
+pair, t and x=chi/Delta<1, Theorem 1 preserves the target threshold
+whenever
+
+ sqrt(2x)+(t sqrt(B)+sqrt(6+eta/2))sqrt(1-x)
+       <=sqrt(6+eta).                                    (21)
+
+The strict input makes the output conclusion strict even at equality
+in (21). In any strict input under consideration x<1 automatically:
+if x=1 then Delta_M=0, M rho=Y_M and the exact decoder gives
+rho_0=Y, whence e<=sqrt(2 chi)=sqrt(2 Delta), a contradiction.
+
+For fixed B and eta down to zero, c_eta is of order eta^2 and
+log K(t_eta,B)=O(B eta^(-2)+log(B/eta)). The numerical constants
+are deliberately conservative. Crucially the hypothesis is a fixed
+fraction of TRUE loss, rather than chi small in absolute terms.
+
+Under this stronger budget, without the small-chi hypothesis there is
+a weaker uniform conclusion: for ANY k>=0 and eta>0, an input score
+above k+2+eta transfers to
+a score above k+eta/2, using
+ t=min(1,(sqrt(k+eta)-sqrt(k+eta/2))/(2 sqrt(B))).
+Indeed Cauchy--Schwarz bounds the right side of
+ sqrt(2 chi)+(t sqrt(B)+sqrt(k+eta/2))sqrt(Delta-chi)
+by sqrt(2+(t sqrt(B)+sqrt(k+eta/2))^2)sqrt(Delta), strictly below
+sqrt(k+2+eta)sqrt(Delta). This observation does not remove the two
+units required by the present source-reconstruction argument at an
+arbitrary debit fraction, and does not settle the six threshold.
+
+There is a useful stronger mass estimate, with a separate accounting
+of cross-HEAD coherence. Let P_ht pinch only the head versus the
+entire tail, keeping all coherences BETWEEN tail species. Write
+A_t for the actual source tail block, A_t0 for the auxiliary source
+tail, and define
+
+ chi_h=D(rho||P_ht rho), chi_t=D(A_t||A_t0).
+
+The support and logarithm arguments above give chi=chi_h+chi_t.
+Both A_t,A_t0 have trace Theta. Pinsker first on rho,P_ht rho,
+then on A_t/Theta,A_t0/Theta, proves the REFINED estimate
+
+ ||rho-D(C rho)||_1
+   <=sqrt(2 chi_h)+sqrt(2 Theta chi_t)+t sqrt(S).          (21a)
+
+If Theta=0 the tail contribution is zero. This estimate uses the
+actual entropy of source coherences across the head, while only the
+remaining within-tail debit pays the small tail-mass factor.
+
+COROLLARY 3 (small tail mass without a small within-tail debit).
+Fix eta,B and t_eta,B,c_eta as in (18). Under (16), suppose the source
+reduces across head/tail, but allow arbitrary correlations and
+cross-species coherences INSIDE the tail as in Theorem 1. If
+Theta<=c_eta, EVERY supplied actual input with score above 6+eta
+has the output (20), with no additional bound on chi/Delta.
+
+Indeed chi_h=0 and chi_t=chi<=Delta, so the first two terms in
+(21a) are at most sqrt(2 Theta Delta)<=g_eta sqrt(Delta)/2.
+The source-grouping error is at most g_eta sqrt(Delta)/4, and
+the proof of Theorem 2 applies verbatim. This extends the small-
+source-tail-mass mechanism of XXIII 1224 to the present coherent,
+potentially environment-irreducible REFERENCE tails. Its source
+coherence coefficient is sqrt(2 Theta), rather than 2 sqrt(2 Theta)
+from comparing both endpoints of a pinched virtual residual: here
+the actual encoder kills the residual and a common decoder recovers
+the genuine reference and return exactly. This comparison is only
+under the present measurement-fiber hypotheses.
+
+4. STRICT INCLUSION AND A PHYSICAL NONCOMMUTING FIXTURE
+
+Here is a faithful example in the larger sector whose source is not
+of the old controlled product form within its specified tail. Let
+one arbitrary head have environmental dimension one, and one tail
+have dimension two, with theta=2/5. On the tail put
+
+ F=|0><0|, G=|1><1|, V=Z, W=diag(I_2,Z),
+ tau=(I+X/2)/2, a=diag(3/5,2/5),
+ b=[[3/5,1/10+i/20],[1/10-i/20,2/5]],
+ x=a tensor tau+(1/100) Z tensor X.                      (22)
+
+x is positive: its eigenvalues are 46/100,29/100,14/100,11/100.
+Its retained marginal is a and its phase-diagonal blocks are a/2,
+so (7) holds with w_0=w_1=1/2. It is not a product. More strongly,
+its spectrum is NOT that of ANY two-qubit product density: ordered
+product eigenvalues necessarily satisfy lambda_1 lambda_4=
+lambda_2 lambda_3, whereas 46*11 !=29*14. Thus W x W* cannot be
+W'(a' tensor tau')W'* for any unitary W', even without the old
+controlled restriction, on this tail.
+
+The reference tail is genuinely coherent. Its retained blocks include
+positive multiples of tau and a nonzero multiple of tau Z. Any
+environmental projection commuting with tau has its eigenspaces in
+the X basis. Neither nontrivial such projection commutes with tau Z,
+because X anticommutes with Z and tau is invertible. Thus no nontrivial
+environmental projection reduces this tail reference. Thus refining
+this tail into smaller common reducing species does not recover the
+old source-product hypothesis either.
+
+Use head blocks
+ A_h=(3/5)(I+(1/5)X+(1/10)Y-(1/10)Z)/2,
+ B_h=(3/5)(I-(1/10)X+(3/20)Y+(1/4)Z)/2.
+The aggregate retained tail source/reference matrices both equal
+theta a; (14) holds. The full retained P,Q do not commute. Arbitrary
+sufficiently small source coherences between the head and tail can
+be added: they do not change the diagonal blocks, (7), P, or Q;
+faithfulness is preserved by a small operator-norm perturbation.
+
+This example can obey ANY prescribed positive upper bound on chi/Delta
+while retaining its nonproduct source and the same genuine noncommuting
+retained pair. Replace 1/100 in (22) by epsilon>0 and scale the added
+head/tail coherence to zero with epsilon. For 0<epsilon<1/40 the ordered
+tail eigenvalues are 9/20+epsilon,3/10-epsilon,3/20-epsilon,1/10+epsilon;
+their extreme-product minus middle-product is exactly epsilon. Thus
+the source remains outside the product spectrum class for every such
+epsilon. Entropy continuity at these faithful fixed reference states
+gives chi->0 and Delta->Delta_0>0. This is a nonempty small-debit sector,
+not an assertion that any member is a strict above-six seed.
+
+This verifies nonempty genuinely coherent-reference/nonproduct-source
+scope, not a strict seed. The companion check.py checks this example
+with a nonzero head/tail source coherence and the actual return and
+entropy identities. It does not enumerate the enormous cap (3),
+and its finite numerics are not a substitute for the proof.
+
+5. A SHARP QUANTIFIED LIMIT ON AUTOMATIC COHERENCE PAYMENT
+
+The small-debit hypothesis is substantive. There is no uniform
+o(sqrt(Delta)) estimate for the non-controlled source residual over
+all actual supported pairs, even inside the measurement fibers here,
+with fixed dimension and fixed faithful sigma. This obstruction is
+to that inference, NOT to all environmental compressors or to strict
+above-six localization.
+
+Precisely, for EVERY u in [0,1] and EVERY 0<t<1 on two qubits take
+
+ sigma=I_4/4,
+ rho_(t,u)=[I_4+t(sqrt(1-u) Z_R tensor Z_E
+                       +sqrt(u) I_R tensor X_E)]/4,       (23)
+ rho_0=[I_4+t sqrt(1-u) Z_R tensor Z_E]/4.
+
+The two Hermitian summands in parentheses anticommute and their
+squared sum is I. Hence rho is faithful with eigenvalues (1+t)/4,
+(1-t)/4, each twice; its retained P=Q=I_2/2, its actual ordinary
+return is sigma and e=t. Pinching the environment in the Z basis
+gives rho_0. This is a two-species instance of (7), each species of
+environmental dimension one, matching masses 1/2, with no head.
+Define f(t)=((1+t)log(1+t)+(1-t)log(1-t))/2. Exactly,
+
+ Delta=f(t), S=f(t sqrt(1-u)),
+ chi=f(t)-f(t sqrt(1-u)),
+ ||rho-rho_0||_1=t sqrt(u).                               (24)
+
+Since f(t)=t^2/2+O(t^4), for EVERY fixed u,
+
+ Delta ->0, chi/Delta ->u,
+ ||rho-rho_0||_1^2/Delta ->2u as t down to zero.           (25)
+
+For u=1, chi=Delta and ||rho-rho_0||_1/sqrt(chi)->sqrt(2).
+Consequently for EVERY c<sqrt(2) and EVERY delta>0 there is such a
+faithful pair with 0<Delta<delta and source reconstruction residual
+greater than c sqrt(chi). No nonnegative function omega with
+lim_(s down to zero) omega(s)=0 can bound that residual by
+omega(Delta)sqrt(Delta) on all these pairs. Any desired asymptotic
+debit fraction u is attained at the same fixed reference. Their
+scores tend to TWO; this is expressly not a strict-score no-go or
+an above-six seed. Nor does it claim sharpness of the combined
+triangle inequality or of the fraction chosen in (18).
+
+6. WHAT IS INHERITED AND WHAT REMAINS OPEN
+
+XXIII 1238 supplies the sharp qubit reference Pinsker estimate,
+count-free matched-weight grouping, arbitrary-L exact reverse return
+decoder, controlled spectral decoder, and entropy budgets for the
+controlled auxiliary source. Those results are reused, not rebranded.
+XVI 1018.2 already gives environmental pinching, its Pythagorean
+coherence debit and the square-root strict-score test when the
+REFERENCE reduces in that partition; its smaller witness is a
+reweighted pair, not a bounded-output channel on the original pair.
+XXIII 1224 similarly pays source coherence at retained-diagonal
+reference. XXIII 1231--1235 supply different coherent-reference
+simulation bounds and critical-experiment obstructions with scores
+tending to zero; they do not give the present measurement-fiber debit.
+
+The new step is (11)--(13): product conditional logarithms and (7)
+identify the TRUE measurement debit with D(rho||rho_0) even though
+the reference may be environment-irreducible inside every species
+and the actual source is nonproduct there. This permits the pinned
+exact decoder and bounded-output grouping to act on the ACTUAL
+source, with (9),(10),(20) and all dimensions charged. The prior
+source product hypothesis and exclusion of cross-species source
+coherence are removed under the displayed entropy-fraction condition.
+
+No assertion is made that every strict input satisfies (7), admits a
+controlled reference, has bounded r, obeys (16)/(17), or has small
+chi/Delta. The example (23) disproves the last inference for general
+pairs, but says nothing against it on an as-yet-uncharacterized
+strict-score class. An arbitrary reference perturbation or an
+arbitrary coherent head is not compressed by this proof. The full
+XXII Open hypothesis 1183.1 and Base Open Problem 8.1 remain open.
+
+The completed finite replay passed 112 checks at 90 decimal digits,
+including the exact rational spectrum, (10)--(13), a nonzero source
+cross-head block, noncommuting actual P,Q, common reverse decoding of
+the genuine return, the true erased loss budget, and the sharp debit
+fraction family. Its fixture has Delta approximately 0.03784222661,
+chi approximately 0.0004543573571 and score approximately 1.62043.
+The forward-return drift is approximately 0.01045642363, so reverse
+recovery has not silently been replaced by forward transport.
+
+This delivery is a scoped analytical proposal for proof review. It
+does not claim independent audit, Lean/kernel verification, official
+acceptance, or worldwide novelty. Persistent proof and finite check
+are kept in this own research directory; no worktree, build cache,
+download, or disposable source tree was created.
+```
+
+## 1242. Attribution, independent review and the remaining scope
+
+The exact author manuscript and numerical companion are retained in the persistent `dec12-private-heat-and-recovery/petz` research directory. Publication-seat execution of the companion passed 112 checks at 90 decimal digits, with a genuinely noncommuting retained pair, nonzero cross-head source coherence and nonproduct tail spectrum. Its source score is about 1.62043, so this is an identity fixture rather than a strict seed. Finite checks supplement the analytical proof and do not enumerate the enormous output cap.
+
+The measured-block fibre condition, controlled reference, entropy budget, small $\chi/\Delta$ requirement for the general near-six transfer, and head dimension $r$ must all be retained. The alternative small-tail-mass conclusion requires source reduction across head versus tail. Arbitrary coherent-reference/head localization, an above-six seed and unrestricted $C(2)=6$ remain open. This is ordinary analytical publication, with no Lean/kernel or frozen acceptance. Formalization targets are additive to [Requests #1751](https://github.com/the-omega-institute/trureturing-requests/issues/1751).
+
+Author/replay input `proof.txt`: SHA-256 `b2bc1ba94d072a5bef0d34a32e8ca4dd729dc8b4c92ef6006806a2dbfe97ae5d`.
+
+Author/replay input `check.py`: SHA-256 `aafd6f5ef427dd1099489bfd74d7e5ed89bfbbeb31364a90b68beb427e6e95fb`.
+
+Author/replay input `petz-check.json`: SHA-256 `1fc7741f5307825c6a9d398c54f9a8abcfe8bcad9de4932bd54d86a2e077328a`.
+
+Independent ordinary-mathematical audit `other-audit/petz-audit.txt`: SHA-256 `a3529af7d4ff6db420e695bb9606192ce898c0962c95f7aab841009d484b4706`. The audit approves its stated conditional scope and requires preservation of the displayed hypotheses.
+
+## 追加锚（本行以下为增补区）
