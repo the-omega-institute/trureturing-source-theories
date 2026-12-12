@@ -1,0 +1,80 @@
+An exact cold endpoint for the complete conditional power inequality on the one-mode Schmidt family
+
+Use one physical qubit with gap B>0 and a qubit memory. The memory
+is passive under the physical generator. Keep the coefficient of
+Wu (3.54)–(3.55) and extend its entropy to the complete reference
+d_B tensor the actual memory marginal. Use the physical one-mode
+jump e=|0><1| tensored with the memory identity, exactly as in the
+earlier proposed conditional extension. Define m=min(1/s,1-1/s),
+z=exp(B) and C_s=K/(2 A_s(B)) as in proof.txt. Let
+  psi_p=sqrt(p)|00>+sqrt(1-p)|11>,  0<=p<=1,
+with the system first. The following characterizes precisely the
+Schmidt family in the occupation basis.
+
+The literal energy on rho=|psi_p><psi_p| is
+   E_s = K/2 * (z p+1-p)/(1+z).
+Both mixed overlaps vanish because all positive powers of rho equal rho,
+and <psi_p|e tensor I|psi_p>=0. The conditional entropy is
+   D_rel(rho||d_B tensor rho_memory)=p log(1+z)+(1-p) log(1+1/z)+h(p),
+where h(p) is binary entropy. Define
+   c0=C_s z/(1+z)-log(1+z), c1=C_s/(1+z)-log(1+1/z).
+The minimal deficit divided by A_s(B) over this exact pure family is
+   -log(exp(-c0)+exp(-c1)),
+uniquely attained at p=exp(-c0)/(exp(-c0)+exp(-c1)). This follows by
+writing the deficit as relative entropy to those normalized weights
+minus their log normalizer. Therefore the exact criterion for a
+strict negative on this family is exp(-c0)+exp(-c1)>1. For a
+strict negative, the witness has both memory masses positive.
+Mixing with a sufficiently small fraction of the product of its
+actual two marginals gives a faithful negative while preserving both
+marginals. It therefore produces an actual positive definite
+Gibbs-sandwiched input in the normalized complete extension. At exact
+equality the criterion here pertains to the specified pure family.
+
+For every B>=6 log 2 there is a unique m_*(B) in (0,1/2) such that this
+family has a negative precisely when m>m_*(B). First consider p=1/2
+and m=1/2. Its deficit divided by A_s(B) is
+  B/(exp(B/2)-1) - log 2 - log(1+exp(-B)).
+At B=6 log 2 the first term is (6/7) log 2. It decreases with B,
+so the midpoint exponent has a strict negative throughout the
+stated range. As m decreases to zero C_s increases to infinity.
+It is strictly decreasing as a function of m on (0,1/2) since
+coth is strictly convex and decreasing on the positive axis in
+C_s=(B/2)(coth(mB/2)+coth((1-m)B/2)).
+The sign sum is strictly decreasing in C_s, hence has one crossing.
+
+As B tends to infinity this critical exponent satisfies
+  m_*(B) B = log 2 + log(2B)/(2B) + O((log B)^2/B^2).
+At the crossing write C=C_s and D=C-B, and let u=exp(-B).
+Then c0=D-Cu/(1+u)-log(1+u), c1=Cu/(1+u)-log(1+u).
+At C=3B/2 and C=3B the sign sum minus one has respectively positive
+and negative sign for large B, since in that range
+  exp(-c0)=exp(-D)(1+O(Bu)),
+  1-exp(-c1)=(C-1)u(1+O(Bu)).
+The unique crossing lies between these two C values. Equality and
+logarithms give D=B-log(C-1)+O(Bu), so C=2B+O(log B) and
+D=B-log(2B)+O(log B/B). The exact coefficient formula is
+  D/B = 1/(exp(mB)-1)+1/(exp((1-m)B)-1).
+The second term is O(exp(-B/2)) because m<=1/2. Solving for mB and
+expanding logarithms at D/B=1 yields the displayed result.
+
+For comparison, if one insists on p=1/2, the unique threshold obeys
+  m_Bell(B) B = log B - log(2 log 2)+o(1).
+Indeed the Bell crossing is D=2 log 2+2 log(1+u), and substituting
+this D in the same coefficient formula proves the asymptotic.
+The difference is due to optimizing the actual Schmidt masses at
+each cap. In particular the critical optimized population satisfies
+p=2B exp(-B)(1+o(1)) at the crossing, by the equality and c1 formula
+above. These exponents and populations are for the specified family.
+
+Related results. The already formalized WuCompleteCubicRefutation
+gives a faithful separable one-mode tracial cubic counterexample.
+WuConditionalPowerRefutation gives a faithful two-physical-mode
+conditional s=2 counterexample at log 4 that acts only on one
+physical mode. Theory V §§328–331 gives a different crossed family
+and its moving-eigenvalue endpoint obstruction to conditional peeling.
+The exact negative region, optimizer, and endpoint comparison on this
+occupation-Schmidt family are the deductions here. A conditional
+finite-power extension has different entropy from the original
+unassisted (3.54). The original theorem at one mode and the complete
+modified endpoint from Wu §4 are unaffected.

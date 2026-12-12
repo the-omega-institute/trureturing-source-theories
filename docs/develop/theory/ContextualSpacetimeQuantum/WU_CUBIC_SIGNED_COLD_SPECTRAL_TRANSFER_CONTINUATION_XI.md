@@ -2249,3 +2249,154 @@ source authorship, licenses, manuscript bytes and atom identities are
 preserved. No Lean/kernel or frozen acceptance is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 539. The exact conditional-power threshold on the occupation-Schmidt family
+
+This section concerns a conditional finite-power extension, with a
+different entropy from the original unassisted Wu (3.54). Keep one
+physical qubit with gap $B>0$, its actual jump $e=|0\rangle\langle1|$,
+and a passive qubit memory. Put $z=e^B$, $d_B=\operatorname{diag}(1,z)/(1+z)$,
+$\theta=1/s$, $a=1-\theta$, $m=\min(a,\theta)$, $K=1/(a\theta)$,
+$\alpha=A_s(B)$ and $C_s=K/(2\alpha)$ as in §534. The extended jump is
+$e\otimes I$. For a system-memory density $\rho$, define
+
+$$
+\Psi_s(\rho)=E_s(\rho)-\alpha D_{\rm rel}
+(\rho\Vert d_B\otimes\rho_M),\qquad
+\rho_M=\operatorname{Tr}_{\rm system}\rho,
+$$
+
+using the exact energy of §534 for this jump and the actual memory
+marginal in the reference. Relative entropy at singular memory is
+interpreted on its support.
+
+**theorem 539.1 (occupation-Schmidt conditional-power threshold).**
+For $|\psi_p\rangle=\sqrt p|00\rangle+\sqrt{1-p}|11\rangle$,
+$0\le p\le1$, with system first, set
+
+$$
+c_0=\frac{C_sz}{1+z}-\log(1+z),\qquad
+c_1=\frac{C_s}{1+z}-\log(1+1/z),\qquad
+Z_c=e^{-c_0}+e^{-c_1}.
+$$
+
+Then
+
+$$
+\min_{0\le p\le1}\frac{\Psi_s(|\psi_p\rangle\langle\psi_p|)}\alpha
+=-\log Z_c,\qquad
+p_{\rm opt}=\frac{e^{-c_0}}{Z_c},
+\tag{539.1}
+$$
+
+with a unique optimizer. A strict negative on this exact pure family
+exists if and only if $Z_c>1$. Every such strict negative has a faithful
+perturbation preserving both actual marginals, and hence an actual
+positive definite Gibbs-sandwiched input for this conditional extension.
+For every $B\ge6\log2$ there is a unique $m_*(B)\in(0,1/2)$, and this
+family has a negative precisely when $m>m_*(B)$. As $B\to\infty$,
+
+$$
+m_*(B)B=\log2+\frac{\log(2B)}{2B}
++O\!\left(\frac{(\log B)^2}{B^2}\right),\qquad
+p_{\rm opt}=2Be^{-B}(1+o(1))\quad\text{at the crossing}.
+\tag{539.2}
+$$
+
+In contrast, for the fixed Bell population $p=1/2$ the unique threshold
+in the same cap range satisfies
+$m_{\rm Bell}(B)B=\log B-\log(2\log2)+o(1)$.
+
+Proof. All positive powers of the pure density equal the density, and
+$\langle\psi_p|e\otimes I|\psi_p\rangle=0$. Both mixed overlaps vanish.
+The exact energy and conditional entropy are therefore
+
+$$
+E_s=\frac K2\frac{zp+1-p}{1+z},\qquad
+D_{\rm rel}(\rho\Vert d_B\otimes\rho_M)
+=p\log(1+z)+(1-p)\log(1+1/z)+h(p).
+$$
+
+Writing the normalized deficit as
+$pc_0+(1-p)c_1-h(p)$ gives the relative entropy to the normalized
+weights $(e^{-c_0},e^{-c_1})/Z_c$, minus $\log Z_c$. This proves
+(539.1) and uniqueness. The optimizer always has both masses positive.
+For a strict negative, mix its pure density with a sufficiently small
+positive fraction of $\rho_S\otimes\rho_M$. The product is faithful,
+both marginals stay fixed, and continuity preserves strict negativity.
+The congruence by $(d_B\otimes\rho_M)^{-1/(2s)}$ then gives the claimed
+positive definite input with the same normalization as §534.
+
+At $p=m=1/2$ the normalized deficit is
+$B/(e^{B/2}-1)-\log2-\log(1+e^{-B})$. The first term decreases with
+$B$ and equals $(6/7)\log2$ at $B=6\log2$, so this is strictly negative
+throughout the stated cap range. On $0<m<1/2$,
+
+$$
+C_s=\frac B2\left[\coth(mB/2)+\coth((1-m)B/2)\right]
+$$
+
+is strictly decreasing, by strict convexity of $\coth$, and tends to
+infinity as $m\downarrow0$. The sum $Z_c$ is strictly decreasing in
+$C_s$ and tends to zero there. Continuity and the strict midpoint
+negative prove the unique crossing and the stated sign region.
+
+At this crossing put $C=C_s$, $D=C-B$, $u=e^{-B}$. Exactly,
+
+$$
+c_0=D-\frac{Cu}{1+u}-\log(1+u),\qquad
+c_1=\frac{Cu}{1+u}-\log(1+u).
+$$
+
+For $C\in[3B/2,3B]$,
+$e^{-c_0}=e^{-D}(1+O(Bu))$ and
+$1-e^{-c_1}=(C-1)u(1+O(Bu))$, uniformly. The difference
+$Z_c-1$ is positive at $C=3B/2$ and negative at $C=3B$ for large $B$,
+so the unique crossing lies between them. Equality and logarithms yield
+$D=B-\log(C-1)+O(Bu)$, hence
+$C=2B+O(\log B)$ and $D=B-\log(2B)+O(\log B/B)$. The coefficient identity
+is
+
+$$
+\frac DB=\frac1{e^{mB}-1}+\frac1{e^{(1-m)B}-1}.
+$$
+
+Its second term is $O(e^{-B/2})$. Solving for $mB$ and expanding at
+$D/B=1$ proves (539.2). At equality $Z_c=1$, the formula for $c_1$
+also gives $p_{\rm opt}=1-e^{-c_1}=2Bu(1+o(1))$.
+For fixed $p=1/2$ the crossing instead has
+$D=2\log2+2\log(1+u)$; the same coefficient identity gives the Bell
+asymptotic. Monotonicity and the same strict midpoint calculation give
+uniqueness of that threshold as well. $\square$
+
+## 540. Scope and antecedents of the conditional family calculation
+
+The already formalized `WuCompleteCubicRefutation` gives a faithful
+separable one-mode tracial cubic counterexample to a complete extension.
+`WuConditionalPowerRefutation` gives a faithful two-physical-mode
+conditional $s=2$ counterexample at $\log4$ acting only on one physical
+mode. Theory V §§328–331 treat a different crossed family and its
+moving-eigenvalue endpoint obstruction to conditional peeling.
+The exact negative region, optimizer and endpoint comparison for the
+occupation-Schmidt family are the repo-derived deductions here.
+
+The supplied research author owns the deduction. The independent audit
+of 12 December 2026 approves precisely this conditional convention and
+occupation-Schmidt family. The original [proof packet](../../../../replay/wu-schmidt-539/proof.txt)
+is preserved byte-for-byte, SHA-256
+`00cc160ba395b8515b8cfe0b827528696b00e5bd470dd9734816cc0715a4c55d`.
+The complete [independent audit](../../../../replay/wu-schmidt-539/audit.txt)
+has SHA-256
+`cb4cfb652049287a5cafcde2d42e8234ba065759b9b3cd9d694bd73fcf48fe2f`.
+The coefficient definitions and the main marginal theorem precede this
+appendix in [Theory #1298](https://github.com/the-omega-institute/trureturing-source-theories/pull/1298),
+XI §§534–538. Production used the existing `consensus-rnd:sshx` research
+seat, the supplied independent audit (model identity unrecorded) and the
+serial publication editor; no further consensus or formal acceptance is
+asserted. At equality, (539.1) concerns
+only the specified pure family. The original unassisted one-mode
+theorem, Wu §4's complete modified endpoint, unrestricted conditional
+inputs and the original sharp-time problem have their prior scope.
+No Lean/kernel or frozen acceptance is asserted.
+
+## 追加锚（本行以下为增补区）

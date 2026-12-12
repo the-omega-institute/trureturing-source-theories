@@ -1,0 +1,20 @@
+## 539. The exact conditional-power threshold on the occupation-Schmidt family
+
+This section concerns a conditional finite-power extension, with a
+different entropy from the original unassisted Wu (3.54). Keep one
+physical qubit with gap $B>0$, its actual jump $e=|0\rangle\langle1|$,
+and a passive qubit memory. Put $z=e^B$, $d_B=\operatorname{diag}(1,z)/(1+z)$,
+$\theta=1/s$, $a=1-\theta$, $m=\min(a,\theta)$, $K=1/(a\theta)$,
+$\alpha=A_s(B)$ and $C_s=K/(2\alpha)$ as in §534. The extended jump is
+$e\otimes I$. For a system-memory density $\rho$, define
+
+$$
+\Psi_s(\rho)=E_s(\rho)-\alpha D_{\rm rel}
+(\rho\Vert d_B\otimes\rho_M),\qquad
+\rho_M=\operatorname{Tr}_{\rm system}\rho,
+$$
+
+using the exact energy of §534 for this jump and the actual memory
+marginal in the reference. Relative entropy at singular memory is
+interpreted on its support.
+

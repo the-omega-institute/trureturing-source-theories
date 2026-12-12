@@ -1,0 +1,99 @@
+**theorem 539.1 (occupation-Schmidt conditional-power threshold).**
+For $|\psi_p\rangle=\sqrt p|00\rangle+\sqrt{1-p}|11\rangle$,
+$0\le p\le1$, with system first, set
+
+$$
+c_0=\frac{C_sz}{1+z}-\log(1+z),\qquad
+c_1=\frac{C_s}{1+z}-\log(1+1/z),\qquad
+Z_c=e^{-c_0}+e^{-c_1}.
+$$
+
+Then
+
+$$
+\min_{0\le p\le1}\frac{\Psi_s(|\psi_p\rangle\langle\psi_p|)}\alpha
+=-\log Z_c,\qquad
+p_{\rm opt}=\frac{e^{-c_0}}{Z_c},
+\tag{539.1}
+$$
+
+with a unique optimizer. A strict negative on this exact pure family
+exists if and only if $Z_c>1$. Every such strict negative has a faithful
+perturbation preserving both actual marginals, and hence an actual
+positive definite Gibbs-sandwiched input for this conditional extension.
+For every $B\ge6\log2$ there is a unique $m_*(B)\in(0,1/2)$, and this
+family has a negative precisely when $m>m_*(B)$. As $B\to\infty$,
+
+$$
+m_*(B)B=\log2+\frac{\log(2B)}{2B}
++O\!\left(\frac{(\log B)^2}{B^2}\right),\qquad
+p_{\rm opt}=2Be^{-B}(1+o(1))\quad\text{at the crossing}.
+\tag{539.2}
+$$
+
+In contrast, for the fixed Bell population $p=1/2$ the unique threshold
+in the same cap range satisfies
+$m_{\rm Bell}(B)B=\log B-\log(2\log2)+o(1)$.
+
+Proof. All positive powers of the pure density equal the density, and
+$\langle\psi_p|e\otimes I|\psi_p\rangle=0$. Both mixed overlaps vanish.
+The exact energy and conditional entropy are therefore
+
+$$
+E_s=\frac K2\frac{zp+1-p}{1+z},\qquad
+D_{\rm rel}(\rho\Vert d_B\otimes\rho_M)
+=p\log(1+z)+(1-p)\log(1+1/z)+h(p).
+$$
+
+Writing the normalized deficit as
+$pc_0+(1-p)c_1-h(p)$ gives the relative entropy to the normalized
+weights $(e^{-c_0},e^{-c_1})/Z_c$, minus $\log Z_c$. This proves
+(539.1) and uniqueness. The optimizer always has both masses positive.
+For a strict negative, mix its pure density with a sufficiently small
+positive fraction of $\rho_S\otimes\rho_M$. The product is faithful,
+both marginals stay fixed, and continuity preserves strict negativity.
+The congruence by $(d_B\otimes\rho_M)^{-1/(2s)}$ then gives the claimed
+positive definite input with the same normalization as §534.
+
+At $p=m=1/2$ the normalized deficit is
+$B/(e^{B/2}-1)-\log2-\log(1+e^{-B})$. The first term decreases with
+$B$ and equals $(6/7)\log2$ at $B=6\log2$, so this is strictly negative
+throughout the stated cap range. On $0<m<1/2$,
+
+$$
+C_s=\frac B2\left[\coth(mB/2)+\coth((1-m)B/2)\right]
+$$
+
+is strictly decreasing, by strict convexity of $\coth$, and tends to
+infinity as $m\downarrow0$. The sum $Z_c$ is strictly decreasing in
+$C_s$ and tends to zero there. Continuity and the strict midpoint
+negative prove the unique crossing and the stated sign region.
+
+At this crossing put $C=C_s$, $D=C-B$, $u=e^{-B}$. Exactly,
+
+$$
+c_0=D-\frac{Cu}{1+u}-\log(1+u),\qquad
+c_1=\frac{Cu}{1+u}-\log(1+u).
+$$
+
+For $C\in[3B/2,3B]$,
+$e^{-c_0}=e^{-D}(1+O(Bu))$ and
+$1-e^{-c_1}=(C-1)u(1+O(Bu))$, uniformly. The difference
+$Z_c-1$ is positive at $C=3B/2$ and negative at $C=3B$ for large $B$,
+so the unique crossing lies between them. Equality and logarithms yield
+$D=B-\log(C-1)+O(Bu)$, hence
+$C=2B+O(\log B)$ and $D=B-\log(2B)+O(\log B/B)$. The coefficient identity
+is
+
+$$
+\frac DB=\frac1{e^{mB}-1}+\frac1{e^{(1-m)B}-1}.
+$$
+
+Its second term is $O(e^{-B/2})$. Solving for $mB$ and expanding at
+$D/B=1$ proves (539.2). At equality $Z_c=1$, the formula for $c_1$
+also gives $p_{\rm opt}=1-e^{-c_1}=2Bu(1+o(1))$.
+For fixed $p=1/2$ the crossing instead has
+$D=2\log2+2\log(1+u)$; the same coefficient identity gives the Bell
+asymptotic. Monotonicity and the same strict midpoint calculation give
+uniqueness of that threshold as well. $\square$
+
