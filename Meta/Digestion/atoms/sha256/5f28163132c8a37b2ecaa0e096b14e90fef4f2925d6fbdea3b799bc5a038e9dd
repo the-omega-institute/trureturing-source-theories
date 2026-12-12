@@ -1,0 +1,131 @@
+**theorem 123.1 (gap-free late hermite interpolation).** For any fixed positive node separation, any fixed $r\ge1$, any distinct finite list of $2r$ late ages, and any fixed outlying-node derivative order, the exact Hermite coordinates satisfy the age-gap-free bounds below. In the positive $q>r$ model, the exact late data have a unique positive $r$-atom exponential fit with unrestricted mass, and its locations and weights approximate the first $r$ physical modes at uniform rate $O((1+S)e^{-cS})$ as the minimum age $S$ grows.
+
+Proof. The argument retains the original physical model and the quantified bounds below.
+
+```text
+GAP-FREE LATE EXPONENTIAL INTERPOLATION VIA THE UNITARY ORBITAL INTEGRAL
+
+This is a mathematical continuation of the positive exact heat
+inversion work at Theory 8a6bc2931828defef1987185b4e2f15b878c2f7f,
+particularly Continuation III §§103–104, 111 and 113. It proves a
+uniform Hermite tail estimate and an exact reconstruction of the
+first r modes from any 2r distinct late reads up to an exponentially
+small error in the minimum age. This draft is for independent review.
+
+Setup. Fix r>=1, m>=0 an integer, and g>0. Let
+0<=x_1<...<x_r<b<=1 with every x gap and b-x_r at least g.
+Let 0<=S<=t_1<...<t_(2r)<infinity and define the column
+V(x)=(exp(-t_i x))_i. There are unique coordinates for V^(m)(b)
+in the paired columns V(x_j), V'(x_j), and they satisfy
+  V^(m)(b)=sum_j [A_j V(x_j)+B_j V'(x_j)],
+  |A_j|+|B_j| <= C_(r,m,g) (1+S)^(m+1) exp(-S(b-x_j)).
+The constants are independent of the entire list of age gaps and
+of the largest age. This estimate holds for finite distinct ages.
+
+Proof. First subtract the minimum row shift S, writing
+W(x)=exp(Sx)V(x). For the nonnegative shifted times t_i-S and
+u=1-x, factor exp(-(t_i-S)) from each row. The resulting value
+matrix has entries exp(lambda_i u_j), lambda_i=t_i-S>=0.
+Use the standard Harish-Chandra–Itzykson–Zuber unitary integral
+formula in dimension 2r. With a positive factor depending on
+the lambda_i alone,
+  det exp(lambda_i u_j)=constant * Vandermonde(u) * G(u),
+  G(u)=integral_{U(2r)} exp(Tr diag(lambda) U diag(u) U*) dU.
+The identity extends analytically through coincident column nodes.
+For a column pair at the same u, the confluent determinant follows
+by subtracting the value columns, dividing by their displacement,
+and taking its zero limit. The Vandermonde factors at each confluent
+pair are replaced by this derivative normalization. The remaining
+cross factors are powers of distinct node differences. Use
+u_j=1-x_j, and denote by u^0 the list of all u_j doubled.
+
+For Cramer's rule to solve W(b), replace one column of the j-th pair
+by the value at a=1-b. After using the same confluent limits at all
+other pairs, the numerator is a polynomial in the distinct
+differences times G(z), where z agrees with u^0 except for replacing
+one copy of u_j by a. For replacement of the paired derivative this
+is the numerator without further differentiation. For replacement
+of the value while keeping the derivative it is the derivative of
+that formula in the remaining singleton v=u_j, with a independent.
+Column reorderings affect only fixed signs. A derivative of order m
+in b on the tail equals, up to sign, the partial derivative of order
+m in a. All polynomial factors and their required derivatives are
+bounded on the unit cube. The denominator is the common orbital
+factor G(u^0) times the confluent Vandermonde with cross differences,
+whose absolute value is bounded below by a positive constant from g.
+Therefore it is enough to bound
+  |partial_a^h partial_v^e G(z)|/G(u^0) <= C_(h,g),
+  0<=h<=m, e=0,1,
+as a=u_j-D, v=u_j, D=b-x_j>=g.
+
+Here is a uniform bound for precisely those ratios. In the orbital
+integral average over an independent right Haar U(2) rotation of the
+two selected columns, keeping all other columns fixed. The corresponding
+2x2 compression of U*diag(lambda)U has eigenvalues L>=M>=0. After the
+U(2) rotation its first diagonal coordinate is Z=M+(L-M)s with
+s uniform on [0,1], and its second is L+M-Z. This follows because the
+squared first coordinate of a uniform unit vector in C^2 is uniform.
+The integrand for the doubled baseline is independent of that rotation.
+Thus the factor relative to the baseline in the differentiated orbital
+integral is the nonnegative average
+  E[ Z^h (L+M-Z)^e exp(-DZ) ].
+For e=0, its supremum is bounded by sup_(z>=0) z^h exp(-g z).
+For e=1, put d=L-M. If d>=M and d>0, then L/d<=2 and the factor
+is at most
+  (L/d) integral_M^L z^h exp(-D z) dz <= 2 h! / D^(h+1).
+If d<M or d=0, then L<=2M, and
+  Z^h (L+M-Z) exp(-D Z) <= 2 Z^(h+1) exp(-D Z),
+which has a bounded supremum for D>=g. When L=M=0 the e=1 term is
+zero. Therefore each pointwise conditional average is bounded by the
+claimed uniform constant. Integration against the other columns proves
+the ratio bound. The same HCIZ prefactor depending on the ages cancels
+from both determinants. This proves the uniform coordinates of
+W^(h)(b) in W(x_j), W'(x_j) for each h<=m.
+
+Finally substitute V^(m)(b)=exp(-Sb) sum_(h=0)^m C(m,h)(-S)^(m-h)
+W^(h)(b). Since W(x_j)=exp(Sx_j)V(x_j) and
+W'(x_j)=exp(Sx_j)(V'(x_j)+S V(x_j)), the stated bound follows.
+
+Corollary. Fix a compact interior box of positive q-node laws on [0,1]
+with fixed positive lower bounds on all weights and gaps, q>r. There are
+uniform c,C,S_0>0 so that for arbitrary distinct finite
+S<=t_1<...<t_(2r), S>=S_0, the exact F(t_i) admit a unique positive
+r-atom exponential representation, with unrestricted total mass and
+ordered nodes, in a neighborhood of the first r true nodes and masses.
+Writing its coordinates as hat{x}_j,hat{w}_j, the absolute error
+|hat{x}_j-x_j|+|hat{w}_j-w_j| is at most C(1+S) exp(-c S).
+The reconstruction uses only the exact genuine late reads. It need not
+know any of the omitted q-r modes.
+
+For existence at a fixed list, solve the r-atom exact system along
+the homotopy F_prefix(t_i)+lambda F_tail(t_i), lambda in [0,1].
+At lambda=0 it has the true prefix. The Jacobian columns are
+V(x_j), w_j V'(x_j), invertible by the confluent determinant or the
+Chebyshev double-zero argument. Keep the branch in a fixed compact
+neighborhood where the positive weights and all gaps, including
+distance to the original tail nodes, are bounded below. The
+derivative of the system along lambda is the fixed sum of omitted
+columns w_k V(x_k). The interpolation theorem bounds the derivative
+of the branch by C(1+S)exp(-c S) in that whole neighborhood. By
+integration it cannot reach the boundary for S sufficiently large.
+Positive weights and separated nodes allow continuation at any finite
+homotopy limit by the local inverse. Thus lambda=1 has a solution.
+Across choices with every smaller and larger reconstructed weight
+positive the representation is unique: the difference of two r-atom
+laws has at most 2r nodes, and the 2r evaluation functions at the
+distinct ages have full column rank by the extended Chebyshev property.
+The recovered weights need not sum to one, since this fit represents
+only the leading exponential modes. All estimates preserve the exact
+heat equivalence from Theory III §99.
+
+Scope. This proves a uniform absolute reconstruction estimate and
+an exact coordinate definition for even late counts of arbitrary size.
+Full higher-q causal minimax at arbitrary ages additionally needs
+uniform first-law-derivative bounds or a uniformly comparable exact
+posterior when using these coordinates, and a treatment of odd late
+counts. The derivative bound in the interpolation theorem concerns
+differentiating an outlying node, not those missing chart estimates.
+```
+
+$\square$
+
