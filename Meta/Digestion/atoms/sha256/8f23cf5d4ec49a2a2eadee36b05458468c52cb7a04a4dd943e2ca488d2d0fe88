@@ -1,0 +1,14 @@
+**corollary 1269.1 (critical many-copy testing).** For the same encoders and physical pairs, let $d(S,U)=\|S-U\|_1/2$. For every integer $N\ge1$,
+
+$$
+d(R^{\otimes N},Y_a^{\otimes N})
+\le\sqrt{N\beta/2}+Ca\sqrt{NJ},
+\qquad
+d(\rho^{\otimes N},Y^{\otimes N})\ge 1-\exp(-Na^2/72).
+\tag{1269.1}
+$$
+
+In particular, suppose $m\to\infty$, $0<\liminf Na^2\le\limsup Na^2<\infty$ and $\|K\|_1\to0$. For any common reverse CPTP maps from the two encoded testing states to the original experiment, the maximum half trace error has lower limit at least $(1-\exp(-\liminf Na^2/72))/2$.
+
+Proof. The amplitudes $\sqrt{A_t}\sqrt L$ are unit purifications of $Y_t$, since $\operatorname{Tr}(LA_t)=1$. Here one may use the positive compressed $L$ on the support. At $t=a,0$ their Hilbert-space difference has norm at most $Ca\sqrt J$ by the root estimate. For unit vectors with inner product $z$ and difference of norm $d_0$, $1-|z|^2\le2(1-\operatorname{Re}z)=d_0^2$. Tensoring the purifications and using $1-|z|^{2N}\le N(1-|z|^2)$ and contractivity bounds the distance between the returns by $Ca\sqrt{NJ}$. Pinsker, applied to the product of the pinched pair $(R,Y_0)$, gives $\sqrt{N\beta/2}$ for the other term. In the original experiment $d(\rho,Y)\ge a/6$ by §1264. The root fidelity is at most $\sqrt{1-a^2/36}$. Its multiplicativity and the complementary fidelity inequality give the original lower bound. For a common reverse map with maximum error $\eta$, the triangle inequality and contractivity imply $d(\rho^{\otimes N},Y^{\otimes N})\le2\eta+d(R^{\otimes N},Y_a^{\otimes N})$. The encoded distance tends to zero by $J\le\|K\|_1$ and $\beta=o(a^2)$. $\square$
+

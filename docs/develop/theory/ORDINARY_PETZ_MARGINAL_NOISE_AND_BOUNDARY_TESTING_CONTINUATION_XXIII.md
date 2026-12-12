@@ -4450,3 +4450,100 @@ Compact publication of the retained research source `petz/obstruction.txt` (SHA-
 There is no above-six seed: the two-qubit score tends to two and every rank sequence has limsup at most four. This neither refutes XXII hypothesis 1183.1 nor settles unrestricted $C(2)=6$. It gives no arbitrary-compression or all-environmental-encoder obstruction: the identity encoder preserves the coherence. It does not assert a Gaussian/dimension law, external priority, Lean/kernel verification or frozen coverage. Exact analytic proofs establish the quantifiers; the author's finite numerical diagnostics are corroboration. Long original research and independent audit bytes remain in persistent research storage. This publisher uses their approved scope and one serial native writer, with no Lean, Oracle or additional agent.
 
 ## 追加锚（本行以下为增补区）
+
+## 1268. Uniform derivatives for actual environmental encoders
+
+We use the faithful retained-qubit family of §§1262–1266 at Theory commit `68de81b4275c9cbc3232c24d5fa666ec93ff3500`. Write $\sigma_0=(\mathrm{id}\otimes\mathcal P_V)(\sigma)$ and $\sigma=\sigma_0+aH$, where $a=1/m$. The source $\rho$ is phase-pinched. From (1262.1)–(1262.3), $-\sigma_0\le H\le\sigma_0$, $\rho\le2\sigma_0$, and $\sigma_0+tH$ has the same retained marginal $Q=I/2$ for all $|t|\le1/2$. Indeed the corresponding environmental coupling satisfies $-T\le H_E\le T$ and the source environmental density satisfies $\omega\le2T$. Both inequalities pass through the same controlled unitary. The source retained density $P$ is fixed and $L=(Q^{-1/2}PQ^{-1/2})\otimes I$ has norm at most two. The pinched loss $\beta$ satisfies $\beta=o(a^2)$ uniformly in the environmental rank. The unpinched loss and residual satisfy $a^2/8\le\Delta\le3a^2$ and $e\ge a/3$.
+
+**theorem 1268.1 (uniform curvature and ordinary return).** Let $T_{\mathrm{out}}$ be any environmental CPTP map of finite output dimension. It may vary with $n,m$. Apply it with the retained identity to $\rho,\sigma_0,H$ to obtain $R,B,K$, and put $A_t=B+tK$. On the support of $B$ define $G_s=(B+sI)^{-1}$. Use the compression of $L$ to that support in root products. Let
+
+$$
+\begin{aligned}
+\ell(t)&=D(R\Vert A_t)-D(P\Vert Q),&
+Y_t&=\sqrt{A_t}L\sqrt{A_t},&
+e_t&=\|R-Y_t\|_1,\\
+J&=\int_0^\infty\operatorname{Tr}(G_sKG_sK)\,ds,&
+M&=\int_0^\infty\operatorname{Tr}(RG_sKG_sKG_s)\,ds,\\
+X&=\frac1\pi\int_0^\infty\sqrt{s}\,G_sKG_s\,ds,&
+F&=XL\sqrt{B}+\sqrt B LX .
+\end{aligned}
+$$
+
+Here $\sqrt B X+X\sqrt B=K$. We have $0\le M\le2J\le2\|K\|_1\le2$. With an absolute constant $C$, independent of all ranks and eigenvalues,
+
+$$
+\begin{aligned}
+|\ell(a)-a^2M|&\le C\bigl(a^3M+a\sqrt{\beta M}+\beta\bigr),&
+|e_a-a\|F\|_1|&\le C a^2\sqrt J+\sqrt{2\beta},\\
+\ell(a)&\le C(\beta+a^2 J),&
+e_a&\le\sqrt{2\beta}+C a\sqrt J .
+\end{aligned} \tag{1268.1}
+$$
+
+Proof. Positivity gives $-B\le K\le B$ and $R\le2B$. The support of $B$ contains $R$ and is the support of each $A_t$ for $|t|<1$. The output retained marginals are $P,Q$. Physical data processing under partial trace gives $\ell(t)\ge0$ for both signs of $t$. Data processing under the output encoder applied to the phase-pinched pair gives $\ell(0)\le\beta$.
+
+The derivative $D\log(B)[K]=\int_0^\infty G_sKG_s\,ds$ is positive as a linear map on its argument and sends $B$ to the support identity. Its value on $K$ has operator norm at most one. Hence $0\le J=\operatorname{Tr}(K D\log(B)[K])\le\|K\|_1$. Tracing the bounds on $K$ over its positive and negative spectral projections gives $\|K\|_1\le\operatorname{Tr}B=1$. The product $G_sKG_sKG_s$ is positive. In its trace against $R$ use $R\le2B$, then cycle and use $BG_s\le I$ against the positive factor $G_s^{1/2}KG_sKG_s^{1/2}$ to obtain $M\le2J$.
+
+Writing $C_s=G_s^{1/2}KG_s^{1/2}$ gives a Hermitian contraction. For $G_{s,t}=(A_t+sI)^{-1}$ the integrand of $\ell''(t)/2$ is the trace against $R$ of
+
+$$
+G_{s,t}KG_{s,t}KG_{s,t}
+=G_s^{1/2}C_s^2(I+tC_s)^{-3}G_s^{1/2}.
+$$
+
+By spectral calculus this is bounded below and above by $(1+|t|)^{-3}$ and $(1-|t|)^{-3}$ times its value at zero in matrix order. It follows that $\ell(a)=\ell(0)+a\ell'(0)+a^2 M+O(a^3 M)$. For $0<b\le1/2$, Taylor's upper bound at the sign opposite $\ell'(0)$ and $\ell(\pm b)\ge0$ give $|\ell'(0)|\le\beta/b+8Mb$. If $\beta=0$ the derivative vanishes at the minimum. Otherwise take $b=\min(1/2,\sqrt{\beta/M})$ when $M>0$ and $b=1/2$ when $M=0$. This proves the loss expansion. The upper bound follows from $2a\sqrt{\beta M}\le\beta+a^2M$.
+
+In an eigenbasis of $B$ with eigenvalues $b_i>0$, the integral for $X$ gives $X_{ij}=K_{ij}/(\sqrt{b_i}+\sqrt{b_j})$. This proves the Sylvester equation. For positive $x,y$,
+
+$$
+\frac{1}{(\sqrt x+\sqrt y)^2}
+\le\frac{\log x-\log y}{4(x-y)}
+$$
+
+with the continuous diagonal convention. This follows from $\log r\ge2(r-1)/(r+1)$ at $r=\sqrt{\max(x,y)/\min(x,y)}$. The eigenbasis expression for $J$ now gives $\|X\|_2^2\le J/4$. The exact resolvent identity for the square root gives
+
+$$
+\sqrt{A_t}=\sqrt B+tX-t^2P_t,\qquad
+P_t=\frac1\pi\int_0^\infty\sqrt{s}\,G_sKG_{s,t}KG_s\,ds\ge0.
+$$
+
+The bounds $G_{s,t}\le G_s/(1-|t|)$ and $KG_sK\le B$ hold on the support. The latter follows by writing $K=B^{1/2}CB^{1/2}$ with $C$ a Hermitian contraction and using $B^{1/2}G_sB^{1/2}\le I$. Thus $P_t\le\sqrt B/(2(1-|t|))$ by the root integral. Also, after cycling trace, $\sqrt{s}\sqrt B G_s\le I/2$ against $G_s^{1/2}KG_sKG_s^{1/2}\ge0$ shows
+
+$$
+\operatorname{Tr}(\sqrt B P_t)\le\frac{J}{2\pi(1-|t|)},\qquad
+\|P_t\|_2^2\le\frac{J}{4\pi(1-|t|)^2}.
+$$
+
+The second inequality uses the matrix upper bound on $P_t$ traced against $P_t$. Multiplying the two root expansions and using Schatten Hölder with $\|L\|\le2$, $\|\sqrt B\|_2=1$ and $J\le1$ gives $\|Y_a-Y_0-aF\|_1\le Ca^2\sqrt J$ and $\|F\|_1\le C\sqrt J$.
+
+The two pinched output densities are block diagonal in the retained $X_R$ basis because $\rho,\sigma_0$ are. Write their blocks as $P_i R_i$ and $Q_i B_i$ for conditional densities $R_i,B_i$. The actual return $Y_0$ has blocks $P_iB_i$. Consequently $D(R\Vert Y_0)=\sum_i P_i D(R_i\Vert B_i)=\ell(0)$. Pinsker gives $e_0\le\sqrt{2\beta}$. Applying the triangle inequality to the matrix expansion proves the residual estimates. $\square$
+
+## 1269. Failure of reverse statistical recovery after near phase pinching
+
+**corollary 1269.1 (critical many-copy testing).** For the same encoders and physical pairs, let $d(S,U)=\|S-U\|_1/2$. For every integer $N\ge1$,
+
+$$
+d(R^{\otimes N},Y_a^{\otimes N})
+\le\sqrt{N\beta/2}+Ca\sqrt{NJ},
+\qquad
+d(\rho^{\otimes N},Y^{\otimes N})\ge 1-\exp(-Na^2/72).
+\tag{1269.1}
+$$
+
+In particular, suppose $m\to\infty$, $0<\liminf Na^2\le\limsup Na^2<\infty$ and $\|K\|_1\to0$. For any common reverse CPTP maps from the two encoded testing states to the original experiment, the maximum half trace error has lower limit at least $(1-\exp(-\liminf Na^2/72))/2$.
+
+Proof. The amplitudes $\sqrt{A_t}\sqrt L$ are unit purifications of $Y_t$, since $\operatorname{Tr}(LA_t)=1$. Here one may use the positive compressed $L$ on the support. At $t=a,0$ their Hilbert-space difference has norm at most $Ca\sqrt J$ by the root estimate. For unit vectors with inner product $z$ and difference of norm $d_0$, $1-|z|^2\le2(1-\operatorname{Re}z)=d_0^2$. Tensoring the purifications and using $1-|z|^{2N}\le N(1-|z|^2)$ and contractivity bounds the distance between the returns by $Ca\sqrt{NJ}$. Pinsker, applied to the product of the pinched pair $(R,Y_0)$, gives $\sqrt{N\beta/2}$ for the other term. In the original experiment $d(\rho,Y)\ge a/6$ by §1264. The root fidelity is at most $\sqrt{1-a^2/36}$. Its multiplicativity and the complementary fidelity inequality give the original lower bound. For a common reverse map with maximum error $\eta$, the triangle inequality and contractivity imply $d(\rho^{\otimes N},Y^{\otimes N})\le2\eta+d(R^{\otimes N},Y_a^{\otimes N})$. The encoded distance tends to zero by $J\le\|K\|_1$ and $\beta=o(a^2)$. $\square$
+
+## 1270. Equal coupling retention with different loss attenuation
+
+**proposition 1270.1 (coherent dephasing and flagged erasure).** The two common environmental encoders below retain the same coupling norm $\theta\|H\|_1$ for each $\theta\in[0,1]$. Coherent dephasing gives $J_\theta=\theta^2 J_{\mathrm{id}}$, $M_\theta=\theta^2 M_{\mathrm{id}}$ and $F_\theta=\theta F_{\mathrm{id}}$. At each fixed $\theta>0$ its loss and residual have leading terms $\theta^2 a^2 M_{\mathrm{id}}$ and $\theta a\|F_{\mathrm{id}}\|_1$, uniformly in rank as $m\to\infty$. Flagged erasure gives exactly $\theta\Delta$ and $\theta e$.
+
+Proof. Coherent dephasing is $\theta\,\mathrm{id}+(1-\theta)\mathcal P_V$. It leaves $R=\rho$ and $B=\sigma_0$ fixed and sends $H$ to $\theta H$. The three scaling identities and the expansions follow from §1268. The coefficients $M_{\mathrm{id}},\|F_{\mathrm{id}}\|_1$ are bounded below for large $m$ by the original bounds on $\Delta/a^2,e/a$ and the rank-uniform errors in (1268.1).
+
+Flagged erasure sends an environmental matrix $U$ to $\theta U\oplus(1-\theta)\operatorname{Tr}U$, with a one-dimensional environment in the second summand. This is CPTP. The coupling has zero environmental partial trace and is sent to $\theta H\oplus0$. The outputs have two blocks with common masses $\theta,1-\theta$, with the original joint pair in the first block and the retained densities $P,Q$ in the second. The retained marginals of the whole pair are still $P,Q$. Hence the recomputed return has blocks $\theta Y$ and $(1-\theta)P$. The common-mass relative entropy formula and trace norm additivity give $\theta\Delta$ and $\theta e$, also at the endpoints by the zero-block convention. Thus the linear estimate in coupling norm for the loss is attained in order, while phase dephasing on the same source family has quadratic dependence on the retention parameter in its leading loss. $\square$
+
+## 1271. Attribution and remaining question
+
+The physical inputs and original lower bounds are from §§1262–1266. Sections 1268–1270 derive the output-uniform estimates and the reverse statistical lower bound for those inputs. The testing benchmark throughout is the ordinary return recomputed from the actual encoded reference and retained densities. The unrestricted coefficient $C(2)$ and localization of strictly above-six scores remain open.
+
+## 追加锚（本行以下为增补区）
