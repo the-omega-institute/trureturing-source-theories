@@ -1,0 +1,6 @@
+## 249. The exact lower value of the added-loop strict-cap family
+
+This append starts from `083131d03947731637f8a985caae1ae197795992`, after §248. Original attribution remains Tom Meyerovitch and Aidan Young, *Rationality and computability of the covering radius for sofic shifts*, [arXiv:2603.21449v1, §4 equation (6) and Question 6.1](https://arxiv.org/html/2603.21449v1) (CC BY 4.0). The numerical antecedent is VI Proposition 247.1; VI §244 supplies the general endpoint-cap viability criterion. The following evaluates that antecedent and related families on its previously unresolved strict side.
+
+Use the literal matrices $Q(d,t),J$ of §241. Alice's translation positions are $u\to v\to z\to u$, each allowing both $P,N$. Its reflection edges are exactly $u\to u$, $v\to v$, $u\to X\to v$, $v\to Y\to u$, all labelled $J$, with $X,Y$ distinct from the translation vertices. Thus $S=\{u,v\}$, both supplied subgraphs are strongly connected, and the union is primitive. Every original edge has duration one. Bob has both vertices and all four transitions; his response is a whole offline walk. Both terminals remain free, and either initial vertex may independently be free or prescribed. Parameters are represented in the fixed real field $K=\mathbb Q(\sqrt2)$.
+

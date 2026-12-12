@@ -317,3 +317,154 @@ The complete proof, standard-library exact replay, independent audit and indepen
 For every stated model with $\rho\le\lambda$, the baseline is decided by §241, and on its strict branch this algorithm terminates, computes $U\in K$, decides equality versus strictness and returns a rational gap on strictness. Only on equality does it compute the full value and all closed field-threshold comparisons. Computing the exact lower $V$ and deciding its field membership on the branch failing $(P)$ remain open. For $\rho>\lambda$, absent a strict witness above both baselines there is no new complete search claim. Higher-dimensional Bob and arbitrary original Q6.1 remain open. No periodic optimizer, finite-state phase reduction, Lean/kernel or frozen coverage is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 249. The exact lower value of the added-loop strict-cap family
+
+This append starts from `083131d03947731637f8a985caae1ae197795992`, after §248. Original attribution remains Tom Meyerovitch and Aidan Young, *Rationality and computability of the covering radius for sofic shifts*, [arXiv:2603.21449v1, §4 equation (6) and Question 6.1](https://arxiv.org/html/2603.21449v1) (CC BY 4.0). The numerical antecedent is VI Proposition 247.1; VI §244 supplies the general endpoint-cap viability criterion. The following evaluates that antecedent and related families on its previously unresolved strict side.
+
+Use the literal matrices $Q(d,t),J$ of §241. Alice's translation positions are $u\to v\to z\to u$, each allowing both $P,N$. Its reflection edges are exactly $u\to u$, $v\to v$, $u\to X\to v$, $v\to Y\to u$, all labelled $J$, with $X,Y$ distinct from the translation vertices. Thus $S=\{u,v\}$, both supplied subgraphs are strongly connected, and the union is primitive. Every original edge has duration one. Bob has both vertices and all four transitions; his response is a whole offline walk. Both terminals remain free, and either initial vertex may independently be free or prescribed. Parameters are represented in the fixed real field $K=\mathbb Q(\sqrt2)$.
+
+**theorem 249.1 (exact value below the scalar cap, with genuinely infinite phases).** Suppose $p>q>0$, $p/q$ irrational, $R=p$, $W=2p$, $0<h<1/2$, and $t_P=c+hp$, $t_N=c-hq$, $\lambda=\rho=c$. For all four start conventions the original limit exists and
+
+$$
+V=c+hp/2,\qquad U=c+3hp/5,\qquad U-V=hp/10>0.
+$$
+
+Here $U$ is §243's finite endpoint-envelope cap and §244's condition $(P)$ fails. In particular the main family $c=0,h=1/4$ has $V=p/8<U=3p/20$ for every such $p,q$; Proposition 247.1's $p=3,q=\sqrt2$ fixture has exactly $V=3/8$, $U=9/20$, gap $3/40$. All field-threshold comparisons, including equality, are decidable on this subclass. The actual zero-row reachable phases are infinite and dense in an interval; even an actual maximizing infinite word can have dense phases and infinitely many reflections.
+
+Proof. Subtracting $c$ from every matrix entry subtracts exactly $nc$ from a length-$n$ response and leaves phases unchanged. Work with $c=0$. For a finite row $(m+x/2,m-x/2)$, direct column minima give $y=\operatorname{clip}_{[-p,p]}(x+d)$ and center gain $g=hd-|x+d-y|/2$ for a translation; $J$ gives $y=-x,g=0$. The free-terminal score is $m-|x|/2$. This is the minimum over all responding prefixes in each destination column; no response is restarted at a hub.
+
+Put $L=hp/2$, and define on the entire closed interval $[-p,p]$
+
+$$
+\begin{aligned}
+H_u(x)&=h(p/2+x/4+3|x|/4),&H_v(x)&=h(3p/2+x/4-3|x|/4),\\
+H_z(x)&=h(p+x),&H_X(x)&=L+H_v(-x),\qquad H_Y(x)=L+H_u(-x).
+\end{aligned}
+$$
+
+All five potentials lie in $[0,2hp]$. For each physical edge $a\to b$ set $\ell=L+H_b(y)-H_a(x)-g$. With $\zeta=x+d-y$ and $E(\zeta)=|\zeta|/2-h\zeta\ge0$, exact substitution gives
+
+$$
+\begin{aligned}
+u\to v:&\quad\ell=(3h/2)[p-(-x)_+-y_+]+E(\zeta),\\
+v\to z:&\quad\ell=(3h/2)x_++E(\zeta),\\
+z\to u:&\quad\ell=(3h/2)(-y)_++E(\zeta).
+\end{aligned}
+$$
+
+For $d=p$, the first bracket is zero: $y=x+p$ for $x\le0$ and $y=p$ for $x\ge0$. For $d=-q$, $y\le x$ and $(-x)_++y_+\le p$ for both signs of $x$. Hence every translation slack is nonnegative, including clipping and endpoint contacts. Each hub $J$ loop has $\ell=h(p-x)/2\ge0$. The four individual cross-hub edge slacks, in order $u\to X,X\to v,v\to Y,Y\to u$, are
+
+$$
+h(2p-3|x|/2),\quad0,\quad3h|x|/2,\quad0.
+$$
+
+Thus every actual edge obeys the inequality on every real entering phase, and telescoping proves $F(w)\le |w|L+2hp$ for every word, including starts at $X,Y$. Both edges of each even hub change retain their own time and slack.
+
+For equality use the eight original edges
+
+$$
+w:\quad u\xrightarrow P v\xrightarrow J Y\xrightarrow J u\xrightarrow P v\xrightarrow J v\xrightarrow P z\xrightarrow P u\xrightarrow J u.
+$$
+
+At virtual phase $-p$ its phases are $-p,0,0,0,p,-p,0,p,-p$; all four translations are uncut, the gain is $4hp$, and every edge slack is zero. From the literal zero row its first copy has total overshoot $p$ and ends at $-p$; all subsequent copies are uncut. Exactly $F(w^j)=4jhp-p$ for $j\ge1$. The eight possible partial copies have bounded corrections, giving the rate at every sufficiently large physical horizon. A fixed connector from any Alice start to $u$ changes this by a bounded amount: actual min-plus maps preserve componentwise sup-norm row differences. For a prescribed Bob start, replace only the first edge of a free-start minimizing response, keeping its first destination and the rest of its walk. Completeness gives $0\le F_{\rm fixed}(w)-F_{\rm free}(w)\le2p$ for nonempty words. This proves all start assertions without a finite-row calculation at a singular row.
+
+The scalar cap and its strict phase obstruction follow from §250 below at zero reflection premium; its proof covers every physical block duration, and its two critical arcs lie within §243's cutoff. For $c=0$, the five-edge self-block $v\xrightarrow P z\xrightarrow P u\xrightarrow J X\xrightarrow J v\xrightarrow J v$ has gain $2hp$ and duration five at phase $-p$. It supplies $\eta=2hp/5$; with $m=2,A=2hp$, $B=20$ satisfies $B\eta=2mA$ as required by §243.
+
+For genuine phases put $L_0=p+q<2p$. On each translation position choose $P$ for $x<L_0/2-p$ and $N$ otherwise in the centered band $[-L_0/2,L_0/2)$. Both choices are uncut; this is irrational rotation by $p$ modulo $L_0$. From the literal zero phase its orbit, and its every-third-step subsequence at $u$, are dense. To retain density at the maximizing rate, note that $w$ sends every phase in $[-p,p]$ to $-p$. After an initial $w$, at stage $j$ use $j^3$ copies of $w$, then $3j$ uncut translations back to $u$, then its $J$ loop. The first exploratory $P$ sends $-p$ to zero; thereafter use the centered rotation. These runs contain arbitrarily long prefixes of its dense orbit. Through stage $J$ there are $O(J^2)$ exploratory steps, order $J^4$ optimizing steps, and $O(J)$ bounded reset errors. Bounded one-step gains give rate $L$ also during partial stages. The odd exploration loop switches the auxiliary orientation sheet, so both sheets are visited infinitely often. All choices are computed from virtual rows before Bob responds. Exact topology and field tests decide subclass membership; the formula decides every field-threshold comparison. Restore $c$. $\square$
+
+## 250. All central positive tilts with a positive reflection premium
+
+**theorem 250.1 (strict-cap value across a premium interval).** On the same physical controller let $p>q>0$, $p/q$ irrational, $R=p$, $0<h\le1/2$, $t_P=\lambda+hp$, $t_N=\lambda-hq$, and $r=\rho-\lambda\in[0,hp/3]$. Then for every original start convention
+
+$$
+V=\lambda+(hp+r)/2,\qquad U=\lambda+(3hp+2r)/5,\qquad U-V=(hp-r)/10>0.
+$$
+
+Condition $(P)$ fails, and the same eight-step period attains the value. This includes $\rho>\lambda$ with a supplied physical strict witness above both pure baselines.
+
+Proof. Subtract $\lambda$, write $P_0=hp$ and $L=(P_0+r)/2$, and use the hub potentials
+
+$$
+\phi_u(x)=h(|x|-p)/2,\qquad\phi_v(x)=r/2-h|x|/2.
+$$
+
+Their common span is $L$. A completed block has actual translation count $k=a+b$, odd reflection count $j\ge1$, displacement $D=ap-bq$, duration $\tau=k+j$, and attainable count-envelope output $x'=-\operatorname{clip}(x+D)$ with gain $g=hD-E/2+jr$, $E=\operatorname{dist}(x+D,[-p,p])$. V §229.2 attains both columns on the same physical skeleton at each given entering row, including intervening even excursions. We check $g-L\tau\le\phi_w(x')-\phi_s(x)$ for every real $x\in[-p,p]$ and every feasible tuple.
+
+The translation reward is at most $2P_0$ and $r<L$. For $k\ge4$ the shifted gain is at most $2P_0-5L+r=-P_0/2-3r/2\le-L$, so the potential span suffices. For $k=0,j=1$, hub loops preserve the even potentials and have shifted gain $r-L\le0$; for $j\ge3$ the gain is at most $-3(P_0-r)/2\le-L$. At $k=1,j\ge3$ it is at most $-P_0+r\le-L$ since $r\le P_0/3$. At $k=1,j=1$ the arc is $u\to v$: the negative label gives at most $-P_0\le-L$, and the positive label gives shifted gain zero for $x\le0$ and $-x/2$ for $x\ge0$. The potential changes are respectively $r/2$ and $r/2-hx/2$, which dominate.
+
+At $k=2,j=1$ the arc is $v\to u$. Counts other than two positive labels have $hD\le P_0$, giving shifted gain at most $-L$. With $D=2p$, output is $-p$, $E=x+p$, shifted gain $(P_0-r)/2-(x+p)/2$, and potential difference $h|x|/2-r/2$. The latter dominates since $p-|x|\le x+p$ and $h\le1$. At $k=2,j\ge3$ the nonmaximal counts again lose at least $L$. For $D=2p$ the shifted gain is at most $(r-P_0)/2-E/2$. At $x=-p$ the smallest potential difference over hub pairs is $(r-P_0)/2$, realized at $u\to v$. Elsewhere the output stays $-p$, and the potential difference falls by at most $h(x+p)/2\le E/2$.
+
+At $k=3,j\ge3$ the shifted gain is at most $-P_0\le-L$. For $k=3,j=1$ endpoints coincide. At most one positive label gives reward at most $P_0$, so the span suffices. With two, $D=2p-q$ and shifted gain $-hq-r-E/2$. On the uncut interval $[-p,-p+q]$, $|x+D|-|x|$ runs between $-q$ and $q$; beyond it, continuity and Lipschitz continuity give $||\operatorname{clip}(x+D)|-|x||\le q+E$. Thus the potential difference is at least $-h(q+E)/2$, which dominates. With three positive labels, output is $-p$, $E=x+2p$, and shifted gain $P_0-r-(x+2p)/2$. At $x=-p$ this is nonpositive since $h\le1/2$, while the same-hub potential difference is zero; thereafter the gain drops at slope $1/2$ and the potential difference can drop at most at slope $h/2$. This exhausts the tuples and closed phases.
+
+Compose the attainable envelopes using min-plus monotonicity and scalar equivariance. The chosen orderings form one predetermined legal Alice word; column dominance bounds every original ordering. The displayed inequality telescopes along the composed envelope. Unfinished and outer pieces have gain at most $r$ times their actual duration plus a bounded constant, by §241's overshoot accounting. Since $r<L$, they cannot improve the rate. The eight-step period consists, cyclically, of duration-three and duration-five blocks from phase $-p$ back to $-p$, with gains $2P_0+r$ and $2P_0+3r$. It attains $L>r$; the same bounded-row, connector, first-Bob-edge and partial-period arguments of §249 give every start and horizon.
+
+For the scalar cap set $U_0=(3P_0+2r)/5$, $\psi(u)=(P_0-r)/5$, $\psi(v)=0$. The shifted scalar allowance is $H(D)-kU_0+j(r-U_0)$, where $H(D)=hD-(|D|-2p)_+/2\le2P_0$ and $r<U_0$. For $k\ge4$ it is at most $-P_0-r$, and for $k=3$ at most $-(2P_0+3r)/5$, both strictly below the least potential difference $-(P_0-r)/5$. For $k=0,1,2$ and $j\ge3$, the respective bounds $3(r-U_0)$, $P_0-4U_0+3r$, $2P_0-5U_0+3r$ are also strictly below that difference. Cost-one hub loops are strict. The only tight tuples are $A:u\to v$, $(k,j,a)=(1,1,1)$, and $B:v\to u$, $(2,1,2)$. Their scalar cycle has reward $3P_0+2r$ in five steps, so the cap is exactly $U_0$. A physical five-edge self-block has rate $(2P_0+3r)/5>r$ and strict excess $2(P_0-r)/5$ above $r$, with excess $\eta=2(P_0-r)/5$ above $\beta=r$. Use §243's explicit cutoff $B=30$: $30\eta\ge8P_0=2mA$ for $m=2,A=2P_0$. Both critical arcs are included.
+
+Their tight guards and maps are $A:x\in[-p,0],x'=-x-p$ and $B:x=-p,x'=-p$. A tight path must alternate them, but after $B$, $A$ sends $-p$ to zero and disables $B$. No infinite tight path exists, in either orientation. Adding $\lambda$ restores the formulas. $\square$
+
+## 251. An open width interval whose exact optimum requires clipping
+
+**theorem 251.1 (genuinely clipped strict-cap family).** Keep the same controller, $p>q>0$, $p/q$ irrational, $0<h<1/2$, and $\lambda=\rho=0$, $t_P=hp$, $t_N=-hq$. There is an effective represented $\delta_0>0$ such that for every represented $0<\delta<\delta_0$, with $W=2p-\delta$, $R=W/2$, one has $W\ge p+q$ and
+
+$$
+V=hp/2-\delta/8,\qquad U=(3hp-\delta/2)/5>V.
+$$
+
+The cap fails $(P)$. The eight original edges of §249 attain the true value with two strictly positive overshoots of exactly $\delta$ per period. The supremum rate over entirely uncut infinite completed-block paths is strictly smaller than $V$. All four original start conventions are retained.
+
+Proof. Write $P_0=hp$, $c_\delta=P_0/2-\delta/8$, $A_\delta=(P_0/2+\delta/8)/(p-\delta)$. Initially restrict to $0\le\delta<p$, $c_\delta>0$, $A_\delta\le1/2$, $W\ge p+q$; all hold on an effective neighborhood of zero. Define
+
+$$
+\phi_u(x)=A_\delta(|x|-R),\qquad\phi_v(x)=A_\delta R-c_\delta-A_\delta|x|.
+$$
+
+For a completed-block count envelope use $x'=-\operatorname{clip}_{[-R,R]}(x+D)$, $g=hD-E/2$, and seek $g-c_\delta\tau\le\phi_w(x')-\phi_s(x)$. At $\delta=0$ these are §250's zero-premium potentials. Among feasible tuples of duration at most five, only three types can have equality at some phase: $u\to v,(k,j,a)=(1,1,1)$; $v\to u,(2,1,2)$; and $u\to v,(2,3,2)$.
+
+Here is why all other types are strictly slack on the closed interval at zero. In §250's short-case bounds, $k=0$, $k=1,j\ge3$, and $k=3,j\ge3$ have strict span margin. The negative $k=1,j=1$ label and nonmaximal $k=2$ counts have strictly negative $hD$ or $hD<P_0$ where the span bound could be sharp. At $k=3,j=1$, at most one positive label has $hD<P_0$; two have residual margin at least $hq/2>0$ from the magnitude estimate; three have strict slack at $x=-p$ since $h<1/2$, and the slope estimate preserves it. At $k=2,j=3,D=2p$, the other hub pairs have strict margin at $-p$, and moving $x$ away makes gain fall at slope $1/2$, faster than a potential can fall. Finally $k=4,j=1$ cannot have $D=2p$: irrational $p/q$ would force $(a,b)=(2,0)$, incompatible with $k=4$. Since $h<1/2$, $H(D)$ attains $2P_0$ only at $D=2p$, giving strict span margin. Larger $j$ for fixed other data strictly decreases shifted gain. This verifies the asserted finite list without dropping any endpoint equality.
+
+All duration-$\ge6$ envelopes have $g\le hW$. At zero, $g-c_\delta\tau\le-P_0$, whereas the potential difference is at least $-P_0/2$, giving a uniform positive margin. For small $\delta$ retain $c_\delta>0$ and $7c_\delta>hW+2A_\delta R$. Indeed the minimum potential difference is $c_\delta-2A_\delta R$, while $hW-6c_\delta$ bounds the shifted gain for all these durations; the margin is $P_0/2$ at zero. Each remaining duration-$\le5$ type has a strictly positive minimum at zero. Its minimum stays positive by continuity after rescaling $x/R\in[-1,1]$. This is effective: enumerate the finite feasible types, compute piecewise-affine endpoint minima over $K$, and bound their change by a computable Lipschitz constant on a small interval with $p-\delta$ bounded away from zero. The explicit rational functions, absolute values and 1-Lipschitz clipping maps give such bounds. Shrink a represented positive $\delta_0$ accordingly.
+
+It remains to check the three exceptional types uniformly. For $D=p$, duration two, shifted gain is $\delta/4$ until $x=-\delta/2$, then falls at slope $1/2$. On $[-R,-\delta/2]$ the potential difference is exactly $A_\delta(p-\delta)-c_\delta=\delta/4$. Thereafter the output is fixed and the potential difference falls at most at slope $A_\delta\le1/2$. For both $D=2p$ types the output is always $-R$ and $E=\delta+x+R\ge\delta$. At $x=-R$ their shifted gains are respectively $c_\delta,-c_\delta$, exactly their potential differences. As $x$ increases the gain falls at slope $1/2$ while a potential difference falls at most at slope $A_\delta$. Hence every tuple obeys the inequality. The envelope-composition and boundary argument of §250 gives the all-word upper bound. At phase $-R$, the same duration-three and duration-five blocks each gain $2P_0-\delta/2$, each has exactly one overshoot $\delta$, and each returns to $-R$. They give the claimed rate, with the same transfer to literal starts and all horizons.
+
+For the cap use $U=(3P_0-\delta/2)/5$, $\psi(v)=0$, $\psi(u)=2U-P_0$. The duration-two positive arc has scalar reward $P_0$ and the duration-three two-positive arc has scalar reward $2P_0-\delta/2$; both are tight and their scalar cycle attains $U$. At zero every other scalar type has strict slack by §250. For duration at least six the bound $H(D)\le hW$ gives a uniform strict margin; the finitely many shorter types retain strict slack on a computable smaller interval as above. The five-step self-block remains a physical positive witness of rate $\eta=(2P_0-\delta/2)/5$ above $\beta=0$. Shrink $\delta_0<P_0$ and use §243's explicit cutoff $B=30$: $30\eta\ge4hW=2mA$ for $m=2,A=hW$. Both tight arcs are included. The duration-three tight guard is $\{-R\}$ and output $-R$. The following duration-two arc from $-R$ outputs $R-p=-\delta/2\ne-R$ for $\delta<p$, disabling the next tight arc. Thus $(P)$ fails. The exact gap is $U-c_\delta=P_0/10+\delta/40>0$.
+
+For the uncut assertion put $M=\max(2P_0/5,h(2p-q)/4)<P_0/2$. The $D=2p$ types are impossible without clipping because $W<2p$. Apart from the exceptional positive $u\to v$ duration-two arc, every uncut arc has gain/duration at most $M$: durations at least five use gain at most $2P_0$; $k=3,j=1$ uses $D\le2p-q$; other $k=2$ counts give at most $h(p-q)$ in at least three steps, with $(p-q)/3\le(2p-q)/4$; remaining short arcs have at most $P_0$ in at least four steps or nonpositive gain. A simple hub cycle containing the exceptional arc must have a return of duration at least three, so its rate is at most $(P_0+3M)/5<P_0/2$; other cycles have rate at most $M$. Remove simple hub cycles from any hub walk. In the remaining simple path there is at most one exceptional arc, of fixed duration two; arbitrary long ordinary remainder arcs still have rate at most $M$. This proves the same limiting upper bound without a bounded-duration assumption or a phase accessibility assumption. Shrink $\delta_0$ once more so that $(P_0+3M)/5<c_\delta$. Hence an uncut path cannot attain the optimum. $\square$
+
+## 252. A true whole-completed-block duration reduction above both baselines
+
+**theorem 252.1 (effective finite physical block alphabet).** In the general supplied-controller model of VI §241, assume represented $0<|h|\le1/2$, $W\ge p+q$, and a supplied repeatable physical completed-block cycle of rate $r_0>\beta=\max(\lambda,\rho)$. There is an effective integer $B$ such that restricting every completed block to its actual duration at most $B$ preserves the true value $V$, for all original start conventions. The resulting alphabet is finite but retains its continuous phase maps and rewards, including when the endpoint cap fails $(P)$.
+
+Proof. Put $A=|h|W$. For each feasible ordered hub pair $(s,w)$ choose one shortest physical completed block, of duration $d_{sw}$, with a fixed skeleton and labelling. The finite vertex/parity automaton, or V §239's weighted construction with even excursions and a final odd first return, recognizes exactly these feasible pairs and computes such representatives by shortest paths. Let $G_{sw}(x)$ be its actual center gain for entering phase $x\in I=[-R,R]$. This is a finite piecewise-affine function computable over $K$.
+
+Choose represented $z_0\in(\beta,r_0]$ and $C\ge0$ with
+
+$$
+C\ge A+W/2+\max_{s,w}\left(z_0d_{sw}-\min_{x\in I}G_{sw}(x)\right).
+$$
+
+Choose $B$ at least all $d_{sw}$ and all witness block durations, with $(z_0-\beta)B\ge2C$. These choices are effective by finite endpoint comparisons. Any block of duration $\tau$ has gain at most $\beta\tau+A$, and its output phase and that of a replacement differ by at most $W$. Subtract any real $z\ge z_0$ per actual step from every payoff, leaving phase unchanged. If $\tau>B$, the representative replacement improves each of the two output coordinates by at least
+
+$$
+(z_0-\beta)\tau-C+(z-z_0)(\tau-d_{sw})\ge (z_0-\beta)\tau/2.
+$$
+
+This compares both rows at the same finite entering phase; the $W/2$ term bounds the phase contribution in each coordinate. By min-plus monotonicity and scalar equivariance, replacing all long blocks increases the shifted ending row. The replacement word uses its own shorter physical duration in the shift; no artificial zero-time connector is introduced.
+
+For clarity define $M_B(m)$ as the supremum center gain over all bounded-block words of admissible physical duration $m$, with any initial hub and any center-zero phase in $I$, and $V_B=\limsup_{m\to\infty,\,m\text{ admissible}}M_B(m)/m$. The finite tuples may use their attainable envelopes: at each given entering row an ordering realizes both columns on its actual skeleton, and all resulting choices can be fixed before Bob responds. Bounded-row comparisons, inclusion, and the witness give $r_0\le V_B\le V$; terminal minimum changes the center by at most $R/2$.
+
+Use the replacement inequality at the real number $z=V_B\ge r_0\ge z_0$. For every $\varepsilon>0$ the limsup definition and bounded gains at the finitely many small durations give a finite $K_\varepsilon$ such that every bounded-block segment of duration $m$ satisfies $\mathrm{gain}-zm\le\varepsilon m+K_\varepsilon$. In particular the positive excess is $o(n)$ uniformly over all $m\le n$, even if shortened durations stay small or some integer durations are absent. The supremum includes every entering phase.
+
+Decompose an arbitrary native $n$-edge word into completed blocks, one unfinished middle piece, and the two pure outer pieces of §241. If these other pieces have total duration $b$, their gain is at most $\beta b+3A$: even excursions preserve phase, translation overshoots telescope, and pieces outside hubs have one type. Replace the completed segment as above. Its original shifted gain is no larger than that of the shorter bounded segment, hence its original center gain is at most $z(n-b)+\varepsilon n+K_\varepsilon$. Summing gives total center gain at most $zn+\varepsilon n+K_\varepsilon+3A$, since $z>\beta$. Words without completed blocks obey the boundary bound directly. Terminal and start comparisons are bounded; take upper limits and then $\varepsilon\downarrow0$ to obtain $V\le V_B$. Thus $V=V_B$. Inclusion gives the same value when imposing the cutoff on the full native language. $\square$
+
+For §249's main $h=1/4,c=0$ family one can take $z_0=r_0=p/8$. Shortest replacements for $(u,u),(u,v),(v,u),(v,v)$ are respectively $J,PJ,JJJ,J$, of durations $1,2,3,1$ and minimum gains $0,-p/4,0,0$. Here $C=2p$ and $B=32$ work. This bounds whole completed blocks, including arbitrary even hub changes and the final odd excursion, rather than only consecutive translation runs.
+
+## 253. Sources, independent proofs and precise remaining scope
+
+V §229.2 supplies count-envelope attainability and offline composition; V §230.1 already supplies a finite continuous-phase alphabet by shortening consecutive translation runs. Theorem 252.1 extends shortening to the total actual duration of a completed block. VI §§241–245 supply the baseline, onset, scalar cutoff and phase-viability criterion. Theorems 249.1–251.1 compute smaller exact physical values after that criterion fails for this controller; they do not replace its physical graph or independently maximize block rewards.
+
+The zero-premium family was independently obtained in `q61-phase-potential.txt` (its $h=1/4$ hub-potential proof) and `q61/proof.txt` (its physical-edge proof for all $0<h<1/2$); this append credits that independent rediscovery once. `q61-positive-reflection.txt` supplies the premium extension and `q61-clipped-family.txt` the open width extension. The supplied independent audits and exact corrections are incorporated in this compact publication. The exact retained SHA-256 digests are: `q61-phase-potential.txt`: `40249df89a675d404331058678189c766e69f43e47905913acbed8b44985c289`; `q61/proof.txt`: `e3007f3979766939bca7e8b140d36c6f3304736c8f18d2231c7da7424ccb27ce`; `q61-positive-reflection.txt`: `7fa16bd0aaac829d34e3863d8180fc539a77e5bf9e45c6e0931411be00e2a116`; `q61-clipped-family.txt`: `8dd1b6aa4fed33a1d15ac4a544dd17555f730390b645ecd31d0a11a67812fc23`; `phase-potential-audit/audit.txt`: `ddc14de9a94df90cf142291ba746be2eeb13d1b75db3c9d52e00c5ed437e9bd0`; `clipped-family-audit/audit.txt`: `5521f0be0b1efbc779037b079352d1d6b92cdc3bd05911f0919b8a18046fca75`. The ordinary analytic deductions belong to those research authors; this writer compacts and publishes them, preserving their inputs in persistent research storage. No external priority search, new research agent, Oracle or Lean invocation is part of this publication.
+
+The strict families decide all represented field comparisons by their displayed values, but no general exact-value algorithm or field-membership theorem for arbitrary failing-cap controllers follows. Theorem 252.1 retains a continuous phase optimization; it asserts neither a finite reachable-phase quotient nor a periodic optimizer for the general model. The original starts, finite physical durations and offline Bob minimum remain in every claim. General Q6.1, arbitrary Bob graphs, Q6.2, Lean/kernel and frozen coverage are not asserted.
+
+## 追加锚（本行以下为增补区）
