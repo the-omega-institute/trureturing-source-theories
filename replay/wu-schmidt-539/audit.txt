@@ -1,0 +1,191 @@
+Independent audit, 12 December 2026
+
+Petz verdict: APPROVE for the stated finite-dimensional cq slice. The actual recomputed return, entropy gap, constants, loss-scale uniformity, output count and sign-only merge counterexample are correct. This is a conditional localization theorem for a supplied strict-score datum, not a construction of such a datum or a solution of unrestricted C(2).
+
+Wu verdict: APPROVE for the stated normalized conditional finite-power extension and occupation-Schmidt family. The source coefficient, pure-family minimum, faithful continuation, unique threshold and both endpoint comparisons are correct. This does not refute Wu's unassisted inequality or his complete modified endpoint, and the threshold is not a characterization of all two-qubit densities.
+
+Reviewed bytes and sources
+
+The two candidate files were read independently. Their SHA-256 digests are:
+  ../petz-transverse/proof.txt
+    38ede13dd31a83689b088371f137b0949e860cfe529857ad654e6ac665c255b7
+  ../wu/schmidt-fiber.txt
+    00cc160ba395b8515b8cfe0b827528696b00e5bd470dd9734816cc0715a4c55d
+The auxiliary ../wu/proof.txt was read only to resolve its coefficient definitions:
+    c3ece363e2d9bbab10f7291b6b4520188909fd18f4ce605d5facef46be82c8cf
+
+Theory was read from /Users/macstudio/omega/trureturing-source-theories at the required immutable commit 8d87be68f9f2ed17b8799411fafba68c58151c61. The checkout initially had that HEAD and no tracked changes; the substantive source comparisons used git show of that exact pin. Consulted passages were Ordinary Petz continuation II sections 187 and 189-190; XII sections 913, the setup of 933, and 935; XVII section 1033 and the statements/setups of 1052-1054; XXIII sections 1221-1237; and Wu continuation V sections 328-331 and XI sections 501 and 511.
+
+The main Blueprint was read at observed HEAD a86f3b678c29c32bccec7f0ab221f4a079462fd2: Quantum/Recovery/FlagPooling/PetzQubitFlagPoolingBasic.md and PetzQubitFlagPooling.md, and Quantum/Semigroups/WuConditionalPowerRefutation.md and WuCompleteCubicRefutation.md, all under Blueprint/D5/S3. This audit reads those existing statements; it does not rerun their formal verification.
+
+Wu's original conventions and coefficient were also checked in the preserved source ../../crossdomain-dec06-round9/wu/wu-arxiv-v1.tex, SHA-256 c7b5362c6e6fa7ade9cb1364acbfca9a14ddcb8e0eaddafbe18c77647406d80c: the ordinary-trace weighted embedding, entropy and energy definitions; Theorem 3.1; Remark 3.15, equations (3.54)-(3.55); and the distinct complete modified setup in section 4. No additional Oracle, agents, Lean, build, repository mutation, or fresh literature-priority search was used.
+
+Petz: verification of the theorem and its scope
+
+1. The physical quantities are consistent. Both input states are densities on a retained qubit and a finite classical flag register. With Q=I/2 and P=(I+ell X)/2, the actual likelihood is Q^(-1/2) P Q^(-1/2)=I+ell X=L. Each old ordinary return is
+  Y_i = sqrt(sigma_i) L sqrt(sigma_i)
+      = diag(a_i,b_i) + ell w_i sqrt(p_i(1-p_i)) X.
+Here X is the given equatorial Pauli, including an arbitrary fixed complex phase. Its eigenvalues are +/-1. The return has total trace one. The theorem makes no assumption on source/reference flag likelihoods or on individual source block traces.
+
+For a deterministic grouping g, the environmental Kraus operators |g(i)><i| have adjoint products summing to the environmental identity. Thus the map is CPTP on all inputs and preserves every retained partial trace. In output cell b the actual source and reference are sums of the original blocks. The retained P,Q and hence L are unchanged. The recomputed return is
+  Y'_b = diag(sum_b a_i,sum_b b_i) + ell W_b f(p_b) X,
+  f(p)=sqrt(p(1-p)),  p_b=sum_b w_i p_i/W_b.
+Consequently
+  Y'_b - sum_b Y_i = ell E_b X,
+  E_b=W_b f(p_b)-sum_b w_i f(p_i) >= 0,
+and its UNHALVED trace norm is exactly 2 ell E_b. This is actual recomputation. An identity between Y'_b and the transported old return has not been used. In general e_T need not be at most e.
+
+2. The Gibbs trace exponential and its supporting inequality are valid. For faithful reference blocks and ell<1, set H=(log P-log Q) tensor I and Z=Tr exp(log sigma+H). Nonnegativity of relative entropy to exp(log sigma+H)/Z gives
+  Delta >= -log Z >= 1-Z,
+because Tr rho H=D(P||Q) for the ACTUAL marginal P. This is not a variational estimate at an independently selected retained state.
+
+Writing u_i=(log(a_i/b_i))/2 and r=artanh ell gives
+  log P-log Q = r X - log(cosh r) I,
+  sigma_i = w_i exp(u_i Z_qubit)/(2 cosh u_i),
+and anticommutation yields exactly
+  Z = sum_i w_i cosh(sqrt(u_i^2+r^2))/(cosh u_i cosh r).
+The factors 2 cancel correctly in the qubit trace. The coefficient ratio for u^(2k)r^(2l) in the numerator and denominator series is
+  binom(k+l,k)/binom(2(k+l),2k).
+It equals one on the axes. For positive k,l it is 1/3 at k=l=1. In every other case A=binom(k+l,k)>=3, while the denominator is at least A^2 by selecting k elements from each of two halves. The ratio is therefore at most 1/3. All series terms are nonnegative for real u,r, so coefficient comparison proves
+  1-cosh(sqrt(u^2+r^2))/(cosh u cosh r)
+    >= (2/3)(1-sech u)(1-sech r).
+As sum_i w_i=1, sech u_i=2f(p_i), and
+  1-sech r=1-sqrt(1-ell^2)>=ell^2/2,
+the claimed global estimate follows with exactly its stated constant:
+  Delta >= (ell^2/3) d,
+  d=sum_i w_i(1-2f(p_i)) in [0,1].
+
+The endpoints introduce no hidden spectral-floor assumption. A fully explicit order of limits is: first treat faithful sigma and ell<1; for a faithful sigma treat ell=1 by rho_u=(1-u)rho+u sigma and let u decrease to zero; finally replace any singular sigma_i by (1-t)sigma_i+t w_i I/2 and let t decrease to zero with rho fixed. These replacements keep Q=I/2, and finite divergence supplies the required support containment and convergence of the reference-log expectations. Finite-dimensional entropy continuity supplies the source limit. Thus the text's limiting argument can be ordered without needing log P at a singular P. Zero source blocks and singular reference blocks are allowed.
+
+3. The witness rounding loses the stated multiplicative factor. If a Hermitian qubit residual is semidefinite, +/-I is an exact trace-norm witness. Otherwise write it as alpha I+beta n dot Pauli with beta>|alpha|. Its norm is 2 beta and sign is n dot Pauli. A unit vector n_b within chord distance sqrt(2 epsilon) obeys n_b dot n>=1-epsilon, independently of alpha. Hence its pairing with this residual is at least (1-epsilon) times the residual norm. A maximal separated spherical net has O(epsilon^(-1)) points. For example, disjoint caps of chord radius half the separation give the sufficient count at most ceil(8/epsilon), plus the two semidefinite labels.
+
+Refining this witness label with the reference angle v_i=arcsin sqrt(p_i), using bins of width at most h and boundaries at pi/6, pi/3, is one deterministic environmental grouping. One may use 3 ceil(pi/(6h)) angle bins. This proves an explicit sufficient output count
+  (ceil(8/epsilon)+2) 3 ceil(pi/(6h)),
+and thus the asserted O(epsilon^(-1) h^(-1)) count for the ENTIRE output environment. The witness representatives and p-bin means are analytical devices, not substitute output states.
+
+Trace duality in each actual output cell, followed by the recomputation identity in item 1, gives
+  e_T >= (1-epsilon)e - 2 ell sum_b E_b.
+The sign of the correction is handled by a norm bound; no favorable alignment is presumed.
+
+4. Every rounding constant checks. Concavity of f gives E_b>=0, and f<=1/2 gives sum_b E_b<=d/2. In central bins p lies in [1/4,3/4], its diameter is at most h since |d(sin^2 v)/dv|<=1. There
+  |f''(p)|=1/[4(p(1-p))^(3/2)] <= 4.
+Taylor expansion about the weighted cell mean cancels the linear term and yields E_b<=2h^2 W_b. Thus the central sum is at most
+  min(d/2,2h^2) <= h sqrt(d).
+In each edge bin the mean angle also lies in that bin, and |d(sin v cos v)/dv|<=1 gives E_b<=h W_b. Every edge point has
+  1-2f(p_i)>=1-sqrt(3)/2>=1/8,
+so the combined edge mass is at most 8d. Because d<=1, the edge sum is at most 8h sqrt(d). Therefore
+  sum_b E_b <= 9h sqrt(d),
+  2 ell sum_b E_b <=18h ell sqrt(d)<=18 sqrt(3)h sqrt(Delta).
+This proves precisely the claimed bound, with no dependence on flag number, flag masses, reference floors, source floors, or a lower bound on Delta. The ell=0 case follows directly because the recomputation correction then vanishes. The proof does not divide by ell, d or Delta to establish the bound.
+
+DPI for this same physical map gives 0<=Delta_T<=Delta. For the strict-score corollary, an explicit uniform choice is epsilon=eta/100 and h=eta/1000 for 0<eta<=1. Indeed
+  sqrt(6+eta)-sqrt(6+eta/2) >= eta/(4 sqrt(7)),
+whereas
+  epsilon sqrt(6+eta)+18 sqrt(3)h
+    <=eta(sqrt(7)/100+18 sqrt(3)/1000)<eta/(4 sqrt(7)).
+The strict original inequality therefore gives e_T>sqrt((6+eta/2)Delta)>0. Supported equality in the compressed partial-trace DPI rules out Delta_T=0. Division by Delta_T<=Delta proves the strict conclusion. The flag count is O(eta^(-2)), uniformly as Delta decreases to zero. These are sufficient upper bounds, with no optimal-rate claim.
+
+5. The sign-only merge example is exact. Both source blocks have determinant 1/32 and both reference blocks are faithful. Their sum has Q=I/2 and P=(I+X/2)/2. Direct root multiplication gives
+  rho_i-Y_i=(2-sqrt(3))X/16,
+  e=(2-sqrt(3))/4>0.
+Both signs are exactly X. Erasing the flag gives reference Q and source P, whose recomputed return is sqrt(Q)Lsqrt(Q)=P, so e_T=0. The transported old residual remains (2-sqrt(3))X/8. In this fixture 2 ell sum E_b equals e exactly. Thus the example disproves sign-only return transport and shows the correction cannot simply be omitted. It is not an obstruction against every encoder; retaining the two flags is an immediate physical alternative. The example also agrees with the existing Blueprint pooling identity: the blocks are neither proportional nor commuting with the nonscalar likelihood.
+
+6. Comparison with the specified precedents limits, rather than invalidates, the result.
+
+Theory II section 190 is the explicit arbitrary-conditional-reference precedent behind the candidate's phrase 'later arbitrary-conditional branch'. Its reference is sigma_C tensor tau_LA. The conditional S_j vary on an ENVIRONMENT factor; the retained-containing core C remains product with that factor. Its tensor roots give exact transport Y_T=M Y. A general reference sum_i diag(a_i,b_i) tensor |i><i| in the present result does not have that separation across the retained/classical split. Section 190 does not already justify this theorem's recomputation identity or its polynomial count. It should be cited by number in a publication.
+
+Theory XII section 935, not section 933 itself, is the precise nonproduct cq quantum-output recomputation obstruction. Its statements distinguish C R_b(P) from R_(Cb)(P), allow all quantum outputs, and use a collapsing retained reference Q_s and a different reference family. They concern return comparison; section 935.4 explicitly separates that target from strict squared-error scores. The present fixed Q=I/2, common diagonal-reference, transverse-likelihood slice is not its universal domain. There is no contradiction. Section 913 supplies related supported Gibbs-gap machinery; the scalar transverse trace-exponential gap used here has been separately derived above.
+
+Theory XVII section 1033 already treats diagonal cq references and ordinary versus rotated-return fidelity. It even exhibits failure of an ordinary exponential fidelity bound. The present theorem asserts neither that bound nor phase alignment of the source. Sections 1052-1054 concern a transverse perturbation of a fixed nonscalar Q and, for the uniform finite theorem, relative proximity to product centers. They do not supply the present arbitrary-source cq compression statement. The use of 'transverse' here must not conflate those quantifiers.
+
+Theory XXIII sections 1221-1225 compress tails diagonal in the ACTUAL L basis, or pay explicit coherence/root charges. The present diagonal reference is generally transverse to L. Sections 1226-1230 have a controlled equatorial representation in the L basis, equal source/reference species weights and equal aggregate retained tail marginals, with a possibly uncompressed head charged in full. Those restrictions do not hold for arbitrary source blocks here; in particular an entire matched tail would have equal P,Q, whereas the present theorem allows ell>0. Its entire-environment cap therefore has a distinct, precisely narrower reference/marginal scope. It is not a theorem for arbitrary controlled-unitary heads.
+
+Sections 1231-1237 concern genuinely recomputed coherent-head comparisons and critical many-copy experiments, whose example scores tend to zero. They neither contradict nor establish this supplied-strict-score implication. Conversely, the present one-copy error bound gives no critical-scale reverse-deficiency theorem. No above-six seed, unrestricted head cap, retained-floor-uniform theorem outside this slice, universal coefficient six, or literature-wide priority follows. The two vague predecessor references in the candidate should be made explicit as II section 190 and XII section 935; this is an attribution/clarity note, not a mathematical blocker.
+
+Wu: verification of convention, family and endpoint
+
+1. The exact conditional convention is essential and is consistent. Put theta=1/s, a=1-theta, K=1/(a theta), z=exp B, d_B=diag(1,z)/(1+z), tau=Tr_system rho, and Gamma=d_B tensor tau. The memory is passive. With J=|0><1| tensor I, use
+  L=2(K_J+z K_(J*))/ (1+z),
+  K_V(X)={V*V,X}/2 - V* X V.
+For a faithful normalized rho define
+  X=Gamma^(-theta/2) rho^theta Gamma^(-theta/2).
+Then (Gamma^(theta/2) X Gamma^(theta/2))^s=rho and the ordinary-trace power normalization is exactly one. The conditional entropy is D_rel(rho||Gamma). The source energy, with its factor K/4, is
+  E=K/4 Tr[rho^a Gamma^(theta/2) L(X) Gamma^(theta/2)].
+The modular relation Gamma J Gamma^(-1)=z^(-1)J cancels the memory weights and yields the density formula
+  E=K/[2(1+z)] { z Tr(rho JJ*)+Tr(rho J*J)
+       -z^a Tr(rho^a J rho^theta J*)
+       -z^theta Tr(rho^theta J rho^a J*) }.
+This is XI.(501.2)/(511.3) with the physical jump amplified by the memory identity. For general power mass T the homogeneous deficit is T times this normalized deficit; the entropy's normalization subtraction is not missing. No amalgamated auxiliary norm or dimension-normalized trace is being substituted.
+
+The coefficient from Wu (3.55) is
+  A_s(B)=K sinh(theta B/2) sinh(a B/2)/(B sinh(B/2)),
+  C_s=K/(2 A_s(B))=(B/2)[coth(theta B/2)+coth(a B/2)].
+It depends on s through m=min(theta,a). At s=2 this gives C_s=B coth(B/4). The B=0 limit is A_s(0)=1/2, C_s(0)=K, consistent with the source, though the stated cold-threshold theorem uses B>0. There is no factor-of-two discrepancy.
+
+2. On psi_p=sqrt(p)|00>+sqrt(1-p)|11>, both actual marginals are diag(p,1-p). Positive powers of the pure projector equal the projector, and its expectation of J is zero. Both mixed traces therefore vanish, giving exactly
+  E=K/2 (z p+1-p)/(1+z).
+The conditional entropy is
+  H=p log(1+z)+(1-p)log(1+1/z)+h(p).
+The plus sign in front of the binary entropy h(p) is correct: it comes from minus the log of the ACTUAL memory marginal. It would be absent in the unassisted entropy, and it is decisive here.
+
+With the candidate's c0,c1 the normalized deficit is
+  F(p)=p c0+(1-p)c1-h(p).
+For S=exp(-c0)+exp(-c1) and q=exp(-c0)/S,
+  F(p)=D_Bernoulli(p||q)-log S.
+Both weights are strictly positive at finite B,s. Thus the unique minimizer on the closed interval is q in (0,1), its exact minimum is -log S, and a strict negative exists on this family exactly when S>1. This is also a direct proof of optimizer uniqueness, including exclusion of the endpoints. At S=1 the minimum zero is attained by that unique pure state; this does not decide the unrestricted faithful problem at equality or when S<1.
+
+3. The faithful continuation preserves the actual reference. For the interior optimizer let tau=diag(p,1-p) and set
+  rho_t=(1-t)|psi_p><psi_p|+t(tau tensor tau),  0<t<1.
+Both marginals remain exactly tau, and rho_t>=t min(p,1-p)^2 I>0. Hence Gamma is fixed and faithful along the perturbation. For each fixed s>1, all powers in the energy and x log x in the entropy are continuous at the pure state. Every strict negative persists for sufficiently small positive t. The indicated Gibbs-unsandwiching therefore gives an actual positive definite normalized input X. The size of t need not be uniform in B,s or the strict slack; the candidate asserts no such uniformity.
+
+4. The unique cold threshold is proved with the right monotonicity. For fixed B>0,
+  C(m)=(B/2)[coth(mB/2)+coth((1-m)B/2)]
+is strictly decreasing for 0<m<1/2, by strict convexity of coth (or its derivative -csch^2), and tends to infinity at m=0. Both c0,c1 strictly increase with C, so S strictly decreases with C and strictly increases with m. Also S tends to zero as m tends to zero at fixed B.
+
+At m=1/2, p=1/2 has normalized deficit
+  B/(exp(B/2)-1)-log 2-log(1+exp(-B)).
+For B>=6 log 2, its first term is at most (6/7)log 2, since B/(exp(B/2)-1) decreases for B>0. This deficit is strictly negative. Thus S(1/2)>1 and continuity plus strict monotonicity gives exactly one crossing m_*(B) in (0,1/2). Negativity on the pure family occurs exactly for m>m_*(B). In terms of the original s this is the conjugate interval
+  1/(1-m_*) < s < 1/m_*.
+The range B>=6 log 2 is a sufficient range for this existence/uniqueness assertion, not a claimed optimal onset in B.
+
+5. The matching endpoint expansion has a controlled error, rather than only a proposed balance. At the crossing put C=C_s, D=C-B, u=exp(-B). The two scalar costs are exactly
+  c0=D-Cu/(1+u)-log(1+u),
+  c1=Cu/(1+u)-log(1+u).
+Uniformly for 3B/2<=C<=3B as B tends to infinity,
+  exp(-c0)=exp(-D)(1+O(Bu)),
+  1-exp(-c1)=(C-1)u(1+O(Bu)).
+At C=3B/2 the first is larger than the second; at C=3B it is smaller. Since S decreases strictly with C, the actual crossing lies in this bracket. Equality there gives
+  D=B-log(C-1)+O(Bu),
+then C=2B+O(log B), and hence
+  D=B-log(2B)+O(log B/B).
+The exact coefficient identity is
+  D/B=1/(exp(mB)-1)+1/(exp((1-m)B)-1).
+Because m<=1/2, its second term is O(exp(-B/2)). With t=mB, solving this identity therefore gives
+  t=log 2+log(2B)/(2B)+O((log B)^2/B^2).
+All estimates apply to the unique crossing itself; they give both sides of the stated asymptotic with the stated remainder order. There is no unjustified fixed-m expansion at a moving endpoint.
+
+For fixed p=1/2, its deficit is D/2-log 2-log(1+u), so the Bell crossing is exactly
+  D=2 log 2+2 log(1+u).
+The same strictly decreasing coefficient formula supplies a unique Bell threshold in the stated B range and gives
+  m_Bell(B)B=log B-log(2 log 2)+o(1).
+At the optimized crossing S=1, p_*=exp(-c0)=1-exp(-c1)=(C-1)u(1+O(Bu)), proving
+  p_*=2B exp(-B)(1+o(1)).
+Thus the different endpoint scales are caused by optimizing the actual Schmidt masses, as stated.
+
+6. Scope against existing Wu results. Continuation V sections 328-331 already prove that no positive uniform conditional finite-power constant survives arbitrary qubit auxiliary marginals, using a different faithful crossed family, and analyze its moving-eigenvalue crossover to the established modified endpoint. The main Blueprint also already has the tracial separable cubic and conditional s=2 refutations identified by the candidate. The present deduction adds the exact minimum, optimizer, negativity criterion and cold threshold expansion on this specified pure family; it is not the first ancillary obstruction. A passive memory is not an additional physical mode with its energy included. In particular the new strict negatives do not invalidate Wu's unassisted one-mode theorem, his all-sites signed-spin target (3.54), or section 4's complete modified result. 'Exact endpoint' here must retain the qualification 'on the occupation-Schmidt family'.
+
+Supplementary independent calculations
+
+An in-memory mpmath calculation at 75 decimal digits evaluated the literal Gibbs-sandwiched generator trace as well as the density mixed-trace formula, using spectral powers. At B=6 log 2, s=2, the optimizer is p=0.26430243809233761781 and the minimum normalized deficit is -0.24017673113254664297. Mixing with t=10^(-6) of the product of its actual marginals gives normalized deficit -0.24074779000618702103. The direct and density energies agreed to at least 70 decimal places in both cases. This checks an explicit faithful physical realization in addition to the continuity proof.
+
+Independent high-precision root calculations gave the following diagnostic values of m_* B:
+  B=10:    0.869683005181127878
+  B=20:    0.796204358332421125
+  B=50:    0.741967725811978899
+  B=100:   0.720564181874252734
+  B=1000:  0.696967247252248027
+At B=1000, p_*/(2B exp(-B)) is about 0.995701702551. These finite computations support, and are not premises for, the analytic uniqueness and asymptotic proofs above.
+
+The independent Petz root calculation returned old error 0.066987298107780676618=(2-sqrt(3))/4, merged error zero to working precision, and return-transport drift equal to that same old error. The exact matrix derivation in item 5 supplies the certificate.
+
+No mathematical blocker was found in either reviewed result. No candidate/source files were changed. No worktree, downloaded package, test tree or temporary report was created; the numerical calculations ran in memory. This audit and the runner-required completion artifacts are the only worker-owned outputs retained.

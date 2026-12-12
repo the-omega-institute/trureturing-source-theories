@@ -1,0 +1,30 @@
+## 540. Scope and antecedents of the conditional family calculation
+
+The already formalized `WuCompleteCubicRefutation` gives a faithful
+separable one-mode tracial cubic counterexample to a complete extension.
+`WuConditionalPowerRefutation` gives a faithful two-physical-mode
+conditional $s=2$ counterexample at $\log4$ acting only on one physical
+mode. Theory V §§328–331 treat a different crossed family and its
+moving-eigenvalue endpoint obstruction to conditional peeling.
+The exact negative region, optimizer and endpoint comparison for the
+occupation-Schmidt family are the repo-derived deductions here.
+
+The supplied research author owns the deduction. The independent audit
+of 12 December 2026 approves precisely this conditional convention and
+occupation-Schmidt family. The original [proof packet](../../../../replay/wu-schmidt-539/proof.txt)
+is preserved byte-for-byte, SHA-256
+`00cc160ba395b8515b8cfe0b827528696b00e5bd470dd9734816cc0715a4c55d`.
+The complete [independent audit](../../../../replay/wu-schmidt-539/audit.txt)
+has SHA-256
+`cb4cfb652049287a5cafcde2d42e8234ba065759b9b3cd9d694bd73fcf48fe2f`.
+The coefficient definitions and the main marginal theorem precede this
+appendix in [Theory #1298](https://github.com/the-omega-institute/trureturing-source-theories/pull/1298),
+XI §§534–538. Production used the existing `consensus-rnd:sshx` research
+seat, the supplied independent audit (model identity unrecorded) and the
+serial publication editor; no further consensus or formal acceptance is
+asserted. At equality, (539.1) concerns
+only the specified pure family. The original unassisted one-mode
+theorem, Wu §4's complete modified endpoint, unrestricted conditional
+inputs and the original sharp-time problem have their prior scope.
+No Lean/kernel or frozen acceptance is asserted.
+
