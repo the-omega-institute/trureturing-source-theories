@@ -4213,3 +4213,108 @@ $\square$
 Sections 1276–1277 and 1297 give the actual pressure and its BKM Schur response. The example above evaluates their terms explicitly on a faithful product-reference family. The limiting susceptibility is the direct BKM covariance of the changing actual optimizer. Ordinary Petz recovery in this example satisfies the coefficient-two inequality, and the general coefficient-six problem remains open.
 
 ## 追加锚（本行以下为增补区）
+
+## 1305. Complete entropy relaxation for the two-sector Petz composition
+
+**theorem 1305.1 (complete Petz dephasing profile).** Take the actual two-qubit Petz composition in Theorem 1301.1. Across every finite quantum auxiliary system, its relative entropy to the joint fixed-point expectation has sharp uniform decay rate $2(1-\sqrt{1-r^2})$. The exact attenuated entropy is a positive even series with resolvent coefficients. The quartic and higher coefficients give a strict finite-contrast correction for every joint state with nonzero intersector coherence.
+
+**Proof.**
+
+```text
+EXACT COMPLETE ENTROPY PROFILE FOR THE PETZ-INDUCED TWO-SECTOR RELAXATION
+
+Source. Theory XXIV §1301 at fdd18786774cd911508d2fc8365ad83199965346
+constructs E_r(A)=a^2 A+b^2 X A X for the actual two-qubit reference
+x_r=(I+r X tensor X)/4, 0<r<=1/2, retained state p=I/2, and ordinary
+Petz composition. Here a^2+b^2=1 and a^2-b^2=sqrt(1-r^2). The sharp
+transverse KMS Hilbert-space relaxation rate is
+gamma=1-sqrt(1-r^2). The same generator will be used on states, since
+E_r is self-adjoint for the trace pairing. All auxiliary systems below
+are arbitrary finite-dimensional quantum systems.
+
+Theorem. Let X be a self-adjoint unitary with both signs present, put
+J=X tensor I_aux on the physical system and auxiliary system, and let
+P=(id+Ad_J)/2. For any joint density rho let A=P(rho), B=rho-A and
+g(u)=D(A+uB||A) for |u|<=1. For gamma>0, under the generator gamma(P-id), the
+actual semigroup gives rho_t=A+exp(-gamma t)B. For every j>=1 let
+
+ C_(2j) = (1/(2j)) integral_0^infty
+       Tr[((A+s I)^(-1/2) B (A+s I)^(-1/2))^(2j)] ds
+
+with operators restricted to the support of A. Then
+
+ g(u)=sum_(j>=1) C_(2j) u^(2j),                 (1)
+ g(e^(-gamma t)) <= e^(-2 gamma t) g(1)
+           -(e^(-2 gamma t)-e^(-4 gamma t)) [g(1)-C_2].    (2)
+
+Equation (1) holds up to both singular endpoints. If B is nonzero, all
+coefficients are strictly positive and at positive finite time the
+top-order entropy ratio is strictly less than e^(-2 gamma t). The best
+uniform complete rate in D(rho_t||P rho)<=exp(-alpha t)D(rho||P rho)
+is alpha=2 gamma. On the exact Petz-induced semigroup in §1301 the
+complete rate thus equals 2(1-sqrt(1-r^2)). It tends to zero as r^2
+while the original reference and retained eigenvalues have the same
+positive floors verified there. This adds the complete entropy rate and
+a finite-contrast correction to the existing KMS quadratic norm rate.
+
+Proof. The bounds 0<=rho<=2A give support containment for B, and the
+support of A reduces J because A commutes with J. On that support A
+is faithful. Since J B J=-B and A±B>=0, for s>0 the Hermitian matrix
+K_s=(A+sI)^(-1/2) B (A+sI)^(-1/2) has norm strictly less than one. In
+fact -A<=B<=A bounds it by the spectral norm of A(A+sI)^(-1).
+For |u|<1, A+uB is positive definite on the support, and Tr B=0.
+Differentiating the entropy twice using the log derivative gives
+
+  g''(u)= integral_0^infty Tr[B(A+uB+sI)^(-1)
+                              B(A+uB+sI)^(-1)] ds
+        = integral_0^infty Tr[K_s^2(I+u K_s)^(-2)] ds.     (3)
+
+The second identity uses conjugation by (A+sI)^(1/2) and cyclicity of
+trace. J K_s J=-K_s, so its odd powers have zero trace. For all |u|<1
+the Taylor series of the integrand is the nonnegative series
+sum_(j>=1) (2j-1) u^(2j-2) Tr K_s^(2j).
+The integral of the second trace power is finite, since K_s is
+bounded near zero on the support and is O(1/s) at infinity. Higher
+trace powers are bounded by that second trace power. Tonelli and
+twice integrating from g(0)=g'(0)=0 give (1) for 0<=u<1. Evenness by
+Ad_J gives negative values of u. Continuity of entropy on the compact
+state interval and monotone convergence give (1) at u=1 and u=-1.
+If B is nonzero then K_s is nonzero for every s>0, giving strict
+positivity of every coefficient.
+
+Since P T_t=P and T_t(A+B)=A+e^(-gamma t)B, (2) follows from (1)
+by bounding every term j>=2 by e^(-4 gamma t) C_(2j). For B nonzero
+a strict inequality holds in (2) for t>0 due to j>=3. The complete
+rate is attained as a supremum as follows. Choose two unit vectors
+of the system in opposite J sectors, without an auxiliary system.
+On their span put A=I_2/2 and B_delta=delta X_2/2 in that basis.
+For every fixed positive t, the quotient
+D(A+e^(-gamma t)B_delta||A)/D(A+B_delta||A) tends to e^(-2 gamma t)
+as delta tends to zero from above, by the scalar expansion of the
+two eigenvalues. This rules out every larger alpha for the claimed
+complete inequality, even with a trivial auxiliary system.
+
+For the actual Petz branch E_r-id=b^2(Ad_X-id)=2b^2(P-id).
+Thus gamma=2b^2, exactly the rate in the source. This identifies
+both the conditional fixed-point algebra and the target of the
+relative entropy after adjoining any auxiliary system. □
+
+Literature. Gao–Rouzé, Complete entropic inequalities for quantum
+Markov chains, arXiv:2102.04146v3, §6.1 Eq. (60), discuss general
+dephasing and the upper bound alpha<=2 gamma in these conventions.
+They cite Brannan–Gao–Junge, Complete logarithmic Sobolev inequalities
+via Ricci curvature bounded below I, arXiv:2007.06138, Theorem 4.23.
+The contribution here is the explicit positive resolvent expansion
+and its finite-contrast correction for the exact Petz-induced
+dynamics in §1301. The sharp binary rate is recorded as a consequence
+without an external priority claim. The coefficient-six recovery
+question is separate and remains open in this note.
+```
+
+$\square$
+
+## 1306. Source and scope of the Petz entropy profile
+
+Theorem 1301.1 supplies the original reference, channel and fixed algebra. The resolvent identity gives the entropy profile for every finite auxiliary dimension, including when the joint state is singular. Related dephasing estimates are discussed by Gao and Rouzé, with the general comparison of Brannan, Gao and Junge. [Gao–Rouzé, §6.1](https://arxiv.org/html/2102.04146v3#S6.SS1) · [Brannan–Gao–Junge, Theorem 4.23](https://arxiv.org/html/2007.06138#S4.Thmlemma23).
+
+## 追加锚（本行以下为增补区）
