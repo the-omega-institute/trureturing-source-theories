@@ -1,0 +1,4 @@
+## 1306. Source and scope of the Petz entropy profile
+
+Theorem 1301.1 supplies the original reference, channel and fixed algebra. The resolvent identity gives the entropy profile for every finite auxiliary dimension, including when the joint state is singular. Related dephasing estimates are discussed by Gao and Rouzé, with the general comparison of Brannan, Gao and Junge. [Gao–Rouzé, §6.1](https://arxiv.org/html/2102.04146v3#S6.SS1) · [Brannan–Gao–Junge, Theorem 4.23](https://arxiv.org/html/2007.06138#S4.Thmlemma23).
+
