@@ -1,0 +1,66 @@
+## 535. Occupation dephasing and the entire one-mode entropy budget
+
+Proof of Theorem 534.1, first step. Lieb joint concavity of
+$\operatorname{Tr}(A^rJB^{1-r}J^*)$, $0<r<1$, makes each exact signed
+energy convex. Dephase all modes other than $w$ in their occupation
+bases. This averages conjugations by their $Z$ matrices, each of which
+preserves every physical jump up to sign. Hence, separately for each $j$,
+
+$$
+E_j(\rho)\ge E_j(\Sigma),\qquad
+\Sigma=\sum_x M_x\otimes|x\rangle\langle x|,\quad
+M_x=w_x\sigma_x,\quad w_x=\operatorname{Tr}M_x,
+\quad\rho_w=\sum_xM_x.
+$$
+
+When $w_x>0$, $\sigma_x$ is a normalized qubit density. No restriction
+is imposed on these conditional states. Write $d_x^G$ for the product
+spectator Gibbs law. Relative entropy under this dephasing satisfies
+
+$$
+\begin{aligned}
+D_{\rm rel}(\rho\Vert D)
+ &=D_{\rm rel}(\Sigma\Vert D)+S(\Sigma)-S(\rho),\\
+D_{\rm rel}(\Sigma\Vert D)
+ &=\sum_xw_xD_{\rm rel}(\sigma_x\Vert d_w)-H(w)
+   +\sum_xw_x[-\log d_x^G].
+\end{aligned}
+$$
+
+The isometry copying the spectator occupation into an auxiliary register
+has old-system marginal $\Sigma$ and copied-register marginal
+$\operatorname{diag}(w)$. Its off-diagonal entry is
+$\operatorname{Tr}(P_x\rho P_y)=0$ for $x\ne y$, by the orthogonal
+occupation projections. The joint entropy is $S(\rho)$, so Araki–Lieb
+gives $S(\Sigma)-S(\rho)\le H(w)$. Thus
+
+$$
+D_{\rm rel}(\rho\Vert D)\le
+\sum_xw_xD_{\rm rel}(\sigma_x\Vert d_w)
++\sum_xw_x[-\log d_x^G].
+\tag{535.1}
+$$
+
+The second term is the actual cross entropy, even when the law $w$ is
+arbitrarily correlated. The first jump is $e_w\otimes I$, so homogeneity
+$a+\theta=1$ gives $E_w(\Sigma)=\sum_xw_xE_w(\sigma_x)$. Wu v1
+Theorem 3.1, with $p=s$ and $h=\beta_w/2$ and the two occupation basis
+states interchanged, supplies the qubit inequality with constant
+$A_s(\beta_w)$ in precisely this energy normalization; see also
+[the all-real source][real], Lemmas 4.3 and 11.1. It applies to arbitrary
+complex qubits and, by continuity, to zero ranks and zero field. The
+identity
+
+$$
+\frac{K}{2A_s(B)}=
+\frac B2\left[\coth(aB/2)+\coth(\theta B/2)\right]\quad(B>0)
+\tag{535.2}
+$$
+
+and the increase of $x\coth x$ show
+$A_s(\beta_w)\ge A_s(B)=\alpha$. At zero cap use $K/(2\alpha)=K$.
+Nonnegativity of relative entropy shows that the first-mode energies
+pay $\alpha$ times the entire first term of (535.1), including conditional
+qubits with no polarization. It remains to pay the cross entropy from
+the later signed energies.
+

@@ -1,0 +1,167 @@
+Wu (3.54) from one polarized marginal, at every real exponent and every finite cap
+
+Jinsong Wu, arXiv:2610.33686v1, (3.54) and Theorem 3.1. Theory read pin
+8d87be68f9f2ed17b8799411fafba68c58151c61. This is a sufficient sector of the
+literal normalized signed deficit, for arbitrary complex density
+matrices measured only on one physical marginal.
+
+Let the first mode w be a qubit. Its field and all other mode fields are
+arbitrary numbers in [0,B], with B>=0 finite. The later mode jumps, in
+the original ordered signed Wick representation, all contain Z_w in
+their parity strings. The signs among the later modes are arbitrary.
+In particular this includes all ordered CAR modes. For one mode alone
+the inherited one-mode theorem applies. Let v be any equatorial unit
+vector of the first qubit, so v and Z v are orthogonal. Put
+  eps = <Zv|rho_w|Zv>,
+where rho_w is the actual first marginal.
+
+For s>1, let theta=1/s, a=1-theta, m=min(a,theta), K=1/(a theta), and
+alpha=A_s(B). The literal coefficient satisfies
+  K/(2 alpha) = (B/2)(coth(aB/2)+coth(theta B/2))   if B>0,
+and equals K when B=0, since A_s(0)=1/2.
+Define
+  C(B)=B coth(B/4) for B>0, C(0)=4,
+  g(B)=(1+exp(-B)) log(1+exp(B)),
+  chi(B)=1-g(B)/C(B).
+Then 0<chi(B)<1. If
+  eps <= exp(-B) (chi(B)/4)^C(B),                              (R)
+the literal normalized deficit simultaneously satisfies for all s>1
+  Phi_s(rho) >= alpha (C(B)-g(B))/2 *
+            sum_{r>w} (z_r p_{r,0}+p_{r,1})/(1+z_r),            (A)
+where z_r=exp(beta_r) and p_{r,i} are the actual occupation populations
+of the respective spectator marginals. This is strictly positive
+when there is at least one spectator. For a single specified exponent
+one can instead use eps <= exp(-B)(chi(B)/4)^(1/m), whenever that is
+larger. The radius (R) is independent of exponent. Both radii give
+a neighborhood of the corresponding pure marginal, independent
+of number of modes, their occupations, correlations, or spectral
+floors. No conditional block commutation, polarization of every
+block, fixed Gibbs occupation law or restriction on coherence is
+imposed.
+
+Proof.
+
+1. Literal energy and occupation dephasing.
+
+Write D for the actual tensor Gibbs density. For a positive trace-one
+rho the signed energy E_j(rho) of the literal jump J_j is
+  K/[2(1+z_j)] { z_j Tr(rho J_j J_j*) + Tr(rho J_j* J_j)
+     - z_j^a Tr(rho^a J_j rho^theta J_j*)
+     - z_j^theta Tr(rho^theta J_j rho^a J_j*) }.
+This is the density expression of Theory XI.501 and XI.511. Its
+deficit is Phi_s= sum_j E_j-alpha D_rel(rho||D).
+Every E_j is convex by Lieb joint concavity with its literal
+jump. Dephase all modes other than w in their occupation bases.
+This is averaging conjugations by their Z matrices. Each such
+conjugation preserves each energy because the corresponding
+jump is multiplied by a sign. Thus E_j(rho)>=E_j(Sigma) separately,
+where Sigma=sum_x M_x tensor |x><x|, M_x=w_x sigma_x acts on w,
+w_x=Tr M_x and sigma_x is normalized when w_x>0. The source
+marginal remains exactly rho_w=sum_x M_x.
+
+Write d^G_x for the product spectator Gibbs law. Relative entropy
+splits exactly under occupation dephasing, with entropy cost
+S(Sigma)-S(rho). This cost is at most H(w), from the isometry
+copying the spectator occupation into an auxiliary register
+and Araki-Lieb. The auxiliary marginal is diagonal with probabilities
+w_x. Indeed the off-diagonal terms trace to zero on the old
+system due to orthogonal projections. Combining the entropy
+bound with the direct-sum formula gives
+  D_rel(rho||D) <= sum_x w_x D_rel(sigma_x||d_w)
+                        + sum_x w_x [-log d^G_x].             (B)
+The measure term is the actual cross entropy even for arbitrary
+correlated occupation laws. The first jump acts only on w, so E_w(Sigma)
+is exactly sum_x w_x E_w(sigma_x). By Wu v1 Theorem 3.1 and monotonicity
+of A_s in its cap, this first energy pays the entire first term of
+(B) times alpha. The cap order follows from the displayed coth
+formula, because x coth x is increasing for positive x, with its
+continuous value at zero. The one-mode theorem has the required
+real exponents, arbitrary qubit states, and by continuity all ranks.
+
+2. Using only the actual marginal to control every signed overlap.
+
+Fix a spectator r, with z=z_r, and group by all the other occupations
+x. Let M_{x,0},M_{x,1} be the two unnormalized warm blocks.
+The sign of the spectator part of its jump cancels in each mixed
+trace because all those parities are diagonal and have modulus one.
+The warm parity stays as Z. The two mixed terms in the braces
+summed over x are exactly
+  sum_x Tr[(z M_{x,0})^a Z M_{x,1}^theta Z]
+       + Tr[(z M_{x,0})^theta Z M_{x,1}^a Z].
+For either overlap, apply the rank-one dephasing in the basis
+(v,Zv) to both positive arguments as an upper bound. This follows
+from joint concavity of Tr X^r Y^(1-r) and invariance under simultaneous
+unitary conjugation. Z swaps the two basis projections. Define
+  b_{x,i}=<Zv|M_{x,i}|Zv>, c_{x,i}=<v|M_{x,i}|v>.
+The resulting upper bound at exponent a has the sum of the scalar
+terms (z b_{x,0})^a c_{x,1}^theta and (z c_{x,0})^a b_{x,1}^theta.
+The other exponent exchanges a and theta. No dephasing of the
+physical warm state in either the original energy or entropy
+is asserted here.
+
+Put D_r=z p_{r,0}+p_{r,1}>=1 and
+  q=(z sum_x b_{x,0}+sum_x b_{x,1})/D_r <= exp(B) eps.
+The bad masses sum to eps even when a small occupation block is entirely
+in the wrong warm line. Group the scalar terms by the exponent on their
+bad factor. The sum with exponent a is
+  sum_x [(z b_{x,0})^a c_{x,1}^theta
+           + b_{x,1}^a (z c_{x,0})^theta].
+Apply Holder to the concatenated two lists. The bad total is q D_r and
+the good total is (1-q) D_r. The other group exchanges the exponents,
+so the total mixed term is bounded by D_r times
+  H_m(q)=q^m(1-q)^(1-m)+q^(1-m)(1-q)^m.                        (C)
+This combines separate occupations and all contexts before using the
+marginal assumption. It applies even if some conditional blocks vanish.
+
+3. A single radius for all exponents.
+
+Write C_s(B)=K/(2 alpha). The coefficient identity gives both
+  C_s(B)>=C(B),        C_s(B)>=K>=1/m.
+For positive B these follow from convexity of coth and coth x>=1/x.
+For B=0 use C_s(0)=K>=4. Let m0=1/C(B)<=1/4. Under (R), for m>=m0
+the bound H_m(q)<=2 q^m gives H_m(q)<=chi(B)/2. If 0<m<m0 and q>0,
+the map m->H_m(q) is convex and H_0(q)=1. Its chord to m0 gives
+  1-H_m(q) >= (m/m0)(1-H_(m0)(q)).
+Thus in both ranges
+  C_s(B)(1-H_m(q)) >= C(B)(1-chi(B)/2).                        (D)
+For q=0 both terms of H_m vanish for every positive m, so (D) still
+holds. This chord estimate prevents a loss of the radius as s tends
+to 1 or infinity. For a single specified exponent its larger stated
+radius gives H_m(q)<=chi(B)/2 directly.
+
+4. Cross entropy and strict slack uniformly over fields.
+
+For a field beta in [0,B], the respective cross-entropy costs of its
+two occupations divided by z/(1+z) and 1/(1+z) are g(beta) and
+g(-beta). Here g(t)=(1+exp(-t)) log(1+exp(t)) is increasing for real t,
+since g'(t)=1-exp(-t)log(1+exp(t))>0. Consequently the cost of that
+mode is at most g(B)D_r/(1+z). The total cross entropy in (B) is the
+sum of these marginal costs, by the product reference law.
+
+For 0<B<=1, log(1+x)<=x gives g(B)<=B+(B+2) exp(-B)<4 while
+C(B)>=4. This also holds at B=0 since g(0)=2 log 2<4.
+For B>=1 with u=exp(-B/2), the same upper estimate gives
+g(B)<=B+(B+2)u^2 and C(B)=B+2Bu/(1-u).
+The strict gap follows from (B+2)u(1-u)<=3B/4<2B.
+Hence chi(B)>0 throughout. Combining (C)–(D) with the cross entropy
+cost leaves alpha [(1-chi/2)C(B)-g(B)] D_r/(1+z), exactly the summand
+of (A). Summing and using the first-mode theorem in (B) proves (A).
+
+The physical input corresponding to any faithful rho is
+D^(-1/(2s)) rho^(1/s) D^(-1/(2s)), with density normalization
+as in Theory XI.501. All formulas extend to singular inputs by
+finite-dimensional continuity. At B=0 the coefficient formula uses
+C(0)=4. This asserts the simultaneous inequalities for real s>1 with
+the same density; the physical Gibbs-sandwiched input is the indicated
+power of that density at each s.
+
+Precedents. Wu v1 supplies the original inequality, cap and one-mode
+proof. Theory XI §§527–533 supplies the separate mixed trace/dephasing
+ideas and an arbitrary-occupation theorem requiring each block to be
+warm-classical and strongly polarized, a fixed real exponent band
+and a colder second anchor. The new inference is a global weighted
+Holder charge controlled by the one marginal, with the one-mode warm
+budget and strict scalar cap gap for all finite B, and the convex
+exponent chord giving a single neighborhood simultaneously for all s. The literal signed
+conjecture for all complex inputs and the original sharp-time problem
+remain open beyond this sector.

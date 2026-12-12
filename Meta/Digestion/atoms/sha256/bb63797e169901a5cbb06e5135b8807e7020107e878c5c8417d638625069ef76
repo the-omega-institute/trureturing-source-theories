@@ -1,0 +1,49 @@
+## 538. Attribution, inherited references and the remaining original problem
+
+Wu v1 supplies (3.54)–(3.55), the signed-spin model and the all-real
+one-mode Theorem 3.1. The retained primary-source record is
+[source-evidence.json](https://github.com/the-omega-institute/trureturing-source-theories/blob/8d87be68f9f2ed17b8799411fafba68c58151c61/docs/develop/wu-real-exponents-20261203/nontracial-ou-primary-source-check-20261117/source-evidence.json).
+The density normalization and one-qubit substitutions are inherited from
+XI §§501, 511 and [the all-real source][real], §§2–4, Lemmas 3.1, 4.3
+and 11.1. XI §§527–533 supply separate energy dephasing, mixed parity
+traces, the copying-isometry entropy debit and the arbitrary-occupation
+cross-entropy comparison. Occupation-transfer §41, equation (5), already
+uses the copying-isometry/Araki–Lieb estimate. Lieb joint trace concavity
+is from E. H. Lieb, *Adv. Math.* 11 (1973), 267–288,
+doi:10.1016/0001-8708(73)90011-9; Hölder, Araki–Lieb and scalar convexity
+are standard inputs. All existing reference definitions remain in force.
+
+Theorem 532.1 requires every conditional active state to be
+warm-classical and strongly polarized, active fields $(3\log2,B)$ with
+$B\ge12\log2$ and $s\in[25/17,25/8]$. The repo-derived inference in
+Theorem 534.1 is instead the global concatenated weighted Hölder charge
+from one actual marginal, followed by the one-mode warm budget, the
+strict scalar cap gap and the exponent chord. These remove the
+conditional-state hypotheses, second anchor, lower cap threshold and
+compact exponent band. The radius is permitted to depend on the finite
+cap. No exhaustive literature-priority claim is made.
+
+The supplied research author owns this deduction; the publication editor
+does not claim its authorship. The exact supplied proof and independent
+APPROVE audit of 12 December 2026 are preserved in
+[the custody packet](../../../../replay/wu-one-marginal-534/).
+The audit binds proof SHA-256
+`c3ece363e2d9bbab10f7291b6b4520188909fd18f4ce605d5facef46be82c8cf`
+and Theory comparison revision
+`8d87be68f9f2ed17b8799411fafba68c58151c61`.
+Production used the existing `consensus-rnd:sshx` research seat, the
+supplied independent audit (its model identity is not recorded) and
+this serial publication editor with native scoped Theory intake.
+The audit's finite numerical diagnostics support identities only; the
+analytic proof above supplies the arbitrary-mode and real-exponent
+quantifiers. No additional audit or cross-model consensus is invented.
+
+This is a static sufficient sector of the original unassisted Wu
+inequality. Its actual warm-parity signs are essential to this proof.
+It does not establish preservation of the sector along an
+exponent-changing semigroup trajectory, the sharp-time conjecture or
+the unrestricted complex-input assertion for all sign patterns.
+Requests #1256 retains those original physical quantifiers. Existing
+source authorship, licenses, manuscript bytes and atom identities are
+preserved. No Lean/kernel or frozen acceptance is asserted.
+

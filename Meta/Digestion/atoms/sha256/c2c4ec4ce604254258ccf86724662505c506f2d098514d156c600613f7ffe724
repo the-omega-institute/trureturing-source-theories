@@ -1,0 +1,53 @@
+**theorem 534.1 (one-polarized-marginal all-real sector).** Require that
+each later physical jump contains $Z_w$, equivalently
+$\varepsilon_{w,r}=-1$ for every $r>w$. All signs among the later modes
+are arbitrary, so in particular all ordered CAR modes are included. Let
+$v$ be any equatorial complex unit vector of the first qubit; thus
+$v$ and $Zv$ are orthogonal. Use only the actual marginal
+$\rho_w=\operatorname{Tr}_{r>w}\rho$ and its bad mass
+$\epsilon=\langle Zv|\rho_w|Zv\rangle$. Then $0<\chi(B)<1$, and the
+single condition
+
+$$
+\epsilon\le e^{-B}\left(\frac{\chi(B)}4\right)^{C(B)}
+\tag{534.1}
+$$
+
+implies, simultaneously for every real $s>1$,
+
+$$
+\Phi_s(\rho)\ge
+\frac{A_s(B)}2\bigl(C(B)-g(B)\bigr)
+\sum_{r>w}\frac{z_rp_{r,0}+p_{r,1}}{1+z_r},
+\qquad
+p_{r,i}=\langle i|\rho_r|i\rangle.
+\tag{534.2}
+$$
+
+In particular the bound is strictly positive when there is a later mode.
+For one specified $s$, condition (534.1) may instead be replaced by
+$\epsilon\le e^{-B}(\chi(B)/4)^{1/m}$ whenever that is larger. Both
+radii are independent of the number of modes, occupation correlations,
+joint coherences and spectral floors. The simultaneous radius is also
+independent of $s$. No conditional block commutation, conditional
+polarization, second active anchor or Gibbs law for the actual occupation
+populations is assumed. With no later mode the inherited one-mode
+theorem gives $\Phi_s\ge0$. The proof of the ambient joint-state assertion
+is given in §§535–537.
+
+For clarity about the physical quantifiers, put
+$M=D^{1/(2s)}XD^{1/(2s)}$, $T=\operatorname{Tr}M^s$ and $\rho=M^s/T$.
+The original homogeneous Wu deficit equals $T\Phi_s(\rho)$, including
+both $-T\log T$ and $-\operatorname{Tr}(M^s\log D)$ in its entropy.
+Conversely every faithful $\rho$ gives the actual positive invertible
+input
+
+$$
+X_s=D^{-1/(2s)}\rho^{1/s}D^{-1/(2s)},\qquad T=1.
+$$
+
+The simultaneous statement fixes the density $\rho$ as $s$ varies; its
+physical Gibbs-sandwiched observable $X_s$ varies with $s$. It makes no
+trajectory-invariance assertion. The theorem includes $B=0$ and every
+positive finite cap, without a radius uniform over unbounded $B$.
+

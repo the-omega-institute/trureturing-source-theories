@@ -1893,3 +1893,359 @@ Production used the existing `consensus-rnd:sshx` research seat, the independent
 The arbitrary occupation law, its correlations, conditional cold densities and all physical coherences are allowed within the displayed polarized conditional-active sector. Its $t_B$ decreases with $B$; Theorem 530.1 retains a fixed $t$ for its more restricted Gibbs dephasing. These are static sectors of original Wu (3.54), with the active CAR sign and each required warm parity retained. The full Conjecture 3.14, unrestricted active states, semigroup invariance and a sharp-time norm theorem remain open on Requests #1256. No full solution, first positive sector, Lean/kernel or frozen acceptance is claimed. Earlier sections retain their original scope and bytes.
 
 ## 追加锚（本行以下为增补区）
+
+## 534. A single actual marginal gives an all-real sector at every finite cap
+
+This continuation of §§532–533 uses the original signed-spin model of
+Jinsong Wu, [arXiv:2610.33686v1][wu], (3.54)–(3.55), with the density
+normalization of §§501 and 511. All traces are ordinary and logarithms
+are natural. There are finitely many physical qubit modes, ordered with
+the distinguished mode $w$ first. For arbitrary symmetric exchange signs,
+put
+
+$$
+e=|0\rangle\langle1|,\quad Z=I-2e^*e,\quad
+J_j=\left(\prod_{i<j:\,\varepsilon_{ij}=-1}Z_i\right)e_j,\quad
+z_j=e^{\beta_j},\quad
+D=\bigotimes_j d_j,\quad d_j=\frac{\operatorname{diag}(1,z_j)}{1+z_j}.
+$$
+
+Fix any finite cap $B\ge0$ and fields $\beta_j\in[0,B]$. For a real
+$s>1$, set $\theta=1/s$, $a=1-\theta$, $m=\min(a,\theta)$,
+$K=1/(a\theta)$ and $\alpha=A_s(B)$, where the literal Wu coefficient is
+
+$$
+A_s(B)=\frac{ss'\sinh(B/(2s))\sinh(B/(2s'))}{B\sinh(B/2)},
+\qquad s'=\frac{s}{s-1},\qquad A_s(0)=\frac12.
+$$
+
+For an arbitrary complex positive trace-one joint density $\rho$, retain
+the exact physical energies
+
+$$
+\begin{aligned}
+E_j(\rho)=\frac{K}{2(1+z_j)}\bigl\{&
+z_j\operatorname{Tr}(\rho J_jJ_j^*)+
+\operatorname{Tr}(\rho J_j^*J_j)\\
+&-z_j^a\operatorname{Tr}(\rho^aJ_j\rho^\theta J_j^*)
+-z_j^\theta\operatorname{Tr}(\rho^\theta J_j\rho^aJ_j^*)\bigr\},\\
+\Phi_s(\rho)&=\sum_j E_j(\rho)-\alpha D_{\rm rel}(\rho\Vert D).
+\end{aligned}
+$$
+
+These definitions include zero eigenvalues by finite-dimensional
+continuity at each fixed $s$. Define the cap functions
+
+$$
+\begin{gathered}
+C(B)=B\coth(B/4)\quad(B>0),\qquad C(0)=4,\\
+g(t)=(1+e^{-t})\log(1+e^t),\qquad
+\chi(B)=1-\frac{g(B)}{C(B)}.
+\end{gathered}
+$$
+
+**theorem 534.1 (one-polarized-marginal all-real sector).** Require that
+each later physical jump contains $Z_w$, equivalently
+$\varepsilon_{w,r}=-1$ for every $r>w$. All signs among the later modes
+are arbitrary, so in particular all ordered CAR modes are included. Let
+$v$ be any equatorial complex unit vector of the first qubit; thus
+$v$ and $Zv$ are orthogonal. Use only the actual marginal
+$\rho_w=\operatorname{Tr}_{r>w}\rho$ and its bad mass
+$\epsilon=\langle Zv|\rho_w|Zv\rangle$. Then $0<\chi(B)<1$, and the
+single condition
+
+$$
+\epsilon\le e^{-B}\left(\frac{\chi(B)}4\right)^{C(B)}
+\tag{534.1}
+$$
+
+implies, simultaneously for every real $s>1$,
+
+$$
+\Phi_s(\rho)\ge
+\frac{A_s(B)}2\bigl(C(B)-g(B)\bigr)
+\sum_{r>w}\frac{z_rp_{r,0}+p_{r,1}}{1+z_r},
+\qquad
+p_{r,i}=\langle i|\rho_r|i\rangle.
+\tag{534.2}
+$$
+
+In particular the bound is strictly positive when there is a later mode.
+For one specified $s$, condition (534.1) may instead be replaced by
+$\epsilon\le e^{-B}(\chi(B)/4)^{1/m}$ whenever that is larger. Both
+radii are independent of the number of modes, occupation correlations,
+joint coherences and spectral floors. The simultaneous radius is also
+independent of $s$. No conditional block commutation, conditional
+polarization, second active anchor or Gibbs law for the actual occupation
+populations is assumed. With no later mode the inherited one-mode
+theorem gives $\Phi_s\ge0$. The proof of the ambient joint-state assertion
+is given in §§535–537.
+
+For clarity about the physical quantifiers, put
+$M=D^{1/(2s)}XD^{1/(2s)}$, $T=\operatorname{Tr}M^s$ and $\rho=M^s/T$.
+The original homogeneous Wu deficit equals $T\Phi_s(\rho)$, including
+both $-T\log T$ and $-\operatorname{Tr}(M^s\log D)$ in its entropy.
+Conversely every faithful $\rho$ gives the actual positive invertible
+input
+
+$$
+X_s=D^{-1/(2s)}\rho^{1/s}D^{-1/(2s)},\qquad T=1.
+$$
+
+The simultaneous statement fixes the density $\rho$ as $s$ varies; its
+physical Gibbs-sandwiched observable $X_s$ varies with $s$. It makes no
+trajectory-invariance assertion. The theorem includes $B=0$ and every
+positive finite cap, without a radius uniform over unbounded $B$.
+
+## 535. Occupation dephasing and the entire one-mode entropy budget
+
+Proof of Theorem 534.1, first step. Lieb joint concavity of
+$\operatorname{Tr}(A^rJB^{1-r}J^*)$, $0<r<1$, makes each exact signed
+energy convex. Dephase all modes other than $w$ in their occupation
+bases. This averages conjugations by their $Z$ matrices, each of which
+preserves every physical jump up to sign. Hence, separately for each $j$,
+
+$$
+E_j(\rho)\ge E_j(\Sigma),\qquad
+\Sigma=\sum_x M_x\otimes|x\rangle\langle x|,\quad
+M_x=w_x\sigma_x,\quad w_x=\operatorname{Tr}M_x,
+\quad\rho_w=\sum_xM_x.
+$$
+
+When $w_x>0$, $\sigma_x$ is a normalized qubit density. No restriction
+is imposed on these conditional states. Write $d_x^G$ for the product
+spectator Gibbs law. Relative entropy under this dephasing satisfies
+
+$$
+\begin{aligned}
+D_{\rm rel}(\rho\Vert D)
+ &=D_{\rm rel}(\Sigma\Vert D)+S(\Sigma)-S(\rho),\\
+D_{\rm rel}(\Sigma\Vert D)
+ &=\sum_xw_xD_{\rm rel}(\sigma_x\Vert d_w)-H(w)
+   +\sum_xw_x[-\log d_x^G].
+\end{aligned}
+$$
+
+The isometry copying the spectator occupation into an auxiliary register
+has old-system marginal $\Sigma$ and copied-register marginal
+$\operatorname{diag}(w)$. Its off-diagonal entry is
+$\operatorname{Tr}(P_x\rho P_y)=0$ for $x\ne y$, by the orthogonal
+occupation projections. The joint entropy is $S(\rho)$, so Araki–Lieb
+gives $S(\Sigma)-S(\rho)\le H(w)$. Thus
+
+$$
+D_{\rm rel}(\rho\Vert D)\le
+\sum_xw_xD_{\rm rel}(\sigma_x\Vert d_w)
++\sum_xw_x[-\log d_x^G].
+\tag{535.1}
+$$
+
+The second term is the actual cross entropy, even when the law $w$ is
+arbitrarily correlated. The first jump is $e_w\otimes I$, so homogeneity
+$a+\theta=1$ gives $E_w(\Sigma)=\sum_xw_xE_w(\sigma_x)$. Wu v1
+Theorem 3.1, with $p=s$ and $h=\beta_w/2$ and the two occupation basis
+states interchanged, supplies the qubit inequality with constant
+$A_s(\beta_w)$ in precisely this energy normalization; see also
+[the all-real source][real], Lemmas 4.3 and 11.1. It applies to arbitrary
+complex qubits and, by continuity, to zero ranks and zero field. The
+identity
+
+$$
+\frac{K}{2A_s(B)}=
+\frac B2\left[\coth(aB/2)+\coth(\theta B/2)\right]\quad(B>0)
+\tag{535.2}
+$$
+
+and the increase of $x\coth x$ show
+$A_s(\beta_w)\ge A_s(B)=\alpha$. At zero cap use $K/(2\alpha)=K$.
+Nonnegativity of relative entropy shows that the first-mode energies
+pay $\alpha$ times the entire first term of (535.1), including conditional
+qubits with no polarization. It remains to pay the cross entropy from
+the later signed energies.
+
+## 536. Weighted parity overlaps charged only to the actual marginal
+
+Fix a later mode $r$, write $z=z_r$, and group the other spectator
+occupations into contexts $x$. Let $M_{x,0},M_{x,1}$ be the two
+unnormalized qubit blocks on $w$. Spectator parity signs cancel in each
+mixed trace; the retained warm parity is $Z$. Thus the linear braces
+sum to $D_r=zp_{r,0}+p_{r,1}\ge1$, and the mixed braces sum exactly to
+
+$$
+F_r=\sum_x\left\{
+\operatorname{Tr}[(zM_{x,0})^aZM_{x,1}^\theta Z]
++\operatorname{Tr}[(zM_{x,0})^\theta ZM_{x,1}^aZ]\right\},
+\qquad E_r(\Sigma)=\frac{K(D_r-F_r)}{2(1+z)}.
+\tag{536.1}
+$$
+
+Rank-one pinching $\mathcal P$ in the basis $(v,Zv)$, applied to both
+positive arguments, increases $\operatorname{Tr}(X^aY^\theta)$ by joint
+concavity and simultaneous unitary invariance. Apply this with
+$X=zM_{x,0}$ and $Y=ZM_{x,1}Z$. Since $Z$ exchanges the two basis
+projections, with
+
+$$
+b_{x,i}=\langle Zv|M_{x,i}|Zv\rangle,\qquad
+c_{x,i}=\langle v|M_{x,i}|v\rangle,
+$$
+
+the first overlap is at most
+$(zb_{x,0})^ac_{x,1}^\theta+(zc_{x,0})^ab_{x,1}^\theta$.
+The other overlap exchanges $a$ and $\theta$. This pinching bounds
+overlaps only; it does not pinch the physical warm density, entropy or
+deficit. Put
+
+$$
+q=\frac{z\sum_xb_{x,0}+\sum_xb_{x,1}}{D_r}
+\le e^B\epsilon.
+\tag{536.2}
+$$
+
+Indeed $\sum_{x,i}b_{x,i}=\epsilon$, $z\ge1$ and $D_r\ge1$.
+Group the scalar mixed terms by the exponent on their bad factor.
+The group with exponent $a$ is
+
+$$
+\sum_x\left[(zb_{x,0})^ac_{x,1}^\theta
++b_{x,1}^a(zc_{x,0})^\theta\right].
+$$
+
+Hölder on these concatenated lists uses total bad mass $qD_r$ and
+total good mass $(1-q)D_r$, bounding this group by
+$D_rq^a(1-q)^\theta$. The other group gives
+$D_rq^\theta(1-q)^a$. Consequently
+
+$$
+F_r\le D_rH_m(q),\qquad
+H_m(q)=q^m(1-q)^{1-m}+q^{1-m}(1-q)^m.
+\tag{536.3}
+$$
+
+The aggregation precedes the marginal estimate. A rare conditional
+block may lie entirely in the bad line; its conditional polarization is
+never assumed small. Zero blocks cause no difficulty, and all
+conditional coherences may be complex.
+
+## 537. One exponent-independent radius and the strict scalar cap gap
+
+Continue the proof of Theorem 534.1. Write $C_s(B)=K/(2\alpha)$.
+Convexity of $\coth$ and $\coth x\ge1/x$ in (535.2) give
+
+$$
+C_s(B)\ge C(B),\qquad C_s(B)\ge K\ge1/m.
+\tag{537.1}
+$$
+
+At $B=0$, $C_s(0)=K\ge4=C(0)$ gives the same bounds. Positivity of
+$g(B)$ is immediate. Its derivative
+$g'(t)=1-e^{-t}\log(1+e^t)>0$ proves that it is increasing for real
+$t$. To prove the required strict gap, $\log(1+x)\le x$ gives
+$g(B)\le B+(B+2)e^{-B}$. On $0<B\le1$ this last expression is at most
+$1+3/e<4\le C(B)$, since its derivative is
+$1-(B+1)e^{-B}\ge0$. At zero, $g(0)=2\log2<4$. For $B\ge1$ set
+$u=e^{-B/2}$; then
+
+$$
+g(B)\le B+(B+2)u^2,\qquad
+C(B)=B+\frac{2Bu}{1-u},\qquad
+(B+2)u(1-u)\le3B/4<2B.
+$$
+
+Thus $0<g(B)<C(B)$ and $0<\chi(B)<1$ for every finite cap. Set
+$m_0=1/C(B)\le1/4$ and $\delta=(\chi(B)/4)^{C(B)}$. Condition
+(534.1) and (536.2) imply $0\le q\le\delta<1$. For $m\ge m_0$,
+
+$$
+H_m(q)\le2q^m\le2\delta^{m_0}=\chi(B)/2.
+$$
+
+For $0<q<1$, the function of $t$
+
+$$
+H_t(q)=(1-q)\exp\left[t\log\frac q{1-q}\right]
++q\exp\left[t\log\frac{1-q}q\right]
+$$
+
+is convex and $H_0(q)=1$. Its chord on $[0,m_0]$ gives
+$1-H_m(q)\ge(m/m_0)(1-H_{m_0}(q))$ when $0<m<m_0$.
+Together with (537.1), the two ranges yield
+
+$$
+C_s(B)(1-H_m(q))\ge C(B)(1-\chi(B)/2).
+\tag{537.2}
+$$
+
+For $q=0$ use $H_m(0)=0$ for each $m>0$ directly. This avoids any
+assignment to $0^0$. The chord is the step that keeps one radius as
+$s\downarrow1$ or $s\to\infty$. For a specified exponent, the alternative
+radius in the theorem gives $H_m(q)\le\chi(B)/2$ directly and again
+implies (537.2).
+
+For a field $\beta_r\in[0,B]$, its two cross-entropy costs, divided
+respectively by $z_r/(1+z_r)$ and $1/(1+z_r)$, are $g(\beta_r)$ and
+$g(-\beta_r)$. Both are at most $g(B)$. The entire spectator cross
+entropy in (535.1) is the sum of these actual marginal costs against
+the product Gibbs reference, so its mode-$r$ term is at most
+$g(B)D_r/(1+z_r)$. Equations (536.1)–(537.2) therefore leave
+
+$$
+E_r(\Sigma)-\alpha\,\text{(mode-$r$ cross entropy)}
+\ge\alpha\left[C(B)(1-\chi(B)/2)-g(B)\right]\frac{D_r}{1+z_r}
+=\frac\alpha2(C(B)-g(B))\frac{D_r}{1+z_r}.
+$$
+
+Summing and using the one-mode budget in §535 proves (534.2), first for
+faithful inputs and then for every rank by continuity. Each summand is
+positive whenever a later mode exists. This completes the proof. $\square$
+
+## 538. Attribution, inherited references and the remaining original problem
+
+Wu v1 supplies (3.54)–(3.55), the signed-spin model and the all-real
+one-mode Theorem 3.1. The retained primary-source record is
+[source-evidence.json](https://github.com/the-omega-institute/trureturing-source-theories/blob/8d87be68f9f2ed17b8799411fafba68c58151c61/docs/develop/wu-real-exponents-20261203/nontracial-ou-primary-source-check-20261117/source-evidence.json).
+The density normalization and one-qubit substitutions are inherited from
+XI §§501, 511 and [the all-real source][real], §§2–4, Lemmas 3.1, 4.3
+and 11.1. XI §§527–533 supply separate energy dephasing, mixed parity
+traces, the copying-isometry entropy debit and the arbitrary-occupation
+cross-entropy comparison. Occupation-transfer §41, equation (5), already
+uses the copying-isometry/Araki–Lieb estimate. Lieb joint trace concavity
+is from E. H. Lieb, *Adv. Math.* 11 (1973), 267–288,
+doi:10.1016/0001-8708(73)90011-9; Hölder, Araki–Lieb and scalar convexity
+are standard inputs. All existing reference definitions remain in force.
+
+Theorem 532.1 requires every conditional active state to be
+warm-classical and strongly polarized, active fields $(3\log2,B)$ with
+$B\ge12\log2$ and $s\in[25/17,25/8]$. The repo-derived inference in
+Theorem 534.1 is instead the global concatenated weighted Hölder charge
+from one actual marginal, followed by the one-mode warm budget, the
+strict scalar cap gap and the exponent chord. These remove the
+conditional-state hypotheses, second anchor, lower cap threshold and
+compact exponent band. The radius is permitted to depend on the finite
+cap. No exhaustive literature-priority claim is made.
+
+The supplied research author owns this deduction; the publication editor
+does not claim its authorship. The exact supplied proof and independent
+APPROVE audit of 12 December 2026 are preserved in
+[the custody packet](../../../../replay/wu-one-marginal-534/).
+The audit binds proof SHA-256
+`c3ece363e2d9bbab10f7291b6b4520188909fd18f4ce605d5facef46be82c8cf`
+and Theory comparison revision
+`8d87be68f9f2ed17b8799411fafba68c58151c61`.
+Production used the existing `consensus-rnd:sshx` research seat, the
+supplied independent audit (its model identity is not recorded) and
+this serial publication editor with native scoped Theory intake.
+The audit's finite numerical diagnostics support identities only; the
+analytic proof above supplies the arbitrary-mode and real-exponent
+quantifiers. No additional audit or cross-model consensus is invented.
+
+This is a static sufficient sector of the original unassisted Wu
+inequality. Its actual warm-parity signs are essential to this proof.
+It does not establish preservation of the sector along an
+exponent-changing semigroup trajectory, the sharp-time conjecture or
+the unrestricted complex-input assertion for all sign patterns.
+Requests #1256 retains those original physical quantifiers. Existing
+source authorship, licenses, manuscript bytes and atom identities are
+preserved. No Lean/kernel or frozen acceptance is asserted.
+
+## 追加锚（本行以下为增补区）

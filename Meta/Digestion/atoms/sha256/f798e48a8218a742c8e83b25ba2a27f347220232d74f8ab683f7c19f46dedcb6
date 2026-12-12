@@ -1,0 +1,64 @@
+## 536. Weighted parity overlaps charged only to the actual marginal
+
+Fix a later mode $r$, write $z=z_r$, and group the other spectator
+occupations into contexts $x$. Let $M_{x,0},M_{x,1}$ be the two
+unnormalized qubit blocks on $w$. Spectator parity signs cancel in each
+mixed trace; the retained warm parity is $Z$. Thus the linear braces
+sum to $D_r=zp_{r,0}+p_{r,1}\ge1$, and the mixed braces sum exactly to
+
+$$
+F_r=\sum_x\left\{
+\operatorname{Tr}[(zM_{x,0})^aZM_{x,1}^\theta Z]
++\operatorname{Tr}[(zM_{x,0})^\theta ZM_{x,1}^aZ]\right\},
+\qquad E_r(\Sigma)=\frac{K(D_r-F_r)}{2(1+z)}.
+\tag{536.1}
+$$
+
+Rank-one pinching $\mathcal P$ in the basis $(v,Zv)$, applied to both
+positive arguments, increases $\operatorname{Tr}(X^aY^\theta)$ by joint
+concavity and simultaneous unitary invariance. Apply this with
+$X=zM_{x,0}$ and $Y=ZM_{x,1}Z$. Since $Z$ exchanges the two basis
+projections, with
+
+$$
+b_{x,i}=\langle Zv|M_{x,i}|Zv\rangle,\qquad
+c_{x,i}=\langle v|M_{x,i}|v\rangle,
+$$
+
+the first overlap is at most
+$(zb_{x,0})^ac_{x,1}^\theta+(zc_{x,0})^ab_{x,1}^\theta$.
+The other overlap exchanges $a$ and $\theta$. This pinching bounds
+overlaps only; it does not pinch the physical warm density, entropy or
+deficit. Put
+
+$$
+q=\frac{z\sum_xb_{x,0}+\sum_xb_{x,1}}{D_r}
+\le e^B\epsilon.
+\tag{536.2}
+$$
+
+Indeed $\sum_{x,i}b_{x,i}=\epsilon$, $z\ge1$ and $D_r\ge1$.
+Group the scalar mixed terms by the exponent on their bad factor.
+The group with exponent $a$ is
+
+$$
+\sum_x\left[(zb_{x,0})^ac_{x,1}^\theta
++b_{x,1}^a(zc_{x,0})^\theta\right].
+$$
+
+Hölder on these concatenated lists uses total bad mass $qD_r$ and
+total good mass $(1-q)D_r$, bounding this group by
+$D_rq^a(1-q)^\theta$. The other group gives
+$D_rq^\theta(1-q)^a$. Consequently
+
+$$
+F_r\le D_rH_m(q),\qquad
+H_m(q)=q^m(1-q)^{1-m}+q^{1-m}(1-q)^m.
+\tag{536.3}
+$$
+
+The aggregation precedes the marginal estimate. A rare conditional
+block may lie entirely in the bad line; its conditional polarization is
+never assumed small. Zero blocks cause no difficulty, and all
+conditional coherences may be complex.
+
