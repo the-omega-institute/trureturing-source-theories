@@ -1,0 +1,273 @@
+**theorem 92.1 (arbitrary positive ages for two unknown atoms).** In the same physical family with $q=2$, there exist $c,C,\epsilon_0>0$ such that, for $0<\epsilon<\epsilon_0$ in the physical realization range, the minimax expected absolute error over all strategies using at most two causal noiseless full heat matrices at arbitrary positive finite ages is between $c\epsilon^5$ and $C\epsilon^5$. There is no normalized-age cutoff. Arbitrary independent private randomness in ages, estimation and stopping is allowed. One mixture of two fixed interior physical priors, chosen before the policy and independent seed and rescaled for each $\epsilon$, proves the lower bound for every fixed seed. The deterministic upper bound is II §88. The proof uses §91; references to `proof.txt` in the retained author text mean the complete §91 proof above.
+
+Proof. The complete supplied extension follows. It uses exact finite observations throughout the colliding and escaping age limits. In its notation, if $V_{\mathrm{box}}$ is the prior box volume, the integration density after the two forward changes is $\rho=\Gamma/[V_{\mathrm{box}}(h_{s_-}-h_{s_+})]$, uniformly bounded below. The quotient norm on the fixed gap interval $I_d$ is $Q_{I_d}(f)=\inf_b\int_{I_d}|f(d)-b|\,dd$; density bounds, rather than a uniform conditional law, justify its use. The logarithmic difference called $H$ in part 1 and the centered heat value called $H$ in part 3 are separate quantities.
+
+```text
+The full private adaptive two-atom heat sampling order, with no age bound
+
+Use the physical two-atom positive-network family of Theory II §87
+at 3472de2ad6214a9a769b006ce3b4c710349bfa9a. Both masses and port
+frame are fixed, and the unknown rescaled law is any two-atom
+probability law on [0,1]. The exact normalized heat observation at
+any normalized age s=epsilon t>0 is F(s)=integral exp(-s x)dnu(x).
+The target is R_epsilon=integral (a+epsilon*x)^(-1)dnu, a>0 fixed.
+
+Theorem. With at most two privately randomized causal queries,
+there is no restriction on either positive age, and the minimax
+expected absolute error is of order epsilon^5. One fixed prior
+on actual positive two-atom laws each epsilon proves the lower
+bound, independent of the seed and the strategy. The upper bound
+is the deterministic two-age construction of §88. Private
+randomness may affect the ages, estimator and stopping rule.
+The laws are physical with the fixed masses, graph, and strictly
+positive lower bounds on conductances and spectral gap of §87.
+Unit-balanced DC and its nonzero matrix direction have the
+corresponding order by the exact physical scaling there.
+
+We prove below the new age portion and combine it with the
+small-normalized-age proof in proof.txt. Both priors used below
+are fixed before the private seed; one mixture of them gives
+the result for arbitrary switching between the two portions.
+
+1. A uniform two-step change of variables for arbitrary ages.
+
+Use nu=p delta_l+(1-p)delta_(l+d), where p is the LOWER-node
+mass. Choose a small box in (l,d,p) in the interior of
+0<l<l+d<1, d>0, 1/2<p<1. Start with a uniform prior on that box;
+all laws have two distinct nodes and positive weights. Let
+  B_s(d,p)= -log(p+(1-p)e^(-sd))/s,  s>0,     B_0=(1-p)d.
+Then the first observed transformed coordinate is
+  z=l+B_s(d,p).
+This is a bijective transform of the exact first heat value.
+Its derivative in l equals 1. Define
+ k_s=partial_d B_s=(1-p)e^(-sd)/(p+(1-p)e^(-sd)),
+ h_s=-partial_p B_s=(1-e^(-sd))/(s(p+(1-p)e^(-sd))).
+Use their continuous values k_0=1-p,h_0=d. Both are bounded
+on the compact d,p ranges, for every s>=0. Thus by choosing
+the width of the d,p box small relative to the l width, there
+is a first-history interval of fixed positive length centered
+at l_*+B_s(d_*,p_*), with the same length for all s, over
+which l follows uniquely in the original l interval for
+ALL d,p in the chosen box. This statement is uniform in
+the seed, since the first age is fixed at that seed.
+
+Fix one such z and its chosen second age. We may assume both
+ages distinct by padding as in proof.txt, retaining all
+originally observed information. Write their sorted values
+s_-<s_+. Regardless of time order, the second novel coordinate
+is the difference H(d,p)=B_(s_+)(d,p)-B_(s_-)(d,p), known
+from the two exact transformed values. For d∈[d0,d1], p in a
+compact subinterval of (1/2,1), set
+  Gamma(s_-,s_+)= integral_(s_- to s_+) integral_(0 to d0)
+                              v exp(-r*v) dv dr >0.
+The derivatives of H satisfy, uniformly,
+  c Gamma <= partial_p H=h_(s_-)-h_(s_+)<=C Gamma,
+  |partial_d H|=k_(s_-)-k_(s_+)<=C Gamma.                  (1)
+Indeed h_s=integral_0^d exp(-sv)/(p+(1-p)e^(-sv))^2 dv.
+Thus
+ -partial_s h_s=
+    integral_0^d v exp(-sv)
+       [p-(1-p)e^(-sv)]/[p+(1-p)e^(-sv)]^3 dv
+is comparable above and below to integral_0^d v exp(-sv)dv.
+The comparison is uniform because p is in a compact subinterval
+of (1/2,1). The latter integral is within fixed factors of
+the same integral with d0 instead of d, by rescaling v.
+Also -partial_s k_s=d p(1-p)e^(-sd)/(p+(1-p)e^(-sd))^2
+is bounded by a constant times that same integral because
+integral_0^d v exp(-sv)dv >= d^2 exp(-sd)/2. Integration in s
+proves (1), including arbitrarily close or large ages.
+
+Make the d interval still narrower if needed, keeping positive
+length and a fixed nonempty p interval. After subtracting
+H(d_*,p_*) and dividing by Gamma, the range of the second
+coordinate y contains a fixed inner interval about zero for
+every d in that interval. This follows from its uniform
+positive p derivative and uniformly bounded d derivative.
+For every such (z,y,d), p is uniquely determined in the box
+by the second read, with |dp/dd| uniformly bounded by (1).
+The density of (z,y,d) from the physical prior is bounded below
+on the product of the first history interval, the fixed y
+interval, and this fixed d interval. In fact first change l to z,
+then at fixed z (so both ages fixed) change p to y. The
+Jacobian factors are 1 and partial_p H/Gamma. Time ordering
+only changes the calculable sign convention. This is an
+iterated one-variable formula and needs no smooth policy.
+Globally all quantities are measurable by monotone inversion.
+
+2. Late normalized ages with both ages away from zero.
+
+Let M_1=l+(1-p)d. Along a two-data fibre we may use
+l=z_- - B_(s_-), where z_- is its fixed observed value at
+the smaller age. Holding the second coordinate fixed gives
+dp/dd=(k_(s_-)-k_(s_+))/(h_(s_-)-h_(s_+)). Thus
+  dM_1/dd=(k_0-k_(s_-))
+     -(h_0-h_(s_-))*(k_(s_-)-k_(s_+))/(h_(s_-)-h_(s_+)).   (2)
+
+The quotient R(s)=(-partial_s k_s)/(-partial_s h_s)
+is strictly decreasing in s>=0 for every d,p here.
+To see this, write phi(x)=exp(-x)/(p+(1-p)e^(-x))^2
+and gamma(x)=[p-(1-p)e^(-x)]/[p+(1-p)e^(-x)].
+Then gamma is positive increasing, (log phi)'=-gamma,
+and
+  R(s)=d p(1-p) /
+          integral_0^d v [phi(sv)/phi(sd)] gamma(sv) dv.
+For 0<v<d the ratio increases strictly with s because
+its derivative in logarithms is d gamma(sd)-v gamma(sv)>0.
+The other factor gamma(sv) is nondecreasing. Thus the
+denominator increases strictly. Write the two ratios in
+(2) as averages of R with positive measure
+(-partial_s h_s)ds over [0,s_-] and [s_-,s_+].
+For any fixed A>0, if s_->=A, their difference in (2) after
+multiplying by h_0-h_(s_-) is bounded below by
+  integral_0^(A/2) (-partial_s h_s)[R(A/2)-R(A)] ds.
+It is positive with a uniform minimum on the compact d,p box,
+by strict monotonicity and continuity. Thus M_1 varies with
+bounded-below slope on the fixed-length d fibre. The target
+equals 1/a-epsilon M_1/a^2+O(epsilon^2) uniformly on the
+physical box. Its L1 distance to constants on that fibre
+is >=c(A) epsilon for epsilon small, using the positive length
+and the slope bound (or two fixed separated d subintervals).
+This applies even if both ages escape, with no approximation
+of the actual observations.
+
+3. One early and one late normalized age.
+
+Fix S>0. We show there are eta>0 and c>0 such that for
+s_-<=eta, s_+>=S, and small epsilon, the L1 distance of
+R_epsilon to constants on EACH interior fibre above is
+at least c epsilon^3. We first prove the required uniform
+independence of the second and third moments along fibres
+as s_- tends to zero.
+
+In any sequence s_-->0, s_+>=S, pass to a subsequence on
+which s_+ tends to r∈[S,infinity], and z_-,y tend to limits
+in compact intervals. Both histories are bounded here: z_-
+is between l and l+d, and y is in the fixed inner box.
+If r<infinity, B_s and the normalized difference-derivative
+data converge uniformly on d,p compacta to those at (0,r).
+If r=infinity, B_(s_+) tends uniformly to zero, since p is
+bounded away from zero. Gamma has positive finite limit:
+the integral at r from 0 to infinity is d0 by interchanging
+two nonnegative integrals. In either case the limiting
+normalized difference preserves strict monotonicity in p by
+(1), and all fibre functions converge uniformly by uniform
+inversion. Along the limit fibre the mean is fixed by z_-.
+For finite r its rth heat value is fixed, while for r=infinity
+the lower node l is fixed. The fibre still has its fixed d
+interval. These conclusions identify limit fibres without
+replacing exact reads in the preceding lower bound.
+
+For r=infinity write the centered law as nodes -A,B with
+A=(1-p)d and B=p d. Then A=mean-l is fixed positive,
+B=d-A varies, and the central moments of orders two and
+three, AB and AB(B-A), are independent modulo constants
+on the d interval. For finite r the fixed centered heat
+value is H>1, with
+  H=(B e^(rA)+A e^(-rB))/(A+B).
+For fixed A>0 this expression increases strictly in B>0
+from 1 to e^(rA): the derivative has sign
+e^(rA)-e^(-rB)(1+r(A+B))>0. Thus at any A>A_0=log(H)/r>0
+there is a unique real-analytic B=B(A)>0, with B tending
+to infinity as A decreases to A_0 (otherwise the limiting
+expression would be strictly below e^(rA_0)=H). On our
+d interval, A varies, since constant A would force constant
+B and hence constant d. If a linear combination of AB
+and AB(B-A) were constant on that interval, analytic
+continuation on A>A_0 would force the same there.
+As A approaches A_0 and B tends to infinity, quadratic
+growth first forces the coefficient of AB(B-A) to vanish,
+and linear growth then forces that of AB to vanish.
+This proves independence also in the finite-r case.
+Raw moments M_2,M_3 are obtained by adjoining the fixed
+mean, so are independent modulo constants in both cases.
+
+In particular for all sufficiently small s_- and all s_+>=S,
+the L1 norm on their d interval modulo constants of
+u M_2+v M_3 is bounded below by c max(|u|,|v|).
+Otherwise a sequence with s_-->0 and normalized coefficients
+would contradict the just proved limit independence, using
+compactness and uniform convergence of the fibre functions.
+This proof needs only a positive lower bound for s_+, not
+an upper bound.
+
+To apply the independence use the exact one-age exponential
+jet interpolant
+  g(x)=1/a + [epsilon/(a^2 s_-)](exp(-s_- x)-1).
+Its integral is known from the exact early read and it fixes
+the first two jets of f(x)=1/(a+epsilon*x) at zero. Their
+uniform difference on [0,1] is
+  f-g=U x^2+V x^3+O(epsilon^4+epsilon*s_-^3),
+  U=epsilon^2/a^3-epsilon*s_-/(2a^2),
+  V=-epsilon^3/a^4+epsilon*s_-^2/(6a^2).
+Along sequences epsilon->0,s_->0 the remainder is
+o(max(|U|,|V|)), and max(|U|,|V|)>=c epsilon^3.
+If s_-/epsilon escapes, U is comparable to epsilon*s_-
+and dominates. If the ratio stays bounded, possible
+cancellation of U at order epsilon^2 requires that ratio
+to approach 2/a, in which case V/epsilon^3 tends to
+-1/(3a^4). All bounds are uniform for sufficiently small
+eta and epsilon (otherwise use sequences tending to zero
+and split their ratios in the same way). Integrate over
+the actual fibre, use the uniform independence, and
+subtract any estimator constant and the observed integral
+of g. This proves the claimed lower bound there. If s_-
+is bounded below by eta, part 2 supplies a stronger bound.
+
+4. Combining the two priors without any seed dependence.
+
+Pick S to be the small positive constant of the small-age
+theorem in proof.txt for q=2. Use as prior the equally
+weighted mixture of the Jacobi box prior from that proof
+and the (l,d,p) box prior above. Choose both fixed before
+the private seed and before the strategy. The branches
+having both s_i<=S are addressed by the first prior; those
+with some s_i>S by the second. To show these yield a
+uniform total risk, we must compare the mass of branches
+under the two priors (which are not assumed comparable).
+Choose both boxes around the SAME interior two-atom law
+with p>1/2, possible in the Jacobi proof by choosing that
+law as the initial point instead of the symmetric example.
+Their smooth coordinate maps have nonsingular local
+Jacobians. Choose the first-history inner interval in
+BOTH proofs so they contain a common interval of fixed
+positive length in the normalized first coordinate
+z=l+B_s (for S sufficiently small), with the same center
+given by the common two-atom law. In detail for first
+s<=S the Jacobi coordinate Y_1=(1-exp(-s z))/s
+is a monotone diffeomorphism with derivative exp(-s z)
+bounded above and below on the physical interval. The
+ideal moment at the common point and its actual Y_1
+differ by O(S). The two proof-specific centered interior
+intervals therefore share a fixed-width interval about the
+common-point output, after shrinking S if needed. The
+other axes and conditional inner boxes stay of fixed
+positive size. The density lower bounds persist after
+transforming Y_1 to z.
+
+For a fixed seed whose first s>S, all branches are handled
+by parts 1–3 on their whole first-history subinterval,
+giving an integrated lower c epsilon^3. For first s<=S,
+partition the COMMON z interval according as the second
+chosen age is <=S or >S. That measurable partition uses
+only the observed first value at the fixed seed, hence is
+the SAME for both priors. On each small-age branch the
+Jacobi proof provides a uniform integrated error lower
+c epsilon^5 after integrating the remaining coordinate
+and moment fibre. On every late branch in that common
+z interval parts 1–3 give c epsilon^3. Integrate the
+appropriate terms over their two complementary measurable
+parts, using their fixed total length and the two mixture
+weights. The resulting risk is >= c' epsilon^5 for every
+seed, even with discontinuous branching. Averaging over
+independent private seeds proves the assertion.
+
+This proves the arbitrary-age two-atomic case with a genuinely
+pre-seed physical adversary. For q>2 proof.txt covers all
+small normalized ages and the unrestricted-age case remains
+open. The Pro discussion motivated checking the escaping-age
+geometry but supplied no lower bound. The new uniform
+change of variables, fibre analysis and two-prior
+combination above supply it for q=2, without discarding
+any exponentially small exact measurement.
+```
+
