@@ -1764,3 +1764,531 @@ The original anchor is Meyerovitch and Young, arXiv:2603.21449v1, Question 6.1.
 [Requests #1930](https://github.com/the-omega-institute/trureturing-requests/issues/1930)
 
 ## 追加锚（本行以下为增补区）
+
+## 260. Exact rank-drop elimination in the physical three-state cap test
+
+**theorem 260.1 (single-query tight translation decision).** A complete three-state physical game at a supplied valid finite piecewise-affine Bellman cap admits an exact equality versus strict-gap reduction using at most one query to bounded closed translation immortality in two coordinates. A mortal permutation sector gives an unconditional terminating algorithm and preserves original durations, prescribed starts and closed equality.
+
+Proof.
+
+```text
+RANK-DROP ELIMINATION AT A PHYSICAL THREE-STATE BELLMAN CAP
+Meyerovitch--Young Q6.1 research, 12 December 2026
+
+0. Result, attribution, and the exact scope
+
+The new result is an exact reduction, not a solution of the remaining
+rank-four translation problem. At ANY supplied finite PL Bellman cap of
+an actual complete-three-state Bob game, equality reduces, with at most
+ONE decision-oracle call, to immortality for closed guarded translations
+in a bounded two-dimensional K-polyhedron, K=Q(sqrt(2)). Rank drops and
+all subsequent return computations require no further two-dimensional
+oracle. No eventual-line R_N hypothesis, supplied cutoff, periodicity,
+or finiteness of the reachable rows is assumed.
+
+In particular, if the permutation-cell subsystem has no infinite tight
+path, there is an unconditional terminating equality/strict-gap algorithm.
+It discovers its own finite excursion bound. A computably recognizable
+unconditional class is obtained when all cyclic components of the
+permutation lift pass the already-published cycle-displacement rank <=3
+test. The upper reduction itself includes rank-four components with two
+independent dense registers. For those components it identifies, rather
+than solves, the precise remaining oracle question.
+
+This is an ordinary mathematical proof. The replay corroborates finite
+identities and physical fixtures; it does not implement the general
+one-coordinate decision theorem or a rank-four immortality oracle.
+There was no Lean build, independent reviewer, delegation, repository
+mutation, or external message in this attempt.
+
+Original object and authors: Tom Meyerovitch and Aidan Young,
+Rationality and computability of the covering radius for sofic shifts,
+arXiv:2603.21449v1, equation (6) and Question 6.1 (CC BY 4.0).
+  https://arxiv.org/html/2603.21449v1
+The live abstract/history still lists v1 only; the live HTML still asks
+both finite exact output and membership in K. This is a version check,
+not an exhaustive literature or priority search.
+
+Immutable Theory reader:
+  /Users/macstudio/omega/trureturing-source-theories
+  76ca6c4407f9c84018dc285f5530da5e08b615aa
+All reads used git show exact-commit:exact-path, GIT_OPTIONAL_LOCKS=0,
+GIT_NO_LAZY_FETCH=1. Paths have prefix docs/develop/theory/.
+
+Antecedents reused, not claimed new:
+ A. MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md:
+    Theorem 22.1 already rules out general exact output with decidable
+    zero comparison, using complete NINE-state Bob, even under V in K.
+    Definition 23.1 and Theorems 23.6, 24.1 treat closed K-polyhedral
+    translations with a discrete cycle projection. Corollary 23.8
+    physically realizes rectangular translation survival at a mean cap.
+ B. ..._CONTINUATION_III.md, Theorem 182.1 and its proof:
+    terminating immortality decision for bounded, closed, one-coordinate
+    K-guarded translations, arbitrary finite modes, signed increments,
+    and point guards. The reflected lift handles isometries.
+ C. ..._CONTINUATION_VI.md, Sections 254--259, especially 258:
+    physical row nonexpansiveness and given-start transfer; the exact
+    centre/rank signature; directions v_U of rank-one images; finite
+    interval-atlas decisions under supplied R_N; the no-PL-lift theorem
+    for the particular quadratic rotation of Section 256.
+
+The NEW step is to apply compactness to the TIGHT PERMUTATION SUBSYSTEM
+before constructing a reset atlas. This makes the reset computation
+finite when it is needed, without requiring physical R_N. It yields a
+one-query upper reduction for every finite physical PL cap. The full-
+square independence example, the prior nine-state hardness theorem, and
+the quadratic no-lift theorem are not relabelled as this result.
+
+1. Actual physical input, exact time, and a supplied cap
+
+Alice has a finite primitive directed multigraph H. Bob has the complete
+directed graph, including loops, on states 0,1,2. Every actual Alice edge
+e:v->w has a finite 3 by 3 matrix M_e over K. All actual edges have native
+duration ONE. Alice chooses the whole legal word; Bob then chooses the
+whole minimizing responding walk. Ends are free. Starts can be given
+independently for both players.
+
+For finite rows define
+
+  F_e(A)_j = min_i(A_i + M_e(i,j)),
+  b(A) = (A_0+A_1+A_2)/3,  C(A)=A-b(A)1,
+  f_e(a)=C(F_e(a)),  g_e(a)=b(F_e(a))   for b(a)=0.       (1)
+
+This is the actual offline minimum, by splitting Bob's walk at its last
+edge. Free Bob start is row 0; given Bob start i is the singular row with
+0 in coordinate i and +infinity elsewhere. The terminal payoff is
+min_j A_j. No singular row is replaced by a virtual finite one.
+
+Choose B>=1 in K bounding every |M_e(i,j)-M_e(i,k)|. Comparing column
+minima with the same minimizing parent gives osc(F_e(A))<=B. Thus
+
+  D = { a in R^3: sum a_i=0, osc(a)<=B }                (2)
+
+is a compact invariant hexagon, containing zero. After one actual edge
+even a prescribed-start Bob row is finite with centered row in D.
+
+Supply c in K and continuous finite K-piecewise-affine potentials phi_v
+on D, with the VALID Bellman inequalities
+
+  l_e(a) = c + phi_w(f_e(a))-phi_v(a)-g_e(a) >= 0.       (3)
+
+Validity is exactly decidable by polyhedral subdivision and vertex
+evaluation. All domain and template cuts are weak; singleton and other
+lower-dimensional pieces are retained. The results below concern this
+certified cap. Section 7 also constructs c and phi by optimizing ANY
+supplied finite triangulation template, with real unknown coefficients.
+
+Lemma 1 (physical equality criterion). One has V<=c. Moreover V=c if
+and only if there is an infinite tight path (all l_e=0) from some real
+row a in D and some Alice vertex. If not, an effective terminating search
+returns rational epsilon>0 with V<=c-epsilon. All conclusions hold for
+each independently prescribed pair of starts and free ends.
+
+Proof. Column minima are monotone and commute with common scalar shifts.
+For every WHOLE word u, therefore,
+  ||F_u(A)-F_u(A')||_infinity <= ||A-A'||_infinity.        (4)
+Summing (3) gives total centre gain <=nc+O(1), where the potential
+correction is bounded on the finite union of copies of D. Terminal
+minimum and centre differ by at most B. Hence V<=c.
+
+For completeness the physical limit exists. If W(u)=min F_u(0), then
+after a nonempty prefix its row lies between W(u)1 and (W(u)+B)1.
+Consequently W(u)+W(v)<=W(uv)<=W(u)+W(v)+B for any legal concatenation.
+If A_n maximizes W over free-start Alice words, A_n+B is subadditive;
+linear payoff bounds and Fekete give lim A_n/n. A common positive Alice
+connecting length L, supplied by primitivity, compares any given start
+to a free-start maximizing (n-L)-word with O(1) cost. For a given Bob
+start, replace only the first transition of a free-start minimizing
+reply by the transition from the prescribed state to the SAME first
+destination. Completeness makes it legal. The score changes by at most
+D0=max_{e,i,k,j}|M_e(i,j)-M_e(k,j)|. Thus all start conventions give the
+same limiting V.
+
+An infinite tight virtual path telescopes to centre gain nc+O(1) at
+EVERY horizon. From the prescribed Alice start take a genuine positive-
+length connector to its initial vertex. The actual Bob row after that
+connector is finite even for prescribed Bob start. Apply (4) to the
+SAME predetermined suffix word from this actual row and the finite
+virtual row. Their scores differ by one fixed bound through all times.
+Connector duration and cost are retained, and give rate c. Bob is never
+restarted. This proves the forward equality witness for the original
+game, without asserting that the actual row itself becomes tight.
+
+If there is no infinite tight path, some length n has no tight path
+from any row in D. Otherwise the finite prefix tree and compact nested
+closed feasibility sets would produce an infinite path. Over all legal
+n-edge words and all a in D, the sum of the continuous nonnegative
+losses l_e has a strictly positive minimum delta_n. It is computable in
+K by finite affine subdivision and linear optimization. Enumerate n
+until delta_n>0; the search terminates on this negative branch. Blocking
+any physical word into n-edge blocks gives V<=c-delta_n/n. Choose any
+positive rational epsilon<delta_n/n. This also proves the converse.
+QED.
+
+2. Closed winner pieces: permutations and rank drops
+
+For each edge choose one minimizing parent p(j) for each output column
+j, and impose all corresponding weak comparisons. BEFORE imposing
+tightness or potential cuts, keep only winner polyhedra whose intersection
+with D has dimension TWO in the mean-zero plane. On such a closed
+winner polyhedron
+
+  F_e(a)_j = a_p(j)+M_e(p(j),j).                        (5)
+
+These retained winner cells still cover D: approximate any point by
+interior points of D avoiding the finitely many column-tie hyperplanes,
+and pass to a subsequence with the same winning parents. The limiting
+point lies in that full-dimensional cell's closure. Distinct input
+parent functions have distinct slopes, so a full-dimensional winner
+cell has unique winners in its interior.
+
+Now intersect with source/target potential formula polyhedra and l_e=0.
+There are finitely many compact K-polyhedral tight pieces, covering
+EXACTLY the physical tight relation. At ties several retained labels
+may represent the same actual update; choosing any of them never adds
+a physical transition or duration. The order of these operations matters:
+do not keep an artificial permutation parent choice existing ONLY on a
+tie face of a globally rank-drop matrix. Such faces are already covered
+by closures of genuine full-dimensional winner cells.
+
+If the three parents are distinct, p is a permutation and
+
+  f_e(a)=P a+t,   g_e(a)=k,                            (6)
+
+where P is a coordinate permutation, k is one third of the sum of the
+three selected matrix entries, and t is their centered vector. In
+particular k is CONSTANT, not an arbitrary affine gain. Call this an
+I-piece. A formula with fewer than three parents is an R-piece. Its
+projective image is a point or a segment parallel to
+
+  v_U = 1_U-(|U|/3)1,  empty != U != {0,1,2}.          (7)
+
+These assertions hold even when a TIGHT piece's guard has lower dimension:
+classification uses its retained pre-tight formula, not an assumed open
+tight guard.
+Proof of (7): two distinct parent values occur with a partition U of
+the output columns. After centering, only their difference varies,
+in direction v_U. One parent gives a point. Exact polyhedral images
+are compact segments/points with K endpoints. This reuses VI 258's
+rank signature, and does not pretend that rank-drop gains are constant.
+
+Let I be the closed guarded subsystem of all I-pieces on the copies of
+D. Let Imm(I) mean existence of an infinite legal path from any real
+row and phase. The positive branch of Lemma 1 immediately gives
+
+  Imm(I) => V=c.                                      (8)
+
+3. Removing permutations with only SIX orientations
+
+The I-subsystem is effectively a pure translation instance of pinned
+Definition 23.1. Use an orientation S in the permutation group S_3 and
+the coordinate y=S a. For a piece (6) put
+
+  S' = S P^{-1},    y' = y + S't,    guard = S G.      (9)
+
+Indeed S'(Pa+t)=Sa+S't. Source/target modes include the orientation.
+The symmetric hexagon D is invariant under every coordinate permutation.
+Use coordinates (y_1-y_0,y_2-y_0) to identify its mean-zero plane with
+R^2. All increments lie in K^2; guards are finite weak K-polyhedra,
+possibly segments or points. All six orientations may be allowed starts:
+decoding a=S^{-1}y gives exactly an original I-path. Conversely a path
+may be lifted starting with S=identity. There are no artificial moves.
+
+Thus ONE query to closed two-dimensional guarded-translation immortality
+decides Imm(I). No reachability or weighted-path oracle is requested.
+The original gains and durations are still stored on labels, although
+the immortality query needs only their already-enforced zero slack.
+
+4. If I is mortal, the reset atlas becomes finite automatically
+
+Lemma 2 (discoverable cutoff). If Imm(I) is false, there is an integer
+H>=1 for which NO H-edge I-path exists from any row in D and any phase.
+Such an H is found by enumeration of finite words and exact K-linear
+feasibility; no H is part of the input.
+
+Proof. Otherwise select an infinite branch in the finitely branching
+tree of feasible I-word prefixes. Its initial feasibility sets are
+nonempty closed subsets of compact D, nested along that branch. Their
+intersection supplies an infinite I-path. The contradiction proves H
+exists. Each finite test is linear because every selected I-map is
+affine and every guard is a closed polyhedron. QED.
+
+In particular, on any tight physical path an R-piece occurs in every
+block of H selected pieces. This is a statement about the TIGHT relation
+after the supplied potential has been fixed. It says nothing about
+arbitrary products of the physical matrices, which may remain rank two
+at every length.
+
+For each vertex v let S_v be the finite union of images of all tight
+R-pieces ending at v. Cover S_v by its finite compact segments/points
+from (7), using parameterizations
+
+  a_l(s)=b_l+s v_U,  s in [L_l,U_l],  all data in K.    (10)
+
+Choose the representative U containing no state 0, so the three possible
+directions are U={1},{2},{1,2}; complementary directions only reverse
+the parameter. Points may use parameter 0.
+
+Construct a macro for each branch word
+
+  I_1 ... I_k R,  0<=k<H,                             (11)
+
+between source and target charts of S. It is a completed NEXT-reset
+excursion: the initial state is just after a previous reset, and its
+only subsequent R-piece is its last piece. Impose every original branch
+guard at the appropriate time, and require its actual final row to lie
+in the chosen target chart. Since all these maps are affine on their
+selected branches, the source-parameter set is empty, a compact interval,
+or a point, computed exactly over K. Include every nonempty such guard.
+Subdivide at all physical/potential/target-chart boundaries as needed.
+Represent a singleton source guard by the constant map to its actual
+target parameter, including a contact between nonparallel chart lines.
+
+Lemma 3 (true interval maps and native durations). Each nonconstant
+macro map between the parameters (10) has the form
+
+  s' = s+d  or  s'=-s+d;                              (12)
+
+the remaining maps are constant. Its ACTUAL duration is k+1 in [1,H].
+Its centre gain G(s) is K-affine on each retained piece and satisfies
+
+  (k+1)c + phi_target(a_target(s'))
+          -phi_source(a_source(s))-G(s)=0.             (13)
+
+Proof. At the source, the three raw coordinate slopes are 1-|U|/3
+on U and -|U|/3 off U. In any product of physical min-plus matrices,
+on a selected affine branch every output coordinate still chooses one
+of these source slopes. If T is the subset choosing the former slope,
+centering gives exactly v_T, or zero when T is empty/full. The centre
+gain derivative on that product branch is (|T|-|U|)/3; it need not vanish
+on a rank drop. Canonical
+target directions in (10) therefore give slope +1 or -1; a constant
+image gives slope zero. This argument can also be applied inductively
+through (11), and remains valid at tied contacts by its closed affine
+formula. The centre gain is the sum of actual affine gains along the
+actual word, without a Bob restart. Summation of the tight equalities
+(3) gives (13) with duration k+1, not one. QED.
+
+Lemma 4 (exact reduction to the reset atlas). If I is mortal, an infinite
+tight physical path exists if and only if this finite partial interval
+atlas has an infinite path from some chart parameter.
+
+Proof. Any infinite physical tight path admits a selection of winner
+labels. By Lemma 2 it has infinitely many R-pieces with fewer than H
+I-pieces between consecutive R-pieces. Discard the finite prefix through
+the first R-piece, choose charts of its actual successive post-reset
+rows, and obtain precisely macros (11). Conversely expand every atlas
+macro into its original selected physical pieces. The endpoint row
+in the target chart is exactly the input row of the next macro. Chart
+overlaps identify identical rows and create no switch or extra physical
+edge. Every expanded step is legal and tight. Durations are positive,
+so infinite atlas paths expand to infinite native-time paths. QED.
+
+5. The interval decision uses only the established one-coordinate test
+
+For clarity, here is a complete interface reduction for a finite PARTIAL
+closed interval atlas with maps (12) and constant maps. Invariance of
+the union of chart domains is not required.
+
+Remove constants, and lift signs using o in {+1,-1}, y=os,
+o'=o epsilon for s'=epsilon s+d. Then y'=y+o'd. By III 182.1 its
+one-coordinate translation immortality is decidable. A positive answer
+is already an infinite atlas path.
+
+If the isometry-only answer is negative, compactness, exactly as in
+Lemma 2, gives a discoverable bound J on isometry-only runs. Enumerate
+it by interval feasibility. Make a FINITE directed graph whose vertices
+are the constant-map pieces with their exact post-reset chart and K
+parameter. Put an arc r->r' when fewer than J isometries, followed by
+r', can run from r's exact output. Check these finitely many words
+exactly, keeping an actual word for every positive arc. There is an
+infinite atlas path precisely when this graph has a directed cycle:
+an infinite path has infinitely many constants; conversely expand a
+cycle using its stored words and repeat it. This includes zero
+isometries between constants and constant self-loops.
+
+This argument needs only the yes/no immortality interface of III 182.1,
+not a more powerful binary reachability oracle. All expansions retain
+the durations in (11). Together with Lemmas 1--4 it proves:
+
+THEOREM 1 (one-query rank-drop elimination). For every actual primitive
+Alice/complete-three-state Bob game and every supplied valid finite
+K-PL physical Bellman cap (c,phi), there is a uniform algorithm using
+at most one call to bounded closed K-polyhedral translation immortality
+in R^2. It decides V=c versus V<c, for independently given starts and
+free ends with offline Bob. Equality returns V=c in K; strictness returns
+a positive rational epsilon with V<=c-epsilon. No R_N or time cutoff is
+supplied. The answer to the sole query is Imm(I) for the explicit
+six-orientation permutation-cell lift (9). If that answer is negative,
+the remaining algorithm is unconditional and terminates.
+
+An oracle-free version enumerates H first. It terminates on EVERY input
+whose I-subsystem is mortal, and then makes the SAME exact decision.
+It need not terminate when I is immortal; this limitation is explicit.
+
+6. An effective unconditional class, and the true rank-four frontier
+
+For each cyclic SCC of the finite translation phase graph (9), compute
+the subgroup generated by displacements of closed directed walks. The
+finite generators are obtained by subtracting root-to-vertex potentials,
+as in pinned Theorem 24.1. If each subgroup has Q-rank <=3 in K^2,
+that theorem decides Imm(I). Its guards may be arbitrary weak polyhedra;
+rectangles, interior guards, and unique winners are not required.
+
+COROLLARY 2. Theorem 1 is an unconditional terminating algorithm on
+this computably recognizable class, with arbitrary physical R-pieces
+and arbitrary valid finite PL caps. The same holds whenever any given
+finite-history refinement of the lifted I-system passes the already-
+published SCC cycle-rank test. If a sufficient depth is promised but not
+given, enumerate depths and apply that test.
+
+Both physical coordinate projections can be dense in the rank-three
+case. This is not independence of two dense registers. Rank-four
+components, which can have genuinely independent dense registers, are
+included in Theorem 1 but not automatically decided by Corollary 2.
+
+The precise residual object for those components has ONLY translations,
+closed K-polyhedral guards, finite control, and zero Bellman slack.
+Full-rank physical centre increments are constant and permutations
+have been eliminated with six sheets. Rank-drop resets, arbitrary
+affine gains attached to those drops, and their unbounded-looking
+returns add NO further oracle problem. If arbitrarily long I-only
+excursions are tight, compactness already supplies a cap-attaining
+I-only path, so there is no need to solve their return relation. If
+not, their bound is discoverable and the interval atlas is finite.
+
+For comparison, existing Corollary 23.8 reduces bounded closed RECTANGULAR
+K-translation immortality to equality V=0 in actual complete-three-state
+primitive games with constant potential. Combining that OLD lower
+reduction with the NEW upper reduction gives the useful scope sandwich:
+
+  rectangular 2D closed translation immortality
+    <= many-one physical three-state supplied-PL-cap equality
+    <= one-query Turing 2D polyhedral translation immortality.
+
+The sandwich is not a new decidability assertion for rank four. It
+locates the exact missing quantifier and removes the need for a fixed
+eventual-line assumption. An essential rank-two equality witness may
+always be sought in the I-only subsystem; if no such witness exists,
+rank-drop witnesses are decidable by the finite interval construction.
+
+7. Optimizing any supplied finite TWO-dimensional physical PL template
+
+Supply for each Alice vertex a finite K-triangulation of D. Unknowns are
+real values at its vertices, defining a continuous PL potential, and
+a real c. Refine each closed winner polyhedron by a source triangle and
+the inverse image of a target triangle under its affine f_e. On each
+refined polyhedron, (3) is affine in the row and linear over K in all
+unknowns. Its finitely many vertex inequalities are equivalent to (3).
+The refinements are independent of the unknown vertex VALUES.
+
+The resulting finite K-LP is feasible (zero potentials and large c).
+It is bounded below: any feasible cap bounds the finite physical value
+by Lemma 1. A feasible finite LP with finite infimum attains it, and
+ordered-field linear elimination returns its optimum c_T and one
+optimizer with coefficients in K, equal to the optimum over R.
+
+Apply Theorem 1 to that optimizer. This decides, relative to the ONE
+explicit translation query, whether c_T=V or c_T>V. It decides existence
+even if the template coefficients were originally quantified over R:
+if any feasible template potential at c has an infinite tight path,
+Lemma 1 gives V=c, and V<=c_T<=c forces c_T=V. Conversely if c_T=V,
+every optimizer has an infinite tight path, by the strict-gap clause of
+Lemma 1. Testing one exact K optimizer suffices.
+
+Equality gives the exact field value and every weak/strict/equality
+comparison with a supplied z in K. Strictness gives a rational gap
+below c_T, NOT the exact lower value. No claim is made that some finite
+template must attain V, that an unspecified successful template can be
+found in finite time, or that every value belongs to K.
+
+8. Strictly beyond physical R_N: an exact physical regression fixture
+
+This fixture verifies a strict enlargement over VI 258's hypothesis;
+it is NOT presented as a new two-independent-register value formula.
+
+Alice has vertices A,B. From A to B there are two reset matrices with
+U={1}, delta in {alpha,alpha-1}, alpha=sqrt(2)-1:
+
+  M_delta(i,j)=C_delta(i,j)-delta/3,
+  C_delta(i,j)=delta  if i=1,
+                1    if i!=1 and j=1,
+                0    otherwise.                       (14)
+
+There is an edge J:B->A with diagonal entries 0 and off-diagonal entries
+4. There is a loop T:A->A equal to J-1. Bob is complete on three states.
+Alice's support has matrix [[1,1],[1,0]], whose square is positive.
+The literal matrices define every Bob transition, all in K.
+
+Use c=0, phi=0. Every diagonal assignment in (14) sums to zero, as
+does that in J; the one in T sums to -3. Thus means never increase,
+and T always loses at least one. Every M_delta has identical columns
+0 and 2, hence no full-dimensional permutation winner cell. Its
+tie-face diagonal permutation choices are deliberately excluded by
+Section 2's full-dimensional pre-tight cell rule. J is identity on the
+centered domain with osc<=4. Consequently I-only tight paths have at
+most ONE edge (J), so H=2 is found by the finite search.
+
+On A=a*1+x*1_{1}, 0<=x<=1, the reset phase is
+  x'=clip(x+delta,[0,1]),
+and its actual centre gain is
+  -(2/3)(-x-delta)_+ -(1/3)(x+delta-1)_+.              (15)
+The two closed uncut branches give x_n={n alpha} from literal zero.
+Each advance is M_delta followed by J, of native duration TWO. Their
+mean gain is zero and their terminal minimum is bounded, so V=0 from
+all prescribed starts. The reset atlas is a genuine continuous circle
+rotation, not a finite reachable-row graph.
+
+Nevertheless physical R_N fails for EVERY N. On the open set osc(a)<4,
+T^N(a)=a-N*1. Its projective map is identity, of rank two, for every N,
+and T^N is a legal physical word. Those edges are simply never tight
+at this cap. Thus applying R_N to all physical products would exclude
+this instance forever, whereas the new test decides it with H=2.
+
+9. Evidence and remaining quantifiers
+
+The replay uses exact Fraction pairs for K, exact squared comparisons,
+literal physical row updates, and independent Bob-walk enumeration on
+short words. It checks all 27 winner-parent maps and their ranks, all
+six permutation lifts, preservation of the special line directions
+through every parent map, native-time gains in (14)--(15), prescribed
+Bob starts, strict full-rank products T^N, and a true two-register
+physical full-rank rotation fixture with distinct independent counts.
+Finite tests supplement, but do not replace, the compactness, LP, and
+unbounded decision proofs above. A replay result is not official Theory
+acceptance or a Lean/kernel check.
+
+Relative to VI 256--259, the deliverable is the all-template physical
+rank-drop elimination and its one-query translation reduction. It does
+not retry the excluded quadratic lift. It does not infer decidability
+from full-square independence, from finite S_3, or from finite physical
+matrix alphabets: the accumulated translations can still have Q-rank
+four and two dense registers. It does not reopen the already-proved
+nine-state exact-output impossibility of pinned Theorem 22.1.
+
+Unsettled here: the residual rank-four closed polyhedral translation
+immortality question, universal finite-template attainment for physical
+three-state games, exact lower values after template rejection, and
+general field membership in original Q6.1. No new Q6.2 conclusion.
+
+Artifacts are held in the assigned persistent research folder. Only
+runner-required completion files are written outside it. No worktree,
+Lean cache, download package, or test checkout was created. Source
+excerpts and retrieved HTML are retained as provenance evidence.
+```
+
+$\square$
+
+## 261. Provenance and scope
+
+At a supplied finite physical Bellman cap, exact equality for complete three-state Bob reduces to a single bounded closed two-coordinate translation immortality query. The negative branch computes its own rank-drop excursion bound and finishes with an exact one-coordinate atlas.
+
+General tight rank-four translation immortality and the unrestricted field-membership problem remain open.
+
+Proof SHA-256 `f4f082ca4bf1308e8780296afb256602397a437de2522ddfa55b5a72f386bc53`.
+
+Independent audit SHA-256 `175aaeb559f92a5a706f3711958004336537f484bf03209ae8e7113f73bfa845`.
+
+[Requests #1930](https://github.com/the-omega-institute/trureturing-requests/issues/1930)
+
+## 追加锚（本行以下为增补区）
