@@ -4842,3 +4842,126 @@ The decisive new refinement of the supplied notes is the compensated tracial con
 [four-label]: ../wu-phase-complete-orbit-20261205/petz-exact-score/inherited/four-label-audit.txt
 
 ## 追加锚（本行以下为增补区）
+
+## 371. One total collective environmental output for the multiscale physical pair
+
+We use exactly the physical family, both fixed marginals and actual partial-trace Petz return of §§281–286. For $x=(i,e)$, $1\le i\le m$, $e=\pm1$, set $S_m=\sum_{i=1}^m4^i$, $q(x)=4^i/(2S_m)$ and $f(x)=e2^{-i}$. In the actual retained $Z$ basis, $z=\pm1$,
+
+$$
+p_{m,u}(x,z)=\frac{q(x)}2(1+uzf(x)),\quad -1\le u\le1,\qquad
+\sigma_m=\rho_{m,0},\quad I_m=\mathbb E_q f^2=\frac m{S_m},\quad
+\Delta_m=\frac1{S_m}\sum_i4^ih(2^{-i}),\quad h(a)=\frac{(1+a)\log(1+a)+(1-a)\log(1-a)}2.
+\tag{371.1}
+$$
+
+Here $\rho_{m,u}$ is the diagonal density with law $p_{m,u}$. Summing over $z$ or $e$ gives the same environment law $q$ and retained state $I_R/2$ for every $u$. The reference Petz map for retained partial trace is $Y\mapsto\sigma_{E_m}\otimes Y$, so its genuine return on every member is $\sigma_m$. The loss $\Delta_m$ is the actual entropy loss for $u=1$, and $h(a)=a^2/2+O(a^4)$ gives $\Delta_m=I_m/2+O(S_m^{-1})$. Throughout $d(\alpha,\beta)=\|\alpha-\beta\|_1/2$. The physical SLD at $u=0$ is the diagonal score $zf(x)$, of information $I_m$; §282's $8k/S_m$ bound concerns one environment output of dimension $k$. The following $D$ instead counts one TOTAL environmental output across all copies, including every accessible classical record and auxiliary register.
+
+**Theorem 371.1 (all-copy collective bound and exact binary deficiency).** For every $m,N\ge1$ and every common arbitrary CPTP map $T:E_m^{\otimes N}\to A$ with $\dim A\le D$, put $P_\theta=\rho_{m,\theta}^{\otimes N}$ and $Q_\theta=(T\otimes\operatorname{id}_{R^{\otimes N}})P_\theta$, $\theta=0,1$. The original $R^N$ undergoes the identity channel on all inputs. Define $\delta(T)=\inf_K\max_{\theta=0,1}d(KQ_\theta,P_\theta)$ over one common unrestricted joint CPTP reverse. With $t=d(P_1,P_0)$ and $c=d(Q_1,Q_0)$,
+
+$$
+c\le\frac12\sqrt{I_m(D-1)},\qquad \frac{[t-c]_+}{2}\le\delta(T)\le\frac t2.
+\tag{371.2}
+$$
+
+For every integer sequence $N_m\Delta_m\to\Lambda\in(0,\infty)$, write $q_\Lambda=2\Phi(\sqrt{\Lambda/2})-1$. If $D_m=o(1/I_m)$, then $c_m\to0$ and $\delta(T_m)\to q_\Lambda/2$, uniformly over all allowed encoders, also after optimizing over them. For $0\le\varepsilon<q_\Lambda/2$, $\limsup_m\delta(T_m)\le\varepsilon$ requires $\liminf_mD_mI_m\ge4(q_\Lambda-2\varepsilon)^2$. This is a necessary total dimension, without an assertion of sharp attainability.
+
+Proof. For each environment word $x$ let $\tau(x)=T(|x\rangle\langle x|)$ and $\omega=\mathbb E_{q^N}\tau$. This describes every collective channel on the diagonal inputs, with arbitrary noncommuting density outputs. All $q^N(x)>0$, so positivity puts every $\tau(x)$ on $H=\operatorname{supp}\omega$; use inverse powers only on $H$, of dimension $r\le D$. Conditional on the uniform original retained word $z$, the reference output is $\omega$ and the source output is the density $\omega_z=\mathbb E\tau(x)\prod_j(1+z_jf(x_j))$. Hence $c=\mathbb E_z\|\omega_z-\omega\|_1/2$, including arbitrary joint final tests on $A,R^N$. For $S\subseteq[N]$ put $f_S=\prod_{j\in S}f(x_j)$, $X_S=\mathbb E\tau f_S$. The functions $f_S/I_m^{|S|/2}$, including $f_\varnothing=1$, are orthonormal. Hilbert–Schmidt Bessel for $\tau\omega^{-1/2}$ gives
+
+$$
+\sum_{S\subseteq[N]}\frac{\|X_S\omega^{-1/2}\|_2^2}{I_m^{|S|}}
+\le\mathbb E\operatorname{Tr}(\omega^{-1}\tau^2)
+\le\operatorname{Tr}(\omega^{-1}\omega)=r.
+\tag{371.3}
+$$
+
+Indeed $\tau^2\le\tau$ and positive trace pairing justifies the second inequality without commutation. The empty coefficient is $\|\omega^{1/2}\|_2^2=1$. Since $I_m\le1/4$, the nonempty unweighted sum is at most $I_m(r-1)$. Expanding $\omega_z-\omega=\sum_{S\ne\varnothing}z_SX_S$ and using orthogonality of uniform signs therefore gives
+
+$$
+\mathbb E_z\|(\omega_z-\omega)\omega^{-1/2}\|_2^2\le I_m(r-1),\qquad
+\|\omega_z-\omega\|_1\le\|(\omega_z-\omega)\omega^{-1/2}\|_2\|\omega^{1/2}\|_2.
+\tag{371.4}
+$$
+
+Averaging and Cauchy–Schwarz prove (371.2)'s distance bound. Contraction and the triangle inequality give $t\le c+2\max_\theta d(KQ_\theta,P_\theta)$. The constant reverse preparing $(P_0+P_1)/2$ attains error $t/2$, proving the squeeze. The moment estimates (285.2), including the $O(S_m^{-1})$ centered third moment, apply to any $N_m\Delta_m\to\Lambda$: $N_m/S_m\to0$, the two log-likelihood means tend to $\mp\Lambda$, variances to $2\Lambda$, and the Lyapunov ratios vanish. Thus the same Neyman–Pearson calculation as §285 gives $t_m\to q_\Lambda$. The squeeze proves the uniform exact BINARY limit. Finally $I_m(D_m-1)\ge4[t_m-2\delta(T_m)]_+^2$ proves the dimension consequence. $\square$
+
+The full passed-through output has dimension at most $2^ND$, not $D$. A sequential environment-only memory with one final counted output induces such a $T$; no collective environmental processing escapes this bound. The compressed reference is $\omega\otimes I/2^N$, and its recomputed retained-partial-trace reference return is exactly $Q_0$. The midpoint upper uses an unrestricted JOINT reverse, not an environment-only or reference-exact reverse. Neither a continuum deficiency equality nor replacement of §286's per-copy $\Theta(m)$ order by a total-output order is asserted.
+
+## 372. Retained-controlled streaming memory and a common reverse on the whole interval
+
+**Theorem 372.1 (one fixed memory for the entire physical interval).** For every $\Lambda>0$ and $\varepsilon>0$ there is an integer $D=D(\varepsilon,\Lambda)<\infty$ such that for every integer sequence $N_m\Delta_m\to\Lambda$, for all sufficiently large $m$ there are one common one-pass encoder $F_m$ with a single $D$-dimensional quantum memory $M$ and one common CPTP reverse $K_m:M\to(E_m\otimes R)^{\otimes N_m}$ satisfying
+
+$$
+\sup_{u\in[-1,1]}d\bigl(K_mF_m(\rho_{m,u}^{\otimes N_m}),\rho_{m,u}^{\otimes N_m}\bigr)\le\varepsilon.
+\tag{372.1}
+$$
+
+Each update may use the ACTUAL retained $Z_j$ as nondemolition control together with $E_j$; the current environment is then discarded. During encoding there is no measurement, intermediate transcript, saved environment or input-dependent side register. The encoder may pass the original $R^N$ through unchanged on this diagonal family; $K_m$ needs only $M$ and may discard those qubits. Thus outputting only $M$ gives total dimension $D$, while keeping $R^N,M$ gives dimension $2^{N_m}D$ with additional memory $D$. The channels are independent of $u$; $D$ is not an optimality claim and may depend on the error target.
+
+Proof. Put $N=N_m$ and $P_u=\rho_{m,u}^{\otimes N}$, identifying these diagonal states with their full original word laws, and work under $P_0$. Write $Y_j=z_jf(x_j)$, $A=\sum_jY_j$, $B=\sum_jY_j^2$, $T_3=\sum_j|Y_j|^3$ and $L_u=\prod_j(1+uY_j)$. We have $|Y|\le1/2$, $\mathbb EY=0$, $\mathbb EY^2=I_m$ and
+
+$$
+\mathbb E|Y|^3=\frac{1-2^{-m}}{S_m},\quad
+\mathbb EY^4=\frac{1-4^{-m}}{3S_m},\quad
+\mathbb E|Y|^6=\frac{1-16^{-m}}{15S_m},\quad
+NI_m\to2\Lambda,\quad N/S_m\to0.
+\tag{372.2}
+$$
+
+Taylor's bound $|\log(1+t)-t+t^2/2|\le(2/3)|t|^3$ for $|t|\le1/2$ gives, simultaneously for all $|u|\le1$, $|\log L_u-(uA-\Lambda u^2)|\le r_m:=|B-2\Lambda|/2+(2/3)T_3$. Independence yields $\mathbb E(B-2\Lambda)^2\le N/(3S_m)+(NI_m-2\Lambda)^2$ and $\mathbb ET_3^2\le N/(15S_m)+(N/S_m)^2$, so $\|r_m\|_2\to0$. For any fixed $c>0$, Taylor's theorem and zero mean give $\mathbb Ee^{\pm cY}\le1+K_cI_m$, $K_c=(c^2/2)e^{c/2}$. Eventually
+
+$$
+\mathbb E_0e^{c|A|}\le M_c:=2e^{K_c(2\Lambda+1)},\qquad
+a_m:=\mathbb E_0\sup_{|u|\le1}|L_u-g_u|\le\sqrt{M_2}\|r_m\|_2\to0,
+\quad g_u=e^{uA-\Lambda u^2}.
+\tag{372.3}
+$$
+
+Both logarithms are at most $|A|$, so the exponential mean-value inequality and Cauchy–Schwarz prove the last bound. Also $N\mathbb E|Y|^3/(NI_m)^{3/2}\to0$; Lyapunov gives $A\Rightarrow\mathcal N(0,2\Lambda)$ under $P_0$.
+
+Fix $P>0$ and partition $[-P/2,P/2]$ into finitely many bins of width at most $h$, with any fixed disjoint endpoint convention, plus one outside bin. Let $C$ be the true score-bin label. From label $b$ the ideal common reverse prepares the ENTIRE original word with law $P_0(\cdot\mid C=b)$; empty reference bins use any density and have zero probability under every $P_u$. The reconstructed density is $\mathbb E_0[L_u\mid C]$. Conditional expectation is an $L^1$ contraction. Inside a central bin the ratio of any two $g_u$ is at most $e^h$; the outside contribution is at most twice $t_m:=\mathbb E_0e^{|A|}\mathbf1_{|A|>P/2}\le M_2e^{-P/2}$. Therefore the ideal reverse error is uniformly at most $a_m+(e^h-1)M_1/2+t_m$.
+
+Implement an approximation of $C$ without storing it. Initialize $M$ in $|+_D\rangle=D^{-1/2}\sum_{k=0}^{D-1}|k\rangle$ and at each step apply
+
+$$
+U_m=\sum_{x,z}|x,z\rangle\langle x,z|\otimes V_{zf(x)},\qquad
+V_y=\sum_{k=0}^{D-1}e^{2\pi i k y/P}|k\rangle\langle k|.
+\tag{372.4}
+$$
+
+These actual physical control projections are nondemolished: each diagonal input basis state is unchanged. Conditional on an original word, the final memory is $|\psi_A\rangle=D^{-1/2}\sum_ke^{2\pi ikA/P}|k\rangle$. This conditioning is only a proof device; neither the word nor the running sum is stored. Tracing memory preserves the original retained word law $(I/2)^{\otimes N}$ and each actual retained basis state. This is not the identity channel on arbitrary coherent retained inputs, and $U_m$ is not environment-only.
+
+Inside the reverse use the covariant phase POVM $|v_t\rangle\langle v_t|\,dt/(2\pi)$, $|v_t\rangle=\sum_ke^{ikt}|k\rangle$. Its integral is $I_M$. On $|\psi_A\rangle$ its circular error has Fejér density
+
+$$
+K_D(\delta)=\frac1{2\pi D}\left|\sum_{k=0}^{D-1}e^{ik\delta}\right|^2,
+\qquad \Pr(|\delta|_{\rm circle}>\alpha)\le\frac\pi{D\alpha}\quad(0<\alpha\le\pi).
+\tag{372.5}
+$$
+
+Indeed the geometric sum and $\sin(|\delta|/2)\ge|\delta|/\pi$ on $[-\pi,\pi]$ bound the density by $\pi/(2D\delta^2)$, whose two tails give (372.5). Integrate the POVM over the finitely many arcs corresponding to central bins, obtaining effects $F_b\ge0$ summing to $I_M$; assign $F_{\rm outside}=0$. Thus no continuous record or uncounted tail detector is needed. Let $E_\eta$ be the union of the $\eta$-neighborhoods of the finitely many real central edges, including $\pm P/2$, intersected with $[-P/2,P/2]$, with $0<\eta<P/2$. Away from those edges, circular error at most $2\pi\eta/P$ gives the true central bin. Tails, including aliasing, are charged as failures. Coupling word and terminal measurement gives, uniformly over $u$,
+
+$$
+\Pr_u(\widehat C\ne C)\le t_m+e^{P/2}P_0(A\in E_\eta)+\frac P{2D\eta}.
+\tag{372.6}
+$$
+
+The central likelihood is bounded by $e^{P/2}$, so the bound includes finite-$m$ edge atoms. If there are $J$ real edges, the reference normal limit gives $\limsup_mP_0(A\in E_\eta)\le2J\eta/\sqrt{4\pi\Lambda}$. Compose the finite measurement with the conditional-reference preparation $\sigma_{m,b}$ above: $K_m(\tau)=\sum_b\operatorname{Tr}(F_b\tau)\sigma_{m,b}$. This is one common CPTP map. An empty-bin outcome is covered by the mismatch bound. Stochastic contraction and the ideal reverse bound yield
+
+$$
+\sup_{|u|\le1}d(K_mF_m(P_u),P_u)\le
+a_m+\frac{e^h-1}{2}M_1+2M_2e^{-P/2}
++e^{P/2}P_0(A\in E_\eta)+\frac P{2D\eta}.
+\tag{372.7}
+$$
+
+Choose $P$ large, then $h$ small, then $\eta$ small for the finite edges, then $D$ large, all with strict slack in the prescribed error budget; these choices depend only on $\varepsilon,\Lambda$. Finally increase $m$ for $a_m$ and the normal-limit edge bound. Total variation is exactly half trace norm for the prepared and original diagonal physical states. This proves (372.1) simultaneously on the closed interval, even for varying $u_m$. The terminal measurement and its consumed label are internal to the reverse; the encoder's only stored data-dependent auxiliary output is the unmeasured memory $M$. $\square$
+
+## 373. Same-family comparison, exact inputs and acceptance boundary
+
+Sections 281–286 supply the physical pair, true loss, SLD budget, product-forward dimension order and binary testing limit, with their original authorship retained. The collective estimate also appears in the earlier [Requests #1363 joint-encoder registration](https://github.com/the-omega-institute/trureturing-requests/issues/1363#issuecomment-7412503981); §371 supplies its complete approved proof and exact resource/deficiency conventions here, not a claim of first discovery. Related collective precedents are VI §534, VII §551, IX §§706,709,725 and XII §§934,937; they treat other families or directions of comparison. The two present statements compare the SAME IV family. Removing productness while retaining environment-only access leaves the total-memory obstruction; actual retained $Z$ access permits the continuum-achieving one-pass construction. The original SLD score summed over copies becomes the uniformly approximately sufficient statistic used in §372, rather than an asserted exact finite-sample statistic.
+
+Under the persistent research root `crossdomain-open-anchor-01a1da1d/dec12-private-heat-and-recovery`, the exact author inputs are `petz/collective-environment-memory.txt`, SHA-256 `d128ddb336459f5434b02670bb86707b3003e32ac631b68613dd5f1697690388`, and `petz/streaming-uniform-family.txt`, SHA-256 `368317867f22e1037ed1d4ed9f34c93b28b1efa1ecc60e63e77e32b25eb09da1`. Their independent APPROVE audits are respectively `petz-collective-audit/audit.txt`, SHA-256 `928c307323fc3e7edf97ec0a3431a85743f9273a0d64d77a15f2f3a362fb134f`, and `petz-uniform-streaming-audit/audit.txt`, SHA-256 `02cd0747aa89165e046c925f4abf15ec3f364b66336ab94916320f2bc6c93942`. Both read Theory pin `3472de2ad6214a9a769b006ce3b4c710349bfa9a`, IV blob `6f10bc3e22f981e3d9092358e7a10148dfd288f7`, manuscript SHA-256 `c1aef273c43136d3e1515c66bd0a7daf571b7e05b7ba8abe5b84c0991305adb1`. Authorship remains with those supplied proofs and audits; this editor compactly assembles them, including the uniform audit's explicit integrability and error budget. Approval applies to those inputs, not an invented independent audit of the edited append. The binary-only `petz-streaming/proof.txt` is not a claimed audited source.
+
+Bessel, Schatten Hölder, Lyapunov, conditional expectation and the Fejér kernel are standard tools. The collective audit's reported 36 finite sanity cases support but do not prove the universal bound; no new replay or external priority claim is made. These are two native ordinary analytic proof targets, additive to [Requests #1751](https://github.com/the-omega-institute/trureturing-requests/issues/1751), with the earlier precise #1363 registration credited above. The streaming reverse is unrestricted fresh full-state preparation, not a Petz formula or a reference-exact claim. Gate complexity, precision/noise bounds, optimal $D$, coherent-family recovery and a strict above-six seed remain outside these statements. The exact deficiency equality is binary only. No Lean/kernel, frozen coverage, native intake or repository acceptance is claimed by this preparation; publication and its checks remain separate.
+
+## 追加锚（本行以下为增补区）

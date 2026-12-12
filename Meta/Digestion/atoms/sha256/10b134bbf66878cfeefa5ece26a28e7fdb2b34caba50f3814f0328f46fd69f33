@@ -1,0 +1,68 @@
+**Theorem 372.1 (one fixed memory for the entire physical interval).** For every $\Lambda>0$ and $\varepsilon>0$ there is an integer $D=D(\varepsilon,\Lambda)<\infty$ such that for every integer sequence $N_m\Delta_m\to\Lambda$, for all sufficiently large $m$ there are one common one-pass encoder $F_m$ with a single $D$-dimensional quantum memory $M$ and one common CPTP reverse $K_m:M\to(E_m\otimes R)^{\otimes N_m}$ satisfying
+
+$$
+\sup_{u\in[-1,1]}d\bigl(K_mF_m(\rho_{m,u}^{\otimes N_m}),\rho_{m,u}^{\otimes N_m}\bigr)\le\varepsilon.
+\tag{372.1}
+$$
+
+Each update may use the ACTUAL retained $Z_j$ as nondemolition control together with $E_j$; the current environment is then discarded. During encoding there is no measurement, intermediate transcript, saved environment or input-dependent side register. The encoder may pass the original $R^N$ through unchanged on this diagonal family; $K_m$ needs only $M$ and may discard those qubits. Thus outputting only $M$ gives total dimension $D$, while keeping $R^N,M$ gives dimension $2^{N_m}D$ with additional memory $D$. The channels are independent of $u$; $D$ is not an optimality claim and may depend on the error target.
+
+Proof. Put $N=N_m$ and $P_u=\rho_{m,u}^{\otimes N}$, identifying these diagonal states with their full original word laws, and work under $P_0$. Write $Y_j=z_jf(x_j)$, $A=\sum_jY_j$, $B=\sum_jY_j^2$, $T_3=\sum_j|Y_j|^3$ and $L_u=\prod_j(1+uY_j)$. We have $|Y|\le1/2$, $\mathbb EY=0$, $\mathbb EY^2=I_m$ and
+
+$$
+\mathbb E|Y|^3=\frac{1-2^{-m}}{S_m},\quad
+\mathbb EY^4=\frac{1-4^{-m}}{3S_m},\quad
+\mathbb E|Y|^6=\frac{1-16^{-m}}{15S_m},\quad
+NI_m\to2\Lambda,\quad N/S_m\to0.
+\tag{372.2}
+$$
+
+Taylor's bound $|\log(1+t)-t+t^2/2|\le(2/3)|t|^3$ for $|t|\le1/2$ gives, simultaneously for all $|u|\le1$, $|\log L_u-(uA-\Lambda u^2)|\le r_m:=|B-2\Lambda|/2+(2/3)T_3$. Independence yields $\mathbb E(B-2\Lambda)^2\le N/(3S_m)+(NI_m-2\Lambda)^2$ and $\mathbb ET_3^2\le N/(15S_m)+(N/S_m)^2$, so $\|r_m\|_2\to0$. For any fixed $c>0$, Taylor's theorem and zero mean give $\mathbb Ee^{\pm cY}\le1+K_cI_m$, $K_c=(c^2/2)e^{c/2}$. Eventually
+
+$$
+\mathbb E_0e^{c|A|}\le M_c:=2e^{K_c(2\Lambda+1)},\qquad
+a_m:=\mathbb E_0\sup_{|u|\le1}|L_u-g_u|\le\sqrt{M_2}\|r_m\|_2\to0,
+\quad g_u=e^{uA-\Lambda u^2}.
+\tag{372.3}
+$$
+
+Both logarithms are at most $|A|$, so the exponential mean-value inequality and Cauchy–Schwarz prove the last bound. Also $N\mathbb E|Y|^3/(NI_m)^{3/2}\to0$; Lyapunov gives $A\Rightarrow\mathcal N(0,2\Lambda)$ under $P_0$.
+
+Fix $P>0$ and partition $[-P/2,P/2]$ into finitely many bins of width at most $h$, with any fixed disjoint endpoint convention, plus one outside bin. Let $C$ be the true score-bin label. From label $b$ the ideal common reverse prepares the ENTIRE original word with law $P_0(\cdot\mid C=b)$; empty reference bins use any density and have zero probability under every $P_u$. The reconstructed density is $\mathbb E_0[L_u\mid C]$. Conditional expectation is an $L^1$ contraction. Inside a central bin the ratio of any two $g_u$ is at most $e^h$; the outside contribution is at most twice $t_m:=\mathbb E_0e^{|A|}\mathbf1_{|A|>P/2}\le M_2e^{-P/2}$. Therefore the ideal reverse error is uniformly at most $a_m+(e^h-1)M_1/2+t_m$.
+
+Implement an approximation of $C$ without storing it. Initialize $M$ in $|+_D\rangle=D^{-1/2}\sum_{k=0}^{D-1}|k\rangle$ and at each step apply
+
+$$
+U_m=\sum_{x,z}|x,z\rangle\langle x,z|\otimes V_{zf(x)},\qquad
+V_y=\sum_{k=0}^{D-1}e^{2\pi i k y/P}|k\rangle\langle k|.
+\tag{372.4}
+$$
+
+These actual physical control projections are nondemolished: each diagonal input basis state is unchanged. Conditional on an original word, the final memory is $|\psi_A\rangle=D^{-1/2}\sum_ke^{2\pi ikA/P}|k\rangle$. This conditioning is only a proof device; neither the word nor the running sum is stored. Tracing memory preserves the original retained word law $(I/2)^{\otimes N}$ and each actual retained basis state. This is not the identity channel on arbitrary coherent retained inputs, and $U_m$ is not environment-only.
+
+Inside the reverse use the covariant phase POVM $|v_t\rangle\langle v_t|\,dt/(2\pi)$, $|v_t\rangle=\sum_ke^{ikt}|k\rangle$. Its integral is $I_M$. On $|\psi_A\rangle$ its circular error has Fejér density
+
+$$
+K_D(\delta)=\frac1{2\pi D}\left|\sum_{k=0}^{D-1}e^{ik\delta}\right|^2,
+\qquad \Pr(|\delta|_{\rm circle}>\alpha)\le\frac\pi{D\alpha}\quad(0<\alpha\le\pi).
+\tag{372.5}
+$$
+
+Indeed the geometric sum and $\sin(|\delta|/2)\ge|\delta|/\pi$ on $[-\pi,\pi]$ bound the density by $\pi/(2D\delta^2)$, whose two tails give (372.5). Integrate the POVM over the finitely many arcs corresponding to central bins, obtaining effects $F_b\ge0$ summing to $I_M$; assign $F_{\rm outside}=0$. Thus no continuous record or uncounted tail detector is needed. Let $E_\eta$ be the union of the $\eta$-neighborhoods of the finitely many real central edges, including $\pm P/2$, intersected with $[-P/2,P/2]$, with $0<\eta<P/2$. Away from those edges, circular error at most $2\pi\eta/P$ gives the true central bin. Tails, including aliasing, are charged as failures. Coupling word and terminal measurement gives, uniformly over $u$,
+
+$$
+\Pr_u(\widehat C\ne C)\le t_m+e^{P/2}P_0(A\in E_\eta)+\frac P{2D\eta}.
+\tag{372.6}
+$$
+
+The central likelihood is bounded by $e^{P/2}$, so the bound includes finite-$m$ edge atoms. If there are $J$ real edges, the reference normal limit gives $\limsup_mP_0(A\in E_\eta)\le2J\eta/\sqrt{4\pi\Lambda}$. Compose the finite measurement with the conditional-reference preparation $\sigma_{m,b}$ above: $K_m(\tau)=\sum_b\operatorname{Tr}(F_b\tau)\sigma_{m,b}$. This is one common CPTP map. An empty-bin outcome is covered by the mismatch bound. Stochastic contraction and the ideal reverse bound yield
+
+$$
+\sup_{|u|\le1}d(K_mF_m(P_u),P_u)\le
+a_m+\frac{e^h-1}{2}M_1+2M_2e^{-P/2}
++e^{P/2}P_0(A\in E_\eta)+\frac P{2D\eta}.
+\tag{372.7}
+$$
+
+Choose $P$ large, then $h$ small, then $\eta$ small for the finite edges, then $D$ large, all with strict slack in the prescribed error budget; these choices depend only on $\varepsilon,\Lambda$. Finally increase $m$ for $a_m$ and the normal-limit edge bound. Total variation is exactly half trace norm for the prepared and original diagonal physical states. This proves (372.1) simultaneously on the closed interval, even for varying $u_m$. The terminal measurement and its consumed label are internal to the reverse; the encoder's only stored data-dependent auxiliary output is the unmeasured memory $M$. $\square$
+
