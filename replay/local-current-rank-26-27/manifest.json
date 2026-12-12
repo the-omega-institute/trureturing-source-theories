@@ -1,0 +1,183 @@
+{
+  "purpose": "Prose proof evidence for actual partial-boundary NtD rank transfer and the fixed compact one-current model theorem, §§26–27.",
+  "source_id": "scalar-euclidean-neumann-finite-data-alias",
+  "predecessor": {
+    "pr": 1275,
+    "revision": "f8e74561c43c6dfcc998e46e116af9f1bcc9bd37"
+  },
+  "prepared_suffix_sha256": "30c3ae501ab98ef2075de5337eb20f21598b07f71b0c8de01a8819327722c3df",
+  "review_scope": "The independent audit COMMENT concerns the earlier draft. Its compact-K L2 gradient/adjoint-load correction is adopted in the corrected author derivation and exact prepared suffix. No new independent full-domain CGO audit or Lean proof is claimed.",
+  "files": [
+    {
+      "path": "author-derivation.txt",
+      "original": "local-current-rank-transfer.txt",
+      "role": "Corrected author derivation",
+      "bytes": 6170,
+      "sha256": "e6400d78ec358e978ba6f4c80eb7f4d625ac95fa2fd864bb53afc5f5bd168ea7"
+    },
+    {
+      "path": "independent-audit.txt",
+      "original": "local-current-rank-audit/audit.txt",
+      "role": "Independent review and compact-K repair; original COMMENT verdict retained",
+      "bytes": 15402,
+      "sha256": "f8041314d84fda265929a0c8cf539c01069ad75c39876b49428056f591d423e5"
+    },
+    {
+      "path": "source-evidence.txt",
+      "original": "local-current-rank-audit/source-evidence.txt",
+      "role": "Primary-source excerpts, theorem locators and access limits",
+      "bytes": 14161,
+      "sha256": "e3f0d47437b9fa67142be86e057bb32c971c0a9c9f7e9fc0df5a972413676362"
+    }
+  ],
+  "new_targets": [
+    {
+      "label": "Lemma 26.1",
+      "locator": "lemma/26.1",
+      "source_id": "scalar-euclidean-neumann-finite-data-alias",
+      "atom_id": "0684671761e5e46285593fe9059d104c99309393caf0bb8e2799135bad7693ec",
+      "state": "residual-open",
+      "atom_path": "Meta/Digestion/atoms/sha256/0684671761e5e46285593fe9059d104c99309393caf0bb8e2799135bad7693ec",
+      "atom_bytes": 2360,
+      "source_exact": true,
+      "source_sha256": "b606e0296048fe240aa6b6260a58b9021fa8f71e9d4fb105469d24a836815e9b",
+      "status_path": "Meta/Digestion/backfill/scalar-euclidean-neumann-finite-data-alias/residual-open/0684671761e5e46285593fe9059d104c99309393caf0bb8e2799135bad7693ec.yaml",
+      "status_sha256": "7de8112d64d9dfda54d8d11b47f49ad6797ab51b90856eb08dbd17a332600580",
+      "context_path": "Meta/Digestion/backfill/scalar-euclidean-neumann-finite-data-alias/context/0684671761e5e46285593fe9059d104c99309393caf0bb8e2799135bad7693ec.json",
+      "context_sha256": "102c95ba051d720e6099e96c2c6ae8dbd12fc1406c41f22f8dfaa2d71ca49305",
+      "occurrence": {
+        "OccurrenceIndex": 1,
+        "StreamIndex": 47,
+        "StreamCount": 50,
+        "PreviousAtomId": "37ebf74994a99d3d5376faef4d1f0c7327ecaae08ae248d23f45cde250db66b6",
+        "NextAtomId": "a94a71e28037e9bc012ab88495aabb2ba653f91996498d5aaeaa74bb84f9ca34",
+        "StartByte": 173040,
+        "EndByte": 175400,
+        "PreviousStartByte": 171594,
+        "NextStartByte": 175400,
+        "GoverningContext": [
+          {
+            "Relation": "heading",
+            "AtomId": "246a9c9efcec9c2ac269a188e4e1122956cc5ac9866ec08a7b7f923fa406d1b8"
+          },
+          {
+            "Relation": "heading",
+            "AtomId": "34dbba2f1378d1ad9ae7d93e25628700bc658f60d3e9a164f5db07e50e14815d"
+          }
+        ]
+      },
+      "coverage_gids": []
+    },
+    {
+      "label": "Theorem 26.2",
+      "locator": "theorem/26.2",
+      "source_id": "scalar-euclidean-neumann-finite-data-alias",
+      "atom_id": "a94a71e28037e9bc012ab88495aabb2ba653f91996498d5aaeaa74bb84f9ca34",
+      "state": "residual-open",
+      "atom_path": "Meta/Digestion/atoms/sha256/a94a71e28037e9bc012ab88495aabb2ba653f91996498d5aaeaa74bb84f9ca34",
+      "atom_bytes": 1835,
+      "source_exact": true,
+      "source_sha256": "b606e0296048fe240aa6b6260a58b9021fa8f71e9d4fb105469d24a836815e9b",
+      "status_path": "Meta/Digestion/backfill/scalar-euclidean-neumann-finite-data-alias/residual-open/a94a71e28037e9bc012ab88495aabb2ba653f91996498d5aaeaa74bb84f9ca34.yaml",
+      "status_sha256": "2ef25c74cbf21b77cedf55c2a29603e06c7da3582fc5d7a64f215dd7a813ba6a",
+      "context_path": "Meta/Digestion/backfill/scalar-euclidean-neumann-finite-data-alias/context/a94a71e28037e9bc012ab88495aabb2ba653f91996498d5aaeaa74bb84f9ca34.json",
+      "context_sha256": "a0fa213c8d54854b8130e469a07016683b7c3e70d937721093393d09433536c2",
+      "occurrence": {
+        "OccurrenceIndex": 1,
+        "StreamIndex": 48,
+        "StreamCount": 50,
+        "PreviousAtomId": "0684671761e5e46285593fe9059d104c99309393caf0bb8e2799135bad7693ec",
+        "NextAtomId": "6c50a396b12eaeac67f2e84a3660d1b8eb1d7e9f03d0e18b9fc0a4e6afd445f5",
+        "StartByte": 175400,
+        "EndByte": 177235,
+        "PreviousStartByte": 173040,
+        "NextStartByte": 177235,
+        "GoverningContext": [
+          {
+            "Relation": "heading",
+            "AtomId": "246a9c9efcec9c2ac269a188e4e1122956cc5ac9866ec08a7b7f923fa406d1b8"
+          },
+          {
+            "Relation": "heading",
+            "AtomId": "34dbba2f1378d1ad9ae7d93e25628700bc658f60d3e9a164f5db07e50e14815d"
+          }
+        ]
+      },
+      "coverage_gids": []
+    },
+    {
+      "label": "Corollary 26.3",
+      "locator": "corollary/26.3",
+      "source_id": "scalar-euclidean-neumann-finite-data-alias",
+      "atom_id": "6c50a396b12eaeac67f2e84a3660d1b8eb1d7e9f03d0e18b9fc0a4e6afd445f5",
+      "state": "residual-open",
+      "atom_path": "Meta/Digestion/atoms/sha256/6c50a396b12eaeac67f2e84a3660d1b8eb1d7e9f03d0e18b9fc0a4e6afd445f5",
+      "atom_bytes": 546,
+      "source_exact": true,
+      "source_sha256": "b606e0296048fe240aa6b6260a58b9021fa8f71e9d4fb105469d24a836815e9b",
+      "status_path": "Meta/Digestion/backfill/scalar-euclidean-neumann-finite-data-alias/residual-open/6c50a396b12eaeac67f2e84a3660d1b8eb1d7e9f03d0e18b9fc0a4e6afd445f5.yaml",
+      "status_sha256": "8e17f2f5d21116e43cfcb4ef2715554d746e15d60df50ef713513fc766ee1c7f",
+      "context_path": "Meta/Digestion/backfill/scalar-euclidean-neumann-finite-data-alias/context/6c50a396b12eaeac67f2e84a3660d1b8eb1d7e9f03d0e18b9fc0a4e6afd445f5.json",
+      "context_sha256": "0c574f5574dfd4a96000a724f6e466982ef6f727ea62d8f4ea8c763c07cdaf22",
+      "occurrence": {
+        "OccurrenceIndex": 1,
+        "StreamIndex": 49,
+        "StreamCount": 50,
+        "PreviousAtomId": "a94a71e28037e9bc012ab88495aabb2ba653f91996498d5aaeaa74bb84f9ca34",
+        "NextAtomId": "5434fffef2ce247f04f5405a882203d428c1fbb075efe4594faa3879df8dfd3d",
+        "StartByte": 177235,
+        "EndByte": 177781,
+        "PreviousStartByte": 175400,
+        "NextStartByte": 177846,
+        "GoverningContext": [
+          {
+            "Relation": "heading",
+            "AtomId": "246a9c9efcec9c2ac269a188e4e1122956cc5ac9866ec08a7b7f923fa406d1b8"
+          },
+          {
+            "Relation": "heading",
+            "AtomId": "34dbba2f1378d1ad9ae7d93e25628700bc658f60d3e9a164f5db07e50e14815d"
+          }
+        ]
+      },
+      "coverage_gids": []
+    },
+    {
+      "label": "Theorem 27.1",
+      "locator": "theorem/27.1",
+      "source_id": "scalar-euclidean-neumann-finite-data-alias",
+      "atom_id": "5434fffef2ce247f04f5405a882203d428c1fbb075efe4594faa3879df8dfd3d",
+      "state": "residual-open",
+      "atom_path": "Meta/Digestion/atoms/sha256/5434fffef2ce247f04f5405a882203d428c1fbb075efe4594faa3879df8dfd3d",
+      "atom_bytes": 6317,
+      "source_exact": true,
+      "source_sha256": "b606e0296048fe240aa6b6260a58b9021fa8f71e9d4fb105469d24a836815e9b",
+      "status_path": "Meta/Digestion/backfill/scalar-euclidean-neumann-finite-data-alias/residual-open/5434fffef2ce247f04f5405a882203d428c1fbb075efe4594faa3879df8dfd3d.yaml",
+      "status_sha256": "3c42c8abcd0d2474a5e44bd8b0a342b5c7546db93547e638ed9f818d96214a9b",
+      "context_path": "Meta/Digestion/backfill/scalar-euclidean-neumann-finite-data-alias/context/5434fffef2ce247f04f5405a882203d428c1fbb075efe4594faa3879df8dfd3d.json",
+      "context_sha256": "34b68e684b269601c5c1b0b486efbca403aff76be6bab0f59742fa7413a7bb5e",
+      "occurrence": {
+        "OccurrenceIndex": 1,
+        "StreamIndex": 50,
+        "StreamCount": 50,
+        "PreviousAtomId": "6c50a396b12eaeac67f2e84a3660d1b8eb1d7e9f03d0e18b9fc0a4e6afd445f5",
+        "NextAtomId": null,
+        "StartByte": 177846,
+        "EndByte": 184163,
+        "PreviousStartByte": 177235,
+        "NextStartByte": null,
+        "GoverningContext": [
+          {
+            "Relation": "heading",
+            "AtomId": "246a9c9efcec9c2ac269a188e4e1122956cc5ac9866ec08a7b7f923fa406d1b8"
+          },
+          {
+            "Relation": "heading",
+            "AtomId": "25012cc80f3c1bc499f0e317d9c935ba31de882d2dd11b0d660b86f53d564514"
+          }
+        ]
+      },
+      "coverage_gids": []
+    }
+  ]
+}

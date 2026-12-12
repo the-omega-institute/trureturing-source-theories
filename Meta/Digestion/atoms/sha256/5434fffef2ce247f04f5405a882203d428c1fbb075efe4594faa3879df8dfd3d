@@ -1,0 +1,56 @@
+**Theorem 27.1 (Fixed compact models with a common exterior).** Let $O\subset\mathbb R^d$ be open, $d\ge1$, and let $\mathsf P\subset O$ be nonempty and compact. Suppose
+
+$$
+\sigma\in C^2(O;W^{1,\infty}(\Omega)),\qquad p\longmapsto\sigma_p,
+$$
+
+is injective, has injective differential everywhere, and satisfies $\operatorname*{ess\,inf}_\Omega\sigma_p>0$ at every parameter. Require a single background $\sigma_{\rm ext}$ with $\sigma_p=\sigma_{\rm ext}$ a.e. on $\Omega\setminus K$ for every $p\in O$, with the same spatial $K$ and $\Gamma_0$ as in §26. Let $H_{0,m}\subset H_0$ be any nested finite-dimensional real subspaces with dense union, and $P_m$ their orthogonal projections. There is an adequate $m_0$, depending on this fixed model, $\mathsf P$ and exhaustion, such that for every $m\ge m_0$, with $r=2d+1$, Lebesgue-almost every joint design $(f,g_1,\ldots,g_r)\in H_{0,m}^{r+1}$ has a constant $b>0$ for which
+
+$$
+T_{f,G}(p)=\big(\langle g_i,N_{\sigma_p}^0f\rangle_{H_0}\big)_{i=1}^r,
+$$
+
+$$
+\|T_{f,G}(p)-T_{f,G}(q)\|_2\ge b|p-q|,\qquad
+\|DT_{f,G}(p)[v]\|_2\ge b|v| \tag{27.1}
+$$
+
+for all $p,q\in\mathsf P$ and $v\in\mathbb R^d$. The good designs form an open dense conull set. All rows act on the same physical voltage produced by the one actual applied current $Ef$, which is zero a.e. off $\Gamma_0$. In fact
+
+$$
+\langle g_i,N_{\sigma_p}^0f\rangle_{H_0}
+=\int_{\Gamma_0}g_i\operatorname{Tr}u_{\sigma_p}^{Ef}\,dS.
+$$
+
+For the independent Gaussian design of Corollary 23.2 in an orthonormal basis of this adequate $H_{0,m}$—$f=Qx$ with $Q$ positive definite, $x$ standard Gaussian, and all row coordinates independent standard Gaussians, independent of $x$—one may choose $b=b(f,G)$ with
+
+$$
+\mathbb P\{b(f,G)\le\varepsilon\}\le C\varepsilon\quad(0<\varepsilon\le1/2), \tag{27.2}
+$$
+
+where $C<\infty$ depends on the fixed model, compact set, span and covariance. There is also a deterministic $L_{\mathsf P}<\infty$ with $\|\sigma_p-\sigma_q\|_{W^{1,\infty}}\le L_{\mathsf P}|p-q|$ on $\mathsf P$, giving the coefficient inverse bound $\|\sigma_p-\sigma_q\|_{W^{1,\infty}}\le(L_{\mathsf P}/b)\|T(p)-T(q)\|_2$.
+
+Proof. The variational inverse from Theorem 23.1 and bounded $E,E^*$ show that $N^0(p)=E^*N_{\sigma_p}E$ is $C^2$ into compact operators on $H_0$. The common-exterior condition on the open parameter set also makes every $D\sigma_p[v]$ vanish a.e. off $K$. Injectivity and immersion therefore give infinite rank for every nontrivial local secant and parameter tangent by Corollary 26.3.
+
+As in Theorem 23.1, form the operator-norm compact family
+
+$$
+\mathcal C_0=\overline{\{(N^0(p)-N^0(q))/|p-q|:p,q\in\mathsf P,\ p\ne q\}}
+\ \cup\ \{DN^0(p)[v]:p\in\mathsf P,\ |v|=1\}.
+$$
+
+A limit of normalized secants is an actual secant or a unit parameter tangent, so every member has infinite rank. Consequently $\min_{A\in\mathcal C_0}s_k(A)>0$ for every fixed finite $k$, and $P_mAP_m\to A$ uniformly on $\mathcal C_0$. Choose $k=2d+2$ and an adequate $m_0$ preserving this singular margin. The near-pair parameterization by $(p,v,t)$ and the $C^2$ bounds give the same covering exponent $2d$ as in Theorem 23.1. Its finite-dimensional recorder proof and Corollary 23.2 now apply on $H_0$, with
+
+$$
+b(f,G)=\min_{A\in\mathcal C_0}\|G P_m A f\|_2,
+\qquad Gz=(\langle g_i,z\rangle)_{i=1}^r.
+$$
+
+They give (27.1), (27.2) and the open dense conull good set. The compact-neighborhood argument of Theorem 23.1 supplies $L_{\mathsf P}$. The adequate span and deterministic confidence constants depend on the fixed compact model and are selected before sampling; $b(f,G)$ depends on the sampled design. $\square$
+
+The antecedents and quantifiers matter. The adjoint/Hahn–Banach/unique-continuation method is classical; Rüland–Salo, *Quantitative Runge Approximation and Inverse Problems*, [arXiv:1708.06307v1](https://arxiv.org/pdf/1708.06307v1), Theorem 1 and §2, present the partial Dirichlet version, rather than the compact-$K$ Neumann gradient statement proved here. Alessandrini–Kim, *Single-logarithmic stability for the Calderón problem with local data*, [arXiv:1202.5485v1](https://arxiv.org/pdf/1202.5485v1), Theorems 2.5/3.1, give known-exterior local DtN stability/transfer for $W^{2,\infty}$ coefficients. Harrach–Ullrich, *SIAM J. Math. Anal.* 45 (2013), 3382–3403, [§4.3](https://arxiv.org/pdf/1812.05300v1), already use the actual patch Neumann experiment. Harrach, *Inverse Problems* 35 (2019), 024005, [Theorems 2.3/2.4](https://arxiv.org/pdf/1808.04737v3), gives local stability and finite Galerkin compression for fixed piecewise analytic classes using multiple currents.
+
+Alberti–Sanna–Santacesaria, [arXiv:2612.13517v1](https://arxiv.org/pdf/2612.13517v1), Proposition 6.7 and Theorems 3.1/3.2/A.4, retain credit for their rank and random single-experiment framework and the $2d+1$ recorder count. Harrach, [arXiv:2612.09272v1](https://arxiv.org/pdf/2612.09272v1), Lemmas 1/3 and Theorem 1/Corollary 1, already proves local secant and tangent infinite rank and one generic local current for the entire piecewise polynomial class in $n\ge2$, with stronger universal quantifiers in that different class. Here the input is the arbitrary-$W^{1,\infty}$ full-domain Theorem 22.2, and the conclusion is its common-exterior local rank transfer and fixed-compact-model recorder. The local author derivation is `local-current-rank-transfer.txt`; the compact-$K$ adjoint-load repair was independently supplied in `local-current-rank-audit/audit.txt` and adopted in the corrected derivation. The present incorporation does not add an independent review of the full-domain proof.
+
+These are finite-dimensional local profiles, not a prescribed full-boundary spectral cutoff, point readings or a finite-electrode model. Rank transfer supplies no quantitative Runge bound, computable adequate span or numerical conditioning constant. No universal current for the infinite-dimensional Lipschitz class, varying-exterior partial-boundary theorem, dimension-two extension or priority guarantee is asserted. Fixed-exterior local uniqueness is included in Corollary 26.3; general unknown-exterior local uniqueness is outside this proof. The result uses no bounded-tangent extension from §25 and asserts prose mathematics rather than Lean/kernel verification or official acceptance.
+

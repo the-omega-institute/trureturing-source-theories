@@ -1368,3 +1368,143 @@ The rank input is a direct application of Alexandrov–Rozenblum 4.1; its even-d
 Alberti–Sanna–Santacesaria [arXiv:2612.13517v1, §1.4, Proposition 6.7(ii), Theorems 3.1/3.2 and A.4](https://arxiv.org/pdf/2612.13517v1) already supplies derivative rank for $W^{2,\infty}$ backgrounds and directions in $n\ge3$ on $C^{1,1}$ domains, and the one-current/$2d+1$-row compact inverse principle. APSS Proposition 5.1, Lemma 5.2 and Proposition 5.3 and ASS Lemma A.2 supply analytic, compact-family and truncation antecedents; the log-free confidence proof is the existing §18 argument. Harrach's piecewise-polynomial/local-access scope remains credited in §19. The extension here is arbitrary bounded tangents at constants in every $n\ge2$ and their fixed-model small-contrast consequence. Only the selected finite rank margin persists in that neighborhood: infinite rank at nonconstant rough backgrounds, a radius or cutoff uniform over all $V$, recovery of an infinite-dimensional bounded class, and partial-boundary or finite-electrode equivalence are not asserted. Retain the existing manuscript authorship; §§22–24 belong to the separate publication.
 
 ## 追加锚（本行以下为增补区）
+## 26. Actual partial-boundary Neumann rank through a common exterior
+
+Retain the bounded connected Lipschitz domain $\Omega\subset\mathbb R^n$, $n\ge3$, and the full physical Neumann operator $N_\alpha$ of §22. Let $\Gamma_0\subset\Gamma=\partial\Omega$ be nonempty and relatively open, and let $K\Subset\Omega$ be compact with $\Omega\setminus K$ connected. No regularity of $K$ or its boundary is required. With actual surface measure, set
+
+$$
+H=L^2_0(\Gamma;\mathbb R),\qquad H_0=L^2_0(\Gamma_0;\mathbb R),\qquad
+E:H_0\longrightarrow H,\quad Eg=\begin{cases}g&\text{on }\Gamma_0,\\0&\text{elsewhere.}\end{cases}
+$$
+
+Here $0$ means one total integral constraint. The isometry $E$ has adjoint
+
+$$
+E^*z=z|_{\Gamma_0}-\frac1{|\Gamma_0|}\int_{\Gamma_0}z\,dS.
+$$
+
+For real uniformly positive $\alpha\in W^{1,\infty}(\Omega)$, let $u_\alpha^f\in V=H^1(\Omega)/\mathbb R$ solve
+
+$$
+\int_\Omega\alpha\nabla u_\alpha^f\cdot\nabla w
+=\int_\Gamma f\,\operatorname{Tr}w\,dS\quad(w\in V).
+$$
+
+The actual patch experiment applies $Eg$, has zero current off $\Gamma_0$, and records its trace on $\Gamma_0$ with the single patch average removed. Thus its physical operator is exactly
+
+$$
+N_\alpha^0=E^*N_\alpha E:H_0\longrightarrow H_0. \tag{26.1}
+$$
+
+This definition uses the Neumann energy solution, rather than an inverse of a restricted Dirichlet map. Even for disconnected $\Gamma$ or $\Gamma_0$, there is one current constraint and one voltage gauge.
+
+**Lemma 26.1 (Gradient closure on an arbitrary compact set).** For each such $\alpha$,
+
+$$
+\overline{\{\nabla u_\alpha^{Eg}|_K:g\in H_0\}}^{\,L^2(K;\mathbb R^n)}
+=\overline{\{\nabla u_\alpha^f|_K:f\in H\}}^{\,L^2(K;\mathbb R^n)}. \tag{26.2}
+$$
+
+Proof. If $a\in L^2(K;\mathbb R^n)$ annihilates the left-hand set, coercivity on $V$ gives $v\in V$ with the adjoint load
+
+$$
+\int_\Omega\alpha\nabla v\cdot\nabla w=\int_K a\cdot\nabla w\quad(w\in V). \tag{26.3}
+$$
+
+The load is bounded by $\|a\|_{L^2(K)}\|\nabla w\|_{L^2(\Omega)}$, so no Poincaré inequality on $K$ is needed. Testing with $u_\alpha^f$ gives $\int_K a\cdot\nabla u_\alpha^f=\int_\Gamma f\operatorname{Tr}v\,dS$. For $f=Eg$, annihilation therefore says that $\operatorname{Tr}v$ is a single constant on all of $\Gamma_0$. Subtract that constant. Choose a boundary ball disjoint from $K$ whose boundary patch lies in $\Gamma_0$. Extend $\alpha$ positively and Lipschitz continuously across that patch, and extend $v$ by zero outside $\Omega$ in the ball. The zero trace makes this extension $H^1$; (26.3), tested with restrictions of compactly supported smooth functions in the ball, gives the homogeneous divergence equation across the patch because its right-hand side is zero. This also supplies the weak zero conormal condition without a pointwise normal derivative. Interior weak unique continuation for uniformly elliptic Lipschitz leading coefficients [Garofalo–Lin, *CPAM* 40 (1987), 347–366, DOI 10.1002/cpa.3160400305] makes the extension vanish in the ball. The same principle and connectedness propagate zero throughout $\Omega\setminus K$. Since $K\Subset\Omega$, $\operatorname{Tr}v=0$ on the whole boundary. The identity above now shows that $a$ annihilates every global gradient restriction. Equality of annihilators proves (26.2). $\square$
+
+Only the closures of these globally defined solution gradients are equated; no density among arbitrary functions or arbitrary solutions on $K$ is asserted, and approximating current norms need not be bounded. Integrals remain over $K$ itself. In particular, for irregular open $U$, support in $\overline U$ does not justify replacing $\int_{\overline U}$ by $\int_U$: $\overline U\setminus U$ can have positive volume. The adjoint load (26.3) avoids that error without imposing a Lipschitz interior set or shrinking the support class.
+
+**Theorem 26.2 (Exact physical rank transfer).** Suppose real uniformly positive $\sigma,\tau\in W^{1,\infty}(\Omega)$ agree a.e. on $\Omega\setminus K$. Then
+
+$$
+\operatorname{rank}(N_\sigma^0-N_\tau^0)=\operatorname{rank}(N_\sigma-N_\tau). \tag{26.4}
+$$
+
+For every real $h\in W^{1,\infty}(\Omega)$ vanishing a.e. on $\Omega\setminus K$,
+
+$$
+\operatorname{rank}DN_\sigma^0[h]=\operatorname{rank}DN_\sigma[h]. \tag{26.5}
+$$
+
+Equality means the same finite integer whenever either rank is finite, and otherwise both ranks are infinite.
+
+Proof. Symmetry of the Neumann equations gives, for $f,g\in H$,
+
+$$
+\langle g,(N_\sigma-N_\tau)f\rangle_H
+=\int_K(\tau-\sigma)\nabla u_\sigma^f\cdot\nabla u_\tau^g,\qquad
+\langle g,DN_\sigma[h]f\rangle_H
+=-\int_K h\nabla u_\sigma^f\cdot\nabla u_\sigma^g. \tag{26.6}
+$$
+
+For patch currents the same formulas with $Ef,Eg$ represent (26.1) and its derivative; voltage constants pair to zero. Compression by $E,E^*$ bounds each local rank by its full rank. Conversely, assume a local rank is at most a finite $r$. Given arbitrary finite lists of full currents, use (26.2) to approximate their gradients on $K$ separately at each required background by patch-current gradients. If $a_j\to a$, $b_j\to b$ in $L^2(K)$, then
+
+$$
+\|a_j\cdot b_j-a\cdot b\|_1
+\le\|a_j-a\|_2\|b_j\|_2+\|a\|_2\|b_j-b\|_2\longrightarrow0.
+$$
+
+The bounded contrast or direction in (26.6) preserves convergence. Hence every full bilinear matrix is an entrywise limit of local matrices of rank at most $r$, so all its $(r+1)$-minors vanish. This implies full operator rank at most $r$: $r+1$ independent image vectors would admit $r+1$ bounded separating evaluations and a nonsingular such matrix. Together with compression this proves the exact finite-rank equalities and excludes one finite rank and one infinite rank. $\square$
+
+**Corollary 26.3 (Local Lipschitz secants and tangents).** Under these same support and exterior hypotheses, $N_\sigma^0-N_\tau^0$ has infinite rank whenever $\sigma\ne\tau$, and $DN_\sigma^0[h]$ has infinite rank whenever $h\ne0$. This is Theorem 22.2 combined with Theorem 26.2. The full-domain theorem is used as already established; the transfer itself uses unique continuation and finite minors, with no additional CGO argument. Connectedness of $\Omega$ alone does not replace connectedness of its accessible exterior $\Omega\setminus K$.
+
+## 27. One patch-supported current and a finite common recorder
+
+**Theorem 27.1 (Fixed compact models with a common exterior).** Let $O\subset\mathbb R^d$ be open, $d\ge1$, and let $\mathsf P\subset O$ be nonempty and compact. Suppose
+
+$$
+\sigma\in C^2(O;W^{1,\infty}(\Omega)),\qquad p\longmapsto\sigma_p,
+$$
+
+is injective, has injective differential everywhere, and satisfies $\operatorname*{ess\,inf}_\Omega\sigma_p>0$ at every parameter. Require a single background $\sigma_{\rm ext}$ with $\sigma_p=\sigma_{\rm ext}$ a.e. on $\Omega\setminus K$ for every $p\in O$, with the same spatial $K$ and $\Gamma_0$ as in §26. Let $H_{0,m}\subset H_0$ be any nested finite-dimensional real subspaces with dense union, and $P_m$ their orthogonal projections. There is an adequate $m_0$, depending on this fixed model, $\mathsf P$ and exhaustion, such that for every $m\ge m_0$, with $r=2d+1$, Lebesgue-almost every joint design $(f,g_1,\ldots,g_r)\in H_{0,m}^{r+1}$ has a constant $b>0$ for which
+
+$$
+T_{f,G}(p)=\big(\langle g_i,N_{\sigma_p}^0f\rangle_{H_0}\big)_{i=1}^r,
+$$
+
+$$
+\|T_{f,G}(p)-T_{f,G}(q)\|_2\ge b|p-q|,\qquad
+\|DT_{f,G}(p)[v]\|_2\ge b|v| \tag{27.1}
+$$
+
+for all $p,q\in\mathsf P$ and $v\in\mathbb R^d$. The good designs form an open dense conull set. All rows act on the same physical voltage produced by the one actual applied current $Ef$, which is zero a.e. off $\Gamma_0$. In fact
+
+$$
+\langle g_i,N_{\sigma_p}^0f\rangle_{H_0}
+=\int_{\Gamma_0}g_i\operatorname{Tr}u_{\sigma_p}^{Ef}\,dS.
+$$
+
+For the independent Gaussian design of Corollary 23.2 in an orthonormal basis of this adequate $H_{0,m}$—$f=Qx$ with $Q$ positive definite, $x$ standard Gaussian, and all row coordinates independent standard Gaussians, independent of $x$—one may choose $b=b(f,G)$ with
+
+$$
+\mathbb P\{b(f,G)\le\varepsilon\}\le C\varepsilon\quad(0<\varepsilon\le1/2), \tag{27.2}
+$$
+
+where $C<\infty$ depends on the fixed model, compact set, span and covariance. There is also a deterministic $L_{\mathsf P}<\infty$ with $\|\sigma_p-\sigma_q\|_{W^{1,\infty}}\le L_{\mathsf P}|p-q|$ on $\mathsf P$, giving the coefficient inverse bound $\|\sigma_p-\sigma_q\|_{W^{1,\infty}}\le(L_{\mathsf P}/b)\|T(p)-T(q)\|_2$.
+
+Proof. The variational inverse from Theorem 23.1 and bounded $E,E^*$ show that $N^0(p)=E^*N_{\sigma_p}E$ is $C^2$ into compact operators on $H_0$. The common-exterior condition on the open parameter set also makes every $D\sigma_p[v]$ vanish a.e. off $K$. Injectivity and immersion therefore give infinite rank for every nontrivial local secant and parameter tangent by Corollary 26.3.
+
+As in Theorem 23.1, form the operator-norm compact family
+
+$$
+\mathcal C_0=\overline{\{(N^0(p)-N^0(q))/|p-q|:p,q\in\mathsf P,\ p\ne q\}}
+\ \cup\ \{DN^0(p)[v]:p\in\mathsf P,\ |v|=1\}.
+$$
+
+A limit of normalized secants is an actual secant or a unit parameter tangent, so every member has infinite rank. Consequently $\min_{A\in\mathcal C_0}s_k(A)>0$ for every fixed finite $k$, and $P_mAP_m\to A$ uniformly on $\mathcal C_0$. Choose $k=2d+2$ and an adequate $m_0$ preserving this singular margin. The near-pair parameterization by $(p,v,t)$ and the $C^2$ bounds give the same covering exponent $2d$ as in Theorem 23.1. Its finite-dimensional recorder proof and Corollary 23.2 now apply on $H_0$, with
+
+$$
+b(f,G)=\min_{A\in\mathcal C_0}\|G P_m A f\|_2,
+\qquad Gz=(\langle g_i,z\rangle)_{i=1}^r.
+$$
+
+They give (27.1), (27.2) and the open dense conull good set. The compact-neighborhood argument of Theorem 23.1 supplies $L_{\mathsf P}$. The adequate span and deterministic confidence constants depend on the fixed compact model and are selected before sampling; $b(f,G)$ depends on the sampled design. $\square$
+
+The antecedents and quantifiers matter. The adjoint/Hahn–Banach/unique-continuation method is classical; Rüland–Salo, *Quantitative Runge Approximation and Inverse Problems*, [arXiv:1708.06307v1](https://arxiv.org/pdf/1708.06307v1), Theorem 1 and §2, present the partial Dirichlet version, rather than the compact-$K$ Neumann gradient statement proved here. Alessandrini–Kim, *Single-logarithmic stability for the Calderón problem with local data*, [arXiv:1202.5485v1](https://arxiv.org/pdf/1202.5485v1), Theorems 2.5/3.1, give known-exterior local DtN stability/transfer for $W^{2,\infty}$ coefficients. Harrach–Ullrich, *SIAM J. Math. Anal.* 45 (2013), 3382–3403, [§4.3](https://arxiv.org/pdf/1812.05300v1), already use the actual patch Neumann experiment. Harrach, *Inverse Problems* 35 (2019), 024005, [Theorems 2.3/2.4](https://arxiv.org/pdf/1808.04737v3), gives local stability and finite Galerkin compression for fixed piecewise analytic classes using multiple currents.
+
+Alberti–Sanna–Santacesaria, [arXiv:2612.13517v1](https://arxiv.org/pdf/2612.13517v1), Proposition 6.7 and Theorems 3.1/3.2/A.4, retain credit for their rank and random single-experiment framework and the $2d+1$ recorder count. Harrach, [arXiv:2612.09272v1](https://arxiv.org/pdf/2612.09272v1), Lemmas 1/3 and Theorem 1/Corollary 1, already proves local secant and tangent infinite rank and one generic local current for the entire piecewise polynomial class in $n\ge2$, with stronger universal quantifiers in that different class. Here the input is the arbitrary-$W^{1,\infty}$ full-domain Theorem 22.2, and the conclusion is its common-exterior local rank transfer and fixed-compact-model recorder. The local author derivation is `local-current-rank-transfer.txt`; the compact-$K$ adjoint-load repair was independently supplied in `local-current-rank-audit/audit.txt` and adopted in the corrected derivation. The present incorporation does not add an independent review of the full-domain proof.
+
+These are finite-dimensional local profiles, not a prescribed full-boundary spectral cutoff, point readings or a finite-electrode model. Rank transfer supplies no quantitative Runge bound, computable adequate span or numerical conditioning constant. No universal current for the infinite-dimensional Lipschitz class, varying-exterior partial-boundary theorem, dimension-two extension or priority guarantee is asserted. Fixed-exterior local uniqueness is included in Corollary 26.3; general unknown-exterior local uniqueness is outside this proof. The result uses no bounded-tangent extension from §25 and asserts prose mathematics rather than Lean/kernel verification or official acceptance.
+
+## 追加锚（本行以下为增补区）
