@@ -1,0 +1,4 @@
+## 236. Provenance and verification boundary
+
+Research author: the independently assigned q61 research seat, 12 December 2026. Theory comparisons use immutable `8d87be68f9f2ed17b8799411fafba68c58151c61`. The full supplied proof is retained in the persistent research workspace at `dec12-marginal-and-exact/q61/proof.txt`, SHA-256 `fb7cf97ad286d7a5d292dd1480be81b66314ca3504179bbea251f0a7ee3a6adb`. This is an ordinary analytical Theory result; no Lean/kernel, frozen or full-conjecture acceptance is claimed.  Independently APPROVED in `exact-audit/q61-audit.txt` (SHA-256 `1a53ff570c71016894fc3bdf23d9b7bba7a159107853422f67b6068467b728f4`). Existing manuscript and atom bytes are preserved.
+

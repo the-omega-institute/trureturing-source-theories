@@ -1,0 +1,4 @@
+## 235. Exact centered values at a single translation/reflection hub
+
+Meyerovitch and Young, “Rationality and computability of the covering radius for sofic shifts,” arXiv:2603.21449v1, §4 equation (6) and Question 6.1, supply the original offline game (CC BY 4.0). The row calculus, mirror construction and witness cutoff in §§218–225 and §229.2 are inherited. The new implication is the single-hub theorem, including separate even-return accounting and the original shortest odd duration. The following complete derivation retains the author’s ASCII notation.
+
