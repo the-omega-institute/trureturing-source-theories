@@ -1,0 +1,8 @@
+**lemma 1231.1 (uniform actual-return continuity).** For normalized states write $f(X,Z)=\|\sqrt X\sqrt Z\|_1$ and $h(X,Z)^2=2(1-f(X,Z))$. If normalized references $\Sigma_1,\Sigma_2$ have the same retained $Q$, and $Z_i=\sqrt{\Sigma_i}(L\otimes I)\sqrt{\Sigma_i}$ for the fixed actual retained source $P$, then
+
+$$
+h(Z_1,Z_2)\le\sqrt{2\ell}\,h(\Sigma_1,\Sigma_2).
+$$
+
+Proof. Schatten Hölder with exponents $4,2,4$ gives $f(X,Z)\le\sqrt{\operatorname{Tr}\sqrt X\sqrt Z}$, hence $\|\sqrt X-\sqrt Z\|_2^2\le2h(X,Z)^2$. For normalized amplitudes $T_iT_i^*=X_i$, $h(X_1,X_2)\le\|T_1-T_2\|_2$, by the trace-norm fidelity formula and its real-trace lower bound. Apply this to $T_i=\sqrt{\Sigma_i}(\sqrt L\otimes I)$; they are normalized because $\operatorname{Tr}QL=1$. This proof allows singular output supports and has no output spectral-floor or dimension factor. Also fidelity tensorization and $d^2\le1-f^2$ give $d(X^{\otimes N},Z^{\otimes N})\le\sqrt N h(X,Z)$. $\square$
+

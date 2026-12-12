@@ -1,0 +1,39 @@
+**theorem 1234.1 (fixed-coherence irreducible heads).** Keep the seeds and weights of Theorem 1233.1. Fix $0<c<1$, let $\tau_c=(I+cX)/2$ on a two-dimensional copy index, and put $\delta_n=\theta_n^2$. On the $4n$ environmental coordinates $(l,j)$, $j=\pm1$, define
+
+$$
+\begin{gathered}
+V'_n=\operatorname{diag}(e^{i(\phi_l+j\delta_n)}),\quad
+\tau_{\rm prod,n}=\operatorname{diag}(w_l)\otimes\tau_c,\quad
+\chi'_n=\sum_{l,j}\sqrt{w_l/2}|l,j\rangle,\\
+\tau'_n=(1-\varepsilon_n)\tau_{\rm prod,n}+\varepsilon_n|\chi'_n\rangle\langle\chi'_n|,
+\qquad0<\varepsilon_n<1,\quad\varepsilon_n\to0.
+\end{gathered}
+$$
+
+The actual pair is $\rho'_n=W'_n(A\otimes\tau'_n)W_n'^*$, $\sigma'_n=W'_n(B\otimes\tau'_n)W_n'^*$, $W'_n=\operatorname{diag}(I,V'_n)$. Both are faithful and have no nontrivial common reducing environmental subspace. For full phase dephasing $M'$, both unhalved distances $\|\rho'_n-M'\rho'_n\|_1$, $\|\sigma'_n-M'\sigma'_n\|_1$ tend to $c$. Nevertheless all three limits of Theorem 1233.1 hold for this new actual pair whenever $N_n\Delta'_n\to\lambda$, using its **new actual** loss and recomputed returns:
+
+$$
+\mu'_n=\mu_n\cos\delta_n,\quad Q'_n=(I+b\mu'_nX)/2,\quad
+\Delta'_n=\tfrac12\log\left(1+\frac{b^2(1-(\mu'_n)^2)}{1-b^2}\right).
+$$
+
+Proof. Dephasing commutes with $W'_n$, so both distances equal $\|\tau'_n-M'\tau'_n\|_1$. The product state's distance is exactly $c$, and its difference from $\tau'_n$ is at most $2\varepsilon_n$, with unchanged diagonal. The old phases have separation at least $2\theta_n$, so the split phases are simple, with no circle wrap. All off-diagonal entries of $\tau'_n$ are strictly positive. If an environmental projection reduces both joint states, the source $00$ block forces commutation with $\tau'_n$ and the reference $01$ block forces commutation with $\tau'_nV_n'^*$. Faithfulness implies commutation with $V'_n$. Simplicity then makes the projection diagonal, and its commutation with the fully connected $\tau'_n$ forces it to be $0$ or $I$.
+
+The actual marginal identity gives $\Delta'_n=\Delta_n+O_b(\delta_n^2)\sim\Delta_n$, and hence $N_n\delta_n^2\to0$. Convexity from Lemma 1232.2, at the fixed $V'_n$, gives
+
+$$
+q'_n\le4\delta_n^2+2\varepsilon_n(1-(\mu'_n)^2)
+=O_b(\delta_n^2+\varepsilon_n\Delta'_n)=o(\Delta'_n).
+$$
+
+For the product component this follows directly from the entrywise root-commutator formula on $\tau_c$ and $|e^{i\delta_n}-e^{-i\delta_n}|\le2\delta_n$; for the pure component $q=2(1-|\mu'_n|^2)$ exactly. Theorem 1232.1 therefore compares the new pair to its split diagonal pair at tensor error $O_b(\sqrt{N_nq'_n})$, including after every encoder $C$ via $CJ$.
+
+Compare that split diagonal pair to the old diagonal model with an independent uniform copy index. Their source/reference blocks have equal weights $w_l/2$ and control unitaries differing by operator norm at most $\delta_n$. The direct-sum amplitudes $\sqrt{w_l/2}U\sqrt A$ (or $\sqrt B$) give Bures distances at most $\delta_n$, also after any common encoder $C_0$. The retained likelihoods differ: their eigenvalues are $1/(1\pm b\mu'_n)$ and $1/(1\pm b\mu_n)$, so $\|\sqrt{L'_n}-\sqrt{L_n}\|_{\rm op}=O_b(\delta_n^2)$. Actual recomputed-return amplitudes after $C_0$ thus differ by at most
+
+$$
+\sqrt2\|\sqrt{L'_n}\|_{\rm op}h(\Sigma',\Sigma)
+ +\|\sqrt{L'_n}-\sqrt{L_n}\|_{\rm op}=O_b(\delta_n).
+$$
+
+This uses normalized reference amplitudes and remains valid at rank loss. The tensor errors are $O_b(\sqrt{N_n}\delta_n)=o(1)$. The old uniform flag can be inserted and discarded by channels; for encoded testing apply XIX's all-encoder bound to $C_0$ composed with flag insertion, and take $C_0=CJ$. Full testing and encoded collapse transfer, and the same midpoint/contraction bounds prove the deficiency limit. All final dimensions are charged unchanged. $\square$
+

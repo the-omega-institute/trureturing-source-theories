@@ -1,0 +1,497 @@
+Coherent irreducible phase heads: a uniform recomputed-return comparison
+and an all-encoder critical-window converse
+
+Author: this Codex research attempt, 12 December 2026.
+Read-only source pin: c5a957637755ccb5119337671879ac03efc33e2c,
+/Users/macstudio/omega/trureturing-source-theories.
+
+STATUS AND PRECISE NEW SCOPE
+
+This is an ordinary analytical proof, for independent review. It is not a
+Lean/kernel or publication acceptance. The new results are Theorems 1--3
+below. Theorem 1 is a two-direction tensor simulation and a comparison of
+GENUINELY RECOMPUTED returns uniform over every subsequent environment
+encoder. Theorem 3 extends XIX 1094.1's diagonal-environment critical testing
+and all-encoder reverse-deficiency theorem to faithful coherent mixtures,
+including epsilon_n=1/n. Their environment is an irreducible common head:
+there is no nontrivial common reducing environmental head/tail split.
+
+This is a converse for an explicit dependent class. It does not solve the
+arbitrary-head strict-score localization question. Its scores tend to zero;
+there is no above-six seed or no-go theorem for the strict class. In
+particular, failure of tensor simulation here is NOT failure of relaxed
+strict-score compression. The hypotheses and encoder quantifiers below
+are part of the conclusions.
+
+The accepted comparison was read before this proof: XXIII 1221--1230;
+VI 486, 490, 496, 511--512 and 527--534; XIX 1089 and 1093--1094;
+and XXII 1183.1. The directly used inherited results are specified in
+Section 7. All new finite estimates below are proved, rather than inferred
+from numerical search or entropy retention.
+
+1. Conventions and physical objects
+
+All spaces are finite. Logarithms are natural. Scores use the UNHALVED
+trace norm. Testing and deficiency use
+
+  d(X,Z) = ||X-Z||_1/2,
+  f(X,Z) = ||sqrt(X)sqrt(Z)||_1,
+  h(X,Z)^2 = 2(1-f(X,Z))
+
+for normalized states. Inverses are supported inverses.
+
+Let R=C^2 with its CONTROL basis |0>,|1>. Let A,B be qubit densities,
+with B>0; A may be singular. Let V be an environmental unitary. Choose an
+orthonormal eigenbasis |l> of V, write V|l>=z_l|l>, and let tau be any
+environmental density with w_l=<l|tau|l> > 0. Repeated z_l are permitted.
+Let tau_0=diag(w_l) in this basis, and put
+
+  U_l=diag(1,z_l),       W=diag(I_E,V),
+  rho=W(A tensor tau)W*, sigma=W(B tensor tau)W*,                 (1)
+  rho_0=sum_l w_l U_l A U_l* tensor |l><l|,
+  sigma_0=sum_l w_l U_l B U_l* tensor |l><l|.                    (2)
+
+These are actual normalized states, not a changed reference or a virtual
+likelihood. They share the ACTUAL retained matrices
+
+  P=sum_l w_l U_l A U_l*,  Q=sum_l w_l U_l B U_l* > 0,
+  L=Q^(-1/2) P Q^(-1/2),  ell=||L||_infinity > 0.               (3)
+
+Their ordinary returns are respectively
+
+  Y=sqrt(sigma)(L tensor I)sqrt(sigma),
+  Y_0=sum_l w_l U_l sqrt(B) U_l* L U_l sqrt(B) U_l*
+                         tensor |l><l|.                       (4)
+
+Both have trace one. The environment dephasing M in the |l> basis sends
+rho,sigma exactly to rho_0,sigma_0. Unitary/product and direct-sum entropy
+identities give
+
+  D(rho||sigma)=D(rho_0||sigma_0)=D(A||B).
+
+Thus the two actual marginal losses coincide:
+
+  Delta=D(A||B)-D(P||Q) >= 0.                                 (5)
+
+Nevertheless M(Y) need not equal Y_0. This forward drift is essential.
+
+Write S=sqrt(tau) and define the environmental square-root commutator
+
+  q = ||[V,S]||_2^2
+    = sum_{l,m} |S_lm|^2 |z_l-z_m|^2.                        (6)
+
+It measures noncommutation, with no reference spectral inverse. Define one
+environment-only measure/prepare channel from the phase-label space to E:
+
+  J(X)=sum_l <l|X|l> |s_l><s_l|/w_l,
+  |s_l>=S|l>.                                                (7)
+
+The output states |s_l><s_l|/w_l are normalized. Its Kraus matrices are
+S|l><l|/sqrt(w_l); their adjoint products sum to I. In particular J is one
+CPTP map on all operators, identical for both unknown labels. It satisfies
+
+  (id tensor J)(rho_0)=(I tensor S)W(A tensor I)W*(I tensor S),
+  (id tensor J)(sigma_0)=(I tensor S)W(B tensor I)W*(I tensor S). (8)
+
+Both images still have the actual P,Q in (3). None of M,J,W is used to
+change the retained data. W describes the physical input; M,J act only on E.
+
+2. Elementary Bures facts and recomputed-return continuity
+
+For normalized positive X,Z, set a=Tr sqrt(X)sqrt(Z), which is real and
+nonnegative. Schatten Holder with exponents 4,2,4 gives
+
+  f(X,Z)
+   =||X^(1/4) [X^(1/4)Z^(1/4)] Z^(1/4)||_1
+   <= ||X^(1/4)||_4 ||X^(1/4)Z^(1/4)||_2 ||Z^(1/4)||_4
+   =sqrt(a).
+
+Consequently
+
+  ||sqrt(X)-sqrt(Z)||_2^2=2(1-a)
+     <=2(1-f(X,Z)^2)<=2 h(X,Z)^2.                            (9)
+
+For amplitude matrices T_1,T_2 of normalized states X_i=T_i T_i*,
+
+  h(X_1,X_2) <= ||T_1-T_2||_2.                              (10)
+
+This follows from f(X_1,X_2)=||T_1* T_2||_1 and its lower bound by the real
+part of Tr T_1* T_2, with zero padding when needed. Partial trace of a
+purification is an equivalent proof. Bures distance contracts under CPTP
+maps. Fidelity multiplies on tensor powers, so
+
+  d(X^tensor N,Z^tensor N) <= sqrt(N) h(X,Z).                  (11)
+
+Indeed d^2 <= 1-f^(2N) <= N(1-f^2) <= N h^2. The bound may always be
+replaced by its minimum with one.
+
+Here is the crucial uniformity fact. If Sigma_1,Sigma_2 are ANY normalized
+references with the same retained Q, their ordinary returns for the fixed
+physical retained source P are
+
+  Z_i=sqrt(Sigma_i)(L tensor I)sqrt(Sigma_i).
+
+These returns are normalized since Tr QL=1. Their amplitude matrices are
+sqrt(Sigma_i)(sqrt(L) tensor I). Equations (9)--(10) give
+
+  h(Z_1,Z_2) <= sqrt(2 ell) h(Sigma_1,Sigma_2).                (12)
+
+This holds at singular output supports and has NO output dimension or
+output eigenvalue dependence. It compares the recomputed returns; it is
+not a claim that a channel transports a return. The same retained Q is
+necessary for the normalization and for using one fixed actual L.
+
+3. Theorem 1: finite coherent transfer and uniformity over all encoders
+
+Put a_1=<1|A|1>, b_1=<1|B|1>. For the objects (1)--(8):
+
+  h(rho,J rho_0)^2 <= a_1 q,
+  h(sigma,J sigma_0)^2 <= b_1 q,
+  h(Y,J Y_0)^2 <= ell b_1 q,                                 (13)
+  M rho=rho_0,
+  h(M Y,Y_0)^2 <= ell b_1 q.                                (14)
+
+Identity factors on environmental channels are suppressed. Thus M and J
+give two-direction simulation of the actual binary experiments (rho,Y)
+and (rho_0,Y_0). At N copies the maximum per-label half-trace errors are
+at most
+
+  forward M^tensor N: sqrt(N ell b_1 q),
+  backward J^tensor N: sqrt(N q max(a_1,ell b_1)).              (15)
+
+For EVERY environment CPTP encoder C, define
+
+  rho_C=C rho, sigma_C=C sigma,
+  Y_C=sqrt(sigma_C)(L tensor I)sqrt(sigma_C),
+  hat_rho_C=CJ rho_0, hat_sigma_C=CJ sigma_0,
+  hat_Y_C=sqrt(hat_sigma_C)(L tensor I)sqrt(hat_sigma_C).
+
+These all use (3), since both C and CJ preserve the true retained P,Q.
+Uniformly over C, including pair-dependent maps and singular outputs,
+
+  h(rho_C,hat_rho_C)^2 <= a_1 q,
+  h(Y_C,hat_Y_C)^2 <= 2 ell b_1 q.                           (16)
+
+In particular their N-copy binary experiments are within maximum
+per-label half-trace error
+
+  sqrt(N q max(a_1,2 ell b_1))                              (17)
+
+under the identity comparison on their common output. This is a statement
+about each recomputation after C; it does not replace Y_C by C(Y).
+
+PROOF. Amplitudes for rho and J rho_0 can be chosen as
+
+  T=W(sqrt(A) tensor S),
+  T_hat=(I tensor S)W(sqrt(A) tensor I).
+
+Their difference is [W,I tensor S](sqrt(A) tensor I), with squared HS norm
+a_1 q, because [W,I tensor S]=diag(0,[V,S]). This proves the first bound
+of (13). Replace A by B for the reference bound.
+
+An amplitude for Y is
+
+  H=W(sqrt(B) tensor S)W*(sqrt(L) tensor I),
+
+and one for J Y_0 is
+
+  H_hat=(I tensor S)W(sqrt(B) tensor I)W*(sqrt(L) tensor I).
+
+The difference is [W,I tensor S](sqrt(B) tensor I)W*(sqrt(L) tensor I).
+Its squared HS norm is at most ell b_1 q. This proves the third bound of
+(13). This amplitude computes J applied to (4), not the recomputed return
+of J sigma_0; that different return is used separately in (16).
+
+For (14), identify the dephased output as a direct sum of qubit blocks.
+An amplitude for its l-th return block M(Y) is the horizontal concatenation
+over m of
+
+  H_lm = S_lm U_l sqrt(B) U_m* sqrt(L).
+
+Choose a corresponding amplitude for the l-th Y_0 block with columns
+
+  G_lm = S_lm U_l sqrt(B) U_l* sqrt(L).
+
+Because sum_m |S_lm|^2=tau_ll=w_l, the latter amplitude has exactly the
+target row Gram w_l U_l sqrt(B) U_l* L U_l sqrt(B) U_l*. The squared HS
+difference summed over all l,m is at most
+
+  ell sum_lm |S_lm|^2 ||sqrt(B)(U_m*-U_l*)||_2^2
+   =ell b_1 sum_lm |S_lm|^2 |z_l-z_m|^2
+   =ell b_1 q.
+
+This gives (14) by (10). The source identity follows directly from the
+diagonal blocks of (1). Equations (11) yield (15).
+
+For (16), first contract the source and reference bounds in (13) under C.
+Then apply (12) to sigma_C and hat_sigma_C, whose retained marginal is the
+same true Q. Equation (11) gives (17). This proves every assertion.
+
+4. Theorem 2: convex coherence control at the physical phase-variance scale
+
+Suppose eta is any environmental density with diag(eta)=diag(tau_0), and
+
+  tau=(1-epsilon)tau_0+epsilon eta,  0<=epsilon<=1,
+  mu=Tr(tau_0 V)=Tr(eta V).
+
+Then
+
+  q <= 2 epsilon (1-|mu|^2).                                (18)
+
+In particular epsilon can go to zero polynomially even when the number N
+of copies grows exponentially; only N epsilon (1-|mu|^2) is charged.
+
+PROOF. Define the affinity F_0(X,Z)=Tr sqrt(X)sqrt(Z). Lieb joint concavity
+at exponent 1/2 implies concavity of
+
+  tau -> F_0(tau,V tau V*)=Tr sqrt(tau) V sqrt(tau) V*.
+
+Therefore q(tau)=2(1-F_0(tau,V tau V*)) is convex for normalized tau.
+It vanishes at tau_0. Hence q(tau)<=epsilon q(eta).
+
+For completeness, diagonalize eta with eigenvalues lambda_i, and put V_ij
+for V in that eigenbasis. Then
+
+  Tr sqrt(eta) V sqrt(eta) V*
+    =sum_ij sqrt(lambda_i lambda_j)|V_ij|^2
+    >=sum_i lambda_i |V_ii|^2
+    >=|sum_i lambda_i V_ii|^2=|Tr eta V|^2.
+
+This proves (18), also for singular eta. No fidelity identification of
+this affinity is used. The expression is real nonnegative.
+
+5. Theorem 3: an irreducible coherent-head all-encoder converse
+
+Fix 0<b<1. For n>=2 let E_n=C^(2n), with labels l=(j,+/-), 1<=j<=n,
+and set
+
+  Z_n=sum_{j=1}^n 4^(-j),
+  w_{j,+}=w_{j,-}=4^(-j)/(2 Z_n),
+  theta_n=4^(-n), phi_{j,+/-}=+/- theta_n 2^j,
+  V_n=diag(exp(i phi_l)), tau_0,n=diag(w_l),
+  chi_n=sum_l sqrt(w_l)|l>,
+  tau_n=(1-epsilon_n)tau_0,n+epsilon_n |chi_n><chi_n|,
+  0<epsilon_n<1, epsilon_n -> 0.                             (19)
+
+Use the ACTUAL physical states (1) with
+
+  A=I_2/2, B=(I_2+b X)/2, tau=tau_n, V=V_n.                  (20)
+
+Here X is the Pauli X in the control basis. Define
+
+  mu_n=sum_l w_l cos(phi_l), g=sqrt(1-b^2),
+  Delta_n=(1/2) log(1+b^2(1-mu_n^2)/g^2).                    (21)
+
+Then these are faithful joint pairs of finite positive true loss Delta_n,
+with actual retained P=I/2, Q=(I+b mu_n X)/2 and
+
+  L=(I-b mu_n X)/(1-b^2 mu_n^2), ell<=1/(1-b).
+
+Let positive integer N_n satisfy N_n Delta_n -> lambda in (0,infinity).
+Write ScriptE_n for the original binary experiment
+
+  ScriptE_n=(rho_n^tensor N_n, Y_n^tensor N_n),
+
+where Y_n is the actual ordinary return. For any sequence of environment
+CPTP maps C_n: B(E_n) -> B(F_n) with TOTAL output dimension
+
+  dim(F_n)<=k_n,    k_n/n -> 0,                              (22)
+
+form the encoded binary experiment
+
+  F_n=( (C_n rho_n)^tensor N_n, (Y_{C_n})^tensor N_n ).
+
+One encoder acts on each fresh copy of the same input pair. Every C_n may
+depend on the entire given source/reference pair and on n,N_n. The return
+Y_{C_n} is recomputed from C_n sigma_n and the true L above. No restriction
+to classical, covariant, phase-measuring or source-independent encoders is
+made. A general coherent output register of dimension k_n is allowed.
+
+The conclusions, UNIFORM over all these encoders, are
+
+  d(rho_n^tensor N_n,Y_n^tensor N_n) ->
+       d_lambda=1-2 Phi(-sqrt(lambda/2)),                    (23)
+  d((C_n rho_n)^tensor N_n,Y_{C_n}^tensor N_n) -> 0,           (24)
+  delta(F_n -> ScriptE_n) -> d_lambda/2.                     (25)
+
+Phi is the standard normal cdf. The reverse deficiency is precisely
+
+  delta(F_n -> ScriptE_n)
+    =inf_D max{ d(D((C_n rho_n)^tensor N_n),rho_n^tensor N_n),
+                d(D(Y_{C_n}^tensor N_n),Y_n^tensor N_n) },    (26)
+
+where D ranges over all common CPTP maps, allowed collective access to the
+encoded retained systems and environmental outputs. Thus this is an
+obstruction even with unrestricted joint collective DECODING. It concerns
+copywise environmental acquisition; no assertion about arbitrary joint
+encoders on E_n^tensor N_n is made. Classical records count in total dim F_n;
+there is no free unbounded classical side register in (22).
+
+There is a finite constant K_b, independent of n,N,epsilon_n and C, such
+that the stronger finite upper bound is
+
+  d((C rho_n)^tensor N,Y_C^tensor N)
+    <= K_b sqrt(N Delta_n)
+                   (sqrt(min(1,k/n))+sqrt(epsilon_n)).       (27)
+
+It may be capped at one. Every term uses the original true loss (21).
+
+More generally, (23)--(25) still hold if (19)'s mixture formula is replaced
+by ANY environmental densities with the same prescribed diagonal weights
+and q_n/Delta_n -> 0. For those densities use the finite bound (29)--(30)
+with q_n itself. The irreducibility conclusion below is asserted for the
+explicit faithful mixtures (19), not for all such densities.
+
+At every tensor power, the return recomputed from the product reference
+and product retained pair is exactly the tensor power of the single-copy
+return: positive roots and supported inverses factor on tensor products.
+
+PROOF. The physical marginals follow by tracing (1); the diagonal of tau_n
+and hence mu_n are unchanged by the coherent mixture. Joint entropy is
+D(A||B) by unitary/product cancellation. For the equatorial B and scalar A,
+the elementary qubit formula gives exactly (21), as in XIX 1093. For every
+n the phases are distinct and not all zero, so 0<mu_n<1 and Delta_n>0.
+
+Let m_2,n=sum_l w_l phi_l^2=theta_n^2 n/Z_n. Uniformly max_l |phi_l|<=2^(-n)
+tends to zero, so 1-mu_n^2~m_2,n and
+
+  Delta_n~b^2 m_2,n/(2g^2).
+
+Theorem 2 gives q_n<=2 epsilon_n(1-mu_n^2). A finite bound sufficient for
+all n follows without an asymptotic expansion: with x=1-mu_n^2 in [0,1],
+
+  log(1+(b^2/g^2)x) >= [(b^2/g^2)x]/[1+(b^2/g^2)x]
+                         >= b^2 x,
+
+and therefore
+
+  q_n <= (4 epsilon_n/b^2) Delta_n.                          (28)
+
+Use the diagonal pair (2) with the same b,phases,weights. It is exactly
+the physical pair of XIX 1094.1. That accepted theorem says that its
+N_n-copy source/return distance tends to d_lambda in (23). Theorem 1 gives
+two-direction simulation of the coherent and diagonal binary experiments
+with error O_b(sqrt(N_n q_n))=O_b(sqrt(epsilon_n N_n Delta_n)) -> 0.
+Contraction and the triangle inequality in both directions transfer the
+distance limit and prove (23). This step does not rely on a presumed
+identity M(Y_n)=Y_0,n.
+
+Now fix ANY C into a k-dimensional register. Apply Theorem 1, (16), with
+the particular effective environmental encoder C J on the DIAGONAL pair.
+This is one valid CPTP map to the same k-dimensional output. Thus
+
+  d((C rho_n)^tensor N,Y_C^tensor N)
+   <= d((CJ rho_0,n)^tensor N,hat_Y_C^tensor N)
+             +(sqrt(1/2)+sqrt(ell))sqrt(N q_n).               (29)
+
+Here a_1=b_1=1/2. Importantly hat_Y_C is the actual recomputation from
+CJ sigma_0,n; neither CJ(Y_0,n) nor C(Y_n) is substituted.
+
+By XIX 1093.1 and the fidelity estimate inside the proof of XIX 1094.1,
+every environmental encoder of this diagonal input to dimension k obeys
+
+  d((CJ rho_0,n)^tensor N,hat_Y_C^tensor N)
+     <= sqrt( N (1+b)/(1-b) C_b Delta_n min(1,k/n) ),          (30)
+
+after increasing the finite constant C_b if necessary. These inherited
+bounds permit arbitrary noncommuting quantum output programs and singular
+output states. Combine (28)--(30) and ell<=1/(1-b) to obtain (27), for
+example with
+
+  K_b=max{sqrt((1+b) C_b/(1-b)),
+          (2/b)(1/sqrt(2)+1/sqrt(1-b))}.
+
+This proves (24) uniformly in C under (22).
+
+For (25), let d_full,n and d_enc,n be the two distances in (23)--(24).
+Contractivity under every decoder D and the triangle inequality give
+
+  delta(F_n -> ScriptE_n) >= (d_full,n-d_enc,n)/2.
+
+The constant CPTP channel preparing the midpoint
+(rho_n^tensor N_n+Y_n^tensor N_n)/2 has both target errors d_full,n/2.
+Hence
+
+  (d_full,n-d_enc,n)/2 <= delta(F_n -> ScriptE_n) <= d_full,n/2.
+
+Equations (23)--(24) prove (25), with uniform bounds on the encoder family.
+One common decoder is used for both labels, exactly as required in (26).
+
+6. Irreducibility and relation to the strict-score/head question
+
+The family (19)--(20) is not a diagonal-environment input: every off-diagonal
+entry of tau_n is epsilon_n sqrt(w_l w_m)>0 and [tau_n,V_n]!=0. It has no
+nontrivial common reducing environmental subspace. To see this, let an
+environmental projection Pi give a common reducing split of rho_n,sigma_n.
+From the retained 00 block of rho_n, [Pi,tau_n]=0. From the retained 01
+block of sigma_n, [Pi,tau_n V_n*]=0. Faithfulness of tau_n then implies
+[Pi,V_n]=0. Since the phases are distinct, Pi is diagonal in the phase
+basis; since every off-diagonal entry of tau_n is nonzero, commuting with
+tau_n forces all its diagonal entries equal. Thus Pi=0 or I.
+
+Also [W,L tensor I]!=0 since b mu_n>0 and V_n!=I, so the control is not in
+the actual likelihood eigenbasis used in XXIII 1226. For this irreducible
+pair a reducing split required by XXIII 1226 either keeps the whole E_n as
+head or uses it all as one tail species. The latter is incompatible with
+1226's equal aggregate retained tail matrices: here P!=Q. This is beyond
+the preceding equatorial-tail compressor's stated hypotheses, although it
+is still an explicit controlled-product dependent family.
+
+For epsilon_n=1/n, equations (23)--(25) give a genuinely coherent example
+with total dimension 2n and positive critical reverse deficiency against
+EVERY output dimension o(n). This is not a negligible trace perturbation
+over the whole experiment: the proof only charges epsilon_n Delta_n per
+copy, whereas the crude N_n epsilon_n bound diverges. The actual mechanism
+is the loss-scale square-root commutator and the uniform recomputation
+estimate (12), not a continuity argument at fixed copy number.
+
+Its score is nonetheless low. M exactly retains D(rho||sigma) and P,Q.
+The supported ordinary reference Petz decoder for M recovers rho exactly
+and sends Y_0 to Y (VI 486.2/528.1). Thus e_coherent<=e_diagonal. The latter
+satisfies e_diagonal^2/Delta_n=O_b(1/n) by XIX 1093.3. Consequently these
+irreducible coherent examples are NOT in e^2/Delta>6+eta. They rule out a
+uniform o(n)-dimensional critical-experiment simulation theorem for all
+coherent heads. They do not rule out an environment-only channel meeting
+the different strict-score target on a supplied strict input.
+
+The missing implication for the original strict class remains a uniformly
+bounded-output construction (or a true strict-class converse) for arbitrary
+actual coherent heads. Theorem 1 supplies a quantitative, encoder-uniform
+tool when the loss-scale commutator is small; it does not assert that the
+condition q=o(Delta) holds for every strict input.
+
+7. Attribution and audit boundary
+
+Inherited, NOT new here:
+- XIX 1089.1 / XVIII 1076.1: the controlled physical pair, spectral phase
+  measurement, marginals and exact joint relative entropy.
+- VI 486.2, 527--530: supported decoder and equality-at-zero-removed-loss
+  identities, and the separation of exact entropy from score localization.
+- XIX 1093.1: the all-CPTP dimension k/n loss upper bound for the diagonal
+  geometric phase input; 1093.2 already bounds the retained ENTROPY fraction
+  for the coherent mixtures (19). This entropy extension is not new here.
+- XIX 1094.1: the diagonal-environment critical testing limit, uniform
+  recomputed-return fidelity bound and reverse-deficiency limit. Its
+  diagonal theorem is invoked precisely in (23) and (30), not reattributed.
+- XXIII 1223.1--1223.2: environmental root-affinity contractions and the
+  importance of endpoint recomputation; 1226--1230 retain a full head and
+  impose different actual-likelihood and aggregate-marginal hypotheses.
+- Standard inputs: Schatten Holder, Uhlmann/amplitude fidelity, CPTP
+  contraction, fidelity tensorization, Fuchs--van de Graaf, Lieb affinity
+  concavity. Their needed elementary inequalities are displayed above.
+
+New repo-derived ordinary deductions in this attempt:
+- (13)--(17), including the two explicit environmental simulations and
+  the comparison of true returns after EVERY subsequent encoder;
+- the phase-variance scale (18) and its use with those simulations;
+- the coherent critical testing/all-encoder deficiency extension (23)--(29),
+  notably epsilon_n=1/n, and the explicit irreducible-head interpretation.
+
+No exhaustive external novelty claim is made. The accompanying replay.py
+checks an exact faithful rational coherent example, Kraus completeness,
+the actual P,Q,L and returns, nonzero forward benchmark drift, and the
+amplitude/commutator identities. These are finite exact checks, not proof
+of universal quantifiers. The general results rest on the analytic proofs
+above. No Lean build, repository mutation, external write or extra Oracle
+was used. Only this research seat and runner-owned result artifacts were
+written.

@@ -1,0 +1,4 @@
+**lemma 1232.2 (phase-variance coherence charge).** If $\tau=(1-\varepsilon)\tau_0+\varepsilon\eta$ with $\operatorname{diag}\eta=\tau_0$, then $q\le2\varepsilon(1-|\mu|^2)$, where $\mu=\operatorname{Tr}\tau_0V$. More generally $q(\tau)$ is convex at fixed $V$.
+
+Proof. Lieb joint concavity at exponent $1/2$ makes $\operatorname{Tr}\sqrt\tau V\sqrt\tau V^*$ concave in $\tau$, so $q=2(1-\operatorname{Tr}\sqrt\tau V\sqrt\tau V^*)$ is convex and vanishes at $\tau_0$. In an eigenbasis of $\eta$ with eigenvalues $\lambda_i$, its affinity is $\sum_{ij}\sqrt{\lambda_i\lambda_j}|V_{ij}|^2\ge\sum_i\lambda_i|V_{ii}|^2\ge|\operatorname{Tr}\eta V|^2$. This proves the estimate, including singular $\eta$. $\square$
+

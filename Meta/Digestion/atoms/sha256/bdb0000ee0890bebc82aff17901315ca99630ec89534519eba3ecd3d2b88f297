@@ -1,0 +1,40 @@
+**theorem 1233.1 (loss-scale coherent extension).** Fix $0<b<1$, $A=I/2$, $B=(I+bX)/2$. For $n\ge2$ set
+
+$$
+Z_n=\sum_{j=1}^n4^{-j},\quad w_{j,\pm}=\frac{4^{-j}}{2Z_n},\quad
+\theta_n=4^{-n},\quad\phi_{j,\pm}=\pm\theta_n2^j,\quad
+V_n=\operatorname{diag}(e^{i\phi_l}),\quad\mu_n=\sum_lw_l\cos\phi_l.
+$$
+
+Use the actual controlled pair of §1231 with any $\tau_n$ having diagonal $w_l$ and $q_n=o(\Delta_n)$, where
+
+$$
+P=I/2,\quad Q_n=(I+b\mu_nX)/2,\quad
+\Delta_n=\tfrac12\log\left(1+\frac{b^2(1-\mu_n^2)}{1-b^2}\right)>0,\quad
+\ell_n\le(1-b)^{-1}.
+$$
+
+If $N_n\Delta_n\to\lambda\in(0,\infty)$, then, uniformly over all copywise environmental CPTP maps $C_n$ with **total** output dimension $k_n=o(n)$,
+
+$$
+\begin{aligned}
+d(\rho_n^{\otimes N_n},Y_n^{\otimes N_n})&\longrightarrow d_\lambda=1-2\Phi(-\sqrt{\lambda/2}),\\
+d((C_n\rho_n)^{\otimes N_n},Y_{C_n}^{\otimes N_n})&\longrightarrow0,\\
+\delta(\mathcal F_n\to\mathcal E_n)&\longrightarrow d_\lambda/2.
+\end{aligned}
+$$
+
+Here $\Phi$ is the standard normal cdf, $\mathcal E_n=(\rho_n^{\otimes N_n},Y_n^{\otimes N_n})$, $\mathcal F_n=((C_n\rho_n)^{\otimes N_n},Y_{C_n}^{\otimes N_n})$, and reverse deficiency is the infimum over a **common** CPTP decoder of its maximum half-trace error on the two labels. The decoder may act jointly on all encoded retained and environmental systems. Each encoder may depend on the full pair and $n,N_n$; arbitrary quantum outputs are allowed and classical registers count toward $k_n$. This does not assert a bound for joint encoders on $E_n^{\otimes N_n}$.
+
+Proof. Actual unitary/product entropy and marginal identities give the displayed loss. Since $\max_l|\phi_l|\le2^{-n}$ and $m_{2,n}=\theta_n^2n/Z_n$, one has $1-\mu_n^2\sim m_{2,n}$ and $\Delta_n\sim b^2m_{2,n}/(2(1-b^2))$. XIX Theorem 1094.1 supplies the diagonal full-testing limit. Theorem 1232.1 transfers it in both directions with error $O_b(\sqrt{N_nq_n})=o(1)$. For every $C$ to dimension $k$, its comparison encoder $CJ$ on the diagonal input has exactly the same output dimension. XIX §§1093.1 and 1094.1 give its actual recomputed-return estimate. Consequently, for a finite constant $H_b$ independent of $n,N,C,\tau_n$,
+
+$$
+d((C\rho_n)^{\otimes N},Y_C^{\otimes N})
+\le H_b\sqrt{N\Delta_n\min(1,k/n)}
+ +(1/\sqrt2+\sqrt{\ell_n})\sqrt{Nq_n}.
+$$
+
+The second coefficient is the sum of the two endpoint errors from Theorem 1232.1, not a false return-transport identity. This proves uniform collapse. If $d_{\rm full},d_{\rm enc}$ are the full and encoded distances, contraction and the triangle inequality give $(d_{\rm full}-d_{\rm enc})/2\le\delta\le d_{\rm full}/2$; the upper bound uses the constant channel preparing the midpoint of the full targets. This proves the exact deficiency limit. Returns tensorize because roots, retained inverses and retained sources factor on products. $\square$
+
+For example $\tau_n=(1-\varepsilon_n)\operatorname{diag}(w_l)+\varepsilon_n|\chi_n\rangle\langle\chi_n|$, $\chi_n=\sum_l\sqrt{w_l}|l\rangle$, $0<\varepsilon_n<1$, $\varepsilon_n\to0$, satisfies $q_n\le4\varepsilon_n\Delta_n/b^2$. Indeed $\log(1+(b^2/(1-b^2))x)\ge b^2x$ for $0\le x\le1$. Thus $\varepsilon_n=1/n$ is allowed, with encoded distance bounded by $K_b\sqrt{N\Delta_n}(\sqrt{\min(1,k/n)}+\sqrt{\varepsilon_n})$.
+
