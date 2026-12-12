@@ -1,0 +1,10 @@
+{
+  "theory_pin": "c5a957637755ccb5119337671879ac03efc33e2c",
+  "files": {
+    "author-evidence.json": "23ce5f522e39e46e6699f3122309082de8bb3c77e242964cd1f2fb9dd270062e",
+    "constant-coherence.txt": "a1a30f94c22a105b2de8e9a9018e370f8c4f8975e16f40ae467575f8683bc3be",
+    "replay.py": "e65380020f38eb6aa7480ddaca62dcab64b5a1720763007e65bb76cca3c80f0a",
+    "proof.txt": "7279a24c8fa0df1b7f19bb271ee9fabe86ee9e12facdda19d6338842e1d76958"
+  },
+  "adaptation": "Author replay preserved verbatim."
+}

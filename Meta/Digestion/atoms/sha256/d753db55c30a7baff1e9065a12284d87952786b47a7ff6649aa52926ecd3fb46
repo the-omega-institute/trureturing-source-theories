@@ -1,0 +1,36 @@
+**theorem 1232.1 (coherent-to-diagonal comparison with actual recomputation).** Write $S=\sqrt\tau$, $a_1=A_{11}$, $b_1=B_{11}$ and define one environmental CPTP channel
+
+$$
+J(X)=\sum_l\langle l|X|l\rangle\frac{S|l\rangle\langle l|S}{w_l}.
+$$
+
+Then
+
+$$
+\begin{gathered}
+h(\rho,J\rho_0)^2\le a_1q,\quad h(\sigma,J\sigma_0)^2\le b_1q,\quad
+h(Y,JY_0)^2\le\ell b_1q,\\
+M\rho=\rho_0,\qquad h(MY,Y_0)^2\le\ell b_1q.
+\end{gathered}
+$$
+
+Identity factors on retained systems are suppressed. The forward and reverse $N$-copy simulations of the binary source–return experiments therefore have maximum per-label errors at most $\sqrt{N\ell b_1q}$ and $\sqrt{Nq\max(a_1,\ell b_1)}$, respectively. For **every** environmental CPTP encoder $C$, let $Y_C$ be the return recomputed from $C\sigma$ and the true $L$, and let $\widehat Y_C$ be the return recomputed from $CJ\sigma_0$ and that same $L$. Uniformly over $C$, including pair-dependent maps and singular quantum outputs,
+
+$$
+h(C\rho,CJ\rho_0)^2\le a_1q,\qquad
+h(Y_C,\widehat Y_C)^2\le2\ell b_1q.
+$$
+
+Thus the two encoded binary experiments differ at $N$ copies by maximum per-label error at most $\sqrt{Nq\max(a_1,2\ell b_1)}$ under the identity channel on their common output. This compares recomputations, rather than replacing them by transported returns.
+
+Proof. The Kraus operators $S|l\rangle\langle l|/\sqrt{w_l}$ have adjoint products summing to $I$. In particular $J$ is one channel for both labels, and $J\rho_0=(I\otimes S)W(A\otimes I)W^*(I\otimes S)$, with the analogous reference identity. Amplitudes $W(\sqrt A\otimes S)$ and $(I\otimes S)W(\sqrt A\otimes I)$ differ in squared Hilbert–Schmidt norm by $a_1q$, since $[W,I\otimes S]=\operatorname{diag}(0,[V,S])$. Replace $A$ by $B$ for the reference bound. Amplitudes for $Y,JY_0$ are $W(\sqrt B\otimes S)W^*(\sqrt L\otimes I)$ and $(I\otimes S)W(\sqrt B\otimes I)W^*(\sqrt L\otimes I)$; their squared difference is at most $\ell b_1q$.
+
+For the $l$-th dephased return block use horizontal amplitude columns $H_{lm}=S_{lm}U_l\sqrt B U_m^*\sqrt L$, and comparison columns $G_{lm}=S_{lm}U_l\sqrt B U_l^*\sqrt L$. Their Gram matrices are exactly the $l$-th blocks of $MY,Y_0$, since $\sum_m|S_{lm}|^2=w_l$. The summed squared difference is at most
+
+$$
+\ell\sum_{lm}|S_{lm}|^2\|\sqrt B(U_m^*-U_l^*)\|_2^2
+=\ell b_1\sum_{lm}|S_{lm}|^2|z_l-z_m|^2=\ell b_1q.
+$$
+
+This proves the forward bound without assuming return transport. Contract the source and reference bounds under $C$, and apply Lemma 1231.1 to $C\sigma,CJ\sigma_0$. Environmental trace preservation fixes their actual retained $P,Q$. Tensorization proves all asserted errors. $\square$
+

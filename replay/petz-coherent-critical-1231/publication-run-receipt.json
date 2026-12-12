@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/opt/homebrew/bin/python3.12",
+    "-B",
+    "packets/petz-coherent-critical-1231/replay.py"
+  ],
+  "cwd": ".",
+  "started_at": "2026-12-12T05:43:29.231051+00:00",
+  "finished_at": "2026-12-12T05:43:31.514663+00:00",
+  "elapsed_seconds": 2.2834686250000003,
+  "exit_code": 0,
+  "stdout": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-centered-dominance/quantum-publication/terminal/petz-replay.stdout",
+  "stderr": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-centered-dominance/quantum-publication/terminal/petz-replay.stderr"
+}

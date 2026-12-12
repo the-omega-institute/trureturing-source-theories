@@ -2000,3 +2000,170 @@ The compact evidence packet contains the author proof, its independent terminal 
 The actual unrepresented head is retained with its full dimension $r$ charged. A supplied large part can be included in the compressible tail only if it satisfies the representation and equal aggregate tail marginals in §1226; no such decomposition is proved for an arbitrary head. There is no claim of a head cap depending solely on the strict margin, unrestricted coefficient six, an above-six physical seed, or unrestricted XXII Open hypothesis 1183.1. Nor does this score bound identify $T(Y)$ with $Y_T$ or give bidirectional product-experiment simulation at bounded $N\Delta$. All strict-score statements are conditional on a supplied actual strict input. No all-encoder dimension obstruction follows from failure of the class hypotheses.
 
 ## 追加锚（本行以下为增补区）
+
+## 1231. Actual coherent phase heads and Bures recomputation
+
+This batch appends to §§1226–1230 without changing their hypotheses or conclusions. The source comparison is Theory `c5a957637755ccb5119337671879ac03efc33e2c`. The new core is a dimension-free comparison of genuinely recomputed returns after every environmental encoder, and its critical-scaling triangular-array limit for irreducible heads with fixed nonzero phase coherence. Scores use the unhalved trace norm; testing uses $d(X,Z)=\|X-Z\|_1/2$. All logarithms are natural and inverses supported.
+
+Let $A,B$ be qubit densities, $B>0$, and let $V|l\rangle=z_l|l\rangle$ be an environmental unitary. For any environmental density $\tau$ with $w_l=\tau_{ll}>0$, put
+
+$$
+\begin{gathered}
+W=\operatorname{diag}(I,V),\quad U_l=\operatorname{diag}(1,z_l),\quad
+\rho=W(A\otimes\tau)W^*,\quad\sigma=W(B\otimes\tau)W^*,\\
+\tau_0=\operatorname{diag}(w_l),\quad
+\rho_0=\bigoplus_l w_lU_lAU_l^*,\quad\sigma_0=\bigoplus_l w_lU_lBU_l^*,\\
+P=\sum_lw_lU_lAU_l^*,\quad Q=\sum_lw_lU_lBU_l^*>0,\quad
+L=Q^{-1/2}PQ^{-1/2},\quad\ell=\|L\|_{\rm op},\\
+Y=\sqrt\sigma(L\otimes I)\sqrt\sigma,\quad
+Y_0=\bigoplus_lw_lU_l\sqrt B U_l^*LU_l\sqrt B U_l^*,\quad
+q=\|[V,\sqrt\tau]\|_2^2.
+\end{gathered}
+$$
+
+These are actual normalized states and ordinary returns with the same actual retained $P,Q$. Both losses equal $\Delta=D(A\Vert B)-D(P\Vert Q)$. Environmental phase dephasing $M$ sends $(\rho,\sigma)$ to $(\rho_0,\sigma_0)$, but generally $M(Y)\ne Y_0$.
+
+**lemma 1231.1 (uniform actual-return continuity).** For normalized states write $f(X,Z)=\|\sqrt X\sqrt Z\|_1$ and $h(X,Z)^2=2(1-f(X,Z))$. If normalized references $\Sigma_1,\Sigma_2$ have the same retained $Q$, and $Z_i=\sqrt{\Sigma_i}(L\otimes I)\sqrt{\Sigma_i}$ for the fixed actual retained source $P$, then
+
+$$
+h(Z_1,Z_2)\le\sqrt{2\ell}\,h(\Sigma_1,\Sigma_2).
+$$
+
+Proof. Schatten Hölder with exponents $4,2,4$ gives $f(X,Z)\le\sqrt{\operatorname{Tr}\sqrt X\sqrt Z}$, hence $\|\sqrt X-\sqrt Z\|_2^2\le2h(X,Z)^2$. For normalized amplitudes $T_iT_i^*=X_i$, $h(X_1,X_2)\le\|T_1-T_2\|_2$, by the trace-norm fidelity formula and its real-trace lower bound. Apply this to $T_i=\sqrt{\Sigma_i}(\sqrt L\otimes I)$; they are normalized because $\operatorname{Tr}QL=1$. This proof allows singular output supports and has no output spectral-floor or dimension factor. Also fidelity tensorization and $d^2\le1-f^2$ give $d(X^{\otimes N},Z^{\otimes N})\le\sqrt N h(X,Z)$. $\square$
+
+## 1232. Two physical simulations, uniform over all subsequent encoders
+
+**theorem 1232.1 (coherent-to-diagonal comparison with actual recomputation).** Write $S=\sqrt\tau$, $a_1=A_{11}$, $b_1=B_{11}$ and define one environmental CPTP channel
+
+$$
+J(X)=\sum_l\langle l|X|l\rangle\frac{S|l\rangle\langle l|S}{w_l}.
+$$
+
+Then
+
+$$
+\begin{gathered}
+h(\rho,J\rho_0)^2\le a_1q,\quad h(\sigma,J\sigma_0)^2\le b_1q,\quad
+h(Y,JY_0)^2\le\ell b_1q,\\
+M\rho=\rho_0,\qquad h(MY,Y_0)^2\le\ell b_1q.
+\end{gathered}
+$$
+
+Identity factors on retained systems are suppressed. The forward and reverse $N$-copy simulations of the binary source–return experiments therefore have maximum per-label errors at most $\sqrt{N\ell b_1q}$ and $\sqrt{Nq\max(a_1,\ell b_1)}$, respectively. For **every** environmental CPTP encoder $C$, let $Y_C$ be the return recomputed from $C\sigma$ and the true $L$, and let $\widehat Y_C$ be the return recomputed from $CJ\sigma_0$ and that same $L$. Uniformly over $C$, including pair-dependent maps and singular quantum outputs,
+
+$$
+h(C\rho,CJ\rho_0)^2\le a_1q,\qquad
+h(Y_C,\widehat Y_C)^2\le2\ell b_1q.
+$$
+
+Thus the two encoded binary experiments differ at $N$ copies by maximum per-label error at most $\sqrt{Nq\max(a_1,2\ell b_1)}$ under the identity channel on their common output. This compares recomputations, rather than replacing them by transported returns.
+
+Proof. The Kraus operators $S|l\rangle\langle l|/\sqrt{w_l}$ have adjoint products summing to $I$. In particular $J$ is one channel for both labels, and $J\rho_0=(I\otimes S)W(A\otimes I)W^*(I\otimes S)$, with the analogous reference identity. Amplitudes $W(\sqrt A\otimes S)$ and $(I\otimes S)W(\sqrt A\otimes I)$ differ in squared Hilbert–Schmidt norm by $a_1q$, since $[W,I\otimes S]=\operatorname{diag}(0,[V,S])$. Replace $A$ by $B$ for the reference bound. Amplitudes for $Y,JY_0$ are $W(\sqrt B\otimes S)W^*(\sqrt L\otimes I)$ and $(I\otimes S)W(\sqrt B\otimes I)W^*(\sqrt L\otimes I)$; their squared difference is at most $\ell b_1q$.
+
+For the $l$-th dephased return block use horizontal amplitude columns $H_{lm}=S_{lm}U_l\sqrt B U_m^*\sqrt L$, and comparison columns $G_{lm}=S_{lm}U_l\sqrt B U_l^*\sqrt L$. Their Gram matrices are exactly the $l$-th blocks of $MY,Y_0$, since $\sum_m|S_{lm}|^2=w_l$. The summed squared difference is at most
+
+$$
+\ell\sum_{lm}|S_{lm}|^2\|\sqrt B(U_m^*-U_l^*)\|_2^2
+=\ell b_1\sum_{lm}|S_{lm}|^2|z_l-z_m|^2=\ell b_1q.
+$$
+
+This proves the forward bound without assuming return transport. Contract the source and reference bounds under $C$, and apply Lemma 1231.1 to $C\sigma,CJ\sigma_0$. Environmental trace preservation fixes their actual retained $P,Q$. Tensorization proves all asserted errors. $\square$
+
+**lemma 1232.2 (phase-variance coherence charge).** If $\tau=(1-\varepsilon)\tau_0+\varepsilon\eta$ with $\operatorname{diag}\eta=\tau_0$, then $q\le2\varepsilon(1-|\mu|^2)$, where $\mu=\operatorname{Tr}\tau_0V$. More generally $q(\tau)$ is convex at fixed $V$.
+
+Proof. Lieb joint concavity at exponent $1/2$ makes $\operatorname{Tr}\sqrt\tau V\sqrt\tau V^*$ concave in $\tau$, so $q=2(1-\operatorname{Tr}\sqrt\tau V\sqrt\tau V^*)$ is convex and vanishes at $\tau_0$. In an eigenbasis of $\eta$ with eigenvalues $\lambda_i$, its affinity is $\sum_{ij}\sqrt{\lambda_i\lambda_j}|V_{ij}|^2\ge\sum_i\lambda_i|V_{ii}|^2\ge|\operatorname{Tr}\eta V|^2$. This proves the estimate, including singular $\eta$. $\square$
+
+## 1233. All-encoder critical reverse deficiency for irreducible coherent heads
+
+**theorem 1233.1 (loss-scale coherent extension).** Fix $0<b<1$, $A=I/2$, $B=(I+bX)/2$. For $n\ge2$ set
+
+$$
+Z_n=\sum_{j=1}^n4^{-j},\quad w_{j,\pm}=\frac{4^{-j}}{2Z_n},\quad
+\theta_n=4^{-n},\quad\phi_{j,\pm}=\pm\theta_n2^j,\quad
+V_n=\operatorname{diag}(e^{i\phi_l}),\quad\mu_n=\sum_lw_l\cos\phi_l.
+$$
+
+Use the actual controlled pair of §1231 with any $\tau_n$ having diagonal $w_l$ and $q_n=o(\Delta_n)$, where
+
+$$
+P=I/2,\quad Q_n=(I+b\mu_nX)/2,\quad
+\Delta_n=\tfrac12\log\left(1+\frac{b^2(1-\mu_n^2)}{1-b^2}\right)>0,\quad
+\ell_n\le(1-b)^{-1}.
+$$
+
+If $N_n\Delta_n\to\lambda\in(0,\infty)$, then, uniformly over all copywise environmental CPTP maps $C_n$ with **total** output dimension $k_n=o(n)$,
+
+$$
+\begin{aligned}
+d(\rho_n^{\otimes N_n},Y_n^{\otimes N_n})&\longrightarrow d_\lambda=1-2\Phi(-\sqrt{\lambda/2}),\\
+d((C_n\rho_n)^{\otimes N_n},Y_{C_n}^{\otimes N_n})&\longrightarrow0,\\
+\delta(\mathcal F_n\to\mathcal E_n)&\longrightarrow d_\lambda/2.
+\end{aligned}
+$$
+
+Here $\Phi$ is the standard normal cdf, $\mathcal E_n=(\rho_n^{\otimes N_n},Y_n^{\otimes N_n})$, $\mathcal F_n=((C_n\rho_n)^{\otimes N_n},Y_{C_n}^{\otimes N_n})$, and reverse deficiency is the infimum over a **common** CPTP decoder of its maximum half-trace error on the two labels. The decoder may act jointly on all encoded retained and environmental systems. Each encoder may depend on the full pair and $n,N_n$; arbitrary quantum outputs are allowed and classical registers count toward $k_n$. This does not assert a bound for joint encoders on $E_n^{\otimes N_n}$.
+
+Proof. Actual unitary/product entropy and marginal identities give the displayed loss. Since $\max_l|\phi_l|\le2^{-n}$ and $m_{2,n}=\theta_n^2n/Z_n$, one has $1-\mu_n^2\sim m_{2,n}$ and $\Delta_n\sim b^2m_{2,n}/(2(1-b^2))$. XIX Theorem 1094.1 supplies the diagonal full-testing limit. Theorem 1232.1 transfers it in both directions with error $O_b(\sqrt{N_nq_n})=o(1)$. For every $C$ to dimension $k$, its comparison encoder $CJ$ on the diagonal input has exactly the same output dimension. XIX §§1093.1 and 1094.1 give its actual recomputed-return estimate. Consequently, for a finite constant $H_b$ independent of $n,N,C,\tau_n$,
+
+$$
+d((C\rho_n)^{\otimes N},Y_C^{\otimes N})
+\le H_b\sqrt{N\Delta_n\min(1,k/n)}
+ +(1/\sqrt2+\sqrt{\ell_n})\sqrt{Nq_n}.
+$$
+
+The second coefficient is the sum of the two endpoint errors from Theorem 1232.1, not a false return-transport identity. This proves uniform collapse. If $d_{\rm full},d_{\rm enc}$ are the full and encoded distances, contraction and the triangle inequality give $(d_{\rm full}-d_{\rm enc})/2\le\delta\le d_{\rm full}/2$; the upper bound uses the constant channel preparing the midpoint of the full targets. This proves the exact deficiency limit. Returns tensorize because roots, retained inverses and retained sources factor on products. $\square$
+
+For example $\tau_n=(1-\varepsilon_n)\operatorname{diag}(w_l)+\varepsilon_n|\chi_n\rangle\langle\chi_n|$, $\chi_n=\sum_l\sqrt{w_l}|l\rangle$, $0<\varepsilon_n<1$, $\varepsilon_n\to0$, satisfies $q_n\le4\varepsilon_n\Delta_n/b^2$. Indeed $\log(1+(b^2/(1-b^2))x)\ge b^2x$ for $0\le x\le1$. Thus $\varepsilon_n=1/n$ is allowed, with encoded distance bounded by $K_b\sqrt{N\Delta_n}(\sqrt{\min(1,k/n)}+\sqrt{\varepsilon_n})$.
+
+## 1234. Fixed nonzero phase coherence at the same critical obstruction
+
+**theorem 1234.1 (fixed-coherence irreducible heads).** Keep the seeds and weights of Theorem 1233.1. Fix $0<c<1$, let $\tau_c=(I+cX)/2$ on a two-dimensional copy index, and put $\delta_n=\theta_n^2$. On the $4n$ environmental coordinates $(l,j)$, $j=\pm1$, define
+
+$$
+\begin{gathered}
+V'_n=\operatorname{diag}(e^{i(\phi_l+j\delta_n)}),\quad
+\tau_{\rm prod,n}=\operatorname{diag}(w_l)\otimes\tau_c,\quad
+\chi'_n=\sum_{l,j}\sqrt{w_l/2}|l,j\rangle,\\
+\tau'_n=(1-\varepsilon_n)\tau_{\rm prod,n}+\varepsilon_n|\chi'_n\rangle\langle\chi'_n|,
+\qquad0<\varepsilon_n<1,\quad\varepsilon_n\to0.
+\end{gathered}
+$$
+
+The actual pair is $\rho'_n=W'_n(A\otimes\tau'_n)W_n'^*$, $\sigma'_n=W'_n(B\otimes\tau'_n)W_n'^*$, $W'_n=\operatorname{diag}(I,V'_n)$. Both are faithful and have no nontrivial common reducing environmental subspace. For full phase dephasing $M'$, both unhalved distances $\|\rho'_n-M'\rho'_n\|_1$, $\|\sigma'_n-M'\sigma'_n\|_1$ tend to $c$. Nevertheless all three limits of Theorem 1233.1 hold for this new actual pair whenever $N_n\Delta'_n\to\lambda$, using its **new actual** loss and recomputed returns:
+
+$$
+\mu'_n=\mu_n\cos\delta_n,\quad Q'_n=(I+b\mu'_nX)/2,\quad
+\Delta'_n=\tfrac12\log\left(1+\frac{b^2(1-(\mu'_n)^2)}{1-b^2}\right).
+$$
+
+Proof. Dephasing commutes with $W'_n$, so both distances equal $\|\tau'_n-M'\tau'_n\|_1$. The product state's distance is exactly $c$, and its difference from $\tau'_n$ is at most $2\varepsilon_n$, with unchanged diagonal. The old phases have separation at least $2\theta_n$, so the split phases are simple, with no circle wrap. All off-diagonal entries of $\tau'_n$ are strictly positive. If an environmental projection reduces both joint states, the source $00$ block forces commutation with $\tau'_n$ and the reference $01$ block forces commutation with $\tau'_nV_n'^*$. Faithfulness implies commutation with $V'_n$. Simplicity then makes the projection diagonal, and its commutation with the fully connected $\tau'_n$ forces it to be $0$ or $I$.
+
+The actual marginal identity gives $\Delta'_n=\Delta_n+O_b(\delta_n^2)\sim\Delta_n$, and hence $N_n\delta_n^2\to0$. Convexity from Lemma 1232.2, at the fixed $V'_n$, gives
+
+$$
+q'_n\le4\delta_n^2+2\varepsilon_n(1-(\mu'_n)^2)
+=O_b(\delta_n^2+\varepsilon_n\Delta'_n)=o(\Delta'_n).
+$$
+
+For the product component this follows directly from the entrywise root-commutator formula on $\tau_c$ and $|e^{i\delta_n}-e^{-i\delta_n}|\le2\delta_n$; for the pure component $q=2(1-|\mu'_n|^2)$ exactly. Theorem 1232.1 therefore compares the new pair to its split diagonal pair at tensor error $O_b(\sqrt{N_nq'_n})$, including after every encoder $C$ via $CJ$.
+
+Compare that split diagonal pair to the old diagonal model with an independent uniform copy index. Their source/reference blocks have equal weights $w_l/2$ and control unitaries differing by operator norm at most $\delta_n$. The direct-sum amplitudes $\sqrt{w_l/2}U\sqrt A$ (or $\sqrt B$) give Bures distances at most $\delta_n$, also after any common encoder $C_0$. The retained likelihoods differ: their eigenvalues are $1/(1\pm b\mu'_n)$ and $1/(1\pm b\mu_n)$, so $\|\sqrt{L'_n}-\sqrt{L_n}\|_{\rm op}=O_b(\delta_n^2)$. Actual recomputed-return amplitudes after $C_0$ thus differ by at most
+
+$$
+\sqrt2\|\sqrt{L'_n}\|_{\rm op}h(\Sigma',\Sigma)
+ +\|\sqrt{L'_n}-\sqrt{L_n}\|_{\rm op}=O_b(\delta_n).
+$$
+
+This uses normalized reference amplitudes and remains valid at rank loss. The tensor errors are $O_b(\sqrt{N_n}\delta_n)=o(1)$. The old uniform flag can be inserted and discarded by channels; for encoded testing apply XIX's all-encoder bound to $C_0$ composed with flag insertion, and take $C_0=CJ$. Full testing and encoded collapse transfer, and the same midpoint/contraction bounds prove the deficiency limit. All final dimensions are charged unchanged. $\square$
+
+## 1235. Provenance, exact replay and the remaining strict-score question
+
+These are repo-derived ordinary analytical deductions. The controlled physical pair and entropy identities are inherited from XVIII §1076.1/XIX §1089.1; the arbitrary-quantum-output geometric loss bound, diagonal critical experiment and deficiency limit are inherited from XIX §§1093–1094. VI §§486 and 527–530 supply supported equality/decoder identities. Lieb joint concavity (E. H. Lieb, *Adv. Math.* 11 (1973), 267–288, doi:10.1016/0001-8708(73)90011-9), Schatten Hölder, amplitude fidelity, CPTP contraction and fidelity tensorization are standard inputs. §§1231–1234 prove the coherent simulation, actual endpoint recomputation and fixed-coherence extension; no external priority claim is made.
+
+The packet `replay/petz-coherent-critical-1231/` preserves the research author's `proof.txt`, the supplied `constant-coherence.txt`, the exact SymPy replay and actual author/publication/audit evidence. Run `python3 -B replay/petz-coherent-critical-1231/replay.py` with SymPy installed. Its 51 exact assertions check faithful physical matrices, actual $P,Q,L$, CPTP completeness, amplitude bounds, and a genuine encoder's recomputed return. In its rational fixture $q=32/625$, $\ell=125/104$, the backward and forward squared amplitude errors are $16/625$ and $25/949$, both below $2/65$; the nonzero forward benchmark drift has squared Hilbert–Schmidt norm $3969/562875625$. Finite replay supports these identities; universal quantifiers and limits are established by the proofs above.
+
+Production used the existing `consensus-rnd:sshx` research seat, supplied companion strengthening, an independent audit seat (its model identity is not recorded in the supplied audit), and this serial publication editor; there was no new Oracle or invented multi-model consensus. The archived audit gives its exact reviewed scope. No Lean/kernel or frozen acceptance is asserted. Existing source authorship and license are preserved.
+
+The control here is not generally the actual $L$ eigenbasis and $P\ne Q$, so §§1226–1230's equal aggregate retained tail hypothesis does not cover these irreducible heads. Yet these examples have vanishing ordinary score: the diagonal model has $e_0^2/\Delta=O_b(1/n)$ by XIX §1093.3, and the one-copy comparisons above bound the new score by $O_b(1/n+\varepsilon_n+\delta_n^2/\Delta'_n)\to0$ (omit the split term for §1233). Thus they obstruct uniform sublinear-width critical **experiment** simulation for all coherent heads, while strict $e^2/\Delta>6+\eta$ score localization of XXII Open hypothesis 1183.1 remains open. No above-six seed, universal coefficient-six theorem, or first solution of the full original problem is claimed.
+
+## 追加锚（本行以下为增补区）

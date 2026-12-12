@@ -1,0 +1,22 @@
+## 1231. Actual coherent phase heads and Bures recomputation
+
+This batch appends to §§1226–1230 without changing their hypotheses or conclusions. The source comparison is Theory `c5a957637755ccb5119337671879ac03efc33e2c`. The new core is a dimension-free comparison of genuinely recomputed returns after every environmental encoder, and its critical-scaling triangular-array limit for irreducible heads with fixed nonzero phase coherence. Scores use the unhalved trace norm; testing uses $d(X,Z)=\|X-Z\|_1/2$. All logarithms are natural and inverses supported.
+
+Let $A,B$ be qubit densities, $B>0$, and let $V|l\rangle=z_l|l\rangle$ be an environmental unitary. For any environmental density $\tau$ with $w_l=\tau_{ll}>0$, put
+
+$$
+\begin{gathered}
+W=\operatorname{diag}(I,V),\quad U_l=\operatorname{diag}(1,z_l),\quad
+\rho=W(A\otimes\tau)W^*,\quad\sigma=W(B\otimes\tau)W^*,\\
+\tau_0=\operatorname{diag}(w_l),\quad
+\rho_0=\bigoplus_l w_lU_lAU_l^*,\quad\sigma_0=\bigoplus_l w_lU_lBU_l^*,\\
+P=\sum_lw_lU_lAU_l^*,\quad Q=\sum_lw_lU_lBU_l^*>0,\quad
+L=Q^{-1/2}PQ^{-1/2},\quad\ell=\|L\|_{\rm op},\\
+Y=\sqrt\sigma(L\otimes I)\sqrt\sigma,\quad
+Y_0=\bigoplus_lw_lU_l\sqrt B U_l^*LU_l\sqrt B U_l^*,\quad
+q=\|[V,\sqrt\tau]\|_2^2.
+\end{gathered}
+$$
+
+These are actual normalized states and ordinary returns with the same actual retained $P,Q$. Both losses equal $\Delta=D(A\Vert B)-D(P\Vert Q)$. Environmental phase dephasing $M$ sends $(\rho,\sigma)$ to $(\rho_0,\sigma_0)$, but generally $M(Y)\ne Y_0$.
+
