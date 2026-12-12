@@ -444,3 +444,459 @@ The trureturing and Mathlib search found no PDE Calderón theorem implementing t
 The companion `exact_checks.py` checks the cut-off rotation Jacobian, its pointwise inverse and determinant, the pulled-back form, physical powers, finite optimal allocation, a noncommuting trace inequality, prior information, harmonic summability exponents, and source hashes. These finite exact identities supplement the infinite-dimensional proofs. They are not a numerical PDE validation or a Lean certificate. Standard finite-order Dirichlet regularity and Sobolev multiplication are used explicitly in §§2,4,6; the new paired theorem does not require Morrey's quantitative analytic boundary theorem. No original scanned Morrey proof was available in the supplied archive, and none is claimed to have been read here.
 
 ## 追加锚（本行以下为增补区）
+
+## 12. Quadratic-drift Calderón acquisition and cross-boundary heat control
+
+**theorem 12.1 (bounded-noise observation and energy transfer).** For the fixed nonlinear Calderón experiment of Theorem 9.1, independent additive quadratic acquisition drift leaves the leading minimax risk constant unchanged under signed-amplitude balance. Four queries per mode attain it. For the separate physical zero-net-mass heat experiment on a product cylinder, the cross-boundary impulse response is flat at zero. Its moment-constrained energy and observation risks below have exact variational constants and sharp short-time asymptotics.
+
+**Proof.**
+
+```text
+DRIFT-ROBUST CALDERON ACQUISITION AND A STATICALLY MATCHED PDE/PORT SEPARATION
+13 December 2026 (Asia/Singapore)
+
+Author: Codex research worker. Ordinary proofs; no Lean or kernel claim.
+Authoritative Theory pin: fdd18786774cd911508d2fc8365ad83199965346.
+All original Theory files were read without modification. Source comparison
+and the exact scope resolved are in Part V. Independent audits are audit.txt
+and audit-drift.txt. replay.py checks finite identities and the asymptotics.
+
+I. THE ORIGINAL NONLINEAR BOUNDARY EXPERIMENT WITH UNKNOWN QUADRATIC DRIFT
+
+Retain the entire physical setup of CALDERON_NONLINEAR_ROTATIONAL_INSTABILITY
+(NRI), Sections 2 and 8. In particular n>=3, d=n-1, B=B_R^n, Euclidean physical
+boundary measure, the disjoint measured caps D,N and unmeasured cap K of (2.1),
+r=4/(n-2), s>d/2+3, and the exact-volume local branch
+  Delta w=lambda_0(w^(1+r)-w),
+  w|boundary=1+h+u(h)chi_R, integral_B w^(2+r)=|B|,
+with h real smooth, mean zero, supported in K, and small in H^s. The
+coefficients of the physical divergence equation remain w^2 and w^(2+r).
+No replacement by a conductivity with independently fixed mass is made.
+
+Choose ONCE the finite real smooth independent controls h_1,...,h_m,
+their weighted source normalization from NRI Section 8, the fixed genuine
+nonzero detuning mu and smooth fixed unit-energy input f_0 supported in D,
+and the output Hilbert space H of mean-zero H^(1/2) traces supported in N.
+All are fixed as precision increases. With h_theta=sum theta_j h_j, define
+  <F(theta),g>_H=<[Lambda_{mu,h_theta}-Lambda_{mu,0}]f_0,g>.
+Then F is C^2 locally, F(0)=0, A=DF(0), and D_0=A^*A is positive definite,
+by the retained full-rank construction of NRI Section 8. Write
+  S=tr(D_0^(-1/2)), Q=E/sigma^2.
+The coefficient loss is ||theta_hat-theta||^2 in the original normalization.
+
+Theorem A (exact local constant with independent additive quadratic drift).
+At completed quasistatic acquisition labels tau_i in a fixed lab interval,
+observe
+  Y_i=c_i<F(theta),g_i>_H+b_0+b_1 tau_i+b_2 tau_i^2+sigma xi_i,       (A1)
+where the known background has been subtracted, ||g_i||_H<=1, xi_i are fresh
+independent standard real Gaussians, and sum c_i^2<=E pathwise. The additive
+drift is independent of the chosen signed amplitude and output test. The
+unknown theta and the single drift polynomial are fixed before any private
+seed. Allow arbitrary predictable, privately randomized finite protocols
+and almost surely finite stopping, with increasing acquisition labels.
+One may additionally require sum c_i=0 on every completed run.
+
+If rho->0 and Q rho^2->infinity, the minimax squared coefficient risk over
+||theta||<=rho and all real b_0,b_1,b_2 is
+             (sigma^2/E) S^2 (1+o(1)).                             (A2)
+Exactly 4m deterministic acquisitions attain this asymptotic formula.
+
+Proof. Diagonalize D_0 e_j=s_j^2 e_j in an orthonormal coefficient basis,
+s_j>0. Put v_j=Ae_j/s_j; these are actual orthonormal output tests in H.
+Set E_j=E/(S s_j), so sum E_j=E. In the j-th block choose four equally
+spaced labels, with different blocks disjoint and chronologically ordered.
+Use the same output v_j in its block and amplitudes sqrt(E_j) times
+       lambda=(-1,3,-3,1)/sqrt(20).
+The vector lambda has squared norm one and annihilates any quadratic on
+these four labels, including a nonzero block offset. It also sums to zero.
+The contrast Z_j=sum_l lambda_l Y_{jl} therefore has EXACT law
+       Z_j=sqrt(E_j)<F(theta),v_j>+sigma z_j,                        (A3)
+where z_j are independent standard Gaussians. Both total energy and signed
+amplitude balance hold exactly. No Taylor approximation removed the drift.
+
+In coordinates theta_j=<theta,e_j>, form X_j=Z_j/(sqrt(E_j)s_j).
+Its exact mean G_j(theta)=<F(theta),v_j>/s_j satisfies DG(0)=I, and its noise
+covariance is diagonal with entries S/(Q s_j). Its trace is S^2/Q. On B_2rho,
+||DG-I||<=C rho. Thus G is one-to-one there with inverse Lipschitz constant
+at most (1-C rho)^(-1). If theta in B_rho and ||noise||<=rho/4, contraction
+solves G(theta')=X inside B_2rho. Use that inverse when X is in the open set
+G(B_2rho), and zero otherwise. The good-event squared error is at most
+(1-C rho)^(-2)||noise||^2. Else it is at most 9rho^2. Fixed-dimensional
+Gaussian tails give an upper bound
+       (1-C rho)^(-2)S^2/Q+C rho^2 exp(-c Q rho^2)=S^2/Q(1+o(1)).
+This is uniform in the unrestricted drift, which vanished in (A3).
+
+For completeness, the lower bound retains the original adaptive argument.
+Restrict to the valid zero-drift subexperiment b=0. For a unit output g,
+z=DF(theta)^*g satisfies z^T D_0^(-1)z<= (1+O(rho))^2. Conditional Gaussian
+scores, martingale orthogonality and the energy budget imply
+ tr(D_0^(-1) E_pi I(theta)) <= (1+O(rho))^2 Q.
+Choose a product cosine-squared prior in the cube |theta_j|<=rho/sqrt(m),
+independent of the seed. Its information is (pi^2 m/rho^2)I. Integration by
+parts and covariance Cauchy--Schwarz give risk>=tr J^(-1), where
+J=E_pi I+I_pi. Hilbert--Schmidt Cauchy--Schwarz gives
+ S^2 <= tr J^(-1) tr(D_0^(-1)J).
+Consequently the risk is at least
+ S^2/[(1+O(rho))^2 Q+(pi^2 m/rho^2)tr D_0^(-1)] = S^2/Q(1+o(1)).
+For finite stopping use increasing finite transcript sigma fields and the
+bounded score quadratic variation. Parameter-independent seeds have zero
+score. This lower bound holds for the larger unbalanced zero-drift class,
+hence for the balanced drift class as well. All priors are pre-seed. QED.
+
+For actual boundary-trace L2 loss let W_ij=integral h_i h_j dS and
+D_b=W^(-1/2)D_0 W^(-1/2). Reparameterize by beta=W^(1/2)theta and REOPTIMIZE
+the preceding design for D_b. The leading risk is
+ (sigma^2/E)(tr D_b^(-1/2))^2; for the metric scalar eta^r multiply by r^2.
+Indeed D_beta eta at zero is an L2 isometry, while its derivative error is
+O(rho). The Hilbert-valued score covariance lower bound has cross matrix
+E_pi D_beta eta=H_0+O(rho), giving (1-O(rho))tr J^(-1). This covers arbitrary
+boundary-valued estimators, not just estimators constrained to the branch.
+
+If energy is actual positive interior Dirichlet energy, normalize f_0 at
+the reference solution and recompute D_0 in those units. The true input
+energy is c_i^2(1+O(rho)) uniformly. The safe allocation E/(1+C rho) and
+the corresponding lower comparison leave (A2) unchanged at leading order.
+Smooth approximations to v_j in H retain the same limit as in NRI Section 9.
+
+The times in A1 label settled elliptic acquisitions: no transient settling
+time, slew bound or cap |c_i|<=1 has been assumed. Sum c_i=0 is signed
+Dirichlet source balance; it is NOT a proof of zero physical injected heat
+mass. The latter issue is addressed with genuine flux controls below.
+
+II. TRUE BOUNDARY HEAT CONTROL, WITH FIXED COEFFICIENTS
+
+Let X be a smooth closed connected (n-1)-manifold of volume one, n>=3,
+and Omega=[0,L] x X with its smooth product metric. Fix L,kappa,c>0 once
+and for all. The conductivity is kappa, heat capacity density is c, and
+the measured boundary components are {0}xX and {L}xX. Constant transverse
+flux and temperature profiles are real physical boundary modes. From rest,
+  c u_t=kappa Delta u,
+  -kappa u_x(0,t)=q(t),  kappa u_x(L,t)=0.                          (B1)
+These signs give positive inward influx q at the left end. Transverse
+constancy reduces (B1) exactly to an interval; no dimension limit is taken.
+Let the output be u(L,t). Write a=kappa/c and A_0=c L^2/(4kappa).
+
+The causal input-output kernel is
+ k(t)=1/(cL)[1+2 sum_{j>=1}(-1)^j exp(-a(j pi/L)^2 t)]
+     =1/sqrt(pi kappa c t) sum_{z in Z} exp(-(z+1/2)^2 L^2/(a t)).  (B2)
+In particular, with C_0=2/sqrt(pi kappa c),
+ k(t)=C_0 t^(-1/2) exp(-A_0/t)[1+O(exp(-8A_0/t))].                 (B3)
+The error and its fixed finite derivatives have the analogous exponential
+bounds. Extend k by k(0)=0; it is smooth and flat at zero and positive
+for t>0.
+
+Proof of (B2). In the state inner product integral_0^L c uv, the normalized
+Neumann modes are phi_0=1/sqrt(cL), phi_j=sqrt(2/(cL))cos(j pi x/L).
+Testing B1 gives alpha_j'+a(j pi/L)^2 alpha_j=q phi_j(0). Products
+phi_j(0)phi_j(L) give the first sum. Poisson summation for the Gaussian
+gives the second. Its two shortest terms z=0,-1 give (B3); the next squared
+distance differs by 2L^2/a=8A_0. This also proves flatness and positivity.
+For smooth q the expansion gives u(L,T)=integral_0^T k(T-t)q(t)dt.
+Since k is smooth at zero, this terminal functional extends boundedly to
+L2(0,T). The usual weak boundary-flux solution has this same extension;
+one can also construct it from the modes, since sum_{j>=1}1/j^2<infinity.
+
+For a fixed integer p>=0 let P_{p,T} be L2(0,T) orthogonal projection onto
+polynomials of degree at most p, and set
+       psi=(I-P_{p,T})k,   W_p(T)=integral_0^T psi(t)^2 dt.          (B4)
+
+Theorem B (attained minimum effort and its sharp small-time coefficient).
+For controls satisfying
+ integral_0^T (T-t)^j q(t)dt=0, j=0,...,p,                         (B5)
+the minimum L2 boundary-flux effort for terminal output u(L,T)=y is
+          E_min(y,T)=y^2/W_p(T),                                 (B6)
+attained by q(t)=y psi(T-t)/W_p(T). For fixed p and fixed physical
+coefficients, as T decreases to zero,
+ W_p(T)= [8T/(pi c^2 L^2)] exp(-c L^2/(2kappa T))
+   x [1-(1/2+2(p+1)^2)T/A_0+O(T^2)].                            (B7)
+In particular quadratic drift projection p=2 gives correction
+          1-74kappa T/(c L^2)+O(T^2).
+
+Proof. On the closed subspace B5, reversal in time identifies the terminal
+functional with inner product against psi. It has squared norm W_p>0:
+k cannot be a polynomial because it is flat at zero and positive elsewhere.
+Cauchy--Schwarz proves (B6), and the displayed q is in the subspace and
+attains equality. Integrating B1 gives
+ c integral_Omega [u(T)-u(0)]=integral_0^T q(t)dt=0.
+Thus B5 includes exact zero NET PHYSICAL MASS injection, not just an
+algebraic constraint on a Dirichlet trace. For linear temperature
+perturbations this is exact. For any fixed horizon, sufficiently small
+scaled controls about a positive equilibrium keep absolute temperature
+positive; the linear effort coefficient remains the same.
+
+Here is a proof including the first correction in B7. Put z=A_0/T,
+K_T=C_0 T^(-1/2)e^(-z), and work on s in [0,1]. Up to errors smaller than
+any fixed power of 1/z, k(Ts)/K_T=s^(-1/2)e^(-z(1/s-1)). Define
+ H_{ij}=1/(i+j+1), i,j=0,...,p,
+ v_j=integral_0^1 s^j k(Ts)/K_T ds.
+Substitute x=z(1/s-1) to obtain
+ v_j=z^(-1) integral_0^infinity e^(-x)(1+x/z)^(-j-3/2)dx
+     =z^(-1)[1-(j+3/2)/z+O(z^(-2))].
+The unprojected squared norm is
+ integral_0^1 [k(Ts)/K_T]^2ds
+  =(2z)^(-1) integral_0^infinity e^(-x)(1+x/(2z))^(-1)dx
+  =(2z)^(-1)[1-1/(2z)+O(z^(-2))].
+Projection subtracts v^T H^(-1)v. The identity
+             1^T H^(-1)1=(p+1)^2                                (B8)
+follows by evaluating the reproducing kernel of polynomials at s=1:
+the orthonormal shifted Legendre polynomials have squared endpoint values
+2j+1, whose sum is (p+1)^2. Alternatively, inversion of the rational Hilbert
+matrix proves each fixed-p instance. Therefore
+ W_p=T K_T^2/(2z)[1-(1/2+2(p+1)^2)/z+O(z^(-2))].
+Since C_0^2/(2A_0)=8/(pi c^2 L^2), this is B7. All remainders follow by
+Taylor expansion under the exponentially decaying x integrals, splitting
+at x=z/2 if needed. Fixed p, not a growing degree, is essential. QED.
+
+III. PHYSICAL FINITE-ENERGY SOURCE DATA, UNKNOWN DRIFT AND CAUSAL SAMPLING
+
+An impulse response by itself should not be described as a finite-L2 flux
+experiment. Instead prescribe the literal balanced step
+ a_T(t)=1 on (0,T/2), -1 on (T/2,T),
+ q_theta(t)=theta a_T(t).                                        (C1)
+The source effort is exactly theta^2 T and the injected net mass is zero.
+The physical coefficients remain the fixed L,kappa,c. Theta is a source
+amplitude, not an unknown conductivity or conformal metric. Put
+ H(t)=integral_0^t k(r)dr, H(t)=0 for t<=0,
+ g_T(t)=H(t)-2H(t-T/2), 0<=t<=T.                                 (C2)
+Then the actual right-boundary temperature is theta g_T(t).
+
+Fix p>=0. Add a single independent, unrestricted polynomial calibration
+drift b(t) of degree at most p, fixed jointly with theta before the seed.
+Define
+ r_p(T)=inf_{b in polynomials_<=p}||g_T-b||_infinity,
+ V_p(T)=||(I-P_{p,T})g_T||_2^2.                                 (C3)
+
+Theorem C (two exact observation risks and a matched short-time law).
+(i) In the whole-record experiment Y(t)=theta g_T(t)+b(t)+e(t),
+|theta|<=rho, e one Borel curve with ||e||_infinity<=delta fixed before
+the private seed, the minimax expected absolute error is exactly
+                  min(rho, delta/r_p(T)).                        (C4)
+It is attained by at most p+2 deterministic distinct ages, and is a lower
+bound for every privately randomized causal sampling protocol, even one
+allowed the whole record. Repeating an age reads the same error value.
+
+(ii) In the different, continuous Gaussian experiment
+ dY(t)=[theta g_T(t)+b(t)]dt+sigma dB(t),                          (C5)
+with theta,b unrestricted real, exact whole-record minimax MSE is
+                  sigma^2/V_p(T).                              (C6)
+With |theta|<=rho this remains asymptotically the minimax risk whenever
+rho^2 V_p(T)/sigma^2 tends to infinity. This is white noise in physical
+time; it is not arbitrarily many independent fixed-variance point samples.
+
+(iii) For fixed p, as T decreases to zero,
+ H(T)=(C_0/A_0)T^(3/2)e^(-A_0/T)[1-3T/(2A_0)+O(T^2)],
+ g_T(T)=H(T)[1+O(e^(-A_0/T))],
+ r_p(T)=(1/2+o(1))g_T(T),                                      (C7)
+ V_p(T)=[128kappa^2 T^5/(pi c^4 L^6)]e^(-cL^2/(2kappa T))
+   x [1-(11/2+2(p+1)^2)T/A_0+O(T^2)].                           (C8)
+For p=2 the correction is 1-94kappa T/(cL^2)+O(T^2).
+
+Proof of (i). A best uniform polynomial b_* exists by finite-dimensional
+compactness of bounded minimizing sequences. For any continuous nonpolynomial
+f, its residual f-b_* has p+2 alternating extremal points. To see necessity,
+if the compact extremal sets have at most p sign changes in order, put one
+simple root in each gap. A polynomial with those roots, of degree<=p,
+has the sign of the residual on its extremal sets; a sufficiently small
+multiple decreases the uniform error, a contradiction. Sufficiency follows
+from the p+1 forced zeros of the difference of two purported better
+approximants. Thus choose ordered t_0<...<t_{p+1} with alternating residual
+values +/-r_p. Barycentric weights proportional to
+1/product_{l!=i}(t_i-t_l), with sign chosen and absolute sum normalized to
+one, annihilate t^j for j<=p and have sum_i lambda_i g_T(t_i)=r_p.
+The estimate sum lambda_i Y(t_i)/r_p has absolute error<=delta/r_p.
+Clip to [-rho,rho]; the zero estimate also has error<=rho. Choose the better.
+
+For the lower set h=min(rho,delta/r_p). The two deterministic environments
+ theta_+=h, b_+=-h b_*, e_+=-h(g_T-b_*),
+ theta_-=-h,b_-= h b_*, e_-= h(g_T-b_*)
+are admissible and give the identical zero curve at EVERY age. They are
+chosen before the seed. Coupling that seed gives identical entire causal
+transcripts, including stopping. The triangle inequality gives worst-case
+expected error>=h. This proves C4 with all the claimed quantifiers.
+
+For small T, g_T is nonpolynomial. For other T it is also nonpolynomial:
+near zero it agrees with flat, strictly positive H, which a polynomial
+cannot do. Thus r_p,V_p are strictly positive.
+
+Proof of (ii). Let psi_T=(I-P)g_T. The statistic
+ theta_hat=integral psi_T dY/V_p
+is drift-free and has variance sigma^2/V_p. For the lower restrict to the
+valid nuisance subfamily b_theta=-theta P g_T, fixed before the noise and
+seed. The whole experiment is then the scalar Gaussian shift with signal
+theta psi_T. A Gaussian prior with variance v gives posterior variance
+(v^(-1)+V_p/sigma^2)^(-1). Let v tend to infinity. Data processing covers
+every causal use of the record. On [-rho,rho] a cosine-squared prior gives
+the lower bound [V_p/sigma^2+pi^2/rho^2]^(-1), while clipping the displayed
+estimator gives the upper. This proves the asymptotic statement too.
+
+Proof of (iii). The substitution used in B7 gives
+ H(t)=(C_0/A_0)t^(3/2)e^(-A_0/t)[1-3t/(2A_0)+O(t^2)].
+The balanced-source correction is uniformly bounded by 2H(T/2), which is
+O(e^(-A_0/T))H(T). Hence it affects no algebraic term in the expansions
+of the norm or its finite-dimensional projection.
+
+For completeness the uniform-error limit C7 does not assume a formula for
+the best polynomial. For small T, k(t)>0 and k(t) is increasing; this
+follows directly from B3 and its derivative bound. Then
+g_T'(t)=k(t)-2k(t-T/2)>0: the ratio of the subtracted term to the first is
+uniformly O(e^(-A_0/T)) for T/2<=t<=T. Thus the constant g_T(T)/2 gives
+r_p<=g_T(T)/2. Normalize f_T(s)=g_T(Ts)/g_T(T). For z=A_0/T set
+s_z=1-z^(-1/2). Then f_T(1)=1 and f_T(s_z)->0. A normalized best polynomial
+q_T has sup norm<=3/2 by the preceding upper bound. For fixed p, norm
+equivalence on this polynomial space bounds ||q_T'||_infinity by a constant
+depending only on p. Therefore q_T(1)-q_T(s_z)=o(1). Comparing the errors at
+these two points yields 1<=2r_p/g_T(T)+o(1), which proves C7.
+
+The raw squared norm of H follows from integrating its expansion:
+ integral_0^T H(t)^2dt
+ =C_0^2 T^5/(2A_0^3)e^(-2A_0/T)[1-11T/(2A_0)+O(T^2)].
+The same normalized moment calculation as B8 subtracts relative
+2(p+1)^2 T/A_0 at first order. Since C_0^2/(2A_0^3)=
+128kappa^2/(pi c^4 L^6), this gives C8. QED.
+
+For |theta| bounded, a fixed positive initial equilibrium makes this source
+family positive for all sufficiently small T. Indeed the absolute
+perturbation is bounded by rho integral_0^T k_00(t)dt=O(rho sqrt(T)), where
+k_00(t)~1/sqrt(pi kappa c t). The drift is a recorder error and does not
+enter the physical heat state. Mass balance applies to the perturbation.
+
+IV. AN EXACT STATIC MATCH WITH A TWO-NODE POSITIVE NETWORK
+
+Use two vertices with equal capacities m=cL/2 and one conductance
+gamma=kappa/L. Both are strictly positive and independent of T. Apply a
+flux q at vertex zero and observe temperature at vertex one. This network
+has total capacity cL, exactly the cylinder's capacity (|X|=1). For static
+boundary potentials (v_0,v_1), both its energy and the cylinder's energy
+on the transversely constant boundary subspace equal
+                  (kappa/L)(v_1-v_0)^2.
+Their static two-port DN maps are therefore IDENTICAL:
+        (kappa/L) [[1,-1],[-1,1]].                                (D1)
+The PDE extension is literally linear in x, so D1 is an exact boundary
+calculation, not a fitted response. This is an exact two-port restriction
+of the PDE DN map, not equality of its infinite-dimensional full map.
+
+The network's nonzero relaxation rate and cross kernel are
+ lambda=4kappa/(c L^2)=1/A_0,
+ K_G(t)=(1/(cL))(1-e^(-lambda t)).                                (D2)
+Both kernels have the SAME stationary limit 1/(cL). Nevertheless for
+quadratic projection,
+ W_2^G(T)=||(I-P_{2,T})K_G||_2^2
+         =lambda^6 T^7/(100800 c^2 L^2)(1+O(T)).                  (D3)
+Indeed its first surviving Taylor coefficient is lambda^3/(6cL), and
+the squared distance of s^3 from degree<=2 polynomials on [0,1] is 1/2800.
+By B7,
+             W_2^PDE(T)/W_2^G(T) ->0
+faster than every fixed positive power of T. The minimum efforts for the
+same nonzero target have the inverse ratio. Static port DN, total capacity,
+stationary residue, positivity and fixed coefficients do NOT determine
+the drift-projected short-time boundary control energy.
+
+The actual balanced source C1 also separates physically from the network.
+By D2 its network output satisfies uniformly on s in [0,1]
+ g_T^G(Ts)=lambda T^2/(2cL)
+       x [s^2-2(s-1/2)_+^2]+O(T^3).                              (D4)
+The bracket is not any global polynomial: its second derivative jumps at
+1/2. Consequently its L2 and uniform distances from every fixed-degree
+polynomial space are strictly positive. For p=2 its squared L2 distance is
+1/1280. Hence
+ V_2^G(T)=lambda^2 T^5/(5120 c^2 L^2)(1+O(T)),                     (D5)
+while C8 has an additional exponential loss. C4--C6 apply to both physical
+experiments, so this is also a separation of attainable unknown-drift
+source-estimation risks; it is not merely a difference of formal Taylor
+jets. For the bounded-error comparison take delta small enough relative
+to rho r_p^PDE to avoid the explicitly stated saturation in C4.
+
+More generally a fixed finite network has an analytic heat kernel at zero.
+If n_0>p is the first surviving Taylor degree of a nonconstant scalar
+kernel, its projected Gram is a positive constant times T^(2n_0+1).
+It cannot equal the flat positive k in B2 on any open positive-time
+interval: real analytic continuation would give equality down to zero,
+forcing every Taylor coefficient and then the network kernel to vanish.
+This makes no claim against a growing discretization with resolution
+depending on T, or the prepared invariant-subspace PDE realizations in
+the published four-vertex manuscript. Those are different quantifiers.
+
+V. SOURCE COMPARISON, ATTRIBUTION, AND THE RESOLVED QUESTION
+
+1. NRI Sections 8--9 already prove nonlinear finite-family efficiency and
+the raw energy Gram. Theorem A retains that Gram and the physical metric,
+frequency, source family and smooth input; its addition is exact rejection
+of an unrestricted independent quadratic recorder drift with four signed
+acquisitions per mode, including its all-adaptive lower bound and the same
+leading coefficient. The nulling weights are the classical third finite
+difference; van Trees, singular-value allocation, and nonlinear inversion
+are antecedents, not inventions claimed here. This does not solve a
+mass-coupled drift constraint from the four-vertex model.
+
+2. ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION Section 2 already proves
+the centered collocated bounded-port Gramian and exact spectral inversion;
+its Section 8 explicitly notes the missing admissibility for continuum
+boundary distributions. Theorem B supplies a direct cross-boundary PDE
+calculation, not an application of the positive collocated square-root
+inversion. Its moment projection/duality algebra is standard. B7, C7--C8
+and the statically matched D1--D5 resolve the concrete time/energy/noise
+separation with fixed physical coefficients and physical mass balance.
+The two kernels W_p and V_p are intentionally distinct: one is a terminal
+control functional and the other a finite-source observation. No false
+identification of their units or source energy is made.
+
+3. FOUR_VERTEX_BOUNDARY_CONTROL_MASS_WINDOWS Sections 2--5 concern actual
+positive native endpoints, bounded single-curve errors, quadratic drift
+and T^3/T^4 regimes. Section 6 embeds its PREPARED initial-state family in
+a positive metric graph and adds a known subtractable smooth zero-mass
+drive. It explicitly disclaims arbitrary PDE initial data and interval
+null-control costs. D1--D5 do not refute that exact prepared-family lift;
+they show why a static two-port reduction cannot preserve unrestricted
+true boundary transient energies. No new finite-T four-vertex optimum or
+mass-window theorem is claimed.
+
+4. Original Calderon anchor read: Daude--Kamran--Nicoleau,
+Non-uniqueness results for the anisotropic Calderon problem with data
+measured on disjoint sets, arXiv:1701.09056v2, especially (1.1), the
+conformal gauge in Section 2 and Section 5, Q5(1)--(2), original PDF pages
+2,9--13,22. The cylinder is within its smooth compact disconnected-boundary
+geometric setting. Our PDE/network comparison is not two smooth metrics
+with identical full DN maps and is NOT a resolution of connected-boundary
+Q5(1), or a new cylinder nonuniqueness theorem. Theorem A uses the existing
+ball branch and preserves its actual tied conductivity/mass equation.
+
+5. Relevant finite-measurement sources were checked locally against their
+primary text. Alberti--Sanna--Santacesaria, Inverse Problems with a Single
+Random Experiment, arXiv:2612.13517v1 (8 December 2026), Sections 1.1/1.4,
+Theorems 3.1--3.2, 5.4--5.5, Proposition 6.7 and Theorem A.4 already give
+one random current/heat input and finite recorder uniqueness and compact
+stability for their finite-dimensional smooth conductivity classes.
+Section 1.4 explicitly describes stability constants as qualitative.
+Theorem A neither claims one-current recovery as new nor transfers their
+full-boundary coefficient theorem to disjoint caps. D1--D5 concern a fixed
+source-amplitude experiment and a quantitative small-time obstruction,
+not absence of qualitative uniqueness at fixed T. Bastian Harrach,
+arXiv:2612.09272v1, Lemmas 1/3 and Theorem 1/Corollary 1 already supply
+the generic-one-current rank principle and piecewise-polynomial local
+access results. APSS arXiv:2608.14324v2's older single-current question
+is historical context, not a currently unsolved qualitative target.
+
+6. Exponential off-diagonal heat propagation, Gaussian projection,
+Chebyshev alternation and polynomial moment nulling are classical tools.
+No global publication-priority claim is made for their combination here.
+The bounded local source comparison checks nonduplication against the
+pinned named volumes; it is not an exhaustive literature search. Exact
+primary files/hashes and read locators are recorded by replay.py in
+verification.json. No live source-version update is asserted.
+
+Resolved: the original fixed-family nonlinear leading risk survives unknown
+independent quadratic drift at finite acquisition cost; and a literal
+fixed-coefficient smooth boundary PDE with exact zero-net flux has matched
+attainable short-time effort/noise constants physically separated from a
+positive finite port model with the same static two-port DN, total capacity
+and stationary residue. The global nonlinear Calderon upper bound, moving
+families, original mass-coupled drift risk and Q5 remain open.
+```
+
+$\square$
+
+## 13. Scope of this addition
+
+The dynamic comparison concerns a separate product-cylinder experiment. A statically matched finite port model and the cylinder have different short-time response orders.
+
+## 追加锚（本行以下为增补区）
