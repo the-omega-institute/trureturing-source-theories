@@ -1,0 +1,94 @@
+**Theorem 29.1 (A one-read minimax value at every horizon).** Use the exact
+graph and gain fixture of §§2 and 27, and write $a=10^{-6}$,
+$\varepsilon=2\delta$ and $\theta=\min(1,\varepsilon+a)$. If
+$\theta\ge 9/401408$, then at every $T>0$ and every admitted mass window,
+including fixed mass one, the whole-record minimax risk for either known
+label or the unknown-label experiment is
+$$
+R_{\mathrm{all}}=R_1=\frac{2+3\theta}{2\sqrt{14}} .
+$$
+The single fixed age $0$ attains it. Over this range one query is necessary
+until $\varepsilon=1-a$. The full-record risk equals the zero-query risk
+exactly for $\varepsilon\ge1-a$. The same values and budgets apply to the
+prepared metric-graph experiment with the known common balanced drive of §6.
+
+**Proof.** Put $X^*=\sqrt{14}x=(-3,0,1,2)$. Two native endpoints $p,v$
+compatible with a common age-zero reading, possibly at different labels,
+satisfy $v_0\le p_0+\varepsilon+a$. Positivity and the mass upper bound
+give
+$$
+(X^*)^\top(p-v)\le 2-5p_0+3v_0\le 2+3(\varepsilon+a).
+$$
+The full target range also bounds the contrast in starred units by $5$.
+The Borel compatible-range midpoint from §27 therefore achieves risk at
+most $(2+3\theta)/(2\sqrt{14})$ using one read.
+
+For either fixed physical label $i$, take mass-one endpoints $e_3$ and
+$\theta e_0+(1-\theta)e_1$, with intercepts $a$ and $0$ and other gains zero.
+Their target gap is $(2+3\theta)/\sqrt{14}$. The ideal record contrast is
+$a+f_i(t)$, where
+$$
+f_i(t)=b^\top e^{-tL_i}\big((e_3-e_1)-\theta(e_0-e_1)\big).
+$$
+It suffices to show $-\theta\le f_i\le\theta/2$ for all $t\ge0$.
+Indeed $\theta\ge9/401408>4a$, so these inequalities imply
+$|a+f_i|\le\theta-a\le\varepsilon$.
+
+Let $P$ be orthogonal projection onto the zero-sum subspace and set
+$B_i=L_i-28P$. The minimum edge weight of $L_+$ is $7$. The minus edge
+weights in order $01,02,03,12,13,23$ are
+$15/2,9,15/2,11779/1536,26/3,11773/1536$.
+Thus $B_i$ is a symmetric Laplacian with nonnegative rates, degree $3$ at
+vertex zero, and the same constant kernel vector. The heat semigroup on
+zero-sum inputs is $e^{-28t}e^{-tB_i}$.
+
+Let $R$ swap vertices $1$ and $3$ and put
+$S_i=(B_i+RB_iR)/2$ and $D_i=(B_i-RB_iR)/2$. The symmetric Laplacian $S_i$
+commutes with $R$. For $d=e_3-e_1$, evenness of $b$ and oddness of $d$
+give $b^\top e^{-tS_i}d=0$. The only nonzero block of $512D_+$ is the block
+on vertices $1,2,3$ with rows $(-1,1,0)$, $(1,0,-1)$ and $(0,-1,1)$.
+Its eigenvalues are $0,\pm\sqrt3$. Since $U$ commutes with $R$ and fixes
+$b$, $D_-=UD_+U$, $D_ib=0$ and $\|D_i\|=\sqrt3/512$. The columns $B_i b$
+are $(3,-3/2,0,-3/2)^\top$ and $(3,-1/2,-2,-1/2)^\top$, respectively.
+They are $R$-even, so $\|S_i b\|=3\sqrt6/2$.
+
+By Duhamel's formula, the contraction of the two Laplacian semigroups, and
+$D_i b=0$,
+$$
+\left|b^\top e^{-tB_i}d\right|
+\le \int_0^t(t-s)\|S_i b\|\,\|D_i\|\,\|d\|\,ds
+= \frac{9}{1024}t^2.
+$$
+Write $P'_i(t)=e^{-tB_i}$. This matrix is stochastic and
+$P'_i(t)_{00}\ge e^{-3t}$ from the no-jump term at vertex zero. It follows
+that $1-6t\le P'_i(t)_{00}-P'_i(t)_{01}\le1$. With $C=9/1024$ we obtain
+$$
+-e^{-28t}(\theta+Ct^2)
+\le f_i(t)\le e^{-28t}(-\theta+6\theta t+Ct^2).
+$$
+The hypothesis gives $C\le392\theta$. The left side is at least
+$-\theta$ by $e^{28t}\ge1+392t^2$. Maximizing the two positive terms on
+the right individually gives an upper bound
+$\theta(6/(28e)+2e^{-2})<\theta/2$. This proves the asserted contrast bound.
+
+The two endpoints with opposite analytic half-contrast errors give the
+same full record. They and their entire errors are fixed before any private
+seed. Their target half-gap gives the required minimax lower bound. Both
+labels separately yield this lower bound, and the one-read upper bound
+allows both labels at once.
+
+Without queries the target interval gives risk $5/(2\sqrt{14})$ with its
+two mass-one extremal endpoints. For $\varepsilon<1-a$, the one-read upper
+bound is strictly smaller. At and above $1-a$, the just-proved lower bound
+reaches the zero-query value. On the metric graph, the prepared diffusion
+and subtraction of the common drive preserve the one-read estimator,
+full-record masking and boundary-work target as in §27.
+
+The threshold $9/401408$ follows from the uniform second-order bound on the
+semigroup. Determining the exact earliest one-read threshold remains open.
+The independent Codex CLI audit checked the two literal Laplacians,
+semigroup constants, native estimator, fixed-world lower bound and the §6
+transfer. That transfer uses prepared nonnegative initial data. If a
+nonnegative trajectory is required, §6 supplies a sufficiently small common
+drive amplitude.
+
