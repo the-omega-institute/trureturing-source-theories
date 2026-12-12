@@ -1794,3 +1794,102 @@ The compact packet `replay/wu-coherence-fiber-527/` preserves the original proof
 These static sectors do not prove semigroup invariance or a sharp-time norm theorem, do not discard an entropy debit or any CAR parity string, and do not solve arbitrary full densities, arbitrary dephased fibers or Wu's full Conjecture 3.14. The unrestricted coherence theorem retains its explicit warm-parity hypothesis. No Lean/kernel, frozen acceptance or first solution of the original problem is asserted. Existing source authorship and license remain intact; Requests #1256 retains the full original physical quantifiers.
 
 ## 追加锚（本行以下为增补区）
+
+## 532. Arbitrary spectator occupations over polarized conditional active states
+
+This continuation of §§527–531 keeps the literal native functional $\Phi_s=E-\alpha D_{\rm rel}(\cdot\Vert D)$, its normalization, cap and every physical parity sign. It extends the fixed Gibbs-dephasing fiber of Theorem 530.1 to arbitrary correlated occupation laws, at the price of stronger conditional warm polarization. Set
+
+$$
+I=[25/17,25/8],\quad a=1-1/s,\quad\theta=1/s,\quad K=1/(a\theta),
+\qquad t_B=2^{-16}e^{-2B},\quad\alpha=A_s(B).
+$$
+
+**theorem 532.1 (arbitrary-occupation coherence fiber).** Fix two active fields $(3\log2,B)$ with any finite $B\ge12\log2$, keeping their original CAR sign. Append any finite collection of spectator modes with fields $\beta_r\in[0,B]$. Every spectator jump contains warm parity $Z_w$; its cold parity and all earlier spectator parity factors are arbitrary, including every actual all-CAR string. Let $\rho$ be any positive trace-one density with spectator occupation dephasing
+
+$$
+\mathcal P_S\rho=\Sigma=\sum_xw_x\sigma_x\otimes|x\rangle\langle x|,
+\qquad\sum_xw_x=1,\quad w_x\ge0,
+$$
+
+where, for every $w_x>0$,
+
+$$
+\sigma_x=t_x|+\rangle\langle+|\otimes\kappa_{x,+}
+ +(1-t_x)|-\rangle\langle-|\otimes\kappa_{x,-},\qquad 0\le t_x\le t_B.
+$$
+
+Here $|\pm\rangle=(|0\rangle\pm|1\rangle)/\sqrt2$, and the independent $\kappa_{x,\pm}$ are arbitrary complex qubit densities. The probability law $w$ may have arbitrary correlations; all off-diagonal spectator blocks of $\rho$ are unrestricted beyond positivity. Then, simultaneously for every real $s\in I$,
+
+$$
+\Phi_{{\rm full},s}(\rho)\ge\frac{57}{2000000}.
+$$
+
+Faithful $\rho$ gives the original positive invertible input through §527's literal normalization. Singular densities enter by continuity of that same native functional.
+
+Proof. Lieb joint concavity makes each exact signed energy convex in the density. Occupation dephasing averages phase rotations that preserve every actual jump up to phase, so $E(\rho)\ge E(\Sigma)$. The entropy identity and copying-isometry/Araki–Lieb bound give
+
+$$
+\begin{aligned}
+D_{\rm rel}(\rho\Vert D)
+ &=D_{\rm rel}(\Sigma\Vert D)+S(\Sigma)-S(\rho),\\
+S(\Sigma)-S(\rho)&\le H(w),\\
+D_{\rm rel}(\rho\Vert D)
+ &\le\sum_xw_xD_{\rm rel}(\sigma_x\Vert D_A)
+      +\sum_xw_x[-\log d_x^G].
+\end{aligned}
+$$
+
+Here $d^G$ is the actual spectator product Gibbs law, since $D_{\rm rel}(w\Vert d^G)+H(w)$ is its cross entropy. Active energies split with exactly the same $w_x$ because $a+\theta=1$. XI Theorem 521.1 applies to every positive-weight active conditional with rotation $p=1/2$ and $t_x\le t_B<1/8$, giving deficit at least $57/2000000$. Their weighted active contribution retains that margin. It suffices to pay the full spectator cross entropy from the actual spectator energies.
+
+Fix spectator $r$, write $z=e^{\beta_r}$, and in each context of the other bits let $w_0,w_1$ denote its two masses. Direct substitution into §527's native energy gives this context's contribution
+
+$$
+\frac{K}{2(1+z)}\left[z w_0+w_1
+ -(z w_0)^a w_1^\theta f_x
+ -(z w_0)^\theta w_1^a f'_x\right],
+$$
+
+where $f_x=\operatorname{Tr}(\sigma_{x,0}^aP\sigma_{x,1}^\theta P)$, $f'_x=\operatorname{Tr}(\sigma_{x,0}^\theta P\sigma_{x,1}^aP)$ and $P=Z_w\otimes Q_c$, $Q_c\in\{I,Z_c\}$. Earlier spectator parities occur twice and square to one. Zero masses give zero mixed terms. Warm $Z$ exchanges the fixed $X$ eigenvectors. Each overlap therefore splits into two warm terms, such as $t_0^a(1-t_1)^\theta$ and $(1-t_0)^at_1^\theta$. Each cold trace is at most one by Schatten Hölder, even with different complex conditionals and cold parity. Since $\min(a,\theta)\ge8/25$,
+
+$$
+0\le f_x,f'_x\le f_*:=2t_B^{8/25}<u/4,\qquad u=e^{-B/2}.
+$$
+
+Indeed $f_*=2^{-103/25}e^{-16B/25}$, and $f_*/u<2^{-103/25}<1/4$. Young's inequality bounds the sum of the two bare weighted powers by $z w_0+w_1$. Summing contexts gives, for the marginal probabilities $p_0,p_1$ of this spectator,
+
+$$
+E_r(\Sigma)\ge\frac K2(1-f_*)\frac{z p_0+p_1}{1+z}.
+$$
+
+The strengthened exact coefficient, convexity of $\coth$ and $a+\theta=1$ yield
+
+$$
+\frac{K}{2\alpha}
+ =\frac B2\left[\coth(aB/2)+\coth(\theta B/2)\right]
+ \ge B\coth(B/4)\ge B(1+2u).
+$$
+
+For $g(b)=(1+e^{-b})\log(1+e^b)$, differentiation gives $g'(b)=1-e^{-b}\log(1+e^b)>0$. The Gibbs cross-entropy costs for occupations zero and one, divided respectively by $z/(1+z)$ and $1/(1+z)$, are $g(\beta_r)$ and $g(-\beta_r)$, both at most $g(B)$. Since $B\ge12\log2\ge6$ and $\log(1+x)\le x$,
+
+$$
+g(B)\le B+(B+2)e^{-B}\le B(1+u),\qquad
+(1+2u)(1-u/4)-(1+u)=u(3/4-u/2)\ge0.
+$$
+
+Thus $(K/(2\alpha))(1-f_*)\ge B(1+u)\ge g(B)$, and $E_r(\Sigma)/\alpha$ pays its entire marginal cross entropy
+
+$$
+p_0\log(1+z)+p_1\log((1+z)/z).
+$$
+
+Cross entropy against a product Gibbs law is the sum of these marginal terms even for correlated $w$. Summing over spectators and adding the weighted active margin proves the result. All arguments extend continuously to zero masses and singular conditional densities. $\square$
+
+## 533. Attribution and limits of the occupation continuation
+
+XI §521.1 supplies the active margin; §§527 and 530 supply the physical dephasing and fixed-fiber antecedents. The copying-isometry entropy estimate is already present in occupation-transfer §41, equation (5). Lieb joint concavity, Schatten Hölder, Young's inequality and scalar convexity are standard inputs. The new repo-derived step uses the exact weighted parity energy and its stronger $\coth$ surplus to pay arbitrary-occupation cross entropy. The supplied research continuation `arbitrary-occupation-fiber.txt` was independently approved without mathematical repair in the kernel-free downstream audit of 12 December 2026. The publication editor preserves the research author's attribution and does not claim this proof as its own.
+
+Production used the existing `consensus-rnd:sshx` research seat, the independent downstream audit (model identity not recorded), and this serial publication editor following the repository writing and scoped-intake skills. The [already-published proof and finite replay](../../../../replay/wu-coherence-fiber-527/) from #1295 preserve the antecedents and are linked rather than duplicated or rerun. Their finite checks are not claimed to certify the arbitrary-mode and real-exponent quantifiers proved above. Existing source authorship and license remain intact.
+
+The arbitrary occupation law, its correlations, conditional cold densities and all physical coherences are allowed within the displayed polarized conditional-active sector. Its $t_B$ decreases with $B$; Theorem 530.1 retains a fixed $t$ for its more restricted Gibbs dephasing. These are static sectors of original Wu (3.54), with the active CAR sign and each required warm parity retained. The full Conjecture 3.14, unrestricted active states, semigroup invariance and a sharp-time norm theorem remain open on Requests #1256. No full solution, first positive sector, Lean/kernel or frozen acceptance is claimed. Earlier sections retain their original scope and bytes.
+
+## 追加锚（本行以下为增补区）
