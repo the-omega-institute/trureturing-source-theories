@@ -1628,3 +1628,273 @@ $\square$
 The common prior and physical realization are those of §§99 and 107. The causal coarea and residual-relative target arguments continue §§104, 108 and 109. The new step is a normalized logarithmic divided difference with a uniform first-derivative estimate, including almost confluent times. References and attribution for the classical Chebyshev, Hermite–Genocchi and Radau ingredients are in the proof. The input proof SHA-256 is `7b968bf2b4f66a589463539a44b3d885edb8c6bf02878f9e038e5b4c69e740f8` and its independent mathematical audit SHA-256 is `d134a623bde9a4c1f6c7b4e2c3c760d0e3014751611082070b826501d5ee5b68`. Four arbitrary late reads and reads in the intermediate normalized-age band are separate questions.
 
 ## 追加锚（本行以下为增补区）
+
+## 113. Four exact late reads at arbitrary finite ages
+
+**theorem 113.1 (four exact late reads at arbitrary finite ages).** Use the $q=3$ positive-network realization and losses of §99, with the single prior (107.1). For sufficiently small $\epsilon>0$ within the physical positivity cutoff, every measurable causal policy making at most four reads at arbitrary finite normalized ages at least $S_0$ has prior expected absolute DC error at least $c\epsilon$ for every fixed private seed. The minimax error is $\Theta(\epsilon)$ with constants uniform over gaps, ratios and every prescribed finite lower function of $\epsilon$ for the ages. Exact centered matrix and fixed nonzero balanced-current losses have the same order.
+
+Proof. The proof replaces the Class A separation condition of §109 using the ratio of overlapping logarithmic-curvature divided differences, with a uniform estimate for the derivative of the ratio. The physical reduction and coarea arguments retain the attribution of §§99, 104, 107 and 111.
+
+```text
+FOUR ARBITRARY EXACT LATE HEAT READS FOR q=3
+
+Source: Theory exact pin 68de81b4275c9cbc3232c24d5fa666ec93ff3500,
+ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_III,
+Sections 104, 107–109, and physical realization of Continuation II
+Section 87. The accompanying heat/proof.txt establishes uniform coordinates
+with one small and three arbitrary late ages. This argument removes the
+relative gap requirement from the four-late experiment (109 Class A).
+
+Theorem. In the original q=3 strictly positive network realization with
+fixed masses and ports, use the fixed pre-seed prior (107.1) of the cited
+Theory. There are S0, c, C, epsilon0 > 0 such that for every
+0 < epsilon < epsilon0, every fixed private seed and every measurable
+causal policy making at most four exact late observations, each at an
+arbitrary finite normalized age at least S0, the prior averaged absolute
+error in the DC resolvent scalar is at least c epsilon. The minimax
+error is Theta(epsilon). The lower bound holds even when all observations
+are required above an arbitrarily prescribed finite epsilon-dependent
+floor, with the same constants. The exact physical matrix and fixed
+nonzero balanced-current loss versions follow by the same norming
+functional and quadratic form as in the cited realization. There is
+no relative gap condition, upper-age bound or rounding of exact data.
+
+1. Curvature representation and the two tilted distributions.
+
+Write the normalized law as w delta_l + v delta_z + p delta_b on the
+fixed interior prior box, with l<z<b, w,v,p>0 and w+v+p=1. Put
+D=z-l, A=log w, B0=log(v/w), L(t)=log F(t), and
+F(t)=w exp(-lt)+v exp(-zt)+p exp(-bt). The exact tilted variance gives
+
+ L''(t)=exp(B0) D^2 exp(-Dt) [1+e(t)],
+
+where for r large the absolute values of e, its first law derivatives,
+its time derivative and the mixed time/law derivatives, on t>=r, are
+bounded by eta_r=C exp(-c r). This is immediate from (4.4) in the
+companion proof. All positive gaps and weights are bounded away from
+zero on the box. The same estimates hold in any fixed smooth chart.
+
+Sort four distinct late ages r<s<T<U. Denote by k1,k2 the probability
+densities of the uniform simplex combinations of the triples (r,s,T)
+and (s,T,U). For generic triple x<y<z the density is triangular, equal
+to 2(t-x)/[(y-x)(z-x)] on [x,y] and 2(z-t)/[(z-y)(z-x)] on [y,z].
+Indeed on each exterior interval its sublevel or superlevel set in the
+simplex is a triangle whose relative area follows by the two linear
+edge fractions, and differentiation gives the density. In their
+overlap (s,T), k1 is proportional to T-t and k2 to t-s. Therefore
+
+ W(x,y)=k1(x) k2(y)-k1(y) k2(x)>=0 for x<y.
+
+This includes the parts outside the overlap by their ordered supports.
+For any common strictly positive multiplier f, normalize the two
+densities f k_i, and write E_(i,f) for their expectations. Their
+difference on a function g is exactly
+
+ E_(2,f) g-E_(1,f) g =
+  integral_(x<y) [g(y)-g(x)] f(x) f(y) W(x,y) dx dy /
+  [(integral f k1)(integral f k2)].                            (1)
+
+In particular the second distribution stochastically dominates the
+first, with a strictly positive difference of means. For any Lipschitz
+g the absolute difference is bounded by Lip(g) times the difference
+of means. If f is multiplied by 1+e with |e|<=eta<1/2, the two mean
+differences have ratio 1+O(eta) by the nonnegative formula (1), uniformly
+over all four ages.
+
+2. Uniform logarithmic derivative of the mean difference.
+
+For D in a fixed positive compact interval containing all D and their
+sufficiently small perturbations define Z_i(D)=integral exp(-Dt) k_i(t)dt,
+mu_i(D)=E_(i,exp(-D .)) t, d(D)=mu_2(D)-mu_1(D)>0. Then
+
+ |partial_D log d(D)|<=C                                      (2)
+
+uniformly in r<s<T<U. First, for a triangular distribution tilted by
+exp(-Dt), the mean and variance of its time relative to its smallest
+knot are bounded uniformly. In simplex coordinates the time offset
+u(alpha,beta) is nonnegative linear. The divergence theorem applied
+to (alpha,beta) u^j exp(-D u) on the simplex, with nonnegative outward
+flux, gives D E[u^(j+1)] <= (2+j) E[u^j] for j=0,1. This also bounds
+the ratio E[u^2]/E[u] when E[u]>0. Since d'(D) is a difference of two
+signed variances, |d'|<=C. If s-r is larger than twice the first mean
+offset bound plus one, then d(D)>=(s-r)/2 and (2) follows.
+
+For the remaining case let A1=s-r be bounded, B1=T-s, C1=U-T.
+Let E_* be expectation on x<y with nonnegative density proportional
+to (y-x) exp(-D(x+y)) W(x,y). Differentiating (1) with g(t)=t gives
+partial_D log d = mu_1+mu_2-E_*(x+y). We prove E_*[x+y-2s] is
+bounded in absolute value. The negative part is bounded by A1.
+For the positive part consider the following three pieces.
+
+(I) x<s and y>=s. Here W=k1(x)k2(y). Conditional on x, the weighting
+of the shifted y distribution is A1-(x-r)+(y-s), a sum of a
+nonnegative constant and y-s. Its mean offset is bounded by the
+larger of E[y-s] and E[(y-s)^2]/E[y-s] under the original tilted k2.
+The simplex estimate above is uniform, and x-s<=0.
+
+(II) s<x<y<T. Put u=x-s, v'=y-s. Then W is a positive constant
+times B1(v'-u), since k1(t)=a1(T-t), k2(t)=a2(t-s) on this overlap.
+The density is proportional to (v'-u)^2 exp(-D(u+v')).
+The divergence theorem on 0<u<v'<B1 with radial vector (u,v')
+bounds its mean u+v' by 4/D. The vector field is tangent to the
+two radial faces, and the remaining flux is nonnegative.
+
+(III) s<x<T<y. Put u=x-s, v'=y-T. Here W=k1(x)k2(y),
+k1(x)=a1(B1-u) and k2(y)=a2 B1 (1-v'/C1). Conditional on u, the
+density in v' is proportional to (1-v'/C1)(B1-u+v') exp(-D v')
+on [0,C1]. The first decreasing cutoff, extended by zero, can
+only decrease means under the exponential and the shape-two
+gamma distributions. Their mixture has mean at most 2/D.
+If B1<=1, the claim on this piece follows from u<=B1. If B1>=1,
+its total first offset moment is at most a constant times
+a1 a2 exp(-2Ds) B1^2(1+B1)^2 exp(-D B1). To see this, bound
+B1-u by B1, 1-v'/C1 by one, B1-u+v' by B1+v' and the offset
+u+B1+v' by 2B1+v'. Integrate the exponentials in u,v' over
+[0,infinity). The total mass of (II) is at least a constant times
+a1 a2 exp(-2Ds) B1, by integrating on 0<u<1/4, 1/2<v'<3/4.
+Thus the contribution of (III) divided by the entire mass is
+uniform because D is bounded below.
+
+These pieces exhaust the support up to null sets, and each bound
+is independent of the time gaps. Also mu_1+mu_2-2s is bounded in the
+present case, by the first bound and A1 bounded. This proves (2).
+
+3. An exact inverse coordinate for the middle rate.
+
+From the exact raw values form the positive curvatures
+C_i=2 L[triple i], where brackets are second divided differences.
+Hermite–Genocchi gives C_i=integral k_i(t) L''(t) dt. Set
+R=log(C2/C1), R0(D')=log[Z_2(D')/Z_1(D')]. Its D' derivative is -d(D'),
+so it is strictly decreasing for all D'>0. Define Dhat as the unique
+solution R0(Dhat)=R. On the prior box it exists at sufficiently large r.
+Indeed the ratio L''(t)/exp(-(D+delta)t) is increasing and the
+ratio with exp(-(D-delta)t) is decreasing for
+delta=sup_(t>=r)|partial_t log(1+e(t))|. Apply stochastic dominance
+from (1) to these ratios to obtain
+R0(D+delta)<=R<=R0(D-delta). Thus |Dhat-D|<=C eta_r.
+
+For each smooth law parameter j, write hat E_i for the normalization
+by exp(-Dt)(1+e(t)), and hat d for the resulting difference of means.
+An exact derivative of the ratio is
+
+ partial_j R = -(partial_j D) hat d +
+            (hat E_2-hat E_1) [partial_j e/(1+e)].
+
+The time Lipschitz constant of the function in brackets is O(eta_r).
+Formula (1) therefore bounds the last term by C eta_r hat d, while
+hat d/d(D)=1+O(eta_r) by the same formula. Estimate (2) and the already
+established |Dhat-D| bound give d(Dhat)/d(D)=1+O(eta_r). Differentiate
+the exact implicit equation, whose derivative never vanishes, to get
+
+ ||Dhat-D||_(C^1) <= C eta_r.                                 (3)
+
+The rate law is kept relative to its mean-difference derivative,
+so nearly coalescing queries do not introduce inverse-gap constants.
+
+4. Exact coordinate for amplitude and the full inverse.
+
+Set lhat=[L(T)-L(U)]/(U-T), Ahat=L(T)+T lhat, zhat=lhat+Dhat,
+and Bhat=log C1-log Z_1(Dhat)-2 log Dhat. The first two coordinates
+are exponentially close to l,A in C^1 by the secant estimates in
+the companion proof. From the variance identity,
+
+ Bhat-B0=2(log D-log Dhat)+log Z_1(D)-log Z_1(Dhat)
+         + log(1+E_(1,exp(-D .)) e).
+
+The last logarithm is O(eta_r) in C^1 by differentiating the tilted
+mean. Its covariance with t equals the covariance with t-r and hence
+has absolute value <=2 eta_r E(t-r)<=C eta_r. The first logarithmic
+difference is O(eta_r) in C^1. For the Z_1 term, partial_D log Z_1
+is -mu_1=-r+O(1), and its second derivative is the uniformly
+bounded variance. Thus the term has C^1 norm O((1+r) eta_r), which
+is exponentially small, with a possibly smaller positive exponent.
+We have proved uniformly in all four ages
+
+ ||(lhat,Ahat,zhat,Bhat)-(l,A,z,B0)||_(C^1) <= C exp(-c' r).    (4)
+
+This is an exact transformation of the four raw readings on its image.
+Given the four estimated coordinates, obtain Dhat=zhat-lhat,
+C1=exp(Bhat) Dhat^2 Z_1(Dhat), C2=C1 Z_2(Dhat)/Z_1(Dhat).
+Recover L(T),L(U) from the secant data, then L(s) from C2 and
+L(r) from C1 by solving the second divided differences. Explicitly,
+L(s)=L(T)+(T-s)[lhat+(U-s) C2/2], and
+L(r)=L(s)+(s-r)[(L(s)-L(T))/(T-s)+(T-r) C1/2].
+All steps are smooth and invertible locally, with no quantitative
+lower bound on the raw output Jacobian required. The exact Jacobian
+factor of this transformation cancels on fixed-raw-answer fibres.
+
+5. Causal prior bound and target variation.
+
+Use theta=(l,A,z,B0), with b free. Then w=exp A, v=exp(A+B0),
+p=1-w-v. The original uniform box prior on (l,z,b,w,v) has positive
+smooth density in the new chart, bounded above and below on a
+fixed small product theta-box and b-interval centered at the
+prior's interior central point. In that box p has a fixed positive
+lower bound. Its restricted mass is a positive fixed part of the
+same pre-seed prior. Equation (4) makes the four-output coordinate
+map theta+E(theta,b), with uniform C^1 error tending to zero as
+S0 increases. For every fixed list and every y in the half-radius
+output box it has the complete fibre theta=theta_y(b) over the
+whole b-interval, by contraction. Its theta Jacobian determinant
+is bounded above and below, ||theta_y-y||=O(exp(-c' S0)), and
+||partial_b theta_y||=O(exp(-c' S0)). Inputs in the quarter-radius
+theta-box reach the inner output box for every legal list.
+
+At a fixed seed use sequential coarea for the exact causal queries,
+as in Theory Sections 104,108 and companion proof Section 6. Mass and
+any k<=4 distinct exponential readings are submersive on the
+interior three-node chart by the exponential-polynomial double-zero
+argument. Earlier answers fix the next age even for a merely
+measurable policy. The product of successive coarea Jacobians is
+the fixed-list normal Jacobian by Gram–Schmidt. Every point on the
+exact graph yields the same chronological transcript, inductively
+from its raw answers. On that graph the determined output
+transformation Jacobian depends only on the fixed raw answers
+and ages. It cancels in the normalized conditional density of b,
+which is bounded above and below on the whole b-interval.
+The set of such transcripts has fixed positive probability from
+the quarter-radius set. This establishes the conditional-density
+statement almost everywhere, for each fixed seed. The prior
+itself is independent of the policy, seed and epsilon.
+
+The first moment mu=w l+v z+p b has derivative p at fixed theta.
+On the exact graph, the first derivatives of mu on the compact
+box and the small derivative of theta_y show d mu/db >= p_min/2
+for S0 sufficiently large. The exact target
+R_epsilon=integral (a+epsilon x)^(-1) dnu(x) has the expansion
+1/a-epsilon mu/a^2+O(epsilon^2) in C^1 on the compact chart.
+Along the exact graph its derivative in b has absolute value
+at least c epsilon and fixed sign at sufficiently small epsilon.
+The conditional density bounds then imply error at least
+c' epsilon for any constant-on-transcript report. For example,
+compare the first and last quarters of the fixed b interval,
+using their fixed positive masses and target gap c'' epsilon.
+Average over the inner-output transcripts and restricted prior.
+The original physical matrix and dissipation transfers are the
+same as in the companion theorem's Section 2.
+
+Repeated readings are replayed from their previous exact values
+and add no information. A policy with repeats or early stopping
+can be simulated and padded by distinct ages from a fixed
+countable list of legal late times. The lower bound for exactly
+four distinct reads therefore applies to at-most policies.
+The constant report 1/a gives upper error C epsilon on all
+probability laws on [0,1]. Every lower-bound step used uniform
+constants for all r>=S0, so a higher prescribed finite lower
+floor for the ages preserves the result.
+
+Scope: arbitrary four late ages in the same q=3 model. The full
+four arbitrary mixed early/intermediate/late question still
+requires a common treatment across its time windows. This draft
+requires independent checking before theory publication.
+```
+
+$\square$
+
+## 114. Source and scope of the append
+
+The proof replaces the Class A separation condition of §109 using the ratio of overlapping logarithmic-curvature divided differences, with a uniform estimate for the derivative of the ratio. The physical reduction and coarea arguments retain the attribution of §§99, 104, 107 and 111.
+
+The mathematical proof and its independent audit have SHA-256 digests `f126b2c3d8cc7b0ecd136442a54f7c7511f33bb406628183de84800029894299` and `ff538ea7303afa6de656d58c22612acc23baa2d908ad412798f93f2080ea5e2a`. Arbitrary early and intermediate mixed ages remain a separate research target.
+
+## 追加锚（本行以下为增补区）
