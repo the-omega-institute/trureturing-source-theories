@@ -1,0 +1,149 @@
+**theorem 1290.1 (coherent and centered pressure laws).** Equal environmental Gibbs laws admit an explicit coherent pressure bound and the sharp centered critical coefficient. A physical product trial attains the coherent law with a retained marginal that fails to commute with its fixed reference.
+
+Proof.
+
+```text
+Pressure crossover when both sectors share their conditional Gibbs law
+
+In the physical retained-qubit setting of Theory XXIV §§1276–1286,
+use the common support S=C^2 tensor E, with both sectors having the
+same faithful Gibbs density g on E. Their values differ by d>=0.
+After subtracting the first sector value v_0, the actual pressure
+with cross block sC is
+    W(s,d)=max_x [Tr x(sJ-dE_1)-D(x||Tx tensor g)],
+    J=[0,C;C*,0],       E_1=|1><1| tensor I_E.                  (1)
+T denotes the actual partial trace and P=Tx may have coherence.
+The identity follows from S(x)-S(Tx)+Tr[x(I tensor log g)]
+being minus the displayed relative entropy. Write
+    gamma=Tr(g C),  M=||C||,
+    lambda(s,d)=(sqrt(d^2+4s^2 |gamma|^2)-d)/2.
+
+Exact bounds and coherent crossover. For every d>=0 and s>=0,
+    lambda(s,d) <= W(s,d) <= lambda(s,d)+s^2 M^2/2.             (2)
+These bounds are uniform over the spectra, ranks and dimension
+within the stated support. If gamma is bounded away from zero,
+M is bounded, and d tends to zero as s tends to zero, then
+W(s,d)~lambda(s,d), uniformly across all gap ratios d/s.
+For d/s->c<infinity the leading coefficient in W/s is
+(sqrt(c^2+4|gamma_*|^2)-c)/2 whenever gamma->gamma_*. For
+d/s->infinity the leading law is s^2 |gamma|^2/d. The attained
+source for the lower bound in (2) has actual coherent retained
+state in the top eigenspace of [0,s gamma;s conjugate(gamma),-d]
+and environmental density g.
+
+Proof. For each x let P=Tx. Split its linear objective into the
+expectation against P tensor g and the remaining cross term
+s Tr J(x-P tensor g), since E_1 has the same expectation.
+The first part is at most lambda(s,d) by the two-by-two
+Rayleigh principle. The support inclusion of x in that of
+P tensor g follows from positivity and its actual marginal.
+Pinsker and the bound on ||J|| give
+   s Tr J(x-P tensor g)-D(x||P tensor g)
+      <= s M u-u^2/2 <= s^2 M^2/2,
+where u=||x-P tensor g||_1. For the lower bound choose the
+product source at the maximizing actual retained state of the
+two-by-two matrix. Finally lambda=2s^2 |gamma|^2/
+(sqrt(d^2+4s^2|gamma|^2)+d), so the error s^2 is relatively
+small under the displayed assumptions.
+
+Vanishing coherent pairing. Suppose gamma=0 exactly, M bounded,
+and d/s^2 tends to c>=0 finite. For fixed finite sector
+dimensions, g->g_* and C->C_* with C_*!=0 and g_*>0, put
+    kappa_*(q)=sum_(i,j) |(C_*)_ij|^2
+                  L((1-q)a_i,q a_j)
+in the eigenbasis of g_*; L is the logarithmic mean of
+petz/proof.txt. Then
+    lim W(s,d)/s^2 = max_(0<=q<=1) [kappa_*(q)-c q].             (3)
+This matches the orthogonal-sector critical variational expression
+on the same Gibbs data, even though physical retained coherence
+is available. A family of supported true Gibbs sources attains it.
+
+Proof. For any retained density Q_a one has the exact identity
+    D(x||Q_a tensor g)=D(x||Tx tensor g)+D(Tx||Q_a)
+when the terms on the left are finite. Hence the supremum
+over Q_a of minus the left side recovers minus the actual first
+term. Swap this supremum with the one over the source and
+apply the Gibbs variational formula on the chosen support:
+    W(s,d)=log sup_(Q_a) Tr exp[log(Q_a tensor g)+sJ-dE_1].
+For a singular Q_a the expression means compression of the
+finite field to its supported joint subspace. Equivalently
+it is the finite-matrix faithful limit. The entropy support
+identity also proves that any maximizing auxiliary has the
+true retained marginal at an associated optimizing source.
+
+Uniformly in faithful Q_a and g, the Duhamel trace expansion
+of petz/proof.txt works with ||sJ-dE_1||<=sM+d. The normalized
+base partition is one. The linear terms are zero for J
+because gamma=0, and -d(Q_a)_11 for E_1. All quadratic terms
+involving E_1 have magnitude O(s d+d^2). Thus the objective is
+    -d(Q_a)_11 +s^2 B(Q_a) + O_M(s^3+s d+d^2),
+where
+    B(Q_a)=(1/2) int_0^1 Tr[(Q_a tensor g)^(1-u) J
+                                   (Q_a tensor g)^u J] du.
+The formula passes to singular Q_a by regularization. The
+compressed Gibbs limit follows as in (5), and the integral
+is continuous by dominated convergence for interior u and
+bounded Schatten trace pairing. Taking the logarithm only
+adds O(s^4) when d=O(s^2).
+
+The function B is concave in Q_a, by Lieb's trace concavity
+theorem (joint concavity of Tr K* A^u K B^(1-u) for 0<u<1)
+applied with both arguments Q_a tensor g and K=J.
+It is invariant under conjugation of Q_a by diag(1,-1),
+because the lifted conjugation sends J to -J. Averaging
+these two Q_a gives its diagonal part without changing
+(Q_a)_11 and without decreasing B. Therefore diagonal
+auxiliaries suffice for the leading variational coefficient.
+For Q_a=diag(1-q,q), the eigenbasis calculation in (1) of
+petz/proof.txt gives B(Q_a)=kappa_*(q) at the limiting data.
+Continuity and compactness on the two dimensional retained
+densities give (3). In fact the uniform estimate before
+taking the parameter limit uses the current g,C and has
+no spectral floor. A Gibbs source on the actual joint space
+at a diagonal optimizing auxiliary for this quadratic expression
+has original objective at least its Gibbs variational value,
+which proves attainment of the coefficient. At the fixed finite
+faithful limit the maximizing diagonal auxiliary is interior,
+by the strict concavity and endpoint logarithmic mean argument
+of petz/proof.txt.
+
+Actual noncommuting retained example for the coherent law.
+Take the same two-dimensional environment in both sectors.
+Fix Q=diag(q_0,q_1) with 0<q_i<1 and q_0!=q_1 and fix
+0<t<=2/3. Let g=diag(a,1-a), tau_0=diag(b,1-b), with
+0<a,b<1, b!=a and b sufficiently close to a. Choose
+tau_1(s)=diag(b_1(s),1-b_1(s)), with b_1(s) between a
+and b, so that D(tau_0||g)-D(tau_1(s)||g)=d(s) for any
+prescribed sufficiently small d(s)>=0. This is possible by
+strict monotonicity along the Bernoulli parameter between a
+and b. The actual reference is sigma=diag(q_0 tau_0,q_1 tau_1).
+Set the diagonal sector witness blocks to
+    D_i = [log g-log tau_i+D(tau_i||g)I]/t.
+Their conditional means vanish and their norms are less than
+one by choosing b close to a. Set the cross witness block
+to (s/t) C_s with
+    C_s=diag(sqrt((1-b)(1-b_1)), -sqrt(b b_1)).
+Its true ordinary recovered adjoint block vanishes because
+Tr sqrt(tau_1) C_s sqrt(tau_0)=0 after cancellation of the
+retained scalar weights. The same adjoint is zero in both
+diagonal blocks by their means. The actual centered witness
+can therefore be this full Hermitian contraction for small s.
+Its K field has exactly diagonal log g+D(tau_i||g)I and
+cross s C_s, so it realizes the gap and Gibbs support used
+above. Also gamma(s)=Tr g C_s -> a-b!=0.
+The attaining product trial in (2) has a nonzero off-diagonal
+retained entry at every positive s and finite d, so its actual
+P fails to commute with the fixed true Q. The ordinary map
+and benchmark are those of this sigma. This proves the
+quadratic-to-linear crossover in a real noncommuting input
+sector of the original pressure, without allowing an
+independently assigned auxiliary marginal to be used as P.
+
+Scope. The formulas concern equal conditional Gibbs laws.
+The pressure of general unequal overlapping Gibbs laws
+at a closing gap and the universal coefficient-six bound
+remain open.
+```
+
+$\square$
+

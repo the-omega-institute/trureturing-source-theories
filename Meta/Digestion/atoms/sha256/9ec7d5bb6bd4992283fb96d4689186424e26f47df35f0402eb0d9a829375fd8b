@@ -1,0 +1,117 @@
+**theorem 1292.1 (uniform pressure through bounded logarithmic displacement).** If the centered conditional Gibbs log difference and coherent pairing are both of order $s$ and the gap is of order $s^2$, an actual-qubit BKM variational coefficient gives the pressure with uniform $O(s^3)$ error. The estimate permits variable environmental dimension and arbitrarily small positive eigenvalues. An actual ordinary Petz family realizes such concurrent collapse at fixed retained reference.
+
+Proof.
+
+```text
+Uniform pressure at coalescing and collapsing overlapping Gibbs laws
+
+Use the physical full-support retained qubit and actual partial trace of
+common-environment.txt, with diagonal fields log g_0, log g_1-d and
+cross field s C. Let g=g_0 and suppose, on the actual environmental
+support, log g_1-log g=s A-psi I where Tr g A=0 and ||A||<=M.
+For every s this is equivalent to centering the actual logarithmic
+difference. The normalization is psi=log Tr exp(log g+sA).
+Assume ||C||<=M, d=s^2 c_s with 0<=c_s<=M, and
+gamma=Tr g C=s b_s with |b_s|<=M. The common support dimension can
+vary and neither Gibbs matrix needs a uniform eigenvalue floor.
+
+For a density rho and a Hermitian Y on its ambient space set
+    B_rho(Y)=(1/2) int_0^1 Tr rho^(1-u) Y rho^u Y du.
+The integral on singular rho uses the supported powers for 0<u<1.
+Put J=[0,C;C*,0], E_1=|1><1| tensor I_E, and let
+    G(Q)= 2 Re(Q_10 b_s)
+          -Q_11 (c_s+B_g(A))
+          +B_(Q tensor g)(J+|1><1| tensor A).                    (1)
+The ordinary supported pressure excess over the first sector is
+    W_s = s^2 max_(Q density on C^2) G(Q) + O_M(s^3).           (2)
+The error is uniform in the dimension, spectra, and variation of
+A and C. A Gibbs source using any auxiliary maximizer in (2) attains
+(2) to the same error in the actual source objective. If the data in
+fixed finite dimension converge, including b_s and c_s, ordinary
+continuity of (1) gives the exact limiting coefficient, including
+singular limiting g.
+
+Proof. The relative entropy variational identity for the actual
+partial trace gives
+    W_s=log sup_Q Tr exp(log(Q tensor g)+sY-(psi+d)E_1),
+    Y=J+|1><1| tensor A.
+Indeed the auxiliary variation is exact by
+D(x||Q tensor g)=D(x||Tx tensor g)+D(Tx||Q).
+At a singular Q, compress the finite fields to supp(Q) tensor E.
+This equals the faithful limit by the Gibbs principle and compactness:
+components outside supp(Q) receive a diverging negative penalty. The
+actual source at any Q gives at least its auxiliary value, because
+subtracting D(Tx||Q) is what enters the auxiliary variational form.
+
+For any trace-one positive rho, Schatten Holder on the Duhamel
+simplex gives a uniform remainder O(||F||^3) after the quadratic
+term of Tr exp(log rho+F), for ||F|| small. The quadratic coefficient
+is B_rho(F), by cyclicity followed by averaging the simplex weight
+1-u with u. The bound extends to singular rho by the just-described
+compression limit and dominated convergence of the integrand.
+Applying it to rho=g and F=sA first gives psi=s^2 B_g(A)+O_M(s^3)
+since Tr g A=0. In the joint partition let F=sY-(psi+d)E_1.
+The quadratic terms involving (psi+d)E_1 are O_M(s^3), by the
+same Schatten estimates. The linear term is
+    s Tr(Q tensor g)Y - (psi+d)Q_11
+       = 2s Re(Q_10 gamma) - (psi+d)Q_11.
+This is O_M(s^2). Substitute psi and gamma to obtain the joint
+partition 1+s^2 G(Q)+O_M(s^3). Taking its maximum and logarithm
+gives (2) since G is uniformly bounded. The Gibbs source at an
+auxiliary maximizer has objective at least the corresponding log
+partition. This gives physical attainment even when the auxiliary
+is singular or differs from the actual marginal. In fixed dimension
+B_rho is continuous on the whole density set: each interior-u
+integrand is continuous, bounded uniformly by ||Y||^2, and dominated
+convergence applies. Compactness in Q gives continuity of the maximum.
+
+Relationship to the two neighboring laws. For diagonal Q=diag(p,q),
+the cross terms between J and the A perturbation vanish by block
+parity, B_(Q tensor g)(|1><1| tensor A)=q B_g(A), and (1) reduces
+to the sector logarithmic-mean term minus c_s q. For A=0 and b_s=0,
+the phase-conjugation and Lieb concavity argument of
+common-environment.txt proves that this diagonal restriction is
+sufficient. For general A or b_s the formula includes the actual
+competition with retained coherence on precisely the s^2 scale.
+It avoids dividing by the strict BKM loss between the two sectors,
+which can tend to zero in this joint limit. The condition controlling
+the collapse is the bounded centered logarithmic displacement,
+not any lower bound on the density eigenvalues.
+
+Actual realization with fixed retained reference and no spectral floor.
+Take u(s)=exp(-s^(-3)) and define commuting conditional densities on
+the same three-level environment by
+    g_0=(1-u) diag(a,1-a) direct sum u,
+    g_1=(1-u) diag(a+alpha s,1-a-alpha s) direct sum u,
+for fixed 0<a<1 and real alpha!=0. Fix any c>=0. For small s, choose
+tau=(1-u) diag(b,1-b) direct sum u by
+    D(tau||g_0)-D(tau||g_1)=c s^2.
+This equation is affine in b with slope
+(1-u) log[(a+alpha s)(1-a)/(a(1-a-alpha s))].
+It has a unique solution
+    b=a+s[alpha/2+c a(1-a)/alpha]+o(s).
+This follows by expanding the value at b=a to order s^2 and the
+displayed slope to order s. Hence b lies in (0,1).
+Fix faithful retained Q_ref and t_0 in (0,2/3], and take the
+actual product reference Q_ref tensor tau. The diagonal witness
+blocks are [log g_i-log tau+D(tau||g_i)I]/t_0 and the cross
+witness is (s/t_0) C with C=diag(1-b,-b,0).
+All ordinary Petz adjoint blocks vanish because the tau means
+are zero. The block witness is a contraction for small s because
+the diagonal blocks are O(s) in norm, including on the rare
+coordinate where the log terms cancel. The centered tilted field
+has exactly the two conditional Gibbs blocks, gap d=c s^2 and
+the actual cross field sC. The centered log change is bounded
+by O(s), including on the rare coordinate. Meanwhile
+    Tr g_0 C / s -> -alpha/2-c a(1-a)/alpha.
+Thus (2) applies to a physical example with simultaneously
+coalescing Gibbs laws, closing gap and a vanishing spectral
+floor faster than any power. The proof of (2) does not require
+this commuting example.
+
+The large-log-displacement regime and relative accuracy below
+order s^3 on arbitrary overlapping supports remain open.
+```
+
+$\square$
+
