@@ -1,0 +1,75 @@
+**theorem 1244.1 (exact product-block debit for an arbitrary supported source).** Let $E=E_h\oplus\bigoplus_iE_i$, $r=\dim E_h$, and suppose only the actual reference has the form
+
+$$
+\sigma=B_h\oplus\bigoplus_i(B_i\otimes\tau_i),
+\qquad B_i=q_i b_i,\quad q_i>0,\quad
+\operatorname{Tr}B_h+\sum_iq_i=1,
+\tag{1244.2}
+$$
+
+where $b_i,\tau_i$ are densities and $B_h$ is an arbitrary positive head on $R\otimes E_h$. Let $\rho$ be any normalized density with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$, including arbitrary within-sector correlations, unmatched sector masses and arbitrary positive-compatible cross-sector/head coherences. Put $A_h=\Pi_h\rho\Pi_h$, $X_i=\Pi_i\rho\Pi_i$ and $A_i=\operatorname{Tr}_{E_i}X_i$. Environmental measurement $M$ keeps the head and traces each $E_i$ to a flag, giving $\rho_M=A_h\oplus\bigoplus_iA_i$, $\sigma_M=B_h\oplus\bigoplus_iB_i$. Let
+
+$$
+\rho_0=A_h\oplus\bigoplus_i(A_i\otimes\tau_i),
+\qquad \chi=D(\rho\Vert\rho_0),\qquad S=\sum_iH(A_i\Vert B_i).
+\tag{1244.3}
+$$
+
+Then $\chi$ is finite, $\rho_0$ has the actual $P$, and
+
+$$
+D(\rho\Vert\sigma)=\chi+D(\rho_M\Vert\sigma_M),
+\qquad \Delta_M=\Delta-\chi\ge0.
+\tag{1244.4}
+$$
+
+For every $0<t\le1$ there is one environmental $C=\mathrm{id}_R\otimes T$ with output environment dimension at most $r+\widehat K(t)$ and one common completed joint CPTP decoder $\mathcal D$ such that the actual outputs satisfy
+
+$$
+\begin{aligned}
+P_C&=P,&Q_C&=Q,&Y_C&=\sqrt{C\sigma}(L\otimes I)\sqrt{C\sigma},\\
+\mathcal D(C\sigma)&=\sigma,&\mathcal D(Y_C)&=Y,\\
+\|\rho-\mathcal D(C\rho)\|_1&\le\sqrt{2\chi}+t\sqrt S,&
+e_C&\ge e-\sqrt{2\chi}-t\sqrt S,&
+0\le\Delta_C&\le\Delta-\chi.
+\end{aligned}
+\tag{1244.5}
+$$
+
+The exact reference/return recovery holds simultaneously for every positive retained multiplier, with a partition and decoder independent of it. The whole head dimension is charged. A supplied $S\le S_{\max}$ also permits $r+K(t,S_{\max})$.
+
+Proof. The reference support gives $\operatorname{supp}X_i\subseteq\operatorname{supp}B_i\otimes\operatorname{supp}\tau_i$ and $\operatorname{supp}A_i\subseteq\operatorname{supp}B_i$. Positivity also confines $X_i$ to its retained marginal support: a zero marginal vector gives a positive diagonal compression of trace zero and therefore zero rows and columns in the positive square root. Thus $\operatorname{supp}X_i\subseteq\operatorname{supp}A_i\otimes\operatorname{supp}\tau_i$. The pinching inequality $\rho\le m\,\operatorname{Pinch}\rho$ for the finite number $m$ of sectors now shows $\operatorname{supp}\rho\subseteq\operatorname{supp}\rho_0\subseteq\operatorname{supp}\sigma$.
+
+On each tail support, $\log(A_i\otimes\tau_i)-\log(B_i\otimes\tau_i)=(\log A_i-\log B_i)\otimes I$. Pairing with the actual $X_i$ leaves $D(A_i\Vert B_i)$; the head contributes $D(A_h\Vert B_h)$, and cross-sector entries do not pair with block-diagonal logarithms. Therefore
+
+$$
+D(\rho\Vert\sigma)-D(\rho\Vert\rho_0)
+ =D(A_h\Vert B_h)+\sum_iD(A_i\Vert B_i)
+ =D(\rho_M\Vert\sigma_M).
+\tag{1244.6}
+$$
+
+All $p_i\log(p_i/q_i)$ terms remain, and the unequal-trace head term has no presumed sign. The environmental product decoder $\mathcal D_M$ keeps the head, reads flag $i$, and prepares $\tau_i$, sending $Z_i$ to $Z_i\otimes\tau_i$. It is CPTP on all matrices after discarding output-sector coherences, and sends $\rho_M$ to $\rho_0$ and $\sigma_M$ to $\sigma$. Both stages preserve the retained partial trace. Subtracting $D(P\Vert Q)$ in (1244.6) and applying DPI to the entire normalized measured pair proves (1244.4).
+
+For $p_i=\operatorname{Tr}X_i>0$, let $\nu_i=\operatorname{Tr}_R(X_i/p_i)$. The same logarithm calculation gives the nonnegative decomposition
+
+$$
+\chi=D(\rho\Vert\operatorname{Pinch}\rho)
+ +\sum_{p_i>0}p_i\left[I(R:E_i)_{X_i/p_i}+D(\nu_i\Vert\tau_i)\right],
+\qquad I(R:E)_x=D(x\Vert x_R\otimes x_E).
+\tag{1244.7}
+$$
+
+Thus source masses pay coherence, correlation and environmental mismatch. Product square roots show $\mathcal D_M(Y_M)=Y$ for every multiplier. Apply Theorem 1243.1 to the actual $A_i,B_i$, extend its $G,J$ by the head identity, and set $C=GM$, $\mathcal D=\mathcal D_MJ$. Then $\|\rho_0-\mathcal D(C\rho)\|_1\le t\sqrt S$. Pinsker on normalized $\rho,\rho_0$ gives $\|\rho-\rho_0\|_1\le\sqrt{2\chi}$. Triangle inequality and decoder contraction yield $e\le\sqrt{2\chi}+t\sqrt S+e_C$. DPI gives $0\le\Delta_C\le\Delta_M$. Direct environmental Kraus matrices are the head inclusion and $|g(i)\rangle\langle e_{ia}|$ for a basis of each $E_i$, with unused reference-zero subspaces assigned as above. Their adjoint products sum to $I_E$, and the final output has dimension $r+k$; no intermediate flag register is retained for free.
+
+In particular, a phase-invariant controlled reference is covered with an arbitrary supported source. If $W_j=F_j\otimes I+G_j\otimes V_j$, where $F_j,G_j$ are orthogonal rank-one retained projections summing to $I$, $V_j=\sum_l z_{jl}\Pi_{jl}$ is unitary and $[\tau_j,V_j]=0$, put $w_{jl}=\operatorname{Tr}\tau_j\Pi_{jl}$ and $U_{jl}=F_j+z_{jl}G_j$. Then
+
+$$
+q_jW_j(b_j\otimes\tau_j)W_j^*
+ =\bigoplus_{l:w_{jl}>0}q_jw_{jl}(U_{jl}b_jU_{jl}^*)\otimes
+       \frac{\Pi_{jl}\tau_j\Pi_{jl}}{w_{jl}}.
+\tag{1244.8}
+$$
+
+This is exactly (1244.2) after refinement. The actual refined source phase masses, conditional retained states, internal correlations and cross-phase/species/head coherences remain arbitrary; $S$ is computed from those actual refined outputs. No common conditional source state or prescribed phase weights are imposed. A common environmental unitary change of coordinates can be included in the encoder. This completes the proof.
+

@@ -1,0 +1,89 @@
+**theorem 1245.1 (unmatched species masses in the coherent measurement fibre).** Keep the actual definitions (1244.1), let $E=E_h\oplus\bigoplus_jE_j$, $r=\dim E_h$, and let
+
+$$
+\sigma=B_h\oplus\bigoplus_j q_jW_j(b_j\otimes\tau_j)W_j^*,
+\quad W_j=F_j\otimes I+G_j\otimes V_j,
+\quad V_j=\sum_l z_{jl}\Pi_{jl},\quad U_{jl}=F_j+z_{jl}G_j,
+\quad w_{jl}=\operatorname{Tr}\tau_j\Pi_{jl},
+\tag{1245.1}
+$$
+
+with normalized full reference, arbitrary positive head $B_h$ on $R\otimes E_h$, $q_j>0$, density $b_j,\tau_j$, and retained projections as in (1244.8), now allowing $[\tau_j,V_j]\ne0$. The actual normalized source $\rho$, with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$, has head $A_h$ and diagonal species blocks $p_jW_jx_jW_j^*$, where $p_j\ge0$ may differ from $q_j$ and $x_j$ is a density when $p_j>0$. Arbitrary positive-compatible cross-head/species coherences are allowed. For each $p_j>0$, require a qubit density $a_j$ supported on $b_j$ such that
+
+$$
+\operatorname{Tr}_{E_j}\left[(I\otimes\Pi_{jl})x_j(I\otimes\Pi_{jl})\right]
+       =w_{jl}a_j\quad\text{for every }l.
+\tag{1245.2}
+$$
+
+Put $a_j=b_j$ at $p_j=0$, and define
+
+$$
+\rho_0=A_h\oplus\bigoplus_jp_jW_j(a_j\otimes\tau_j)W_j^*,
+\quad\chi=D(\rho\Vert\rho_0),\qquad
+S=\sum_jq_jg(p_j/q_j)+\sum_jp_jD(a_j\Vert b_j).
+\tag{1245.3}
+$$
+
+For spectral measurement $M_s$ keeping the head and tracing each phase subspace to a flag, $\chi$ is finite and $\Delta_s=\Delta-\chi\ge0$. All reconstruction, exact recovery and dimension conclusions (1244.5) hold, with this $S$ and $r+\widehat K(t)$. The common decoder recovers the genuine return for every positive multiplier. The reference may be coherent and environmentally irreducible inside a species; removal of (1245.2) is not asserted.
+
+Proof. Summing (1245.2) gives $\operatorname{Tr}_{E_j}x_j=a_j$. The actual measured blocks are
+
+$$
+(M_s\rho)_{jl}=p_jw_{jl}U_{jl}a_jU_{jl}^*,
+\qquad (M_s\sigma)_{jl}=q_jw_{jl}U_{jl}b_jU_{jl}^*.
+\tag{1245.4}
+$$
+
+Their generalized entropy sum is exactly (1245.3): the shared phase factor cancels in the mass ratio and $\sum_lw_{jl}=1$. At $p_j=0$ the summand is $q_j$. Zero-$w$ outcomes have zero reference and source output by supportedness and can be removed, with the environmental channel completed on their unused subspaces.
+
+The joint spectral decoder, with head identity and all flag coherences discarded, is
+
+$$
+\mathcal D_s(Z)|_{E_j}
+ =W_j\left[\sum_{l:w_{jl}>0}U_{jl}^*Z_{jl}U_{jl}\otimes
+ \frac{\sqrt{\tau_j}\Pi_{jl}\sqrt{\tau_j}}{w_{jl}}\right]W_j^*.
+\tag{1245.5}
+$$
+
+Every prepared environmental matrix is positive of trace one; thus this is a CPTP decoder on all inputs. It sends the actual measured source to $\rho_0$ and the reference to $\sigma$. Moreover
+
+$$
+W_j^*(L\otimes I)W_j=\sum_lU_{jl}^*LU_{jl}\otimes\Pi_{jl}.
+\tag{1245.6}
+$$
+
+Inserting the genuine measured return with block $q_jw_{jl}U_{jl}\sqrt{b_j}U_{jl}^*LU_{jl}\sqrt{b_j}U_{jl}^*$ into (1245.5) gives $\mathcal D_s(Y_s)=Y$ for every $L\succeq0$. This uses no forward-return transport identity.
+
+The marginal support argument of §1244 applied to $x_j$, conjugated by $W_j$, together with sector pinching gives $\operatorname{supp}\rho\subseteq\operatorname{supp}\rho_0\subseteq\operatorname{supp}\sigma$. In controlled coordinates the logarithm difference is $[\log(p_ja_j)-\log(q_jb_j)]\otimes I$. Pairing with $p_jx_j$, using its actual retained marginal $a_j$, and including the actual unequal-trace head gives
+
+$$
+D(\rho\Vert\sigma)-D(\rho\Vert\rho_0)
+ =D(\rho_0\Vert\sigma)
+ =D(M_s\rho\Vert M_s\sigma).
+\tag{1245.7}
+$$
+
+All mass logarithms are retained. The actual $\rho$ and $\rho_0$ have the same measured outputs and hence the same $P$. This proves the exact true-loss debit. One also has $\chi=D(\rho\Vert\operatorname{Pinch}\rho)+\sum_{p_j>0}p_j[I(R:E_j)_{x_j}+D((x_j)_{E_j}\Vert\tau_j)]$, where the pinching is across the head and species. Apply Theorem 1243.1 to (1245.4) and compose with (1245.5). Pinsker, contraction and DPI prove (1244.5). Direct environmental Kraus matrices $|g(j,l)\rangle\langle e_{jla}|$, together with the head inclusion, give output dimension $r+k$. This proves the theorem. In the commuting case, (1244.8) gives the stronger arbitrary-source conclusion without (1245.2).
+
+The following exact boundary fixture shows why the coherent fibre cannot simply be dropped. Take retained and environmental qubits, no head, $0<a<1$, and Pauli matrices $X,Z$. Put
+
+$$
+b=(I+X/2)/2,\quad\tau=(I+aX)/2,\quad
+W=|0\rangle\langle0|\otimes I+|1\rangle\langle1|\otimes Z,
+\quad \sigma=W(b\otimes\tau)W^*,\quad
+\rho=W(b\otimes|0\rangle\langle0|)W^*.
+\tag{1245.8}
+$$
+
+The reference is faithful and the source supported, with $P=b$, $Q=I/2$. Environmental $Z$ measurement has reference phase probabilities $(1/2,1/2)$ and source probabilities $(1,0)$, violating (1245.2). Product logarithms give
+
+$$
+D(\rho\Vert\sigma)=\log2-\tfrac12\log(1-a^2),\qquad
+D(M_s\rho\Vert M_s\sigma)=\log2,\qquad
+\Delta-\Delta_s=-\tfrac12\log(1-a^2)<\infty.
+\tag{1245.9}
+$$
+
+But (1245.5) sends the source to $W(b\otimes|v\rangle\langle v|)W^*$ with $|v\rangle=\sqrt2\sqrt\tau|0\rangle$ normalized and $|\langle0|v\rangle|^2=(1+\sqrt{1-a^2})/2<1$. Thus $\operatorname{supp}\rho$ is not contained in the recovered-source support, and $D(\rho\Vert\mathcal D_sM_s\rho)=\infty$. At $a=3/5$ the source mass outside that support is exactly $1/10$. The measurement debit remains finite and exact reference/return recovery still holds. This reference has retained blocks including nonzero multiples of $\tau$ and $\tau Z$; a reducing environmental projection must commute with both, hence with $Z$ since $\tau$ is invertible, and with $X$. Only $0,I$ do. It is not a single product either, since $\tau\ne Z\tau Z$. Thus this is outside the product-block reference scope as well. The example disproves that particular arbitrary-source exact-debit inference; it neither obstructs every compressor nor supplies an above-six seed or a strict-six no-go theorem.
+

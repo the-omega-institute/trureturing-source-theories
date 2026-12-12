@@ -1,0 +1,21 @@
+## 1246. Actual entropy budgets and loss-relative strict-six transfer
+
+For either Theorem 1244.1 or Theorem 1245.1, let $M$ denote its first measurement. Both full measured states have trace one, so their head and tail trace corrections cancel exactly:
+
+$$
+D(M\rho\Vert M\sigma)=H(A_h\Vert B_h)+S,
+\qquad S\le\Delta-\chi+D(P\Vert Q).
+\tag{1246.1}
+$$
+
+In particular, for specified $B\ge1$, $D(P\Vert Q)\le(B-1)\Delta$ suffices for $S\le B\Delta$, even with an arbitrary nonzero head and unequal head masses. The budget $S\le B\Delta$ may instead be supplied directly. It is not inferred for all inputs.
+
+Write $A_t,B_t$ for the sums of the actual measured tail matrices and let $\Delta_{\rm er}$ be the true loss after keeping the head and erasing that measured tail to one flag. Direct-sum logarithms give
+
+$$
+\Delta_M-\Delta_{\rm er}=S-H(A_t\Vert B_t)\ge0.
+\tag{1246.2}
+$$
+
+If $A_t=B_t$, then $\Delta=\chi+S+\Delta_{\rm er}$ and $S\le\Delta-\chi$. Individual species or phase masses need not match. Without aggregate equality the generalized aggregate defect in (1246.2) must be retained.
+
