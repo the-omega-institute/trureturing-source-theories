@@ -1,0 +1,22 @@
+**corollary 239.2 (a strict physical even-clock value separator).** There are primitive thirteen- and twelve-vertex Alice controllers with the same original weights whose offline values, under all four start conventions, are respectively $11/28$ and $3/8$. The smaller controller is obtained by deleting one two-edge even cross-hub reflection path and its single interior vertex. Thus retaining that physical route increases the value by exactly $1/56$.
+
+Proof. In both controllers $G_T$ is $u\to v\to b\to c\to u$, with both $P,N$ at every position. In the larger $G_J$ take internally disjoint paths $A:u\to a_1\to a_2\to v$, $B:v\to d_1\to d_2\to u$, $E:v\to e\to u$, and $L:u\to f_1\to f_2\to f_3\to f_4\to u$. All nine internal vertices are new, and every reflection edge has label $J$. Delete $E$ and $e$ for the smaller graph. In either graph both supplied subgraphs are strongly connected, their intersection is exactly $\{u,v\}$, and the translation round of length four and retained reflection loop of length five at $u$ make their strongly connected union primitive. Bob's complete two-state graph is primitive too. These displayed paths are exactly the reflection first returns: each interior vertex has only its next reflection edge.
+
+Set $p=3$, $q=\sqrt2$, $R=3$, $W=6$, $t_P=3/4$, $t_N=-\sqrt2/4$, and $\rho=1/4$. Thus $p/q$ is irrational, $W\ge p+q$, $\lambda=\mu=0$, $h=1/4$ and $C_*=3/2$. In the original Bob source-row/destination-column convention the weights are exactly
+
+$$
+P=\begin{pmatrix}9/4&21/4\\9/4&-3/4\end{pmatrix},\quad N=\begin{pmatrix}-3\sqrt2/4&3-3\sqrt2/4\\3+\sqrt2/4&\sqrt2/4\end{pmatrix},\quad J=\begin{pmatrix}13/4&1/4\\1/4&13/4\end{pmatrix}.
+$$
+
+For every $k\ge0$ of residue $0,1,3$ modulo four, a pure translation skeleton followed by $A$ or $B$ gives $r(k)=3$. The minimum-clock arcs contain respectively the two-arc cycle $u\leftrightarrow v$, a loop at $u$, and a loop at $v$. For residue two no pure translation skeleton joins hubs, so every block needs an even excursion of cost at least two as well as a terminal odd excursion of cost at least three. The path $u\xrightarrow{T}v\xrightarrow{E}u\xrightarrow{T}v\xrightarrow{B}u$, with full translation rounds inserted initially, realizes $r(k)=5$ and a minimum-clock loop at $u$ for every such $k$. This proves the all-length cycle condition, including $k=0$. After deletion, residue two is impossible, while the other three residues and their minimum-clock cycles remain unchanged with $r(k)=3$.
+
+For $D=3a-b\sqrt2$ the translation allowance is $H(a,b)=D/4-(|D|-6)_+/2\le3/2$. In the larger graph, $k=0$ gives rate $1/4$, $k=1$ gives at most $3/8$, and $k=2$ gives at most $(3/2+5/4)/7=11/28$, with equality at $(a,b)=(2,0)$. For every $k\ge3$, with $r=r(k)\ge3$,
+
+$$
+H+r/4-(k+r)\frac{11}{28}\le\frac32-\frac{11k+4r}{28}\le-\frac3{28}<0.
+$$
+
+In the smaller graph $k=0$ again gives $1/4$, $k=1$ gives $3/8$, and every other admitted count has $k\ge3$, so $(H+3/4)/(k+3)\le(3/2+3/4)/6=3/8$. Theorem 239.1 therefore proves both exact values for arbitrary original walks and all starts, rather than only comparing candidate periods.
+
+Attainment keeps the even route between the two translations: the seven-edge word $PJJPJJJ$ follows $T,E,T,B$. From phase $-3$ its two $P$ steps pass through zero to $3$, the two intervening $J$ steps preserve phase, and the final three $J$ steps restore $-3$; its center gain is $11/4$. From the literal free Bob zero row at $u$, $j\ge1$ repetitions have terminal score $11j/4-3$. In the smaller graph $PJJJ$ follows $T,B$, has an eigenphase $-3/2$ and center gain $3/2$ in four edges. From actual zero its score after $j$ blocks is $3j/2-3/2$ for odd $j$ and $3j/2$ for even $j$; the reached phase closes over eight edges. Orientation lifts close over fourteen and eight edges respectively. The inherited bounded row comparisons and fixed legal Alice connectors transfer the rates to every prescribed start, charging their real durations. The difference is $11/28-3/8=1/56>0$, with no reward or time rescaling. $\square$
+

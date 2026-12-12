@@ -1,0 +1,16 @@
+## 239. Physical even excursions between different interface hubs
+
+Use the original offline game of Tom Meyerovitch and Aidan Young, *Rationality and computability of the covering radius for sofic shifts*, arXiv:2603.21449v1, §4 equation (6) and Question 6.1 (CC BY 4.0). Alice fixes her whole length-$n$ walk before Bob minimizes over all whole responding walks; both terminal vertices are free. The displayed formula places Alice in $H$ and Bob in $G$. Continue §237's supplied decomposition into strongly connected $G_T,G_J$, with nonempty hub set $S=V_T\cap V_J$, no other vertices or edges, and primitive union. Every physical edge has duration one; $G_J$ edges carry $J$, and each $G_T$ position permits both $P,N$. Bob has two vertices and all four transitions. In the notation of §§235,237,
+
+$$
+Q(d,t)=\begin{pmatrix}t+d/2&t+d/2+R\\t-d/2+R&t-d/2\end{pmatrix},\quad P=Q(p,t_P),\quad N=Q(-q,t_N),\quad J=\begin{pmatrix}\rho+R&\rho\\\rho&\rho+R\end{pmatrix},
+$$
+
+where $p,q,R>0$, $W=2R\ge L=p+q$ and $p/q$ is irrational. Put
+
+$$
+\lambda=\frac{qt_P+pt_N}{L},\quad h=\frac{t_P-t_N}{L},\quad\mu=\max\{\lambda,t_P-p/2,t_N-q/2\},\quad C_* =\begin{cases}|h|W,&|h|\le1/2,\\W/2,&|h|>1/2,\end{cases}\quad H(a,b)=(a+b)\lambda+h(ap-bq)-\tfrac12(|ap-bq|-W)_+.
+$$
+
+A reflection excursion is a positive-length first return to $S$ in $G_J$, with no interior hub. At either parity its endpoint may differ from its start: §237's even-return condition (E) is removed. A clock block from $u$ to $w$ consists of translations and even reflection excursions in any legal order, followed by one final odd reflection excursion to $w$. The prefix may be empty. Let $r_{uw}(k)$ be its minimum total number of reflection edges with exactly $k$ translations, or $\infty$ if absent; let $r(k)=\min_{u,w\in S}r_{uw}(k)$ and $\mathcal A=\{k\ge0:r(k)<\infty\}$. For each $k\in\mathcal A$, form $C_k$ on $S$ with $u\to w$ exactly when $r_{uw}(k)=r(k)$. Retain the all-length condition that every such $C_k$ contains a directed cycle. Thus $r(k)$ charges every even and odd reflection edge, including the even motion between distinct hubs.
+
