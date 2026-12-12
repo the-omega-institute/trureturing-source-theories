@@ -1,0 +1,13 @@
+**corollary 1228.2 (adaptive annuli: quadratic added cap).** For $0<a\le1$ the same conclusion holds with
+
+$$
+\begin{aligned}
+J&=\lceil\log_2(8/a)\rceil,\\
+K_{\rm ad}(a)&=2+(\lceil12\sqrt2/a\rceil+2)^2
+ +\sum_{j=0}^{J-1}(\lceil24\sqrt2/(a2^j)\rceil+2)^2
+=O(a^{-2}).
+\end{aligned}
+$$
+
+Proof. Normalize $x_i=d_i/\sqrt\Delta$ so $\sum p_i|x_i|^2\le2$. Keep one constant sector and one vector-branch outlier sector $|x_i|\ge2^J$. Its signed cost is at most $2\sum_{\rm out}p_i|x_i|\le4/2^J\le a/2$. For $|x_i|<1$ use cells of side $a/(6\sqrt2)$, costing at most $a/6$. For annulus $2^j\le|x_i|<2^{j+1}$ use a separate grid of side $a2^{2j}/(6\sqrt2)$. Its cell means remain in the cell closure even when outside the annulus. The annular costs sum to at most $(a/6)\sum p_i|x_i|^2\le a/3$. Thus total cost is at most $a$, multiplied back by $\sqrt\Delta$. An interval of length $h$ meets at most $\lceil h/s\rceil+2$ cells of a grid of side $s$. The inner bounding square has side 2 and annulus $j$ fits in a square of side $2^{j+2}$, giving the stated count. Since $(x+3)^2\le2x^2+18$ and $\sum_{j\ge0}2^{-2j}=4/3$, the count is at most $3648/a^2+20+18J=O(a^{-2})$. Each group is a deterministic partition of the physical spectral flags; use exactly the preceding Kraus construction and actual-output calculation. $\square$
+

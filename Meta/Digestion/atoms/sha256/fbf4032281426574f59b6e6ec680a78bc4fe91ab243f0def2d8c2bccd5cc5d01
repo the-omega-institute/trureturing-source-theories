@@ -1,0 +1,8 @@
+**corollary 1228.3 (same-input strict score).** Put $\delta_\eta=\sqrt{6+\eta}-\sqrt{6+\eta/2}$ for $\eta>0$. For any supplied pair of §1226 with $0<\Delta<\infty$ and $e^2>(6+\eta)\Delta$, choose $a=\min\{1,\delta_\eta/2\}<\delta_\eta$. The adaptive compressor gives
+
+$$
+0<\Delta_T\le\Delta,\qquad e_T^2>(6+\eta/2)\Delta_T,\qquad \dim E'\le r+K_{\rm ad}(a).
+$$
+
+Proof. $e_T\ge e-a\sqrt\Delta>(\sqrt{6+\eta}-a)\sqrt\Delta>\sqrt{(6+\eta/2)\Delta}$. If $\Delta_T=0$, supported equality in actual marginal DPI (VI §486) would force $e_T=0$, a contradiction. Use $\Delta_T\le\Delta$. Since $\delta_\eta\sim\eta/(4\sqrt6)$, the added cap is $O(\eta^{-2})$ as $\eta\downarrow0$. $\square$
+

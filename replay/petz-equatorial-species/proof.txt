@@ -1,0 +1,387 @@
+ORDINARY PETZ: SIGNED CONCAVITY COMPRESSES COHERENT EQUATORIAL SPECIES
+Research proof, 12 December 2026. Author: this Codex worker.
+Theory read pin: 27670b791901b9399bd7304529419775ffc4e8d9.
+No Oracle, delegation, repository mutation, build, formal/kernel acceptance,
+independent audit, or external-priority claim accompanies this text.
+
+RESULT AND EXACT SCOPE
+
+One actual environmental CPTP map gives an added tail cap K(a)=O(a^-4)
+and actual ordinary-residual loss at most a sqrt(Delta), for a coherent
+equatorial species class defined below. The number and dimensions of the
+species, their reference spectral floors, their reference coherences, and
+all actual retained likelihood scales are unrestricted. The source and
+reference qubit species can be noncommuting. Coherence of the environmental
+spectator need not respect the spectral projections measured by the map.
+The tail's two aggregate retained marginals must agree. They need not be
+diagonal in the actual L basis. The actual head is arbitrary and kept;
+its environmental dimension is fully charged in the output cap.
+
+For a single controlled species there is a better phase-bin cap M with
+loss at most sqrt(2) sin^2(pi/M) sqrt(Delta), hence M=O(eta^-1/2) for
+strict-threshold transfer. This includes, but is not restricted to, the
+aligned involution of XXIII 1202. No likelihood separation or fixed-head
+surplus condition such as 1206.1 is required for this multi-flag map.
+
+These are positive same-input score-localization results in a previously
+uncovered retained-coherent sector. They do NOT compress an arbitrary
+unstructured coherent head, construct an above-six seed, establish a
+bidirectional experiment comparison at bounded N Delta, or settle the
+unrestricted question XXII 1183.1. Failure to belong to this class is not
+an all-encoder dimension obstruction.
+
+1. PRECEDENT AND THE MISSING INFERENCE
+
+All locators below refer to the pinned Ordinary Petz manuscripts under
+docs/develop/theory/ in the shared Theory checkout. The checkout HEAD was
+observed to equal the read pin; only read operations were performed.
+
+VI 486 supplies actual marginals, recomputed ordinary returns, the supported
+reference decoder and the zero-loss equality clause. VI 521 and 525 supply
+signed surplus accounting and the exact erased-tail entropy cancellation.
+XXIII 1200--1201 pay for one-flag erasure with explicit likelihood/residual
+windows. XXIII 1202 gives the tracial aligned-involution spectral formula;
+1206 gives its sharp fixed-head condition for ONE-FLAG surplus preservation.
+Those are not being claimed again.
+
+XVIII 1076.1 already measures a finite controlled-unitary spectrum and gives
+an exact common joint decoder for its source, reference and ordinary return.
+Its number of output flags is the number of phases, not a uniform bound.
+XIX 1089--1094 concern actual finite quantum phase programs, entropy
+retention and critical testing; in particular loss retention cannot be
+silently substituted for an estimate on the recomputed score.
+
+IV 288 groups the whole classical environment under a common two-sided
+reference chart. XVI 1022 covers diagonal reference flags, without spectral
+floors. Neither supplies the coherent equatorial signed-concavity argument
+below without that chart or retained diagonality. XXIII 1216--1222 use two
+environmental sign projections for retained-diagonal tails. XXIII 1223 is
+an actual coherent-tail stability theorem but keeps the additive charges
+2u+4 sqrt(b) v, which do not decrease with its cap. XXIII 1224 pays source
+coherence at diagonal reference. None of those steps proves the lemma in
+Section 3, which exploits FAVORABLE signed reference variation rather
+than taking the absolute value of a reference-root perturbation.
+
+The new reusable inference is: at fixed transverse source-minus-reference
+difference, the indefinite branch of the actual residual is concave in
+the reference coherence. Separate the constant branch, group only the
+two real coordinates of that difference, and pay its second moment with
+the ACTUAL erased entropy. This yields one physical grouping independent
+of the number of coherent species and all reference spectral minima.
+
+Targeted searches of all pinned Ordinary Petz volumes for equatorial
+compression, signed/difference/reference concavity, phase grouping and
+species, followed by the cited source reads, found no such inference.
+This is a scoped project novelty check, not an exhaustive literature claim.
+The slower general-species cap and faster single-species cap are different
+consequences of the same actual two-by-two return formula.
+
+2. PHYSICAL CLASS AND THE EXACT ENTROPY CHARGE
+
+All spaces are finite, logarithms natural, trace norms unhalved, and inverse
+powers supported. For joint densities rho,sigma with finite D(rho||sigma),
+put
+
+ P=Tr_E rho, Q=Tr_E sigma, L=Q^(-1/2) P Q^(-1/2),
+ Y=sqrt(sigma)(L tensor I)sqrt(sigma),
+ e=||rho-Y||_1, Delta=D(rho||sigma)-D(P||Q).
+
+Take Q>0; P may be singular. In an eigenbasis of the ACTUAL L, either
+L=I or L=diag(1-alpha,1+beta), 0<alpha<=1, beta>0. Indeed Tr QL=1
+and faithfulness of Q force its nonconstant eigenvalues to straddle one.
+Set
+
+ c=alpha-beta, g=alpha+beta, z=g/2, k=alpha beta,
+ m=1-c/2, C=|c|/2.
+
+For L=I set alpha=beta=c=g=z=k=C=0 and m=1.
+Choosing coordinates does not authorize an operation on the retained R.
+
+Write A(w)=1/2 [[1,w],[conj(w),1]], |w|<=1. Let
+E=E_h directsum (directsum_j E_j), r=dim E_h, and take
+
+ rho=A_h directsum (directsum_j theta_j U_j),
+ sigma=B_h directsum (directsum_j theta_j S_j),
+ U_j=W_j(A(a_j) tensor tau_j)W_j*,
+ S_j=W_j(A(b_j) tensor tau_j)W_j*,
+ W_j=diag(I,V_j),
+ theta_j>0, Theta=sum theta_j<=1.                         (2.1)
+
+Here V_j is ANY environmental unitary, tau_j ANY environmental density,
+|a_j|,|b_j|<=1, and D(A(a_j)||A(b_j)) is finite. The head source/reference
+are supported, have equal trace 1-Theta and finite relative entropy.
+If Theta=1 the zero head may be omitted. There is no bound on r or on
+the number of species. No commutation of tau_j,V_j is imposed. The SAME
+tau_j and weight theta_j occur in both labels of a species.
+
+Assume precisely that the aggregate tail retained matrices coincide:
+
+ Tr_tail (directsum_j theta_j U_j)
+   =Tr_tail (directsum_j theta_j S_j)=R_t.                (2.2)
+
+R_t can be coherent in the L basis. In scalar terms, (2.2) says
+sum_j theta_j (a_j-b_j) Tr(tau_j V_j*)=0; its diagonal entries are
+Theta/2. The global P,Q,L are computed from the ENTIRE original pair.
+Thus (2.1) includes its compatibility with this true L basis as a hypothesis.
+
+Erasing the entire tail to one flag gives the actual pair with head
+A_h,B_h and tail R_t,R_t. Its loss Delta_0 is nonnegative by full-output
+DPI. Product/unitary and direct-sum relative entropy give EXACTLY
+
+ Delta=Delta_0+sum_j theta_j D(A(a_j)||A(b_j)),
+ sum_j theta_j |a_j-b_j|^2 <= 2(Delta-Delta_0)<=2 Delta.  (2.3)
+
+The last inequality is qubit Pinsker: ||A(a)-A(b)||_1=|a-b|. There are
+no omitted head-mass or tail-mass logarithms: matching theta_j cancels
+them before erasure, and D(R_t||R_t)=0 after erasure. This argument uses
+DPI for the complete normalized pair, not a head-only DPI with global
+marginals. Arbitrary common R_t in (2.2) is allowed.
+
+Write V_j=sum_l xi_jl Pi_jl, |xi_jl|=1, and w_jl=Tr(tau_j Pi_jl).
+Measure these ENVIRONMENTAL spectral projections, retaining j,l as
+orthogonal flags, omitting zero weights. This is an actual CPTP map on
+all operators. Its tail blocks have weights p_jl=theta_j w_jl and
+equatorial parameters
+
+ a_jl=a_j conj(xi_jl), b_jl=b_j conj(xi_jl).              (2.4)
+
+The formula follows by tracing the off-diagonal block tau_j V_j*, not
+by assuming that Pi_jl reduces tau_j. Since W_j commutes with L tensor I,
+the original residual on species j is W_j[(A(a_j)-sqrt(A(b_j)) L
+sqrt(A(b_j))) tensor tau_j]W_j*. Its norm is the base qubit norm.
+Each measured flag has that same norm by retained diagonal-unitary
+conjugation, so spectral measurement preserves the entire e EXACTLY.
+It also preserves D(rho||sigma) exactly by the same product/direct-sum
+identity. Consequently it preserves Delta and the actual e, despite
+possibly discarding physical environmental coherences.
+
+These identities suffice; no decoder or fictitious retained operation
+is being used as the encoder. They are the commuting-L specialization
+of the exact spectral-measurement precedent XVIII 1076.1.
+
+3. THE SIGNED-CONCAVITY GROUPING LEMMA
+
+For arbitrary |a|,|b|<=1 define the ACTUAL fixed-L qubit residual
+
+ v(a,b)=||A(a)-sqrt(A(b)) L sqrt(A(b))||_1.
+
+Direct two-by-two root calculus gives, with d=a-b,
+
+ v(a,b)=max(C, sqrt(f_d(b))),
+ f_d(b)=z^2+|d|^2+c Re(d conj(b))-k|b|^2.                (3.1)
+
+For verification, write L=mI-zZ. The transverse coefficient of the
+returned Bloch vector is m b and its Z coefficient is
+-z sqrt(1-|b|^2). Thus the residual's vector length is
+sqrt(|a-mb|^2+z^2(1-|b|^2)); its scalar norm alternative is |1-m|=C.
+Expanding the squared vector length gives (3.1), since
+c^2/4-z^2=-k. This also proves (3.1) at pure references by continuity.
+
+For ANY fixed d in C, including a d for which b+d need not be a density,
+
+ f_d(b)=|d+(c/2)b|^2+z^2(1-|b|^2)>=0  (|b|<=1).
+
+It is a concave quadratic in the two real coordinates of b, because
+k>=0. Hence b -> sqrt(f_d(b)) is concave on the whole closed unit disk.
+It is also the Euclidean length of the three-vector just displayed,
+so changing d to d' at fixed b changes sqrt(f_d(b)) by at most |d-d'|.
+This last fact does not require b+d' to be positive.
+
+Lemma 3.1. Consider finitely many equatorial pairs with probabilities
+q_i summing to one. Let d_i=a_i-b_i and let bars denote q-weighted means.
+If every input is on the indefinite branch v(a_i,b_i)>=C with its
+vector length sqrt(f_di(b_i)) equal to v(a_i,b_i), then
+
+ sum_i q_i v(a_i,b_i)-v(bar a,bar b)
+       <=sum_i q_i |d_i-bar d|.                        (3.2)
+
+If every input is instead on the constant branch v(a_i,b_i)=C, the
+left side is <=0 without any restriction on its d_i.
+
+Proof. For the first assertion replace each d_i by bar d in its vector
+length, at cost at most |d_i-bar d|. Jensen concavity then bounds the
+weighted vector lengths by sqrt(f_bar_d(bar b))<=v(bar a,bar b).
+For the constant branch the input average is C and every output v is
+at least C. Ties may be placed on either branch; the construction below
+puts a tie in the constant branch. These are signed inequalities: no
+absolute value has been put on reference drift. QED.
+
+4. A UNIFORM ACTUAL CPTP ENCODER
+
+Theorem 4.1. For every a_*>0 define
+
+ R=8/a_*, epsilon=a_*/2,
+ K(a_*)=2+(ceil(32 sqrt(2)/a_*^2)+1)^2.                 (4.1)
+
+Every input (2.1)--(2.2) with 0<Delta<infinity admits ONE environmental
+CPTP encoder T, keeping E_h, with
+
+ dim E'_t<=K(a_*), P_T=P, Q_T=Q,
+ 0<=Delta_T<=Delta, e-e_T<=a_* sqrt(Delta).             (4.2)
+
+Here e_T uses sqrt(sigma_T)(L tensor I)sqrt(sigma_T), with sigma_T=T sigma,
+not T(Y). No spectral floor, upper likelihood bound, lower loss bound,
+small-reference-coherence or small-tail-mass hypothesis is imposed.
+
+Proof. Use the measured equatorial flags (2.4). Their head and exact input
+e,Delta have just been checked. Put d_i=a_i-b_i and p_i=p_jl. By (2.3)
+sum_i p_i |d_i|^2<=2 Delta and sum p_i=Theta<=1.
+
+Put all constant-branch flags in one output flag. On the indefinite
+branch, put |d_i|>R sqrt(Delta) in one additional output flag. Partition
+the square [-R sqrt(Delta),R sqrt(Delta)]^2 in the complex plane into
+half-open squares of side epsilon sqrt(Delta)/sqrt(2), using closed
+outer endpoints. Group the remaining indefinite-branch flags by their
+square. These are disjoint deterministic groups. Empty groups are omitted.
+Their number is bounded by (4.1); the surplus +1 per coordinate safely
+accounts for boundary assignment. There is no dependence on Delta in
+this count, because it rescales both the square and the mesh.
+
+For a nonempty group G with p_G=sum_G p_i, its actual physical output is
+p_G A(bar a_G), p_G A(bar b_G). Its recomputed return is
+p_G sqrt(A(bar b_G)) L sqrt(A(bar b_G)). Thus Lemma 3.1 applies to the
+ACTUAL output residual; it is not a replacement pair in an extremal
+problem. For every small square the weighted mean bar d_G lies in its
+closure, whose diameter is epsilon sqrt(Delta). Their total residual
+loss is therefore at most epsilon sqrt(Delta) sum p_i<=epsilon sqrt(Delta).
+For the single outlier group, the triangle inequality and (2.3) give
+
+ sum_G p_i |d_i-bar d_G| <=2 sum_G p_i |d_i|
+  <=2/(R sqrt(Delta)) sum_G p_i |d_i|^2
+  <=4 sqrt(Delta)/R.
+
+The constant-branch group loses no residual. Adding gives
+(epsilon+4/R)sqrt(Delta)=a_* sqrt(Delta).
+
+For an explicit single physical map, let f(i) be the selected output
+group and use Kraus operators |f(i)><u| for an orthonormal basis u in
+each spectral subspace Pi_jl of the jth original environment summand.
+Include the head inclusion composed with its projection. Their adjoint
+products sum to I_E. They define T on ALL operators, including all
+head/tail and within-species coherences. Its output blocks are precisely
+those calculated above. It acts identically for both labels and cannot
+act on R. Trace preservation fixes P,Q on every input operator. Full
+environmental DPI gives 0<=Delta_T<=Delta, independently of the signed
+norm calculation. The original head norm cancels. QED.
+
+Corollary 4.2. Fix eta>0 and choose
+0<a_*<delta_eta=sqrt(6+eta)-sqrt(6+eta/2).
+Every supplied input in this class with e^2>(6+eta)Delta and positive
+finite Delta has an actual output satisfying
+
+ 0<Delta_T<=Delta, e_T^2>(6+eta/2)Delta_T,
+ dim E'<=r+K(a_*).                                    (4.3)
+
+Proof. Equation (4.2) gives e_T>(sqrt(6+eta)-a_*)sqrt(Delta)
+>sqrt((6+eta/2)Delta). Supported Petz equality for the ACTUAL output
+would give e_T=0 at Delta_T=0, which is impossible. Divide by its
+positive finite loss. QED. Taking a_*=delta_eta/2 gives K=O(eta^-4).
+
+This is a uniform added tail cap. Keeping a supplied unbounded r does
+not prove a cap depending solely on eta for arbitrary heads.
+
+5. FASTER PHASE BINS FOR ONE SPECIES
+
+Suppose there is a single controlled species with weight theta and
+equal retained tail marginals as in (2.2). Divide the unit circle into
+M>=2 arcs of length 2pi/M and measure only the sum of the spectral
+projections of V in each arc. Retain the head separately. Let r_G be
+the modulus of the tau-weighted phase mean in a nonempty arc. Then
+r_G>=cos(pi/M), including M=2, and its output shapes, up to a retained
+phase used for ANALYSIS ONLY, are A(r_G a), A(r_G b).
+
+Put d=|a-b| and q=d^2+c Re((a-b)conj(b))-k|b|^2. Formula (3.1) gives
+
+ v(a,b)=max(C,sqrt(z^2+q)),
+ v(r a,r b)=max(C,sqrt(z^2+r^2 q)).
+
+If q<=0 the second norm is at least the first. If q>0 both square-root
+branches dominate C, because z>=C. Moreover
+q<=d^2+g d=d^2+2zd, using |c|<=g and |b|<=1. Consequently
+
+ v(a,b)-v(r a,r b)
+  =(1-r^2)q/[sqrt(z^2+q)+sqrt(z^2+r^2 q)]
+  <=(1-r^2)[sqrt(z^2+q)-z]
+  <=(1-r^2)d.                                         (5.1)
+
+The middle expression uses the denominator lower bound
+sqrt(z^2+q)+z; the last uses q<=d^2+2zd. The same argument covers z=0.
+No division by alpha, beta, a reference eigenvalue or a-b occurs.
+
+The one actual arc-measurement encoder therefore satisfies
+
+ dim E'_t<=M, Delta_T<=Delta,
+ e-e_T<=theta sin^2(pi/M)|a-b|
+       <=sqrt(2 theta) sin^2(pi/M) sqrt(Delta).          (5.2)
+
+Pinsker and (2.3) give the final inequality. Choosing
+sqrt(2) sin^2(pi/M)<delta_eta gives the same strict conclusion (4.3)
+with r+M, uniformly in all likelihood and reference spectral scales.
+As eta decreases to zero M=O(eta^-1/2). This also covers complex a,b
+and arbitrary coherent tau, not only real aligned amplitudes and a
+tracial environmental density. The input and output relative entropies
+are genuine Umegaki quantities; their monotonicity uses the actual map.
+
+6. WHAT THIS DOES AND DOES NOT REMOVE
+
+There is no retained-L-diagonal assumption on the physical reference
+or source, no bound on u or v of XXIII 1223, and no reducing spectral
+split of tau relative to V. The finite-dimensional spectral theorem
+provides a real environmental measurement, whose exact input score
+identities were proved in Section 2; all subsequent flag merging is a
+physical channel. This avoids treating a retained-controlled unitary
+used in calculation as an allowed encoder.
+
+The new class is not contained in the budgeted region of 1223.3. For a
+simple scope witness take 0<theta<1, 0<|b|<1, one species with a=b,
+Tr(tau V)=0, and a one-dimensional head
+ A_h=(1-theta)I/2-tZ, B_h=(1-theta)I/2,
+0<t<(1-theta)/2. The true P=I/2-tZ, Q=I/2 give L=I-2tZ. With
+ f(x)=[(1+x)log(1+x)+(1-x)log(1-x)]/2,
+the true gap is (1-theta)f(2t/(1-theta))-f(2t)
+~2theta t^2/(1-theta)>0. Yet the source-pinch charge of 1223 is
+u=theta|b|, independent of t. Thus its term 2u/sqrt(Delta) diverges,
+while the present grouping loses no residual because every d is zero.
+This scope witness is below six: one-flag erasure raises its residual at
+unchanged loss and the retained-diagonal output obeys coefficient two.
+The favorable zero-debit erasure has antecedents in 1201--1202; this
+scope witness is not asserted as another new theorem.
+
+An arbitrary number of supplied controlled equatorial pieces can be
+compressed together by Theorem 4.1. Thus a large part designated as
+"head" is also compressible IF it has this representation and its
+aggregate two retained matrices agree, leaving only the actual
+unrepresented anchor head dimension charged. There is no theorem
+that an arbitrary strict input admits this representation or such an
+anchor bounded in eta. That structural head problem remains open.
+
+The actual compressed binary experiment is (rho_T,Y_T). The proof
+neither identifies T(Y) with Y_T nor gives small two-direction state
+simulation error for products at bounded N Delta. The exact reverse
+identity of VI 486 alone would not give the missing forward direction.
+Only its supported zero-loss clause is needed for (4.3).
+
+All strict conclusions remain implications for a SUPPLIED above-six
+physical input. The rational nonempty fixture in replay.py is below
+six and does not supply that seed. The unconditional content consists
+of the grouping lemma, the single actual encoder with its uniform
+entropy-scaled residual bound, and the faster single-species estimate.
+
+7. REPLAY AND VERIFICATION STATUS
+
+Run /opt/homebrew/bin/python3.12 -B replay.py in this work directory.
+The replay separates exact SymPy/rational identities and positivity
+from finite high-precision consistency checks. It checks the physical
+original marginals, actual L, supported returns, one environmental
+Kraus map, a genuinely coherent environmental spectator, noncommuting
+qubit source/reference, exact erased-tail entropy accounting, signed
+grouping inequalities and the phase-bin estimate. It checks the floor
+branch and nonconstant likelihoods separately. Numerical experiments
+are not proofs of the dimension-uniform assertions or strict seeds.
+The mathematical proofs are above. receipt.json records source hashes,
+the actual replay command/exit, outputs and the scope of verification.
+
+Recommendation: PROPOSE this scoped ordinary analytical candidate for
+owner review. It resolves a retained-coherent, possibly noncommuting,
+unbounded-species tail case of strict-excess localization. It leaves
+the arbitrary coherent head and unrestricted XXII 1183.1 outstanding.

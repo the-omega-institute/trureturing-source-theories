@@ -1860,3 +1860,143 @@ The source comparison of the author/auditor work is fixed at Theory `cfe7c178694
 The strict conclusions are implications for a supplied physical above-six input. They neither construct such a seed nor prove coefficient six universally. For the arbitrary retained-coherent case, the exact remaining issue is whether every actual strict input admits a common reducing environmental split with head dimension bounded solely by the desired strict margin, and either loss-scale bounds on $u,v,g$ satisfying Corollary 1223.3 at uniformly controlled $N$, or a different actual-benchmark construction with the same effect. Increasing $N$ reduces $c_N$ but does not reduce $u$ or $v$. The head remains the actual original head with all its dimension charged; an arbitrary head has not been compressed. A small commutator alone supplies none of these missing estimates. The special small-source-tail-mass corollary pays source coherence but does not resolve an arbitrary coherent reference or head. The unrestricted bounded-localization question of XXII Open hypothesis 1183.1 remains open.
 
 ## 追加锚（本行以下为增补区）
+
+## 1226. Coherent equatorial controlled species at the actual likelihood
+
+This appendix extends §§1221–1225 in a specific retained-coherent class. All spaces are finite, logarithms natural, norms unhalved and inverse powers supported. For the actual normalized pair set
+
+$$
+P=\operatorname{Tr}_E\rho,\quad Q=\operatorname{Tr}_E\sigma>0,\quad L=Q^{-1/2}PQ^{-1/2},\quad Y=\sqrt\sigma(L\otimes I)\sqrt\sigma,\quad e=\|\rho-Y\|_1,\quad \Delta=D(\rho\Vert\sigma)-D(P\Vert Q)<\infty.
+$$
+
+The retained space is a qubit. In an eigenbasis of this actual $L$, either $L=I$, or $L=\operatorname{diag}(1-\alpha,1+\beta)$ with $0<\alpha\le1$, $\beta>0$: faithfulness of $Q$ and $\operatorname{Tr}QL=1$ force any nonconstant spectrum to straddle one. Put $c=\alpha-\beta$, $g=\alpha+\beta$, $z=g/2$, $k=\alpha\beta$, $m=1-c/2$, $C=|c|/2$. For $L=I$ put $\alpha=\beta=c=g=z=k=C=0$, $m=1$. A singular $P$ is allowed.
+
+Write $A(w)=\frac12\left(\begin{smallmatrix}1&w\\\overline w&1\end{smallmatrix}\right)$. The physical hypothesis is a common reducing environmental split $E=E_h\oplus\bigoplus_j E_j$, $r=\dim E_h$, with
+
+$$
+\begin{aligned}
+\rho&=A_h\oplus\bigoplus_j\theta_j U_j,&\sigma&=B_h\oplus\bigoplus_j\theta_j S_j,\\
+U_j&=W_j(A(a_j)\otimes\tau_j)W_j^*,&S_j&=W_j(A(b_j)\otimes\tau_j)W_j^*,\qquad W_j=\operatorname{diag}(I,V_j).
+\end{aligned}
+$$
+
+Here $\theta_j>0$, $\Theta=\sum_j\theta_j\le1$, $|a_j|,|b_j|\le1$, $\tau_j$ is any environmental density, $V_j$ any environmental unitary, and $D(A(a_j)\Vert A(b_j))<\infty$. The arbitrary supported head pair has equal trace $1-\Theta$ and finite relative entropy; a zero head may be omitted. No commutation of $\tau_j,V_j$, reference spectral floor, or species-count bound is assumed. This representation must hold in the true $L$ basis computed from the entire pair, not from a tail or virtual pair. Assume exactly equal aggregate retained tail matrices:
+
+$$
+\operatorname{Tr}_{E_t}\bigoplus_j\theta_j U_j=\operatorname{Tr}_{E_t}\bigoplus_j\theta_j S_j=R_t,
+\qquad \sum_j\theta_j(a_j-b_j)\operatorname{Tr}(\tau_j V_j^*)=0.
+$$
+
+The diagonal of $R_t$ is $\Theta/2$; it can have retained coherence. The source and reference species can be noncommuting. Diagonalizing $L$ or conjugating a retained qubit below is only analysis, never an allowed retained encoding operation.
+
+**proposition 1226.1 (true entropy budget and physical spectral flags).** Erase the entire tail to one environmental flag, leaving the head and the common tail matrix $R_t$. If its actual marginal loss is $\Delta_0$, then
+
+$$
+\Delta=\Delta_0+\sum_j\theta_jD(A(a_j)\Vert A(b_j)),\qquad
+\sum_j\theta_j|a_j-b_j|^2\le2(\Delta-\Delta_0)\le2\Delta.
+$$
+
+For $V_j=\sum_l\xi_{jl}\Pi_{jl}$, environmental spectral measurement with output flags $(j,l)$ gives tail weights $p_{jl}=\theta_j\operatorname{Tr}(\tau_j\Pi_{jl})$ and equatorial coordinates $a_{jl}=a_j\overline{\xi}_{jl}$, $b_{jl}=b_j\overline{\xi}_{jl}$. Zero-weight flags are omitted. This actual CPTP map preserves $P,Q,e,\Delta$ exactly.
+
+Proof. Product/unitary and direct-sum entropy identities cancel the matching species weights before erasure; the erased tail contributes $D(R_t\Vert R_t)=0$. Full-output DPI gives $\Delta_0\ge0$. There is no head-only DPI at the global marginals and no missing mass logarithm. Natural-log Pinsker and $\|A(a)-A(b)\|_1=|a-b|$ give the second statement. Measurement traces the actual off-diagonal block $\tau_jV_j^*$; no reduction of $\tau_j$ by $\Pi_{jl}$ is needed. Since $W_j$ commutes with $L\otimes I$, the original species residual is the unitary image of $(A(a_j)-\sqrt{A(b_j)}L\sqrt{A(b_j)})\otimes\tau_j$. Every measured flag has its same normalized norm by diagonal retained phase conjugation commuting with $L$. Weighted direct-sum norms thus preserve $e$. The same product and phase-conjugation identities preserve joint relative entropy; environmental trace preservation preserves the true marginals. This is the commuting-$L$ specialization of XVIII §1076.1's exact spectral measurement. $\square$
+
+## 1227. Signed concavity of the genuine equatorial return
+
+**lemma 1227.1 (signed grouping at fixed difference).** For $|a|,|b|\le1$, $d=a-b$, define the actual fixed-$L$ residual
+
+$$
+v(a,b)=\|A(a)-\sqrt{A(b)}L\sqrt{A(b)}\|_1
+=\max\{C,\sqrt{f_d(b)}\},\qquad
+f_d(b)=z^2+|d|^2+c\operatorname{Re}(d\overline b)-k|b|^2.
+$$
+
+For any fixed complex $d$, $b\mapsto\sqrt{f_d(b)}$ is concave on the closed unit disk and is 1-Lipschitz in $d$. Consequently for probabilities $q_i$, means $\bar a,\bar b,\bar d$, a group entirely on the vector branch satisfies
+
+$$
+\sum_iq_i v(a_i,b_i)-v(\bar a,\bar b)\le\sum_iq_i|d_i-\bar d|.
+$$
+
+A group entirely on the constant branch $v=C$ has signed loss at most zero. Assign ties to that branch.
+
+Proof. With $L=mI-zZ$, root calculus gives the transverse return coordinate $mb$ and its $Z$ coefficient $-z\sqrt{1-|b|^2}$. The scalar residual alternative is $|1-m|=C$. Expanding its vector length gives the formula since $c^2/4-z^2=-k$. Equivalently
+
+$$
+f_d(b)=|d+(c/2)b|^2+z^2(1-|b|^2)\ge0.
+$$
+
+The quadratic is concave in the two real coordinates of $b$, because $k\ge0$, and square root preserves concavity of a nonnegative concave function. Its displayed Euclidean-vector representation proves the Lipschitz statement, even when $b+d$ would not be a density. Replace each $d_i$ by $\bar d$ in the vector branch, pay $|d_i-\bar d|$, and apply Jensen. The output norm dominates its vector length. On the constant branch its norm is always at least $C$. All root identities extend to pure references by continuity. The favorable reference variation is signed; an absolute reference-root perturbation would lose this inference. $\square$
+
+## 1228. A uniform physical tail cap, and its adaptive improvement
+
+**theorem 1228.1 (coherent equatorial species compressor).** Every pair of §1226 with $0<\Delta<\infty$ and every $a>0$ admit one head-preserving environmental CPTP map $T$ with
+
+$$
+P_T=P,\quad Q_T=Q,\quad 0\le\Delta_T\le\Delta,\quad e-e_T\le a\sqrt\Delta,\quad \dim E'_t\le 2+(\lceil32\sqrt2/a^2\rceil+1)^2.
+$$
+
+Here $e_T$ is computed from $Y_T=\sqrt{\sigma_T}(L\otimes I)\sqrt{\sigma_T}$, not from $T(Y)$. The total dimension is $r+\dim E'_t$.
+
+Proof. After Proposition 1226.1, $\sum_i p_i|d_i|^2\le2\Delta$, $\sum_i p_i=\Theta\le1$. Put constant-branch flags into one sector. On the vector branch put $|d_i|>R\sqrt\Delta$, $R=8/a$, into one outlier sector. Partition the remaining difference square into half-open cells of side $a\sqrt\Delta/(2\sqrt2)$ with closed outer endpoints. There are at most $(\lceil32\sqrt2/a^2\rceil+1)^2$ cells. Each costs at most its diameter times its probability, hence in total $(a/2)\sqrt\Delta$. The outlier cost is at most
+
+$$
+\sum_Gp_i|d_i-\bar d_G|\le2\sum_Gp_i|d_i|
+\le\frac{2}{R\sqrt\Delta}\sum_Gp_i|d_i|^2\le\frac4R\sqrt\Delta.
+$$
+
+Lemma 1227.1 gives zero cost for the constant sector. For any group the physical output is $p_GA(\bar a_G),p_GA(\bar b_G)$, whose actual return is $p_G\sqrt{A(\bar b_G)}L\sqrt{A(\bar b_G)}$. The lemma therefore applies to the recomputed output. Explicit Kraus operators are $|f(j,l)\rangle\langle u|$ for orthonormal $u$ in each original spectral subspace $\Pi_{jl}$, together with the head inclusion composed with its projection. Their adjoint products sum to $I_E$. This defines one map on all environmental operators, including coherences, and acts identically on both unknown labels. Its actual head residual cancels; trace preservation fixes $P,Q$ and full DPI gives the loss bounds. $\square$
+
+**corollary 1228.2 (adaptive annuli: quadratic added cap).** For $0<a\le1$ the same conclusion holds with
+
+$$
+\begin{aligned}
+J&=\lceil\log_2(8/a)\rceil,\\
+K_{\rm ad}(a)&=2+(\lceil12\sqrt2/a\rceil+2)^2
+ +\sum_{j=0}^{J-1}(\lceil24\sqrt2/(a2^j)\rceil+2)^2
+=O(a^{-2}).
+\end{aligned}
+$$
+
+Proof. Normalize $x_i=d_i/\sqrt\Delta$ so $\sum p_i|x_i|^2\le2$. Keep one constant sector and one vector-branch outlier sector $|x_i|\ge2^J$. Its signed cost is at most $2\sum_{\rm out}p_i|x_i|\le4/2^J\le a/2$. For $|x_i|<1$ use cells of side $a/(6\sqrt2)$, costing at most $a/6$. For annulus $2^j\le|x_i|<2^{j+1}$ use a separate grid of side $a2^{2j}/(6\sqrt2)$. Its cell means remain in the cell closure even when outside the annulus. The annular costs sum to at most $(a/6)\sum p_i|x_i|^2\le a/3$. Thus total cost is at most $a$, multiplied back by $\sqrt\Delta$. An interval of length $h$ meets at most $\lceil h/s\rceil+2$ cells of a grid of side $s$. The inner bounding square has side 2 and annulus $j$ fits in a square of side $2^{j+2}$, giving the stated count. Since $(x+3)^2\le2x^2+18$ and $\sum_{j\ge0}2^{-2j}=4/3$, the count is at most $3648/a^2+20+18J=O(a^{-2})$. Each group is a deterministic partition of the physical spectral flags; use exactly the preceding Kraus construction and actual-output calculation. $\square$
+
+**corollary 1228.3 (same-input strict score).** Put $\delta_\eta=\sqrt{6+\eta}-\sqrt{6+\eta/2}$ for $\eta>0$. For any supplied pair of §1226 with $0<\Delta<\infty$ and $e^2>(6+\eta)\Delta$, choose $a=\min\{1,\delta_\eta/2\}<\delta_\eta$. The adaptive compressor gives
+
+$$
+0<\Delta_T\le\Delta,\qquad e_T^2>(6+\eta/2)\Delta_T,\qquad \dim E'\le r+K_{\rm ad}(a).
+$$
+
+Proof. $e_T\ge e-a\sqrt\Delta>(\sqrt{6+\eta}-a)\sqrt\Delta>\sqrt{(6+\eta/2)\Delta}$. If $\Delta_T=0$, supported equality in actual marginal DPI (VI §486) would force $e_T=0$, a contradiction. Use $\Delta_T\le\Delta$. Since $\delta_\eta\sim\eta/(4\sqrt6)$, the added cap is $O(\eta^{-2})$ as $\eta\downarrow0$. $\square$
+
+## 1229. One controlled species: a faster phase-bin estimate
+
+**theorem 1229.1 (single-species cap).** If §1226 has a single species of weight $\theta$, one physical environmental arc measurement, for every integer $M\ge2$, keeps the actual head and marginals and satisfies
+
+$$
+\dim E'_t\le M,\qquad 0\le\Delta_T\le\Delta,\qquad
+ e-e_T\le\theta\sin^2(\pi/M)|a-b|\le\sqrt{2\theta}\sin^2(\pi/M)\sqrt\Delta.
+$$
+
+Thus $\sqrt2\sin^2(\pi/M)<\delta_\eta$ gives Corollary 1228.3's strict transfer with total dimension $r+M$, and $M=O(\eta^{-1/2})$. This is a proved cap order, not a dimension lower bound or an optimality assertion among all encoders.
+
+Proof. Divide the unit circle into $M$ arcs of width $2\pi/M$ and measure the sums of the actual spectral projections of $V$ in each arc. Its weighted phase mean has modulus $s\ge\cos(\pi/M)$, and each nonempty output has shapes $A(sa),A(sb)$ up to a diagonal retained phase used only in calculation. Let $d=|a-b|$ and $q=d^2+c\operatorname{Re}((a-b)\overline b)-k|b|^2$. Lemma 1227.1 gives $v(a,b)=\max(C,\sqrt{z^2+q})$ and $v(sa,sb)=\max(C,\sqrt{z^2+s^2q})$. If $q\le0$ the signed loss is nonpositive. If $q>0$, both vector branches dominate $C$ since $z\ge C$; moreover $q\le d^2+2zd$. Hence
+
+$$
+\begin{aligned}
+v(a,b)-v(sa,sb)
+&=\frac{(1-s^2)q}{\sqrt{z^2+q}+\sqrt{z^2+s^2q}}\\
+&\le(1-s^2)(\sqrt{z^2+q}-z)\le(1-s^2)d.
+\end{aligned}
+$$
+
+The bound includes $z=0$ without division by likelihood or reference eigenvalues. Sum the arc weights, use $1-s^2\le\sin^2(\pi/M)$, and apply $\theta d^2\le2\Delta$ from Proposition 1226.1. The map is environmental on all operators; DPI concerns its true output. No likelihood separation or one-flag fixed-head surplus hypothesis such as §1206.1 is needed. $\square$
+
+## 1230. Provenance, reproducible evidence and exact remaining scope
+
+The species representation, signed-concavity inference, square-grid compressor and single-species phase-bin proof originate in the 12 December 2026 Codex author text `replay/petz-equatorial-species/proof.txt`, read against Theory `27670b791901b9399bd7304529419775ffc4e8d9`. That text is preserved verbatim, rather than reattributed to this publication exposition. Root's separate `adaptive-grid.txt` supplies the annular improvement; the publication preparer independently verified its cell counts, signed grouping, entropy payment, Kraus implementation and strict-score argument in Corollaries 1228.2–1228.3. The independent author-proof audit returned terminal APPROVE against proof SHA-256 `48335737e4d0781d10b55d112b4995bb0a829c2b1f92a8d598bea2c198fb3c7f` and corrected replay SHA-256 `27c6f4a43b3b1d04ea2e67cfdd8ec8d59622df0025e79c684cf9bfcdcbeff492`; it also independently inspected the adaptive corollary. Those exact evidence files are retained alongside it.
+
+The antecedents are VI §§486, 521 and 525 for actual returns, signed accounting and erased-tail entropy; IV §288 for classical common-chart grouping; XVI §1022 for diagonal reference flags; XVIII §1076.1 for physical controlled-spectrum measurement; XIX §§1089–1094 for the distinction between entropy retention and actual scores; and §§1200–1206 and 1216–1225 for one-flag, retained-diagonal, root-stability and source-coherence results. In particular §1223's additive charges need not decrease with its cap; the present signed reference concavity avoids those charges within the explicit equatorial class. Standard inputs are spectral calculus, concavity, Pinsker and marginal DPI. This is a scoped repo-derived result with no exhaustive external novelty claim.
+
+The compact evidence packet contains the author proof, its independent terminal audit, `adaptive-grid.txt`, and the author's corrected `replay.py` and `replay-output.json`. From that directory run `python3.12 -B replay.py`; it requires SymPy and mpmath. Exact symbolic/rational checks cover the root identity, noncommutation, genuine original marginals and likelihood, Kraus completeness and returns; 2,369 finite diagnostics at 90 decimal digits check entropy and signed inequalities; the corrected replay passed all 31 exact checks and these diagnostics both in the independent audit and in the publication preparer's terminal rerun, whose JSON matched the saved author output. The portable output and audit distinguish exact identities from numerical diagnostics. Finite replay does not certify universal quantifiers, construct an above-six seed, or constitute Lean/kernel or frozen acceptance; the analytic proofs above supply the universal arguments.
+
+The actual unrepresented head is retained with its full dimension $r$ charged. A supplied large part can be included in the compressible tail only if it satisfies the representation and equal aggregate tail marginals in §1226; no such decomposition is proved for an arbitrary head. There is no claim of a head cap depending solely on the strict margin, unrestricted coefficient six, an above-six physical seed, or unrestricted XXII Open hypothesis 1183.1. Nor does this score bound identify $T(Y)$ with $Y_T$ or give bidirectional product-experiment simulation at bounded $N\Delta$. All strict-score statements are conditional on a supplied actual strict input. No all-encoder dimension obstruction follows from failure of the class hypotheses.
+
+## 追加锚（本行以下为增补区）
