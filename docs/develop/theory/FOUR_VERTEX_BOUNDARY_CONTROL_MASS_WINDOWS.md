@@ -2287,3 +2287,157 @@ other native faces and graph/gain variation remain unproved here. No
 global novelty claim, acceptance or publication decision is made.
 
 ## 追加锚（本行以下为增补区）
+
+## 27. Exact finite fixed-age attainment at every horizon
+
+Use the graph pair, nonnegative initial states, physical mass interval and
+mass-proportional calibration of §2. The entire bounded Borel error curve is
+fixed with the physical endpoint before any private seed, and loss is expected
+absolute error for the same target $x^\top p$.
+
+**Theorem 27.1 (Fixed-age attainment of the whole-record risk).** For every
+$T>0$, every noise radius $\delta\geq0$ and every admitted mass interval,
+including fixed mass, a known label admits a deterministic design of at most
+six ages attaining the whole-record minimax risk. With unknown labels a common
+design of at most eighteen ages attains that risk. At zero noise, a common
+six-age design recovers the target exactly under either label. These
+conclusions also hold on the prepared positive metric graphs of §6 with the
+same known balanced boundary drive.
+
+**Proof.** In the orientation chart $Q_+=I$, $Q_-=U$, the common-coordinate
+parameter is $(Q_i p,\alpha)$ for native label $i$. Both observation and
+target are restrictions of common linear maps,
+$$
+G(d,\alpha)(t)=b^\top e^{-tL}d+\alpha_0+\alpha_1t+\alpha_2t^2,
+\qquad \ell(d,\alpha)=x^\top d.
+$$
+The identities follow from $Ub=b$ and $Ux=x$. The signal space $\mathcal H_T$
+is spanned by $1,t,t^2$ and the exponentials of the three positive
+eigenvalues, and carries the supremum norm on $[0,T]$.
+
+For each allowed ordered label pair $(i,j)$, let $C_{ij}$ be the compact convex
+set of parameter differences from the two respective native physical sets in
+the common chart. The common equilibrium with mass one and zero calibration
+gives $0\in C_{ij}$, including for fixed mass. Put $\varepsilon=2\delta$ and
+$$
+V_{ij}=\max\{\ell(z):z\in C_{ij},\ \|Gz\|_\infty\leq\varepsilon\},
+\qquad V=\max_{i,j}V_{ij}.
+$$
+Each feasible chord gives two fixed endpoints with identical full records.
+Assign the opposite errors $-Gz/2$ and $Gz/2$ to the first and second endpoint,
+respectively. Coupling the private seed gives identical output laws for the
+two worlds even with full access. The triangle inequality gives the lower
+bound $V/2$.
+
+For positive noise, fix a component $C=C_{ij}$. On the convex domain
+$G(C)+\varepsilon B$, where $B$ is the unit ball of $\mathcal H_T$, set
+$$
+w(v)=\max\{\ell(z):z\in C,\ \|Gz-v\|_\infty\leq\varepsilon\}.
+$$
+This finite function is concave by convex combinations of feasible chords.
+Zero is interior to its domain because $0\in G(C)$ and $\varepsilon>0$.
+A supporting supergradient $\eta$ at zero exists by finite-dimensional
+concavity. Applied at $v=Gz-u$ for each $z\in C$ and
+$\|u\|_\infty\leq\varepsilon$, its inequality gives
+$$
+\ell(z)-\eta(Gz)+\eta(u)\leq w(0).
+$$
+Taking both independent maxima and using the reverse bound from norm duality
+for primal feasible chords gives the exact attained identity
+$$
+V_{ij}=h_C(\ell-\eta G)+\varepsilon\|\eta\|,
+$$
+where $h_C$ is the support function of $C$.
+
+The dual unit ball is the compact convex hull of signed time evaluations, by
+polarity. For $\eta\ne0$, represent $\eta/\|\eta\|$ in this hull. If $z_*$ is
+a primal maximizer, the two inequalities in
+$$
+\ell(z_*)\leq h_C(\ell-\eta G)+\eta(Gz_*)
+\leq h_C(\ell-\eta G)+\varepsilon\|\eta\|=\ell(z_*)
+$$
+are equalities. Every signed evaluation with positive weight in the
+representation therefore has value $\varepsilon$ on $Gz_*$.
+
+The actual heat port rules out constant optimal contrasts in positive noise.
+For the integer matrix $A=512L$ of §2,
+$$
+\det[b,Ab,A^2b,A^3b]=1294147161629392896,
+\qquad
+\det[b,Lb,L^2b,L^3b]=\frac{2410536933}{33554432}.
+$$
+Indeed the last three columns of the first determinant are
+$(12288,-4352,-3584,-4352)^\top$,
+$(201719808,-75562240,-50593792,-75563776)^\top$ and
+$(3317761572864,-1308970976000,-699744123392,-1309046473472)^\top$.
+The nonzero determinant and symmetry of $L$ give four distinct eigenvalues
+with a nonzero projection of $b$ at each. If $Gz$ is constant, its three
+positive-mode coefficients vanish by uniqueness of the exponential-polynomial
+expansion, so the initial-state difference is constant. Then $\ell(z)=0$.
+On the other hand, for every ordered pair, start at the common mass-one
+equilibrium with zero calibrations and perturb the first native endpoint
+by a small positive multiple of $x$. This preserves mass and positivity,
+has a positive target contrast, and has signal norm below $\varepsilon$
+for sufficiently small perturbation. Thus $V_{ij}>0$, and $Gz_*$ is
+nonconstant.
+
+The derivative of $Gz_*$ belongs to the five-dimensional span of $1,t$ and
+the same three positive-mode exponentials. A nonzero real exponential
+polynomial with distinct real exponent blocks of total multiplicity $d$
+has at most $d-1$ zeros, counted with multiplicity on a compact interval.
+To see this, divide by the exponential of one block and differentiate.
+This reduces that block's multiplicity by one and leaves the remaining
+degrees bounded by their previous values. If the derivative is nonzero,
+induction and Rolle's theorem with multiplicities give the bound. If it
+vanishes identically, the original function is a nonzero exponential and has
+no zeros. This gives at most four interior critical points for $Gz_*$.
+Every interior signed contact has zero derivative, so each component uses
+at most four interior ages and the two endpoints. Combining evaluations at
+the same age gives coefficients $c_a$ with
+$\eta=\sum_a c_a\operatorname{ev}_{t_a}$ and
+$\sum_a|c_a|\leq\|\eta\|$. For $\eta=0$ no read is needed for the component.
+If a chord from that component satisfies $|Gz(t_a)|\leq\varepsilon$ at the
+chosen ages, the dual identity gives $\ell(z)\leq V_{ij}$.
+
+Use the union of the component ages. The endpoints are common, so one
+component needs at most six reads and four components together need at
+most $2+4\cdot4=18$. Given the finite record, take the midpoint of the
+target range of all compatible native endpoints, with compatibility defined
+by the original noise bound at those ages. Each actual endpoint is
+compatible, and any ordered pair of compatible endpoints obeys both
+endpoints' noise constraints and its component certificate. The compatible
+target diameter is at most $V$. Compactness of the native sets implies
+the feasible records form a closed set. Along convergent feasible records,
+taking convergent subsequences of maximizing or minimizing endpoints proves
+upper semicontinuity of the largest target and lower semicontinuity of the
+smallest target. The midpoint with a fixed value off the feasible set is
+Borel and attains risk at most $V/2$.
+
+At zero noise select six evaluations spanning $\mathcal H_T^*$. They exist
+because all evaluations together separate its functions. Agreement at these
+ages makes a contrast identically zero, so the cyclicity argument gives zero
+target contrast for all compatible pairs, including across labels. The same
+Borel midpoint recovers the target.
+
+For the prepared diffusion, subtract the common known tip response to the
+drive of §6 at each selected age and use the same estimator. For the
+lower bound, add that response to the common full record of the two fixed
+worlds. The intertwining of the physical positive lift preserves the initial
+mass and target, and the integrated boundary drive has zero terminal
+mass change. This gives the same exact risks and read budgets.
+
+## 28. Provenance and remaining query bounds
+
+The finite-dimensional duality and signed-evaluation representation are
+standard convex support arguments. Their combination here with the cyclic
+native port and its finite number of contacts gives the all-horizon
+attainment statement for this physical model. The explicit shape of the risk
+and the designs on the analytic faces in §§16–25 continue to apply on their
+respective windows. The strict cap-five gap of §13 makes the known-label
+six-age guarantee sharp as a uniform guarantee. The smallest uniform budget
+for the unknown-label experiment and the exact cap-five shrinking-window risk
+remain open here. The formalization targets are the component dual support
+identity, the contact count, and the finite compatible midpoint on the
+original physical parameter space.
+
+## 追加锚（本行以下为增补区）
