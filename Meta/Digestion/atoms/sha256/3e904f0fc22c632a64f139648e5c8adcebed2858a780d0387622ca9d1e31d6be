@@ -1,0 +1,4 @@
+# Meyerovitch–Young assignment thresholds and coupled rotations, continuation VI
+
+This volume continues [continuation V](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_V.md) through §§239–240. It preserves the original offline game and physical clocks. The manuscript uses `generic-v1`; published text, numbering and atom bytes remain fixed, and subsequent additions go after the append anchor. The results are ordinary mathematical proofs, without Lean/kernel or frozen acceptance.
+

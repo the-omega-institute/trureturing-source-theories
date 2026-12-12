@@ -1,0 +1,20 @@
+## 241. Shortest odd-clock baseline and local onset without the minimum-clock cycle condition
+
+Original attribution: Tom Meyerovitch and Aidan Young, *Rationality and computability of the covering radius for sofic shifts*, [arXiv:2603.21449v1, §4 equation (6) and Question 6.1](https://arxiv.org/html/2603.21449v1) (CC BY 4.0). As in the displayed original formula, Alice moves in $H$ and Bob in $G$. Alice fixes a whole legal length-$n$ edge word before Bob minimizes the sum of its matrix entries over his whole responding walk. Both terminal vertices are free. Alice's and Bob's initial vertices may independently be free or prescribed; $A_n$ denotes the optimized score for the chosen convention.
+
+Alice's finite primitive directed multigraph is the union of supplied strongly connected subgraphs $G_T,G_J$, each with an edge. Their edge sets partition all edges, their vertex intersection is the nonempty hub set $S$, and there are no other vertices or edges. Every translation position in $G_T$ permits both labels $P,N$; every $G_J$ edge has label $J$. Bob has two vertices and all four transitions, including both loops. Each original edge has duration one. Retain the literal matrices
+
+$$
+Q(d,t)=\begin{pmatrix}t+d/2&t+d/2+R\\t-d/2+R&t-d/2\end{pmatrix},\qquad P=Q(p,t_P),\quad N=Q(-q,t_N),\quad J=\begin{pmatrix}\rho+R&\rho\\\rho&\rho+R\end{pmatrix},
+$$
+
+where $p,q,R>0$, $W=2R\ge L=p+q$, $p/q$ is irrational, and $t_P,t_N,\rho$ are real. Write
+
+$$
+\lambda=\frac{qt_P+pt_N}{L},\quad h=\frac{t_P-t_N}{L},\quad \mu=\max\{\lambda,t_P-p/2,t_N-q/2\},\quad C_*=\begin{cases}W|h|,&|h|\le1/2,\\W/2,&|h|>1/2,\end{cases}\quad H(a,b)=(a+b)\lambda+h(ap-bq)-\tfrac12(|ap-bq|-W)_+.
+$$
+
+A reflection excursion is a positive-length first return to $S$ in $G_J$, with no interior hub. Its endpoint may differ from its start at either parity. A completed clock block consists of translations and even excursions in their actual legal order, followed by one odd excursion. Its prefix may be empty. Its duration is $k+j$, where $k$ and $j$ count actual translation and reflection edges. Let $r$ be the globally shortest odd first-return length, or $\infty$ if none exists. This is not a shortest odd closed walk. We impose neither §237's even-return condition nor §239's condition (C), which requires a cycle in every nonempty minimum-clock endpoint graph $C_k$.
+
+For this comparison, $r_{uw}(k)$ is the minimum actual reflection count among completed blocks from $u$ to $w$ with $k$ translations, or $\infty$ if absent; $r(k)=\min_{u,w\in S}r_{uw}(k)$. For every $k$ with $r(k)<\infty$, $C_k$ has arc $u\to w$ exactly when $r_{uw}(k)=r(k)$. None of these graphs is required to be cyclic below.
+

@@ -1,0 +1,12 @@
+**proposition 241.3 (two concrete primitive controllers outside condition C).** Take $G_T$ to be either $u\to v\to u$ or $u\to v\to z\to u$, each position permitting both translation labels. In both cases let $G_J$ have exactly the self-loop $v\to v$ and the two paths $u\to x\to v$, $v\to y\to u$, with fresh, distinct interiors $x,y$ outside $G_T$. Set
+
+$$
+p=\sqrt2,\quad q=1,\quad W=3\sqrt2,\quad h=1/4,\quad\lambda=0,\quad t_P=\sqrt2/4,\quad t_N=-1/4,\quad\rho_c=-W/4.
+$$
+
+Both original Alice/Bob graph pairs are primitive and satisfy theorem 241.2, while $C_1$ consists only of $u\to v$ and has no cycle. The two-cycle translation controller has matching quadratic onset; the three-cycle has $V(\rho_c+\delta)=\delta/4$ for every sufficiently small $\delta\ge0$. Each has a nondiscrete free-start physical phase orbit with infinitely many reflections, visiting both orientation sheets.
+
+Proof. Here $S=\{u,v\}$; both subgraphs are strongly connected, and the full Alice graph is strongly connected with a self-loop at $v$, hence primitive. Bob's complete two-state graph is primitive. Also $W>p+q$, $\mu=0$ and $r=1$, since the only odd first return is $v\to v$; the other two first returns have length two and change hubs. Reflection cost one forces a single final $v$ self-loop with no preceding even excursion. A one-edge translation ending at $v$ can only be $u\to v$, proving the asserted $C_1$ in both cases. The exact equation is $(a-3)\sqrt2=b$, so its sole nonnegative integer solution is $(a,b)=(3,0)$, $k_0=3$. In the two-cycle a three-edge translation ending at $v$ starts only at $u$, so $E=\{u\to v\}$ is acyclic. In the three-cycle it starts only at $v$, so $E=\{v\to v\}$. The two branches of theorem 241.2 apply with linear coefficient $1/(3+1)=1/4$.
+
+Finally start the literal free Bob row at zero and Alice at $v$. Follow uncut translation rotation runs of growing lengths, each a multiple of the translation cycle length, and insert the actual $J$ self-loop at $v$ between runs. Each loop flips phase and sheet; the symmetric rotation band of width $L$ remains available. Arbitrarily long runs of the irrational rotation are uniformly dense in that band (its finite orbit prefixes have maximum gaps tending to zero, unchanged by the initial phase). Thus this one actual free-start orbit has a dense set of phases in a nontrivial band and infinitely many sheet changes. The onset laws do not assume finite phase exploration. $\square$
+
