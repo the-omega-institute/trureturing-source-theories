@@ -1,0 +1,57 @@
+## 79. Pinned sources and standalone replay
+
+The geometric and ambient antecedents retain The Omega Institute and prior authors' attribution and CC-BY-4.0 notice. The exact source pins are Theory `edff1d53e830ae00a4143ec25628b0df0301b84a` for original-volume Physical model and Theorem 39.1 and this volume §74; and `5f79bb0ada49b380cba8bf52a776aef9911a21c2` for the merged §§76–77. At the former pin, the original-volume SHA256 is `474937a9343222180168a826ffcc479e86db0c1050de3de7e0723675a7a30717` and this volume's is `e381e11443a029e36c67fe0f5caef9662588fb538987e66872fc9d30bccce927`; at the latter pin this volume's is `c4e5580b959b370b471430c69eadfcd21a99528cc6079c42b5a625bb64f875df`. The nineteen-state extension and its finite capacity analysis are the new scope. The full-fibre exact optimum and positive-error minimax curve remain open.
+
+Save the following as a Python file and run `python3 -I -B` on it. It uses only the standard library and writes nothing. Output is `PASS 1497328 current caps 14/15: False/True; parity cap12: False; sum cap13: True`. The proof above justifies its finite states and pair bound; it needs no author program or certificate file.
+
+```python
+from functools import cache
+from itertools import product
+from math import comb
+
+T = tuple(t for t in product(range(3), repeat=4) if t[0]+t[2] == t[1]+t[3])
+C = (10, 4, 10, 5)
+R = tuple(4-(u != x)-(w != x) for u, v, w, x in T)
+assert len(T) == 19
+N = sum(comb(29, r)*2**r for r in R)
+assert N == 1497328
+
+def recoverable(H, label):
+    @cache
+    def W(c, live):
+        if len({label[i] for i, r in live}) <= 1:
+            return True
+        h = H-29+sum(c)
+        if h == 0:
+            return False
+        if h <= 8 or len(live) <= 4:
+            for p, (i, a) in enumerate(live):
+                for j, b in live[:p]:
+                    d = sum(c[q] for q in range(4) if T[i][q] != T[j][q])
+                    if label[i] != label[j] and min(h, d) <= a+b:
+                        return False
+        queries = sorted((q for q in range(4) if c[q]), key=lambda q: (
+            max(sum(T[i][q] == a for i, r in live) for a in range(3)),
+            -c[q], -q))
+        for q in queries:
+            nc = tuple(n-(p == q) for p, n in enumerate(c))
+            children = [tuple((i, r-(T[i][q] != a)) for i, r in live
+                              if r >= (T[i][q] != a)) for a in (2, 1, 0)]
+            children.sort(key=lambda x: -len(x))
+            if all(W(nc, child) for child in children):
+                return True
+        return False
+    answer = W(C, tuple(enumerate(R)))
+    W.cache_clear()
+    return answer
+
+identity = tuple(range(19))
+parity = tuple((u+w) % 2 for u, v, w, x in T)
+integer_sum = tuple(u+w for u, v, w, x in T)
+assert recoverable(14, identity) is False
+assert recoverable(15, identity) is True
+assert recoverable(12, parity) is False
+assert recoverable(13, integer_sum) is True
+print('PASS', N, 'current caps 14/15: False/True; parity cap12: False; sum cap13: True')
+```
+
