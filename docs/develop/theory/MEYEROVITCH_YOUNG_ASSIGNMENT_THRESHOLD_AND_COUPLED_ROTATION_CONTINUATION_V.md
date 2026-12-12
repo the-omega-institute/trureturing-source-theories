@@ -3694,3 +3694,120 @@ Run `python3 -B replay/q61-length-cycles/replay.py` from the Theory checkout. Th
 Requests [#1930](https://github.com/the-omega-institute/trureturing-requests/issues/1930) remains the sole formalization supplement target, with native whole-word quantifiers and unit durations unchanged. New targets are `theorem/224.1`, `theorem/225.1` and `proposition/226.1`; actual atom IDs and accepted revision are supplied by native ingestion and protected publication. All remain ordinary mathematical claims pending formalization. Arbitrary controllers without the length-cycle hypothesis and unrestricted Q6.1 remain open; no unrestricted Q6.1 solution, Q6.2 result, periodic attainment at $V=\mu$, or worldwide priority is claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 228. Quadratic onset and every maximizing duration at a nonresonant cap
+
+This appendix extends #1289 §§224–227, using the algebraic-norm and one-sided continued-fraction mechanisms of §221 and the effective length languages and exact cutoff of §225. It appends a quantitative consequence without changing any earlier statement.
+
+**theorem 228.1 (Matching quadratic onset and all optimal count-block durations).** Fix the literal centered matrices and offline game of §224: Bob's complete two-state graph, free terminal vertices, original unit durations, and independently prescribed or free initial Alice and Bob vertices. Let $p,q,R>0$, $L=p+q$, $W=2R\ge L$, and $p/q$ irrational. Let Alice's controller be a finite primitive directed multigraph with $n$ vertices and at least one physical $J$ edge. On each ordered pair of vertices assume that either both translation labels $P,N$ occur or neither occurs; let $T$ be their directed translation graph, and assume that $T$ contains a directed cycle. Let $S$ be the targets of physical $J$ edges, let $A_{uv}$ consist of the integers $k\ge0$ admitting a length-$k$ $T$ walk from $u\in S$ to the source of a physical $J$ ending at $v\in S$, and put $A=\bigcup_{u,v\in S}A_{uv}$. For every $k\ge0$ assume that the graph $G_k$ on $S$, with $u\to v$ exactly when $k\in A_{uv}$, is either empty or contains a directed cycle.
+
+Take represented $p,q,W\in K=\mathbb Q(\sqrt2)$ and fixed real translation rewards $t_P,t_N$. Define
+
+$$
+\lambda=\frac{qt_P+pt_N}{L},\qquad h=\frac{t_P-t_N}{L},\qquad
+0<|h|<\frac12,\qquad s=\operatorname{sign}(h),\qquad
+\rho_c=\lambda-|h|W.
+$$
+
+Assume admissible nonresonance: for every pair of nonnegative integers $a,b$ with $a+b\in A$, one has $ap-bq\ne sW$. There exist positive constants $c_V,C_V,c_t,C_t,\epsilon_0$, depending only on these fixed data, such that for every real $0<\epsilon\le\epsilon_0$, with only the reflection reward varied to $\rho=\rho_c+\epsilon$,
+
+$$
+c_V\epsilon^2\le V(\rho_c+\epsilon)-\lambda\le C_V\epsilon^2.
+$$
+
+The count supremum in Theorem 224.1 is attained. For every maximizing count pair $(a,b)$, including every tie, its block duration $t=a+b+1$ satisfies
+
+$$
+\frac{c_t}{\epsilon}\le t\le\frac{C_t}{\epsilon}.
+$$
+
+Here a maximizing pair means $a,b\in\mathbb Z_{\ge0}$, $a+b\in A$, and $B(a,b)/(a+b+1)=V(\rho_c+\epsilon)$. In particular the least optimal duration encountered in increasing admissible-length order has order $\Theta(1/\epsilon)$. For each such pair an attaining controller period can be chosen of duration at most $2nt$. The constants are effective from the represented field data and represented rewards when $t_P,t_N\in K$; with general fixed real rewards the existence assertions remain valid, without asserting an algorithm on arbitrary real inputs.
+
+*Proof.* Write $k=a+b$, $t=k+1$, $D=ap-bq=aL-kq$, and
+
+$$
+\ell(D)=|h|W-hD+\frac{(|D|-W)_+}{2},\qquad
+\alpha=\min\left(|h|,\frac12-|h|\right)>0.
+$$
+
+Since $t_P=\lambda+hp$ and $t_N=\lambda-hq$, the baseline $\mu$ of §224 equals $\lambda$. The exact physical block allowance, retaining all strict clips, gives
+
+$$
+B(a,b)-(k+1)\lambda=\epsilon-\ell(D),\qquad
+V-\lambda=\max\left(0,\sup_{a+b\in A}\frac{\epsilon-\ell(ap-bq)}{a+b+1}\right).
+$$
+
+The cyclic translation construction attains the baseline; in particular $V=\lambda$ for $\rho\le\rho_c$. For $h>0$ the loss slopes on the intervals cut by $-W,W$ are $-(h+1/2),-h,1/2-h$, and its unique zero is $W$. Reflection handles $h<0$. Consequently, for every real $D$,
+
+$$
+\ell(D)\ge\alpha|D-sW|\ge0.
+$$
+
+Choose a positive integer $Q$ clearing the coefficients of $p,q,W$ into $\mathbb Z[\sqrt2]$, and use a prime for Galois conjugation. Put $C_0=\max(|p'|,|q'|)+|W'|>0$. For every admissible pair, $z=Q(D-sW)$ is nonzero by nonresonance, so its algebraic norm is a nonzero integer. Since
+
+$$
+|z'|\le Q\bigl(a|p'|+b|q'|+|W'|\bigr)\le QC_0t,
+$$
+
+we obtain, including for $k=0$ when admitted,
+
+$$
+|D-sW|\ge\frac1{Q^2C_0t},\qquad
+\ell(D)\ge\frac{c_0}{t},\qquad c_0=\frac{\alpha}{Q^2C_0}>0.
+$$
+
+A positive count excess therefore requires $t>c_0/\epsilon$, and every count rate obeys
+
+$$
+\frac{\epsilon-\ell(D)}t\le\frac\epsilon t-\frac{c_0}{t^2}
+\le\frac{\epsilon^2}{4c_0}.
+$$
+
+This proves the quadratic upper bound and the lower duration bound once positivity is established.
+
+The Boolean powers of the translation adjacency matrix form a finite deterministic eventually periodic sequence. Composing them with the physical $J$ adjacency computes all $A_{uv}$ and $A$, as in §225. The language $A$ is unbounded: start after a physical $J$, reach a $T$ cycle through the strongly connected controller, and retain the suffix after the last $J$ on that path. Leave the cycle along a path through its first subsequent $J$. Inserting arbitrarily many turns around the $T$ cycle produces genuine consecutive-$J$ intervals of unbounded translation length. Eventual periodicity therefore yields a computable progression
+
+$$
+k=k_0+jd\in A\quad(j\in\mathbb Z_{\ge0}),\qquad k_0\ge0,\quad d\ge1.
+$$
+
+Set $\beta=dq/L$. It lies in $K$ and is irrational, since rational $q/L$ would imply rational $p/q$. Thus it is quadratic irrational and has an effective bounded partial-quotient bound $A_0$ from its periodic continued fraction. For all sufficiently large integers $N$, take the largest convergent denominator $q_i\le N$. Then $q_i>N/(A_0+1)$. Over any block of $q_i$ consecutive indices, the rotation points for $\beta$ are within $1/q_i$ on the normalized circle of a translated regular $q_i$-grid: the convergent numerator permutes the grid and the convergent error is less than $1/(q_iq_{i+1})$. Their maximum circular gap is at most $3/q_i$. A block of $N$ points has no larger gap. The same applies to $-\beta$ and any starting index. Rescaling gives an effective $G>0$ such that the phases $(-kq)\bmod L$ over any $N$ successive indices $j$ have maximum circular gap at most $G/N$; for example enlarge $3L(A_0+1)$ to handle initial cases.
+
+Use the block $j=N,\ldots,2N-1$. For $h>0$, choose the phase immediately below $W\bmod L$ and lift it by an integer multiple of $L$ to $D\in[W-G/N,W]$. For $h<0$, choose the phase immediately above $-W\bmod L$ and lift it to $D\in[-W,-W+G/N]$. For large $N$ with $G/N<W$, these are one-sided approximations inside the strip, with
+
+$$
+0\le W-sD\le G/N,\qquad \ell(D)=|h|(W-sD)\le |h|G/N.
+$$
+
+The lift gives an integer $a=(D+kq)/L=kq/L+O(1)$. Because $0<q/L<1$ and $k\ge k_0+Nd$, for every sufficiently large $N$ this $a$ satisfies $0\le a\le k$; hence $b=k-a\ge0$ and the pair is admissible. Nonresonance excludes equality to the endpoint for these actual counts. No assumption on endpoint counts outside $A$ is used.
+
+Fix $H\ge\max(1,2|h|G)$ and choose $N=\lfloor H/\epsilon\rfloor+1$. Decrease $\epsilon_0\le1$ so that all preceding initial conditions hold for every $0<\epsilon\le\epsilon_0$. Then $\ell(D)\le\epsilon/2$ and
+
+$$
+t\le k_0+2dN+1\le\frac{C_2}{\epsilon},\qquad
+C_2=k_0+1+2d(H+1).
+$$
+
+The physical cycle construction of Theorem 224.1 attains this count rate, so
+
+$$
+V-\lambda\ge\frac{\epsilon^2}{2C_2}>0.
+$$
+
+For completeness, attainment of the count supremum follows from the same finite cutoff as §225: a witnessed positive excess rate $r$ eliminates every $t>\epsilon/r$, since $\ell\ge0$. Retain equality at the cutoff and maximize over the finitely many remaining pairs. For every maximizing pair, its excess $r_*=V-\lambda$ consequently satisfies
+
+$$
+t>\frac{c_0}{\epsilon},\qquad
+\frac{\epsilon^2}{2C_2}\le r_*=\frac{\epsilon-\ell(D)}t\le\frac\epsilon t,
+\qquad t\le\frac{2C_2}{\epsilon}.
+$$
+
+Thus take $c_V=1/(2C_2)$, $C_V=1/(4c_0)$, $c_t=c_0$, and $C_t=2C_2$. This includes all tied maximizers and hence the first optimal length. A simple directed cycle in the relevant $G_k$ has at most $|S|\le n$ vertices. The §224 construction alternates the forward and reversed LETTER orders, traversing the cycle twice if needed to close the phase, without requiring reverse controller edges. It therefore gives a period of duration at most $2nt$ for each maximizing pair. The bounded start comparisons and unfinished-prefix estimates of §224 transfer the attained limiting rate to the actual whole-word Bob response for each allowed initial-vertex convention. $\square$
+
+Provenance and scope. Meyerovitch and Young's arXiv:2603.21449v1 Question 6.1 supplies the offline model, with authorship and CC BY 4.0 attribution as in §227. This consequence is `repo-derived`. Earlier §221 already supplies the algebraic-norm upper-bound mechanism and the one-sided continued-fraction lower-bound mechanism, including matching quadratic onset for the primitive directed congruence-cycle family. Accepted #1289 §§224–225 supplies exact count rates, their physical realization, Boolean length languages, and the finite positive-witness cutoff. The addition here combines those ingredients for every cyclic interchangeable-label controller satisfying the separate length-cycle condition and admissible nonresonance, and proves the duration scale for every maximizing count block. No inherited mechanism is claimed as new.
+
+The supplied `quadratic.txt` was independently audited against `proof.txt`, §§218–223, and accepted #1289 §§224–227; `quadratic-audit.txt` reached PASS with no mathematical correction required. Its audited proof SHA-256 is `4d3deca48552c41022bcdd77cc4b9e3771a27022ca075807294bd94c6e1474e7`. These persistent research originals supply the author argument and independent review; this appendix incorporates the full argument rather than adding a duplicate fixture. Publication uses the repository writing and scoped-ingest skills; the publication editor checks the statement, proof, and native atom correspondence after that completed independent audit. No additional review seat or Lean/kernel acceptance is asserted.
+
+The duration assertion concerns maximizing count blocks in the exact theorem, not every block of every ultimately optimal word. The period bound is an existence bound for a chosen period; repeating it gives arbitrarily long period descriptions. The first optimal length assertion does not bound total count evaluations or the search needed by an arbitrary stopping rule. No limiting normalized quadratic coefficient, leading constant, arbitrary-controller lower bound, or unrestricted Q6.1 solution is claimed. Requests #1930 remains the sole formalization supplement target.
+
+## 追加锚（本行以下为增补区）
