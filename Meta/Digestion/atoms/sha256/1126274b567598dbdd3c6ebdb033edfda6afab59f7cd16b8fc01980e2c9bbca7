@@ -1,0 +1,41 @@
+**Corollary 1224.1 (source-coherence payment).** In Definition 1221.1 suppose $B=B^d$ and $A_R=A_R^d$, allowing arbitrary retained coherence in the joint source tail $A$. Put $\theta=\operatorname{Tr}A$ and
+
+$$
+d_{\rm diag}=D(A^d\Vert B)-D(A_R\Vert B_R),\qquad
+ d_{\rm coh}=D(A\Vert A^d).
+$$
+
+Then $d_{\rm diag},d_{\rm coh}\ge0$ and
+
+$$
+\Delta=\Delta_T+d_{\rm diag}+d_{\rm coh}.
+$$
+
+For every $N\ge1$, one actual head-preserving environmental CPTP map, preserving $P,Q$ and with $\dim E'_t\le4+2N$, satisfies
+
+$$
+\begin{aligned}
+0&\le\Delta_C\le\Delta,\\
+e-e_C&\le c_N\sqrt{d_{\rm diag}}+2\sqrt{2\theta d_{\rm coh}}
+\le\sqrt{c_N^2+8\theta}\sqrt\Delta.
+\end{aligned}
+$$
+
+For fixed $\eta>0$ and any $0\le\theta_0\le1$ with $8\theta_0<\delta_\eta^2$, choose $N=N(\eta,\theta_0)$ with $c_N^2+8\theta_0<\delta_\eta^2$. Every supplied actual strict input in this class with $\theta\le\theta_0$, $0<\Delta<\infty$ and $e^2>(6+\eta)\Delta$ then transfers to $0<\Delta_C\le\Delta$ and score $e_C^2/\Delta_C>6+\eta/2$ in total environmental dimension at most $\dim E_h+4+2N$. No scaling of $\theta$ with $\Delta$ and no separate upper bound on the amount of source coherence are assumed.
+
+Proof. Pinching gives $A\le2A^d$ and thus $\operatorname{supp}A\subseteq\operatorname{supp}A^d$. Because $B$ is diagonal, its support is invariant under the pinch and finite $D(A\Vert B)$ also implies $\operatorname{supp}A^d\subseteq\operatorname{supp}B$. The supported logarithms of $B,A^d$ belong to the diagonal algebra. Their trace pairings against $A$ equal those against $A^d$. Subtracting yields the exact identity
+
+$$
+D(A\Vert B)=D(A\Vert A^d)+D(A^d\Vert B).
+$$
+
+There are no hidden tail-mass logarithms in this identity. Since $A_R,B_R$ are diagonal, $d_{\rm diag}$ is exactly the nonnegative sum of row conditional entropies multiplied by their actual source masses. The source and its pinch have equal trace, so $d_{\rm coh}\ge0$. Actual erasure and the identity above give the claimed global decomposition.
+
+Use the row-comparison channel with budget $S=d_{\rm diag}$ at the original fixed $L$. Since $B=B^d$ and its environmental image stays diagonal, the actual and virtual benchmarks agree at both ends: there is no reference-root defect. The two source-norm comparisons cost at most $2\|A-A^d\|_1$. For $\theta>0$, apply natural-log Pinsker to $A/\theta,A^d/\theta$ to obtain
+
+$$
+\|A-A^d\|_1^2\le2\theta D(A\Vert A^d)=2\theta d_{\rm coh}.
+$$
+
+For $\theta=0$, $A=0$; $B$ need not vanish. The tail residual is $-Y(B)$, whose norm equals its trace and is preserved by exact diagonal benchmark transport. Thus the zero-source-mass case also has zero residual loss. Cauchy--Schwarz on $d_{\rm diag},d_{\rm coh}$, followed by $\Delta_T\ge0$, proves the second bound. The strict threshold has positive room for $c_N\to0$. Its stated choice of $N$ gives $e_C>\sqrt{(6+\eta/2)\Delta}$; actual supported equality in DPI and $\Delta_C\le\Delta$ give the positive-gap strict-score conclusion as before. $\square$
+

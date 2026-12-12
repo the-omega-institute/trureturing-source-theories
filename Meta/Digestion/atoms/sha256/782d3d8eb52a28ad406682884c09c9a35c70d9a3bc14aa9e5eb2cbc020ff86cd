@@ -1,0 +1,26 @@
+**Lemma 1223.1 (retained-weighted root contraction).** Let $B\ge0$ be finite, $B^d=\mathcal D(B)$, and $M=\sqrt L\otimes I$. For every environmental CPTP map $C_t$, put $B_C=(\operatorname{id}_R\otimes C_t)(B)$ and $B_C^d=(\operatorname{id}_R\otimes C_t)(B^d)=\mathcal D(B_C)$. Then, with the corresponding retained multiplier on the output,
+
+$$
+\|(\sqrt{B_C}-\sqrt{B_C^d})M\|_2
+\le\|(\sqrt B-\sqrt{B^d})M\|_2.
+$$
+
+Proof. For a commuting comparison $Z=B^d$, expansion gives
+
+$$
+\|(\sqrt B-\sqrt Z)M\|_2^2
+=\operatorname{Tr}L(B+Z)-2F_M(B,Z),\qquad
+F_M(X,Z)=\operatorname{Tr}(M\sqrt X M\sqrt Z).
+$$
+
+The cross-term identity uses $[Z,L]=0$. The affinity is real nonnegative because it pairs two positive operators in trace. Lieb's joint concavity of $\operatorname{Tr}(K^*X^p KZ^{1-p})$, at $p=1/2$ and fixed $K=M$, applies, extending to semidefinite inputs by continuity. An environmental Stinespring isometry intertwines the input and output retained multipliers; root functional calculus on its range therefore preserves this affinity. On the dilation, average over a finite depolarizing unitary family on the discarded factor $G$. Every such unitary commutes with the retained multiplier. Concavity gives
+
+$$
+F_{M_F}(\operatorname{Tr}_G X,\operatorname{Tr}_G Z)
+=F_{M_{FG}}((\operatorname{Tr}_G X)\otimes I_G/\dim G,
+ (\operatorname{Tr}_G Z)\otimes I_G/\dim G)
+\ge F_{M_{FG}}(X,Z).
+$$
+
+The equality follows by tracing the product of the normalized-identity square roots. Environmental trace preservation leaves $\operatorname{Tr}LB$ and $\operatorname{Tr}LZ$ unchanged. The output comparison still commutes with $L$. Substituting into the root-distance expansion proves the result. This is the retained-weight extension of the unweighted affinity argument of XII Lemma 927.2, not a general assertion for arbitrary channels and multipliers. $\square$
+

@@ -1,0 +1,36 @@
+Independent review by the follow-up publication author, 2026-12-12.
+Verdict: APPROVE, with explicit zero-mass explanation in publication.
+
+Reviewed ../coherent-source-budget.txt independently of its author claim.
+The assumptions are finite supported actual global densities, faithful actual
+retained P,Q, a common reducing environmental split, B retained-L-diagonal,
+and A_R diagonal in the same chosen retained eigenbasis. Commutation with L
+alone is insufficient to specify that pinch when L is degenerate; publication
+uses actual diagonality in the chosen eigenbasis throughout.
+
+Because B is invariant under the retained pinch, supp B is invariant too.
+Finite D(A||B) implies supp A^d subset supp B. Pinching gives A<=2 A^d,
+so D(A||A^d) is finite. Pairing the supported logarithms with A or A^d
+proves the Pythagorean identity without normalizing unequal tail masses.
+Partial-trace DPI on A^d,B gives d_diag>=0 (linear trace corrections
+cancel), while source coherence has equal source/reference traces and is
+nonnegative. Actual erasure cancels the unchanged head and retained entropy,
+giving Delta=Delta_T+d_diag+d_coh.
+
+The row compressor needs only r_i,b_i<=1 and sum r_i d_i=d_diag,
+not globally compatible virtual marginals. Its loss is c_N sqrt(d_diag).
+Both actual benchmarks are the same as their virtual benchmarks because
+B and its environmental image remain retained-diagonal at the same L.
+The two source comparisons cost 2||A-A^d||_1. For theta>0, normalized
+natural-log Pinsker gives ||A-A^d||_1^2<=2 theta d_coh. Cauchy--Schwarz
+then gives sqrt(c_N^2+8theta) sqrt(d_diag+d_coh)<=
+sqrt(c_N^2+8theta) sqrt(Delta). Thus the strict mass threshold in the
+input is correct, and N can be chosen with c_N^2+8theta_0<delta_eta^2.
+
+At theta=0, A=0 but B need not vanish. The tail residual is -Y(B),
+a negative semidefinite operator. Since the diagonal reference benchmark
+is exactly transported by the tail CPTP map, its trace norm is preserved.
+This supplies the explicit reason for the author's zero-mass sentence.
+No source mass must scale with Delta. Strict transfer still requires an
+actual above-six witness and does not construct one or bound the head.
+No numerical experiment, Lean claim or external novelty claim is used.

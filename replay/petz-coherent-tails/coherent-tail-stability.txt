@@ -1,0 +1,90 @@
+Ordinary Petz tail compression with retained coherence: an exact stability bound
+
+Let rho,sigma be finite supported input densities on a retained qubit R and
+an environment E with D(rho||sigma)<infinity. Take faithful retained P,Q
+and L=Q^(-1/2)P Q^(-1/2). Assume a common reducing environmental split
+E=E_h⊕E_t, with arbitrary coherent positive head and tail blocks. Let
+A,B be the actual unnormalized source/reference tail blocks. Let A^d,B^d
+be their retained pinches in an L eigenbasis, and A_R,B_R their partial
+traces over E_t. Let Δ be the true global DPI gap and e the unhalved
+ordinary Petz residual. Use the (possibly subnormalized) relative entropy
+D(A||B)=Tr A(log A-log B) with zero source terms omitted. Put
+  g=D(A_R||B_R)-D(A_R^d||B_R^d) >=0,
+  u=||A-A^d||_1,
+  v=||(sqrt(B)-sqrt(B^d))(sqrt(L) tensor I)||_2,
+  b=Tr(B(L tensor I)) <=1.
+The quantities are well-defined on the finite supports. If A_R and B_R
+are L-diagonal, then g=0, including equal balanced tail marginals.
+
+Theorem. For each N>=1 let s=sin(pi/(4N)) and c_N=2s+2 sqrt(2)s^2.
+There is an actual environmental CPTP C that keeps E_h and uses at most
+4+2N tail dimensions, preserving P,Q, with
+  Δ_C<=Δ,
+  e-e_C <= c_N sqrt(Δ+g)+2u+4 sqrt(b) v.
+The result uses the genuinely recomputed ordinary return for the original
+coherent reference after C. In particular, for every η>0 choose any bound
+0<a<sqrt(6+η)-sqrt(6+η/2). Whenever the right side is <=a sqrtΔ and
+the actual input is strict with e^2>(6+η)Δ, the actual output has
+0<Δ_C<=Δ and score >6+η/2. The estimates have no reference spectral floor.
+
+Proof. For a physical environmental CPTP C_t write A_C,B_C for its
+tail inputs after applying id_R tensor C_t. Diagonal pinching on R
+commutes with C_t, so A_C^d is exactly the image of A^d, and analogously
+for B. There is no implemented pinch on R. It selects an environmental
+channel only, using the comparison experiment A^d,B^d with the TRUE
+fixed L. The original head and the actual retained P,Q accompany C.
+
+Erasing E_t to one flag gives its actual global gap Δ_T>=0, and
+  Δ=Δ_T+D(A||B)-D(A_R||B_R).
+This holds by block additivity and cancellation of the head and the
+global retained subtracted term. By pinching data processing,
+  D(A^d||B^d)-D(A_R^d||B_R^d) <= Δ-Δ_T+g <= Δ+g.
+On the left is exactly the sum of rowwise terms r_i d_i in
+unbalanced-tail-compression.txt. Its physical mass hypotheses use only
+Tr(A^d)=Tr A<=1 and Tr(B^d L)=b<=1, not the global marginals of the
+virtual pair. Apply the proof there to A^d,B^d and the fixed L, keeping
+one sign, rounding or defaulting the other. This produces one C_t
+with virtual unhalved tail residual loss ≤c_N sqrt(Δ+g).
+
+It remains to compare the actual and virtual references before and
+after C_t at the SAME likelihood. We prove the weighted root contraction
+  ||(sqrt(B_C)-sqrt(B_C^d)) sqrt(L)||_2 <= v,
+with tensor identity on environment suppressed. Write M=sqrt(L) tensor I.
+The square of the root distance is
+  Tr L(B+B^d)-2 Re Tr L sqrt(B) sqrt(B^d).
+Since B^d commutes with L, cyclicity identifies the cross term with
+  F_M(B,B^d)=Tr(M sqrt(B) M sqrt(B^d)).
+It is real and nonnegative. Lieb's concavity theorem for
+Tr(K* X^p K Y^(1-p)) at p=1/2 says this affinity is jointly concave
+in X,Y for fixed K=M, including positive semidefinite inputs by continuity.
+It is invariant under environmental isometries when M is replaced by the
+same retained multiplier on the larger space. Represent C_t by an
+environmental Stinespring isometry and partial trace. Twirl the discarded
+factor by a finite unitary depolarizing average. Joint concavity increases
+the affinity, and invariance under each discarded-factor unitary keeps
+the summand values fixed. The twirled state is the output tensored
+with a normalized identity, which has affinity exactly that of the
+output pair by trace factorization. Thus F_M increases. The terms
+Tr L B and Tr L B^d are exactly invariant by trace preservation
+and common retained pinch. This proves the contraction.
+
+Let Y(B)=sqrt(B) L sqrt(B) act only within the tail. Factoring it as
+XX*, X=sqrt(B) sqrt(L), both X and its virtual counterpart X^d
+have Hilbert–Schmidt norm sqrt(b). Subtract the two products and use
+Hilbert–Schmidt Cauchy–Schwarz for trace norms. This gives
+  ||Y(B)-Y(B^d)||_1 <= 2 sqrt(b) v.
+The same bound holds for B_C,B_C^d by the proved contraction. The source
+pinch discrepancy is at most u after C_t by trace-norm contraction.
+Therefore the original and virtual tail norms differ by at most
+u+2 sqrt(b) v at each end. Add these two comparisons to the virtual
+loss. The head term cancels exactly. Entropy monotonicity for the true
+output follows by environmental DPI and preservation of retained P,Q.
+For a strict witness under the asserted budget,
+e_C>sqrt((6+η/2)Δ)>=sqrt((6+η/2)Δ_C).
+The supported equality theorem gives e_C=0 when Δ_C=0, so the
+output gap is positive.
+
+This proves transfer through a quantified region of genuinely coherent
+tails. The remaining issue is whether a general strict input admits a
+head split and a bound on u,v,g at the requisite scale or permits a
+different construction. A small operator commutator alone is not used.

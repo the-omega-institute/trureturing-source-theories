@@ -1,0 +1,239 @@
+APPROVE
+
+Independent mathematical audit of coherent-tail-stability.txt
+Date: 2026-12-12
+
+The stated conditional theorem is correct, with the displayed unhalved
+constant and the actual recomputed ordinary Petz benchmark. No substantive
+correction is required. Interpret the retained states explicitly as
+P=Tr_E rho and Q=Tr_E sigma, and use natural logarithms. These are the
+conventions already used in its proof and its predecessor. This approval
+does not assert unrestricted strict-excess localization or coefficient six.
+
+1. True entropy cancellation
+
+The common REDUCING environmental split is essential: it means both
+actual inputs are direct sums of head and tail, although their respective
+blocks can have arbitrary retained/environmental coherence internally.
+Let T keep the head and erase the tail to one flag. Its full states are
+rho_h direct-sum A_R and sigma_h direct-sum B_R, with the same total
+retained P,Q. Direct-sum functional calculus, including unequal tail
+traces, gives exactly
+
+  Delta-Delta_T = D(A||B)-D(A_R||B_R).
+
+No tail normalization, entropy continuity estimate or substitute retained
+entropy is used here. Delta_T is the genuine DPI gap of a physical pair,
+so it is nonnegative. Pinching A,B on R and using partial trace gives
+
+  S := D(A^d||B^d)-D(A_R^d||B_R^d)
+     = sum_i r_i D(u_i||v_i) >= 0,
+
+and pinching DPI at the joint level gives
+
+  S <= Delta-Delta_T+g <= Delta+g.
+
+Here g is exactly the displayed retained marginal difference, nonnegative
+by retained pinching DPI. All inequalities also hold for unnormalized
+blocks: pinching preserves each trace, so the usual generalized-entropy
+linear trace corrections cancel. If both marginals are L-diagonal then
+g=0. In fact A_R=B_R also implies g=0 without a diagonality assumption.
+
+2. Virtual comparison and physical masses
+
+There is no requirement that the virtual pair have actual total retained
+marginals P,Q, or that its recomputed likelihood equal L. Only the proof
+of the row-compression estimate is reused, at the original fixed L.
+This distinction is respected in coherent-tail-stability.txt.
+
+In an L eigenbasis the virtual residual rows are
+
+  H_i = r_i u_i - b_i v_i,
+  b_i = lambda_i w_i,
+
+where r_i,w_i are the actual row traces of A^d,B^d. For every environmental
+channel the virtual return is exactly transported, because B^d commutes
+with L: Y(B^d)=L B^d and Y(C(B^d))=C(Y(B^d)). This is an algebraic
+identity for that virtual comparison, not a claim of exact transport for
+the coherent actual reference.
+
+The physical normalization needed by the predecessor proof survives:
+
+  sum_i r_i = Tr A <= 1,
+  sum_i b_i = Tr B L = Tr B^d L = b <= Tr Q L = Tr P = 1.
+
+In particular each r_i,b_i is at most one. No virtual global density or
+virtual global retained likelihood is needed to justify these bounds.
+
+I checked the predecessor's quantitative argument as well. Its rounded
+sign channel loses at most
+2r s^2(alpha+sqrt(2d)), whereas its default channel loses at most 2r d/t.
+For k=b_i/r_i<1 choose t=2(1-k); for k>1 choose t=log k. Binary Gibbs
+variational bounds give the stated default estimate. The interpolation
+min(s^2 alpha+sqrt(2)s^2 sqrt(d),d/t)
+<= s sqrt(alpha d/t)+sqrt(2)s^2 sqrt(d), together with
+r alpha/t<=1 and r<=1, gives c_N sqrt(r d)<=c_N sqrt(S).
+At k=1 the angle bound suffices. The other row's sign is kept exactly.
+Jordan two-projection decomposition and N angle bins use at most four
+scalar sectors and N output qubits, hence at most 4+2N tail dimensions.
+These steps establish the claimed virtual loss without assuming that
+the coherent actual residual contracts.
+
+3. Weighted root affinity: valid with the stated multiplier
+
+Put M=sqrt(L) tensor I and Z=B^d. Since [Z,M]=0,
+
+  ||(sqrt(B)-sqrt(Z))M||_2^2
+   = Tr L(B+Z)-2 F_M(B,Z),
+  F_M(X,Y)=Tr(M sqrt(X) M sqrt(Y)).
+
+The cross term identity uses that commutation; it does not require
+[B,L]=0. F_M is real nonnegative, since M sqrt(X) M and sqrt(Y) are
+positive semidefinite and the trace of their product is nonnegative.
+Lieb joint concavity applies with p=1/2 and fixed K=M. It extends to
+semidefinite inputs by continuity.
+
+For clarity, let V be an environmental Stinespring isometry into output
+environment F and discarded environment G. Its retained lift intertwines
+M_in with M_FG. Thus square-root functional calculus on the isometric
+range gives exact invariance of F_M. Every unitary I_RF tensor U_G
+commutes with M_FG. For a finite depolarizing unitary average on G,
+joint concavity therefore gives
+
+  F_{M_F}(Tr_G X,Tr_G Y)
+   = F_{M_FG}((Tr_G X) tensor I_G/d,
+              (Tr_G Y) tensor I_G/d)
+   >= F_{M_FG}(X,Y).
+
+The equality uses sqrt(I/d)=I/sqrt(d) and its traced product I/d.
+Partial trace preserves Tr L X and Tr L Y because the channel acts only
+on E. Also C(B^d)=C(B)^d still commutes with L. Combining these facts
+proves precisely the contraction claimed in the manuscript.
+
+This is not an assertion that every weighted root distance contracts
+under every CPTP map. The fixed retained multiplier, environmental
+channel and commuting comparison reference are what make it work.
+
+4. Actual benchmark comparison and constants
+
+For X=sqrt(B)M and X_d=sqrt(B^d)M, both squared Hilbert--Schmidt norms
+are exactly b. Schatten Holder applied to
+XX*-X_d X_d*=(X-X_d)X*+X_d(X-X_d)* gives
+
+  ||Y(B)-Y(B^d)||_1 <= 2 sqrt(b) v.
+
+The weighted root contraction gives the SAME bound at the output; no
+reference floor or inverse reference eigenvalue is introduced. The
+Hermitian source discrepancy contracts to at most u. Consequently,
+writing f,f_d for actual and virtual tail residual norms, one has
+
+  |f-f_d| <= u+2 sqrt(b)v,
+  |f_C-f_{d,C}| <= u+2 sqrt(b)v.
+
+The head benchmark and source are unchanged, since both original
+references and their outputs are head/tail direct sums and the head
+channel is the identity. Head residual norms therefore cancel exactly.
+Adding the two endpoint estimates to the virtual loss proves
+
+  e-e_C <= c_N sqrt(Delta+g)+2u+4 sqrt(b)v.
+
+No claim 0<=e-e_C is needed or generally justified for coherent actual
+references. The manuscript correctly omits it. For the actual pair,
+environmental DPI and unchanged retained marginals give
+0<=Delta_C<=Delta independently of this residual comparison.
+
+5. Supported cases and strict score
+
+Finite original relative entropy gives supp A subset supp B and the
+analogous marginal containment. It survives pinching and all channels
+used here; all displayed relative entropies are finite. Roots are full
+semidefinite roots, so they need no inverse or common faithful joint
+support. Only the actual retained Q is inverted, and it is faithful by
+hypothesis. Faithful P also makes L positive definite.
+
+Zero source rows are omitted in the entropy sums and their residuals
+are semidefinite. If a reference row has zero trace its source row must
+also be zero. The semidefinite residual cases in the predecessor are
+handled by trace preservation. If b=0, positivity and faithfulness of L
+force B=0 and finite entropy forces A=0; all tail errors vanish. Singular
+conditional states, empty sectors and rank-deficient outputs cause no
+additional problem. The same arguments cover a degenerate L by choosing
+any orthonormal eigenbasis. They do not extend the theorem's statement
+to nonfaithful retained P,Q without additional support conventions.
+
+Given the assumed budget and 0<a<sqrt(6+eta)-sqrt(6+eta/2), strictness
+of the actual input yields
+
+  e_C >= e-a sqrt(Delta)
+      > (sqrt(6+eta)-a)sqrt(Delta)
+      > sqrt((6+eta/2)Delta).
+
+A strict input necessarily has Delta>0: supported equality in DPI at
+Delta=0 would make its actual ordinary Petz residual zero. The output
+also has finite relative entropy, retained states P,Q and its ACTUAL
+recomputed ordinary return. Supported equality therefore excludes
+Delta_C=0, since the last displayed lower bound makes e_C positive.
+Using Delta_C<=Delta gives the claimed strictly greater output score.
+There is no substitution of the virtual score or virtual denominator.
+
+6. Pinned Theory precedence and remaining scope
+
+Read access was to the existing shared checkout
+  /Users/macstudio/omega/trureturing-source-theories.
+Its observed HEAD was 50ac558e89e3aaaf93c5be9cf15cec0b89362abc.
+I used local git show at the specified fixed pin
+  cfe7c178694016d48d41ba83ce53f87604cfae83
+to search all 24 ordinary Petz manuscript volumes, with lazy fetching
+and optional Git locks disabled. The pertinent inspected III, VI, XII,
+XXII and XXIII volumes were also byte-identical in the shared checkout.
+No remote operation or repository mutation was performed.
+
+All following sources are under docs/develop/theory/, with basename
+ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING:
+
+* _CONTINUATION_VI.md, Proposition 486.2: actual retained marginal
+  preservation, entropy comparison and supported zero-loss equality.
+* VI Theorem 525.1: the exact correlated-tail/unequal-mass erasure gap
+  cancellation is already present. Proposition 525.2 identifies when
+  ordinary benchmark transport agrees with recomputation; it prevents
+  silently treating the coherent actual benchmark as transported here.
+* _CONTINUATION_XII.md, Lemma 927.2: an important direct antecedent.
+  It already proves unweighted root-distance contraction for a source
+  and its environmental pinch using Lieb joint concavity, Stinespring
+  dilation and finite environmental twirling. Thus the proof mechanism
+  here is inherited standard affinity data processing. The present
+  retained-weight version is a valid extension of that argument, not
+  a new general affinity theorem. XII Theorems 926.1 and 927.1 already
+  give coherent compression in different structured main/bridge charts.
+* _CONTINUATION_III.md, Theorem 227.1: its coherence-weighted affinity
+  concerns diagonal product-basis references and an entropy lower bound;
+  it is not the present retained-weighted root-distance estimate.
+* _CONTINUATION_XXIII.md, Lemma 1204.1, in accepted #1277 context:
+  sharp conditional likelihood norm-excess entropy charge. The simpler
+  tests used by the unbalanced predecessor are valid weaker charges;
+  this does not replace or improve that accepted sharp result.
+* _CONTINUATION_XXII.md, Open hypothesis 1183.1: unrestricted bounded
+  environmental localization of every actual strict input stays open.
+
+Targeted searches for weighted affinity/contraction, virtual pinching,
+coherent-tail stability/compression, two-sign rounding and angle bins
+did not locate an identical theorem in those 24 pinned volumes. This
+is a scoped Theory comparison, not external literature certification.
+The local unbalanced-tail-compression.txt is the direct quantitative
+predecessor and should receive explicit dependency attribution.
+
+The material outstanding gap is existence, for arbitrary strict inputs,
+of a common reducing split with uniformly bounded head and
+
+  c_N sqrt(Delta+g)+2u+4 sqrt(b)v <= a sqrt(Delta)
+
+at dimension parameters controlled only by eta. In particular increasing
+N only reduces the first term; it does not reduce u or v. No automatic
+loss-scale bound on u,v,g, no such head split, and no above-six seed is
+proved. A small operator commutator is not a substitute. The theorem
+correctly declares this limitation and is approved within that scope.
+
+Execution and cleanup: only coherent-audit.txt was created. Inputs and
+shared repository were read only. No build, Pro call, delegation,
+worktree, downloaded material or temporary research artifact was used;
+there is no new temporary material to clean up.

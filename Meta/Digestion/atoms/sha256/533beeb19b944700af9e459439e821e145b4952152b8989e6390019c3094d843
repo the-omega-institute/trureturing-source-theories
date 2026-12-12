@@ -1,0 +1,50 @@
+**Theorem 1223.2 (quantified actual coherent-tail compression).** Under Definition 1221.1, allow arbitrary coherent positive $A,B$ and put
+
+$$
+\begin{aligned}
+g&=D(A_R\Vert B_R)-D(A_R^d\Vert B_R^d)\ge0,\\
+u&=\|A-A^d\|_1,\qquad
+v=\|(\sqrt B-\sqrt{B^d})(\sqrt L\otimes I)\|_2,\\
+b&=\operatorname{Tr}(B(L\otimes I))\le1.
+\end{aligned}
+$$
+
+For each $N\ge1$, one actual environmental CPTP map keeps the head and the actual $P,Q$, has $\dim E'_t\le4+2N$, and obeys
+
+$$
+0\le\Delta_C\le\Delta,\qquad
+e-e_C\le c_N\sqrt{\Delta+g}+2u+4\sqrt b\,v.
+$$
+
+The output residual uses the genuinely recomputed ordinary return of the original coherent reference after the channel. Residual contraction is not asserted. If $A_R,B_R$ are diagonal under the chosen pinch, then $g=0$. No reference spectral floor is required.
+
+Proof. The actual erasure identity of Proposition 1221.2 and pinching DPI give
+
+$$
+\begin{aligned}
+S&:=D(A^d\Vert B^d)-D(A_R^d\Vert B_R^d)
+=\sum_{i:r_i>0}r_iD(u_i\Vert v_i)\ge0,\\
+S&\le D(A\Vert B)-D(A_R\Vert B_R)+g
+=\Delta-\Delta_T+g\le\Delta+g.
+\end{aligned}
+$$
+
+The same pinch DPI on retained marginals gives $g\ge0$. All subnormalized DPI statements follow by adding the usual linear trace corrections, which cancel between the two sides. For the virtual diagonal tail pair $A^d,B^d$ at the true fixed $L$, its row masses satisfy
+
+$$
+\sum_i r_i=\operatorname{Tr}A\le1,\qquad
+\sum_i b_i=\operatorname{Tr}LB^d=\operatorname{Tr}LB=b
+\le\operatorname{Tr}LQ=1.
+$$
+
+The row-comparison conclusion following Theorem 1222.1 therefore supplies a single tail channel with virtual residual loss at most $c_N\sqrt S$. No retained pinch is physically implemented. Nor is $L$ recomputed from a virtual global pair: this comparison merely selects an environmental channel, which is applied to the actual original pair.
+
+Set $Y(B)=\sqrt B(L\otimes I)\sqrt B$ on the tail and $X=\sqrt B M$, $X_d=\sqrt{B^d}M$. Both $X,X_d$ have Hilbert--Schmidt norm $\sqrt b$. Factoring the difference of their products and applying Schatten Holder gives
+
+$$
+\|Y(B)-Y(B^d)\|_1
+=\|XX^*-X_dX_d^*\|_1\le2\sqrt b\,v.
+$$
+
+Lemma 1223.1 proves the identical bound after the selected channel. Source trace-norm contraction gives $\|A_C-A_C^d\|_1\le u$. Consequently the actual and virtual tail residual norms differ by at most $u+2\sqrt b\,v$ at each of the input and output. Their head source and head benchmark are identical and unchanged, so the head terms cancel in the loss comparison. Adding the two endpoint bounds to the virtual loss proves the displayed actual residual bound. Full-label DPI gives the actual loss inequality independently of this comparison. Finite support containment survives erasure, pinching and channels; no inverse reference eigenvalue enters. If $b=0$, faithfulness of $L$ forces $B=0$ and finite entropy forces $A=0$, so the tail terms vanish. $\square$
+

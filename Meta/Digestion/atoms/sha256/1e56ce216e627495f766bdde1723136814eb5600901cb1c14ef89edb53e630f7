@@ -1,0 +1,26 @@
+**Definition 1221.1 (actual finite head and tail).** Use natural logarithms and unhalved trace norms. Let $R=\mathbb C^2$ and let $E=E_h\oplus E_t$ be a common reducing environmental split for finite-dimensional density operators
+
+$$
+\rho=A_h\oplus A,\qquad \sigma=B_h\oplus B,
+\qquad D(\rho\Vert\sigma)<\infty.
+$$
+
+The positive blocks are unnormalized; their source and reference traces need not agree. The head blocks $A_h,B_h$ may have arbitrary internal coherence. There is no head/tail cross-coherence. Assume the actual retained states
+
+$$
+P=\operatorname{Tr}_E\rho>0,\quad Q=\operatorname{Tr}_E\sigma>0,
+\quad L=Q^{-1/2}PQ^{-1/2}>0
+$$
+
+are faithful. Fix an orthonormal eigenbasis of $L$, including when $L$ is degenerate, and let $\mathcal D$ pinch the retained qubit in this basis. Write $A^d=\mathcal D(A)$, $B^d=\mathcal D(B)$ and $A_R=\operatorname{Tr}_{E_t}A$, $B_R=\operatorname{Tr}_{E_t}B$. Superscript $d$ on retained marginals denotes the same pinch. Diagonal always means invariant under this chosen pinch, which is stronger than commuting with a scalar $L$.
+
+Define the actual ordinary return, residual and entropy loss by
+
+$$
+Y=\sqrt\sigma(L\otimes I_E)\sqrt\sigma,\qquad
+ e=\|\rho-Y\|_1,\qquad
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+$$
+
+For subnormalized blocks use $D(X\Vert Z)=\operatorname{Tr}X(\log X-\log Z)$ on their supports; zero source terms are omitted. Finite entropy means source-support containment. Only the faithful retained $Q$ is inverted. For every environmental tail CPTP map $C_t$, extend it by identity on the head, with orthogonal output head and tail and with head/tail off-diagonal operators discarded. Denote this full CPTP map by $C$, its actual output quantities by $e_C,\Delta_C$, and its actual output return by $Y_C=\sqrt{C(\sigma)}(L\otimes I_{E'})\sqrt{C(\sigma)}$, where retained identity factors on $C$ are suppressed. This map preserves $P,Q$ on every input. Let $T$ keep the head and erase the tail to one environmental flag; $\Delta_T$ is its actual global loss.
+

@@ -1,0 +1,308 @@
+APPROVE: THE UNBALANCED EXTENSION IS CORRECT; NO MATERIAL REPAIR REQUIRED
+Independent analytical audit, 12 December 2026.
+
+I checked the ordinary Petz calculation, true entropy debit, physical
+normalization, both sign-test branches, geometric-mean interpolation,
+unhalved constants, strict transfer and supported edge cases. The theorem
+in unbalanced-tail-compression.txt holds for finite-dimensional supported
+states, with natural logarithms and full trace norms. Arbitrary source
+and reference tail masses and arbitrary retained row populations cause
+no missing entropy or benchmark term. The coefficient
+
+  2 sin(pi/(4N)) + 2 sqrt(2) sin^2(pi/(4N))
+
+and tail dimension 4+2N are valid. This is an ordinary mathematical
+audit, not formal/kernel verification or an exhaustive novelty search.
+No numerical sampling is used to justify universal assertions.
+
+Audited input SHA-256:
+  aef7148c316a92b164760fc8530607620344bb008d16dce32c9ab2ee937e2965
+I also read uniform-tail-compression.txt, approximate-two-signs.txt and
+proof.txt. Their prior audit verdicts are not substitutes for the
+calculations below.
+
+1. Actual ordinary Petz blocks and one common physical channel
+
+Write the full states, in R tensor E order, as
+
+  rho   = A_h directsum diag_R(r_0 u_0, r_1 u_1),
+  sigma = B_h directsum diag_R(w_0 v_0, w_1 v_1).
+
+The head need not be retained-diagonal, have equal label traces, or
+commute with L. The common environmental reducing split excludes
+head/tail cross-coherence. All tail row traces are actual unnormalized
+masses; their sums need not agree between rho and sigma. Positive-mass
+conditionals are normalized. Put L=Q^(-1/2)P Q^(-1/2), diagonal with
+positive eigenvalues lambda_i since P,Q are faithful. Direct functional
+calculus, without commuting u_i and v_i, gives the ACTUAL return
+
+  Y = sqrt(sigma)(L tensor I)sqrt(sigma)
+    = Y_h directsum diag_R(lambda_0 w_0 v_0,
+                           lambda_1 w_1 v_1),
+  Y_h = sqrt(B_h)(L tensor I_h)sqrt(B_h).
+
+Thus H_i=r_i u_i-b_i v_i with b_i=lambda_i w_i, and
+
+  e = ||A_h-Y_h||_1 + ||H_0||_1 + ||H_1||_1.
+
+For any tail CPTP map C_t, use separate orthogonal output head and
+tail summands. Its full environmental extension keeps the head and
+discards head/tail off-diagonal operators. This is CPTP by extending
+the tail Kraus operators by zero and including the head inclusion.
+It preserves both retained partial traces on every input operator.
+The output reference tail is diag_R(w_i C_t(v_i)); its recomputed
+ordinary return is diag_R(lambda_i w_i C_t(v_i)). Consequently
+
+  Y_C = (id_R tensor C)(Y),
+  e_C = ||A_h-Y_h||_1 + sum_i ||C_t(H_i)||_1 <= e.
+
+This exact transport is proved from retained diagonality. It is not
+an assumed general commutation of channels with square roots. C_t is
+one environmental channel, identical on both labels and retained rows.
+Dependence of its construction on the known input pair is permitted.
+
+2. Entropy budget and b_i <= 1
+
+Let T erase the tail to one flag, preserving the head in an orthogonal
+summand. Finite D(rho||sigma) gives support containment. Hence r_i>0
+implies w_i>0 and supp(u_i) subseteq supp(v_i), with finite d_i.
+For such a row the global entropy contribution is exactly
+
+  D(r_i u_i || w_i v_i) = r_i log(r_i/w_i) + r_i d_i.
+
+After erasure that contribution is r_i log(r_i/w_i). The head
+contribution and D(P||Q) are identical. Therefore
+
+  Delta = Delta_T + sum_{i:r_i>0} r_i d_i,
+  Delta_T >= 0, and in particular r_i d_i <= Delta.
+
+No equality of tail masses or retained populations was used. The
+row mass logarithms are retained in Delta_T, not omitted from Delta.
+In particular, Delta_T is not an independently assigned head budget.
+For every candidate C, full-label DPI and preservation of P,Q give
+0 <= Delta_C <= Delta < infinity.
+
+The crucial physical bound on the reference return is valid:
+
+  Tr Y = Tr[(L tensor I)sigma] = Tr(LQ) = Tr P = 1.
+
+Y is positive, its head is positive, and b_i is the trace of one of
+its positive tail blocks. Thus 0<=b_i<=1. Similarly 0<=r_i<=1.
+Neither lambda_i nor b_i/r_i is asserted bounded. Replacing b_i by
+an arbitrarily prescribed coefficient would destroy this argument;
+using the actual global marginals supplies precisely the needed bound.
+
+3. Two-sign geometry and the unhalved factors
+
+Fix Pi_1=1_(0,infinity)(H_1). The angle channel holds Pi_1 exactly
+and rounds Pi_0 in the two-projection Jordan decomposition. Keep at
+most four common scalar sector flags; group interior planes into N
+angle bins, each sent by its chosen plane isometries to one output
+qubit. The resulting Kraus adjoint-products sum to the input identity,
+so the construction is CPTP with dimension at most 4+2N. Its dual
+pulls the first test back exactly. Off-diagonal entries of H_i between
+Jordan planes need not vanish and are not assumed to vanish.
+
+Let Pi=Pi_0, F the rounded pullback projection, and s=sin(pi/(4N)).
+The operator inequalities on the whole direct sum are
+
+  Pi(I-F)Pi <= s^2 Pi,
+  (I-Pi)F(I-Pi) <= s^2(I-Pi).
+
+Since Pi is spectral for H_0, its positive/negative decomposition
+gives 0<=Tr((Pi-F)H_0)<=s^2||H_0||_1. The variational identity
+
+  ||H||_1 = 2 max_{0<=E<=I} Tr(EH) - Tr H
+
+and trace preservation then give norm loss at most 2s^2||H_0||_1.
+The H_1 norm is preserved exactly. Kernel vectors contribute zero.
+There is no factor r/2 or an extra half from a testing distance here.
+
+If H_0 is semidefinite, every positive trace-preserving map preserves
+its norm, so measuring only Pi_1 suffices with zero total residual
+loss. Otherwise r=r_0 and b=b_0 are positive. With k=b/r and d=d_0,
+natural-log Pinsker and the triangle inequality give
+
+  ||H_0||_1 = r||u_0-kv_0||_1
+           <= r(|1-k|+||u_0-v_0||_1)
+           <= r(|1-k|+sqrt(2d)).
+
+The first candidate therefore loses at most
+2r s^2(|1-k|+sqrt(2d)). Arbitrary scalar shifts of H_0 do not affect
+the two-projection geometric proof.
+
+4. Both entropy sign tests, with their correct directions
+
+The second candidate records only Pi_1 into two flags. For H_0 its
+output norm is at least |Tr H_0|=r|1-k|, so its unhalved residual
+loss is at most 2r h, where
+
+  h = (||u_0-kv_0||_1-|1-k|)/2 >= 0.
+
+For 0<k<1, take E the negative spectral projection of u_0-kv_0.
+Then x=Tr(Eu_0), y=Tr(Ev_0), and h=ky-x. Binary measurement DPI
+and the Gibbs variational inequality, at the NEGATIVE test -t, give
+
+  d >= -tx-log(1-y+y exp(-t))
+    >= -tx+(1-exp(-t))y.
+
+At t=2(1-k)>0, the elementary global bound exp(-t)<=1-t+t^2/2
+gives 1-exp(-t)>=t-t^2/2=tk. Hence d>=t(ky-x)=th.
+
+For k>1, take E the positive spectral projection. Now h=x-ky.
+At the POSITIVE test t=log k>0 the same binary variational bound is
+
+  d >= tx-log(1+(exp(t)-1)y)
+    >= tx-(exp(t)-1)y
+     = tx-(k-1)y
+    >= t(x-ky) = th,
+
+because k log k >= k-1. The inequality direction is correct: the
+less negative coefficient -(k-1)y is at least -tk y. Thus both
+branches certify second-channel loss <=2r d/t. These arguments
+allow endpoint event probabilities and supported singular states.
+
+5. Minimum, geometric mean, and the advertised coefficient
+
+For k!=1 set alpha=|1-k|. Factoring out 2r, the certified losses are
+
+  B+C = s^2 alpha + sqrt(2)s^2 sqrt(d),  A=d/t.
+
+For nonnegative A,B,C,
+min(A,B+C)<=min(A,B)+C<=sqrt(AB)+C. Choosing the candidate with
+the smaller certified bound therefore gives
+
+  e-e_C <= 2r[s sqrt(alpha d/t)+sqrt(2)s^2 sqrt(d)].
+
+This selects one whole map before applying it, not different maps
+conditional on the unknown label. The exact H_1 test survives either
+choice. For k<1, r alpha/t=r/2<=1/2. For k>1,
+
+  r alpha/t = b (k-1)/(k log k) <= b <= 1.
+
+Consequently
+
+  r sqrt(alpha d/t) = sqrt(r alpha/t) sqrt(rd) <= sqrt(Delta),
+  r sqrt(d) = sqrt(r) sqrt(rd) <= sqrt(Delta).
+
+Substitution proves precisely
+0<=e-e_C<=(2s+2sqrt(2)s^2)sqrt(Delta). The physical return mass
+b pays for arbitrarily large effective k, while the source mass r
+pays for its conditional entropy. There is no uncharged population
+ratio and no missing unhalved factor two. The balanced theorem can
+retain its better coefficient; this bound need not recover it sharply.
+
+6. Edge cases and strict output
+
+If r_0=0, then H_0=-b_0v_0 is negative semidefinite (zero if b_0=0).
+If b_0=0, H_0 is positive semidefinite. In the stated faithful-L,
+finite-entropy setting b_0=0 actually forces w_0=r_0=0. Conditionals
+on zero-weight blocks need not be defined and never enter the budget.
+The same remarks apply to row 1. Empty tails can simply be mapped to
+an unused flag or omitted. No positive lower bound on any row or
+total tail mass is necessary. An absent head causes no problem either.
+
+At k=1, do not divide by t: the angle candidate alone yields
+loss <=2sqrt(2)r s^2 sqrt(d)<=2sqrt(2)s^2 sqrt(Delta), as stated.
+If d=0 then u_0=v_0, so H_0 is semidefinite and zero-loss compression
+is already available. If Delta=0, the budget forces each positive-row
+d_i=0; the same semidefinite argument gives exact residual preservation.
+Supported Petz equality in fact makes the original residual zero.
+Singular H_i, singular global references, and singular output references
+are all allowed. Only P,Q must be faithful here; zero likelihood
+eigenvalues from singular P are outside the stated hypotheses.
+
+For the strict class let c_N=2s+2sqrt(2)s^2 and
+delta_eta=sqrt(6+eta)-sqrt(6+eta/2). Choosing c_N<delta_eta gives
+
+  e_C >= e-c_N sqrt(Delta)
+      > sqrt((6+eta/2)Delta)
+      >= sqrt((6+eta/2)Delta_C).
+
+The middle expression is strictly positive because Delta>0.
+Thus e_C>0 regardless of whether Delta_C has yet been proved positive.
+If Delta_C=0, supported equality in DPI for the OUTPUT partial trace
+would force rho_C=Y_C, contrary to e_C>0. Therefore Delta_C>0 and
+the resulting score is strictly greater than 6+eta/2. No division by
+a possibly zero loss was made. Unlike a special balanced straddling
+case, Delta_T>0 need not be assumed or established here.
+
+For an explicit sufficient choice, use s<=pi/(4N) and N>=1:
+
+  c_N <= [pi/2+sqrt(2)pi^2/8]/N.
+
+Any integer N greater than this bracket divided by delta_eta suffices.
+Since delta_eta=eta/[2(sqrt(6+eta)+sqrt(6+eta/2))], this is O(1/eta)
+as eta decreases to zero. The bound is uniform even as Delta tends
+to zero or the spectra and tail masses degenerate through supported
+finite inputs. The unchanged head still contributes its full dimension.
+
+7. Shared Theory comparison, read-only
+
+I read the shared checkout at
+  /Users/macstudio/omega/trureturing-source-theories
+whose observed HEAD was 50ac558e89e3aaaf93c5be9cf15cec0b89362abc.
+For each of the following four source volumes I also compared the
+local bytes with git show at the proof.txt pin
+  cfe7c178694016d48d41ba83ce53f87604cfae83.
+All four were byte-identical. Git reads disabled lazy fetching and
+optional locks; no fetch, checkout, repository write or remote call
+was performed.
+
+The sources are under docs/develop/theory/, with basename
+ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING:
+
+  Base .md, Definition 2.1 and Corollary 3.2:
+  actual supported return, natural logs, unhalved norms, and supported
+  zero-loss equality. Open Problem 8.1 retains the unrestricted C(2)
+  question.
+
+  _CONTINUATION_VI.md, Definition 486.1 and Proposition 486.2:
+  exact retained marginal preservation, unit trace of the actual
+  benchmark, entropy monotonicity, and Delta_C=0 implies rho_C=Y_C.
+  Section 525.1 already gives the unequal-total-mass correlated-tail
+  erasure debit. Our sum r_i d_i is its retained-diagonal specialization.
+  Section 525.2 stresses that general benchmark transport requires a
+  condition; the direct row calculation above supplies it here.
+
+  _CONTINUATION_XXIII.md, Lemma 1204.1 (accepted #1277 context):
+  sharp conditional likelihood norm-excess charge uses the nonzero
+  root of exp(t)-1=k t. The two simpler tests audited above lie in
+  its admissible range and give valid, potentially weaker charges.
+  The root lemma applies to normalized u,v for any positive k; k here
+  is b/r, not necessarily an eigenvalue of the whole retained L.
+  Reusing that scalar inequality introduces no physical restriction
+  on actual populations and is not a new sharp-constant claim.
+
+  _CONTINUATION_XXII.md, Open hypothesis 1183.1:
+  asks for a cap independent of the whole environment for arbitrary
+  strict inputs. This theorem retains the head dimension and assumes
+  a common retained-diagonal tail, so it does not settle that endpoint.
+
+The angle construction also does not contradict the exact two-sign
+minimum dimension in proof.txt: here a controlled residual loss is
+allowed and paid using conditional entropy. Neither preservation of
+the entire original score nor existence of any above-six seed follows.
+The conclusion is strict-threshold transfer for any supplied strict
+input satisfying the hypotheses.
+
+8. Concrete editorial repairs and disposition
+
+No mathematical repair or coefficient change is required. For a
+self-contained statement, replace the opening convention by:
+
+  "Let rho,sigma be positive semidefinite trace-one operators on a
+   finite-dimensional R tensor E, dim R=2, with finite D(rho||sigma).
+   Use natural logarithms and unhalved trace norms throughout."
+
+The current supported-edge-case language is consistent with that
+convention, rather than an interpretation of 'positive' as strictly
+positive definite. It would also help to display the intermediate
+bound min(s^2 alpha+sqrt(2)s^2 sqrt(d), d/t) and the normalization
+Tr Y=1 immediately where used. Those are exposition improvements;
+the existing proof already contains the necessary arguments.
+
+Only this local unbalanced-audit.txt was written. No input proof or
+repository was modified. No remote action, worktree, Lean job, Oracle
+call or delegated review was used. No temporary materials or new
+worktrees require cleanup.

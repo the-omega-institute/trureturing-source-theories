@@ -1,0 +1,46 @@
+Relative-entropy payment for source coherence at diagonal reference
+
+In coherent-tail-stability.txt suppose the actual tail reference B is
+retained-L-diagonal, and its actual source marginal A_R also commutes
+with the same retained pinch. The latter condition allows genuinely
+off-diagonal joint A. Put θ=Tr A. The weighted reference root error and
+retained pinching loss then both vanish.
+
+Claim. Write
+  d_diag=D(A^d||B)-D(A_R||B_R),   d_coh=D(A||A^d).
+Both terms are nonnegative, and
+  Δ=Δ_T+d_diag+d_coh.
+For the same actual head-preserving environmental dimension bound dim E_h
++4+2N, one can obtain
+  e-e_C <= c_N sqrt(d_diag)+2 sqrt(2 θ d_coh)
+         <= sqrt(c_N^2+8θ) sqrt(Δ),
+where c_N=2 sin(pi/(4N))+2 sqrt(2) sin^2(pi/(4N)). Hence for any fixed η>0,
+every allowed source-tail mass upper bound θ_0 with
+  8 θ_0<(sqrt(6+η)-sqrt(6+η/2))^2
+gives an actual strict-score transfer for N=N(η,θ_0) uniformly in Δ
+and in the amount of source coherence. This does not require scaling
+of the source-tail mass with Δ. The strict implication remains conditional
+on a supplied physical above-six input.
+
+Proof. Since log B and log A^d belong to the retained pinched algebra
+on their supports, the trace pairing of each against A equals that against
+A^d. Therefore
+  D(A||B)=D(A||A^d)+D(A^d||B).
+Pinching by the two retained projections gives A<=2A^d and hence the
+support needed in this identity. It also ensures A^d is supported in B
+when A is and B is diagonal. Both A_R and B_R are diagonal. The entropy
+difference d_diag is the sum of conditional relative entropies after
+multiplying each by its source mass, as checked by actual tail erasure.
+The actual global split identity of coherent-tail-stability.txt now yields
+the displayed decomposition with Δ_T>=0.
+
+Use its exact same virtual sign construction with active entropy budget
+d_diag in place of Δ. The benchmark is already diagonal, so there is no
+reference defect before or after the actual C. On the two ends the maximum
+source-norm comparison loss is twice ||A−A^d||_1. Apply Pinsker to A/θ
+and A^d/θ if θ>0, giving ||A−A^d||_1<=sqrt(2θ d_coh). At θ=0 both
+sources are zero on the tail and its residual norm is preserved by
+any such channel. Cauchy–Schwarz in the two nonnegative entropy terms
+proves the last bound. The stipulated threshold has positive room for
+c_N, which tends to zero. The same supported equality-in-DPI argument
+proves strictly positive output gap and strict score transfer.
