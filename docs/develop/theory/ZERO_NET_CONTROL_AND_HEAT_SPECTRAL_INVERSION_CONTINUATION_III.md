@@ -2038,3 +2038,174 @@ The proof uses §111 for gap-free late triples. The exact fixed-positive-age con
 The mathematical proof and its independent audit have SHA-256 digests `c5edc4f5113362d659bce686aa862ea4d53f50f48c06df1398791d3a1e7fca74` and `b266b893f9accba750a01d12853662470766f748931efe248ca9d92610748aab`. The late floor depends on the fixed bounded-age cutoff. General mixed-age four-query policies remain open.
 
 ## 追加锚（本行以下为增补区）
+
+## 117. One common prior for every two-band query count
+
+**theorem 117.1 (one common prior for every two-band query count).** In the original physical $q=3$ network, there are fixed small and late bands and one prior with an open interior event $W$ of positive mass. Every measurable causal strategy using at most four exact reads in those bands has expected absolute DC error at least $c\sum_{j=0}^4\epsilon^{9-2j}\pi(W\cap\{L=j\})$ at each fixed private seed, where $L$ counts distinct late queries. The fixed-count orders are $\Theta(\epsilon^{9-2j})$, with the full two-band minimax order $\Theta(\epsilon^9)$. The result includes repeats, stopping and arbitrary finite late floors, with the fixed physical loss factors.
+
+Proof. The physical family and prior are those of §§99 and 107. The proof uses the Jacobi charts of §§100–102 and the gap-free late inverses of §§111 and 113.
+
+```text
+ALL FIVE TWO-BAND AGE COUNTS WITH ONE PHYSICAL PRIOR FOR q=3
+
+Use the exact positive-network q=3 family, rescaled target R_epsilon,
+and physical losses of Theory III §99. The original common prior is
+the uniform ordered-node and independent-weight box (107.1).
+Immutable source anchor: Theory 447b7fb7794c1998a9d5bae7332890e5719159de,
+which contains the gap-free arbitrary late triple and quadruple proofs
+(Theory #1323 and #1326). Early moments, Jacobi coordinates, and the
+residual argument are from §§100–102 at that revision.
+
+Theorem. There exist 0<S<T, c,C>0, epsilon0>0 and a fixed open
+interior prior neighborhood W of positive mass such that the following
+holds. A policy may make at most four exact queries of finite positive
+normalized ages, each in (0,S] or [T,infinity), with arbitrary
+jointly measurable causal order, repetitions and stopping. Simulate
+repeats from their stored replies without making a new query.
+After stopping, pad to four distinct ages with unused small reads.
+Any finite prescribed floor applies to each actual late query.
+Let L be the number of
+distinct late queries in the original transcript, which is the late
+count of the padded distinct list. For every fixed private seed,
+
+  E_pi |Rhat-R_epsilon|
+     >= c sum_(j=0)^4 pi{nu in W and L=j} epsilon^(9-2j).        (1)
+
+The expectation uses the original same prior, fixed before the seed,
+policy and epsilon. In particular the minimax rate for the unrestricted
+two-band count is Theta(epsilon^9). In each fixed-count class, the
+rate is Theta(epsilon^(9-2j)) when j late and 4-j small distinct
+queries are mandatory. The same result and the same constants hold
+when all late ages must exceed any prescribed finite lower function
+of epsilon. For the at-most version of a fixed-count class, repeats
+and stops may be padded within the separate quotas, followed by the
+same fixed-count lower bound. All assertions are inside the physical
+positivity range and have the usual fixed physical matrix and
+balanced-current factors.
+
+Proof. Let nu_* be the central ordered three-node law of (107.1).
+All five ideal product charts below can be centered at this same
+law, with their own free-coordinate intervals. Use a fixed sufficiently
+small product box in each chart, contained in the prior interior,
+and take W to be an open neighborhood of nu_* contained in all the
+quarter-radius product domains. The prior density in each chart
+is bounded above and below by positive constants. In particular,
+there is no need to use the explicit particular central law in §100.
+
+For j<=2 use (100.1). The proof of the three charts and moment
+identities there is local about any strictly interior simple
+three-node law with positive weights. An irreducible Jacobi matrix
+with positive off-diagonals is recovered by Gram–Schmidt from that
+law. At j=1 its Christoffel upper law has positive normalized
+weights and distinct nodes for every such starting law. At j=2
+the ordinary normalized upper law does also. Triangular moment
+Jacobian and positive last-diagonal coefficients follow verbatim
+from the walk argument of §100. This verifies that exactly these
+charts and estimates apply at nu_*, including its w=1/2.
+
+For j=3 the ideal coordinates are M_1,l,A,z and the last free
+node b, as in §111. At fixed ideal coordinates, M_2 is affine
+and M_3 quadratic in b with positive leading coefficient
+M_1-w l-(1-w)z. For j=4 the ideal coordinates are l,A,z,log(v/w)
+and the last free node b, as in §113. At fixed ideal coordinates,
+M_1 is affine in b with positive coefficient p=1-w-v.
+
+For each final fixed list, the exact observation transformation is
+the small-age divided differences and late coordinates from §101
+when j<=2, and the transformations of §§111, 113 for j=3,4.
+All are exactly invertible on the range, with smooth nonsingular
+raw-answer Jacobians. Their transformed map differs from its
+four ideal coordinates by a uniform small C^1 term as S becomes
+small and T large, with constants independent of all gaps and ratios.
+The domains and chart radii are fixed first. Each exact map is
+therefore invertible in those four coordinates for every value
+of its free coordinate, over a common inner output domain in the
+given chart. This follows by the fixed-point contraction applied to
+identity plus an error with derivative norm less than 1/4, used in
+§111. The solution on the whole free-coordinate interval is unique
+inside the corresponding full box and has uniformly bounded
+Jacobian ratios. Every law in W produces an inner output for every
+legal fixed list of its type.
+
+Fix the entire private seed. Readings can be reordered offline to
+form these coordinates. Sequential coarea works for the chronological
+raw answers, since every list of at most four distinct ages has
+independent derivative rows on the three-node manifold by the
+double-zero argument in §104. The next age on every earlier
+answer-fibre is a fixed numerical parameter, even for a merely
+measurable policy. Every point on a final fixed-list fibre with
+those exact raw answers has the recorded chronological transcript,
+by induction. The final normalized conditional density in the
+chosen chart, restricted to its full graph interval, is bounded
+above and below relative to Lebesgue there. In detail, the product
+of tangential coarea factors is the fixed-list normal Jacobian,
+the graph surface factor cancels, and the only remaining factor
+after replacing raw observations with the transformed observations
+is constant in the free coordinate. This is a statement about
+almost-everywhere conditional distributions. It applies to one
+fixed prior on the full box, so the graph interval's normalized
+density is subsequently weighted by its true conditional mass.
+
+For j<=2 subtract from f_epsilon(x)=(a+epsilon x)^(-1) the preserved
+combination of its k=4-j small exponentials and 1 matching its
+first k+1 jets at zero. Equation (102.3) gives the residual as a
+linear combination of x^(k+1),...,x^(2k+1) with maximum coefficient
+scale N>=c epsilon^(2k+1), and an error of order (S+epsilon)N.
+On each ideal chart the integrated polynomial residual is
+nonconstant in the free Jacobi coordinate: the highest-index
+nonzero moment has uniquely highest degree and positive leading
+coefficient. Compactness of the normalized coefficient sphere
+gives uniform distance to constants at least cN. The exact chart's
+uniform error costs a small multiple of N, as in §102.
+Thus conditional loss on the entire graph interval is at least
+c epsilon^(9-2j). For j=3 apply the identical residual argument
+with k=1 and the M_2/M_3 degrees from §111. For j=4 its k=0
+version uses the constant 1/a and the positive slope of M_1
+in b from §113, giving conditional loss at least c epsilon.
+
+For each actual transcript of type j with at least one preimage in W,
+use its graph interval in chart j. The graph interval contains every
+preimage in W, as every one of them belongs to the appropriate
+product box and all their raw answers agree. Multiplying the
+conditional bound by that interval's mass, then averaging over
+all transcripts, gives at least the right side of (1). In terms of
+measurable kernels, for any transcript outside the coarea
+exceptional set one may use its graph if its transformed output
+is inner, and use zero bound otherwise. The inner condition is a
+Borel function of the transcript and all inputs in W satisfy it.
+The integrated conditional mass of W of any type equals
+pi{nu in W and L=j}. This yields (1) with those actual physical
+prior masses. The argument neither fixes the query order in advance
+nor takes a derivative of the selecting policy.
+
+For epsilon<=1 all coefficients epsilon^(9-2j) are at least epsilon^9,
+and the five joint prior masses sum to pi(W). This gives the two-band
+lower rate for every seed and hence after averaging the independent
+seed. Apply the Radau construction of §102 with k small queries to
+give the upper bound for each fixed-count class, or use k=4 to achieve
+the best two-band rate for a total budget. The finitely many late
+fillers are measurable choices from fixed countable age lists
+(shifted by any required floor). In a fixed-count at-most class,
+cache repeats and supplement any missing distinct observations
+within both bands until both quotas are achieved. This is a more
+informative experiment. Physical port readout and dissipation
+transfer are exactly those of §99. This proves the theorem.
+
+For example, Bayes error O(epsilon^9) forces the seed-averaged
+physical prior masses pi{W and L=1,2,3,4} to be respectively
+O(epsilon^2), O(epsilon^4), O(epsilon^6), O(epsilon^8).
+The band thresholds are fixed and the intervening positive age
+window remains a separate problem. This proof is a new extension
+of the preceding two-band switching analysis and is for independent
+mathematical review before publication.
+```
+
+$\square$
+
+## 118. Source and scope of the append
+
+The physical family and prior are those of §§99 and 107. The proof uses the Jacobi charts of §§100–102 and the gap-free late inverses of §§111 and 113.
+
+The mathematical proof and its independent audit have SHA-256 digests `3a78e80f258051f08bcc8629ea3be04af8ea5e891575d569fdf6ee2211218d7f` and `fb669d58578d6234a0ce9601e64d0c61760c7c9e5733bb6174f291c120fef689`. The original mixed-age problem with arbitrary intermediate windows remains open.
+
+## 追加锚（本行以下为增补区）
