@@ -151,3 +151,748 @@ The exact additional formalization target for [Requests #1067](https://github.co
 The supplied independent approval is context-informed, not blind or model-diverse consensus. This rendering and portable source-loading adaptation add no further independent review or Pro judgment. The later weighted nine-read calculation remains a separate research checkpoint with review pending and is not included. No exact global minimax value, new zero-error theorem, sharp claim at $\varepsilon=1/2250$, unit-syndrome result, arbitrary-prefix optimum, other error budget, expected-query result, general absolute zero-test bound, new spectral-sequence differential or quantum recovery theorem is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 69. Exact physical erasure reliability
+
+**theorem 69.1 (exact physical erasure reliability).** On the same 94-edge mask, for clean replies modulo $2^k$ with $k\ge3$, the retained coordinates determine $\beta_4$ and leave $\beta_8$ ambiguous exactly when the contracted erased graph has one of the two specified patterns. Every such erasure is correctable for the actual CSS code at all dimensions $2^a$. Under independent physical erasures the exact separation probability is $2\theta^{29}(1-\theta^4)^7(1-\theta^5)^7(1-\theta)^2$. The proof gives the full reliability functions and their strict comparisons in the stated coefficient regimes.
+
+Proof. The argument retains the original physical model and the quantified bounds below.
+
+```text
+EXACT ERASURE RELIABILITY AND A TWO-PATTERN BETA_4 / BETA_8 SEPARATION
+12 December 2026. Ordinary finite mathematics with exact replay.
+
+0. Exact source, antecedents, and the object being retained
+
+All shared Theory reads used `git show` at the exact immutable commit
+8a6bc2931828defef1987185b4e2f15b878c2f7f, in the read-only checkout
+/Users/macstudio/omega/trureturing-source-theories. No repository files
+were written. The exact source paths, with SHA-256 of their full bytes, are:
+
+M = docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS.md
+    474937a9343222180168a826ffcc479e86db0c1050de3de7e0723675a7a30717
+C = docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_I.md
+    5f5bb5ddfad7991a1a16fde6fb14ba6f318c7439edd79db64f496cc4a0c90aa4
+D = docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_II.md
+    968db9b942e32e227b9b8b410d76617c2cc61ed15fa7e3654f7bcef455324c34
+O = docs/develop/theory/SMITH_CSS_PERMUTATION_COCYCLE_OBSTRUCTION.md
+    99e17f4d4d24c9aa7b60b27b522335aa4ceed1538c6d49e5e12bd2ed44cc08e5
+
+These are repository-derived antecedents, credited to The Omega Institute
+and the source authors under their retained CC-BY-4.0 attribution. Their
+prior proofs and finite certificates are not new results of this attempt.
+
+Latest-result check: C §§57,59 already settle unrestricted four-substitution
+full-current recovery, C §§61,63 give supported-label/higher-coefficient
+acquisition on the nonconserved prefix, and D §§65,67 give fixed-world
+randomized-risk obstructions (including 1/2250 at ten additional reads).
+They are not replaced or reproved here. O §30 already distinguishes scalar
+connection heat from oriented class recovery. This result instead gives an
+exact loss-channel probability and a complete physical erasure pattern
+classification, without changing a connection or introducing heat queries.
+No independent-erasure reliability calculation of the following kind was
+found in the four pinned volumes.
+
+The specific ambient X used below is M §30.2's actual scalar realization of
+M Theorem 15.1, at n=p^k and c=p^(k-1), with its original integer simplicial
+matrices B_1,B_2. Its literal mask G is the 94-edge stretch-four bare theta,
+not an independent-row code, a saturated lattice, or a new realization.
+The retained same-object antecedents are:
+
+  H_1(X;Z)=Z/p^k[u],     i_*[z]=p^(k-1) H(z)[u],
+  H(z)=sum_e(U_e+Q_e),   B_1 B_2=0.                       (0.1)
+
+The generator u is represented off G. M Proposition 30.2 proves that at
+edge-qudit dimension p^a the whole mask has trivial supported logical-X
+quotient; its supported logical-Z labels are H mod p when a>=k, and zero
+when a<k. M Theorem 34.1 gives the precise subset-erasure criterion. We also
+prove the needed specialization below, checking both Pauli types.
+M Theorem 39.1 gives the original full ambient modular Hodge response.
+C §63 gives, for a chain F of ORIGINAL triangles with B_2 F=p^k u, the actual
+coefficient connecting-map target
+
+  beta_(p^j)((H(z) mod p^j)[F mod p^j])=p^(k-j)H(z)[u],
+                    1<=j<=k.                            (0.2)
+
+This is an ordinary coefficient connecting map, not a newly identified
+spectral-sequence differential. We do not identify X with some other
+ambient triangulation appearing in O: its p-power/CSS and conductor results
+are antecedent context, and no cross-complex identity is required here.
+All geometry, face relations, off-mask outputs, connection, and conductances
+of the chosen X remain fixed.
+
+1. The new theorem
+
+Fix p=2, k>=3, and clean coordinate replies modulo 2^k. Fix ANY erased
+subset E of the original 94 mask edges. Protect every ambient edge outside
+G. The erasure flags are known; read each retained original segment or
+vertical once. These are at most 94 primitive physical-coordinate queries,
+with no aggregate path, Wilson, Bockstein, or response-vector oracle. This
+is the zero-substitution specialization of the original coordinate model.
+The integral input and E are fixed before any private seed. No assertion
+below supplies robustness against additional substitutions.
+
+Write D_r(E), for r|2^k, for the following uniform property: the honest
+retained-coordinate transcript determines H(z) mod r for every integral
+mask circulation z. By (0.2), D_(2^j) is exactly the property of determining
+the actual beta_(2^j) output on X. Write K(E) for uniform recovery of the
+full mask residue current, or equivalently the entire original ambient
+response A_2 i(z), where A_2=I+2(B_1^T B_1+B_2 B_2^T).
+
+For a physical path, call it COMPLETE if all its segments lie in E.
+Keep all four original verticals separately. The contracted erased graph
+has upper/lower copies of a,b,c,d and just those twenty complete paths
+and those erased verticals. This graph is only a loss-pattern computation;
+it is not a new CSS object or a new query coordinate.
+
+THEOREM 1 (exact two-pattern separation). D_4(E) holds and D_8(E) fails
+if and only if that contracted erased graph is exactly one of
+
+ C_1 = {P_ab,L_ab,Q_ac,U_cb,U_ad,Q_db,V_c,V_d},
+ C_2 = {P_ab,L_ab,U_ac,Q_cb,Q_ad,U_db,V_c,V_d}.             (1.1)
+
+Thus the displayed six paths must be complete, the other fourteen paths
+must each have at least one retained segment, V_c,V_d are erased, and
+V_a,V_b are retained. Partial erasures on those other paths are allowed.
+Each E satisfying this condition is an exactly correctable erasure for the
+ACTUAL whole CSS code on X at EVERY edge-qudit dimension 2^a, a>=1.
+Nevertheless K(E) fails, even when all retained coordinates are read
+honestly. For every legal retained current transcript, the beta_4 target
+is determined and the beta_8 target and full response are ambiguous.
+The minimum such E has 29 edges, and exactly two size-29 sets attain it.
+There are exactly 2*465^7 = 9,401,576,103,243,281,250 such physical E in total.
+
+If each of the 94 physical mask edges is erased independently with
+probability theta, the exact probability of this event is
+
+  Pr[D_4 and not D_8]
+     = 2 theta^29 (1-theta^4)^7 (1-theta^5)^7 (1-theta)^2.  (1.2)
+
+It is positive for every 0<theta<1. At theta=1/2 it equals
+
+  4700788051621640625 / 9903520314283042199192993792
+     = approximately 4.746582934597585e-10.                (1.3)
+
+The small probability is exact; it is not claimed to be a typical loss
+mechanism. The same finite geometry also gives substantially larger
+CSS-versus-current separations in Theorem 2 below.
+
+2. Fixed-support algebra, with quantifiers preserved
+
+For any reply modulus d>=2 and divisor r>1 of d, D_r(E) is equivalent to
+
+  every simple circuit of G contained in E has H(C)=0 mod r. (2.1)
+
+Indeed differences of compatible residue currents are exactly circulations
+over Z/d supported on E. In that nonzero support choose a spanning forest.
+Subtract its fundamental circuits, multiplied by the coefficients on the
+non-tree edges. The remainder vanishes by leaf elimination. This uses no
+field division and works for nonunits. Every fundamental circuit is a
+simple circuit supported on E. If each has gain zero mod r, so does every
+difference, proving uniform determinacy. Conversely a simple circuit of
+nonzero gain is itself an integral current with coefficients +/-1, and is
+indistinguishable from zero on all retained edges. Adding it to ANY input
+preserves its retained transcript and changes the target. Thus failure is
+not just for a selected baseline. This is M Theorem 32.1 at radius zero.
+The target's zero test has the same uniform determinacy condition.
+
+Similarly K(E) holds exactly when the erased subgraph is a forest. A forest
+supports no nonzero residue circulation by leaf elimination. Any simple
+circuit supplies a unit integral ambiguity over every d>=2. All residue
+currents in these arguments lift integrally on the original mask: lift the
+two source branch totals x,y, set T=(-x-y,x,x,y,y), lift U,P,L, and set
+Q=T-U-P-L and V=-D(U+P) over Z. There is no loss of the integral-input
+quantifier.
+
+The full original response gives precisely the same determination event:
+
+  A_p^(-1)=sum_(ell=0)^(k-1) (-p Delta_1)^ell mod p^k,
+  Delta_1=B_1^T B_1+B_2 B_2^T.                            (2.2)
+
+Multiplying gives I-(-p Delta_1)^k=I in both orders. Thus current and full
+response are inverse output postprocessings on the same original ambient
+module, including off-mask outputs, without another query. No scalar heat
+operator is substituted for A_p.
+
+A physical simple circuit cannot enter a private path and stop internally:
+all those internal vertices have degree two. It therefore uses a complete
+path or none of it. A partial path contributes only trees to the erased
+graph. Consequently all simple circuits, their integer gains, and both
+criteria above are preserved exactly by the 24-edge contracted graph.
+The four shared verticals stay SINGLE edges throughout this argument.
+
+3. The finite graph lemma and its complete replay
+
+Index upper vertices by (a,b,c,d)=(0,1,2,3), lower by (4,5,6,7).
+For each oriented row ab,ac,cb,ad,db, the effective edges are
+
+  U: upper tail -> upper head, gain 1, physical length 4;
+  P: upper tail -> upper head, gain 0, physical length 5;
+  L: lower tail -> lower head, gain 0, physical length 4;
+  Q: lower tail -> lower head, gain 1, physical length 5.
+
+The vertical at each source vertex goes lower -> upper, gain 0, length 1.
+This specifies all 24 edges, including distinct parallel choices. Expanding
+their paths gives exactly 78 vertices and 94 edges.
+
+FINITE LEMMA. This effective graph has 1,566 distinct unoriented simple
+circuits, including the two-edge parallel circuits. Their absolute integer
+gains are in {0,1,2,3,4}. The only gain-four circuits are C_1,C_2 of (1.1).
+The minimum physical lengths and numbers at that minimum are
+
+ abs gain                 0    1    2    3    4
+ minimum physical length 11    9   13   24   29
+ number at that minimum  10   10    2    8    2.           (3.1)
+
+Moreover neither C_i admits any extra effective edge while remaining
+balanced modulo four. A complete finite proof is supplied by
+separation_replay.py. It enumerates, for each size 2,...,8, every ordering
+(s,v_1,...,v_(ell-1),s) of distinct internal vertices all greater than the
+least vertex s. For each consecutive pair it enumerates all actual parallel
+edge choices, rejects an edge used twice, and records the edge set with its
+physical length and absolute signed gain. Every simple circuit appears in
+this enumeration (start it at its least vertex), and every recorded edge
+set is a simple circuit. Reversal gives the same absolute gain and length,
+which is checked before deduplication. Thus this is an exhaustive finite
+proof, not a search-success or solver flag. The code is short, uses only
+standard-library finite loops and integer arithmetic, and also checks the
+following maximality certificate independently of circuit counts.
+
+For C_2, the eight vertex potentials modulo four are
+
+  (0,0,1,3,2,2,1,3);
+
+for C_1 they are
+
+  (0,0,3,1,2,2,3,1).
+
+For each potential assignment, the effective edges satisfying
+potential(head)-potential(tail)=gain mod 4 are EXACTLY the eight edges of
+that C_i. The checker evaluates this assertion on all 24 edges. Each C_i
+spans all eight vertices, so any balanced mod-four supergraph would have
+these same potentials up to a common additive constant. No extra edge is
+possible. Both circuits have three paths of length four, three of length
+five and two verticals. Their expanded coefficients +/-1 give an actual
+integral circulation of gain +/-4, with its forced shared verticals.
+
+Now suppose D_4 but not D_8. By (2.1) and the finite lemma there is a simple
+circuit whose gain is divisible by four but not eight, so its absolute gain
+is four. It is one of C_1,C_2. Maximality forces the entire contracted erased
+graph to equal it. Conversely either such graph has only its one simple
+circuit, of gain +/-4, so is balanced modulo four and unbalanced modulo
+eight. This proves the complete fixed-support classification.
+
+Each C_i forces 3*4+3*5+2=29 erased segments. The other seven length-four
+paths have 2^4-1 choices of incomplete erased subsets each; the other seven
+length-five paths have 2^5-1 each. V_a,V_b cannot be erased. Hence each
+pattern represents 15^7*31^7=465^7 physical erased sets. The two pattern
+events are disjoint. Independence on the literal physical edges gives
+(1.2), since a complete length-ell path has probability theta^ell and an
+incomplete one has probability 1-theta^ell. The exact fraction (1.3) follows
+by substituting theta=1/2. This proves all counting claims.
+
+4. Actual CSS recovery and actual Bockstein separation
+
+Place 2^a-level qudits on the original edges of X, with vertex X checks and
+original signed triangle-boundary Z checks. They commute by B_1B_2=0.
+Generalized Weyl operators span the erased operator algebra for every a.
+An erased Pauli failing to commute with a check compresses to zero on the
+code, by its nontrivial commutation phase. For centralizers, its Z component
+is a residue graph cycle supported on E. If a<k, (0.1) already kills EVERY
+mask class. If a>=k, its class is zero exactly when its gain is zero modulo
+two, by M Proposition 30.2. D_4 implies D_2, so every such class is zero.
+Its X component is an ambient cocycle supported in E subset G. It evaluates
+to zero on the disjoint survivor u. Because u generates H_1(X;Z), its class
+in Hom(H_1(X;Z),Z/2^a) is zero, so it is an ambient vertex coboundary. Thus
+BOTH supported logical quotients vanish, and every erased operator has
+scalar code compression. This proves exact erasure recovery for the whole
+code, rather than just recovery of a homology label.
+
+For completeness it gives a finite physical recovery prescription. Let
+V:C^g -> H_E tensor H_R be an encoding isometry for this original CSS code,
+where g=gcd(2^k,2^a). Set E_b=(<b| tensor I_R)V. Scalar compression gives
+E_b^* E_c=lambda_bc I_g, with lambda positive and trace one. Diagonalize
+lambda unitarily, obtaining Kraus operators F_mu with
+F_mu^*F_nu=lambda_mu delta_(mu,nu) I_g. On positive eigenvalues put
+W_mu=F_mu/sqrt(lambda_mu) and Pi=sum W_mu W_mu^*. The W_mu are orthogonal
+isometries. For any fixed physical code density matrix tau, the map
+
+ R_E(sigma)=sum_mu V W_mu^* sigma W_mu V^*
+                 +Tr((I_R-Pi)sigma) tau                 (4.1)
+
+is completely positive and trace preserving. On erased encoded states it
+gives (sum lambda_mu)V rho V^*=V rho V^*. This is M Proposition 30.3's
+finite Gram-matrix construction applied to this E. It adds no simplex and
+makes no efficiency claim. It uses the actual code projector, not a
+stand-in field presentation.
+
+On the other hand, let z_i be the expanded integral C_i current. Then
+H(z_i)=+/-4. The two original inputs z and z+z_i have identical retained
+transcripts but different full residue currents, so K(E) fails. Their
+original supported CSS labels agree, whereas (0.2) gives
+
+ beta_4 difference = 2^(k-2)(+/-4)[u] = 0,
+ beta_8 difference = 2^(k-3)(+/-4)[u] = 2^(k-1)[u] != 0.
+
+The last element has exact order two. These are classes on the SAME X,
+with an actual chain of its original triangles satisfying B_2F=2^k u.
+The code recovery, full-vector obstruction and coefficient separation
+therefore concern one actual object and one primitive input oracle.
+This finishes the proof of Theorem 1.
+
+5. The full exact finite reliability theorem
+
+THEOREM 2. Keep the same physical mask, let d>=2 and r>1 divide d. For a
+static independent erasure with parameter theta, let R_r(theta)=Pr[D_r(E)]
+and R_cur(theta)=Pr[K(E)]. For r>=5 all R_r coincide; call this function
+R_int. At prime-power replies d=p^k, 1<=j<=k, the same R_(p^j) is the exact
+uniform-recovery probability for (0.2). For the actual CSS code at edge
+qudit dimension p^a, the exact erasure-correction probability is
+
+  1,                 a<k;
+  R_p(theta),        a>=k.                              (5.1)
+
+These are whole-code quantum erasure probabilities, not probabilities of
+identifying an unknown quantum state from classical coordinate replies.
+The entire original ambient modular Hodge-response probability is R_cur.
+For every 0<theta<1 there are strict inequalities
+
+  R_2 > R_4 > R_int > R_cur,       R_3 > R_int.           (5.2)
+
+The following exact positive differences specify their first terms:
+
+  R_int - R_cur = 10 theta^11 + O(theta^12),
+  R_2 - R_4     =  2 theta^13 + O(theta^14),
+  R_3 - R_int   =  8 theta^24 + O(theta^25),
+  R_4 - R_int   =  2 theta^29(1-theta^4)^7
+                              (1-theta^5)^7(1-theta)^2. (5.3)
+
+An exact finite expression for ALL these functions, not just an asymptotic,
+is as follows. For an effective erased subgraph F, let h(F) be the gcd of
+the signed integer gains of a fundamental circuit basis, with gcd of zero
+values (including no circuits) equal to zero. Let a,b,v count its selected
+length-four, length-five and vertical edges. Define
+
+ N_h(a,b,v) = #{F: h(F)=h and these counts are a,b,v},
+ W_h(theta) = sum_(a,b,v) N_h(a,b,v) theta^(4a+5b+v)
+          (1-theta^4)^(10-a)(1-theta^5)^(10-b)(1-theta)^(4-v).
+                                                               (5.4)
+
+Only h=0,2,3,4 can contribute to a nonconstant recoverable target. The full
+expression is
+
+  R_int=W_0,   R_2=W_0+W_2+W_4,
+  R_3=W_0+W_3, R_4=W_0+W_4.                             (5.5)
+
+For R_cur use the same sum with N replaced by the number of FORESTS at
+(a,b,v). The complete coefficient tables, and also the counts of correctable
+physical erased sets of each cardinality 0,...,94, are in erasure-result.json.
+Its field `integer` denotes R_int. The raw N_2,N_3,N_4 tables are respectively
+`r2-r4`, `r3-integer`, and `r4-integer`; `integer` is N_0. Therefore these
+finite table outputs completely specify (5.4) without numerical fitting.
+
+The independently reproducible effective subset totals are
+
+ h=0: 261686; h=2: 61368; h=3: 184; h=4: 2;
+ forests (a subset of h=0): 112064.
+
+All remaining 16453976 of the 2^24 effective subsets have h=1. These totals
+are not physical erasure probabilities: (5.4) supplies the required path
+weights. For example at theta=1/2 the exact physical probabilities are
+
+ R_cur = 298985236375982577232078125 / 309485009821345068724781056
+       ~= 0.9660734022257697;
+ R_int = 9627171660192001771019638395 / 9903520314283042199192993792
+       ~= 0.9720959168738731;
+ R_2   = 1204102302797944992678491685 / 1237940039285380274899124224
+       ~= 0.9726660941454252;
+ R_3   = 9627173699962996871359363395 / 9903520314283042199192993792
+       ~= 0.9720961228381091;
+ R_4   = 2406792916223197455660319755 / 2475880078570760549798248448
+       ~= 0.9720959173485314.
+
+Proof of Theorem 2. The subgroup of Z formed by cycle gains in F is exactly
+h(F)Z, since a spanning forest's fundamental circuits form an integral basis.
+All cycles have gain zero modulo r precisely when r divides h(F). By the
+finite lemma every nonzero simple circuit gain has absolute value at most
+four. Thus positive h is in {1,2,3,4}, giving (5.5) and R_r=R_int for r>=5.
+The h=1 branches cannot contribute for any r>1. The support proofs of §2
+and §4 establish the current, response, and CSS interpretations, with
+p replacing two in the latter. The events defining R_int are contained in
+those for R_4 and R_3, and those for R_4 are contained in those for R_2.
+A simple gain-zero circuit separates R_int from forests; simple gain-two,
+gain-three, and gain-four circuits separate the other indicated pairs.
+Each exact erased support has positive probability when 0<theta<1, so
+all inequalities in (5.2) are strict. The minimal witnesses in (3.1) give
+the leading terms (5.3): at minimum physical size there are precisely the
+listed simple circuits; a graph with a nonzero cycle subgroup contains a
+simple circuit of a permitted nonzero gain. Formula for W_4 is already
+Theorem 1. Finally the independent path events have exactly the weights in
+(5.4), which proves the full expression for all theta in [0,1]. QED.
+
+6. Replay algorithms and exact evidence boundary
+
+Run in this directory, without dependencies or network:
+
+  python3 -I -B separation_replay.py
+  python3 -I -B erasure_replay.py
+
+The first performs the entire small finite lemma, verifies all-24-edge
+maximality of both gain-four circuits, and proves the count/fraction in
+Theorem 1. It writes nothing. It uses a vertex-permutation enumeration,
+separate from the second script's recursive edge-walk circuit enumeration.
+
+The second enumerates effective erased subsets with a rollback integer
+potential union/find. For an edge u->v of gain g, if their roots differ,
+it joins the components with potential offset g+potential(u)-potential(v).
+If the roots agree, it updates h to gcd(h,g+potential(u)-potential(v)).
+These are exactly the signed gains of a fundamental circuit basis. The
+include/omit recursion covers every subset once. A branch with h=1 is
+pruned because later gcd operations cannot make it divisible by any r>1,
+and it is already cyclic. Every surviving terminal contributes to the
+appropriate (a,b,v) tables; a separate cyclic flag gives the forest table.
+This is a complete induction on 24 binary choices. It visits 756737 nodes.
+
+For physical cardinality coefficients, a complete path contributes x^ell,
+and an incomplete path contributes (1+x)^ell-x^ell. For each table entry
+(a,b,v) it therefore adds
+
+ N(a,b,v) x^(4a+5b+v)
+  ((1+x)^4-x^4)^(10-a) ((1+x)^5-x^5)^(10-b).            (6.1)
+
+Thus coefficient e counts exactly the recoverable physical erased sets of
+size e, not a bound. All coefficients are checked between zero and C(94,e).
+The result gives each reliability as sum_e c_e theta^e(1-theta)^(94-e).
+At theta=1/2 it is sum c_e / 2^94, computed as an exact fraction. The script
+also checks 221820 fixtures by a direct component-potential traversal
+against independently enumerated circuit obstruction predicates for
+p=2,3,5,7 on every effective subset of size at most five. This finite
+cross-check supplements, rather than substitutes for, the all-subset
+recursion and the proof of its invariant.
+
+Observed replay: separation_replay.py PASS; erasure_replay.py PASS in
+18.296 seconds. All math used exact integers/Fractions; no floating-point
+inequality is an input to a theorem. Approximate decimal displays above
+are only for readability. This is not a Lean/kernel proof, external
+referee approval, literature-wide priority claim, or official acceptance.
+No full numeric B_2/F reconstruction was performed; their original-object
+properties are the explicitly pinned antecedents (0.1),(0.2). The new
+finite geometry, erasure classification, exact probabilities and tables
+are proved here. The theorem concerns clean retained classical coordinates
+and the actual quantum erasure channel. It asserts no improvement of
+four-substitution query caps, randomized minimax risks, arbitrary-port heat
+recovery, or correction of extra unknown quantum errors. All query budgets
+refer to original edges and are at most 94; no aggregate readout is silently
+charged as one edge query.
+
+Only this own research directory and the explicitly required worker-artifact
+attempt directory were written. No repository mutation, worktree, Lean,
+Oracle, external dispatch, or sub-agent was used. Persistent proof, source
+snapshots and replay evidence are retained as deliverables. No worktree or
+other temporary build/download material was created; incidental Python
+bytecode is removed at closeout.
+```
+
+$\square$
+
+## 70. Provenance and scope
+
+Exact erasure reliability separates the two primary Bockstein layers, the ambient modular response, and the whole CSS code on the original positive-loss patterns.
+
+The result uses clean retained coordinates and the original static erasure flags.
+
+The proof and independent audit SHA-256 digests are `7a4d1647998efdc5d750158e098cdf77c1ac04149195bd9bae12281aa64aa11e` and `d029eb07d10cc84ad66caefe214adaf5c938b9f9488c38fcd766af48993792b1`.
+
+
+## 71. Exact standalone replay
+
+Save each code listing under its stated filename and run it with Python 3. Both listings use the standard library.
+
+### separation_replay.py
+
+```python
+#!/usr/bin/env python3
+"""Small independent finite proof of the two-pattern precision separation.
+Run: python3 -I -B separation_replay.py. No solver, dependencies, writes, or network.
+"""
+from collections import Counter
+from fractions import Fraction
+from itertools import permutations, product
+
+ROWS=((0,1),(0,2),(2,1),(0,3),(3,1))
+NAMES=('ab','ac','cb','ad','db')
+edges=[]; names=[]
+for row,(u,v) in zip(NAMES,ROWS):
+    for typ,tail,head,g,length in (
+        ('U',u,v,1,4),('P',u,v,0,5),
+        ('L',u+4,v+4,0,4),('Q',u+4,v+4,1,5)):
+        edges.append((tail,head,g,length));names.append(typ+'_'+row)
+for v,name in enumerate('abcd'):
+    edges.append((v+4,v,0,1));names.append('V_'+name)
+assert len(edges)==24 and sum(e[3] for e in edges)==94
+adj={}
+for i,(u,v,g,_) in enumerate(edges):
+    adj.setdefault((u,v),[]).append((i,g))
+    adj.setdefault((v,u),[]).append((i,-g))
+
+# Enumerate vertex orders (rather than the long replay's recursive edge walk).
+# The least vertex starts each order; parallel-edge choices remain distinct.
+circuits={}
+for size in range(2,9):
+    for s in range(8):
+        for middle in permutations(range(s+1,8),size-1):
+            order=(s,)+middle+(s,)
+            steps=[adj.get((u,v),()) for u,v in zip(order,order[1:])]
+            if any(not step for step in steps):continue
+            for choice in product(*steps):
+                ids=tuple(i for i,g in choice)
+                if len(set(ids))<size:continue
+                key=frozenset(ids)
+                record=(sum(edges[i][3] for i in ids),abs(sum(g for i,g in choice)))
+                assert key not in circuits or circuits[key]==record
+                circuits[key]=record
+assert len(circuits)==1566
+assert set(g for length,g in circuits.values())==set(range(5))
+minima={}
+for gain in range(5):
+    length=min(length for length,g in circuits.values() if g==gain)
+    count=sum(g==gain and length==l for l,g in circuits.values())
+    minima[gain]=(length,count)
+assert minima=={0:(11,10),1:(9,10),2:(13,2),3:(24,8),4:(29,2)}
+expected={frozenset((1,2,7,8,12,19,22,23)),
+          frozenset((1,2,4,11,15,16,22,23))}
+actual={ids for ids,(length,gain) in circuits.items() if gain==4}
+assert actual==expected
+
+for ids in sorted(actual,key=lambda z:sorted(z)):
+    # A spanning connected gain-four cycle fixes vertex potentials modulo four.
+    potential={0:0};todo=[0]
+    while todo:
+        u=todo.pop()
+        for (a,b),choices in adj.items():
+            if a!=u:continue
+            for i,g in choices:
+                if i not in ids:continue
+                want=(potential[u]+g)%4
+                if b not in potential:potential[b]=want;todo.append(b)
+                else:assert potential[b]==want
+    assert len(potential)==8
+    allowed={i for i,(u,v,g,length) in enumerate(edges)
+             if (potential[v]-potential[u]-g)%4==0}
+    assert allowed==ids  # no extra effective erased edge preserves mod-4 balance
+    # Actual integral circulation, including the two shared verticals.
+    # Find a traversal and check its signed 94-coordinate expansion.
+    circ_adj={}
+    for i in ids:
+        u,v,g,length=edges[i]
+        circ_adj.setdefault(u,[]).append((v,i,1))
+        circ_adj.setdefault(v,[]).append((u,i,-1))
+    u=0;used=set();coeff={};gain=0
+    while len(used)<len(ids):
+        v,i,sign=next(z for z in circ_adj[u] if z[1] not in used)
+        coeff[i]=sign;used.add(i);gain+=sign*edges[i][2];u=v
+    assert u==0 and abs(gain)==4
+    boundary=[0]*8
+    for i,sign in coeff.items():
+        u,v,_,_=edges[i];boundary[u]-=sign;boundary[v]+=sign
+    assert boundary==[0]*8
+    assert Counter(edges[i][3] for i in ids)=={4:3,5:3,1:2}
+    print('gain-four circuit:',','.join(names[i] for i in sorted(ids)),
+          'potentials_mod4=',[potential[v] for v in range(8)])
+
+# Exactly the complete paths above, every other path incomplete, V_a,V_b retained.
+count=2*(2**4-1)**7*(2**5-1)**7
+probability=Fraction(count,2**94)
+assert count==9401576103243281250
+assert probability==Fraction(4700788051621640625,9903520314283042199192993792)
+print('circuits =',len(circuits),'gain_minima =',minima)
+print('exact_erasure_sets =',count,'half_erasure_probability =',str(probability))
+print('PASS: full finite circuit classification and the exact two-pattern theorem')
+```
+
+### erasure_replay.py
+
+```python
+#!/usr/bin/env python3
+"""Exact finite replay on the original 94-edge mask; standard library only."""
+from collections import Counter, defaultdict
+from fractions import Fraction
+from functools import lru_cache
+from itertools import combinations
+from math import comb, gcd
+from pathlib import Path
+import hashlib, json, time
+
+PIN = '8a6bc2931828defef1987185b4e2f15b878c2f7f'
+ROWS = ((0,1),(0,2),(2,1),(0,3),(3,1))  # ab, ac, cb, ad, db
+# effective edge = tail, head, integer gain, physical length, type (4,5,vertical)
+EDGES = []
+for u,v in ROWS:
+    EDGES += [(u,v,1,4,0),(u,v,0,5,1),
+              (u+4,v+4,0,4,0),(u+4,v+4,1,5,1)]
+EDGES += [(v+4,v,0,1,2) for v in range(4)]
+assert len(EDGES)==24 and sum(e[3] for e in EDGES)==94
+
+
+def cycles():
+    adj=[[] for _ in range(8)]
+    for i,(u,v,g,_,_) in enumerate(EDGES):
+        adj[u].append((v,i,g)); adj[v].append((u,i,-g))
+    found={}
+    def walk(start,u,seen,ids,gain):
+        for v,i,g in adj[u]:
+            if i in ids: continue
+            if v==start and len(ids)>=1:
+                mask=sum(1<<j for j in ids+(i,))
+                val=(sum(EDGES[j][3] for j in ids+(i,)), abs(gain+g))
+                assert mask not in found or found[mask]==val
+                found[mask]=val
+            elif v>start and not (seen>>v)&1:
+                walk(start,v,seen|(1<<v),ids+(i,),gain+g)
+    for s in range(8): walk(s,s,1<<s,(),0)
+    return found
+
+
+def enumerate_histogram():
+    # Rollback union/find stores integer potential(vertex)-potential(parent).
+    # h is gcd of all cycle gains; cyclic records whether ANY cycle exists.
+    parent=list(range(8)); size=[1]*8; potential=[0]*8
+    hist=Counter(); forest=Counter(); visited=0
+    def find(x):
+        z=0
+        while x!=parent[x]: z+=potential[x]; x=parent[x]
+        return x,z
+    def visit(i,a,b,v,h,cyclic):
+        nonlocal visited
+        visited+=1
+        if i==24:
+            hist[h,a,b,v]+=1
+            if not cyclic: forest[a,b,v]+=1
+            return
+        visit(i+1,a,b,v,h,cyclic)
+        u,w,g,_,kind=EDGES[i]
+        ru,du=find(u); rw,dw=find(w)
+        aa,bb,vv=a+(kind==0),b+(kind==1),v+(kind==2)
+        if ru==rw:
+            hh=gcd(h,g+du-dw)
+            if hh!=1: visit(i+1,aa,bb,vv,hh,True)
+            return
+        delta=g+du-dw
+        if size[ru]<size[rw]: ru,rw=rw,ru; delta=-delta
+        oldsize=size[ru]
+        parent[rw]=ru; potential[rw]=delta; size[ru]+=size[rw]
+        visit(i+1,aa,bb,vv,h,cyclic)
+        parent[rw]=rw; potential[rw]=0; size[ru]=oldsize
+    visit(0,0,0,0,0,False)
+    return hist,forest,visited
+
+
+def mul(a,b):
+    c=[0]*(len(a)+len(b)-1)
+    for i,x in enumerate(a):
+        for j,y in enumerate(b): c[i+j]+=x*y
+    return c
+
+
+def add_shift(dest,src,shift,scale):
+    for i,x in enumerate(src): dest[i+shift]+=scale*x
+
+
+@lru_cache(None)
+def incomplete(length,count):
+    # ((1+x)^length - x^length)^count
+    p=[comb(length,i) for i in range(length)]
+    out=[1]
+    for _ in range(count): out=mul(out,p)
+    return out
+
+
+def cardinality_coefficients(hist):
+    # coefficient e is number of correctable erased edge sets of size e.
+    out=[0]*95
+    for (a,b,v),n in hist.items():
+        p=mul(incomplete(4,10-a),incomplete(5,10-b))
+        # absent verticals must not be erased and contribute 1.
+        add_shift(out,p,4*a+5*b+v,n)
+    assert all(0<=n<=comb(94,e) for e,n in enumerate(out))
+    return out
+
+
+def direct_check(selected,p):
+    # Independent traversal-based gain consistency, no DSU.
+    adj=[[] for _ in range(8)]
+    for i in selected:
+        u,v,g,_,_=EDGES[i]
+        adj[u].append((v,g));adj[v].append((u,-g))
+    label={}; cyc=False
+    for s in range(8):
+        if s in label: continue
+        label[s]=0; todo=[s]
+        while todo:
+            u=todo.pop()
+            for v,g in adj[u]:
+                if v not in label: label[v]=label[u]+g;todo.append(v)
+                elif (label[v]-label[u]-g) % p: return False
+    return True
+
+
+def main():
+    start=time.monotonic()
+    cs=cycles(); census=Counter(cs.values())
+    gains=sorted({g for _,g in cs.values()})
+    hist,forest,visited=enumerate_histogram()
+    by_gcd=Counter()
+    for (h,a,b,v),n in hist.items():by_gcd[h]+=n
+    classes={'integer':lambda h:h==0,'r2':lambda h:h%2==0,
+             'r3':lambda h:h%3==0,'r4':lambda h:h%4==0}
+    tables={name:Counter() for name in classes}
+    for (h,a,b,v),n in hist.items():
+        for name,test in classes.items():
+            if test(h): tables[name][a,b,v]+=n
+    coeff={name:cardinality_coefficients(t) for name,t in tables.items()}
+    coeff['current']=cardinality_coefficients(forest)
+    # Physical construction check, independent graph representation.
+    physical=[];nextv=8
+    for u,v,g,length,kind in EDGES:
+        vs=[u]+list(range(nextv,nextv+length-1))+[v]
+        nextv+=length-1
+        physical.extend((vs[i],vs[i+1],g if i==0 else 0) for i in range(length))
+    assert nextv==78 and len(physical)==94
+    # Exhaustive all effective subsets of up to 5 edges, direct consistency
+    # versus the independently enumerated simple-cycle obstruction.
+    checked=0
+    for size in range(6):
+        for selected in combinations(range(24),size):
+            mask=sum(1<<i for i in selected)
+            for p in (2,3,5,7):
+                forbidden=any((mask&c)==c and g%p for c,(_,g) in cs.items())
+                assert direct_check(selected,p)==(not forbidden)
+                checked+=1
+    assert max(gains)<5
+    assert sorted(by_gcd)==[0,2,3,4]
+    for name in ('integer','r2','r3','r4','current'):
+        assert coeff[name][:9]==[comb(94,e) for e in range(9)]
+    for name in ('integer','r2','r3','r4'):
+        assert all(a>=b for a,b in zip(coeff[name],coeff['current']))
+    result={
+      'pin':PIN,'physical_vertices':nextv,'physical_edges':len(physical),
+      'effective_edges':len(EDGES),'simple_circuits':len(cs),
+      'simple_circuit_absolute_gains':gains,
+      'cycle_census':[{'length':l,'abs_gain':g,'count':n} for (l,g),n in sorted(census.items())],
+      'subset_gcd_counts':dict(sorted(by_gcd.items())),
+      'forest_effective_subsets':sum(forest.values()),'dfs_nodes':visited,
+      'independent_fixture_checks':checked,
+      'cardinality_counts':coeff,
+      'half_erasure_success':{n:str(Fraction(sum(c),2**94)) for n,c in coeff.items()},
+      'effective_histograms':{n:[[*k,v] for k,v in sorted(t.items())] for n,t in tables.items()},
+      'forest_histogram':[[*k,v] for k,v in sorted(forest.items())],
+      'seconds':round(time.monotonic()-start,3)}
+    Path('erasure-result.json').write_text(json.dumps(result,indent=2)+'\n')
+    print(json.dumps({k:v for k,v in result.items() if k not in ['cardinality_counts','effective_histograms','forest_histogram','cycle_census']},indent=2))
+    print('leading_failures', {n:[comb(94,e)-c[e] for e in range(9,14)] for n,c in coeff.items()})
+    print('leading_gaps', {n:[c[e]-coeff['current'][e] for e in range(9,15)] for n,c in coeff.items() if n!='current'})
+
+if __name__=='__main__':main()
+```
+
+## 追加锚（本行以下为增补区）

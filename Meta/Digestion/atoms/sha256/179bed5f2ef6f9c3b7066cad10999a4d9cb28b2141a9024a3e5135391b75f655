@@ -1,0 +1,185 @@
+### erasure_replay.py
+
+```python
+#!/usr/bin/env python3
+"""Exact finite replay on the original 94-edge mask; standard library only."""
+from collections import Counter, defaultdict
+from fractions import Fraction
+from functools import lru_cache
+from itertools import combinations
+from math import comb, gcd
+from pathlib import Path
+import hashlib, json, time
+
+PIN = '8a6bc2931828defef1987185b4e2f15b878c2f7f'
+ROWS = ((0,1),(0,2),(2,1),(0,3),(3,1))  # ab, ac, cb, ad, db
+# effective edge = tail, head, integer gain, physical length, type (4,5,vertical)
+EDGES = []
+for u,v in ROWS:
+    EDGES += [(u,v,1,4,0),(u,v,0,5,1),
+              (u+4,v+4,0,4,0),(u+4,v+4,1,5,1)]
+EDGES += [(v+4,v,0,1,2) for v in range(4)]
+assert len(EDGES)==24 and sum(e[3] for e in EDGES)==94
+
+
+def cycles():
+    adj=[[] for _ in range(8)]
+    for i,(u,v,g,_,_) in enumerate(EDGES):
+        adj[u].append((v,i,g)); adj[v].append((u,i,-g))
+    found={}
+    def walk(start,u,seen,ids,gain):
+        for v,i,g in adj[u]:
+            if i in ids: continue
+            if v==start and len(ids)>=1:
+                mask=sum(1<<j for j in ids+(i,))
+                val=(sum(EDGES[j][3] for j in ids+(i,)), abs(gain+g))
+                assert mask not in found or found[mask]==val
+                found[mask]=val
+            elif v>start and not (seen>>v)&1:
+                walk(start,v,seen|(1<<v),ids+(i,),gain+g)
+    for s in range(8): walk(s,s,1<<s,(),0)
+    return found
+
+
+def enumerate_histogram():
+    # Rollback union/find stores integer potential(vertex)-potential(parent).
+    # h is gcd of all cycle gains; cyclic records whether ANY cycle exists.
+    parent=list(range(8)); size=[1]*8; potential=[0]*8
+    hist=Counter(); forest=Counter(); visited=0
+    def find(x):
+        z=0
+        while x!=parent[x]: z+=potential[x]; x=parent[x]
+        return x,z
+    def visit(i,a,b,v,h,cyclic):
+        nonlocal visited
+        visited+=1
+        if i==24:
+            hist[h,a,b,v]+=1
+            if not cyclic: forest[a,b,v]+=1
+            return
+        visit(i+1,a,b,v,h,cyclic)
+        u,w,g,_,kind=EDGES[i]
+        ru,du=find(u); rw,dw=find(w)
+        aa,bb,vv=a+(kind==0),b+(kind==1),v+(kind==2)
+        if ru==rw:
+            hh=gcd(h,g+du-dw)
+            if hh!=1: visit(i+1,aa,bb,vv,hh,True)
+            return
+        delta=g+du-dw
+        if size[ru]<size[rw]: ru,rw=rw,ru; delta=-delta
+        oldsize=size[ru]
+        parent[rw]=ru; potential[rw]=delta; size[ru]+=size[rw]
+        visit(i+1,aa,bb,vv,h,cyclic)
+        parent[rw]=rw; potential[rw]=0; size[ru]=oldsize
+    visit(0,0,0,0,0,False)
+    return hist,forest,visited
+
+
+def mul(a,b):
+    c=[0]*(len(a)+len(b)-1)
+    for i,x in enumerate(a):
+        for j,y in enumerate(b): c[i+j]+=x*y
+    return c
+
+
+def add_shift(dest,src,shift,scale):
+    for i,x in enumerate(src): dest[i+shift]+=scale*x
+
+
+@lru_cache(None)
+def incomplete(length,count):
+    # ((1+x)^length - x^length)^count
+    p=[comb(length,i) for i in range(length)]
+    out=[1]
+    for _ in range(count): out=mul(out,p)
+    return out
+
+
+def cardinality_coefficients(hist):
+    # coefficient e is number of correctable erased edge sets of size e.
+    out=[0]*95
+    for (a,b,v),n in hist.items():
+        p=mul(incomplete(4,10-a),incomplete(5,10-b))
+        # absent verticals must not be erased and contribute 1.
+        add_shift(out,p,4*a+5*b+v,n)
+    assert all(0<=n<=comb(94,e) for e,n in enumerate(out))
+    return out
+
+
+def direct_check(selected,p):
+    # Independent traversal-based gain consistency, no DSU.
+    adj=[[] for _ in range(8)]
+    for i in selected:
+        u,v,g,_,_=EDGES[i]
+        adj[u].append((v,g));adj[v].append((u,-g))
+    label={}; cyc=False
+    for s in range(8):
+        if s in label: continue
+        label[s]=0; todo=[s]
+        while todo:
+            u=todo.pop()
+            for v,g in adj[u]:
+                if v not in label: label[v]=label[u]+g;todo.append(v)
+                elif (label[v]-label[u]-g) % p: return False
+    return True
+
+
+def main():
+    start=time.monotonic()
+    cs=cycles(); census=Counter(cs.values())
+    gains=sorted({g for _,g in cs.values()})
+    hist,forest,visited=enumerate_histogram()
+    by_gcd=Counter()
+    for (h,a,b,v),n in hist.items():by_gcd[h]+=n
+    classes={'integer':lambda h:h==0,'r2':lambda h:h%2==0,
+             'r3':lambda h:h%3==0,'r4':lambda h:h%4==0}
+    tables={name:Counter() for name in classes}
+    for (h,a,b,v),n in hist.items():
+        for name,test in classes.items():
+            if test(h): tables[name][a,b,v]+=n
+    coeff={name:cardinality_coefficients(t) for name,t in tables.items()}
+    coeff['current']=cardinality_coefficients(forest)
+    # Physical construction check, independent graph representation.
+    physical=[];nextv=8
+    for u,v,g,length,kind in EDGES:
+        vs=[u]+list(range(nextv,nextv+length-1))+[v]
+        nextv+=length-1
+        physical.extend((vs[i],vs[i+1],g if i==0 else 0) for i in range(length))
+    assert nextv==78 and len(physical)==94
+    # Exhaustive all effective subsets of up to 5 edges, direct consistency
+    # versus the independently enumerated simple-cycle obstruction.
+    checked=0
+    for size in range(6):
+        for selected in combinations(range(24),size):
+            mask=sum(1<<i for i in selected)
+            for p in (2,3,5,7):
+                forbidden=any((mask&c)==c and g%p for c,(_,g) in cs.items())
+                assert direct_check(selected,p)==(not forbidden)
+                checked+=1
+    assert max(gains)<5
+    assert sorted(by_gcd)==[0,2,3,4]
+    for name in ('integer','r2','r3','r4','current'):
+        assert coeff[name][:9]==[comb(94,e) for e in range(9)]
+    for name in ('integer','r2','r3','r4'):
+        assert all(a>=b for a,b in zip(coeff[name],coeff['current']))
+    result={
+      'pin':PIN,'physical_vertices':nextv,'physical_edges':len(physical),
+      'effective_edges':len(EDGES),'simple_circuits':len(cs),
+      'simple_circuit_absolute_gains':gains,
+      'cycle_census':[{'length':l,'abs_gain':g,'count':n} for (l,g),n in sorted(census.items())],
+      'subset_gcd_counts':dict(sorted(by_gcd.items())),
+      'forest_effective_subsets':sum(forest.values()),'dfs_nodes':visited,
+      'independent_fixture_checks':checked,
+      'cardinality_counts':coeff,
+      'half_erasure_success':{n:str(Fraction(sum(c),2**94)) for n,c in coeff.items()},
+      'effective_histograms':{n:[[*k,v] for k,v in sorted(t.items())] for n,t in tables.items()},
+      'forest_histogram':[[*k,v] for k,v in sorted(forest.items())],
+      'seconds':round(time.monotonic()-start,3)}
+    Path('erasure-result.json').write_text(json.dumps(result,indent=2)+'\n')
+    print(json.dumps({k:v for k,v in result.items() if k not in ['cardinality_counts','effective_histograms','forest_histogram','cycle_census']},indent=2))
+    print('leading_failures', {n:[comb(94,e)-c[e] for e in range(9,14)] for n,c in coeff.items()})
+    print('leading_gaps', {n:[c[e]-coeff['current'][e] for e in range(9,15)] for n,c in coeff.items() if n!='current'})
+
+if __name__=='__main__':main()
+```
+
