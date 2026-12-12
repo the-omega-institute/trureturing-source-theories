@@ -1,0 +1,4 @@
+## 262. Closed fiber covers beyond finite-history cycle rank three
+
+This addition extends the residual translation decision in §§260–261 at Theory commit `edff1d53e830ae00a4143ec25628b0df0301b84a`. It uses the one-coordinate decision of III, Theorem 182.1, and the physical rank-drop elimination of VI, §260. It preserves the hypotheses and conclusions of those antecedents.
+

@@ -2292,3 +2292,200 @@ Independent audit SHA-256 `175aaeb559f92a5a706f3711958004336537f484bf03209ae8e71
 [Requests #1930](https://github.com/the-omega-institute/trureturing-requests/issues/1930)
 
 ## 追加锚（本行以下为增补区）
+
+## 262. Closed fiber covers beyond finite-history cycle rank three
+
+This addition extends the residual translation decision in §§260–261 at Theory commit `edff1d53e830ae00a4143ec25628b0df0301b84a`. It uses the one-coordinate decision of III, Theorem 182.1, and the physical rank-drop elimination of VI, §260. It preserves the hypotheses and conclusions of those antecedents.
+
+**Theorem 262.1 (Effective closed fiber covers and the physical cap).** Put $K=\mathbb Q(\sqrt2)$ in its positive real embedding. Consider a finite directed graph with compact phase domains $E_v\subset\mathbb R^2$, each a finite union of closed $K$-polyhedra. Each edge $e:v\to w$ has a compact closed $K$-polyhedral guard $G_e\subset E_v$, a displacement $d_e\in K^2$, and $G_e+d_e\subset E_w$. Split finite unions of guards into finitely many edges and discard empty guards. All edges have duration one, and an arbitrary real point in any phase is an allowed virtual start. Write $\operatorname{Imm}(T)$ for existence of an infinite legal path.
+
+For a cyclic strongly connected component, supply affine maps $\pi_v$ with coefficients in $K$ and nonzero linear parts, compact finite unions of closed $K$-polyhedra $C_v\subset E_v$, and one direction $F$ or $B$ for the whole component. Require $\pi_v(C_v)=D_v:=\pi_v(E_v)$ and, for each internal edge, supply $\delta_e\in K$ such that
+
+$$
+\pi_w(z+d_e)=\pi_v(z)+\delta_e\qquad(z\in G_e).
+\tag{262.1}
+$$
+
+Group internal edges by $b=(v,w,\delta)$ and set
+
+$$
+J_b=\bigcup_{e\in b}\pi_v(G_e),\qquad
+H_e=G_e\cap C_v\cap(C_w-d_e).
+\tag{262.2}
+$$
+
+The base edge $b$ has the actual closed guard $J_b$ and increment $\delta$; no interval hull is substituted. The supplied direction must satisfy, for every group,
+
+$$
+\begin{aligned}
+F:\quad&C_v\cap\pi_v^{-1}(J_b)\subseteq\bigcup_{e\in b}H_e,\\
+B:\quad&C_w\cap\pi_w^{-1}(J_b+\delta)
+          \subseteq\bigcup_{e\in b}(H_e+d_e).
+\end{aligned}
+\tag{262.3}
+$$
+
+All these requirements are decidable by finite exact linear calculations over $K$, including strict tests for failure of containment. If they hold, $\operatorname{Imm}(T)$ on the component is equivalent to immortality of its one-coordinate base, and is decidable. Every finite base word with its specified scalar start lifts with the same length and group sequence. In direction $F$ every point of its initial core fiber can be used; in direction $B$ every point of its terminal core fiber can be used for finite backward lifting. Infinite lifting in direction $B$ asserts existence of an initial point, not that every initial point works.
+
+Consequently immortality is decidable on the checkable class whose every cyclic component either satisfies Theorem 24.1's cycle-rank-at-most-three condition or has a certificate (262.1)–(262.3). There is no cycle-rank bound on the certified components. Each component uses one choice of direction and may choose its own projections and cores.
+
+For the physical application, let Alice's finite support be primitive, let Bob have the complete three-state graph including loops, let all actual matrices be finite and $K$-valued, and let every native edge have duration one. Supply a valid continuous finite $K$-piecewise-affine Bellman cap $(c,\phi)$ on the invariant centered row domain of §260. If every cyclic component of the original six-orientation lift of its permutation-tight subsystem belongs to the preceding class, there is a terminating decision between $V=c$ and $V<c$. In the latter case it computes a rational $\epsilon>0$ with $V\le c-\epsilon$. This conclusion includes rank drops, all weak and lower-dimensional guards, and each independently prescribed pair of Alice and Bob starts, with free ends and Bob minimizing a whole responding walk. It does not reset Bob.
+
+The class contains physically realizable rank-four immortal and mortal examples. The immortal example below defeats the cycle-rank-at-most-three test at every finite-history depth. There is also a physically realizable rank-four example whose scalar projection is immortal although its planar relation has no two-edge path. Thus projection without fiber coverage is insufficient.
+
+**Proof.** First consider one certified component. Compact polyhedral images under $K$-affine maps are effectively polyhedral over $K$. Their scalar images are finite unions of bounded closed intervals, including singletons. This computes $D_v,J_b,H_e$ without discarding any boundary. Identity (262.1) is tested on the entire guard, including a segment or point; it need not hold away from that guard.
+
+Containment in a finite union is a finite linear decision, with a necessary distinction between weak and strict inequalities. Write each target polyhedron using finitely many weak inequalities. To find a counterexample to containment, choose, for every target piece, at least one of its inequalities to violate strictly. Distribute these finite choices and decide the resulting systems of weak and strict linear inequalities. Fourier–Motzkin elimination over the ordered field $K$ propagates strictness when a strict bound is combined with another bound, and treats constant inequalities exactly. It decides real feasibility; equivalently one may maximize a common bounded strict-slack variable after separating equalities. This tests all inclusions, projection equalities and affine identities above. In particular a contact point satisfying both weak bounds is retained, whereas a strict violation at that point is infeasible. These auxiliary strict tests do not turn the input guards into open guards.
+
+For $F$, take a base path with scalar states $r_i$ and group labels $b_i$. Choose any $z_0\in C_{v_0}$ with $\pi_{v_0}(z_0)=r_0$; projection equality guarantees such a point. If $z_i$ has been chosen, (262.3) supplies an edge $e\in b_{i+1}$ with $z_i\in H_e$. Put $z_{i+1}=z_i+d_e$. This lies in $C_{v_{i+1}}$ and has projection $r_i+\delta_e=r_{i+1}$. Induction lifts every finite word and recursive choice lifts every infinite base path, preserving every native step.
+
+For $B$, fix a finite base word of length $n$ and any $z_n$ in its terminal core fiber. The target containment supplies a suitable incoming edge $e$ and $z_{n-1}=z_n-d_e\in H_e$. Equation (262.1) gives $\pi_{v_{n-1}}(z_{n-1})=r_n-\delta_e=r_{n-1}$. Repeating constructs a complete physical word, with no jumps between unrelated fibers.
+
+Now fix an infinite base path. Let $A_n$ be the initial core points from which its first $n$ groups can be lifted. For each fixed branch word, the requirements on the initial point are finitely many closed affine constraints, including the fixed scalar start. Hence $A_n$ is a finite union of compact real polyhedra. Backward lifting proves $A_n\ne\varnothing$. Deleting the last edge proves $A_{n+1}\subseteq A_n$, so compactness gives $z_0\in\bigcap_n A_n$. The tree of branch words feasible from this same $z_0$ has finite branching and arbitrarily large depth. An infinite branch gives the required lift. In both directions of coverage every original path projects by (262.1), so the immortality equivalence follows. Individual original edges need not preserve the cores: the restricted guards $H_e$ enforce core membership at both ends of the selected edges.
+
+To decide the base, choose a common compact interval $[-B,B]$ containing all $D_v$. Split each $J_b$ into its closed interval components and intersect with the source domain and the inverse translate of the target domain, splitting again if necessary. The resulting increments and endpoints belong to $K$. This is exactly the arbitrary finite-mode, bounded one-coordinate closed translation input of III, Theorem 182.1. That theorem includes negative and zero increments and singleton guards; it imposes no common rotation atlas on these edges. Its lattice saturation and rotation-word MSO interpretation are used only for this scalar graph, not for two independently varying planar coordinates.
+
+An infinite walk in a finite phase graph eventually stays in one cyclic strongly connected component. Its finite prefix may be dropped because the virtual start can be any real point of any phase. Conversely an infinite path in a component is a path of the whole graph. Decide the finitely many component restrictions, using Theorem 24.1 or the preceding scalar reduction as appropriate. This proves the abstract decision. The decision procedure takes the finite certificate as input.
+
+For clarity, the physical interface retains the actual recurrence
+
+$$
+F_e(A)_j=\min_i(A_i+M_e(i,j)),\qquad
+b(A)=\tfrac13\sum_iA_i,\qquad C(A)=A-b(A)\mathbf1.
+$$
+
+A common $B\in K$ bounds all within-row column differences of the finitely many matrices. Then every nonempty physical update has oscillation at most $B$, even when the input is the singular row for a prescribed Bob start. The centered invariant domain is the compact hexagon $D=\{a:\sum_i a_i=0,\ \operatorname{osc}(a)\le B\}$. Set $f_e(a)=C(F_e(a))$ and $g_e(a)=b(F_e(a))$ for centered input. The supplied cap means that the continuous loss
+
+$$
+\ell_e(a)=c+\phi_w(f_e(a))-\phi_v(a)-g_e(a)
+$$
+
+is nonnegative everywhere on $D$. Its validity is exactly checked on a finite closed affine subdivision. Telescoping gives $V\le c$.
+
+Use §260's closed winner decomposition: retain full-dimensional winner cells before intersecting with potential cells and zero loss. Their closures still cover the whole domain, so tied faces and lower-dimensional tight pieces remain. A retained permutation formula has $f_e(a)=P_ea+t_e$ and its actual center gain is constant, one third of the sum of its selected matrix entries. Keep the original orientation rule
+
+$$
+y=Sa,\qquad S'=SP_e^{-1},\qquad
+ y'=y+S't_e,\qquad \text{guard }SG_e,
+\tag{262.4}
+$$
+
+for all six $S\in S_3$. It follows directly that $S'(P_ea+t_e)=Sa+S't_e$. The mode retains the physical control and orientation. No sheet, gain or physical duration is changed. Apply the certified component decision to this translation graph. An infinite lifted path decodes to an infinite physical tight path and gives equality at the cap.
+
+On a negative answer for the permutation subsystem, continue by testing the rank-drop pieces. Compactness and finite branching give a discoverable $H$ with no $H$-edge permutation-only tight word: enumerate lengths and exact closed affine feasibility until all words of one length fail. Every infinite tight physical path would then have a rank drop in every block of $H$ selected pieces. The images of the finitely many rank-drop pieces are compact segments or points in the three canonical directions $v_U=\mathbf1_U-(|U|/3)\mathbf1$, with $U=\{1\},\{2\},\{1,2\}$. Parameterize these images over $K$. Enumerate every excursion $I_1\cdots I_kR$, $0\le k<H$, imposing all original guards and the exact final chart condition. Its source parameter guard is a closed interval or point, and its actual duration is $k+1$.
+
+As proved in §260, each nonconstant chart map is $s\mapsto s+d$ or $s\mapsto-s+d$; the remaining maps are constant. To see why there are no missing slopes, along a selected min-plus product each raw output slope is one of the two raw source slopes. Centering therefore gives either $v_T$ for a subset $T$, its opposite under the chosen chart convention, or zero. This gives precisely slopes $+1,-1,0$. Actual center gains on these excursions can depend affinely on $s$ and are kept, with their true durations; summing the original zero-loss identities is their Bellman identity. No constant-gain assumption is imposed on rank drops.
+
+This finite partial interval atlas is immortal exactly when the full tight physical relation is immortal: discard a prefix through the first rank drop in one direction, and expand each stored excursion into its original edges in the other. Chart overlaps represent identical physical rows, so they cause no additional move. Lift the signs of the nonconstant isometries to two orientations and apply III, Theorem 182.1. If that subsystem is mortal, discover a finite bound on isometry-only runs. The constant-map pieces then give a finite graph: connect two such pieces exactly when a bounded isometry word followed by the second constant piece can start at the first piece's exact output. An infinite atlas path is equivalent to a cycle in this graph. This handles all reset cases, including constant self-loops and singleton guards.
+
+If the whole tight relation is mortal, compactness supplies a native length $N$ with no tight $N$-edge word. On the finitely many legal words and compact centered domain, the sum of continuous nonnegative losses has a common positive minimum $\delta\in K$. Compute it by exact affine subdivision and linear optimization. Dividing words into $N$-edge blocks gives $V\le c-\delta/N$; choose a rational $0<\epsilon<\delta/N$. Thus the complete algorithm has both terminating branches.
+
+Finally, equality witnesses concern the original starts. For every whole physical word $u$, monotonicity and scalar-shift equivariance give $\|F_u(A)-F_u(A')\|_\infty\le\|A-A'\|_\infty$ for finite rows. From any prescribed Alice start take an actual positive-length connector to the phase of a virtual tight path. For a prescribed Bob start use the actual singular initial row; its first actual complete-matrix update makes it finite. Compare the resulting finite row with the virtual row under the same predetermined suffix word. Nonexpansiveness bounds their difference at every horizon by one constant, while connector length and cost are counted. The virtual tight path has rate $c$ by telescoping bounded potentials. Terminal minimum and center differ by a bounded quantity. Hence the physical value is $c$ for every independently prescribed pair of starts. The negative block bound applies after the same finite prefix and gives the strict gap under all these conventions. Bob's recurrence and minimization run through the whole concatenated word throughout this argument.
+
+Here are explicit examples, including all boundary conventions.
+
+Put $\alpha=\sqrt2-1$, $L=3/4$, $\gamma=1-\alpha$, $a=2\alpha-1/2$, $b=\alpha+1/2$, and $J=[a,b]$, of length $\gamma$. For $x\in[0,L]$ use the three closed translations
+
+$$
+\begin{array}{c|c}
+I_1=[0,L-\alpha]&d_1=\alpha\\
+I_2=[L-\alpha,1-\alpha]&d_2=2\alpha-1\\
+I_3=[1-\alpha,L]&d_3=\alpha-1.
+\end{array}
+\tag{262.5}
+$$
+
+Their sources and their shifted images both cover $[0,L]$. On half-open representatives they are the first-return map of rotation by $\alpha$ on the unit circle to $[0,L)$. The first and third pieces return in one rotation, and the second in two: direct addition gives exactly (262.5). Irrational rotation visits every open subinterval infinitely often, so every such induced orbit and every tail is dense in $[0,L]$. The return counts are only a proof of this statement; each displayed branch is one native edge below.
+
+For $y\in[0,1]$ use
+
+$$
+\begin{array}{c|c}
+D_1=[\alpha,\alpha+1/2]&s_1=-\alpha\\
+D_2=[a,2\alpha]&s_2=1-2\alpha\\
+D_3=[a,a+3\alpha-1]&s_3=2-4\alpha\\
+D_4=[a+3\alpha-1,b]&s_4=1-3\alpha.
+\end{array}
+\tag{262.6}
+$$
+
+The first two images are $[0,1/2]$ and $[1/2,1]$. Their source union is $J$, and the last two branches also have source and image unions $J$. Restricted to $J$, branches 2 and 1 on $[a,a+\alpha]$ and $[a+\alpha,b]$, respectively, implement rotation by $-\alpha$ on the circle of length $\gamma$. These subguards lie in the stated full guards. Branches 3 and 4 implement rotation by $-2\alpha$ there. The two representatives at each seam are preserved by the closed branches. The ratio $\alpha/\gamma=\sqrt2/2$ is irrational.
+
+Take one phase, $E=[0,L]\times[0,1]$, and the twelve loops with guard $I_i\times D_k$ and shift $(d_i,s_k)$. All sources and images lie in $E$. With $\pi(x,y)=x$ and $C=E$, direction $B$ holds for each $i$: the first two target $y$-intervals alone cover the full target fiber, including $0$ and $1$. Direction $F$ on $E$ fails because the source fibers miss $[0,1]\setminus J$. The smaller core $[0,L]\times J$ has the same scalar projection and satisfies $F$, by the closed circle subbranches just identified. The scalar base (262.5) is total; hence the planar relation is immortal.
+
+Its cycle group is exactly $(\mathbb Z+\alpha\mathbb Z)^2$. Indeed all shifts lie in that group. Differences between $i=1$ and $i=3$ give $(1,0)$, and between $i=2$ and $i=3$ give $(\alpha,0)$. Subtracting $(\alpha,0)$ from $(d_1,s_1)$ gives $(0,-\alpha)$. The difference between $k=2$ and $k=1$ gives $(0,1-\alpha)$, hence also $(0,1)$. All twelve edges are one-phase loops, so these are generators of the cycle group itself. Its rational rank is four.
+
+There is an infinite path every tail of which is dense in $[0,L]\times J$. Fix a dense half-open induced $x$ orbit. At each step choose either one or two applications of the same $y$ rotation. In a block of $n$ steps every count $n+k$, $0\le k\le n$, is possible. For any nonempty open $y$-arc, irrational minimality and compactness give a uniform finite hitting bound for consecutive rotation counts: the backward translates of the arc form an open cover of the circle and a finite subcover has some largest index $N$. Choose an arbitrarily large block length $n\ge N$ whose $x$ endpoint is in a desired open $x$ interval. Starting from the point after $n$ rotations, some further $k\le N\le n$ reaches the desired $y$ arc. Choose $k$ of the block's steps to have speed two. Thus the block ends in the desired product rectangle. Repeatedly request a countable basis of product rectangles, each infinitely often. The resulting path uses actual branches of (262.6), stays in $J$, and has every tail dense. The labels can be fixed in advance from this construction; there is no responding Bob restart or adaptation to Bob's path.
+
+Fix any history depth $m$. If all cyclic components in its finite-history refinement had cycle rank at most three, apply Theorem 24.1 in the eventual component of this dense path. Its phase potentials $h_v$ and a nonzero $K$-linear form $\ell$ make every transformed projected edge increment lie in a discrete group $h\mathbb Z$, or all equal zero. Boundedness then permits only finitely many values of $\ell(z-h_v)$ on the path. Undoing the finitely many phase potentials confines its tail to finitely many parallel affine lines. Such a closed set cannot contain a rectangle-dense tail. This contradiction proves that some cyclic component has rank four at every $m$. The history lift exists after the first $m$ native edges, as in Proposition 24.2.
+
+The examples are literal physical inputs. For any rectangle $R=[l_1,u_1]\times[l_2,u_2]\subset[0,1]^2$ above and shift $\eta=(\eta_1,\eta_2)$, set
+
+$$
+C_R=\begin{pmatrix}0&u_1&u_2\\-l_1&0&1\\-l_2&1&0\end{pmatrix},\qquad
+ t_0=-\tfrac13(\eta_1+\eta_2),\quad
+ t_1=t_0+\eta_1,\quad t_2=t_0+\eta_2,
+\qquad M_R(i,j)=C_R(i,j)+t_j.
+\tag{262.7}
+$$
+
+Bob has all nine transitions. Alice has one vertex with the twelve corresponding loops and one loop whose matrix has every entry $-1$. Both supports are primitive. Every diagonal assignment in (262.7) sums to zero, so column minima imply that the mean never increases, for any finite row. Equality of means requires equality in every diagonal bound. For $x=A_1-A_0$, $y=A_2-A_0$, its comparisons give exactly $l_1\le x\le u_1$, $l_2\le y\le u_2$ and $|x-y|\le1$; the last condition follows already from $R\subset[0,1]^2$. Thus the tight relation is precisely the prescribed rectangle and, on it, the actual projective update is $(x,y)\mapsto(x,y)+\eta$. The added loop loses at least one unit of mean and is never tight. The cap $c=0$, $\phi=0$ is valid. The immortal example therefore has $V=0$ from all stated starts.
+
+Every rectangle here has a nonempty interior with strict diagonal winners. Every other permutation assignment has strictly positive sum, as seen by comparing with those strict winners at an interior point. It cannot be a simultaneous winner permutation. Thus the full-dimensional permutation formula on the tight rectangle is the identity. Boundary labels from rank-drop winner cells may represent the same true update; they create no extra physical tight states. In (262.4) the six orientation sheets are fixed for these identity pieces. On sheet $S$, transport the domain, core and projection by $S$, using $\pi_S(y)$ equal to the physical $x$ coordinate decoded from $S^{-1}y$. This retains all sheets and gives the same certificate on each. All full-rank center gains are the actual constant zero, and every native duration is one.
+
+For a mortal companion, retain all shifts and $y$ branches but replace the three $x$ guards by
+
+$$
+[0,e],\quad[L-\alpha,L-\alpha+e],\quad[L-e,L],
+\qquad e=1/100.
+\tag{262.8}
+$$
+
+Their respective images are $[\alpha,\alpha+e]$, $[L+\alpha-1,L+\alpha-1+e]$ and $[L+\alpha-1-e,L+\alpha-1]$. Each is disjoint from every source interval in (262.8), including endpoints. Hence no two-edge planar or scalar word exists. The guards remain nondegenerate and all twelve one-phase shifts remain, so the cycle rank is still four. The same $B$ certificate with full core passes: its target fiber coverage is unchanged. The base is now mortal. Formula (262.7) realizes it with entire tight relation of horizon less than two. In fact, with $\rho=2\alpha-L-e$, the explicit physical bound is $V\le-\rho/6<-1/100$, as proved below.
+
+For the projected false positive, keep $e=1/100$ and put $U=\{\alpha,\alpha+1/4,2\alpha\}$. For each $u\in U$, $v\in\{\alpha,2\alpha\}$ and $k\in\{0,1\}$ take
+
+$$
+R_{u,v,k}=[0,e]\times\bigl([0,1]\cap[k-v,1+k-v]\bigr),
+\qquad d_{u,v,k}=(u,v-k).
+\tag{262.9}
+$$
+
+These are twelve nondegenerate closed rectangles with images in the unit square. Every image has $x>e$, so no two-edge planar path exists. Nevertheless $\pi(x,y)=y$ gives two total closed circle-rotation relations and an immortal scalar base. Every individual scalar guard has a nonempty compact physical fiber, which does not provide compatible fibers for successive edges. On the full square, source coverage fails because all source $x$ lie in $[0,e]$; target coverage fails because all target $x$ lie in the proper union $\bigcup_{u\in U}(u+[0,e])$. Rank four follows from the differences $(1/4,0)$ and $(\alpha,0)$, the wrap difference $(0,1)$, and subtracting $(\alpha,0)$ from $(\alpha,\alpha)$ to obtain $(0,\alpha)$. Formula (262.7), with the same lossy loop, realizes this as a primitive complete-three-state physical game with cap zero and $V<0$. Thus the false positive is physical and retains all closed wrap endpoints.
+
+The explicit negative bounds follow from a rectangular deficit estimate valid even off the tight guards. For a guarded physical step define
+
+$$
+v_j(t)=A_j(t)+t_j-A_j(t+1)\ge0,\qquad
+C_j(t)=\sum_{r<t}v_j(r).
+$$
+
+The sum of the three deficits is three times the mean loss, because the diagonal offsets sum to zero. In a two-edge block beginning at time zero, write $D$ for its total mean loss. Column $0$ compared with row $1$, and column $1$ compared with row $0$, give
+
+$$
+l-v_0(t)\le x(t)\le u+v_1(t).
+$$
+
+The virtual row adding only the diagonal offsets is $A(t)+C(t)$, whose $x$ coordinate is $X(t)=x(t)+C_1(t)-C_0(t)$. Since all deficits are nonnegative, for $t=0,1$ it lies in the relevant source interval enlarged on the left by $C_0(2)$ and on the right by $C_1(2)$. Moreover $X(1)-X(0)$ is exactly the first native $x$ displacement. Thus the translated first source interval and the second source interval, enlarged by this same asymmetric amount, must meet. Their original distance is at most $C_0(2)+C_1(2)\le3D$.
+
+For (262.8), exact comparison of the nine interval pairs gives minimum distance $\rho=2\alpha-L-e>0$, so $D\ge\rho/3$. For (262.9), both source intervals are $[0,e]$ and the first displacement is at least $\alpha$, so $D\ge(\alpha-e)/3$. A block containing the constant $-1$ loop instead loses at least one unit, larger than either bound. Dividing long native words into pairs and using terminal minimum at most mean gives respectively
+
+$$
+V\le-\frac{2\alpha-L-e}{6}<-\frac1{100},\qquad
+V\le-\frac{\alpha-e}{6}<-\frac1{16}.
+\tag{262.10}
+$$
+
+These inequalities hold for all finite initial rows. For a prescribed Bob start, discard only the first actual finite-producing edge when taking the asymptotic upper bound. The exact constants require no rounding or perturbation of a boundary.
+
+Uniform direction inside a component is necessary for this argument. A rational two-phase counterexample uses domains $\{0\}\times[0,1]$, $\pi(x,y)=x$, and zero scalar increments. From $A$ to $B$ use source $y$ intervals $[0,1/3]$, $[1/3,2/3]$, $[2/3,1]$ and shifts $2/3$, $1/3$, $0$. They cover every source fiber ($F$), but all images lie in $[2/3,1]$. From $B$ to $A$ use source $[0,1/3]$ and the three shifts $0$, $1/3$, $2/3$; their images cover every target fiber ($B$). The scalar two-cycle is immortal. No $A\to B$ edge can be followed by a $B\to A$ edge, since their intermediate $y$ sets have a gap $1/3$. A path beginning at $B$ has at most two edges. The linear part of $\pi$ is nonzero even though its restriction to each line domain is constant. Thus this example belongs to the permitted lower-dimensional setting and proves the failure of edgewise mixing with every endpoint retained. $\square$
+
+## 263. Provenance, independent audit and exact scope
+
+The question is Tom Meyerovitch and Aidan Young, *Rationality and computability of the covering radius for sofic shifts*, arXiv:2603.21449v1, equation (6) and Question 6.1, CC BY 4.0: <https://arxiv.org/html/2603.21449v1>. The reused repository results are the assignment-threshold volume, Definition 23.1, Corollary 23.8, Theorem 24.1 and Proposition 24.2; continuation III, Theorem 182.1; and continuation VI, §§260–261, at the stated Theory commit. The scalar theorem's external MSO input is Muchnik–Pritykin–Semenov, *Sequences close to periodic*, Theorem 3.1.6, <https://arxiv.org/html/0903.5316v1#S3.SS1.Thmtheorem6>. No planar MSO interpretation is claimed here.
+
+The closed fiber-cover argument and fixtures are derived in the author's `dec12-integrated-frontier/q61/proof.txt`, SHA-256 `2267c159e18ddac73a957e8b381b940dfe491ae3acefb36909c0b7716f45b21b`. This addition was prepared by a separate audit worker after checking the original argument and its exact-commit antecedents. It is an ordinary mathematical proof. The author's exact arithmetic replay was inspected and rerun: it passed 2,640 physical grid evaluations, all 36 orientation identities, a 559-native-edge path visiting 18 requested open boxes, and 24 whole-Bob-walk checks with free or prescribed starts. An independently written rational-pair check uses strict Fourier–Motzkin elimination to verify the complete tight-rectangle identities over all real inputs and their closed boundaries, in addition to coverage, rank and mortality calculations. The proofs establish the unbounded lifting, density, all-history obstruction and asymptotic physical comparison.
+
+The result is an additional decidable class with a checkable supplied certificate, including genuine physical rank-four examples outside every finite-history cycle-rank-three test. Arbitrary residual rank-four systems, exact lower values after rejecting the supplied cap, universal finite-template attainment and general field membership in Q6.1 remain open.
+
+## 追加锚（本行以下为增补区）
