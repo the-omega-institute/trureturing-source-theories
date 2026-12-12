@@ -1,0 +1,12 @@
+## 129. Provenance and scope
+
+The exact-policy comparison uses theorem 125.1 and the prior and physical model of §99. The Gaussian two-point test comes from §97. The fractional Radau rule comes from §122. The odd normalized quadrature uses the Chebyshev and even positive-fit antecedents of §§119 and 123. The singleton bias uses the weighted odd Jacobian of §125. The bounds retain arbitrary finite ages and a fixed node count. The risk result gives the sharp orders uniformly over all Gaussian scales, complementing the fixed exponential ranges of §97. [Requests #1943](https://github.com/the-omega-institute/trureturing-requests/issues/1943)
+
+gaussian-and-budget-proof.txt SHA-256 `36ce4329cc08d37778704f085dce1a2eba0b1655238140805c0841f53936f8ed`.
+
+proof.txt SHA-256 `7ed2a74ca7e73057a643a24c50c24aaa0dbbd887f165e6d23dad5ea2b6a8ce49`.
+
+diameter-free-bias.txt SHA-256 `039b8d9bd36ddfe79606e883e04011620826f9514f591a93c75b070af3657a76`.
+
+audit.txt SHA-256 `6890dde7961e20727a7c80e69013c6c8d9cbfd764d9cabbb0323cb3053931c18`.
+

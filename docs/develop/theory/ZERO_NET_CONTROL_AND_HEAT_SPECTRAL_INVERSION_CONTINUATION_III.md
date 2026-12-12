@@ -3236,3 +3236,551 @@ The new step controls the physical conditional density over a fixed interval on 
 Proof SHA-256 `d6e46657f834feb155b54ede0089ed016b166864a6588e32e2900c7fece0f997`. Independent mathematical audit SHA-256 `7ef2253c8ec53e169d13abc7b0aa495b7168fd3b1196248e86f01adc0fddb248`. Both use Theory `92096703e40bf312c1a8d7a9ae7d4eac505ba5f6`.
 
 ## 追加锚（本行以下为增补区）
+
+## 127. Sharp Gaussian risk at every noise scale
+
+**theorem 127.1 (arbitrary ages and all Gaussian noise scales).** In the positive network of §99, fix $q\ge2$, $0\le n\le 2q-2$, and a fractional order $\nu>0$. With at most $n$ causal raw matrix observations at arbitrary positive finite physical ages and independent Gaussian matrix noise of known size $\sigma\ge0$, the minimax expected absolute fractional Green error is $\Theta(\epsilon^{2n+1}+\min\{\epsilon,\sigma\})$. The comparison constants are uniform over $\sigma\ge0$. The fixed physical matrix and balanced-current transfers apply, and the same common prior gives the threshold count penalty after averaging over the seed and noise.
+
+Proof. Simulate the noisy transcript from genuine exact heat reads. The sharp known-noise upper bound uses positive Radau quadrature at fixed physical ages.
+
+```text
+ALL GAUSSIAN NOISE SCALES AND EVERY SUBCRITICAL QUERY BUDGET
+
+Keep the positive network, actual centered readout and target of Theory
+III §99, the fractional target of §122, and the raw Gaussian matrix
+experiment of §97. Let q>=2 be fixed, d=2q-2, and 0<=n<=d. For every
+fixed nu>0 the infimum over measurable private causal policies with at
+most n queries of their worst-case expected absolute fractional Green
+error obeys
+    R_n(epsilon,sigma) = Theta(epsilon^(2n+1) + min{epsilon,sigma})
+uniformly over every sigma>=0, including genuinely superexponentially
+small positive sigma and sigma=0. Ages are arbitrary positive finite
+physical ages. The same orders hold for the centered matrix and the
+preassigned nonzero balanced-current target of the realization.
+Constants depend on fixed model data, q,n,nu and the original positivity
+range.
+
+Exact-data budget and count penalty. Apply the arbitrary-age exact
+d-query theorem of physical-fibre-proof.txt. For a fixed normalized
+age threshold delta>0, simulate repeat answers from memory, make up
+unused slots up to n with previously unused small positive ages
+below delta, and take the remaining d-n queries above delta with
+distinct unused ages. Their outputs may be ignored. Use countable
+lists for both padding steps. For J the distinct original age count
+at least delta, the padded count is J+d-n. Thus with a single physical
+prior pi and its fixed interior W the exact expected loss at every
+fixed seed is bounded below by
+    c_delta sum_(j=0)^n epsilon^(2n+1-2j) pi(W intersect {J=j}).
+In particular the structural lower bound is c epsilon^(2n+1).
+
+For a Gaussian policy, presample a vector of n independent standard
+Gaussian symmetric matrices, independently of the law and private
+seed. An exact policy simulates each requested noisy matrix by
+querying the actual heat matrix once and adding sigma times the
+scheduled sample. It can cache each exact repeated value and use a
+fresh Gaussian anyway. Each simulated noisy history agrees in law
+with the real experiment, and conditionally on the enlarged seed it
+is a jointly measurable exact causal simulation. Record the same
+original distinct ages as in the noisy history when applying the
+padding. The fixed-seed count lower bound, then integration over
+the seed vector, gives the structural bound and the same penalty
+with pi(W intersect {J=j}) averaged over seed and noise. No upper
+bound, lower exponential threshold or regularity of the noise
+scale enters that simulation.
+
+For sigma>0 the noise lower bound follows from two specific network
+laws selected before the seed. Translate all physical spectral nodes
+lambda of a fixed interior positive law by h=c_0 min{epsilon,sigma},
+preserving weights and the positive model. Their target separation
+is at least nu(a+epsilon)^(-nu-1) h by the mean-value theorem.
+At every physical age t the raw mean difference has Frobenius norm
+at most ||V||_F t exp(-at) h <= ||V||_F h/(ea). Use the conditional
+Gaussian KL chain rule from §97, including the common seed and
+padding any stopping policy with ignored queries. It bounds the
+entire joint KL by n ||V||_F^2 h^2 /(2 e^2 a^2 sigma^2). Choose
+c_0 independent of epsilon and sigma so the bound is at most 1/8.
+Pinsker and the absolute-loss two-point test give c min{epsilon,sigma}.
+Combining max of the two lower bounds with half their sum proves
+the claimed lower order. For n=0 the structural bound already
+controls the sum, and for sigma=0 the noise term vanishes.
+
+For the upper bound use n-node positive Radau quadrature with the
+additional free node zero for Gamma(nu)^(-1) t^(nu-1) exp(-at) dt.
+Its positive ages are fixed physical ages and it matches the
+polynomials through degree 2n. For n=0 the rule is its mass at
+zero, a^(-nu). Integrating the Taylor remainder for
+exp(-epsilon xt) gives O(epsilon^(2n+1)) uniformly for x in [0,1],
+since the (2n+1)-st moment of the mixing measure is finite. Subtract
+the known raw heat terms and project onto V to obtain a noisy
+estimate of F(epsilon t) with Gaussian error
+sigma exp(at) <V,Z>_F / ||V||_F^2. The finitely many quadrature
+coefficients times exp(at) are fixed and finite. The expected
+absolute extra error is O(sigma). For sigma>epsilon use the midpoint
+of the known target interval with error O(epsilon).
+The affine matrix response and fixed physical balanced-current
+factor identify these scalar and physically stated orders.
+```
+
+$\square$
+
+## 128. Exact odd quadrature and its last-node bias
+
+**theorem 128.1 (positive odd late-count quadrature).** Fix $q>r\ge1$ on a compact interior positive-law box as in §125. For any $2r-1$ distinct finite positive ages, the exact heat data and the known mass have a unique normalized positive $r$-atom exponential fit. As the minimum age $S$ grows, the first $r-1$ fitted nodes and weights approach their physical values with errors $O((1+S)e^{-S(x_r-x_j)})$ for $j<r$. The last fit weight approaches $W_r=\sum_{k\ge r}w_k$ exponentially up to a polynomial, and the last node is $x_r+S^{-1}\log(W_r/w_r)+O(S^{-2})$. These estimates are uniform over all age gaps and largest ages.
+
+Proof. The Chebyshev zero bound yields the exact normalized quadrature, and the weighted odd Jacobian of §125 gives the uniform last-node bias.
+
+```text
+ODD LATE COUNTS: EXACT MASS-CONSTRAINED POSITIVE QUADRATURE
+AND ITS SHARP GAP-FREE VALUE LIMIT
+12 December 2026
+
+Result: PROPOSE. An exact theorem for every odd late count, with uniform
+value estimates and a sharp obstruction to exponential accuracy of the
+last normalized-quadrature node. No uniform law-derivative or posterior
+estimate, and no new causal minimax theorem, is asserted.
+
+1. Exact antecedent and physical scope
+
+Shared source read ONLY by exact git show from
+  /Users/macstudio/omega/trureturing-source-theories
+at the immutable commit
+  92096703e40bf312c1a8d7a9ae7d4eac505ba5f6
+and path
+  docs/develop/theory/
+  ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_III.md.
+The exact full-file SHA-256 at this pin is
+  f5ef15e521b7a227ce42e7f9f9d35c37666dd2a0f58fa9a013573991f27d85df.
+Source attribution: The Omega Institute, CC-BY-4.0. Its relevant sections
+are III.99 (original physical experiment), III.119--120 (compactified
+four-read argument and exponential-polynomial Chebyshev fact),
+III.121--122 (higher-node extension and frontier), and III.123--124
+(new even-tail HCIZ interpolation, its positive-fit corollary, and the
+explicit limitation concerning law derivatives). III.111 was also read
+to check the already established three-late O(1/S) anchor convention.
+
+The physical law is exactly
+  nu = sum_(k=1)^q w_k delta_(x_k),
+  0 < x_1 < ... < x_q < 1, w_k>0, sum w_k=1,
+  F(t) = sum w_k exp(-t x_k).
+III.99 gives exact equivalence of each finite genuine heat-matrix read
+at physical age t/epsilon with F(t), including every nonzero tail term.
+F(0)=1 is freely known mass, not an additional positive-age observation.
+The physical target and loss factors of III.99 are unchanged, but this
+result is about exact readout coordinates, not their minimax risk.
+
+The only quantitative imported theorem is III.123: for n separated slow
+nodes a_j and a separated outlying b, paired exponential interpolation
+at any 2n distinct ages of minimum S gives coordinates of V^(m)(b)
+bounded, component by component, by
+  C (1+S)^(m+1) exp(-S(b-a_j)).                         (1.1)
+Its positive unnormalized n-atom fit is obtained by a homotopy with
+uniformly small speed. We use (1.1) only for m=0 and differentiate only
+the scalar homotopy parameter. The singleton HCIZ identity used below
+is proved explicitly. None of this imports uniform derivatives of a
+reconstruction with respect to the underlying law.
+
+2. The theorem
+
+Fix integers q>r>=1 and a compact interior family K of the above laws.
+Assume uniform lower bounds m>0 on all weights and g>0 on adjacent node
+gaps and the distances to 0 and 1. Put
+  W_r = sum_(k=r)^q w_k.
+For every distinct finite list
+  0 < t_1 < ... < t_(2r-1), S=t_1,
+there is a UNIQUE positive r-atom probability law
+  mu_t = sum_(j=1)^r p_j delta_(y_j), y_1<...<y_r,
+such that
+  sum p_j=1,
+  sum p_j exp(-t_i y_j)=F(t_i), 1<=i<=2r-1.             (2.1)
+Its nodes lie strictly between x_1 and x_q. Uniqueness holds even among
+positive r-atom probability representations with arbitrary real nodes.
+
+There are C,S_0 depending only on K,q,r so that for S>=S_0,
+  |p_j-w_j|+|y_j-x_j|
+      <= C(1+S) exp(-S(x_r-x_j)), 1<=j<r,              (2.2)
+  |p_r-W_r| <= C(1+S) exp(-gS),                        (2.3)
+  0 < y_r-x_r <= C/S.                                 (2.4)
+All constants are independent of every age gap and of the largest age.
+There is no age-diameter or age-ratio assumption in (2.1)--(2.4).
+
+The map from the genuine 2r-1 answers to
+  (y_1,log p_1,...,y_(r-1),log p_(r-1),y_r)            (2.5)
+is exactly invertible on its image and locally real analytic, with
+nonsingular Jacobian for each fixed distinct age list. Its inverse is
+(2.1), with p_r=1-sum_(j<r)p_j. It converges uniformly in value to
+  (x_1,log w_1,...,x_(r-1),log w_(r-1),x_r).
+The last weight is residual mass W_r, not the physical weight w_r.
+
+Moreover, if the ages also satisfy t_(2r-1)-S<=H for a fixed H<infinity,
+then uniformly even when their positive gaps tend to zero,
+  y_r = x_r + log(W_r/w_r)/S + O_H(S^(-2)).            (2.6)
+Since q>r and all weights are positive, log(W_r/w_r)>0. Thus the
+last node of this mass-constrained quadrature cannot obey an
+exponentially small error bound, even on a bounded-diameter late cone.
+This is an obstruction for this particular exact positive quadrature,
+not a claim excluding other odd coordinate transformations.
+
+3. Elementary Chebyshev facts used in the proof
+
+A space of dimension n consisting of complete polynomial blocks
+x^j exp(lambda x) at distinct real lambda is an extended Chebyshev
+space on R: a nonzero element has at most n-1 real zeros, counted with
+multiplicity. One proof divides by one exponential and differentiates,
+removing one constant basis vector. Each other polynomial block stays
+complete because its shifted exponent is nonzero. Induction and Rolle
+with multiplicity prove the claim. This is the fact in III.119, Section 2.
+In particular it applies to
+  E = span(1,exp(-t_1 x),...,exp(-t_(2r-1)x)), dim E=2r,
+and
+  E+span(x), dimension 2r+1.
+Evaluation columns at at most dim E distinct real nodes have full rank:
+extend them to a square matrix; its singularity would give a nonzero
+function with dim E distinct zeros.
+
+We will also use the following finite sign-variation consequence. A
+nonzero signed array annihilating n distinct exponential functions,
+possibly including the constant, has at least n sign changes after
+zero coefficients are removed. If it had k<n, put one simple zero in
+each of the k sign-changing gaps. The span of any k+1 of the exponential
+functions contains a nonzero function with these k prescribed zeros.
+The zero bound makes them simple and excludes any other zero. Change
+the overall sign to agree with the signed array. Its signed integral
+is then strictly positive, contradicting annihilation. This argument
+also proves the assertion for k=0.
+
+4. Self-contained existence of the exact positive quadrature
+
+This is the generalized Gaussian quadrature construction specialized
+to the present exponential system. We give it to avoid assuming an
+extra unproved quadrature supplier.
+
+Let v(x)=(exp(-t_i x))_(i=1)^(2r-1), x in [0,1], and c=integral v dnu.
+The convex hull C of this curve has full dimension by the evaluation
+rank fact. The vector c is an interior point. Otherwise a supporting
+affine functional gives a nonzero h in E with h>=0 on [0,1] and
+integral h dnu=0. Every interior support node x_k is then a zero of
+even multiplicity at least two. This gives at least 2q>2r-1 zeros,
+contrary to the zero bound for E.
+
+Among probability measures on [0,1] with v-moment c, minimize the mean
+integral x. A minimizer exists by compactness of probability measures
+on [0,1]. Equivalently one can use the compact convex hull of (v(x),x)
+and a finite-support minimizer. At its lower boundary over the interior
+point c there is a nonvertical supporting hyperplane. Therefore there
+are constants a_0,a_i such that
+  h_*(x)=x-a_0-sum a_i exp(-t_i x)>=0 on [0,1],
+and every minimizer is supported on the zeros of h_*.
+For completeness, nonverticality follows from c being interior: a
+supporting hyperplane with zero coefficient of the last coordinate
+would support C at c. Equivalently the finite convex lower-envelope
+function has a subgradient at the interior point c, giving this same
+inequality with coefficient of x equal to one.
+
+The function h_* is nonzero and has at most 2r real zeros counted with
+multiplicity, so the minimizer has finite support. Assign index 2 to
+each interior support point and 1 to each endpoint support point.
+Its total index N cannot be <=2r-1. Indeed choose any N+1 exponential
+basis functions from E. There is a nonzero combination f with double
+zeros at the interior support and simple zeros at the endpoint support.
+There are N imposed homogeneous conditions in dimension N+1. The zero
+bound makes these the complete zero list with exactly these
+multiplicities. Thus f has one sign on (0,1); choose f>=0 on [0,1].
+Its integral under the minimizer is zero, but its integral under nu is
+positive, since it cannot vanish at all q interior nodes. This violates
+the matched E-moments.
+
+Consequently N>=2r, while the zeros of h_* give N<=2r. Equality leaves
+only two patterns: r interior points; or both endpoints and r-1
+interior points. The second pattern is impossible. Its right endpoint
+1 would be a simple zero, so h_* is negative just to its right, whereas
+  h_*(x)=x-a_0+o(1)>0 as x->+infinity.
+There would be one further real zero beyond 1, in addition to the
+2r already counted, contradicting the global zero bound. Therefore
+the minimizer has exactly r interior support points, all of positive
+mass after removal of any zero weights. This proves existence in (2.1).
+
+Two r-atom representations differ on at most 2r real nodes and
+annihilate E. Full evaluation rank makes their signed difference zero.
+This proves the stated global uniqueness.
+
+For fixed ages, the unrestricted mass-and-read map in r weights and
+r nodes has paired Jacobian columns
+  U(y_j), p_j U'(y_j),
+where U(x)=(1,exp(-t_1 x),...,exp(-t_(2r-1)x)). A left null relation
+would be an element of E vanishing together with its derivative at
+each y_j: 2r zeros in dimension 2r. Hence the Jacobian is nonsingular.
+Restricting its first output to mass one gives a nonsingular
+(2r-1)-dimensional read map. The analytic inverse theorem proves the
+exact coordinate assertion, including local analytic dependence on
+the fixed finite ages and data. This is not a uniform derivative bound.
+
+5. A support-order lemma that keeps the last fitted node outlying
+
+The nonzero difference nu-mu_t annihilates E. It is nonzero because
+q>r and all q physical weights are positive. It has at most r negative
+support points, and therefore at most 2r sign changes. Section 3 forces
+exactly 2r sign changes. Thus each of the r fitted nodes must be a
+negative point of the net difference; there must be a positive physical
+support point before the first one, between every adjacent pair, and
+after the last. In particular
+  x_j < y_j for 1<=j<=r, and y_r<x_q.                  (5.1)
+The strict lower inequality follows by counting j distinct positive
+physical support points below the j-th negative point. Coincident
+physical and fitted nodes cause no problem: use the net signed weights
+at distinct support points. In particular y_r>x_r, the separation
+needed for the next argument, is available before any approximation.
+
+6. Backward tail removal proves the exponential prefix estimate
+
+For r=1 there is no prefix, p_1=1 and
+  y_1=-log F(S)/S.
+This already gives all unclustered claims for r=1. Now assume r>=2,
+put n=r-1, and take the first 2n late ages. By III.123 their exact
+answers have a unique positive unnormalized n-atom fit
+  eta=sum_(j=1)^n a_j delta_(z_j)
+close to the first n physical atoms. The usual homotopy from the true
+prefix to prefix+physical tail, and (1.1) for m=0, first give a coarse
+uniform bound C(1+S)exp(-cS). Every branch lies in a fixed positive,
+separated neighborhood of the first n physical atoms, with all
+outlying physical tail nodes at distance >=g/2.
+
+Here is a useful refinement of that imported homotopy. At any point
+of it, write its locations as z_j(lambda). Differentiation of the
+exact equations and (1.1) give, component by component,
+  |a'_j|+|z'_j|
+    <= C(1+S) exp(-S(x_r-z_j(lambda))).               (6.1)
+The coarse bound implies uniformly
+  S |z_j(lambda)-x_j| -> 0.
+Thus exp(S(z_j(lambda)-x_j))<=2 for large S. Integrating (6.1) yields
+  |a_j-w_j|+|z_j-x_j|
+    <= C(1+S) exp(-S(x_r-x_j)).                       (6.2)
+Weight division in the node derivative is harmless because all
+branch weights have a fixed positive lower bound.
+
+Let the exact quadrature of Section 4 have last atom p_r delta_(y_r).
+By (5.1), y_r>x_r, and p_r<=1. Keep these two numbers fixed and solve
+the following n-atom equations, initially at eta:
+  sum_(j=1)^n a_j(lambda) exp(-t_i z_j(lambda))
+       = F(t_i)-lambda p_r exp(-t_i y_r),
+  1<=i<=2n, 0<=lambda<=1.                            (6.3)
+This is a backward tail-removal homotopy; the intermediate right
+side need not be assumed to be the moments of a positive measure.
+Only the actual n-atom branch is used. Its Jacobian is the invertible
+paired n-node matrix. In a fixed neighborhood of eta, y_r remains
+separated from all branch nodes. By (1.1) its speed is bounded by
+  C(1+S) exp(-cS).
+The branch cannot reach the boundary for sufficiently large S. If a
+maximal homotopy interval ended before 1, the speed bound gives a
+limit in the same compact positive separated neighborhood, and the
+local inverse continues it. Thus it reaches lambda=1 with positive
+weights. The actual first n atoms of mu_t solve the same n-atom
+system at lambda=1. The 2n distinct exponential rows give global
+uniqueness of an n-atom representation even without a mass row.
+They are therefore exactly the endpoint of (6.3).
+
+The coarse speed and the coarse starting error again imply
+S|z_j(lambda)-x_j|->0 uniformly. The component speed in (6.3) is at
+most
+  C(1+S)exp(-S(y_r-z_j(lambda)))
+    <= 2C(1+S)exp(-S(x_r-x_j)).
+Together with (6.2), integration proves (2.2). Summing the first r-1
+weight errors and using mass one gives (2.3). This proof differentiates
+neither the fitted coordinate map with respect to laws nor a bound
+on that map. It differentiates two actual finite-dimensional
+homotopy equations and uses only the stated outlying-column estimate.
+
+7. A singleton HCIZ ratio bounds the last node uniformly
+
+Write N=2r-1, V(x)=(exp(-t_i x))_(i=1)^N. With the first r-1 fitted
+nodes frozen, form
+  h(x)=sign * det[V(y_1),V'(y_1),...,V(y_(r-1)),V'(y_(r-1)),V(x)].
+For r=1 use simply h(x)=exp(-Sx). The sign is chosen to make h>=0.
+Indeed this exponential polynomial has double zeros at the r-1
+fitted prefix nodes, has no other zero by the Chebyshev bound, and
+is not identically zero. Thus it is positive elsewhere on R.
+
+There is a precise ratio formula for a>y_(r-1) and any b in [0,1]
+(the condition on a is vacuous when r=1). Put
+lambda_i=t_i-S>=0 and u(x)=1-x. Apply the HCIZ determinant identity
+to the shifted value columns exp(lambda_i u(x)), and conflate the
+first r-1 column pairs. The same age prefactor cancels. Under the
+probability density proportional to
+  exp(Tr diag(lambda) U diag(u(y_1),u(y_1),...,
+                          u(y_(r-1)),u(y_(r-1)),u(a)) U*)
+on Haar U(N), let X be the diagonal coordinate of U*diag(lambda)U
+corresponding to the final singleton. Then
+  h(b)/h(a)
+   = exp(-S(b-a))
+      product_(j<r) ((b-y_j)/(a-y_j))^2
+      E_a exp(-(b-a)X).                              (7.1)
+Here X>=0. The paired derivatives add only common factors: shifting
+V'(y) replaces the shifted derivative by derivative minus S times
+its paired value column, which leaves the determinant unchanged.
+The identity extends through b=y_j by confluence: both sides vanish
+there and the polynomial and orbital factors are continuous. Thus it
+also applies when b lies below one or more paired nodes. Only when
+b>=a do we use the upper bound E_a exp(-(b-a)X)<=1.
+No differentiation of the orbital probability law is involved.
+
+For large S, (2.2) makes x_r-y_j>=g/2 for every j<r. Use a=x_r,
+b=y_r in (7.1). Since b<=1 and all y_j>=0,
+  h(y_r)/h(x_r) <= C_0 exp(-S(y_r-x_r)),
+  C_0=(2/g)^(2r-2) (C_0=1 if r=1).                  (7.2)
+The exact read matching and the double zeros imply
+  p_r h(y_r)=integral h dmu_t=integral h dnu
+                         >=w_r h(x_r)>0.
+Combining with (7.2) yields
+  0<y_r-x_r <= log(C_0 p_r/w_r)/S
+                   <= log(C_0/m)/S.                 (7.3)
+This proves (2.4) without a bound on the last age or any positive
+lower bound on age gaps. For r=1 the same calculation uses h=e^(-Sx).
+
+8. Sharp clustered asymptotics and the strict obstruction
+
+Now impose only t_N-S<=H. In (7.1), every diagonal coordinate of
+U*diag(lambda)U belongs to [0,H]. Thus the expectation for a
+singleton change from a to b, even when b<a, lies between
+exp(-H|b-a|) and exp(H|b-a|).
+
+For k<r, apply the same determinant ratio with a=x_r,b=x_k. The
+factor for j=k in the squared product and the remaining bounded
+factors give
+  0<=h(x_k)/h(x_r)
+      <= C_H exp(S(x_r-x_k)) |x_k-y_k|^2
+      <= C_H(1+S)^2 exp(-S(x_r-x_k)).                 (8.1)
+For k>r, the forward ratio and fixed gaps give
+  0<=h(x_k)/h(x_r)<=C exp(-S(x_k-x_r)).               (8.2)
+Consequently
+  integral h dnu / h(x_r)
+        = w_r+O_H((1+S)^2 exp(-gS)).                 (8.3)
+
+Let d=y_r-x_r=O(1/S) and write (7.1) as
+  h(y_r)/h(x_r)=exp(-Sd) R.
+Because x_r-y_j>=g/2 and 0<=X<=H,
+  |log R| <= [4(r-1)/g+H] d = O_H(1/S).             (8.4)
+Equations (2.3), (8.3) and exact matching give
+  p_r exp(-Sd)R = w_r+O_H((1+S)^2 exp(-gS)),
+hence, taking logarithms with all masses bounded below,
+  Sd = log(W_r/w_r)+O_H(1/S).
+This is (2.6). It proves a positive, unavoidable 1/S term for the
+last node of the mass-constrained quadrature when q>r. Exponentially
+accurate recovery of the entire physical r-mode prefix, including
+its r-th weight, is also excluded here simply by total mass:
+p_r->W_r>w_r. Neither fact obstructs the anchor list (2.5).
+
+9. What is and is not settled
+
+Settled: an exact, positive, data-only coordinate for every odd late
+count 2r-1, using only the freely known zero-time mass row; global
+uniqueness; analytic invertibility for each finite distinct list;
+uniform exponential recovery of the first r-1 modes; a uniform O(1/S)
+last-location anchor; and a sharp bounded-diameter asymptotic showing
+why exponential last-location accuracy is the wrong demand for this
+quadrature. These statements hold on the original q-node positive-law
+model and hence on its exactly equivalent physical reads in III.99.
+The construction does not require knowing the unknown x_k or w_k:
+they enter the estimates and existence proof only. The definition is
+the unique positive r-atom mass-one solution of (2.1) on [0,1].
+
+Not settled: uniform first-law-derivative control of (2.5), comparable
+exact posterior densities, or the unrestricted higher-q causal minimax
+theorem. Local analytic invertibility does not imply a uniform C^1
+limit as max age or inverse age gaps diverge. In particular (2.2)
+must not be differentiated to assert such a limit. The compactified
+argument of III.119/121 needs those additional estimates or a different
+exact fibre/prior argument. The present result supplies the odd C^0
+coordinate ingredient and leaves that boundary explicit. It does not
+claim to supersede the already proved C^1 one- and three-late formulas.
+
+All age lists here consist of distinct positive finite ages. Repeated
+reads carry no new scalar constraint and must first be removed. The
+local exact transformation can be applied after fixing an executed
+age list, but no adaptive disintegration theorem is inferred from it.
+
+10. Replay, provenance and retained outputs
+
+The proof is analytic and does not depend on numerical certification.
+replay.py supplies a corroborating high-precision replay for r=1,2,3
+on a fixed positive q=4 law and consecutive late ages. It solves the
+exact mass and exponential equations numerically, checks positivity,
+ordering and small relative residuals, and reports convergence of
+S(y_r-x_r) to log(W_r/w_r). Its finite checks are not substitutes for
+the all-age theorem above. replay-results.json records precision,
+parameters and residuals; replay-run.log records the actual run.
+
+Only this worker's research folder and its runner-owned artifact
+directory were written. No repository mutation, new worktree, Lean,
+Oracle, or additional dispatch was used. No build, cache, download,
+or background job was created. The retained files are research
+deliverables and requested runner artifacts; there is no temporary
+worktree or external scratch to clean up.
+```
+
+```text
+UNIFORM LAST-NODE BIAS FOR MASS-CONSTRAINED ODD QUADRATURE
+
+In the positive odd quadrature of odd/proof.txt, let q>r>=1, use
+2r-1 distinct finite ages with minimum S and write W_r=sum_(k>=r)w_k.
+The expansion
+  y_r=x_r+log(W_r/w_r)/S+O(S^(-2))
+holds uniformly without any restriction on age gaps, diameter or ratios.
+It strengthens the clustered expansion in that draft. The same
+positive lower bounds on physical weights and gaps are used.
+
+Use the odd core of physical-fibre-proof.txt §1 with r-1 paired columns
+and a singleton at z, for the present late list. Keep the actual late
+vector F fixed along a parameter tau in [0,1]. Start at the original law.
+Keep the locations x_k of the atoms k>r fixed, with weights (1-tau)w_k.
+Solve for the first r-1 node locations, their weights p_j, and the
+singleton location z, with the singleton weight always given by
+  p=1-sum_(j<r)p_j-(1-tau)B,  B=sum_(k>r)w_k.
+At tau=0 this is the true core with z=x_r and p=w_r. At any point in a
+fixed separated neighborhood of the original core, p remains positive
+uniformly for every tau. At tau=1 the resulting r-atom fit has mass one.
+
+The exact core derivative matrix is A=J_0-V(z)e^T, where J_0 is the
+uncorrected paired/singleton Jacobian and e extracts paired weights.
+For u=J_0^(-1)V(z), the exceptional odd-source estimate in §1 gives
+  |e^T u| <= C exp(-g S),    u_z = 1/[p(H-S)],
+uniformly with H bounded. The last identity follows by representing
+V(z) as the singleton value column A of that section and replacing
+it by W'(z)-S W(z). The rank-one inversion gives
+  (A^(-1)V(z))_z = 1/[p(H-S)(1-e^T u)].
+The explicit tau derivative at fixed core is
+  B V(z)-sum_(k>r) w_k V(x_k).
+The solved tail contribution to the z derivative is
+O(exp(-gS)/S) by the separated estimates and the rank-one inversion.
+Uniformly, every paired weight and location speed is exponentially
+small up to a power of S, and the z speed is O(1/S). Thus the
+implicit branch stays in the fixed core neighborhood and continues
+for all tau by the same elementary continuation as in §2. For r=1
+the paired blocks and the rank-one correction are empty.
+
+Integrate the paired weight bound to obtain
+  p=w_r+tau B+O((1+S)^2 exp(-gS)).
+Multiplication of the singleton tangent equation by S now yields
+  S dz/dtau = B/(w_r+tau B)+O(1/S)
+uniformly in tau and in all late lists. Integration gives
+  S(z(1)-x_r)=log((w_r+B)/w_r)+O(1/S).
+Uniqueness of the positive normalized r-atom representation follows
+from the mass row and the 2r-1 distinct exponentials by the Chebyshev
+support rank argument. Hence z(1)=y_r. The coefficient is strictly
+positive when q>r. The limit is for true finite late data in the
+original model and uses no rounding or compressed reference.
+```
+
+$\square$
+
+## 129. Provenance and scope
+
+The exact-policy comparison uses theorem 125.1 and the prior and physical model of §99. The Gaussian two-point test comes from §97. The fractional Radau rule comes from §122. The odd normalized quadrature uses the Chebyshev and even positive-fit antecedents of §§119 and 123. The singleton bias uses the weighted odd Jacobian of §125. The bounds retain arbitrary finite ages and a fixed node count. The risk result gives the sharp orders uniformly over all Gaussian scales, complementing the fixed exponential ranges of §97. [Requests #1943](https://github.com/the-omega-institute/trureturing-requests/issues/1943)
+
+gaussian-and-budget-proof.txt SHA-256 `36ce4329cc08d37778704f085dce1a2eba0b1655238140805c0841f53936f8ed`.
+
+proof.txt SHA-256 `7ed2a74ca7e73057a643a24c50c24aaa0dbbd887f165e6d23dad5ea2b6a8ce49`.
+
+diameter-free-bias.txt SHA-256 `039b8d9bd36ddfe79606e883e04011620826f9514f591a93c75b070af3657a76`.
+
+audit.txt SHA-256 `6890dde7961e20727a7c80e69013c6c8d9cbfd764d9cabbb0323cb3053931c18`.
+
+## 追加锚（本行以下为增补区）
