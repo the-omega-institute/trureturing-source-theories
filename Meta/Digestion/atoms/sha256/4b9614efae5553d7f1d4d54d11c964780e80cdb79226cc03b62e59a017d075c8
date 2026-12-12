@@ -1,0 +1,84 @@
+**theorem 127.1 (arbitrary ages and all Gaussian noise scales).** In the positive network of §99, fix $q\ge2$, $0\le n\le 2q-2$, and a fractional order $\nu>0$. With at most $n$ causal raw matrix observations at arbitrary positive finite physical ages and independent Gaussian matrix noise of known size $\sigma\ge0$, the minimax expected absolute fractional Green error is $\Theta(\epsilon^{2n+1}+\min\{\epsilon,\sigma\})$. The comparison constants are uniform over $\sigma\ge0$. The fixed physical matrix and balanced-current transfers apply, and the same common prior gives the threshold count penalty after averaging over the seed and noise.
+
+Proof. Simulate the noisy transcript from genuine exact heat reads. The sharp known-noise upper bound uses positive Radau quadrature at fixed physical ages.
+
+```text
+ALL GAUSSIAN NOISE SCALES AND EVERY SUBCRITICAL QUERY BUDGET
+
+Keep the positive network, actual centered readout and target of Theory
+III §99, the fractional target of §122, and the raw Gaussian matrix
+experiment of §97. Let q>=2 be fixed, d=2q-2, and 0<=n<=d. For every
+fixed nu>0 the infimum over measurable private causal policies with at
+most n queries of their worst-case expected absolute fractional Green
+error obeys
+    R_n(epsilon,sigma) = Theta(epsilon^(2n+1) + min{epsilon,sigma})
+uniformly over every sigma>=0, including genuinely superexponentially
+small positive sigma and sigma=0. Ages are arbitrary positive finite
+physical ages. The same orders hold for the centered matrix and the
+preassigned nonzero balanced-current target of the realization.
+Constants depend on fixed model data, q,n,nu and the original positivity
+range.
+
+Exact-data budget and count penalty. Apply the arbitrary-age exact
+d-query theorem of physical-fibre-proof.txt. For a fixed normalized
+age threshold delta>0, simulate repeat answers from memory, make up
+unused slots up to n with previously unused small positive ages
+below delta, and take the remaining d-n queries above delta with
+distinct unused ages. Their outputs may be ignored. Use countable
+lists for both padding steps. For J the distinct original age count
+at least delta, the padded count is J+d-n. Thus with a single physical
+prior pi and its fixed interior W the exact expected loss at every
+fixed seed is bounded below by
+    c_delta sum_(j=0)^n epsilon^(2n+1-2j) pi(W intersect {J=j}).
+In particular the structural lower bound is c epsilon^(2n+1).
+
+For a Gaussian policy, presample a vector of n independent standard
+Gaussian symmetric matrices, independently of the law and private
+seed. An exact policy simulates each requested noisy matrix by
+querying the actual heat matrix once and adding sigma times the
+scheduled sample. It can cache each exact repeated value and use a
+fresh Gaussian anyway. Each simulated noisy history agrees in law
+with the real experiment, and conditionally on the enlarged seed it
+is a jointly measurable exact causal simulation. Record the same
+original distinct ages as in the noisy history when applying the
+padding. The fixed-seed count lower bound, then integration over
+the seed vector, gives the structural bound and the same penalty
+with pi(W intersect {J=j}) averaged over seed and noise. No upper
+bound, lower exponential threshold or regularity of the noise
+scale enters that simulation.
+
+For sigma>0 the noise lower bound follows from two specific network
+laws selected before the seed. Translate all physical spectral nodes
+lambda of a fixed interior positive law by h=c_0 min{epsilon,sigma},
+preserving weights and the positive model. Their target separation
+is at least nu(a+epsilon)^(-nu-1) h by the mean-value theorem.
+At every physical age t the raw mean difference has Frobenius norm
+at most ||V||_F t exp(-at) h <= ||V||_F h/(ea). Use the conditional
+Gaussian KL chain rule from §97, including the common seed and
+padding any stopping policy with ignored queries. It bounds the
+entire joint KL by n ||V||_F^2 h^2 /(2 e^2 a^2 sigma^2). Choose
+c_0 independent of epsilon and sigma so the bound is at most 1/8.
+Pinsker and the absolute-loss two-point test give c min{epsilon,sigma}.
+Combining max of the two lower bounds with half their sum proves
+the claimed lower order. For n=0 the structural bound already
+controls the sum, and for sigma=0 the noise term vanishes.
+
+For the upper bound use n-node positive Radau quadrature with the
+additional free node zero for Gamma(nu)^(-1) t^(nu-1) exp(-at) dt.
+Its positive ages are fixed physical ages and it matches the
+polynomials through degree 2n. For n=0 the rule is its mass at
+zero, a^(-nu). Integrating the Taylor remainder for
+exp(-epsilon xt) gives O(epsilon^(2n+1)) uniformly for x in [0,1],
+since the (2n+1)-st moment of the mixing measure is finite. Subtract
+the known raw heat terms and project onto V to obtain a noisy
+estimate of F(epsilon t) with Gaussian error
+sigma exp(at) <V,Z>_F / ||V||_F^2. The finitely many quadrature
+coefficients times exp(at) are fixed and finite. The expected
+absolute extra error is O(sigma). For sigma>epsilon use the midpoint
+of the known target interval with error O(epsilon).
+The affine matrix response and fixed physical balanced-current
+factor identify these scalar and physically stated orders.
+```
+
+$\square$
+
