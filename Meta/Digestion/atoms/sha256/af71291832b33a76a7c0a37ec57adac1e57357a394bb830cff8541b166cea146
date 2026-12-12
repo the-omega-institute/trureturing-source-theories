@@ -1,0 +1,151 @@
+**theorem 1288.1 (relative rare-spectrum pressure law).** With a fixed spectral floor on the winning Gibbs sector only and $r=(1-e^{-d})/s^2\to\infty$, the pressure excess is asymptotic to $s^2 A(q_*)$, where $rq_*=A(q_*)$ is the small fixed point of the weighted resolvent response below. The error is relative even when the coupling vanishes or the losing-sector dimension grows. A physical Gibbs source attains the law. An ordinary Petz family at a fixed retained reference has a fifth-order excess.
+
+Proof.
+
+```text
+Relative pressure asymptotics down to arbitrarily small rare eigenvalues
+
+Keep the actual orthogonal environment split, exact pressure formula
+and notation of petz/proof.txt. Let s tend to zero, let d>=0 vary
+arbitrarily with r=(1-exp(-d))/s^2 -> infinity, and suppose
+the eigenvalues of the first sector Gibbs state satisfy
+g_0>=a_* I on E_0, with a_* >0 fixed. The other Gibbs state
+may have arbitrarily small positive eigenvalues and its dimension
+may vary. Assume ||C||<=M for fixed M>0 and C!=0 at each s.
+No lower bound on any nonzero part of C is required.
+
+In an eigenbasis of g_1 let b_j be its eigenvalues and set
+    w_j = <e_j,C* g_0 C e_j>,
+    nu_j(q)=log(1/q)+d+log(1/b_j),        0<q<1,
+    A(q)=sum_j w_j/nu_j(q).
+There is a unique small positive q_* solving
+    r q_*=A(q_*).                                                (6)
+More precisely, for every fixed L_0>M^2+1, it is the unique
+solution in (0,L_0/r] for all sufficiently large r. Then
+    V(s)-v_0 = (1+o(1)) s^2 A(q_*).                               (7)
+The relative error is uniform as a function of a_*,M,s,r.
+A physical Gibbs trial at q=q_*/sqrt(log r) attains (7).
+When C=0 the pressure is v_0 exactly.
+
+This evaluates the pressure even on arrays on which its response
+is smaller than any prescribed power of s. No assumed spectral
+ratio limits or eigenvalue floors for the losing sector occur.
+
+Proof. For the scalar Gibbs partition Z_s(q) of (5), its uniform
+Duhamel bound in petz/proof.txt gives
+    |Z_s(q)-((1-q)+q exp(-d))| <= M^2 s^2
+for small s depending only on M. For example its quadratic term
+is at most M^2 s^2/2 and its sum of higher terms is smaller
+than M^2 s^2/2. Thus every optimizing q, since Z_s(0)=1,
+satisfies q<=M^2/r. We compare traces uniformly on 0<q<=L_0/r,
+and write p=1-q. The diagonal blocks of D_q are
+    U=log p+log g_0,    B=-diag(nu_j(q)).
+For sufficiently large r the eigenvalues of U are in [-K,0]
+for a fixed K depending only on a_*, while those of B are
+less than -K. Also the largest eigenvalue of D_q+sJ is at
+most sM<1. Put
+    X_+(q)=C diag((nu_j(q)-K)^(-1)) C*,
+    X_-(q)=C diag((nu_j(q)+1)^(-1)) C*.
+These are positive. Uniformly on this range,
+    Tr g_0 X_+(q)=(1+O(1/log r)) A(q),
+    Tr g_0 X_-(q)=(1+O(1/log r)) A(q),
+    Tr X_+(q) <= a_*^(-1) Tr g_0 X_+(q),
+    ||X_+(q)|| <= M^2/[log(r/L_0)-K].                         (8)
+All assertions follow termwise or by the indicated operator order.
+They are relative estimates even when A(q) is extremely small.
+
+Let m=dim E_0. In decreasing order the top m eigenvalues of
+D_q+sJ lie between those of U+s^2 X_- and U+s^2 X_+.
+The compression min-max principle first puts these m eigenvalues
+at or above lambda_min(U). For a threshold lambda in
+[lambda_min(U),1], the inertia count of D_q+sJ-lambda I
+above zero is exactly that of
+    U-lambda I+s^2 C(lambda I-B)^(-1) C*,
+because B-lambda I is strictly negative. The correction is
+between s^2 X_- and s^2 X_+. Counting eigenvalues above
+thresholds in this interval proves the two comparisons,
+including coincident eigenvalues by limits. The comparison
+matrices have top eigenvalues at most 1 for small s, by (8).
+Their bottom eigenvalues are at least lambda_min(U), so
+no thresholds outside the interval are needed. The remaining
+eigenvalues of D_q+sJ are respectively no higher than those
+of B by compression min-max.
+
+Write mu_l for these latter eigenvalues and beta_l for the
+eigenvalues of B. The sum of beta_l-mu_l is nonnegative.
+Since D_q+sJ has the same total trace as U direct sum B, it
+equals the sum of the top eigenvalue shifts from U. Consequently
+    0 <= sum_l [exp(beta_l)-exp(mu_l)]
+              <= q s^2 Tr X_+(q),
+using exp(beta_l)<=q, the scalar mean-value bound and the
+upper comparison of the top m eigenvalues. This controls loss
+of the entire lower partition even if some beta_l are very negative.
+
+For the top partition the upper matrix trace bound, followed by
+Golden–Thompson, gives
+    Tr exp(U+s^2 X_+) <= p Tr g_0 exp(s^2 X_+)
+                       <= p + (1+o(1)) p s^2 Tr g_0 X_+.
+Indeed exp Y - I <= (1+O(||Y||))Y for Y>=0 and small ||Y||.
+A lower trace bound is
+    Tr exp(U+s^2 X_-) >= p + p s^2 Tr g_0 X_-.
+This is the tangent inequality for the convex trace exponential
+along the displayed Hermitian line, whose directional derivative
+at zero is the stated trace by Duhamel differentiation.
+Combining the two comparisons and the lower-spectrum loss,
+and using (8), gives
+    Z_s(q) = 1 - (1-exp(-d)) q +(1+o(1)) s^2 A(q)                 (9)
+uniformly with a relative error on the last term. In particular
+q itself, even if much larger than the last term, has not been
+approximated in its leading charge.
+
+For 0<q<=L_0/r, differentiation gives
+    q A'(q)/A(q)
+       = [sum_j w_j/nu_j(q)^2]/[sum_j w_j/nu_j(q)]
+       <= 1/log(r/L_0).
+Thus r q/A(q) increases with logarithmic derivative at least
+1-1/log(r/L_0)>1/2. At fixed s the ratio tends to zero as q
+tends to zero, because C!=0 and A(q) is asymptotic to
+(sum_j w_j)/log(1/q). At the upper endpoint L_0/r, the ratio
+exceeds one for large r by A(q)<=M^2/log(r/L_0). This proves
+the asserted existence and uniqueness. Equation (9) at an
+optimizing positive q with Z_s(q)>=1 gives r q/A(q)<=1+o(1).
+By the logarithmic derivative inequality, such a q is at most
+(1+o(1)) q_*. The elasticity bound on A then shows
+A(q)<=(1+o(1))A(q_*). Dropping the charge proves the upper
+bound in (7) after log(1+y)<=y. If an endpoint optimizes,
+the same upper bound holds immediately.
+
+For the lower bound take q=q_*/sqrt(log r). Its nu_j increase
+from nu_j(q_*) by (1/2)log log r, which is o(log(r/L_0)),
+so A(q)=(1+o(1))A(q_*). Its charge r q equals
+A(q_*)/sqrt(log r). Equation (9) and log(1+y)=y+O(y^2)
+now match the upper bound, since the increment tends to zero.
+The actual Gibbs trial in (5) gives at least this value
+without assigning its marginal by hand. This proves (7).
+
+A physical rare-direction regime below fourth order. Use the
+explicit actual Petz family from petz/proof.txt with d(s)=s
+and let C couple only to the third environmental eigenvector
+of E_1. Choose its reference weight u(s)=exp(-s^(-3)).
+The Gibbs eigenvalue b_j is u(s) exp(-v_1), and the corresponding
+w_j approaches a strictly positive constant w; all other w_j
+are zero. Let N=log r+d+log(1/b_j). Equation (6) says
+    D = N + log(D/w_j),        D=nu_j(q_*).
+As N tends to infinity this unique large solution satisfies
+D/N->1, since (D-log D)/D->1 and w_j has a positive limit.
+Thus (7) becomes
+    V(s)-v_0 ~ s^2 w/N ~ w s^5.
+The same proof allows other prescribed divergent logs for this
+one rare weight. It retains the original supported channel,
+fixed nonzero coupling direction, jointly collapsing gap and
+reference spectrum, and its ordinary return. The error in (7)
+has no fixed power lower cutoff on the response.
+
+Scope. This treats orthogonal environmental supports and a
+uniform floor only on the winning Gibbs sector. The arbitrary
+overlapping-support crossover and the global ordinary
+coefficient-six inequality remain open.
+```
+
+$\square$
+

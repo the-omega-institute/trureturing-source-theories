@@ -1890,3 +1890,368 @@ Author proof SHA-256 `8c632eb329ed61b9c27a01ea1e11eeef9f41aff0f490167c684dbe1a2e
 Independent audit SHA-256 `a2e1b9f05fec370b52604a1c2c7309389ef777507443cd338f8ff21f8a2254ea`.
 
 ## 追加锚（本行以下为增补区）
+
+## 1287. Orthogonal environmental supports and a closing Petz gap
+
+**theorem 1287.1 (orthogonal-sector pressure crossover).** For the actual supported partial trace with orthogonal environmental sectors, the logarithmic-mean variational formula gives the ordinary Petz pressure with an $O(s^4)$ error uniform in gap, rank and spectra. In the closing-gap regime it determines the unique limiting actual sector mass. With concurrent spectral collapse it gives the sharp logarithmically rescaled coefficient, realized with fixed retained reference.
+
+Proof.
+
+```text
+A uniform pressure formula for joint gap and spectrum variation
+
+Use the ordinary Petz pressure and its physical supported partial
+trace from Theory XXIV §§1276–1285 at
+64a3bf182934ba0ba41462e7a3361569f859be33. Here we work on a joint
+support S=(|0> tensor E_0) direct sum (|1> tensor E_1), with E_0 and
+E_1 orthogonal environmental subspaces. The actual partial trace T
+sends every source to the diagonal of its sector probabilities.
+
+Write the two diagonal fields as v_0+log g_0 and v_1+log g_1
+with faithful trace-one sector Gibbs matrices, and let the actual
+off-diagonal field be s C with s>0. Set d=v_0-v_1>=0, and let V(s)
+be the maximum of Tr xK(s)+S(x)-S(Tx) over all supported source
+densities. All data may vary with s unless a hypothesis below fixes
+them. Let L(a,b) denote the logarithmic mean, with its coincident
+value a and value zero when one argument is zero and the other
+positive. For positive arguments it equals int_0^1 a^(1-u)b^u du.
+The exact candidate scalar response is
+    kappa_d(q)=sum_(i,j) |C_ij|^2 L((1-q)a_i, q exp(-d)b_j),
+    r=(1-exp(-d))/s^2,                                           (1)
+where a_i,b_j are the eigenvalues of g_0,g_1 and C_ij are the cross
+entries in those eigenbases. The formula is independent of the
+resolving basis on repeated eigenvalues.
+
+Uniform formula. If ||C||<=M and s is sufficiently small in terms
+of M alone, then
+    V(s)-v_0=s^2 max_(0<=q<=1)[kappa_d(q)-r q]+O_M(s^4).          (2)
+There is no dependence in this error bound on d>=0, joint or sector
+dimension, or eigenvalue floors. The maximum in (2) includes both
+endpoints with their continuous limits. It yields a physical
+approximately attaining source, described below.
+
+Critical gap. In fixed finite dimensions suppose g_i(s) converge to
+faithful g_i^*, C(s) converges to C^*!=0, and d/s^2 tends to a
+finite c>=0. With kappa_* obtained from (1) at the limiting data
+and d=0, one has
+    lim (V(s)-v_0)/s^2 = max_(0<=q<=1)[kappa_*(q)-c q].           (3)
+The limiting maximizer q_c is unique and interior and obeys
+kappa_*'(q_c)=c. The actual lower-sector probabilities of all
+maximizing physical source states converge to q_c.
+
+Larger gap and concurrent spectral collapse. Suppose r tends to
+infinity, dimensions are fixed, and in a choice of eigenbases along
+s the following limits exist:
+    a_i(s) -> a_i^*>0,   |C_ij(s)|^2 -> w_ij,
+    log(1/b_j(s))/log r -> lambda_j in [0,+infinity],
+    d/log r -> ell in [0,+infinity].
+Then
+    lim [log r/s^2] [V(s)-v_0]
+          = sum_(i,j) w_ij a_i^*/(1+ell+lambda_j),               (4)
+where an infinite denominator contributes zero. The terms describe a
+resolved limit along the stated spectral data, even when g_1 becomes
+singular or its smallest eigenvalue is superexponentially small.
+In particular, if g_i,C are fixed and 0<=d<=D with d/s^2->infinity,
+the sharp coefficient in (4) is Tr g_0 C C*. For fixed d>0 this
+recovers the orthogonal case of §1282 since log r=2 log(1/s)+O(1).
+If d tends to zero with d/s^2->infinity, the logarithm is instead
+asymptotic to log(d/s^2). The estimates treat the other ratio regimes
+through (2) without changing the supported source space.
+
+Proof of the uniform formula. For every x the actual output is
+diagonal. Its negative entropy is the supremum of Tr(Tx) log P_q
+over diagonal states P_q=diag(1-q,q). This is the scalar Gibbs
+identity D(Tx||P_q)>=0 with equality at P_q=Tx. Take the two
+suprema in either order and use the Gibbs variational principle
+for x on the actual support. Thus
+    V(s)-v_0 = log sup_q Z_s(q),
+    Z_s(q)=Tr exp(D_q+sJ),                                      (5)
+where
+    D_q=diag(log(1-q)+log g_0, log q+log g_1-d),
+    J=[0,C;C*,0].
+For q interior, the source attaining the inner variational problem
+is x_q=exp(D_q+sJ)/Z_s(q). Its physical pressure is at least
+v_0+log Z_s(q) because the difference is D(Tx_q||P_q).
+At an optimizing interior q this difference is zero, and the
+actual lower-sector weight of x_q equals q. Conversely every
+physical maximizer, with q its actual weight, attains both
+suprema and has the Gibbs form if 0<q<1. At an endpoint (5) is
+understood by restricting the source to the occupied sector. It
+gives Z_s(0)=1 and Z_s(1)=exp(-d), with the same values obtained
+as q approaches the endpoint. For example, in the Gibbs
+variational principle the diverging negative log q term forces
+the weight on that sector to zero by compactness, while the
+occupied-sector source supplies the lower bound.
+
+For q interior the trace exponential has its ordered Duhamel
+expansion in s. In the term of order n the simplex of segment
+lengths summing to one has volume 1/n!. The trace of a typical
+integrand e^(u_0 D_q)J e^(u_1 D_q)...J e^(u_n D_q) has absolute
+value at most ||C||^n Tr exp D_q by Schatten Holder, taking
+exponent 1/u_i for each exponential factor and infinity for J.
+Here Tr exp D_q=(1-q)+q exp(-d)<=1. Parity of block diagonal
+and block off-diagonal factors makes every odd trace vanish.
+For n=2 cyclicity combines the first and last lengths, leaving
+the weight 1-u on the intermediate length u. The integrand
+Tr[e^((1-u)D_q)J e^(u D_q)J] is unchanged by u -> 1-u,
+so the weight becomes 1/2. Evaluating in the two eigenbases
+gives exactly kappa_d(q), because both orientations contribute
+the same logarithmic mean. The sum of orders four and higher
+is O_M(s^4), uniformly in d, spectra, dimensions and q. Thus
+    Z_s(q)=1+s^2[kappa_d(q)-r q]+O_M(s^4).
+At q=0,1 this formula is exact. Also
+0<=kappa_d(q)<=M^2/2, using L(a,b)<=(a+b)/2 and the squared
+row and column sums of C. Taking suprema preserves the uniform
+error. The supremum of the scalar bracket is nonnegative,
+and the true maximizing value of Z_s is between 1 and
+1+O_M(s^2). The logarithm gives (2). A maximizing scalar q
+for (2) exists by continuity. Its physical x_q, or the
+occupied-sector endpoint source, is within O_M(s^4) of V(s)
+by (5) and the same expansion.
+
+Proof of the critical gap and actual limiting mass. If d/s^2
+tends to c finite, r also tends to c. In fixed dimensions the
+coefficient in (1) converges uniformly for q in [0,1] to its
+limit with d=0. This follows from continuity of the logarithmic
+mean including endpoints. One can prove uniformity by selecting
+convergent eigenframes in every subsequence. The coefficient is
+basis-independent on repeated eigenvalues. The limiting function
+kappa_*(q) is strictly concave on (0,1), because the positive
+integrands proportional to (1-q)^(1-u)q^u are strictly concave
+for every 0<u<1 and at least one cross entry is nonzero.
+It is differentiable there. Both endpoints have inward infinite
+one-sided derivative, as is seen from a single positive summand
+of order 1/log(1/q) or 1/log(1/(1-q)) at the respective endpoint.
+Thus q_c is the unique interior maximizer. Uniform convergence
+of the rescaled optimizing functions gives (3) and forces any
+optimizing q from (5) to tend to q_c. An actual maximizing
+source's weight gives such a q by the two-suprema argument.
+
+Proof with a large gap ratio and spectral collapse. The error
+O(s^4) in (2) is negligible after multiplication by log r/s^2
+because r<=1/s^2. Any maximizer of the scalar bracket in (2)
+has q<=M^2/(2r) by comparison with q=0. For q>0 in this range
+the first argument (1-q)a_i of every logarithmic mean stays
+bounded below, and the second argument q exp(-d)b_j tends
+uniformly to zero. The denominator of the logarithmic mean
+is at least
+    log r+d+log(1/b_j)-O(1),
+while its numerator is at most a_i. For the upper limit in
+(4) drop the nonnegative charge r q, multiply by log r,
+and use the indicated spectral limits. The q=0 endpoint
+already has zero bracket. For the matching lower limit choose
+    q=1/[r(log r)^2].
+The denominator divided by log r then tends to
+1+ell+lambda_j and the numerator tends to a_i^*. Thus the
+same sum is attained in the logarithmically rescaled kappa_d,
+while (log r) r q tends to zero. This proves (4), also when
+its coefficient is zero. The lower bound is attained to this
+order by the concrete Gibbs source at the displayed q by (5).
+
+Physical Petz realization with simultaneous collapse. Fix
+positive reference weights Q=diag(q_0,q_1), a fixed tilt
+0<t<=2/3, and orthogonal environmental sectors. In E_0 of
+dimension two let tau_0=I/2 and choose an environmental
+observable D_0=diag(A,-A), 0<A<1. In E_1 of dimension three
+let tau_1=diag((1-u)/2,(1-u)/2,u), with u>0 tending to zero.
+Set the actual reference sigma=q_0 tau_0 direct sum q_1 tau_1.
+Use a Hermitian witness with diagonal sector blocks
+D_0 and D_1=diag(B,-B,0), and off-diagonal blocks (s/t)C,(s/t)C*.
+Both sector means vanish, and T kills the cross blocks, so the
+actual ordinary Petz adjoint sends this witness to zero. The
+literal tilted generator then has diagonal log tau_i+tD_i,
+off-diagonal sC, and block Gibbs pressures
+    v_0=log cosh(tA),
+    v_1=log[(1-u)cosh(tB)+u].
+For any prescribed small nonnegative d(s) and u(s) tending to
+zero, choose B(s) near A by this exact v_1=v_0-d(s) equation.
+These witnesses are contractions for small s because A<1
+and B(s) tends to A. They use the same actual retained Q
+and physical supported partial trace throughout. The limiting g_1
+has a zero eigenvalue even though every reference is faithful
+on the joint support.
+
+Let d(s)=s, so r is asymptotic to 1/s, and let C couple
+one eigenvector of g_0 to only the rare third coordinate of E_1.
+For any fixed lambda>0 set u(s)=r^(-lambda). The rare eigenvalue
+of the actual g_1 is u(s)exp(-v_1), so its log scale in (4) is
+exactly lambda. The coalescing-gap prefactor is reduced by
+1/(1+lambda) relative to keeping a fixed positive rare eigenvalue.
+Taking lambda=2 gives a strict factor-three change at fixed
+sector dimensions and faithful actual reference on S. One
+can realize lambda=0 with u(s)=1/log r and lambda=infinity
+with u(s)=exp[-(log r)^2]. The latter makes the rescaled limit
+in (4) zero despite the nonzero fixed coupling C. All these
+are actual ordinary-Petz pressures over full supported states.
+
+The general coefficient-six inequality and the corresponding
+varying-gap limit for arbitrary overlapping environmental
+subspaces remain open.
+```
+
+$\square$
+
+## 1288. Relative Petz pressure with rare environmental eigenvalues
+
+**theorem 1288.1 (relative rare-spectrum pressure law).** With a fixed spectral floor on the winning Gibbs sector only and $r=(1-e^{-d})/s^2\to\infty$, the pressure excess is asymptotic to $s^2 A(q_*)$, where $rq_*=A(q_*)$ is the small fixed point of the weighted resolvent response below. The error is relative even when the coupling vanishes or the losing-sector dimension grows. A physical Gibbs source attains the law. An ordinary Petz family at a fixed retained reference has a fifth-order excess.
+
+Proof.
+
+```text
+Relative pressure asymptotics down to arbitrarily small rare eigenvalues
+
+Keep the actual orthogonal environment split, exact pressure formula
+and notation of petz/proof.txt. Let s tend to zero, let d>=0 vary
+arbitrarily with r=(1-exp(-d))/s^2 -> infinity, and suppose
+the eigenvalues of the first sector Gibbs state satisfy
+g_0>=a_* I on E_0, with a_* >0 fixed. The other Gibbs state
+may have arbitrarily small positive eigenvalues and its dimension
+may vary. Assume ||C||<=M for fixed M>0 and C!=0 at each s.
+No lower bound on any nonzero part of C is required.
+
+In an eigenbasis of g_1 let b_j be its eigenvalues and set
+    w_j = <e_j,C* g_0 C e_j>,
+    nu_j(q)=log(1/q)+d+log(1/b_j),        0<q<1,
+    A(q)=sum_j w_j/nu_j(q).
+There is a unique small positive q_* solving
+    r q_*=A(q_*).                                                (6)
+More precisely, for every fixed L_0>M^2+1, it is the unique
+solution in (0,L_0/r] for all sufficiently large r. Then
+    V(s)-v_0 = (1+o(1)) s^2 A(q_*).                               (7)
+The relative error is uniform as a function of a_*,M,s,r.
+A physical Gibbs trial at q=q_*/sqrt(log r) attains (7).
+When C=0 the pressure is v_0 exactly.
+
+This evaluates the pressure even on arrays on which its response
+is smaller than any prescribed power of s. No assumed spectral
+ratio limits or eigenvalue floors for the losing sector occur.
+
+Proof. For the scalar Gibbs partition Z_s(q) of (5), its uniform
+Duhamel bound in petz/proof.txt gives
+    |Z_s(q)-((1-q)+q exp(-d))| <= M^2 s^2
+for small s depending only on M. For example its quadratic term
+is at most M^2 s^2/2 and its sum of higher terms is smaller
+than M^2 s^2/2. Thus every optimizing q, since Z_s(0)=1,
+satisfies q<=M^2/r. We compare traces uniformly on 0<q<=L_0/r,
+and write p=1-q. The diagonal blocks of D_q are
+    U=log p+log g_0,    B=-diag(nu_j(q)).
+For sufficiently large r the eigenvalues of U are in [-K,0]
+for a fixed K depending only on a_*, while those of B are
+less than -K. Also the largest eigenvalue of D_q+sJ is at
+most sM<1. Put
+    X_+(q)=C diag((nu_j(q)-K)^(-1)) C*,
+    X_-(q)=C diag((nu_j(q)+1)^(-1)) C*.
+These are positive. Uniformly on this range,
+    Tr g_0 X_+(q)=(1+O(1/log r)) A(q),
+    Tr g_0 X_-(q)=(1+O(1/log r)) A(q),
+    Tr X_+(q) <= a_*^(-1) Tr g_0 X_+(q),
+    ||X_+(q)|| <= M^2/[log(r/L_0)-K].                         (8)
+All assertions follow termwise or by the indicated operator order.
+They are relative estimates even when A(q) is extremely small.
+
+Let m=dim E_0. In decreasing order the top m eigenvalues of
+D_q+sJ lie between those of U+s^2 X_- and U+s^2 X_+.
+The compression min-max principle first puts these m eigenvalues
+at or above lambda_min(U). For a threshold lambda in
+[lambda_min(U),1], the inertia count of D_q+sJ-lambda I
+above zero is exactly that of
+    U-lambda I+s^2 C(lambda I-B)^(-1) C*,
+because B-lambda I is strictly negative. The correction is
+between s^2 X_- and s^2 X_+. Counting eigenvalues above
+thresholds in this interval proves the two comparisons,
+including coincident eigenvalues by limits. The comparison
+matrices have top eigenvalues at most 1 for small s, by (8).
+Their bottom eigenvalues are at least lambda_min(U), so
+no thresholds outside the interval are needed. The remaining
+eigenvalues of D_q+sJ are respectively no higher than those
+of B by compression min-max.
+
+Write mu_l for these latter eigenvalues and beta_l for the
+eigenvalues of B. The sum of beta_l-mu_l is nonnegative.
+Since D_q+sJ has the same total trace as U direct sum B, it
+equals the sum of the top eigenvalue shifts from U. Consequently
+    0 <= sum_l [exp(beta_l)-exp(mu_l)]
+              <= q s^2 Tr X_+(q),
+using exp(beta_l)<=q, the scalar mean-value bound and the
+upper comparison of the top m eigenvalues. This controls loss
+of the entire lower partition even if some beta_l are very negative.
+
+For the top partition the upper matrix trace bound, followed by
+Golden–Thompson, gives
+    Tr exp(U+s^2 X_+) <= p Tr g_0 exp(s^2 X_+)
+                       <= p + (1+o(1)) p s^2 Tr g_0 X_+.
+Indeed exp Y - I <= (1+O(||Y||))Y for Y>=0 and small ||Y||.
+A lower trace bound is
+    Tr exp(U+s^2 X_-) >= p + p s^2 Tr g_0 X_-.
+This is the tangent inequality for the convex trace exponential
+along the displayed Hermitian line, whose directional derivative
+at zero is the stated trace by Duhamel differentiation.
+Combining the two comparisons and the lower-spectrum loss,
+and using (8), gives
+    Z_s(q) = 1 - (1-exp(-d)) q +(1+o(1)) s^2 A(q)                 (9)
+uniformly with a relative error on the last term. In particular
+q itself, even if much larger than the last term, has not been
+approximated in its leading charge.
+
+For 0<q<=L_0/r, differentiation gives
+    q A'(q)/A(q)
+       = [sum_j w_j/nu_j(q)^2]/[sum_j w_j/nu_j(q)]
+       <= 1/log(r/L_0).
+Thus r q/A(q) increases with logarithmic derivative at least
+1-1/log(r/L_0)>1/2. At fixed s the ratio tends to zero as q
+tends to zero, because C!=0 and A(q) is asymptotic to
+(sum_j w_j)/log(1/q). At the upper endpoint L_0/r, the ratio
+exceeds one for large r by A(q)<=M^2/log(r/L_0). This proves
+the asserted existence and uniqueness. Equation (9) at an
+optimizing positive q with Z_s(q)>=1 gives r q/A(q)<=1+o(1).
+By the logarithmic derivative inequality, such a q is at most
+(1+o(1)) q_*. The elasticity bound on A then shows
+A(q)<=(1+o(1))A(q_*). Dropping the charge proves the upper
+bound in (7) after log(1+y)<=y. If an endpoint optimizes,
+the same upper bound holds immediately.
+
+For the lower bound take q=q_*/sqrt(log r). Its nu_j increase
+from nu_j(q_*) by (1/2)log log r, which is o(log(r/L_0)),
+so A(q)=(1+o(1))A(q_*). Its charge r q equals
+A(q_*)/sqrt(log r). Equation (9) and log(1+y)=y+O(y^2)
+now match the upper bound, since the increment tends to zero.
+The actual Gibbs trial in (5) gives at least this value
+without assigning its marginal by hand. This proves (7).
+
+A physical rare-direction regime below fourth order. Use the
+explicit actual Petz family from petz/proof.txt with d(s)=s
+and let C couple only to the third environmental eigenvector
+of E_1. Choose its reference weight u(s)=exp(-s^(-3)).
+The Gibbs eigenvalue b_j is u(s) exp(-v_1), and the corresponding
+w_j approaches a strictly positive constant w; all other w_j
+are zero. Let N=log r+d+log(1/b_j). Equation (6) says
+    D = N + log(D/w_j),        D=nu_j(q_*).
+As N tends to infinity this unique large solution satisfies
+D/N->1, since (D-log D)/D->1 and w_j has a positive limit.
+Thus (7) becomes
+    V(s)-v_0 ~ s^2 w/N ~ w s^5.
+The same proof allows other prescribed divergent logs for this
+one rare weight. It retains the original supported channel,
+fixed nonzero coupling direction, jointly collapsing gap and
+reference spectrum, and its ordinary return. The error in (7)
+has no fixed power lower cutoff on the response.
+
+Scope. This treats orthogonal environmental supports and a
+uniform floor only on the winning Gibbs sector. The arbitrary
+overlapping-support crossover and the global ordinary
+coefficient-six inequality remain open.
+```
+
+$\square$
+
+## 1289. Provenance and scope
+
+The variational pressure uses the supported field of §§1276–1278. The two estimates above fix the physical marginal convention and include the joint gap and rare-spectrum examples. The general faithful coefficient-six inequality, same-input environmental localization, and the relative pressure law on arbitrary overlapping supports remain open. [Requests #1751](https://github.com/the-omega-institute/trureturing-requests/issues/1751)
+
+proof.txt SHA-256 `c971022054e26c55da1b02c5ee9315f667e0d59795fabb0c2f2f593019b233dd`.
+
+relative-pressure.txt SHA-256 `540e33b0bc9daade2f4848ec7a921c01f41ec2f8abf7bce2ac941257f63fcb8d`.
+
+review.sse SHA-256 `fe6d5cb7c87c8b017918dab30d3f1787783b89cacbc27e67c2d822bdd9ed157b`.
+
+## 追加锚（本行以下为增补区）
