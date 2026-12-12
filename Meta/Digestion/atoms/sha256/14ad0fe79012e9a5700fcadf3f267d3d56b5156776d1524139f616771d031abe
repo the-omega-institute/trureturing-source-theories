@@ -1,0 +1,24 @@
+**Theorem 1215.2 (sharp fixed-head envelope).** Fix the compatible head, $\theta,P,Q,L$ of Definition 1214.1. For every $c>0$, over all finite tails of that model,
+
+$$
+\begin{aligned}
+\sup(e^2-c\Delta)&=\max_{0\le w\le2}\Psi_c(w),\\
+\Psi_c(w)&=2we_T-w^2-c\Delta_T
++\tfrac{c\theta}2\left[C_{\lambda_0}(4w/c)+C_{\lambda_1}(4w/c)\right].
+\end{aligned}
+$$
+
+Faithful binary environmental tails attain the maximum. Equivalently, put
+
+$$
+\begin{aligned}
+R_c&=\max_{0\le w\le2}\left\{-(w-e_T)^2+
+\tfrac{c\theta}2[C_{\lambda_0}(4w/c)+C_{\lambda_1}(4w/c)]\right\},\\
+M_c&=c\Delta_T-e_T^2.
+\end{aligned}
+$$
+
+Then $\sup(e^2-c\Delta)=R_c-M_c$: coefficient $c$ holds for every such tail if and only if $M_c\ge R_c$. If $R_c>M_c$, this constructs a faithful-tail physical pair above $c$, with the unchanged compatible head and actual marginals.
+
+Proof. Use $e^2=\max_{0\le w\le2}(2we-w^2)$ and Proposition 1214.2. The contribution of row $i$ is $2w\theta h_i-c\theta d_i/2$, so Lemma 1215.1 has argument $4w/c$. Interchanging two suprema gives the formula without a minimax assertion. Continuity on $[0,2]$ gives a maximizer $w_*$. Choose both binary conditional maximizers at this same $w_*$, on one common binary environmental alphabet. They define a new physical pair and need not be two measurements of the supplied pair. Its affine surplus at $w_*$ equals $\Psi_c(w_*)$; its actual squared surplus is larger by $(e'-w_*)^2$. The universal upper bound forces this square to vanish, proving exact attainment even at endpoints. Completion of the square gives $R_c-M_c$. All constructed gaps satisfy $\Delta'\ge\Delta_T>0$. $\square$
+

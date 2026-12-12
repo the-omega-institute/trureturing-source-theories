@@ -1,0 +1,111 @@
+Independent audit of approximate-two-signs.txt
+
+Verdict: PASS for the stated finite-dimensional, supported, head-preserving balanced retained-diagonal tail model. I find no substantive flaw in the single physical channel, arbitrary-multiplicity angle grouping, quadratic loss constant, supported/singular cases, normalization, or strict output-score argument. State eta>0 and a finite fixed M>0 explicitly in the score clause. The result remains conditional on a supplied strict input and does not establish existence of such an input or unrestricted dimension reduction.
+
+Scope and sources
+
+This audits approximate-two-signs.txt independently of the original manuscript audit. I read proof.txt only for its model and formulas in sections 2 and 4; I did not use the original audit's verdict. Audited input SHA-256: 7260ef3521df88511ef8f2ad916bc4bd7223fbc94ea2750f27b672245ecb5e90.
+
+Shared Theory was read only at HEAD cfe7c178694016d48d41ba83ce53f87604cfae83, /Users/macstudio/omega/trureturing-source-theories. Relevant direct reads: docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md, Definition 2.1 and Corollary 3.2; ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_VI.md, Definition 486.1, Proposition 486.2 and Corollary 497.1. These fix the actual ordinary return, unhalved norm, normalization, entropy DPI and supported zero-gap implication. Their strict-margin transfer mechanism retains precedence; this audit verifies the particular two-sign quadratic compression. No priority or exhaustive novelty determination is made.
+
+1. One actual CPTP channel
+
+Let J_l be the mutually orthogonal interior Jordan planes of the two projections, and S_ab the joint scalar sectors, a,b in {0,1}. Choose a unitary coordinate map V_l:J_l -> C^2 such that P_j is diag(1,0) and P_k has angle phi_l. For plane l assigned to bin b, define K_l=i_b V_l Pi_l, where i_b includes the bin's output qubit. For an orthonormal basis e_ab,t of S_ab define K_ab,t=|ab><e_ab,t|, with a distinct scalar output flag for each nonempty sector. Then
+
+ C_t(X)=sum_l K_l X K_l* + sum_ab,t K_ab,t X K_ab,t*,
+ sum K* K=sum_l Pi_l+sum_ab Pi_Sab=I_Et.
+
+Thus C_t is completely positive and trace preserving on all input operators. Multiple planes sent to the same qubit are added, not averaged. There is no postselection, input-state-dependent branching, or label-dependent choice during application. The design may depend on the fixed pair, including which residual has smaller norm; the resulting map is fixed and acts on both conditionals.
+
+One additional Kraus operator embeds E_h identically into a separate output head, with every tail Kraus operator zero on E_h. Their adjoint products sum to I_E. This is the required single environmental CPTP map. It removes head-tail coherences on general inputs, but the model already has none. Output tail dimension is at most four scalar flags plus N qubits, hence 4+2N. Exact stated ambient dimension can be obtained by unused zero padding; the operative bound is 'at most'.
+
+2. Jordan planes, multiplicity and coherences
+
+The finite-dimensional two-projection decomposition consists of the four joint scalar sectors and two-dimensional interior planes. Endpoint angles belong to scalar sectors. Complex phases can be chosen independently on each plane so the displayed real angle lies in (0,pi/2). Arbitrary repeated-angle multiplicities can be split into separate orthogonal planes. Their number increases the Kraus count, not the output dimension.
+
+Let F_j be the output effect taking the exact j projection on scalar flags and diag(1,0) on each bin qubit. Then C_t*(F_j)=P_j. For k use the corresponding scalar values and the midpoint projection on each qubit. Its pullback Q_round is a projection: its input blocks are mutually orthogonal rank-one projections or scalar 0/1 blocks. It agrees with P_k on scalar sectors.
+
+Neither residual is assumed block diagonal across individual Jordan planes. Such coherences cause no gap: the pullback identities hold on all operators, and the loss estimate below uses only spectral block diagonality across P_k and I-P_k. One must not justify it by assuming that the two residuals themselves share the Jordan decomposition. The submitted argument does not require that false assumption.
+
+3. Quadratic loss and the unhalved norm
+
+Put P=P_k, H=H_k=H_+-H_-, with H_+,H_- positive, PH_+=H_+, PH_-=0. Choosing zero on the kernel makes P the positive spectral projection. On an interior plane of angle error delta, the two diagonal compressions of the error are
+
+ P(I-Q_round)P=sin^2(delta) P,
+ (I-P)Q_round(I-P)=sin^2(delta)(I-P).
+
+They vanish on the scalar sectors. The direct-sum operator inequalities therefore hold globally with sin^2(r), r=pi/(4N). Cyclicity and the spectral support identities give exactly
+
+ t=Tr((P-Q_round)H)
+  =Tr(P(I-Q_round)P H_+)
+   +Tr((I-P)Q_round(I-P) H_-),
+ 0<=t<=sin^2(r)(Tr H_++Tr H_-)=sin^2(r)||H||_1.
+
+For every Hermitian X, including nonzero-trace or singular X,
+ ||X||_1=2 max_(0<=F<=I) Tr(FX)-Tr X.
+
+Trace preservation and the output k effect give
+ ||C_t(H)||_1 >= 2 Tr(Q_round H)-Tr H
+               =||H||_1-2t.
+
+Contraction supplies the opposite inequality. The exact j pullback likewise proves ||C_t(H_j)||_1=||H_j||_1. Consequently
+
+ 0<=e-e_C
+   <=(theta/2) 2 sin^2(r)||H_k||_1
+    =theta sin^2(r) min_i ||H_i||_1.
+
+The coefficient theta is correct for the UNHALVED norm. No factor of two is missing. Finally min_i ||H_i||_1<=||u_0-lambda_0 s_0||_1<=1+lambda_0<2. This yields the stated weak bound 2 theta sin^2(r) uniformly as lambda_0 approaches zero and lambda_1 grows.
+
+4. Singular residuals, singular conditionals and normalization
+
+Zero eigenvalues of H_i are harmless: the positive-projection variational formula remains exact, H_+ and H_- vanish on the kernel, and no inversion of H_i or lower bound on its nonzero spectrum occurs. The choice zero on the kernel is a legitimate fixed choice for Jordan decomposition.
+
+Singular u_i or s_i are also harmless under the inherited finite-entropy support condition supp u_i subset supp s_i. In finite dimension u_i<=c_i s_i for some finite c_i; positivity gives C_t(u_i)<=c_i C_t(s_i). Thus output support containment and finite relative entropy survive, including zero-probability sectors. There is no division by a sector probability.
+
+Trace preservation makes C_t(u_i),C_t(s_i) normalized densities individually. The global compressed states retain the same head mass and tail mass theta, and their retained marginals are exactly P,Q. Their likelihood L is unchanged. Since the reference tail is retained-block diagonal, its ACTUAL recomputed return is
+
+ Y_C=Y_h directsum (theta/2)diag(lambda_0 C_t(s_0),lambda_1 C_t(s_1)).
+
+This formula follows directly by taking the block square root even for singular blocks: sqrt(S_i) lambda_i I sqrt(S_i)=lambda_i S_i. Hence e_C really is a+(theta/2)sum_i||C_t(H_i)||_1. In this model the recomputed return also equals the physical image of the original return; no general covariance claim is needed.
+
+The full benchmark is normalized because Tr Y_C=Tr(QL)=Tr P=1. Its tail trace is theta(lambda_0+lambda_1)/2, which need not equal theta. The head supplies the compensating trace. Normalizing either benchmark summand separately would be wrong; the submitted proof does not do so. Thus e_C and e are unhalved distances between actual normalized states.
+
+5. True entropy gap and Delta_C=0
+
+Joint DPI under the full encoder, unchanged retained data, and DPI under the final retained partial trace give
+
+ 0<=Delta_C=D(rho_C||sigma_C)-D(P||Q)<=Delta<infinity.
+
+Supported Petz equality gives Delta_C=0 => rho_C=Y_C => e_C=0. This remains valid for singular joint outputs, by the support restriction used in Theory Proposition 486.2. There is no illicit division by zero.
+
+In fact the inherited model gives an even simpler positivity check for every such encoder:
+
+ e_C>=a+(theta/2)(|1-lambda_0|+|1-lambda_1|)
+     =a+theta(lambda_1-lambda_0)/2>0.
+
+Here theta>0 and lambda_0<1<lambda_1. Therefore Delta_C>0 already follows throughout this model. The submitted strict-margin contradiction is valid and sufficient as written.
+
+6. Actual output margin and the theta versus sqrt(Delta) regime
+
+Assume explicitly eta>0, finite M>0, Delta>0,
+ e^2>(6+eta)Delta, and theta<=M sqrt(Delta).
+Set gamma=sqrt(6+eta)-sqrt(6+eta/2)>0. Choose N such that
+ 2M sin^2(pi/(4N))<gamma.
+Then, using e>=0,
+
+ e_C>=e-2theta sin^2(pi/(4N))
+    >[sqrt(6+eta)-2M sin^2(pi/(4N))]sqrt(Delta)
+    >sqrt((6+eta/2)Delta).
+
+Since 0<Delta_C<=Delta, squaring and dividing proves
+ e_C^2/Delta_C>6+eta/2.
+
+This is the true output score, with recomputed benchmark and actual output gap. It does not replace Delta_C by Delta as an asserted equality. Such an N always exists; for example N>(pi/4)sqrt(2M/gamma) is sufficient by sin x<=x. The dimension cap depends on M and eta, not the tail dimension, multiplicities or likelihood extremes.
+
+The theta condition is sufficient, not a proved necessary criterion. It is not established automatically for all strict inputs with one universal M. For each individual positive-gap input one may set M=theta/sqrt(Delta), but this gives an input-dependent dimension cap. A family with Delta>=d>0 satisfies theta<=1<=sqrt(Delta)/sqrt(d), so M=1/sqrt(d) is valid. Without that floor or another uniform ratio bound, the theorem does not deliver a universal cap as Delta approaches zero. A uniform head bound remains separately necessary for the stated total-dimensional conclusion.
+
+7. Disposition
+
+No mathematical repair is required beyond making eta>0 and fixed finite M>0 explicit in the score statement, and preferably saying 'at most' for the total output dimension unless padding is intended. Keep the finite-dimensional support and retained-diagonal model hypotheses explicit. The result proves approximate physical compression in that subclass; it neither resolves the unrestricted coefficient-six question nor requires invertible conditional residuals.
+
+Only approximate-audit.txt was written. No repository/remote edits, worktree, Lean, Pro, auxiliary report, or temporary test artifact was created; no cleanup is pending.

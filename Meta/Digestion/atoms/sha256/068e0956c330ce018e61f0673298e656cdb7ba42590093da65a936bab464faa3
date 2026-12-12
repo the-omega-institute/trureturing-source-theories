@@ -1,0 +1,45 @@
+**Theorem 1219.2 (uniform entropy-charged compressor).** For every finite input of Definition 1214.1 and every $N\ge1$, one head-preserving environmental CPTP channel satisfies
+
+$$
+\dim E'_t\le4+2N,\qquad \Delta_C\le\Delta,\qquad
+0\le e-e_C\le(s+2s^2)\sqrt\Delta.
+$$
+
+For every $\eta>0$ choose $N=N(\eta)$ with
+
+$$
+s+2s^2<\delta_\eta:=\sqrt{6+\eta}-\sqrt{6+\eta/2}.
+$$
+
+Every supplied strict input $e^2>(6+\eta)\Delta$, $0<\Delta<\infty$, then has an actual output with
+
+$$
+0<\Delta_C\le\Delta,\qquad e_C^2>(6+\eta/2)\Delta_C,
+\qquad \dim E'\le\dim E_h+4+2N,
+$$
+
+and the original $P,Q$. The added tail cap depends only on $\eta$, uniformly in loss, $\theta$, finite tail dimension, and all marginal and conditional spectral scales. No lower spectral floor is required. It is a strict-threshold guarantee, not a guarantee of the original numerical score.
+
+Proof. Write $\lambda_0=1-\alpha$, $0<\alpha<1$. Keep the positive sign of $H_1$ exactly in both candidate channels. The angle channel of Lemma 1219.1, rounding $H_0$, loses at most
+
+$$
+\theta s^2\|H_0\|_1\le\theta s^2(\alpha+\sqrt{2d_0}),
+$$
+
+by the triangle inequality and natural-log quantum Pinsker. The second candidate measures only the positive sign of $H_1$ into two flags. For $H_0$ its output norm is at least $\operatorname{Tr}H_0=\alpha$, so its residual loss is at most $\theta h$, where $h=(\|H_0\|_1-\alpha)/2$.
+
+The actual entropy charge is $d_0\ge2\alpha h$. Indeed, measure the negative spectral event of $H_0$, with probabilities $x=\operatorname{Tr}Eu_0$, $y=\operatorname{Tr}Es_0$, so $h=(1-\alpha)y-x$. Binary DPI and Gibbs, at $t=2\alpha$, give
+
+$$
+d_0\ge-tx-\log(1-(1-e^{-t})y)
+\ge-tx+(1-e^{-t})y\ge t[(1-\alpha)y-x].
+$$
+
+The last inequality uses $e^{-t}\le1-t+t^2/2$. Endpoint probabilities and supported singulars are allowed. If $d_0=0$, choose the second channel, with zero loss. Otherwise, when $\alpha\le\sqrt{d_0}/(\sqrt2s)$ choose the first; its loss is at most $\theta\sqrt{d_0}(s/\sqrt2+\sqrt2s^2)$. For larger $\alpha$ choose the second; its loss is less than $\theta\sqrt{d_0}s/\sqrt2$. This chooses a map from the known experiment before application, never from an unknown row or label. Since $\Delta\ge\theta d_0/2$ and $\theta\le1$, we have $\theta\sqrt{d_0}\le\sqrt{2\Delta}$, proving the bound.
+
+Both maps preserve actual marginals and transport the actual return as in Proposition 1214.2; full-label DPI gives $\Delta_C\le\Delta$. For a strict input the choice of $N$ yields $e_C>\sqrt{(6+\eta/2)\Delta}\ge\sqrt{(6+\eta/2)\Delta_C}$. Zero output gap would imply zero actual residual by supported Petz equality, a contradiction. Alternatively, erasure after compression gives the same $T$-output, hence $\Delta_C\ge\Delta_T>0$.
+
+Finally $s+2s^2\le(\pi/4+\pi^2/8)/N$, so any integer $N>(\pi/4+\pi^2/8)/\delta_\eta$ suffices. As $\eta\downarrow0$, $\delta_\eta\sim\eta/(4\sqrt6)$ and this is $N=O(1/\eta)$. $\square$
+
+If $P=Q$, then $L=I$, $e=\|\rho-\sigma\|_1$, and $\Delta=D(\rho\Vert\sigma)$, so Pinsker excludes above-six strict inputs. The angle construction also gives the separate bound $e-e_C\le2s^2\sqrt\Delta$ in that case. The uniform theorem removes the earlier sufficient condition $\theta\le M\sqrt\Delta$ of the angle-only argument, with $\eta>0$ and fixed finite $M>0$ understood in that earlier score clause.
+

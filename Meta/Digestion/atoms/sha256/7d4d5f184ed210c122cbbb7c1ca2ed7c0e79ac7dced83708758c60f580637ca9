@@ -1,0 +1,30 @@
+**Theorem 1216.1 (contrast quotient and exact minimum).** Let $\Pi_i=1_{(0,\infty)}(H_i)$ and $\mathcal A=\operatorname{alg}^*(I,\Pi_0,\Pi_1)$. An environmental tail CPTP quotient of this algebra preserves both conditional norms and the actual $e$, while decreasing $\Delta$. It has quantum width at most two. If **both $H_i$ are invertible**, its least total output tail dimension, among all head-preserving environmental CPTP encoders with $e_C=e$, is
+
+$$
+\mathcal A=\bigoplus_b M_{d_b}\otimes I_{f_b},\qquad
+ d_{\min}=\sum_b d_b=j+2m.
+$$
+
+Here $j\le4$ counts nonempty common scalar sectors $(0,0),(0,1),(1,0),(1,1)$, and $m$ counts distinct interior Jordan angles, with repeated angles contributing multiplicity only. Under the same invertibility hypothesis, a classical-output tail encoder preserves $e$ exactly if and only if $[\Pi_0,\Pi_1]=0$; at most four classical flags then suffice. For supplied positive-loss inputs with $e>0$, the exact quotient has positive loss and score at least the original score.
+
+Proof. In a Wedderburn decomposition send each diagonal block to its partial trace over the multiplicity space. This is CPTP, and its unital adjoint pulls both $\Pi_i$ back exactly. The positive-effect variational formula and contraction therefore preserve each norm. The actual-return calculation of Proposition 1214.2 and global DPI give the claims for $e,\Delta$; zero output gap would force zero residual by VI §486.
+
+For necessity, equality of the two-norm sum forces equality termwise. An invertible Hermitian input has a unique optimal effect, its positive spectral projection. Thus output optimal effects $E_i$ obey $C^*(E_i)=\Pi_i$. Restrict output to $\operatorname{supp}C(I)$, where $C(I)$ is faithful. Schwarz and $0\le E_i\le I$ give
+
+$$
+\Pi_i=(C^*E_i)^2\le C^*(E_i^2)\le C^*(E_i)=\Pi_i.
+$$
+
+Taking the trace of $C^*(E_i-E_i^2)=0$ against $I$ and using that faithfulness proves $E_i^2=E_i$. Equality in Schwarz puts these effects in the multiplicative domain, hence gives a surjective star homomorphism $\operatorname{alg}^*(I,E_0,E_1)\to\mathcal A$. A finite-dimensional algebra quotient retains each simple summand of its image. A faithful representation on the output therefore needs dimension at least $\sum_b d_b$, attained by the quotient. A classical output has commutative image, proving necessity of commutation; the joint sector measurement proves sufficiency.
+
+For completeness, diagonalize $\Pi_0\Pi_1\Pi_0$ on $\operatorname{ran}\Pi_0$. Every interior eigenvalue $t$ gives planes with
+
+$$
+\Pi_0=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+\Pi_1=\begin{pmatrix}t&\sqrt{t(1-t)}\\\sqrt{t(1-t)}&1-t\end{pmatrix}.
+$$
+
+Each distinct interior $t$ gives one $M_2$ summand; equal angles give multiplicities. Endpoints give the four possible scalar sectors. This proves the formula. $\square$
+
+For singular residuals the chosen sign-projection quotient still supplies an upper bound; this minimum and the classical iff are not asserted for singular inputs. Width two with many classical sectors is not a bound of two on their sum dimension. This theorem concerns fixed norm contrasts, not the exact entropy-retention algebras of VI §§527–530.
+

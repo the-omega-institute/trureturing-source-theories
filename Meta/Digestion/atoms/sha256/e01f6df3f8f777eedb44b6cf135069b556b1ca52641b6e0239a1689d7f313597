@@ -1,0 +1,27 @@
+**Definition 1214.1 (finite physical subclass).** Use natural logarithms and unhalved trace norms. Let $R=\mathbb C^2$, $E=E_h\oplus E_t$, $r=\dim E_h\ge1$, $n=\dim E_t<\infty$, and $0<\theta<1$. On the reducing environmental summands put
+
+$$
+\rho=A_h\oplus\theta U,\qquad \sigma=B_h\oplus\theta S,
+\qquad U=\tfrac12\operatorname{diag}(u_0,u_1),\quad
+S=\tfrac12\operatorname{diag}(s_0,s_1).
+$$
+
+The positive head blocks have equal trace $1-\theta$, supported source and finite relative entropy. Each $u_i,s_i$ is an environmental density with $D(u_i\Vert s_i)<\infty$. Both tails have retained marginal $I_2/2$. Their common retained diagonal basis is the eigenbasis of the **actual** global likelihood
+
+$$
+P=\operatorname{Tr}_E\rho,\quad Q=\operatorname{Tr}_E\sigma,\quad
+L=Q^{-1/2}PQ^{-1/2}=\operatorname{diag}(\lambda_0,\lambda_1),
+\qquad 0<\lambda_0<1<\lambda_1.
+$$
+
+The head is arbitrary subject to these compatibility conditions; in particular $P,Q$ need not commute. Balanced positive tail mass makes both marginals faithful. No commutation within or between environmental conditionals is imposed. All dimensions in this batch are finite. Let $T$ erase only $E_t$ to one flag, keeping $E_h$, and define
+
+$$
+\begin{aligned}
+H_i&=u_i-\lambda_i s_i,&d_i&=D(u_i\Vert s_i),\\
+z&=(\lambda_1-\lambda_0)/2,&
+a&=\|A_h-\sqrt{B_h}(L\otimes I_r)\sqrt{B_h}\|_1,\\
+e_T&=a+\theta z,&\Delta_T&=D(A_h\Vert B_h)-D(P\Vert Q).
+\end{aligned}
+$$
+

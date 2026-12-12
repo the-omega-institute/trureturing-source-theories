@@ -1287,3 +1287,309 @@ unbounded-opening theorem, Lean acceptance or unrestricted ordinary
 $C(2)=6$ claim is added.
 
 ## 追加锚（本行以下为增补区）
+
+## 1214. Retained-diagonal tails: physical data and complementary reductions
+
+This batch extends the ordinary finite-tail results of Theory [#1277](https://github.com/the-omega-institute/trureturing-source-theories/pull/1277), §§1199–1207. It retains the actual marginal and recomputed-return requirements of VI §486, the signed surplus identity of VI §521, and the compensated-head construction of VI §523 (also IV §368). No earlier atom or claim is changed. The sharp linear crossing constant of §1204 and the below-six coherent fixture of §1205 retain their original attribution. The new results concern an exact nonlinear envelope, exact two-sign decision compression, and a uniform approximate compressor of the supplied pair.
+
+**Definition 1214.1 (finite physical subclass).** Use natural logarithms and unhalved trace norms. Let $R=\mathbb C^2$, $E=E_h\oplus E_t$, $r=\dim E_h\ge1$, $n=\dim E_t<\infty$, and $0<\theta<1$. On the reducing environmental summands put
+
+$$
+\rho=A_h\oplus\theta U,\qquad \sigma=B_h\oplus\theta S,
+\qquad U=\tfrac12\operatorname{diag}(u_0,u_1),\quad
+S=\tfrac12\operatorname{diag}(s_0,s_1).
+$$
+
+The positive head blocks have equal trace $1-\theta$, supported source and finite relative entropy. Each $u_i,s_i$ is an environmental density with $D(u_i\Vert s_i)<\infty$. Both tails have retained marginal $I_2/2$. Their common retained diagonal basis is the eigenbasis of the **actual** global likelihood
+
+$$
+P=\operatorname{Tr}_E\rho,\quad Q=\operatorname{Tr}_E\sigma,\quad
+L=Q^{-1/2}PQ^{-1/2}=\operatorname{diag}(\lambda_0,\lambda_1),
+\qquad 0<\lambda_0<1<\lambda_1.
+$$
+
+The head is arbitrary subject to these compatibility conditions; in particular $P,Q$ need not commute. Balanced positive tail mass makes both marginals faithful. No commutation within or between environmental conditionals is imposed. All dimensions in this batch are finite. Let $T$ erase only $E_t$ to one flag, keeping $E_h$, and define
+
+$$
+\begin{aligned}
+H_i&=u_i-\lambda_i s_i,&d_i&=D(u_i\Vert s_i),\\
+z&=(\lambda_1-\lambda_0)/2,&
+a&=\|A_h-\sqrt{B_h}(L\otimes I_r)\sqrt{B_h}\|_1,\\
+e_T&=a+\theta z,&\Delta_T&=D(A_h\Vert B_h)-D(P\Vert Q).
+\end{aligned}
+$$
+
+**Proposition 1214.2 (actual benchmark and gap).** The ordinary return is $Y=\sqrt\sigma(L\otimes I_E)\sqrt\sigma$. Its tail blocks are $\theta\lambda_i s_i/2$ and its erased tail is $\theta L/2$. Consequently
+
+$$
+\begin{aligned}
+e&=\|\rho-Y\|_1=a+\tfrac\theta2(\|H_0\|_1+\|H_1\|_1)
+=e_T+\theta(h_0+h_1),\\
+\Delta&=D(\rho\Vert\sigma)-D(P\Vert Q)
+=\Delta_T+\tfrac\theta2(d_0+d_1),\qquad
+h_i=\tfrac12(\|H_i\|_1-|1-\lambda_i|),\\
+0&<\Delta_T\le\Delta<\infty,\qquad 0\le e,e_T\le2.
+\end{aligned}
+$$
+
+Proof. Direct-sum roots give the stated actual returns, including supported singular tail blocks. Direct-sum logarithms cancel the common $\theta/2$ factors. The head entropy is unnormalized, with equal head traces; no separate head-only DPI is used. The kept-head inclusion and tail Kraus operators $|f\rangle\langle j|$ define $T$ and preserve both retained marginals on all operators. Full-output DPI gives $\Delta_T\ge0$. If equality held, supported Petz equality in VI §486 would give $e_T=0$, contrary to $e_T\ge\theta z>0$. Both returns have trace $\operatorname{Tr}QL=1$, giving the norm bounds. The same direct calculation applies after any single environmental tail CPTP map, with head and tail kept orthogonal: the recomputed tail return is $\theta\operatorname{diag}(\lambda_i C(s_i))/2$. Thus benchmark transport is proved here from retained diagonality. $\square$
+
+## 1215. Exact finite-entropy conjugate and binary physical replacement
+
+**Lemma 1215.1 (exact binary entropy conjugate).** For $\lambda>0$, $\lambda\ne1$, $k\ge0$, and $h_\lambda(u,s)=(\|u-\lambda s\|_1-|1-\lambda|)/2$,
+
+$$
+\sup_{u,s}\{kh_\lambda(u,s)-D(u\Vert s)\}=C_\lambda(k),
+$$
+
+where the supremum runs over all finite supported density pairs. Put $C_\lambda(0)=0$. For $k>0$ set
+
+$$
+\begin{array}{c|c|c}
+& R & C_\lambda(k)\\ \hline
+\lambda>1 & k\lambda/(e^k-1) & 0\ (R\ge1),\quad R-1-\log R\ (R<1)\\
+0<\lambda<1 & k\lambda/(1-e^{-k}) & 0\ (R\le1),\quad R-1-\log R\ (R>1).
+\end{array}
+$$
+
+Faithful classical binary pairs attain every value, including the branch endpoints. In an active branch, write $u=(x,1-x)$, $s=(y,1-y)$ and take
+
+$$
+\begin{aligned}
+\lambda>1:&\quad A=e^k-1,\ B=k\lambda,\quad
+ y=B^{-1}-A^{-1},\quad x=e^ky/(1+Ay),\\
+\lambda<1:&\quad A=1-e^{-k},\ B=k\lambda,\quad
+ y=A^{-1}-B^{-1},\quad x=e^{-k}y/(1-Ay).
+\end{aligned}
+$$
+
+Proof. Measure the positive event of $u-\lambda s$ for $\lambda>1$, and the negative event for $\lambda<1$. Binary DPI bounds the objective by, respectively,
+
+$$
+\max_{0\le y\le1}\{\log(1+(e^k-1)y)-k\lambda y\},\qquad
+\max_{0\le y\le1}\{\log(1-(1-e^{-k})y)+k\lambda y\}.
+$$
+
+Gibbs optimization over the first binary probability gives these formulas exactly. Both are concave scalar problems. An inactive derivative at zero gives value zero; otherwise the critical point is the displayed $y$ and substitution gives $R-1-\log R$. It lies below one: in the first case $B>A/(1+A)$ follows from $k\lambda>k>1-e^{-k}$; in the second $B<A/(1-A)$ follows from $k\lambda<k<e^k-1$. Activity makes $y>0$, and the tilted $x$ lies strictly between zero and one. The selected residual crossing is positive, by $k>1-e^{-k}$ or $1-e^{-k}>ke^{-k}$ respectively; its complementary outcome has the opposite sign. Hence its excess is the full trace-norm excess, proving attainment rather than a relaxed binary bound. On every inactive branch, at $k=0$, and at activation equality, use $u=s=(1/2,1/2)$. $\square$
+
+The zero interval recovers the inherited rare-event root $e^{t_\lambda}-1=\lambda t_\lambda$ of §1204. The formula above retains the entire finite entropy cost beyond that linear threshold.
+
+**Theorem 1215.2 (sharp fixed-head envelope).** Fix the compatible head, $\theta,P,Q,L$ of Definition 1214.1. For every $c>0$, over all finite tails of that model,
+
+$$
+\begin{aligned}
+\sup(e^2-c\Delta)&=\max_{0\le w\le2}\Psi_c(w),\\
+\Psi_c(w)&=2we_T-w^2-c\Delta_T
++\tfrac{c\theta}2\left[C_{\lambda_0}(4w/c)+C_{\lambda_1}(4w/c)\right].
+\end{aligned}
+$$
+
+Faithful binary environmental tails attain the maximum. Equivalently, put
+
+$$
+\begin{aligned}
+R_c&=\max_{0\le w\le2}\left\{-(w-e_T)^2+
+\tfrac{c\theta}2[C_{\lambda_0}(4w/c)+C_{\lambda_1}(4w/c)]\right\},\\
+M_c&=c\Delta_T-e_T^2.
+\end{aligned}
+$$
+
+Then $\sup(e^2-c\Delta)=R_c-M_c$: coefficient $c$ holds for every such tail if and only if $M_c\ge R_c$. If $R_c>M_c$, this constructs a faithful-tail physical pair above $c$, with the unchanged compatible head and actual marginals.
+
+Proof. Use $e^2=\max_{0\le w\le2}(2we-w^2)$ and Proposition 1214.2. The contribution of row $i$ is $2w\theta h_i-c\theta d_i/2$, so Lemma 1215.1 has argument $4w/c$. Interchanging two suprema gives the formula without a minimax assertion. Continuity on $[0,2]$ gives a maximizer $w_*$. Choose both binary conditional maximizers at this same $w_*$, on one common binary environmental alphabet. They define a new physical pair and need not be two measurements of the supplied pair. Its affine surplus at $w_*$ equals $\Psi_c(w_*)$; its actual squared surplus is larger by $(e'-w_*)^2$. The universal upper bound forces this square to vanish, proving exact attainment even at endpoints. Completion of the square gives $R_c-M_c$. All constructed gaps satisfy $\Delta'\ge\Delta_T>0$. $\square$
+
+**Corollary 1215.3 (replacement at least as good as the input).** Every input of Definition 1214.1 with score $q=e^2/\Delta>0$ has a replacement with the same head, $\theta,P,Q$ and environmental tail dimension two, whose score is at least $q$.
+
+Proof. Apply Theorem 1215.2 with $c=q$; the original surplus is zero, so the attained maximum is nonnegative. Divide by its positive gap. $\square$
+
+This is replacement of the pair for an extremal problem. It does not give an environmental channel on that input. It supplies neither a physically strict seed nor the unrestricted localization assertion XXII §1183.1. The feasibility relation between actual head data and $M_6\ge R_6$ remains open.
+
+## 1216. Exact physical preservation of both conditional signs
+
+**Theorem 1216.1 (contrast quotient and exact minimum).** Let $\Pi_i=1_{(0,\infty)}(H_i)$ and $\mathcal A=\operatorname{alg}^*(I,\Pi_0,\Pi_1)$. An environmental tail CPTP quotient of this algebra preserves both conditional norms and the actual $e$, while decreasing $\Delta$. It has quantum width at most two. If **both $H_i$ are invertible**, its least total output tail dimension, among all head-preserving environmental CPTP encoders with $e_C=e$, is
+
+$$
+\mathcal A=\bigoplus_b M_{d_b}\otimes I_{f_b},\qquad
+ d_{\min}=\sum_b d_b=j+2m.
+$$
+
+Here $j\le4$ counts nonempty common scalar sectors $(0,0),(0,1),(1,0),(1,1)$, and $m$ counts distinct interior Jordan angles, with repeated angles contributing multiplicity only. Under the same invertibility hypothesis, a classical-output tail encoder preserves $e$ exactly if and only if $[\Pi_0,\Pi_1]=0$; at most four classical flags then suffice. For supplied positive-loss inputs with $e>0$, the exact quotient has positive loss and score at least the original score.
+
+Proof. In a Wedderburn decomposition send each diagonal block to its partial trace over the multiplicity space. This is CPTP, and its unital adjoint pulls both $\Pi_i$ back exactly. The positive-effect variational formula and contraction therefore preserve each norm. The actual-return calculation of Proposition 1214.2 and global DPI give the claims for $e,\Delta$; zero output gap would force zero residual by VI §486.
+
+For necessity, equality of the two-norm sum forces equality termwise. An invertible Hermitian input has a unique optimal effect, its positive spectral projection. Thus output optimal effects $E_i$ obey $C^*(E_i)=\Pi_i$. Restrict output to $\operatorname{supp}C(I)$, where $C(I)$ is faithful. Schwarz and $0\le E_i\le I$ give
+
+$$
+\Pi_i=(C^*E_i)^2\le C^*(E_i^2)\le C^*(E_i)=\Pi_i.
+$$
+
+Taking the trace of $C^*(E_i-E_i^2)=0$ against $I$ and using that faithfulness proves $E_i^2=E_i$. Equality in Schwarz puts these effects in the multiplicative domain, hence gives a surjective star homomorphism $\operatorname{alg}^*(I,E_0,E_1)\to\mathcal A$. A finite-dimensional algebra quotient retains each simple summand of its image. A faithful representation on the output therefore needs dimension at least $\sum_b d_b$, attained by the quotient. A classical output has commutative image, proving necessity of commutation; the joint sector measurement proves sufficiency.
+
+For completeness, diagonalize $\Pi_0\Pi_1\Pi_0$ on $\operatorname{ran}\Pi_0$. Every interior eigenvalue $t$ gives planes with
+
+$$
+\Pi_0=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+\Pi_1=\begin{pmatrix}t&\sqrt{t(1-t)}\\\sqrt{t(1-t)}&1-t\end{pmatrix}.
+$$
+
+Each distinct interior $t$ gives one $M_2$ summand; equal angles give multiplicities. Endpoints give the four possible scalar sectors. This proves the formula. $\square$
+
+For singular residuals the chosen sign-projection quotient still supplies an upper bound; this minimum and the classical iff are not asserted for singular inputs. Width two with many classical sectors is not a bound of two on their sum dimension. This theorem concerns fixed norm contrasts, not the exact entropy-retention algebras of VI §§527–530.
+
+## 1217. Certified all-classical separator below six
+
+**Proposition 1217.1 (faithful physical fixture).** Let $r=1$, $n=2$, $\theta=1/10$, and
+
+$$
+\begin{aligned}
+Q&=\begin{pmatrix}1/2&1/10\\1/10&1/2\end{pmatrix},&
+L&=\operatorname{diag}(1/2,3/2),\\
+P&=\begin{pmatrix}1/2-\sqrt6/10&1/10\\1/10&1/2+\sqrt6/10\end{pmatrix},&
+A_h&=P-I/20,\quad B_h=Q-I/20,\\
+s_0&=s_1=I/2,&u_0&=(I+4Z/5)/2,\quad u_1=(I+4X/5)/2.
+\end{aligned}
+$$
+
+Here $X,Z$ are Pauli matrices. These data give faithful six-dimensional global states with actual marginals $P,Q$, $P=\sqrt QL\sqrt Q$, and $[P,Q]\ne0$. For every classical tail CPTP encoder, regardless of alphabet size,
+
+$$
+v_C\le\sqrt{57}/10<4/5=v,\qquad
+ e-e_C\ge(8-\sqrt{57})/100>0.
+$$
+
+Their exact quantum tail minimum is two. Both the original score and the one-flag erased score are below six.
+
+Proof. Cayley–Hamilton gives $\sqrt Q=(Q+\sqrt{\det Q}I)/\sqrt{1+2\sqrt{\det Q}}$, verifying $P=\sqrt QL\sqrt Q$. The spectra of $P,Q$ are $(5\pm\sqrt7)/10$ and $3/5,2/5$. Subtracting $I/20$ leaves faithful heads, and $[P,Q]_{12}=-\sqrt6/50$. Both $u_i$ have spectrum $1/10,9/10$. Directly
+
+$$
+H_0=I/4+(2/5)Z,\quad H_1=-I/4+(2/5)X,
+\quad \Pi_0=(I+Z)/2,\quad\Pi_1=(I+X)/2.
+$$
+
+Thus $v=4/5$, $z=1/2$, and Theorem 1216.1 gives the minimum. For a classical encoder write its POVM effects as $E_j=w_j(I+n_j\cdot\sigma)$ with $\sum w_j=1$, $\sum w_jn_j=0$, and $|n_j|\le1$. Then
+
+$$
+4v_C=\sum_jw_j\bigl(|1+(8/5)n_{j,z}|+|1-(8/5)n_{j,x}|\bigr).
+$$
+
+Cauchy–Schwarz within each outcome and over the weights gives
+
+$$
+(4v_C)^2\le2\sum_jw_j\bigl[(1+(8/5)n_{j,z})^2+(1-(8/5)n_{j,x})^2\bigr]
+\le228/25.
+$$
+
+The linear means vanish and $n_x^2+n_z^2\le1$. The strict rational comparison $57<64$ proves the separator uniformly in the alphabet.
+
+To certify the actual scores, set $a=(4\sqrt6-\sqrt{77})/20$, $p_\pm=(5\pm\sqrt7)/10$, $a_\pm=(9\pm2\sqrt7)/20$, and $d=(9/10)\log(9/5)+(1/10)\log(1/5)$. Exact pinching identities give
+
+$$
+\begin{aligned}
+\Delta_T={}&\sum_\pm a_\pm\log a_\pm-(11/20)\log(11/20)-(7/20)\log(7/20)\\
+&-\sum_\pm p_\pm\log p_\pm+(3/5)\log(3/5)+(2/5)\log(2/5),\\
+e_T&=a+1/20,\quad e=a+2/25,\quad\Delta=\Delta_T+d/10.
+\end{aligned}
+$$
+
+The preserved outward Arb replay gives $0.016379<\Delta_T<0.016380$, $0.053185<\Delta<0.053186$, $0.323399<e^2/\Delta<0.323400$ and $0.624643<e_T^2/\Delta_T<0.624644$. The independent audit also certifies these signs by rational outward intervals. $\square$
+
+This is a residual separator, not a strict-score seed or a classical-score obstruction: erasure actually increases this fixture's score while losing residual.
+
+## 1218. Conditional exact dimension obstruction in the strict class
+
+**Theorem 1218.1 (conditional attachment).** Assume a faithful finite seed on $R\otimes E_h$ with $0<\Delta_s<\infty$ and score $q_s>6+\eta$, $\eta>0$. Then one can choose a single $\theta>0$ such that, for every $m\ge1$, a faithful input of Definition 1214.1 has the seed's original $P,Q$, the same positive finite score above $6+\eta$ independently of $m$, and exact head-preserving residual-preservation minimum tail dimension $2m$.
+
+Proof. The inherited commuting-marginal bound (Base Theorem 13.1) forces noncommuting $P,Q$; the actual eigenvalues of $L$ straddle one. Choose $m$ distinct interior angles and their two rank-$m$ projections $\Pi_0,\Pi_1$ on $\mathbb C^{2m}$ as in Theorem 1216.1. Put
+
+$$
+\begin{aligned}
+s_i&=[b_i\Pi_i+(1-b_i)(I-\Pi_i)]/m,\quad
+u_i=[a_i\Pi_i+(1-a_i)(I-\Pi_i)]/m,\\
+(a_0,b_0)&=(1-\lambda_0/4,1/2),\quad
+(a_1,b_1)=(3/4,1/(2\lambda_1)).
+\end{aligned}
+$$
+
+All probabilities are interior. The eigenvalues of $mH_0$ are $1-3\lambda_0/4>0,-\lambda_0/4<0$, and those of $mH_1$ are $1/4>0,3/4-\lambda_1<0$. Thus their unique positive sign projections are exactly the selected ones, and the exact minimum is $2m$. Their norms and entropies $d_i=d_{\rm Ber}(a_i\Vert b_i)$ are independent of both $m$ and the angles: rank multiplicities cancel $m$ and the entropy's $\log m$ terms cancel.
+
+Use the already established VI §523 compensated attachment, $\xi=(I_R/2)\otimes I_{E_h}/r$, with $A_h=\rho_s-\theta\xi$, $B_h=\sigma_s-\theta\xi$. For $\theta<\min(1,2r\lambda_{\min}(\rho_s),2r\lambda_{\min}(\sigma_s))$ both heads are faithful. The heads lose exactly $\theta I_2/2$ in each marginal and the balanced tails add it back. Only the two dimension-independent tail scalars enter $e,\Delta$; finite faithful head continuity as $\theta\downarrow0$ therefore gives one $\theta$ retaining the seed's strict margin for all $m$. Apply Theorem 1216.1. $\square$
+
+The seed remains hypothetical. An encoder below $2m$ strictly loses residual, but entropy removal can compensate that loss in its score. This is neither a strict-score impossibility nor a bound for encoders mixing head and tail.
+
+## 1219. Uniform same-input strict-threshold tail compression
+
+**Lemma 1219.1 (quadratic angle grouping).** For every integer $N\ge1$ put $s=\sin(\pi/(4N))$. Given either choice $j$ of exact sign and the other index $k$, one environmental tail CPTP map has output dimension at most $4+2N$, preserves $\|H_j\|_1$, and satisfies
+
+$$
+0\le e-e_C\le\theta s^2\|H_k\|_1,\qquad \Delta_C\le\Delta.
+$$
+
+It applies also to singular supported conditionals and singular residuals.
+
+Proof. Decompose the two sign projections into their at most four common scalar types and Jordan planes. Choose each plane's basis so that the exact sign is $\operatorname{diag}(1,0)$ and the other is projection onto $(\cos\phi,\sin\phi)$. Partition $[0,\pi/2]$ into $N$ bins and use midpoint angles. Send every plane isometrically onto the qubit of its bin, adding its diagonal block there; trace each common scalar sector to its flag. The projected isometries form Kraus operators with adjoint-products summing to $I$. Multiplicities affect the number of Kraus operators, not output dimension. This is one environmental map for both retained rows and both labels.
+
+The first output test pulls back exactly to its sign. The other pulls back to a projection $Q'$ at angle error at most $\pi/(4N)$ from $P'=\Pi_k$. On the entire direct sum,
+
+$$
+P'(I-Q')P'\le s^2P',\qquad
+(I-P')Q'(I-P')\le s^2(I-P').
+$$
+
+Since $P'$ is spectral for $H_k$, these imply $0\le\operatorname{Tr}((P'-Q')H_k)\le s^2\|H_k\|_1$, including cross-plane matrix entries and kernels. The identity $\|H\|_1=2\max_{0\le F\le I}\operatorname{Tr}(FH)-\operatorname{Tr}H$ bounds the conditional norm deficit by $2s^2\|H_k\|_1$. Its physical weight is $\theta/2$, giving the claimed constant. Contraction, actual-return transport and DPI finish the proof. $\square$
+
+**Theorem 1219.2 (uniform entropy-charged compressor).** For every finite input of Definition 1214.1 and every $N\ge1$, one head-preserving environmental CPTP channel satisfies
+
+$$
+\dim E'_t\le4+2N,\qquad \Delta_C\le\Delta,\qquad
+0\le e-e_C\le(s+2s^2)\sqrt\Delta.
+$$
+
+For every $\eta>0$ choose $N=N(\eta)$ with
+
+$$
+s+2s^2<\delta_\eta:=\sqrt{6+\eta}-\sqrt{6+\eta/2}.
+$$
+
+Every supplied strict input $e^2>(6+\eta)\Delta$, $0<\Delta<\infty$, then has an actual output with
+
+$$
+0<\Delta_C\le\Delta,\qquad e_C^2>(6+\eta/2)\Delta_C,
+\qquad \dim E'\le\dim E_h+4+2N,
+$$
+
+and the original $P,Q$. The added tail cap depends only on $\eta$, uniformly in loss, $\theta$, finite tail dimension, and all marginal and conditional spectral scales. No lower spectral floor is required. It is a strict-threshold guarantee, not a guarantee of the original numerical score.
+
+Proof. Write $\lambda_0=1-\alpha$, $0<\alpha<1$. Keep the positive sign of $H_1$ exactly in both candidate channels. The angle channel of Lemma 1219.1, rounding $H_0$, loses at most
+
+$$
+\theta s^2\|H_0\|_1\le\theta s^2(\alpha+\sqrt{2d_0}),
+$$
+
+by the triangle inequality and natural-log quantum Pinsker. The second candidate measures only the positive sign of $H_1$ into two flags. For $H_0$ its output norm is at least $\operatorname{Tr}H_0=\alpha$, so its residual loss is at most $\theta h$, where $h=(\|H_0\|_1-\alpha)/2$.
+
+The actual entropy charge is $d_0\ge2\alpha h$. Indeed, measure the negative spectral event of $H_0$, with probabilities $x=\operatorname{Tr}Eu_0$, $y=\operatorname{Tr}Es_0$, so $h=(1-\alpha)y-x$. Binary DPI and Gibbs, at $t=2\alpha$, give
+
+$$
+d_0\ge-tx-\log(1-(1-e^{-t})y)
+\ge-tx+(1-e^{-t})y\ge t[(1-\alpha)y-x].
+$$
+
+The last inequality uses $e^{-t}\le1-t+t^2/2$. Endpoint probabilities and supported singulars are allowed. If $d_0=0$, choose the second channel, with zero loss. Otherwise, when $\alpha\le\sqrt{d_0}/(\sqrt2s)$ choose the first; its loss is at most $\theta\sqrt{d_0}(s/\sqrt2+\sqrt2s^2)$. For larger $\alpha$ choose the second; its loss is less than $\theta\sqrt{d_0}s/\sqrt2$. This chooses a map from the known experiment before application, never from an unknown row or label. Since $\Delta\ge\theta d_0/2$ and $\theta\le1$, we have $\theta\sqrt{d_0}\le\sqrt{2\Delta}$, proving the bound.
+
+Both maps preserve actual marginals and transport the actual return as in Proposition 1214.2; full-label DPI gives $\Delta_C\le\Delta$. For a strict input the choice of $N$ yields $e_C>\sqrt{(6+\eta/2)\Delta}\ge\sqrt{(6+\eta/2)\Delta_C}$. Zero output gap would imply zero actual residual by supported Petz equality, a contradiction. Alternatively, erasure after compression gives the same $T$-output, hence $\Delta_C\ge\Delta_T>0$.
+
+Finally $s+2s^2\le(\pi/4+\pi^2/8)/N$, so any integer $N>(\pi/4+\pi^2/8)/\delta_\eta$ suffices. As $\eta\downarrow0$, $\delta_\eta\sim\eta/(4\sqrt6)$ and this is $N=O(1/\eta)$. $\square$
+
+If $P=Q$, then $L=I$, $e=\|\rho-\sigma\|_1$, and $\Delta=D(\rho\Vert\sigma)$, so Pinsker excludes above-six strict inputs. The angle construction also gives the separate bound $e-e_C\le2s^2\sqrt\Delta$ in that case. The uniform theorem removes the earlier sufficient condition $\theta\le M\sqrt\Delta$ of the angle-only argument, with $\eta>0$ and fixed finite $M>0$ understood in that earlier score clause.
+
+## 1220. Provenance, portable evidence and remaining formalization targets
+
+The unchanged release proof and replay of #1277 remain at `replay/petz-finite-erasure/exact-tail-proof.txt` and their existing sibling paths; they are antecedents, not duplicated dependencies. The new author text is preserved verbatim at `replay/petz-retained-diagonal/proof.txt`, alongside `audit.txt` (independent APPROVE), `approximate-two-signs.txt` and `approximate-audit.txt` (PASS), and `uniform-tail-compression.txt` and `uniform-audit.txt` (terminal APPROVE WITH SCOPE CLARIFICATIONS; no material correction). The finite-input, unchanged-head, invertibility and threshold qualifications above implement those audit clarifications. The original author replay `replay.py` and `replay-output.txt` are retained in the same packet. Run `python3 -B replay/petz-retained-diagonal/replay.py` with SymPy and python-flint/Arb; its exact identities and outward 256-bit intervals certify the finite fixture, conjugate normalizations and representative Jordan algebras. The universal statements have the analytical proofs above, not a sampling-based justification. The replay writes no files.
+
+The release proof fixes the source comparison at Theory commit `cfe7c178694016d48d41ba83ce53f87604cfae83`. Original antecedents additionally include I §60.3 (retained Gibbs defect), VI §§491–493 and §525 (drift and budgets), XVI §1024.2 (classical-flag compression at a reference floor), and XXII §1183.1 (unrestricted localization). The binary Gibbs formula, quantum DPI, trace-norm duality, multiplicative domain and two-projection Jordan decomposition are standard inputs. These are repo-derived ordinary mathematical results, with no exhaustive external novelty claim or formal/kernel acceptance. The separately retained Pro advice supplied elementary bounds overlapping earlier budgets; it did not supply or audit these reductions and is not a proof dependency.
+
+Formalization targets are the actual-return identities of Proposition 1214.2; the finite supported binary conjugate with faithful endpoint attainment and exact envelope of §1215; the CPTP quotient and invertible two-sign minimum/classical iff of §1216; the all-alphabet separator and certified true scores of §1217; the conditional compensated attachment of §1218; and the singular-safe angle channel, entropy-charge selection and uniform strict-threshold transfer of §1219. These statements retain their hypotheses and quantifiers. The exact compressor may require unbounded sum dimension; the approximate one spends controlled residual and may remove entropy. The replacement changes the pair. Their conclusions are complementary.
+
+The unchanged head still contributes its entire $\dim E_h$ to the cap. General retained-coherent tails need actual benchmark-drift control. No unconditional faithful strict seed, head-independent environmental cap, unrestricted strict-score localization, or unrestricted $C(2)=6$ resolution is asserted.
+
+## 追加锚（本行以下为增补区）

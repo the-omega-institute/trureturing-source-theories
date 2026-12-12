@@ -1,0 +1,215 @@
+APPROVE WITH SCOPE CLARIFICATIONS; NO MATERIAL MATHEMATICAL CORRECTION
+Independent local analytical audit, 12 December 2026.
+
+I independently checked uniform-tail-compression.txt and its elementary
+input approximate-two-signs.txt against the physical model and exact
+comparison results in proof.txt, especially Sections 2--4. The uniform
+same-input environmental CPTP compression theorem is correct under that
+model. Its constants, entropy charge, channel selection, actual Petz
+benchmark, positive-gap strict transfer, and O(1/eta) dimension estimate
+all check out. This is an ordinary mathematical audit, not formal or
+numerical verification or an independent external priority search.
+
+1. Physical model and finite assumptions
+
+The applicable domain is finite-dimensional E_h and E_t as in proof.txt:
+0<theta<1; normalized conditional densities u_i,s_i; finite conditional
+D(u_i||s_i); a common reducing environmental head/tail decomposition;
+and both normalized tails exactly retained-diagonal in the eigenbasis
+of the actual global L, with retained marginal I_2/2. The fixed head is
+supported with finite head relative entropy, and the actual P,Q are
+faithful. Natural logarithms and unhalved trace norms are essential to
+the numerical constants. Neither the conditional densities nor the
+conditional residuals need be invertible. No commutation of u_i with
+s_i, or between different environmental conditionals, is required.
+
+These are finite-input hypotheses with a bound independent of the
+finite tail dimension, not an asserted infinite-dimensional extension.
+No lower spectral floor or uniform entropy bound is assumed beyond
+finiteness of each input's data. Balanced positive tail mass already
+ensures faithfulness of P,Q. The proof does not construct or establish
+the existence of any above-six seed: the strict-input assertion is an
+implication for every supplied input in the stated class.
+
+2. Geometry, complete positivity, and the factor two
+
+For two projections, the finite Jordan decomposition has at most four
+common scalar types and interior two-planes. Multiplicities can be
+traced out after choosing bases on each plane. Sending each plane to
+the output qubit assigned to its angle bin, and each scalar type to a
+flag, has Kraus adjoint-products summing to I. Discarding off-diagonal
+blocks is part of this CPTP map. There are at most N output qubits and
+four scalar flags: tail dimension at most 2N+4. The channel acts on E
+alone, identically for all retained rows and both physical labels.
+
+Bins of width pi/(2N) have maximal midpoint error r=pi/(4N).
+For P the rounded input sign and Q its rounded projection,
+
+ P(I-Q)P <= sin^2(r) P,
+ (I-P)Q(I-P) <= sin^2(r)(I-P).
+
+These are operator inequalities on the entire direct sum, even when
+H has off-diagonal entries between different Jordan planes. Since P
+is a spectral projection of H, its positive/negative decomposition
+therefore gives
+
+ 0 <= Tr((P-Q)H) <= sin^2(r)||H||_1.
+
+Kernel vectors contribute zero and cause no difficulty. The exact
+identity for any Hermitian H is
+
+ ||H||_1 = 2 max_{0<=F<=I} Tr(FH) - Tr H.
+
+The unchanged trace consequently yields a CONDITIONAL norm deficit
+at most 2 sin^2(r)||H||_1. Multiplication by the physical theta/2
+weight yields theta sin^2(r)||H||_1. There is no missing factor two.
+The other sign pulls back exactly, so its norm is preserved by duality
+and contraction. Choosing which sign to round by comparing the two
+fixed norms proves the minimum-norm version in approximate-two-signs.
+Since lambda_0<1, its minimum is at most ||H_0||_1<=1+lambda_0<2.
+For the uniform proof one simply fixes H_1 as the exact sign and rounds
+H_0; it uses the construction, not the minimum-norm claim to force
+this choice. All constants in that specialization are valid.
+
+3. Binary Gibbs charge, including singular conditionals
+
+Write lambda_0=1-alpha, 0<alpha<1, and let E be the negative spectral
+projection of H_0. For x=Tr(Eu_0), y=Tr(Es_0),
+
+ h=Tr(H_0)_-=(1-alpha)y-x
+   =(||H_0||_1-alpha)/2.
+
+Measurement DPI followed by the binary Gibbs variational inequality
+with the observable -t times the event gives, for every t>0,
+
+ d_0 >= -t x - log(1-y+y exp(-t))
+     >= -t x + (1-exp(-t))y.
+
+At t=2alpha, exp(-t)<=1-t+t^2/2 implies
+1-exp(-t)>=t(1-alpha). Thus d_0>=2alpha h, exactly the
+claimed h<=d_0/(2alpha). Endpoint binary probabilities are allowed:
+the displayed Gibbs partition function is positive, and supported
+finite relative entropy gives the required extended-value DPI without
+any inverse of s_0. In particular d_0=0 implies h=0. The accepted
+rare-event-root comparison stated in proof.txt is consistent with this
+elementary, potentially weaker charge; sharpness of the charge is not
+needed for the compression theorem.
+
+4. Comparison of two physical channels
+
+The angle channel has residual loss at most
+
+ theta s^2 ||H_0||_1 <= theta s^2(alpha+sqrt(2d_0)),
+ s=sin(pi/(4N)),
+
+by the triangle inequality and natural-log quantum Pinsker. The second
+channel measures the positive sign of H_1 into two flags. It preserves
+that conditional norm exactly. For H_0 the trace is alpha, so its output
+norm is at least alpha and its residual loss is at most theta h.
+
+Both maps are fixed CPTP maps on the supplied experiment. Comparing
+alpha with sqrt(d_0)/(sqrt(2)s) selects one map before application; it
+does not select maps using an unknown physical label or retained row.
+Dependence on the known pair is allowed in the theorem's existential
+quantifier. For d_0>0, the first branch gives
+
+ e-e_C <= theta sqrt(d_0)(s/sqrt(2)+sqrt(2)s^2),
+
+and the second branch gives the strictly smaller bound
+theta sqrt(d_0)s/sqrt(2). For d_0=0 the second map has zero loss.
+Since Delta>=theta d_0/2 and theta<=1,
+
+ theta sqrt(d_0)<=sqrt(2 theta Delta)<=sqrt(2 Delta).
+
+This proves 0<=e-e_C<=(s+2s^2)sqrt(Delta). No denominator
+involving Delta, theta, or an environmental eigenvalue enters N.
+
+If P!=Q, the identity Tr(QL)=1 and faithful Q force the two qubit
+likelihood eigenvalues strictly to straddle one. If P=Q, L=I and the
+actual residual is ||rho-sigma||_1, while Delta=D(rho||sigma).
+Pinsker gives e^2<=2Delta, excluding strict above-six inputs. The
+separately stated L=I loss bound is also valid: round H_0 and use
+||H_0||_1<=sqrt(2d_0) to obtain 2s^2 sqrt(Delta).
+
+5. Actual benchmark, entropy monotonicity, and strict transfer
+
+An environmental channel preserves the retained partial traces exactly.
+With orthogonal head and tail output summands, the head return remains
+Y_h. The recomputed ordinary Petz tail return is directly
+
+ (theta/2) diag(lambda_0 C(s_0),lambda_1 C(s_1)).
+
+Indeed sqrt(C(s_i)) lambda_i I sqrt(C(s_i)) equals lambda_i C(s_i),
+including on singular blocks. Hence the actual residual becomes
+C(H_i) in each conditional block. This is benchmark transport proved
+from this particular retained-diagonal structure, not an assumption
+that a general channel commutes with square roots or Petz recovery.
+It proves contraction of the actual residual. Full-label DPI and fixed
+P,Q give 0<=Delta_C<=Delta, with finite output entropy and retained
+faithfulness intact.
+
+Let delta_eta=sqrt(6+eta)-sqrt(6+eta/2)>0. If
+s+2s^2<delta_eta and e>sqrt((6+eta)Delta), then
+
+ e_C>sqrt((6+eta/2)Delta)
+     >=sqrt((6+eta/2)Delta_C).
+
+The resulting positive e_C rules out Delta_C=0 by supported Petz
+equality for the output partial trace. That equality theorem applies
+to supported singular global references; only the retained Q inverse
+is needed here, and Q is faithful. One can also avoid this equality
+step in the straddling case: erasing the compressed tail again yields
+the same original T-output, so Delta_C>=Delta_T>0 by proof.txt (2.3).
+Thus the output score is well-defined, finite, and strictly above the
+advertised threshold. The corresponding strict transfer in the
+elementary text under theta<=M sqrt(Delta) is valid by the same argument.
+
+6. Uniformity and the small-eta asymptotics
+
+Exactly,
+
+ delta_eta=eta/[2(sqrt(6+eta)+sqrt(6+eta/2))]
+          ~ eta/(4sqrt(6)).
+
+For N>=1, sin(pi/(4N))<=pi/(4N), so
+
+ s+2s^2 <= (pi/4+pi^2/8)/N.
+
+Taking any integer N>(pi/4+pi^2/8)/delta_eta is a concrete sufficient
+choice. Therefore N=O(1/eta) as eta decreases to zero, and the added
+tail dimension 4+2N has the same order. This is a sufficient upper
+bound, not an optimal-dimension lower bound. N depends only on eta,
+even if Delta tends to zero along inputs with varying theta, head,
+marginal spectra, conditional spectra, or finite tail dimensions.
+The total dimension still contains the unchanged dim(E_h).
+
+7. Comparison and material corrections
+
+The exact binary replacement of proof.txt Corollary 3.3 preserves the
+head, theta, P,Q and at least the full original score with tail dimension
+two, but changes the supplied pair and is not a channel theorem. The
+present construction is a genuine environmental channel of the supplied
+pair; it guarantees a relaxed strict threshold 6+eta/2 from 6+eta.
+The title's 'score-preserving' should be read in this threshold sense:
+it does NOT assert e_C^2/Delta_C>=e^2/Delta for the selected map.
+
+The exact two-sign quotient in proof.txt Section 4 preserves the actual
+residual exactly. For invertible residuals its minimum dimension is
+j+2m, unbounded with the number of distinct Jordan angles. There is no
+contradiction: approximate sign rounding, together with the entropy
+charge that determines when a sign can be discarded, allows controlled
+residual loss. The singular-residual case does not inherit that exact
+minimum-dimension necessity theorem; the present upper bound does
+handle singular residuals without needing it. Exact entropy retention
+is a separate and stronger requirement, not established here.
+
+No material correction to either compression theorem is required.
+The finite-input scope, threshold rather than exact-score guarantee,
+unchanged-head dependence, and retained-diagonal restriction should
+remain explicit. Neither a head-independent environmental cap nor a
+general retained-coherent-tail result follows. No external novelty or
+unrestricted coefficient-six resolution is certified by this audit.
+
+Only uniform-audit.txt was written. No other file, repository, network,
+build, other agent, or Pro was used for any action; existing local texts
+were read only. No temporary materials or worktree were created.

@@ -1,0 +1,91 @@
+Uniform score-preserving environmental compression for balanced retained-diagonal tails
+
+Use the actual physical model and notation of proof.txt §§2 and 4. A
+retained qubit has faithful retained marginals P,Q, with L=Q^(-1/2)P Q^(-1/2).
+The two original density operators have a common reducing environmental
+head/tail decomposition. The tail has mass θ in each label and both of
+its normalized retained marginals are I_2/2. It is block diagonal in the
+same retained L eigenbasis in both labels. It has conditional normalized
+environmental states u_i,s_i, and define H_i=u_i−λ_i s_i, d_i=D(u_i||s_i).
+The head is kept unchanged by the environmental channel. Assume finite
+relative entropy and finite actual gap Δ. Let a be the unhalved head
+residual. The actual ordinary Petz residual and gap satisfy
+  e=a+(θ/2)(||H_0||_1+||H_1||_1),
+  Δ=Δ_T+(θ/2)(d_0+d_1),   Δ_T≥0,
+where T is actual erasure of the tail to one environmental flag. These
+formulas keep the physical reference, both marginals and actual
+recomputed output return. No commutation inside either conditional
+environmental block is assumed.
+
+Theorem. For every N≥1, set s=sin(π/(4N)). There is one head-preserving
+environmental CPTP channel C, with tail output dimension ≤4+2N, satisfying
+  Δ_C≤Δ,   0≤e−e_C≤(s+2s²) sqrt(Δ).
+In particular for each η>0 choose N=N(η) with
+  s+2s²<sqrt(6+η)−sqrt(6+η/2).
+Every physical strict input in this tail class with 0<Δ<∞ and
+e²>(6+η)Δ has an actual CPTP output satisfying
+  0<Δ_C≤Δ,   e_C²>(6+η/2)Δ_C,
+with environmental dimension ≤dim(E_h)+4+2N and the original P,Q.
+The added tail dimension is uniform in θ, in all marginal and
+conditional spectral scales, and as Δ tends to zero. Only the size
+of the unchanged head appears in the total cap. For η approaching
+zero, taking N of order 1/η suffices.
+
+Proof. In the strict class P≠Q, since equality of those marginals
+would give L=I and the coefficient two by Pinsker. Thus
+λ_0=1−α<1<λ_1 for 0<α<1, by Tr(QL)=1 and positive Q. The residual
+estimate is proved below for all such L. In the separate case L=I
+the same angle proof below bounds the loss by 2s² sqrt(Δ), using
+||H_0||_1≤sqrt(2d_0). 
+
+In both candidate channels preserve the positive Helstrom sign of H_1
+exactly. For the first candidate, apply the angle-binning channel in
+approximate-two-signs.txt with H_0 as the rounded sign. It is one CPTP
+channel for the two conditional pairs. Its output residual satisfies
+  e−e_C≤θ s² ||H_0||_1≤θ s²(α+sqrt(2d_0)).
+The second inequality is the triangle bound and quantum Pinsker for
+u_0,s_0. This uses unhalved norms throughout.
+
+For the second candidate, measure just the positive spectral projection
+of H_1 and record the answer in two classical flags. The first chosen
+test is again preserved exactly. For H_0 use the constant positive
+test, giving a lower bound on its output norm equal to Tr H_0=α.
+Thus its residual loss is at most θ h, with
+h=(||H_0||_1−α)/2 equal to the magnitude of the negative part.
+
+This weakens the second test only when its entropy permits it. In fact
+  h≤d_0/(2α).
+To see this, measure the negative subspace of H_0. Let
+x=Tr(E u_0), y=Tr(E s_0), so h=(1−α)y−x. For t=2α, binary DPI and the
+Gibbs variational inequality yield
+  d_0≥−t x−log(1−(1−e^(−t))y)
+      ≥−t x+(1−e^(−t))y
+      ≥t[(1−α)y−x].
+The final step uses e^(−t)≤1−t+t²/2. This argument uses the actual
+H_0 signs and covers supported singulars. The sharper root constant
+from accepted Theory #1277 also implies the same inequality, since
+(1−e^(−t))/t≥1−t/2.
+
+If d_0=0 use the second channel. Otherwise if
+α≤sqrt(d_0)/(sqrt(2)s), use the first channel, getting
+  e−e_C≤θ sqrt(d_0)[s/sqrt(2)+sqrt(2)s²].
+For larger α use the second channel, giving
+  e−e_C≤θ d_0/(2α)<θ sqrt(d_0)s/sqrt(2).
+The two channels are alternatives for the given binary experiment,
+not different channels chosen after learning its label. The desired
+bound follows from θ≤1 and θ d_0/2≤Δ, so θ sqrt(d_0)≤sqrt(2Δ).
+
+Both candidate channels satisfy Δ_C≤Δ by DPI on the actual global
+labels and preservation of P,Q. They transport the actual Petz
+benchmark in this retained-diagonal tail model as in proof.txt §4.
+Accordingly their residual norms contract. In the strict input case
+the choice of N and the residual lower bound give
+  e_C>sqrt((6+η/2)Δ)≥sqrt((6+η/2)Δ_C).
+If Δ_C=0, equality in relative entropy DPI for the supported output
+would force e_C=0. Thus Δ_C remains positive, as asserted.
+
+The result supplies a same-input compression where exact preservation
+of both Helstrom signs can require arbitrarily many Jordan angles.
+The remaining step for a cap independent of the whole environment is
+to compress the head or avoid specifying one. Retained-coherent
+tails require control of actual benchmark drift and are outside this proof.
