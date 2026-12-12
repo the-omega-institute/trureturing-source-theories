@@ -3017,3 +3017,200 @@ noncontained-gap-law.txt SHA-256 `bdb9b53412c4a573a36d6078434a486ffedc58cfeab9e3
 audit.txt SHA-256 `a8e69ccb7bf442ead78a54200f2c1e6994d71a2413027f94de40f59b9cedfeb4`.
 
 ## 追加锚（本行以下为增补区）
+
+## 1297. Physical coexistence and a singular optimized Petz susceptibility
+
+**theorem 1297.1 (actual ordinary Petz susceptibility obstruction).** A fixed faithful two-qubit reference and one projection-sign witness exhibit an exact inverse-penalty divergence of the optimized ordinary Petz susceptibility inside the canonical tilt interval. The limit has a positive atom, while the pressure remains bounded by $t^2/2$.
+
+Proof.
+
+```text
+A physical counterexample to a pointwise bound on optimized Petz susceptibility
+
+Use the actual finite ordinary Petz pressure with positive entropy penalty
+from Theory XXIV §1276, pinned at 76ca6c4407f9c84018dc285f5530da5e08b615aa.
+For every positive fixed reference weight Q=(Q_0,Q_1) on a retained qubit,
+there is a faithful two-qubit reference and a fixed projection-sign witness
+such that the second derivative of the attained pressure becomes unbounded
+at some tilts in (0,2/3) as the penalty decreases to zero. In fact it has
+an exact inverse-penalty law, and the limiting susceptibility measure has
+a positive atom. All the corresponding pressures satisfy the stronger
+bound V_epsilon(t)<=t^2/2.
+
+This rules out the proposed pointwise upper bound of three for the
+self-consistent BKM Schur-complement susceptibility in the coefficient-six
+approach. The averaged pressure criterion remains sufficient. The large
+susceptibility comes entirely from the response of the actual optimizing
+retained marginal, even on a fixed faithful reference with positive
+spectral floors and commuting conditional laws.
+
+1. Exact attained pressure on a physical pair of qubits
+
+Use the environment E=C^2 and put p_0=1/2, p_1=2/5 and
+tau_i=diag(p_i,1-p_i) on E. The actual reference and sign are
+    sigma=diag(Q_0 tau_0,Q_1 tau_1),
+    W=I_retained tensor diag(1,-1).
+Here W=2 Pi-I with Pi the actual environmental first-coordinate projection
+lifted to the joint space. The retained channel T is partial trace and
+T(sigma)=diag(Q_0,Q_1). The ordinary Petz adjoint on W has precisely the
+diagonal entries 2p_i-1, by tracing the sqrt(sigma) sandwich and dividing
+by Q_i. Thus H=W-T* R_sigma*(W) has i-th block
+diag(1,-1)-(2p_i-1)I. Its mean on tau_i vanishes.
+
+For epsilon>0 let a=1+epsilon and use the physical optimized objective
+    V_epsilon(t)=max_x [t Tr x H - a D(x||sigma)+D(Tx||Q)].
+The supremum may be taken over joint densities diagonal in the displayed
+product basis. In detail, let D_RE and D_R be the corresponding joint and
+retained dephasings. Their intertwining with T, the exact entropy identity
+D(x||sigma)-D(D_RE x||sigma)=D(x||D_RE x), and the retained analogue
+give the difference in penalty between x and its diagonal part as
+    a D(x||D_RE x)-D(Tx||D_R Tx)>=0.
+The inequality is supported data processing, valid also for singular
+sources. The linear field is diagonal and unchanged. The pressure on the
+whole physical joint space therefore equals its diagonal maximum.
+
+For fixed retained weights u=(u_0,u_1), the classical entropy chain
+rule charges a weighted sum of the conditional relative entropies with
+coefficient a and the retained relative entropy epsilon D(u||Q). Gibbs
+optimization of each conditional law gives the exact value h_i(t)=
+a v_i(t/a), where
+    v_i(t)=log(1-p_i+p_i exp(2t))-2p_i t.
+Eliminating u by its exact Gibbs variational principle gives
+    V_epsilon(t)=epsilon log[Q_0 exp(h_0(t)/epsilon)
+                            +Q_1 exp(h_1(t)/epsilon)].            (1)
+The actual attained retained probability is
+    pi_i(t)=Q_i exp(h_i(t)/epsilon)/
+                    sum_j Q_j exp(h_j(t)/epsilon).
+Together with the two positive conditional Gibbs densities this specifies
+a true source and its actual marginal. The source is faithful and the
+physical equality holds at every tilt.
+
+2. Exact self-consistent covariance identity
+
+For a faithful density rho let K_rho(U,V) be the real centered BKM
+covariance, obtained by integrating Tr rho^(1-u) U_c rho^u V_c
+over 0<=u<=1, where U_c=U-(Tr rho U)I. It is the Hessian of the
+normalized log partition. At the actual optimizer Gamma from §1276,
+P=T Gamma equals the auxiliary retained marginal. In the real space
+of retained Hermitian observables modulo scalars put
+    M(B,C)=K_P(B,C)-K_Gamma(T*B,T*C)/a,
+    b(B)=K_Gamma(H,T*B).
+The covariance order K_Gamma(T*B,T*B)<=K_P(B,B) follows by dualizing
+the BKM entropy Hessian data processing inequality. More explicitly,
+the covariance is the supremum of 2 Tr Y B minus the entropy Hessian
+on trace-zero Hermitian Y. For the joint lift take B paired with T Y.
+DPI along the affine tangent at Gamma bounds the joint Hessian below
+by the retained Hessian at P on T Y. Taking the supremum gives the order.
+Thus M >= (1-1/a) K_P and is positive definite modulo scalars.
+
+At the self-consistent optimizer the two variable log partition of
+§1276 has t,t derivative K_Gamma(H,H)/a, t,B derivative b(B)/a, and
+its retained Hessian is -M. Implicit differentiation of its vanishing
+retained gradient therefore gives
+    V_epsilon''(t)=K_Gamma(H,H)/a+b M^(-1) b*/a^2.
+The implicit function is legitimate by strict positivity of M and
+uniqueness of the stationary optimizer. The exact chain rule calculation
+(1) is independent of that interpretation.
+
+For the present diagonal physical family, the retained diagonal field
+has K_Gamma(T*B,T*B)=K_P(B,B) exactly. Its gap is therefore
+epsilon K_P(B,B)/a. The conditional means of H are h_i'(t), so the
+retained diagonal part of b is their ordinary covariance with B.
+The off-diagonal part of b vanishes by product-basis diagonality, and
+M has no mixed diagonal and off-diagonal entries. Thus the second term
+of the displayed identity is Var_pi(h_i')/(a epsilon). The direct
+joint term equals a^(-1) times the sum of the within-sector variance
+and Var_pi(h_i'). Their exact combination yields the derivative of
+(1) used below. In particular, the retained numerator does not vanish
+along the gap that closes with epsilon.
+
+3. A simple crossing inside the coefficient-six interval
+
+Let z=exp(2t) and v(t)=v_1(t)-v_0(t). The derivatives satisfy
+    v_i'(t)=2p_i(1-p_i)(z-1)/(1-p_i+p_i z).
+For t>0, v'(t) has the same sign as 2z-3. Indeed after removing the
+common positive factors the difference is
+    (6/25)(1/2+z/2)-(1/4)(3/5+2z/5)=(2z-3)/100.
+Since v(0)=0, it decreases strictly up to (1/2)log(3/2) and increases
+strictly thereafter. At b=5 log(9/8) we have
+    exp(v(b)) = (9/8)(6+4(9/8)^10)/(5+5(9/8)^10)>1.
+The last strict inequality is equivalent to (9/8)^10<7/2, verified by
+2*9^10<7*8^10. Also b<5/8<2/3 by log(1+u)<u for u>0.
+Consequently there is a unique positive crossing t_0<b, and
+    k=v_1'(t_0)-v_0'(t_0)>0.
+
+For every sufficiently small epsilon use the genuine tilt t_epsilon=
+(1+epsilon)t_0 in (0,2/3). At this tilt h_0=h_1, pi_i=Q_i, and
+h_1'-h_0'=k. Differentiating (1) twice yields the exact identity
+    V_epsilon''(t)=sum_i pi_i(t) h_i''(t)
+                  +pi_0(t) pi_1(t)(h_1'(t)-h_0'(t))^2/epsilon.
+Thus
+    V_epsilon''(t_epsilon)
+       = Q_0 Q_1 k^2/epsilon
+          +[Q_0 v_0''(t_0)+Q_1 v_1''(t_0)]/(1+epsilon).          (2)
+The second term is bounded and nonnegative. This gives a rigorous
+violation of any penalty-independent pointwise susceptibility bound on
+the canonical tilt interval, on a fully faithful fixed reference.
+
+4. Exact transition layer and weak limit
+
+For each fixed real zeta, let t=t_epsilon+epsilon zeta. Taylor expansion
+at t_epsilon gives
+    h_1(t)-h_0(t)=epsilon k zeta+O(epsilon^2)
+locally uniformly in zeta, since the individual derivatives are bounded
+on compact intervals. Hence
+    pi_1(t) -> pi(zeta)=Q_1 exp(k zeta)/(Q_0+Q_1 exp(k zeta)),
+    epsilon V_epsilon''(t) -> k^2 pi(zeta)(1-pi(zeta)).
+In particular the curvature also diverges at the single fixed tilt t_0,\nwhere zeta=-t_0. The convergence is locally uniform and the limiting layer integral over
+the real line equals k, by the logistic derivative
+pi'(zeta)=k pi(zeta)(1-pi(zeta)).
+
+By bounding the sum in (1) above by its largest term and below by that
+term times min Q_i, V_epsilon(t) converges uniformly on compact tilt
+intervals to V_0(t)=max(v_0(t),v_1(t)). Distributional differentiation
+and local boundedness of the positive measures V_epsilon''(t)dt
+then imply vague convergence on (0,2/3) to
+    1_(0,t_0) v_0''(t)dt +1_(t_0,2/3) v_1''(t)dt + k delta_(t_0).
+For details, uniform convergence of V_epsilon gives convergence against
+the second derivatives of compactly supported smooth test functions by
+integration by parts twice. The measures have bounded mass on each
+compact subinterval, since V_epsilon'(t) is a convex combination of
+h_i'(t) and these derivatives lie in [-2,2]. Smooth approximation of
+compactly supported continuous functions then gives the asserted vague
+convergence. Integration by parts separately on the two intervals gives
+the jump term k delta_(t_0) because the values at t_0 agree and the first
+derivatives have the positive jump k.
+
+Each v_i is the log mgf of a centered two-point law of interval length
+two. Its second derivative is a tilted variance at most one. Since
+v_i(0)=v_i'(0)=0, this gives v_i(t)<=t^2/2 and
+h_i(t)<=t^2/(2a). Equation (1) implies V_epsilon(t)<=t^2/(2a).
+Thus the divergence of the actual susceptibility coexists with the
+desired integrated bound, and quantifies an obstruction to the pointwise
+route rather than a violation of the coefficient-six inequality.
+
+This proof concerns the source-optimized ordinary Petz envelope. It uses
+the physical partial trace, the actual optimizer and a fixed projection
+sign at every epsilon. The proposed pointwise bound came from the
+BKM Schur-complement calculation of the GPT Pro review submitted against
+the current pin. Its global coefficient consequence would require the
+time-integrated susceptibility, including the possible positive atoms.
+```
+
+$\square$
+
+## 1298. Provenance and scope
+
+The exact BKM Schur-complement susceptibility on a fixed faithful two-qubit reference grows as the inverse entropy penalty at a genuine sector switch. The zero-penalty susceptibility has a positive point mass and the exact pressure still obeys the stronger quadratic bound.
+
+The original coefficient-six question and its time-integrated susceptibility estimate remain open.
+
+Proof SHA-256 `f89f3a8f934490797e7217f9795dd1ab8a01d2d6106b64b3ed15b4ceeb34aed4`.
+
+Independent audit SHA-256 `b857af25dcc366ed37abc4e4de8b2e86e8563a52306445149ee6ee68593630bd`.
+
+The BKM covariance calculation follows the GPT Pro review of the pinned Theory extracts, broker task 0aa0e33e-9d5e-4256-807f-453c9a6eb4e8. The faithful example tests its proposed pointwise criterion.
+
+[Requests #1751](https://github.com/the-omega-institute/trureturing-requests/issues/1751)
+
+## 追加锚（本行以下为增补区）
