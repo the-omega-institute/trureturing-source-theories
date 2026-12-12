@@ -1,0 +1,43 @@
+{
+  "theory_base": "c5a957637755ccb5119337671879ac03efc33e2c",
+  "source": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_V.md",
+  "source_id": "meyerovitch-young-assignment-threshold-and-coupled-rotation-continuation-v",
+  "sections": [
+    229,
+    230,
+    231,
+    232,
+    233,
+    234
+  ],
+  "files": {
+    "proof.txt": "385d0de48e56b1d45d295db43d1f8077dd5ea845c2145d3e07fccfd4777b827e",
+    "pressure.txt": "af28b811c3fe52fea857f8184a72023493efad01c1453c89d5370a14946e402d",
+    "replay.py": "e7861cc6310209c09272b6b19376ee46513ed6a9eef68e2bddb21bcbd5b20c54",
+    "pressure-replay.py": "a71ce10cd040c6c59685d703f3c7f29a6fdf349cd1bb7ae3a23287dd70a7d70d",
+    "replay-result.json": "887dc15e27a7e7b6b7b3cafec5f9638a0f4e5dfffb1e74d6d8c094641a14ae55",
+    "pressure-replay-result.json": "69cb0670745e8b14db06b1e3d6b5ae21c189adf9743e644327bb06dc7b0f6e4c",
+    "audit.txt": "d5a6b916a48569f8380407edf8401112371c6a5c2ee9625d2e355a7a70c01eca",
+    "pressure-audit.txt": "8ea134839207de05c7926d889a6f4673644f00f92f962e826913f0047e84e142"
+  },
+  "review_verdicts": {
+    "row_run": "approve",
+    "pressure": "approve"
+  },
+  "arithmetic": "replay/q61-width-cap-219/replay.py",
+  "commands": [
+    "python3 -B replay/q61-row-pressure/replay.py",
+    "python3 -B replay/q61-row-pressure/pressure-replay.py"
+  ],
+  "validation_scope": "Exact finite corroboration; all-length and density results use the manuscript proofs. No Lean/kernel claim.",
+  "source_sha256": "c33a2a736e2cd13244215bdf07527203414cc1836e04335b27dd84802aa7ad70",
+  "append_sha256": "66a207758e3d8a54e8a3e3959988219cef7c9c53606930a8cc8eeba78af45b4e",
+  "formalization_candidates": {
+    "theorem/233.1": "5067e2b72a673eb577bfc318d3e526ae05269595e57eaf1868c17ecc612097ac",
+    "theorem/231.2": "770ebe3d97d4d6e3efe36d537e8b7377f1fc307c70baf03808dbbef8dc614f2e",
+    "proposition/231.1": "8e63a1bd120860a353ccb794cfc87420cc64678eb55df1ce7de39ab32059c6ff",
+    "theorem/229.2": "c4d1d9446cacd71a74c290fa7b5c243c3124599c8adf2e68076c91b90c597260",
+    "theorem/230.1": "d10b007575b8ee187a07c49ce0bd93b2e86ce949115995094247e1ed6ab74ddf",
+    "proposition/232.1": "f062e65438fbb24446a4a32249c3fffc67bcc2d8e5e968f830ee4bb1bf21ac14"
+  }
+}

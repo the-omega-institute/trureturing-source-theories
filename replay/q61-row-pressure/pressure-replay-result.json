@@ -1,0 +1,48 @@
+{
+  "returns": [
+    {
+      "denominator": 5,
+      "distance": [
+        "3",
+        "-2"
+      ]
+    },
+    {
+      "denominator": 12,
+      "distance": [
+        "-7",
+        "5"
+      ]
+    },
+    {
+      "denominator": 29,
+      "distance": [
+        "17",
+        "-12"
+      ]
+    },
+    {
+      "denominator": 70,
+      "distance": [
+        "-41",
+        "29"
+      ]
+    },
+    {
+      "denominator": 169,
+      "distance": [
+        "99",
+        "-70"
+      ]
+    },
+    {
+      "denominator": 408,
+      "distance": [
+        "-239",
+        "169"
+      ]
+    }
+  ],
+  "literal_choices": 16,
+  "tile_word_length": 297
+}

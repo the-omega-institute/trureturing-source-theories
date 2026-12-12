@@ -1,0 +1,18 @@
+**theorem 229.2 (Attainable count envelope at every fixed incoming row).** Assume $W\ge L$. Fix any legal length-$k$ translation skeleton, any counts $a,b\ge0$ with $a+b=k$, and any finite incoming row with phase $x\in I$. Put $D=ap-bq$ and $T=at_P+bt_N$. Some physical ordering of these counts on that skeleton attains exactly the row obtained by the virtual matrix $Q(D,T)$: its final phase and mean gain are
+
+$$
+y_*=C(x+D),\qquad g_*=T-\frac{\operatorname{dist}(x+D,I)}2.
+$$
+
+That row dominates both columns of every other ordering with those counts. The ordering may depend on the incoming row. Composing these envelopes on successive prescribed skeletons and counts, with the intervening actual $J$ edges, gives an attainable optimal ending row for those data; one original Alice word attains both columns together.
+
+*Proof.* The closed intervals $[-R,R-p]$ and $[q-R,R]$ cover $I$. While both counts remain, choose an available letter that does not clip. Once one count vanishes, the tail is monotone. No earlier clip has occurred, so the unprojected final displacement is still $x+D$; the monotone tail ends at $C(x+D)$ with total absolute overshoot $\operatorname{dist}(x+D,I)$. This includes endpoint contacts and empty counts. Interchangeability makes every chosen label legal on the given skeleton.
+
+For another ordering ending at $y\in I$, let $S$ be its total absolute overshoot. Telescoping signed overshoots gives $S\ge|x+D-y|$, and the one-dimensional projection identity gives
+
+$$
+|x+D-y|=\operatorname{dist}(x+D,I)+|y_*-y|.
+$$
+
+Its mean is consequently smaller by at least $|y_*-y|/2$, precisely the criterion for componentwise dominance of the two rows. Row monotonicity and scalar homogeneity propagate this inequality through every later genuine matrix and envelope. Induction realizes the composed envelope physically. The virtual matrix represents the envelope on incoming phases in $I$; it does not assert that one ordering realizes it simultaneously for all incoming rows. $\square$
+

@@ -1,0 +1,29 @@
+**proposition 232.1 (A centered fixture outside the length-cycle hypothesis).** Set
+
+$$
+p=\sqrt2,\quad q=1,\quad R=5/4,\quad
+t_P=p/4,\quad t_N=-1/4,\quad\rho=3.
+$$
+
+Alice has a translation loop at $A$, a translation edge $A\to B$ (both labels on each), and exactly the reflection edges $B\to C$, $C\to A$. This controller is primitive and satisfies Theorem 231.2 with signs $(+,+,-)$. Its exact native value is $V=2>\lambda=0$, with $h=1/4$. It has a physical maximizing word whose phases at $A$ are dense in the centered half-open band of width $L$, but every eventually periodic physical Alice word is suboptimal. The separate post-$J$ graphs of §224 are all acyclic. Theorem 230.1 at the closed threshold $z=2$ gives $B=15/8$, $K=2$, $\delta=1/8$; the dense optimizer already has every translation run of length one. The value, density and nonattainment assertions also hold when only the radius is changed to $R=L/2$.
+
+*Proof.* Strong connectivity and the loop give primitivity. On post-$J$ vertices $\{A,C\}$, $G_0$ has just $C\to A$, and each $G_k$, $k\ge1$, has just $A\to C$. Neither has a cycle. A complete $A$-circuit has $k\ge1$ translations of skeleton weight zero followed by two reflections of total weight $6$, with duration $k+2$. The skeleton loop has weight zero, so Theorem 231.2 gives $V=2$.
+
+For an explicit optimizer use $A\to B\to C\to A$ always. At $A$, with $x\in[-L/2,L/2)$, choose $P$ when $x<L/2-p$ and $N$ otherwise. This is addition of $p$ modulo $L$ in that band, hence gives a dense nonperiodic orbit from zero. Both reflections restore its phase. After $j$ circuits,
+
+$$
+m_{3j}=6j+x_j/4,\qquad
+F(w_{[1,3j]})=6j+x_j/4-|x_j|/2.
+$$
+
+The correction is bounded at every intervening native horizon, yielding rate $2$. The band lies in $I$ at either stated radius. Primitive connectors and the uniform row bounds transfer this rate to the prescribed starts.
+
+For a tail period containing $J$, rotate the period to start at $A$. It has $c\ge1$ complete circuits and $k\ge c$ translations. If $k>c$, its upper rate is $6c/(k+2c)<2$. If $k=c$, write $D=ap-bq$ for its total pre-clipping displacement. Irrationality implies $D\ne0$. Over $j$ periods the oriented phase change is bounded by $W$, so total absolute overshoot is at least $j|D|-W$. The exact gain identity bounds the total mean gain by
+
+$$
+6jc+h(y_{\mathrm{final}}-y_{\mathrm{initial}})
+-(1/2-|h|)(j|D|-W).
+$$
+
+Dividing by duration $3jc$ gives rate at most $2-|D|/(12c)<2$. A period without $J$ stays on the translation loop and has upper rate zero. Finite prefixes do not affect these bounds, by row nonexpansiveness and bounded terminal corrections. Finally $W=5/2$ gives $B=15/8$, $\lfloor B/2\rfloor=0$, $n_A=3$, $K=2$, and $\delta=1/8$. Thus the run cutoff cannot in general be followed by a periodic-attainment assumption, even strictly above the translation baseline. $\square$
+

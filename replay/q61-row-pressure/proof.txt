@@ -1,0 +1,246 @@
+Meyerovitch–Young Q6.1: exact row compression for centered translation runs
+
+Source: Tom Meyerovitch and Aidan Young, arXiv:2603.21449v1, §4 equation (6)
+and Question 6.1. Theory c5a957637755ccb5119337671879ac03efc33e2c,
+Continuation V §§219–228 and Continuation I §97.
+
+Use the three literal matrices Q(d,t_d) and J_rho of (219.1), d=p or
+-q, with p,q,R>0. Alice is a finite primitive directed multigraph. Each
+translation arc has both translation labels available at the same ordered
+pair. There is at least one J edge. Bob has the complete two-state graph,
+minimizes over a whole response after Alice's word is fixed, and has free
+terminal state. Both starts may be fixed or free. Alice's terminal state
+is free. Set W=2R, I=[-R,R], L=p+q, and suppose W>=L. No rational dependence
+assumption is needed for the first two statements. The exact algorithm
+in the third statement uses data in K=Q(sqrt(2)).
+
+For a finite Bob row write (m+x/2,m-x/2), and set C(z)=clip_I(z).
+On I, J negates x and adds rho to m. On a translation, x changes to C(x+d)
+and m grows by t_d-|x+d-C(x+d)|/2. Free terminal score is the row minimum.
+Both literal matrix actions and scalar shifts respect the componentwise
+order of finite rows. For prescribed Bob start use the original first
+edge to produce a finite row. Free start has x=0. Both first-edge
+conventions lead to x in I. By (219.4) the free/fixed Bob optimized
+scores for every horizon differ by a uniform constant for these matrices.
+
+1. Exact row envelope for a prescribed skeleton and count pair.
+
+Take any legal length-k translation skeleton, and counts a,b>=0 with
+a+b=k. Put D=ap-bq and T=a*t_P+b*t_N. From any finite incoming row with
+x in I, there is an ordering of these counts whose output equals the
+literal virtual matrix Q(D,T) applied to that row. Its output phase is
+y*=C(x+D), and its gain is T-dist(x+D,I)/2. It dominates the output
+rows of all other orderings component by component. The ordering may
+depend on the incoming row. A matrix product using such envelopes on
+successive fixed skeletons and counts, interspersed with actual J edges,
+gives the optimal physical ending row for this choice of skeletons and
+counts, attaining both columns by the same original Alice word.
+
+Proof. The intervals [-R,R-p] and [q-R,R] cover I. While both counts are
+positive take a remaining letter which does not clip. When one count
+vanishes the remaining motion is monotone, including clips. Since no
+earlier step clipped, the hypothetical unprojected final difference is
+still x+D. The monotone tail ends at C(x+D), and its sum of absolute
+overshoots is dist(x+D,I). All labels run on the given skeleton. The
+formula holds also for exact contact and for empty counts.
+
+For any other ordering ending at y, its sum S of absolute overshoots
+satisfies S>=|x+D-y| by telescoping. In one dimension, since y is in I,
+|x+D-y|=dist(x+D,I)+|y*-y|. Thus the mean of the specified greedy row
+exceeds the other mean by at least |y*-y|/2. This is exactly the
+componentwise dominance criterion for the two rows. Apply monotonicity
+on later segments to iterate. The virtual Q is a representation of the
+row envelope on I. The chosen sequence is fixed from the starting row
+and computed min-plus phases, with no need for Bob to reveal an edge.
+
+2. Exact cutoff on translation-run lengths above the translation baseline.
+
+Put h=(t_P-t_N)/L and lambda=(q*t_P+p*t_N)/L. Suppose |h|<=1/2. Let z>lambda
+be a real threshold and let n_A be the number of Alice vertices. Define
+
+  B=(|h|+1/2) W,   K=n_A-1+floor(B/(z-lambda)).
+
+In the restricted physical language every maximal translation run has
+length at most K, including the first and last runs. Let V be the original
+limiting value and V_K the limsup of the optimized restricted score rates,
+taking a maximum over the same permitted initial vertices and putting the
+value -infinity at lengths with no admissible word. For a prescribed Bob
+start, use the same convention on both languages. Then V_K<=V, and if
+V>=z then V_K=V. Thus every comparison to z, including equality, is
+preserved. The same explicit K works for every comparison to u>=z.
+One can implement the restricted language by recording the current run
+length. Alternatively use macro transitions of lengths 0 through K for
+each actual pair of endpoints and each count. Compose their exact row
+envelopes from part 1, then use the corresponding native J edge.
+This is a finite controller/alphabet reduction with phase still in I.
+
+Proof. For any translation run of length k at an incoming x in I, put y for
+its ending phase, D for its displacement before overshoots and S for the
+sum of absolute overshoots. The bound |D-(y-x)|<=S implies
+
+  g = k lambda + h D - S/2 <= k lambda + h (y-x).
+
+A shortest translation skeleton between its two Alice vertices has
+length k0<=n_A-1, allowing zero when the endpoints coincide. Label its
+steps with an uncut letter at each step from x, possible by the interval
+cover. Its gain is exactly k0 lambda+h(y0-x) and |y0-y|<=W.
+
+For a scalar u>=z subtract u from every physical matrix entry. This
+centers each physical step by u without changing phases. For k>K, the
+short row minus the long row in each component is at least
+
+  (u-lambda)(k-k0) - B >= delta (k-k0),
+  delta = (z-lambda) - B/(floor(B/(z-lambda))+1) > 0.
+
+This is uniform over every incoming row in I. A following J edge is kept
+on the same endpoints and preserves componentwise inequalities and common
+scalar shifts. Process each run in order. The replacement proof uses a free Bob start. On both languages the same-
+column first-edge replacement bound (219.4) transfers optimized limsups
+and the final comparison to every prescribed Bob start, for each
+prescribed or free Alice start.
+
+For the free Bob start, this produces a physical restricted word with
+length n'<=n, same initial and final Alice vertices, and
+
+  W_u(w') >= W_u(w) + delta (n-n'),
+
+where W_u is the actual free-terminal score after subtracting u per
+step. This follows by induction using the row order and scalar shift
+property on each retained segment, also covering words with no J or
+with a zero-length first or last run.
+
+From inclusion V_K<=V. If V>=z, take u=V. Were V_K<V, there would be
+epsilon>0 and a finite constant C0 such that all restricted words,
+including the empty word, satisfy W_V(w')<=C0-epsilon n'. This is the
+definition of limsup and boundedness at the remaining finitely many
+lengths. The comparison would force W_V(w)<=C0-min(epsilon,delta)n
+for every original word, contrary to a sequence of optimized horizons
+whose score per step tends to V. Thus V_K=V. Original limit existence
+and transfer between Alice starts are established by the finite primitive
+connector argument in Theory §221. The replacement proof itself keeps
+the prescribed start and does not require the restricted graph to be
+primitive. At least one cycle containing J can use shortest translation
+segments, so the restricted language has arbitrarily long words.
+
+3. Exact value for every primitive controller with interchangeable labels
+at the two large-tilt ranges, and at zero tilt in the wide strip.
+
+If t_P-t_N >= L/2, then P is entrywise greater than or equal to N.
+If t_N-t_P >= L/2, the reverse holds. Thus removing the dominated label
+from every translation arc preserves every optimized finite-horizon score,
+for either single or free start of Bob and either start of Alice. Each
+majorization holds for the full original row even before its first
+update. The reduced controller has one translation of step d and the exact
+reflection J. At all reachable times after a free or prescribed first
+step the phase lies in
+  (d Z union (R+d Z) union (-R+d Z)) intersect I.
+It has at most 3(floor(W/|d|)+1) elements. Indeed a free start starts
+at zero and a prescribed first step lands at an endpoint. Reflection
+permutes the cosets and strict clipping returns an endpoint. Exact
+exploration, including actual duration-one gains, reduces the value to
+the largest reachable cycle mean. K field membership, exact closed
+comparisons and a physical eventually periodic maximizing word follow.
+There are O(n_A(1+W/|d|)) states and O(|E_A|(1+W/|d|)) edges. A
+finite graph cycle mean algorithm uses O(states*edges) exact operations.
+The representation of reachable phases by bounded integer coefficients
+gives polynomial bit costs per field operation in the input bit lengths
+and the logarithms of these graph size bounds. This is a pseudopolynomial
+geometric size bound. This high-tilt reduction itself needs no assumption
+W>=L.
+
+For h=0 on W>=L, P and N have the same reward lambda. Every literal
+translation incurs nonnegative clipping loss and every J on I has no
+loss. Give the translation skeleton edges weight lambda and J edges
+weight rho. Every finite controller path can realize that skeleton weight
+as its mean increase from a free Bob start, using the interval cover at
+each translation and exact J. The terminal adjustment is uniformly
+bounded by R/2. The value is exactly the largest cycle mean of this
+original weighted skeleton. A maximizing controller path can be repeated,
+and physical labels are chosen deterministically from the resulting
+rows. The physical label sequence need not be eventually periodic.
+For instance, one vertex with rho<lambda and p/q irrational has no
+periodic label word attaining lambda: any period containing J loses
+strictly by its count, and any pure-translation period has nonzero
+displacement, forcing positive mean clipping loss. Fixed starts follow
+by the same bounded comparison and primitive connectors.
+
+4. Exact value for paired reflections at every moderate tilt.
+
+Suppose Alice's vertices carry signs s(v)=+1 or -1, every J edge
+joins opposite signs, and every translation edge joins two +1 vertices.
+For |h|<=1/2 in the wide strip, the value is the largest cycle mean
+of the ordinary controller graph with translation weight lambda and
+reflection weight rho. The sign condition can be tested by graph
+parity constraints with all translation sites pinned. No cycle
+condition on individual block lengths is required.
+
+In the oriented phase y=s(v)x, a physical J edge leaves y unchanged.
+On translation edges s=+1 throughout, and the bound from part 2 gives
+gain <=lambda+h(y'-y). Every graph path can realize equality
+throughout its translations using the interval cover at each step.
+The sum of the h-term telescopes across all translations and all J
+edges. Its total absolute value is at most |h|W, also uniformly for
+prescribed Alice starts. The free-terminal correction is bounded.
+Cycle means in the physical graph therefore give the exact score rate,
+at all horizons up to uniformly bounded error after choosing a
+maximizing cycle and a fixed connector. The construction chooses
+physical translation labels using the literal phases. K data give a
+terminating exact value and closed comparison even when the physical
+maximizer has no eventual period.
+
+5. A primitive controller outside the earlier length-cycle hypothesis
+with an exact closed threshold, dense optimizing phases and no eventual
+periodic optimal word.
+
+Set p=sqrt(2), q=1, R=5/4, t_P=p/4, t_N=-1/4 and rho=3. Give A a
+translation loop and a translation edge to B. The only J edges are
+B->C and C->A. The loop makes this strongly connected controller
+primitive. The zero-length post-J graph has only C->A and every
+positive-length graph has only A->C. None has a cycle. The signs of (A,B,C) are (+,+,-). Here lambda=0,
+h=1/4, and every complete segment from A back to A has k>=1 translations
+followed by two J edges. The phase after the final J is the phase before
+the first J. Thus along successive circuits, the bound from part 2 gives
+mean gain at most 6 per circuit plus a telescoping h times the
+difference of final and initial phases. Each circuit lasts at least
+three steps. Contributions of a possibly unbounded final translation
+run are bounded by W|h|. There are at most two other reflection rewards
+in a prefix or a suffix. The free terminal correction is bounded as
+usual. The asymptotic value is at most 2.
+
+Choose k=1 always, using A->B with the uncut rotation on the centered
+half-open band of width L. The two J edges restore the orientation and
+agree with the rotation phase at A. Thus the mean gain is 6 per circuit
+up to a bounded telescoping term. The score per physical step tends to
+2 while the phases at A are dense in this band. Part 2 with z=2 gives
+B=15/8 and K=2. The exhibited dense path already keeps k=1. All
+prescribed starts give the same value by the connector and row bounds.
+
+An eventually periodic controller word must contain J to approach 2.
+By shifting the start of its period to A it consists of c>=1 complete
+circuits with total k translations. If k>c, its limiting upper bound is
+6c/(k+2c)<2. If k=c, each circuit has exactly one translation. Let
+D=ap-bq be the displacement of the whole period before overshoots.
+It is nonzero by irrationality since a+b=k>0. Across j repetitions
+the telescoping change of phase is bounded by W and the sum of absolute
+overshoots is at least j|D|-W. With |h|=1/4<1/2, the mean gain is bounded
+by 6jc+h(y-x)-(1/2-|h|)(j|D|-W). After division by total duration the
+bound is strictly below 2. Periodic words that never leave the
+translation loop have limiting upper rate lambda=0. Thus every eventual
+period is suboptimal, including at this strict positive gap above the
+translation baseline. The exact finite duration reduction in part 2
+therefore cannot generally be followed by assuming periodic attainment.
+
+Antecedents and scope. Section 219 supplies the literal score recurrence,
+uniform start comparison and interval rotation. Section 220 supplies
+optimized fixed counts when the entering phase can be chosen. Sections
+224–228 give the length-graph algorithm and onset under additional cycle
+hypotheses. Here the count envelope holds at each fixed incoming row
+and the cutoff works without any length-graph cycle assumption. The
+earlier finite reset-duration cutoff in Continuation I §63 concerns
+excursions between actual strict resets, while part 2 truncates the
+translation-only runs between reflections, even when no strict clip
+occurs. Section 97 supplies general finite reachability and exact
+cycle means after a drift test. Part 3 changes the optimized alphabet
+using entrywise dominance before applying that principle. Beyond the exact slices in parts 3 and 4, general
+nonzero interior tilt at or below lambda and exact evaluation of the
+remaining potentially dense phase control in part 2 remain open here.

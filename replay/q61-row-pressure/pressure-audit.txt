@@ -1,0 +1,385 @@
+INDEPENDENT AUDIT — Q6.1 paired-reflection pressure
+Verdict: APPROVE within the stated hypotheses. No blocking mathematical
+repair is required. The full literal pressure, the irrational qualitative
+limit, the quadratic-field O(1/beta) bound, the critical-graph constant,
+and the matching lower bound on the stated fixture are justified.
+
+Audited inputs and source boundary
+
+The reviewed pressure.txt has SHA-256
+af28b811c3fe52fea857f8184a72023493efad01c1453c89d5370a14946e402d.
+The paired-sign hypotheses and fixture in proof.txt have SHA-256
+385d0de48e56b1d45d295db43d1f8077dd5ea845c2145d3e07fccfd4777b827e.
+Both are in ../q61/. I read the shared checkout
+/Users/macstudio/omega/trureturing-source-theories without mutation.
+Its HEAD equals c5a957637755ccb5119337671879ac03efc33e2c. I also computed
+Git blob hashes from the actual bytes of Continuations I–V and
+replay/q61-width-cap-219/replay.py and compared them with that exact
+commit's tree: all six agree. In particular Continuation V's blob is
+157855965371dfec604e1558526a802145b6ad0a, and Continuation IV's is
+2b39306ce3449245115148726339fbd413cea6dd.
+
+The literal matrices, row conventions, and independent start comparison
+are Theory V (219.1), (219.2), and (219.4). The original game belongs to
+Tom Meyerovitch and Aidan Young, arXiv:2603.21449v1, equation (6) and
+Question 6.1. The audit preserves Alice's whole legal walk followed by
+Bob's whole offline minimum, original physical duration one, and free
+terminal vertices. It does not replace Bob's response by an online policy.
+
+1. Exact score and exact counting object
+
+For a finite incoming row A=(m+x/2,m-x/2), the literal column minima are
+
+  Q(d,t): x'=clip(x+d), m'=m+t-|x+d-x'|/2;
+  J on [-R,R]: x'=-x, m'=m+rho.
+
+The terminal score is m-|x|/2. These are exactly the conditional minima
+over complete Bob paths. In particular an Alice choice based on this
+deterministically computed row is a choice of an original physical word;
+it observes no actual Bob state or response.
+
+Use the signs in proof.txt part 4. Translation edges have source and
+target sign +1; every J joins opposite signs. Thus y=s(v)x is fixed by J.
+Writing t_d=lambda+h*d and z=y+d-y' gives the exact translation identity
+
+  g=lambda+h(y'-y)-c(z),  c(z)=|z|/2-h*z.
+
+With a=1/2-|h| and b=1/2+|h|, a|z|<=c(z)<=b|z|. For a physical word
+from the free Bob row (0,0), put Q=sum c(z), S=sum |z|, and r=lambda
+per translation plus rho per J. The exact whole-word identity is
+
+  F(w)=r+h*y_final-Q-|y_final|/2.                         (A)
+
+More generally the mean changes by r+h(y_final-y_initial)-Q. Since
+|y_final-y_initial|<=W, the manuscript's C0=|h|W+R/2 is valid. It is
+a conservative bound for the actual free row, where y_initial=0.
+
+The skeleton used in A_beta retains every J identity. At a translation
+pair with k P edges and k N edges, a fixed bijection supplies k distinct
+skeleton edges, each with two physical realizations. Given a skeleton
+path sigma and the free initial row, a subset E of its m translation
+positions specifies the exceptional/canonical decisions and therefore
+one unique original physical edge word, including its paired index.
+Conversely each physical word has a unique such description. Hence the
+partition sum is exactly
+
+  Z_n^v(beta)=sum_sigma exp(beta*r(sigma))
+       * sum_{E subset {1,...,m(sigma)}}
+         exp(beta*[h*y_final(sigma,E)-Q(sigma,E)
+                    -|y_final(sigma,E)|/2]).              (B)
+
+There is no maximization over E in this formula and no sum over Bob
+responses after exponentiating. Bob has already been minimized in F.
+Each original Alice edge word occurs once. The inner sum depends only
+on the translation decisions, since interspersed J edges fix y.
+
+In the skeleton adjacency the translation contribution at that pair is
+k*exp(beta*lambda), not 2k*exp(beta*lambda). The missing binary choices
+are exactly the inner sum in (B). J multiplicities are unrestricted and
+remain in the skeleton adjacency. Unequal P/N multiplicities are outside
+this theorem; discarding parallel identities or taking a row envelope
+would not preserve the present partition sum.
+
+2. Existence of pressure and the start conventions
+
+For legal concatenations, restricting any whole Bob path to its segments
+gives F(uv)>=F(u)+F(v). The primitive Alice graph supplies one common
+connector length M from every terminal vertex back to a fixed start v.
+Choose one connector for each terminal. Concatenating k arbitrary
+length-n words from v, with their connectors, is injective because the
+word blocks occupy fixed positions. Every connector loses at most C*M
+for a fixed bound C on the absolute physical payoff entries. A legal
+suffix from v fills every remaining length below n+M, with uniformly
+bounded cost for this fixed n. For beta>=0 this proves, at every long N,
+
+  liminf_N log Z_N^v(beta)/N
+     >= (log Z_n^v(beta)-beta*C*M)/(n+M).
+
+The finite graph and finite payoffs bound log Z_n^v linearly. Let n tend
+to infinity along a limsup subsequence to obtain equality of liminf and
+limsup. Fixed prefix connectors give both inequalities between the
+pressures from different Alice starts. Summing over finitely many Alice
+starts preserves the rate. Theory (219.4) gives, word by word,
+
+  0<=F_fixedBob(w)-F_freeBob(w)<=R+max(p,q).
+
+Thus their partition sums differ by a bounded factor for each fixed
+beta, and all independent start choices have the same pressure. This
+agrees with the already general result in Theory IV Lemma 194.1; the
+manuscript does not need to claim pressure existence as a new result.
+
+3. Exceptional positions really reset to one circle class
+
+At W=L=p+q, theta=y_*=R-p=q-R lies strictly inside [-R,R]. The chosen
+canonical map is P below theta and N at and above theta. Both branches
+are uncut and represent y -> y+p modulo L, including at the tie.
+
+If y<theta, the exceptional N clips to -R with z=y-theta. If y>=theta,
+the exceptional P has output +R and z=y-theta. At y=theta this second
+branch has z=0 and output +R, whereas canonical N outputs -R. Thus
+|z|=|y-theta| exactly, including zero contact. The two endpoint lifts
+are distinct physical phases but the same point of the circle R/LZ.
+Calling the tie exceptional is a coding convention, not a claim of
+strict clipping or of a positive loss.
+
+After an exceptional step, the circle coordinate is [R]. If the next
+exception is ell translation steps later, its input has circle class
+[R+(ell-1)p]. Subtracting theta=R-p gives [ell*p]. Consequently
+
+  |z_next|>=d_ell=dist(ell*p,L*Z).                         (C)
+
+This counts translation steps only. Any number of legal J edges between
+them fixes oriented y and changes neither (C) nor the clock. Even for
+ell=1 the assertion is valid: the actual loss magnitude can be p or q,
+while d_1=min(p,q). The argument needs equality only later, for small
+returns, not for this upper estimate.
+
+4. Renewal upper bound and the qualitative irrational limit
+
+For a fixed skeleton of m translations, (A) bounds relative weights by
+exp(-beta*a*S) after exp(beta*r+beta*C0) is removed. There is one
+no-exception word. For any nonempty exceptional set there are at most
+m possibilities for the first position; dropping its charge increases
+weight. If later successive gaps are ell_1,...,ell_j, then their sum
+is at most m. For gamma>0,
+
+  exp(-beta*a*sum d_ell_r)
+    <=exp(gamma*m)*product_r exp(-gamma*ell_r-beta*a*d_ell_r).
+
+Summing all ordered positive gap sequences, including j=0, overcounts
+the admissible words and gives
+
+  relative total <=1+m*exp(gamma*m)/(1-R_beta(gamma)),
+  R_beta(gamma)=sum_{ell>=1} exp(-gamma*ell-beta*a*d_ell),
+
+whenever R_beta(gamma)<1. The canonical realization of every skeleton
+has Q=S=0 and gives the lower factor exp(-beta*C0). Thus, putting
+T_n^v=(A_beta^n 1)_v, the actual finite partition sums satisfy
+
+  exp(-beta*C0)*T_n^v <= Z_n^v
+    <=exp(beta*C0)*[1+n*exp(gamma*n)/(1-R_beta(gamma))]*T_n^v.
+
+Perron growth of the finite irreducible skeleton now proves
+0<=P(beta)-log spr(A_beta)<=gamma. Constants may depend on beta,
+which is harmless: the horizon limit is taken first.
+
+For each fixed gamma>0, irrational p/q implies d_ell>0 for every
+ell>=1. Dominated convergence, dominated by exp(-gamma*ell), gives
+R_beta(gamma)->0. Taking arbitrary gamma proves P-P_sk->0 without
+any uniform Diophantine hypothesis. This does not assert a rate for
+all irrational data.
+
+5. Badly approximable spacing closes the O(1/beta) estimate
+
+For p,q in Q(sqrt(2)), alpha=p/L is a quadratic irrational. Write
+alpha=(u+v*sqrt(2))/D with integer u,v,D and v!=0. For nearest integer
+j to ell*alpha, the numerator B=ell*u-D*j+ell*v*sqrt(2) is nonzero,
+and its algebraic norm is a nonzero integer. Its conjugate has absolute
+value <=C*ell. Therefore d_ell>=kappa/ell for some kappa>0. Decrease
+kappa to be below L/2 if necessary.
+
+The same bound applied to index differences proves circular separation
+>=kappa/m among rotation points in any block of m consecutive indices.
+The proof correctly uses this spacing in addition to the pointwise
+lower bound; a pointwise estimate alone would not give the claimed
+renewal rate by the displayed argument.
+
+Let m=floor(epsilon*beta), s=kappa/m. Split the circle into its two
+half-circles, assigning boundary points once. On each half, distances
+from zero in a block form an s-separated list. In the first block each
+distance is at least s; later blocks may start at distance zero for an
+upper bound. Summing the two geometric lists gives respectively
+
+  2*exp(-beta*a*s)/(1-exp(-beta*a*s)),
+  2/(1-exp(-beta*a*s)).
+
+Since beta*s>=kappa/epsilon, choose epsilon so the first expression is
+<1/4. With gamma=A/beta, block j>=1 also has damping at most
+exp(-A*j*m/beta). For large beta, m/beta>=epsilon/2; the later blocks
+are therefore bounded by
+
+  [2/(1-exp(-a*kappa/epsilon))]
+     * exp(-A*epsilon/2)/(1-exp(-A*epsilon/2)).
+
+Choose fixed A so this is <1/4. Then R_beta(A/beta)<1/2 for all large
+beta and 0<=P-P_sk<=A/beta. No exchange of an infinite sum with an
+uncontrolled moving cutoff is involved. The same reasoning works for
+any badly approximable alpha; the field hypothesis is sufficient.
+
+6. Finite skeleton and the critical-graph constant
+
+For weights r-V no cycle has positive total. Greatest path weights from
+a new zero-edge source give a finite potential psi satisfying
+
+  s_e=r(e)-V+psi(source)-psi(target)<=0.
+
+Deleting nonpositive cycles reduces the maximum to finitely many simple
+paths. Diagonal conjugation converts exp(-beta*V)*A_beta to the matrix
+with edge weights exp(beta*s_e). It converges entrywise to the adjacency
+A_H of zero-slack edges, with all paired indices and J identities counted.
+A maximal-mean cycle is entirely tight, so spr(A_H)>=1.
+
+The exponentially small entry error also gives an exponentially small
+spectral-radius error even when A_H is reducible: characteristic
+polynomial coefficients differ by O(delta), delta=exp(-beta*Delta),
+where Delta is the least positive loss among negative slacks. At an
+eigenvalue of the perturbed matrix the old polynomial is O(delta).
+Its factorization forces distance O(delta^(1/n_A)) to an old root.
+Apply this to the positive Perron eigenvalue and use entrywise spectral
+monotonicity for the opposite inequality. As spr(A_H)>=1, logarithms
+preserve this exponential bound. If there are no negative slacks, the
+normalized matrix already equals A_H.
+
+Every edge of a maximizing cycle is tight under every feasible potential;
+every tight cycle is maximizing. Changes of potential can only change
+zero-slack edges that do not belong to such cycles. Those edges do not
+affect spectral radius. Hence the claimed constant is well-defined and
+
+  P=beta*V+log spr(A_H)+o(1),
+
+with O(1/beta) error for the specified field data. This uses a full-word
+pressure comparison proved above; it does not assume finite-temperature
+pressure is preserved by a value-only graph reduction. Theory II §150
+explicitly warns against that latter assumption.
+
+7. Matching lower bound on the same three-vertex physical game
+
+At R=(sqrt(2)+1)/2 the parameters give lambda=0, h=1/4, rho=3. The
+skeleton A-loop has reward 0; A->B->C->A has rewards 0,3,3. Thus V=2.
+For example psi(A)=0, psi(B)=-2, psi(C)=-1 makes the three circuit edges
+tight and the A-loop have slack -2. The only cyclic component of H is
+one directed 3-cycle, each edge with multiplicity one, so spr(A_H)=1.
+Equivalently spr(A_beta)=t solves t^3-t^2-exp(6*beta)=0; after dividing
+by exp(2*beta), the root tends exponentially to 1.
+
+The lower bound is a sum over a subset of original words, all following
+the minimal three-step circuit. Starting from the actual free row,
+the fixed prefix P,J,J reaches y=+R at A (P is exceptional at y=0).
+Its duration and score affect no pressure rate at fixed beta.
+
+Let q_j be convergent denominators of alpha=p/L. The estimates
+d_(q_j)<L/q_(j+1)<=L/q_j and d_(q_j)>=kappa/q_j imply
+q_(j+1)<(L/kappa)*q_j. Taking the first q_j>=C*beta supplies two
+successive denominators u=q_j, v=q_(j+1), both in [C*beta,C'*beta]
+for a fixed C'. They are distinct for large beta.
+
+From either literal endpoint, perform ell=u or v circuits, canonical
+at the first ell-1 translations and exceptional at the last. All earlier
+charges vanish. At the last translation the signed difference from
+theta lies in [-q,p] and has circle distance d_ell. Once d_ell<min(p,q),
+it cannot be a representative of magnitude L-d_ell: such a representative
+lies outside [-q,p]. Thus its actual magnitude is exactly d_ell. The
+new state is again a literal endpoint, and its charge is <=b*L/(C*beta).
+This establishes the required equality of circular and physical loss,
+rather than using the upper inequality (C) backwards.
+
+There are two tiles: block lengths (u,v), or (v,u), with the same
+physical duration D=3(u+v). They are different words from either entry
+endpoint: at the earlier of u,v translations, one takes the exceptional
+label and the other takes the canonical label from the same preceding
+literal phase. For concatenations, the first different tile choice is
+therefore detectable from the common preceding word and phase. Fixed
+tile boundaries make all 2^k choices distinct. This argument does not
+identify +R and -R as physical states or assume their words coincide.
+
+Each tile has r=2D and charge <=2*b*L/(C*beta). Identity (A) telescopes
+the h-term over every tile and both J edges, leaving a bounded endpoint
+term independent of k. Therefore at horizons 3+kD,
+
+  P(beta)-2*beta >= [log(2)-2*b*L/C]/D.
+
+Choose C so 2*b*L/C<log(2)/2. Since D=O(beta), this is >=c/beta
+for all sufficiently large beta. Existence of pressure transfers the
+subsequence lower estimate to the pressure itself. Combined with the
+proved upper bound and the exponentially small P_sk-2*beta, this gives
+the claimed Theta(1/beta), for this same physical fixture.
+
+An optional explicit conservative constant follows from alpha=2-sqrt(2).
+If j is nearest to ell*alpha, the integer norm of
+(2*ell-j)-ell*sqrt(2) and the bound on its conjugate give
+||ell*alpha||>1/(4*ell). Thus kappa=L/4 is valid and successive
+denominators have ratio <4. With C=16, take the first q_j>=16*beta;
+then u+v<320*beta and 2*b*L/16<log(2)/2. Consequently, for all
+sufficiently large beta, P(beta)-2*beta >=log(2)/(1920*beta).
+The theorem needs only existence of a positive constant, not this value.
+
+The ground-value and nonperiodicity claims survive at W=L. An uncut
+translation on every minimal circuit gives the irrational rotation and
+dense phases at A, with rate 2. In an eventual period, let c be its
+number of circuits and k its number of translations. If k>c, its rate
+is <=6c/(k+2c)<2. If k=c>0, the nonzero total period displacement
+D0=a*p-b*q forces total absolute overshoot >=j*|D0|-W over j repeats.
+Since a=1/2-|h|>0, this forces strictly positive mean loss. A period
+remaining on the translation loop has rate at most lambda=0. Thus no
+eventually periodic physical word attains 2. A periodic skeleton with
+aperiodic P/N realizations is fully consistent with this statement.
+
+8. Independent exact finite evidence
+
+I inspected and reran ../q61/pressure-replay.py with Python -B and the
+explicit pinned Theory root. Its stdout exactly reproduces the supplied
+pressure-replay-result.json: return denominators 5,12,29,70,169,408;
+distances 3-2sqrt(2), -7+5sqrt(2), 17-12sqrt(2), -41+29sqrt(2),
+99-70sqrt(2), -239+169sqrt(2); and 16 distinct four-tile words with
+single-tile physical duration 297.
+
+I additionally ran a separate in-memory checker. It reused only the
+pinned K class for rational-pair arithmetic and square-test ordering,
+constructed the physical matrices directly from (219.1), and did not
+call either proposed replay's block, raw_step, or word algorithms.
+No floating-point comparisons were used. The independent checks passed:
+
+  * All 339 legal fixture Alice words at lengths 1 through 5, over all
+    three prescribed Alice starts: exact identity (A), its two-sided
+    charge bounds, and the literal free Bob minimum against 16,080
+    complete Bob walks. Both prescribed Bob starts also satisfy (219.4).
+  * 264 consecutive-exception gaps: actual loss >=d_ell, using the
+    translation clock and actual signed phases.
+  * 35,517 physical words at lengths 1 through 6 with two paired indices
+    on A->A, three on A->B, two distinct J edges on B->C, and one on C->A:
+    every skeleton/subset encoding is injective, decodes to the same
+    subset, and has exactly the predicted count, including identities.
+  * Eight endpoint/tie cases: both labels at -R, theta, 0, and +R,
+    including the zero-charge exceptional label at theta.
+  * Twelve exact endpoint-return blocks: both endpoint lifts for each
+    of the six denominators, checking equality of the actual overshoot
+    and circular distance and the complete mean/charge identity.
+  * All 126 binary tile-choice strings for k=1,...,6, using u=29,v=70
+    after the actual free-start P,J,J prefix: exactly 2^k distinct
+    physical words at duration 3+297*k and exact telescoping scores.
+
+These are finite corroboration of the algebra and coding, not substitutes
+for the all-length renewal, Diophantine, and pressure proofs in 1–7.
+
+9. Antecedents, new scope, and execution limits
+
+Theory IV §194 already proves physical pressure existence and start
+invariance for arbitrary primitive graph pairs. Theory I §§67–78 already
+has actual word-pressure/ground-entropy and renewal results on other
+physical fixtures, including its different O(beta^(-1/2)) estimate.
+Theory II §150 already transfers the zero-temperature slope in its
+value reductions while explicitly withholding finite-temperature
+pressure/multiplicity equivalence. Theory V §§219–228 supplies the
+literal centered recurrence, sharp width, and prior exact-value cases.
+The finite weighted-graph critical limit is standard Perron/cycle-mean
+algebra. I found no identical paired-controller exceptional-label
+renewal comparison or this same-fixture Theta(1/beta) result in these
+pinned antecedents. This is a bounded source comparison, not a claim
+of exhaustive external literature priority.
+
+The substantive new implication checked here is the comparison of the
+FULL physical pressure with its paired skeleton at critical width,
+using actual endpoint-class returns, and the matching tile lower bound.
+Scope requires the paired signs, interchangeable equal-multiplicity
+translation labels, |h|<1/2, and W=p+q. No extension to arbitrary widths,
+unpaired reflection controllers, unequal label multiplicities, or a
+universal irrational quantitative rate has been established. The result
+does not solve the arbitrary-input exact algorithm or field-membership
+questions in original Q6.1, or any assertion in Q6.2.
+
+No builds, Lean, Pro/Oracle calls, additional agents, worktrees, repository
+writes, or remote writes were used. No new replay scripts were persisted.
+The sole research output of this seat is this audit.txt. The separately required
+runner result envelope and completion sentinel are administrative outputs
+in the supplied attempt directory. No worktree or temporary research
+materials were created, so none require cleanup.

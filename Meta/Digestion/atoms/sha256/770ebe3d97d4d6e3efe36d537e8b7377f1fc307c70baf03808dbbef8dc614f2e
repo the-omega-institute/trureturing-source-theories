@@ -1,0 +1,10 @@
+**theorem 231.2 (Paired-reflection sign class).** In Convention 229.1 assume $W\ge L$, $|h|\le1/2$, and signs $s(v)\in\{+1,-1\}$ on Alice vertices such that each $J$ edge joins opposite signs and both endpoints of every translation edge have sign $+1$. Then $V$ is exactly the ordinary controller maximum cycle mean with translation weight $\lambda$ and reflection weight $\rho$. Sign feasibility is decidable by parity constraints with all translation endpoints pinned $+1$. No condition on separate block-length graphs is needed. For represented field data this gives terminating exact output in $K$ and all closed comparisons, although a physical maximizing label sequence need not eventually repeat.
+
+*Proof.* In the oriented phase $y=s(v)x$, a physical $J$ fixes $y$ and adds $\rho$. Every translation has $s=+1$ at both ends. The estimate in Theorem 230.1 gives gain at most $\lambda+h(y'-y)$, with equality for an uncut step. The interval cover realizes equality on every prescribed skeleton edge, and the potential telescopes through all translations and all reflections. Starting from free Bob row zero, the resulting terminal term is $hy_n-|y_n|/2\le0$; for the uncut construction it is at least $-(|h|+1/2)R$. Hence, with the same $M_n$ as above,
+
+$$
+M_n-(|h|+1/2)R\le\max_{|w|=n}F(w)\le M_n.
+$$
+
+A maximizing skeleton cycle with a fixed connector gives all-horizon rates up to a bounded correction. Physical labels are chosen from literal computed phases. The same start comparisons finish the proof. This is an elementary explicit certificate in the oriented-potential framework of Continuation III §§180–182, not a new general potential method. $\square$
+
