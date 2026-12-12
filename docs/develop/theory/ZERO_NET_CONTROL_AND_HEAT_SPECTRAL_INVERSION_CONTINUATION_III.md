@@ -1898,3 +1898,143 @@ The proof replaces the Class A separation condition of §109 using the ratio of 
 The mathematical proof and its independent audit have SHA-256 digests `f126b2c3d8cc7b0ecd136442a54f7c7511f33bb406628183de84800029894299` and `ff538ea7303afa6de656d58c22612acc23baa2d908ad412798f93f2080ea5e2a`. Arbitrary early and intermediate mixed ages remain a separate research target.
 
 ## 追加锚（本行以下为增补区）
+
+## 115. One bounded age and three arbitrary late ages
+
+**theorem 115.1 (one bounded age and three arbitrary late ages).** In the same physical $q=3$ network with prior (107.1), fix any finite $M>0$. One bounded normalized age in $(0,M]$ and three arbitrary finite late ages above a sufficiently large fixed $S>M$ give minimax order $\Theta(\epsilon^3)$. If the bounded age is required in $[\sigma_-,M]$ for a fixed $\sigma_->0$, the order is $\Theta(\epsilon)$. Both lower bounds use the same pre-seed prior for every fixed seed and arbitrary measurable causal order. The exact matrix and balanced-current target versions, repeat and stop variants, and any finite additional floor for the late ages remain valid.
+
+Proof. The proof uses §111 for gap-free late triples. The exact fixed-positive-age constraint gives a strictly monotone first moment along the remaining physical fibre.
+
+```text
+ONE BOUNDED EXACT AGE AND THREE ARBITRARY LATE AGES
+
+Use the physical q=3 network, target R_epsilon, and explicit pre-seed prior
+(107.1) of Theory ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_III
+at 68de81b4275c9cbc3232c24d5fa666ec93ff3500. Use the gap-free three-late
+coordinates of heat/proof.txt, with ordinary fixed-time C^1 convergence
+to (l,A,z), A=log w, on the original positive-law prior box.
+
+Claim. Fix any finite M>0. For a sufficiently large late floor S>M,
+one bounded normalized age sigma in (0,M] and three distinct finite
+ages in [S,infinity) have minimax order Theta(epsilon^3) for the DC
+target, with arbitrary measurable causal order and a common-prior
+lower bound for every fixed private seed. If the bounded age is
+required in [sigma_-,M], for any fixed 0<sigma_-<=M, the minimax
+order is instead Theta(epsilon). The constants can depend on M,
+sigma_-, and the fixed physical parameters. Late ages may exceed
+any prescribed finite lower function of epsilon. These results allow
+repeats and stops in the relevant at-most band quotas, and transfer
+to the physical centered matrix and balanced-current target.
+
+Proof. The small-age part is the common-prior Theta(epsilon^3) result
+of heat/proof.txt with cutoff s0. We give the positive-compact
+bounded-age part, then prove the adaptive switch. For any sigma in
+a compact [sigma_-,M] with sigma_->0, keep b as the free node and
+set ideal coordinates theta_sigma=(l,A,z,F(sigma)). In these
+coordinates w=exp A, p=1-w-v, and
+
+ v = [F(sigma)-w exp(-sigma l)-(1-w) exp(-sigma b)] /
+     [exp(-sigma z)-exp(-sigma b)].
+
+The denominator is uniformly positive on the input box and compact
+age interval. The Jacobian in the weight v is this same denominator,
+so the common prior has densities bounded above and below on uniform
+product boxes in the charts. Use the same central physical law as
+(107.1). The theta_sigma centers vary continuously with sigma.
+Choose one b interval and a uniformly small theta_sigma radius so
+that every such product box stays in the original prior interior
+with all weights positive. All inverse chart derivatives are uniformly
+bounded by the displayed formula and compactness.
+
+At fixed sigma and distinct late list the exact four-observation
+coordinate map consists of the three exact transformed late values
+and the raw F(sigma). It is theta_sigma plus an error of uniform C^1
+norm O(1/r), with r the smallest late age, by heat/proof.txt Section 4.
+The exact fibre in each product box is a graph theta_sigma(b) on the
+entire b interval for every inner transcript. The exact map's theta derivative
+matrix has determinant bounded above and below and the derivative of
+theta_sigma(b) is O(1/r). These follow by contraction as in Sections
+5–6 of that proof. A fixed open neighborhood W of the central law
+lies in all the quarter-radius domains by compactness and the uniform
+derivative of the forward chart. Thus the inner-transcript condition
+holds for every allowed age list at every input in W.
+
+At fixed ideal theta_sigma, set d=b-z>0. Differentiation of the
+preserved raw value F(sigma), with w,l,z fixed, gives
+
+ dv/db = p sigma/(exp(sigma d)-1),
+ dM_1/db = p[1-sigma d/(exp(sigma d)-1)],
+
+where M_1=w l+v z+p b. The bracket is strictly positive, uniformly
+over the compact sigma interval and the fixed chart boxes. Here all
+solutions stay inside the physical prior box. On the exact graph,
+the variation of the other chart coordinates contributes O(1/r) to this
+derivative by the bounded chart derivatives and the graph estimate.
+Choose S sufficiently large that dM_1/db is bounded below by a
+positive constant. The uniform expansion R_epsilon=1/a-epsilon
+M_1/a^2+O(epsilon^2) in C^1 shows strictly monotone variation at
+speed at least c epsilon in the exact fibre.
+
+At a fixed seed, chronological coarea applies to all four exact raw
+reads at their final transcript list. All prefixes are submersive
+on the positive-law manifold by the double-zero argument, and all
+points on one fixed-list fibre give the same transcript by induction.
+The query age sigma is determined by the transcript. The invertible
+fixed-list output normalization carries a fibre-constant Jacobian
+factor. Hence on the graph in its restricted prior box the conditional
+density of b is bounded above and below as before. Two separated
+subintervals then yield conditional absolute error at least c epsilon.
+The event is supplied by the fixed positive prior mass of W, not by
+a choice of a law informed by the private seed. The constant estimator
+1/a gives the matching upper order.
+
+For an unrestricted bounded read with sigma in (0,M], if M<=s0
+the small-age result suffices. Otherwise distinguish the transcript
+events sigma<=s0 and sigma>s0. For the latter use compact interval
+[s0,M] as above with S large enough for both regimes. Restrict the
+original prior to the small-age product box in the first event and
+to the sigma-dependent product boxes in the second. More explicitly,
+use original-prior conditional coarea densities on each transcript.
+Their unnormalized restrictions to the designated graph intervals
+have bounded density ratios on those intervals. The total contribution
+of such an interval is weighted by its fibre mass. This conditional
+weighting is valid when the chart changes with sigma, since sigma is
+the same along the fixed transcript. Intersect the fixed quarter-radius
+neighborhood from the small-age chart with W for the compact-age
+charts, producing a positive prior mass neighborhood W0 inside all
+applicable domains. At each transcript produced by W0, the designated
+graph interval contains every preimage in W0. The integrated graph
+interval masses over the two transcript events therefore sum to at
+least pi(W0), for every fixed seed. The small-age conditional error
+is at least c epsilon^3 and the other is at least c epsilon, each
+times its graph interval mass. For epsilon<=1 the sum is at least
+c' epsilon^3. For an explicit mixed-policy bound the two separate
+weights may be retained. They are joint prior masses of measurable
+fibre-interior events, without identifying them with the unrestricted
+probability of either age regime.
+
+The upper strategy sigma=2epsilon/a estimates [1+F(sigma)]/(2a) and
+achieves O(epsilon^3), uniformly over at-most-three-node laws, for
+epsilon small enough that sigma<=M. Simulate repeats from stored
+exact values and pad within each permitted band. If the compact
+bounded interval is a singleton, its one slot is used at that age.
+A fixed countable list of legal late times supplies distinct finite
+fillers. The proof's estimates are uniform as the late floor increases.
+The physical transfers and positivity range are the same as in the
+source theorem. This establishes the stated bounded-plus-late regime.
+
+Scope: the bounded-age cutoff M is arbitrary but fixed. The required
+late floor can depend on M. The proof keeps the original exact system
+and arbitrary chronological selection. It leaves fully mixed counts of
+intermediate ages and the all-positive-age four-query problem unresolved.
+```
+
+$\square$
+
+## 116. Source and scope of the append
+
+The proof uses §111 for gap-free late triples. The exact fixed-positive-age constraint gives a strictly monotone first moment along the remaining physical fibre.
+
+The mathematical proof and its independent audit have SHA-256 digests `c5edc4f5113362d659bce686aa862ea4d53f50f48c06df1398791d3a1e7fca74` and `b266b893f9accba750a01d12853662470766f748931efe248ca9d92610748aab`. The late floor depends on the fixed bounded-age cutoff. General mixed-age four-query policies remain open.
+
+## 追加锚（本行以下为增补区）
