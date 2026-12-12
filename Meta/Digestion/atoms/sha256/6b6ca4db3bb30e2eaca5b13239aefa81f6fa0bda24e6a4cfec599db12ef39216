@@ -1,0 +1,31 @@
+**proposition 219.6 (A wider finite exact fixture).** With one Alice vertex, set $p=1,q=s=\sqrt2,R=9/8,t_P=t_N=1,\rho=99/100$. Thus $\min(p,q)<R<(p+q)/2$. Retaining every playable entry, the matrices are
+
+$$
+P=\begin{pmatrix}3/2&21/8\\13/8&1/2\end{pmatrix},\quad
+N=\begin{pmatrix}1-s/2&17/8-s/2\\17/8+s/2&1+s/2\end{pmatrix},\quad
+J=\begin{pmatrix}423/200&99/100\\99/100&423/200\end{pmatrix}.
+\tag{219.12}
+$$
+
+For free or prescribed Bob start and free terminals, the exact full and pair-restriction values are
+
+$$
+V(P,N,J)=\frac{2799}{2800},\qquad
+V(P,N)=\frac{127}{116}-\frac{2s}{29},\qquad
+V(P,J)=\frac{299}{300},\qquad V(N,J)=\frac{199}{200}.
+\tag{219.13}
+$$
+
+Every pair value is strictly smaller than the full value. At the closed threshold $z=2799/2800$, the full comparison $V\ge z$ is true and every pair comparison is false. The general pair-deletion obstruction is already established by §218; this fixture shows its persistence with genuinely same-sign uncut moves beyond that section's radius hypothesis.
+
+*Proof.* The preserved exact replay explores from physical zero using (219.2). It lists exactly 67 signed states and 201 unit-duration edges, including $-9/8\xrightarrow{P}-1/8$ uncut. In that exact state order it supplies a potential $H$ satisfying $g\le2799/2800+H_j-H_i$ for **every** actual edge $i\to j$. Telescoping with bounded $H$ and the true terminal correction gives the all-word upper limiting bound. The first physical $N$ from zero reaches $-9/8$, retaining its actual clipping loss. There repeat
+
+$$
+\mathtt{PPNPNPPNPNPJPNPNPPNPNPPNPNPNPPNPNPPNPNPJPNPNPPNPNPPNPNPN}.
+\tag{219.14}
+$$
+
+This 56-edge period returns to $-9/8$, with 54 translation letters, two $J$ letters, no strict clip and gain $54+2(99/100)=2799/50$. It gives the matching lower rate at every horizon up to bounded error.
+
+For each literal two-letter restriction, the same preserved output lists all reached states, an upper potential checked on every edge, and an attaining tight physical cycle. The respective state counts are $35,9,5$, and the recorded cycles are $\mathtt{PPNPNPPNPNPPNPNPNPPNPNPPNPNPN}$ from $-9/8$, $\mathtt{PJP}$ from $0$, and $\mathtt{JNJN}$ from $-9/8$. Their native gains are $127/4-2s$, $299/100$, and $199/50$. These phases are reachable, and the cycles and upper potentials prove the remaining equalities. The full-minus-pair gaps are $(5600s-7729)/81200$, $1/336$ and $13/2800$. The first is positive since $2\cdot5600^2=62720000>7729^2=59737441$; the others are positive rationals. Equation (219.4) transfers starts. This certificate uses full scalar gains and physical durations, not a fit to finite sampled words. $\square$
+

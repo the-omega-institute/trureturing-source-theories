@@ -1,0 +1,262 @@
+Independent audit of q61-three-next/proof.txt — 12 December 2026
+Verdict: APPROVE within the stated hypotheses. No substantive mathematical
+gap or incorrect numerical equality was found. Two nonblocking reporting
+clarifications appear below. This is an ordinary mathematical audit with
+independent exact matrix replay, not formal/kernel or official acceptance.
+
+Reviewed proof SHA-256:
+281559d3381c498a999c2d89d4348e441454beee74c68fc7270104fdea349298
+Accepted Theory pin: a96cb6b2dda5d2195d0cfbc398ed4807e2d0c2e1.
+All six cited volumes were read from that exact Git object and their sizes,
+hashes, and local bytes matched the source receipt. The original continuation
+matches the pinned section-218 replay proof byte for byte. The cached primary
+arXiv v1 SHA-256 is
+584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543.
+The primary Section 4/equation (6) and Q6.1 were checked directly in that HTML.
+No latest-version or exhaustive external priority search was performed.
+
+1. Physical objective, starts, resets, and equality
+
+The objective is the primary source's max over Alice's entire legal word,
+then min over Bob's entire legal response. Literal column minima implement
+this ordering with all four transitions available, both Bob terminal states
+free, and unit physical edge duration. No online observation of Bob is used.
+
+For Q(d,t), direct minima give x'=clip(x+d) and
+g=t-|x+d-x'|/2. For J, x'=-clip(x) and
+g=rho-|x-clip(x)|/2. On [-R,R], J is an uncut true reflection with gain rho.
+Only a strict translation clip is a reset; equality at a guard endpoint is
+uncut. The score is always m-|x|/2, including after resets and incomplete
+periods. The scalar is never restarted or discarded.
+
+A prescribed Bob start has an infinite coordinate only before the first
+edge; its first literal matrix row is finite and has difference +/-R. The
+wordwise bound 0 <= W_fixed-W_free <= D, D=R+max(p,q), is correct: change only
+the first edge to the same first destination in a minimizing free-start
+response. This is an actual complete response, not later path splicing.
+Sup-norm nonexpansiveness for finite rows and actual primitive Alice
+connectors correctly transfer limiting rates and periodic tails between
+Alice starts, without claiming identical subsequent phases.
+
+2. Strict finite-width theorem with arbitrary finite Alice
+
+Theorem 1 is valid. In an uncut stretch, let o change sign at J and put y=ox.
+J pauses y, while translations change y by +/-p or +/-q. With L=p+q and
+2R<L, projection of [-R,R] to the L-circle is injective. Every signed
+translation is a forward or backward adjacent index in the orbit of rotation
+by p. Irrational p/q gives an injectively integer-indexed orbit.
+
+The complement of the proper closed projected arc is open and nonempty.
+Density and compactness give a uniform finite N with the first N+1 inverse
+translates covering the circle. Thus every N+1 consecutive indices contain
+a missing index. A path may pause and backtrack indefinitely, but cannot
+cross a missing index. Its component contains at most N coordinates.
+Restoring orientation gives at most 2N signed differences per seed; seeds
+0,+R,-R give the claimed 6N over-cover, uniformly across all strict resets.
+
+This argument does not assume finite uncut duration or monotone rotation
+index. The product with any finite Alice graph is finite. Exploring only
+actual legal labeled edges yields the actual reachable weighted graph.
+Cycle deletion and a reachable maximizing cycle, with an unfinished prefix
+at every horizon, give n*lambda_* +/- O(1). The terminal correction is
+bounded by R/2. Cycle rewards and positive integer lengths prove membership
+in F; exact BFS, comparisons and maximum cycle means are effective for
+represented Q(sqrt(2)). Parallel edges remain distinct. Primitive control
+supports the stated start transfers. Arbitrary rewards cause no problem.
+
+The explicit open-arc coverage search is also effective: translated
+endpoints and the circle cut are in K, and endpoint membership must indeed
+be checked because the covering arcs are open. That check is stated.
+
+3. Sharpness of reachable profiles
+
+For one vertex with P,N,J loops and 2R>=L, the centered band [-L/2,L/2)
+contains the real start zero. The stated P/N policy is addition of p modulo
+L and stays physically uncut, including the branch tie landing at -L/2.
+Its infinitely many distinct phases are actual finite-prefix differences.
+This proves infinitude already at equality, not just above it. It does not
+prove nonmembership or exclude a scalar-value algorithm.
+
+For rational p/q, uncut coordinates lie in bounded intersections of the
+three seed cosets of a common lattice. Reflection and resetting preserve
+a finite union. The rational-ratio extension at all finite radii is sound.
+The finite/infinitude iff is correctly restricted to the one-vertex graph;
+the proof does not assert infinitude for every constrained controller.
+
+4. Wide-region exact reward cap and all-horizon bounds
+
+For one vertex, 2R>=L and |h|<=1/2, put
+h=(t_P-t_N)/L, lambda=(q*t_P+p*t_N)/L,
+rho_c=lambda-2R*|h|. The identities t_P=lambda+hp and
+t_N=lambda-hq hold. For a translation, z=x+d-x' gives
+g-lambda=h(x'-x)+hz-|z|/2 <= h(x'-x).
+For J, rho<=rho_c implies g-lambda<=-2h*x=h(x'-x).
+These inequalities cover every strict clip and all boundary contacts.
+
+Summation from the real zero row gives m_n<=n*lambda+h*x_n and hence
+W<=n*lambda. The actual centered P/N orbit has no clipping, so
+m_n=n*lambda+h*x_n and
+W>=n*lambda-(1/2+|h|)*R for every n, including incomplete words and n=0.
+It follows that V=lambda for rho<=rho_c. The same orbit gives V>=lambda
+for every rho. Prescribed Bob starts have the stated lower bound and upper
+bound n*lambda+D. The upper inequality extends to arbitrary controllers;
+the lower construction and iff correctly retain the one-vertex hypothesis.
+Superadditivity of the free-start maxima and linear bounds establish the
+limit even above the cap.
+
+Sharpness above the cap uses a real reachable periodic witness. For h>0,
+uncut N moves enter the lower band and its irrational P/N rotation finds
+a near -R; uncut P moves enter the upper band and its rotation finds b near
++R. Entering these bands cannot overshoot a physical endpoint because p,q<L.
+For h<0 the endpoint choices reverse. If u takes a to b uncut, then
+u J reverse(u) J returns from a to a: the same letter d takes -x_i to
+-x_(i-1), so no exchange of P and N is needed. Every reflected intermediate
+coordinate stays in [-R,R]. A genuine uncut prefix reaches a from zero.
+
+The return has gain 2k*lambda+2h(b-a)+2rho and length 2k+2. Its excess rate
+is [h(b-a)+rho-lambda]/(k+1), positive after choosing endpoints sufficiently
+near the physical extremes for any rho>rho_c. For h=0, J from zero suffices.
+Repeating the actual return and retaining incomplete periods proves a
+strict lower rate. No virtual phase, reset, Bob restart, or zero-time jump
+is inserted. Thus V=lambda iff V<=lambda iff rho<=rho_c is valid, including
+|h|=1/2 and the closed cap. No arbitrary above-cap value formula is proved.
+
+5. Eventually periodic exclusion
+
+Proposition 2.1 is valid as stated. A continuous period map of [-R,R] has a
+fixed difference, hence a normalized finite row that returns up to scalar
+G. Nonexpansiveness transfers its rate G/period_length to every actual
+finite incoming row. This analytical fixed row is not a claimed reachable
+initial phase in a lower construction.
+
+For |h|<1/2, every strict clip has strictly positive potential loss. For
+rho<rho_c every J has loss at least rho_c-rho>0. A period attaining lambda
+would therefore use only uncut P/N, but a nonempty such period has nonzero
+displacement ap-bq by irrationality. At rho=rho_c and 2R=L with h!=0,
+zero-loss J requires input +R when h>0 and -R when h<0. Successive J steps
+would require displacement respectively L or -L by nonnegative P/N counts,
+which is impossible for irrational p/q. The restrictions are essential:
+no claim is made at h=0 on the cap, at |h|=1/2, or for general wider
+boundary radii. Exact field output and lack of a periodic optimizer coexist.
+
+6. Independent exact replay and all printed numerical claims
+
+Ran both the author program and independent_replay.py with assertions
+enabled, Python isolation and no third-party dependencies. The author
+program was executed with its output location redirected into this audit
+directory; no author file was changed. Its regenerated JSON is byte-for-byte
+identical to the supplied replay-output.json, SHA-256
+4cec6922473fcddc0e8b05fef5f59bf378fddee2bcb4c36d1d2619593789c18c.
+
+The independent program imports none of the author's code. It has its own
+exact rational-pair arithmetic and square ordering and constructs physical
+transitions by literal matrix column minima, with matrices (16) and (19)
+typed directly. It verifies every supplied state, successor, gain, upper
+potential inequality and tight physical cycle, including a literal path
+from zero to the cycle phase. Thus it does not rely on the author's Karp
+candidate computation or clipped scalar implementation.
+
+Alphabet  States  Edges  Exact value                     Attaining length
+PNJ       67      201    2799/2800                       56
+PN        35       70    127/116-2sqrt(2)/29              29
+PJ         9       18    299/300                           3
+NJ         5       10    199/200                           4
+
+All four values, exact strict gaps, all literal entries in (16)/(19), and
+the physical -9/8 --P--> -1/8 same-sign uncut move agree. The full 56-edge
+cycle has 54 translations and two J steps, no strict clip, and gain 2799/50.
+Its actual initial N prefix is a strict clip with mean gain
+25/16-sqrt(2)/2 and terminal score 1-sqrt(2)/2; that loss was retained.
+The PN cycle has two strict clips. PJ's cycle starts at real zero; PN/NJ
+and the full cycle have actual prefix N. Every pair upper potential was
+verified on all edges of its own complete reachable restriction.
+
+The critical example has h=sqrt(2)-1, lambda=2-sqrt(2),
+rho_c=1-sqrt(2), and (1/2+|h|)*R=(3+sqrt(2))/4 exactly.
+At rho=101/100-sqrt(2), the supplied prefix has length 373 and reaches
+a=218-155sqrt(2); u reaches b=359-253sqrt(2). Its 480-step return is
+uncut throughout and has
+gain = 14201/50-2sqrt(2),
+rate = 14201/24000-sqrt(2)/240,
+rate-lambda = -33799/24000+(239/240)sqrt(2) > 0.
+The prefix, return, exact formula (14), and three periods of the same
+whole word for either prescribed Bob start were checked by matrix minima.
+
+Further independent coverage:
+- 384 normal-form matrix cases, including 32 translation contacts,
+  160 strict translation clips, outside-strip inputs, and scalar shifts;
+- 1,089 whole-word/start cases against 37,320 complete Bob walks;
+- 750 literal-matrix cap checks at branch endpoints and intervening
+  midpoints, for critical/wider radii and h positive, negative, zero, +/-1/2;
+- 15,000 physical rotation horizons, 1,001 distinct phases per run,
+  checking both the exact mean identity and finite-horizon bounds;
+- additional actual above-cap returns for R=2 and 4, either sign of h,
+  the closed slope endpoints, and h=0;
+- a constrained primitive two-vertex Alice controller with parallel edges:
+  64/65 reached product states from its two starts, and 726 literal legal
+  paths through horizon five with exact edge-identity/scalar agreement.
+
+These finite checks corroborate the implementation. The universal finite
+width bound, density, arbitrary-controller conclusion, every-real-rho cap,
+and nonperiodicity are justified by the preceding proof audit, not samples.
+
+7. Scope and attribution relative to the accepted pin
+
+Section 218 proves this same centered three-matrix physical family only
+for R<=min(p,q), using magnitude reflections. The new strict range
+min(p,q)<R<(p+q)/2 is nonempty for irrational p/q and permits actual same-sign
+uncut moves. The signed nearest-neighbor argument handles J reversals and
+arbitrary finite primitive control. It extends the family-specific finite
+theorem; it is not a newly discovered general rotation-width principle.
+
+Section 99 already proves a p+q threshold, but for a two-component model
+with orientation-preserving loops and physical switches, not this centered
+J family. Sections 27, 63-65 and 97 supply complementary rotations, scalar
+normal forms, affine upper certificates, start transfer and cycle methods.
+Section 181 already exhibits reflected interior-cap equality without an
+eventually periodic optimizer and uses the same fixed-period/nonexpansive
+proof mechanism. Neither irrational rotations nor nonperiodic exact field
+values are new phenomena here.
+
+The new wide result is the explicit reward half-line
+rho<=lambda-2R*|h| for this centered family at every 2R>=p+q and |h|<=1/2,
+with necessity supplied by actual reachable uncut periodic strict witnesses
+for every above-cap reward. It is a closed specified-cap decision for all
+rho, plus full exact scalar output on the solved half-line. It does not
+solve general interior reflected viability from Sections 180-181.
+
+The wider 67-state example extends three-matrix advantage beyond the narrow
+radius; Section 218 already established the failure of pair deletion.
+Unrestricted field membership, arbitrary three matrices with two-state Bob,
+wide values with arbitrary controllers, and arbitrary exact above-cap
+comparisons remain outside this deliverable. No Q6.2 conclusion follows.
+Original question/paper authorship belongs to Meyerovitch and Young.
+
+8. Nonblocking precision edits and disposition
+
+(a) proof.txt lines 510-513 describe the author replay's literal normal-form
+checks as including critical branch endpoints. Its normal_form_checks()
+actually tests x=-R,-R/2,0,R/2,R. The separate cap test includes the clip
+branch endpoints but uses step(), not literal column minima. Suggested
+wording: "checks literal normal forms on sample rows and verifies cap
+inequalities at every affine branch endpoint." The independent replay here
+also tests actual branch endpoints by literal minima, closing the evidence
+coverage without changing the theorem or the author program.
+
+(b) The broad phrase "Unrestricted Q6.1 ... remain outstanding" can be made
+more precise: unrestricted field membership and the stated two-state
+subproblems remain outstanding, while accepted Theorem 22.1 already proves
+no terminating exact output with decidable zero comparison for its complete
+nine-state Bob family, even with V in K. The next sentence correctly records
+that result and its dimension, so this is a wording clarification, not an
+incorrect deduction or a two-state hardness claim.
+
+No required mathematical fix was identified. Approve the theorems and
+numeric claims with exactly the hypotheses and unsolved regions stated.
+
+All audit writes are in this isolated directory, apart from the required
+runner-owned result envelope and sentinel. No repository edit, build,
+remote post, Oracle call, delegation, package download or worktree was used.
+There are no running audit jobs or disposable temporary trees. The checker,
+logs, exact outputs and this audit are retained as unique verification
+evidence; no other owner's files were touched.

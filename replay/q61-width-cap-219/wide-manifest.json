@@ -1,0 +1,39 @@
+{
+  "pin": "a96cb6b2dda5d2195d0cfbc398ed4807e2d0c2e1",
+  "files": [
+    {
+      "path": "q61-wide-one-vertex-exact-value.txt",
+      "sha256": "5c152cfcc0972ea7fef6b79b7fa844c538315f0904f81191a31fbc81515dfe91",
+      "bytes": 8597
+    },
+    {
+      "path": "q61-wide-exact-replay.py",
+      "sha256": "566e54b4b8e19d4f5a521c6435ebb579f02bae6f28aebc4fa9d2702f7b5ae62a",
+      "bytes": 1638
+    },
+    {
+      "path": "q61-wide-exact-replay-output.txt",
+      "sha256": "453c7bc005af286958ce60d47e32a4e2461de34f8f0760778663bd639ac50c34",
+      "bytes": 94
+    },
+    {
+      "path": "wide-audit/audit.txt",
+      "sha256": "b20664f718dca7cb966efbcd90ebb091afbddb80c94db3ebf833eab055493b19",
+      "bytes": 7967
+    },
+    {
+      "path": "wide-audit/independent_replay.py",
+      "sha256": "d8fb50229ec31bbfa2ac81f2f3bd5b169af697f9940c102c3b386571819f2a73",
+      "bytes": 16143
+    },
+    {
+      "path": "wide-audit/independent-replay-output.json",
+      "sha256": "4969565a7ddf427bafc87b9cf53c57e322effd4f14aaf13a8689bc7595f52648",
+      "bytes": 72258
+    }
+  ],
+  "helper_sha256": "cd9105c95acdb8fca236075f31d9c7e9c18c5e7118c2a5ee83946ecb072e12b9",
+  "dependency": "q61-three-next/replay.py loads the single byte-preserved parent replay.py",
+  "scope": "Unchanged proofs and checks. Portable wrapper reruns full-file author output and unchanged independent numerical functions; historical provenance is retained and source pins independently verified at publication.",
+  "author_replay_comparison_correction": "The earlier console-versus-JSON comparison was invalid; fresh isolated full-file replay establishes byte equality. Exact proof unchanged."
+}

@@ -1,0 +1,51 @@
+**theorem 219.3 (Exact closed reflection cap and physical strict returns).** Suppose $p/q$ is irrational, $2R\ge L$ and $|h|\le1/2$. For every real $\rho$, the literal value exists and
+
+$$
+V=\lambda\quad\Longleftrightarrow\quad V\le\lambda
+\quad\Longleftrightarrow\quad\rho\le\rho_c;
+\qquad \rho>\rho_c\ \Longrightarrow\ V>\lambda.
+\tag{219.6}
+$$
+
+For $\rho\le\rho_c$ and every integer $n\ge0$,
+
+$$
+n\lambda-(1/2+|h|)R\le A_n^{\rm free}\le n\lambda,\qquad
+n\lambda-(1/2+|h|)R\le A_n^{\rm fixed}\le n\lambda+D.
+\tag{219.7}
+$$
+
+Both Bob start conventions have the same value and free terminal vertices. If $p,q,R,t_P,t_N\in F$, the solved value $\lambda$ lies in $F$, even when the comparison allows real $\rho$. For represented $K$ inputs the domain and $V\le\lambda$ tests are exact for every represented $\rho$; on $\rho\le\rho_c$, exact output and every comparison to represented $z\in K$ terminate, including equality. Above the cap only $V>\lambda$ and the corresponding failed closed cap are decided here. No arbitrary above-cap exact value or threshold algorithm is asserted.
+
+*Proof.* For one-vertex Alice, $A_{n+m}\ge A_n+A_m$: after an optimal prefix every row entry is at least its terminal minimum, so monotonicity and homogeneity allow concatenation of two maximizing physical words. Finite entries bound $A_n$ linearly; superadditivity gives a limiting rate for every $\rho$. Equation (219.4) transfers it to prescribed Bob starts.
+
+The definitions give $t_P=\lambda+hp$ and $t_N=\lambda-hq$. For a translation shift $d\in\{p,-q\}$, set $z=x+d-x'$. Then (219.2) gives, including strict clips,
+
+$$
+g-\lambda=h(x'-x)+hz-|z|/2\le h(x'-x).
+\tag{219.8}
+$$
+
+For $J$ and $\rho\le\rho_c$, $g-\lambda=\rho-\lambda\le-2R|h|\le-2hx=h(x'-x)$. Summing from physical $m_0=x_0=0$ gives $W\le n\lambda+hx_n-|x_n|/2\le n\lambda$ for every whole word. This upper inequality also holds wordwise under any controller; the equality construction uses the stated one-vertex graph.
+
+The actual uncut rotation of Corollary 219.2 gives, at every horizon, $m_n=n\lambda+hx_n$ and $W_n\ge n\lambda-(|h|+1/2)R$. It is a predetermined infinite Alice word using only $P,N$, independent of Bob's minimizing path. This proves (219.7) and $V=\lambda$ on the closed half-line, and proves $V\ge\lambda$ for every real $\rho$.
+
+For sharpness, if $h=0$ and $\rho>\rho_c=\lambda$, $J^\infty$ from zero has rate $\rho>\lambda$. If $h>0$, choose $\varepsilon>0$ so small that $h(2R-2\varepsilon)+\rho-\lambda>0$. There is an actual uncut translation prefix from zero to $a\in[-R,-R+\varepsilon)$. To see this at every $R\ge L/2$, repeat $N$ if needed to enter the band $[-R,-R+L)$, then use its irrational rotation ($P$ below $-R+q$, $N$ otherwise). The entry step cannot overshoot $-R$, because $q<L$. Density supplies $a$. From $a$, repeat $P$ if needed to enter $[R-L,R)$, then rotate there to $b\in(R-\varepsilon,R]$. Its entry step cannot overshoot $R$, because $p<L$. Call the resulting uncut word $u$, with $k=|u|$.
+
+The physical word
+
+$$
+B=uJ\operatorname{reverse}(u)J
+\tag{219.9}
+$$
+
+returns from $a$ to $a$ without a strict clip. Reversal reverses the letter order and does **not** exchange $P,N$: the same letter of displacement $d_i$ takes $-x_i$ to $-x_{i-1}$ whenever $x_i=x_{i-1}+d_i$. Hence the reflected intermediate states remain in $I$. Its true duration, gain and rate are
+
+$$
+|B|=2k+2,\qquad G_B=2k\lambda+2h(b-a)+2\rho,\qquad
+\frac{G_B}{|B|}=\lambda+\frac{h(b-a)+\rho-\lambda}{k+1}>\lambda.
+\tag{219.10}
+$$
+
+The actual prefix reaches $a$; repeated $B$ preserves its phase and adds $G_B$ to the scalar. An unfinished period and the terminal minimum change scores by bounded amounts, so this is a strict lower witness for the literal value. For $h<0$, enter the upper band first and choose $a$ near $+R$, then $b$ near $-R$ in the lower band; now $h(b-a)>|h|(2R-2\varepsilon)$, and the same argument works. There is no fictitious reset or Bob restart. Exact ordered iteration finds these finite words for represented data; density proves termination without a uniform short-period assertion near the cap. Together with $V\ge\lambda$, this proves every equivalence in (219.6). $\square$
+

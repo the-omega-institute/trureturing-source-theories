@@ -1,0 +1,6 @@
+## 219. Sharp signed-profile width and the wide centered-reflection cap
+
+This append is prepared against immutable Theory `a96cb6b2dda5d2195d0cfbc398ed4807e2d0c2e1`, after accepted §218. It extends Theorem 218.1 from $R\le\min(p,q)$ to the full strict width $2R<p+q$, and gives a sharp reflection-reward cap in a specified infinite-profile class. Existing text and numbering remain intact. The separate audit report approves the underlying proof within its stated hypotheses, with two nonblocking reporting clarifications incorporated below. This prepared append remains an ordinary mathematical proposal; it has not itself received a separate proof audit or publication acceptance.
+
+The original source is Tom Meyerovitch and Aidan Young, *Rationality and computability of the covering radius for sofic shifts*, [arXiv:2603.21449v1, §4 and equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6), [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1). Alice fixes her **whole** legal walk before Bob minimizes over his **whole** legal responding walk. Both terminal vertices are free. The question asks separately for exact output and field membership; infinite profile reachability alone refutes neither.
+

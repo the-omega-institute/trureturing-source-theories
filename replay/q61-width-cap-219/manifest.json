@@ -1,0 +1,73 @@
+{
+  "pin": "a96cb6b2dda5d2195d0cfbc398ed4807e2d0c2e1",
+  "scope": "Unmodified author proof/checker/output/source receipt/excerpts and separate independent audit/checker/output; numerical replay wrapper verifies exact bytes and certificates without host-specific provenance paths. Original source provenance was separately checked against the exact pin.",
+  "files": [
+    {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-priority-revisit/q61-width-cap-audit/audit.txt",
+      "path": "audit/audit.txt",
+      "bytes": 15127,
+      "sha256": "d458af035b1380aba8c6e3ee4d4e893d347e36e383e17414b2ec78ed26a9111b",
+      "byte_identical": true
+    },
+    {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-priority-revisit/q61-width-cap-audit/independent_replay.py",
+      "path": "audit/independent_replay.py",
+      "bytes": 21354,
+      "sha256": "bab787174f5f438316501ebcd34800782e34d8746ea8235e4b7d29937a909adc",
+      "byte_identical": true
+    },
+    {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-priority-revisit/q61-width-cap-audit/independent-replay-output.json",
+      "path": "audit/independent-replay-output.json",
+      "bytes": 7030,
+      "sha256": "17266a15c397fb265760c94dcbd80737aecbb5e8e1fb6987eba1e89a0c556239",
+      "byte_identical": true
+    },
+    {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-priority-revisit/q61-three-next/proof.txt",
+      "path": "proof.txt",
+      "bytes": 26727,
+      "sha256": "281559d3381c498a999c2d89d4348e441454beee74c68fc7270104fdea349298",
+      "byte_identical": true
+    },
+    {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-priority-revisit/q61-three-next/replay.py",
+      "path": "replay.py",
+      "bytes": 11691,
+      "sha256": "cd9105c95acdb8fca236075f31d9c7e9c18c5e7118c2a5ee83946ecb072e12b9",
+      "byte_identical": true
+    },
+    {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-priority-revisit/q61-three-next/replay-output.json",
+      "path": "replay-output.json",
+      "bytes": 15346,
+      "sha256": "4cec6922473fcddc0e8b05fef5f59bf378fddee2bcb4c36d1d2619593789c18c",
+      "byte_identical": true
+    },
+    {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-priority-revisit/q61-three-next/source-receipt.json",
+      "path": "source-receipt.json",
+      "bytes": 2727,
+      "sha256": "8d78b5462173d3060449522bc412ea994a7e6bb4c2521de544340df0a7309563",
+      "byte_identical": true
+    },
+    {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-priority-revisit/q61-three-next/primary-excerpts.txt",
+      "path": "primary-excerpts.txt",
+      "bytes": 3371,
+      "sha256": "d42229e0a0c7e255232ad02b9b28b3934b804346d449cdaaba117d329be15587",
+      "byte_identical": true
+    }
+  ],
+  "independent_audit": {
+    "status": "APPROVE within stated hypotheses",
+    "reviewed_proof_sha256": "281559d3381c498a999c2d89d4348e441454beee74c68fc7270104fdea349298",
+    "required_mathematical_fixes": 0,
+    "nonblocking_clarifications": [
+      "author normal-form sample rows versus cap branch endpoints",
+      "preserve accepted nine-state exact-output obstruction in unresolved scope"
+    ],
+    "additional_prior_credit": "Section 181 reflected-cap nonperiodicity and fixed-period/nonexpansive mechanism"
+  },
+  "preparation_status": "draft append; no repository write, ingestion, publication, atom IDs, kernel verification or external post"
+}

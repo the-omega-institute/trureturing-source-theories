@@ -1,0 +1,63 @@
+**theorem 220.2 (Complete wide one-vertex value).** Under the setup above, for $a,b\in\mathbb Z_{\ge0}$ put $k=a+b$, $D=ap-bq$ and define
+
+$$
+F(a,b)=k(\lambda-\mu)+hD-\frac{(|D|-W)_+}{2}+\rho-\mu,
+\qquad
+M=\begin{cases}
+\rho-\mu+|h|W,&|h|\le1/2,\\
+\rho-\mu+W/2,&|h|>1/2.
+\end{cases}
+\tag{220.6}
+$$
+
+The literal optimized finite-horizon mean has a limit, the same for free or either prescribed Bob start, and
+
+$$
+V=\mu+\max\left\{0,\ \sup_{a,b\in\mathbb Z_{\ge0}}\frac{F(a,b)}{a+b+1}\right\},\qquad
+V=\mu\ \Longleftrightarrow\ V\le\mu\ \Longleftrightarrow\ M\le0.
+\tag{220.7}
+$$
+
+When $M>0$, find any counts with $m_0=F(a,b)/(a+b+1)>0$ and put $N=\lfloor M/m_0\rfloor$. Then the exact finite formula is
+
+$$
+V=\mu+\max_{\substack{a,b\in\mathbb Z_{\ge0}\\a+b+1\le N}}
+\frac{F(a,b)}{a+b+1}.
+\tag{220.8}
+$$
+
+Every candidate at the cutoff is retained, including all ties. A maximizing count pair supplies the physically reached period of Lemma 220.1. If all six inputs lie in a real subfield $\mathbb F$, then $V\in\mathbb F$. For represented $K=\mathbb Q(\sqrt2)$ inputs, exact output, such an attaining period when $V>\mu$, and every closed comparison $V\ge z$, $V\le z$, $V=z$ for represented $z\in K$ terminate. There is no assumption that $V=\mu$ has a periodic optimizer.
+
+*Proof.* First $F(a,b)\le M$ uniformly. If $|h|\le1/2$, (220.1) gives $\mu=\lambda$, and
+
+$$
+hD-\tfrac12(|D|-W)_+\le |h|W.
+\tag{220.9}
+$$
+
+If $h>1/2$, let $c=h-1/2>0$. Then $\mu=\lambda+cp$ and
+
+$$
+F(a,b)=\rho-\mu-cLb+\tfrac12\bigl[D-(|D|-W)_+\bigr]
+\le\rho-\mu+W/2.
+\tag{220.10}
+$$
+
+If $h<-1/2$, put $c=-h-1/2>0$. Now $\mu=\lambda+cq$ and
+
+$$
+F(a,b)=\rho-\mu-cLa+\tfrac12\bigl[-D-(|D|-W)_+\bigr]
+\le\rho-\mu+W/2.
+\tag{220.11}
+$$
+
+These inequalities also bound every translation-only block of length $k$ by $k\mu+C$, where $C=|h|W$ for $|h|\le1/2$, and $C=W/2$ otherwise.
+
+Let $V_*$ denote the right side of (220.7). Split any whole word from zero into translation blocks followed by $J$, and a final translation-only block. Equations (220.2) and (220.6) bound each completed block by its duration times $V_*$, and the final block by its duration times $\mu+C$. Since $V_*\ge\mu$ and the terminal minimum is at most $m$, every horizon satisfies $A_n\le nV_*+C$. Conversely the actual baseline words give lower limiting rate $\mu$, and every count candidate is an actual periodic-tail rate by Lemma 220.1. Each such tail has a bounded incomplete-period correction at every horizon. Taking the supremum proves existence of the limit and $V=V_*$, without restarting Bob at a block boundary.
+
+Moreover some $F(a,b)>0$ if and only if $M>0$. Necessity follows from $F\le M$. For sufficiency with $|h|\le1/2$, use the empty block if $h=0$. Otherwise $\{ap-bq:a,b\ge0\}$ is dense in $\mathbb R$: arbitrarily large positive multiples of $p$ are dense modulo $q$, and a nonnegative multiple of $q$ supplies the integer correction. Choose $D$ inside $[-W,W]$ sufficiently near the endpoint with sign $h$; then $F=\rho-\mu+hD>0$. For $h>1/2$, take $b=0$ and $ap\ge W$ in (220.10), giving $F=M$ exactly. For $h<-1/2$, take $a=0$ and $bq\ge W$ in (220.11). Thus enumeration by $a+b$ finds a positive witness whenever $M>0$, including arbitrarily small positive margins. The cases $|h|=1/2$ are included in (220.9), not discarded.
+
+If $M\le0$, return $\mu$ directly, including $M=0$. If $M>0$, every length $a+b+1>M/m_0$ has $F/(a+b+1)<m_0$. The finite set in (220.8) contains the witness; it therefore attains the entire supremum. The maximum belongs to the input field. In $K$, rational-pair arithmetic, signs, equality and floors are exact; both the positive-witness search and the finite count cutoff terminate. Lemma 220.1 constructs all its word orderings and reaches exactly; density is used algorithmically only to hit an interval of positive length, and its singleton case is explicit.
+
+Finally the wordwise first-edge comparison (219.4) gives $0\le W_{\rm fixed}(w)-W_{\rm free}(w)\le R+\max(p,q)$, so prescribed Bob starts have the same value. Their actual first row is finite; the same endpoint and band preparations work from its phase. At $V=\mu$ a baseline rotation or saturated constant word suffices, and the precise exclusions of periodic attainment in Proposition 219.4 remain valid. For $|h|\le1/2$, $M=\rho-\lambda+W|h|$ recovers the old closed reflection cap; it is an inherited consequence, while (220.8) supplies the new exact above-cap output. Rational $p/q$ already has a finite exact scoring graph at every radius by Corollary 219.2; the density-based sign criterion here is asserted for the stated irrational case. $\square$
+

@@ -1,0 +1,16 @@
+## 220. Complete exact values for the one-vertex wide centered-reflection game
+
+This sequential supplement follows the unchanged §219 append prepared against Theory `a96cb6b2dda5d2195d0cfbc398ed4807e2d0c2e1`. It extends that batch's solved wide cap to a complete value formula for the same centered matrices with **one Alice vertex and all three independent loops**, including every real reward and every actual strict clip. The above-cap limitations recorded in §219 describe that earlier batch; the present extension is confined to this one-vertex family.
+
+Keep the physical matrices (219.1), complete two-state Bob including both loops, native duration one, and the whole-word offline order. Thus $P=Q(p,t_P)$, $N=Q(-q,t_N)$ and $J=J_\rho$, with $p,q,R>0$, $p/q$ irrational and $W=2R\ge L=p+q$. Rewards $t_P,t_N,\rho$ are arbitrary real numbers, without sign restrictions. From physical zero $(0,0)$ use the literal column minima (219.2), actual difference $x\in[-R,R]$, mean score $m$, and free-terminal score $m-|x|/2$. Either Bob start may instead be prescribed. All letters remain playable outside their uncut guards; a closed guard contact is uncut and a strict clip retains its true loss.
+
+Put
+
+$$
+\lambda=\frac{qt_P+pt_N}{L},\qquad h=\frac{t_P-t_N}{L},\qquad
+\mu=\max\{\lambda,t_P-p/2,t_N-q/2\}.
+\tag{220.1}
+$$
+
+The translation-only baseline $\mu$ is the existing §64 calculation: the uncut irrational rotation attains $\lambda$ in limiting rate, and the constant $P$ and $N$ words attain their saturated rates $t_P-p/2$ and $t_N-q/2$. This use credits the prior two-matrix result.
+

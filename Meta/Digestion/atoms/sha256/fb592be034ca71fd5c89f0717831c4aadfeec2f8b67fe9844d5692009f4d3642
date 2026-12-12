@@ -1,0 +1,27 @@
+**theorem 219.1 (Strict-width finite graph for arbitrary Alice control).** Suppose $2R<p+q$. For arbitrary rewards in $F$ and the arbitrary finite primitive Alice controller just specified, the actually reachable signed scoring graph is finite. The literal offline value $V=\lim_n A_n/n$ is its greatest reachable physical cycle mean, belongs to $F$, and has an eventually periodic legal Alice word attaining its limiting rate. For represented $K$ data an algorithm terminates with the exact value, such a word, and every closed comparison $V\ge z$, $V\le z$, $V=z$ for represented $z\in K$. Either player's start may independently be prescribed or free; both terminal vertices remain free.
+
+*Proof.* Put $L=p+q$. During an uncut stretch start $o=1$, flip $o$ at each $J$, and write $y=ox$. A $J$ leaves $y$ unchanged; $P,N$ respectively change it by $op,-oq$. Thus possible coordinates lie on signed translation paths in $I$, with increments in $\{p,-p,q,-q\}$ and seed $0,+R$ or $-R$. This coordinate argument does not erase any physical edge, duration or reward.
+
+Projection modulo $L$ is injective on $I$ because $2R<L$. The increments $p,-q$ are one forward step of $T(\theta)=\theta+p\pmod L$, and $-p,q$ one backward step. Irrational $p/q$ implies irrational $p/L$, so each seed's orbit is injectively indexed by $\mathbb Z$. The allowed indices are those whose phases lie in the proper closed arc $C=I\pmod L$. Every signed translation path is therefore a path in a subgraph of the nearest-neighbor integer line; it may backtrack, but cannot jump across a missing index.
+
+Let $H$ be the nonempty open complementary arc. Irrational rotation has dense positive orbits: pigeonhole gives a positive power with nonzero signed distance to the identity arbitrarily small, and its successive multiples form an arbitrarily fine circle mesh. The same argument applies to every initial phase. Hence the open sets $T^{-j}H$, $j\ge0$, cover the circle. Compactness gives some finite $N\ge1$ with
+
+$$
+\bigcup_{j=0}^{N}T^{-j}H=\mathbb R/L\mathbb Z.
+\tag{219.3}
+$$
+
+No $N+1$ consecutive indices are allowed. Each connected component has at most $N$ vertices; a stretch from one seed reaches at most $N$ possible $y$ and $2N$ possible $x$. A strict clip begins a new stretch at $+R$ or $-R$. Thus the three seeds give at most $6N$ possible differences, and at most $6N|\mathcal V_A|$ product vertices. This is an over-cover only: actual exploration starts at zero and the actual Alice start, and keeps every legal edge of (219.2), including closed ties and all strict clipping losses.
+
+Let $\lambda_*$ be the largest reachable cycle mean of this finite graph. Each simple cycle has gain in $F$ and positive integer physical duration; their finite maximum belongs to $F$. Cycle deletion bounds every length-$n$ gain above by $n\lambda_*+O(1)$. A path to a maximizing cycle, its repetitions and every unfinished period give $n\lambda_*-O(1)$ at all sufficiently large horizons. The terminal correction is bounded by $R/2$, proving $V=\lambda_*$. Exact breadth-first exploration in $K$ terminates by the proved finiteness; exact finite cycle means and comparisons then terminate. No effective real-field oracle is assumed for arbitrary $F$.
+
+For every nonempty fixed Alice word, replacing only the first edge of a free-start minimizing Bob walk by the edge from a prescribed start to the same first destination gives
+
+$$
+0\le W_{\rm fixed}(w)-W_{\rm free}(w)\le D,
+\qquad D=R+\max(p,q).
+\tag{219.4}
+$$
+
+This uses completeness and same-column row differences, and changes no later edge. Alternatively explore the actual post-first-edge rows. For finite incoming rows, $\|T_wA-T_wB\|_\infty\le\|A-B\|_\infty$ by monotonicity and additive homogeneity. Fixed primitive Alice connectors and this nonexpansiveness transfer limiting rates and periodic tails between her starts, with a bounded score change and fixed time change. Free starts are a finite maximum. No online or spliced Bob response is introduced. $\square$
+

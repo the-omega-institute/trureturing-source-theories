@@ -1,0 +1,13 @@
+**corollary 219.5 (Critical exact value and a 480-step above-cap certificate).** Put $s=\sqrt2$, $p=1$, $q=s$, $R=(1+s)/2$, $t_P=1$, $t_N=0$. The three matrices are
+
+$$
+P=\begin{pmatrix}3/2&2+s/2\\1+s/2&1/2\end{pmatrix},\quad
+N=\begin{pmatrix}-s/2&1/2\\1/2+s&s/2\end{pmatrix},\quad
+J_\rho=\begin{pmatrix}\rho+(1+s)/2&\rho\\\rho&\rho+(1+s)/2\end{pmatrix}.
+\tag{219.11}
+$$
+
+For every real $\rho\le1-s$, $V=2-s$ and $n(2-s)-(3+s)/4\le A_n^{\rm free}\le n(2-s)$ for every $n\ge0$, with the prescribed-start bounds of (219.7). Infinitely many actual profiles are reached and no eventually periodic word attains this value, including at $\rho=1-s$. For every real $\rho>1-s$, $V>2-s$. At $\rho=101/100-s$, the exact replay gives a physically reached uncut return of 480 steps, using all three letters, whose rate exceeds $2-s$ by $-33799/24000+(239/240)s>0$.
+
+*Proof.* Here $h=s-1\in(0,1/2)$, $\lambda=2-s$ and $\rho_c=1-s$; apply Corollary 219.2, Theorem 219.3 and Proposition 219.4. For the finite certificate the preserved replay output records the exact prefix, translation word $u$ of length 239 and period $uJ\operatorname{reverse}(u)J$. Its actual phases are $a=218-155s$, $b=359-253s$, its gain is $14201/50-2s$, its rate is $14201/24000-s/240$, and its strict-clip count is zero, both along the prefix and return. The program checks closure, true gain and positive gap using rational-square order. The general strictness for every positive excess is supplied by (219.9)–(219.10), not by this single finite certificate. $\square$
+
