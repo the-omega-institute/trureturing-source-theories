@@ -1,0 +1,503 @@
+**theorem 125.1 (physical parity refinement and the matched collective floor).** The original global nine-bit parity instrument changes the fixed-Haar floor by at most a factor $512$ in either direction for every native segmentation. This gives a matched dense mixed-length counterfamily with the same parent gap and a matched worst-prior exponent on the stated family.
+
+Proof.
+
+```text
+MATCHED GLOBAL-PARITY FLOOR ON EVERY SEGMENTATION OF THE EXISTING
+POSITIVE-REAL INJECTIVE MPS; A DENSE ODD/EVEN MINIMAX COUNTERFAMILY
+
+12 December 2026. Repository-derived research, not an external priority
+claim. Author: this Codex attempt. No additional investigator, Lean run,
+repository change, external message, or official acceptance is asserted.
+
+0. RESULT AND THE ORIGINAL-OBJECT BOUNDARY
+
+The original nine-tensor transition model M(W,delta), r=1/75, is NOT
+proved to violate or satisfy its remaining E_pair(h)+s target here.
+In particular, neither the explicit beta=1/40000 test of Continuation
+III Section 123 nor its source-bearing slice in Sections 121-122 settles
+that model's full inverse problem. Its mother-gap lower bound 41/81
+and its original coefficient cutoffs must not be imported into the
+different family considered below.
+
+The broad implication from positive real injectivity and a fixed gapped
+parent to the pair-rate small-floor bound is already disproved by
+Continuation II Sections 112-113. This note advances precisely that
+EXISTING physical family, without altering its tensors, input, radius,
+priors, parent, or segmentation law. Section 113.1 explicitly leaves its
+dense parity floor unevaluated because the actual parity-sector masses
+are nonuniform. We evaluate it, including arbitrary odd/even lengths,
+singletons, all endpoints, and the ONE global nine-bit parity memory.
+
+The new elementary input is a sharp finite comparison under a bounded
+refinement of the common ancillary sectors. With all global masks kept,
+
+  F_un(q)/512 <= F_par(q) <= 512 F_un(q)                 (A)
+
+for every finite true supply and every q>0. We do not assign uniform
+masses to the parity sectors. This gives the same exact exponent as
+the unpinched formula of Section 113, uniformly in segmentation and s.
+
+As a concrete dense parity-mixed consequence, on the unchanged Section
+112 family with p=1/100, a=1/20, and true supply (1,2)^n, T=3n, there is
+a fixed s in (0,E_pair) with
+
+  -log F_H,par(exp(-sT)) = (E_coll+s)T + O(log(T+1)),
+  E_pair = log(2500/9), E_coll = log(4900/37),
+  E_pair-E_coll = log(925/441) > 0.                    (B)
+
+This is an actual physical floor, with exact eigenvalues and source,
+not a selected ridge or a bound on a restricted receiver. The full
+two-sided continuous O(2) minimax error has matched exponent E_coll,
+attained by an actual real POVM. At this s the supremum of the floor
+over ALL independent Borel priors has the SAME matched exponent as
+the fixed full-Haar floor in (B). Thus this separation includes both
+the fixed-prior and the uniform-prior upper-bound quantifiers, on this
+family. It does not assert equality for each arbitrary prior pair.
+
+There are also genuinely dense consecutive-length odd/even examples
+at arbitrarily small fixed positive s, with a fixed contrast in each
+example. All have the same transfer channel and exact parent gap 1.
+
+1. SOURCES, EXACT PIN, AND WHAT IS REUSED
+
+All Theory reads use ONLY exact git show at
+
+  76ca6c4407f9c84018dc285f5530da5e08b615aa
+
+in /Users/macstudio/omega/trureturing-source-theories, with
+GIT_OPTIONAL_LOCKS=0 and GIT_NO_LAZY_FETCH=1. Full source bytes and
+SHA-256 hashes are preserved in sources/provenance.json and four .txt
+snapshots in this research directory. The manuscripts are
+docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md and
+its CONTINUATION_I, CONTINUATION_II, CONTINUATION_III volumes.
+
+The following are credited suppliers, not new claims:
+
+* Base Sections 1,14-17,45-48,57-61 and I Theorem 86.2 give the original
+  physical problem and its precise relation to minimax error. On each
+  specified B=o(T) supply sequence at a fixed h, the full remaining
+  fixed-Haar band is equivalent to a rate-E_pair Haar ridge bound and
+  to the original full-family minimax exponent E_pair. If proved, that
+  result transfers uniformly to arbitrary independent priors, including
+  moving priors. It is not a matching statement for every prior pair,
+  nor a remainder uniform over all sparse supply sequences. Some small-s
+  intervals are already covered at each h, and the complete band is
+  covered at sufficiently small h. No new original-model converse is
+  supplied by a failure of a chosen receiver or an enlarged support.
+* II Sections 112.1-112.6 construct the positive-real dimension-45
+  family, compute its kernels, exact Haar/minimax error and E_coll,
+  and prove identical transfer and parent spectra. Proposition 112.8
+  gives its actual global edge-parity masses and sparse obstruction.
+* II Theorem 113.1 and Proposition 113.2 compute the UNPINCHED floor
+  uniformly for every segmentation density. Section 113.1 explicitly
+  says no dense parity-floor formula is inferred there.
+* III Sections 121-124 concern the original nine-tensor model. Section
+  123 gives a genuine beta-rate POVM for all sparse supplies, not an
+  E_pair-rate result. Section 124 still leaves its full small-s target
+  open. These statements are compatible with this note.
+
+The archived Requests #1241 record at the pinned path
+replay/mps-filtered-rate-120/sources/requests-1241.json was read to
+check that original sectors, common floors, two full mixtures and
+independent priors cannot be dropped. This is an archived source read,
+not a claim about the current external issue status.
+
+No theorem below silently changes the original model into the lift.
+The word "family" below means exactly the already-published Section
+112 lift. The specific progress is the full parity-refined exponent,
+its dense odd/even consequences and the matched worst-prior floor.
+
+2. UNCHANGED POSITIVE-REAL PHYSICAL FAMILY
+
+Use p=1/100, 1/25<a<99/100 and F=a+p. In R^5 put
+
+  e=(1,1,1,0,0)/sqrt(3), u=(1,-1,0,0,0)/sqrt(2),
+  v=(1,1,-2,0,0)/sqrt(6),
+  x=(sqrt(a+91/100)+sqrt(99/100-a))/2,
+  y=(sqrt(a+91/100)-sqrt(99/100-a))/2,
+  c_0=e/5+x e_4+y e_5, c_1=e/5+y e_4+x e_5,
+  psi_delta(theta)=c_delta+(u cos(theta)+v sin(theta))/10.
+
+These are the SAME vectors as (112.1). They have unit norm and all
+five coordinates are positive: x>y>0 and the first three coordinates
+are at least 1/(5sqrt(3))-sqrt(2/3)/10>0. Their kernels are exactly
+
+  <psi_delta(theta),psi_delta(phi)>=1-p+p cos(phi-theta),
+  <psi_0(theta),psi_1(phi)>=a+p cos(phi-theta)>0.         (2.1)
+
+The least two-class squared vector distance is 2(1-F)>0, independent
+of T and segmentation. Thus the contrast is fixed inside each example;
+the counterexample does not collapse the hypotheses as T increases.
+
+Rotation U_theta acts on span(u,v) and fixes its orthogonal complement.
+Reflection fixing u and negating v sends theta to -theta, so each
+circle is the orbit under the FULL continuous O(2). The two hypothesis
+frames vary independently. If frames are labelled by both orientations,
+their two half-Haar masses push forward to the same probability-Haar
+circle; no additional distinguishable orientation register is provided.
+
+The unchanged bond-three physical tensors (site dimension 45) are
+
+  T_delta,theta^(j,i,k) = psi_delta(theta)_j |i><k|/sqrt(3).
+                                                               (2.2)
+
+Every matrix unit has a positive coefficient, hence length-one
+injectivity. The transfer is exactly E(X)=Tr(X)I_3/3, independent of
+delta and theta. By II Theorem 112.6 the two-site support-complement
+parent has exact gap 1 and the entire same spectrum for all parameters.
+For clarity the mechanism is elementary: its seam support projectors
+are P_t P_(t+1) Q_t, where P_t=|psi><psi| and Q_t is the Bell-seam
+projector on distinct virtual halves. These projectors commute. A
+single excited seam with all onsite P's satisfied has energy one;
+any violated onsite P forces an incident seam penalty. A site unitary
+carrying psi to a reference vector conjugates the complete parents.
+These facts do not depend on the true block segmentation.
+
+For ANY prescribed positive lengths S=(ell_1,...,ell_B), sum ell_b=T,
+the stationary supplied state after fixed regrouping is exactly
+
+  |psi_delta(theta)><psi_delta(theta)|^tensor T tensor tau_S,
+  tau_S = direct_sum_z r_B |beta_z><beta_z|,
+  r_B=9^(-B), ||beta_z||=1, #z=9^B.                    (2.3)
+
+Here z retains both ordered endpoints of EVERY true block. The
+stationary amplitude on a legal edge path tuple is 3^(-(T+B)/2).
+There are 3^(T-B) paths at fixed endpoints, so its mass is exactly
+r_B, including for singleton and odd-length blocks. There is one
+common angle over all sites and true blocks under each hypothesis;
+there is no resampling or boundary reset.
+
+3. THE ACTUAL GLOBAL PARITY INSTRUMENT AND EXACT SPECTRA
+
+Measure the nine aggregate directed-edge counts modulo two, with ONE
+memory shared through the entire true supply. It acts only on the
+common edge factor in (2.3). For an actual path tuple let n_ij count
+its transitions j->i. Define
+
+  w_z,epsilon = 3^(-(T+B)) sum_(n mod 2=epsilon) N_z(n),
+  pi_z,epsilon = w_z,epsilon/r_B.                       (3.1)
+
+Only legal path tuples with the prescribed lengths and endpoints enter
+N_z. For each fixed z, pi_z,epsilon>=0 and sum_epsilon pi_z,epsilon=1.
+There are at most k=512 nonzero terms. They need not be equal. Zero
+sectors are absent; no nonzero sector is normalized as an experiment.
+The instrument projects beta_z to mutually orthogonal mask vectors.
+Writing their normalized versions beta_z,epsilon, the new common
+trace-one ancillary state is exactly
+
+  tau_S,par = direct_sum_(z,epsilon)
+                         w_z,epsilon |beta_z,epsilon><beta_z,epsilon|.
+                                                               (3.2)
+
+Equations (3.1)-(3.2) work for any combination of odd/even lengths and
+for odd or even T. In particular an all-even mask need not exist. We
+retain ALL realizable masks rather than postselecting one.
+
+For the five-coordinate factor use the physical Fourier decomposition
+
+  psi_delta(theta)^tensor T = sum_(m=-T)^T v_delta,T,m exp(i m theta),
+  P_T(m)=[z^m](1-p+(p/2)(z+z^-1))^T,
+  R_T(m)=[z^m](a+(p/2)(z+z^-1))^T.                     (3.3)
+
+Orthogonality of distinct charges under U_theta and (2.1) give the
+literal identities
+
+  <v_delta,T,m,v_delta,T,n>=1_(m=n)P_T(m),
+  <v_0,T,m,v_1,T,n>=1_(m=n)R_T(m).                    (3.4)
+
+There is no discarded phase. Positivity of these particular exact
+coefficients follows from (2.1), not an absolute-value replacement.
+Full Haar under each hypothesis gives rank-one mass P_T(m) on its own
+normalized vector in charge m, with overlap R_T(m)/P_T(m).
+
+Consequently, in every ACTUAL nonzero physical sector (z,epsilon),
+the positive eigenvalues on both sides are w_z,epsilon P_T(m) and
+the actual cross source is w_z,epsilon R_T(m). Thus the full parity
+floor with the literal common q is exactly
+
+  F_par(q)=sum_(z,epsilon,m) w_z,epsilon^2 R_T(m)^2
+                            [q/(2 w_z,epsilon P_T(m)+q)]^2.      (3.5)
+
+The unpinched formula is
+
+  F_un(q)=sum_(z,m) r_B^2 R_T(m)^2
+                            [q/(2 r_B P_T(m)+q)]^2
+          =r_B sum_m R_T(m)^2[q/(2r_BP_T(m)+q)]^2.       (3.6)
+
+All these are actual state eigenpairs and unnormalized physical sector
+masses. There is no class-wise replacement covariance, Fourier-index
+substitution for a small eigenvalue, or unphysical density/input.
+
+4. NEW FINITE REFINEMENT LEMMA
+
+LEMMA. Let r,q>0, P>=0 and pi_1,...,pi_j>0 with j<=k and sum pi_i=1.
+Then
+
+ (1/k) r^2/(2rP+q)^2
+       <= sum_i (r pi_i)^2/(2r pi_i P+q)^2
+       <= k r^2/(2rP+q)^2.                            (4.1)
+
+PROOF. Since pi_i<=1, each denominator is at most 2rP+q. The sum is
+at least r^2 sum_i pi_i^2/(2rP+q)^2, and Cauchy--Schwarz gives
+sum_i pi_i^2>=1/j>=1/k. For the upper bound the map t->t/(2Pt+q)
+is increasing for t>=0 (its derivative is q/(2Pt+q)^2). Each summand
+is therefore at most r^2/(2rP+q)^2; there are at most k. QED.
+
+The constants are optimal for such refinements: at pi_i=1/k the
+ratio of the middle expression to r^2/(2rP+q)^2 tends to 1/k when
+q/(rP)->infinity and to k when q/(rP)->0.
+
+Apply (4.1) for each z,m with r=r_B, P=P_T(m), multiply by the
+nonnegative R_T(m)^2 q^2, then sum. This proves (A). Its constants
+are independent of T, B, lengths, endpoints, masses and q, even when
+some actual masses are exponentially small. No lower bound on the
+smallest positive w is needed. In particular there is no need to
+pretend that all mask masses are r_B/512.
+
+The common-ancilla premise is essential. This argument does not apply
+to general pinching of two different signal states, or to the original
+nine-tensor mask instrument, which acts on the signal itself.
+
+5. MATCHED FLOOR EXPONENT FOR EVERY PARITY-MIXED SEGMENTATION
+
+Put c=p/F, zeta_T=(B/T)log 9, and define
+
+  M_q(t)=1-q+q cosh t,
+  I_q(x)=sup_t {x t-log M_q(t)}, |x|<=1,
+  J(u)=min_(0<=x<=1) {2I_c(x)+2(u-I_p(x))_+}.
+
+THEOREM. For the actual parity-refined physical states, simultaneously
+for every T>=1, prescribed positive true lengths summing to T, and
+every s>=0,
+
+  -log F_par(exp(-sT))
+     = T[zeta_T+E_pair+J(s-zeta_T)] + O_a(log(T+1)),
+  E_pair=-2log F.                                     (5.1)
+
+The error constant depends only on the fixed a. It is uniform in s,
+all segmentations (1<=B<=T), and all their odd/even arrangements.
+If B/T->beta, the limit is beta log9+E_pair+J(s-beta log9). With no
+limit of B/T the finite form (5.1) remains valid. The global parity
+measurement changes the logarithm by at most log512, by (A).
+
+PROOF OF THE INHERITED UNPINCHED RATE, INCLUDED TO SPECIFY ITS INPUT.
+For any fixed 0<q<1 the three step probabilities (q/2,1-q,q/2) are
+positive, and the method of types gives, uniformly for |m|<=T,
+
+  log P_q,T(m)=-T I_q(m/T)+O_q(log(T+1)).               (5.2)
+
+Indeed a type has mass exp(-TD) within factors (T+1)^3, and there
+are at most (T+1)^3 types. The constrained entropy minimum at mean
+m/T is I_q(m/T), including the endpoint tilts. For m>=0 round the
+optimal minus count down, set n_+=n_-+m and n_0=T-2n_--m, and exchange
+signs for m<0. This is feasible and changes each count by at most two.
+The x log x modulus at zero pays only O(log(T+1)) in TD. This proves
+the uniform lower bound as well as the upper one.
+
+Here R_T(m)=F^T P_c,T(m), so its square has exponent
+E_pair+2I_c(m/T). With q_floor=exp(-sT), the square of the last factor
+in (3.6) has logarithm
+
+  -2T(s-zeta_T-I_p(m/T))_+ + O_p(log(T+1)).            (5.3)
+
+This follows from 0<=log(1+exp h)-h_+<=log2 and (5.2), keeping the
+literal factor 2r_BP_T(m). Its error is independent of s and B.
+There are 2T+1 positive terms. Taking their largest term gives the
+minimum over m/T. The entropy modulus also bounds the change of I_q
+under grid rounding by O_q(log(T+1)/T), uniformly up to |x|=1.
+Multiplication by r_B in (3.6) adds zeta_T. This proves (5.1) first
+for F_un, exactly as credited in II Theorem 113.1. Then (A) proves
+it for F_par. This last step is the new parity conclusion. QED.
+
+For a closed formula let L_p=I_p(1)=log(2/p). Then
+
+  J(u)=0                                      if u<=0,
+       2 I_c(x_u), I_p(x_u)=u, 0<x_u<1        if 0<u<L_p,
+       2 I_c(1)+2(u-L_p)                     if u>=L_p. (5.4)
+
+To check the minimization, the tilted mean
+q sinh t/(1-q+q cosh t) strictly increases with both t>0 and q.
+Thus I_c'(x)<I_p'(x) on (0,1). The objective decreases to x_u and
+increases after it on the middle branch; the endpoint branches follow
+directly. In particular the full parity floor rate equals
+zeta+E_pair for s<=zeta and 2s-zeta for s>=zeta+log200.
+These are exponent formulas, not exact finite formulas with fake
+uniform parity-sector masses. The exact finite formula is (3.5).
+
+6. ACTUAL POVM, MINIMAX QUANTIFIERS AND EXACT ENERGY
+
+Define A_0 and A_1 as the two full-Haar averages on the five-coordinate
+T-site signal. In charge m these are two unnormalized pure states of
+equal mass P=P_T(m) and overlap R/P. Their Helstrom error contribution
+is (P-sqrt(P^2-R^2))/2. Hence
+
+  e_T=(1/2)sum_m [P_T(m)-sqrt(P_T(m)^2-R_T(m)^2)],
+  K_T=sum_m R_T(m)^2/(2P_T(m)),
+  K_T/2 <= e_T <= K_T.                               (6.1)
+
+Take the Helstrom effect of A_0-A_1 (with fair decision on its kernel),
+equivalently the charge-block two-vector Helstrom effects. It is an
+ACTUAL POVM on the physical signal. Tensor it with identity on the
+edge ancilla, or apply it following the genuine parity instrument.
+All input matrices and A_0-A_1 are real, so this effect can be chosen
+real in the physical basis. Conjugate charges m,-m can be grouped.
+
+Average over O(2), and then average the effect with I-S^tensor T E S^tensor T,
+where S swaps coordinates 4 and 5. This preserves Bayes optimality,
+makes the error constant throughout each full circle and makes the
+two classwise errors equal. Both errors are e_T. The Haar Bayes lower
+bound holds for any test, including a test using the ancillary factors.
+The common ancillary state can be discarded and re-adjoined by
+channels, so it does not improve that lower bound. Thus, EXACTLY,
+
+  inf_(physical binary POVMs) max{
+      sup_(O(2) null frame) error_0,
+      sup_(O(2) alt frame) error_1} = e_T.              (6.2)
+
+This holds at every T and segmentation, before and after the parity
+instrument, not merely for a restricted charge receiver. Class labels
+have equal Bayes weights 1/2. Frames are not restricted to a prescribed
+least-favorable pair.
+
+There is an additional exact identity: the physical Sylvester energy
+is K_T before and after parity, since a sector of mass w contributes
+w R_T(m)^2/(2P_T(m)) and sum_(z,epsilon)w=1. It is homogeneous of
+degree one in the common ancillary eigenvalues. The floor is not,
+which is why Section 4 was required.
+
+The matched exponent (II Theorem 112.3) is
+
+  log e_T=-E_coll T+O_a(log(T+1)),
+  E_coll=-log f,
+  f=F^2                         if F>=1/2,
+    p/2+a^2/(1-2p)             if F<1/2.               (6.3)
+
+For completeness its scalar saddle is as follows. Using (5.2) in
+K_T gives exponent E_pair-max_x{I_p(x)-2I_c(x)}. For F<1/2 the maximum
+is at
+
+  cosh y_*=(1-2p)/(2a),
+  x_*=p sqrt((1-2p)^2-4a^2)/(2a^2+p(1-2p)),
+  s_*=I_p(x_*)=2x_* y_*-log M_p(2y_*).                (6.4)
+
+Indeed x_*=M_c'(y_*)/M_c(y_*)=M_p'(2y_*)/M_p(2y_*), and the derivative
+of I_p-2I_c changes from positive to negative there. Cancellation of
+the linear Legendre terms gives
+(a+p cosh y_*)^2/M_p(2y_*)=p/2+a^2/(1-2p). If F>=1/2 the maximum
+is at zero. For F<1/2,
+
+  E_pair-E_coll=log(f/F^2)>0,
+  f-F^2=p[2a-(1-2p)]^2/[2(1-2p)].                    (6.5)
+
+For ANY independent Borel priors (fixed or supply-dependent), use the
+SAME minimax test in (6.2). Its error for each mixture is e_T, so the
+any-effect energy bound gives K_pi<=2e_T. The elementary scalar
+inequality (x+q)^2>=4xq gives
+
+  F_pi,par(q)<=q K_pi,par/4<=q e_T/2.                 (6.6)
+
+The common ancillary-state argument applies for these priors too.
+Only the exact Haar floor, not arbitrary-prior floors, is given by
+(3.5). Equation (6.6) is uniform over all such independent priors.
+
+7. AN EXACT DENSE ODD/EVEN EXAMPLE AND A MATCHED WORST-PRIOR FLOOR
+
+Fix a=1/20 once and for all, so p=1/100, F=3/50 and c=1/6. Prescribe
+S_n=(1,2,1,2,...,1,2) with n pairs BEFORE any observation. Then
+T=3n, B=2n and zeta=(2/3)log9. The global parity memory crosses every
+true boundary without reset, and all endpoints and realizable masks
+are kept. The singleton factor is the actual stationary edge factor
+of (2.3); it is not an independently chosen signal preparation.
+
+The saddle constants from (6.4) simplify EXACTLY to
+
+  x_*=3sqrt(66)/37,
+  y_*=log((49+6sqrt(66))/5),
+  M_p(2y_*)=1813/625,
+  s_*=6sqrt(66)y_*/37-log(1813/625),
+  E_pair=log(2500/9), E_coll=log(4900/37).
+
+Set s=zeta+s_*. Certified outward bounds in replay.json include
+
+  2.85156790 < s_* < 2.85156791,
+  4.31638429 < s   < 4.31638430,
+  5.62682143 < E_pair < 5.62682144,
+  4.88607257 < E_coll < 4.88607258,
+  0.74074886 < E_pair-E_coll < 0.74074887.
+
+In particular 0<s<E_pair. At u=s_*, (5.4) is attained at x_*, and
+the saddle identity is E_pair+2I_c(x_*)=E_coll+s_*. Consequently
+
+  -log F_H,par(exp(-sT))
+     =(zeta+E_coll+s_*)T+O(log(T+1))
+     =(E_coll+s)T+O(log(T+1)).                         (7.1)
+
+The proposed E_pair+s bound fails by the fixed positive exponential
+gap log(925/441), approximately 0.740748862. The true matched floor
+rate is approximately 9.202456862, whereas the target is approximately
+9.943205724. This is a lower AND upper result for the complete actual
+floor, not just nonemptiness of an obstructing band.
+
+Combining the Haar lower half of (7.1) with (6.6) gives the stronger
+quantifier statement
+
+  -log sup_(independent Borel priors pi_0,pi_1)
+          F_pi,par(exp(-sT))
+      =(E_coll+s)T+O(log(T+1)).                        (7.2)
+
+The supremum can allow moving priors. A single fixed pair of full-Haar
+priors supplies the lower bound, so moving priors are unnecessary for
+failure. The real test in Section 6 attains E_coll on both worst
+classwise errors, and Haar gives its matching minimax converse.
+All tensors, their fixed contrast, transfer and exact gap 1 are the
+same before and after segmentation and the parity instrument.
+
+8. ARBITRARILY SMALL FIXED s WITH DENSE PARITY-MIXED LENGTHS
+
+Let s_0>0 and d=min(s_0,log2). Choose a fixed integer L large enough
+that zeta=2log9/(2L+1)<d/2, and prescribe true supply (L,L+1)^n. Its
+positive block density is beta=2/(2L+1), and its lengths have opposite
+parities. Take one fixed a in (12/25,49/100) sufficiently close to
+49/100 from below that 0<s_*(a)<d/2; (6.4) gives s_*(a)->0 there.
+The family stays fixed as n grows. Since F<1/2, E_pair>2log2, and
+
+  0<s=zeta+s_*<s_0,  s<E_pair,
+  -log F_H,par(exp(-sT))=(E_coll+s)T+O_a(log(T+1)),
+  E_coll<E_pair.                                     (8.1)
+
+The same worst-prior matching statement (7.2) holds. This proves:
+for every requested positive s_0 there exists ONE fixed physical
+Section 112 family and ONE fixed dense odd/even true-length pattern
+for which a fixed s in (0,min(s_0,E_pair)) violates the pair target.
+It is not a uniform counterexample over all a, all densities or every
+s in the band. Neither contrast nor density varies with T inside an
+example. The transfer and parent spectrum remain fixed across these
+choices as already established in II Theorem 112.6.
+
+9. VERIFICATION AND REMAINING ORIGINAL QUESTION
+
+Run python3 -B replay.py in this directory. It uses exact Fraction
+arithmetic for physical legal path counts, the actual single global
+parity, the full positive spectra/source, the finite floor comparison
+and exact K invariance. The fixtures include mixed lengths and true
+singletons, odd total clocks and dense patterns. It independently
+counts legal vertex paths rather than assigning hypothetical sector
+weights. The proof of (A) covers all lengths; fixtures do not substitute
+for it. Arb at 192 bits verifies the stated radical/log identities and
+strict witness margins with outward intervals. Source snapshots are
+hash-checked. There is no eigensolver, unphysical ridge substitution,
+Lean compilation, external scientific review or official acceptance.
+
+This resolves the dense FULL global-parity floor left uncomputed in
+II Section 113.1 on an already-separated physical family, and yields
+new exact odd/even and worst-prior consequences. The original nine-
+tensor M(W,delta) problem remains at the frontier in III Section 124:
+its beta-rate full test and polynomial low-band slice do not bound
+the entire exponentially deep source at E_pair. The common-ancilla
+lemma cannot bridge that gap. No conclusion about its unsolved
+full E_pair+s band is inferred from the enlarged physical family.
+```
+
+$\square$
+
