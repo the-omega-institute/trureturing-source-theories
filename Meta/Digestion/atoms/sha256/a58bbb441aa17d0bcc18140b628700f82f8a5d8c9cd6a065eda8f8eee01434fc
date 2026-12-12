@@ -1,0 +1,424 @@
+**theorem 1303.1 (nonuniform initial BKM susceptibility).** For the two-qubit partial trace and the faithful product reference specified below, let $V_{q,\varepsilon}$ be the actual ordinary Petz pressure with penalty $\varepsilon>0$. At each fixed $0<q<1/2$, tilts of size $\sqrt{\varepsilon}$ have the rescaled pressure and susceptibility limits below. The fourth derivative at zero diverges as $\varepsilon^{-1}$, and uniform quadratic Taylor control by the initial susceptibility fails while the reference, optimizer and retained eigenvalues stay uniformly positive. With an explicit collapsing sequence of retained spectra the optimized pressure converges to $\log\cosh t$ even though its initial susceptibility tends to zero. On each bounded positive tilt interval the susceptibility converges in $L^1$, and the integrated marginal feedback tends to zero.
+
+**Proof.**
+
+```text
+AN EXACT BOUNDARY LAYER IN THE ACTUAL ORDINARY PETZ PRESSURE
+12 December 2026. Ordinary finite-dimensional mathematics; not Lean verified.
+
+Result and scope
+----------------
+This gives an exact pressure reduction and a rigorous obstruction to a
+specific integrated-BKM proof strategy. On ONE FIXED faithful two-qubit
+reference, optimized pressure has a sqrt(epsilon) tilt layer. Its rescaled
+profile is an explicit strictly concave scalar maximization, with exact
+limiting direct and marginal-feedback susceptibilities. The fourth tilt
+derivative at zero diverges like 1/epsilon. There is no uniform quadratic
+Taylor remainder o(t^2), even with fixed positive spectral floors on the
+reference, the actual optimizing sources, and their actual marginals.
+
+With collapsing retained spectra the same physical family also disproves
+every penalty- and spectrum-independent multiplicative bound of integrated
+susceptibility by its initial value, even in joint dimension FOUR. Its
+pressure tends to log cosh(t), while its initial susceptibility tends to
+zero. The integrated marginal-feedback term tends to zero: the finite
+pressure is carried by the changing DIRECT joint BKM covariance. The whole
+susceptibility converges in L1 on bounded positive tilt intervals; there
+are no limiting atoms in this example.
+
+This is not a counterexample to C(2)=6. This entire family satisfies the
+stronger physical inequality e^2 <= 2 Delta. Neither the initial Taylor
+bound nor the multiplicative comparison disproved here is asserted to be
+necessary for six. The result isolates an additional obstruction to using
+the initial/tangent susceptibility as a uniform nonlocal majorant. It does
+not invalidate a proof that controls the changing covariance and all switch
+atoms by some other method.
+
+1. Sources inspected, pin, and comparison
+---------------------------------------
+Read-only source checkout:
+  /Users/macstudio/omega/trureturing-source-theories
+Verified HEAD:
+  edff1d53e830ae00a4143ec25628b0df0301b84a
+Source family:
+  docs/develop/theory/ORDINARY_PETZ*.md
+The focused searches and source hashes are recorded in source-check.json.
+Detailed antecedents read:
+  Base 2--4, 8, 35--36;
+  I 80.1; IV 317.1--317.2;
+  XXIV 1276--1277, 1280, 1292, 1297--1298.
+Also read the task's susceptibility-obstruction.txt in
+  dec12-native-obstructions/petz/.
+
+XXIV 1276 already proves the attained penalized pressure, its unique
+faithful optimizer, and exact coefficient equivalence with the ordinary
+Petz loss. Base 35 already gives the centered physical witness and Gibbs
+identities. XXIV 1297 already gives inverse-penalty SECOND-derivative
+divergence at an interior classical sector switch, including a positive
+atom. Those facts are not claimed as new here. The contribution here is
+the exact sqrt(epsilon) profile at zero tilt, the explicit fourth-derivative
+law and source-floor uniformity, and the integrated DIRECT-covariance
+transport obstruction, with vanishing total feedback and no limiting atom.
+Product-reference coefficient two and elementary log-cosh bounds are
+antecedents used in the proof, not a new global coefficient theorem.
+This is a scoped comparison with the inspected repository, not a claim of
+external literature priority. No independent admission/audit is claimed.
+
+2. One physical channel, reference, witness, and true loss
+---------------------------------------------------------
+Use retained R=C^2, environment E=C^2, factor order R tensor E, and
+  T = Tr_E,
+  Q_q = diag(1-q,q),               0<q<1/2,
+  sigma_q = Q_q tensor I_E/2,
+  Z = diag(1,-1),   X = [[0,1],[1,0]],
+  W = X_R tensor Z_E.
+T is CPTP (Kraus I_R tensor <j|, j=0,1). All references are faithful.
+W^2=I and Pi=(I+W)/2 is a genuine joint projection. For THIS reference
+the ordinary Petz map and its adjoint are exactly
+  R_q(P) = P tensor I_E/2,
+  R_q^*(W) = 0.
+These follow by multiplying sqrt(sigma_q) around
+Q_q^(-1/2) P Q_q^(-1/2) tensor I_E, and by tracing Z_E, respectively.
+Consequently the centered physical field is H=W-T^*R_q^*W=W.
+
+For EVERY joint density x, always use its actual P_x=T x. Expansion of
+the product logarithms gives the exact entropy chain identity
+  D(x||sigma_q) = D(x||P_x tensor I/2) + D(P_x||Q_q).
+This includes singular sources: positivity confines x to supp P_x tensor E.
+Thus the actual ordinary-Petz loss and error are
+  Delta_x = D(x||P_x tensor I/2),
+  e_x = ||x-P_x tensor I/2||_1,
+and Pinsker gives e_x^2 <= 2 Delta_x, on every source in this family.
+No recovery map, reference or marginal has been substituted.
+
+Put a=1+epsilon, epsilon>0, and define the actual source-optimized pressure
+  V_(q,epsilon)(t)
+    = max_x { t Tr xH - a Delta_x - epsilon D(P_x||Q_q) }.       (1)
+Equivalently its penalty is a D(x||sigma_q)-D(P_x||Q_q), exactly as in
+XXIV 1276. That theorem gives a unique faithful maximizer Gamma(t).
+Alternatively, conditional entropy concavity makes Delta convex, epsilon
+D(x||sigma_q) is strictly convex, and the s log s entropy gain from mixing
+any singular proposed maximizer with sigma_q forces the maximum interior.
+Stationarity and positive entropy Hessian give analytic dependence on t
+for each epsilon>0. V(0)=V'(0)=0 and Gamma(0)=sigma_q.
+
+3. Exact scalar reduction, including the actual residual sign
+------------------------------------------------------------
+Set
+  b = (1/2)log((1-q)/q),   z_q=tanh b=1-2q,
+  I(z)=[(1+z)log(1+z)+(1-z)log(1-z)]/2,   -1<=z<=1,
+  m(z)=z/atanh z,   m(0)=1, m(1)=m(-1)=0,
+  d_q(z)=I(z)+log cosh b-bz = D((I+zZ)/2 || Q_q).
+As usual 0 log 0=0.
+
+The unique optimizer has EXACTLY the form
+  Gamma = [I + z Z_R tensor I_E + u H]/4,    r=sqrt(z^2+u^2)<1.  (2)
+For t>0, z>0 and u>0. Its actual marginal, return, error and loss are
+  P = (I+zZ)/2,        R_q(P)=P tensor I/2,
+  Gamma-R_q(P)=uH/4,   e=u,
+  Delta=I(r)-I(z).                                            (3)
+In particular W is the completed SIGN OF THE ACTUAL RESIDUAL at every
+positive tilt, not just an auxiliary contraction.
+
+Proof of the reduction. Environmental Z-dephasing preserves T and H and
+decreases D(x||sigma_q), so it fixes the unique optimizer. Conjugation by
+Z_R tensor X_E fixes the objective, hence pairs its two environmental
+blocks by retained Z-conjugation, with equal traces. Such a state has the
+form [I+z Z_R+u X_R Z_E+v Y_R Z_E]/4. At fixed z,u the objective strictly
+decreases with nonzero v, because I(sqrt(z^2+u^2+v^2)) increases with |v|.
+Thus v=0. The entropy of (2) is log 2 plus the qubit entropy log 2-I(r),
+and the entropy of P is log 2-I(z); this proves (3). The maximizing value
+therefore is exactly
+  V(t)=max_(z^2+u^2<=1)
+        { tu-a[I(sqrt(z^2+u^2))-I(z)]-epsilon d_q(z) }.         (4)
+The t u term and symmetry give u>0 at an interior optimum when t>0.
+Changing z to -z preserves the other terms and favors z>=0, since b>0;
+the z derivative at zero is epsilon b>0, so z>0.
+
+For a practical ONE-VARIABLE exact evaluation, put h=t/a and find v from
+  R=sqrt(v^2+h^2),
+  z=v tanh R/R,
+  a v-atanh z-epsilon b=0.                                   (5)
+Then u=h tanh R/R and
+  V(t)=a log cosh R-log cosh(atanh z)-epsilon log cosh b.       (6)
+These equations follow either by differentiating (4), or by exponentiating
+the actual self-consistent Gibbs generator: Z_R and H anticommute and
+square to I. They use the actual P, not an assigned auxiliary state.
+
+There is exactly one root in (0,b) for t>0. Indeed, if
+  g(v,h)=log cosh sqrt(v^2+h^2),
+then z=g_v and g_vv=K_Gamma(Z_R,Z_R)<=1-z^2 by the arithmetic bound on
+BKM covariance. Hence the derivative of the left side of (5) is
+  a-g_vv/(1-z^2) >= epsilon>0.
+Its value at v=0 is -epsilon b. At v=b, z<tanh b since tanh R/R is strictly
+decreasing and R>b, so its value is b-atanh z>0. At t=0 the root is v=b.
+
+This proves an epsilon-independent spectral floor on the actual sources
+for any FIXED q and 0<=t<=T_0:
+  lambda_min(Gamma(t)) >= [1-tanh sqrt(b^2+T_0^2)]/4 >0,
+  lambda_min(P(t)) >= q>0.                                  (7)
+Thus the fixed-q nonuniformity proved below cannot be attributed to
+collapsing source, retained or reference eigenvalues.
+
+4. A global nonlocal pressure sandwich
+--------------------------------------
+For every q,epsilon,t>=0 one has
+  a log cosh(t/a)-epsilon log cosh b
+    <= V(t) <= a log cosh(t/a) <= t^2/(2a).                  (8)
+One may replace the lower bound by its maximum with zero.
+
+For the upper bound fix an arbitrary source x and its actual P. The Gibbs
+variational principle, then Golden--Thompson, give
+  t Tr xH-a D(x||P tensor I/2)
+   <= a log Tr exp(log(P tensor I/2)+(t/a)H)
+   <= a log Tr [(P tensor I/2) exp((t/a)H)]
+   = a log cosh(t/a).
+The last identity uses H^2=I and Tr[(P tensor I/2)H]=0. Singular P follows
+by replacing it with (1-delta)P+delta I/2 and passing to the limit on the
+support of x. Subtract epsilon D(P||Q_q)>=0 and maximize.
+
+For the lower bound use the genuine source
+  x_h=exp(hH)/(4 cosh h),  h=t/a,  T x_h=I/2.
+Its conditional loss is h tanh h-log cosh h, and its retained entropy is
+D(I/2||Q_q)=log cosh b. Substitution in (1) proves the bound. Finally
+(log cosh s)''=sech^2 s<=1 proves the quadratic upper bound.
+
+5. Exact initial BKM susceptibility and fourth derivative
+---------------------------------------------------------
+Use the real centered BKM covariance K_rho, as defined in XXIV 1297.
+At zero tilt the retained cross covariance K_sigma(H,T^*B) is zero for
+EVERY retained Hermitian B, by the trace-zero environmental Z factor.
+Its Schur correction is therefore exactly zero. Direct evaluation of
+the logarithmic means of the eigenvalues of Q_q gives
+  V''(0)=K_(sigma_q)(H,H)/a = m(z_q)/a
+        = 2(1-2q)/(a log((1-q)/q)).                         (9)
+
+There is also an exact divergent fourth Taylor coefficient. Let
+  z_0=z_q, m_0=m(z_0), f(z)=1/m(z)=atanh z/z.
+For EACH fixed epsilon>0, as t->0,
+  V(t)=m_0 t^2/(2a) + c_4(q,epsilon)t^4+O_(q,epsilon)(t^6),
+  c_4(q,epsilon)
+   = (1-z_0^2)m'(z_0)^2/(8 a^2 epsilon)
+       - m_0^4 f'(z_0)/(8 z_0 a^3).                       (10)
+In particular epsilon V''''(0) -> 3(1-z_0^2)m'(z_0)^2>0
+as epsilon->0, for every fixed q in (0,1/2).
+
+To verify (10), uniformly near the fixed interior z_0,
+  I(sqrt(z^2+u^2))-I(z)
+    = f(z)u^2/2 + f'(z)u^4/(8z)+O(u^6).
+At fixed z, its Legendre maximum in u is
+  t^2 m(z)/(2a) - t^4 m(z)^4 f'(z)/(8z a^3)+O(t^6).
+The maximizing z is
+  z_0 + t^2 m'(z_0)/(2a epsilon d_q''(z_0))+O_(epsilon)(t^4),
+where d_q''(z_0)=1/(1-z_0^2). Substitution gives (10).
+All expansions are within the open disk and are justified by the analytic
+implicit function theorem; their constants are not asserted uniform in
+epsilon. The displayed positive 1/epsilon coefficient is precisely why
+such uniformity fails.
+
+6. Exact sqrt(epsilon) boundary layer at a fixed faithful reference
+-----------------------------------------------------------------
+Fix q in (0,1/2). For s>=0 define the explicit scalar value
+  L_q(s)=max_(-1<=z<=1) { s^2 m(z)/2-d_q(z) }.              (11)
+Then, at the actual pressure and its actual optimizers,
+  V_(q,epsilon)(sqrt(epsilon)s)/epsilon -> L_q(s).          (12)
+For s>0 there is a unique maximizing z_s in (0,z_q), characterized by
+  (s^2/2)m'(z_s)-atanh z_s+b=0.                           (13)
+Furthermore the actual source coordinates, loss and error satisfy
+  z_(epsilon,s) -> z_s,
+  u_(epsilon,s)/sqrt(epsilon) -> s m(z_s),
+  Delta_(epsilon,s)/epsilon -> s^2 m(z_s)/2,
+  e_(epsilon,s)^2/Delta_(epsilon,s) -> 2m(z_s) <=2.         (14)
+All statements keep the same fixed sigma_q and ordinary recovery.
+
+Proof. For |z|<1, f(|z|)=atanh(|z|)/|z| is increasing, so
+  I(sqrt(z^2+u^2))-I(z) >= u^2/[2m(z)].
+This follows by integrating its derivative with respect to u^2, namely
+f(sqrt(z^2+u^2))/2. Hence (4), with t=sqrt(epsilon)s, gives
+  V(t)/epsilon <= max_z {s^2 m(z)/(2a)-d_q(z)}.
+The right side converges to (11) uniformly in z. At any fixed interior
+z, test u=sqrt(epsilon)s m(z)/a; the Taylor expansion above makes the
+lower limit equal to s^2m(z)/2-d_q(z). At endpoints (11) is negative,
+whereas its value at z_q is positive for s>0, so interior tests suffice.
+This proves (12).
+
+Strict uniqueness and (13) follow from
+  m''(z)=-2(atanh z-z)/[(1-z^2)^2(atanh z)^3]<0,
+with m''(0)=-2/3, and d_q''(z)=1/(1-z^2)>0. The derivative of the
+objective in (11) is b>0 at z=0 and negative at z=z_q for s>0.
+The upper bound just proved forces every maximizing z in (4) to converge
+to z_s. Actual source stationarity gives
+  t=a u f(sqrt(z^2+u^2)),
+so u<=t/a and then u/sqrt(epsilon)->s m(z_s). Expansion of Delta proves
+the remaining claims in (14).
+
+The convergence in (12) is locally C^2 in s. To justify differentiation,
+write u=sqrt(epsilon)w in (4). On compact subsets around each limiting
+interior optimizer the scaled objective is
+  s w-w^2/[2m(z)]-d_q(z)+O(epsilon),
+with its derivatives of any fixed finite order. Its w Hessian is -1/m(z);
+after eliminating w, its z Hessian is
+(s^2/2)m''(z)-d_q''(z)<0. Thus the full Hessian is negative definite.
+Optimizer convergence and the implicit function theorem give the actual
+optimizing branch and C^2 convergence, without a boundary assumption.
+In particular
+  V_(q,epsilon)''(sqrt(epsilon)s) -> L_q''(s),
+  L_q''(s)=m(z_s)
+       + s^2 m'(z_s)^2/[d_q''(z_s)-(s^2/2)m''(z_s)].         (15)
+The first term is the limiting DIRECT joint BKM contribution, because
+Gamma(sqrt(epsilon)s)->(I+z_s Z)/2 tensor I/2. The second term is exactly
+the limiting nonnegative self-consistent retained Schur correction.
+This identifies the actual pressure response, not just a scalar proxy.
+
+For completeness the profile has the sharp expansions
+  L_q(s)=m(z_q)s^2/2
+        +(1-z_q^2)m'(z_q)^2 s^4/8+O(s^6),       s->0,
+  z_s=3b/s^2+O(s^-4),
+  L_q(s)=s^2/2-log cosh b+3b^2/(2s^2)+O(s^-4), s->infinity. (16)
+The first is the implicit expansion of (13). For the second, strict
+concavity forces z_s->0; (13), m'(z)=-2z/3+O(z^3), and
+atanh z=z+O(z^3) first imply z_s=O(s^-2) and then the displayed rate.
+Use m(z)=1-z^2/3+O(z^4) and I(z)=z^2/2+O(z^4) in (11) for its value.
+
+7. No uniform initial Taylor estimate, even with all floors fixed
+-----------------------------------------------------------------
+Choose, for example, the SINGLE rational reference q=1/4, so
+  m(z_q)=1/log 3<1.
+Let t_j->0 and epsilon_j=t_j^4. From (8),
+  V_(q,epsilon_j)(t_j)/t_j^2 ->1/2,
+while by (9),
+  V_(q,epsilon_j)''(0)/2 ->1/(2 log 3)<1/2.                 (17)
+Thus there is NO function omega(t)->0 for which
+  V_(q,epsilon)(t)
+    <= (1/2)V_(q,epsilon)''(0)t^2+omega(t)t^2              (18)
+holds for every 0<epsilon<1 and all sufficiently small positive t.
+In particular there is no such remainder C t^(2+alpha), alpha>0.
+Nor is there a penalty-uniform modulus of continuity of V'' at zero:
+integrating such a modulus twice would imply (18). By (7), this failure
+occurs with a common strictly positive lower eigenvalue bound for every
+reference, actual source optimizer and actual marginal involved.
+
+This is a failure of uniform local-to-nonlocal plumbing even for a fixed
+physical reference. It is not caused by dropping a switch atom.
+
+8. The integrated response and direct BKM transport
+--------------------------------------------------
+More generally let q_j in (0,1/2), epsilon_j->0, and suppose
+  epsilon_j log cosh b_j ->0,
+where b_j=(1/2)log((1-q_j)/q_j). Fixed q is included. Then on every bounded
+tilt interval, (8) gives uniform convergence
+  V_j(t) -> log cosh t.                                    (19)
+For each t>0, the actual optimizing sources converge to
+  Gamma_j(t) -> x_t=exp(tH)/(4 cosh t).                     (20)
+
+Here is a direct proof of source convergence that does not exchange a
+singular optimum with a formal Gibbs field. The objective in (4) converges
+uniformly on its closed disk to
+  tu-[I(sqrt(z^2+u^2))-I(z)],
+since Delta<=log 2 and epsilon_j d_(q_j)(z) is uniformly small:
+0<=d_q(z)<=log 2+log cosh b+b, and b<=log cosh b+log 2.
+The limiting objective has a UNIQUE maximizer in that disk at
+  z=0, u=tanh t.
+Indeed for faithful P_z=(I+zZ)/2 the intermediate Gibbs upper value is
+  log cosh sqrt(c^2+t^2)-log cosh c, c=atanh z.
+For c!=0,t>0 it is strictly less than log cosh t: the derivative of
+v -> log cosh sqrt(v) is tanh sqrt(v)/(2sqrt(v)), strictly decreasing.
+For z=+/-1 the feasible u is zero and the objective is zero. At z=0 the
+unique Gibbs source is x_t. Compactness plus uniform convergence now
+proves (20), also uniformly on closed tilt intervals separated from zero.
+
+At the actual optimizer let
+  A_j(t)=K_(Gamma_j(t))(H,H)/a_j,
+  B_j(t)=V_j''(t)-A_j(t)>=0,                               (21)
+where B_j is the genuine retained Schur correction of XXIV 1297. Then
+  A_j(t)->sech^2 t for each t>0,   0<=A_j(t)<=1,
+and for every fixed T_0>0,
+  integral_0^T_0 B_j(t)dt ->0,
+  integral_0^T_0 |V_j''(t)-sech^2 t|dt ->0.                 (22)
+In particular the total susceptibility measures have no limiting atoms.
+
+These terms can also be checked without invoking the general Schur formula.
+Use the exact root (5), and put alpha=tanh R/R, beta=sech^2 R. The Hessian
+of g(v,h)=log cosh R is
+  g_hh=alpha v^2/R^2+beta h^2/R^2,
+  g_vv=alpha h^2/R^2+beta v^2/R^2,
+  g_hv=(beta-alpha)hv/R^2.
+The retained Z gap is M=1-z^2-g_vv/a>0, since g_vv<=1-z^2. Differentiating
+(5) in t gives v'=g_hv/(a^2 M), and V'=u=g_h. Therefore EXACTLY
+  A=g_hh/a,        B=g_hv^2/(a^2 M).                       (21a)
+These are the joint BKM covariance and its actual Z feedback: g is the
+normalized joint log partition. Conjugation by Z_R tensor X_E makes the
+retained X,Y cross covariance with H vanish and separates them from Z
+in the retained Hessian. Thus (21a) omits no retained feedback mode.
+
+Proof. BKM covariance is continuous near the faithful limit x_t and H
+commutes with x_t, so its limit is the ordinary variance sech^2 t.
+The upper bound A_j<=1 follows from K_rho(H,H)<=Var_rho(H)<=1.
+Envelope differentiation gives V_j'(t)=Tr Gamma_j(t)H=u_j(t), so
+  integral B_j = u_j(T_0)-integral A_j ->tanh T_0-tanh T_0=0
+by (20) and dominated convergence. Nonnegativity and dominated convergence
+for A_j also give the L1 claim. Consequently the actual integrated
+curvature splits as
+  integral_0^t (t-s) A_j(s)ds ->log cosh t,
+  integral_0^t (t-s) B_j(s)ds ->0.                          (23)
+There is no omitted singular mass in this argument; (22) controls the
+whole nonnegative feedback measure, including any concentrating layers.
+The positive atoms exhibited by the different XXIV 1297 family remain
+part of the unrestricted problem and must still be included there.
+
+For an explicit unbounded amplification choose
+  q_n=1/(1+exp n),   b_n=n/2,   epsilon_n=n^-2.
+Equations (9), (19) give, for EVERY fixed 0<t<=2/3,
+  V_n''(0)=2 tanh(n/2)/[(1+n^-2)n] ->0,
+  V_n(t)->log cosh t>0,
+  2V_n(t)/[t^2 V_n''(0)] ~ n log cosh(t)/t^2 ->infinity.   (24)
+Even at t_n=n^-1/4, (8) gives V_n(t_n)/t_n^2->1/2 while V_n''(0)->0.
+Thus no finite constant depending just on the joint/retained dimensions
+and the bounded tilt interval can bound the pressure by a multiple of
+its initial BKM quadratic form, uniformly over the allowed penalties
+and spectra. Equation (20) also shows at each fixed positive t that
+  K_(Gamma_n(t))(H,H)/K_(sigma_(q_n))(H,H)
+      ~ n sech^2(t)/2 ->infinity.
+This happens for the exact self-consistent optimizers. Their stationarity
+defect remains uniformly bounded:
+  a_n(log Gamma_n-log sigma_(q_n))
+     -T^*(log P_n-log Q_(q_n)) = tH-V_n(t)I,
+whose norm is <=t+V_n(t)<=t+t^2/2. A bounded physical tilt or this bounded
+self-consistent logarithmic defect therefore does not repair the failed
+direct BKM comparison.
+
+9. What this contributes to C(2)=6
+----------------------------------
+The six test is V_(sigma,W,epsilon)(t)<=3t^2/2 for ALL actual supported
+references, projection signs and 0<=t<=2/3, with the physical definitions
+of XXIV 1276. The example here is exactly inside that test and has the
+stronger global upper bound t^2/(2a). Its actual optimizers and residual
+signs, not freely assigned marginal states, are used in (9)--(24).
+
+The new obstruction is precise: the already valid initial/tangent BKM
+bound cannot be made into a global pressure bound by an epsilon-uniform
+Taylor continuation, even at fixed faithful data. Allowing the retained
+spectrum to collapse destroys even a dimension-only multiplicative
+initial-covariance majorant. On this family the integrated retained
+feedback disappears and the direct covariance carries the finite
+pressure, so controlling only switches/Schur mass cannot fix that route.
+The exact boundary-layer profile (11)--(16) is a checkable subfamily on
+which a proposed integrated estimate can be tested.
+
+Nothing here proves the unrestricted coefficient-six estimate, produces
+an above-six score, rules out every possible integrated method, or proves
+same-input environmental localization. All those quantifiers remain open.
+
+10. Replay
+----------
+Run python3 -B replay.py in this directory. It uses SymPy for exact rational
+physical checks and mpmath for high-precision scalar evaluations. The
+numerical checks verify the pressure/objective identity, actual marginal
+and return, susceptibility decomposition and finite boundary-layer
+convergence on explicit parameters. They do not replace the universal
+proofs or certify a numerical above-six witness. replay-output.json
+preserves the actual finite results and assertion count.
+```
+
+$\square$
+
