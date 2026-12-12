@@ -1,0 +1,8 @@
+## 122. Provenance and scope
+
+The original q-node experiment has matching exact causal bounds when at most four distinct ages exceed any fixed cutoff. The same proof and prior apply to fractional Green observables.
+
+For q>=4, more than four independently diverging ages remain open.
+
+The proof and independent audit SHA-256 digests are `46d194d42411b1c04ea250ad6945a4df718c74611d95cf31828a1ea35eb3667f` and `7c5ad5c12822d2cb815dbab4e8337d8659439d7b5014457e171a1120cc4a8973`.
+
