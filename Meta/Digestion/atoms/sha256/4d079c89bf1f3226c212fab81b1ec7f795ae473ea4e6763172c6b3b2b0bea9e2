@@ -1,0 +1,79 @@
+**theorem 256.1 (an irrational rotation without finite exact templates).** A one-mode, two-edge, unit-duration abstract system over $K=\mathbb Q(\sqrt2)$ has long-time value zero from every starting phase. Its unique continuous Bellman potential at value zero, up to a constant, is quadratic. Every finite continuous piecewise-affine template has a strictly positive optimum upper bound, and uniform rational templates approach zero with an upper error at most one quarter of the squared mesh.
+
+Proof. The abstract convention and finite LP attainment are those of §254. The construction uses two exact closed guards and the unique invariance of a continuous rotation coboundary.
+
+```text
+AN EXACT IRRATIONAL-ROTATION OBSTRUCTION TO FINITE POTENTIAL TEMPLATES
+
+This construction applies to the abstract one-coordinate continuous
+piecewise-affine phase systems of q61/proof.txt Sections 1–4, at its
+fixed Theory read pin 68de81b4275c9cbc3232c24d5fa666ec93ff3500.
+Its gains are unrestricted affine functions as allowed there. An
+embedding into the original physical min-plus graphs would require
+additional work because their phase-versus-centre edge slopes are
+constrained.
+
+Proposition. There is a one-mode, two-edge, unit-duration total
+continuous K-piecewise-affine system, K=Q(sqrt(2)), with formula
+slopes 0 and 1, and true value zero from every starting phase, for
+which every finite continuous piecewise-affine Bellman template
+has a strictly positive optimum upper bound. Every continuous
+Bellman potential at value zero is quadratic up to an additive
+constant. Arbitrarily fine finite rational templates do give
+bounds decreasing to zero.
+
+Proof. Use x in [0,1], which is a K translation of the symmetric
+interval [-1/2,1/2]. Set alpha=sqrt(2)-1, d0=alpha and d1=alpha-1.
+For i=0,1 let f_i(x)=min(1,max(0,x+d_i)), and let
+
+  g_i(x)=d_i(1-2x)-d_i^2,        P(x)=x(1-x).
+
+All data have the claimed finite K descriptions. On all [0,1]
+the exact polynomial identity g_i(x)=P(x+d_i)-P(x) holds.
+Since P(y)<=0 off [0,1] and is zero at its endpoints, it gives
+g_i(x)<=P(f_i(x))-P(x) everywhere, with equality exactly on the
+closed guard 0<=x+d_i<=1. Therefore every word's total gain is at
+most the bounded variation of P. From every starting phase one
+can use only the two tight guards, following irrational addition
+by alpha modulo one; at the cut x=1-alpha either endpoint is a
+tight image. The gains telescope, to a bounded total at every
+length. Hence the long-time value from every start is exactly zero.
+
+Suppose a continuous potential Q satisfies the Bellman inequalities
+at c=0. Set H=Q-P. On each closed tight guard H(f_i(x))-H(x)>=0.
+For x in [0,1) outside the cut take the corresponding branch of
+the rotation T(x)=x+alpha mod 1. Lebesgue measure on [0,1) is
+invariant by this translation modulo one. The integral of
+H(T(x))-H(x) is therefore zero. A nonnegative difference with
+zero integral vanishes almost everywhere, and continuity on
+each open branch makes it zero pointwise there. At x=1-alpha
+the two one-sided limits give H(0)=H(1)=H(1-alpha). Thus H is a
+continuous function on the circle invariant under the irrational
+rotation. Its orbits are dense, which implies that H is constant.
+It follows that every exact continuous Bellman potential is
+P plus a constant. P has constant nonzero second derivative on
+every open interval, so no finite piecewise-affine template
+contains an exact potential. By finite LP attainment in
+q61/proof.txt Section 2, the minimum on each template is
+strictly positive, rather than a nonattained zero infimum.
+
+For the uniform rational grid with interval mesh h, let P_h be
+the linear interpolant of P. On each interval [u,u+h] its error
+P-P_h=(x-u)(u+h-x) lies in [0,h^2/4]. Therefore
+
+  g_i(x) <= P_h(f_i(x))-P_h(x)+h^2/4
+
+on every edge and phase. The grid bound is at most h^2/4 and
+strictly positive. Dyadic refinement is nested, so optimum
+bounds on those rational templates decrease to zero.
+
+The argument uses exact closed guards and a genuine infinite
+attaining path. The source interval can have dense reachable
+phases and an exact K value without containing any optimal
+finite continuous piecewise-affine potential in the abstract
+system. The physical min-plus realization remains a separate
+condition and is not inferred from this example.
+```
+
+$\square$
+
