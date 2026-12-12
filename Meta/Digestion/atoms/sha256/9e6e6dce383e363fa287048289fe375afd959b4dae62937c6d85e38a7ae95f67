@@ -1,0 +1,23 @@
+**Proposition 1221.2 (physical entropy and return masses).** In Definition 1221.1,
+
+$$
+\Delta=\Delta_T+D(A\Vert B)-D(A_R\Vert B_R),\qquad \Delta_T\ge0.
+$$
+
+If $A=A^d$ and $B=B^d$, write their retained rows as $r_i u_i,w_i v_i$ for $i=0,1$, with normalized positive-weight conditionals (a zero-weight row denotes the zero operator) and retained eigenvalues $\lambda_i$. Put $b_i=\lambda_i w_i$ and $H_i=r_i u_i-b_i v_i$. Then
+
+$$
+\begin{aligned}
+Y&=\sqrt{B_h}(L\otimes I_h)\sqrt{B_h}
+ \ \oplus\ \operatorname{diag}_R(b_0v_0,b_1v_1),\\
+e&=\|A_h-\sqrt{B_h}(L\otimes I_h)\sqrt{B_h}\|_1+
+ \sum_i\|H_i\|_1,\\
+\Delta&=\Delta_T+\sum_{i:r_i>0}r_i D(u_i\Vert v_i),\qquad
+0\le r_i,b_i\le1.
+\end{aligned}
+$$
+
+Every tail channel exactly transports this diagonal-tail return: $Y_C=C(Y)$ and $0\le e-e_C$, while $0\le\Delta_C\le\Delta$. No such return-transport identity is assumed for a coherent reference tail.
+
+Proof. Direct-sum logarithms cancel the unchanged head and retained-entropy terms between the original pair and its actual erased pair. This gives the first identity, and full-label DPI gives $\Delta_T\ge0$. In a diagonal retained row, supported functional calculus gives the displayed root and the entropy contribution $r_i\log(r_i/w_i)+r_iD(u_i\Vert v_i)$. Erasure removes exactly its conditional term, preserving the row-mass logarithm. If $r_i>0$ then finite entropy forces $w_i>0$ and supported finite conditional entropy. Zero source rows contribute no entropy. The row-root identity holds without any commutation of $u_i,v_i$. It remains true after every environmental channel because the output tail is still retained-diagonal. Trace-norm contraction gives residual contraction. Environmental DPI and preservation of $P,Q$ give the loss inequalities. Finally $\operatorname{Tr}Y=\operatorname{Tr}QL=\operatorname{Tr}P=1$, so each positive return block has trace $b_i\le1$; similarly $r_i\le1$. These are actual physical masses, not assumed bounds on $\lambda_i$ or $b_i/r_i$. $\square$
+

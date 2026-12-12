@@ -1,0 +1,10 @@
+**Corollary 1223.3 (conditional same-input strict-score transfer).** Fix $\eta>0$ and $0<a<\delta_\eta$. If an actual input of Theorem 1223.2 satisfies $0<\Delta<\infty$, $e^2>(6+\eta)\Delta$, and
+
+$$
+c_N\sqrt{\Delta+g}+2u+4\sqrt b\,v\le a\sqrt\Delta,
+$$
+
+then its actual output obeys $0<\Delta_C\le\Delta$ and $e_C^2>(6+\eta/2)\Delta_C$, with total environmental dimension at most $\dim E_h+4+2N$ and original $P,Q$.
+
+Proof. The theorem gives $e_C\ge e-a\sqrt\Delta>(\sqrt{6+\eta}-a)\sqrt\Delta>\sqrt{(6+\eta/2)\Delta}$. Supported equality in DPI rules out $\Delta_C=0$, because it would force the actual $e_C=0$. Now use $\Delta_C\le\Delta$. $\square$
+

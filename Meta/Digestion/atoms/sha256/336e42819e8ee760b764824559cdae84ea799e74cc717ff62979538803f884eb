@@ -1,0 +1,71 @@
+**Theorem 1222.1 (same-input unbalanced diagonal-tail compressor).** Under Definition 1221.1 with $A=A^d,B=B^d$, for each integer $N\ge1$ put
+
+$$
+s_N=\sin\frac{\pi}{4N},\qquad c_N=2s_N+2\sqrt2s_N^2.
+$$
+
+There exists one environmental CPTP map, the same on both labels and retained rows, keeping the actual head, such that
+
+$$
+\dim E'_t\le4+2N,\qquad 0\le\Delta_C\le\Delta,
+\qquad 0\le e-e_C\le c_N\sqrt\Delta.
+$$
+
+For every $\eta>0$, choose $N$ with $c_N<\delta_\eta:=\sqrt{6+\eta}-\sqrt{6+\eta/2}$. Every supplied input in this class with $0<\Delta<\infty$ and $e^2>(6+\eta)\Delta$ then has an actual output with
+
+$$
+0<\Delta_C\le\Delta,\quad e_C^2>(6+\eta/2)\Delta_C,
+\quad \dim E'\le\dim E_h+4+2N,
+$$
+
+and exactly the original $P,Q$. The added tail cap is uniform in all row masses, spectra, finite tail dimensions and loss scales; $N=O(1/\eta)$ as $\eta\downarrow0$. It preserves a strict threshold, not necessarily the input's numerical score.
+
+Proof. Keep the positive spectral test of $H_1$ exact. If $H_0$ is semidefinite, measuring this test into two flags preserves both norms: a positive trace-preserving map preserves the norm of a semidefinite Hermitian operator. Otherwise $r=r_0>0,b=b_0>0$; write $k=b/r$, $d=D(u_0\Vert v_0)$, $\alpha=|1-k|$, and $H_0=r(u_0-kv_0)$.
+
+The two-sign angle channel of Lemma 1219.1 applies to any two finite Hermitian operators, without the old physical balance assumption. For completeness, take the Jordan decomposition of their positive spectral projections into at most four scalar sector types and two-dimensional planes. On each plane choose a basis making the exact test $\operatorname{diag}(1,0)$ and the other projection the line at angle $\phi\in[0,\pi/2]$. Partition this interval into $N$ equal bins; send each plane isometrically into its bin's output qubit and each scalar sector to its flag. Summing the resulting projected Kraus maps is trace preserving. The exact output test pulls back to the original exact test; midpoint rounding gives an approximate test $F$ for $\Pi_0=1_{(0,\infty)}(H_0)$ with
+
+$$
+\Pi_0(I-F)\Pi_0\le s_N^2\Pi_0,
+\qquad (I-\Pi_0)F(I-\Pi_0)\le s_N^2(I-\Pi_0).
+$$
+
+The spectral positive/negative blocks of $H_0$ and trace-norm duality bound its unhalved norm loss by $2s_N^2\|H_0\|_1$. This argument includes off-plane entries and kernels. The dimension is at most $4+2N$. Pinsker and the triangle inequality give this first candidate's bound
+
+$$
+e-e_C\le2rs_N^2(\alpha+\sqrt{2d}).
+$$
+
+The second candidate records only the exact $H_1$ test. Its $H_0$ output norm is at least $|\operatorname{Tr}H_0|$, so its loss is at most $2rh$, where $h=(\|u_0-kv_0\|_1-|1-k|)/2$.
+
+If $k<1$, use the negative spectral event of $u_0-kv_0$. Its probabilities $x,y$ under $u_0,v_0$ obey $h=ky-x$. Binary DPI and the Gibbs variational bound at $-t$, with $t=2(1-k)$, give
+
+$$
+d\ge-tx-\log(1-(1-e^{-t})y)
+\ge-tx+(1-e^{-t})y\ge t(ky-x)=th,
+$$
+
+because $1-e^{-t}\ge t-t^2/2=tk$. If $k>1$, use the positive spectral event, so $h=x-ky$. At $t=\log k$ the same variational argument gives
+
+$$
+d\ge tx-\log(1+(e^t-1)y)
+\ge tx-(e^t-1)y\ge t(x-ky)=th,
+$$
+
+using $k-1\le k\log k$. Thus the second candidate loses at most $2rd/t$ in either case. Select the smaller certified bound for the fixed known pair; the selected channel still acts identically on the unknown label and both rows. The elementary inequality $\min(A,B+C)\le\sqrt{AB}+C$ yields
+
+$$
+e-e_C\le2r\left[s_N\sqrt{\alpha d/t}+\sqrt2s_N^2\sqrt d\right].
+$$
+
+For $k<1$, $r\alpha/t=r/2\le1/2$. For $k>1$,
+
+$$
+r\alpha/t=b\frac{k-1}{k\log k}\le b\le1.
+$$
+
+Together with $r\le1$ and $rd\le\Delta$ from Proposition 1221.2, this proves $e-e_C\le c_N\sqrt\Delta$. At $k=1$, the angle bound alone gives the result. Zero rows and all semidefinite residuals were already covered. Supported singular conditionals are permitted in all binary tests.
+
+The actual marginal and loss statements follow from Proposition 1221.2. For a strict input, $e_C>\sqrt{(6+\eta/2)\Delta}\ge\sqrt{(6+\eta/2)\Delta_C}$. A zero output gap would force zero actual ordinary residual by supported equality in DPI, a contradiction. Since $c_N\le(\pi/2+\sqrt2\pi^2/8)/N$ and $\delta_\eta\sim\eta/(4\sqrt6)$, the asserted asymptotic cap follows. $\square$
+
+The proof also establishes a row-comparison fact used below: for any two retained-diagonal positive tail blocks at a fixed positive $L$, with $r_i,b_i\le1$ and $S=\sum_i r_iD(u_i\Vert v_i)$ finite, the same map loses at most $c_N\sqrt S$ in the virtual residual $\sum_i\|r_i u_i-b_i v_i\|_1$. This fact needs no claim that the virtual pair has global likelihood $L$.
+

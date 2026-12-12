@@ -1,0 +1,93 @@
+Uniform ordinary Petz tail compression without balance assumptions
+
+The reference and source are finite positive trace-one operators sigma,rho
+on a retained qubit R and environment E, with finite D(rho||sigma).
+Assume faithful retained states P=Tr_E rho, Q=Tr_E sigma and put
+L=Q^(-1/2) P Q^(-1/2). Use a common reducing decomposition E=E_h⊕E_t.
+The normalized tail populations can differ between the labels, and
+each label can have arbitrary total tail mass. The only tail structure
+needed is that both actual unnormalized tail blocks are diagonal in a
+common eigenbasis of L on the retained qubit. The head may have arbitrary
+coherence and is kept unchanged. No commutation of conditional
+environmental states is needed. Let e be the unhalved ordinary Petz
+residual and Δ the actual relative-entropy loss for tracing out E.
+
+Theorem. For each integer N≥1 and s=sin(π/(4N)), there is one environmental
+CPTP channel C keeping E_h, with tail output dimension at most 4+2N, such that
+  Δ_C≤Δ,   0≤e−e_C≤(2s+2 sqrt(2)s²) sqrt(Δ).
+Both P and Q are preserved, and e_C uses the actual recomputed ordinary
+Petz return. For every η>0 choose N with the error coefficient smaller
+than sqrt(6+η)−sqrt(6+η/2). Then every strict input in this class with
+0<Δ<∞ and e²>(6+η)Δ compresses to a physical output with positive loss and
+score strictly greater than 6+η/2. The added tail dimension is O(1/η) as
+η↓0, independent of tail mass, all spectra, and Δ. A fixed head is still
+part of the total output dimension.
+
+Proof. In the common likelihood basis write the i-th actual tail block
+as r_i u_i for rho and w_i v_i for sigma, where r_i,w_i≥0 are their traces
+and the conditional states are normalized on positive-weight blocks.
+Let λ_i be the retained likelihood eigenvalue and b_i=λ_i w_i the trace
+of the actual tail reference return block. The Hermitian trace residual
+on that row of the tail is
+  H_i=r_i u_i−b_i v_i.
+Taking roots in the actual block diagonal tail verifies this with no
+commutation inside the environmental blocks. For ANY single environmental
+tail channel C_t, the full channel keeping the head has unchanged P,Q
+and the new tail return is the old return acted on by C_t. In particular
+e_C contracts and its tail term is the sum of the two ||C_t(H_i)||_1,
+with no extra half-normalization. Relative entropy DPI gives Δ_C≤Δ.
+
+Let T erase the entire tail to one environmental flag. Block
+functional calculus for relative entropy gives
+  Δ=Δ_T+sum_i r_i d_i,    d_i=D(u_i||v_i),    Δ_T≥0 .
+Indeed each source positive block has w_i>0 by finite relative entropy.
+Its global entropy contribution is r_i log(r_i/w_i)+r_i d_i, whereas
+in erasure it is r_i log(r_i/w_i). A zero r_i term is omitted. The head
+contribution and the subtracted retained entropy are identical in both.
+Also r_i≤1 and b_i≤1, since rho and its actual Petz return both have trace
+one and all blocks are positive. The latter trace is Tr(Q L)=1.
+
+Fix the positive spectral test of H_1 exactly. If H_0 is semidefinite
+it keeps its trace norm under any positive trace-preserving channel, so
+measuring the H_1 test in two flags suffices. This includes r_0=0 and
+b_0=0. Otherwise r=r_0>0, b=b_0>0, k=b/r, d=d_0, and H_0=r(u_0−k v_0).
+Two choices for a single physical tail channel are available.
+
+First, angle-bin the two spectral projections as in the two-sign
+lemma, with the first projection held exact and the other rounded in
+each Jordan plane. The unhalved error on H_0 is at most
+  2s² ||H_0||_1≤2r s²(|1−k|+sqrt(2d)).
+This follows from spectral block diagonality, the opposite projection's
+sin² angular error on each sign block, and Pinsker for u_0,v_0.
+
+Second, record only the exact H_1 test. Its output norm is preserved
+and the H_0 output norm is at least |Tr H_0|. Thus the unhalved loss is
+at most 2r h, where
+  h=(||u_0−k v_0||_1−|1−k|)/2.
+For k<1 put t=2(1−k)>0 and measure the negative spectral test of H_0.
+Writing x=Tr(Eu_0), y=Tr(Ev_0), we have h=ky−x. Binary entropy DPI
+and the variational test at −t give d≥−t x+(1−e^(−t))y≥t h
+since 1−e^(−t)≥t−t²/2=tk. For k>1 put t=log k and measure the
+positive spectral test, giving h=x−ky. The variational test at +t
+gives d≥t x−(e^t−1)y≥t h since e^t−1=k−1≤k log k. Thus in both
+cases this second channel loses at most 2r d/t.
+
+Let α=|1−k|. Select whichever of the two certified bounds is smaller
+for the given fixed input pair. Since min(A,B+C)≤sqrt(AB)+C for
+nonnegative A,B,C, this gives the unhalved residual loss
+  e−e_C≤2r [s sqrt(α d/t)+sqrt(2)s² sqrt(d)].
+If k<1 then r α/t=r/2≤1/2. If k>1 then
+  r α/t = b (k−1)/(k log k) ≤ b ≤1.
+Since r d≤Δ, the claimed absolute coefficient follows. When k=1
+just use the angle channel and α=0. All channel choices are made
+from the fixed pair; each selected map acts on both labels identically.
+Singular conditionals are allowed on their supports by finite entropy.
+Finally the residual lower bound in the strict class is
+e_C>sqrt((6+η/2)Δ)≥sqrt((6+η/2)Δ_C). A zero Δ_C implies zero
+actual Petz residual by the equality case of DPI, proving positive Δ_C.
+
+This extends uniform-tail-compression.txt, whose balanced case has a
+better coefficient. Here the actual reference return row mass b_i, as
+well as the source row mass, pays for the possibly unbounded effective
+likelihood ratio b_i/r_i. The argument still depends on exact transport
+of the ordinary benchmark on the retained-likelihood diagonal tail.

@@ -1593,3 +1593,270 @@ Formalization targets are the actual-return identities of Proposition 1214.2; th
 The unchanged head still contributes its entire $\dim E_h$ to the cap. General retained-coherent tails need actual benchmark-drift control. No unconditional faithful strict seed, head-independent environmental cap, unrestricted strict-score localization, or unrestricted $C(2)=6$ resolution is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 1221. Arbitrary tail populations: actual physical data and entropy charges
+
+This follow-up extends the balanced retained-diagonal compressor of §1219 to arbitrary tail populations, then treats quantified genuinely retained-coherent tails of the same supplied input. The signed tests and Jordan-plane channel of §§1204 and 1219 are antecedents. No earlier manuscript bytes or claims are changed.
+
+**Definition 1221.1 (actual finite head and tail).** Use natural logarithms and unhalved trace norms. Let $R=\mathbb C^2$ and let $E=E_h\oplus E_t$ be a common reducing environmental split for finite-dimensional density operators
+
+$$
+\rho=A_h\oplus A,\qquad \sigma=B_h\oplus B,
+\qquad D(\rho\Vert\sigma)<\infty.
+$$
+
+The positive blocks are unnormalized; their source and reference traces need not agree. The head blocks $A_h,B_h$ may have arbitrary internal coherence. There is no head/tail cross-coherence. Assume the actual retained states
+
+$$
+P=\operatorname{Tr}_E\rho>0,\quad Q=\operatorname{Tr}_E\sigma>0,
+\quad L=Q^{-1/2}PQ^{-1/2}>0
+$$
+
+are faithful. Fix an orthonormal eigenbasis of $L$, including when $L$ is degenerate, and let $\mathcal D$ pinch the retained qubit in this basis. Write $A^d=\mathcal D(A)$, $B^d=\mathcal D(B)$ and $A_R=\operatorname{Tr}_{E_t}A$, $B_R=\operatorname{Tr}_{E_t}B$. Superscript $d$ on retained marginals denotes the same pinch. Diagonal always means invariant under this chosen pinch, which is stronger than commuting with a scalar $L$.
+
+Define the actual ordinary return, residual and entropy loss by
+
+$$
+Y=\sqrt\sigma(L\otimes I_E)\sqrt\sigma,\qquad
+ e=\|\rho-Y\|_1,\qquad
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+$$
+
+For subnormalized blocks use $D(X\Vert Z)=\operatorname{Tr}X(\log X-\log Z)$ on their supports; zero source terms are omitted. Finite entropy means source-support containment. Only the faithful retained $Q$ is inverted. For every environmental tail CPTP map $C_t$, extend it by identity on the head, with orthogonal output head and tail and with head/tail off-diagonal operators discarded. Denote this full CPTP map by $C$, its actual output quantities by $e_C,\Delta_C$, and its actual output return by $Y_C=\sqrt{C(\sigma)}(L\otimes I_{E'})\sqrt{C(\sigma)}$, where retained identity factors on $C$ are suppressed. This map preserves $P,Q$ on every input. Let $T$ keep the head and erase the tail to one environmental flag; $\Delta_T$ is its actual global loss.
+
+**Proposition 1221.2 (physical entropy and return masses).** In Definition 1221.1,
+
+$$
+\Delta=\Delta_T+D(A\Vert B)-D(A_R\Vert B_R),\qquad \Delta_T\ge0.
+$$
+
+If $A=A^d$ and $B=B^d$, write their retained rows as $r_i u_i,w_i v_i$ for $i=0,1$, with normalized positive-weight conditionals (a zero-weight row denotes the zero operator) and retained eigenvalues $\lambda_i$. Put $b_i=\lambda_i w_i$ and $H_i=r_i u_i-b_i v_i$. Then
+
+$$
+\begin{aligned}
+Y&=\sqrt{B_h}(L\otimes I_h)\sqrt{B_h}
+ \ \oplus\ \operatorname{diag}_R(b_0v_0,b_1v_1),\\
+e&=\|A_h-\sqrt{B_h}(L\otimes I_h)\sqrt{B_h}\|_1+
+ \sum_i\|H_i\|_1,\\
+\Delta&=\Delta_T+\sum_{i:r_i>0}r_i D(u_i\Vert v_i),\qquad
+0\le r_i,b_i\le1.
+\end{aligned}
+$$
+
+Every tail channel exactly transports this diagonal-tail return: $Y_C=C(Y)$ and $0\le e-e_C$, while $0\le\Delta_C\le\Delta$. No such return-transport identity is assumed for a coherent reference tail.
+
+Proof. Direct-sum logarithms cancel the unchanged head and retained-entropy terms between the original pair and its actual erased pair. This gives the first identity, and full-label DPI gives $\Delta_T\ge0$. In a diagonal retained row, supported functional calculus gives the displayed root and the entropy contribution $r_i\log(r_i/w_i)+r_iD(u_i\Vert v_i)$. Erasure removes exactly its conditional term, preserving the row-mass logarithm. If $r_i>0$ then finite entropy forces $w_i>0$ and supported finite conditional entropy. Zero source rows contribute no entropy. The row-root identity holds without any commutation of $u_i,v_i$. It remains true after every environmental channel because the output tail is still retained-diagonal. Trace-norm contraction gives residual contraction. Environmental DPI and preservation of $P,Q$ give the loss inequalities. Finally $\operatorname{Tr}Y=\operatorname{Tr}QL=\operatorname{Tr}P=1$, so each positive return block has trace $b_i\le1$; similarly $r_i\le1$. These are actual physical masses, not assumed bounds on $\lambda_i$ or $b_i/r_i$. $\square$
+
+## 1222. Uniform compression without either balance assumption
+
+**Theorem 1222.1 (same-input unbalanced diagonal-tail compressor).** Under Definition 1221.1 with $A=A^d,B=B^d$, for each integer $N\ge1$ put
+
+$$
+s_N=\sin\frac{\pi}{4N},\qquad c_N=2s_N+2\sqrt2s_N^2.
+$$
+
+There exists one environmental CPTP map, the same on both labels and retained rows, keeping the actual head, such that
+
+$$
+\dim E'_t\le4+2N,\qquad 0\le\Delta_C\le\Delta,
+\qquad 0\le e-e_C\le c_N\sqrt\Delta.
+$$
+
+For every $\eta>0$, choose $N$ with $c_N<\delta_\eta:=\sqrt{6+\eta}-\sqrt{6+\eta/2}$. Every supplied input in this class with $0<\Delta<\infty$ and $e^2>(6+\eta)\Delta$ then has an actual output with
+
+$$
+0<\Delta_C\le\Delta,\quad e_C^2>(6+\eta/2)\Delta_C,
+\quad \dim E'\le\dim E_h+4+2N,
+$$
+
+and exactly the original $P,Q$. The added tail cap is uniform in all row masses, spectra, finite tail dimensions and loss scales; $N=O(1/\eta)$ as $\eta\downarrow0$. It preserves a strict threshold, not necessarily the input's numerical score.
+
+Proof. Keep the positive spectral test of $H_1$ exact. If $H_0$ is semidefinite, measuring this test into two flags preserves both norms: a positive trace-preserving map preserves the norm of a semidefinite Hermitian operator. Otherwise $r=r_0>0,b=b_0>0$; write $k=b/r$, $d=D(u_0\Vert v_0)$, $\alpha=|1-k|$, and $H_0=r(u_0-kv_0)$.
+
+The two-sign angle channel of Lemma 1219.1 applies to any two finite Hermitian operators, without the old physical balance assumption. For completeness, take the Jordan decomposition of their positive spectral projections into at most four scalar sector types and two-dimensional planes. On each plane choose a basis making the exact test $\operatorname{diag}(1,0)$ and the other projection the line at angle $\phi\in[0,\pi/2]$. Partition this interval into $N$ equal bins; send each plane isometrically into its bin's output qubit and each scalar sector to its flag. Summing the resulting projected Kraus maps is trace preserving. The exact output test pulls back to the original exact test; midpoint rounding gives an approximate test $F$ for $\Pi_0=1_{(0,\infty)}(H_0)$ with
+
+$$
+\Pi_0(I-F)\Pi_0\le s_N^2\Pi_0,
+\qquad (I-\Pi_0)F(I-\Pi_0)\le s_N^2(I-\Pi_0).
+$$
+
+The spectral positive/negative blocks of $H_0$ and trace-norm duality bound its unhalved norm loss by $2s_N^2\|H_0\|_1$. This argument includes off-plane entries and kernels. The dimension is at most $4+2N$. Pinsker and the triangle inequality give this first candidate's bound
+
+$$
+e-e_C\le2rs_N^2(\alpha+\sqrt{2d}).
+$$
+
+The second candidate records only the exact $H_1$ test. Its $H_0$ output norm is at least $|\operatorname{Tr}H_0|$, so its loss is at most $2rh$, where $h=(\|u_0-kv_0\|_1-|1-k|)/2$.
+
+If $k<1$, use the negative spectral event of $u_0-kv_0$. Its probabilities $x,y$ under $u_0,v_0$ obey $h=ky-x$. Binary DPI and the Gibbs variational bound at $-t$, with $t=2(1-k)$, give
+
+$$
+d\ge-tx-\log(1-(1-e^{-t})y)
+\ge-tx+(1-e^{-t})y\ge t(ky-x)=th,
+$$
+
+because $1-e^{-t}\ge t-t^2/2=tk$. If $k>1$, use the positive spectral event, so $h=x-ky$. At $t=\log k$ the same variational argument gives
+
+$$
+d\ge tx-\log(1+(e^t-1)y)
+\ge tx-(e^t-1)y\ge t(x-ky)=th,
+$$
+
+using $k-1\le k\log k$. Thus the second candidate loses at most $2rd/t$ in either case. Select the smaller certified bound for the fixed known pair; the selected channel still acts identically on the unknown label and both rows. The elementary inequality $\min(A,B+C)\le\sqrt{AB}+C$ yields
+
+$$
+e-e_C\le2r\left[s_N\sqrt{\alpha d/t}+\sqrt2s_N^2\sqrt d\right].
+$$
+
+For $k<1$, $r\alpha/t=r/2\le1/2$. For $k>1$,
+
+$$
+r\alpha/t=b\frac{k-1}{k\log k}\le b\le1.
+$$
+
+Together with $r\le1$ and $rd\le\Delta$ from Proposition 1221.2, this proves $e-e_C\le c_N\sqrt\Delta$. At $k=1$, the angle bound alone gives the result. Zero rows and all semidefinite residuals were already covered. Supported singular conditionals are permitted in all binary tests.
+
+The actual marginal and loss statements follow from Proposition 1221.2. For a strict input, $e_C>\sqrt{(6+\eta/2)\Delta}\ge\sqrt{(6+\eta/2)\Delta_C}$. A zero output gap would force zero actual ordinary residual by supported equality in DPI, a contradiction. Since $c_N\le(\pi/2+\sqrt2\pi^2/8)/N$ and $\delta_\eta\sim\eta/(4\sqrt6)$, the asserted asymptotic cap follows. $\square$
+
+The proof also establishes a row-comparison fact used below: for any two retained-diagonal positive tail blocks at a fixed positive $L$, with $r_i,b_i\le1$ and $S=\sum_i r_iD(u_i\Vert v_i)$ finite, the same map loses at most $c_N\sqrt S$ in the virtual residual $\sum_i\|r_i u_i-b_i v_i\|_1$. This fact needs no claim that the virtual pair has global likelihood $L$.
+
+## 1223. Weighted root affinity and an actual coherent-tail bound
+
+**Lemma 1223.1 (retained-weighted root contraction).** Let $B\ge0$ be finite, $B^d=\mathcal D(B)$, and $M=\sqrt L\otimes I$. For every environmental CPTP map $C_t$, put $B_C=(\operatorname{id}_R\otimes C_t)(B)$ and $B_C^d=(\operatorname{id}_R\otimes C_t)(B^d)=\mathcal D(B_C)$. Then, with the corresponding retained multiplier on the output,
+
+$$
+\|(\sqrt{B_C}-\sqrt{B_C^d})M\|_2
+\le\|(\sqrt B-\sqrt{B^d})M\|_2.
+$$
+
+Proof. For a commuting comparison $Z=B^d$, expansion gives
+
+$$
+\|(\sqrt B-\sqrt Z)M\|_2^2
+=\operatorname{Tr}L(B+Z)-2F_M(B,Z),\qquad
+F_M(X,Z)=\operatorname{Tr}(M\sqrt X M\sqrt Z).
+$$
+
+The cross-term identity uses $[Z,L]=0$. The affinity is real nonnegative because it pairs two positive operators in trace. Lieb's joint concavity of $\operatorname{Tr}(K^*X^p KZ^{1-p})$, at $p=1/2$ and fixed $K=M$, applies, extending to semidefinite inputs by continuity. An environmental Stinespring isometry intertwines the input and output retained multipliers; root functional calculus on its range therefore preserves this affinity. On the dilation, average over a finite depolarizing unitary family on the discarded factor $G$. Every such unitary commutes with the retained multiplier. Concavity gives
+
+$$
+F_{M_F}(\operatorname{Tr}_G X,\operatorname{Tr}_G Z)
+=F_{M_{FG}}((\operatorname{Tr}_G X)\otimes I_G/\dim G,
+ (\operatorname{Tr}_G Z)\otimes I_G/\dim G)
+\ge F_{M_{FG}}(X,Z).
+$$
+
+The equality follows by tracing the product of the normalized-identity square roots. Environmental trace preservation leaves $\operatorname{Tr}LB$ and $\operatorname{Tr}LZ$ unchanged. The output comparison still commutes with $L$. Substituting into the root-distance expansion proves the result. This is the retained-weight extension of the unweighted affinity argument of XII Lemma 927.2, not a general assertion for arbitrary channels and multipliers. $\square$
+
+**Theorem 1223.2 (quantified actual coherent-tail compression).** Under Definition 1221.1, allow arbitrary coherent positive $A,B$ and put
+
+$$
+\begin{aligned}
+g&=D(A_R\Vert B_R)-D(A_R^d\Vert B_R^d)\ge0,\\
+u&=\|A-A^d\|_1,\qquad
+v=\|(\sqrt B-\sqrt{B^d})(\sqrt L\otimes I)\|_2,\\
+b&=\operatorname{Tr}(B(L\otimes I))\le1.
+\end{aligned}
+$$
+
+For each $N\ge1$, one actual environmental CPTP map keeps the head and the actual $P,Q$, has $\dim E'_t\le4+2N$, and obeys
+
+$$
+0\le\Delta_C\le\Delta,\qquad
+e-e_C\le c_N\sqrt{\Delta+g}+2u+4\sqrt b\,v.
+$$
+
+The output residual uses the genuinely recomputed ordinary return of the original coherent reference after the channel. Residual contraction is not asserted. If $A_R,B_R$ are diagonal under the chosen pinch, then $g=0$. No reference spectral floor is required.
+
+Proof. The actual erasure identity of Proposition 1221.2 and pinching DPI give
+
+$$
+\begin{aligned}
+S&:=D(A^d\Vert B^d)-D(A_R^d\Vert B_R^d)
+=\sum_{i:r_i>0}r_iD(u_i\Vert v_i)\ge0,\\
+S&\le D(A\Vert B)-D(A_R\Vert B_R)+g
+=\Delta-\Delta_T+g\le\Delta+g.
+\end{aligned}
+$$
+
+The same pinch DPI on retained marginals gives $g\ge0$. All subnormalized DPI statements follow by adding the usual linear trace corrections, which cancel between the two sides. For the virtual diagonal tail pair $A^d,B^d$ at the true fixed $L$, its row masses satisfy
+
+$$
+\sum_i r_i=\operatorname{Tr}A\le1,\qquad
+\sum_i b_i=\operatorname{Tr}LB^d=\operatorname{Tr}LB=b
+\le\operatorname{Tr}LQ=1.
+$$
+
+The row-comparison conclusion following Theorem 1222.1 therefore supplies a single tail channel with virtual residual loss at most $c_N\sqrt S$. No retained pinch is physically implemented. Nor is $L$ recomputed from a virtual global pair: this comparison merely selects an environmental channel, which is applied to the actual original pair.
+
+Set $Y(B)=\sqrt B(L\otimes I)\sqrt B$ on the tail and $X=\sqrt B M$, $X_d=\sqrt{B^d}M$. Both $X,X_d$ have Hilbert--Schmidt norm $\sqrt b$. Factoring the difference of their products and applying Schatten Holder gives
+
+$$
+\|Y(B)-Y(B^d)\|_1
+=\|XX^*-X_dX_d^*\|_1\le2\sqrt b\,v.
+$$
+
+Lemma 1223.1 proves the identical bound after the selected channel. Source trace-norm contraction gives $\|A_C-A_C^d\|_1\le u$. Consequently the actual and virtual tail residual norms differ by at most $u+2\sqrt b\,v$ at each of the input and output. Their head source and head benchmark are identical and unchanged, so the head terms cancel in the loss comparison. Adding the two endpoint bounds to the virtual loss proves the displayed actual residual bound. Full-label DPI gives the actual loss inequality independently of this comparison. Finite support containment survives erasure, pinching and channels; no inverse reference eigenvalue enters. If $b=0$, faithfulness of $L$ forces $B=0$ and finite entropy forces $A=0$, so the tail terms vanish. $\square$
+
+**Corollary 1223.3 (conditional same-input strict-score transfer).** Fix $\eta>0$ and $0<a<\delta_\eta$. If an actual input of Theorem 1223.2 satisfies $0<\Delta<\infty$, $e^2>(6+\eta)\Delta$, and
+
+$$
+c_N\sqrt{\Delta+g}+2u+4\sqrt b\,v\le a\sqrt\Delta,
+$$
+
+then its actual output obeys $0<\Delta_C\le\Delta$ and $e_C^2>(6+\eta/2)\Delta_C$, with total environmental dimension at most $\dim E_h+4+2N$ and original $P,Q$.
+
+Proof. The theorem gives $e_C\ge e-a\sqrt\Delta>(\sqrt{6+\eta}-a)\sqrt\Delta>\sqrt{(6+\eta/2)\Delta}$. Supported equality in DPI rules out $\Delta_C=0$, because it would force the actual $e_C=0$. Now use $\Delta_C\le\Delta$. $\square$
+
+## 1224. Source coherence paid by genuine entropy at diagonal reference
+
+**Corollary 1224.1 (source-coherence payment).** In Definition 1221.1 suppose $B=B^d$ and $A_R=A_R^d$, allowing arbitrary retained coherence in the joint source tail $A$. Put $\theta=\operatorname{Tr}A$ and
+
+$$
+d_{\rm diag}=D(A^d\Vert B)-D(A_R\Vert B_R),\qquad
+ d_{\rm coh}=D(A\Vert A^d).
+$$
+
+Then $d_{\rm diag},d_{\rm coh}\ge0$ and
+
+$$
+\Delta=\Delta_T+d_{\rm diag}+d_{\rm coh}.
+$$
+
+For every $N\ge1$, one actual head-preserving environmental CPTP map, preserving $P,Q$ and with $\dim E'_t\le4+2N$, satisfies
+
+$$
+\begin{aligned}
+0&\le\Delta_C\le\Delta,\\
+e-e_C&\le c_N\sqrt{d_{\rm diag}}+2\sqrt{2\theta d_{\rm coh}}
+\le\sqrt{c_N^2+8\theta}\sqrt\Delta.
+\end{aligned}
+$$
+
+For fixed $\eta>0$ and any $0\le\theta_0\le1$ with $8\theta_0<\delta_\eta^2$, choose $N=N(\eta,\theta_0)$ with $c_N^2+8\theta_0<\delta_\eta^2$. Every supplied actual strict input in this class with $\theta\le\theta_0$, $0<\Delta<\infty$ and $e^2>(6+\eta)\Delta$ then transfers to $0<\Delta_C\le\Delta$ and score $e_C^2/\Delta_C>6+\eta/2$ in total environmental dimension at most $\dim E_h+4+2N$. No scaling of $\theta$ with $\Delta$ and no separate upper bound on the amount of source coherence are assumed.
+
+Proof. Pinching gives $A\le2A^d$ and thus $\operatorname{supp}A\subseteq\operatorname{supp}A^d$. Because $B$ is diagonal, its support is invariant under the pinch and finite $D(A\Vert B)$ also implies $\operatorname{supp}A^d\subseteq\operatorname{supp}B$. The supported logarithms of $B,A^d$ belong to the diagonal algebra. Their trace pairings against $A$ equal those against $A^d$. Subtracting yields the exact identity
+
+$$
+D(A\Vert B)=D(A\Vert A^d)+D(A^d\Vert B).
+$$
+
+There are no hidden tail-mass logarithms in this identity. Since $A_R,B_R$ are diagonal, $d_{\rm diag}$ is exactly the nonnegative sum of row conditional entropies multiplied by their actual source masses. The source and its pinch have equal trace, so $d_{\rm coh}\ge0$. Actual erasure and the identity above give the claimed global decomposition.
+
+Use the row-comparison channel with budget $S=d_{\rm diag}$ at the original fixed $L$. Since $B=B^d$ and its environmental image stays diagonal, the actual and virtual benchmarks agree at both ends: there is no reference-root defect. The two source-norm comparisons cost at most $2\|A-A^d\|_1$. For $\theta>0$, apply natural-log Pinsker to $A/\theta,A^d/\theta$ to obtain
+
+$$
+\|A-A^d\|_1^2\le2\theta D(A\Vert A^d)=2\theta d_{\rm coh}.
+$$
+
+For $\theta=0$, $A=0$; $B$ need not vanish. The tail residual is $-Y(B)$, whose norm equals its trace and is preserved by exact diagonal benchmark transport. Thus the zero-source-mass case also has zero residual loss. Cauchy--Schwarz on $d_{\rm diag},d_{\rm coh}$, followed by $\Delta_T\ge0$, proves the second bound. The strict threshold has positive room for $c_N\to0$. Its stated choice of $N$ gives $e_C>\sqrt{(6+\eta/2)\Delta}$; actual supported equality in DPI and $\Delta_C\le\Delta$ give the positive-gap strict-score conclusion as before. $\square$
+
+## 1225. Attribution and the precise remaining coherent and head problem
+
+These are ordinary analytical results, not Lean/kernel or frozen acceptance. The original research texts are preserved verbatim in `replay/petz-coherent-tails/`: `unbalanced-tail-compression.txt`, `coherent-tail-stability.txt`, and `coherent-source-budget.txt`. The first two proofs were authored in the ongoing Petz research line and independently audited in `unbalanced-audit.txt` (terminal APPROVE) and `coherent-audit.txt` (terminal APPROVE); those original audit texts are retained with them. The follow-up publication author independently checked the short source-coherence corollary and the displayed derivations, recording `source-budget-review.txt`; the explicit fixed-pinch and zero-source-mass explanations above make its supported edge cases precise. Publication exposition does not replace the original researcher texts or reattribute their proofs. No unrelated experiment or proof is included.
+
+The source comparison of the author/auditor work is fixed at Theory `cfe7c178694016d48d41ba83ce53f87604cfae83`. The immediate antecedents are the retained-diagonal balanced compressor and signed tests of §§1219 and 1204, actual marginal preservation and supported Petz equality in VI §486, correlated unequal-mass erasure cancellation and the return-transport boundary in VI §525, and the Lieb/Stinespring/twirling root-affinity argument of XII Lemma 927.2. Lieb joint concavity, Pinsker, DPI, binary Gibbs bounds, trace-norm duality and the Jordan two-projection decomposition are standard inputs. This is a scoped repo-derived extension, with no exhaustive external novelty claim. The unbalanced physical return mass $b_i$, rather than an artificial likelihood coefficient, is essential to its entropy charge. The balanced theorem retains its better coefficient.
+
+The strict conclusions are implications for a supplied physical above-six input. They neither construct such a seed nor prove coefficient six universally. For the arbitrary retained-coherent case, the exact remaining issue is whether every actual strict input admits a common reducing environmental split with head dimension bounded solely by the desired strict margin, and either loss-scale bounds on $u,v,g$ satisfying Corollary 1223.3 at uniformly controlled $N$, or a different actual-benchmark construction with the same effect. Increasing $N$ reduces $c_N$ but does not reduce $u$ or $v$. The head remains the actual original head with all its dimension charged; an arbitrary head has not been compressed. A small commutator alone supplies none of these missing estimates. The special small-source-tail-mass corollary pays source coherence but does not resolve an arbitrary coherent reference or head. The unrestricted bounded-localization question of XXII Open hypothesis 1183.1 remains open.
+
+## 追加锚（本行以下为增补区）
