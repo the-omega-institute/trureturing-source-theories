@@ -1,0 +1,64 @@
+**theorem 241.2 (exact linear or matching quadratic local onset).** In addition, fix represented $p,q,W,h,\lambda\in K=\mathbb Q(\sqrt2)$ with $0<|h|<1/2$ and $r<\infty$. Put $s=\operatorname{sign}(h)$, $A=W|h|$, and $\rho_c=\lambda-A/r$; then $\mu=\lambda$. The equation $ap-bq=sW$ has at most one nonnegative integer solution; if present write $k_0=a+b$. Let $E$ be the finite graph on $S$ whose arcs are actual length-$k_0$ translation walks followed by actual length-$r$ odd first returns, or the empty graph if the count solution is absent. If $E$ has a directed cycle, there is $\delta_{\rm lin}>0$ such that
+
+$$
+V(\rho_c+\delta)=\lambda+\frac{r\delta}{k_0+r}\qquad(0\le\delta\le\delta_{\rm lin}).
+$$
+
+If $E$ is acyclic, there are $c,C,\delta_0>0$, depending only on the fixed controller and parameters, such that
+
+$$
+c\delta^2\le V(\rho_c+\delta)-\lambda\le C\delta^2\qquad(0<\delta\le\delta_0).
+$$
+
+Both conclusions hold simultaneously for all four start conventions and every real $\delta$ in the indicated interval; $\delta$ need not belong to $K$. Restricting $\delta\in K$ retains represented original-game inputs. The count test and cyclicity of $E$ are decidable. Even excursions may change hubs arbitrarily; no condition on any other translation count is imposed.
+
+Proof. Put $m=|S|$, $\alpha=\min(|h|,1/2-|h|)>0$ and $\beta=1/2-|h|>0$. The piecewise affine deficit satisfies
+
+$$
+\mathfrak d(D)=A-hD+\tfrac12(|D|-W)_+\ge\alpha|D-sW|\ge0.
+$$
+
+Its unique zero is $D=sW$. At $\rho=\rho_c+\delta$, every completed block has excess above $(k+j)\lambda$ at most
+
+$$
+j\delta-A(j/r-1)-\mathfrak d(D).
+$$
+
+For $0\le\delta\le A/[r(r+2)]$, every $j>r$ is odd, hence $j\ge r+2$, and this bound is at most $-A/r$, uniformly in $j,k,D$. If $j=r$, the final odd excursion already uses at least $r$ edges, so no positive-length even excursion precedes it. Thus an exact block is precisely a $G_T$ walk followed by a shortest odd first return. Irrationality gives uniqueness of the integer count solution and $k_0\ge1$. Since $p,q$ are linearly independent over $\mathbb Q$ in $K$, equating rational and $\sqrt2$ coefficients gives a nonsingular rational two-by-two system. Solve it and test nonnegative integrality. Length-$k_0$ reachability followed by the parity-lift first-return test computes $E$ and decides cyclicity. The guard rule proves endpoint feasibility on every resulting skeleton.
+
+Choose an integer $Q\ge1$ clearing the coefficients of $p,q,W$ into $\mathbb Z[\sqrt2]$, use a prime for conjugation, and set $B=\max(|p'|,|q'|)+|W'|>0$ and $\tau=\alpha/(Q^2B)>0$. For $D\ne sW$, the nonzero algebraic integer $z=Q(D-sW)$ has nonzero integer norm and $|z'|\le QB(k+1)$. Consequently
+
+$$
+|D-sW|\ge\frac1{Q^2B(k+1)},\qquad \mathfrak d(D)\ge\frac\tau{k+1}.
+$$
+
+This includes $k=0$ and is used only for nonexact counts, allowing transient exact edges.
+
+If $E$ is cyclic, use the guard ordering from $-sR$ uncut to $sR$ on each arc, then its $r$ actual reflections reset to $-sR$. A directed cycle closes vertex and phase and gains exactly $(k_0+r)\lambda+r\delta$ per arc in $k_0+r$ steps. For the upper bound define the positive finite minimum $\eta_0=\min\{\mathfrak d(ap-bq)/r:a,b\ge0\text{ integers},\ a+b<k_0\}$ and take $\delta_{\rm lin}=\min(A/[r(r+2)],\eta_0)$. Blocks with $j>r$ or with $j=r,k<k_0$ have nonpositive excess. Every remaining block has excess at most $r\delta$ in at least $k_0+r$ steps. Here $\rho<\lambda$, so the unfinished middle and outer pieces add at most $3A$, and a prescribed Bob start adds at most $D_0$. Division by the horizon and the actual cycle lower bound prove the exact linear law, including $\delta=0$. The factor is $r/(k_0+r)$ because each of the $r$ original reflection edges gains $\delta$.
+
+Suppose $E$ is acyclic. Consecutive exact blocks ($j=r,D=sW$) form a directed walk in $E$ and hence occur in runs of at most $m-1$. Group each nonexact block with the exact run immediately preceding it; only a final run, with excess at most $(m-1)r\delta$, is uncharged. Put
+
+$$
+\delta_{\rm up}=\min\left(\frac{A}{r(r+2)},\frac{A}{2mr^2}\right),\qquad C=\frac{m^2r^2}{4\tau}.
+$$
+
+For $0<\delta\le\delta_{\rm up}$, a group whose nonexact block has $j>r$ has excess at most $-A/r+(m-1)r\delta\le-A/(2r)$. Otherwise its nonexact block has $j=r,D\ne sW$; putting $t=k+1$, the group excess is at most $mr\delta-\tau/t$ and its duration is at least $k+r\ge t$. If positive, its excess per step is at most $mr\delta/t-\tau/t^2\le C\delta^2$; a nonpositive group satisfies the same upper bound. Since $\rho<\lambda$, adding boundary pieces, the final exact run and the terminal comparison yields, for every actual word,
+
+$$
+F_{\rm fixed}(w)\le |w|(\lambda+C\delta^2)+3A+(m-1)r\delta+D_0,
+$$
+
+with $D_0$ omitted for a free Bob start. This proves the quadratic upper bound even when an exact pair exists but only transient exact edges are realizable.
+
+For the lower bound use the translation loop $\gamma$ at $w$, then the translation path $z:w\to v$, then the shortest odd excursion $o:v\to w$, as in theorem 241.1. Choose $n_0$ so $K_0=\ell+dn_0$ satisfies $K_0\min(p,q)\ge W+1$. Every lift with $|D|\le W+1$ at $k\ge K_0$ then gives nonnegative integer counts whenever $D\equiv-kq\pmod L$.
+
+The rotation step $\theta=-dq/L$ is quadratic irrational. The same quadratic norm argument gives $|\theta-a/b|\ge c_\theta/b^2$ for all rationals $a/b$, with fixed $c_\theta>0$: clear coefficients and bound the conjugate of $b\theta-a$ by a constant times $b$ when $|\theta-a/b|<1$; the other case is immediate. The convergent error bound then bounds its partial quotients by a fixed $M_{\rm cf}$. If $q_i\le N$ is the largest convergent denominator, $q_i>N/(M_{\rm cf}+1)$. The first $q_i$ points of any translated orbit are within $1/q_i$ of a permuted translated regular $q_i$-grid, because $|\theta-p_i/q_i|<1/(q_iq_{i+1})$. Their maximum circular gap is at most $3/q_i$; adding points cannot enlarge it. Rescaling to circumference $L$ gives a fixed $G>0$ such that the maximum gap among any $N\ge2$ consecutive orbit points is at most $G/N$. Enlarge $G$ for any initial convergent exceptions.
+
+Set $H_0=\max(2,2\beta G/r)$ and $N=\lceil H_0/\delta\rceil$. For $0<\delta\le\min(1,H_0/G)$ consider the $N$ counts $k=K_0+di$, $0\le i<N$. The gap bound supplies a lift strictly beyond $sW$ in direction $s$,
+
+$$
+D=s(W+e),\qquad 0<e\le G/N\le r\delta/(2\beta),\qquad e\le1.
+$$
+
+If a point equals the target, choose its next point in that direction; the same circular gap bound applies. The cutoff ensures nonnegative counts on the actual skeleton $\gamma^{n_0+i}z$. From $-sR$ the guard rule pays exactly $e$, ends at $sR$, and $o$ resets phase and Alice vertex. Its translation deficit is exactly $\beta e$, so this single closed physical block has excess at least $r\delta/2$. As $N\le(H_0+1)/\delta$, its duration is at most $B_{\rm low}/\delta$ with $B_{\rm low}=K_0+r+d(H_0+1)$. Repeat it and apply the row/start comparisons already proved. With $c=r/(2B_{\rm low})$ and $\delta_0=\min(\delta_{\rm up},1,H_0/G)$ this gives the matching quadratic lower bound for every indicated real $\delta$ and start. No minimum-clock cycle at any other count was used. $\square$
+
