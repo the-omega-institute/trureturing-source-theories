@@ -1,0 +1,39 @@
+## 511. Real-to-even all-CAR lift: scope, sources and native normalization
+
+This batch appends to §§501–510 at Theory commit `cfe7c178694016d48d41ba83ce53f87604cfae83` (accepted #1280), preserving all preceding bytes and claims. Sections 512–514 give a sharp real-to-even lift with actual terminal CAR modes; §515 retains its exact semigroup damping; §516 records the extensive correction for arbitrary CAR copies; §§517–519 give a faithful real density-parity-pinching obstruction for every real $s\in[3,4]$; §520 records provenance, replay and the remaining original positivity obligation. These results do not assert Wu's sign.
+
+The antecedents retain their authorship: §§501–502 supply the physical normalization and conjugation-flag cost; §506's independent active copies have positive cross-signs; §§507–508 retain all CAR signs on the specified even algebra and transfer its norms at the same time. Continuation X §§497–500 supplies native real-power curvature and the faithful full-matrix minimum problem. Continuation IX §474 and XI (502.9) supply the Hermitian tracial CAR gap one. *Wu all-real repeated-middle and four-root thickening* §§2–7 supplies existing analytic spectral sectors; *Wu cubic rank-two and unequal temperatures* §34 and Continuation IV §§196–210 supply parity orientation and last-mode orbit results, without a density-pinching minimum theorem. Continuation V §§299–302 supplies all-real cold-compact positivity, without removing the parity-breaking qualification. The original model, coefficient, known one-mode/tracial/crossing results and sharp clock belong to Jinsong Wu, [arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686), Conjecture 3.14, Remark 3.15 and (3.54)–(3.55).
+
+Use ordinary trace and natural logarithms. For $m$ original CAR modes put
+
+$$
+\begin{aligned}
+e&=|0\rangle\langle1|,\quad Z=\operatorname{diag}(1,-1),\quad \Pi=Z^{\otimes m},\\
+J_j&=Z^{\otimes(j-1)}\otimes e\otimes I^{\otimes(m-j)},\quad z_j=e^{\beta_j},\\
+D&=\bigotimes_j\frac{\operatorname{diag}(1,z_j)}{1+z_j},\quad
+K_V(A)=\tfrac12\{V^*V,A\}-V^*AV,\\
+\mathcal L&=\sum_j\frac{2}{1+z_j}(K_{J_j}+z_jK_{J_j^*}).
+\tag{511.1}
+\end{aligned}
+$$
+
+Throughout $0\le\beta_j\le\beta<\infty$, $s>1$, $\theta=1/s$, $a=1-\theta$, $K=s^2/(s-1)=1/(a\theta)$ and
+
+$$
+\alpha=A_s(\beta)=K\frac{\sinh(\beta\theta/2)\sinh(\beta a/2)}{\beta\sinh(\beta/2)},\qquad A_s(0)=\tfrac12.
+\tag{511.2}
+$$
+
+Every trace-one $\rho\succeq0$ is the native density for $X=D^{-1/(2s)}\rho^\theta D^{-1/(2s)}$. This input is positive invertible and real exactly when $\rho$ is faithful and real. Write
+
+$$
+\begin{aligned}
+E_j(\rho)&=\frac{K}{2(1+z_j)}\bigl\{z_j\operatorname{Tr}(\rho J_jJ_j^*)+\operatorname{Tr}(\rho J_j^*J_j)\\
+&\hspace{13mm}-z_j^a\operatorname{Tr}(\rho^aJ_j\rho^\theta J_j^*)-z_j^\theta\operatorname{Tr}(\rho^\theta J_j\rho^aJ_j^*)\bigr\},\\
+\Phi_s(\rho)&=\sum_jE_j(\rho)-\alpha D_{\rm rel}(\rho\Vert D).
+\tag{511.3}
+\end{aligned}
+$$
+
+This is exactly the normalized homogeneous deficit of Wu (3.54), including both entropy subtractions, not a surrogate energy or rate. All added flag fields below are zero, which is within Wu's allowed interval and changes neither the original cap nor $\alpha$.
+

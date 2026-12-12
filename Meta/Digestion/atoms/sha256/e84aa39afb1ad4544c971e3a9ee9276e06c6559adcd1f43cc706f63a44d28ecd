@@ -1,0 +1,23 @@
+**theorem 517.1 (Uniform real density-parity-pinching obstruction).** For every real $s\in[3,4]$ and every $0<|t|\le1/100$, the matrix $\rho(t)$ is real symmetric, faithful, has four distinct eigenvalues and commutes with neither $D$ nor $\Pi$. Its density parity pinch is $I_4/4$, and
+
+$$
+\Phi_s\!\left(\tfrac12(\rho(t)+\Pi\rho(t)\Pi)\right)
+>\Phi_s(\rho(t))+\tfrac12t^2.
+\tag{517.2}
+$$
+
+Moreover $\Phi_3(\rho(t))>21/50$. Thus both deficits at $s=3$ are positive. No unitary commuting with $\Pi$, in particular no physical occupation-phase symmetry, can make $\rho(t)$ parity even. This is an obstruction to density parity pinching as a general deficit-minimizing reduction, not a counterexample to Wu.
+
+Proof of the structural assertions. Put $U=I\otimes X$ and $V=(3/5)X\otimes I+(4/5)Z\otimes X$. These are commuting involutions with trace zero and $\operatorname{Tr}(UV)=0$, and $H=U+V/4$. The rational rank-one projections $(I+\varepsilon U)(I+\eta V)/4$, for $\varepsilon,\eta\in\{\pm1\}$, give the four simple eigenvalues $b_i=5/4,-5/4,3/4,-3/4$. Hence the masses $p_i=1/4+tb_i$ lie in $[19/80,21/80]$ and are distinct for nonzero $t$. The matrix $H$ is parity odd, so its pinch is zero. The 01 and 23 coherences connect unequal Gibbs masses and opposite parity sectors. A $\Pi$-commuting unitary preserves whether the parity commutator vanishes.
+
+Literal signed multiplication gives
+
+$$
+\operatorname{Tr}H^2=\tfrac{17}4,\qquad
+\|[H,J_w]\|_{\rm HS}^2=\tfrac{41}{100},\qquad
+\|[H,J_c]\|_{\rm HS}^2=\tfrac{217}{50}.
+\tag{517.3}
+$$
+
+In particular the $(3/20)X\otimes I$ term contributes $8(3/20)^2=9/50$ to the cold commutator norm and would contribute zero for $I\otimes e$. The cold minus sign in (517.1) is retained throughout. This state also has warm coherences: the warm Bloch component is along $X$, while the nonzero warm/cold correlation is along $Z\otimes X$, so no common warm basis makes the density block diagonal at nonzero $t$. Sections 518–519 complete the proof of the two deficit assertions. $\square$
+

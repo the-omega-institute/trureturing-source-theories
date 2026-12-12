@@ -1,0 +1,30 @@
+**lemma 519.1 (The obstruction has positive deficits, not a negative Wu input).** With all original fields and signs in (517.1),
+
+$$
+\tfrac{43}{100}<\Phi_3(I_4/4)<\tfrac9{20},\qquad
+\Phi_3(\rho(t))>\tfrac{16323}{38000}>\tfrac{21}{50}
+\quad(0<|t|\le1/100).
+\tag{519.1}
+$$
+
+Proof. Direct evaluation of the native energy and relative entropy gives
+
+$$
+E_3(I_4/4)=\tfrac94(1-\tfrac13-\tfrac{136}{4097}),\qquad
+D_{\rm rel}(I_4/4\Vert D)=\log36873-\tfrac{19}2\log2.
+\tag{519.2}
+$$
+
+Here $E_3$ denotes the sum of the two mode energies. The exact logarithm enclosure in §520's replay proves the first enclosure in (519.1), with $\alpha_3=255/(1456\log2)$. The energy curvature in (518.2) is nonnegative. The bounds $\alpha\le1/2$ and $p_i\ge19/80$ imply $\Phi_s''(t)\ge-170/19$. Integration from the zero derivative at zero therefore yields
+
+$$
+\Phi_3(\rho(t))\ge\Phi_3(I_4/4)-\tfrac{85}{19}t^2
+>\tfrac{43}{100}-\tfrac{17}{38000}
+=\tfrac{16323}{38000}>\tfrac{21}{50}.
+\tag{519.3}
+$$
+
+This completes the deficit claims of Theorem 517.1. $\square$
+
+For each $s,t$ the native real positive input is $D^{-1/(2s)}\rho(t)^{1/s}D^{-1/(2s)}$. It varies with $s$ exactly as the density parametrization requires. The obstruction concerns pinching the full native density minimization variable $\rho$, not pinching the unweighted input $X$. No comparison with a pinch of $X$ is silently substituted.
+

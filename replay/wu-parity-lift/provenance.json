@@ -1,0 +1,70 @@
+{
+  "baseline": {
+    "repository": "/Users/macstudio/omega/trureturing-source-theories",
+    "pin": "cfe7c178694016d48d41ba83ce53f87604cfae83",
+    "sources": [
+      {
+        "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_XI.md",
+        "sha256": "1884e548458b9d8cac9c2f7093529561a5f58acbeb7a8fd056b89b6cdebc8299",
+        "bytes": 43421,
+        "read_matches_exact_pin": true
+      },
+      {
+        "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md",
+        "sha256": "bfe09f88ae3de290f9c5556803b703d842221e4b38213876eb606b0ede04aa2f",
+        "bytes": 279983,
+        "read_matches_exact_pin": true
+      },
+      {
+        "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IX.md",
+        "sha256": "873ab9806d807ea3766b2bf2ea871bffd402485bb5ec140783e25fc96caf1dc7",
+        "bytes": 210570,
+        "read_matches_exact_pin": true
+      },
+      {
+        "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md",
+        "sha256": "a5663347c8d36839c3ab93d2613a83d40563b8687ba7f778a8933f8bf8bbfa43",
+        "bytes": 75867,
+        "read_matches_exact_pin": true
+      },
+      {
+        "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md",
+        "sha256": "d2047bbd334c0595677f9f6f2077ecd32a7d8542b64fe18eb852a3dcb6a92511",
+        "bytes": 440207,
+        "read_matches_exact_pin": true
+      },
+      {
+        "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md",
+        "sha256": "cb3eab03dd34f149a4b4061835dd0247e8a798f3e98c49bd1f3c6e608076eb76",
+        "bytes": 388888,
+        "read_matches_exact_pin": true
+      },
+      {
+        "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_V.md",
+        "sha256": "794287b717a530907b2fb799d804602c91bee6c798aa2a02d7ce55441691f003",
+        "bytes": 288408,
+        "read_matches_exact_pin": true
+      }
+    ]
+  },
+  "author": {
+    "proof_sha256": "fbfe5c6cd628e78e408e2b5db5f163cd95fc4497a3fddcb4f9ef6791f6d415d3",
+    "replay_sha256": "76823058dc12686f2a9cab8a5b3aedd5b95d501836217b41f4ca1d1b93ba5471",
+    "output_sha256": "214fea2a8b17b6db68568f4d96a264906680f047fe1a53b12028b2de7494e695"
+  },
+  "audit": {
+    "verdict": "APPROVE, no mathematical repair required",
+    "audit_sha256": "85263eaf4f0206156a527df8fda90f84cd39167d238668edabdcde23777cb4ed",
+    "terminal_sha256": "fe1b0ec6b93206ca1eea2ded806329a26626e20bc79a279306c37dbb93da44ea",
+    "replay_output_sha256": "214fea2a8b17b6db68568f4d96a264906680f047fe1a53b12028b2de7494e695",
+    "independent_program_sha256": "7d85b879af019486789fb490ca66e43df450305fad56148abee21f75c4c52d9e",
+    "independent_output_sha256": "1167773b88574b7d02a3c9a790047365d024f1685a65e933848bd899df8e6244"
+  },
+  "portable_adaptation": "Author replay unchanged. Independent mathematical checker unchanged; final loop printing research-only input file hashes removed. The hashes are recorded here. proof.txt arguments are published as XI \u00a7\u00a7511\u2013519.",
+  "programs": {
+    "replay.py": "76823058dc12686f2a9cab8a5b3aedd5b95d501836217b41f4ca1d1b93ba5471",
+    "audit-independent.py": "fe335af4c10269e3f427bb77ac7839b018f4d0d611deddc89c6762ed2b652ab0",
+    "replay-output.json": "214fea2a8b17b6db68568f4d96a264906680f047fe1a53b12028b2de7494e695"
+  },
+  "scope": "Finite exact corroboration, not continuum proof, Lean acceptance or resolution of Wu positivity."
+}

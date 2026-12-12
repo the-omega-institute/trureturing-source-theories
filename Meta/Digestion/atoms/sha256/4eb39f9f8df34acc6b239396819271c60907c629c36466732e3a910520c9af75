@@ -1,0 +1,32 @@
+**theorem 513.1 (Native deficit identity for every allowed flag involution).** For every density and all parameters in §§511–512, with all physical CAR signs retained,
+
+$$
+\Phi_{{\rm ext},s}(\Omega_Q(\rho))
+=\Phi_s(\rho)+\frac K8\left(2n-\frac{B_F(Q)}k\right)(1-f).
+\tag{513.2}
+$$
+
+Moreover $0\le f\le1$, and $f=1$ if and only if $[\rho,\Pi]=0$. These identities hold for every real $s>1$, including singular densities by continuity.
+
+Proof. Since $\iota_Q(J_j)=J_j\otimes Q$, the physical active jump $J_j\otimes I_k$ differs by the commuting involution $I\otimes Q$ in the embedded commutant. The pure terms and both mixed traces for every active jump are therefore unchanged after division by $k$. The entropy is unchanged by (512.3).
+
+For flags put $A=\rho^a$, $B=\rho^\theta$, $u=\operatorname{Tr}(A_+B_+)$ and $v=\operatorname{Tr}(A_-B_-)$. Cross-parity traces vanish; $AB=\rho$ gives $u+v=1$, and $u-v=f$, hence $v=(1-f)/2$. Literal multiplication using the actual $R_\ell=\Pi\otimes F_\ell$ gives
+
+$$
+\operatorname{Tr}(\Omega^aR_\ell\Omega^\theta R_\ell^*)
+=\frac u2-\frac vk t_\ell,\qquad
+t_\ell=\operatorname{Tr}(QF_\ell QF_\ell^*).
+\tag{513.3}
+$$
+
+The other mixed trace has the same value because exchanging $a,\theta$ leaves $u,v$ unchanged. The number $t_\ell$ is real: it is the trace of the two Hermitian matrices $Q$ and $F_\ell QF_\ell^*$. Both pure flag occupations are $1/2$. Its energy is therefore $Kv(1+2t_\ell/k)/4$. Directly from the Lindblad definition and $Q^2=I$,
+
+$$
+B_F(Q)=nk-2\sum_\ell t_\ell.
+\tag{513.4}
+$$
+
+Summation proves (513.2), including every prefix parity in (512.1).
+
+The positive-product trace gives $f\ge0$, and Schatten Hölder gives $f\le1$. To verify equality also on the boundary, diagonalize $\rho$: the matrix of squared moduli of $\Pi$ is symmetric and bistochastic. Symmetrized weighted Young inequalities show that equality requires every nonzero overlap entry to join equal eigenvalues, including zero eigenvalues. This is exactly $\rho=\Pi\rho\Pi$. The converse is immediate. All formulas extend continuously to zero eigenvalues. $\square$
+

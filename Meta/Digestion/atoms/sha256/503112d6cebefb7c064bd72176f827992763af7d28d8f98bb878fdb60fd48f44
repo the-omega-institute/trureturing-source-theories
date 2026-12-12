@@ -1,0 +1,11 @@
+**theorem 512.1 (Positive real-even homomorphic lift and entropy identity).** For every finite original system, every $n,Q$ specified above and every density $\rho$, the map $\iota_Q$ is an injective unital $*$-homomorphism with $\operatorname{Tr}\iota_Q(A)=k\operatorname{Tr}A$. The density $\Omega_Q(\rho)$ is positive, total-parity even and faithful exactly when $\rho$ is faithful. It is real when $\rho,Q$ are real; $n=1$, $Q=X=e+e^*$ suffices. Each eigenvalue of $\rho/k$ occurs $k$ times, and
+
+$$
+D_{\rm rel}(\Omega_Q(\rho)\Vert D_{\rm ext})=D_{\rm rel}(\rho\Vert D).
+\tag{512.3}
+$$
+
+Its physical positive input is exactly $\iota_Q(X)$, with no scalar factor.
+
+Proof. The parity product rule and $Q^2=I$ prove multiplicativity in (512.2), and the adjoint rule is immediate. In the $Q=+1$ block the map is $A$, and in the $Q=-1$ block it is $\Pi A\Pi$, each repeated $k/2$ times. This proves injectivity, the trace rule, positivity, powers, spectrum and faithfulness. Oddness of $Q$ proves invariance under $\Pi\otimes\Pi_F$. Since $D$ is even, $\iota_Q(D)=D\otimes I_k$. The two $-\log k$ shifts in the density and reference logarithms cancel, proving (512.3), also for singular densities by continuity. In the physical input, $\Omega^\theta$ contributes $k^{-\theta}$ and the inverse Gibbs factors each contribute $k^{\theta/2}$, so their scalars cancel. $\square$
+

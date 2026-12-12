@@ -1,0 +1,23 @@
+**theorem 516.1 (A final flag does not remove preceding-copy parity factors).** Place $N\ge1$ copies of the original CAR list in order, keep all cross-copy signs $-1$, and take the real product density $\rho^{\otimes N}$. Put $f=F^{\rm par}_\theta(\rho)$ and
+
+$$
+M_s(\rho)=\sum_j\frac K{2(1+z_j)}\left\{
+ z_j^a\operatorname{Tr}(\rho^aJ_j\rho^\theta J_j^*)+
+ z_j^\theta\operatorname{Tr}(\rho^\theta J_j\rho^aJ_j^*)\right\}\ge0.
+\tag{516.1}
+$$
+
+For the actual $N$-copy native deficit,
+
+$$
+\Phi_{s,N}(\rho^{\otimes N})
+=N\Phi_s(\rho)+M_s(\rho)\sum_{q=1}^N(1-f^{q-1}).
+\tag{516.2}
+$$
+
+If $f<1$, the sum is $N-(1-f^N)/(1-f)$. It is extensive, with $M_s(\rho)>0$ for faithful $\rho$ in a nonempty original CAR system. If $f=1$, the correction vanishes, recovering the even-copy case of §507. A final one-flag lift of the entire product adds exactly $K(1-f^N)/8$ but leaves (516.2)'s extensive term.
+
+Proof. The actual jump in copy $q$ has preceding prefix $\Pi^{\otimes(q-1)}$. Each preceding spectator mixed trace equals $f$, for either mixed-power ordering, whereas every pure spectator trace is one. Subsequent spectator traces are also one. Thus the mixed energy in copy $q$ is multiplied by $f^{q-1}$. Relative entropy is additive, proving (516.2). The geometric sum gives the displayed expression for $f<1$. For faithful $\rho$, each nonzero physical jump has strictly positive mixed trace, hence $M_s>0$. Tensor factorization of the total parity overlap gives $f^N$, so §514 supplies the final cost. $\square$
+
+Consequently division by $N$ after this construction does not infer $\Phi_s(\rho)\ge0$ from an even-input premise alone. This is the precise failed factorization behind simply reusing §506's independent-copy limit in an all-CAR list. It does not exclude other collective CAR states or prove that all possible CAR amplification fails. No positive cross-sign is inserted.
+
