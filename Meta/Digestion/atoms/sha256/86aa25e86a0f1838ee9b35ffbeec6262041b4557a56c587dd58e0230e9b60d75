@@ -1,0 +1,19 @@
+**lemma 103.1 (paired divided-difference matrix without an age-gap denominator).** Let $m=2n$, $0\le t_1<\cdots<t_m\le M$, and let $h(x)$ be the vector whose $j$th component is $[t_1,\ldots,t_j]e^{-tx}$. For ordered $n$ nodes $x_i$ in a fixed compact interior box in $(0,1)$, with fixed positive inter-node gaps, put $L_0=(h(x_i),h'(x_i))_{i=1}^n$. There are constants independent of $M$ and of the time gaps such that
+
+$$
+|\det L_0|\ge c e^{-mM},\qquad
+\|L_0^{-1}\|\le B(M):=C(1+M)^{m-1}e^{mM}. \tag{103.1}
+$$
+
+These estimates include confluent time limits. Also $\|h^{(j)}(x)\|\le C_j(1+M)^j$ for $j=0,1,2$ on the box.
+
+Proof. Hermite–Genocchi represents the $j$th divided difference by an integral of $(-x)^{j-1}e^{-tx}$ on a simplex. This gives the derivative estimates and continuous extension through all time collisions.
+
+First take $m$ distinct column nodes $x$. In the evaluation determinant factor $e^{-t_j}$ from each row and put $u=1-x$, reordering the $u$ columns increasingly and retaining absolute value. Expand $e^{tu}$ in its nonnegative power series. Finite Cauchy–Binet expansions have nonnegative terms: generalized monomial Vandermondes on positive increasing nodes have positive determinants. Their sign follows from their Chebyshev zero count and the confluent Wronskian sign, which is the positive Vandermonde in the increasing integer exponents times a positive power of the confluent node. Zero nodes follow by continuity. Passing finite truncations to the limit leaves at least the powers $0,\ldots,m-1$, namely
+
+$$
+e^{-\sum_jt_j}\frac{V(t)V(u)}{\prod_{j=0}^{m-1}j!}.
+$$
+
+Successive row divided differences cancel $V(t)$. Confluence of column pairs to $h(x_i),h'(x_i)$ cancels precisely the within-pair column gaps, leaving $\prod_{i<j}(x_j-x_i)^4$, bounded below on the node box. Since $e^{-\sum_jt_j}\ge e^{-mM}$ this proves the determinant bound, including confluent times by continuity. Entries in a value column are bounded and in a derivative column are $O(1+M)$, so the cofactor formula gives the stated, possibly nonsharp, inverse bound. No inverse time separation occurs. $\square$
+

@@ -1,0 +1,45 @@
+**lemma 101.1 (uniform causal scalar substitutions).** On the boxes of lemma 100.1, for small ages $0<s_i\le S$ and late ages $r,t\ge T$, the following exact outputs, indexed within their own type in chronological query order, are invertible triangular transformations of the raw answers:
+
+$$
+Y_j=(-1)^jj!F[0,s_1,\ldots,s_j],\quad
+Z_r=-\log F(r)/r,\quad
+W_{r,t}=\frac{rt}{t-r}(Z_t-Z_r). \tag{101.1}
+$$
+
+Here $F(0)=1$ is free and $r\ne t$. Uniformly over all these ages, with no upper bound or lower bound on their separations,
+
+$$
+Y_j=M_j+O(S),\qquad Z_r=l+O(1/T),\qquad
+W_{r,t}=\log p+O(e^{-cT})\quad\hbox{in }C^1 \tag{101.2}
+$$
+
+in law coordinates. For $S+1/T$ small enough, every full numerical history in the common inner output intervals, of any fixed interleaving with $k=m-\ell$ small and $\ell\le2$ late reads, has an exact preimage for every $\kappa\in K_\ell$. Its moments and anchors differ from those outputs by $O(S+1/T)$. Under the same prior $\pi$, sequential integration has density bounded above and below in these output coordinates and $d\kappa$, uniformly for every seed and every measurable causal age rule. Branch indicators depend on the numerical history and seed, and are constant on each such fibre.
+
+Proof. Distinct small ages and $0$ make each divided difference affine with a nonzero newest-answer coefficient. Hermite–Genocchi writes $Y_j$ as a normalized simplex average of $\int x^je^{-ux}d\nu$ with $0\le u\le S$. This proves its $C^1$ estimate uniformly through collisions, including in every smooth chart.
+
+Write $g_i=x_i-l\ge g_*>0$ for the upper nodes. Exactly,
+
+$$
+Z_s=l-\frac1s(\log p+v_s),\qquad
+v_s=\log\left(1+\sum_{i\ge1}(p_i/p)e^{-sg_i}\right).
+$$
+
+The log-mass term and its coordinate derivatives are $O(1/T)$ after division by $s$. Differentiated exponentials are bounded uniformly by the fixed gap. Moreover
+
+$$
+\|v_s\|_{C^1}+\|\partial_sv_s\|_{C^1}\le C(1+s)e^{-g_*s}.
+$$
+
+For $t>r$ the exact identity
+
+$$
+W_{r,t}-\log p=v_r-r\frac{v_t-v_r}{t-r}
+=v_r-r\int_0^1\partial_sv_{r+u(t-r)}du \tag{101.3}
+$$
+
+bounds its $C^1$ norm by $C(1+r)^2e^{-g_*r}\le Ce^{-cT}$. The expression is symmetric in the two ages, so interchange them for $t<r$. This also controls the continuous collision limit; the actual queried ages remain finite and distinct. No exponential term has been discarded.
+
+For sequential inversion fix a seed and previous transformed outputs. Triangular reconstruction gives the previous raw answers and therefore the next age as a fixed numerical parameter. Each next output is its corresponding input coordinate plus a $C^1$ error $O(\delta)$, $\delta=S+1/T$. Solve for that input coordinate while holding future coordinates and $\kappa$ fixed. Its derivative is $1+O(\delta)$, its inverse differs from the output by $O(\delta)$, and its derivatives in remaining coordinates are $O(\delta)$. Substitution preserves these facts at the next step. Fixed inner margins and finitely many steps, charts and type orders permit one $\delta$ making each scalar derivative lie in $[1/2,2]$ and covering every inner interval for every $\kappa\in K_\ell$. Apply one-variable substitution with the past fixed, then Fubini. The prior's two-sided density bounds give the asserted integration bounds. No derivative of a policy is taken. Strictly monotone inversion gives measurable inverse maps when composed with measurable policies.
+
+For each type pattern insert the indicator that the reconstructed past selects that pattern. Raw answers reconstruct without $\kappa$, so this indicator is fibre-constant. Distinct patterns have disjoint physical preimages and may be integrated under the single $\pi$. $\square$
+

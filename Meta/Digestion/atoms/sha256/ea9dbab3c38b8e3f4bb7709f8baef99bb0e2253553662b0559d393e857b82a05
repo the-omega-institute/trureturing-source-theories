@@ -1,0 +1,27 @@
+**lemma 100.1 (anchored Jacobi fibres with triangular higher moments).** For $q\ge3$ there is one interior $q$-atomic law and three local product charts indexed by $\ell=0,1,2$. Put $k=m-\ell$. Their coordinates are respectively
+
+$$
+(M_1,\ldots,M_m,\kappa_0),\qquad
+(M_1,\ldots,M_{m-1},l,\kappa_1),\qquad
+(M_1,\ldots,M_{m-2},l,A,\kappa_2), \tag{100.1}
+$$
+
+where $M_j=\int x^j\,d\nu$, $l=x_0$ and $A=\log\nu(\{l\})$. On each chart, with the moments and anchors fixed, $M_{k+1+h}$ is a polynomial of degree $h+1$ in $\kappa_\ell$, with strictly positive leading coefficient, for $0\le h\le k$. One probability prior has smooth densities bounded above and below by positive constants on all three chart boxes. Common strictly inner intervals $I_j$ for each occurring moment, $L_1$ for $l$, and $L_2$ for $A$ can be chosen, together with fixed nondegenerate fibre intervals $K_\ell$.
+
+Proof. Let $r=q-1$, choose $l_*\in(0,1/4)$, and let $\tau_*$ be the spectral law at the first vector of an irreducible $r\times r$ Jacobi matrix with spectrum in $(1/2,3/4)$. For small $H_*>0$, assign each upper node weight $H_*\tau_*(\{x\})/(x-l_*)$ and give $l_*$ the remaining mass $p_*>1/2$. This is the common central law.
+
+Gram–Schmidt of $1,x,\ldots,x^{q-1}$ in $L^2(\nu)$, with positive leading coefficients, gives its smooth Jacobi representation. Nondegenerate Hankel forms ensure smoothness. In the order $a_1,b_1^2,a_2,b_2^2,\ldots,a_q$, the first occurrence of $a_i$ in the moments is in $M_{2i-1}$ with coefficient $\prod_{h<i}b_h^2$, and the first occurrence of $b_i^2$ is in $M_{2i}$ with that coefficient. The triangular Jacobian is nonzero. Taking $\kappa_0=a_q$ gives the first chart. A walk from site $1$ to $q$ and back needs $2q-2$ steps; hence the maximal power of $a_q$ in $M_{2q-1+h}$ is $h+1$, attained by the monotone outward and return paths with all intervening stays at $q$, with coefficient $\prod_{h<q}b_h^2>0$.
+
+For one anchor put $H_0=M_1-l$ and form the normalized upper Christoffel law
+
+$$
+\tau(dx)=\frac{x-l}{H_0}\nu(dx)\quad(x>l),\qquad
+T_j=\frac{M_{j+1}-lM_j}{H_0},\qquad M_{n+1}=lM_n+H_0T_n. \tag{100.2}
+$$
+
+The moments $M_1,\ldots,M_{2r-1}$ and $l$ determine $H_0,T_1,\ldots,T_{2r-2}$. Add the last diagonal $\kappa_1$ of the $r$-node Jacobi matrix. Conversely recover the upper weights as $H_0\tau(\{x\})/(x-l)$ and the lower weight as $1-H_0\int(x-l)^{-1}d\tau$. Positivity holds locally. The walk argument gives degree $h+1$ and leading coefficient $B_1=\prod_{j<r}b_j^2$ for $T_{2r-1+h}$. Recursion (100.2) gives the same degree for $M_{k+1+h}$, with leading coefficient $H_0B_1$; $lM_{k+h}$ has lower degree.
+
+For two anchors write $p=e^A$ and $\nu=p\delta_l+(1-p)\tau$, now with the ordinary normalized upper law. Its first $2r-2$ moments are $T_j=(M_j-pl^j)/(1-p)$. These and its last Jacobi diagonal $\kappa_2$ recover $\tau$ smoothly and positively. The walk argument for $T_{2r-1+h}$ gives degree $h+1$ for $M_{k+1+h}$ with leading coefficient $(1-p)B_2>0$.
+
+Restrict each chart to a closed nondegenerate product box about this same law. Enclose them in one compact interior box $C_*$ in ordered-node and independent-weight coordinates and choose the uniform probability prior $\pi$ in $C_*$. Its densities in all three boxes are smooth and bounded above and below. It is not assumed uniform in the incompatible charts. Shrink common inner moment and anchor intervals around the same central values, keeping margins and the $K_\ell$ intervals. Compactness bounds the leading coefficients away from zero. $\square$
+

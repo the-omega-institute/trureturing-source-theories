@@ -1,0 +1,32 @@
+## 99. Exact adaptive heat: the fixed positive network and quantifiers
+
+This append continues §§90–98, read at `78bdcf5b00ffd914a49cd967eeb58b8adf86266c`, and [II §87](ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_II.md#87-exact-minimax-dc-recovery-at-prescribed-heat-ages). Fix $a>0$. For a probability law $\nu=\sum_{i=0}^{q-1}p_i\delta_{x_i}$ with $0<x_0<\cdots<x_{q-1}<1$ and $p_i>0$, write
+
+$$
+F(s)=\int e^{-sx}\,d\nu(x),\qquad R_\epsilon=\int\frac{d\nu(x)}{a+\epsilon x},\qquad m=2q-2,\quad D=2m+1=4q-3.
+$$
+
+The original physical realization is retained explicitly. Fix $p$ labelled ports, $q$ hidden vertices, positive masses $m_i$, $H=\sum_i m_i$, $M=\operatorname{diag}(m_i)$, $z=M^{1/2}\mathbf1/\sqrt H$, $P_0=I-zz^T$, and $B=M^{-1/2}J_{\rm port}$. Fix a unit $e\in\operatorname{ran}(P_0B)$ and an orthonormal $q$-frame $E$ whose first column is $e$ and whose remaining columns lie in $z^\perp\cap\operatorname{ran}(P_0B)^\perp$. For $v=(\sqrt{p_i})$, take the symmetric orthogonal Householder matrix $Ue_1=v$ of II §87, and put
+
+$$
+L_\nu=aP_0+\epsilon EU\operatorname{diag}(x_i)U^TE^T,
+\qquad c_{ij}=-\sqrt{m_im_j}(L_\nu)_{ij}\quad(i\ne j).
+$$
+
+Every network has the same complete topology, labelled vertices, masses and frame. For
+
+$$
+0<\epsilon<\frac a2\min_{i<j}\frac{\sqrt{m_im_j}}H,
+$$
+
+all $c_{ij}>am_im_j/(2H)>0$, and the centered spectral gap is at least $a$. With $V=B^Tee^TB\ne0$, $C=B^TP_0B-V$ and $H_{\rm stat}=\mathbf1_p\mathbf1_p^T/H$, the actual data and target are exactly
+
+$$
+H_\nu(t)=H_{\rm stat}+e^{-at}C+Ve^{-at}F(\epsilon t),
+\qquad R_{\rm phys}=C/a+VR_\epsilon. \tag{99.1}
+$$
+
+Thus every full noiseless matrix at finite physical age $t$ gives exactly $F(s)$, $s=\epsilon t$, including every nonzero exponentially small term. Centered matrix loss in a fixed norm transfers using a norming functional for $V$. For $p\ge2$ and a prescribed nonzero balanced current $j$, choose $e=Bj/\|Bj\|$; the physical steady dissipation is $\|Bj\|^2R_\epsilon$. These are the original loss factors and balanced-current hypotheses.
+
+A policy and terminal estimate are jointly measurable; its private seed is independent of the input and contains all algorithmic randomness. Each positive finite age is chosen causally from that seed and earlier exact answers; numerical ages need not increase. Repeated ages and early stopping are allowed. Risk means $\sup_\nu\mathbb E_\xi|\widehat R-R_\epsilon|$, with the physical law fixed before the seed. Each common prior below is chosen in normalized law coordinates before the policy, seed and $\epsilon$, then pushed through the displayed physical realization at the known $\epsilon$. Every prior stays in an interior positive-law neighborhood with fixed positive lower bounds on weights, node gaps and distances from $0,1$. Constants may depend on $a,q$, the fixed prior boxes, and the physical data and loss factors, but never on policy, seed, chosen ages or their separations.
+
