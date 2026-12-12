@@ -1,0 +1,14 @@
+## 1298. Provenance and scope
+
+The exact BKM Schur-complement susceptibility on a fixed faithful two-qubit reference grows as the inverse entropy penalty at a genuine sector switch. The zero-penalty susceptibility has a positive point mass and the exact pressure still obeys the stronger quadratic bound.
+
+The original coefficient-six question and its time-integrated susceptibility estimate remain open.
+
+Proof SHA-256 `f89f3a8f934490797e7217f9795dd1ab8a01d2d6106b64b3ed15b4ceeb34aed4`.
+
+Independent audit SHA-256 `b857af25dcc366ed37abc4e4de8b2e86e8563a52306445149ee6ee68593630bd`.
+
+The BKM covariance calculation follows the GPT Pro review of the pinned Theory extracts, broker task 0aa0e33e-9d5e-4256-807f-453c9a6eb4e8. The faithful example tests its proposed pointwise criterion.
+
+[Requests #1751](https://github.com/the-omega-institute/trureturing-requests/issues/1751)
+
