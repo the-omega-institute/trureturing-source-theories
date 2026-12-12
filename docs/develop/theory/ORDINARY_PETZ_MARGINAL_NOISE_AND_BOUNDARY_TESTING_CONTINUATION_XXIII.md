@@ -4094,3 +4094,124 @@ The independent `petz-audit/audit.txt`, SHA-256 `ff653616c51430e5039267af1f95f47
 The exact sharp curves concern two specified physical hypotheses, their original environment and retained marginals, and one fixed positive finite local window. The environmental output is quantum in the lower bound and can be classical in the attaining construction. The reverse may prepare the entire original joint state. The Gaussian comparison proves the binary deficiency equality, without a continuum-parameter deficiency claim. The retained-controlled fixed-memory construction of IV §372 uses a different allowed encoder. No gate complexity, coherent-family extension, optimal retained-controlled memory, strict Petz score above six, or unrestricted Petz coefficient is proved here. The six labelled statements, Lemmas 1249.1, 1250.1, Proposition 1251.1, Theorem 1252.1, Lemma 1253.1 and Theorem 1254.1, are additive to [Requests #1751](https://github.com/the-omega-institute/trureturing-requests/issues/1751).
 
 ## 追加锚（本行以下为增补区）
+
+## 1256. Parameter-uniform dimension comparison on the original Petz interval
+
+Continue §§1248–1255 for exactly the original family of [IV §§281–286](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_IV.md#281-multiscale-obstruction-in-the-product-forward-testing-window), with collective environment-only access as in IV §371. At the shared reader pin `78bdcf5b00ffd914a49cd967eeb58b8adf86266c`, IV §372 already proves a uniform likelihood argument for its different retained-controlled encoder, and XIX Theorem 1094.2 supplies the binary Gaussian reverse formula. Those results are inherited. This append extends the immediately preceding sharp counted-output construction uniformly to the actual physical interval and proves a calibrated same-family ternary excess over every binary restriction.
+
+Put $S_m=\sum_{i=1}^m4^i$, $q_m(i,e)=4^i/(2S_m)$ for $e\in\{-1,1\}$, $f(i,e)=e2^{-i}$, and
+
+$$
+P_{m,u}(i,e,z)=q_m(i,e)\frac{1+uzf(i,e)}2,\qquad -1\le u\le1,\quad z\in\{-1,1\}.
+$$
+
+These diagonal states are faithful, including at both endpoints. For every label the environment marginal is exactly $q_m$ and the actual retained marginal exactly $I/2$. The ordinary partial-trace Petz return is the reference label $u=0$. Thus the three labels below are distinct physical states, although reference and Petz return coincide at $0$. Keep the original $u=1$ loss $\Delta_m=m/(2S_m)+O(S_m^{-1})$ for every label and pair; let any integer copy sequence satisfy $N_m\Delta_m\to\Lambda\in(0,\infty)$. Then $N_m/S_m\sim2\Lambda/m$.
+
+Every forward encoder has the channel form $T_m\otimes\mathrm{id}_{R^{N_m}}$ on all inputs, with one entire environmental output of dimension at most $D_m\ge1$. All saved classical messages/registers count toward $D_m$; the passed-through $R^{N_m}$ is additional, so total physical output dimension is at most $D_m2^{N_m}$. Outputs may be noncommuting quantum states. The reverse is any one common collective joint CPTP map. Set
+
+$$
+\gamma_m=\frac{\log_4(1+\log D_m)}m\longrightarrow\gamma\in[0,\infty],\qquad g=\min(1,\gamma).
+$$
+
+For experiments on any nonempty $U\subseteq[-1,1]$, define $\delta(E,F)=\inf_K\sup_{u\in U}\|KE_u-F_u\|_1/2$ and $H_m(U)=\inf_{T_m}\delta(Q_{T_m}(U),P_m^{\otimes N_m}(U))$. Write $G_b(U)=(N(bu,1):u\in U)$. A supremum, rather than a maximum, is intended for arbitrary $U$.
+
+## 1257. A common mask simulation and a fully counted code
+
+**lemma 1257.1 (uniform mask channels).** Let $E_J=(L,z^{N_m})$, where $L$ records each exact environment value and position with scale $i\le J$ and erases the other marks. For every allowed environmental encoder of output dimension $D$, a single common garbling from $E_J$ approximates its output experiment with
+
+$$
+\sup_{|u|\le1}d(S_JE_{J,u},Q_{T,u})\le e_J:=2^{-J-1}\sqrt{\log D/2}.
+$$
+
+For fixed $0<s<1$, $J=\lfloor sm\rfloor$, a classical environment-only code with $\log D=O(4^J)$ is equivalent to $E_J$ up to uniform error $o(1)$, counting its entire alphabet.
+
+Proof. Condition on $L$ alone, not on missing retained signs. Its law is common to every $u$. Missing environment marks are independent with prior $q_m$ restricted to $i>J$, with mean-zero $f$. Their sign channel has bias $uf(X)$ of magnitude at most $|u|2^{-J-1}$. Revealed signs are independent of missing inputs on each such branch. The conditional quantum entropy contraction of §§1249–1250 and its product tensorization give, for encoded register $A$,
+
+$$
+I(A:Z_{\rm missing}\mid L=l)\le u^2 4^{-J-1}I(A:X_{\rm missing}\mid L=l)\le u^2 4^{-J-1}\log D.
+$$
+
+The last step is the cq Holevo bound and includes noncommuting outputs. Explicitly the contraction uses the symmetrized entropy Hessian: with $k$ the eigenvalues of $(\omega+vI)^{-1/2}Y(\omega+vI)^{-1/2}$, its resolvent integrand is $\sum_k k^2[(1+tk)^{-2}+(1-tk)^{-2}]/2$. Its even power series makes $J(t)/t^2$ nondecreasing, hence $J(a)\le a^2J(1)$; no commutation is assumed. Tensorization uses the product missing-mark prior and independent sign channels.
+
+Prepare $\omega_L=\mathbb E_{q_m^{N_m}}[T(|X^{N_m}\rangle\langle X^{N_m}|)\mid L]$ and pass the entire literal retained word through. This preparation is the same for every $u$. Conditional on $L$, its product with the uniform missing signs has the two true marginals; the discarded correlation is exactly the displayed mutual information. Pinsker, averaging, and forgetting the proof-only extra $L$ give $e_J$. Simulation is exact at $u=0$. The missing prior given $(L,z_{\rm missing})$ would be tilted; it is not used. At $J=m$ there are no missing marks and preparation is exact; at $J=0$ all retained signs have the common uniform law, so $E_0$ is uninformative.
+
+For the code, the low-mark count has common mean $\mu=N_mS_J/S_m=\Theta(4^J/m)\to\infty$. Record exact $L$ up to $M=\lceil2\mu\rceil$ marks, and one overflow symbol. The entire alphabet has size at most $1+\sum_{l=0}^{M}\binom{N_m}{l}(2J)^l$, whose logarithm is $O(4^J)$ because $\log N_m=O(m)$. Positions, scales, signs, lengths and overflow are included. Chebyshev gives overflow probability at most $1/\mu=o(1)$ uniformly in $u$. This environment-only measurement/preparation is an exact garbling of $E_J$; its reverse recovers $L$ on success and has error at most the overflow probability. $\square$
+
+## 1258. Uniform two-way convergence of the masked experiments
+
+**lemma 1258.1 (common interval experiment convergence).** For fixed $s\in(0,1]$, $J=\lfloor sm\rfloor$, $E_J$ converges in both deficiencies, uniformly on the whole closed interval, to $G_{\sqrt{2\Lambda s}}$. At $s=0$, $E_0$ is exactly equivalent to $G_0$.
+
+Proof. Under the reference $u=0$, let $Y_j=z_jf(X_j)1_{i_j\le J}$, $A_m=\sum Y_j$, $B_m=\sum Y_j^2$ and $v=2\Lambda s$. The exact likelihood is $L_u=\prod_j(1+uY_j)$. The independent increments are centered, with
+
+$$
+\mathbb EY_j^2=J/S_m,\quad \mathbb E|Y_j|^3\le1/S_m,\quad \mathbb EY_j^4\le1/(3S_m),\quad \mathbb E|Y_j|^6\le1/(15S_m),\quad N_mJ/S_m\to v.
+$$
+
+Thus $B_m\to v$ in $L^2$, $\sum|Y_j|^3\to0$ in $L^2$, and Lyapunov gives $A_m\Rightarrow N(0,v)$. Since $|uY_j|\le1/2$, Taylor's estimate gives simultaneously for every $u$,
+
+$$
+\sup_{|u|\le1}|\log L_u-(uA_m-vu^2/2)|\le |B_m-v|/2+(2/3)\sum|Y_j|^3=:r_m,\qquad \|r_m\|_2\to0.
+$$
+
+Both likelihoods are bounded by $e^{|A_m|}$. For fixed $c>0$, centered bounded increments give $\mathbb Ee^{c|A_m|}\le2\exp(K_cN_mJ/S_m)$, with $K_c=(c^2/2)e^{c/2}$. The mean-value inequality and Cauchy–Schwarz therefore give $\mathbb E\sup_{|u|\le1}|L_u-e^{uA_m-vu^2/2}|\to0$.
+
+Partition a fixed central interval for $A_m$ into finitely many bins of width at most $h$ and add a tail bin. Reconstruct full records with reference conditionals in each bin. Its uniform $L^1$ error is bounded by twice the likelihood approximation error, plus $(e^h-1)$ times a bounded reference likelihood expectation, plus twice the integrated envelope $e^{|A_m|}$ on the tail. This follows because $e^{uA_m-vu^2/2}$ varies by a relative factor at most $e^h$ inside a central bin. The Gaussian statistic $N(vu,v)$ has the same accurate reference-bin reconstruction. Choose Gaussian-null boundaries; fix a disjoint endpoint convention for finite-sample atoms. Empty reference bins are null at every label and may prepare any fixed state.
+
+For these fixed bins, replace actual likelihoods by their approximation, truncate tails, and apply reference weak convergence; a finite net in $u$, using uniform Lipschitz dependence on the central interval, makes bin probability convergence uniform in $u$. Normalization handles the tail bin. The finite bin experiments therefore converge in TV in both directions. Send tail and $h$ errors to zero, then standardize the Gaussian statistic to obtain the claim. At $s=1$ this is the full original experiment $E_m$; at zero use fresh preparation of the identical reference laws. Dephasing any quantum reverse into the diagonal target basis shows classical and CPTP deficiencies coincide here. $\square$
+
+## 1259. The sharp parameter-uniform total-dimension curve
+
+**theorem 1259.1 (optimized common reverse at every parameter set).** With the physical access, loss and sequence limits of §1256, for every fixed nonempty $U\subseteq[-1,1]$,
+
+$$
+H_m(U)\longrightarrow\delta\bigl(G_{\sqrt{2\Lambda g}}(U),G_{\sqrt{2\Lambda}}(U)\bigr).
+$$
+
+The comparison errors are independent of $U$, so convergence is uniform under arbitrary restrictions, including pairs depending on $m$ and sets not containing $0$. It includes $\gamma=0,1,\infty$. Quantum environmental outputs are covered by the lower bound and classical environmental encoders attain the curve.
+
+Proof. For $\gamma<1$, choose fixed $\gamma<s<1$ and $J=\lfloor sm\rfloor$. Then $\log D_m/4^J\to0$, so Lemma 1257.1 and composition give for every encoder $\delta(Q_T(U),E_m(U))\ge\delta(E_J(U),E_m(U))-e_J$. Lemma 1258.1 supplies the Gaussian limit on the right. For $\gamma\ge1$ use the zero lower bound. For fixed $0<s<\min(1,\gamma)$, $\log D_m/4^J\to\infty$; the fully counted code fits eventually and gives the matching upper bound with $\delta(E_J(U),E_m(U))+o(1)$. For $\gamma=0$ the constant environmental encoder is exactly equivalent to $E_0$; its optimal reverse for $U$ is an optimal common center, with no binary-midpoint assumption.
+
+On the standardized Gaussian space the identity kernel gives in both directions
+
+$$
+\sup_{|u|\le1}\operatorname{TV}(N(bu,1),N(b'u,1))\le2\Phi(|b-b'|/2)-1\le |b-b'|/\sqrt{2\pi}.
+$$
+
+Send $s$ to $g$ from the applicable sides, including zero and one. A diagonal choice of codes attains the endpoints, including $g=1$, without assuming the literal full environment word fits. Every comparison was made on the whole interval before restriction and has error independent of $U$; this proves the asserted uniformity. No convergence rate over unspecified input sequences is asserted. $\square$
+
+## 1260. A strict three-label excess over the strongest physical binary pair
+
+**theorem 1260.1 (same-family calibrated ternary separation).** At $\Lambda=2$, $\gamma=1/4$,
+
+$$
+\liminf_m\left[H_m(\{-1,0,1\})-\sup_{u,v\in[-1,1]}H_m(\{u,v\})\right]
+\ge\frac{476149}{30375000\sqrt{2\pi}}>0.
+$$
+
+Each binary pair may choose its own best environmental encoder and common reverse at the same copy numbers and dimension caps. Thus the strict inequality holds for all sufficiently large $m$ on every sequence with the stated limits. This is an excess lower bound, not a closed formula for the ternary optimum.
+
+Proof. The limiting slopes are $1$ and $2$. For equally likely labels $-1,0,1$, nearest-mean Gaussian classification has error $R_b=(4/3)\Phi(-b/2)$ at slope $b$. Any common simulation of error $\varepsilon$ transfers a bounded-loss decision rule with risk increase at most $\varepsilon$. Hence the ternary deficiency is at least $(4/3)[\Phi(1)-\Phi(1/2)]$.
+
+For any two parameters translate each Gaussian experiment by its own scaled midpoint. With $x=|u-v|/2\in[0,1]$, XIX Theorem 1094.2 gives the exact independently optimized binary reverse error $B(x)=\Phi(2x)-\Phi(x)$. Its derivative is $2\phi(2x)-\phi(x)$, so its unique positive maximizer is $x_*=(2\log2/3)^{1/2}$. The positive atanh series gives $2/3<\log2<25/36<7/10$, whence $2/3<x_*<7/10$.
+
+Cancel the common Gaussian density factor $1/\sqrt{2\pi}$. The signed Taylor remainders $1-r\le e^{-r}\le1-r+r^2/2$ for $r\ge0$ yield
+
+$$
+\begin{aligned}
+\frac43\int_{1/2}^1e^{-t^2/2}\,dt&\ge\frac43\int_{1/2}^1(1-t^2/2)\,dt=\frac{17}{36},\\
+\int_{x_*}^{2x_*}e^{-t^2/2}\,dt&\le\int_{2/3}^{7/5}(1-t^2/2+t^4/8)\,dt=\frac{13867601}{30375000},\\
+\frac{17}{36}-\frac{13867601}{30375000}&=\frac{476149}{30375000}>0.
+\end{aligned}
+$$
+
+The binary formula is the full minimax common-channel deficiency, including all priors and bounded decision problems. The uniform-restriction conclusion of Theorem 1259.1 gives $\sup_{u,v}|H_m(\{u,v\})-B(|u-v|/2)|\to0$, so taking the supremum even after pairwise optimization and allowing varying pairs is justified. Combine with the ternary limit. $\square$
+
+## 1261. Attribution, independent scope and retained evidence
+
+The supplied research author owns the deductions and the serial publication editor compacts them. IV §281 supplies this entire physical interval and its unchanged marginals; IV §§285–286 and 371 supply the binary/product and collective antecedents. IV §372's uniform score/bin reconstruction, XIX 1094.2's Gaussian binary formula and XXIII §1236's binary transfer are inherited. Earlier strict ternary separations elsewhere in VII §604, VIII §623, XXII §1197 and XXIII §1213 concern different experiments; XVIII §1059 uses root-infidelity. No first general ternary, Gaussian-comparison or literature-priority claim is made. Relative to the accepted binary dimension append, the new claims are the uniform original-interval mask/code, two-way experiment convergence, optimized parameter-set curve and calibrated excess over every same-family binary pair.
+
+The complete author proof and independent `VERDICT: APPROVE.` audit remain in persistent research storage. Exact input digests: `petz/ternary-dimension.txt` SHA-256 `55bb77543ff5e549c932ca0c03620e35eb18e8352682a36bb09c12ca2fd99c84`; `petz/dimension-tradeoff.txt` SHA-256 `ecf0f47a349e2e569d27826379f01ef4f3866f998d216db76f17723d033685cb`; `ternary-audit/audit.txt` SHA-256 `1ccf94c95ec6c4922b07c42ad3e3ea324eb7d1850173b53112a60ea1fafbd1b4`. The audit independently checks the quantum conditioning, endpoints, full-interval restriction quantifier, Gaussian comparison attribution and rational excess. No independent model identity is asserted. Publication uses the existing native source-only flow and one serial writer; no extra agent, Oracle or Lean is used.
+
+This theorem uses $N_m\Delta_m\to\Lambda\in(0,\infty)$ and the stated dimension-scale limit. It asserts no finite-$m$ exact dimension law or convergence rate, no assertion that each suboptimal encoder has a ternary gap, no retained-control access, no reference-exact reverse, no coherent-family extension and no Lean/kernel or frozen coverage. The general unrestricted ordinary Petz problem retains its prior scope.
+
+## 追加锚（本行以下为增补区）

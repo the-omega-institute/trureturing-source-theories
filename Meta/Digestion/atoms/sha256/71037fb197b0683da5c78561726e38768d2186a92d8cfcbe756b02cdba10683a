@@ -1,0 +1,20 @@
+**lemma 1258.1 (common interval experiment convergence).** For fixed $s\in(0,1]$, $J=\lfloor sm\rfloor$, $E_J$ converges in both deficiencies, uniformly on the whole closed interval, to $G_{\sqrt{2\Lambda s}}$. At $s=0$, $E_0$ is exactly equivalent to $G_0$.
+
+Proof. Under the reference $u=0$, let $Y_j=z_jf(X_j)1_{i_j\le J}$, $A_m=\sum Y_j$, $B_m=\sum Y_j^2$ and $v=2\Lambda s$. The exact likelihood is $L_u=\prod_j(1+uY_j)$. The independent increments are centered, with
+
+$$
+\mathbb EY_j^2=J/S_m,\quad \mathbb E|Y_j|^3\le1/S_m,\quad \mathbb EY_j^4\le1/(3S_m),\quad \mathbb E|Y_j|^6\le1/(15S_m),\quad N_mJ/S_m\to v.
+$$
+
+Thus $B_m\to v$ in $L^2$, $\sum|Y_j|^3\to0$ in $L^2$, and Lyapunov gives $A_m\Rightarrow N(0,v)$. Since $|uY_j|\le1/2$, Taylor's estimate gives simultaneously for every $u$,
+
+$$
+\sup_{|u|\le1}|\log L_u-(uA_m-vu^2/2)|\le |B_m-v|/2+(2/3)\sum|Y_j|^3=:r_m,\qquad \|r_m\|_2\to0.
+$$
+
+Both likelihoods are bounded by $e^{|A_m|}$. For fixed $c>0$, centered bounded increments give $\mathbb Ee^{c|A_m|}\le2\exp(K_cN_mJ/S_m)$, with $K_c=(c^2/2)e^{c/2}$. The mean-value inequality and Cauchy–Schwarz therefore give $\mathbb E\sup_{|u|\le1}|L_u-e^{uA_m-vu^2/2}|\to0$.
+
+Partition a fixed central interval for $A_m$ into finitely many bins of width at most $h$ and add a tail bin. Reconstruct full records with reference conditionals in each bin. Its uniform $L^1$ error is bounded by twice the likelihood approximation error, plus $(e^h-1)$ times a bounded reference likelihood expectation, plus twice the integrated envelope $e^{|A_m|}$ on the tail. This follows because $e^{uA_m-vu^2/2}$ varies by a relative factor at most $e^h$ inside a central bin. The Gaussian statistic $N(vu,v)$ has the same accurate reference-bin reconstruction. Choose Gaussian-null boundaries; fix a disjoint endpoint convention for finite-sample atoms. Empty reference bins are null at every label and may prepare any fixed state.
+
+For these fixed bins, replace actual likelihoods by their approximation, truncate tails, and apply reference weak convergence; a finite net in $u$, using uniform Lipschitz dependence on the central interval, makes bin probability convergence uniform in $u$. Normalization handles the tail bin. The finite bin experiments therefore converge in TV in both directions. Send tail and $h$ errors to zero, then standardize the Gaussian statistic to obtain the claim. At $s=1$ this is the full original experiment $E_m$; at zero use fresh preparation of the identical reference laws. Dephasing any quantum reverse into the diagonal target basis shows classical and CPTP deficiencies coincide here. $\square$
+

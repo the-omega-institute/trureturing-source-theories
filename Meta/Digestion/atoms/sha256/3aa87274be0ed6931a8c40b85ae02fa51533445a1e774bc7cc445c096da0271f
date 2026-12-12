@@ -1,0 +1,18 @@
+**theorem 1259.1 (optimized common reverse at every parameter set).** With the physical access, loss and sequence limits of §1256, for every fixed nonempty $U\subseteq[-1,1]$,
+
+$$
+H_m(U)\longrightarrow\delta\bigl(G_{\sqrt{2\Lambda g}}(U),G_{\sqrt{2\Lambda}}(U)\bigr).
+$$
+
+The comparison errors are independent of $U$, so convergence is uniform under arbitrary restrictions, including pairs depending on $m$ and sets not containing $0$. It includes $\gamma=0,1,\infty$. Quantum environmental outputs are covered by the lower bound and classical environmental encoders attain the curve.
+
+Proof. For $\gamma<1$, choose fixed $\gamma<s<1$ and $J=\lfloor sm\rfloor$. Then $\log D_m/4^J\to0$, so Lemma 1257.1 and composition give for every encoder $\delta(Q_T(U),E_m(U))\ge\delta(E_J(U),E_m(U))-e_J$. Lemma 1258.1 supplies the Gaussian limit on the right. For $\gamma\ge1$ use the zero lower bound. For fixed $0<s<\min(1,\gamma)$, $\log D_m/4^J\to\infty$; the fully counted code fits eventually and gives the matching upper bound with $\delta(E_J(U),E_m(U))+o(1)$. For $\gamma=0$ the constant environmental encoder is exactly equivalent to $E_0$; its optimal reverse for $U$ is an optimal common center, with no binary-midpoint assumption.
+
+On the standardized Gaussian space the identity kernel gives in both directions
+
+$$
+\sup_{|u|\le1}\operatorname{TV}(N(bu,1),N(b'u,1))\le2\Phi(|b-b'|/2)-1\le |b-b'|/\sqrt{2\pi}.
+$$
+
+Send $s$ to $g$ from the applicable sides, including zero and one. A diagonal choice of codes attains the endpoints, including $g=1$, without assuming the literal full environment word fits. Every comparison was made on the whole interval before restriction and has error independent of $U$; this proves the asserted uniformity. No convergence rate over unspecified input sequences is asserted. $\square$
+

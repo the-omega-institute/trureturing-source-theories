@@ -1,0 +1,25 @@
+**theorem 1260.1 (same-family calibrated ternary separation).** At $\Lambda=2$, $\gamma=1/4$,
+
+$$
+\liminf_m\left[H_m(\{-1,0,1\})-\sup_{u,v\in[-1,1]}H_m(\{u,v\})\right]
+\ge\frac{476149}{30375000\sqrt{2\pi}}>0.
+$$
+
+Each binary pair may choose its own best environmental encoder and common reverse at the same copy numbers and dimension caps. Thus the strict inequality holds for all sufficiently large $m$ on every sequence with the stated limits. This is an excess lower bound, not a closed formula for the ternary optimum.
+
+Proof. The limiting slopes are $1$ and $2$. For equally likely labels $-1,0,1$, nearest-mean Gaussian classification has error $R_b=(4/3)\Phi(-b/2)$ at slope $b$. Any common simulation of error $\varepsilon$ transfers a bounded-loss decision rule with risk increase at most $\varepsilon$. Hence the ternary deficiency is at least $(4/3)[\Phi(1)-\Phi(1/2)]$.
+
+For any two parameters translate each Gaussian experiment by its own scaled midpoint. With $x=|u-v|/2\in[0,1]$, XIX Theorem 1094.2 gives the exact independently optimized binary reverse error $B(x)=\Phi(2x)-\Phi(x)$. Its derivative is $2\phi(2x)-\phi(x)$, so its unique positive maximizer is $x_*=(2\log2/3)^{1/2}$. The positive atanh series gives $2/3<\log2<25/36<7/10$, whence $2/3<x_*<7/10$.
+
+Cancel the common Gaussian density factor $1/\sqrt{2\pi}$. The signed Taylor remainders $1-r\le e^{-r}\le1-r+r^2/2$ for $r\ge0$ yield
+
+$$
+\begin{aligned}
+\frac43\int_{1/2}^1e^{-t^2/2}\,dt&\ge\frac43\int_{1/2}^1(1-t^2/2)\,dt=\frac{17}{36},\\
+\int_{x_*}^{2x_*}e^{-t^2/2}\,dt&\le\int_{2/3}^{7/5}(1-t^2/2+t^4/8)\,dt=\frac{13867601}{30375000},\\
+\frac{17}{36}-\frac{13867601}{30375000}&=\frac{476149}{30375000}>0.
+\end{aligned}
+$$
+
+The binary formula is the full minimax common-channel deficiency, including all priors and bounded decision problems. The uniform-restriction conclusion of Theorem 1259.1 gives $\sup_{u,v}|H_m(\{u,v\})-B(|u-v|/2)|\to0$, so taking the supremum even after pairwise optimization and allowing varying pairs is justified. Combine with the ternary limit. $\square$
+

@@ -1,0 +1,20 @@
+## 1256. Parameter-uniform dimension comparison on the original Petz interval
+
+Continue §§1248–1255 for exactly the original family of [IV §§281–286](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_IV.md#281-multiscale-obstruction-in-the-product-forward-testing-window), with collective environment-only access as in IV §371. At the shared reader pin `78bdcf5b00ffd914a49cd967eeb58b8adf86266c`, IV §372 already proves a uniform likelihood argument for its different retained-controlled encoder, and XIX Theorem 1094.2 supplies the binary Gaussian reverse formula. Those results are inherited. This append extends the immediately preceding sharp counted-output construction uniformly to the actual physical interval and proves a calibrated same-family ternary excess over every binary restriction.
+
+Put $S_m=\sum_{i=1}^m4^i$, $q_m(i,e)=4^i/(2S_m)$ for $e\in\{-1,1\}$, $f(i,e)=e2^{-i}$, and
+
+$$
+P_{m,u}(i,e,z)=q_m(i,e)\frac{1+uzf(i,e)}2,\qquad -1\le u\le1,\quad z\in\{-1,1\}.
+$$
+
+These diagonal states are faithful, including at both endpoints. For every label the environment marginal is exactly $q_m$ and the actual retained marginal exactly $I/2$. The ordinary partial-trace Petz return is the reference label $u=0$. Thus the three labels below are distinct physical states, although reference and Petz return coincide at $0$. Keep the original $u=1$ loss $\Delta_m=m/(2S_m)+O(S_m^{-1})$ for every label and pair; let any integer copy sequence satisfy $N_m\Delta_m\to\Lambda\in(0,\infty)$. Then $N_m/S_m\sim2\Lambda/m$.
+
+Every forward encoder has the channel form $T_m\otimes\mathrm{id}_{R^{N_m}}$ on all inputs, with one entire environmental output of dimension at most $D_m\ge1$. All saved classical messages/registers count toward $D_m$; the passed-through $R^{N_m}$ is additional, so total physical output dimension is at most $D_m2^{N_m}$. Outputs may be noncommuting quantum states. The reverse is any one common collective joint CPTP map. Set
+
+$$
+\gamma_m=\frac{\log_4(1+\log D_m)}m\longrightarrow\gamma\in[0,\infty],\qquad g=\min(1,\gamma).
+$$
+
+For experiments on any nonempty $U\subseteq[-1,1]$, define $\delta(E,F)=\inf_K\sup_{u\in U}\|KE_u-F_u\|_1/2$ and $H_m(U)=\inf_{T_m}\delta(Q_{T_m}(U),P_m^{\otimes N_m}(U))$. Write $G_b(U)=(N(bu,1):u\in U)$. A supremum, rather than a maximum, is intended for arbitrary $U$.
+
