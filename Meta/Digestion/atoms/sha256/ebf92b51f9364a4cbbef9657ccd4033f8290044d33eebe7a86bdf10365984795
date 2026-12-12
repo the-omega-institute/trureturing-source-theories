@@ -1,0 +1,4 @@
+## 1253. Exact symmetric Gaussian binary reverse deficiency
+
+The Gaussian comparison and two-way experiment method were already established in [XIX Theorem 1094.2](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIX.md#1094-critical-testing-and-reverse-deficiency-for-geometric-phase-compression) and reused in XXIII Theorem 1236.2. The following bounded-loss proof is an alternative derivation of that inherited comparison; the new conclusion is the sharp collective environmental dimension law for the original IV pair.
+

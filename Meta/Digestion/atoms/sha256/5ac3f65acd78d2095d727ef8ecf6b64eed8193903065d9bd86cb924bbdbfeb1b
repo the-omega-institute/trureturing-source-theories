@@ -1,0 +1,51 @@
+**theorem 1252.1 (mask LAN as experiment equivalence).** For each fixed $0\le s\le1$, with $J_m=\lfloor sm\rfloor$, the binary experiments $E_{J_m}$ converge in both deficiencies to
+
+$$
+G_b=(\mathcal N(-b,1),\mathcal N(b,1)),\qquad
+b=\sqrt{\Lambda s/2}.
+\tag{1252.1}
+$$
+
+The full physical experiment $P_m$ is exactly equivalent to $E_m$ and hence converges in both deficiencies to $G_c$, $c=\sqrt{\Lambda/2}$. In particular
+
+$$
+d(E_{J_m,0},E_{J_m,1})\longrightarrow q(\Lambda s).
+\tag{1252.2}
+$$
+
+Proof. On a missing position, summing over the independent $e$ sign gives source-to-reference likelihood ratio one. On a revealed position the ratio is $1+zf(x)$. Thus the exact likelihood on the mask experiment is
+
+$$
+L_{m,J}=\prod_{j=1}^{N_m}\{1+z_jf(X_j)\mathbf1_{i_j\le J}\}.
+\tag{1252.3}
+$$
+
+Missing scores in this formula are zero and need not be observed. For one reference score $W=zf(X)\mathbf1_{i\le J}$, symmetry gives zero mean and
+
+$$
+\mathbb E_0W^2=J/S_m,\quad
+\mathbb E_0|W|^3=\frac{\sum_{i\le J}2^{-i}}{S_m}\le S_m^{-1},\quad
+\mathbb E_0W^4=\frac{\sum_{i\le J}4^{-i}}{S_m}\le(3S_m)^{-1}.
+\tag{1252.4}
+$$
+
+Under the source its distribution is tilted by $1+W$, including the missing-score atom. Uniform Taylor bounds for $|W|\le1/2$, the same as [IV §285](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_IV.md#285-exact-triangular-array-testing-limit), give for $\ell=\log(1+W)$
+
+$$
+\mathbb E_\theta\ell=(2\theta-1)J/(2S_m)+O(S_m^{-1}),\quad
+\operatorname{Var}_\theta\ell=J/S_m+O(S_m^{-1}),\quad
+\mathbb E_\theta|\ell-\mathbb E_\theta\ell|^3=O(S_m^{-1}).
+\tag{1252.5}
+$$
+
+The constants are uniform in $0\le J\le m$; the squared-mean subtraction is absorbed since $m^2/S_m$ is bounded. For fixed $s>0$, $N_mJ_m/S_m\to2\Lambda s$ and $N_m/S_m\to0$. Lyapunov's theorem therefore yields the two normal limits for $\log L_{m,J_m}$, of means $-\Lambda s,+\Lambda s$ and variance $2\Lambda s$. Thresholding at zero gives (1252.2) by Neyman–Pearson. At $s=1$ the entire $(x^N,z^N)$ is observed, so $E_m$ is the original diagonal physical experiment.
+
+We now prove the stronger equivalence, since weak convergence alone is not a total-variation approximation. The exact log likelihood $V=\log L$ is sufficient: under both labels its conditional observation law given $V$ is the reference conditional law. Choose a finite partition of a compact interval $[-M,M]$ into intervals of width at most $h$, and one outside bin. All finite endpoints are continuity points of the limiting normals. The observed-bin experiment is an exact garbling of the original. The common reverse prepares the reference conditional on the bin, reconstructing the reference exactly. On a central bin, $L=e^V$ varies by a factor at most $e^h$, so the source half-trace error there is at most $(e^h-1)/2$ times its source mass. On the outside bin the error is at most its source probability. Empty reference bins have zero source mass and can use any default preparation. Thus the reverse error is at most
+
+$$
+(e^h-1)/2+\Pr_1(|V|>M).
+\tag{1252.6}
+$$
+
+In $G_b$ the log likelihood is $2bX$; its reference and source laws have exactly the limiting means and variance above. The same finite-bin reconstruction has the same error bound. For fixed $M,h$ the two finite-bin probability vectors converge under both labels, hence converge in total variation. Their identity kernels in either direction then have errors tending to zero. First choose $M$ to make both limiting tails small, then $h$ small; weak convergence makes the physical tails small too. Composing the bin kernels with both conditional-reference reconstructions proves convergence in both deficiencies. For $s=0$, $E_0$ consists only of label-independent retained fair signs and a fixed erasure mask; it is exactly equivalent to $G_0$, whose two laws also agree. This proves all endpoints and the theorem.
+
