@@ -1,0 +1,994 @@
+# Wu signed spectral transfer, continuation XI — sharp flag cost, active-copy equivalence and same-time norm transfer
+
+This volume continues [Continuation X, §§498–500][X] at immutable
+Theory revision `00bb34842134603e1af7f818fe50d52e4878fc91`. It uses
+`generic-v1`, continues the section numbering, and ends with the standard
+append anchor. Published manuscript bytes and numbering remain unchanged;
+this new volume adds the complete independently approved realification work.
+
+The supplied sibling authors and three independent APPROVE reviews are
+attributed in §510. Sections 501–504 preserve the prepared base mathematics;
+§§506–509 add active-copy amplification, even all-CAR amplification,
+direct same-time positive-input norm transfer and the Chernoff connection.
+Fixed-active-copy sharpness in §502 does not prevent amplification of the
+active system. The full real-input inequality remains an unproved premise.
+These are `repo-derived` ordinary proofs, with no Lean/kernel acceptance,
+frozen coverage or assertion that Wu's unrestricted conjecture is solved.
+
+## 501. Original Wu target, signed modes and density normalization
+
+Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods
+Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1][wu], is the original
+source. Remark 3.15 proposes, for every finite signed-spin system with
+$1\le\mu_j^4\le e^\beta$, every choice of commutation signs, every real
+$1<s<\infty$, and every positive invertible $x$ in its algebra,
+
+$$
+\mathcal E_{s,\tau_n^\varepsilon}(x)
+\ge\alpha_s^*(\beta)\operatorname{Ent}_{s,\tau_n^\varepsilon}(x).
+\tag{Wu 3.54}
+$$
+
+Here, exactly as in Wu (3.55),
+
+$$
+\alpha_s^*(\beta)=
+\frac{ss'\sinh(\beta/(2s))\sinh(\beta/(2s'))}
+{\beta\sinh(\beta/2)},\qquad
+s'=\frac{s}{s-1},\qquad \alpha_s^*(0)=\frac12.
+\tag{Wu 3.55}
+$$
+
+Wu retains credit for the model, coefficient, one-mode theorem, established
+crossing range and tracial case, and Conjecture 3.14's sharp norm/time
+equivalence. These statements are not new results here.
+
+Use ordinary trace, natural logarithms and entrywise occupation conjugation
+$\rho\mapsto\bar\rho$. For $m\ge1$, $d=2^m$, arbitrary symmetric signs
+$\varepsilon_{ij}\in\{-1,+1\}$, and finite
+$0\le\beta_j\le\beta$, put
+
+$$
+\begin{gathered}
+e=|0\rangle\langle1|,\quad N=e^\ast e,\quad Z=I-2N,\qquad
+J_j=\left(\prod_{i<j:\,\varepsilon_{ij}=-1}Z_i\right)e_j,\\
+z_j=e^{\beta_j},\qquad
+D=\bigotimes_j\frac{\operatorname{diag}(1,z_j)}{1+z_j},\qquad
+\mathcal K_V(X)=\tfrac12\{V^\ast V,X\}-V^\ast XV,\\
+L=\sum_j\frac{2(\mathcal K_{J_j}+z_j\mathcal K_{J_j^\ast})}{1+z_j}.
+\tag{501.1}
+\end{gathered}
+$$
+
+This is the inherited forward signed-Wick realization. The real diagonal
+unitary $C_\varepsilon=\prod_{i<j:\,\varepsilon_{ij}=-1}(-1)^{N_iN_j}$
+commutes with $D$ and changes it to the backward convention by conjugating
+both the input and every jump. For two CAR modes it is
+$\operatorname{diag}(1,1,1,-1)$. No active sign is removed at fixed input.
+All jumps and $D$ are real, but inputs range over complex matrices.
+For an exact real $s>1$ set $\theta=1/s$, $a=1-\theta$,
+$K=ss'=1/(a\theta)$, $G=D^{1/(2s)}$, $M=GXG$,
+$T=\operatorname{Tr}M^s$, $\rho=M^s/T$, and $\alpha_s=\alpha_s^*(\beta)$.
+The original energy, both entropy subtractions, and normalized deficit are
+
+$$
+\begin{aligned}
+E_s(X)&=\frac K4\operatorname{Tr}[M^{s-1}GL(X)G],\\
+H_D(X)&=\operatorname{Tr}(M^s\log M^s)-T\log T
+-\operatorname{Tr}(M^s\log D),\\
+\Phi_s(\rho)&=(E_s(X)-\alpha_sH_D(X))/T
+=\sum_jE_j(\rho)-\alpha_sD_{\rm rel}(\rho\Vert D),\\
+E_j(\rho)&=\frac K{2(1+z_j)}\left\{
+z_j\operatorname{Tr}(\rho J_jJ_j^\ast)
++\operatorname{Tr}(\rho J_j^\ast J_j)\right.\\
+&\hspace{23mm}\left.
+-z_j^a\operatorname{Tr}(\rho^aJ_j\rho^\theta J_j^\ast)
+-z_j^\theta\operatorname{Tr}(\rho^\theta J_j\rho^aJ_j^\ast)
+\right\}.
+\tag{501.2}
+\end{aligned}
+$$
+
+These are the native identities of X.(498.3), (499.1)–(499.3), not a
+replacement functional. Indeed $GJ_jG^{-1}=z_j^{-\theta/2}J_j$;
+sandwiching (501.1) gives the two pure terms and the two displayed
+mixed powers. Every density has input
+$X=G^{-1}\rho^\theta G^{-1}$ with $T=1$; faithfulness is equivalent to
+positive invertibility. Powers and entropy extend continuously to singular
+densities, with $0\log0=0$. No integer-exponent interpolation is used.
+
+## 502. Sharp cost of actual real conjugate-pair flags
+
+Take $n\ge1$ additional **tracial** modes, $k=2^n$, with any internal
+signs, and place them before the active modes. Specify every flag/active
+cross-sign to be $+1$. Their actual jumps and reference are
+
+$$
+F_\ell\otimes I_d,\quad I_k\otimes J_j,\qquad
+D_{\rm ext}=(I_k/k)\otimes D.
+\tag{502.1}
+$$
+
+Every original active sign, rate and field is preserved, as are the cap
+$\beta$ and $\alpha_s$. These are legitimate arbitrary-sign Wu systems.
+For an orthogonal projection $P$ on the flag space with
+$\bar P=I_k-P$, define
+
+$$
+\Omega_P(\rho)=\frac{P\otimes\rho+(I_k-P)\otimes\bar\rho}{k},\qquad
+F_\theta(\rho)=\operatorname{Tr}(\rho^a\bar\rho^\theta),\qquad
+B_F(P)=\sum_\ell\|[P,F_\ell]\|_{\rm HS}^2.
+\tag{502.2}
+$$
+
+**theorem 502.1 (Exact realification formula and sharp cost).** For every
+system in §501, every real $s>1$, every density $\rho$, every flag system
+(502.1), and every such $P$, the encoded state is real symmetric, positive,
+trace one, and faithful exactly when $\rho$ is faithful. Moreover
+
+$$
+\begin{aligned}
+\Phi_{{\rm ext},s}(\Omega_P(\rho))
+&=\Phi_s(\rho)+\frac K{2k}B_F(P)[1-F_\theta(\rho)],\\
+0\le F_\theta(\rho)&\le1,\qquad
+F_\theta(\rho)=1\ \Longleftrightarrow\ \rho=\bar\rho,\qquad
+B_F(P)\ge k/4.
+\tag{502.3}
+\end{aligned}
+$$
+
+The bound on $B_F$ is attained for every $n$ and every internal flag sign
+pattern. Thus the least added deficit among all these encodings is exactly
+
+$$
+\operatorname{Tax}_s(\rho)=\frac{s^2}{8(s-1)}
+\left[1-\operatorname{Tr}(\rho^{1-1/s}\bar\rho^{1/s})\right],
+\tag{502.4}
+$$
+
+already attained with $n=1$, $P=(I+Y)/2$, $Y=i(e^\ast-e)$.
+For faithful inputs, $D_{\rm ext}^{-1/(2s)}\Omega_P(\rho)^{1/s}
+D_{\rm ext}^{-1/(2s)}$ is an actual real positive invertible Wu input.
+
+Proof. Conjugation exchanges the two summands in (502.2), and
+$\operatorname{rank}P=k/2$. Orthogonal flag blocks give, for every $r>0$,
+
+$$
+\Omega_P^r=k^{-r}[P\otimes\rho^r+(I-P)\otimes\bar\rho^r].
+\tag{502.5}
+$$
+
+This proves positivity, reality, normalization and the faithfulness claim.
+The entropy identities, including their exact scalar cancellations, are
+
+$$
+\operatorname{Tr}(\Omega_P\log\Omega_P)
+=\operatorname{Tr}(\rho\log\rho)-\log k,\qquad
+\operatorname{Tr}(\Omega_P\log D_{\rm ext})
+=\operatorname{Tr}(\rho\log D)-\log k.
+\tag{502.6}
+$$
+
+Every active mixed trace in (501.2) is unchanged: the two flag traces are
+$k/2$ and the active contributions are conjugate and individually real
+nonnegative, since $\operatorname{Tr}(A J B J^\ast)\ge0$ for $A,B\succeq0$.
+The active pure terms are unchanged as well.
+
+For a flag jump $F$, write $P_+=P$, $P_-=I-P$ and
+$A=\sum_{u=v}\|P_uFP_v\|_{\rm HS}^2$,
+$B=\sum_{u\ne v}\|P_uFP_v\|_{\rm HS}^2=\|[P,F]\|_{\rm HS}^2$.
+Then $A+B=\operatorname{Tr}F^\ast F=k/2$. Both same-block overlaps
+are one. Both crossing overlaps are $F_\theta$: transposition and
+cyclicity give
+$\operatorname{Tr}(\rho^\theta\bar\rho^a)
+=\operatorname{Tr}(\rho^a\bar\rho^\theta)$.
+Thus both flag mixed traces are $(A+BF_\theta)/k$. At the actual flag
+odds $z=1$, its energy is exactly
+
+$$
+\frac K4\left[1-\frac{2(A+BF_\theta)}k\right]
+=\frac K{2k}B(1-F_\theta).
+\tag{502.7}
+$$
+
+Summation and (502.6) prove the formula. Nonnegativity of $F_\theta$
+follows from positivity; Schatten Hölder bounds it by one. For the
+equality case, diagonalize $\rho$ with eigenpairs $(p_i,u_i)$ and put
+$W_{il}=|\langle u_i,\bar u_l\rangle|^2$.
+This matrix is symmetric and bistochastic, and
+
+$$
+1-F_\theta=\frac12\sum_{i,l}
+[p_i+p_l-p_i^ap_l^\theta-p_i^\theta p_l^a]W_{il}.
+\tag{502.8}
+$$
+
+Weighted AM–GM makes each bracket nonnegative, with equality exactly when
+$p_i=p_l$. Vanishing therefore implies
+$\|\rho-\bar\rho\|_{\rm HS}^2=\sum_{i,l}(p_i-p_l)^2W_{il}=0$.
+The converse is immediate; zero eigenvalues are included.
+
+For a projection, direct expansion gives
+$B_F(P)=\operatorname{Tr}(P L_F(P))$,
+$L_F=\sum_\ell(\mathcal K_{F_\ell}+\mathcal K_{F_\ell^\ast})$.
+The inherited same-jump tracial gap, IX.Theorem 474.4 and X.(498.8), is
+
+$$
+\operatorname{Tr}(H L_F(H))
+\ge\operatorname{Tr}H^2-(\operatorname{Tr}H)^2/k\qquad(H=H^\ast).
+\tag{502.9}
+$$
+
+Its elementary signed-Pauli verification retains all internal signs:
+the $\ell$-summand has eigenvalue $1$ on a Pauli word with local $X$ or
+$Y$, and $1-\chi_\ell$ or $1+\chi_\ell$ on local $I$ or $Z$,
+where $\chi_\ell=\pm1$ is the earlier-string parity. A word containing
+$X$ or $Y$ has total eigenvalue at least one. Otherwise all parities are
+one and every $Z$ contributes two. The identity is the sole zero mode.
+Orthogonal expansion proves (502.9). Applying it to $P$ gives $B_F\ge k/4$.
+
+For attainment take $Q=I_{2^{n-1}}\otimes Y$ on the last flag site and
+$P=(I+Q)/2$. Then $Q=Q^\ast$, $Q^2=I$, $\bar Q=-Q$ and
+$\operatorname{Tr}Q=0$. Earlier jumps commute with $Q$; the last jump
+has the form $S\otimes e$, $S^2=I$, and its generator sends $Q$ to $Q$.
+Hence $L_F(Q)=Q$ and $B_F(P)=k/4$ for every internal sign pattern.
+Finally real functional calculus and real Gibbs congruence prove the
+claim about the observable. $\square$
+
+**corollary 502.2 (Exact corrected sign and minimum reduction).** Fix one
+original system and one real $s>1$, and use the optimal one-mode encoding
+$\Omega=\Omega_{(I+Y)/2}$. Then
+
+$$
+\begin{aligned}
+\Phi_s(\rho)\ge0\text{ for every density }\rho
+&\ \Longleftrightarrow\
+\Phi_{{\rm ext},s}(\Omega(\rho))\ge\operatorname{Tax}_s(\rho)
+\text{ for every density }\rho,\\
+\min_\rho\Phi_s(\rho)
+&=\min_\rho[\Phi_{{\rm ext},s}(\Omega(\rho))
+-\operatorname{Tax}_s(\rho)].
+\tag{502.10}
+\end{aligned}
+$$
+
+Both minima attain. The analogous sign equivalence restricted to faithful
+densities holds and is the positive-invertible portion of Wu (3.54).
+
+Proof. Subtract (502.4) from (502.3) pointwise. Continuity on the compact
+density space gives attainment; Gibbs congruence gives the faithful-input
+identification. The encoding duplicates every eigenvalue with the same
+factor $1/2$, so it preserves the spectral ratio. $\square$
+
+Plain nonnegativity on real enlarged inputs yields only
+$\Phi_s(\rho)\ge-\operatorname{Tax}_s(\rho)$ through this construction.
+Arbitrarily many tracial flag modes cannot reduce this cost. This statement
+concerns the specified conjugate-pair scheme; it is not an impossibility
+theorem for all real reductions. A minimizer of the corrected objective
+need not be stationary for the uncorrected enlarged deficit.
+
+The cross-sign restriction is substantive. If the added flag instead
+anticommutes with every active mode, its active jumps are
+$Z\otimes J_j$. Since $Z$ exchanges the two eigenspaces of $Y$, an active
+mixed trace becomes
+
+$$
+\operatorname{Re}\operatorname{Tr}(\rho^aJ_j\bar\rho^\theta J_j^\ast),
+\tag{502.11}
+$$
+
+which generally differs from the trace in (501.2). Formula (502.3) is
+not asserted for that all-CAR extension. The original active CAR minus
+signs are preserved in (502.1); the new positive cross-signs are explicit.
+
+## 503. A positive cost uniform in the real exponent
+
+**proposition 503.1 (Metric bound, conjugate exponent and endpoint).** For
+every density $\rho$, every real $s>1$, and $M_\rho=\lambda_{\max}(\rho)$,
+
+$$
+\operatorname{Tax}_s(\rho)
+\ge\frac14\|\sqrt\rho-\sqrt{\bar\rho}\|_{\rm HS}^2
+\ge\frac{\|\rho-\bar\rho\|_{\rm HS}^2}{16M_\rho}.
+\tag{503.1}
+$$
+
+The first bound is equality at $s=2$. Also
+$\operatorname{Tax}_{s/(s-1)}=\operatorname{Tax}_s$.
+For faithful $\rho$,
+
+$$
+\lim_{s\to\infty}\operatorname{Tax}_s(\rho)
+=\tfrac18D_{\rm rel}(\rho\Vert\bar\rho).
+\tag{503.2}
+$$
+
+Proof. For $x,y\ge0$ and $a=1-\theta\in(0,1)$,
+
+$$
+x+y-x^ay^\theta-x^\theta y^a
+\ge4a\theta(\sqrt x-\sqrt y)^2.
+\tag{503.3}
+$$
+
+For positive $x,y$, put $v=\tfrac12\log(x/y)$, $c=1-2\theta$.
+The power series gives
+$\cosh(cv)\le1+c^2(\cosh v-1)$, because $c^{2j}\le c^2$ for $j\ge1$.
+Multiply by $2\sqrt{xy}$ to obtain (503.3); extend to zero by continuity.
+Insert it into (502.8). Since
+$\sum_{i,l}(\sqrt{p_i}-\sqrt{p_l})^2W_{il}
+=\|\sqrt\rho-\sqrt{\bar\rho}\|_{\rm HS}^2$ and $Ka\theta=1$,
+the first bound follows. At $\theta=1/2$ all these scalar bounds are
+equalities. With $B=\sqrt\rho-\sqrt{\bar\rho}$, the exact identity
+$\rho-\bar\rho=\sqrt\rho B+B\sqrt{\bar\rho}$ gives
+$\|\rho-\bar\rho\|_{\rm HS}\le2\sqrt{M_\rho}\|B\|_{\rm HS}$,
+proving the second bound.
+
+Transposition exchanges $\theta,a$ in $F_\theta$, while $K$ is unchanged,
+proving conjugate-exponent invariance. For faithful $\rho$, differentiation
+at $\theta=0$ gives
+$F_\theta=1-\theta D_{\rm rel}(\rho\Vert\bar\rho)+O(\theta^2)$.
+Use $K=1/[\theta(1-\theta)]$ to obtain (503.2). This endpoint limit is
+not a new endpoint proof or interpolation theorem for Wu. $\square$
+
+## 504. Conjugation averaging strictly raises the physical deficit
+
+Fix the actual two-CAR data, with warm coordinate first,
+
+$$
+\begin{gathered}
+J_w=e\otimes I=E_{02}+E_{13},\qquad
+J_c=Z\otimes e=E_{01}-E_{23},\\
+(\beta_w,\beta_c)=(3\log2,12\log2),\quad
+(z_w,z_c)=(8,4096),\quad\beta=12\log2,\\
+D=\operatorname{diag}(1,4096,8,32768)/36873,\\
+X_0=e+e^\ast,\quad Y=i(e^\ast-e),\quad
+H=I\otimes Y+\tfrac3{10}X_0\otimes Y+\tfrac25Y\otimes I,\qquad
+\rho(t)=I_4/4+tH.
+\tag{504.1}
+\end{gathered}
+$$
+
+**theorem 504.1 (Failure on an entire real exponent interval).** For every
+real $s\in[3,4]$ and every real $0<|t|\le1/100$, $\rho(t)$ is a faithful
+nonreal density with four distinct eigenvalues, spectral ratio at least
+$47/53$, and $[\rho(t),D]\ne0$. Its conjugate average is $I_4/4$, and
+
+$$
+\Phi_s(\rho(t))<\Phi_s(I_4/4)-t^2/2.
+\tag{504.2}
+$$
+
+No diagonal unitary rephasing makes $\rho(t)$ real. At $s=3$,
+$\Phi_3(\rho(t))>21/50$; these states are not Wu counterexamples.
+
+Proof. The first term of $H$ commutes with the other two; those two
+anticommute and their sum squares to $I/4$. In each two-dimensional
+eigenspace of $I\otimes Y$, this sum is traceless and has eigenvalues
+$\pm1/2$. Thus $H$ has eigenvalues $-3/2,-1/2,1/2,3/2$.
+The masses of $\rho(t)$ lie in $[47/200,53/200]$ and are distinct for
+$t\ne0$. Since $\bar H=-H$, its conjugate average is $I/4$.
+Its $01$ entry is nonzero and connects unequal diagonal entries of $D$.
+Direct multiplication gives
+
+$$
+\operatorname{Tr}H^2=5,\quad
+\|[H,J_w]\|_{\rm HS}^2=1,\quad
+\|[H,J_c]\|_{\rm HS}^2=141/25,\quad
+\rho_{01}\rho_{12}\rho_{20}=(3i/25)t^3.
+\tag{504.3}
+$$
+
+The triangle product is invariant under diagonal rephasing. It is nonreal,
+whereas every real matrix has real triangle products, proving the claim.
+The cold minus sign is retained in both commutators.
+
+Here is the real-power curvature calculation, with no exponent sampling.
+In an $H$-eigenframe write $b_i$ for its eigenvalues,
+$p_i(t)=p_0+tb_i$, $p_0=1/4$, $f_i=b_i/p_i(t)$, and
+$w^j_{il}=|(U^\ast J_jU)_{il}|^2$. Twice differentiating each mixed
+monomial in (501.2), using $Ka\theta=1$, gives exactly
+
+$$
+\begin{aligned}
+\Phi_s''(t)&=
+\sum_{j,i,l}\frac{w^j_{il}}{2(1+z_j)}
+[z_j^ap_i^ap_l^\theta+z_j^\theta p_i^\theta p_l^a]
+(f_i-f_l)^2-\alpha_s\sum_i\frac{b_i^2}{p_i},\\
+f_i-f_l&=\frac{p_0(b_i-b_l)}{p_ip_l},\\
+\Phi_s''(0)&=4\left\{
+\sum_jh_j(s)\|[H,J_j]\|_{\rm HS}^2-\alpha_s\operatorname{Tr}H^2\right\},
+\quad h_j(s)=\frac{z_j^\theta+z_j^a}{2(1+z_j)}.
+\tag{504.4}
+\end{aligned}
+$$
+
+The pure energy and Gibbs field terms are affine in $t$. For completeness,
+$(p_i^ap_l^\theta)''=-a\theta p_i^ap_l^\theta(f_i-f_l)^2$,
+which proves the positive energy cells in (504.4).
+
+On $[3,4]$, $\theta\in[1/4,1/3]$. Convexity and symmetry of
+$z^\theta+z^{1-\theta}$ put its maximum at $\theta=1/4$, giving
+
+$$
+h_w<136/375,\qquad h_c\le260/4097,\qquad
+1/4<\alpha_s\le1/2.
+\tag{504.5}
+$$
+
+For the warm bound put $u=2^{1/4}<6/5$ and use
+$(4u+u^3)/18<136/375$; for the cold bound use $4096^{1/4}=8$.
+The upper coefficient bound is the inherited all-real Lemma 3.1:
+$\alpha_s^{-1}=(\beta/K)[\coth(\beta\theta/2)+\coth(\beta a/2)]\ge2$,
+using $\coth u\ge1/u$ and $Ka\theta=1$.
+Its lower bound follows from $\alpha_s\ge\alpha_3=255/(1456\log2)>1/4$,
+using $\log2<7/10$. To check the required monotonicity directly, put
+$g(v)=(\beta/2)\coth(\beta v/2)-1/v$; then
+$g'(v)=1/v^2-(\beta/2)^2\operatorname{csch}^2(\beta v/2)>0$ and
+$d\log\alpha_s/ds=[g(a)-g(\theta)]/s^2\ge0$ for $s\ge2$.
+
+For $|t|\le1/100$, every $p_i/p_0$ lies in $[47/50,53/50]$.
+After using the second identity of (504.4), a positive energy cell contains
+$p_0^2p_i^{a-2}p_l^{\theta-2}(b_i-b_l)^2$, or its exchanged-power version.
+Both exponents are negative and sum to $-3$, so each energy cell is at
+most $(50/47)^3$ times its value at zero. The entropy curvature is at most
+$-4\alpha_s\operatorname{Tr}H^2/(53/50)$. Consequently, with
+$A=136/375+(141/25)(260/4097)=1107092/1536375$,
+
+$$
+\Phi_s''(t)<4\left[(50/47)^3A-125/106\right]
+=-\frac{84318619250}{67632690129}<-1.
+\tag{504.6}
+$$
+
+Real jumps and $D$ imply $\Phi_s(\bar\rho)=\Phi_s(\rho)$.
+Thus $t\mapsto\Phi_s(\rho(t))$ is even and has derivative zero at zero.
+Integrating (504.6) twice proves (504.2), for either sign of $t$.
+
+Finally, at $s=3$ the uniform state's exact native terms are
+
+$$
+E_3(I/4)=\tfrac94(1-1/3-136/4097),\qquad
+D_{\rm rel}(I/4\Vert D)=\log36873-\tfrac{19}2\log2,\qquad
+\tfrac{43}{100}<\Phi_3(I/4)<\tfrac9{20}.
+\tag{504.7}
+$$
+
+The last rational enclosure follows without a numerical logarithm oracle:
+for $y=(x-1)/(x+1)$, $x\ge1$, use
+$L_N(x)=2\sum_{r=0}^{N-1}y^{2r+1}/(2r+1)$ and
+$0\le\log x-L_N(x)\le2y^{2N+1}/[(2N+1)(1-y^2)]$.
+Apply $N=128$ to $x=2$ and $x=36873/32768$ and use
+$\log36873=15\log2+\log(36873/32768)$; exact rational substitution
+in (504.7) gives the displayed enclosure, as in the retained replay.
+The energy curvature in (504.4) is nonnegative; since $\alpha_s\le1/2$
+and $p_i\ge47/200$, its total curvature is at least $-500/47$.
+Integration therefore yields
+
+$$
+\Phi_3(\rho(t))\ge\Phi_3(I/4)-(250/47)t^2
+>43/100-1/1880>21/50.
+\tag{504.8}
+$$
+
+For each exponent the physical input is
+$G^{-1}\rho(t)^{1/s}G^{-1}$; the observable is not held fixed while
+varying $s$. $\square$
+
+**corollary 504.2 (Cost survives phase optimization).** For every state of
+Theorem 504.1, every diagonal unitary $V$ and every real $s>1$, writing
+$M_t=1/4+(3/2)|t|$,
+
+$$
+\operatorname{Tax}_s(V\rho(t)V^\ast)
+\ge\frac{18}{661M_t}t^2\ge\frac{3600}{35033}t^2.
+\tag{504.9}
+$$
+
+For physical product phases
+$V=\operatorname{diag}(1,e^{i\phi_w})\otimes
+\operatorname{diag}(1,e^{i\phi_c})$, the original deficit is unchanged.
+
+Proof. The directed triangle entries $u,v,w$ after rephasing have moduli
+$|t|,(3/10)|t|,(2/5)|t|$ and $|\operatorname{Im}(uvw)|=(3/25)|t|^3$.
+Telescoping $uvw-\bar u\bar v\bar w$ and applying Cauchy–Schwarz gives
+
+$$
+|\operatorname{Im}(uvw)|^2
+\le(|vw|^2+|uw|^2+|uv|^2)
+[(\operatorname{Im}u)^2+(\operatorname{Im}v)^2+(\operatorname{Im}w)^2].
+$$
+
+The first factor is $(661/2500)t^4$, so the second is at least
+$(36/661)t^2$. Including the adjoint entries gives
+$\|V\rho V^\ast-\overline{V\rho V^\ast}\|_{\rm HS}^2
+\ge(288/661)t^2$. Apply (503.1) and $M_t\le53/200$.
+For product phases, $D$ is fixed and each jump acquires only a scalar
+phase, which cancels from (501.2). Arbitrary diagonal unitaries need not
+preserve the deficit; the cost bound itself requires no such invariance.
+$\square$
+
+## 505. Attribution, replay, conditional intake and remaining Wu obligations
+
+The native density energy and entropy, signed-Wick transport, tracial gap,
+faithful minimizer floor and spectral curvature belong to [X §§498–499][X]
+and their [IX §474][IX] and [all-real][real] antecedents. The accepted Bell
+stationarity, binary-cut improvement, multilevel separation and spectral-only
+Hessian obstruction belong to X §500 and its attributed author/reviewer.
+The present author input contributes the exact flag cost and corrected
+reduction, exponent-uniform metric cost, cross-sign boundary, and the explicit
+averaging and phase obstructions proved above. No exhaustive external
+priority claim or fresh official-source status check is made.
+
+The supplied author input `wu-sign/proof.txt` has SHA-256
+`054a7bf11a45dc56891ece07b3e8026273353821dcaeb11d79cbbc03ab9f658b`.
+Its unchanged standard-library exact replay checks 195 supporting identities:
+literal signed jumps, real encoding, physical transformed energy, one- and
+two-flag costs, an all-CAR mismatch, the distinct spectrum and triangle,
+metric fixtures, curvature constants and rigorous native-value enclosures.
+The retained independent exact checker also verifies the phase constants.
+Fixture exponents do not establish continuum quantifiers; those use the
+proofs in §§502–504. Final review attribution and replay are in §510.
+
+The strengthened corrected one-copy estimate (502.10) is an exact
+reformulation for a fixed original system, and its sign is not established
+here. It is not needed as a premise for the full dimension-unrestricted
+real class: Theorem 506.1 proves ordinary real nonnegativity on the enlarged
+lists suffices. Additional flags with fixed active input cannot dilute the
+tax, whereas additional active copies make its cost per copy vanish.
+Conjugation averaging is not a general minimizing operation. The remaining
+full real-input sign and Wu's unrestricted conjecture are still open.
+
+The original norm and clock retain every normalization:
+
+$$
+\begin{aligned}
+N_s(X)&=\|D^{1/(2s)}XD^{1/(2s)}\|_s,\qquad
+B_s(\beta)=\frac{\sinh((1-1/s)\beta/2)}{\sinh(\beta/(2s))},\quad
+B_s(0)=s-1,\\
+\tau(s,r,\beta)&=\tfrac12\log[B_r(\beta)/B_s(\beta)],\\
+\left.\frac d{d\eta}\log N_{s+\eta}
+(e^{-\tau(s,s+\eta,\beta)L}X)\right|_0
+&=-\frac{\Phi_s(\rho)}{s^2\alpha_s}.
+\tag{505.1}
+\end{aligned}
+$$
+
+No unproved sign is integrated, and no rate, cap, norm or time is rescaled.
+
+[wu]: https://arxiv.org/abs/2610.33686v1
+[X]: https://github.com/the-omega-institute/trureturing-source-theories/blob/00bb34842134603e1af7f818fe50d52e4878fc91/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md
+[IX]: https://github.com/the-omega-institute/trureturing-source-theories/blob/00bb34842134603e1af7f818fe50d52e4878fc91/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IX.md
+[real]: https://github.com/the-omega-institute/trureturing-source-theories/blob/00bb34842134603e1af7f818fe50d52e4878fc91/docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md
+
+## 追加锚（本行以下为增补区）
+
+## 506. Active copies remove the bounded flag debt per copy
+
+Section 502 keeps the active system fixed while varying the tracial flags.
+Here the active system itself grows. These are different optimizations:
+sharpness in §502 does not obstruct the following exact equivalence.
+All notation, ordinary traces, native rates, signs and entropy subtractions
+are those of §501, with the same finite cap $\beta$ and real $s>1$.
+
+**theorem 506.1 (Exact active-copy amplification and sign equivalence).**
+Fix an arbitrary-sign $m$-mode list and a density $\rho$. For an integer
+$N\ge1$, take $N$ copies with the original signs and fields within each
+copy and every between-copy sign $+1$. Put one field-zero flag first,
+with every flag/active sign $+1$, and set
+
+$$
+\begin{gathered}
+R_N=\rho^{\otimes N},\quad P=(I+Y)/2,\quad
+D_{{\rm ext},N}=(I_2/2)\otimes D^{\otimes N},\\
+\Omega_N(\rho)=\tfrac12[P\otimes R_N+(I-P)\otimes\bar R_N].
+\tag{506.1}
+\end{gathered}
+$$
+
+These are actual $Nm+1$-mode Wu lists. The encoded state is real,
+trace one and positive, faithful exactly when $\rho$ is faithful, and
+
+$$
+\Phi_{{\rm ext},s}(\Omega_N(\rho))
+=N\Phi_s(\rho)+\frac K8[1-F_\theta(\rho)^N].
+\tag{506.2}
+$$
+
+Consequently, at each fixed real $s>1$ and finite $\beta\ge0$, real
+positive-invertible nonnegativity of Wu (3.54) on every finite
+arbitrary-sign list is equivalent to complex positive-invertible
+nonnegativity on every such list. For one original list it suffices to
+assume real nonnegativity on its displayed encoded families for an
+unbounded sequence of integers $N$. A faithful complex violation
+$\Phi_s(\rho)=-\gamma<0$ gives a faithful real violation for every
+integer $N>K/(8\gamma)$, at the identical $s$ and $\beta$.
+
+Proof. The literal active jumps are
+$I\otimes\cdots\otimes J_j\otimes\cdots\otimes I$; no original
+negative sign is changed. Every spectator in either mixed trace of
+(501.2) contributes $\operatorname{Tr}(\rho^a\rho^\theta)=1$;
+the pure terms also factor with trace one. The tensor logarithm on the
+support gives additive relative entropy. Thus
+$\Phi_{s,N}(R_N)=N\Phi_s(\rho)$ and
+$F_\theta(R_N)=F_\theta(\rho)^N$. Apply the exact one-flag formula
+(502.3), including its entropy cancellation, to obtain (506.2).
+All copied fields lie in $[0,\beta]$ and the flag field is zero;
+Wu's cap bounds each mode's log odds, not the total Gibbs spread.
+
+Writing $R_N=A+iB$ gives the literal real occupation matrix
+$\Omega_N=\tfrac12\left[\begin{smallmatrix}A&B\\-B&A\end{smallmatrix}\right]$.
+Each eigenvalue of $R_N/2$ occurs twice. In particular
+$\lambda_{\min}(\Omega_N)=\lambda_{\min}(\rho)^N/2$.
+The real Gibbs congruence in §501 produces an actual real positive
+invertible input from every faithful $\rho$.
+
+Since $0\le F_\theta\le1$, real nonnegativity implies
+$\Phi_s(\rho)\ge-K/(8N)$ for faithful $\rho$. Let $N$ grow, then use
+continuity for the density closure. The converse is restriction to real
+inputs. If $\Phi_s=-\gamma$, (506.2) is at most $-N\gamma+K/8<0$
+for the asserted finite $N$. For a singular strict violation, first choose
+such an $N$ and margin $\delta=N\gamma-K/8>0$. Approximate by
+$\rho_\eta=(1-\eta)\rho+\eta I/d$ with
+$|\Phi_s(\rho_\eta)-\Phi_s(\rho)|<\delta/(2N)$; the same encoding
+is faithful and still violates with margin at least $\delta/2$.
+A homogeneous deficit of size $\gamma_0$ at mass $T$ uses the normalized
+$\gamma=\gamma_0/T$. No infinite-dimensional input is introduced. $\square$
+
+**corollary 506.2 (Uniform encoded-minimum approximation).** For this fixed
+list and exponent put $m_s=\min_\rho\Phi_s(\rho)$ and
+$e_N=\min_\rho\Phi_{{\rm ext},s}(\Omega_N(\rho))$, on density closures.
+Then both minima attain and
+
+$$
+m_s\le e_N/N\le m_s+K/(8N).
+\tag{506.3}
+$$
+
+The faithful infima have the same values. A bound
+$\Phi_{{\rm ext},s}(\Omega_N(\rho))\ge-\epsilon_N$ for every encoded
+state, with $\epsilon_N/N\to0$, also implies the complex sign.
+
+Proof. Pointwise, (506.2) gives
+$0\le\Phi_{{\rm ext},s}(\Omega_N(\rho))/N-\Phi_s(\rho)\le K/(8N)$.
+Minimize on the compact density space; continuity gives attainment and
+density of faithful states gives the infima. Divide the approximate real
+bound by $N$ and pass to the limit. These minima are over the encoded
+family, not all enlarged real states. The estimate is pointwise in finite
+$s>1$, with no uniform endpoint assertion. $\square$
+
+## 507. Parity-even all-CAR amplification with two terminal flags
+
+The $+1$ enlargements in §506 leave the all-CAR subclass. For a separate
+all-CAR result assume every original sign is $-1$ and write
+$\Pi=Z_1\cdots Z_m$. An even matrix commutes with $\Pi$.
+Order $N$ active copies first and two field-zero flags last, and keep
+**every** distinct-mode sign $-1$. Let
+
+$$
+\begin{gathered}
+F_1=e\otimes I,\quad F_2=Z\otimes e,\quad
+Q_F=Y\otimes X_0,\quad X_0=e+e^\ast,\quad P_F=(I_4+Q_F)/2,\\
+D_{{\rm ext},N}=D^{\otimes N}\otimes I_4/4.
+\tag{507.1}
+\end{gathered}
+$$
+
+**lemma 507.1 (The precise invariant even tensor algebra).** In this actual
+all-CAR system let $\mathcal B_c^+$ be the even algebra of active copy $c$
+and $\mathcal F^+$ the even flag algebra. On
+$\mathcal A=(\bigotimes_{c=1}^N\mathcal B_c^+)\otimes\mathcal F^+$,
+the generator restricts to the sum of the local active and flag generators;
+$\mathcal A$ is invariant and the physical semigroup tensorizes there.
+Gibbs congruence and positive powers preserve each factor's evenness.
+
+Proof. The actual jump in active copy $c$ is
+$\Pi_1\otimes\cdots\otimes\Pi_{c-1}\otimes J_j$ with identities
+on later factors; each flag jump is $\Pi^{\otimes N}\otimes F_\ell$.
+For a simple tensor $H\in\mathcal A$, every preceding parity string $S$
+commutes with its preceding factors and satisfies $S^2=I$.
+Substitution into $\mathcal K_{S\otimes j}$ removes $S$:
+$(S\otimes j)^\ast(S\otimes j)=I\otimes j^\ast j$, and the two
+preceding factors in $(S\otimes j)^\ast H(S\otimes j)$ cancel.
+Linear extension proves the restriction identity. Each local generator
+preserves evenness because conjugation by local parity changes a jump to
+its negative and leaves $\mathcal K$ unchanged. Exponentiating the
+commuting factor generators gives the semigroup assertion. Finally $D$
+commutes with parity, so its congruences and spectral powers preserve the
+commutant. In particular evenness of a density and its associated input
+are equivalent. $\square$
+
+Total evenness alone does not give this tensorization. On four tracial CAR
+modes $S=X_0\otimes I\otimes X_0\otimes I$ is total even, but its actual
+generator gives $4S$, whereas the sum of two independent two-mode CAR
+generators gives $6S$. Lemma 507.1 uses per-copy evenness, not this larger
+algebra.
+
+**theorem 507.2 (Sharp even flag cost and real-even equivalence).** For every
+even original all-CAR density $\rho$, real $s>1$, finite cap $\beta\ge0$
+and integer $N\ge1$, the actual all-CAR encoding
+
+$$
+\Omega_N^{\rm ev}(\rho)
+=\tfrac14[R_N\otimes P_F+\bar R_N\otimes(I-P_F)]
+\tag{507.2}
+$$
+
+is real, even and trace one, faithful exactly when $\rho$ is, and
+
+$$
+\Phi_{{\rm ext},s}(\Omega_N^{\rm ev}(\rho))
+=N\Phi_s(\rho)+\frac K4[1-F_\theta(\rho)^N].
+\tag{507.3}
+$$
+
+The coefficient $K/4$ is sharp among tracial even complementary-conjugate
+projection flags. Real-even and complex-even nonnegativity are equivalent
+across all finite all-CAR lists at each identical $s,\beta$.
+A faithful even violation $-\gamma$ gives a faithful real-even violation
+for every integer $N>K/(4\gamma)$. The encoded-minimum estimate (506.3)
+holds on the even domain with $K/4$ replacing $K/8$.
+
+Proof. Direct multiplication gives $Q_F^\ast=Q_F$, $Q_F^2=I$,
+$\bar Q_F=-Q_F$ and $[Q_F,Z\otimes Z]=0$. Thus $P_F$ is even, has
+rank two and $\bar P_F=I-P_F$. The two flag blocks in (507.2) each have
+multiplicity two; the full blocks have rank $2\operatorname{rank}R_N$.
+Powers split orthogonally. The $-\log4$ in its entropy cancels the
+$-\log4$ in its reference term, leaving
+$ND_{\rm rel}(\rho\Vert D)$. Lemma 507.1, or cancellation of preceding
+parities in each pure and mixed trace, gives the active energy
+$N\sum_jE_j(\rho)$. In every terminal flag mixed trace the total active
+parity commutes with both $R_N$ and $\bar R_N$ and cancels even in the
+crossing terms. The same block expansion as (502.7) gives flag energy
+$KB_F(P_F)[1-F_\theta(\rho)^N]/(2k)$ with $k=4$.
+
+Here each actual flag summand sends $Q_F$ to $Q_F$, so
+$L_F(Q_F)=2Q_F$ and $B_F(P_F)=\operatorname{Tr}(P_FL_F(P_F))=2=k/2$.
+The Wick sign also agrees: $(Y\otimes Z)(I\otimes Y)=-iY\otimes X_0$,
+so $Q_F=i(Y\otimes Z)(I\otimes Y)$ has degree two.
+
+For sharpness in any tracial $n$-mode CAR flag, apply the Pauli calculation
+of (502.9). If $\chi_j=(-1)^{\#\text{ preceding }X_0/Y}$, the local
+eigenvalues on a word are $1$ on $X_0,Y$, $1-\chi_j$ on $I$, and
+$1+\chi_j$ on $Z$. An even nonidentity word either has at least two
+$X_0/Y$ letters, or none and at least one $Z$. Its eigenvalue is at least
+two in both cases; a single $Z$ attains two. These orthogonal words span
+the even algebra, whose traceless gap is exactly two. For any even
+projection $P$ with $\bar P=I-P$ and $k=2^n$, put $H=P-I/2$ to obtain
+
+$$
+B_F(P)=\operatorname{Tr}(HL_F(H))
+\ge2\operatorname{Tr}H^2=k/2.
+\tag{507.4}
+$$
+
+The last-two-mode $Q_F$ attains this for every $n\ge2$; for $n=1$ no
+such even projection exists. Hence the coefficient is precisely $K/4$
+in this specified encoding class, with no assertion about unrelated
+embeddings. Formula (507.3) now follows. Dividing by $N$, or using its
+finite strict margin, proves the sign, minimum and violation assertions
+exactly as in §506. Singular states follow by continuity, with a faithful
+even perturbation if a faithful witness is required. Every CAR sign,
+original field, cap and coefficient is retained. This result makes no
+claim for parity-breaking all-CAR inputs. $\square$
+
+## 508. Direct positive-input norm transfer at exactly the same time
+
+Put $T_t=e^{-tL}$ and
+$N_{q,D}(X)=\|D^{1/(2q)}XD^{1/(2q)}\|_q$ for $1\le q<\infty$.
+The following proof is pointwise in the norm exponents and time.
+
+**theorem 508.1 (Same-time real-to-complex positive-input transfer).** Fix
+$1\le p,r<\infty$, $t\ge0$ and finite $\beta\ge0$. In the arbitrary-sign
+class, suppose $N_{r,D_{\rm ext}}(T_{{\rm ext},t}W)
+\le N_{p,D_{\rm ext}}(W)$ for every real positive input on all the
+one-flag enlarged lists in §506 (an unbounded sequence of $N$ suffices).
+Then $N_{r,D}(T_tX)\le N_{p,D}(X)$ for every complex positive input on
+each original list, at the same $p,r,t,\beta$. The same implication holds
+from real-even to complex-even positive inputs within all-CAR lists,
+using §507's two terminal flags and per-copy even algebra. In each class,
+real and complex positive-input contractivity across all finite lists are
+therefore equivalent.
+
+Proof. For $X\succeq0$, use the observable encoding, with **no** density
+normalization factor,
+
+$$
+W_N=P\otimes X^{\otimes N}+(I-P)\otimes\bar X^{\otimes N}
+\tag{508.1}
+$$
+
+in §506. It is real positive, and invertible if $X$ is.
+Each flag block has rank $k/2$, and the reference contains $I_k/k$.
+For every finite $u\ge1$ the weighted block spectra give exactly
+
+$$
+N_{u,D_{\rm ext}}(W_N)^u
+=\tfrac12N_{u,D}(X)^{uN}
++\tfrac12N_{u,D}(\bar X)^{uN}=N_{u,D}(X)^{uN}.
+\tag{508.2}
+$$
+
+The actual one-flag generator sends $Y$ to $Y$, so
+$T_{F,t}(P)=b_tP+(1-b_t)(I-P)$ with $b_t=(1+e^{-t})/2$.
+Independence of the literal active jumps and reality of $T_t$ show that,
+writing $A_N=(T_tX)^{\otimes N}$, the output blocks are
+$U_N=b_tA_N+(1-b_t)\bar A_N$ and its conjugate.
+Both are positive, and Gibbs congruence preserves
+$U_N\succeq b_tA_N$. Eigenvalue monotonicity gives monotonicity of the
+Schatten $r$ norm for positive matrices; no operator-monotonicity claim
+for the map $H\mapsto H^r$ is used. The equal block multiplicities give
+
+$$
+b_tN_{r,D}(T_tX)^N
+\le N_{r,D_{\rm ext}}(T_{{\rm ext},t}W_N)
+\le N_{p,D}(X)^N.
+\tag{508.3}
+$$
+
+Take $N$th roots and let $N$ grow, since $b_t>0$ is independent of $N$.
+A strict original ratio $C=N_{r,D}(T_tX)/N_{p,D}(X)>1$ gives a real
+violation for every integer $N>\log(1/b_t)/\log C$.
+Semidefinite inputs follow by continuity if the hypothesis is stated
+only for positive invertible inputs; $X=0$ is immediate.
+
+For even all-CAR $X$, instead set
+$W_N=X^{\otimes N}\otimes P_F+\bar X^{\otimes N}\otimes(I-P_F)$.
+It belongs to the invariant per-copy even algebra of Lemma 507.1, where
+the actual semigroup tensorizes. Formula (508.2) still holds with $k=4$.
+Since $L_F(Q_F)=2Q_F$, replace $b_t$ in (508.3) and the violation
+threshold by $b_t^{\rm ev}=(1+e^{-2t})/2$. All CAR signs remain $-1$.
+The converse follows by restriction. This proves positive-input transfer;
+no arbitrary-operator or completely bounded assertion is included. $\square$
+
+**corollary 508.2 (The original Wu clock is unchanged).** In the original
+range $1<p\le r<\infty$, let
+
+$$
+\begin{gathered}
+B_q(\beta)=\frac{\sinh((1-1/q)\beta/2)}{\sinh(\beta/(2q))},
+\quad B_q(0)=q-1,\\
+t_*(p,r;\beta)=\tfrac12\log\frac{B_r(\beta)}{B_p(\beta)},\qquad
+e^{-2t}\le\frac{B_p(\beta)}{B_r(\beta)}
+\ \Longleftrightarrow\ t\ge t_*.
+\tag{508.4}
+\end{gathered}
+$$
+
+Real positive-input estimates on the required enlarged lists at any such
+$t$, including exactly $t=t_*$, transfer at the identical $p,r,t,\beta$.
+The same is true in the even all-CAR subclass. Alternatively, real
+nonnegativity of (3.54) at every finite real $s>1$ on all arbitrary-sign
+lists supplies, through Theorem 506.1, the complex hypothesis of Wu's
+Remark 3.15 and therefore that remark's sufficient route to Conjecture 3.14.
+
+Proof. Apply Theorem 508.1 at the specified time; its positive factor
+$b_t$ has no effect after $N$th roots. The alternative uses Theorem 506.1
+separately at each $s$, followed by the cited implication in Wu's remark.
+Neither argument proves the required real premise. Wu's Conjecture 3.14
+concerns a q-Araki-Woods Ornstein–Uhlenbeck semigroup with bounded
+$\|A\|$, and states its full norm/time equivalence in (3.53).
+The finite-spin hypothesis of Remark 3.15 is a sufficient route, not an
+asserted converse from that conjecture to every finite-spin inequality.
+No optimal-time assertion is added for each particular subcap system or
+the even restriction, and the even result does not settle unrestricted
+inputs. Norms, rates, caps and physical time have not been rescaled. $\square$
+
+## 509. The flag saturation gap and conjugate-pair binary testing
+
+**proposition 509.1 (Exact Chernoff identification).** For the original
+complex conjugate densities $\rho,\bar\rho$, define
+$Q=\inf_{0\le\theta\le1}\operatorname{Tr}(\rho^{1-\theta}\bar\rho^\theta)$,
+with endpoint powers interpreted as support projections. Then
+
+$$
+Q=F_{1/2}(\rho),\qquad \xi_Q=-\log F_{1/2}(\rho).
+\tag{509.1}
+$$
+
+At $s=2$, the one-flag correction in (506.2) is
+$c_N=(1-F_{1/2}^N)/2$, and its gap from the uniform ceiling is exactly
+$g_N=1/2-c_N=F_{1/2}^N/2$. For equal-prior collective testing on the
+original pair's $N$ copies, the actual minimum error is
+
+$$
+\begin{aligned}
+P_e^*(N)&=\min_{0\preceq M\preceq I}\tfrac12\{
+\operatorname{Tr}[(I-M)\rho^{\otimes N}]
++\operatorname{Tr}[M\bar\rho^{\otimes N}]\}\\
+&=\tfrac12(1-\tfrac12\|\rho^{\otimes N}-\bar\rho^{\otimes N}\|_1),\\
+P_e^*(N)&\le g_N,\qquad
+\lim_{N\to\infty}-N^{-1}\log P_e^*(N)
+=\lim_{N\to\infty}-N^{-1}\log g_N=\xi_Q.
+\tag{509.2}
+\end{aligned}
+$$
+
+Proof. Diagonalize $\rho=\sum_i p_i|u_i\rangle\langle u_i|$ and put
+$W_{ij}=|\langle u_i,\bar u_j\rangle|^2$. This is symmetric and
+bistochastic, so
+$F_\theta=\sum_{ij}W_{ij}p_i^{1-\theta}p_j^\theta=F_{1-\theta}$.
+For faithful states this positive exponential sum is log convex; reflection
+symmetry puts its minimum at $1/2$. The spectral sum with support
+conventions gives the same result for singular states, or one can take
+interior limits. Tensor powers multiply the overlap, proving the exact
+formula for $g_N$. The variational trace-norm formula is the equal-prior
+binary testing formula. The finite-copy Chernoff inequality and the
+asymptotic optimal-error theorem [QCB] give the bound and first limit in
+(509.2); the second follows directly from $g_N=Q^N/2$.
+
+For real $\rho$, $Q=1$, $P_e^*=1/2$ and $\xi_Q=0$; orthogonal conjugate
+supports have $Q=0$, perfect finite-copy discrimination and exponent
+$+\infty$. Generally $g_N$ is a bound, not the exact finite-copy error,
+and $F_{1/2}$ is not squared Uhlmann fidelity. At general $s$ the gap is
+$KF_\theta^N/8$ with rate $-\log F_\theta\le\xi_Q$; equality of the
+optimal rate is asserted at $s=2$. In §507's even construction the $s=2$
+gap is $F_{1/2}^N$, twice the one-flag gap. This tests the original pair,
+not distinguishability of the encoded real state. $\square$
+
+The symmetric-overlap midpoint method already appears in Theory III §99.2,
+and a physical phase-conjugate collective-testing exponent in VI §435
+at the inherited Theory pin. The additional connection here is its exact
+identification with this flag tax. [QCB] is K. M. R. Audenaert et al.,
+*The Quantum Chernoff Bound*, Physical Review Letters **98**, 160501 (2007),
+[doi:10.1103/PhysRevLett.98.160501](https://doi.org/10.1103/PhysRevLett.98.160501),
+[arXiv:quant-ph/0610027](https://arxiv.org/abs/quant-ph/0610027),
+Eqs. (1)–(2), Theorem 1 and Eq. (4). Those external results supply the
+finite-copy bound and asymptotic optimal-error exponent.
+
+## 510. Approved scope, maintainable replay and remaining obligations
+
+Sections 501–504 retain the supplied base mathematical text. Section 502's
+sharp fixed-active-copy tax and no-dilution result remain true. They do
+not make its strengthened corrected one-copy estimate necessary for the
+full real class: §506 proves that the ordinary dimension-unrestricted
+real sign suffices. Section 507 separately retains all CAR signs for even
+inputs. Section 508 transfers positive-input norm bounds directly at the
+same time, including boundary times. Section 504's exact failure of
+conjugation averaging remains a positive-deficit obstruction, not a Wu
+counterexample or a claim that global minimizers must be nonreal.
+
+The mathematical inputs are the supplied sibling `wu-sign/proof.txt`,
+`wu-tensor-realification-reduction.txt`, `wu-car-even-realification.txt`
+and `wu-direct-norm-realification.txt`. The editorial base is
+`wu-realification-prep`, with the further exposition supplied by
+`wu-tensor-realification-prep/theory-supplement.txt`. The independent
+`wu-realification-audit` approves §§502–504;
+`wu-tensor-realification-audit` approves the tensor reduction and Chernoff
+scope; `wu-car-norm-audit` approves the even CAR and same-time norm results,
+including the precise invariant algebra and direct even-gap proof used
+above. Each terminal verdict is APPROVE. These are distinct review tasks;
+model-family diversity is not asserted. The present publication agent
+integrated the approved work and reran the retained programs; it supplied
+no further independent referee verdict. Production used the runner's
+`consensus-rnd:sshx` implementation attempt
+`rh-dec12-wu-realification-publication-01a1da1d/attempt-1`, applying the
+repository's writing and intake skills. Existing authorship and licensing
+are retained; no personal identity for a sibling author is invented.
+
+The portable source packet is `replay/wu-realification/`. Run
+`python3 -B replay/wu-realification/verify.py` from the repository, with
+NumPy, SciPy and SymPy installed. It runs the unchanged 195-check exact
+author program, the independent 1,239-check exact verifier, 36 faithful
+and nine singular tensor/clock diagnostics, and the four direct CAR/norm
+fixtures, including all 340 Pauli words through four CAR modes and the
+$4S$ versus $6S$ boundary. It also checks exact binomial binary-testing
+fixtures for $\rho=(I+(3/5)Y)/2$, whose $Q=4/5$; at one copy the actual
+error is $1/5$ while $g_1=2/5$. Input hashes, reviewer scope, original Wu
+source receipts and portable-program adaptations are in `provenance.json`.
+Replay writes no repository products. Exact finite identities and floating
+physical semigroup diagnostics support the displayed proofs; sampling
+proves no continuum or all-dimension quantifier.
+
+Wu's original arbitrary-mode, arbitrary-sign, arbitrary-field-cap and
+all-real-$s>1$ inequality remains open here: the full real-input premise
+has not been proved. Nor have its equality theory, general full-matrix
+stationary/Hessian sign, unrestricted four-root two-CAR case or unrestricted
+Conjecture 3.14 been settled. Evenness and enlarged sizes are substantive
+hypotheses. The results are `repo-derived` ordinary mathematics, with the
+external results and antecedents credited above. No worldwide priority,
+Lean/kernel acceptance or frozen coverage is claimed. The native intake
+locates exact claims; it does not formally prove them. Requests #1256
+retains its original target and remains open.
+
+## 追加锚（本行以下为增补区）

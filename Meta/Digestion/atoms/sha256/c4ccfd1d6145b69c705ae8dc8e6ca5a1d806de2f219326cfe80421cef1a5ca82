@@ -1,0 +1,126 @@
+**theorem 504.1 (Failure on an entire real exponent interval).** For every
+real $s\in[3,4]$ and every real $0<|t|\le1/100$, $\rho(t)$ is a faithful
+nonreal density with four distinct eigenvalues, spectral ratio at least
+$47/53$, and $[\rho(t),D]\ne0$. Its conjugate average is $I_4/4$, and
+
+$$
+\Phi_s(\rho(t))<\Phi_s(I_4/4)-t^2/2.
+\tag{504.2}
+$$
+
+No diagonal unitary rephasing makes $\rho(t)$ real. At $s=3$,
+$\Phi_3(\rho(t))>21/50$; these states are not Wu counterexamples.
+
+Proof. The first term of $H$ commutes with the other two; those two
+anticommute and their sum squares to $I/4$. In each two-dimensional
+eigenspace of $I\otimes Y$, this sum is traceless and has eigenvalues
+$\pm1/2$. Thus $H$ has eigenvalues $-3/2,-1/2,1/2,3/2$.
+The masses of $\rho(t)$ lie in $[47/200,53/200]$ and are distinct for
+$t\ne0$. Since $\bar H=-H$, its conjugate average is $I/4$.
+Its $01$ entry is nonzero and connects unequal diagonal entries of $D$.
+Direct multiplication gives
+
+$$
+\operatorname{Tr}H^2=5,\quad
+\|[H,J_w]\|_{\rm HS}^2=1,\quad
+\|[H,J_c]\|_{\rm HS}^2=141/25,\quad
+\rho_{01}\rho_{12}\rho_{20}=(3i/25)t^3.
+\tag{504.3}
+$$
+
+The triangle product is invariant under diagonal rephasing. It is nonreal,
+whereas every real matrix has real triangle products, proving the claim.
+The cold minus sign is retained in both commutators.
+
+Here is the real-power curvature calculation, with no exponent sampling.
+In an $H$-eigenframe write $b_i$ for its eigenvalues,
+$p_i(t)=p_0+tb_i$, $p_0=1/4$, $f_i=b_i/p_i(t)$, and
+$w^j_{il}=|(U^\ast J_jU)_{il}|^2$. Twice differentiating each mixed
+monomial in (501.2), using $Ka\theta=1$, gives exactly
+
+$$
+\begin{aligned}
+\Phi_s''(t)&=
+\sum_{j,i,l}\frac{w^j_{il}}{2(1+z_j)}
+[z_j^ap_i^ap_l^\theta+z_j^\theta p_i^\theta p_l^a]
+(f_i-f_l)^2-\alpha_s\sum_i\frac{b_i^2}{p_i},\\
+f_i-f_l&=\frac{p_0(b_i-b_l)}{p_ip_l},\\
+\Phi_s''(0)&=4\left\{
+\sum_jh_j(s)\|[H,J_j]\|_{\rm HS}^2-\alpha_s\operatorname{Tr}H^2\right\},
+\quad h_j(s)=\frac{z_j^\theta+z_j^a}{2(1+z_j)}.
+\tag{504.4}
+\end{aligned}
+$$
+
+The pure energy and Gibbs field terms are affine in $t$. For completeness,
+$(p_i^ap_l^\theta)''=-a\theta p_i^ap_l^\theta(f_i-f_l)^2$,
+which proves the positive energy cells in (504.4).
+
+On $[3,4]$, $\theta\in[1/4,1/3]$. Convexity and symmetry of
+$z^\theta+z^{1-\theta}$ put its maximum at $\theta=1/4$, giving
+
+$$
+h_w<136/375,\qquad h_c\le260/4097,\qquad
+1/4<\alpha_s\le1/2.
+\tag{504.5}
+$$
+
+For the warm bound put $u=2^{1/4}<6/5$ and use
+$(4u+u^3)/18<136/375$; for the cold bound use $4096^{1/4}=8$.
+The upper coefficient bound is the inherited all-real Lemma 3.1:
+$\alpha_s^{-1}=(\beta/K)[\coth(\beta\theta/2)+\coth(\beta a/2)]\ge2$,
+using $\coth u\ge1/u$ and $Ka\theta=1$.
+Its lower bound follows from $\alpha_s\ge\alpha_3=255/(1456\log2)>1/4$,
+using $\log2<7/10$. To check the required monotonicity directly, put
+$g(v)=(\beta/2)\coth(\beta v/2)-1/v$; then
+$g'(v)=1/v^2-(\beta/2)^2\operatorname{csch}^2(\beta v/2)>0$ and
+$d\log\alpha_s/ds=[g(a)-g(\theta)]/s^2\ge0$ for $s\ge2$.
+
+For $|t|\le1/100$, every $p_i/p_0$ lies in $[47/50,53/50]$.
+After using the second identity of (504.4), a positive energy cell contains
+$p_0^2p_i^{a-2}p_l^{\theta-2}(b_i-b_l)^2$, or its exchanged-power version.
+Both exponents are negative and sum to $-3$, so each energy cell is at
+most $(50/47)^3$ times its value at zero. The entropy curvature is at most
+$-4\alpha_s\operatorname{Tr}H^2/(53/50)$. Consequently, with
+$A=136/375+(141/25)(260/4097)=1107092/1536375$,
+
+$$
+\Phi_s''(t)<4\left[(50/47)^3A-125/106\right]
+=-\frac{84318619250}{67632690129}<-1.
+\tag{504.6}
+$$
+
+Real jumps and $D$ imply $\Phi_s(\bar\rho)=\Phi_s(\rho)$.
+Thus $t\mapsto\Phi_s(\rho(t))$ is even and has derivative zero at zero.
+Integrating (504.6) twice proves (504.2), for either sign of $t$.
+
+Finally, at $s=3$ the uniform state's exact native terms are
+
+$$
+E_3(I/4)=\tfrac94(1-1/3-136/4097),\qquad
+D_{\rm rel}(I/4\Vert D)=\log36873-\tfrac{19}2\log2,\qquad
+\tfrac{43}{100}<\Phi_3(I/4)<\tfrac9{20}.
+\tag{504.7}
+$$
+
+The last rational enclosure follows without a numerical logarithm oracle:
+for $y=(x-1)/(x+1)$, $x\ge1$, use
+$L_N(x)=2\sum_{r=0}^{N-1}y^{2r+1}/(2r+1)$ and
+$0\le\log x-L_N(x)\le2y^{2N+1}/[(2N+1)(1-y^2)]$.
+Apply $N=128$ to $x=2$ and $x=36873/32768$ and use
+$\log36873=15\log2+\log(36873/32768)$; exact rational substitution
+in (504.7) gives the displayed enclosure, as in the retained replay.
+The energy curvature in (504.4) is nonnegative; since $\alpha_s\le1/2$
+and $p_i\ge47/200$, its total curvature is at least $-500/47$.
+Integration therefore yields
+
+$$
+\Phi_3(\rho(t))\ge\Phi_3(I/4)-(250/47)t^2
+>43/100-1/1880>21/50.
+\tag{504.8}
+$$
+
+For each exponent the physical input is
+$G^{-1}\rho(t)^{1/s}G^{-1}$; the observable is not held fixed while
+varying $s$. $\square$
+

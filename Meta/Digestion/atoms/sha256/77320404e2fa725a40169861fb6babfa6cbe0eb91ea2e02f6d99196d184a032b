@@ -1,0 +1,68 @@
+**theorem 507.2 (Sharp even flag cost and real-even equivalence).** For every
+even original all-CAR density $\rho$, real $s>1$, finite cap $\beta\ge0$
+and integer $N\ge1$, the actual all-CAR encoding
+
+$$
+\Omega_N^{\rm ev}(\rho)
+=\tfrac14[R_N\otimes P_F+\bar R_N\otimes(I-P_F)]
+\tag{507.2}
+$$
+
+is real, even and trace one, faithful exactly when $\rho$ is, and
+
+$$
+\Phi_{{\rm ext},s}(\Omega_N^{\rm ev}(\rho))
+=N\Phi_s(\rho)+\frac K4[1-F_\theta(\rho)^N].
+\tag{507.3}
+$$
+
+The coefficient $K/4$ is sharp among tracial even complementary-conjugate
+projection flags. Real-even and complex-even nonnegativity are equivalent
+across all finite all-CAR lists at each identical $s,\beta$.
+A faithful even violation $-\gamma$ gives a faithful real-even violation
+for every integer $N>K/(4\gamma)$. The encoded-minimum estimate (506.3)
+holds on the even domain with $K/4$ replacing $K/8$.
+
+Proof. Direct multiplication gives $Q_F^\ast=Q_F$, $Q_F^2=I$,
+$\bar Q_F=-Q_F$ and $[Q_F,Z\otimes Z]=0$. Thus $P_F$ is even, has
+rank two and $\bar P_F=I-P_F$. The two flag blocks in (507.2) each have
+multiplicity two; the full blocks have rank $2\operatorname{rank}R_N$.
+Powers split orthogonally. The $-\log4$ in its entropy cancels the
+$-\log4$ in its reference term, leaving
+$ND_{\rm rel}(\rho\Vert D)$. Lemma 507.1, or cancellation of preceding
+parities in each pure and mixed trace, gives the active energy
+$N\sum_jE_j(\rho)$. In every terminal flag mixed trace the total active
+parity commutes with both $R_N$ and $\bar R_N$ and cancels even in the
+crossing terms. The same block expansion as (502.7) gives flag energy
+$KB_F(P_F)[1-F_\theta(\rho)^N]/(2k)$ with $k=4$.
+
+Here each actual flag summand sends $Q_F$ to $Q_F$, so
+$L_F(Q_F)=2Q_F$ and $B_F(P_F)=\operatorname{Tr}(P_FL_F(P_F))=2=k/2$.
+The Wick sign also agrees: $(Y\otimes Z)(I\otimes Y)=-iY\otimes X_0$,
+so $Q_F=i(Y\otimes Z)(I\otimes Y)$ has degree two.
+
+For sharpness in any tracial $n$-mode CAR flag, apply the Pauli calculation
+of (502.9). If $\chi_j=(-1)^{\#\text{ preceding }X_0/Y}$, the local
+eigenvalues on a word are $1$ on $X_0,Y$, $1-\chi_j$ on $I$, and
+$1+\chi_j$ on $Z$. An even nonidentity word either has at least two
+$X_0/Y$ letters, or none and at least one $Z$. Its eigenvalue is at least
+two in both cases; a single $Z$ attains two. These orthogonal words span
+the even algebra, whose traceless gap is exactly two. For any even
+projection $P$ with $\bar P=I-P$ and $k=2^n$, put $H=P-I/2$ to obtain
+
+$$
+B_F(P)=\operatorname{Tr}(HL_F(H))
+\ge2\operatorname{Tr}H^2=k/2.
+\tag{507.4}
+$$
+
+The last-two-mode $Q_F$ attains this for every $n\ge2$; for $n=1$ no
+such even projection exists. Hence the coefficient is precisely $K/4$
+in this specified encoding class, with no assertion about unrelated
+embeddings. Formula (507.3) now follows. Dividing by $N$, or using its
+finite strict margin, proves the sign, minimum and violation assertions
+exactly as in §506. Singular states follow by continuity, with a faithful
+even perturbation if a faithful witness is required. Every CAR sign,
+original field, cap and coefficient is retained. This result makes no
+claim for parity-breaking all-CAR inputs. $\square$
+

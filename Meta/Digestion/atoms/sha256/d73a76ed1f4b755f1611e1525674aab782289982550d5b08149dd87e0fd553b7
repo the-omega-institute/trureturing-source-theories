@@ -1,0 +1,60 @@
+**proposition 509.1 (Exact Chernoff identification).** For the original
+complex conjugate densities $\rho,\bar\rho$, define
+$Q=\inf_{0\le\theta\le1}\operatorname{Tr}(\rho^{1-\theta}\bar\rho^\theta)$,
+with endpoint powers interpreted as support projections. Then
+
+$$
+Q=F_{1/2}(\rho),\qquad \xi_Q=-\log F_{1/2}(\rho).
+\tag{509.1}
+$$
+
+At $s=2$, the one-flag correction in (506.2) is
+$c_N=(1-F_{1/2}^N)/2$, and its gap from the uniform ceiling is exactly
+$g_N=1/2-c_N=F_{1/2}^N/2$. For equal-prior collective testing on the
+original pair's $N$ copies, the actual minimum error is
+
+$$
+\begin{aligned}
+P_e^*(N)&=\min_{0\preceq M\preceq I}\tfrac12\{
+\operatorname{Tr}[(I-M)\rho^{\otimes N}]
++\operatorname{Tr}[M\bar\rho^{\otimes N}]\}\\
+&=\tfrac12(1-\tfrac12\|\rho^{\otimes N}-\bar\rho^{\otimes N}\|_1),\\
+P_e^*(N)&\le g_N,\qquad
+\lim_{N\to\infty}-N^{-1}\log P_e^*(N)
+=\lim_{N\to\infty}-N^{-1}\log g_N=\xi_Q.
+\tag{509.2}
+\end{aligned}
+$$
+
+Proof. Diagonalize $\rho=\sum_i p_i|u_i\rangle\langle u_i|$ and put
+$W_{ij}=|\langle u_i,\bar u_j\rangle|^2$. This is symmetric and
+bistochastic, so
+$F_\theta=\sum_{ij}W_{ij}p_i^{1-\theta}p_j^\theta=F_{1-\theta}$.
+For faithful states this positive exponential sum is log convex; reflection
+symmetry puts its minimum at $1/2$. The spectral sum with support
+conventions gives the same result for singular states, or one can take
+interior limits. Tensor powers multiply the overlap, proving the exact
+formula for $g_N$. The variational trace-norm formula is the equal-prior
+binary testing formula. The finite-copy Chernoff inequality and the
+asymptotic optimal-error theorem [QCB] give the bound and first limit in
+(509.2); the second follows directly from $g_N=Q^N/2$.
+
+For real $\rho$, $Q=1$, $P_e^*=1/2$ and $\xi_Q=0$; orthogonal conjugate
+supports have $Q=0$, perfect finite-copy discrimination and exponent
+$+\infty$. Generally $g_N$ is a bound, not the exact finite-copy error,
+and $F_{1/2}$ is not squared Uhlmann fidelity. At general $s$ the gap is
+$KF_\theta^N/8$ with rate $-\log F_\theta\le\xi_Q$; equality of the
+optimal rate is asserted at $s=2$. In §507's even construction the $s=2$
+gap is $F_{1/2}^N$, twice the one-flag gap. This tests the original pair,
+not distinguishability of the encoded real state. $\square$
+
+The symmetric-overlap midpoint method already appears in Theory III §99.2,
+and a physical phase-conjugate collective-testing exponent in VI §435
+at the inherited Theory pin. The additional connection here is its exact
+identification with this flag tax. [QCB] is K. M. R. Audenaert et al.,
+*The Quantum Chernoff Bound*, Physical Review Letters **98**, 160501 (2007),
+[doi:10.1103/PhysRevLett.98.160501](https://doi.org/10.1103/PhysRevLett.98.160501),
+[arXiv:quant-ph/0610027](https://arxiv.org/abs/quant-ph/0610027),
+Eqs. (1)–(2), Theorem 1 and Eq. (4). Those external results supply the
+finite-copy bound and asymptotic optimal-error exponent.
+

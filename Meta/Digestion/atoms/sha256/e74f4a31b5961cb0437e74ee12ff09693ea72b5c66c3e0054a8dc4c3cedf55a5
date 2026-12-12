@@ -1,0 +1,6 @@
+## 508. Direct positive-input norm transfer at exactly the same time
+
+Put $T_t=e^{-tL}$ and
+$N_{q,D}(X)=\|D^{1/(2q)}XD^{1/(2q)}\|_q$ for $1\le q<\infty$.
+The following proof is pointwise in the norm exponents and time.
+

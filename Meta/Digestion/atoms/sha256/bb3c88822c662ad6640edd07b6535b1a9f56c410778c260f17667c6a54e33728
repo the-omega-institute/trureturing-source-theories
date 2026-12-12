@@ -1,0 +1,22 @@
+**corollary 506.2 (Uniform encoded-minimum approximation).** For this fixed
+list and exponent put $m_s=\min_\rho\Phi_s(\rho)$ and
+$e_N=\min_\rho\Phi_{{\rm ext},s}(\Omega_N(\rho))$, on density closures.
+Then both minima attain and
+
+$$
+m_s\le e_N/N\le m_s+K/(8N).
+\tag{506.3}
+$$
+
+The faithful infima have the same values. A bound
+$\Phi_{{\rm ext},s}(\Omega_N(\rho))\ge-\epsilon_N$ for every encoded
+state, with $\epsilon_N/N\to0$, also implies the complex sign.
+
+Proof. Pointwise, (506.2) gives
+$0\le\Phi_{{\rm ext},s}(\Omega_N(\rho))/N-\Phi_s(\rho)\le K/(8N)$.
+Minimize on the compact density space; continuity gives attainment and
+density of faithful states gives the infima. Divide the approximate real
+bound by $N$ and pass to the limit. These minima are over the encoded
+family, not all enlarged real states. The estimate is pointwise in finite
+$s>1$, with no uniform endpoint assertion. $\square$
+

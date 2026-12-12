@@ -1,0 +1,33 @@
+**corollary 508.2 (The original Wu clock is unchanged).** In the original
+range $1<p\le r<\infty$, let
+
+$$
+\begin{gathered}
+B_q(\beta)=\frac{\sinh((1-1/q)\beta/2)}{\sinh(\beta/(2q))},
+\quad B_q(0)=q-1,\\
+t_*(p,r;\beta)=\tfrac12\log\frac{B_r(\beta)}{B_p(\beta)},\qquad
+e^{-2t}\le\frac{B_p(\beta)}{B_r(\beta)}
+\ \Longleftrightarrow\ t\ge t_*.
+\tag{508.4}
+\end{gathered}
+$$
+
+Real positive-input estimates on the required enlarged lists at any such
+$t$, including exactly $t=t_*$, transfer at the identical $p,r,t,\beta$.
+The same is true in the even all-CAR subclass. Alternatively, real
+nonnegativity of (3.54) at every finite real $s>1$ on all arbitrary-sign
+lists supplies, through Theorem 506.1, the complex hypothesis of Wu's
+Remark 3.15 and therefore that remark's sufficient route to Conjecture 3.14.
+
+Proof. Apply Theorem 508.1 at the specified time; its positive factor
+$b_t$ has no effect after $N$th roots. The alternative uses Theorem 506.1
+separately at each $s$, followed by the cited implication in Wu's remark.
+Neither argument proves the required real premise. Wu's Conjecture 3.14
+concerns a q-Araki-Woods Ornstein–Uhlenbeck semigroup with bounded
+$\|A\|$, and states its full norm/time equivalence in (3.53).
+The finite-spin hypothesis of Remark 3.15 is a sufficient route, not an
+asserted converse from that conjecture to every finite-spin inequality.
+No optimal-time assertion is added for each particular subcap system or
+the even restriction, and the even result does not settle unrestricted
+inputs. Norms, rates, caps and physical time have not been rescaled. $\square$
+

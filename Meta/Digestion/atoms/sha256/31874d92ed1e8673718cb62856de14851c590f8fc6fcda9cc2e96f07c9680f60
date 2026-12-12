@@ -1,0 +1,48 @@
+**proposition 503.1 (Metric bound, conjugate exponent and endpoint).** For
+every density $\rho$, every real $s>1$, and $M_\rho=\lambda_{\max}(\rho)$,
+
+$$
+\operatorname{Tax}_s(\rho)
+\ge\frac14\|\sqrt\rho-\sqrt{\bar\rho}\|_{\rm HS}^2
+\ge\frac{\|\rho-\bar\rho\|_{\rm HS}^2}{16M_\rho}.
+\tag{503.1}
+$$
+
+The first bound is equality at $s=2$. Also
+$\operatorname{Tax}_{s/(s-1)}=\operatorname{Tax}_s$.
+For faithful $\rho$,
+
+$$
+\lim_{s\to\infty}\operatorname{Tax}_s(\rho)
+=\tfrac18D_{\rm rel}(\rho\Vert\bar\rho).
+\tag{503.2}
+$$
+
+Proof. For $x,y\ge0$ and $a=1-\theta\in(0,1)$,
+
+$$
+x+y-x^ay^\theta-x^\theta y^a
+\ge4a\theta(\sqrt x-\sqrt y)^2.
+\tag{503.3}
+$$
+
+For positive $x,y$, put $v=\tfrac12\log(x/y)$, $c=1-2\theta$.
+The power series gives
+$\cosh(cv)\le1+c^2(\cosh v-1)$, because $c^{2j}\le c^2$ for $j\ge1$.
+Multiply by $2\sqrt{xy}$ to obtain (503.3); extend to zero by continuity.
+Insert it into (502.8). Since
+$\sum_{i,l}(\sqrt{p_i}-\sqrt{p_l})^2W_{il}
+=\|\sqrt\rho-\sqrt{\bar\rho}\|_{\rm HS}^2$ and $Ka\theta=1$,
+the first bound follows. At $\theta=1/2$ all these scalar bounds are
+equalities. With $B=\sqrt\rho-\sqrt{\bar\rho}$, the exact identity
+$\rho-\bar\rho=\sqrt\rho B+B\sqrt{\bar\rho}$ gives
+$\|\rho-\bar\rho\|_{\rm HS}\le2\sqrt{M_\rho}\|B\|_{\rm HS}$,
+proving the second bound.
+
+Transposition exchanges $\theta,a$ in $F_\theta$, while $K$ is unchanged,
+proving conjugate-exponent invariance. For faithful $\rho$, differentiation
+at $\theta=0$ gives
+$F_\theta=1-\theta D_{\rm rel}(\rho\Vert\bar\rho)+O(\theta^2)$.
+Use $K=1/[\theta(1-\theta)]$ to obtain (503.2). This endpoint limit is
+not a new endpoint proof or interpolation theorem for Wu. $\square$
+

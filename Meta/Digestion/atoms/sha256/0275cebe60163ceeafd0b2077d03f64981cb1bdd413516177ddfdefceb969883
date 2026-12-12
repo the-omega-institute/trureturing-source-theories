@@ -1,0 +1,18 @@
+## 504. Conjugation averaging strictly raises the physical deficit
+
+Fix the actual two-CAR data, with warm coordinate first,
+
+$$
+\begin{gathered}
+J_w=e\otimes I=E_{02}+E_{13},\qquad
+J_c=Z\otimes e=E_{01}-E_{23},\\
+(\beta_w,\beta_c)=(3\log2,12\log2),\quad
+(z_w,z_c)=(8,4096),\quad\beta=12\log2,\\
+D=\operatorname{diag}(1,4096,8,32768)/36873,\\
+X_0=e+e^\ast,\quad Y=i(e^\ast-e),\quad
+H=I\otimes Y+\tfrac3{10}X_0\otimes Y+\tfrac25Y\otimes I,\qquad
+\rho(t)=I_4/4+tH.
+\tag{504.1}
+\end{gathered}
+$$
+

@@ -1,0 +1,24 @@
+## 502. Sharp cost of actual real conjugate-pair flags
+
+Take $n\ge1$ additional **tracial** modes, $k=2^n$, with any internal
+signs, and place them before the active modes. Specify every flag/active
+cross-sign to be $+1$. Their actual jumps and reference are
+
+$$
+F_\ell\otimes I_d,\quad I_k\otimes J_j,\qquad
+D_{\rm ext}=(I_k/k)\otimes D.
+\tag{502.1}
+$$
+
+Every original active sign, rate and field is preserved, as are the cap
+$\beta$ and $\alpha_s$. These are legitimate arbitrary-sign Wu systems.
+For an orthogonal projection $P$ on the flag space with
+$\bar P=I_k-P$, define
+
+$$
+\Omega_P(\rho)=\frac{P\otimes\rho+(I_k-P)\otimes\bar\rho}{k},\qquad
+F_\theta(\rho)=\operatorname{Tr}(\rho^a\bar\rho^\theta),\qquad
+B_F(P)=\sum_\ell\|[P,F_\ell]\|_{\rm HS}^2.
+\tag{502.2}
+$$
+

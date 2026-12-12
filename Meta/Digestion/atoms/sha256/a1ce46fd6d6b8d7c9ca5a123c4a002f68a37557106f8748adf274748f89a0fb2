@@ -1,0 +1,114 @@
+**theorem 502.1 (Exact realification formula and sharp cost).** For every
+system in §501, every real $s>1$, every density $\rho$, every flag system
+(502.1), and every such $P$, the encoded state is real symmetric, positive,
+trace one, and faithful exactly when $\rho$ is faithful. Moreover
+
+$$
+\begin{aligned}
+\Phi_{{\rm ext},s}(\Omega_P(\rho))
+&=\Phi_s(\rho)+\frac K{2k}B_F(P)[1-F_\theta(\rho)],\\
+0\le F_\theta(\rho)&\le1,\qquad
+F_\theta(\rho)=1\ \Longleftrightarrow\ \rho=\bar\rho,\qquad
+B_F(P)\ge k/4.
+\tag{502.3}
+\end{aligned}
+$$
+
+The bound on $B_F$ is attained for every $n$ and every internal flag sign
+pattern. Thus the least added deficit among all these encodings is exactly
+
+$$
+\operatorname{Tax}_s(\rho)=\frac{s^2}{8(s-1)}
+\left[1-\operatorname{Tr}(\rho^{1-1/s}\bar\rho^{1/s})\right],
+\tag{502.4}
+$$
+
+already attained with $n=1$, $P=(I+Y)/2$, $Y=i(e^\ast-e)$.
+For faithful inputs, $D_{\rm ext}^{-1/(2s)}\Omega_P(\rho)^{1/s}
+D_{\rm ext}^{-1/(2s)}$ is an actual real positive invertible Wu input.
+
+Proof. Conjugation exchanges the two summands in (502.2), and
+$\operatorname{rank}P=k/2$. Orthogonal flag blocks give, for every $r>0$,
+
+$$
+\Omega_P^r=k^{-r}[P\otimes\rho^r+(I-P)\otimes\bar\rho^r].
+\tag{502.5}
+$$
+
+This proves positivity, reality, normalization and the faithfulness claim.
+The entropy identities, including their exact scalar cancellations, are
+
+$$
+\operatorname{Tr}(\Omega_P\log\Omega_P)
+=\operatorname{Tr}(\rho\log\rho)-\log k,\qquad
+\operatorname{Tr}(\Omega_P\log D_{\rm ext})
+=\operatorname{Tr}(\rho\log D)-\log k.
+\tag{502.6}
+$$
+
+Every active mixed trace in (501.2) is unchanged: the two flag traces are
+$k/2$ and the active contributions are conjugate and individually real
+nonnegative, since $\operatorname{Tr}(A J B J^\ast)\ge0$ for $A,B\succeq0$.
+The active pure terms are unchanged as well.
+
+For a flag jump $F$, write $P_+=P$, $P_-=I-P$ and
+$A=\sum_{u=v}\|P_uFP_v\|_{\rm HS}^2$,
+$B=\sum_{u\ne v}\|P_uFP_v\|_{\rm HS}^2=\|[P,F]\|_{\rm HS}^2$.
+Then $A+B=\operatorname{Tr}F^\ast F=k/2$. Both same-block overlaps
+are one. Both crossing overlaps are $F_\theta$: transposition and
+cyclicity give
+$\operatorname{Tr}(\rho^\theta\bar\rho^a)
+=\operatorname{Tr}(\rho^a\bar\rho^\theta)$.
+Thus both flag mixed traces are $(A+BF_\theta)/k$. At the actual flag
+odds $z=1$, its energy is exactly
+
+$$
+\frac K4\left[1-\frac{2(A+BF_\theta)}k\right]
+=\frac K{2k}B(1-F_\theta).
+\tag{502.7}
+$$
+
+Summation and (502.6) prove the formula. Nonnegativity of $F_\theta$
+follows from positivity; Schatten Hölder bounds it by one. For the
+equality case, diagonalize $\rho$ with eigenpairs $(p_i,u_i)$ and put
+$W_{il}=|\langle u_i,\bar u_l\rangle|^2$.
+This matrix is symmetric and bistochastic, and
+
+$$
+1-F_\theta=\frac12\sum_{i,l}
+[p_i+p_l-p_i^ap_l^\theta-p_i^\theta p_l^a]W_{il}.
+\tag{502.8}
+$$
+
+Weighted AM–GM makes each bracket nonnegative, with equality exactly when
+$p_i=p_l$. Vanishing therefore implies
+$\|\rho-\bar\rho\|_{\rm HS}^2=\sum_{i,l}(p_i-p_l)^2W_{il}=0$.
+The converse is immediate; zero eigenvalues are included.
+
+For a projection, direct expansion gives
+$B_F(P)=\operatorname{Tr}(P L_F(P))$,
+$L_F=\sum_\ell(\mathcal K_{F_\ell}+\mathcal K_{F_\ell^\ast})$.
+The inherited same-jump tracial gap, IX.Theorem 474.4 and X.(498.8), is
+
+$$
+\operatorname{Tr}(H L_F(H))
+\ge\operatorname{Tr}H^2-(\operatorname{Tr}H)^2/k\qquad(H=H^\ast).
+\tag{502.9}
+$$
+
+Its elementary signed-Pauli verification retains all internal signs:
+the $\ell$-summand has eigenvalue $1$ on a Pauli word with local $X$ or
+$Y$, and $1-\chi_\ell$ or $1+\chi_\ell$ on local $I$ or $Z$,
+where $\chi_\ell=\pm1$ is the earlier-string parity. A word containing
+$X$ or $Y$ has total eigenvalue at least one. Otherwise all parities are
+one and every $Z$ contributes two. The identity is the sole zero mode.
+Orthogonal expansion proves (502.9). Applying it to $P$ gives $B_F\ge k/4$.
+
+For attainment take $Q=I_{2^{n-1}}\otimes Y$ on the last flag site and
+$P=(I+Q)/2$. Then $Q=Q^\ast$, $Q^2=I$, $\bar Q=-Q$ and
+$\operatorname{Tr}Q=0$. Earlier jumps commute with $Q$; the last jump
+has the form $S\otimes e$, $S^2=I$, and its generator sends $Q$ to $Q$.
+Hence $L_F(Q)=Q$ and $B_F(P)=k/4$ for every internal sign pattern.
+Finally real functional calculus and real Gibbs congruence prove the
+claim about the observable. $\square$
+

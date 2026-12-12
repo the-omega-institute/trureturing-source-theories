@@ -1,0 +1,82 @@
+## 501. Original Wu target, signed modes and density normalization
+
+Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods
+Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1][wu], is the original
+source. Remark 3.15 proposes, for every finite signed-spin system with
+$1\le\mu_j^4\le e^\beta$, every choice of commutation signs, every real
+$1<s<\infty$, and every positive invertible $x$ in its algebra,
+
+$$
+\mathcal E_{s,\tau_n^\varepsilon}(x)
+\ge\alpha_s^*(\beta)\operatorname{Ent}_{s,\tau_n^\varepsilon}(x).
+\tag{Wu 3.54}
+$$
+
+Here, exactly as in Wu (3.55),
+
+$$
+\alpha_s^*(\beta)=
+\frac{ss'\sinh(\beta/(2s))\sinh(\beta/(2s'))}
+{\beta\sinh(\beta/2)},\qquad
+s'=\frac{s}{s-1},\qquad \alpha_s^*(0)=\frac12.
+\tag{Wu 3.55}
+$$
+
+Wu retains credit for the model, coefficient, one-mode theorem, established
+crossing range and tracial case, and Conjecture 3.14's sharp norm/time
+equivalence. These statements are not new results here.
+
+Use ordinary trace, natural logarithms and entrywise occupation conjugation
+$\rho\mapsto\bar\rho$. For $m\ge1$, $d=2^m$, arbitrary symmetric signs
+$\varepsilon_{ij}\in\{-1,+1\}$, and finite
+$0\le\beta_j\le\beta$, put
+
+$$
+\begin{gathered}
+e=|0\rangle\langle1|,\quad N=e^\ast e,\quad Z=I-2N,\qquad
+J_j=\left(\prod_{i<j:\,\varepsilon_{ij}=-1}Z_i\right)e_j,\\
+z_j=e^{\beta_j},\qquad
+D=\bigotimes_j\frac{\operatorname{diag}(1,z_j)}{1+z_j},\qquad
+\mathcal K_V(X)=\tfrac12\{V^\ast V,X\}-V^\ast XV,\\
+L=\sum_j\frac{2(\mathcal K_{J_j}+z_j\mathcal K_{J_j^\ast})}{1+z_j}.
+\tag{501.1}
+\end{gathered}
+$$
+
+This is the inherited forward signed-Wick realization. The real diagonal
+unitary $C_\varepsilon=\prod_{i<j:\,\varepsilon_{ij}=-1}(-1)^{N_iN_j}$
+commutes with $D$ and changes it to the backward convention by conjugating
+both the input and every jump. For two CAR modes it is
+$\operatorname{diag}(1,1,1,-1)$. No active sign is removed at fixed input.
+All jumps and $D$ are real, but inputs range over complex matrices.
+For an exact real $s>1$ set $\theta=1/s$, $a=1-\theta$,
+$K=ss'=1/(a\theta)$, $G=D^{1/(2s)}$, $M=GXG$,
+$T=\operatorname{Tr}M^s$, $\rho=M^s/T$, and $\alpha_s=\alpha_s^*(\beta)$.
+The original energy, both entropy subtractions, and normalized deficit are
+
+$$
+\begin{aligned}
+E_s(X)&=\frac K4\operatorname{Tr}[M^{s-1}GL(X)G],\\
+H_D(X)&=\operatorname{Tr}(M^s\log M^s)-T\log T
+-\operatorname{Tr}(M^s\log D),\\
+\Phi_s(\rho)&=(E_s(X)-\alpha_sH_D(X))/T
+=\sum_jE_j(\rho)-\alpha_sD_{\rm rel}(\rho\Vert D),\\
+E_j(\rho)&=\frac K{2(1+z_j)}\left\{
+z_j\operatorname{Tr}(\rho J_jJ_j^\ast)
++\operatorname{Tr}(\rho J_j^\ast J_j)\right.\\
+&\hspace{23mm}\left.
+-z_j^a\operatorname{Tr}(\rho^aJ_j\rho^\theta J_j^\ast)
+-z_j^\theta\operatorname{Tr}(\rho^\theta J_j\rho^aJ_j^\ast)
+\right\}.
+\tag{501.2}
+\end{aligned}
+$$
+
+These are the native identities of X.(498.3), (499.1)–(499.3), not a
+replacement functional. Indeed $GJ_jG^{-1}=z_j^{-\theta/2}J_j$;
+sandwiching (501.1) gives the two pure terms and the two displayed
+mixed powers. Every density has input
+$X=G^{-1}\rho^\theta G^{-1}$ with $T=1$; faithfulness is equivalent to
+positive invertibility. Powers and entropy extend continuously to singular
+densities, with $0\log0=0$. No integer-exponent interpolation is used.
+
