@@ -1,0 +1,651 @@
+**theorem 553.1 (binary spectral curvature at equal attained fields).** For every $7/50<\beta<3\log(7/5)$ there is a faithful nonreal four-distinct-eigenvalue state for the actual equal-field two-CAR cubic Wu deficit. Every binary spectral direction has a strictly positive curvature quotient margin, and an explicit commuting multilevel direction has second variation less than $-1/25000000$. The original native deficit at that state exceeds $1/1000$.
+
+Proof. The native model is Wu v1, Remark 3.15 and (3.54). The equal-field positivity source is Theorem 33.1, with inherited historical receipts cited below. The curvature comparison builds on Continuation X §§499–500.
+
+```text
+EXACT EQUAL-FIELD SPECTRAL-CUT OBSTRUCTION; SOURCE-SCOPE CORRECTION
+12 December 2026
+
+Status and answer to the iteration question
+=========================================
+
+No new positivity quantifier of original Wu (3.54) is claimed. The designated
+immutable Theory pin already explicitly states the all-state, equal-attained-
+field, s=3 theorem. The independently established result in this attempt is
+the following obstruction to one proposed proof method, at equal actual
+fields throughout the ENTIRE requested interval: positivity of EVERY binary
+spectral curvature test, including every rank-two test, does not imply
+positivity of the full commuting spectral Hessian. An explicit faithful,
+nonreal, four-distinct-mass family proves this for every requested beta
+(section 7). Sections 2-5 also give a single rational fixed state on a closed
+nonzero-length temperature subinterval. Its original Wu deficit is strictly
+positive. Thus neither a Wu counterexample nor a solution of an unsettled
+positive-domain quantifier is being asserted.
+
+The source-scope conflict is material. It is not a technical failure, a
+reason to abandon the mathematical question, or an assertion that the
+general all-sign/all-mode/all-real-exponent conjecture is solved.
+
+1. Exact sources read and precedence
+===================================
+
+Shared checkout (read-only throughout):
+ /Users/macstudio/omega/trureturing-source-theories
+Verified HEAD:
+ 68de81b4275c9cbc3232c24d5fa666ec93ff3500
+
+All paths in this section are relative to that checkout. SHA-256 values
+are checked again by verify_exact.py.
+
+[W] Jinsong Wu, Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods
+Ornstein-Uhlenbeck Semigroups, arXiv:2610.33686v1,
+ https://arxiv.org/html/2610.33686v1
+cached in
+ docs/develop/wu-phase-complete-orbit-20261205/occupation-parity/wu-v1.html
+SHA256 c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892.
+Relevant original statements were read directly: entropy (2.1), energy
+(2.4), Gibbs weights (3.21), signed recursion (3.25), one-mode map (3.26),
+composition (3.27), Theorem 3.12, Conjecture 3.14, Remark 3.15 and
+(3.54)-(3.55). The original source supplies the model, coefficient,
+one-mode theorem and established tracial/crossing cases. Remark 3.15 asks
+for every finite signed-spin system, every exchange-sign choice, every
+real 1<s<infinity, every positive invertible x, and all actual biases
+0<=beta_j<=beta. It does not itself prove that assertion.
+
+[R] docs/develop/theory/ContextualSpacetimeQuantum/
+ WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md
+SHA256 d2047bbd334c0595677f9f6f2077ecd32a7d8542b64fe18eb852a3dcb6a92511.
+Section 2 gives the physical directed cubic cells. Section 33.1,
+Theorem 33.1 (theorem starts at line 3360 in this exact file),
+explicitly states: every finite beta>=0, r=exp(beta/3), the signed CAR
+jumps E01-E23 and E02+E13, the actual Gibbs density d_r tensor d_r,
+every complex PSD X, native energy prefactor 9/8, BOTH entropy
+subtractions, and alpha(r)=3(r^2-1)/[4(r^2+r+1)log r]. The deficit is
+nonnegative, with exactly scalar equality. This is the SAME data as the
+requested equal-upper-field problem, up to swapping the jump names.
+Section 33.2 gives its upper-cone estimate and exact cover; section 33.3
+records dependency and review receipts. In particular its stated hot
+sector reaches beta=29/200, and its cold sector starts at r=6/5; the
+claimed remaining-band closure is explicitly part of Theorem 33.1.
+Corollary 34.7 subsequently uses that theorem without retracting it.
+
+[X] docs/develop/theory/ContextualSpacetimeQuantum/
+ WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md
+SHA256 bfe09f88ae3de290f9c5556803b703d842221e4b38213876eb606b0ede04aa2f.
+Section 496, especially the paragraph starting at line 2905, still
+attributes the entire equal-attained-cap result to [R], Theorem 33.1,
+and records its four-slab receipt. Sections 498-500 give native
+minimizer and Hessian conditions. Equations (500.2)-(500.4) supply the
+normalization and commuting Hessian used below. Lemma 500.3 supplies
+the uniform-to-distinct-mass comparison. Theorem 500.4 ALREADY supplies
+the general phenomenon "all binary cuts pass but multilevel curvature
+fails", at the FIXED UNEQUAL fields (3 log 2,12 log 2) and a small
+real-exponent interval near 3. Theorem 500.5 supplies a different
+spectral-only limitation. None of those is claimed here as a new method.
+
+[XI] docs/develop/theory/ContextualSpacetimeQuantum/
+ WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_XI.md
+SHA256 b7a950fb8e5d66f419514c0ea57d06e055f4247e4ea4d7cbeb8e0ff5a4feb574.
+Read the native normalization in section 501, realification scope in
+sections 502, 511-520, and latest scope statements through section 552.
+Section 501 is the density formula used below. The realification tax
+and its sign do not supply a new unassisted two-mode proof. The latest
+balanced-fibre statements at unequal fields do not retract [R] 33.1.
+
+[A] docs/develop/theory/ContextualSpacetimeQuantum/
+ WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md
+SHA256 a5663347c8d36839c3ab93d2613a83d40563b8687ba7f778a8933f8bf8bbfa43.
+Sections 2-4 give native real cells and the existing all-real
+repeated-middle theorem; sections 11-16 give strictness, spectral
+opening and local Gibbs results. Those already cover repeated-middle
+and local hypotheses, and no first-existence claim for four-root
+positive states is made here.
+
+Scope of the source audit: these are ordinary mathematical manuscript
+claims at the requested pin. This attempt did NOT independently rerun
+all historical sectors or the 72,016-leaf certificate of [R] 33, and
+does not confer Lean/kernel or official acceptance on them. Nevertheless
+the literal source statement means the requested interval cannot be
+advertised as an unclaimed equal-field positivity frontier at THIS pin.
+If the coordinator withholds reliance on that theorem, its precise
+unaccepted dependency must be identified before declaring a new closure.
+
+The new scoped deduction below is a concrete equal-attained-field
+continuum obstruction inside the requested interval. It adapts the
+inherited Hessian and comparison mechanism of [X] 499-500; its frame,
+masses, physical field interval and exact separation are new in this
+attempt. A targeted search of the pinned Wu manuscripts found the
+binary/multilevel separation in [X] 500.4 only at the unequal fields
+specified above. No exhaustive external-priority claim is made.
+
+2. The precise obstruction theorem, with all quantifiers
+======================================================
+
+For EVERY real r in the closed interval
+
+ I_r=[12999/10000,13001/10000],
+
+set beta_1=beta_2=beta=3 log r, s=3, and use occupation order
+00,01,10,11. Define e=|0><1|, Z=diag(1,-1),
+
+ J_w=e tensor I=E02+E13,
+ J_c=Z tensor e=E01-E23,
+ N_j=J_j^* J_j, P_j=J_j J_j^*,
+ d_r=diag(1,r^3)/(1+r^3), D_r=d_r tensor d_r,
+ K_V(X)={V^*V,X}/2-V^*XV,
+ L_r=2 sum_j (K_Jj+r^3 K_Jj*)/(1+r^3),
+ G_r=D_r^(1/6),
+ alpha(r)=3(r^2-1)/[4(r^2+r+1)log r].
+
+For EVERY faithful density rho define the original normalized deficit
+
+ Phi_r(rho)=E_r(rho)-alpha(r) Drel(rho||D_r),                 (1)
+ E_r(rho)=9/[4(1+r^3)] sum_j {
+   r^3 Tr(rho P_j)+Tr(rho N_j)
+   -r^2 Tr(rho^(2/3) J_j rho^(1/3) J_j^*)
+   -r Tr(rho^(1/3) J_j rho^(2/3) J_j^*) }.
+
+Here Drel=Tr(rho log rho)-Tr(rho log D_r), with natural logarithms.
+This is precisely Wu's (3.54) deficit divided by T: for
+X=G_r^(-1) rho^(1/3) G_r^(-1) one has T=Tr[(G_r X G_r)^3]=1 and
+E=9/8 Tr[(G_r X G_r)^2 G_r L_r(X) G_r].
+
+There is ONE fixed density rho_*, independent of r, given explicitly
+in section 3, with all the following properties for EVERY r in I_r:
+
+(i) rho_* is faithful, nonreal and has four distinct eigenvalues;
+    [rho_*,D_r]!=0. Every X_r=G_r^(-1)rho_*^(1/3)G_r^(-1) is a
+    complex positive invertible input of the original unassisted model.
+
+(ii) For EVERY orthogonal projection P with 0<rank(P)<4 and
+     [P,rho_*]=0, put a_P=Tr(rho_* P),
+     H_P=rho_*(P-a_P I). Then
+
+     D^2 Phi_r(rho_*)[H_P,H_P]
+           > (1/20000) a_P(1-a_P) > 0.                    (2)
+
+     Thus every binary spectral test passes, including ALL rank-two
+     tests, all rank-one tests and their complements.
+
+(iii) A single explicit nonbinary Hermitian trace-zero commuting
+      direction H_* nevertheless satisfies
+
+      D^2 Phi_r(rho_*)[H_*,H_*] < -1/20000.                (3)
+
+(iv) The literal original normalized deficit is positive, uniformly:
+
+      3/50 < Phi_r(rho_*) < 2/25.                         (4)
+
+The whole interval lies in beta>7/50 and exp(beta/3)<7/5. For example,
+r_min>5/4, log(5/4)=2 atanh(1/9)>2/9, so beta>2/3>7/50;
+r_max<7/5 is rational. Approximate beta interval: 0.786862 to 0.787324.
+
+In particular, the implication
+
+  "all commuting binary-cut second variations are nonnegative"
+       => "all commuting second variations are nonnegative"
+
+is FALSE even at the actual equal upper fields inside the nominated
+interval, with the native coefficient, CAR minus sign, and faithful
+four-distinct-root inputs. This theorem does not rule out using cuts
+together with the full first-order/full-Hessian conditions, a different
+rank-two energy comparison, or a complete proof of Wu's inequality.
+
+3. Exact state and tangent (no floating-point data in the certificate)
+===================================================================
+
+Let
+
+       1  [      0   -78985  -157189   185905 ]
+ A= ------[  78985        0    16376    55836 ].
+    100000[ 157189   -16376        0    38097 ]
+          [-185905   -55836   -38097        0 ]
+
+Set O=(I-A)(I+A)^(-1), V=diag(1,i,1,i), and U=VO.
+A is real skew-symmetric, so I+A is invertible and O is exactly real
+orthogonal. Thus U is exactly unitary. Define
+
+ epsilon=1/10^8,
+ x_i=1+i epsilon (i=0,1,2,3), T=sum_i x_i^3,
+ p_i=x_i^3/T,
+ rho_*=U diag(p_0,p_1,p_2,p_3) U^*,
+ f=(-10085,9797,-9912,10200)/10000,
+ f_c=f-(sum_i p_i f_i) 1,
+ H_*=U diag(p_i (f_c)_i) U^*.
+
+All p_i are positive and strictly increasing. They give four distinct
+positive roots of rho_* and also of M=rho_*^(1/3). H_* is nonzero,
+Hermitian, traceless and commutes with rho_*. The path rho_*+tH_*
+is faithful for sufficiently small positive AND negative t. It realizes
+the actual physical input path X_r(t)=G_r^(-1)(rho_*+tH_*)^(1/3)G_r^(-1).
+
+The exact (O diag(p) O^t)_01 entry is nonzero, as checked rationally.
+Conjugation by V makes this entry purely imaginary and nonzero. Since
+(D_r)_00!=(D_r)_01 for r>1, nonreality and [rho_*,D_r]!=0 follow.
+
+4. Proof of the curvature separation
+===================================
+
+For the real frame O, put
+
+ w^j_ik=|(O^t J_j O)_ik|^2,
+ W_ik=w^w_ik+w^c_ik, B=W+W^t,
+ L_ik=-B_ik for i!=k, L_ii=sum_(k!=i) B_ik.
+
+The phase V leaves J_w unchanged and multiplies J_c by a scalar phase,
+so these are also exactly the squared weights of U, with the original
+cold minus sign. In particular these are physical common-frame weights,
+not arbitrary graph or transport variables.
+
+For a real nonconstant g, let
+
+ R0(g)=g^t L g / [sum_i g_i^2-(sum_i g_i)^2/4].             (5)
+
+Exact rational matrix arithmetic on A above gives
+
+ R0(f) < 105695/100000 = 1.05695,
+ R0(1_S) > 105734/100000 = 1.05734                         (6)
+
+for EVERY nonempty proper S subset {0,1,2,3}. Complements give the
+same quotient. The seven masks 1,...,7 on the low three bits exhaust
+these up to complements. Their approximate values, only for orientation,
+are 2.000405, 2.043293, 2.789798, 2.024794, 1.057340,
+2.204928, 2.000930. All seven inequalities in (6) are rational;
+verify_exact.py reconstructs O, both signed jumps, W and L from scratch
+and tests them without floating-point arithmetic. exact-result.json
+contains the exact seven fractions and the exact fraction R0(f).
+
+We rederive the native Hessian to fix its coefficient and quantifiers.
+On the commuting path p_i(t)=p_i(1+t g_i), sum_i p_i g_i=0,
+
+ (p_i(t)^(2/3)p_k(t)^(1/3))''|_0
+       =-(2/9)p_i^(2/3)p_k^(1/3)(g_i-g_k)^2.
+
+The pure energy and Gibbs field terms are affine in t. Differentiating
+the remaining entropy term gives sum_i p_i g_i^2. Hence
+
+ D^2 Phi_r[H_g,H_g]=E_(p,r)(g)-alpha(r) Var_p(g),           (7)
+
+ E_(p,r)(g)=sum_(j,i,k)
+  [r^2 p_i^(2/3)p_k^(1/3)+r p_i^(1/3)p_k^(2/3)]
+  *w^j_ik*(g_i-g_k)^2/[2(1+r^3)],
+
+ Var_p(g)=min_b sum_i p_i(g_i-b)^2,
+ H_g=U diag(p_i[g_i-sum_k p_k g_k]) U^*.
+
+This is [X] (500.4), specialized here without an exponent change.
+At uniform masses p_i=1/4, its energy/variance quotient is
+
+ R_(unif,r)(g)=h(r) R0(g),
+ h(r)=(r+r^2)/[2(1+r^3)].                                 (8)
+
+Put lambda=(1+3 epsilon)^3. Since
+
+ 1/(4 lambda)<=p_i<=lambda/4,
+ 1/(4 lambda)<=p_i^(2/3)p_k^(1/3)<=lambda/4,
+
+positive-cell comparison and the variational formula for Var show,
+for EVERY real nonconstant g,
+
+ lambda^(-2) h(r)R0(g)
+    <= E_(p,r)(g)/Var_p(g)
+    <= lambda^2 h(r)R0(g).                                (9)
+
+Centering g separately for the two masses causes no difficulty: the
+energy is translation invariant and the variance is its stated minimum.
+This is precisely the inherited comparison mechanism [X] Lemma 500.3,
+with the present smaller epsilon and new frame. Exact fractions give
+
+ lambda^2 < 1000001/1000000,
+ Var_p(f)>99/100.                                         (10)
+
+The temperature comparison is continuous, not sampled. Define
+
+ tau(r)=alpha(r)/h(r)
+  =3(r^2-1)(r^2-r+1)/[2r(r^2+r+1) log r].                 (11)
+
+Let u=(log r)/2>0. Then
+
+ tau(r)=[sinh(u)/u]^2 [3u coth(3u)].
+
+Both factors strictly increase: u cosh(u)-sinh(u)>0 and
+sinh(y)cosh(y)-y>0 for positive arguments, by differentiation from zero.
+Also
+
+ h'(r)=-(r-1)(r+1)^3/[2(1+r^3)^2]<0.
+
+Endpoint rational logarithm enclosures therefore prove, for EVERY
+r in I_r,
+
+ 105710/100000 < tau(r) < 105719/100000,
+ h(r)>467/1000.                                          (12)
+
+Combining (6), (9), (10), (12) gives the explicit reserves
+
+ (467/1000)*[(105734/100000)/(1000001/1000000)
+                         -105719/100000] > 1/15000,
+ (467/1000)*[105710/100000
+                   -(1000001/1000000)*(105695/100000)] > 1/15000. (13)
+
+Consequently every binary quotient exceeds alpha+1/15000, whereas
+the f quotient is below alpha-1/15000. Formula (7), Var_p(f)>99/100,
+and (99/100)/15000>1/20000 prove (2)-(3), including their stricter
+than claimed reserves. Since p has simple spectrum, every commuting
+projection is exactly a sum of its eigenprojections. Thus the seven
+checked binary masks and their complements cover ALL the projections
+quantified in (ii); no selected rank-two cut is substituted for them.
+
+Negative second variation rules out a local or global minimum. Even
+without stationarity, the two-sided Taylor average at +/-t is strictly
+below the center for sufficiently small t. This is only an exclusion
+certificate; it does not assert that the physical deficit is negative.
+
+5. Direct native positive-deficit check on the whole interval
+===========================================================
+
+This part independently verifies (4), without invoking [R] 33.1.
+Let n=sum_(i,k) p_k W_ik. Native directed cells give exactly
+
+ E_r=9/[4(1+r^3)T] sum_(i,k)
+                 (r x_i-x_k)^2(r x_i+x_k) W_ik,
+ Drel=sum_i p_i log p_i+2 log(1+r^3)-3(log r)n.             (14)
+
+All r_min*x_i-x_k are positive, so every numerator in the energy
+increases in r. Let C(r) denote the sum in (14). Then
+
+ 9 C(r_min)/[4(1+r_max^3)T] <= E_r
+      <=9 C(r_max)/[4(1+r_min^3)T].
+
+Enclose the fixed spectral-log sum with exact logarithm bounds.
+For Drel use its lower bound with +2 log(1+r_min^3) and
+-3(log r_max)n, and its upper bound with +2 log(1+r_max^3) and
+-3(log r_min)n. These are valid because n>=0.
+For alpha a sufficient lower/upper enclosure is obtained directly
+from its positive formula by opposite endpoint choices in numerator
+and denominator. All lower factors here are strictly positive.
+Substitution into E-alpha Drel gives Phi>3/50 and Phi<2/25
+by exact rational arithmetic in verify_exact.py.
+
+For any rational q>0, logarithms are enclosed as follows. Reduce
+q=2^k y with 1<=y<=2 and integer k. For z=(y-1)/(y+1),
+
+ S_N(y)=2 sum_(j=0)^(N-1) z^(2j+1)/(2j+1),
+ S_N(y)<=log y<=S_N(y)+2z^(2N+1)/[(2N+1)(1-z^2)].         (15)
+
+Use N=64 for y and for 2; reverse endpoints when multiplying by
+negative k. Formula (15) is just the positive atanh series and its
+geometric tail. Thus every inequality, including the temperature
+endpoint comparisons, uses finite rational arithmetic with a proved
+tail, not numerical logarithms or sampled temperatures.
+
+A separate exact complex-matrix contraction at r=13/10 checks (14)
+against the literal transported native generator. With M=U diag(x)U*,
+
+ B_r(M)=sum_j [{N_j,M}+r^3{P_j,M}
+               -2r J_j^* M J_j-2r^2 J_j M J_j^*]/(1+r^3),
+
+the checker proves the exact identity
+ (9/8)Tr[M^2 B_r(M)]/T = E_r.
+This independently checks the native energy prefactor and the complex
+CAR signs; the analytic derivation above establishes the whole interval.
+
+6. Replay, boundaries and retained artifacts
+==========================================
+
+In this research directory run, with assertions enabled,
+
+ python3 -B verify_exact.py
+
+The executed result was PASS; exact-result.json records the assertion
+count, including the section 7 analytic extension. Core certificate
+arithmetic uses Python's fractions.Fraction. SymPy 1.14.0 performs only
+the final independent literal complex-matrix identity. exact-result.json
+records the exact fractions and source hashes. discover.py and
+discovery.txt preserve the numerical search that suggested the frame;
+the proof and exact checker do not depend on rerunning that search.
+
+The original positivity question is not weakened or replaced: beta_j=beta
+are the actual fields, s=3, the sign is CAR, X_r is positive invertible,
+and the coefficient is precisely Wu (3.55). This result proves a
+limitation of binary spectral-curvature inference on those actual data.
+It neither solves an additional original positivity quantifier nor
+invalidates [R] Theorem 33.1, and it does not establish any new norm/time
+quantifier of Conjecture 3.14.
+
+Attribution: Wu supplies the original mathematical target and physical
+normalization. [X] 499-500 supplies the Hessian/cut architecture, mass
+comparison and earlier unequal-field separation. The present single
+Codex worker supplies the equal-field rational frame, continuous
+temperature separation, faithful complex fixture, direct native-value
+enclosure, and exact replay. No further agent, Oracle, external review,
+Lean/kernel build, repository mutation, worktree or publication occurred.
+
+All research sources and evidence are retained in this durable research
+directory; the runner envelope and its supporting copies are also placed
+in the explicitly supplied attempt directory. No worktree, downloaded
+package or large temporary build product was created.
+
+7. Stronger analytic obstruction on the ENTIRE requested beta interval
+====================================================================
+
+This section extends the preceding fixed-state example by a simpler
+parameter-dependent family. It supersedes the smaller field scope for
+the method obstruction, without adding a new positivity claim for (3.54).
+
+THEOREM. For EVERY real beta satisfying
+
+        7/50 < beta < 3 log(7/5),                           (16)
+
+take both actual fields equal to beta, r=exp(beta/3), s=3, and EXACTLY
+the original D_r, L_r, alpha(r), Phi_r and CAR jumps of section 2.
+The explicitly defined state rho_beta below is faithful, nonreal, has
+four distinct eigenvalues and does not commute with D_r. For EVERY
+nontrivial orthogonal projection P commuting with rho_beta,
+
+ D^2 Phi_r(rho_beta)[rho_beta(P-a_P I),rho_beta(P-a_P I)]
+             > a_P(1-a_P)/25000000,
+ a_P=Tr(rho_beta P).                                      (17)
+
+Nevertheless its explicit nonbinary commuting H_beta satisfies
+
+ D^2 Phi_r(rho_beta)[H_beta,H_beta] < -1/25000000,           (18)
+                  Phi_r(rho_beta)>1/1000.                 (19)
+
+Thus every rank-one, rank-two and rank-three spectral-cut curvature
+test passes with a uniform positive quotient margin on the ENTIRE
+requested beta interval, while an actual commuting spectral direction
+has negative curvature with a uniform negative second-variation bound.
+Each such state also has a relatively open neighborhood in the full
+complex trace-one Hermitian state space with the same strict signs.
+No equality constraint on the neighborhood's eigenvectors is asserted.
+
+Construction. Put h=h(r) and tau=tau(r) as in (8),(11), and define
+
+ u=tau-1,
+ k=1-u/2-3u^2/32,
+ t=(arccos k)/2,
+ R_theta=[[cos theta,-sin theta],[sin theta,cos theta]],
+ O_beta=R_(pi/4) direct-sum R_(pi/4+t),
+ U_beta=diag(1,i,1,i) O_beta,
+ epsilon=u^2/10^6,
+ x_i=1+i epsilon (i=0,1,2,3), p_i=x_i^3/(sum_j x_j^3),
+ rho_beta=U_beta diag(p_i) U_beta^*,
+ f_beta=(1,-1,k,-k),
+ f_c=f_beta-(sum_i p_i(f_beta)_i)1,
+ H_beta=U_beta diag(p_i(f_c)_i) U_beta^*.                   (20)
+
+The square roots implicit in the angle can, equivalently, be specified
+algebraically: cos(pi/4+t)=sqrt((1-sqrt(1-k^2))/2), and
+sin(pi/4+t)=sqrt((1+sqrt(1-k^2))/2), with positive square roots.
+
+Parameter bounds. Monotonicity of tau proved in section 4 gives tau>1.
+The rational atanh enclosure (15) gives
+
+ tau(7/5)<11/10,
+ tau(157/150)>1+17/10000.                                 (21)
+
+Since exp(beta/3)>1+beta/3>157/150 on (16),
+
+ 17/10000 < u < 1/10,
+ 9/10 < k < 1,
+ 0<epsilon<10^(-8),
+ h(r)>h(7/5)=35/78>2/5.                                  (22)
+
+These make every definition in (20) unambiguous. The first block of
+rho_beta has real off-diagonal entry (p_0-p_1)/2 before the phase
+diag(1,i,1,i), so afterward this entry is nonzero and imaginary.
+It connects distinct Gibbs weights. This proves the stated nonreality
+and failure to commute with D_r. All masses are distinct and positive;
+X_beta=G_r^(-1)rho_beta^(1/3)G_r^(-1) is positive invertible and T=1.
+
+Exact physical graph. Transform BOTH original jumps by the same O_beta.
+The warm off-block jump is R_t; the two cold diagonal blocks are
+R_(pi/4)^t e R_(pi/4) and -R_(pi/4+t)^t e R_(pi/4+t).
+The cold minus sign has been retained in this literal transformation.
+The off-diagonal entries of B=W+W^t are therefore exactly
+
+ B01=1/2,             B23=1-k^2/2,
+ B02=B13=(1+k)/2,     B03=B12=(1-k)/2.                    (23)
+
+The phase in U_beta preserves these weights as before. This derivation
+uses the actual CAR jumps, not a relaxation or a replacement sign.
+
+For the Laplacian L of (23), the warm vector (1,1,-1,-1) has
+eigenvalue 2. On vectors (a,-a,b,-b), L is the matrix
+
+                   [ 2       -k    ]
+                   [-k     3-k^2  ].
+
+Thus f_beta is an exact eigenvector with eigenvalue
+
+                  ell=2-k^2,
+
+and the other eigenvalue there is 3. The graph eigenvalues are
+0,2,2-k^2,3. The binary graph quotients (5) are:
+
+ singleton 0 or 1, or its complement: 2;
+ singleton 2 or 3, or its complement: (8-2k^2)/3;
+ cut {0,1}|{2,3}: 2;
+ cut {0,2}|{1,3}: C=5/2-k-k^2/2;
+ cut {0,3}|{1,2}: 5/2+k-k^2/2.
+
+For 9/10<k<1 their minimum is C<2. Substituting (20) gives
+the exact polynomial gaps
+
+ tau-ell = u^2/16+3u^3/32+9u^4/1024 > u^2/16,
+ C-tau = u^2[1/16-3u/64-9u^2/2048] > u^2/20.             (24)
+
+The last bound follows on 0<u<1/10 by substituting 1/10 into the
+two negative terms. These are algebraic identities and inequalities,
+not fitted eigenvalues.
+
+Passage to four distinct masses. With lambda=(1+3epsilon)^3,
+the positive-cell and variance comparison (9) applies to this exact
+frame, for every real nonconstant g. Finite binomial coefficients give
+
+ lambda^2<1+20epsilon=1+u^2/50000,
+ lambda<1+10epsilon.                                     (25)
+
+Let xi=u^2/50000. Since C<2, for EVERY binary g one gets
+
+ E_(p,r)(g)/Var_p(g)-alpha
+    >=h[C/(1+xi)-tau]
+    > h[C-tau-2xi]
+    > h u^2/25.                                         (26)
+
+Here 1/(1+xi)>1-xi and 1/20-2/50000>1/25. For f_beta,
+ell<2 and the other half of (9) gives
+
+ alpha-E_(p,r)(f_beta)/Var_p(f_beta)
+    >=h[tau-(1+xi)ell]
+    >h[u^2/16-2xi]
+    >h u^2/25.                                          (27)
+
+The variance comparison gives
+
+ Var_p(f_beta)>lambda^(-1)(1+k^2)/2>9/10.                 (28)
+
+Consequently all binary second variations have the surplus in (26),
+and the f_beta second variation is below -(9/10)h u^2/25. Finally,
+
+ (9/10)(2/5)(17/10000)^2/25 > 1/25000000                 (29)
+
+by exact integer arithmetic. Equations (7),(22),(26)-(29) prove
+(17)-(18). Since p is simple, the list of binary cuts is exhaustive
+for ALL commuting orthogonal projections. Every H used here is a
+two-sided faithful trace-zero physical path, as in section 4.
+
+Direct native positive sign. We prove (19), rather than inferring it
+from [R] 33.1 or from any auxiliary entropy budget. At rho_0=I/4,
+native substitution in (1) gives exactly
+
+ E_r(rho_0)=(9/4)(1-2h),
+ Drel(rho_0||D_r)=2 log cosh(beta/2).
+
+One has alpha<=1/2: compare coefficients in
+3 sinh l <= l(1+2 cosh l) for l=log r>0, which is the
+formula for alpha in [R] (33.3). Let v=beta/6. The rational inequality
+
+ ((1+(7/5)^3)^2)/(4(7/5)^3) < 64/49
+
+implies cosh(beta/2)<8/7 throughout (16). Since
+cosh(3v)-cosh(v)=2 sinh(2v)sinh(v)>=4v^2,
+
+ 1-2h >= 7 beta^2/72.
+
+Also log cosh y<=y^2/2, by tanh y<=y and integration. Hence
+
+ Phi_r(rho_0)>7 beta^2/32-beta^2/8=3 beta^2/32.            (30)
+
+For completeness, the perturbation estimate needed here is elementary
+and uniform in the frame. Put delta=(lambda-1)/4<(5/2)epsilon.
+Every p_i and every p_i^(2/3)p_j^(1/3) differ from 1/4 by at most
+delta. Each jump has squared-entry sum 2. The energy expression (1)
+therefore gives, using r+r^2<=1+r^3,
+
+ |E_r(rho_beta)-E_r(rho_0)|<=18delta<45epsilon.            (31)
+
+All p_i lie in [1/5,1/3], where |(x log x)'|<1. Moreover all
+eigenvalues of D_r lie in (1/16,1), so ||log D_r||<3,
+using log 2<3/4. The spectral trace changes by at most 4delta,
+and the Gibbs term changes by at most 12delta. Thus
+
+ |Drel(rho_beta||D_r)-Drel(rho_0||D_r)|<=16delta,
+ |Phi_r(rho_beta)-Phi_r(rho_0)|<65epsilon<80epsilon.        (32)
+
+Here the trace norm of rho_beta-rho_0 is at most 4delta. Combining
+(22),(30)-(32) gives the fully explicit rational bound
+
+ Phi_r(rho_beta)
+    > (3/32)(7/50)^2-80*10^(-8) > 1/1000.                (33)
+
+This proves (19) for EVERY beta in (16), independently of the
+published all-state theorem. Negative curvature is therefore genuinely
+a method obstruction at positive native-deficit states.
+
+The neighborhood assertion follows from simple spectrum, finite many
+binary eigenprojections, and strictness of (17)-(19). Locally choose
+the simple eigenvectors continuously up to phases, carry f_beta along
+that frame, and use the continuous faithful Hessian. All conditions
+persist in a sufficiently small full complex neighborhood for each
+fixed beta. No uniform numerical neighborhood radius is claimed.
+
+Exact verification of this analytic extension is included in
+verify_exact.py: the generic Laplacian eigenvector identity, all seven
+binary quotient identities, both polynomial gap identities, rational
+endpoint logarithms, binomial bounds, and uniform reserves are checked
+symbolically or by rational arithmetic. These checks supplement the
+continuum proof above and require no temperature sampling.
+
+Newly settled condition: for EVERY original beta in the specified
+remaining interval, binary spectral Hessian tests fail to characterize
+the commuting spectral Hessian, even at faithful nonreal four-root
+inputs with strictly positive original deficit. Newly settled original
+universal positivity quantifier: NONE. The stronger separation is a
+repo-derived extension of [X] 500.3-500.4 to the entire equal-field
+interval; the original Wu sign and all-state equal-field theorem retain
+the exact attribution and acceptance limitations in section 1.
+```
+
+$\square$
+

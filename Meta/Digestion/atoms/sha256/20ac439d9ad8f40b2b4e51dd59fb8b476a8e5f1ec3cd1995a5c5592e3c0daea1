@@ -1,0 +1,6 @@
+## 554. Source and scope of the append
+
+The native model is Wu v1, Remark 3.15 and (3.54). The equal-field positivity source is Theorem 33.1, with inherited historical receipts cited below. The curvature comparison builds on Continuation X §§499–500.
+
+The mathematical proof and its independent audit have SHA-256 digests `b5c959b131acb88570d3fa57aa6f230a89ab4a029f6957f33cb3f6018a15fff0` and `80a3928c4044ec3084d11cce2afadd3e088344ab38490e42113f41c5a45e0db4`. Theorem 33.1 of the cited earlier volume covers the equal-field cubic inequality itself. The original unequal-field, arbitrary-mode, exponent and time quantifiers remain active research questions.
+
