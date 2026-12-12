@@ -1,0 +1,4 @@
+## 87. Exact minimax DC recovery at prescribed heat ages
+
+Zero-Net Control and Heat Spectral Inversion §§19–20 supply the positive fixed-mass realization and prescribed-offset aliases. Haar-space alternation and shrinking-domain approximation are classical; see Tobias Jawecki, arXiv:2410.04885. The new repo-derived implication is the exact minimax identity and optimized coefficient within this same physical family. The complete derivation below retains the author’s ASCII notation; every sampled age is prescribed in advance and held fixed as the spectral interval shrinks.
+

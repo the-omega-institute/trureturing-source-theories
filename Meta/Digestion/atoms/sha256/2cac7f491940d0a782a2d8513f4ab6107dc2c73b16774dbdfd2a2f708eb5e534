@@ -1,0 +1,130 @@
+**theorem 88.1 (optimized deterministic ages).** In the same positive complete-network family, let $m=2q-2$ and $D=2m+1$. Allow every deterministic list of distinct positive ages to depend on $\epsilon$, including escape, collision and approach to zero. The exact leading normalized DC minimax risk, with arbitrary private estimator randomness, is
+
+$$
+E_{\mathrm{opt}}(\epsilon)=\frac{(m+1)!m!}{D!a^{2m+2}}2^{1-2D}\epsilon^D+O(\epsilon^{D+1}).
+$$
+
+Smooth perturbations of the positive zeros of $L_m^{(1)}(at)$ attain this coefficient. Every age sequence with error $O(\epsilon^D)$ converges after sorting to that Laguerre list with deviations $O(\epsilon)$. This differs from holding the ages fixed: the fixed-age coefficient in §87 remains exactly as stated. Sampling ages are deterministic and nonreactive; a random seed selecting ages is outside this statement.
+
+Continuation I §§67–68 already use Radau quadrature, its factorial defect, the same moment Jacobian and perturbation of ages on a known fixed-pole Euclidean weight ball. Those methods are inherited here. The present claim is the continuum sup-norm coefficient for unknown nodes in a shrinking interval and uniform exclusion/localization of arbitrary signed-coefficient collision or escape. Section 68 already resolves its earlier private-causal constant. No new quadrature method or worldwide priority is claimed.
+
+For $q=2$, the optimized normalized DC coefficient is $1/(5120a^6)$, strictly below the fixed Laguerre coefficient $e_{(3,2)}/(10a^6)$. In the unit-mass two-port balanced family the optimized Kron coefficient is $1/(5120a^4)$. The common power is $4q-3$; this improvement concerns the leading constant.
+
+Complete analytical derivation in the author’s notation:
+
+```text
+Exact leading minimax over all coalescence-dependent sampling ages
+Continue the physical positive complete-network family and known masses of proof.txt. Fix a>0, q>=1, let m=2q-2, d=m+1 and D=2m+1. For each epsilon>0 the designer may
+choose ANY deterministic list of m distinct positive ages before any measurement. The ages may depend on epsilon with no bound, may approach zero or each other, and may
+escape to infinity. Let E_opt(epsilon) be the infimum of the worst expected absolute error for the normalized centered DC quantity among these age lists and all
+estimators, with arbitrary private estimator randomness. Then
+  E_opt(epsilon)
+    = [(m+1)! m!/(D! a^(2m+2))] 2^(1-2D) epsilon^D
+       + O(epsilon^(D+1)).                                      (A)
+Centered-response risk scales by ||V||_F and balanced-current risk by beta^2. The Kron factor a^2 applies only to the unit-mass two-port family of Section 87, not arbitrary masses or ports. There are explicit smooth perturbations of the positive roots
+of L_m^(1)(a t) that attain (A). Conversely any schedule sequence with error O(epsilon^D) converges, after sorting, to those roots, with age deviations O(epsilon). The
+claim concerns deterministic nonreactive sampling ages and arbitrary estimation, potentially randomized. It imposes no sign constraint on linear approximation
+coefficients. It does not apply to reactive ages or a private random seed selecting the ages.
+1. Reduction to approximation and the Radau jet.
+By proof.txt, for each age list T its exact minimax error is the distance from f(lambda)=1/lambda to S_T=span(1,exp(-t_i lambda)), uniformly on [a,a+epsilon]. Thus it
+suffices to optimize these distances, and the prior physical aliases supply the lower risks without relaxing positivity.
+Let tau_0=0, and let tau_1,...,tau_m be the simple positive Laguerre nodes. The polynomial U(t)=prod_(i=1)^m(t-tau_i) is orthogonal to all polynomials of degree <m for
+weight t exp(-a t), by the same Rodrigues argument as proof.txt. Choose weights b_i giving exact quadrature for all degrees <=m against exp(-a t)dt, by interpolation at
+the nodes. For a polynomial W of degree <=2m divide by t U(t). The remainder has degree <=m and the quotient degree <=m-1. The divided part integrates to zero by
+orthogonality and evaluates to zero at every node. Thus quadrature is exact through degree 2m. Every weight is positive by applying exactness to the square of its
+Lagrange polynomial. This includes m=0 with b_0=1/a and the empty list.
+For the corresponding g_0(lambda)=sum_i b_i exp(-tau_i(lambda-a)),
+the residual jet at a vanishes through order 2m. Its Dth derivative
+equals (-1)^D times the deficit of quadrature for t^D. Subtracting the
+monic t U(t)^2 from t^D leaves degree <=2m and does not affect the
+quadrature evaluations. Therefore the Dth coefficient of the residual is
+  c = (-1)^D /D! * integral_0^infinity t U(t)^2 exp(-a t)dt
+    = (-1)^D (m+1)! m!/(D! a^(2m+2)).                            (B)
+The Laguerre norm in the second identity also follows by Rodrigues and
+integration by parts m times against the same monic polynomial.
+2. A constructive schedule with the asserted leading error.
+The map from b_0,...,b_m and t_1,...,t_m to their moments of orders 0,...,2m has nonsingular derivative at the Radau data. A linear functional annihilating the derivative
+would be a polynomial of degree <=2m which vanishes at zero and to second order at every tau_i>0, since each b_i>0. Such a polynomial is zero by its counted zeros. Thus
+the inverse function theorem allows independent prescribed perturbations of all these jets for small epsilon.
+Let C_D(x)=2^(1-2D) T_D(2x-1)=x^D+sum_(j<D)c_j x^j be the monic
+Chebyshev polynomial on [0,1]. Pick b_i(epsilon),t_i(epsilon) so that
+  (f-g_epsilon)^(j)(a)=c j! c_j epsilon^(D-j),   0<=j<D,
+where g_epsilon(lambda)=sum_i b_i(epsilon) exp(-t_i(epsilon)(lambda-a)).
+These jet targets differ by O(epsilon) from the Radau data, and the
+chosen parameters differ by O(epsilon). They retain distinct positive
+ages and positive weights. The Dth coefficient is c+O(epsilon)
+and the derivatives in a fixed neighborhood are uniformly bounded.
+Taylor gives the uniform residual
+  c epsilon^D C_D(x)+O(epsilon^(D+1)),  lambda=a+epsilon x.
+Alternation yields its leading norm and proves the upper bound in (A).
+For m=0 this chooses the midpoint approximant at leading order.
+3. No age escape or collision for a schedule with this order.
+Consider any sequence epsilon down to zero and any approximants
+g in S_T with uniform error O(epsilon^D). Sorting delays, write
+u_i=t_i/(1+t_i), u_0=0, and use the normalized annihilator
+  L_T=prod_(i=0)^m[(1-u_i) partial_lambda + u_i].
+All coefficients are uniformly bounded, including if some ages
+escape. Its constant coefficient is exactly zero.
+Put r=f-g and r_epsilon(x)=r(a+epsilon x). As distributions on
+(0,1),
+  sum_(j=1)^d A_j(T) epsilon^(d-j) partial_x^j r_epsilon(x)
+      = epsilon^d (L_T f)(a+epsilon x).
+Here A_j are the coefficients of L_T. Test against any fixed smooth
+compactly supported test function, integrating its derivatives in the
+left expression. The uniform error bound implies
+  integral test(x) (L_T f)(a+epsilon x) dx = O(epsilon^(D-d)) = O(epsilon^m).
+For m>=1 expand L_T f in a Taylor polynomial of order m-1, whose
+uniform remainder is O(epsilon^m) because the coefficient vector is
+bounded. Using m test functions with an invertible monomial moment
+matrix gives
+  (L_T f)^(k)(a)=O(epsilon^(m-k)),  0<=k<m.
+For example the tests x^j times a nonnegative smooth bump positive on
+an open interval have a positive definite Gram matrix. For m=0 the
+derivative conclusion is empty.
+Along every subsequence choose a convergent subsubsequence of the
+compact u vector. In its limit each u_i=1 drops a factor to the identity.
+The limit L_infty has order r>=1, still has zero constant coefficient,
+and its highest coefficient is positive. The numerator of
+  lambda^(r+1) L_infty f(lambda)=sum_(j=1)^r A_j(-1)^j j! lambda^(r-j)
+has degree <=r-1 with nonzero constant term. It cannot have a zero
+of order m unless r>=m+1=d. The displayed derivative bounds therefore
+rule out ANY escaping age. With all ages finite, use the same exact
+moment-polynomial argument as proof.txt for maximal cancellation:
+a monic degree-d P(t)=prod_(i=0)^m(t-t_i) whose Laplace integral has
+order m at a is unique, since its constant-normalized numerator is
+proportional to (b-a)^m. Thus its nonzero roots are precisely the
+Laguerre roots. Coinciding and zero limits are ruled out by their
+simplicity and positivity. Every subsequence limit is that ordered list,
+so the whole age sequence tends to it.
+4. Uniform lower coefficient and rate of approach.
+Once the ages are near the Radau ages, the exponential jet Vandermonde through order m is uniformly invertible. Let h_T be the corresponding unique first-d-jet matching
+exponential approximant to f at a. Its coefficients are bounded and f-h_T=O(epsilon^d) on the interval. The difference g-h_T has the same uniform order. In the rescaled
+exponential basis whose initial derivatives agree with monomials, the evaluation matrix at d fixed distinct points is uniformly invertible for all these nearby age lists.
+Its coefficients in that rescaled basis are O(epsilon^d). Passing back to the unscaled exponentials multiplies those coefficients by at most epsilon^(-m) and a bounded
+jet basis change. Hence the original coefficients of g are bounded, and all its derivatives near a are bounded. This step places no sign assumption on the coefficients.
+Now Taylor-expand r to degree D on the rescaled interval with
+uniform remainder O(epsilon^(D+1)). Evaluate at D+1 distinct fixed
+points. Invertibility of the monomial evaluation matrix gives
+  r^(j)(a)=O(epsilon^(D-j)),  0<=j<D.
+Taking limits in these moments, with ages already near their distinct
+Radau values, identifies the weights uniquely as b_i by the first
+m+1 of the moments. The nonsingular full-jet map in part 2 then gives
+all parameter errors O(epsilon). In particular r^(D)(a)/D!=c+O(epsilon).
+Write the Taylor expansion as epsilon^D times a degree-D polynomial
+with top coefficient c+O(epsilon), plus an O(epsilon^(D+1)) remainder.
+The norm of that polynomial is at least |c+O(epsilon)| 2^(1-2D)
+by the monic Chebyshev extremal property, giving the lower bound.
+All constants for this step are locally uniform. For sequences with
+a common error bound M epsilon^D, the compactness argument in part 3
+implies uniformly that their parameters enter a fixed small Radau
+neighborhood for all sufficiently small epsilon. Thus the lower
+bound is uniform over near-minimizers, and schedules with larger
+error cannot reduce the infimum. This gives (A), including its
+O(epsilon^(D+1)) remainder.
+For comparison, at the fixed Laguerre list the coefficient from proof.txt is |c| dist_infinity(x^D,polynomials_<d). Except m=0 this is strictly larger than |c| 2^(1-2D):
+the unique monic extremizer has nonzero x^(D-1) coefficient, which cannot be supplied by a polynomial of degree <d. Thus tuning the ages genuinely changes the leading
+physical minimax constant while keeping the same maximal power. At each tuned schedule, the exact extremal physical pair exists by the original alternation/cofactor
+argument, with positive weights and fixed graph, masses and spectral gap. The private estimator risk has the same constant because the pair has identical full measurement
+matrices.
+```
+
