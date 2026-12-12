@@ -1,0 +1,97 @@
+Wu (3.54): all coherences over a fixed Gibbs diagonal in arbitrarily many signed spectator modes
+
+Use Jinsong Wu's arXiv:2610.33686v1 Conjecture 3.14 and the normalization in
+the companion proof.txt. The real exponent band is I=[25/17,25/8].
+Fix active fields beta_w=3 log 2 and beta_c=B>=12 log 2 finite, with their
+original CAR sign. Let d_c be the cold Gibbs state for B, and fix
+
+  t=2^(-16), tau=t |+><+|+(1-t)|-><-|,
+  sigma_A=tau tensor d_c, |+>=(|0>+|1>)/sqrt(2), |->=(|0>-|1>)/sqrt(2).
+
+Append any finite number k>=1 of spectator modes after these two modes,
+with arbitrary fields beta_r in [0,B]. Impose the actual warm parity Z_w
+on each spectator jump. The cold-to-spectator parity and all internal
+spectator signs may be arbitrary. In particular all actual CAR signs
+are permitted. Let D_S be the tensor product of their faithful Gibbs
+densities and P_S occupation dephasing on the spectator system.
+
+Theorem. For every positive trace-one rho with P_S rho=sigma_A tensor D_S,
+and every s in I, the native normalized deficit satisfies
+
+  Phi_full,s(rho) >= Phi_A,s(sigma_A) +
+    A_s(B) (7 B/8 - 5) sum_r z_r/(1+z_r)^2
+  >= 57/2000000,
+
+where z_r=exp(beta_r). This sector allows the entire positive fiber of
+P_S, including arbitrary correlations supported on its off-diagonal
+blocks, and there is no relative-size bound on those blocks. Faithful
+rho gives the original positive invertible input
+D^(-1/(2s)) rho^(1/s) D^(-1/(2s)). Singular rho is included by continuity.
+The strict positive sector and its coefficient use the actual signed
+generator, cap and two entropy subtractions of (3.54).
+
+Proof. Theory XI.521.1 of #1290, on the pin c5a957637755ccb5119337671879ac03efc33e2c,
+applies to this warm-classical active input with t<=1/8, two identical
+faithful cold conditionals and warm mixing p=1/2 in its notation. All
+the terms in its lower bound besides 57 p/1000000 are nonnegative, so
+Phi_A,s>=57/2000000 uniformly on I and all the stated B.
+
+Put Sigma=sigma_A tensor D_S and alpha=A_s(B). Convexity of each signed
+energy E_j via Lieb joint concavity and phase covariance of the actual
+jumps give E(rho)>=E(Sigma). The decohering Z rotations change each
+physical jump only by a sign. Since log Sigma and log D are in the
+fixed block algebra, exact relative entropy subtraction gives
+
+  Phi_full,s(rho)
+  >= Phi_full,s(Sigma) - alpha D_rel(rho||Sigma).
+
+Here the entropy debit is D_rel(rho||Sigma)=S(Sigma)-S(rho) exactly.
+It is at most S(D_S), even if rho is singular and correlated. Indeed,
+the isometry that copies the spectator occupation label of each
+projection into an auxiliary register has marginal P_S rho=Sigma on
+the old system. Its auxiliary marginal is the literal occupation
+probability distribution with entropy S(D_S), and its joint entropy
+is S(rho). Araki-Lieb gives S(Sigma)-S(rho)<=S(D_S). This bound includes
+coherent states at arbitrary distance from Sigma.
+
+The exact signed product-baseline identity in proof.txt Lemma 3 gives,
+with theta=1/s, a=1-theta, K=1/(a theta),
+
+  Phi_full,s(Sigma)=Phi_A,s(sigma_A)
+       + sum_r K z_r/(1+z_r)^2 (1-f_r),
+  f_r=Tr(sigma_A^a P_r sigma_A^theta P_r),
+
+where P_r is precisely the active parity factor of the physical
+spectator jump. Its warm factor is Z_w. Its optional cold factor
+commutes with d_c and contributes one. Z_w exchanges the two chosen
+warm eigenvectors, so
+
+  f_r=t^a(1-t)^theta + (1-t)^a t^theta
+     <= 2 t^(8/25) < 1/16.
+
+This uses min(a,theta)>=8/25 throughout I and 1-16*8/25<-4.
+The cap coefficient identity with positive B gives alpha<=K/(2B)
+because coth(B a/2)+coth(B theta/2)>=2. Thus the signed energy gain for
+spectator r, divided by alpha, is at least
+  (15 B/8) z_r/(1+z_r)^2.
+
+The entropy of its Gibbs distribution, denoted H_r, is
+  H_r = log(1+exp(-beta_r)) + beta_r/(1+z_r).
+Divide by z_r/(1+z_r)^2. The first term is at most
+(1+exp(-beta_r))^2<=4 by log(1+u)<=u. The second is at most
+beta_r(1+exp(-beta_r))<=beta_r+1. Therefore
+  H_r <= (B+5) z_r/(1+z_r)^2.
+The total entropy S(D_S) is the sum of these H_r. Substitution leaves
+the claimed margin 7B/8-5>0, since 12 log 2>=6>40/7. The inequality
+log 2>=1/2 follows directly by integrating 1/x from 1 to 2.
+This completes the proof.
+
+Exact scope and new inference. The all-exponent signed product
+spectator identity is in proof.txt, with cubic antecedent VI.400, and
+the conditional expectation entropy split is standard. The new
+inequality compares the full attainable coherence entropy of the
+correlation fiber to the original parity-string energy. It removes the
+chi-square allowance entirely for this active state and for every
+allowed spectator field. It requires warm parity on every spectator
+and the stated fixed dephased state. A field-zero Pauli averaging
+argument is unnecessary for this conclusion and does not enter it.

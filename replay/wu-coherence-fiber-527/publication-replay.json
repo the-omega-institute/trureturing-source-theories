@@ -1,0 +1,93 @@
+{
+  "arithmetic": "exact rational; no floating point",
+  "checker_sha256": "55520e76743b768e10dc73ce4974626d0ee550bef2979973be9e28e431d74087",
+  "complex_four_spectrum": {
+    "chi_square_exact": "1435141543762673362859302037/26011812228339847363845120000000000",
+    "epsilon": "1/400000",
+    "nonreal_under_every_diagonal_rephasing": true,
+    "positive_four_spectrum_by_exact_Weyl_bounds": true,
+    "triangle_imaginary_part": "-101933634099729967014279022496566643773008/1147652996278999344627983787121248992673034441343095",
+    "warm_discord_commutator_imaginary_03": "677893026783/353390667533200000"
+  },
+  "constants": {
+    "chi_square_allowance": "1/160000",
+    "complex_floor": "11/2000000",
+    "composed_complex_anchor_spectator_floor": "27/6400000",
+    "imaginary_width_over_old_radius": 500000,
+    "relative_operator_norm_allowance": "1/400",
+    "spectator_floor": "11/1600000"
+  },
+  "correlated_nontracial_spectator": {
+    "actual_all_CAR": true,
+    "baseline_masses_over_44165": [
+      1,
+      4,
+      1024,
+      4096,
+      32,
+      128,
+      7776,
+      31104
+    ],
+    "cap_log2_multiplier": 12,
+    "chi_square_exact": "41/56531200",
+    "correlated_and_discord_on_both_sides": true,
+    "exact_matrix_has_Gaussian_rational_entries": true,
+    "faithful_eight_distinct_eigenvalues_by_Weyl": true,
+    "fields_log2_multipliers": [
+      3,
+      12,
+      2
+    ],
+    "noninteger_product_prefix_checks": [
+      {
+        "active_prefix": "I",
+        "exact_s_5_over_2_spectator_energy": "0",
+        "overlap": "1"
+      },
+      {
+        "active_prefix": "Z_w",
+        "exact_s_5_over_2_spectator_energy": "168898294176825029992655040000/456889110545193936410006860995073",
+        "overlap": "456635763103928698865017878435073/456889110545193936410006860995073"
+      },
+      {
+        "active_prefix": "Z_c",
+        "exact_s_5_over_2_spectator_energy": "11483196396857599145204544960000/3457297136452389484679789679158833",
+        "overlap": "3440072341857103085961982861718833/3457297136452389484679789679158833"
+      },
+      {
+        "active_prefix": "Z_w Z_c",
+        "exact_s_5_over_2_spectator_energy": "75876514230643216031479413840398893660800000/20575135412008495906558916591288191013834522593",
+        "overlap": "20461320640662531082511697470527592673343322593/20575135412008495906558916591288191013834522593"
+      }
+    ],
+    "perturbation_operator_norm": "4/1104125",
+    "relative_operator_norm": "1/400",
+    "unchanged_marginals": true
+  },
+  "proof_sha256": "2b87d8b67d2d686cc275e2da115c471d0da4c5d71268c870af16ab84ed46bb10",
+  "signed_physics": {
+    "exact_signed_relations_and_dephasing_covariance": true,
+    "terminal_tracial_X_symmetry_swaps_jump_orientations": true,
+    "three_mode_sign_matrices_verified": 8
+  },
+  "sources": {
+    "inherited_verdict": "PASS",
+    "local_hashes_verified": true,
+    "requested_pin": "c5a957637755ccb5119337671879ac03efc33e2c"
+  },
+  "supplied_unrestricted_fiber": {
+    "all_finite_spectator_counts_and_fields_in_cap": true,
+    "attribution": "Supplied companion; verified derivation is Theorem C of proof.txt.",
+    "cap_comparison": "B>=12 log 2>=6; 7B/8-5>=1/4",
+    "companion_path": "unrestricted-spectator-coherence.txt",
+    "companion_sha256": "2aa2e6978a21e8bd16bc1e512fe31ff7e47b554c9699da95af34bfbb7ef21493",
+    "parity_overlap_strict_upper": "1/16",
+    "required_cross_sign": "warm-to-each-spectator is -1",
+    "uniform_anchor_floor": "57/2000000",
+    "unrestricted_positive_dephasing_fiber": true,
+    "warm_smaller_mass": "1/65536"
+  },
+  "verdict": "PASS",
+  "verification_scope": "Author-side finite checks support the ordinary universal proof; no independent new review or Lean acceptance."
+}

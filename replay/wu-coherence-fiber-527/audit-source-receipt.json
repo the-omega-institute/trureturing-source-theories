@@ -1,0 +1,73 @@
+{
+  "pin": "c5a957637755ccb5119337671879ac03efc33e2c",
+  "sources": [
+    {
+      "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_VI.md",
+      "sha256": "86dc0efdaf4791c5658b3b4b0224ef6352e0eb61d0d88a4528032ca54042dac8",
+      "matches_pin": true
+    },
+    {
+      "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIX.md",
+      "sha256": "0976b1de4b6ccddc387443db963b7cd5ff22bab2fa42f8aec84b76f48637379c",
+      "matches_pin": true
+    },
+    {
+      "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XXIII.md",
+      "sha256": "987fdb32edcbe319574b5beeb3d6dace32343a8ae60171892f3a1a57103cde6a",
+      "matches_pin": true
+    },
+    {
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_XI.md",
+      "sha256": "d890a2c43a34dc6ac0418f0247d66878cd9d562aa9a7c660b66428701279f280",
+      "matches_pin": true
+    },
+    {
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_VI.md",
+      "sha256": "10b36663400026320b660279dbbdc9e9f06df8ce2222ebbfcd1e2d9e597439c9",
+      "matches_pin": true
+    },
+    {
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_VIII.md",
+      "sha256": "1aee88a08d14a4c643a0074ce09cfe9430ba4d9f5be40a7c4e41579ef4a4b899",
+      "matches_pin": true
+    },
+    {
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_GLOBAL_MARGINAL_SECTORS.md",
+      "sha256": "a3ff6a9f996860256edfdd874ddcf6a9a9dae51ab270127d4a29de3be4b3d94e",
+      "matches_pin": true
+    },
+    {
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md",
+      "sha256": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6",
+      "matches_pin": true
+    },
+    {
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md",
+      "sha256": "a5663347c8d36839c3ab93d2613a83d40563b8687ba7f778a8933f8bf8bbfa43",
+      "matches_pin": true
+    },
+    {
+      "path": "replay/wu-real-exponent-491/wu-v1.html",
+      "sha256": "c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892",
+      "matches_pin": true
+    }
+  ],
+  "reviewed_inputs": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-centered-dominance/petz/proof.txt",
+      "sha256": "7279a24c8fa0df1b7f19bb271ee9fabe86ee9e12facdda19d6338842e1d76958"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-centered-dominance/petz/constant-coherence.txt",
+      "sha256": "a1a30f94c22a105b2de8e9a9018e370f8c4f8975e16f40ae467575f8683bc3be"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-centered-dominance/wu/proof.txt",
+      "sha256": "2b87d8b67d2d686cc275e2da115c471d0da4c5d71268c870af16ab84ed46bb10"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-centered-dominance/wu/unrestricted-spectator-coherence.txt",
+      "sha256": "2aa2e6978a21e8bd16bc1e512fe31ff7e47b554c9699da95af34bfbb7ef21493"
+    }
+  ]
+}

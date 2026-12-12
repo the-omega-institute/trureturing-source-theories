@@ -1,0 +1,10 @@
+## 528. A complex four-spectrum tube at the exact center
+
+For $u^2+v^2=w^2$ set $R(u,v;w)=w^{-1}\left(\begin{smallmatrix}u&-v\\v&u\end{smallmatrix}\right)$. Use #1290's exact center
+
+$$
+U=V_0=R(9999,200;10001),\quad V_1=R(2499,100;2501),\quad
+W=(U\otimes I)\operatorname{diag}(V_0,V_1),\quad
+\rho_*=W\operatorname{diag}(1,1024,32,7776)W^T/8833.
+$$
+

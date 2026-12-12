@@ -1,0 +1,28 @@
+**theorem 529.2 (dimension-independent relative allowance).** For every faithful density with spectator occupation dephasing $\mathcal P_S\rho=\Sigma$,
+
+$$
+\Phi_{{\rm full},s}(\rho)\ge\Phi_{A,s}(\sigma_A)+\sum_rq_r
+-\alpha\log(1+\chi^2),\quad
+\chi^2=\operatorname{Tr}[(\rho-\Sigma)\Sigma^{-1}(\rho-\Sigma)].
+$$
+
+If $\Phi_{A,s}(\sigma_A)>1/100000$ for all $s\in I$ and $\chi^2\le1/160000$, then uniformly on $I$,
+
+$$
+\Phi_{{\rm full},s}(\rho)>11/1600000>1/200000.
+$$
+
+A sufficient condition is $\rho=\Sigma^{1/2}(I+C)\Sigma^{1/2}$, $C=C^*$, $\|C\|_{\rm op}\le1/400$, with $\mathcal P_S(\Sigma^{1/2}C\Sigma^{1/2})=0$. This automatically gives faithfulness and trace one.
+
+Proof. Spectator $Z$ conjugations preserve every actual signed jump up to sign. Apply Lemma 527.1(ii) and Lemma 529.1. The debit is at most $\chi^2/2$, and $1/100000-1/320000=11/1600000$. The relative norm implies $\chi^2\le1/160000$. No spectator dimension or Gibbs spectral floor enters. $\square$
+
+For the stated application use active fields $(3\log2,B)$ with any finite $B\ge12\log2$ and either #1290's $\rho_*$ or its warm-classical anchors $(U_0\otimes I)\operatorname{diag}(t\sigma_0,(1-t)\sigma_1)(U_0^*\otimes I)$, $1/8\le t\le1/2$, arbitrary $U_0\in U(2)$ and independent faithful complex cold densities $\sigma_0,\sigma_1$. XI.521.1/525 provide the active strict margin. All cross and internal spectator signs, including all-CAR, are allowed. The fixed dephasing permits all off-diagonal spectator blocks within the relative budget, but fixes their diagonal conditional active state. At cap $12\log2$ one may instead take any Theorem 528.1 anchor; $\chi^2\le1/640000$ (sufficient relative norm $1/800$) gives $\Phi_{{\rm full},s}>27/6400000>1/250000$.
+
+A concrete complex, correlated, nontracial three-CAR-mode input is obtained with $A=W(E_{01}+E_{10})W^T$, $Y=\left(\begin{smallmatrix}0&-i\\i&0\end{smallmatrix}\right)$, $d=\operatorname{diag}(1,4)/5$:
+
+$$
+\Omega=\rho_*\otimes d+\frac1{400}\frac{64}{5\cdot8833}A\otimes Y.
+$$
+
+The fields are $(3\log2,12\log2,2\log2)$ and jumps $e\otimes I\otimes I$, $Z\otimes e\otimes I$, $Z\otimes Z\otimes e$. Since $\rho_*^{1/2}A\rho_*^{1/2}=32A/8833$ and $d^{1/2}Yd^{1/2}=2Y/5$, its relative perturbation is $C=A\otimes Y/400$. Both perturbation partial traces vanish and both marginal-algebra commutators are nonzero. Its exact $\chi^2=41/56531200<1/160000$. The baseline eigenvalues in units $1/44165$ are $(1,4,1024,4096,32,128,7776,31104)$; perturbation norm $64/(400\cdot44165)$ is below the minimum and half the smallest gap. Weyl proves eight distinct positive eigenvalues, and Theorem 529.2 proves the full-band strict inequality.
+

@@ -1,0 +1,38 @@
+## 527. Literal signed deficit and a centered coherence debit
+
+This batch appends after #1290's §§521–526 without changing their statements. The source comparison is Theory `c5a957637755ccb5119337671879ac03efc33e2c`. The original problem is Jinsong Wu, arXiv:2610.33686v1, Conjecture 3.14 and Remark 3.15, equations (3.54)–(3.55). We prove static sectors on $I=[25/17,25/8]$: an anisotropic complex tube, a relative-coherence budget with arbitrarily signed spectators, and an unrestricted positive coherence fiber for a specified strong warm anchor and warm-parity signs.
+
+Use ordinary trace, natural logarithms, occupation order, $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$. For symmetric signs $\epsilon_{ij}\in\{-1,+1\}$ and finite $0\le\beta_j\le B$, the actual signed generator and reference are
+
+$$
+\begin{gathered}
+J_j=\left(\prod_{i<j:\epsilon_{ij}=-1}Z_i\right)e_j,\quad
+z_j=e^{\beta_j},\quad d_j=\operatorname{diag}(1,z_j)/(1+z_j),\quad D=\bigotimes_jd_j,\\
+K_V(X)=\{V^*V,X\}/2-V^*XV,\qquad
+\mathcal L=\sum_j\frac{2}{1+z_j}(K_{J_j}+z_jK_{J_j^*}).
+\end{gathered}
+$$
+
+For $s>1$ put $\theta=1/s$, $a=1-\theta$, $K=1/(a\theta)$, and
+
+$$
+\begin{gathered}
+\alpha=A_s(B)=\frac{K\sinh(B\theta/2)\sinh(Ba/2)}{B\sinh(B/2)},\quad A_s(0)=1/2,\\
+E_j(\rho)=\frac K{2(1+z_j)}\left\{
+z_j\operatorname{Tr}(\rho J_jJ_j^*)+\operatorname{Tr}(\rho J_j^*J_j)
+-z_j^a\operatorname{Tr}(\rho^aJ_j\rho^\theta J_j^*)
+-z_j^\theta\operatorname{Tr}(\rho^\theta J_j\rho^aJ_j^*)\right\},\\
+E(\rho)=\sum_jE_j(\rho),\qquad\Phi_s(\rho)=E(\rho)-\alpha D_{\rm rel}(\rho\Vert D).
+\end{gathered}
+$$
+
+This is the literal native normalization of XI §§501 and 511. If $G=D^{\theta/2}$, $M=GXG$, $T=\operatorname{Tr}M^s$, then the original homogeneous deficit is
+
+$$
+\frac K4\operatorname{Tr}(M^{s-1}G\mathcal L(X)G)
+-\alpha[\operatorname{Tr}(M^s\log M^s)-T\log T-\operatorname{Tr}(M^s\log D)]
+=T\Phi_s(M^s/T).
+$$
+
+For every faithful density below the actual positive invertible input is $X=D^{-1/(2s)}\rho^{1/s}D^{-1/(2s)}$, with $T=1$. Both entropy subtractions and the actual field cap remain. The two active CAR jumps are literally $e\otimes I=E_{02}+E_{13}$ and $Z\otimes e=E_{01}-E_{23}$.
+

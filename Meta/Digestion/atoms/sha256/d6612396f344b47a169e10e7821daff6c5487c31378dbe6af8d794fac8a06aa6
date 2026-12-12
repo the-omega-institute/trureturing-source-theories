@@ -1,0 +1,18 @@
+**lemma 527.1 (energy convexity with its entropy debit).** Each $E_j$ is convex, invariant under occupation complex conjugation, and invariant under unitaries commuting with $D$ that conjugate every physical jump to a phase multiple of itself. If $\Sigma>0$, $H=\rho-\Sigma$, $E(\rho)\ge E(\Sigma)$ and $\operatorname{Tr}H\log\Sigma=\operatorname{Tr}H\log D=0$, then
+
+$$
+\begin{gathered}
+\Phi_s(\rho)\ge\Phi_s(\Sigma)-\alpha D_{\rm rel}(\rho\Vert\Sigma)
+\ge\Phi_s(\Sigma)-\alpha\log(1+\chi^2),\\
+\chi^2=\operatorname{Tr}(H\Sigma^{-1}H)
+=\operatorname{Tr}(\Sigma C^2)\le\|C\|_{\rm op}^2,\quad
+C=\Sigma^{-1/2}H\Sigma^{-1/2},\quad0<\alpha\le1/2.
+\end{gathered}
+$$
+
+The hypotheses hold (i) for $\Sigma=(\rho+\bar\rho)/2$ when faithful, or (ii) for $\Sigma=\mathcal P\rho$ when faithful, where $\mathcal P$ is occupation dephasing of any subset of modes.
+
+Proof. Lieb joint concavity of $\operatorname{Tr}(A^rCB^{1-r}C^*)$, $0<r<1$, makes each negatively weighted mixed trace in $E_j$ convex upon setting $A=B=\rho$; the pure traces are affine. All jumps and $D$ are real; the mixed traces are real nonnegative. Cyclicity proves phase covariance. For (i), convexity applies to the ordinary real-linear average; no complex CP map is claimed for conjugation. Imaginary Hermitian $H$ pairs to zero with real symmetric logarithms. For (ii), each dephasing $Z$ conjugation changes every actual signed jump only by a sign, and both logarithms belong to the fixed block algebra. In either case the entropy difference is exactly $D_{\rm rel}(\rho\Vert D)-D_{\rm rel}(\Sigma\Vert D)=D_{\rm rel}(\rho\Vert\Sigma)$.
+
+To bound this debit, diagonalize $\rho=\sum_ip_i|u_i\rangle\langle u_i|$, $\Sigma=\sum_jq_j|v_j\rangle\langle v_j|$. Scalar Jensen with weights $p_i|\langle u_i,v_j\rangle|^2$ gives $D_{\rm rel}(\rho\Vert\Sigma)\le\log\operatorname{Tr}(\rho^2\Sigma^{-1})=\log(1+\chi^2)$. Zero $p_i$ follow by continuity. Substitution of $H=\Sigma^{1/2}C\Sigma^{1/2}$ gives the stated norm bound. Finally $\alpha^{-1}=(B/K)[\coth(B\theta/2)+\coth(Ba/2)]\ge2$, using $\coth x\ge1/x$; at $B=0$ use the limit. $\square$
+

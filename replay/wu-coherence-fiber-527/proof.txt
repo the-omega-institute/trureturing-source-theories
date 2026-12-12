@@ -1,0 +1,548 @@
+SIGNED WU COHERENCE BUDGETS: COMPLEX FOUR-SPECTRUM STATES AND
+ANY FINITE NUMBER OF CORRELATED SPECTATORS
+12 December 2026
+
+Shared read-only Theory pin: c5a957637755ccb5119337671879ac03efc33e2c.
+The original problem and normalization belong to Jinsong Wu,
+arXiv:2610.33686v1, Conjecture 3.14 and Remark 3.15, (3.54)-(3.55).
+
+RESULT AND SCOPE
+
+Two concrete new quantified sectors are proved below.
+
+(A) At fields (3 log 2,12 log 2), let rho_* be Theory #1290's exact
+four-spectrum center. Every Hermitian trace-one matrix rho=R+H with
+
+  R real symmetric, H purely imaginary Hermitian,
+  ||R-rho_*||_op <= 10^(-11),   ||H||_op <= 1/200000
+
+is faithful, has four distinct eigenvalues, and satisfies the ORIGINAL
+native deficit Phi_s(rho)>1/200000 for every real
+s in [25/17,25/8]. This includes an explicit state with nonzero warm
+discord whose imaginary triangle cannot be removed by ANY diagonal
+rephasing. The imaginary allowance is 500000 times the radius of the
+inherited real ball. We do not claim the first complex neighborhood:
+earlier Theory volumes already contain other complex neighborhoods.
+
+(B) Put a faithful active two-mode anchor from #1290 before ANY finite
+number of spectator modes. Each spectator can have ANY field in the
+original cap, and every cross sign and internal spectator sign can be
+chosen independently, including the actual all-CAR choice. If spectator
+occupation dephasing gives exactly anchor tensor spectator Gibbs, then
+the same native inequality holds with a uniform strict margin whenever
+the squared relative coherence chi^2 is at most 1/160000. This allowance
+is independent of the number of spectator modes, their fields, and their
+smallest Gibbs probability. A sufficient condition is relative operator
+norm at most 1/400. An explicit complex three-CAR-mode input has a
+nontracial spectator, unchanged marginals, correlations and nonzero
+discord in both directions, and eight distinct positive eigenvalues.
+
+(C) An attributed strengthening supplied in the companion note removes
+the small-coherence assumption entirely for one fixed active anchor.
+When every spectator has warm parity in its actual jump, the full positive
+fiber over that anchor tensor spectator Gibbs has native deficit at least
+57/2000000, on the same band, at every finite cold cap B>=12 log 2 and
+for any finite number of spectators with arbitrary fields in [0,B].
+
+These are static sectors of Wu (3.54). The unrestricted conjecture,
+arbitrary states outside the sectors, and a sharp-time norm theorem
+remain open. There is no assertion that the full deficit decreases
+under conjugation averaging or dephasing. Its ENTROPY DEBIT is retained.
+
+1. PINNED INPUTS AND NONDUPLICATION
+
+Theory #1290 is XI.521-526 and replay/wu-warm-real-band at the above
+pin. Its Theorem 521.1 proves the complete warm-classical real-exponent
+band, including arbitrary complex warm bases and cold conditional
+densities, at beta_w=3 log 2 and every finite beta_c>=12 log 2.
+It proves a uniform deficit >gamma=1/100000 when the smaller warm block
+mass t>=1/8. Its exact center below also has deficit >gamma throughout
+that band and cold half-line. XI.525.1 supplies the real ball and its
+Lipschitz proof, with constant <400000. These are antecedents.
+
+The portable independent checker for #1290 was actually rerun read-only
+and returned PASS: its different 256-cell rational cover, matrix/CAR
+checks, and the author's archived 90-cell certificate all passed.
+The original normalization was also read in XI.501/511 and the cached
+versioned Wu HTML. No new primary-source download was needed.
+
+Nearby December 12 outputs were read: dec12-head-and-controllers/wu,
+dec12-priority-round/wu, and dec12-wu-statistical's realification,
+tensor-realification and direct norm-transfer work. XI.501-520 already
+contains their flag debt, active-copy amplification, exact-time transfer,
+parity-even lift and averaging obstructions. None is claimed here.
+The nearby Poisson exact-cutoff proof and the pinned Poisson separation
+packet were also compared; their decoder/testing statements are separate
+and are not used.
+
+Older precedent matters too. Cubic global marginal sectors (4),
+dimension-free occupation transfer 41, and VIII.461-462 already use
+Lieb convexity and the true pinching entropy. VI.400 already computes
+a nonnegative signed energy for appended product Gibbs spectators at
+the cubic exponent. The all-real volume 12-15 and other cited volumes
+already contain complex neighborhoods and local Gibbs results.
+
+The added scope is the explicit anisotropic complex sector at #1290's
+center on its full real exponent band, and a nonzero, dimension-independent
+relative coherence budget for CORRELATED spectators at arbitrary finite
+allowed fields and signs. The ingredients (Lieb concavity, entropy chain
+rules, and the relative-entropy/chi-square estimate) are classical tools,
+not new general trace inequalities. No matching quantified spectator
+budget or this complex tube was found in the bounded pinned Wu and
+nearby-dec12 comparison. No worldwide priority or disjointness from the
+union of all older sufficient sectors is asserted.
+
+2. THE LITERAL ORIGINAL FUNCTIONAL
+
+Ordinary trace, natural logarithms, occupation order, e=|0><1| and
+Z=diag(1,-1) are used. In an m-mode signed system with symmetric
+epsilon_ij in {-1,+1}, finite fields 0<=beta_j<=B, let
+
+  J_j=(product_(i<j, epsilon_ij=-1) Z_i) e_j,
+  z_j=exp(beta_j), d_j=diag(1,z_j)/(1+z_j), D=tensor_j d_j,
+  K_V(X)={V*V,X}/2-V*XV,
+  L=sum_j 2(K_(J_j)+z_j K_(J_j*))/(1+z_j).
+
+For s>1 put theta=1/s, a=1-theta, K=1/(a theta), and
+
+  alpha=A_s(B)=K sinh(B theta/2)sinh(B a/2)/(B sinh(B/2)),
+  A_s(0)=1/2.
+
+For a trace-one positive density define
+
+  E_j(rho)=K/[2(1+z_j)] {
+    z_j Tr(rho J_j J_j*)+Tr(rho J_j* J_j)
+    -z_j^a Tr(rho^a J_j rho^theta J_j*)
+    -z_j^theta Tr(rho^theta J_j rho^a J_j*) },               (1)
+  E(rho)=sum_j E_j(rho),
+  Phi_s(rho)=E(rho)-alpha D_rel(rho||D).
+
+This is precisely Wu's native normalized deficit, not a surrogate.
+Indeed, for G=D^(theta/2), X=G^(-1)rho^theta G^(-1), M=GXG,
+T=Tr M^s, its original homogeneous deficit is
+
+  (K/4)Tr(M^(s-1) G L(X) G)
+  -alpha[Tr(M^s log M^s)-T log T-Tr(M^s log D)].             (2)
+
+It is T Phi_s(M^s/T). Our densities have T=1; all are faithful in the
+concrete conclusions, so X is an actual positive invertible input.
+The actual cap B and both entropy subtractions stay in (2).
+
+For B>0,
+  1/alpha=(B/K)[coth(B theta/2)+coth(B a/2)]>=2,
+using coth x>=1/x and a+theta=1. Hence 0<alpha<=1/2.
+
+For two active CAR modes, the jumps remain literally
+  J_w=e tensor I=E_02+E_13,
+  J_c=Z tensor e=E_01-E_23.                                (3)
+No minus sign is deleted at a fixed input.
+
+3. A CENTERED COHERENCE ESTIMATE
+
+LEMMA 1 (convex signed energies). For every real s>1, every E_j in
+(1) is convex in rho. It is invariant under occupation conjugation
+rho->bar(rho). If V commutes with D and conjugates every jump to a
+phase multiple of itself, then E_j(V rho V*)=E_j(rho).
+
+Proof. Lieb's joint trace concavity theorem states that for 0<r<1
+and fixed C, (A,B)->Tr(A^r C B^(1-r) C*) is jointly concave on PSD
+matrices. Restrict to A=B=rho for each of the two mixed terms of (1).
+Their coefficients are negative; the remaining terms are affine.
+This proves convexity for the exact real powers, with no interpolation.
+The mixed traces are real and nonnegative, since they are traces of
+products of PSD matrices after a congruence. All J_j and D are real;
+entrywise conjugation therefore preserves (1). Phase covariance follows
+by cyclicity and cancellation of the phase with its conjugate. QED.
+
+This is the same Lieb ingredient used in the pinned cubic pinching
+arguments; its stated theorem applies at all real s>1. Classical source:
+E. H. Lieb, Convex trace functions and the Wigner-Yanase-Dyson conjecture,
+Advances in Mathematics 11 (1973), 267-288,
+doi:10.1016/0001-8708(73)90011-9 (also VIII's 462-lieb reference).
+
+LEMMA 2 (entropy debit and its elementary bound). Let rho,sigma be
+trace-one densities, sigma faithful, H=rho-sigma. If
+
+  E(rho)>=E(sigma),
+  Tr(H log sigma)=Tr(H log D)=0,                            (4)
+
+then
+
+  Phi_s(rho)>=Phi_s(sigma)-alpha D_rel(rho||sigma)
+     >=Phi_s(sigma)-alpha log(1+chi^2)
+     >=Phi_s(sigma)-alpha chi^2,
+  chi^2=Tr(H sigma^(-1) H).                                (5)
+
+Moreover, with C=sigma^(-1/2)H sigma^(-1/2),
+
+  chi^2=Tr(sigma C^2)<=||C||_op^2.                         (6)
+
+Proof. The two trace cancellations give exactly
+  D_rel(rho||D)=D_rel(sigma||D)+D_rel(rho||sigma).
+For completeness diagonalize rho=sum_i p_i |u_i><u_i| and
+sigma=sum_j q_j |v_j><v_j|, q_j>0. The weights
+w_ij=p_i |<u_i,v_j>|^2 sum to one. Scalar Jensen for log gives
+
+ D_rel(rho||sigma)=sum_ij w_ij log(p_i/q_j)
+   <=log(sum_ij w_ij p_i/q_j)
+    =log Tr(rho^2 sigma^(-1))=log(1+chi^2).
+
+The last equality expands rho=sigma+H and uses Tr H=0. Zero p_i
+are included by continuity. Equation (6) follows by substituting
+H=sigma^(1/2) C sigma^(1/2). Finally log(1+x)<=x. QED.
+
+There are two useful instances of (4).
+
+(i) If sigma=(rho+bar(rho))/2 is real, Lemma 1 gives the energy
+inequality. H is imaginary Hermitian and log sigma and log D are real
+symmetric, so the two trace cancellations hold. This assertion uses
+an ordinary real-linear average, not a falsely asserted complex CP map.
+
+(ii) If P is occupation dephasing on any chosen subset of modes and
+sigma=P rho, it is averaging conjugations by the corresponding Z's.
+Each Z changes a physical jump only by a sign, including its actual
+parity strings. Lemma 1 gives E(sigma)<=E(rho). Both log sigma and
+log D are in the block diagonal fixed algebra, which proves (4).
+
+Thus (5) is a corrected comparison with an explicit entropy payment;
+it is entirely compatible with XI.504's strict failure of deficit
+monotonicity under real averaging.
+
+4. AN EXPLICIT COMPLEX FOUR-SPECTRUM TUBE
+
+For a^2+b^2=c^2 set R(a,b;c)=[[a,-b],[b,a]]/c and define
+
+  U=V_0=R(9999,200;10001), V_1=R(2499,100;2501),
+  W=(U tensor I) diag(V_0,V_1),
+  rho_*=W diag(1,1024,32,7776) W^T/8833.                    (7)
+
+The inherited exact facts are: lambda_min(rho_*)=1/8833, smallest
+spectral gap 31/8833, Phi_s(rho_*)>gamma=1/100000 on the whole band
+I=[25/17,25/8] and cold half-line, and, at B=12 log 2,
+
+  |Phi_s(R)-Phi_s(rho_*)|<400000 ||R-rho_*||_op              (8)
+
+on the real radius 10^(-11) ball. The non-strict <= version of (8)
+is enough here, including R=rho_*.
+
+THEOREM A. Fix the fields (3 log 2,12 log 2). Suppose rho=R+H is
+Hermitian trace one, R real symmetric, H imaginary Hermitian, and
+
+  delta=||R-rho_*||_op<=10^(-11),
+  eta=||H||_op<=1/200000.                                 (9)
+
+Then rho is faithful with four distinct eigenvalues and, simultaneously
+for every s in I,
+
+  Phi_s(rho)>gamma-400000 delta-20000 eta^2
+               >=11/2000000>1/200000.                     (10)
+
+Proof. Imaginary Hermitian matrices have zero diagonal and zero trace,
+so Tr R=1. Weyl gives
+  lambda_min(R)>=1/8833-10^(-11)>1/10000.
+It also gives lambda_min(rho)>1/10000-1/200000>0. The perturbation
+from rho_* is at most 10^(-11)+1/200000, and
+31/8833>2(10^(-11)+1/200000), preserving all strict spectral gaps.
+By Lemma 2(i),
+  chi^2=Tr(H R^(-1) H)<=10000 Tr H^2<=40000 eta^2.
+Combine (5), alpha<=1/2 and (8). The constants in (10) are rational:
+  1/100000-400000/10^11-20000/200000^2=11/2000000.
+Every estimate is uniform in s. QED.
+
+The interior of (9) is open in the full 15-real-dimensional trace-one
+Hermitian space: 9 real symmetric directions and 6 imaginary ones.
+It is not restricted to a warm-classical eigenframe or a rephasable
+real matrix. Its imaginary width need not be confused with a larger
+isotropic real ball.
+
+An explicit irreducibly nonreal, correlated member is
+
+  rho_dagger=rho_*+i epsilon(E_03-E_30),
+  epsilon=1/400000.                                       (11)
+
+Its warm marginal is unchanged,
+  tau=U diag(t,b)U^T, t=1025/8833, b=7808/8833,
+and p=|U_01|^2=40000/100020001. Since rho_* commutes with tau tensor I,
+
+ [rho_dagger,tau tensor I]_03
+      =i epsilon (b-t)(1-2p) !=0.                          (12)
+
+A warm-classical density commutes with its warm marginal tensored with
+I. Consequently (11) has nonzero warm discord and is not a product.
+In addition
+
+ Im[(rho_dagger)_01 (rho_dagger)_13 (rho_dagger)_30]
+      =-epsilon (rho_*)_01 (rho_*)_13 !=0.                 (13)
+
+The two real factors are nonzero, as verified exactly in evidence.json.
+The triangle product is invariant under every diagonal unitary
+rephasing; a real matrix would have a real product. No such rephasing
+makes (11) real. This does not claim an obstruction to arbitrary
+unitary diagonalization or a new realification obstruction.
+
+5. AN EXACT SPECTATOR BASELINE, WITH ALL SIGNS RETAINED
+
+Fix an active system A with arbitrary signs, density sigma_A faithful,
+reference D_A and cap B. Put k>=1 spectators AFTER it, with arbitrary
+fields beta_r in [0,B], arbitrary internal spectator signs, and
+arbitrary active/spectator signs. Let D_S=tensor_r d_r and
+Sigma=sigma_A tensor D_S. For spectator r write its literal jump as
+
+  J_r=P_r tensor F_r,
+  P_r=product_(i active, epsilon_ir=-1) Z_i,                (14)
+
+where F_r contains exactly the earlier spectator parity string and e_r.
+Every P_r is a self-adjoint unitary. Active jumps are J_i^A tensor I.
+
+LEMMA 3 (original signed spectator baseline, all real s>1).
+
+  Phi_full,s(Sigma)=Phi_A,s(sigma_A)+sum_r q_r(sigma_A),
+  q_r=K z_r/(1+z_r)^2 [1-f_r]>=0,
+  f_r=Tr(sigma_A^a P_r sigma_A^theta P_r) in [0,1].         (15)
+
+Proof. All active energy traces factor with Tr D_S=1, and relative
+entropy is exactly D_rel(sigma_A||D_A). In each spectator trace the
+earlier Gibbs parity strings commute with all Gibbs powers and square
+to I. The two active overlaps both equal f_r by cyclicity. It is
+nonnegative by positivity and at most one by Schatten Holder.
+The pure spectator braces in (1) equal 2z_r/(1+z_r). The two mixed
+traces before their z weights are respectively
+  f_r z_r^theta/(1+z_r), f_r z_r^a/(1+z_r).
+Thus their weighted sum is 2z_r f_r/(1+z_r). Substitution proves (15).
+In particular an all-CAR spectator has its full active parity P_r;
+replacing it by I would discard the real nonnegative term in (15).
+This extends the inherited cubic product calculation VI.400, rather
+than asserting that its sign computation is new. QED.
+
+6. A DIMENSION-INDEPENDENT ALLOWANCE FOR INTERACTING SPECTATORS
+
+THEOREM B (quantitative coherent spectator extension). Under Lemma 3,
+let rho be a faithful density whose dephasing in ALL spectator occupation
+bits is exactly
+
+  P_S rho=Sigma=sigma_A tensor D_S.                        (16)
+
+Then, for every real s>1 and the original unchanged cap B,
+
+  Phi_full,s(rho)>=Phi_A,s(sigma_A)+sum_r q_r
+                     -alpha log(1+chi^2),
+  chi^2=Tr[(rho-Sigma) Sigma^(-1) (rho-Sigma)].              (17)
+
+In particular suppose Phi_A,s(sigma_A)>1/100000 for every s in I.
+If chi^2<=1/160000, then uniformly for all s in I,
+
+  Phi_full,s(rho)>11/1600000>1/200000.                     (18)
+
+A sufficient explicit condition is
+
+  rho=Sigma^(1/2)(I+C)Sigma^(1/2), C=C*,
+  P_S[ Sigma^(1/2) C Sigma^(1/2) ]=0, ||C||_op<=1/400.    (19)
+
+It automatically gives a faithful density: I+C>0, the dephasing
+condition implies trace one, and (6) implies the chi-square bound.
+
+Proof. Spectator Z conjugations preserve every physical jump up to sign,
+irrespective of all sign choices. Apply Lemma 2(ii) and then (15).
+The value of chi^2 depends only on the densities, not s. Equations
+alpha<=1/2 and log(1+x)<=x give
+  1/100000-(1/2)/160000=11/1600000.
+Neither a spectator spectral floor nor its dimension appears. QED.
+
+For the requested concrete application, take active fields
+(3 log 2,B), any finite B>=12 log 2, and either of these faithful
+anchors, directly from #1290:
+
+  * sigma_A=rho_* in (7), or
+  * sigma_A=(U_0 tensor I)diag(t sigma_0,(1-t)sigma_1)(U_0* tensor I),
+    with 1/8<=t<=1/2, arbitrary U_0 in U(2), and faithful independent
+    complex cold densities sigma_0,sigma_1.
+
+Their uniform gamma is exactly the inherited one. Every number k of
+spectators, every finite collection of their fields in [0,B], and every
+choice of cross and internal signs is allowed. In particular the full
+all-CAR system is allowed; no commuting-copy replacement is used.
+Condition (16) permits arbitrary off-diagonal spectator blocks, including
+active/spectator and multi-spectator coherences. It fixes the diagonal
+conditional active state, so it is not an arbitrary-correlation theorem.
+The uniform relative allowance is not a dimension-independent absolute
+operator-norm ball when the Gibbs probabilities become small.
+
+The two new conclusions can also be composed at cap B=12 log 2: take ANY
+of Theorem A's correlated complex four-spectrum anchors and append these
+same arbitrary spectators with fields in [0,B]. With chi^2<=1/640000,
+or the sufficient relative operator
+norm <=1/800, (17) gives, uniformly on I,
+  Phi_full,s(rho)>1/200000-1/1280000
+                  =27/6400000>1/250000.
+Thus the spectator extension applies to the new non-warm-classical
+complex anchors as well as the inherited warm-classical ones.
+
+There is also a useful tracial variant: if every spectator field is zero,
+replace (16) by the sole condition Tr_S rho=sigma_A. Average over the
+whole spectator Pauli group. Each Z conjugation changes jumps by phases;
+each X conjugation changes its own spectator e to e* and changes later
+parity strings only by signs. At z=1 the two orientations have equal
+coefficients, so every spectator E_j is invariant under this exchange.
+The Pauli average is sigma_A tensor I/2^k and fixes D. Apply Lemma 2
+again. Replace the dephasing-zero condition in (19) by Tr_S of the
+perturbation equal to zero. Thus this variant of (17)-(19) allows diagonal
+as well as coherent correlations. This concerns the existing Wu generator,
+not an added Hamiltonian coupling.
+
+7. EXPLICIT CORRELATED, COMPLEX, NONTRACIAL THREE-CAR-MODE INPUT
+
+Use active W,rho_* from (7), and put
+  X_01=E_01+E_10 on the four-dimensional eigenframe,
+  A=W X_01 W^T,   Y=[[0,-i],[i,0]],
+  d=diag(1,4)/5,  Sigma=rho_* tensor d, eta_0=1/400.
+Define the exact matrix
+
+  Omega=Sigma+eta_0 [64/(5*8833)] A tensor Y.              (20)
+
+Every matrix entry is Gaussian rational. The fields are
+(3 log 2,12 log 2,2 log 2), with the literal all-CAR jumps
+
+  e tensor I tensor I, Z tensor e tensor I, Z tensor Z tensor e.
+
+To check (19) without any numerical square root, note that
+  rho_*^(1/2) A rho_*^(1/2)=(32/8833) A,
+  d^(1/2) Y d^(1/2)=(2/5)Y.
+These follow from sqrt(1*1024)=32 and sqrt(1*4)=2 in the indicated
+eigenbases. Hence C=eta_0 A tensor Y in (19), with ||C||=eta_0.
+Its spectator dephasing is zero. Both partial traces of the perturbation
+vanish because Tr A=Tr Y=0. Thus Omega's marginals are exactly rho_*,d.
+The perturbation is nonzero, so Omega is correlated, not their product.
+
+It has nonzero commutators with both marginal algebras:
+  [Omega,rho_* tensor I]!=0, [Omega,I tensor d]!=0,
+since [A,rho_*]!=0 and [Y,d]!=0. Thus neither side is classical in
+its marginal eigenbasis; in particular this is a genuinely interacting
+spectator at the level of the input state, with discord in both directions.
+
+The baseline spectrum, in units 1/44165, is
+  (1,4,1024,4096,32,128,7776,31104).
+It has minimum 1/44165 and smallest gap 3/44165. The perturbation norm
+is 64/(400*44165), less than the minimum and less than half the smallest
+gap. Weyl therefore proves eight distinct positive eigenvalues.
+Direct exact arithmetic additionally gives
+
+  chi^2(Omega,Sigma)=eta_0^2 * 1025/8833 <1/160000.          (21)
+
+Theorem B proves (18) for EVERY real s in I, without diagonalizing
+Omega or sampling exponents. Its actual original positive invertible
+input is X_s=D_full^(-1/(2s)) Omega^(1/s) D_full^(-1/(2s));
+equation (2) is the original deficit for that X_s.
+
+8. SUPPLIED STRENGTHENING: THE ENTIRE SPECTATOR COHERENCE FIBER
+
+Attribution: unrestricted-spectator-coherence.txt is a supplied companion
+in the shared seat, not authored by this checker. Its new entropy-versus-
+parity-energy inference is credited to that note. The following is a
+self-contained verification using the lemmas already proved above.
+
+THEOREM C. Fix active fields beta_w=3 log 2, beta_c=B>=12 log 2 finite,
+and the original CAR sign. Put
+
+  t=2^(-16), |+>=(|0>+|1>)/sqrt(2), |->=(|0>-|1>)/sqrt(2),
+  tau=t |+><+|+(1-t)|-><-|,
+  sigma_A=tau tensor d_c.
+
+Append any finite number k>=1 of spectators, with arbitrary fields
+beta_r in [0,B]. Require epsilon_(w,r)=-1 for every spectator r.
+The cold/spectator signs and all internal spectator signs are arbitrary;
+in particular the full original all-CAR system is included. For ANY
+positive trace-one rho satisfying P_S rho=sigma_A tensor D_S,
+and every real s in I=[25/17,25/8],
+
+  Phi_full,s(rho)>=Phi_A,s(sigma_A)
+       +A_s(B)(7B/8-5) sum_r z_r/(1+z_r)^2
+       >=57/2000000.                                     (22)
+
+There is no restriction on chi-square, relative norm, or the size of
+the off-diagonal spectator blocks beyond positivity. Faithful rho gives
+the original invertible input in (2); singular rho is covered only by
+the continuous extension of that same functional.
+
+Proof. This is an actual warm-classical anchor in XI.521.1 with smaller
+block mass t<=1/8, warm rotation p=1/2, and both cold conditionals d_c.
+Its low-mass estimate gives
+  Phi_A,s(sigma_A)>=57/(2*1000000),
+since the other terms in that estimate are nonnegative.
+
+Set Sigma=sigma_A tensor D_S. Lemma 2(ii) gives
+  Phi_full,s(rho)>=Phi_full,s(Sigma)-alpha D_rel(rho||Sigma).
+Here D_rel(rho||Sigma)=S(Sigma)-S(rho)<=S(D_S), even for singular rho.
+To prove the last bound, use the isometry that copies the spectator
+occupation label into an auxiliary register. The output joint state
+has entropy S(rho). Its old-system marginal is Sigma and its auxiliary
+marginal is the diagonal distribution of D_S, with entropy S(D_S).
+Araki-Lieb gives S(Sigma)-S(rho)<=S(D_S). No small-interaction estimate
+has been used.
+
+For every spectator, its active prefix P_r in (14) is Z_w times either
+I_c or Z_c. The optional cold factor commutes with d_c and contributes
+one to f_r. Warm Z exchanges |+>,|->, so
+
+  f_r=t^a(1-t)^theta+(1-t)^a t^theta
+      <=t^a+t^theta<=2 t^(8/25)<1/16,                     (23)
+
+because min(a,theta)>=8/25 on I, and
+2*(2^(-16))^(8/25)=2^(-103/25)<2^(-4).
+Also K/alpha=B[coth(Ba/2)+coth(Btheta/2)]>=2B. Lemma 3 consequently
+gives, writing w_r=z_r/(1+z_r)^2,
+  q_r/alpha >=(15B/8) w_r.
+
+For a single Gibbs spectator at field b=beta_r, its entropy is
+  H_r=log(1+exp(-b))+b/(1+exp(b)).
+Since w_r=exp(-b)/(1+exp(-b))^2,
+  log(1+exp(-b))/w_r<=(1+exp(-b))^2<=4,
+  [b/(1+exp(b))]/w_r=b(1+exp(-b))<=b+1<=B+1.
+Here log(1+u)<=u and b exp(-b)<=1 for b>=0 were used. Therefore
+  S(D_S)=sum_r H_r<=(B+5)sum_r w_r.
+Combining this with (15) and the full entropy debit leaves
+  sum_r q_r-alpha S(D_S)>=alpha(7B/8-5)sum_r w_r.
+Finally log 2>=1/2 by integration of 1/x on [1,2]; thus B>=6 and
+7B/8-5>=1/4>0. The anchor lower bound proves (22). QED.
+
+This is a stronger correlation statement for a more specific anchor
+and sign class than Theorem B. It fixes the entire spectator occupation
+dephasing, allows all positive coherences above it, and exploits an
+actual warm parity factor on every spectator jump. It does not remove
+that sign hypothesis. The small-budget theorem still applies to all
+cross signs and to the other anchors, including Theorem A's complex
+non-warm-classical states. The supplied note's conclusion is verified
+here; it has not received an independent outside review in this seat.
+
+9. EVIDENCE AND LIMITS
+
+Run: /opt/homebrew/bin/python3.12 -B check.py
+The checker uses only standard-library integer/rational arithmetic and
+reads the pinned source without mutation. It binds source bytes to the
+exact requested commit, records nearby-dec12 proof hashes, checks the
+rational constants, the complex triangle and discord commutator, all
+three-mode signed jump relations and their dephasing symmetries, and
+the rational correlated spectator matrix, its marginals, chi-square,
+and relative norm certificate. It records the supplied strengthening's
+source hash and checks its exact anchor and constant comparisons.
+At s=5/2 it also checks the four possible
+active spectator prefixes using rho_* powers represented by Q^3,Q^2,
+where Q=W diag(1,4,2,6)W^T. No eigenvalue numerics, optimizer, parameter
+scan or additional Oracle was used. The universal proofs above, not
+these finite substitutions, supply the continuum and arbitrary-mode
+quantifiers. inherited-check.json records the successful actual replay
+of #1290; evidence.json records this proposal's author-side checks.
+
+The proof closes a quantitative implication: a known strict signed
+active deficit can pay for coherent spectator correlations with an
+explicit dimension-independent relative budget. It does not close the
+zero-margin case at Gibbs by this debit bound, permit arbitrary inputs
+outside the fixed dephasing fibers, remove the all-CAR parity tax from the
+different realification embeddings, or supply invariance of these
+sectors along the exponent-changing semigroup. It does not solve
+Conjecture 3.14. There was no independent referee/Lean/kernel or official
+acceptance of the new claims in this seat.
+
+No worktree, repository change, build, download or temporary source copy
+was created. All persistent proof and evidence are in this seat's research
+directory. Only the explicitly required result envelope and completion
+sentinel are additionally published in the runner attempt directory.

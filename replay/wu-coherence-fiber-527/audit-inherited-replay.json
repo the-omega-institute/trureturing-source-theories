@@ -1,0 +1,28 @@
+{
+  "verdict": "PASS",
+  "independent_scalar": {
+    "partition": "256 equal closed cells on [1/8,1/2]",
+    "minimum_certified_floor12": "188368211/1000000000000",
+    "center_certified_floor12": "12343541/500000000000",
+    "ball_lipschitz_upper": "22086117/68"
+  },
+  "independent_matrix": {
+    "exact_cold_identity_exponents": [
+      "2",
+      "3",
+      "3/2",
+      "5/2",
+      "5/3",
+      "25/8",
+      "25/17"
+    ],
+    "signed_and_unsigned_traces_distinct": true,
+    "center_spectrum": [
+      "1/8833",
+      "32/8833",
+      "1024/8833",
+      "7776/8833"
+    ],
+    "coherent_discord_commutator_HS_squared": "46009089/780218890000000000000000000000"
+  }
+}

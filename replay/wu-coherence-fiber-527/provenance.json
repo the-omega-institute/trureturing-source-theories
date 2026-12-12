@@ -1,0 +1,12 @@
+{
+  "theory_pin": "c5a957637755ccb5119337671879ac03efc33e2c",
+  "files": {
+    "author-evidence.json": "88c31cccd772f8ccfdb868c6891ffc833bce6c0edbc60e2ff89d37f004951477",
+    "author-check.py": "070b677a72bd56f4bdaffb450d3d40348c471be5f37788b82e3561ba0fcf4aef",
+    "inherited-check.json": "5b583a197b33b8faa61db5540c4da636685bbfed260dc9c659dcbf8c61c944a4",
+    "unrestricted-spectator-coherence.txt": "2aa2e6978a21e8bd16bc1e512fe31ff7e47b554c9699da95af34bfbb7ef21493",
+    "replay.py": "55520e76743b768e10dc73ce4974626d0ee550bef2979973be9e28e431d74087",
+    "proof.txt": "2b87d8b67d2d686cc275e2da115c471d0da4c5d71268c870af16ab84ed46bb10"
+  },
+  "adaptation": "Original mathematical finite checks; portable Wu source/provenance plumbing and stdout-only report."
+}
