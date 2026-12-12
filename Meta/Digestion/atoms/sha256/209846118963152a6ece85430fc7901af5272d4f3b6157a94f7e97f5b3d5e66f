@@ -1,0 +1,10 @@
+## 1281. Provenance and scope
+
+The pressure and zero-penalty classification come from §§1276–1278. The pure retained-source bound comes from the independently reviewed ordinary proof cited in §1280. The variational interpretation also uses the existing Lean reducing-line theorem. The measured relative entropy recovery input is Sutter, Berta and Tomamichel, Theorem 4.1. [arXiv:1604.03023](https://arxiv.org/abs/1604.03023)
+
+The general faithful-optimizer coefficient and same-input environmental compression remain open. [Requests #1751](https://github.com/the-omega-institute/trureturing-requests/issues/1751)
+
+Author proof SHA-256 `988e91fcdb4e38f1df9c6229225b4bba58142d3272fbb4d1d1234aa551d9ecc0`.
+
+Independent audit SHA-256 `d8d841e7ba9ea3abfd608fa6a323f4a5774df1fd4cb6d419997440d74bf10596`.
+

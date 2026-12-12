@@ -1258,3 +1258,201 @@ iteration-audit/audit.txt SHA-256 `05f5e9a50250df12188502d39b5868c38a995db6f9b32
 boundary-audit/audit.txt SHA-256 `61c435b92994b70c78e0e62bd5b929c1c801cc228f21840cb9d12ca576f85896`.
 
 ## 追加锚（本行以下为增补区）
+
+## 1280. Ordinary Petz pressure near a reducing retained line
+
+**theorem 1280.1 (faithful strict witnesses and cross-block pressure bounds).** In the actual supported ordinary Petz problem with a retained qubit, every singular maximizer of the zero-penalty pressure obeys the coefficient-six inequality. Any strict pressure violation has a faithful optimizer and attains its value at a finite unpenalized retained field. When a retained line splits the joint support, the pressure has the dimension-uniform bounds below in terms of its sector Gibbs values, cross-block norm and environmental fidelity. The fidelity-dependent estimate is attained on an actual supported two-dimensional partial trace.
+
+Proof. The sector Gibbs weights give a second, exact entropy loss for the original partial trace. Its measured recovery inequality yields the stronger cross-block bound.
+
+```text
+Ordinary Petz pressure near a reducing retained line
+
+Use the finite supported partial-trace setting of Theory XXIV, §§1276–1278,
+at 0fd07b0e52c4ea17f89e5ec8194562f7f5a06328. Let S be the joint reference
+support, sigma be a density faithful on S, T be the supported partial trace
+onto a retained qubit, and Q=T(sigma)>0. Let R_sigma be the supported
+ordinary Petz channel. For a Hermitian contraction W on S, put
+H=W-T* R_sigma*(W), and fix t>=0. The zero-penalty source objective is
+    F(x)=t Tr xH-Delta(x)=Tr xK+S(x)-S(Tx),
+    K=log sigma-T*(log Q)+tH.
+Here Delta uses the actual marginal Tx, and S(x) denotes entropy. Put
+V=max_x F(x) on densities supported by the joint reference support.
+
+Suppose a retained line p and its orthogonal line split the joint support
+as S=S_0 direct sum S_1, with S_i=|i> tensor E_i for environmental subspaces
+E_i in the same ambient environment. In particular this hypothesis holds
+for every retained basis when sigma is faithful on the entire physical
+product. Both S_i are nonzero since Q>0. The tilted field K may have a
+nonzero cross block C=K_01. Write
+    v_i=log Tr exp K_ii,      g_i=exp(K_ii-v_i),
+    delta=||C||_infinity,   f=||sqrt(g_0)sqrt(g_1)||_1,
+where g_i denote environmental densities extended by zero. Write
+L(a,b,c)=(a+b)/2+sqrt(((a-b)/2)^2+c^2).
+
+1. The paired pressure estimates
+
+Uniformly in the dimensions, support ranks and reference eigenvalues,
+    V <= min{ L(v_0,v_1,delta),
+               log cosh(delta)+L(v_0,v_1,f tanh(delta)) }.           (1)
+There is also the more detailed one-variable upper bound
+    V <= max_(0<=p<=1) [p v_0+(1-p)v_1
+             +log(p A_0+(1-p) A_1+2 sqrt(p(1-p)) kappa)],          (2)
+where J is the Hermitian cross-block part of K, the blocks of exp J
+are taken on S_0 and S_1, and
+    A_i=Tr g_i (exp J)_ii,
+    kappa=|Tr (exp J)_10 Omega|,
+    Omega=int g_0^((1+is)/2) g_1^((1-is)/2) beta(s) ds.
+Here beta is the probability weight of the universal averaged rotated
+Petz map, in its rotation parameter s. Powers have their supported
+meaning, including ambient zero eigenvalues. The choice of sign of s
+is immaterial for the symmetric weight. The operator Omega maps E_1
+to E_0, so its displayed trace is well-defined even if the two
+environmental supports differ.
+
+Proof. For any x let P=Tx, p=P_00, and let x_d and P_d be the diagonal
+parts. If p=0 or 1, positivity sets the cross block of x to zero and the
+corresponding Gibbs variational principle gives exactly the bound v_i.
+Assume 0<p<1. Put
+    G_p=p |0><0| tensor g_0+(1-p)|1><1| tensor g_1.
+This is faithful on S, with TG_p=P_d and with the actual diagonal
+weights of x. Direct expansion on these supports gives the identity
+    F(x)=p v_0+(1-p)v_1+Tr xJ-D(x||G_p)+D(P||P_d).                (3)
+The last two terms are minus the true Umegaki loss for the same T.
+They have nonpositive sum by data processing. Positivity of x gives
+||x_01||_1<=sqrt(p(1-p)), for instance by factorizing x=AA* and applying
+Schatten Hölder to its two row blocks. Therefore the first bound of (1)
+follows by maximizing p v_0+(1-p)v_1+2delta sqrt(p(1-p)), the
+Rayleigh value of a real symmetric 2x2 matrix with nonnegative
+off-diagonal.
+
+For the second bound use the universal strengthened data-processing
+inequality with measured relative entropy
+    D(x||G_p)-D(P||P_d) >= D_M(x||Y),
+where Y is the averaged rotated Petz return of P for the reference G_p.
+This is Sutter–Berta–Tomamichel, Multivariate trace inequalities,
+arXiv:1604.03023, Theorem 4.1, in the finite supported convention.
+The same input is used in Theory I §97 with Yang v2, Theorem II.2.
+Every rotated map sends P_d to G_p, and its explicit formula sends
+the off-diagonal entry P_01 to
+    P_01 g_0^((1+is)/2) g_1^((1-is)/2).
+Indeed the powers of the two actual scalar weights cancel against the
+retained inverse powers in the rotated formula. The terms involving
+E_i are the ambient block of the identity environment map restricted
+to the two subspaces. Thus Y has diagonal blocks p g_0 and (1-p)g_1
+and cross block P_01 Omega. No recovery against the original
+sigma is substituted in F or H.
+
+Measure the spectral projections of J on x and Y. For their probabilities
+a_j,b_j and eigenvalues lambda_j, the classical Gibbs inequality gives
+    Tr xJ-D_M(x||Y) <= sum a_j lambda_j-D(a||b)
+                      <= log sum b_j exp lambda_j.
+The formula remains true if some b_j vanish by the extended convention
+for D. Expanding the trace of Y exp J and using |P_01|<=sqrt(p(1-p))
+gives (2). The diagonal blocks of exp J are respectively
+cosh sqrt(CC*) and cosh sqrt(C*C), so A_i<=cosh delta. Its cross block
+has norm <=sinh delta. Each matrix in the integral defining Omega
+has trace norm f by its left and right imaginary powers on supports.
+Consequently kappa<=f sinh delta. The logarithm in (2) is bounded by
+    log cosh(delta)+2 f tanh(delta) sqrt(p(1-p))
+using log(1+u)<=u. Maximize by the same Rayleigh argument to get (1).
+The endpoints of (2) are legitimate upper bounds by A_i>=1.
+All constants use actual supported quantities from a single field K.
+
+2. Consequences for the original coefficient-six question
+
+The existing pure retained-source estimate at actual reference Q is
+    e(x)^2 <= c_p(Q) Delta(x),
+    c_p(Q)=12/(2+gamma_Q),   gamma_Q=(ell/2)/sinh(ell/2),
+    ell=log(q_max/q_min),
+with the value at ell=0 by continuity. The source predicate requires
+Tx to be pure and no other restriction on the supported joint source.
+Use the independently approved ordinary proof
+petz-pure-retained-sharp-six-next-proof.txt (SHA-256
+970ec3a2b0d162bd6882377cb0388f2b6411224d64a7bb9c82963dd668993a32),
+and the support and sharpness records in goal.json
+petz_pure_retained_qubit_sharp_six_20261122. The main Lean
+QubitGibbsDeficit.ordinary_petz_reducing_supporting_line gives the
+compatible reducing variational formulation. The displayed sharp
+spectral bound is imported here at its ordinary proof status.
+
+Each actual sector Gibbs state has pure marginal. Trace duality
+and square completion give
+    v_i <= c_p(Q) t^2/4.
+Thus both margins m_i=(3/2)t^2-v_i are nonnegative, strictly positive
+when t>0. In particular every reducing K with delta=0 excludes pressure
+above (3/2)t^2. By XXIV §1278 every singular maximizing source for the
+zero-penalty problem lies in that case. Hence any strict pressure
+violation has only faithful maximizing sources and the finite
+unpenalized retained pressure attains it. The positive penalty is
+unnecessary for this strict-excess reduction.
+
+More generally each of the following conditions suffices at this
+physical reference, witness, tilt, and retained split:
+    delta^2 <= m_0 m_1,                                            (4)
+or
+    m_i >= log cosh(delta) for i=0,1 and
+    f^2 tanh(delta)^2 <= (m_0-log cosh(delta))(m_1-log cosh(delta)).
+                                                                    (5)
+These are precisely the positive-semidefinite tests for (1) at level
+(3/2)t^2. They also bound every positive-penalty source objective since
+the added term is minus epsilon D(x||sigma). In (4), one may use only
+the lower margin (6-c_p)t^2/4 for the higher-pressure sector and the
+actual pressure gap v_high-v_low for the other sector. For an actual
+input pair with e=||rho-R_sigma(P)||_1>0, set W to its residual sign
+and t=e/3. If a split satisfies (4) or (5), then
+    (e/3)e-Delta <= V <= (3/2)(e/3)^2
+and the original finite-pair e^2<=6Delta follows. This uses the actual
+recomputed benchmark at the original sigma and P. Uniformity of the
+inequality requires no positive lower bound on q_min or g_i. The
+criterion itself depends on these quantities through sectors and
+the available margins.
+
+3. An attaining physical example and a separation of the tests
+
+Take two orthogonal environmental unit vectors u,v and joint support
+spanned by |0> tensor u and |1> tensor v. Let sigma be diagonal with
+weights q,1-q, 0<q<1, and W exchange these two vectors. T erases the
+off-diagonal in this supported two-dimensional system, Q is the stated
+diagonal, and R_sigma*(W)=0. Thus K=tW on S, both v_i=0, delta=t,
+and f=0. For x=(I+tanh(t)W)/2 on S, its actual marginal is I/2 and
+F(x)=log cosh(t), by the two-dimensional Gibbs identity. Consequently
+the refined bound in (1) and (2) is attained for every finite t.
+For 0<t<2/3, condition (4) fails since t>(3/2)t^2, whereas (5) holds
+since log cosh(t)<=t^2/2. This verifies that the improvement by
+environmental distinguishability occurs for the actual Petz pressure,
+not only for an arbitrary external generator.
+
+The separation persists on faithful product supports. Take
+sigma=diag(q,1-q) in the retained basis with conditional environmental
+densities g_0=diag(1-h,h), g_1=diag(h,1-h) in the environmental basis
+(u,v), and 0<h<1/2. Use W as the same exchange on the two-dimensional
+span and zero elsewhere, a Hermitian contraction. The ordinary
+R_sigma*(W) still vanishes since the environment cross matrix has zero
+weighted trace. Then delta=t and v_i=0 as before, while
+f=2 sqrt(h(1-h)). For any fixed 0<t<2/3 choose h small enough that
+log cosh(t)+f tanh(t)<(3/2)t^2. The strict gap in both tests
+persists under small perturbations of the faithful joint reference
+by ordinary finite-matrix continuity, including perturbations with a
+nonzero retained off-diagonal in this basis. The singular example
+already gives the exact sharp quadratic correction log cosh(t).
+
+Scope. This settles the singular-maximizer branch of the sharp
+coefficient problem and supplies quantitative criteria for the
+coupled branch. General faithful optimizers that fail both criteria
+and actual same-input environmental compression remain open.
+```
+
+$\square$
+
+## 1281. Provenance and scope
+
+The pressure and zero-penalty classification come from §§1276–1278. The pure retained-source bound comes from the independently reviewed ordinary proof cited in §1280. The variational interpretation also uses the existing Lean reducing-line theorem. The measured relative entropy recovery input is Sutter, Berta and Tomamichel, Theorem 4.1. [arXiv:1604.03023](https://arxiv.org/abs/1604.03023)
+
+The general faithful-optimizer coefficient and same-input environmental compression remain open. [Requests #1751](https://github.com/the-omega-institute/trureturing-requests/issues/1751)
+
+Author proof SHA-256 `988e91fcdb4e38f1df9c6229225b4bba58142d3272fbb4d1d1234aa551d9ecc0`.
+
+Independent audit SHA-256 `d8d841e7ba9ea3abfd608fa6a323f4a5774df1fd4cb6d419997440d74bf10596`.
+
+## 追加锚（本行以下为增补区）
