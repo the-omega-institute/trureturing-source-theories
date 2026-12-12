@@ -1,0 +1,82 @@
+**theorem 104.1 (pre-seed common-prior late-cone lower bound).** Fix $q\ge2$, $m=2q-2$ and the physical family of §99. For each fixed finite diameter $M_0>0$, there are $S_0,c,C,\epsilon_0>0$ and one prior on an interior box of genuine positive $q$-node laws, independent in normalized coordinates of policy, seed and $\epsilon$, such that every measurable causal policy of at most $m$ exact reads, all lying on every transcript in some $[S,S+M_0]$ with $S\ge S_0$, has Bayes expected absolute error at least $c\epsilon$. The minimax order is $\Theta(\epsilon)$. The interval may depend on the transcript, with no upper bound on $S$ and no minimum age separation.
+
+The same conclusions hold for a fixed sufficiently small relative cone
+
+$$
+s_{\min}\ge S_0,\qquad s_{\max}\le(1+\eta)s_{\min}. \tag{104.1}
+$$
+
+In particular one may take $0<\eta\le g/(8m)$ for the fixed box gap $g$ defined below. The diameter may diverge linearly in $s_{\min}$. In a general policy, the Bayes-error contribution on good cluster or cone transcripts is at least $c\epsilon$ times the prior-and-seed probability of the good event together with the fixed early-coordinate interior condition specified in the proof. The latter condition cannot be omitted. Each lower bound holds for every fixed private seed before averaging it.
+
+Proof. Write the law as earlier nodes $x_1<\cdots<x_n<b$, $n=q-1$, with weights $w_i$ and last mass $1-\sum_iw_i$. Choose a compact rectangular box in $(w_i,x_i,b)$ inside $(0,1)$ with all masses and node gaps bounded below. Choose it so $g=b_--x_+>0$, where $b_-$ is the lower endpoint of the final-node interval and $x_+$ the largest possible earlier node. Use the uniform box prior. Fix a smaller early-coordinate product box strictly inside it, leaving a positive boundary margin; the full final-node interval remains available. This is the early-coordinate interior condition.
+
+Simulate repeats from stored answers, padding with distinct unused ages after the old policy if needed. On a good cluster history fillers can be chosen from $[s_{\min},s_{\min}+M_0]$; on a cone history use $[s_{\min},(1+\eta)s_{\min}]$. Countable dense lists give measurable unused choices. For no original reads choose a fixed legal interval. Exactly $m$ distinct reads therefore suffice; the original estimator may ignore extras. A good event determined by the original transcript stays observable in the padded transcript.
+
+We first justify conditioning under merely measurable adaptation. For every fixed distinct age list, every prefix observation map has full row rank on the positive-law parameter box. To see this add the mass row and allow unnormalized weights and all $q$ node locations. A row relation gives an exponential polynomial with the corresponding distinct exponents, including zero, having double zeros at all $q$ nodes. A nonzero sum of $r$ distinct exponentials has at most $r-1$ zeros counted with multiplicity: divide by its first exponential, differentiate and induct using Rolle. The claimed relation is impossible. Restricting to mass one removes exactly the mass row.
+
+Fix a seed. Coarea first disintegrates the prior onto the first observation fibre. On each fixed past the next age is fixed; apply coarea on that previous smooth fibre. Gram–Schmidt identifies the product of successive inverse tangential Jacobians with the inverse normal Jacobian of the fixed final list. Intermediate normalizing factors depend only on that history and cancel from final conditional density ratios. These conditional kernels are measurable: use a countable parameterized submersion atlas with the fixed-time list as an additional Euclidean parameter, integrate Borel densities, and patch on a disjoint Borel refinement. Consequently, for almost every transcript, in any graph chart solving for the $m$ earlier coordinates and leaving $b$, the conditional density in $b$ is proportional to
+
+$$
+\frac{\text{prior density}}{|\det D_{(w,x)}(F(s_1),\ldots,F(s_m))|}. \tag{104.2}
+$$
+
+The graph surface factor cancels the corresponding coarea factor. A fixed-age invertible divided-difference output transformation multiplies this determinant by a fibre-constant factor. This argument takes no derivative of the age-selection rule and makes no pointwise assertion about conditioning on a null transcript.
+
+Fix a good padded transcript with an actual point in the smaller earlier-coordinate box. Put $S=\min_j s_j$, sort $t_j=s_j-S\in[0,M]$, and transform the readings to the successive divided differences of $F(S+t)$. With $h$ of lemma 103.1 these outputs are
+
+$$
+\sum_iw_ie^{-Sx_i}h(x_i)+(1-\sum_iw_i)e^{-Sb}h(b).
+$$
+
+Denote the interior point by $(w^0,x^0,b^0)$, and put $A_i^0=w_i^0e^{-Sx_i^0}$. Use scaled coordinates
+
+$$
+y_i=w_ie^{-Sx_i}-A_i^0,\qquad v_i=A_i^0(x_i-x_i^0).
+$$
+
+The exact output at arbitrary $b$ is
+
+$$
+\sum_i(A_i^0+y_i)h(x_i^0+v_i/A_i^0)
++e^{-Sb}\left[1-\sum_i(A_i^0+y_i)e^{S(x_i^0+v_i/A_i^0)}\right]h(b). \tag{104.3}
+$$
+
+For bounded $M\le M_0$, lemma 103.1 gives a uniformly invertible paired derivative matrix $L_0=(h(x_i^0),h'(x_i^0))$. In a ball $\|(y,v)\|\le C'e^{-Sb_-}$ the relative increments are $O(e^{-Sg})$. The early derivative differs from $L_0$ by $O(e^{-Sg})$, and the tail derivative is $O((1+S)e^{-Sg})$. The residual at zero after changing $b^0$ to any $b$ in its full interval is $O(e^{-Sb_-})$. Multiplying by $L_0^{-1}$ gives a contraction in that ball, for $C'$ large and then $S_0$ large. The margin of the smaller box ensures that all solutions stay inside the original earlier-coordinate box. The exact fibre graph therefore exists throughout the full $b$ interval. Its scaled $b$ derivative is $O((1+S)e^{-Sb_-})$, and its physical coordinate derivatives are $O((1+S)^2e^{-Sg})$.
+
+For the relative cone let $M\le\eta S$ and use instead the ball of radius $C'B(M)e^{-Sb_-}$. Relative increments are $O(B(M)e^{-Sg})$. The early derivative error is bounded by $C(1+M)^2B(M)e^{-Sg}$ and the tail derivative by $C(1+S)e^{-Sg}$, since $SB(M)e^{-Sg}$ is small. After multiplication by $L_0^{-1}$ the errors are bounded by a polynomial in $S,M$ times
+
+$$
+e^{-Sg+2mM}\le e^{-3Sg/4}\quad\text{if }\eta\le g/(8m).
+$$
+
+The center residual is still $O(e^{-Sb_-})$ because $h$ is bounded. The same contraction works for all large $S$, uniformly in the age gaps. Its scaled derivative in $b$ is bounded by $CB(M)(1+S+M)e^{-Sb_-}$; in physical coordinates it is bounded by
+
+$$
+CB(M)(1+S+M)^2e^{-Sg}, \tag{104.4}
+$$
+
+still exponentially small. Thus this graph exists in both cases.
+
+It is the complete prior fibre. At any fixed $b$, subtract two candidate laws: their difference is supported on at most $2(q-1)+1=m+1$ nodes and annihilates mass and all $m$ exponentials. The Chebyshev evaluation matrix on those nodes is full column rank, by the same zero count (or by adding nodes to a square matrix). Thus the two laws coincide. There is exactly the graph already constructed, with no missing distant branch.
+
+For conditional mass compare determinants along this graph. The Jacobian from physical earlier coordinates to $(y,v)$ has exact absolute determinant
+
+$$
+\prod_i A_i^0e^{-Sx_i}.
+$$
+
+The normalized matrix $L_0^{-1}D_{(y,v)}$ of (104.3) stays within a fixed small neighborhood of the identity. Its determinant has bounded ratios on the graph. The factor $\det L_0$, although possibly tiny, cancels from ratios. So do the fixed $A_i^0$, while $S|x_i-x_i^0|$ is uniformly small, also in the cone by (104.4). Thus the physical determinant in (104.2) has bounded ratios. Under the uniform prior the conditional density of $b$ is bounded above and below by fixed multiples of uniform density on its full interval. In particular two fixed separated subintervals each carry conditional probability bounded below.
+
+Let $f_\epsilon(x)=(a+\epsilon x)^{-1}$. Along the graph,
+
+$$
+\frac{dR_\epsilon}{db}
+=-\frac{\epsilon(1-\sum_iw_i)}{(a+\epsilon b)^2}
++\sum_iw_i'[f_\epsilon(x_i)-f_\epsilon(b)]
++\sum_iw_ix_i'f_\epsilon'(x_i). \tag{104.5}
+$$
+
+Normalization is essential: every weight term has the difference in brackets and hence an $\epsilon$ factor. By (104.4), or its bounded-diameter version, the corrections are $\epsilon$ times an exponentially small polynomial factor. Increase $S_0$ so they are less than half the uniformly negative direct tail derivative. The target then differs by at least $c\epsilon$ across the two separated $b$ intervals. Pairing their positive conditional masses shows that any transcript-based real estimate has conditional expected absolute error at least $c'\epsilon$.
+
+This holds on every good transcript whose fibre contains an early-coordinate interior point, for almost every transcript in the conditional sense above. Integrating gives at least $c\epsilon$ times the probability of the good event together with the actual early-coordinate interior condition; the event of a fibre having such a point contains that joint event. In the restricted experiment every transcript is good, so this probability is the fixed positive prior mass of the smaller early box. Average over the independent seed. Finally the no-query midpoint of $[1/(a+\epsilon),1/a]$ gives uniform $O(\epsilon)$ error on the entire physical family, proving the matching upper and the stated minimax order. All readings in (104.3) remain exact. $\square$
+

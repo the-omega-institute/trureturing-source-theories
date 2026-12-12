@@ -1,0 +1,70 @@
+**theorem 102.1 (one or two arbitrary late reads and two-band minimax).** Fix $q\ge3$. There exist $0<S<T<\infty$ and $c,C,\epsilon_0>0$ such that the following hold for $0<\epsilon<\epsilon_0$ within §99's positivity cutoff. For $\ell=1,2$, $k=m-\ell$, policies with at most $k$ reads in $(0,S]$ and at most $\ell$ reads in $[T,\infty)$, and no other reads, have minimax expected absolute error
+
+$$
+\Theta(\epsilon^{2k+1})=\Theta(\epsilon^{4q-3-2\ell}). \tag{102.1}
+$$
+
+The same order holds when exactly those counts are mandatory and all late ages must exceed any prescribed finite lower function $L(\epsilon)\to\infty$. For $q=3$ the exponents are $7$ and $5$. If instead at most $m$ total reads are allowed in the two bands and at most two are late, the minimax order is $\Theta(\epsilon^D)$. The same prior $\pi$ of lemma 100.1 proves all lower bounds for every fixed private seed. For the latter class there are measurable numerical-history volumes $\alpha_\ell(\xi)\ge0$, $\sum_{\ell=0}^2\alpha_\ell=1$, such that every policy satisfies
+
+$$
+\int|\widehat R_\xi-R_\epsilon|d\pi
+\ge c\left(\alpha_0(\xi)\epsilon^D+\alpha_1(\xi)\epsilon^{D-2}
++\alpha_2(\xi)\epsilon^{D-4}\right). \tag{102.2}
+$$
+
+Consequently Bayes risk at most $C_0\epsilon^D$ implies $\mathbb E_\xi\alpha_1\le C_1\epsilon^2$ and $\mathbb E_\xi\alpha_2\le C_1\epsilon^4$. These volumes are defined in the proof; they are not the full physical probabilities of late-read events. There is no age regularity, numerical ordering, maximum age or minimum separation assumption beyond measurable causality and membership in the stated bands.
+
+Proof. First remove repeats and stops without depriving the estimator of any original information. Simulate a repeated request from its stored exact answer, query an unused age in that band and ignore its answer for the old simulation. After stopping, pad to the prescribed counts. Measurably choose unused ages from fixed countable lists, using lists above the prescribed finite lower bound if necessary. In the total-budget class preserve the original late count and pad only with small reads until there are $m$ distinct ages. Make the rule band- and budget-respecting on all numerical histories by a deterministic fallback on illegal histories. Lower bounds for these more informative augmented policies imply those for the originals.
+
+Fix seed and a full transcript of type $\ell$ and $k=m-\ell$ small ages, so all ages are fixed. Set $n=k+1$, $f(x)=(a+\epsilon x)^{-1}$. Let $h\in\operatorname{span}(1,e^{-s_1x},\ldots,e^{-s_kx})$ match the jets of $f$ at $0$ through order $k$; the distinct-age Vandermonde is invertible. The integral of $h$ is constant on the full exact transcript fibre, including its late constraints. With $\partial=\partial_x$ write
+
+$$
+\mathcal L=\partial\prod_{i=1}^k(\partial+s_i)=\sum_{j=1}^n A_j\partial^j,\quad A_n=1,
+\qquad \mathcal Lf=\frac{P(x)}{(a+\epsilon x)^{n+1}},
+$$
+
+$$
+P(x)=\sum_{j=1}^n A_j(-1)^jj!\epsilon^j(a+\epsilon x)^{n-j}
+=\sum_{h=0}^kp_hx^h.
+$$
+
+Exactly $P(-a/\epsilon)=(-1)^nn!\epsilon^n$. Thus $N=\max_h|p_h|\ge c\epsilon^{n+k}=c\epsilon^{2k+1}$. This evaluates a polynomial, not an input law outside its physical interval. For $J_sg(x)=\int_0^xe^{-s(x-u)}g(u)du$, the residual has zero first $n$ initial jets and satisfies
+
+$$
+f-h=J_0\prod_iJ_{s_i}\mathcal Lf
+=a^{-n-1}\sum_{h=0}^kp_h\frac{h!}{(h+n)!}x^{h+n}
++O((S+\epsilon)N). \tag{102.3}
+$$
+
+Indeed the commuting Volterra factors have norms at most $1$, and $\|J_s-J_0\|\le s$ on $C[0,1]$. Telescoping costs $O(SN)$; replacing the denominator by $a^{-n-1}$ costs $O(\epsilon N)$. The bounds are uniform in colliding small ages and do not bound interpolation coefficients.
+
+At ideal moment and anchor coordinates $y,A$ equal to the inner numerical outputs, the integral of the polynomial part is
+
+$$
+G_{y,A,p}(\kappa)=a^{-n-1}\sum_{h=0}^kp_h\frac{h!}{(h+n)!}M_{h+n}(y,A,\kappa).
+$$
+
+Lemma 100.1 makes the highest nonzero indexed summand have the uniquely highest degree in $\kappa$, with nonzero leading coefficient. Hence the combination is nonconstant. The distance to constants in $L^1(K_\ell)$ is continuous in the compact parameters $y,A$ and coefficient vectors normalized by $N=1$. Its minimum is strictly positive:
+
+$$
+\inf_b\int_{K_\ell}|G_{y,A,p}(\kappa)-b|d\kappa\ge c_*N. \tag{102.4}
+$$
+
+On the actual exact fibre of lemma 101.1, moments and anchors differ by $O(S+1/T)$ from the ideal ones, with the same $\kappa$. Smoothness of higher moments changes this integral by at most $C(S+1/T)N$. The remainder in (102.3) costs $C(S+\epsilon)N$ in $L^1$. Choose $S$ small, then $T$ large, then $\epsilon_0$ small so the combined error is at most $c_*N/2$, in all three charts. The estimate and $\int h\,d\nu$ are constants on the exact fibre. Its integrated absolute error is therefore at least $cN\ge c\epsilon^{2k+1}$. Lemma 101.1 gives the same lower bound integrated on any measurable subset of the inner output box, times that subset's numerical volume. Errors are relative to $N$, so there is no hidden relation between $\epsilon$, late ages or their gaps.
+
+Here is common-prior branch accounting for arbitrary discontinuous switching. Feed $u\in[0,1]^m$ recursively to the padded policy at fixed seed. At stage $j$, let the policy select its age from the reconstructed exact past. If this is the $i$th small read, assign its $Y_i$ by affine parametrization of $I_i$ using $u_j$; assign the first late $Z$ from $L_1$ and the second late $W$ from $L_2$. Invert (101.1) to recover the new raw answer and continue. This measurable simulation partitions the cube into finitely many type sets $A_\sigma$. Each is a parametrization of genuine exact histories for every $\kappa\in K_\ell$ in its own chart, by lemma 101.1. On each pattern the affine output-volume factor is a positive constant, uniformly bounded below over the finitely many patterns. Set
+
+$$
+\alpha_\ell(\xi)=\left|\bigcup_{\sigma:\,\ell\ {\rm late}}A_\sigma\right|.
+$$
+
+The physical preimages for distinct patterns are disjoint; their densities all come from the same $\pi$. Summing the preceding fibre lower bounds proves (102.2), since $2k+1=D-2\ell$. Tonelli averages over any independent seed. In the fixed-count classes every augmented pattern has that $\ell$, proving (102.1)'s lower bounds. In the total-budget class the right side is at least $c\epsilon^D$. The volume penalties follow directly from (102.2). Only selected chart subregions are integrated; the rest of the actual risk is nonnegative. Their prior masses are comparable to their numerical volumes, without identifying these volumes with probabilities for the whole experiment.
+
+For matching uppers use positive Radau quadrature, valid for every integer $k\ge0$, including odd $k$. Let $P_k$ be monic and orthogonal for $te^{-at}dt$ on $[0,\infty)$. Its roots $t_1,\ldots,t_k$ are distinct and positive: fewer than $k$ sign-changing roots in the support would yield a lower-degree product whose product with $P_k$ has fixed nonzero sign, contradicting orthogonality. Add $t_0=0$. Interpolation and division by $tP_k$ show exactness through degree $2k$. Each weight is positive by applying exactness to the square of its degree-$k$ Lagrange cardinal polynomial. For $k=0$, take only $t_0=0,w_0=1/a$. Since
+
+$$
+R_\epsilon=\int_0^\infty e^{-at}F(\epsilon t)dt,
+$$
+
+the estimator $\sum_{i=0}^kw_iF(\epsilon t_i)$ has uniform error $O(\epsilon^{2k+1})$. Expand $e^{-\epsilon tx}$ through degree $2k$; for $t,x\ge0$ the remainder is at most $(\epsilon tx)^{2k+1}/(2k+1)!$. The required weighted moment is finite and the quadrature has fixed nodes. For small $\epsilon$ its $k$ queried normalized ages lie in $(0,S]$. Ask any mandatory late reads at distinct finite ages beyond $\max\{T,L(\epsilon)\}$ tending to infinity, and ignore their answers. In the total-budget class choose $k=m$ and no late reads. This proves all uppers on all laws with at most $q$ nodes in $[0,1]$, while the lower witnesses are genuine interior $q$-node physical laws. $\square$
+
