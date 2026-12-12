@@ -1,0 +1,277 @@
+VERDICT: APPROVE
+
+Audited file: ../wu/proof.txt, 167 lines.
+SHA-256: c3ece363e2d9bbab10f7291b6b4520188909fd18f4ce605d5facef46be82c8cf
+Theory comparison pin: 8d87be68f9f2ed17b8799411fafba68c58151c61.
+Date: 2026-12-12.
+
+The stated sufficient-sector theorem and its displayed lower bound (A)
+are correct. No mathematical repair is required. The proof applies to
+arbitrary complex joint density matrices subject only to the displayed
+condition on their actual first marginal, with the stated physical sign
+restriction. Its radius R(B)>0 is independent of s and mode count, for
+each B in [0,infinity). This includes B=0 and every positive finite B.
+The cap-dependent radius is not claimed uniform over unbounded B.
+
+1. Exact target and source normalization
+
+Read, using git show at the specified immutable pin, Theory XI
+WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_XI.md,
+especially §§501, 511 and 527-533; also
+WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md,
+especially §§2-4, Lemma 3.1, Lemma 4.3, §10 and Lemma 11.1.
+These files are under docs/develop/theory/ContextualSpacetimeQuantum/.
+The retained Wu source record was also read at this pin:
+docs/develop/wu-real-exponents-20261203/
+nontracial-ou-primary-source-check-20261117/source-evidence.json.
+
+With e=|0><1|, d_j=diag(1,z_j)/(1+z_j), z_j=exp(beta_j), and the
+actual ordered signed jumps, the proposal's lines 48-50 agree term
+for term with XI (501.2) and (511.3). In particular the two mixed
+coefficients are z_j^a and z_j^theta, and the prefactor is
+K/[2(1+z_j)], with K=1/(a theta). No parity sign or factor of two
+has been dropped.
+
+For G=D^(1/(2s)), M=GXG, T=Tr M^s, rho=M^s/T, the original
+homogeneous deficit is exactly
+  T [sum_j E_j(rho) - A_s(B) D_rel(rho||D)].
+This includes both -T log T and -Tr(M^s log D). Conversely every
+faithful density gives the original positive invertible input
+  X=D^(-1/(2s)) rho^(1/s) D^(-1/(2s)),  T=1.
+Thus the conclusion is about actual Wu (3.54), with coefficient
+(3.55), in the displayed sector. Singular densities are the continuous
+extension of this functional, as the proof explicitly states.
+
+The common density rho is fixed as s varies. Its corresponding physical
+observable X depends on s. The proof says this explicitly at lines
+154-156; it does not assert that one fixed X has the marginal condition
+at every exponent.
+
+2. Occupation dephasing, entropy, and the one-qubit budget
+
+Lieb joint concavity applies to each
+  Tr(A^r J B^(1-r) J*),  0<r<1,
+on arbitrary complex positive matrices. Setting A=B=rho makes the
+negative mixed terms convex; the pure terms are affine. Every spectator
+occupation Z conjugation takes each literal signed jump to plus or minus
+itself, so each E_j(rho)>=E_j(Sigma). This is an energy assertion,
+not an unsupported monotonicity assertion for the full deficit.
+
+Write Sigma=sum_x w_x sigma_x tensor |x><x|. Dephasing preserves
+rho_w=sum_x w_x sigma_x exactly. Its entropy identity is
+  D_rel(rho||D)=D_rel(Sigma||D)+S(Sigma)-S(rho).
+For the isometry V=sum_x P_x tensor |x>, the old-system marginal
+is Sigma. The copied-register marginal is diag(w): its x,y entry
+is Tr(P_x rho P_y), which vanishes for x!=y. The joint entropy
+is S(rho), so Araki-Lieb gives S(Sigma)-S(rho)<=H(w).
+The direct-sum expression is
+  D_rel(Sigma||D)
+    =sum_x w_x D_rel(sigma_x||d_w)-H(w)
+       +sum_x w_x[-log d_x^G].
+The two H(w) terms cancel in the required upper bound. Hence (B)
+is valid for arbitrary correlated occupation laws and arbitrary joint
+coherences. It does not replace cross entropy by Gibbs entropy or
+assume a product occupation law for rho.
+
+Since the first jump is e_w tensor I, homogeneity a+theta=1 gives
+  E_w(Sigma)=sum_x w_x E_w(sigma_x).
+Wu v1 Theorem 3.1 states the sharp qubit p-LSI for EVERY real
+1<p<infinity, with constant
+  pp' sinh(h/p) sinh(h/p') / [2h sinh h].
+Take p=s, h=beta_w/2, and interchange its two occupation basis
+states. Its reference becomes diag(1,exp(beta_w))/(1+exp(beta_w)),
+and its generator becomes exactly 2(K_e+z_w K_e*)/(1+z_w).
+Its constant is A_s(beta_w), in the same K/4 energy normalization.
+The theorem concerns positive complex qubit observables, so the
+Gibbs congruence covers every faithful complex qubit density.
+Continuity covers zero ranks and beta_w=0 at each fixed real s.
+These are also the substitutions stated in pinned Lemma 4.3;
+pinned Lemma 11.1 explicitly includes beta=0 and singular qubits.
+
+The reciprocal coefficient formula and the increase of x coth x
+give A_s(beta_w)>=A_s(B). Relative entropy is nonnegative. Thus
+the weighted first-mode energies pay alpha times the ENTIRE first
+term of (B), even when individual conditional warm states have
+no polarization at all. No unproved multiqubit tensorization is used.
+
+3. Weighted block trace and physical signs
+
+Fix a later mode r. After occupation dephasing, group the other
+spectator occupations into x and use unnormalized warm blocks
+M_{x,0},M_{x,1}. The actual jump in a context is a scalar sign
+times Z_w tensor e_r. All other parity factors occur twice and
+cancel, whereas Z_w remains. The linear braces sum to
+  D_r=z p_{r,0}+p_{r,1}.
+The mixed braces sum exactly to
+  F_r=sum_x {Tr[(z M_{x,0})^a Z M_{x,1}^theta Z]
+                +Tr[(z M_{x,0})^theta Z M_{x,1}^a Z]}.
+Consequently
+  E_r(Sigma)=K [D_r-F_r]/[2(1+z)].
+The occupation probabilities here are the actual marginals of rho,
+because the dephasing preserves them. This checks the orientation,
+both thermal powers, context masses, and the sign cancellation.
+
+The sign assumption is essential to this proof: each later jump must
+contain Z_w. Signs among later modes are arbitrary. This includes
+the entire ordered CAR class but does not assert arbitrary signs
+between w and later modes. No ordering of beta_w relative to the
+other fields is needed, apart from membership in [0,B].
+
+4. Pinching direction and the global marginal bound
+
+For an equatorial complex unit v, v and Zv are orthogonal. Let P be
+rank-one pinching in this basis. Joint concavity and simultaneous
+unitary invariance give
+  Tr(X^a Y^theta)<=Tr[(P X)^a(P Y)^theta].
+Apply this to X=z M_{x,0}, Y=Z M_{x,1} Z. Because Z exchanges
+the two projections, the scalar terms are exactly those in lines
+96-98. Thus pinching is used in the correct upper-bound direction
+for the overlaps. No warm pinching of the actual density, entropy,
+or physical deficit is assumed. This avoids a density-pinching
+minimum claim of the kind obstructed in XI §§517-520.
+
+Put b_{x,i}=<Zv|M_{x,i}|Zv> and c_{x,i}=<v|M_{x,i}|v>.
+For the terms whose bad factor has exponent a, use the concatenated
+lists
+  bad:  (z b_{x,0}, b_{x,1}) over all x,
+  good: (c_{x,1}, z c_{x,0}) over all x.
+Their totals are q D_r and (1-q)D_r, respectively. Holder therefore
+bounds this group by D_r q^a(1-q)^theta. The other group gives
+D_r q^theta(1-q)^a. This proves (C), including vanishing blocks.
+
+Moreover sum_{x,i} b_{x,i}=eps exactly. Since z>=1 and D_r>=1,
+  0<=q=(z sum_x b_{x,0}+sum_x b_{x,1})/D_r
+       <=z eps<=exp(B) eps.
+This is the decisive marginal-only step. The proof does not infer
+that b_{x,i}/Tr M_{x,i} is small for every nonzero block. Rare
+conditional blocks may be entirely in the bad line, and complex
+conditional coherences remain arbitrary.
+
+5. Exact coefficient and one radius for every real s>1
+
+For B>0, hyperbolic addition gives exactly
+  C_s(B)=K/(2 alpha)
+        =(B/2)[coth(aB/2)+coth(theta B/2)].
+Convexity of coth gives C_s(B)>=C(B)=B coth(B/4).
+The inequality coth x>=1/x gives C_s(B)>=K, and
+  K=1/[m(1-m)]>=1/m.
+At B=0, C_s(0)=K>=4=C(0). These bounds have the required
+directions and constants; in particular C_s is not incorrectly
+replaced by a bounded exponent-independent coefficient.
+
+Let m0=1/C(B)<=1/4 and delta=(chi(B)/4)^C(B). Condition (R)
+implies q<=delta<1. If m>=m0,
+  H_m(q)<=2q^m<=2 delta^m0=chi(B)/2.
+For fixed 0<q<1, the function
+  H_t(q)=(1-q) exp[t log(q/(1-q))]
+           +q exp[t log((1-q)/q)]
+is convex in t and H_0(q)=1. A convex function lies BELOW its
+endpoint chord, so for 0<m<m0,
+  1-H_m(q)>=(m/m0)[1-H_m0(q)].
+Multiply by C_s(B)>=1/m. In both exponent ranges this yields
+  C_s(B)[1-H_m(q)]>=C(B)[1-chi(B)/2],
+which is exactly (D). For q=0 use H_m(0)=0 for each m>0
+directly, without assigning 0^0 at the chord endpoint.
+
+This proves the uniformity as s approaches 1 or becomes arbitrarily
+large. It is an analytic chord argument, not interpolation from
+integer exponents or a compact-band continuity argument. The
+alternative fixed-s radius in line 34 also correctly gives
+H_m(q)<=chi/2; it is larger than (R) when 1/m<C(B).
+
+6. All finite caps, cross entropy, and the exact final constant
+
+For real t, g'(t)=1-exp(-t)log(1+exp(t))>0, by log(1+x)<x.
+The two occupation costs, divided by z/(1+z) and 1/(1+z), are
+g(beta_r) and g(-beta_r). Thus their weighted sum is at most
+  g(B) D_r/(1+z).
+Summing these costs gives the full product-reference cross entropy
+in (B), regardless of correlations in the occupation distribution.
+
+For 0<B<=1,
+  g(B)<=B+(B+2)exp(-B)<4<=C(B).
+For B>=1, put u=exp(-B/2). Then
+  g(B)<=B+(B+2)u^2,
+  C(B)=B+2Bu/(1-u).
+Since u(1-u)<=1/4 and B+2<=3B,
+  (B+2)u(1-u)<=3B/4<2B,
+which proves g(B)<C(B). At zero, g(0)=2 log 2<4=C(0).
+Since g(B)>0 and C(B)>0, this establishes 0<chi(B)<1 for
+every finite B>=0. The displayed radius is therefore positive.
+
+Combining the preceding estimates gives
+  E_r(Sigma)-alpha cross_entropy_r
+    >=alpha {C(B)[1-chi(B)/2]-g(B)} D_r/(1+z)
+    =alpha [C(B)-g(B)] D_r/[2(1+z)].
+This is the exact coefficient of (A). Adding the nonnegative
+weighted warm-qubit budget proves the claimed lower bound.
+Each summand is strictly positive when a spectator exists, since
+alpha>0, C(B)>g(B), D_r>=1, and z is finite. With no spectator
+the inherited one-qubit theorem supplies nonnegativity globally.
+
+At B=0 the proposed radius is
+  ( [1-(log 2)/2]/4 )^4 >0,
+and (A) gives (1/2-(log 2)/4) per spectator. All fields then
+vanish, but none of the proof's divisions or limits is singular.
+
+7. Comparison with XI §§527-533 and remaining scope
+
+XI §527 already supplies energy convexity, phase covariance and
+the entropy debit under occupation dephasing. §§529-530 supply
+signed spectator overlap identities and the copying-isometry
+entropy argument, initially for fixed dephasing fibers. §532
+already pays arbitrary correlated occupation cross entropy with
+the exact weighted parity energy and coth surplus. Those ideas
+and Wu's one-qubit theorem are correctly credited as antecedents.
+
+Theorem 532.1 requires every conditional active state to be
+warm-classical and strongly polarized, two specified active fields
+(3 log 2,B) with B>=12 log 2, and s in [25/17,25/8]. The present
+argument replaces those conditional hypotheses by the one actual
+warm-marginal bound, through common-basis overlap pinching and
+concatenated weighted Holder. The one-qubit budget removes the
+need for a second cold anchor; the scalar gap handles all finite
+caps; the exponent chord removes the fixed exponent band. These
+are substantive additional implications relative to the requested
+pinned comparison. No exhaustive literature-priority claim is made.
+
+The result is static. It does not prove preservation of its marginal
+sector under an exponent-changing semigroup trajectory, the sharp
+time conjecture, or unrestricted Wu (3.54) for all states and all
+sign patterns. The proof's closing scope statement is accurate.
+
+8. Independent diagnostics and execution boundary
+
+The verdict rests on the analytic checks above. Supplemental
+in-memory numerical checks imported no proposal code:
+
+* 40 moderately conditioned complex three-mode block fixtures,
+  including both signs between later modes, four field values
+  through beta=6, and five noninteger/integer exponents. The
+  maximum native-versus-weighted mixed-trace residual was
+  7.11e-14; the smallest pinching/Holder slack was 0.01597.
+* A near-singular complex three-mode block fixture, with warm
+  bad mass about 1e-15, beta=6 and s=1.1, was checked at 100
+  decimal digits. Its weighted mixed-trace identity residual
+  was 6.80e-90 or smaller.
+* 42 scalar cases at 250 decimal digits checked the coefficient
+  and chord bound at caps 0, 1e-12, 0.5, 1, 10, 100 and 500,
+  including m=1e-60 and both sides of m0. All passed.
+
+An initial double-precision diagnostic at an almost pure marginal
+(radius about 3.48e-14 at B=6) had a weighted-energy identity
+residual about 4.90e-4. Full-matrix eigendecomposition at that
+conditioning loses accuracy in tiny positive fractional powers;
+it is not used as identity evidence. The separate well-conditioned
+fixtures and 100-digit near-singular calculation above, together
+with the exact block derivation, resolve that diagnostic issue.
+An initial 40-case full complex-state check also gave positive
+entropy-budget, dephasing-energy and claimed-deficit slacks; it
+is only a diagnostic and proves no universal quantifier.
+
+No repo writes, checkouts, builds, Lean, Pro, network retrievals,
+or extra agents were used. Shared Theory mathematical content
+was read at the specified pin only. No worktree, downloads,
+test files or disposable cache were created. The persistent
+deliverable is this audit; runner result and completion artifacts
+are written separately to the assigned attempt directory.

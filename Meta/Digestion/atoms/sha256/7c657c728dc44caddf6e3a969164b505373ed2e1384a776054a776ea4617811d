@@ -1,0 +1,50 @@
+## 534. A single actual marginal gives an all-real sector at every finite cap
+
+This continuation of §§532–533 uses the original signed-spin model of
+Jinsong Wu, [arXiv:2610.33686v1][wu], (3.54)–(3.55), with the density
+normalization of §§501 and 511. All traces are ordinary and logarithms
+are natural. There are finitely many physical qubit modes, ordered with
+the distinguished mode $w$ first. For arbitrary symmetric exchange signs,
+put
+
+$$
+e=|0\rangle\langle1|,\quad Z=I-2e^*e,\quad
+J_j=\left(\prod_{i<j:\,\varepsilon_{ij}=-1}Z_i\right)e_j,\quad
+z_j=e^{\beta_j},\quad
+D=\bigotimes_j d_j,\quad d_j=\frac{\operatorname{diag}(1,z_j)}{1+z_j}.
+$$
+
+Fix any finite cap $B\ge0$ and fields $\beta_j\in[0,B]$. For a real
+$s>1$, set $\theta=1/s$, $a=1-\theta$, $m=\min(a,\theta)$,
+$K=1/(a\theta)$ and $\alpha=A_s(B)$, where the literal Wu coefficient is
+
+$$
+A_s(B)=\frac{ss'\sinh(B/(2s))\sinh(B/(2s'))}{B\sinh(B/2)},
+\qquad s'=\frac{s}{s-1},\qquad A_s(0)=\frac12.
+$$
+
+For an arbitrary complex positive trace-one joint density $\rho$, retain
+the exact physical energies
+
+$$
+\begin{aligned}
+E_j(\rho)=\frac{K}{2(1+z_j)}\bigl\{&
+z_j\operatorname{Tr}(\rho J_jJ_j^*)+
+\operatorname{Tr}(\rho J_j^*J_j)\\
+&-z_j^a\operatorname{Tr}(\rho^aJ_j\rho^\theta J_j^*)
+-z_j^\theta\operatorname{Tr}(\rho^\theta J_j\rho^aJ_j^*)\bigr\},\\
+\Phi_s(\rho)&=\sum_j E_j(\rho)-\alpha D_{\rm rel}(\rho\Vert D).
+\end{aligned}
+$$
+
+These definitions include zero eigenvalues by finite-dimensional
+continuity at each fixed $s$. Define the cap functions
+
+$$
+\begin{gathered}
+C(B)=B\coth(B/4)\quad(B>0),\qquad C(0)=4,\\
+g(t)=(1+e^{-t})\log(1+e^t),\qquad
+\chi(B)=1-\frac{g(B)}{C(B)}.
+\end{gathered}
+$$
+

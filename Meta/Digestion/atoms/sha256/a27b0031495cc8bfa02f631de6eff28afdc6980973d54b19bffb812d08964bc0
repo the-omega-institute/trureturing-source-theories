@@ -1,0 +1,72 @@
+## 537. One exponent-independent radius and the strict scalar cap gap
+
+Continue the proof of Theorem 534.1. Write $C_s(B)=K/(2\alpha)$.
+Convexity of $\coth$ and $\coth x\ge1/x$ in (535.2) give
+
+$$
+C_s(B)\ge C(B),\qquad C_s(B)\ge K\ge1/m.
+\tag{537.1}
+$$
+
+At $B=0$, $C_s(0)=K\ge4=C(0)$ gives the same bounds. Positivity of
+$g(B)$ is immediate. Its derivative
+$g'(t)=1-e^{-t}\log(1+e^t)>0$ proves that it is increasing for real
+$t$. To prove the required strict gap, $\log(1+x)\le x$ gives
+$g(B)\le B+(B+2)e^{-B}$. On $0<B\le1$ this last expression is at most
+$1+3/e<4\le C(B)$, since its derivative is
+$1-(B+1)e^{-B}\ge0$. At zero, $g(0)=2\log2<4$. For $B\ge1$ set
+$u=e^{-B/2}$; then
+
+$$
+g(B)\le B+(B+2)u^2,\qquad
+C(B)=B+\frac{2Bu}{1-u},\qquad
+(B+2)u(1-u)\le3B/4<2B.
+$$
+
+Thus $0<g(B)<C(B)$ and $0<\chi(B)<1$ for every finite cap. Set
+$m_0=1/C(B)\le1/4$ and $\delta=(\chi(B)/4)^{C(B)}$. Condition
+(534.1) and (536.2) imply $0\le q\le\delta<1$. For $m\ge m_0$,
+
+$$
+H_m(q)\le2q^m\le2\delta^{m_0}=\chi(B)/2.
+$$
+
+For $0<q<1$, the function of $t$
+
+$$
+H_t(q)=(1-q)\exp\left[t\log\frac q{1-q}\right]
++q\exp\left[t\log\frac{1-q}q\right]
+$$
+
+is convex and $H_0(q)=1$. Its chord on $[0,m_0]$ gives
+$1-H_m(q)\ge(m/m_0)(1-H_{m_0}(q))$ when $0<m<m_0$.
+Together with (537.1), the two ranges yield
+
+$$
+C_s(B)(1-H_m(q))\ge C(B)(1-\chi(B)/2).
+\tag{537.2}
+$$
+
+For $q=0$ use $H_m(0)=0$ for each $m>0$ directly. This avoids any
+assignment to $0^0$. The chord is the step that keeps one radius as
+$s\downarrow1$ or $s\to\infty$. For a specified exponent, the alternative
+radius in the theorem gives $H_m(q)\le\chi(B)/2$ directly and again
+implies (537.2).
+
+For a field $\beta_r\in[0,B]$, its two cross-entropy costs, divided
+respectively by $z_r/(1+z_r)$ and $1/(1+z_r)$, are $g(\beta_r)$ and
+$g(-\beta_r)$. Both are at most $g(B)$. The entire spectator cross
+entropy in (535.1) is the sum of these actual marginal costs against
+the product Gibbs reference, so its mode-$r$ term is at most
+$g(B)D_r/(1+z_r)$. Equations (536.1)–(537.2) therefore leave
+
+$$
+E_r(\Sigma)-\alpha\,\text{(mode-$r$ cross entropy)}
+\ge\alpha\left[C(B)(1-\chi(B)/2)-g(B)\right]\frac{D_r}{1+z_r}
+=\frac\alpha2(C(B)-g(B))\frac{D_r}{1+z_r}.
+$$
+
+Summing and using the one-mode budget in §535 proves (534.2), first for
+faithful inputs and then for every rank by continuity. Each summand is
+positive whenever a later mode exists. This completes the proof. $\square$
+
