@@ -1,0 +1,52 @@
+**theorem 109.1 (precise separated query classes).** Fix $\eta>0$. There exist $s_0>0$, $S_0>s_0$, $\epsilon_0,c,C>0$ such that the single explicit pre-seed prior (107.1) works for both classes below for every $0<\epsilon<\epsilon_0$.
+
+Class A consists of policies making exactly four distinct finite normalized reads whose sorted list on every transcript obeys $S_0\le r<s<T<U$, $T\ge(1+\eta)s$. For every fixed seed, $\int|\widehat R-R_\epsilon|\,d\pi\ge c\epsilon$, and the minimax order is $\Theta(\epsilon)$.
+
+Class B consists of exactly four distinct finite reads in any causal order: one $0<\sigma\le s_0$ and three sorted late ages $S_0\le r<T<U$, $T\ge(1+\eta)r$. For every fixed seed, the same prior gives error at least $c\epsilon^3$, and minimax order $\Theta(\epsilon^3)$. All three late ages may exceed any prescribed finite $L(\epsilon)\to\infty$.
+
+In either class the seed is arbitrary and independent of the law, feedback and final estimate are arbitrary measurable functions, and the input is chosen before the seed. There is no bound on maximum age or ratios and no positive lower bound on within-pair gaps. Policies may depend on known $\epsilon$. Constants need not be uniform as $\eta\downarrow0$.
+
+For any finite band boundaries $L>S_0$ and $H\ge(1+\eta)L$, possibly depending on $\epsilon$ but not seed or input, the same respective orders and common-prior bounds hold with at most two reads in $[S_0,L]$ and at most two in $[H,\infty)$, or with at most one in $(0,s_0]$, one in $[S_0,L]$, and two in $[H,\infty)$. No other reads are allowed in these band classes; repetitions and early stopping are allowed.
+
+Proof. In A, (108.2) makes $l,\log w,z,\log v$ have $b$ derivatives $O(\delta)$. With $f_\epsilon(x)=(a+\epsilon x)^{-1}$, normalization gives exactly
+
+$$
+\frac{dR_\epsilon}{db}=pf'_\epsilon(b)+w'[f_\epsilon(l)-f_\epsilon(b)]+v'[f_\epsilon(z)-f_\epsilon(b)]
++wl'f'_\epsilon(l)+vz'f'_\epsilon(z).
+$$
+
+The direct term is at most $-c_0\epsilon$, and every correction is $O(\epsilon\delta)$, because both derivatives and differences of $f_\epsilon$ are $O(\epsilon)$. Choose $S_0$ large to retain magnitude at least $c_0\epsilon/2$ with negative sign. Two fixed separated $b$ subintervals then have target separation at least $c_1\epsilon$ and conditional masses bounded below by §108. The triangle inequality gives the conditional lower bound for every transcript-measurable estimate. Integrate over the fixed positive-mass event and then the chart submeasure to get the bound under $\pi$. Tonelli averages it over any independent seed distribution; worst-input expected risk is at least the prior average. The midpoint of $[1/(a+\epsilon),1/a]$ has uniform $O(\epsilon)$ error on every probability law on $[0,1]$, and can ignore any legal four reads. This proves A's matching upper.
+
+For B, set $K_0=H_0-W_0z=\mu-wl-(1-w)z>0$, with central value $1/16$ and a positive lower bound on the boxes. Equation (107.2) gives, for each integer $j\ge1$,
+
+$$
+M_j=wl^j+W_0z^j+K_0\sum_{i=0}^{j-1}b^{j-1-i}z^i.
+$$
+
+Thus $M_2$ is affine in $b$ with slope $K_0$, and $M_3$ quadratic with leading coefficient $K_0$. This is a three-anchor chart, extending the one/two-anchor setup of §100.
+
+Fix the full transcript, including its early $\sigma$ and exact answer. Let $h_\sigma\in\operatorname{span}(1,e^{-\sigma x})$ match $f_\epsilon,f'_\epsilon$ at zero. Its law integral is fixed on the entire exact fibre by mass and the early answer. For $\mathcal A=\partial_x(\partial_x+\sigma)$,
+
+$$
+\mathcal A f_\epsilon=\frac{p_0+p_1x}{(a+\epsilon x)^3},\quad
+p_0=2\epsilon^2-a\sigma\epsilon,\quad p_1=-\sigma\epsilon^2,\quad N=\max(|p_0|,|p_1|).
+$$
+
+Polynomial evaluation at $-a/\epsilon$ gives $N(1+a/\epsilon)\ge2\epsilon^2$, hence $N\ge c_a\epsilon^3$ for small $\epsilon$. This is a polynomial identity, not a nonphysical input. With $J_tg(x)=\int_0^xe^{-t(x-u)}g(u)du$, the zero initial jets imply exactly $f_\epsilon-h_\sigma=J_0J_\sigma\mathcal A f_\epsilon$. Bounded Volterra norms, $\|J_\sigma-J_0\|\le C\sigma$ and the denominator replacement yield uniformly
+
+$$
+f_\epsilon-h_\sigma=a^{-3}(p_0x^2/2+p_1x^3/6)+O((\sigma+\epsilon)N).
+$$
+
+No bound on the possibly large interpolation coefficients is needed as $\sigma\downarrow0$. At ideal $\theta=y$, define $Q_{y,p}(b)=a^{-3}[p_0M_2(y,b)/2+p_1M_3(y,b)/6]$. If $p_1\ne0$, this quadratic has nonzero leading coefficient $a^{-3}K_0p_1/6$; if $p_1=0$, $N>0$ makes it affine of nonzero slope $a^{-3}K_0p_0/2$. It is never constant for normalized nonzero $(p_0,p_1)$. Compactness of $y$ in the inner box and $\max(|p_0|,|p_1|)=1$, and continuity of distance from constants, give
+
+$$
+\inf_c\int_{\mathcal B}|Q_{y,p}(b)-c|\,db\ge c_*N,\qquad c_*>0.
+$$
+
+Moving to the actual fibre $\theta_\tau(b)=y+O(\delta)$ costs $C\delta N$, and the Volterra remainder costs $C(s_0+\epsilon)N$. Choose $s_0$ small, then $S_0$ large, then $\epsilon_0$ small so these cost less than half the fixed $L^1$ margin. Both the estimate and the integral of $h_\sigma$ are constant on the full transcript fibre. Its density lower bound therefore gives conditional loss at least $cN\ge c'\epsilon^3$. Integrate over the positive-mass event, then over any independent seed, as in A. No adversary waits for a seed or chosen ages.
+
+For B's matching upper choose normalized $\sigma=2\epsilon/a$ and $\widehat R=[1+F(2\epsilon/a)]/(2a)$. Expansion through degree two agrees with $R_\epsilon$ on the constant, $M_1$ and $M_2$ terms, leaving uniform $O(\epsilon^3)$ error on all laws on $[0,1]$. This is also the one-positive-node Radau rule with fixed zero node for $e^{-at}dt$. For small $\epsilon$, $\sigma\le s_0$; choose any three additional legal late ages, all above the prescribed finite lower function, and ignore them. Thus the upper holds for all at-most-three-node laws, while the lower uses interior three-node laws in the same network.
+
+For the band corollary, simulate any repeated read using the stored exact answer, spend an unused extra read in the same band and ignore it in the simulation. After stopping, pad to the displayed per-band counts. Fixed countable dense lists provide measurable distinct unused choices in each nondegenerate band. The augmented policies are more informative, still obey the numerical middle separation, and lie in A or B. Their lower bounds imply those for the original policies. The midpoint and early-rule upper estimators are legal under the at-most counts. $\square$
+
