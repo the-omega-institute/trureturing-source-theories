@@ -2213,3 +2213,576 @@ The supplied research continuation `gaussian-experiment.txt` was independently a
 These are critical-scaling limits for the stated copywise encoders. Joint environment encoders, arbitrary coherent heads and strict ordinary-score localization above six remain outside these conclusions. They do not resolve the full coefficient problem on Requests #1751 or assert Lean/kernel or frozen acceptance. Earlier sections retain their original scope and bytes.
 
 ## 追加锚（本行以下为增补区）
+
+## 1238. General controlled-species localization with the true entropy charge
+
+The exact analytical derivation below is preserved in the research author’s ASCII notation; $e$ is the full trace-norm error and $\Delta$ is the actual relative-entropy loss. Equations (1)–(33) use natural logarithms and supported powers. This extends XXIII §§1226–1230; IV §§296–299 and XVIII §1076.1 supply the near-pure grouping and spectral decoder antecedents.
+
+**theorem 1238.1 (general controlled-species localization with the true entropy charge).** General qubit source/reference species in different control bases admit one physical environmental compressor, a common completed joint decoder, exact recovery of the reference and genuinely recomputed return, and source decoding error at most $t\sqrt S$. The full actual head is retained. Equal aggregate retained tails imply $S\le\Delta$; a specified $S\le B\Delta$ gives the corresponding fixed-ratio conclusion. No general strict seed or unrestricted coefficient is asserted.
+
+Proof and full specification, in the author’s notation:
+
+```text
+Use R=C^2, finite environmental spaces, natural logarithms, and the full,
+unhalved trace norm. Inverse powers and logarithms are supported. For actual
+normalized states rho,sigma with supp rho contained in supp sigma put
+
+  P=Tr_E rho, Q=Tr_E sigma,
+  L=Q^(-1/2) P Q^(-1/2),
+  Y=sqrt(sigma)(L tensor I_E)sqrt(sigma),
+  e=||rho-Y||_1,
+  Delta=D(rho||sigma)-D(P||Q).
+                                                        (1)
+
+We allow singular P and singular global references. We take Q>0, with no
+uniform lower bound. This loses no strict retained-rank-two input: if Q has
+rank one, positivity confines both states to that retained line, P=Q,
+Y=sigma, and Pinsker gives e^2<=2 Delta.
+
+Assume a common reducing environmental split
+
+  E=E_h direct-sum (direct-sum over j of E_j), r=dim E_h,
+  rho=A_h direct-sum (direct-sum_j theta_j rho_j),
+  sigma=B_h direct-sum (direct-sum_j theta_j sigma_j),
+  theta_j>0, Theta=sum_j theta_j<=1,
+  Tr A_h=Tr B_h=1-Theta.                           (2)
+
+The head is arbitrary, supported and of finite entropy. It can be omitted
+when r=0 and Theta=1. There is no coherence across this reducing split.
+For every species choose complementary rank-one retained projections
+F_j,G_j, an environmental unitary V_j, an environmental density tau_j,
+and arbitrary qubit densities a_j,b_j with D(a_j||b_j)<infinity. Set
+
+  W_j=F_j tensor I + G_j tensor V_j,
+  rho_j=W_j(a_j tensor tau_j)W_j^*,
+  sigma_j=W_j(b_j tensor tau_j)W_j^*.               (3)
+
+In particular [tau_j,V_j] need not vanish. The a_j,b_j need not commute,
+need not have the same diagonals, and may be singular. Different species
+may use different F_j,G_j. There is NO requirement [W_j,L tensor I]=0.
+All quantities in (1) are computed from the entire actual pair (2).
+
+Write the true controlled-species entropy charge as
+
+  S=sum_j theta_j D(a_j||b_j).                      (4)
+
+For 0<t<=1 define the following finite, deliberately nonoptimal cap:
+
+  d(t)=1/(1+exp(256/t^2)),
+  H(t)=1+(ceil(128 sqrt(3)/t^2)+1)^3,
+  J(t)=(ceil(12 sqrt(3)/(t d(t)))+1)^3,
+  K(t)=1+H(t) J(t).                               (5)
+
+THEOREM A (general controlled-species entropy-charged localization).
+For every pair (1)--(3), every 0<t<=1, and every finite S, there is ONE
+environment-only CPTP map T into E_h direct-sum C^k, k<=K(t), and a common
+CPTP decoder D on the full retained/output system such that, with
+C=id_R tensor T and genuinely recomputed output quantities,
+
+  P_T=P, Q_T=Q,
+  Y_T=sqrt(C sigma)(L tensor I)sqrt(C sigma),
+  Delta_T=D(C rho||C sigma)-D(P||Q),
+  0<=Delta_T<=Delta,
+  D(C sigma)=sigma, D(Y_T)=Y,
+  ||rho-D(C rho)||_1<=t sqrt(S),
+  e_T=||C rho-Y_T||_1 >= e-t sqrt(S).              (6)
+
+The map keeps the actual head, and dim E'<=r+K(t). No spectral floor,
+control-basis alignment, species-count bound or phase-count bound occurs.
+The encoder is the same on the two unknown labels; the decoder is allowed
+to act jointly on the retained qubit and environment. The decoder is a
+proof of the score estimate, not an extra operation available to T.
+
+COROLLARY A1 (equal aggregate retained tails, fixed strict margin).
+Assume additionally the equality of ACTUAL retained tail matrices
+
+  sum_j theta_j Tr_{E_j} rho_j
+       =sum_j theta_j Tr_{E_j} sigma_j=R_t.         (7)
+
+For eta>0 put
+
+  u_eta=sqrt(6+eta)-sqrt(6+eta/2),
+  t_eta=min(1,u_eta/2).
+
+Every actual supplied pair with 0<Delta<infinity and
+e^2>(6+eta)Delta then admits T as above with
+
+  0<Delta_T<=Delta,
+  e_T^2>(6+eta/2)Delta_T,
+  dim E'<=r+K(t_eta).                             (8)
+
+The cap depends only on eta in addition to the unchanged actual head.
+It is uniform as Delta tends to zero and reference spectra collapse.
+Its logarithm is O(eta^(-2)) as eta tends to zero. The better polynomial
+equatorial cap of XXIII 1228 remains better within its narrower class.
+
+COROLLARY A2 (an entire controlled head at fixed retained-entropy ratio).
+More generally, if S<=B Delta for a specified B>=1, replace t in Theorem A
+by t_eta/sqrt(B). Then (8) holds with cap r+K(t_eta/sqrt(B)). In particular,
+if there is no unrepresented head and the whole pair has form (2)--(3),
+the actual condition
+
+  D(P||Q)<=(B-1)Delta                             (9)
+
+implies S=Delta+D(P||Q)<=B Delta. Its TOTAL environmental cap is therefore
+K(t_eta/sqrt(B)), independent of the original environmental dimension.
+Neither (7) nor (9) is claimed for an arbitrary strict input.
+
+2. A SHARP FINITE QUBIT REFERENCE PINSKER INEQUALITY
+
+LEMMA 1. Let b be a qubit density with eigenvalues 1-s,s, 0<s<=1/2.
+For every qubit density a,
+
+  D(a||b)>=c(s)||a-b||_1^2,
+  c(s)=log((1-s)/s)/(4(1-2s)), c(1/2)=1/2.         (10)
+
+For 0<s<1/2 the constant is attained by every nontrivial unitary
+conjugate of b. At s=0 finite entropy forces a=b. In particular (10)
+improves the asymptotic pure-boundary modulus of IV 297 to an exact
+finite-parameter inequality; the leading constant four is inherited.
+
+Proof. Write b=(I+b_0 n dot sigma)/2 with b_0=1-2s in [0,1), |n|=1,
+and a=(I+x dot sigma)/2 with |x|=z<=1. Let
+
+  f(z)=[(1+z)log(1+z)+(1-z)log(1-z)]/2.
+
+Use 0 log 0=0. Direct diagonalization gives
+
+  D(a||b)=f(z)-f(b_0)-atanh(b_0)(n dot x-b_0),
+  ||a-b||_1^2=|x-b_0 n|^2.                       (11)
+
+The function g(v)=f(sqrt(v)) on [0,1] is convex. Indeed
+g'(v)=atanh(sqrt(v))/(2 sqrt(v)), and
+atanh(z)/z=sum_{m>=0} z^(2m)/(2m+1) is increasing; its endpoint at
+zero is interpreted continuously. The tangent inequality at b_0^2
+therefore gives
+
+  f(z)-f(b_0)>=atanh(b_0)(z^2-b_0^2)/(2b_0).
+
+Insert this in (11) to obtain (10), including b_0=0 by continuity.
+For |x|=b_0 the tangent inequality is equality; changing its direction
+gives the stated attainment. A rank-one b has one-dimensional support,
+so finite relative entropy forces a=b. This proves the lemma. END.
+
+For later use, if s<=d(t), (10) implies
+
+  ||a-b||_1^2<=(t^2/64) D(a||b),                 (12)
+
+because log((1-s)/s)>=256/t^2 and 1-2s<=1.
+
+3. A COUNT-FREE QUBIT FLAG GROUPING LEMMA
+
+LEMMA 2 (source decoding with arbitrary fixed retained multiplier).
+Let p_i>0, sum_i p_i=Theta<=1, and let a_i,b_i be arbitrary qubit
+densities of finite relative entropy. Set
+
+  S=sum_i p_i D(a_i||b_i), H_i=a_i-b_i.
+
+For 0<t<=1 the flags can be deterministically grouped into at most K(t)
+groups, with one completed reference CPTP decoder R_g satisfying
+
+  ||direct-sum_i p_i a_i - R_g(direct-sum_G p_G a_G)||_1
+        <=t sqrt(S),                            (13)
+  R_g(direct-sum_G p_G b_G)=direct-sum_i p_i b_i,
+  R_g(direct-sum_G p_G sqrt(b_G)L sqrt(b_G))
+        =direct-sum_i p_i sqrt(b_i)L sqrt(b_i)   (14)
+
+for EVERY positive semidefinite qubit multiplier L, without any bound on
+||L||.
+Here p_G=sum_{i in G}p_i and a_G,b_G are actual p_i/p_G weighted means.
+These identities concern subnormalized tail blocks; the decoder is
+trace preserving on the entire qubit/flag space after completion.
+
+Proof of decoder and support statements. For i in G set
+
+  B_i=sqrt(b_i)b_G^(-1/2), lambda_i=p_i/p_G,
+  Pi_G=supp b_G.
+
+Positivity implies supp b_i,supp a_i contained in supp b_G. The branches
+sqrt(lambda_i) B_i obey
+
+  sum_{i in G} lambda_i B_i^*B_i=Pi_G,
+  B_i b_G B_i^*=b_i.                             (15)
+
+Measure the output group, use these branches to prepare its original
+flags, and reset the component on I-Pi_G to any fixed density in the
+original flag space. This is a single CPTP channel on all inputs; the
+reset is zero on the present supported inputs. Equation (15) proves
+reference recovery. For the last assertion of (14) multiply out:
+
+  B_i sqrt(b_G)L sqrt(b_G)B_i^*
+     =sqrt(b_i) Pi_G L Pi_G sqrt(b_i)
+     =sqrt(b_i)L sqrt(b_i).                      (16)
+
+No commutation of L with Pi_G or b_i has been used. This is the precise
+reverse identity needed here. No forward return-transport identity is
+claimed.
+
+Since a_G=b_G+H_G, the decoded source error in any group is exactly
+
+  q_G=sum_{i in G} p_i ||H_i-B_i H_G B_i^*||_1.  (17)
+
+The weighted branching channel in (15) contracts the trace norm of a
+Hermitian supported input. In particular
+
+  sum_{i in G}p_i ||B_i H_G B_i^*||_1
+       <=p_G||H_G||_1<=sum_{i in G}p_i||H_i||_1. (18)
+
+Only this weighted contraction is used; individual B_i need not be
+contractions.
+
+Near-pure sector. Put all indices with lambda_min(b_i)<=d(t) into a
+single group. Equations (12), (17)--(18) and weighted Cauchy--Schwarz give
+
+  q_near<=2 sum_near p_i||H_i||_1
+     <=(t/4) sqrt(Theta_near S_near)
+     <=(t/4) sqrt(S).                            (19)
+
+Pure b_i contribute H_i=0. Thus this grouping is valid even when its
+references have different rank-one supports and its mean has rank loss.
+
+Regular sector. Every remaining b_i has lambda_min(b_i)>d=d(t).
+Partition its Bloch vector y_i in [-1,1]^3 into half-open cubes of side
+2h/sqrt(3), h=t d/12, with closed exterior endpoints. This takes at most
+J(t) cells. Any cell has reference operator-norm diameter at most h.
+Every weighted mean b_G in any refinement satisfies b_G>=d I and
+||b_i-b_G||_op<=h.
+
+The elementary Sylvester bound
+
+  ||sqrt(X)-sqrt(Z)||_op<=||X-Z||_op/(2 sqrt(d))
+                                                        (20)
+
+for X,Z>=d I follows from
+sqrt(X)K+K sqrt(Z)=X-Z, K=sqrt(X)-sqrt(Z), and the integral solution
+K=integral_0^infinity exp(-u sqrt(X))(X-Z)exp(-u sqrt(Z)) du.
+Consequently
+
+  ||B_i-I||_op<=h/(2d)=t/24=:v,
+  ||H_G-B_i H_G B_i^*||_1<=(2v+v^2)||H_G||_1.   (21)
+
+Pinsker and weighted Cauchy--Schwarz give
+
+  sum_i p_i||H_i||_1^2<=2S,
+  sum_G p_G||H_G||_1<=sqrt(2S).                  (22)
+
+Since v<=1, the total contribution of the second term in
+
+  ||H_i-B_i H_G B_i^*||_1
+       <=||H_i-H_G||_1+||H_G-B_i H_G B_i^*||_1   (23)
+
+is at most 3(t/24)sqrt(2S)<=(t/4)sqrt(S).
+
+Loss-scale difference partition. If S=0, all H_i=0; grouping all flags
+already gives zero source error. Suppose S>0. Express
+H_i=(x_i dot sigma)sqrt(S)/2; then ||H_i||_1=sqrt(S)|x_i| and
+sum_i p_i|x_i|^2<=2. Put |x_i|>16/t into one outlier class. In every
+refinement of this class, error to the actual weighted means is bounded by
+
+  sum_out p_i||H_i-H_G||_1
+     <=2 sum_out p_i||H_i||_1
+     <=(t/4)sqrt(S).                             (24)
+
+For the remaining x_i in [-16/t,16/t]^3 use cubes of side t/(4 sqrt(3)).
+There are at most (ceil(128 sqrt(3)/t^2)+1)^3 such cubes, each of Euclidean
+diameter at most t/4. A weighted cell mean remains in the cell closure.
+Thus, even after intersecting with the reference cells, their total
+contribution to the first term of (23) is at most (t/4)sqrt(S).
+Together (24) and this estimate contribute at most (t/2)sqrt(S).
+
+Intersect these H(t) difference classes with the J(t) regular-reference
+classes. The regular error is at most (3t/4)sqrt(S), and (19) supplies
+the remaining t/4. At most 1+H(t)J(t)=K(t) nonempty groups are used.
+The case S=0 was handled separately. This proves (13)--(14). END.
+
+Remarks on the scope of this lemma. It uses the entropy S of the actual
+conditional pairs, not a presumed global marginal loss. Its use with
+the physical Delta is justified separately below. The cutoff d(t) is
+chosen inside the proof, not imposed as a hypothesis on the input. No
+upper bound on S is required because the weights of the two labels
+match on each original flag and the three-dimensional difference budget
+in (22) is available. The argument behind IV 299 is credited for the
+near-pure/regular split; (10) supplies an exact finite modulus and the
+present matched-weight construction gives the explicit count (5).
+
+4. SPECTRAL FLATTENING WITHOUT ANY LIKELIHOOD ALIGNMENT
+
+We prove Theorem A. Write V_j=sum_l z_jl Pi_jl, |z_jl|=1, and set
+
+  w_jl=Tr(tau_j Pi_jl), U_jl=F_j+z_jl G_j.
+
+Environmental spectral measurement, keeping the head, gives actual
+qubit blocks
+
+  theta_j w_jl U_jl a_j U_jl^*,
+  theta_j w_jl U_jl b_j U_jl^*.                  (25)
+
+This is a physical CPTP map M_s=id_R tensor T_s. To verify exact source,
+reference and reverse-return recovery, for an input flag block X_jl use
+
+  D_s(X)|_{E_j}=
+    W_j [sum_l U_jl^* X_jl U_jl tensor
+              (sqrt(tau_j) Pi_jl sqrt(tau_j)/w_jl)] W_j^*,
+                                                        (26)
+
+and retain the head unchanged. Each prepared environmental matrix has
+trace one. Measuring the input flag, conjugating a retained unitary and
+preparing this density is CPTP, as is the outer unitary W_j. Thus (26),
+with the head channel, is one common CPTP decoder on all inputs,
+including inputs with flag coherences (which it discards).
+
+Zero w_jl outcomes have zero actual blocks and zero prepared numerator;
+omit them and map their original environmental subspaces to any remaining
+flag. This extends the encoder to all environmental operators without
+changing any actual state. There is at least one positive outcome in
+every species. The corresponding decoder is only defined on the positive
+flags and is CPTP there and on the full retained/flag carrier.
+
+The identity sum_l sqrt(tau_j)Pi_jl sqrt(tau_j)=tau_j proves
+
+  D_s(M_s rho)=rho, D_s(M_s sigma)=sigma.         (27)
+
+Let Y_s be the return genuinely recomputed from M_s sigma and the same
+actual P,Q,L. Its flag block is
+
+  theta_j w_jl U_jl sqrt(b_j) U_jl^* L
+                             U_jl sqrt(b_j)U_jl^*.
+
+Substitution in (26) and
+
+  W_j^*(L tensor I)W_j
+      =sum_l U_jl^* L U_jl tensor Pi_jl          (28)
+
+give D_s(Y_s)=Y, with arbitrary L. This is the decoder calculation of
+XVIII Theorem 1076.1, repeated here for species-dependent control bases.
+It does not say M_s(Y)=Y_s. Trace contraction gives e_s>=e.
+
+Product/unitary and direct-sum logarithms give
+
+  D(rho||sigma)=D(A_h||B_h)+sum_j theta_j D(a_j||b_j)
+              =D(M_s rho||M_s sigma).           (29)
+
+The head entropy uses the ordinary equal-trace block formula; matching
+theta_j and w_jl cancel every weight logarithm. Environmental trace
+preservation fixes P,Q, so Delta_s=Delta exactly. The measured tail
+blocks (25) have matching weights p_jl=theta_j w_jl, total Theta<=1,
+and their conditional entropy sum is exactly S in (4).
+
+Apply Lemma 2 to these actual blocks, with L from (1), and leave the
+head untouched. Denote grouping by M_g and its completed decoder by D_g.
+It yields
+
+  D_g(M_g M_s sigma)=M_s sigma,
+  D_g(Y_T)=Y_s,
+  ||M_s rho-D_g(M_g M_s rho)||_1<=t sqrt(S),     (30)
+
+where Y_T is recomputed from M_g M_s sigma, P,Q. Combining (27)--(30)
+with CPTP contraction proves (6) with D=D_s composed with D_g.
+
+For clarity, the final encoder does NOT have to retain a large
+intermediate species or phase record. If g(j,l) is the selected group,
+its environmental Kraus operators are the head inclusion composed with
+the head projection, and
+
+  |g(j,l)><u|  for each orthonormal u in ran Pi_jl.       (31)
+
+Include the arbitrary assignments of zero-weight subspaces as above.
+Their adjoint products sum to I_E. They define a channel on ALL matrices,
+including interspecies and head/tail coherences, keep the head, and use
+only the k final group flags. Thus dim E'=r+k and no intermediate
+classical register is being kept for free. The qubit conjugations in
+(26) are in the joint decoder, not in the encoder.
+
+For this actual full map, environmental trace preservation proves
+P_T=P,Q_T=Q for every input. DPI first to C, then from its output to R,
+gives 0<=Delta_T<=Delta. Finite support containment survives both maps.
+The actual Y,Y_T have trace Tr(QL)=Tr P=1. Thus the final residual bound
+follows explicitly from
+
+  e<=||rho-D(C rho)||_1+||D(C rho)-D(Y_T)||_1
+    <=t sqrt(S)+e_T.
+
+This completes the proof of Theorem A.
+
+5. PAYING WITH THE TRUE LOSS AND RETAINING A STRICT THRESHOLD
+
+Under (7), erase the entire tail to one environmental flag, keep the
+actual head, and denote its actual loss by Delta_0. The output pair is
+
+  A_h direct-sum R_t, B_h direct-sum R_t.
+
+Both retained states are still the original P,Q. Direct-sum logarithms,
+not a head-only DPI assertion, give the exact identity
+
+  Delta=Delta_0+S, Delta_0>=0.                    (32)
+
+Here the inequality follows from DPI for this FULL actual output pair.
+In particular S<=Delta. There are no unaccounted tail-mass logarithms.
+Equations (6) and (32) give
+
+  e_T>=e-t_eta sqrt(Delta)
+      >(sqrt(6+eta)-t_eta)sqrt(Delta)
+      >sqrt(6+eta/2)sqrt(Delta).                (33)
+
+Because t_eta<u_eta, the last inequality is strict. Supported equality
+in actual retained marginal DPI gives Delta_T=0 => C rho=Y_T (VI 486).
+This contradicts (33); hence Delta_T>0. Now Delta_T<=Delta proves (8).
+The count (5) has log K(t)=O(t^(-2)+log(1/t)), and
+u_eta~eta/(4 sqrt(6)), proving the stated asymptotic cap.
+
+For Corollary A2, set t=t_eta/sqrt(B); then t sqrt(S)<=t_eta sqrt(Delta)
+and the same proof applies. With no head, (29) says D(rho||sigma)=S,
+so (9) is exactly the required physical entropy-charge condition. This
+proves A2 without changing the actual definition of Delta.
+```
+
+## 1239. Transverse commuting-cq coarsening and the sign-only diagnostic
+
+**theorem 1239.1 (quantitative transverse cq coarsening).** For the actual normalized qubit/classical pair with commuting reference blocks, $Q=I/2$ and $P=(I+\ell X)/2$ transverse to the common reference basis, a single environment CPTP coarsening preserves the genuine marginals, has $0\le\Delta_T\le\Delta$, and obeys
+
+$$
+e_T\ge(1-\epsilon)e-18\sqrt3\,h\sqrt\Delta.
+$$
+
+A sufficient number of output flags is $(\lceil8/\epsilon\rceil+2)3\lceil\pi/(6h)\rceil$. Source blocks, flag masses and positive spectra are otherwise unrestricted in the finite-dimensional supported setting. The general error/loss estimate holds for every finite loss; its formal above-six corollary has no inputs here, because IV §§323–324 already give $e^2\le(97/20)\Delta$ for tracial $Q$, and more generally lifted-centralizer references. This is not a new six bound. The exact sign-only merge example diagnoses a false premise in the advisory Pro response: transported and genuinely recomputed returns need not agree. It does not obstruct all physical encoders.
+
+Proof and exact diagnostic, in the independently audited author’s notation:
+
+```text
+Use unhalved trace norms, natural logs and genuine ordinary Petz recovery
+after tracing the environment. Both physical joint states are classical
+on the original environmental flag i, with arbitrary subnormalized source
+blocks rho_i and reference blocks sigma_i. Assume the reference
+blocks commute in a common retained qubit basis,
+  sigma_i=diag(a_i,b_i), w_i=a_i+b_i>0,
+and the two actual marginals have the form
+  Q=sum_i sigma_i=I/2, P=sum_i rho_i=(I+ell X)/2,
+where X is any fixed equatorial Pauli matrix and 0<=ell<=1. Thus
+L=I+ell X. The sigma_i need not be diagonal in L's eigenbasis.
+There are no bounds on the number of flags, their masses, any positive
+eigenvalues or Delta=D(rho||sigma)-D(P||Q)<infinity. Let
+  e=||rho-sqrt(sigma)(L tensor I)sqrt(sigma)||_1.
+
+Theorem. For 0<epsilon,h<1 there is one actual environment-only CPTP
+coarsening T, with O(epsilon^(-1) h^(-1)) classical output flags, such
+that P_T=P and Q_T=Q, Delta_T<=Delta, and its recomputed ordinary error
+obeys
+  e_T >= (1-epsilon)e - 18 sqrt(3) h sqrt(Delta).             (1)
+The dimension is that of the entire compressed environment. The formal
+above-six implication is vacuous in this tracial-Q slice, by the existing
+Theory IV Sections 323--324 bound e^2 <= (97/20) Delta < 6 Delta.
+Its value here is the general error/loss estimate (1), not a strict seed.
+
+Proof.
+
+1. Genuine entropy pays the transverse reference dispersion.
+
+Define p_i=a_i/w_i and
+  d=sum_i w_i[1-2 sqrt(p_i(1-p_i))] in [0,1].
+We claim
+  Delta >= (ell^2/3)d.                                       (2)
+First assume all sigma_i faithful and ell<1. The Gibbs variational
+formula with H=(log P-log Q) tensor I gives
+  Delta >= -log Z >= 1-Z,
+  Z=sum_i Tr exp(log sigma_i+log P-log Q).
+Here exact P is the retained datum, so its entropy cancels from the
+first inequality. Put u_i=(log(a_i/b_i))/2 and
+r=artanh ell. In the qubit basis sigma_i is
+w_i exp(u_i Z_qubit)/(2 cosh u_i), while log P-log Q=rX-log cosh r.
+The anticommutation of X and Z_qubit gives
+  Z=sum_i w_i cosh(sqrt(u_i^2+r^2))/(cosh u_i cosh r).
+
+For every real u,r, compare the power series of cosh(sqrt(u^2+r^2))
+and cosh u cosh r. The ratio of their coefficients of u^(2k) r^(2l)
+is binom(k+l,k)/binom(2(k+l),2k). It is one if either exponent index
+vanishes and at most 1/3 for k,l>=1. For k=l=1 this is 2/6.
+Otherwise binom(k+l,k)>=3, and the denominator is at least the
+square of the numerator by counting choices taking k elements from
+each of two halves of length k+l. Thus
+  1-cosh(sqrt(u^2+r^2))/(cosh u cosh r)
+     >=(2/3)(1-sech u)(1-sech r).
+Use sech u_i=2 sqrt(p_i(1-p_i)) and
+1-sech r=1-sqrt(1-ell^2)>=ell^2/2 to prove (2).
+Singular references follow by replacing sigma_i by
+(1-t)sigma_i+t w_i I/2, t down to zero, with unchanged Q.
+Finite divergence forces rho_i to be supported in sigma_i, so
+its log terms converge in that step. An ell=1 source follows first
+by mixing rho with sigma at any fixed faithful reference. Its
+marginal remains in the stated form, and entropy converges as
+mixing goes to zero. This proves (2) on the entire stated domain.
+
+2. One coarsening controls the witness and the true recomputation.
+
+For each old flag let
+  X_i=rho_i-sqrt(sigma_i)Lsqrt(sigma_i),
+and retain one finite label for its trace-norm witness. If X_i is
+semidefinite use I or -I accordingly. Otherwise sign X_i=n_i dot
+Pauli with real unit n_i. A spherical net of Euclidean radius
+sqrt(2 epsilon) has O(epsilon^(-1)) points, by disjoint smaller
+spherical caps and a maximal separated set. For an indefinite
+qubit matrix, the inequalities and identities
+  Tr[(n_b dot Pauli) X_i]=(n_b dot n_i)||X_i||_1
+       >=(1-epsilon)||X_i||_1
+follow from its Bloch decomposition. Assign old flags to these
+witness labels and also to an angle bin for v_i=arcsin(sqrt(p_i))
+in [0,pi/2]. Use angle width at most h and split at pi/6,pi/3.
+The total number is O(epsilon^(-1) h^(-1)). The instrument reads
+the original classical flag and prepares the pair of labels,
+an environment-only CPTP map.
+
+Each bin b uses the sums of all input matrices there, and
+W_b=sum_{i in b} w_i, p_b=sum_{i in b}w_i p_i/W_b for nonempty bins.
+If f(p)=sqrt(p(1-p)), its recomputed return differs from the sum of
+old returns only by an off-diagonal matrix of coefficient
+ell E_b, where
+  E_b=W_b f(p_b)-sum_{i in b}w_i f(p_i)>=0.
+This uses the actual Q and L after the map. In particular no
+linearity of the square root map under merging is needed.
+Summing trace duality over bins in the retained witness directions
+gives
+  e_T >= (1-epsilon)e -2 ell sum_b E_b.                       (3)
+
+The total sum of E_b is at most d/2 because f(p_b)<=1/2.
+For central bins p_i in [1/4,3/4], angular width h implies p-width
+at most h since the derivative of sin^2(v) is at most one. Also
+|f''(p)|=1/[4(p(1-p))^(3/2)]<=4. Taylor about p_b and summing
+then bounds each E_b by 2h^2 W_b. Therefore the central total is at
+most min(d/2,2h^2)<=h sqrt(d). For edge bins the angle for p_b
+also belongs to the bin and f(sin^2 v)=sin v cos v has derivative
+bounded by one. Thus each E_b<=h W_b. The combined edge masses
+are at most 8d, since outside the central range
+1-2 f(p_i)>=1-sqrt(3)/2>=1/8. Adding gives
+  sum_b E_b <= 9 h sqrt(d).
+Combine (2) and (3) to prove (1), also when ell=0.
+DPI for the physical T preserves the retained marginals and gives
+Delta_T<=Delta. Choose positive epsilon,h both proportional to eta
+small enough that
+(1-epsilon) sqrt(6+eta)-18 sqrt(3) h > sqrt(6+eta/2).
+This is possible uniformly for eta in (0,1], for example by the
+difference-of-squares identity between the two target roots. The
+bound implies positive output error. If Delta_T were zero, the
+Petz equality theorem would give zero output error. This proves
+the strict comparison and dimension estimate.
+
+3. Exact test of the necessity of the recomputation term.
+
+Take two flags, sigma_1=diag(3/8,1/8), sigma_2=diag(1/8,3/8),
+and rho_i=sigma_i+X/8. They are faithful, have Q=I/2 and ell=1/2.
+Every old residual equals (2-sqrt(3))X/16, so their sign matrices
+are exactly identical and their total error is (2-sqrt(3))/4>0.
+Merging the two flags gives one retained qubit and zero recomputed
+error, while the sum of the old residuals is nonzero. This disproves
+the claim that recomputation commutes with sign-only merging. It
+does not obstruct a physical encoder using the reference shape as
+in the theorem. The example is a verification of the issue in the
+advisory Pro reply, whose assumed equality between new and summed
+old return blocks was false.
+```
+
+The separate `six-bound.txt` and `two-projections.txt` are not published as novel bounds. Precise antecedents include II §190 (the arbitrary-conditional product separation), XII §§913 and 935 (supported Gibbs gap and nonproduct-cq recomputation obstruction), XVII §1033 and §§1052–1054, and XXIII §§1221–1237. The present whole-environment estimate has its stated tracial-marginal and common commuting-reference restrictions.
+
+## 1240. Provenance and verification boundary
+
+Research author: the independently assigned petz research seat, 12 December 2026. Theory comparisons use immutable `8d87be68f9f2ed17b8799411fafba68c58151c61`. The full supplied proof is retained in the persistent research workspace at `dec12-marginal-and-exact/petz/proof.txt`, SHA-256 `d6e89b123f344cfbff96c3731cd1d5a5332898e5ede86243ba386db63f897fc5`. This is an ordinary analytical Theory result; no Lean/kernel, frozen or full-conjecture acceptance is claimed. The transverse proof is retained at `dec12-marginal-and-exact/petz-transverse/proof.txt`, SHA-256 `38ede13dd31a83689b088371f137b0949e860cfe529857ad654e6ac665c255b7`, approved by `new-audit/audit.txt`.  Independently APPROVED in `petz-second-audit/controlled-species-verdict.txt` (SHA-256 `47b7f25365fee4762626a3f44ac4856731cdb6673980f79a131e756fb8c2c791`), `new-audit/audit.txt` (SHA-256 `cb4cfb652049287a5cafcde2d42e8234ba065759b9b3cd9d694bd73fcf48fe2f`). Existing manuscript and atom bytes are preserved.
+
+## 追加锚（本行以下为增补区）
