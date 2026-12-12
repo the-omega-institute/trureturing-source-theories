@@ -1,0 +1,20 @@
+**corollary 1266.1 (the rank-two environment subfamily).** For $n=2$ the genuine score tends to two, and $\chi_{\rm dec}=(\log2)m^2/4+o(m^2)$.
+
+Proof. Here $\tau=(I+aX_E)/2$. Put $s=\sqrt{1-a^2}$; direct two-dimensional functional calculus in the formulas above gives
+
+$$
+\begin{aligned}
+\delta&=-\tfrac12\log(1-a^2),&\Delta&=\delta+h(u)-h(\epsilon),\\
+e&=(1-\epsilon^2)\sqrt{a^2+r^2(1-cs)^2}+\epsilon^2\sqrt{a^2+r^2(1+cs)^2},\\
+\kappa&=(I+aX_E+rsZ_E)/2.
+\end{aligned}
+$$
+
+Set $R_*=(a^2+r^2s^2)^{1/2}$, $\lambda_\pm=(1\pm R_*)/2$, $w_*=(1-r^2s/R_*)/2$. Spectral evaluation gives
+
+$$
+\chi_{\rm dec}=-h(\epsilon)-(1-w_*)\log\lambda_+-w_*\log\lambda_-.
+$$
+
+Since $w_*=a^2/4+O(a^4+\epsilon)$, $\lambda_-=\epsilon(1-a^2)(1+O(\epsilon))$ and $\log(1/\epsilon)=m^4\log2$, the stated entropy asymptotic follows. The source entropy and $\lambda_+$ contribution have lower order. The displayed exact residual and $\delta\sim a^2/2$, $\beta=o(a^2)$ give $e^2/\Delta\to2$, $e/\sqrt\Delta\to\sqrt2$ and $\delta/\Delta\to1$. These are finite radical/logarithm expressions in exact rational inputs; for stable evaluation one may use $\lambda_-=\epsilon(1-\epsilon)(1-a^2)/\lambda_+$. $\square$
+

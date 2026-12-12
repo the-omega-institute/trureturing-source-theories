@@ -1,0 +1,56 @@
+**lemma 1262.1 (exact faithful inputs and genuine reverse decoder).** For every integer $n,m\ge2$, both joint inputs and the decoded source below are faithful, the joint ranks are $2n$, and the reference has no nontrivial reducing environmental subspace. The decoder is one source-independent CPTP map, recovers the reference and the genuinely recomputed ordinary return, and has a faithful decoded source.
+
+Proof. Put $a=1/m$, $\epsilon=2^{-m^4}$, $c=1-2\epsilon^2$, $r=1-2\epsilon$. On $E$ let $\Pi=|0\rangle\langle0|$, $V=\Pi-\Pi^\perp$. For $n=2$ take $d_1=1/2$. For $n\ge3$ take $d_1=1/3$, $Z_n=\sum_{j=2}^{n-1}2^{-j}$, and $d_j=2^{-j}/(6Z_n)$ for $j\ge2$. These positive distinct rationals sum to $1/2$. Define
+
+$$
+\begin{aligned}
+D_E&=\operatorname{diag}(d_1,\ldots,d_{n-1}),&T&=\operatorname{diag}(1/2,D_E),\\
+H&=\sum_jd_j(|0\rangle\langle j|+|j\rangle\langle0|),&\tau&=T+aH,\quad G=\sqrt\tau,\\
+\eta&=0\oplus2D_E,&\omega&=(1-\epsilon)\Pi+\epsilon\eta,\\
+b&=(I+cX_R)/2,&W&=|0\rangle\langle0|_R\otimes I+|1\rangle\langle1|_R\otimes V,\\
+\sigma&=W(b\otimes\tau)W^*,&\rho&=W(b\otimes\omega)W^*.
+\end{aligned} \tag{1262.1}
+$$
+
+All input entries are exactly rational. The arrowhead $T^{-1/2}HT^{-1/2}$ has off-diagonal vector $(\sqrt{2d_j})_j$ of norm one, so
+
+$$
+(1-a)T\le\tau\le(1+a)T. \tag{1262.2}
+$$
+
+Thus $b,\tau,\omega,\rho,\sigma$ are faithful densities. If an environmental projection $F$ commutes with $\sigma$, its retained blocks force commutation with $\tau$ and $\tau V$; invertibility gives $[F,V]=0$. The simple spectrum of $D_E$ then makes its $\Pi^\perp$ block diagonal, and the nonzero couplings $ad_j$ force all diagonal entries to equal its $\Pi$ entry. Hence $F=0,I$. Also $\tau\ne V\tau V$, so the reference is nonproduct, including after an environmental basis change. This excludes a head-free product-block representation and every decomposition with a nonzero product-block tail, even after an environmental unitary change of coordinates. Theorem 1244.1 still formally applies by retaining the entire environment as its arbitrary head, with charged dimension $r=n$; that application gives no uniform bound on the whole output dimension as $n$ grows.
+
+The actual marginals, likelihood, return and loss are
+
+$$
+Q=I/2,\quad P=(I+crX_R)/2,\quad L=I+crX_R,\quad
+Y=\sqrt\sigma(L\otimes I)\sqrt\sigma,\quad
+e=\|\rho-Y\|_1,\quad\Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+\tag{1262.3}
+$$
+
+Indeed $\operatorname{Tr}\tau V=0$, $\operatorname{Tr}\omega V=r$. The smaller eigenvalue of $P$ is $u=\epsilon+\epsilon^2(1-2\epsilon)$. No eigenvalue floor is uniform in $n,m$.
+
+Let $M$ have environmental Kraus matrices $|f_0\rangle\langle0|$ and $|f_1\rangle\langle j|$, $1\le j<n$. It is CPTP on all matrices, with entire output dimension two, and
+
+$$
+M\rho=(1-\epsilon)b\oplus\epsilon Z_RbZ_R,\qquad
+M\sigma=b/2\oplus Z_RbZ_R/2. \tag{1262.4}
+$$
+
+Set $U_0=I_R,U_1=Z_R$, $\Pi_0=\Pi,\Pi_1=\Pi^\perp$. The controlled decoder inherited from XVIII §1076 and XXIII §1245 is
+
+$$
+J(Z)=W\left[\sum_{l=0}^1U_l^*Z_{ll}U_l\otimes2G\Pi_lG\right]W^*.
+\tag{1262.5}
+$$
+
+Each $2G\Pi_lG$ is a density since $\operatorname{Tr}\tau\Pi_l=1/2$. This defines a CPTP map on every input by discarding flag coherences. It gives $J(M\sigma)=\sigma$ and $J(Y_M)=Y$, where $Y_M$ uses $M\sigma$ and the same actual $P,Q$. To check cancellation, use $W^*(L\otimes I)W=\sum_lU_l^*LU_l\otimes\Pi_l$ and insert the return block $U_l\sqrt b\,U_l^*LU_l\sqrt b\,U_l^*/2$ into (1262.5). There is no forward-return identity $M(Y)=Y_M$ asserted. Moreover
+
+$$
+J(M\rho)=W(b\otimes\kappa)W^*,\qquad
+\kappa=2G[(1-\epsilon)\Pi+\epsilon\Pi^\perp]G>0. \tag{1262.6}
+$$
+
+The source phase masses $(1-\epsilon,\epsilon)$ differ from the reference masses $(1/2,1/2)$, so the weighted fibre condition §1245.2 fails. $\square$
+

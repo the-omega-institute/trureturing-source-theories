@@ -1,0 +1,49 @@
+**theorem 1264.1 (faithful small-loss obstruction).** For every sequence of ranks $n=n_m\ge2$, including diverging ranks, the actual pair satisfies
+
+$$
+\Delta\to0,\qquad
+\frac49\le\liminf\frac{e^2}{\Delta}\le\limsup\frac{e^2}{\Delta}\le4,\qquad
+\chi_{\rm dec}:=D(\rho\Vert J(M\rho))\to\infty.
+\tag{1264.1}
+$$
+
+The source-decoding trace error has the same nonzero $\sqrt\Delta$ order. Every finite point is faithful; no universal finite $K$ bounds $\chi_{\rm dec}$ by either $K\Delta$ or $K(\Delta-\Delta_M)$ on this family.
+
+Proof. Set $v=\sqrt2G|0\rangle$, $\kappa_0=|v\rangle\langle v|=2G\Pi G$, $g=\Pi^\perp G|0\rangle$, $e_0=\|\Pi-\kappa_0\|_1$. Since $\|v\|=1$, the pure-state trace formula gives
+
+$$
+e_0^2=4(1-2G_{00}^2)=8\|g\|^2\ge2a^2\sum_jd_j^2\ge2a^2/9.
+\tag{1264.2}
+$$
+
+For the inequality, the off-diagonal column of $G^2=\tau$ is $a(d_j)_j=(G_{00}I+\Pi^\perp G\Pi^\perp)g$; both summands have norm at most one. Jensen's scalar exponential inequality in a $\tau$ eigenbasis gives $G_{00}\ge\exp(\langle0|\log\tau|0\rangle/2)$, hence $2G_{00}^2\ge e^{-\delta_0}$ and
+
+$$
+e_0^2\le4\delta_0. \tag{1264.3}
+$$
+
+After undoing $W$ and using the $X_R$ eigenbasis, $\sqrt bX_R\sqrt b=bX_R$ gives the exact actual residual
+
+$$
+e=(1-\epsilon^2)\|\omega-\tau-crGVG\|_1+
+\epsilon^2\|\omega-\tau+crGVG\|_1. \tag{1264.4}
+$$
+
+The matrices $\tau\pm crGVG$ are normalized densities. Also $\|GVG\|_1\le1$, $\|\omega-\Pi\|_1=2\epsilon$, $1-cr\le2\epsilon+2\epsilon^2$, so comparison with $\Pi-(\tau+GVG)=\Pi-\kappa_0$ gives $|e-e_0|\le8\epsilon$. In fact $e\ge a/3$, $e^2/\Delta\ge1/27$ at every finite point: $8\epsilon\le a/12$ follows from $2^{m^4}\ge m^8\ge96m$. For the asymptotic lower bound, (1263.4) gives
+
+$$
+\Delta/a^2\le(1+\epsilon)/(2(1-a))+\beta/a^2\longrightarrow\text{at most }1/2,
+$$
+
+while (1264.2) gives $\liminf e^2/a^2\ge2/9$. For the upper bound use $\Delta\ge(1-\epsilon)\delta_0$, (1264.3), $\delta_0\ge2a^2/[9(1+a)]$ and $|e-e_0|\le8\epsilon$. All errors are uniform in rank. Convex decompositions in (1262.6) similarly give $|\|\rho-J(M\rho)\|_1-e_0|\le4\epsilon$.
+
+To prove entropy divergence, measure $\omega,\kappa$ by $F=I-|v\rangle\langle v|$ and $I-F$. The decoded probability $q=\operatorname{Tr}F\kappa$ obeys $0<q\le\epsilon$, whereas the source probability obeys $p=\operatorname{Tr}F\omega\ge(1-\epsilon)e_0^2/4\ge(1-\epsilon)a^2/18$. Binary DPI yields
+
+$$
+\chi_{\rm dec}=D(\omega\Vert\kappa)\ge p\log(1/q)-h(p)
+\ge(1-\epsilon)m^2\log2/18-\log2\longrightarrow\infty.
+\tag{1264.5}
+$$
+
+Thus small true loss and faithfulness cannot pay this source entropy. Also $S\to\log2$, so $S/\Delta\to\infty$. The product auxiliary source with controlled-coordinate retained marginal $b$ is $\sigma$ itself; its entropy from the actual source is $S+\delta\to\log2$, not the removed loss $\delta$. This preserves §1245's fibre theorem and identifies its missing phase charge. $\square$
+
