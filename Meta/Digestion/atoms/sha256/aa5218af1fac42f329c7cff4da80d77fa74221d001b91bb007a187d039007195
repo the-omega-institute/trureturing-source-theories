@@ -1,0 +1,11 @@
+### 219.2. A sharp cap despite infinitely many reached profiles
+
+For the rest of this subsection Alice has **one vertex with all three independent loops**. Put
+
+$$
+L=p+q,\qquad h=\frac{t_P-t_N}{L},\qquad
+\lambda=\frac{qt_P+pt_N}{L},\qquad
+\rho_c=\lambda-2R|h|.
+\tag{219.5}
+$$
+

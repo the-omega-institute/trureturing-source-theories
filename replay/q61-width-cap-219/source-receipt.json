@@ -1,0 +1,62 @@
+{
+  "repository": "the-omega-institute/trureturing-source-theories",
+  "pin": "a96cb6b2dda5d2195d0cfbc398ed4807e2d0c2e1",
+  "read_only_checkout": "/Users/macstudio/omega/trureturing-source-theories",
+  "volumes": [
+    {
+      "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md",
+      "bytes": 374282,
+      "sha256": "70ea8b7ef25bdcb8397f6a369b430d0ef380583718a09582b3857ba3666f91e9"
+    },
+    {
+      "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_I.md",
+      "bytes": 470415,
+      "sha256": "f27e32e87cf2c888582bd8ada6e57d3ea35e0aa685a23069baa1eb961302563c"
+    },
+    {
+      "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_II.md",
+      "bytes": 293382,
+      "sha256": "b10e68f14498a4ddab66d30f4047e7fb6a6e753b189230898dd5de890f29f215"
+    },
+    {
+      "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_III.md",
+      "bytes": 187666,
+      "sha256": "70437ac4e5a2fc19b43e9c09c58900d248a3a5b734370776d6f3b52df7fff419"
+    },
+    {
+      "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_IV.md",
+      "bytes": 320725,
+      "sha256": "f86cb5c9fb1a7b2188d387e5b2709f48b43d05c4881bdafc48f659e8d830e194"
+    },
+    {
+      "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_V.md",
+      "bytes": 232349,
+      "sha256": "c4156e4f8dbea81c97aee11d129a7e985d2ad91c0830b32940a21c89bcdc030f"
+    }
+  ],
+  "sections_used": [
+    "27",
+    "63-65",
+    "97",
+    "99",
+    "180-181",
+    "218"
+  ],
+  "requested_continuation": {
+    "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-three-matrix-membership/proof.txt",
+    "sha256": "e5aecc8ba7a17a956dea5a89fae4488ec1315d1ed1dd5109a16981b714b10ed2",
+    "byte_identical_to_pinned_replay_packet": true
+  },
+  "primary": {
+    "url": "https://arxiv.org/html/2603.21449v1",
+    "cached_file": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec11-original-frontiers/continuation-dec12/q61-three-matrix-membership/arxiv-v1.html",
+    "sha256": "584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543",
+    "used_sections": [
+      "4",
+      "Question 6.1"
+    ],
+    "fresh_version_or_literature_claim": false
+  },
+  "new_scope": "signed nearest-neighbor rotation-hole finiteness for the centered three-matrix family, and sharp wide reflection-reward cap; see proof.txt",
+  "actions": "read-only repository access; no repository edits/builds/posts/delegation/worktrees"
+}

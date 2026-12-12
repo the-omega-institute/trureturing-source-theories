@@ -1,0 +1,130 @@
+Verdict: APPROVE the stated scoped mathematical result and numerical fixture.
+No blocking mathematical or replay defect found. This is an independent
+same-model fault-finding review, not Lean/kernel or official acceptance.
+
+Inputs: ../q61-wide-one-vertex-exact-value.txt, ../q61-wide-exact-replay.py,
+and ../q61-three-next/proof.txt. Theory was read at exactly
+a96cb6b2dda5d2195d0cfbc398ed4807e2d0c2e1 in the source-theories checkout.
+All six Meyerovitch--Young volumes were compared byte-for-byte with git
+show at that commit and their recorded SHA-256 hashes. Input hashes and
+volume hashes are in independent-replay-output.json.
+
+1. Every strict clip and optimal count-block loss (proof lines 14--20).
+The literal twelve matrix entries give translation gain t-|z|/2,
+J gain rho and difference -x on [-R,R], and terminal score m-|x|/2.
+Thus no J debit is suppressed: all actual J inputs are in that strip.
+For EVERY translation trajectory, sum|z| >= |sum z| >= |D|-W, with
+sum z = D-(x_end-x_start). This includes clips of both signs, repeated
+endpoint clips, and guard contacts with zero debit.
+
+The lower bound is attainable over orderings and physical phases.
+For |D|<=W, the union of enabled P/N domains covers [0,W]; once one
+letter is exhausted, the known final point makes the remaining monotone
+run feasible. For D>W, starting at -R, P cannot run out first with N
+remaining: the putative final point would then be <= the current point
+<=R, contradicting -R+D>R. After N runs out, only positive overshoots
+occur, the endpoint is +R, and their total is exactly D-W. The reflected
+argument gives exactly -D-W for D<-W. This is an optimum over orderings,
+not a claim that every ordering incurs only that loss.
+
+2. Actual access and returns, including singleton feasibility (line 16).
+A positive-length feasible phase interval meets the interior of a
+length-L band. Approaching that band uses steps shorter than L and
+cannot skip or clip across it; its uncut irrational rotation is dense.
+If the feasible interval is {x}, width(u)=W forces some prefix v to
+end at y in {-R,R}. Repeat the appropriate translation until a real
+strict clip reaches -y. The SAME letters of reverse(v) take -y to -x,
+uncut, and J reaches x. An empty v is also harmless. Density alone
+would not justify this case; the supplied reflection construction does.
+For an uncut edge a->b=a+d, the same letter takes -b to -a, so
+u J reverse(u) J really closes and has the claimed doubled gain and
+duration. For |D|>W, u J closes directly between the reached endpoints.
+There is no invented phase reset or restart of Bob's accumulated row.
+
+3. Arbitrary rewards and finite exact maximization (lines 24--39).
+The three baseline rates lambda, t_P-p/2, t_N-q/2 are actual limiting
+rates. For |h|<=1/2, mu=lambda and F<=rho-mu+|h|W. For h>1/2, put
+c=h-1/2: F=rho-mu-cLb+(D-(|D|-W)_+)/2. For h<-1/2 the analogous
+expression subtracts cLa and uses -D. Both give F<=rho-mu+W/2,
+with equality on a sufficiently long favorable pure block. The boundary
+slopes +/-1/2 belong to the central case and remain valid.
+
+Hence F>0 exists exactly when M>0. In the central nonzero-slope case,
+the NONNEGATIVE count set ap-bq is dense: arbitrarily late positive
+rotation iterates give a target residue and allow b>=0. Choose a D
+inside [-W,W] sufficiently near the favorable endpoint. At h=0 use
+the empty block. Outside the central case use the pure equality block.
+Thus the positive-witness search terminates; M<=0 decides the closed
+baseline branch without such a search. A witness m0>0 excludes every
+k+1>M/m0 strictly, retaining equality and all shorter count pairs.
+All operations and comparisons are exact in Q(sqrt(2)). This proves
+field membership and an actual finite maximum when V>mu.
+
+Splitting at every J bounds each completed block by V times its true
+length. The final translation block has uniform excess C=|h|W in the
+central case and C=W/2 outside it. Together with bounded terminals and
+the constructed tails, this proves the full optimized horizon limit,
+including words with no J or finitely many J. The complete-Bob
+first-edge bound transfers each SAME word's rate to either fixed start.
+
+4. Strict full/eventually-uncut fixture (line 45).
+Verified exactly: V=5/12-sqrt(2)/30, V_uncut=9sqrt(2)/40, and
+V-V_uncut=5/12-31sqrt(2)/120>0. All k>=3 rates are <=9/32<V_uncut;
+all k<=2 candidates are checked, including empty and negative blocks.
+The real prefix NN reaches -5/4. PPJ returns there, with exactly one
+strict clip of overshoot 2sqrt(2)-5/2 each period. PJPJ is an uncut
+return with rate V_uncut. Both columns of the actual matrix row gain
+the claimed amount under repeated periods. The author's short replay
+passes; it is a fixture replay, not a general algorithm implementation.
+
+5. Scope, overlap and attribution clarification.
+The result covers this exact common-radius centered family, one Alice
+vertex with all three freely concatenable loops, complete two-state
+Bob, irrational p/q, W>=p+q, arbitrary rewards, and free terminals.
+It does not prove arbitrary-controller wide exactness, arbitrary
+three-matrix membership, unrestricted Q6.1 or Q6.2. Combined with the
+earlier strict-width finite theorem it covers this one-vertex family
+at every radius; that does not extend the controller scope.
+
+The normal form and baseline are prior: Theory §§27, 63--65 and 97.
+The positive-witness duration cutoff is also an existing method (§63).
+Section 99 concerns a different controller and orientation-preserving
+switches. Section 218 gives narrow-radius membership and already has
+strict pair-deletion and reset/uncut phenomena. The earlier supplied
+proof gives the wider finite theorem and central-slope reflection cap;
+this note extends its wide exact output above that cap and beyond its
+slope restriction. The sibling eventually-uncut note already gives
+the uncut part, not the full value separated by the fixture.
+
+Additional relevant prior overlap: §§184--185 already solve another
+three-matrix reflected family and §185 bounds translation/reflection
+blocks by an exact displacement/debit allowance, builds physical
+attaining periods, and separates full from uncut rates. Its reflection
+is 1-clip_[0,w](x), 0<w<1/2, with a proper guard; it is not the present
+global centered reflection on the common output interval. Its stated
+translation rewards are also restricted. Therefore it does not supply
+the present arbitrary-reward formula, but its method and prior strict
+separation deserve explicit credit before a novelty/publication claim.
+Also §182 already decides equality at the optimal orientation-cycle
+cap for arbitrary complete two-state inputs; do not repeat any reading
+of §§180--181 that leaves that general equality decision outstanding.
+Exact subcap recovery remains a different, generally open problem.
+These provenance clarifications do not invalidate the present theorem.
+
+Independent evidence: standard-library exact arithmetic, no author
+imports. 4,880 word/phase tests (all affine cell endpoints plus midpoint
+samples), 168 exhaustive count optima through length 5, 528 greedy
+count/physical-return tests through length 10, 50 singleton accesses
+including two non-endpoint singleton fixtures, 162 reward regimes
+covering M<0, M=0, M>0 and nine slopes from -1 to 1, 1,106 finite
+optimizer candidates, and 360 word/start cases against 6,216 complete
+Bob walks. The literal-matrix execution count is 32,773. These finite
+checks support the implementation; the arguments above supply the
+universal quantifiers. Replay: python3 -I -B independent_replay.py.
+
+Artifacts retained here: this audit, independent replay, exact JSON
+output and stdout/stderr, and author-replay stdout. No repository edits,
+Lean runs, worktrees, remote posts, delegation, downloads or disposable
+trees were made. Required result envelope and completion sentinel are
+published only in the designated runner attempt directory. There is no
+temporary worktree or build material to clean up.

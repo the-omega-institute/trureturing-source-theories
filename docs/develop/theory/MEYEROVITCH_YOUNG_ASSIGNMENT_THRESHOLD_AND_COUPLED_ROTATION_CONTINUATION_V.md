@@ -2992,3 +2992,373 @@ Both use standard-library exact rational pairs in $K$ and rational-square orderi
 Existing Requests [#1930](https://github.com/the-omega-institute/trureturing-requests/issues/1930) is the proposed formalization link for exactly Theorems 218.1–218.2 and Propositions 218.3–218.4: the three matrices (218.1), the closed radius hypothesis, actual primitive Alice control, whole offline Bob response, independent prescribed/free starts, free terminals, native unit durations, the sharp closed reward interval and every-horizon bounds, exact pair values and strictness only below $\rho=1$, and the unattained reset-return supremum with (218.13). No new request, completion, atom ID or coverage is asserted by this preparation. Arbitrary three-matrix/two-state membership, independent third interior translations, wide reflected classes, two-state hard comparison reductions and unrestricted Q6.1 remain outstanding. These results do not settle Question 6.2 or soficity of the original optimizing shift.
 
 ## 追加锚（本行以下为增补区）
+
+## 219. Sharp signed-profile width and the wide centered-reflection cap
+
+This append is prepared against immutable Theory `a96cb6b2dda5d2195d0cfbc398ed4807e2d0c2e1`, after accepted §218. It extends Theorem 218.1 from $R\le\min(p,q)$ to the full strict width $2R<p+q$, and gives a sharp reflection-reward cap in a specified infinite-profile class. Existing text and numbering remain intact. The separate audit report approves the underlying proof within its stated hypotheses, with two nonblocking reporting clarifications incorporated below. This prepared append remains an ordinary mathematical proposal; it has not itself received a separate proof audit or publication acceptance.
+
+The original source is Tom Meyerovitch and Aidan Young, *Rationality and computability of the covering radius for sofic shifts*, [arXiv:2603.21449v1, §4 and equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6), [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1). Alice fixes her **whole** legal walk before Bob minimizes over his **whole** legal responding walk. Both terminal vertices are free. The question asks separately for exact output and field membership; infinite profile reachability alone refutes neither.
+
+### 219.1. Physical matrices and the strict-width extension
+
+Let $p,q,R>0$, with $p/q$ irrational, and let $t_P,t_N,\rho$ be real rewards. The physical matrices are
+
+$$
+Q(\delta,t)=\begin{pmatrix}t+\delta/2&t+\delta/2+R\\t-\delta/2+R&t-\delta/2\end{pmatrix},\qquad
+P=Q(p,t_P),\quad N=Q(-q,t_N),\quad
+J_\rho=\begin{pmatrix}\rho+R&\rho\\\rho&\rho+R\end{pmatrix}.
+\tag{219.1}
+$$
+
+Bob has exactly two vertices and all four transitions, including both loops; rows are sources and columns destinations. Alice has a finite primitive directed multigraph; each edge has physical duration one and carries one of these three distinct matrices, with all three types occurring. Parallel edges retain identity. When asserting field membership, all six parameters belong to a real subfield $F$. Algorithmic statements use represented $K=\mathbb Q(\sqrt2)$ in its positive real embedding, with rational pairs, exact order and equality.
+
+For a whole legal word $w=e_1\cdots e_n$, set $(T_eA)_j=\min_i(A_i+M_e(i,j))$. The terminal score is $W(w;A)=\min_j(T_{e_n}\cdots T_{e_1}A)_j$. Free Bob start uses $A=(0,0)$, and prescribed start $i$ uses $A_i=0,A_{1-i}=+\infty$. Splitting off the last Bob edge proves that this is the minimum over all complete legal responses. Let $A_n$ maximize that score over Alice's legal length-$n$ words, with her specified or free start. No entry is removed and Alice observes no realized Bob state.
+
+For finite rows put $x=A_0-A_1$, $m=(A_0+A_1)/2$ and $c(y)=\operatorname{clip}_{[-R,R]}y$. The literal column minima give
+
+$$
+\begin{array}{c|c|c}
+ &x'&g=m'-m\\ \hline
+P&c(x+p)&t_P-|x+p-x'|/2\\
+N&c(x-q)&t_N-|x-q-x'|/2\\
+J&-c(x)&\rho-|x-c(x)|/2
+\end{array}
+\qquad W=m-|x|/2.
+\tag{219.2}
+$$
+
+Every output lies in $I=[-R,R]$, where $J$ is an exact reflection with gain $\rho$. A translation reset is a **strict** clip; endpoint equality is uncut. Prescribed Bob starts give a finite physical row with $x=\pm R$ after their first edge. The signed scoring graph has vertices $(\text{actual Alice vertex},x)$ and edges weighted by the true scalar gain $g$; its finiteness does not mean that the accumulated scalar $m$ takes finitely many values.
+
+**theorem 219.1 (Strict-width finite graph for arbitrary Alice control).** Suppose $2R<p+q$. For arbitrary rewards in $F$ and the arbitrary finite primitive Alice controller just specified, the actually reachable signed scoring graph is finite. The literal offline value $V=\lim_n A_n/n$ is its greatest reachable physical cycle mean, belongs to $F$, and has an eventually periodic legal Alice word attaining its limiting rate. For represented $K$ data an algorithm terminates with the exact value, such a word, and every closed comparison $V\ge z$, $V\le z$, $V=z$ for represented $z\in K$. Either player's start may independently be prescribed or free; both terminal vertices remain free.
+
+*Proof.* Put $L=p+q$. During an uncut stretch start $o=1$, flip $o$ at each $J$, and write $y=ox$. A $J$ leaves $y$ unchanged; $P,N$ respectively change it by $op,-oq$. Thus possible coordinates lie on signed translation paths in $I$, with increments in $\{p,-p,q,-q\}$ and seed $0,+R$ or $-R$. This coordinate argument does not erase any physical edge, duration or reward.
+
+Projection modulo $L$ is injective on $I$ because $2R<L$. The increments $p,-q$ are one forward step of $T(\theta)=\theta+p\pmod L$, and $-p,q$ one backward step. Irrational $p/q$ implies irrational $p/L$, so each seed's orbit is injectively indexed by $\mathbb Z$. The allowed indices are those whose phases lie in the proper closed arc $C=I\pmod L$. Every signed translation path is therefore a path in a subgraph of the nearest-neighbor integer line; it may backtrack, but cannot jump across a missing index.
+
+Let $H$ be the nonempty open complementary arc. Irrational rotation has dense positive orbits: pigeonhole gives a positive power with nonzero signed distance to the identity arbitrarily small, and its successive multiples form an arbitrarily fine circle mesh. The same argument applies to every initial phase. Hence the open sets $T^{-j}H$, $j\ge0$, cover the circle. Compactness gives some finite $N\ge1$ with
+
+$$
+\bigcup_{j=0}^{N}T^{-j}H=\mathbb R/L\mathbb Z.
+\tag{219.3}
+$$
+
+No $N+1$ consecutive indices are allowed. Each connected component has at most $N$ vertices; a stretch from one seed reaches at most $N$ possible $y$ and $2N$ possible $x$. A strict clip begins a new stretch at $+R$ or $-R$. Thus the three seeds give at most $6N$ possible differences, and at most $6N|\mathcal V_A|$ product vertices. This is an over-cover only: actual exploration starts at zero and the actual Alice start, and keeps every legal edge of (219.2), including closed ties and all strict clipping losses.
+
+Let $\lambda_*$ be the largest reachable cycle mean of this finite graph. Each simple cycle has gain in $F$ and positive integer physical duration; their finite maximum belongs to $F$. Cycle deletion bounds every length-$n$ gain above by $n\lambda_*+O(1)$. A path to a maximizing cycle, its repetitions and every unfinished period give $n\lambda_*-O(1)$ at all sufficiently large horizons. The terminal correction is bounded by $R/2$, proving $V=\lambda_*$. Exact breadth-first exploration in $K$ terminates by the proved finiteness; exact finite cycle means and comparisons then terminate. No effective real-field oracle is assumed for arbitrary $F$.
+
+For every nonempty fixed Alice word, replacing only the first edge of a free-start minimizing Bob walk by the edge from a prescribed start to the same first destination gives
+
+$$
+0\le W_{\rm fixed}(w)-W_{\rm free}(w)\le D,
+\qquad D=R+\max(p,q).
+\tag{219.4}
+$$
+
+This uses completeness and same-column row differences, and changes no later edge. Alternatively explore the actual post-first-edge rows. For finite incoming rows, $\|T_wA-T_wB\|_\infty\le\|A-B\|_\infty$ by monotonicity and additive homogeneity. Fixed primitive Alice connectors and this nonexpansiveness transfer limiting rates and periodic tails between her starts, with a bounded score change and fixed time change. Free starts are a finite maximum. No online or spliced Bob response is introduced. $\square$
+
+**corollary 219.2 (Sharp reachability cutoff, including equality).** With one Alice vertex and all three loops, irrational $p/q$ gives a finite reachable signed set from physical zero if and only if $2R<p+q$. At equality and every larger radius there are infinitely many actual reached differences. For rational $p/q$, the signed set is finite at every finite $R$, also under arbitrary finite Alice control.
+
+*Proof.* The finite implication is Theorem 219.1. For $2R\ge L$, the half-open band $[-L/2,L/2)$ contains zero and lies in $I$. From $x$ choose $P$ if $x<L/2-p$ and $N$ otherwise, assigning the tie to $N$. This is addition of $p$ modulo $L$, with no strict clip. Its irrational orbit has distinct phases dense in the band. Every phase is the end of an actual finite prefix from zero, with $J$ still available in the game. For rational $p/q$, choose $d>0$ with $p,q\in d\mathbb Z$. Each oriented stretch lies in one of the three seed cosets of this lattice; their bounded intersections, signs and resets form a finite union. The finite-graph argument applies. Infinite reachability in the irrational wide case asserts neither nonmembership nor impossibility of exact output. $\square$
+
+### 219.2. A sharp cap despite infinitely many reached profiles
+
+For the rest of this subsection Alice has **one vertex with all three independent loops**. Put
+
+$$
+L=p+q,\qquad h=\frac{t_P-t_N}{L},\qquad
+\lambda=\frac{qt_P+pt_N}{L},\qquad
+\rho_c=\lambda-2R|h|.
+\tag{219.5}
+$$
+
+**theorem 219.3 (Exact closed reflection cap and physical strict returns).** Suppose $p/q$ is irrational, $2R\ge L$ and $|h|\le1/2$. For every real $\rho$, the literal value exists and
+
+$$
+V=\lambda\quad\Longleftrightarrow\quad V\le\lambda
+\quad\Longleftrightarrow\quad\rho\le\rho_c;
+\qquad \rho>\rho_c\ \Longrightarrow\ V>\lambda.
+\tag{219.6}
+$$
+
+For $\rho\le\rho_c$ and every integer $n\ge0$,
+
+$$
+n\lambda-(1/2+|h|)R\le A_n^{\rm free}\le n\lambda,\qquad
+n\lambda-(1/2+|h|)R\le A_n^{\rm fixed}\le n\lambda+D.
+\tag{219.7}
+$$
+
+Both Bob start conventions have the same value and free terminal vertices. If $p,q,R,t_P,t_N\in F$, the solved value $\lambda$ lies in $F$, even when the comparison allows real $\rho$. For represented $K$ inputs the domain and $V\le\lambda$ tests are exact for every represented $\rho$; on $\rho\le\rho_c$, exact output and every comparison to represented $z\in K$ terminate, including equality. Above the cap only $V>\lambda$ and the corresponding failed closed cap are decided here. No arbitrary above-cap exact value or threshold algorithm is asserted.
+
+*Proof.* For one-vertex Alice, $A_{n+m}\ge A_n+A_m$: after an optimal prefix every row entry is at least its terminal minimum, so monotonicity and homogeneity allow concatenation of two maximizing physical words. Finite entries bound $A_n$ linearly; superadditivity gives a limiting rate for every $\rho$. Equation (219.4) transfers it to prescribed Bob starts.
+
+The definitions give $t_P=\lambda+hp$ and $t_N=\lambda-hq$. For a translation shift $d\in\{p,-q\}$, set $z=x+d-x'$. Then (219.2) gives, including strict clips,
+
+$$
+g-\lambda=h(x'-x)+hz-|z|/2\le h(x'-x).
+\tag{219.8}
+$$
+
+For $J$ and $\rho\le\rho_c$, $g-\lambda=\rho-\lambda\le-2R|h|\le-2hx=h(x'-x)$. Summing from physical $m_0=x_0=0$ gives $W\le n\lambda+hx_n-|x_n|/2\le n\lambda$ for every whole word. This upper inequality also holds wordwise under any controller; the equality construction uses the stated one-vertex graph.
+
+The actual uncut rotation of Corollary 219.2 gives, at every horizon, $m_n=n\lambda+hx_n$ and $W_n\ge n\lambda-(|h|+1/2)R$. It is a predetermined infinite Alice word using only $P,N$, independent of Bob's minimizing path. This proves (219.7) and $V=\lambda$ on the closed half-line, and proves $V\ge\lambda$ for every real $\rho$.
+
+For sharpness, if $h=0$ and $\rho>\rho_c=\lambda$, $J^\infty$ from zero has rate $\rho>\lambda$. If $h>0$, choose $\varepsilon>0$ so small that $h(2R-2\varepsilon)+\rho-\lambda>0$. There is an actual uncut translation prefix from zero to $a\in[-R,-R+\varepsilon)$. To see this at every $R\ge L/2$, repeat $N$ if needed to enter the band $[-R,-R+L)$, then use its irrational rotation ($P$ below $-R+q$, $N$ otherwise). The entry step cannot overshoot $-R$, because $q<L$. Density supplies $a$. From $a$, repeat $P$ if needed to enter $[R-L,R)$, then rotate there to $b\in(R-\varepsilon,R]$. Its entry step cannot overshoot $R$, because $p<L$. Call the resulting uncut word $u$, with $k=|u|$.
+
+The physical word
+
+$$
+B=uJ\operatorname{reverse}(u)J
+\tag{219.9}
+$$
+
+returns from $a$ to $a$ without a strict clip. Reversal reverses the letter order and does **not** exchange $P,N$: the same letter of displacement $d_i$ takes $-x_i$ to $-x_{i-1}$ whenever $x_i=x_{i-1}+d_i$. Hence the reflected intermediate states remain in $I$. Its true duration, gain and rate are
+
+$$
+|B|=2k+2,\qquad G_B=2k\lambda+2h(b-a)+2\rho,\qquad
+\frac{G_B}{|B|}=\lambda+\frac{h(b-a)+\rho-\lambda}{k+1}>\lambda.
+\tag{219.10}
+$$
+
+The actual prefix reaches $a$; repeated $B$ preserves its phase and adds $G_B$ to the scalar. An unfinished period and the terminal minimum change scores by bounded amounts, so this is a strict lower witness for the literal value. For $h<0$, enter the upper band first and choose $a$ near $+R$, then $b$ near $-R$ in the lower band; now $h(b-a)>|h|(2R-2\varepsilon)$, and the same argument works. There is no fictitious reset or Bob restart. Exact ordered iteration finds these finite words for represented data; density proves termination without a uniform short-period assertion near the cap. Together with $V\ge\lambda$, this proves every equivalence in (219.6). $\square$
+
+**proposition 219.4 (Precise exclusion of eventual periodicity).** Under Theorem 219.3, if $|h|<1/2$ and $\rho<\rho_c$, no eventually periodic Alice word attains $V=\lambda$. If $2R=L$, $0<|h|<1/2$ and $\rho=\rho_c$, the same exclusion holds at the closed boundary.
+
+*Proof.* Every nonempty period induces a continuous projective map $I\to I$, hence a fixed difference $x_*$. The finite row $(x_*/2,-x_*/2)$ returns after the period to itself plus a common scalar $G$; its repeated rate is $G$ divided by the physical period length. Sup-norm nonexpansiveness transfers this rate to any actual finite row after an actual prefix. This auxiliary row computes the rate of a given periodic word; it is not substituted for a physical initial condition in an optimizing construction.
+
+Along its fixed trajectory the nonnegative translation loss in (219.8) is $|z|/2-hz$, strictly positive at every strict clip when $|h|<1/2$. The reflection loss is $\lambda-\rho-2hx\ge\rho_c-\rho$. A period with rate $\lambda$ must have zero total loss after the $hx$ potential telescopes. For $\rho<\rho_c$ it can contain neither $J$ nor a strict clip. A nonempty uncut $P,N$ word has displacement $ap-bq\ne0$, for nonnegative integer counts $a,b$, so cannot close.
+
+At $\rho=\rho_c$, $h>0$, every zero-loss $J$ must take $+R$ to $-R$. Between consecutive $J$ occurrences in a periodic trajectory, an uncut translation word must therefore have displacement $2R=L$. Its counts would satisfy $(a-1)p=(b+1)q$, impossible by irrationality. If $h<0$, the required displacement is $-L$, giving $(a+1)p=(b-1)q$, equally impossible. A period without $J$ was already excluded. This proof needs the strict slope hypothesis; it makes no boundary exclusion claim for all larger radii. Nonperiodic attainment is compatible with exact scalar field output. $\square$
+
+**corollary 219.5 (Critical exact value and a 480-step above-cap certificate).** Put $s=\sqrt2$, $p=1$, $q=s$, $R=(1+s)/2$, $t_P=1$, $t_N=0$. The three matrices are
+
+$$
+P=\begin{pmatrix}3/2&2+s/2\\1+s/2&1/2\end{pmatrix},\quad
+N=\begin{pmatrix}-s/2&1/2\\1/2+s&s/2\end{pmatrix},\quad
+J_\rho=\begin{pmatrix}\rho+(1+s)/2&\rho\\\rho&\rho+(1+s)/2\end{pmatrix}.
+\tag{219.11}
+$$
+
+For every real $\rho\le1-s$, $V=2-s$ and $n(2-s)-(3+s)/4\le A_n^{\rm free}\le n(2-s)$ for every $n\ge0$, with the prescribed-start bounds of (219.7). Infinitely many actual profiles are reached and no eventually periodic word attains this value, including at $\rho=1-s$. For every real $\rho>1-s$, $V>2-s$. At $\rho=101/100-s$, the exact replay gives a physically reached uncut return of 480 steps, using all three letters, whose rate exceeds $2-s$ by $-33799/24000+(239/240)s>0$.
+
+*Proof.* Here $h=s-1\in(0,1/2)$, $\lambda=2-s$ and $\rho_c=1-s$; apply Corollary 219.2, Theorem 219.3 and Proposition 219.4. For the finite certificate the preserved replay output records the exact prefix, translation word $u$ of length 239 and period $uJ\operatorname{reverse}(u)J$. Its actual phases are $a=218-155s$, $b=359-253s$, its gain is $14201/50-2s$, its rate is $14201/24000-s/240$, and its strict-clip count is zero, both along the prefix and return. The program checks closure, true gain and positive gap using rational-square order. The general strictness for every positive excess is supplied by (219.9)–(219.10), not by this single finite certificate. $\square$
+
+### 219.3. Strict three-matrix advantage beyond the old radius
+
+**proposition 219.6 (A wider finite exact fixture).** With one Alice vertex, set $p=1,q=s=\sqrt2,R=9/8,t_P=t_N=1,\rho=99/100$. Thus $\min(p,q)<R<(p+q)/2$. Retaining every playable entry, the matrices are
+
+$$
+P=\begin{pmatrix}3/2&21/8\\13/8&1/2\end{pmatrix},\quad
+N=\begin{pmatrix}1-s/2&17/8-s/2\\17/8+s/2&1+s/2\end{pmatrix},\quad
+J=\begin{pmatrix}423/200&99/100\\99/100&423/200\end{pmatrix}.
+\tag{219.12}
+$$
+
+For free or prescribed Bob start and free terminals, the exact full and pair-restriction values are
+
+$$
+V(P,N,J)=\frac{2799}{2800},\qquad
+V(P,N)=\frac{127}{116}-\frac{2s}{29},\qquad
+V(P,J)=\frac{299}{300},\qquad V(N,J)=\frac{199}{200}.
+\tag{219.13}
+$$
+
+Every pair value is strictly smaller than the full value. At the closed threshold $z=2799/2800$, the full comparison $V\ge z$ is true and every pair comparison is false. The general pair-deletion obstruction is already established by §218; this fixture shows its persistence with genuinely same-sign uncut moves beyond that section's radius hypothesis.
+
+*Proof.* The preserved exact replay explores from physical zero using (219.2). It lists exactly 67 signed states and 201 unit-duration edges, including $-9/8\xrightarrow{P}-1/8$ uncut. In that exact state order it supplies a potential $H$ satisfying $g\le2799/2800+H_j-H_i$ for **every** actual edge $i\to j$. Telescoping with bounded $H$ and the true terminal correction gives the all-word upper limiting bound. The first physical $N$ from zero reaches $-9/8$, retaining its actual clipping loss. There repeat
+
+$$
+\mathtt{PPNPNPPNPNPJPNPNPPNPNPPNPNPNPPNPNPPNPNPJPNPNPPNPNPPNPNPN}.
+\tag{219.14}
+$$
+
+This 56-edge period returns to $-9/8$, with 54 translation letters, two $J$ letters, no strict clip and gain $54+2(99/100)=2799/50$. It gives the matching lower rate at every horizon up to bounded error.
+
+For each literal two-letter restriction, the same preserved output lists all reached states, an upper potential checked on every edge, and an attaining tight physical cycle. The respective state counts are $35,9,5$, and the recorded cycles are $\mathtt{PPNPNPPNPNPPNPNPNPPNPNPPNPNPN}$ from $-9/8$, $\mathtt{PJP}$ from $0$, and $\mathtt{JNJN}$ from $-9/8$. Their native gains are $127/4-2s$, $299/100$, and $199/50$. These phases are reachable, and the cycles and upper potentials prove the remaining equalities. The full-minus-pair gaps are $(5600s-7729)/81200$, $1/336$ and $13/2800$. The first is positive since $2\cdot5600^2=62720000>7729^2=59737441$; the others are positive rationals. Equation (219.4) transfers starts. This certificate uses full scalar gains and physical durations, not a fit to finite sampled words. $\square$
+
+### 219.4. Sources, replay, provenance and remaining scope
+
+This is `repo-derived` ordinary mathematics extending the pinned Theory mechanisms: §27 supplies complementary-translation rotation and occupation matching; §§63–65 supply prior two-matrix membership, mortality and the arbitrary-controller exact algorithm; §97 supplies physical clipping, affine reward/displacement inequalities and finite-cycle methods. §99 has a width $p+q$ result for a different two-component orientation-preserving switching model. §218 supplies the centered three-matrix narrow-radius magnitude reduction and prior strict pair deletion. The new finite argument handles reversed rotation indices through nearest-neighbor holes; the wide result identifies the exact centered-reflection reward boundary and physically reachable uncut strict returns at every $2R\ge p+q$. §181 already exhibits an interior reflected-cap equality with no eventually periodic optimizer and supplies the fixed-period/nonexpansive proof mechanism used here. General endpoint equality problems in §§180–181 are not thereby solved. No exhaustive novelty or external priority claim is made.
+
+The [preserved packet](../../../replay/q61-width-cap-219/manifest.json) contains the author's `proof.txt`, `replay.py`, `replay-output.json`, `source-receipt.json` and `primary-excerpts.txt` byte for byte. The receipt fixes the six Theory volumes at the requested pin. The paper/game/question are `literature-attested`; the primary paper retains Meyerovitch–Young authorship and CC BY 4.0 attribution, and repository additions follow Apache-2.0. A preparation-time read of the current arXiv abstract page on 12 December 2026 lists only v1 in its submission history; this is a primary-version check, not a later-literature search.
+
+Run both preserved standard-library checkers, with assertions and exact output checks:
+
+```sh
+python3 -I -B replay/q61-width-cap-219/verify.py
+```
+
+The author checker uses exact rational pairs and rational-square order to verify literal normal forms on sample rows (45 cases), 1,089 word/start cases against 37,320 complete Bob walks, all finite-fixture and pair edges via upper potentials and tight cycles, 54 cap branch-endpoint checks, 1,001 distinct critical-rotation phases and their horizon bounds, and the actual 480-step strict return. Preparation reran these exact bytes and obtained byte-identical output. The [separate audit](../../../replay/q61-width-cap-219/audit/audit.txt) independently checked literal matrix minima without author imports: 384 normal-form cases including branch contacts, 750 cap endpoint/midpoint checks, 15,000 rotation horizons, both signs and closed endpoints of the slope, additional strictly wider actual returns, and a constrained primitive controller with parallel edges. The wrapper reruns its numerical functions unchanged against the preserved exact output; historical host-specific source checks remain recorded in the audit, while preparation separately verifies the immutable pin. These finite checks support the certificates; the proofs supply density, the universal finite-width theorem, all real cap rewards and the nonperiodicity quantifiers.
+
+The carrier is `consensus-rnd:sshx`: the supplied author proof/checker are one contribution; this preparation worker checks source bytes, reruns the preserved checker and prepares the append and request supplement. The separately commissioned context-informed audit approves author proof SHA-256 `281559d3381c498a999c2d89d4348e441454beee74c68fc7270104fdea349298` within its hypotheses, without a mathematical fix. Its sample-versus-branch evidence clarification and its request to retain the existing nine-state exact-output obstruction are incorporated here. Its checker and output are preserved unedited. This is not blind/model-diverse consensus, Pro/Oracle review, Lean/kernel acceptance or frozen coverage; preparation reruns are not a new independent review. Preparation used the repository's Theory volume template and did not ingest or publish anything.
+
+Existing Requests [#1930](https://github.com/the-omega-institute/trureturing-requests/issues/1930) is verified from the preceding §218 publication receipt and its matching [posted supplement](https://github.com/the-omega-institute/trureturing-requests/issues/1930#issuecomment-7634261624). The prospective new locators in source `meyerovitch-young-assignment-threshold-and-coupled-rotation-continuation-v` are `theorem/219.1`, `corollary/219.2`, `theorem/219.3`, `proposition/219.4`, `corollary/219.5` and `proposition/219.6`; these are planned locations, not issued atom IDs or coverage. The request supplement remains a local draft reflecting the received audit, with final publication and native atom receipts still absent.
+
+Universal field membership, arbitrary three-matrix/two-state field membership, independent third interior translations, wide exact values under arbitrary Alice control and arbitrary above-cap values/comparisons remain outstanding here. Accepted Theorem 22.1 already rules out terminating exact output with decidable zero comparison for its complete nine-state Bob family, even with promised values in $K$; this known obstruction is retained, not relabeled as a still-open unrestricted algorithm problem. §§216–217 retain their three-state scope. This append makes no two-state hardness or nonmembership claim, and settles neither Question 6.2 nor soficity of the original optimizing shift.
+
+## 追加锚（本行以下为增补区）
+
+## 220. Complete exact values for the one-vertex wide centered-reflection game
+
+This sequential supplement follows the unchanged §219 append prepared against Theory `a96cb6b2dda5d2195d0cfbc398ed4807e2d0c2e1`. It extends that batch's solved wide cap to a complete value formula for the same centered matrices with **one Alice vertex and all three independent loops**, including every real reward and every actual strict clip. The above-cap limitations recorded in §219 describe that earlier batch; the present extension is confined to this one-vertex family.
+
+Keep the physical matrices (219.1), complete two-state Bob including both loops, native duration one, and the whole-word offline order. Thus $P=Q(p,t_P)$, $N=Q(-q,t_N)$ and $J=J_\rho$, with $p,q,R>0$, $p/q$ irrational and $W=2R\ge L=p+q$. Rewards $t_P,t_N,\rho$ are arbitrary real numbers, without sign restrictions. From physical zero $(0,0)$ use the literal column minima (219.2), actual difference $x\in[-R,R]$, mean score $m$, and free-terminal score $m-|x|/2$. Either Bob start may instead be prescribed. All letters remain playable outside their uncut guards; a closed guard contact is uncut and a strict clip retains its true loss.
+
+Put
+
+$$
+\lambda=\frac{qt_P+pt_N}{L},\qquad h=\frac{t_P-t_N}{L},\qquad
+\mu=\max\{\lambda,t_P-p/2,t_N-q/2\}.
+\tag{220.1}
+$$
+
+The translation-only baseline $\mu$ is the existing §64 calculation: the uncut irrational rotation attains $\lambda$ in limiting rate, and the constant $P$ and $N$ words attain their saturated rates $t_P-p/2$ and $t_N-q/2$. This use credits the prior two-matrix result.
+
+### 220.1. Exact count blocks, including unavoidable clipping
+
+**lemma 220.1 (Sharp block allowance and actual periodic returns).** For nonnegative integer counts $a,b$, set $k=a+b$, $D=ap-bq$, and $u_+=\max(u,0)$. Every translation word with these counts, followed by $J$, has mean gain at most
+
+$$
+B(a,b)=k\lambda+hD-\frac{(|D|-W)_+}{2}+\rho.
+\tag{220.2}
+$$
+
+For each count pair an ordering realizes this bound as the rate $B(a,b)/(k+1)$ of a physically reached periodic tail. If $|D|\le W$, it has an uncut mirror period of duration $2k+2$. If $D>W$ or $D<-W$, it has a period of duration $k+1$ whose total clipping distance is exactly $|D|-W$, all on the corresponding endpoint side. The empty block permits $J^\infty$ at zero.
+
+*Proof.* Write $d_i=p$ or $-q$ and $z_i=x_{i-1}+d_i-x_i$ for the signed actual clipping correction. Since $t_P=\lambda+hp$ and $t_N=\lambda-hq$, the translation gain is exactly
+
+$$
+k\lambda+hD-\tfrac12\sum_i|z_i|,\qquad
+\sum_i z_i=D-(x_k-x_0),\qquad
+\sum_i|z_i|\ge(|D|-W)_+.
+\tag{220.3}
+$$
+
+The final $J$ adds $\rho$, proving the upper bound for every ordering and incoming phase.
+
+For $|D|\le W$, first work on $[0,W]$, starting at $0$ if $D\ge0$ and at $-D$ otherwise. Both this start and its predetermined final point lie in $[0,W]$. While both letter types remain, at least one is uncut-enabled because
+
+$$
+[0,W-p]\ \cup\ [q,W]=[0,W]\qquad(W\ge p+q).
+\tag{220.4}
+$$
+
+Take an enabled letter. Once only one type remains, its monotone remaining trajectory lies between the current and predetermined final points. Thus the resulting word $u$ has an uncut realization after shifting to $[-R,R]$.
+
+This same ordering has an actually reachable feasible start. If $s_j$ are its partial sums, including $s_0=0$, its feasible starting interval is
+
+$$
+C_u=[-R-\min_j s_j,\ R-\max_j s_j].
+\tag{220.5}
+$$
+
+If $C_u$ has positive length, choose a band $[c,c+L]\subseteq[-R,R]$ whose interior intersects it in positive length. From zero, repeated $P$ or repeated $N$, as appropriate, enters the band without clipping: its entry overshoot is less than $p<L$ or $q<L$. On $[c,c+L)$ choose $P$ below $c+q$ and $N$ at or above it. This is an uncut irrational rotation, so an actual finite prefix reaches $C_u$. A possible initial right endpoint enters the half-open band by one $N$.
+
+If $C_u=\{x\}$, some prefix $v$ of $u$ takes $x$ to an endpoint $y\in\{-R,R\}$. Reach $-y$ by repeating the appropriate translation until an actual clip. Reverse $v$ without exchanging its letters: the step of displacement $d_i$ takes $-x_i$ to $-x_{i-1}$. Consequently $\operatorname{reverse}(v)$ takes $-y$ to $-x$ uncut, and $J$ reaches $x$. This includes an empty prefix and uses no fictitious starting phase.
+
+From the reached feasible start, $uJ\operatorname{reverse}(u)J$ returns to it without clipping, with gain $2k\lambda+2hD+2\rho$ and duration $2k+2$. This proves the asserted rate, including endpoint contacts.
+
+If $D>W$, start at $-R$, reached by actual $N$ clips. Use (220.4) until a letter type is exhausted. The $P$ letters cannot be exhausted while an $N$ remains: the predetermined unclipped final point is $-R+D>R$, whereas the remaining negative moves would put it below the current point in the strip. Thus $N$ is exhausted first. The remaining $P$ letters end at $R$, and their nonnegative clipping corrections sum to $D-W$. The word $uJ$ returns exactly to $-R$ with gain (220.2). For $D<-W$, exchange $P,N$ and the two endpoints; all corrections are nonpositive and their absolute sum is $-D-W$. Every preparation prefix retains its scalar score. Bounded unfinished periods and $|x|/2\le R/2$ preserve the rate at all long horizons. $\square$
+
+### 220.2. All rewards, finite exact maximization and closed comparisons
+
+**theorem 220.2 (Complete wide one-vertex value).** Under the setup above, for $a,b\in\mathbb Z_{\ge0}$ put $k=a+b$, $D=ap-bq$ and define
+
+$$
+F(a,b)=k(\lambda-\mu)+hD-\frac{(|D|-W)_+}{2}+\rho-\mu,
+\qquad
+M=\begin{cases}
+\rho-\mu+|h|W,&|h|\le1/2,\\
+\rho-\mu+W/2,&|h|>1/2.
+\end{cases}
+\tag{220.6}
+$$
+
+The literal optimized finite-horizon mean has a limit, the same for free or either prescribed Bob start, and
+
+$$
+V=\mu+\max\left\{0,\ \sup_{a,b\in\mathbb Z_{\ge0}}\frac{F(a,b)}{a+b+1}\right\},\qquad
+V=\mu\ \Longleftrightarrow\ V\le\mu\ \Longleftrightarrow\ M\le0.
+\tag{220.7}
+$$
+
+When $M>0$, find any counts with $m_0=F(a,b)/(a+b+1)>0$ and put $N=\lfloor M/m_0\rfloor$. Then the exact finite formula is
+
+$$
+V=\mu+\max_{\substack{a,b\in\mathbb Z_{\ge0}\\a+b+1\le N}}
+\frac{F(a,b)}{a+b+1}.
+\tag{220.8}
+$$
+
+Every candidate at the cutoff is retained, including all ties. A maximizing count pair supplies the physically reached period of Lemma 220.1. If all six inputs lie in a real subfield $\mathbb F$, then $V\in\mathbb F$. For represented $K=\mathbb Q(\sqrt2)$ inputs, exact output, such an attaining period when $V>\mu$, and every closed comparison $V\ge z$, $V\le z$, $V=z$ for represented $z\in K$ terminate. There is no assumption that $V=\mu$ has a periodic optimizer.
+
+*Proof.* First $F(a,b)\le M$ uniformly. If $|h|\le1/2$, (220.1) gives $\mu=\lambda$, and
+
+$$
+hD-\tfrac12(|D|-W)_+\le |h|W.
+\tag{220.9}
+$$
+
+If $h>1/2$, let $c=h-1/2>0$. Then $\mu=\lambda+cp$ and
+
+$$
+F(a,b)=\rho-\mu-cLb+\tfrac12\bigl[D-(|D|-W)_+\bigr]
+\le\rho-\mu+W/2.
+\tag{220.10}
+$$
+
+If $h<-1/2$, put $c=-h-1/2>0$. Now $\mu=\lambda+cq$ and
+
+$$
+F(a,b)=\rho-\mu-cLa+\tfrac12\bigl[-D-(|D|-W)_+\bigr]
+\le\rho-\mu+W/2.
+\tag{220.11}
+$$
+
+These inequalities also bound every translation-only block of length $k$ by $k\mu+C$, where $C=|h|W$ for $|h|\le1/2$, and $C=W/2$ otherwise.
+
+Let $V_*$ denote the right side of (220.7). Split any whole word from zero into translation blocks followed by $J$, and a final translation-only block. Equations (220.2) and (220.6) bound each completed block by its duration times $V_*$, and the final block by its duration times $\mu+C$. Since $V_*\ge\mu$ and the terminal minimum is at most $m$, every horizon satisfies $A_n\le nV_*+C$. Conversely the actual baseline words give lower limiting rate $\mu$, and every count candidate is an actual periodic-tail rate by Lemma 220.1. Each such tail has a bounded incomplete-period correction at every horizon. Taking the supremum proves existence of the limit and $V=V_*$, without restarting Bob at a block boundary.
+
+Moreover some $F(a,b)>0$ if and only if $M>0$. Necessity follows from $F\le M$. For sufficiency with $|h|\le1/2$, use the empty block if $h=0$. Otherwise $\{ap-bq:a,b\ge0\}$ is dense in $\mathbb R$: arbitrarily large positive multiples of $p$ are dense modulo $q$, and a nonnegative multiple of $q$ supplies the integer correction. Choose $D$ inside $[-W,W]$ sufficiently near the endpoint with sign $h$; then $F=\rho-\mu+hD>0$. For $h>1/2$, take $b=0$ and $ap\ge W$ in (220.10), giving $F=M$ exactly. For $h<-1/2$, take $a=0$ and $bq\ge W$ in (220.11). Thus enumeration by $a+b$ finds a positive witness whenever $M>0$, including arbitrarily small positive margins. The cases $|h|=1/2$ are included in (220.9), not discarded.
+
+If $M\le0$, return $\mu$ directly, including $M=0$. If $M>0$, every length $a+b+1>M/m_0$ has $F/(a+b+1)<m_0$. The finite set in (220.8) contains the witness; it therefore attains the entire supremum. The maximum belongs to the input field. In $K$, rational-pair arithmetic, signs, equality and floors are exact; both the positive-witness search and the finite count cutoff terminate. Lemma 220.1 constructs all its word orderings and reaches exactly; density is used algorithmically only to hit an interval of positive length, and its singleton case is explicit.
+
+Finally the wordwise first-edge comparison (219.4) gives $0\le W_{\rm fixed}(w)-W_{\rm free}(w)\le R+\max(p,q)$, so prescribed Bob starts have the same value. Their actual first row is finite; the same endpoint and band preparations work from its phase. At $V=\mu$ a baseline rotation or saturated constant word suffices, and the precise exclusions of periodic attainment in Proposition 219.4 remain valid. For $|h|\le1/2$, $M=\rho-\lambda+W|h|$ recovers the old closed reflection cap; it is an inherited consequence, while (220.8) supplies the new exact above-cap output. Rational $p/q$ already has a finite exact scoring graph at every radius by Corollary 219.2; the density-based sign criterion here is asserted for the stated irrational case. $\square$
+
+### 220.3. Exact strict-clip separation from eventual uncut control
+
+**proposition 220.3 (A strictly clipped maximizing period).** Take $s=\sqrt2$, $p=s$, $q=1$, $R=5/4$, $t_P=9s/20$, $t_N=-9/20$ and $\rho=0$. The literal matrices are
+
+$$
+P=\begin{pmatrix}19s/20&19s/20+5/4\\5/4-s/20&-s/20\end{pmatrix},\qquad
+N=\begin{pmatrix}-19/20&3/10\\13/10&1/20\end{pmatrix},\qquad
+J=\begin{pmatrix}5/4&0\\0&5/4\end{pmatrix}.
+\tag{220.12}
+$$
+
+Here $\lambda=\mu=0$, $h=9/20$ and $W=5/2\ge1+s$. The full value and the supremal limiting upper rate among actual infinite words with only finitely many strict clips are, respectively,
+
+$$
+V_{\rm full}=\frac{25-2s}{60}=\frac5{12}-\frac{s}{30},\qquad
+V_{\rm eventually\ uncut}=\frac{9s}{40},\qquad
+V_{\rm full}>V_{\rm eventually\ uncut}>\frac9{32}.
+\tag{220.13}
+$$
+
+*Proof.* For $k\ge3$, (220.9) bounds every count-block rate by $hW/(k+1)\le9/32$. For $k=0$ the rate is zero. For $k=1$ the largest is $9s/40$, from $P$. At $k=2$, the two-$P$ block has $D=2s>W$ and rate $(25-2s)/60$. The other counts have rates $h(s-1)/3$ and $-2h/3$, both smaller than $9s/40$. The displayed strict comparisons reduce to $50>31s$ and $s>5/4$, proved by $2500>1922$ and $2>25/16$. Theorem 220.2 proves the full optimum.
+
+The actual prefix $NN$ reaches $-5/4$ from zero with one strict clip. There repeat $PPJ$: the first $P$ is uncut, the second clips strictly with overshoot $2s-5/2>0$, and $J$ returns exactly to $-5/4$. Its gain is $5/4-s/10=3V_{\rm full}$; every repeated three-edge period has one strict clip.
+
+After the last strict clip of an eventually uncut word, every translation block has $|D|\le W$. Thus the two-$P$ candidate is impossible at any phase. All remaining completed-block rates are at most $9s/40$ by the same count bounds, and a final translation-only block has gain $hD\le hW$, uniformly in its length. A finite initial segment has no effect on limiting upper rate. Conversely, after the same prefix $NN$, repeat $PJPJ$ from $-5/4$. It returns there without a strict clip; its second $P$ meets $+5/4$ exactly, an uncut closed contact. Its gain is $9s/10=4V_{\rm eventually\ uncut}$. This proves both exact values under real physical preparation, rather than replacing the full game by its uncut subproblem. $\square$
+
+### 220.4. Antecedents, exact evidence and scope
+
+The game and question are `literature-attested`: Tom Meyerovitch and Aidan Young, *Rationality and computability of the covering radius for sofic shifts*, [arXiv:2603.21449v1, §4/(6) and Q6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1), retaining their authorship and CC BY 4.0 attribution. These additions are `repo-derived`. The six antecedent volumes match the §219 pin byte-for-byte. §§27 and 63–65 supply rotation, the baseline and exact two-matrix values; §63 already uses a positive-witness duration cutoff, and §97 supplies clipping/cycle bounds. §§184–187 already give displacement/debit block bounds, exact values and full-versus-uncut separations for the different, asymmetrically guarded matrices (184.1). Corollary 182.3 already decides equality at the optimal orientation-cycle cap. §218 supplies narrow centered membership; §219 supplies its strict-width extension, cap, physical mirror and nonperiodicity mechanisms. The new scope is the sharp common-strip count allowance, actual singleton reaches and all-reward wide formula. No duplicate full formula for this family occurs in these antecedents or the prepared §219; no external priority claim is made.
+
+The author source is `q61-wide-one-vertex-exact-value.txt`, with `q61-wide-exact-replay.py` and `q61-wide-exact-replay-output.txt`. The standard-library replay uses the existing `q61-three-next/replay.py` helpers, checks both raw physical column gains of $PPJ$ and $PJPJ$, and reproduces its saved output byte-for-byte. Preserve these three source artifacts and that helper dependency with the §219 packet. The separate uncut manuscript is not needed or duplicated.
+
+Carrier: `consensus-rnd:sshx`. The supplied proof/replay are the author contribution; this preparation worker separately checked the argument and scoped antecedents. The commissioned same-model fault-finding audit, `q61-wide-value-audit/audit.txt`, returns APPROVE with no blocking defect; its independent literal-matrix checker imports no author code. Preparation also checked exact count, singleton and slope cases. Finite checks corroborate the formulas; the proofs supply the universal claims. This is ordinary mathematics, without Lean/kernel acceptance or frozen coverage; the assembled §220 itself has no further independent audit.
+
+The intended sequential publication is §219 followed by this §220 in the same Continuation V source, preserving every preceding byte and anchor. Existing Requests [#1930](https://github.com/the-omega-institute/trureturing-requests/issues/1930), verified by the §219 preparation receipt, remains the sole supplement target; prospective new locators are `lemma/220.1`, `theorem/220.2` and `proposition/220.3`. Actual atom IDs and accepted revision are supplied only by later native ingestion and protected publication. Arbitrary wide Alice controllers, arbitrary three-matrix/two-state membership, independent third interior translations, unrestricted Q6.1 and Q6.2 remain outside this result. The existing nine-state obstruction of Theorem 22.1 remains intact.
+
+## 追加锚（本行以下为增补区）

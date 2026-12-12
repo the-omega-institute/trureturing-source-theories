@@ -1,0 +1,325 @@
+{
+  "independence": "No author imports; independent exact arithmetic and literal matrix minima",
+  "arithmetic": "Q(sqrt(2)), rational coefficients and exact square comparisons",
+  "provenance": {
+    "pin": "a96cb6b2dda5d2195d0cfbc398ed4807e2d0c2e1",
+    "volumes": [
+      {
+        "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md",
+        "sha256": "70ea8b7ef25bdcb8397f6a369b430d0ef380583718a09582b3857ba3666f91e9",
+        "bytes": 374282
+      },
+      {
+        "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_I.md",
+        "sha256": "f27e32e87cf2c888582bd8ada6e57d3ea35e0aa685a23069baa1eb961302563c",
+        "bytes": 470415
+      },
+      {
+        "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_II.md",
+        "sha256": "b10e68f14498a4ddab66d30f4047e7fb6a6e753b189230898dd5de890f29f215",
+        "bytes": 293382
+      },
+      {
+        "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_III.md",
+        "sha256": "70437ac4e5a2fc19b43e9c09c58900d248a3a5b734370776d6f3b52df7fff419",
+        "bytes": 187666
+      },
+      {
+        "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_IV.md",
+        "sha256": "f86cb5c9fb1a7b2188d387e5b2709f48b43d05c4881bdafc48f659e8d830e194",
+        "bytes": 320725
+      },
+      {
+        "path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_V.md",
+        "sha256": "c4156e4f8dbea81c97aee11d129a7e985d2ad91c0830b32940a21c89bcdc030f",
+        "bytes": 232349
+      }
+    ],
+    "continuation_sha256": "e5aecc8ba7a17a956dea5a89fae4488ec1315d1ed1dd5109a16981b714b10ed2",
+    "primary_sha256": "584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543",
+    "author_files": {
+      "proof.txt": "281559d3381c498a999c2d89d4348e441454beee74c68fc7270104fdea349298",
+      "replay.py": "cd9105c95acdb8fca236075f31d9c7e9c18c5e7118c2a5ee83946ecb072e12b9",
+      "replay-output.json": "4cec6922473fcddc0e8b05fef5f59bf378fddee2bcb4c36d1d2619593789c18c",
+      "source-receipt.json": "8d78b5462173d3060449522bc412ea994a7e6bb4c2521de544340df0a7309563"
+    }
+  },
+  "normal_forms": {
+    "literal_matrix_cases": 384,
+    "translation_contacts": 32,
+    "strict_translation_clips": 160,
+    "tested_outside_output_strip": true
+  },
+  "finite_certificates": [
+    {
+      "alphabet": "PNJ",
+      "states": 67,
+      "edges": 201,
+      "value": [
+        "2799/2800",
+        "0"
+      ],
+      "physical_prefix": "N",
+      "cycle": "PPNPNPPNPNPJPNPNPPNPNPPNPNPNPPNPNPPNPNPJPNPNPPNPNPPNPNPN",
+      "cycle_length": 56,
+      "cycle_gain": [
+        "2799/50",
+        "0"
+      ],
+      "cycle_strict_clips": 0,
+      "full_minus_value": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "alphabet": "PN",
+      "states": 35,
+      "edges": 70,
+      "value": [
+        "127/116",
+        "-2/29"
+      ],
+      "physical_prefix": "N",
+      "cycle": "PPNPNPPNPNPPNPNPNPPNPNPPNPNPN",
+      "cycle_length": 29,
+      "cycle_gain": [
+        "127/4",
+        "-2"
+      ],
+      "cycle_strict_clips": 2,
+      "full_minus_value": [
+        "-7729/81200",
+        "2/29"
+      ]
+    },
+    {
+      "alphabet": "PJ",
+      "states": 9,
+      "edges": 18,
+      "value": [
+        "299/300",
+        "0"
+      ],
+      "physical_prefix": "",
+      "cycle": "PJP",
+      "cycle_length": 3,
+      "cycle_gain": [
+        "299/100",
+        "0"
+      ],
+      "cycle_strict_clips": 0,
+      "full_minus_value": [
+        "1/336",
+        "0"
+      ]
+    },
+    {
+      "alphabet": "NJ",
+      "states": 5,
+      "edges": 10,
+      "value": [
+        "199/200",
+        "0"
+      ],
+      "physical_prefix": "N",
+      "cycle": "JNJN",
+      "cycle_length": 4,
+      "cycle_gain": [
+        "199/50",
+        "0"
+      ],
+      "cycle_strict_clips": 0,
+      "full_minus_value": [
+        "13/2800",
+        "0"
+      ]
+    }
+  ],
+  "offline": {
+    "alice_word_start_cases": 1089,
+    "complete_bob_walks": 37320
+  },
+  "wide_cap": {
+    "literal_cap_branch_endpoint_and_midpoint_checks": 750,
+    "actual_rotation_horizons": 15000,
+    "phases_per_rotation": 1001,
+    "tested_slope_signs_and_closed_endpoints": true
+  },
+  "strict_return": {
+    "prefix_length": 373,
+    "period_length": 480,
+    "a": [
+      "218",
+      "-155"
+    ],
+    "b": [
+      "359",
+      "-253"
+    ],
+    "gain": [
+      "14201/50",
+      "-2"
+    ],
+    "rate": [
+      "14201/24000",
+      "-1/240"
+    ],
+    "gap": [
+      "-33799/24000",
+      "239/240"
+    ],
+    "all_steps_literal_and_uncut": true,
+    "actual_prefix_and_three_periods_fixed_starts_checked": true
+  },
+  "additional_above_cap_returns": [
+    {
+      "R": [
+        "2",
+        "0"
+      ],
+      "h": [
+        "-1",
+        "1"
+      ],
+      "prefix_length": 167,
+      "period_length": 488,
+      "a": [
+        "97",
+        "-70"
+      ],
+      "b": [
+        "241",
+        "-169"
+      ],
+      "gap": [
+        "-33799/24400",
+        "239/244"
+      ],
+      "strict_clips": 0
+    },
+    {
+      "R": [
+        "2",
+        "0"
+      ],
+      "h": [
+        "1",
+        "-1"
+      ],
+      "prefix_length": 410,
+      "period_length": 332,
+      "a": [
+        "241",
+        "-169"
+      ],
+      "b": [
+        "336",
+        "-239"
+      ],
+      "gap": [
+        "23901/16600",
+        "-169/166"
+      ],
+      "strict_clips": 0
+    },
+    {
+      "R": [
+        "4",
+        "0"
+      ],
+      "h": [
+        "-1",
+        "1"
+      ],
+      "prefix_length": 165,
+      "period_length": 496,
+      "a": [
+        "95",
+        "-70"
+      ],
+      "b": [
+        "243",
+        "-169"
+      ],
+      "gap": [
+        "-33799/24800",
+        "239/248"
+      ],
+      "strict_clips": 0
+    },
+    {
+      "R": [
+        "1/2",
+        "1/2"
+      ],
+      "h": [
+        "1/2",
+        "0"
+      ],
+      "prefix_length": 373,
+      "period_length": 480,
+      "a": [
+        "218",
+        "-155"
+      ],
+      "b": [
+        "359",
+        "-253"
+      ],
+      "gap": [
+        "7001/24000",
+        "-33/160"
+      ],
+      "strict_clips": 0
+    },
+    {
+      "R": [
+        "1/2",
+        "1/2"
+      ],
+      "h": [
+        "-1/2",
+        "0"
+      ],
+      "prefix_length": 204,
+      "period_length": 340,
+      "a": [
+        "120",
+        "-84"
+      ],
+      "b": [
+        "218",
+        "-155"
+      ],
+      "gap": [
+        "-4949/17000",
+        "7/34"
+      ],
+      "strict_clips": 0
+    },
+    {
+      "R": [
+        "2",
+        "0"
+      ],
+      "h": [
+        "0",
+        "0"
+      ],
+      "period": "J",
+      "gap": [
+        "1/100",
+        "0"
+      ]
+    }
+  ],
+  "constrained_controller": {
+    "reachable_product_states_by_start": [
+      64,
+      65
+    ],
+    "literal_legal_paths_through_horizon_five": 726,
+    "primitive_and_parallel_edge_identity_retained": true
+  }
+}

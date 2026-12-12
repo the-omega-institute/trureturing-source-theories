@@ -1,0 +1,24 @@
+**proposition 220.3 (A strictly clipped maximizing period).** Take $s=\sqrt2$, $p=s$, $q=1$, $R=5/4$, $t_P=9s/20$, $t_N=-9/20$ and $\rho=0$. The literal matrices are
+
+$$
+P=\begin{pmatrix}19s/20&19s/20+5/4\\5/4-s/20&-s/20\end{pmatrix},\qquad
+N=\begin{pmatrix}-19/20&3/10\\13/10&1/20\end{pmatrix},\qquad
+J=\begin{pmatrix}5/4&0\\0&5/4\end{pmatrix}.
+\tag{220.12}
+$$
+
+Here $\lambda=\mu=0$, $h=9/20$ and $W=5/2\ge1+s$. The full value and the supremal limiting upper rate among actual infinite words with only finitely many strict clips are, respectively,
+
+$$
+V_{\rm full}=\frac{25-2s}{60}=\frac5{12}-\frac{s}{30},\qquad
+V_{\rm eventually\ uncut}=\frac{9s}{40},\qquad
+V_{\rm full}>V_{\rm eventually\ uncut}>\frac9{32}.
+\tag{220.13}
+$$
+
+*Proof.* For $k\ge3$, (220.9) bounds every count-block rate by $hW/(k+1)\le9/32$. For $k=0$ the rate is zero. For $k=1$ the largest is $9s/40$, from $P$. At $k=2$, the two-$P$ block has $D=2s>W$ and rate $(25-2s)/60$. The other counts have rates $h(s-1)/3$ and $-2h/3$, both smaller than $9s/40$. The displayed strict comparisons reduce to $50>31s$ and $s>5/4$, proved by $2500>1922$ and $2>25/16$. Theorem 220.2 proves the full optimum.
+
+The actual prefix $NN$ reaches $-5/4$ from zero with one strict clip. There repeat $PPJ$: the first $P$ is uncut, the second clips strictly with overshoot $2s-5/2>0$, and $J$ returns exactly to $-5/4$. Its gain is $5/4-s/10=3V_{\rm full}$; every repeated three-edge period has one strict clip.
+
+After the last strict clip of an eventually uncut word, every translation block has $|D|\le W$. Thus the two-$P$ candidate is impossible at any phase. All remaining completed-block rates are at most $9s/40$ by the same count bounds, and a final translation-only block has gain $hD\le hW$, uniformly in its length. A finite initial segment has no effect on limiting upper rate. Conversely, after the same prefix $NN$, repeat $PJPJ$ from $-5/4$. It returns there without a strict clip; its second $P$ meets $+5/4$ exactly, an uncut closed contact. Its gain is $9s/10=4V_{\rm eventually\ uncut}$. This proves both exact values under real physical preparation, rather than replacing the full game by its uncut subproblem. $\square$
+

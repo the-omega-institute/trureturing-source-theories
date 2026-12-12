@@ -1,0 +1,45 @@
+Full exact value of the wide centered-reflection three-matrix game with one Alice vertex
+
+Use the literal three physical matrices of q61-three-next/proof.txt, with complete two-state Bob and one Alice vertex carrying each of the three loops. Keep p,q,R>0, p/q irrational, W=2R>=L=p+q, and arbitrary scalar rewards t_P,t_N,rho. The original min-plus game chooses the whole Alice word before Bob's minimizing response. Both terminals are free. All strict clips are included with their actual debit. Define
+ lambda=(q t_P+p t_N)/L, h=(t_P-t_N)/L,
+ mu=max(lambda,t_P-p/2,t_N-q/2).
+For counts a,b>=0, put k=a+b, D=a p-b q, and
+ F(a,b) = k(lambda-mu)+h D-(|D|-W)_+/2+rho-mu.
+Then the actual full value is
+     V = mu + max(0, sup_(a,b>=0) F(a,b)/(a+b+1)).              (1)
+For represented Q(sqrt(2)) parameters V belongs to that field and is computable exactly, with every closed comparison decidable. This includes every rho above the former cap, and all h. Either Bob start may be prescribed. If V>mu an eventually periodic actual Alice word attains V. Arbitrary Alice controllers in the wide region remain open.
+
+1. Optimal single translation block over physical starting phases
+
+For any translation-only word with a P letters and b N letters, the exact mean gain sum is k lambda+h D-(1/2)sum |z_i|. Here z_i=x_(i-1)+d_i-x_i is the signed physical clip overshoot and d_i is p or -q. Since D-(x_end-x_start)=sum z_i and |x_end-x_start|<=W, one has sum |z_i|>=(|D|-W)_+. Thus every such block followed by J has mean total gain at most k mu+mu+F(a,b).
+
+For |D|<=W there is an ordering with no strict clip from a point in [0,W] before translation back to [-R,R]. Start at 0 for D>=0 or at -D for D<0. While both letters remain, at least one is enabled on [0,W], since W>=p+q implies [0,W-p] union [q,W]=[0,W]. Take any enabled letter. When only one type remains, the remaining trajectory moves monotonically between the current point and the predetermined final point, so stays in the interval. Shift to [-R,R]. There is an actual physically reachable starting phase for this same chosen word. Its feasible starting set is the nonempty closed interval [-R-min_s u_s,R-max_s u_s] in terms of its partial sums u_s. If this interval has positive length, density of actual translation phases in every interior band of length L gives reachability of a point therein. For each such band, start from 0 and move uncut toward the band by one letter type if necessary, then apply the irrational P/N rotation in the band. These bands cover [-R,R]. If the feasible starting interval is a singleton x, an uncut prefix v of the chosen word runs from x to an interval endpoint y. Reach -y physically by repeating one translation until clipping. Then the reverse of v using the same letters takes -y to -x without clipping, and J takes -x to x. This uses the reflection of the actual prefix and involves no fictitious initial phase.
+
+From such a reachable x, the actual period u J reverse(u) J runs without clipping and closes in x. Its mean rate is [k lambda+h D+rho]/(k+1). The terminal correction |x|/2 stays bounded. This also includes the empty block, for which J repeats with rate rho.
+
+If D>W, use x=-R as the start, physically reachable by repeating N until clipping. While both types remain, take any uncut enabled letter by the same coverage rule. The P letters cannot be exhausted first while an N remains: if they were, the predetermined final unclipped point would be no greater than the current point, although D>W requires the final point to exceed R. Hence the N letters are exhausted first. Use the remaining P letters with their actual upper clips. The total signed overshoot is D-W, every overshoot is nonnegative, and the output is exactly +R. Following with J returns to -R, giving the desired rate [k lambda+h D-(D-W)/2+rho]/(k+1). The case D<-W is the reflected argument with the roles of P,N exchanged, starting at +R and summing negative overshoots. Every block upper bound is therefore attained as an actual periodic rate for the chosen counts, with physical reaches from real zero.
+
+2. The full mean and an exact finite algorithm
+
+For a translation block alone, the same formula without rho bounds its gain by k mu+C for a uniform finite C, as also shown by the scalar estimate below. The baseline mu is attainable in limiting rate: the rotation achieves lambda and constant P or N achieves t_P-p/2 or t_N-q/2 after finitely many strict clips saturate at the corresponding endpoint. Split any whole word from zero into translation blocks followed by J and a final translation-only block. Each completed block is bounded by the right hand side of (1) times its length, and the last block has bounded additive excess. The terminal correction is bounded. For the lower bound use the baseline or actual periodic words from step 1. Their rates lower-bound the asymptotic optimum at every long horizon since the rate of a periodic tail has only a bounded remainder. This proves (1) and existence of the optimized finite-horizon mean limit. The inherited first-edge comparison for complete Bob, valid for every literal word, transfers the result to the prescribed starts.
+
+Define a scalar M as follows.
+ If |h|<=1/2, mu=lambda and M=rho-mu+|h|W.
+ If |h|>1/2, M=rho-mu+W/2.
+In both cases F(a,b)<=M uniformly, and there is some F(a,b)>0 if and only if M>0.
+
+For |h|<=1/2, the scalar function h D-(|D|-W)_+/2 is bounded by |h|W, with maximum at the favorable endpoint. If h=0 the empty block suffices whenever M>0. If h!=0, the wide reachable uncut P/N paths between near-endpoint phases give feasible D arbitrarily close to the favorable endpoint, as in the prior reflection-cap proof. There is also a purely counts argument: for p/q irrational the nonnegative semigroup ap-bq is dense in R, since positive multiples of p are dense modulo q and one can choose b as the corresponding integer correction with b>=0. Thus some D within [-W,W] has positive F when M>0.
+
+For h>1/2 set c=h-1/2>0. Then mu=lambda+cp and
+ F(a,b)=rho-mu-c L b+(D-(|D|-W)_+)/2 <=rho-mu+W/2.
+Equality is achieved by b=0 and a p>=W. For h<-1/2 put c=-h-1/2>0, then mu=lambda+cq and
+ F(a,b)=rho-mu-c L a+(-D-(|D|-W)_+)/2 <=rho-mu+W/2.
+Equality is achieved by a=0 and b q>=W. The same bounds on F-(rho-mu) give the claimed uniform C for a translation-only final block.
+
+If M<=0 the answer is the represented element mu. If M>0, enumerate nonnegative (a,b) in order of a+b until a positive m0=F(a,b)/(a+b+1) is found. Termination follows from the preceding proof. Every further candidate with a+b+1>M/m0 is strictly below this witnessed rate. It remains to evaluate finitely many counts exactly, including all ties and endpoints. In Q(sqrt(2)) all these comparisons are effective and the selected rate is in the input field. The companion orderings and starting-phase reaches in step 1 can also be found exactly, since density is used only for a genuine interval with nonempty interior. If M=0 the explicit baseline word described above attains the rate. At |h|<=1/2 this M criterion recovers the previous exact closed reflection cap, now with an exact full value on both sides.
+
+At the level of proof use, the broad result comes from attaining the optimal allowance for each finite word of given counts, including the necessary strict-clip loss when |D|>W. Reflection turns the optimal endpoint block into a physical periodic return. No assertion about a general three-matrix alphabet, arbitrary wide Alice controller or all of Q6.1 is made.
+
+3. Exact separation between the full value and the eventually uncut value
+
+Take p=sqrt(2), q=1, R=5/4, h=9/20, lambda=rho=0, t_P=h*p and t_N=-h*q. Then mu=0. For every block of length k>=3 its rate is at most hW/4=9/32. At k=1 the best is the single P block of rate 9 sqrt(2)/40. At k=2 the two P block has D=2 sqrt(2)>W and rate (25-2 sqrt(2))/60, strictly greater than 9 sqrt(2)/40. The other length-two counts have respectively rates h(sqrt(2)-1)/3 and -2h/3, so the two P block is the full optimum. All comparisons use the positive square root and exact rational arithmetic. Reach -R by actual N clips, and repeat P P J thereafter. The first P advances from -R to -R+p. The second P clips strictly to R with overshoot 2p-W. J returns to -R. Every repeated period has one strict clip. For the eventually uncut value, the length-two two-P word is unavailable at any phase, and the remaining terms show its exact value is 9 sqrt(2)/40, attained by the reachable uncut mirror of one P. This distinguishes inclusion of the actual overshoot budget from an uncut reduction of the wide problem.

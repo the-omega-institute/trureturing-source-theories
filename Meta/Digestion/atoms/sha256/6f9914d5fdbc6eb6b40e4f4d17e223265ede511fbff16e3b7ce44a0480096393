@@ -1,0 +1,30 @@
+### 219.1. Physical matrices and the strict-width extension
+
+Let $p,q,R>0$, with $p/q$ irrational, and let $t_P,t_N,\rho$ be real rewards. The physical matrices are
+
+$$
+Q(\delta,t)=\begin{pmatrix}t+\delta/2&t+\delta/2+R\\t-\delta/2+R&t-\delta/2\end{pmatrix},\qquad
+P=Q(p,t_P),\quad N=Q(-q,t_N),\quad
+J_\rho=\begin{pmatrix}\rho+R&\rho\\\rho&\rho+R\end{pmatrix}.
+\tag{219.1}
+$$
+
+Bob has exactly two vertices and all four transitions, including both loops; rows are sources and columns destinations. Alice has a finite primitive directed multigraph; each edge has physical duration one and carries one of these three distinct matrices, with all three types occurring. Parallel edges retain identity. When asserting field membership, all six parameters belong to a real subfield $F$. Algorithmic statements use represented $K=\mathbb Q(\sqrt2)$ in its positive real embedding, with rational pairs, exact order and equality.
+
+For a whole legal word $w=e_1\cdots e_n$, set $(T_eA)_j=\min_i(A_i+M_e(i,j))$. The terminal score is $W(w;A)=\min_j(T_{e_n}\cdots T_{e_1}A)_j$. Free Bob start uses $A=(0,0)$, and prescribed start $i$ uses $A_i=0,A_{1-i}=+\infty$. Splitting off the last Bob edge proves that this is the minimum over all complete legal responses. Let $A_n$ maximize that score over Alice's legal length-$n$ words, with her specified or free start. No entry is removed and Alice observes no realized Bob state.
+
+For finite rows put $x=A_0-A_1$, $m=(A_0+A_1)/2$ and $c(y)=\operatorname{clip}_{[-R,R]}y$. The literal column minima give
+
+$$
+\begin{array}{c|c|c}
+ &x'&g=m'-m\\ \hline
+P&c(x+p)&t_P-|x+p-x'|/2\\
+N&c(x-q)&t_N-|x-q-x'|/2\\
+J&-c(x)&\rho-|x-c(x)|/2
+\end{array}
+\qquad W=m-|x|/2.
+\tag{219.2}
+$$
+
+Every output lies in $I=[-R,R]$, where $J$ is an exact reflection with gain $\rho$. A translation reset is a **strict** clip; endpoint equality is uncut. Prescribed Bob starts give a finite physical row with $x=\pm R$ after their first edge. The signed scoring graph has vertices $(\text{actual Alice vertex},x)$ and edges weighted by the true scalar gain $g$; its finiteness does not mean that the accumulated scalar $m$ takes finitely many values.
+

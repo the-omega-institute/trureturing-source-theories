@@ -1,0 +1,44 @@
+**lemma 220.1 (Sharp block allowance and actual periodic returns).** For nonnegative integer counts $a,b$, set $k=a+b$, $D=ap-bq$, and $u_+=\max(u,0)$. Every translation word with these counts, followed by $J$, has mean gain at most
+
+$$
+B(a,b)=k\lambda+hD-\frac{(|D|-W)_+}{2}+\rho.
+\tag{220.2}
+$$
+
+For each count pair an ordering realizes this bound as the rate $B(a,b)/(k+1)$ of a physically reached periodic tail. If $|D|\le W$, it has an uncut mirror period of duration $2k+2$. If $D>W$ or $D<-W$, it has a period of duration $k+1$ whose total clipping distance is exactly $|D|-W$, all on the corresponding endpoint side. The empty block permits $J^\infty$ at zero.
+
+*Proof.* Write $d_i=p$ or $-q$ and $z_i=x_{i-1}+d_i-x_i$ for the signed actual clipping correction. Since $t_P=\lambda+hp$ and $t_N=\lambda-hq$, the translation gain is exactly
+
+$$
+k\lambda+hD-\tfrac12\sum_i|z_i|,\qquad
+\sum_i z_i=D-(x_k-x_0),\qquad
+\sum_i|z_i|\ge(|D|-W)_+.
+\tag{220.3}
+$$
+
+The final $J$ adds $\rho$, proving the upper bound for every ordering and incoming phase.
+
+For $|D|\le W$, first work on $[0,W]$, starting at $0$ if $D\ge0$ and at $-D$ otherwise. Both this start and its predetermined final point lie in $[0,W]$. While both letter types remain, at least one is uncut-enabled because
+
+$$
+[0,W-p]\ \cup\ [q,W]=[0,W]\qquad(W\ge p+q).
+\tag{220.4}
+$$
+
+Take an enabled letter. Once only one type remains, its monotone remaining trajectory lies between the current and predetermined final points. Thus the resulting word $u$ has an uncut realization after shifting to $[-R,R]$.
+
+This same ordering has an actually reachable feasible start. If $s_j$ are its partial sums, including $s_0=0$, its feasible starting interval is
+
+$$
+C_u=[-R-\min_j s_j,\ R-\max_j s_j].
+\tag{220.5}
+$$
+
+If $C_u$ has positive length, choose a band $[c,c+L]\subseteq[-R,R]$ whose interior intersects it in positive length. From zero, repeated $P$ or repeated $N$, as appropriate, enters the band without clipping: its entry overshoot is less than $p<L$ or $q<L$. On $[c,c+L)$ choose $P$ below $c+q$ and $N$ at or above it. This is an uncut irrational rotation, so an actual finite prefix reaches $C_u$. A possible initial right endpoint enters the half-open band by one $N$.
+
+If $C_u=\{x\}$, some prefix $v$ of $u$ takes $x$ to an endpoint $y\in\{-R,R\}$. Reach $-y$ by repeating the appropriate translation until an actual clip. Reverse $v$ without exchanging its letters: the step of displacement $d_i$ takes $-x_i$ to $-x_{i-1}$. Consequently $\operatorname{reverse}(v)$ takes $-y$ to $-x$ uncut, and $J$ reaches $x$. This includes an empty prefix and uses no fictitious starting phase.
+
+From the reached feasible start, $uJ\operatorname{reverse}(u)J$ returns to it without clipping, with gain $2k\lambda+2hD+2\rho$ and duration $2k+2$. This proves the asserted rate, including endpoint contacts.
+
+If $D>W$, start at $-R$, reached by actual $N$ clips. Use (220.4) until a letter type is exhausted. The $P$ letters cannot be exhausted while an $N$ remains: the predetermined unclipped final point is $-R+D>R$, whereas the remaining negative moves would put it below the current point in the strip. Thus $N$ is exhausted first. The remaining $P$ letters end at $R$, and their nonnegative clipping corrections sum to $D-W$. The word $uJ$ returns exactly to $-R$ with gain (220.2). For $D<-W$, exchange $P,N$ and the two endpoints; all corrections are nonpositive and their absolute sum is $-D-W$. Every preparation prefix retains its scalar score. Bounded unfinished periods and $|x|/2\le R/2$ preserve the rate at all long horizons. $\square$
+
