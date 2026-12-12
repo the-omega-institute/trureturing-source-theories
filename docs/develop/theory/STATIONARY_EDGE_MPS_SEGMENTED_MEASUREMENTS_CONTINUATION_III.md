@@ -1571,3 +1571,552 @@ Independent audit SHA-256 `256b3e465e6acfeba547a674a61efde2c181126ff0ab29764ef8b
 [Requests #1241](https://github.com/the-omega-institute/trureturing-requests/issues/1241)
 
 ## 追加锚（本行以下为增补区）
+
+## 127. The exact adaptive seam-readout envelope
+
+**theorem 127.1 (optimal physical native seam floor).** On the existing injective dimension-45 MPS family, the full-Haar native seam floor is optimized charge by charge by a fixed seam depth. The formula below is exact at finite size over all allowed adaptive trees and gives a uniform matched exponent interval. Retaining the original global parity changes the floor by bounded factors. The native minimax detection error stays exactly the same.
+
+**Proof.**
+
+```text
+EXACT NATIVE SEAM-READOUT ENVELOPE, WITH A MATCHED INTERVAL OF
+DENSE GLOBAL-PARITY FLOORS ON THE EXISTING INJECTIVE MPS
+13 December 2026
+
+Scope. This proves a new optimality theorem for physical measurements
+on the EXISTING dimension-45, bond-three family of Continuation II
+112, without changing its tensors, stationary preparations, contrast,
+continuous two-sided O(2) classes, or parent. It is not a proof or
+refutation of the original NINE-tensor M(W,delta) small-s assertion.
+That assertion remains open. The new measurement class is specified
+below; the theorem does not optimize over arbitrary quantum channels.
+
+1. Source comparison and the newly resolved question
+
+All source reads use local files at the verified checkout HEAD
+fdd18786774cd911508d2fc8365ad83199965346 in
+/Users/macstudio/omega/trureturing-source-theories.
+provenance.json records exact paths and SHA-256 hashes. No repository
+mutation, historical-object fetch, worktree, Lean run, external message,
+or release is part of this attempt.
+
+The following are credited inputs, rather than new claims:
+
+* Base 1 fixes the original nine tensors and stationary boundary factors.
+  Base 65 shows that its frame rotations need not be physical unitary
+  conjugations. No O(2) covariance is assumed for that model here.
+* II 106 gives reciprocal visiting selectors and weighted SHORTENED
+  covariances on the original model. They are analysis objects, not
+  a supplied ancillary experiment. Their missing weighted inverse
+  estimate is not replaced by the present result.
+* II 112 gives the positive-real dimension-45 family, its exact physical
+  signal/edge factorization, gap 1, charge coefficients, minimax risk,
+  and collective exponent E_coll. II 113 gives its unpinched floor
+  for all segmentation densities, with a uniform logarithmic error.
+* III 123-124 gives the original nine-tensor beta=1/40000 physical joint
+  POVM on every prescribed sparse supply, and still leaves its full
+  E_pair+s band open. III 125-126 computes the full GLOBAL nine-bit
+  parity floor on II 112's family: a bounded refinement changes the
+  floor by at most 512, with no fake uniformity of parity masses.
+
+The new object is a native readout of selected TRUE INTERNAL SEAMS of
+the unchanged II 112 family. Its count can depend on the observed signal
+charge and its locations/stopping time can depend on previous seam
+values. The original global parity memory is subsequently retained.
+We optimize the complete floor over this adaptive class EXACTLY before
+parity, and within factor 512 after parity. All prescribed segmentations,
+endpoints, physical outcomes, and charges are retained. This gives a
+new uniform variational exponent and an interval, rather than one
+saddle value, of matching E_coll+s floors. The optimal binary minimax
+error stays exactly the native error e_T. Thus we separate detection
+power from the regularized floor on an explicitly enlarged measurement
+class, with a theorem about ALL its adaptive decision trees.
+
+Search boundary: the four current MPS volumes, including all of III
+123-126, were searched for seam refinement, ternary decision trees,
+charge-dependent readout, and adaptive parity. This is a repository-
+derived extension; no claim of external literature priority is made.
+
+2. The same physical input, including its boundary gauges
+
+Fix p=1/100, 1/25<a<99/100, F=a+p, and c=p/F. In R^5 set
+
+ e=(1,1,1,0,0)/sqrt(3), u=(1,-1,0,0,0)/sqrt(2),
+ v=(1,1,-2,0,0)/sqrt(6),
+ x=(sqrt(a+91/100)+sqrt(99/100-a))/2,
+ y=(sqrt(a+91/100)-sqrt(99/100-a))/2,
+ c_0=e/5+x e_4+y e_5, c_1=e/5+y e_4+x e_5,
+ psi_delta(theta)=c_delta+(u cos theta+v sin theta)/10.
+
+The two values of delta are 0 and 1. These are the literal vectors of
+II (112.1). They are unit vectors with strictly positive coordinates.
+Their kernels are 1-p+p cos(phi-theta) within each class and
+a+p cos(phi-theta)>0 across classes. The full O(2) action rotates
+span(u,v) and reflects v. Reflection duplicates each physical circle;
+the two hypothesis frames are independent. Within each hypothesis
+one angle is shared by every site and every true block.
+
+The site tensors, with physical labels (j,i,k), are
+
+ T_delta,theta^(j,i,k)=psi_delta(theta)_j |i><k|/sqrt(3).       (2.1)
+
+They span all bond-three matrix units at length one, are positive real,
+have transfer X -> Tr(X)I_3/3, and have the same parent with gap exactly
+1 as in II 112.5. No tensor or parent is modified below. The distance
+between the two compact vector classes is sqrt(2(1-F))>0, fixed as T
+grows. The measurement is a channel applied to the actual input; its
+output is not asserted to have that parent's ground-state structure.
+
+Prescribe any positive integer true lengths S=(ell_1,...,ell_B), with
+sum ell_b=T. A FIXED regrouping of each physical site's three factors
+gives the exact stationary supplied state
+
+ rho_delta,theta,S = |psi_delta(theta)^tensor T><...| tensor tau_S.
+
+There are 2B unpaired boundary halves, each in I_3/3, and
+N=T-B actual internal seams in |Omega><Omega|, where
+Omega=(|00>+|11>+|22>)/sqrt(3). Thus
+
+ tau_S=(I_3/3)^tensor(2B) tensor |Omega><Omega|^tensor N,     (2.2)
+
+up to the fixed factor permutation. Equivalently tau_S has 9^B
+orthogonal endpoint sectors z, each of mass r=9^(-B) and a pure
+conditional vector beta_z. Its path amplitude is 3^(-(T+B)/2).
+For each endpoint tuple there are 3^(T-B) actual legal path tuples,
+so the mass is exactly 9^(-B). This includes singletons and odd lengths.
+It does not create a stationary boundary at a queried internal seam.
+
+3. Charge reduction and the admitted adaptive physical instrument
+
+Let U_theta act on the signal factors as above. With total charges
+m=-T,...,T, write
+
+ psi_delta(theta)^tensor T = sum_m v_delta,m exp(i m theta),
+ P_m=[z^m](1-p+(p/2)(z+z^(-1)))^T,
+ R_m=[z^m](a+(p/2)(z+z^(-1)))^T.
+
+Different charges are orthogonal, ||v_delta,m||^2=P_m>0, and
+<v_0,m,v_1,m>=R_m>0. In particular R_m=F^T P_c,T(m).
+Set u_delta,m=v_delta,m/sqrt(P_m). The full-Haar class states have,
+in each charge, eigenvalue P_m and squared overlap (R_m/P_m)^2.
+All formulas below use these ACTUAL eigenvalues and cross sources.
+
+The admitted measurement class C_S is the following deterministic
+adaptive native readout, with no independently appended noisy flags.
+
+(i) Pinch total signal charge, retain all charges, and read the genuine
+endpoint sector z (the latter already labels orthogonal mixture blocks).
+(ii) Query zero or more distinct TRUE internal seams. A query projects
+one half of that seam onto |j><j|, j in {0,1,2}, and retains its outcome.
+The next unread seam, or the decision to stop, can be any deterministic
+function of charge, z, and the outcomes already observed. At most N
+seams can be queried. No true preparation, frame reset, or postselection
+is allowed. The full physical output is retained.
+
+The two conjugate charges have the same optimal policy. Thus the
+optimal instrument can be real: first use the nonselective total-charge
+pinching, which is the O(2) rotation twirl and has real Kraus operators
+U_(2 pi j/L)^tensor T/sqrt(L) for any integer L>2T; erase that rotation
+seed, then read the real projectors Pi_m+Pi_-m (and Pi_0), and use the
+same policy on each pair. This has exactly the Haar outputs used below.
+Equivalently the signed charge measurement gives the same formulas.
+No unknown angle is used by the instrument. The single global twirl
+is a post-preparation channel, not an independent frame for each block.
+
+For fixed m,z, this is a ternary decision tree of depth at most N.
+Every queried seam is an independent uniform ternary value in (2.2).
+At a leaf l of depth k_l its conditional probability is
+
+ pi_l=3^(-k_l),     sum_l pi_l=1.                        (3.1)
+
+Even when different branches query different locations, leaf vectors
+are orthogonal: their first differing answers occur at the same
+queried seam. Thus the actual nonzero ancillary eigenvalues, conditional
+on m, are w_z,l=r pi_l. Both hypotheses have the SAME ancillary vector
+on each leaf. All outcomes have their physical masses, not unit mass.
+
+We can optionally perform, in addition, the ORIGINAL one global
+nine-bit directed-edge-count parity measurement. Its memory is never
+reset at boundaries or at queries. Every realizable mask is retained.
+These diagonal projectors commute with every seam and endpoint query,
+and preserve orthogonality of the different leaves. They split each
+leaf into at most 512 pure mutually orthogonal components, generally
+with unequal and even exponentially small masses. Call the resulting
+class C_S,par. Global parity is performed in addition to the native
+queries; this is explicitly a larger instrument than III 125's alone.
+
+We also admit C_S,informed: read the same one global parity mask
+FIRST, then allow every native query and stopping decision to depend
+on it as well. Interleaving acquisition of its nine bits with native
+queries is included, since one may read all commuting bits first and
+ignore any not yet requested. This does not introduce independent
+local parity memories or independent random flags.
+
+4. EXACT optimal floor over all adaptive native trees
+
+For physical positive class states A,C define the literal floor
+
+ F_AC(q)=sum_ab lambda_a mu_b |<a,b>|^2
+                         [q/(lambda_a+mu_b+q)]^2,
+
+and Sylvester energy K_AC=sum_ab lambda_a mu_b|<a,b>|^2/(lambda_a+mu_b).
+Zero source modes contribute zero. Let F_tree be the floor for the
+full-Haar outputs of an admitted tree, BEFORE the optional global
+parity. Put
+
+ K_m=R_m^2/(2P_m),  K_T=sum_m K_m,
+ u_m=2rP_m/q,      g(u)=u/(1+u)^2.
+
+THEOREM A (finite optimum). At every T, every native S, and every q>0,
+
+ sup_(tree in C_S) F_tree(q)
+   = q sum_(m=-T)^T K_m max_(integer 0<=k<=N) g(u_m 3^(-k))
+   =: F_opt,S(q).                                      (4.1)
+
+The supremum is a maximum. For each charge choose a FIXED depth k_m
+maximizing its displayed scalar term, and query any k_m true seams.
+Branch adaptivity, choice of seam locations, endpoint-dependent choices,
+and early stopping cannot improve (4.1). An optimizer k_m is the integer
+nearest log(u_m)/log(3), clamped to [0,N]. Ties are allowed.
+
+With one original GLOBAL parity instrument appended,
+
+ F_opt,S(q)/512 <= sup_(tree in C_S,par) F_tree,par(q)
+                            <=512 F_opt,S(q).          (4.2)
+
+Every one of these experiments has EXACT energy K_T and EXACT full
+two-sided O(2) binary minimax error
+
+ e_T=(1/2)sum_m[P_m-sqrt(P_m^2-R_m^2)],
+ K_T/2 <= e_T <= K_T.                                  (4.3)
+
+Proof. A charge/endpoint/leaf has eigenvalues wP_m on both sides and
+actual cross source wR_m. Consequently
+
+ F_tree(q)=sum_(m,z,l) (r pi_l)^2 R_m^2
+                                [q/(2r pi_l P_m+q)]^2
+   =q sum_m K_m sum_z r sum_l pi_l g(u_m pi_l).         (4.4)
+
+For each z,m the last sum is a probability-weighted average of numbers
+g(u_m3^(-k)), 0<=k<=N. It is at most their maximum. A complete tree of
+any fixed depth k has every pi_l=3^(-k), so achieves that value. Sum
+over z with sum_z r=1. This proves (4.1), including optimality against
+arbitrary admitted adaptive trees. Since
+g(exp t)=1/(4 cosh(t/2)^2), it decreases strictly with |t|, proving
+the nearest-integer optimizer. In particular F_opt<=q K_T/4.
+
+For each orthogonal pre-parity component of mass w, global parity
+replaces w by w p_i, with <=512 nonzero p_i and sum p_i=1. The sharp
+bounded-refinement inequality of III 125, or its direct proof, gives
+
+ (1/512) w^2/(2wP+q)^2
+ <=sum_i (w p_i)^2/(2w p_i P+q)^2
+ <=512 w^2/(2wP+q)^2.
+
+For the lower inequality use sum p_i^2>=1/512 and bound every
+denominator by 2wP+q. For the upper inequality use monotonicity of
+t/(2Pt+q). Multiply by R_m^2 q^2, sum, and optimize. This proves (4.2)
+without assigning uniform parity weights.
+
+The energy contribution of each leaf or mask is wR_m^2/(2P_m).
+Their masses sum to one in each charge, so the energy is exactly K_T.
+Likewise the equal-prior Helstrom error in a component is its mass
+times (P_m-sqrt(P_m^2-R_m^2))/2, giving e_T. The invariant chargewise
+Helstrom effect on the signal, tensored with identity on all edges,
+commutes with every admitted measurement. It achieves e_T at EVERY
+frame in both classes, after making the two errors equal using the
+swap of signal coordinates 4 and 5. Its physical matrix is real, since
+conjugate charges pair and the two Haar matrices are real. Full-Haar
+Bayes error is a lower bound on any full-family minimax error. The
+effect just given attains that bound, including after global parity.
+This proves (4.3) with its minimax quantifiers. No test is conditioned
+on a selected pair of frames. The initial charge pinching also maps
+every frame to its Haar state, so the output class states in this
+instrumental experiment are identical for all independent Borel
+priors. This is about the outputs, not the unprocessed prior floors.
+QED.
+
+PARITY-INFORMED EXTENSION. At every T,S,q, the larger class obeys
+
+ F_opt,S(q)/512 <= sup_(tree in C_S,informed) F_tree(q)
+                                <=512^2 F_opt,S(q).   (4.5)
+
+Its exact energy and minimax risk are still K_T and e_T.
+Indeed, for each fixed mask epsilon, complete its subsequent policy
+on all native seam answers, including ones not realized at that mask.
+This is an admissible pre-parity tree T_epsilon. Since all the relevant
+projectors commute, its epsilon output after parity is the SAME
+unnormalized block as the actual parity-informed policy. Floors add
+over orthogonal mask blocks. Nonnegativity and (4.2) then give
+
+ F_informed=sum_epsilon F_(T_epsilon,epsilon)
+ <=sum_epsilon F_(T_epsilon,par)
+ <=512 sum_epsilon F_(T_epsilon) <=512^2 F_opt.
+
+For the lower bound ignore the observed mask and use an optimizing
+native tree. It has the same output as that tree with parity appended.
+Every charge still has a common ancillary state of total mass one,
+so the energy and testing proof above is unchanged. This proves (4.5).
+
+ONE UNIVERSAL NATIVE TREE, WITHOUT KNOWING q. The exact maximizing
+tree in (4.1) can depend on q. Nevertheless ONE tree, depending only
+on T and the known supply, attains its entire exponent simultaneously
+for every q>0 and every allowed a. No externally appended random
+register is needed. Precisely, there is a tree U_S with
+
+ F_opt,S(q)/[6(N+1)^2] <= F_U_S(q) <= F_opt,S(q)         (4.6)
+
+for all q>0. After the original global parity its floor is at least
+F_opt,S(q)/[3072(N+1)^2] and at most 512 F_opt,S(q).
+In particular it is polynomially competitive even with the best
+fully parity-informed native tree, simultaneously for all q.
+
+Construction and proof. Put h=ceil(log_3(N+1)), including h=0 at N=0,
+K=3^h, and M=N-h+1. The elementary inequality 3^N>=N+1 gives h<=N.
+Fix an ordering of the actual internal seams. Query the first h to
+obtain their genuine uniform ternary seed J in {0,...,K-1}, then query
+more seams until the TOTAL depth is k_J=h+(J mod M). Keep every
+outcome and its original physical state. These are actual native
+seam outcomes, rather than independent added spectral flags. Each
+depth k in [h,N] has probability
+p_k in {floor(K/M)/K,ceil(K/M)/K}, hence p_k>=1/(2M), since K>=M.
+The queries after the seed have 3^(k-h) equiprobable continuations,
+so (4.4) for this tree is exactly
+
+ F_U_S(q)=q sum_m K_m sum_(k=h)^N p_k g(u_m3^(-k)).
+
+If a maximizing depth k_* in (4.1) is at least h, its term is present.
+If k_*<h, use g(alpha v)>=alpha g(v) for 0<alpha<=1 with
+alpha=3^(-(h-k_*)). This follows directly from
+g(alpha v)/g(v)=alpha(1+v)^2/(1+alpha v)^2.
+Thus in either case the weighted average is at least
+max_k g(u_m3^(-k))/(2M3^h). Since M<=N+1 and 3^h<3(N+1), this
+proves (4.6) (with slack also at N=0). The upper bound is Theorem A.
+The leafwise parity comparison proves the remaining claims. This
+policy is independent of charge, q, a, and both unknown frames.
+Charge pinching and all physical outcomes are retained as before.
+
+SIGNAL-UNTOUCHED VERSION. Because the universal depth policy never
+uses the charge, it may instead OMIT the signal pinching altogether.
+Call this version U_S^native. Its actual frame states are precisely
+
+ |psi_delta(theta)^tensor T><...| tensor tau_U_S
+
+with a common ancillary state, and the same statement holds after
+global parity. Discarding and adjoining that common state are inverse
+statistical simulations. Thus the ENTIRE signal experiment, for every
+prior and every decision problem, is preserved; the real native joint
+Helstrom effect can be used directly. Its full-Haar floor is identical
+to U_S's, so (4.6) and all Haar exponent conclusions hold unchanged.
+This version requires no collective preprocessing on the signal.
+Every queried seam is still a true physical seam, with no boundary
+reset and no extra seed preparation.
+
+5. ALL-SEGMENTATION adaptive floor exponent, uniformly in the floor
+
+Write
+
+ I_t(x)=sup_y {xy-log(1-t+t cosh y)},  0<=x<=1,
+ zeta_T=(B/T)log9,  eta_T=((T-B)/T)log3,
+ E_pair=-2log F,
+ H_eta(v)=v_+ +(v-eta)_+.
+
+THEOREM B. Uniformly over every native positive-length supply S,
+every T>=1, and every s>=0,
+
+ -log F_opt,S(exp(-sT))
+ =T[ zeta_T+E_pair+
+      min_(0<=x<=1) {2I_c(x)+H_eta_T(s-zeta_T-I_p(x))} ]
+      +O_a(log(T+1)).                                  (5.1)
+
+The same formula holds for the supremum with the original global
+parity appended and for the fully parity-informed class C_S,informed.
+It ALSO holds for the floor of the ONE universal tree U_S of (4.6),
+before or after global parity, simultaneously for every s. This is
+one fixed experiment at each T,S, not a separate policy for each floor.
+The error is independent of s, the arrangement of
+lengths, and the existence of a B/T limit. If B/T->beta, substitute
+zeta=beta log9 and eta=(1-beta)log3 for the limiting rate.
+The bounded factors 512 and 512^2 add only O(1) to the logarithm.
+
+Proof. The credited uniform type estimate of II 113 is
+
+ log P_t,T(m)=-T I_t(|m|/T)+O_t(log(T+1)),
+
+including |m|=T. It follows from the trinomial type bounds and rounding
+a mean-constrained minimizing type by at most two counts; the entropy
+modulus v log v pays O(log(T+1)) even at zero counts. Also
+
+ log R_m=-T[E_pair/2+I_c(|m|/T)]+O_a(log(T+1)).
+
+For all real v, -log g(exp v)=|v|+O(1), with an absolute error <=log4.
+The distance from v to {0,log3,...,N log3} differs from its distance
+to [0,N log3] by at most (log3)/2. Therefore, uniformly in m,s,S,
+
+ -log max_k g(u_m3^(-k))
+ =T[(-v_m)_+ +(v_m-eta_T)_+]+O_a(log(T+1)),
+ v_m=s-zeta_T-I_p(|m|/T).                              (5.2)
+
+Combine this with (4.1) and
+-log(qK_m)=T[s+E_pair+2I_c-I_p]+O_a(log(T+1)).
+The identity s-I_p=zeta_T+v_m transforms its objective into (5.1).
+All 2T+1 summands are positive, so replacing the sum by its largest
+term costs at most log(2T+1). The uniform entropy modulus for I_p,I_c
+makes rounding x to the grid cost O_a(log(T+1)/T). Both positive-part
+maps are 1-Lipschitz, so these errors are independent of s, zeta_T,
+and eta_T. Equation (4.2) transfers the result to global parity.
+Equation (4.5) proves it also with parity-informed native feedback.
+The uniform polynomial comparison (4.6) proves it for U_S itself.
+This proves the full uniform statement. QED.
+
+6. An EXACT matching interval, and its converse
+
+Assume F<1/2 and define
+
+ f=p/2+a^2/(1-2p),       E_coll=-log f,
+ cosh y_*=(1-2p)/(2a),
+ x_*=p sqrt((1-2p)^2-4a^2)/(2a^2+p(1-2p)),
+ s_*=I_p(x_*)=2x_*y_*-log(1-p+p cosh(2y_*)).
+
+As in II 112 and III 125, D(x)=I_p(x)-2I_c(x) has its unique maximum
+on [0,1] at x_*, and E_pair-max D=E_coll. For completeness, D'=0
+requires the two tilted means to agree at arguments 2y and y. Clearing
+positive denominators, for y>0 the difference mu_p(2y)-mu_c(y)
+has the sign of 2a cosh y-(1-2p). It has exactly one zero at y_*. Near x=0,
+D''(0)=(1-2F)/p>0, and near x=1 its derivative is negative. Thus this
+stationary point is the unique maximum; endpoints cannot maximize.
+Substitution gives f as displayed. This also proves uniqueness needed
+for the strict assertion below, rather than assuming a sampled saddle.
+
+COROLLARY C (matched window). For every fixed beta limit in [0,1],
+the limiting optimal adaptive floor rate equals E_coll+s IF AND ONLY IF
+
+ beta log9+s_* <= s <=
+      beta log9+(1-beta)log3+s_*.                      (6.1)
+
+Outside this interval it is strictly greater than E_coll+s. These
+statements hold before or after the original global parity and with
+feedback from that mask into the native query and stopping decisions.
+The identical window, including its strict outside converse, holds
+for the single q-independent native instrument U_S and U_S with
+global parity: its floor has the same limiting rate, not merely the
+optimized envelope's rate.
+The signal-untouched version U_S^native has the identical Haar rate
+and matching window. For it the matching E_coll+s rate also holds
+for the supremum over independent Borel priors, including moving
+ones: the common minimax effect gives K_pi<=2e_T and therefore
+F_pi(q)<=q e_T/2, while the fixed-Haar floor supplies the matching
+lower bound on the window. Outside the window no arbitrary-prior
+rate formula is asserted for this signal-untouched version.
+For every finite T and s lying in the interval with beta replaced by
+B/T, the stronger uniform form is
+
+ -log sup_(native trees, with global parity) F(exp(-sT))
+                    =(E_coll+s)T+O_a(log(T+1)).        (6.2)
+
+The minimax error for every tree is still
+log e_T=-E_coll T+O_a(log(T+1)). The same matching statements hold
+for the supremum also over independent Borel priors on the two
+full frame classes, since the initial charge pinching removes that
+nuisance from the instrumental outputs.
+
+Proof. Before minimizing over x, the objective in (5.1) is equivalently
+
+ s+E_pair-D(x)+dist(s-zeta-I_p(x),[0,eta]).             (6.3)
+
+Both its difference from s+E_coll terms are nonnegative. Equality
+is possible exactly when x=x_* AND s-zeta-s_* is in [0,eta]. This
+gives (6.1). Outside that interval compactness and uniqueness make
+the minimum strictly positive. The same substitution in the uniform
+finite formula proves (6.2), including its endpoints. Equivalently,
+within the window one can predeclare a depth
+k_T approximately T(s-zeta_T-s_*)/log3; charge-dependent depth is
+not needed just to attain its exponent, although Theorem A optimizes
+the entire finite floor. The finite energy upper bound qK_T/4 and
+the same actual charge saddle supply matching bounds. QED.
+
+For the original GLOBAL-PARITY-ONLY instrument, the same derivation
+has eta=0: its limiting rate equals E_coll+s at only the one point
+s=zeta+s_*. If beta<1, every STRICT interior point of the interval
+(6.1) consequently has a strict positive rate difference
+
+ L_global-only(s) -(E_coll+s)>0.                       (6.4)
+
+Hence the newly admitted seam instrument makes the floor exponentially
+LARGER at these floors, while the optimal native joint POVM error is
+exactly unchanged. This is an operationally realized separation;
+there are no invented ancillary sector weights. It also shows why
+extensive refinement cannot be treated as a bounded global mask.
+
+7. Dense odd/even example inside the pair-target band
+
+Take the SAME fixed a=1/20 and p=1/100 of III 125. Prescribe
+S_n=(1,2)^n before observing anything. Then T=3n, B=2n, N=n,
+zeta=(4/3)log3, eta=(1/3)log3, and
+
+ E_pair=log(2500/9), E_coll=log(4900/37),
+ E_pair-E_coll=log(925/441)>0,
+ x_*=3sqrt(66)/37,
+ y_*=log((49+6sqrt(66))/5),
+ s_*=6sqrt(66)y_*/37-log(1813/625).
+
+Use the fixed midpoint
+
+ s_mid=zeta+s_*+eta/2.
+
+It satisfies 0<s_mid<E_pair; certified outward intervals are saved
+by replay.py. An admissible instrument queries approximately n/2
+actual two-edge-block internal seams (or uses Theorem A's exact
+charge-dependent optimum) and retains ONE global nine-bit parity
+outcome with memory through every true boundary. Then
+
+ -log sup F_tree,par(exp(-s_mid T))
+              =(E_coll+s_mid)T+O(log(T+1)),
+
+while the global-parity-only floor has strictly larger rate. The
+physical collective testing rate for BOTH experiments is E_coll.
+Alternatively, use the single universal tree U_S for the entire
+window; it achieves the same logarithmic asymptotics at every s
+there, without knowing the requested floor beforehand.
+The adaptive floor therefore violates the pair target by the same
+fixed gap log(925/441), now on an entire native refinement window of
+width log3/3 within 0<s<E_pair. All tensors, fixed contrast, stationary
+source and parent gap are unchanged. This extends III 125's matching
+single-saddle construction to a fully optimized measurement class.
+
+8. Verification, limitations, and the iteration question
+
+Run python3 -B replay.py in this directory. It uses exact rational
+arithmetic to enumerate genuine legal vertex paths, actual query-tree
+leaves and global parity masses; to check the exact floor (4.4),
+the finite adaptive optimum (4.1), and K invariance; and to compare
+bounded-refinement floors. A separate Bell-half factorization check
+tests the masses independently of path grouping. Arb at 192 bits
+checks the dense fixed-contrast constants and strict rate gap. These
+finite checks complement the all-length proof, not replace it.
+
+Resolved: complete finite optimization and a matched all-segmentation
+floor exponent for native adaptive seam readout on an already-published
+positive-real injective MPS, with all original global parity outcomes
+and feedback from that mask into the native query decisions.
+One fixed policy, independent of q and the signal charge, attains the
+entire exponent curve simultaneously. It can leave the signal wholly
+untouched and use only actual native seam outcomes as its seed.
+In particular native branch adaptation cannot outperform the exact
+chargewise fixed-depth envelope; dense refinement produces a matching
+E_coll+s interval while preserving the true joint minimax error.
+
+Unresolved: the ORIGINAL nine-tensor model's small-s all-segmentation
+E_pair(1)+s estimate; its weighted shortened-covariance source-sensitive
+inverse; unrestricted optimization over other physical channels. The
+Bell-factor argument cannot be applied to its signal-dependent seams.
+No official acceptance or Lean/kernel certification is asserted.
+```
+
+$\square$
+
+## 128. Scope of this addition
+
+The exact optimization is over native seam readouts of the specified injective family. The original nine-tensor small-exponent question remains open.
+
+## 追加锚（本行以下为增补区）
