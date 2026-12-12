@@ -1,0 +1,120 @@
+**theorem 1301.1 (Petz sufficiency algebra and KMS relaxation).** For the same source and channel, the sufficient fiber is parameterized by the positive normalized part of the actual retained modular algebra below. The centered self-adjoint part parameterizes the Hessian kernel. The induced retained Petz composition converges in powers to a modular conditional expectation. Its associated continuous semigroup satisfies KMS detailed balance and the sharp transverse spectral rate computed below. That rate can tend to zero even with fixed positive spectral floors.
+
+**Proof.**
+
+```text
+THE ORDINARY PETZ SUFFICIENCY ALGEBRA AND ITS KMS-REVERSIBLE SEMIGROUP
+
+Use the actual Stinespring space, compression and faithful states x,p
+from the arbitrary-rank frequency theorem. For a matrix A on the
+retained support let j(A)=Pi(I_E tensor A)Pi restricted to S. Define
+J_x(B)=sqrt(x) B sqrt(x) and J_p(A)=sqrt(p) A sqrt(p). Consider the
+retained completely positive map
+
+                      E(A) = J_p^(-1) T J_x j(A).
+
+It is unital, since T(x)=p, and preserves the p expectation since
+Tr p E(A)=Tr T J_x j(A)=Tr x j(A)=Tr p A. Its fixed algebra is exactly
+
+M_x = { A : for every real t, the lift of A_t reduces S and
+        x^(it) j(A) x^(-it) = j(A_t), where A_t=p^(it) A p^(-it) }.
+
+Here x^(it) acts on the actual input support. This is a unital
+star-algebra because the restriction j is a star-homomorphism on
+support-reducing matrices. The criterion is equivalent to the stated
+frequency conditions for every eigenvalue ratio of p. Indeed the
+functions exp(it log lambda) for distinct ratios are linearly
+independent, by differentiation at zero and a Vandermonde matrix.
+This shows that reduction and modular intertwining hold frequency by
+frequency, including the constant frequency.
+
+For A in M_x, the frequency argument gives
+J_x j(A_lambda)=sqrt(lambda)(I_E tensor A_lambda)x
+after extension by zero. Taking the physical marginal gives
+sqrt(lambda) A_lambda p = J_p(A_lambda). Thus E(A)=A.
+Conversely, take a self-adjoint fixed A and subtract its p expectation
+times I. Put V=J_p(A) and U=J_x j(A) for the centered A. Then U,V
+are trace-zero and T(U)=V, U=R_x(V). The arbitrary-rank exact
+Hessian-kernel theorem gives the frequency conditions. Restoring the
+scalar brings back the same criterion. Every fixed matrix is a
+complex combination of fixed self-adjoint matrices, because E is CP.
+
+Consequently the complete sufficient fiber of x, namely the states y
+on S with D(y||x)-D(Ty||p)=0, is
+
+             { J_x j(A) : A in M_x, A>=0, Tr p A=1 }.
+
+Indeed ordinary Petz sufficiency gives y=R_x(Ty), so A=J_p^(-1)(Ty)
+is positive normalized and fixed. The converse follows from the
+same identities and recovery of the pair. The ambient input
+projection is retained in each formula. At a faithful pressure
+optimizer this is exactly its complete maximizing set. The
+Hessian nullity at any faithful x is dim_C(M_x)-1, using the real
+self-adjoint centered part of the same algebra. The correspondence
+between that part and tangent vectors is injective since applying
+T recovers J_p(A). The fiber description also covers singular
+points in its affine slice.
+
+Use the nondegenerate KMS inner products
+(A,B)_p=Tr A* J_p(B) and (C,D)_x=Tr C* J_x(D). The identity
+
+                      (A,E(B))_p = (j(A),j(B))_x
+
+makes E self-adjoint and nonnegative on the KMS Hilbert space.
+A unital CP map is contractive in operator norm, hence all its real
+eigenvalues lie in [0,1]. Thus E^n converges to the KMS orthogonal
+projection P onto M_x. P is unital CP and p-preserving by passage
+to the limit. For any A in its range both equalities
+P(A*A)=P(A)*P(A) and P(AA*)=P(A)P(A)* hold. The multiplicative
+domain of P therefore makes P bimodular over M_x, so P is a
+p-preserving conditional expectation. The range M_x is invariant
+under the retained modular conjugations. Those conjugations are
+unitary in the KMS inner product. Their invariance of M_x and its
+orthogonal complement implies that P commutes with them.
+
+The same physical channel defines the unital CP semigroup
+P_t=exp(t(E-I)), because P_t=e^(-t) sum_n t^n E^n/n! is a convex
+mixture of unital CP maps. It preserves p and obeys KMS detailed
+balance by the KMS Gram identity. If M_x is proper, let lambda_*
+be the largest eigenvalue of E on its KMS orthogonal complement.
+For every A and t>=0 the exact operator norm estimate is
+
+         ||P_t(A)-P(A)||_p <= exp[-t(1-lambda_*)]||A-P(A)||_p.
+
+It follows by diagonalization, and a lambda_* eigenmatrix attains
+equality. A Hermitian attaining eigenmatrix exists: the complement
+is star invariant and E preserves adjoints. If M_x is the whole
+algebra then P_t=P=I for every t. This establishes an instance-wise
+relaxation rate on the modes transverse to the actual Fisher
+zero directions. It makes no uniform spectral-gap claim across
+references or channel dimensions.
+
+The exact recoverability equivalence is credited to Gao, Li, Marvian
+and Rouzé as in the preceding theorem. The CP multiplicative-domain
+argument and KMS Gram calculation are standard operator-algebra inputs.
+The construction here uses the same physical tangent, Petz channel
+and optimum to exhibit the sufficiency algebra, expectation and
+KMS-reversible dynamics on the actual retained support.
+
+A sharp vanishing-gap family with fixed positive spectra bounds
+
+Set E=R=C^2, retain the second qubit by partial trace, and let
+x_r=(I+r X_E tensor X_R)/4 for 0<r<=1/2, where X is Pauli X.
+The actual p is I/2, and lambda_min(x_r) >= 1/8. With
+a=(sqrt(1+r)+sqrt(1-r))/2 and b=(sqrt(1+r)-sqrt(1-r))/2,
+sqrt(x_r)=(a I+b X_E tensor X_R)/2. The cross terms vanish in
+the environment trace. Therefore the actual channel of this theorem is
+
+                       E_r(A)=a^2 A+b^2 X_R A X_R.
+
+The fixed algebra is span(I,X_R). The other Pauli axes give the two
+transverse eigenvalues a^2-b^2=sqrt(1-r^2), so the sharp continuous
+relaxation gap is 1-sqrt(1-r^2) ~ r^2/2. Both spectral floors and
+Hilbert dimensions are fixed. The gap tends to zero as the state
+approaches the product x_0 where the sufficiency algebra expands to
+the full retained algebra. Thus even in dimension two positive floors
+alone give no uniform transverse mixing rate for this construction.
+```
+
+$\square$
+

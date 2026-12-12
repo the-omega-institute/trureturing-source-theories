@@ -1,0 +1,4 @@
+## 1302. Sources and scope of the curvature results
+
+Sections 1276, 1278, 1280, and 1297 supply the physical pressure, boundary optimizer test, and coexistence example. Section 1300 uses the finite-dimensional recovery equivalence of Gao, Li, Marvian and Rouzé and the o-minimality of the real exponential field due to Wilkie as credited in its proof. The spectral decomposition in §§1299–1301 concerns each fixed physical instance. The uniform coefficient-six bound and uniform estimates on the sizes of the atoms remain open.
+

@@ -3214,3 +3214,570 @@ The BKM covariance calculation follows the GPT Pro review of the pinned Theory e
 [Requests #1751](https://github.com/the-omega-institute/trureturing-requests/issues/1751)
 
 ## 追加锚（本行以下为增补区）
+
+## 1299. Exact qubit Hessian kernel and curvature
+
+**theorem 1299.1 (fixed-reference qubit curvature).** For a finite physical partial trace with retained rank two, the ordinary Petz pressure has analytic curvature densities and finitely many slope atoms on each compact tilt interval. At a faithful source the BKM null directions either reweight fixed commuting sector states or vary the retained factor of a product state. At a faithful optimizer, uniqueness is equivalent to positive definiteness of the source Hessian. Coexistence occurs exactly at a reducing retained line with zero cross-block coupling and equal sector Gibbs pressures. A nondegenerate affine Pauli pencil on product support has at most two exceptional tilts.
+
+**Proof.**
+
+```text
+CURVATURE OF FIXED-REFERENCE ORDINARY PETZ PRESSURE
+
+Setting. Let S be a nonzero subspace of E tensor C^2 for a finite
+environment E. Write Pi for its projection and T for partial trace on
+operators supported on S. Its trace adjoint is T*(Y)=Pi(I_E tensor Y)Pi
+restricted to S. Fix a reference sigma faithful on S with Q=T sigma
+of rank two, and a Hermitian witness W on S with norm at most one.
+Let R be the ordinary Petz channel of sigma and T on these supports.
+Set H=W-T*R*(W), K(t)=log sigma-T*(log Q)+t H, and
+  V(t)=max_x {Tr x K(t)+S(x)-S(Tx)}
+      =max_x {t Tr x H-D(x||sigma)+D(Tx||Q)}.
+This uses the same physical source space and marginal as Theory XXIV
+Sections 1276, 1278, 1280 and 1297 at edff1d53e830ae00a4143ec25628b0df0301b84a.
+
+Theorem. On every compact real tilt interval the distributional second
+derivative of V is a nonnegative absolutely continuous measure on
+finitely many open subintervals plus finitely many nonnegative atoms.
+The density is real analytic on those subintervals. Wherever the
+optimizer is faithful and unique, the source Hessian of S(Tx)-S(x) is
+positive definite on trace-zero Hermitians at that optimizer, and the
+optimizer and V are real analytic locally. Every coexistence tilt has
+a supported reducing retained line, zero coupling in K(t) across that
+line, and equal sector Gibbs pressures. Conversely these three
+conditions give coexistence. The atom is exactly the range of the
+physical slope Tr x H over the maximizing states.
+
+For product joint support and a pencil whose retained Pauli
+coefficients span at least two environment directions at some tilt,
+there are at most two exceptional tilts on the entire real line.
+Outside them, the optimizer is unique and faithful and V is real
+analytic. The exact criterion below also handles the case in which the
+Pauli coefficient span always has dimension <=1. The count is on
+compact intervals in that degenerate-pencil case.
+
+1. The BKM equality at any faithful physical x
+
+Put p=Tx>0 and let U be a trace-zero Hermitian direction with V0=TU.
+For a strictly positive A let C_A(u)=(1-u)L_A+u R_A on the complex
+Hilbert-Schmidt matrix space, for 0<=u<=1. The logarithmic derivative
+has the representation Dlog_A = integral_0^1 C_A(u)^(-1) du.
+Indeed, diagonalize A and integrate the reciprocal of the affine
+interpolation between the two eigenvalues in each matrix entry.
+The Hessian of S(Tx)-S(x) in direction U is consequently
+  integral_0^1 [
+      <U,C_x(u)^(-1)U> - <V0,C_p(u)^(-1)V0>
+  ] du.                                                     (1)
+
+For each u, put Z_u=C_p(u)^(-1)V0 and J(Z)=I_E tensor Z. Completing the
+square gives the exact integrand decomposition
+  || C_x(u)^(-1/2) [U-C_x(u)T*Z_u] ||_2^2
+   + <Z_u, [C_p(u)-T C_x(u)T*] Z_u>.                        (2)
+The second term is a sum of two nonnegative quantities. Namely, for
+any Z it equals
+  (1-u) ||(I-Pi) J(Z)* sqrt(x)||_2^2
+    + u ||(I-Pi) J(Z) sqrt(x)||_2^2.                         (3)
+Here sqrt(x) is extended by zero. For example the left multiplication
+quadratic form is Tr x T*(Z) T*(Z)*, and subtracting it from
+Tr p ZZ* gives the first squared norm. Right multiplication gives
+the second. This establishes both the sign and the support claims
+without full ambient faithfulness.
+
+The integrand of (1) is continuous and nonnegative. If the Hessian
+vanishes, for every 0<u<1 equality holds in (2) and (3). Since x is
+faithful on S, S reduces J(Z_u), and the equality in (2) then reads
+on the full ambient product, with x and U zero-extended,
+  U=(1-u)x J(Z_u)+u J(Z_u)x.                                (4)
+This remains valid at the endpoints by continuity. If V0=0, (4)
+forces U=0.
+
+If [p,V0]=0 and V0 is nonzero, Z_u=p^(-1)V0 is a constant nonscalar
+Hermitian matrix. Its two eigenlines reduce S, and the endpoints of
+(4) show that x commutes with its lift. Write S=S_0 direct-sum S_1
+in this retained basis. Then x is the direct sum of p_i g_i for
+faithful conditional densities g_i on the corresponding environment
+supports and U is the direct sum of (V0)_ii g_i.
+
+If [p,V0] is nonzero, take p=diag(a,b), a != b, and V0 matrices in this
+basis. The only u-dependent entries of Z_u are
+    (Z_u)_01=(V0)_01/(a+u(b-a)),
+    (Z_u)_10=(V0)_10/(b+u(a-b)).
+Their two real simple poles are distinct and are outside [0,1].
+Because (I-Pi)J(Z_u)Pi and Pi J(Z_u)(I-Pi) vanish on (0,1), their
+rational continuations vanish. The residues at the poles imply
+that S reduces both matrix-unit lifts. Invariance under the full
+matrix algebra on C^2 then gives S=F tensor C^2 for a subspace
+F of E. In (4), the residue at u=-a/(b-a) gives
+    b x J(E_01) = a J(E_01) x.
+On the two retained blocks this forces x_10=0 and b x_00=a x_11.
+Hermiticity forces x_01=0 as well. Thus x=g tensor p and (4) gives
+U=g tensor V0 for one faithful environment density g on F.
+
+Conversely all listed directions are null directions. In the
+commuting case x+rU merely reweights the two normalized g_i blocks.
+In the noncommuting case x+rU=g tensor (p+rV0). In both cases, for
+sufficiently small real r with positivity, the entropy difference
+D(x+rU||x)-D(p+rV0||p) is exactly zero by the scalar direct-sum or
+product chain rule. This also proves that every Hessian zero direction
+integrates to an affine line of exact equality.
+
+2. Faithful strictness and the precise coexistence condition
+
+At a faithful maximizer x of the displayed pressure at fixed t the
+trace-zero gradient vanishes, giving
+    K(t)=log x-T*(log p)+V(t) I_S.
+Indeed the derivative constants of the two entropy terms cancel
+because T preserves trace. Taking trace against x gives V(t).
+Substituting this identity into the objective gap gives, for every
+supported y, including singular y,
+    V(t)-[Tr y K(t)+S(y)-S(Ty)]
+      =D(y||x)-D(Ty||p).                                    (5)
+Thus a nonzero Hessian kernel at a faithful optimizer gives another
+optimizer by Part 1 and (5). If another optimizer y exists, concavity
+makes the segment from x to y maximizing, so the faithful endpoint x
+has a nonzero Hessian kernel in direction y-x. A faithful unique
+optimizer therefore has a strictly positive Hessian of the cost
+on trace-zero Hermitians. The finite-dimensional real-analytic
+implicit function theorem on the stationary equations gives a local
+analytic branch. It remains faithful locally and is a global
+maximizer by concavity, with uniqueness by the same positive Hessian
+argument. This proves the local analyticity claim.
+
+If any optimizer is singular, Theorem 1278.1 gives a reducing retained
+line, K(t) block-diagonal, and the corresponding sector pressure
+dominating the other. Its strict dominance case yields the unique
+optimizer, so coexistence in that case requires a tie. Otherwise take
+a faithful optimizer and a nonzero kernel direction. Part 1 and (5)
+show that in a retained basis reducing S, the optimizer has diagonal
+conditional blocks p_i g_i. In this basis the stationary equation
+makes K(t) block-diagonal with each block log g_i+V(t) I. This holds
+also in the product case of Part 1 by choosing any retained basis
+diagonalizing p. Thus the two sector Gibbs pressures tie. Conversely
+any such tie gives two distinct pure-marginal Gibbs optimizers by
+Theorem 1278.1.
+
+For each t let M_t be the compact set of optimizers. The left and right
+derivatives of V are min and max, respectively, of Tr x H for x in M_t.
+One can see this by bounding the relevant difference quotients with
+the affine value at any optimizer at t, and then using a convergent
+subsequence of optimizers at nearby tilts to get the reverse bound.
+V is finite convex, so its distributional curvature has point mass
+V'_+(t)-V'_-(t). In the tie case with distinct conditional
+environment densities (extended to the same E), the optimizers
+are exactly the diagonal Gibbs mixtures by Theorem 1278.1.
+The atom is then the absolute difference of the two conditional
+slope expectations. In the common conditional density case the
+optimizers are the products g tensor q with arbitrary retained q.
+The slope range is the eigenvalue range of the actual Hermitian
+2-by-2 matrix Tr_E[(g tensor I_2) H], using the product support.
+Both atom formulas are direct consequences of the exact maximizing
+set and refer to the fixed original H, even if H has off-diagonal
+retained blocks.
+
+3. Finitely many intervals and atoms
+
+The retained matrices A whose lift commutes with Pi form a unital
+*-subalgebra of M_2. If it is scalar, there is no reducing retained
+line. Part 2 and Theorem 1278.1 then give a faithful unique optimizer
+at every tilt. If the algebra is proper and nonscalar, it is
+diagonal in one fixed retained basis. There is one sector splitting
+up to exchange. The cross-block entry K_01(t) of the affine pencil
+either vanishes at at most one t or is identically zero.
+In the first case only that tilt can be exceptional. In the second
+case V is the maximum of the two fixed-axis sector functions
+    log Tr exp(K_ii(t)).
+Each is analytic on the entire real line. Their difference is
+identically zero or has only finitely many zeros on a compact tilt
+interval, because it extends analytically to an open neighborhood
+of the interval. In the identity case V equals either analytic
+function. This covers the proper-algebra case.
+
+For the full algebra, S=F tensor C^2. Decompose the pencil uniquely as
+    K(t)=A(t) tensor I + sum_j B_j(t) tensor sigma_j,
+where sigma_j are the three Pauli matrices and A,B_j are affine
+Hermitian environment matrices on F. A reducing retained axis for
+K(t) exists precisely when the real span of B_1(t),B_2(t),B_3(t)
+has dimension at most one. To verify this, diagonalize the retained
+axis in question. Commutation with the lifted axis is equivalent
+to vanishing of the two perpendicular Pauli coefficients. The
+converse chooses the common one-dimensional real retained
+coefficient. In a fixed basis for the real Hermitian environment
+space, the columns B_j(t) are a real affine matrix pencil. If a
+2-by-2 minor is not identically zero, it is a polynomial of degree
+at most two. Its real roots contain every reducible tilt, proving
+the two-exception bound.
+
+If all these minors vanish identically, write the pencil as M0+t M1.
+Each of M0 and M1 has rank at most one. The latter follows by taking
+the coefficient of t^2 in the minors. For nonzero rank-one matrices,
+write M0=b0 u0^T and M1=b1 u1^T. If both left factors and both right
+factors were linearly independent, M0+t M1 would have rank two for
+every nonzero t. Thus either the retained axis is fixed, or all
+environment coefficients are multiples of one fixed Hermitian B.
+Zero coefficient pencils are included by taking any fixed axis.
+In the fixed-axis case the preceding two analytic sector functions
+give V. In the remaining case
+    K(t)=A(t) tensor I+B tensor ((u+t v) dot Pauli)
+with u,v linearly independent. The two sector pressure functions
+are log Tr exp(A(t)+||u+t v|| B) and
+log Tr exp(A(t)-||u+t v|| B). Since u+t v never vanishes, both
+functions are analytic on the entire real line. Their maximum
+again has finitely many possible crossings on any compact interval,
+unless they coincide identically, in which case V is analytic.
+This proves the asserted interval decomposition.
+
+The distributional second derivative of a finite convex function
+is a locally finite positive measure. On every open interval of
+analyticity it has the analytic density V''(t). On a compact tilt
+interval all possible remaining support consists of finitely many
+points, hence any remaining measure there is atomic and its weights
+are the slope jumps from Part 2. This excludes a singular continuous
+component for each fixed physical pencil.
+
+Use in the integrated bound. Data processing gives V(0)=0.
+Every optimizer at zero saturates relative-entropy data processing
+and is ordinarily recovered by Petz's equality theorem, so all
+its slopes vanish. Consequently for t>=0
+    V(t) = integral_0^t (t-s) V''(s) ds
+         + sum_(a in (0,t)) (t-a) [V'_+(a)-V'_-(a)],
+with the density on the analytic intervals and the usual improper
+integrals at endpoints. The two pieces are nonnegative and finite
+for each fixed input. This decomposes the actual zero-penalty
+pressure without a uniform Hessian bound or an assumption excluding
+coexistence. A bound by 3 t^2/2 on this integral and atom sum, uniform
+over references and environments, remains the coefficient-six problem.
+
+Source relation. The optimizer and boundary tests are those of Theory
+XXIV §§1276–1280. The two-qubit example in §1297 already exhibits an
+atom. The new steps are the exact qubit classification of Hessian
+null directions via (2)–(4), its implication for faithful
+coexistence, and the finite analytic decomposition of the whole
+optimized pressure for each fixed affine pencil.
+```
+
+$\square$
+
+## 1300. Retained modular frequencies and curvature at arbitrary finite rank
+
+**theorem 1300.1 (supported frequency equality and pressure curvature).** For a finite CPTP map and a faithful source on its actual support, the conditional BKM Hessian vanishes in a direction exactly when ordinary Petz recovers the entire affine state interval in that direction. In the actual Stinespring representation, this is equivalent to the supported modular intertwining and tangent identity below. Every fixed finite physical ordinary Petz pressure has finitely many twice continuously differentiable intervals and finitely many curvature atoms. At a unique faithful optimizer the pressure is locally real analytic.
+
+**Proof.**
+
+```text
+BKM NULL DIRECTIONS AND AFFINE SUFFICIENCY AT EVERY FINITE RETAINED RANK
+
+This note uses the physical fixed-reference pressure in Theory XXIV
+Sections 1276–1297 at edff1d53e830ae00a4143ec25628b0df0301b84a. All
+operators below use actual supports. The theorem concerns ordinary
+Petz recovery for the same channel and same reference.
+
+1. Exact Hessian kernel for an arbitrary finite CPTP map
+
+Let N be a finite CPTP map and x a faithful density on its actual
+input support, with p=Nx faithful on its output support. Let U be a
+trace-zero Hermitian tangent on the input support, and V=NU. The
+following are equivalent.
+  (i) D^2[-S+S composed with N]_x(U,U)=0.
+ (ii) For every real r for which x+rU is a state on the support,
+      D(x+rU||x)-D(p+rV||p)=0.
+(iii) For at least one nonzero such r the loss in (ii) is zero.
+
+In particular the kernel integrates to an actual affine sufficient
+fiber, including the endpoints of its positive interval. There are
+no higher-order restoring terms in these null directions. It is
+also equivalent to U=R_x(V), where R_x is the ordinary Petz map
+of (N,x), and it has the following frequency characterization.
+
+Use a Stinespring isometry to identify the support with S in the
+environment tensor the retained Hilbert space. The output is T, the
+partial trace restricted to S. Let Pi denote projection onto S
+and J(Y)=I_E tensor Y. Put A=p^(-1/2) V p^(-1/2) and use the distinct
+positive eigenvalue ratios lambda of p. Write
+       A_lambda=sum_(p_i/p_j=lambda) E_i A E_j,
+where E_i are the spectral projections on distinct eigenvalues.
+Then (i) holds exactly when all J(A_lambda) reduce S,
+       x J(A_lambda)=lambda J(A_lambda) x,
+and
+       U=sqrt(x) J(A) sqrt(x).                              (1)
+All these are ambient identities after zero extension. In
+particular the retained algebra generated by A_lambda is invariant
+under the p modular conjugations and its lift is intertwined with
+the x modular conjugations on S.
+
+Proof. Stinespring preserves the two entropies, their marginal
+expressions, and the tangent Hessians. The isometry also conjugates
+the actual Petz map to the supported partial-trace Petz map. This
+follows from its defining sandwich formula using the same p
+and the compressed adjoint T*(Y)=Pi J(Y) Pi. Thus it suffices to
+prove the partial-trace statement.
+
+For a positive matrix B write C_B(u)=(1-u)L_B+uR_B on the complex
+Hilbert-Schmidt space, with u in [0,1] and the usual left and right
+multiplications. By integrating the scalar reciprocal on each
+eigenvalue pair, Dlog_B=integral C_B(u)^(-1) du. Put
+Z_u=C_p(u)^(-1)V. The integrand of the Hessian difference has
+the exact positive-square decomposition
+  <U,C_x(u)^(-1)U>-<V,C_p(u)^(-1)V>
+  =||C_x(u)^(-1/2)[U-C_x(u)T*Z_u]||_2^2
+    +(1-u)||(I-Pi)J(Z_u)* sqrt(x)||_2^2
+    +u||(I-Pi)J(Z_u) sqrt(x)||_2^2.                        (2)
+For the square completion the retained defect that remains is
+<Z_u,(C_p(u)-T C_x(u)T*) Z_u>. The compressed left quadratic form is
+Tr x T*(Z_u) T*(Z_u)*, and its difference from Tr p Z_u Z_u*
+is the first support square. The right form interchanges the two
+operators and gives the second. This proves (2).
+
+At Hessian equality all squares vanish at every 0<u<1 by
+continuity. Faithful x on S gives reduction by J(Z_u). The
+first square then gives the ambient identity
+       U=(1-u)x J(Z_u)+u J(Z_u)x.                          (3)
+In the p spectral decomposition
+       Z_u=sum_lambda [sqrt(lambda)/((1-u)lambda+u)] A_lambda.
+Each distinct lambda !=1 has one distinct simple pole at
+u=lambda/(lambda-1), outside [0,1]. The two support off-diagonal
+blocks of J(Z_u) vanish on (0,1) and are rational in u, so their
+residues vanish. Thus J(A_lambda) reduces S for lambda !=1.
+Subtracting these terms shows the same for lambda=1.
+At each such pole the residue of (3) gives
+x J(A_lambda)=lambda J(A_lambda)x. Indeed the two coefficients
+1-u and u there are -1/(lambda-1) and lambda/(lambda-1).
+For each lambda !=1 its contribution to (3) is consequently the
+constant sqrt(lambda) J(A_lambda)x. The remaining lambda=1 term
+has constant part x J(A_1) and linear part
+J(A_1)x-x J(A_1), so this linear part vanishes. In an x eigenbasis
+the same modular intertwining gives
+sqrt(x) J(A_lambda)=sqrt(lambda) J(A_lambda) sqrt(x) on S.
+Summing in (3) now yields (1). If the frequency conditions and
+(1) hold, this computation reverses to make all three squares
+zero. For the generated unital star-algebra, modular conjugation
+preserves each generator up to its scalar phase and respects
+both products and adjoints. Thus the generator intertwining
+proves the algebra statement.
+
+Equation (1) is exactly U=R_x(V). For any feasible r we get
+R_x(p+rV)=x+rU and R_x(p)=x. Data processing in both directions
+proves (ii), also for a singular endpoint. Conversely loss zero
+at a nonzero r gives x+rU=R_x(p+rV) by ordinary Petz equality,
+whence U=R_x(V). This yields zero loss on the whole positive
+interval and hence zero second derivative at the faithful
+base point. Nonzero feasible r always exist locally at that
+point. This proves all equivalences without a lower bound on
+positive eigenvalues uniform over the family.
+
+2. Optimizer strictness and integrated curvature at higher ranks
+
+Keep any fixed finite supported reference sigma, any fixed
+Hermitian physical H=W-N*R_sigma*(W), and the pressure
+   V(t)=max_x [t Tr xH-D(x||sigma)+D(Nx||N sigma)]
+over states on that support. At a faithful optimizer x, its
+stationary equation makes the exact objective gap to y equal to
+D(y||x)-D(Ny||Nx). This follows by subtracting the logarithmic
+Euler equation from the objective and using trace preservation.
+The cost is convex because it is -S(x)+S(Nx) plus an affine term,
+and negative conditional entropy is convex after Stinespring.
+
+At a faithful optimizer, the source Hessian is positive
+definite on the real trace-zero Hermitian space exactly when x
+is the unique optimizer. In one direction a nonzero null
+direction integrates by Part 1 to other optima and even identifies
+their ordinary sufficiency. In the other direction the segment
+to any other optimizer consists of optimizers, so its tangent
+has zero Hessian at x. The positive Hessian and real-analytic
+stationary equation then give a real-analytic optimizer and
+value near each unique faithful optimizer. The neighboring
+stationary points stay faithful and are global optimizers by
+concavity. Their positive Hessian ensures uniqueness as above.
+
+In addition V is piecewise C^2 on finitely many real intervals
+for every fixed finite physical pencil, at any retained rank.
+To see this, work over the real exponential ordered field
+R_exp and regard all fixed matrix entries as real parameters.
+Positive semidefiniteness and trace one are semialgebraic.
+The eigenvalue relation is semialgebraic via unitary
+diagonalization in real and imaginary coordinates. An entropy
+term is definable since each scalar summand -u log u for u>0
+is definable as the inverse of exp there, and has the definable
+value zero at u=0. The reference-log terms are fixed linear
+functionals on the two supports. The graph of the maximum is
+definable by an attained-state existential quantifier and
+an upper-bound universal quantifier over the compact state
+domain. Wilkie's o-minimality theorem for R_exp and the C^2
+cell decomposition of o-minimal expansions of real closed
+fields therefore give the claimed finite partition.
+There is also a uniform finite bound on the number of exceptional
+points when the actual input and output dimensions are fixed. Regard
+channel, reference and witness entries as parameters. The same graph
+description holds in this definable family: complete positivity and
+trace preservation are semialgebraic through the Choi matrix, and the
+reference logarithms are definable by spectral decomposition on the
+positive eigenvalues. The set of (parameter, t) for which the individual
+pressure is not locally C^2 is definable by expressing existence and
+continuity of the first two derivatives with real quantifiers. Its
+fibers are finite by the preceding cell decomposition, so o-minimal
+uniform finiteness bounds their cardinality. This gives an existence
+bound at fixed dimensions. An explicit numerical bound and a bound
+valid over unbounded dimensions remain open in this argument.
+
+A finite convex function has a locally finite positive second
+derivative measure. Away from the finite exceptional set it has
+density V'' by the C^2 property. Its remaining mass consists of
+atoms, which are exactly the right minus left slopes. Those slopes
+are the maximum and minimum, respectively, of Tr xH over the
+compact maximizing set. This follows from testing optimizers in
+the affine tilt and extracting convergent subsequences, so it
+also covers singular optimizer branches. Data processing and its
+ordinary Petz equality case at t=0 give V(0)=V'_+(0)=0. Thus, at
+any t>0, the pressure is the integral of (t-s)V''(s) on the open
+pieces of (0,t) plus the sum of (t-a)[V'_+(a)-V'_-(a)] over the
+exceptional points a in (0,t). This is an exact integrated form,
+including at retained rank three. It leaves the uniform numerical
+coefficient bound open.
+
+Standard external inputs in Part 2 are A. J. Wilkie, Model
+completeness results for expansions of the ordered field of real
+numbers by restricted Pfaffian functions and the exponential
+function, J. Amer. Math. Soc. 9 (1996), 1051–1094, and the
+o-minimal C^p cell decomposition theorem as in L. van den Dries,
+Tame Topology and O-minimal Structures, Cambridge University
+Press, 1998. For Part 1, the equivalence of regular Fisher metric equality and Petz
+recovery is known. Li Gao, Haojian Li, Iman Marvian and Cambyse Rouzé,
+Sufficient statistic and recoverability via Quantum Fisher Information
+metrics, arXiv:2302.02341v1, Theorem 4.6 (and Section 5 for the BKM
+metric), prove the general equivalence including the rotated maps.
+https://arxiv.org/html/2302.02341v1#S4.Thmlemma6
+The explicit supported frequency conditions above follow from the
+finite partial-trace square decomposition. Their application to the
+optimized pressure uses the actual tangent and actual Stinespring
+support. Part 1 uses finite matrix identities and ordinary
+relative-entropy data processing and Petz equality.
+```
+
+$\square$
+
+## 1301. The sufficient fiber and its KMS dynamics
+
+**theorem 1301.1 (Petz sufficiency algebra and KMS relaxation).** For the same source and channel, the sufficient fiber is parameterized by the positive normalized part of the actual retained modular algebra below. The centered self-adjoint part parameterizes the Hessian kernel. The induced retained Petz composition converges in powers to a modular conditional expectation. Its associated continuous semigroup satisfies KMS detailed balance and the sharp transverse spectral rate computed below. That rate can tend to zero even with fixed positive spectral floors.
+
+**Proof.**
+
+```text
+THE ORDINARY PETZ SUFFICIENCY ALGEBRA AND ITS KMS-REVERSIBLE SEMIGROUP
+
+Use the actual Stinespring space, compression and faithful states x,p
+from the arbitrary-rank frequency theorem. For a matrix A on the
+retained support let j(A)=Pi(I_E tensor A)Pi restricted to S. Define
+J_x(B)=sqrt(x) B sqrt(x) and J_p(A)=sqrt(p) A sqrt(p). Consider the
+retained completely positive map
+
+                      E(A) = J_p^(-1) T J_x j(A).
+
+It is unital, since T(x)=p, and preserves the p expectation since
+Tr p E(A)=Tr T J_x j(A)=Tr x j(A)=Tr p A. Its fixed algebra is exactly
+
+M_x = { A : for every real t, the lift of A_t reduces S and
+        x^(it) j(A) x^(-it) = j(A_t), where A_t=p^(it) A p^(-it) }.
+
+Here x^(it) acts on the actual input support. This is a unital
+star-algebra because the restriction j is a star-homomorphism on
+support-reducing matrices. The criterion is equivalent to the stated
+frequency conditions for every eigenvalue ratio of p. Indeed the
+functions exp(it log lambda) for distinct ratios are linearly
+independent, by differentiation at zero and a Vandermonde matrix.
+This shows that reduction and modular intertwining hold frequency by
+frequency, including the constant frequency.
+
+For A in M_x, the frequency argument gives
+J_x j(A_lambda)=sqrt(lambda)(I_E tensor A_lambda)x
+after extension by zero. Taking the physical marginal gives
+sqrt(lambda) A_lambda p = J_p(A_lambda). Thus E(A)=A.
+Conversely, take a self-adjoint fixed A and subtract its p expectation
+times I. Put V=J_p(A) and U=J_x j(A) for the centered A. Then U,V
+are trace-zero and T(U)=V, U=R_x(V). The arbitrary-rank exact
+Hessian-kernel theorem gives the frequency conditions. Restoring the
+scalar brings back the same criterion. Every fixed matrix is a
+complex combination of fixed self-adjoint matrices, because E is CP.
+
+Consequently the complete sufficient fiber of x, namely the states y
+on S with D(y||x)-D(Ty||p)=0, is
+
+             { J_x j(A) : A in M_x, A>=0, Tr p A=1 }.
+
+Indeed ordinary Petz sufficiency gives y=R_x(Ty), so A=J_p^(-1)(Ty)
+is positive normalized and fixed. The converse follows from the
+same identities and recovery of the pair. The ambient input
+projection is retained in each formula. At a faithful pressure
+optimizer this is exactly its complete maximizing set. The
+Hessian nullity at any faithful x is dim_C(M_x)-1, using the real
+self-adjoint centered part of the same algebra. The correspondence
+between that part and tangent vectors is injective since applying
+T recovers J_p(A). The fiber description also covers singular
+points in its affine slice.
+
+Use the nondegenerate KMS inner products
+(A,B)_p=Tr A* J_p(B) and (C,D)_x=Tr C* J_x(D). The identity
+
+                      (A,E(B))_p = (j(A),j(B))_x
+
+makes E self-adjoint and nonnegative on the KMS Hilbert space.
+A unital CP map is contractive in operator norm, hence all its real
+eigenvalues lie in [0,1]. Thus E^n converges to the KMS orthogonal
+projection P onto M_x. P is unital CP and p-preserving by passage
+to the limit. For any A in its range both equalities
+P(A*A)=P(A)*P(A) and P(AA*)=P(A)P(A)* hold. The multiplicative
+domain of P therefore makes P bimodular over M_x, so P is a
+p-preserving conditional expectation. The range M_x is invariant
+under the retained modular conjugations. Those conjugations are
+unitary in the KMS inner product. Their invariance of M_x and its
+orthogonal complement implies that P commutes with them.
+
+The same physical channel defines the unital CP semigroup
+P_t=exp(t(E-I)), because P_t=e^(-t) sum_n t^n E^n/n! is a convex
+mixture of unital CP maps. It preserves p and obeys KMS detailed
+balance by the KMS Gram identity. If M_x is proper, let lambda_*
+be the largest eigenvalue of E on its KMS orthogonal complement.
+For every A and t>=0 the exact operator norm estimate is
+
+         ||P_t(A)-P(A)||_p <= exp[-t(1-lambda_*)]||A-P(A)||_p.
+
+It follows by diagonalization, and a lambda_* eigenmatrix attains
+equality. A Hermitian attaining eigenmatrix exists: the complement
+is star invariant and E preserves adjoints. If M_x is the whole
+algebra then P_t=P=I for every t. This establishes an instance-wise
+relaxation rate on the modes transverse to the actual Fisher
+zero directions. It makes no uniform spectral-gap claim across
+references or channel dimensions.
+
+The exact recoverability equivalence is credited to Gao, Li, Marvian
+and Rouzé as in the preceding theorem. The CP multiplicative-domain
+argument and KMS Gram calculation are standard operator-algebra inputs.
+The construction here uses the same physical tangent, Petz channel
+and optimum to exhibit the sufficiency algebra, expectation and
+KMS-reversible dynamics on the actual retained support.
+
+A sharp vanishing-gap family with fixed positive spectra bounds
+
+Set E=R=C^2, retain the second qubit by partial trace, and let
+x_r=(I+r X_E tensor X_R)/4 for 0<r<=1/2, where X is Pauli X.
+The actual p is I/2, and lambda_min(x_r) >= 1/8. With
+a=(sqrt(1+r)+sqrt(1-r))/2 and b=(sqrt(1+r)-sqrt(1-r))/2,
+sqrt(x_r)=(a I+b X_E tensor X_R)/2. The cross terms vanish in
+the environment trace. Therefore the actual channel of this theorem is
+
+                       E_r(A)=a^2 A+b^2 X_R A X_R.
+
+The fixed algebra is span(I,X_R). The other Pauli axes give the two
+transverse eigenvalues a^2-b^2=sqrt(1-r^2), so the sharp continuous
+relaxation gap is 1-sqrt(1-r^2) ~ r^2/2. Both spectral floors and
+Hilbert dimensions are fixed. The gap tends to zero as the state
+approaches the product x_0 where the sufficiency algebra expands to
+the full retained algebra. Thus even in dimension two positive floors
+alone give no uniform transverse mixing rate for this construction.
+```
+
+$\square$
+
+## 1302. Sources and scope of the curvature results
+
+Sections 1276, 1278, 1280, and 1297 supply the physical pressure, boundary optimizer test, and coexistence example. Section 1300 uses the finite-dimensional recovery equivalence of Gao, Li, Marvian and Rouzé and the o-minimality of the real exponential field due to Wilkie as credited in its proof. The spectral decomposition in §§1299–1301 concerns each fixed physical instance. The uniform coefficient-six bound and uniform estimates on the sizes of the atoms remain open.
+
+## 追加锚（本行以下为增补区）
