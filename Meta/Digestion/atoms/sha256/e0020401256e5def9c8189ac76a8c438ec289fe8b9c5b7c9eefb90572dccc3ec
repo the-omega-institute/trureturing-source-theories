@@ -1,0 +1,446 @@
+**theorem 555.1 (the two-car cubic critical cap).** For two actual finite CAR fields, the original complex-matrix cubic Wu deficit is nonnegative for every positive input exactly for caps at least the critical cap. The critical-cap graph is symmetric and locally Lipschitz on finite field squares. Above the threshold the scalar ray is the unique equality ray. When the threshold exceeds the maximum field a faithful nonscalar equality state attains first contact, with the stationary and Hessian conditions specified in the proof.
+
+Proof. The argument retains the original physical model and the quantified bounds below.
+
+```text
+WU v1 (3.54), TWO ACTUAL SIGNED CAR MODES, s=3
+A locally Lipschitz critical-cap graph and a faithful first-contact reduction
+12 December 2026
+
+RESULT AND SCOPE
+
+For two arbitrary finite actual log fields b=(b_w,b_c)>=0 there is a finite
+critical cap c(b)>=max(b_w,b_c). It is symmetric and Lipschitz on every
+finite square of actual fields. The original, unmodified cubic Wu inequality
+holds for EVERY complex PSD 4-by-4 input at cap beta if and only if beta>=c(b).
+At beta>c(b), equality consists exactly of the scalar ray. At beta=c(b),
+any additional equality input is faithful, stays uniformly away from the
+scalar ray on finite field bands, and satisfies the full stationary and
+positive-semidefinite-Hessian conditions. If c(b)>max(b_w,b_c), such an
+additional equality input necessarily exists.
+
+We prove a fixed-compact-set formula for c, including the singular input
+boundary, and a precise first-contact alternative for movable unequal fields
+at their attained cap. Formula (5.5) also gives a uniform sufficient cap on
+every finite actual-field band, explicitly in the inherited local radius,
+using the new elementary coercive estimate (5.6). This is a faithful
+reduction and a cap quantifier,
+not a proof that c(b)=max(b_w,b_c) for all separated fields. In particular,
+no new attained-cap rectangle is claimed. The substantive new condition is
+that any failure of continuation of scalar-only equality must first produce
+a faithful, nonscalar, globally nonnegative stationary zero in the explicitly
+localized compact witness domain of section 7 below. Uniform local Hessian
+information alone does not eliminate that remaining global condition.
+
+1. EXACT SOURCES, ANTECEDENTS, AND ATTRIBUTION
+
+All shared sources were read using git show, without changing a repository:
+ repository: /Users/macstudio/omega/trureturing-source-theories
+ exact immutable pin: 8a6bc2931828defef1987185b4e2f15b878c2f7f
+ command: GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0 git -C REPOSITORY
+          show 8a6bc2931828defef1987185b4e2f15b878c2f7f:PATH
+The byte-exact extracted manuscripts and their SHA-256 hashes are in
+sources/ and source-evidence.json. These are read evidence, not new editions.
+
+[W] Jinsong Wu, Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods
+Ornstein-Uhlenbeck Semigroups, arXiv:2610.33686v1,
+https://arxiv.org/html/2610.33686v1. The pinned cached original is
+ docs/develop/wu-phase-complete-orbit-20261205/occupation-parity/wu-v1.html
+ SHA256 c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892.
+Directly checked: (3.26), (3.27), Conjecture 3.14, (3.53), Remark 3.15,
+(3.54), (3.55). Remark 3.15 permits independently chosen actual log odds
+0<=b_j<=beta. Its beta need not be attained. This distinction is essential.
+The two-mode cubic result here does not imply that all-sign/all-mode,
+all-exponent premise of the remark.
+
+[R] docs/develop/theory/ContextualSpacetimeQuantum/
+ WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md
+ SHA256 d2047bbd334c0595677f9f6f2077ecd32a7d8542b64fe18eb852a3dcb6a92511.
+Theorem 33.1 (starts at line 3360) already proves every complex PSD input
+at two equal attained finite fields, including scalar-only equality and
+strictness for nonzero singular inputs. It is an antecedent, not new work.
+Theorem 32.8 (line 3304) gives a single strict relative Gibbs neighborhood
+for arbitrary actual fields and caps in a fixed finite band. For two CAR
+modes its first-chaos norm-ratio hypothesis is automatically one; the
+argument is spelled out in Theorem 34.6 (line 3870). The transverse Hessian
+and optimized first-chaos quartic, not a positive definite full deficit
+Hessian, supply that neighborhood. Lemma 32.1 gives the exact quadratic
+detuning coefficient. Corollary 34.7 (line 3883) already gives a uniform
+near-diagonal unequal-field all-matrix strip on every finite band. Neither
+that strip nor its elementary cap-monotonic extension is claimed as new.
+Proposition 34.4 and Corollary 34.5 give support opening and a root floor.
+Sections 35-38 give repeated-middle, four-root, and moving cold-marginal
+extensions, with their restrictions. In particular section 38 is not the
+unrestricted all-matrix theorem at the separated pair (r,R)=(2,16).
+
+[A] docs/develop/theory/ContextualSpacetimeQuantum/
+ WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md
+ SHA256 a5663347c8d36839c3ab93d2613a83d40563b8687ba7f778a8933f8bf8bbfa43.
+Definitions 2.1-2.2 and Lemmas 3.1-3.2 give the signed jumps, both entropy
+subtractions, strictly decreasing cap coefficient, and directed cells.
+The full real-exponent repeated-middle family is already proved there.
+
+[X], [XI] are the same directory's signed-cold spectral-transfer
+continuations X and XI. X sections 498-500 already give necessary native
+minimizer and Hessian conditions and a binary-cut obstruction. XI through
+section 553 includes the latest entropy/occupation sectors and an equal-field
+binary-cut obstruction. We do not repeat those results. XI sections 541 and
+551 give the density normalization and unchanged native static clock.
+
+The present deductions are sections 3-7: the fixed common compact quotient,
+its Lipschitz regularity, the global critical-cap graph, equality criteria,
+and their exact field-path first-contact alternative. Their novelty claim
+is scoped to the specified sources, not an exhaustive literature-priority
+claim. We inherit the stated ordinary mathematical results of [R]; we did
+not rerun its historical 72,016-leaf certificate or claim an independent
+formal verification of those antecedents. No Lean, Oracle, extra agent,
+worktree, repository write, or publication is used in this attempt.
+
+2. THE UNCHANGED PHYSICAL FUNCTIONAL
+
+Use occupation order 00,01,10,11, ordinary trace, natural logarithms, and
+ e=|0><1|, Z=diag(1,-1), J_w=e tensor I, J_c=Z tensor e.
+These are actual signed CAR jumps. For j=w,c put
+ t_j=exp(b_j/3), a_j=1/(1+exp(b_j)), d_j=diag(a_j,1-a_j),
+ D_b=d_w tensor d_c, G_b=D_b^(1/6), M=G_b X G_b,
+ K_J(X)={J*J,X}/2-J*XJ,
+ L_b=sum_j 2a_j K_{J_j}+2(1-a_j)K_{J_j*}.
+Let f(u)=u log u, f(0)=0, and set
+ T=Tr M^3,
+ H_b(X)=Tr f(M^3)-f(T)-Tr(M^3 log D_b),
+ E_b(X)=(9/8)Tr(M^2 G_b L_b(X) G_b),
+ Delta_{b,beta}(X)=E_b(X)-A(beta)H_b(X),                    (2.1)
+ A(v)=9 sinh(v/6)sinh(v/3)/(2v sinh(v/2)), A(0)=1/2.
+Thus for t=exp(v/3)>1,
+ A(v)=9(t^2-1)/(4v(t^2+t+1)).
+Use the continuous value at zero throughout. A is strictly decreasing,
+A'(v)<0 for v>0, and tends to zero at infinity: indeed
+ 1/A(v)=(2v/9)(coth(v/6)+coth(v/3)).                        (2.2)
+The positivity of its derivative follows from sinh(x)cosh(x)>x. Its value
+at zero is 2 and its asymptotic slope is 4/9. A is smooth at zero, with
+ A(v)=1/2-v^2/108+O(v^4).
+
+All three functionals in (2.1) are homogeneous of degree three in X.
+For nonzero X, rho=M^3/T gives
+ H_b(X)=T D_rel(rho || D_b)>=0,                            (2.3)
+with equality exactly when X is scalar. Both entropy subtractions in
+(2.1) are essential to (2.3). At X=0 all functionals are zero.
+
+For any complex eigenframe of M with roots x_i>=0,
+ E_b(X)=sum_{j,i,k} gamma_j |(U*J_j U)_{ik}|^2
+                  (t_j x_i-x_k)^2(t_j x_i+x_k),
+ gamma_j=9/[4(1+t_j^3)].                                  (2.4)
+In particular E>=0, and E=0 only on the scalar ray. To see the last assertion
+without a spectral-gap assumption, every zero summand in (2.4) implies
+(t_j x_i-x_k)(U*J_j U)_{ik}=0; if t_j x_i+x_k=0 the same conclusion holds.
+Hence t_j M J_j-J_j M=0. The modular relation G_b J_j G_b^(-1)=t_j^(-1/2)J_j
+gives
+ t_j M J_j-J_j M=t_j^(1/2)G_b[X,J_j]G_b.
+Thus X commutes with both jumps and, being Hermitian, their adjoints.
+J_w and its adjoint generate M_2 tensor I. Multiplication of J_c by Z tensor I
+then gives I tensor e, so the full generated algebra is M_4(C). Its commutant
+is scalar. This argument includes every singular and repeated-root input.
+
+Conjugating both X and jumps by diag(1,1,1,-1) gives the backward convention
+J_w=e tensor Z, J_c=I tensor e in [R] sections 35-36. D commutes with this
+unitary. Removing a minus sign at fixed input is not part of the argument.
+Mode interchange uses the fermionic swap
+ |n_w,n_c> -> (-1)^(n_w n_c)|n_c,n_w> in that backward convention; it swaps
+the jumps, and swaps the factors of D. This proves symmetry in b_w,b_c.
+
+3. ONE FIXED COMPACT SET, WITH A STRICT SCALAR COLLAR
+
+Fix any finite B>0 and write P_B=[0,B]^2, b_*=max(b_w,b_c). Normalize inputs
+on the fixed compact slice
+ S={X>=0: Tr X=4}.
+Theorem 32.8 of [R], at caps beta=b_* in [0,B], yields a common radius rho_B
+on the centered chart Tr(D_b X)=1. Here its CAR first-chaos norm ratio is
+one: the four Hermitian components of the Wick lowering letters
+C_w=e tensor Z, C_c=I tensor e anticommute and square to I, so V^2=mI and
+||V||^2=Tr(D_b V^2). Its quartic term handles the saturated flat directions.
+For ||X-I||_op<=s<1, c=Tr(D_b X) satisfies |c-1|<=s and
+ ||X/c-I||_op <= 2s/(1-s).
+Choose once and for all 0<s_B<1 with 2s_B/(1-s_B)<rho_B. Homogeneity gives
+ Delta_{b,b_*}(X)>0 for 0<||X-I||_op<=s_B, all b in P_B.     (3.1)
+This is not obtained from a strictly positive full Hessian; that Hessian is
+flat along the colder first-chaos directions. The inherited nonlinear
+quartic control is the necessary ingredient.
+
+Put K_B={X in S: ||X-I||_op>=s_B}. It is nonempty and compact. On K_B define
+ R(b,X)=E_b(X)/H_b(X), q_B(b)=min_{X in K_B} R(b,X).          (3.2)
+The minimum exists. Moreover q_B(b)>0 and its minimum over P_B is positive:
+H>0 on this compact domain by (2.3), and E>0 there by (2.4). No faithfulness
+or eigenvector restriction has been imposed on K_B.
+
+Both R and q_B are uniformly Lipschitz in b on this fixed square. Here is
+the boundary regularity justification, including singular inputs. G_b and
+log D_b are smooth with bounded derivatives on a slightly larger finite
+field rectangle. On S, M and its parameter derivatives are bounded. The
+function h(x)=3x^3 log x, h(0)=0, has h'(0)=0 and a continuous bounded first
+derivative on any bounded nonnegative interval. It admits a C^1 extension
+across zero. For a Hermitian matrix path, the trace derivative is
+ d Tr h(M)=Tr(h'(M)dM), including ties and zeros, as follows from continuous
+divided differences (or polynomial approximation of h'). This derivative
+is bounded uniformly on the compact domain. Further T stays bounded away
+from zero: if d_min=min_{b in P_B}lambda_min(D_b)>0, then
+ Tr M>=4 d_min^(1/3) and Tr M^3>=(Tr M)^3/16>=4d_min.
+Thus f(T) also has bounded field derivatives. E is polynomial in M and the
+smooth rates. H has a positive uniform lower bound on P_B times K_B, so
+R has bounded field derivatives there. Integrating along segments of the
+field square proves a common Lipschitz constant L_R. Finally
+ |min_X R(b,X)-min_X R(b',X)|<=sup_X |R(b,X)-R(b',X)|.
+This proves the assertion for q_B; it does not differentiate eigenframes
+or assume differentiability of an optimizer.
+
+4. EXACT FORMULA FOR THE OPTIMAL COEFFICIENT
+
+Define the all-complex-matrix optimal coefficient
+ k(b)=inf_{X>=0, X not scalar} E_b(X)/H_b(X).               (4.1)
+Positive scaling permits restriction to S. Then
+ k(b)=min{A(b_*), q_B(b)} for every b in P_B.               (4.2)
+Indeed (3.1) gives R>A(b_*) inside the scalar collar, so the infimum there
+is at least A(b_*). It is exactly A(b_*): choose a Hermitian Wick degree-one
+coherence V on a mode whose field equals b_*. The path I+tV is positive
+for small real t, centered for D_b, and has
+ E_b(I+tV)=e_2(b_*)t^2+O(t^3),
+ H_b(I+tV)=h_2(b_*)t^2+O(t^3),
+ e_2(v)=9 exp(v/3)(1+exp(v/3))/[4(1+exp(v))]>0,
+ h_2(v)=e_2(v)/A(v).                                      (4.3)
+These are Lemma 32.1 and the saturated quadratic identity of [R], or the
+direct one-qubit second variation. For the cold mode in our forward gauge
+one can use V=I tensor (e+e*); for the warm mode use V=(e+e*) tensor Z.
+The other mode generator annihilates that V. Equations (4.3) hold at v=0
+by their continuous limits. The quotient tends to A(b_*), proving (4.2).
+
+Consequences: k is intrinsic (independent of the auxiliary radius), positive,
+symmetric, and Lipschitz on every finite actual-field square; k<=A(b_*)<=1/2.
+Also inf_{P_B} k>0. Formula (4.2), rather than the generally noncompact
+quotient (4.1), is what justifies continuity uniformly near the scalar ray.
+
+5. THE CRITICAL-CAP THEOREM, ALL INPUTS AND ALL FINITE ACTUAL FIELDS
+
+Since A maps [0,infinity) continuously and strictly decreasingly onto
+(0,1/2], define
+ c(b)=A^(-1)(k(b)).                                       (5.1)
+It is finite, symmetric, and c(b)>=b_*. For EVERY finite actual pair b,
+EVERY finite cap beta>=0, and EVERY complex PSD input, the exact equivalence is
+
+ [Delta_{b,beta}(X)>=0 for all X>=0]  <=>  beta>=c(b).      (5.2)
+
+The right side itself implies physical admissibility beta>=b_*; the theorem
+may instead be restricted from the outset to admissible caps. To prove
+(5.2), for nonscalar X use H>0 and divide (2.1) by H. The left side says
+A(beta)<=inf_X R=k. Since A is strictly decreasing this is precisely the
+right side. Scalars have Delta=0. If beta<c(b), choose R<A(beta) in the
+definition of the infimum. Any negative singular witness can be made
+faithful by adding epsilon I and continuity; thus the failure also occurs
+in Wu's original positive invertible domain.
+
+If beta>c(b), every nonscalar X obeys the global estimate
+ Delta_{b,beta}(X)>=[k(b)-A(beta)]H_b(X)>0.                 (5.3)
+Equality is exactly X=cI, c>=0. This is a strict all-complex-matrix cap
+quantifier for arbitrary unequal fields; it is not an assertion that its
+critical cap equals the actual maximum field.
+
+The function c is Lipschitz on every finite square P_B, not only continuous.
+Away from b=(0,0), this follows from (4.2), A'(v)<0 for v>0, and c>=b_*.
+More explicitly k has a positive minimum on P_B, so c<=C_B<infinity. On
+b_*>=epsilon, the inverse derivative is bounded on c in [epsilon,C_B].
+At the origin the zero derivative A'(0) would invalidate that inverse
+argument. Use exactly the already-published Corollary 34.7 instead: with
+root-odds upper bound 2, let its width be eta>0. If both actual fields are
+less than epsilon_0=min(3 log 2,3 eta)/2, the sorted root odds satisfy
+log(R/r)=|b_w-b_c|/3<eta. The native inequality is strict off scalars there,
+so (4.2) gives k=A(b_*) and c=b_*. Thus c is 1-Lipschitz on a neighborhood
+of the origin. Together with the inverse estimate outside a smaller
+neighborhood, this gives a finite global Lipschitz constant on P_B.
+For completeness a finite cover by these relative neighborhoods has a
+Lebesgue number; subdivide any segment in the convex square into pieces
+shorter than it and add the local Lipschitz bounds. The total piece lengths
+equal the segment length. This proves the global claim without using an
+inverse derivative at zero.
+
+In particular there is a single finite C_B such that for all b in P_B and
+all beta>C_B, the original inequality holds for every complex PSD input
+with exactly scalar equality. This does not change L_b or rescale time.
+
+There is also a uniform strict estimate for independent cap perturbations.
+For every delta>0 put
+ g_(B,delta)=min_{0<=v<=C_B}[A(v)-A(v+delta)]>0.
+For all b in P_B, all beta>=c(b)+delta, and all X>=0,
+ Delta_{b,beta}(X)>=g_(B,delta) H_b(X).                    (5.4)
+If L_B is a Lipschitz constant for c, an anchor cap beta>=c(b)+delta remains
+strict for every b' in P_B with ||b'-b||_infinity<delta/[4(1+L_B)] and every
+beta'>=beta-delta/2. Indeed beta'-c(b')>delta/4. This moves both unequal
+actual fields and the cap independently, preserving scalar equality for
+every complex input; no lower eigenvalue or coherence assumption is used.
+
+One can give a sufficient cap directly in terms of the inherited local
+radius, without solving the optimization (3.2). Choose
+ s_B=rho_B/(4+rho_B), C=1+exp(B),
+ mu_B=min{A(B), 9 s_B^3/[1024 C^3 log C]} >0.
+Then the following all-matrix quantifier holds:
+
+ 0<=b_w,b_c<=B, beta>=9/(4mu_B), X in M_4(C), X>=0
+       ==> Delta_{b,beta}(X)>=0, with equality iff X=cI.    (5.5)
+
+This is explicit in rho_B, whose existence is inherited; it is not a
+numerical evaluation of rho_B or an attained-cap solution. To prove it,
+on S the directed identity gives the coercive estimate
+ E_b(X)>=9/[8 C^3] ||X-I||_F^3.                           (5.6)
+Indeed t_j x_i+x_k>=|t_j x_i-x_k|. Apply weighted Holder to all directed
+weights of both jumps; their total is 4. With
+ Q=sum_j ||t_j M J_j-J_j M||_F^2,
+ E>=gamma_min Q^(3/2)/2.
+The commutator identity in section 2 implies
+ Q>=lambda_min(D_b)^(2/3) sum_j ||[X,J_j]||_F^2.
+For Hermitian X the last sum equals Tr(X L^0(X)). The traceless gap one
+proved in section 7 bounds it below by ||X-I||_F^2. Finally
+gamma_min>=9/(4C) and lambda_min(D_b)>=C^(-2), proving (5.6).
+Also Tr M<=4, T<=64, and (2.3) gives
+ H_b(X)<=T log(1/lambda_min(D_b))<=128 log C.
+Thus q_B>=9 s_B^3/(1024 C^3 log C), and (4.2) yields k>=mu_B. Since
+A(beta)<9/(4beta) for beta>0, every cap in (5.5) has A(beta)<mu_B<=k.
+Equation (5.3) proves strictness. The cap is automatically at least B:
+mu_B<=A(B) and 9/[4A(B)]>B. This supplies a finite-band unequal-field/cap
+quantifier with all complex spectra and scalar equality, rather than
+defining a sufficient cap only by the unknown optimizer.
+
+6. EQUALITY, OPENNESS, AND PRESERVED SCALAR EQUALITY
+
+Let N_B be the actual-field pairs with native nonnegativity for all inputs,
+and G_B those with native nonnegativity and scalar-only equality. Then
+
+ N_B={b:q_B(b)>=A(b_*)}={b:c(b)=b_*},
+ G_B={b:q_B(b)> A(b_*)}.                                  (6.1)
+
+The first is closed and the second relatively open in the square. Proof:
+the local collar is already strict by (3.1); all remaining inputs lie in
+K_B, where the ratio attains its minimum. These assertions include the
+entire singular boundary, not just faithful inputs. Thus a compact subset
+of G_B has a uniform neighborhood in actual-field space contained in G_B.
+Moreover cap can vary independently there: any beta>=b_* keeps scalar-only
+equality, since
+ Delta_{b,beta}=Delta_{b,b_*}+[A(b_*)-A(beta)]H_b.
+This general compact-set statement inherits, and does not duplicate as a new
+region, the diagonal and cold-edge strips of [R] 34.6-34.7.
+
+At beta=c(b), any nonscalar equality belongs to K_B. If c(b)>b_*, equation
+(4.2) forces q_B=k<A(b_*), so such an equality input exists. If c(b)=b_*,
+there is an additional equality if and only if q_B=A(b_*). Consequently
+the identity c(b)=b_* by itself does NOT prove scalar-only equality.
+
+Every nonzero singular input is strictly positive whenever the inequality
+is globally nonnegative at that coefficient. Here is the support-opening
+proof at any positive coefficient a<=A(b_*), which also explains why the
+older argument applies to all the new caps. Normalize the largest root of
+M to one and keep its eigenframe fixed. Open every zero root to epsilon.
+In the cubic energy the linear change is -C epsilon with
+ C=sum_j gamma_j [sum_{i positive,k zero} t_j^2 x_i^2 w^j_ik
+                 +sum_{i zero,k positive} t_j x_k^2 w^j_ik].
+C is strictly positive: otherwise every crossing jump weight would vanish,
+so the support projection would commute with both jumps and adjoints,
+contradicting irreducibility in section 2. Entropy changes by
+O(epsilon^3 |log epsilon|), plus O(epsilon^3), since positive roots were
+not changed. Thus Delta changes by -C epsilon+O(epsilon^2). A zero singular
+input would produce negative faithful inputs, contradicting global
+nonnegativity. This proof uses the original mass and Gibbs terms.
+
+7. THE PRECISE FIRST-CONTACT CONDITION ON A FINITE MOVING FIELD BAND
+
+Let b:[0,1]->P_B be any continuous path starting at b(0) in G_B. If some
+point fails the scalar-only global conclusion, there is a first t_0>0
+with q_B(b(t_0))=A(max b(t_0)). At that field pair:
+ (i) the native deficit is globally nonnegative on all complex PSD inputs;
+ (ii) a nonscalar X_0 in S attains zero;
+ (iii) X_0 is faithful and ||X_0-I||_op>=s_B;
+ (iv) D_X Delta(X_0)[Y]=0 for EVERY Hermitian Y, and
+      D_X^2 Delta(X_0)[Y,Y]>=0 for EVERY Hermitian Y.         (7.1)
+This statement also applies before any first negative parameter if one
+exists. It does not assume that every path actually reaches an obstruction.
+
+For (i)-(iii), use continuity and (6.1), attainment in K_B, and support
+opening. Faithfulness makes the function smooth near X_0. A zero is a
+global minimum on S, so its gradient is lambda I. Degree-three homogeneity
+gives D Delta[X_0]=3 Delta=0, hence 4 lambda=0. This proves full stationarity.
+The Hessian is PSD on trace-zero directions. Euler's differentiated identity
+D^2 Delta[X_0,Y]=2D Delta[Y]=0 extends it to all Hermitian directions by
+subtracting a radial multiple of X_0. This proves (7.1). If the field path
+is differentiable at t_0 from the left, each such fixed equality witness
+also has d/dt Delta_{b(t),max b(t)}(X_0)|_{t_0-}<=0 whenever this derivative
+exists. No strict derivative or transversality is assumed.
+
+There is additionally a uniform explicit faithful spectral floor. With
+r,R the sorted actual root odds, normalize the largest root of M_0 to one.
+Then
+ x_min >= [3/(224 R^2)]^7
+        >= [3/(224 exp(2B/3))]^7.                          (7.2)
+The same floor holds for any nonscalar critical-cap equality in section 6.
+To check its scope rather than merely quote [R] 34.5, that proof only uses
+0<a<=A(b_*)<=A(b_j) in the coefficient slot; it therefore works at
+a=A(c(b)) as well as at the attained cap. In its notation the cubic reward
+has nonnegative coefficients and reward per unit mass at most 6, while
+a<=1/2. At a normalized global minimizer the positive-root stationarity is
+ T partial_i(Delta/T)=3x_i^2[Rwd/T+a(log(T/x_i^3)-S_rho)]
+                      -partial_i Rwd=0.
+The first term is at most 21 x_i, using T<=4, S_rho>=0, log4<2, and
+x log(1/x)<=1-x on (0,1]. Summing the first k roots, k=1,2,3, every crossing
+reward derivative is at least B_min x_k^2 times its directed weight, with
+B_min=min_j 9 t_j/[4(1+t_j^3)]>=9/(8R^2). For the rank-k spectral cut P,
+the sum of crossing weights is Tr(P L^0(P))>=k(4-k)/4, where
+L^0=sum_j(K_Jj+K_Jj*) has traceless gap one. Indeed its four Majoranas
+anticommute and square to I, and on length-l Majorana words the eigenvalue
+is l for even l and 4-l for odd l, giving gap one. Thus
+ 21 k x_(k-1)>=B_min x_k^2 k(4-k)/4,
+ x_(k-1)>=[3/(224 R^2)] x_k^2.
+Iterating from x_3=1 gives (7.2). At a critical equality, Delta/T is globally
+minimized at zero, so these stationarity equations apply. This reasoning
+includes arbitrary complex eigenframes and ties.
+
+Thus the remaining continuation question has a precise compact domain:
+the full Hermitian stationary zeros in (7.1), with separation s_B and floor
+(7.2). To prove global continuation on a connected band it suffices to
+exclude these zeros throughout that band. Local Gibbs Hessian and quartic
+control already exclude the scalar collar; they supply no exclusion of
+the distant faithful domain. This identifies the missing mathematical
+condition without replacing it by binary tests or by an equal-field claim.
+
+8. ORIGINAL CLOCK AND WHAT DOES NOT FOLLOW
+
+Keep exactly Phi_u=exp(-u L_b). There is rate 1 on the Wick degree-one
+coherence and rate 2 on centered occupation, as in original (3.26). For
+the independent admissible cap beta define
+ B_p(beta)=sinh((1-1/p)beta/2)/sinh(beta/(2p)), B_p(0)=p-1,
+ u(epsilon)=(1/2)log(B_(3+epsilon)(beta)/B_3(beta)).
+Then u'(0)=1/[8 A(beta)]. For faithful positive X, with
+ N_p(X)=||D_b^(1/(2p)) X D_b^(1/(2p))||_p,
+ d/depsilon log N_(3+epsilon)(exp(-u(epsilon)L_b)X)|_0
+       =-Delta_{b,beta}(X)/[9 A(beta) T].                  (8.1)
+The two terms are partial_p log N_p=H/(p^2 T) and
+partial_u log N_p(exp(-uL)X)|_0=-4E/(pp' T), evaluated at p=3.
+This checks the original physical clock and the prefactor 9/8 directly.
+
+Consequently (5.2) is also the exact threshold in cap for nonpositive
+native infinitesimal norm derivative at s=3 for EVERY original faithful
+positive input. At beta>c(b) it is strictly negative off scalars. A cap
+below c(b), if still admissible, has a faithful input with positive
+derivative. There is no conclusion here about all real s, nonpositive
+inputs, arbitrary signs/mode counts, or an integrated global sharp time
+iff. Those require the original additional quantifiers of Remark 3.15.
+
+9. VERIFICATION AND DELIVERY BOUNDARY
+
+The proof is analytic and uses exactly the cited ordinary antecedents.
+replay.py checks source hashes, exact signed CAR, the degree-one physical
+rates, the cubic energy/commutator identity on complex PSD fixtures of
+several ranks, and the exact rational second-variation coefficient at
+unequal actual root odds (4,16). It also checks the cap and static-clock
+coefficient identities using rational logarithm enclosures. It is a finite
+algebraic corroboration, not a sampled proof of the compact theorems.
+There is no independent-agent review or formal verification in this attempt.
+Only this research directory and the explicitly required runner result and
+sentinel are written. No worktree or external temporary build was created.
+```
+
+$\square$
+
