@@ -1,0 +1,14 @@
+## 238. Exact replay, attribution and unresolved controllers
+
+The Q6.1 research author supplied the proof and exact integer-pair replay. The publication seat reran `python3 ../q61/replay.py` successfully and compared its parsed output exactly with the author's `replay-result.json`. Arithmetic uses integer pairs for $(a+b\sqrt2)/8$ and rational-square sign tests, with no floating decisions. Replay checks all 4,912 Alice words through horizon seven over all twelve starts; for 948 short words it independently enumerates 44,188 complete offline Bob walks, and it checks 9,824 fixed-start comparisons, all three rows of the clock table, 861 exact count candidates through length forty, and 500 five-edge optimizer periods through native horizon 2,503. The exact whole-word score at length $3+5j$ is $j(5/4-\sqrt2/2)-9/4$. The all-length bound and algorithmic termination are proved above rather than inferred from finite replay. Exact author source, runnable replay and execution output are preserved in the persistent research directory with hashes below.
+
+Conditions (E) and (C) remain substantive: removing an even excursion that changes hubs would destroy legal translation concatenation; an acyclic minimum-clock graph would not certify attainability. Original edge durations, literal offline Bob minimization, both orientation sheets, and the all-length rather than sampled length criterion are part of the statement. Arbitrary controllers, unrestricted Q6.1/Q6.2, and general periodic attainment remain open. This is ordinary analytical publication, with no Lean/kernel or frozen acceptance. Targets are additive to [Requests #1930](https://github.com/the-omega-institute/trureturing-requests/issues/1930).
+
+Author/replay input `proof.txt`: SHA-256 `9095f27253d5855414691c91e8f8aa8a1a610ac62be1c512b8961b51843abe56`.
+
+Author/replay input `replay.py`: SHA-256 `7cd52bcc1df0f6378ddf9463b14ffec275070870f1f33fbb052a7f2a6d1719d4`.
+
+Author/replay input `q61-replay.json`: SHA-256 `9a3fe8d4b6d0191e759e96bc8d90c26c7d0f0cdc1252311c5bb64f2eb44f77b0`.
+
+Independent ordinary-mathematical audit `other-audit/q61-audit.txt`: SHA-256 `6f86012ceb17c6077911b7abffaac25bf924c8f0b0299a6565cb58284aa6074b`. The audit approves its stated conditional scope and requires preservation of the displayed hypotheses.
+

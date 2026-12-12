@@ -1,0 +1,318 @@
+**theorem 237.1 (multi-hub exact value, terminating field algorithm and strict fixture).** For the original offline complete two-state Bob game (1), assume the supplied strongly connected translation/reflection decomposition, interchangeable literal $P,N$ edges, $W\ge p+q$, irrational $p/q$, and (E),(C) for every physical excursion and every admitted translation length, exactly as below. All four independent prescribed/free starts have the same optimized limiting value: $\max(\mu,\rho)$ without odd excursions, otherwise $\max(\mu,\sup_{a+b\in\mathcal A}R_{a+b}(a,b))$. The shortest compatible odd duration $r(k)$ retains its original edge count and can vary with $k$. For represented $\mathbb Q(\sqrt2)$ parameters, the finite-prefix/periodic length criterion (19), witness and included cutoff (21) give exact output and all five comparisons. If $V>\mu$, a maximizing physical eventual period exists with at most $2|S|[k+r(k)]$ edges. The specified twelve-vertex controller has $r(k)=3,5,3$ by length residue, original value $1/4-\sqrt2/10$, and a five-edge optimizing period; its lifted orientation period is ten. No periodic attainment of the baseline branch is asserted.
+
+Proof. The complete author argument follows. Only soft prose line breaks have been joined to respect this volume's capacity; every whitespace-delimited token, equation and table is preserved in order. Internal numbering is local to the proof.
+
+```text
+MULTIPLE INTERFACE HUBS, ODD EXCURSION CLOCKS, AND FINITE EXACT ARITHMETIC Original Meyerovitch--Young Question 6.1; ordinary mathematical proof 12 December 2026
+
+0. SOURCE, DELIVERABLE, AND PRECISE NEW INFERENCE
+
+The shared Theory was read at the requested immutable commit 3472de2ad6214a9a769b006ce3b4c710349bfa9a in /Users/macstudio/omega/trureturing-source-theories. Its HEAD was exactly that commit. Relevant source is docs/develop/theory/ MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_V.md, especially Sections 219--225, 229--232, and 235--236. Section 235 is the single-hub exact solver identified in the brief as #1300.
+
+Original attribution: Tom Meyerovitch and Aidan Young, Rationality and computability of the covering radius for sofic shifts, arXiv:2603.21449v1, Section 4, equation (6), and Question 6.1 (CC BY 4.0). The cached original excerpts in replay/q61-209/original-excerpts.txt were also read. The displayed original formula places Alice in H and Bob in G; we follow that formula, including its offline quantifier order, rather than the preceding prose's Bob-in-H typo. No fresh literature search is asserted.
+
+NEW INFERENCE PROVED HERE: the single common hub can be replaced by a finite interface S. Even reflection excursions can be eliminated from phase accounting when they return to their starting hub; odd excursions may move between different hubs. A checkable minimum-odd-duration cycle condition makes every sharp count allowance attainable. The shortest usable odd duration r(k) may depend on the translation length k. Its ultimately periodic length language permits a terminating exact field algorithm, including equality. The resulting theorem contains the single-hub theorem as a special case and applies to a concrete genuinely mixed two-hub controller outside the prior single-hub, paired-sign, and native separate-length-cycle hypotheses.
+
+The inherited ingredients are explicitly credited: the physical row calculus and start comparison are Sections 219/229; the sharp allowance, uncut ordering, and mirror are Sections 220/224/229; Boolean length languages and witness cutoffs are Section 225; the even-return accounting and retention of odd excursion duration are Section 235. Their multi-interface composition and length-dependent shortest odd duration are the new implication. This proof is self-contained below. It claims neither an unrestricted solution of Q6.1 nor Lean/kernel acceptance.
+
+1. ORIGINAL PHYSICAL OBJECTS AND THE MULTI-HUB CONDITION
+
+Let p,q,R>0, W=2R>=L=p+q, with p/q irrational. Let t_P,t_N,rho be real. Use exactly the following three matrices, with Bob source in the row and Bob destination in the column:
+
+ Q(d,t) = [[t+d/2,   t+d/2+R],
+           [t-d/2+R, t-d/2  ]],
+ P=Q(p,t_P), N=Q(-q,t_N),
+ J = [[rho+R,rho],[rho,rho+R]].                         (1)
+
+Bob has two vertices and all four edges, including both loops. Each Alice edge has its ORIGINAL duration ONE. Alice chooses her whole legal edge word w before Bob minimizes over all whole responding walks of the same length. Both terminal vertices are free. Alice's initial vertex and Bob's initial vertex may independently be free or prescribed. Let A_n denote the corresponding maximum of these actual offline scores.
+
+Assume Alice's finite primitive directed multigraph is the union of two supplied subgraphs G_T and G_J. Their edge sets partition all edges. All G_J edges carry J. Each directed translation position in G_T admits both P and N, so the two labels are interchangeable at that position. Parallel physical identities may be retained. Both subgraphs are strongly connected and have at least one edge. Their vertex intersection is a nonempty finite set S, the interface hubs. No other vertices or edges occur. In particular every change between translation and reflection edges takes place at a hub in S.
+
+A reflection excursion is a positive-length G_J walk from a hub v to a hub w with no intermediate vertex in S. It may repeat interior vertices. The first finite, structural assumption is
+
+ (E) EVERY EVEN-LENGTH REFLECTION EXCURSION HAS v=w.     (2)
+
+Odd reflection excursions can have arbitrary hub endpoints, including different ones. Interior reflection cycles and unbounded excursion lengths are allowed; (E) quantifies over all excursions, not only simple ones. Write r_vw for the shortest odd reflection excursion from v to w, or infinity if none exists. These are genuine physical lengths.
+
+Let B_k(u,v) say that G_T has a length-k walk from u to v, for u,v in S. For k>=0, define
+
+ r(k) = min { r_vw : u,v,w in S, B_k(u,v), r_vw finite }.
+ A = { k>=0 : r(k) is finite }.                         (3)
+
+When k is in A, define a directed graph C_k on S by
+
+ u -> w in C_k  iff some v in S satisfies
+                   B_k(u,v) and r_vw=r(k).             (4)
+
+An arc retains a chosen actual length-k translation skeleton and a chosen actual shortest odd reflection excursion. The second assumption is
+
+ (C) EVERY C_k, k in A, CONTAINS A DIRECTED CYCLE.        (5)
+
+Only existence of a cycle is required, not strong connectivity, reciprocity, or the membership of every arc in a cycle. All these conditions, including their universal length quantifiers, are decidable by finite graph calculations, proved in Section 6 below.
+
+Define
+
+ lambda=(q*t_P+p*t_N)/L,       h=(t_P-t_N)/L,
+ mu=max(lambda,t_P-p/2,t_N-q/2),
+ Cstar=|h|*W if |h|<=1/2, and Cstar=W/2 otherwise.       (6)
+
+For a,b>=0 integers, k=a+b, D=ap-bq, put
+
+ H(a,b)=k*lambda+h*D-(|D|-W)_+/2,
+ R_k(a,b)=[H(a,b)+r(k)*rho]/[k+r(k)]  (k in A).         (7)
+
+All durations in (7) are sums of the original physical edge counts. No reflection excursion has been assigned unit duration.
+
+THEOREM 1 (multi-hub exact value). Under (1)--(5), all four independently free/prescribed initial-vertex conventions have a limit A_n/n and have the same value V. If no odd reflection excursion exists, then
+
+                  V=max(mu,rho).                      (8)
+
+Otherwise 0 is in A and
+
+          V=max(mu, sup_{a,b>=0, a+b in A} R_(a+b)(a,b)). (9)
+
+The supremum in (9) includes rho through a=b=0. For represented inputs in K=Q(sqrt(2)), V belongs to K, and there is a terminating algorithm to output it and decide all five comparisons with any represented z in K. If V>mu, some maximizing count pair exists and an actual eventually periodic physical Alice word attains V from every allowed start. A realizing period can have at most
+
+                    2|S|[k+r(k)]                      (10)
+
+original edges. No periodic attainment of mu is asserted.
+
+The conditions include Section 235: for S={o}, every even excursion automatically returns to o, every nonempty C_k has the sole vertex o and a loop, A is precisely the translation-return language, and r(k) is the shortest odd reflection return, independent of k. A shortest odd closed reflection walk cannot be shorter than its shortest odd first-return excursion, so this is the same r as in Section 235.
+
+2. LITERAL OFFLINE BOB, ROWS, AND STARTS
+
+For an incoming Bob row U, the next row after Alice edge e is
+
+             (T_e U)_j=min_i(U_i+M_e(i,j)).             (11)
+
+Induction splitting off Bob's last edge proves that every component is the minimum over all whole responding walks with that final Bob vertex. Taking the minimum of the two components gives the original free-terminal score F(w). Thus (11) is an exact computation of offline Bob, not an online or alternating game. Alice never observes Bob's actual state or response.
+
+Write a finite row as U=(m+x/2,m-x/2), and I=[-R,R]. Direct column minima in (1), on x in I, give
+
+ translation d: x'=clip_I(x+d),
+                m'-m=t_d-|x+d-x'|/2;
+ J:             x'=-x, m'-m=rho;
+ terminal score F=m-|x|/2.                             (12)
+
+The free Bob row is (0,0), so x=0 initially, and all later phases remain in I. Endpoint equality has zero overshoot and is uncut. Every strict clip pays its actual overshoot. A prescribed Bob start uses the singular row (0,infinity) or (infinity,0) only before the first edge; we do not substitute it into (12).
+
+For any nonempty fixed Alice word, start with a free-start minimizing Bob walk and replace just its first edge by the edge from the prescribed Bob vertex to the same first destination. Completeness makes the replacement legal and keeps every subsequent Bob edge. The differences between two entries in the same column of P,N,J have magnitude at most D0=R+max(p,q). Free-start minimization is over more responses. Hence
+
+       0<=F_fixed(w)-F_free(w)<=D0                      (13)
+
+uniformly over all words and lengths. Both prescribed Bob vertices are covered.
+
+Min-plus maps are monotone and commute with adding a common scalar. If finite rows U,V differ in sup norm by at most c, then V-c*1<=U<=V+c*1 componentwise. The same inequalities hold after ANY fixed whole Alice word, as do the corresponding terminal-score bounds. Consequently the score from any fixed virtual row with center zero and phase in I differs from the score from zero by at most R/2, uniformly over all lengths of that word.
+
+The full Alice graph is strongly connected, so a prescribed Alice vertex reaches any desired construction vertex by a fixed legal connector. After that actual connector the Bob row is finite; compare it to the virtual starting row by the preceding nonexpansivity. The connector's original time and gain contribute bounded terms. Together with (13), this transfers every constructed limiting rate to all prescribed/free-start conventions. There is no Bob restart at any hub, block, or excursion boundary.
+
+For orientation bookkeeping, sigma=(-1)^(number of J edges read) and y=sigma*x retain BOTH sheets. A J edge flips sigma and x and fixes y. A reflection excursion of length ell fixes x when ell is even and negates x when ell is odd, adding exactly ell*rho to m. No sheet is deleted by the graph tests or constructions below.
+
+3. THE SHARP TRANSLATION ALLOWANCE AND ITS PHYSICAL REALIZATION
+
+For a translation word with counts a,b, length k, input x and output y, let z_i be its signed clipping corrections and S_abs=sum_i |z_i|. Its center gain g satisfies
+
+ g=k*lambda+h*D-S_abs/2,
+ sum_i z_i=D-(y-x),
+ S_abs>=|D-(y-x)|>=(|D|-W)_+.                           (14)
+
+Thus g<=H(a,b). Also, for any translation skeleton and ANY incoming phase in I,
+
+                   g<=k*mu+Cstar.                     (15)
+
+For |h|<=1/2, mu=lambda, and hD-(|D|-W)_+/2<=|h|W. For h>1/2 put c=h-1/2. Then mu=lambda+c*p and
+
+ H-k*mu=-c*L*b+[D-(|D|-W)_+]/2<=W/2.
+
+For h<-1/2 reflect D and interchange p,q,a,b. This proves (15) for all rewards, including h=+/-1/2.
+
+We next explain why any counts on any prescribed length-k translation skeleton can attain the allowance as an odd-reflected block rate. The uncut guards [-R,R-p] and [q-R,R] cover I, because W>=p+q. While both letter types remain, select a remaining uncut-enabled letter. Once one type is exhausted, use the remaining monotone tail. All letters are legal on the prescribed skeleton, by interchangeability. For any initial x, this ordering ends at clip_I(x+D), with absolute overshoot exactly dist(x+D,I). To verify the last assertion, no clip occurs while both types remain. At the start of the final monotone tail its formal endpoint is still x+D; the tail projects that endpoint and pays exactly its distance from I.
+
+If |D|<=W, take x0=-R for D>=0 and x0=R for D<0. This ordering u is completely uncut. After an odd J excursion the phase is the negative of its final phase. On the next length-k skeleton use the REVERSE LETTER ORDER reverse(u), without exchanging the letters. If u has phases x_i=x_(i-1)+d_i, then d_i takes -x_i to -x_(i-1). Thus the reversed order follows the negative reversed phase sequence, uncut, and the next odd excursion returns to x0. Each block has gain H(a,b)+r(k)*rho.
+
+If D>W, start at -R. The ordering ends at R with overshoot D-W. An odd excursion returns to -R. If D<-W, start at R and use the reflected argument. Every block again has exactly the gain in (7). Closed contacts D=+/-W are in the uncut case. Empty translations are permitted.
+
+For k in A choose a SIMPLE directed cycle in C_k. On each cycle arc use its retained length-k skeleton and length-r(k) odd excursion. For |D|<=W use u and reverse(u) alternately around the cycle, traversing the cycle twice if its number of arcs is odd. The same word orders are admissible on every skeleton: no reverse graph edge is needed. Both the physical phase and Alice vertex close. For |D|>W every arc uses its appropriate endpoint-return block, so one cycle suffices. The case k=0 similarly repeats an odd reflection cycle twice if needed. All these physical periods have rate R_k(a,b) and obey (10).
+
+This is the exact place where (C) is used. A lone admissible transition between different hubs would not suffice. Sections 2's virtual-row comparison and actual connectors transfer the rates to actual starts. Every unfinished period has bounded duration and score error, so the constructed lower rate holds at EVERY sufficiently large horizon.
+
+4. THE BASELINES AND A WORDWISE UPPER BOUND
+
+Follow any translation cycle indefinitely. All P labels eventually saturate at R and attain t_P-p/2 per original step. All N labels attain t_N-q/2. To attain lambda, use at each skeleton position the uncut rotation on [-L/2,L/2): choose P when x<L/2-p, N otherwise. Its phase map is addition of p modulo L, inside I. Its center gain over k steps is k*lambda+h*(x_k-x0). The terminal correction is bounded at all intervening physical horizons. Thus the three terms of mu are lower rates. Any reflection cycle has rate rho. Sections 2's comparisons transfer these lower rates to every start.
+
+Suppose first that odd reflection excursions exist, and let Vstar be the right side of (9). Then Vstar>=mu. Also 0 is in A (choose the start of any odd excursion), and its k=0 rate is rho; therefore Vstar>=rho. The lower constructions in Section 3 give V>=Vstar in the sense of lower limiting optimized scores.
+
+Now fix ANY original Alice word from the actual zero Bob row. Consider its first and last visits to S. The prefix before the first visit and the suffix after the last visit, if present, are each of a single type: edge types can change only in S. A translation boundary piece of length ell has gain <=ell*mu+Cstar; a reflection boundary piece has gain exactly ell*rho. If the word never visits S, the entire word is such a single-type piece, and the same bound suffices.
+
+In the middle, decompose every reflection portion at its visits to S into reflection excursions. For ACCOUNTING ONLY delete every even excursion. By (E) it returns to the very same Alice hub; by (12) it fixes the Bob phase. Thus it can be deleted without changing any remaining phase or the legality of concatenated translation skeletons. Its center gain ell*rho and its ORIGINAL ell units of time are recorded separately. They are bounded by ell*Vstar. This is not a physical acceleration of an Alice walk or a Bob restart.
+
+In the remaining middle word, group all translations preceding each successive odd excursion. Each such group is a legal G_T skeleton from some u in S to some v in S, followed by an actual odd excursion from v to w. Let its translation length be k, its counts a,b, and the actual odd length ell. By definition k is in A and
+
+                    ell>=r_vw>=r(k).
+
+Its center gain is bounded by
+
+ H(a,b)+ell*rho
+ =H(a,b)+r(k)*rho+[ell-r(k)]*rho
+ <=[k+r(k)]*Vstar+[ell-r(k)]*Vstar
+ =[k+ell]*Vstar.                                      (16)
+
+All lengths in this inequality are original edge counts. The candidate shortest excursion need not have the same endpoints as the current one; it supplies a UNIVERSAL NUMERICAL bound, while (C) separately supplies a legal attaining cycle. No nonexistent connector is inserted into the current word.
+
+After the last odd excursion, the remaining concatenated translations have gain <=their length*mu+Cstar. Together with at most two boundary pieces, (15)--(16) and the accounted even lengths give
+
+                  F(w)<=|w|*Vstar+3*Cstar.              (17)
+
+The free-terminal correction -|x|/2 is nonpositive. The bound is uniform in Alice's start, phases, both orientation sheets, and every strict clip. Prescribed Bob starts add at most D0 by (13).
+
+If no odd excursion exists, all middle reflection excursions are even and return to their start hub. After their accounting deletion the middle translations concatenate into one legal T word. The same argument gives (17) with Vstar=max(mu,rho). Its two baseline lower bounds prove (8).
+
+For (9), every rate in the supremum is a physical lower rate and mu is a lower rate. Therefore the liminf of A_n/n is at least their supremum Vstar. Equation (17) puts the limsup at most Vstar. This proves existence of the optimized limits and all four start claims, without assuming periodic attainment or existence of an optimizer.
+
+5. WHY MULTIPLE SHORTEST CLOCKS STILL GIVE A FINITE EXACT ALGORITHM
+
+For each k in A and count pair, write the excess above mu as
+
+ E_k(a,b)=H(a,b)+r(k)*rho-[k+r(k)]*mu,
+ M_r=r*(rho-mu)+Cstar.
+
+Equation (15) implies the uniform bound
+
+                        E_k(a,b)<=M_(r(k)).            (18)
+
+The graph calculation in Section 6 gives explicit integers K0>=0, d>=1 such that the entire data r(k), C_k, and membership k in A are periodic with period d for k>=K0. Infinity is included as a possible value of r(k). All finitely many k<K0 are evaluated directly, with their finitely many count pairs.
+
+CLAIM: on each active infinite progression k=c+jd with fixed finite r(k)=r, a strict excess witness E_k(a,b)>0 exists if and only if M_r>0. The necessity follows from (18). For sufficiency:
+
+(i) If 0<|h|<=1/2, mu=lambda. The residues -k*q modulo L are dense along this progression because d*q/L is irrational. For arbitrarily large admissible k, choose an integer a with D=aL-kq approaching sign(h)*W from INSIDE [-W,W]. Density modulo L allows this near the chosen real target, not only in [0,L). Since a=k*q/L+O(1), eventually 0<=a<=k; put b=k-a. Then H-k*mu=hD approaches |h|W=Cstar, so E_k approaches M_r>0.
+
+(ii) If h=0, mu=lambda and M_r=r*(rho-lambda). Choose sufficiently large k in the progression and the integer a for which D=aL-kq is in [0,L). It satisfies 0<=a<=k for large k, and |D|<=W. Thus H=k*lambda and E_k=M_r>0 exactly.
+
+(iii) If h>1/2, take a=k,b=0 for sufficiently large k with kp>=W. The identity proving (15) gives H-k*mu=W/2=Cstar exactly. Thus E_k=M_r>0. If h<-1/2, take a=0,b=k and argue symmetrically.
+
+This proves the claim for every reward, including the slope endpoints. Density here is only the elementary density of an irrational rotation; it is not a finite-state phase assumption or a numerically inferred termination statement.
+
+Consequently V=mu is decided by the following FINITE, CLOSED criterion:
+
+ * for every admitted k<K0 and every one of its count pairs, E_k<=0;
+ * for every active periodic residue class, its M_r<=0.             (19)
+
+If (19) holds, (18) excludes all other positive excesses. If it fails, either an explicit finite count pair or the proved progression claim gives a strict witness. Enumerating admitted lengths and their counts therefore terminates with some
+
+                  eta=E_k(a,b)/[k+r(k)]>0.              (20)
+
+Let M be the largest M_r over ALL finite values r(k) appearing in the finite prefix or periodic table. This is a finite maximum. In the strict case M>0. Equation (18) gives for every candidate
+
+             E_k/[k+r(k)] <= M/[k+r(k)].
+
+Hence if k+r(k)>M/eta, that candidate is strictly worse than the already witnessed rate mu+eta. It suffices to evaluate precisely the finite range
+
+                    [k+r(k)]*eta<=M.                  (21)
+
+The boundary equality is INCLUDED. Taking the largest rate in (21) and mu proves both attainment and a finite exact output procedure. Section 3 then gives a maximizing actual physical period with (10).
+
+No odd excursion is a separate finite branch with output max(mu,rho). For odd excursions the k=0 candidate ensures that rho is included in (19)--(21), even when rho>mu. No separate rho case is lost.
+
+All field operations and comparisons in represented Q(sqrt(2)) are exact. For a+b*sqrt(2), its sign is decided by rational signs and a rational square comparison when the summands oppose. Rates divide by positive integers, and (21) is implemented as a field comparison, without a floating-point floor. Thus equality, closed onset, and all five comparisons against a represented z are decided. The output belongs to the input field: either a baseline or one of finitely many field rates. This completes the arithmetic part of Theorem 1.
+
+6. DECIDABILITY OF THE MULTI-HUB HYPOTHESES
+
+All supplied decomposition, interchangeability, connectivity, and primitivity conditions are finite graph checks. Here is an explicit way to handle the unbounded excursion and translation lengths.
+
+For each reflection start hub v, use the finite parity graph of reflection vertices and a bit epsilon. Every J edge flips epsilon. Stop a path when it first enters any hub in S. Equivalently use a fresh source for v, two copies of each interior vertex, and terminal sinks (w,epsilon) at the hubs. There are no outgoing edges at these sinks. Positive first-return walks, including direct J edges, are therefore represented exactly. Ordinary finite reachability detects an even sink (w,0) for w!=v; such a sink exists exactly when (E) fails. Breadth-first shortest paths to odd sinks give all finite r_vw and retain actual excursion edge identities. Interior loops cause no problem: reachability is finite even if the set of excursions is infinite. If every odd sink is unreachable, use (8).
+
+Let T be the finite Boolean adjacency matrix of G_T. Generate T^0,T^1,... until the first repeated matrix. There are finitely many Boolean matrices, and right multiplication by T is deterministic. If T^i=T^j with i<j, then T^(i+l)=T^(j+l) for every l>=0. Set K0=i and d=j-i. From the S-by-S restriction of each power and the already computed finite matrix (r_vw), compute (3)--(4). This gives the full finite-prefix/periodic table. A finite directed-cycle test for each distinct C_k decides (C) for EVERY k, not a bounded sample. The minimum r(k) can change between residues, and this is retained.
+
+If odd excursions exist, A is unbounded. Choose a hub v that starts an odd excursion. Strong connectivity of G_T gives a positive translation return of some length b at v. Then k=jb admits that odd excursion for every j>=0. Thus the periodic analysis is meaningful; the algorithm never presumes an infinite language without evidence. These constructions prove every finite decidability assertion used above and finish the proof of Theorem 1.
+
+7. A GENUINE TWO-HUB FIXTURE WITH r(k)=3,5,3 BY LENGTH RESIDUE
+
+Let s=sqrt(2) and set
+
+ p=s, q=1, R=5/4, W=5/2>L=s+1,
+ t_P=s/4, t_N=-1/4, rho=0.
+
+Then lambda=mu=0, h=1/4, Cstar=5/8. The actual matrices are
+
+ P=[[3s/4, 5/4+3s/4], [5/4-s/4,-s/4]],
+ N=[[-3/4,1/2],[3/2,1/4]],
+ J=[[5/4,0],[0,5/4]].                                  (22)
+
+Alice's translation graph is the directed triangle
+
+                   A -> B -> C -> A,
+
+with both P,N labels at EACH of these three directed positions. The interface is S={A,B}. Reflection edges form exactly four internally disjoint corridors, all their edges carrying J:
+
+       A -> a1 -> a2 -> A                    length 3,
+       A -> b1 -> b2 -> B                    length 3,
+       B -> c1 -> c2 -> c3 -> c4 -> A        length 5,
+       B -> e -> B                          length 2.  (23)
+
+The names A,B,C,a1,a2,b1,b2,c1,c2,c3,c4,e denote distinct vertices (there are TWELVE vertices). G_T and G_J are strongly connected on their own vertex sets. The full graph is strongly connected and has cycles of lengths 3 and 2, so it is primitive. Every reflection excursion is exactly one of (23). The only even one returns to B; therefore (E) holds.
+
+The finite odd-excursion matrix has r_AA=r_AB=3, r_BA=5, and r_BB=infinity. The Boolean translation powers have period three starting at zero. Consequently the COMPLETE length table is
+
+ k mod 3   r(k)       arcs of C_k                 retained cycle
+    0        3       A->A, A->B                    A->A
+    1        5       A->A                          A->A
+    2        3       B->A, B->B                    B->B.             (24)
+
+Thus (C) holds, and A consists of ALL nonnegative integers. In the second row the macro is A --one translation--> B --five J--> A; in the third it is B --two translations--> A --three J--> B. These use different actual endpoint hubs and different native clocks.
+
+THEOREM 2 (explicit exact original value). For this twelve-vertex Alice controller and the complete two-state offline Bob in (22), with all four initial conventions,
+
+                     V=1/4-sqrt(2)/10.                 (25)
+
+Proof. For k<=2, the candidate rates from Theorem 1 are
+
+ k   a   b   r(k)             R_k(a,b)
+ 0   0   0     3                0
+ 1   1   0     5                s/24
+ 1   0   1     5               -1/24
+ 2   2   0     3                1/4-s/10
+ 2   1   1     3                (s-1)/20
+ 2   0   2     3               -1/10.
+
+For every k>=3, (18) and r(k)>=3 bound the rate above by (5/8)/(k+3)<=5/48. This is strictly below the PP candidate, since
+
+  (1/4-s/10)-5/48=(35-24s)/240>0
+
+by 35^2>2*24^2. Also
+
+  (1/4-s/10)-s/24=(30-17s)/120>0,
+  (1/4-s/10)-(s-1)/20=(6-3s)/20>0.
+
+The PP candidate is positive and exceeds the other nonpositive rates. These exact inequalities prove that it is the unique maximizing count pair. No unexamined long length can tie or exceed it.
+
+Here is an ACTUAL original offline optimizing word, not only a virtual row computation. Start Alice at B and Bob freely at row zero. First use N on B->C->A->B. The actual phase becomes -5/4 and the center becomes -13/8. Then repeat the FIVE physical edges
+
+        B --P--> C --P--> A --J--> b1 --J--> b2 --J--> B.           (26)
+
+The first P is uncut. The second P clips by exactly 2s-5/2>0, ending at R; the translation center gain is G=5/4-s/2. The three separate J edges send R to -R to R to -R, adding zero center gain. Thus (26) returns the phase to -R and the Alice vertex to B, with gain G and native duration FIVE. At lengths 3+5j the actual whole-word free-terminal Bob minimum is exactly
+
+                          j*G-9/4.                    (27)
+
+This follows from (11)--(12), including the scalar score of the prefix. Bounded unfinished periods give the rate G/5 at every large horizon. Equations (13), actual Alice connectors, and nonexpansivity transfer it to either prescribed initial vertex for either player. This proves (25) in the original objects. End of proof.
+
+8. WHY THIS IS OUTSIDE THE THREE PREVIOUS SUFFICIENT CLASSES
+
+(a) It is not a single-hub decomposition of this controller. Both A and B have incoming and outgoing translation and reflection edges. Any partition by these literal edge types has interface containing both vertices. In (26), the useful translation part has length TWO and travels from B to A; it is not a translation return to one hub. Translation closed walks at either hub have lengths divisible by three. Any single-hub restriction retaining these edge types has nonempty translation-return length at least three and odd reflection return length at least three. Its nonempty count rates are therefore at most 5/48, and its baselines are zero. A restriction without odd returns also has value zero. Thus no such single-hub restriction recovers (25). This is a strict mathematical gain from moving hubs, not only inserting unused extra vertices into the earlier example.
+
+(b) The native post-J separate-length-cycle condition of Section 224 fails. For every positive k, a post-J vertex can take k translations only if it is A or B. Every physical J edge leaving a hub ends in a reflection-interior vertex, and no such interior vertex has a translation edge. The positive-k post-J graph has arcs only from hubs to interiors and is nonempty and acyclic. For k=1, for example, the arcs from A terminate at c1 or e. Hence Section 224 does not apply. Grouping the J corridors and KEEPING their length-dependent durations (24) is essential to the new proof.
+
+(c) The paired-sign certificate of Section 231.2 fails. All translation endpoints A,B,C would have to be assigned sign +. The length-three reflection corridor A->b1->b2->B would force opposite signs at A,B. The reflection triangle at A supplies a second immediate contradiction. The mixed orientations cannot be removed by a consistent vertex sign.
+
+Both orientation sheets are actually reachable. The three-J loop at A changes the orientation sheet at the SAME Alice vertex. Translation walks reach both other triangle vertices without changing the sheet. In the optimizer (26), every physical period contains an odd number of J edges and toggles the sheet; traversing it twice closes also the lifted sheet. Its original phase and Alice vertex already close after five edges. Neither clock is mistaken for one macro step.
+
+The phase space is infinite, not a disguised finite reachable-state example. Follow the translation triangle with the uncut irrational rotation in the centered width-L band. At each of A,B,C its phase subsequence is dense, because the return rotation is by 3p modulo L and 3p/L is irrational. The other sheet is reached by the J triangle and admits the same construction. Thus rational rank two and both orientation sheets are genuinely present.
+
+9. VERIFICATION AND SCOPE
+
+The companion replay.py in this same research directory checks the example with exact integer-pair Q(sqrt(2)) arithmetic. Its literal matrix dynamic program computes the original whole-word minimum; at short horizons an independent enumeration of ALL complete Bob walks checks that minimum for each free or prescribed start. It also checks (12), (13), the full period-three table (24), the exact finite rate inequalities, the wordwise upper bound (17) on sampled words, and the actual preparation and optimizer (27). Finite replay supports the example; the all-length proof and termination are the arguments above, not inferred from the replay.
+
+Assumptions (E) and (C) are substantive. If an even reflection excursion ends at a different hub, removing it changes the Alice location, so the translation concatenation in Section 4 is no longer legal. If a minimum-clock graph C_k is acyclic, an admissible block upper bound need not occur on a repeatable controller cycle. Theorem 1 asserts nothing for either failure and no impossibility for solving it by another method. No arbitrary-controller phase finiteness, universal periodic attainment, unrestricted field-membership claim, or general Q6.1/Q6.2 solution is inferred.
+
+All research files were written only in this assigned persistent research directory, apart from the explicitly required runner result envelope and sentinel. The shared repositories were read only. No Lean, repository mutation, extra Oracle, or delegated research seat was used.
+```
+
