@@ -1,0 +1,471 @@
+AN ORIGINAL-SIGNED WU POSITIVE SECTOR AT REAL EXPONENTS, WITH AN EXPLICIT
+FULL REAL FOUR-SPECTRUM COHERENT BALL
+12 December 2026
+
+Read pin: 27670b791901b9399bd7304529419775ffc4e8d9 in
+/Users/macstudio/omega/trureturing-source-theories.
+All new files of this research are confined to the supplied work target.
+No Oracle, Lean, external agent, or repository mutation was used.
+
+RESULT AND PRECEDENCE
+
+The new result is the positive sector in Theorem A and its full-matrix
+consequence Theorem B. Theorem A extends the pinned cubic warm-classical
+theorem IV.247.1 to every real s in [25/17,25/8], including arbitrary warm
+block masses, arbitrary independent cold conditional densities and an
+arbitrary common complex warm basis, at every finite cold field at least
+12 log 2. The proof uses a different cold rotation loss bound; the old
+cubic Young bound alone is not being interpolated in s.
+
+Theorem B supplies an explicit open ball in the full space of real
+trace-one symmetric 4 by 4 matrices, at the original fields (3 log 2,
+12 log 2), uniformly on the same real exponent band. Every density in
+this ball has four distinct eigenvalues. It contains an explicitly
+specified state with positive warm discord and nonzero occupation-parity
+commutator. Thus this positive result does reach full real four-spectrum
+states outside the warm-classical family used in its main estimate.
+
+The original model, coefficient, one-qubit sign and conjecture belong to
+Jinsong Wu, arXiv:2610.33686v1, Theorem 3.1, Conjecture 3.14, Remark 3.15
+and (3.54)-(3.55). The pinned analytic inputs are:
+  * XI.501 and XI.511: exact native density normalization and signed jumps;
+  * IV.246.1: the cubic common-warm-rotation identity and its entropy split;
+  * IV.246.2 and IV.247.1: the earlier cubic loss bound and full cubic
+    warm-classical sign;
+  * the all-real repeated-middle volume, Lemmas 3.1 and 11.1: coefficient
+    order and the sharp one-qubit inequality, including its equality case;
+  * XI.518: coefficient monotonicity in s>=2, derived again below.
+XI.511-520 does not give an unrestricted real four-root sign theorem;
+its parity-pinch and all-CAR amplification obstructions are respected.
+The new claim is relative to these pinned antecedents, not a claim of
+exhaustive worldwide literature priority. The read hashes, including the
+pinned original v1 HTML, are in source-evidence.json.
+
+1. THE EXACT ORIGINAL FUNCTIONAL
+
+Use ordinary trace, natural logarithms, occupation order 00,01,10,11,
+and e=|0><1|, Z=diag(1,-1). The literal two-CAR jumps are
+
+  J_w=e tensor I=E_02+E_13,
+  J_c=Z tensor e=E_01-E_23.                                  (1)
+
+For finite z_j=exp(beta_j), put
+
+  d_j=diag(1,z_j)/(1+z_j), D=d_w tensor d_c,
+  K_V(X)={V*V,X}/2-V*XV,
+  L=sum_j 2(K_{J_j}+z_j K_{J_j*})/(1+z_j).
+
+The cold minus sign and both original jump orientations remain in L.
+For real s>1, let theta=1/s, a=1-theta, K=1/(a theta), and
+
+  alpha=A_s(beta_c)
+    = K sinh(beta_c theta/2)sinh(beta_c a/2)
+          /[beta_c sinh(beta_c/2)].
+
+The normalized native deficit, not a replacement functional, is
+
+  Phi_s(rho)=E_w(rho)+E_c(rho)-alpha D_rel(rho||D),
+
+  E_j(rho)=K/[2(1+z_j)] * {
+      z_j Tr(rho J_j J_j*)+Tr(rho J_j* J_j)
+      -z_j^a Tr(rho^a J_j rho^theta J_j*)
+      -z_j^theta Tr(rho^theta J_j rho^a J_j*)}.                (2)
+
+Here rho is a trace-one positive density. Its original positive input is
+
+  X_s=D^(-theta/2) rho^theta D^(-theta/2).                    (3)
+
+Writing G=D^(theta/2), M=G X_s G=rho^theta and T=Tr(M^s)=1,
+direct Gibbs sandwiching gives
+
+  Phi_s(rho)=(K/4)Tr(M^(s-1) G L(X_s) G)
+     -alpha[Tr(M^s log M^s)-T log T-Tr(M^s log D)].            (4)
+
+In particular both entropy subtractions are present. For arbitrary
+positive homogeneous input the original deficit is T times (2).
+Faithful rho corresponds to positive invertible X_s. Singular densities
+are included only by continuous extension, with 0 log 0=0.
+
+Both (2) and alpha are invariant under theta <-> a. Hence
+Phi_s(rho)=Phi_{s/(s-1)}(rho), with the corresponding input (3).
+
+THEOREM A (complete warm-classical real-exponent sector).
+Fix beta_w=3 log 2 and any finite beta_c>=12 log 2, and use (1)-(4)
+with the actual cap beta_c. For every real s in [25/17,25/8], every
+U in U(2), every pair of cold qubit densities sigma_0,sigma_1, and
+every t in [0,1/2], set b=1-t and
+
+  rho=(U tensor I) diag(t sigma_0,b sigma_1) (U* tensor I),
+  p=|U_01|^2=|U_10|^2.                                     (5)
+
+Then Phi_s(rho)>=0, with equality precisely when rho=D. All ranks,
+arbitrary conditional spectra and independent complex conditional frames
+are allowed. In particular there is no repeated-middle restriction.
+If t>=1/8, the stronger uniform bound Phi_s(rho)>1/100000 holds.
+If t<=1/8, the following quantitative inequality holds:
+
+  Phi_s(rho)>=H_s + [211/(1500 log 2)] D_bin(t||1/9)
+                         +(57/1000000)p,                    (6)
+
+where H_s>=0 is explicitly defined below. The two bounds agree on
+their shared boundary; no limiting or infinite cold temperature is used.
+
+2. THE COMMON-ROTATION IDENTITY FOR EVERY REAL EXPONENT
+
+Let tau=U diag(t,b) U*. With the actual common coefficient alpha, write
+
+  delta_j(S)=E_j^(1)(S)-alpha D_rel(S||d_j),
+  G_w=E_w(rho)-E_w^(1)(tau),
+  H_s=G_w+t delta_c(sigma_0)+b delta_c(sigma_1).
+
+Wu's one-qubit theorem and coefficient order give delta_c>=0 and
+
+  delta_w(tau)>=(A_s(beta_w)-A_s(beta_c))D_rel(tau||d_w).
+                                                                  (7)
+
+The direct-sum entropy and the actual Gibbs fields give exactly
+
+  D_rel(rho||D)=D_rel(tau||d_w)
+      +t D_rel(sigma_0||d_c)+b D_rel(sigma_1||d_c),
+  D_rel(tau||d_w)=D_bin(t||1/9)+(3 log 2)(1-2t)p.              (8)
+
+For the warm mixed terms, in the block basis each qubit summand is
+multiplied by Tr(sigma_i^a sigma_j^theta)<=1, or by the exchanged
+trace. These traces are nonnegative by positivity, and the upper bound
+is Schatten Holder. Their energy coefficients are negative, while the
+pure term depends only on tau. Therefore G_w>=0 and H_s>=0.
+
+Put k=4p(1-p). The squared entries of U*ZU are 1-k on the diagonal
+and k off the diagonal. Define physical matrix entries
+
+  A_i=(sigma_i^a)_00, B_i=(sigma_i^a)_11,
+  C_i=(sigma_i^theta)_00, D_i=(sigma_i^theta)_11.
+
+The rank-one cold jump gives, for example,
+Tr(sigma_i^a e sigma_j^theta e*)=A_i D_j. Substituting the squared
+entries of U*ZU in (2), the exact identity is
+
+  Phi_s(rho)=H_s+delta_w(tau)+k R_c,
+
+  R_c=K/[2(1+z_c)] * {
+    z_c^a (t^a A_0-b^a A_1)(t^theta D_0-b^theta D_1)
+   +z_c^theta (t^theta C_0-b^theta C_1)(t^a B_0-b^a B_1)}.    (9)
+
+For example the first product expands as
+t A_0D_0+b A_1D_1-t^a b^theta A_0D_1-t^theta b^a A_1D_0.
+This is the exact difference of cold mixed traces before and after the
+warm rotation. The affine cold term uses the true cold marginal and is
+unchanged. Thus (9) retains the original signed cold generator. This
+derivation proves (9) for real exponents directly; it is not an
+interpolation from IV.246.1's cubic statement.
+
+3. A DIFFERENT COLD LOSS BOUND
+
+By conjugate-exponent symmetry it is enough to prove Theorem A for
+s in [2,25/8], so theta in [8/25,1/2]. Each of A_i,B_i,C_i,D_i is in
+[0,1], since a density and each of its positive powers have spectrum
+in [0,1]. The first two factors in (9) belong respectively to
+
+  [-b^a,t^a] and [-b^theta,t^theta].
+
+The minimum of their product over this rectangle is
+-max(t^a b^theta,t^theta b^a)=-t^theta b^a, since t<=b and theta<=a.
+The same bound holds for the second product. Consequently
+
+  R_c>=-mu(s,z_c) v_theta(t),
+  mu(s,z)=K(z^a+z^theta)/[2(1+z)],
+  v_theta(t)=t^theta(1-t)^(1-theta).                          (10)
+
+Unlike a separate weighted-Young estimate, this uses the factorization
+of the complete difference, including its positive diagonal terms.
+At t=1/2 this bound is sharp for every finite cold field and every
+real s>1: take sigma_0=|1><1| and sigma_1=|0><0|. Both products in
+(9) are then -1/2. Thus even at the cubic point it improves the old
+IV.246.2 high-mass bound (which is not sharp at t=1/2).
+
+For theta>=theta_0=8/25 and t<=1/2,
+
+  v_theta(t)<=(1-t)(t/(1-t))^theta_0
+             =V(t):=t^(8/25)(1-t)^(17/25).                 (11)
+
+For z>=4096 and r in [8/25,17/25], z^r/(1+z) decreases in z:
+its derivative has the sign of r-(1-r)z<0. Also K is increasing in
+s>=2, and z^theta+z^(1-theta) increases as theta decreases from 1/2.
+Thus, with K_*=625/136 and U_*=4096^(17/25)+4096^(8/25),
+
+  mu(s,z_c)<=K_* U_*/(2*4097)<mu_0:=337/2000.               (12)
+
+4. A UNIFORM POSITIVE WARM SURPLUS
+
+A_s(beta) decreases in beta, as follows from
+1/A_s(beta)=(beta/K)[coth(beta theta/2)+coth(beta a/2)].
+The function x coth x increases on (0,infinity), and the beta->0 limit
+is 1/2; thus A_s(beta)<=1/2 as used below. At fixed beta>0,
+A_s(beta) increases for s>=2. Indeed let
+
+  g(v)=(beta/2)coth(beta v/2)-1/v.
+
+Then g'(v)=1/v^2-(beta/2)^2 csch^2(beta v/2)>0, and
+d(log A_s)/ds=[g(a)-g(theta)]/s^2>=0 for s>=2.
+Therefore, for the whole stated physical and exponent range,
+
+  A_s(beta_w)-A_s(beta_c)
+    >=A_2(3 log 2)-A_(25/8)(12 log 2).
+
+The exact identity
+
+  beta A_s(beta)=K[z+1-z^a-z^theta]/[2(z-1)]                (13)
+
+shows that multiplying the last lower bound by beta_w=3 log 2 gives
+
+  kappa_*=2(sqrt(8)-1)/(sqrt(8)+1)
+                -K_*(4097-U_*)/(8*4095)
+           >kappa_0:=211/500.                              (14)
+
+The inequalities (12), (14), and V(1/8)<939/2000 are exact algebraic
+comparisons, not decimal assumptions. For explicit rational checks set
+
+  r_l=1028113826656066/10^15,
+  r_h=1028113826656067/10^15,
+  s_l=2828427124746190/10^15,
+  s_h=2828427124746191/10^15.
+
+Integer powers verify r_l^25<2<r_h^25 and s_l^2<8<s_h^2. With
+U_l=256 r_l^4+8 r_l^21, U_h=256 r_h^4+8 r_h^21, rational arithmetic gives
+
+  2(s_l-1)/(s_l+1)-K_*(4097-U_l)/(8*4095)>211/500,
+  K_*U_h/(2*4097)<337/2000,
+  (1/8)^8(7/8)^17<(939/2000)^25.                            (15)
+
+These are all checked by replay.py.
+
+Combining (7)-(14) proves for all t,p in their full closed intervals
+
+  Phi_s(rho)>=H_s+c_0 D_bin(t||1/9)
+             +kappa_0(1-2t)p-4 mu_0 V(t)p(1-p),
+  c_0=211/(1500 log 2).                                    (16)
+
+5. COMPLETING THE ENTIRE SCALAR INTERVAL
+
+If 0<=t<=1/8, V increases up to t=8/25, so (15) gives
+
+  kappa_0(1-2t)-4 mu_0 V(t)
+    >=(3/4)(211/500)-4(337/2000)(939/2000)
+     =57/1000000.                                         (17)
+
+Expanding p(1-p) and dropping its nonnegative quadratic term gives (6).
+
+For 1/8<=t<=1/2, put A(t)=kappa_0(1-2t)>=0 and M(t)=mu_0 V(t)>0.
+Completing the square on the full rotation interval gives exactly
+
+  min_{0<=p<=1} [A p-4 M p(1-p)]
+                =-max(0,4M-A)^2/(16M).                    (18)
+
+The vertex is between 0 and 1/2 whenever 4M>A. It suffices to show
+
+  c_0 D_bin(t||1/9)-max(0,4M(t)-A(t))^2/(16M(t))
+                       >1/100000                          (19)
+
+on the whole closed interval. Here is a complete finite exact
+certificate for (19); its 90 closed leaves are retained in
+exact-evidence.json, and replay.py regenerates and verifies them.
+
+For rational x in [1,2] set q=(x-1)/(x+1) and
+
+  L(x)=2 sum_{j=0}^{39} q^(2j+1)/(2j+1),
+  U(x)=L(x)+2 q^81/[81(1-q^2)].
+
+The positive atanh series gives L(x)<=log x<=U(x). For x<1 exchange
+and negate the bounds at 1/x. For x>2 reduce to y=x/2^m in [1,2]
+and add m times the respective bounds at 2. These rules give rational
+brackets at every positive rational argument used below.
+
+On a closed rational interval [l,h] subset [1/8,1/2], define
+
+  B_l=l L(9l)+(1-l)L(9(1-l)/8),
+  C_l=(211/[1500 U(2)]) B_l,
+  t_peak=min(max(8/25,l),h),
+  v_h=an upper dyadic bracket for [t_peak^8(1-t_peak)^17]^(1/25),
+  M_h=(337/2000)v_h,
+  A_h=(211/500)(1-2h),
+  F(l,h)=C_l-max(0,4M_h-A_h)^2/(16M_h).                    (20)
+
+The dyadic bracket has denominator 2^64. It is obtained by integer
+bisection, verifying the lower and upper 25th-power inequalities; hence
+no floating point root routine is trusted. V has its maximum at 8/25,
+which proves V(t)<=v_h on this interval. D_bin(t||1/9) increases for
+t>1/9, since its derivative is log(8t/(1-t))>0. B_l>0 is explicitly
+required. Thus C_l is a valid lower bound for c_0 D_bin on the interval.
+The loss in (18) increases with M and decreases with A>=0; equivalently
+it is minus a minimum of A p-4 M p(1-p) over a fixed p interval.
+Therefore F(l,h) is a lower bound for the left side of (19).
+
+Start at [1/8,1/2] at depth zero. Accept a leaf only if B_l>0,
+M_h>0, A_h>=0 and the rational comparison F(l,h)>1/100000 holds.
+Otherwise split at the exact midpoint, permitting depth below 22.
+The actual run terminates with 90 accepted leaves and maximum depth 8.
+Sorting verifies first endpoint 1/8, last endpoint 1/2 and exact
+adjacency of every pair of consecutive leaves. Thus there is no
+uncovered boundary, sampled-exponent assumption or unverified optimizer.
+Equations (20) and the finite comparisons prove (19), hence Theorem A's
+strict high-mass assertion.
+
+If Phi_s(rho)=0, the high-mass assertion excludes t>=1/8. On the
+remaining branch (6) forces t=1/9 and p=0. Both weights are positive,
+so H_s=0 forces delta_c(sigma_0)=delta_c(sigma_1)=0. The inherited
+sharp qubit equality gives sigma_0=sigma_1=d_c, hence rho=D.
+Conversely D has zero original energy and zero relative entropy.
+This proves Theorem A for s>=2. Conjugate symmetry gives the entire
+closed band [25/17,25/8], with no change of the physical fields. QED.
+
+6. AN EXPLICIT FULL REAL FOUR-SPECTRUM BALL
+
+For integers a,b,c satisfying a^2+b^2=c^2 define
+R(a,b;c)=[[a,-b],[b,a]]/c. Fix the real matrices
+
+  U=R(9999,200;10001), V_0=U, V_1=R(2499,100;2501),
+  W=(U tensor I) diag(V_0,V_1),
+  rho_*=W diag(1,1024,32,7776) W^T / 8833.                 (21)
+
+This is an exact faithful real density with four distinct masses. It
+has the warm-classical decomposition (5) with
+
+  t=1025/8833, b=7808/8833, p=40000/100020001,
+  sigma_0=V_0 diag(1,1024)V_0^T/1025,
+  sigma_1=V_1 diag(32,7776)V_1^T/7808.                     (22)
+
+In particular 1/9<t<1/8. The rational logarithm brackets above verify
+
+  c_0 D_bin(1025/8833||1/9)+(57/1000000)p>1/100000.         (23)
+
+Thus Phi_s(rho_*)>1/100000 uniformly for every s in the band, by (6).
+The bound is uniform even on the whole finite cold half-line; below we
+fix the original cold field 12 log 2 for the full-matrix estimate.
+
+THEOREM B (coherent full-matrix positive sector).
+At beta_w=3 log 2, beta_c=12 log 2, every real trace-one symmetric
+matrix rho satisfying
+
+  ||rho-rho_*||_op<=1/10^11                                (24)
+
+is faithful with four distinct eigenvalues, and for every real
+s in [25/17,25/8] it satisfies the original native inequality with
+
+  Phi_s(rho)>1/200000.                                    (25)
+
+Proof. The center's least eigenvalue is 1/8833 and its smallest mass
+gap is 31/8833. Weyl's inequality proves positivity and all four strict
+gaps throughout (24). Along the segment joining rho_* and rho,
+the least eigenvalue is at least m=1/17666, and the norm is at most 1.
+
+For 0<r<1, the positive resolvent representation of x^r and its
+derivative give, on matrices >=m I,
+
+  ||A^r-B^r||_op<=r m^(r-1)||A-B||_op
+                  <=m^(-1)||A-B||_op.                     (26)
+
+For completeness, differentiate
+A^r=(sin(pi r)/pi) integral_0^infinity u^(r-1) A(A+u)^(-1) du
+along the positive segment. The derivative norm is bounded by
+||A-B|| times the same scalar derivative at m, namely r m^(r-1).
+This proves (26) also when the two matrices do not commute.
+
+Let delta=||rho-rho_*||_op. Each jump has rank two and norm one.
+The pure trace in the braces of (2) changes by at most 2(1+z_j)delta.
+Each mixed trace changes by at most 4 delta/m: change one power at
+a time, apply (26), and use rank(J_j)=2 and the norm bounds on the
+other power. Since z^a+z^theta<=z+1 by weighted Young, each entire
+energy changes by at most K(1+2/m)delta. Both together are bounded by
+
+  2K(1+2/m)delta.                                         (27)
+
+On this segment |log lambda|<=log 17666<10. Trace differentiation of
+Tr(A log A) therefore bounds its change by 4(1+10)delta. Here
+D=diag(1,4096,8,32768)/36873, so ||log D||_op=log 36873<11,
+and the true Gibbs term changes by at most 44 delta. Altogether
+|D_rel(rho||D)-D_rel(rho_*||D)|<=88 delta. As alpha<=1/2,
+its contribution to the deficit difference is at most 44 delta.
+The logarithm bounds used here are verified by the same rational
+series, and K<=625/136<5 on the entire conjugate band. Therefore
+
+  |Phi_s(rho)-Phi_s(rho_*)|
+   <=[2K(1+35332)+44]delta<400000 delta.                    (28)
+
+Combining (23), (24) and (28),
+Phi_s(rho)>1/100000-400000/10^11=6/10^6>1/200000,
+uniformly for every real s in the band. QED.
+
+This ball contains real states with positive warm discord, not just
+matrices still of form (5). An explicit one is
+
+  rho_epsilon=rho_*+epsilon (U X U^T tensor Z),
+  X=[[0,1],[1,0]], epsilon=1/(2*10^11).                    (29)
+
+The perturbation is traceless and has operator norm epsilon. In the
+warm U basis its off-diagonal cold block is epsilon Z. As Tr Z=0,
+the warm marginal stays U diag(t,b)U^T with t!=b, while
+
+  ||[rho_epsilon,(Tr_c rho_epsilon) tensor I]||_HS^2
+          =4 epsilon^2(b-t)^2>0.                           (30)
+
+Every warm-classical density commutes with its warm marginal tensored
+with I; (30) rules out every warm classical basis. No choice of a warm
+basis can remove this coherence. Theorem B applies nevertheless.
+The real center and this perturbation also break occupation parity;
+the matrix checker verifies both facts directly. This is a local full
+real four-spectrum positive sector at genuinely finite positive fields,
+not a parity-even or cold-zero-temperature surrogate.
+
+7. EXACT EVIDENCE AND THE REMAINING QUESTION
+
+Run from this directory:
+
+  /opt/homebrew/bin/python3.12 -B replay.py > exact-evidence.json
+
+The program uses only standard-library fractions and integer arithmetic.
+Its continuum certificate consists of (15), all 90 interval comparisons
+in (20), (23), the coverage checks, and the rational constants in
+(26)-(28). All acceptance predicates are exact; no floating-point
+calculation is used in this program.
+
+For a separate native readback at the noninteger exponent s=5/2, put
+Q=W diag(1,4,2,6)W^T, so rho_*=Q^5/8833. Consequently the two mixed
+trace orientations in (2) are exactly Tr(Q^3 J Q^2 J*)/8833 and
+Tr(Q^2 J Q^3 J*)/8833. The program computes these rational numbers for
+the actual J_w and signed J_c, and verifies (9)'s cold rotation identity
+in both orientations by direct matrix multiplication. It checks the CAR
+anticommutators as well. In addition it computes the original homogeneous
+Lindblad energy on M=Q^2 directly in the algebraic field Q[r]/(r^5-2),
+where r=2^(1/5). Indeed D^(1/5)=36873^(-1/5) times
+diag(1,r^12,r^3,r^15), and its common scalar cancels in the Gibbs
+sandwich. It applies the actual L to the Gibbs-unsandwiched input and
+verifies exact coefficient-by-coefficient equality of (4)'s normalized
+energy with (2). This equality is not a floating-point comparison.
+Fifth-root bisection bounds the original
+z_j^(2/5),z_j^(3/5), and the true spectral/Gibbs logarithms are enclosed
+by the rational series. This independently evaluates the actual native
+Phi_(5/2)(rho_*), giving a strict lower bound 1/1000. Its diagnostic
+value is about 0.0031873458971266354. The actual empty occupations are
+q_c about 0.00518392525716 and w about 0.116349219681, with four masses
+(1,32,1024,7776)/8833; they are actual diagonal occupations, not marginal
+eigenvalues substituted for occupations. The exact quantities and the
+nonzero discord commutator (30) are in exact-evidence.json.
+
+The analytic proof plus the finite rational certificate establishes the
+stated sectors. These are author-side checks, not an independent referee,
+Lean/kernel proof, frozen declaration or official acceptance. The result
+is proposed for independent root review before publication.
+
+The genuinely added cases relative to the pinned cubic theorem are all
+warm-classical spectra on the stated noninteger exponent band, at the
+entire stated finite cold half-line, and the explicit full-dimensional
+real coherent ball (24), including (29). There is no unrestricted real
+four-spectrum sign theorem outside these sectors, no assertion that any
+pinching minimizes the deficit, and no removal of XI's parity tax.
+Arbitrary full real densities, the rest of the cubic cold/warm gap,
+arbitrary signs and mode counts, and Wu's full Conjecture 3.14 remain open.
+
+No worktree, downloaded package, cache, or temporary research copy was
+created. Retained files in this work target are this proof, replay.py,
+exact-evidence.json and source-evidence.json, plus the supplied brief and
+runner metadata. No material from another owner was changed or removed.

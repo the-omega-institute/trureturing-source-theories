@@ -1,0 +1,17 @@
+{
+  "source_pin": "27670b791901b9399bd7304529419775ffc4e8d9",
+  "author_files_unchanged": true,
+  "audit_verdict": "APPROVE",
+  "audit_original_checker_sha256": "795bf2b1a41c80cdf046c264cc675d9f89be7e378e80341a0ae4563645ba2162",
+  "portable_audit_changes": "Only machine-specific source/provenance main replaced with packet hash verification; independent scalar_check and matrix_check unchanged. Original source read hashes remain in audit-evidence.json.",
+  "packet_sha256": {
+    "audit-evidence.json": "84998a2461d925c6cf75765483baeaea12d8a92030df2651b2f99e5d6d8d8054",
+    "audit-portable.py": "3d76210b596129e2ef7011e967881bc44288834c790354bdf188a36d2a2fd4c7",
+    "audit-terminal.txt": "3b6a42f58cd48e9439821190a4087ebaa30dc6413401961b572bde756e17504e",
+    "audit.txt": "a28a99defb2ed8eb5af028bc15e31561887bba7534e86dafd3d1b9b4e0ae5847",
+    "exact-evidence.json": "c43c3ca5b7991f7b9f835e9ccc5b7f505541a2d092d60e5e24a11085b3c40a90",
+    "proof.txt": "7f815856fd32bc23d560628864fc7fe385df058e4fef06a09d0b6e1974d15737",
+    "replay.py": "590334d4df8b4d7afe0252aaf6eff96c6ac1c5e3e3073736d4be4dd781d756b7",
+    "source-evidence.json": "ad65d67328b6375a193db0a2f37487c3ddfacbd00c60a45e06a2a11c5a03d338"
+  }
+}

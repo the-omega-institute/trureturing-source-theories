@@ -1,0 +1,39 @@
+## 521. Original signed Wu model and the real-exponent warm-classical sector
+
+This append follows §§501–520 without changing their bytes or claims. Jinsong Wu, [arXiv:2610.33686v1](https://arxiv.org/html/2610.33686v1), Theorem 3.1, Conjecture 3.14, Remark 3.15 and (3.54)–(3.55), supplies the original model, coefficient, one-qubit sign and conjecture. The claims below are repo-derived relative to the pinned antecedents, with no exhaustive literature-priority assertion. The full argument and exact rational evidence are preserved in [the portable packet](../../../../replay/wu-warm-real-band/proof.txt).
+
+Use ordinary trace, natural logarithms, occupation order $00,01,10,11$, and $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$. Retain the literal two-CAR jumps, including the cold sign and both orientations:
+
+$$
+J_w=e\otimes I=E_{02}+E_{13},\quad J_c=Z\otimes e=E_{01}-E_{23},\quad
+z_j=e^{\beta_j},\quad d_j=\operatorname{diag}(1,z_j)/(1+z_j),\quad D=d_w\otimes d_c.
+$$
+
+For $s>1$ put $\theta=1/s$, $a=1-\theta$, $K=(a\theta)^{-1}$ and
+
+$$
+\alpha=A_s(\beta_c)=\frac{K\sinh(\beta_c\theta/2)\sinh(\beta_ca/2)}{\beta_c\sinh(\beta_c/2)},\qquad
+\Phi_s(\rho)=E_w(\rho)+E_c(\rho)-\alpha D_{\rm rel}(\rho\Vert D),
+$$
+
+$$
+E_j(\rho)=\frac{K}{2(1+z_j)}\left[z_j\operatorname{Tr}(\rho J_jJ_j^*)+\operatorname{Tr}(\rho J_j^*J_j)
+-z_j^a\operatorname{Tr}(\rho^aJ_j\rho^\theta J_j^*)-z_j^\theta\operatorname{Tr}(\rho^\theta J_j\rho^aJ_j^*)\right].
+$$
+
+This is the native normalization of §§501, 511, not a replacement functional. In fact, with $G=D^{\theta/2}$, $X=D^{-\theta/2}\rho^\theta D^{-\theta/2}$, $M=GXG$, $T=\operatorname{Tr}M^s$ and
+
+$$
+\mathcal K_V(X)=\{V^*V,X\}/2-V^*XV,\qquad
+\mathcal L=\sum_{j=w,c}\frac{2(\mathcal K_{J_j}+z_j\mathcal K_{J_j^*})}{1+z_j},
+$$
+
+its original homogeneous deficit is
+
+$$
+\frac K4\operatorname{Tr}(M^{s-1}G\mathcal L(X)G)
+-\alpha\left[\operatorname{Tr}(M^s\log M^s)-T\log T-\operatorname{Tr}(M^s\log D)\right].
+$$
+
+For $T=1$ this equals $\Phi_s(\rho)$; in general it is $T\Phi_s(M^s/T)$. Both entropy subtractions are present. Faithful densities correspond to positive invertible inputs; singular densities are included only by continuous extension, with $0\log0=0$. Exchange of $a,\theta$ gives $\Phi_s=\Phi_{s/(s-1)}$ with the corresponding original input.
+

@@ -1,0 +1,17 @@
+**theorem 521.1 (Complete warm-classical real-exponent sector).** Fix $\beta_w=3\log2$ and any finite $\beta_c\ge12\log2$, with the actual cap $\beta_c$ in $\alpha$. For every real $s\in[25/17,25/8]$, every $U\in U(2)$, arbitrary independent cold qubit densities $\sigma_0,\sigma_1$, and every $t\in[0,1/2]$, put $b=1-t$, $p=|U_{01}|^2=|U_{10}|^2$ and
+
+$$
+\rho=(U\otimes I)\operatorname{diag}(t\sigma_0,b\sigma_1)(U^*\otimes I).
+$$
+
+Then $\Phi_s(\rho)\ge0$, with equality exactly at $\rho=D$. All ranks, arbitrary conditional spectra, independent complex conditional frames and arbitrary common complex warm bases are allowed; no repeated-middle restriction applies. Uniformly over all these choices, if $t\ge1/8$ then $\Phi_s(\rho)>1/100000$. If $t\le1/8$, then
+
+$$
+\Phi_s(\rho)\ge H_s+\frac{211}{1500\log2}D_{\rm bin}(t\Vert1/9)+\frac{57}{1000000}p,
+\qquad H_s\ge0,
+$$
+
+where $H_s$ is defined in §522. Both estimates apply at $t=1/8$. No infinite-field or zero-temperature limit is taken.
+
+Proof. Sections 522–524 establish the statement directly for $s\in[2,25/8]$ and hence, by conjugate symmetry, on the whole closed band. The proof does not interpolate the old cubic Young bound. $\square$
+

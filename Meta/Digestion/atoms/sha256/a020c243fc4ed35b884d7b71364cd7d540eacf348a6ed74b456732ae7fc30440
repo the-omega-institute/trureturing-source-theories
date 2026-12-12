@@ -1,0 +1,45 @@
+**lemma 522.1 (Real-power identity and uniform loss).** Set $\tau=U\operatorname{diag}(t,b)U^*$, $\delta_j(S)=E_j^{(1)}(S)-\alpha D_{\rm rel}(S\Vert d_j)$ and
+
+$$
+G_w=E_w(\rho)-E_w^{(1)}(\tau),\qquad H_s=G_w+t\delta_c(\sigma_0)+b\delta_c(\sigma_1).
+$$
+
+Then $H_s\ge0$ and, with $k=4p(1-p)$,
+
+$$
+\Phi_s(\rho)=H_s+\delta_w(\tau)+kR_c,
+$$
+
+$$
+R_c=\frac K{2(1+z_c)}\left[
+ z_c^a(t^aA_0-b^aA_1)(t^\theta D_0-b^\theta D_1)
++z_c^\theta(t^\theta C_0-b^\theta C_1)(t^aB_0-b^aB_1)\right],
+$$
+
+where $A_i=(\sigma_i^a)_{00}$, $B_i=(\sigma_i^a)_{11}$, $C_i=(\sigma_i^\theta)_{00}$ and $D_i=(\sigma_i^\theta)_{11}$. For $\theta\in[8/25,1/2]$,
+
+$$
+R_c\ge-\mu(s,z_c)t^\theta(1-t)^{1-\theta},\quad
+\mu(s,z)=\frac{K(z^a+z^\theta)}{2(1+z)}<\frac{337}{2000},\quad
+ t^\theta(1-t)^{1-\theta}\le V(t):=t^{8/25}(1-t)^{17/25}.
+$$
+
+Proof. Direct-sum entropy gives
+
+$$
+D_{\rm rel}(\rho\Vert D)=D_{\rm rel}(\tau\Vert d_w)+\sum_i t_iD_{\rm rel}(\sigma_i\Vert d_c),\qquad
+D_{\rm rel}(\tau\Vert d_w)=D_{\rm bin}(t\Vert1/9)+(3\log2)(1-2t)p.
+$$
+
+Each warm mixed qubit term acquires a factor $\operatorname{Tr}(\sigma_i^a\sigma_j^\theta)\in[0,1]$ by positivity and Schatten Hölder. Its coefficient is negative, while the pure term depends only on $\tau$; thus $G_w\ge0$. Wu's sharp one-qubit theorem and coefficient order give $\delta_c\ge0$ and
+
+$$
+\delta_w(\tau)\ge[A_s(\beta_w)-A_s(\beta_c)]D_{\rm rel}(\tau\Vert d_w).
+$$
+
+The squared entries of $U^*ZU$ are $1-k$ on the diagonal and $k$ off it. Substitution of $\operatorname{Tr}(\sigma_i^a e\sigma_j^\theta e^*)=A_iD_j$ gives the displayed identity, retaining the actual signed cold jump. The affine term is unchanged because the cold marginal is unchanged. This derives the identity for every real exponent directly, extending IV.246.1's cubic identity.
+
+All $A_i,B_i,C_i,D_i$ lie in $[0,1]$. The first pair of factors lies in $[-b^a,t^a]\times[-b^\theta,t^\theta]$, whose product is bounded below by $-t^\theta b^a$; the other pair has the same bound. At $t=1/2$ the bound is sharp for every finite cold field and every real $s>1$: take $\sigma_0=|1\rangle\langle1|$, $\sigma_1=|0\rangle\langle0|$, giving both products $-1/2$. It improves IV.246.2's high-mass cubic loss.
+
+For $z\ge4096$ and $r\in[8/25,17/25]$, $z^r/(1+z)$ decreases, since its derivative has sign $r-(1-r)z<0$. Also $K$ and $z^\theta+z^{1-\theta}$ increase as $s$ runs from $2$ to $25/8$. Thus with $K_*=625/136$, $U_*=4096^{17/25}+4096^{8/25}$, one has $\mu\le K_*U_*/(2\cdot4097)<337/2000$. The last inequality is certified in §524. $\square$
+
