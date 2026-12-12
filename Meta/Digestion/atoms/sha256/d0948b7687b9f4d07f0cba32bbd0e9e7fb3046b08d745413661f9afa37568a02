@@ -1,0 +1,223 @@
+**theorem 91.1 (common-prior private adaptive heat lower bound).** Fix $a>0$ and an integer $q\geq1$ in the physical family of §90, and put $m=2q-2$ and $D=2m+1=4q-3$. There exist $c,C,S,\epsilon_0>0$ such that, for $0<\epsilon<\epsilon_0$ in the physical realization range, the minimax expected absolute error using at most $m$ causal noiseless heat reads with every normalized age in $(0,S]$ lies between $c\epsilon^D$ and $C\epsilon^D$, allowing arbitrary independent private randomness, measurable age selection, repetitions and early stopping. One probability prior on actual positive $q$-atomic laws, chosen independently of the policy and seed (and rescaled to the physical spectral interval), proves the lower bound for every fixed seed. Physical ages may grow at order $1/\epsilon$. This is an order theorem, with no matching leading constant asserted.
+
+Proof. The complete supplied argument follows in its original portable notation. Its physical range and normalization are those fixed in §90.
+
+```text
+Private adaptive heat-age lower bound on the positive unknown-pole family
+
+Use the original rank-one visible positive complete-network family of
+Theory II §§87–88, accepted #1301 at Theory
+3472de2ad6214a9a769b006ce3b4c710349bfa9a. Fix a>0, q>=1 and the physical
+masses and port setup there. The active law is an arbitrary probability
+law on at most q points in [a,a+epsilon]. A full noiseless heat matrix
+at physical age t gives exactly F(epsilon t)=integral exp(-epsilon*t*x)
+dnu(x), after subtracting the known matrix terms and the known factor
+exp(-at). Here nu is the active probability law rescaled to [0,1].
+The target is R_epsilon=integral (a+epsilon*x)^(-1) dnu(x).
+Write m=2q-2, d=m+1 and D=2m+1.
+
+Theorem. There are constants c>0, S>0 and epsilon_0>0 (depending
+on a,q) such that the following holds for 0<epsilon<epsilon_0.
+Any causal strategy with at most m noiseless heat queries and
+arbitrary private randomness, whose positive ages satisfy
+epsilon*t<=S, has worst expected absolute risk at least c epsilon^D.
+In particular the ages may grow at order 1/epsilon. The same
+deterministic schedule upper bound of §88 gives O(epsilon^D)
+in this class, so the minimax order is exactly epsilon^D.
+The lower bound uses ONE prior on the actual q-point positive laws,
+independent of the policy and its seed. It bounds the Bayesian risk
+even after conditioning on the entire seed and for arbitrary
+jointly measurable causal choices of ages and estimators. The
+adversary need not observe any time, query outcome or seed. The
+normalization in §87 transfers the lower bound to its physical
+balanced-port DC scalar and centered response in a fixed norm.
+The bound is an order result for this normalized-age range.
+
+1. An actual smooth positive spectral chart and its prior.
+
+For q>=2 let J be a real symmetric q by q tridiagonal Jacobi matrix,
+with positive off-diagonals b_1,...,b_(q-1) and diagonal entries
+a_1,...,a_q. Start for instance at the diagonal 1/2 and all
+off-diagonals 1/8. Its spectrum lies strictly inside (0,1), by an
+operator norm row bound. In a small open neighborhood all spectra
+remain interior. A Jacobi matrix with positive off-diagonals has
+simple eigenvalues and each normalized eigenvector has nonzero
+first coordinate: the eigenvalue equation determines all other
+coordinates from that coordinate by recursion, so its eigenspace
+has dimension at most one. Thus its spectral law at e_1 is a
+probability law on exactly q distinct nodes, with all residues
+strictly positive. Every such law in the neighborhood is a physical
+network by equation (87.6) or the fixed-frame construction of §87.
+
+Use variables M_j=<e_1,J^j e_1>, 1<=j<=m, and kappa=a_q.
+These are smooth local coordinates. Indeed paths along the
+tridiagonal matrix show that the first appearance of a_i is in
+M_(2i-1), with strictly positive coefficient prod_(l<i)b_l^2,
+and the first appearance of b_i is in M_(2i), as
+(prod_(l<i)b_l^2) b_i^2. They do not depend at those first lengths
+on subsequent entries. In the order a_1,b_1,a_2,b_2,...,a_q
+the Jacobian is triangular with nonzero diagonal. Restrict the
+coordinate neighborhood to one small closed product box
+B=I_1 times ... times I_m times K, with nonempty interior every
+factor. Choose the uniform prior on this box. It is chosen
+before any policy or seed, and has supports separated from
+spectral endpoints and zero residues.
+
+At each fixed first m moments, lower Jacobi entries are fixed.
+For j=0,...,m, the moment M_(d+j) as a function of kappa is
+a real polynomial of degree j+1 with leading coefficient
+prod_(l<q)b_l^2. To see this, a walk contributing to the moment
+that uses the diagonal at site q needs at least q-1 steps out
+and q-1 back. The highest possible power of kappa therefore has
+degree (d+j)-2(q-1)=j+1. Its unique contributing type has exactly
+the monotone outgoing and returning paths and all its intervening
+stays at q, so its coefficient is as claimed. All coefficient
+functions are smooth on the box. In particular the functions
+1, M_d,...,M_D at fixed first moments are independent on K.
+
+2. Sequential changes of variables under adaptive ages.
+
+For fixed seed a policy is deterministic, with the next age
+measurable in past observations. Queries can be padded to exactly
+m distinct positive ages while preserving an existing estimator:
+when a planned time repeats, its answer is already determined;
+make an unused age query, ignore it when simulating the old
+policy, and retain it as extra observation. Similarly complete
+any early-stopping branch. There is a measurable unused age
+choice, e.g. the first member of a fixed countable distinct
+list in (0,S] outside the previous choices. A lower bound for
+policies seeing the extra observations implies the same lower
+bound for the old policies. Thus assume m distinct ages also
+distinct from 0. The t bound is on actual requested ages.
+
+At stage j use output coordinate
+ Y_j=(-1)^j j! F[0,s_1,...,s_j],   s_i=epsilon t_i.
+This is the ordinary divided difference in the argument s,
+using F(0)=1. It is triangular in the observed data, with a
+nonzero newest coefficient since the times are distinct.
+Given the seed, the old observations and ages can be recovered
+recursively from these coordinates. Thus for fixed earlier
+Y, the time of the current query is fixed, with no smoothness
+of policy needed. For fixed past and current ages, regard Y_j
+as a function on the full prior parameter chart.
+
+For all lists in [0,S], Y_j=M_j+O(S) in C^1 on the fixed box,
+uniformly in lists and collisions. One way to see this is the
+Hermite–Genocchi integral of F^(j) over the normalized simplex
+with convex-combination ages. Since
+(-1)^j F^(j) of s equals <e_1,J^j exp(-s J)e_1>, analytic
+functional calculus on a compact finite-matrix neighborhood
+matches its jth moment to C^1 accuracy O(S). The exact constants
+may depend on the finite dimension and the fixed box.
+
+Fix a smaller product of intervals I'_1,...,I'_m within the
+interiors of I_j. For every seed and every history
+y=(y_1,...,y_m) in this product, and for every kappa in K,
+there is a preimage in the box with first moment coordinates
+M_j=y_j+O(S). Moreover iterated change of variables on that
+subregion gives prior integration density with respect to
+dy_1 ... dy_m d kappa bounded below by a positive constant
+independent of all ages, policy and seed.
+
+Here are details for this statement. With future moment variables
+and kappa fixed, first solve Y_1=y_1 for M_1; its derivative in
+M_1 lies between 1-CS and 1+CS and the endpoint range covers I'_1.
+Its solution differs from y_1 by O(S), and its derivatives in
+future variables and kappa are O(S) by implicit differentiation.
+Inductively fix y_1,...,y_(j-1) and the previous ages they determine.
+Use the previously solved smooth functions M_i of as-yet-unsolved
+variables. The new Y_j is M_j+O(S) after substitution and its
+partial derivative in M_j is 1+O(S); its other derivatives with
+respect to future variables and kappa are O(S). Hence the same
+endpoint range and implicit derivative conclusions hold. There
+are finitely many stages, so a single S>0 ensures these uniform
+claims, for example with each derivative in [1/2,2].
+At each change of variables hold previously transformed
+coordinates fixed, so the chosen age is merely a fixed
+parameter of that change. Fubini's theorem and the one-variable
+Jacobian formula give the product density bounded below by
+2^(-m) divided by the original box volume. Measurability of the
+inverse at fixed times follows from strictly monotone continuous
+inversion, jointly continuous in its numerical parameters on
+this domain (with divided differences extended through collisions).
+Thus no differentiation of discontinuous or measurable policies
+is involved. Restricting to the displayed product subregion
+is enough for a lower bound.
+
+3. A uniformly visible residual on every conditioned fibre.
+
+Fix one such y history and a seed, so all queried s_i are fixed.
+On the normalized interval x in [0,1] put f_epsilon(x)=1/(a+epsilon*x).
+Let h be the unique function in span(1,exp(-s_i x)) whose derivatives
+at x=0 of orders 0,...,m agree with f_epsilon. Its existence
+follows from the nonsingular distinct-age Vandermonde matrix.
+The integral of h is constant on the exact observed fibre.
+Let r=f_epsilon-h and L=prod_(i=0)^m (partial_x+s_i), s_0=0.
+Then Lr=Lf_epsilon, with zero initial derivatives to order m.
+Write L=sum_(j=1)^d A_j partial_x^j, A_d=1. Exactly
+ Lf_epsilon(x)=P(x)/(a+epsilon*x)^(d+1),
+ P(x)=sum_(j=1)^d A_j(-1)^j j! epsilon^j (a+epsilon*x)^(d-j).
+The polynomial P has degree at most m. At x=-a/epsilon it takes
+the nonzero value (-1)^d d! epsilon^d. If N is the largest
+absolute monomial coefficient of P, evaluation there (for epsilon
+small at fixed a) gives
+  N >= c_0 epsilon^(d+m)=c_0 epsilon^D.
+This estimate holds even for coincident or escaping ages, provided
+the differential expression is defined. No finite-difference
+coefficient of h is bounded or used.
+
+For each s>=0 let
+ (J_s g)(x)=integral_0^x exp(-s(x-u))g(u)du.
+Solving Lr with zero jets yields r=J_(s_0)...J_(s_m) Lf_epsilon.
+This follows from (D+s)J_s=id, commutativity of Volterra convolution,
+and the d-fold vanishing at x=0. On [0,1] the operator norms of
+J_s are <=1, and ||J_s-J_0||<=s by the elementary exponential bound.
+Thus for s_i<=S, replacing all J_s by J_0 makes uniform error
+O(S)N. Also replacing (a+epsilon*x)^(-d-1) by a^(-d-1)
+has uniform error O(epsilon)N. Consequently if P=sum_(l=0)^m p_l x^l,
+  r(x)=a^(-d-1) sum_(l=0)^m p_l l!/(l+d)! x^(l+d)
+          + O((S+epsilon)N) in the sup norm.                      (A)
+The constants are uniform in all allowed ages and epsilon.
+
+Now integrate (A) on the actual prior fibres parameterized by kappa.
+Their first m moment coordinates differ from y by O(S), uniformly.
+Smoothness of the Jacobi moment functions on the fixed box
+lets us replace the moments M_d,...,M_D by those at the literal
+moment coordinates y and at kappa, with additional error O(S)N.
+At those coordinates they are the triangular independent
+polynomials of part 1. On K their linear combination with the
+coefficients p_l l!/(l+d)! times a^(-d-1) has L1-distance from
+constants at least c_1 N, uniformly over y in the compact
+inner product box. For rigor normalize the largest coefficient
+to one. The (compact) set of pairs of y and normalized
+coefficient vectors maps continuously into polynomials modulo
+constants. At every pair the L1 quotient norm is positive
+by triangular independence and the nonzero leading coefficients.
+Its minimum is therefore positive. Taking S and epsilon_0
+small enough, the uniform error term in (A) leaves at least
+c_1 N/2 L1-distance from constants on every such fibre.
+
+The estimator at fixed seed and y is a constant on the fibre,
+and the integral of h is also constant there. The remaining
+integrated absolute error over kappa is >=c_2 epsilon^D.
+The iterated integration density from part 2 and the positive
+inner y volume give the same order for expected error under
+the one prior, for EVERY seed. Averaging over the independent
+seed yields the Bayesian lower bound, hence the required
+minimax lower. At q=1 there are no reads and the two endpoint
+laws give (1/a-1/(a+epsilon))/2, of order epsilon. The upper
+order for q>=2 is already attained by the fixed bounded
+Radau schedule, which fits epsilon*t<=S for small epsilon.
+
+This uses the same physical graph family for an unknown spectral
+law and a prior chosen before random ages. Theory Continuation I
+§68 concerns its different known-node affine Euclidean weight
+ball. Theory II §§87–88 concerns deterministic fixed or tuned
+nonreactive age lists in this unknown-node family. The new
+conclusion is causal and privately randomized with a common prior,
+including ages diverging at order 1/epsilon in the stated
+small normalized range. It makes no assertion of a matching
+leading constant or of a lower bound for policies choosing
+large normalized ages outside this range.
+```
+
