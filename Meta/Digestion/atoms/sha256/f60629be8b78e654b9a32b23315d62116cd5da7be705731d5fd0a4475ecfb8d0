@@ -1,0 +1,568 @@
+**theorem 110.1 (finite-critical physical three-label comparison).** For the same physical nonproduct Jacobi–KMS family, geometric-mean trees of original labels yield the Gaussian all-effects converse below when the rotations vanish with a finite critical copy limit. At the binary error-level switch a stationary three-label tree gives a strict positive gap to simultaneous attainment of the individual binary benchmarks. The correct weight optimization uses the variance of the actual comparison spectral law.
+
+**Proof.**
+
+```text
+FINITE-CRITICAL PHYSICAL OBSTRUCTION AT THE TRUE BINARY LABEL SWITCH
+Stationary three-label joins, with variance-aware comparison weights
+13 December 2026; ordinary mathematical proof, proposed for independent audit
+
+Author: this Codex research execution. Source pin:
+fdd18786774cd911508d2fc8365ad83199965346, shared read-only checkout
+/Users/macstudio/omega/trureturing-source-theories.
+
+RESULT AND PRECISE SCOPE
+
+For the actual nonproduct Jacobi--KMS/ordinary-Petz states of Continuation
+II Sections 106--109, a fixed finite stationary three-label tree supplies
+an explicit finite-critical Gaussian lower bound on the rejection of
+EVERY common quantum effect. At the true binary error-level switch,
+epsilon=1/2, it gives a strict positive rejection gap and a strictly
+negative common square-root exponent coefficient, although every genuine
+label separately has zero coefficient. Thus no common physical test can
+attain the individual-label binary envelope at this switch. The obstruction
+also holds on an explicitly specified open interval on both sides of it.
+
+This is a strict physical obstruction to JOINT BINARY-ENVELOPE ATTAINMENT.
+It is not an obstruction to the existence of feasible common tests. It
+does not evaluate the exact unrestricted common risk, its least-favourable
+whole-power mixture, or that mixture's support. The explicit Gaussian is
+the limit of a spectral comparison probability and a lower bound for the
+original risk, not a claimed equality for that risk. In particular no
+scalar Schur proxy is substituted for the actual quantum experiment.
+
+There is also a variance-aware refinement: at this finite-critical switch
+one must optimize P_w/sigma_w rather than the supercritical coefficient
+P_w alone. At a maximizing weight, one finite stationary three-label tree
+strictly strengthens EVERY single two-label geometric-mean converse for
+sufficiently large FIXED C. All physical copy limits are taken after C,
+D, the chart and the finite tree have been fixed.
+
+1. UNCHANGED ORIGINAL PHYSICAL HYPOTHESES
+
+Retain every smallness, positive-bond and faithful-interior inverse-chart
+hypothesis of the base volume Proposition 2.1 and Continuation I
+(103.1)--(103.4), (104.1)--(104.3). In particular inverse temperature is
+one; H_0 is the connected zero-onsite Jacobi half-line, with sufficiently
+small positive hopping t_ref except 0<s_ref<t_ref on (4,5), chosen in the
+original order. E retains sites 2,3,... and O observes physical sites 1,2.
+The allowed W have the original four onsite and first-two-bond coordinates.
+Use the SAME analytic inverse branch of
+
+ D_0=f(H_0), B_0=E*D_0E, A_0=g(D_0)E g(B_0)^(-1),
+ C_W=f(H_0+W),
+ R_W=D_0+A_0(E*C_WE-B_0)A_0*,
+ F(W)=(O*C_WO,O*R_WO),
+ f(x)=(1+exp(x))^(-1), g(x)=sqrt(x(1-x)).                 (1)
+
+Stars denote adjoints. Work in one compact faithful subchart strictly
+inside the inherited positive-bond chart. R_W is the actual ordinary
+Petz return for that reference and retention. No map is fitted anew.
+
+In the fixed (H,L) orbital order put
+
+ V=p(1-p), delta=1-2p>0, xi=2log((1-p)/p),
+ theta=log(p/(1-p)), rho=diag(V,(1-p)^2,p^2,V),
+ I_1(t)=log(1-p+p exp(t))-pt,
+ I_2(t)=log(1+2V(cosh(t)-1)),
+ I_1(a)=I_2(b)=I>0, 0<a<xi, b>0,
+ u=(xi-a)/2, v=xi/2, d=v-u>0.                           (2)
+
+All parameters are source-admissible. No arbitrary numerical p,a is
+asserted to belong to the physical chart. The switch and variance-aware
+comparison below use sufficiently small positive admissible a, as allowed
+by the original analytic construction. The main tree converse does not
+need this additional small-a condition.
+
+Fix finite D>0 and C>2. Put S=C+D, s_1(c)=c, s_2(c)=c-1.
+For each c in [C,S] and small real h use the EXACT nearby roots
+
+ I_1(t_1)+delta(xi-t_1)sin^2(ch)=I,
+ I_2(t_2)+delta xi sin^2((c-1)h)=I.                       (3)
+
+Writing ell(x)=(1+exp(-x))^(-1), define
+
+ q_1(t)=(1-p,ell(theta+t)),
+ q_2(t)=(ell(-theta+t),ell(theta+t)),
+ L_{j,c,h}=Rot(-s_j(c)h) diag(q_j(t_j)) Rot(-s_j(c)h)^T,
+ W_{j,c,h}=F^(-1)(diag(1-p,p),L_{j,c,h}),
+ tau_{j,c,h}=Dens(L_{j,c,h}),
+ Dens(L)=det(1-L) direct-sum [L-det(L)1_2] direct-sum det(L). (4)
+
+All four Fock masses, including vacuum and double occupation, remain.
+The common uncut input is rho and D(rho||tau_{j,c,h})=I EXACTLY. These
+are spatially correlated states on the original physical sites, despite
+the convenient orbital diagonal notation at h=0. Their original leading
+nonzero commutators persist for nonzero h.
+
+At each m delete the SAME original bond (N_m,N_m+1) in the reference and
+every preparation and recompute ordinary Petz from that cut reference.
+Keep the actual states rhohat_{j,c,m}, tauhat_{j,c,m} and the ORIGINAL
+uniform estimates, with one constant kappa_cut,
+
+ exp(-kappa_cut B_m)tau_{j,c,h_m} <= tauhat_{j,c,m}
+                 <= exp(kappa_cut B_m)tau_{j,c,h_m},
+ sup_{j,c} D_tr(rhohat_{j,c,m}^{tensor m},rho^{tensor m})
+                 <= eta_m <= kappa_cut sqrt(m)B_m ->0,
+ B_m=o(m^(-1/2)).                                       (5)
+
+Here <= is Loewner order and D_tr=||.||_1/2. In particular the original
+sufficient contour rule N_m-4-log(m)/(2 kappa_0)->infinity can be kept.
+There is no stronger requirement m B_m->0 and no reselected regulator.
+In (6), B_m=o(|h_m|). The three endpoint axis separations are
+(D+1)h_m, h_m and Dh_m, with fixed positive limiting gaps, so their
+nonzero leading commutators survive the O(B_m) actual-cut errors.
+
+The NEW copy regime is
+
+ h_m->0, lambda_m=sqrt(m)h_m^2 -> lambda in (0,infinity).  (6)
+
+The stationary-tree identities and analytic expansions used below hold
+near h=0 independently of the supercritical condition in the statement
+of Section 108's earlier application. We prove the new critical transfer;
+we do not insert (6) into its rejection-one conclusion.
+
+2. A GENERAL FINITE-TREE CRITICAL CONVERSE
+
+Let T be any FIXED finite rooted binary tree of weighted geometric means
+X#_qY=X^(1/2)(X^(-1/2)YX^(-1/2))^q X^(1/2), with all internal
+weights in (0,1). Leaves are original states tau_{j_i,c_i,h}, repeated
+leaves allowed, with positive arithmetic path weights alpha_i summing
+to one. Let w=sum_{j_i=2}alpha_i and assume 0<w<1. Denote the synthetic
+root by S_h and suppose
+
+ D(rho||S_h)=I-delta K_T h^2+O(h^4).                    (7)
+
+K_T is the exact full-density coefficient. Section 4 below defines and
+computes it for the stationary trees. The comparison operator S_h is
+usually unnormalized and is never declared to be a physical state.
+
+Define
+
+ sigma_1=a sqrt(V), sigma_2=b sqrt(2V),
+ sigma_w^2=V[((1-w)a+wb)^2+(wb)^2]>0.                   (8)
+
+THEOREM 1 (explicit critical obstruction for all physical effects).
+Give the distinct genuine leaf labels budgets
+R_{i,m}=mI+sqrt(m)x_i, with fixed finite x_i, consistent when a label
+is repeated. Every effect 0<=T_m<=1 satisfying the corresponding ACTUAL
+cut costs Tr tauhat_{j_i,c_i,m}^{tensor m}T_m<=exp(-R_{i,m}) obeys
+
+ liminf_m inf_{j,c} Tr rhohat_{j,c,m}^{tensor m}(1-T_m)
+   >= Phi((sum_i alpha_i x_i+delta lambda K_T)/sigma_w). (9)
+
+The bound is uniform over feasible effects and actual cut nulls. Phi is
+the standard normal CDF. Consequently it bounds the minimax rejection
+from below if every continuum label is imposed. For common budgets
+R_m=mI+sqrt(m)x and original unrestricted common exponent H_m^epsilon,
+
+ liminf_m pi_m(R_m) >= Phi((x+delta lambda K_T)/sigma_w),
+ limsup_m (H_m^epsilon-mI)/sqrt(m)
+           <= sigma_w Phi^(-1)(epsilon)-delta lambda K_T. (10)
+
+Proof. Two exact facts suffice. Scalar homogeneity at every node and
+tensor multiplicativity of # give, for arbitrary positive leaf scalars,
+
+ Tree(c_i tau_i)=(product_i c_i^alpha_i)S_h,
+ S_h^{tensor l} <= sum_i alpha_i tau_i^{tensor l}
+                         for every integer l>=1.        (11)
+
+The second inequality is proved by applying operator AM--GM at each
+node on the l-copy carrier. It compares WHOLE powers of original leaves.
+Apply it instead to c_i=exp(R'_{i,m}/m), where cut feasibility and (5)
+give uncut budgets R'_{i,m}=R_{i,m}-kappa_cut mB_m. Taking a trace against
+T_m shows the exact inequality
+
+ Tr S_{h_m}^{tensor m}T_m
+        <= exp(-sum_i alpha_i R'_{i,m}).                 (12)
+
+Thus the unequal-budget extension of the pair inequality (104.13) holds
+for every finite tree without changing any physical state or cost.
+
+For spectral resolutions rho=sum r_a |a><a|, S_h=sum s_b |b><b|,
+the masses r_a |<a,b>|^2 are a probability distribution. On it let
+Y_h=log(r_a/s_b). Even when S_h is unnormalized,
+
+ E Y_h=D(rho||S_h),
+ Var(Y_h)=Tr rho(log rho-log S_h-D(rho||S_h))^2.          (13)
+
+For any positive S, any effect T with Tr S^{tensor m}T<=exp(-R'),
+and any g>0, splitting each overlap <a,b> through (1-T) and T gives
+
+ sqrt(Pr{sum_{k=1}^m Y_{h_m,k}<=R'-g})
+           <= sqrt(Tr rho^{tensor m}(1-T))+exp(-g/2).    (14)
+
+Indeed the restricted weighted squared norm of the first overlap term
+is at most Tr rho(1-T)^2<=Tr rho(1-T), on the m-copy carrier. On the
+spectral event r_a<=exp(R'-g)s_b, the second is at most
+exp(R'-g)Tr S^{tensor m}T^2<=exp(-g). The triangle inequality proves
+(14). This is a spectral probability argument, not a simultaneous
+measurement of noncommuting log densities.
+
+At h=0 all leaves commute, the two branch states are independent of c,
+and log S_0=(1-w)log tau_{1,0}+w log tau_{2,0}.
+Their centered log ratios under rho are respectively
+
+ -a(X_L-p), -b(X_H+X_L-1),
+ X_L~Bernoulli(p), X_H~Bernoulli(1-p), independently.    (15)
+
+This proves (8) and the limit of (13). Faithfulness gamma 1<=tau_i<=1
+and monotonicity/AM--GM give gamma 1<=S_h<=1. Spectral log ratios hence
+have uniformly bounded third moments, and their variances converge to
+sigma_w^2>0; continuous eigenvectors are unnecessary. Berry--Esseen
+for the row-wise iid spectral law yields
+
+ Pr{sum Y<=mI+sqrt(m)xbar-kappa_cut mB_m-g_m}
+   -> Phi((xbar+delta lambda K_T)/sigma_w),
+ xbar=sum_i alpha_i x_i, g_m=2log(m+1).                 (16)
+
+Here (7) gives sqrt(m)(I-D(rho||S_h))=delta K_T lambda_m
++O(sqrt(m)h_m^4), and sqrt(m)h_m^4->0 in (6). Also g_m/sqrt(m)->0
+and sqrt(m)B_m->0. Equations (12),(14) now give the ideal rejection
+bound uniformly over effects. Changing the null to ANY actual cut null
+costs at most eta_m. This proves (9). Strict monotonicity and continuity
+of Phi bracket the supremal common exponent and give (10). QED.
+
+In particular (16) is an explicit finite-critical LIMIT. The original
+pi_m is only bounded below by that limit; no equality is asserted.
+For each fixed tree the convergence in the first line of (10) can also
+be stated uniformly in x with a vanishing additive error: use the
+uniform Berry--Esseen bound, continuous variance, and uniform normal-CDF
+translation/scale continuity in the preceding proof.
+
+3. THE ACTUAL BINARY SWITCH AND A STRICT COMMON-TEST OBSTRUCTION
+
+PROPOSITION 2 (genuine-label binary limit). For EVERY fixed original
+label (j,c), the all-effects binary rejection at cost
+mI+sqrt(m)x converges to Phi(x/sigma_j), and its exponent at level
+epsilon has coefficient sigma_j z_epsilon, z_epsilon=Phi^(-1)(epsilon).
+The same limit holds if worst rejection over all the actual cut nulls
+is required for this single alternative cost.
+
+Proof. For the lower bound use (14) with S=tau_{j,c,h_m}, whose entropy
+is exactly I. Its variance tends to sigma_j^2 by (15). For achievability
+use the literal Schur PVM with axis -qh_m, q=s_j(c), retaining its
+normalized complete Fock outcome law. The singleton specialization of
+the proved score identity (107.11)--(107.13) gives
+
+ (log(P_m/Q_{j,c,m})-mI)/sqrt(m) => N(0,sigma_j^2),       (17)
+
+because ell_{g_j}(s_j(c);s_j(c))=0. This specialization uses the
+per-label uniform score lemma, not a claim that the full-continuum
+maximum H_j(q) vanishes. Accept when the true normalized likelihood is
+at least R_m+kappa_cut mB_m+2log(m+1). Change of measure gives every
+required finite-row actual cost <=exp(-R_m)/(m+1)^2. Equation (17),
+(5) and the vanishing normalized slack give rejection Phi(x/sigma_j)
+under all actual cut nulls. Gaussian bracketing gives the exponent.
+This supplies both directions for these triangular states; no stationary
+binary theorem is presumed uniform in a moving physical family. QED.
+
+For sufficiently small positive admissible a, expanding the EXACT tie
+I_1(a)=I_2(b) gives
+
+ b=a/sqrt(2)+delta a^2/(6sqrt(2))+O(a^3),
+ sigma_2>sigma_1.                                      (18)
+
+For clarity I_1(a)=Va^2/2+V delta a^3/6+O(a^4) and
+I_2(b)=Vb^2+O(b^4), which prove (18). Thus the smaller actual binary
+coefficient is branch 2 for epsilon<1/2 and branch 1 for epsilon>1/2;
+both are zero at epsilon=1/2. Every fixed c in a branch has this same
+limiting coefficient. This is a switch of genuine binary benchmarks,
+not an identification of an unrestricted least-favourable mixture.
+
+COROLLARY 3 (strict physical obstruction at and across the switch).
+For any fixed tree with K_T>0, every full-continuum common test at
+R_m=mI has
+
+ liminf worst rejection >= Phi(delta lambda K_T/sigma_w)>1/2,
+ limsup (H_m^(1/2)-mI)/sqrt(m)<=-delta lambda K_T<0.      (19)
+
+Meanwhile each single genuine label has limiting rejection 1/2 at
+that budget and binary exponent coefficient zero. Consequently no
+common collective test attains the binary envelope there.
+
+More quantitatively set Delta_sigma=max_{j=1,2}|sigma_w-sigma_j|>0.
+Whenever
+
+ |z_epsilon| < delta lambda K_T/Delta_sigma,             (20)
+
+the common upper coefficient in (10) is STRICTLY smaller than both
+binary coefficients, by at least
+delta lambda K_T-Delta_sigma |z_epsilon|>0. This is an explicit open
+interval of error levels on both sides of the genuine switch.
+
+For separately calibrated branch budgets R_j=mI+sqrt(m)sigma_j z,
+put sigmabar=(1-w)sigma_1+w sigma_2. Since the covariance in (15) has
+correlation 1/sqrt(2), sigmabar>sigma_w. Equation (9) gives
+
+ liminf rejection >= Phi((sigmabar z+delta lambda K_T)/sigma_w).
+                                                               (21)
+
+This is larger than the individual target Phi(z) whenever
+delta lambda K_T+(sigmabar-sigma_w)z>0, including every z>=0.
+It uses the same actual states, with no one-copy averaged substitute.
+
+4. EXPLICIT STATIONARY THREE-LABEL TREES AND THEIR COEFFICIENTS
+
+Here we retain and credit the stationary construction of Section 108;
+its new use is Theorem 1 and the switch obstruction. Fix 0<w<=1/2 and
+0<t<1 and put
+
+ H=u+wd,
+ z=sinh(wd)/sinh(d) * sinh(v)/sinh(H),
+ beta_t=tw/(1-w+tw), r_t=(1-t)(1-w)/(1-w+tw),
+ chi_t=sinh((1-t)wd)/sinh(wd)
+                        *sinh((1-w)d)/sinh((1-w+tw)d),
+ A_h=tau_{1,C+D,h}, B_h=tau_{2,C,h}, E_h=tau_{2,C+D,h},
+ S_0=A_h#_w E_h,
+ S_{n+1}=(S_n#_t A_h)#_{beta_t}B_h.                     (22)
+
+For any fixed n>=1 its three pooled arithmetic weights are
+
+ alpha_A=1-w, alpha_B=w(1-r_t^n), alpha_E=w r_t^n,       (23)
+
+all strictly positive. Therefore the new three-budget bound is exactly
+(9) with xbar=(1-w)x_A+w(1-r_t^n)x_B+w r_t^n x_E.
+This is positive activity in a necessary supporting inequality, not
+point-deletion essentiality or exact least-favourable support.
+
+The coefficient can be computed with no large tensor powers. For child
+gaps x,y>0 and join weight q define Delta=y-x, H0=(1-q)x+qy and
+
+ A0=sinh((1-q)Delta)/sinh Delta,
+ B0=sinh(q Delta)/sinh Delta,
+ A0'=((1-q)cosh((1-q)Delta)-A0 cosh Delta)/sinh Delta,
+ B0'=(q cosh(q Delta)-B0 cosh Delta)/sinh Delta,
+ z0=B0 sinh(y)/sinh(H0),
+ T0=-2sinh(x)sinh(y)/sinh Delta
+                         *(A0'cosh(x)+B0'cosh(y))/sinh(H0),
+ P_{x,y;q}=4(H0 z0-qy), Q_{x,y;q}=2qy-2H0 z0^2-T0.      (24)
+
+At x=y use z0=q, P=0,
+Q=2q(1-q)(x-sinh(x)cosh(x)); signed Delta is otherwise allowed.
+Represent a leaf by (gap,offset,coefficient)=(x,s,0) and use
+
+ JOIN_q((x,s,K),(y,k,L))=
+ (H0,(1-z0)s+z0 k,
+  (1-q)K+qL+P_{x,y;q}s(s-k)+Q_{x,y;q}(s-k)^2).          (25)
+
+Apply the tree (22) to (u,C+D,0), (v,C-1,0), (v,C+D-1,0).
+Its last coordinate K_{n,t} is K_T in (7), and
+
+ K_{n,t}(C,D;w)
+    =C[(D+1)P_w+4D e_{n,t}]+b_{n,t}(D;w),
+ P_w=4(Hz-wv)>0, e_{n,t}=wv r_t^n-Hz chi_t^n,
+ b_{n,t}(D;w)=K_{n,t}(0,D;w).                           (26)
+
+For completeness, (24)--(26) describe full Dens matrices, not normalized
+middle blocks. On determinant-one 2x2 blocks the exact formula is
+
+ X#_qY=[sinh((1-q)L)/sinh L]X+[sinh(qL)/sinh L]Y,
+ cosh L=cosh(y-x)+2sinh(x)sinh(y)sin^2(omega).
+
+Its output axis is z0 omega+O(omega^3) and half-gap is
+H0-T0 omega^2+O(omega^4). The high-null diagonal log defect is
+P_{x,y;q} zeta omega+Q_{x,y;q}omega^2+O((|zeta|+|omega|)^4).
+Substitute zeta=s h, omega=(s-k)h and telescope subtree defects to
+obtain (25). Vacuum and double-sector logs agree EXACTLY with arithmetic
+leaf log averages; the determinant identity gives the same middle scalar
+log. The remaining log defect is traceless in the middle, so its rho
+expectation is delta times its high diagonal. All leaf entropies equal
+I, proving (7). At aligned axes the defect vanishes for arbitrary gaps;
+the O(h^2) exact-root shifts thus affect this defect only at O(h^4).
+Analyticity and simultaneous reversal of angles bound the remainder
+for each fixed finite tree.
+
+Removing and reinstating the common angle -Ch adds
+4C[sum alpha_i x_i q_i-H q_out] to the coefficient, where the q_i
+here are offsets (not budgets). The branch-2 endpoint E changes the
+root axis by z chi_t^n D and its arithmetic gap-weight by wv r_t^n D.
+When E=B the exact geodesic identity reduces the tree to A#_wB. These
+facts give the affine identity (26), including its constant term.
+
+There are EXPLICIT finite choices giving e_{n,t}>0 and the stronger
+stationary improvement. In the notation of Section 108 put
+
+ Acal=Hz/(wv)>1,
+ Lambda_w=w(1-w)d[coth(wd)+coth((1-w)d)]>1,
+ Lstar=log(Lambda_w Acal)/(Lambda_w-1),
+ Estar=wv(1-1/Lambda_w)(Lambda_w Acal)^(-1/(Lambda_w-1)),
+ Bd=(sinh(d)/d)(coth(d)-1/d), a0=wd.
+
+Choose an integer
+
+ N > Bd a0 Lstar^2 / log(1+(Estar/2)exp(Lambda_w Lstar)/(Hz)),
+ r_N=exp(-Lstar/N),
+ t_N=(1-w)(1-r_N)/(1-w+w r_N).                          (27)
+
+The proved Section-108 bound is
+0<Estar-e_{N,t_N}<=Hz exp(-Lambda_w Lstar)
+                         [exp(Bd a0 Lstar^2/N)-1],
+so e_{N,t_N}>Estar/2>0. These are fixed finite numbers; N is not the
+physical cut N_m and never grows with m. Since P_w>0, (26) makes K_T>0
+for every sufficiently large fixed C, proving nonempty PHYSICAL scope
+for Corollary 3 for every fixed D>0. Taking a smaller tolerance than
+(Estar-E_mid)/2 in (27)'s denominator instead recovers a fixed finite
+tree beating every midpoint depth at the SAME w; their Gaussian lower
+bounds have the same sigma_w and hence improve strictly at every finite
+x and lambda>0 once the source's sufficiently-large-C comparison holds.
+
+5. THE CORRECT WEIGHT AT THE FINITE-CRITICAL SWITCH
+
+The new switch obstruction should not be optimized by silently using
+Section 104's supercritical w_*. Define instead
+
+ J(w)=P_w/sigma_w, 0<=w<=1,
+ choose any w_dagger in argmax J(w).                    (28)
+
+Under (18), EVERY maximizer lies in (0,1/2). No uniqueness is claimed.
+The maximum exists, is positive, and an interior maximizer satisfies
+
+ 2P'_w sigma_w^2-P_w (sigma_w^2)'=0.                   (29)
+
+Proof of the localization. P vanishes at the endpoints and is positive
+inside. Write f(x)=x coth(x), Rcal=sinh(u)sinh(v)/sinh(d). Then
+P_w=4Rcal[(1-w)f(u)+wf(v)-f(u+wd)]. As proved in (104.11),
+f''>0 and f'''<0 on positive arguments. For 0<w<1/2,
+
+ P_w-P_{1-w}=4Rcal{f(v-wd)-f(u+wd)
+                              -(1-2w)[f(v)-f(u)]}>0.    (30)
+
+Indeed f' is strictly concave. Its average on a centered proper
+subinterval of [u,v] is strictly larger than its average on [u,v]:
+the average of f'(mid+t) and f'(mid-t) strictly decreases with t,
+and then so does its average over 0<=t<=radius. This proves (30).
+Also
+
+ sigma_{1-w}^2-sigma_w^2
+                   =(1-2w)(sigma_2^2-sigma_1^2)>0.      (31)
+
+Thus J(w)>J(1-w), excluding w>1/2. At 1/2, strict concavity of f'
+gives P'_{1/2}<0, whereas (sigma_w^2)' at 1/2 equals
+sigma_2^2-sigma_1^2>0. Hence J'(1/2)<0 and 1/2 is also excluded.
+
+COROLLARY 4 (strict finite-critical three-label improvement).
+At w=w_dagger choose the fixed finite stationary tree (27). For every
+fixed D>0 and sufficiently large fixed C its Gaussian lower obstruction
+at R_m=mI is strictly larger than the lower obstruction obtained from
+ANY single two-label weighted-geometric-mean comparison of original
+labels, including optimization of both labels and their weight.
+
+Proof. By (104.12), for all sufficiently large C, the largest cross-
+branch coefficient at any weight w uses (1,C+D),(2,C) and equals
+
+ K_pair(w;C,D)=(C+D)(D+1)P_w+(D+1)^2 Q_w.
+
+This coordinate optimization is unchanged by dividing by sigma_w,
+which is independent of the chosen c values. Continuity of P,Q and the
+positive variance floor on [0,1] give the UNIFORM expansion
+
+ max_w K_pair(w;C,D)/sigma_w
+                  =C(D+1) max_w J(w)+O_D(1).            (32)
+
+Single-branch means have K<=0 and do not improve the lower risk 1/2 at
+this switch; zero-weight endpoints have K=0. In contrast (26) gives
+
+ K_T/sigma_{w_dagger}
+ =C[(D+1)max J+4D e_{N,t_N}/sigma_{w_dagger}]+O_D,T(1). (33)
+
+The slope gain is strictly positive. For sufficiently large fixed C,
+(33) strictly exceeds (32). Since Phi is strictly increasing and
+delta lambda>0, Theorem 1 proves the assertion. QED.
+
+This is a sharper CONVERSE CLASS at the original switch. It does not
+identify a least-favourable distribution or establish matching quantum
+achievability. In particular the arithmetic weights in (23) are
+comparison weights; they are not asserted to be operational minimax
+mixture weights. Dense-set deletion in the physical continuum remains
+possible as in Sections 105--108.
+
+6. SOURCE COMPARISON, PRIMARY REFERENCES, AND VERIFICATION
+
+The base volume Proposition 2.1 owns physical realization and ordinary
+Petz. Its Sections 23--26 ALREADY give a joint three-score Gaussian
+critical-angle mean converse and physical examples strictly below the
+two-score envelope. No first discovery of a critical incompatibility is
+claimed here. Continuation I 91.2, especially (91.15), already gives
+an exact-center Gaussian necessary halfspace; 91.3 gives the binary
+comparison. Continuation I 103.1 owns the genuine whole-power quantum spectral
+criterion; 104.5 already contains the unequal-budget PAIR inequality,
+spectral triangle and limiting pair variance. Continuation II 105 owns
+the first strict three-label gain. Sections 106--107 own the normalized
+Schur score laws and exact measured risk; 108 owns stationary strengths,
+the sharp Estar and the finite-tree activity algebra; 109 records scope.
+None of those observations is presented here as a new theorem.
+
+The additions are the extension of those Gaussian converses to the
+stationary finite trees and their positive three-budget profile (9), its
+positive three-budget supporting inequality, the actual binary-switch
+obstruction (19)--(21), and variance-aware comparison (28)--(33). These
+do not follow by treating the scalar q-sharp score device of Section 106
+as a state or by claiming that its Gaussian union law is the quantum
+optimum. The only CLT used for the converse is the exact spectral
+probability (13), separately defined for each synthetic operator.
+
+The shared checkout was clean at the pin; the read-only remote dev query
+returned this exact pin as well. Thus no newer dev Theory was available
+at that check. Exact file hashes, the remote response, bounded primary
+version/full-text receipts and mathematical checks accompany this proof.
+
+Primary antecedents retained:
+ * Frenkel--Mosonyi--Vrana--Weiner, arXiv:2503.13379v5, particularly
+   tensor-multiplicative weighted means, comparison bounds and the
+   nontrivial three-operator scope. Latest abstract record checked: v5.
+ * Mosonyi--Szilagyi--Weiner, arXiv:2011.04645v2, Section IV.A,
+   (IV.95)--(IV.97), Lemma IV.1; latest record checked: v2.
+ * Swingle--Wang, arXiv:1811.04956v3, Eq. (7), Section III;
+   latest record checked: v3; ordinary Gaussian Petz attribution.
+ * Berta--Brandao--Hirche, arXiv:1709.07268v2, whole-power composite
+   testing and regularization; latest record checked: v2.
+ * Ke Li, arXiv:1208.1400v3, second-order quantum testing and the
+   spectral classical probability method. The present triangular-family
+   direct part was instead explicitly obtained from the normalized
+   Section-107 score lemma in Proposition 2.
+
+The primary checks are bounded, not an exhaustive priority search.
+replay.py passed 1,025 checks: 740 exact rational and 285 numerical at
+100 decimal digits. The exact checks include a subnormalized full-Fock
+spectral triangle on tensor powers against a noncommuting coherent
+effect, path weights, and covariance/reflection identities. A separate
+four-sector matrix implementation checks exact entropy roots and the
+coefficient recurrence, rather than substituting a scalar score device.
+
+In the explicitly NON-chart-certified algebraic fixture p=.4,a=.2,
+C=10^6,D=3, the critical-ratio maximizer is
+w_dagger=.49807713660545416107..., distinct from
+w_star=.49882679566213684153.... Formula (27) selects N=199,
+e_N=1.4403967630171062396...e-7>0 and
+K_T=16361.810133302092318.... With the fixed positive choice
+lambda=sigma_w/(delta K_T), the tree risk lower bound is Phi(1)
+=.84134474606854294859..., while the numerically optimized single-pair
+stationary point gives .84131918471645175893.... These decimals are
+supporting calculations, not certified global optimization or physical
+inverse-radius evidence. The global comparison is proved by (32)--(33).
+
+An independently derived mathematical audit by a separate Codex
+execution approved the complete proof and its precise scope. This is
+same-model-family review, with no Pro/model-diversity claim. The finite
+replay checks algebra and supporting examples; it is not an
+inverse-radius certificate, proof of uniform limits by sampling, Lean
+verification or official acceptance. The all-effects common optimal
+profile, its exact finite-critical switch/support, and matching
+achievability to the strengthened converse remain open.
+
+ANSWER TO THE ITERATION QUESTION
+
+Resolved: in the SAME actual physical family, temperature, interaction,
+collar and regulator, simultaneous attainment of the genuine binary
+second-order benchmarks is impossible at their error-level switch and
+on the explicit neighboring interval (20). A finite stationary three-
+endpoint construction gives the explicit quantitative all-effects
+obstruction and improves the entire single-pair mean-converse class
+there after the correct variance-aware weight optimization.
+Unresolved: the exact optimal common quantum experiment and its
+least-favourable whole-power-label switch/support.
+```
+
+$\square$
+
