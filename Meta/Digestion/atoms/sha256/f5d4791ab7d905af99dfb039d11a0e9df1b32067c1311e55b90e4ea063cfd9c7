@@ -1,0 +1,28 @@
+**theorem 250.1 (strict-cap value across a premium interval).** On the same physical controller let $p>q>0$, $p/q$ irrational, $R=p$, $0<h\le1/2$, $t_P=\lambda+hp$, $t_N=\lambda-hq$, and $r=\rho-\lambda\in[0,hp/3]$. Then for every original start convention
+
+$$
+V=\lambda+(hp+r)/2,\qquad U=\lambda+(3hp+2r)/5,\qquad U-V=(hp-r)/10>0.
+$$
+
+Condition $(P)$ fails, and the same eight-step period attains the value. This includes $\rho>\lambda$ with a supplied physical strict witness above both pure baselines.
+
+Proof. Subtract $\lambda$, write $P_0=hp$ and $L=(P_0+r)/2$, and use the hub potentials
+
+$$
+\phi_u(x)=h(|x|-p)/2,\qquad\phi_v(x)=r/2-h|x|/2.
+$$
+
+Their common span is $L$. A completed block has actual translation count $k=a+b$, odd reflection count $j\ge1$, displacement $D=ap-bq$, duration $\tau=k+j$, and attainable count-envelope output $x'=-\operatorname{clip}(x+D)$ with gain $g=hD-E/2+jr$, $E=\operatorname{dist}(x+D,[-p,p])$. V §229.2 attains both columns on the same physical skeleton at each given entering row, including intervening even excursions. We check $g-L\tau\le\phi_w(x')-\phi_s(x)$ for every real $x\in[-p,p]$ and every feasible tuple.
+
+The translation reward is at most $2P_0$ and $r<L$. For $k\ge4$ the shifted gain is at most $2P_0-5L+r=-P_0/2-3r/2\le-L$, so the potential span suffices. For $k=0,j=1$, hub loops preserve the even potentials and have shifted gain $r-L\le0$; for $j\ge3$ the gain is at most $-3(P_0-r)/2\le-L$. At $k=1,j\ge3$ it is at most $-P_0+r\le-L$ since $r\le P_0/3$. At $k=1,j=1$ the arc is $u\to v$: the negative label gives at most $-P_0\le-L$, and the positive label gives shifted gain zero for $x\le0$ and $-x/2$ for $x\ge0$. The potential changes are respectively $r/2$ and $r/2-hx/2$, which dominate.
+
+At $k=2,j=1$ the arc is $v\to u$. Counts other than two positive labels have $hD\le P_0$, giving shifted gain at most $-L$. With $D=2p$, output is $-p$, $E=x+p$, shifted gain $(P_0-r)/2-(x+p)/2$, and potential difference $h|x|/2-r/2$. The latter dominates since $p-|x|\le x+p$ and $h\le1$. At $k=2,j\ge3$ the nonmaximal counts again lose at least $L$. For $D=2p$ the shifted gain is at most $(r-P_0)/2-E/2$. At $x=-p$ the smallest potential difference over hub pairs is $(r-P_0)/2$, realized at $u\to v$. Elsewhere the output stays $-p$, and the potential difference falls by at most $h(x+p)/2\le E/2$.
+
+At $k=3,j\ge3$ the shifted gain is at most $-P_0\le-L$. For $k=3,j=1$ endpoints coincide. At most one positive label gives reward at most $P_0$, so the span suffices. With two, $D=2p-q$ and shifted gain $-hq-r-E/2$. On the uncut interval $[-p,-p+q]$, $|x+D|-|x|$ runs between $-q$ and $q$; beyond it, continuity and Lipschitz continuity give $||\operatorname{clip}(x+D)|-|x||\le q+E$. Thus the potential difference is at least $-h(q+E)/2$, which dominates. With three positive labels, output is $-p$, $E=x+2p$, and shifted gain $P_0-r-(x+2p)/2$. At $x=-p$ this is nonpositive since $h\le1/2$, while the same-hub potential difference is zero; thereafter the gain drops at slope $1/2$ and the potential difference can drop at most at slope $h/2$. This exhausts the tuples and closed phases.
+
+Compose the attainable envelopes using min-plus monotonicity and scalar equivariance. The chosen orderings form one predetermined legal Alice word; column dominance bounds every original ordering. The displayed inequality telescopes along the composed envelope. Unfinished and outer pieces have gain at most $r$ times their actual duration plus a bounded constant, by §241's overshoot accounting. Since $r<L$, they cannot improve the rate. The eight-step period consists, cyclically, of duration-three and duration-five blocks from phase $-p$ back to $-p$, with gains $2P_0+r$ and $2P_0+3r$. It attains $L>r$; the same bounded-row, connector, first-Bob-edge and partial-period arguments of §249 give every start and horizon.
+
+For the scalar cap set $U_0=(3P_0+2r)/5$, $\psi(u)=(P_0-r)/5$, $\psi(v)=0$. The shifted scalar allowance is $H(D)-kU_0+j(r-U_0)$, where $H(D)=hD-(|D|-2p)_+/2\le2P_0$ and $r<U_0$. For $k\ge4$ it is at most $-P_0-r$, and for $k=3$ at most $-(2P_0+3r)/5$, both strictly below the least potential difference $-(P_0-r)/5$. For $k=0,1,2$ and $j\ge3$, the respective bounds $3(r-U_0)$, $P_0-4U_0+3r$, $2P_0-5U_0+3r$ are also strictly below that difference. Cost-one hub loops are strict. The only tight tuples are $A:u\to v$, $(k,j,a)=(1,1,1)$, and $B:v\to u$, $(2,1,2)$. Their scalar cycle has reward $3P_0+2r$ in five steps, so the cap is exactly $U_0$. A physical five-edge self-block has rate $(2P_0+3r)/5>r$ and strict excess $2(P_0-r)/5$ above $r$, with excess $\eta=2(P_0-r)/5$ above $\beta=r$. Use §243's explicit cutoff $B=30$: $30\eta\ge8P_0=2mA$ for $m=2,A=2P_0$. Both critical arcs are included.
+
+Their tight guards and maps are $A:x\in[-p,0],x'=-x-p$ and $B:x=-p,x'=-p$. A tight path must alternate them, but after $B$, $A$ sends $-p$ to zero and disables $B$. No infinite tight path exists, in either orientation. Adding $\lambda$ restores the formulas. $\square$
+

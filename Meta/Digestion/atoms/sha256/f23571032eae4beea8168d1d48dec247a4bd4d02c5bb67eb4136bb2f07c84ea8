@@ -1,0 +1,49 @@
+**theorem 249.1 (exact value below the scalar cap, with genuinely infinite phases).** Suppose $p>q>0$, $p/q$ irrational, $R=p$, $W=2p$, $0<h<1/2$, and $t_P=c+hp$, $t_N=c-hq$, $\lambda=\rho=c$. For all four start conventions the original limit exists and
+
+$$
+V=c+hp/2,\qquad U=c+3hp/5,\qquad U-V=hp/10>0.
+$$
+
+Here $U$ is §243's finite endpoint-envelope cap and §244's condition $(P)$ fails. In particular the main family $c=0,h=1/4$ has $V=p/8<U=3p/20$ for every such $p,q$; Proposition 247.1's $p=3,q=\sqrt2$ fixture has exactly $V=3/8$, $U=9/20$, gap $3/40$. All field-threshold comparisons, including equality, are decidable on this subclass. The actual zero-row reachable phases are infinite and dense in an interval; even an actual maximizing infinite word can have dense phases and infinitely many reflections.
+
+Proof. Subtracting $c$ from every matrix entry subtracts exactly $nc$ from a length-$n$ response and leaves phases unchanged. Work with $c=0$. For a finite row $(m+x/2,m-x/2)$, direct column minima give $y=\operatorname{clip}_{[-p,p]}(x+d)$ and center gain $g=hd-|x+d-y|/2$ for a translation; $J$ gives $y=-x,g=0$. The free-terminal score is $m-|x|/2$. This is the minimum over all responding prefixes in each destination column; no response is restarted at a hub.
+
+Put $L=hp/2$, and define on the entire closed interval $[-p,p]$
+
+$$
+\begin{aligned}
+H_u(x)&=h(p/2+x/4+3|x|/4),&H_v(x)&=h(3p/2+x/4-3|x|/4),\\
+H_z(x)&=h(p+x),&H_X(x)&=L+H_v(-x),\qquad H_Y(x)=L+H_u(-x).
+\end{aligned}
+$$
+
+All five potentials lie in $[0,2hp]$. For each physical edge $a\to b$ set $\ell=L+H_b(y)-H_a(x)-g$. With $\zeta=x+d-y$ and $E(\zeta)=|\zeta|/2-h\zeta\ge0$, exact substitution gives
+
+$$
+\begin{aligned}
+u\to v:&\quad\ell=(3h/2)[p-(-x)_+-y_+]+E(\zeta),\\
+v\to z:&\quad\ell=(3h/2)x_++E(\zeta),\\
+z\to u:&\quad\ell=(3h/2)(-y)_++E(\zeta).
+\end{aligned}
+$$
+
+For $d=p$, the first bracket is zero: $y=x+p$ for $x\le0$ and $y=p$ for $x\ge0$. For $d=-q$, $y\le x$ and $(-x)_++y_+\le p$ for both signs of $x$. Hence every translation slack is nonnegative, including clipping and endpoint contacts. Each hub $J$ loop has $\ell=h(p-x)/2\ge0$. The four individual cross-hub edge slacks, in order $u\to X,X\to v,v\to Y,Y\to u$, are
+
+$$
+h(2p-3|x|/2),\quad0,\quad3h|x|/2,\quad0.
+$$
+
+Thus every actual edge obeys the inequality on every real entering phase, and telescoping proves $F(w)\le |w|L+2hp$ for every word, including starts at $X,Y$. Both edges of each even hub change retain their own time and slack.
+
+For equality use the eight original edges
+
+$$
+w:\quad u\xrightarrow P v\xrightarrow J Y\xrightarrow J u\xrightarrow P v\xrightarrow J v\xrightarrow P z\xrightarrow P u\xrightarrow J u.
+$$
+
+At virtual phase $-p$ its phases are $-p,0,0,0,p,-p,0,p,-p$; all four translations are uncut, the gain is $4hp$, and every edge slack is zero. From the literal zero row its first copy has total overshoot $p$ and ends at $-p$; all subsequent copies are uncut. Exactly $F(w^j)=4jhp-p$ for $j\ge1$. The eight possible partial copies have bounded corrections, giving the rate at every sufficiently large physical horizon. A fixed connector from any Alice start to $u$ changes this by a bounded amount: actual min-plus maps preserve componentwise sup-norm row differences. For a prescribed Bob start, replace only the first edge of a free-start minimizing response, keeping its first destination and the rest of its walk. Completeness gives $0\le F_{\rm fixed}(w)-F_{\rm free}(w)\le2p$ for nonempty words. This proves all start assertions without a finite-row calculation at a singular row.
+
+The scalar cap and its strict phase obstruction follow from §250 below at zero reflection premium; its proof covers every physical block duration, and its two critical arcs lie within §243's cutoff. For $c=0$, the five-edge self-block $v\xrightarrow P z\xrightarrow P u\xrightarrow J X\xrightarrow J v\xrightarrow J v$ has gain $2hp$ and duration five at phase $-p$. It supplies $\eta=2hp/5$; with $m=2,A=2hp$, $B=20$ satisfies $B\eta=2mA$ as required by §243.
+
+For genuine phases put $L_0=p+q<2p$. On each translation position choose $P$ for $x<L_0/2-p$ and $N$ otherwise in the centered band $[-L_0/2,L_0/2)$. Both choices are uncut; this is irrational rotation by $p$ modulo $L_0$. From the literal zero phase its orbit, and its every-third-step subsequence at $u$, are dense. To retain density at the maximizing rate, note that $w$ sends every phase in $[-p,p]$ to $-p$. After an initial $w$, at stage $j$ use $j^3$ copies of $w$, then $3j$ uncut translations back to $u$, then its $J$ loop. The first exploratory $P$ sends $-p$ to zero; thereafter use the centered rotation. These runs contain arbitrarily long prefixes of its dense orbit. Through stage $J$ there are $O(J^2)$ exploratory steps, order $J^4$ optimizing steps, and $O(J)$ bounded reset errors. Bounded one-step gains give rate $L$ also during partial stages. The odd exploration loop switches the auxiliary orientation sheet, so both sheets are visited infinitely often. All choices are computed from virtual rows before Bob responds. Exact topology and field tests decide subclass membership; the formula decides every field-threshold comparison. Restore $c$. $\square$
+

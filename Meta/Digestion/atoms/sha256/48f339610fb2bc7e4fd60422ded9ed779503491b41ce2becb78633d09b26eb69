@@ -1,0 +1,26 @@
+**theorem 252.1 (effective finite physical block alphabet).** In the general supplied-controller model of VI §241, assume represented $0<|h|\le1/2$, $W\ge p+q$, and a supplied repeatable physical completed-block cycle of rate $r_0>\beta=\max(\lambda,\rho)$. There is an effective integer $B$ such that restricting every completed block to its actual duration at most $B$ preserves the true value $V$, for all original start conventions. The resulting alphabet is finite but retains its continuous phase maps and rewards, including when the endpoint cap fails $(P)$.
+
+Proof. Put $A=|h|W$. For each feasible ordered hub pair $(s,w)$ choose one shortest physical completed block, of duration $d_{sw}$, with a fixed skeleton and labelling. The finite vertex/parity automaton, or V §239's weighted construction with even excursions and a final odd first return, recognizes exactly these feasible pairs and computes such representatives by shortest paths. Let $G_{sw}(x)$ be its actual center gain for entering phase $x\in I=[-R,R]$. This is a finite piecewise-affine function computable over $K$.
+
+Choose represented $z_0\in(\beta,r_0]$ and $C\ge0$ with
+
+$$
+C\ge A+W/2+\max_{s,w}\left(z_0d_{sw}-\min_{x\in I}G_{sw}(x)\right).
+$$
+
+Choose $B$ at least all $d_{sw}$ and all witness block durations, with $(z_0-\beta)B\ge2C$. These choices are effective by finite endpoint comparisons. Any block of duration $\tau$ has gain at most $\beta\tau+A$, and its output phase and that of a replacement differ by at most $W$. Subtract any real $z\ge z_0$ per actual step from every payoff, leaving phase unchanged. If $\tau>B$, the representative replacement improves each of the two output coordinates by at least
+
+$$
+(z_0-\beta)\tau-C+(z-z_0)(\tau-d_{sw})\ge (z_0-\beta)\tau/2.
+$$
+
+This compares both rows at the same finite entering phase; the $W/2$ term bounds the phase contribution in each coordinate. By min-plus monotonicity and scalar equivariance, replacing all long blocks increases the shifted ending row. The replacement word uses its own shorter physical duration in the shift; no artificial zero-time connector is introduced.
+
+For clarity define $M_B(m)$ as the supremum center gain over all bounded-block words of admissible physical duration $m$, with any initial hub and any center-zero phase in $I$, and $V_B=\limsup_{m\to\infty,\,m\text{ admissible}}M_B(m)/m$. The finite tuples may use their attainable envelopes: at each given entering row an ordering realizes both columns on its actual skeleton, and all resulting choices can be fixed before Bob responds. Bounded-row comparisons, inclusion, and the witness give $r_0\le V_B\le V$; terminal minimum changes the center by at most $R/2$.
+
+Use the replacement inequality at the real number $z=V_B\ge r_0\ge z_0$. For every $\varepsilon>0$ the limsup definition and bounded gains at the finitely many small durations give a finite $K_\varepsilon$ such that every bounded-block segment of duration $m$ satisfies $\mathrm{gain}-zm\le\varepsilon m+K_\varepsilon$. In particular the positive excess is $o(n)$ uniformly over all $m\le n$, even if shortened durations stay small or some integer durations are absent. The supremum includes every entering phase.
+
+Decompose an arbitrary native $n$-edge word into completed blocks, one unfinished middle piece, and the two pure outer pieces of §241. If these other pieces have total duration $b$, their gain is at most $\beta b+3A$: even excursions preserve phase, translation overshoots telescope, and pieces outside hubs have one type. Replace the completed segment as above. Its original shifted gain is no larger than that of the shorter bounded segment, hence its original center gain is at most $z(n-b)+\varepsilon n+K_\varepsilon$. Summing gives total center gain at most $zn+\varepsilon n+K_\varepsilon+3A$, since $z>\beta$. Words without completed blocks obey the boundary bound directly. Terminal and start comparisons are bounded; take upper limits and then $\varepsilon\downarrow0$ to obtain $V\le V_B$. Thus $V=V_B$. Inclusion gives the same value when imposing the cutoff on the full native language. $\square$
+
+For §249's main $h=1/4,c=0$ family one can take $z_0=r_0=p/8$. Shortest replacements for $(u,u),(u,v),(v,u),(v,v)$ are respectively $J,PJ,JJJ,J$, of durations $1,2,3,1$ and minimum gains $0,-p/4,0,0$. Here $C=2p$ and $B=32$ work. This bounds whole completed blocks, including arbitrary even hub changes and the final odd excursion, rather than only consecutive translation runs.
+
