@@ -1,0 +1,33 @@
+**corollary 504.2 (Cost survives phase optimization).** For every state of
+Theorem 504.1, every diagonal unitary $V$ and every real $s>1$, writing
+$M_t=1/4+(3/2)|t|$,
+
+$$
+\operatorname{Tax}_s(V\rho(t)V^\ast)
+\ge\frac{18}{661M_t}t^2\ge\frac{3600}{35033}t^2.
+\tag{504.9}
+$$
+
+For physical product phases
+$V=\operatorname{diag}(1,e^{i\phi_w})\otimes
+\operatorname{diag}(1,e^{i\phi_c})$, the original deficit is unchanged.
+
+Proof. The directed triangle entries $u,v,w$ after rephasing have moduli
+$|t|,(3/10)|t|,(2/5)|t|$ and $|\operatorname{Im}(uvw)|=(3/25)|t|^3$.
+Telescoping $uvw-\bar u\bar v\bar w$ and applying Cauchy–Schwarz gives
+
+$$
+|\operatorname{Im}(uvw)|^2
+\le(|vw|^2+|uw|^2+|uv|^2)
+[(\operatorname{Im}u)^2+(\operatorname{Im}v)^2+(\operatorname{Im}w)^2].
+$$
+
+The first factor is $(661/2500)t^4$, so the second is at least
+$(36/661)t^2$. Including the adjoint entries gives
+$\|V\rho V^\ast-\overline{V\rho V^\ast}\|_{\rm HS}^2
+\ge(288/661)t^2$. Apply (503.1) and $M_t\le53/200$.
+For product phases, $D$ is fixed and each jump acquires only a scalar
+phase, which cancels from (501.2). Arbitrary diagonal unitaries need not
+preserve the deficit; the cost bound itself requires no such invariance.
+$\square$
+

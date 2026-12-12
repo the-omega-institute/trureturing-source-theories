@@ -1,0 +1,11 @@
+**every** distinct-mode sign $-1$. Let
+
+$$
+\begin{gathered}
+F_1=e\otimes I,\quad F_2=Z\otimes e,\quad
+Q_F=Y\otimes X_0,\quad X_0=e+e^\ast,\quad P_F=(I_4+Q_F)/2,\\
+D_{{\rm ext},N}=D^{\otimes N}\otimes I_4/4.
+\tag{507.1}
+\end{gathered}
+$$
+

@@ -1,0 +1,55 @@
+## 510. Approved scope, maintainable replay and remaining obligations
+
+Sections 501–504 retain the supplied base mathematical text. Section 502's
+sharp fixed-active-copy tax and no-dilution result remain true. They do
+not make its strengthened corrected one-copy estimate necessary for the
+full real class: §506 proves that the ordinary dimension-unrestricted
+real sign suffices. Section 507 separately retains all CAR signs for even
+inputs. Section 508 transfers positive-input norm bounds directly at the
+same time, including boundary times. Section 504's exact failure of
+conjugation averaging remains a positive-deficit obstruction, not a Wu
+counterexample or a claim that global minimizers must be nonreal.
+
+The mathematical inputs are the supplied sibling `wu-sign/proof.txt`,
+`wu-tensor-realification-reduction.txt`, `wu-car-even-realification.txt`
+and `wu-direct-norm-realification.txt`. The editorial base is
+`wu-realification-prep`, with the further exposition supplied by
+`wu-tensor-realification-prep/theory-supplement.txt`. The independent
+`wu-realification-audit` approves §§502–504;
+`wu-tensor-realification-audit` approves the tensor reduction and Chernoff
+scope; `wu-car-norm-audit` approves the even CAR and same-time norm results,
+including the precise invariant algebra and direct even-gap proof used
+above. Each terminal verdict is APPROVE. These are distinct review tasks;
+model-family diversity is not asserted. The present publication agent
+integrated the approved work and reran the retained programs; it supplied
+no further independent referee verdict. Production used the runner's
+`consensus-rnd:sshx` implementation attempt
+`rh-dec12-wu-realification-publication-01a1da1d/attempt-1`, applying the
+repository's writing and intake skills. Existing authorship and licensing
+are retained; no personal identity for a sibling author is invented.
+
+The portable source packet is `replay/wu-realification/`. Run
+`python3 -B replay/wu-realification/verify.py` from the repository, with
+NumPy, SciPy and SymPy installed. It runs the unchanged 195-check exact
+author program, the independent 1,239-check exact verifier, 36 faithful
+and nine singular tensor/clock diagnostics, and the four direct CAR/norm
+fixtures, including all 340 Pauli words through four CAR modes and the
+$4S$ versus $6S$ boundary. It also checks exact binomial binary-testing
+fixtures for $\rho=(I+(3/5)Y)/2$, whose $Q=4/5$; at one copy the actual
+error is $1/5$ while $g_1=2/5$. Input hashes, reviewer scope, original Wu
+source receipts and portable-program adaptations are in `provenance.json`.
+Replay writes no repository products. Exact finite identities and floating
+physical semigroup diagnostics support the displayed proofs; sampling
+proves no continuum or all-dimension quantifier.
+
+Wu's original arbitrary-mode, arbitrary-sign, arbitrary-field-cap and
+all-real-$s>1$ inequality remains open here: the full real-input premise
+has not been proved. Nor have its equality theory, general full-matrix
+stationary/Hessian sign, unrestricted four-root two-CAR case or unrestricted
+Conjecture 3.14 been settled. Evenness and enlarged sizes are substantive
+hypotheses. The results are `repo-derived` ordinary mathematics, with the
+external results and antecedents credited above. No worldwide priority,
+Lean/kernel acceptance or frozen coverage is claimed. The native intake
+locates exact claims; it does not formally prove them. Requests #1256
+retains its original target and remains open.
+

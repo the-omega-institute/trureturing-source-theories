@@ -1,0 +1,6 @@
+## 507. Parity-even all-CAR amplification with two terminal flags
+
+The $+1$ enlargements in §506 leave the all-CAR subclass. For a separate
+all-CAR result assume every original sign is $-1$ and write
+$\Pi=Z_1\cdots Z_m$. An even matrix commutes with $\Pi$.
+Order $N$ active copies first and two field-zero flags last, and keep

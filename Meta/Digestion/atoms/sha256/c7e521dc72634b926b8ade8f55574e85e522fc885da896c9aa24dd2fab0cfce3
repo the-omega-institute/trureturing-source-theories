@@ -1,0 +1,8 @@
+## 506. Active copies remove the bounded flag debt per copy
+
+Section 502 keeps the active system fixed while varying the tracial flags.
+Here the active system itself grows. These are different optimizations:
+sharpness in §502 does not obstruct the following exact equivalence.
+All notation, ordinary traces, native rates, signs and entropy subtractions
+are those of §501, with the same finite cap $\beta$ and real $s>1$.
+

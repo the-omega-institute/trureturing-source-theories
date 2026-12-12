@@ -1,0 +1,102 @@
+{
+  "kind": "ordinary mathematics; no Lean/kernel or frozen coverage",
+  "original_wu": {
+    "author": "Jinsong Wu",
+    "arxiv": "2610.33686v1",
+    "cached_path_at_pin": "docs/develop/wu-phase-complete-orbit-20261205/occupation-parity/wu-v1.html",
+    "bytes": 1000582,
+    "sha256": "c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892",
+    "exact_original_tex_annotations": {
+      "3.54": "\\mathcal{E}_{s,\\tau_{n}^{\\varepsilon}}(x)\\geq\\alpha_{s}^{*}(\\beta)\\Ent_{s,\\tau_{n}^{\\varepsilon}}(x),",
+      "3.55": "\\alpha_{s}^{*}(\\beta)=\\frac{ss^{\\prime}\\sinh(\\beta/(2s))\\sinh(\\beta/(2s^{\\prime}))}{\\beta\\sinh(\\beta/2)},\\qquad\\alpha_{s}^{*}(0)=\\frac{1}{2}."
+    },
+    "fresh_official_source_or_priority_check": false
+  },
+  "mathematical_and_review_inputs": [
+    {
+      "path": "wu-realification-prep/author/proof.txt",
+      "bytes": 21647,
+      "sha256": "054a7bf11a45dc56891ece07b3e8026273353821dcaeb11d79cbbc03ab9f658b"
+    },
+    {
+      "path": "wu-realification-prep/author/replay.py",
+      "bytes": 12770,
+      "sha256": "bfea41d200d0ca8f28e6d60ef5fa3af39e39fa53a93993d707d0939e0e6711e3"
+    },
+    {
+      "path": "wu-tensor-realification-prep/theory-supplement.txt",
+      "bytes": 14112,
+      "sha256": "60f78aa614939a286f24931c4e05cadb1723565b52d742562a8fd0cf2a996038"
+    },
+    {
+      "path": "wu-sign/proof.txt",
+      "bytes": 21647,
+      "sha256": "054a7bf11a45dc56891ece07b3e8026273353821dcaeb11d79cbbc03ab9f658b"
+    },
+    {
+      "path": "wu-sign/replay.py",
+      "bytes": 12770,
+      "sha256": "bfea41d200d0ca8f28e6d60ef5fa3af39e39fa53a93993d707d0939e0e6711e3"
+    },
+    {
+      "path": "wu-realification-audit/audit.txt",
+      "bytes": 13189,
+      "sha256": "4d46dc73cd575dfbbcbe622c2822e2599730fea2b3390f6fc0e8240fe39828a5"
+    },
+    {
+      "path": "wu-tensor-realification-audit/audit.txt",
+      "bytes": 9422,
+      "sha256": "0a9e25a694b8b9f4ee188f6390200921e99c3e387b3171e89298d1107af20ebc"
+    },
+    {
+      "path": "wu-car-norm-audit/audit.txt",
+      "bytes": 11650,
+      "sha256": "9e11e5851978f5f62520cdbf55c856d92d9b53ac81510b6807e28b284afd8f11"
+    },
+    {
+      "path": "wu-tensor-realification-reduction.txt",
+      "bytes": 5356,
+      "sha256": "8e72ad92b0a55e84e366c89038f9e9d693f5713830e76638b7d95eba8e03d0f0"
+    },
+    {
+      "path": "wu-car-even-realification.txt",
+      "bytes": 3213,
+      "sha256": "3301ce164a8d238d3e0468e642fbe11373cd1534858f9744d225a53b7ac9d504"
+    },
+    {
+      "path": "wu-direct-norm-realification.txt",
+      "bytes": 2909,
+      "sha256": "68fb55ed96a0bb6440f79f4aa312eff828c7efd8738bbee6c7f6325387ab28df"
+    }
+  ],
+  "review_scope": {
+    "fixed_copy": "wu-realification-audit: APPROVE \u00a7\u00a7502\u2013504",
+    "tensor": "wu-tensor-realification-audit: APPROVE amplification and Chernoff scope",
+    "car_norm": "wu-car-norm-audit: APPROVE even CAR and direct same-time positive-input norms"
+  },
+  "portable_changes": {
+    "exact_flag.py": "Byte-identical to supplied author/replay.py; expected stdout sha256 1e33f6e66118a81414be187457a5fcdfe9767c8b2fb8d02e25158cbcfb6f25e3",
+    "independent_exact.py": "Only remove generated-file write and print full result instead of summary; mathematical checks unchanged",
+    "tensor_diagnostics.py": "Only remove generated-file write and print full result instead of summary; mathematical checks unchanged",
+    "car_norm_diagnostics.py": "Remove local source/provenance readback and generated-file write; all mathematical diagnostics unchanged. Source hashes remain in this manifest."
+  },
+  "programs": [
+    {
+      "path": "car_norm_diagnostics.py",
+      "sha256": "39e5304286fcb2ba5a81a3ff27549605b56c8f015fd3476a03d99f30d705ea60"
+    },
+    {
+      "path": "exact_flag.py",
+      "sha256": "bfea41d200d0ca8f28e6d60ef5fa3af39e39fa53a93993d707d0939e0e6711e3"
+    },
+    {
+      "path": "independent_exact.py",
+      "sha256": "615939b6d032adf08305cb4d939a928456533527ad80d2491f84049fc2492b19"
+    },
+    {
+      "path": "tensor_diagnostics.py",
+      "sha256": "2fbe17d89bd94d95bf61c7b9bb3f7664830bd103d68617570b2bacc2ac01a42b"
+    }
+  ],
+  "attribution": "Supplied sibling authors; no invented identities. Distinct independent review tasks; no model-family diversity claim. Wu and QCB retain original credit."
+}

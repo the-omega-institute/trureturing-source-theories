@@ -1,0 +1,64 @@
+**theorem 506.1 (Exact active-copy amplification and sign equivalence).**
+Fix an arbitrary-sign $m$-mode list and a density $\rho$. For an integer
+$N\ge1$, take $N$ copies with the original signs and fields within each
+copy and every between-copy sign $+1$. Put one field-zero flag first,
+with every flag/active sign $+1$, and set
+
+$$
+\begin{gathered}
+R_N=\rho^{\otimes N},\quad P=(I+Y)/2,\quad
+D_{{\rm ext},N}=(I_2/2)\otimes D^{\otimes N},\\
+\Omega_N(\rho)=\tfrac12[P\otimes R_N+(I-P)\otimes\bar R_N].
+\tag{506.1}
+\end{gathered}
+$$
+
+These are actual $Nm+1$-mode Wu lists. The encoded state is real,
+trace one and positive, faithful exactly when $\rho$ is faithful, and
+
+$$
+\Phi_{{\rm ext},s}(\Omega_N(\rho))
+=N\Phi_s(\rho)+\frac K8[1-F_\theta(\rho)^N].
+\tag{506.2}
+$$
+
+Consequently, at each fixed real $s>1$ and finite $\beta\ge0$, real
+positive-invertible nonnegativity of Wu (3.54) on every finite
+arbitrary-sign list is equivalent to complex positive-invertible
+nonnegativity on every such list. For one original list it suffices to
+assume real nonnegativity on its displayed encoded families for an
+unbounded sequence of integers $N$. A faithful complex violation
+$\Phi_s(\rho)=-\gamma<0$ gives a faithful real violation for every
+integer $N>K/(8\gamma)$, at the identical $s$ and $\beta$.
+
+Proof. The literal active jumps are
+$I\otimes\cdots\otimes J_j\otimes\cdots\otimes I$; no original
+negative sign is changed. Every spectator in either mixed trace of
+(501.2) contributes $\operatorname{Tr}(\rho^a\rho^\theta)=1$;
+the pure terms also factor with trace one. The tensor logarithm on the
+support gives additive relative entropy. Thus
+$\Phi_{s,N}(R_N)=N\Phi_s(\rho)$ and
+$F_\theta(R_N)=F_\theta(\rho)^N$. Apply the exact one-flag formula
+(502.3), including its entropy cancellation, to obtain (506.2).
+All copied fields lie in $[0,\beta]$ and the flag field is zero;
+Wu's cap bounds each mode's log odds, not the total Gibbs spread.
+
+Writing $R_N=A+iB$ gives the literal real occupation matrix
+$\Omega_N=\tfrac12\left[\begin{smallmatrix}A&B\\-B&A\end{smallmatrix}\right]$.
+Each eigenvalue of $R_N/2$ occurs twice. In particular
+$\lambda_{\min}(\Omega_N)=\lambda_{\min}(\rho)^N/2$.
+The real Gibbs congruence in §501 produces an actual real positive
+invertible input from every faithful $\rho$.
+
+Since $0\le F_\theta\le1$, real nonnegativity implies
+$\Phi_s(\rho)\ge-K/(8N)$ for faithful $\rho$. Let $N$ grow, then use
+continuity for the density closure. The converse is restriction to real
+inputs. If $\Phi_s=-\gamma$, (506.2) is at most $-N\gamma+K/8<0$
+for the asserted finite $N$. For a singular strict violation, first choose
+such an $N$ and margin $\delta=N\gamma-K/8>0$. Approximate by
+$\rho_\eta=(1-\eta)\rho+\eta I/d$ with
+$|\Phi_s(\rho_\eta)-\Phi_s(\rho)|<\delta/(2N)$; the same encoding
+is faithful and still violates with margin at least $\delta/2$.
+A homogeneous deficit of size $\gamma_0$ at mass $T$ uses the normalized
+$\gamma=\gamma_0/T$. No infinite-dimensional input is introduced. $\square$
+

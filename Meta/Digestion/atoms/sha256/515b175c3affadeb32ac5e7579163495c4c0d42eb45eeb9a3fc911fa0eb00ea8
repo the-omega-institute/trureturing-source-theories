@@ -1,0 +1,63 @@
+**theorem 508.1 (Same-time real-to-complex positive-input transfer).** Fix
+$1\le p,r<\infty$, $t\ge0$ and finite $\beta\ge0$. In the arbitrary-sign
+class, suppose $N_{r,D_{\rm ext}}(T_{{\rm ext},t}W)
+\le N_{p,D_{\rm ext}}(W)$ for every real positive input on all the
+one-flag enlarged lists in §506 (an unbounded sequence of $N$ suffices).
+Then $N_{r,D}(T_tX)\le N_{p,D}(X)$ for every complex positive input on
+each original list, at the same $p,r,t,\beta$. The same implication holds
+from real-even to complex-even positive inputs within all-CAR lists,
+using §507's two terminal flags and per-copy even algebra. In each class,
+real and complex positive-input contractivity across all finite lists are
+therefore equivalent.
+
+Proof. For $X\succeq0$, use the observable encoding, with **no** density
+normalization factor,
+
+$$
+W_N=P\otimes X^{\otimes N}+(I-P)\otimes\bar X^{\otimes N}
+\tag{508.1}
+$$
+
+in §506. It is real positive, and invertible if $X$ is.
+Each flag block has rank $k/2$, and the reference contains $I_k/k$.
+For every finite $u\ge1$ the weighted block spectra give exactly
+
+$$
+N_{u,D_{\rm ext}}(W_N)^u
+=\tfrac12N_{u,D}(X)^{uN}
++\tfrac12N_{u,D}(\bar X)^{uN}=N_{u,D}(X)^{uN}.
+\tag{508.2}
+$$
+
+The actual one-flag generator sends $Y$ to $Y$, so
+$T_{F,t}(P)=b_tP+(1-b_t)(I-P)$ with $b_t=(1+e^{-t})/2$.
+Independence of the literal active jumps and reality of $T_t$ show that,
+writing $A_N=(T_tX)^{\otimes N}$, the output blocks are
+$U_N=b_tA_N+(1-b_t)\bar A_N$ and its conjugate.
+Both are positive, and Gibbs congruence preserves
+$U_N\succeq b_tA_N$. Eigenvalue monotonicity gives monotonicity of the
+Schatten $r$ norm for positive matrices; no operator-monotonicity claim
+for the map $H\mapsto H^r$ is used. The equal block multiplicities give
+
+$$
+b_tN_{r,D}(T_tX)^N
+\le N_{r,D_{\rm ext}}(T_{{\rm ext},t}W_N)
+\le N_{p,D}(X)^N.
+\tag{508.3}
+$$
+
+Take $N$th roots and let $N$ grow, since $b_t>0$ is independent of $N$.
+A strict original ratio $C=N_{r,D}(T_tX)/N_{p,D}(X)>1$ gives a real
+violation for every integer $N>\log(1/b_t)/\log C$.
+Semidefinite inputs follow by continuity if the hypothesis is stated
+only for positive invertible inputs; $X=0$ is immediate.
+
+For even all-CAR $X$, instead set
+$W_N=X^{\otimes N}\otimes P_F+\bar X^{\otimes N}\otimes(I-P_F)$.
+It belongs to the invariant per-copy even algebra of Lemma 507.1, where
+the actual semigroup tensorizes. Formula (508.2) still holds with $k=4$.
+Since $L_F(Q_F)=2Q_F$, replace $b_t$ in (508.3) and the violation
+threshold by $b_t^{\rm ev}=(1+e^{-2t})/2$. All CAR signs remain $-1$.
+The converse follows by restriction. This proves positive-input transfer;
+no arbitrary-operator or completely bounded assertion is included. $\square$
+

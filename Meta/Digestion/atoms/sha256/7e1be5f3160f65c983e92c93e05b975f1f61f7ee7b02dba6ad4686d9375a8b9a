@@ -1,0 +1,30 @@
+**lemma 507.1 (The precise invariant even tensor algebra).** In this actual
+all-CAR system let $\mathcal B_c^+$ be the even algebra of active copy $c$
+and $\mathcal F^+$ the even flag algebra. On
+$\mathcal A=(\bigotimes_{c=1}^N\mathcal B_c^+)\otimes\mathcal F^+$,
+the generator restricts to the sum of the local active and flag generators;
+$\mathcal A$ is invariant and the physical semigroup tensorizes there.
+Gibbs congruence and positive powers preserve each factor's evenness.
+
+Proof. The actual jump in active copy $c$ is
+$\Pi_1\otimes\cdots\otimes\Pi_{c-1}\otimes J_j$ with identities
+on later factors; each flag jump is $\Pi^{\otimes N}\otimes F_\ell$.
+For a simple tensor $H\in\mathcal A$, every preceding parity string $S$
+commutes with its preceding factors and satisfies $S^2=I$.
+Substitution into $\mathcal K_{S\otimes j}$ removes $S$:
+$(S\otimes j)^\ast(S\otimes j)=I\otimes j^\ast j$, and the two
+preceding factors in $(S\otimes j)^\ast H(S\otimes j)$ cancel.
+Linear extension proves the restriction identity. Each local generator
+preserves evenness because conjugation by local parity changes a jump to
+its negative and leaves $\mathcal K$ unchanged. Exponentiating the
+commuting factor generators gives the semigroup assertion. Finally $D$
+commutes with parity, so its congruences and spectral powers preserve the
+commutant. In particular evenness of a density and its associated input
+are equivalent. $\square$
+
+Total evenness alone does not give this tensorization. On four tracial CAR
+modes $S=X_0\otimes I\otimes X_0\otimes I$ is total even, but its actual
+generator gives $4S$, whereas the sum of two independent two-mode CAR
+generators gives $6S$. Lemma 507.1 uses per-copy evenness, not this larger
+algebra.
+

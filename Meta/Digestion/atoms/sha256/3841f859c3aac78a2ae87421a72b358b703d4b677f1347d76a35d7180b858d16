@@ -1,0 +1,46 @@
+**corollary 502.2 (Exact corrected sign and minimum reduction).** Fix one
+original system and one real $s>1$, and use the optimal one-mode encoding
+$\Omega=\Omega_{(I+Y)/2}$. Then
+
+$$
+\begin{aligned}
+\Phi_s(\rho)\ge0\text{ for every density }\rho
+&\ \Longleftrightarrow\
+\Phi_{{\rm ext},s}(\Omega(\rho))\ge\operatorname{Tax}_s(\rho)
+\text{ for every density }\rho,\\
+\min_\rho\Phi_s(\rho)
+&=\min_\rho[\Phi_{{\rm ext},s}(\Omega(\rho))
+-\operatorname{Tax}_s(\rho)].
+\tag{502.10}
+\end{aligned}
+$$
+
+Both minima attain. The analogous sign equivalence restricted to faithful
+densities holds and is the positive-invertible portion of Wu (3.54).
+
+Proof. Subtract (502.4) from (502.3) pointwise. Continuity on the compact
+density space gives attainment; Gibbs congruence gives the faithful-input
+identification. The encoding duplicates every eigenvalue with the same
+factor $1/2$, so it preserves the spectral ratio. $\square$
+
+Plain nonnegativity on real enlarged inputs yields only
+$\Phi_s(\rho)\ge-\operatorname{Tax}_s(\rho)$ through this construction.
+Arbitrarily many tracial flag modes cannot reduce this cost. This statement
+concerns the specified conjugate-pair scheme; it is not an impossibility
+theorem for all real reductions. A minimizer of the corrected objective
+need not be stationary for the uncorrected enlarged deficit.
+
+The cross-sign restriction is substantive. If the added flag instead
+anticommutes with every active mode, its active jumps are
+$Z\otimes J_j$. Since $Z$ exchanges the two eigenspaces of $Y$, an active
+mixed trace becomes
+
+$$
+\operatorname{Re}\operatorname{Tr}(\rho^aJ_j\bar\rho^\theta J_j^\ast),
+\tag{502.11}
+$$
+
+which generally differs from the trace in (501.2). Formula (502.3) is
+not asserted for that all-CAR extension. The original active CAR minus
+signs are preserved in (502.1); the new positive cross-signs are explicit.
+

@@ -1,0 +1,17 @@
+# Wu signed spectral transfer, continuation XI — sharp flag cost, active-copy equivalence and same-time norm transfer
+
+This volume continues [Continuation X, §§498–500][X] at immutable
+Theory revision `00bb34842134603e1af7f818fe50d52e4878fc91`. It uses
+`generic-v1`, continues the section numbering, and ends with the standard
+append anchor. Published manuscript bytes and numbering remain unchanged;
+this new volume adds the complete independently approved realification work.
+
+The supplied sibling authors and three independent APPROVE reviews are
+attributed in §510. Sections 501–504 preserve the prepared base mathematics;
+§§506–509 add active-copy amplification, even all-CAR amplification,
+direct same-time positive-input norm transfer and the Chernoff connection.
+Fixed-active-copy sharpness in §502 does not prevent amplification of the
+active system. The full real-input inequality remains an unproved premise.
+These are `repo-derived` ordinary proofs, with no Lean/kernel acceptance,
+frozen coverage or assertion that Wu's unrestricted conjecture is solved.
+

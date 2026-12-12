@@ -1,0 +1,53 @@
+## 505. Attribution, replay, conditional intake and remaining Wu obligations
+
+The native density energy and entropy, signed-Wick transport, tracial gap,
+faithful minimizer floor and spectral curvature belong to [X §§498–499][X]
+and their [IX §474][IX] and [all-real][real] antecedents. The accepted Bell
+stationarity, binary-cut improvement, multilevel separation and spectral-only
+Hessian obstruction belong to X §500 and its attributed author/reviewer.
+The present author input contributes the exact flag cost and corrected
+reduction, exponent-uniform metric cost, cross-sign boundary, and the explicit
+averaging and phase obstructions proved above. No exhaustive external
+priority claim or fresh official-source status check is made.
+
+The supplied author input `wu-sign/proof.txt` has SHA-256
+`054a7bf11a45dc56891ece07b3e8026273353821dcaeb11d79cbbc03ab9f658b`.
+Its unchanged standard-library exact replay checks 195 supporting identities:
+literal signed jumps, real encoding, physical transformed energy, one- and
+two-flag costs, an all-CAR mismatch, the distinct spectrum and triangle,
+metric fixtures, curvature constants and rigorous native-value enclosures.
+The retained independent exact checker also verifies the phase constants.
+Fixture exponents do not establish continuum quantifiers; those use the
+proofs in §§502–504. Final review attribution and replay are in §510.
+
+The strengthened corrected one-copy estimate (502.10) is an exact
+reformulation for a fixed original system, and its sign is not established
+here. It is not needed as a premise for the full dimension-unrestricted
+real class: Theorem 506.1 proves ordinary real nonnegativity on the enlarged
+lists suffices. Additional flags with fixed active input cannot dilute the
+tax, whereas additional active copies make its cost per copy vanish.
+Conjugation averaging is not a general minimizing operation. The remaining
+full real-input sign and Wu's unrestricted conjecture are still open.
+
+The original norm and clock retain every normalization:
+
+$$
+\begin{aligned}
+N_s(X)&=\|D^{1/(2s)}XD^{1/(2s)}\|_s,\qquad
+B_s(\beta)=\frac{\sinh((1-1/s)\beta/2)}{\sinh(\beta/(2s))},\quad
+B_s(0)=s-1,\\
+\tau(s,r,\beta)&=\tfrac12\log[B_r(\beta)/B_s(\beta)],\\
+\left.\frac d{d\eta}\log N_{s+\eta}
+(e^{-\tau(s,s+\eta,\beta)L}X)\right|_0
+&=-\frac{\Phi_s(\rho)}{s^2\alpha_s}.
+\tag{505.1}
+\end{aligned}
+$$
+
+No unproved sign is integrated, and no rate, cap, norm or time is rescaled.
+
+[wu]: https://arxiv.org/abs/2610.33686v1
+[X]: https://github.com/the-omega-institute/trureturing-source-theories/blob/00bb34842134603e1af7f818fe50d52e4878fc91/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md
+[IX]: https://github.com/the-omega-institute/trureturing-source-theories/blob/00bb34842134603e1af7f818fe50d52e4878fc91/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IX.md
+[real]: https://github.com/the-omega-institute/trureturing-source-theories/blob/00bb34842134603e1af7f818fe50d52e4878fc91/docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md
+
