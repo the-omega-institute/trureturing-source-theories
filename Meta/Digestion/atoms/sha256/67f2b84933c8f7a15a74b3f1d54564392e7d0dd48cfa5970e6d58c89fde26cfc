@@ -1,0 +1,65 @@
+## 1203. Attribution, verification and outstanding scope
+
+These results are `repo-derived` ordinary mathematics. [Base Definition
+2.1 and Open Problem 8.1](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md) supply the ordinary return and unrestricted
+coefficient problem; [VI §§486, 521, 525–526](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_VI.md) supply supported recovery,
+the signed global surplus balance, correlated-tail debit and benchmark
+drift. VI §§522–523 already give high-amplitude special erasure and
+conditional strict twins. Gibbs variational, Golden–Thompson, binary
+Pinsker and difference-of-projections algebra are standard tools.
+
+XXII §1190 supplies the physical head, centered tail, both actual
+marginals, channel and positive output gap. Sections 1191–1192 prove
+their own low-amplitude tracial and general coherent estimates.
+Proposition 1193.1 supplies the sharp local ratio and attaining direction.
+Theorem 1200.1 removes amplitude restrictions in the separate
+block diagonal reference class while retaining full source coherence;
+Theorem 1201.2 allows arbitrary reference coherence with a small actual
+global residual; Theorem 1202.1 globalizes the aligned-family estimate.
+None replaces the general coherent local theorem or its sharpness.
+
+In particular, [XXII Theorem 1192.1](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XXII.md#1192-general-noncommuting-perturbations-and-coherent-reference-tails)
+requires centered Hermitian $A,B$ with $\|A\|,\|B\|\le1$,
+$0<\varepsilon<1/2$, and normalized tails $(I+\varepsilon A)/(2n)$,
+$(I+\varepsilon B)/(2n)$. It sets
+$K=2+2\max(\alpha,\beta)$, $g_0=g-2K\varepsilon$,
+$b_0=|\alpha-\beta|+g\varepsilon$, $C_*=g_0-b_0^2/g$, and assumes
+$\alpha,\beta>K\varepsilon$ and $C_*>0$; coefficient-six surplus
+payment further requires $C_*>4(1+\varepsilon)/3$.
+The separate [tracial Theorem 1191.1](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XXII.md#1191-quadratic-witness-loss-on-the-inherited-balanced-tracial-tail)
+uses its specified expander perturbation, $0<\varepsilon\le1/32$,
+$\alpha,\beta\ge1/4$ and $g\ge1$. These original hypotheses remain in force.
+
+The supplied author notes are [the block-reference note](../../../replay/petz-finite-erasure/commuting-reference-author.txt)
+and [the coherent-residual note](../../../replay/petz-finite-erasure/coherent-residual-author.txt). Their independently
+approving ordinary audits are [the exponential audit](../../../replay/petz-finite-erasure/exponential-audit.txt) and
+[the geometry audit](../../../replay/petz-finite-erasure/coherent-geometry-audit.txt); the former also supplies the
+all-amplitude aligned-family argument of §1202. Their authorship and
+exact proofs remain credited to those packets. The first audit reports
+598 numerical physical fixtures, including inertia changes and benchmark
+drift; these corroborate, rather than prove, the quantified results.
+The geometry audit verifies the directed penalties and supported limits.
+Exact rational exponential certificates are displayed above.
+
+This manuscript is a single Codex editorial implementation in a
+`consensus-rnd:sshx` implementation attempt, using the Theory volume
+template. It read the fixed antecedents and the supplied independent
+audits; it did not commission another reviewer or use a new Pro response.
+Model diversity of the supplied audits is not established here. Their
+independence is the separate execution recorded in their own artifacts,
+not an editorial claim of kernel acceptance. No external priority claim
+or exhaustive literature novelty certification is made.
+
+Every strict-score statement is conditional on an actual supplied
+supported full pair with $\Delta>0$ satisfying the displayed hypotheses.
+For any such pair of score $s>6+\eta$, use $c=s$ in the applicable
+surplus bound to retain its score threshold at the recomputed output.
+No strict seed is constructed. The cap $r+1$ depends on the supplied
+head dimension, with no uniform $k(\eta)$ or decomposition for arbitrary
+strict seeds. XXII Open hypothesis 1183.1 and unrestricted $C(2)=6$
+remain open. Requests #1751's original unrestricted finite-CPTP
+retained-rank-two coefficient and Blueprint target remain outstanding;
+#1152 is a distinct specified Gibbs obstruction. Ordinary publication,
+canonical atoms, Requests supplementation, Lean/kernel formalization
+and frozen coverage are separate steps.
+

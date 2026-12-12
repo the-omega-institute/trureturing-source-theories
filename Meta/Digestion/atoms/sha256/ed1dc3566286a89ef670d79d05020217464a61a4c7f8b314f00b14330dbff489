@@ -1,0 +1,27 @@
+**lemma 1201.1 (square-root projection geometry).** For projections
+$T,P$ and $G\ge0$, put $X=T-P$, $W=T+P-I$ and
+$C_0=\|(I-T)GP\|_2^2+\|TG(I-P)\|_2^2$. Then
+
+$$
+\operatorname{Tr}G^2X^2\le2C_0.
+\tag{1201.1}
+$$
+
+Proof. The two displayed transition blocks are Hilbert–Schmidt
+orthogonal, so $C_0=\|TG-GP\|_2^2$. The identity
+$2(TG-GP)=[W,G]+XG+GX$ splits into an anti-Hermitian and a Hermitian
+term, orthogonal in the real Hilbert–Schmidt product. Expansion gives
+
+$$
+C_0=\tfrac14\|[W,G]\|_2^2+\tfrac12\operatorname{Tr}G^2X^2
+                       +\tfrac12\operatorname{Tr}XGXG.
+$$
+
+The last trace is $\|G^{1/2}XG^{1/2}\|_2^2\ge0$.
+The constant two is sharp even with $\operatorname{Tr}_E G^2=I_R/2$:
+take $G$ the projection onto a maximally entangled two-qubit vector,
+$P$ the first retained sector and $T=I-P$. Then the left side is one
+and $C_0=1/2$. Mixing $G^2$ with $I/4$ gives faithful balanced
+approximants. This is sharpness of the projection lemma, not a claim
+that this $T$ is an actual residual witness or the final window is optimal. $\square$
+

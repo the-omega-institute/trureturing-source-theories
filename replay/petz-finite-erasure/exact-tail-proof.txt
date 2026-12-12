@@ -1,0 +1,458 @@
+FINITE COHERENT PETZ TAILS: A PHYSICAL OBSTRUCTION TO GLOBALIZING THE LOCAL DEBIT CONSTANT
+12 December 2026. Independent single-worker ordinary mathematical attempt.
+Read pin: a96cb6b2dda5d2195d0cfbc398ed4807e2d0c2e1.
+
+RESULT
+
+The sharp tracial local loss/debit constant in XXII 1193 is NOT a
+nonperturbative bound over all positive centered common-qubit-marginal
+tails. An explicit faithful, genuinely coherent reference tail below has
+
+  alpha=9/10, beta=1, g=19/10,
+  (e-e_T)/delta in (1.56507138409535,1.56507138409536),
+  g/(2 alpha beta)=19/18.
+
+It also refutes the proposed universal finite-amplitude surplus transfer
+
+  [1/alpha+1/beta<3] implies F_{6,T}>=F_6                 (P)
+
+for the head-preserving one-tail-flag erasure, if the quantitative
+amplitude/floor hypotheses of XXII 1192 are removed. In this example
+1/alpha+1/beta=19/9<3, whereas
+
+  F_{6,T}-F_6 in (-0.000020482,-0.000020480).
+
+The actual original and compressed DPI losses are both positive and
+finite. The actual score decreases too, but both scores are below one.
+This is a prescribed-erasure/comparator counterexample, NOT a strict
+above-six example, NOT an all-encoder obstruction, and NOT a resolution
+of strict-class localization or C(2)=6.
+
+An analytic sharp constant for the entire retained-block-diagonal
+subclass explains the obstruction. It comes from finite conditional
+likelihood sign crossing at a rare environmental event, not from an
+uncontrolled benchmark-transport assumption. A further exact finite
+result in Section 6 distinguishes the coherent one-involution subclass,
+where the local constant DOES extend globally.
+
+1. PRIOR COMPARISON BEFORE SELECTING AND WRITING THIS RESULT
+
+All volume locators in this section refer to the read pin above in
+the-omega-institute/trureturing-source-theories, local read-only checkout
+/Users/macstudio/omega/trureturing-source-theories. HEAD was verified to
+equal the pin. source-evidence.json compares the Git blob bytes of all
+23 Ordinary Petz volumes at that pin with their local bytes; it also
+hashes the three requested predecessor proofs. No repository was written.
+
+Base Definition 2.1/Open Problem 8.1 defines the ordinary unrotated
+return, actual true loss, and unrestricted qubit coefficient-six target.
+VI 486 gives unchanged physical marginals, actual recomputation, the
+supported reverse and the zero-output-loss clause. VI 521.1 gives the
+exact signed surplus balance. VI 525 already handles correlated-tail
+debits and source-error budgets; VI 526 already shows a score change
+with zero removed entropy. None of these identities is new here.
+
+The requested continuation-dec12/petz-score-witness-budget/proof.txt
+proves the low-amplitude balanced-expander result, now XXII 1191.
+petz-coherent-paid-erasure/proof.txt proves the general coherent
+small-perturbation bound, now XXII 1192. Its sharp-ratio supplement is
+already XXII 1193: lim_{epsilon->0} sup ell_+/delta=g/(2 alpha beta).
+In particular the constant 19/18 below is inherited, not a new local
+calculation. Its theorem REQUIRES positive diagonal floors and C_*>0;
+the sufficient likelihood condition 1/alpha+1/beta<3 guarantees a small
+amplitude interval, not every positive amplitude. The present result
+does not contradict any accepted theorem.
+
+The requested petz-decoder/proof.txt is already XXII 1185--1189:
+a four-outcome filtered-tail decoder with rare retained population q,
+explicit source error and actual debit. Here the tail's retained
+population is exactly 1/2; the rare parameter is an environmental
+conditional event. No retained population collapses and that decoder's
+q-dependent estimate is not substituted for the current return.
+
+IV 367--368 and VI 511--519 supply inherited expander/source-decoder
+obstructions, conditional strict twins and collective acquisition.
+This attempt uses no expander or all-small-cap premise and claims none
+of those conclusions anew. XXII 1183.1 remains the unrestricted
+strict-excess localization question. In particular failure of (P)
+below six is not failure of that question.
+
+Targeted searches across the pinned volumes for coherent paid erasure,
+finite-amplitude loss/debit bounds, skew divergence, hockey-stick and
+rare sign-crossing terms found no assertion of the false extension (P)
+or the present exact coherent fixture. Some scalar entropy-tail bounds
+already appear in IV; the elementary Bernoulli variational method in
+Section 3 is standard and no outside-priority claim is made. The new
+scoped deliverable is the exact physical obstruction and its role in
+the proposed globalization. No Oracle, Pro, review, delegation, Lean,
+external post, formal acceptance or repository mutation was performed.
+
+2. PHYSICAL SETUP AND THE TWO CANDIDATE GLOBALIZATIONS
+
+Retained-first order R tensor E, dim R=2. Logs are natural and trace
+norms are unhalved. Let E=E_h directsum E_t with dimensions r,n.
+Let A_h,B_h>0 have trace 1-theta, 0<theta<1. Let U,S>0 on R tensor E_t
+satisfy Tr_E U=Tr_E S=n I_2, equivalently centered deviations from I.
+Set
+
+  rho=A_h directsum theta U/(2n),
+  sigma=B_h directsum theta S/(2n),
+  P=Tr_E rho, Q=Tr_E sigma, L=Q^(-1/2)P Q^(-1/2),
+  Y=sqrt(sigma)(L tensor I)sqrt(sigma),
+  e=||rho-Y||_1, Delta=D(rho||sigma)-D(P||Q).
+
+Work in the actual L eigenbasis, L=diag(1-alpha,1+beta),
+0<alpha<1, beta>0, g=alpha+beta, z=g/2. The environmental channel T
+keeps E_h and sends the whole tail to one flag f. Its Kraus operators
+are the kept-head inclusion and |f><j| for a tail basis. Their adjoint
+products sum to I_E. Thus T is CPTP on ALL environmental matrices and
+preserves the retained subsystem and its actual P,Q on every input.
+
+Put G=sqrt(S), Y_h=sqrt(B_h)(L tensor I_r)sqrt(B_h), a_h=||A_h-Y_h||_1.
+The actual input and output returns are
+
+  Y=Y_h directsum theta G(L tensor I_n)G/(2n),
+  Y_T=Y_h directsum theta L/2.                            (2.1)
+
+They are both trace-one FULL states. It is not assumed that T(Y)=Y_T.
+Exact block functional calculus and unchanged P,Q give
+
+  v=||U-G(L tensor I_n)G||_1/(2n),
+  d=D(U/(2n)||S/(2n)),
+  e=a_h+theta v, e_T=a_h+theta z,
+  ell=e-e_T=theta(v-z), delta=Delta-Delta_T=theta d,
+  Delta_T=D(A_h||B_h)-D(P||Q),
+  F_{c,T}-F_c=c delta-(e+e_T)ell.                        (2.2)
+
+As in VI 486, Delta_T>=0 and Delta_T=0 would imply e_T=0. Since
+e_T>=theta z>0, actually 0<Delta_T<=Delta<infinity. These statements
+use full normalized output DPI, not DPI on the unnormalized head with
+incorrect marginal subtraction.
+
+Two natural stronger claims would extend the prior local proof:
+
+  (Q) (v-z)_+ <= [g/(2 alpha beta)] d for all positive
+      centered U,S, at arbitrary finite amplitude;
+  (P) the likelihood condition 1/alpha+1/beta<3 alone
+      guarantees F_{6,T}>=F_6 at every amplitude.
+
+(Q) would imply (P), since e+e_T<=4. The following fixture disproves
+BOTH claims while preserving every physical dimension and quantity in
+(2.1)--(2.2). It does not disprove the weaker implication
+F_{6,T}<=0 => F_6<=0, nor any assertion restricted to strict inputs.
+
+3. EXACT SHARP NONPERTURBATIVE CONSTANT IN THE RETAINED-DIAGONAL SECTOR
+
+Lemma. Fix lambda>0, lambda!=1. There is a unique nonzero real t_lambda
+of the sign of lambda-1 satisfying
+
+  exp(t_lambda)-1=lambda t_lambda.
+
+Put kappa(lambda)=2/|t_lambda|. For arbitrary finite supported density
+operators p,s,
+
+  ||p-lambda s||_1-|1-lambda|
+       <= kappa(lambda) D(p||s).                         (3.1)
+
+This constant is sharp even on faithful binary classical distributions.
+
+Proof. The function (exp(t)-1)/t=int_0^1 exp(u t)du is strictly
+increasing from zero to infinity, so the nonzero root exists uniquely
+with the asserted sign. For lambda>1 let E be the positive spectral
+projection of p-lambda s; for lambda<1 use that of lambda s-p. Put
+x=Tr Ep, y=Tr Es. Binary measurement DPI and the scalar entropy
+variational formula give, for every real t,
+
+  D(p||s)>=d_Ber(x||y)
+     >=t x-log(1+y(exp(t)-1))
+     >=t x-y(exp(t)-1).
+
+The last step uses log(1+w)<=w, valid also for -1<w<0. At t=t_lambda
+this is t_lambda(x-lambda y). The norm excess in (3.1) is respectively
+2(x-lambda y) or 2(lambda y-x); this proves (3.1), including zero-excess
+and supported endpoints by continuity.
+
+For sharpness take k=exp(t_lambda), s=(q,1-q), p=(kq,1-kq), q>0 small.
+The rare event has the required sign and
+
+  D(p||s)=q[k log k-k+1]+O(q^2),
+  norm excess=2|k-lambda|q,
+  k log k-k+1=(k-lambda)t_lambda.
+
+Their ratio tends to 2/|t_lambda|. All entries are positive for small
+q, proving the sharp supremum without a random-search claim. QED.
+
+For retained-diagonal tails write
+
+  U=n diag(p_0,p_1), S=n diag(s_0,s_1),
+  lambda_0=1-alpha, lambda_1=1+beta,
+
+where each p_i,s_i is a normalized environmental state. No mutual
+commutation within a retained block is needed. Then (3.1) gives the
+sharp constant
+
+  (v-z)_+ <= max{kappa(1-alpha),kappa(1+beta)} d.         (3.2)
+
+Indeed v-z is half the sum of the two nonnegative norm excesses and
+d is half the sum of their entropies. Sharpness follows by varying only
+one retained conditional along the faithful binary family above and
+keeping the other conditional identical. These tails all have marginal
+I_R/2 and can be attached to physical heads with the prescribed L.
+
+For lambda=2, t_lambda is about 1.25643, so kappa(2) is about 1.59181.
+This is already larger than 19/18 at alpha=9/10,beta=1. Thus the local
+tracial constant cannot control all finite tails even in this simpler
+sector. We next make the obstruction genuinely coherent and certify
+it at a fixed finite rational point, with no limiting argument needed
+for the counterexample.
+
+4. A FULLY SPECIFIED COHERENT PHYSICAL COUNTEREXAMPLE
+
+Take r=n=2, theta=1/100, h=1/1000, eta=1/1000, and
+
+  P=diag(1/19,18/19), Q=diag(10/19,9/19),
+  L=diag(1/10,2),
+  A_R=P-I_2/200=diag(181/3800,3581/3800),
+  B_R=Q-I_2/200=diag(1981/3800,1781/3800),
+  a=diag(1-h,h), b=diag(h,1-h),
+  A_h=A_R tensor a, B_h=B_R tensor b.                   (4.1)
+
+The head is faithful, has common trace 99/100 and is reducing. In
+retained-first tail order (R0E0,R0E1,R1E0,R1E1), set
+
+  U=diag(1,1,7/100,193/100),
+  S=[[1,0,eta,0],
+     [0,1,0,-eta],
+     [eta,0,1/50,0],
+     [0,-eta,0,99/50]].                                (4.2)
+
+Exact partial traces give Tr_E U=Tr_E S=2 I_2. Both are positive.
+More explicitly, in environmental sector order their reference blocks
+are S(w,t)=[[1,t],[t,w]], with (w,t)=(1/50,eta),(99/50,-eta).
+Their determinants w-eta^2 are positive and their first diagonal entries
+are positive. The same two-by-two minor test gives
+
+  (1-99/100) I_4 < U,S < (1+99/100) I_4.                (4.3)
+
+Consequently this is also exactly U=I+epsilon A,S=I+epsilon B with
+epsilon=99/100, centered Hermitian A,B of operator norm less than one.
+Thus no positivity or centering condition is relaxed; only the prior
+small-amplitude condition has been removed in the proposed extensions.
+
+[S,L tensor I] is nonzero because eta!=0 and the retained likelihoods
+are distinct. Also [U,S]!=0, since U has different retained diagonal
+entries in both environmental sectors. This is a genuinely coherent,
+noncommuting reference/source example, despite its elementary block law.
+
+Define rho,sigma by Section 2. Their full dimension is 8=2 times 4.
+They are faithful densities and their marginals are EXACTLY the P,Q
+in (4.1); in particular their actual likelihood is exactly L. Erasure
+keeps the two-dimensional head and replaces the two-dimensional tail
+with one flag: dim E=4 -> dim E_T=3 and dim R=2 throughout. The physical
+output is a faithful six-dimensional pair. No retained filtering,
+spectral replacement, or new channel on R has been used.
+
+To evaluate the actual return with no numerical root convention, use
+the exact two-by-two identity
+
+  G(w,t)=[S(w,t)+sqrt(w-t^2) I_2]
+               /sqrt(1+w+2sqrt(w-t^2)).                 (4.4)
+
+Squaring (4.4), using Cayley--Hamilton, proves it is the positive root.
+For each sector form the ACTUAL
+
+  H(w,u,t)=diag(1,u)-G(w,t) diag(1/10,2) G(w,t),         (4.5)
+
+with u=7/100 or 193/100. Its trace is exactly 1+u-1/10-2w.
+The rare sector is positive definite (both eigenvalues positive), with
+trace 93/100. The common sector has one positive and one negative
+eigenvalue. Its norm is
+
+  sqrt((H_00-H_11)^2+4 H_01^2).
+
+Thus v is one fourth of the sum of these two exact norms. In particular
+the rare sector contributes an additional positive retained-high-
+likelihood residual: the old signed block inertia condition has failed.
+
+For the entropy let
+
+  s_+-=(1+w +- sqrt((1-w)^2+4t^2))/2,
+  q_w=(log s_+ - log s_-)/(s_+-s_-),
+  p_w=(s_+ log s_- - s_- log s_+)/(s_+-s_-).
+
+Then log S(w,t)=p_w I+q_w S(w,t). Therefore the sector's contribution
+to the unnormalized entropy is exactly
+
+  u log u -(p_w+q_w)-u(p_w+q_w w).                       (4.6)
+
+d is one fourth the sum of (4.6) over both sectors. Equations
+(4.4)--(4.6) involve only rational numbers, positive square roots and
+natural logarithms; they are the inputs to the exact replay.
+
+The head norm signs are fixed: both retained entries of the env-0
+head residual are positive and both env-1 entries are negative. Hence
+
+  a_h=(1-2h)[2-theta(1+Tr L/2)]=1975541/1000000,
+  e_T=a_h+theta(19/20)=1985041/1000000.                 (4.7)
+
+No entropy is approximated in the full gap calculation:
+
+  Delta_T=sum_i (A_R)_i log((A_R)_i/(B_R)_i)
+       +(1-theta)(1-2h)log((1-h)/h)
+       -sum_i P_i log(P_i/Q_i),
+  Delta=Delta_T+theta d.                               (4.8)
+
+The other exact quantities are those of (2.2). The replay proves the
+following strict open enclosures by rational arithmetic:
+
+  v in (0.96500008617022,0.96500008617024),
+  d in (0.00958428243124,0.00958428243125),
+  v-19/20-(19/18)d in (0.00488334360391,0.00488334360392),
+  Delta_T in (6.83277242042502,6.83277242042504),
+  Delta in (6.83286826324933,6.83286826324935),
+  F_{6,T}-F_6 in (-0.000020482,-0.000020480),
+  e^2/Delta in (0.57676851917355,0.57676851917356),
+  e_T^2/Delta_T in (0.57668945037626,0.57668945037627).
+
+This proves (Q) false and (P) false at a fixed finite faithful point.
+Both gaps are actual gaps with the original D(P||Q) subtraction.
+
+There is real benchmark drift. The tail return has trace
+theta Tr L/2=21/2000, whereas its source mass is 1/100. The full head
+return supplies the remaining mass. Computing both sides of (2.1)
+gives the retained off-diagonal entry
+
+  [M(Y)-Y_T]_{01} in
+       (-0.000002188179235323,-0.000002188179235321).
+
+Thus assuming erasure transports the benchmark would change this
+example's actual residual. The replay explicitly computes this drift.
+
+5. WHAT FAILS, DIMENSION EXTENSION, AND THE REMAINING STRICT PROBLEM
+
+The first obstruction is already visible at eta=0: in the rare
+environmental sector, the high-likelihood conditional ratio is
+(7/100)/(1/50)=7/2>2. Its residual changes sign. The reference spectrum
+is far from tracial, so Theorem 1192's signed diagonal floor and inertia
+cannot be retained. The coherent perturbation eta=1/1000 is certified
+directly, rather than justified only by unspecified continuity.
+
+In the dilute classical limit this phenomenon has the exact sharp
+constant (3.2), not the tracial local constant 1193.1. Thus a proof of
+finite strict compression cannot simply integrate the local tracial
+estimate through arbitrary positive centered reference tails. It must
+control sign-crossing entropy or exploit additional structure of actual
+strict inputs, or use another environmental channel.
+
+The counterexample is not a dimension artifact. Tensor U,S with I_m
+for any m>=1 and normalize the enlarged tail by 4m. The marginal stays
+I_2/2, both norms and entropy d stay exactly the same, and erasing the
+whole tail gives the same output. This supplies the same coherent
+obstruction for every even n=2m, with the same r=2 head and output cap
+three. Tensor factors used here are ordinary environmental spectators;
+the retained dimension and its actual marginal data never change.
+
+This is NOT an all-encoder statement: for any finite fixture the identity
+channel preserves everything, and no claim of optimal erasure is made.
+It is NOT a counterexample to six: here both original and output satisfy
+e^2<6Delta by a large margin. Nor does negative surplus gain disprove
+the implication from an output coefficient-six bound to an input bound.
+It refutes the proposed UNIVERSAL surplus-monotonicity mechanism, a
+sufficient condition used by the low-amplitude proof, not that weaker
+implication or strict-only score localization.
+
+6. AN EXACT POSITIVE FINITE-AMPLITUDE BOUND IN THE ONE-INVOLUTION SUBCLASS
+
+This records why the local attaining family alone would miss the
+obstruction. Let V be any unitary on C^n with Tr V=0, n>=2, and set
+
+  F=[[0,V],[V*,0]], U=I+aF, S=I+bF, |a|,|b|<1.
+
+Then F^2=I, Tr_E F=0, and these tails are faithful with common marginal
+I_2/2. The reference is coherent with L whenever b!=0. Write
+c_0=alpha-beta, m=1-c_0/2, z=g/2, d_0=a-b. Direct use of (4.4), or the
+two-dimensional algebra generated by F and Z_R, gives EXACTLY
+
+  v=max{|c_0|/2,sqrt(z^2+q)},
+  q=d_0^2+c_0 b d_0-alpha beta b^2,
+  d=d_Ber((1+a)/2 || (1+b)/2).                          (6.1)
+
+These formulas hold for every finite n and every amplitude in (-1,1).
+In particular, if v>z, the square-root branch is active and
+
+  v^2-z^2=q
+     <= [g^2/(4 alpha beta)](a-b)^2
+     <= [g^2/(2 alpha beta)]d.                          (6.2)
+
+The first inequality is completion of the square in b; the second is
+binary Pinsker, d>=(a-b)^2/2. Since v+z>=g in this case,
+
+  (v-z)_+ <= [g/(2 alpha beta)]d.                       (6.3)
+
+The same constant is sharp over this full finite-amplitude subclass:
+take b=c_0(a-b)/(2 alpha beta), scale a,b jointly to zero, and use the
+binary entropy's second derivative at zero. This is precisely the local
+attaining direction already credited to 1193, now with the global upper
+bound (6.2), rather than merely its local expansion.
+
+For a fixed compatible head and theta, put e_T=a_h+theta z. The SHARP
+surplus coefficient threshold over this entire one-involution subclass is
+
+  c_* = e_T g/(alpha beta).                            (6.4)
+
+To prove sufficiency, if v<=z there is no residual loss. If v>z, use
+(6.2)--(6.3) in the EXACT expression
+
+  e^2-e_T^2=2 a_h theta(v-z)+theta^2(v^2-z^2)
+       <= [e_T g/(alpha beta)] theta d.
+
+Thus c>=c_* guarantees F_{c,T}>=F_c for every a,b. If c<c_*, the same
+small-amplitude attaining direction has
+(e^2-e_T^2)/(theta d)->e_T g/(alpha beta), and so gives strict failure
+for sufficiently small positive amplitude. This proves necessity too,
+not just sufficiency. The algebraic conjugation splitting F into qubit
+sectors is only a calculation of the norm; it is not an environmental
+encoder on the retained system. The cap remains r+1 with the original
+head. At alpha=beta, b=0 is the attaining direction; nonzero b=o(a-b)
+retains genuine reference coherence and the same limiting threshold.
+
+The finite counterexample in Section 4 lies outside this special
+one-involution spectral law. Equations (6.2)--(6.4) must not be promoted
+to all centered U,S; Section 4 proves that promotion fails.
+
+7. EXACT REPLAY AND STATUS
+
+Run, with assertions enabled:
+
+  python3 -I -B replay.py
+
+The replay uses only Python's standard library, Fraction integer/rational
+arithmetic, integer square roots and outward interval bounds. Every
+operation rounds outward to a rational grid of denominator 10^60.
+For log x, reduce by powers of two into [1,2] and use
+
+  log x=2 sum_{j=0}^{79} y^(2j+1)/(2j+1)+R,
+  y=(x-1)/(x+1),
+  0<=R<=2/[161*3^161*(1-1/9)].
+
+The interval operations include all rounding error; no machine-float
+evaluation or numerical eigensolver establishes a sign. All square-root
+enclosures follow from integer isqrt inequalities. The replay verifies
+physical matrices, all centering and epsilon bounds, the full actual
+P,Q,L, the 4->3 environmental Kraus identity, actual output marginals,
+head norm signs, actual root-return blocks, both entropy gaps, the
+negative surplus, both positive finite scores and nonzero benchmark drift.
+replay-output.json retains directed endpoints, including 42-digit printed
+outward bounds. The elementary analytic proofs supply the quantified
+statements in Sections 3 and 6; the finite replay does not assert any
+global maximum outside those proved subclasses.
+
+Exploratory finite numerical checks were used only to select directions;
+they neither establish a global upper bound nor enter the certificate.
+All claims about the final finite fixture are covered by the exact replay.
+No external service or other agent was used. No Lean, extra worktree,
+repository write or post occurred. The persistent attempt directory holds
+the complete proof and replay; the required worker result envelope and
+sentinel are separately published atomically in the designated runner
+attempt directory. No temporary build/cache tree was created. The original
+strict-class environmental compression problem remains open.

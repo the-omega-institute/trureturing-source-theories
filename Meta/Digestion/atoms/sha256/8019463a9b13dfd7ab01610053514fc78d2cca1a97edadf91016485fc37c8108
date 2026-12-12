@@ -1,0 +1,65 @@
+**theorem 1201.2 (coherent erasure window).** In §1199 let $S$ be
+arbitrary. For any $t>0$ with $2b(t)\le m:=\min(\alpha,\beta)$,
+
+$$
+\begin{gathered}
+\ell_+\le2\delta/t,\\
+F_{c,T}-F_c\ge[c-2(e+e_T)/t]\delta\quad(\ell>0),\qquad
+F_{c,T}-F_c\ge c\delta\quad(\ell\le0,\ c\ge0).
+\tag{1201.2}
+\end{gathered}
+$$
+
+In particular $e\le3t/2$ suffices to preserve $F_6$ and every
+supplied strict threshold $6+\eta$. All coherence within the tail,
+arbitrary finite rank and supported singular reference limits are allowed.
+
+Proof. With $H=U-GLG$, $T=1_{(0,\infty)}(H)$ and $X=T-P$, the exact
+trace witness, without any commutation, gives
+
+$$
+v-z=2\operatorname{Tr}(U-S)X-2C,\qquad
+C=\alpha\|(I-T)GP\|_2^2+\beta\|TGQ\|_2^2.
+\tag{1201.3}
+$$
+
+Indeed $\operatorname{Tr}P(U-S)=0$, $\operatorname{Tr}SP=
+\operatorname{Tr}SQ=1/2$; expanding the two squares gives (1201.3).
+Keep both directed penalties: they need not equal compressed traces of $S$.
+Lemma 1201.1 gives $\operatorname{Tr}SX^2\le2C/m$.
+As $-I\le X\le I$, functional calculus and the scalar identity
+
+$$
+\frac{e^{tx}-1-tx}{x^2}
+=t^2\int_0^1(1-u)e^{tux}\,du\le e^t-1-t\quad(-1\le x\le1)
+$$
+
+(with its continuous value at zero) bound the exponential remainder.
+The Gibbs argument of §1200 now gives
+
+$$
+\operatorname{Tr}(U-S)X
+\le D(U\Vert S)/t+b(t)\operatorname{Tr}SX^2
+\le D(U\Vert S)/t+2b(t)C/m.
+$$
+
+Equation (1201.3) proves the tail estimate; (1199.3) proves the physical
+claims. If $\ell>0$, then $e_T<e$, so $e\le3t/2$ implies
+$e+e_T<3t$, including the endpoint. The same argument applies to all
+$c\ge6$, hence to $c=e^2/\Delta$ for a supplied strict seed.
+If $\ell\le0$, use its sign directly. Apply §1199 for singular $S$. $\square$
+
+A positive $t$ exists for every $m>0$, since $2b(t)=t+O(t^2)$.
+At $\alpha=3/4$, $\beta=3/2$ take $t=3/5$; the exact certificate
+
+$$
+e^{3/5}<1+\frac35+\frac{(3/5)^2}{2}
++\frac{(3/5)^3/6}{1-3/20}
+=\frac{1549}{850}<\frac{73}{40}
+=1+\frac35+\frac38\frac35
+$$
+
+gives $2b(3/5)<3/4$ and the sufficient actual global window $e\le9/10$.
+At zero debit $U=S$ and the conclusion is $\ell\le0$; coherent benchmark
+drift may increase the output residual, as already possible in VI §526.
+

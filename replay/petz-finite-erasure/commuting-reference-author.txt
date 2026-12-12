@@ -1,0 +1,29 @@
+Finite-amplitude environmental erasure for retained-block-diagonal references
+
+Use the physical reducing-head and equal-weight-tail setup of Theory XXII §§1190–1193. Let the retained system be a qubit. Write U,S for normalized source and reference tail densities on R tensor E, with both retained marginals I_R/2. Assume S is faithful on the tail and commutes with the actual retained likelihood L = (1-alpha)P+(1+beta)Q. Here P,Q are complementary retained spectral projections tensored with identity, 0<alpha<1 and beta>0. U may be an arbitrary density, including singular and noncommuting examples. There are no spectral floor or dimension parameters in the result. Put t=4/3 and
+ b(t)=(exp(t)-1-t)/t.
+If alpha>=t/2=2/3 and beta>=b(t), environmental erasure of the tail does not decrease e²-6 Delta. More generally, for 0<t<=4 with alpha>=t/2 and beta>=b(t), the tail residual increase over the erased benchmark is at most 2D(U||S)/t. The likelihood constraint alpha<1 means the stated sufficient region is nonempty only for t<2. In particular alpha=3/4 and beta=3/2 has strict room to choose t>4/3. This yields strictly improved surplus whenever the relative entropy debit is positive, even at large amplitudes of U or S.
+
+Let G=sqrt(S), J=I-L=alpha P-beta Q and H=U-G L G. Environmental erasure retains the head and sends the tail to one common flag. It recomputes the ordinary returned tail as L/2, since the tail marginal remains I_R/2 and the actual global retained likelihood is fixed. Its tail trace residual is (alpha+beta)/2. On the original tail H=(U-S)+G J G. Choose a projection T onto the strictly positive eigenvalues of H and write X=T-P. Let
+ A=P(I-T)P, B=Q T Q.
+Since Tr P(U-S)=Tr Q(U-S)=0 and S commutes with P,Q, direct trace-norm duality yields
+ ||H||_1-(alpha+beta)/2
+   =2[Tr X(U-S)-alpha Tr SA-beta Tr SB].                           (1)
+Indeed the trace witness is 2T-I and Tr S|J|=(alpha+beta)/2. Its losses on the +/- blocks of J are exactly 2alpha Tr SA and 2beta Tr SB.
+
+Because T,P are orthogonal projections, X² is block diagonal with entries A and B. It commutes with X, so for j>=1 the diagonal blocks of X^(2j) are A^j and B^j. The diagonal blocks of X^(2j+1) are -A^(j+1) and B^(j+1), from PXP=-A and QXQ=B. Thus the two diagonal compressions of exp(tX)-I-tX are, respectively,
+ sum_{j>=1} t^(2j) A^j/(2j)! - sum_{j>=1} t^(2j+1) A^(j+1)/(2j+1)!,
+ sum_{j>=1} t^(2j) B^j/(2j)! + sum_{j>=1} t^(2j+1) B^(j+1)/(2j+1)!.
+Pair the negative series at each power A^j with the even series, for j>=2. The coefficient is t^(2j-1)(t/(2j)-1)/(2j-1)!, nonpositive for t<=4. The P block is therefore at most (t²/2)A. On Q use 0<=B<=I and B^j<=B to bound the Q block by (exp(t)-1-t)B. Both bounds hold as operator inequalities on the indicated compressions. As S is block diagonal, this proves
+ Tr S(exp(tX)-I-tX) <= (t²/2) Tr SA+(exp(t)-1-t) Tr SB.             (2)
+
+The Gibbs variational formula and Golden–Thompson give
+ t Tr UX <= D(U||S)+log Tr exp(log S+tX)
+          <= D(U||S)+log Tr S exp(tX).
+Since log z<=z-1 and Tr S=1, (2) implies
+ Tr X(U-S) <= D(U||S)/t+(t/2) Tr SA+b(t) Tr SB.
+Insert this into (1) to prove the tail estimate. Singular reference states at finite loss are included by adding a vanishing maximally mixed reference, preserving the retained marginal and commutation. Their logarithmic term converges on the support of S if the source is supported there. All norms and benchmark terms converge as well.
+
+For a common physical tail weight theta, both joint states are direct sums with the unchanged head. Therefore their total entropy debit is exactly delta=theta D(U||S), since erasure removes the tail contribution and leaves the two retained marginals fixed. The positive part of the score loss is at most 2delta/t. Both global residuals are bounded by two, since each actual Petz return has trace one. Hence e_T²-6Delta_T minus e²-6Delta is at least (6-8/t)delta. Any strictly above-six input in this class transfers to cap dim(E_head)+1. The output has positive entropy gap for nonzero tail weight, since its residual is at least theta(alpha+beta)/2 and exact DPI equality entails exact ordinary recovery. All pairs have their actual ordinary returns recomputed. A finite-dimensional exact physical family for alpha=3/4, beta=3/2 is obtained with global reference Q_ret=diag(2/3,1/3), source P_ret=diag(1/6,5/6), common tail weight 0<theta<1/3, and a product head with the compensating retained marginals.
+
+Reference and scope. The low-amplitude accepted §1192 theorem includes coherent reference sectors. The present separate block-diagonal class allows unbounded relative amplitude, arbitrary ranks and no spectral floor. Its proof uses explicitly the asymmetric likelihood deficits, the diagonal compressions of the difference-of-projections exponential and the actual Gibbs cost. The condition on beta satisfies b(4/3)<3/2 by exp(4/3)<13/3. For example, exp(4/3)<4 follows from exp(2/3)<2, proved by 1+x+sum_{k>=2}x^k/(2·3^(k-2))<2 for x=2/3. This is a region of surplus transfer, with the unrestricted coefficient C(2) and dimension bound for all strict seeds still open.

@@ -1,0 +1,18 @@
+# Ordinary Petz marginal noise and boundary testing, continuation XXIII
+
+> This reference manuscript uses `generic-v1`. Published bytes are append-only;
+> corrections and additions follow the terminal append anchor. Ordinary proofs
+> and finite certificates here are separate from Lean/kernel and frozen coverage.
+
+This volume continues the score-paid-erasure results of
+[XXII §§1190–1193](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XXII.md#1190-score-paid-erasure-physical-setup-and-a-signed-block-estimate).
+All antecedent comparisons are fixed at Theory
+[`a96cb6b2dda5d2195d0cfbc398ed4807e2d0c2e1`](https://github.com/the-omega-institute/trureturing-source-theories/tree/a96cb6b2dda5d2195d0cfbc398ed4807e2d0c2e1/docs/develop/theory).
+XXII already contains the distinct §§1194–1198; numbering continues at 1199.
+The new results treat unrestricted tail amplitudes with a block diagonal
+reference, arbitrary coherent references at small actual global residual,
+and one aligned coherent family at all amplitudes. They also give the sharp
+retained-diagonal constants, an exact coherent finite counterexample to two
+proposed globalizations, and the sharp fixed-head aligned threshold.
+They change no earlier theorem.
+

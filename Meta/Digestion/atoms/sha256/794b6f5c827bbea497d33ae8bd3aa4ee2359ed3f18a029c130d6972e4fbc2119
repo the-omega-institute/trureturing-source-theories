@@ -1,0 +1,42 @@
+**lemma 1204.1 (sharp conditional likelihood excess).** Fix
+$\lambda>0$, $\lambda\ne1$. Let $t_\lambda\ne0$ be the unique root
+of $e^t-1=\lambda t$, and put $\kappa(\lambda)=2/|t_\lambda|$.
+For every finite supported pair of density operators $u,s$ of finite entropy,
+
+$$
+\|u-\lambda s\|_1-|1-\lambda|
+\le\kappa(\lambda)D(u\Vert s).
+\tag{1204.1}
+$$
+
+The constant is sharp even among faithful classical binary pairs.
+
+Proof. The function $(e^t-1)/t=\int_0^1e^{xt}\,dx$ is strictly increasing
+from zero to infinity, with value one at zero. This proves existence,
+uniqueness and $\operatorname{sign}t_\lambda=\operatorname{sign}(\lambda-1)$.
+If $\lambda>1$ let $E$ be the positive spectral projection of
+$u-\lambda s$; if $\lambda<1$, use that of $\lambda s-u$.
+Set $x=\operatorname{Tr}Eu$, $y=\operatorname{Tr}Es$.
+Binary measurement DPI and the scalar variational formula give
+
+$$
+D(u\Vert s)\ge d_{\rm Ber}(x\Vert y)
+\ge tx-\log(1+y(e^t-1))\ge tx-y(e^t-1).
+$$
+
+At $t=t_\lambda$ this is $t_\lambda(x-\lambda y)$.
+The norm excess is $2(x-\lambda y)$ for $\lambda>1$ and
+$2(\lambda y-x)$ for $\lambda<1$, proving (1204.1).
+Supported endpoints follow by continuity. For sharpness put
+$K=e^{t_\lambda}$, $s=(q,1-q)$, $u=(Kq,1-Kq)$ and $q\downarrow0$.
+The rare event has the required sign, and
+
+$$
+D(u\Vert s)=q(K\log K-K+1)+O(q^2),\qquad
+\text{norm excess}=2|K-\lambda|q,
+\quad K\log K-K+1=(K-\lambda)t_\lambda.
+$$
+
+All entries are positive for small $q$ and the ratio tends to
+$2/|t_\lambda|$. $\square$
+

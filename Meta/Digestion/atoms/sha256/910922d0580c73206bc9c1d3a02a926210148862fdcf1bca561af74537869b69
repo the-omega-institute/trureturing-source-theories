@@ -1,0 +1,78 @@
+## 1199. Physical one-flag erasure and the exact global budget
+
+Use finite spaces, natural logarithms, full unhalved trace norms and
+supported logarithms/inverses. For a supported pair of densities write
+
+$$
+p=\operatorname{Tr}_E\rho,\quad q=\operatorname{Tr}_E\sigma,\quad
+L=q^{-1/2}pq^{-1/2},\quad Y=\sqrt\sigma(L\otimes I_E)\sqrt\sigma,
+\quad e=\|\rho-Y\|_1,\quad
+\Delta=D(\rho\Vert\sigma)-D(p\Vert q).
+\tag{1199.1}
+$$
+
+The hypotheses inherited from XXII §1190 are a common reducing
+environmental split $E=E_h\oplus E_t$, $r=\dim E_h\ge1$,
+$n=\dim E_t\ge1$, $0<\theta<1$, and
+
+$$
+\rho=A_h\oplus\theta U,\qquad \sigma=B_h\oplus\theta S,\qquad
+\operatorname{Tr}A_h=\operatorname{Tr}B_h=1-\theta,\qquad
+\operatorname{Tr}_{E_t}U=\operatorname{Tr}_{E_t}S=I_R/2.
+\tag{1199.2}
+$$
+
+Here $R=\mathbb C^2$, $U,S$ are normalized densities,
+$\operatorname{supp}A_h\subseteq\operatorname{supp}B_h$,
+$D(U\Vert S)<\infty$, and the head may be correlated, singular and
+noncommuting. There is no coherence across the reducing split. Both
+actual retained states are faithful. In the actual likelihood eigenbasis
+write $L=(1-\alpha)P+(1+\beta)Q$, where $P,Q$ are complementary
+rank-one retained projections, $0<\alpha<1$, $\beta>0$, and $g=\alpha+\beta$.
+Retained operators are lifted by environmental identities when required.
+This change of coordinates is not an encoder on $R$.
+
+The environmental channel $\mathcal T$ keeps $E_h$ and sends the entire
+tail to one orthogonal flag. Its Kraus operators are the kept-head
+inclusion and $|f\rangle\langle j|$ for an orthonormal tail basis.
+Their adjoint products sum to $I_E$, defining a CPTP map on all matrices,
+including cross-summand matrices. Put $M=\mathrm{id}_R\otimes\mathcal T$.
+Both actual global marginals $p,q$ are unchanged, so the actual $L$ is
+unchanged. Recompute $Y_T=\sqrt{M\sigma}(L\otimes I)\sqrt{M\sigma}$,
+$e_T=\|M\rho-Y_T\|_1$ and the true $\Delta_T$ with the same $D(p\Vert q)$.
+
+With $G=\sqrt S$, $Y_h=\sqrt{B_h}L\sqrt{B_h}$,
+$a_h=\|A_h-Y_h\|_1$, $v=\|U-GLG\|_1$ and $z=g/2$, the exact identities are
+
+$$
+\begin{gathered}
+Y=Y_h\oplus\theta GLG,\qquad Y_T=Y_h\oplus\theta L/2,\\
+e=a_h+\theta v,\qquad e_T=a_h+\theta z,\qquad
+\ell=e-e_T=\theta(v-z),\\
+\Delta_T=D(A_h\Vert B_h)-D(p\Vert q),\qquad
+\delta=\Delta-\Delta_T=\theta D(U\Vert S),\\
+F_{c,T}-F_c=c\delta-(e+e_T)\ell,\qquad F_c=e^2-c\Delta.
+\tag{1199.3}
+\end{gathered}
+$$
+
+Direct-sum logarithms prove the entropy identities, using the ordinary
+trace formula on equal-trace head blocks. DPI for the full normalized
+output gives $\Delta_T\ge0$; its equality case gives exact ordinary
+recovery. Since $e_T\ge\theta g/2>0$, in fact $\Delta_T>0$.
+The full returns have trace $\operatorname{Tr}qL=1$, so $e,e_T\le2$.
+The source tail mass is $\theta$, while each return tail mass is
+$\theta\operatorname{Tr}L/2$, generally different. Head returns supply
+the remaining normalization. No identity $M(Y)=Y_T$ is assumed.
+The output environment has dimension $r+1$.
+
+All results below allow singular $U$. An estimate proved first for
+faithful $S$ extends at finite entropy by
+$S_\varepsilon=(1-\varepsilon)S+\varepsilon I/(2n)$, with $U$ fixed.
+This preserves both centered marginals, the fixed head and actual $L$,
+and any retained block diagonality. On $\operatorname{supp}S$ its
+logarithm converges to $\log S$ in the eigenbasis of $S$; finite entropy
+places $U$ on that support. Thus $D(U\Vert S_\varepsilon)\to D(U\Vert S)$,
+and square roots and trace norms converge. Apply the final estimates
+before taking the limit; no continuity of a spectral witness is needed.
+

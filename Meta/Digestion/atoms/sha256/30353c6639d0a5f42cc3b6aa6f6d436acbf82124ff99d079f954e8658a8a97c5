@@ -1,0 +1,43 @@
+## 1207. Exact-tail provenance and verification boundary
+
+The sharp bound, rational coherent fixture and fixed-head threshold
+are credited to the supplied [exact-tail proof](../../../replay/petz-finite-erasure/exact-tail-proof.txt), with its
+unchanged [replay.py](../../../replay/petz-finite-erasure/replay.py) and
+[replay-output.json](../../../replay/petz-finite-erasure/replay-output.json). The aligned all-amplitude
+bound was also independently supplied in `petz-exponential-audit/audit.txt`
+and is already consolidated in §1202. The exact-tail packet's sharp fixed-head threshold is the only
+additional aligned claim here.
+The local constant, optimizer, physical compatible heads and global
+budget retain their XXII §1193 and VI/XXII attributions. The elementary
+binary variational argument is standard. All additions are
+`repo-derived`; no external priority claim is made.
+
+For the finite fixture, from the repository root run
+`python3 -I -B replay/petz-finite-erasure/replay.py` with assertions
+enabled. It uses `Fraction`, integer square roots and outward rounding
+to the rational grid $10^{-60}$. For a logarithm, reduce to $x\in[1,2]$,
+set $y=(x-1)/(x+1)$ and use the 80-term series
+
+$$
+\log x=2\sum_{j=0}^{79}\frac{y^{2j+1}}{2j+1}+R,\qquad
+0\le R\le\frac{2}{161\,3^{161}(1-1/9)}.
+$$
+
+Integer square-root bounds and all arithmetic round outward; decimal
+printing also rounds outward. This certifies the physical matrices,
+centered marginals, amplitude bounds, actual likelihood, Kraus map,
+both true gaps, the surplus sign and drift. The editorial rerun passed
+and reproduced the supplied output JSON exactly. The analytic proofs
+establish the quantified sharp results; this finite replay does not
+prove a global optimum outside those subclasses. The independent
+[finite-erasure audit](../../../replay/petz-finite-erasure/finite-erasure-audit.txt) records APPROVE with no required
+correction; the owner accepted its inclusion for this publication. The
+publication worker reran the unchanged portable certificate and checked
+every displayed strict enclosure against the resulting rational bounds.
+
+No unrestricted above-six seed, head-independent cap, all-encoder
+obstruction, solution of XXII Open hypothesis 1183.1 or $C(2)=6$ follows.
+The original Requests #1751 coefficient/Blueprint target remains open,
+as do Lean/kernel formalization and frozen coverage. The negative
+surplus fixture does not contradict any accepted low-amplitude theorem.
+
