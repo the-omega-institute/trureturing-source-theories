@@ -1,0 +1,76 @@
+**theorem 1285.1 (exact symmetry pressure and all-axes separation).** Suppose a compact group preserves the joint reference and trial witness and acts irreducibly on the retained space with equivariant physical partial trace. The ordinary Petz pressure equals the joint Gibbs pressure with the centered witness and is at most $t^2/2$. An actual faithful two-qubit source with a Bell residual sign has this pressure bound at its canonical tilt, while both sufficient sector tests of §1280 fail in every retained basis.
+
+Proof. Twirling maximizers fixes their actual marginal. The explicit Bell computation keeps the ordinary return and the residual-sign tilt.
+
+```text
+Irreducible retained symmetry and a physical limitation of sector tests
+
+In Theory XXIV §§1276 and 1280 use the supported partial trace,
+ordinary reference recovery and tilted witness notation. Suppose a
+compact group acts on the joint reference support S by unitaries U_g
+and on the retained space by an irreducible unitary representation
+V_g, with T(U_g x U_g*)=V_g T(x) V_g*. Suppose sigma and a Hermitian
+contraction W are invariant under U_g. Then Q=I/d and
+R_sigma*(W)=Tr(sigma W) I. Put H=W-Tr(sigma W)I. The full physical
+zero-penalty pressure has the exact value
+    max_x {t Tr xH - D(x||sigma)+D(Tx||Q)}
+             = log Tr exp(log sigma+tH) <= t^2/2
+for every real t. This uses the original ordinary benchmark.
+
+Proof. Schur's lemma applied to T(sigma) gives Q=I/d.
+The supported Petz formula and equivariance of T* give
+R_sigma(V_g A V_g*)=U_g R_sigma(A) U_g*. Thus its adjoint
+maps the invariant W to a retained scalar, and pairing with Q
+shows that the scalar is Tr sigma W. The source objective is
+concave by the relative-entropy Jensen gap and data processing.
+It is also invariant, so twirling a maximizing source cannot
+decrease its value. The twirled source has marginal Q. The
+unconstrained Gibbs source for tH and sigma is invariant under
+U_g and therefore also has this marginal, so it attains the
+usual Gibbs variational value. Golden–Thompson bounds that
+partition above by Tr sigma exp(tH). The spectral law of H
+under sigma is centered and has range length at most 2.
+Its exponentially tilted variance is at most 1, and integrating
+this twice proves the stated upper bound. The same argument
+with -(epsilon)D(x||sigma) gives the exact positive-penalty
+pressure a log Tr exp(log sigma+tH/a), a=1+epsilon.
+
+The two tests of §1280 can fail simultaneously in EVERY retained
+basis even for actual residual-sign inputs with a faithful
+maximizer and the preceding exact upper bound. Take two qubits
+and sigma=I/4. Let B be the projection onto the maximally
+entangled unit vector (|00>+|11>)/sqrt(2), W=2B-I, and
+H=2B-I/2. For 0<k<=1/4 take rho=I/4+kH. It is faithful, has
+P=Q=I/2, and R_sigma(P)=sigma. Its genuine residual sign is W,
+since H has eigenvalues 3/2 and -1/2 of multiplicities one and
+three. The actual error is e=3k, so the standard tilt e/3=k.
+Under all U tensor conjugate(U) this reference and witness are
+invariant and the retained action is irreducible. Hence the exact
+pressure at the actual tilt is
+    V(k)=log[(e^(3k/2)+3e^(-k/2))/4] <= k^2/2.
+
+In each retained orthonormal basis use the conjugate environment
+basis. The same Bell form shows that K=-log(2)I+kH has sector
+Gibbs values v_0=v_1=log cosh(k/2). Its cross block has norm k,
+and the two normalized sector Gibbs laws have fidelity
+f=sech(k/2). These quantities hold in every retained basis,
+including all complex axes. At equal v_i the crude upper bound
+of §1280 equals v_0+k, so it exceeds 3k^2/2 for k<=1/4.
+The corresponding fidelity upper bound equals
+v_0+log cosh(k)+sech(k/2)tanh(k). It also exceeds 3k^2/2 on
+0<k<=1/4. For example cosh(k/2)<4/3 so sech(k/2)>3/4, and
+tanh(k) >= k-k^3/3 >= (47/48)k. The elementary tanh bound
+follows from tanh(k)<=k and the differential identity
+(tanh k)'=1-tanh^2(k). Thus the fidelity term alone is larger
+than (47/64)k>3k^2/2. Both margins therefore fail even when
+one is allowed to optimize over all retained axes.
+
+This is a strict physical separation between the sector
+certificates and actual pressure control. It does not give
+a counterexample to coefficient six. It exhibits a regime
+where the fixed-point or symmetry information complements
+the cross-sector tests.
+```
+
+$\square$
+
