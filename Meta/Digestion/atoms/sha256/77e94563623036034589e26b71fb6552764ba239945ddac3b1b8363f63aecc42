@@ -1,0 +1,378 @@
+**theorem 235.1 (exact centered values at a single translation/reflection hub).** For the physical offline game and the single-hub controller defined below, the exact value uses the shortest odd reflection return with its genuine original duration $r$. If there is no such return, $V=\max(\mu,\rho)$. If it exists, $V=\max(\mu,\sup_{a+b\in A}(H(a,b)+r\rho)/(a+b+r))$. All four independently prescribed/free Alice and Bob start conventions have this same limit. The exact algorithm includes the cutoff boundary and closed onset.
+
+Proof and full specification, in the author’s notation:
+
+```text
+Choose p,q,R>0, W=2R >= L=p+q, and p/q irrational. Rewards t_P,t_N,rho
+are arbitrary real numbers. Let I=[-R,R] and C(x)=clip_I(x). There are
+exactly the following three physical 2-by-2 matrices, with row = Bob
+source and column = Bob destination:
+
+ Q(d,t) = [[t+d/2,   t+d/2+R],
+           [t-d/2+R, t-d/2  ]],
+ P=Q(p,t_P),   N=Q(-q,t_N),
+ J=[[rho+R,rho],[rho,rho+R]].                              (1)
+
+Bob's graph has both states and all four transitions, including loops.
+Every original Alice edge has duration ONE. Alice fixes her whole legal
+edge word before Bob minimizes over his whole responding walk. Both
+terminal vertices are free. Alice's initial vertex and Bob's initial
+vertex may independently be prescribed or free.
+
+Alice's graph is the union of subgraphs G_T and G_J with vertex sets
+V_T,V_J such that V_T intersect V_J={o}. There are no other vertices or
+edges. Every edge of G_J is labelled J. Every directed translation
+position of G_T carries both labels P and N; their physical parallel
+identities may be retained and their multiplicities need not matter for
+maximization. Both subgraphs are strongly connected and have at least
+one edge, and their union is primitive. In particular G_T has a positive
+length closed walk based at o and G_J has a directed cycle. These are
+finite, checkable hypotheses on a supplied decomposition. The common
+vertex o is called the hub.
+
+Let
+
+ A={k>=0: there is a length-k G_T walk from o to o}; 0 belongs to A,
+ lambda=(q*t_P+p*t_N)/L,   h=(t_P-t_N)/L,
+ mu=max(lambda,t_P-p/2,t_N-q/2),
+ C_*=|h|W if |h|<=1/2, and C_*=W/2 otherwise.              (2)
+
+If G_J has an odd length closed walk based at o, let r be its shortest
+such length. Otherwise write r=absent. All r reflection edges remain
+present in every construction below.
+
+For integers a,b>=0, k=a+b in A, and D=ap-bq, set
+
+ H(a,b)=k*lambda+h*D-(|D|-W)_+/2,
+ B_r(a,b)=H(a,b)+r*rho,   (u)_+=max(u,0).                (3)
+
+THEOREM. Under these hypotheses the optimized original scores A_n
+satisfy A_n/n -> V for all four prescribed/free-start conventions, with
+the same value. If r is absent, then
+
+ V=max(mu,rho).                                          (4)
+
+If r exists, then
+
+ V=max(mu, sup_{a,b>=0, a+b in A} B_r(a,b)/(a+b+r)).       (5)
+
+In particular the supremum includes a=b=0 and hence includes rho.
+For represented p,q,R,t_P,t_N,rho in K=Q(sqrt(2)), V belongs to K and a
+terminating exact algorithm computes V and decides every comparison
+V<z, V<=z, V=z, V>=z, V>z for represented z in K.
+
+More explicitly, when r exists put
+
+ M=r*(rho-mu)+C_*.                                       (6)
+
+If M<=0, V=mu, including equality. If M>0, V>mu, a maximizing count
+pair exists, and an eventually periodic actual Alice word attains V
+from every allowed start. Find any strict excess witness
+
+ eta=B_r(a,b)/(k+r)-mu>0;
+
+then it suffices to test all pairs with k in A and
+
+ k+r <= M/eta.                                          (7)
+
+The boundary in (7) is INCLUDED. Neither (4) nor the M<=0 branch asserts
+periodic attainment of the translation baseline.
+
+For the requested intermediate tilt, 0<|h|<1/2, mu=lambda and the exact
+closed onset criterion is
+
+ V=lambda  iff  rho <= lambda-|h|W/r,
+ V>lambda  iff  rho >  lambda-|h|W/r,                    (8)
+
+when r exists. This displays the dependence on the original reflection
+clock explicitly.
+
+3. LITERAL ROW CALCULUS, BOTH STARTS AND BOTH ORIENTATIONS
+
+For a finite incoming row U=(m+x/2,m-x/2) with x in I, direct column
+minima in (1) give
+
+ P,N: x'=C(x+d), m'-m=t_d-|x+d-C(x+d)|/2;
+ J:   x'=-x,     m'-m=rho.                              (9)
+
+The terminal payoff is m-|x|/2, not the center m. These equations also
+hold at every guard equality; a strict clip alone pays an overshoot.
+Free Bob start is (0,0), so (9) applies from time zero. A singular
+prescribed start is NOT substituted into the finite-row formulas.
+
+For each fixed nonempty Alice word, replacing just the first edge of a
+free-start minimizing Bob walk by the edge from the prescribed Bob
+vertex to the same first destination proves
+
+ 0 <= F_fixed(w)-F_free(w) <= D_0=R+max(p,q).              (10)
+
+All replacements are legal since Bob's graph is complete. The row-entry
+differences in (1) prove this bound. Thus it is uniform over all words,
+including restricted languages and words with arbitrary clipping.
+
+For two finite rows U,V, if ||U-V||_infinity<=c then
+V-c*1 <= U <= V+c*1 componentwise. The actual min-plus maps preserve
+these inequalities through any whole word. Their terminal minima
+therefore differ by at most c, uniformly in its length. Consequently
+computing a period from any fixed virtual row does not restart Bob:
+the SAME infinite physical word has the same rate from the actual
+zero row. A prescribed Alice start reaches its desired starting vertex
+by a fixed legal connector; its resulting finite row is compared in
+exactly this way. The bounded connector time is retained and does not
+change the limiting rate. Equation (10) handles prescribed Bob starts.
+
+For explicit orientation bookkeeping let sigma=(-1)^(number of J edges
+already read), and y=sigma*x. A J edge changes sigma to -sigma and x to
+-x, and hence fixes y. A translation changes y by sigma*d minus its
+signed overshoot. A J-only return of even length fixes x, and one of
+odd length sends x to -x; its center gain is exactly its length times
+rho. Thus both orientation sheets are retained. We do not replace an
+odd return by an orientation-preserving action, and never identify the
+original r edges with one unit of time.
+
+4. TWO TRANSLATION LEMMAS
+
+For a translation word of length k with counts a,b, input phase x,
+output phase y, and total absolute overshoot S, the center gain is
+k*lambda+hD-S/2. Telescoping the signed overshoots gives
+
+ S>=|D-(y-x)|>=(|D|-W)_+.
+
+Hence its center gain is at most H(a,b). In particular, for every
+incoming phase in I and every legal translation-only path, not
+necessarily based at o,
+
+ center gain <= k*mu+C_*.                               (11)
+
+For |h|<=1/2, mu=lambda and
+hD-(|D|-W)_+/2 <= |h|W.
+For h>1/2 put c=h-1/2. Then mu=lambda+c*p, and
+
+ k*(lambda-mu)+hD-(|D|-W)_+/2
+ =-c*L*b + [D-(|D|-W)_+]/2 <= W/2.
+
+For h<-1/2 reflect D and interchange p,q and a,b. This proves (11)
+for all rewards, including h=+/-1/2 and all closed contacts.
+
+We also need exact attainment of the allowance H(a,b) as a reflected
+block rate on ANY prescribed length-k skeleton. The intervals
+[-R,R-p] and [q-R,R] cover I because W>=p+q. While both letter types
+remain, choose one that does not clip. Once one type is exhausted the
+tail is monotone. From input x this construction ends at C(x+D) with
+absolute overshoot exactly dist(x+D,I). Both labels are available at
+each prescribed skeleton position. All choices use the computed score
+row of the word being constructed, never Bob's realized state.
+
+If |D|<=W, start virtually at x_0=-R for D>=0 or x_0=R for D<0.
+The construction is uncut throughout, ending at x_0+D. If u is its
+letter order, then after an odd reflection return the reverse LETTER
+order reverse(u), on the SAME directed translation skeleton, traverses
+the negatives of the preceding phases in reverse order. The next odd
+reflection return closes the phase at x_0. No reverse graph edge is
+needed: the skeleton is again the given o-to-o walk, and each position
+admits either letter. Each half has center gain
+
+ k*lambda+hD+r*rho = B_r(a,b).
+
+The total duration of this physical period is 2(k+r).
+
+If D>W, start virtually at -R and use the same ordering construction.
+It ends at R and pays absolute overshoot D-W. An odd reflection return
+brings it back to -R. This physical period has gain B_r(a,b) and duration
+k+r. If D<-W start at R instead; the argument is identical with the
+signs reversed. The cases D=+/-W remain in the uncut construction.
+The case k=0 is simply an odd J-only closed walk, repeated twice if
+needed. These arguments prove physical attainment of every rate in
+(5), using (9)--(10) to transfer virtual rows to actual starts.
+
+5. LOWER BASELINES AND THE UPPER BOUND FOR EVERY WHOLE WORD
+
+A translation cycle can be followed forever with all P labels. After
+a bounded prefix its phase is R and its gain per original edge is
+t_P-p/2. All N labels give t_N-q/2. For lambda, follow the cycle with
+the uncut rotation on the band [-L/2,L/2): at phase x choose P when
+x<L/2-p and N otherwise. Its phase update is addition of p modulo L,
+with no clipping in I. Its center gain over k steps is
+k*lambda+h*(x_k-x_0), so the terminal correction is bounded at every
+native horizon. These constructions give all three terms of mu.
+Every J cycle gives rate rho. Connectors and (10) transfer these lower
+bounds to every start convention. The physical block constructions
+in Section 4 supply every remaining lower rate in (5).
+
+For the upper bound consider ANY original Alice word and its actual
+finite-row trajectory from zero. An edge-type change can occur only
+at the hub. The prefix before the first hub visit and the suffix
+after the last hub visit are each entirely of one edge type. Their
+translation gains satisfy (11), and their reflection gains equal
+their lengths times rho. If there is no hub visit the entire word is
+of one type and the same bounds suffice.
+
+The middle hub-to-hub path decomposes at visits to o into excursions
+entirely in G_T or entirely in G_J. Remove, just for accounting, all
+even-length J excursions. Each such excursion acts as the identity
+on x, adds its exact original length times rho to m, and retains that
+many units in the total duration. Removing it permits concatenation
+of adjacent T excursions without changing their phases or gains.
+
+If there is no odd J return, all remaining T pieces concatenate into
+one legal T word based at o. Equation (11) bounds its gain by its
+length times mu plus C_*. Every removed J edge contributes rho. The
+two boundary pieces contribute at most another 2C_* beyond their
+lengths times max(mu,rho). The terminal correction is nonpositive.
+Thus the whole payoff is at most n*max(mu,rho)+3C_*, proving (4).
+
+Suppose an odd return exists, and let V_* be the right side of (5).
+Then V_*>=mu and V_*>=rho, the latter using k=0. After accounting for
+even J excursions as above, group the remaining translations before
+each odd J excursion into one T closed walk of length k in A. If its
+counts are a,b and the following odd J excursion has length ell, its
+center gain is at most
+
+ H(a,b)+ell*rho
+ =B_r(a,b)+(ell-r)*rho
+ <=(k+r)*V_*+(ell-r)*V_*=(k+ell)*V_*.                    (12)
+
+Here ell>=r by the definition of the shortest odd return. This is the
+only replacement inequality needed for longer odd returns; it retains
+their ORIGINAL lengths. Any remaining trailing T word satisfies
+(11). All even J contributions are at most their lengths times V_*.
+The initial and final pure-type pieces are bounded as before. Therefore
+
+ F(w)<=n*V_*+3C_*                                      (13)
+
+for every original word from a free Bob start, irrespective of its
+clips, phases, orientation sheet, beginning or ending position. The
+constant is uniform in Alice's initial vertex. Prescribed Bob starts
+add at most D_0 by (10).
+
+Together with the lower constructions this proves the claimed value
+formula. More explicitly, in the strict branch Section 6 supplies a
+maximizing actual period, giving a lower bound nV-O(1) at EVERY large
+horizon, including unfinished periods. In the other branches one of
+the baseline constructions does the same. Thus the optimized limits,
+not merely selected subsequential rates, exist and equal V.
+
+6. EXACT TERMINATION, THE CUTOFF BOUNDARY, AND CLOSED ONSET
+
+First decide whether an odd J return exists by reachability in the
+finite parity graph (v,epsilon), where every J edge changes epsilon.
+A shortest path from (o,0) to (o,1) gives r; if it exists,
+r<=2|V_J|-1. Its physical edge identities are preserved. Membership
+k in A is decidable by the k-th Boolean power of the T adjacency
+matrix, or by length-indexed reachability. No finite-state hypothesis
+on the phases is involved.
+
+For r present, (11) gives the uniform count excess bound
+
+ E(a,b):=B_r(a,b)-(k+r)*mu <= r*(rho-mu)+C_*=M.           (14)
+
+If M<=0, every count-block rate is at most mu. Moreover rho<=mu, so
+(5) gives V=mu even at M=0.
+
+If M>0 a strict excess witness ALWAYS exists, as follows. Choose a
+positive T closed-walk length d at o; all k=j*d belong to A. When
+0<|h|<=1/2, mu=lambda, and the rotation residues
+(-j*d*q) modulo L are dense, because q/L is irrational. For arbitrarily
+large j one can choose an integer a such that D=aL-kq approaches
+sign(h)*W from INSIDE [-W,W]. Since a=k*q/L+O(1) and 0<q/L<1, these
+choices satisfy 0<=a<=k for large j; let b=k-a. Their translation
+excess hD approaches C_*, and E(a,b) approaches M>0. When h=0, M>0
+means rho>lambda and k=0 itself is a strict witness. When h>1/2 choose
+all P for sufficiently large k=j*d with kp>=W: the equality case of
+the displayed identity in Section 4 gives translation excess exactly
+W/2=C_*. When h<-1/2 use all N. This proves witness existence for
+ALL rewards, without an unproved search-termination assumption.
+
+Enumerate k in A and its count pairs until eta=E/(k+r)>0 is found.
+For every pair with k+r>M/eta, (14) gives E/(k+r)<eta. Consequently
+all possible maximizing pairs occur in the finite INCLUDED range
+(7). Evaluate their exact rates and take the largest, along with mu.
+This proves attainment and the strict-branch period assertion. It
+also shows why no strict inequality is allowed at the cutoff.
+
+For K=Q(sqrt(2)), arithmetic and signs are exact using rational pairs
+and rational square comparisons. The parity search and the finite
+length/count enumeration terminate. Formula (7) can be implemented
+by comparing the field elements (k+r)*eta and M, retaining equality;
+no floating-point floor is required. The output is a field element
+and all five closed/open comparisons with z are exact. If r is absent,
+(4) already gives finite exact output. Equation (8) follows at once
+from (6), mu=lambda and C_*=|h|W. In particular the critical equality
+is NOT resolved by numerical sampling or a one-sided strict test.
+
+7. AN EXPLICIT NEW EXACT SLICE OUTSIDE THE TWO ACCEPTED CLASSES
+
+Let s=sqrt(2), and set
+
+ p=s, q=1, R=5/4, W=5/2>L=s+1,
+ t_P=s/4, t_N=-1/4, rho=0.
+
+Alice has vertices o,u,v. At o place the two translation loops P,N.
+The only other edges are J edges o->u, u->v, v->o. This is a primitive
+controller: it is strongly connected and has a loop. The actual
+matrices are
+
+ P=[[3s/4, 5/4+3s/4], [5/4-s/4,-s/4]],
+ N=[[-3/4,1/2],[3/2,1/4]],
+ J=[[5/4,0],[0,5/4]].                                   (15)
+
+Here A is all nonnegative integers, r=3, lambda=mu=0, h=1/4,
+C_*=M=5/8. The theorem gives
+
+                 V=1/4-sqrt(2)/10.                    (16)
+
+For a direct finite verification of its maximization, the pairs with
+k<=2 have the following rates B_3/(k+3):
+
+ k   a   b       exact rate
+ 0   0   0       0
+ 1   1   0       s/16
+ 1   0   1       -1/16
+ 2   2   0       1/4-s/10
+ 2   1   1       (s-1)/20
+ 2   0   2       -1/10.
+
+For k>=3, (14) bounds the rate by (5/8)/(k+3)<=5/48, strictly below
+1/4-s/10: their difference is (35-24s)/240>0, since 35^2>2*24^2.
+The PP rate also exceeds s/16, since 20>13s, and exceeds every other
+listed rate. These are exact inequalities. No omitted long run can
+tie the displayed maximum.
+
+There is a literal physical optimizer from free row zero: first play
+the two N loops, then repeat
+
+             P P (o->u:J) (u->v:J) (v->o:J).            (17)
+
+The prefix NN ends with x=-5/4 and m=-7/8. In each period the first P
+is uncut and the second P clips strictly by 2s-5/2. The two P gains
+sum to G=5/4-s/2. The next THREE original J steps successively send
+R to -R to R to -R, with center gain zero. Thus each period has gain G
+and duration FIVE, not three. At lengths 2+5j the actual free-terminal
+payoff is jG-3/2. All other prefixes differ from their linear target
+by a bounded amount; (10) and connectors handle all prescribed starts.
+
+The paired sign class fails because the J directed triangle would
+force s(o)=-s(o). The length-cycle condition also fails: its post-J
+vertices are {o,u,v}. G_0 is the J triangle, but for EVERY k>=1 the
+separate G_k has the sole arc o->u and is nonempty and acyclic. Thus
+neither accepted Section 231.2 nor Sections 224--225 applies.
+
+Both orientation sheets are reachable: the J triangle toggles the
+sheet at o. On each sheet the translation loops have shifts p,-q of
+opposite sign and rational rank two, so the finite-cycle-drift test
+of Continuation I Section 97.1 fails. More concretely, choosing the
+uncut translation labels from the band [-L/2,L/2) gives the irrational
+rotation x->x+p modulo L from zero, with dense and hence infinitely
+many reachable phases. The proof of (16) therefore does not silently
+assume finite phase exploration or delete the other sheet.
+
+With the same controller and translation parameters but arbitrary
+reflection reward, the exact closed onset is rho_c=-5/24, by (8).
+At rho=rho_c the value is exactly zero; above it the value is strictly
+positive and is attained by an actual eventual physical period. The
+all-reward algorithm of Section 6 computes each represented reward
+slice, beyond just the explicit rho=0 example.
+```
+
+The common hub is a real restriction. The example lies outside both §231.2’s paired-sign class and §§224–225’s separate length-cycle class, retains infinitely many phases and both sheets, and has a five-step physical period. Unrestricted Question 6.1 and Question 6.2 remain open.
+
