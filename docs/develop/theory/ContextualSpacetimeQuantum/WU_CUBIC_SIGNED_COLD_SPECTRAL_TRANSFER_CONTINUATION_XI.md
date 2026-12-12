@@ -4378,3 +4378,540 @@ Author proof SHA-256 `8b7785044cca8b5f3402117a9a22fd2127eab8bba2de2b621518482780
 Independent audit SHA-256 `0f35f4175bd4aa19e667571d79a369a7c9c840ea1e242fbcf67325c261b6662f`.
 
 ## 追加锚（本行以下为增补区）
+
+## 559. Full complex density Hessian exclusion at the attained cubic cap
+
+**theorem 559.1 (negative full Hessian index in the two-CAR problem).** With attained cold cap $B=3\log R$ and $16\leq R\leq2048$, the density-eigenvalue ratio at least $2/3$ forces three strictly negative full Hessian directions on the actual two-CAR cubic deficit, including arbitrary complex frames. The pair $(3\log 2,12\log 2)$ has a two-dimensional exclusion at ratio at least $3/5$.
+
+Proof.
+
+```text
+WU v1 (3.54), TWO ACTUAL CAR MODES, s=3
+A full-matrix Hessian index obstruction to attained-cap first contact
+12 December 2026
+
+RESULT
+
+This is a new full-Hessian exclusion, not another stationary-root floor.
+All states below are complex 4-by-4 positive trace-one matrices; there is
+no real-frame, parity, marginal, spectral-projection or stationarity
+hypothesis in the Hessian statements.
+
+(A) Put B=3 log R, 16<=R<=2048, and take the two ACTUAL fields
+0<=b<B, with attained cap beta=B. If
+
+             lambda_min(rho)/lambda_max(rho) >= 2/3,
+
+then the full density Hessian of the original normalized cubic Wu deficit
+has at least THREE strictly negative eigenvalues. With the ordinary real
+Hilbert-Schmidt metric on trace-zero Hermitian matrices, at least three
+Hessian eigenvalues are less than -3/10000. In particular no such rho is
+a local minimum, global minimum, or a nonscalar first-contact equality
+of XI.555. This holds for every complex eigenframe and all field and
+ratio endpoints indicated. The cold field band is equivalently
+12 log 2 <= B <= 33 log 2; every strictly smaller nonnegative warm field
+is permitted. The argument also works at b=B, without requiring it.
+
+(B) At the actual unequal pair (b,B)=(3 log 2,12 log 2), the weaker
+spectral hypothesis lambda_min(rho)/lambda_max(rho)>=3/5 already forces
+at least TWO full Hessian eigenvalues less than -1/60.
+
+The negative spaces are the actual physical, generally NONCOMMUTING
+trace-one affine-density directions I tensor span_R{X,Y,Z} in (A) and
+I tensor span_R{X,Y} in (B). We prove exact inequalities, without a
+chosen spectral cut. A concrete faithful, nonreal, non-rephasable
+four-root state has an ENTIRE POSITIVE commuting Hessian and lies in
+these negative-index sectors. Every one of its warm rank-two spectral
+cuts has squared commutator norm >9/10. Thus commuting Hessian positivity
+and the old warm-cut tests do not detect this index mechanism.
+
+This does not prove the entire original inequality or exhibit a negative
+original deficit. The remaining first-contact domain has small enough
+spectral ratio, as specified in section 7. No independent review, Lean
+kernel proof or official Wu acceptance is claimed.
+
+1. PIN, ORIGINAL PAPER AND CLOSEST ANTECEDENTS
+
+The shared repository was read ONLY through
+ GIT_OPTIONAL_LOCKS=0 GIT_NO_LAZY_FETCH=1 git -C
+ /Users/macstudio/omega/trureturing-source-theories show PIN:PATH,
+ PIN=76ca6c4407f9c84018dc285f5530da5e08b615aa.
+
+Abbreviations below have prefix
+ docs/develop/theory/ContextualSpacetimeQuantum/.
+ XI = WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_XI.md
+ X  = WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md
+ R  = WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md
+ A  = WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md.
+source-evidence.json records byte counts and exact SHA-256 hashes. In
+particular XI at this pin has SHA-256
+ aed683ce79138692834dce45bd1ac040230b238f279700708edee4e9e6321837.
+The sibling dec12-boundaries/wu/proof.txt, SHA-256
+ 8b7785044cca8b5f3402117a9a22fd2127eab8bba2de2b6215184827804af736,
+was also read; its result is now XI.557-558, not new work here.
+
+The original source is Jinsong Wu, Sharp Logarithmic Sobolev Inequalities
+for q-Araki-Woods Ornstein-Uhlenbeck Semigroups, arXiv:2610.33686v1,
+ https://arxiv.org/html/2610.33686v1.
+The freshly fetched paper-v1.html has 1,000,582 bytes and SHA-256
+ c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892,
+identical to the pinned historical original. I directly parsed original
+(3.26), (3.27), Remark 3.15 and (3.54)-(3.55). The remark supposes the
+inequality for every finite signed-spin system, all commutation signs,
+all real 1<s<infinity, and positive invertible inputs, with
+1<=mu_j^4<=exp(beta). The freshly fetched current abstract lists only v1,
+submitted 24 October 2026 at 14:09:15 UTC. paper-current-abs.html and its
+hash retain this dated status observation; no broad literature-priority
+claim follows from it.
+
+Wu owns the model, original coefficient and conjecture. XI.501 and
+X.499.A give the inherited normalization used below. X.499.B gives the
+commuting Hessian formula and the full stationary/Hessian reduction;
+X.499.C-F and 500.C give spectral-cut exclusions. X.500.D-E and XI.553
+already show limitations of binary and even full commuting Hessian
+inference. X.500.E's Bell example is not counted as new. XI.555-556 give
+the faithful nonscalar first-contact conditions and the scalar collar.
+XI.557-558 and the sibling proof give the two-step Clifford root floor.
+R.32-38, including equal-field sign, repeated-middle sign and marginal
+neighborhoods, are retained as antecedents, not generalized silently.
+
+R.37.2 already uses the standard positive-perspective second-derivative
+square to estimate energy growth from an occupation pinch. The square
+identity itself is not claimed as new. The deduction here is the explicit
+UPPER energy-curvature bound (3.1), its comparison with entropy in fixed
+noncommuting physical directions, and the resulting full negative INDEX
+for all complex eigenframes on the entire field/spectrum sectors (A)-(B).
+The pinned WU volumes were searched for negative-index, noncommuting
+curvature, rank and resolvent-Hessian coverage. I found no antecedent
+for these index/sector conclusions. This is a scoped comparison against
+the specified pin, not an exhaustive external priority determination.
+
+2. EXACT NATIVE MODEL AND NORMALIZATION
+
+Use occupation order 00,01,10,11, ordinary trace and natural logarithms.
+Let e=|0><1|, N=e*e, Z=diag(1,-1), and
+
+ J_w=e tensor I=E_02+E_13,
+ J_c=Z tensor e=E_01-E_23,
+ z_w=exp(b), z_c=exp(B),
+ D=diag(1,z_w)/(1+z_w) tensor diag(1,z_c)/(1+z_c),
+ G=D^(1/6), K_J(A)={J*J,A}/2-J*AJ,
+ L=sum_j 2(K_{J_j}+z_j K_{J_j*})/(1+z_j).
+
+Both CAR signs, actual fields and rates are fixed throughout each state
+variation. In particular the cold minus sign is retained. The real
+unitary C=diag(1,1,1,-1), commuting with D, changes to the backward Wick
+convention by conjugating BOTH input and jumps, never a jump alone.
+
+For an original positive input X, put M=GXG, T=Tr M^3. The literal terms
+in Wu (3.54) are
+
+ E(X)=(9/8)Tr(M^2 G L(X) G),
+ H_D(X)=Tr(M^3 log M^3)-T log T-Tr(M^3 log D),
+ Delta(X)=E(X)-alpha H_D(X),
+ alpha=A(B)=9 sinh(B/6)sinh(B/3)/[2 B sinh(B/2)].          (2.1)
+
+Every faithful density is attained by the original positive invertible
+input X=D^(-1/6)rho^(1/3)D^(-1/6), for which T=1. The normalized deficit
+is exactly Phi(rho)=Delta(X)/T=E(rho)-alpha D_rel(rho||D). Both entropy
+subtractions in (2.1) are included; no conditional entropy replaces it.
+
+Set theta=1/3, a=2/3, K=9/2, and
+ F_{u,J}(rho)=Tr(rho^u J rho^(1-u) J*), u in (0,1).
+Then
+
+ E_j(rho)=K/[2(1+z_j)] [
+ z_j Tr(rho J_j J_j*)+Tr(rho J_j* J_j)
+       -z_j^a F_{a,J_j}(rho)-z_j^theta F_{theta,J_j}(rho)]. (2.2)
+
+This is the inherited literal density formula, not an auxiliary energy.
+For t=z^(1/3)>=1 the coefficient used by the Hessian is
+
+ h(t)=(t^2+t)/[2(1+t^3)]=t/[2(t^2-t+1)]<=1/2.             (2.3)
+
+If R=exp(B/3)>1, the ORIGINAL cap coefficient is
+
+ alpha=3(R^2-1)/[4 log R (R^2+R+1)].                       (2.4)
+
+3. AN UPPER BOUND FOR THE FULL MATRIX ENERGY HESSIAN
+
+Lemma. Let rho>0 be any finite matrix, m=lambda_min(rho), let H=H* be
+arbitrary, and let J be any matrix. For every 0<u<1,
+
+ 0 <= -D^2 F_{u,J}(rho)[H,H]
+    <= u(1-u)/m [ ||[J,H]||_HS
+                    + ||H||_op ||[J,rho]||_HS/m ]^2.      (3.1)
+
+There is NO commutation assumption on rho,H,J. Consequently, in the
+actual two-mode cubic model,
+
+ D^2 E_j(rho)[H,H]
+ <= h(t_j)/m [ ||[J_j,H]||_HS
+                    + ||H||_op ||[J_j,rho]||_HS/m ]^2.    (3.2)
+
+Proof. Work on Hilbert-Schmidt space with inner product Tr(A*B).
+Left and right multiplication L_rho,R_rho commute and are positive.
+The scalar integral identity, and their joint functional calculus, give
+
+ L_rho^u R_rho^(1-u)
+  =c_u integral_0^infinity lambda^(u-1)
+                   L_rho R_rho (L_rho+lambda R_rho)^(-1) d lambda,
+ c_u=sin(pi u)/pi.
+
+For each lambda>0 write U=R_rho, V=R_rho+L_rho/lambda. Its kernel is
+U-U V^(-1)U. Along rho+tH both U,V are affine. Twice differentiating
+its quadratic form at J gives EXACTLY
+
+ -D^2 <J,(U-U V^(-1)U)J>[H,H]
+       =2 <a_lambda,V^(-1)a_lambda>,
+ a_lambda=U'J-V'V^(-1)UJ,
+ U'=R_H, V'=R_H+L_H/lambda.                               (3.3)
+
+This follows by differentiating V^(-1), whose derivative is
+-V^(-1)V'V^(-1); expanding the right hand square gives the four terms
+of the second derivative. It is valid for complex J and arbitrary
+Hermitian H; it is not a scalar differentiation of eigenvalues.
+
+The identity
+ UJ - [lambda/(1+lambda)] VJ = [J,rho]/(1+lambda)
+yields
+
+ a_lambda=([J,H]-V'V^(-1)[J,rho])/(1+lambda).              (3.4)
+
+Since V>=m(1+1/lambda)I and
+||V'||<=||H||_op(1+1/lambda),
+
+ ||a_lambda||_HS <=
+    [||[J,H]||_HS+||H||_op||[J,rho]||_HS/m]/(1+lambda),
+ <a_lambda,V^(-1)a_lambda>
+ <=lambda/[m(1+lambda)^3]
+    [||[J,H]||_HS+||H||_op||[J,rho]||_HS/m]^2.
+
+Integrate (3.3). The beta integral is
+
+ 2c_u integral_0^infinity lambda^u/(1+lambda)^3 d lambda
+       =u(1-u).
+
+These bounds also justify differentiation under the integral on a small
+interval where rho+tH>=mI/2. Positivity of V proves the left inequality
+in (3.1); the integral estimate proves the right inequality. The pure
+terms of (2.2) are affine. Multiplying the two bounds at u=1/3,2/3 by
+(2.2)'s coefficients, and using K a theta=1, proves (3.2). QED.
+
+For comparison, at rho=pI, a_lambda=[J,H]/(1+lambda) and all the
+bounds except the final norm estimates are equalities:
+ -F_{u,J}''=u(1-u)||[J,H]||_HS^2/p.
+Thus the coefficient in (3.1) has the correct factor; there is no hidden
+factor two in the curvature.
+
+Let M0=lambda_max(rho) (not the embedded matrix M), and r=m/M0.
+The entropy Hessian satisfies
+
+ D^2 D_rel(rho||D)[H,H]=Tr(H Dlog(rho)[H])
+                         >= ||H||_HS^2/M0.               (3.5)
+
+Indeed in an eigenframe the log divided difference is at least 1/M0,
+including the diagonal limit. The fixed log D term is affine.
+Equations (3.2) and (3.5) imply
+
+ D^2 Phi(rho)[H,H]
+ <=sum_j h(t_j)/m [||[J_j,H]||_HS
+                +||H||_op||[J_j,rho]||_HS/m]^2
+                   -alpha ||H||_HS^2/M0.                (3.6)
+
+4. FIXED COLD BLOCH DIRECTIONS AND FULL NEGATIVE INDEX
+
+Write X=e+e*, Y=i(e*-e). For v=(v_x,v_y,v_z) real, put
+ H_v=I tensor (v_x X+v_y Y+v_z Z), ell=|v|.
+These are trace-zero Hermitian directions in the original physical
+occupation coordinates, with
+
+ ||H_v||_op=ell, ||H_v||_HS^2=4ell^2, [J_w,H_v]=0,
+ ||[J_c,H_v]||_HS^2=4(v_x^2+v_y^2+2v_z^2)<=8ell^2.        (4.1)
+
+They generally do NOT commute with rho. Since ||J_j||_HS=sqrt(2),
+subtracting (M0+m)I/2 from rho in its commutator gives
+
+ ||[J_j,rho]||_HS <=sqrt(2)(M0-m).                        (4.2)
+
+This is just ||JA-AJ||_HS<=2||A||_op||J||_HS. It is a bound on the
+actual signed matrices in one common physical state. For each j it is
+attained by a trace-one state with eigenvalues m,m,M0,M0 aligned with
+N_j, when 2m+2M0=1. The cold commutator upper bound in (4.1) is attained
+by H=I tensor Z. No simultaneous sharpness of all estimates is asserted.
+
+Put eta=(1-r)/r. Applying (3.6) to the three-dimensional real space in
+(4.1) gives
+
+ D^2 Phi[H_v,H_v] <= (4ell^2/M0) [ U_3(r)-alpha ],
+ U_3(r)=[h(t_w) eta^2+h(R)(2+eta)^2]/(2r).                (4.3)
+
+This is also a general usable index criterion: U_3(r)<alpha implies
+negative index at least three at those actual fields. Each displayed
+upper bound increases as r decreases. If r>=2/3 and h(t_w)<=1/2, then
+
+ U_3(r) <= U(R):=3/32+(75/16)h(R)
+              =3(R^2+24R+1)/[32(R^2-R+1)].              (4.4)
+
+The two-dimensional equatorial space v_z=0 has the stronger bound
+
+ D^2 Phi[H_v,H_v] <= (4ell^2/M0) [ U_2(r)-alpha ],
+ U_2(r)=[h(t_w)eta^2/2+h(R)(1+eta/sqrt(2))^2]/r.         (4.5)
+
+These are genuine full-Hessian tests: choosing a frame for rho never
+occurs in (4.1)-(4.5). A negative definite k-dimensional subspace gives
+at least k negative eigenvalues of the full 15-dimensional real
+trace-one density Hessian, by the min-max principle.
+
+5. EXACT CONTINUUM FIELD CERTIFICATE FOR (A)
+
+Set
+ f(R)=8(R^2-1)(R^2-R+1)/[(R^2+R+1)(R^2+24R+1)].
+By (2.4) and (4.4),
+
+ alpha-U(R)=U(R)[f(R)-log R]/log R.                       (5.1)
+
+Here is an analytic continuum proof of a strict uniform margin on
+16<=R<=2048. The derivative of f(R)-log R is
+
+ N(R)/[R(R^2+R+1)^2(R^2+24R+1)^2],
+ N(R)=-R^8+158R^7-261R^6-982R^5-2664R^4
+                         -982R^3-261R^2+158R-1.
+
+After R=v+16 its numerator is
+
+ -v^8+30v^7+10267v^6+593994v^5+16979896v^4
+       +279627306v^3+2708477659v^2+14399856126v+32530605279.
+
+Its descending coefficients have exactly one sign change. Descartes'
+rule, its positive constant term and negative leading coefficient show
+that it has exactly one positive root, across which its sign changes
+from positive to negative. Hence f(R)-log R increases then decreases
+on R>=16. Its minimum on the closed interval [16,2048] is at an endpoint.
+Using log 2<7/10, the exact endpoint comparisons are
+
+ f(16)-4 log 2 >163880/58331-14/5
+                         =2766/291655=:delta0,
+ f(2048)-11 log 2
+ >140668768894968/17807043512321-77/10
+ =35545338500963/178070435123210 >delta0.                 (5.2)
+
+For completeness log 2<7/10 follows from
+exp(7/10)>1+7/10+(7/10)^2/2+(7/10)^3/6=12013/6000>2.
+Thus throughout the entire interval,
+
+ alpha-U(R) > (3/32) delta0/(77/10)
+             =4149/35931896=:kappa0 >1/10000.            (5.3)
+
+Every trace-one state with r>=2/3 has
+M0<=1/(1+3r)<=1/3. From (4.3)-(5.3), for every nonzero v,
+
+ D^2 Phi(rho)[H_v,H_v]
+       < -12 kappa0 ell^2 < -(3/2500)ell^2.              (5.4)
+
+As ||H_v||_HS^2=4ell^2, its Rayleigh quotient is less than -3/10000.
+This proves all of (A), including the asserted negative index, the
+attained cap and the entire warm field range. Nothing was sampled in
+the continuum argument. Constants are sufficient, not claimed optimal.
+
+6. EXACT SEPARATED-PAIR REFINEMENT FOR (B)
+
+At (b,B)=(3 log 2,12 log 2), one has
+
+ t_w=2, R=16, h(t_w)=1/3, h(R)=136/4097,
+ alpha=255/(1456 log 2)>1/4.                              (6.1)
+
+For r>=3/5, eta<=2/3, and 1/sqrt(2)<5/7. On the equatorial space,
+(4.5) therefore yields
+
+ U_2(r) <= (5/3)[(1/3)(2/3)^2/2
+                     +(136/4097)(1+10/21)^2]
+          =233410/956529,
+ 1/4-233410/956529=22889/3826116.                         (6.2)
+
+Also M0<=1/(1+3r)<=5/14. Hence for each nonzero equatorial v,
+
+ D^2 Phi[H_v,H_v]
+  < -(56/5)(22889/3826116)ell^2
+   =-(45778/683235)ell^2 < -ell^2/15.                    (6.3)
+
+Its Hilbert-Schmidt Rayleigh quotient is less than -1/60. This proves
+(B) for every complex density and every eigenframe, with the ratio
+endpoint included. At the same fields r>=2/3 gives index three already
+from 1/4-U(16)=5/7712; this is consistent with (A).
+
+7. EXACT IMPLICATION FOR ORIGINAL FIRST CONTACT, AND REMAINING CASE
+
+A local minimum of Phi on faithful trace-one Hermitian densities must
+have PSD full Hessian. Equations (5.4) and (6.3) therefore exclude local
+and global minima without any hypothesis on their value or gradient.
+In particular, every attained-cap first-contact zero of XI.555 in the
+field strip (A) necessarily obeys
+
+           lambda_min(rho)/lambda_max(rho) < 2/3,        (7.1)
+
+and at the benchmark pair it necessarily obeys the stronger <3/5.
+All the inherited hypotheses remain: global nonnegativity at first
+contact, faithful nonscalar equality, scalar-collar separation, full
+stationarity and PSD full Hessian. We use these conditions, not a
+substitute involving selected commuting directions.
+
+The variations are physically attained. For ell>0,
+ |t|<m/ell  ==> rho+tH_v>0, Tr(rho+tH_v)=1,
+ X(t)=D^(-1/6)(rho+tH_v)^(1/3)D^(-1/6)>0, T(t)=1.         (7.2)
+The fields, cap, CAR jumps and original semigroup rates stay fixed.
+Delta(X(t))=Phi(rho+tH_v). At an input stationary zero the acceleration
+term from the nonlinear chart vanishes, so this negative second
+variation contradicts PSD of the original input Hessian as well.
+
+The old XI.557 stationary floor is retained, not recounted as our result.
+Writing embedded roots x_i=lambda_i(rho)^(1/3), it gives
+
+ x_min/x_max > [3R/(28(1+R^3))]^3/33.
+
+The newly excluded sector is the OTHER end of the spectral domain:
+first-contact candidates in (A) must also have x_min/x_max<(2/3)^(1/3),
+and at the benchmark <(3/5)^(1/3). These are full-matrix index obstructions
+at a fixed order-one ratio, not changes to the small-root lower floor.
+Repeated spectra are included in both proofs. The scalar Gibbs density
+is not excluded: its ratio exp(-(b+B)) is much smaller than these
+thresholds in the stated field band.
+
+The remaining faithful nonscalar stationary zeros below these upper
+ratios, above the inherited lower floor and outside the inherited scalar
+collar/proven sign sectors are NOT decided here. There is no claim that
+all other full stationary points have PSD Hessian, that the critical cap
+equals the attained cap everywhere, or that a negative native deficit
+exists. The result does not address independent larger caps, other signs,
+additional modes or an interval of exponents in place of s=3.
+
+8. EXACT ACTUAL FOUR-ROOT ATTAINMENT BEYOND COMMUTING HESSIAN TESTS
+
+All definitions in this section are exact. Put c=3/5, s=4/5 and
+
+ U0=[[c,s,0,0],[0,0,c,s],[0,0,s,-c],[s,-c,0,0]],
+ v0=(1,1,1,i)^T/2, zeta=(9999-200i)/10001,
+ V=I+(zeta-1)v0 v0*, U=V diag(1,i,1,i) U0,
+ n=(100,99,98,97), T=sum n_i^3=3824164,
+ p_i=n_i^3/T, rho_*=U diag(p_i) U*.
+
+U0 is orthogonal, ||v0||=1 and |zeta|=1, so U is exactly unitary.
+At the actual benchmark fields of (6.1), rho_* is a faithful trace-one
+state with four distinct masses, ratio 912673/1000000>2/3, and the
+physical positive input D^(-1/6)rho_*^(1/3)D^(-1/6).
+The exact replay verifies Im(rho_01 rho_12 rho_20)!=0; consequently no
+diagonal rephasing makes it real. It also verifies [rho_*,D]!=0. Its
+actual empty-occupation probabilities are
+
+ q_w=413909895/831423134,
+ q_c=9561223097/19122732082,
+ |q_w-1/2|>1/1000.                                      (8.1)
+
+Thus it is outside the old balanced occupation box. All three rank-two
+spectral splits, up to complements, have
+
+          ||[P,J_w]||_HS^2>9/10>1/16.                    (8.2)
+
+The distinct masses make these the exhaustive rank-two spectral cuts.
+None meets the strongest X.500.C squared warm-cut threshold.
+
+Here is an exact, finite certificate for ALL commuting Hessian directions,
+not just the seven binary ones. Define actual w^j_ik=|(U*J_jU)_ik|^2 and,
+for i!=k, set
+
+ C_ik=sum_j [
+ (t_j^2 n_i^2 n_k+t_j n_i n_k^2) w^j_ik
+ +(t_j^2 n_k^2 n_i+t_j n_k n_i^2) w^j_ki]
+                       /[2(1+t_j^3)T], C_ii=0,
+ Lc=diag(C 1)-C, Cov=diag(p)-p p^T.
+
+These entries are rational. The alpha bound in (6.1) can be sharpened by
+the exact atanh logarithm series to alpha<253/1000. replay.py verifies
+that the three leading principal minors of the 3-by-3 principal block
+(on labels 0,1,2) of
+
+                   Lc-(253/1000)Cov                     (8.3)
+
+are strictly positive rational numbers. Its full 4-by-4 matrix annihilates
+the constant vector. Sylvester's criterion on that principal block,
+subtracting the fourth coordinate from any vector, proves that (8.3)
+is positive on every nonconstant real vector modulo constants. The
+native formula X.(499.4) is therefore strictly positive on EVERY nonzero
+commuting Hermitian trace-zero direction at rho_*.
+
+Nevertheless (5.4) gives a three-dimensional NEGATIVE full-Hessian
+subspace there, and the exact replay separately computes the energy
+Hessian in those three noncommuting physical directions using first
+and second divided differences. Subtracting the rational entropy lower
+bound 4alpha/M0>1/M0 makes that 3-by-3 form strictly negative definite.
+This independent exact finite calculation corroborates the analytic
+index theorem at a non-rephasable actual input.
+
+The fixture has POSITIVE original value, with the exact enclosure
+
+                     2/5 < Phi(rho_*) < 1/2.             (8.4)
+
+This is not a negative Wu witness and is not claimed to be stationary.
+The fixture illustrates the qualitative gap between commuting curvature
+and full matrix index; the new theorem is the all-frame exclusion, not
+the existence of such a gap (already known in X.500.E). No assertion of
+disjointness from all previous positive-deficit sectors is made.
+
+9. EXACT REPLAY, CLOCK AND DELIVERY BOUNDARY
+
+Run python3 -B replay.py in this directory. Its certificate.json and
+replay.stdout.log report actual results. The checks use rational,
+Gaussian-rational and exact radical arithmetic, with positive-tail
+atanh sums for logarithms. Specifically, for x>=1 and y=(x-1)/(x+1),
+
+ 2 sum_{k=0}^{N-1} y^(2k+1)/(2k+1) <= log x
+ <=2 sum_{k=0}^{N-1} y^(2k+1)/(2k+1)
+                +2 y^(2N+1)/[(2N+1)(1-y^2)].
+
+Binary scaling reduces all log arguments to [1,2]; N=32 suffices.
+The replay verifies source hashes, the derivative polynomial and
+endpoint comparisons, the CAR and physical norms, exact source energy
+versus directed cells, the full versus commuting fixture Hessians, an
+actual noncommutative instance of the perspective square, occupation
+and phase invariants, and the strict native value. Exact principal-minor
+signs are computed, not inferred from floating-point eigenvalues.
+These finite checks corroborate the analytic continuum proofs in
+sections 3-6; they do not replace their quantifiers by samples.
+
+Nothing changes the original clock: exp(-u L) has rate-one Wick
+coherence and rate-two centered occupation, as verified in Wu (3.26).
+The inherited static derivative is
+ d/depsilon log ||D^(1/[2(3+epsilon)])
+                  exp(-u(epsilon)L)X
+                  D^(1/[2(3+epsilon)])||_(3+epsilon) at 0
+                   =-Phi(rho)/[9 A(B)],
+ u(epsilon)=(1/2)log[B_(3+epsilon)(B)/B_3(B)],
+ B_p(B)=sinh((1-1/p)B/2)/sinh(B/(2p)).
+Curvature is not substituted for the sign of Phi in this identity.
+No unrestricted sharp norm/time theorem is deduced.
+
+Only the assigned research folder and the required sshx completion
+paths were written. There was no checkout, repository mutation, Lean
+build, delegation or external message. Original paper/source/status
+receipts and exact proof/replay evidence are intentionally retained in
+this persistent research directory. Exploratory material is removed
+after its mathematical content is incorporated; no worktree or build
+tree needs cleanup. This is an ordinary analytic proposal by one worker,
+with inherited attribution as in section 1 and no invented acceptance.
+```
+
+$\square$
+
+## 560. Provenance and scope
+
+The full complex density Hessian of the original two-CAR cubic Wu deficit has a three-dimensional strictly negative subspace throughout the stated cold band and spectral collar. The exact separated field pair also admits a wider two-dimensional exclusion and a faithful complex fixture.
+
+The remaining spectral ratios and the full Wu semigroup conjecture stay open.
+
+Proof SHA-256 `afd0df72759e6eda09c6454b69928a20087ebb5dc0cc58e1a9d13c4fdf05bb8f`.
+
+Independent audit SHA-256 `2b86def27df1950c9e085812fa359235883a21538ad2a717693756fd67da123c`.
+
+[Requests #1256](https://github.com/the-omega-institute/trureturing-requests/issues/1256)
+
+## 追加锚（本行以下为增补区）
