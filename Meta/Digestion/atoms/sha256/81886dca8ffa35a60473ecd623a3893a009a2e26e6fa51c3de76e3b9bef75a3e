@@ -1,0 +1,20 @@
+**lemma 1257.1 (uniform mask channels).** Let $E_J=(L,z^{N_m})$, where $L$ records each exact environment value and position with scale $i\le J$ and erases the other marks. For every allowed environmental encoder of output dimension $D$, a single common garbling from $E_J$ approximates its output experiment with
+
+$$
+\sup_{|u|\le1}d(S_JE_{J,u},Q_{T,u})\le e_J:=2^{-J-1}\sqrt{\log D/2}.
+$$
+
+For fixed $0<s<1$, $J=\lfloor sm\rfloor$, a classical environment-only code with $\log D=O(4^J)$ is equivalent to $E_J$ up to uniform error $o(1)$, counting its entire alphabet.
+
+Proof. Condition on $L$ alone, not on missing retained signs. Its law is common to every $u$. Missing environment marks are independent with prior $q_m$ restricted to $i>J$, with mean-zero $f$. Their sign channel has bias $uf(X)$ of magnitude at most $|u|2^{-J-1}$. Revealed signs are independent of missing inputs on each such branch. The conditional quantum entropy contraction of §§1249–1250 and its product tensorization give, for encoded register $A$,
+
+$$
+I(A:Z_{\rm missing}\mid L=l)\le u^2 4^{-J-1}I(A:X_{\rm missing}\mid L=l)\le u^2 4^{-J-1}\log D.
+$$
+
+The last step is the cq Holevo bound and includes noncommuting outputs. Explicitly the contraction uses the symmetrized entropy Hessian: with $k$ the eigenvalues of $(\omega+vI)^{-1/2}Y(\omega+vI)^{-1/2}$, its resolvent integrand is $\sum_k k^2[(1+tk)^{-2}+(1-tk)^{-2}]/2$. Its even power series makes $J(t)/t^2$ nondecreasing, hence $J(a)\le a^2J(1)$; no commutation is assumed. Tensorization uses the product missing-mark prior and independent sign channels.
+
+Prepare $\omega_L=\mathbb E_{q_m^{N_m}}[T(|X^{N_m}\rangle\langle X^{N_m}|)\mid L]$ and pass the entire literal retained word through. This preparation is the same for every $u$. Conditional on $L$, its product with the uniform missing signs has the two true marginals; the discarded correlation is exactly the displayed mutual information. Pinsker, averaging, and forgetting the proof-only extra $L$ give $e_J$. Simulation is exact at $u=0$. The missing prior given $(L,z_{\rm missing})$ would be tilted; it is not used. At $J=m$ there are no missing marks and preparation is exact; at $J=0$ all retained signs have the common uniform law, so $E_0$ is uninformative.
+
+For the code, the low-mark count has common mean $\mu=N_mS_J/S_m=\Theta(4^J/m)\to\infty$. Record exact $L$ up to $M=\lceil2\mu\rceil$ marks, and one overflow symbol. The entire alphabet has size at most $1+\sum_{l=0}^{M}\binom{N_m}{l}(2J)^l$, whose logarithm is $O(4^J)$ because $\log N_m=O(m)$. Positions, scales, signs, lengths and overflow are included. Chebyshev gives overflow probability at most $1/\mu=o(1)$ uniformly in $u$. This environment-only measurement/preparation is an exact garbling of $E_J$; its reverse recovers $L$ on success and has error at most the overflow probability. $\square$
+
