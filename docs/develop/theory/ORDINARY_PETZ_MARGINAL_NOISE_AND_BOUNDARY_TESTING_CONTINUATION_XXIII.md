@@ -742,3 +742,548 @@ as do Lean/kernel formalization and frozen coverage. The negative
 surplus fixture does not contradict any accepted low-amplitude theorem.
 
 ## 追加锚（本行以下为增补区）
+
+## 1208. Positive-opening Poisson reverse: a strict constant-decoder bound
+
+This batch appends after XXIII §1207 at Theory
+`00bb34842134603e1af7f818fe50d52e4878fc91`. Use the actual joint and
+retained experiments of I §§121–125, at fixed known
+$\lambda>0$, $0\le\nu<\infty$, with the **full trace norm**. Set
+
+$$
+\begin{gathered}
+q=e^{-\lambda/2},\quad u=(1+q^2)/2,\quad v=1-u,\quad h=q/u,
+\quad d=2\sqrt{uv},\\
+P=\sqrt h\,E+\sqrt{1-h}\,F,\qquad
+Q_\pm=\sqrt u\,E\pm\sqrt v\,O,\\
+p_k=e^{-\nu/2}(\nu/2)^k/k!,\qquad
+r_k=e^{-(\nu+\lambda)/2}((\nu+\lambda)/2)^k/k!.
+\tag{1208.1}
+\end{gathered}
+$$
+
+Here $E,F,O$ are orthonormal and $\Pi_z=|z\rangle\langle z|$;
+at $\nu=0$, interpret $p$ as the point mass at zero.
+The observed laws are $p,r,r$: both distinct recovered targets have
+the same count law. Write $\delta=\delta_3(\lambda,\nu)$ for the
+minimum, over density preparations $C_k$ on this qutrit, of
+
+$$
+\max\left\{\left\|\Pi_P-\sum_kp_kC_k\right\|_1,
+\left\|\Pi_{Q_+}-\sum_kr_kC_k\right\|_1,
+\left\|\Pi_{Q_-}-\sum_kr_kC_k\right\|_1\right\}.
+\tag{1208.2}
+$$
+
+Let $J=\Pi_E+\Pi_F-\Pi_O$ and
+$\mathcal E_J(H)=(H+JHJ)/2$. Symmetry averaging permits $JC_kJ=C_k$;
+entrywise conjugation also permits real preparations. Put
+
+$$
+\begin{gathered}
+W=u\Pi_E+v\Pi_O,\qquad
+F=v+\sqrt{v^2+2(1-q)^2},\qquad R=2\sqrt{1-q},\\
+D=\max\{2F/3,(2d+R)/3\},\qquad
+\eta=(2\sqrt v-D)/2.
+\tag{1208.3}
+\end{gathered}
+$$
+
+**proposition 1208.1 (Strict bound and forced odd mass).** For every
+stated parameter pair,
+$d\le\delta\le D<2\sqrt v$ and $\eta>0$.
+Every parity-invariant optimal recovery mixture
+$B_1=\sum_kr_kC_k$ has odd weight at least $\eta$.
+
+Proof. The constant preparation $2W/3+\Pi_P/3$ has source error
+$2F/3$, since
+$\|\Pi_P-W\|_1=v+\sqrt{(1+u)^2-4q}=F$.
+Its recovered errors are at most $(2d+R)/3$, by the triangle inequality
+and $\|\Pi_{Q_\pm}-\Pi_P\|_1=R$.
+Moreover
+
+$$
+\frac F{\sqrt v}=\sqrt v+
+\sqrt{v+\frac{4(1-q)}{1+q}}\le2\sqrt2<3.
+$$
+
+The function
+$g(q)=(2d+R)/(2\sqrt v)
+=\sqrt2\sqrt{1+q^2}+\sqrt2/\sqrt{1+q}$
+has second derivative
+$g''(q)=\sqrt2[(1+q^2)^{-3/2}+(3/4)(1+q)^{-5/2}]>0$ on $[0,1]$.
+Its endpoint values are $2\sqrt2,3$, so $g(q)<3$ for $0<q<1$.
+Both terms defining $D$ are therefore strictly below $2\sqrt v$.
+The pair bound $\delta\ge d$ is I Theorem 122.1.
+
+Every even-supported density $B$ has error at least $2\sqrt v$
+against $\Pi_{Q_+}$. Indeed its $E,O$ residual compression is
+$\left(\begin{smallmatrix}u-x&\sqrt{uv}\\\sqrt{uv}&v\end{smallmatrix}\right)$
+with $x=\langle E,BE\rangle\le1$; its largest eigenvalue is at least
+that at $x=1$, namely $\sqrt v$. A pure projector minus a density
+has trace zero and at most one positive eigenvalue, so its norm is
+twice its largest eigenvalue. If $w_O=\langle O,B_1O\rangle<1$,
+normalize the even block of $B_1$ to a density $B$.
+Then $\|B_1-B\|_1=2w_O$, whence
+$2\sqrt v\le\|\Pi_{Q_+}-B_1\|_1+2w_O\le D+2w_O$.
+If $w_O=1$, the conclusion follows from $\eta<\sqrt v<1$.
+$\square$
+
+## 1209. Attained full-witness dual and the rank-one structure
+
+**theorem 1209.1 (Exact dual, including the target coherence).** The
+preparation minimum is attained, and
+
+$$
+\frac\delta2=\max_{\substack{H_0,H_1\succeq0\\
+\operatorname{Tr}(H_0+H_1)=1}}
+\left\{\operatorname{Tr}(H_0\Pi_P)+\operatorname{Tr}(H_1\Pi_{Q_+})
+-\sum_{k\ge0}\lambda_{\max}
+\bigl(\mathcal E_J(p_kH_0+r_kH_1)\bigr)\right\}.
+\tag{1209.1}
+$$
+
+The maximum is attained. At any optimal primal–dual pair,
+$C_k$ is supported on the top eigenspace of
+$\mathcal E_J(p_kH_0+r_kH_1)$ for every $k$.
+If $\delta>d$, both witnesses are nonzero and rank one. More precisely,
+
+$$
+H_0=a\Pi_\psi,\qquad
+\mathcal E_J(H_1)=b\Pi_w+c\Pi_O,
+\quad a,b,c>0,\quad a+b+c=1,
+\tag{1209.2}
+$$
+
+where $\psi,w\in\operatorname{span}\{E,F\}$ are unit vectors, while
+$H_1$ itself is rank one and has nonzero even–odd coherence.
+For $\nu>0$, put
+
+$$
+\ell_k=p_k/r_k=q^{-1}\left(\frac\nu{\nu+\lambda}\right)^k,
+\quad A=a\Pi_\psi,\quad B=b\Pi_w,\quad
+\Gamma(\ell)=\lambda_{\max}(B+\ell A).
+\tag{1209.3}
+$$
+
+The maximizing preparation spaces are exactly those determined by
+comparing the even eigenvalue $\Gamma(\ell_k)$ with the odd eigenvalue
+$c$; equality retains the full tied eigenspace.
+
+Proof. For any density $C$ and pure $\Pi_z$, the residual is nonpositive
+on $z^\perp$. Thus it has at most one positive eigenvalue and
+$\|\Pi_z-C\|_1=2\lambda_{\max}(\Pi_z-C)$, including zero residual.
+The primal half-value is consequently the minimum $s$ with
+$\Pi_P-\sum p_kC_k\preceq sI$ and
+$\Pi_{Q_+}-\sum r_kC_k\preceq sI$, over parity-invariant densities.
+The third inequality follows by $J$ conjugation.
+
+The product of the preparation state spaces is compact. Both mixtures
+converge uniformly in the preparations because the probability tails
+vanish. The witness domain in (1209.1) is compact convex, and the paired
+payoff is continuous and affine in each variable. Compact convex
+minimax and the density support function give (1209.1), with attainment
+on both sides. Equality forces each nonnegative countwise support
+deficit to vanish, proving the top-eigenspace assertion. Importantly,
+only the decoder-dependent term is pinched: the target pairing uses
+the full $H_1$. Replacing it by $\mathcal E_J(H_1)$ would discard the
+$Q_+$ even–odd term and would not give this dual.
+
+If $H_1=0$, the constant preparation $\Pi_P$ bounds the dual by zero.
+If $H_0=0$, the constant preparation $W$ bounds it by $d/2$.
+Above $d$ neither witness vanishes. Complementary slackness supports
+each $H_i$ on the $s=\delta/2>0$ eigenspace of its corresponding
+pure-state residual. That positive eigenspace is one dimensional,
+so both witnesses have rank one. The source residual's odd block is
+nonpositive, hence its positive eigenvector $\psi$ is even.
+For the recovery residual, an entirely even positive eigenvector
+$\chi$ would have $\langle Q_+,\chi\rangle=0$ by its odd eigen-equation,
+and then nonpositive residual expectation. An entirely odd vector
+is excluded by the even eigen-equation in the same way.
+This proves (1209.2); the block spectrum gives (1209.3).
+$\square$
+
+## 1210. A prescribed exact finite SDP, including every tail tie
+
+For $m\ge1$, set $P_m=\sum_{k\ge m}p_k$, $R_m=\sum_{k\ge m}r_k$.
+Let $\bar p=(p_0,\ldots,p_{m-1},P_m)$ and
+$\bar r=(r_0,\ldots,r_{m-1},R_m)$, with final index $\infty$.
+With real symmetric $3\times3$ preparation variables and $s\in\mathbb R$,
+define the attained finite SDP
+
+$$
+\begin{aligned}
+\delta_m=\min\ &2s,\\
+C_j&\succeq0,\quad\operatorname{Tr}C_j=1,\quad JC_jJ=C_j
+\quad(j=0,\ldots,m-1,\infty),\\
+\Pi_P-\sum_j\bar p_jC_j&\preceq sI_3,\qquad
+\Pi_{Q_+}-\sum_j\bar r_jC_j\preceq sI_3.
+\tag{1210.1}
+\end{aligned}
+$$
+
+This is the exact restriction to a single preparation at every count
+$k\ge m$, with unrestricted density outputs within the displayed
+symmetry reduction.
+
+**theorem 1210.1 (A priori exact cutoff for all fixed parameters).**
+If $\nu>0$, every integer $m\ge1$ satisfying
+
+$$
+R_m<\min\{\eta,v\}
+\tag{1210.2}
+$$
+
+obeys $\delta_m=\delta$. In particular one may prescribe, before
+optimizing any preparation or dual witness,
+
+$$
+m=\min\left\{n\ge1:
+\frac{((\nu+\lambda)/2)^n}{n!}<\min\{\eta,v\}\right\}.
+\tag{1210.3}
+$$
+
+The set is nonempty. At $\nu=0$ take $m=1$, with no tail condition.
+Thus the entire limiting optimum, including the above-floor region,
+equals a finite SDP with a parameter-prescribed exact cutoff.
+
+Proof. Composition with count coarsening always gives $\delta_m\ge\delta$.
+First suppose $\nu>0$ and $\delta=d$. By I Proposition 122.2 an
+optimal floor decoder is a randomized lower-tail test at $r$-level $u$,
+preparing $f_k\Pi_E+(1-f_k)\Pi_O$. Since
+$\sum_{k<m}r_k=1-R_m>1-v=u$, its boundary lies below $m$.
+Its entire tail already prepares $\Pi_O$.
+
+Suppose instead $\delta>d$, and choose an optimal pair from Theorem
+1209.1. Proposition 1208.1 and $R_m<\eta$ imply that some $k_0<m$
+has a positive odd preparation weight. Complementarity gives
+$\Gamma(\ell_{k_0})\le c$, and hence $c\ge b$.
+If $c>b$, then $\Gamma(\ell_k)<c$ for every $k\ge m$.
+Indeed, otherwise a top even vector $x$ at $\ell_k<\ell_{k_0}$
+would have $\langle x,Ax\rangle>0$, since its $B$ expectation is at
+most $b<c$. Its Rayleigh quotient at $\ell_{k_0}$ would exceed $c$,
+a contradiction. Thus every such $C_k$ is exactly $\Pi_O$.
+
+If $c=b$, the Rayleigh quotient at $w$ gives
+$b+\ell_{k_0}a|\langle w,\psi\rangle|^2\le b$.
+Therefore $w\perp\psi$, and $a\ell_{k_0}\le b$.
+Strict likelihood ordering implies $a\ell_k<b$ for $k\ge m$,
+so every tail preparation has the form
+$f_k\Pi_w+(1-f_k)\Pi_O$.
+Replace the whole tail by
+
+$$
+C_\infty=\bar f\Pi_w+(1-\bar f)\Pi_O,
+\qquad \bar f=R_m^{-1}\sum_{k\ge m}r_kf_k.
+\tag{1210.4}
+$$
+
+This preserves the recovery mixture exactly. The change in the source
+mixture is a scalar multiple of $\Pi_w-\Pi_O$, which annihilates
+$\psi$. Its positive residual eigenpair $(\psi,\delta/2)$ is therefore
+preserved. The new residual is still a pure projector minus a density;
+it has at most one positive eigenvalue and trace zero, so its full
+error is still exactly $\delta$. This treats persistent ties without
+requiring preservation of a second tail moment. All earlier ties were
+retained in the finite optimization. For this dual, the infinite tail
+support sum also equals $cR_m$: each tail matrix is bounded by
+$cr_kI$ and has that odd eigenvalue, and the same holds after summing.
+
+For $\nu=0$, the source count is zero almost surely. Replacing all
+positive-count preparations by their conditional $r$ average preserves
+both decoded mixtures, for every decoder. Equivalently the two-outcome
+laws are $(1,0)$ and $(q,1-q)$, the endpoint of IX §§757–761.
+Finally, for $K\sim\operatorname{Poi}(\mu)$, $\mu=(\nu+\lambda)/2$,
+$\Pr(K\ge m)\le\mathbb E(K)_m/m!=\mu^m/m!$.
+The latter tends to zero, proving (1210.3) and termination.
+$\square$
+
+For a smaller exploratory cutoff $n\ge1$, a concise certified enclosure
+is $0\le\delta_n-\delta\le2R_n\le2\mu^n/n!$:
+replace any optimal tail by a fixed density and use the triangle
+inequality; $P_n\le R_n$ by independent Poisson addition.
+This bound controls coarsening only. Numerical SDP certificates must
+also enclose coefficient and feasibility errors; computable parameter
+representations and outward bounds can certify a strict cutoff test.
+
+## 1211. An exact above-floor example and actual joint physical inverses
+
+**corollary 1211.1 (A ten-output above-floor program).** At
+$q=1/2$, $\nu=4$, $\lambda=2\log2$, one has
+
+$$
+\frac{\sqrt{15}}4=d<\delta=\delta_9
+\le D=\frac{\sqrt{15}}6+\frac{\sqrt2}3
+<\sqrt{\frac32}.
+\tag{1211.1}
+$$
+
+Proof. Here $u=5/8$, $v=3/8$, $h=4/5$ and the Poisson means are
+$2,2+\log2$. Their affinity is $e^{-\Delta_\mu^2/2}$ with
+$\Delta_\mu=\sqrt{2+\log2}-\sqrt2$. Cauchy–Schwarz gives
+$\operatorname{TV}(p,r)\le\sqrt{1-e^{-\Delta_\mu^2}}<\Delta_\mu$,
+and $\log2<7/10$ implies
+$\Delta_\mu<7/(20\sqrt2)<1/4$.
+Consequently the maximum source mass of an $r$-level-$u$ test satisfies
+$x_\nu(u)\le u+\operatorname{TV}(p,r)<7/8$.
+The strictly decreasing floor source error of I §122 obeys
+
+$$
+f(7/8)=\frac18+\sqrt{\frac{229}{320}}
+>\frac{\sqrt{15}}4,
+$$
+
+where the last comparison is equivalent to
+$\sqrt{15}>19/5$, and $15>361/25$. I Theorem 122.1 therefore gives
+$\delta>d$. This is a strict comparison, not a numerical value of
+$\delta-d$.
+
+Here $F=(3+\sqrt{41})/8$, and the larger term in (1208.3) is the
+displayed $D$: $2F/3<5/6<(2d+R)/3$.
+Moreover
+
+$$
+\eta=\frac{\sqrt6}4-\frac{\sqrt{15}}{12}-\frac{\sqrt2}6
+>\frac{61}{100}-\frac{31}{96}-\frac{17}{72}
+=\frac{367}{7200}>\frac1{20},\qquad
+\frac{(2+\log2)^9}{9!}<\frac{(27/10)^9}{9!}<\frac1{20}<v.
+$$
+
+The square-root bounds follow by squaring the positive rationals
+$61/25$, $31/8$, $17/12$. Also
+$e^{7/10}>1+7/10+(7/10)^2/2+(7/10)^3/6>2$.
+Thus $m=9$ satisfies the exact cutoff condition. It is a sufficient
+cutoff; minimality is not asserted. $\square$
+
+**corollary 1211.2 (Asymptotically optimal common physical reverse).**
+In the faithful experiment (121.1), with actual encoder
+$T=\operatorname{Tr}_E$, actual ordinary-Petz targets
+$A_{N,0}=\rho^{\otimes N}$, $A_{N,\pm}=(Y^{(\pm)})^{\otimes N}$,
+and sequences $N\Delta\to\lambda$, $N(1-b)\to\nu$,
+the physical full-norm reverse deficiency satisfies
+$\delta_N\to\delta=\delta_m$. An optimizer of (1210.1) gives one
+label-independent joint-output CPTP inverse with maximum error
+$\delta+o(1)$.
+
+Proof. Compose the retained-to-Poisson channel of I Theorem 121.1,
+the finite count coarsening, the optimal qutrit preparation, and that
+theorem's qutrit-to-physical-joint inverse channel. The latter restores
+the joint spin blocks, multiplicities and flags; it is the joint inverse,
+not a preparation of retained marginals alone. Contractivity bounds the
+physical error by $\delta$ plus the two vanishing comparison errors.
+Conversely, compose any physical inverse with the Poisson-to-retained
+and physical-joint-to-qutrit channels of §121. This gives
+$\delta\le\delta_N+o(1)$, proving convergence and optimality.
+All maps may depend on the fixed known parameters and sequence, never
+on the label. The two returned labels still share one retained law.
+$\square$
+
+## 1212. Poisson-cutoff antecedents, attribution and formalization scope
+
+The physical two-way experiment, pair floor, exact floor criterion
+and support transition belong to I §§121–125. II Proposition 140.1
+already supplies the exact finite count/Schur SDP, and II Theorem 141.1
+the inclusive eventual physical-floor result on its specified sequence.
+IX §§757–761 own the sharp zero-opening scalar solution, rank transitions
+and faithful transfer. XXII §§1194–1198 own the finite faithful rare-count
+certificates and strict cost of merging positive counts. The present
+`repo-derived` extension is the positive-opening full-witness dual and
+the prescribed exact finite limiting SDP, including tied optimal tails.
+Within fixed known parameters this supplies the above-floor variational
+characterization left outstanding in I §125 and XXII §1198.
+It adds no external priority claim.
+
+The supplied `poisson-finite-tail-dual-proof.txt` is the author input;
+its independent `poisson-finite-tail-audit/result.json` records APPROVE
+for the base finite-tail theorem. The stronger prescribed cutoff and
+tied conditional replacement are supplied in
+`poisson-explicit-exact-cutoff.txt` and `poisson-tie-tail-constant.txt`.
+The one-constant trial is credited to the supplied Oracle-derived
+`poisson-constant-trial-simplification.txt`; its proposed sign-invariant
+dual is not used. The base audit does not certify these later
+strengthenings. The supplied `poisson-explicit-cutoff-audit/review.txt`
+now records terminal independent APPROVE for the prescribed cutoff and
+tied conditional replacement, using the earlier piecewise strict
+constant bound. Proposition 1208.1 uses the simpler constant trial,
+whose complete strict-bound proof is given above. The overlapping
+same-turn dual/rank arguments and the additional certificate are
+credited distinctly in §1213. The exact reviews are preserved in
+`replay/poisson-exact-cutoff/`. No new Oracle call or delegated review
+was obtained for this publication.
+
+The exact additional targets for existing Requests #1285 are
+`proposition/1208.1`, `theorem/1209.1`, `theorem/1210.1`,
+`corollary/1211.1` and `corollary/1211.2`, with their displayed
+hypotheses and full-norm convention. Canonical atom IDs and contexts are generated by the scoped native
+intake accompanying this publication. These ordinary mathematical
+results do not assert Lean/kernel acceptance or frozen coverage.
+The fixed-parameter limiting value is characterized exactly by a finite
+SDP; an elementary scalar formula at general positive opening, uniform
+simulation with unknown parameters, simultaneous physical unbounded
+opening, and unrestricted ordinary $C(2)=6$ remain outside this result.
+Exact finite-$N$ attainment retains the hypotheses of II §§140–141;
+the present asymptotic transfer alone adds no such assertion.
+
+## 1213. Four real parameters and a certified positive-opening coarsening loss
+
+Keep exactly the fixed known parameters, full norm, targets and actual
+labels of (1208.1)–(1208.2). The following parametrizes the same dual;
+it does not supply a second proof of Theorem 1209.1.
+
+**proposition 1213.1 (Compact four-real-parameter value).** Put
+$\beta=2-\alpha$, let $\xi\in S^1\subset\operatorname{span}\{E,F\}$
+and $z=(z_e,z_o)\in S^2\subset\mathbb R^3$, and define
+
+$$
+\begin{gathered}
+e(\ell)=\frac{\alpha\ell+\beta\|z_e\|^2+
+\sqrt{(\alpha\ell-\beta\|z_e\|^2)^2+
+4\alpha\beta\ell(\xi\mathbin{\cdot}z_e)^2}}2,\qquad
+c=\beta z_o^2,\\
+\delta=\max_{\substack{0\le\alpha\le2\\\xi\in S^1,\ z\in S^2}}
+\left\{\alpha|\langle P,\xi\rangle|^2+
+\beta|\langle Q_+,z\rangle|^2-
+\sum_{k\ge0}r_k\max\{c,e(\ell_k)\}\right\},\qquad
+\ell_k=p_k/r_k.
+\tag{1213.1}
+\end{gathered}
+$$
+
+Here the overlaps use the vectors in (1208.1). For $\nu>0$ the
+likelihood ratios are (1209.3); at $\nu=0$ they are
+$\ell_0=q^{-1}$ and $\ell_k=0$ for $k>0$, so the sum has just two
+aggregated terms. The four real parameters are $\alpha$, one circle
+angle and two sphere angles. The maximum is attained.
+
+Proof. Since $\delta\ge d>0$, at every optimal primal–dual pair
+each nonzero witness is supported on the one-dimensional positive
+eigenspace of its pure-target residual, by the same slackness argument
+as in Theorem 1209.1. This argument also holds at $\delta=d$;
+zero witnesses are allowed. The source eigenvector is even. Real
+preparations permit real witnesses by conjugation averaging. Thus an
+optimal pair has $2H_0=\alpha\Pi_\xi$,
+$2H_1=\beta\Pi_z$, with an arbitrary unit vector assigned to a zero
+multiplier. Every such pair is dual feasible. The even top eigenvalue
+of $\alpha\ell\Pi_\xi+\beta|z_e\rangle\langle z_e|$ is the
+displayed $e(\ell)$; its odd competitor is $c$. Substitution in
+(1209.1), retaining the full target pairing with $z$, proves (1213.1).
+Compactness and uniform probability-tail convergence give attainment.
+This is an exact value reduction, with no elementary closed-form or
+unique-optimizer assertion. $\square$
+
+**theorem 1213.2 (Exact count-zero/positive separation).** At
+$\lambda=\nu=2\log2$, let $\delta_{\rm full}$ be (1208.2) and
+$\delta_{\rm merge}$ the optimum when the only observed record is
+$K=0$ versus $K>0$. Then
+
+$$
+\begin{aligned}
+0.9683054805&\le\delta_{\rm full}\le0.9683054812,\\
+0.9713016958&\le\delta_{\rm merge}\le0.9713016965,\\
+\delta_{\rm merge}-\delta_{\rm full}
+&\ge\frac{14981073}{5000000000}=0.0029962146,\\
+\delta_{\rm full}-\frac{\sqrt{15}}4&>0.0000596439.
+\tag{1213.2}
+\end{aligned}
+$$
+
+The maximum pairwise deficiency is exactly $d=\sqrt{15}/4$.
+Both value intervals have width $7/10^{10}$. These are exact rational
+enclosures of the original infinite Poisson optimum and of its stated
+two-outcome coarsening, over all common quantum decoders.
+
+Proof. Write $L=\log2$. Here $q=1/2$, $u=5/8$, $v=3/8$, $h=4/5$,
+and the target projectors in the ordered basis $E,F,O$ are
+
+$$
+\Pi_P=\begin{pmatrix}4/5&2/5&0\\2/5&1/5&0\\0&0&0\end{pmatrix},
+\quad
+\Pi_{Q_+}=\begin{pmatrix}5/8&0&\sqrt{15}/8\\0&0&0\\
+\sqrt{15}/8&0&3/8\end{pmatrix},\quad
+\Pi_{Q_-}=J\Pi_{Q_+}J.
+\tag{1213.3}
+$$
+
+The source and recovery means are $L,2L$, respectively, with
+$(p_0,p_1,p_2)=(1/2,L/2,L^2/4)$ and
+$(r_0,r_1,r_2)=(1/4,L/2,L^2/2)$; the tails are their exact
+complements to one. The merged laws are exactly $(1/2,1/2)$ and
+$(1/4,3/4)$, with the latter law on BOTH recovery labels.
+
+The complete finite rational witness is
+`replay/poisson-exact-cutoff/exact-poisson/certificate.json`.
+Its full primal prepares the supplied densities $A_0,A_1,A_2$ and
+$\Pi_O$ at every $k\ge3$; the merged primal uses its two supplied
+densities. Its duals are rational $X,Y\succeq0$ with
+$\operatorname{Tr}(X+Y)=2$, $X$ even, and $B=\mathcal E_J(Y)$.
+The full support caps obey
+
+$$
+c_jI-\ell_jX-B\succeq0\quad(j=0,1,2),\qquad
+c_TI-X/4-B\succeq0,\qquad c_T=B_{OO},
+\tag{1213.4}
+$$
+
+where $(\ell_0,\ell_1,\ell_2)=(2,1,1/2)$ and
+$\ell_k=2^{1-k}\le1/4$ for every $k\ge3$.
+Thus the last cap holds at every tail count by adding
+$(1/4-\ell_k)X\succeq0$, and is attained on $O$. The full
+all-decoder lower bound is consequently
+$\operatorname{Tr}(X\Pi_P)+\operatorname{Tr}(Y\Pi_{Q_+})
+-\sum_{j=0}^2r_jc_j-r_{\ge3}c_T$.
+The merged dual uses the two ratios $2,2/3$. These are feasible
+witnesses in twice (1209.1); neither dual target is parity-pinched.
+The infinite-tail converse does not presume a constant-tail optimizer.
+
+Run `python3 -B replay/poisson-exact-cutoff/exact-poisson/verify_certificate.py`
+from the repository root. The unchanged standard-library verifier
+checks all 140 nonempty principal minors of 20 symmetric matrices,
+exact density and dual normalizations, and all support caps. Its 208
+checks use the positive 80-term series
+$L=2\sum_{n\ge0}3^{-2n-1}/(2n+1)$ with remainder bounded by
+$2\,3^{-161}/(161(1-1/9))$, and an integer-square-root bracket
+for $\sqrt{15}$ at denominator $10^{60}$. It checks the nominal
+primal residuals exactly and bounds their true coefficient/target
+perturbations by $10^{-30}$ in operator norm. Adding this to each
+supplied $s$ gives the rigorous full-norm upper bound $2(s+10^{-30})$.
+Outward rational rounding gives precisely the two intervals in
+(1213.2); subtracting their endpoints gives the displayed gap.
+
+The recovered pair's identical law gives exact deficiency $d$, while
+each source/recovery pair has the constant midpoint upper bound
+$\sqrt{1-q}=1/\sqrt2<d$. The full certified lower endpoint squared
+exceeds $15/16$; subtracting the upper $\sqrt{15}/4$ bracket gives
+the stated strict excess. Independently, the exact floor test has
+boundary count 2 and power $11/16+L/4$, strictly below
+$d(2-d)/(2d-4/5)$; the verifier certifies this inequality too.
+Thus the full observation itself is above its pair floor.
+The source and both actual joint physical returns retain the fixed-
+parameter asymptotic interpretation of Corollary 1211.2. For the
+zero/positive record, convergence of the two physical zero-count
+probabilities gives the same coarsened limiting experiment.
+$\square$
+
+This fixture has $\nu=2\log2$, distinct from the $\nu=4$ example
+of §1211 and from the faithful finite-$N$ certificate in XXII.
+Its full witness uses an odd tail starting at 3; the nonzero-width
+enclosures alone do not assert $\delta_{\rm full}=\delta_3$.
+The prescribed exact finite equality at every parameter remains
+Theorem 1210.1, including its tied branch and $\nu=0$ endpoint.
+
+The supplied `ternary-reverse/exact-poisson-research/proof.txt` owns
+this explicit parametrization and separation certificate;
+`poisson-separation-audit/audit.txt` records terminal independent
+APPROVE, including independent rational replay (259 checks, 161
+principal minors). The shared dual/rank arguments overlap the
+same-turn finite-cutoff derivation; no priority between them is
+assigned. The full research proof, exact certificate, unchanged
+verifier and exact output are preserved in the portable `exact-poisson/`
+packet above. `replay/poisson-exact-cutoff/provenance.json` records
+the exact supplied input hashes and reviews. These are repo-derived
+ordinary mathematical results. All original physical assumptions,
+both phase targets and source attributions remain in force; no
+finite-$N$ equality/rate, unknown-parameter simulator, simultaneous
+unbounded-opening theorem, Lean acceptance or unrestricted ordinary
+$C(2)=6$ claim is added.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,405 @@
+POSITIVE-OPENING TERNARY PETZ REVERSE: STRONG DUAL, COUNT THRESHOLDS,
+AND AN EXACTLY CERTIFIED ABOVE-FLOOR POISSON SEPARATION
+12 December 2026. All distances use the FULL trace norm.
+Status: ordinary mathematical proof and exact finite arithmetic; no Lean claim.
+
+Main deliverable
+
+For the actual source and two flag-swapped ordinary Petz recoveries of
+Theory main section 28 and Continuation I sections 121--125, consider
+N Delta -> lambda > 0 and N(1-b) -> nu > 0 with fixed known parameters.
+The exact limiting deficiency has the strong dual (4) and the compact
+four-real-parameter value formula (7) below. These optimize over ALL
+common quantum decoders and preserve both real phase targets.
+
+At the strictly positive Poisson point
+
+        lambda = nu = 2 log 2,
+        source mean = log 2, recovery mean = 2 log 2,
+
+an explicit common decoder and an all-decoder converse certify
+
+  0.9683054805 <= delta_full <= 0.9683054812,
+  0.9713016958 <= delta_merge <= 0.9713016965.             (A)
+
+Here merge keeps only count zero versus positive count. Therefore
+
+  delta_merge - delta_full >= 0.0029962146,
+  delta_full - largest pairwise deficiency > 0.0000596439. (B)
+
+Each interval has width 7/10^10. The pairwise maximum is exactly
+sqrt(15)/4, not 1. The full decoder uses distinct preparations at counts
+0,1,2 and the fixed odd pure state at every count >=3. A single rational
+PSD inequality certifies its infinite-tail dual bound. The certificate
+uses only finite rational matrices, rational bounds for log 2 and sqrt 15,
+and exhaustive exact principal minors. Solver status is not a premise.
+
+1. Physical source and exact meaning of the limit
+
+Use precisely the physical partial trace T=Tr_E, E=R=C^2, and
+
+ rho = sum_{j=+/-1} |j><j| tensor (I+bX)/4,
+ sigma^(s) = sum_j |j><j| tensor (I+s j aZ)/4,
+ a=sqrt(1-c^2), 0<b,c<1.
+
+Their actual ordinary Petz returns are
+
+ Y^(s) = sum_j |j><j| tensor (I+cbX+s j aZ)/4,
+ T rho=(I+bX)/2,  T Y^(+) = T Y^(-)=(I+cbX)/2,
+ Delta = D(rho||sigma^(s))-D(T rho||T sigma^(s))=-log c.
+
+All are faithful; the normalized returned block has squared Bloch length
+1-c^2(1-b^2)<1. The same label is used across all N copies. No phase
+register survives the physical partial trace. A controlled X on the
+negative flag fixes rho and removes the common fair flag from all three
+joint targets. It does NOT give a flag to the retained experiment.
+
+We use the already proved two-way CPTP comparison of I Theorem 121.1.
+Writing
+
+ q=exp(-lambda/2), u=(1+q^2)/2, v=1-u, h=q/u,
+ d=2 sqrt(uv)=sqrt(1-q^4),
+
+the joint targets on orthonormal E,F,O are the three pure densities
+
+ P = |sqrt(h)E+sqrt(1-h)F><same|,
+ Q_+ = |sqrt(u)E+sqrt(v)O><same|,
+ Q_- = |sqrt(u)E-sqrt(v)O><same|.                       (1)
+
+The observation laws are p_k=Poi(nu/2)(k) and r_k=Poi((nu+lambda)/2)(k),
+with laws (p,r,r) for labels (0,+,-). Both phase targets remain present.
+The finite physical deficiencies converge to the limiting value below
+by composition of those two-way channels and trace-norm contractivity.
+The results here do not add a simultaneous unbounded-nu limit or an
+unknown-parameter decoder.
+
+2. A particularly small exact primal SDP
+
+Every decoder on the diagonal count inputs is exactly a family of output
+densities A_k; it extends to a CPTP channel by count measurement and
+preparation. Compressing outputs to span(E,F,O), filling the complement
+with a state there, fixes all targets and cannot increase errors.
+Average the preparations under V=diag(1,1,-1), and under entrywise complex
+conjugation. This causes no loss: V fixes P and swaps Q_+,Q_-, and every
+conjugate preparation is itself a density defining a valid preparation
+channel. Thus A_k can be real symmetric and V-invariant. This is a
+symmetry reduction of the competitors, not dephasing of either target.
+
+Let R0=sum p_k A_k, R1=sum r_k A_k. If D is any density and Pi is a pure
+density, Pi-D has at most one strictly positive eigenvalue, because its
+quadratic form is nonpositive on the orthogonal complement of Pi's
+vector. Its trace is zero, so
+
+             ||Pi-D||_1 = 2 lambda_max(Pi-D).
+
+Consequently the exact value delta_full is min 2s subject to
+
+ A_k >=0, Tr A_k=1, V A_k V=A_k, A_k real,
+ R0+sI-P >=0,                 R1+sI-Q_+ >=0.             (2)
+
+All matrices here are 3 by 3. One may write
+
+ A_k = [[x_k,z_k,0],[z_k,y_k,0],[0,0,1-x_k-y_k]],
+ x_k,y_k>=0, x_k+y_k<=1, z_k^2<=x_k y_k.
+
+This retains the even quantum coherence z_k. Compactness of the product
+of density spaces and uniform control of both probability tails show
+attainment. The same proof applies to any finite count coarsening.
+Merging all counts >M gives an ordinary finite SDP, with value delta_M
+satisfying
+
+  0 <= delta_M-delta_full <= 2 max(sum_{k>M}p_k,sum_{k>M}r_k). (3)
+
+Indeed replace the tail preparations of an optimum by any one density;
+each decoded mixture changes by at most twice its tail mass. Thus these
+finite SDPs give a convergent, explicit certified approximation scheme.
+
+3. Strong dual, including the countably infinite experiment
+
+For a matrix Y let B=(Y+VYV)/2. Let X,Y be real symmetric PSD matrices,
+VXV=X, and Tr X+Tr Y=2. Then
+
+ delta_full = max_{X,Y}
+   { Tr XP + Tr YQ_+ - sum_{k>=0} lambda_max(p_k X+r_k B) }. (4)
+
+The maximum is attained; there is no duality gap. For a coarsening into
+cells C replace each p_k,r_k by p_C=sum_C p_k,r_C=sum_C r_k.
+
+Proof. For fixed preparations the maximum over X,Y in this compact
+convex set of
+
+      Tr X(P-R0)+Tr Y(Q_+-R1)
+
+is max(2 lambda_max(P-R0),2 lambda_max(Q_+-R1)), exactly the objective
+in (2). X can be parity invariant since P-R0 is. The product preparation
+space is compact convex in its product topology. The displayed bilinear
+form is continuous there: the probability tails bound its dependence on
+all sufficiently large coordinates uniformly. The compact minimax theorem
+therefore interchanges minimum and maximum. Minimizing separately over
+A_k subtracts lambda_max(p_k X+r_k B). Such a maximal eigenvector can be
+chosen real and in a parity block, so the restriction on A_k does not
+change this support function. The sum converges uniformly on the dual
+set, since its tail is at most 2 sum_tail(p_k+r_k). This also proves
+continuity and dual attainment. This is a finite-dimensional dual
+optimization with an explicitly summable scalar series.
+
+For an independent direct converse valid even before symmetrizing a
+competitor, write alpha=Tr X, beta=Tr Y. Pure-target norm duality gives
+
+ max(e0,e+,e-) >= alpha e0/2 + beta(e++e-)/4
+ >= Tr XP+Tr YQ_+ -sum_k Tr[(p_k X+r_k B) A_k].
+
+Bounding each term by its largest eigenvalue proves the lower side of
+(4) for arbitrary complex output preparations. The exact physical
+reduction then covers arbitrary physical quantum decoders as well.
+
+4. Rank-one duals and an exact four-parameter value formula
+
+At a primal/dual optimum put s=delta_full/2>0. Complementarity gives
+
+ X(R0+sI-P)=0,                Y(R1+sI-Q_+)=0,             (5)
+
+and every A_k is supported on the maximal eigenspace of p_k X+r_k B.
+For example, the duality gap is exactly the sum of the nonnegative
+terms Tr X(R0+sI-P), Tr Y(R1+sI-Q_+), and
+lambda_max(G_k)-Tr G_k A_k. Equality forces each to vanish.
+
+Because Rj+sI is positive definite and each subtracted target has rank
+one, either residual PSD matrix in (5) has nullity at most one. The
+source residual is strictly positive on O. Hence an optimal dual can
+be written
+
+ X=alpha |xi><xi|,   Y=beta |eta><eta|, alpha+beta=2,
+ xi in span(E,F) real unit, eta=(eta_e,eta_o) real unit.  (6)
+
+Zero multipliers are allowed. Above d both multipliers are nonzero:
+alpha=0 would omit the source constraint and yield at most the recovered
+pair value d; beta=0 gives at most zero. In that regime both constraints
+in (2) are active. Rank-one duality is proved here from complementarity,
+not imposed as an ansatz.
+
+Define ell_k=p_k/r_k=exp(lambda/2)[nu/(nu+lambda)]^k and
+
+ e(ell) = {alpha ell + beta ||eta_e||^2
+       + sqrt[(alpha ell-beta ||eta_e||^2)^2
+                +4 alpha beta ell (xi dot eta_e)^2]}/2,
+ c = beta eta_o^2,             kappa(ell)=max(c,e(ell)).
+
+Equation (4) becomes the EXACT compact four-real-parameter maximization
+
+ delta_full = max_{alpha in [0,2], xi in S^1, eta in S^2}
+   { alpha |<Pvector,xi>|^2 + (2-alpha)|<Q_+vector,eta>|^2
+                              -sum_k r_k kappa(ell_k) }. (7)
+
+Indeed (6) supplies an optimum in this subset, and every tuple in the
+subset is dual feasible. The four parameters are alpha, the angle of
+xi and the two angles of eta. Formula (7) is an exact value reduction,
+not a claim of a closed elementary expression or a globally unique
+maximizer. It already includes both real phase targets through B.
+
+5. Exact threshold structure of an optimal reverse
+
+At an optimum of (7) with alpha,beta>0 the even and odd dual blocks are
+
+ G_even/r_k = alpha ell_k xi xi^T + beta eta_e eta_e^T,
+ G_odd/r_k  = c.
+
+The top even eigenvalue e(ell) is nondecreasing in ell, while ell_k
+strictly decreases in k. Thus the odd-maximizing counts form a terminal
+interval, with possible ties. In the strict even region A_k is supported
+on the even maximal eigenspace (and is its pure projector when simple).
+In the strict odd region A_k is exactly |O><O|. At equality A_k can be a
+parity-invariant density on the tied maximal eigenspace. Degeneracies are
+included; a universal unique-cutoff or unique-decoder claim is not made.
+
+An exact inclusive test for the odd region is
+
+ H-alpha ell xi xi^T >=0,
+ H=beta(eta_o^2 I_2-eta_e eta_e^T).                       (8)
+
+It requires just the two diagonal and determinant inequalities of a
+2 by 2 matrix. In the nondegenerate case eta_o^2>1/2, H is positive
+definite and (8) is exactly
+
+ ell <= ell_* = 1/[alpha xi^T H^{-1} xi].               (9)
+
+Equivalently the right side is det(H)/(alpha xi^T adj(H)xi).
+The latter determinant condition is affine in ell because xi xi^T has
+rank one. There is at most one boundary count, and all larger counts
+are exactly odd. Their dual sum is c times a Poisson survival probability;
+the preparation and dual evaluations reduce to finitely many counts.
+When eta_o^2<1/2 the odd block cannot maximize at positive ell. At
+eta_o^2=1/2 use the inclusive PSD test (8), which preserves possible
+plateaus and degeneracy instead of dividing by a singular matrix.
+
+There is also an exact coarsening criterion at the dual level. For any
+full optimal dual, a coarsened problem has the lower bound
+
+ delta_coarse >= delta_full + sum_cells[
+       sum_{k in C} lambda_max(G_k)-lambda_max(sum_{k in C}G_k)]. (10)
+
+All summands are nonnegative. Equality in a cell is equivalent to a
+common unit maximal eigenvector for every G_k in it with positive weight:
+a maximal eigenvector of the sum attains equality in each nonnegative
+Rayleigh gap. Thus incompatible maximizing directions in one merged
+cell prove strict coarsening loss. This is a common-channel statement.
+
+6. An explicit additional threshold: zero/positive-count coarsening
+
+Keep the known floor criterion of I sections 122--124, with
+f(x)=1-x+sqrt((1+x)^2-4hx). For the zero/positive observation, let
+A=exp(-nu/2) and B=qA. Since u>q>=B, its exact testing optimum is
+
+ x_merge(u)= A+(1-A)(u-B)/(1-B)
+           =[u+A(1-u-q)]/(1-qA).                       (11)
+
+It comes from accepting zero with probability one and a positive count
+with probability (u-B)/(1-B). The same midpoint rigidity used in I gives
+
+       delta_merge=d iff f(x_merge(u))<=d.             (12)
+
+When f(1)<d<f(u), let x_* be the known floor root
+
+ x_* = d(2-d)/[2d-4(1-h)] in (u,1).
+
+The merged record attains the floor exactly for 0<=nu<=nu_merge, where
+
+ nu_merge = -2 log[(x_*-u)/(v-q(1-x_*))].              (13)
+
+The fraction is strictly between zero and one: its denominator minus
+its numerator is (1-q)(1-x_*)>0. For every nu>0 the full testing
+optimum x_nu(u) is strictly larger than x_merge(u). Indeed the merged
+optimizer has the same interior randomization at all positive counts;
+shifting equal r-mass from count 2 to count 1 strictly improves its
+p-mass, since the likelihood ratios strictly decrease and both masses
+are positive. It therefore cannot optimize the full experiment.
+
+Consequently, in this intermediate loss regime, the full floor-opening
+threshold nu_full of I is strictly larger than (13). On
+nu_merge < nu <= nu_full the full observation attains d and the merged
+one strictly exceeds d. Formula (13) supplies the exact additional
+coarsening threshold. The other regimes f(1)>=d or f(u)<=d retain the
+boundary classifications in I for both records. This does not assert
+that coarsening loss is always strict everywhere above both thresholds;
+(A) supplies an exactly certified point in that harder region.
+
+7. Exact infinite-Poisson fixture and its certificate
+
+At lambda=nu=2 log 2, write L=log 2. The targets and the first three
+probabilities are
+
+ P=[[4/5,2/5,0],[2/5,1/5,0],[0,0,0]],
+ Q_+=[[5/8,0,sqrt(15)/8],[0,0,0],[sqrt(15)/8,0,3/8]],
+ Q_-=V Q_+ V,
+ p0=1/2, p1=L/2, p2=L^2/4,
+ r0=1/4, r1=L/2, r2=L^2/2,
+ p_tail=1-p0-p1-p2, r_tail=1-r0-r1-r2.                 (14)
+
+For the full dual ell0=2, ell1=1, ell2=1/2, and ell_k<=1/4 for k>=3.
+The full packet in certificate.json provides rational X,Y>=0, trace sum
+two, X supported on E,F, rational caps c0,c1,c2, and cT=B_oo, satisfying
+
+ c_j I - ell_j X-B >=0 (j=0,1,2),
+ cT I - X/4-B >=0.                                    (15)
+
+Since X>=0, the last inequality proves cT I-ell_k X-B>=0 for every
+k>=3, with equality on O. Therefore a rigorous infinite-Poisson lower
+bound is
+
+ Tr XP+Tr YQ_+ - r0 c0-r1 c1-r2 c2-r_tail cT.           (16)
+
+This is a bound for all full-count quantum decoders, even those that
+use infinitely many different tail preparations. No tail truncation or
+assumption of coarsening sufficiency enters this converse.
+
+The full primal packet gives rational density matrices A0,A1,A2 and
+A_tail=O. This defines the common CPTP reverse at every count, not just
+a truncated carrier. The merged packet gives two rational densities
+and two caps at likelihood ratios 2 and 2/3. Its exact observation
+probabilities are (1/2,1/2) and (1/4,3/4).
+
+Each upper packet includes a rational s. At rational approximations
+Lhat and zhat of log 2 and sqrt 15, the exact matrices
+
+ R0hat+sI-P,                 R1hat+sI-Qhat
+
+are PSD. The verifier bounds the total operator-norm discrepancy between
+each nominal residual and its true counterpart by eps=10^-30. Thus
+Rj+(s+eps)I-target_j is PSD, and (2) gives the exact upper bound
+2(s+eps). The final decimal rational bounds in (A) are outward rounded.
+
+All matrices and caps are fully specified in certificate.json; there
+are no omitted numerical premises. verify_certificate.py uses only
+Python's standard library. Its replay passes 208 exact checks, including
+140 principal minors. It checks every nonempty principal minor of
+each 3 by 3 PSD matrix, normalization and parity, and computes (16) by
+rational interval arithmetic. It bounds
+
+ log 2 = 2 sum_{n>=0} 3^(-2n-1)/(2n+1)
+
+by the first 80 terms and the geometric upper remainder
+2*3^(-161)/(161*(1-1/9)). The sqrt(15) bracket is obtained by integer
+square root at denominator 10^60, checking both squared endpoints.
+These also rigorously cover every true probability and target entry.
+
+The certificate implies (A) and (B) by exact rational arithmetic. In
+particular its full lower bound squared exceeds 15/16. The recovered
+pair has exact deficiency d=sqrt(15)/4 because the observation laws
+coincide and the midpoint attains half their full separation. Each
+source/recovery pair has deficiency at most sqrt(1-q)=1/sqrt(2) by its
+constant midpoint channel. Hence the pairwise maximum is exactly d.
+The verifier also checks the coarsening gap as the rational inequality
+
+       L_merge-U_full = 14981073/5000000000 > 0.002996.
+
+For an independent analytical identification of the above-floor regime,
+the full floor test has its cutoff at count 2 and
+
+          x_nu(u)=11/16+(log 2)/4 < x_*.
+
+The merged test gives x_merge(u)=3/4. The verifier checks the cutoff
+inequalities and the strict x_nu(u)<x_* using the same exact intervals.
+Thus the example is beyond the full floor-attainment threshold, rather
+than just a coarsening effect while the full problem stays on its floor.
+
+8. Interpretation, provenance, reproducibility, and limits
+
+Source pin: 00bb34842134603e1af7f818fe50d52e4878fc91. Read-only source
+receipts identify main section 28, I sections 121--125, XXII sections
+1194--1198, and the requested continuation-dec12/three-state-rare-support-
+deficiency/proof.txt. The main volume and I own the physical experiment,
+its two-way Poisson limit, midpoint rigidity and the original floor
+threshold; the primary local physical proof is also hashed in the
+source receipt. XXII and that local proof own the N=2 faithful finite-copy
+rational certificate. That finite-copy result does not imply (A).
+
+New results here are the exact compact dual/value reduction (4),(7),
+its saddle-point rank and count-threshold consequences, the explicit
+merged-record threshold (13) and strict comparison, and the infinite-
+Poisson above-floor certificate (A). These are repo-derived ordinary
+mathematical results, without a worldwide novelty or priority claim.
+
+Run: python3 -B verify_certificate.py in this research directory.
+certificate.json is the complete finite witness; verification.json is
+its exact replay output. generate_certificate.py uses numerical SDP
+software only to discover witnesses. Its solver convergence, rounded
+eigenvalues and tolerances have no role in the proof.
+
+There is no extra phase output in any construction. Both Q_+ and Q_-
+are targets with their actual off-diagonal real phases. All reverses
+are common preparations chosen by source-versus-recovery count data.
+The previously proved two-way channels lift them to asymptotically
+attaining physical reverses for fixed known lambda,nu, and lift the
+lower bound to the limiting physical deficiencies. For the physical
+zero/positive coarsening, its two input zero probabilities converge
+directly to exp(-nu/2) and exp(-(nu+lambda)/2), so the same comparison
+also applies to that coarsening. We do not identify
+a finite-N physical value with this limit or claim a finite-N rate.
+
+An elementary closed expression throughout the above-floor region,
+a classification of all degeneracies or rank transitions as lambda,nu
+vary, and formal Lean/kernel validation remain open here. In particular
+(9) describes count activation at an optimal dual; it is not a solved
+map from all parameters to a unique optimizer. No build, worktree,
+repository write, external post or delegation was performed. The
+research directory and exact certificates are retained as the delivery.

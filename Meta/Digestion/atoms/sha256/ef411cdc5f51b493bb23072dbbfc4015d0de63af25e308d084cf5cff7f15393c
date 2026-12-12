@@ -1,0 +1,46 @@
+## 1208. Positive-opening Poisson reverse: a strict constant-decoder bound
+
+This batch appends after XXIII §1207 at Theory
+`00bb34842134603e1af7f818fe50d52e4878fc91`. Use the actual joint and
+retained experiments of I §§121–125, at fixed known
+$\lambda>0$, $0\le\nu<\infty$, with the **full trace norm**. Set
+
+$$
+\begin{gathered}
+q=e^{-\lambda/2},\quad u=(1+q^2)/2,\quad v=1-u,\quad h=q/u,
+\quad d=2\sqrt{uv},\\
+P=\sqrt h\,E+\sqrt{1-h}\,F,\qquad
+Q_\pm=\sqrt u\,E\pm\sqrt v\,O,\\
+p_k=e^{-\nu/2}(\nu/2)^k/k!,\qquad
+r_k=e^{-(\nu+\lambda)/2}((\nu+\lambda)/2)^k/k!.
+\tag{1208.1}
+\end{gathered}
+$$
+
+Here $E,F,O$ are orthonormal and $\Pi_z=|z\rangle\langle z|$;
+at $\nu=0$, interpret $p$ as the point mass at zero.
+The observed laws are $p,r,r$: both distinct recovered targets have
+the same count law. Write $\delta=\delta_3(\lambda,\nu)$ for the
+minimum, over density preparations $C_k$ on this qutrit, of
+
+$$
+\max\left\{\left\|\Pi_P-\sum_kp_kC_k\right\|_1,
+\left\|\Pi_{Q_+}-\sum_kr_kC_k\right\|_1,
+\left\|\Pi_{Q_-}-\sum_kr_kC_k\right\|_1\right\}.
+\tag{1208.2}
+$$
+
+Let $J=\Pi_E+\Pi_F-\Pi_O$ and
+$\mathcal E_J(H)=(H+JHJ)/2$. Symmetry averaging permits $JC_kJ=C_k$;
+entrywise conjugation also permits real preparations. Put
+
+$$
+\begin{gathered}
+W=u\Pi_E+v\Pi_O,\qquad
+F=v+\sqrt{v^2+2(1-q)^2},\qquad R=2\sqrt{1-q},\\
+D=\max\{2F/3,(2d+R)/3\},\qquad
+\eta=(2\sqrt v-D)/2.
+\tag{1208.3}
+\end{gathered}
+$$
+

@@ -1,0 +1,40 @@
+**proposition 1208.1 (Strict bound and forced odd mass).** For every
+stated parameter pair,
+$d\le\delta\le D<2\sqrt v$ and $\eta>0$.
+Every parity-invariant optimal recovery mixture
+$B_1=\sum_kr_kC_k$ has odd weight at least $\eta$.
+
+Proof. The constant preparation $2W/3+\Pi_P/3$ has source error
+$2F/3$, since
+$\|\Pi_P-W\|_1=v+\sqrt{(1+u)^2-4q}=F$.
+Its recovered errors are at most $(2d+R)/3$, by the triangle inequality
+and $\|\Pi_{Q_\pm}-\Pi_P\|_1=R$.
+Moreover
+
+$$
+\frac F{\sqrt v}=\sqrt v+
+\sqrt{v+\frac{4(1-q)}{1+q}}\le2\sqrt2<3.
+$$
+
+The function
+$g(q)=(2d+R)/(2\sqrt v)
+=\sqrt2\sqrt{1+q^2}+\sqrt2/\sqrt{1+q}$
+has second derivative
+$g''(q)=\sqrt2[(1+q^2)^{-3/2}+(3/4)(1+q)^{-5/2}]>0$ on $[0,1]$.
+Its endpoint values are $2\sqrt2,3$, so $g(q)<3$ for $0<q<1$.
+Both terms defining $D$ are therefore strictly below $2\sqrt v$.
+The pair bound $\delta\ge d$ is I Theorem 122.1.
+
+Every even-supported density $B$ has error at least $2\sqrt v$
+against $\Pi_{Q_+}$. Indeed its $E,O$ residual compression is
+$\left(\begin{smallmatrix}u-x&\sqrt{uv}\\\sqrt{uv}&v\end{smallmatrix}\right)$
+with $x=\langle E,BE\rangle\le1$; its largest eigenvalue is at least
+that at $x=1$, namely $\sqrt v$. A pure projector minus a density
+has trace zero and at most one positive eigenvalue, so its norm is
+twice its largest eigenvalue. If $w_O=\langle O,B_1O\rangle<1$,
+normalize the even block of $B_1$ to a density $B$.
+Then $\|B_1-B\|_1=2w_O$, whence
+$2\sqrt v\le\|\Pi_{Q_+}-B_1\|_1+2w_O\le D+2w_O$.
+If $w_O=1$, the conclusion follows from $\eta<\sqrt v<1$.
+$\square$
+

@@ -1,0 +1,275 @@
+Independent review: exact a priori Poisson SDP cutoff
+Verdict: APPROVE. No mathematical blocker found in the two proposed
+strengthenings, with the prerequisite main proof and the fixed-parameter
+physical scope stated below. This is an ordinary mathematical review,
+not a Lean/kernel certificate or a claim of a minimal possible cutoff.
+
+INPUTS AND SOURCE IDENTITY
+
+Reviewed poisson-explicit-exact-cutoff.txt (21 lines),
+poisson-tie-tail-constant.txt (9 lines), and
+poisson-finite-tail-dual-proof.txt (58 lines), without editing them.
+Exact input SHA-256 hashes and the checked Theory blobs are recorded in
+source-pins.json. Theory was read from local immutable Git objects at
+00bb34842134603e1af7f818fe50d52e4878fc91, with no fetching or repository
+mutation. In particular I checked Continuation I sections 121--125,
+the endpoint antecedent IX sections 757--761, and the physical/common-
+decoder distinction in XXII sections 1194--1198. No other review or Pro
+answer was used as a substitute for the mathematical checks here.
+
+1. THE PREREQUISITE DUAL DOES COVER THE ORIGINAL QUANTUM OPTIMUM
+
+In the limiting experiment the observed inputs are diagonal count states
+with laws (p,r,r). For any quantum channel its action on these inputs is
+determined by A_k=R(|k><k|), where A_k is an arbitrary density. Conversely
+every such family defines a CPTP preparation channel on trace-class
+inputs. There is no classical-output or separability restriction.
+Compression onto the three-dimensional target span, with complement
+mass prepared as a fixed state there, is CPTP, fixes all targets, and
+cannot increase error. Averaging preparations under J fixes P and
+exchanges Q+ and Q-, which have the SAME r law. Convexity therefore
+preserves the infimum while allowing parity-block states. Entrywise
+conjugation can additionally be averaged because the data are real;
+this is a choice of another valid preparation family, and does not
+require the transpose map to be a quantum channel on arbitrary inputs.
+
+For C=Pi_x-B, trace C=0 and C is nonpositive on x-perp. The positive
+spectral space has dimension at most one. Thus ||C||_1=2 lambda_max(C),
+including C=0. The two stated LMIs are consequently exact. Product
+compactness and uniform summability of the p/r tails give continuity
+of the bilinear payoff; compact affine minimax gives attained primal
+and dual optima. The support function of parity-block densities is
+lambda_max(E_J(p_k H0+r_k H1)), with no missing factor of two.
+At a primal/dual optimum every count's nonnegative support-function
+deficit vanishes. The LMI slackness also holds term by term.
+
+When delta>d, H0 and H1 must both have positive trace: H0=0 has dual
+value at most d/2 by the trial decoder W, and H1=0 at most zero by P.
+Each H_i is supported on its residual's positive eigenspace, which is
+one-dimensional. The source eigenvector psi is even; the odd source
+residual block is nonpositive. The recovery eigenvector has nonzero
+even and odd components: either missing component would force
+<Q+,chi>=0 by its eigen-equation and hence a nonpositive eigenvalue.
+Thus A=a Pi_psi with a>0 and E_J(H1)=b Pi_w+c Pi_O with b,c>0, exactly
+as used in both supplements. This also justifies that the source
+positive eigenvalue is delta/2 and the source constraint is active.
+
+2. THE EXPLICIT UPPER BOUND AND eta ARE CORRECT ON ALL THREE INTERVALS
+
+W has recovery error d and source error
+F=v+sqrt((1+u)^2-4q). The constant preparation
+(1-theta)W+theta Pi_P has source error (1-theta)F and recovery error
+at most (1-theta)d+theta R, so delta<=D. The pure-state distance is
+R=2sqrt(1-q), since |<P,Q+>|^2=q.
+
+For 0<q<=1/3, F<2, d<1, R<2 imply D<4/3, while
+2sqrt(v)>=4/3. This includes the assigned theta at q=1/3.
+
+For 1/3<q<1/2, use sqrt(L^2-4q)<=L-2q/L at L=1+u.
+Since L<=13/8 and q>=1/3, F<=62/39. Hence the source
+bound is <=31/26<sqrt(3/2). The recovery bound is at most
+3/4+sqrt(2/3)/2<7/6<sqrt(3/2)<=2sqrt(v).
+
+For 1/2<=q<1, theta=0 and D=max(F,d). Always d<2sqrt(v),
+since u<1. To prove F<2sqrt(v), the right side of the radical
+comparison, 2sqrt(v)-v, is strictly positive. Squaring is therefore
+valid and gives q(1-q)>v^(3/2), equivalently
+q^2>(1-q)(1+q)^3/8. The right side has its global maximum
+27/128 at q=1/2, whereas q^2>=1/4. This includes the assigned
+theta at q=1/2. No boundary of the piecewise definition is omitted.
+
+Consequently eta=(2sqrt(v)-D)/2>0 for EVERY 0<q<1. It is a
+uniform bound over optimal decoders and dual choices at that fixed q;
+it is not a common strictly positive constant independent of q on
+(0,1). In fact eta tends to zero as q tends to one. An algebraically
+equivalent stable formula for numerical use is
+F=(1-q)[1+q+sqrt(q^2+2q+9)]/2. When D=d, eta can be evaluated as
+v^(3/2)/(1+sqrt(u)), avoiding cancellation near q=1.
+
+3. THE ODD-WEIGHT ARGUMENT LOCATES AN EARLY COUNT, NOT MERELY SOME COUNT
+
+For an even-only density, the E,O principal residual at Q+ is
+[[u-x,sqrt(uv)],[sqrt(uv),v]], with x<=1. Its largest eigenvalue
+is at least that at x=1, namely sqrt(v). Interlacing and the pure
+residual formula give full error at least 2sqrt(v), even if the state
+has E,F coherence.
+
+Write the optimal recovery mixture as (1-w_O)C_even+w_O Pi_O.
+For w_O<1, its distance to C_even is exactly 2w_O. The triangle
+inequality gives 2sqrt(v)<=delta+2w_O<=D+2w_O, hence w_O>=eta.
+For w_O=1 the conclusion follows from eta<=sqrt(v)<1. If
+r_tail<eta, the tail can contribute at most r_tail to w_O.
+Therefore the head contributes at least eta-r_tail>0, and some
+k0<m has positive odd weight. Countwise slackness then gives
+Gamma(ell_k0)<=c, and in particular c>=b.
+
+This is the essential additional quantitative fact that removes the
+unknown strict dual gap from the a priori cutoff theorem.
+
+4. STRICT RAYLEIGH BRANCH AND ALL FINITE-COUNT EIGENVALUE TIES
+
+Assume c>b. At every k>=m, strict Poisson likelihood order gives
+0<ell_k<ell_k0. If Gamma(ell_k)>=c, a normalized top even vector x
+satisfies ell_k<x,Ax>=Gamma(ell_k)-<x,Bx>>=c-b>0. Its Rayleigh
+quotient at ell_k0 is then strictly greater than c, contradicting
+Gamma(ell_k0)<=c. Thus Gamma(ell_k)<c throughout the coarsened
+tail, whose preparations are exactly Pi_O. Equality of eigenvalues
+at k0 or any earlier count causes no gap in this strict argument.
+
+5. TIED BRANCH: ONE CONDITIONAL MIXTURE REALLY DOES PRESERVE THE ERROR
+
+Assume c=b. The Rayleigh test at w yields
+b+ell_k0<w,Aw><=b. Since A is positive and ell_k0>0, Aw=0,
+so w is perpendicular to psi. Thus Gamma(ell)=max(b,a ell),
+and a ell_k0<=b. Strict likelihood order gives a ell_k<b for
+all k>=m. The tail support is precisely span(w,O), and parity
+eliminates w,O coherence. Its states are f_k Pi_w+(1-f_k)Pi_O.
+Replacing them by their r-conditional mean preserves the full recovery
+mixture, with a valid density even at mean f=0 or f=1.
+
+The source mixture need NOT be preserved. Its change is
+Delta y (Pi_w-Pi_O), which annihilates the even vector psi. The source
+residual consequently retains the eigenpair (psi,delta/2). The new
+source mixture remains a density. A pure target minus a density has
+at most one positive eigenvalue, so this retained positive eigenvalue
+forces the full source error to remain EXACTLY delta. Merely knowing
+an eigenpair of a general Hermitian matrix would be insufficient;
+the density and pure-target facts make the step valid here.
+
+The older two-moment ROC construction remains valid when preserving
+both mixtures is desired, but its larger eventual threshold is not
+needed for preservation of the optimum. This also covers the triple
+tie a ell_k0=b=c; later a ell_k is strictly below b.
+
+The supplementary tied-threshold constant has the correct factors.
+Evaluating the optimal dual payoff on the constant decoder Pi_P gives
+delta/2 <= Tr H1(Pi_Q+-Pi_P) <= Tr(H1)sqrt(1-q).
+When c=b, Tr(H1)=2b, hence b>=delta/(4sqrt(1-q))
+>=d/(4sqrt(1-q)). Since a<=1, the stated strict likelihood
+threshold suffices. This auxiliary constant is consistent with, and
+is no prerequisite for, the new uniform tail-mass cutoff.
+
+After either branch's cutoff, each dual support value is c r_k.
+The summed even tail block is also bounded above by c r_tail I,
+whereas its odd entry is c r_tail. Thus the finite merged dual
+support value is exactly c r_tail too. Both the infinite and the
+coarsened problems retain the same optimal dual value, as well as
+the constructed primal value.
+
+6. PAIR-FLOOR, RANDOMIZATION, ZERO-OPENING, AND KNOWN CUTOFF
+
+If delta=d and nu>0, the pinned exact Neyman--Pearson construction
+at r-level u applies, including equality in the floor criterion.
+The inequality r_tail<v gives r(K<m)>1-v=u. Thus its lower-tail
+threshold is below m and the entire merged tail has f_k=0. Boundary
+randomization 0<=f_k<=1 at the finite threshold is retained. No
+strict excess above the floor is assumed in this branch.
+
+At nu=0, p=delta_0, r(0)=q, and r(K>0)=1-q>0. Keep A0 and replace
+all positive-count outputs by sum_{k>0}r_k A_k/(1-q). Both decoded
+mixtures are preserved exactly. Hence m=1 works whether delta=d
+or delta>d, without ever using ell_k>0 on positive counts. This
+agrees with the already credited two-outcome endpoint problem.
+
+For nu>0 put mu=(nu+lambda)/2 and t=min(eta,v)>0. The Poisson
+factorial-moment identity E[(K)_m]=mu^m and (K)_m>=m! on K>=m
+give r(K>=m)<=mu^m/m!. The latter tends to zero because its
+successive ratio is mu/(m+1). The proposed first integer with the
+strict inequality therefore exists and depends only on lambda,nu.
+It does not require delta, a dual witness, or solving an SDP.
+
+For an alternative plainly finite sufficient closed expression one
+may take max(1,ceil(2e mu),floor(log_2(1/t))+1). The elementary
+bound m!>=(m/e)^m gives mu^m/m!<=2^{-m}<t at this choice.
+This optional expression is conservative, not a claim of sharpness.
+With numerical inputs one should certify a strict scalar inequality
+using outward bounds; equality at a trial integer is simply not an
+accepted cutoff. The theorem itself uses exact known scalars.
+
+Every coarsened preparation family lifts to the original experiment,
+so delta<=delta_m. The constructions in the floor, strict and tied
+branches give delta_m<=delta. Consequently delta_m=delta at the
+specified sufficient cutoff and every larger cutoff. The finite SDP
+has m+1 density variables (counts 0,...,m-1 plus one tail), the two
+stated LMIs, trace constraints and parity blocks. It is an EXACT
+finite-dimensional characterization, not just an error enclosure.
+
+7. ACTUAL PHYSICAL MEANING AND LIMITATIONS OF THE CLAIM
+
+Pinned I Theorem 121.1 uses the physical partial trace T=Tr_flag,
+the source rho and flag-swapped references sigma^(+/-), and targets
+rho,Y^(+),Y^(-) with Y^(s) the actual ordinary Petz recovery. The
+targets are not three arbitrarily substituted reference states.
+The same common label is used on all N copies. Under
+N Delta -> lambda>0 and N(1-b) -> nu<infinity, the joint targets
+are two-way CPTP equivalent to (Pi_P,Pi_Q+,Pi_Q-), and retained
+states to the laws (Poi(nu/2),Poi((nu+lambda)/2),same).
+
+The mechanism in the pinned proof is consistent: replacing the
+recovery Bloch radius by b costs N(r-b)=O(1/N); only then do all
+three Schur spin laws agree. Tight spin deficits and uniformly
+vanishing off-highest-weight mass give the common pure target
+span. Its overlaps tend to q and q^2. The retained X-count is
+exactly sufficient before taking the binomial-to-Poisson limit.
+No recovery phase sign becomes observable. This matches the
+finite faithful common-decoder formulation of XXII section 1194.
+
+Composing the finite-SDP decoder with the retained forward and
+joint reverse channels gives asymptotically optimal physical CPTP
+common decoders. Conversely an arbitrary physical CPTP decoder,
+composed in the opposite directions, bounds its limiting error
+below by delta. Hence delta_N -> delta=delta_m, against ALL
+quantum reverse decoders, including collective/coherent ones.
+The physical sequence can remain faithful also when nu=0.
+
+The comparison is at each FIXED KNOWN finite (lambda,nu); the
+channels may depend on them and on the known physical sequence.
+It is not an assertion of exact finite-N equality to this pure
+Poisson SDP, a simultaneous physical nu->infinity theorem, a
+uniform simulator for unknown nuisance parameters, or a result
+at the excluded lambda=0 or infinite-lambda endpoints. Exact
+finite-N common reverse certificates and the zero-opening sharp
+solution retain their original attributions. The cutoff is a
+sufficient a priori one, not the smallest possible cutoff.
+
+8. INDEPENDENT COMPACT VERIFICATION
+
+verify.py ran successfully using existing Python packages only.
+verification.json records the results. Five exact rational
+comparisons check constants in the interval proof. There were
+2,145 110-digit q checks, including q=1/3,1/2 and both sides,
+q down to 10^-80 and 1-q down to 10^-60; 32 known-parameter
+factorial/tail/cutoff checks; 300 arbitrary complex density,
+odd-weight and even-error checks; and 300 strict Rayleigh checks.
+A separate tied-tail matrix example changes the source mixture
+by Frobenius norm 0.05952 while preserving its positive eigenpair
+and full norm, and preserving the recovery mixture to roundoff.
+It tests the linear algebra lemma; it is not asserted to be an
+optimal primal/dual pair.
+
+Independent generic finite convex-SDP numerical checks used SLSQP
+LMIs, then repaired densities and evaluated separately constructed
+positive dual witnesses. These are floating-point cross-checks,
+not rigorous interval certificates. At q=1/2,nu=4, the rule gives
+m=9 and the numerical bounds are
+0.9703211516675262 <= value <= 0.9703211517263335,
+above d=sqrt(15)/4. A larger m=14 gives the same value within
+its numerical bracket (gap 1.28e-7). At q=.8,nu=4,m=8 the value
+agrees with the floor 0.76837490849194. At q=.2,nu=0, m=1 and
+m=6 agree at about 1.02918740035. Acceptance of exact equality
+for all parameters rests on the analytic argument above, not on
+the finite sample or numerical optimizer status.
+
+NONBLOCKING PUBLICATION NOTES
+
+The supplement's phrase "rational lower bound" should read
+"explicit lower bound": d/(4sqrt(1-q)) equals
+sqrt((1+q)(1+q^2))/4 and is generally not rational. Also identify
+the main proof's final statement that no a priori degenerate
+cutoff is provided as superseded by this supplement, when the
+material is combined. Neither wording issue invalidates the proof.
+
+All review and verification files are confined to this research
+directory and the specified runner attempt directory. No Lean,
+worktree, repository edit, remote post, Oracle, or delegation was
+used. No new worktree or downloaded temporary material was created.

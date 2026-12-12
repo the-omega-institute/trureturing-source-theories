@@ -1,0 +1,414 @@
+Independent mathematical and certificate review
+Verdict: APPROVE for the stated ordinary mathematical and fixed-parameter
+limiting scope. No mathematical or certificate blocker found.
+Reviewer target: poisson-separation-audit. Date: 12 December 2026.
+
+The subject is the captured sibling ternary-reverse/exact-poisson-research/
+{proof.txt,certificate.json,verify_certificate.py,verification.json}, compared
+with the same-turn owner's poisson-explicit-exact-cutoff.txt. These are
+different deliveries from the same research line. The common Theory pin is
+00bb34842134603e1af7f818fe50d52e4878fc91.
+
+The independently certified conclusions, in FULL trace norm, are
+
+  0.9683054805 <= delta_full   <= 0.9683054812,
+  0.9713016958 <= delta_merged <= 0.9713016965,
+
+at lambda=nu=2 log 2>0, with largest pairwise deficiency sqrt(15)/4.
+In particular
+
+  delta_merged-delta_full >= 0.0029962146,
+  delta_full-sqrt(15)/4 > 0.0000596439.
+
+Here merged means precisely the count-zero versus count-positive record.
+The full lower bound quantifies over every preparation at every count,
+including arbitrarily different preparations throughout the infinite tail.
+The common full upper-bound decoder uses individual preparations at
+0,1,2 and the exact odd state at every count >=3.
+
+1. Captured inputs and pinned antecedents
+
+source-pins.json records all input paths, byte lengths, SHA-256 hashes,
+and the source checks. In particular:
+
+  author proof:
+    f1cadd37cd83700a48a4850251b6d30c83c929920ce12ab9fb06f7e0d632da16
+  certificate:
+    8aa7e9003a248e9c1bc22285a04c704524b22cda7a3129231afaeb7d1f173cc0
+  author verifier:
+    29d7a2124a2bc16451bdd81a7a758b9ed624edf9fb42dcda5ba023076bd7a3d8
+  original delivered verification:
+    c3f9420fa761aa9fc2d4546590d2f4dc536631e149147654a4daf75c9d17633d
+  same-turn owner's explicit-cutoff proof:
+    2689dfaed56b0da141a052786d9c3653dfb043cfabe8e4ed7bf8770688de35c6
+
+The local Theory files were checked against the exact pinned Git tree:
+I computed their blob IDs from their complete bytes, including the Git
+blob header, and compared with read-only ls-tree at the requested pin.
+All three match:
+
+  main: 6c8d25156cd0c2c930c65faae59dc0e7cdcf6dec
+  I:    d078987cb18601a957bb38dc6aa0f67efce6ca2d
+  XXII: 8fadd2eff86915c46fe5569a4d0a995e695dcee8
+
+I read main section 28, I sections 121--125, and XXII sections 1194--1198;
+numbered excerpts are saved in replay/. The two local physical-proof
+hashes also match the author's receipt. No history search, fetch, source
+mutation, new checkout, worktree, or build was used. The sibling cutoff
+audit was read for context; its approval was not substituted for the
+mathematical arguments or independent replay below.
+
+2. Physical experiment and both phase targets
+
+The states agree with the pinned physical partial-trace experiment:
+rho has blocks (I+bX)/4, the two reference families have blocks
+(I+s j aZ)/4, and their actual ordinary Petz returns have blocks
+(I+cbX+s j aZ)/4. Indeed T sigma=I/2, so the Petz sandwich multiplies
+the X component by sqrt(1-a^2)=c while retaining the reference diagonal.
+The normalized return has squared Bloch length
+a^2+c^2 b^2=1-c^2(1-b^2)<1. Hence faithfulness and normalization hold.
+The reference logarithm has constant source expectation because the
+source's Z probabilities are equal, giving Delta=-log c as stated.
+
+The same controlled X on the negative flag fixes rho and turns each
+return into its corresponding qubit state tensored with a fair flag.
+It preserves the distinction between s=+1 and s=-1. Discarding this
+common independent flag concerns the joint-target comparison; it does
+not put a readable sign or flag in the output of T.
+
+At fixed known lambda>0 and finite nu, pinned I Theorem 121.1 supplies
+both CPTP comparison directions. Its target vectors are exactly
+
+  P=sqrt(h)E+sqrt(1-h)F,
+  Q_+=sqrt(u)E+sqrt(v)O,
+  Q_-=sqrt(u)E-sqrt(v)O,
+
+with q=exp(-lambda/2), u=(1+q^2)/2, v=1-u, h=q/u. The source count law
+is Poi(nu/2); both recovered labels have the SAME law
+Poi((nu+lambda)/2). Their phase signs remain in their joint quantum
+targets. This is not a sign-observation experiment.
+
+The symmetry reduction averages competitor preparations, not targets.
+Parity V=diag(1,1,-1) fixes P and interchanges Q_+ and Q_-, so averaging
+cannot increase the worst error. Averaging each preparation with its
+complex conjugate is also valid, since every conjugate density defines
+another preparation channel on the classical inputs. No transpose
+channel on general quantum inputs is assumed. Compression to the target
+span is CPTP and fixes all three targets. Thus the reduced competitors
+still realize the full optimum over arbitrary quantum decoders.
+
+3. Exact primal, strong dual, and four-real-parameter reduction
+
+For pure Pi and density D, Pi-D is nonpositive on the perpendicular
+space of Pi's vector. Its positive spectral space has dimension at
+most one, and it has trace zero. Hence ||Pi-D||_1=2 lambda_max(Pi-D).
+This proves the two-LMI primal with objective 2s without a relaxation.
+The Q_- LMI follows by parity conjugation, while Q_+ itself retains
+its off-diagonal E,O entries.
+
+The product of countwise compact density sets is compact convex in
+the product topology. The maps sum p_k A_k and sum r_k A_k are
+continuous because each omitted probability tail bounds the norm
+dependence uniformly over every possible preparation family. Thus the
+primal minimum is attained. The same reasoning proves the stated
+2 max(probability tails) coarsening approximation estimate.
+
+For the compact dual set X,Y>=0, Tr X+Tr Y=2, with real parity-invariant
+X, the residual payoff maximizes to the larger of the two full errors.
+Compact continuous affine minimax therefore gives the exact dual
+
+ Tr XP+Tr YQ_+ - sum_k lambda_max(p_k X+r_k B),
+ B=(Y+VYV)/2.
+
+The support-function maximizers may be chosen real in a parity block.
+Uniform convergence follows from lambda_max(pX+rB)<=2(p+r). This
+proves dual continuity and attainment as well as absence of a gap.
+Crucially, the TARGET term is Tr YQ_+ with the unpinched Y. Replacing
+it by Tr BQ_+ would delete the physical phase coherence and is not
+the claimed dual. The certificate and proof make the correct choice.
+
+The displayed direct converse also applies to nonsymmetric, complex
+preparations. With alpha=Tr X, beta=Tr Y it weights the source error
+by alpha/2 and each recovery error by beta/4; the weights sum to one.
+For each pure-target contrast its positive-part trace is half its full
+norm. Applying these PSD norm tests, including VYV on the negative
+phase, yields exactly pX+rB on each A_k. Bounding its expectation by
+its maximum eigenvalue proves the arbitrary-decoder lower bound.
+
+There is a positive floor d=sqrt(1-q^4)>0 for every stated lambda>0,
+so an optimum has s>0. The complete duality gap is the sum of the two
+PSD slack pairings and all nonnegative countwise support gaps. Each
+must vanish. Since Rj+sI is positive definite, subtracting a rank-one
+target creates a kernel of dimension at most one. Every nonzero X,Y
+is therefore rank one. The source residual is strictly positive on O,
+so X's vector lies in E,F. Real data permit real vectors. Above d the
+two multipliers are nonzero: deleting the source constraint yields at
+most d, and deleting the recovered constraint yields at most zero.
+
+Consequently an optimizing pair lies in the set
+X=alpha xi xi^T, Y=(2-alpha) eta eta^T, with
+alpha in [0,2], xi in S^1 in E,F, and eta in S^2 in E,F,O. Zero
+multipliers pose no problem: their vectors can be arbitrary unit
+vectors. This subset contains an optimum and every member is dual
+feasible. Hence optimizing over it gives exactly the original value.
+Its real dimension is 1+1+2=4. Sign redundancies and coordinate poles
+do not affect exactness, compactness, or attainment.
+
+The even block is the sum of two rank-one matrices. Its top eigenvalue
+is exactly e(ell) in the proof, by its trace and discriminant; the
+odd eigenvalue is c=beta eta_o^2. Thus kappa=max(e,c) and formula (7)
+have the correct factors and target overlaps. This is an attained
+compact nonlinear optimization with a uniformly convergent series,
+not a closed elementary formula or a uniqueness claim.
+
+The scalar e(ell) is nondecreasing by PSD ordering, while ell_k strictly
+decreases for positive nu. The inclusive odd condition is precisely
+cI-beta eta_e eta_e^T-alpha ell xi xi^T>=0. For eta_o^2>1/2 its
+H matrix is positive definite, and the rank-one update criterion gives
+ell<=1/(alpha xi^T H^{-1}xi). For eta_o^2<1/2 the even block already
+has a larger eigenvalue at ell=0; odd cannot maximize. At equality the
+un-divided PSD condition correctly retains degeneracies. No universal
+unique decoder or parameter-to-optimizer map is proved.
+
+The coarsening support gap in (10) has the correct sign. Its vanishing
+in one cell is equivalent to a common maximal unit eigenvector for
+every positive-weight matrix in that cell: every nonnegative Rayleigh
+deficit must vanish. This is a sufficient strict-loss mechanism, not
+a claim that all coarsenings always lose strictly.
+
+4. Exact witness and two independent replays
+
+The author's verifier writes verification.json beside itself. I therefore
+copied the packet to replay/author/ before executing it, preserving the
+delivered output separately as verification.original.json. The isolated
+command python3 -B verify_certificate.py exited 0. It passed 208 checks,
+including all 140 principal minors, and its parsed output is IDENTICAL
+to the delivered verification.json. Its stdout/stderr are retained.
+
+I also wrote independent_replay.py without importing the author verifier.
+It uses exact Fraction arithmetic, an explicit 1/2/3-dimensional determinant
+formula instead of a permutation sum, 100 terms for log 2 instead of
+80, and an 80-digit integer-square-root bracket instead of 60 digits.
+It reconstructs the probabilities, targets, residuals, and dual costs.
+It passes 259 checks and all 161 principal minors of 23 matrices. The
+extra three PSD matrices are P and the two explicitly negative-phase
+upper residuals. independent-verification.json lists every principal
+minor with its exact rational value, not a floating tolerance.
+
+The author's 20 PSD matrices comprise six preparations, four dual
+matrices, four upper residuals, five finite support caps, and one
+uniform tail cap. All seven nonempty principal minors of each real
+symmetric 3x3 matrix are checked. For real symmetric matrices these
+conditions are equivalent to PSD; checking just leading minors would
+not suffice, but that shortcut is not used.
+
+Every preparation has trace exactly one and the required parity zeros.
+The full tail preparation is exactly |O><O|. The dual normalization is
+also exact, rather than a solver tolerance:
+
+  full:   Tr X =   9542235247/500000000125,
+          Tr Y = 990457765003/500000000125;
+  merged: Tr X =  242730847774/2000000000501,
+          Tr Y = 3757269153228/2000000000501.
+
+Each sum is exactly two. The rational padded duals need not themselves
+be rank one: the rank-one theorem concerns an exact optimizing dual,
+whereas any PSD trace-normalized dual supplies a valid lower witness.
+The recorded numerical_optimum and padding description are discovery
+metadata, never acceptance premises.
+
+The analytic interval for log 2 follows from integrating the geometric
+series for 2/(1-x^2) from 0 to 1/3. All omitted terms are positive.
+With 80 retained terms, replacing each remaining denominator by 161
+and summing the geometric powers gives exactly the author's upper
+remainder 2*3^(-161)/(161*(1-1/9)). The integer square root at 10^60
+checks sl^2<=15<su^2. Thus these are analytic rational brackets, not
+decimal library evaluations. My independently narrower intervals lie
+inside both delivered brackets.
+
+At this fixture P has entries 4/5,2/5,1/5 in its even projector and
+Q_+ has diagonal 5/8,0,3/8 and E,O entry sqrt(15)/8. Q_- reverses only
+that off-diagonal sign. The first three source probabilities are
+1/2,L/2,L^2/4, and the recovery probabilities are 1/4,L/2,L^2/2,
+where L=log 2. Subtracting their sums from one gives the exact tails.
+The zero/positive probabilities are exactly (1/2,1/2) versus (1/4,3/4),
+and their two likelihood ratios are 2 and 2/3.
+
+For the full experiment ell_k=2^(1-k). In particular ell_3=1/4 and
+0<ell_k<=1/4 for every k>=3. The checked rational tail matrix obeys
+
+ cT I-ell_k X-B
+   = (cT I-X/4-B)+(1/4-ell_k)X >=0.
+
+Also XO=0 and BO=cT O. The cap is therefore attained on O at every
+tail count, not just an upper bound at selected numerical samples.
+The infinite cost is rigorously bounded by three finite costs plus
+cT r_tail. This lower bound applies to the original infinite experiment,
+with no assumption that its optimum has the witness's chosen tail.
+
+For the primal upper bound, the nominal rational residual matrices are
+PSD. A density has operator norm at most one, so a mixture perturbation
+has norm at most the sum of the probability errors. Replacing sqrt(15)
+by its lower endpoint changes Q_+ (or Q_-) by norm at most (su-sl)/8.
+The author checks both complete perturbations <=10^-30. Adding this
+epsilon to s makes the true residuals PSD; hence the true full-norm
+upper bound is 2(s+epsilon). My different nominal intervals and explicit
+checks for BOTH Q signs independently recover the same decimal bounds.
+Every interval and final rounding operation uses rational arithmetic.
+
+5. Strict positivity, pair floor, and zero/positive separation
+
+The recovered targets differ by off-diagonal entries of opposite signs.
+Their full separation is 2d, and they have identical observations, so
+their exact pair deficiency is d, attained at u Pi_E+v Pi_O. Each
+source/recovery pair has the constant midpoint upper bound
+sqrt(1-q)=1/sqrt(2)<d. The maximum of all three pair deficiencies is
+therefore exactly d=sqrt(15)/4, not one. The full lower bound squared
+is strictly greater than 15/16, independently proving positive excess.
+
+Both displayed intervals have width exactly 7/10^10. Their conservative
+endpoints give the exact gap
+
+  0.9713016958-0.9683054812
+     =14981073/5000000000=0.0029962146>0.
+
+Subtracting the upper sqrt bracket divided by four from the full lower
+endpoint gives a rigorous excess greater than 0.0000596439481457,
+which implies the claimed strict 0.0000596439 bound.
+
+The independent analytical floor check also succeeds. Recovery level
+u=5/8 lies strictly between the cumulative recovery masses through
+count 1 and through count 2. Its exact lower-tail test therefore has
+boundary count 2 and source power 11/16+L/4, approximately 0.8607867951.
+The floor root d(2-d)/(2d-4/5) is approximately 0.8790136318. Exact
+intervals show the power is strictly below that root. Thus even the
+full observation is genuinely above its floor; this is not merely a
+coarsening loss in a regime where full counts still attain d.
+
+The merged testing optimizer accepts count zero and randomizes on
+positive count, giving exactly 3/4 at this fixture. Generally, with
+A=exp(-nu/2), B=qA, its power is
+
+  x_merge(u)=A+(1-A)(u-B)/(1-B)
+            =[u+A(1-u-q)]/(1-qA).
+
+Both u>B and u<1 justify its interior positive-count randomization.
+It decreases strictly from one to u as nu grows. Solving x_merge=x_*
+gives (13); the denominator exceeds the numerator by
+(1-q)(1-x_*)>0, so its logarithm has the asserted domain in the
+intermediate regime. For every positive nu, shifting a small equal
+amount of r-mass from count 2 to count 1 strictly improves the merged
+test's p-power, since ell_1>ell_2 and both randomizations are interior.
+Combined with the pinned full-power continuity and strict monotonicity,
+this proves nu_merge<nu_full there. The stated boundary regimes agree
+with pinned I sections 123--124. No universal strict gap above both
+opening thresholds is asserted; the rational fixture proves one.
+
+6. Comparison and attribution: owner's a priori cutoff
+
+The owner proof and this research packet share the same physical
+Poisson model, exact two-LMI minimax dual, complementary-slackness
+rank-one reduction, and likelihood-ordered even/odd blocks. These are
+overlapping results, not two unrelated or independently originated
+discoveries. The explicit four-real-parameter formula is a compact
+parametrization of that shared rank-one structure. The research
+packet's phrase "new results here" is defensible relative to the
+Theory pin, but should not be read as establishing priority over the
+same-turn owner's derivation. This review assigns no such priority.
+
+The owner's stronger general conclusion is different: before solving
+an optimizer, choose m with r(K>=m)<min(eta,v), using its explicit
+constant-decoder bound D<2sqrt(v) and eta=(2sqrt(v)-D)/2. Then the full
+value equals the finite coarsened SDP value at this known m. The
+research packet alone states a convergent finite approximation and
+a cutoff conditional on the optimizing dual; neither is this uniform
+a priori exact compression theorem.
+
+I checked the connection rather than presuming that distinction from
+the titles. The owner's constant trials give the stated D on all three
+q ranges. For q<=1/3 the bounds F<2,d<1,R<2 give D<4/3<=2sqrt(v).
+For 1/3<q<1/2, F<=62/39 and the chosen mixture give both errors below
+sqrt(3/2)<=2sqrt(v). For q>=1/2, F<2sqrt(v) reduces to
+q^2>(1-q)(1+q)^3/8, whose right side is at most 27/128<1/4.
+This also checks both piecewise boundaries.
+
+An optimal recovery mixture with odd weight w_O must have w_O>=eta:
+renormalizing its even part costs 2w_O, while every even-only state has
+Q_+ error at least 2sqrt(v). Since the tail mass is smaller than eta,
+some count k0<m has positive odd weight and hence e(ell_k0)<=c.
+If c is strictly greater than the limiting even eigenvalue b, a top
+even vector at any later count with eigenvalue >=c would have strictly
+positive X Rayleigh value. Its Rayleigh quotient at k0 would exceed c,
+a contradiction. All these later outputs are exactly O.
+
+If c=b, the even direction w of B is orthogonal to the source witness
+xi. Later outputs lie in span(w,O), diagonal by parity. Replacing the
+entire tail with its r-conditional mean preserves the recovery mixture.
+The source change is a scalar multiple of Pi_w-Pi_O and annihilates xi.
+It preserves the positive source eigenpair (xi,delta/2). Since a pure
+target minus a density has at most one positive eigenvalue, its full
+source error is still exactly delta. It need not preserve the entire
+source mixture. This is why tied tails also admit one constant output.
+
+At delta=d the pinned likelihood test has threshold below m because
+r(K<m)>u. At nu=0 all positive counts can be merged by conditional
+preparation without changing either mixture. The factorial-moment
+bound r(K>=m)<=mu^m/m!, with mu=(nu+lambda)/2, supplies an explicit
+terminating sufficient search. Thus the claimed equality with a finite
+SDP is consistent with, and stronger in compression scope than, the
+research packet's approximation statement.
+
+For the certified fixture, independent rational estimates already
+give the sufficient owner cutoff m=6: mu=2L<7/5,
+D=F=3/8+sqrt(41)/8<1.1755, 2sqrt(v)>1.224,
+eta>0.02425, and (7/5)^6/6!<0.02425<3/8. This is a sufficient cutoff,
+not a claim of minimality. The research packet's chosen tail begins
+at count 3, but its two-sided intervals have nonzero width; they alone
+do not prove the EXACT identity delta_full=delta_{tail>=3}. There is no
+conflict between these statements.
+
+Conversely, the general cutoff theorem by itself contains neither this
+tight rational above-floor numerical enclosure nor its quantified
+zero/positive-count separation nor formula (13). The N=2 faithful
+finite-copy packet already in XXII is also a distinct result; it does
+not imply this positive-opening infinite-Poisson certificate. The
+physical model, two-way limits, floor criterion, and original opening
+thresholds remain credited to main section 28 and I sections 121--125.
+No worldwide novelty, formal acceptance, or resolution of the separate
+ordinary C(2)=6 question follows from this review.
+
+7. Attainment, limitations, replay, and retained materials
+
+The primal and dual minima/maxima are attained exactly in the limiting
+count experiment. The rational packets are feasible approximate
+optimizers and give enclosures, not an asserted exact elementary value
+or exact optimizer. The already-proved two-way channels transfer their
+limiting performance and converse to the physical deficiencies for
+fixed known lambda,nu. For count-zero/positive coarsening, the two
+physical binomial zero probabilities converge to the stated Bernoulli
+zero probabilities, so the coarsened comparison is valid as well.
+
+There is no exact finite-N value, finite-N rate, unknown-parameter
+universal decoder, simultaneous physical nu->infinity limit, unique
+global optimizer, or complete parameter-space rank classification
+proved here. No Lean/kernel validation was run or inferred. These are
+scope qualifications already respected by the subject proof, not
+obstructions to its ordinary mathematical conclusions.
+
+Durable replay from this target:
+
+  python3 -B independent_replay.py
+  cd replay/author && python3 -B verify_certificate.py
+
+The first command writes independent-verification.json; the second
+writes only its isolated copied verification.json. source-pins.json
+identifies the exact reviewed bytes. audit.txt is this review. No
+source repository or sibling packet was edited. No Lean, worktree,
+remote post, Oracle, delegation, or external consultation was used.
+
+No worktree was created and no disposable download, build, solver,
+or bytecode cache was produced. The small own-target input captures,
+scripts, source excerpts, and exact verification outputs are retained
+as the requested durable audit evidence. The runner result envelope
+and completion sentinel are separately published atomically in the
+runner-owned attempt directory; no runner repair or copying is assumed.

@@ -1,0 +1,47 @@
+**corollary 1211.1 (A ten-output above-floor program).** At
+$q=1/2$, $\nu=4$, $\lambda=2\log2$, one has
+
+$$
+\frac{\sqrt{15}}4=d<\delta=\delta_9
+\le D=\frac{\sqrt{15}}6+\frac{\sqrt2}3
+<\sqrt{\frac32}.
+\tag{1211.1}
+$$
+
+Proof. Here $u=5/8$, $v=3/8$, $h=4/5$ and the Poisson means are
+$2,2+\log2$. Their affinity is $e^{-\Delta_\mu^2/2}$ with
+$\Delta_\mu=\sqrt{2+\log2}-\sqrt2$. Cauchy–Schwarz gives
+$\operatorname{TV}(p,r)\le\sqrt{1-e^{-\Delta_\mu^2}}<\Delta_\mu$,
+and $\log2<7/10$ implies
+$\Delta_\mu<7/(20\sqrt2)<1/4$.
+Consequently the maximum source mass of an $r$-level-$u$ test satisfies
+$x_\nu(u)\le u+\operatorname{TV}(p,r)<7/8$.
+The strictly decreasing floor source error of I §122 obeys
+
+$$
+f(7/8)=\frac18+\sqrt{\frac{229}{320}}
+>\frac{\sqrt{15}}4,
+$$
+
+where the last comparison is equivalent to
+$\sqrt{15}>19/5$, and $15>361/25$. I Theorem 122.1 therefore gives
+$\delta>d$. This is a strict comparison, not a numerical value of
+$\delta-d$.
+
+Here $F=(3+\sqrt{41})/8$, and the larger term in (1208.3) is the
+displayed $D$: $2F/3<5/6<(2d+R)/3$.
+Moreover
+
+$$
+\eta=\frac{\sqrt6}4-\frac{\sqrt{15}}{12}-\frac{\sqrt2}6
+>\frac{61}{100}-\frac{31}{96}-\frac{17}{72}
+=\frac{367}{7200}>\frac1{20},\qquad
+\frac{(2+\log2)^9}{9!}<\frac{(27/10)^9}{9!}<\frac1{20}<v.
+$$
+
+The square-root bounds follow by squaring the positive rationals
+$61/25$, $31/8$, $17/12$. Also
+$e^{7/10}>1+7/10+(7/10)^2/2+(7/10)^3/6>2$.
+Thus $m=9$ satisfies the exact cutoff condition. It is a sufficient
+cutoff; minimality is not asserted. $\square$
+

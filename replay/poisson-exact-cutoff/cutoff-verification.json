@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "checks": [
+    "constant-trial radicand polynomial identity",
+    "uniform source-bound strictness 2sqrt(2)<3",
+    "example target parameters",
+    "example pair floor squared",
+    "example constant F radicand",
+    "floor-sheet radicand",
+    "floor strictness sqrt(15)>19/5",
+    "affinity-gap rational comparison",
+    "log(2)<7/10 via exponential partial sum",
+    "sqrt(6)>61/25",
+    "sqrt(15)<31/8",
+    "sqrt(2)<17/12",
+    "eta rational lower bound",
+    "eta lower bound exceeds 1/20",
+    "m=9 factorial bound below 1/20",
+    "example tail bound below v"
+  ],
+  "checks_count": 16,
+  "exact_arithmetic": {
+    "exp_partial_sum_at_7_over_10": "12013/6000",
+    "eta_lower": "367/7200",
+    "m9_factorial_upper": "94143178827/4480000000000"
+  },
+  "scope": "Exact example arithmetic; the general theorem is the analytic proof in source sections 1208\u20131210."
+}
