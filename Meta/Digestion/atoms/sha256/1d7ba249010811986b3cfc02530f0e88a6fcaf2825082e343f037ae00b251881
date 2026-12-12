@@ -1,0 +1,47 @@
+## 1248. Total environment dimension for the original multiscale Petz pair
+
+This append sharpens the total-output estimate in [IV §371](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_IV.md#371-one-total-collective-environmental-output-for-the-multiscale-physical-pair) for precisely the physical pair of [IV §§281–286](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_IV.md#281-multiscale-obstruction-in-the-product-forward-testing-window). The different access model in [IV §372](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_IV.md#372-retained-controlled-streaming-memory-and-a-common-reverse-on-the-whole-interval) uses actual retained control. All three antecedents are read at Theory [`78bdcf5b00ffd914a49cd967eeb58b8adf86266c`](https://github.com/the-omega-institute/trureturing-source-theories/tree/78bdcf5b00ffd914a49cd967eeb58b8adf86266c/docs/develop/theory). Here the encoder acts on the environment alone, collectively across copies, and preserves the original retained system by the identity channel on every input. Its entire accessible environmental output, including any classical alphabet, is counted. The untouched $R^{N_m}$ is additional: the complete physical output has dimension at most $D_m2^{N_m}$, not $D_m$.
+
+Use natural logarithms, $d(\alpha,\beta)=\|\alpha-\beta\|_1/2$, and relative entropy $D(\alpha\Vert\beta)$. For $m\ge1$, $x=(i,e)$ with $1\le i\le m$ and $e=\pm1$, put
+
+$$
+S_m=\sum_{i=1}^m4^i,\qquad q_m(i,e)=\frac{4^i}{2S_m},\qquad
+f(i,e)=e2^{-i},\qquad I_m=\mathbb E_{q_m}f^2=\frac m{S_m}.
+\tag{1248.1}
+$$
+
+The literal retained Pauli-$Z$ eigenvalue is $z=\pm1$. The diagonal reference and source densities have laws
+
+$$
+p_{m,0}(x,z)=q_m(x)/2,\qquad
+p_{m,1}(x,z)=q_m(x)(1+zf(x))/2.
+\tag{1248.2}
+$$
+
+Both densities are faithful; both environment marginals are $q_m$, and both retained marginals are $I_R/2$. Their actual channel is $\operatorname{Tr}_{E_m}$. Its ordinary reference Petz map is $Y\mapsto\sigma_{E_m}\otimes Y$, so the genuine return of the source retained marginal is the reference $\rho_{m,0}$. Thus the actual entropy loss is
+
+$$
+\Delta_m=D(\rho_{m,1}\Vert\rho_{m,0})
+ =\frac1{S_m}\sum_{i=1}^m4^ih(2^{-i}),\qquad
+h(a)=\frac{(1+a)\log(1+a)+(1-a)\log(1-a)}2,
+\qquad \Delta_m=\frac{I_m}2+O(S_m^{-1}).
+\tag{1248.3}
+$$
+
+Fix integers $N_m$ with $N_m\Delta_m\to\Lambda\in(0,\infty)$ and write $P_{m,\theta}=\rho_{m,\theta}^{\otimes N_m}$, $\theta=0,1$. For one common collective CPTP encoder $T_m:E_m^{\otimes N_m}\to A_m$, let
+
+$$
+Q_{m,\theta}=(T_m\otimes\operatorname{id}_{R^{\otimes N_m}})P_{m,\theta},\qquad
+\delta(Q_m,P_m)=\inf_K\max_{\theta=0,1}d(KQ_{m,\theta},P_{m,\theta}),
+\tag{1248.4}
+$$
+
+where $K$ is one common arbitrary joint CPTP reverse. More generally $\delta(E,F)$ means simulation of target experiment $F$ from observed experiment $E$ in this same maximum half-trace norm. For classical experiments this is maximum total variation. A reverse between diagonal experiments can be dephased without increasing error, so its quantum and classical optima agree. Define
+
+$$
+q(t)=2\Phi(\sqrt{t/2})-1\quad(t\ge0),\qquad q(0)=0.
+\tag{1248.5}
+$$
+
+Sections 1249–1253 prove the tools used in the exact optimized limits of Theorem 1254.1. No source marginal, retained observation or entropy normalization is replaced.
+

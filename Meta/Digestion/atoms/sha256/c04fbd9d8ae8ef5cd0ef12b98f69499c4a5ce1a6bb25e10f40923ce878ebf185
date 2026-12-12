@@ -1,0 +1,24 @@
+**lemma 1250.1 (common mask garbling with the original retained word).** Fix $m,N$ and $J\in\{0,\ldots,m\}$. Let $L$ record each coordinate's position and its exact $(i,e)$ if $i\le J$, and an erasure symbol otherwise. Let $E_J$ be the classical binary experiment consisting of $(L,z^N)$ under the two physical laws. For every common environment-only CPTP encoder $T:E_m^{\otimes N}\to A$ of dimension at most $D$, there is one common garbling $G:E_J\to Q$ preserving $z^N$ with
+
+$$
+d(GE_{J,0},Q_0)=0,\qquad d(GE_{J,1},Q_1)\le e_J,
+\qquad e_J=2^{-J-1}\sqrt{\log D/2}\quad(J<m).
+\tag{1250.1}
+$$
+
+For $J=m$ the garbling is exact and take $e_m=0$. In particular, for the full physical experiment $P$,
+
+$$
+d(Q_0,Q_1)\le d(E_{J,0},E_{J,1})+e_J,\qquad
+\delta(Q,P)\ge\delta(E_J,P)-e_J.
+\tag{1250.2}
+$$
+
+Proof. Write $\tau(x^N)=T(|x^N\rangle\langle x^N|)$. The environment marginal is exactly $q_m^N$ under both labels, so the law of $L$ is common. Given $L$, the missing coordinates $X_j$ are independent with law $q_m$ conditioned on $i>J$. Their $e$ signs are fair, so their mean score is zero and their retained signs are independent fair bits after averaging the missing inputs, under both labels. Revealed retained signs have the actual conditional source biases and are independent of the missing inputs and their signs given $L$.
+
+The garbling passes through the entire observed $z^N$ and prepares $\omega_L=\mathbb E[\tau(X^N)\mid L]$ using the conditional reference law of the missing inputs. This is a common CPTP preparation, exact for the reference. Compare it with the true encoded source enlarged by a classical copy of $L$ solely for this proof. Conditional on $L$, the $A$ marginal is $\omega_L$ under the source too, because the original environment marginal is unchanged. The missing retained signs are marginally uniform. The revealed retained signs factor out of the conditional comparison. Thus the relative entropy of true and simulated conditional states is exactly $I(A:Z_{\rm missing}\mid L=l)$.
+
+If missing coordinates exist, their scores satisfy $|f|\le2^{-J-1}$. Lemma 1249.1, applied to those independent inputs with $A$ prepared from them and the fixed revealed inputs, bounds this relative entropy on every branch by $4^{-J-1}\log D$. If there are no missing coordinates it is zero. Quantum Pinsker gives the half-trace bound $\sqrt{4^{-J-1}\log D/2}$; averaging over $L$ and forgetting its extra copy proves (1250.1). This argument covers all joint measurements on $A,R^N$ and noncommuting $\tau(x^N)$.
+
+The first inequality of (1250.2) follows by contraction and the triangle inequality, with zero error on the reference. Composing $G$ with any common reverse from $Q$ to $P$ gives $\delta(E_J,P)\le e_J+\delta(Q,P)$. This proves the second inequality for unrestricted collective quantum reverses as well. When $J=m$, $L$ contains the full input and preparation of $\tau(x^N)$ is exact.
+

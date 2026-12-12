@@ -1,0 +1,22 @@
+**proposition 1251.1 (environment-only realization of the scale-mask experiment).** For each fixed $0<s<1$ and $J_m=\lfloor sm\rfloor$, a common classical environment-only encoder with total output dimension $M_m$ satisfies $\log M_m=O(4^{J_m})$, and its output together with the untouched $R^{N_m}$ is equivalent to $E_{J_m}$ up to an error tending to zero in both deficiencies. Its discrimination distance and reverse deficiency to $P_m$ differ from those of $E_{J_m}$ by $o(1)$.
+
+Proof. Under either label the number $K$ of revealed positions is binomial with mean
+
+$$
+\mu_m=N_m\frac{S_{J_m}}{S_m}=\Theta(4^{J_m}/m)\longrightarrow\infty,
+\qquad S_0=0,\qquad \log N_m=O(m).
+\tag{1251.1}
+$$
+
+Here $N_m/S_m\sim2\Lambda/m$ by (1248.3). Encode $L$ exactly when $K\le k_m=\lceil2\mu_m\rceil$; otherwise send a single overflow symbol. Chebyshev gives $\Pr(K>k_m)\le1/\mu_m\to0$, under both labels. The number of possible messages is at most
+
+$$
+M_m\le1+\sum_{\ell=0}^{\min(N_m,k_m)}\binom{N_m}{\ell}(2J_m)^\ell,
+\qquad \log M_m=O(\mu_m\log(2J_mN_m))=O(4^{J_m}).
+\tag{1251.2}
+$$
+
+For all sufficiently large $m$, $J_m\ge1$ and $k_m\le N_m$; the crude bound by $(2J_mN_m)^\ell$ proves the logarithmic estimate. Positions, exact scale/sign marks and the overflow symbol are all counted. Assigning orthogonal states to these finitely many messages gives a physical CPTP map on the environment alone: measure the environment word in its original basis, output its code symbol, and discard it. The final output contains this single message and the unchanged retained system; it stores no free intermediate record.
+
+The code experiment is an exact garbling of $E_{J_m}$. Conversely, from its message and $z^N$, reconstruct $L$ exactly on success and choose a fixed valid mask on overflow. Coupling with the original word gives maximum total-variation error at most $1/\mu_m$. Composition and contraction imply the stated deficiency comparisons; the discrimination distances differ by at most $2/\mu_m$. This proves the proposition.
+

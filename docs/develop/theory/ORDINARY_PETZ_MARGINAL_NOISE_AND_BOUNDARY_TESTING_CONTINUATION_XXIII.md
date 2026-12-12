@@ -3758,3 +3758,339 @@ The complete 812-line author proof is retained as `dec12-private-heat-and-recove
 The arbitrary-source scope in §1244 is relative to the displayed product-block reference; phase-invariant controlled references enter through its exact refinement. A genuinely coherent controlled reference uses the explicit weighted fibre (1245.2). Near-six preservation retains a supplied entropy-to-loss budget and the quantitative debit test; neither small $\chi/\Delta$ nor that budget is inferred for every strict input. The sharp debit-fraction family already in §1241 remains applicable. No arbitrary coherent-reference/head localization, universal six bound, unrestricted $C(2)=6$ solution or above-six seed is proved. This batch gives four native formalizable statements, Theorems 1243.1, 1244.1, 1245.1 and Corollary 1246.1, additive to [Requests #1751](https://github.com/the-omega-institute/trureturing-requests/issues/1751); the boundary fixture and attribution paragraphs introduce no additional labelled claim. Existing manuscript bytes, numbering and acceptance statements are preserved by appending after §1242 and its terminal anchor.
 
 ## 追加锚（本行以下为增补区）
+
+## 1248. Total environment dimension for the original multiscale Petz pair
+
+This append sharpens the total-output estimate in [IV §371](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_IV.md#371-one-total-collective-environmental-output-for-the-multiscale-physical-pair) for precisely the physical pair of [IV §§281–286](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_IV.md#281-multiscale-obstruction-in-the-product-forward-testing-window). The different access model in [IV §372](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_IV.md#372-retained-controlled-streaming-memory-and-a-common-reverse-on-the-whole-interval) uses actual retained control. All three antecedents are read at Theory [`78bdcf5b00ffd914a49cd967eeb58b8adf86266c`](https://github.com/the-omega-institute/trureturing-source-theories/tree/78bdcf5b00ffd914a49cd967eeb58b8adf86266c/docs/develop/theory). Here the encoder acts on the environment alone, collectively across copies, and preserves the original retained system by the identity channel on every input. Its entire accessible environmental output, including any classical alphabet, is counted. The untouched $R^{N_m}$ is additional: the complete physical output has dimension at most $D_m2^{N_m}$, not $D_m$.
+
+Use natural logarithms, $d(\alpha,\beta)=\|\alpha-\beta\|_1/2$, and relative entropy $D(\alpha\Vert\beta)$. For $m\ge1$, $x=(i,e)$ with $1\le i\le m$ and $e=\pm1$, put
+
+$$
+S_m=\sum_{i=1}^m4^i,\qquad q_m(i,e)=\frac{4^i}{2S_m},\qquad
+f(i,e)=e2^{-i},\qquad I_m=\mathbb E_{q_m}f^2=\frac m{S_m}.
+\tag{1248.1}
+$$
+
+The literal retained Pauli-$Z$ eigenvalue is $z=\pm1$. The diagonal reference and source densities have laws
+
+$$
+p_{m,0}(x,z)=q_m(x)/2,\qquad
+p_{m,1}(x,z)=q_m(x)(1+zf(x))/2.
+\tag{1248.2}
+$$
+
+Both densities are faithful; both environment marginals are $q_m$, and both retained marginals are $I_R/2$. Their actual channel is $\operatorname{Tr}_{E_m}$. Its ordinary reference Petz map is $Y\mapsto\sigma_{E_m}\otimes Y$, so the genuine return of the source retained marginal is the reference $\rho_{m,0}$. Thus the actual entropy loss is
+
+$$
+\Delta_m=D(\rho_{m,1}\Vert\rho_{m,0})
+ =\frac1{S_m}\sum_{i=1}^m4^ih(2^{-i}),\qquad
+h(a)=\frac{(1+a)\log(1+a)+(1-a)\log(1-a)}2,
+\qquad \Delta_m=\frac{I_m}2+O(S_m^{-1}).
+\tag{1248.3}
+$$
+
+Fix integers $N_m$ with $N_m\Delta_m\to\Lambda\in(0,\infty)$ and write $P_{m,\theta}=\rho_{m,\theta}^{\otimes N_m}$, $\theta=0,1$. For one common collective CPTP encoder $T_m:E_m^{\otimes N_m}\to A_m$, let
+
+$$
+Q_{m,\theta}=(T_m\otimes\operatorname{id}_{R^{\otimes N_m}})P_{m,\theta},\qquad
+\delta(Q_m,P_m)=\inf_K\max_{\theta=0,1}d(KQ_{m,\theta},P_{m,\theta}),
+\tag{1248.4}
+$$
+
+where $K$ is one common arbitrary joint CPTP reverse. More generally $\delta(E,F)$ means simulation of target experiment $F$ from observed experiment $E$ in this same maximum half-trace norm. For classical experiments this is maximum total variation. A reverse between diagonal experiments can be dephased without increasing error, so its quantum and classical optima agree. Define
+
+$$
+q(t)=2\Phi(\sqrt{t/2})-1\quad(t\ge0),\qquad q(0)=0.
+\tag{1248.5}
+$$
+
+Sections 1249–1253 prove the tools used in the exact optimized limits of Theorem 1254.1. No source marginal, retained observation or entropy normalization is replaced.
+
+## 1249. Conditional binary entropy contraction with quantum side information
+
+**lemma 1249.1 (binary symmetric contraction and its conditional product form).** Let a finite classical variable $X$ have law $q$, let $A$ be prepared in arbitrary conditional density matrices $\tau_x$, and generate $Z=\pm1$ conditionally independently of $A$ given $X$, with $\Pr(Z=z\mid X=x)=(1+zf(x))/2$. If $\mathbb E_q f=0$ and $|f|\le a\le1$, then
+
+$$
+I(A:Z)\le a^2 I(A:X).
+\tag{1249.1}
+$$
+
+For independent $X_1,\ldots,X_N$, independent channels of this form with per-coordinate bound at most $a$, and any quantum $A$ prepared from the whole $X$ word,
+
+$$
+I(A:Z^N)\le a^2 I(A:X^N)\le a^2\log\dim A.
+\tag{1249.2}
+$$
+
+These assertions apply branchwise after conditioning on any classical flag under which the displayed independence, zero-mean and amplitude hypotheses hold.
+
+Proof. If $a=0$, $Z$ is independent of $A$. Otherwise first generate a fair bit $B$ with conditional bias $f(x)/a$, then pass it through a binary symmetric channel of bias multiplier $a$. The resulting $Z$ has the required conditional law. Write the equal-prior conditional densities of $A$ given $B$ as $\omega+Y,\omega-Y$. The conditional densities given $Z$ are $\omega\pm aY$. Therefore, with
+
+$$
+J(t)=\tfrac12\{D(\omega+tY\Vert\omega)+D(\omega-tY\Vert\omega)\},
+\tag{1249.3}
+$$
+
+we have $I(A:B)=J(1)$ and $I(A:Z)=J(a)$. Restrict to $\operatorname{supp}\omega$, on which $\omega>0$ and $-\omega\le Y\le\omega$. For $0\le t<1$, differentiating the resolvent representation of the matrix logarithm gives
+
+$$
+\begin{aligned}
+J''(t)&=\frac12\int_0^\infty\operatorname{Tr}\bigl[
+Y(\omega+tY+vI)^{-1}Y(\omega+tY+vI)^{-1}\\
+&\hspace{43mm}+Y(\omega-tY+vI)^{-1}Y(\omega-tY+vI)^{-1}\bigr],dv.
+\end{aligned}
+\tag{1249.4}
+$$
+
+At each $v\ge0$ put $K_v=(\omega+vI)^{-1/2}Y(\omega+vI)^{-1/2}$. Cyclicity cancels the congruence factors inside each trace in (1249.4). Thus its integrand is
+
+$$
+\frac12\sum_{k\in\operatorname{spec}K_v}k^2\{(1+tk)^{-2}+(1-tk)^{-2}\}.
+\tag{1249.5}
+$$
+
+Here $|k|\le1$. The even power series has nonnegative coefficients, so this integrand, and hence $J''(t)$, is nondecreasing for $t\ge0$. Since $J(0)=J'(0)=0$,
+
+$$
+\frac{J(t)}{t^2}=\int_0^1(1-r)J''(rt),dr
+\tag{1249.6}
+$$
+
+is nondecreasing. Continuity of supported finite-dimensional entropy extends the comparison to $t=1$, including singular $\omega\pm Y$. Consequently $J(a)\le a^2J(1)$. Data processing along $A-X-B$ gives $I(A:B)\le I(A:X)$, proving (1249.1).
+
+For the product statement, condition on each previous classical output $Z_{<j}$. The law of $X_j$ remains its original law, since $X_j$ is independent of $X_{<j}$ and the previous channel noises. The conditional preparation of $A$ can be arbitrary; the channel from $X_j$ to $Z_j$ is unchanged. Apply (1249.1) on each branch and use the chain rule. Independence and data processing also give
+
+$$
+\begin{aligned}
+I(A:X_j\mid Z_{<j})&=I(AZ_{<j}:X_j)\\
+&\le I(AX_{<j}:X_j)=I(A:X_j\mid X_{<j}),
+\end{aligned}
+\tag{1249.7}
+$$
+
+because $AZ_{<j}$ is obtained from $AX_{<j}$ by the previous independent channels. Summing yields (1249.2). Finally $I(A:X^N)=S(A)-\mathbb E S(\tau_{X^N})\le\log\dim A$. All conditional systems in this argument are classical on the stated flags and quantum on $A$. This proves the lemma.
+
+## 1250. A scale mask simulates every quantum environmental encoder
+
+**lemma 1250.1 (common mask garbling with the original retained word).** Fix $m,N$ and $J\in\{0,\ldots,m\}$. Let $L$ record each coordinate's position and its exact $(i,e)$ if $i\le J$, and an erasure symbol otherwise. Let $E_J$ be the classical binary experiment consisting of $(L,z^N)$ under the two physical laws. For every common environment-only CPTP encoder $T:E_m^{\otimes N}\to A$ of dimension at most $D$, there is one common garbling $G:E_J\to Q$ preserving $z^N$ with
+
+$$
+d(GE_{J,0},Q_0)=0,\qquad d(GE_{J,1},Q_1)\le e_J,
+\qquad e_J=2^{-J-1}\sqrt{\log D/2}\quad(J<m).
+\tag{1250.1}
+$$
+
+For $J=m$ the garbling is exact and take $e_m=0$. In particular, for the full physical experiment $P$,
+
+$$
+d(Q_0,Q_1)\le d(E_{J,0},E_{J,1})+e_J,\qquad
+\delta(Q,P)\ge\delta(E_J,P)-e_J.
+\tag{1250.2}
+$$
+
+Proof. Write $\tau(x^N)=T(|x^N\rangle\langle x^N|)$. The environment marginal is exactly $q_m^N$ under both labels, so the law of $L$ is common. Given $L$, the missing coordinates $X_j$ are independent with law $q_m$ conditioned on $i>J$. Their $e$ signs are fair, so their mean score is zero and their retained signs are independent fair bits after averaging the missing inputs, under both labels. Revealed retained signs have the actual conditional source biases and are independent of the missing inputs and their signs given $L$.
+
+The garbling passes through the entire observed $z^N$ and prepares $\omega_L=\mathbb E[\tau(X^N)\mid L]$ using the conditional reference law of the missing inputs. This is a common CPTP preparation, exact for the reference. Compare it with the true encoded source enlarged by a classical copy of $L$ solely for this proof. Conditional on $L$, the $A$ marginal is $\omega_L$ under the source too, because the original environment marginal is unchanged. The missing retained signs are marginally uniform. The revealed retained signs factor out of the conditional comparison. Thus the relative entropy of true and simulated conditional states is exactly $I(A:Z_{\rm missing}\mid L=l)$.
+
+If missing coordinates exist, their scores satisfy $|f|\le2^{-J-1}$. Lemma 1249.1, applied to those independent inputs with $A$ prepared from them and the fixed revealed inputs, bounds this relative entropy on every branch by $4^{-J-1}\log D$. If there are no missing coordinates it is zero. Quantum Pinsker gives the half-trace bound $\sqrt{4^{-J-1}\log D/2}$; averaging over $L$ and forgetting its extra copy proves (1250.1). This argument covers all joint measurements on $A,R^N$ and noncommuting $\tau(x^N)$.
+
+The first inequality of (1250.2) follows by contraction and the triangle inequality, with zero error on the reference. Composing $G$ with any common reverse from $Q$ to $P$ gives $\delta(E_J,P)\le e_J+\delta(Q,P)$. This proves the second inequality for unrestricted collective quantum reverses as well. When $J=m$, $L$ contains the full input and preparation of $\tau(x^N)$ is exact.
+
+## 1251. A counted rare-mark code attains each proper fraction of scales
+
+**proposition 1251.1 (environment-only realization of the scale-mask experiment).** For each fixed $0<s<1$ and $J_m=\lfloor sm\rfloor$, a common classical environment-only encoder with total output dimension $M_m$ satisfies $\log M_m=O(4^{J_m})$, and its output together with the untouched $R^{N_m}$ is equivalent to $E_{J_m}$ up to an error tending to zero in both deficiencies. Its discrimination distance and reverse deficiency to $P_m$ differ from those of $E_{J_m}$ by $o(1)$.
+
+Proof. Under either label the number $K$ of revealed positions is binomial with mean
+
+$$
+\mu_m=N_m\frac{S_{J_m}}{S_m}=\Theta(4^{J_m}/m)\longrightarrow\infty,
+\qquad S_0=0,\qquad \log N_m=O(m).
+\tag{1251.1}
+$$
+
+Here $N_m/S_m\sim2\Lambda/m$ by (1248.3). Encode $L$ exactly when $K\le k_m=\lceil2\mu_m\rceil$; otherwise send a single overflow symbol. Chebyshev gives $\Pr(K>k_m)\le1/\mu_m\to0$, under both labels. The number of possible messages is at most
+
+$$
+M_m\le1+\sum_{\ell=0}^{\min(N_m,k_m)}\binom{N_m}{\ell}(2J_m)^\ell,
+\qquad \log M_m=O(\mu_m\log(2J_mN_m))=O(4^{J_m}).
+\tag{1251.2}
+$$
+
+For all sufficiently large $m$, $J_m\ge1$ and $k_m\le N_m$; the crude bound by $(2J_mN_m)^\ell$ proves the logarithmic estimate. Positions, exact scale/sign marks and the overflow symbol are all counted. Assigning orthogonal states to these finitely many messages gives a physical CPTP map on the environment alone: measure the environment word in its original basis, output its code symbol, and discard it. The final output contains this single message and the unchanged retained system; it stores no free intermediate record.
+
+The code experiment is an exact garbling of $E_{J_m}$. Conversely, from its message and $z^N$, reconstruct $L$ exactly on success and choose a fixed valid mask on overflow. Coupling with the original word gives maximum total-variation error at most $1/\mu_m$. Composition and contraction imply the stated deficiency comparisons; the discrimination distances differ by at most $2/\mu_m$. This proves the proposition.
+
+## 1252. The truncated physical experiments converge in both deficiencies
+
+**theorem 1252.1 (mask LAN as experiment equivalence).** For each fixed $0\le s\le1$, with $J_m=\lfloor sm\rfloor$, the binary experiments $E_{J_m}$ converge in both deficiencies to
+
+$$
+G_b=(\mathcal N(-b,1),\mathcal N(b,1)),\qquad
+b=\sqrt{\Lambda s/2}.
+\tag{1252.1}
+$$
+
+The full physical experiment $P_m$ is exactly equivalent to $E_m$ and hence converges in both deficiencies to $G_c$, $c=\sqrt{\Lambda/2}$. In particular
+
+$$
+d(E_{J_m,0},E_{J_m,1})\longrightarrow q(\Lambda s).
+\tag{1252.2}
+$$
+
+Proof. On a missing position, summing over the independent $e$ sign gives source-to-reference likelihood ratio one. On a revealed position the ratio is $1+zf(x)$. Thus the exact likelihood on the mask experiment is
+
+$$
+L_{m,J}=\prod_{j=1}^{N_m}\{1+z_jf(X_j)\mathbf1_{i_j\le J}\}.
+\tag{1252.3}
+$$
+
+Missing scores in this formula are zero and need not be observed. For one reference score $W=zf(X)\mathbf1_{i\le J}$, symmetry gives zero mean and
+
+$$
+\mathbb E_0W^2=J/S_m,\quad
+\mathbb E_0|W|^3=\frac{\sum_{i\le J}2^{-i}}{S_m}\le S_m^{-1},\quad
+\mathbb E_0W^4=\frac{\sum_{i\le J}4^{-i}}{S_m}\le(3S_m)^{-1}.
+\tag{1252.4}
+$$
+
+Under the source its distribution is tilted by $1+W$, including the missing-score atom. Uniform Taylor bounds for $|W|\le1/2$, the same as [IV §285](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_IV.md#285-exact-triangular-array-testing-limit), give for $\ell=\log(1+W)$
+
+$$
+\mathbb E_\theta\ell=(2\theta-1)J/(2S_m)+O(S_m^{-1}),\quad
+\operatorname{Var}_\theta\ell=J/S_m+O(S_m^{-1}),\quad
+\mathbb E_\theta|\ell-\mathbb E_\theta\ell|^3=O(S_m^{-1}).
+\tag{1252.5}
+$$
+
+The constants are uniform in $0\le J\le m$; the squared-mean subtraction is absorbed since $m^2/S_m$ is bounded. For fixed $s>0$, $N_mJ_m/S_m\to2\Lambda s$ and $N_m/S_m\to0$. Lyapunov's theorem therefore yields the two normal limits for $\log L_{m,J_m}$, of means $-\Lambda s,+\Lambda s$ and variance $2\Lambda s$. Thresholding at zero gives (1252.2) by Neyman–Pearson. At $s=1$ the entire $(x^N,z^N)$ is observed, so $E_m$ is the original diagonal physical experiment.
+
+We now prove the stronger equivalence, since weak convergence alone is not a total-variation approximation. The exact log likelihood $V=\log L$ is sufficient: under both labels its conditional observation law given $V$ is the reference conditional law. Choose a finite partition of a compact interval $[-M,M]$ into intervals of width at most $h$, and one outside bin. All finite endpoints are continuity points of the limiting normals. The observed-bin experiment is an exact garbling of the original. The common reverse prepares the reference conditional on the bin, reconstructing the reference exactly. On a central bin, $L=e^V$ varies by a factor at most $e^h$, so the source half-trace error there is at most $(e^h-1)/2$ times its source mass. On the outside bin the error is at most its source probability. Empty reference bins have zero source mass and can use any default preparation. Thus the reverse error is at most
+
+$$
+(e^h-1)/2+\Pr_1(|V|>M).
+\tag{1252.6}
+$$
+
+In $G_b$ the log likelihood is $2bX$; its reference and source laws have exactly the limiting means and variance above. The same finite-bin reconstruction has the same error bound. For fixed $M,h$ the two finite-bin probability vectors converge under both labels, hence converge in total variation. Their identity kernels in either direction then have errors tending to zero. First choose $M$ to make both limiting tails small, then $h$ small; weak convergence makes the physical tails small too. Composing the bin kernels with both conditional-reference reconstructions proves convergence in both deficiencies. For $s=0$, $E_0$ consists only of label-independent retained fair signs and a fixed erasure mask; it is exactly equivalent to $G_0$, whose two laws also agree. This proves all endpoints and the theorem.
+
+## 1253. Exact symmetric Gaussian binary reverse deficiency
+
+The Gaussian comparison and two-way experiment method were already established in [XIX Theorem 1094.2](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XIX.md#1094-critical-testing-and-reverse-deficiency-for-geometric-phase-compression) and reused in XXIII Theorem 1236.2. The following bounded-loss proof is an alternative derivation of that inherited comparison; the new conclusion is the sharp collective environmental dimension law for the original IV pair.
+
+**lemma 1253.1 (Gaussian comparison including the zero-information endpoint).** If $0\le b\le c<\infty$, then
+
+$$
+\delta(G_b,G_c)=\Phi(c)-\Phi(b)
+ =\frac{d(G_{c,0},G_{c,1})-d(G_{b,0},G_{b,1})}{2}.
+\tag{1253.1}
+$$
+
+Consequently Theorem 1252.1 gives $\delta(E_{\lfloor sm\rfloor},P_m)\to\Phi(\sqrt{\Lambda/2})-\Phi(\sqrt{\Lambda s/2})$ for every fixed $0\le s\le1$.
+
+Proof. We first justify the binary comparison rule, with this exact normalization. For finite binary experiments $E,F$, write $R_E(\pi)$ for optimal $0$–$1$ testing risk at prior $\Pr(\theta=1)=\pi$. Then
+
+$$
+\delta(E,F)=\sup_{0\le\pi\le1}\{R_E(\pi)-R_F(\pi)\}.
+\tag{1253.2}
+$$
+
+The testing lower bound follows from contraction and the fact that a $[0,1]$ loss changes by at most total variation. For the converse, express maximum total variation as the maximum over priors and state-specific effects. If the target outcome set is $Y$, the variables $w_{\theta y}$ obey $0\le w_{\theta y}\le\pi_\theta$ and $\pi_0+\pi_1=1$. This joint set is compact and convex, as is the set of kernels from $E$ to $Y$. Finite-dimensional minimax therefore interchanges the minimum over kernels and the maximum over these weights. Writing $w_{\theta y}=\pi_\theta l_{\theta y}$ (arbitrarily when $\pi_\theta=0$), with $0\le l_{\theta y}\le1$, the resulting minimum is the optimal Bayes loss in $E$ for the decision problem with actions $Y$, minus the loss in $F$ of choosing its observed $y$ as action. That last loss is at least the optimal Bayes loss in $F$. Thus $\delta(E,F)$ is at most the supremum of all Bayes decision gaps with losses in $[0,1]$. The reverse inequality for each such decision problem follows by composing any approximating kernel with an optimal decision rule in $F$.
+
+It remains to bound every decision gap by the right side of (1253.2). For any finite action set the posterior Bayes loss is the concave lower envelope of affine functions $(1-p)l_{0a}+pl_{1a}$, whose endpoint values lie in $[0,1]$. It is an affine function plus
+
+$$
+\sum_{0<t<1}\mu_t\min\{(1-t)p,t(1-p)\},\qquad \mu_t\ge0.
+\tag{1253.3}
+$$
+
+Here $\mu_t$ is the slope drop at a breakpoint. Comparing the first and last active lines at endpoints gives
+
+$$
+\sum_t t\mu_t\le1,\qquad \sum_t(1-t)\mu_t\le1.
+\tag{1253.4}
+$$
+
+Indeed those sums are respectively the increases of the active lines' intercepts at $p=0$ and decreases of their values at $p=1$. For prior $\pi$, the expected hinge in (1253.3) is $w_tR_E(\pi_t)$, where
+
+$$
+w_t=t(1-\pi)+(1-t)\pi,\qquad \pi_t=(1-t)\pi/w_t.
+\tag{1253.5}
+$$
+
+The affine part cancels between experiments, because their posterior means equal the same prior. By (1253.4), $\sum_t w_t\mu_t\le1$. Therefore every decision gap is at most the maximum testing gap, proving (1253.2). Finite likelihood binning as in (1252.6) approximates each Gaussian experiment in both deficiencies. Its common reverse controls all priors and all $[0,1]$ losses uniformly; hence (1253.2) passes to these Gaussian pairs.
+
+For $b>0$ and $0<\pi<1$, the optimal test in $G_b$ thresholds $X$ at $t_b=\log((1-\pi)/\pi)/(2b)$, with risk
+
+$$
+R_b(\pi)=(1-\pi)\Phi(-t_b-b)+\pi\Phi(t_b-b).
+\tag{1253.6}
+$$
+
+Differentiation with respect to $b$ cancels the moving-threshold terms, since the two weighted densities agree at $t_b$. With $\phi$ the standard normal density,
+
+$$
+\frac{\partial}{\partial b}R_b(\pi)
+ =-2\sqrt{\pi(1-\pi)}\,\phi(b)\exp(-t_b^2/2).
+\tag{1253.7}
+$$
+
+Its magnitude is at most $\phi(b)$, with equality at $\pi=1/2$ for every $b>0$. Integrating from $b$ to $c$ and applying (1253.2) gives $\delta(G_b,G_c)=\int_b^c\phi(v),dv=\Phi(c)-\Phi(b)$. Continuity at $b=0$ follows from total-variation continuity of translated normal laws; priors $0,1$ have zero gap. Finally $d(G_{b,0},G_{b,1})=2\Phi(b)-1$. Convergence in both deficiencies and the triangle inequality transfer this value to $\delta(E_{\lfloor sm\rfloor},P_m)$, proving the lemma.
+
+## 1254. Sharp optimized testing and reverse curves at every dimension endpoint
+
+**theorem 1254.1 (sharp total environment-only output dimension).** Let $D_m\ge1$ be integers and suppose
+
+$$
+\gamma_m=\frac{\log_4(1+\log D_m)}m\longrightarrow\gamma\in[0,\infty],
+\qquad g=\min(1,\gamma),
+\tag{1254.1}
+$$
+
+where $\gamma=\infty$ is allowed. Among all common collective environment-only CPTP encoders in (1248.4) with $\dim A_m\le D_m$, preserving every original retained factor by identity,
+
+$$
+\begin{aligned}
+\sup_{T_m:\,\dim A_m\le D_m}d(Q_{m,0},Q_{m,1})
+ &\longrightarrow q(g\Lambda),\\
+\inf_{T_m:\,\dim A_m\le D_m}\delta(Q_m,P_m)
+ &\longrightarrow\frac{q(\Lambda)-q(g\Lambda)}2.
+\end{aligned}
+\tag{1254.2}
+$$
+
+Classical environmental encoders attain both limits. The reverse is one arbitrary common collective joint CPTP map; it need not preserve the reference exactly. The cap counts the entire environmental output and every stored classical message. No actual retained control is available to the encoder.
+
+Proof. First let $0\le\gamma<1$ and fix $\gamma<s<1$. From (1254.1),
+
+$$
+\frac{\log D_m}{4^{\lfloor sm\rfloor}}\longrightarrow0.
+\tag{1254.3}
+$$
+
+Lemma 1250.1 therefore has $e_{\lfloor sm\rfloor}\to0$, uniformly over all quantum encoders within the cap. By Theorem 1252.1 and Lemma 1253.1,
+
+$$
+\begin{aligned}
+\limsup_m\sup_{T_m}d(Q_{m,0},Q_{m,1})&\le q(s\Lambda),\\
+\liminf_m\inf_{T_m}\delta(Q_m,P_m)&\ge\{q(\Lambda)-q(s\Lambda)\}/2.
+\end{aligned}
+\tag{1254.4}
+$$
+
+Decrease $s$ to $\gamma$, using continuity of $q$. This proves the required upper discrimination and lower deficiency bounds, including $\gamma=0$. For $\gamma\ge1$, including $\infty$, contraction gives the full-data upper bound $q(\Lambda)$ and nonnegativity gives the deficiency lower bound zero.
+
+If $\gamma>0$, fix any $0<s<\min(1,\gamma)$. There is $r$ with $s<r<\gamma$, so eventually $\log D_m\ge4^{rm}-1$. The counted code of Proposition 1251.1 has $\log M_m=O(4^{\lfloor sm\rfloor})$ and therefore fits the actual integer cap $M_m\le D_m$. Its distance tends to $q(s\Lambda)$ and its reverse deficiency tends to $\{q(\Lambda)-q(s\Lambda)\}/2$. Increase $s$ to $g$, establishing the opposite bounds in (1254.2), including $\gamma=1$ and $\infty$. A single attaining sequence can be selected by a slow diagonal choice of these fixed-$s$ codes: successively use $s_k\uparrow g$ only after all dimension and approximation bounds for that code hold within $1/k$ for every subsequent $m$.
+
+At $\gamma=0$, a one-dimensional constant environmental encoder leaves only the independent fair retained word, so its encoded distance is exactly zero. The constant joint reverse preparing $(P_{m,0}+P_{m,1})/2$ has error exactly $d(P_{m,0},P_{m,1})/2\to q(\Lambda)/2$. It is permitted for every cap $D_m\ge1$. This completes both endpoint optimizations.
+
+In particular, under (1254.1) the optimal asymptotic binary discrimination distance is positive exactly when $\gamma>0$. For $0<\gamma<\infty$ the scale is $\log D_m=4^{\gamma m+o(m)}$, and $\gamma\ge1$ saturates the full testing and zero-deficiency limits. This is a total-output dimension statement for the original binary pair and the fixed finite local window $N_m\Delta_m\to\Lambda$; the per-copy product-forward dimension in IV §286 and the retained-controlled streaming model in IV §372 retain their own resource meanings.
+
+## 1255. Sources and scope of the sharp total-dimension result
+
+The source is `crossdomain-open-anchor-01a1da1d/dec12-arbitrary-clocks-and-entropy/petz/dimension-tradeoff.txt`, SHA-256 `ecf0f47a349e2e569d27826379f01ef4f3866f998d216db76f17723d033685cb`, read alongside official canonical Theory pin `78bdcf5b00ffd914a49cd967eeb58b8adf86266c`. Its author proof supplies the conditional entropy contraction, mask simulation, rare-mark code, experiment equivalence, Gaussian binary comparison and endpoint optimization. The editor supplies the native numbered presentation and explicit minimax, binning and diagonal-attainment details. The attribution of the original physical family and previous results in IV §§281–286,371–373 is retained. These are repo-derived ordinary analytic claims; no external priority, Lean/kernel proof or frozen coverage is asserted.
+
+The independent `petz-audit/audit.txt`, SHA-256 `ff653616c51430e5039267af1f95f47b8a217901a160e9d0bff703245217ee8f`, gives terminal APPROVE for the complete supplied proof (source SHA-256 `ecf0f47a349e2e569d27826379f01ef4f3866f998d216db76f17723d033685cb`) and all stated endpoints, with no essential mathematical repair. Its scope is ordinary analytic review, distinct from repository acceptance. Its attribution clarification is included here: XIX Theorem 1094.2 already proves the exact Gaussian reverse comparison and two-way experiment transfer, and XXIII Theorem 1236.2 reuses it. The new inference is the sharp collective environment-only information fraction and its fully counted attaining code for the original IV physical pair. The audited source and report are retained in the persistent research workspace. Approval applies to those exact inputs; this edited numbered presentation is not represented as a separately audited artifact.
+
+The exact sharp curves concern two specified physical hypotheses, their original environment and retained marginals, and one fixed positive finite local window. The environmental output is quantum in the lower bound and can be classical in the attaining construction. The reverse may prepare the entire original joint state. The Gaussian comparison proves the binary deficiency equality, without a continuum-parameter deficiency claim. The retained-controlled fixed-memory construction of IV §372 uses a different allowed encoder. No gate complexity, coherent-family extension, optimal retained-controlled memory, strict Petz score above six, or unrestricted Petz coefficient is proved here. The six labelled statements, Lemmas 1249.1, 1250.1, Proposition 1251.1, Theorem 1252.1, Lemma 1253.1 and Theorem 1254.1, are additive to [Requests #1751](https://github.com/the-omega-institute/trureturing-requests/issues/1751).
+
+## 追加锚（本行以下为增补区）

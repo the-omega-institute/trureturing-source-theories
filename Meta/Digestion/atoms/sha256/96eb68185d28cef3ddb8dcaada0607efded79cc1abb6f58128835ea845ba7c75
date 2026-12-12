@@ -1,0 +1,62 @@
+**lemma 1249.1 (binary symmetric contraction and its conditional product form).** Let a finite classical variable $X$ have law $q$, let $A$ be prepared in arbitrary conditional density matrices $\tau_x$, and generate $Z=\pm1$ conditionally independently of $A$ given $X$, with $\Pr(Z=z\mid X=x)=(1+zf(x))/2$. If $\mathbb E_q f=0$ and $|f|\le a\le1$, then
+
+$$
+I(A:Z)\le a^2 I(A:X).
+\tag{1249.1}
+$$
+
+For independent $X_1,\ldots,X_N$, independent channels of this form with per-coordinate bound at most $a$, and any quantum $A$ prepared from the whole $X$ word,
+
+$$
+I(A:Z^N)\le a^2 I(A:X^N)\le a^2\log\dim A.
+\tag{1249.2}
+$$
+
+These assertions apply branchwise after conditioning on any classical flag under which the displayed independence, zero-mean and amplitude hypotheses hold.
+
+Proof. If $a=0$, $Z$ is independent of $A$. Otherwise first generate a fair bit $B$ with conditional bias $f(x)/a$, then pass it through a binary symmetric channel of bias multiplier $a$. The resulting $Z$ has the required conditional law. Write the equal-prior conditional densities of $A$ given $B$ as $\omega+Y,\omega-Y$. The conditional densities given $Z$ are $\omega\pm aY$. Therefore, with
+
+$$
+J(t)=\tfrac12\{D(\omega+tY\Vert\omega)+D(\omega-tY\Vert\omega)\},
+\tag{1249.3}
+$$
+
+we have $I(A:B)=J(1)$ and $I(A:Z)=J(a)$. Restrict to $\operatorname{supp}\omega$, on which $\omega>0$ and $-\omega\le Y\le\omega$. For $0\le t<1$, differentiating the resolvent representation of the matrix logarithm gives
+
+$$
+\begin{aligned}
+J''(t)&=\frac12\int_0^\infty\operatorname{Tr}\bigl[
+Y(\omega+tY+vI)^{-1}Y(\omega+tY+vI)^{-1}\\
+&\hspace{43mm}+Y(\omega-tY+vI)^{-1}Y(\omega-tY+vI)^{-1}\bigr],dv.
+\end{aligned}
+\tag{1249.4}
+$$
+
+At each $v\ge0$ put $K_v=(\omega+vI)^{-1/2}Y(\omega+vI)^{-1/2}$. Cyclicity cancels the congruence factors inside each trace in (1249.4). Thus its integrand is
+
+$$
+\frac12\sum_{k\in\operatorname{spec}K_v}k^2\{(1+tk)^{-2}+(1-tk)^{-2}\}.
+\tag{1249.5}
+$$
+
+Here $|k|\le1$. The even power series has nonnegative coefficients, so this integrand, and hence $J''(t)$, is nondecreasing for $t\ge0$. Since $J(0)=J'(0)=0$,
+
+$$
+\frac{J(t)}{t^2}=\int_0^1(1-r)J''(rt),dr
+\tag{1249.6}
+$$
+
+is nondecreasing. Continuity of supported finite-dimensional entropy extends the comparison to $t=1$, including singular $\omega\pm Y$. Consequently $J(a)\le a^2J(1)$. Data processing along $A-X-B$ gives $I(A:B)\le I(A:X)$, proving (1249.1).
+
+For the product statement, condition on each previous classical output $Z_{<j}$. The law of $X_j$ remains its original law, since $X_j$ is independent of $X_{<j}$ and the previous channel noises. The conditional preparation of $A$ can be arbitrary; the channel from $X_j$ to $Z_j$ is unchanged. Apply (1249.1) on each branch and use the chain rule. Independence and data processing also give
+
+$$
+\begin{aligned}
+I(A:X_j\mid Z_{<j})&=I(AZ_{<j}:X_j)\\
+&\le I(AX_{<j}:X_j)=I(A:X_j\mid X_{<j}),
+\end{aligned}
+\tag{1249.7}
+$$
+
+because $AZ_{<j}$ is obtained from $AX_{<j}$ by the previous independent channels. Summing yields (1249.2). Finally $I(A:X^N)=S(A)-\mathbb E S(\tau_{X^N})\le\log\dim A$. All conditional systems in this argument are classical on the stated flags and quantum on $A$. This proves the lemma.
+

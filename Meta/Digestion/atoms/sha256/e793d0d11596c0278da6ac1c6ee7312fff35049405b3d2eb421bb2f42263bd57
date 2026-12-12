@@ -1,0 +1,47 @@
+**theorem 1254.1 (sharp total environment-only output dimension).** Let $D_m\ge1$ be integers and suppose
+
+$$
+\gamma_m=\frac{\log_4(1+\log D_m)}m\longrightarrow\gamma\in[0,\infty],
+\qquad g=\min(1,\gamma),
+\tag{1254.1}
+$$
+
+where $\gamma=\infty$ is allowed. Among all common collective environment-only CPTP encoders in (1248.4) with $\dim A_m\le D_m$, preserving every original retained factor by identity,
+
+$$
+\begin{aligned}
+\sup_{T_m:\,\dim A_m\le D_m}d(Q_{m,0},Q_{m,1})
+ &\longrightarrow q(g\Lambda),\\
+\inf_{T_m:\,\dim A_m\le D_m}\delta(Q_m,P_m)
+ &\longrightarrow\frac{q(\Lambda)-q(g\Lambda)}2.
+\end{aligned}
+\tag{1254.2}
+$$
+
+Classical environmental encoders attain both limits. The reverse is one arbitrary common collective joint CPTP map; it need not preserve the reference exactly. The cap counts the entire environmental output and every stored classical message. No actual retained control is available to the encoder.
+
+Proof. First let $0\le\gamma<1$ and fix $\gamma<s<1$. From (1254.1),
+
+$$
+\frac{\log D_m}{4^{\lfloor sm\rfloor}}\longrightarrow0.
+\tag{1254.3}
+$$
+
+Lemma 1250.1 therefore has $e_{\lfloor sm\rfloor}\to0$, uniformly over all quantum encoders within the cap. By Theorem 1252.1 and Lemma 1253.1,
+
+$$
+\begin{aligned}
+\limsup_m\sup_{T_m}d(Q_{m,0},Q_{m,1})&\le q(s\Lambda),\\
+\liminf_m\inf_{T_m}\delta(Q_m,P_m)&\ge\{q(\Lambda)-q(s\Lambda)\}/2.
+\end{aligned}
+\tag{1254.4}
+$$
+
+Decrease $s$ to $\gamma$, using continuity of $q$. This proves the required upper discrimination and lower deficiency bounds, including $\gamma=0$. For $\gamma\ge1$, including $\infty$, contraction gives the full-data upper bound $q(\Lambda)$ and nonnegativity gives the deficiency lower bound zero.
+
+If $\gamma>0$, fix any $0<s<\min(1,\gamma)$. There is $r$ with $s<r<\gamma$, so eventually $\log D_m\ge4^{rm}-1$. The counted code of Proposition 1251.1 has $\log M_m=O(4^{\lfloor sm\rfloor})$ and therefore fits the actual integer cap $M_m\le D_m$. Its distance tends to $q(s\Lambda)$ and its reverse deficiency tends to $\{q(\Lambda)-q(s\Lambda)\}/2$. Increase $s$ to $g$, establishing the opposite bounds in (1254.2), including $\gamma=1$ and $\infty$. A single attaining sequence can be selected by a slow diagonal choice of these fixed-$s$ codes: successively use $s_k\uparrow g$ only after all dimension and approximation bounds for that code hold within $1/k$ for every subsequent $m$.
+
+At $\gamma=0$, a one-dimensional constant environmental encoder leaves only the independent fair retained word, so its encoded distance is exactly zero. The constant joint reverse preparing $(P_{m,0}+P_{m,1})/2$ has error exactly $d(P_{m,0},P_{m,1})/2\to q(\Lambda)/2$. It is permitted for every cap $D_m\ge1$. This completes both endpoint optimizations.
+
+In particular, under (1254.1) the optimal asymptotic binary discrimination distance is positive exactly when $\gamma>0$. For $0<\gamma<\infty$ the scale is $\log D_m=4^{\gamma m+o(m)}$, and $\gamma\ge1$ saturates the full testing and zero-deficiency limits. This is a total-output dimension statement for the original binary pair and the fixed finite local window $N_m\Delta_m\to\Lambda$; the per-copy product-forward dimension in IV §286 and the retained-controlled streaming model in IV §372 retain their own resource meanings.
+

@@ -1,0 +1,59 @@
+**lemma 1253.1 (Gaussian comparison including the zero-information endpoint).** If $0\le b\le c<\infty$, then
+
+$$
+\delta(G_b,G_c)=\Phi(c)-\Phi(b)
+ =\frac{d(G_{c,0},G_{c,1})-d(G_{b,0},G_{b,1})}{2}.
+\tag{1253.1}
+$$
+
+Consequently Theorem 1252.1 gives $\delta(E_{\lfloor sm\rfloor},P_m)\to\Phi(\sqrt{\Lambda/2})-\Phi(\sqrt{\Lambda s/2})$ for every fixed $0\le s\le1$.
+
+Proof. We first justify the binary comparison rule, with this exact normalization. For finite binary experiments $E,F$, write $R_E(\pi)$ for optimal $0$–$1$ testing risk at prior $\Pr(\theta=1)=\pi$. Then
+
+$$
+\delta(E,F)=\sup_{0\le\pi\le1}\{R_E(\pi)-R_F(\pi)\}.
+\tag{1253.2}
+$$
+
+The testing lower bound follows from contraction and the fact that a $[0,1]$ loss changes by at most total variation. For the converse, express maximum total variation as the maximum over priors and state-specific effects. If the target outcome set is $Y$, the variables $w_{\theta y}$ obey $0\le w_{\theta y}\le\pi_\theta$ and $\pi_0+\pi_1=1$. This joint set is compact and convex, as is the set of kernels from $E$ to $Y$. Finite-dimensional minimax therefore interchanges the minimum over kernels and the maximum over these weights. Writing $w_{\theta y}=\pi_\theta l_{\theta y}$ (arbitrarily when $\pi_\theta=0$), with $0\le l_{\theta y}\le1$, the resulting minimum is the optimal Bayes loss in $E$ for the decision problem with actions $Y$, minus the loss in $F$ of choosing its observed $y$ as action. That last loss is at least the optimal Bayes loss in $F$. Thus $\delta(E,F)$ is at most the supremum of all Bayes decision gaps with losses in $[0,1]$. The reverse inequality for each such decision problem follows by composing any approximating kernel with an optimal decision rule in $F$.
+
+It remains to bound every decision gap by the right side of (1253.2). For any finite action set the posterior Bayes loss is the concave lower envelope of affine functions $(1-p)l_{0a}+pl_{1a}$, whose endpoint values lie in $[0,1]$. It is an affine function plus
+
+$$
+\sum_{0<t<1}\mu_t\min\{(1-t)p,t(1-p)\},\qquad \mu_t\ge0.
+\tag{1253.3}
+$$
+
+Here $\mu_t$ is the slope drop at a breakpoint. Comparing the first and last active lines at endpoints gives
+
+$$
+\sum_t t\mu_t\le1,\qquad \sum_t(1-t)\mu_t\le1.
+\tag{1253.4}
+$$
+
+Indeed those sums are respectively the increases of the active lines' intercepts at $p=0$ and decreases of their values at $p=1$. For prior $\pi$, the expected hinge in (1253.3) is $w_tR_E(\pi_t)$, where
+
+$$
+w_t=t(1-\pi)+(1-t)\pi,\qquad \pi_t=(1-t)\pi/w_t.
+\tag{1253.5}
+$$
+
+The affine part cancels between experiments, because their posterior means equal the same prior. By (1253.4), $\sum_t w_t\mu_t\le1$. Therefore every decision gap is at most the maximum testing gap, proving (1253.2). Finite likelihood binning as in (1252.6) approximates each Gaussian experiment in both deficiencies. Its common reverse controls all priors and all $[0,1]$ losses uniformly; hence (1253.2) passes to these Gaussian pairs.
+
+For $b>0$ and $0<\pi<1$, the optimal test in $G_b$ thresholds $X$ at $t_b=\log((1-\pi)/\pi)/(2b)$, with risk
+
+$$
+R_b(\pi)=(1-\pi)\Phi(-t_b-b)+\pi\Phi(t_b-b).
+\tag{1253.6}
+$$
+
+Differentiation with respect to $b$ cancels the moving-threshold terms, since the two weighted densities agree at $t_b$. With $\phi$ the standard normal density,
+
+$$
+\frac{\partial}{\partial b}R_b(\pi)
+ =-2\sqrt{\pi(1-\pi)}\,\phi(b)\exp(-t_b^2/2).
+\tag{1253.7}
+$$
+
+Its magnitude is at most $\phi(b)$, with equality at $\pi=1/2$ for every $b>0$. Integrating from $b$ to $c$ and applying (1253.2) gives $\delta(G_b,G_c)=\int_b^c\phi(v),dv=\Phi(c)-\Phi(b)$. Continuity at $b=0$ follows from total-variation continuity of translated normal laws; priors $0,1$ have zero gap. Finally $d(G_{b,0},G_{b,1})=2\Phi(b)-1$. Convergence in both deficiencies and the triangle inequality transfer this value to $\delta(E_{\lfloor sm\rfloor},P_m)$, proving the lemma.
+
