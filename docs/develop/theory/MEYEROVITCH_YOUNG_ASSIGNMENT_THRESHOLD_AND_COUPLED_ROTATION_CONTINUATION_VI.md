@@ -1069,3 +1069,698 @@ The abstract convention and finite LP attainment are those of §254. The constru
 The mathematical proof and its independent audit have SHA-256 digests `0a7ceb04fb8e34912209dd8c3cb3c92f09b7625d25e32b1f26bae2c786b84dff` and `b266b893f9accba750a01d12853662470766f748931efe248ca9d92610748aab`. The example uses unrestricted affine gains in the abstract model. Realization by the original two-state min-plus physical data is open.
 
 ## 追加锚（本行以下为增补区）
+
+## 258. A physical row obstruction and an exact eventual-line decision
+
+**theorem 258.1 (min-plus no-lift and eventual-line template decision).** The §256 quadratic-gain rotation has no finite piecewise-affine physical row lift along an infinite path. For complete three-state Bob with a supplied finite length whose legal products have at most one-dimensional projective image, the finite interval-atlas test decides equality of any supplied finite template cap with the physical game value. It returns all closed field thresholds on equality and a strict rational gap otherwise.
+
+Proof.
+
+```text
+PHYSICAL CENTRE RIGIDITY, A NO-LIFT BARRIER, AND AN EVENTUAL-LINE REDUCTION
+Meyerovitch--Young Q6.1 research, 12 December 2026
+
+0. Status, immutable sources, and precise scope
+
+This is an ordinary mathematical proof, not a Lean/kernel or official
+acceptance claim. All Theory sources below were read using read-only git
+at exactly
+
+  repository /Users/macstudio/omega/trureturing-source-theories
+  SHA        64a3bf182934ba0ba41462e7a3361569f859be33.
+
+The original question and game belong to Tom Meyerovitch and Aidan Young,
+Rationality and computability of the covering radius for sofic shifts,
+arXiv:2603.21449v1, Sections 2.2, 4 equation (6), and Question 6.1,
+https://arxiv.org/html/2603.21449v1 (CC BY 4.0).
+Live retrieval on this research date of the abstract/history and both
+versioned and unversioned HTML found only v1 (22 March 2026); Q6.1 asks
+both for a finite-time exact algorithm for primitive K-valued games and
+whether their values belong to K=Q(sqrt(2)). This is a source/version
+check, not an exhaustive literature search. source-receipt.json records
+the actual retrieved bytes, section comparisons, and source hashes.
+
+The displayed formula, payoff domain, and endpoint-matrix definition put
+Alice in H and Bob in G. The surrounding game prose erroneously puts
+both walks in H. We use the displayed mathematical formula. Graphs are
+finite directed multigraphs, with parallel edges and self-loops allowed;
+primitive means strongly connected with gcd of cycle lengths one.
+Alice chooses her ENTIRE legal walk, then Bob, knowing it, minimizes over
+his ENTIRE legal responding walk of the same physical length. The paper's
+displayed V_n frees both starts and finishes. Below we additionally prove
+the same limiting conclusions for independently GIVEN starts and retain
+free finishes. No online Bob or intermediate Bob restart is used.
+
+Pinned antecedents (prefix docs/develop/theory/):
+
+ A. MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md:
+    Definitions 2.1, 3.1; Theorem 2.2 (assignment-cap reduction to two
+    bounded projective coordinates), Remark 2.3 (finite-horizon lattice
+    witnesses), Theorems 3.2 and 4.1, Remark 4.2 (rank loss); Theorem
+    22.1 (a different, complete-nine-state exact-output impossibility).
+ B0. ..._CONTINUATION_I.md: Sections 63--65 (the actual two-matrix
+    finite-orbit and reset branches, then exact values under control),
+    and Section 66 (two independent projective registers for exact word
+    scoring, and a fixed closed word-threshold residual obstruction).
+    ..._CONTINUATION_II.md: Sections 116--117 (arbitrary primitive
+    finite-precision values and physical certificates, not exact equality).
+ B. ..._CONTINUATION_III.md: Sections 180--182 (physical two-state normal
+    form and bounded one-coordinate closed guarded-translation decision),
+    specifically Theorem 182.1 and its finite-track MSO reachability
+    interpretation; Section 183 (finite reachable physical phase branch).
+ C. ..._CONTINUATION_IV.md: Section 198.1 (source's integer-box finiteness
+    step and actual sparse-Bob semantics), 198.3 (rounding failures).
+ D. ..._CONTINUATION_V.md: Sections 208, 213 (two below-angle returns,
+    same-clock residual obstruction) and 214--215 (exact optimized values
+    despite that word-scoring obstruction); 229 (actual count envelopes).
+ E. ..._CONTINUATION_VI.md: Sections 252--253 (true finite completed-block
+    duration reduction under their witness hypotheses), 254--255 (fixed
+    finite PL template decision in ONE coordinate), 256--257 (abstract
+    irrational rotation with quadratic potential, explicitly NOT a
+    physical min-plus realization).
+ F. MEYEROVITCH_YOUNG_WEIGHTED_SYNCHRONIZED_QUADRATIC_STRIPS.md:
+    Section 12, especially the supplied synchronized one-coordinate
+    affine-rigidity argument, and Sections 14,16--18. Those are not a
+    rigidity theorem for arbitrary two-coordinate physical rows.
+
+These prior results are reused with attribution, not claimed newly.
+The original integer argument (Lemma 4.8) uses the powerset of a FINITE
+integer matrix box; bounded K coordinates do not give this finiteness.
+Nor does a finite alphabet of physical macros give a finite phase set.
+Section 213's obstruction to exact deterministic additive word scoring
+is not an optimized-value impossibility; Section 214 is direct evidence
+of the distinction. In particular the base's prior nine-state negative
+exact-output theorem must not be relabelled as an unresolved algorithm
+question or as a new result of this attempt. General field membership,
+and the two-coordinate cases considered here, are separate matters.
+
+NEW in this note, relative to the inspected antecedents:
+
+ (I) A precise no-lift theorem: the Section 256 rotation and its stated
+     scalar gains have NO exact finite piecewise-affine physical row
+     lift, even with finitely many modes, any finite number of Bob states,
+     and genuine finite native matrix-word macros. A PL scalar gauge
+     does not evade the theorem. This is stronger than pointing out the
+     direct two-state slope mismatch. It is a barrier to this particular
+     realization, not a universal finite-template completeness theorem.
+ (II) A preserving reduction for complete THREE-state Bob when a
+      supplied finite N makes every legal N-edge product have projective
+      image dimension at most one. This condition is finitely decidable.
+      An effective finite closed interval atlas then gives a terminating
+      exact-value/strict-rejection decision for EVERY supplied finite PL
+      potential template, using B and E. Equality returns V in K and
+      every closed K threshold; rejection returns a positive rational
+      gap below the template cap, not the unknown exact lower V.
+
+We also examine an actual primitive three-state graph pair whose two
+projective coordinates have a full square as reachable closure. It
+exhibits precisely why (II) does not settle the genuine two-dimensional
+case. Its already-known assignment-cap value is not claimed new.
+
+1. Physical rows, starts, native time, and bounded comparison
+
+For the new reduction let Alice's graph H be finite primitive, and Bob's
+G the complete directed graph on 0,1,2, including all loops. Each actual
+Alice edge e has a finite 3 by 3 matrix M_e over K, with entry equal to
+the payoff of the actual Bob transition i->j against e. All edges have
+duration one. For any finite row A put
+
+  F_e(A)_j = min_i(A_i+M_e(i,j)),
+  b(A) = (A_0+A_1+A_2)/3,
+  C(A) = A-b(A)1,
+  f_e(a)=C(F_e(a)),  g_e(a)=b(F_e(a))  when b(a)=0.       (1)
+
+Splitting Bob's walk at its LAST edge proves this recurrence is the
+whole offline minimum. From free Bob start use A=0; from prescribed i0
+use A_i0=0, A_i=+infinity otherwise. The final score is min_j A_j,
+with no terminal condition. We never insert a finite virtual row into
+the singular prescribed-start recurrence.
+
+Let B>=1 in K dominate all same-row column differences
+|M_e(i,j)-M_e(i,k)|. Comparing the two column minima with a minimizing
+parent shows osc F_e(A)<=B for every finite A. Thus
+
+  D={a in R^3: sum a_i=0, max a_i-min a_i<=B}             (2)
+
+is compact, contains 0, and is invariant under every f_e. Its mean-zero
+coordinates have absolute value <=B. Every nonempty prescribed-start
+row is finite, and its centered version also lies in D.
+
+Min-plus maps are monotone and commute with common scalar addition.
+Consequently, for every WHOLE fixed word w,
+
+  ||F_w(A)-F_w(A')||_infinity <= ||A-A'||_infinity.        (3)
+
+For W(w)=min F_w(0), a nonempty prefix has coordinates between W(w)
+and W(w)+B. For every legal concatenation uv this gives
+
+  W(u)+W(v) <= W(uv) <= W(u)+W(v)+B.                     (4)
+
+Let A_n be the largest W among legal n-edge Alice walks with free start.
+Then A_n+B is subadditive. Payoffs bound it linearly, so Fekete's lemma
+gives a finite limit V=lim A_n/n. Primitivity supplies a single length L
+with an actual connector from any prescribed Alice start to every other
+vertex. For n>=L prepend the appropriate connector to a maximizing
+(n-L)-word. The finitely many connector scores are bounded below, giving
+A_n^given>=A_{n-L}-C and A_n^given<=A_n. Hence the same V holds.
+
+For prescribed Bob state i0, take any minimizing free-start responding
+walk to a nonempty word, replace only its FIRST transition by the one
+from i0 to the SAME destination, and keep every later edge. Completeness
+makes it legal. With
+
+  D0=max_e,i,k,j |M_e(i,j)-M_e(k,j)|
+
+the fixed-start score lies between W(w) and W(w)+D0. Thus all four
+independently given/free start conventions have the same V, and their
+score comparisons differ only by a bounded constant. This argument is
+specific to complete Bob; missing transitions are not silently filled.
+
+A virtual finite centered row at any Alice vertex can be compared by
+(3) with an actual finite row reached through a genuine connector from
+the specified Alice start. Its same predetermined suffix has uniformly
+bounded score error through ALL horizons. Any rate proved from a virtual
+row therefore transfers to the original starts. The connector costs,
+duration, and first-edge Bob comparison are all retained. Alice may
+compute the word using virtual rows before Bob chooses a walk; this is
+still an offline strategy.
+
+2. Exact centre/rank signature of a min-plus cell
+
+Lemma 1. For m finite Bob states, on an open cell of unique column
+winners write p(j) for the winning input coordinate and n_i for the
+number of columns won by input i. On the mean-zero row space,
+
+  dF(A)_j = dA_p(j),
+  dg(A) = (1/m) sum_i n_i dA_i.                           (5)
+
+If r distinct parents occur, the projective differential has rank r-1.
+In particular full projective rank m-1 forces p to be a permutation and
+the ARITHMETIC CENTRE increment to be constant on the cell. This holds
+also for every actual finite matrix-word macro, with its true duration.
+
+Proof. Unique winners make each column exactly A_p(j)+M_p(j),j on the
+cell, proving (5). The linear map repeats r independent input coordinates,
+so its image has dimension r before quotienting common constants.
+It contains the constant direction because F(A+t1)=F(A)+t1. On the
+projective quotient its rank is r-1. If r=m, each n_i=1 and sum dA_i=0;
+the differential of g vanishes. Its constant is the mean of the selected
+matrix entries. Products are themselves min-plus matrices; this proof
+applies to a product without resetting Bob between factors. QED.
+
+For example, on an open two-dimensional three-score patch the phase
+map (x,y)->(x+d,y) has rank two and therefore cannot have the varying
+centre gain d(1-2x)-d^2 for d!=0. Changing a physical edge's constant
+entries cannot free this gain. On rank-deficient cells the centre MAY
+vary, and (5), not zero slope, is the correct statement. This prevents
+an illicit extension of one-coordinate uncut rigidity across clipping.
+
+3. No finite PL physical lift of the abstract quadratic obstruction
+
+Retain EXACTLY Section 256's data, in its scalar convention:
+
+  alpha=sqrt(2)-1, d_+=alpha, d_-=alpha-1,
+  T_i(x)=x+d_i on the closed guard 0<=x+d_i<=1,
+  P(x)=x(1-x),
+  g_i(x)=d_i(1-2x)-d_i^2=P(T_i x)-P(x).                  (6)
+
+The nonwrapping and wrapping guards give irrational rotation on [0,1),
+with both physical endpoint representatives retained at the cut. The
+source additionally clips outside these guards; impossibility already
+on the guards suffices for the total clipped system.
+
+Define the precise proposed realization we exclude. There are finitely
+many modes v; finitely many continuous PL row encodings E_v:J_v->R^m,
+on finite unions of compact intervals J_v with finitely many knots; and
+finitely many physical macro edges a:v->w with nonempty closed interval
+guards, each an ACTUAL fixed finite product Q_a of physical matrices.
+Each macro simulates one branch i of (6), so throughout its guard
+
+  F_Qa(E_v(x)) = g_i(x)1 + E_w(T_i x).                   (7)
+
+For an ordinary full realization (7) holds throughout each guard and
+gives infinite rotation itineraries. In fact we prove the STRONGER
+pathwise version: even a SINGLE infinite rotation trajectory, with (7)
+asserted only at its successive visited phases and with arbitrary
+choices among this finite list of macro edges/modes, is impossible.
+The encodings may be noninjective; allowing that only strengthens the
+impossibility. Native macro lengths may differ; (7) must retain the true
+total scalar gain, without inventing time or restarting Bob. Any
+arithmetic-centre realization has sum E_v=0 and is a special case. A
+finite polyhedral PL embedding restricted to finitely many affine
+charts of the scalar phase is also a special case.
+
+Theorem 2 (no PL lift). No such realization exists, for any finite m.
+
+Proof. For each candidate macro a:v->w and its specified branch i, form
+the residual vector
+
+  H_a(x)=F_Qa(E_v(x))-g_i(x)1-E_w(x+d_i)
+
+on its source/target domains and the closed rotation guard. This is a
+finite continuous PL vector: the g_i in (6) are AFFINE, and minima of
+finitely many PL functions are PL. Its simultaneous zero set is a finite
+union of compact intervals and isolated points. Use this exact zero set
+as the macro's guard. This is legitimate even if (7) was originally
+asserted only on the proposed single path. There are finitely many
+resulting guard endpoints, encoding knots, and domain endpoints.
+
+The phases on any infinite rotation trajectory are all distinct modulo
+one, by irrationality. Thus they visit this finite exceptional set only
+finitely many times. Discard a finite initial part and call its new
+initial phase x0 and mode v0. Every subsequent visited phase lies in
+the INTERIOR of a zero-set guard interval and avoids all encoding knots.
+Each finite itinerary is now valid on an OPEN neighborhood of x0: its
+finitely many closed guard/target tests all have positive slack. On this
+neighborhood its phase map is x->x+D_n, D_n=x_n-x0, and the locally valid
+identities (7) telescope exactly to
+
+  F_Q(n)(E_v0(x)) = [P(x+D_n)-P(x)]1+E_vn(x+D_n),       (8)
+
+where Q(n) is the true concatenated native matrix product.
+
+Near x0 each source coordinate has a fixed affine slope a_i. For each
+column j, the left side of (8) is a minimum of finitely many affine
+functions with slopes among the FINITE set S0={a_i}. The right side is
+differentiable at x0 because x_n avoids all encoding knots. Thus its
+derivative is one of the a_i, including in a tied case: a differentiable
+minimum of finitely many affine functions has an active affine slope.
+Let S be the finite set of slopes of ALL coordinates of ALL encodings.
+The derivative of the right side is
+
+             -2D_n + b_nj,       b_nj in S.
+
+Hence for every n, D_n belongs to the finite set (S-S0)/2. But irrational
+rotation makes the x_n, and therefore D_n, infinitely distinct. This
+contradiction proves the theorem. Closed cut contacts were retained;
+discarding a finite prefix of a hypothetical infinite realization for
+this impossibility proof does not remove any contact or change the
+starts of the original game. The contradiction applies even to a lift
+of its one prescribed initial phase. QED.
+
+PL gauges do not evade this result. If the proposed scalar reward is
+g_i(x)+psi_w(T_i x)-psi_v(x), with finite PL psi_v, replace E_v by
+E_v+psi_v 1 in (7). This gives (7) with the original g_i and still finite
+PL rows, a contradiction. Conversely a NONLINEAR gauge can destroy the
+very property under investigation: g_i is the P coboundary, so the
+gauge -P turns it into zero. This preserves its long-time value, but
+changes a quadratic exact potential into a constant one. A mere
+cohomologous zero-gain rotation is therefore not a physical realization
+of the no-finite-tight-template obstruction. That obstruction is not
+invariant under arbitrary nonlinear changes of the scalar register.
+
+This proof rules out neither non-PL encodings, phase-dependent unbounded
+macros, nor some OTHER physical obstruction to finite PL exact
+potentials. It does not prove a finite PL potential always exists for
+physical matrices. Those distinctions are substantive, not a claim that
+the original two-dimensional problem is resolved by a slope observation.
+
+4. Eventual-line hypothesis and effective interval atlas
+
+Here is a value- and equality-preserving physical reduction, rather than
+a replacement of the game by arbitrary affine gains.
+
+Supply N>=1, and test the following explicit condition on (1)--(2):
+
+  (R_N) For EVERY legal N-edge Alice word w, the PL image f_w(D)
+        has dimension at most one.                        (9)
+
+Dimension means maximum dimension of its finitely many affine-image
+pieces, not the cardinality of its reachable rows. This is a test for
+the supplied N, not a decision of whether SOME unknown N exists.
+
+Lemma 3 (finite exact test and cover). Condition (9) is decidable over
+K. On success, for each Alice vertex v one can compute a nonempty finite
+cover of
+
+  S_v = union_{legal |w|=N, ending at v} f_w(D)            (10)
+
+by compact K-endpoint segments and points. Every nondegenerate segment
+has a mean-zero parametrization
+
+  a_l(s)=b_l+s v_U,  s in [l_l,u_l],
+  v_U=1_U-(|U|/3)1,  empty!=U!={0,1,2}.                 (11)
+
+There is a finite, closed, guarded interval atlas for the physical maps
+on these sets. On each atlas edge, a physical duration-one edge acts by
+
+  s' = s+d,  or s'=-s+d, or s'=constant;   d in K,       (12)
+  centre increment = an affine K function of s.
+
+The atlas has no additional physical moves, and
+f_e(S_v) subset S_w for each actual e:v->w.
+
+Proof. Enumerate all legal N-words, multiply their actual matrices, and
+enumerate the polyhedral winner cells on D. These are finitely many
+closed K polyhedra; ties may be assigned any minimizing parent. Exact
+linear feasibility, dimension, and image computation are finite ordered
+K-linear operations. D has full dimension two in the mean-zero plane.
+Generic full-dimensional winner cells have unique column winners.
+Lemma 1 says their rank at most one is equivalent to having at most two
+distinct winning parents. Their centered output differential is either
+zero or a multiple of the vector v_U, where U is the nonempty proper
+set of columns won by one of those two parents. Each compact image is
+therefore a point or a segment with K endpoints and direction v_U.
+Every lower-dimensional winner piece is covered by closures of the
+full-dimensional pieces, by continuity and density of the generic
+inputs. Thus (9) gives exactly the asserted finite cover, without
+losing a boundary image. This is also a finite algorithm for the cover.
+
+Invariance follows by keeping the actual final N edges of we: its first
+edge sends D into D. Hence f_e(f_w(D)) lies in the image of D under the
+suffix of length N, ending at the required vertex.
+
+For (11), write k=|U|. The input coordinate slopes are 1-k/3 on U and
+-k/3 off U. On a formula interval of the next actual matrix, every output
+slope is one of these two values. If t output columns choose a parent
+in U, the new centered slope is exactly
+1_T-(t/3)1=v_T, with T the set of such columns; if t=0 or 3 it is zero.
+The mean slope is (t-k)/3. Consequently a nonconstant output segment,
+when expressed in a canonical target chart (11), has coordinate slope
++1 or -1; opposite orientation is v_T=-v_Tcomplement. This proves (12)
+and gives the genuine constrained centre slope as well.
+
+Subdivide the source parameter at its physical column switches and at
+the preimages of all target segment endpoints/intersections. For each
+target chart include exactly the parameter intervals or singleton
+points whose actual output lies in that chart. Two nonparallel output
+and target lines intersect at at most a point; collinear intersections
+are closed intervals. All computations are K-linear and finite. Retain
+all closed contacts. A constant output gives a constant chart transition.
+Point source charts may be represented by the single parameter s=0.
+
+Charts can overlap, even at interior points. Their rows, not their chart
+labels, determine physical equality. Every atlas edge is an actual edge
+with its actual input and output row. Conversely every physical row in
+S_v and every physical outgoing edge has at least one valid target
+chart. Selecting charts introduces no zero-time switches or extra Bob
+choices. Multiple chart labels for the same row are harmless. QED.
+
+Note the mean-centre slope on a rank-one branch need not be zero: for
+k,t in {0,1,2,3}, it is (t-k)/3. This is exactly why merely importing
+the uncut constant-gain formula into the reduced atlas would be wrong.
+The abstract affine-gain interval machinery of Section 254, rather than
+an invented uncut surrogate, is needed after the reduction.
+
+5. Fixed-template exact-value decision after the reduction
+
+For each chart l in Lemma 3 supply a finite ordered set of K parameter
+knots containing its endpoints, and let phi_l be an unknown real
+continuous function affine between those knots. Different chart
+potentials need not agree on overlapping physical rows: they are
+potentials on the finite lifted atlas. Impose on EVERY atlas edge
+a:l->r with its actual guard J_a and gain g_a
+
+  c + phi_r(f_a(s))-phi_l(s)-g_a(s) >= 0  (s in J_a).    (13)
+
+Theorem 4 (preserving eventual-line template test). For every physical
+input of Section 1, supplied N, and supplied finite chart templates,
+there is a terminating algorithm with the following exact outputs.
+
+ * If (R_N) fails, report failure of this reduction hypothesis.
+ * Otherwise compute c_T in K, the best bound in (13), and decide
+   c_T=V versus c_T>V for the ORIGINAL game.
+ * On equality return V=c_T and decide all comparisons, including <=,
+   >= and =, with every given z in K.
+ * On strictness return rational epsilon>0 with V<=c_T-epsilon.
+   This branch does not compute the exact lower V.
+
+The decision quantifies over ALL real knot values and a real c; testing
+one exact K-valued optimal solution suffices. All conclusions hold for
+given starts and free finish, offline legal Bob, and native horizons.
+
+Proof, finite LP. Refine every source guard by its source knots, actual
+formula boundaries, and inverse images of target knots on nonconstant
+branches. On each resulting closed interval (13) is affine in s and
+linear over K in the unknowns. Its two endpoint inequalities are
+equivalent to the full interval inequality; singleton contacts give
+one test. Constant branches use their exact target value. Thus the
+problem is a finite K-LP. Choose zero potentials and sufficiently large
+c to make it feasible. Atlas invariance gives at least one infinite
+atlas walk. Bounded rewards and potentials show every feasible c is
+bounded below. A feasible finite real LP with finite optimum attains
+it, and ordered-field elimination yields an optimal c_T and knot values
+in K with the same optimum as over R. Normalize a common potential
+constant if desired; disconnected components cause only harmless extra
+additive freedom.
+
+Every original word from the free-Bob zero row after its first N edges
+admits an atlas lift, by Lemma 3. Prescribed Bob starts use the uniform
+first-edge comparison in Section 1 (alternatively burn N further edges
+after the first finite row). Summing (13) along that lift bounds its centre gain by duration
+times c_T plus a uniformly bounded potential difference. The first N
+edges cost O(1), and terminal minimum minus centre is bounded by B.
+This proves V<=c_T for the original game. This use of a chart lift does
+not require a unique chart or glued potential at intersections.
+
+Proof, tight decision. Fix one exact optimal LP solution and retain
+only the zero-loss pieces of (13). Their guards are effectively closed
+intervals, points, or empty sets; their maps have exactly the forms
+(12). Lift s'=epsilon s+d, epsilon=+1 or -1, by an orientation o=+1
+or -1 and y=os. Set o'=o epsilon; then y'=y+o'd. Guard and chart
+domains are reflected as needed. Enclose all coordinates in one bounded
+K interval. This is precisely the arbitrary-mode closed one-coordinate
+translation setting of pinned III Theorem 182.1, with possibly singleton
+guards, signed increments, and actual source/target restrictions.
+
+First test infinite viability after removing all constant reset pieces,
+using that theorem. A YES is an infinite tight path. If NO, form a finite
+reset graph as in pinned VI Section 254, proof Section 3. A vertex is a
+constant reset piece with its orientation; its post-reset mode and K
+coordinate are exact. Put an arc r->r' when an isometry-only finite tight
+path, possibly empty, leads from r's exact output to the closed guard of
+r'. This reachability is decidable using the finite-track MSO
+interpretation in III Sections 182.2--182.4: clear the finitely many
+K coefficients into the common scaled Z[sqrt(2)] lattice, name the
+source point, and use the definable closed target interval. Finite
+reachability is membership in every edge-closed set containing the
+source, exactly the interpretation proved there. A positive bridge can
+also be recovered by enumerating finite words from the exact reset
+output. This reuses that proved reachability interpretation, not merely
+the yes/no viability interface.
+
+Return YES exactly when the reset graph has a directed cycle. A cycle
+concatenates ACTUAL tight isometry bridges and ACTUAL reset steps, each
+with its correct phase, so yields an infinite path. Conversely, an
+infinite tight path without an infinite isometry-only suffix has
+infinitely many resets, hence yields an infinite walk in the finite
+reset graph and a cycle. A reset has infinitely many predecessors in
+general; applying the injective reverse-path argument of III 182
+directly to resets would be invalid. The finite reset graph is essential.
+This proves termination and correctness of the tight decision.
+
+Proof, equality and rational rejection. An infinite tight path has total
+centre gain nc_T plus a bounded potential difference at EVERY n. Its
+bounded terminal correction gives rate c_T from its virtual row.
+Section 1 transfers the SAME predetermined physical word to every given
+start at uniformly bounded score error, proving V>=c_T. There is no
+zero-time reset-graph edge: a bridge is expanded into all its actual
+physical edges before score and time are summed.
+
+If there is no infinite tight path, compactness of the finite disjoint
+union of chart intervals and finite branching imply that some n has no
+tight n-edge word. Otherwise nested feasible prefixes with closed
+initial sets give an infinite path. For each feasible atlas word of
+length n compute the minimum of its accumulated nonnegative losses by
+finite affine subdivision and exact K endpoint evaluation. Domains are
+closed, so the minimum delta_n exists; absence of a tight word makes the
+minimum over all words strictly positive. Enumerate n until this is
+found. The search terminates on the NO branch just proved. There are
+feasible words of every n by invariance, so the minimum is not over an
+empty family. Chunking every lifted physical suffix into n-edge blocks
+gives V<=c_T-delta_n/n. Choose a positive rational epsilon<delta_n/n.
+The remaining fewer than n edges have nonnegative loss and bounded
+potential error. Thus this is a native-time bound at equality, not an
+open-threshold approximation.
+
+Finally any real feasible (c,phi) with an infinite tight path has V=c by
+the same two arguments. Since V<=c_T<=c, it forces c_T=V. Conversely if
+c_T=V, no optimal solution can lack a tight path, by the strict-gap
+argument. Testing one K-valued optimizer therefore decides existence
+even with arbitrary REAL coefficients. This proves all assertions. QED.
+
+For fixed N and any deterministic finite K-template rule on the computed
+atlas, Theorem 4 defines a decidable subfamily of original physical
+inputs. It does not decide whether an unspecified N or some unbounded
+template depth eventually works. The one-dimensional set S_v can have
+infinitely many reachable rows and both x=A_1-A_0 and y=A_2-A_0 can be
+nondiscrete; neither (9) nor the proof is a finite reachable-state
+assumption. Equally, (9) excludes a full two-dimensional recurrent patch.
+
+6. Real graph pairs: a nonredundant line-atlas fixture and the full-square
+   frontier
+
+6.1. A concrete physical test of the reduction, with no global merged
+     pair of Bob states.
+
+Take Alice one vertex with six distinct duration-one loops indexed by
+U in {{1},{2},{1,2}} and delta in {alpha,alpha-1}. Bob is complete on
+0,1,2. Put k=|U| and define the LITERAL matrices
+
+  M_U,delta(i,j) = C_U,delta(i,j)-k delta/3,
+  C(i,j) = delta  if i in U,
+           1      if i notin U and j in U,
+           0      if i notin U and j notin U.             (14)
+
+Every matrix has two column types, so every projective image is a line
+segment; (R_1) holds. The full physical alphabet has NO common pair of
+identical columns: {1}, {2}, {1,2} distinguish each pair. Thus this is
+not a single fixed duplicate-state quotient for the whole game.
+Every diagonal assignment sum is zero, so the arithmetic mean never
+increases on ANY word. On a row a*1+x*1_U, 0<=x<=1, the output phase is
+x'=clip(x+delta,[0,1]) with the same grouping U. Its centre gain is
+
+  -((3-k)/3) (-x-delta)_+ - (k/3) (x+delta-1)_+.         (15)
+
+Indeed the two raw column types before the common scalar shift are
+a+min(0,x+delta) and a+min(1,x+delta); subtract the input mean a+kx/3.
+Choosing the closed uncut branches gives x_n={n alpha}, a dense orbit
+and zero centre gain, including all literal boundary conventions.
+Thus V=0 for all starts. Constant potentials are an exact atlas
+template; a uniform payoff shift tau gives V=tau and every closed
+threshold comparison. Across U={1},{2} both projective coordinates
+are nondiscrete. Their reachable closure is contained in the union
+(x,0),(0,x),(x,x), 0<=x<=1: its dimension is ONE. We explicitly do not
+present this regression fixture as an independent two-dimensional
+solution or as a previously unknown value formula.
+
+6.2. An actual primitive pair with TWO INDEPENDENT nondiscrete coordinates.
+
+Now take exactly pinned Definition 3.1 at h=1, not an abstract replacement.
+Let Alice have vertices A,B, four edges X_delta,Y_delta:A->B, forced
+R:B->A, and loop L:A->A. Its adjacency matrix is [[1,4],[1,0]], whose
+square is strictly positive. Bob is complete on 0,1,2, hence primitive.
+All physical payoffs are in K. For a=max(0,-delta), b=min(1,1-delta), use
+
+  C_delta = [[0,b,1],[-a,0,1],[0,1,0]],
+  d=(-delta,2delta,-delta)/3,
+  M_Xdelta(i,j)=C_delta(i,j)+d_j.                         (16)
+
+For Y exchange indices 1 and 2 in BOTH rows and columns. Keep
+
+  M_R=[[0,1,1],[0,0,1],[0,1,0]],  M_L(i,j)=-1.          (17)
+
+These are literal matrices for actual legal Bob walks. Diagonal
+assignment sums of (16) and R are zero; L loses at least one in centre.
+The mean therefore never increases. On an input with differences
+x=A_1-A_0, y=A_2-A_0, X_delta is mean-tight precisely on
+
+  0<=x,y<=1, 0<=x+delta<=1, x-y<=1,                     (18)
+
+and acts there by (x,y)->(x+delta,y). Y has the exchanged condition and
+update. R is tight and identity on the square. Derive this directly by
+requiring each diagonal candidate to minimize its column, or use the
+already-proved Definition 3.1. Both cut outputs 0 and 1 are retained.
+
+Starting at literal zero at A, a move followed by its actual R advances
+the selected coordinate by alpha modulo one. At h=1 the coupling guard
+does not restrict [0,1)^2. Hence the actual A-mode tight reachable rows
+are exactly
+
+  (x,y)=({n_x alpha},{n_y alpha}), n_x,n_y>=0.            (19)
+
+Every pair is reached by first advancing X n_x times and then Y n_y
+times; each advance is TWO original edges and all their scores count.
+Irrationality makes the count pair unique and gives full square closure.
+An infinite predetermined word with dense two-dimensional phase subset
+can be chosen by requesting a countable basis of rectangles in the
+square, increasing both counts to visit each requested rectangle.
+Rotations visit any interval at arbitrarily large counts, so do so
+successively with actual X/R and Y/R pairs. Every step is tight and the
+terminal correction is bounded; it gives rate zero at EVERY horizon.
+Section 1 proves the same V=0 and bounded all-horizon lower error from
+given Alice/Bob starts, with actual connectors and without resetting Bob.
+This V and the full-square phenomenon are already in pinned Theorem 3.2;
+they are retained here as the physical test case, not a new Q6.1 answer.
+
+This genuine two-coordinate pair fails (R_N) for EVERY N. Choose virtual
+0<x,y<1 with x outside the countable preimages of the wrap cut and the
+endpoints under its irrational rotation, keep y fixed, and use X/R
+pairs forever. Every chosen diagonal minimum is strict: x,y lie in the
+open square, the wrap is avoided, and x-y<1. For every finite prefix
+there is an open two-dimensional neighborhood on which every winner
+remains this diagonal permutation. Lemma 1 gives rank two for that
+product. Restrict to any N-edge prefix. The input neighborhood lies in
+D (choose B as in Section 1), and its product image has dimension two,
+contradicting (R_N). Virtual rows here witness an algebraic image
+dimension; no virtual start is inserted into the original score formula.
+
+On any such open patch, changing the centre increment to Section 256's
+nonconstant g_delta(x), while keeping the physical phase translation,
+violates Lemma 1. Attempting to repair this by any finite PL scalar-phase
+lift, finite modes, or fixed native macros violates Theorem 2. This is
+the precise new obstruction on the proposed realization route.
+
+It would also be invalid to use Theorem 182.1's one-word interpretation
+on the two independent counters of (19). The actual two labelled pair
+successors are the directed quadrant grid, as pinned Theorem 4.1 proves.
+Its full MSO theory is undecidable by Wang tiling. This refutes that
+particular finite-track interpretation, NOT decidability of every
+specific closed survival question on a two-coordinate system.
+
+7. What remains, and evidence limits
+
+The newly proved original-scope decision is exactly Theorem 4: finite
+complete-three-state physical inputs with supplied successful (R_N),
+and supplied finite PL atlas templates. It preserves legal physical
+words, duration, all starts, free finishes, K coefficients, and equality.
+There is no assertion of generic exact output after template rejection.
+Theorem 2 is a new precise realization barrier; it is not a physical
+example without finite exact PL potentials.
+
+On the actual full-square pair, the tempting modification that imports
+Section 256's gains is illegal, and the eventual-line reduction cannot
+apply. A remaining way to produce a physical obstruction would have to
+use different gains/dynamics, a non-PL invariant embedding, or some
+other structure not excluded by Theorem 2. A remaining rigidity route
+would have to handle rank-two survival and clipping together; neither
+the one-coordinate MSO decision nor a fixed finite macro alphabet does
+so. No universal two-coordinate finite-template completeness, general
+field membership, or new unrestricted Q6.1/Q6.2 conclusion is claimed.
+
+replay.py uses only exact rational pairs in K and squared rational sign
+tests. It checks the literal matrices, the rank-one column covers,
+formula (15) on all closed affine pieces, zero-row two-coordinate
+rotations, actual fixed/free-start Bob enumeration, and the no-lift
+derivative identity. These are corroborating finite checks; the
+unbounded no-lift theorem, rank test, interval-atlas reduction, MSO-based
+decision, and full-square density are proved above. The replay does NOT
+implement the cited general MSO decider or the entire general LP/atlas
+construction. There was no independent reviewer, Oracle, external
+message, dispatch, Lean, checkout creation, or repository mutation.
+
+Reproduce the arithmetic from this directory with
+  python3 -B replay.py
+Read back any cited immutable original source, for example, with
+  GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0 git -C /Users/macstudio/omega/trureturing-source-theories show 64a3bf182934ba0ba41462e7a3361569f859be33:docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_VI.md
+source-receipt.json supplies the exact paths and SHA-256 digests for
+all eight cited Theory blobs; source-excerpts.txt preserves the actual
+selected sections, including VI Sections 254--257. Original arXiv HTML,
+the current-history/current-question extract, and response digests are
+retained with their original attribution.
+
+All artifacts are in this persistent research folder, except the two
+runner-required envelope/sentinel files in the explicitly supplied
+attempt directory. No worktree was created. Download/source-extraction
+duplicates used during inspection are removed after keeping the exact
+source excerpts, hashes, arXiv evidence, proof, and replay needed for
+reproducibility.
+```
+
+$\square$
+
+## 259. Provenance and scope
+
+The abstract quadratic-gain rotation in §256 has no exact finite piecewise-affine physical row lift, even for a single trajectory. An effective rank-drop condition for complete three-state Bob reduces the physical fixed-template problem to a finite interval atlas, preserving equality and giving a rational gap under strict rejection.
+
+The unrestricted two-coordinate exact-value and field-membership questions remain open.
+
+Proof SHA-256 `47d2285f20f313dacb5c01d1e8935f179c7c0da4df0e472259ffb0c67f6d55bc`.
+
+Independent audit SHA-256 `432b14c66a97bd5160fbfa2fefa6bfbdb28d81b463df7c7b01414ee5e433bea0`.
+
+The original anchor is Meyerovitch and Young, arXiv:2603.21449v1, Question 6.1.
+
+[Requests #1930](https://github.com/the-omega-institute/trureturing-requests/issues/1930)
+
+## 追加锚（本行以下为增补区）
