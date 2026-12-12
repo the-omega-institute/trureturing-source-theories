@@ -1,0 +1,176 @@
+**theorem 1291.1 (closing-gap pressure with actual marginal coherence).** For distinct faithful limits on the same environmental support and a gap of order $s^2$, the exact leading pressure is a scalar maximum with an additional BKM coherence term. Relative entropy fixes its two boundary coefficients, with actual attaining states.
+
+Proof.
+
+```text
+Closing-gap ordinary Petz pressure with distinct overlapping Gibbs laws
+
+Keep the actual full support C^2 tensor E, with finite-dimensional E,
+and the actual physical partial trace T onto C^2. Subtract the first
+sector value. The Hermitian field has diagonal blocks log g_0 and
+log g_1-d, and off-diagonal block sC. Thus the pressure is
+    W_s=max_x {Tr xK_s+S(x)-S(Tx)}.
+Here g_i may vary with s and converge to distinct faithful densities
+G_i on E, C converges to C_*, and d/s^2->c in [0,infinity).
+All coefficients below use G_0,G_1,C_*. If 0<q<1, p=1-q, put
+    L_0=L(p,q),    ell_ij=L(p a_i,q b_j),
+    I_ij=<u_i,v_j>,   C_ij=<u_i,C_* v_j>,
+where u_i and v_j resolve G_0 and G_1 with eigenvalues a_i and b_j.
+L is the logarithmic mean. Define
+    A(q)=sum_ij ell_ij |C_ij|^2,
+    K(q)=sum_ij ell_ij |I_ij|^2,
+    B(q)=sum_ij ell_ij conjugate(I_ij) C_ij,
+    H(q)=A(q)+|B(q)|^2/(L_0-K(q)).                              (1)
+K(q)<L_0. The coefficient extends continuously to
+    H(0)=|Tr G_0 C_*|^2/D(G_0||G_1),
+    H(1)=|Tr G_1 C_*|^2/D(G_1||G_0).                          (2)
+Then
+    lim W_s/s^2 = max_{0<=q<=1} [H(q)-c q].                    (3)
+Both the interior and the endpoints have attaining physical sources.
+The second term in (1) comes from optimizing the actual retained
+coherence. The two relative entropies in (2) determine the physical
+endpoint response, including when the mixed-state thermal coefficient
+A(q) vanishes at the endpoint.
+
+Loss identity and equality. For a source with true sector probabilities
+p,q, write P=Tx and P_0=diag(p,q). Define Y_q=diag(p g_0,q g_1).
+For interior q the pressure functional is exactly
+    -d q + sTr xJ - L_q(x),
+    L_q(x)=D(x||Y_q)-D(Tx||P_0),   J=[0,C;C*,0].                (4)
+This follows by cancelling the common trace against log P_0. The
+data-processing inequality gives L_q>=0. The exact Petz equality
+criterion forces x=R_(Y_q,T)(P) at a zero of L_q. Its diagonal blocks
+are p g_0 and q g_1, and its off-diagonal block is
+P_01 sqrt(g_0)sqrt(g_1). Its actual partial trace therefore has
+off-diagonal entry P_01 Tr sqrt(g_0)sqrt(g_1). The trace is strictly
+less than one by strict Hilbert-Schmidt Cauchy–Schwarz for distinct
+trace-one g_i. Thus the unique zero is Y_q. For small s the
+varying g_i are distinct because their limits are distinct.
+
+Hessian at fixed sector weight. Fix a compact interior interval of
+q. Write x=Y_q+delta; the Hermitian diagonal blocks of delta have
+zero trace. If Z denotes the cross block, then the only possible
+nonzero entries of Tdelta are Tr Z and its conjugate. For positive
+Y, relative entropy has expansion
+    D(Y+delta||Y)= (1/2) Tr delta (D log)_Y(delta)+O(||delta||^3).
+The derivative has divided differences of log, that is, entrywise
+1/L(eigenvalue_i,eigenvalue_j) in the eigenbasis. This follows
+by differentiating Tr X log X, whose first variation is
+Tr delta (log X+I), then using the inverse resolvent integral
+for the derivative of log. The uniform remainder on a compact
+positive spectral region follows by differentiating the same
+resolvent integral once more. In the two block eigenbases the
+cross contribution to the quadratic loss in (4) is consequently
+    sum_ij |Z_ij|^2/ell_ij - |sum_ij conjugate(I_ij) Z_ij|^2/L_0.    (5)
+In this computation use current spectral data; they converge to
+those in (1) at the level of continuous spectral divided differences.
+The diagonal part is a positive definite block BKM form. It has no
+linear pairing with J and is uncoupled from (5).
+
+For u in (0,1), trace Holder gives
+    Tr g_0^(1-u) g_1^u < 1.
+For instance, in the eigenbases this trace is the weighted sum of
+a_i^(1-u)b_j^u against |I_ij|^2. Scalar Young's inequality bounds
+it by the weighted sum of (1-u)a_i+u b_j, which is one. Equality
+would force a_i=b_j for every nonzero I_ij, making both densities
+equal. Integrating with weight p^(1-u)q^u gives K<L_0. Cauchy–
+Schwarz in the ell weights now bounds the subtracted part of (5)
+by K/L_0 times its first part. The quadratic loss is uniformly
+positive definite on the compact interior interval, for all small s.
+
+Compact localization and optimization. At any fixed q in that
+interval, a maximizer separates from Y_q by a distance going to zero,
+uniformly in q. Otherwise take a convergent subsequence of q and x.
+Comparison with Y_q implies the maximizing L_q is O(s), and continuity
+would give a second zero of the limiting loss, contradicting its
+equality criterion. The local positive quadratic loss and
+sTr xJ=sTr delta J then imply ||delta||=O(s) at all such maxima,
+uniformly in q. Indeed comparison with Y_q gives L_q<=sTr delta J.
+Therefore the scaled constrained maximum is obtained, up to o(1)
+uniformly, by first setting the diagonal perturbations to zero,
+then maximizing the scaled cross variable Z/s:
+    2 Re sum_ij conjugate(C_ij) Z_ij
+    - sum_ij |Z_ij|^2/ell_ij + |sum_ij conjugate(I_ij) Z_ij|^2/L_0.
+This last display uses Z as the scaled variable. In the inner product
+weighted by 1/ell, the vectors representing the two linear
+functionals have entries ell_ij C_ij and ell_ij I_ij. The latter
+has squared norm K. Completing the square, or inverting the
+rank-one quadratic form, gives exactly H(q) of (1). For example
+the maximizing scaled cross variable is
+    ell_ij [C_ij+I_ij B(q)/(L_0-K(q))].
+The physical trial is Y_q plus s times this cross perturbation and
+its adjoint, with zero diagonal perturbation. It is positive for
+sufficiently small s by faithfulness of Y_q. These trials use
+the true retained marginal through (5). Continuity of the response
+under variation of eigenframes follows by the same integral or by
+continuous finite-dimensional spectral functional calculus.
+
+Remove the interior restriction. Conditional entropy S(x)-S(Tx)
+is concave by strong subadditivity, so the whole source objective
+is concave. Fix epsilon in (0,1) and mix any maximizing source
+with the actual diagonal Gibbs source Y_(1/2) at weight epsilon.
+Its sector weight lies in [epsilon/2,1-epsilon/2] and the second
+source has objective -d/2 exactly. If W_s(epsilon) is the maximum
+on that interior interval, then
+    (1-epsilon) W_s - epsilon d/2 <= W_s(epsilon).
+The interior computation with current data and then their limits
+proves convergence of W_s(epsilon)/s^2 to the restricted maximum
+of H(q)-c q. The reverse bound uses the interior trials. Letting
+epsilon decrease to zero gives (3) once the endpoints in (2)
+are checked. The argument applies even when the actual maximizing
+sector probabilities approach an endpoint at a rate depending on s.
+
+Endpoint limits and actual attainment. For q tending to zero let
+t=log(p/q). Then
+    L_0-K(q)=p int_0^1 exp(-tu)[1-Tr G_0^(1-u)G_1^u]du.
+The bracket vanishes at u=0 and has derivative D(G_0||G_1)>0
+there. Ordinary Laplace scaling gives
+    L_0-K(q) ~ p D(G_0||G_1)/t^2.
+In the same integral form
+    B(q)=p int_0^1 exp(-tu) Tr(G_0^(1-u) C_* G_1^u)du,
+so t B(q)/p->Tr G_0 C_*. A(q)=O(1/t) by its integral with
+bounded integrand. These estimates follow by Taylor expansion at
+u=0 with uniform bounds on the derivatives on [0,1], since the
+limiting densities are faithful. They prove the first formula in
+(2), including a zero numerator. Interchanging sectors and using
+C_*^* proves the other formula.
+
+For direct physical attainment at q=0, use a pure retained state
+tensored with the current g_0. Up to phase, its objective for retained
+weight h in sector 1 is
+    2s |Tr g_0 C| sqrt(h(1-h)) - h (D(g_0||g_1)+d).
+Optimizing this two-by-two Rayleigh quotient gives coefficient
+H(0) in the limit. For q=1 reverse the sectors and tensor with the
+current g_1. The baseline is -d and the quadratic coefficient
+is H(1) before subtracting c. This supplies explicit true sources
+at each endpoint as well. These endpoint formulas use a fixed
+distinct faithful limit. They allow noncommuting G_0 and G_1.
+
+An actual ordinary Petz instance. Choose close distinct environmental
+Bernoulli densities G_i=diag(a_i,1-a_i) with 0<a_i<1 on the same
+physical environment. Choose tau=diag(b,1-b) with a_0<b<a_1 and
+D(tau||G_0)=D(tau||G_1). Such b exists and is unique because
+the difference is affine in b with opposite signs at the endpoints.
+Fix reference sigma=Q tensor tau with diagonal faithful retained Q
+and fix 0<t_0<=2/3. Put g_0=G_0. Vary g_1(s) near G_1 along the
+Bernoulli parameter so that D(tau||g_0)-D(tau||g_1(s))=d(s)=c s^2.
+The derivative of D(tau||g_a) in a is (a-b)/(a(1-a)), nonzero at a_1,
+so this choice exists. Set
+    D_i = [log g_i-log tau+D(tau||g_i)I]/t_0,
+    C = diag(1-b,-b).
+The true ordinary Petz adjoint of the witness with these diagonal
+blocks and cross block (s/t_0)C vanishes. In this actual product-
+reference example, the adjoint averages the environmental blocks
+against tau. The means of D_i and C are exactly zero. The witness
+is a Hermitian contraction for sufficiently small s by taking the
+Bernoulli parameters close in the interior. The actual tilted field
+after subtracting its first sector value has precisely the diagonal
+and cross blocks specified above. Both Tr G_i C are nonzero.
+This shows the endpoint mechanism in an actual supported Petz
+pressure. If g_0=g_1 the denominator in (1) vanishes and the
+equal-law regime has its own coherent crossover. No claim of
+uniformity is made as G_0 and G_1 approach equality or lose rank.
+```
+
+$\square$
+

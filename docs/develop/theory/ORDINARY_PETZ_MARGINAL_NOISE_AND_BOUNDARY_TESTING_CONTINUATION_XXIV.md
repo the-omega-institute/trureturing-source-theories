@@ -2255,3 +2255,555 @@ relative-pressure.txt SHA-256 `540e33b0bc9daade2f4848ec7a921c01f41ec2f8abf7bce2a
 review.sse SHA-256 `fe6d5cb7c87c8b017918dab30d3f1787783b89cacbc27e67c2d822bdd9ed157b`.
 
 ## 追加锚（本行以下为增补区）
+
+## 1290. Overlapping sectors with a common conditional Gibbs law
+
+**theorem 1290.1 (coherent and centered pressure laws).** Equal environmental Gibbs laws admit an explicit coherent pressure bound and the sharp centered critical coefficient. A physical product trial attains the coherent law with a retained marginal that fails to commute with its fixed reference.
+
+Proof.
+
+```text
+Pressure crossover when both sectors share their conditional Gibbs law
+
+In the physical retained-qubit setting of Theory XXIV §§1276–1286,
+use the common support S=C^2 tensor E, with both sectors having the
+same faithful Gibbs density g on E. Their values differ by d>=0.
+After subtracting the first sector value v_0, the actual pressure
+with cross block sC is
+    W(s,d)=max_x [Tr x(sJ-dE_1)-D(x||Tx tensor g)],
+    J=[0,C;C*,0],       E_1=|1><1| tensor I_E.                  (1)
+T denotes the actual partial trace and P=Tx may have coherence.
+The identity follows from S(x)-S(Tx)+Tr[x(I tensor log g)]
+being minus the displayed relative entropy. Write
+    gamma=Tr(g C),  M=||C||,
+    lambda(s,d)=(sqrt(d^2+4s^2 |gamma|^2)-d)/2.
+
+Exact bounds and coherent crossover. For every d>=0 and s>=0,
+    lambda(s,d) <= W(s,d) <= lambda(s,d)+s^2 M^2/2.             (2)
+These bounds are uniform over the spectra, ranks and dimension
+within the stated support. If gamma is bounded away from zero,
+M is bounded, and d tends to zero as s tends to zero, then
+W(s,d)~lambda(s,d), uniformly across all gap ratios d/s.
+For d/s->c<infinity the leading coefficient in W/s is
+(sqrt(c^2+4|gamma_*|^2)-c)/2 whenever gamma->gamma_*. For
+d/s->infinity the leading law is s^2 |gamma|^2/d. The attained
+source for the lower bound in (2) has actual coherent retained
+state in the top eigenspace of [0,s gamma;s conjugate(gamma),-d]
+and environmental density g.
+
+Proof. For each x let P=Tx. Split its linear objective into the
+expectation against P tensor g and the remaining cross term
+s Tr J(x-P tensor g), since E_1 has the same expectation.
+The first part is at most lambda(s,d) by the two-by-two
+Rayleigh principle. The support inclusion of x in that of
+P tensor g follows from positivity and its actual marginal.
+Pinsker and the bound on ||J|| give
+   s Tr J(x-P tensor g)-D(x||P tensor g)
+      <= s M u-u^2/2 <= s^2 M^2/2,
+where u=||x-P tensor g||_1. For the lower bound choose the
+product source at the maximizing actual retained state of the
+two-by-two matrix. Finally lambda=2s^2 |gamma|^2/
+(sqrt(d^2+4s^2|gamma|^2)+d), so the error s^2 is relatively
+small under the displayed assumptions.
+
+Vanishing coherent pairing. Suppose gamma=0 exactly, M bounded,
+and d/s^2 tends to c>=0 finite. For fixed finite sector
+dimensions, g->g_* and C->C_* with C_*!=0 and g_*>0, put
+    kappa_*(q)=sum_(i,j) |(C_*)_ij|^2
+                  L((1-q)a_i,q a_j)
+in the eigenbasis of g_*; L is the logarithmic mean of
+petz/proof.txt. Then
+    lim W(s,d)/s^2 = max_(0<=q<=1) [kappa_*(q)-c q].             (3)
+This matches the orthogonal-sector critical variational expression
+on the same Gibbs data, even though physical retained coherence
+is available. A family of supported true Gibbs sources attains it.
+
+Proof. For any retained density Q_a one has the exact identity
+    D(x||Q_a tensor g)=D(x||Tx tensor g)+D(Tx||Q_a)
+when the terms on the left are finite. Hence the supremum
+over Q_a of minus the left side recovers minus the actual first
+term. Swap this supremum with the one over the source and
+apply the Gibbs variational formula on the chosen support:
+    W(s,d)=log sup_(Q_a) Tr exp[log(Q_a tensor g)+sJ-dE_1].
+For a singular Q_a the expression means compression of the
+finite field to its supported joint subspace. Equivalently
+it is the finite-matrix faithful limit. The entropy support
+identity also proves that any maximizing auxiliary has the
+true retained marginal at an associated optimizing source.
+
+Uniformly in faithful Q_a and g, the Duhamel trace expansion
+of petz/proof.txt works with ||sJ-dE_1||<=sM+d. The normalized
+base partition is one. The linear terms are zero for J
+because gamma=0, and -d(Q_a)_11 for E_1. All quadratic terms
+involving E_1 have magnitude O(s d+d^2). Thus the objective is
+    -d(Q_a)_11 +s^2 B(Q_a) + O_M(s^3+s d+d^2),
+where
+    B(Q_a)=(1/2) int_0^1 Tr[(Q_a tensor g)^(1-u) J
+                                   (Q_a tensor g)^u J] du.
+The formula passes to singular Q_a by regularization. The
+compressed Gibbs limit follows as in (5), and the integral
+is continuous by dominated convergence for interior u and
+bounded Schatten trace pairing. Taking the logarithm only
+adds O(s^4) when d=O(s^2).
+
+The function B is concave in Q_a, by Lieb's trace concavity
+theorem (joint concavity of Tr K* A^u K B^(1-u) for 0<u<1)
+applied with both arguments Q_a tensor g and K=J.
+It is invariant under conjugation of Q_a by diag(1,-1),
+because the lifted conjugation sends J to -J. Averaging
+these two Q_a gives its diagonal part without changing
+(Q_a)_11 and without decreasing B. Therefore diagonal
+auxiliaries suffice for the leading variational coefficient.
+For Q_a=diag(1-q,q), the eigenbasis calculation in (1) of
+petz/proof.txt gives B(Q_a)=kappa_*(q) at the limiting data.
+Continuity and compactness on the two dimensional retained
+densities give (3). In fact the uniform estimate before
+taking the parameter limit uses the current g,C and has
+no spectral floor. A Gibbs source on the actual joint space
+at a diagonal optimizing auxiliary for this quadratic expression
+has original objective at least its Gibbs variational value,
+which proves attainment of the coefficient. At the fixed finite
+faithful limit the maximizing diagonal auxiliary is interior,
+by the strict concavity and endpoint logarithmic mean argument
+of petz/proof.txt.
+
+Actual noncommuting retained example for the coherent law.
+Take the same two-dimensional environment in both sectors.
+Fix Q=diag(q_0,q_1) with 0<q_i<1 and q_0!=q_1 and fix
+0<t<=2/3. Let g=diag(a,1-a), tau_0=diag(b,1-b), with
+0<a,b<1, b!=a and b sufficiently close to a. Choose
+tau_1(s)=diag(b_1(s),1-b_1(s)), with b_1(s) between a
+and b, so that D(tau_0||g)-D(tau_1(s)||g)=d(s) for any
+prescribed sufficiently small d(s)>=0. This is possible by
+strict monotonicity along the Bernoulli parameter between a
+and b. The actual reference is sigma=diag(q_0 tau_0,q_1 tau_1).
+Set the diagonal sector witness blocks to
+    D_i = [log g-log tau_i+D(tau_i||g)I]/t.
+Their conditional means vanish and their norms are less than
+one by choosing b close to a. Set the cross witness block
+to (s/t) C_s with
+    C_s=diag(sqrt((1-b)(1-b_1)), -sqrt(b b_1)).
+Its true ordinary recovered adjoint block vanishes because
+Tr sqrt(tau_1) C_s sqrt(tau_0)=0 after cancellation of the
+retained scalar weights. The same adjoint is zero in both
+diagonal blocks by their means. The actual centered witness
+can therefore be this full Hermitian contraction for small s.
+Its K field has exactly diagonal log g+D(tau_i||g)I and
+cross s C_s, so it realizes the gap and Gibbs support used
+above. Also gamma(s)=Tr g C_s -> a-b!=0.
+The attaining product trial in (2) has a nonzero off-diagonal
+retained entry at every positive s and finite d, so its actual
+P fails to commute with the fixed true Q. The ordinary map
+and benchmark are those of this sigma. This proves the
+quadratic-to-linear crossover in a real noncommuting input
+sector of the original pressure, without allowing an
+independently assigned auxiliary marginal to be used as P.
+
+Scope. The formulas concern equal conditional Gibbs laws.
+The pressure of general unequal overlapping Gibbs laws
+at a closing gap and the universal coefficient-six bound
+remain open.
+```
+
+$\square$
+
+## 1291. Distinct faithful conditional Gibbs laws at a closing gap
+
+**theorem 1291.1 (closing-gap pressure with actual marginal coherence).** For distinct faithful limits on the same environmental support and a gap of order $s^2$, the exact leading pressure is a scalar maximum with an additional BKM coherence term. Relative entropy fixes its two boundary coefficients, with actual attaining states.
+
+Proof.
+
+```text
+Closing-gap ordinary Petz pressure with distinct overlapping Gibbs laws
+
+Keep the actual full support C^2 tensor E, with finite-dimensional E,
+and the actual physical partial trace T onto C^2. Subtract the first
+sector value. The Hermitian field has diagonal blocks log g_0 and
+log g_1-d, and off-diagonal block sC. Thus the pressure is
+    W_s=max_x {Tr xK_s+S(x)-S(Tx)}.
+Here g_i may vary with s and converge to distinct faithful densities
+G_i on E, C converges to C_*, and d/s^2->c in [0,infinity).
+All coefficients below use G_0,G_1,C_*. If 0<q<1, p=1-q, put
+    L_0=L(p,q),    ell_ij=L(p a_i,q b_j),
+    I_ij=<u_i,v_j>,   C_ij=<u_i,C_* v_j>,
+where u_i and v_j resolve G_0 and G_1 with eigenvalues a_i and b_j.
+L is the logarithmic mean. Define
+    A(q)=sum_ij ell_ij |C_ij|^2,
+    K(q)=sum_ij ell_ij |I_ij|^2,
+    B(q)=sum_ij ell_ij conjugate(I_ij) C_ij,
+    H(q)=A(q)+|B(q)|^2/(L_0-K(q)).                              (1)
+K(q)<L_0. The coefficient extends continuously to
+    H(0)=|Tr G_0 C_*|^2/D(G_0||G_1),
+    H(1)=|Tr G_1 C_*|^2/D(G_1||G_0).                          (2)
+Then
+    lim W_s/s^2 = max_{0<=q<=1} [H(q)-c q].                    (3)
+Both the interior and the endpoints have attaining physical sources.
+The second term in (1) comes from optimizing the actual retained
+coherence. The two relative entropies in (2) determine the physical
+endpoint response, including when the mixed-state thermal coefficient
+A(q) vanishes at the endpoint.
+
+Loss identity and equality. For a source with true sector probabilities
+p,q, write P=Tx and P_0=diag(p,q). Define Y_q=diag(p g_0,q g_1).
+For interior q the pressure functional is exactly
+    -d q + sTr xJ - L_q(x),
+    L_q(x)=D(x||Y_q)-D(Tx||P_0),   J=[0,C;C*,0].                (4)
+This follows by cancelling the common trace against log P_0. The
+data-processing inequality gives L_q>=0. The exact Petz equality
+criterion forces x=R_(Y_q,T)(P) at a zero of L_q. Its diagonal blocks
+are p g_0 and q g_1, and its off-diagonal block is
+P_01 sqrt(g_0)sqrt(g_1). Its actual partial trace therefore has
+off-diagonal entry P_01 Tr sqrt(g_0)sqrt(g_1). The trace is strictly
+less than one by strict Hilbert-Schmidt Cauchy–Schwarz for distinct
+trace-one g_i. Thus the unique zero is Y_q. For small s the
+varying g_i are distinct because their limits are distinct.
+
+Hessian at fixed sector weight. Fix a compact interior interval of
+q. Write x=Y_q+delta; the Hermitian diagonal blocks of delta have
+zero trace. If Z denotes the cross block, then the only possible
+nonzero entries of Tdelta are Tr Z and its conjugate. For positive
+Y, relative entropy has expansion
+    D(Y+delta||Y)= (1/2) Tr delta (D log)_Y(delta)+O(||delta||^3).
+The derivative has divided differences of log, that is, entrywise
+1/L(eigenvalue_i,eigenvalue_j) in the eigenbasis. This follows
+by differentiating Tr X log X, whose first variation is
+Tr delta (log X+I), then using the inverse resolvent integral
+for the derivative of log. The uniform remainder on a compact
+positive spectral region follows by differentiating the same
+resolvent integral once more. In the two block eigenbases the
+cross contribution to the quadratic loss in (4) is consequently
+    sum_ij |Z_ij|^2/ell_ij - |sum_ij conjugate(I_ij) Z_ij|^2/L_0.    (5)
+In this computation use current spectral data; they converge to
+those in (1) at the level of continuous spectral divided differences.
+The diagonal part is a positive definite block BKM form. It has no
+linear pairing with J and is uncoupled from (5).
+
+For u in (0,1), trace Holder gives
+    Tr g_0^(1-u) g_1^u < 1.
+For instance, in the eigenbases this trace is the weighted sum of
+a_i^(1-u)b_j^u against |I_ij|^2. Scalar Young's inequality bounds
+it by the weighted sum of (1-u)a_i+u b_j, which is one. Equality
+would force a_i=b_j for every nonzero I_ij, making both densities
+equal. Integrating with weight p^(1-u)q^u gives K<L_0. Cauchy–
+Schwarz in the ell weights now bounds the subtracted part of (5)
+by K/L_0 times its first part. The quadratic loss is uniformly
+positive definite on the compact interior interval, for all small s.
+
+Compact localization and optimization. At any fixed q in that
+interval, a maximizer separates from Y_q by a distance going to zero,
+uniformly in q. Otherwise take a convergent subsequence of q and x.
+Comparison with Y_q implies the maximizing L_q is O(s), and continuity
+would give a second zero of the limiting loss, contradicting its
+equality criterion. The local positive quadratic loss and
+sTr xJ=sTr delta J then imply ||delta||=O(s) at all such maxima,
+uniformly in q. Indeed comparison with Y_q gives L_q<=sTr delta J.
+Therefore the scaled constrained maximum is obtained, up to o(1)
+uniformly, by first setting the diagonal perturbations to zero,
+then maximizing the scaled cross variable Z/s:
+    2 Re sum_ij conjugate(C_ij) Z_ij
+    - sum_ij |Z_ij|^2/ell_ij + |sum_ij conjugate(I_ij) Z_ij|^2/L_0.
+This last display uses Z as the scaled variable. In the inner product
+weighted by 1/ell, the vectors representing the two linear
+functionals have entries ell_ij C_ij and ell_ij I_ij. The latter
+has squared norm K. Completing the square, or inverting the
+rank-one quadratic form, gives exactly H(q) of (1). For example
+the maximizing scaled cross variable is
+    ell_ij [C_ij+I_ij B(q)/(L_0-K(q))].
+The physical trial is Y_q plus s times this cross perturbation and
+its adjoint, with zero diagonal perturbation. It is positive for
+sufficiently small s by faithfulness of Y_q. These trials use
+the true retained marginal through (5). Continuity of the response
+under variation of eigenframes follows by the same integral or by
+continuous finite-dimensional spectral functional calculus.
+
+Remove the interior restriction. Conditional entropy S(x)-S(Tx)
+is concave by strong subadditivity, so the whole source objective
+is concave. Fix epsilon in (0,1) and mix any maximizing source
+with the actual diagonal Gibbs source Y_(1/2) at weight epsilon.
+Its sector weight lies in [epsilon/2,1-epsilon/2] and the second
+source has objective -d/2 exactly. If W_s(epsilon) is the maximum
+on that interior interval, then
+    (1-epsilon) W_s - epsilon d/2 <= W_s(epsilon).
+The interior computation with current data and then their limits
+proves convergence of W_s(epsilon)/s^2 to the restricted maximum
+of H(q)-c q. The reverse bound uses the interior trials. Letting
+epsilon decrease to zero gives (3) once the endpoints in (2)
+are checked. The argument applies even when the actual maximizing
+sector probabilities approach an endpoint at a rate depending on s.
+
+Endpoint limits and actual attainment. For q tending to zero let
+t=log(p/q). Then
+    L_0-K(q)=p int_0^1 exp(-tu)[1-Tr G_0^(1-u)G_1^u]du.
+The bracket vanishes at u=0 and has derivative D(G_0||G_1)>0
+there. Ordinary Laplace scaling gives
+    L_0-K(q) ~ p D(G_0||G_1)/t^2.
+In the same integral form
+    B(q)=p int_0^1 exp(-tu) Tr(G_0^(1-u) C_* G_1^u)du,
+so t B(q)/p->Tr G_0 C_*. A(q)=O(1/t) by its integral with
+bounded integrand. These estimates follow by Taylor expansion at
+u=0 with uniform bounds on the derivatives on [0,1], since the
+limiting densities are faithful. They prove the first formula in
+(2), including a zero numerator. Interchanging sectors and using
+C_*^* proves the other formula.
+
+For direct physical attainment at q=0, use a pure retained state
+tensored with the current g_0. Up to phase, its objective for retained
+weight h in sector 1 is
+    2s |Tr g_0 C| sqrt(h(1-h)) - h (D(g_0||g_1)+d).
+Optimizing this two-by-two Rayleigh quotient gives coefficient
+H(0) in the limit. For q=1 reverse the sectors and tensor with the
+current g_1. The baseline is -d and the quadratic coefficient
+is H(1) before subtracting c. This supplies explicit true sources
+at each endpoint as well. These endpoint formulas use a fixed
+distinct faithful limit. They allow noncommuting G_0 and G_1.
+
+An actual ordinary Petz instance. Choose close distinct environmental
+Bernoulli densities G_i=diag(a_i,1-a_i) with 0<a_i<1 on the same
+physical environment. Choose tau=diag(b,1-b) with a_0<b<a_1 and
+D(tau||G_0)=D(tau||G_1). Such b exists and is unique because
+the difference is affine in b with opposite signs at the endpoints.
+Fix reference sigma=Q tensor tau with diagonal faithful retained Q
+and fix 0<t_0<=2/3. Put g_0=G_0. Vary g_1(s) near G_1 along the
+Bernoulli parameter so that D(tau||g_0)-D(tau||g_1(s))=d(s)=c s^2.
+The derivative of D(tau||g_a) in a is (a-b)/(a(1-a)), nonzero at a_1,
+so this choice exists. Set
+    D_i = [log g_i-log tau+D(tau||g_i)I]/t_0,
+    C = diag(1-b,-b).
+The true ordinary Petz adjoint of the witness with these diagonal
+blocks and cross block (s/t_0)C vanishes. In this actual product-
+reference example, the adjoint averages the environmental blocks
+against tau. The means of D_i and C are exactly zero. The witness
+is a Hermitian contraction for sufficiently small s by taking the
+Bernoulli parameters close in the interior. The actual tilted field
+after subtracting its first sector value has precisely the diagonal
+and cross blocks specified above. Both Tr G_i C are nonzero.
+This shows the endpoint mechanism in an actual supported Petz
+pressure. If g_0=g_1 the denominator in (1) vanishes and the
+equal-law regime has its own coherent crossover. No claim of
+uniformity is made as G_0 and G_1 approach equality or lose rank.
+```
+
+$\square$
+
+## 1292. Coalescing Gibbs laws with concurrent spectral collapse
+
+**theorem 1292.1 (uniform pressure through bounded logarithmic displacement).** If the centered conditional Gibbs log difference and coherent pairing are both of order $s$ and the gap is of order $s^2$, an actual-qubit BKM variational coefficient gives the pressure with uniform $O(s^3)$ error. The estimate permits variable environmental dimension and arbitrarily small positive eigenvalues. An actual ordinary Petz family realizes such concurrent collapse at fixed retained reference.
+
+Proof.
+
+```text
+Uniform pressure at coalescing and collapsing overlapping Gibbs laws
+
+Use the physical full-support retained qubit and actual partial trace of
+common-environment.txt, with diagonal fields log g_0, log g_1-d and
+cross field s C. Let g=g_0 and suppose, on the actual environmental
+support, log g_1-log g=s A-psi I where Tr g A=0 and ||A||<=M.
+For every s this is equivalent to centering the actual logarithmic
+difference. The normalization is psi=log Tr exp(log g+sA).
+Assume ||C||<=M, d=s^2 c_s with 0<=c_s<=M, and
+gamma=Tr g C=s b_s with |b_s|<=M. The common support dimension can
+vary and neither Gibbs matrix needs a uniform eigenvalue floor.
+
+For a density rho and a Hermitian Y on its ambient space set
+    B_rho(Y)=(1/2) int_0^1 Tr rho^(1-u) Y rho^u Y du.
+The integral on singular rho uses the supported powers for 0<u<1.
+Put J=[0,C;C*,0], E_1=|1><1| tensor I_E, and let
+    G(Q)= 2 Re(Q_10 b_s)
+          -Q_11 (c_s+B_g(A))
+          +B_(Q tensor g)(J+|1><1| tensor A).                    (1)
+The ordinary supported pressure excess over the first sector is
+    W_s = s^2 max_(Q density on C^2) G(Q) + O_M(s^3).           (2)
+The error is uniform in the dimension, spectra, and variation of
+A and C. A Gibbs source using any auxiliary maximizer in (2) attains
+(2) to the same error in the actual source objective. If the data in
+fixed finite dimension converge, including b_s and c_s, ordinary
+continuity of (1) gives the exact limiting coefficient, including
+singular limiting g.
+
+Proof. The relative entropy variational identity for the actual
+partial trace gives
+    W_s=log sup_Q Tr exp(log(Q tensor g)+sY-(psi+d)E_1),
+    Y=J+|1><1| tensor A.
+Indeed the auxiliary variation is exact by
+D(x||Q tensor g)=D(x||Tx tensor g)+D(Tx||Q).
+At a singular Q, compress the finite fields to supp(Q) tensor E.
+This equals the faithful limit by the Gibbs principle and compactness:
+components outside supp(Q) receive a diverging negative penalty. The
+actual source at any Q gives at least its auxiliary value, because
+subtracting D(Tx||Q) is what enters the auxiliary variational form.
+
+For any trace-one positive rho, Schatten Holder on the Duhamel
+simplex gives a uniform remainder O(||F||^3) after the quadratic
+term of Tr exp(log rho+F), for ||F|| small. The quadratic coefficient
+is B_rho(F), by cyclicity followed by averaging the simplex weight
+1-u with u. The bound extends to singular rho by the just-described
+compression limit and dominated convergence of the integrand.
+Applying it to rho=g and F=sA first gives psi=s^2 B_g(A)+O_M(s^3)
+since Tr g A=0. In the joint partition let F=sY-(psi+d)E_1.
+The quadratic terms involving (psi+d)E_1 are O_M(s^3), by the
+same Schatten estimates. The linear term is
+    s Tr(Q tensor g)Y - (psi+d)Q_11
+       = 2s Re(Q_10 gamma) - (psi+d)Q_11.
+This is O_M(s^2). Substitute psi and gamma to obtain the joint
+partition 1+s^2 G(Q)+O_M(s^3). Taking its maximum and logarithm
+gives (2) since G is uniformly bounded. The Gibbs source at an
+auxiliary maximizer has objective at least the corresponding log
+partition. This gives physical attainment even when the auxiliary
+is singular or differs from the actual marginal. In fixed dimension
+B_rho is continuous on the whole density set: each interior-u
+integrand is continuous, bounded uniformly by ||Y||^2, and dominated
+convergence applies. Compactness in Q gives continuity of the maximum.
+
+Relationship to the two neighboring laws. For diagonal Q=diag(p,q),
+the cross terms between J and the A perturbation vanish by block
+parity, B_(Q tensor g)(|1><1| tensor A)=q B_g(A), and (1) reduces
+to the sector logarithmic-mean term minus c_s q. For A=0 and b_s=0,
+the phase-conjugation and Lieb concavity argument of
+common-environment.txt proves that this diagonal restriction is
+sufficient. For general A or b_s the formula includes the actual
+competition with retained coherence on precisely the s^2 scale.
+It avoids dividing by the strict BKM loss between the two sectors,
+which can tend to zero in this joint limit. The condition controlling
+the collapse is the bounded centered logarithmic displacement,
+not any lower bound on the density eigenvalues.
+
+Actual realization with fixed retained reference and no spectral floor.
+Take u(s)=exp(-s^(-3)) and define commuting conditional densities on
+the same three-level environment by
+    g_0=(1-u) diag(a,1-a) direct sum u,
+    g_1=(1-u) diag(a+alpha s,1-a-alpha s) direct sum u,
+for fixed 0<a<1 and real alpha!=0. Fix any c>=0. For small s, choose
+tau=(1-u) diag(b,1-b) direct sum u by
+    D(tau||g_0)-D(tau||g_1)=c s^2.
+This equation is affine in b with slope
+(1-u) log[(a+alpha s)(1-a)/(a(1-a-alpha s))].
+It has a unique solution
+    b=a+s[alpha/2+c a(1-a)/alpha]+o(s).
+This follows by expanding the value at b=a to order s^2 and the
+displayed slope to order s. Hence b lies in (0,1).
+Fix faithful retained Q_ref and t_0 in (0,2/3], and take the
+actual product reference Q_ref tensor tau. The diagonal witness
+blocks are [log g_i-log tau+D(tau||g_i)I]/t_0 and the cross
+witness is (s/t_0) C with C=diag(1-b,-b,0).
+All ordinary Petz adjoint blocks vanish because the tau means
+are zero. The block witness is a contraction for small s because
+the diagonal blocks are O(s) in norm, including on the rare
+coordinate where the log terms cancel. The centered tilted field
+has exactly the two conditional Gibbs blocks, gap d=c s^2 and
+the actual cross field sC. The centered log change is bounded
+by O(s), including on the rare coordinate. Meanwhile
+    Tr g_0 C / s -> -alpha/2-c a(1-a)/alpha.
+Thus (2) applies to a physical example with simultaneously
+coalescing Gibbs laws, closing gap and a vanishing spectral
+floor faster than any power. The proof of (2) does not require
+this commuting example.
+
+The large-log-displacement regime and relative accuracy below
+order s^3 on arbitrary overlapping supports remain open.
+```
+
+$\square$
+
+## 1293. A centered physical family with a strict coherence gain
+
+**theorem 1293.1 (diagonal pressure loss at centered coalescence).** An actual ordinary Petz family with fixed retained reference, zero gap and zero mean cross pairing achieves a strictly larger quadratic pressure coefficient with a coherent retained marginal than the entire diagonal auxiliary family. The optimum over sources with actual diagonal retained marginal has coefficient $1/8$.
+
+Proof.
+
+```text
+An actual centered coalescence that needs retained coherence
+
+In the uniform coalescing law of coalescing-environment.txt, the
+sector-diagonal auxiliary restriction can lose a strictly positive
+part of the s^2 coefficient even when gamma=0 exactly and d=0.
+The following construction uses an actual quantum partial trace
+and the ordinary Petz map of a reference with fixed, nontracial
+retained marginal.
+
+Let E=C^2, let Z=diag(1,-1) on E, and fix alpha>0. Use
+    g_0=I/2,   g_1(s)=diag(1/2+alpha s,1/2-alpha s),   C=Z/2.
+Let b_s be the unique solution
+    b_s log(1+2 alpha s)+(1-b_s) log(1-2 alpha s)=0.
+The signs are opposite for small positive s, so b_s in (0,1), and
+Taylor expansion gives b_s=1/2+alpha s/2+O(s^2). Take
+tau_1=diag(b_s,1-b_s) and tau_0=diag(1-b_s,b_s). Then
+D(tau_0||g_0)=D(tau_1||g_1), since D(tau_0||g_0)=D(tau_1||g_0)
+and the displayed equation is the expectation of log g_1-log g_0
+against tau_1. Use the actual reference
+    sigma=diag(Q_ref,00 tau_0,Q_ref,11 tau_1)
+with fixed unequal positive retained weights. At a fixed tilt
+t_0 in (0,2/3] use witness blocks
+    D_i=[log g_i-log tau_i+D(tau_i||g_i)I]/t_0,
+    D_01=(s/t_0) C,  D_10=(s/t_0) C*.
+The diagonal blocks of its ordinary Petz adjoint vanish by their
+tau_i means. Its cross block also vanishes because
+sqrt(tau_1) sqrt(tau_0)=sqrt(b_s(1-b_s)) I and Tr C=0.
+All entries of the diagonal fields D_i and of the cross witness
+are O(s), so it is an actual contraction. The normalized diagonal
+fields are log g_0 and log g_1, up to the same scalar value, and the
+cross field is s C. Here d=0 and Tr g_0 C=0 exactly.
+
+In (1) of coalescing-environment.txt, the centered A_s converges to
+2 alpha Z, and B_(I/2)(2 alpha Z)=2 alpha^2. On the retained qubit
+put X=[0,1;1,0], let E_11 be the projector onto its second basis
+vector, and define L=X/2+2 alpha E_11. The limiting objective is
+    G_*(Q)= (1/2) int_0^1 Tr Q^(1-u) L Q^u L du
+             -2 alpha^2 Q_11.
+Indeed the full limiting perturbation is L tensor Z, and the
+environmental trace factor is Tr[(I/2) Z^2]=1. At diagonal Q
+the A contribution cancels the last term, and the remaining term
+is (1/4) L_log(1-q,q), with L_log the logarithmic mean. Its maximum
+is 1/8 at q=1/2 by L_log(p,q)<=(p+q)/2. But on the physical family
+Q(x)=I/2+x X, |x|<1/2, the derivative of G_* at x=0 is
+    (1/2) Tr X L^2 = alpha.
+For the first equality, differentiate the two powers at I/2;
+their scalar derivative coefficients combine to (1-u)+u=1,
+and cyclicity gives the common trace. The second equality follows
+from XL+LX or direct multiplication, since L^2 has cross entry alpha.
+Thus choose a small fixed positive x; it gives G_*(Q(x))>1/8.
+A true Gibbs source for this Q(x) supplies this limiting coefficient.
+Since this auxiliary is faithful and the finite fields converge, the
+actual Gibbs source converges to Q(x) tensor I/2, so its actual retained
+marginal has coherence and fails to commute with the fixed Q_ref for
+all sufficiently small s. The gap and average cross pairing vanish
+identically throughout. The loss from imposing a diagonal auxiliary
+comes from the joint first-order contrast between the two environmental
+Gibbs laws and the cross perturbation.
+```
+
+
+The diagonal auxiliary optimum bounds every source with actual diagonal marginal $P$ by setting $Q=P$ in the Gibbs variational inequality. It also gives the sharp coefficient for that physical restriction. Write $\Gamma_s$ for the Gibbs trial at $Q=I/2$. Its actual marginal is $I/2+O(s^2)$ because the first Duhamel variation vanishes under the environmental trace of $Z$. Its faithful limit is $I_4/4$. The state
+$$
+\widetilde\Gamma_s=\Gamma_s-(T\Gamma_s-I/2)\otimes g_0
+$$
+is positive for small $s$ and has actual marginal $I/2$. The fixed-marginal Gibbs variational identity gives its pressure as the $Q=I/2$ log partition less $D(\widetilde\Gamma_s\Vert\Gamma_s)=O(s^4)$. The order follows by Taylor expansion on the common open set of uniformly positive densities. Thus the coefficient $1/8$ is attained under the actual diagonal-marginal restriction.
+
+$\square$
+
+## 1294. Provenance and scope
+
+For an actual retained qubit with common environmental support, the coherent pairing fixes the leading pressure for equal Gibbs laws. For distinct faithful limiting laws, the critical coefficient contains an exact rank-one coherence correction with relative-entropy endpoints. A uniform expansion at bounded logarithmic displacement permits coalescence and simultaneous spectral collapse. A physical centered witness shows a strict gain over all diagonal auxiliaries.
+
+The regime of large logarithmic displacement with singular limits, the global coefficient-six bound and same-input environmental localization remain open.
+
+Proof SHA-256 `3ddc1577b69c4401ba27eb66fbe0b3a92ea012acd75f1872b453653e990cbe59`.
+
+Independent audit SHA-256 `97485e6a73d08186b7ddccf116c694307a812822db7a358a1b5c9ac69253e919`.
+
+Proof SHA-256 `c574c36288c74525cb41a6ece6e3e4cf609a242de2009b80eeb5b3ca85d6be2e`.
+
+Independent audit SHA-256 `025f912d83c2918454ab8ba3fb285e98cb61bd2810d5a0f288e1057fc3a34748`.
+
+Proof SHA-256 `b251be6ed9bbf798f5d3626ca6d8945511b25442ccbd5c34de6a0b0252426d88`.
+
+Independent audit SHA-256 `349a8c70b617dd782b863ae98dc16b3a5d6be1b2b662f715010640b4d751bf55`.
+
+Proof SHA-256 `b6aea2f2d979db8a8e982f73cb663e293e65489db035c56cfb986d77a66e39d6`.
+
+Independent audit SHA-256 `f9fc200e61d4f945466ee6d4fe496586ddbdaa01b203f49a69d3958e75a42425`.
+
+The orthogonal reference formula cited in the first proof appears in §§1287–1288.
+
+[Requests #1751](https://github.com/the-omega-institute/trureturing-requests/issues/1751)
+
+## 追加锚（本行以下为增补区）

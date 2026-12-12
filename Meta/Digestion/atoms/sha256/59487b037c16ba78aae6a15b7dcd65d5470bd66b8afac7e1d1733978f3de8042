@@ -1,0 +1,74 @@
+**theorem 1293.1 (diagonal pressure loss at centered coalescence).** An actual ordinary Petz family with fixed retained reference, zero gap and zero mean cross pairing achieves a strictly larger quadratic pressure coefficient with a coherent retained marginal than the entire diagonal auxiliary family. The optimum over sources with actual diagonal retained marginal has coefficient $1/8$.
+
+Proof.
+
+```text
+An actual centered coalescence that needs retained coherence
+
+In the uniform coalescing law of coalescing-environment.txt, the
+sector-diagonal auxiliary restriction can lose a strictly positive
+part of the s^2 coefficient even when gamma=0 exactly and d=0.
+The following construction uses an actual quantum partial trace
+and the ordinary Petz map of a reference with fixed, nontracial
+retained marginal.
+
+Let E=C^2, let Z=diag(1,-1) on E, and fix alpha>0. Use
+    g_0=I/2,   g_1(s)=diag(1/2+alpha s,1/2-alpha s),   C=Z/2.
+Let b_s be the unique solution
+    b_s log(1+2 alpha s)+(1-b_s) log(1-2 alpha s)=0.
+The signs are opposite for small positive s, so b_s in (0,1), and
+Taylor expansion gives b_s=1/2+alpha s/2+O(s^2). Take
+tau_1=diag(b_s,1-b_s) and tau_0=diag(1-b_s,b_s). Then
+D(tau_0||g_0)=D(tau_1||g_1), since D(tau_0||g_0)=D(tau_1||g_0)
+and the displayed equation is the expectation of log g_1-log g_0
+against tau_1. Use the actual reference
+    sigma=diag(Q_ref,00 tau_0,Q_ref,11 tau_1)
+with fixed unequal positive retained weights. At a fixed tilt
+t_0 in (0,2/3] use witness blocks
+    D_i=[log g_i-log tau_i+D(tau_i||g_i)I]/t_0,
+    D_01=(s/t_0) C,  D_10=(s/t_0) C*.
+The diagonal blocks of its ordinary Petz adjoint vanish by their
+tau_i means. Its cross block also vanishes because
+sqrt(tau_1) sqrt(tau_0)=sqrt(b_s(1-b_s)) I and Tr C=0.
+All entries of the diagonal fields D_i and of the cross witness
+are O(s), so it is an actual contraction. The normalized diagonal
+fields are log g_0 and log g_1, up to the same scalar value, and the
+cross field is s C. Here d=0 and Tr g_0 C=0 exactly.
+
+In (1) of coalescing-environment.txt, the centered A_s converges to
+2 alpha Z, and B_(I/2)(2 alpha Z)=2 alpha^2. On the retained qubit
+put X=[0,1;1,0], let E_11 be the projector onto its second basis
+vector, and define L=X/2+2 alpha E_11. The limiting objective is
+    G_*(Q)= (1/2) int_0^1 Tr Q^(1-u) L Q^u L du
+             -2 alpha^2 Q_11.
+Indeed the full limiting perturbation is L tensor Z, and the
+environmental trace factor is Tr[(I/2) Z^2]=1. At diagonal Q
+the A contribution cancels the last term, and the remaining term
+is (1/4) L_log(1-q,q), with L_log the logarithmic mean. Its maximum
+is 1/8 at q=1/2 by L_log(p,q)<=(p+q)/2. But on the physical family
+Q(x)=I/2+x X, |x|<1/2, the derivative of G_* at x=0 is
+    (1/2) Tr X L^2 = alpha.
+For the first equality, differentiate the two powers at I/2;
+their scalar derivative coefficients combine to (1-u)+u=1,
+and cyclicity gives the common trace. The second equality follows
+from XL+LX or direct multiplication, since L^2 has cross entry alpha.
+Thus choose a small fixed positive x; it gives G_*(Q(x))>1/8.
+A true Gibbs source for this Q(x) supplies this limiting coefficient.
+Since this auxiliary is faithful and the finite fields converge, the
+actual Gibbs source converges to Q(x) tensor I/2, so its actual retained
+marginal has coherence and fails to commute with the fixed Q_ref for
+all sufficiently small s. The gap and average cross pairing vanish
+identically throughout. The loss from imposing a diagonal auxiliary
+comes from the joint first-order contrast between the two environmental
+Gibbs laws and the cross perturbation.
+```
+
+
+The diagonal auxiliary optimum bounds every source with actual diagonal marginal $P$ by setting $Q=P$ in the Gibbs variational inequality. It also gives the sharp coefficient for that physical restriction. Write $\Gamma_s$ for the Gibbs trial at $Q=I/2$. Its actual marginal is $I/2+O(s^2)$ because the first Duhamel variation vanishes under the environmental trace of $Z$. Its faithful limit is $I_4/4$. The state
+$$
+\widetilde\Gamma_s=\Gamma_s-(T\Gamma_s-I/2)\otimes g_0
+$$
+is positive for small $s$ and has actual marginal $I/2$. The fixed-marginal Gibbs variational identity gives its pressure as the $Q=I/2$ log partition less $D(\widetilde\Gamma_s\Vert\Gamma_s)=O(s^4)$. The order follows by Taylor expansion on the common open set of uniformly positive densities. Thus the coefficient $1/8$ is attained under the actual diagonal-marginal restriction.
+
+$\square$
+
