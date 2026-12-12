@@ -2580,3 +2580,207 @@ The full proof, author replay, independent audit and independent replay remain i
 Unsettled original obligations remain densities outside this box, exponents outside $[5/4,5]$ except prior coverage, other finite field pairs, more than two modes with arbitrary signs, equality beyond this strict sector, and the full Conjecture 3.14 sharp norm/time iff. The original sufficient program quantifies over every finite signed-spin system, every sign choice, every $1<s<\infty$ and every positive invertible input at its actual cap. This append settles precisely the explicit two-mode slice above. It changes neither entropy nor energy, introduces no passive memory or induction premise, and asserts no Lean/kernel or frozen coverage.
 
 ## 追加锚（本行以下为增补区）
+
+## 547. Original Wu normalization and physical inputs at varying fields
+
+This append continues accepted Theory #1315, §§541–546, using shared Theory read pin `083131d03947731637f8a985caae1ae197795992`. Original problem attribution remains Jinsong Wu, [arXiv:2610.33686v1](https://arxiv.org/html/2610.33686v1), Theorem 3.1, Conjecture 3.14, Remark 3.15 and (3.54)–(3.55). Traces are ordinary and logarithms natural. The following sectors retain the literal original coefficient, physical time, energies and both entropy subtractions.
+
+Let $0\le b\le B<\infty$, $z_w=e^b,z_c=e^B$, $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$, $J_w=e\otimes I$, $J_c=Z\otimes e$ with the genuine CAR sign. The proofs separately hold for the other physical sign $J_c=I\otimes e$. In occupation order $00,01,10,11$, the CAR jumps are $E_{02}+E_{13}$ and $E_{01}-E_{23}$. Define
+
+$$
+d_t=\operatorname{diag}(1,e^t)/(1+e^t),\quad D=d_b\otimes d_B,\quad
+K_V(X)=\{V^*V,X\}/2-V^*XV,\quad
+\mathcal L=\sum_j\frac{2(K_{J_j}+z_jK_{J_j^*})}{1+z_j}.
+$$
+
+Conjugating both jumps and input by $\operatorname{diag}(1,1,1,-1)$ transfers this forward convention to the pinned backward signed-Wick convention, commuting with $D$ and preserving physical time. For every real $s>1$ put $\theta=1/s$, $a=1-\theta$, $K=(a\theta)^{-1}$, $C=K/2$, and
+
+$$
+A_s(t)=K\frac{\sinh(t\theta/2)\sinh(ta/2)}{t\sinh(t/2)},\quad A_s(0)=1/2,\quad
+\alpha=A_s(B),\quad G=D^{\theta/2}.
+$$
+
+For nonzero $X\ge0$, let $M=GXG$, $T=\operatorname{Tr}M^s$, $\rho=M^s/T$. The original homogeneous deficit is
+
+$$
+\begin{aligned}
+\Delta_s(X)&=\frac K4\operatorname{Tr}(M^{s-1}G\mathcal L(X)G)
+-\alpha[\operatorname{Tr}(M^s\log M^s)-T\log T-\operatorname{Tr}(M^s\log D)]\\
+&=T\Phi_s(\rho),\qquad\Phi_s(\rho)=\sum_jE_j(\rho)-\alpha D_{\rm rel}(\rho\Vert D),\\
+E_j(\rho)&=\frac C{1+z_j}\left[z_jq_j+1-q_j-z_j^a\operatorname{Tr}(\rho^aJ_j\rho^\theta J_j^*)
+-z_j^\theta\operatorname{Tr}(\rho^\theta J_j\rho^aJ_j^*)\right],\\
+q_j&=\operatorname{Tr}(\rho J_jJ_j^*).
+\end{aligned}
+$$
+
+Thus $q_j$ is the empty occupation. Every faithful complex density is realized by its own positive invertible $X=D^{-\theta/2}\rho^\theta D^{-\theta/2}$, with $T=1$. Singular states use $0\log0=0$ and continuous extension. No spectral, parity or eigenframe restriction is implicit.
+
+## 548. The balanced energy floor, endpoint obstruction and exact entropy repair
+
+**theorem 548.1 (balanced all-real entropy sector and sharp scalar threshold).** At any finite $0\le b\le B$ and every real $s>1$, all complex densities with $q_w=q_c=1/2$ and $S(\rho)\ge S(D)$ satisfy the original Wu inequality, quantitatively $\Phi_s\ge\alpha[S(\rho)-S(D)]$. For $B>0$ the deficit is strictly positive even at $S(\rho)=S(D)$; for $B=0$ the condition allows only $I/4$, with zero deficit. The threshold $S(D)$ is optimal for the uniform-in-$s$ scalar certificate that discards the nonnegative Hölder gaps, rather than a threshold for actual Wu failure.
+
+Proof. Set $S(\rho)=-\operatorname{Tr}\rho\log\rho$ and
+
+$$
+\begin{aligned}
+f_{z,s}(q)&=\frac{zq+1-q-z^aq^a(1-q)^\theta-z^\theta q^\theta(1-q)^a}{1+z},\\
+H(q_w,q_c)&=\sum_{t=b,B}[\log(1+e^t)-t(1-q_t)],\\
+F_s(q_w,q_c)&=f_{e^b,s}(q_w)+f_{e^B,s}(q_c)-(\alpha/C)H(q_w,q_c).
+\end{aligned}
+$$
+
+The physical weighted Hölder bound from §541 gives $g_j=q_j^a(1-q_j)^\theta-\operatorname{Tr}(\rho^aJ_j\rho^\theta J_j^*)\ge0$ and $g'_j=q_j^\theta(1-q_j)^a-\operatorname{Tr}(\rho^\theta J_j\rho^aJ_j^*)\ge0$. Indeed in a $\rho$ eigenframe, $w_{ik}=|(U^*J_jU)_{ik}|^2$ gives mixed trace $\sum w_{ik}p_i^ap_k^\theta$ with Hölder masses $\sum w_{ik}p_i=q_j$ and $\sum w_{ik}p_k=1-q_j$. This uses the actual jump, including its sign. Since $D_{\rm rel}=H-S$, the exact restored identity is
+
+$$
+\Phi_s(\rho)=CF_s(q_w,q_c)+\alpha S(\rho)+C\sum_j\frac{z_j^ag_j+z_j^\theta g'_j}{1+z_j}.
+\tag{548.1}
+$$
+
+Let $h(t)=\log(2\cosh(t/2))$, $d(t)=(t/2)\tanh(t/2)$, $\eta(t)=h(t)-d(t)=S(d_t)$. Direct substitution gives
+
+$$
+Cf_{e^t,s}(1/2)=A_s(t)d(t),\qquad
+A_s(t)/C=\frac{1+e^t-e^{at}-e^{\theta t}}{(e^t-1)t}\quad(t>0).
+$$
+
+At $t=0$ both sides of the first identity vanish. Thus the exact balanced energy floor is $A_s(b)d(b)+A_s(B)d(B)$, attained by $I/4$. Equality forces this state: at $q=1/2$ equality in either Hölder inequality forces $p_i=p_k$ on every nonzero jump entry, including the zero-eigenvalue boundary, and hence $[\rho,J_j]=[\rho,J_j^*]=0$. Both physical jumps and their adjoints generate $M_4(\mathbb C)$: their number projections recover each $Z$, and then both local lowering operators, including for the CAR sign. Their common commutant is scalar.
+
+The entropy-free occupation floor is
+
+$$
+L_s=A_s(b)d(b)+A_s(B)d(B)-A_s(B)[h(b)+h(B)].
+$$
+
+At either exponent endpoint $s\to\infty$ or $s\downarrow1$, $A_s(t)\to1/2$ for each finite field, so $L_s\to-S(D)/2<0$. Its energy floor is attained by $I/4$ and its separate cross-entropy upper bound by balanced pure densities; they need not have the same optimizer. This is an obstruction to that certificate, not a negative actual deficit.
+
+Retaining intrinsic entropy gives
+
+$$
+\Phi_s(\rho)\ge A_s(B)[S(\rho)-T_s(b,B)],\qquad
+T_s=S(D)-[A_s(b)/A_s(B)-1]d(b)\le S(D), \tag{548.2}
+$$
+
+using the inherited coefficient order $A_s(b)\ge A_s(B)$. This proves the asserted sector. Equality for $B>0$ at $S(\rho)=S(D)$ would force all gaps to vanish, hence $\rho=I/4$, contradicting $S(D)<\log4$. For $B=0$, $S(D)=\log4$.
+
+For any entropy threshold $h_0<S(D)$ choose $v\in[0,S(D))$ with $v\ge h_0$ and conjugate a probability vector of entropy $v$ by a constant-modulus complex Hadamard unitary. The diagonal is $1/4$, giving balanced occupations; if $v>0$, the vector can be chosen faithful by mixing a point mass and the uniform vector. The right side of (548.2) tends to $(v-S(D))/2<0$. Thus a smaller threshold cannot certify all real exponents by that scalar method.
+
+For completeness, with $k(t)=(t/2)\coth(t/2)$, $k(0)=1$, ordinary fixed-field Taylor expansion as $\theta\to0$ yields
+
+$$
+\begin{aligned}
+A_s(t)&=1/2+\theta[1-k(t)]/2+O(\theta^2),\\
+T_s&=S(D)-\theta[k(B)-k(b)]d(b)+O(\theta^2),\\
+L_s&=-S(D)/2+\frac\theta2\{[1-k(b)]d(b)+[1-k(B)]d(B)-[1-k(B)][h(b)+h(B)]\}+O(\theta^2).
+\end{aligned}
+$$
+
+The other endpoint follows by $\theta\leftrightarrow1-\theta$. No unbounded-field uniform Taylor remainder is asserted. $\square$
+
+## 549. A full-matrix all-real sector and the actual four-root fixture
+
+**theorem 549.1 (off-balance sector over a field rectangle).** For $B>0$, $|q_w-1/2|,|q_c-1/2|\le\delta\le1/4$ and every real $s>1$,
+
+$$
+\Phi_s(\rho)\ge\alpha[S(\rho)-S(D)-(4B+16/3)\delta]. \tag{549.1}
+$$
+
+In particular, for independently varying fields $3\log2\le b\le4\log2$, $12\log2\le B\le16\log2$, all complex densities with $499/1000\le q_w,q_c\le501/1000$ and $S(\rho)\ge1/2$ obey $\Phi_s>\alpha/16>5/608$ for every real $s>1$. This sector has interior in the full 15-dimensional trace-one Hermitian state space. The same faithful complex four-root density of §544 satisfies this conclusion for every such exponent and field pair, with its own observable $X_{s,b,B}$.
+
+Proof. Let $q_t^G=(1+e^t)^{-1}$, $u_t(q)=t+\log(q/(1-q))$ and $R_{t,B}(q)=|q-q_t^G|\min(|u_t(q)|,B)$. Factoring $x=e^tq$, $y=1-q$ in $x+y-x^ay^\theta-x^\theta y^a$ gives exactly
+
+$$
+Cf_{e^t,s}(q)=A_s(|u_t(q)|)(q-q_t^G)u_t(q).
+$$
+
+The product is nonnegative. Besides decreasing $A_s(v)$, $vA_s(v)$ increases for $v>0$, since
+
+$$
+vA_s(v)=K/[\coth(\theta v/2)+\coth(av/2)].
+$$
+
+Thus $A_s(v)/A_s(B)\ge\min(1,B/v)$, continuously at zero, and $Cf_{e^t,s}(q)/\alpha\ge R_{t,B}(q)$. On $|q-1/2|\le\delta\le1/4$, the logit derivative is at most $16/3$. The truncated absolute value is 1-Lipschitz and at most $B$, while $|1/2-q_t^G|\le1/2$. Since $R_{t,B}(1/2)=d(t)$ for $0\le t\le B$,
+
+$$
+|R_{t,B}(q)-d(t)|\le(B+8/3)\delta,\qquad
+|H(q_w,q_c)-h(b)-h(B)|\le2B\delta.
+$$
+
+Together with (548.1) these prove (549.1) for the entire real exponent range, without dephasing.
+
+Gibbs entropy decreases with field, and $\eta(t)=\log(1+e^{-t})+t/(1+e^t)$ gives
+
+$$
+S(D)\le\eta(3\log2)+\eta(12\log2)
+<1/8+7/30+1/4096+42/(5\cdot4097)
+=90777103/251719680<3/8.
+$$
+
+Here $\log(1+x)<x$ and $\log2<7/10$; the latter follows from $e^{7/10}>1+7/10+(7/10)^2/2+(7/10)^3/6=12013/6000>2$. Since $B<56/5$, the bracket in (549.1) is greater than $1/8-752/15000=1123/15000>1/16$. The inherited coefficient bound $\alpha\ge1/(2+B/2)>5/38$ gives the strict margin. At $I/4$ the entropy and occupation conditions have strict margins, so continuity supplies full state-space interior.
+
+Precisely the §544 fixture is
+
+$$
+H_0=\frac12\begin{pmatrix}1&1&1&1\\1&-1&1&-1\\1&1&-1&-1\\1&-1&-1&1\end{pmatrix},\quad
+U=\operatorname{diag}(1,1,1,i)H_0,\quad
+\rho_*=U\operatorname{diag}(1,32,59049,100000)U^*/159082.
+$$
+
+Its diagonal is $1/4$ and eigenvalues are positive and distinct. With $p=100000/159082\in(1/2,2/3)$, merging the other three eigenvalues gives $S(\rho_*)\ge h_2(p)>h_2(2/3)=\log3-(2/3)\log2>8/15>1/2$; $\log3>1$ follows from the strict atanh-series bound. Therefore the same density works across the whole domain for either literal sign. Its observable is $X_{s,b,B}=D^{-1/(2s)}\rho_*^{1/s}D^{-1/(2s)}$, $T=1$, and varies with the parameters. The inherited nonclassicality/four-root properties are not premises of this proof. $\square$
+
+## 550. An entropy-unrestricted wider box on a noncompact cold-field strip
+
+**theorem 550.1 (uniform cold strip).** For every $3\log2\le b\le4\log2$, $48\log2\le B<\infty$, every real $s\in[6/5,6]$, and every complex two-mode density with $49/100\le q_w,q_c\le51/100$, one has $\Phi_s(\rho)>2/125$. There is no entropy, rank, spectrum or eigenframe restriction. Each of the two actual physical signs is allowed separately.
+
+Proof. Now $a,\theta\in[1/6,5/6]$. The balanced warm scalar increases with $b$, by
+
+$$
+f_{e^b,s}(1/2)=\frac{(1-e^{-\theta b})(1-e^{-ab})}{2(1+e^{-b})}.
+$$
+
+Convexity and symmetry of $e^{\theta b}+e^{ab}$ put its minimum at $b=3\log2$, $\theta=1/6$ or $5/6$, giving $f_{e^b,s}(1/2)\ge1/2-5\sqrt2/18>3/28$. The strict rational comparison uses $\sqrt2<99/70$, whose square follows from $9800<9801$. For $m_0=\min(a,\theta)$, $f_{e^B,s}(1/2)\ge1/2-e^{-m_0B}\ge1/2-1/256$. The exact ratio satisfies $0<(\alpha/C)B<1$, because $e^{aB}+e^{\theta B}>2$. Moreover
+
+$$
+H(1/2,1/2)=h(b)+B/2+\log(1+e^{-B}),\qquad
+h(b)\le\log(17/4)<(9/4)\log2.
+$$
+
+The last inequality is $(17/4)^4<2^9$. Also $\log(1+e^{-B})/B<2^{-48}/(48\log2)<10^{-6}$ using $\log2>1/2$. Hence
+
+$$
+F_s(1/2,1/2)>3/28-1/256-3/64-10^{-6}. \tag{550.1}
+$$
+
+For $q\in[49/100,51/100]$, $v(q)=q^a(1-q)^\theta\le51/100$ by AM–GM, and
+
+$$
+|v'|=v|a/q-\theta/(1-q)|\le(51/100)(5/6)/(49/100)=85/98.
+$$
+
+The difference of two nonnegative quantities is at most their maximum in absolute value; this justifies this derivative bound. The exchanged powers have the same bound. Convexity gives $z^a+z^\theta\le z+1$, so $|f'_{z,s}|\le183/98$. Also $(\alpha/C)(b+B)<1+b/B\le13/12$. Moving both occupations by $1/100$ loses at most $(2\cdot183/98+13/12)/100$. Exact subtraction in (550.1) leaves
+
+$$
+4810037/588000000>1/125.
+$$
+
+Finally (548.1), $S(\rho)\ge0$ and $C\ge2$ give the claimed strict deficit. These bounds hold at every finite cold field in the displayed noncompact strip; no sampling or hidden field compactness is used. $\square$
+
+## 551. The unchanged native norm derivative and the sector boundary
+
+For the inherited native norm $N_p(X)=\|D^{1/(2p)}XD^{1/(2p)}\|_p$, put $g_p(B)=\sinh((1-1/p)B/2)/\sinh(B/(2p))$ and $u(\varepsilon)=\tfrac12\log(g_{s+\varepsilon}(B)/g_s(B))$. At $B=0$ use $g_p(0)=p-1$. The direct static derivative identity of §545 is unchanged:
+
+$$
+\left.\frac d{d\varepsilon}\log N_{s+\varepsilon}(e^{-u(\varepsilon)\mathcal L}X)\right|_0
+=-\Phi_s(\rho)/(s^2\alpha).
+$$
+
+Thus the strict sectors give strict contraction at this physical gate. Sector invariance along an exponent-changing orbit is unproved, so no integrated global sharp norm/time equivalence follows. The conditions apply to each positive invertible input's own weighted density. They introduce neither a passive-memory entropy, a conditional-entropy substitute nor a full-input induction premise.
+
+## 552. Provenance, independent scope and remaining original obligations
+
+The existing Theory authorship and license remain. XI §§501,511,541 supply the normalization and weighted Hölder input; the all-real repeated-middle volume Lemma 3.1 supplies coefficient order; V §§299–302 supply a prior cold compact sector. This append adds the sharp balanced scalar entropy threshold and endpoint correction, the full-matrix all-real entropy sector, its parameter rectangle and same-density four-root consequence, and the wider entropy-unrestricted cold-field strip. It does not claim exhaustive disjointness from all previous sectors or external priority. In particular §549's all-real box has an entropy hypothesis; it does not extend #1315's entire entropy-unrestricted box to all real exponents. Section 550 has a colder threshold than #1315's fixed field pair.
+
+Compact publication of the retained research source `wu/proof.txt` (SHA-256 `4f194d4f9ab8ea95a1473a491860f3866eee7324e18b8af54f8a9a28c80c2c3d`), independently reviewed in `wu-audit/audit.txt` (SHA-256 `4c930a6226279b5cb2d80ae91d152d67d60005c7724da51e11f103d25fca2335`). The caller marker pins these exact files before publication. The long source and audit remain byte-retained; the compact source preserves their physical inputs, entropy subtractions, loss and output quantifiers.
+
+The supplied audit also checked the original Wu source directly and independently verified the inherited #1315 exact arithmetic and physical normalization. Its two editorial corrections are adopted here: $A_s(t)/C$ denotes the coefficient ratio, and §550's displayed domain is a noncompact cold-field strip. Analytic inequalities establish all continuum claims; finite diagnostics are corroboration. Densities outside these and earlier sectors, arbitrary mode counts/sign systems, and the unrestricted original Conjecture 3.14 and sharp norm/time iff remain unsettled. No Lean/kernel or frozen coverage is asserted. Original proof and audit bytes remain in persistent research storage; this publication uses one serial native writer, no Lean, Oracle or additional agent.
+
+## 追加锚（本行以下为增补区）

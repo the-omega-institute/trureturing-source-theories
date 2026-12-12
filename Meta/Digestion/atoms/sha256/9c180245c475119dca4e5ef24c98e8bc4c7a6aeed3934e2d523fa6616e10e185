@@ -1,0 +1,59 @@
+**theorem 548.1 (balanced all-real entropy sector and sharp scalar threshold).** At any finite $0\le b\le B$ and every real $s>1$, all complex densities with $q_w=q_c=1/2$ and $S(\rho)\ge S(D)$ satisfy the original Wu inequality, quantitatively $\Phi_s\ge\alpha[S(\rho)-S(D)]$. For $B>0$ the deficit is strictly positive even at $S(\rho)=S(D)$; for $B=0$ the condition allows only $I/4$, with zero deficit. The threshold $S(D)$ is optimal for the uniform-in-$s$ scalar certificate that discards the nonnegative Hölder gaps, rather than a threshold for actual Wu failure.
+
+Proof. Set $S(\rho)=-\operatorname{Tr}\rho\log\rho$ and
+
+$$
+\begin{aligned}
+f_{z,s}(q)&=\frac{zq+1-q-z^aq^a(1-q)^\theta-z^\theta q^\theta(1-q)^a}{1+z},\\
+H(q_w,q_c)&=\sum_{t=b,B}[\log(1+e^t)-t(1-q_t)],\\
+F_s(q_w,q_c)&=f_{e^b,s}(q_w)+f_{e^B,s}(q_c)-(\alpha/C)H(q_w,q_c).
+\end{aligned}
+$$
+
+The physical weighted Hölder bound from §541 gives $g_j=q_j^a(1-q_j)^\theta-\operatorname{Tr}(\rho^aJ_j\rho^\theta J_j^*)\ge0$ and $g'_j=q_j^\theta(1-q_j)^a-\operatorname{Tr}(\rho^\theta J_j\rho^aJ_j^*)\ge0$. Indeed in a $\rho$ eigenframe, $w_{ik}=|(U^*J_jU)_{ik}|^2$ gives mixed trace $\sum w_{ik}p_i^ap_k^\theta$ with Hölder masses $\sum w_{ik}p_i=q_j$ and $\sum w_{ik}p_k=1-q_j$. This uses the actual jump, including its sign. Since $D_{\rm rel}=H-S$, the exact restored identity is
+
+$$
+\Phi_s(\rho)=CF_s(q_w,q_c)+\alpha S(\rho)+C\sum_j\frac{z_j^ag_j+z_j^\theta g'_j}{1+z_j}.
+\tag{548.1}
+$$
+
+Let $h(t)=\log(2\cosh(t/2))$, $d(t)=(t/2)\tanh(t/2)$, $\eta(t)=h(t)-d(t)=S(d_t)$. Direct substitution gives
+
+$$
+Cf_{e^t,s}(1/2)=A_s(t)d(t),\qquad
+A_s(t)/C=\frac{1+e^t-e^{at}-e^{\theta t}}{(e^t-1)t}\quad(t>0).
+$$
+
+At $t=0$ both sides of the first identity vanish. Thus the exact balanced energy floor is $A_s(b)d(b)+A_s(B)d(B)$, attained by $I/4$. Equality forces this state: at $q=1/2$ equality in either Hölder inequality forces $p_i=p_k$ on every nonzero jump entry, including the zero-eigenvalue boundary, and hence $[\rho,J_j]=[\rho,J_j^*]=0$. Both physical jumps and their adjoints generate $M_4(\mathbb C)$: their number projections recover each $Z$, and then both local lowering operators, including for the CAR sign. Their common commutant is scalar.
+
+The entropy-free occupation floor is
+
+$$
+L_s=A_s(b)d(b)+A_s(B)d(B)-A_s(B)[h(b)+h(B)].
+$$
+
+At either exponent endpoint $s\to\infty$ or $s\downarrow1$, $A_s(t)\to1/2$ for each finite field, so $L_s\to-S(D)/2<0$. Its energy floor is attained by $I/4$ and its separate cross-entropy upper bound by balanced pure densities; they need not have the same optimizer. This is an obstruction to that certificate, not a negative actual deficit.
+
+Retaining intrinsic entropy gives
+
+$$
+\Phi_s(\rho)\ge A_s(B)[S(\rho)-T_s(b,B)],\qquad
+T_s=S(D)-[A_s(b)/A_s(B)-1]d(b)\le S(D), \tag{548.2}
+$$
+
+using the inherited coefficient order $A_s(b)\ge A_s(B)$. This proves the asserted sector. Equality for $B>0$ at $S(\rho)=S(D)$ would force all gaps to vanish, hence $\rho=I/4$, contradicting $S(D)<\log4$. For $B=0$, $S(D)=\log4$.
+
+For any entropy threshold $h_0<S(D)$ choose $v\in[0,S(D))$ with $v\ge h_0$ and conjugate a probability vector of entropy $v$ by a constant-modulus complex Hadamard unitary. The diagonal is $1/4$, giving balanced occupations; if $v>0$, the vector can be chosen faithful by mixing a point mass and the uniform vector. The right side of (548.2) tends to $(v-S(D))/2<0$. Thus a smaller threshold cannot certify all real exponents by that scalar method.
+
+For completeness, with $k(t)=(t/2)\coth(t/2)$, $k(0)=1$, ordinary fixed-field Taylor expansion as $\theta\to0$ yields
+
+$$
+\begin{aligned}
+A_s(t)&=1/2+\theta[1-k(t)]/2+O(\theta^2),\\
+T_s&=S(D)-\theta[k(B)-k(b)]d(b)+O(\theta^2),\\
+L_s&=-S(D)/2+\frac\theta2\{[1-k(b)]d(b)+[1-k(B)]d(B)-[1-k(B)][h(b)+h(B)]\}+O(\theta^2).
+\end{aligned}
+$$
+
+The other endpoint follows by $\theta\leftrightarrow1-\theta$. No unbounded-field uniform Taylor remainder is asserted. $\square$
+

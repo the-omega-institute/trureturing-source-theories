@@ -1,0 +1,34 @@
+## 547. Original Wu normalization and physical inputs at varying fields
+
+This append continues accepted Theory #1315, §§541–546, using shared Theory read pin `083131d03947731637f8a985caae1ae197795992`. Original problem attribution remains Jinsong Wu, [arXiv:2610.33686v1](https://arxiv.org/html/2610.33686v1), Theorem 3.1, Conjecture 3.14, Remark 3.15 and (3.54)–(3.55). Traces are ordinary and logarithms natural. The following sectors retain the literal original coefficient, physical time, energies and both entropy subtractions.
+
+Let $0\le b\le B<\infty$, $z_w=e^b,z_c=e^B$, $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$, $J_w=e\otimes I$, $J_c=Z\otimes e$ with the genuine CAR sign. The proofs separately hold for the other physical sign $J_c=I\otimes e$. In occupation order $00,01,10,11$, the CAR jumps are $E_{02}+E_{13}$ and $E_{01}-E_{23}$. Define
+
+$$
+d_t=\operatorname{diag}(1,e^t)/(1+e^t),\quad D=d_b\otimes d_B,\quad
+K_V(X)=\{V^*V,X\}/2-V^*XV,\quad
+\mathcal L=\sum_j\frac{2(K_{J_j}+z_jK_{J_j^*})}{1+z_j}.
+$$
+
+Conjugating both jumps and input by $\operatorname{diag}(1,1,1,-1)$ transfers this forward convention to the pinned backward signed-Wick convention, commuting with $D$ and preserving physical time. For every real $s>1$ put $\theta=1/s$, $a=1-\theta$, $K=(a\theta)^{-1}$, $C=K/2$, and
+
+$$
+A_s(t)=K\frac{\sinh(t\theta/2)\sinh(ta/2)}{t\sinh(t/2)},\quad A_s(0)=1/2,\quad
+\alpha=A_s(B),\quad G=D^{\theta/2}.
+$$
+
+For nonzero $X\ge0$, let $M=GXG$, $T=\operatorname{Tr}M^s$, $\rho=M^s/T$. The original homogeneous deficit is
+
+$$
+\begin{aligned}
+\Delta_s(X)&=\frac K4\operatorname{Tr}(M^{s-1}G\mathcal L(X)G)
+-\alpha[\operatorname{Tr}(M^s\log M^s)-T\log T-\operatorname{Tr}(M^s\log D)]\\
+&=T\Phi_s(\rho),\qquad\Phi_s(\rho)=\sum_jE_j(\rho)-\alpha D_{\rm rel}(\rho\Vert D),\\
+E_j(\rho)&=\frac C{1+z_j}\left[z_jq_j+1-q_j-z_j^a\operatorname{Tr}(\rho^aJ_j\rho^\theta J_j^*)
+-z_j^\theta\operatorname{Tr}(\rho^\theta J_j\rho^aJ_j^*)\right],\\
+q_j&=\operatorname{Tr}(\rho J_jJ_j^*).
+\end{aligned}
+$$
+
+Thus $q_j$ is the empty occupation. Every faithful complex density is realized by its own positive invertible $X=D^{-\theta/2}\rho^\theta D^{-\theta/2}$, with $T=1$. Singular states use $0\log0=0$ and continuous extension. No spectral, parity or eigenframe restriction is implicit.
+

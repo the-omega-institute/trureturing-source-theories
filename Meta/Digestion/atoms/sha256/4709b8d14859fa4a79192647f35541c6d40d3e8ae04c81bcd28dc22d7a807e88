@@ -1,0 +1,11 @@
+## 551. The unchanged native norm derivative and the sector boundary
+
+For the inherited native norm $N_p(X)=\|D^{1/(2p)}XD^{1/(2p)}\|_p$, put $g_p(B)=\sinh((1-1/p)B/2)/\sinh(B/(2p))$ and $u(\varepsilon)=\tfrac12\log(g_{s+\varepsilon}(B)/g_s(B))$. At $B=0$ use $g_p(0)=p-1$. The direct static derivative identity of §545 is unchanged:
+
+$$
+\left.\frac d{d\varepsilon}\log N_{s+\varepsilon}(e^{-u(\varepsilon)\mathcal L}X)\right|_0
+=-\Phi_s(\rho)/(s^2\alpha).
+$$
+
+Thus the strict sectors give strict contraction at this physical gate. Sector invariance along an exponent-changing orbit is unproved, so no integrated global sharp norm/time equivalence follows. The conditions apply to each positive invertible input's own weighted density. They introduce neither a passive-memory entropy, a conditional-entropy substitute nor a full-input induction premise.
+
