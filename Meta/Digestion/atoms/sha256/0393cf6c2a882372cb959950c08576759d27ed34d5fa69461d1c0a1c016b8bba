@@ -1,0 +1,30 @@
+**Theorem 371.1 (all-copy collective bound and exact binary deficiency).** For every $m,N\ge1$ and every common arbitrary CPTP map $T:E_m^{\otimes N}\to A$ with $\dim A\le D$, put $P_\theta=\rho_{m,\theta}^{\otimes N}$ and $Q_\theta=(T\otimes\operatorname{id}_{R^{\otimes N}})P_\theta$, $\theta=0,1$. The original $R^N$ undergoes the identity channel on all inputs. Define $\delta(T)=\inf_K\max_{\theta=0,1}d(KQ_\theta,P_\theta)$ over one common unrestricted joint CPTP reverse. With $t=d(P_1,P_0)$ and $c=d(Q_1,Q_0)$,
+
+$$
+c\le\frac12\sqrt{I_m(D-1)},\qquad \frac{[t-c]_+}{2}\le\delta(T)\le\frac t2.
+\tag{371.2}
+$$
+
+For every integer sequence $N_m\Delta_m\to\Lambda\in(0,\infty)$, write $q_\Lambda=2\Phi(\sqrt{\Lambda/2})-1$. If $D_m=o(1/I_m)$, then $c_m\to0$ and $\delta(T_m)\to q_\Lambda/2$, uniformly over all allowed encoders, also after optimizing over them. For $0\le\varepsilon<q_\Lambda/2$, $\limsup_m\delta(T_m)\le\varepsilon$ requires $\liminf_mD_mI_m\ge4(q_\Lambda-2\varepsilon)^2$. This is a necessary total dimension, without an assertion of sharp attainability.
+
+Proof. For each environment word $x$ let $\tau(x)=T(|x\rangle\langle x|)$ and $\omega=\mathbb E_{q^N}\tau$. This describes every collective channel on the diagonal inputs, with arbitrary noncommuting density outputs. All $q^N(x)>0$, so positivity puts every $\tau(x)$ on $H=\operatorname{supp}\omega$; use inverse powers only on $H$, of dimension $r\le D$. Conditional on the uniform original retained word $z$, the reference output is $\omega$ and the source output is the density $\omega_z=\mathbb E\tau(x)\prod_j(1+z_jf(x_j))$. Hence $c=\mathbb E_z\|\omega_z-\omega\|_1/2$, including arbitrary joint final tests on $A,R^N$. For $S\subseteq[N]$ put $f_S=\prod_{j\in S}f(x_j)$, $X_S=\mathbb E\tau f_S$. The functions $f_S/I_m^{|S|/2}$, including $f_\varnothing=1$, are orthonormal. Hilbert–Schmidt Bessel for $\tau\omega^{-1/2}$ gives
+
+$$
+\sum_{S\subseteq[N]}\frac{\|X_S\omega^{-1/2}\|_2^2}{I_m^{|S|}}
+\le\mathbb E\operatorname{Tr}(\omega^{-1}\tau^2)
+\le\operatorname{Tr}(\omega^{-1}\omega)=r.
+\tag{371.3}
+$$
+
+Indeed $\tau^2\le\tau$ and positive trace pairing justifies the second inequality without commutation. The empty coefficient is $\|\omega^{1/2}\|_2^2=1$. Since $I_m\le1/4$, the nonempty unweighted sum is at most $I_m(r-1)$. Expanding $\omega_z-\omega=\sum_{S\ne\varnothing}z_SX_S$ and using orthogonality of uniform signs therefore gives
+
+$$
+\mathbb E_z\|(\omega_z-\omega)\omega^{-1/2}\|_2^2\le I_m(r-1),\qquad
+\|\omega_z-\omega\|_1\le\|(\omega_z-\omega)\omega^{-1/2}\|_2\|\omega^{1/2}\|_2.
+\tag{371.4}
+$$
+
+Averaging and Cauchy–Schwarz prove (371.2)'s distance bound. Contraction and the triangle inequality give $t\le c+2\max_\theta d(KQ_\theta,P_\theta)$. The constant reverse preparing $(P_0+P_1)/2$ attains error $t/2$, proving the squeeze. The moment estimates (285.2), including the $O(S_m^{-1})$ centered third moment, apply to any $N_m\Delta_m\to\Lambda$: $N_m/S_m\to0$, the two log-likelihood means tend to $\mp\Lambda$, variances to $2\Lambda$, and the Lyapunov ratios vanish. Thus the same Neyman–Pearson calculation as §285 gives $t_m\to q_\Lambda$. The squeeze proves the uniform exact BINARY limit. Finally $I_m(D_m-1)\ge4[t_m-2\delta(T_m)]_+^2$ proves the dimension consequence. $\square$
+
+The full passed-through output has dimension at most $2^ND$, not $D$. A sequential environment-only memory with one final counted output induces such a $T$; no collective environmental processing escapes this bound. The compressed reference is $\omega\otimes I/2^N$, and its recomputed retained-partial-trace reference return is exactly $Q_0$. The midpoint upper uses an unrestricted JOINT reverse, not an environment-only or reference-exact reverse. Neither a continuum deficiency equality nor replacement of §286's per-copy $\Theta(m)$ order by a total-output order is asserted.
+

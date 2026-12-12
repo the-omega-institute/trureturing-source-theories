@@ -1,0 +1,13 @@
+## 371. One total collective environmental output for the multiscale physical pair
+
+We use exactly the physical family, both fixed marginals and actual partial-trace Petz return of §§281–286. For $x=(i,e)$, $1\le i\le m$, $e=\pm1$, set $S_m=\sum_{i=1}^m4^i$, $q(x)=4^i/(2S_m)$ and $f(x)=e2^{-i}$. In the actual retained $Z$ basis, $z=\pm1$,
+
+$$
+p_{m,u}(x,z)=\frac{q(x)}2(1+uzf(x)),\quad -1\le u\le1,\qquad
+\sigma_m=\rho_{m,0},\quad I_m=\mathbb E_q f^2=\frac m{S_m},\quad
+\Delta_m=\frac1{S_m}\sum_i4^ih(2^{-i}),\quad h(a)=\frac{(1+a)\log(1+a)+(1-a)\log(1-a)}2.
+\tag{371.1}
+$$
+
+Here $\rho_{m,u}$ is the diagonal density with law $p_{m,u}$. Summing over $z$ or $e$ gives the same environment law $q$ and retained state $I_R/2$ for every $u$. The reference Petz map for retained partial trace is $Y\mapsto\sigma_{E_m}\otimes Y$, so its genuine return on every member is $\sigma_m$. The loss $\Delta_m$ is the actual entropy loss for $u=1$, and $h(a)=a^2/2+O(a^4)$ gives $\Delta_m=I_m/2+O(S_m^{-1})$. Throughout $d(\alpha,\beta)=\|\alpha-\beta\|_1/2$. The physical SLD at $u=0$ is the diagonal score $zf(x)$, of information $I_m$; §282's $8k/S_m$ bound concerns one environment output of dimension $k$. The following $D$ instead counts one TOTAL environmental output across all copies, including every accessible classical record and auxiliary register.
+
