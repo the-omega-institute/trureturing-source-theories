@@ -1,0 +1,229 @@
+APPROVE
+
+Independent ordinary mathematical audit, 12 December 2026.
+The approval covers Lemma 3.1, Theorem 4.1, Corollary 4.2, the
+single-species estimate (5.2), and the scope witness in Section 6.
+No mathematical correction is required for these stated claims.
+
+Audited proof.txt SHA-256:
+48335737e4d0781d10b55d112b4995bb0a829c2b1f92a8d598bea2c198fb3c7f
+Audited replay.py SHA-256:
+27c6f4a43b3b1d04ea2e67cfdd8ec8d59622df0025e79c684cf9bfcdcbeff492
+Separately inspected adaptive-grid.txt SHA-256:
+cd46ed011788736a2efa25f60fbaca53734bbee859829be764c05d3fa779b852
+
+The shared repository was read at
+/Users/macstudio/omega/trureturing-source-theories,
+commit 27670b791901b9399bd7304529419775ffc4e8d9. Its HEAD matched
+that pin. Source reads used exact-commit git show/ls-tree with
+GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0. No remote access,
+repository modification, worktree creation or build was performed.
+The auditor did not edit proof.txt, replay.py or adaptive-grid.txt.
+The author updated local artifacts during the audit; the verdict is
+anchored to the final hashes above, not the earlier replay revision.
+
+1. Pinned precedence and the claimed missing inference
+
+The cited precedents have the roles stated in the proof. VI 486.2
+supplies actual marginal preservation, actual recomputation, DPI and
+supported zero-loss Petz equality. VI 521.1 is signed surplus
+accounting; VI 525.1 and XXIII 1221.2 give actual erased-tail entropy
+cancellation. XVIII 1076.1 already implements environmental spectral
+measurement of a controlled unitary, allowing coherent tau, and an
+exact joint decoder. Spectral measurement itself is inherited.
+
+XXIII 1202.1 already gives the real aligned-involution residual formula,
+including its constant branch, and sharp linear entropy payment.
+1206.1 is an exact fixed-head condition for one-flag surplus preservation.
+It does not prohibit a different map with several output flags from
+preserving a slightly lower strict threshold, as done here.
+
+IV 288 requires a common two-sided reference chart. XVI 1022 and
+XXIII 1216--1222 have the specified diagonal-reference or diagonal-tail
+hypotheses. XXIII 1223 retains nonvanishing source/root coherence
+charges, and 1224 pays source coherence at a diagonal reference.
+None of these inspected statements supplies Lemma 3.1 for unrestricted
+complex equatorial reference coordinates at fixed difference.
+
+Additional close precedents are Base 15.1 (exact qubit pooling and
+root concavity), XVIII 1081.4 (a concave phase envelope on a specified
+equatorial slice), and XIX 1104--1107 (physical phase-law envelopes
+and full-source coefficients). These are useful additional citations,
+but their optimization over original laws does not construct the
+present same-input grouping. In particular XIX 1104 expressly
+distinguishes phase-law attainment from compression of a prescribed
+law. Searches across all 24 pinned Ordinary Petz volumes, followed by
+the relevant reads, support the proof's scoped distinction. This is
+not an external-priority or exhaustive literature determination.
+
+The distinct step is fixed-difference concavity of the indefinite
+residual branch, followed by a difference-only partition paid from
+the actual erased entropy. Neither exact spectral measurement nor
+the aligned scalar formula should be presented as a new discovery.
+
+2. Genuine channel, marginals and entropy floor
+
+For one species the upper-right operator block is a tau V*/2.
+Tracing against a spectral projection Pi_l gives a conjugate(xi_l)
+Tr(tau Pi_l)/2. This identity needs no commutation of tau with Pi_l.
+Every measured output block has the displayed common mass p_i and
+parameters a_i,b_i. Commutation of W with the actual diagonal L
+proves the original residual tensor factorization. Rotating both
+parameters by the same phase preserves its norm. Thus fine spectral
+measurement preserves e and joint relative entropy exactly here.
+
+The final Kraus operators |f(i)><u|, together with head inclusion,
+have adjoint products summing to I_E. They define one environmental
+CPTP map on every operator, identical for both labels. No retained
+unitary used for analysis is an implemented operation. Partial trace
+therefore preserves the original P,Q and hence the original L.
+
+For each grouped flag the actual source/reference blocks are
+p_G A(a_bar), p_G A(b_bar). Its return is exactly
+p_G sqrt(A(b_bar)) L sqrt(A(b_bar)). The proof never substitutes
+T(Y) for this expression. The unchanged head residual cancels.
+
+Aggregate retained equality (2.2) is essential. It makes the erased
+tail pair R_t,R_t, with zero relative entropy even when R_t is
+coherent. Matching species masses cancel their logarithms. Hence
+Delta = Delta_0 + sum_j theta_j D(A(a_j)||A(b_j)), exactly.
+Delta_0 >= 0 follows from DPI on the full normalized erased pair;
+it is not an unjustified head-only entropy inequality. Pinsker gives
+sum_i p_i |d_i|^2 <= 2(Delta-Delta_0) <= 2 Delta.
+There is no imposed positive entropy floor: arbitrarily small
+positive Delta is allowed. Delta=0 is outside Theorem 4.1's stated
+quantifier and is not used to divide by zero. Pure references with
+finite entropy, singular P, and L=I cause no missing support step.
+
+3. Exact two-by-two return, concavity and branch separation
+
+Independently, put B=A(b), t=sqrt(1-|b|^2), and Z=diag(1,-1).
+The positive root is (B+t I/2)/sqrt(1+t), and direct multiplication
+gives sqrt(B) Z sqrt(B)=t Z/2. For L=mI-zZ the genuine return is
+mB-z t Z/2. The residual has trace 1-m=c/2 and vector length
+sqrt(|a-mb|^2+z^2(1-|b|^2)). Its eigenvalues are
+((1-m) +/- vector_length)/2, so its unhalved norm is the maximum
+of C=|c|/2 and that vector length. In particular a conditional
+return has trace m, not necessarily one; the floor C is necessary.
+
+Expansion gives (3.1) with coefficient -alpha beta on |b|^2.
+For any fixed complex d, including unphysical comparison a=b+d,
+f_d(b)=|d+c b/2|^2+z^2(1-|b|^2) is nonnegative on the whole disk.
+It is concave there because alpha beta>=0. Increasing concavity
+of the square root therefore proves concavity of sqrt(f_d).
+Its displayed Euclidean-vector representation proves the claimed
+unit Lipschitz bound in d without any reference spectral denominator.
+
+Replacing d_i by its group mean and then applying Jensen has exactly
+the sign used in (3.2). The maximum of a constant and a concave
+function need not be concave; the proof correctly avoids that false
+inference by separating constant-branch inputs. Those inputs have
+average norm C and every actual grouped output has norm at least C.
+Ties, branch crossings at the output, and nonpositive virtual source
+comparisons are consequently all covered.
+
+4. Radius bins, phase bins and constants
+
+Theorem 4.1 uses a square grid, not logarithmic radius bins. Its
+diameter is epsilon sqrt(Delta). Each coordinate needs at most
+ceil(2 sqrt(2) R/epsilon)+1 cells, which is the stated
+ceil(32 sqrt(2)/a_*^2)+1. The two extra flags pay for constant
+inputs and large-difference inputs. The latter cost at most
+2 sum_out p_i |d_i| <= 4 sqrt(Delta)/R. Thus
+epsilon+4/R = a_*/2+a_*/2 = a_* exactly. The cap O(a_*^-4)
+and its strict-margin consequence O(eta^-4) are valid sufficient
+bounds. No optimality or sharp dimension exponent is established.
+
+The separate adaptive-grid.txt gives a valid stronger sufficient
+O(a^-2) cap, for 0<a<=1, using dyadic annuli of d/sqrt(Delta).
+It is not part of proof.txt's claimed Theorem 4.1. Its three error
+budgets are a/6, a/3 and a/2. The mean may leave an annulus but
+stays in its grid cell, which is all the proof needs. With
+J=ceil(log_2(8/a)), an explicit safe count is
+
+  2 + (ceil(12 sqrt(2)/a)+2)^2
+    + sum_(j=0)^(J-1) (ceil(24 sqrt(2)/(a 2^j))+2)^2
+  <= 3648/a^2 + 18J + 20.
+
+Thus logarithmically many radial shells introduce no loss-scale
+floor and no extra logarithmic factor in the asymptotic cap.
+
+For one species, each arc mean has modulus r>=cos(pi/M), including
+M=2. A zero mean requires no chosen phase; its output is simply A(0).
+When q<=0 radial shrinkage cannot lower the residual. When q>0,
+z>=C makes both vector branches active. Rationalization and
+q<=d^2+2zd give precisely (5.1), with coefficient one. Summing
+the true masses and using theta d^2<=2 Delta yields
+sqrt(2 theta) sin^2(pi/M) sqrt(Delta), with no missing factor two.
+The inverse-square phase rate gives M=O(eta^-1/2). These constants
+are justified; a fixed-M optimal channel or sharp cap is not claimed.
+The sharp one-flag constant and threshold in 1202/1206 retain their
+different scope and are neither contradicted nor reproved as new.
+
+5. Single species, strict transfer and scope witness
+
+The single-species calculation permits complex a,b and coherent tau.
+It only uses a common phase scaling within each output arc, so its
+argument cannot be silently applied across different species.
+
+For 0<a_*<delta_eta the lower bound on e_T is strictly greater
+than sqrt((6+eta/2)Delta), hence also greater than
+sqrt((6+eta/2)Delta_T). Supported Petz equality at Delta_T=0
+would force e_T=0, a contradiction. Positivity of the denominator
+is proved before taking the score. The same reasoning applies to
+the single-species bound and the separate annular improvement.
+
+The Section 6 witness has actual P=I/2-tZ, Q=I/2 and L=I-2tZ.
+Its entropy is exactly the stated difference of binary functions,
+with quadratic coefficient 2 theta/(1-theta). Its source-pinch
+norm is theta |b| independently of t. It therefore really can
+violate the sufficient 1223.3 budget while the present grouping
+has nonpositive residual loss. Erasure raises its residual at
+unchanged entropy; the erased pair is classical, so the witness
+is below six as stated. It does not supply a strict seed.
+
+The retained-qubit condition, common reducing species split,
+matching weights and spectators, equatorial form in the actual
+L basis, and aggregate retained equality are substantive hypotheses.
+The unrestricted coherent head remains charged by r. Neither a
+head cap depending only on eta, an above-six seed, nor bidirectional
+product-experiment simulation follows. The proof preserves these
+scope boundaries and leaves XXII 1183.1 open.
+
+6. Independent replay and artifact verification
+
+I ran /opt/homebrew/bin/python3.12 -B replay.py directly, without
+editing it or using the saved result as evidence of execution.
+The audited revision exited 0: PASS, 31 exact symbolic/rational
+checks and 2369 finite high-precision checks at 90 decimal digits
+(Python 3.12.13, SymPy 1.14.0, mpmath 1.3.0).
+
+I also independently verified the symbolic root square and
+Z-congruence by polynomial reduction modulo
+t^2+Re(b)^2+Im(b)^2-1, and checked the strict constant branch
+with exact rationals. The current L=diag(9/10,5) floor fixtures
+give vector_length^2-C^2 = -53/200 and -269/2500. An earlier
+replay revision used 1/20 instead of 9/10 and failed this check;
+the externally corrected current file passes without intervention
+by this auditor. That earlier failure is not a current blocker.
+
+The full physical fixture recomputes actual input/output marginals,
+likelihood and roots, with noncommuting base and retained pairs
+and a spectator not commuting with its measured unitary. It gives
+Delta=0.078619941734368550153926616762229492 and
+Delta_T=0.043530098764339379770953193846701676;
+e=0.15045853393893174695604137098148981 and
+e_T=0.12818701022996727347550016905151983.
+Its original score is approximately 0.2879393, not above six.
+
+The receipt appeared during the audit and its listed proof, replay
+and saved-result hashes were checked against the actual artifacts.
+There is no outstanding missing-receipt correction in this verdict.
+Exact checks certify their finite algebraic assertions; the other
+checks are numerical diagnostics, not outward interval certificates
+or proofs of universal quantifiers. Universal claims above were
+checked analytically. This is ordinary mathematical approval and
+does not assert Lean/kernel or official acceptance.
+
+Only audit.txt was created by the auditor. No temporary tree,
+download, build product or additional report needs cleanup.

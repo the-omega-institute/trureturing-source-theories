@@ -1,0 +1,28 @@
+## 1226. Coherent equatorial controlled species at the actual likelihood
+
+This appendix extends §§1221–1225 in a specific retained-coherent class. All spaces are finite, logarithms natural, norms unhalved and inverse powers supported. For the actual normalized pair set
+
+$$
+P=\operatorname{Tr}_E\rho,\quad Q=\operatorname{Tr}_E\sigma>0,\quad L=Q^{-1/2}PQ^{-1/2},\quad Y=\sqrt\sigma(L\otimes I)\sqrt\sigma,\quad e=\|\rho-Y\|_1,\quad \Delta=D(\rho\Vert\sigma)-D(P\Vert Q)<\infty.
+$$
+
+The retained space is a qubit. In an eigenbasis of this actual $L$, either $L=I$, or $L=\operatorname{diag}(1-\alpha,1+\beta)$ with $0<\alpha\le1$, $\beta>0$: faithfulness of $Q$ and $\operatorname{Tr}QL=1$ force any nonconstant spectrum to straddle one. Put $c=\alpha-\beta$, $g=\alpha+\beta$, $z=g/2$, $k=\alpha\beta$, $m=1-c/2$, $C=|c|/2$. For $L=I$ put $\alpha=\beta=c=g=z=k=C=0$, $m=1$. A singular $P$ is allowed.
+
+Write $A(w)=\frac12\left(\begin{smallmatrix}1&w\\\overline w&1\end{smallmatrix}\right)$. The physical hypothesis is a common reducing environmental split $E=E_h\oplus\bigoplus_j E_j$, $r=\dim E_h$, with
+
+$$
+\begin{aligned}
+\rho&=A_h\oplus\bigoplus_j\theta_j U_j,&\sigma&=B_h\oplus\bigoplus_j\theta_j S_j,\\
+U_j&=W_j(A(a_j)\otimes\tau_j)W_j^*,&S_j&=W_j(A(b_j)\otimes\tau_j)W_j^*,\qquad W_j=\operatorname{diag}(I,V_j).
+\end{aligned}
+$$
+
+Here $\theta_j>0$, $\Theta=\sum_j\theta_j\le1$, $|a_j|,|b_j|\le1$, $\tau_j$ is any environmental density, $V_j$ any environmental unitary, and $D(A(a_j)\Vert A(b_j))<\infty$. The arbitrary supported head pair has equal trace $1-\Theta$ and finite relative entropy; a zero head may be omitted. No commutation of $\tau_j,V_j$, reference spectral floor, or species-count bound is assumed. This representation must hold in the true $L$ basis computed from the entire pair, not from a tail or virtual pair. Assume exactly equal aggregate retained tail matrices:
+
+$$
+\operatorname{Tr}_{E_t}\bigoplus_j\theta_j U_j=\operatorname{Tr}_{E_t}\bigoplus_j\theta_j S_j=R_t,
+\qquad \sum_j\theta_j(a_j-b_j)\operatorname{Tr}(\tau_j V_j^*)=0.
+$$
+
+The diagonal of $R_t$ is $\Theta/2$; it can have retained coherence. The source and reference species can be noncommuting. Diagonalizing $L$ or conjugating a retained qubit below is only analysis, never an allowed retained encoding operation.
+

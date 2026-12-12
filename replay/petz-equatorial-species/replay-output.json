@@ -1,0 +1,71 @@
+{
+  "checks": {
+    "exact": 31,
+    "high_precision": 2369
+  },
+  "exact_fixture": {
+    "L": "Matrix([[1/2, 0], [0, 5/4]])",
+    "P": "Matrix([[13/60, 19/60], [19/60, 47/60]])",
+    "Q": "Matrix([[1/3, 1/3], [1/3, 2/3]])",
+    "environment_dimensions": [
+      5,
+      3
+    ],
+    "head_determinants": [
+      "79/3600",
+      "229/3600"
+    ],
+    "reference_coherence": "6/11 + 6*I/11",
+    "retained_and_base_pairs_noncommuting": true,
+    "source_coherence": "16/21 - 8*I/21",
+    "spectator_does_not_commute_with_measured_unitary": true
+  },
+  "generic_branch_counts": {
+    "constant": 5,
+    "indefinite": 1075
+  },
+  "high_precision_fixture": {
+    "above_six_seed": false,
+    "compressed_gap": "0.043530098764339379770953193846701676",
+    "compressed_residual": "0.12818701022996727347550016905151983",
+    "compressed_score": "0.37748385733411298623622202429309099",
+    "erased_gap": "0.018091135286902563840824971122382765",
+    "original_gap": "0.078619941734368550153926616762229492",
+    "original_residual": "0.15045853393893174695604137098148981",
+    "original_score": "0.28793929295366827165549664732477175",
+    "tail_entropy": "0.60528806447465986313101645639846727"
+  },
+  "limitations": [
+    "Finite replay is not a proof of universal quantifiers.",
+    "High-precision inequalities are diagnostic, not outward interval certificates.",
+    "No arbitrary-head cap or bidirectional experiment theorem is claimed.",
+    "No Lean/kernel verification or independent audit was performed."
+  ],
+  "mpmath": "1.3.0",
+  "partition_checks": [
+    {
+      "accuracy": "0.7",
+      "budget": "0.149041530759115326796314",
+      "cap": 8838,
+      "compressed_gap": "0.0453107166326753163576697",
+      "has_outlier": false,
+      "original_gap": "0.045333424267388408327758",
+      "signed_residual_loss": "-0.0000546423114922636211774621",
+      "tail_flags": 77
+    },
+    {
+      "accuracy": "8.0",
+      "budget": "1.70333178010417516338645",
+      "cap": 6,
+      "compressed_gap": "0.018091135286902563840825",
+      "has_outlier": true,
+      "original_gap": "0.045333424267388408327758",
+      "signed_residual_loss": "0.032228264102972913959168",
+      "tail_flags": 2
+    }
+  ],
+  "precision_decimal_digits": 90,
+  "python": "3.12.13",
+  "status": "PASS",
+  "sympy": "1.14.0"
+}

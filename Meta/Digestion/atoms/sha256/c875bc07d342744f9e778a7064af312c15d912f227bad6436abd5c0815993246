@@ -1,0 +1,11 @@
+**proposition 1226.1 (true entropy budget and physical spectral flags).** Erase the entire tail to one environmental flag, leaving the head and the common tail matrix $R_t$. If its actual marginal loss is $\Delta_0$, then
+
+$$
+\Delta=\Delta_0+\sum_j\theta_jD(A(a_j)\Vert A(b_j)),\qquad
+\sum_j\theta_j|a_j-b_j|^2\le2(\Delta-\Delta_0)\le2\Delta.
+$$
+
+For $V_j=\sum_l\xi_{jl}\Pi_{jl}$, environmental spectral measurement with output flags $(j,l)$ gives tail weights $p_{jl}=\theta_j\operatorname{Tr}(\tau_j\Pi_{jl})$ and equatorial coordinates $a_{jl}=a_j\overline{\xi}_{jl}$, $b_{jl}=b_j\overline{\xi}_{jl}$. Zero-weight flags are omitted. This actual CPTP map preserves $P,Q,e,\Delta$ exactly.
+
+Proof. Product/unitary and direct-sum entropy identities cancel the matching species weights before erasure; the erased tail contributes $D(R_t\Vert R_t)=0$. Full-output DPI gives $\Delta_0\ge0$. There is no head-only DPI at the global marginals and no missing mass logarithm. Natural-log Pinsker and $\|A(a)-A(b)\|_1=|a-b|$ give the second statement. Measurement traces the actual off-diagonal block $\tau_jV_j^*$; no reduction of $\tau_j$ by $\Pi_{jl}$ is needed. Since $W_j$ commutes with $L\otimes I$, the original species residual is the unitary image of $(A(a_j)-\sqrt{A(b_j)}L\sqrt{A(b_j)})\otimes\tau_j$. Every measured flag has its same normalized norm by diagonal retained phase conjugation commuting with $L$. Weighted direct-sum norms thus preserve $e$. The same product and phase-conjugation identities preserve joint relative entropy; environmental trace preservation preserves the true marginals. This is the commuting-$L$ specialization of XVIII §1076.1's exact spectral measurement. $\square$
+

@@ -1,0 +1,24 @@
+**lemma 1227.1 (signed grouping at fixed difference).** For $|a|,|b|\le1$, $d=a-b$, define the actual fixed-$L$ residual
+
+$$
+v(a,b)=\|A(a)-\sqrt{A(b)}L\sqrt{A(b)}\|_1
+=\max\{C,\sqrt{f_d(b)}\},\qquad
+f_d(b)=z^2+|d|^2+c\operatorname{Re}(d\overline b)-k|b|^2.
+$$
+
+For any fixed complex $d$, $b\mapsto\sqrt{f_d(b)}$ is concave on the closed unit disk and is 1-Lipschitz in $d$. Consequently for probabilities $q_i$, means $\bar a,\bar b,\bar d$, a group entirely on the vector branch satisfies
+
+$$
+\sum_iq_i v(a_i,b_i)-v(\bar a,\bar b)\le\sum_iq_i|d_i-\bar d|.
+$$
+
+A group entirely on the constant branch $v=C$ has signed loss at most zero. Assign ties to that branch.
+
+Proof. With $L=mI-zZ$, root calculus gives the transverse return coordinate $mb$ and its $Z$ coefficient $-z\sqrt{1-|b|^2}$. The scalar residual alternative is $|1-m|=C$. Expanding its vector length gives the formula since $c^2/4-z^2=-k$. Equivalently
+
+$$
+f_d(b)=|d+(c/2)b|^2+z^2(1-|b|^2)\ge0.
+$$
+
+The quadratic is concave in the two real coordinates of $b$, because $k\ge0$, and square root preserves concavity of a nonnegative concave function. Its displayed Euclidean-vector representation proves the Lipschitz statement, even when $b+d$ would not be a density. Replace each $d_i$ by $\bar d$ in the vector branch, pay $|d_i-\bar d|$, and apply Jensen. The output norm dominates its vector length. On the constant branch its norm is always at least $C$. All root identities extend to pure references by continuity. The favorable reference variation is signed; an absolute reference-root perturbation would lose this inference. $\square$
+

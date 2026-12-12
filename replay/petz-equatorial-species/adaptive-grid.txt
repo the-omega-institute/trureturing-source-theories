@@ -1,0 +1,58 @@
+A quadratic dimension bound for genuine coherent equatorial species
+
+Assume the physical input and the signed residual concavity in
+proof.txt, in particular the common reducing environment species,
+equal aggregate retained source and reference tail marginals, and
+the equatorial condition in the actual likelihood eigenbasis. Write
+p_i for the measured fine-flag probabilities and d_i for their
+complex source-minus-reference equatorial coordinate. Then the true
+loss satisfies sum p_i |d_i|^2 <= 2 Delta. On an indefinite-branch
+group G the proven signed concavity bounds the loss of the genuine
+ordinary benchmark by sum_(i in G) p_i |d_i - d_G|, where d_G is
+their mean. A group of constant-branch flags pays zero.
+
+For 0<a<=1 and 0<Delta<infinity there is a single physical
+environmental CPTP compressor with tail cap O(a^-2) and
+e-e_C<=a sqrt(Delta). The actual head is kept; both retained
+marginals are fixed, Delta_C<=Delta and the ordinary output
+benchmark is recomputed. The constant in O(a^-2) is absolute.
+In particular the strict-score transfer to 6+eta/2 uses
+O(eta^-2) added tail dimension as eta tends to zero.
+
+Set x_i=d_i/sqrt(Delta), so sum p_i |x_i|^2<=2. Put all constant-branch
+flags in one output sector. Choose J as the least integer with
+2^J>=8/a, and put the indefinite-branch flags with |x_i|>=2^J in
+one outlier sector. Their cost in normalized units is at most
+2 sum p_i |x_i|<=4/2^J<=a/2 by the second-moment bound.
+
+Partition the indefinite flags with |x_i|<1 by a square grid of
+side (a/6)/sqrt(2). Each cell has diameter a/6 and the total
+normalized loss is at most a/6, since the tail mass is at most one.
+For each annulus 2^j<=|x_i|<2^(j+1) for 0<=j<J, use its own
+square grid of side (a/6) 2^(2j)/sqrt(2). The mean of a group
+lies within the cell's closure, even if it is outside the annulus.
+Each normalized loss in this annulus is at most
+  (a/6) sum_(i in annulus) p_i 2^(2j).
+Summing over annuli bounds their total cost by
+(a/6) sum p_i |x_i|^2 <=a/3. The total is at most a.
+
+The inner disc meets at most (ceil(12 sqrt(2)/a)+2)^2 cells.
+Annulus j fits inside a square of side 2^(j+2). It meets at most
+  (ceil(24 sqrt(2)/(a 2^j))+2)^2
+grid cells. Use (x+3)^2<=2x^2+18, then sum the geometric series
+sum_j 2^(-2j) and bound J=O(log(1/a))=O(a^-2).
+This gives an absolute O(a^-2) total cap, with the outlier and
+constant sectors included. Each group is a deterministic partition
+of the original measured flags. The same Kraus grouping of proof.txt
+implements it on both actual input labels, so it is a physical
+channel on all environment operators. Since the head is preserved
+exactly the normalized summed loss bounds e-e_C.
+
+For eta>0 take a=min(1,(sqrt(6+eta)-sqrt(6+eta/2))/2). The actual strict
+input margin implies e_C>sqrt((6+eta/2) Delta)>=sqrt((6+eta/2) Delta_C).
+Supported equality at Delta_C=0 implies e_C=0, so the output score
+is defined and strict. The grid uses the actual finite loss and
+does not introduce a bound on the number of species, their spectral
+floors, the reference coherence, or the tail mass. The reinforced
+dimension estimate depends on the signed concavity and second
+moment from the underlying coherent equatorial species theorem.

@@ -1,0 +1,17 @@
+**theorem 1228.1 (coherent equatorial species compressor).** Every pair of §1226 with $0<\Delta<\infty$ and every $a>0$ admit one head-preserving environmental CPTP map $T$ with
+
+$$
+P_T=P,\quad Q_T=Q,\quad 0\le\Delta_T\le\Delta,\quad e-e_T\le a\sqrt\Delta,\quad \dim E'_t\le 2+(\lceil32\sqrt2/a^2\rceil+1)^2.
+$$
+
+Here $e_T$ is computed from $Y_T=\sqrt{\sigma_T}(L\otimes I)\sqrt{\sigma_T}$, not from $T(Y)$. The total dimension is $r+\dim E'_t$.
+
+Proof. After Proposition 1226.1, $\sum_i p_i|d_i|^2\le2\Delta$, $\sum_i p_i=\Theta\le1$. Put constant-branch flags into one sector. On the vector branch put $|d_i|>R\sqrt\Delta$, $R=8/a$, into one outlier sector. Partition the remaining difference square into half-open cells of side $a\sqrt\Delta/(2\sqrt2)$ with closed outer endpoints. There are at most $(\lceil32\sqrt2/a^2\rceil+1)^2$ cells. Each costs at most its diameter times its probability, hence in total $(a/2)\sqrt\Delta$. The outlier cost is at most
+
+$$
+\sum_Gp_i|d_i-\bar d_G|\le2\sum_Gp_i|d_i|
+\le\frac{2}{R\sqrt\Delta}\sum_Gp_i|d_i|^2\le\frac4R\sqrt\Delta.
+$$
+
+Lemma 1227.1 gives zero cost for the constant sector. For any group the physical output is $p_GA(\bar a_G),p_GA(\bar b_G)$, whose actual return is $p_G\sqrt{A(\bar b_G)}L\sqrt{A(\bar b_G)}$. The lemma therefore applies to the recomputed output. Explicit Kraus operators are $|f(j,l)\rangle\langle u|$ for orthonormal $u$ in each original spectral subspace $\Pi_{jl}$, together with the head inclusion composed with its projection. Their adjoint products sum to $I_E$. This defines one map on all environmental operators, including coherences, and acts identically on both unknown labels. Its actual head residual cancels; trace preservation fixes $P,Q$ and full DPI gives the loss bounds. $\square$
+

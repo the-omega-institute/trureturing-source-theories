@@ -1,0 +1,21 @@
+**theorem 1229.1 (single-species cap).** If §1226 has a single species of weight $\theta$, one physical environmental arc measurement, for every integer $M\ge2$, keeps the actual head and marginals and satisfies
+
+$$
+\dim E'_t\le M,\qquad 0\le\Delta_T\le\Delta,\qquad
+ e-e_T\le\theta\sin^2(\pi/M)|a-b|\le\sqrt{2\theta}\sin^2(\pi/M)\sqrt\Delta.
+$$
+
+Thus $\sqrt2\sin^2(\pi/M)<\delta_\eta$ gives Corollary 1228.3's strict transfer with total dimension $r+M$, and $M=O(\eta^{-1/2})$. This is a proved cap order, not a dimension lower bound or an optimality assertion among all encoders.
+
+Proof. Divide the unit circle into $M$ arcs of width $2\pi/M$ and measure the sums of the actual spectral projections of $V$ in each arc. Its weighted phase mean has modulus $s\ge\cos(\pi/M)$, and each nonempty output has shapes $A(sa),A(sb)$ up to a diagonal retained phase used only in calculation. Let $d=|a-b|$ and $q=d^2+c\operatorname{Re}((a-b)\overline b)-k|b|^2$. Lemma 1227.1 gives $v(a,b)=\max(C,\sqrt{z^2+q})$ and $v(sa,sb)=\max(C,\sqrt{z^2+s^2q})$. If $q\le0$ the signed loss is nonpositive. If $q>0$, both vector branches dominate $C$ since $z\ge C$; moreover $q\le d^2+2zd$. Hence
+
+$$
+\begin{aligned}
+v(a,b)-v(sa,sb)
+&=\frac{(1-s^2)q}{\sqrt{z^2+q}+\sqrt{z^2+s^2q}}\\
+&\le(1-s^2)(\sqrt{z^2+q}-z)\le(1-s^2)d.
+\end{aligned}
+$$
+
+The bound includes $z=0$ without division by likelihood or reference eigenvalues. Sum the arc weights, use $1-s^2\le\sin^2(\pi/M)$, and apply $\theta d^2\le2\Delta$ from Proposition 1226.1. The map is environmental on all operators; DPI concerns its true output. No likelihood separation or one-flag fixed-head surplus hypothesis such as §1206.1 is needed. $\square$
+

@@ -1,0 +1,3 @@
+APPROVE. Audit saved to [audit.txt](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-head-and-controllers/petz/audit.txt).
+
+Pinned precedence and the stated proofs checked. Independent replay passed 31 exact and 2,369 high-precision checks. No mathematical correction required. Draft and repository unchanged; no remote access, worktrees or builds.
