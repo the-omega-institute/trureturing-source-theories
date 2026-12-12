@@ -1,0 +1,470 @@
+**theorem 72.1 (clean-fibre minimax under four static substitutions).** On either gain-four mask with a certified-clean retained transcript, the exact minimax curve at extra hard caps $h=1,\dots,29$ is the four-error hypergeometric majority risk. The sharp zero-error additional cap is nine, or one for certified-clean supplementary readings. This determines higher Bockstein, full gain, full current and ambient Hodge response on the same physical fibre.
+
+Proof.
+
+```text
+EXACT PHYSICAL SUPPLEMENTS ON THE TWO GAIN-FOUR ERASURE FIBRES
+12 December 2026. Ordinary mathematics and a finite integer certificate.
+
+Result in brief. On each of the two original 29-edge gain-four circuits,
+the clean-retained-coordinate fibre is exactly a one-parameter repetition
+experiment on 29 DISTINCT original coordinates. With four static
+substitutions, its exact private-randomized minimax error at additional
+hard caps h=0,...,9 for beta_8 is
+
+  1/2, 4/29, 4/29, 11/261, 11/261, 35/3393, 35/3393,
+  5/3393, 5/3393, 0.                                      (A)
+
+It stays zero for larger caps. The same values for h>=1 hold for every
+nonconstant higher coefficient-Bockstein target, full gain, full current,
+and the entire original modular Hodge response on these fibres. One
+certified-clean original cycle edge is necessary and sufficient without
+substitutions; nine fresh cycle edges are necessary and sufficient with
+four. Adaptivity does not improve (A). This is a conditional supplementary
+observation theorem on the original graph, NOT a global minimax solution
+for arbitrary corrupted prefixes. A four-error counterexample below proves
+why the word 'clean' cannot be dropped. Actual ambient abelian Wilson data
+and supported CSS labels do not supply the missing coefficient.
+
+1. Stable sources, authorship, and the previous scopes
+
+All repository payloads were read by read-only `git show` from
+/Users/macstudio/omega/trureturing-source-theories at the single pin
+
+  64a3bf182934ba0ba41462e7a3361569f859be33.
+
+Full payload SHA-256 hashes and local snapshots are in source-receipt.json.
+The mathematical sources used here are:
+
+M: docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS.md
+   SHA-256 474937a9343222180168a826ffcc479e86db0c1050de3de7e0723675a7a30717
+C: docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_I.md
+   SHA-256 5f5bb5ddfad7991a1a16fde6fb14ba6f318c7439edd79db64f496cc4a0c90aa4
+D: docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_II.md
+   SHA-256 9c864a186486bf321b49579be5092a431a6fae1b7235d92fd5d23208b420dc18
+O: docs/develop/theory/SMITH_CSS_PERMUTATION_COCYCLE_OBSTRUCTION.md
+   SHA-256 99e17f4d4d24c9aa7b60b27b522335aa4ceed1538c6d49e5e12bd2ed44cc08e5
+
+M's provenance credits the December 1 shared-edge-smith-proof, the earlier
+mask-vertex-cover-arbitrary-errors construction, and
+masked-integral-css-holonomy-20261123. The four-error causal witnesses and
+local certificates are credited there to mask-adaptive-four-errors and
+mask-four-short-cycle-decision; M §§7-8 include the triangle continuation.
+I also read the exact archived long-cycle/four-error and bare-triangle
+proofs and O's actual nonabelian/CSS supplement and its audit at this pin;
+their bytes and identities are retained in the receipt. The earlier
+four-error source initially proved long-girth/forest cap 10m+5; its triangle
+successor proves cap 35 on one triangle, and M Theorem 7.1 gives cap 55 on
+the shared pair for odd p, k>=2, for gain and marked-class tasks. These are
+antecedents, not new results of this attempt.
+
+C §§57,59 have already closed the unrestricted four-substitution full-
+current cap (56 on the bare mask and its stated forest extension). C
+§§55,61,63 concern the prescribed nonconserved 48-prefix, with additional
+caps eleven for current, four for the supported label, and four or ten
+for the appropriate coefficient-Bockstein precision. D §§65,67 give
+fixed-world positive-error lower bounds, not exact global minimax values.
+In particular (A) neither replaces those fibres nor sharpens their bounds.
+
+D §§69-71 prove the two gain-four erasure patterns, the 1,566-circuit
+classification, exact erasure reliability, and actual CSS erasure
+correctability. Their original experiment has known erasure flags and
+CLEAN retained replies. It does not promise correction of four unknown
+substitutions on the retained replies. The exact pinned finite checker
+in D §71 was extracted without modification and run as
+prior-separation-replay.py: PASS, including both maximal gain-four
+patterns, their 29-edge sizes, and the full finite circuit census.
+
+O Theorem 25.1 concerns equality of actual pure-A5 flat-cochain sets before
+and after a specified face addition. Its cyclic supplement has a conductor
+condition and a minimum 5p^t only among faithful TRANSITIVE permutation
+displays of A5 x C_(p^t). O §30 distinguishes scalar CONNECTION heat,
+oriented Wilson observations on an unknown cycle, and physical additive
+current replies. Its one-query Wilson cap is for an additional supplied
+aggregate observable. Its primitive character on the original mask sees
+p^(k-1)H, not the unscaled H. These qualifications matter below.
+
+The inspected source notices credit The Omega Institute and the antecedent
+source authors, retaining their declared CC-BY-4.0 attribution. No named
+human author is inferred from an agent name or file owner. This attempt
+claims only the deductions proved in §§3-7 below; it does not claim
+authorship of the geometry, CSS realization, finite circuit classification,
+or the classical repetition-testing method. No literature-wide novelty,
+new independent review, Lean verification, or official acceptance is
+claimed.
+
+The four exact source-ID metadata records were also read at the same pin:
+Meta/Digestion/backfill/<source-id>/source.toml, for the four source IDs
+corresponding to M,C,D,O. They identify the expected paths and generic-v1
+atomizer and have no individual-author field. Their authenticated bytes
+are retained; attribution above follows the manuscripts' own notices.
+
+2. Literal geometry and ambient targets
+
+Keep D §69's chosen actual scalar realization X of M §30.2, at p=2,
+k>=3. All its original simplices, integer B_1,B_2, off-mask survivor u,
+conductances, and fixed flat A5 connection remain unchanged. The retained
+antecedents on this X are
+
+  H_1(X;Z)=Z/2^k[u],        i_*[z]=2^(k-1)H(z)[u],
+  B_2 F=2^k u,             H(z)=sum_e(U_e+Q_e).           (2.1)
+
+Here F uses ORIGINAL triangles and i is zero extension of mask currents.
+The actual coefficient target is
+
+  beta_(2^j)((H(z) mod 2^j)[F mod 2^j])
+       =2^(k-j)H(z)[u],         1<=j<=k.                 (2.2)
+
+This is a coefficient connecting map. It is not the supported inclusion
+i_* and not an asserted new spectral-sequence differential.
+
+The source rows are ab,ac,cb,ad,db. Each has internally private upper U,P
+and lower L,Q paths of lengths 4,5,4,5. There is ONE lower-to-upper vertical
+V_v at each of a,b,c,d. Thus G has 78 vertices and 94 original edges, with
+cycle rank 17 and the original bounded source degree. Its equations are
+
+  T=U+P+L+Q,     DT=0,     V=-D(U+P),     H=sum(U+Q).   (2.3)
+
+The two specific contracted erased patterns are
+
+  C1={P_ab,L_ab,Q_ac,U_cb,U_ad,Q_db,V_c,V_d},
+  C2={P_ab,L_ab,U_ac,Q_cb,Q_ad,U_db,V_c,V_d}.             (2.4)
+
+Each expands to a single simple physical circuit of length 29. Orient its
+integral unit circulation c_i so H(c_i)=+4. Its 29 nonzero physical
+coefficients are +1 or -1, with its actual shared verticals included.
+The geometry certificate in replay.py lists every sign and position,
+checks boundary zero, gain four, connectedness and cycle rank one.
+
+One may take E to be exactly the 29 physical edges of C_i. More generally
+E can be ANY of the physical erasure sets with contracted erased graph
+C_i in D §69: the six specified paths are completely erased, every other
+path is incomplete, V_c,V_d are erased and V_a,V_b retained. The extra
+partial erased paths are trees, possibly with components disjoint from
+the circuit. They create no additional erased circulations.
+
+3. Exact clean fibre and actual supplementary observations
+
+Let R=Z/2^k. Fix ANY legal clean retained transcript b on G\E. Its
+cleanliness is a hypothesis supplied by the erasure experiment, not an
+inference from agreement of untrusted replies. Choose any mask residue
+circulation z0 extending b. Such a completion exists by legality and can
+be found by the original incidence equations. It has an integral lift by
+M's graph-circuit lifting argument; the same holds for every completion.
+
+LEMMA 1. The entire compatible residue-current set is exactly
+
+             z0 + alpha c_i,            alpha in R.     (3.1)
+
+Proof. A difference vanishes outside E and is a residue circulation on its
+erased subgraph. Delete the leaves of every attached tree and of every
+tree component. Conservation forces the current on every such edge to
+zero over R, without division. On the remaining simple circuit each
+successive coefficient equals the preceding one after its known sign
+normalization. Thus the difference is alpha c_i. Conversely each such
+difference is a circulation supported on E. All its residues have genuine
+integral lifts: add an integer lift of alpha times the integral c_i to an
+integral lift of z0. This also proves the statement for every legal b.
+QED.
+
+Consequently H(z)=H(z0)+4alpha mod 2^k. The targets beta_2 and beta_4 are
+constant on this fibre. For 3<=j<=k, beta_(2^j) is exactly equivalent to
+alpha modulo 2^(j-2), with a known affine offset, because its difference
+is 2^(k-j+2)alpha[u], whose coefficient has order 2^(j-2). In particular
+beta_8 is equivalent to alpha mod 2. Full gain is equivalent to alpha mod
+2^(k-2), and full residue current to alpha mod 2^k.
+
+On the entire original ambient module put
+
+  Delta_1=B_1^T B_1+B_2 B_2^T,       A_2=I+2 Delta_1.
+
+The polynomial sum_(s=0)^(k-1)(-2 Delta_1)^s is a two-sided inverse of A_2
+modulo 2^k, since their product is I-(-2 Delta_1)^k=I. Thus the entire
+ambient response A_2 i(z), INCLUDING its off-mask output coordinates,
+is equivalent to the full current as an output, without any extra query.
+No inverse is applied to unqueried corrupted input coordinates.
+
+THEOREM 1 (necessary and sufficient clean supplements). For a fixed set
+of additional clean original-coordinate readings, any nonconstant target
+just listed is determined exactly when the set meets C_i. Every original
+coordinate in C_i suffices alone; no collection disjoint from it suffices.
+The adaptive or private pointwise-zero-error clean supplement hard cap
+is therefore exactly one. Constant targets need zero.
+
+Proof. At e in C_i the affine normalized reply
+
+             c_i(e) (z(e)-z0(e)) = alpha in R            (3.2)
+
+is obtained by subtraction and a known sign. All other original current
+coordinates are constant over (3.1). Thus the asserted fixed-set criterion
+holds. Zero queries have the same output law on z0 and z0+c_i, which have
+different nonconstant targets, so cannot be almost surely right on both.
+This proves the adaptive and randomized converse as well. QED.
+
+A useful exact linear-observation version makes the strength requirement
+explicit. Suppose the additional clean data are finitely many actually
+specified linear readings ell_l(z) in R. Put lambda_l=ell_l(c_i) and
+v=min_l v_2(lambda_l), with v_2(0)=k and v=k for an empty family. The joint
+kernel on alpha is 2^(k-v)R. Hence these readings determine beta_(2^j),
+j>=3, if and only if
+
+                         v <= k-j+2.                   (3.3)
+
+They determine the full current if and only if v=0. This follows because
+the kernel must be contained in 2^(j-2)R or be zero, respectively. A unit
+factor is invertible over R; no division by a nonunit is used. Formula
+(3.3) classifies a SUPPLIED observation; it does not charge an aggregate
+ell_l as a single original-edge query. The original-edge realization is
+precisely (3.2).
+
+4. Four static substitutions: exact minimax value
+
+Retain the certified-clean transcript of §3. Now use the ORIGINAL static
+replacement rule on the remaining access: an integral input z and a whole
+received ambient R-word w are fixed before the private seed. Their Hamming
+distance is at most four (or exactly four), w agrees with z on the already
+certified-clean retained coordinates, and every new query reads a fresh
+original coordinate, once. Off-mask errors and errors on the erased tree
+parts consume the same four-error budget. They are permitted. No answer
+or corruption location may depend on the seed. Only the extra hard cap h
+is being counted; the clean prelude costs |G\E| original reads (65 when
+|E|=29). This is a precisely restricted subexperiment of the static model.
+
+For a nonconstant target equivalent to alpha mod q, with q a divisor of
+2^k and q>=2, define V_q(h) as infimum over these private randomized
+policies, with a uniform almost-sure additional cap h on every allowed
+fixed world, of the supremum of their error probabilities over fixed
+worlds. The targets above have q=2^(j-2), 2^(k-2), or 2^k.
+
+THEOREM 2 (exact value, arbitrary adaptive policies). V_q(0)=1-1/q. For
+every 1<=h<=29, in both the at-most-four and exactly-four conventions,
+
+  V_q(h)=1/C(29,h) * [
+        sum_(r>h/2) C(4,r) C(25,h-r)
+        + (1/2) 1_(h even) C(4,h/2) C(25,h/2) ].         (4.1)
+
+Binomial coefficients outside their natural ranges mean zero. In
+particular V_q(h)=0 for h>=9. For beta_8, q=2, this gives (A), including
+h=0. The minimum zero-error additional hard cap for every nonconstant
+listed target is nine; every fixed set of nine distinct C_i edges attains
+it. A fixed set containing fewer than nine C_i edges cannot attain it,
+regardless of its other original-coordinate queries. There is no strict
+adaptive improvement over a uniform random fixed subset in this case.
+
+Proof of upper bound. Select h of the 29 original circuit edges uniformly
+without replacement using the private seed. Normalize each observed reply
+by (3.2), then reduce it modulo q. At most four of the 29 normalized
+positions disagree with alpha mod q. Output the most frequent reported
+residue, breaking ties uniformly among those of maximum multiplicity.
+This is a legal policy on every complete static word.
+
+If r of the h sampled positions disagree with the true target, the output
+is correct when r<h/2. If r=h/2, its error probability is at most 1/2:
+the honest value has h/2 occurrences, so either wins or ties with exactly
+one other value. If r>h/2, the error probability is at most one. Let s<=4
+be the total number of effective wrong positions, after reduction modulo
+q. The count r is hypergeometric with parameters (29,s,h). The stated
+loss bound is nondecreasing in r; enlarging a bad set from s to four
+couples r to a greater or equal count. This proves (4.1) as an upper bound
+for every q, every fixed input/word, all corruption values, and errors
+anywhere allowed. For h=0 guess uniformly among the q affine target
+values, giving 1-1/q. Constant targets can always be output exactly.
+
+Proof of lower bound. For each b in {0,1}, take the genuine integral input
+z_b=z0+b c_i. Choose a four-subset S of the 29 circuit coordinates and set
+the normalized whole received word on that circuit to b except that its
+value is 1-b at S. Everywhere else use the honest word of z_b. This
+defines 2*C(29,4)=47,502 complete, policy-independent worlds, each with
+EXACTLY four actual physical discrepancies and the same clean prelude.
+The two target labels differ for every q>=2. Put equal mass on these
+complete worlds. Neither b nor S depends on a policy or a seed.
+
+All as-yet unread circuit positions are exchangeable under this prior,
+even conditional on previous replies and on any deterministic adaptive
+choice of coordinate names. This follows directly by permuting the
+unread positions of S. The sign normalization is fixed and known.
+Every other coordinate is constant under this prior, hence gives no
+information. After any ordered h circuit samples with r ones, the
+numbers of consistent prior worlds under b=0 and b=1 are
+
+  N0=C(29-h,4-r),            N1=C(29-h,4-h+r).           (4.2)
+
+Therefore every adaptive acquisition rule obtains the same binary
+sampling experiment when it uses h informative queries. A policy stopping
+earlier can be allowed extra samples, which only strengthens its decision
+problem and still fits the hard cap. Queries on constant columns can be
+hard-coded and omitted. Any null sets in an almost-sure cap guarantee
+can be removed simultaneously for these finitely many prior worlds.
+
+The minimum Bayes error after h samples is consequently
+
+  sum_(r=0)^h C(h,r) min(N0,N1) / (2 C(29,4)).          (4.3)
+
+For h<=8 the likelihood ratio is increasing in r on its common support
+and equals one at r=h/2, when that is an integer. For instance the ratio
+of successive ratios in hypergeometric form is
+
+       (25-r)(26-h+r) / ((4-r)(5-h+r)) > 1
+
+where both likelihoods are positive and the next terms exist. Reversing
+bits exchanges r and h-r. Thus majority, with a fair tie, is Bayes optimal.
+For h>=9 the supports r<=4 and r>=h-4 are disjoint and Bayes error is zero.
+Under b=0 the resulting error is exactly (4.1); bit symmetry gives the
+same under b=1. This also proves directly the identity (4.3)=(4.1).
+
+Every randomized policy has average risk at least this Bayes value: fix
+its seed outside the finite union of cap exceptions, apply the preceding
+decision bound, and integrate. Some fixed world then has risk at least
+the prior average. That world may depend on the policy's law, never the
+realized seed. This proves the minimax lower bound for both error-count
+conventions. At h=0, the q possible target labels have identical empty
+transcripts, so one has success probability at most 1/q. QED for the value.
+
+For a fixed query set with at most eight C_i positions, compare z0 and
+z0+c_i and split those positions into two groups of size at most four.
+Report one word's value on the first group and the other's on the second.
+Each input has a complete static extension with at most four errors and
+the same queried transcript; every queried position outside C_i is already
+the same. For exactly four, pad at unused circuit positions; at least
+21 are available. The two target labels differ. Nine C_i positions have
+pairwise distance nine between any distinct target classes and majority
+recovers alpha, so they suffice. This proves the fixed-set zero-error
+criterion. Positivity of (4.1) through h=8 proves its unrestricted
+adaptive/private-randomized counterpart. QED.
+
+The classical binary-output versus multi-output distinction at h=0 must
+not be suppressed: beta_8 has two possible values, whereas full current
+has 2^k. For h>=1 the least favourable two-value attacks already attain
+the upper bound for every listed nonconstant target.
+
+5. What the actual CSS/holonomy bridge does and does not observe
+
+Every pair in (3.1) has the SAME actual integral ambient homology class:
+
+  i_*[alpha c_i]=2^(k-1)*4alpha[u]=0 in Z/2^k[u].       (5.1)
+
+Consequently all its supported logical-Z labels are equal at every
+edge-qudit dimension 2^a. For a<k all mask labels already vanish; for
+a>=k (5.1) applies. The supported logical-X quotient remains trivial.
+D §69 proves more: each such E is correctable for the actual WHOLE CSS
+code at every 2^a. Its proof checks both Pauli types; this is a statement
+about a quantum erasure channel, not the identification of alpha from
+classical replies with unknown replacements.
+
+For any actual flat abelian ambient connection, its oriented evaluation
+on an integral current is a character of H_1(X;Z). Equation (5.1) implies
+that ALL such readings are constant across (3.1), even if the character
+has full conductor 2^k and all such characters are supplied. In particular
+one must not replace (2.1) by the incorrect identity i_*[z]=H(z)[u].
+A claimed 'primitive Wilson readout of H' on this actual mask would make
+precisely that error. The actual character sees 2^(k-1)H; beta_8 in (2.2)
+can distinguish z0 and z0+c_i although these Wilson readings cannot.
+
+Data of any fixed connection, including its A5 edge transports, Wilson
+values on fixed prescribed loops, and all scalar connection heat returns,
+also remain unchanged when only the input current changes. Such data
+therefore cannot implement the missing supplementary current observation.
+This statement does NOT concern an extra nonabelian Wilson experiment on
+an unknown ordered loop. A general integral circulation is not itself a
+canonically based ordered loop. No such oracle is supplied or excluded
+by this argument. In particular O §25's A5 blindness is its stated
+face-addition theorem; it is not being extended to all unknown-loop
+measurements on the present C_i.
+
+Likewise O §30's heat experiment changes an unknown connection on its
+specified occurrence-split complex. Here X and its connection are fixed
+and the current is unknown. I do not identify two differently presented
+ambient complexes or transfer a coefficient map merely from equal Smith
+groups. The actual positive supplementary observation here is (3.2),
+on an original edge of the already fixed X. Its necessary/sufficient
+strength is (3.3), and its static-substitution cost is (4.1).
+
+6. A precise barrier to dropping certified cleanliness
+
+Take minimal E=C1 or C2 and suppose instead that the 65 retained replies
+are merely untrusted replies under the original four-error rule. Let
+
+                         w0=U_ab-P_ab
+
+be the integral row connector: coefficients +1 on all four U_ab segments,
+-1 on all five P_ab segments, and zero on every other path and vertical.
+Its total and upper sum are zero, so (2.3) holds integrally; H(w0)=1.
+The P_ab path is in E, while the four U_ab coordinates are retained.
+Corrupt exactly those four U_ab coordinates to zero. The entire retained
+transcript is now zero, just as for the honest zero current. These are
+complete static worlds chosen before any seed. With an exactly-four
+convention, pad the zero-current world at four unseen E coordinates.
+
+Yet w0 is not a member of the clean fibre alpha c_i: it is nonzero on
+retained U_ab. Moreover beta_4 differs from the zero input by
+2^(k-2)[u], which is nonzero of order four. Thus even the alleged
+constant beta_4 conclusion fails when 'certified clean' is replaced by
+'the retained replies look clean'. The same example prevents importing
+(4.1) into the unpromised 65-reply fibre. Replay verifies its actual
+boundary, its four precise mismatch locations, and gain one for both
+patterns. This is an original-geometry obstruction, not a numerical or
+technical failure. The unrestricted noisy fibre requires its additional
+row-current alternatives and remains outside the new minimax theorem.
+
+7. Exact certificate and reproducibility
+
+Run, from this research directory (or by absolute script paths):
+
+  python3 -I -B prior-separation-replay.py
+  python3 -I -B replay.py
+
+The first is the exact pinned D §71 small circuit checker. It reconstructs
+the 24 effective edges, exhausts vertex orderings and parallel choices,
+finds all 1,566 simple circuits, and checks both gain-four maximality
+potentials, their minimum physical lengths, and the exact erasure count.
+It is an antecedent checker, not a new claim of independent review.
+
+The second uses only the standard library and writes nothing. It
+authenticates the retained source bytes, reconstructs all 94 physical
+edges and 78 vertices independently, emits the signed C_i expansions,
+checks their boundaries, gains and physical cycle ranks, and checks
+every alpha at k=3,4,5,7 (184 coefficients per pattern). It also verifies
+the untrusted-prefix connector obstruction on each pattern.
+
+For the finite minimax certificate it uses exact integer prior counts.
+At state (a zeros,b ones), with n=29 and t=4, the remaining two hypothesis
+counts are C(n-a-b,t-b), C(n-a-b,t-a). At a leaf their minimum is the
+unavoidable error count. At a nonleaf the certificate compares this
+stopping error with the SUM of the two child error counts; every unread
+coordinate has exactly these children by permutation symmetry. Strict
+depth descent proves the entire DP, including early stopping. Its root
+error divided by 2*C(29,4) equals (4.3) and (4.1) at every h=0,...,29.
+At h=8 it has only 45 distinct states. The complete node counts for h=8
+and h=9 are emitted in verification.json, including both hypothesis
+populations and the minimum number of error worlds at every state.
+This is a counting certificate, not a search success flag or a solver
+assertion.
+
+The checker separately enumerates ALL 23,751 four-subsets and counts the
+majority/tie losses for each fixed first-h set, verifying the exact
+hypergeometric sum at every h. These supports specify all 47,502 fixed
+prior worlds per pattern by the complete recipe in §4. It checks the
+at-most-four upper-bound monotonicity and 1,837 additional exact repetition
+identities on other n,t,h. verification.json is its retained exact output.
+These finite checks corroborate the universal proof; bounded modular
+fixtures are not an extrapolation to all k. Ambient B_2,F and quantum
+recovery use precisely the pinned proven antecedents, without a new
+full numeric simplicial reconstruction.
+
+This settles a genuine exact conditional minimax and an actual necessary/
+sufficient physical supplement on the two shared-cycle mask. The
+unrestricted arbitrary-prefix minimax problem, unknown-loop nonabelian
+measurement contracts, and an unconditional smallest adaptive/physical
+separation are not claimed settled. The explicit §6 obstruction records
+the exact boundary of the remaining transfer.
+
+Only this own persistent research folder and the explicitly required
+runner-artifact directory were written. No repository mutation, extra
+checkout, Lean, Oracle, external message, dispatch or sub-agent was used.
+The source snapshots, proof, replay and exact certificate output are
+retained deliverables; no worktree or temporary build/download material
+was created.
+```
+
+$\square$
+
