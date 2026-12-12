@@ -1,0 +1,102 @@
+### separation_replay.py
+
+```python
+#!/usr/bin/env python3
+"""Small independent finite proof of the two-pattern precision separation.
+Run: python3 -I -B separation_replay.py. No solver, dependencies, writes, or network.
+"""
+from collections import Counter
+from fractions import Fraction
+from itertools import permutations, product
+
+ROWS=((0,1),(0,2),(2,1),(0,3),(3,1))
+NAMES=('ab','ac','cb','ad','db')
+edges=[]; names=[]
+for row,(u,v) in zip(NAMES,ROWS):
+    for typ,tail,head,g,length in (
+        ('U',u,v,1,4),('P',u,v,0,5),
+        ('L',u+4,v+4,0,4),('Q',u+4,v+4,1,5)):
+        edges.append((tail,head,g,length));names.append(typ+'_'+row)
+for v,name in enumerate('abcd'):
+    edges.append((v+4,v,0,1));names.append('V_'+name)
+assert len(edges)==24 and sum(e[3] for e in edges)==94
+adj={}
+for i,(u,v,g,_) in enumerate(edges):
+    adj.setdefault((u,v),[]).append((i,g))
+    adj.setdefault((v,u),[]).append((i,-g))
+
+# Enumerate vertex orders (rather than the long replay's recursive edge walk).
+# The least vertex starts each order; parallel-edge choices remain distinct.
+circuits={}
+for size in range(2,9):
+    for s in range(8):
+        for middle in permutations(range(s+1,8),size-1):
+            order=(s,)+middle+(s,)
+            steps=[adj.get((u,v),()) for u,v in zip(order,order[1:])]
+            if any(not step for step in steps):continue
+            for choice in product(*steps):
+                ids=tuple(i for i,g in choice)
+                if len(set(ids))<size:continue
+                key=frozenset(ids)
+                record=(sum(edges[i][3] for i in ids),abs(sum(g for i,g in choice)))
+                assert key not in circuits or circuits[key]==record
+                circuits[key]=record
+assert len(circuits)==1566
+assert set(g for length,g in circuits.values())==set(range(5))
+minima={}
+for gain in range(5):
+    length=min(length for length,g in circuits.values() if g==gain)
+    count=sum(g==gain and length==l for l,g in circuits.values())
+    minima[gain]=(length,count)
+assert minima=={0:(11,10),1:(9,10),2:(13,2),3:(24,8),4:(29,2)}
+expected={frozenset((1,2,7,8,12,19,22,23)),
+          frozenset((1,2,4,11,15,16,22,23))}
+actual={ids for ids,(length,gain) in circuits.items() if gain==4}
+assert actual==expected
+
+for ids in sorted(actual,key=lambda z:sorted(z)):
+    # A spanning connected gain-four cycle fixes vertex potentials modulo four.
+    potential={0:0};todo=[0]
+    while todo:
+        u=todo.pop()
+        for (a,b),choices in adj.items():
+            if a!=u:continue
+            for i,g in choices:
+                if i not in ids:continue
+                want=(potential[u]+g)%4
+                if b not in potential:potential[b]=want;todo.append(b)
+                else:assert potential[b]==want
+    assert len(potential)==8
+    allowed={i for i,(u,v,g,length) in enumerate(edges)
+             if (potential[v]-potential[u]-g)%4==0}
+    assert allowed==ids  # no extra effective erased edge preserves mod-4 balance
+    # Actual integral circulation, including the two shared verticals.
+    # Find a traversal and check its signed 94-coordinate expansion.
+    circ_adj={}
+    for i in ids:
+        u,v,g,length=edges[i]
+        circ_adj.setdefault(u,[]).append((v,i,1))
+        circ_adj.setdefault(v,[]).append((u,i,-1))
+    u=0;used=set();coeff={};gain=0
+    while len(used)<len(ids):
+        v,i,sign=next(z for z in circ_adj[u] if z[1] not in used)
+        coeff[i]=sign;used.add(i);gain+=sign*edges[i][2];u=v
+    assert u==0 and abs(gain)==4
+    boundary=[0]*8
+    for i,sign in coeff.items():
+        u,v,_,_=edges[i];boundary[u]-=sign;boundary[v]+=sign
+    assert boundary==[0]*8
+    assert Counter(edges[i][3] for i in ids)=={4:3,5:3,1:2}
+    print('gain-four circuit:',','.join(names[i] for i in sorted(ids)),
+          'potentials_mod4=',[potential[v] for v in range(8)])
+
+# Exactly the complete paths above, every other path incomplete, V_a,V_b retained.
+count=2*(2**4-1)**7*(2**5-1)**7
+probability=Fraction(count,2**94)
+assert count==9401576103243281250
+assert probability==Fraction(4700788051621640625,9903520314283042199192993792)
+print('circuits =',len(circuits),'gain_minima =',minima)
+print('exact_erasure_sets =',count,'half_erasure_probability =',str(probability))
+print('PASS: full finite circuit classification and the exact two-pattern theorem')
+```
+
