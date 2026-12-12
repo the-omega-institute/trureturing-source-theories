@@ -1,0 +1,323 @@
+Independent quantum audit — 12 December 2026
+
+Petz verdict: APPROVE, for both proof.txt and constant-coherence.txt.
+Wu verdict: APPROVE, for both proof.txt and unrestricted-spectator-coherence.txt.
+No mathematical correction is required for these stated results. These are
+approvals of ordinary mathematical arguments in their specified sectors,
+not solutions of either unrestricted public problem or formal acceptance.
+
+The shared Theory checkout has HEAD
+c5a957637755ccb5119337671879ac03efc33e2c. The ten Theory source files used
+directly below were compared byte for byte with that exact commit using
+read-only Git. review-source-receipt.json records their hashes and hashes
+of all four reviewed research files. Source paths below are relative to
+/Users/macstudio/omega/trureturing-source-theories. The reviewed research
+files are ../petz/proof.txt, ../petz/constant-coherence.txt, ../wu/proof.txt,
+and ../wu/unrestricted-spectator-coherence.txt.
+
+PETZ: PHYSICAL OBJECTS AND FINITE ESTIMATES
+
+The original states really are W(A tensor tau)W* and W(B tensor tau)W*.
+Tracing E gives exactly the phase-weighted P,Q in (3), even when tau is
+coherent. Their joint relative entropy equals D(A||B), including singular
+A or tau on their appropriate supports. The phase-dephased pair has the
+same marginals and joint divergence. Thus Delta in (5) and (21) is the
+actual physical loss, not a substitute divergence.
+
+The measure/prepare channel J is CPTP: its Kraus adjoint products are
+the phase projectors because ||sqrt(tau)|l>||^2=w_l. Its two output states
+have the advertised physical retained marginals. It is a single common
+environmental channel for the two unknown labels; construction from the
+known pair does not violate that condition.
+
+The Bures estimates have the correct constants. With root fidelity f and
+h^2=2(1-f), Schatten Holder gives f(X,Z)^2 <= Tr sqrt(X)sqrt(Z), hence
+||sqrt(X)-sqrt(Z)||_2 <= sqrt(2) h(X,Z). For references with the same
+retained Q and fixed actual L=Q^(-1/2)PQ^(-1/2), the amplitudes
+sqrt(Sigma_i)sqrt(L tensor I) have norm one. Their difference gives
+
+  h(Y_1,Y_2) <= sqrt(2 ell) h(Sigma_1,Sigma_2).
+
+There is no output eigenvalue inverse in this estimate. In particular it
+remains valid for singular output programs. Applying an arbitrary C to
+the source/reference amplitude bounds, then applying this estimate to
+the two output references, proves exactly (16): a_1 q and 2 ell b_1 q.
+This compares genuinely recomputed returns. It never replaces Y_C by
+C(Y). Fidelity tensorization gives d(X^N,Z^N)<=sqrt(N)h(X,Z), with d the
+HALVED trace norm; the score elsewhere uses the UNHALVED norm.
+
+The additional direct simulations in (13)-(15) also check out. The
+backward return amplitude has squared difference at most ell b_1 q.
+For the forward dephasing, the l-th row amplitudes H_lm and G_lm in the
+proof have precisely the row Grams of M(Y) and Y_0. Summing their squared
+differences gives the same upper bound ell b_1 q. The nonzero difference
+M(Y)-Y_0 is therefore controlled, rather than silently assumed zero.
+
+The convex q bound (18) is valid: joint concavity of root affinity makes
+q(tau)=2[1-Tr sqrt(tau)V sqrt(tau)V*] convex. In an eigenbasis of eta,
+retaining its diagonal summands and applying scalar Cauchy-Schwarz gives
+Tr sqrt(eta)V sqrt(eta)V* >= |Tr eta V|^2. Consequently
+q <= 2 epsilon(1-|mu|^2). This is a specialization of classical affinity/
+skew-information inequalities, not a new general trace inequality.
+
+PETZ: ALL ENCODERS, GAUSSIAN LIMIT AND STRONG COHERENCE
+
+The invocation of XIX 1093.1 and 1094.1 is legitimate. On a diagonal
+input, every environment CPTP map is represented by arbitrary output
+density programs on the input labels. Those theorems quantify over ALL
+such programs, including noncommuting, pair-dependent programs, with no
+supported-output spectral floor. For a given C on the coherent input,
+CJ is exactly one such map, with the SAME final dimension k. J's larger
+intermediate carrier imposes no output-dimension cost. It is also
+permitted that C depends on n, N and both known input states. This does
+not authorize a channel depending on the unknown binary label.
+
+The uniform finite bound follows by comparing both output labels to
+their CJ counterparts, then using the inherited fidelity estimate:
+
+  d((C rho)^N,Y_C^N)
+   <= sqrt[N (1+b)/(1-b) C_b Delta min(1,k/n)]
+       +(1/sqrt(2)+sqrt(ell))sqrt(N q).
+
+Together with q<=4 epsilon Delta/b^2 and ell<=1/(1-b), this proves (27),
+with the stated admissible K_b. It also establishes uniformity over any
+encoder sequence with k_n/n -> 0. There is no hidden restriction to a
+classical output, phase measurement, or a source-independent encoder.
+
+The inherited Gaussian normalization is correct. For the diagonal model,
+m_2=theta_n^2 n/Z_n, Delta~b^2 m_2/[2(1-b^2)]. The one-copy likelihood
+increment x has mean zero, maximum magnitude tending to zero, and second
+moment V~2 Delta. At N Delta->lambda, the log likelihoods therefore tend
+to N(-lambda,2lambda) and N(lambda,2lambda) under the two respective
+labels. This gives
+
+  d_lambda=1-2 Phi(-sqrt(lambda/2)),
+
+not a formula with a different trace-distance factor. The two-direction
+M,J estimates have error O_b(sqrt(Nq))=o(1), transferring this limit to
+the coherent physical pair. After encoding, the distance vanishes.
+Every common collective decoder is bounded below by half the difference
+of the full and encoded interlabel distances; the constant midpoint
+preparation attains the asymptotic upper bound. Thus the limiting reverse
+deficiency is exactly d_lambda/2. No assumption of copywise DECODING is
+used. Encoding remains copywise; collective environment encoding is not
+covered.
+
+The constant-coherence extension is sound. Its diagonal weights are
+w_l/2; its new mean is mu'=mu cos(delta_n), with delta_n=theta_n^2.
+The positive faithful replica seed tau_prod has dephasing distance c.
+Mixing in the positive vector state changes that distance by at most
+2 epsilon_n, so BOTH actual physical states have unhalved dephasing
+distance tending to c. Simple split phases and strictly positive
+off-diagonal entries give the stated common environmental irreducibility.
+
+Despite this fixed distance, q' is small on the LOSS scale:
+
+  q' <= 4 delta_n^2+2 epsilon_n(1-|mu'|^2)=o(Delta'),
+  Delta'=Delta^0+O_b(delta_n^2),
+  Delta^0~const_b n theta_n^2.
+
+Hence N delta_n^2->0 and Nq'->0. The split diagonal reference differs
+from the old model with an independent uniform replica by Bures distance
+at most delta_n. After every common encoder it still does. The actual
+likelihoods change as well: ||sqrt(L')-sqrt(L)||=O_b(delta_n^2). Including
+this term in the return amplitudes gives the claimed uniform O_b(delta_n)
+return comparison and O_b(sqrt(N)delta_n) tensor error. Thus the old
+Gaussian limit and all-encoder obstruction transfer with the NEW actual
+marginals and recomputed returns. The independent replica is inserted by
+a CPTP map, so it supplies no free final classical register.
+
+These examples cannot be used as above-six strict-score counterexamples.
+Exact entropy retention under M gives a supported reference Petz decoder
+recovering rho and sending Y_0 to Y (VI 486.2 and 528.1). Thus e<=e_0,
+and XIX 1093.3 gives e_0^2/Delta=O_b(1/n). This also validates the important
+strict-score caveat in the proposal.
+
+Petz novelty against the immediate named precedents: XIX 1089 supplies the
+controlled physical model; XIX 1093.2 already supplies an entropy-fraction
+converse for the SAME small coherent mixture. XIX 1094.1 already supplies
+the diagonal Gaussian testing, quantum-encoder bound and deficiency
+limit. VI supplies exact-retention decoding. XXIII 1223 supplies weighted
+root-affinity comparison, and 1226-1230 supply a different compressor in
+the true likelihood basis with equal aggregate tail marginals. These
+are antecedents, not new results here. What is added is the explicit
+two-direction simulation and encoder-uniform recomputed-return control,
+its loss-scale use to extend the testing/deficiency result to coherent
+irreducible heads, and then a fixed-positive-dephasing-distance example.
+The replica construction remains deliberately close in PHASE, even while
+its dephasing coherence stays large. It does not establish a theorem for
+arbitrary unstructured coherent heads. The claimed bounded, repo-relative
+novelty is supported; no literature-wide priority is certified.
+
+WU: LITERAL NORMALIZATION AND THE QUANTITATIVE SECTORS
+
+The native functional is correctly normalized. The cached versioned Wu
+HTML gives literal (3.54) and (3.55), with coefficient
+ss' sinh(B/(2s))sinh(B/(2s'))/[B sinh(B/2)] and value 1/2 at zero cap.
+XI 501.1-501.2 and 511.1-511.3 give exactly the jumps and density formula
+used here. In particular K/4 times Tr(M^(s-1)G L(X)G), minus alpha times
+[Tr M^s log M^s - T log T - Tr M^s log D], equals T Phi_s(M^s/T).
+Both entropy subtractions, the original cap, the two jump orientations
+and all active CAR signs are present. The physical two-mode jumps are
+e tensor I and Z tensor e. All claims use the stated forward occupation
+realization; passage to a backward Wick realization must conjugate BOTH
+the state/input and every jump by the same diagonal Wick unitary.
+
+Lieb joint concavity makes each exact real-power energy convex; its
+covariance under the actual Z conjugations makes energy decrease under
+occupation dephasing. This is an ENERGY comparison. It does not give
+monotonicity of the full deficit. Likewise the real/imaginary split uses
+an ordinary conjugation average, without claiming it is a complex CP map.
+In both cases log sigma and log D pair to zero with H=rho-sigma, giving
+the exact entropy split and the debit alpha D_rel(rho||sigma).
+
+The noncommutative chi-square estimate in Lemma 2 is valid: Jensen for
+the weights p_i |<u_i,v_j>|^2 yields
+D_rel(rho||sigma)<=log Tr(rho^2 sigma^(-1))=log(1+chi^2).
+For H=sqrt(sigma) C sqrt(sigma), chi^2=Tr sigma C^2<=||C||^2.
+
+All displayed rational margins check:
+
+  Theorem A: 10^-5-400000*10^-11-20000*(1/200000)^2
+             =11/2000000 >1/200000.
+  Theorem B: 10^-5-(1/2)(1/160000)
+             =11/1600000 >1/200000.
+  Composed sector: 1/200000-(1/2)(1/640000)
+             =27/6400000 >1/250000.
+
+Theorem A uses precisely XI 525.1's inherited Lipschitz constant; Weyl
+preserves positivity and all four spectral gaps. Its imaginary debit is
+quadratic because the linear log traces vanish. The explicit complex
+triangle is rephasing invariant and nonreal. Its unchanged warm marginal
+has a nonzero commutator with the joint state, proving the claimed warm
+discord. The explicit three-mode spectator example also has the stated
+relative norm, marginals, nonzero marginal commutators, and eight distinct
+positive eigenvalues. Its exact chi-square is 41/56531200, equivalently
+(1/400)^2*1025/8833.
+
+The signed product-baseline identity has the essential ACTIVE parity:
+
+  q_r=K z_r/(1+z_r)^2 (1-f_r),
+  f_r=Tr(sigma_A^a P_r sigma_A^theta P_r) in [0,1].
+
+Spectator Gibbs prefix parities commute with the Gibbs powers and square
+to I; they contribute one, while P_r generally does not. The two mixed
+orientations agree by cyclicity. This gives exactly the factor K, with
+no missing factor two or missing parity term. Dephasing the correlated
+input, retaining its full entropy debit and using this baseline proves
+Theorem B for every finite spectator count, the stated fields and signs.
+The tracial Pauli variant is also valid: X exchanges the two local jump
+orientations, which have equal coefficients at z=1, and changes later
+strings only by signs.
+
+WU: DOES THE PARITY SURPLUS PAY THE ENTIRE ENTROPY? YES.
+
+For the strong warm anchor in unrestricted-spectator-coherence.txt the
+conclusion needs NO chi-square or relative-norm constraint. Here is the
+full comparison, including correlated and singular rho.
+
+Let Sigma=P_S rho=sigma_A tensor D_S. Because log Sigma and log D belong
+to the dephasing fixed algebra,
+
+  D_rel(rho||D)=D_rel(Sigma||D)+D_rel(rho||Sigma),
+  D_rel(rho||Sigma)=S(Sigma)-S(rho).
+
+Copy the complete spectator occupation label by the isometry
+V=sum_j Pi_j tensor |j>. The old marginal is Sigma; the copied-register
+marginal is diag(Tr Pi_j rho)=D_S. Its off-diagonal entries vanish since
+Tr Pi_i rho Pi_j=0 for i!=j. The joint entropy is S(rho). Araki-Lieb
+therefore gives the FULL bound
+
+  0<=D_rel(rho||Sigma)<=S(D_S)=sum_r H_r.
+
+There is neither a factor two nor an omitted mutual information. Merely
+bounding a marginal entropy of rho by Araki-Lieb would not establish this
+as cleanly; the displayed copying isometry establishes exactly what is
+needed. Sigma is faithful, so the relative entropy is finite even when
+rho is singular.
+
+Warm parity is required on EVERY spectator. For the specified tau with
+t=2^-16 and |+>,|-> eigenvectors, Z_w swaps those eigenvectors. The
+optional cold parity commutes with d_c. Consequently, on the whole band,
+
+  f_r=t^a(1-t)^theta+t^theta(1-t)^a
+       <=2t^(8/25)=2^(-103/25)<1/16.
+
+The coefficient identity gives K/alpha>=2B. Thus q_r/alpha is at least
+(15B/8) g_r, with g_r=z_r/(1+z_r)^2. The literal Gibbs entropy satisfies
+
+  H_r/g_r <= (1+e^(-beta_r))^2
+                 +beta_r(1+e^(-beta_r))
+             <= beta_r+5 <= B+5.
+
+The first inequality uses log(1+u)<=u; the next uses beta_r e^(-beta_r)<=1.
+Hence q_r-alpha H_r >= alpha(7B/8-5)g_r. Convexity gives E(rho)>=E(Sigma),
+so summing this inequality pays the entire attainable dephasing entropy
+and proves the stated theorem. B>=12 log 2>=6 implies 7B/8-5>0. Finally
+XI 521.1 applies with p=1/2, t<=1/8 and identical faithful cold conditionals,
+giving Phi_A>=57/2000000. All constants and quantifiers are consistent.
+
+This removes the size budget for the ENTIRE positive fiber with this
+fixed dephased state, not for arbitrary active anchors or arbitrary
+spectator diagonal blocks. Without the required warm cross-sign, P_r
+could equal I and this payment argument would have no positive surplus.
+
+Wu novelty against the immediate named precedents: XI 521-526 (#1290)
+already proves the active real-exponent warm sector and real ball.
+VI 400 already proves the cubic signed product-Gibbs spectator energy.
+The global-marginal identity (4), occupation-transfer 41, and VIII 461-462
+already retain the true pinching entropy and use Lieb energy convexity;
+occupation-transfer 41 equation (5) explicitly already uses the copying
+isometry and Araki-Lieb entropy bound. The all-real volume 12-15 already
+contains complex neighborhoods and finite-mode local results. Nearby
+December 12 conjugate-flag, realification and semigroup transfer proposals
+are different results, also represented in XI 501-520.
+
+The added scope here is the quantified anisotropic complex tube around
+this center over its full band; the relative coherence allowance for
+arbitrarily many correlated signed spectators; and, more strongly, the
+all-coherence fiber for the small-t equatorial warm anchor, obtained by
+comparing its parity surplus with the ENTIRE Gibbs spectator entropy.
+The last result is not a new Araki-Lieb inequality. It combines inherited
+ingredients into the stated many-mode sector. These specific quantified
+extensions were not found in the immediate named precedents. Overlap
+with older sufficient sectors is possible and is not excluded. No first
+complex-state existence or exhaustive external novelty claim is approved.
+
+CLARIFICATIONS TO PRESERVE IN ANY DELIVERY
+
+No repair is needed in the four mathematical statements. For publication
+wording, explicitly call the Gaussian statement a critical-scaling
+triangular-array LIMIT; the finite-copy estimates are the Bures/fidelity
+bounds, not an exact normal law at finite n,N. In the Wu addendum, an
+explicit citation to occupation-transfer 41, equation (5), would make the
+immediate Araki-Lieb antecedent clearer; the companion already names that
+source. These are attribution/scope clarifications, not approval gates.
+
+Neither family resolves its unrestricted target. Petz retains a low-score
+dependent obstruction, with no above-six seed, arbitrary-head compressor
+or collective-encoder converse. Wu retains static positive sectors, with
+no proof of sector invariance along the changing-exponent semigroup and
+no unrestricted sharp-time or Conjecture 3.14 theorem.
+
+REPLAY AND WORKSPACE RECEIPT
+
+1. ../petz/replay.py: PASS, all 51 exact SymPy assertions. Saved stdout:
+   petz-replay.json. In particular forward benchmark drift is NONZERO,
+   and both forward/backward return-amplitude bounds pass exactly.
+2. ../wu/check.py: all its source/constant/matrix/sign functions PASS.
+   Executed via runpy without calling its sibling evidence.json writer;
+   all original checking functions were retained unchanged. Saved output:
+   wu-replay.json. Source bytes were checked against the requested pin.
+3. Pinned replay/wu-warm-real-band/audit-portable.py: PASS, including its
+   independent 256-cell rational continuum cover, matrix checks and its
+   invocation/comparison of the archived author replay. Saved stdout:
+   inherited-replay.json.
+
+Exact finite checks support identities and constants; the universal,
+arbitrary-mode and asymptotic assertions were checked analytically above.
+Only this research directory and the required runner-owned result files
+were written. No repository mutation, build, Oracle call, other agent,
+worktree, download or source copy was used. There is no temporary worktree
+or disposable source artifact to clean; audit and exact receipts are
+retained here as the requested review evidence.

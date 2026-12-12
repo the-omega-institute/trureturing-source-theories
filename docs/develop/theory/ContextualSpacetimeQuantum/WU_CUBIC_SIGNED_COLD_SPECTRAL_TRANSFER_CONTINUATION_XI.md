@@ -1607,3 +1607,190 @@ The independent audit gives APPROVE for these static quantified sectors, with no
 The unrestricted real four-spectrum sign, the rest of the cubic cold/warm gap, arbitrary full real densities outside these sectors, arbitrary sign patterns and mode counts, and Wu's full Conjecture 3.14 remain open. XI.511–520's parity-pinch and all-CAR amplification obstructions remain in force; no pinching minimizer or removal of the parity tax is claimed. These are static instances of Wu (3.54). The symbol $t$ is a warm block mass; elapsed time is $u$ in the unchanged semigroup $e^{-u\mathcal L}$. Neither sector is proved invariant along an exponent-changing semigroup trajectory, so integrating the static result does not supply a sharp-time norm theorem. Backward signed-Wick coordinates require simultaneous conjugation of input and jumps by $C=\operatorname{diag}(1,1,1,-1)$, never deletion of a CAR sign at a fixed state. Requests #1256 retains the original physical quantifiers and conjecture; the publication supplement identifies only the new native theorem atoms.
 
 ## 追加锚（本行以下为增补区）
+
+## 527. Literal signed deficit and a centered coherence debit
+
+This batch appends after #1290's §§521–526 without changing their statements. The source comparison is Theory `c5a957637755ccb5119337671879ac03efc33e2c`. The original problem is Jinsong Wu, arXiv:2610.33686v1, Conjecture 3.14 and Remark 3.15, equations (3.54)–(3.55). We prove static sectors on $I=[25/17,25/8]$: an anisotropic complex tube, a relative-coherence budget with arbitrarily signed spectators, and an unrestricted positive coherence fiber for a specified strong warm anchor and warm-parity signs.
+
+Use ordinary trace, natural logarithms, occupation order, $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$. For symmetric signs $\epsilon_{ij}\in\{-1,+1\}$ and finite $0\le\beta_j\le B$, the actual signed generator and reference are
+
+$$
+\begin{gathered}
+J_j=\left(\prod_{i<j:\epsilon_{ij}=-1}Z_i\right)e_j,\quad
+z_j=e^{\beta_j},\quad d_j=\operatorname{diag}(1,z_j)/(1+z_j),\quad D=\bigotimes_jd_j,\\
+K_V(X)=\{V^*V,X\}/2-V^*XV,\qquad
+\mathcal L=\sum_j\frac{2}{1+z_j}(K_{J_j}+z_jK_{J_j^*}).
+\end{gathered}
+$$
+
+For $s>1$ put $\theta=1/s$, $a=1-\theta$, $K=1/(a\theta)$, and
+
+$$
+\begin{gathered}
+\alpha=A_s(B)=\frac{K\sinh(B\theta/2)\sinh(Ba/2)}{B\sinh(B/2)},\quad A_s(0)=1/2,\\
+E_j(\rho)=\frac K{2(1+z_j)}\left\{
+z_j\operatorname{Tr}(\rho J_jJ_j^*)+\operatorname{Tr}(\rho J_j^*J_j)
+-z_j^a\operatorname{Tr}(\rho^aJ_j\rho^\theta J_j^*)
+-z_j^\theta\operatorname{Tr}(\rho^\theta J_j\rho^aJ_j^*)\right\},\\
+E(\rho)=\sum_jE_j(\rho),\qquad\Phi_s(\rho)=E(\rho)-\alpha D_{\rm rel}(\rho\Vert D).
+\end{gathered}
+$$
+
+This is the literal native normalization of XI §§501 and 511. If $G=D^{\theta/2}$, $M=GXG$, $T=\operatorname{Tr}M^s$, then the original homogeneous deficit is
+
+$$
+\frac K4\operatorname{Tr}(M^{s-1}G\mathcal L(X)G)
+-\alpha[\operatorname{Tr}(M^s\log M^s)-T\log T-\operatorname{Tr}(M^s\log D)]
+=T\Phi_s(M^s/T).
+$$
+
+For every faithful density below the actual positive invertible input is $X=D^{-1/(2s)}\rho^{1/s}D^{-1/(2s)}$, with $T=1$. Both entropy subtractions and the actual field cap remain. The two active CAR jumps are literally $e\otimes I=E_{02}+E_{13}$ and $Z\otimes e=E_{01}-E_{23}$.
+
+**lemma 527.1 (energy convexity with its entropy debit).** Each $E_j$ is convex, invariant under occupation complex conjugation, and invariant under unitaries commuting with $D$ that conjugate every physical jump to a phase multiple of itself. If $\Sigma>0$, $H=\rho-\Sigma$, $E(\rho)\ge E(\Sigma)$ and $\operatorname{Tr}H\log\Sigma=\operatorname{Tr}H\log D=0$, then
+
+$$
+\begin{gathered}
+\Phi_s(\rho)\ge\Phi_s(\Sigma)-\alpha D_{\rm rel}(\rho\Vert\Sigma)
+\ge\Phi_s(\Sigma)-\alpha\log(1+\chi^2),\\
+\chi^2=\operatorname{Tr}(H\Sigma^{-1}H)
+=\operatorname{Tr}(\Sigma C^2)\le\|C\|_{\rm op}^2,\quad
+C=\Sigma^{-1/2}H\Sigma^{-1/2},\quad0<\alpha\le1/2.
+\end{gathered}
+$$
+
+The hypotheses hold (i) for $\Sigma=(\rho+\bar\rho)/2$ when faithful, or (ii) for $\Sigma=\mathcal P\rho$ when faithful, where $\mathcal P$ is occupation dephasing of any subset of modes.
+
+Proof. Lieb joint concavity of $\operatorname{Tr}(A^rCB^{1-r}C^*)$, $0<r<1$, makes each negatively weighted mixed trace in $E_j$ convex upon setting $A=B=\rho$; the pure traces are affine. All jumps and $D$ are real; the mixed traces are real nonnegative. Cyclicity proves phase covariance. For (i), convexity applies to the ordinary real-linear average; no complex CP map is claimed for conjugation. Imaginary Hermitian $H$ pairs to zero with real symmetric logarithms. For (ii), each dephasing $Z$ conjugation changes every actual signed jump only by a sign, and both logarithms belong to the fixed block algebra. In either case the entropy difference is exactly $D_{\rm rel}(\rho\Vert D)-D_{\rm rel}(\Sigma\Vert D)=D_{\rm rel}(\rho\Vert\Sigma)$.
+
+To bound this debit, diagonalize $\rho=\sum_ip_i|u_i\rangle\langle u_i|$, $\Sigma=\sum_jq_j|v_j\rangle\langle v_j|$. Scalar Jensen with weights $p_i|\langle u_i,v_j\rangle|^2$ gives $D_{\rm rel}(\rho\Vert\Sigma)\le\log\operatorname{Tr}(\rho^2\Sigma^{-1})=\log(1+\chi^2)$. Zero $p_i$ follow by continuity. Substitution of $H=\Sigma^{1/2}C\Sigma^{1/2}$ gives the stated norm bound. Finally $\alpha^{-1}=(B/K)[\coth(B\theta/2)+\coth(Ba/2)]\ge2$, using $\coth x\ge1/x$; at $B=0$ use the limit. $\square$
+
+## 528. A complex four-spectrum tube at the exact center
+
+For $u^2+v^2=w^2$ set $R(u,v;w)=w^{-1}\left(\begin{smallmatrix}u&-v\\v&u\end{smallmatrix}\right)$. Use #1290's exact center
+
+$$
+U=V_0=R(9999,200;10001),\quad V_1=R(2499,100;2501),\quad
+W=(U\otimes I)\operatorname{diag}(V_0,V_1),\quad
+\rho_*=W\operatorname{diag}(1,1024,32,7776)W^T/8833.
+$$
+
+**theorem 528.1 (anisotropic complex tube).** Fix actual fields $(3\log2,12\log2)$ and the two CAR jumps. Every Hermitian trace-one $\rho=R+H$, with $R$ real symmetric, $H$ imaginary Hermitian, and
+
+$$
+\delta=\|R-\rho_*\|_{\rm op}\le10^{-11},\qquad
+\eta=\|H\|_{\rm op}\le1/200000,
+$$
+
+is faithful with four distinct eigenvalues and, for every real $s\in I$, satisfies
+
+$$
+\Phi_s(\rho)>\frac1{100000}-400000\delta-20000\eta^2
+\ge\frac{11}{2000000}>\frac1{200000}.
+$$
+
+Proof. XI §§521 and 525 give $\Phi_s(\rho_*)>1/100000$ uniformly on $I$, minimum eigenvalue $1/8833$, minimum gap $31/8833$, and the real-ball Lipschitz constant below $400000$. Weyl gives $\lambda_{\min}(R)>1/10000$ and $\lambda_{\min}(\rho)>1/10000-1/200000>0$; $31/8833>2(10^{-11}+1/200000)$ preserves all gaps. Since $R=(\rho+\bar\rho)/2$, Lemma 527.1 gives $\chi^2=\operatorname{Tr}(HR^{-1}H)\le10000\operatorname{Tr}H^2\le40000\eta^2$. Use $\log(1+x)\le x$ and $\alpha\le1/2$. Exact rational subtraction gives the displayed $11/2000000$. $\square$
+
+The interior is open in all 15 real trace-one Hermitian directions (9 real symmetric, 6 imaginary). The imaginary width is 500000 times the inherited real radius; this is an anisotropic tube. For an explicit nonrephasable correlated member take $\rho_\dagger=\rho_*+i(E_{03}-E_{30})/400000$. Its warm marginal remains $\tau=U\operatorname{diag}(t,b)U^T$, $t=1025/8833$, $b=7808/8833$. Writing $p=40000/100020001$ and $\varepsilon=1/400000$ gives
+
+$$
+[\rho_\dagger,\tau\otimes I]_{03}=i\varepsilon(b-t)(1-2p)\ne0,\quad
+\operatorname{Im}[(\rho_\dagger)_{01}(\rho_\dagger)_{13}(\rho_\dagger)_{30}]
+=-\varepsilon(\rho_*)_{01}(\rho_*)_{13}\ne0.
+$$
+
+The first excludes every warm-classical basis; the second is invariant under diagonal unitary rephasing and excludes a real matrix under any such rephasing. It is not a claim about arbitrary unitary diagonalization.
+
+## 529. Relative coherence with arbitrary signed spectators
+
+Put any faithful active density $\sigma_A$ before $k\ge1$ spectators, with original active reference $D_A$ and cap $B$. Every spectator field $\beta_r\in[0,B]$, cross sign and internal spectator sign is arbitrary. Set $D_S=\bigotimes_rd_r$, $\Sigma=\sigma_A\otimes D_S$. Its literal spectator jump is $J_r=P_r\otimes F_r$, where $P_r=\prod_{i\ {
+m active}:\epsilon_{ir}=-1}Z_i$, and $F_r$ contains exactly its earlier spectator parity string and $e_r$. Active jumps are $J_i^A\otimes I$.
+
+**lemma 529.1 (signed product baseline at every real exponent).** For every $s>1$,
+
+$$
+\Phi_{{\rm full},s}(\Sigma)=\Phi_{A,s}(\sigma_A)+\sum_rq_r,\quad
+q_r=K\frac{z_r}{(1+z_r)^2}(1-f_r)\ge0,\quad
+f_r=\operatorname{Tr}(\sigma_A^aP_r\sigma_A^\theta P_r)\in[0,1].
+$$
+
+Proof. Active traces factor with $\operatorname{Tr}D_S=1$; relative entropy is $D_{\rm rel}(\sigma_A\Vert D_A)$. Earlier spectator Gibbs parity strings commute with Gibbs powers and square to $I$. Both active mixed overlaps equal $f_r$ by cyclicity; positivity and Schatten Hölder place it in $[0,1]$. The pure spectator braces are $2z_r/(1+z_r)$; before their $z$ weights the mixed traces are $f_rz_r^\theta/(1+z_r)$ and $f_rz_r^a/(1+z_r)$. Substitution proves the identity. In particular the all-CAR active parity is retained, not replaced by $I$. This extends VI §400's cubic signed calculation. $\square$
+
+**theorem 529.2 (dimension-independent relative allowance).** For every faithful density with spectator occupation dephasing $\mathcal P_S\rho=\Sigma$,
+
+$$
+\Phi_{{\rm full},s}(\rho)\ge\Phi_{A,s}(\sigma_A)+\sum_rq_r
+-\alpha\log(1+\chi^2),\quad
+\chi^2=\operatorname{Tr}[(\rho-\Sigma)\Sigma^{-1}(\rho-\Sigma)].
+$$
+
+If $\Phi_{A,s}(\sigma_A)>1/100000$ for all $s\in I$ and $\chi^2\le1/160000$, then uniformly on $I$,
+
+$$
+\Phi_{{\rm full},s}(\rho)>11/1600000>1/200000.
+$$
+
+A sufficient condition is $\rho=\Sigma^{1/2}(I+C)\Sigma^{1/2}$, $C=C^*$, $\|C\|_{\rm op}\le1/400$, with $\mathcal P_S(\Sigma^{1/2}C\Sigma^{1/2})=0$. This automatically gives faithfulness and trace one.
+
+Proof. Spectator $Z$ conjugations preserve every actual signed jump up to sign. Apply Lemma 527.1(ii) and Lemma 529.1. The debit is at most $\chi^2/2$, and $1/100000-1/320000=11/1600000$. The relative norm implies $\chi^2\le1/160000$. No spectator dimension or Gibbs spectral floor enters. $\square$
+
+For the stated application use active fields $(3\log2,B)$ with any finite $B\ge12\log2$ and either #1290's $\rho_*$ or its warm-classical anchors $(U_0\otimes I)\operatorname{diag}(t\sigma_0,(1-t)\sigma_1)(U_0^*\otimes I)$, $1/8\le t\le1/2$, arbitrary $U_0\in U(2)$ and independent faithful complex cold densities $\sigma_0,\sigma_1$. XI.521.1/525 provide the active strict margin. All cross and internal spectator signs, including all-CAR, are allowed. The fixed dephasing permits all off-diagonal spectator blocks within the relative budget, but fixes their diagonal conditional active state. At cap $12\log2$ one may instead take any Theorem 528.1 anchor; $\chi^2\le1/640000$ (sufficient relative norm $1/800$) gives $\Phi_{{\rm full},s}>27/6400000>1/250000$.
+
+A concrete complex, correlated, nontracial three-CAR-mode input is obtained with $A=W(E_{01}+E_{10})W^T$, $Y=\left(\begin{smallmatrix}0&-i\\i&0\end{smallmatrix}\right)$, $d=\operatorname{diag}(1,4)/5$:
+
+$$
+\Omega=\rho_*\otimes d+\frac1{400}\frac{64}{5\cdot8833}A\otimes Y.
+$$
+
+The fields are $(3\log2,12\log2,2\log2)$ and jumps $e\otimes I\otimes I$, $Z\otimes e\otimes I$, $Z\otimes Z\otimes e$. Since $\rho_*^{1/2}A\rho_*^{1/2}=32A/8833$ and $d^{1/2}Yd^{1/2}=2Y/5$, its relative perturbation is $C=A\otimes Y/400$. Both perturbation partial traces vanish and both marginal-algebra commutators are nonzero. Its exact $\chi^2=41/56531200<1/160000$. The baseline eigenvalues in units $1/44165$ are $(1,4,1024,4096,32,128,7776,31104)$; perturbation norm $64/(400\cdot44165)$ is below the minimum and half the smallest gap. Weyl proves eight distinct positive eigenvalues, and Theorem 529.2 proves the full-band strict inequality.
+
+## 530. The entire positive coherence fiber of a strong warm anchor
+
+**theorem 530.1 (unrestricted coherence under the actual warm-parity signs).** Fix active fields $\beta_w=3\log2$, $\beta_c=B\ge12\log2$ finite, and their original CAR sign. Set
+
+$$
+t=2^{-16},\quad |\pm\rangle=(|0\rangle\pm|1\rangle)/\sqrt2,\quad
+\tau=t|+\rangle\langle+|+(1-t)|-\rangle\langle-|,\quad
+\sigma_A=\tau\otimes d_c.
+$$
+
+Append any finite $k\ge1$ spectators with arbitrary fields $\beta_r\in[0,B]$. Require $\epsilon_{w,r}=-1$ for **each** spectator. Cold-to-spectator signs and all internal spectator signs are arbitrary, including the full original all-CAR choice. For every positive trace-one $\rho$ satisfying $\mathcal P_S\rho=\sigma_A\otimes D_S$ and every $s\in I$,
+
+$$
+\Phi_{{\rm full},s}(\rho)\ge\Phi_{A,s}(\sigma_A)
++A_s(B)(7B/8-5)\sum_r\frac{z_r}{(1+z_r)^2}
+\ge\frac{57}{2000000}.
+$$
+
+There is no size restriction on its off-diagonal spectator blocks beyond positivity. Faithful $\rho$ gives the original positive invertible input of §527; singular $\rho$ is included only by the continuous extension of this same functional.
+
+Proof. XI.521.1 applies with warm block mass $t\le1/8$, rotation $p=1/2$ and both cold conditionals $d_c$. Its low-mass lower bound gives $\Phi_{A,s}\ge57/(2\cdot10^6)$, since all other terms are nonnegative. Put $\Sigma=\sigma_A\otimes D_S$. Lemma 527.1 yields $\Phi_{{\rm full},s}(\rho)\ge\Phi_{{\rm full},s}(\Sigma)-\alpha D_{\rm rel}(\rho\Vert\Sigma)$. The debit is exactly $S(\Sigma)-S(\rho)$ and is at most $S(D_S)$. Indeed the isometry copying the spectator occupation label into an auxiliary register has old-system marginal $\Sigma$, auxiliary marginal the literal Gibbs occupation distribution, and joint entropy $S(\rho)$. Araki–Lieb gives $S(\Sigma)-S(\rho)\le S(D_S)$, including singular $\rho$.
+
+Every physical active prefix $P_r$ equals $Z_w$ times either $I_c$ or $Z_c$. The cold factor commutes with $d_c$ and contributes one. Warm $Z$ exchanges $|+\rangle,|-\rangle$, so, throughout $I$,
+
+$$
+f_r=t^a(1-t)^\theta+(1-t)^at^\theta
+\le2t^{8/25}=2^{-103/25}<1/16.
+$$
+
+Moreover $K/\alpha=B[\coth(Ba/2)+\coth(B\theta/2)]\ge2B$. With $w_r=z_r/(1+z_r)^2$, Lemma 529.1 gives $q_r/\alpha\ge(15B/8)w_r$. For a spectator field $b=\beta_r$ its Gibbs entropy is $H_r=\log(1+e^{-b})+b/(1+e^b)$. Since $w_r=e^{-b}/(1+e^{-b})^2$,
+
+$$
+\frac{\log(1+e^{-b})}{w_r}\le(1+e^{-b})^2\le4,\qquad
+\frac{b/(1+e^b)}{w_r}=b(1+e^{-b})\le b+1\le B+1.
+$$
+
+Here $\log(1+u)\le u$ and $be^{-b}\le1$. Therefore $S(D_S)=\sum_rH_r\le(B+5)\sum_rw_r$. Paying the **entire** attainable coherence entropy from the actual parity energy leaves $\sum_rq_r-\alpha S(D_S)\ge\alpha(7B/8-5)\sum_rw_r$. Finally $B\ge12\log2\ge6$ (integrate $1/x$ on $[1,2]$), so $7B/8-5\ge1/4>0$. This proves the result with all actual signs intact. $\square$
+
+Theorem 530.1 removes the relative-coherence budget for this particular strong warm anchor and warm-parity class. Theorem 529.2 remains the conclusion for arbitrary cross signs and the other active anchors. Neither fixes arbitrary diagonal correlations outside its stated dephasing fiber.
+
+## 531. Attribution, portable exact replay and remaining scope
+
+The original Wu functional and conjecture are literature-attested in the cited version. Standard inputs are the copying-isometry/Araki–Lieb bound already used in occupation-transfer §41, equation (5), Lieb joint trace concavity (E. H. Lieb, *Adv. Math.* 11 (1973), 267–288, doi:10.1016/0001-8708(73)90011-9), scalar Jensen, conditional-expectation entropy identities, Araki–Lieb, Schatten Hölder and Weyl perturbation bounds. The warm-classical band, center and real-ball estimates are inherited from XI §§521–525 (#1290); the cubic signed product spectator calculation is inherited from VI §400. Other complex neighborhoods and positive four-spectrum sectors already occur in earlier volumes. No first-existence claim or disjointness from their union is made.
+
+The centered complex debit and full-band tube, quantified arbitrary-sign relative spectator allowance and the full-entropy-versus-parity-energy comparison for the strong anchor are repo-derived deductions proved here. The latter inference is attributed to the supplied `unrestricted-spectator-coherence.txt`, verified in the research author's companion proof and independently audited; the publication editor does not claim its authorship. Production used the existing `consensus-rnd:sshx` research seat, supplied companion, independent audit seat (its model identity is not recorded in the supplied audit) and serial publication editor, with no additional Oracle or invented cross-model consensus. The archived terminal audit records its exact scope.
+
+The compact packet `replay/wu-coherence-fiber-527/` preserves the original proof and supplied note, the original author checker and evidence, the inherited #1290 replay receipt, and a portable adaptation of the finite arithmetic. Run `python3.12 -B replay/wu-coherence-fiber-527/replay.py`; it uses standard-library rational arithmetic, writes no files, and checks local provenance hashes before the finite identities. The adaptation changes source-location/provenance plumbing, leaving the mathematical checks intact. The actual replay checks the exact margins, complex triangle and marginal commutator, all eight three-mode sign patterns and dephasing covariance, the noninteger $s=5/2$ signed product-prefix identities, the explicit Gaussian-rational correlated spectator matrix, its unchanged marginals, relative norm and exact chi-square, and the strong anchor's exact constant comparisons. The archived inherited independent replay gives PASS for its 256-cell rational continuum cover and the author's 90-leaf certificate. Finite substitutions support these identities; the proofs above supply all real-exponent and arbitrary-mode quantifiers.
+
+These static sectors do not prove semigroup invariance or a sharp-time norm theorem, do not discard an entropy debit or any CAR parity string, and do not solve arbitrary full densities, arbitrary dephased fibers or Wu's full Conjecture 3.14. The unrestricted coherence theorem retains its explicit warm-parity hypothesis. No Lean/kernel, frozen acceptance or first solution of the original problem is asserted. Existing source authorship and license remain intact; Requests #1256 retains the full original physical quantifiers.
+
+## 追加锚（本行以下为增补区）

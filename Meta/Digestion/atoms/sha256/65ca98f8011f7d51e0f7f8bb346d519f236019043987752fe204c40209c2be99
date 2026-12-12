@@ -1,0 +1,38 @@
+**theorem 530.1 (unrestricted coherence under the actual warm-parity signs).** Fix active fields $\beta_w=3\log2$, $\beta_c=B\ge12\log2$ finite, and their original CAR sign. Set
+
+$$
+t=2^{-16},\quad |\pm\rangle=(|0\rangle\pm|1\rangle)/\sqrt2,\quad
+\tau=t|+\rangle\langle+|+(1-t)|-\rangle\langle-|,\quad
+\sigma_A=\tau\otimes d_c.
+$$
+
+Append any finite $k\ge1$ spectators with arbitrary fields $\beta_r\in[0,B]$. Require $\epsilon_{w,r}=-1$ for **each** spectator. Cold-to-spectator signs and all internal spectator signs are arbitrary, including the full original all-CAR choice. For every positive trace-one $\rho$ satisfying $\mathcal P_S\rho=\sigma_A\otimes D_S$ and every $s\in I$,
+
+$$
+\Phi_{{\rm full},s}(\rho)\ge\Phi_{A,s}(\sigma_A)
++A_s(B)(7B/8-5)\sum_r\frac{z_r}{(1+z_r)^2}
+\ge\frac{57}{2000000}.
+$$
+
+There is no size restriction on its off-diagonal spectator blocks beyond positivity. Faithful $\rho$ gives the original positive invertible input of §527; singular $\rho$ is included only by the continuous extension of this same functional.
+
+Proof. XI.521.1 applies with warm block mass $t\le1/8$, rotation $p=1/2$ and both cold conditionals $d_c$. Its low-mass lower bound gives $\Phi_{A,s}\ge57/(2\cdot10^6)$, since all other terms are nonnegative. Put $\Sigma=\sigma_A\otimes D_S$. Lemma 527.1 yields $\Phi_{{\rm full},s}(\rho)\ge\Phi_{{\rm full},s}(\Sigma)-\alpha D_{\rm rel}(\rho\Vert\Sigma)$. The debit is exactly $S(\Sigma)-S(\rho)$ and is at most $S(D_S)$. Indeed the isometry copying the spectator occupation label into an auxiliary register has old-system marginal $\Sigma$, auxiliary marginal the literal Gibbs occupation distribution, and joint entropy $S(\rho)$. Araki–Lieb gives $S(\Sigma)-S(\rho)\le S(D_S)$, including singular $\rho$.
+
+Every physical active prefix $P_r$ equals $Z_w$ times either $I_c$ or $Z_c$. The cold factor commutes with $d_c$ and contributes one. Warm $Z$ exchanges $|+\rangle,|-\rangle$, so, throughout $I$,
+
+$$
+f_r=t^a(1-t)^\theta+(1-t)^at^\theta
+\le2t^{8/25}=2^{-103/25}<1/16.
+$$
+
+Moreover $K/\alpha=B[\coth(Ba/2)+\coth(B\theta/2)]\ge2B$. With $w_r=z_r/(1+z_r)^2$, Lemma 529.1 gives $q_r/\alpha\ge(15B/8)w_r$. For a spectator field $b=\beta_r$ its Gibbs entropy is $H_r=\log(1+e^{-b})+b/(1+e^b)$. Since $w_r=e^{-b}/(1+e^{-b})^2$,
+
+$$
+\frac{\log(1+e^{-b})}{w_r}\le(1+e^{-b})^2\le4,\qquad
+\frac{b/(1+e^b)}{w_r}=b(1+e^{-b})\le b+1\le B+1.
+$$
+
+Here $\log(1+u)\le u$ and $be^{-b}\le1$. Therefore $S(D_S)=\sum_rH_r\le(B+5)\sum_rw_r$. Paying the **entire** attainable coherence entropy from the actual parity energy leaves $\sum_rq_r-\alpha S(D_S)\ge\alpha(7B/8-5)\sum_rw_r$. Finally $B\ge12\log2\ge6$ (integrate $1/x$ on $[1,2]$), so $7B/8-5\ge1/4>0$. This proves the result with all actual signs intact. $\square$
+
+Theorem 530.1 removes the relative-coherence budget for this particular strong warm anchor and warm-parity class. Theorem 529.2 remains the conclusion for arbitrary cross signs and the other active anchors. Neither fixes arbitrary diagonal correlations outside its stated dephasing fiber.
+

@@ -1,0 +1,26 @@
+**theorem 528.1 (anisotropic complex tube).** Fix actual fields $(3\log2,12\log2)$ and the two CAR jumps. Every Hermitian trace-one $\rho=R+H$, with $R$ real symmetric, $H$ imaginary Hermitian, and
+
+$$
+\delta=\|R-\rho_*\|_{\rm op}\le10^{-11},\qquad
+\eta=\|H\|_{\rm op}\le1/200000,
+$$
+
+is faithful with four distinct eigenvalues and, for every real $s\in I$, satisfies
+
+$$
+\Phi_s(\rho)>\frac1{100000}-400000\delta-20000\eta^2
+\ge\frac{11}{2000000}>\frac1{200000}.
+$$
+
+Proof. XI §§521 and 525 give $\Phi_s(\rho_*)>1/100000$ uniformly on $I$, minimum eigenvalue $1/8833$, minimum gap $31/8833$, and the real-ball Lipschitz constant below $400000$. Weyl gives $\lambda_{\min}(R)>1/10000$ and $\lambda_{\min}(\rho)>1/10000-1/200000>0$; $31/8833>2(10^{-11}+1/200000)$ preserves all gaps. Since $R=(\rho+\bar\rho)/2$, Lemma 527.1 gives $\chi^2=\operatorname{Tr}(HR^{-1}H)\le10000\operatorname{Tr}H^2\le40000\eta^2$. Use $\log(1+x)\le x$ and $\alpha\le1/2$. Exact rational subtraction gives the displayed $11/2000000$. $\square$
+
+The interior is open in all 15 real trace-one Hermitian directions (9 real symmetric, 6 imaginary). The imaginary width is 500000 times the inherited real radius; this is an anisotropic tube. For an explicit nonrephasable correlated member take $\rho_\dagger=\rho_*+i(E_{03}-E_{30})/400000$. Its warm marginal remains $\tau=U\operatorname{diag}(t,b)U^T$, $t=1025/8833$, $b=7808/8833$. Writing $p=40000/100020001$ and $\varepsilon=1/400000$ gives
+
+$$
+[\rho_\dagger,\tau\otimes I]_{03}=i\varepsilon(b-t)(1-2p)\ne0,\quad
+\operatorname{Im}[(\rho_\dagger)_{01}(\rho_\dagger)_{13}(\rho_\dagger)_{30}]
+=-\varepsilon(\rho_*)_{01}(\rho_*)_{13}\ne0.
+$$
+
+The first excludes every warm-classical basis; the second is invariant under diagonal unitary rephasing and excludes a real matrix under any such rephasing. It is not a claim about arbitrary unitary diagonalization.
+

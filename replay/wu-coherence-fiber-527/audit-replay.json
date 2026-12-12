@@ -1,0 +1,231 @@
+{
+  "verdict": "PASS",
+  "execution": "Original checker functions called without its sibling evidence.json write",
+  "sources": {
+    "repository": "/Users/macstudio/omega/trureturing-source-theories",
+    "requested_pin": "c5a957637755ccb5119337671879ac03efc33e2c",
+    "pinned_reads": [
+      {
+        "path": "AGENTS.md",
+        "bytes": 566,
+        "sha256": "7cdca83b3675b8f2dde9e21f1bdbebd8f6bf072945e812b373de2672c62b4d0f",
+        "working_bytes_equal_requested_pin": true
+      },
+      {
+        "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_XI.md",
+        "bytes": 87993,
+        "sha256": "d890a2c43a34dc6ac0418f0247d66878cd9d562aa9a7c660b66428701279f280",
+        "working_bytes_equal_requested_pin": true
+      },
+      {
+        "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_VI.md",
+        "bytes": 206429,
+        "sha256": "10b36663400026320b660279dbbdc9e9f06df8ce2222ebbfcd1e2d9e597439c9",
+        "working_bytes_equal_requested_pin": true
+      },
+      {
+        "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_VIII.md",
+        "bytes": 202364,
+        "sha256": "1aee88a08d14a4c643a0074ce09cfe9430ba4d9f5be40a7c4e41579ef4a4b899",
+        "working_bytes_equal_requested_pin": true
+      },
+      {
+        "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_GLOBAL_MARGINAL_SECTORS.md",
+        "bytes": 32948,
+        "sha256": "a3ff6a9f996860256edfdd874ddcf6a9a9dae51ab270127d4a29de3be4b3d94e",
+        "working_bytes_equal_requested_pin": true
+      },
+      {
+        "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md",
+        "bytes": 304582,
+        "sha256": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6",
+        "working_bytes_equal_requested_pin": true
+      },
+      {
+        "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md",
+        "bytes": 75867,
+        "sha256": "a5663347c8d36839c3ab93d2613a83d40563b8687ba7f778a8933f8bf8bbfa43",
+        "working_bytes_equal_requested_pin": true
+      },
+      {
+        "path": "replay/wu-real-exponent-491/wu-v1.html",
+        "bytes": 1000582,
+        "sha256": "c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892",
+        "working_bytes_equal_requested_pin": true
+      },
+      {
+        "path": "replay/wu-warm-real-band/proof.txt",
+        "bytes": 20823,
+        "sha256": "7f815856fd32bc23d560628864fc7fe385df058e4fef06a09d0b6e1974d15737",
+        "working_bytes_equal_requested_pin": true
+      },
+      {
+        "path": "replay/wu-warm-real-band/replay.py",
+        "bytes": 14516,
+        "sha256": "590334d4df8b4d7afe0252aaf6eff96c6ac1c5e3e3073736d4be4dd781d756b7",
+        "working_bytes_equal_requested_pin": true
+      },
+      {
+        "path": "replay/wu-warm-real-band/audit-portable.py",
+        "bytes": 6955,
+        "sha256": "3d76210b596129e2ef7011e967881bc44288834c790354bdf188a36d2a2fd4c7",
+        "working_bytes_equal_requested_pin": true
+      },
+      {
+        "path": "replay/wu-warm-real-band/exact-evidence.json",
+        "bytes": 10786,
+        "sha256": "c43c3ca5b7991f7b9f835e9ccc5b7f505541a2d092d60e5e24a11085b3c40a90",
+        "working_bytes_equal_requested_pin": true
+      },
+      {
+        "path": "replay/wu-warm-real-band/audit-evidence.json",
+        "bytes": 6713,
+        "sha256": "84998a2461d925c6cf75765483baeaea12d8a92030df2651b2f99e5d6d8d8054",
+        "working_bytes_equal_requested_pin": true
+      },
+      {
+        "path": "replay/poisson-exact-cutoff/exact-poisson/proof.txt",
+        "bytes": 18663,
+        "sha256": "f1cadd37cd83700a48a4850251b6d30c83c929920ce12ab9fb06f7e0d632da16",
+        "working_bytes_equal_requested_pin": true
+      }
+    ],
+    "nearby_dec12_comparison": [
+      {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-head-and-controllers/wu/proof.txt",
+        "sha256": "7f815856fd32bc23d560628864fc7fe385df058e4fef06a09d0b6e1974d15737",
+        "bytes": 20823
+      },
+      {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-priority-round/wu/proof.txt",
+        "sha256": "fbfe5c6cd628e78e408e2b5db5f163cd95fc4497a3fddcb4f9ef6791f6d415d3",
+        "bytes": 18950
+      },
+      {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-wu-statistical/wu-sign/proof.txt",
+        "sha256": "054a7bf11a45dc56891ece07b3e8026273353821dcaeb11d79cbbc03ab9f658b",
+        "bytes": 21647
+      },
+      {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-wu-statistical/wu-realification-audit/audit.txt",
+        "sha256": "4d46dc73cd575dfbbcbe622c2822e2599730fea2b3390f6fc0e8240fe39828a5",
+        "bytes": 13189
+      },
+      {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-wu-statistical/wu-tensor-realification-audit/audit.txt",
+        "sha256": "0a9e25a694b8b9f4ee188f6390200921e99c3e387b3171e89298d1107af20ebc",
+        "bytes": 9422
+      },
+      {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-wu-statistical/wu-direct-norm-realification.txt",
+        "sha256": "68fb55ed96a0bb6440f79f4aa312eff828c7efd8738bbee6c7f6325387ab28df",
+        "bytes": 2909
+      },
+      {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-wu-statistical/poisson-explicit-exact-cutoff.txt",
+        "sha256": "2689dfaed56b0da141a052786d9c3653dfb043cfabe8e4ed7bf8770688de35c6",
+        "bytes": 3562
+      }
+    ],
+    "actual_inherited_replay": {
+      "verdict": "PASS",
+      "independent_scalar": {
+        "partition": "256 equal closed cells on [1/8,1/2]",
+        "minimum_certified_floor12": "188368211/1000000000000",
+        "center_certified_floor12": "12343541/500000000000",
+        "ball_lipschitz_upper": "22086117/68"
+      },
+      "independent_matrix": {
+        "exact_cold_identity_exponents": [
+          "2",
+          "3",
+          "3/2",
+          "5/2",
+          "5/3",
+          "25/8",
+          "25/17"
+        ],
+        "signed_and_unsigned_traces_distinct": true,
+        "center_spectrum": [
+          "1/8833",
+          "32/8833",
+          "1024/8833",
+          "7776/8833"
+        ],
+        "coherent_discord_commutator_HS_squared": "46009089/780218890000000000000000000000"
+      }
+    },
+    "inherited_replay_command": "/opt/homebrew/bin/python3.12 -B /Users/macstudio/omega/trureturing-source-theories/replay/wu-warm-real-band/audit-portable.py",
+    "inherited_receipt_sha256": "5b583a197b33b8faa61db5540c4da636685bbfed260dc9c659dcbf8c61c944a4"
+  },
+  "constants": {
+    "complex_floor": "11/2000000",
+    "spectator_floor": "11/1600000",
+    "composed_complex_anchor_spectator_floor": "27/6400000",
+    "relative_operator_norm_allowance": "1/400",
+    "chi_square_allowance": "1/160000",
+    "imaginary_width_over_old_radius": 500000
+  },
+  "complex_four_spectrum": {
+    "epsilon": "1/400000",
+    "triangle_imaginary_part": "-101933634099729967014279022496566643773008/1147652996278999344627983787121248992673034441343095",
+    "warm_discord_commutator_imaginary_03": "677893026783/353390667533200000",
+    "chi_square_exact": "1435141543762673362859302037/26011812228339847363845120000000000",
+    "positive_four_spectrum_by_exact_Weyl_bounds": true,
+    "nonreal_under_every_diagonal_rephasing": true
+  },
+  "signed_physics": {
+    "three_mode_sign_matrices_verified": 8,
+    "exact_signed_relations_and_dephasing_covariance": true,
+    "terminal_tracial_X_symmetry_swaps_jump_orientations": true
+  },
+  "correlated_nontracial_spectator": {
+    "fields_log2_multipliers": [
+      3,
+      12,
+      2
+    ],
+    "cap_log2_multiplier": 12,
+    "actual_all_CAR": true,
+    "exact_matrix_has_Gaussian_rational_entries": true,
+    "unchanged_marginals": true,
+    "correlated_and_discord_on_both_sides": true,
+    "relative_operator_norm": "1/400",
+    "chi_square_exact": "41/56531200",
+    "baseline_masses_over_44165": [
+      1,
+      4,
+      1024,
+      4096,
+      32,
+      128,
+      7776,
+      31104
+    ],
+    "perturbation_operator_norm": "4/1104125",
+    "faithful_eight_distinct_eigenvalues_by_Weyl": true,
+    "noninteger_product_prefix_checks": [
+      {
+        "active_prefix": "I",
+        "overlap": "1",
+        "exact_s_5_over_2_spectator_energy": "0"
+      },
+      {
+        "active_prefix": "Z_w",
+        "overlap": "456635763103928698865017878435073/456889110545193936410006860995073",
+        "exact_s_5_over_2_spectator_energy": "168898294176825029992655040000/456889110545193936410006860995073"
+      },
+      {
+        "active_prefix": "Z_c",
+        "overlap": "3440072341857103085961982861718833/3457297136452389484679789679158833",
+        "exact_s_5_over_2_spectator_energy": "11483196396857599145204544960000/3457297136452389484679789679158833"
+      },
+      {
+        "active_prefix": "Z_w Z_c",
+        "overlap": "20461320640662531082511697470527592673343322593/20575135412008495906558916591288191013834522593",
+        "exact_s_5_over_2_spectator_energy": "75876514230643216031479413840398893660800000/20575135412008495906558916591288191013834522593"
+      }
+    ]
+  },
+  "checker_sha256": "070b677a72bd56f4bdaffb450d3d40348c471be5f37788b82e3561ba0fcf4aef"
+}

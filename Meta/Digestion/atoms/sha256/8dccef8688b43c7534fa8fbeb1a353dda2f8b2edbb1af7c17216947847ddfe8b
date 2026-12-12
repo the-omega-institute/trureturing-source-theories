@@ -1,0 +1,5 @@
+## 529. Relative coherence with arbitrary signed spectators
+
+Put any faithful active density $\sigma_A$ before $k\ge1$ spectators, with original active reference $D_A$ and cap $B$. Every spectator field $\beta_r\in[0,B]$, cross sign and internal spectator sign is arbitrary. Set $D_S=\bigotimes_rd_r$, $\Sigma=\sigma_A\otimes D_S$. Its literal spectator jump is $J_r=P_r\otimes F_r$, where $P_r=\prod_{i\ {
+m active}:\epsilon_{ir}=-1}Z_i$, and $F_r$ contains exactly its earlier spectator parity string and $e_r$. Active jumps are $J_i^A\otimes I$.
+

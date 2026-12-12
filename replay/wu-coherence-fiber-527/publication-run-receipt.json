@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/opt/homebrew/bin/python3.12",
+    "-B",
+    "packets/wu-coherence-fiber-527/replay.py"
+  ],
+  "cwd": ".",
+  "started_at": "2026-12-12T05:43:29.231062+00:00",
+  "finished_at": "2026-12-12T05:43:29.388008+00:00",
+  "elapsed_seconds": 0.15682095899999998,
+  "exit_code": 0,
+  "stdout": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-centered-dominance/quantum-publication/terminal/wu-replay.stdout",
+  "stderr": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-centered-dominance/quantum-publication/terminal/wu-replay.stderr"
+}
