@@ -948,3 +948,642 @@ These ordinary proofs and replays do not provide Lean/kernel coverage, frozen st
 
 ## 追加锚（本行以下为增补区）
 
+
+## 108. Stationary joins and three-endpoint activity
+
+**theorem 108.1 (stationary joins and three-endpoint activity).** For the exact noncommuting Jacobi–KMS family and same physical cut of §§103–105, optimizing the stationary join strength and depth gives the sharp supremum of the third-label angular gain at each fixed allowed weight. A finite tree of three original labels strictly improves the optimized pair and every midpoint-depth converse at the prescribed weight for every fixed $D>0$ and sufficiently large fixed $C$. Every fixed finite binary geometric-mean tree has a leading large-$C$ coefficient optimized by the three stated endpoint labels. Tensor powers of the synthetic means are dominated at each length by genuine whole-power mixtures of the original states.
+
+Proof. The original inverse chart, physical cutoff and grouped tensor-power hypotheses are retained. Section 105 established the three-label advantage at midpoint joins. This section derives the free-strength stationary optimum and finite-tree activity.
+
+```text
+WEAK STATIONARY JOINS IMPROVE THE ORIGINAL THREE-LABEL JACOBI CONVERSE
+AND A CONSTRAINED THREE-ENDPOINT ACTIVITY THEOREM
+
+Author: this Codex research execution, 12 December 2026.
+Read-only Theory pin: 950ce6e54f90a05788e8df8ed781229806f4fcd2.
+Canonical checkout: /Users/macstudio/omega/trureturing-source-theories.
+Every source read was by exact git show; no repository changes, new checkout,
+Lean, Oracle, or additional agent dispatch were used.
+
+0. Result and comparison with the actual pinned antecedents
+
+The premise that three labels can beat the pair envelope is ALREADY proved
+in pinned Continuation II, Section 105. It is not a new claim of this work.
+Sections 106 and 107 treat exact centers and measured critical risk, not
+optimization of the stationary mean iteration. The new statements here are:
+
+(i) An explicit sharp supremum of the third-label angular gain over every
+finite depth and every stationary join strength, at fixed 0<w<=1/2. It is
+strictly greater than the best midpoint-depth gain. In particular it gives
+a finite three-original-label converse that, for sufficiently large fixed
+C and every fixed D>0, strictly improves BOTH (104.5) and every midpoint
+depth of Section 105 at that section's prescribed weight w_*.
+
+(ii) For every fixed finite binary geometric-mean tree, the leading
+large-C coefficient is optimized using just the three labels
+(1,C+D), (2,C), (2,C+D). Every low-gap/branch-1 leaf has positive activity
+coefficient. Thus only branch 2 can require both endpoints in this class.
+A one-branch finite tree cannot give a positive M_m-scale loss at all.
+These are constrained witness/activity results, not an unrestricted
+least-favorable whole-power mixture support theorem.
+
+The finite-tree operators below are synthetic, generally unnormalized
+comparison operators. Their tensor powers are dominated by genuine convex
+mixtures of whole powers of the ORIGINAL states, at EVERY tensor length.
+Thus their converse is valid for all coherent physical effects. No
+one-copy-average power replaces a mixture of whole powers.
+
+1. Literal physical hypotheses, exact roots, and unaltered cut
+
+Retain ALL hypotheses of preceding-volume Proposition 2.1 and Continuation I
+(103.1)-(103.4), (104.1)-(104.3). In particular the inverse temperature is
+one. The reference H_0 is the same connected zero-onsite Jacobi half-line:
+positive sufficiently small hopping t_ref, with 0<s_ref<t_ref on (4,5), in
+the prescribed smallness order. E retains sites 2,3,...; O observes physical
+sites 1,2. The allowed perturbations W use precisely the original four onsite
+and first-two-bond coordinates in a single faithful interior inverse chart.
+With f_0(x)=(1+exp(x))^{-1} and g_0(x)=sqrt(x(1-x)), the reference and map are
+
+ D_0=f_0(H_0), B_0=E*D_0E,
+ A_0=g_0(D_0) E g_0(B_0)^{-1},
+ R_W=D_0+A_0(E*f_0(H_0+W)E-B_0)A_0*,
+ F(W)=(O*f_0(H_0+W)O, O*R_W O).
+
+This is the actual ordinary Petz return; it is not a fitted recovery.
+Here and below the star on a map denotes its adjoint. Use the fixed (H,L)
+orbital order. Define
+
+ V=p(1-p), alpha=p^2, beta_p=(1-p)^2, delta=1-2p>0,
+ xi=2 log((1-p)/p), theta=log(p/(1-p)),
+ K=diag(1-p,p), rho=diag(V,beta_p,alpha,V),
+ I_1(x)=log(1-p+p exp(x))-px,
+ I_2(x)=log(1+2V(cosh(x)-1)),
+ I_1(a)=I_2(b)=I>0, 0<a<xi,
+ u=(xi-a)/2, v=xi/2, d=v-u>0.                         (1)
+
+The parameters must be source-admissible; arbitrary numerical u,v are not
+asserted realizable. All subsequent theorems hold for EVERY such u,v.
+
+Fix finite D>0 and sufficiently large finite C>2. Let h_m -> 0,
+sqrt(m) h_m^2 -> infinity and M_m=m h_m^2. For c in [C,C+D] set
+s_1(c)=c, s_2(c)=c-1, and use the EXACT nearby roots
+
+ I_1(t_1)+delta(xi-t_1)sin^2(c h_m)=I,
+ I_2(t_2)+delta xi sin^2((c-1)h_m)=I.                 (2)
+
+Let ell(x)=(1+exp(-x))^{-1},
+q_1(t)=(1-p,ell(theta+t)), q_2(t)=(ell(-theta+t),ell(theta+t)),
+
+ L_{j,c,m}=Rot(-s_j(c)h_m) diag(q_j(t_j)) Rot(-s_j(c)h_m)^T,
+ W_{j,c,m}=F^{-1}(K,L_{j,c,m}),
+ tau_{j,c,m}=Dens(L_{j,c,m}),
+ Dens(L)=det(1-L) direct-sum [L-det(L)1_2] direct-sum det(L). (3)
+
+In their own axes the four masses are
+(V,beta_p,alpha exp(t_1),V exp(t_1))/Z_1(t_1), and
+(V exp(-t_2),beta_p,alpha,V exp(t_2))/Z_2(t_2), respectively.
+Thus every full-density entropy D(rho||tau_{j,c,m}) is EXACTLY I.
+The half-gaps are u+O(h_m^2), v, uniformly at fixed C,D. Scalar sectors,
+normalization, and the full two-dimensional middle block are retained.
+
+Use EXACTLY the original common bond deletion (N_m,N_m+1) in H_0 and EVERY
+H_0+W. Recompute the ordinary Petz map with that cut reference and retained
+compression. Denote the actual cut nulls and alternatives by rhohat_lambda,m
+and tauhat_lambda,m. For the original B_m=o(m^{-1/2}), the inherited bounds are
+
+ exp(-K_0 B_m) tau_lambda,m <= tauhat_lambda,m
+                         <= exp(K_0 B_m) tau_lambda,m,
+ sup_lambda D_tr(rhohat_lambda,m^{tensor m},rho^{tensor m})
+                  <= K_0 sqrt(m) B_m = eta_m -> 0.             (4)
+
+No cut is reselected in this argument. The existing sufficient contour rule
+N_m-4-log(m)/(2 kappa) -> infinity may be used as in the source. Only its
+stated B_m condition is needed. In particular m B_m=o(sqrt(m))=o(M_m), and
+B_m=o(|h_m|). The original correlations and nonzero leading commutators
+survive. Distinct endpoint labels of branch 2 also have different axes when
+D>0, with nonzero leading commutator. The nulls after cutting need not agree.
+
+H_m^epsilon(C,D) is precisely the original all-effects exponent: all effects
+0<=T<=1 with EVERY cost Tr(tauhat_lambda,m^{tensor m} T)<=exp(-R), and
+sup_lambda Tr(rhohat_lambda,m^{tensor m}(1-T))<=epsilon.
+Fix 0<epsilon<1. A label is fixed on the entire row.
+
+2. General stationary loop: exact whole-power budget and angular gain
+
+For positive matrices X,Y let X#_qY=X^{1/2}(X^{-1/2}YX^{-1/2})^qX^{1/2}.
+Fix 0<w<1, and a join strength 0<t<1. Define
+
+ H=u+wd, z=sinh(wd)/sinh(d) * sinh(v)/sinh(H),
+ beta_t=tw/(1-w+tw), r_t=(1-t)(1-w)/(1-w+tw),
+ chi_t=sinh((1-t)wd)/sinh(wd)
+                    * sinh((1-w)d)/sinh((1-w+tw)d).           (5)
+
+Write A_m=tau_{1,C+D,m}, B_m^lab=tau_{2,C,m},
+E_m=tau_{2,C+D,m}. Do not confuse B_m^lab with cutoff error B_m. Set
+
+ S_0=A_m#_w E_m,
+ S_{n+1}=(S_n#_t A_m)#_{beta_t} B_m^lab, n>=0.                (6)
+
+Every n below is a fixed FINITE integer. For every tensor length l>=1,
+
+ S_n^{tensor l} <= (1-w) A_m^{tensor l}
+       +w(1-r_t^n)(B_m^lab)^{tensor l}+w r_t^n E_m^{tensor l}. (7)
+
+Proof. The mean is tensor multiplicative and obeys X#_qY<=(1-q)X+qY.
+Apply this inequality at every node on the l-copy carrier, not just on one
+copy. Each cycle retains r_t of the old coefficients and adds
+((1-beta_t)t,beta_t,0). The identities
+r_t(1-w)+(1-beta_t)t=1-w and r_t w+beta_t=w give (7) by induction.
+All three coefficients are positive for n>=1. Tracing (7) against any
+positive effect transfers the three original costs to S_n^{tensor m}.
+Neither the effect nor the original alternatives must commute. QED.
+
+If E_m=B_m^lab, all iterates are A_m#_w B_m^lab EXACTLY. Indeed along the
+same positive geodesic G_s=A#_sB,
+G_s#_qG_t=G_{(1-q)s+qt}, by congruence reduction to powers of A^{-1/2}BA^{-1/2}.
+The outer geodesic coordinate is (1-beta_t)(1-t)w+beta_t=w.
+
+For determinant-one middle blocks of half-gaps x,y, the first-order output
+axis of a mean at weight q is (1-z_0)s+z_0 k, where
+
+ z_0=[sinh(q(y-x))/sinh(y-x)] sinh(y)/sinh((1-q)x+qy).       (8)
+
+This follows from the exact 2 by 2 Cayley-Hamilton formula
+
+ X#_qY=[sinh((1-q)L)/sinh L]X+[sinh(qL)/sinh L]Y,
+ L=arcosh(Tr(X^{-1}Y)/2).                                  (9)
+
+All apparent zero-gap singularities have their continuous values.
+The limiting half-gap in one loop is H -> J=u+(1-t)wd -> H.
+Applying (8) at the two joins shows that the retained old-axis derivative
+is exactly chi_t in (5). Thus changing only E's offset by D changes the
+root axis by z chi_t^n D. Its arithmetic whole-row weight is w r_t^n.
+Put
+
+ e_{n,t}=wv r_t^n-Hz chi_t^n.                              (10)
+
+The midpoint case t=1/2 is precisely Section 105, including its r,chi and e_n.
+Strict convexity of sinh gives 0<chi_t<r_t<1. In addition
+
+ Hz-wv = [sinh u sinh v/sinh d]
+       * [(1-w)f(u)+w f(v)-f(H)] >0, f(x)=x coth x,          (11)
+
+because f''(x)=2 csch^2(x)(x coth x-1)>0. Denote Acal=Hz/(wv)>1.
+
+3. Sharp optimization over stationary strengths AND depths
+
+THEOREM A. For fixed 0<u<v and 0<w<=1/2, define
+
+ lambda_w=w(1-w)d[coth(wd)+coth((1-w)d)]>1,
+ L_* = log(lambda_w Acal)/(lambda_w-1),
+ E_* = wv(1-1/lambda_w)(lambda_w Acal)^(-1/(lambda_w-1)).    (12)
+
+Then
+
+ sup {e_{n,t}: 0<t<1, n a finite nonnegative integer}=E_*>0. (13)
+
+Every individual e_{n,t} is STRICTLY below E_*. The supremum is approached
+by finite constructions: at integer depth N set
+
+ r_N=exp(-L_*/N),
+ t_N=(1-w)(1-r_N)/(1-w+w r_N),
+ e_N=wv exp(-L_*)-Hz chi_{t_N}^N.                         (14)
+
+There is an explicit error bound. With
+ B_d=(sinh d/d)(coth d-1/d)>0, a_0=wd,
+
+ 0<E_*-e_N <= Hz exp(-lambda_w L_*)
+                  [exp(B_d a_0 L_*^2/N)-1].               (15)
+
+Hence to ensure e_N>E_*-sigma, for any sigma>0, it suffices to take a positive
+integer
+
+ N > B_d a_0 L_*^2 /
+          log(1+sigma exp(lambda_w L_*)/(Hz)).              (16)
+
+Proof. Write a_0=wd, b_0=(1-w)d and x=(1-t)a_0. Then
+
+ r_t=(b_0/a_0)x/(d-x),
+ chi_t=(sinh b_0/sinh a_0)sinh x/sinh(d-x).
+
+As x increases from 0 to a_0, r and chi increase from 0 to 1. Their
+logarithmic differential ratio is
+
+ lambda(x)=d log chi/d log r
+   = x(d-x)/d [coth x+coth(d-x)]
+   = (sinh d/d)[x/sinh x][(d-x)/sinh(d-x)].                (17)
+
+Let k(x)=coth x-1/x. It is strictly increasing since
+k'(x)=1/x^2-csch^2 x>0, and k(0+)=0. Therefore
+
+ d log lambda(x)/dx = k(d-x)-k(x)>0  for 0<x<d/2.          (18)
+
+Because a_0<=d/2, lambda(x)<lambda(a_0)=lambda_w for every x<a_0.
+Also lambda_w=(1-w)f(wd)+w f((1-w)d)>1, since f(y)>1 for y>0.
+Integration from x to a_0 gives the strict bound
+
+ log chi_t > lambda_w log r_t, equivalently chi_t>r_t^{lambda_w}. (19)
+
+For n>=1 put L=-n log r_t>0. Then
+
+ e_{n,t}<wv exp(-L)-Hz exp(-lambda_w L)=:g(L).
+
+The derivative g'(L)=-wv exp(-L)+lambda_w Hz exp(-lambda_w L)
+changes sign exactly once, at L_*. It is positive before and negative
+after L_*. Its maximum is exactly (12). For n=0 the gain is wv-Hz<0.
+This proves the upper bound and strictness in (13).
+
+For (14), log r_N=-L_*/N. The corresponding x_N satisfies
+x_N=r_N a_0 d/(b_0+a_0 r_N), so x_N -> a_0. Formula (17) yields
+N log chi_{t_N} -> -lambda_w L_*; hence e_N -> E_*.
+No physical m limit is involved in this scalar construction limit.
+
+For the explicit bound note from (17)-(18) that
+0<=lambda'(x)<=B_d on (0,a_0): both ratios y/sinh y are at most one,
+and k(d-x)-k(x)<=k(d). Furthermore
+
+ a_0-x_N=a_0 b_0(1-r_N)/(b_0+a_0 r_N)<=a_0 L_*/N.
+
+Consequently Delta_N=N log chi_{t_N}+lambda_w L_*>0 obeys
+
+ Delta_N=N integral_{x_N}^{a_0}(lambda_w-lambda(x)) d log r(x)
+       <=B_d(a_0-x_N)L_*<=B_d a_0 L_*^2/N.
+
+Since E_*-e_N=Hz exp(-lambda_w L_*)[exp(Delta_N)-1], (15)-(16)
+follow. This also proves existence of a suitable fixed finite N without
+using numerical evidence. QED.
+
+COROLLARY A1 (strict gain over every midpoint depth). Put t_0=1/2,
+r_0=r_{t_0}, chi_0=chi_{t_0}, and
+
+ tau=log[Acal(1-chi_0)/(1-r_0)]/log(r_0/chi_0),
+ n_mid=floor(tau)+1,
+ E_mid=wv r_0^{n_mid}-Hz chi_0^{n_mid}.                     (20)
+
+Then E_mid=max_{n>=0}e_{n,1/2}>0 and E_*>E_mid. If tau is an integer,
+tau and tau+1 both maximize, so this convention is still valid.
+Choose sigma=(E_*-E_mid)/2 in (16). The resulting finite N satisfies
+
+ e_N>E_mid+(E_*-E_mid)/2>0.                               (21)
+
+Proof. The sign of e_{n+1,1/2}-e_{n,1/2} is the sign of
+Acal(1-chi_0)/(1-r_0) (chi_0/r_0)^n-1. Thus (20) gives a maximum.
+Some finite n has positive gain because chi_0/r_0<1 and Acal>1.
+It is attained at a finite n, and Theorem A is strict at that n.
+Equations (15)-(16) prove (21). QED.
+
+4. The full-density coefficient and its transfer to the actual physical test
+
+For completeness here is a finite recurrence specifying the coefficient,
+including its constant term; no spin-sector normalization is used.
+For gaps x,y>0 and 0<q<1 put D_0=y-x, H_0=(1-q)x+qy and
+
+ aa=sinh((1-q)D_0)/sinh D_0, bb=sinh(qD_0)/sinh D_0,
+ aa'=((1-q)cosh((1-q)D_0)-aa cosh D_0)/sinh D_0,
+ bb'=(q cosh(qD_0)-bb cosh D_0)/sinh D_0,
+ z_0=bb sinh y/sinh H_0,
+ T_0=-2 sinh x sinh y/sinh D_0
+                       * (aa' cosh x+bb' cosh y)/sinh H_0,
+ P_{x,y;q}=4(H_0 z_0-qy),
+ Q_{x,y;q}=2qy-2H_0 z_0^2-T_0.                            (22)
+
+The primes differentiate D_0 while q is fixed, just as (104.4); this is
+not total differentiation of all gaps. At x=y the continuous values are
+z_0=q, P=0, Q=2q(1-q)(x-sinh x cosh x). Formula (22) also applies when
+y<x by its signed-gap continuation.
+
+Represent a leaf by (half-gap,axis,defect coefficient)=(x,s,0), and define
+
+ JOIN_q((x,s,K),(y,k,L))=
+  ((1-q)x+qy, (1-z_0)s+z_0 k,
+   (1-q)K+qL+P_{x,y;q}s(s-k)+Q_{x,y;q}(s-k)^2).            (23)
+
+Start with (u,C+D,0), (v,C-1,0), (v,C+D-1,0), and perform (6).
+Call its last coordinate K_{n,t}(C,D;w). Then exactly as a coefficient,
+
+ I-D(rho||S_n)=delta K_{n,t}(C,D;w) h_m^2+O_{C,D,n,t,w}(h_m^4),
+ K_{n,t}(C,D;w)=C[(D+1)P_w+4D e_{n,t}]+b_{n,t}(D;w),
+ P_w=4(Hz-wv),
+ b_{n,t}=K_{n,t}(0,D;w), using only formal offsets at C=0. (24)
+
+Proof of (23)-(24). On determinant-one matrices X=diag(exp x,exp(-x)),
+Y=Rot(omega)diag(exp y,exp(-y))Rot(omega)^T, (9) has
+cosh L=cosh(y-x)+2 sinh x sinh y sin^2 omega.
+Its positive log eigenvalue is H_0-T_0 omega^2+O(omega^4) and its axis
+is z_0 omega+O(omega^3). If the null high axis relative to X is zeta,
+the defect between its mean log and the weighted individual logs has
+high-null diagonal entry
+
+ (H_0-T_0 omega^2)cos(2zeta-2z_0 omega)
+ -(1-q)x cos(2zeta)-qy cos(2zeta-2omega)
+ =P_{x,y;q} zeta omega+Q_{x,y;q}omega^2
+                                      +O((|zeta|+|omega|)^4).
+
+Setting zeta=s h_m, omega=(s-k)h_m proves the local defect in (23).
+Prior subtree defects telescope with weights (1-q),q, giving the rest.
+
+To justify FULL-density cancellation let alpha_i be the arithmetic leaf
+weights. Direct-sum compatibility makes the vacuum and double log entries
+of S exactly sum_i alpha_i log tau_i. The determinant identity
+det(X#_qY)=det(X)^{1-q}det(Y)^q does the same for the middle scalar log.
+The remaining middle log defect is traceless. Thus
+
+ I-D(rho||S)=Tr rho[log S-sum_i alpha_i log tau_i]
+           =delta[log S-sum_i alpha_i log tau_i]_{HH}.       (25)
+
+This uses the EXACT equality D(rho||tau_i)=I before any expansion.
+At aligned axes that defect vanishes identically for arbitrary positive
+gaps and masses. Analyticity and simultaneous angle reversal show that
+the exact O(h_m^2) root/gap shifts in (2) change its diagonal defect only
+at order h_m^4. Analyticity on the compact faithful chart gives a true
+bounded remainder for each fixed finite tree.
+
+For the affine identity remove the common angle -C h_m. With offsets q_i,
+limiting gaps x_i, root gap H and root axis offset q_out, the leading
+off-diagonal defect is 2[sum alpha_i x_i q_i-H q_out]h_m.
+Rotating back adds 4C[sum alpha_i x_i q_i-H q_out]h_m^2 to its high diagonal.
+There is no C^2 term because the zeroth-order defect vanishes. When E=B,
+the geodesic identity reduces the tree to A#_wB, and this bracket is
+(D+1)(Hz-wv). Moving only E's offset from -1 to D-1 changes it by
+D[wv r_t^n-Hz chi_t^n]=D e_{n,t}. This proves (24).
+
+THEOREM B (new physical lower bound on the loss). At w=w_* from (104.6),
+0<w_*<1/2. Choose N by (16),(21), fix t=t_N, and set
+K_ref(C,D)=K_{N,t_N}(C,D;w_*). Then for all sufficiently large fixed C,
+
+ K_ref(C,D)>K_pair(C,D),
+ K_ref(C,D)>sup_{n>=0} K_{n,1/2}(C,D;w_*),                 (26)
+
+and for the ORIGINAL full physical continuum and actual common cut,
+
+ H_m^epsilon(C,D)<=mI-delta K_ref(C,D)M_m+o(M_m).           (27)
+
+More strongly, at R_m=mI-kM_m+o(M_m), k<delta K_ref, every family-feasible
+collective effect has rejection tending to one under EVERY actual cut
+null, uniformly over labels and effects. The new lower side of the gap is
+
+ delta K_ref <= liminf_m (mI-H_m^epsilon)/M_m
+            <= limsup_m (mI-H_m^epsilon)/M_m
+            <= delta inf_q L_D(C,q).                       (28)
+
+The right side is exactly the independently attainable readout of
+Theorem 103.2, unchanged here. All preparation parameters, w_*, N,t_N,
+D and C are fixed BEFORE m -> infinity. The comparison C -> infinity
+is successive, with D fixed.
+
+Proof of the strict comparisons. The source gives
+K_pair=C(D+1)P_*+O_D(1). Equation (24) and e_N>0 imply the first
+inequality eventually. To compare ALL midpoint depths, their constant
+terms b_{n,1/2} are uniformly bounded. Indeed run (23) at C=0; every axis
+lies in [-1,D] by 0<=z_0<=1, and the two intermediate gaps are the fixed
+H,J. A cycle gives b_{n+1}=r_0 b_n+f_n with |f_n|<=F_0 independent of n.
+For example for Delta=D+1 and Q0=max(1,D), a join's local term is bounded by
+|P|Q0 Delta+|Q|Delta^2. Sum these bounds for the two joins with the outer
+weight (1-beta_0) on the first to obtain F_0. Therefore
+|b_n|<=|b_0|+F_0/(1-r_0)=:B_mid. Since e_{n,1/2}<=E_mid,
+
+ sup_n K_{n,1/2} <= C[(D+1)P_*+4D E_mid]+B_mid.
+
+The finite new tree has b_ref finite and e_N-E_mid>0. Thus, in addition
+to the source's sufficiently-large-C requirements, it suffices for the
+second comparison to take
+C>(B_mid-b_ref)/(4D(e_N-E_mid)). This also makes (26) quantified.
+No uniform asymptotic-in-m remainder over growing midpoint depths is used.
+
+Proof of the all-effects physical converse. By (4), a cut-feasible effect
+has the three uncut costs at threshold R'=R-K_0 m B_m. Equation (7)
+therefore gives Tr S_N^{tensor m}T<=exp(-R'). The synthetic S_N is NOT
+normalized. Uniform faithfulness gamma 1<=tau_i<=1, monotonicity and the
+arithmetic bound give gamma 1<=S_N<=1; hence its spectral log ratios
+against rho have bounded one-copy variance and all finite moments.
+
+For spectral resolutions rho=sum rho_a |a><a|, S=sum s_b |b><b|, the
+masses rho_a |<a,b>|^2 give a probability law on log(rho_a/s_b), of mean
+D(rho||S), even when Tr S is not one. Its tensor law has mean mD and
+variance O(m). The spectral triangle inequality (104.14) reads, at cost
+exp(-R'), for every g>0,
+
+ sqrt(Pr{L_m<=R'-g}) <= sqrt(Tr rho^{tensor m}(1-T))+exp(-g/2). (29)
+
+One obtains it by splitting each overlap <a,b> through (1-T) and T,
+applying the weighted l^2 triangle inequality on the indicated spectral
+set, then using T^2<=T, (1-T)^2<=1-T and the cost bound. Thus it applies
+to arbitrary coherent effects, not just diagonal tests.
+
+By (24), R'-mD(rho||S_N)=(delta K_ref-k)M_m+o(M_m).
+Choose g a fixed smaller positive multiple of M_m. Chebyshev makes the
+probability in (29) tend to one because m/M_m^2=1/(m h_m^4)->0.
+The ideal rejection tends to one uniformly over such effects. Equation
+(4) transfers this uniformly to every actual cut null. For fixed epsilon
+one also gets directly
+
+ H_m^epsilon<=mI-delta K_ref M_m
+                +O(mh_m^4)+O_epsilon(sqrt(m))+O(m B_m).
+
+All errors are o(M_m). This proves (27)-(28). At finer sqrt(m) scale one
+must keep EXACT mD(rho||S_N); this proof does not substitute its quadratic
+expansion at that scale. It requires neither mh_m^4=o(sqrt(m)) nor
+mB_m=o(1). QED.
+
+The explicit successive large-displacement consequence is
+
+ liminf_{C->infinity} (1/C) liminf_{m->infinity}
+       (mI-H_m^epsilon(C,D))/M_m
+ >= delta[(D+1)P_*+4D E_*].                              (30)
+
+To prove (30), first fix any sigma>0 and one finite construction from
+(16), use (24),(27), then let C -> infinity with that construction fixed,
+and finally let sigma decrease to zero. This is a family of finite
+witness inequalities. It does not use any depth growing with m or exchange
+the copy and displacement limits. The gain 4delta D E_* is positive for
+every source-admissible u,v and every D>0, and is strictly larger than
+4delta D E_mid from all the midpoint depths at w_*.
+
+5. Constrained activity in the entire finite binary mean-tree class
+
+THEOREM C. Fix any finite rooted binary tree of # means, with internal
+weights strictly between zero and one. Leaves may repeat labels freely,
+with limiting half-gaps x_i in {u,v} and offsets q_i in [0,D] for branch 1,
+[-1,D-1] for branch 2. Let alpha_i>0 be the arithmetic leaf weights,
+w=sum_{i:x_i=v}alpha_i, H=(1-w)u+wv. Suppose 0<w<1.
+Write q_out=sum_i b_i q_i for the first-order root axis, b_i>0,
+sum b_i=1, and define
+
+ gamma_i=alpha_i x_i-H b_i.                              (31)
+
+Then gamma_i>0 for EVERY branch-1 leaf, sum_i gamma_i=0, and
+
+ sum_{x_i=u}gamma_i=Hz_w-wv=P_w/4,
+ sum_{x_i=v}gamma_i=-P_w/4.                              (32)
+
+For this tree the largest leading C coefficient over all original leaf
+coordinates is exactly
+
+ max_{q_i} lim_{C->infinity} K_tree(C;q_i)/C
+       =(D+1)P_w+4D sum_{x_i=v}(gamma_i)_+.              (33)
+
+It is attained with all branch-1 leaves at (1,C+D), positive-gamma
+branch-2 leaves at (2,C+D), and negative-gamma branch-2 leaves at (2,C).
+Zero-gamma branch-2 leaves are indifferent at this order. A strict gain
+over (D+1)P_w REQUIRES both signs among branch-2 leaves. If a tree uses
+only one branch, its entire M_m coefficient K_tree is nonpositive.
+
+Proof. On an edge where a child has gap x, sibling gap y, and arithmetic
+weight a in (0,1), formula (8) gives its angular response factor
+
+ k_edge=[sinh(a(x-y))/sinh(x-y)] sinh x/sinh H_parent.
+
+If g(x)=sinh x/x, then
+
+ H_parent k_edge/(a x)=g(x)/g(H_parent) * kappa_edge,
+ kappa_edge=sinh(a(x-y))/(a sinh(x-y)) in (0,1].           (34)
+
+At x=y it equals one; otherwise strict convexity of sinh gives a strict
+inequality. Multiplying down a root-to-leaf path telescopes the g factors:
+
+ H b_i/(alpha_i x_i)=g(x_i)/g(H) product_path kappa_edge. (35)
+
+The function g is strictly increasing on positive arguments. For x_i=u,
+H>u, so the right side is strictly less than one and gamma_i>0.
+The sum of gamma is sum alpha_i x_i-H sum b_i=0.
+
+If all leaves in each branch are assigned the same axis and same state,
+every node lies on one A,B geodesic. The geodesic identity proved after
+(7) reduces the root EXACTLY to A#_wB. Thus its pooled derivative from
+branch 2 is z_w of (5): sum_{x_i=v} b_i=z_w. This identity is about the
+limiting derivative. Exact physical root changes of order h_m^2 do not
+change it. Equations (31)-(32) follow.
+
+As in the proof of (24), the common rotation shows
+K_tree(C;q)=4C sum_i gamma_i q_i+b_tree(q), with b_tree a continuous
+quadratic expression in the bounded offsets for this finite tree.
+The maximization of the C coefficient is separable and linear. Every
+positive gamma chooses its right endpoint and every negative gamma its
+left endpoint. For branch 1 the contribution is D P_w/4. For branch 2,
+writing E=sum(gamma_i)_+, its contribution is
+(D-1)E- sum_{gamma_i<0}gamma_i =D E+P_w/4. This proves (33).
+It also implies max_q K_tree=C[(D+1)P_w+4D E]+O_tree,D(1), since the
+constant term is uniformly bounded on the compact offset box.
+
+For a single branch all limiting gaps, including all internal gaps, are
+the same x. In (23) every P=0 and
+Q=2q(1-q)(x-sinh x cosh x)<0. Starting from leaf coefficient zero,
+induction gives K_tree<=0 at every C and offset assignment. The exact
+calibration gap shifts affect the diagonal defect only at order h_m^4
+as already established. QED.
+
+For the stationary tree of Sections 2-4, the initial E leaf has
+gamma_E=wv r_t^n-Hz chi_t^n=e_{n,t}; whenever it is positive it is a
+strict right-endpoint branch-2 witness in (33). Equation (32) also forces
+negative branch-2 activity. This explains the third label's gain within
+the finite-tree class, without making an unrestricted support inference.
+
+6. Numerical evidence, exact-source evidence, and literature/version check
+
+replay.py is an independent-from-Section-105-code implementation of the
+new formulas, with direct spectral matrix functional calculus on all four
+Fock masses, not just the scalar coefficient recurrence. It records exact
+git-show SHA-256 receipts for the three source volumes and the pinned
+Section-105 author proof, audit and correction in replay-output.json.
+It also checks genuine 16-dimensional whole-power Loewner order against
+a complex effect that fails to commute with an alternative. The replay is
+supporting finite arithmetic, not an independent research audit and not
+a directed interval or half-line inverse-radius certificate.
+The final replay passed 170 checks at 85 decimal digits. The direct
+16-dimensional whole-power comparison had minimum eigenvalue
+0.0000028877693312871797356...; its tested complex effect did not commute
+with A_m^{tensor 2}. The explicit sufficient prescription (16), rather
+than choosing a depth by search, gives N=396 in the illustration below;
+it yields e_N=1.4571041723715421574... *10^{-7}>E_mid. The smaller N=32
+below is an additional directly evaluated finite example.
+
+At the source's algebraic illustration p=.4, a=.2 (not a certified physical
+chart instance), u=.3054651081..., v=.4054651081...,
+w_*=.4988267956621368415..., the new quantities are
+
+ lambda_w=1.0008331898879492087...,
+ L_*=7.0520120916944471967...,
+ E_mid=7.2489856688695609178... * 10^{-8}, n_mid=7,
+ E_*=1.4575907903647708687... * 10^{-7},
+ E_*/E_mid=2.01075137536... .
+
+Already N=32, t_N=.1099730880206459672... gives
+e_N=1.4135338887840120333... *10^{-7}>E_mid.
+At C=100,D=3, K_ref=1.4120205361295150042... .
+For comparison the pinned n=8 midpoint coefficient is
+1.4120187496403898637..., and the optimized pair coefficient printed in
+Section 105 is 1.4119851911097918907... . The first 40 midpoint depths
+have their largest finite-C coefficient at n=8 in this illustration;
+the theorem about all depths is asymptotic in C and proved analytically,
+not extrapolated from this finite enumeration. The n=7 maximizing E_mid
+and n=8 maximizing that finite-C example are intentionally distinguished.
+
+At h=10^{-6} and h=5*10^{-7}, exact-root full-matrix normalized errors
+|(I-D(rho||S_N))/(delta h^2)-K_ref| are respectively
+1.69490462949... *10^{-7} and 4.23726108790... *10^{-8}; their ratio tends
+to four, and reversing h gives the same result. These are illustrations
+of the fourth-order remainder, not its proof. The theorem applies to
+all admissible physical parameters by the analytic arguments above.
+
+literature-evidence.json records successful primary HTTP reads and hashes.
+Checked version records on 12 December 2026:
+ * Frenkel--Mosonyi--Vrana--Weiner, arXiv:2503.13379, latest v5,
+   6 October 2026; primary HTML v5, I.2 and IX, was inspected. Iterated
+   tensor-multiplicative means and their AM-GM error comparisons are
+   established there; a general maximal three-operator description is
+   still explicitly open. No new general operator-mean framework is claimed.
+ * Mosonyi--Szilagyi--Weiner, arXiv:2011.04645, latest v2, 12 May 2021;
+   comparison use in IV.A (IV.95)-(IV.97) and Lemma IV.1 is the inherited
+   source attribution; this execution verified the version record.
+ * Swingle--Wang, arXiv:1811.04956, latest v3, 21 February 2019;
+   ordinary Gaussian Petz attribution remains Eq. (7) and III. This
+   execution verified the version record and retained the source physics.
+ * Berta--Brandao--Hirche, arXiv:1709.07268, latest v2, 23 July 2021;
+   whole-power composite testing and regularization context are prior work.
+   This execution verified the version/abstract record; its stationary
+   theorem is not used as a uniform triangular-array theorem here.
+
+The specific original three-label cycle and full-density recurrence are
+credited to pinned Section 105, its original author proof and independent
+audit. Sections 103-104 supply the exact physical continuum, spectral
+triangle, pair envelope and attainable PVM. The new contribution is the
+free-strength stationary-loop optimization (12)-(21), the resulting strict
+physical improvement (26)-(30), and constrained finite-tree activity
+(31)-(35). Novelty is relative to these inspected works and pinned
+neighbors; no exhaustive worldwide priority claim is made.
+
+7. Scope and unresolved part
+
+This strictly improves a concrete converse side of (104.15), beyond the
+already published Section-105 improvement, using the same three actual
+noncommuting branch labels and legitimate all-whole-power comparison.
+It also determines which endpoints suffice at leading large C in the
+entire fixed finite binary mean-tree class. The closed supremum E_* is
+only for the specified stationary-loop class with fixed w<=1/2. It is
+not claimed optimal among arbitrary multivariate comparisons or trees.
+
+The sharp unrestricted coefficient, its existence for each finite C,D,
+matching coherent achievability, and unrestricted least-favorable mixture
+support remain open. The finite-tree constrained activity theorem cannot
+be promoted to unrestricted support. Dense-set deletion still makes
+individual points nonessential in the original continuum. At D=0 all
+width gains vanish and (6) collapses to the two-label weighted mean, as
+the published two-operator comparison obstruction requires.
+
+The scalar refinement N->infinity is used to select fixed finite witnesses
+or prove a supremum of their coefficients, never to grow depth with m.
+Every application fixes temperature, interaction, collar, original cut
+sequence, D,C,tree and exact roots before the physical copy limit. No
+new square-root centering claim, refitted cut, unnormalized physical
+state, formal verification or official acceptance is asserted.
+```
+
+$\square$
+
+## 109. Source and scope of the append
+
+The original inverse chart, physical cutoff and grouped tensor-power hypotheses are retained. Section 105 established the three-label advantage at midpoint joins. This section derives the free-strength stationary optimum and finite-tree activity.
+
+The mathematical proof and its independent audit have SHA-256 digests `ef5ae2e4a7c692b60b376f3e7d15e7606641fcc905178ffb0d3cf28c2bb022f3` and `676fe2674576cc587b9df2e3e4f3a067247bc0732196ced5af1cb4d3c914a315`. The unrestricted whole-power coefficient and unrestricted support remain open. The comparison takes C large after the stated large-copy limit.
+
+## 追加锚（本行以下为增补区）
