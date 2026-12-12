@@ -1,0 +1,10 @@
+{
+  "pin": "27670b791901b9399bd7304529419775ffc4e8d9",
+  "source_path": "docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_V.md",
+  "full_volume_sha256": "21974cabb16e8139cd7a5b4466f2aad8fa76efb72a9fcf574f42413f299e0302",
+  "extract_sha256": "b81cfddd57daafd7f0f27db15f6fbc2af175f30b1fad809b5152d83317e8536e",
+  "accepted_arithmetic_source": "replay/q61-width-cap-219/wide-audit/independent_replay.py",
+  "accepted_arithmetic_full_source_sha256": "d8fb50229ec31bbfa2ac81f2f3bd5b169af697f9940c102c3b386571819f2a73",
+  "arithmetic_note": "Only ordered rational-pair class Q extracted from pinned accepted independent replay; all new graph/replay logic independent.",
+  "proof_sha256": "9b016774374cde0b25fbb6dab60b41dca6956668bb6f475fc1d1b8d92dd396d9"
+}

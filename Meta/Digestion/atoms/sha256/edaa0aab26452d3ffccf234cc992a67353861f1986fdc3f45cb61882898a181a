@@ -1,0 +1,113 @@
+**theorem 224.1 (Length-cycle exact value, physical attainment and starts).** Write A=union_{u,v in S} A_uv and define
+  lambda=(q t_P+p t_N)/L,   h=(t_P-t_N)/L,
+  mu=max(lambda,t_P-p/2,t_N-q/2).
+For a,b>=0 integers, k=a+b, D=ap-bq, put
+  B(a,b)=k lambda+hD-(|D|-W)_+/2+rho.
+If T has a directed cycle, the exact value is
+  V=max(mu, sup_{a+b in A} B(a,b)/(a+b+1)).
+If T is acyclic, the exact value is
+  V=max_{a+b in A} B(a,b)/(a+b+1).
+All these values belong to K for data in K, and a terminating
+algorithm decides all closed K thresholds. It decides the cycle hypothesis itself by finite operations. If the answer is
+above mu in the cyclic case, or always in the acyclic case, a legal
+eventually periodic Alice word attains the stated rate in the
+original game. The acyclic case can have V<mu.
+
+*Proof.* 1. Relation of physical scores and virtual starts. For a finite Bob
+row (m+x/2,m-x/2) with x in I=[-R,R], a translation with increment d in {p,-q} takes
+x to clip_I(x+d), I=[-R,R], and adds lambda+h d-|z|/2 to m, where
+z=x+d-clip_I(x+d). Reflection takes x to -x and adds rho. The actual
+free-terminal score is m-|x|/2. These are the literal min-plus column
+minima in (219.2), with overshoot telescoping as in (220.3). In particular closed contact has z=0.
+
+The update by an arbitrary fixed legal word is 1-Lipschitz in the
+sup norm on the finite Bob rows: apply monotonicity and common
+scalar translation to the two componentwise bounds on those rows.
+Thus any fixed virtual strip row with center zero differs from the
+true free-start score over that word by at most R/2. For prescribed
+Bob start, replace only the first edge of a free-start minimizing Bob
+walk by the edge from the prescribed vertex to the same destination.
+All such edges are legal. Completeness and bounded entries give the
+word-uniform bound in (219.4); the reverse inequality uses minimization
+over more free starts. A prescribed Alice start connects to the
+desired vertex by a fixed legal prefix. The finite row after that
+prefix differs from any fixed virtual strip row by a bounded amount,
+and min-plus nonexpansivity propagates it across every horizon. These
+comparisons transfer every constructed limiting rate to actual starts
+and preserve the whole-word order.
+
+2. Upper bound and exact realization of a block rate. In every
+actual interval from just after a J through the next J, k translation
+steps have a count pair as above and u,v are post-J vertices with
+k in A_uv. The block score is at most B(a,b) because its absolute
+overshoot sum is at least (|D|-W)_+. Indeed telescoping the phase
+increments gives sum z =D-(x_final-x_initial), where x_final is the phase after the translations and before the trailing J; both phases lie in I.
+This upper bound includes all strict clips and all guard equalities.
+
+Fix any admissible k,a,b. Choose a directed cycle of G_k and realize
+each arc by its own length-k translation skeleton followed by its
+particular physical J. At every position of each skeleton both labels
+are available. Use the following orders. If |D|<=W, start at -R for D>=0 and +R for D<0. Choose an
+enabled uncut step while both types remain. Such a step exists since
+[-R,R-p] and [q-R,R] cover I. Once one type remains, its trajectory is
+monotone between the current point and the predetermined final point
+in I. This gives an uncut word w of displacement D. Reflection at
+the actual end takes its phase to the negative of the last translation
+phase. On the next arc label its skeleton with w in reverse order,
+retaining the letters themselves. Its intermediate phases are the
+negatives of the forward phases in reverse order. The second J
+returns to the virtual initial phase. Use these two label orders
+alternately along the controller cycle, traversing the cycle twice if
+its length is odd. Both phase and Alice vertex close. Every block has
+gain B(a,b), including k=0 and |D|=W, so the resulting physical
+period realizes B(a,b)/(k+1).
+
+If D>W start at -R and choose an enabled uncut letter while both
+types remain. The positive letters cannot be exhausted before the
+negative ones, because otherwise the predicted final unclipped phase
+would be no larger than the current phase, although it lies above +R.
+After the last negative letter use all remaining positives with their
+actual clipping. The output is +R and all overshoots have nonnegative
+sign with sum D-W. J returns to -R. Give every arc of the controller cycle that same
+letter order and repeat the same phase cycle. Each block again has gain B(a,b). If D<-W, apply the same
+argument after reflecting the coordinates and exchanging positive and
+negative steps. Thus the legal controller period always realizes the
+claimed score from the virtual start. The comparison in part 1 proves
+its limiting rate from the actual start. An arbitrary unfinished
+period prefix costs a bounded amount, hence the attaining lower bound
+applies at every sufficiently large horizon.
+
+3. First and last blocks. If T is acyclic, every translation-only
+stretch has length at most the number of vertices minus one, and the
+same holds for first and final translation stretches. Every
+sufficiently long word includes J. So up to a uniform bounded initial
+and final contribution, its gain is at most the proposed maximum times
+its duration. The tuple of a legal period constructed in part 2 yields
+the corresponding rate. The set A is nonempty: strong connectivity
+of the full controller and the existence of a J edge give a directed
+cycle containing a J edge and hence some consecutive-J interval,
+possibly between repetitions.
+
+If T has a cycle, follow that translation skeleton indefinitely and
+assign the labels by the ordinary uncut rotation on a band of width
+L, or alternatively use all P or all N. These three constructions
+give the limiting rates lambda, t_P-p/2, and t_N-q/2 by telescoping
+phase displacement or literal endpoint saturation. They give the
+lower bound mu. Every translation-only block, including possibly
+unbounded first and last blocks, has excess over k mu bounded by
+the following constant C:
+  C=|h|W if |h|<=1/2, and C=W/2 otherwise.
+Indeed if |h|<=1/2 then mu=lambda and
+hD-(|D|-W)_+/2<=|h|W. If h>1/2, set c=h-1/2; then
+mu=lambda+cp and
+  k(lambda-mu)+hD-(|D|-W)_+/2
+   = -cLb+(D-(|D|-W)_+)/2 <= W/2.
+The h<-1/2 case follows by reflecting D and exchanging p,q,a,b.
+Adding the first J when present costs only a constant. Every later
+complete block uses its B rate. The free-terminal correction is
+bounded, so at every horizon the upper bound is the displayed candidate
+value times the duration plus a constant. Together with the lower
+rates it proves existence and the formula.
+
+ $\square$
+

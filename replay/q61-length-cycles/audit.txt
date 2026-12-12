@@ -1,0 +1,128 @@
+INDEPENDENT AUDIT — exact centered Q6.1 values with a cycle in every nonempty length graph
+
+Verdict: APPROVE. No blocking mathematical defect found. The value formulas, field membership, terminating closed-threshold algorithm, stated controller examples and strict union-only counterexample are valid under the stated hypotheses. Three small wording/citation clarifications are listed below; they do not require a change to the argument.
+
+Audited source and scope
+
+Read-only input: ../proof.txt, SHA-256
+9b016774374cde0b25fbb6dab60b41dca6956668bb6f475fc1d1b8d92dd396d9.
+This hash was checked before and after replay.
+
+Shared Theory pin: 27670b791901b9399bd7304529419775ffc4e8d9.
+Read the pinned file docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_V.md, §§218–223. The complete pinned volume has SHA-256
+21974cabb16e8139cd7a5b4466f2aad8fa76efb72a9fcf574f42413f299e0302.
+The relevant excerpt and source manifest are saved beside this audit. Local git show used the exact commit with GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0. No repository, proof or worktree edits; no builds, Pro calls, remote operations, or subagents. All new files are in this separate research folder.
+
+This is an independent ordinary mathematical audit plus exact finite corroboration, not Lean/kernel or official acceptance. The finite replay does not replace the density, all-horizon bounds or universal proof.
+
+1. Physical recurrence and quantifier order
+
+The twelve finite matrix entries in (219.1) give the actual whole-word Bob column minima. For x in I=[-R,R], a translation has x'=clip(x+d) and center increment t-|x+d-x'|/2. The identities t_P=lambda+hp and t_N=lambda-hq make the displayed formula exact. J sends x to -x and adds rho on I. Terminal minimization is m-|x|/2, which must remain present; it is bounded in absolute size by R/2.
+
+All virtual phase calculations use fixed finite rows (x/2,-x/2). Their sup-norm distance from the actual free row is at most R/2. Monotonicity and additive homogeneity of min-plus updates propagate the same bound over an arbitrarily long fixed whole word. The argument therefore never restarts Bob at a reflection or supplies Alice online information about Bob.
+
+For a prescribed Bob start, changing only the first edge of a free-start minimizing complete walk gives 0 <= W_fixed-W_free <= R+max(p,q) for nonempty words. Bob completeness, including loops, is essential here and is available. Strong connectivity supplies a fixed Alice connector to each selected cycle vertex; the row after it is finite, and nonexpansivity bounds its discrepancy from the chosen virtual row. Both players' start choices are independent. Arbitrary unfinished period prefixes contribute only bounded errors, so periodic lower bounds hold at every sufficiently large horizon, rather than just multiples of a period.
+
+2. Exact block upper bound, including strict overshoots
+
+For the translations between two consecutive J occurrences, write z_i=x_{i-1}+d_i-x_i. With x_k the phase BEFORE the trailing J,
+  sum z_i = D-(x_k-x_0),
+  sum |z_i| >= max(0,|D|-W).
+Thus the center gain through the trailing J is at most B(a,b). Every actual interval has k in its actual A_uv; the upper argument does not identify arbitrary arcs merely because they share a length. Equality contacts have z_i=0, whereas every strict clip pays |z_i|/2. The proof keeps these distinctions correctly.
+
+3. Realization and odd controller cycles
+
+For each k in A and each nonnegative pair a+b=k, the hypothesis supplies at least one directed cycle of G_k. It need not put every arc of G_k on a cycle. That weaker existential condition is enough: each selected arc has its own legal length-k skeleton and physical trailing J. Since P and N are both available on every translation link, any ordering with those counts can label each skeleton. Strong connectivity makes that selected cycle usable even from a prescribed Alice start.
+
+When |D|<=W, the enabled intervals [-R,R-p] and [q-R,R] cover I. While both types remain an uncut move exists; after one type is exhausted the remaining monotone trajectory has its predetermined endpoint in I. Starting at -R for D>=0 or +R for D<0 is valid. If w has phases x_0,...,x_k, reverse(w) from -x_k has phases -x_k,...,-x_0, retaining each letter rather than exchanging P and N. The second J returns to x_0. Both blocks have the same counts and gain B(a,b), even if rewards are unequal.
+
+Alternation over an even controller cycle closes both mode and phase. An odd cycle is traversed twice, yielding 2*ell blocks for an odd length ell; both mode and phase then close. This also handles k=0, D=0 and |D|=W. At |D|=W a single block may already close, but the doubled construction remains valid.
+
+For D>W, P cannot be exhausted with N still remaining: otherwise the predicted final uncut phase would be no larger than the present phase in I, contradicting -R+D>R. After N is exhausted, the remaining P moves end at +R and have only nonnegative overshoots summing exactly D-W. The actual J returns to -R on each block, so no mirror is needed in this branch. Reflection of the coordinates proves the D<-W case with nonpositive overshoots. Pure-letter blocks are included. The replay tests both signs, contacts and nontrivial reversals directly from matrices.
+
+4. Acyclic T and all finite lengths
+
+If T is acyclic on n vertices, every translation stretch has at most n-1 steps, including the first and last stretches. Hence A is a finite subset of {0,...,n-1}; the maximum is over finitely many k and all k+1 count pairs. A is nonempty: repeat a controller cycle containing a J and look between consecutive J occurrences, possibly across repetitions. Strong connectivity and a physical J supply such a cycle.
+
+A word longer than n-1 contains a J. Discarding its bounded initial and final portions in the estimate changes gain minus proposed_value*duration by a uniform bounded amount, even if that proposed value is negative. All other intervals are bounded by their B rates. A maximizing count pair has a legal period by part 2. This proves convergence and the acyclic formula without introducing the unattainable translation baseline mu.
+
+5. Cyclic T, unbounded lengths and all-horizon upper bounds
+
+A directed T cycle supports any P/N label sequence. An uncut irrational rotation on a band of width L inside I gives lambda; endpoint saturation with all P or all N gives the other two baseline rates. Fixed connectors and incoming-row comparisons suffice for actual starts.
+
+For all counts and all incoming strip phases, translation gain minus k*mu is at most C. If |h|<=1/2, mu=lambda and the real displacement expression is bounded by |h|W. If h>1/2, c=h-1/2 gives
+  k(lambda-mu)+hD-(|D|-W)_+/2
+  = -cLb + [D-(|D|-W)_+]/2 <= W/2.
+The reflected identity for h<-1/2 is equally valid. The closed slope endpoints h=+/-1/2 lie in the first branch; neither is omitted.
+
+Consequently even unbounded first/last translation stretches have only bounded excess over their baseline duration. One initial J adds a constant, each subsequent completed interval is bounded by its proposed rate, and the terminal correction is bounded. Because the cyclic candidate is at least mu, these estimates give n*V_candidate+O(1) uniformly over every word of every horizon. Lower rates from the baseline and all count periods establish the limit and formula, including when a baseline optimizer is not periodic.
+
+Cyclic T also implies unbounded A. Enter a T cycle through a full-controller path from a J target; retain only the T suffix after its last J. Exit to the first J along another full-controller path. Arbitrarily many turns of the T cycle can be inserted between these fixed T portions. The result remains a genuine interval between consecutive J edges. It supplies an unbounded arithmetic progression of admissible lengths, not merely many arbitrary legal word lengths.
+
+6. Boolean decision of the hypothesis
+
+The powers M_T^k, including M_T^0=identity, range over a finite set with deterministic successor. Their first repetition gives a finite prefix and positive period for all ordered-pair length languages simultaneously. Compose with the physical J adjacency, restrict both ends to S, and obtain every G_k. Testing each distinct resulting graph for a directed cycle is sufficient for ALL k>=0. An edge-free G_k imposes no condition; a nonempty one includes loops as cycles. Eventual zero powers in the acyclic case correctly include an infinite tail of empty graphs. This is a finite decision of the hypothesis, not a fixed horizon heuristic.
+
+7. Infinite search termination and exact field comparisons
+
+Put F=B-(k+1)mu and M=rho-mu+C. Uniformly F<=M. If M<=0, the cyclic value is exactly mu, including M=0, so no search for a strict witness is needed.
+
+If M>0 and |h|<=1/2 with h!=0, an infinite progression k=k0+dt in A has (-kq) mod L dense because d*q/L is irrational. Lift the residues by integers a so D=aL-kq approaches sign(h)*W from INSIDE [-W,W]. These lifts satisfy a/k -> q/L in (0,1), so 0<=a<=k for sufficiently large k, and b=k-a>=0. This restriction on counts is necessary and is explicitly supplied in the proof. It makes F approach M and eventually become strictly positive. For h=0 the same argument puts D inside the strip and gives F=M>0. It does not incorrectly assume k=0 belongs to A. For h>1/2, arbitrarily large admissible k with b=0 and kp>=W give F=M exactly; the h<-1/2 case uses a=0.
+
+Thus enumeration of admissible lengths and ALL their count pairs terminates in a strict witness r=F/(k+1)>0. Every duration d>M/r has excess rate <r. Finite maximization must RETAIN d=M/r when that is an integer. The code uses d*r<=M directly and verifies an exact cutoff equality fixture. This proves a finite maximizing count pair whenever V>mu, even for real input data. For represented K data, divisions, absolute values, maxima, strict and closed comparisons, integer cutoffs and all candidate rates are exact operations in the ordered field. Baseline branches and finite maxima belong to K. Closed equality to any represented K threshold follows without numerical approximation or an unexplained infinite search.
+
+8. Controller fixtures
+
+Single physical J loop: S has one vertex, so every nonempty G_k has a loop. The primitive directed m-cycle example recovers precisely m|k. The exact replay includes m=1 and m=2.
+
+Four-cycle with Js 0->2 and 2->0: S={0,2}; diagonal languages are k=2 mod 4 and off-diagonal languages k=0 mod 4. Odd lengths give empty G_k. Hence A is all even nonnegative lengths and every nonempty G_k has a cycle. The full graph has cycles of lengths 3 and 4 and is strongly connected, hence primitive.
+
+Three-cycle with P,N,J on every link and an extra J loop at 0: each G_k contains the permutation shift k+1 mod 3, while G_0 has 0->1 without 1->0. The hypothesis therefore does not require reciprocity. The loop makes the strongly connected controller primitive. The replay uses its genuine three-cycle of length-4 arcs and a nonpalindromic translation ordering: three blocks return the Alice mode but not the phase; six close both.
+
+Acyclic good example: S={0}, A={0,1}, both length graphs have a loop. For the printed parameters, B(0,0)=0 and both one-letter B values equal 1. Thus V=1/2 while mu=1. It is primitive via the loop at 0 and the 0->1->0 cycle. The replay checks the physical PJPJ period and actual finite-horizon optimization.
+
+9. Union-only counterexample and strictness
+
+For T={1->2}, Js={0->1,2->0,0->0}, S={0,1}. G_0 has 0->0 and 0->1. G_1 has exactly 1->0 and is acyclic; all later G_k are empty. A is still {0,1}. Strong connectivity and the J loop make the full controller primitive. The union-only maximum is 1/2 from a one-translation block.
+
+Two physical J edges are necessary between any successive translation edges. Thus at horizon n there are at most floor((n+2)/3) translations. Each has center gain <=1, J has gain zero, and the physical free-terminal correction is nonpositive. This gives limsup <=1/3. On the path 1->2->0->1, each translation followed by its two Js has the same phase map as the translation alone. Select translations by an uncut rotation in a band of length L. Every native three-edge segment then gains exactly 1 in its center, and the terminal correction stays bounded. This gives liminf >=1/3, with starts transferred as before. Therefore the claimed gap is exactly 1/2-1/3=1/6>0. The maximizing union block cannot be recycled without paying the extra J, which is the stated obstruction. No periodic optimum for this excluded controller is asserted or needed.
+
+10. Replay evidence and concrete results
+
+Reproduction: cd to this folder and run python3 -B replay.py.
+Only accepted_arithmetic.py is imported. Its rational-pair Q class was extracted from the accepted independent replay at the SAME pin; source path and full-source hash are in source-manifest.json. All min-plus, controller, length, optimizer, mirror, cutoff and brute-force logic is newly written here. No floats or numerical tolerances occur. JSON field values encode the exact rational and sqrt(2) coefficients.
+
+PASS counts:
+  1,300 independent length-language membership crosschecks, lengths 0..64;
+  196 small count-pair matrix replays, over four parameter sets;
+  107,126 raw two-column min-plus steps;
+  43,799 retained states across exact finite-horizon optimization;
+  390 prescribed-start/horizon comparisons;
+  486 whole-word comparisons against 24,692 complete Bob walks;
+  210 exact closed-field threshold comparisons.
+
+The count replay includes |D|<W, |D|=W, both strict-overshoot signs, empty blocks, negative rewards, W=L, and W=3sqrt(2). Formula replay includes h=0, h=+/-1/2 and h=+/-3/4, with M negative, zero and positive. Exact actual free-start optimized scores are saved for every horizon 0..24 for all six controllers. Small constrained words are separately checked by enumerating entire Bob responses, not just local recurrences. A 360-step actual free-start rotation word and exact checkpoints corroborate the counterexample lower construction.
+
+For p=sqrt(2), q=1, W=5/2, t_P=9sqrt(2)/20, t_N=-9/20, rho=0, all four cyclic fixtures give the exact maximum
+  V=5/12-sqrt(2)/30,
+with counts (2,0). On the four-cycle, the physical word PPJ at mode 0 has duration 3, gain 5/4-sqrt(2)/10 and one strict clip of distance 2sqrt(2)-5/2, returning both phase and mode. No clipping loss is suppressed.
+
+The odd-controller mirror word is
+  PNPN J NPNP J PNPN J NPNP J PNPN J NPNP J.
+It has duration 30, gain 24 in the equal-reward fixture, no clips, and mode boundaries 0,2,1,0,2,1,0. Its phase after 15 steps is not the initial phase; after 30 it is. This directly checks the odd-cycle issue.
+
+The good acyclic fixture's PJPJ has gain 2 over four native steps, without a strict clip. Finite optimization gives A_24=12 for that fixture and A_24=8 for the union counterexample. These finite values corroborate, but do not prove, the asymptotic values 1/2 and 1/3. Both signed closed-contact steps are explicitly checked to have zero strict-clip count. The exact cutoff-equality test retains duration 1 when M/r=1.
+
+11. Nonblocking wording/citation notes
+
+(a) proof.txt lines 40–45 should explicitly say x in I when asserting that J reflects x to -x with gain rho. For a general finite row outside I the literal formula is x'=-clip_I(x), gain rho-|x-clip_I(x)|/2. All actual uses in this proof have x in I (zero, virtual strip rows, or rows after a physical edge), so the theorem and argument are unaffected.
+
+(b) At lines 67–68, x_final in the telescoping identity means the phase after the k translations, BEFORE the trailing J. Interpreting it as the phase after J would make the identity false. The immediately surrounding overshoot calculation and the cited antecedent (220.3) establish the intended interpretation unambiguously.
+
+(c) The citation to (219.3) at line 45 is not a recurrence citation: (219.3) is the finite rotation-cover display. The physical recurrence is (219.2), with overshoot telescoping in (220.3).
+
+12. Provenance and boundary
+
+The proof credits Meyerovitch–Young for the original offline game and question, §§218–220 for the centered recurrence, start comparison, mirror/count allowance and strict clipping, and §222 for the congruence-controller exact algorithm. The new mathematical step is extending admissible total lengths to the finite family of post-J languages with the stated per-length cycle hypothesis, handling acyclic T separately, and giving the strict physical obstruction to retaining only their union. No broad arbitrary-controller formula or unrestricted Q6.1 solution is claimed. §§221–223 do not already contain this length-graph extension.
+
+Delivery and cleanup: proof and Theory remained read-only; no worktree or build tree was created. There are no temporary downloads, build products or Python bytecode caches to retire. The audit, reproducible checker, accepted arithmetic extraction, pinned source excerpt and exact evidence are intentionally retained in this persistent research folder.

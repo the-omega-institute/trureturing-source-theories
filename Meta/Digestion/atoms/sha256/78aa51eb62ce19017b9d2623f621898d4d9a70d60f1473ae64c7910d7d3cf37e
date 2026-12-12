@@ -1,0 +1,43 @@
+**theorem 225.1 (Terminating length-cycle test and exact algorithm).** For the finite primitive interchangeable-label controller and irrational-ratio wide centered matrices of §224, the length-cycle hypothesis is decidable. When it holds, the cyclic and acyclic values in Theorem 224.1 are computable in represented $K=\mathbb Q(\sqrt2)$, including all closed threshold equalities. In the cyclic case define $C=|h|W$ if $|h|\le1/2$ and $C=W/2$ otherwise, and $M=\rho-\mu+C$. Return $\mu$ if $M\le0$. If $M>0$, a positive admissible excess witness $r$ exists; evaluate exactly every admissible count pair with $k+1\le M/r$ and return the best rate. Equality at the cutoff is retained. In the acyclic case enumerate the finite language directly.
+
+*Proof.* 4. Terminating algorithm with closed comparisons. Let M_T be the
+Boolean adjacency matrix of T. The sequence of Boolean powers
+M_T^k, starting at the identity, is eventually periodic: there
+are finitely many Boolean matrices and the next power is a
+deterministic function of the current one. Enumeration through the
+first repetition gives exact simultaneous eventual length languages,
+including length zero. Composition with the Boolean J adjacency gives
+the A_uv. This computes A exactly and tests the cycle condition on every distinct G_k. In the
+acyclic case enumerate the finite A and its count pairs.
+
+In the cyclic case A is unbounded. To see this, start right after a
+physical J, reach a T cycle through the strongly connected controller,
+and take the suffix of the path after its last J on the way to the
+cycle. From the cycle reach the source of some J and take the prefix
+through its first J. Insert arbitrarily many turns around the T cycle.
+This produces a genuine consecutive-J interval of unbounded length.
+Thus A contains an infinite arithmetic progression by the Boolean
+calculation. Let
+  M = rho-mu+C.
+Every B(a,b)-(k+1)mu is at most M by part 3. If M<=0, return mu,
+including at equality. If M>0 a strict witness always exists in A.
+For |h|<=1/2 and h nonzero, in an infinite progression of admissible
+k, the values (-kq) modulo L are dense, since q/L is irrational.
+Choose a large such k and an integer a with aL-kq arbitrarily close to
+the maximizing endpoint sign(h)W from within the strip. The chosen a
+is in [0,k] for large k, as q/L is strictly between zero and one
+and the target displacement is bounded. Thus the numerator approaches
+M and can be made positive. If h=0 use the same density in the strip.
+If h>1/2 choose all P for large admissible k; the formula in part 3
+then makes the numerator exactly M once kp>=W. If h<-1/2 choose all N.
+
+Enumerate admissible k and counts until a witnessed positive excess
+rate r is found. Every k+1 > M/r is strictly worse than this witness,
+so finite exact enumeration finishes. Over represented K, every
+operation uses field arithmetic and exact comparison, including
+contact, the integer cutoff comparison and equality to a closed
+threshold. No unverified exhaustive search for a strict witness
+is used.
+
+ $\square$
+

@@ -1,0 +1,26 @@
+If D>W start at -R and choose an enabled uncut letter while both
+types remain. The positive letters cannot be exhausted before the
+negative ones, because otherwise the predicted final unclipped phase
+would be no larger than the current phase, although it lies above +R.
+After the last negative letter use all remaining positives with their
+actual clipping. The output is +R and all overshoots have nonnegative
+sign with sum D-W. J returns to -R. Give every arc of the controller cycle that same
+letter order and repeat the same phase cycle. Each block again has gain B(a,b). If D<-W, apply the same
+argument after reflecting the coordinates and exchanging positive and
+negative steps. Thus the legal controller period always realizes the
+claimed score from the virtual start. The comparison in part 1 proves
+its limiting rate from the actual start. An arbitrary unfinished
+period prefix costs a bounded amount, hence the attaining lower bound
+applies at every sufficiently large horizon.
+
+3. First and last blocks. If T is acyclic, every translation-only
+stretch has length at most the number of vertices minus one, and the
+same holds for first and final translation stretches. Every
+sufficiently long word includes J. So up to a uniform bounded initial
+and final contribution, its gain is at most the proposed maximum times
+its duration. The tuple of a legal period constructed in part 2 yields
+the corresponding rate. The set A is nonempty: strong connectivity
+of the full controller and the existence of a J edge give a directed
+cycle containing a J edge and hence some consecutive-J interval,
+possibly between repetitions.
+
