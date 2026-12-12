@@ -1,0 +1,93 @@
+**lemma 107.1 (exact separated-pair charts).** One explicit prior on genuine interior three-node laws admits the two product charts below. The four-answer transformations for sorted ages $r<s<T<U$, $T\ge(1+\eta)s$, approach the A-chart in $C^1$ at rate $Ce^{-cr}$. For one early age $0<\sigma\le s_0$ and late ages $r<T<U$, $T\ge(1+\eta)r$, the transformation approaches the B-chart at rate $C(\sigma+1/r)$. These are invertible exact offline transformations of raw answers, uniform under arbitrarily small positive within-pair gaps and unbounded ratios, including unbounded $U/T$.
+
+Proof. Set $h=1/100$. Let $\pi$ be uniform in independent coordinates $(l,z,b,w,v)$ on
+
+$$
+|l-1/8|,\ |z-1/2|,\ |b-7/8|,\ |w-1/2|,\ |v-1/3|\le h,\qquad p=1-w-v.
+\tag{107.1}
+$$
+
+This prior is fixed before the policy, seed and $\epsilon$. All weights, node gaps and endpoint distances have fixed positive lower bounds. Inside it take product boxes with common free-coordinate interval $\mathcal B=[7/8-h/4,7/8+h/4]$ and radius $d=10^{-5}$ in each of the four other coordinates, centered at
+
+$$
+\begin{aligned}
+\text{A: }\theta&=(l,A,z,\Gamma),&\theta_*&=(1/8,\log(1/2),1/2,\log(1/3)),&A&=\log w,\ \Gamma=\log v;\\
+\text{B: }\theta&=(\mu,l,A,z),&\theta_*&=(3/8,1/8,\log(1/2),1/2),&\mu&=M_1.
+\end{aligned}
+$$
+
+In B put $W_0=1-e^A$, $H_0=\mu-e^Al$; reconstruct
+
+$$
+v=(W_0b-H_0)/(b-z),\qquad p=(H_0-W_0z)/(b-z). \tag{107.2}
+$$
+
+Both boxes lie inside (107.1). At B's central $\theta$, $p=(1/16)/(b-1/2)$, so varying $b$ by $h/4$ changes $v$ by less than $.0012$; the four radius-$d$ variations contribute less than $.0001$, leaving the $.01$ prior margins. Other inequalities have larger margins. The A weight Jacobian is $wv\ne0$; B has factor $-1/(b-z)$ in $\mu$ and $w=e^A$. Thus the prior densities in both charts are smooth and bounded above and below. We can restrict $\pi$ to either box as a submeasure; no identical chart-uniform densities are assumed.
+
+For $0<T<U$ set the exact high-pair chord outputs
+
+$$
+L_0=\frac{\log F(T)-\log F(U)}{U-T},\qquad A_0=\log F(T)+TL_0.
+$$
+
+With $D_0=z-l>0$,
+
+$$
+\log F(t)=\log w-lt+V(t),\qquad
+V(t)=\log[1+(v/w)e^{-D_0t}+(p/w)e^{-(b-l)t}].
+$$
+
+Direct differentiation for $j=0,1$ bounds the value and first law derivatives of $\partial_t^jV(t)$ by $C(1+t)^K e^{-D_0t}$ for a fixed integer $K$. The denominator is at least one; keep the same law's exponent $D_0$ before taking uniform bounds. Integral divided differences give
+
+$$
+\frac{V(U)-V(T)}{U-T}=\int_0^1V'(T+u(U-T))\,du,
+$$
+
+and $\sup_{t\ge T}(1+t)^Ke^{-D_0t}\le C'(1+T)^Ke^{-D_0T}$. Consequently the errors $L_0-l$, $A_0-\log w$ and their first law derivatives are bounded by $C(1+T)^{K+1}e^{-D_0T}$, uniformly even as $U-T\downarrow0$ or $U/T\to\infty$. Including the log-mass correction is essential; $-\log F(T)/T$ alone has a $1/T$ location error.
+
+For $0\le t\le T/(1+\eta)$ define the exact residual
+
+$$
+G(t)=F(t)-e^{A_0-L_0t},\qquad B_0=A_0-\log w,\quad D_1=L_0-l.
+$$
+
+Then
+
+$$
+\frac{G(t)}{ve^{-zt}}=1+(p/v)e^{-(b-z)t}+E(t),\qquad
+E(t)=(w/v)e^{D_0t}[1-e^{B_0-tD_1}].
+$$
+
+For large $T$, $|B_0-tD_1|$ is small throughout this range. Differentiating once in time and once in law coordinates adds only bounded coefficients and polynomial factors in $T,t$. Keeping the same $D_0$ in the preceding error estimate yields
+
+$$
+|E(t)|+|\partial_tE(t)|\text{ and their first law derivatives}
+\le C(1+T)^Ke^{-(T-t)D_0}\le C(1+T)^Ke^{-c_\eta T}=:\Delta(T).
+$$
+
+No upper bound on $U$ enters. In particular $G(t)>0$ for large $T$, since its bracket is at least $1-|E(t)|\ge3/4$. For $V_1(t)=\log[1+(p/v)e^{-(b-z)t}+E(t)]$, its value and first law derivatives after zero or one time derivative are bounded by $C(1+t)^Ke^{-(b-z)t}+C\Delta(T)$.
+
+For $r<s\le T/(1+\eta)$ take
+
+$$
+L_1=\frac{\log G(r)-\log G(s)}{s-r},\qquad A_1=\log G(r)+rL_1.
+$$
+
+The same integral divided difference, with $r\le T$, gives
+
+$$
+(L_0,A_0,L_1,A_1)=(l,\log w,z,\log v)+E_A,\qquad\|E_A\|_{C^1}\le Ce^{-cr}.
+\tag{107.3}
+$$
+
+Indeed the ordinary upper tail is at most $C(1+r)^{K+1}e^{-gr}$, and contamination at most $C(1+T)^{K+1}e^{-c_\eta T}$. Absorb polynomials into smaller positive exponents and use $T\ge r$.
+
+For a single lower late read instead take $Z_1=-\log G(r)/r$. The same bounds and bounded $\log v$ give $(L_0,A_0,Z_1)=(l,\log w,z)+E_3$, $\|E_3\|_{C^1}\le C/r$. The exact early output $Y=(1-F(\sigma))/\sigma$ obeys $Y=M_1+O(\sigma)$ in $C^1$ by the integral/Taylor remainder formula. Thus
+
+$$
+(Y,L_0,A_0,Z_1)=(\mu,l,A,z)+E_B,\qquad\|E_B\|_{C^1}\le C(\sigma+1/r).
+\tag{107.4}
+$$
+
+The free-$b$ derivative is included. These are exact coordinates, not truncated experiments. At fixed ages reconstruct high answers as $e^{A_0-L_0t}$ and lower A answers as $e^{A_0-L_0t}+e^{A_1-L_1t}$. In B reconstruct the early answer as $1-\sigma Y$ and the low late answer as $e^{A_0-L_0r}+e^{-rZ_1}$. All output Jacobians are nonzero at distinct positive ages; no quantitative lower bound on their sizes is needed. This is offline inversion for a fixed final list, not knowledge of future policy choices. $\square$
+

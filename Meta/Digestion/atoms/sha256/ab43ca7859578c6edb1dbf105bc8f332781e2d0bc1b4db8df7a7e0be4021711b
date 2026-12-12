@@ -1,0 +1,28 @@
+**lemma 108.1 (pre-seed common-prior conditioning).** For all sufficiently small $s_0$ and sufficiently large $S_0$, the two restricted-prior charts of §107 give a fixed positive-mass event of full exact transcripts whose conditional free-$b$ density is uniformly comparable to uniform measure on the entire $\mathcal B$. This holds for every fixed private seed and every measurable causal policy in the respective separated classes. No differentiability of time selection, bounded ratios or lower bound on within-pair gaps is required.
+
+Proof. Fix the full private seed. Each age selection is now deterministic and measurable. At every fixed distinct positive age prefix of length $j\le4$, the $j$ observation gradients have full row rank on the interior three-law manifold. Otherwise a relation, after adjoining the mass row, gives a nonzero exponential polynomial in $1$ and these $j$ exponentials with double zeros at all three distinct nodes. Such a sum of $j+1$ distinct exponentials has at most $j$ zeros with multiplicity: divide by its first exponential, differentiate, and induct using Rolle. Six zeros are impossible. Thus the mass-one restriction preserves full rank.
+
+Apply the sequential coarea/disintegration of §104 to the prior restricted to either product box. At each fixed past the next age is a fixed numerical parameter. Coarea on the previous smooth fibre and Gram–Schmidt multiply the inverse tangential Jacobians to the inverse normal Jacobian of the fixed final age list. Intermediate normalizations depend only on that past and cancel in final density ratios. A countable parameterized submersion atlas, with ages as additional Euclidean parameters and disjoint Borel refinement, supplies measurable kernels without differentiating the policy.
+
+For almost every full transcript $\tau$, on a graph $\theta=\theta_\tau(b)$, the conditional density in $b$ is proportional to
+
+$$
+\frac{\rho_{\rm prior}(\theta_\tau(b),b)}{|\det D_\theta Q_t(\theta_\tau(b),b)|}, \tag{108.1}
+$$
+
+where $Q_t$ is the raw four-answer map at that transcript's fixed ages. The graph-length surface factor cancels the same factor in the normal Jacobian, as in (104.2). This is almost-everywhere disintegration, not pointwise conditioning on a null event.
+
+Write either transformed map as $H_t(\theta,b)=\theta+E_t(\theta,b)$. Choose $s_0,S_0$ so that the uniform $C^1$ error is small compared with the box margins and $\|D_\theta E_t\|<1/4$. For every $y$ in a fixed inner output box and every $b\in\mathcal B$, the equation $\theta=y-E_t(\theta,b)$ is a contraction on a uniformly small closed ball about $y$. It has a solution, and the Lipschitz bound gives uniqueness throughout the full box. Differentiation in $b$ gives
+
+$$
+|\theta_\tau(b)-y|+|\theta'_\tau(b)|\le C\delta,
+\quad \delta=Ce^{-cS_0}\text{ in A},\quad\delta=C(s_0+1/S_0)\text{ in B}.
+\tag{108.2}
+$$
+
+Invertibility of the fixed-age output transform makes this the complete raw-answer fibre within the restricted box. Every point on it triggers the same chronological ages and answers, by induction on the causal policy, including lower numerical ages requested after higher ones. No branch indicator is omitted.
+
+In (108.1), replace $Q_t$ by $H_t$. The output-transform determinant is constant on the conditioned fibre because both raw answers and ages are fixed, and cancels in density ratios, however large or small it is. The determinant of $D_\theta H_t$ stays between fixed positive bounds, as does the prior density. This gives uniform two-sided bounds for the conditional $b$ density on the whole interval.
+
+Finally a further fixed inner $\theta$ box has positive prior mass. Uniform closeness to $\theta$ puts the transformed output of every actual input in that inner box into the preceding inner output box for every legal final list. This yields positive mass independent of policy and seed. We condition on the full transcript, not just the offline $y$, which may depend on future ages. $\square$
+

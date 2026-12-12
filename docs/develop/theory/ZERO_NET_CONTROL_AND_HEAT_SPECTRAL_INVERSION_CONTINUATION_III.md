@@ -1007,3 +1007,208 @@ The read-only Theory pin is `78bdcf5b00ffd914a49cd967eeb58b8adf86266c`; Heat III
 For $q\ge3$, theorem 102.1 covers the two bands with at most two late reads; theorem 104.1 separately covers all reads in one sufficiently late fixed-width cluster or a sufficiently narrow relative cone, for every $q\ge2$. Neither covers arbitrary mixed intermediate ages in $(S,T)$, three or more widely arranged late reads outside the cone, or several diverging late clusters. The unrestricted exact common-prior $\Omega(\epsilon^{4q-3})$ problem for all positive finite ages and $q\ge3$ therefore remains open here. The arbitrary-age deterministic result II §88 alone does not prove it. There is no sharp adaptive leading constant, new general-port Kron factor, Gaussian approximation to exact data, Lean/kernel verification or frozen coverage in this append. The conditional contribution in theorem 104.1 retains its interior-coordinate condition, and the penalties in (102.2) concern numerical-history volumes.
 
 ## 追加锚（本行以下为增补区）
+
+## 106. Exact separated late reads in the original positive network
+
+This append continues accepted Theory #1314, §§99–105, from shared read pin `083131d03947731637f8a985caae1ae197795992`. It uses exactly II §87 and III §99's positive complete-network experiment. In normalized coordinates the unknown law and target are
+
+$$
+\nu=w\delta_l+v\delta_z+p\delta_b,\quad0<l<z<b<1,\quad w,v,p>0,\quad w+v+p=1,
+$$
+
+$$
+F(t)=we^{-lt}+ve^{-zt}+pe^{-bt},\qquad R_\epsilon=\int(a+\epsilon x)^{-1}\,d\nu(x),\qquad a>0\text{ fixed}.
+$$
+
+Normalized age $t$ means physical age $t/\epsilon$. The full physical heat matrix is exactly equivalent to $F(t)$, retaining every exponentially small term. Intersect the small-$\epsilon$ range with the physical positivity cutoff (99.1). The fixed matrix and balanced-current loss factors remain unchanged.
+
+Fix any $\eta>0$. Constants below may depend on $a,\eta$, fixed chart boxes and realization factors, but are uniform in the policy, private seed, $\epsilon$ and all legal finite ages, gaps and ratios. Numerical age order does not prescribe causal query order. These are separated query classes, not the unrestricted arbitrary-late-age problem.
+
+## 107. A fixed pre-seed prior and uniform exact deflation
+
+**lemma 107.1 (exact separated-pair charts).** One explicit prior on genuine interior three-node laws admits the two product charts below. The four-answer transformations for sorted ages $r<s<T<U$, $T\ge(1+\eta)s$, approach the A-chart in $C^1$ at rate $Ce^{-cr}$. For one early age $0<\sigma\le s_0$ and late ages $r<T<U$, $T\ge(1+\eta)r$, the transformation approaches the B-chart at rate $C(\sigma+1/r)$. These are invertible exact offline transformations of raw answers, uniform under arbitrarily small positive within-pair gaps and unbounded ratios, including unbounded $U/T$.
+
+Proof. Set $h=1/100$. Let $\pi$ be uniform in independent coordinates $(l,z,b,w,v)$ on
+
+$$
+|l-1/8|,\ |z-1/2|,\ |b-7/8|,\ |w-1/2|,\ |v-1/3|\le h,\qquad p=1-w-v.
+\tag{107.1}
+$$
+
+This prior is fixed before the policy, seed and $\epsilon$. All weights, node gaps and endpoint distances have fixed positive lower bounds. Inside it take product boxes with common free-coordinate interval $\mathcal B=[7/8-h/4,7/8+h/4]$ and radius $d=10^{-5}$ in each of the four other coordinates, centered at
+
+$$
+\begin{aligned}
+\text{A: }\theta&=(l,A,z,\Gamma),&\theta_*&=(1/8,\log(1/2),1/2,\log(1/3)),&A&=\log w,\ \Gamma=\log v;\\
+\text{B: }\theta&=(\mu,l,A,z),&\theta_*&=(3/8,1/8,\log(1/2),1/2),&\mu&=M_1.
+\end{aligned}
+$$
+
+In B put $W_0=1-e^A$, $H_0=\mu-e^Al$; reconstruct
+
+$$
+v=(W_0b-H_0)/(b-z),\qquad p=(H_0-W_0z)/(b-z). \tag{107.2}
+$$
+
+Both boxes lie inside (107.1). At B's central $\theta$, $p=(1/16)/(b-1/2)$, so varying $b$ by $h/4$ changes $v$ by less than $.0012$; the four radius-$d$ variations contribute less than $.0001$, leaving the $.01$ prior margins. Other inequalities have larger margins. The A weight Jacobian is $wv\ne0$; B has factor $-1/(b-z)$ in $\mu$ and $w=e^A$. Thus the prior densities in both charts are smooth and bounded above and below. We can restrict $\pi$ to either box as a submeasure; no identical chart-uniform densities are assumed.
+
+For $0<T<U$ set the exact high-pair chord outputs
+
+$$
+L_0=\frac{\log F(T)-\log F(U)}{U-T},\qquad A_0=\log F(T)+TL_0.
+$$
+
+With $D_0=z-l>0$,
+
+$$
+\log F(t)=\log w-lt+V(t),\qquad
+V(t)=\log[1+(v/w)e^{-D_0t}+(p/w)e^{-(b-l)t}].
+$$
+
+Direct differentiation for $j=0,1$ bounds the value and first law derivatives of $\partial_t^jV(t)$ by $C(1+t)^K e^{-D_0t}$ for a fixed integer $K$. The denominator is at least one; keep the same law's exponent $D_0$ before taking uniform bounds. Integral divided differences give
+
+$$
+\frac{V(U)-V(T)}{U-T}=\int_0^1V'(T+u(U-T))\,du,
+$$
+
+and $\sup_{t\ge T}(1+t)^Ke^{-D_0t}\le C'(1+T)^Ke^{-D_0T}$. Consequently the errors $L_0-l$, $A_0-\log w$ and their first law derivatives are bounded by $C(1+T)^{K+1}e^{-D_0T}$, uniformly even as $U-T\downarrow0$ or $U/T\to\infty$. Including the log-mass correction is essential; $-\log F(T)/T$ alone has a $1/T$ location error.
+
+For $0\le t\le T/(1+\eta)$ define the exact residual
+
+$$
+G(t)=F(t)-e^{A_0-L_0t},\qquad B_0=A_0-\log w,\quad D_1=L_0-l.
+$$
+
+Then
+
+$$
+\frac{G(t)}{ve^{-zt}}=1+(p/v)e^{-(b-z)t}+E(t),\qquad
+E(t)=(w/v)e^{D_0t}[1-e^{B_0-tD_1}].
+$$
+
+For large $T$, $|B_0-tD_1|$ is small throughout this range. Differentiating once in time and once in law coordinates adds only bounded coefficients and polynomial factors in $T,t$. Keeping the same $D_0$ in the preceding error estimate yields
+
+$$
+|E(t)|+|\partial_tE(t)|\text{ and their first law derivatives}
+\le C(1+T)^Ke^{-(T-t)D_0}\le C(1+T)^Ke^{-c_\eta T}=:\Delta(T).
+$$
+
+No upper bound on $U$ enters. In particular $G(t)>0$ for large $T$, since its bracket is at least $1-|E(t)|\ge3/4$. For $V_1(t)=\log[1+(p/v)e^{-(b-z)t}+E(t)]$, its value and first law derivatives after zero or one time derivative are bounded by $C(1+t)^Ke^{-(b-z)t}+C\Delta(T)$.
+
+For $r<s\le T/(1+\eta)$ take
+
+$$
+L_1=\frac{\log G(r)-\log G(s)}{s-r},\qquad A_1=\log G(r)+rL_1.
+$$
+
+The same integral divided difference, with $r\le T$, gives
+
+$$
+(L_0,A_0,L_1,A_1)=(l,\log w,z,\log v)+E_A,\qquad\|E_A\|_{C^1}\le Ce^{-cr}.
+\tag{107.3}
+$$
+
+Indeed the ordinary upper tail is at most $C(1+r)^{K+1}e^{-gr}$, and contamination at most $C(1+T)^{K+1}e^{-c_\eta T}$. Absorb polynomials into smaller positive exponents and use $T\ge r$.
+
+For a single lower late read instead take $Z_1=-\log G(r)/r$. The same bounds and bounded $\log v$ give $(L_0,A_0,Z_1)=(l,\log w,z)+E_3$, $\|E_3\|_{C^1}\le C/r$. The exact early output $Y=(1-F(\sigma))/\sigma$ obeys $Y=M_1+O(\sigma)$ in $C^1$ by the integral/Taylor remainder formula. Thus
+
+$$
+(Y,L_0,A_0,Z_1)=(\mu,l,A,z)+E_B,\qquad\|E_B\|_{C^1}\le C(\sigma+1/r).
+\tag{107.4}
+$$
+
+The free-$b$ derivative is included. These are exact coordinates, not truncated experiments. At fixed ages reconstruct high answers as $e^{A_0-L_0t}$ and lower A answers as $e^{A_0-L_0t}+e^{A_1-L_1t}$. In B reconstruct the early answer as $1-\sigma Y$ and the low late answer as $e^{A_0-L_0r}+e^{-rZ_1}$. All output Jacobians are nonzero at distinct positive ages; no quantitative lower bound on their sizes is needed. This is offline inversion for a fixed final list, not knowledge of future policy choices. $\square$
+
+## 108. Exact fibres under arbitrary measurable causal selection
+
+**lemma 108.1 (pre-seed common-prior conditioning).** For all sufficiently small $s_0$ and sufficiently large $S_0$, the two restricted-prior charts of §107 give a fixed positive-mass event of full exact transcripts whose conditional free-$b$ density is uniformly comparable to uniform measure on the entire $\mathcal B$. This holds for every fixed private seed and every measurable causal policy in the respective separated classes. No differentiability of time selection, bounded ratios or lower bound on within-pair gaps is required.
+
+Proof. Fix the full private seed. Each age selection is now deterministic and measurable. At every fixed distinct positive age prefix of length $j\le4$, the $j$ observation gradients have full row rank on the interior three-law manifold. Otherwise a relation, after adjoining the mass row, gives a nonzero exponential polynomial in $1$ and these $j$ exponentials with double zeros at all three distinct nodes. Such a sum of $j+1$ distinct exponentials has at most $j$ zeros with multiplicity: divide by its first exponential, differentiate, and induct using Rolle. Six zeros are impossible. Thus the mass-one restriction preserves full rank.
+
+Apply the sequential coarea/disintegration of §104 to the prior restricted to either product box. At each fixed past the next age is a fixed numerical parameter. Coarea on the previous smooth fibre and Gram–Schmidt multiply the inverse tangential Jacobians to the inverse normal Jacobian of the fixed final age list. Intermediate normalizations depend only on that past and cancel in final density ratios. A countable parameterized submersion atlas, with ages as additional Euclidean parameters and disjoint Borel refinement, supplies measurable kernels without differentiating the policy.
+
+For almost every full transcript $\tau$, on a graph $\theta=\theta_\tau(b)$, the conditional density in $b$ is proportional to
+
+$$
+\frac{\rho_{\rm prior}(\theta_\tau(b),b)}{|\det D_\theta Q_t(\theta_\tau(b),b)|}, \tag{108.1}
+$$
+
+where $Q_t$ is the raw four-answer map at that transcript's fixed ages. The graph-length surface factor cancels the same factor in the normal Jacobian, as in (104.2). This is almost-everywhere disintegration, not pointwise conditioning on a null event.
+
+Write either transformed map as $H_t(\theta,b)=\theta+E_t(\theta,b)$. Choose $s_0,S_0$ so that the uniform $C^1$ error is small compared with the box margins and $\|D_\theta E_t\|<1/4$. For every $y$ in a fixed inner output box and every $b\in\mathcal B$, the equation $\theta=y-E_t(\theta,b)$ is a contraction on a uniformly small closed ball about $y$. It has a solution, and the Lipschitz bound gives uniqueness throughout the full box. Differentiation in $b$ gives
+
+$$
+|\theta_\tau(b)-y|+|\theta'_\tau(b)|\le C\delta,
+\quad \delta=Ce^{-cS_0}\text{ in A},\quad\delta=C(s_0+1/S_0)\text{ in B}.
+\tag{108.2}
+$$
+
+Invertibility of the fixed-age output transform makes this the complete raw-answer fibre within the restricted box. Every point on it triggers the same chronological ages and answers, by induction on the causal policy, including lower numerical ages requested after higher ones. No branch indicator is omitted.
+
+In (108.1), replace $Q_t$ by $H_t$. The output-transform determinant is constant on the conditioned fibre because both raw answers and ages are fixed, and cancels in density ratios, however large or small it is. The determinant of $D_\theta H_t$ stays between fixed positive bounds, as does the prior density. This gives uniform two-sided bounds for the conditional $b$ density on the whole interval.
+
+Finally a further fixed inner $\theta$ box has positive prior mass. Uniform closeness to $\theta$ puts the transformed output of every actual input in that inner box into the preceding inner output box for every legal final list. This yields positive mass independent of policy and seed. We condition on the full transcript, not just the offline $y$, which may depend on future ages. $\square$
+
+## 109. The two separated exact orders, repeats and early stops
+
+**theorem 109.1 (precise separated query classes).** Fix $\eta>0$. There exist $s_0>0$, $S_0>s_0$, $\epsilon_0,c,C>0$ such that the single explicit pre-seed prior (107.1) works for both classes below for every $0<\epsilon<\epsilon_0$.
+
+Class A consists of policies making exactly four distinct finite normalized reads whose sorted list on every transcript obeys $S_0\le r<s<T<U$, $T\ge(1+\eta)s$. For every fixed seed, $\int|\widehat R-R_\epsilon|\,d\pi\ge c\epsilon$, and the minimax order is $\Theta(\epsilon)$.
+
+Class B consists of exactly four distinct finite reads in any causal order: one $0<\sigma\le s_0$ and three sorted late ages $S_0\le r<T<U$, $T\ge(1+\eta)r$. For every fixed seed, the same prior gives error at least $c\epsilon^3$, and minimax order $\Theta(\epsilon^3)$. All three late ages may exceed any prescribed finite $L(\epsilon)\to\infty$.
+
+In either class the seed is arbitrary and independent of the law, feedback and final estimate are arbitrary measurable functions, and the input is chosen before the seed. There is no bound on maximum age or ratios and no positive lower bound on within-pair gaps. Policies may depend on known $\epsilon$. Constants need not be uniform as $\eta\downarrow0$.
+
+For any finite band boundaries $L>S_0$ and $H\ge(1+\eta)L$, possibly depending on $\epsilon$ but not seed or input, the same respective orders and common-prior bounds hold with at most two reads in $[S_0,L]$ and at most two in $[H,\infty)$, or with at most one in $(0,s_0]$, one in $[S_0,L]$, and two in $[H,\infty)$. No other reads are allowed in these band classes; repetitions and early stopping are allowed.
+
+Proof. In A, (108.2) makes $l,\log w,z,\log v$ have $b$ derivatives $O(\delta)$. With $f_\epsilon(x)=(a+\epsilon x)^{-1}$, normalization gives exactly
+
+$$
+\frac{dR_\epsilon}{db}=pf'_\epsilon(b)+w'[f_\epsilon(l)-f_\epsilon(b)]+v'[f_\epsilon(z)-f_\epsilon(b)]
++wl'f'_\epsilon(l)+vz'f'_\epsilon(z).
+$$
+
+The direct term is at most $-c_0\epsilon$, and every correction is $O(\epsilon\delta)$, because both derivatives and differences of $f_\epsilon$ are $O(\epsilon)$. Choose $S_0$ large to retain magnitude at least $c_0\epsilon/2$ with negative sign. Two fixed separated $b$ subintervals then have target separation at least $c_1\epsilon$ and conditional masses bounded below by §108. The triangle inequality gives the conditional lower bound for every transcript-measurable estimate. Integrate over the fixed positive-mass event and then the chart submeasure to get the bound under $\pi$. Tonelli averages it over any independent seed distribution; worst-input expected risk is at least the prior average. The midpoint of $[1/(a+\epsilon),1/a]$ has uniform $O(\epsilon)$ error on every probability law on $[0,1]$, and can ignore any legal four reads. This proves A's matching upper.
+
+For B, set $K_0=H_0-W_0z=\mu-wl-(1-w)z>0$, with central value $1/16$ and a positive lower bound on the boxes. Equation (107.2) gives, for each integer $j\ge1$,
+
+$$
+M_j=wl^j+W_0z^j+K_0\sum_{i=0}^{j-1}b^{j-1-i}z^i.
+$$
+
+Thus $M_2$ is affine in $b$ with slope $K_0$, and $M_3$ quadratic with leading coefficient $K_0$. This is a three-anchor chart, extending the one/two-anchor setup of §100.
+
+Fix the full transcript, including its early $\sigma$ and exact answer. Let $h_\sigma\in\operatorname{span}(1,e^{-\sigma x})$ match $f_\epsilon,f'_\epsilon$ at zero. Its law integral is fixed on the entire exact fibre by mass and the early answer. For $\mathcal A=\partial_x(\partial_x+\sigma)$,
+
+$$
+\mathcal A f_\epsilon=\frac{p_0+p_1x}{(a+\epsilon x)^3},\quad
+p_0=2\epsilon^2-a\sigma\epsilon,\quad p_1=-\sigma\epsilon^2,\quad N=\max(|p_0|,|p_1|).
+$$
+
+Polynomial evaluation at $-a/\epsilon$ gives $N(1+a/\epsilon)\ge2\epsilon^2$, hence $N\ge c_a\epsilon^3$ for small $\epsilon$. This is a polynomial identity, not a nonphysical input. With $J_tg(x)=\int_0^xe^{-t(x-u)}g(u)du$, the zero initial jets imply exactly $f_\epsilon-h_\sigma=J_0J_\sigma\mathcal A f_\epsilon$. Bounded Volterra norms, $\|J_\sigma-J_0\|\le C\sigma$ and the denominator replacement yield uniformly
+
+$$
+f_\epsilon-h_\sigma=a^{-3}(p_0x^2/2+p_1x^3/6)+O((\sigma+\epsilon)N).
+$$
+
+No bound on the possibly large interpolation coefficients is needed as $\sigma\downarrow0$. At ideal $\theta=y$, define $Q_{y,p}(b)=a^{-3}[p_0M_2(y,b)/2+p_1M_3(y,b)/6]$. If $p_1\ne0$, this quadratic has nonzero leading coefficient $a^{-3}K_0p_1/6$; if $p_1=0$, $N>0$ makes it affine of nonzero slope $a^{-3}K_0p_0/2$. It is never constant for normalized nonzero $(p_0,p_1)$. Compactness of $y$ in the inner box and $\max(|p_0|,|p_1|)=1$, and continuity of distance from constants, give
+
+$$
+\inf_c\int_{\mathcal B}|Q_{y,p}(b)-c|\,db\ge c_*N,\qquad c_*>0.
+$$
+
+Moving to the actual fibre $\theta_\tau(b)=y+O(\delta)$ costs $C\delta N$, and the Volterra remainder costs $C(s_0+\epsilon)N$. Choose $s_0$ small, then $S_0$ large, then $\epsilon_0$ small so these cost less than half the fixed $L^1$ margin. Both the estimate and the integral of $h_\sigma$ are constant on the full transcript fibre. Its density lower bound therefore gives conditional loss at least $cN\ge c'\epsilon^3$. Integrate over the positive-mass event, then over any independent seed, as in A. No adversary waits for a seed or chosen ages.
+
+For B's matching upper choose normalized $\sigma=2\epsilon/a$ and $\widehat R=[1+F(2\epsilon/a)]/(2a)$. Expansion through degree two agrees with $R_\epsilon$ on the constant, $M_1$ and $M_2$ terms, leaving uniform $O(\epsilon^3)$ error on all laws on $[0,1]$. This is also the one-positive-node Radau rule with fixed zero node for $e^{-at}dt$. For small $\epsilon$, $\sigma\le s_0$; choose any three additional legal late ages, all above the prescribed finite lower function, and ignore them. Thus the upper holds for all at-most-three-node laws, while the lower uses interior three-node laws in the same network.
+
+For the band corollary, simulate any repeated read using the stored exact answer, spend an unused extra read in the same band and ignore it in the simulation. After stopping, pad to the displayed per-band counts. Fixed countable dense lists provide measurable distinct unused choices in each nondegenerate band. The augmented policies are more informative, still obey the numerical middle separation, and lie in A or B. Their lower bounds imply those for the original policies. The midpoint and early-rule upper estimators are legal under the at-most counts. $\square$
+
+## 110. Attribution, approval and the exact remaining frontier
+
+Existing Theory author The Omega Institute and CC-BY-4.0 license remain. II §87 supplies the physical realization and minimax loss; III §§90–91 supply the common-prior setup, §§99–102 the positive charts and one/two arbitrary late proofs, and §§103–105 the paired determinant, late-cone theorem and measurable causal coarea argument. The inherited classical Chebyshev/Rolle and Radau attribution, including the pinned reference to Tobias Jawecki arXiv:2410.04885 for approximation context, is retained. New here are the exact deflation estimates (107.3)–(107.4), the explicit three-anchor $M_2,M_3$ chart, and their separated-class common-prior consequences. Integral divided differences, rather than inverse-gap bounds, handle within-pair collisions and unbounded maximum ages.
+
+Compact publication of the retained research source `heat/proof.txt` (SHA-256 `4f8b6799a2522a34c3c73e389104edd84995a0e912a43231f1bd2e56024a455f`), independently reviewed in `heat-audit/audit.txt` (SHA-256 `7425d7f5418fa06ef4bd81c9ae6b486b67d512e9fb112206df3e775bdb6b5bd2`). The caller marker pins these exact files before publication. The long source and audit remain byte-retained; the compact source preserves their physical inputs, entropy subtractions, loss and output quantifiers.
+
+Class A includes $(L,L^2,L^3,L^4)$ for all sufficiently large $L$, which may depend arbitrarily on $\epsilon$. It need not include $(L,L^2,L^2+1,L^4)$ at fixed $\eta$. The exactly-four-distinct-read assertions and the separately stated at-most-band assertions retain their precise restrictions. No theorem here covers all four arbitrary late reads, all three arbitrary late reads with early reads, mixed intermediate ages, or unrestricted $q\ge3$ common-prior $\epsilon^{4q-3}$ order. It does not remove §104's interior-coordinate caveat, round away tiny exact contributions, claim a Gaussian surrogate, sharp adaptive leading constant or general-port Kron factor. No external priority, Lean/kernel or frozen coverage is asserted. Original proof and audit bytes remain in persistent research storage; publication uses one serial native writer and no Lean, Oracle or additional agent.
+
+## 追加锚（本行以下为增补区）

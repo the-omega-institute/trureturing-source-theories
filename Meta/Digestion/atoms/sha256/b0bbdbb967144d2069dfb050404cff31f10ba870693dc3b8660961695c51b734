@@ -1,0 +1,16 @@
+## 106. Exact separated late reads in the original positive network
+
+This append continues accepted Theory #1314, §§99–105, from shared read pin `083131d03947731637f8a985caae1ae197795992`. It uses exactly II §87 and III §99's positive complete-network experiment. In normalized coordinates the unknown law and target are
+
+$$
+\nu=w\delta_l+v\delta_z+p\delta_b,\quad0<l<z<b<1,\quad w,v,p>0,\quad w+v+p=1,
+$$
+
+$$
+F(t)=we^{-lt}+ve^{-zt}+pe^{-bt},\qquad R_\epsilon=\int(a+\epsilon x)^{-1}\,d\nu(x),\qquad a>0\text{ fixed}.
+$$
+
+Normalized age $t$ means physical age $t/\epsilon$. The full physical heat matrix is exactly equivalent to $F(t)$, retaining every exponentially small term. Intersect the small-$\epsilon$ range with the physical positivity cutoff (99.1). The fixed matrix and balanced-current loss factors remain unchanged.
+
+Fix any $\eta>0$. Constants below may depend on $a,\eta$, fixed chart boxes and realization factors, but are uniform in the policy, private seed, $\epsilon$ and all legal finite ages, gaps and ratios. Numerical age order does not prescribe causal query order. These are separated query classes, not the unrestricted arbitrary-late-age problem.
+
