@@ -1,0 +1,551 @@
+**theorem 74.1 (exact corrupted fibre and fixed edge cap).** An untrusted zero reported prefix outside either 29-edge circuit gives precisely the stated finite sparse-current fibre. The sharp zero-error nonadaptive cap is 26 for higher coefficient Bockstein, gain, current and ambient Hodge response under four static substitutions. An adaptive policy recovers the full response within 18 reads.
+
+Proof.
+
+```text
+THE ZERO REPORTED PREFIX IS NOT A CLEAN FIBRE:
+EXACT SPARSE-CURRENT CLASSIFICATION, 26-SAMPLE FIXED DESIGNS,
+AND ADAPTIVE BOUNDS ON THE ORIGINAL SHARED-EDGE THETA
+12 December 2026. Ordinary mathematics, with exact finite replay.
+
+Main results. Let R=Z/2^k, k>=3. Retain the actual scalar simplicial
+realization X, its original boundaries, triangles, off-mask survivor,
+connection and conductances from the cited source. Read the 65 original
+mask coordinates outside either minimal 29-edge gain-four circuit, and
+suppose ALL REPORTED residues are zero. They are not certified clean.
+The integral input and the complete received ambient word are fixed before
+the private seed; at most, or exactly, four coordinates are replaced.
+
+The compatible CURRENT fibre has exactly
+
+                 |R|^3 + 7|R|(|R|-1)                         (0.1)
+
+members. Its gain ranges over all of R. In particular beta_4 has four,
+and beta_8 eight, possible values, rather than the clean-fibre answers.
+For every fixed set Q of additional fresh original edges we give a necessary
+and sufficient uniform zero-error recovery criterion. For beta_4, beta_8,
+full gain, full current and the entire original Hodge response, it is the
+SAME six inequalities (4.1) below. The exact minimum is 26; each circuit
+has exactly 100 minimal 26-edge designs. This includes both replacement-
+count conventions and private randomized nonadaptive pointwise-zero-error
+acquisition.
+
+Adaptivity improves this: explicit policies use at most 18 additional
+edges for beta_4 or beta_8 (indeed any gain precision), AND for full
+current or the entire Hodge response. Every private adaptive policy
+with uniform almost-sure cap ten has worst-fixed-world error at least
+1/54810 for any of these targets. Thus adaptive zero-error caps for all these targets lie in
+[11,18]. Their exact optima and the intermediate
+positive-error minimax curve are not settled here. At zero additional
+samples we do give the exact minimax values (3.4).
+
+1. Source pin, actual object and inherited statements
+
+Read-only git show used the single exact Theory commit
+
+       76ca6c4407f9c84018dc285f5530da5e08b615aa
+
+in /Users/macstudio/omega/trureturing-source-theories, with
+GIT_OPTIONAL_LOCKS=0 and GIT_NO_LAZY_FETCH=1. The full manuscript snapshot
+source-continuation-ii.txt and provenance.json record its SHA-256 and path:
+
+ docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_II.md.
+
+Sections 65-68 concern the different nonconserved 48-prefix and its fixed
+90- and 2250-world priors. Sections 69-71 give the original 94-edge geometry,
+the two minimal gain-four circuits and the finite 1566-circuit census.
+Sections 72-73 reproduce the certified-clean-retained fibre theorem and
+explicitly leave arbitrary corrupted-prefix inference open. We also read
+../../dec12-crossover/smith/proof.txt and replay.py, the source of that
+last supplement. Their exact byte hashes are in provenance.json. Their
+clean-fibre minimax law is not imported into the present untrusted fibre.
+
+Geometry, ambient realization, integral lifting, coefficient map and Hodge
+inverse retain the manuscripts' attribution to The Omega Institute and
+antecedent source authors, with their CC-BY-4.0 notice. The new claims here
+are the untrusted zero-prefix classification, exact fixed-design theorem,
+constructive adaptive bounds and the new finite lower prior. No literature-
+wide priority, external audit, Lean/kernel proof or official acceptance is
+claimed.
+
+The source rows are ab,ac,cb,ad,db. On each row there are upper U,P paths
+and lower L,Q paths, of lengths 4,5,4,5. All private internal vertices have
+degree two. There is one SINGLE lower-to-upper vertical V_v at each of
+a,b,c,d. The actual mask has 78 vertices and 94 edges. Its equations are
+
+ T=U+P+L+Q,       DT=0,       V=-D(U+P),       H=sum(U+Q).    (1.1)
+
+The same ambient X satisfies
+
+ H_1(X;Z)=Z/2^k[u],        i_*[z]=2^(k-1)H(z)[u],
+ B_2 F=2^k u,             beta_(2^j)(H[F mod 2^j])
+                              =2^(k-j)H[u].               (1.2)
+
+F consists of ORIGINAL triangles; beta is the coefficient connecting map.
+Thus beta_(2^j) is equivalent to H mod 2^j, not to the supported inclusion.
+Write A_2=I+2 Delta_1, Delta_1=B_1^T B_1+B_2 B_2^T. On the ENTIRE ambient
+edge module modulo 2^k its inverse is sum_(r=0)^(k-1)(-2 Delta_1)^r.
+Consequently full current and entire ambient Hodge response have identical
+achievable query/risk functions. Off-mask OUTPUTS are included. These
+are inverse output postprocessings, not observations of corrupted input.
+Off-mask input currents are zero; off-mask replacements still consume the
+same budget and yield no improvement to the uniform bounds proved below.
+
+2. Exact sparse retained circulation
+
+It suffices to prove everything for
+
+ C=C1={P_ab,L_ab,Q_ac,U_cb,U_ad,Q_db,V_c,V_d}.               (2.1)
+
+The automorphism interchanging c and d gives C2, with every statement and
+query set transported literally. Expand paths into their actual segments.
+Orient the integral circuit c so H(c)=4. Starting at upper a, its traversal
+and positions on the 29-edge circle are
+
+ interval   path       traversal sign
+ [0,4)      U_ad          +
+ [4,5)      V_d           -
+ [5,10)     Q_db          +
+ [10,14)    L_ab          -
+ [14,19)    Q_ac          +
+ [19,20)    V_c           +
+ [20,24)    U_cb          +
+ [24,29)    P_ab          - .                             (2.2)
+
+For a current z define x(s)=c(s)z(s) on these positions. Thus x is the
+actual signed normalized coordinate; every edge still costs one sample.
+Let d_a,d_b be the following integral circulations:
+
+ retained coefficient   normalized C coefficients              gain
+ V_a=1                  +1_[0,14)                                2
+ V_b=1                  -1_[10,24)                              -2.
+
+For each retained length-four path p, define d_p by coefficient +1 on ALL
+four actual p segments and the following normalized C coefficients:
+
+ p       C coefficients                  g_p=H(d_p)
+ U_ab    -1_[0,24)                            -3
+ U_ac    -1_[0,20)                            -2
+ L_ac    -1_[14,19)                           -1
+ L_cb    +1_[10,19)                            1
+ L_ad    +1_[5,14)                             1
+ U_db    -1_[4,24)                            -2
+ L_db    -1_[5,10)                            -1 .        (2.3)
+
+All other retained coefficients are zero in each definition. These tables
+specify actual integer currents, including shared verticals. Replay checks
+their integer boundaries and gains on all 94 expanded original edges.
+
+THEOREM 1 (the complete untrusted fibre). The possible residue inputs after
+the zero reported 65-prefix are exactly the DISJOINT union
+
+ A: z=alpha c+a d_a+b d_b,             alpha,a,b in R;
+ B_p: z=alpha c+t d_p,                alpha in R, 0!=t in R,
+                                         p in the seven rows of (2.3).
+                                                               (2.4)
+
+The forced number s of prefix errors and remaining allowance r are
+
+ A: s=1_(a!=0)+1_(b!=0),   r=4-s;
+ B_p: s=4,                r=0.                            (2.5)
+
+The true C gain is respectively
+
+                  4alpha+2a-2b,   or   4alpha+g_p t.      (2.6)
+
+Proof. Conservation at each private degree-two vertex forces one constant
+coefficient on a complete physical path, also over R and for nonunits.
+Contract all C edges. Since C contains all eight source vertices, the
+retained graph becomes a bouquet: seven loops of length four, seven of
+length five, and the two single-edge loops V_a,V_b. Each other vertex is
+internal to one of those private loops. Its circulations are freely and
+independently the constant coefficients on these sixteen loops. Thus the
+inclusion-minimal nonempty retained supports modulo currents on C are
+EXACTLY those sixteen individual loops. Nine have size at most four:
+the two vertical loops and seven length-four loops. This is a structural
+enumeration, not an assumption about generic field coefficients.
+
+The zero replies force one replacement at EVERY retained coordinate whose
+true residue is nonzero. Therefore a length-five coefficient must vanish;
+a nonzero length-four coefficient exhausts four errors, so no other
+retained loop can be active. Otherwise only V_a,V_b can be active.
+Conversely d_a,d_b,d_p extend each permitted retained vector; subtracting
+the corresponding lift leaves a circulation supported on C, necessarily
+alpha c by leaf elimination around a circle. Distinct retained vectors
+or alpha give distinct full currents. The tables prove (2.6).
+
+Every residue input lifts integrally by taking integer representatives of
+the displayed coefficients in the integral basis currents. At most four
+replacements realize every input by making the prefix zero and being
+honest on C. For exactly four, also corrupt any 4-s of the 29 unread C
+coordinates to a distinct residue. These complete words are fixed before
+any seed. Thus both conventions give precisely the same input fibre.
+QED.
+
+3. Exact information already present, including a minimax endpoint
+
+Counting (2.4) proves (0.1). For k=3 the count is 904. The A branch has even
+gain; its beta_4 is 2(a-b) mod four and can be nonzero, already contradicting
+clean-fibre constancy. The B_(L_ac) branch, together with zero, realizes
+EVERY gain in R because g_(L_ac)=-1 is a unit. Hence the prefix alone does
+not restrict H, beta_2, beta_4 or beta_8 to a proper subset of their full
+ranges. Full current still has the exact sparse restriction (2.4).
+
+For any further queried C subset Q and reported vector y_Q, exact candidate
+membership in the AT-MOST convention is simply
+
+ z in (2.4),       d_H(y_Q,z_Q) <= 4-s(z).                 (3.1)
+
+This retains actual coefficient values; it never divides by t or identifies
+nonzero residues with a unit. In the exactly-four convention a candidate
+also needs enough as-yet unread coordinates to pad the missing errors:
+
+ 4-s(z)-d_H(y_Q,z_Q) <= number of unqueried ambient edges. (3.2)
+
+The off-mask true values used for such padding are zero. If any queried
+off-mask coordinates are present, include their actual nonzero replies in
+the discrepancy count. Formula (3.2) states the literal exact convention;
+no silent replacement of 'exactly' by 'at most' is made. Before any new
+queries, its right side is at least 29, so Theorem 1 is unchanged.
+
+In the sequel policies may use the larger candidate set (3.1), which gives
+valid upper bounds in both conventions. Lower witnesses below explicitly
+have exactly four discrepancies. An exact target on a PARTICULAR transcript
+is determined iff all candidates satisfying (3.1), or (3.1)-(3.2), have the
+same actual target. This, together with (2.4), is also a finite exact decoder
+for every k, albeit no computational-efficiency claim is needed.
+
+Let V_T(0) denote infimum worst-fixed-world error of a private policy using
+no additional sample. Uniform guessing among all possible target values
+and the common-prefix lower bound give exactly
+
+ V_beta4(0)=3/4,      V_beta8(0)=7/8,
+ V_H(0)=1-1/|R|,
+ V_full_Hodge(0)=1-1/(|R|^3+7|R|(|R|-1)).                 (3.4)
+
+The last follows from invertibility of A_2. This applies to both conventions.
+
+4. Necessary and sufficient original-edge FIXED supplements
+
+Let n_p be the number of queried segments of physical path p in C, and
+n_(V_c),n_(V_d) be zero or one. No retained coordinate can be queried again.
+A query outside the mask reads an unknown substituted zero coordinate;
+for necessity we take it honest, and for sufficiency it is not needed.
+
+THEOREM 2 (exact fixed-set criterion). Uniform exact recovery of ANY of
+beta_4, beta_8, H mod 2^j for 2<=j<=k, full current, or entire ambient Hodge
+response is equivalent to all six conditions
+
+ n_(P_ab)=5,           n_(Q_ac)=5,           n_(Q_db)=5,
+ n_(L_ab)>=3,
+ n_(U_cb)+n_(V_c)>=4,       n_(U_ad)+n_(V_d)>=4.           (4.1)
+
+The criterion concerns recovery on ALL complete static worlds with this
+reported prefix; it need not be necessary on an individual transcript.
+The optimal fixed cap is therefore 26. Its minimal designs read all fifteen
+edges in the three specified five-paths, any three of the four L_ab edges,
+any four of the five edges U_cb union {V_c}, and any four of the five edges
+U_ad union {V_d}. There are 4*5*5=100 such physical designs for C1, and
+100 transported designs for C2.
+
+Here is the general support proof and its small exact finite certificate.
+For an effective simple circuit D write m_Q(D) for the number of its actual
+C segments queried, and v(D)=|D intersect {V_a,V_b}|. A circuit is relevant
+for gain modulo q when its INTEGER gain is not divisible by q. For full
+current every circuit is relevant, including gain zero. Put P equal to the
+seven retained length-four paths. The exact criterion is
+
+ AA: m_Q(D)+v(D)>=9,   D subset C union {V_a,V_b};
+ AB: m_Q(D)+v(D)>=5,   D subset C union {V_a,V_b,p}, p in P;
+ BB: m_Q(D)>=1,        D subset C union {p,q}, p,q in P,   (4.2)
+
+in each case for every relevant simple circuit. A repeated p=q is allowed.
+A path in these displays means its full actual expansion; no path total
+is an observation. The integer gains are the actual H, with signs.
+
+To prove sufficiency, take two candidates with different targets and the
+same reported Q vector. Their C difference has support size at most the
+sum of their remaining allowances. If both belong to A, its nonzero
+retained support consists of at most the active verticals of the two inputs,
+and m_Q(d)+v(d)<=8. If one is in A and the other B_p, then
+m_Q(d)+v(d)<=4. If they are in B_p,B_q, their Q difference is zero.
+A residue circulation is a linear combination of integral fundamental
+simple circuits supported on its nonzero edges, by subtracting each
+non-tree coefficient and then eliminating forest leaves. This uses no
+division and is valid over R. Nonzero gain modulo q requires at least one
+such circuit with gain not divisible by q. A nonzero full-current difference
+requires a circuit in its support. That circuit contradicts the respective
+inequality in (4.2). Thus all candidates have the same target.
+
+For necessity, a violating simple circuit has an actual unit integral
+current d. For AA compare zero and d: their prefix costs are 0 and v(D),
+and their differing queried C positions, at most 8-v(D), can be split into
+two sets of sizes at most 4 and 4-v(D). Report one input's value on each
+of the two groups. For AB decompose d=z_A-z_B by its coefficient on p;
+z_B is a multiple of d_p and z_A uses only C,V_a,V_b. If p occurs, the
+prefix costs are 4 and v(D). Report z_B honestly on Q; z_A needs at most
+4-v(D) changes. If p does not occur the AA obstruction already applies.
+For BB decompose along the p and q coefficients into two B or pure-C
+currents. Their queried C vectors agree; a zero path coefficient is simply
+an A current, with more available errors. The two targets differ in all
+cases, since d has a relevant unit circuit target. These are complete
+physical inputs, not an aggregate or an adaptive corruption oracle.
+
+For EXACTLY four, pad each world's unused errors at unread C positions.
+This padding is always possible even when Q is large. The physical mask
+has girth nine (also verified by the exhaustive circuit census). If S is
+the sum of the two constructed actual prefix costs and m their differing
+queried positions, their unit-circuit difference has S retained edges and
+at least 9-S physical C edges. Hence at least 9-S-m unread C positions
+remain. The two worlds' TOTAL padding deficit is 8-S-m, no larger than
+that number minus one. The preceding allocations have nonnegative deficits,
+so each can be filled at distinct unread positions with a different residue.
+This proves exact-four necessity with all off-mask received coordinates
+honest, regardless of which off-mask coordinates a fixed design queries.
+
+It remains to evaluate (4.2), a genuinely small graph computation. The
+replay exhausts all 1566 effective simple circuits, retaining their signed
+traversals and integer gains, and then every subgraph in (4.2). For each
+circuit it records the mask of its C groups and right side in (4.2). It
+checks the implication from (4.1) to ALL these inequalities on every one
+of the 108000 possible group-count vectors (for q=4, q=8, and full current).
+For q>=8, gains have absolute value at most four, so the relevant circuits
+are exactly those for q=8. Necessity of the six displayed conditions needs
+only these six small circuits, each of gain one up to sign:
+
+ P_ab:          U_ab-P_ab,
+ L_ab:          U_ab-L_ab, with V_a,V_b,
+ Q_ac:          L_ac-Q_ac,
+ U_cb,V_c:     U_cb-L_cb, with V_b,V_c,
+ U_ad,V_d:     U_ad-L_ad, with V_a,V_d,
+ Q_db:          L_db-Q_db.                               (4.3)
+
+Their AB inequalities are respectively 5,3,5,4,4,5 on the indicated C
+groups. This proves the equivalence, not just a numerical optimum search.
+It also explains why every target in the theorem has the same fixed cap.
+The finite certificate uses explicit exhaustive loops with integer
+arithmetic; no optimizer's success flag or modular fixture extrapolation
+is used.
+
+A private randomized nonadaptive uniform cap at most 25 cannot have
+pointwise zero error. For each possible physical fixed Q there is a finite
+exact-four pair just constructed. There are finitely many such Q, including
+possible constant off-mask queries on the fixed finite ambient complex.
+Intersect the correctness and cap events for their finite union of worlds.
+A seed in that probability-one intersection would provide a deterministic
+correct fixed design with cap at most 25, contradicting (4.1). Thus 26 is
+also the private nonadaptive pointwise-zero-error optimum. The constructed
+26-edge deterministic design attains it.
+
+5. A constructive adaptive cap of 18, including the entire Hodge response
+
+Use the C group order
+
+ (P_ab,L_ab,Q_ac,U_cb,U_ad,Q_db,V_c,V_d).                  (5.1)
+
+For coefficient targets start by reading, in any fixed order and at any
+fixed distinct segments within each group, the counts
+
+                         (3,3,3,1,1,3,1,1),             (5.2)
+
+sixteen actual edges. The following properties are checked by precisely
+the same cycle criterion, and the proof of (4.2):
+
+ (i) All A candidates consistent with these replies have the same gain
+     modulo every 2^j, j>=2. Their full currents need not be identical.
+ (ii) There is at most ONE full B current consistent with these replies,
+      across all seven B_p. B currents are honest on C.
+ (iii) A pure-C current whose initial sixteen replies are honest cannot
+       coexist with a different full A current consistent with them:
+       every circuit in C union {V_a,V_b} has initial weighted length >4.
+
+To implement the policy, enumerate the finite candidates (2.4) with their
+actual residual budgets. If only A candidates remain, output their common
+target. If only one B current remains and there is no A target ambiguity,
+output it. If both a B current and a different A target remain, the B
+current has nonzero coefficient on a UNIQUE p, by (ii)-(iii). Then read
+the following additional fresh physical segments:
+
+ candidate p     additional group and count
+ U_ab             P_ab: 2
+ U_ac             U_cb: 1
+ L_ac             Q_ac: 2
+ L_cb             U_cb: 2
+ L_ad             U_ad: 2
+ U_db             U_ad: 1
+ L_db             Q_db: 2.                               (5.3)
+
+If B is eliminated, all surviving A candidates still have their initial
+common target. If B survives, all its C replies are fixed and honest.
+For each specified p, (5.2) plus its row (5.3) satisfies EVERY AB inequality
+for graph C union {V_a,V_b,p}, even for full current. Thus no A candidate
+with a different target can remain. Other B currents were already excluded.
+The final target is unique and the hard cap is at most 18.
+
+Full current and Hodge admit the SAME cap 18, using the following extra
+structural fact. Whenever an honest B word survives (5.2), there is at most
+ONE A current consistent with it, despite the possible A/A ambiguity on
+other received words. Here is an all-R proof of that fact.
+
+In C union {V_a,V_b}, the only circuit with initial weighted length at most
+eight is D0=P_ab union L_ab union {V_a,V_b}, of gain zero and weight eight.
+All other circuits have weight at least nine; replay checks this finite
+statement. If two distinct A currents coexist, their difference has weighted
+support at most eight, so it must be t times the D0 circulation, 0!=t in R.
+Indeed every simple circuit in its support must be D0, and all other support
+edges would be bridges and carry zero. Their C predictions differ on exactly
+three P_ab and three L_ab readings, and on both retained verticals. Their
+prefix costs have sum at least two. The Hamming triangle inequality then
+forces their prefix costs to sum to EXACTLY two and their total suffix
+mismatches to equal six. All other initial readings are honest for both,
+and each differing reading equals one of the two predictions.
+
+An honest B word is constant within each of P_ab and L_ab. It must therefore
+choose one candidate's letter throughout each three-sample group. Choosing
+the same candidate on both would charge the other six errors, impossible.
+It chooses opposite candidates on the two groups, charging three errors
+to each. Both A candidates consequently have prefix cost one. Up to
+interchanging them, their parameters must have the form
+
+ A1: (alpha,a,b)=(v,t,0),       A2: (v+t,0,t),    0!=t.
+
+On the four macrointervals [0,10), [10,14), [14,24), [24,29), the common
+outer predictions are v+t, v, respectively, while the inner L_ab and P_ab
+predictions are interchanged. An honest B word in their intersection must
+therefore have group-constant values either
+
+                       (v+t,v,v,v),   or
+                       (v+t,v+t,v,v+t).                  (5.4)
+
+The first has its only nonconstant C arc between upper a and lower b;
+the second has its only nonconstant arc between lower a and upper b.
+A B_p current has a nonzero step exactly at the two endpoints of p, as
+(2.3) shows. Every p is horizontal, so neither of those pairs is possible.
+Every C group has been sampled, so a jump at some other terminal cannot
+hide. This excludes an honest B word in that intersection, over all R,
+including nonunits and elements of order two. A pure-C honest word is
+already handled by (iii).
+
+The full-current policy is now explicit. Start with sixteen readings (5.2).
+If no B current survives, take ONE further L_ab segment. The resulting
+counts (3,4,3,1,1,3,1,1) satisfy all AA full-current inequalities, so the
+surviving A current is unique, at cap 17. If a B current survives, the lemma
+gives at most one A current. If they differ, take (5.3); the AB full-current
+inequalities ensure that one is eliminated within two additional readings.
+Thus the entire original response is recovered with hard cap 18 as well.
+
+All policies are uniform for every k>=3, arbitrary replacement residues,
+and both counting conventions. Candidate enumeration may be large; these
+are query upper bounds, not running-time claims. Queries remain fresh
+original coordinates. The policies happen to be deterministic; their
+inputs and corruptions remain fixed before any optional private seed.
+
+6. A finite fixed exact-four prior: adaptive cap ten is impossible
+
+Use d_a of (2.3). Let I=[0,14) on the normalized C circle and J=[14,29).
+For each (x,y) in {0,1}^2 define the integral input
+
+                      z_xy = y c+(x-y)d_a.               (6.1)
+
+Its normalized true replies are x at the 14 I edges and y at the 15 J
+edges, its sole possible nonzero retained coefficient is V_a=x-y, and
+H(z_xy)=2(x+y). Let s_xy=1_(x!=y), r_xy=4-s_xy.
+For EVERY r_xy-subset S of C, define a complete received word by the zero
+65-prefix, flipping the normalized binary letter at precisely S on C,
+and being honest off-mask. These are
+
+                  N=2*C(29,4)+2*C(29,3)=54810            (6.2)
+
+fixed complete worlds. Each has exactly s_xy+r_xy=4 actual discrepancies,
+including the forced shared V_a when x!=y. No choice depends on a policy
+or seed. The four input gains are 0,2,2,4, and all original integral inputs
+and replacement counts are checked in replay.
+
+For a deterministic adaptive cap-ten policy omit queries on the constant
+off-mask columns and grant ten fresh C queries, padding any early stop.
+For input xy, every binary mismatch pattern of length ten and weight at
+most r_xy is realizable: fill the missing flips at the nineteen or more
+unread C positions to obtain one of its fixed prior words. This is also
+why the cap promise on all prior worlds suffices for this simulation.
+The mismatch patterns generate different reply transcripts, even with
+adaptive coordinate choices: the transcript determines all queried
+positions and hence all mismatches relative to xy.
+
+A correct beta_4 policy must have disjoint transcript sets between different
+targets. Its only same-target input pairs are 00/11 and 01/10. In each of
+these pairs the honest binary predictions are complements at EVERY C
+position. A common length-ten transcript would therefore require ten
+mismatches in total. The two remaining-budget sums are respectively eight
+and six, so these same-target transcript sets are disjoint as well.
+For beta_8, or any higher gain precision, the 00/11 targets differ, and
+the only possible repeated label 01/10 is already disjoint. Full current
+has four distinct labels. Thus, for every target in question, ALL four
+input transcript sets must be disjoint if the policy is correct. But their
+cardinalities have total
+
+      2*sum_(i=0)^4 C(10,i)+2*sum_(i=0)^3 C(10,i)
+                   =2*386+2*176=1124 > 2^10=1024.         (6.3)
+
+This is a contradiction. It uses only binary replies that are members of
+the same already fixed prior, not an adaptive replacement adversary.
+
+For a private policy intersect its N probability-one cap events. Almost
+every seed gives a deterministic cap-ten policy on all prior worlds and
+must err on at least one of them. Integrating its error indicators gives
+
+       (1/N) sum_w Pr_seed(error on fixed world w) >= 1/N. (6.4)
+
+Some fixed world has error at least 1/54810. It may depend on the policy's
+law, never on the realized seed. This applies unchanged to exactly and at
+most four. Hodge inherits it by its inverse output map. In particular every
+pointwise-zero-error private adaptive policy needs at least eleven new
+original samples. This is a lower bound, not an assertion that eleven
+suffices.
+
+7. Replay, remaining quantifiers and scope
+
+Run from any directory:
+
+              python3 -I -B /absolute/path/to/replay.py
+
+The program uses only Python's standard library, reads local source and
+provenance, writes nothing, and prints exact JSON. verification.json retains
+its actual output. It reconstructs both physical circuits, every basis
+current in (2.3), all 1566 effective simple circuits and their lengths and
+gains. For BOTH patterns and all three target predicates it derives (4.2)
+and checks its equivalence to (4.1) on all 108000 group-count vectors.
+It counts the 100 minimal physical designs with exact binomial weights,
+checks every inequality and the circuit/endpoints lemma behind Section 5,
+and checks all 54810 prior worlds'
+exact errors and the binary volume bound. Modular current fixtures at
+k=3,4 check every member of the sparse fibre, actual boundaries, gains and
+cardinality; they corroborate the general integral-basis proof rather
+than extrapolate it. No numerical full ambient B_2,F reconstruction is
+claimed; these are the explicitly pinned original-object antecedents.
+
+Decided quantifiers: the entire input fibre after THIS untrusted zero
+65-prefix; its target images and zero-query minimax values; an iff criterion
+for EVERY fixed fresh original-edge supplement; the exact optimal fixed
+cap, including private nonadaptive pointwise zero error; adaptive uniform
+upper caps; and a fixed-world positive-error obstruction through cap ten.
+The new exact fixed designs have 91 total prefix-plus-supplement samples;
+the adaptive policies have total hard cap 83. They are conditional
+on the 65 reported zeroes and do not improve an unrestricted global cap.
+
+Not decided: the exact adaptive zero-error cap within [11,18] for coefficients
+and full response, the full intermediate minimax risk curve,
+nonzero arbitrary prefixes, other prefix locations, unknown-loop Wilson
+experiments, or a new quantum recovery claim. The gain-four clean-fibre
+repetition law is a proper restricted experiment; its constancy of beta_4
+and its nine-edge supplement do not hold on this reported-zero fibre.
+
+Only this own persistent research folder and the required sshx completion
+files were written. No repository mutation, checkout, Lean build, external
+message, delegation or other owner's files were used as a write target.
+No worktree, download or build product was created. Source, proof, replay,
+provenance and exact verification output are retained deliverables; the
+exploratory script is removed at closeout.
+```
+
+$\square$
+
