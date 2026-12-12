@@ -1,0 +1,198 @@
+**theorem 1295.1 (exact varying-gap pressure on the physical support).** If the winning environmental support is noncontained and both conditional Gibbs laws have faithful limits on their fixed supports, the excess pressure is asymptotic to $s^2\langle C_*,(LM+dG)^{-1}C_*\rangle$ as $d/s^2\to\infty$, with $L=\log(d/s^2)$. The attaining sources use the true retained marginal. An ordinary Petz family realizes a positive overlap correction on the scale $s^2/\log\log(1/s)$.
+
+Proof.
+
+```text
+Pressure across a noncontained environment when the sector gap varies
+
+Keep the original supported partial trace in Theory XXIV §§1280, 1282,
+and 1287–1288 at 76ca6c4407f9c84018dc285f5530da5e08b615aa. On fixed
+nonzero finite environmental subspaces E_0,E_1 use the actual support
+S=(|0> tensor E_0) direct sum (|1> tensor E_1). The two diagonal fields,
+after subtracting the higher individual pressure, are log g_0(s) and
+log g_1(s)-d(s), with cross block s C(s). The limiting Gibbs densities
+G_i are faithful on E_i, g_i(s)->G_i, and C(s)->C_*!=0. We assume that
+E_0 is not contained in E_1. The entire supported source is optimized
+and its retained state always equals its physical partial trace.
+
+Write R:E_1->E_0 for the ambient overlap and l(Z)=Tr R*Z. On the
+rectangular cross blocks set
+    G[Z]=Tr Z* G_0^(-1) Z,   M[Z]=G[Z]-|l(Z)|^2,
+    a=Tr R*G_0 R<1.
+Use the same letters for the representing positive operators in the
+complex Hilbert–Schmidt space. Let W_s be the excess pressure, and
+assume only r=d(s)/s^2->infinity, with s down to zero. Write L=log r.
+Then
+    W_s=(1+o(1)) s^2 <C_*,(L M+d G)^(-1) C_*>.                   (1)
+In particular the statement allows d->0, fixed positive d, d->infinity,
+and arbitrary oscillations among those regimes. There is no upper
+bound on d. The relative conclusion uses fixed supports and faithful
+limits on the individual supports.
+
+If k=d/L has a finite limit k_*, the coefficient at scale s^2/L is
+    Tr G_0 C_* C_*^*/(1+k_*)
+      + |Tr R*G_0 C_*|^2/[(1+k_*)(1+k_*-a)].                  (2)
+If k tends to infinity the scale is s^2/d and its coefficient is
+Tr G_0 C_* C_*^*. The overlap contribution in (2) need not vanish in
+an actual centered ordinary Petz field. For d(s) tending to zero
+this gives a log(d/s^2) response even when its scale differs from
+that of the fixed gap by an unbounded factor. This supplies the
+nonorthogonal varying-gap continuation of the fixed-gap theorem
+1282.1, while 1287–1288 supplied different joint rare-spectrum limits
+on orthogonal supports.
+
+Proof. Write a supported source as [A,Z;Z*,B], and set p=Tr A,
+q=Tr B, P=Tx, P_d=diag(p,q). Its value relative to the first sector is
+    -d q +2s Re Tr C(s)* Z
+      -[D(x||diag(p g_0,q g_1))-D(P||P_d)].                    (3)
+The bracket is nonnegative by the usual supported DPI. In the proof
+of Theory XXIV §1280, the universal strengthened data-processing
+inequality with measured relative entropy for this very reference
+gives a lower bound D_M(x||Y), where the averaged rotated return Y
+has cross block P_01 Omega. Its explicit expression there gives
+||Omega||_1<=||sqrt(g_0)sqrt(g_1)||_1=:f_s, since the imaginary powers
+multiply on the two sides by supported unitaries. That norm is at
+most sqrt(Tr R*g_0 R) by Hilbert–Schmidt Holder, using the projection
+onto E_1 and Tr g_1=1. Thus f_s stays below some fixed f_*<1.
+
+For every Hermitian block matrix H, duality against a Hermitian
+off-diagonal contraction gives ||H||_1>=2||H_01||_1. As
+|P_01|=|l(Z)|<=||Z||_1, the reverse triangle inequality gives
+||x-Y||_1>=2(1-f_*)||Z||_1. Measuring the sign of x-Y and applying
+classical Pinsker proves D_M(x||Y)>=||x-Y||_1^2/2. Consequently
+the last two parts of (3), after removing the gap, are at most
+    2 s ||C(s)|| ||Z||_1 - 2(1-f_*)^2||Z||_1^2 <= K s^2
+for a fixed K. The same bound holds at p=0 or q=0 by positivity.
+Since the first-sector state attains zero, every optimal source
+satisfies q<=K/r. Hence q tends to zero and log(1/q)>=L-O(1) whenever
+q>0. This estimate is uniform in d, including d much smaller than s.
+
+For optimal sources, A tends to G_0. Indeed (3) can equivalently be
+written
+    -d q + 2s Re Tr C(s)*Z
+      -pD(A/p||g_0)-qD(B/q||g_1)
+      -D(x||x_d)+D(P||P_d),        x_d=diag(A,B).                (4)
+The last two terms sum to a nonpositive quantity by DPI, and all
+other charges are nonnegative. Nonnegative optimal value forces
+pD(A/p||g_0)<=2s||C(s)|| ||Z||_1=O(s). Pinsker and q->0 give the
+convergence, including the uniform positive spectral floor for A.
+The proof also covers sequences of any maximizing supported sources
+and allows singular B.
+
+For q>0 the Hessian comparison of §1282 now gives
+    D(x||x_d)-D(P||P_d)
+           >= (1-o(1)) log(1/q) M[Z].                         (5)
+For clarity, along x_theta=x_d+theta J_Z, use
+x_theta<=diag((1+alpha)A,(1+1/alpha)q I), with
+alpha=log(1/q)^(-1/2), from positivity. The BKM quadratic form
+decreases in matrix order, as seen by its inverse-resolvent
+quadratic form. The divided differences of log for the two displayed
+blocks are uniformly (1+o(1)) log(1/q)/a_i in the eigenbasis of A,
+including the factor after integration against 1-theta. The retained
+binary entropy difference is at most
+(1+o(1)) |l(Z)|^2 log(1/q), by its exact smaller eigenvalue and the
+integral of -log near zero. A singular x or B follows by a faithful
+mix at the same p,q and then taking its mixing weight to zero.
+Because A->G_0 and M>= (1-a)G with 1-a>0, the difference of the two
+bounds has the relative form (5). This is exactly the first block
+argument of §1282, used here with the new bound on q.
+
+The block Schur complement gives q>=Tr Z*A^(-1)Z. Combining it
+with -d q, (4), (5) and log(1/q)>=L-O(1) gives
+    W_s<=sup_Z [2s Re Tr C(s)*Z - (1-o(1))(L M+d G)[Z]] .
+The error is relative on the quadratic form for all d because
+each of M,G is uniformly positive and the two weights are nonnegative.
+The case q=0 gives zero. Completing the square bounds W_s above by
+(1+o(1)) times the right side of (1). Replacing C(s) by C_* has
+relative error o(1) since the condition numbers of (L M+d G)/(L+d)
+are uniformly bounded.
+
+Here are two matching physical trials. Put Lambda=L+d,
+B_s=Lambda(L M+d G)^(-1)C_*, and h=s/Lambda. The vectors B_s
+stay in a compact annulus because the positive matrices
+(L M+d G)/Lambda have both an upper bound and a positive lower
+bound. Their exact quadratic identity is
+    Re Tr C_*^* B_s=(L M+d G)[B_s]/Lambda.
+The corresponding value on the right side of (1) is of order
+s^2/Lambda, strictly positive.
+
+When d<=1, choose
+    q=1/(r L^(3/2)), p=1-q,
+    x=[p g_0, h B_s; h B_s*, q g_1].
+Both sector floors are fixed. After congruence by the square root
+of its block-diagonal part the off-diagonal perturbation has size
+O(h/sqrt(q))=O(sqrt(d)/L^(1/4))=o(1). The state is positive.
+Uniformly on the path from its diagonal part to x, the same
+relative-order estimate squeezes each joint entropy Hessian against
+the diagonal Hessian with factors tending to one. To see the scaling
+explicitly, (1-eps)x_d<=x_theta<=(1+eps)x_d implies BKM bounds
+between (1+eps)^(-1) and (1-eps)^(-1) times the quadratic form at
+x_d by inverse order and a change of the resolvent integration
+variable. The retained path has the same order estimates by applying
+T. At x_d the joint off-diagonal logarithmic divided differences
+are asymptotic to log(1/q) divided by the corresponding eigenvalue
+of G_0. At P_d the retained differences are asymptotic to log(1/q).
+Since log(1/q)=L+(3/2)log L, the dephasing charge in (4) is
+    h^2 L M[B_s]+o(h^2 L).
+The diagonal relative entropies vanish and d q=s^2/L^(3/2) is
+negligible at scale s^2/Lambda. The extra formal quadratic term
+d h^2 G[B_s] is also negligible as d<=1. Thus (4) gives the
+lower bound in (1).
+
+When d>=1, instead rotate the first-sector Gibbs state. Put
+B'_s=g_0(s)^(-1) B_s and use the unitary generated by
+[0,-B'_s;B'_s*,0] at time h, conjugating g_0(s) direct sum 0.
+Its true cross block is h B_s+O(h^3), and its lower-sector
+population is h^2 G[B_s]+o(h^2)+O(h^4). The joint entropy is
+preserved. The two diagonal log fields excluding -d change the
+expected value by O(h^2) since the sector log norms stay bounded.
+The smaller eigenvalue of the ACTUAL two-by-two retained state
+is h^2 M[B_s]+o(h^2)+O(h^4), by the determinant formula and
+Tr T x=1. The coefficient of h^2 is bounded away from zero by
+noncontainment and the annulus bound. Thus the retained entropy
+equals (1+o(1)) h^2 M[B_s] log(1/h^2) up to O(h^2).
+With d>=1,
+    [log(1/h^2)-L]/Lambda = [2 log Lambda-log d]/Lambda -> 0,
+because d<=Lambda and Lambda tends to infinity. The full gap charge
+is d h^2 G[B_s]+o(d h^2). All stated errors are o(s^2/Lambda).
+The exact cross-field contribution is 2 s h Re Tr C_*^*B_s+
+o(s^2/Lambda). The optimized quadratic identity therefore gives
+the lower bound, even if d dominates L by an arbitrary factor.
+This proves (1) in both ranges. The zero cross-field case C(s)=0
+has exact excess zero, separately from the nonzero limit assumed.
+
+To obtain (2), use the rank-one inverse of
+(1+k)G-|l><l|, where the vector representing l is R and
+<R,G^(-1)R>=a. The denominator is strictly positive even at k=0.
+This follows directly by solving (1+k)G Z-R l(Z)=C_* for l(Z).
+For k->infinity, d/(L+d) tends to one, giving the other stated law.
+
+Physical realization with a strictly positive overlap term. Take
+E_0=span(e_1,e_2,e_3), E_1=span(e_1,e_2,e_4) inside a common
+four-dimensional environment, with tau_i=I_(E_i)/3 and retained
+reference weights arbitrary fixed positive. Fix tilt t in (0,2/3]
+and 0<A_0<1. Take real diagonal witness blocks (A_0,-A_0,0) and
+(B_0,-B_0,0), and its off-diagonal block (s/t)C where C is (1,-1)
+on the shared directions and zero on all other entries. The two
+diagonal means and the physical cross-block mean of the ordinary
+Petz adjoint vanish, the latter by cancellation on the common
+directions. Every sufficiently small s therefore gives an actual
+centered contraction and the stated off-diagonal field s C. Its
+sector values are log[(1+2 cosh(t A_0))/3] and
+log[(1+2 cosh(t B_0))/3]. For any nonnegative d(s) tending to zero
+choose B_0(s) near A_0 by setting their exact difference to d(s).
+The Gibbs limits are faithful on their original supports. The
+coherent term satisfies Tr R*G_0 C=2sinh(t A_0)/(1+2cosh(t A_0))>0.
+For instance d=s^2 log(1/s) satisfies r->infinity and gives the
+scale s^2/log log(1/s) in the original pressure with overlapping
+supports. The supported-field theorem also treats diverging gaps,
+without needing this particular physical family to realize them.
+
+This is a pressure asymptotic and an explicit attaining mechanism
+under fixed-support noncontainment and faithful sector limits.
+The corresponding uniform crossover as overlap tends to containment
+or as either active sector floor degenerates remains open.
+```
+
+$\square$
+
