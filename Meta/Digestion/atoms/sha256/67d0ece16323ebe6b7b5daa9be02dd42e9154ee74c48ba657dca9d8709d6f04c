@@ -1,0 +1,4 @@
+## 1236. Gaussian experiments and prior-uniform risks for the fixed-coherence head
+
+This continuation of §§1231–1235 uses the actual fixed-coherence family of Theorem 1234.1, with $0<b,c<1$, $\varepsilon_n\to0$, and $N_n\Delta'_n\to\lambda\in(0,\infty)$. Write $d=\|\cdot\|_1/2$, $a=\sqrt{\lambda/2}$, and $\mathcal G_a=(N(+a,1),N(-a,1))$. Deficiency always uses a common channel for the two labels and maximum per-label error. The new conclusions concern the whole binary experiment and all priors, extending the equal-prior distance conclusions already published in #1294.
+

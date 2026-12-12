@@ -1,0 +1,19 @@
+**theorem 1236.1 (two-way Gaussian limit and all-prior testing).** The actual coherent experiment $\mathcal E'_n=((\rho'_n)^{\otimes N_n},(Y'_n)^{\otimes N_n})$, with its ordinary return genuinely recomputed from the actual reference and marginals, converges in both directions of deficiency to $\mathcal G_a$. With prior $\pi$ on its source label, the optimal Bayes error converges uniformly for $\pi\in[0,1]$ to
+
+$$
+R_a(\pi)=\pi\Phi(u-a)+(1-\pi)\Phi(-u-a),\qquad
+u=\frac{\log((1-\pi)/\pi)}{2a}.
+$$
+
+The endpoints are continuous limits. Uniformly over all copywise environmental CPTP encoders of total output dimension $k_n=o(n)$, the Bayes error of the encoded source and its recomputed return converges uniformly in $\pi$ to $\min(\pi,1-\pi)$. Encoders may depend on the full pair and on $n,N_n$, quantum outputs are allowed, and collective decoders are unrestricted; every retained classical record counts in $k_n$.
+
+Proof. The physical channels $M,J$ of Theorem 1232.1 compare the coherent source–return experiment and its phase-dephased counterpart in both directions at error $O_b(\sqrt{N_nq'_n})$. The split-phase comparison in Theorem 1234.1 then compares the dephased pair with the old diagonal experiment augmented by an independent uniform duplicate flag, in both directions at error $O_b(\sqrt{N_n}\delta_n)$. Both errors vanish. These comparisons concern actual return labels, including the change from $L$ to $L'$, and $\Delta'_n/\Delta_n^0\to1$ preserves the critical parameter. Appending and discarding the independent flag is an exact equivalence.
+
+The proof of XIX Theorem 1094.2 establishes convergence of the old experiment itself. Its commuting phase-block eigenbasis is an exact classical representation; the binary likelihood is sufficient. Under source-law quantile coupling the likelihoods satisfy $L_n\to L$ almost surely and $\mathbb E L_n=\mathbb E L=1$, so
+
+$$
+\mathbb E|L_n-L|=2-2\mathbb E\min(L_n,L)\longrightarrow0.
+$$
+
+The conditional coupling kernels carry the source laws exactly in both directions and carry the return laws with error at most $\mathbb E|L_n-L|/2$. Composition gives the asserted two-way convergence for the coherent experiment. Maximum per-label simulation error bounds the change of every prior-weighted testing risk by that same error, independently of $\pi$. The Gaussian likelihood threshold is $u$, yielding the displayed risk. For the encoded pair, Theorem 1234.1 gives uniform coalescence of its two labels. Preparing their midpoint and discarding the observation compare it with a constant experiment at maximum error half their distance; its risk is $\min(\pi,1-\pi)$. $\square$
+

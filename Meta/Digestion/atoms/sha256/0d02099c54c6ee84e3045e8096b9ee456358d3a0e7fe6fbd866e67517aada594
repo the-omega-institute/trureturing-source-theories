@@ -1,0 +1,13 @@
+**theorem 1236.2 (physical linear-width interpolation).** For each $\gamma\in[0,1]$ there are explicit copywise environmental channels on the same coherent family whose encoded actual source–return experiment $\mathcal F'_{n,\gamma}$ converges in both directions to $\mathcal G_{a_\gamma}$, where $a_\gamma=\sqrt{\gamma\lambda/2}$. Their reverse deficiency to the original coherent experiment obeys
+
+$$
+\delta(\mathcal F'_{n,\gamma}\to\mathcal E'_n)
+\longrightarrow\Phi(-a_\gamma)-\Phi(-a).
+$$
+
+Their Bayes risks converge uniformly in the prior to $R_{a_\gamma}$, interpreted as $\min(\pi,1-\pi)$ when $\gamma=0$. Choose $m_n$ retained scales with $m_n/n\to\gamma$: the encoder records both signs at those scales and pools the rest, using at most $2m_n+1$ environmental records, or $2n$ when all scales are retained.
+
+Proof. First dephase the actual environment in its split phase basis, discard its duplicate index, and apply XIX Theorem 1094.2's sign-paired scale encoder. This composition is a physical environment-only channel. Dephasing sends the actual source and reference exactly to their split diagonal counterparts. Recomputing the return after this channel with the actual new retained likelihood $L'$ is therefore exactly the physical encoded return; no identity $M(Y')=Y'_{\rm deph}$ is used. The uniform split-phase source/reference and recomputed-return comparison of Theorem 1234.1 bounds both output labels against the old sign-paired experiment by $O_b(\sqrt{N_n}\delta_n)=o(1)$. The duplicate index has been discarded, not retained as a free output register.
+
+XIX Theorem 1094.2 gives two-way convergence of the old sign-paired experiment to $\mathcal G_{a_\gamma}$ and the exact Gaussian reverse deficiency $\Phi(-a_\gamma)-\Phi(-a)$. Theorem 1236.1 gives the corresponding two-way comparison for the target coherent experiment. Composing the common simulations in the two directions bounds the difference of the physical and Gaussian deficiencies by the sum of the vanishing endpoint errors. The same comparisons transfer every prior-weighted risk. At $\gamma=0$ the deficiency is $d_\lambda/2$; at $\gamma=1$ it is zero. $\square$
+
