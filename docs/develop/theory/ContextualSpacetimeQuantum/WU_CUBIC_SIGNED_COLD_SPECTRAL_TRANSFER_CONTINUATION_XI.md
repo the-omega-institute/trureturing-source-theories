@@ -992,3 +992,367 @@ locates exact claims; it does not formally prove them. Requests #1256
 retains its original target and remains open.
 
 ## 追加锚（本行以下为增补区）
+
+## 511. Real-to-even all-CAR lift: scope, sources and native normalization
+
+This batch appends to §§501–510 at Theory commit `cfe7c178694016d48d41ba83ce53f87604cfae83` (accepted #1280), preserving all preceding bytes and claims. Sections 512–514 give a sharp real-to-even lift with actual terminal CAR modes; §515 retains its exact semigroup damping; §516 records the extensive correction for arbitrary CAR copies; §§517–519 give a faithful real density-parity-pinching obstruction for every real $s\in[3,4]$; §520 records provenance, replay and the remaining original positivity obligation. These results do not assert Wu's sign.
+
+The antecedents retain their authorship: §§501–502 supply the physical normalization and conjugation-flag cost; §506's independent active copies have positive cross-signs; §§507–508 retain all CAR signs on the specified even algebra and transfer its norms at the same time. Continuation X §§497–500 supplies native real-power curvature and the faithful full-matrix minimum problem. Continuation IX §474 and XI (502.9) supply the Hermitian tracial CAR gap one. *Wu all-real repeated-middle and four-root thickening* §§2–7 supplies existing analytic spectral sectors; *Wu cubic rank-two and unequal temperatures* §34 and Continuation IV §§196–210 supply parity orientation and last-mode orbit results, without a density-pinching minimum theorem. Continuation V §§299–302 supplies all-real cold-compact positivity, without removing the parity-breaking qualification. The original model, coefficient, known one-mode/tracial/crossing results and sharp clock belong to Jinsong Wu, [arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686), Conjecture 3.14, Remark 3.15 and (3.54)–(3.55).
+
+Use ordinary trace and natural logarithms. For $m$ original CAR modes put
+
+$$
+\begin{aligned}
+e&=|0\rangle\langle1|,\quad Z=\operatorname{diag}(1,-1),\quad \Pi=Z^{\otimes m},\\
+J_j&=Z^{\otimes(j-1)}\otimes e\otimes I^{\otimes(m-j)},\quad z_j=e^{\beta_j},\\
+D&=\bigotimes_j\frac{\operatorname{diag}(1,z_j)}{1+z_j},\quad
+K_V(A)=\tfrac12\{V^*V,A\}-V^*AV,\\
+\mathcal L&=\sum_j\frac{2}{1+z_j}(K_{J_j}+z_jK_{J_j^*}).
+\tag{511.1}
+\end{aligned}
+$$
+
+Throughout $0\le\beta_j\le\beta<\infty$, $s>1$, $\theta=1/s$, $a=1-\theta$, $K=s^2/(s-1)=1/(a\theta)$ and
+
+$$
+\alpha=A_s(\beta)=K\frac{\sinh(\beta\theta/2)\sinh(\beta a/2)}{\beta\sinh(\beta/2)},\qquad A_s(0)=\tfrac12.
+\tag{511.2}
+$$
+
+Every trace-one $\rho\succeq0$ is the native density for $X=D^{-1/(2s)}\rho^\theta D^{-1/(2s)}$. This input is positive invertible and real exactly when $\rho$ is faithful and real. Write
+
+$$
+\begin{aligned}
+E_j(\rho)&=\frac{K}{2(1+z_j)}\bigl\{z_j\operatorname{Tr}(\rho J_jJ_j^*)+\operatorname{Tr}(\rho J_j^*J_j)\\
+&\hspace{13mm}-z_j^a\operatorname{Tr}(\rho^aJ_j\rho^\theta J_j^*)-z_j^\theta\operatorname{Tr}(\rho^\theta J_j\rho^aJ_j^*)\bigr\},\\
+\Phi_s(\rho)&=\sum_jE_j(\rho)-\alpha D_{\rm rel}(\rho\Vert D).
+\tag{511.3}
+\end{aligned}
+$$
+
+This is exactly the normalized homogeneous deficit of Wu (3.54), including both entropy subtractions, not a surrogate energy or rate. All added flag fields below are zero, which is within Wu's allowed interval and changes neither the original cap nor $\alpha$.
+
+## 512. The terminal tracial homomorphic encoding
+
+Take any $n\ge1$ terminal tracial CAR flags, $k=2^n$, total flag parity $\Pi_F$ and forward jumps $F_\ell$. All old/new and new/new exchange signs are $-1$. The actual enlarged jumps and reference are
+
+$$
+J_j\otimes I_k,\qquad R_\ell=\Pi\otimes F_\ell,\qquad D_{\rm ext}=D\otimes I_k/k.
+\tag{512.1}
+$$
+
+Choose any self-adjoint involution $Q$ on the flags with $\Pi_FQ\Pi_F=-Q$. Then $\operatorname{Tr}Q=0$, with both spectral projections of rank $k/2$. For any active matrix set
+
+$$
+A_\pm=\tfrac12(A\pm\Pi A\Pi),\quad
+\iota_Q(A)=A_+\otimes I_k+A_-\otimes Q,\quad
+\Omega_Q(\rho)=\iota_Q(\rho)/k.
+\tag{512.2}
+$$
+
+**theorem 512.1 (Positive real-even homomorphic lift and entropy identity).** For every finite original system, every $n,Q$ specified above and every density $\rho$, the map $\iota_Q$ is an injective unital $*$-homomorphism with $\operatorname{Tr}\iota_Q(A)=k\operatorname{Tr}A$. The density $\Omega_Q(\rho)$ is positive, total-parity even and faithful exactly when $\rho$ is faithful. It is real when $\rho,Q$ are real; $n=1$, $Q=X=e+e^*$ suffices. Each eigenvalue of $\rho/k$ occurs $k$ times, and
+
+$$
+D_{\rm rel}(\Omega_Q(\rho)\Vert D_{\rm ext})=D_{\rm rel}(\rho\Vert D).
+\tag{512.3}
+$$
+
+Its physical positive input is exactly $\iota_Q(X)$, with no scalar factor.
+
+Proof. The parity product rule and $Q^2=I$ prove multiplicativity in (512.2), and the adjoint rule is immediate. In the $Q=+1$ block the map is $A$, and in the $Q=-1$ block it is $\Pi A\Pi$, each repeated $k/2$ times. This proves injectivity, the trace rule, positivity, powers, spectrum and faithfulness. Oddness of $Q$ proves invariance under $\Pi\otimes\Pi_F$. Since $D$ is even, $\iota_Q(D)=D\otimes I_k$. The two $-\log k$ shifts in the density and reference logarithms cancel, proving (512.3), also for singular densities by continuity. In the physical input, $\Omega^\theta$ contributes $k^{-\theta}$ and the inverse Gibbs factors each contribute $k^{\theta/2}$, so their scalars cancel. $\square$
+
+## 513. Exact all-CAR flag cost
+
+Put $\mathcal L_F=\sum_\ell(K_{F_\ell}+K_{F_\ell^*})$, $B_F(Q)=\operatorname{Tr}(Q\mathcal L_F(Q))$ and
+
+$$
+f=F^{\rm par}_\theta(\rho)=\operatorname{Tr}(\rho^a\Pi\rho^\theta\Pi).
+\tag{513.1}
+$$
+
+**theorem 513.1 (Native deficit identity for every allowed flag involution).** For every density and all parameters in §§511–512, with all physical CAR signs retained,
+
+$$
+\Phi_{{\rm ext},s}(\Omega_Q(\rho))
+=\Phi_s(\rho)+\frac K8\left(2n-\frac{B_F(Q)}k\right)(1-f).
+\tag{513.2}
+$$
+
+Moreover $0\le f\le1$, and $f=1$ if and only if $[\rho,\Pi]=0$. These identities hold for every real $s>1$, including singular densities by continuity.
+
+Proof. Since $\iota_Q(J_j)=J_j\otimes Q$, the physical active jump $J_j\otimes I_k$ differs by the commuting involution $I\otimes Q$ in the embedded commutant. The pure terms and both mixed traces for every active jump are therefore unchanged after division by $k$. The entropy is unchanged by (512.3).
+
+For flags put $A=\rho^a$, $B=\rho^\theta$, $u=\operatorname{Tr}(A_+B_+)$ and $v=\operatorname{Tr}(A_-B_-)$. Cross-parity traces vanish; $AB=\rho$ gives $u+v=1$, and $u-v=f$, hence $v=(1-f)/2$. Literal multiplication using the actual $R_\ell=\Pi\otimes F_\ell$ gives
+
+$$
+\operatorname{Tr}(\Omega^aR_\ell\Omega^\theta R_\ell^*)
+=\frac u2-\frac vk t_\ell,\qquad
+t_\ell=\operatorname{Tr}(QF_\ell QF_\ell^*).
+\tag{513.3}
+$$
+
+The other mixed trace has the same value because exchanging $a,\theta$ leaves $u,v$ unchanged. The number $t_\ell$ is real: it is the trace of the two Hermitian matrices $Q$ and $F_\ell QF_\ell^*$. Both pure flag occupations are $1/2$. Its energy is therefore $Kv(1+2t_\ell/k)/4$. Directly from the Lindblad definition and $Q^2=I$,
+
+$$
+B_F(Q)=nk-2\sum_\ell t_\ell.
+\tag{513.4}
+$$
+
+Summation proves (513.2), including every prefix parity in (512.1).
+
+The positive-product trace gives $f\ge0$, and Schatten Hölder gives $f\le1$. To verify equality also on the boundary, diagonalize $\rho$: the matrix of squared moduli of $\Pi$ is symmetric and bistochastic. Symmetrized weighted Young inequalities show that equality requires every nonzero overlap entry to join equal eigenvalues, including zero eigenvalues. This is exactly $\rho=\Pi\rho\Pi$. The converse is immediate. All formulas extend continuously to zero eigenvalues. $\square$
+
+## 514. Sharp flag-independent floor in the stated homomorphic class
+
+**theorem 514.1 (Exact optimal parity tax, not a universal no-go).** Over exactly the terminal tracial homomorphic encodings (512.1)–(512.2), allowing every $n\ge1$ and every odd self-adjoint involution $Q$,
+
+$$
+2n-B_F(Q)/k\ge1.
+\tag{514.1}
+$$
+
+Equality is attained for every $n$ by the real $Q=X\otimes I^{\otimes(n-1)}$. Thus the exact minimum additional deficit for any fixed original $\rho$ is
+
+$$
+\operatorname{Tax}^{\rm par}_s(\rho)
+=\frac{s^2}{8(s-1)}\left[1-\operatorname{Tr}(\rho^{1-1/s}\Pi\rho^{1/s}\Pi)\right].
+\tag{514.2}
+$$
+
+It is strictly positive exactly when $\rho$ breaks parity. More tracial flags cannot lower this coefficient in this encoding class; no lower bound for unrelated embeddings or collective reductions is asserted.
+
+Proof. Put $R=i\Pi_FQ$. Oddness of $Q$ makes $R$ a traceless Hermitian involution. CAR anticommutation with $\Pi_F$ gives $\operatorname{Tr}(RF_\ell RF_\ell^*)=-t_\ell$, and (513.4) implies
+
+$$
+B_F(R)=2nk-B_F(Q).
+\tag{514.3}
+$$
+
+The inherited Hermitian tracial CAR gap one (IX Theorem 474.4; XI (502.9)) yields $B_F(R)\ge\operatorname{Tr}R^2=k$, proving (514.1). For $Q=X$ on the first flag, its first generator contribution to $B_F(Q)$ is $k$ and each of the other $n-1$ forward CAR jumps contributes $2k$. Hence $B_F(Q)=(2n-1)k$, attaining equality with real $Q$. Equations (513.2) and (513.1)'s equality case prove (514.2). $\square$
+
+For any fixed original system, compactness and the one-flag real lift give the exact corrected minimum identity
+
+$$
+\min_{\substack{\rho\ {
+m real}\\\rho\succeq0,\ \operatorname{Tr}\rho=1}}\Phi_s(\rho)
+=\min_{\substack{\rho\ {
+m real}\\\rho\succeq0,\ \operatorname{Tr}\rho=1}}
+\left[\Phi_{{\rm ext},s}(\Omega_X(\rho))-\operatorname{Tax}^{\rm par}_s(\rho)\right].
+\tag{514.4}
+$$
+
+Nonnegativity merely on real-even densities would give only $\Phi_s(\rho)\ge-\operatorname{Tax}^{\rm par}_s(\rho)$ through this construction. Removing that explicit debt is a missing estimate. The optimum in (514.1) does not rule out a different argument or negate §507.
+
+## 515. Exact semigroup identity and the original clock
+
+**theorem 515.1 (The lift retains parity damping at rate one).** For one terminal flag $Q=X$, on the entire embedded matrix algebra,
+
+$$
+\begin{aligned}
+\mathcal L_{\rm ext}(\iota_X(A))&=\iota_X(\mathcal L(A)+A_-),\\
+e^{-t\mathcal L_{\rm ext}}\iota_X(A)&=\iota_X(T_t\mathcal R_t(A)),\qquad T_t=e^{-t\mathcal L},\\
+\mathcal R_t(A)&=A_++e^{-t}A_-\\
+&=\tfrac12(1+e^{-t})A+\tfrac12(1-e^{-t})\Pi A\Pi.
+\tag{515.1}
+\end{aligned}
+$$
+
+For every finite $q\ge1$ and every matrix $A$,
+
+$$
+N_{q,D_{\rm ext}}(\iota_X(A))=N_{q,D}(A),\qquad
+N_{q,D}(A)=\|D^{1/(2q)}AD^{1/(2q)}\|_q.
+\tag{515.2}
+$$
+
+Thus a real-even norm estimate on the enlarged system at time $t$ implies exactly $N_{r,D}(T_t\mathcal R_t(A))\le N_{p,D}(A)$ through this lift. It does not license omission of $\mathcal R_t$.
+
+Proof. Multiply by the actual flag jump $\Pi\otimes e$. Its generator contribution is zero on $A_+\otimes I$ and equals $A_-\otimes X$ on the odd part; its two jump-contraction terms vanish on that part. The active contribution intertwines as in §513, and $\mathcal L$ preserves parity. Exponentiating these commuting actions proves (515.1). The map $\mathcal R_t$ is positive and unital, being the displayed convex combination. The two weighted blocks are unitarily equivalent and $D_{\rm ext}$ supplies the factor $1/k$ in their Schatten $q$-th powers, proving (515.2). Taking tensor roots of a per-copy lift retains $\mathcal R_t$ on every copy, so this extra damping persists. $\square$
+
+The original physical clock remains
+
+$$
+\begin{aligned}
+B_q(\beta)&=\frac{\sinh((1-1/q)\beta/2)}{\sinh(\beta/(2q))},\qquad B_q(0)=q-1,\\
+t_*(p,r,\beta)&=\tfrac12\log\frac{B_r(\beta)}{B_p(\beta)}.
+\tag{515.3}
+\end{aligned}
+$$
+
+The identities hold at this exact $t$, as at any $t\ge0$, with the original generator rates. Neither another time nor a same-time unrestricted CAR transfer with the damping deleted is asserted.
+
+## 516. The extensive correction for original all-CAR tensor copies
+
+**theorem 516.1 (A final flag does not remove preceding-copy parity factors).** Place $N\ge1$ copies of the original CAR list in order, keep all cross-copy signs $-1$, and take the real product density $\rho^{\otimes N}$. Put $f=F^{\rm par}_\theta(\rho)$ and
+
+$$
+M_s(\rho)=\sum_j\frac K{2(1+z_j)}\left\{
+ z_j^a\operatorname{Tr}(\rho^aJ_j\rho^\theta J_j^*)+
+ z_j^\theta\operatorname{Tr}(\rho^\theta J_j\rho^aJ_j^*)\right\}\ge0.
+\tag{516.1}
+$$
+
+For the actual $N$-copy native deficit,
+
+$$
+\Phi_{s,N}(\rho^{\otimes N})
+=N\Phi_s(\rho)+M_s(\rho)\sum_{q=1}^N(1-f^{q-1}).
+\tag{516.2}
+$$
+
+If $f<1$, the sum is $N-(1-f^N)/(1-f)$. It is extensive, with $M_s(\rho)>0$ for faithful $\rho$ in a nonempty original CAR system. If $f=1$, the correction vanishes, recovering the even-copy case of §507. A final one-flag lift of the entire product adds exactly $K(1-f^N)/8$ but leaves (516.2)'s extensive term.
+
+Proof. The actual jump in copy $q$ has preceding prefix $\Pi^{\otimes(q-1)}$. Each preceding spectator mixed trace equals $f$, for either mixed-power ordering, whereas every pure spectator trace is one. Subsequent spectator traces are also one. Thus the mixed energy in copy $q$ is multiplied by $f^{q-1}$. Relative entropy is additive, proving (516.2). The geometric sum gives the displayed expression for $f<1$. For faithful $\rho$, each nonzero physical jump has strictly positive mixed trace, hence $M_s>0$. Tensor factorization of the total parity overlap gives $f^N$, so §514 supplies the final cost. $\square$
+
+Consequently division by $N$ after this construction does not infer $\Phi_s(\rho)\ge0$ from an even-input premise alone. This is the precise failed factorization behind simply reusing §506's independent-copy limit in an all-CAR list. It does not exclude other collective CAR states or prove that all possible CAR amplification fails. No positive cross-sign is inserted.
+
+## 517. A faithful real four-root witness in the original two-CAR system
+
+Return to two original CAR modes with no flags, original fields $(\beta_w,\beta_c)=(3\log2,12\log2)$ and cap $\beta=12\log2$. In the occupation order $00,01,10,11$ put
+
+$$
+\begin{aligned}
+J_w&=e\otimes I=E_{02}+E_{13},\quad J_c=Z\otimes e=E_{01}-E_{23},\\
+z_w&=8,\quad z_c=4096,\quad D=\operatorname{diag}(1,4096,8,32768)/36873,\\
+\Pi&=Z\otimes Z,\quad X=e+e^*,\\
+H&=I\otimes X+\tfrac3{20}X\otimes I+\tfrac15Z\otimes X,\qquad
+\rho(t)=I_4/4+tH.
+\tag{517.1}
+\end{aligned}
+$$
+
+**theorem 517.1 (Uniform real density-parity-pinching obstruction).** For every real $s\in[3,4]$ and every $0<|t|\le1/100$, the matrix $\rho(t)$ is real symmetric, faithful, has four distinct eigenvalues and commutes with neither $D$ nor $\Pi$. Its density parity pinch is $I_4/4$, and
+
+$$
+\Phi_s\!\left(\tfrac12(\rho(t)+\Pi\rho(t)\Pi)\right)
+>\Phi_s(\rho(t))+\tfrac12t^2.
+\tag{517.2}
+$$
+
+Moreover $\Phi_3(\rho(t))>21/50$. Thus both deficits at $s=3$ are positive. No unitary commuting with $\Pi$, in particular no physical occupation-phase symmetry, can make $\rho(t)$ parity even. This is an obstruction to density parity pinching as a general deficit-minimizing reduction, not a counterexample to Wu.
+
+Proof of the structural assertions. Put $U=I\otimes X$ and $V=(3/5)X\otimes I+(4/5)Z\otimes X$. These are commuting involutions with trace zero and $\operatorname{Tr}(UV)=0$, and $H=U+V/4$. The rational rank-one projections $(I+\varepsilon U)(I+\eta V)/4$, for $\varepsilon,\eta\in\{\pm1\}$, give the four simple eigenvalues $b_i=5/4,-5/4,3/4,-3/4$. Hence the masses $p_i=1/4+tb_i$ lie in $[19/80,21/80]$ and are distinct for nonzero $t$. The matrix $H$ is parity odd, so its pinch is zero. The 01 and 23 coherences connect unequal Gibbs masses and opposite parity sectors. A $\Pi$-commuting unitary preserves whether the parity commutator vanishes.
+
+Literal signed multiplication gives
+
+$$
+\operatorname{Tr}H^2=\tfrac{17}4,\qquad
+\|[H,J_w]\|_{\rm HS}^2=\tfrac{41}{100},\qquad
+\|[H,J_c]\|_{\rm HS}^2=\tfrac{217}{50}.
+\tag{517.3}
+$$
+
+In particular the $(3/20)X\otimes I$ term contributes $8(3/20)^2=9/50$ to the cold commutator norm and would contribute zero for $I\otimes e$. The cold minus sign in (517.1) is retained throughout. This state also has warm coherences: the warm Bloch component is along $X$, while the nonzero warm/cold correlation is along $Z\otimes X$, so no common warm basis makes the density block diagonal at nonzero $t$. Sections 518–519 complete the proof of the two deficit assertions. $\square$
+
+## 518. Analytic curvature bound for every real exponent in the band
+
+**lemma 518.1 (Exact real-power curvature and a strict uniform upper bound).** For the family (517.1), every real $s\in[3,4]$ and $|t|\le1/100$,
+
+$$
+\Phi_s''(t)<-\frac{30523688719}{14753194575}<-1.
+\tag{518.1}
+$$
+
+Consequently (517.2) holds for both signs of $t$ throughout the stated interval.
+
+Proof. In the fixed $H$ eigenframe write $f_i=b_i/p_i$, $w^j_{i\ell}=|(W^*J_jW)_{i\ell}|^2$, where $W$ diagonalizes $H$, and $p_0=1/4$. Differentiate the native formula (511.3), rather than infer real-exponent behavior from cubic values:
+
+$$
+\begin{aligned}
+\Phi_s''(t)&=\sum_{j,i,\ell}\frac{w^j_{i\ell}}{2(1+z_j)}
+\left[z_j^ap_i^ap_\ell^\theta+z_j^\theta p_i^\theta p_\ell^a\right](f_i-f_\ell)^2
+-\alpha\sum_i\frac{b_i^2}{p_i},\\
+f_i-f_\ell&=\frac{p_0(b_i-b_\ell)}{p_ip_\ell},\\
+\Phi_s''(0)&=4\left[\sum_j h_j(s)\|[H,J_j]\|_{\rm HS}^2-\alpha\operatorname{Tr}H^2\right],\\
+h_j(s)&=\frac{z_j^\theta+z_j^a}{2(1+z_j)}.
+\tag{518.2}
+\end{aligned}
+$$
+
+Indeed $(p_i^ap_\ell^\theta)''=-a\theta p_i^ap_\ell^\theta(f_i-f_\ell)^2$, and $Ka\theta=1$; pure energy and Gibbs terms are affine. This is the native curvature method of (504.4), here on a wholly real parity-breaking direction with different invariants.
+
+For the entire real band, convexity and symmetry in $\theta\in[1/4,1/3]$ give
+
+$$
+h_w<\tfrac{136}{375},\qquad h_c\le\tfrac{260}{4097},\qquad
+\tfrac14<\alpha\le\tfrac12.
+\tag{518.3}
+$$
+
+The maxima of $h_w,h_c$ occur at $\theta=1/4$. The warm estimate uses $2^{1/4}<6/5$ and the cold one uses $4096^{1/4}=8$. For the coefficient lower bound, set
+
+$$
+g(v)=\tfrac\beta2\coth(\beta v/2)-1/v,\quad
+g'(v)=1/v^2-(\beta/2)^2\operatorname{csch}^2(\beta v/2)>0.
+$$
+
+Then $d(\log\alpha)/ds=[g(a)-g(\theta)]/s^2\ge0$ for $s\ge2$, and $\alpha_3=255/(1456\log2)>1/4$, using $\log2<7/10$. For the upper bound,
+
+$$
+\alpha^{-1}=(\beta/K)[\coth(\beta\theta/2)+\coth(\beta a/2)]\ge2
+$$
+
+by $\coth u\ge1/u$. These are real-parameter inequalities, not sampled-exponent observations.
+
+On the whole $t$ interval $p_i/p_0\in[19/20,21/20]$. After the second identity of (518.2) is substituted, each nonnegative energy-curvature cell is a constant times $p_0^2p_i^{a-2}p_\ell^{\theta-2}(b_i-b_\ell)^2$, or the exchanged expression. Both mass exponents are negative and sum to $-3$, so its ratio to the zero-time cell is at most $(20/19)^3$. Bound the negative entropy curvature above using $p_i\le21/80$ and $\alpha>1/4$. With
+
+$$
+A=\tfrac{41}{100}\tfrac{136}{375}+\tfrac{217}{50}\tfrac{260}{4097}
+=\tfrac{16289968}{38409375},
+$$
+
+one obtains
+
+$$
+\Phi_s''(t)<4\left[(20/19)^3A-\tfrac{17}{16}\tfrac{20}{21}\right]
+=-\tfrac{30523688719}{14753194575}<-1.
+\tag{518.4}
+$$
+
+Conjugation by $\Pi$ negates both physical jumps without changing their Lindblad terms, so the actual functional is parity invariant. It follows that $\Phi_s(\rho(t))$ is even in $t$ and has zero derivative at zero. Integrating the strict bound twice proves (517.2) for positive and negative $t$. $\square$
+
+## 519. Positive original native deficit at the cubic endpoint
+
+**lemma 519.1 (The obstruction has positive deficits, not a negative Wu input).** With all original fields and signs in (517.1),
+
+$$
+\tfrac{43}{100}<\Phi_3(I_4/4)<\tfrac9{20},\qquad
+\Phi_3(\rho(t))>\tfrac{16323}{38000}>\tfrac{21}{50}
+\quad(0<|t|\le1/100).
+\tag{519.1}
+$$
+
+Proof. Direct evaluation of the native energy and relative entropy gives
+
+$$
+E_3(I_4/4)=\tfrac94(1-\tfrac13-\tfrac{136}{4097}),\qquad
+D_{\rm rel}(I_4/4\Vert D)=\log36873-\tfrac{19}2\log2.
+\tag{519.2}
+$$
+
+Here $E_3$ denotes the sum of the two mode energies. The exact logarithm enclosure in §520's replay proves the first enclosure in (519.1), with $\alpha_3=255/(1456\log2)$. The energy curvature in (518.2) is nonnegative. The bounds $\alpha\le1/2$ and $p_i\ge19/80$ imply $\Phi_s''(t)\ge-170/19$. Integration from the zero derivative at zero therefore yields
+
+$$
+\Phi_3(\rho(t))\ge\Phi_3(I_4/4)-\tfrac{85}{19}t^2
+>\tfrac{43}{100}-\tfrac{17}{38000}
+=\tfrac{16323}{38000}>\tfrac{21}{50}.
+\tag{519.3}
+$$
+
+This completes the deficit claims of Theorem 517.1. $\square$
+
+For each $s,t$ the native real positive input is $D^{-1/(2s)}\rho(t)^{1/s}D^{-1/(2s)}$. It varies with $s$ exactly as the density parametrization requires. The obstruction concerns pinching the full native density minimization variable $\rho$, not pinching the unweighted input $X$. No comparison with a pinch of $X$ is silently substituted.
+
+## 520. Approved scope, portable exact replay and remaining original positivity conjecture
+
+The new `repo-derived` ordinary mathematical statements relative to the pinned antecedents are the real-to-even all-CAR homomorphic cost and its flag-independent optimum, the exact original semigroup parity damping, the extensive all-CAR copy correction, and the real faithful four-root density-pinching obstruction on a full real exponent band. Section 504's nonreal conjugation-averaging obstruction supplies a method, not this parity assertion; §507 starts with even inputs and does not already contain this unrestricted lift. The preceding sections retain their original domains and hypotheses. The external Wu model and inherited tracial gap remain credited to their sources; no external priority search or worldwide novelty claim is made.
+
+Production and review are the supplied research siblings `wu/proof.txt` and `wu/audit.txt` dated 12 December 2026. The proof SHA-256 is `fbfe5c6cd628e78e408e2b5db5f163cd95fc4497a3fddcb4f9ef6791f6d415d3`; the independent terminal verdict is APPROVE, covering both theorems and all original equations (1)–(19), including the copy correction, with no mathematical repair required. The author and independent audit were distinct runner tasks; model-family diversity is not asserted. The audit reran the exact author replay and a separate checker importing no proposal code. The publication agent applies the repository writing/intake skills, integrates those arguments into §§511–520 and reruns both retained exact programs; this is not a third independent referee verdict. Existing authorship and source licensing are retained; no personal author identity is invented. There is no new consultation, delegation, Lean invocation or official-acceptance claim.
+
+The compact portable packet is `replay/wu-parity-lift/`. From the repository run `python3 -B replay/wu-parity-lift/replay.py` and `python3 -B replay/wu-parity-lift/audit-independent.py`; both use only the Python standard library. The first program is the unchanged audited author replay, SHA-256 `76823058dc12686f2a9cab8a5b3aedd5b95d501836217b41f4ca1d1b93ba5471`. Its saved `replay-output.json` matches the author and audit receipts. Its reference to `proof.txt` denotes the mathematical arguments republished in §§511–519, rather than a runtime dependency. It checks CAR signs and total parity, the homomorphism, active-energy preservation, sharp and strict flag costs at 12 exact integer-exponent fixtures, generator intertwining, direct Gibbs-conjugated native Lindblad energy readbacks, the two-copy correction, signed witness invariants and exact curvature arithmetic. Rational cube-root bisection and atanh-logarithm intervals certify the native cubic deficit values. Every acceptance comparison uses exact fractions; decimal displays are diagnostic only.
+
+The independent checker retains all mathematical checks unchanged; only its final research-directory file-hash print loop is removed for portability, with those input hashes retained in the packet provenance. It verifies generator intertwining on all 16 real matrix units; native Gibbs-conjugated normalization, active energy and sharp/strict taxes at noninteger $s=5/2$ for three encodings; the two-copy correction at $s=5/2$; the real witness's rational spectral projections and signed norms; and the tracial/odd spectral bounds for all 84 Pauli words through three flags. These are supporting finite exact checks, not proofs of continuum or all-dimension quantifiers; the analytic proofs above establish those quantifiers. The packet provenance records exact program, proof, audit, output and pinned-source hashes. Programs create no repository products.
+
+**Remaining original positivity conjecture.** No negative native input has been found. The assertion still required is $\Phi_s(\rho)\ge0$ for every finite original mode count, every permitted original sign pattern, every $0\le\beta_j\le\beta<\infty$, every real $s>1$ and every trace-one positive density, equivalently Wu's original normalized positive-input inequality, with the original coefficient and clock. The real-input premise identified in §§506–508 has not been proved. Theorem 514.1 only optimizes the stated homomorphic class, and (514.4) needs its explicit debt removed; a real-even sign theorem alone or a parity-pinch step with the wrong inequality direction would leave the unrestricted real all-CAR problem open. Neither unrestricted real four-root sign, the entire two-CAR cubic cold/warm gap, general full-matrix stationary/Hessian sign, arbitrary-sign all-mode positivity, equality theory nor Conjecture 3.14 is resolved here. Different even reductions or collective arguments remain possible. Native intake identifies exact theorem atoms but supplies no Lean/kernel proof, frozen coverage or official acceptance. Requests #1256 retains the original conjecture and its original physical quantifiers.
+
+## 追加锚（本行以下为增补区）

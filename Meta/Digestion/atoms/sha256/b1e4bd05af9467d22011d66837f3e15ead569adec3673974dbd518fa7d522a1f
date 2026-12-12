@@ -1,0 +1,39 @@
+**theorem 514.1 (Exact optimal parity tax, not a universal no-go).** Over exactly the terminal tracial homomorphic encodings (512.1)–(512.2), allowing every $n\ge1$ and every odd self-adjoint involution $Q$,
+
+$$
+2n-B_F(Q)/k\ge1.
+\tag{514.1}
+$$
+
+Equality is attained for every $n$ by the real $Q=X\otimes I^{\otimes(n-1)}$. Thus the exact minimum additional deficit for any fixed original $\rho$ is
+
+$$
+\operatorname{Tax}^{\rm par}_s(\rho)
+=\frac{s^2}{8(s-1)}\left[1-\operatorname{Tr}(\rho^{1-1/s}\Pi\rho^{1/s}\Pi)\right].
+\tag{514.2}
+$$
+
+It is strictly positive exactly when $\rho$ breaks parity. More tracial flags cannot lower this coefficient in this encoding class; no lower bound for unrelated embeddings or collective reductions is asserted.
+
+Proof. Put $R=i\Pi_FQ$. Oddness of $Q$ makes $R$ a traceless Hermitian involution. CAR anticommutation with $\Pi_F$ gives $\operatorname{Tr}(RF_\ell RF_\ell^*)=-t_\ell$, and (513.4) implies
+
+$$
+B_F(R)=2nk-B_F(Q).
+\tag{514.3}
+$$
+
+The inherited Hermitian tracial CAR gap one (IX Theorem 474.4; XI (502.9)) yields $B_F(R)\ge\operatorname{Tr}R^2=k$, proving (514.1). For $Q=X$ on the first flag, its first generator contribution to $B_F(Q)$ is $k$ and each of the other $n-1$ forward CAR jumps contributes $2k$. Hence $B_F(Q)=(2n-1)k$, attaining equality with real $Q$. Equations (513.2) and (513.1)'s equality case prove (514.2). $\square$
+
+For any fixed original system, compactness and the one-flag real lift give the exact corrected minimum identity
+
+$$
+\min_{\substack{\rho\ {
+m real}\\\rho\succeq0,\ \operatorname{Tr}\rho=1}}\Phi_s(\rho)
+=\min_{\substack{\rho\ {
+m real}\\\rho\succeq0,\ \operatorname{Tr}\rho=1}}
+\left[\Phi_{{\rm ext},s}(\Omega_X(\rho))-\operatorname{Tax}^{\rm par}_s(\rho)\right].
+\tag{514.4}
+$$
+
+Nonnegativity merely on real-even densities would give only $\Phi_s(\rho)\ge-\operatorname{Tax}^{\rm par}_s(\rho)$ through this construction. Removing that explicit debt is a missing estimate. The optimum in (514.1) does not rule out a different argument or negate §507.
+

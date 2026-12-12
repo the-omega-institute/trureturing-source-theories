@@ -1,0 +1,9 @@
+## 513. Exact all-CAR flag cost
+
+Put $\mathcal L_F=\sum_\ell(K_{F_\ell}+K_{F_\ell^*})$, $B_F(Q)=\operatorname{Tr}(Q\mathcal L_F(Q))$ and
+
+$$
+f=F^{\rm par}_\theta(\rho)=\operatorname{Tr}(\rho^a\Pi\rho^\theta\Pi).
+\tag{513.1}
+$$
+

@@ -1,0 +1,27 @@
+{
+  "PASS": true,
+  "lift_exact_fixtures": 12,
+  "real_obstruction": {
+    "uniform_native_phi3_outward_rational": [
+      "43223381278017/100000000000000",
+      "432233812780171/1000000000000000"
+    ],
+    "t_1_over_100_native_phi3_outward_rational": [
+      "54009396946113/125000000000000",
+      "86415035113781/200000000000000"
+    ],
+    "curvature_upper_exact": "-30523688719/14753194575",
+    "uniform_native_phi3_enclosure": [
+      "0.43223381278017076",
+      "0.43223381278017076"
+    ],
+    "t_1_over_100_native_phi3_enclosure": [
+      "0.4320751755689043",
+      "0.4320751755689043"
+    ],
+    "pinch_raise_lower_exact_comparison": "(Phi3(I/4)-Phi3(rho(1/100))) > 1/20000",
+    "all_comparisons_use_exact_rational_intervals": true,
+    "decimal_displays_are_diagnostic_only": true
+  },
+  "continuum_proofs": "proof.txt; integer fixtures do not establish the real exponent band"
+}

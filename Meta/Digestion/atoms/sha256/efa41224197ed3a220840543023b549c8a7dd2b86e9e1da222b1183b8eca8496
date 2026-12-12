@@ -1,0 +1,36 @@
+**theorem 515.1 (The lift retains parity damping at rate one).** For one terminal flag $Q=X$, on the entire embedded matrix algebra,
+
+$$
+\begin{aligned}
+\mathcal L_{\rm ext}(\iota_X(A))&=\iota_X(\mathcal L(A)+A_-),\\
+e^{-t\mathcal L_{\rm ext}}\iota_X(A)&=\iota_X(T_t\mathcal R_t(A)),\qquad T_t=e^{-t\mathcal L},\\
+\mathcal R_t(A)&=A_++e^{-t}A_-\\
+&=\tfrac12(1+e^{-t})A+\tfrac12(1-e^{-t})\Pi A\Pi.
+\tag{515.1}
+\end{aligned}
+$$
+
+For every finite $q\ge1$ and every matrix $A$,
+
+$$
+N_{q,D_{\rm ext}}(\iota_X(A))=N_{q,D}(A),\qquad
+N_{q,D}(A)=\|D^{1/(2q)}AD^{1/(2q)}\|_q.
+\tag{515.2}
+$$
+
+Thus a real-even norm estimate on the enlarged system at time $t$ implies exactly $N_{r,D}(T_t\mathcal R_t(A))\le N_{p,D}(A)$ through this lift. It does not license omission of $\mathcal R_t$.
+
+Proof. Multiply by the actual flag jump $\Pi\otimes e$. Its generator contribution is zero on $A_+\otimes I$ and equals $A_-\otimes X$ on the odd part; its two jump-contraction terms vanish on that part. The active contribution intertwines as in §513, and $\mathcal L$ preserves parity. Exponentiating these commuting actions proves (515.1). The map $\mathcal R_t$ is positive and unital, being the displayed convex combination. The two weighted blocks are unitarily equivalent and $D_{\rm ext}$ supplies the factor $1/k$ in their Schatten $q$-th powers, proving (515.2). Taking tensor roots of a per-copy lift retains $\mathcal R_t$ on every copy, so this extra damping persists. $\square$
+
+The original physical clock remains
+
+$$
+\begin{aligned}
+B_q(\beta)&=\frac{\sinh((1-1/q)\beta/2)}{\sinh(\beta/(2q))},\qquad B_q(0)=q-1,\\
+t_*(p,r,\beta)&=\tfrac12\log\frac{B_r(\beta)}{B_p(\beta)}.
+\tag{515.3}
+\end{aligned}
+$$
+
+The identities hold at this exact $t$, as at any $t\ge0$, with the original generator rates. Neither another time nor a same-time unrestricted CAR transfer with the damping deleted is asserted.
+

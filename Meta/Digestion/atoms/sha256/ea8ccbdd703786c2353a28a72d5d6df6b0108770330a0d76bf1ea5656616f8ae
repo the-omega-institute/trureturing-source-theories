@@ -1,0 +1,18 @@
+## 512. The terminal tracial homomorphic encoding
+
+Take any $n\ge1$ terminal tracial CAR flags, $k=2^n$, total flag parity $\Pi_F$ and forward jumps $F_\ell$. All old/new and new/new exchange signs are $-1$. The actual enlarged jumps and reference are
+
+$$
+J_j\otimes I_k,\qquad R_\ell=\Pi\otimes F_\ell,\qquad D_{\rm ext}=D\otimes I_k/k.
+\tag{512.1}
+$$
+
+Choose any self-adjoint involution $Q$ on the flags with $\Pi_FQ\Pi_F=-Q$. Then $\operatorname{Tr}Q=0$, with both spectral projections of rank $k/2$. For any active matrix set
+
+$$
+A_\pm=\tfrac12(A\pm\Pi A\Pi),\quad
+\iota_Q(A)=A_+\otimes I_k+A_-\otimes Q,\quad
+\Omega_Q(\rho)=\iota_Q(\rho)/k.
+\tag{512.2}
+$$
+

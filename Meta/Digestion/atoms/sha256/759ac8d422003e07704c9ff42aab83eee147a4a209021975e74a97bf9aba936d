@@ -1,0 +1,15 @@
+## 517. A faithful real four-root witness in the original two-CAR system
+
+Return to two original CAR modes with no flags, original fields $(\beta_w,\beta_c)=(3\log2,12\log2)$ and cap $\beta=12\log2$. In the occupation order $00,01,10,11$ put
+
+$$
+\begin{aligned}
+J_w&=e\otimes I=E_{02}+E_{13},\quad J_c=Z\otimes e=E_{01}-E_{23},\\
+z_w&=8,\quad z_c=4096,\quad D=\operatorname{diag}(1,4096,8,32768)/36873,\\
+\Pi&=Z\otimes Z,\quad X=e+e^*,\\
+H&=I\otimes X+\tfrac3{20}X\otimes I+\tfrac15Z\otimes X,\qquad
+\rho(t)=I_4/4+tH.
+\tag{517.1}
+\end{aligned}
+$$
+
