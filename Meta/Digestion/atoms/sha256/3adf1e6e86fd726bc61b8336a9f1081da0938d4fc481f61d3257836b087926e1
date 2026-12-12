@@ -1,0 +1,16 @@
+## 1279. Provenance and scope
+
+Base §35 supplies the centered physical witness, the free-auxiliary Gibbs identity and the square completion. Base §36.3 supplies the pure-auxiliary limit, with this locator corrected in the publication rendering. The source and coherence tests characterize when that slice reaches the global maximum. The positive-penalty optimizer, logarithmic mismatch certificate and weighted pressure iteration use the same physical trace and actual recomputed marginals. The coefficient-six inequality and same-input environmental localization remain open. [Requests #1751](https://github.com/the-omega-institute/trureturing-requests/issues/1751)
+
+petz/proof.txt SHA-256 `739f917e55e3ab94236a40c03e825a4b8f5fb956210c5ceef341958d7538e7aa`.
+
+petz/pressure-iteration.txt SHA-256 `92da5d4122f703567d14cc4881c6b19471a03757a73d210c904f1df165530247`.
+
+petz/zero-penalty-boundary.txt SHA-256 `a0184659f7299c2255fb6016708db2ee843acff65fe6b04847b582d827d3e841`.
+
+petz-audit/audit.txt SHA-256 `2f94e08c63a0d2051416663103e9c746ffd218179f7713e5dd0c8402a9ee54af`.
+
+iteration-audit/audit.txt SHA-256 `05f5e9a50250df12188502d39b5868c38a995db6f9b327afa93a10cbd10455a9`.
+
+boundary-audit/audit.txt SHA-256 `61c435b92994b70c78e0e62bd5b929c1c801cc228f21840cb9d12ca576f85896`.
+

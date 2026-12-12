@@ -1,0 +1,68 @@
+**theorem 1277.1 (monotone Petz pressure evaluation).** On the actual supports of theorem 1276.1, the Gibbs iteration started from the reference gives monotone pressure convergence also at zero penalty. If $a=1+\epsilon>1$ and $t$ is the fixed tilt, the gap after $N$ source updates is at most $2t/(a^N-1)$, independently of rank and spectral floors. At zero penalty the exact bound uses the initial relative entropy of any maximizing source divided by $N$. A supplied strict pressure witness yields the explicit iteration threshold below.
+
+Proof. Retain the relative entropy of a trial source to each iterate. The one-step identity yields a weighted telescoping estimate with the physical marginal.
+
+```text
+MONOTONE GLOBAL ITERATION FOR THE ACTUAL PETZ PRESSURE
+
+In petz/proof.txt use the same supported matrices sigma,Q,H and physical
+map T. Fix t>=0 and a=1+epsilon with epsilon>=0, including the unpenalized
+case. Write
+  F(x)=t Tr(xH)-a D(x||sigma)+D(Tx||Q),     V=max_x F(x),
+  Psi(A)=a log Tr exp(log sigma+(T^*(A)+tH)/a)
+                   -log Tr exp(log Q+A).
+All optimizations and iterates are on the actual reference supports.
+In particular this result also permits a singular optimal source when
+epsilon=0.
+
+Start x_0=sigma and set, for k>=0,
+  P_k=T(x_k),  A_k=log P_k-log Q,
+  x_(k+1)= exp(log sigma+(T^*(A_k)+tH)/a)
+                     /Tr exp(log sigma+(T^*(A_k)+tH)/a).
+Remove the scalar part of A_k if using three real traceless qubit
+coordinates. Every iterate is faithful on the support of sigma, and
+every P_k on the support of Q. The formula is exact in finite dimension.
+One can view each step as linearizing the retained relative entropy and
+then solving the full Gibbs source maximization.
+
+For each supported source x, singular sources included, one has
+  F(x)-Psi(A_k)
+    = D(Tx||P_k)-a D(x||x_(k+1))
+    <= D(x||x_k)-a D(x||x_(k+1)).                     (1)
+Indeed log Tr exp(log Q+A_k)=0 and substitution of log x_(k+1)
+proves the identity. The inequality is data processing for T.
+At x=x_(k+1) the exact identity reads
+  F(x_(k+1))=Psi(A_k)+D(P_(k+1)||P_k).
+At x=x_k the right-hand inequality in (1) gives Psi(A_k)>=F(x_k),
+so
+  F(x_k)<=Psi(A_k)<=F(x_(k+1))<=Psi(A_(k+1))<=V.        (2)
+
+For N>=1 let W_N=1+a+...+a^(N-1). Multiply (1) by a^k for
+0<=k<N and sum. Telescoping and (2) give the simultaneous bound
+  Psi(A_(N-1)) >= F(x)-D(x||sigma)/W_N                 (3)
+for every physical source x, with W_N=N when epsilon=0 and
+W_N=(a^N-1)/epsilon when epsilon>0. In particular the pressures
+monotonically converge to V even without the penalty. At epsilon=0,
+the upper bound V-Psi(A_(N-1))<=D(x_*||sigma)/N uses any actual
+optimal source x_*, which exists by compactness and continuity on the
+finite support, even if singular. For epsilon>0 the unique optimizer
+x_* of petz/proof.txt has V>=0 and hence
+  epsilon D(x_*||sigma)<=t Tr(x_* H)-Delta_(x_*)<=2t.
+Thus
+  0<=V-Psi(A_(N-1))<=2t/(a^N-1).                       (4)
+This rate has no ambient-rank or spectral-floor constants. One also
+gets a D(x_*||x_(k+1))<=D(x_*||x_k) from (1), so the iterates
+converge in trace norm to the unique penalized optimizer. At epsilon=0
+only value convergence is used.
+
+For a supplied strict witness F(x)>ct^2/4, (3) implies an iterate
+exceeds ct^2/4 as soon as W_N>D(x||sigma)/(F(x)-ct^2/4). For
+epsilon>0 the logarithmic-marginal-mismatch certificate of
+petz/proof.txt also provides an a posteriori upper interval. The
+fixed finite reference and sign witness are those of the original
+coefficient test, all marginals in (1) are actual, and the Gibbs
+iteration changes no criterion or physical compression quantifier.
+```
+
+$\square$
+

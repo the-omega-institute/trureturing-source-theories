@@ -1,0 +1,177 @@
+**theorem 1278.1 (exact boundary optimizer test).** In the zero-penalty ordinary Petz envelope on a faithful reference support and a retained qubit, every singular source maximizer has a pure retained marginal. Its retained line reduces the joint support, the tilted generator has zero cross block, and its sector Gibbs pressure dominates the other sector pressure. Those conditions are also sufficient. At a pressure tie, equal ambient environmental Gibbs laws allow precisely the product states with that common environmental law, while distinct laws allow precisely diagonal Gibbs mixtures. A finite unpenalized retained field attains if and only if some maximizing source is faithful on the joint support.
+
+Proof. The entropy perturbation and exact directional derivative give the reducing-support and zero-coupling criteria.
+
+```text
+EXACT BOUNDARY CLASSIFICATION FOR THE ZERO-PENALTY PETZ ENVELOPE
+
+Use the same finite reference sigma>0 on its actual support S, supported
+retained qubit T, Q=T(sigma)>0, physical centered witness H and tilt t as
+in petz/proof.txt. Put
+  K = log sigma - T^*(log Q) + tH,
+  F_0(x) = Tr xK + S(x) - S(Tx)
+where S(x)=-Tr x log x denotes entropy in this formula. The envelope
+is concave and continuous on supported densities. Distinguish the
+reference support subspace S from the entropy notation S(x).
+
+A nonfaithful maximizing source can only have pure retained marginal
+P=|p><p|. Let E be the ambient projection |p><p| tensor I. Then S
+reduces E and the source is faithful on S_0=ES. Put S_1=(I-E)S.
+Both sectors are nonzero by Q>0. In the sector decomposition, write
+K_ij for the blocks of K, and V_i=log Tr_(S_i) exp(K_ii).
+A boundary maximizer with marginal |p><p| exists if and only if
+  S reduces E, K_01=0, and V_0>=V_1.
+It is then the Gibbs state exp(K_00)/Tr exp(K_00) on S_0.
+
+In this block-diagonal case the entire maximum is max(V_0,V_1).
+If V_0>V_1 the maximizing source is unique and is the boundary
+Gibbs law on S_0. If the two sector pressures are equal, the
+block-diagonal part of every maximizing source is a probability
+mixture of the two sector Gibbs laws, and the remaining coherences
+are exactly those for which relative entropy data processing is
+an equality for the source and its block dephasing. If there is
+no reducing retained line with K coupling zero, every zero-penalty
+optimizer is faithful and the unpenalized retained field is attained.
+
+Proof. Let x be an optimal source with support projection P_x on S,
+and Q_x the support projection of Tx. Since Tx has no mass on I-Q_x,
+each vector in the support of the ambient source belongs to
+ran(Q_x tensor I). Thus P_x<=T^*(Q_x) as operators on S.
+For x_s=(1-s)x+s sigma, the entropy gain of x in its zero
+eigenvalues has leading term
+  s log(1/s) Tr sigma (I-P_x)
+with O(s) error. The analogous retained term is
+s log(1/s) Tr Q(I-Q_x). Their difference has coefficient
+  Tr sigma (T^* Q_x-P_x)>=0.
+The linear term changes by O(s). At a maximum this coefficient
+must vanish. Faithful sigma on S then forces P_x=T^*Q_x.
+If Tx is faithful this gives P_x=I. Otherwise Q_x is a rank-one
+retained projection, and the compression T^*Q_x of E to S is a
+projection. S therefore reduces E. Indeed if v lies in S, the
+squared norm of the component of Ev outside S is
+<v,(T^*Q_x-(T^*Q_x)^2)v>=0. This also identifies P_x with the
+projection onto S_0=ES. Gibbs optimization on S_0, where Tx is
+fixed and pure, gives x=x_0=exp(K_00)/Tr exp(K_00) and value V_0.
+
+Consider an arbitrary density y on S and the variation
+(1-s)x_0+s y. Write m=Tr y_11. For m>0 let B=y_11/m. The
+one-sided derivative at s=0 is exactly
+  m (Tr B K_11 + S(B) - V_0) + 2 Re Tr y_01 K_10.       (1)
+To verify it, the retained small eigenvalue is sm+O(s^2) and
+the small joint eigenvalues are s times the eigenvalues of
+y_11 up to O(s^2). Zero values contribute O(s^2 log(1/s)).
+The entropy terms proportional to m s log(1/s) cancel, and
+the first-order entropy constants cancel using Tr y_00-1=-m.
+The finite entropy term from the joint small eigenvalues is
+m S(B). On S_0 use K_00-log x_0=V_0 I. For m=0, positivity
+of y gives y_01=0, and the derivative is zero.
+
+If K_10 is nonzero choose unit vectors v in S_0 and w in S_1 with
+a nonzero cross matrix element. Take the pure y on
+sqrt(1-m)v+exp(i phi)sqrt(m)w and choose phi to make its cross
+term positive. For small positive m the cross part of (1) is
+strictly positive of order sqrt(m), whereas its first term is
+O(m). This contradicts maximality. If K_10=0, the supremum of
+the coefficient of m in (1) is V_1-V_0 by the finite Gibbs
+variational formula. Thus V_1<=V_0 is necessary. It is sufficient
+because the right derivative in every direction is then nonpositive
+and the function is concave.
+
+For the full block-diagonal classification write D(x) for the
+sector pinching and D_R for retained dephasing. They satisfy
+T D(x)=D_R(Tx). When K_10=0 the change in F_0 under this
+pinching is
+  F_0(D(x))-F_0(x)
+    = D_rel(x||D(x))-D_rel(Tx||D_R(Tx)) >=0.
+Here D_rel denotes relative entropy and the supported terms are
+finite. Equality is precisely the supported Petz equality condition.
+The dephased objective is the probability-weighted sum of the
+two conditional Gibbs objectives, because the binary mixing entropy
+cancels between joint and retained. Its maximum is max(V_0,V_1).
+Equality requires every occupied block to be the corresponding
+Gibbs state and its pressure to be maximal. If only one sector
+is occupied all off-diagonal blocks vanish by positivity. If
+both pressures are equal, the preceding supported equality
+condition gives precisely the possible additional coherences.
+
+Finally if no boundary maximizer exists, an attained source optimizer
+is faithful on S and has faithful retained marginal. The ordinary
+interior stationarity and Gibbs variational identity from petz/proof.txt
+then give an attaining finite field at zero penalty, though uniqueness
+is not inferred. This complements the pure auxiliary limiting pressure
+of Theory Base §35 with an exact test for the source boundary to be
+globally maximizing. No fixed spectral floor is used across inputs.
+```
+
+Explicit coherence and field attainment, from the independent review.
+
+```text
+If V_0=V_1, every diagonal mixture pG_0 direct-sum (1-p)G_1 maximizes.
+The manuscript's supported Petz equality condition specifies exactly all
+possible additional coherences. It can be made completely explicit here:
+write S_i=|i> tensor E_i with E_i environmental subspaces, and let g_i
+be G_i extended by zero to the common ambient environment. For 0<p<1
+set c=(Tx)_01. Equality in DPI for (x,Dx), using its supported Petz map,
+forces the ambient off-diagonal environmental block to be
+ x_01=c sqrt(g_0) sqrt(g_1).
+Taking its environmental trace gives
+ c=c a, where a=Tr[sqrt(g_0)sqrt(g_1)]<=1.
+The bound is Hilbert–Schmidt Cauchy–Schwarz for the two trace-one densities;
+a=1 holds exactly when g_0=g_1. Therefore:
+
+ (a) If g_0!=g_1, all optimizer coherences vanish. The complete optimizer
+     set is exactly the diagonal mixtures of the two Gibbs laws.
+ (b) If g_0=g_1=g, their environmental supports agree, S=C^2 tensor
+     supp(g), K=I_2 tensor (log g+V_0), and the complete optimizer set is
+     {tau tensor g : tau is any retained qubit density}.
+
+Indeed in (b), F(x)=V_0-D(x||Tx tensor g), which also proves the stated
+set directly, including pure tau. At p=0 or 1 positivity already gives
+the corresponding endpoint. This derivation excludes hidden coherences
+with zero retained trace as well as extra singular mixed-retained states.
+It confirms the manuscript's implicit equality description rather than
+repairing it.
+
+6. Finite unpenalized field attainment — exact criterion
+
+For a finite Hermitian retained field A define
+ Psi_0(A)=log Tr exp(log sigma+T*A+tH)-log Tr exp(log Q+A),
+ eta_A=exp(log Q+A)/Tr exp(log Q+A),
+ Gamma_A=exp(log sigma+T*A+tH)/Tr exp(log sigma+T*A+tH).
+Both densities are faithful on their reference supports. Gibbs variationality
+and the retained relative-entropy variational identity (by approximation
+for singular marginals) give sup_A Psi_0(A)=max_x F(x)=V. Direct expansion
+also gives F(Gamma_A)=Psi_0(A)+D(TGamma_A||eta_A).
+Thus finite field attainment implies a faithful source maximizer and
+TGamma_A=eta_A.
+
+Conversely, at any faithful maximizer x, P=Tx is faithful and interior
+stationarity is
+ K-log x+T*log P=V I_S.
+Taking A=log P-log Q gives Gamma_A=x, eta_A=P, and Psi_0(A)=V.
+This is a finite matrix field; no limiting interchange is involved.
+Its global validity can also be checked by the identity
+ V-F(y)=D(y||x)-D(Ty||P)>=0
+for every supported density y, including singular y.
+
+Consequently a finite field attains if and only if a faithful source
+maximizer exists. In terms of the boundary classification this is:
+
+ - If no retained line both reduces S and has K_01=0, every optimizer is
+   faithful and finite attainment holds, just as the manuscript states.
+ - If there is such a line and V_0!=V_1, the unique optimizer is the Gibbs
+   law on the higher-pressure sector, and finite attainment fails.
+ - If there is such a line and V_0=V_1, finite attainment DOES hold, despite
+   the presence of boundary optimizers. Any 0<p<1 diagonal Gibbs mixture
+   is faithful on S and is attained by
+   A=log diag(p,1-p)-log Q (modulo a scalar).
+
+These cases exhaust the possibilities. In particular the mere presence of
+a boundary maximizer does not imply nonattainment, and absence of every
+zero-coupling reducing line is sufficient but not necessary for attainment.
+The manuscript does not make either of those incorrect converse claims.
+No uniqueness of a finite maximizing field is asserted at zero penalty.
+```
+
+$\square$
+

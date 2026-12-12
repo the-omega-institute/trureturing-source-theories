@@ -550,3 +550,711 @@ The unrestricted coefficient and localization of scores above six remain open.
 The proof and audit SHA-256 digests are `dc196eeca3377fc965af9d2d8532e0ff654cbe113ce5e2977dce0be7711efc32` and `3d2e4fc38dd0c3ffa3547b2572e1336036ec717dd6edd7cacbe25fac48bf8b8d`.
 
 ## 追加锚（本行以下为增补区）
+
+## 1276. Attained entropy-penalized ordinary Petz pressure
+
+**theorem 1276.1 (actual-marginal Gibbs elimination and a global certificate).** For every finite physical retained-qubit reference and its supported partial trace, the strictly entropy-penalized ordinary-Petz source problem at a fixed joint witness and scalar tilt has a unique faithful source optimizer. Optimizing over its actual retained marginal gives an attained three-real-parameter pressure. The marginal mismatch gives the global error certificate below, uniformly over arbitrary finite supports and collapsing spectra. Testing the resulting pressures at all positive penalties is equivalent to the original ordinary-Petz coefficient inequality with the same coefficient.
+
+Proof. Keep the actual marginal and ordinary return at every source. The exact entropy and pressure identities give attainment, uniqueness, the certificate and the original quantifier equivalence.
+
+```text
+ATTAINED SELF-CONSISTENT ENTROPY-PENALIZED PETZ ENVELOPES
+A source elimination and a global certificate through simultaneous collapse
+12 December 2026. Ordinary finite-dimensional mathematics.
+
+0. RESULT, EXACT SOURCE BOUNDARY, AND WHAT IS NEW
+
+The result is an exact reduction of the original ordinary-Petz coefficient
+question, rather than another classification of endpoint-preserving encoders.
+It removes the independent joint source optimization: at fixed reference,
+joint sign witness and bounded scalar tilt, an arbitrarily small positive
+entropy penalty gives a UNIQUE, ATTAINED, self-consistent Gibbs optimizer.
+Only three real retained-field coordinates remain in that optimization.
+Every trial retained field gives a computable GLOBAL upper certificate,
+with error at most h^2/(2 epsilon), where h is its logarithmic marginal
+mismatch. This certificate holds against every supported source, including
+sources with pure retained marginal. No environmental or marginal spectral
+floor occurs in its constants.
+
+The penalty is removed by an exact quantifier equivalence, with an explicit
+loss-relative choice at any supplied strict input. Thus the reduction applies
+pointwise to arrays with Delta -> 0, collapsing retained eigenvalues, changing
+joint supports, and unbounded environmental ranks, without interchanging any
+singular limit. It does NOT show that the remaining reference/witness/field
+problem is compact, or prove the required coefficient-six pressure inequality.
+
+All shared Theory reads in this attempt were exact git show reads at
+  92096703e40bf312c1a8d7a9ae7d4eac505ba5f6
+in /Users/macstudio/omega/trureturing-source-theories, with
+GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0. For example:
+  git -C /Users/macstudio/omega/trureturing-source-theories show \
+  92096703e40bf312c1a8d7a9ae7d4eac505ba5f6:docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XXIV.md
+The complete source bytes of XXIII and XXIV are theory-XXIII.txt and
+theory-XXIV.txt. sources.json records their hashes. source-comparison.json
+records the exact source paths and SHA-256 hashes of the 25 ordinary-Petz
+volumes searched, plus the actual focused comparison search and its matches.
+The detailed antecedents inspected include:
+
+* Base Definition 2.1, Theorem 3.1, Corollary 3.2, Open Problem 8.1,
+  Theorem 35.1, Proposition 35.4, and Sections 36.1 and 36.5.
+* I Lemma 68.1 and Theorem 89.1: constrained entropy projections and
+  specified exact Gibbs sources.
+* VI 469--470 and 535--538: actual-likelihood sectors, source-exact
+  quotients, true entropy debits and reverse benchmark identities.
+* XI 823--827: the existing asymptotic marginal-collapse comparisons.
+* XVI 1000.3 and XVIII 1076--1080: their stated product-source,
+  controlled-family and free-phase restrictions.
+* XXII 1183.1 and XXIII 1243--1247, 1262--1273: the actual strict-excess
+  quantifier, conditional compression budgets, faithful decoder-entropy
+  obstruction, arbitrary-encoder derivatives and endpoint compression.
+* All of XXIV 1274--1275, including its exact two-vector output ellipse,
+  its actual P,Q and recomputed return, and its explicit remaining scope.
+
+Base 35 ALREADY supplies H = W - T^* R^* W, its norm bound and centering,
+the free-auxiliary unpenalized Gibbs identity, and the physical square
+completion. None of these is claimed as new here. I 68 ALREADY supplies a
+fixed-marginal entropy minimizer for its stated reference. The contribution
+here is the strictly penalized, globally source-optimized envelope: full
+support and attainment at its OWN actual marginal for every supported
+reference, uniqueness, the global logarithmic-residual certificate, and
+the loss-relative exact reduction back to the original coefficient problem.
+The independent source variable and possible boundary maximizers are handled
+by the entropy penalty, not silently discarded. This is a scoped comparison
+with the inspected Theory, not an external priority claim.
+
+XXIV's two-vector theorem concerns a specified endpoint encoder class and
+fixed spectral floors. Nothing below imposes that encoder assumption. Nothing
+below claims to obstruct every encoder or to construct a score above six.
+
+1. THE ORIGINAL PHYSICAL OBJECT ON ITS ACTUAL SUPPORT
+
+Let R=C^2 and E be any nonzero finite environment. Let sigma be a joint
+density, S=supp sigma, and i:S -> R tensor E its inclusion. All matrices
+called sigma below are restricted to S, where sigma>0. Set
+  T(x)=Tr_E(i x i*),             T^*(A)=i*(A tensor I_E)i,
+  Q=T(sigma).
+Restrict the retained space to supp Q when necessary. For a positive matrix
+x on S, x <= K sigma for some finite K, so T(x) is supported on Q. In the
+rank-two problem Q>0 on R. Supported inverses are used throughout.
+
+The ordinary recovery map and its adjoint are
+  R_sigma(A)=sqrt(sigma) T^*(Q^(-1/2) A Q^(-1/2)) sqrt(sigma),
+  R_sigma^*(B)=Q^(-1/2) T(sqrt(sigma) B sqrt(sigma)) Q^(-1/2).
+They are CP; R_sigma preserves trace and R_sigma(Q)=sigma. For EVERY
+density x on S, use its ACTUAL marginal P_x=T(x), and define
+  Y_x=R_sigma(P_x),
+  e_x=||x-Y_x||_1,
+  Delta_x=D(x||sigma)-D(P_x||Q).
+Thus Delta_x>=0, Tr Y_x=1 and e_x<=2. The norm is unhalved, all logs are
+natural, and zero source eigenvalues use 0 log 0=0. The ambient extension
+iY_x i* is exactly the original ordinary Petz return.
+
+No freely assigned retained density replaces P_x. If Delta_x=0, supported
+Petz equality for the partial trace gives x=Y_x. This is the equality
+antecedent used for the positive-loss claims below.
+
+Fix any Hermitian contraction W on S and put
+  H=W-T^* R_sigma^*(W).                                      (1)
+Both adjoints are unital positive maps on these supported spaces. Hence
+  ||H||_infinity<=2, Tr sigma H=0,
+  u_x:=Tr x H=Tr W(x-R_sigma(Tx)), |u_x|<=e_x.               (2)
+It suffices in coefficient tests to use W=2 Pi-I_S for a joint projection
+Pi: complete the sign of any physical residual by either sign on its
+kernel. That completion attains its trace norm. Pi is a testing witness,
+not an environmental encoder and not a freely available retained operation.
+
+If rank Q=1, support positivity confines sigma and every supported source
+to that retained line. Then P_x=Q, Y_x=sigma and e_x^2<=2 Delta_x by
+Pinsker. This degenerate retained-rank case is separate and harmless at six.
+
+2. THE PENALIZED SOURCE PROBLEM HAS AN INTERIOR UNIQUE MAXIMUM
+
+Fix epsilon>0, a=1+epsilon and real t>=0. Define
+  C_epsilon(x)=a D(x||sigma)-D(P_x||Q)
+             =Delta_x+epsilon D(x||sigma),
+  F_epsilon(x)=t Tr xH-C_epsilon(x),
+  V_epsilon(t,H;sigma)=max_{x density on S} F_epsilon(x).    (3)
+
+THEOREM 1 (attained self-consistent source envelope).
+The maximum in (3) exists, is unique, and is attained by Gamma_*>0 on S.
+Its actual marginal P_*=T(Gamma_*) is positive on supp Q. There is exactly
+one retained Hermitian field A_* modulo a scalar with
+  A_*=log P_*-log Q modulo scalars,
+  Gamma_*=exp(log sigma+(T^*(log P_*-log Q)+tH)/a)/Z_*.
+Moreover, writing V=V_epsilon,
+  a(log Gamma_*-log sigma)-T^*(log P_*-log Q)=tH-V I_S,
+  V=a log Z_*, 0<=V<=2t.                                  (4)
+For every density x on S,
+  V-F_epsilon(x)
+    =a D(x||Gamma_*)-D(P_x||P_*)
+    >=epsilon D(x||Gamma_*)
+    >=(epsilon/2)||x-Gamma_*||_1^2.                         (5)
+
+PROOF. First Delta_x is convex in x. If m=lambda x+(1-lambda)y, expansion
+of the four entropy traces gives its Jensen gap exactly as
+  lambda D(x||m)+(1-lambda)D(y||m)
+  -lambda D(P_x||P_m)-(1-lambda)D(P_y||P_m)>=0
+by DPI for T. The reference log terms cancel. D(x||sigma) is strictly
+convex. Consequently F_epsilon is strictly concave. It is continuous on
+the compact set of densities on S because log sigma and log Q are bounded
+on their fixed finite supports and Tr x log x is continuous at zero.
+This proves existence and uniqueness.
+
+The maximizer cannot be singular. If x is singular, let x_s=(1-s)x+s sigma.
+For mu=Tr(1_ker x sigma)>0, finite spectral perturbation at the zero
+eigenspace gives
+  D(x_s||sigma)=D(x||sigma)+mu s log s+O(s), s down to zero.
+Indeed the newly positive eigenvalues are s times the positive eigenvalues
+of the compression of sigma to ker x, up to O(s^2); positive eigenvalues
+of x contribute O(s), and the reference term is affine. Convexity gives
+Delta_(x_s)<=(1-s)Delta_x. The witness term changes by O(s), so
+  F_epsilon(x_s)-F_epsilon(x)
+    >=epsilon mu s log(1/s)+O(s)>0
+for small s. This contradiction proves Gamma_*>0. In finite dimension
+Gamma_*>=k sigma for some k>0, whence P_*>=kQ>0. This k is not asserted
+uniform across references or arrays.
+
+All log derivatives now exist. The derivative of C_epsilon in a trace-zero
+direction h is
+  Tr h [a(log Gamma_*-log sigma)-T^*(log P_*-log Q)];
+the remaining scalar a-1 disappears against Tr h=0. Stationarity implies
+that tH minus this bracket is a scalar. Tracing against Gamma_* identifies
+that scalar with F_epsilon(Gamma_*)=V. Exponentiation proves (4) and the
+Gibbs equation. Taking the difference of F at Gamma_* and at x, using
+(4), gives the exact identity in (5), including singular x. DPI gives
+D(P_x||P_*)<=D(x||Gamma_*), and Pinsker gives its last inequality.
+Finally F_epsilon(sigma)=0 by (2), so V>=0; C_epsilon>=0 and u_x<=2 give
+V<=2t. Uniqueness of the field modulo scalars also follows in Section 3.
+END.
+
+Thus neither a pure retained source boundary nor a changing joint source
+support can invalidate attainment. The proof never assumes a faithful
+ambient sigma or a smallest eigenvalue shared by different examples.
+
+3. EXACT THREE-REAL-PARAMETER PRESSURE AND ITS ACTUAL MARGINAL
+
+For ANY retained Hermitian A, define
+  eta_A=exp(log Q+A)/Z_R(A),       Z_R(A)=Tr_R exp(log Q+A),
+  Gamma_A=exp(log sigma+(T^*A+tH)/a)/Z_S(A),
+  P_A=T(Gamma_A),
+  Psi_epsilon(A)=a log Z_S(A)-log Z_R(A).                   (6)
+All these densities are positive on their respective actual reference
+supports. In particular P_A>0 on supp Q. A is an auxiliary field;
+eta_A need not be the actual retained marginal P_A.
+
+THEOREM 2 (exact attained pressure and no other stationary points).
+For each fixed supported sigma,H,t,epsilon as above,
+  V_epsilon=max_{A=A*} Psi_epsilon(A),                     (7)
+and the maximum is attained uniquely modulo scalar multiples of I_R at
+  A_*=log P_*-log Q.
+For every trial field the EXACT physical identity is
+  F_epsilon(Gamma_A)
+     =Psi_epsilon(A)+D(P_A||eta_A).                       (8)
+For variations B=B*,
+  d Psi_epsilon(A)[B]=Tr_R[(P_A-eta_A) B].                (9)
+Thus every stationary point on the traceless retained fields has
+P_A=eta_A and is the unique global maximum. For a qubit this is an
+optimization in THREE real coordinates; scalar shifts of A change neither
+density nor Psi. No claim of concavity of Psi itself is needed.
+
+PROOF. The finite Gibbs variational formula gives
+  sup_x {t Tr xH+Tr P_x A-a D(x||sigma)}=a log Z_S(A),
+with unique optimizing density Gamma_A. The retained variational formula is
+  D(P||Q)=sup_A {Tr P A-log Z_R(A)}.
+The latter is exact for singular P by approximation, and for faithful P
+it is attained precisely at A=log P-log Q plus scalars. Supremums can be
+interchanged since both are supremums over their Cartesian product. This
+proves the supremum identity in (7). More concretely,
+  D(P_A||Q)=Tr P_A A-log Z_R(A)+D(P_A||eta_A);
+inserting the Gibbs logarithm of Gamma_A proves (8).
+
+For the attained source Gamma_* of Theorem 1, P_*>0, and (4) says exactly
+that Gamma_* is Gamma_(A_*) for A_*=log P_*-log Q. Then eta_(A_*)=P_*, so
+(8) attains V. Conversely Psi(A)<=F_epsilon(Gamma_A)<=V. Equality forces
+Gamma_A=Gamma_* by uniqueness and D(P_*||eta_A)=0 by (8). Thus eta_A=P_*,
+and taking its logarithm forces A=A_*+scalar. Differentiating each log
+partition gives (9), with the factors a and 1/a canceling. A zero gradient
+on traceless fields implies P_A-eta_A is scalar; its zero trace makes it
+zero. At such a point the Gibbs log equation is precisely source
+stationarity (4) with some scalar, and convexity of C_epsilon makes it the
+unique global source maximum. This proves the last assertion. END.
+
+This attainment conclusion is stronger than a free-auxiliary Gibbs formula:
+the auxiliary has become the actual marginal at the maximum. The positive
+epsilon is essential to the full-support and source-gap assertions made here.
+They are not asserted at epsilon=0 by taking a formal limit.
+
+4. A GLOBAL CERTIFICATE FROM ANY APPROXIMATE RETAINED FIELD
+
+Let Gamma=Gamma_A, P=P_A, eta=eta_A and set
+  B=log P-log eta,
+  h=(lambda_max(B)-lambda_min(B))/2.
+
+THEOREM 3 (floorless residual certificate).
+For every supported source x,
+  F_epsilon(x)=F_epsilon(Gamma)+Tr(P_x-P)B
+               -[a D(x||Gamma)-D(P_x||P)].                (10)
+In particular the global source optimum is bracketed by
+  Psi(A)+D(P||eta)
+       <= V_epsilon
+       <= Psi(A)+D(P||eta)+h^2/(2 epsilon).               (11)
+Also ||Gamma-Gamma_*||_1<=h/epsilon. These statements hold with no lower
+eigenvalue condition on x or P_x, and with constants independent of all
+joint ranks, reference eigenvalues, retained eigenvalues and dimensions.
+
+PROOF. Substitute log Gamma=log sigma+(T^*A+tH)/a-log Z_S I and
+log eta=log Q+A-log Z_R I. Expansion of the relative entropies gives
+(10); all scalar terms cancel between normalized states. The bracket in
+(10) is at least epsilon D(x||Gamma) by DPI. Since P_x-P has trace zero,
+subtracting the midpoint scalar from B and using trace contraction gives
+  Tr(P_x-P)B<=h ||P_x-P||_1<=h ||x-Gamma||_1.
+Pinsker therefore bounds the excess in (10) by
+  h v-(epsilon/2)v^2<=h^2/(2 epsilon), v=||x-Gamma||_1.
+Take the maximum over x and use (8) to obtain (11). Apply (5) at x=Gamma
+and combine with (11) for the stated distance bound. END.
+
+For example, an evaluated upper endpoint in (11) below c t^2/4 certifies
+the PENALIZED linear inequality against every supported physical source
+at that sigma,W,t,epsilon. It is not just a sample-source check. Numerical
+interval evaluation would be required to turn a floating evaluation into
+a certified numerical instance. The analytical certificate itself is exact.
+Its deterioration as epsilon down to zero is explicitly h^2/(2 epsilon),
+not hidden in a spectral-floor constant.
+
+5. EXACT REDUCTION OF THE ORIGINAL COEFFICIENT, WITH LOSS-RELATIVE SLACK
+
+Fix c>0 and retain references with rank Q=2. The following two statements
+are equivalent:
+
+  (I) Every original supported finite retained-qubit pair satisfies
+      e_x^2<=c Delta_x.
+
+  (II) For every finite physical sigma, every joint projection Pi on S,
+       W=2Pi-I_S, every 0<epsilon<1, every 0<=t<=4/c and every retained
+       traceless Hermitian A, the pressure in (6) satisfies
+         Psi_epsilon(A)<=c t^2/4.                        (12)
+
+Equivalently (II) can test only the unique self-consistent maximum (7).
+This is an exact coefficient reduction with the SAME c. It has no endpoint
+encoder assumption, no entropy-to-loss budget and no spectral cutoff.
+
+PROOF OF (I) => (II). For every x, (2) and (I) give
+  t u_x-Delta_x<=t e_x-e_x^2/c<=c t^2/4.
+Subtract epsilon D(x||sigma)>=0 and maximize in x. Equations (7)--(8)
+prove (12). The zero-loss case uses supported exact equality.
+
+PROOF OF (II) => (I). If an original x has e^2>c Delta, take W to be a
+unitary completion of its residual sign and t=2e/c, which belongs to
+(0,4/c]. D_in=D(x||sigma)>0. Choose any 0<epsilon<1 with
+  epsilon D_in<e^2/c-Delta.                              (13)
+Then at this actual x,
+  F_epsilon(x)-c t^2/4=e^2/c-Delta-epsilon D_in>0.
+The attained maximum in (7) contradicts (12). This uses the actual
+input marginal P_x in both entropies; it does not approximate it.
+
+CONSTRUCTIVE REVERSE. Any violation of (12), even at a nonstationary trial
+A, produces the physical source Gamma_A in (6). Its actual marginal is
+P_A=T Gamma_A; use Y_A=R_sigma(P_A). With u=Tr Gamma_A H, expansion yields
+the exact square completion
+  e_A^2-c Delta_A
+   =(e_A^2-u^2)+(u-c t/2)^2
+     +c[Psi_epsilon(A)-c t^2/4]
+     +c D(P_A||eta_A)+c epsilon D(Gamma_A||sigma).         (14)
+Every term except the displayed pressure slack is nonnegative. Hence a
+positive pressure slack proves e_A^2>c Delta_A with Delta_A>0. If its
+loss were zero, supported Petz equality would make e_A=0, a contradiction.
+In particular one MUST NOT assign eta_A as the source marginal off the
+stationary point: its exact nonnegative discrepancy appears in (14). END.
+
+EXPLICIT STRICT-SIX ARRAY REDUCTION. Suppose an actual supplied array has
+  0<Delta_j, e_j^2>(6+eta)Delta_j, eta>0,
+with completely arbitrary finite changing dimensions, supported ranks and
+retained spectra. Put c=6+eta/2, D_j=D(rho_j||sigma_j)>0 and
+  epsilon_j=min(1/2, eta Delta_j/(4c D_j)),
+  t_j=2e_j/c, W_j=completed sign(rho_j-Y_j).               (15)
+Then 0<epsilon_j<1, 0<t_j<=4/c and
+  V_(epsilon_j)-c t_j^2/4>eta Delta_j/(4c)>0.              (16)
+Its unique maximizing source Gamma_j has the same physical reference
+sigma_j, its own ACTUAL marginal P_j^*=T Gamma_j, and actual score >c.
+Both Gamma_j and P_j^* are faithful on their reference supports. The
+uniform bounded-tilt identities are
+  ||t_j H_j/(1+epsilon_j)||_infinity<=8/c,
+  ||(1+epsilon_j)(log Gamma_j-log sigma_j)
+       -T^*(log P_j^*-log Q_j)||_infinity<=16/c.          (17)
+Indeed Theorem 1 bounds the latter by 2t_j+V<=4t_j. This proves (16)--(17)
+without requiring a positive lower bound for any Delta_j, q_j, reference
+eigenvalue or support rank. D_j/Delta_j may diverge; it merely sends
+epsilon_j toward zero in the explicit formula. There is no uniform
+unpenalized conditioning assertion at that endpoint.
+
+This is a source reduction for the coefficient problem. It preserves the
+reference and Q, but in general CHANGES the source marginal from the
+original P_j to its recomputed P_j^*. It is not an environmental channel
+on the original source, and (15) does not prove localization of that same
+input. No assertion is made that the new loss Delta(Gamma_j) has the same
+asymptotic order as Delta_j. The quantitative retained item is the input
+loss-relative strict pressure slack (16). In particular all collapse
+regimes are included in the reduction, but their remaining pressure
+estimate has not been solved by declaring a compact parameter space.
+
+6. AN EXACT NONVACUOUS CHECK AND SIMULTANEOUS-COLLAPSE REPLAY
+
+The reduction is nonvacuous at coefficients below two. This check does
+not supply a seed above six. Let Q=diag(q,1-q), 0<q<1, E=C^2,
+sigma=Q tensor I_2/2 and W=I_R tensor diag(1,-1). Then R_sigma^*(W)=0,
+so H=W. Choose epsilon=1/10, a=11/10, t=1 and A=0. The actual optimizer
+is Q tensor diag(u,1-u), u=(1+tanh(10/11))/2, and eta=P=Q. Exactly
+  Psi=(11/10) log cosh(10/11)>55/171>1/4.                 (18)
+For the strict rational inequality, cosh(10/11)>1+(10/11)^2/2=171/121,
+and log(1+x)>=x/(1+x) at x=50/121 gives
+(11/10) log(171/121)>=55/171>1/4. Equation (14) proves a physical
+coefficient-one violation using its true Delta=D(diag(u,1-u)||I/2).
+This witness remains valid as q tends to zero through positive values.
+
+For a joint collapse check, let m increase, n=2m, q_m=2^(-m^4),
+Q_m=diag(q_m,1-q_m), and on E=C^n direct-sum C let sigma_m be
+Q_m tensor I_n/n on the first summand and zero on the unused last one.
+Let W have n/2 environmental plus signs and n/2 minus signs on its
+active support, and use the same epsilon=1/10 with t_m=1/m and A=0.
+The actual optimizer is
+  Gamma_m=Q_m tensor exp(t_m W_E/a)/(n cosh(t_m/a)),
+with zero extension on the unused summand. Its actual P_m=Q_m, and
+  e_m=tanh(t_m/a),
+  Delta_m=u_m log(2u_m)+(1-u_m)log(2(1-u_m))
+          ~t_m^2/(2a^2), u_m=(1+tanh(t_m/a))/2,
+  Psi_m=a log cosh(t_m/a), e_m^2/Delta_m ->2.             (19)
+Here Delta_m ->0, both retained spectra collapse, the smallest positive
+joint eigenvalue q_m/n collapses, the ambient reference is singular,
+and its support rank 2n grows. These are exact analytical identities.
+They check the same formulas at simultaneous loss/marginal/support
+collapse; they are not an above-six obstruction or a sharpness claim
+for the new certificate.
+
+Reproduce the finite diagnostics with
+  python3 -B replay.py
+in this directory. Dependencies: NumPy, SciPy, mpmath. The deterministic
+replay checks the supported adjoints, centering, actual return normalization,
+(8), (10), DPI in the optimizer gap, the global upper certificate (11),
+and self-consistency for 18 optimized models. It uses full references,
+arbitrary singular joint reference supports, entangled rank-one reference
+supports, and controlled noncentral references with collapsing Q. The
+96 trial-source comparisons include singular joint sources and pure
+retained source marginals. It also evaluates (18)--(19) at 90 decimal
+digits, including m=32 in the simultaneous-collapse array, using the
+analytically reduced scalar expressions rather than a dense matrix with
+an underflowed tiny marginal eigenvalue.
+
+replay-output.json reports PASS. Maximum pressure-identity error is below
+3.7e-15, maximum Bregman-identity error below 2.7e-13, and maximum solved
+logarithmic marginal mismatch half-oscillation below 2.5e-13. These are
+floating diagnostics of the proved identities. No numerical assertion
+here certifies a universal pressure inequality or an above-six seed.
+The exact lower certificate (18) and analytical proofs establish their
+claims independently of these floating computations.
+
+7. REMAINING SCOPE, ATTRIBUTION AND OUTPUTS
+
+The settled source-level claim is: every strictly penalized centered Petz
+source problem has a unique self-consistent full-support optimizer, its
+retained-field pressure maximum is attained and has no other stationary
+points, and every trial field has the explicit global certificate (11).
+Equations (12)--(17) connect that solved optimization structure EXACTLY to
+the original coefficient question while retaining actual physical marginals.
+
+The remaining exact inequality at c=6 is (12) for ALL supported references,
+joint projections and bounded t, for arbitrarily small epsilon. This
+attempt does not prove that inequality or give a counterexample. In
+particular the retained field A may still diverge, sigma may change support
+and rank without bound, and h^2/epsilon requires increasingly accurate
+self-consistency as epsilon becomes small. These are stated residual
+problems, not suppressed assumptions. There is no uniform environmental
+cap k(eta), no proof or disproof of XXII 1183.1, and no new all-encoder
+physical obstruction. The original ordinary Petz sharp constant remains
+open. The source replacement is not advertised as score-preserving
+compression of the original input.
+
+The standard ingredients are finite-dimensional entropy continuity and
+strict convexity, DPI, Pinsker, Gibbs variationality, the entropy derivative
+at a support boundary, and supported Petz equality. The centered witness
+and unpenalized Gibbs completion are credited to Base 35, as above. The
+theorems and penalty removal here are new deductions relative to those
+inspected antecedents. No independent agent audit, model diversity,
+external priority, Lean/kernel verification or official acceptance is
+claimed. No Oracle or additional dispatch was used.
+
+Only this persistent research directory and the explicitly required
+runner result/sentinel are written. There was no repository mutation,
+extra worktree, build or download. Regenerable unused source excerpts
+are removed at closeout; pinned primary antecedents, exact source hashes,
+this proof, the replay source and replay output remain as the research
+deliverable. No build cache or worktree was created to retire.
+```
+
+$\square$
+
+## 1277. A global Gibbs iteration
+
+**theorem 1277.1 (monotone Petz pressure evaluation).** On the actual supports of theorem 1276.1, the Gibbs iteration started from the reference gives monotone pressure convergence also at zero penalty. If $a=1+\epsilon>1$ and $t$ is the fixed tilt, the gap after $N$ source updates is at most $2t/(a^N-1)$, independently of rank and spectral floors. At zero penalty the exact bound uses the initial relative entropy of any maximizing source divided by $N$. A supplied strict pressure witness yields the explicit iteration threshold below.
+
+Proof. Retain the relative entropy of a trial source to each iterate. The one-step identity yields a weighted telescoping estimate with the physical marginal.
+
+```text
+MONOTONE GLOBAL ITERATION FOR THE ACTUAL PETZ PRESSURE
+
+In petz/proof.txt use the same supported matrices sigma,Q,H and physical
+map T. Fix t>=0 and a=1+epsilon with epsilon>=0, including the unpenalized
+case. Write
+  F(x)=t Tr(xH)-a D(x||sigma)+D(Tx||Q),     V=max_x F(x),
+  Psi(A)=a log Tr exp(log sigma+(T^*(A)+tH)/a)
+                   -log Tr exp(log Q+A).
+All optimizations and iterates are on the actual reference supports.
+In particular this result also permits a singular optimal source when
+epsilon=0.
+
+Start x_0=sigma and set, for k>=0,
+  P_k=T(x_k),  A_k=log P_k-log Q,
+  x_(k+1)= exp(log sigma+(T^*(A_k)+tH)/a)
+                     /Tr exp(log sigma+(T^*(A_k)+tH)/a).
+Remove the scalar part of A_k if using three real traceless qubit
+coordinates. Every iterate is faithful on the support of sigma, and
+every P_k on the support of Q. The formula is exact in finite dimension.
+One can view each step as linearizing the retained relative entropy and
+then solving the full Gibbs source maximization.
+
+For each supported source x, singular sources included, one has
+  F(x)-Psi(A_k)
+    = D(Tx||P_k)-a D(x||x_(k+1))
+    <= D(x||x_k)-a D(x||x_(k+1)).                     (1)
+Indeed log Tr exp(log Q+A_k)=0 and substitution of log x_(k+1)
+proves the identity. The inequality is data processing for T.
+At x=x_(k+1) the exact identity reads
+  F(x_(k+1))=Psi(A_k)+D(P_(k+1)||P_k).
+At x=x_k the right-hand inequality in (1) gives Psi(A_k)>=F(x_k),
+so
+  F(x_k)<=Psi(A_k)<=F(x_(k+1))<=Psi(A_(k+1))<=V.        (2)
+
+For N>=1 let W_N=1+a+...+a^(N-1). Multiply (1) by a^k for
+0<=k<N and sum. Telescoping and (2) give the simultaneous bound
+  Psi(A_(N-1)) >= F(x)-D(x||sigma)/W_N                 (3)
+for every physical source x, with W_N=N when epsilon=0 and
+W_N=(a^N-1)/epsilon when epsilon>0. In particular the pressures
+monotonically converge to V even without the penalty. At epsilon=0,
+the upper bound V-Psi(A_(N-1))<=D(x_*||sigma)/N uses any actual
+optimal source x_*, which exists by compactness and continuity on the
+finite support, even if singular. For epsilon>0 the unique optimizer
+x_* of petz/proof.txt has V>=0 and hence
+  epsilon D(x_*||sigma)<=t Tr(x_* H)-Delta_(x_*)<=2t.
+Thus
+  0<=V-Psi(A_(N-1))<=2t/(a^N-1).                       (4)
+This rate has no ambient-rank or spectral-floor constants. One also
+gets a D(x_*||x_(k+1))<=D(x_*||x_k) from (1), so the iterates
+converge in trace norm to the unique penalized optimizer. At epsilon=0
+only value convergence is used.
+
+For a supplied strict witness F(x)>ct^2/4, (3) implies an iterate
+exceeds ct^2/4 as soon as W_N>D(x||sigma)/(F(x)-ct^2/4). For
+epsilon>0 the logarithmic-marginal-mismatch certificate of
+petz/proof.txt also provides an a posteriori upper interval. The
+fixed finite reference and sign witness are those of the original
+coefficient test, all marginals in (1) are actual, and the Gibbs
+iteration changes no criterion or physical compression quantifier.
+```
+
+$\square$
+
+## 1278. Zero-penalty boundary maximizers
+
+**theorem 1278.1 (exact boundary optimizer test).** In the zero-penalty ordinary Petz envelope on a faithful reference support and a retained qubit, every singular source maximizer has a pure retained marginal. Its retained line reduces the joint support, the tilted generator has zero cross block, and its sector Gibbs pressure dominates the other sector pressure. Those conditions are also sufficient. At a pressure tie, equal ambient environmental Gibbs laws allow precisely the product states with that common environmental law, while distinct laws allow precisely diagonal Gibbs mixtures. A finite unpenalized retained field attains if and only if some maximizing source is faithful on the joint support.
+
+Proof. The entropy perturbation and exact directional derivative give the reducing-support and zero-coupling criteria.
+
+```text
+EXACT BOUNDARY CLASSIFICATION FOR THE ZERO-PENALTY PETZ ENVELOPE
+
+Use the same finite reference sigma>0 on its actual support S, supported
+retained qubit T, Q=T(sigma)>0, physical centered witness H and tilt t as
+in petz/proof.txt. Put
+  K = log sigma - T^*(log Q) + tH,
+  F_0(x) = Tr xK + S(x) - S(Tx)
+where S(x)=-Tr x log x denotes entropy in this formula. The envelope
+is concave and continuous on supported densities. Distinguish the
+reference support subspace S from the entropy notation S(x).
+
+A nonfaithful maximizing source can only have pure retained marginal
+P=|p><p|. Let E be the ambient projection |p><p| tensor I. Then S
+reduces E and the source is faithful on S_0=ES. Put S_1=(I-E)S.
+Both sectors are nonzero by Q>0. In the sector decomposition, write
+K_ij for the blocks of K, and V_i=log Tr_(S_i) exp(K_ii).
+A boundary maximizer with marginal |p><p| exists if and only if
+  S reduces E, K_01=0, and V_0>=V_1.
+It is then the Gibbs state exp(K_00)/Tr exp(K_00) on S_0.
+
+In this block-diagonal case the entire maximum is max(V_0,V_1).
+If V_0>V_1 the maximizing source is unique and is the boundary
+Gibbs law on S_0. If the two sector pressures are equal, the
+block-diagonal part of every maximizing source is a probability
+mixture of the two sector Gibbs laws, and the remaining coherences
+are exactly those for which relative entropy data processing is
+an equality for the source and its block dephasing. If there is
+no reducing retained line with K coupling zero, every zero-penalty
+optimizer is faithful and the unpenalized retained field is attained.
+
+Proof. Let x be an optimal source with support projection P_x on S,
+and Q_x the support projection of Tx. Since Tx has no mass on I-Q_x,
+each vector in the support of the ambient source belongs to
+ran(Q_x tensor I). Thus P_x<=T^*(Q_x) as operators on S.
+For x_s=(1-s)x+s sigma, the entropy gain of x in its zero
+eigenvalues has leading term
+  s log(1/s) Tr sigma (I-P_x)
+with O(s) error. The analogous retained term is
+s log(1/s) Tr Q(I-Q_x). Their difference has coefficient
+  Tr sigma (T^* Q_x-P_x)>=0.
+The linear term changes by O(s). At a maximum this coefficient
+must vanish. Faithful sigma on S then forces P_x=T^*Q_x.
+If Tx is faithful this gives P_x=I. Otherwise Q_x is a rank-one
+retained projection, and the compression T^*Q_x of E to S is a
+projection. S therefore reduces E. Indeed if v lies in S, the
+squared norm of the component of Ev outside S is
+<v,(T^*Q_x-(T^*Q_x)^2)v>=0. This also identifies P_x with the
+projection onto S_0=ES. Gibbs optimization on S_0, where Tx is
+fixed and pure, gives x=x_0=exp(K_00)/Tr exp(K_00) and value V_0.
+
+Consider an arbitrary density y on S and the variation
+(1-s)x_0+s y. Write m=Tr y_11. For m>0 let B=y_11/m. The
+one-sided derivative at s=0 is exactly
+  m (Tr B K_11 + S(B) - V_0) + 2 Re Tr y_01 K_10.       (1)
+To verify it, the retained small eigenvalue is sm+O(s^2) and
+the small joint eigenvalues are s times the eigenvalues of
+y_11 up to O(s^2). Zero values contribute O(s^2 log(1/s)).
+The entropy terms proportional to m s log(1/s) cancel, and
+the first-order entropy constants cancel using Tr y_00-1=-m.
+The finite entropy term from the joint small eigenvalues is
+m S(B). On S_0 use K_00-log x_0=V_0 I. For m=0, positivity
+of y gives y_01=0, and the derivative is zero.
+
+If K_10 is nonzero choose unit vectors v in S_0 and w in S_1 with
+a nonzero cross matrix element. Take the pure y on
+sqrt(1-m)v+exp(i phi)sqrt(m)w and choose phi to make its cross
+term positive. For small positive m the cross part of (1) is
+strictly positive of order sqrt(m), whereas its first term is
+O(m). This contradicts maximality. If K_10=0, the supremum of
+the coefficient of m in (1) is V_1-V_0 by the finite Gibbs
+variational formula. Thus V_1<=V_0 is necessary. It is sufficient
+because the right derivative in every direction is then nonpositive
+and the function is concave.
+
+For the full block-diagonal classification write D(x) for the
+sector pinching and D_R for retained dephasing. They satisfy
+T D(x)=D_R(Tx). When K_10=0 the change in F_0 under this
+pinching is
+  F_0(D(x))-F_0(x)
+    = D_rel(x||D(x))-D_rel(Tx||D_R(Tx)) >=0.
+Here D_rel denotes relative entropy and the supported terms are
+finite. Equality is precisely the supported Petz equality condition.
+The dephased objective is the probability-weighted sum of the
+two conditional Gibbs objectives, because the binary mixing entropy
+cancels between joint and retained. Its maximum is max(V_0,V_1).
+Equality requires every occupied block to be the corresponding
+Gibbs state and its pressure to be maximal. If only one sector
+is occupied all off-diagonal blocks vanish by positivity. If
+both pressures are equal, the preceding supported equality
+condition gives precisely the possible additional coherences.
+
+Finally if no boundary maximizer exists, an attained source optimizer
+is faithful on S and has faithful retained marginal. The ordinary
+interior stationarity and Gibbs variational identity from petz/proof.txt
+then give an attaining finite field at zero penalty, though uniqueness
+is not inferred. This complements the pure auxiliary limiting pressure
+of Theory Base §35 with an exact test for the source boundary to be
+globally maximizing. No fixed spectral floor is used across inputs.
+```
+
+Explicit coherence and field attainment, from the independent review.
+
+```text
+If V_0=V_1, every diagonal mixture pG_0 direct-sum (1-p)G_1 maximizes.
+The manuscript's supported Petz equality condition specifies exactly all
+possible additional coherences. It can be made completely explicit here:
+write S_i=|i> tensor E_i with E_i environmental subspaces, and let g_i
+be G_i extended by zero to the common ambient environment. For 0<p<1
+set c=(Tx)_01. Equality in DPI for (x,Dx), using its supported Petz map,
+forces the ambient off-diagonal environmental block to be
+ x_01=c sqrt(g_0) sqrt(g_1).
+Taking its environmental trace gives
+ c=c a, where a=Tr[sqrt(g_0)sqrt(g_1)]<=1.
+The bound is Hilbert–Schmidt Cauchy–Schwarz for the two trace-one densities;
+a=1 holds exactly when g_0=g_1. Therefore:
+
+ (a) If g_0!=g_1, all optimizer coherences vanish. The complete optimizer
+     set is exactly the diagonal mixtures of the two Gibbs laws.
+ (b) If g_0=g_1=g, their environmental supports agree, S=C^2 tensor
+     supp(g), K=I_2 tensor (log g+V_0), and the complete optimizer set is
+     {tau tensor g : tau is any retained qubit density}.
+
+Indeed in (b), F(x)=V_0-D(x||Tx tensor g), which also proves the stated
+set directly, including pure tau. At p=0 or 1 positivity already gives
+the corresponding endpoint. This derivation excludes hidden coherences
+with zero retained trace as well as extra singular mixed-retained states.
+It confirms the manuscript's implicit equality description rather than
+repairing it.
+
+6. Finite unpenalized field attainment — exact criterion
+
+For a finite Hermitian retained field A define
+ Psi_0(A)=log Tr exp(log sigma+T*A+tH)-log Tr exp(log Q+A),
+ eta_A=exp(log Q+A)/Tr exp(log Q+A),
+ Gamma_A=exp(log sigma+T*A+tH)/Tr exp(log sigma+T*A+tH).
+Both densities are faithful on their reference supports. Gibbs variationality
+and the retained relative-entropy variational identity (by approximation
+for singular marginals) give sup_A Psi_0(A)=max_x F(x)=V. Direct expansion
+also gives F(Gamma_A)=Psi_0(A)+D(TGamma_A||eta_A).
+Thus finite field attainment implies a faithful source maximizer and
+TGamma_A=eta_A.
+
+Conversely, at any faithful maximizer x, P=Tx is faithful and interior
+stationarity is
+ K-log x+T*log P=V I_S.
+Taking A=log P-log Q gives Gamma_A=x, eta_A=P, and Psi_0(A)=V.
+This is a finite matrix field; no limiting interchange is involved.
+Its global validity can also be checked by the identity
+ V-F(y)=D(y||x)-D(Ty||P)>=0
+for every supported density y, including singular y.
+
+Consequently a finite field attains if and only if a faithful source
+maximizer exists. In terms of the boundary classification this is:
+
+ - If no retained line both reduces S and has K_01=0, every optimizer is
+   faithful and finite attainment holds, just as the manuscript states.
+ - If there is such a line and V_0!=V_1, the unique optimizer is the Gibbs
+   law on the higher-pressure sector, and finite attainment fails.
+ - If there is such a line and V_0=V_1, finite attainment DOES hold, despite
+   the presence of boundary optimizers. Any 0<p<1 diagonal Gibbs mixture
+   is faithful on S and is attained by
+   A=log diag(p,1-p)-log Q (modulo a scalar).
+
+These cases exhaust the possibilities. In particular the mere presence of
+a boundary maximizer does not imply nonattainment, and absence of every
+zero-coupling reducing line is sufficient but not necessary for attainment.
+The manuscript does not make either of those incorrect converse claims.
+No uniqueness of a finite maximizing field is asserted at zero penalty.
+```
+
+$\square$
+
+## 1279. Provenance and scope
+
+Base §35 supplies the centered physical witness, the free-auxiliary Gibbs identity and the square completion. Base §36.3 supplies the pure-auxiliary limit, with this locator corrected in the publication rendering. The source and coherence tests characterize when that slice reaches the global maximum. The positive-penalty optimizer, logarithmic mismatch certificate and weighted pressure iteration use the same physical trace and actual recomputed marginals. The coefficient-six inequality and same-input environmental localization remain open. [Requests #1751](https://github.com/the-omega-institute/trureturing-requests/issues/1751)
+
+petz/proof.txt SHA-256 `739f917e55e3ab94236a40c03e825a4b8f5fb956210c5ceef341958d7538e7aa`.
+
+petz/pressure-iteration.txt SHA-256 `92da5d4122f703567d14cc4881c6b19471a03757a73d210c904f1df165530247`.
+
+petz/zero-penalty-boundary.txt SHA-256 `a0184659f7299c2255fb6016708db2ee843acff65fe6b04847b582d827d3e841`.
+
+petz-audit/audit.txt SHA-256 `2f94e08c63a0d2051416663103e9c746ffd218179f7713e5dd0c8402a9ee54af`.
+
+iteration-audit/audit.txt SHA-256 `05f5e9a50250df12188502d39b5868c38a995db6f9b327afa93a10cbd10455a9`.
+
+boundary-audit/audit.txt SHA-256 `61c435b92994b70c78e0e62bd5b929c1c801cc228f21840cb9d12ca576f85896`.
+
+## 追加锚（本行以下为增补区）
