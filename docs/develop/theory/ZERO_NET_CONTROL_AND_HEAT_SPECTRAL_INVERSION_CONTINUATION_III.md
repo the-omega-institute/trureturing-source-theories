@@ -2580,3 +2580,194 @@ The prior (107.1) stays fixed before the policy and its seed. A repeated query u
 The proof SHA-256 is `7ebb13e901fb5a3ec4a7d1369c0dd1a6a5e3c46516b1e56b051d58a0f9b5f17d`. The independently checked source receipt records `0bbb798796d094172285d2e2da8074857203c2818b70ba685a79f189141ff00b`. The higher-node model with five or more independently diverging ages and noisy observations remain separate problems.
 
 ## 追加锚（本行以下为增补区）
+
+## 121. Higher-node exact heat and fractional Green targets
+
+**theorem 121.1 (higher-node exact heat and fractional green targets).** In the original fixed $q$-node positive network, use at most $d=2q-2$ exact causal positive-age reads, at most four distinct ages above a fixed $M>0$. The fixed-seed prior lower bound and minimax order are $\Theta(\epsilon^{4q-3})$. The threshold penalty and away-zero order of the proof hold for the actual DC and fractional Green targets of each fixed positive order.
+
+Proof. The argument retains the original physical model and the quantified bounds below.
+
+```text
+THE EXACT CAUSAL ORDER FOR q ATOMS WITH UP TO FOUR UNBOUNDED AGES
+
+Use the original positive network and exact heat readings of Theory III §99
+at 8a6bc2931828defef1987185b4e2f15b878c2f7f. This proof also uses the
+Chebyshev continuation and compactified causal chart argument in
+unrestricted-heat-proof.txt, with the changes proved below. All atoms,
+weights, time/scale conversions, and DC targets are those of the original
+q-dimensional positive spectral-law submodel.
+
+Theorem. Fix q>=2 and M>0, put d=2q-2 and D=2d+1=4q-3.
+Consider measurable causal strategies with at most d exact reads at
+arbitrary positive finite normalized ages, at most four distinct ages
+being greater than M, with all randomness independent of the physical
+law. In the actual q-node model the minimax absolute DC error is
+Theta(epsilon^D), allowing repeats and stopping. The lower bound uses a
+single uniform box prior in physical ordered nodes and independent
+weights, fixed before the seed, and holds for every fixed seed. Its
+center can be any strictly interior positive q-node law. In particular,
+for q=2 or 3 the age class is unrestricted. Here epsilon is small
+within the same original positivity range. The error orders transfer
+to the original centered matrix and fixed nonzero balanced-current
+losses.
+
+Fix any delta>0 and let J count distinct ages at least delta. For the
+same prior there is a fixed interior neighborhood W of the center,
+of positive mass, such that the prior error for each fixed seed is at
+least c_delta sum_{j=0}^d epsilon^(D-2j) pi(W intersect {J=j}).
+If 0<delta<M and all ages are restricted to [delta,infty) inside the
+same age class, the minimax order is Theta(epsilon).
+
+Proof. Work in a fixed small physical box around the interior law, with
+strict uniform lower bounds on masses, node gaps and endpoint gaps.
+Write x_1=l, x_2=z, w_1=w, w_2=v. The first and second late coordinates
+of §101 apply with exactly the same estimates for every fixed q.
+For three and four late ages the proofs of §§111 and 113 use the
+dominant curvature of L(t)=log F(t). The exact formula for q atoms is
+
+ L''(t) = sum_{i<j} w_i w_j (x_j-x_i)^2 exp(-(x_i+x_j)t) / F(t)^2.
+
+Factor out w^2 exp(-2lt) from the denominator and the (i,j)=(1,2) term
+from the numerator. We obtain
+ L''(t) = (v/w)(z-l)^2 exp(-(z-l)t)(1+e(t)).
+The e term and its first law and time derivatives, including the
+time/law mixed derivatives, are uniformly exponentially small
+as t increases, with a possibly smaller decay exponent. Indeed the
+normalized denominator is (1+sum_{i>=2}(w_i/w)exp(-(x_i-l)t))^2,
+bounded below by one. Every other numerator pair has extra rate at
+least a fixed positive gap, and a first law or time derivative only
+adds a uniformly bounded polynomial in t. Also L(t)=log w-lt plus
+an exponentially small tail with the same derivative properties.
+The normalized simplex curvature and adjacent-triple ratio constructions
+and their exact inverses in §§111 and 113 use exactly these properties
+of L. Their estimates are uniform for all gaps and age ratios,
+including the compact-chart law derivatives. Thus the four limiting
+anchor lists are again (l), (l,log w), (l,log w,z), and
+(l,log w,z,log(v/w)). This establishes the required late-coordinate
+extension without taking a spectral limit of the actual measurements.
+
+Use the compact sorted d-tuple age space subject to at least d-4
+entries <=M (a vacuous restriction if d<=4). At most four entries
+can be infinity. Its base list may have k zeros, m finite positive
+entries with multiplicity, and ell infinities. Take the same exact
+separate divided differences and late transforms as in Section 1 of
+the companion proof. The C^1 limiting map in the physical box is
+the k polynomial moments, m confluent exponential-polynomial readings,
+and the ell anchor list above. Include the one free variable b=x_q.
+For ell=0,1,2,3,4 the numbers of unknown atoms r, unknown interior
+locations i, and common fixed-left locations f are respectively
+
+    ell   r      i      f
+      0   q      q-1    0
+      1   q      q-2    1
+      2   q-1    q-2    0
+      3   q-1    q-3    1
+      4   q-2    q-3    0.
+
+Only feasible ell<=d are used. In particular r=1 is permitted.
+The removed atoms and any common fixed-left location are precisely
+those in the three-node argument, with the later nodes remaining
+movable. The mass constraint and k+m moments give n=1+k+m
+=2q-1-ell=r+i=2i+f+1 constraints. At each fixed b, the r weight columns
+and the i interior derivative columns are linearly independent by the
+same value-and-double-zero argument for the extended Chebyshev space
+of dimension n. The analytic inverse and uniqueness at a common b
+are unchanged.
+
+The continuation proof in Section 3 uses only r=i+f+1, f=0 or 1,
+and n=r+i. For clarity, two different largest endpoints give at most
+n+1 distinct nodes of the unknown signed difference, with strictly
+alternating signs because the constraint matrix has all increasing
+maximal minors of one nonzero sign. Thus the i interior locations
+strictly interlace and stay below an earlier right endpoint. The
+possibly shared left node has increasing weight since n is even
+when f=1. A bounded continuation endpoint cannot have a collision
+by comparison with two fixed prior endpoint parameters, and cannot
+lose a positive weight by support rank, since the union of an old
+r-atom law and an (r-1)-atom limit sharing its fixed left has at
+most n nodes. This proves analytic extension to b->infinity.
+The same support rank argument implies liminf p(b)b^k>0, as all
+nonpolynomial constraints are exponentially decaying and the fixed
+polynomial degrees are at most k. Therefore each nonzero polynomial
+combination of x^(k+1),...,x^(2k+1) has nonconstant integral on
+every local ideal fibre. The earlier nodes stay bounded and its
+largest-node term grows in absolute value, proving nonconstancy
+by analyticity. Only the original prior box is used in any causal
+risk calculation.
+
+Apply Sections 4–5 of the companion proof with d instead of four.
+The exact transformed nearby map is C^1-close to the limiting
+coordinates in each of a finite cover of the compact age space.
+The L1 target-polynomial variation is uniformly positive on each
+inner chart by compactness of normalized coefficients. The Volterra
+residual after matching k+1 jets with the k earliest exact readings
+has scale N>=c epsilon^(2k+1) and error O((epsilon+max small ages)N),
+independently of d. The patches can be shrunk before taking the cover.
+Every prefix of exact raw reads is a submersion by the 2q value and
+derivative zeros against at most d+1=2q-1 constraints. Thus fixed-seed
+successive coarea, invariant transcript fibres and the transformation
+Jacobian cancellation apply word for word, with a d-by-d y Jacobian.
+At-most policies can be padded after simulation of repeats by new
+small ages below min(delta,M), preserving the count J and the number
+strictly greater than M. For the away-zero problem choose fillers in
+(delta,M). Each closed compact subspace with at least j age entries
+>=delta has base lists with k<=d-j. A finite cover for each of those
+subspaces and the common intersection of all inner prior boxes give
+the displayed penalty, using the original joint prior mass on W and
+on each recorded count. The constant upper estimate suffices for
+the away-zero case. For unrestricted ages the positive Radau rule
+of §102 uses d small ages, which gives an admissible estimator with
+error O(epsilon^(2d+1)) on all at-most-q-atom laws. This proves the
+matching bounds and the physical transfers as in §99.
+
+Scope. For q>=4 this proof allows at most four distinct ages
+beyond any fixed M. Handling more than four independently diverging
+ages calls for additional late coordinates or a different uniform
+fibre argument.
+
+Downstream corollary: fractional Green targets on the same network.
+
+For each fixed real nu>0 replace the scalar target by
+R_(epsilon,nu)=integral (a+epsilon x)^(-nu) d mu(x).
+This is the centered physical port observable for the fractional
+inverse on the orthogonal complement of the zero mode. The unchanged
+spectral realization of §99 gives the same fixed active matrix weight
+and known inactive term a^(-nu) instead of a^(-1). The stated
+balanced-current quadratic form of the fractional inverse has the
+same fixed physical factor. For these targets all conclusions of the
+theorem, including the threshold count penalty, have the same orders.
+
+Indeed, for n=k+1 and f=(a+epsilon x)^(-nu), write
+L= D prod_i(D+s_i)=sum_j A_j D^j, A_n=1. Then
+ L f = [sum_j A_j (-1)^j (nu)_j epsilon^j (a+epsilon x)^(n-j)]
+                                         / (a+epsilon x)^(nu+n).
+Its numerator has degree at most k and value
+(-1)^n (nu)_n epsilon^n at -a/epsilon, where (nu)_n is the positive
+rising factorial. Therefore N>=c epsilon^(2k+1) as before.
+Replace the denominator by a^(nu+n) at cost O(epsilon N) on [0,1]
+and apply the same uniform Volterra inversion and prior fibre argument.
+For the upper bound use the exact Laplace mixture
+ (a+epsilon x)^(-nu)=Gamma(nu)^(-1)
+                      integral_0^infinity t^(nu-1) exp(-at) exp(-epsilon tx) dt.
+Positive Radau quadrature with free node zero and d positive nodes is
+exact on t-polynomials through degree 2d. It is constructed exactly
+as in §102, now using the degree-d monic orthogonal polynomial for
+t^nu exp(-at)dt for the positive nodes. Its error is O(epsilon^(2d+1))
+by the same Taylor remainder, whose (2d+1)-st moment under the new
+positive density is finite. All nodes are fixed beforehand, so the
+d positive normalized ages eventually lie below M. The constant upper
+a^(-nu) is O(epsilon) for the away-zero problem. This proves the claimed
+downstream transfer for the same observations and physical prior.
+```
+
+$\square$
+
+## 122. Provenance and scope
+
+The original q-node experiment has matching exact causal bounds when at most four distinct ages exceed any fixed cutoff. The same proof and prior apply to fractional Green observables.
+
+For q>=4, more than four independently diverging ages remain open.
+
+The proof and independent audit SHA-256 digests are `46d194d42411b1c04ea250ad6945a4df718c74611d95cf31828a1ea35eb3667f` and `7c5ad5c12822d2cb815dbab4e8337d8659439d7b5014457e171a1120cc4a8973`.
+
+## 追加锚（本行以下为增补区）
