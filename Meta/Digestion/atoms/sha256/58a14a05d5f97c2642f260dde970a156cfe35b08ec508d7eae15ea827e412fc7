@@ -1,0 +1,40 @@
+## 30. Complete quartic phase diagram for the second physical fixture
+
+This batch continues §§16–26, after the reserved §29. It determines the
+remaining quartic faces and extends exact finite-read attainment for that
+second fixture. The all-horizon result in §33 transfers Theory #1281,
+Theorem 27.1, to this fixture. It does not change the original-fixture
+statements in §§2–10 and 27–29 or any earlier theorem's stated scope.
+Write $Z$ for `ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION`.
+
+Use exactly $L=L_+$ in (18.1), $L_-=ULU$, $b=e_0$,
+$U=I-uu^\top/3$, $u=(0,1,-2,1)^\top$, and
+$h=(-3,0,1,2)=\sqrt{14}x^\top$. The native constraints remain
+$p\ge0$, $m=\mathbf1^\top p\in[m_0(T),1]$,
+$0\le\alpha_0\le m/20$, $0\le\alpha_1\le\epsilon m$,
+$|\alpha_2|\le m/20$, with $\epsilon=1/10000$. In particular,
+calibration widths remain coupled to their own endpoint masses.
+The record is
+
+$$
+Y(t)=b^\top e^{-tL_i}p+\alpha_0+\alpha_1t+\alpha_2t^2+e(t),
+\qquad X=x^\top p,\quad 0\le t\le T.
+$$
+
+The label, native parameters and complete Borel error curve
+$\|e\|_\infty\le\delta$ are fixed before the independent private seed;
+repeated ages read the same curve. Every causal-policy assertion includes
+arbitrary Borel ages, stopping and private randomization under a pathwise
+hard cap. Write $R_N$ for its minimax absolute risk and $R_\infty$ for the
+whole-record risk; a star multiplies risk by $\sqrt{14}$.
+For an ordered native pair $(i,j)$ put $Q_+=I$, $Q_-=U$,
+$z=Q_ip-Q_jv$, $D=\alpha-\beta$, and
+
+$$
+b_k=b^\top(-L)^k/k!,\qquad
+\ell_k=b_kz+D_k\ (k=0,1,2),\qquad \ell_k=b_kz\ (k\ge3).
+$$
+
+These are Taylor coefficients. Since $hU=h$, the starred target contrast
+is $h(p-v)=hz$. All four ordered components are retained.
+

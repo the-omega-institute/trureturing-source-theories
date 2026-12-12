@@ -2539,3 +2539,691 @@ nonnegative trajectory is required, §6 supplies a sufficiently small common
 drive amplitude.
 
 ## 追加锚（本行以下为增补区）
+
+## 30. Complete quartic phase diagram for the second physical fixture
+
+This batch continues §§16–26, after the reserved §29. It determines the
+remaining quartic faces and extends exact finite-read attainment for that
+second fixture. The all-horizon result in §33 transfers Theory #1281,
+Theorem 27.1, to this fixture. It does not change the original-fixture
+statements in §§2–10 and 27–29 or any earlier theorem's stated scope.
+Write $Z$ for `ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION`.
+
+Use exactly $L=L_+$ in (18.1), $L_-=ULU$, $b=e_0$,
+$U=I-uu^\top/3$, $u=(0,1,-2,1)^\top$, and
+$h=(-3,0,1,2)=\sqrt{14}x^\top$. The native constraints remain
+$p\ge0$, $m=\mathbf1^\top p\in[m_0(T),1]$,
+$0\le\alpha_0\le m/20$, $0\le\alpha_1\le\epsilon m$,
+$|\alpha_2|\le m/20$, with $\epsilon=1/10000$. In particular,
+calibration widths remain coupled to their own endpoint masses.
+The record is
+
+$$
+Y(t)=b^\top e^{-tL_i}p+\alpha_0+\alpha_1t+\alpha_2t^2+e(t),
+\qquad X=x^\top p,\quad 0\le t\le T.
+$$
+
+The label, native parameters and complete Borel error curve
+$\|e\|_\infty\le\delta$ are fixed before the independent private seed;
+repeated ages read the same curve. Every causal-policy assertion includes
+arbitrary Borel ages, stopping and private randomization under a pathwise
+hard cap. Write $R_N$ for its minimax absolute risk and $R_\infty$ for the
+whole-record risk; a star multiplies risk by $\sqrt{14}$.
+For an ordered native pair $(i,j)$ put $Q_+=I$, $Q_-=U$,
+$z=Q_ip-Q_jv$, $D=\alpha-\beta$, and
+
+$$
+b_k=b^\top(-L)^k/k!,\qquad
+\ell_k=b_kz+D_k\ (k=0,1,2),\qquad \ell_k=b_kz\ (k\ge3).
+$$
+
+These are Taylor coefficients. Since $hU=h$, the starred target contrast
+is $h(p-v)=hz$. All four ordered components are retained.
+
+**Theorem 30.1 (Full native quartic value and uniform leading risk).** Put
+
+$$
+\begin{gathered}
+A=573164707946037315623963,\quad
+H_{+1}=1146391813892147697399799,\quad
+H_{-1}=573192451925917341572087,\\
+H_{+2}=573206272006543370083337,\quad
+H_{-2}=1146405633972773725911049,\quad
+B_0=\frac{2009552547934699}{2009613929280000},\\
+V_{+1}(d)=\frac{2A+27150580811371378638848d}{H_{+1}},\qquad
+V_{-1}(d)=\frac{A+10086261699070683774976d}{H_{-1}},\\
+V_{+2}(d)=\frac{A+24042376525530705952768d}{H_{+2}},\qquad
+V_{-2}(d)=\frac{2A+41106695637831400816640d}{H_{-2}},\\
+V_0(d)=\frac{A+2209512817790683478753280000d}{1655295116284353581280000},\\
+d_2=\frac{2164184598595933436648951}{4419200735534879122391040000},\qquad
+d_*=\frac{2303346771004751875}{2326091195337374957568},\qquad
+d_4=\frac{4456982046460854859959799}{4419187765167952295362560000}.
+\end{gathered}
+$$
+
+For every $m_0\in[0,1]$ and every $d\ge0$, the maximum starred
+half-target on the native component union with
+$\ell_0=\ell_1=\ell_2=\ell_3=0$, $|\ell_4|\le256d$ is
+
+$$
+W(d)=\begin{cases}
+V_0(d),&0\le d\le d_2,\\
+V_{-2}(d),&d_2\le d\le d_*,\\
+V_{+1}(d),&d_*\le d\le d_4,\\
+B_0,&d\ge d_4.
+\end{cases}
+\tag{30.1}
+$$
+
+All junctions agree. For every $0<a<d_4$ there are $C_a,T_a>0$ such
+that for every $0<T<T_a$, $d\in[a,d_4]$, $m_0(T)\in[0,1]$ and
+integer $N\ge5$,
+
+$$
+|R_\infty^*(T,dT^4,m_0(T))-W(d)|\le C_aT,\qquad
+|R_N^*(T,dT^4,m_0(T))-W(d)|\le C_aT.
+\tag{30.2}
+$$
+
+Thus the assertion includes arbitrarily growing, shrinking, oscillating
+and exact-mass-one windows, even when they move concurrently with either
+transition. The nonzero $W(0)$ is a jet-LP endpoint, not the zero-error
+whole-record risk, which is zero by six exact reads.
+
+**Proof.** We give exact native primal and dual certificates. For
+$y=(p_0,p_1,p_2,p_3,v_0,v_1,v_2,v_3)^\top$, let
+$C_{ij}=(Q_i,-Q_j)$ and $m_p=(1,1,1,1,0,0,0,0)$,
+$m_v=(0,0,0,0,1,1,1,1)$. Define each affine chord by the invertible
+rational eight-equation system
+
+$$
+m_py=m_vy=1,\quad b_3C_{ij}y=0,\quad
+b_4C_{ij}y=-256d,\quad y_k=0\ (k\in Z_f),
+\tag{30.3}
+$$
+
+where the face data $(f,ij,Z_f)$ are
+
+$$
+(+1,++,(1,4,6,7)),\quad(-1,--,(1,2,4,7)),\quad
+(+2,++,(0,1,6,7)),\quad(-2,--,(0,1,2,7)).
+$$
+
+This specifies the exact physical endpoints without expanded coordinate
+lists. Set $D_k=-b_kC_{ij}y$ for $k=0,1,2$, and realize the gains by
+
+$$
+\alpha_0,\beta_0=\frac1{40}\pm\frac{D_0}2,\qquad
+\alpha_1,\beta_1=\frac\epsilon2\pm\frac{D_1}2,\qquad
+\alpha_2,\beta_2=\pm\frac{D_2}2.
+\tag{30.4}
+$$
+
+The $+1,+2,-2$ chords are nonnegative and satisfy
+$|D_0|<1/20$, $|D_2|<1/10$, $|D_1|\le\epsilon$ respectively on
+$[d_*,d_4]$, $[d_{2+},d_*]$, $[d_2,d_*]$, where
+
+$$
+d_{2+}=\frac{1082088844277810211196663}{2209603610359171267952640000}
+<d_2.
+$$
+
+Their nonprescribed coordinates and slope reserves are strict on the
+open intervals. The $-1$ chord has these properties only on
+$[d_*,d_{4-}]$, where
+
+$$
+d_{4-}=\frac{318355366887181560407441}{315655805713177777274880000}
+<d_4,\qquad
+\frac{48(4603313833317175918592d_{4-}-3448531492259069961)}{H_{-1}}
+=\epsilon.
+$$
+
+Its dual bound below remains valid beyond this physical endpoint. No
+plus-label slope reserve is transferred to that minus chord. Substitution
+in (30.3) gives half-target $V_f(d)$ for all four faces. All reserves
+follow by rational inequalities at the endpoints of these affine chords.
+
+For each same-label face let $r_f=A/(2H_f)$. The complete native dual is
+
+$$
+\frac h2-a_{3f}b_3Q_i-a_{4f}b_4Q_i=r_fw_f,
+\tag{30.5}
+$$
+
+with exact tuples $(w_f,H_fa_{3f},H_fa_{4f})$
+
+$$
+\begin{aligned}
++1:&\ ((1,-3,1,1),-366375394087106772992,-106056956294419447808),\\
+-1:&\ ((1,-1,-1,1),-38750641921122631680,-39399459761994858496),\\
++2:&\ ((-1,-1,1,1),-616498862410845650944,-93915533302854320128),\\
+-2:&\ ((-1,-1,-1,3),-944123614576829792256,-160573029835278909440).
+\end{aligned}
+$$
+
+Both coefficients in each row are negative. The high/low support groups
+are respectively $(\{0,2,3\},\{1\})$, $(\{0,3\},\{1,2\})$,
+$(\{2,3\},\{0,1\})$, $(\{3\},\{0,1,2\})$; every omitted vertex
+has a strict coefficient gap. Since $\max w_f>0>\min w_f$, both native
+supports are attained at mass one for every lower mass bound. There is
+no gain residual. Thus the half-target is at most
+$r_f(\max w_f-\min w_f)+256|a_{4f}|d=V_f(d)$ independently of primal
+feasibility. This uses the full native mass geometry.
+
+Put $P=2303346771004751875$, $Q=2326091195337374957568$. Direct subtraction
+gives the two exact switch certificates
+
+$$
+\begin{aligned}
+V_{+1}-V_{-1}
+&=\frac{3A(Qd-P)}{657103134672640049045617226107160603776817810513},\\
+V_{+2}-V_{-2}
+&=\frac{3A(Qd-P)}{657126899656831533257728635632631624691379090513}.
+\end{aligned}
+\tag{30.6}
+$$
+
+The denominators are positive. Hence minus dominates immediately below
+$d_*$ and plus immediately above it in the leading jet LP. The relevant
+vertex-zero coordinate in (30.3) vanishes there. The earlier $d_{\rm mix}$
+was a sufficient dominance bound, not this switch. Equation (30.6) does
+not locate the crossing at positive time.
+
+For the remaining slope face define a common-coordinate temperature
+contrast $z(d)$ by
+
+$$
+\mathbf1^\top z=0,\quad b_1z=\epsilon,\quad b_3z=0,\quad b_4z=-256d.
+\tag{30.7}
+$$
+
+Its native minus contrast $n=Uz$ has $n_0,n_1,n_2<0<n_3\le1$ on
+$[0,d_2]$, with $n_3=1$ only at $d_2$. Taking componentwise positive
+and negative parts, the exact realization is
+
+$$
+p=n^++(1-n_3)\mathbf1/4,\qquad
+v=n^-+(1-n_3)\mathbf1/4.
+\tag{30.8}
+$$
+
+Both masses are one and all eight coordinates are positive if $d<d_2$.
+Use $D_1=-\epsilon$, $\alpha_1=0$, $\beta_1=\epsilon$ and (30.4)'s
+interior offset/quadratic splitting; rational endpoint substitution gives
+$|D_0|<1/20$, $|D_2|<1/10$ on the closed interval. The common-coordinate
+identity is
+
+$$
+\begin{gathered}
+\frac h2=\gamma_1b_1+\gamma_3b_3+\gamma_4b_4,\\
+\gamma_1=\frac{A}{165529511628435358128}>0,\quad
+\gamma_3=-\frac{71411222521191989248}{1149510497419689987},\quad
+\gamma_4=-\frac{17981061342697619456}{3448531492259069961}<0.
+\end{gathered}
+\tag{30.9}
+$$
+
+On the lower-jet kernel $hz/2=-\gamma_1D_1+\gamma_4\ell_4$.
+For every ordered component, the actual boxes give
+$D_1\ge-\epsilon m_v\ge-\epsilon$. Therefore (30.9) bounds the entire
+union by $\gamma_1\epsilon+256|\gamma_4|d=V_0(d)$, attained by (30.7)–(30.8).
+It remains valid when labels tie and needs no component separation.
+
+For the mixed components, the inherited support certificates (20.1) at
+$c=0$ give the exact half-target bounds
+
+$$
+B_{+-}(0)=\frac{1339705814174699}{2009613929280000}<\frac7{10},\qquad
+B_{-+}(0)=\frac{53589755728487}{80377243353600}<\frac7{10}.
+$$
+
+These follow from the native spatial and coupled slope supports of
+(20.2), not enlarged independent gain boxes. Rational comparison gives
+$V_{-2}(d_2)>7/10$ and $V_{+1}(d_*)>7/10$. On $[d_2,d_*]$, (30.5)
+for $-2$ and $+2$, together with (30.6), bounds every component by the
+attained $V_{-2}$; on $[d_*,d_4]$ use $+1$ and $-1$. Below $d_2$ use
+(30.9). All junction identities hold by substitution. The plateau is
+Theorem 24.1: its upper bound uses the largest window and its lower
+pair has mass one. This proves (30.1).
+
+For (30.2), at the five fixed quartic Chebyshev ages, interpolation of a
+compatible chord and the uniformly bounded fifth heat remainder gives
+$\ell_j=O(T^{4-j})$ for $j<4$ and $|\ell_4|\le256d+O(T)$.
+Apply the appropriate certificate above, using (30.6), (30.9) and the
+mixed bounds for competitors. This proves an upper bound $W(d)+C_aT$
+through both ties. The finite-data compatible-target midpoint is Borel:
+compact native parameter sets give a closed feasible data set and
+semicontinuous extrema; extend it arbitrarily off that set.
+
+For the matching lower bound, start with the relevant mass-one pair
+(30.3) or (30.8), and contract both complete parameters by $A_0T$ toward
+a uniform mass-one relative-interior anchor. The zero-mass six-jet
+inverse of $Z$, §38, prescribes the four lower jets of the signed quartic
+Chebyshev polynomial while preserving jets four and five. The correction
+costs $O(T)$. A sufficiently large fixed $A_0$ supplies native slack and,
+because $d\ge a>0$, an $O(T^5)$ strict band margin absorbing the fifth
+remainder. The resulting half-target loses only $O(T)$, uniformly over
+the finitely many closed branches. Opposite complete analytic half-contrast
+errors give identical whole records before the seed. Their target half-gap
+bounds every procedure, including randomized ones. Upper bounds hold on
+$[0,1]$ and lower pairs have mass one, proving the stated uniformity. No
+infinite-data measurability interchange is used.
+
+## 31. Exact five-read continuation on all three open quartic phases
+
+**Theorem 31.1 (Unknown-label attainment and minimum hard cap).** For every
+compact $J$ contained in any one of $(0,d_2)$, $(d_2,d_*)$, $(d_*,d_4)$,
+there is $T_0(J)>0$ such that for all $d\in J$, $0<T<T_0(J)$ and every
+$m_0(T)\in[0,1]$, five deterministic ages in $[0,T]$, depending only on $(T,d)$ and fixed
+before seeing data, attain $R_\infty(T,dT^4,m_0(T))$. Every cap $N\ge5$ has that exact
+value, and five is the minimum hard cap for sufficiently small $T$.
+The attaining components are respectively minus slope, minus second,
+and plus first. On the slope phase one affine dual estimator serves both
+labels, even if components tie. No five-read assertion is made at the
+three phase boundaries themselves.
+
+**Proof.** Here is an exact implicit design and its native estimator.
+In common coordinates the five tangent signals come from the temperature
+directions and calibration directions
+
+$$
+\begin{aligned}
++1:&\ e_0-e_3,\ e_2-e_3;\quad 1,t,t^2,\\
+-2:&\ U(e_1-e_0),\ U(e_1-e_2);\quad 1,t,t^2,\\
+\mathrm{slope}:&\ e_0-e_3,\ e_1-e_3,\ e_2-e_3;\quad 1,t^2.
+\end{aligned}
+$$
+
+All temperature directions have zero mass. The affine bases are
+$e_3-e_1$, $U(e_3-e_1)$ with zero gains, and zero temperature with fixed
+$D_1=-\epsilon$, respectively. The lower-five-jet determinants in the
+orders displayed are
+
+$$
+-\frac{H_{+1}}{108086391056891904},\qquad
+\frac{H_{-2}}{108086391056891904},\qquad
+\frac{3448531492259069961}{1125899906842624}.
+\tag{31.1}
+$$
+
+Let $H_j(t)$, $0\le j\le4$, be the unique tangent signals whose first
+five Taylor coefficients are the standard basis, and $g_b$ the unique
+signal in the affine span with those five coefficients zero. Thus
+$H_j(t)=t^j+O(t^5)$ and $g_b(t)=O(t^5)$. Set
+
+$$
+G_j(T,s)=T^{-j}H_j(Ts),\qquad
+F(T,d,s)=\frac{g_b(Ts)}{2dT^4}+\sum_{j=0}^4q_jG_j(T,s).
+\tag{31.2}
+$$
+
+The contact equations prescribe values $(-1,1,-1,1,-1)$ at
+$0,s_1,s_2,s_3,1$, and $\partial_sF=0$ at the three interior nodes.
+At $T=0$ their solution is
+
+$$
+F=-C_4(2s-1)=-1+32s-160s^2+256s^3-128s^4,\quad
+(s_1,s_2,s_3)=\left(\frac{1-1/\sqrt2}{2},\frac12,
+\frac{1+1/\sqrt2}{2}\right).
+$$
+
+The eight-equation Jacobian has a Vandermonde value block, zero
+value/node block and derivative/node diagonal $(-128,64,-128)$; its
+exact determinant is $256\sqrt2$. Uniform implicit continuation on $J$
+gives $q-q^0,s-s^0=O(T)$. Uniform $C^2$ control makes $\partial_sF$
+nonzero away from the three node neighborhoods and strictly monotone
+inside each. These are its only three interior zeros. Consequently
+$|F|\le1$ on the entire interval, rather than merely at the contacts.
+
+The actual chord is
+
+$$
+g_T(t)=g_b(t)+2d\sum_{j=0}^4T^{4-j}q_jH_j(t),
+\qquad t_i=Ts_i\in[0,T].
+\tag{31.3}
+$$
+
+Its lower-five-jet vector is $(0,0,0,0,-256d)+O(T)$.
+For $+1,-2$, the endpoint supports, zeros and masses in (30.3) persist;
+the strict reserves on $J$ make the continued endpoints physical. For
+the slope chart, the sign pattern of (30.7) persists with $n_3<1$
+uniformly, so (30.8) gives positive mass-one endpoints. Its fixed slope
+bounds remain exact and other gains interior. Errors $-g_T/2,+g_T/2$
+are admissible analytic complete curves fixed before the seed. They
+produce the same whole record and the continued target half-gap is a
+lower bound for every allowed policy.
+
+For the upper bound, let $a_j$ be the full starred target of the
+temperature part of $H_j$. The unique sample weights satisfy
+
+$$
+\sum_{i=0}^4\nu_iH_j(Ts_i)=a_j\quad(0\le j\le4),\qquad
+T^4\nu\longrightarrow a_4(16,-32,32,-32,16),\quad
+\|\nu\|_1=O(T^{-4}).
+\tag{31.4}
+$$
+
+Here $a_4<0$, so each weight has its contact's sign. Write the full
+common-coordinate residual target row as
+$(\rho_T,-\mu_0,-\mu_1,-\mu_2)$ after subtracting the sample functional.
+For any complete parameter, removing its first five jets with the $H_j$
+leaves $O(t^5)$. Applying the weights makes this $O(T)$ uniformly over
+the full native set, so the residual converges to twice (30.5) or (30.9).
+
+On $+1,-2$, all three calibrations are tangent and
+$\mu_0=\mu_1=\mu_2=0$ exactly. The two spatial tangent equalities and
+$\rho_T\mathbf1=0$ force the appropriate native spatial row to equal
+$r_Tw_f$ exactly, with $r_T=2r_f+O(T)>0$. Its full native range is
+$[r_T\min w_f,r_T\max w_f]$ for every mass window. Thus the affine
+known-label estimator and its exact starred radius are
+
+$$
+\widehat X_f=\frac{\sum_i\nu_iY(Ts_i)+r_T(\max w_f+\min w_f)/2}{\sqrt{14}},
+\qquad
+r_f^*(T,d)=\delta\|\nu\|_1+\frac{r_T(\max w_f-\min w_f)}2.
+\tag{31.5}
+$$
+
+Support equality and the weight signs identify this radius with
+$h(p_T-v_T)/2$, the whole-record lower bound.
+
+On the slope chart all zero-mass temperature directions are tangent,
+$\mu_0=\mu_2=0$ exactly, and $\rho_T$ is constant with zero sum, hence
+zero. This holds in both labels. Also $\mu_1=2\gamma_1+O(T)>0$.
+The actual coupled box gives residual range $[-\epsilon\mu_1,0]$;
+both extremes are attained at mass one. The single estimator serving
+every label is therefore
+
+$$
+\widehat X_0=\frac{\sum_i\nu_iY(Ts_i)-\epsilon\mu_1/2}{\sqrt{14}},
+\qquad
+r_0^*(T,d)=\delta\|\nu\|_1+\frac{\epsilon\mu_1}2
+=\frac{h(p_T-v_T)}2.
+\tag{31.6}
+$$
+
+For $+1$, interpolation at these same five ages applies the $-1$
+certificate to give competing $--$ half-gap $V_{-1}(d)+O(T)$.
+Equation (30.6) gives a uniform strict gap on $J\subset(d_*,d_4)$;
+the mixed bounds stay below $7/10+O(T)$. The compatible-range midpoint
+over both native labels consequently has exactly (31.5)'s radius.
+For $-2$ use $+2$, the second identity in (30.6), and the same mixed
+bounds on $J\subset(d_2,d_*)$. Compactness again makes this midpoint
+Borel. The label-specific affine estimator (31.5) itself is not asserted
+to serve both labels. On the slope face (31.6) already proves the union
+upper bound without a strict gap.
+
+Every upper bound holds on $[0,1]$ and every lower pair has mass one,
+proving uniformity for all moving windows. Finally the inherited
+pre-seed physical-prior bound (24.3) gives
+$R_4^*\ge B_0-C\sqrt T$ against arbitrary randomized, clustered,
+repeated and stopped causal queries. On each stated compact $J$,
+$W(d)$ is uniformly strictly below $B_0$, whereas the exact radius
+above is $W(d)+O(T)$. Thus $R_4>R_5$ for small $T$.
+This cap lower bound relies on those inherited physical priors; contact
+counting alone would not prove it.
+
+## 32. Uniform singular continuation toward the quintic scale
+
+**Theorem 32.1 (Five reads and the next time coefficient).** For every
+$0<\bar d<d_2$ there exist $T_0,\eta_0>0$ such that exact unknown-label
+five-read attainment, the same exact value for every cap $N\ge5$, and
+minimum hard cap five hold uniformly for every moving $m_0(T)\in[0,1]$ on
+
+$$
+0<T<T_0,\qquad 0<d=\delta/T^4\le\bar d,\qquad \eta=T/d\le\eta_0.
+\tag{32.1}
+$$
+
+The exact unstarred radius $r_5=R_5=R_\infty$ satisfies
+
+$$
+\sqrt{14}\,r_5(T,d)=V_0(d)+K_5T+O(dT+T^2/d),\qquad
+K_5=\frac{73486349869160416903168}{19427061449406873616875}>0.
+\tag{32.2}
+$$
+
+In particular, along every regime $T^5\ll\delta\ll T^4$,
+
+$$
+R_\infty^*=\gamma_1\epsilon+256|\gamma_4|\frac\delta{T^4}
++K_5T+o(T),
+\tag{32.3}
+$$
+
+with exact five-read attainment and minimum hard cap five. This does not
+include $d=0$ or the fixed-ratio quintic transition. The inherited
+strictly subcritical quintic range still requires six reads.
+
+**Proof.** In the slope chart the first five jets of $g_b$ vanish, and
+
+$$
+k_5=\ell_5(g_b)=\frac{1147790301823959049}{3955342753382400000}>0.
+$$
+
+Replace the forcing in (31.2) by
+$\eta[g_b(Ts)/T^5]/2$, which is smooth in independent $(T,\eta)$ at
+$(0,0)$. The same nonsingular contact equations give
+$q-q^0,s-s^0=O(T+\eta)$. The unnormalized native perturbation in (31.3)
+is $O(dT+d\eta)=O(T)$ because $d\eta=T$. The entire closed interval
+$[0,\bar d]$ has uniform native reserves in (30.8) and in the free gains.
+Thus the continued pair stays physical as $d\downarrow0$. At the
+separated nearby ages, $\|\nu\|_1=O(T^{-4})$; the full-space residual
+remains $O(T)$, with $\mu_1=2\gamma_1+O(T)>0$ and exactly zero spatial
+residual. Equation (31.6), the identical-whole-record pair and (24.3)
+prove (32.1), including the minimum cap.
+
+For the coefficient, put $h_{54}=\ell_5(H_4)$. First-order forcing is
+$v s^5$ with $v=k_5\eta/2-128h_{54}T$. The monic polynomial $P_5$
+vanishing at the five limiting contacts has $s^4$ coefficient $-5/2$.
+Interior contact motion contributes zero in the linearized value equations
+because those contacts are stationary. Interpolating $s^5-P_5$ therefore
+gives
+
+$$
+q_4=-128-\frac52v+O((T+\eta)^2)
+=-128-\frac54k_5\eta+320h_{54}T+O((T+\eta)^2).
+$$
+
+The exact starred half-target is
+
+$$
+\gamma_1\epsilon+d(a_1T^3q_1+a_3Tq_3+a_4q_4),\qquad
+(a_1,a_3,a_4)=2(\gamma_1,\gamma_3,\gamma_4).
+$$
+
+Its leading part is $V_0(d)$. The remaining singular first-order term is
+$-5a_4k_5d\eta/4=K_5T$, since
+$K_5=-5\gamma_4k_5/2$. Other first-order terms are $O(dT)$ and the
+quadratic remainder is $O(T^2/d)$ uniformly on (32.1), proving (32.2).
+When $d\to0$ and $T/d\to0$, both errors are $o(T)$, proving (32.3).
+
+## 33. Transfer of the all-horizon finite-read theorem to the second fixture
+
+**Theorem 33.1 (Eighteen-age guarantee, including ties).** For the entire
+native experiment of §§16–26, every $T>0$, $\delta>0$ and
+$m_0\in[0,1]$ admit a deterministic fixed design of at most eighteen
+actual ages in $[0,T]$ attaining the unknown-label whole-record minimax
+value. A known label needs at most six ages. At $\delta=0$, any six
+distinct ages in $[0,T]$ suffice for exact recovery even with unknown
+label. These statements apply at each $T$ to arbitrary moving windows,
+without regular-face or small-time assumptions. Eighteen is an upper
+bound, not a minimum. In particular finite attainment holds at $d_2,d_*$,
+$d_4$ and their positive-time boundary layers, without asserting that
+five ages suffice there or specifying any positive-time transition curve.
+
+**Proof.** This is the transfer of Theory #1281, Theorem 27.1, from its
+original §2 graph and gain fixture to the distinct second fixture, rather
+than a new general eighteen-read principle. We check the required signal
+space and native cones here.
+
+The shared space from $Z$, (38.5)–(38.6), is
+
+$$
+\mathcal S=\operatorname{span}\{1,t,t^2,e^{-\lambda_1t},
+e^{-\lambda_2t},e^{-\lambda_3t}\},\qquad \dim\mathcal S=6,
+$$
+
+with distinct positive physical rates. On zero-mass temperature directions
+$e_0-e_3,e_1-e_3,e_2-e_3$ followed by calibration directions $1,t,t^2$,
+the first-six-jet determinant for the literal (18.1) matrix is
+
+$$
+\det J_6=\frac{1229684860946055183924101093}{138350580552821637120}\ne0.
+$$
+
+Constants plus these zero-mass directions cover all parameters; a constant
+temperature can be canceled by an offset and has zero target. Thus six
+zero jets force zero centered temperature and zero target. Consequently
+$\Lambda(g)=hz$ is a well-defined common functional on $\mathcal S$,
+independent of native label. Each ordered component has a compact convex
+signal polytope $K_{ij}$ with zero in its interior in $\mathcal S$:
+use the six-jet inverse at a common native relative-interior anchor, with
+mass one if the window is exactly one. This verifies the physical
+hypotheses of the transferred argument.
+
+For a component maximize $\Lambda(g)$ over
+$K_{ij}\cap\{\|g\|_{[0,T]}\le2\delta\}$ and let $g_{ij}$ be an optimizer.
+It is nonconstant: constants have zero target, whereas interiority at
+zero supplies a small strictly feasible signal with positive target.
+Both convex constraints have a common strict interior point. In this
+six-dimensional space the normal-cone sum rule gives
+
+$$
+\Lambda=n+\sum_{t\in C_{ij}}u_t\operatorname{sign}(g_{ij}(t))\,
+\operatorname{ev}_t,\qquad
+n\in N_{K_{ij}}(g_{ij}),\quad u_t\ge0,\qquad
+C_{ij}=\{t:|g_{ij}(t)|=2\delta\}.
+\tag{33.1}
+$$
+
+Indeed the interval-norm ball is the intersection of signed evaluation
+half-spaces; its normal cone is generated by the active signed evaluations.
+The active set is compact and a strict inward direction makes this cone
+closed; separation proves the identity. If the optimizer is interior to
+the norm ball the sum is empty. This uses finite-dimensional separation,
+not infinite-dimensional dual attainment.
+
+A nonconstant $g\in\mathcal S$ has derivative in the five-dimensional
+extended Chebyshev space spanned by $1,t,e^{-\lambda_1t},
+e^{-\lambda_2t},e^{-\lambda_3t}$. A nonzero member has at most four
+zeros counting multiplicities. To see the zero bound directly, induct on
+the number of real exponential roots, allowing the repeated zero root:
+divide by a positive exponential and differentiate to remove one root,
+then apply Rolle with multiplicities. Every interior contact is a zero
+of $g'$. Hence $C_{ij}$ has at most four interior ages and the two
+possible endpoints. For any $f\in K_{ij}$ satisfying the band just at
+these contacts, (33.1) gives
+
+$$
+\Lambda(f)\le h_{K_{ij}}(n)+2\delta\sum_tu_t=\Lambda(g_{ij}).
+$$
+
+Thus at most six ages preserve that component's continuum optimum.
+Take the union of the four component designs. Shared endpoints give at
+most $4\cdot4+2=18$ ages, and each component's finite-data maximum
+half-gap equals its continuum maximum half-gap. Their union's maximum is
+the maximum of these four values. The Borel compatible-target midpoint
+attains that radius. A maximizing continuum pair, with opposite analytic
+half-contrast errors fixed before the seed, has identical whole records
+and supplies the matching lower bound for every causal or whole-record
+procedure with private randomness. Tied components and singular native
+faces are included. The unknown-label sets are kept as a union; taking
+their convex hull before imposing the band is not justified.
+
+At zero noise the same extended Chebyshev bound makes any six distinct
+evaluations unisolvent in $\mathcal S$. Equal six readings therefore give
+identical signals and common target, so a finite-data Borel estimator
+recovers it. For a known label only its one component is needed.
+
+The argument also gives an implicit finite optimization: optimize over
+each compact six-dimensional polytope with the norm tested at $0,T$ and
+the at most four interior roots of $g'$, then use an optimizer's contacts.
+It does not provide elementary positive-time phase formulas or numerical
+certificates for them.
+
+## 34. Provenance, exact replay and formalization scope of this batch
+
+The author proof and separate independent Codex CLI audit are the supplied
+`quartic/proof.txt` and `quartic/audit.txt`, at Theory pin
+`68c58f89f8ff752eed829672d93f76b2945c5a8a`. This preparation used the
+`theory-volume-template` skill to edit that supplied research into an
+append; it was not another independent mathematical audit. The author
+and audit were separate Codex workers, not asserted to be different model
+families or Pro/sshx seats. The audit was serial to the author proof and
+approved the stated mathematical scope, with the attribution correction
+now explicit in §33. It independently replayed the rational calculations
+without their writing entry points, checked native formulas and dual rows,
+and reran all five 160-digit finite-time diagnostics. Preparation checked
+the standard-library exact replay separately.
+
+The mathematical status is ordinary repository-derived proof. The
+all-scale jet framework and six-jet right inverse remain attributed to
+$Z$, §§28–29 and 38–40; the passive lift to its existing sources; the
+saturation and pre-seed cap-four prior to §§23–24; the exposed-face
+continuation method to §17; and the all-horizon finite-read principle to
+Theory #1281, Theorem 27.1. The new content is the complete explicit
+second-fixture quartic formula, its native label switch and remaining
+faces, their finite-time and singular five-read continuation, and the
+verification of the all-horizon principle's hypotheses for this fixture.
+No external-literature priority claim is made.
+
+For portable finite algebra checking, the sole required input is the
+companion `portable_replay.py`; run `python3 -B portable_replay.py`.
+It uses only Python's standard library, with exact rational arithmetic and
+exact arithmetic in $\mathbb Q(\sqrt2)$, and has no source, network or
+file input/output. It reconstructs (18.1), all four affine endpoint
+systems, physical reserves and omitted-vertex gaps, the native duals,
+phase identities, mixed supports, six-jet inverse and target, tangent
+determinants, contact Jacobian, extraction weights and $K_5$. The analytic
+proofs above, rather than that finite replay, establish uniform implicit
+existence, whole-interval norms and minimax/cap statements. The supplied
+`verification.json` records the original exact checks; its author checker
+uses SymPy and is not needed for this portable replay.
+
+The separate supplied `finite-verification.json` records five 160-digit
+mpmath diagnostics: a plus instance below the prior sufficient
+$d_{\rm mix}$, a minus-second instance, a slope instance and two singular
+$d=\sqrt T$ instances. The independent audit reran them, including direct
+matrix-exponential contact checks. They are diagnostics, not interval
+enclosures, numerical $T_0$ bounds or substitutes for whole-interval proof.
+Neither those numerical outputs nor exploratory LP scripts are duplicated
+in this append or required for the exact standard-library replay.
+
+For the same owner-approved continuation associated with Requests #1246,
+the additional proposed formalization targets are Theorem 30.1, including
+the full coupled native LP, all four ordered components, exact thresholds,
+leading-only switch and arbitrary-window quantifiers in (30.1)–(30.2);
+Theorem 31.1, including exact finite-time contact existence, native support
+identities and Borel union midpoint, uniform attainment on all three open
+phases and the inherited randomized/stopped cap-four separation;
+Theorem 32.1, including the two-parameter domain, uniform physical
+realization, exact $K_5$, remainder and strict intermediate-scale
+quantifiers; and Theorem 33.1, including well-defined common target,
+component normal cones, extended Chebyshev contact bound, finite Borel
+midpoint, pre-seed masking and zero-noise unisolvence for the second
+fixture. These are proposed targets, not existing coverage or Lean/kernel
+verification claims. The earlier targets in §26 remain attributed there.
+
+Both literal Laplacians are symmetric conservative connected graph
+Laplacians with strictly negative off-diagonals, and $U$ fixes the port,
+constant vector and target; $U$ is not a positive map. The accepted fixed
+small positive metric-graph lift $E_i$ is positive, mass-preserving and
+has actual tip-zero trace $e^{-tL_i}p$. It therefore transfers every
+construction here with the same ages, native gains, errors, targets and
+transcripts. This is passive diffusion with zero applied injection; the
+previously established common balanced drive may also be subtracted.
+No signed native temperature, positive-reflection assumption, replacement
+by a driven-current observation or extrapolated age is used.
+
+The exact positive-time locations and minimum budgets in the boundary
+layers at $d_2,d_*,d_4$ remain open here; §33 supplies an upper cap of
+eighteen there, not minimum eighteen or boundary five-read attainment.
+The construction of §32 excludes zero ratio and the fixed-ratio quintic
+transition. Other graph/gain fixtures and active mass-boundary phases are
+not settled: mass-one extremizers explain the uniform moving-window
+values here, rather than a new active mass switch. No build, formalization,
+repository publication or formal acceptance is claimed by this batch.
+
+## 追加锚（本行以下为增补区）
