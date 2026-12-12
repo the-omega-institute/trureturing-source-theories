@@ -1,0 +1,8 @@
+**corollary 97.2 (uniform matching at every fixed exponential rate).** For every fixed finite $B>0$, there are $c_B,C_B,\epsilon_B>0$ such that for every $0<\epsilon<\epsilon_B$ and every $\sigma\ge e^{-B/\epsilon}$,
+
+$$
+c_B\bigl[\epsilon^D+\min\{\epsilon,\sigma\}\bigr]\le\mathcal R(\epsilon,\sigma)\le C_B\bigl[\epsilon^D+\min\{\epsilon,\sigma\}\bigr].
+$$
+
+Proof. For $\epsilon\le1$, $\ell\le B/\epsilon$, so $h\ge\epsilon\min\{1,aS/(B+1)\}$. Apply theorem 97.1. Constants may depend on $B$; no uniformity as $B\to\infty$ is claimed. This covers algebraic, subexponential and every fixed-rate exponential noise scale, retaining the crossover $\sigma\asymp\epsilon^D$ and saturation at $\sigma\ge\epsilon$. $\square$
+

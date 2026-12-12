@@ -1,0 +1,40 @@
+**theorem 97.1 (positive-noise arbitrary-age bounds).** Fix $q\ge2$, $m=2q-2$ and $D=2m+1=4q-3$. Let $S>0$ be a fixed cutoff admitted by the common-prior exact-data theorem 91.1. There are $c,C,\epsilon_0>0$, depending only on the fixed physical data, $q,a,S$, such that for $0<\epsilon<\epsilon_0$ and every $\sigma>0$, putting
+
+$$
+h=\min\left\{\epsilon,\frac{aS}{1+\max\{0,\log(1/\sigma)\}}\right\},
+$$
+
+one has
+
+$$
+c\bigl[h^D+\min\{\epsilon,\sigma\}\bigr]\le\mathcal R(\epsilon,\sigma)\le C\bigl[\epsilon^D+\min\{\epsilon,\sigma\}\bigr].
+$$
+
+Moreover, for every fixed $K>0$ there are positive constants $c_K,C_K,\epsilon_K$ such that, uniformly for $0<\epsilon<\epsilon_K$ and $\sigma\ge K e^{-aS/\epsilon}$,
+
+$$
+c_K\bigl[\epsilon^D+\min\{\epsilon,\sigma\}\bigr]\le\mathcal R(\epsilon,\sigma)\le C_K\bigl[\epsilon^D+\min\{\epsilon,\sigma\}\bigr].
+$$
+
+Proof. First prove the structural lower bound in the latter range. Fix any policy and estimator; pad early stopping with ignored reads at a fixed early age. Use the physical prior $\Pi_\epsilon$ of theorem 91.1, independent of policy and seed. Compare the actual experiment $P_\mu$ with a reference $Q_\mu$ running the same policy and seed: at an early age $\epsilon t\le S$ retain the actual mean, and at a late age $t>S/\epsilon$ replace it by $B_0(t)$. Every covariance remains $\sigma^2 I$. At the same seed and observed history both experiments choose the same next age, even for discontinuous policies. Their joint density ratio is therefore the product of conditional Gaussian ratios; early factors equal one. In the reference generative representation the increments $Z_j$ are independent standard Gaussians. A late factor is
+
+$$
+\exp\left(\langle u_j,Z_j\rangle_F-\tfrac12\|u_j\|_F^2\right),\qquad u_j=\frac{Vf_\mu(t_j)}{\sigma},\qquad \|u_j\|_F\le L:=\frac{\|V\|_F}{K},
+$$
+
+because $f_\mu(t)\le e^{-at}$. On $E=\{\|Z_j\|_F\le1\text{ for all }j\le m\}$ the ratio is at least $\eta=\exp[-m(L+L^2/2)]$. In this generative representation $p_E=Q_\mu(E)>0$ depends only on $m$ and matrix dimension, independently of $\mu$, policy, $\epsilon$ and $\sigma$.
+
+Conditioned on $E$, the reference is a valid randomized simulation using at most $m$ early exact reads. Presample the private seed and truncated Gaussian increments independently of $\mu$. At an internally selected early age, query the exact heat matrix and add its presampled increment; at a late age supply $B_0(t)+\sigma Z_j$ without an oracle call. Subsequent real queries remain measurable functions of this enlarged seed and earlier exact answers, and all satisfy $\epsilon t\le S$. Theorem 91.1 gives conditional integrated risk at least $c_0\epsilon^D$. Apply the likelihood lower bound separately for each $\mu$ and then integrate:
+
+$$
+\int\mathbb E_{P_\mu}|\widehat Q-Q_\mu|\,d\Pi_\epsilon(\mu)\ge\eta\int\mathbb E_{Q_\mu}\bigl[|\widehat Q-Q_\mu|\mathbf1_E\bigr]\,d\Pi_\epsilon(\mu)\ge\eta p_Ec_0\epsilon^D.
+$$
+
+The transcript representation of $E$ may depend on $\mu$; the comparison is pointwise in $\mu$, while its generative seed law is independent of the input. No independence of the selected late ages is assumed. Equality $\epsilon t=S$ is early, and equality at the positive noise threshold is included.
+
+The separate noise test is uniform over all ages. Translate a fixed interior positive node law by $\delta=c_1\min\{\epsilon,\sigma\}$, with $c_1>0$ small, keeping both laws in $[a,a+\epsilon]$ before the seed is drawn. Their $Q$ separation is at least $\delta/(a+\epsilon)^2$, while their raw heat separation is at most $\|V\|_F\delta/(ea)$ at every $t>0$. The conditional Gaussian KL chain bound is at most $m\|V\|_F^2\delta^2/(2e^2a^2\sigma^2)$. Choose $c_1$ to make it at most $1/8$; Pinsker and the two-point absolute-loss test give $c\min\{\epsilon,\sigma\}$. Combining the two lower bounds by $\max(x,y)\ge(x+y)/2$ proves the threshold-range lower bound.
+
+For the upper bound, project raw readings onto $V$ after subtracting $B_0(t)$ and use II §88's tuned bounded-age Radau estimator. Its physical-reading coefficients $b_j e^{at_j}$ are uniformly bounded, so its expected error is at most $C(\epsilon^D+\sigma)$. When $\sigma>\epsilon$, instead use the no-query midpoint of $[1/(a+\epsilon),1/a]$, with error $O(\epsilon)$. This proves the upper bound for every $\sigma\ge0$; it asserts existence of these designs, not an upper bound for every policy.
+
+For arbitrary positive $\sigma$, the width-$h$ family is a subclass of the width-$\epsilon$ family in the same fixed frame: replace each physical normalized offset $u_j$ by $(h/\epsilon)u_j$. Known stationary and inactive terms and the baseline $aP_0$ are unchanged. Writing $\ell=\max\{0,\log(1/\sigma)\}$ gives $aS/h\ge1+\ell$ and hence $e^{-aS/h}\le e^{-1-\ell}\le\sigma$. Apply the proved threshold bound with width $h$ and $K=1$ to obtain $c h^D$, with constants uniform in $h$. Combine this with the full-width translation test, which supplies $c\min\{\epsilon,\sigma\}$ rather than merely $c\min\{h,\sigma\}$. This proves the first display. The subinterval prior may depend on the known $\epsilon,\sigma$ and remains independent of policy and seed. $\square$
+
