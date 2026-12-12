@@ -1,0 +1,24 @@
+The update by an arbitrary fixed legal word is 1-Lipschitz in the
+sup norm on the finite Bob rows: apply monotonicity and common
+scalar translation to the two componentwise bounds on those rows.
+Thus any fixed virtual strip row with center zero differs from the
+true free-start score over that word by at most R/2. For prescribed
+Bob start, replace only the first edge of a free-start minimizing Bob
+walk by the edge from the prescribed vertex to the same destination.
+All such edges are legal. Completeness and bounded entries give the
+word-uniform bound in (219.4); the reverse inequality uses minimization
+over more free starts. A prescribed Alice start connects to the
+desired vertex by a fixed legal prefix. The finite row after that
+prefix differs from any fixed virtual strip row by a bounded amount,
+and min-plus nonexpansivity propagates it across every horizon. These
+comparisons transfer every constructed limiting rate to actual starts
+and preserve the whole-word order.
+
+2. Upper bound and exact realization of a block rate. In every
+actual interval from just after a J through the next J, k translation
+steps have a count pair as above and u,v are post-J vertices with
+k in A_uv. The block score is at most B(a,b) because its absolute
+overshoot sum is at least (|D|-W)_+. Indeed telescoping the phase
+increments gives sum z =D-(x_final-x_initial), where x_final is the phase after the translations and before the trailing J; both phases lie in I.
+This upper bound includes all strict clips and all guard equalities.
+

@@ -3452,3 +3452,245 @@ The portable exact replay is `replay/q61-centered-onset/replay.py`; run `python3
 The physical model retains all four Bob transitions, Alice's whole word before Bob's minimizing response, either player's prescribed or free start, arbitrary free endpoints, and unit native durations. The all-reward theorem includes the small quadratic regime and exact equality to a represented field threshold. No unrestricted Q6.1 algorithm, arbitrary-controller all-reward formula, Lean/kernel validation or frozen coverage is claimed. No Petz or Wu result is part of this append. Requests #1930 remains the formalization supplement target, with these native quantifiers unchanged.
 
 ## 追加锚（本行以下为增补区）
+
+## 224. Exact centered values on post-reflection length-cycle controllers
+
+This batch appends to Theory pin `27670b791901b9399bd7304529419775ffc4e8d9`, preserving §§218–223 and every preceding byte. It extends the congruence-controller result of §222 using cycles in separate directed length graphs; no reverse translation arc or reversed controller path is assumed.
+
+Use the literal centered matrices P=Q(p,t_P), N=Q(-q,t_N), J=J_rho of
+Theory Continuation V §§218–222. Let Bob have the complete two-state
+graph, p,q,R>0, W=2R>=L=p+q and p/q irrational. Alice has a finite
+primitive directed multigraph with at least one J edge. All rewards
+are real. For the algorithm all matrix parameters are represented in
+K=Q(sqrt(2)). We keep original unit durations, the whole-word offline
+Bob minimum, free terminal vertices, and independently prescribed or
+free initial vertices.
+
+Assume that on each ordered pair of Alice vertices either both
+translation labels P,N occur or neither occurs. This defines a
+directed graph T of translation steps. Let S be the set of vertices
+that are targets of physical J edges. For u,v in S let A_uv contain
+exactly the integers k>=0 for which there is a length-k T walk from u
+to the source of a J edge terminating at v. For each k let G_k be the directed graph on S with u->v
+when k belongs to A_uv. Assume that every nonempty G_k contains a
+directed cycle. In particular, the sufficient reciprocity condition
+A_uv=A_vu for all u,v implies this hypothesis. Neither the translation
+skeleton nor the original J edges need be symmetric.
+
+
+The physical matrices, with the row convention and native unit duration, are
+
+$$
+Q(d,t)=\begin{pmatrix}t+d/2&t+d/2+R\\t-d/2+R&t-d/2\end{pmatrix},\qquad
+J_\rho=\begin{pmatrix}\rho+R&\rho\\\rho&\rho+R\end{pmatrix}.
+$$
+
+All four Bob transitions, both loops, and free terminal vertices are retained. Alice chooses the whole legal word before Bob minimizes over his whole response; block calculations never restart Bob. Labels are interchangeable on each directed translation arc, not on reverse arcs.
+
+**theorem 224.1 (Length-cycle exact value, physical attainment and starts).** Write A=union_{u,v in S} A_uv and define
+  lambda=(q t_P+p t_N)/L,   h=(t_P-t_N)/L,
+  mu=max(lambda,t_P-p/2,t_N-q/2).
+For a,b>=0 integers, k=a+b, D=ap-bq, put
+  B(a,b)=k lambda+hD-(|D|-W)_+/2+rho.
+If T has a directed cycle, the exact value is
+  V=max(mu, sup_{a+b in A} B(a,b)/(a+b+1)).
+If T is acyclic, the exact value is
+  V=max_{a+b in A} B(a,b)/(a+b+1).
+All these values belong to K for data in K, and a terminating
+algorithm decides all closed K thresholds. It decides the cycle hypothesis itself by finite operations. If the answer is
+above mu in the cyclic case, or always in the acyclic case, a legal
+eventually periodic Alice word attains the stated rate in the
+original game. The acyclic case can have V<mu.
+
+*Proof.* 1. Relation of physical scores and virtual starts. For a finite Bob
+row (m+x/2,m-x/2) with x in I=[-R,R], a translation with increment d in {p,-q} takes
+x to clip_I(x+d), I=[-R,R], and adds lambda+h d-|z|/2 to m, where
+z=x+d-clip_I(x+d). Reflection takes x to -x and adds rho. The actual
+free-terminal score is m-|x|/2. These are the literal min-plus column
+minima in (219.2), with overshoot telescoping as in (220.3). In particular closed contact has z=0.
+
+The update by an arbitrary fixed legal word is 1-Lipschitz in the
+sup norm on the finite Bob rows: apply monotonicity and common
+scalar translation to the two componentwise bounds on those rows.
+Thus any fixed virtual strip row with center zero differs from the
+true free-start score over that word by at most R/2. For prescribed
+Bob start, replace only the first edge of a free-start minimizing Bob
+walk by the edge from the prescribed vertex to the same destination.
+All such edges are legal. Completeness and bounded entries give the
+word-uniform bound in (219.4); the reverse inequality uses minimization
+over more free starts. A prescribed Alice start connects to the
+desired vertex by a fixed legal prefix. The finite row after that
+prefix differs from any fixed virtual strip row by a bounded amount,
+and min-plus nonexpansivity propagates it across every horizon. These
+comparisons transfer every constructed limiting rate to actual starts
+and preserve the whole-word order.
+
+2. Upper bound and exact realization of a block rate. In every
+actual interval from just after a J through the next J, k translation
+steps have a count pair as above and u,v are post-J vertices with
+k in A_uv. The block score is at most B(a,b) because its absolute
+overshoot sum is at least (|D|-W)_+. Indeed telescoping the phase
+increments gives sum z =D-(x_final-x_initial), where x_final is the phase after the translations and before the trailing J; both phases lie in I.
+This upper bound includes all strict clips and all guard equalities.
+
+Fix any admissible k,a,b. Choose a directed cycle of G_k and realize
+each arc by its own length-k translation skeleton followed by its
+particular physical J. At every position of each skeleton both labels
+are available. Use the following orders. If |D|<=W, start at -R for D>=0 and +R for D<0. Choose an
+enabled uncut step while both types remain. Such a step exists since
+[-R,R-p] and [q-R,R] cover I. Once one type remains, its trajectory is
+monotone between the current point and the predetermined final point
+in I. This gives an uncut word w of displacement D. Reflection at
+the actual end takes its phase to the negative of the last translation
+phase. On the next arc label its skeleton with w in reverse order,
+retaining the letters themselves. Its intermediate phases are the
+negatives of the forward phases in reverse order. The second J
+returns to the virtual initial phase. Use these two label orders
+alternately along the controller cycle, traversing the cycle twice if
+its length is odd. Both phase and Alice vertex close. Every block has
+gain B(a,b), including k=0 and |D|=W, so the resulting physical
+period realizes B(a,b)/(k+1).
+
+If D>W start at -R and choose an enabled uncut letter while both
+types remain. The positive letters cannot be exhausted before the
+negative ones, because otherwise the predicted final unclipped phase
+would be no larger than the current phase, although it lies above +R.
+After the last negative letter use all remaining positives with their
+actual clipping. The output is +R and all overshoots have nonnegative
+sign with sum D-W. J returns to -R. Give every arc of the controller cycle that same
+letter order and repeat the same phase cycle. Each block again has gain B(a,b). If D<-W, apply the same
+argument after reflecting the coordinates and exchanging positive and
+negative steps. Thus the legal controller period always realizes the
+claimed score from the virtual start. The comparison in part 1 proves
+its limiting rate from the actual start. An arbitrary unfinished
+period prefix costs a bounded amount, hence the attaining lower bound
+applies at every sufficiently large horizon.
+
+3. First and last blocks. If T is acyclic, every translation-only
+stretch has length at most the number of vertices minus one, and the
+same holds for first and final translation stretches. Every
+sufficiently long word includes J. So up to a uniform bounded initial
+and final contribution, its gain is at most the proposed maximum times
+its duration. The tuple of a legal period constructed in part 2 yields
+the corresponding rate. The set A is nonempty: strong connectivity
+of the full controller and the existence of a J edge give a directed
+cycle containing a J edge and hence some consecutive-J interval,
+possibly between repetitions.
+
+If T has a cycle, follow that translation skeleton indefinitely and
+assign the labels by the ordinary uncut rotation on a band of width
+L, or alternatively use all P or all N. These three constructions
+give the limiting rates lambda, t_P-p/2, and t_N-q/2 by telescoping
+phase displacement or literal endpoint saturation. They give the
+lower bound mu. Every translation-only block, including possibly
+unbounded first and last blocks, has excess over k mu bounded by
+the following constant C:
+  C=|h|W if |h|<=1/2, and C=W/2 otherwise.
+Indeed if |h|<=1/2 then mu=lambda and
+hD-(|D|-W)_+/2<=|h|W. If h>1/2, set c=h-1/2; then
+mu=lambda+cp and
+  k(lambda-mu)+hD-(|D|-W)_+/2
+   = -cLb+(D-(|D|-W)_+)/2 <= W/2.
+The h<-1/2 case follows by reflecting D and exchanging p,q,a,b.
+Adding the first J when present costs only a constant. Every later
+complete block uses its B rate. The free-terminal correction is
+bounded, so at every horizon the upper bound is the displayed candidate
+value times the duration plus a constant. Together with the lower
+rates it proves existence and the formula.
+
+ $\square$
+
+## 225. Effective length languages and exact closed field comparisons
+
+**theorem 225.1 (Terminating length-cycle test and exact algorithm).** For the finite primitive interchangeable-label controller and irrational-ratio wide centered matrices of §224, the length-cycle hypothesis is decidable. When it holds, the cyclic and acyclic values in Theorem 224.1 are computable in represented $K=\mathbb Q(\sqrt2)$, including all closed threshold equalities. In the cyclic case define $C=|h|W$ if $|h|\le1/2$ and $C=W/2$ otherwise, and $M=\rho-\mu+C$. Return $\mu$ if $M\le0$. If $M>0$, a positive admissible excess witness $r$ exists; evaluate exactly every admissible count pair with $k+1\le M/r$ and return the best rate. Equality at the cutoff is retained. In the acyclic case enumerate the finite language directly.
+
+*Proof.* 4. Terminating algorithm with closed comparisons. Let M_T be the
+Boolean adjacency matrix of T. The sequence of Boolean powers
+M_T^k, starting at the identity, is eventually periodic: there
+are finitely many Boolean matrices and the next power is a
+deterministic function of the current one. Enumeration through the
+first repetition gives exact simultaneous eventual length languages,
+including length zero. Composition with the Boolean J adjacency gives
+the A_uv. This computes A exactly and tests the cycle condition on every distinct G_k. In the
+acyclic case enumerate the finite A and its count pairs.
+
+In the cyclic case A is unbounded. To see this, start right after a
+physical J, reach a T cycle through the strongly connected controller,
+and take the suffix of the path after its last J on the way to the
+cycle. From the cycle reach the source of some J and take the prefix
+through its first J. Insert arbitrarily many turns around the T cycle.
+This produces a genuine consecutive-J interval of unbounded length.
+Thus A contains an infinite arithmetic progression by the Boolean
+calculation. Let
+  M = rho-mu+C.
+Every B(a,b)-(k+1)mu is at most M by part 3. If M<=0, return mu,
+including at equality. If M>0 a strict witness always exists in A.
+For |h|<=1/2 and h nonzero, in an infinite progression of admissible
+k, the values (-kq) modulo L are dense, since q/L is irrational.
+Choose a large such k and an integer a with aL-kq arbitrarily close to
+the maximizing endpoint sign(h)W from within the strip. The chosen a
+is in [0,k] for large k, as q/L is strictly between zero and one
+and the target displacement is bounded. Thus the numerator approaches
+M and can be made positive. If h=0 use the same density in the strip.
+If h>1/2 choose all P for large admissible k; the formula in part 3
+then makes the numerator exactly M once kp>=W. If h<-1/2 choose all N.
+
+Enumerate admissible k and counts until a witnessed positive excess
+rate r is found. Every k+1 > M/r is strictly worse than this witness,
+so finite exact enumeration finishes. Over represented K, every
+operation uses field arithmetic and exact comparison, including
+contact, the integer cutoff comparison and equality to a closed
+threshold. No unverified exhaustive search for a strict witness
+is used.
+
+ $\square$
+
+## 226. Directed examples and the strict duration-union obstruction
+
+**proposition 226.1 (Cycles without reverse edges and a strict physical separator).** The length-cycle condition includes directed controllers without reciprocity. It allows acyclic translation skeletons with value below $\mu$. Without that condition, the union of admissible durations can predict $1/2$ when the actual physical value is $1/3$, even for a primitive controller and the same centered matrices.
+
+*Proof.* A controller with one J loop at one vertex of a strongly connected
+interchangeable-label translation graph automatically satisfies the
+cycle hypothesis. The prior primitive m-cycle with its single J loop
+recovers the same duration congruence. For a multi-site example take a
+directed four-cycle, P,N on each link, and J edges 0->2 and 2->0. Then
+A_00=A_22 are lengths 2 mod 4 and A_02=A_20 are 0 mod 4, so A is all even
+lengths. The controller is primitive because it is strongly connected
+and has cycles of lengths 4 and 3. To see that reciprocity is unnecessary,
+use a directed three-cycle with P,N and J on every link, and one
+additional J loop at vertex zero. Each G_k has the shift k+1 modulo
+three as a permutation subgraph, but G_0 has 0->1 and lacks 1->0.
+The additional loop makes the controller primitive.
+
+A physical acyclic example has vertices 0,1, translations only 0->1,
+and J edges 1->0,0->0. Here A={0,1}. For p=sqrt(2), q=1, W=5/2,
+t_P=t_N=1 and rho=0, the formula gives V=1/2 while mu=1.
+
+The cycle hypothesis cannot simply be omitted. Use vertices 0,1,2,
+translations only 1->2, and J edges 0->1,2->0,0->0, with the same
+numerical parameters. It is primitive and its A is still {0,1}.
+G_1 contains only 1->0 and has no cycle. The length-union maximum is
+1/2, but the actual value is 1/3. Between translation steps there must
+be at least two J steps, and each translation gains at most one, so
+the upper bound follows. For equality use the path 1->2->0->1
+repeatedly, choosing the next translation step by the uncut rotation
+in a band of width L. The two J steps act as the identity on the
+phase, each with reward zero. Every three steps then gain one and
+the terminal correction stays bounded. The physical start
+comparisons apply.
+
+ $\square$
+
+## 227. Attribution, portable exact evidence and limits
+
+Tom Meyerovitch and Aidan Young, *Rationality and computability of the covering radius for sofic shifts*, [arXiv:2603.21449v1, Question 6.1 and §4/(6)](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1), supply the original offline game and question, with their authorship and CC BY 4.0 attribution retained. The latest live arXiv record checked for this append remains v1. These new claims are `repo-derived`, without an external priority claim.
+
+Continuation V §§218–220 supply centered field membership, the literal min-plus recurrence and free/prescribed-start comparisons, translation baselines, sharp count allowance, physical mirror and strict clipping construction. §§221–223 supply the finite-controller onset analysis, directed congruence-cycle formula and its audit/provenance; §222 in particular already handles a directed m-cycle and one J loop. The new assertion is the decidable directed-cycle condition on every nonempty separate post-J length graph, and the resulting all-reward exact formula for both bounded and unbounded length languages. The strict $1/3$ versus $1/2$ example shows why their union alone is insufficient. No inherited block-ordering or congruence result is claimed as new.
+
+The supplied author argument is `proof.txt`, preserved byte-for-byte in `replay/q61-length-cycles/`. The independent Codex CLI audit reached terminal APPROVE with no blocking mathematical defect before publication. Its three nonblocking clarifications are incorporated here: the recurrence is stated on the strip, the final translation phase precedes the trailing J, and the recurrence citation is (219.2), with (220.3) for telescoping. The supplied proof remains unchanged. The terminal verdict and essential exact evidence are preserved in that packet. The publication preparation separately checks the argument and portable replay; these checks corroborate the mathematical proof and confer no Lean/kernel acceptance or frozen coverage.
+
+Run `python3 -B replay/q61-length-cycles/replay.py` from the Theory checkout. This compact exact replay reuses the accepted rational-pair arithmetic and literal matrices in `replay/q61-width-cap-219/q61-three-next/replay.py`; it tests every distinct Boolean length graph of the stated fixtures, including length zero, the directed nonreciprocal example, the acyclic language and the failing duration-union controller. It also checks literal whole-word free-terminal finite scores and the bounded start discrepancy. The independent audit evidence checks additional physical periods and clips. Finite replay is evidence for examples; the proofs establish the universal quantifiers and termination.
+
+Requests [#1930](https://github.com/the-omega-institute/trureturing-requests/issues/1930) remains the sole formalization supplement target, with native whole-word quantifiers and unit durations unchanged. New targets are `theorem/224.1`, `theorem/225.1` and `proposition/226.1`; actual atom IDs and accepted revision are supplied by native ingestion and protected publication. All remain ordinary mathematical claims pending formalization. Arbitrary controllers without the length-cycle hypothesis and unrestricted Q6.1 remain open; no unrestricted Q6.1 solution, Q6.2 result, periodic attainment at $V=\mu$, or worldwide priority is claimed.
+
+## 追加锚（本行以下为增补区）
