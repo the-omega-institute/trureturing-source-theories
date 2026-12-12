@@ -1,0 +1,8 @@
+## 124. Provenance and scope
+
+Continuation II §120 supplies the balanced-flow coefficient certificate. Sections 121–122 supply a source-bearing low-band slice. The new allocation covers arbitrary prescribed true endpoints and every realizable mask, including odd lengths and short blocks. The result addresses the original nine-tensor model and both continuous frame classes. The exact minimax exponent and the full small-$s$ bound at $E_{\rm pair}(1)+s$ remain open. [Requests #1241](https://github.com/the-omega-institute/trureturing-requests/issues/1241)
+
+mps/proof.txt SHA-256 `f3348a5ef15a94fa42760ac7d2693497318038d439f48f43fb1241e458168803`.
+
+mps-audit/audit.txt SHA-256 `ae5ac91984b362ad40c710de09d5f9a70489c8fbf928f839040b52ec229905ea`.
+
