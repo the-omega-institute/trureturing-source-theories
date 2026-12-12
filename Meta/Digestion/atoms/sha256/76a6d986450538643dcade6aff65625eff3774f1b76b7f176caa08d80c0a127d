@@ -1,0 +1,59 @@
+**theorem 67.1 (Ten-read quantitative full-current and whole-Hodge obstruction).** For every prime $p$, $k\ge2$, $R=\mathbb Z/p^k$, $0\ne\delta\in pR$ and $t=v_p(\delta)$, retain the original simplicial complex $X$, integer $B_1,B_2$, off-mask survivor $u$, connection, conductances and zero extension $i$ of M and C. The original theta mask has rows $(ab,ac,cb,ad,db)$, path lengths $(U,P,L,Q)=(4,5,4,5)$ per row and four shared lower-to-upper verticals: $78$ vertices and $94$ physical edges. Condition on any prescribed C §55 unanimous nonconserved ordered $48$-prefix with reported totals $DF=\delta D_{ab}$: all twenty first segments, then row-wise remaining `ULQUPQ` occurrences of `UPLQULQUPQ`, omitting $U_{ab}[3],Q_{ab}[3]$. Each occurrence uses its next fresh segment; counts are $(2,2,2,2)$ on $ab$, $(3,2,2,3)$ elsewhere, with no vertical read.
+
+An integral mask circulation and its entire received ambient $R$-word are fixed before the private seed. Each continuation query reads a fresh original input coordinate with its known orientation sign. Off-mask substitutions consume the same four-error budget. For either at most four or exactly four static substitutions, every private randomized policy with one uniform almost-sure additional hard cap ten on every legal fixed world has worst-fixed-world error at least $1/2250$ for each of
+
+$$
+ i(z)\bmod p^k,\qquad A_pi(z),\qquad
+ A_p=I+p\Delta_1,\quad \Delta_1=B_1^{\mathsf T}B_1+B_2B_2^{\mathsf T}\pmod{p^k},
+$$
+
+where the second target is the entire original ambient vector, including all off-mask output coordinates. Full current and full response have identical achievable randomized risk-versus-cap functions on this fibre. For every $t<j\le k$, the gain $H(z)\bmod p^j$ and the actual coefficient-Bockstein output $p^{k-j}H(z)[u]$ have inherited zero-error cap ten on the full legal fibre by C §63.1. Thus for $0\le\varepsilon<1/2250$ full current and full response have minimum cap eleven, using the inherited eleven-read upper policy of C §§55, 61; the higher gain/Bockstein targets admit cap ten. The inherited cap four for $j\le t$ is unchanged. These upper policies and zero-error caps are antecedents, not new zero-error results.
+
+*Proof.* Use $T=U+P+L+Q$, $DT=0$, $V=-D(U+P)$ and $H=\sum_e(U_e+Q_e)$. Decrease the reported $U_{ab}$ by $\delta$ and impose its forced verticals to obtain the known conserved comparison $b$. After subtracting $b$, the prefix reports $\delta$ on its two $U_{ab}$ segments and zero elsewhere. Every residue circulation lifts integrally: lift $x=T_{ac},y=T_{ad}$, set $T=(-x-y,x,x,y,y)$, lift $U,P,L$, and define $Q=T-U-P-L$, $V=-D(U+P)$ over $\mathbb Z$. Adding an integral lift of $b$ translates all worlds below to the prescribed prefix without changing coordinates or discrepancies.
+
+Take ten original integral shapes, including all forced verticals, and scale them by $\delta$:
+
+$$
+ Z=0,\quad A=U_{ab}-P_{ab},\quad B=U_{ab}-L_{ab},\quad E=U_{ab}-Q_{ab},\quad
+ C^v_{ij}=U_{ab}-i_{av}-j_{vb},\quad v=c,d,\quad(i,j)=(P,P),(P,L),(L,L).
+$$
+
+Their prefix costs are $(2,2,2,2,4,4,4,4,4,4)$ and gain coefficients $(0,1,1,0,1,1,1,1,1,1)$. Distinct horizontal supports make all ten full residue currents distinct for every nonzero $\delta$, including order two, without division. Among the $46$ fresh mask coordinates, exactly $34$ coordinates $Q^*$ vary across the ten honest shapes. Each has alphabet $\{0,s_q\delta\}$ for a coordinate-specific $s_q\in\{-1,1\}$; the other twelve are identically zero.
+
+For each of $Z,A,B,E$ and every unordered pair of distinct coordinates in $Q^*$, start with the prescribed prefix and honest suffix, then exchange the two letters at precisely that pair. For each of the six saturated detours use its honest suffix. All off-mask received coordinates are zero before translation. This defines a policy-independent prior of $4\binom{34}{2}+6=2250$ complete words, each with its fixed integral input. Every word has exactly four discrepancies: two prefix and two suffix, or four prefix and none. Multiplication by any nonzero $\delta$ preserves these counts because each local two-letter encoding is injective. No world depends on a seed, stopping time or query choice.
+
+Here is the complete finite loss witness for ten physical reads, refining C §55.3's full-current game rather than C §63's scalar game or D §65's ninety-world game. Encode each coordinate's two letters by $0,1$; its ten honest prediction bits define a type. Grouping equal columns gives $16$ types of total capacity $34$. A query consumes one original coordinate of its type, never a path total. Let $r=(2,2,2,2,0,0,0,0,0,0)$. A node $(n,c,h)$ records remaining capacities, clipped suffix discrepancy counts and horizon. Current $i$ is live iff $c_i\le r_i$. A reply $a\in\{0,1\}$ to type $q$ updates
+
+$$
+ n'_q=n_q-1,\qquad c'_i=\min(r_i+1,c_i+\mathbf1_{\mathrm{pred}(q,i)\ne a}),\qquad h'=h-1.
+$$
+
+The compressed certificate in [the ten-read replay packet](../../../replay/smith-hodge-ten-read-67/) has $13{,}843$ reachable nodes, $36{,}709$ directed query edges and $9{,}909$ volume leaves. Every node has at least two live currents and $\sum_q n_q=24+h$. Every nonleaf covers every available type separating live predictions, giving one losing reply child with exactly the displayed update. A volume leaf verifies
+
+$$
+ \sum_{i\ \mathrm{live}}\ \sum_{a=0}^{\min(h,r_i-c_i)}\binom ha>2^h.
+$$
+
+For each live current every adaptive binary mismatch pattern of weight at most its residual budget generates a different length-$h$ transcript. Correct full-current recovery requires disjoint transcript sets for distinct current identities, contradicting that inequality. Early stops can be padded with fresh coordinates and their unchanged output, since $24+h$ coordinates remain. A type constant on live predictions can be simulated with the common honest reply and omitted; this charges no live current. The same applies to the twelve constant mask coordinates and off-mask queries. Omitting these queries only grants more horizon in this lower game. This is not a claim of stochastic irrelevance under every prior. Backward induction proves every certified node losing; the root has the full capacities, $c=0$ and $h=10$.
+
+To realize the game inside the already fixed prior, a live cost-two shape fills its missing part of two suffix flips at unread coordinates of $Q^*$. At most ten informative coordinates were read, leaving at least $34-10=24$, while at most two flips are missing. Saturated detours need no padding. Other queried coordinates were simulated honestly. Hence every such completion is an existing prior member with exactly four errors, and replaying the policy on it follows the same transcript. At a losing leaf two different full-current identities share a transcript, either directly or by the volume argument, so at least one fixed world is misclassified. This also applies when the hard cap is guaranteed only on the prior: every simulated prefix completes inside it, so an eleventh read would already violate that guarantee.
+
+For a randomized policy intersect only the $2250$ probability-one cap events. Almost every seed, including private output randomness, then gives a deterministic cap-ten policy on all prior worlds. Therefore
+
+$$
+ \frac1{2250}\sum_w\Pr_{\rm seed}(\mathrm{error\ on\ fixed}\ w)
+ =\mathbb E_{\rm seed}\!\left[\frac1{2250}\sum_w\mathbf1_{\mathrm{error}(w,\mathrm{seed})}\right]\ge\frac1{2250}.
+$$
+
+Some fixed world has risk at least $1/2250$; its selection may depend on the policy law, never its realized seed. No correctness events are intersected. The exact-four construction proves both error-count conventions and concerns a hard cap, not expected queries.
+
+For the whole ambient response set $G_p=\sum_{a=0}^{k-1}(-p\Delta_1)^a$. On the entire ambient edge module, $G_pA_p=A_pG_p=I-(-p\Delta_1)^k=I\bmod p^k$. A correct full response yields $i(z)$ by $G_p$, while current yields response by $A_p$, with no new query. Since these maps are inverse on the entire ambient module, both conversions preserve each correct/incorrect event. Thus the achievable risks coincide under the identical input-coordinate oracle, received word, prefix and seed. For cycles $x=i(z)$, $A_px-x=B_2(pB_2^{\mathsf T}x)$ on the same complex.
+
+The original $H_1(X;\mathbb Z)=\mathbb Z/p^k[u]$ and original triangle chain $B_2F=p^ku$ give
+
+$$
+ \beta_{p^j}\big((H\bmod p^j)[F\bmod p^j]\big)=p^{k-j}H[u].
+$$
+
+The image of $[F\bmod p^j]$ has exact order $p^j$, so this output is equivalent to $H\bmod p^j$. C §63.1 supplies its ten-read upper policy on the entire prescribed fibre, and C §§55, 61 supply full-current/response cap eleven. These inherited policies with the lower bound prove the claimed error-range separation. Moreover all $2250$ worlds have the same original supported CSS label $i_*[z]=p^{k-1}H(z)[u]$, since their relative gains are $0$ or $\delta$ and $p^{k-1}\delta=0$. The quantitative obstruction lies inside one actual supported CSS class. This asserts no quantum recovery channel or correctability of the whole mask erasure.
+
