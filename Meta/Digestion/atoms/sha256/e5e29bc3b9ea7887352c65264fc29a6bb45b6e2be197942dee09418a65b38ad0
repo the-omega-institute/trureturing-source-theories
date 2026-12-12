@@ -1,0 +1,14 @@
+## 259. Provenance and scope
+
+The abstract quadratic-gain rotation in §256 has no exact finite piecewise-affine physical row lift, even for a single trajectory. An effective rank-drop condition for complete three-state Bob reduces the physical fixed-template problem to a finite interval atlas, preserving equality and giving a rational gap under strict rejection.
+
+The unrestricted two-coordinate exact-value and field-membership questions remain open.
+
+Proof SHA-256 `47d2285f20f313dacb5c01d1e8935f179c7c0da4df0e472259ffb0c67f6d55bc`.
+
+Independent audit SHA-256 `432b14c66a97bd5160fbfa2fefa6bfbdb28d81b463df7c7b01414ee5e433bea0`.
+
+The original anchor is Meyerovitch and Young, arXiv:2603.21449v1, Question 6.1.
+
+[Requests #1930](https://github.com/the-omega-institute/trureturing-requests/issues/1930)
+
