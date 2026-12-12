@@ -3903,3 +3903,478 @@ The attained-cap equality over the full unequal-field domain remains open.
 The proof and independent audit SHA-256 digests are `a572b833227ad47b3a39bfa943e43a0a347bcc40f160167b7e90d089303568a2` and `868ab9ab3025c04ea7e44380773822fa1f3d4e455b7f651453430e2c35e00edb`.
 
 ## 追加锚（本行以下为增补区）
+
+## 557. Two-step CAR connectivity and a cubic stationary floor
+
+**theorem 557.1 (complex stationary exclusion at the native cubic deficit).** For the actual two anticommuting CAR modes and cubic exponent in Wu v1 (3.54), take any finite nonnegative actual fields and any finite admissible cap. Set $R=\exp(\max(b_w,b_c)/3)$ and $h_R=3R/[28(1+R^3)]$. Every stationary faithful state for the original normalized deficit on complex trace-one Hermitian states satisfies $\lambda_{\min}(\rho^{1/3})/\lambda_{\max}(\rho^{1/3})>h_R^3/33$. Every global minimizer is faithful and satisfies the same floor. The actual two-step Clifford geometry yields this exclusion uniformly in the complex eigenframe.
+
+Proof. The exact arbitrary-frame two-step bound combines with the stationary root inequalities and the original clock.
+
+```text
+WU v1 (3.54): A TWO-STEP CAR EXCLUSION OF FAITHFUL STATIONARY ZEROS
+12 December 2026
+
+RESULT
+
+Let 0 <= b_w,b_c < infinity be the two ACTUAL log fields, let
+beta >= max(b_w,b_c) be finite, and keep Wu's original two anticommuting
+CAR modes and cubic exponent s=3. Put
+
+ R = exp(max(b_w,b_c)/3),
+ h_R = 3R/[28(1+R^3)],
+ d_R = h_R^3/33.                                             (A)
+
+THEOREM. Every faithful stationary point of the original normalized
+cubic deficit, on the full space of complex trace-one Hermitian
+densities, satisfies
+
+ lambda_min(rho^(1/3))/lambda_max(rho^(1/3)) > d_R.            (B)
+
+No zero-value or Hessian hypothesis is needed for this assertion.
+In particular it excludes EVERY faithful nonscalar first-contact zero
+of XI.555 from the whole sector with embedded-root ratio <= d_R,
+in every complex eigenframe. It also applies to every global minimizer;
+all global minimizers are faithful by the support-opening argument below.
+It applies in particular at ATTAINED UNEQUAL fields beta=max(b_w,b_c),
+and also at the critical cap of XI.555, with the same actual generator.
+
+At the original separated pair
+
+ (b_w,b_c,beta)=(3 log 2,12 log 2,12 log 2),
+
+the new exact floor is
+
+ h_R = 12/28679,
+ d_R = 576/259468533399229 > 2/10^12.                         (C)
+
+The inherited floor there is (3/57344)^7. The ratio of the new floor to
+that old floor is strictly greater than 2*10^18, by exact integer
+comparison. Thus the full faithful spectral sector between the old
+floor and (C), including arbitrary independently varying other roots
+and arbitrary complex frames, is now excluded from the stationary-zero
+problem. This is a quantitative exclusion of a remaining first-contact
+sector, not a claim of nonnegative deficit at every state in that sector.
+
+The main new input is the uniform, actual-frame connectivity inequality
+
+ W_ij + 4(W^2)_ij >= 1   (i != j),                           (D)
+
+for the symmetrized transition matrix of the TWO original CAR jumps.
+Combining (D) with individual-root stationarity gives the cubic floor
+(A), rather than the seventh power obtained by three successive cuts.
+
+1. IMMUTABLE SOURCES AND PRIOR COVERAGE
+
+All shared sources were read without repository mutation at the single pin
+
+ repository: /Users/macstudio/omega/trureturing-source-theories
+ pin: 0fd07b0e52c4ea17f89e5ec8194562f7f5a06328.
+
+Manuscript and source reads used git show PIN:PATH. source-evidence.json
+records the exact byte counts, Git blob IDs and SHA-256 values.
+
+[W] Jinsong Wu, Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods
+Ornstein-Uhlenbeck Semigroups, arXiv:2610.33686v1. Stored original:
+ docs/develop/wu-phase-complete-orbit-20261205/occupation-parity/wu-v1.html
+ SHA256 c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892.
+The actual stored HTML was directly parsed for (3.26), (3.27),
+Conjecture 3.14/(3.53), and Remark 3.15/(3.54)-(3.55). The remark asks
+for all signs, finite mode counts, real s>1, and positive invertible
+inputs, with 1<=mu_j^4<=exp(beta). No such universal result is asserted.
+
+All manuscript names below have prefix
+ docs/develop/theory/ContextualSpacetimeQuantum/.
+
+[XI] WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_XI.md
+ SHA256 3ad0a89c0c075900ace70ca3eb1c744ea8da8a230a633ac116082357587c824c.
+Sections 555-556 supply the critical-cap and first-contact reduction:
+on finite field bands a first-contact equality is faithful, nonscalar,
+outside a uniform scalar collar, fully stationary, with PSD full Hessian.
+Its inherited root floor is [3/(224 R^2)]^7. Those results are credited
+to their original authors. We keep the scalar collar and all stationarity
+and Hessian conditions; the new bound strengthens their spectral domain.
+
+[R] WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md
+ SHA256 d2047bbd334c0595677f9f6f2077ecd32a7d8542b64fe18eb852a3dcb6a92511.
+Sections 32-34 already provide the scalar collar, all equal-field sign,
+near-diagonal/edge continuations, support opening, individual-root
+stationarity, the reward bound 6, the derivative bound 21 x_i, and the
+seventh-power floor. Sections 35-38 already give repeated-middle and
+specified four-root/marginal extensions. We do not claim those as new.
+The inherited bounds are rederived below to make the new theorem complete.
+
+[X] WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_X.md
+ SHA256 bfe09f88ae3de290f9c5556803b703d842221e4b38213876eb606b0ede04aa2f.
+Sections 498-500 already give paired eigenlabel floors, the complete
+gradient/Hessian conditions, near-warm-commuting SPECTRAL-cut exclusions,
+Bell descent, compression improvements, and nonbinary cut obstructions.
+We inspected in particular 499.F. Its spectral-projection and mass-ratio
+hypotheses are absent here. XI.553 is a limitation of binary curvature
+inference, not the present connectivity bound.
+
+[A] WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md,
+ SHA256 a5663347c8d36839c3ab93d2613a83d40563b8687ba7f778a8933f8bf8bbfa43,
+and XI.521-524 already cover their repeated-middle and warm-classical
+families. Those were checked before selecting this target.
+
+All pinned WU manuscripts were also searched for two-step/diameter,
+Clifford/spin-factor, and stationary/root-floor coverage. No earlier
+two-step bound (D) or cubic replacement of the stationary-root floor was
+located. This is a novelty claim relative to that pinned source coverage,
+not an exhaustive external literature-priority claim. The proof uses no
+independent-agent, Oracle, external-message, Lean or repository mutation.
+
+2. THE LITERAL PHYSICAL FUNCTIONAL
+
+Use ordinary trace and natural logarithms, occupation order 00,01,10,11,
+ e=|0><1|, N=e*e, Z=diag(1,-1),
+ J_w=e tensor I, J_c=Z tensor e,
+ t_j=exp(b_j/3), z_j=t_j^3,
+ D=diag(1,z_w)/(1+z_w) tensor diag(1,z_c)/(1+z_c), G=D^(1/6),
+ K_J(Y)={J*J,Y}/2-J*YJ,
+ L=sum_j 2(K_{J_j}+z_j K_{J_j*})/(1+z_j).
+
+Both jumps, both actual fields and every rate remain fixed throughout
+each variation. In particular J_c=E_01-E_23 retains its minus sign.
+For an original positive input X, let M=GXG and T=Tr M^3. Then
+
+ E(X)=(9/8)Tr(M^2 G L(X)G),
+ H(X)=Tr(M^3 log M^3)-T log T-Tr(M^3 log D),
+ Delta(X)=E(X)-alpha H(X),
+ alpha=A(beta)=9 sinh(beta/6)sinh(beta/3)/[2 beta sinh(beta/2)],
+ A(0)=1/2.                                                  (2.1)
+
+For X!=0 set rho=M^3/T and Phi(rho)=Delta(X)/T. Conversely every
+faithful density is the original positive invertible input
+X=D^(-1/6)rho^(1/3)D^(-1/6), with T=1. Neither entropy subtraction
+is discarded: H/T=D_rel(rho||D). Powers and entropy extend continuously
+to singular densities, with 0 log 0=0.
+
+For a=exp(v/3)>1 one has
+
+ A(v)=9(a^2-1)/[4v(a^2+a+1)],
+ 1/A(v)=(2v/9)[coth(v/6)+coth(v/3)].                        (2.2)
+
+Each v coth(cv) is increasing for v>0, since
+sinh(cv)cosh(cv)>cv; hence A is decreasing. Its value at zero is 1/2.
+Thus 0<alpha<=A(b_j)<=1/2 for every admissible cap, including the
+attained unequal-field cap.
+
+Take ANY complex eigenframe M=U diag(x_i)U*, x_i>=0. Set
+
+ w^j_ik=|(U*J_j U)_ik|^2,
+ gamma_t=9/[4(1+t^3)], A_t=gamma_t t^2, B_t=gamma_t t,
+ q_t=gamma_t(t^3-1)-3 alpha log t.
+
+Sandwiching L using GJ_jG^(-1)=t_j^(-1/2)J_j, then tracing against
+M^2, gives the exact directed-cell identity
+
+ E=sum_{j,i,k} gamma_{t_j}(t_j x_i-x_k)^2(t_j x_i+x_k)w^j_ik.
+                                                               (2.3)
+
+Writing p_i=x_i^3, S=-sum_i(p_i/T)log(p_i/T), the same identity gives
+
+ Phi=kappa+alpha S-Rwd/T,
+ kappa=sum_j gamma_{t_j}t_j^3-alpha sum_j log(1+t_j^3),
+ Rwd=sum_{j,i,k}[A_{t_j}x_i^2 x_k+B_{t_j}x_i x_k^2
+                                     +q_{t_j}x_k^3]w^j_ik.    (2.4)
+
+Indeed sum_k w^j_ik=(U*J_jJ_j*U)_ii and
+sum_i w^j_ik=(U*J_j*J_jU)_kk, and these two occupation projections
+sum to I. This verifies the Gibbs occupation term and all constants.
+Equations (2.3)-(2.4) are the native identities of [R] 34.4-34.5.
+
+3. INDIVIDUAL-ROOT STATIONARITY WITH ITS EXACT CONSTANT
+
+For t>1, coefficient order in (2.2) gives
+
+ 0 <= 9t(t-1)(t^2+3t+1)/[4(1+t^3)(t^2+t+1)]
+      <= q_t <= gamma_t(t^3-1).                              (3.1)
+
+The lower expression is the difference
+gamma_t(t^3-1)-3A(3 log t)log t. At t=1 all terms are zero by
+continuity. In particular all coefficients of Rwd are nonnegative.
+
+The weighted AM-GM bounds x_i^2x_k<=(2x_i^3+x_k^3)/3 and
+x_ix_k^2<=(x_i^3+2x_k^3)/3, and the row/column sums in section 2,
+give for each mode, with n=Tr(rho J_j*J_j) in [0,1],
+
+ Rwd_j/T <= [(2A_t+B_t)/3](1-n)+[(A_t+2B_t)/3+q_t]n <=3.
+
+For the first endpoint, A_t+B_t<=9/4 follows from
+1+t^3-t^2-t=(t-1)^2(t+1). For the second, insert the upper bound
+in (3.1); the difference from 3 is
+3(t^3-t^2-2t+7)/[4(1+t^3)]>0. With y=t-1>=0 its numerator
+polynomial is y^3+2(y-1/4)^2+39/8>0. Consequently
+
+ 0<=Rwd/T<=6.                                               (3.2)
+
+Let rho now be a faithful stationary point of Phi on trace-one
+Hermitian densities. Scale its embedded roots so max_i x_i=1.
+Holding U fixed, vary any root independently and renormalize
+rho=U diag(x_i^3/T)U*. These are legitimate two-sided faithful
+trace-one variations, even at repeated eigenvalues. Direct differentiation
+of (2.4), with no eigenframe differentiation, yields
+
+ partial_i Rwd
+   =3x_i^2[Rwd/T+alpha(log(T/x_i^3)-S)].                      (3.3)
+
+Here T<=4, S>=0, alpha<=1/2, and 0<x_i<=1. Equations (3.2)-(3.3)
+give the inherited estimate
+
+ partial_i Rwd <=3x_i^2[6+(1/2)log(4/x_i^3)] <=21 x_i.        (3.4)
+
+For the last step use log 4<2 and x log(1/x)<=1-x:
+the preceding expression is at most
+21x_i^2+(9/2)x_i(1-x_i)<=21x_i. If the actual logarithmic bracket
+in (3.3) is negative, its upper bound still holds; its equality to
+the nonnegative reward derivative is what is used below.
+
+Define the SYMMETRIC actual-frame matrix
+
+ W_ik=sum_{j=w,c}(w^j_ik+w^j_ki).                            (3.5)
+
+It is entrywise nonnegative and sum_k W_ik=2 exactly. Put
+B_min=min_j B_{t_j}=9R/[4(1+R^3)]; the last equality follows because
+t/(1+t^3) strictly decreases for t>=1. Each outgoing reward derivative
+contains B_{t_j} x_k^2 w^j_ik; each incoming derivative contains
+A_{t_j} x_k^2 w^j_ki >= B_min x_k^2 w^j_ki. All omitted terms
+are nonnegative, by (3.1). This remains true for i=k, where the full
+derivative includes both contributions and further nonnegative terms.
+Together with (3.4) this gives the coordinatewise necessary inequality
+
+ x_i >= h_R sum_k W_ik x_k^2,   h_R=B_min/21.                (3.6)
+
+This reuses the inherited single-root estimate, but does not sum it
+over nested spectral cuts.
+
+4. A TWO-STEP IDENTITY FOR THE ACTUAL TWO-CAR FRAME
+
+We prove (D) for EVERY complex unitary U, independently of the fields.
+Let X_0=e+e*, Y=i(e*-e), and introduce the four actual Majoranas
+
+ c_1=X_0 tensor I, c_2=Y tensor I,
+ c_3=Z tensor X_0, c_4=Z tensor Y.
+
+They are Hermitian, anticommute, and square to I. They are the Hermitian
+and imaginary components of J_w and J_c; no exchange sign is removed.
+For frame vectors u_i (columns of U), cancellation of the two cross
+terms in |J_ik|^2+|J*_ik|^2 gives
+
+ W_ik=(1/2)sum_{a=1}^4 |<u_i,c_a u_k>|^2.                  (4.1)
+
+Fix any two orthogonal unit vectors u,v. Write
+
+ C=sum_a |<u,c_a v>|^2,
+ D_2=sum_{a<b} |<u,c_a c_b v>|^2.
+
+We first prove the useful exact identity
+
+ C+D_2=2+2|<u,S_0 conjugate(v)>|^2 >=2,
+ S_0=c_1 c_3.                                               (4.2)
+
+All details of the finite-dimensional identity follow. Put
+P=c_1 c_2 c_3 c_4 and g_a=iP c_a (a=1,...,4), g_5=P.
+These are five Hermitian anticommuting involutions. The sixteen
+Clifford monomials in c_1,...,c_4, with harmless unit phases to make
+them Hermitian, form an orthogonal basis of M_4(C), each of squared
+Hilbert-Schmidt norm 4. To verify this, a nonidentity monomial is negated
+by conjugation by an appropriate letter and hence has trace zero;
+the product of distinct monomials is a phase times a nonidentity one.
+Parseval on the rank-one matrix v u* therefore says that the sum of
+|<u,B v>|^2 over all sixteen basis matrices B is 4.
+
+The degree-three and degree-four monomials are, up to phases, precisely
+g_1,...,g_5. Their contribution can be computed without an inequality:
+for EVERY 4-by-4 matrix A,
+
+ sum_{a=1}^5 g_a A g_a =2 Tr(A) I-A-2S_0 A^T S_0*.          (4.3)
+
+Here transpose is occupation transpose. A direct basis verification of
+(4.3) is as follows. S_0 is real orthogonal and skew-symmetric, and
+S_0 c_a^T S_0*=-c_a for each a. Thus the map A->S_0 A^T S_0*
+acts on a length-l Clifford monomial with sign (-1)^[l(l+1)/2].
+Conjugation summed over the five g_a acts on that monomial with
+eigenvalue 4-2l+(-1)^l. The table for l=0,1,2,3,4 is respectively
+
+ l:                      0    1    2    3    4
+ transpose-map sign:     +1   -1   -1   +1   +1
+ summed-conjugation:      5    1    1   -3   -3.
+
+On the identity, the right side of (4.3) is (8-1-2)I=5I; on every
+nonidentity monomial its eigenvalue is -1 minus twice the indicated
+sign. The table proves (4.3) on the full basis and hence on every A.
+
+Apply (4.3) to A=vv*. Its matrix element at u is
+
+ sum_{a=1}^5 |<u,g_a v>|^2
+    =2-|<u,v>|^2-2|<u,S_0 conjugate(v)>|^2.
+
+Subtract this and the degree-zero contribution |<u,v>|^2=0 from
+the sixteen-term Parseval identity to obtain (4.2). Thus (4.2) is a
+proved identity in these exact CAR matrices, not a relaxed graph claim.
+
+Now set u=u_i, v=u_j with i!=j. Insert the complete actual eigenframe
+between c_a and c_b and apply the four-term Cauchy-Schwarz inequality:
+
+ |<u_i,c_a c_b u_j>|^2
+   <=4 sum_k |<u_i,c_a u_k>|^2 |<u_k,c_b u_j>|^2.
+
+Summing over a!=b gives 2D_2 on the left; enlarging the right sum to
+all a,b and using (4.1) bounds it by 16(W^2)_ij. Hence
+
+ D_2<=8(W^2)_ij,   C=2W_ij.
+
+Together with (4.2) this proves, with all constants shown,
+
+                 W_ij+4(W^2)_ij>=1   (i!=j).                (4.4)
+
+This is uniform over complex eigenframes, ties, and all physical fields.
+The intervening frame is the same one on both jumps and both steps.
+
+5. THE CUBIC ROOT FLOOR AND THE EXCLUDED SECTOR
+
+Let d=min_i x_i, choose i attaining it and j attaining max x_j=1.
+If i=j then all roots are 1, so (B) holds immediately. Otherwise
+use (3.6) first directly and then at each intermediate coordinate:
+
+ d >= h_R W_ij,
+ x_k >= h_R W_kj,
+ d >= h_R^3 sum_k W_ik W_kj^2
+   >= (h_R^3/2)[sum_k W_ik W_kj]^2
+    = (h_R^3/2)[(W^2)_ij]^2.                              (5.1)
+
+The last inequality is weighted Cauchy-Schwarz with sum_k W_ik=2.
+If d<=h_R^3/33, (5.1) would imply
+
+ W_ij<=h_R^2/33,    (W^2)_ij<=sqrt(2/33).
+
+For R>=1, 0<h_R<=3/56. The following are exact rational comparisons:
+
+ (3/56)^2/33 < 1/100,
+ 32/33 < (99/100)^2.
+
+The second says 4sqrt(2/33)<99/100. Therefore
+
+ W_ij+4(W^2)_ij
+   <=h_R^2/33+4sqrt(2/33)<1/100+99/100=1,
+
+contradicting (4.4). This proves the STRICT floor (B).
+
+All global minimizers of Phi are faithful: on the compact density space
+a minimum exists. At a singular density keep an eigenframe of M and
+open its whole zero-root subspace to epsilon. The directed formula
+(2.3) changes its energy by -C epsilon+O(epsilon^2), where
+
+ C=sum_j gamma_{t_j}[
+    sum_{i positive,k zero} t_j^2 x_i^2 w^j_ik
+   +sum_{i zero,k positive} t_j x_k^2 w^j_ik].
+
+C is strictly positive. Otherwise the support projection commutes with
+both jumps and their adjoints. J_w,J_w* generate M_2 tensor I;
+multiplying J_c by the resulting Z tensor I supplies I tensor e,
+so their joint algebra is all M_4(C), which has scalar commutant.
+A nonzero proper support cannot commute with it. Entropy, Gibbs and
+mass-normalization changes are O(epsilon^3 |log epsilon|), so the
+normalized deficit strictly decreases. This contradicts minimality.
+At a faithful minimum all the root variations above are legitimate,
+so (B) applies, independently of the sign of its minimum value.
+
+For a faithful zero X of Delta with full Hermitian stationarity,
+the ratio Delta/T is stationary as well, since Delta=0. The smooth
+map between positive inputs modulo scale and faithful trace-one
+densities in section 2 therefore places its rho under (B). In particular
+every stationary, PSD-Hessian first-contact zero in XI.555 is excluded
+from the sector x_min/x_max<=d_R. This uses that section's ACTUAL zero
+conditions; it neither replaces them by binary cuts nor assumes a
+positive definite Gibbs Hessian.
+
+On a field square 0<=b_w,b_c<=B, (B) gives the uniform new floor
+
+ [3 exp(B/3)/(28(1+exp(B)))]^3/33.                           (5.2)
+
+It also implies the simpler bound 9/[1931776 exp(2B)], since
+h_R>=3/(56R^2). Thus the bound decays at worst as exp(-2B), in place
+of the inherited exp(-14B/3). No assertion about a limiting infinite
+field is made. The scalar collar and the remaining first-contact
+conditions from XI.555 continue to apply on this smaller compact set.
+
+At R=16, direct rational substitution gives (C). The new floor is
+larger than the inherited one by >2*10^18; no numerical logarithm is
+needed. For example the faithful four-root family
+
+ x=(d,1/4,1/2,1),  (3/57344)^7 <= d <=576/259468533399229,
+ M=U diag(x)U*,  X=D^(-1/6) M D^(-1/6),  U arbitrary in U(4),
+
+and, more generally, all other positive choices of the two intermediate
+roots in [d,1], cannot contain any stationary point of Phi or any
+stationary zero of Delta. This is a full all-frame spectral-sector
+exclusion, not a chosen fixture, a commuting-tangent test, or a claim
+that the entire sign of those states was previously unknown.
+
+6. ORIGINAL CLOCK, SCOPE AND EVIDENCE
+
+The semigroup is still exp(-u L) with exactly the rates in section 2:
+rate 1 on a Wick degree-one coherence, rate 2 on centered occupation,
+as in Wu v1 (3.26). Define
+
+ B_p(beta)=sinh((1-1/p)beta/2)/sinh(beta/(2p)), B_p(0)=p-1,
+ u(epsilon)=(1/2)log(B_(3+epsilon)(beta)/B_3(beta)).
+
+For N_p(X)=||D^(1/(2p)) X D^(1/(2p))||_p, the original derivative is
+
+ d/depsilon log N_(3+epsilon)(exp(-u(epsilon)L)X)|_0
+       =-Delta(X)/[9 A(beta) T].                            (6.1)
+
+Indeed u'(0)=1/[8 A(beta)], partial_p log N_p=H/(p^2 T), and
+partial_u log N_p(exp(-uL)X)|_0=-4E/(p p' T); at p=3 the
+latter is -8E/(9T). These give (6.1). We have changed no clock,
+generator, field, coefficient, input positivity or entropy hypothesis.
+
+What is settled: the entire spectral sector (B) is excluded from the
+faithful nonscalar stationary-zero problem, for all two actual fields,
+including all separated attained pairs, all complex inputs, and ties.
+All global minimizers have the same stronger floor. The new mechanism
+is the exact Clifford two-step identity and its use in (3.6).
+
+What remains open: stationarity/zero/PSD-Hessian possibilities ABOVE
+the new floor and outside the inherited scalar collar and proven sign
+sectors. We do not prove that the critical cap equals the attained cap
+everywhere, do not exhibit a strict original Wu counterexample, and do
+not prove the unrestricted two-CAR cubic sign or Conjecture 3.14.
+The result does not claim additional mode counts, signs or exponents.
+
+replay.py independently checks the finite algebra and constants using
+exact SymPy and Fraction arithmetic: the CAR relations, all sixteen
+matrix units of (4.3), the Clifford-basis identities, the literal native
+cubic energy against its directed cells on a genuinely complex rational
+frame, coefficient polynomial identities, (4.4) on exact complex frame
+fixtures, and the benchmark/uniform rational margins. It checks the
+pinned source SHA-256 values without writing to the repository.
+certificate.json records the actual successful result. These finite
+checks corroborate the analytic proof, which supplies the arbitrary-frame
+and continuous-parameter quantifiers; they are not sampled substitutes.
+
+This is an ordinary mathematical proof by this single Codex worker,
+without independent review, formal/kernel verification or official Wu
+acceptance. Wu and the inherited source authors retain the attribution
+specified in section 1. The persistent research folder retains proof,
+exact checker and evidence. Only that folder and the two runner-owned
+result paths were written. No worktree, download, build tree, Markdown
+report or external temporary copy was created; there is nothing of that
+kind to clean up.
+
+END OF PROOF
+```
+
+$\square$
+
+## 558. Provenance and scope
+
+Sections 555–556 supply the prior faithful stationary domain and the original norm derivative. The two-step Clifford identity and the improved lower root bound are the new steps. The bound excludes an entire range of possible stationary first contacts in the unequal-field two-CAR problem. The rest of the stationary domain and the full sharp-time conjecture remain open. [Wu, arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1) · [Requests #1256](https://github.com/the-omega-institute/trureturing-requests/issues/1256)
+
+Author proof SHA-256 `8b7785044cca8b5f3402117a9a22fd2127eab8bba2de2b6215184827804af736`.
+
+Independent audit SHA-256 `0f35f4175bd4aa19e667571d79a369a7c9c840ea1e242fbcf67325c261b6662f`.
+
+## 追加锚（本行以下为增补区）
