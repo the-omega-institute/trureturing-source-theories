@@ -1,0 +1,230 @@
+**Theorem 30.1 (Full native quartic value and uniform leading risk).** Put
+
+$$
+\begin{gathered}
+A=573164707946037315623963,\quad
+H_{+1}=1146391813892147697399799,\quad
+H_{-1}=573192451925917341572087,\\
+H_{+2}=573206272006543370083337,\quad
+H_{-2}=1146405633972773725911049,\quad
+B_0=\frac{2009552547934699}{2009613929280000},\\
+V_{+1}(d)=\frac{2A+27150580811371378638848d}{H_{+1}},\qquad
+V_{-1}(d)=\frac{A+10086261699070683774976d}{H_{-1}},\\
+V_{+2}(d)=\frac{A+24042376525530705952768d}{H_{+2}},\qquad
+V_{-2}(d)=\frac{2A+41106695637831400816640d}{H_{-2}},\\
+V_0(d)=\frac{A+2209512817790683478753280000d}{1655295116284353581280000},\\
+d_2=\frac{2164184598595933436648951}{4419200735534879122391040000},\qquad
+d_*=\frac{2303346771004751875}{2326091195337374957568},\qquad
+d_4=\frac{4456982046460854859959799}{4419187765167952295362560000}.
+\end{gathered}
+$$
+
+For every $m_0\in[0,1]$ and every $d\ge0$, the maximum starred
+half-target on the native component union with
+$\ell_0=\ell_1=\ell_2=\ell_3=0$, $|\ell_4|\le256d$ is
+
+$$
+W(d)=\begin{cases}
+V_0(d),&0\le d\le d_2,\\
+V_{-2}(d),&d_2\le d\le d_*,\\
+V_{+1}(d),&d_*\le d\le d_4,\\
+B_0,&d\ge d_4.
+\end{cases}
+\tag{30.1}
+$$
+
+All junctions agree. For every $0<a<d_4$ there are $C_a,T_a>0$ such
+that for every $0<T<T_a$, $d\in[a,d_4]$, $m_0(T)\in[0,1]$ and
+integer $N\ge5$,
+
+$$
+|R_\infty^*(T,dT^4,m_0(T))-W(d)|\le C_aT,\qquad
+|R_N^*(T,dT^4,m_0(T))-W(d)|\le C_aT.
+\tag{30.2}
+$$
+
+Thus the assertion includes arbitrarily growing, shrinking, oscillating
+and exact-mass-one windows, even when they move concurrently with either
+transition. The nonzero $W(0)$ is a jet-LP endpoint, not the zero-error
+whole-record risk, which is zero by six exact reads.
+
+**Proof.** We give exact native primal and dual certificates. For
+$y=(p_0,p_1,p_2,p_3,v_0,v_1,v_2,v_3)^\top$, let
+$C_{ij}=(Q_i,-Q_j)$ and $m_p=(1,1,1,1,0,0,0,0)$,
+$m_v=(0,0,0,0,1,1,1,1)$. Define each affine chord by the invertible
+rational eight-equation system
+
+$$
+m_py=m_vy=1,\quad b_3C_{ij}y=0,\quad
+b_4C_{ij}y=-256d,\quad y_k=0\ (k\in Z_f),
+\tag{30.3}
+$$
+
+where the face data $(f,ij,Z_f)$ are
+
+$$
+(+1,++,(1,4,6,7)),\quad(-1,--,(1,2,4,7)),\quad
+(+2,++,(0,1,6,7)),\quad(-2,--,(0,1,2,7)).
+$$
+
+This specifies the exact physical endpoints without expanded coordinate
+lists. Set $D_k=-b_kC_{ij}y$ for $k=0,1,2$, and realize the gains by
+
+$$
+\alpha_0,\beta_0=\frac1{40}\pm\frac{D_0}2,\qquad
+\alpha_1,\beta_1=\frac\epsilon2\pm\frac{D_1}2,\qquad
+\alpha_2,\beta_2=\pm\frac{D_2}2.
+\tag{30.4}
+$$
+
+The $+1,+2,-2$ chords are nonnegative and satisfy
+$|D_0|<1/20$, $|D_2|<1/10$, $|D_1|\le\epsilon$ respectively on
+$[d_*,d_4]$, $[d_{2+},d_*]$, $[d_2,d_*]$, where
+
+$$
+d_{2+}=\frac{1082088844277810211196663}{2209603610359171267952640000}
+<d_2.
+$$
+
+Their nonprescribed coordinates and slope reserves are strict on the
+open intervals. The $-1$ chord has these properties only on
+$[d_*,d_{4-}]$, where
+
+$$
+d_{4-}=\frac{318355366887181560407441}{315655805713177777274880000}
+<d_4,\qquad
+\frac{48(4603313833317175918592d_{4-}-3448531492259069961)}{H_{-1}}
+=\epsilon.
+$$
+
+Its dual bound below remains valid beyond this physical endpoint. No
+plus-label slope reserve is transferred to that minus chord. Substitution
+in (30.3) gives half-target $V_f(d)$ for all four faces. All reserves
+follow by rational inequalities at the endpoints of these affine chords.
+
+For each same-label face let $r_f=A/(2H_f)$. The complete native dual is
+
+$$
+\frac h2-a_{3f}b_3Q_i-a_{4f}b_4Q_i=r_fw_f,
+\tag{30.5}
+$$
+
+with exact tuples $(w_f,H_fa_{3f},H_fa_{4f})$
+
+$$
+\begin{aligned}
++1:&\ ((1,-3,1,1),-366375394087106772992,-106056956294419447808),\\
+-1:&\ ((1,-1,-1,1),-38750641921122631680,-39399459761994858496),\\
++2:&\ ((-1,-1,1,1),-616498862410845650944,-93915533302854320128),\\
+-2:&\ ((-1,-1,-1,3),-944123614576829792256,-160573029835278909440).
+\end{aligned}
+$$
+
+Both coefficients in each row are negative. The high/low support groups
+are respectively $(\{0,2,3\},\{1\})$, $(\{0,3\},\{1,2\})$,
+$(\{2,3\},\{0,1\})$, $(\{3\},\{0,1,2\})$; every omitted vertex
+has a strict coefficient gap. Since $\max w_f>0>\min w_f$, both native
+supports are attained at mass one for every lower mass bound. There is
+no gain residual. Thus the half-target is at most
+$r_f(\max w_f-\min w_f)+256|a_{4f}|d=V_f(d)$ independently of primal
+feasibility. This uses the full native mass geometry.
+
+Put $P=2303346771004751875$, $Q=2326091195337374957568$. Direct subtraction
+gives the two exact switch certificates
+
+$$
+\begin{aligned}
+V_{+1}-V_{-1}
+&=\frac{3A(Qd-P)}{657103134672640049045617226107160603776817810513},\\
+V_{+2}-V_{-2}
+&=\frac{3A(Qd-P)}{657126899656831533257728635632631624691379090513}.
+\end{aligned}
+\tag{30.6}
+$$
+
+The denominators are positive. Hence minus dominates immediately below
+$d_*$ and plus immediately above it in the leading jet LP. The relevant
+vertex-zero coordinate in (30.3) vanishes there. The earlier $d_{\rm mix}$
+was a sufficient dominance bound, not this switch. Equation (30.6) does
+not locate the crossing at positive time.
+
+For the remaining slope face define a common-coordinate temperature
+contrast $z(d)$ by
+
+$$
+\mathbf1^\top z=0,\quad b_1z=\epsilon,\quad b_3z=0,\quad b_4z=-256d.
+\tag{30.7}
+$$
+
+Its native minus contrast $n=Uz$ has $n_0,n_1,n_2<0<n_3\le1$ on
+$[0,d_2]$, with $n_3=1$ only at $d_2$. Taking componentwise positive
+and negative parts, the exact realization is
+
+$$
+p=n^++(1-n_3)\mathbf1/4,\qquad
+v=n^-+(1-n_3)\mathbf1/4.
+\tag{30.8}
+$$
+
+Both masses are one and all eight coordinates are positive if $d<d_2$.
+Use $D_1=-\epsilon$, $\alpha_1=0$, $\beta_1=\epsilon$ and (30.4)'s
+interior offset/quadratic splitting; rational endpoint substitution gives
+$|D_0|<1/20$, $|D_2|<1/10$ on the closed interval. The common-coordinate
+identity is
+
+$$
+\begin{gathered}
+\frac h2=\gamma_1b_1+\gamma_3b_3+\gamma_4b_4,\\
+\gamma_1=\frac{A}{165529511628435358128}>0,\quad
+\gamma_3=-\frac{71411222521191989248}{1149510497419689987},\quad
+\gamma_4=-\frac{17981061342697619456}{3448531492259069961}<0.
+\end{gathered}
+\tag{30.9}
+$$
+
+On the lower-jet kernel $hz/2=-\gamma_1D_1+\gamma_4\ell_4$.
+For every ordered component, the actual boxes give
+$D_1\ge-\epsilon m_v\ge-\epsilon$. Therefore (30.9) bounds the entire
+union by $\gamma_1\epsilon+256|\gamma_4|d=V_0(d)$, attained by (30.7)–(30.8).
+It remains valid when labels tie and needs no component separation.
+
+For the mixed components, the inherited support certificates (20.1) at
+$c=0$ give the exact half-target bounds
+
+$$
+B_{+-}(0)=\frac{1339705814174699}{2009613929280000}<\frac7{10},\qquad
+B_{-+}(0)=\frac{53589755728487}{80377243353600}<\frac7{10}.
+$$
+
+These follow from the native spatial and coupled slope supports of
+(20.2), not enlarged independent gain boxes. Rational comparison gives
+$V_{-2}(d_2)>7/10$ and $V_{+1}(d_*)>7/10$. On $[d_2,d_*]$, (30.5)
+for $-2$ and $+2$, together with (30.6), bounds every component by the
+attained $V_{-2}$; on $[d_*,d_4]$ use $+1$ and $-1$. Below $d_2$ use
+(30.9). All junction identities hold by substitution. The plateau is
+Theorem 24.1: its upper bound uses the largest window and its lower
+pair has mass one. This proves (30.1).
+
+For (30.2), at the five fixed quartic Chebyshev ages, interpolation of a
+compatible chord and the uniformly bounded fifth heat remainder gives
+$\ell_j=O(T^{4-j})$ for $j<4$ and $|\ell_4|\le256d+O(T)$.
+Apply the appropriate certificate above, using (30.6), (30.9) and the
+mixed bounds for competitors. This proves an upper bound $W(d)+C_aT$
+through both ties. The finite-data compatible-target midpoint is Borel:
+compact native parameter sets give a closed feasible data set and
+semicontinuous extrema; extend it arbitrarily off that set.
+
+For the matching lower bound, start with the relevant mass-one pair
+(30.3) or (30.8), and contract both complete parameters by $A_0T$ toward
+a uniform mass-one relative-interior anchor. The zero-mass six-jet
+inverse of $Z$, §38, prescribes the four lower jets of the signed quartic
+Chebyshev polynomial while preserving jets four and five. The correction
+costs $O(T)$. A sufficiently large fixed $A_0$ supplies native slack and,
+because $d\ge a>0$, an $O(T^5)$ strict band margin absorbing the fifth
+remainder. The resulting half-target loses only $O(T)$, uniformly over
+the finitely many closed branches. Opposite complete analytic half-contrast
+errors give identical whole records before the seed. Their target half-gap
+bounds every procedure, including randomized ones. Upper bounds hold on
+$[0,1]$ and lower pairs have mass one, proving the stated uniformity. No
+infinite-data measurability interchange is used.
+

@@ -1,0 +1,73 @@
+**Theorem 32.1 (Five reads and the next time coefficient).** For every
+$0<\bar d<d_2$ there exist $T_0,\eta_0>0$ such that exact unknown-label
+five-read attainment, the same exact value for every cap $N\ge5$, and
+minimum hard cap five hold uniformly for every moving $m_0(T)\in[0,1]$ on
+
+$$
+0<T<T_0,\qquad 0<d=\delta/T^4\le\bar d,\qquad \eta=T/d\le\eta_0.
+\tag{32.1}
+$$
+
+The exact unstarred radius $r_5=R_5=R_\infty$ satisfies
+
+$$
+\sqrt{14}\,r_5(T,d)=V_0(d)+K_5T+O(dT+T^2/d),\qquad
+K_5=\frac{73486349869160416903168}{19427061449406873616875}>0.
+\tag{32.2}
+$$
+
+In particular, along every regime $T^5\ll\delta\ll T^4$,
+
+$$
+R_\infty^*=\gamma_1\epsilon+256|\gamma_4|\frac\delta{T^4}
++K_5T+o(T),
+\tag{32.3}
+$$
+
+with exact five-read attainment and minimum hard cap five. This does not
+include $d=0$ or the fixed-ratio quintic transition. The inherited
+strictly subcritical quintic range still requires six reads.
+
+**Proof.** In the slope chart the first five jets of $g_b$ vanish, and
+
+$$
+k_5=\ell_5(g_b)=\frac{1147790301823959049}{3955342753382400000}>0.
+$$
+
+Replace the forcing in (31.2) by
+$\eta[g_b(Ts)/T^5]/2$, which is smooth in independent $(T,\eta)$ at
+$(0,0)$. The same nonsingular contact equations give
+$q-q^0,s-s^0=O(T+\eta)$. The unnormalized native perturbation in (31.3)
+is $O(dT+d\eta)=O(T)$ because $d\eta=T$. The entire closed interval
+$[0,\bar d]$ has uniform native reserves in (30.8) and in the free gains.
+Thus the continued pair stays physical as $d\downarrow0$. At the
+separated nearby ages, $\|\nu\|_1=O(T^{-4})$; the full-space residual
+remains $O(T)$, with $\mu_1=2\gamma_1+O(T)>0$ and exactly zero spatial
+residual. Equation (31.6), the identical-whole-record pair and (24.3)
+prove (32.1), including the minimum cap.
+
+For the coefficient, put $h_{54}=\ell_5(H_4)$. First-order forcing is
+$v s^5$ with $v=k_5\eta/2-128h_{54}T$. The monic polynomial $P_5$
+vanishing at the five limiting contacts has $s^4$ coefficient $-5/2$.
+Interior contact motion contributes zero in the linearized value equations
+because those contacts are stationary. Interpolating $s^5-P_5$ therefore
+gives
+
+$$
+q_4=-128-\frac52v+O((T+\eta)^2)
+=-128-\frac54k_5\eta+320h_{54}T+O((T+\eta)^2).
+$$
+
+The exact starred half-target is
+
+$$
+\gamma_1\epsilon+d(a_1T^3q_1+a_3Tq_3+a_4q_4),\qquad
+(a_1,a_3,a_4)=2(\gamma_1,\gamma_3,\gamma_4).
+$$
+
+Its leading part is $V_0(d)$. The remaining singular first-order term is
+$-5a_4k_5d\eta/4=K_5T$, since
+$K_5=-5\gamma_4k_5/2$. Other first-order terms are $O(dT)$ and the
+quadratic remainder is $O(T^2/d)$ uniformly on (32.1), proving (32.2).
+When $d\to0$ and $T/d\to0$, both errors are $o(T)$, proving (32.3).
+

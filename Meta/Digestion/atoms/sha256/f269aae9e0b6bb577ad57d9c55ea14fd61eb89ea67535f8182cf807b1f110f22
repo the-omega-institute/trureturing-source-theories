@@ -1,0 +1,83 @@
+## 34. Provenance, exact replay and formalization scope of this batch
+
+The author proof and separate independent Codex CLI audit are the supplied
+`quartic/proof.txt` and `quartic/audit.txt`, at Theory pin
+`68c58f89f8ff752eed829672d93f76b2945c5a8a`. This preparation used the
+`theory-volume-template` skill to edit that supplied research into an
+append; it was not another independent mathematical audit. The author
+and audit were separate Codex workers, not asserted to be different model
+families or Pro/sshx seats. The audit was serial to the author proof and
+approved the stated mathematical scope, with the attribution correction
+now explicit in §33. It independently replayed the rational calculations
+without their writing entry points, checked native formulas and dual rows,
+and reran all five 160-digit finite-time diagnostics. Preparation checked
+the standard-library exact replay separately.
+
+The mathematical status is ordinary repository-derived proof. The
+all-scale jet framework and six-jet right inverse remain attributed to
+$Z$, §§28–29 and 38–40; the passive lift to its existing sources; the
+saturation and pre-seed cap-four prior to §§23–24; the exposed-face
+continuation method to §17; and the all-horizon finite-read principle to
+Theory #1281, Theorem 27.1. The new content is the complete explicit
+second-fixture quartic formula, its native label switch and remaining
+faces, their finite-time and singular five-read continuation, and the
+verification of the all-horizon principle's hypotheses for this fixture.
+No external-literature priority claim is made.
+
+For portable finite algebra checking, the sole required input is the
+companion `portable_replay.py`; run `python3 -B portable_replay.py`.
+It uses only Python's standard library, with exact rational arithmetic and
+exact arithmetic in $\mathbb Q(\sqrt2)$, and has no source, network or
+file input/output. It reconstructs (18.1), all four affine endpoint
+systems, physical reserves and omitted-vertex gaps, the native duals,
+phase identities, mixed supports, six-jet inverse and target, tangent
+determinants, contact Jacobian, extraction weights and $K_5$. The analytic
+proofs above, rather than that finite replay, establish uniform implicit
+existence, whole-interval norms and minimax/cap statements. The supplied
+`verification.json` records the original exact checks; its author checker
+uses SymPy and is not needed for this portable replay.
+
+The separate supplied `finite-verification.json` records five 160-digit
+mpmath diagnostics: a plus instance below the prior sufficient
+$d_{\rm mix}$, a minus-second instance, a slope instance and two singular
+$d=\sqrt T$ instances. The independent audit reran them, including direct
+matrix-exponential contact checks. They are diagnostics, not interval
+enclosures, numerical $T_0$ bounds or substitutes for whole-interval proof.
+Neither those numerical outputs nor exploratory LP scripts are duplicated
+in this append or required for the exact standard-library replay.
+
+For the same owner-approved continuation associated with Requests #1246,
+the additional proposed formalization targets are Theorem 30.1, including
+the full coupled native LP, all four ordered components, exact thresholds,
+leading-only switch and arbitrary-window quantifiers in (30.1)–(30.2);
+Theorem 31.1, including exact finite-time contact existence, native support
+identities and Borel union midpoint, uniform attainment on all three open
+phases and the inherited randomized/stopped cap-four separation;
+Theorem 32.1, including the two-parameter domain, uniform physical
+realization, exact $K_5$, remainder and strict intermediate-scale
+quantifiers; and Theorem 33.1, including well-defined common target,
+component normal cones, extended Chebyshev contact bound, finite Borel
+midpoint, pre-seed masking and zero-noise unisolvence for the second
+fixture. These are proposed targets, not existing coverage or Lean/kernel
+verification claims. The earlier targets in §26 remain attributed there.
+
+Both literal Laplacians are symmetric conservative connected graph
+Laplacians with strictly negative off-diagonals, and $U$ fixes the port,
+constant vector and target; $U$ is not a positive map. The accepted fixed
+small positive metric-graph lift $E_i$ is positive, mass-preserving and
+has actual tip-zero trace $e^{-tL_i}p$. It therefore transfers every
+construction here with the same ages, native gains, errors, targets and
+transcripts. This is passive diffusion with zero applied injection; the
+previously established common balanced drive may also be subtracted.
+No signed native temperature, positive-reflection assumption, replacement
+by a driven-current observation or extrapolated age is used.
+
+The exact positive-time locations and minimum budgets in the boundary
+layers at $d_2,d_*,d_4$ remain open here; §33 supplies an upper cap of
+eighteen there, not minimum eighteen or boundary five-read attainment.
+The construction of §32 excludes zero ratio and the fixed-ratio quintic
+transition. Other graph/gain fixtures and active mass-boundary phases are
+not settled: mass-one extremizers explain the uniform moving-window
+values here, rather than a new active mass switch. No build, formalization,
+repository publication or formal acceptance is claimed by this batch.
+

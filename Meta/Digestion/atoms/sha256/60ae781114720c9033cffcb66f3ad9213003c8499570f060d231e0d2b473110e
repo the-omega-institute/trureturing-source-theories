@@ -1,0 +1,152 @@
+**Theorem 31.1 (Unknown-label attainment and minimum hard cap).** For every
+compact $J$ contained in any one of $(0,d_2)$, $(d_2,d_*)$, $(d_*,d_4)$,
+there is $T_0(J)>0$ such that for all $d\in J$, $0<T<T_0(J)$ and every
+$m_0(T)\in[0,1]$, five deterministic ages in $[0,T]$, depending only on $(T,d)$ and fixed
+before seeing data, attain $R_\infty(T,dT^4,m_0(T))$. Every cap $N\ge5$ has that exact
+value, and five is the minimum hard cap for sufficiently small $T$.
+The attaining components are respectively minus slope, minus second,
+and plus first. On the slope phase one affine dual estimator serves both
+labels, even if components tie. No five-read assertion is made at the
+three phase boundaries themselves.
+
+**Proof.** Here is an exact implicit design and its native estimator.
+In common coordinates the five tangent signals come from the temperature
+directions and calibration directions
+
+$$
+\begin{aligned}
++1:&\ e_0-e_3,\ e_2-e_3;\quad 1,t,t^2,\\
+-2:&\ U(e_1-e_0),\ U(e_1-e_2);\quad 1,t,t^2,\\
+\mathrm{slope}:&\ e_0-e_3,\ e_1-e_3,\ e_2-e_3;\quad 1,t^2.
+\end{aligned}
+$$
+
+All temperature directions have zero mass. The affine bases are
+$e_3-e_1$, $U(e_3-e_1)$ with zero gains, and zero temperature with fixed
+$D_1=-\epsilon$, respectively. The lower-five-jet determinants in the
+orders displayed are
+
+$$
+-\frac{H_{+1}}{108086391056891904},\qquad
+\frac{H_{-2}}{108086391056891904},\qquad
+\frac{3448531492259069961}{1125899906842624}.
+\tag{31.1}
+$$
+
+Let $H_j(t)$, $0\le j\le4$, be the unique tangent signals whose first
+five Taylor coefficients are the standard basis, and $g_b$ the unique
+signal in the affine span with those five coefficients zero. Thus
+$H_j(t)=t^j+O(t^5)$ and $g_b(t)=O(t^5)$. Set
+
+$$
+G_j(T,s)=T^{-j}H_j(Ts),\qquad
+F(T,d,s)=\frac{g_b(Ts)}{2dT^4}+\sum_{j=0}^4q_jG_j(T,s).
+\tag{31.2}
+$$
+
+The contact equations prescribe values $(-1,1,-1,1,-1)$ at
+$0,s_1,s_2,s_3,1$, and $\partial_sF=0$ at the three interior nodes.
+At $T=0$ their solution is
+
+$$
+F=-C_4(2s-1)=-1+32s-160s^2+256s^3-128s^4,\quad
+(s_1,s_2,s_3)=\left(\frac{1-1/\sqrt2}{2},\frac12,
+\frac{1+1/\sqrt2}{2}\right).
+$$
+
+The eight-equation Jacobian has a Vandermonde value block, zero
+value/node block and derivative/node diagonal $(-128,64,-128)$; its
+exact determinant is $256\sqrt2$. Uniform implicit continuation on $J$
+gives $q-q^0,s-s^0=O(T)$. Uniform $C^2$ control makes $\partial_sF$
+nonzero away from the three node neighborhoods and strictly monotone
+inside each. These are its only three interior zeros. Consequently
+$|F|\le1$ on the entire interval, rather than merely at the contacts.
+
+The actual chord is
+
+$$
+g_T(t)=g_b(t)+2d\sum_{j=0}^4T^{4-j}q_jH_j(t),
+\qquad t_i=Ts_i\in[0,T].
+\tag{31.3}
+$$
+
+Its lower-five-jet vector is $(0,0,0,0,-256d)+O(T)$.
+For $+1,-2$, the endpoint supports, zeros and masses in (30.3) persist;
+the strict reserves on $J$ make the continued endpoints physical. For
+the slope chart, the sign pattern of (30.7) persists with $n_3<1$
+uniformly, so (30.8) gives positive mass-one endpoints. Its fixed slope
+bounds remain exact and other gains interior. Errors $-g_T/2,+g_T/2$
+are admissible analytic complete curves fixed before the seed. They
+produce the same whole record and the continued target half-gap is a
+lower bound for every allowed policy.
+
+For the upper bound, let $a_j$ be the full starred target of the
+temperature part of $H_j$. The unique sample weights satisfy
+
+$$
+\sum_{i=0}^4\nu_iH_j(Ts_i)=a_j\quad(0\le j\le4),\qquad
+T^4\nu\longrightarrow a_4(16,-32,32,-32,16),\quad
+\|\nu\|_1=O(T^{-4}).
+\tag{31.4}
+$$
+
+Here $a_4<0$, so each weight has its contact's sign. Write the full
+common-coordinate residual target row as
+$(\rho_T,-\mu_0,-\mu_1,-\mu_2)$ after subtracting the sample functional.
+For any complete parameter, removing its first five jets with the $H_j$
+leaves $O(t^5)$. Applying the weights makes this $O(T)$ uniformly over
+the full native set, so the residual converges to twice (30.5) or (30.9).
+
+On $+1,-2$, all three calibrations are tangent and
+$\mu_0=\mu_1=\mu_2=0$ exactly. The two spatial tangent equalities and
+$\rho_T\mathbf1=0$ force the appropriate native spatial row to equal
+$r_Tw_f$ exactly, with $r_T=2r_f+O(T)>0$. Its full native range is
+$[r_T\min w_f,r_T\max w_f]$ for every mass window. Thus the affine
+known-label estimator and its exact starred radius are
+
+$$
+\widehat X_f=\frac{\sum_i\nu_iY(Ts_i)+r_T(\max w_f+\min w_f)/2}{\sqrt{14}},
+\qquad
+r_f^*(T,d)=\delta\|\nu\|_1+\frac{r_T(\max w_f-\min w_f)}2.
+\tag{31.5}
+$$
+
+Support equality and the weight signs identify this radius with
+$h(p_T-v_T)/2$, the whole-record lower bound.
+
+On the slope chart all zero-mass temperature directions are tangent,
+$\mu_0=\mu_2=0$ exactly, and $\rho_T$ is constant with zero sum, hence
+zero. This holds in both labels. Also $\mu_1=2\gamma_1+O(T)>0$.
+The actual coupled box gives residual range $[-\epsilon\mu_1,0]$;
+both extremes are attained at mass one. The single estimator serving
+every label is therefore
+
+$$
+\widehat X_0=\frac{\sum_i\nu_iY(Ts_i)-\epsilon\mu_1/2}{\sqrt{14}},
+\qquad
+r_0^*(T,d)=\delta\|\nu\|_1+\frac{\epsilon\mu_1}2
+=\frac{h(p_T-v_T)}2.
+\tag{31.6}
+$$
+
+For $+1$, interpolation at these same five ages applies the $-1$
+certificate to give competing $--$ half-gap $V_{-1}(d)+O(T)$.
+Equation (30.6) gives a uniform strict gap on $J\subset(d_*,d_4)$;
+the mixed bounds stay below $7/10+O(T)$. The compatible-range midpoint
+over both native labels consequently has exactly (31.5)'s radius.
+For $-2$ use $+2$, the second identity in (30.6), and the same mixed
+bounds on $J\subset(d_2,d_*)$. Compactness again makes this midpoint
+Borel. The label-specific affine estimator (31.5) itself is not asserted
+to serve both labels. On the slope face (31.6) already proves the union
+upper bound without a strict gap.
+
+Every upper bound holds on $[0,1]$ and every lower pair has mass one,
+proving uniformity for all moving windows. Finally the inherited
+pre-seed physical-prior bound (24.3) gives
+$R_4^*\ge B_0-C\sqrt T$ against arbitrary randomized, clustered,
+repeated and stopped causal queries. On each stated compact $J$,
+$W(d)$ is uniformly strictly below $B_0$, whereas the exact radius
+above is $W(d)+O(T)$. Thus $R_4>R_5$ for small $T$.
+This cap lower bound relies on those inherited physical priors; contact
+counting alone would not prove it.
+
