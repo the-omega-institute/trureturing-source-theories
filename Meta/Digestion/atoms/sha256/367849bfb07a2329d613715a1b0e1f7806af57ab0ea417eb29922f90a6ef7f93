@@ -1,0 +1,4 @@
+## 77. Source and remaining adaptive gap
+
+The geometry, coefficient map, and four-input construction are from §§74–75 at [Theory edff1d53e830](https://github.com/the-omega-institute/trureturing-source-theories/blob/edff1d53e830ae00a4143ec25628b0df0301b84a/docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_II.md#74-original-coordinate-recovery-after-an-untrusted-zero-prefix). The new part is the weighted decision-tree calculation on the static family and its quantitative transfer to all the original targets. The full-fibre adaptive cap and its positive-error minimax risk remain open. The prefix hypothesis here is that the 65 reported coordinates are zero.
+
