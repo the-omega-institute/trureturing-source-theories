@@ -1,0 +1,10 @@
+## 97. Arbitrary-age Gaussian recovery at every fixed exponential noise rate
+
+Continue the same positive complete-network family, fixed masses and port frame of II §§87–88 and III §90. The active probability law $\mu$ has at most $q$ unknown nodes in $[a,a+\epsilon]$, $a>0$, and
+
+$$
+H_\mu(t)=B_0(t)+Vf_\mu(t),\qquad f_\mu(t)=\int e^{-t\lambda}\,d\mu(\lambda),\qquad Q_\mu=\int\lambda^{-1}\,d\mu(\lambda),
+$$
+
+where $B_0(t)$ is known and $V\ne0$ is fixed. Keep §90's physical positivity cutoff. At each positive finite age the observation is the raw matrix $Y=H_\mu(t)+\sigma Z$, with fresh standard Gaussian $Z$ in the real symmetric port-matrix space for the Frobenius inner product. The known $\sigma$, independent private seed and independent noises have exactly §94's meaning. Let $\mathcal R(\epsilon,\sigma)=\inf_A\sup_\mu\mathbb E|\widehat Q_A-Q_\mu|$, where $A$ ranges over jointly measurable causal policies with at most $m$ queries, repetitions and early stopping allowed, and the input is fixed before the seed and noises. Ages now have no upper bound.
+

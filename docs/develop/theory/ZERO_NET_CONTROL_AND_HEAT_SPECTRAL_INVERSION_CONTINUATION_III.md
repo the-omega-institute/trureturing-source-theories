@@ -644,3 +644,71 @@ The Gaussian audit is conditional on the separately audited exact-data bounds. I
 The final provenance paragraph of §95 contains a publication-generator control-character escape where the LaTeX command `\asymp` was intended. Its structural-to-noise crossover sentence is to be read as follows: the crossover occurs at $\sigma\asymp\epsilon^D$, where $D=4q-3$, and the risk saturates at order $\epsilon$ when $\sigma$ reaches order $\epsilon$. This is the direct comparison of the two terms in Corollary 94.1. The corollary's displayed risk formula, hypotheses and complete proof in §94 are correct. This appended notation correction preserves every previously published source and atom byte. It is an editorial correction by the publication seat; it introduces no new mathematical theorem or independent-review claim.
 
 ## 追加锚（本行以下为增补区）
+
+## 97. Arbitrary-age Gaussian recovery at every fixed exponential noise rate
+
+Continue the same positive complete-network family, fixed masses and port frame of II §§87–88 and III §90. The active probability law $\mu$ has at most $q$ unknown nodes in $[a,a+\epsilon]$, $a>0$, and
+
+$$
+H_\mu(t)=B_0(t)+Vf_\mu(t),\qquad f_\mu(t)=\int e^{-t\lambda}\,d\mu(\lambda),\qquad Q_\mu=\int\lambda^{-1}\,d\mu(\lambda),
+$$
+
+where $B_0(t)$ is known and $V\ne0$ is fixed. Keep §90's physical positivity cutoff. At each positive finite age the observation is the raw matrix $Y=H_\mu(t)+\sigma Z$, with fresh standard Gaussian $Z$ in the real symmetric port-matrix space for the Frobenius inner product. The known $\sigma$, independent private seed and independent noises have exactly §94's meaning. Let $\mathcal R(\epsilon,\sigma)=\inf_A\sup_\mu\mathbb E|\widehat Q_A-Q_\mu|$, where $A$ ranges over jointly measurable causal policies with at most $m$ queries, repetitions and early stopping allowed, and the input is fixed before the seed and noises. Ages now have no upper bound.
+
+**theorem 97.1 (positive-noise arbitrary-age bounds).** Fix $q\ge2$, $m=2q-2$ and $D=2m+1=4q-3$. Let $S>0$ be a fixed cutoff admitted by the common-prior exact-data theorem 91.1. There are $c,C,\epsilon_0>0$, depending only on the fixed physical data, $q,a,S$, such that for $0<\epsilon<\epsilon_0$ and every $\sigma>0$, putting
+
+$$
+h=\min\left\{\epsilon,\frac{aS}{1+\max\{0,\log(1/\sigma)\}}\right\},
+$$
+
+one has
+
+$$
+c\bigl[h^D+\min\{\epsilon,\sigma\}\bigr]\le\mathcal R(\epsilon,\sigma)\le C\bigl[\epsilon^D+\min\{\epsilon,\sigma\}\bigr].
+$$
+
+Moreover, for every fixed $K>0$ there are positive constants $c_K,C_K,\epsilon_K$ such that, uniformly for $0<\epsilon<\epsilon_K$ and $\sigma\ge K e^{-aS/\epsilon}$,
+
+$$
+c_K\bigl[\epsilon^D+\min\{\epsilon,\sigma\}\bigr]\le\mathcal R(\epsilon,\sigma)\le C_K\bigl[\epsilon^D+\min\{\epsilon,\sigma\}\bigr].
+$$
+
+Proof. First prove the structural lower bound in the latter range. Fix any policy and estimator; pad early stopping with ignored reads at a fixed early age. Use the physical prior $\Pi_\epsilon$ of theorem 91.1, independent of policy and seed. Compare the actual experiment $P_\mu$ with a reference $Q_\mu$ running the same policy and seed: at an early age $\epsilon t\le S$ retain the actual mean, and at a late age $t>S/\epsilon$ replace it by $B_0(t)$. Every covariance remains $\sigma^2 I$. At the same seed and observed history both experiments choose the same next age, even for discontinuous policies. Their joint density ratio is therefore the product of conditional Gaussian ratios; early factors equal one. In the reference generative representation the increments $Z_j$ are independent standard Gaussians. A late factor is
+
+$$
+\exp\left(\langle u_j,Z_j\rangle_F-\tfrac12\|u_j\|_F^2\right),\qquad u_j=\frac{Vf_\mu(t_j)}{\sigma},\qquad \|u_j\|_F\le L:=\frac{\|V\|_F}{K},
+$$
+
+because $f_\mu(t)\le e^{-at}$. On $E=\{\|Z_j\|_F\le1\text{ for all }j\le m\}$ the ratio is at least $\eta=\exp[-m(L+L^2/2)]$. In this generative representation $p_E=Q_\mu(E)>0$ depends only on $m$ and matrix dimension, independently of $\mu$, policy, $\epsilon$ and $\sigma$.
+
+Conditioned on $E$, the reference is a valid randomized simulation using at most $m$ early exact reads. Presample the private seed and truncated Gaussian increments independently of $\mu$. At an internally selected early age, query the exact heat matrix and add its presampled increment; at a late age supply $B_0(t)+\sigma Z_j$ without an oracle call. Subsequent real queries remain measurable functions of this enlarged seed and earlier exact answers, and all satisfy $\epsilon t\le S$. Theorem 91.1 gives conditional integrated risk at least $c_0\epsilon^D$. Apply the likelihood lower bound separately for each $\mu$ and then integrate:
+
+$$
+\int\mathbb E_{P_\mu}|\widehat Q-Q_\mu|\,d\Pi_\epsilon(\mu)\ge\eta\int\mathbb E_{Q_\mu}\bigl[|\widehat Q-Q_\mu|\mathbf1_E\bigr]\,d\Pi_\epsilon(\mu)\ge\eta p_Ec_0\epsilon^D.
+$$
+
+The transcript representation of $E$ may depend on $\mu$; the comparison is pointwise in $\mu$, while its generative seed law is independent of the input. No independence of the selected late ages is assumed. Equality $\epsilon t=S$ is early, and equality at the positive noise threshold is included.
+
+The separate noise test is uniform over all ages. Translate a fixed interior positive node law by $\delta=c_1\min\{\epsilon,\sigma\}$, with $c_1>0$ small, keeping both laws in $[a,a+\epsilon]$ before the seed is drawn. Their $Q$ separation is at least $\delta/(a+\epsilon)^2$, while their raw heat separation is at most $\|V\|_F\delta/(ea)$ at every $t>0$. The conditional Gaussian KL chain bound is at most $m\|V\|_F^2\delta^2/(2e^2a^2\sigma^2)$. Choose $c_1$ to make it at most $1/8$; Pinsker and the two-point absolute-loss test give $c\min\{\epsilon,\sigma\}$. Combining the two lower bounds by $\max(x,y)\ge(x+y)/2$ proves the threshold-range lower bound.
+
+For the upper bound, project raw readings onto $V$ after subtracting $B_0(t)$ and use II §88's tuned bounded-age Radau estimator. Its physical-reading coefficients $b_j e^{at_j}$ are uniformly bounded, so its expected error is at most $C(\epsilon^D+\sigma)$. When $\sigma>\epsilon$, instead use the no-query midpoint of $[1/(a+\epsilon),1/a]$, with error $O(\epsilon)$. This proves the upper bound for every $\sigma\ge0$; it asserts existence of these designs, not an upper bound for every policy.
+
+For arbitrary positive $\sigma$, the width-$h$ family is a subclass of the width-$\epsilon$ family in the same fixed frame: replace each physical normalized offset $u_j$ by $(h/\epsilon)u_j$. Known stationary and inactive terms and the baseline $aP_0$ are unchanged. Writing $\ell=\max\{0,\log(1/\sigma)\}$ gives $aS/h\ge1+\ell$ and hence $e^{-aS/h}\le e^{-1-\ell}\le\sigma$. Apply the proved threshold bound with width $h$ and $K=1$ to obtain $c h^D$, with constants uniform in $h$. Combine this with the full-width translation test, which supplies $c\min\{\epsilon,\sigma\}$ rather than merely $c\min\{h,\sigma\}$. This proves the first display. The subinterval prior may depend on the known $\epsilon,\sigma$ and remains independent of policy and seed. $\square$
+
+**corollary 97.2 (uniform matching at every fixed exponential rate).** For every fixed finite $B>0$, there are $c_B,C_B,\epsilon_B>0$ such that for every $0<\epsilon<\epsilon_B$ and every $\sigma\ge e^{-B/\epsilon}$,
+
+$$
+c_B\bigl[\epsilon^D+\min\{\epsilon,\sigma\}\bigr]\le\mathcal R(\epsilon,\sigma)\le C_B\bigl[\epsilon^D+\min\{\epsilon,\sigma\}\bigr].
+$$
+
+Proof. For $\epsilon\le1$, $\ell\le B/\epsilon$, so $h\ge\epsilon\min\{1,aS/(B+1)\}$. Apply theorem 97.1. Constants may depend on $B$; no uniformity as $B\to\infty$ is claimed. This covers algebraic, subexponential and every fixed-rate exponential noise scale, retaining the crossover $\sigma\asymp\epsilon^D$ and saturation at $\sigma\ge\epsilon$. $\square$
+
+## 98. Sources and scope of the arbitrary-age extension
+
+This is a compact editorial rendering of the heat research author's proof, with literature status `repo-derived`. The Omega Institute's positive realization and normalization in II §§87–88, common-prior theorem 91.1 and scoped Gaussian corollary 94.1 are antecedents. Classical approximation/quadrature attribution, including Tobias Jawecki, arXiv:2410.04885, remains as in II §87; I Theorem 70.1 and §70.7 supply the earlier causal Gaussian testing and saturation method on a different known-pole family. The new inference is the late-reading likelihood comparison and its same-frame subinterval consequence. No external priority is asserted.
+
+The accepted scoped Gaussian antecedent is Theory #1306, revision `c524fee8f4ccad7b4a11046f2b61bab92905e453`; its linked notation correction is §96, Theory #1307, revision `7428d8cc3cdcf3c3c3c1be4e5fd2ae76a867b74b`. Their accepted text and provenance remain byte-preserved. The exact-data publication is Theory #1303, revision `0426a68cd63b4b301734ef87c8cc21b75a0b5f1f`; II §§87–88 are read at `3472de2ad6214a9a769b006ce3b4c710349bfa9a` (II manuscript SHA-256 `9ac94f11f04e1ba1cd7494a17f567dbaa9ae8f4a53bda24256962d370fb2a2d2`). Persistent author source `heat/gaussian-unrestricted-ages.txt`: SHA-256 `e45323a3a36c4c4717996e480fae2f1e9bbe9b2b6a7cb18ce13fd917d1955243`; companion `heat/gaussian-risk.txt`: `988dddb28b79820fe8aadae27e19d72cafb25bdfb24c048e296eff41874f52f0`; exact-data `heat/proof.txt`: `9beb4f715a4d88177275a506013c59694150c1161f4b94c0be84462f9625aee4`. Independent ordinary-mathematical audit `gaussian-unrestricted-audit/audit.txt`: `6bf1485e84be26e17c62d29fd74be9482feae01c834814d4511a5645dcdd4a3f`, verdict APPROVE, including the subinterval consequence.
+
+The $h^D$ lower bound remains valid at genuinely superexponentially small positive noise, but for $q>2$ matching $\epsilon^D$ order there and unrestricted exact data $\sigma=0$ remain open. The $q=2$ all-noise result remains theorem 92.1 and corollary 94.1. Physical balanced-port dissipation and the nonzero centered response direction inherit only II §87's fixed factors, with its balanced-current hypotheses; no general-port Kron scaling is added. These are ordinary analytical order bounds, without a sharp adaptive leading constant, Lean/kernel verification or frozen coverage. This supplements [Requests #1943](https://github.com/the-omega-institute/trureturing-requests/issues/1943).
+
+## 追加锚（本行以下为增补区）
