@@ -2209,3 +2209,374 @@ The physical family and prior are those of §§99 and 107. The proof uses the Ja
 The mathematical proof and its independent audit have SHA-256 digests `3a78e80f258051f08bcc8629ea3be04af8ea5e891575d569fdf6ee2211218d7f` and `fb669d58578d6234a0ce9601e64d0c61760c7c9e5733bb6174f291c120fef689`. The original mixed-age problem with arbitrary intermediate windows remains open.
 
 ## 追加锚（本行以下为增补区）
+
+## 119. Unrestricted exact causal four-age heat inversion
+
+**theorem 119.1 (unrestricted positive-age minimax order).** In the original positive $q=3$ network and fixed physical prior (107.1), use at most four exact reads at arbitrary finite positive normalized ages. For every fixed private seed and every jointly measurable causal strategy the prior absolute DC error is at least $c\epsilon^9$ for sufficiently small $\epsilon$ in the physical positivity range. The minimax order is $\Theta(\epsilon^9)$. For each $\delta>0$ there is a fixed interior event $W$ of positive prior mass such that the same prior error is at least $c_\delta\sum_{j=0}^4\epsilon^{9-2j}\pi(W\cap\{J=j\})$, with $J$ the number of distinct original ages at least $\delta$. The minimax order is $\Theta(\epsilon)$ when every allowed age is at least $\delta$. Repeated queries, early stopping, and the exact centered matrix and fixed nonzero balanced-current target versions are included.
+
+Proof. The physical readout, prior, and late coordinates come from §§99, 101, 107, 111 and 113. The proof uses a local exact fibre for each limit of the sorted age list. Analytic continuation of the largest node certifies variation along that fibre.
+
+```text
+UNRESTRICTED EXACT CAUSAL FOUR-AGE HEAT INVERSION IN THE ORIGINAL q=3 NETWORK
+
+The physical setting, target and prior are exactly Theory III §§99 and
+107.1 at immutable 8a6bc2931828defef1987185b4e2f15b878c2f7f, source
+docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION_CONTINUATION_III.md.
+The finite separated and two-band antecedents are §§101–104, 109 and
+111–118. The result uses the exact late-age coordinates of §§101,111,113
+and retains their original physical interpretation. The new ingredients
+are unrestricted compactification of all sorted ages and a Chebyshev
+continuation argument for the moment variation on every limiting fibre.
+
+Theorem. In the original positive q=3 network with known scale
+epsilon>0, consider every jointly measurable causal policy using at
+most four exact reads at arbitrary positive finite normalized ages,
+with private randomness fixed independently of the law. One fixed
+physical prior pi, exactly (107.1), gives expected absolute DC error
+at least c epsilon^9 at each fixed seed for all sufficiently small
+epsilon in the original positivity range. The minimax error is
+Theta(epsilon^9). The constants do not impose any upper bound,
+separation, ordering of causal choices, or lower cutoff on the ages.
+
+More precisely, fix any delta>0, and let J be the number of distinct
+original ages at least delta. There is a fixed prior-interior open
+neighborhood W, pi(W)>0, such that for each private seed
+  integral |Rhat-R_epsilon| d pi >= c_delta sum_{j=0}^4
+                     epsilon^(9-2j) pi(W intersect {J=j}).
+Here W and the constants can depend on delta and the original fixed
+physical data. In particular the minimax order with all allowed ages
+at least delta is Theta(epsilon). Repeat/stop policies and the exact
+centered matrix and fixed nonzero balanced-current losses are included.
+
+1. Positive-law coordinates and limiting readouts.
+
+The ordered physical law is nu=w delta_l+v delta_z+p delta_b,
+p=1-w-v>0, 0<l<z<b<1. The probabilities and all gaps have positive
+lower bounds on the interior prior boxes used below. Let A=log w,
+B=log(v/w), and F(t)=integral exp(-tx) dnu(x). The exact physical
+observable at normalized age t is equivalent to this raw F(t)
+by §99's known rescaling and terms. The scalar target is
+R_epsilon=integral (a+epsilon x)^(-1) dnu(x), with fixed a>0.
+
+Take a base sorted age quadruple in the compact space
+Q={0<=t_1<=t_2<=t_3<=t_4<=infinity}, with k initial zeros, m
+strictly positive finite entries (counting multiplicity), and ell
+terminal infinities, k+m+ell=4. We associate a limiting four-output
+map on the physical laws. The zero coordinates are moments M_1,...,M_k.
+The finite positive coordinates are the consecutive Newton divided
+differences in the positive list, applied to F, with the continuous
+confluent convention. Taken together with mass, these coordinates
+fix integrals of the functions
+  1,x,...,x^k, x^i exp(-tx) for each distinct t>0 in the base
+quadruple, 0<=i<multiplicity(t). The equality of spans follows by
+Newton–Hermite interpolation in the time variable. For each additional
+copy of a knot the highest new derivative there has a nonzero
+coefficient in the corresponding divided difference. The factors
+(-1)^i converting derivatives in time to polynomial times an
+exponential are also nonzero.
+
+The late limiting coordinates for ell=0,1,2,3,4 are respectively
+(), (l), (l,A), (l,A,z), and (l,A,z,B). At an actual nearby list
+of four distinct finite positive ages use
+(a) the divided differences with the included free value F(0)=1
+as in §101 on the k earliest slots,
+(b) the positive-list divided differences on the next m slots,
+(c) the exact late transforms of §101 for ell<=2, §111 for ell=3
+and §113 for ell=4 on the last ell slots. Reorder late coordinates
+to agree with the displayed order. Every part is exactly invertible
+on raw answers near its actual image, with a nonsingular Jacobian.
+Each part uses disjoint slots. In particular the two late coordinates
+of §101 solve two independent secant equations, and the three- and
+four-late inverse formulas are explicit in §§111 and 113.
+
+On any fixed small physical box, as an actual sorted distinct list
+tends to the base list, its transformed output approaches the limiting
+one in C^1 on laws. For early and finite slots this follows from
+the simplex divided-difference integral, with its law derivatives
+continuous even at coincident times. For the late sets this is the
+rank of estimates of §§101,111,113: the errors tend to zero with the
+smallest age in the selected late set and are uniform in all gaps
+and ratios. The transformed coordinate map never replaces the precise
+physical reads by their limiting values.
+
+2. An elementary property of exponential polynomials.
+
+A real space spanned by x^i exp(lambda x) for finitely many distinct
+real lambda and 0<=i<multiplicity(lambda) is an extended Chebyshev
+space on every real interval. Indeed, divide by exp(lambda_0 x)
+and differentiate. This kills the constant term in the chosen
+polynomial block, reduces that block by one dimension, and keeps
+the other full blocks because lambda-lambda_0 is nonzero. Rolle's
+theorem with multiplicity gives induction on the dimension. If the
+derivative vanishes identically the original nonzero function is
+a single nonvanishing exponential. Thus a nonzero function in
+dimension n has at most n-1 zeros with multiplicities. In particular
+the n-by-n evaluation matrix at any increasing n real nodes is
+nonsingular, and its determinant has constant sign on the connected
+set of increasing lists. Columns at any <=n distinct nodes have
+full rank (extend the list to n). If a nonzero signed array on n+1
+increasing nodes annihilates this space, its signs strictly alternate:
+its one-dimensional kernel is the alternating vector of maximal
+minors, and all those minors have the same nonzero sign.
+
+3. An analytic fibre extends to arbitrarily large b.
+
+Fix any interior physical law and a base list as in Section 1. Hold
+the ideal outputs fixed. Removing any frozen lower atoms gives the
+following unknown parts. Mass is included as a constraint in every
+row. A fixed left node in the table has variable weight.
+
+ ell   frozen atoms           fixed left   free interior   right  n
+  0    none                   none         l,z             b      5
+  1    none                   l            z               b      4
+  2    w delta_l              none         z               b      3
+  3    w delta_l              z            none            b      2
+  4    w delta_l + v delta_z  none         none            b      1
+
+For ell=2 or 3 the anchor w is fixed, and for ell=3 z is fixed.
+For ell=4 both remaining anchor values fix w,v. For the unknown part
+of the law impose n=1+k+m exact constraints of Section 1, after
+subtracting the frozen atoms' contributions. The total remaining
+mass is positive and fixed. If there are i free interior locations
+and f shared fixed-left locations (f=0 or 1), the unknown measure
+has r=i+f+1 atoms, and n=r+i=2i+f+1.
+
+For fixed b, the constraint Jacobian in the r weights and i free
+interior locations is invertible. A left null relation would be an
+exponential polynomial in the n-dimensional space with a value
+zero at each unknown atom and a derivative zero at each of the i
+interior atoms, as every weight is positive. These are n zeros
+with multiplicities, impossible by Section 2. The law obtained by
+also letting b vary is analytic locally by the analytic inverse
+function theorem. This computation with mass included proves that
+the limiting four-output law map plus the original largest-node
+coordinate is a local analytic coordinate map in the mass-one law
+manifold. To see this directly, hold the anchor coordinate outputs
+fixed first and use the displayed nonsingular constraint system for
+the other parameters with mass. The anchored lower atoms are recovered
+from these anchor outputs as listed in the table.
+
+Here is an elementary continuation proof, which avoids assuming a
+global parametrization for generalized quadratures. Fix a reference
+value b0 at an interior law and increase the right endpoint b beyond
+b0 in the analytic fibre. There is at most one possible solution at
+each b among positive measures of the designated form. Indeed two
+competing node sets share the right endpoint, and also the fixed left
+endpoint if present. The total support has at most 2r-1-f=n nodes,
+so equality of their n moments forces equality of the measures.
+The branch therefore continues uniquely wherever it stays positive
+and its nodes stay distinct.
+
+Compare any solution at b>b0 to the original one. Their difference
+annihilates the n constraints, is nonzero because the endpoint b
+has positive mass, and has at most 2r-f=n+1 nodes. Hence the support
+of the difference has exactly n+1 nodes and their signs alternate,
+ending with positive sign at b. When f=1 its sign at the fixed
+left endpoint is positive because n is even in that case. After that
+possible left endpoint, the signs are old, new, old, new, ending
+with b0 and then b. Thus the new interior nodes are strictly
+interlaced with the old ones and are below b0. For f=1 the weight at
+the shared left node strictly increases from its reference value.
+
+This branch cannot terminate at a finite maximal b*=sup b>b0.
+All weights and all earlier nodes are bounded so there is a limit
+along a subsequence from below. Earlier nodes cannot coalesce.
+Compare with the original reference at b0 to bound the earlier
+node of any adjacent pair above by the next interior node of the
+reference. Compare with a second fixed branch value b1 in (b0,b*)
+to bound the later node below by its strictly larger value at b1.
+The last interior node stays below b0<b*. A fixed left node and the
+first interior node have a positive gap as well. The common left
+weight, when present, stays positive. If any other weight were
+zero in the limit, the surviving unknown part would have at most
+r-1 nodes. The support of its difference from the original would
+have at most (r-1)+r-f=n nodes, and hence matching moments would
+force the two measures to coincide. This is impossible since the
+original has r positive masses. Thus every weight stays positive
+at the limiting law. The nonsingular fixed-endpoint Jacobian there
+gives an analytic branch across b*, which is the same branch on
+their overlap by uniqueness. This contradicts maximality. For r=1
+all these statements hold directly, with the positive remaining mass
+at b being constant. The frozen atoms stay fixed throughout. The
+continuation here is an analytic argument about the limiting moment
+constraints. The lower bound will use only the original prior laws.
+
+We claim liminf_{b->infinity} p(b) b^k>0 for the right-endpoint
+mass. If it failed, along a sequence its contributions to all
+constraint functions would vanish, since the only polynomial
+constraints have degree <=k and the positive-rate exponential
+polynomial functions decay. The earlier nodes stay bounded, their
+weights have subsequential limits, and any common left weight stays
+positive. The limiting measure excluding the right node would have
+at most r-1 nodes and the same n specified moments. The same support
+rank contradiction applies. Thus the liminf is positive. For any
+nonzero polynomial combination P of the monomials x^(k+1),...,
+x^(2k+1), the integral of P along the analytic fibre is unbounded
+in magnitude as b tends to infinity. Its leading term from the
+right node grows at least like b^(degree(P)-k), and the other
+node contributions are bounded. By analyticity, the integral of P
+is nonconstant on every nondegenerate local interval of b about any
+interior physical law. This proves the desired variation for
+arbitrary limiting positive finite and confluent ages.
+
+4. Uniform exact local charts by compactness.
+
+Fix the central three-node law nu_* of (107.1). For each base list
+choose coordinates (y,b) given by its limiting outputs y from
+Section 1 and the largest node b, near nu_*. By Section 3 one can
+choose a closed product box around the central point inside the
+original prior. Choose it small enough that the local inverse and
+its derivatives extend smoothly to an open neighborhood. The prior
+density in these coordinates is positive and bounded above and
+below. For any y fixed in the box and normalized coefficients
+max_i |p_i|=1, Section 3 gives positive distance from constants in
+L^1 of the b interval for the function
+  b -> sum_{i=0}^k p_i a^(-k-2) i!/(i+k+1)! M_(i+k+1)(y,b).
+Distance to constants is continuous in y and those coefficients.
+Compactness gives a positive uniform lower bound for that distance.
+
+For actual age lists sufficiently close to the base list, the
+exact transformed map is y plus a C^1-small error on this box
+with b free, as shown in Section 1. Choose the neighborhood small
+enough for the following properties. Every raw transcript whose
+transformed value is in a fixed inner y box has an exact graph
+y=y(b) over the whole b interval within the full box. Its y
+coordinate differs from the recorded inner value by the small
+uniform error and its transformed y Jacobian is uniformly
+invertible, with determinant bounded above and below. These
+properties follow by applying the contraction map y -> recorded
+value minus the error term on a closed ball about that value and
+using the error's derivative norm less than 1/4 for uniqueness
+on the full product box. Every law in a smaller neighborhood of
+nu_* produces an inner output for every such nearby actual list.
+
+There is one such open age neighborhood of each base point, and
+the sorted age space is compact after adding 0 and infinity.
+This gives a finite cover by these patches. Intersect the smaller
+law neighborhoods of nu_* for this finite cover to get one fixed
+open W in the original prior. All constants needed below are made
+uniform by taking the corresponding finite extrema. When the
+strengthened assertion for delta is desired, use also a finite
+cover of each closed subspace Q_j defined by at least j entries
+>=delta, for j=0,...,4. Its base points have k<=4-j zeros. Include
+all of these patches in the finite list before choosing W. One
+can choose the first available patch in the cover of Q_j on the
+event J=j, as a deterministic Borel function of the actual list.
+The chosen chart and transformed outputs are then defined on each
+recorded transcript. This does not condition on unobserved data.
+
+5. Residual target and arbitrary causal strategies.
+
+For the k small slots of a chosen patch let s_1,...,s_k be their
+actual distinct positive times. In addition to their exact readings
+use known mass. Match the first k+1 initial jets of
+f_epsilon(x)=(a+epsilon x)^(-1) by a function h in the span of
+1 and these k exponentials, which is possible by the nonsingular
+initial jet Vandermonde. Its integral is constant on the exact
+fibre. The calculation of (102.3), rephrased here, is exact.
+Write n=k+1 and L=d/dx times prod_i (d/dx+s_i). Its application
+to f_epsilon has form P(x)/(a+epsilon x)^(n+1), where P is a
+polynomial of degree at most k, with
+P(-a/epsilon)=(-1)^n n! epsilon^n. For its monomial coefficients
+p_i, N=max_i |p_i| therefore satisfies N>=c_a epsilon^(2k+1)
+for small epsilon. The zero initial jets of f_epsilon-h give the
+factorization by the Volterra integrals
+J_s g(x)=integral_0^x exp(-s(x-u))g(u)du. On [0,1] these have
+operator norm at most one and ||J_s-J_0||<=s. Consequently
+  f_epsilon - h
+    = a^(-n-1) sum_{i=0}^k p_i i!/(i+n)! x^(i+n)
+          + O((max_i s_i + epsilon) N)
+in uniform norm. When k=0 h=1/a, the maximum of the empty small
+list is zero and the same calculation holds.
+
+The polynomial part has distance at least c_patch N from constants
+along every ideal local fibre in the product box by Section 4.
+The replacement of its ideal output by the exact graph costs at
+most C_patch times the coordinate error times N in this distance.
+The uniform-norm Volterra error likewise costs at most a constant
+times (max s_i+epsilon)N. The patch neighborhoods in Section 4 can
+be taken small enough, prior to extracting finite covers, that
+their small ages and exact coordinate errors make the total
+non-epsilon error at most a quarter of c_patch N. Choose epsilon
+small at the end for the finite collection of boxes. Thus on the
+whole b interval of each valid exact graph the target has distance
+at least c'_patch N from any constant report, after adding back
+the constant integral of h. The density comparison below converts
+this to conditional absolute risk at least c epsilon^(2k+1) under
+the normalized restriction to that graph.
+
+For completeness, fix all private randomness. Simulate repeats
+from stored replies and after stopping pad to exactly four
+distinct finite positive ages, which loses no information. For
+the penalty associated with delta, choose the padding ages below
+delta from a fixed countable list so that the number of distinct
+ages at least delta remains J. Each next choice in the augmented
+policy is still a jointly measurable causal function. Every
+prefix of distinct raw reads is a submersion on the interior
+law manifold. The rank argument, adding the mass row, is the
+double-zero proof in §104, or the exponential-polynomial proof
+of Section 2 on the at most five functions 1 and exp(-t_i x).
+The rank test uses values and derivatives at all three nodes.
+
+Use the successive coarea disintegration of §§104,108 under the
+original prior. Earlier answers fix each next time before its
+row is differentiated. The product of normal Jacobians of the
+successive restrictions is the normal Jacobian of the fixed
+final list by Gram–Schmidt. A law on a fixed-list fibre with
+the recorded raw answers gives the same chronological transcript
+by induction, so this is a statement about actual conditional
+distributions for the policy. The smooth change of coordinates
+from raw answers to transformed values on that list has a
+Jacobian that is constant on the fibre and cancels from relative
+conditional densities. In the selected product chart the surface
+factor of the graph cancels the corresponding coarea factor,
+as in (104.2), yielding a density proportional to the smooth
+prior density divided by the transformed four-by-four y
+Jacobian. After restricting to the full b interval just proved,
+this normalized density is bounded above and below uniformly
+in each selected patch. These statements apply almost everywhere.
+The patch selection by recorded times preserves the conditional
+density calculation. Parameterized local submersion charts and
+the measurable conditioning argument of §104 apply, and there
+are only finitely many patch selection rules.
+
+Multiply the conditional risk bound on each graph by its
+actual conditional prior mass and integrate over transcripts.
+Whenever a law lies in W its chosen outputs are inner, and on
+such a transcript the graph covers every prior preimage in W
+within the corresponding product chart. It follows that the
+sum of these masses at J=j is at least pi(W intersect {J=j}).
+Also k<=4-j in the cover for Q_j, so for 0<epsilon<=1
+epsilon^(2k+1)>=epsilon^(9-2j). This proves the claimed penalty.
+Without any age restriction the bound is at least c epsilon^9
+because the sum of the masses is pi(W)>0. With all ages at
+least delta, for at-most budgets pad instead above delta and
+use the cover for Q_4. This gives c_delta epsilon, including
+stopping and repetition. These padding choices impose no condition
+on the original policy.
+
+Finally, the positive Radau estimator of §102 with four small
+queries gives uniform error O(epsilon^9) on every at-most-three-node
+law for the unrestricted age class. For the away-zero class,
+the constant estimator 1/a gives O(epsilon) uniformly. The same
+centered matrix and balanced-current physical transfers of §99
+apply, with the positivity restriction unchanged. Every witness
+in the Bayes lower bound lies in the original fixed prior, even
+though the analytic continuation used to verify variation in
+Section 3 went outside its support. This proves both minimax
+orders and the uniform fixed-seed inequality.
+
+Scope. The result concerns the original exact q=3 network and
+its positive spectral law model. The extension to arbitrary q
+at arbitrarily divergent ages requires further late coordinates.
+```
+
+$\square$
+
+## 120. Provenance and scope of the unrestricted age result
+
+The prior (107.1) stays fixed before the policy and its seed. A repeated query uses its stored exact answer. Only the distinct augmented list is transformed. A coincident age in the compactification supplies a limit of divided differences from distinct lists. The continuation beyond the prior is used to prove nonconstancy, and the conditional lower bound is integrated entirely on the original physical prior.
+
+The proof SHA-256 is `7ebb13e901fb5a3ec4a7d1369c0dd1a6a5e3c46516b1e56b051d58a0f9b5f17d`. The independently checked source receipt records `0bbb798796d094172285d2e2da8074857203c2818b70ba685a79f189141ff00b`. The higher-node model with five or more independently diverging ages and noisy observations remain separate problems.
+
+## 追加锚（本行以下为增补区）
