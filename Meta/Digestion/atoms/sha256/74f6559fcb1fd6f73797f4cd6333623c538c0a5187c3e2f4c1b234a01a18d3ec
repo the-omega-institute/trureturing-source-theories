@@ -1,0 +1,143 @@
+**theorem 1239.1 (quantitative transverse cq coarsening).** For the actual normalized qubit/classical pair with commuting reference blocks, $Q=I/2$ and $P=(I+\ell X)/2$ transverse to the common reference basis, a single environment CPTP coarsening preserves the genuine marginals, has $0\le\Delta_T\le\Delta$, and obeys
+
+$$
+e_T\ge(1-\epsilon)e-18\sqrt3\,h\sqrt\Delta.
+$$
+
+A sufficient number of output flags is $(\lceil8/\epsilon\rceil+2)3\lceil\pi/(6h)\rceil$. Source blocks, flag masses and positive spectra are otherwise unrestricted in the finite-dimensional supported setting. The general error/loss estimate holds for every finite loss; its formal above-six corollary has no inputs here, because IV §§323–324 already give $e^2\le(97/20)\Delta$ for tracial $Q$, and more generally lifted-centralizer references. This is not a new six bound. The exact sign-only merge example diagnoses a false premise in the advisory Pro response: transported and genuinely recomputed returns need not agree. It does not obstruct all physical encoders.
+
+Proof and exact diagnostic, in the independently audited author’s notation:
+
+```text
+Use unhalved trace norms, natural logs and genuine ordinary Petz recovery
+after tracing the environment. Both physical joint states are classical
+on the original environmental flag i, with arbitrary subnormalized source
+blocks rho_i and reference blocks sigma_i. Assume the reference
+blocks commute in a common retained qubit basis,
+  sigma_i=diag(a_i,b_i), w_i=a_i+b_i>0,
+and the two actual marginals have the form
+  Q=sum_i sigma_i=I/2, P=sum_i rho_i=(I+ell X)/2,
+where X is any fixed equatorial Pauli matrix and 0<=ell<=1. Thus
+L=I+ell X. The sigma_i need not be diagonal in L's eigenbasis.
+There are no bounds on the number of flags, their masses, any positive
+eigenvalues or Delta=D(rho||sigma)-D(P||Q)<infinity. Let
+  e=||rho-sqrt(sigma)(L tensor I)sqrt(sigma)||_1.
+
+Theorem. For 0<epsilon,h<1 there is one actual environment-only CPTP
+coarsening T, with O(epsilon^(-1) h^(-1)) classical output flags, such
+that P_T=P and Q_T=Q, Delta_T<=Delta, and its recomputed ordinary error
+obeys
+  e_T >= (1-epsilon)e - 18 sqrt(3) h sqrt(Delta).             (1)
+The dimension is that of the entire compressed environment. The formal
+above-six implication is vacuous in this tracial-Q slice, by the existing
+Theory IV Sections 323--324 bound e^2 <= (97/20) Delta < 6 Delta.
+Its value here is the general error/loss estimate (1), not a strict seed.
+
+Proof.
+
+1. Genuine entropy pays the transverse reference dispersion.
+
+Define p_i=a_i/w_i and
+  d=sum_i w_i[1-2 sqrt(p_i(1-p_i))] in [0,1].
+We claim
+  Delta >= (ell^2/3)d.                                       (2)
+First assume all sigma_i faithful and ell<1. The Gibbs variational
+formula with H=(log P-log Q) tensor I gives
+  Delta >= -log Z >= 1-Z,
+  Z=sum_i Tr exp(log sigma_i+log P-log Q).
+Here exact P is the retained datum, so its entropy cancels from the
+first inequality. Put u_i=(log(a_i/b_i))/2 and
+r=artanh ell. In the qubit basis sigma_i is
+w_i exp(u_i Z_qubit)/(2 cosh u_i), while log P-log Q=rX-log cosh r.
+The anticommutation of X and Z_qubit gives
+  Z=sum_i w_i cosh(sqrt(u_i^2+r^2))/(cosh u_i cosh r).
+
+For every real u,r, compare the power series of cosh(sqrt(u^2+r^2))
+and cosh u cosh r. The ratio of their coefficients of u^(2k) r^(2l)
+is binom(k+l,k)/binom(2(k+l),2k). It is one if either exponent index
+vanishes and at most 1/3 for k,l>=1. For k=l=1 this is 2/6.
+Otherwise binom(k+l,k)>=3, and the denominator is at least the
+square of the numerator by counting choices taking k elements from
+each of two halves of length k+l. Thus
+  1-cosh(sqrt(u^2+r^2))/(cosh u cosh r)
+     >=(2/3)(1-sech u)(1-sech r).
+Use sech u_i=2 sqrt(p_i(1-p_i)) and
+1-sech r=1-sqrt(1-ell^2)>=ell^2/2 to prove (2).
+Singular references follow by replacing sigma_i by
+(1-t)sigma_i+t w_i I/2, t down to zero, with unchanged Q.
+Finite divergence forces rho_i to be supported in sigma_i, so
+its log terms converge in that step. An ell=1 source follows first
+by mixing rho with sigma at any fixed faithful reference. Its
+marginal remains in the stated form, and entropy converges as
+mixing goes to zero. This proves (2) on the entire stated domain.
+
+2. One coarsening controls the witness and the true recomputation.
+
+For each old flag let
+  X_i=rho_i-sqrt(sigma_i)Lsqrt(sigma_i),
+and retain one finite label for its trace-norm witness. If X_i is
+semidefinite use I or -I accordingly. Otherwise sign X_i=n_i dot
+Pauli with real unit n_i. A spherical net of Euclidean radius
+sqrt(2 epsilon) has O(epsilon^(-1)) points, by disjoint smaller
+spherical caps and a maximal separated set. For an indefinite
+qubit matrix, the inequalities and identities
+  Tr[(n_b dot Pauli) X_i]=(n_b dot n_i)||X_i||_1
+       >=(1-epsilon)||X_i||_1
+follow from its Bloch decomposition. Assign old flags to these
+witness labels and also to an angle bin for v_i=arcsin(sqrt(p_i))
+in [0,pi/2]. Use angle width at most h and split at pi/6,pi/3.
+The total number is O(epsilon^(-1) h^(-1)). The instrument reads
+the original classical flag and prepares the pair of labels,
+an environment-only CPTP map.
+
+Each bin b uses the sums of all input matrices there, and
+W_b=sum_{i in b} w_i, p_b=sum_{i in b}w_i p_i/W_b for nonempty bins.
+If f(p)=sqrt(p(1-p)), its recomputed return differs from the sum of
+old returns only by an off-diagonal matrix of coefficient
+ell E_b, where
+  E_b=W_b f(p_b)-sum_{i in b}w_i f(p_i)>=0.
+This uses the actual Q and L after the map. In particular no
+linearity of the square root map under merging is needed.
+Summing trace duality over bins in the retained witness directions
+gives
+  e_T >= (1-epsilon)e -2 ell sum_b E_b.                       (3)
+
+The total sum of E_b is at most d/2 because f(p_b)<=1/2.
+For central bins p_i in [1/4,3/4], angular width h implies p-width
+at most h since the derivative of sin^2(v) is at most one. Also
+|f''(p)|=1/[4(p(1-p))^(3/2)]<=4. Taylor about p_b and summing
+then bounds each E_b by 2h^2 W_b. Therefore the central total is at
+most min(d/2,2h^2)<=h sqrt(d). For edge bins the angle for p_b
+also belongs to the bin and f(sin^2 v)=sin v cos v has derivative
+bounded by one. Thus each E_b<=h W_b. The combined edge masses
+are at most 8d, since outside the central range
+1-2 f(p_i)>=1-sqrt(3)/2>=1/8. Adding gives
+  sum_b E_b <= 9 h sqrt(d).
+Combine (2) and (3) to prove (1), also when ell=0.
+DPI for the physical T preserves the retained marginals and gives
+Delta_T<=Delta. Choose positive epsilon,h both proportional to eta
+small enough that
+(1-epsilon) sqrt(6+eta)-18 sqrt(3) h > sqrt(6+eta/2).
+This is possible uniformly for eta in (0,1], for example by the
+difference-of-squares identity between the two target roots. The
+bound implies positive output error. If Delta_T were zero, the
+Petz equality theorem would give zero output error. This proves
+the strict comparison and dimension estimate.
+
+3. Exact test of the necessity of the recomputation term.
+
+Take two flags, sigma_1=diag(3/8,1/8), sigma_2=diag(1/8,3/8),
+and rho_i=sigma_i+X/8. They are faithful, have Q=I/2 and ell=1/2.
+Every old residual equals (2-sqrt(3))X/16, so their sign matrices
+are exactly identical and their total error is (2-sqrt(3))/4>0.
+Merging the two flags gives one retained qubit and zero recomputed
+error, while the sum of the old residuals is nonzero. This disproves
+the claim that recomputation commutes with sign-only merging. It
+does not obstruct a physical encoder using the reference shape as
+in the theorem. The example is a verification of the issue in the
+advisory Pro reply, whose assumed equality between new and summed
+old return blocks was false.
+```
+
+The separate `six-bound.txt` and `two-projections.txt` are not published as novel bounds. Precise antecedents include II §190 (the arbitrary-conditional product separation), XII §§913 and 935 (supported Gibbs gap and nonproduct-cq recomputation obstruction), XVII §1033 and §§1052–1054, and XXIII §§1221–1237. The present whole-environment estimate has its stated tracial-marginal and common commuting-reference restrictions.
+
