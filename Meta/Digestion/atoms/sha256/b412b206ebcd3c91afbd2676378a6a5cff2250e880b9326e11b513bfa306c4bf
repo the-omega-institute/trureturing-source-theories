@@ -1,0 +1,4 @@
+## 1271. Attribution and remaining question
+
+The physical inputs and original lower bounds are from §§1262–1266. Sections 1268–1270 derive the output-uniform estimates and the reverse statistical lower bound for those inputs. The testing benchmark throughout is the ordinary return recomputed from the actual encoded reference and retained densities. The unrestricted coefficient $C(2)$ and localization of strictly above-six scores remain open.
+

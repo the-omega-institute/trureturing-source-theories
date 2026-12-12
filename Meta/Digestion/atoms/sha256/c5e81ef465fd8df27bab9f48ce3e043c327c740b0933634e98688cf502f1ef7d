@@ -1,0 +1,4 @@
+## 1268. Uniform derivatives for actual environmental encoders
+
+We use the faithful retained-qubit family of §§1262–1266 at Theory commit `68de81b4275c9cbc3232c24d5fa666ec93ff3500`. Write $\sigma_0=(\mathrm{id}\otimes\mathcal P_V)(\sigma)$ and $\sigma=\sigma_0+aH$, where $a=1/m$. The source $\rho$ is phase-pinched. From (1262.1)–(1262.3), $-\sigma_0\le H\le\sigma_0$, $\rho\le2\sigma_0$, and $\sigma_0+tH$ has the same retained marginal $Q=I/2$ for all $|t|\le1/2$. Indeed the corresponding environmental coupling satisfies $-T\le H_E\le T$ and the source environmental density satisfies $\omega\le2T$. Both inequalities pass through the same controlled unitary. The source retained density $P$ is fixed and $L=(Q^{-1/2}PQ^{-1/2})\otimes I$ has norm at most two. The pinched loss $\beta$ satisfies $\beta=o(a^2)$ uniformly in the environmental rank. The unpinched loss and residual satisfy $a^2/8\le\Delta\le3a^2$ and $e\ge a/3$.
+
