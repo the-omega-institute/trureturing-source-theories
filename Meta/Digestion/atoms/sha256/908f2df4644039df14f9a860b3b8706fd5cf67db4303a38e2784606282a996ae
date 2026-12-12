@@ -1,0 +1,60 @@
+**corollary 1246.1 (conditional strict-six preservation with universal flag count).** Fix $\eta>0$, $B\ge1$, and an actual pair in either Theorem 1244.1 or Theorem 1245.1, retaining all of that theorem's hypotheses. Suppose
+
+$$
+0<\Delta<\infty,\qquad e^2>(6+\eta)\Delta,\qquad S\le B\Delta.
+\tag{1246.3}
+$$
+
+Set
+
+$$
+a_\eta=\sqrt{6+\eta}-\sqrt{6+\eta/2},\qquad
+t_* =\min(1,a_\eta/(4\sqrt B)),\qquad
+c_\eta=\min(1/2,a_\eta^2/8).
+\tag{1246.4}
+$$
+
+If $\chi\le c_\eta\Delta$, there is one environmental compressor for which
+
+$$
+0<\Delta_C\le\Delta-\chi,\qquad
+e_C^2>(6+\eta/2)\Delta_C,\qquad
+\dim E'\le r+\widehat K(t_*).
+\tag{1246.5}
+$$
+
+The actual $P,Q$, actual compressed reference and genuinely recomputed return are used throughout. When $r=0$ this bounds the entire output environment independently of original dimensions, label/phase counts, positive reference eigenvalues and the size of the positive loss. When $r>0$ the whole actual head remains charged. The optional ceiling-dependent bound $r+K(t_*,4B/(6+\eta))$ is valid as well.
+
+Proof. Equations (1244.5), (1246.3) and (1246.4) give $\sqrt{2\chi}\le a_\eta\sqrt\Delta/2$ and $t_*\sqrt S\le a_\eta\sqrt\Delta/4$. Therefore
+
+$$
+e_C>(\sqrt{6+\eta}-3a_\eta/4)\sqrt\Delta
+   >\sqrt{6+\eta/2}\sqrt\Delta>0.
+\tag{1246.6}
+$$
+
+If $\Delta_C=0$, supported Petz equality for the actual output partial trace gives $C\rho=Y_C$ by VI Proposition 486.2, contradicting (1246.6). Hence $\Delta_C>0$, and $\Delta_C\le\Delta-\chi\le\Delta$ proves the strict score. Since $\operatorname{Tr}Y=\operatorname{Tr}QL=1$, $e\le2$, so (1246.3) also implies $\Delta<4/(6+\eta)$ and $S<4B/(6+\eta)$, justifying the optional count. For fixed $B$ and $\eta\downarrow0$, $\log\widehat K(t_*)=O(B\eta^{-2}+\log(B/\eta))$.
+
+There is also an exact sufficient test at any prescribed $t$, with $c=6+\eta/2$:
+
+$$
+e>\sqrt{2\chi}+t\sqrt S+\sqrt{c(\Delta-\chi)}.
+\tag{1246.7}
+$$
+
+Under (1246.3), write $x=\chi/\Delta$. It suffices that
+
+$$
+\sqrt{2x}+t\sqrt B+\sqrt{c(1-x)}\le\sqrt{6+\eta}.
+\tag{1246.8}
+$$
+
+Under the stronger $S\le B(\Delta-\chi)$, it suffices instead that
+
+$$
+\sqrt{2x}+(t\sqrt B+\sqrt c)\sqrt{1-x}\le\sqrt{6+\eta}.
+\tag{1246.9}
+$$
+
+The strict input makes the conclusion strict even at equality in these sufficient tests; a non-strict input is not substituted. In fact $0\le\chi<\Delta$ for such an input: if $\chi=\Delta$, then $\Delta_M=0$, $M\rho=Y_M$, $\rho_0=Y$, and Pinsker gives $e^2\le2\Delta$, a contradiction. The same argument proves positivity of $\Delta_C$ under (1246.7); its final square root may also use the actually computed $\Delta_C$. Removing the entropy ceiling from the flag count leaves the substantive requirement to control $t\sqrt S$ relative to $\sqrt\Delta$ in these tests. This completes the proof.
+

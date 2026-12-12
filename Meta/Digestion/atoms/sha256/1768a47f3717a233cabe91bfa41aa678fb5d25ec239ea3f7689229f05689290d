@@ -1,0 +1,19 @@
+## 1244. Arbitrary actual source at a product-block reference
+
+For normalized supported actual states define
+
+$$
+\begin{aligned}
+P&=\operatorname{Tr}_E\rho,& Q&=\operatorname{Tr}_E\sigma,&
+L&=Q^{-1/2}PQ^{-1/2},\\
+Y&=\sqrt\sigma(L\otimes I_E)\sqrt\sigma,&
+e&=\|\rho-Y\|_1,&
+\Delta&=D(\rho\Vert\sigma)-D(P\Vert Q).
+\end{aligned}
+\tag{1244.1}
+$$
+
+Restrict the retained carrier to $\operatorname{supp}Q$. No uniform spectral floor is imposed. If $Q$ has rank one, positivity confines both states to that retained line, $P=Q$, $Y=\sigma$, and Pinsker gives $e^2\le2\Delta$; such an input cannot be strictly above six.
+
+For any environmental channel $N$, subscripts refer to the actual output pair: $\rho_N=N\rho$, $\sigma_N=N\sigma$, $Y_N=\sqrt{\sigma_N}(L\otimes I)\sqrt{\sigma_N}$, $e_N=\|\rho_N-Y_N\|_1$ and $\Delta_N=D(\rho_N\Vert\sigma_N)-D(P\Vert Q)$. Here $N$ includes the retained identity, so its actual retained states remain $P,Q$.
+

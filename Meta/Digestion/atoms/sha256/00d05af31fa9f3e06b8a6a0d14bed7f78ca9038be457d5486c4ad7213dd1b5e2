@@ -1,0 +1,28 @@
+## 1243. Unmatched qubit flags with a universal entropy-relative count
+
+This batch extends §§1238 and 1241–1242, the latter accepted in [Theory #1304](https://github.com/the-omega-institute/trureturing-source-theories/pull/1304). IV §§296–299 already supply unequal conditional masses at equal retained marginals, scalar near-pure partitions, four-real-coordinate signed partitions and the actual supported decoder. VI Proposition 486.2 supplies general supported reverse recovery and the zero-loss equality endpoint; VI §525 supplies unequal-mass erasure accounting. XVIII Theorem 1076.1 and XXIII §1238 supply the coherent spectral decoder and genuine-return identities. These antecedents are reused explicitly. The extension here uses generalized block entropy for unmatched flags and arbitrary actual sources at product-block references, together with the separately specified weighted coherent measurement fibre.
+
+All carriers are finite, $R=\mathbb C^2$, logarithms are natural, and $\|\cdot\|_1$ is the full, unhalved trace norm. Powers and logarithms are supported. For positive supported $X,Z$, put $D(X\Vert Z)=\operatorname{Tr}X(\log X-\log Z)$ and
+
+$$
+H(X\Vert Z)=D(X\Vert Z)-\operatorname{Tr}X+\operatorname{Tr}Z,
+\qquad g(v)=v\log v-v+1,\quad g(0)=1.
+\tag{1243.1}
+$$
+
+For $x=\operatorname{Tr}X$, $z=\operatorname{Tr}Z>0$, this is $z g(x/z)+xD(X/x\Vert Z/z)\ge0$, with the second term zero at $x=0$. Set $D(0\Vert Z)=0$, $H(0\Vert Z)=z$ and $H(0\Vert0)=0$. Supportedness forces $Z=0\Rightarrow X=0$. Ordinary $D$ of unequal-trace blocks can be negative; it is never used as a nonnegative head charge.
+
+For $0<t\le1$ and a supplied $0\le S_{\max}<\infty$, define the following sufficient count for this batch:
+
+$$
+\begin{aligned}
+R_0&=\exp(2+16\sqrt{S_{\max}}/t),& M_0&=64R_0/t,& d_0&=(1+\exp(1024/t^2))^{-1},\\
+N_s&=\lceil32M_0/t\rceil+1,&
+N_x&=(\lceil16\sqrt3 M_0/t\rceil+1)^4,&
+N_b&=(\lceil12\sqrt3 M_0/(t d_0)\rceil+1)^3,\\
+K(t,S_{\max})&=2+N_s+N_bN_x,&
+\widehat K(t)&=K(t,4/t^2).
+\end{aligned}
+\tag{1243.2}
+$$
+

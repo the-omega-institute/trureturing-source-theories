@@ -1,0 +1,118 @@
+**theorem 1243.1 (unmatched supported flags, uniformly in entropy).** Let $B_i=q_i b_i$, $q_i>0$, be positive qubit blocks with density conditionals $b_i$, and let $A_i=p_i\alpha_i$ be positive blocks supported on $B_i$, where $p_i=\operatorname{Tr}A_i\ge0$ and $\alpha_i$ is a density when $p_i>0$. Assume separately $\sum_i p_i\le1$ and $\sum_i q_i\le1$, allowing unequal sums and zero $p_i$; at $p_i=0$ set $\alpha_i=b_i$. Write
+
+$$
+r_i=p_i/q_i,\qquad
+S=\sum_i H(A_i\Vert B_i)
+ =\sum_i q_i[g(r_i)+r_iD(\alpha_i\Vert b_i)].
+\tag{1243.3}
+$$
+
+For every $0<t\le1$ there is a deterministic grouping into $k\le\widehat K(t)$ nonempty flags and one completed joint CPTP decoder $J$, independent of the multiplier, such that with the actual sums $A_g=\sum_{i\in g}A_i$, $B_g=\sum_{i\in g}B_i$,
+
+$$
+\begin{aligned}
+\left\|\bigoplus_i A_i-J\left(\bigoplus_g A_g\right)\right\|_1&\le t\sqrt S,\\
+J\left(\bigoplus_g B_g\right)&=\bigoplus_i B_i,\\
+J\left(\bigoplus_g\sqrt{B_g}L\sqrt{B_g}\right)
+ &=\bigoplus_i\sqrt{B_i}L\sqrt{B_i}\quad\text{for every }L\succeq0.
+\end{aligned}
+\tag{1243.4}
+$$
+
+The encoder is environmental, with Kraus matrices $|g(i)\rangle\langle i|$; the decoder may act jointly on the retained qubit and flag. No entropy ceiling, lower mass bound, reference spectral floor, likelihood norm bound or original flag-count bound is assumed. If $S\le S_{\max}$ is supplied, $K(t,S_{\max})$ is also a valid bound. A zero tail is omitted.
+
+Proof. For a nonempty group put $q_g=\sum_{i\in g}q_i$, $b_g=B_g/q_g$ and $\Pi_g=\operatorname{supp}B_g$. The supported branches are
+
+$$
+K_i=\sqrt{B_i}B_g^{-1/2}=\sqrt{q_i/q_g}\,C_i,
+\qquad C_i=\sqrt{b_i}b_g^{-1/2}.
+\tag{1243.5}
+$$
+
+Positivity gives $\operatorname{supp}A_i,\operatorname{supp}B_i\subseteq\Pi_g$. Thus $\sum_{i\in g}K_i^*K_i=\Pi_g$ and $K_iB_gK_i^*=B_i$. Measure the input group, apply these branches into the original flags, discard flag coherences, and add the CP reset $\sum_g\operatorname{Tr}((I-\Pi_g)X_{gg})\omega$ for one fixed output density $\omega$. This is one CPTP map on the entire input algebra; the reset vanishes on the actual blocks and benchmarks. For every $L\succeq0$,
+
+$$
+K_i\sqrt{B_g}L\sqrt{B_g}K_i^*
+ =\sqrt{B_i}\Pi_g L\Pi_g\sqrt{B_i}
+ =\sqrt{B_i}L\sqrt{B_i}.
+\tag{1243.6}
+$$
+
+Neither commutation with $L$ nor invertibility of $b_i$ is required. These exact identities hold for every partition. They assert reverse recovery of the recomputed benchmark; grouping need not transport the old benchmark forward.
+
+Set $d_i=A_i/q_i-b_i=(r_i-1)b_i+r_i(\alpha_i-b_i)$ and $d_g=\sum_{i\in g}(q_i/q_g)d_i$. The exact source error of a group is
+
+$$
+E_g=\sum_{i\in g}q_i\|d_i-C_id_gC_i^*\|_1.
+\tag{1243.7}
+$$
+
+For supported Hermitian $Z$, contraction of the completed channel gives $\sum_{i\in g}q_i\|C_iZC_i^*\|_1\le q_g\|Z\|_1$. Consequently $E_g\le2\sum_{i\in g}q_i\|d_i\|_1$. More generally, if supported Hermitian surrogates $z_i$ satisfy $C_i z_g C_i^*=z_i$ for their weighted mean $z_g$, then
+
+$$
+E_g\le2\sum_{i\in g}q_i\|d_i-z_i\|_1.
+\tag{1243.8}
+$$
+
+This uses contraction of the full branch channel, without assuming that individual $C_i$ contract. If $S=0$, nonnegativity in (1243.3) forces $A_i=B_i$ for every flag; one group suffices. Suppose next $0<S\le S_{\max}$ and use (1243.2).
+
+Put every $r_i>R_0$ into one group. Since $g(r)\ge r(\log R_0-1)$ and $\|d_i\|_1\le r_i+1\le2r_i$ there,
+
+$$
+E_{\rm high}\le\frac{4S}{\log R_0-1}\le\frac t4\sqrt S.
+\tag{1243.9}
+$$
+
+For $0\le r\le R_0$, integration of $g''(r)=1/r\ge1/R_0$, continued at zero, gives $(r-1)^2\le2R_0g(r)$. Density Pinsker then gives
+
+$$
+\|d_i\|_1^2\le4R_0[g(r_i)+r_iD(\alpha_i\Vert b_i)],
+\qquad \sum_{r_i\le R_0}q_i\|d_i\|_1^2\le8R_0S.
+\tag{1243.10}
+$$
+
+Put the remaining indices with $\|d_i\|_1>M_0\sqrt S$ into a second group. Its error is at most $16R_0\sqrt S/M_0=(t/4)\sqrt S$. Both exceptional groups may contain arbitrary reference types. Every surviving index has $\|d_i\|_1\le M_0\sqrt S$.
+
+For a qubit reference with eigenvalues $1-s,s$, $0<s\le1/2$, use the finite sharp bound from §1238:
+
+$$
+D(\alpha\Vert b)\ge c(s)\|\alpha-b\|_1^2,
+\qquad c(s)=\frac{\log((1-s)/s)}{4(1-2s)},\quad c(1/2)=1/2.
+\tag{1243.11}
+$$
+
+For completeness, write $b=(I+u n\cdot\sigma)/2$, $u=1-2s$, $\alpha=(I+x\cdot\sigma)/2$, and $f(z)=((1+z)\log(1+z)+(1-z)\log(1-z))/2$. Then $D=f(|x|)-f(u)-\operatorname{atanh}(u)(n\cdot x-u)$ and $\|\alpha-b\|_1^2=|x-un|^2$. Convexity of $v\mapsto f(\sqrt v)$ follows because its derivative $\operatorname{atanh}(\sqrt v)/(2\sqrt v)$ is increasing, by the positive power series for $\operatorname{atanh}(z)/z$. Its tangent at $u^2$ proves (1243.11), with $u=0$ obtained by continuity. At $s=0$ finite supported density entropy forces $\alpha=b$.
+
+For surviving near-pure indices $\lambda_{\min}(b_i)\le d_0$, (1243.11) gives coefficient at least $A_0=256/t^2$. Put $h_i=r_i(\alpha_i-b_i)$ and $u_i=(r_i-1)/\sqrt S$. Trace duality gives $|u_i|\le M_0$, and Cauchy–Schwarz with the actual source masses gives
+
+$$
+\sum_{\rm near}q_i\|h_i\|_1
+ =\sum_{\rm near}p_i\|\alpha_i-b_i\|_1
+ \le\sqrt{\frac{(\sum_{\rm near}p_i)(\sum_{\rm near}p_iD(\alpha_i\Vert b_i))}{A_0}}
+ \le\sqrt{S/A_0}.
+\tag{1243.12}
+$$
+
+Partition $[-M_0,M_0]$ into intervals of width at most $t/16$, assigning endpoints once. There are at most $N_s$ intervals. Group by $u_i$ alone, choose one $u_*$ in each nonempty interval, and use $z_i=\sqrt S u_* b_i$. Its weighted mean is $\sqrt S u_*b_g$, reproduced exactly by (1243.5). Equation (1243.8) bounds the near error by $2\sqrt{S/A_0}+2(t/16)\sqrt S\sum_{\rm near}q_i\le(t/4)\sqrt S$. The scalar term $(r_i-1)b_i$ has been retained, even for differently oriented rank-one references; discarding the entire near-pure deviation would be invalid.
+
+For regular references $b_i>d_0I$, partition their Bloch vectors in $[-1,1]^3$ into cubes of side $2h_0/\sqrt3$, where $h_0=t d_0/(12M_0)$. There are at most $N_b$ cells of operator-norm diameter $h_0$. Any refined group's actual mean satisfies $b_g\ge d_0I$ and $\|b_i-b_g\|_{\rm op}\le h_0$. For $X,Z\ge d_0I$, the Sylvester equation for $\sqrt X-\sqrt Z$ has integral solution $\int_0^\infty e^{-v\sqrt X}(X-Z)e^{-v\sqrt Z}\,dv$. Hence
+
+$$
+\|\sqrt X-\sqrt Z\|_{\rm op}\le\frac{\|X-Z\|_{\rm op}}{2\sqrt{d_0}},
+\quad \|C_i-I\|_{\rm op}\le v_0:=\frac{h_0}{2d_0}=\frac{t}{24M_0},
+\quad \|C_id_gC_i^*-d_g\|_1\le(2v_0+v_0^2)\|d_g\|_1.
+\tag{1243.13}
+$$
+
+Write $x_i=d_i/\sqrt S=(x_{i0}I+\sum_{a=1}^3x_{ia}\sigma_a)/2$. Each of the four real coordinates has magnitude at most $M_0$; its trace norm is $\max(|x_{i0}|,\sqrt{x_{i1}^2+x_{i2}^2+x_{i3}^2})$. Cubes in $[-M_0,M_0]^4$ of side $t/(8\sqrt3)$ have trace-norm diameter at most $t/8$ and number at most $N_x$. Intersect them with the reference cells. Actual weighted means remain in cell closures. Thus the $\|d_i-d_g\|_1$ part of (1243.7) costs at most $(t/8)\sqrt S$, and the conjugation part costs at most $3v_0M_0\sqrt S=(t/8)\sqrt S$, using $v_0\le1$ and $\sum_gq_g\le1$. These regular groups number at most $N_bN_x$. The four error budgets sum to $t\sqrt S$, proving the ceiling-dependent count.
+
+To remove the ceiling, apply that count with $S_{\max}=4/t^2$ when $0<S<4/t^2$. If $S\ge4/t^2$, use one group and the same completed decoder. Its positive reconstructed source has the same tail trace $a=\sum_i p_i\le1$, so
+
+$$
+\left\|\bigoplus_iA_i-J\left(\sum_iA_i\right)\right\|_1
+ \le2a\le2\le t\sqrt S.
+\tag{1243.14}
+$$
+
+The equality endpoint $S=4/t^2$ is included. All exact identities hold for this partition as well. This proves the audit-approved universal bound $\widehat K(t)$ for arbitrary finite supported entropy. Here $R_*=\exp(2+32/t^2)$ and $M_*=64R_*/t$, so $\log\widehat K(t)=O(t^{-2}+\log(1/t))$ as $t\downarrow0$; optimality is not asserted. Zero-reference flags also have zero source blocks; remove them from the actual pair and assign their unused environmental subspaces to an existing output flag to complete the encoder. Zero source masses and singular nonzero references require no removal. This completes the proof.
+

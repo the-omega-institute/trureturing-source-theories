@@ -3336,3 +3336,425 @@ Author/replay input `petz-check.json`: SHA-256 `1fc7741f5307825c6a9d398c54f9a8ab
 Independent ordinary-mathematical audit `other-audit/petz-audit.txt`: SHA-256 `a3529af7d4ff6db420e695bb9606192ce898c0962c95f7aab841009d484b4706`. The audit approves its stated conditional scope and requires preservation of the displayed hypotheses.
 
 ## 追加锚（本行以下为增补区）
+
+## 1243. Unmatched qubit flags with a universal entropy-relative count
+
+This batch extends §§1238 and 1241–1242, the latter accepted in [Theory #1304](https://github.com/the-omega-institute/trureturing-source-theories/pull/1304). IV §§296–299 already supply unequal conditional masses at equal retained marginals, scalar near-pure partitions, four-real-coordinate signed partitions and the actual supported decoder. VI Proposition 486.2 supplies general supported reverse recovery and the zero-loss equality endpoint; VI §525 supplies unequal-mass erasure accounting. XVIII Theorem 1076.1 and XXIII §1238 supply the coherent spectral decoder and genuine-return identities. These antecedents are reused explicitly. The extension here uses generalized block entropy for unmatched flags and arbitrary actual sources at product-block references, together with the separately specified weighted coherent measurement fibre.
+
+All carriers are finite, $R=\mathbb C^2$, logarithms are natural, and $\|\cdot\|_1$ is the full, unhalved trace norm. Powers and logarithms are supported. For positive supported $X,Z$, put $D(X\Vert Z)=\operatorname{Tr}X(\log X-\log Z)$ and
+
+$$
+H(X\Vert Z)=D(X\Vert Z)-\operatorname{Tr}X+\operatorname{Tr}Z,
+\qquad g(v)=v\log v-v+1,\quad g(0)=1.
+\tag{1243.1}
+$$
+
+For $x=\operatorname{Tr}X$, $z=\operatorname{Tr}Z>0$, this is $z g(x/z)+xD(X/x\Vert Z/z)\ge0$, with the second term zero at $x=0$. Set $D(0\Vert Z)=0$, $H(0\Vert Z)=z$ and $H(0\Vert0)=0$. Supportedness forces $Z=0\Rightarrow X=0$. Ordinary $D$ of unequal-trace blocks can be negative; it is never used as a nonnegative head charge.
+
+For $0<t\le1$ and a supplied $0\le S_{\max}<\infty$, define the following sufficient count for this batch:
+
+$$
+\begin{aligned}
+R_0&=\exp(2+16\sqrt{S_{\max}}/t),& M_0&=64R_0/t,& d_0&=(1+\exp(1024/t^2))^{-1},\\
+N_s&=\lceil32M_0/t\rceil+1,&
+N_x&=(\lceil16\sqrt3 M_0/t\rceil+1)^4,&
+N_b&=(\lceil12\sqrt3 M_0/(t d_0)\rceil+1)^3,\\
+K(t,S_{\max})&=2+N_s+N_bN_x,&
+\widehat K(t)&=K(t,4/t^2).
+\end{aligned}
+\tag{1243.2}
+$$
+
+**theorem 1243.1 (unmatched supported flags, uniformly in entropy).** Let $B_i=q_i b_i$, $q_i>0$, be positive qubit blocks with density conditionals $b_i$, and let $A_i=p_i\alpha_i$ be positive blocks supported on $B_i$, where $p_i=\operatorname{Tr}A_i\ge0$ and $\alpha_i$ is a density when $p_i>0$. Assume separately $\sum_i p_i\le1$ and $\sum_i q_i\le1$, allowing unequal sums and zero $p_i$; at $p_i=0$ set $\alpha_i=b_i$. Write
+
+$$
+r_i=p_i/q_i,\qquad
+S=\sum_i H(A_i\Vert B_i)
+ =\sum_i q_i[g(r_i)+r_iD(\alpha_i\Vert b_i)].
+\tag{1243.3}
+$$
+
+For every $0<t\le1$ there is a deterministic grouping into $k\le\widehat K(t)$ nonempty flags and one completed joint CPTP decoder $J$, independent of the multiplier, such that with the actual sums $A_g=\sum_{i\in g}A_i$, $B_g=\sum_{i\in g}B_i$,
+
+$$
+\begin{aligned}
+\left\|\bigoplus_i A_i-J\left(\bigoplus_g A_g\right)\right\|_1&\le t\sqrt S,\\
+J\left(\bigoplus_g B_g\right)&=\bigoplus_i B_i,\\
+J\left(\bigoplus_g\sqrt{B_g}L\sqrt{B_g}\right)
+ &=\bigoplus_i\sqrt{B_i}L\sqrt{B_i}\quad\text{for every }L\succeq0.
+\end{aligned}
+\tag{1243.4}
+$$
+
+The encoder is environmental, with Kraus matrices $|g(i)\rangle\langle i|$; the decoder may act jointly on the retained qubit and flag. No entropy ceiling, lower mass bound, reference spectral floor, likelihood norm bound or original flag-count bound is assumed. If $S\le S_{\max}$ is supplied, $K(t,S_{\max})$ is also a valid bound. A zero tail is omitted.
+
+Proof. For a nonempty group put $q_g=\sum_{i\in g}q_i$, $b_g=B_g/q_g$ and $\Pi_g=\operatorname{supp}B_g$. The supported branches are
+
+$$
+K_i=\sqrt{B_i}B_g^{-1/2}=\sqrt{q_i/q_g}\,C_i,
+\qquad C_i=\sqrt{b_i}b_g^{-1/2}.
+\tag{1243.5}
+$$
+
+Positivity gives $\operatorname{supp}A_i,\operatorname{supp}B_i\subseteq\Pi_g$. Thus $\sum_{i\in g}K_i^*K_i=\Pi_g$ and $K_iB_gK_i^*=B_i$. Measure the input group, apply these branches into the original flags, discard flag coherences, and add the CP reset $\sum_g\operatorname{Tr}((I-\Pi_g)X_{gg})\omega$ for one fixed output density $\omega$. This is one CPTP map on the entire input algebra; the reset vanishes on the actual blocks and benchmarks. For every $L\succeq0$,
+
+$$
+K_i\sqrt{B_g}L\sqrt{B_g}K_i^*
+ =\sqrt{B_i}\Pi_g L\Pi_g\sqrt{B_i}
+ =\sqrt{B_i}L\sqrt{B_i}.
+\tag{1243.6}
+$$
+
+Neither commutation with $L$ nor invertibility of $b_i$ is required. These exact identities hold for every partition. They assert reverse recovery of the recomputed benchmark; grouping need not transport the old benchmark forward.
+
+Set $d_i=A_i/q_i-b_i=(r_i-1)b_i+r_i(\alpha_i-b_i)$ and $d_g=\sum_{i\in g}(q_i/q_g)d_i$. The exact source error of a group is
+
+$$
+E_g=\sum_{i\in g}q_i\|d_i-C_id_gC_i^*\|_1.
+\tag{1243.7}
+$$
+
+For supported Hermitian $Z$, contraction of the completed channel gives $\sum_{i\in g}q_i\|C_iZC_i^*\|_1\le q_g\|Z\|_1$. Consequently $E_g\le2\sum_{i\in g}q_i\|d_i\|_1$. More generally, if supported Hermitian surrogates $z_i$ satisfy $C_i z_g C_i^*=z_i$ for their weighted mean $z_g$, then
+
+$$
+E_g\le2\sum_{i\in g}q_i\|d_i-z_i\|_1.
+\tag{1243.8}
+$$
+
+This uses contraction of the full branch channel, without assuming that individual $C_i$ contract. If $S=0$, nonnegativity in (1243.3) forces $A_i=B_i$ for every flag; one group suffices. Suppose next $0<S\le S_{\max}$ and use (1243.2).
+
+Put every $r_i>R_0$ into one group. Since $g(r)\ge r(\log R_0-1)$ and $\|d_i\|_1\le r_i+1\le2r_i$ there,
+
+$$
+E_{\rm high}\le\frac{4S}{\log R_0-1}\le\frac t4\sqrt S.
+\tag{1243.9}
+$$
+
+For $0\le r\le R_0$, integration of $g''(r)=1/r\ge1/R_0$, continued at zero, gives $(r-1)^2\le2R_0g(r)$. Density Pinsker then gives
+
+$$
+\|d_i\|_1^2\le4R_0[g(r_i)+r_iD(\alpha_i\Vert b_i)],
+\qquad \sum_{r_i\le R_0}q_i\|d_i\|_1^2\le8R_0S.
+\tag{1243.10}
+$$
+
+Put the remaining indices with $\|d_i\|_1>M_0\sqrt S$ into a second group. Its error is at most $16R_0\sqrt S/M_0=(t/4)\sqrt S$. Both exceptional groups may contain arbitrary reference types. Every surviving index has $\|d_i\|_1\le M_0\sqrt S$.
+
+For a qubit reference with eigenvalues $1-s,s$, $0<s\le1/2$, use the finite sharp bound from §1238:
+
+$$
+D(\alpha\Vert b)\ge c(s)\|\alpha-b\|_1^2,
+\qquad c(s)=\frac{\log((1-s)/s)}{4(1-2s)},\quad c(1/2)=1/2.
+\tag{1243.11}
+$$
+
+For completeness, write $b=(I+u n\cdot\sigma)/2$, $u=1-2s$, $\alpha=(I+x\cdot\sigma)/2$, and $f(z)=((1+z)\log(1+z)+(1-z)\log(1-z))/2$. Then $D=f(|x|)-f(u)-\operatorname{atanh}(u)(n\cdot x-u)$ and $\|\alpha-b\|_1^2=|x-un|^2$. Convexity of $v\mapsto f(\sqrt v)$ follows because its derivative $\operatorname{atanh}(\sqrt v)/(2\sqrt v)$ is increasing, by the positive power series for $\operatorname{atanh}(z)/z$. Its tangent at $u^2$ proves (1243.11), with $u=0$ obtained by continuity. At $s=0$ finite supported density entropy forces $\alpha=b$.
+
+For surviving near-pure indices $\lambda_{\min}(b_i)\le d_0$, (1243.11) gives coefficient at least $A_0=256/t^2$. Put $h_i=r_i(\alpha_i-b_i)$ and $u_i=(r_i-1)/\sqrt S$. Trace duality gives $|u_i|\le M_0$, and Cauchy–Schwarz with the actual source masses gives
+
+$$
+\sum_{\rm near}q_i\|h_i\|_1
+ =\sum_{\rm near}p_i\|\alpha_i-b_i\|_1
+ \le\sqrt{\frac{(\sum_{\rm near}p_i)(\sum_{\rm near}p_iD(\alpha_i\Vert b_i))}{A_0}}
+ \le\sqrt{S/A_0}.
+\tag{1243.12}
+$$
+
+Partition $[-M_0,M_0]$ into intervals of width at most $t/16$, assigning endpoints once. There are at most $N_s$ intervals. Group by $u_i$ alone, choose one $u_*$ in each nonempty interval, and use $z_i=\sqrt S u_* b_i$. Its weighted mean is $\sqrt S u_*b_g$, reproduced exactly by (1243.5). Equation (1243.8) bounds the near error by $2\sqrt{S/A_0}+2(t/16)\sqrt S\sum_{\rm near}q_i\le(t/4)\sqrt S$. The scalar term $(r_i-1)b_i$ has been retained, even for differently oriented rank-one references; discarding the entire near-pure deviation would be invalid.
+
+For regular references $b_i>d_0I$, partition their Bloch vectors in $[-1,1]^3$ into cubes of side $2h_0/\sqrt3$, where $h_0=t d_0/(12M_0)$. There are at most $N_b$ cells of operator-norm diameter $h_0$. Any refined group's actual mean satisfies $b_g\ge d_0I$ and $\|b_i-b_g\|_{\rm op}\le h_0$. For $X,Z\ge d_0I$, the Sylvester equation for $\sqrt X-\sqrt Z$ has integral solution $\int_0^\infty e^{-v\sqrt X}(X-Z)e^{-v\sqrt Z}\,dv$. Hence
+
+$$
+\|\sqrt X-\sqrt Z\|_{\rm op}\le\frac{\|X-Z\|_{\rm op}}{2\sqrt{d_0}},
+\quad \|C_i-I\|_{\rm op}\le v_0:=\frac{h_0}{2d_0}=\frac{t}{24M_0},
+\quad \|C_id_gC_i^*-d_g\|_1\le(2v_0+v_0^2)\|d_g\|_1.
+\tag{1243.13}
+$$
+
+Write $x_i=d_i/\sqrt S=(x_{i0}I+\sum_{a=1}^3x_{ia}\sigma_a)/2$. Each of the four real coordinates has magnitude at most $M_0$; its trace norm is $\max(|x_{i0}|,\sqrt{x_{i1}^2+x_{i2}^2+x_{i3}^2})$. Cubes in $[-M_0,M_0]^4$ of side $t/(8\sqrt3)$ have trace-norm diameter at most $t/8$ and number at most $N_x$. Intersect them with the reference cells. Actual weighted means remain in cell closures. Thus the $\|d_i-d_g\|_1$ part of (1243.7) costs at most $(t/8)\sqrt S$, and the conjugation part costs at most $3v_0M_0\sqrt S=(t/8)\sqrt S$, using $v_0\le1$ and $\sum_gq_g\le1$. These regular groups number at most $N_bN_x$. The four error budgets sum to $t\sqrt S$, proving the ceiling-dependent count.
+
+To remove the ceiling, apply that count with $S_{\max}=4/t^2$ when $0<S<4/t^2$. If $S\ge4/t^2$, use one group and the same completed decoder. Its positive reconstructed source has the same tail trace $a=\sum_i p_i\le1$, so
+
+$$
+\left\|\bigoplus_iA_i-J\left(\sum_iA_i\right)\right\|_1
+ \le2a\le2\le t\sqrt S.
+\tag{1243.14}
+$$
+
+The equality endpoint $S=4/t^2$ is included. All exact identities hold for this partition as well. This proves the audit-approved universal bound $\widehat K(t)$ for arbitrary finite supported entropy. Here $R_*=\exp(2+32/t^2)$ and $M_*=64R_*/t$, so $\log\widehat K(t)=O(t^{-2}+\log(1/t))$ as $t\downarrow0$; optimality is not asserted. Zero-reference flags also have zero source blocks; remove them from the actual pair and assign their unused environmental subspaces to an existing output flag to complete the encoder. Zero source masses and singular nonzero references require no removal. This completes the proof.
+
+## 1244. Arbitrary actual source at a product-block reference
+
+For normalized supported actual states define
+
+$$
+\begin{aligned}
+P&=\operatorname{Tr}_E\rho,& Q&=\operatorname{Tr}_E\sigma,&
+L&=Q^{-1/2}PQ^{-1/2},\\
+Y&=\sqrt\sigma(L\otimes I_E)\sqrt\sigma,&
+e&=\|\rho-Y\|_1,&
+\Delta&=D(\rho\Vert\sigma)-D(P\Vert Q).
+\end{aligned}
+\tag{1244.1}
+$$
+
+Restrict the retained carrier to $\operatorname{supp}Q$. No uniform spectral floor is imposed. If $Q$ has rank one, positivity confines both states to that retained line, $P=Q$, $Y=\sigma$, and Pinsker gives $e^2\le2\Delta$; such an input cannot be strictly above six.
+
+For any environmental channel $N$, subscripts refer to the actual output pair: $\rho_N=N\rho$, $\sigma_N=N\sigma$, $Y_N=\sqrt{\sigma_N}(L\otimes I)\sqrt{\sigma_N}$, $e_N=\|\rho_N-Y_N\|_1$ and $\Delta_N=D(\rho_N\Vert\sigma_N)-D(P\Vert Q)$. Here $N$ includes the retained identity, so its actual retained states remain $P,Q$.
+
+**theorem 1244.1 (exact product-block debit for an arbitrary supported source).** Let $E=E_h\oplus\bigoplus_iE_i$, $r=\dim E_h$, and suppose only the actual reference has the form
+
+$$
+\sigma=B_h\oplus\bigoplus_i(B_i\otimes\tau_i),
+\qquad B_i=q_i b_i,\quad q_i>0,\quad
+\operatorname{Tr}B_h+\sum_iq_i=1,
+\tag{1244.2}
+$$
+
+where $b_i,\tau_i$ are densities and $B_h$ is an arbitrary positive head on $R\otimes E_h$. Let $\rho$ be any normalized density with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$, including arbitrary within-sector correlations, unmatched sector masses and arbitrary positive-compatible cross-sector/head coherences. Put $A_h=\Pi_h\rho\Pi_h$, $X_i=\Pi_i\rho\Pi_i$ and $A_i=\operatorname{Tr}_{E_i}X_i$. Environmental measurement $M$ keeps the head and traces each $E_i$ to a flag, giving $\rho_M=A_h\oplus\bigoplus_iA_i$, $\sigma_M=B_h\oplus\bigoplus_iB_i$. Let
+
+$$
+\rho_0=A_h\oplus\bigoplus_i(A_i\otimes\tau_i),
+\qquad \chi=D(\rho\Vert\rho_0),\qquad S=\sum_iH(A_i\Vert B_i).
+\tag{1244.3}
+$$
+
+Then $\chi$ is finite, $\rho_0$ has the actual $P$, and
+
+$$
+D(\rho\Vert\sigma)=\chi+D(\rho_M\Vert\sigma_M),
+\qquad \Delta_M=\Delta-\chi\ge0.
+\tag{1244.4}
+$$
+
+For every $0<t\le1$ there is one environmental $C=\mathrm{id}_R\otimes T$ with output environment dimension at most $r+\widehat K(t)$ and one common completed joint CPTP decoder $\mathcal D$ such that the actual outputs satisfy
+
+$$
+\begin{aligned}
+P_C&=P,&Q_C&=Q,&Y_C&=\sqrt{C\sigma}(L\otimes I)\sqrt{C\sigma},\\
+\mathcal D(C\sigma)&=\sigma,&\mathcal D(Y_C)&=Y,\\
+\|\rho-\mathcal D(C\rho)\|_1&\le\sqrt{2\chi}+t\sqrt S,&
+e_C&\ge e-\sqrt{2\chi}-t\sqrt S,&
+0\le\Delta_C&\le\Delta-\chi.
+\end{aligned}
+\tag{1244.5}
+$$
+
+The exact reference/return recovery holds simultaneously for every positive retained multiplier, with a partition and decoder independent of it. The whole head dimension is charged. A supplied $S\le S_{\max}$ also permits $r+K(t,S_{\max})$.
+
+Proof. The reference support gives $\operatorname{supp}X_i\subseteq\operatorname{supp}B_i\otimes\operatorname{supp}\tau_i$ and $\operatorname{supp}A_i\subseteq\operatorname{supp}B_i$. Positivity also confines $X_i$ to its retained marginal support: a zero marginal vector gives a positive diagonal compression of trace zero and therefore zero rows and columns in the positive square root. Thus $\operatorname{supp}X_i\subseteq\operatorname{supp}A_i\otimes\operatorname{supp}\tau_i$. The pinching inequality $\rho\le m\,\operatorname{Pinch}\rho$ for the finite number $m$ of sectors now shows $\operatorname{supp}\rho\subseteq\operatorname{supp}\rho_0\subseteq\operatorname{supp}\sigma$.
+
+On each tail support, $\log(A_i\otimes\tau_i)-\log(B_i\otimes\tau_i)=(\log A_i-\log B_i)\otimes I$. Pairing with the actual $X_i$ leaves $D(A_i\Vert B_i)$; the head contributes $D(A_h\Vert B_h)$, and cross-sector entries do not pair with block-diagonal logarithms. Therefore
+
+$$
+D(\rho\Vert\sigma)-D(\rho\Vert\rho_0)
+ =D(A_h\Vert B_h)+\sum_iD(A_i\Vert B_i)
+ =D(\rho_M\Vert\sigma_M).
+\tag{1244.6}
+$$
+
+All $p_i\log(p_i/q_i)$ terms remain, and the unequal-trace head term has no presumed sign. The environmental product decoder $\mathcal D_M$ keeps the head, reads flag $i$, and prepares $\tau_i$, sending $Z_i$ to $Z_i\otimes\tau_i$. It is CPTP on all matrices after discarding output-sector coherences, and sends $\rho_M$ to $\rho_0$ and $\sigma_M$ to $\sigma$. Both stages preserve the retained partial trace. Subtracting $D(P\Vert Q)$ in (1244.6) and applying DPI to the entire normalized measured pair proves (1244.4).
+
+For $p_i=\operatorname{Tr}X_i>0$, let $\nu_i=\operatorname{Tr}_R(X_i/p_i)$. The same logarithm calculation gives the nonnegative decomposition
+
+$$
+\chi=D(\rho\Vert\operatorname{Pinch}\rho)
+ +\sum_{p_i>0}p_i\left[I(R:E_i)_{X_i/p_i}+D(\nu_i\Vert\tau_i)\right],
+\qquad I(R:E)_x=D(x\Vert x_R\otimes x_E).
+\tag{1244.7}
+$$
+
+Thus source masses pay coherence, correlation and environmental mismatch. Product square roots show $\mathcal D_M(Y_M)=Y$ for every multiplier. Apply Theorem 1243.1 to the actual $A_i,B_i$, extend its $G,J$ by the head identity, and set $C=GM$, $\mathcal D=\mathcal D_MJ$. Then $\|\rho_0-\mathcal D(C\rho)\|_1\le t\sqrt S$. Pinsker on normalized $\rho,\rho_0$ gives $\|\rho-\rho_0\|_1\le\sqrt{2\chi}$. Triangle inequality and decoder contraction yield $e\le\sqrt{2\chi}+t\sqrt S+e_C$. DPI gives $0\le\Delta_C\le\Delta_M$. Direct environmental Kraus matrices are the head inclusion and $|g(i)\rangle\langle e_{ia}|$ for a basis of each $E_i$, with unused reference-zero subspaces assigned as above. Their adjoint products sum to $I_E$, and the final output has dimension $r+k$; no intermediate flag register is retained for free.
+
+In particular, a phase-invariant controlled reference is covered with an arbitrary supported source. If $W_j=F_j\otimes I+G_j\otimes V_j$, where $F_j,G_j$ are orthogonal rank-one retained projections summing to $I$, $V_j=\sum_l z_{jl}\Pi_{jl}$ is unitary and $[\tau_j,V_j]=0$, put $w_{jl}=\operatorname{Tr}\tau_j\Pi_{jl}$ and $U_{jl}=F_j+z_{jl}G_j$. Then
+
+$$
+q_jW_j(b_j\otimes\tau_j)W_j^*
+ =\bigoplus_{l:w_{jl}>0}q_jw_{jl}(U_{jl}b_jU_{jl}^*)\otimes
+       \frac{\Pi_{jl}\tau_j\Pi_{jl}}{w_{jl}}.
+\tag{1244.8}
+$$
+
+This is exactly (1244.2) after refinement. The actual refined source phase masses, conditional retained states, internal correlations and cross-phase/species/head coherences remain arbitrary; $S$ is computed from those actual refined outputs. No common conditional source state or prescribed phase weights are imposed. A common environmental unitary change of coordinates can be included in the encoder. This completes the proof.
+
+## 1245. Weighted coherent controlled measurement fibre and its boundary
+
+**theorem 1245.1 (unmatched species masses in the coherent measurement fibre).** Keep the actual definitions (1244.1), let $E=E_h\oplus\bigoplus_jE_j$, $r=\dim E_h$, and let
+
+$$
+\sigma=B_h\oplus\bigoplus_j q_jW_j(b_j\otimes\tau_j)W_j^*,
+\quad W_j=F_j\otimes I+G_j\otimes V_j,
+\quad V_j=\sum_l z_{jl}\Pi_{jl},\quad U_{jl}=F_j+z_{jl}G_j,
+\quad w_{jl}=\operatorname{Tr}\tau_j\Pi_{jl},
+\tag{1245.1}
+$$
+
+with normalized full reference, arbitrary positive head $B_h$ on $R\otimes E_h$, $q_j>0$, density $b_j,\tau_j$, and retained projections as in (1244.8), now allowing $[\tau_j,V_j]\ne0$. The actual normalized source $\rho$, with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$, has head $A_h$ and diagonal species blocks $p_jW_jx_jW_j^*$, where $p_j\ge0$ may differ from $q_j$ and $x_j$ is a density when $p_j>0$. Arbitrary positive-compatible cross-head/species coherences are allowed. For each $p_j>0$, require a qubit density $a_j$ supported on $b_j$ such that
+
+$$
+\operatorname{Tr}_{E_j}\left[(I\otimes\Pi_{jl})x_j(I\otimes\Pi_{jl})\right]
+       =w_{jl}a_j\quad\text{for every }l.
+\tag{1245.2}
+$$
+
+Put $a_j=b_j$ at $p_j=0$, and define
+
+$$
+\rho_0=A_h\oplus\bigoplus_jp_jW_j(a_j\otimes\tau_j)W_j^*,
+\quad\chi=D(\rho\Vert\rho_0),\qquad
+S=\sum_jq_jg(p_j/q_j)+\sum_jp_jD(a_j\Vert b_j).
+\tag{1245.3}
+$$
+
+For spectral measurement $M_s$ keeping the head and tracing each phase subspace to a flag, $\chi$ is finite and $\Delta_s=\Delta-\chi\ge0$. All reconstruction, exact recovery and dimension conclusions (1244.5) hold, with this $S$ and $r+\widehat K(t)$. The common decoder recovers the genuine return for every positive multiplier. The reference may be coherent and environmentally irreducible inside a species; removal of (1245.2) is not asserted.
+
+Proof. Summing (1245.2) gives $\operatorname{Tr}_{E_j}x_j=a_j$. The actual measured blocks are
+
+$$
+(M_s\rho)_{jl}=p_jw_{jl}U_{jl}a_jU_{jl}^*,
+\qquad (M_s\sigma)_{jl}=q_jw_{jl}U_{jl}b_jU_{jl}^*.
+\tag{1245.4}
+$$
+
+Their generalized entropy sum is exactly (1245.3): the shared phase factor cancels in the mass ratio and $\sum_lw_{jl}=1$. At $p_j=0$ the summand is $q_j$. Zero-$w$ outcomes have zero reference and source output by supportedness and can be removed, with the environmental channel completed on their unused subspaces.
+
+The joint spectral decoder, with head identity and all flag coherences discarded, is
+
+$$
+\mathcal D_s(Z)|_{E_j}
+ =W_j\left[\sum_{l:w_{jl}>0}U_{jl}^*Z_{jl}U_{jl}\otimes
+ \frac{\sqrt{\tau_j}\Pi_{jl}\sqrt{\tau_j}}{w_{jl}}\right]W_j^*.
+\tag{1245.5}
+$$
+
+Every prepared environmental matrix is positive of trace one; thus this is a CPTP decoder on all inputs. It sends the actual measured source to $\rho_0$ and the reference to $\sigma$. Moreover
+
+$$
+W_j^*(L\otimes I)W_j=\sum_lU_{jl}^*LU_{jl}\otimes\Pi_{jl}.
+\tag{1245.6}
+$$
+
+Inserting the genuine measured return with block $q_jw_{jl}U_{jl}\sqrt{b_j}U_{jl}^*LU_{jl}\sqrt{b_j}U_{jl}^*$ into (1245.5) gives $\mathcal D_s(Y_s)=Y$ for every $L\succeq0$. This uses no forward-return transport identity.
+
+The marginal support argument of §1244 applied to $x_j$, conjugated by $W_j$, together with sector pinching gives $\operatorname{supp}\rho\subseteq\operatorname{supp}\rho_0\subseteq\operatorname{supp}\sigma$. In controlled coordinates the logarithm difference is $[\log(p_ja_j)-\log(q_jb_j)]\otimes I$. Pairing with $p_jx_j$, using its actual retained marginal $a_j$, and including the actual unequal-trace head gives
+
+$$
+D(\rho\Vert\sigma)-D(\rho\Vert\rho_0)
+ =D(\rho_0\Vert\sigma)
+ =D(M_s\rho\Vert M_s\sigma).
+\tag{1245.7}
+$$
+
+All mass logarithms are retained. The actual $\rho$ and $\rho_0$ have the same measured outputs and hence the same $P$. This proves the exact true-loss debit. One also has $\chi=D(\rho\Vert\operatorname{Pinch}\rho)+\sum_{p_j>0}p_j[I(R:E_j)_{x_j}+D((x_j)_{E_j}\Vert\tau_j)]$, where the pinching is across the head and species. Apply Theorem 1243.1 to (1245.4) and compose with (1245.5). Pinsker, contraction and DPI prove (1244.5). Direct environmental Kraus matrices $|g(j,l)\rangle\langle e_{jla}|$, together with the head inclusion, give output dimension $r+k$. This proves the theorem. In the commuting case, (1244.8) gives the stronger arbitrary-source conclusion without (1245.2).
+
+The following exact boundary fixture shows why the coherent fibre cannot simply be dropped. Take retained and environmental qubits, no head, $0<a<1$, and Pauli matrices $X,Z$. Put
+
+$$
+b=(I+X/2)/2,\quad\tau=(I+aX)/2,\quad
+W=|0\rangle\langle0|\otimes I+|1\rangle\langle1|\otimes Z,
+\quad \sigma=W(b\otimes\tau)W^*,\quad
+\rho=W(b\otimes|0\rangle\langle0|)W^*.
+\tag{1245.8}
+$$
+
+The reference is faithful and the source supported, with $P=b$, $Q=I/2$. Environmental $Z$ measurement has reference phase probabilities $(1/2,1/2)$ and source probabilities $(1,0)$, violating (1245.2). Product logarithms give
+
+$$
+D(\rho\Vert\sigma)=\log2-\tfrac12\log(1-a^2),\qquad
+D(M_s\rho\Vert M_s\sigma)=\log2,\qquad
+\Delta-\Delta_s=-\tfrac12\log(1-a^2)<\infty.
+\tag{1245.9}
+$$
+
+But (1245.5) sends the source to $W(b\otimes|v\rangle\langle v|)W^*$ with $|v\rangle=\sqrt2\sqrt\tau|0\rangle$ normalized and $|\langle0|v\rangle|^2=(1+\sqrt{1-a^2})/2<1$. Thus $\operatorname{supp}\rho$ is not contained in the recovered-source support, and $D(\rho\Vert\mathcal D_sM_s\rho)=\infty$. At $a=3/5$ the source mass outside that support is exactly $1/10$. The measurement debit remains finite and exact reference/return recovery still holds. This reference has retained blocks including nonzero multiples of $\tau$ and $\tau Z$; a reducing environmental projection must commute with both, hence with $Z$ since $\tau$ is invertible, and with $X$. Only $0,I$ do. It is not a single product either, since $\tau\ne Z\tau Z$. Thus this is outside the product-block reference scope as well. The example disproves that particular arbitrary-source exact-debit inference; it neither obstructs every compressor nor supplies an above-six seed or a strict-six no-go theorem.
+
+## 1246. Actual entropy budgets and loss-relative strict-six transfer
+
+For either Theorem 1244.1 or Theorem 1245.1, let $M$ denote its first measurement. Both full measured states have trace one, so their head and tail trace corrections cancel exactly:
+
+$$
+D(M\rho\Vert M\sigma)=H(A_h\Vert B_h)+S,
+\qquad S\le\Delta-\chi+D(P\Vert Q).
+\tag{1246.1}
+$$
+
+In particular, for specified $B\ge1$, $D(P\Vert Q)\le(B-1)\Delta$ suffices for $S\le B\Delta$, even with an arbitrary nonzero head and unequal head masses. The budget $S\le B\Delta$ may instead be supplied directly. It is not inferred for all inputs.
+
+Write $A_t,B_t$ for the sums of the actual measured tail matrices and let $\Delta_{\rm er}$ be the true loss after keeping the head and erasing that measured tail to one flag. Direct-sum logarithms give
+
+$$
+\Delta_M-\Delta_{\rm er}=S-H(A_t\Vert B_t)\ge0.
+\tag{1246.2}
+$$
+
+If $A_t=B_t$, then $\Delta=\chi+S+\Delta_{\rm er}$ and $S\le\Delta-\chi$. Individual species or phase masses need not match. Without aggregate equality the generalized aggregate defect in (1246.2) must be retained.
+
+**corollary 1246.1 (conditional strict-six preservation with universal flag count).** Fix $\eta>0$, $B\ge1$, and an actual pair in either Theorem 1244.1 or Theorem 1245.1, retaining all of that theorem's hypotheses. Suppose
+
+$$
+0<\Delta<\infty,\qquad e^2>(6+\eta)\Delta,\qquad S\le B\Delta.
+\tag{1246.3}
+$$
+
+Set
+
+$$
+a_\eta=\sqrt{6+\eta}-\sqrt{6+\eta/2},\qquad
+t_* =\min(1,a_\eta/(4\sqrt B)),\qquad
+c_\eta=\min(1/2,a_\eta^2/8).
+\tag{1246.4}
+$$
+
+If $\chi\le c_\eta\Delta$, there is one environmental compressor for which
+
+$$
+0<\Delta_C\le\Delta-\chi,\qquad
+e_C^2>(6+\eta/2)\Delta_C,\qquad
+\dim E'\le r+\widehat K(t_*).
+\tag{1246.5}
+$$
+
+The actual $P,Q$, actual compressed reference and genuinely recomputed return are used throughout. When $r=0$ this bounds the entire output environment independently of original dimensions, label/phase counts, positive reference eigenvalues and the size of the positive loss. When $r>0$ the whole actual head remains charged. The optional ceiling-dependent bound $r+K(t_*,4B/(6+\eta))$ is valid as well.
+
+Proof. Equations (1244.5), (1246.3) and (1246.4) give $\sqrt{2\chi}\le a_\eta\sqrt\Delta/2$ and $t_*\sqrt S\le a_\eta\sqrt\Delta/4$. Therefore
+
+$$
+e_C>(\sqrt{6+\eta}-3a_\eta/4)\sqrt\Delta
+   >\sqrt{6+\eta/2}\sqrt\Delta>0.
+\tag{1246.6}
+$$
+
+If $\Delta_C=0$, supported Petz equality for the actual output partial trace gives $C\rho=Y_C$ by VI Proposition 486.2, contradicting (1246.6). Hence $\Delta_C>0$, and $\Delta_C\le\Delta-\chi\le\Delta$ proves the strict score. Since $\operatorname{Tr}Y=\operatorname{Tr}QL=1$, $e\le2$, so (1246.3) also implies $\Delta<4/(6+\eta)$ and $S<4B/(6+\eta)$, justifying the optional count. For fixed $B$ and $\eta\downarrow0$, $\log\widehat K(t_*)=O(B\eta^{-2}+\log(B/\eta))$.
+
+There is also an exact sufficient test at any prescribed $t$, with $c=6+\eta/2$:
+
+$$
+e>\sqrt{2\chi}+t\sqrt S+\sqrt{c(\Delta-\chi)}.
+\tag{1246.7}
+$$
+
+Under (1246.3), write $x=\chi/\Delta$. It suffices that
+
+$$
+\sqrt{2x}+t\sqrt B+\sqrt{c(1-x)}\le\sqrt{6+\eta}.
+\tag{1246.8}
+$$
+
+Under the stronger $S\le B(\Delta-\chi)$, it suffices instead that
+
+$$
+\sqrt{2x}+(t\sqrt B+\sqrt c)\sqrt{1-x}\le\sqrt{6+\eta}.
+\tag{1246.9}
+$$
+
+The strict input makes the conclusion strict even at equality in these sufficient tests; a non-strict input is not substituted. In fact $0\le\chi<\Delta$ for such an input: if $\chi=\Delta$, then $\Delta_M=0$, $M\rho=Y_M$, $\rho_0=Y$, and Pinsker gives $e^2\le2\Delta$, a contradiction. The same argument proves positivity of $\Delta_C$ under (1246.7); its final square root may also use the actually computed $\Delta_C$. Removing the entropy ceiling from the flag count leaves the substantive requirement to control $t\sqrt S$ relative to $\sqrt\Delta$ in these tests. This completes the proof.
+
+## 1247. Provenance, independent approval and remaining scope
+
+This is repo-derived ordinary finite-dimensional mathematics. The prior comparison for the author and independent auditor was pinned at Theory `3472de2ad6214a9a769b006ce3b4c710349bfa9a`. Attribution includes IV §§296–299 for unequal masses, scalar/four-coordinate partitions and the supported decoder; VI Proposition 486.2 for general exact reverse recovery and supported equality, and §525 for unequal-mass erasure/debit accounting; XVIII Theorem 1076.1 for coherent spectral decoding; XXIII §1238 for the finite sharp qubit estimate, matched grouping and arbitrary-multiplier reverse identities. Accepted [#1304](https://github.com/the-omega-institute/trureturing-source-theories/pull/1304), merge `da7be05e85be2e550a62d9810faf0bf4627f1015`, supplies §§1241–1242: the matched source-fibre debit, coherence/correlation payment and conditional strict transfer. These are antecedents, not new claims of this batch. The present extensions are the generalized-entropy unmatched grouping, its universal count, arbitrary-source product-block debit and the separately stated weighted coherent fibre. No external priority or optimal count is asserted.
+
+The complete 812-line author proof is retained as `dec12-private-heat-and-recovery/petz-unmatched/proof.txt`, SHA-256 `48164c284aa09d3a2992d3cd5bb6a6f6fbfe69605a56ba8078d12595ab7fb8c5`. The independent `petz-unmatched-audit/audit.txt`, SHA-256 `b48bfb7b2f49b9671539d7513b3e5bab484b02bfa2b615466cbb4a403cc2f500`, approves all stated mathematical claims and proves the ceiling-free strengthening $\widehat K(t)=K(t,4/t^2)$, including the large-entropy equality endpoint. Its reported 2445 independent finite checks corroborate the identities and support endpoints and do not replace the universal proofs or enumerate the enormous count. This editorial preparation adds no numerical replay, Lean/kernel verification or frozen acceptance.
+
+The arbitrary-source scope in §1244 is relative to the displayed product-block reference; phase-invariant controlled references enter through its exact refinement. A genuinely coherent controlled reference uses the explicit weighted fibre (1245.2). Near-six preservation retains a supplied entropy-to-loss budget and the quantitative debit test; neither small $\chi/\Delta$ nor that budget is inferred for every strict input. The sharp debit-fraction family already in §1241 remains applicable. No arbitrary coherent-reference/head localization, universal six bound, unrestricted $C(2)=6$ solution or above-six seed is proved. This batch gives four native formalizable statements, Theorems 1243.1, 1244.1, 1245.1 and Corollary 1246.1, additive to [Requests #1751](https://github.com/the-omega-institute/trureturing-requests/issues/1751); the boundary fixture and attribution paragraphs introduce no additional labelled claim. Existing manuscript bytes, numbering and acceptance statements are preserved by appending after §1242 and its terminal anchor.
+
+## 追加锚（本行以下为增补区）
