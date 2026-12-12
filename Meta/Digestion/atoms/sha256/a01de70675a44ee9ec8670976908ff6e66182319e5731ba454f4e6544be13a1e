@@ -1,0 +1,240 @@
+**theorem 1299.1 (fixed-reference qubit curvature).** For a finite physical partial trace with retained rank two, the ordinary Petz pressure has analytic curvature densities and finitely many slope atoms on each compact tilt interval. At a faithful source the BKM null directions either reweight fixed commuting sector states or vary the retained factor of a product state. At a faithful optimizer, uniqueness is equivalent to positive definiteness of the source Hessian. Coexistence occurs exactly at a reducing retained line with zero cross-block coupling and equal sector Gibbs pressures. A nondegenerate affine Pauli pencil on product support has at most two exceptional tilts.
+
+**Proof.**
+
+```text
+CURVATURE OF FIXED-REFERENCE ORDINARY PETZ PRESSURE
+
+Setting. Let S be a nonzero subspace of E tensor C^2 for a finite
+environment E. Write Pi for its projection and T for partial trace on
+operators supported on S. Its trace adjoint is T*(Y)=Pi(I_E tensor Y)Pi
+restricted to S. Fix a reference sigma faithful on S with Q=T sigma
+of rank two, and a Hermitian witness W on S with norm at most one.
+Let R be the ordinary Petz channel of sigma and T on these supports.
+Set H=W-T*R*(W), K(t)=log sigma-T*(log Q)+t H, and
+  V(t)=max_x {Tr x K(t)+S(x)-S(Tx)}
+      =max_x {t Tr x H-D(x||sigma)+D(Tx||Q)}.
+This uses the same physical source space and marginal as Theory XXIV
+Sections 1276, 1278, 1280 and 1297 at edff1d53e830ae00a4143ec25628b0df0301b84a.
+
+Theorem. On every compact real tilt interval the distributional second
+derivative of V is a nonnegative absolutely continuous measure on
+finitely many open subintervals plus finitely many nonnegative atoms.
+The density is real analytic on those subintervals. Wherever the
+optimizer is faithful and unique, the source Hessian of S(Tx)-S(x) is
+positive definite on trace-zero Hermitians at that optimizer, and the
+optimizer and V are real analytic locally. Every coexistence tilt has
+a supported reducing retained line, zero coupling in K(t) across that
+line, and equal sector Gibbs pressures. Conversely these three
+conditions give coexistence. The atom is exactly the range of the
+physical slope Tr x H over the maximizing states.
+
+For product joint support and a pencil whose retained Pauli
+coefficients span at least two environment directions at some tilt,
+there are at most two exceptional tilts on the entire real line.
+Outside them, the optimizer is unique and faithful and V is real
+analytic. The exact criterion below also handles the case in which the
+Pauli coefficient span always has dimension <=1. The count is on
+compact intervals in that degenerate-pencil case.
+
+1. The BKM equality at any faithful physical x
+
+Put p=Tx>0 and let U be a trace-zero Hermitian direction with V0=TU.
+For a strictly positive A let C_A(u)=(1-u)L_A+u R_A on the complex
+Hilbert-Schmidt matrix space, for 0<=u<=1. The logarithmic derivative
+has the representation Dlog_A = integral_0^1 C_A(u)^(-1) du.
+Indeed, diagonalize A and integrate the reciprocal of the affine
+interpolation between the two eigenvalues in each matrix entry.
+The Hessian of S(Tx)-S(x) in direction U is consequently
+  integral_0^1 [
+      <U,C_x(u)^(-1)U> - <V0,C_p(u)^(-1)V0>
+  ] du.                                                     (1)
+
+For each u, put Z_u=C_p(u)^(-1)V0 and J(Z)=I_E tensor Z. Completing the
+square gives the exact integrand decomposition
+  || C_x(u)^(-1/2) [U-C_x(u)T*Z_u] ||_2^2
+   + <Z_u, [C_p(u)-T C_x(u)T*] Z_u>.                        (2)
+The second term is a sum of two nonnegative quantities. Namely, for
+any Z it equals
+  (1-u) ||(I-Pi) J(Z)* sqrt(x)||_2^2
+    + u ||(I-Pi) J(Z) sqrt(x)||_2^2.                         (3)
+Here sqrt(x) is extended by zero. For example the left multiplication
+quadratic form is Tr x T*(Z) T*(Z)*, and subtracting it from
+Tr p ZZ* gives the first squared norm. Right multiplication gives
+the second. This establishes both the sign and the support claims
+without full ambient faithfulness.
+
+The integrand of (1) is continuous and nonnegative. If the Hessian
+vanishes, for every 0<u<1 equality holds in (2) and (3). Since x is
+faithful on S, S reduces J(Z_u), and the equality in (2) then reads
+on the full ambient product, with x and U zero-extended,
+  U=(1-u)x J(Z_u)+u J(Z_u)x.                                (4)
+This remains valid at the endpoints by continuity. If V0=0, (4)
+forces U=0.
+
+If [p,V0]=0 and V0 is nonzero, Z_u=p^(-1)V0 is a constant nonscalar
+Hermitian matrix. Its two eigenlines reduce S, and the endpoints of
+(4) show that x commutes with its lift. Write S=S_0 direct-sum S_1
+in this retained basis. Then x is the direct sum of p_i g_i for
+faithful conditional densities g_i on the corresponding environment
+supports and U is the direct sum of (V0)_ii g_i.
+
+If [p,V0] is nonzero, take p=diag(a,b), a != b, and V0 matrices in this
+basis. The only u-dependent entries of Z_u are
+    (Z_u)_01=(V0)_01/(a+u(b-a)),
+    (Z_u)_10=(V0)_10/(b+u(a-b)).
+Their two real simple poles are distinct and are outside [0,1].
+Because (I-Pi)J(Z_u)Pi and Pi J(Z_u)(I-Pi) vanish on (0,1), their
+rational continuations vanish. The residues at the poles imply
+that S reduces both matrix-unit lifts. Invariance under the full
+matrix algebra on C^2 then gives S=F tensor C^2 for a subspace
+F of E. In (4), the residue at u=-a/(b-a) gives
+    b x J(E_01) = a J(E_01) x.
+On the two retained blocks this forces x_10=0 and b x_00=a x_11.
+Hermiticity forces x_01=0 as well. Thus x=g tensor p and (4) gives
+U=g tensor V0 for one faithful environment density g on F.
+
+Conversely all listed directions are null directions. In the
+commuting case x+rU merely reweights the two normalized g_i blocks.
+In the noncommuting case x+rU=g tensor (p+rV0). In both cases, for
+sufficiently small real r with positivity, the entropy difference
+D(x+rU||x)-D(p+rV0||p) is exactly zero by the scalar direct-sum or
+product chain rule. This also proves that every Hessian zero direction
+integrates to an affine line of exact equality.
+
+2. Faithful strictness and the precise coexistence condition
+
+At a faithful maximizer x of the displayed pressure at fixed t the
+trace-zero gradient vanishes, giving
+    K(t)=log x-T*(log p)+V(t) I_S.
+Indeed the derivative constants of the two entropy terms cancel
+because T preserves trace. Taking trace against x gives V(t).
+Substituting this identity into the objective gap gives, for every
+supported y, including singular y,
+    V(t)-[Tr y K(t)+S(y)-S(Ty)]
+      =D(y||x)-D(Ty||p).                                    (5)
+Thus a nonzero Hessian kernel at a faithful optimizer gives another
+optimizer by Part 1 and (5). If another optimizer y exists, concavity
+makes the segment from x to y maximizing, so the faithful endpoint x
+has a nonzero Hessian kernel in direction y-x. A faithful unique
+optimizer therefore has a strictly positive Hessian of the cost
+on trace-zero Hermitians. The finite-dimensional real-analytic
+implicit function theorem on the stationary equations gives a local
+analytic branch. It remains faithful locally and is a global
+maximizer by concavity, with uniqueness by the same positive Hessian
+argument. This proves the local analyticity claim.
+
+If any optimizer is singular, Theorem 1278.1 gives a reducing retained
+line, K(t) block-diagonal, and the corresponding sector pressure
+dominating the other. Its strict dominance case yields the unique
+optimizer, so coexistence in that case requires a tie. Otherwise take
+a faithful optimizer and a nonzero kernel direction. Part 1 and (5)
+show that in a retained basis reducing S, the optimizer has diagonal
+conditional blocks p_i g_i. In this basis the stationary equation
+makes K(t) block-diagonal with each block log g_i+V(t) I. This holds
+also in the product case of Part 1 by choosing any retained basis
+diagonalizing p. Thus the two sector Gibbs pressures tie. Conversely
+any such tie gives two distinct pure-marginal Gibbs optimizers by
+Theorem 1278.1.
+
+For each t let M_t be the compact set of optimizers. The left and right
+derivatives of V are min and max, respectively, of Tr x H for x in M_t.
+One can see this by bounding the relevant difference quotients with
+the affine value at any optimizer at t, and then using a convergent
+subsequence of optimizers at nearby tilts to get the reverse bound.
+V is finite convex, so its distributional curvature has point mass
+V'_+(t)-V'_-(t). In the tie case with distinct conditional
+environment densities (extended to the same E), the optimizers
+are exactly the diagonal Gibbs mixtures by Theorem 1278.1.
+The atom is then the absolute difference of the two conditional
+slope expectations. In the common conditional density case the
+optimizers are the products g tensor q with arbitrary retained q.
+The slope range is the eigenvalue range of the actual Hermitian
+2-by-2 matrix Tr_E[(g tensor I_2) H], using the product support.
+Both atom formulas are direct consequences of the exact maximizing
+set and refer to the fixed original H, even if H has off-diagonal
+retained blocks.
+
+3. Finitely many intervals and atoms
+
+The retained matrices A whose lift commutes with Pi form a unital
+*-subalgebra of M_2. If it is scalar, there is no reducing retained
+line. Part 2 and Theorem 1278.1 then give a faithful unique optimizer
+at every tilt. If the algebra is proper and nonscalar, it is
+diagonal in one fixed retained basis. There is one sector splitting
+up to exchange. The cross-block entry K_01(t) of the affine pencil
+either vanishes at at most one t or is identically zero.
+In the first case only that tilt can be exceptional. In the second
+case V is the maximum of the two fixed-axis sector functions
+    log Tr exp(K_ii(t)).
+Each is analytic on the entire real line. Their difference is
+identically zero or has only finitely many zeros on a compact tilt
+interval, because it extends analytically to an open neighborhood
+of the interval. In the identity case V equals either analytic
+function. This covers the proper-algebra case.
+
+For the full algebra, S=F tensor C^2. Decompose the pencil uniquely as
+    K(t)=A(t) tensor I + sum_j B_j(t) tensor sigma_j,
+where sigma_j are the three Pauli matrices and A,B_j are affine
+Hermitian environment matrices on F. A reducing retained axis for
+K(t) exists precisely when the real span of B_1(t),B_2(t),B_3(t)
+has dimension at most one. To verify this, diagonalize the retained
+axis in question. Commutation with the lifted axis is equivalent
+to vanishing of the two perpendicular Pauli coefficients. The
+converse chooses the common one-dimensional real retained
+coefficient. In a fixed basis for the real Hermitian environment
+space, the columns B_j(t) are a real affine matrix pencil. If a
+2-by-2 minor is not identically zero, it is a polynomial of degree
+at most two. Its real roots contain every reducible tilt, proving
+the two-exception bound.
+
+If all these minors vanish identically, write the pencil as M0+t M1.
+Each of M0 and M1 has rank at most one. The latter follows by taking
+the coefficient of t^2 in the minors. For nonzero rank-one matrices,
+write M0=b0 u0^T and M1=b1 u1^T. If both left factors and both right
+factors were linearly independent, M0+t M1 would have rank two for
+every nonzero t. Thus either the retained axis is fixed, or all
+environment coefficients are multiples of one fixed Hermitian B.
+Zero coefficient pencils are included by taking any fixed axis.
+In the fixed-axis case the preceding two analytic sector functions
+give V. In the remaining case
+    K(t)=A(t) tensor I+B tensor ((u+t v) dot Pauli)
+with u,v linearly independent. The two sector pressure functions
+are log Tr exp(A(t)+||u+t v|| B) and
+log Tr exp(A(t)-||u+t v|| B). Since u+t v never vanishes, both
+functions are analytic on the entire real line. Their maximum
+again has finitely many possible crossings on any compact interval,
+unless they coincide identically, in which case V is analytic.
+This proves the asserted interval decomposition.
+
+The distributional second derivative of a finite convex function
+is a locally finite positive measure. On every open interval of
+analyticity it has the analytic density V''(t). On a compact tilt
+interval all possible remaining support consists of finitely many
+points, hence any remaining measure there is atomic and its weights
+are the slope jumps from Part 2. This excludes a singular continuous
+component for each fixed physical pencil.
+
+Use in the integrated bound. Data processing gives V(0)=0.
+Every optimizer at zero saturates relative-entropy data processing
+and is ordinarily recovered by Petz's equality theorem, so all
+its slopes vanish. Consequently for t>=0
+    V(t) = integral_0^t (t-s) V''(s) ds
+         + sum_(a in (0,t)) (t-a) [V'_+(a)-V'_-(a)],
+with the density on the analytic intervals and the usual improper
+integrals at endpoints. The two pieces are nonnegative and finite
+for each fixed input. This decomposes the actual zero-penalty
+pressure without a uniform Hessian bound or an assumption excluding
+coexistence. A bound by 3 t^2/2 on this integral and atom sum, uniform
+over references and environments, remains the coefficient-six problem.
+
+Source relation. The optimizer and boundary tests are those of Theory
+XXIV §§1276–1280. The two-qubit example in §1297 already exhibits an
+atom. The new steps are the exact qubit classification of Hessian
+null directions via (2)–(4), its implication for faithful
+coexistence, and the finite analytic decomposition of the whole
+optimized pressure for each fixed affine pencil.
+```
+
+$\square$
+
