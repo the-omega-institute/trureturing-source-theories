@@ -1,0 +1,4 @@
+## 94. Gaussian observation noise in the same unknown-node positive-network family
+
+Use exactly §90's physical rank-one visible positive complete-network family, fixed masses and port frame, normalized centered DC functional $Q_\mu$, physical realization range and fixed nonzero visibility matrix $V$. The exact-data lower bounds are §§91–92; the bounded affine upper design is II §88. This is a same-family noise corollary, with `repo-derived` literature status. The earlier known-node Euclidean weight-ball Gaussian constant in I §69 concerns a different parameter set. I Theorem 70.1 and §70.7 also supply the antecedent causal Gaussian testing and noise-saturation order argument on that different known-pole family; the present corollary applies it to the unknown-node family with absolute loss.
+
