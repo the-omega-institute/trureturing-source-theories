@@ -1,0 +1,8 @@
+## 126. Provenance and scope
+
+The positive-network realization and fixed physical loss factors come from §99. Sections 104, 108 and 119–122 supply successive coarea, the limiting Chebyshev fibres and the fractional Volterra and Radau arguments. Section 123 supplies the confluent unitary orbital formulation. The Gelfand–Tsetlin orbital measure is classical. [Defosseux, arXiv:0810.1011](https://arxiv.org/abs/0810.1011)
+
+The new step controls the physical conditional density over a fixed interval on each exact late fibre, including odd late counts and arbitrarily separated age scales. The bounds are orders for exact data and a fixed node count. This continuation supplies an ordinary mathematical proof for [Requests #1943](https://github.com/the-omega-institute/trureturing-requests/issues/1943).
+
+Proof SHA-256 `d6e46657f834feb155b54ede0089ed016b166864a6588e32e2900c7fece0f997`. Independent mathematical audit SHA-256 `7ef2253c8ec53e169d13abc7b0aa495b7168fd3b1196248e86f01adc0fddb248`. Both use Theory `92096703e40bf312c1a8d7a9ae7d4eac505ba5f6`.
+

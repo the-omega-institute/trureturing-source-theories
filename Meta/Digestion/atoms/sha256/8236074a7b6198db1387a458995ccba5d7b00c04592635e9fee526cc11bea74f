@@ -1,0 +1,310 @@
+**theorem 125.1 (arbitrary positive ages for each fixed node count).** In the actual positive network of §99, fix $q\ge2$, $d=2q-2$ and fractional order $\nu>0$. With at most $d$ exact causal heat queries at arbitrary positive finite ages, the minimax absolute error for the fractional Green target is $\Theta(\epsilon^{4q-3})$. For each fixed threshold $\delta>0$ on normalized age, a single interior physical prior $\pi$ and neighborhood $W$ give the penalty $c_\delta\sum_{j=0}^d\epsilon^{4q-3-2j}\pi(W\cap\{J=j\})$ for every fixed private seed, where $J$ counts distinct original ages at least $\delta$. When every normalized age is at least $\delta$, the order is $\Theta(\epsilon)$. The same statements hold for the centered port matrix and the prescribed nonzero balanced current of the physical realization.
+
+Proof. First fix the seed and simulate repeated exact queries from stored answers. Once the original policy stops, add previously unused ages from a fixed countable list in $(0,\delta)$ to obtain exactly $d$ distinct finite queries. The original report and threshold count are measurable functions of the enlarged transcript, with their values preserved by the padding. For the away-zero case choose the padding above $\delta$. All conditional calculations below use this distinct-query experiment. Confluent time knots describe the limits of divided differences at nearby distinct ages.
+
+The weighted orbital estimate gives a uniform comparison of physical Jacobians along the exact conditional fibres. In the finite block, write the exact transformed outputs as $Y_t(c,u)$, with $c$ the late core and $u=(s,b)$ the tail. They approach the ideal $Y_*(c,u)$ in $C^1$ on the enclosing law box by the divided-difference integral. If $c(u)$ solves the late equations through a witness with core $c_0$, then the proof below gives $\|c-c_0\|_{C^1}=o(1)$ uniformly as the minimum late age grows. The chain rule gives $D_u Y_t(c(u),u)=D_uY_*(c_0,u)+o(1)$, since $D_cY_t$ remains bounded on that box. This is the finite Schur complement. The Chebyshev rank test bounds its limiting least singular value from below on the compact ideal chart. In ideal output coordinates the exact correction is thus a uniform contraction near the inner outputs.
+
+Holding the ideal constraints and the late core fixed keeps the earlier free nodes bounded as the right endpoint is continued to infinity. The proof in §§119–121 applies to any number of frozen lower atoms and to zero or one shared fixed left node. The endpoint mass times $b^k$ has positive lower limit, where $k$ is the number of zero-age slots. Every nonzero polynomial in the residual span has degree greater than $k$, so its integral along this analytic continuation is unbounded. It cannot be constant on the local interval. Continuity of the $L^1$ distance to constants and compactness in the ideal outputs, core and normalized coefficients give the uniform positive margin used in the proof.
+
+```text
+ARBITRARY EXACT CAUSAL AGES FOR POSITIVE HEAT SPECTRAL INVERSION
+
+The physical model, prior and equivalences are those of Theory III §§99,
+107, 119–124 at 92096703e40bf312c1a8d7a9ae7d4eac505ba5f6. Write F(t)
+= sum w_j exp(-t x_j), 0<x_1<...<x_q<1, all weights positive with sum
+one. Fix q>=2, d=2q-2, any strictly interior prior center and any fixed
+fractional order nu>0. Use the uniform prior pi of a small fixed box in
+ordered nodes and independent weights. For any jointly measurable policy
+with at most d exact positive finite normalized ages, stopping and repeats
+allowed, its expected absolute error in int(a+epsilon x)^(-nu) dmu has
+minimax order epsilon^(4q-3). More precisely at every fixed private seed,
+for each delta>0 and J the original count of distinct ages >=delta,
+the risk is at least
+  c_delta sum_{j=0}^d epsilon^(4q-3-2j) pi(W intersect {J=j}),
+where W is one fixed neighborhood of the center, strictly inside the
+prior. If every allowed age is >=delta the minimax order is epsilon.
+These statements include the centered matrix and fixed nonzero balanced
+current transfers of §§99, 122. Constants can depend on the fixed model,
+q, nu and the indicated threshold. Epsilon tends to zero in the
+original physical positivity range. The arbitrary-age upper bound uses
+the fixed positive Radau rule with mass as the zero-age reading (§122).
+
+1. Orbital loss and determinant estimates.
+
+Use a late block of ell>=1 distinct times, S the minimum, lambda_i=t_i-S
+in decreasing order, V(x)=(exp(-t_i x))_i. Set W(x)=exp(Sx)V(x).
+Write u=1-x and remove the fixed row factors exp(-lambda_i).
+Pair the first r=floor(ell/2) nodes at multiplicity two. When ell is
+odd include a singleton at z=x_(r+1). Let A be the matrix in W,W'
+for the pairs and W(z) for the singleton. Up to a fixed sign and
+a positive age-dependent factor, det A is P(u) G(u), where P is the
+confluent Vandermonde and G the HCIZ integral. This is §123 with the
+same confluence argument and possibly one singleton. All distinct
+baseline gaps and all gaps to later nodes are at least g>0. The
+absolute value of P is bounded above and below there, and first and
+second derivatives of log|P| in the distinct node coordinates are
+bounded.
+
+For an orbital draw let d_i be the consecutive diagonal entries of
+U*diag(lambda)U. At each block boundary l (after complete pairs) set
+D_l=sum_(i<=l)(lambda_i-d_i)>=0 by Ky Fan. Set D_0=D_ell=0.
+For each pair Q_j=d_(2j-1)+d_(2j), T_j=lambda_(2j-1)+lambda_(2j),
+so Q_j-T_j=D_(2j-2)-D_(2j). The last singleton in the odd case has
+Q_*=D_(ell-1) since lambda_ell=0. The loss from the maximum pairing
+is xi=sum over distinct block boundaries l of (u_l-u_(l+1))D_l,
+where the displayed u list includes multiplicities.
+
+Under the untilted orbital law the eigenvalues of successive principal
+minors form the uniform measure on the Gelfand–Tsetlin polytope
+with top row lambda. This is the complex unitary case of Defosseux,
+arXiv:0810.1011. One proof starts with the squared coordinates of a
+uniform complex unit vector, uniform on the simplex. Rank-one
+compression sends these coordinates to its interlacing roots by
+the residue formula. The absolute Jacobian is the Vandermonde of
+the roots divided by that of the top row. Conditional unitary
+invariance repeats the same transition down the chain. All intermediate
+Vandermondes cancel. The traces of the minors give the D_l, so xi is
+linear after translation by a maximizing vertex. A dilation about that
+vertex of ratio 1/2 maps the polytope into itself. Consequently for
+the untilted expectation Z(a)=E exp(-a xi) and polytope dimension h,
+Z(1/2)<=2^h Z(1). Under the tilted measure defining G it follows that
+Pr(xi>=b)<=2^h exp(-b/2). Thus all fixed moments of Q_j-T_j and Q_*
+are bounded uniformly in every age gap and in the largest age. For
+ell=1 these statements mean Q_*=0 and xi=0.
+
+Moving one copy of a paired column down to a=1-y, y-x_j>=g, changes
+the tilted integrand by exp(-D Z), D=y-x_j, with Z one diagonal
+coordinate in that pair. Given the two-dimensional column space
+and the other coordinates, at the doubled baseline Z is uniform on
+[M,L], the eigenvalue interval of the pair compression. With
+Q=L+M, for h=0,1,
+  E[Z^h exp(-D Z)] <= C/(1+Q)
+  E[Z^h (Q-Z) exp(-D Z)] <= C.
+For L-M>=M these follow by integrating over the interval, using
+L<=2(L-M). The bounded-Q part follows from the bounded exponential
+moments pointwise. For L-M<M use Z>=M, Q<=3M and exponential decay.
+They also hold for a degenerate interval, including L=M=0. Averaging
+the first bound over Q>=T_j/2 and using the deficit exponential bound
+on Q<T_j/2 gives C/(1+T_j). This argument applies when the destination
+y is another existing singleton: the moving-column expression is
+first computed before that coincidence.
+
+By Cramer's rule and confluence, the coefficients of W(y) and W'(y)
+for y to the right of the baseline have size O(1) in A, with the
+coefficients on paired derivative columns O((1+T_j)^(-1)). For clarity,
+replacing the derivative column in pair j leaves a determinant with
+a singleton at x_j and the moving column at y. Differentiation at y
+introduces one factor Z in the orbital part. Replacing the value
+while retaining the derivative introduces one derivative in the
+remaining x_j column, hence at most one additional factor Q-Z.
+All derivatives of the polynomial Vandermonde factors in these
+numerators are bounded. In the odd case replacing the singleton at z
+by y changes the orbital factor by exp(-(y-z)Q_*), and the derivative
+in y introduces Q_*. The uniform singleton moments therefore give
+the claimed bounds for this coordinate too.
+
+For odd ell, let (c_j,d_j,H) denote the paired value, paired derivative
+and singleton coordinates of W'(z) in A. Then c_j=O(1),
+d_j=O((1+T_j)^(-1)), and H=partial_z log|det A|=O(1). Indeed in
+the paired replacements the moved column is differentiated at the
+collision with the unchanged singleton W(z). With a retained paired
+derivative, one further derivative in its own distinct coordinate
+may produce the factor Q-Z as above. Vandermonde factors are
+polynomials including the vanishing collision factor, and their
+derivatives are bounded. The singleton numerator is the derivative
+of det A. Each first node derivative of H is O(1): the orbital
+part is a covariance of Q_* with Q_j or Q_* and subtracting T_j
+leaves uniformly bounded centered moments. The polynomial part
+is bounded by the baseline gaps.
+
+Return now to V. Use the uncorrected physical late core Jacobian J_0
+whose paired columns are V(x_j), w_j V'(x_j) and, for odd ell,
+whose singleton column is w_z V'(z). Every relevant weight is
+bounded below by g. Factoring out the column exponentials and
+performing the paired triangular basis change reduces it to A for
+even ell and to [paired columns of A, W'(z)-S W(z)] for odd ell.
+The latter has determinant (H-S) det A. For S sufficiently large
+it is invertible and |H-S| is comparable to S. In particular,
+uniformly in a fixed separated physical box,
+  |partial_(x_j) log|det J_0|| <= C (1+S+T_j),
+  |partial_z log|det J_0|| <= C (1+S) in the odd case,
+  |partial_w log|det J_0|| <= C for each physical weight.
+The paired orbital derivative is the tilted expectation of Q_j
+and its difference from T_j is bounded. The singleton derivative
+uses the singleton moments. The odd factor H-S is controlled by
+the covariance bound.
+
+The coefficients of J_0^(-1)V^(m)(y), m=0,1, for y beyond the
+last core node, satisfy
+  paired weight: C (1+S)^(m+1) exp(-S(y-x_j)),
+  paired location: C (1+S)^m exp(-S(y-x_j))/(1+T_j),
+  odd location z: C (1+S)^(m-1) exp(-S(y-z)).
+For the shift, expand V'(y)=exp(-Sy)(W'(y)-S W(y)). In the odd
+case the singleton coefficient of a source in the A basis is
+divided by H-S. Subtract its multiples of c_j,d_j to get the
+paired coordinates in the new basis. The paired triangular basis
+change adds S times the derivative coefficient to the value
+coefficient. For the extra odd source V(z), the A coordinates are
+zero in the pairs and one in the singleton, giving bounds
+  paired weight: C exp(-S(z-x_j)),
+  paired location: C exp(-S(z-x_j))/[S(1+T_j)],
+  odd location z: C/S.
+Constants absorb the positive core weights. This proves all the
+bounds with no age-ratio restriction.
+
+2. Physical fixed-late fibres.
+
+For even ell the core variables c are the first r locations and
+weights. For odd ell add the next location z to c and keep its
+weight in the tail variables. The remaining coordinates are s
+(tail weights and interior locations) and b=x_q. The mass constraint
+eliminates w_q. Since ell<=2q-2, b is always a tail node, distinct
+from the last core node. A core weight direction in late data is
+V(x_j)-V(b), and all core node directions are as in J_0. Thus the
+late core Jacobian A_c=J_0-V(b)e^T, where e extracts the core weight
+directions. If u=J_0^(-1)V(b), the bounds give |e^T u|=o(1) uniformly.
+The determinant ratio 1-e^T u lies in [1/2,3/2] for large S. The
+inverse rank-one correction adds u (e^T J_0^(-1) source)/(1-e^T u)
+to a solved source. This preserves the displayed coordinate
+bounds for every tail source up to uniform constants after
+bounding all the exponential gaps below by g.
+
+Explicitly, all tail weight directions give V(y)-V(b), including
+y=z for the odd singleton weight, and the tail node directions
+give w_y V'(y). Uniformly in the box the tangent of the core
+solved against any unit tail direction satisfies
+  |dot w_j| <= C (1+S)^2 exp(-g S),
+  |dot x_j| <= C (1+S) exp(-g S)/(1+T_j),
+  |dot z| <= C/S.
+In the last inequality the only possible source not separated
+from z is V(z). Uniform smallness makes the physical core a graph
+over a full small fixed tail box around the central parameters
+for each recorded late list and each witness in a smaller inner
+prior box. To see this, take rectangular physical boxes with room
+in the core directions and integrate the exact implicit equation
+from the witnessing law along the segment to each tail point.
+The estimates and bounded segment length prevent exit and yield
+continuation by compactness and invertibility. Segment solutions
+depend smoothly on their endpoints by smooth ODE dependence,
+at each fixed finite age list. They solve the same late equations,
+because their late readings have zero derivative along the segment.
+Thus throughout this box their derivatives are the implicit ones
+estimated above. The graph passes through the witness and its
+core is uniformly C^1-close, as a function of the tail, to the
+constant witnessing core. The prior support contains the boxes.
+
+Along every constructed graph, log|det J_0| changes by at most
+a constant. Indeed the product of 1+S+T_j with
+(1+S) exp(-gS)/(1+T_j) is uniformly bounded. The product of
+1+S with 1/S controls the singleton. All other derivative terms
+are uniformly bounded. Integrate along bounded tail segments.
+For A_c the determinant ratio in [1/2,3/2] transfers this
+comparison. No differentiation of the mass correction is needed.
+
+3. Fixed-list likelihood and causal integration.
+
+Fix a compactified base age list with k zeros, m finite positive
+entries counting multiplicity, and ell infinities, k+m+ell=d.
+Apply the zero-age and finite Newton divided differences of §119
+to the first k and next m rows. With mass they tend smoothly to
+the constraints 1,x,...,x^k and the finite exponential-polynomial
+moments with the listed multiplicities. For ideal fibres the
+first r atoms are fixed and, when ell is odd, the next location
+is fixed with variable mass. With the free right endpoint b the
+unknown part has i free interior nodes, f=0 or 1 common fixed
+left nodes, and i+f+1 weights. The remaining mass and k+m
+constraints number 2i+f+1. The repeated-zero rank test gives an
+invertible finite Jacobian at fixed b. The continuation/interlacing
+proof of §§119–121 then gives uniform positive L1 variation of
+every normalized polynomial in x^(k+1),...,x^(2k+1) after integration
+against the local ideal laws. This follows on a sufficiently small
+product box in core variables, ideal finite outputs, and b:
+positive analytic variation on every b interval, followed by
+compactness in the other coordinates and in the polynomial
+coefficients. The proof covers i=0 and k=m=0.
+
+Fix a witness in the inner box giving the recorded transcript.
+Use its core variables as the constant ideal core, and its
+recorded transformed finite outputs as the ideal finite outputs.
+Take a slightly larger product chart containing all such witnesses.
+Solve the physical late equations as in Section 2 over a tail
+box large enough to contain that product chart. On it the exact
+finite transformed readings are uniformly close in C^1 in the
+tail directions to the ideal finite readings with this constant
+core. The estimates come from the late implicit derivative, the
+finite Newton divided differences and compactness. Apply the
+contraction in the ideal output coordinates at each fixed b,
+over the full fixed b interval. This gives a graph uniformly
+close to the ideal one and with a uniformly bounded invertible
+finite Schur complement. It passes through the witness by local
+uniqueness in the finite block. If there are no finite variables
+the construction uses the late graph alone. For ell=0 use the
+ordinary finite chart of §119.
+
+The entire fixed-list raw Jacobian in c,s at fixed b factors into
+the late matrix A_c and the finite Schur complement, times the
+constant inverse finite readout transformation. Thus its absolute
+value is comparable across the selected b graph. In the original
+physical coordinates the uniform prior gives on such a graph
+conditional density proportional to its reciprocal. For adaptive
+raw data the same calculation follows from successive coarea of
+§§104,108,119. Each next age is frozen on the previous fibre
+before differentiation. Gram–Schmidt yields the fixed-list
+normal Jacobian. Any point with the same list answers yields the
+same chronological transcript by induction. The coordinate graph
+factor cancels the surface Jacobian. The chart calculation
+therefore needs only a graph through each inner witness.
+
+Here is a risk argument avoiding any global uniqueness or
+measurable witness selection. At a regular recorded transcript the
+fixed-list level set in the prior is a one-dimensional smooth
+manifold. Every preimage in W lies in the interior of a selected
+graph over the same fixed b interval, and each graph passes through
+its witness. Any two such graphs either coincide or are disjoint:
+the coincidence set is closed and is open by the nonsingular
+(c,s) Jacobians, and the b interval is connected. There are at most
+countably many disjoint graphs, because each contains a relatively
+open nonempty portion of the level set with b in the interior and
+that submanifold is second countable. Their union is relatively
+open up to endpoints and measurable on the conditional level set.
+The risk on each graph is at least the uniform lower bound times
+its conditional mass. Summing over distinct graphs bounds the
+conditional risk below by this bound times the conditional mass of
+W. The last inequality involves measurable conditional integrals
+of the original target and W. The pointwise proof thus requires
+no measurable choice of the graphs.
+
+For the target variation on each graph, use the Volterra residual of
+§122 for f(x)=(a+epsilon x)^(-nu), matching k+1 initial jets by a
+linear combination h of mass and the k actual small exponentials.
+The integral of h is fixed on the exact graph. The remaining
+integrand is a polynomial in x^(k+1),...,x^(2k+1) with coefficient
+scale N>=c epsilon^(2k+1), up to O((epsilon+max small age)N) uniformly
+on [0,1]. The normalized coefficients are in a compact set bounded
+away from zero. Choose the age patch close enough to its base to
+make the graph error and small-age error below the ideal variation
+margin. Conditional density comparison gives risk >=c N times
+the graph's conditional mass, uniformly over every constant report.
+For ell=0 the same bound follows from the ordinary finite chart.
+
+A finite set of age patches covers the compact space of sorted
+d-tuples in [0,infinity]. For the count penalty include covers of
+the closed subspaces with at least j entries >=delta for every j,
+using base lists with k<=d-j. Intersect the finitely many inner
+witness neighborhoods to obtain a single W. Choose a patch by
+recorded list and count alone. Integrate the preceding conditional
+inequality and use epsilon^(2k+1)>=epsilon^(4q-3-2j). Simulate
+repeats and pad after stopping by previously unqueried times in
+(0,delta), preserving J. For the lower bound with all ages >=delta,
+pad in (delta,infinity) instead, giving k=0 throughout its cover.
+The fixed-seed argument and the Radau and constant upper bounds
+give the stated theorem. All exact heat equivalences and loss
+factors stay those of the same positive physical family.
+
+Reference. M. Defosseux, Orbit measures, random matrix theory and
+interlaced determinantal processes, arXiv:0810.1011. The HCIZ identity
+and the preceding positive heat model are used as in Theory III §123.
+```
+
+$\square$
+
