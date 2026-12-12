@@ -1949,3 +1949,60 @@ Independent audit SHA-256 `8d2cfc1376cc3d874d290d1c9d7f01cc83be43e33dc84af20e92e
 [Requests #1067](https://github.com/the-omega-institute/trureturing-requests/issues/1067)
 
 ## 追加锚（本行以下为增补区）
+
+## 76. An adaptive lower bound for the untrusted zero prefix
+
+**theorem 76.1 (adaptive cap thirteen and fixed-world risk).** Keep the original mask, ambient simplicial complex, and reported-zero 65-edge prefix from Theorem 74.1. For either complementary 29-edge circuit and every $k\ge3$, a private policy with an almost-sure cap of twelve new original-coordinate reads has worst-fixed-world error at least $1/27405$ on each of the following targets. The targets are the coefficient Bockstein $\beta_{2^j}$ for $2\le j\le k$, the gain modulo $2^k$, the full current, and the entire ambient Hodge response. This holds under either the exact-four or the at-most-four substitution convention. The adaptive zero-error cap for the full experiment lies in $[13,18]$. The four-input family used for the lower bound has exact cap thirteen even for full current.
+
+**Proof.** Use the oriented circuit $c$ and the circulation $d_a$ in §74. Their gains are $4$ and $2$. The only retained nonzero edge of $d_a$ is $V_a$, where its coefficient is $1$. In the known signed coordinates of the 29-edge circuit, $c$ is constant $1$ and $d_a$ is the indicator of the first fourteen edges $I$. Write $J$ for the fifteen remaining edges. The integer current
+$$
+z_{xy}=y c+(x-y)d_a,\qquad x,y\in\{0,1\},
+$$
+has normalized letters $x$ on $I$ and $y$ on $J$. Its gain is $2(x+y)$ and the zero prefix consumes $\mathbf{1}_{x\ne y}$ substitutions. For each current, fix every received word obtained by flipping exactly $r_{xy}=4-\mathbf{1}_{x\ne y}$ of the 29 signed letters and reporting zero on every other ambient coordinate. There are $2\binom{29}{4}+2\binom{29}{3}=54810$ worlds. Every flipped letter and every forced prefix substitution differs by a unit modulo $2^k$. The interchange of $c,d$ as vertex names in the original graph gives the other circuit and transports the construction edge by edge.
+
+Under any deterministic policy, a history fixes its physical queries. Let $n_I,n_J$ count queried edges in the two regions and $o_I,o_J$ count the respective ones. The disagreements in input order $00,01,10,11$ are
+$$
+(e_{00},e_{01},e_{10},e_{11})
+=(o_I+o_J,\ o_I+n_J-o_J,\ n_I-o_I+o_J,\ n_I+n_J-o_I-o_J).
+$$
+At depth $t=n_I+n_J$, the exact number of worlds at input $xy$ consistent with the history is $\binom{29-t}{r_{xy}-e_{xy}}$, where an invalid lower argument gives zero. The queried disagreement positions are forced, and the remaining flips are chosen among the unqueried physical coordinates. This also shows that the minimization can use counts alone. Every choice of a fresh coordinate of the same region has exactly the same descendant counts. Either region is available at every nonterminal history of depth less than thirteen. Constant reports outside these two regions can be supplied internally, and early answers can be padded with ignored fresh queries to the fixed horizon.
+
+Give each world equal weight. The minimum terminal error count is the total consistent mass less the largest mass with a common target label. Before the horizon, sum the error counts of both reply branches and minimize over the two possible query regions. The branches partition the static worlds at the node. Induction on the remaining depth proves the recurrence, including its lower bound for policies whose choices depend on coordinate identities and reply order. In input order $00,01,10,11$, the $\beta_4$ labels can be encoded as $0,1,1,0$ because the gains are $0,2,2,4$ and the coefficient map is the one from §74. The full-current labels are $0,1,2,3$. The following complete integer replay evaluates both cases.
+
+```python
+from functools import cache
+from math import comb
+
+def minimum_errors(horizon, labels):
+    allowances = (4, 3, 3, 4)
+
+    @cache
+    def solve(read_i, read_j, ones_i, ones_j):
+        if read_i + read_j == horizon:
+            errors = (ones_i + ones_j, ones_i + read_j - ones_j,
+                      read_i - ones_i + ones_j, read_i - ones_i + read_j - ones_j)
+            mass = [0] * (max(labels) + 1)
+            for label, allowance, observed in zip(labels, allowances, errors):
+                if observed <= allowance:
+                    mass[label] += comb(29 - horizon, allowance - observed)
+            return sum(mass) - max(mass)
+        return min(
+            solve(read_i + 1, read_j, ones_i, ones_j)
+            + solve(read_i + 1, read_j, ones_i + 1, ones_j),
+            solve(read_i, read_j + 1, ones_i, ones_j)
+            + solve(read_i, read_j + 1, ones_i, ones_j + 1),
+        )
+
+    return solve(0, 0, 0, 0)
+
+assert [minimum_errors(h, (0, 1, 1, 0)) for h in (10, 11, 12)] == [132, 26, 2]
+assert minimum_errors(13, (0, 1, 2, 3)) == 0
+```
+
+Intersect the probability-one cap events over the 54810 worlds. For almost every private seed the deterministic error count on this family is at least two. After integration some single world has risk at least $2/54810$, independently of the realized seed. Each listed gain precision determines the parity label. Full current determines its gain, and the ambient Hodge response is $(I+2\Delta_1)i(z)$, where the original current is included by $i$. The inverse $\sum_{m=0}^{k-1}(-2\Delta_1)^m$ recovers $i(z)$ modulo $2^k$ on the entire ambient edge module. These deterministic output maps transfer the lower bound. The zero at depth thirteen gives a deterministic attaining policy for the four-input family by keeping a minimizing query at every nonterminal node. The full experiment inherits the cap eighteen from Theorem 74.1. $\square$
+
+## 77. Source and remaining adaptive gap
+
+The geometry, coefficient map, and four-input construction are from §§74–75 at [Theory edff1d53e830](https://github.com/the-omega-institute/trureturing-source-theories/blob/edff1d53e830ae00a4143ec25628b0df0301b84a/docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_II.md#74-original-coordinate-recovery-after-an-untrusted-zero-prefix). The new part is the weighted decision-tree calculation on the static family and its quantitative transfer to all the original targets. The full-fibre adaptive cap and its positive-error minimax risk remain open. The prefix hypothesis here is that the 65 reported coordinates are zero.
+
+## 追加锚（本行以下为增补区）
