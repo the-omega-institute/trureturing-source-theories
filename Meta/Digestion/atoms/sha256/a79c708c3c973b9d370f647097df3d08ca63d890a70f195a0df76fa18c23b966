@@ -1,0 +1,438 @@
+**theorem 1272.1 (coherent compression with noncommuting retained densities).** For the faithful rational arrowhead family below, the physical retained marginals satisfy $[P,Q]\ne0$. An explicit environment-only CPTP encoder has entire output dimension two, preserves the transverse coupling, and maximizes actual output entropy loss over the specified endpoint-preserving binary class. It is score-optimal to a rank-uniform vanishing error in that class. Along any rank sequence its loss ratio has lower limit at least $4/9$. For all ranks $n\ge3$ and all sufficiently large $m$ with a rank-independent cutoff, its actual score exceeds the input score by at least $238/7771$. The finite endpoint compression theorem also allows fixed nontracial retained marginals under the stated hypotheses.
+
+Proof. The environmental profile and controlled unitary continue §1262. The proof below derives the actual marginal entropy term, endpoint-class optimum and rank-uniform score separation.
+
+```text
+COHERENCE-PRESERVING TWO-DIMENSIONAL COMPRESSION AT THE TRUE PETZ LOSS
+A noncentralizer, faithful, irreducible arbitrary-rank boundary after XXIII 1266
+12 December 2026. Ordinary analytical proof; submitted for independent review.
+
+0. SCOPE, QUANTIFIERS, SOURCE ATTRIBUTION
+
+All Theory source reads used the shared read-only checkout
+  /Users/macstudio/omega/trureturing-source-theories
+at immutable HEAD 68de81b4275c9cbc3232c24d5fa666ec93ff3500.
+All Theory section references below mean that pin. No repository mutation,
+build, worktree, additional agent, or Oracle was used.
+
+The new conclusion is an EXACT binary-output coherent compression and an
+exhaustive optimization of its TRUE LOSS over a specified class of binary
+encoders, together with a UNIFORM asymptotic optimization of their actual
+ordinary Petz scores. The supplied physical family is faithful, has arbitrary
+environmental rank, has no reducing environmental subspace, and satisfies
+[P,Q] != 0 and [sigma,Q tensor I] != 0 at every finite point. An explicit
+binary encoder preserves a positive fraction of the true loss scale and
+strictly improves the actual numerical score uniformly over every rank >=3
+for all sufficiently large m. It does not measure the phase before encoding.
+This is an exact boundary/compression result, NOT an above-six seed and NOT
+an unrestricted strict-excess localization theorem.
+
+Precise new quantified statements are Theorems 1--3 below. In particular,
+there is an integer M independent of n such that for all m>=M and ALL n>=3
+there is a dimension-TWO environment-only encoder for the ORIGINAL actual
+pair with output score exceeding input score by at least 238/7771. Its true
+loss ratio has liminf >=4/9 along EVERY rank sequence. Within the specified
+endpoint-preserving binary encoder class it maximizes true output loss
+exactly at every finite n,m and is score-optimal up to an error tending to
+zero uniformly in n and in the encoder. All output registers count.
+
+Attribution and prior comparison (no external priority claim):
+* Base Definition 2.1 and Open Problem 8.1 define the actual ordinary return
+  and the coefficient-six question. XXII Open hypothesis 1183.1 asks for a
+  bound k(eta) on EVERY above-(6+eta) input. That remains open here.
+* XXIII 1262 supplies the rational arrowhead environmental densities, their
+  relative-order bound, the controlled unitary, the faithful-source choice,
+  and environmental irreducibility. XXIII 1263 supplies the exact delta0,
+  delta1 resolvent formulas and their rank-uniform bounds. XXIII 1264 supplies
+  the pure-column residual identity and its coarse [4/9,4] score window;
+  1265 treats ALL phase-discarding encoders; 1266 supplies two-qubit formulas.
+  These ingredients and the original untitled arrowhead family are credited
+  to that accepted research, not claimed here.
+* Older sources were inspected, including II Theorem 190.1 (product-reference
+  arbitrary label conditionals), VI 487.2 (kept projection plus erasure),
+  VI 536--541 (true removed loss, reverse benchmarks and sharp square-root
+  decoder order), XII 931.1 (bounded-main chart with unrestricted source
+  coherence), and XXIII 1238,1241,1243--1247 (controlled fibres and budgets).
+  None of those inspected statements gives the endpoint-class binary
+  optimization or the uniform score comparison proved here. Our channel's
+  CPTP construction is an elementary variant of the old kept-subspace/erasure
+  construction, not a new general channel construction. It folds the erased
+  sector into an EXISTING output phase rather than keeping an extra flag.
+* XVIII 1076 and XXIII 1245,1262 already explain controlled decoders and
+  the importance of genuine recomputation. No decoder entropy payment or
+  return-transport identity is presumed in this proof.
+* The new parts relative to these inspected antecedents are the rational
+  retained tilt into a noncentralizer family, its exact true-loss accounting,
+  the coherent cap-two map (also for arbitrary fixed noncentralizer b) and
+  exhaustive endpoint characterization,
+  the rank-uniform leading coefficient A_n and scalar comparison, and the
+  resulting finite-rank-uniform score improvement. These are repo-derived
+  ordinary deductions with no external literature-priority claim, Lean/kernel
+  verification, independent-audit claim, or publication claim.
+
+1. ACTUAL PHYSICAL FAMILY AND EXACT MARGINAL SUBTRACTION
+
+Every trace is ordinary, every logarithm natural, every trace norm unhalved.
+Let integers n,m>=2 be arbitrary. Set
+  a=1/m, epsilon=2^(-m^4), c=1-2 epsilon^2, r=1-2 epsilon,
+  t=a/20, z=2t/(1+t^2), v=(1-t^2)/(1+t^2).
+Thus z>0, v>0, z^2+v^2=1, z/a -> 1/10, and
+  1-v = a^2/(200(1+a^2/400)).                                  (1)
+Let R=C^2 and E=C^n with basis |0>,|1>,...,|n-1>. Let Pi=|0><0|,
+V=2Pi-I. Use EXACTLY the positive rational profile of XXIII 1262:
+  n=2: d_1=1/2;
+  n>=3: d_1=1/3,
+         Z_n=sum_{j=2}^{n-1}2^(-j), d_j=2^(-j)/(6 Z_n), j>=2.
+Put
+  D=diag(d_1,...,d_{n-1}), T0=(1/2)Pi direct-sum D,
+  d=sum_{j=1}^{n-1}d_j |j>, N_n=||d||^2=sum_j d_j^2,
+  H=|0><d|+|d><0|, tau=T0+aH, G=sqrt(tau),
+  eta=0 direct-sum 2D, omega=(1-epsilon)Pi+epsilon eta.
+The numerical bounds, uniform in n, are
+  sum_j d_j=1/2, 1/9<=N_n<=1/4,
+  (1-a)T0<=tau<=(1+a)T0.                                      (2)
+For n>=3 all d_j<=1/3 and the d_j are distinct.
+For the retained qubit define
+  b0=(I+v X_R+z Z_R)/2, b=(I+c(v X_R+z Z_R))/2,
+  W=|0><0|_R tensor I_E+|1><1|_R tensor V,
+  rho=W(b tensor omega)W*, sigma=W(b tensor tau)W*.              (3)
+b0 is a rank-one density and
+  b=(1-epsilon^2)b0+epsilon^2(I-b0).
+All entries of rho,sigma are exactly rational; both are positive definite
+of rank 2n. Equation (2) proves tau>0; all other factors are faithful.
+
+The actual retained marginals, with no freely assigned likelihood, are
+  Q=(I+c z Z_R)/2,
+  P=(I+c(v r X_R+z Z_R))/2,
+  L=Q^(-1/2)P Q^(-1/2)=I+ell X_R,
+  ell=c r v/sqrt(1-c^2 z^2), 0<ell<1.                         (4)
+Indeed Tr tau V=0, Tr omega V=r, and the two diagonals agree.
+In particular [P,Q] !=0 and [sigma,Q tensor I] !=0: Q has two distinct
+diagonal entries and sigma has nonzero retained off-diagonal block
+(b_01 tau V). Also [rho,L tensor I] !=0 because its retained diagonal
+blocks differ by c z omega. Thus the construction is outside both the
+lifted-Q-centralizer reference class and the source-likelihood centralizer
+class. It is not just the tracial-Q slice of 1262 relabeled by a unitary.
+
+There is no nontrivial environmental reducing projection F for sigma.
+Its 00 and 01 retained blocks imply [F,tau]=[F,tau V]=0; tau invertible
+then implies [F,V]=0. Commutation with the simple diagonal D makes the
+Pi-perpendicular block of F diagonal. All nonzero a d_j couplings force
+these diagonal entries to equal F_00. For n=2 the same proof is immediate.
+This is the irreducibility argument of 1262, valid with the new b since
+b_00,b_01 are both nonzero. In particular no nonzero product-block tail
+can be split off by an environmental unitary.
+
+Define the ACTUAL data
+  Y=sqrt(sigma)(L tensor I)sqrt(sigma), e=||rho-Y||_1,
+  Delta=D(rho||sigma)-D(P||Q).                                (5)
+Write h(x)=-x log x-(1-x)log(1-x), and set
+  q=(1+c z)/2,
+  u=(1-c sqrt(z^2+r^2 v^2))/2,
+  gamma_m=log 2-h(epsilon)-h(q)+h(u).                          (6)
+For the environmental matrices, retain the exact quantities of 1263:
+  delta0=-log 2-<0|log tau|0>,
+  delta1=Tr_eta[log D-(log tau)_{Pi-perp}],
+  delta=(1-epsilon)delta0+epsilon delta1.
+Here Tr_eta means trace against the lower block 2D. Direct product and
+unitary logarithms give the exact identity
+  D(rho||sigma)=D(omega||tau)=log 2-h(epsilon)+delta,
+  D(P||Q)=h(q)-h(u),
+  Delta=delta+gamma_m.                                       (7)
+All source mass logarithms and the true retained subtraction are present.
+
+Let M be the two-output phase measurement from 1262: it sends Pi to |0'><0'|
+and every lower diagonal matrix to its trace times |1'><1'| and kills the
+cross phase. Then
+  rho_M=(1-epsilon)b direct-sum epsilon Z_R b Z_R,
+  sigma_M=b/2 direct-sum Z_R b Z_R/2,
+  Delta_M=gamma_m.                                           (8)
+These are actual normalized pairs with the same P,Q. Consequently
+  0<=gamma_m<=Delta.
+In fact gamma_m>0. The actual recomputed residual of (8) is exactly
+  e_M=||r b-ell sqrt(b)X_R sqrt(b)||_1.                        (9)
+The trace inside the norm is r-ell c v>0. To see strict positivity,
+  ell c v/r = c^2 v^2/sqrt(1-c^2 z^2)
+             <=sqrt(1-c^2 z^2)<1.
+Hence e_M>0. Equality in retained DPI at zero true loss would give e_M=0
+(Base Petz equality, VI 486.2), so gamma_m>0 and Delta>0 at EVERY point.
+
+2. EXACT COHERENT CAP TWO AND ENDPOINT-CLASS CHARACTERIZATION
+
+Theorem 1 (finite coherent compression and exact true-loss optimum).
+For every n,m>=2 let f=d/sqrt(N_n) and choose any orthonormal completion
+f,u_2,...,u_{n-1} of Pi-perp E. Define an environmental channel C by
+  K_0=|0'><0|+|1'><f|,
+  K_j=|1'><u_j|, 2<=j<=n-1,
+  C(A)=sum K_j A K_j*.                                      (10)
+For n=2 there is only K_0. Its entire output environment is C^2.
+Let V'=|0'><0'|-|1'><1'|, W' controlled by V' as in (3), and put
+  s=2a sqrt(N_n),
+  tau_s=(I+s X_E')/2, omega'=(I+r Z_E')/2, G_s=sqrt(tau_s),
+  B=sqrt(b)X_R sqrt(b).
+Then, EXACTLY,
+  rho_C=W'(b tensor omega')W'*,
+  sigma_C=W'(b tensor tau_s)W'*,
+  Y_C=W'[b tensor tau_s+ell B tensor G_s V' G_s]W'*,
+  Delta_C=-log(1-s^2)/2+gamma_m,
+  e_C=||b tensor(omega'-tau_s)-ell B tensor G_s V'G_s||_1.      (11)
+In particular 0<Delta_C<=Delta. This is the ordinary return recomputed
+from sigma_C and the unchanged ACTUAL P,Q,L, not a transported old return.
+
+Let Endpoint(n) be the class of ALL environmental CPTP maps S:M_n -> M_2 with
+  S(Pi)=|0'><0'|, S(eta)=|1'><1'|.                            (12)
+Maps can depend arbitrarily on n,m. For every S in Endpoint(n) its actual output
+pair, up to a diagonal environmental unitary, is precisely (11) with s
+replaced by some s_S in [0,2a sqrt(N_n)]. Every value in that interval
+occurs. Consequently the exact maximum TRUE output loss is
+  max_{S in Endpoint(n)} Delta_S=-log(1-4a^2 N_n)/2+gamma_m,           (13)
+and C attains it. Equivalently its exact removed loss is
+  Delta-Delta_C=delta+log(1-4a^2 N_n)/2>=0.                  (14)
+No claim of optimizing over all environmental channels is made.
+
+Proof. Sum K_j*K_j=Pi+|f><f|+sum_{j>=2}|u_j><u_j|=I_E.
+The channel preserves the upper diagonal, traces the lower diagonal,
+and maps |0><d| to sqrt(N_n)|0'><1'|. Thus C(tau)=tau_s and
+C(omega)=omega'. Moreover K_j V=V'K_j for EVERY Kraus operator, so
+C(VA)=V'C(A), C(AV)=C(A)V' on every input matrix. Applying this to
+each of the four retained blocks proves the first two identities (11)
+without retained-control access. Square-root functional calculus on
+W'(b tensor tau_s)W'* and W'*(L tensor I)W'=I+ell X_R tensor V'
+proves the displayed Y_C and e_C. Also
+  log tau_s=(-log 2+log(1-s^2)/2)I+atanh(s)X,
+while omega' has zero X expectation. This proves the exact entropy
+formula (11), including the same gamma_m subtraction. DPI proves
+Delta_C<=Delta, and gamma_m>0 proves positivity.
+
+For the exhaustive statement, take ANY Kraus representation S(A)=sum A_k A A_k*.
+Since the image of Pi is the pure upper output, each A_k|0> lies in that
+output line. Since eta is positive definite on Pi-perp and its image is
+the pure lower output, every A_k maps Pi-perp into the lower output line.
+Thus necessarily
+  A_k=alpha_k |0'><0|+|1'><w_k|,
+  sum_k |alpha_k|^2=1, sum_k |w_k><w_k|=I_{Pi-perp}.           (15)
+The map from the lower input to its Kraus amplitudes is an isometry.
+Cauchy--Schwarz now gives
+  S(tau)=[[1/2,a xi],[a conjugate(xi),1/2]], |xi|<=||d||.
+It also gives S(omega)=omega'. These Kraus operators have the same
+intertwining property as (10), so the actual full pair is the claimed
+controlled pair. A diagonal output phase makes xi nonnegative without
+changing any score or marginal. Formula (11) applies with s_S=2a|xi|.
+Its output loss increases strictly with s_S. The channel (10), diagonal
+phase rotations, and their convex mixtures with M realize the full disk
+|xi|<=||d||. This proves (13), with no uncounted intermediate register.
+END.
+
+The endpoint-class restriction is substantive. It requires orthogonal
+pure images of both original phase populations; it does not require phase
+pinching, and includes C, which retains C(|0><f|)=|0'><1'|. In particular
+C != C P_V, whereas XXIII 1265 requires exactly that equality. The theorem
+is not an all-encoder lower bound.
+
+Theorem 1b (the finite mechanism does not require proximity to a centralizer).
+The WHOLE finite statement of Theorem 1, including its exact endpoint-class
+loss optimization, remains valid with these more general quantifiers:
+  every integer n>=2, every real 0<a<1, every 0<epsilon<1/2,
+  and every real faithful qubit density b=[[p,h],[h,1-p]] with
+  0<p<1 and 0<h<sqrt(p(1-p)).
+Use the same d-profile, tau,omega,eta and W, and define the actual states
+by (3), but do not impose any relation between b,a,epsilon. Now use
+  Q=diag(p,1-p), P=[[p,r h],[r h,1-p]],
+  L=I+ell X, ell=r h/sqrt(p(1-p)),
+  gamma=log 2-h(epsilon)-D(P||Q)
+in (11)--(14). The output reference, source, return and loss formulas are
+EXACT. For p!=1/2 these references are noncentralizer at arbitrary rank,
+including for FIXED p,h with no limit toward tracial Q. Irreducibility
+holds by the same block argument.
+
+Proof. All CPTP, intertwining, square-root and product-log calculations
+in Theorem 1 are independent of the particular choice of b. The phase
+measurement (8) again has true loss gamma. Its actual residual is (9)
+and has strictly positive trace inside the norm, because
+  Tr(r b-ell sqrt(b)X sqrt(b))
+    =r[1-2h^2/sqrt(p(1-p))]>0.
+Here 2h^2/sqrt(p(1-p))<2sqrt(p(1-p))<=1. Thus gamma>0 by Petz equality.
+The exact loss interval and maximizer (13) follow unchanged. No small-loss
+asymptotic or score improvement is claimed in this generality; Theorems
+2--3 use the specifically chosen rational tilt (1). END.
+
+3. UNIFORM LEADING COEFFICIENTS AT THE TRUE LOSS SCALE
+
+Define, for all n,
+  I(d)=integral_0^infinity du/((u+1/2)^2(u+d)),
+  B_n=sum_j d_j^2 I(d_j),
+  A_n=8 sum_j d_j^2/(sqrt(1/2)+sqrt(d_j))^2.                  (16)
+
+Theorem 2 (uniform actual-score formula and binary optimum).
+As m -> infinity, ALL of the following errors tend to zero UNIFORMLY
+over n>=2. For the supremum they are also uniform over S in Endpoint(n):
+  Delta/a^2 = B_n+1/200+o(1),
+  e^2/a^2 = A_n+o(1),
+  Delta_C/a^2 = 2N_n+1/200+o(1),
+  e_C^2/a^2 = 4N_n+o(1),                                    (17)
+  sup_{S in Endpoint(n)} e_S^2/Delta_S
+       =4N_n/(2N_n+1/200)+o(1),                             (18)
+and C attains the right side up to o(1).
+The phase measurement alone satisfies
+  Delta_M/a^2 ->1/200,
+  e_M/a^2 ->1/200,
+  e_M/sqrt(Delta) ->0, e_M^2/Delta_M ->0.                    (19)
+Every ratio in (17)--(19) is computed from its actual physical pair.
+
+Proof of the entropy statements. By XXIII 1263.3--1263.4, whose hypotheses
+only concern tau,omega and hence remain identical here,
+  2N_n<=B_n<=1/2, 0<C_n<=1,
+  a^2 B_n/(1+a)<=delta0<=a^2 B_n/(1-a),
+  a^2 C_n/(1+a)<=delta1<=a^2 C_n/(1-a),                       (20)
+where C_n=sum_j 2d_j^3 integral_0^infinity
+[(u+d_j)^2(u+1/2)]^(-1) du. These follow by integrating the exact resolvent
+identity R_a-R_0=-a R_0 H R_0+a^2 R_0 H R_a H R_0 and (2); the linear
+term has zero trace against Pi and eta. Thus delta/a^2=B_n+O(a+epsilon)
+with an absolute constant, independent of the least d_j.
+
+Since r<=sqrt(z^2+r^2 v^2)<=1,
+  epsilon^2<=u<=(1-cr)/2<=2epsilon.
+It follows that |h(u)-h(epsilon)|=O(epsilon log(1/epsilon)).
+Taylor expansion at 1/2, uniformly since z<=1/20, gives
+  log 2-h(q)=c^2 z^2/2+O(z^4),
+  gamma_m/a^2=1/200+O(a^2+epsilon log(1/epsilon)/a^2).         (21)
+This proves the input-loss assertion. Since 0<=s_S<=a, uniformly
+  -log(1-s_S^2)/2=s_S^2/2+O(a^4),
+proving all output-loss assertions in (17)--(19).
+
+Proof of the residual statements without a spectral floor.
+Let g=Pi-perp G|0> and e0=||Pi-2G Pi G||_1. The pure-state trace formula,
+with ||sqrt(2)G|0>||=1, gives exactly
+  e0^2=8||g||^2.                                             (22)
+Let hvec=(sqrt(1/2)I+sqrt(D))^(-1)d. The off-diagonal column of G^2=tau is
+  a d=(G_00 I+G_{lower})g.                                   (23)
+Monotonicity of the positive square root applied to (2) yields
+  sqrt(1-a)sqrt(T0)<=G<=sqrt(1+a)sqrt(T0).
+Consequently ||G-sqrt(T0)||_op=O(a) with an absolute constant, and
+G_00>=sqrt((1-a)/2)>=1/2. The two inverses in (23) and in the definition
+of hvec are bounded absolutely. The elementary inverse difference
+identity thus gives
+  ||g/a-hvec||=O(a)||d||,                                   (24)
+uniformly in n, despite arbitrarily small lower eigenvalues. Equations
+(22)--(24) imply e0^2/a^2=A_n+O(a).
+
+To relate this to the ACTUAL return, undo W in (5). Its exact residual is
+  b tensor(omega-tau)-ell B tensor G V G,
+  B=sqrt(b)X_R sqrt(b).                                     (25)
+The explicit spectral decomposition of b gives
+  ||b-b0||_1=2epsilon^2,
+  ||sqrt(b)-b0||_op<=2epsilon,
+  ||B-v b0||_1=O(epsilon),                                  (26)
+because b0 X_R b0=v b0 and sqrt(b) has norm at most one.
+Also ||G V G||_1<=Tr tau=1, ||omega-Pi||_1=2epsilon, and
+  |1-ell|=O(epsilon)
+with an absolute constant (z<=1/20 and c=1-2epsilon^2, r=1-2epsilon).
+Using trace-norm multiplicativity and the triangle inequality in (25),
+  |e-||Pi-tau-v G V G||_1|=O(epsilon).
+Since tau+G V G=2G Pi G and 1-v=O(a^2),
+  |e-e0|=O(a^2+epsilon).                                    (27)
+This proves e^2/a^2=A_n+o(1) uniformly.
+
+The identical calculation applies to EVERY endpoint-class output, since
+its actual tau_s has dimension two and s_S<=a. For a pure source and b0,
+  Pi'-tau_s-v G_s V'G_s
+    =[-s_S X+(1-v sqrt(1-s_S^2))Z]/2,
+using G_s V'G_s=sqrt(1-s_S^2)Z/2. Therefore uniformly,
+  e_S=sqrt(s_S^2+(1-v sqrt(1-s_S^2))^2)+O(epsilon)
+      =s_S+O(a^2+epsilon).                                 (28)
+Together with (21) and the output entropy formula this proves
+  e_S^2/a^2=(s_S/a)^2+o(1),
+  Delta_S/a^2=(s_S/a)^2/2+1/200+o(1).                        (29)
+The denominator is bounded below by 1/400 for all sufficiently large m,
+independently of n and S. Division and maximization are therefore uniform.
+The function x/(x/2+1/200) is increasing for x>=0 and
+(s_S/a)^2<=4N_n, attained by C. This proves (18).
+At s_S=0, (9), (26) give e_M=1-v+O(epsilon), which by (1) proves (19).
+END.
+
+4. A UNIFORM STRICT NUMERICAL SCORE IMPROVEMENT
+
+Theorem 3 (all ranks and a finite eventual improvement).
+Along EVERY sequence n=n_m>=2,
+  liminf Delta_C/Delta >=4/9,
+  liminf e_C^2/Delta >=800/909.                              (30)
+Along EVERY sequence n=n_m>=3,
+  limsup e^2/Delta <=36/19,
+  liminf e_C^2/Delta_C >=800/409,
+  liminf [(e_C^2/Delta_C)-(e^2/Delta)] >=476/7771>0.           (31)
+Equivalently there exists M<infinity such that for ALL m>=M and ALL n>=3,
+  (e_C^2/Delta_C)-(e^2/Delta) >=238/7771.                     (32)
+The identity/unitary case n=2 is included in (17),(18),(30), but (31),(32)
+are correctly restricted to n>=3. No original above-six quantifier is
+claimed settled. The precise settled condition is the possible failure
+of bounded coherent compression on this faithful noncentralizer,
+irreducible family, and the stated endpoint-class optimum.
+
+Proof. We need a sharper comparison than the inherited coarse bound four.
+Set x=1/2 and y=d, and w=sqrt(y/x). For y<x, direct integration yields
+  I(y)=[log(x/y)-(x-y)/x]/(x-y)^2,
+  [8/(sqrt(x)+sqrt(y))^2]/I(y)
+     =4(1-w)^2/[-2log w-1+w^2].                             (33)
+The continuous value at w=1 is 2. For 0<w<1,
+  -2log w-1+w^2
+    =2(1-w)^2+2 integral_w^1 (1-u)^2/u du
+    >=2(1-w)^2+(2/3)(1-w)^3.
+Hence the ratio in (33) is at most 6/(4-w), and at most 2.
+For n>=3, EVERY d_j<=1/3, so w<=sqrt(2/3)<5/6; therefore
+  A_n/B_n<=36/19.                                          (34)
+Indeed A_n/B_n is a positive weighted average of the ratios (33), with
+weights d_j^2 I(d_j)/B_n. This also proves the sharper general A_n<=2B_n.
+
+From N_n>=1/9 and B_n<=1/2,
+  (2N_n+1/200)/(B_n+1/200)>=4/9,
+  4N_n/(B_n+1/200)>=800/909,
+  4N_n/(2N_n+1/200)>=800/409.                               (35)
+Use (17), the denominator bounds B_n>=2/9, and the uniform errors.
+For n>=3, (34) gives A_n/(B_n+1/200)<=36/19. The difference of the
+last bound in (35) and this upper bound is exactly
+  800/409-36/19=476/7771.
+Uniform convergence gives (30)--(32). No fixed-n limit is substituted
+for an arbitrary varying-rank statement. END.
+
+5. INTERPRETATION AND REMAINING ORIGINAL QUESTION
+
+The accepted 1265 obstruction is about maps T=T P_V, with arbitrary quantum
+outputs; it does not address a channel retaining |0><f|. Here the explicit
+cap-two coherent channel keeps that matrix exactly and retains a positive
+fraction of the TRUE Delta even on a noncentralizer variant with [P,Q]!=0.
+For n>=3 it improves the actual score uniformly. The dimension reduction
+comes from concentrating a SINGLE transverse coupling vector while merging
+all other lower modes into the same existing output phase. There is no
+head, no uncharged species register, no source-dependent retained operation,
+no entropic auxiliary replacement, and no loss-scale pinching hypothesis.
+The exact formulas use gamma_m from the actual marginal entropy, which is
+of the SAME a^2 order here as the environmental loss; dropping it would
+change the limiting score and the claimed optimization.
+
+This also sharpens the old family's coarse asymptotic window: setting the
+retained tilt to zero in the proof gives e^2/Delta=A_n/B_n+o(1)<=2+o(1),
+uniform in n, and <=36/19+o(1) for n>=3. The zero-tilt coherent binary
+output has score 2+o(1). This follows from the same argument and is not
+used to relabel a tracial-Q theorem as a noncentralizer theorem.
+
+No score here approaches six: (17),(34) put the input below two and (18)
+puts this binary output below two. We have not exhibited, ruled out, or
+localized a supplied e^2>(6+eta)Delta input. In particular, neither full
+hypothesis 1183.1, unrestricted C(2)=6, an all-encoder lower bound, nor
+optimality over channels violating (12) is asserted. A proof for genuine
+strict excess still needs a mechanism applying to more than this single
+transverse-coupling family. The finite mechanism in Theorem 1b allows fixed nontracial marginals; the
+small-loss score comparison uses Q tending to I/2 and asserts no uniform
+distance from the centralizer class. This result identifies an exact coherent
+boundary beyond phase-discarding and shows that irreducibility and growing
+rank in themselves do not block a whole-environment cap two.
+
+A finite replay in this directory checks physical marginals, actual returns,
+CPTP completeness and exact scalar identities; numerical outputs are only
+corroboration. The uniform quantifiers and optimization are established by
+the analytical proof above and are subject to the coordinator's independent
+review. Publication belongs to the coordinator.
+```
+
+$\square$
+
