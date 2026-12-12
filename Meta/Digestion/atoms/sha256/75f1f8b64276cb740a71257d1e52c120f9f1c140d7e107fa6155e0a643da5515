@@ -1,0 +1,19 @@
+**Lemma 1219.1 (quadratic angle grouping).** For every integer $N\ge1$ put $s=\sin(\pi/(4N))$. Given either choice $j$ of exact sign and the other index $k$, one environmental tail CPTP map has output dimension at most $4+2N$, preserves $\|H_j\|_1$, and satisfies
+
+$$
+0\le e-e_C\le\theta s^2\|H_k\|_1,\qquad \Delta_C\le\Delta.
+$$
+
+It applies also to singular supported conditionals and singular residuals.
+
+Proof. Decompose the two sign projections into their at most four common scalar types and Jordan planes. Choose each plane's basis so that the exact sign is $\operatorname{diag}(1,0)$ and the other is projection onto $(\cos\phi,\sin\phi)$. Partition $[0,\pi/2]$ into $N$ bins and use midpoint angles. Send every plane isometrically onto the qubit of its bin, adding its diagonal block there; trace each common scalar sector to its flag. The projected isometries form Kraus operators with adjoint-products summing to $I$. Multiplicities affect the number of Kraus operators, not output dimension. This is one environmental map for both retained rows and both labels.
+
+The first output test pulls back exactly to its sign. The other pulls back to a projection $Q'$ at angle error at most $\pi/(4N)$ from $P'=\Pi_k$. On the entire direct sum,
+
+$$
+P'(I-Q')P'\le s^2P',\qquad
+(I-P')Q'(I-P')\le s^2(I-P').
+$$
+
+Since $P'$ is spectral for $H_k$, these imply $0\le\operatorname{Tr}((P'-Q')H_k)\le s^2\|H_k\|_1$, including cross-plane matrix entries and kernels. The identity $\|H\|_1=2\max_{0\le F\le I}\operatorname{Tr}(FH)-\operatorname{Tr}H$ bounds the conditional norm deficit by $2s^2\|H_k\|_1$. Its physical weight is $\theta/2$, giving the claimed constant. Contraction, actual-return transport and DPI finish the proof. $\square$
+

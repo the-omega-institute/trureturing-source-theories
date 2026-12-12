@@ -1,0 +1,38 @@
+**Lemma 1215.1 (exact binary entropy conjugate).** For $\lambda>0$, $\lambda\ne1$, $k\ge0$, and $h_\lambda(u,s)=(\|u-\lambda s\|_1-|1-\lambda|)/2$,
+
+$$
+\sup_{u,s}\{kh_\lambda(u,s)-D(u\Vert s)\}=C_\lambda(k),
+$$
+
+where the supremum runs over all finite supported density pairs. Put $C_\lambda(0)=0$. For $k>0$ set
+
+$$
+\begin{array}{c|c|c}
+& R & C_\lambda(k)\\ \hline
+\lambda>1 & k\lambda/(e^k-1) & 0\ (R\ge1),\quad R-1-\log R\ (R<1)\\
+0<\lambda<1 & k\lambda/(1-e^{-k}) & 0\ (R\le1),\quad R-1-\log R\ (R>1).
+\end{array}
+$$
+
+Faithful classical binary pairs attain every value, including the branch endpoints. In an active branch, write $u=(x,1-x)$, $s=(y,1-y)$ and take
+
+$$
+\begin{aligned}
+\lambda>1:&\quad A=e^k-1,\ B=k\lambda,\quad
+ y=B^{-1}-A^{-1},\quad x=e^ky/(1+Ay),\\
+\lambda<1:&\quad A=1-e^{-k},\ B=k\lambda,\quad
+ y=A^{-1}-B^{-1},\quad x=e^{-k}y/(1-Ay).
+\end{aligned}
+$$
+
+Proof. Measure the positive event of $u-\lambda s$ for $\lambda>1$, and the negative event for $\lambda<1$. Binary DPI bounds the objective by, respectively,
+
+$$
+\max_{0\le y\le1}\{\log(1+(e^k-1)y)-k\lambda y\},\qquad
+\max_{0\le y\le1}\{\log(1-(1-e^{-k})y)+k\lambda y\}.
+$$
+
+Gibbs optimization over the first binary probability gives these formulas exactly. Both are concave scalar problems. An inactive derivative at zero gives value zero; otherwise the critical point is the displayed $y$ and substitution gives $R-1-\log R$. It lies below one: in the first case $B>A/(1+A)$ follows from $k\lambda>k>1-e^{-k}$; in the second $B<A/(1-A)$ follows from $k\lambda<k<e^k-1$. Activity makes $y>0$, and the tilted $x$ lies strictly between zero and one. The selected residual crossing is positive, by $k>1-e^{-k}$ or $1-e^{-k}>ke^{-k}$ respectively; its complementary outcome has the opposite sign. Hence its excess is the full trace-norm excess, proving attainment rather than a relaxed binary bound. On every inactive branch, at $k=0$, and at activation equality, use $u=s=(1/2,1/2)$. $\square$
+
+The zero interval recovers the inherited rare-event root $e^{t_\lambda}-1=\lambda t_\lambda$ of §1204. The formula above retains the entire finite entropy cost beyond that linear threshold.
+

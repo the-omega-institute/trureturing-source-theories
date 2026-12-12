@@ -1,0 +1,6 @@
+**Corollary 1215.3 (replacement at least as good as the input).** Every input of Definition 1214.1 with score $q=e^2/\Delta>0$ has a replacement with the same head, $\theta,P,Q$ and environmental tail dimension two, whose score is at least $q$.
+
+Proof. Apply Theorem 1215.2 with $c=q$; the original surplus is zero, so the attained maximum is nonnegative. Divide by its positive gap. $\square$
+
+This is replacement of the pair for an extremal problem. It does not give an environmental channel on that input. It supplies neither a physically strict seed nor the unrestricted localization assertion XXII §1183.1. The feasibility relation between actual head data and $M_6\ge R_6$ remains open.
+

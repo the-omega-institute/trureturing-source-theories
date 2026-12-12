@@ -1,0 +1,308 @@
+APPROVE
+Independent ordinary-mathematical audit, 12 December 2026.
+
+Audited proof.txt SHA-256:
+1ca0ec3743425c534a20e571fdb842f300849f5bccb0b1dc2bf2c24cb247b625
+Theory pin: cfe7c178694016d48d41ba83ce53f87604cfae83.
+
+The exact nonlinear envelope, faithful binary attainment, invertible
+two-contrast CPTP dimension formula, uniform classical separator, and
+conditional faithful strict attachment are correct with their stated
+scopes. No mathematical repair is required. This approves neither an
+unconditional strict seed nor a resolution of coefficient six or
+strict-score localization. The necessity statements about the positive
+sign projections, including the classical iff, carry the explicit
+invertibility hypothesis of Theorem 4.1. They must not be exported as
+claims about singular residuals.
+
+1. Sources and independence
+
+I verified the shared checkout HEAD equals the requested pin. The Base,
+VI and XXIII local source bytes were compared with git show of their
+exact paths at that pin, with lazy fetching and optional locks disabled;
+all matched. I read the requested predecessor in full and checked that
+it is byte-identical to accepted replay/petz-finite-erasure/
+exact-tail-proof.txt, SHA-256:
+4015f9d101ecd12b6174c2701b4797e397f9abb7316c0bd8ab6b29449a800751.
+XXIII SHA-256:
+5b183bc5fe292b811a0a64e40089e5d3be4d6225b01d223038c748d23b620a64.
+
+XXIII 1199 supplies the actual physical block budget; 1204 supplies the
+sharp linear constant and its rare-event root; 1205 supplies the earlier
+coherent below-six counterexample; 1206 supplies the aligned-family
+threshold. VI 486 supplies actual marginal preservation, recomputation
+and the zero-gap equality clause. VI 523 already supplies the compensated
+head construction. Base 13.1 gives 59999/10000 for commuting P,Q.
+These attributions are consistent with the present work. I do not certify
+an exhaustive prior-art search or external originality. The author's
+other review and Oracle records are not premises of this audit.
+
+This audit used direct analytical derivations, independent exact SymPy
+identities, an independently constructed full six-dimensional numerical
+check, and an independent outward rational-interval calculation. Once
+the author's replay became available, I also read and executed it.
+No Pro, sub-agent, Lean, repository/remote write, new checkout, or
+worktree was used by this audit.
+
+2. Physical model, entropy and actual recovery
+
+The balanced conditional densities give retained marginal I/2 exactly,
+regardless of their environmental dimension or mutual noncommutation.
+Thus the fixed head and theta fix the actual P,Q,L. Their faithfulness
+follows already from the positive balanced tail mass. Source support
+and finite conditional entropies give finite full entropy.
+
+On each tail retained block, sqrt(s_i) lambda_i I sqrt(s_i)=lambda_i s_i.
+This proves the stated tail return directly and proves its transport
+under any common environmental tail CPTP map in this subclass. It is
+not an assumption about general coherent references. Direct-sum
+logarithms cancel the common theta/2 factors and yield
+
+  Delta=Delta_T+(theta/2)(D_0+D_1),
+  e=e_T+theta(h_0+h_1).
+
+The equal-trace unnormalized head convention is correct. No additional
+trace-correction term occurs, and no invalid head-only DPI is invoked.
+Full-output DPI gives Delta_T>=0. If Delta_T=0, actual Petz equality
+would give e_T=0, contradicting e_T>=theta z>0. Consequently all
+coefficient-to-score divisions in Section 3 have positive finite
+denominators, including replacement inputs. The full returns have trace
+Tr QL=1, so the compact square dual on 0<=w<=2 applies.
+
+3. Conjugate, endpoints, and the exact envelope
+
+For lambda>1, measurement of the positive event of u-lambda s gives
+h=x-lambda y. Binary DPI followed by Gibbs optimization gives exactly
+
+  max_y [log(1+(exp(k)-1)y)-k lambda y].
+
+For lambda<1, measurement of the negative event of u-lambda s gives
+h=lambda y-x and exactly
+
+  max_y [log(1-(1-exp(-k))y)+k lambda y].
+
+Each is a concave scalar problem. The inactive derivative at y=0 is
+nonpositive. In the active case the derivative vanishes at the stated
+y, and substitution gives R-1-log R. The far endpoint y=1 is not a
+missing maximizer: for lambda>1, B>A/(1+A), while for lambda<1,
+B<A/(1-A). These inequalities put the active maximizer strictly below
+one. Activity also puts it strictly above zero. The tilted x is strictly
+between zero and one. Its chosen crossing has the required positive
+excess; the other outcome has the opposite residual sign. Thus the
+relaxed binary problem is realized by the actual full trace norm.
+
+At k=0 the value is zero. At the activation threshold R=1 the value
+is also zero; the inactive choice u=s=(1/2,1/2) attains it faithfully.
+One need not use the limiting active formula, whose y reaches zero.
+These choices handle the exact branch endpoints, not only open ranges.
+The zero interval agrees with the already accepted |t_lambda|.
+
+The factors in (3.4) are correct. A single conditional contributes
+2w theta h_i-(c theta/2)D_i, hence its conjugate parameter is 4w/c.
+There is no missing factor of two from either trace-norm normalization
+or the balanced retained weights.
+
+The passage to the one-variable expression interchanges two suprema;
+it does not require a minimax theorem. Compactness and continuity give
+a global w_*. The two conditional maximizers at this same w_* can be
+placed on the same binary environmental alphabet. They need not use
+one common measurement of the supplied pair: they define a new pair.
+Their actual surplus minus their affine surplus is exactly (e'-w_*)^2.
+The universal upper bound forces this square to vanish, so attainment
+is exact and the chosen w_* is the realized e'. In particular, the
+argument handles the global interval endpoints without assuming a
+stationary point or numerical uniqueness. The narrower interval in
+the proof follows from h_0<=lambda_0 and h_1<=1.
+
+Completion of the square gives R_c-M_c with the stated sign. The
+criterion M_c>=R_c is therefore necessary and sufficient for this
+fixed-head subclass. Taking c equal to the original score proves
+Corollary 3.3, since Delta'>=Delta_T>0. Faithful tails do not make an
+otherwise singular fixed head faithful; the theorem correctly asserts
+faithful tails and allows supported heads. The explicit fixture and
+conditional strict construction separately have faithful heads.
+
+4. Exact physical CPTP minimum
+
+The Wedderburn partial-trace quotient is a genuine environmental CPTP
+map. Its adjoint pulls both input sign projections back exactly.
+The trace-norm variational formula and contraction prove equality of
+both norms. Output entropy need not be retained. Its positive residual
+and the actual zero-gap equality theorem guarantee Delta_C>0, so its
+score is at least the original score.
+
+For necessity, equality of the sum in (4.1) forces equality termwise,
+because both deficits are nonnegative. An invertible Hermitian input
+has a unique optimal effect, its positive spectral projection. Thus
+C^*(E_i)=Pi_i for output optimal effects. On supp C(I), Schwarz and
+0<=E_i<=I give equality throughout
+
+  Pi_i <= C^*(E_i^2) <= Pi_i.
+
+Faithfulness of C(I) there forces E_i^2=E_i. The multiplicative-domain
+argument then gives a surjective star homomorphism from the generated
+output algebra to the input two-projection algebra. A finite-dimensional
+algebra quotient must retain each simple summand, so every output
+representation needs dimension at least sum_b d_b. The quotient attains
+that bound. This is a minimum among all tail CPTP maps, not merely
+projective measurements or encoders drawn from a prescribed algebra.
+
+Distinct interior Jordan eigenvalues give distinct M_2 factors;
+repeated equal angles contribute multiplicity only. Nonempty common
+0/1 sectors give at most four scalar factors. Hence d_min=j+2m.
+A classical output can have this quotient only if the input projections
+commute; their joint sector measurement proves the converse. This iff
+uses invertibility for necessity. With kernels only the stated quotient
+upper bound is unconditional; no singular-case minimum is approved.
+Quantum width two with classical sectors is distinct from a bound on
+the sum of their dimensions.
+
+5. Independent exact fixture evidence
+
+Exact symbolic multiplication verified sqrt(Q)^2=Q and
+sqrt(Q)Lsqrt(Q)=P. The spectra and commutator are
+
+  spec P={(5-sqrt(7))/10,(5+sqrt(7))/10},
+  spec Q={2/5,3/5},
+  spec A_h={(9-2sqrt(7))/20,(9+2sqrt(7))/20},
+  spec B_h={7/20,11/20},
+  [P,Q]=[[0,-sqrt(6)/50],[sqrt(6)/50,0]].
+
+All head eigenvalues are strictly positive. Both u_i have spectrum
+{1/10,9/10}; each s_i has spectrum {1/2,1/2}. The complete input is
+faithful, with min eig rho=1/200 and min eig sigma=1/40. The erased
+pair is also faithful, with both minimum eigenvalues 1/20. Explicit
+retained-first 6 by 6 matrices and the actual 3->2 environmental erasure
+were checked independently. The retained states are exactly P,Q.
+
+The tail residual eigenvalues are {13/20,-3/20} and {3/20,-13/20}.
+Their positive projections are exactly the noncommuting Z and X
+projections in (5.2), giving v=4/5 and z=1/2.
+
+A useful additional exact simplification, independently verified, is
+
+  A_h-sqrt(B_h)Lsqrt(B_h)=(sqrt(77)-4sqrt(6)) Z/40,
+  a=(4sqrt(6)-sqrt(77))/20,
+  e_T=a+1/20,  e=a+2/25.
+
+Put p_+=(5+sqrt(7))/10, p_-=(5-sqrt(7))/10 and
+a_+=(9+2sqrt(7))/20, a_-=(9-2sqrt(7))/20. Then exact scalar formulas
+for the independently recomputed entropies are
+
+  D(P||Q)=p_+ log p_+ + p_- log p_-
+           -(3/5)log(3/5)-(2/5)log(2/5),
+  D(A_h||B_h)=a_+ log a_+ + a_- log a_-
+           -(11/20)log(11/20)-(7/20)log(7/20),
+  Delta_T=D(A_h||B_h)-D(P||Q),
+  d=(9/10)log(9/5)+(1/10)log(1/5),
+  Delta=Delta_T+d/10.
+
+The reference-log terms simplify this way because pinching P in the
+X basis gives Q, and pinching A_h gives B_h. These are actual matrix
+relative entropies, not relative entropies of likelihood eigenvalues.
+
+An independent standard-library certificate evaluated the radicals
+and matrix logarithms with outward rational intervals on grid 10^-70.
+Square roots used integer isqrt. For each positive log argument, power
+of two reduction to x in [1,2] used the 96-term atanh expansion with
+y=(x-1)/(x+1). Its positive remainder is bounded by
+9/(4*193*3^193). Every arithmetic operation rounded outward. It gave
+the following strict rational enclosures (shortened outwards here):
+
+  a in (0.051149729187029516619137399570,
+        0.051149729187029516619137399571),
+  Delta_T in (0.016379380792126004661626707591,
+              0.016379380792126004661626707592),
+  Delta in (0.053185801508975711652694916914,
+            0.053185801508975711652694916915),
+  input score in (0.323399309173303384858484591846,
+                  0.323399309173303384858484591847),
+  erased score in (0.624643131779917344910589770440,
+                   0.624643131779917344910589770441).
+
+Both true gaps are positive and finite; both scores are below six.
+An independent 75-digit full-matrix eigenfunction computation also
+recomputed P,Q,L, both ordinary returns and their unit traces, and
+agreed with these intervals. Numerical agreement is supplementary;
+the signs above follow from the rational certificate and exact formulas.
+
+The all-classical estimate is valid uniformly over the alphabet. In
+the POVM Bloch parametrization sum w_j=1, sum w_j n_j=0 and |n_j|<=1.
+Outcome-wise Cauchy--Schwarz followed by weighted Cauchy--Schwarz gives
+
+  (4v_C)^2 <= 2 sum_j w_j[(1+(8/5)n_z)^2
+                              +(1-(8/5)n_x)^2]
+             <= 4+128/25 = 228/25.
+
+The linear means cancel exactly; n_x^2+n_z^2<=1 controls the quadratic
+term. Hence v_C<=sqrt(57)/10<4/5 and
+
+  e-e_C >= (8-sqrt(57))/100
+          in (0.004501655647292503027633151930,
+              0.004501655647292503027633151931).
+
+The strictness is already the integer comparison 57<64; it does not
+depend on rounding, an alphabet bound, or optimization over samples.
+This separator is a residual separator. Indeed this very fixture's
+one-flag classical erasure increases the score from about 0.3234 to
+0.6246 while losing residual, illustrating the exact distinction.
+
+6. Conditional strict attachment and remaining quantifiers
+
+For each m, choose distinct interior angles, for example t_l=l/(m+1).
+The two projection algebra has m different M_2 factors and no scalar
+factor. Both ranks are m. The probabilities in (6.1) are strictly
+interior for every 0<lambda_0<1<lambda_1. The residual eigenvalues
+listed there have the stated strict signs, and each occurs m times
+after division by m. Thus their positive projections are exactly Pi_i,
+and Theorem 4.1 gives d_min=2m.
+
+Normalization by m cancels the rank multiplicities in the trace norm
+and cancels log m in relative entropy. Consequently each conditional
+entropy and residual norm is independent of both m and the angles.
+This proves the claimed scalar invariance exactly.
+
+For a faithful seed, any theta strictly below
+min(1,2r lambda_min(rho_s),2r lambda_min(sigma_s)) keeps both
+compensated heads faithful. Subtracting theta xi removes exactly
+theta I/2 from each seed marginal; the balanced tail adds it back.
+Thus P,Q,L are precisely the seed's original data for every m.
+In the finite seed space, the head root and entropy are continuous as
+theta tends to zero. The remaining two tail scalars are independent
+of m, so one theta works for all m without a uniform matrix-continuity
+claim in growing dimension. Positive finite loss and the same strict
+margin follow by ordinary continuity at the faithful strict seed.
+
+This proves a conditional, exact-residual minimum for head-preserving
+tail encoders. It does not prove score decreases when output dimension
+is smaller than 2m, nor failure of an encoder to preserve a weaker
+strict margin. It imposes no lower bound on encoders mixing head and
+tail. The seed itself remains hypothetical. The extremal replacement
+of Corollary 3.3 is therefore fully consistent with this CPTP lower
+bound and does not supply the encoder required by strict localization.
+The unbounded head dimension and general retained-coherent tails remain
+outside the claimed reduction, as the proof explicitly acknowledges.
+
+7. Actual replay and file scope
+
+I read replay.py and independently ran the final documented command
+
+  python3 -B replay.py
+
+It exited 0 and printed PASS for the physical identities, outward true
+gaps, binary conjugates, surplus factors, uniform classical separator,
+and the m=1,2,3 Jordan algebra examples. The values agree with the
+independent checks above. Isolated Python initially could not see the
+user-installed python-flint; the final documented normal-interpreter
+command works without installation or environment changes. No numerical
+sampling in that replay is used to establish the universal theorems.
+
+Audited replay.py SHA-256:
+1789ee768039488bb52daa285e9868ea47f32854ad8e9c9df2b470eb689a3f7c.
+Existing replay-output.txt SHA-256:
+2711c644ef563f49ea6fc71d7886024690e4371fb14c5fa071d3b6083069f3b4.
+
+Only audit.txt was created by this audit. Exact evidence is included
+above; no additional evidence file, temporary build tree, cache, or
+worktree was created or retained. The proof and its existing artifacts
+were not modified.

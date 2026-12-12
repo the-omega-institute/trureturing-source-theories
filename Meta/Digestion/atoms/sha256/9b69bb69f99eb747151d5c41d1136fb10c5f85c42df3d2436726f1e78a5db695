@@ -1,0 +1,15 @@
+**Proposition 1214.2 (actual benchmark and gap).** The ordinary return is $Y=\sqrt\sigma(L\otimes I_E)\sqrt\sigma$. Its tail blocks are $\theta\lambda_i s_i/2$ and its erased tail is $\theta L/2$. Consequently
+
+$$
+\begin{aligned}
+e&=\|\rho-Y\|_1=a+\tfrac\theta2(\|H_0\|_1+\|H_1\|_1)
+=e_T+\theta(h_0+h_1),\\
+\Delta&=D(\rho\Vert\sigma)-D(P\Vert Q)
+=\Delta_T+\tfrac\theta2(d_0+d_1),\qquad
+h_i=\tfrac12(\|H_i\|_1-|1-\lambda_i|),\\
+0&<\Delta_T\le\Delta<\infty,\qquad 0\le e,e_T\le2.
+\end{aligned}
+$$
+
+Proof. Direct-sum roots give the stated actual returns, including supported singular tail blocks. Direct-sum logarithms cancel the common $\theta/2$ factors. The head entropy is unnormalized, with equal head traces; no separate head-only DPI is used. The kept-head inclusion and tail Kraus operators $|f\rangle\langle j|$ define $T$ and preserve both retained marginals on all operators. Full-output DPI gives $\Delta_T\ge0$. If equality held, supported Petz equality in VI §486 would give $e_T=0$, contrary to $e_T\ge\theta z>0$. Both returns have trace $\operatorname{Tr}QL=1$, giving the norm bounds. The same direct calculation applies after any single environmental tail CPTP map, with head and tail kept orthogonal: the recomputed tail return is $\theta\operatorname{diag}(\lambda_i C(s_i))/2$. Thus benchmark transport is proved here from retained diagonality. $\square$
+

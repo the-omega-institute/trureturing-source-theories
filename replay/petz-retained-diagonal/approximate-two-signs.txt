@@ -1,0 +1,70 @@
+Quadratic physical coarse-graining of two conditional Helstrom signs
+
+Assume the actual head-preserving balanced retained-diagonal tail model
+of proof.txt §§2 and 4. In particular, E=E_h⊕E_t, the global retained
+qubit likelihood L has eigenvalues λ_0<1<λ_1, each tail has total mass θ,
+and its two conditional density pairs u_i,s_i have residuals
+H_i=u_i−λ_i s_i. The actual Petz residual is
+e=a+(θ/2)(||H_0||_1+||H_1||_1), with the common head term a. The
+same identity holds after applying any one environmental CPTP map to
+the tail and keeping the head, with H_i replaced by their physical
+images and with unchanged retained states P,Q. This remains true on
+the supported output when a tail conditional is singular.
+
+Theorem. For each integer N≥1 there is one head-preserving environmental
+CPTP channel C with tail output dimension at most 4+2N such that
+  Δ_C≤Δ,   0≤e−e_C≤θ sin²(π/(4N)) min(||H_0||_1,||H_1||_1)
+                   ≤2θ sin²(π/(4N)).
+If Δ>0, strict inputs with e²>(6+η)Δ and θ≤M sqrt(Δ) admit a physical
+output of environmental dimension dim E_h+4+2N and score greater than
+6+η/2, for N large enough that
+  2M sin²(π/(4N))<sqrt(6+η)−sqrt(6+η/2).
+The same bound is uniform in tail dimension, λ_0's proximity to zero,
+λ_1's size, and conditional spectral multiplicities. For Δ≥d>0, one
+may take M=1/sqrt(d). This gives a genuine approximate CPTP compression
+on the native pair, complementary to the binary replacement theorem
+and exact residual lower bounds. A uniformly bounded head dimension
+is still needed for a total dimensional cap. The condition
+θ≤M sqrt(Δ) is a sufficient regime.
+
+Proof. Let P_i be a positive spectral projection of H_i, choosing
+value zero on its kernel. By swapping i in the geometric construction
+if necessary we keep P_j exactly and round P_k for the smaller
+||H_i||_1. In the standard two-projection decomposition retain the
+four possible common scalar sectors, summing diagonal blocks over
+multiplicities in every sector. On each interior Jordan two-plane fix
+phases and an orthonormal basis in which P_j=diag(1,0) and P_k is the
+projection onto (cos φ,sin φ), with 0<φ<π/2. Repeated angles may be
+treated as separate planes. Split [0,π/2] into N equal bins and use
+their midpoints φ_b, so |φ−φ_b|≤π/(4N). For each nonempty bin use a
+separate output qubit and map each input plane from this bin by its
+chosen basis isometry onto that qubit. Add the images of its diagonal
+blocks. The direct sum of this map and the scalar-sector maps is
+CPTP, with the individual projected isometries as Kraus operators.
+All diagonal blocks have been kept in some summand, so their
+adjoint products sum to I. No conditional choice of channel is made.
+
+On the output qubits test diag(1,0) for label j and the rank-one
+projection of angle φ_b for label k. Take the corresponding original
+scalar effects on the joint scalar sectors. The first effect pulls back
+to P_j and preserves ||H_j||_1 by trace-norm contraction and duality.
+The second pulls back to an orthogonal projection Q that equals P_k
+on all scalar sectors, and is the rounded projection on every plane.
+Let P=P_k and r=π/(4N). Because P is a spectral projection, H_k is block
+diagonal across P and I−P. On each plane,
+  0≤P(I−Q)P≤sin²(r)P,   0≤(I−P)Q(I−P)≤sin²(r)(I−P).
+The same inequalities hold on the direct sum. Consequently
+  0≤Tr((P−Q)H_k)≤sin²(r) ||H_k||_1.
+The unhalved trace norm equals twice the optimum over effects minus
+the unchanged trace. Using Q as a candidate after compression therefore
+gives
+  ||H_k||_1−||C(H_k)||_1≤2 sin²(r)||H_k||_1.
+Thus the claimed residual error has coefficient θ, giving the exact
+bound
+  e−e_C≤θ sin²(r) min(||H_0||_1,||H_1||_1)≤2θ sin²(r).
+The final bound holds because ||H_0||_1≤1+λ_0<2. This derives the bound without any λ_1
+dependence. Relative entropy DPI applies to the genuine output with
+both fixed retained marginals. The strict condition and the estimate
+give e_C>sqrt((6+η/2)Δ)≥sqrt((6+η/2)Δ_C). The case Δ_C=0 would imply
+e_C=0 by equality in Petz's DPI, so the output score is well-defined
+and strict. QED.

@@ -1,0 +1,57 @@
+**Proposition 1217.1 (faithful physical fixture).** Let $r=1$, $n=2$, $\theta=1/10$, and
+
+$$
+\begin{aligned}
+Q&=\begin{pmatrix}1/2&1/10\\1/10&1/2\end{pmatrix},&
+L&=\operatorname{diag}(1/2,3/2),\\
+P&=\begin{pmatrix}1/2-\sqrt6/10&1/10\\1/10&1/2+\sqrt6/10\end{pmatrix},&
+A_h&=P-I/20,\quad B_h=Q-I/20,\\
+s_0&=s_1=I/2,&u_0&=(I+4Z/5)/2,\quad u_1=(I+4X/5)/2.
+\end{aligned}
+$$
+
+Here $X,Z$ are Pauli matrices. These data give faithful six-dimensional global states with actual marginals $P,Q$, $P=\sqrt QL\sqrt Q$, and $[P,Q]\ne0$. For every classical tail CPTP encoder, regardless of alphabet size,
+
+$$
+v_C\le\sqrt{57}/10<4/5=v,\qquad
+ e-e_C\ge(8-\sqrt{57})/100>0.
+$$
+
+Their exact quantum tail minimum is two. Both the original score and the one-flag erased score are below six.
+
+Proof. Cayley–Hamilton gives $\sqrt Q=(Q+\sqrt{\det Q}I)/\sqrt{1+2\sqrt{\det Q}}$, verifying $P=\sqrt QL\sqrt Q$. The spectra of $P,Q$ are $(5\pm\sqrt7)/10$ and $3/5,2/5$. Subtracting $I/20$ leaves faithful heads, and $[P,Q]_{12}=-\sqrt6/50$. Both $u_i$ have spectrum $1/10,9/10$. Directly
+
+$$
+H_0=I/4+(2/5)Z,\quad H_1=-I/4+(2/5)X,
+\quad \Pi_0=(I+Z)/2,\quad\Pi_1=(I+X)/2.
+$$
+
+Thus $v=4/5$, $z=1/2$, and Theorem 1216.1 gives the minimum. For a classical encoder write its POVM effects as $E_j=w_j(I+n_j\cdot\sigma)$ with $\sum w_j=1$, $\sum w_jn_j=0$, and $|n_j|\le1$. Then
+
+$$
+4v_C=\sum_jw_j\bigl(|1+(8/5)n_{j,z}|+|1-(8/5)n_{j,x}|\bigr).
+$$
+
+Cauchy–Schwarz within each outcome and over the weights gives
+
+$$
+(4v_C)^2\le2\sum_jw_j\bigl[(1+(8/5)n_{j,z})^2+(1-(8/5)n_{j,x})^2\bigr]
+\le228/25.
+$$
+
+The linear means vanish and $n_x^2+n_z^2\le1$. The strict rational comparison $57<64$ proves the separator uniformly in the alphabet.
+
+To certify the actual scores, set $a=(4\sqrt6-\sqrt{77})/20$, $p_\pm=(5\pm\sqrt7)/10$, $a_\pm=(9\pm2\sqrt7)/20$, and $d=(9/10)\log(9/5)+(1/10)\log(1/5)$. Exact pinching identities give
+
+$$
+\begin{aligned}
+\Delta_T={}&\sum_\pm a_\pm\log a_\pm-(11/20)\log(11/20)-(7/20)\log(7/20)\\
+&-\sum_\pm p_\pm\log p_\pm+(3/5)\log(3/5)+(2/5)\log(2/5),\\
+e_T&=a+1/20,\quad e=a+2/25,\quad\Delta=\Delta_T+d/10.
+\end{aligned}
+$$
+
+The preserved outward Arb replay gives $0.016379<\Delta_T<0.016380$, $0.053185<\Delta<0.053186$, $0.323399<e^2/\Delta<0.323400$ and $0.624643<e_T^2/\Delta_T<0.624644$. The independent audit also certifies these signs by rational outward intervals. $\square$
+
+This is a residual separator, not a strict-score seed or a classical-score obstruction: erasure actually increases this fixture's score while losing residual.
+
