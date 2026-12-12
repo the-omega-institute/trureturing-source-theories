@@ -1,0 +1,372 @@
+INDEPENDENT AUDIT — APPROVE WITH THE SCOPE BELOW
+Date: 2026-12-12
+
+Reviewed artifact: ../q61/proof.txt
+SHA-256: 385d0de48e56b1d45d295db43d1f8077dd5ea845c2145d3e07fccfd4777b827e
+Theory pin: c5a957637755ccb5119337671879ac03efc33e2c
+Shared checkout: /Users/macstudio/omega/trureturing-source-theories
+The 13 searched manuscripts and the imported replay arithmetic source
+were compared byte-for-byte with their Git blobs at the pin; all match.
+
+Verdict. No blocking mathematical defect was found in parts 1–5 under
+their stated hypotheses. Approval covers ordinary mathematical proofs
+for the literal three centered matrices, complete two-state Bob, native
+unit durations, interchangeable P/N labels on each directed translation
+arc, the stated width and tilt restrictions, free terminal vertices,
+and the specified extensions between free and prescribed starts. It is
+not approval of a general solution of Meyerovitch–Young Q6.1, a finite
+phase reduction in part 2, a new general nonperiodicity phenomenon, a
+Lean/kernel result, or official acceptance. The attribution refinements
+below are nonblocking but should accompany any claim of new scope.
+
+1. Original question and actual objects
+
+I checked Meyerovitch–Young, Rationality and computability of the
+covering radius for sofic shifts, arXiv:2603.21449v1, §4 equation (6)
+and Question 6.1. The locally preserved original TeX consulted is
+/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-frontiers-dec10/q61-asymmetric-toll-review/pinned-sources/arxiv-2603.21449v1.tex,
+lines 424–437 and 1205–1218. Its displayed definition is
+  V_n = max_{p in W_n(H)} min_{q in W_n(G)} sum_i P(q_i,p_i),
+  V = lim_n V_n/n.
+Q6.1 asks for a terminating exact-output algorithm for ALL finite
+primitive G,H with payoff in Q(sqrt(2)), and separately asks whether
+every such value belongs to that field. It does not assume two-state
+Bob or these matrices. The draft retains Alice's whole-word commitment
+and Bob's whole responding walk. Computing a row from prefix minima
+does not reveal or require a realized Bob state. All matrices here
+specify all four actual Bob transitions, including both loops.
+
+Direct column minimization of
+  Q(d,t) = [[t+d/2, t+d/2+R], [t-d/2+R, t-d/2]],
+  J = [[rho+R,rho], [rho,rho+R]]
+on (m+x/2,m-x/2) gives
+  x' = C(x+d),  m'-m = t-|x+d-C(x+d)|/2,
+and, on I=[-R,R], J gives x'=-x and m'-m=rho.
+The final score is m-|x|/2. Every output phase is in I.
+Endpoint contact has zero overshoot. The matrices, row convention,
+scalar reward and terminal minimum agree with Theory (219.1)–(219.2).
+In particular neither J nor an uncut step is a free scalar reset.
+
+2. Fixed-row count envelope — checked
+
+For W=2R>=p+q, the closed intervals [-R,R-p] and [q-R,R]
+cover I. While both counts remain, one available label is uncut.
+After one count is exhausted, the tail is monotone. Before that tail
+there has been no clipping. If z=x+ap-bq, the tail therefore ends at
+y*=C(z), with total absolute overshoot dist(z,I). Its total reward is
+T-dist(z,I)/2, exactly the action of the virtual Q(ap-bq,T) on the
+given row. This also handles zero counts, the empty word and contacts.
+
+For any competing ordering ending at y, signed overshoots telescope
+to z-y. Hence S>=|z-y|. In one dimension, for y in I,
+  |z-y| = dist(z,I)+|C(z)-y|.
+The mean advantage of the proposed ordering is consequently at least
+|y*-y|/2. For rows with phase difference y*-y, that is precisely the
+condition that BOTH final columns are greater or equal. This is not
+just an upper bound on the terminal minimum. All labels remain legal
+on the fixed translation skeleton because both labels are present at
+every step of that skeleton.
+
+Monotonicity and additive homogeneity propagate the row inequality
+through later genuine matrices and through the envelope maps. One
+physical word attains the two-column envelope at each prescribed
+incoming row, and induction realizes the composition. This does not
+assert that a single physical ordering represents that virtual matrix
+simultaneously on all incoming rows. The incoming-row dependence in
+the draft is essential and correctly stated.
+
+3. Variable duration and CLOSED equality — checked
+
+Put h=(t_P-t_N)/(p+q) and lambda=(q*t_P+p*t_N)/(p+q).
+For a run, write r_i=x_{i-1}+d_i-x_i, S=sum |r_i|,
+D=sum d_i, and y=x_k. Then
+  g = k*lambda+h*D-S/2,
+  D = y-x+sum r_i.
+For |h|<=1/2 this gives g<=k*lambda+h*(y-x), including both
+clipping directions and equality at either supporting slope.
+
+Deleting cycles from a translation skeleton gives a path between the
+same Alice endpoints of length k0<=n_A-1, with k0=0 allowed. It can
+be labeled uncut from ANY input x in I. If its final phase is y0,
+its gain is k0*lambda+h*(y0-x). Subtract u from every physical
+entry, u>=z>lambda. The minimum of its two column advantages over
+the old run is at least
+  (u-lambda)*(k-k0) -( |h|+1/2 )*|y0-y|
+  >= (u-lambda)*(k-k0)-B,
+  B=(|h|+1/2)*W.
+Let a=z-lambda, F=floor(B/a), K=n_A-1+F. For k>K,
+  d=k-k0>=F+1,
+  a*d-B >= [a-B/(F+1)]*d = delta*d,
+  delta>0.
+This remains STRICT when B/a is an integer. There is no rounding
+loss at the closed cutoff. The draft's exact delta is correct.
+
+The replacement keeps both Alice endpoints, the next actual J and
+all later controller legality. At each replacement one may evaluate
+the original run on the new incoming row, apply this uniform bound,
+and then propagate previously accumulated scalar bonuses. Thus for
+every original free-Bob-start word, including a word with no J,
+there is a legal restricted word satisfying
+  W_u(w') >= W_u(w)+delta*(|w|-|w'|).
+Zero-length replacements, first and last runs and successive J edges
+cause no exception. Bob is never restarted between pieces.
+
+Inclusion gives V_K<=V. If V>=z, take u=V. If V_K<V, the definition
+of limsup gives constants epsilon>0,C0 with
+  W_V(w')<=C0-epsilon*|w'|
+for ALL restricted words, with the finitely many short horizons and
+the empty word absorbed into C0. Substitution yields, for EVERY
+original word of length n,
+  W_V(w)<=C0-min(epsilon,delta)*n,
+contradicting original optimized rates tending to V. This proves
+V_K=V even when V=z. A merely nonnegative shortening advantage would
+not suffice; the strict bonus per deleted step closes that gap here.
+All comparisons >=, <= and = against z, or against any u>=z, are
+therefore preserved. No convergence or primitivity of the restricted
+controller is assumed. A cycle containing J survives after replacing
+its translation stretches by shortest paths, so arbitrarily long
+restricted words exist. The original limiting value exists by the
+bounded-entry connector/repetition argument of §221, independently
+of the new reduction.
+
+4. Starts — checked without a singular-row loophole
+
+Free Bob start is (0,0). A prescribed Bob start is a singular row
+before its first step, but any first matrix gives a finite row of
+phase +R or -R. More decisively, for EVERY nonempty Alice word,
+completeness lets one replace only the first Bob edge to the SAME
+first destination. The maximum same-column difference between the
+two source rows is at most D0=R+max(p,q), giving
+  0<=W_fixed(w)-W_free(w)<=D0.
+This holds separately on the unrestricted and restricted languages,
+at their own unchanged horizons and with any prescribed Alice start.
+Their optimized limsups are consequently independent of Bob's start.
+The variable-duration proof legitimately uses free Bob start and
+transfers afterward; it does not apply its finite-row lemma directly
+to infinity or silently discard a first edge from the run bound.
+
+Original primitive Alice connectors and sup-norm nonexpansiveness
+transfer original values and constructed tails between Alice starts.
+The shortening itself preserves the specified Alice start. It need
+not invoke a connector in the restricted graph or assert that this
+restricted graph is primitive. Both actual terminal vertices remain
+free throughout.
+
+5. Large tilts, zero tilt, and K complexity — checked
+
+The literal entrywise difference is
+  P-N = [[Delta+L/2,Delta+L/2],
+         [Delta-L/2,Delta-L/2]],  Delta=t_P-t_N.
+Thus the claimed dominance holds at and beyond each CLOSED tilt
+boundary. Replacing a dominated label preserves the controller walk
+and duration, and min-plus monotonicity works even at the singular
+initial row. Every optimized finite-horizon score is preserved.
+
+After the reduction to one nonzero translation d and J, all phases
+are in
+  (d*Z union (R+d*Z) union (-R+d*Z)) intersect I.
+Translation preserves these cosets until clipping returns an endpoint;
+reflection permutes the two endpoint cosets and fixes d*Z. Free start
+is zero and a prescribed first row is an endpoint. Each coset has at
+most floor(W/|d|)+1 points. The graph must retain actual Alice vertices,
+original edges, actual one-step gains and reachable states. Its largest
+reachable cycle mean is the value. A reachable maximizing phase cycle
+gives a physical eventually periodic word. No wide-strip assumption
+is needed for this argument.
+
+Over represented K=Q(sqrt(2)), phases, gains and cycle averages stay
+in K. Rational-pair signs are decided exactly by integer signs and
+squares (with zero handled separately). O(N*M) exact operations for
+cycle means are available, with
+  N=O(n_A*(1+W/|d|)), M=O(|E_A|*(1+W/|d|)).
+Using x=s*R+k*d, s in {0,+1,-1}, the integers k have O(log(2+W/|d|))
+bits. Clear the input rational denominators once. Graph weights then
+have polynomial coefficient bit size in the input and log N; dynamic
+path sums and divisions by cycle lengths add only polynomial bit
+size. Thus the stated per-operation bit control is supportable. This
+is a bound in the geometric graph size, not a polynomial-time bound
+in binary input size when W/|d| is large.
+
+At h=0 each translation has reward lambda and each clip only loses
+reward. For every fixed controller skeleton one can instead choose
+an uncut label at each translation. If F_n is the maximum ordinary
+skeleton weight with weights lambda on translations and rho on J,
+then from free Bob start, with the same permitted Alice starts,
+  F_n-R/2 <= A_n <= F_n.
+This proves the ordinary controller maximum-cycle-mean formula.
+With one Alice vertex, rho<lambda and irrational p/q, every period
+containing J loses a positive reward density; a pure-translation
+period has nonzero net displacement and loses a positive clipping
+density. The nonperiodic-attainment qualification is correct.
+
+6. Paired reflection graph — checked
+
+For the supplied signs s(v), put y=s(v)*x. A J edge connects opposite
+signs and has x'=-x, hence y'=y and gain rho. Both endpoints of every
+translation edge have sign +1, hence
+  g<=lambda+h*(y'-y),
+with equality whenever that label is uncut. The cover of I supplies
+an uncut choice on EVERY translation skeleton edge; the two native
+labels have the same endpoints. Summing includes all J edges in the
+same potential telescope. There is no assumption about block lengths
+or reversed translation skeletons.
+
+More explicitly, with the same F_n as above, free Bob start gives
+  F_n-(|h|+1/2)*R <= A_n <= F_n
+for |h|<=1/2. For the upper inequality use
+h*y_n-|y_n|/2<=0, and for the lower inequality choose each label
+uncut. This finite-horizon certificate proves the asserted value at
+all horizons up to bounded error, the exact K output and all closed
+comparisons. Sign feasibility is a finite parity problem: J endpoints
+must differ and all translation endpoints are pinned +1. The physical
+maximizing labels may remain aperiodic even when the chosen controller
+cycle repeats. No finite phase-orbit conclusion follows.
+
+7. The explicit value-2 dense, nonperiodic optimizer — checked
+
+p=sqrt(2), q=1, R=5/4, t_P=p/4, t_N=-1/4, rho=3 give
+  lambda=0, h=1/4, W=5/2>p+q.
+The controller is strongly connected and has the translation loop at A,
+so it is primitive. Signs (+,+,-) satisfy part 4. On post-J vertices
+{A,C}, the graph G_0 has just C->A, while each G_k, k>=1, has just
+A->C. Every nonempty G_k is acyclic. Thus the §224 length-cycle
+hypothesis really fails, despite the full controller being primitive.
+
+The ordinary skeleton maximum cycle mean is 2: a full A->A circuit
+has k>=1 translations of weight zero and two J edges of total weight
+6, with duration k+2. The translation loop has mean zero. Any initial
+or terminal partial circuit has bounded reflection count; an arbitrarily
+long final translation run has bounded excess over its zero baseline.
+Equivalently part 6 immediately supplies the all-word upper bound.
+
+For equality choose A->B followed by the two J edges on every circuit.
+At A use P for x<L/2-p and N otherwise, with tie assigned to N, on
+[-L/2,L/2). This is addition of p modulo L, so its orbit from zero is
+dense and nonperiodic. The band is inside I. Both J edges restore x.
+After j circuits,
+  m_{3j}=6*j+x_j/4,
+  W_{3j}=6*j+x_j/4-|x_j|/2.
+The discrepancy is bounded also at intervening physical horizons,
+so the actual limiting score rate is exactly 2. Fixed starts inherit
+this rate by the bounds already checked. The claimed cutoff is
+  B=15/8, floor(B/2)=0, K=2, delta=1/8.
+The exhibited optimizer already has translation runs of length one.
+
+For a closed tail period containing J, rotate it to A and let c>=1
+be its circuit count, k>=c its translation count. If k>c, the rate is
+at most 6*c/(k+2*c)<2. If k=c, write D=a*p-b*q for its total
+translation displacement. D is nonzero by irrationality. In the
+oriented coordinate all J steps have zero displacement. After j
+periods the signed clipping sum is j*D-(y_final-y_initial), hence
+the absolute clipping sum is at least j*|D|-W. Its mean gain is at
+most
+  6*j*c+h*(y_final-y_initial)
+     -(1/2-|h|)*(j*|D|-W).
+Dividing by 3*j*c gives rate at most 2-|D|/(12*c)<2.
+A period with no J remains on the translation loop and has rate at
+most zero. Finite prefixes cannot alter any of these rates. Thus no
+eventually periodic physical Alice word attains 2. This is an actual
+obstruction to appending a periodic-attainment step to part 2; it is
+not a counterexample to exact scalar field output.
+
+8. Theory-first precedent search and precise incremental scope
+
+I searched all 13 MEYEROVITCH_YOUNG*.md manuscripts at the pin for
+row envelopes, domination, shortening, cutoffs, incoming rows,
+orientation potentials, skeleton weights and nonperiodic optimizers,
+and read the relevant antecedent sections. No identical stated
+fixed-incoming-row envelope or general translation-run cutoff with
+this strict per-deleted-step comparison was found. This is a scoped
+repository search, not an external priority claim.
+
+The immediate antecedents must be retained:
+
+* Continuation V §§219–220: the exact matrices, literal recurrence,
+  uniform start comparison, interval rotation, clipping telescope,
+  optimized count allowance with an appropriately selected entering
+  phase, and nonperiodic optimizers at/below the one-vertex cap.
+  The greedy count-ordering mechanism itself is inherited. Part 1
+  strengthens its quantifier to every fixed incoming row and gives
+  a simultaneously attainable two-column envelope for that row.
+
+* Continuation I §63, especially (63.4)–(63.6): a positive-witness
+  duration cutoff between ACTUAL STRICT resets, and the finite orbit
+  for one translation and one reflection. §§64–65 already prove
+  two-matrix field membership/exact values for arbitrary primitive
+  Alice controllers. Part 3's exact two-matrix conclusion is therefore
+  an application after its elementary alphabet-dominance observation;
+  its explicit three-coset geometric size bound is the added detail.
+  §97 already supplies finite physical graph/cycle-mean principles.
+
+* Continuation III §§180–182: oriented supporting potentials and
+  closed equality at a finite orientation-cycle cap are already
+  general machinery. Zero tilt and the paired-sign slice have simple
+  direct certificates above and are explicit corollaries of that
+  broader cap/equality framework. They should not be advertised as
+  a new general potential or closed-equality algorithm. Their useful
+  scope here is an elementary controller-weight formula and an
+  immediately checkable structural condition.
+
+* Continuation V §§224–228: exact count-block values, effective
+  duration languages, the separate length-cycle hypothesis, and
+  onset/duration bounds. §226 already shows failure of the duration
+  union formula with a different controller. The present part 2
+  removes the separate length-cycle hypothesis for its CONDITIONAL
+  run truncation, not for those full count-block value formulas.
+
+* WEIGHTED_SYNCHRONIZED_QUADRATIC_STRIPS §§18–20 already contains
+  exact K values with aperiodic optimizing paths and no eventually
+  periodic optimizer, including strict separation from that family's
+  selected mean. Part 5 is a new explicit witness in THIS centered,
+  paired-reflection controller class, outside §224's hypothesis,
+  with V>lambda and a bounded translation-run optimizer. Neither
+  dense nonperiodicity nor strict-branch nonattainment in general
+  should be claimed as newly discovered here.
+
+The central additional implication is therefore the fixed-row envelope
+and the unconditional-in-controller, conditional-above-lambda finite
+run restriction, with its closed-equality proof. The exact slices
+and fixture are sound supporting consequences/specializations with
+the antecedents just specified.
+
+9. Remaining scope and evidence
+
+Part 2 produces a finite controller/macro alphabet while the row phase
+still ranges over I. Count envelopes are row-dependent physical
+realizations, not a finite set of universal physical replacement words
+or a finite set of phases. Thus it does not supply a terminating exact
+value/field-membership algorithm for all moderate nonzero tilts and
+arbitrary interchangeable-label controllers. In particular the remaining
+dense-phase problem persists even above lambda; the cutoff alone does
+not solve it. At or below lambda this particular cutoff has no positive
+denominator and supplies no conclusion. This describes what is left
+by this argument; earlier Theory does solve additional subclasses.
+Without a translation cycle, lambda is a reference baseline and need
+not itself be attainable. Arbitrary Bob graphs, arbitrary payoff
+alphabets, and both universal assertions of original Q6.1 remain
+outside the proved scope. No claim about the particular paired shift
+Y-dagger in Q6.2 follows merely from Alice nonperiodicity here.
+
+I reran the supplied exact replay with Python -B against the shared
+pin. It passed 1,905 envelope-word comparisons, 4,518 controller
+words (3,936 shortened), 181 distinct exact optimizing phases, and
+9,684 high-tilt fixed/free-start word checks, reproducing the saved
+result. Its finite phase sample corroborates the construction; density
+and the universal claims above are proved algebraically, not sampled.
+
+An additional independent program in this seat, algebra_checks.py,
+uses only standard-library rational arithmetic and literal column
+minima, with no imported Theory or author arithmetic. Its saved result
+is algebra_checks-result.json. It passes 1,524 count-envelope words,
+120 recurrence checks, 266,280 shortcut comparisons, 13,068 high-tilt
+fixed/free-start words, and 1,911 paired-oriented step comparisons.
+Fixtures include W=L, W>L, both h=+/-1/2 contacts, integer B/(z-lambda),
+empty shortcuts and negative centered thresholds; high-tilt tests also
+include W<L. These finite checks supplement the independent algebra.
+
+No Lean build, Oracle, network query, repository edit, branch, commit
+or worktree was used. The requested audit and reproducible exact check
+artifacts are retained in this research seat. No worktree or download
+temporaries were created; there is nothing of that kind to retire.
+The runner result envelope and completion sentinel are published
+separately at the explicitly requested attempt path.

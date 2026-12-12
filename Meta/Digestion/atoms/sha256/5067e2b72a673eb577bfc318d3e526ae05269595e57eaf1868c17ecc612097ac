@@ -1,0 +1,129 @@
+**theorem 233.1 (Critical-width paired pressure).** Use Convention 229.1 and the sign class of Theorem 231.2, now with $W=L$, $|h|<1/2$ and irrational $p/q$. On every translation ordered pair assume one physical edge per label. More generally allow equal nonzero multiplicities of $P,N$: fix a bijection and retain its index as a distinct parallel translation position. Reflection parallel edges retain their physical identities with arbitrary multiplicities. The collapsed controller used below keeps each such position once, not twice. Give it reward $r(e)=\lambda$ on translation positions and $r(e)=\rho$ on reflection edges, and weighted adjacency $A_\beta(u,v)=\sum_{e:u\to v}\exp(\beta r(e))$.
+
+For $\beta\ge0$, let $Z_n(\beta)$ sum $\exp(\beta F(w))$ over all original physical Alice walks of length $n$, where $F(w)$ is the minimum whole-word Bob payoff with both Bob endpoints free. Alice's initial vertex may be fixed or free, and both terminal vertices remain free. Then
+
+$$
+\mathcal P(\beta)=\lim_{n\to\infty}\frac{\log Z_n(\beta)}n
+$$
+
+exists and is the same for either independently prescribed start. Put $\mathcal P_{\mathrm{sk}}(\beta)=\log\operatorname{spr}(A_\beta)$ and let $V$ be the maximum weighted controller cycle mean. For every irrational $p/q$,
+
+$$
+\mathcal P(\beta)-\mathcal P_{\mathrm{sk}}(\beta)\longrightarrow0
+\quad(\beta\to\infty).
+$$
+
+Choose any vertex potential $\psi$ with $r(e)-V+\psi(u)-\psi(v)\le0$ on every edge $u\to v$. Let $H$ be the graph of zero-slack edges and let $A_H$ count its parallel edges as just specified. Then
+
+$$
+\mathcal P(\beta)=\beta V+\log\operatorname{spr}(A_H)+o(1).
+$$
+
+If $p,q\in\mathbb Q(\sqrt2)$, both displayed errors are $O(1/\beta)$. For the physical fixture of Proposition 232.1 at radius $R=L/2$, $V=2$, $\operatorname{spr}(A_H)=1$, and the correction has matching order:
+
+$$
+\mathcal P(\beta)-2\beta=\Theta(1/\beta).
+$$
+
+The fixture retains a positive gap above $\lambda$ and has no eventually periodic physical maximizing word. Every clock in the partition sum and in this conclusion is the original duration-one clock; a circuit of that fixture lasts three steps.
+
+*Proof.* First establish pressure existence for the literal score. At fixed Alice start $v$, primitivity supplies connectors of a common length $M$ from every terminal vertex back to $v$. Concatenate any $k$ length-$n$ words starting at $v$, each followed by its prescribed connector. Fixed segment boundaries make this injective in the $k$ chosen words. The free-endpoint Bob minimum over a concatenation is at least the sum of segment minima. All entries are finite, so a constant $C$ bounds connector scores below by $-CM$. Append one fixed legal suffix of any required remaining length less than $n+M$, losing at most $C(n+M)$. At every long horizon this gives lower limiting pressure at least
+
+$$
+\frac{\log Z_n^v(\beta)-\beta CM}{n+M}.
+$$
+
+Let $n$ approach the upper limiting pressure to prove the limit. Common-length connectors between starts give equal pressures; summing finitely many starts gives the same free-start pressure. Convention 229.1 changes every word score by a bounded amount for prescribed Bob start, hence leaves this limit unchanged. This is the finite-connector pressure mechanism of Continuation IV §194. We may now use a fixed Alice start and free Bob row.
+
+Next quantify clipping. In oriented coordinate $y=s(v)x$, each $J$ fixes $y$. For a translation write $z=y+d-C(y+d)$ for signed overshoot. Its exact mean gain is
+
+$$
+\lambda+h(y'-y)-(|z|/2-hz).
+$$
+
+Set $Q=\sum(|z|/2-hz)$, $a=1/2-|h|>0$, $b=1/2+|h|$ and $S=\sum|z|$. Starting from the free row, the exact whole-word identity is $F(w)=r(w_{\mathrm{sk}})+hy_{\mathrm{final}}-Q-|y_{\mathrm{final}}|/2$. The endpoint potential and free-terminal correction yield, for every physical word over controller path $w_{\mathrm{sk}}$,
+
+$$
+r(w_{\mathrm{sk}})-C_0-bS\le F(w)
+\le r(w_{\mathrm{sk}})+C_0-aS,\qquad
+C_0=|h|W+R/2.
+$$
+
+At $W=L$, the threshold is $y_*=R-p=q-R$. Declare the canonical label to be $P$ for $y<y_*$ and $N$ for $y\ge y_*$. This is an uncut rotation by $p$ on the circle of length $L$. Call use of the other label exceptional, including $P$ at the tie. Its overshoot magnitude is $|y-y_*|$ and its output is an endpoint, including the zero-cost tie. Thus every exceptional translation returns to the same endpoint class on that circle. If consecutive exceptions have a gap of $\ell$ translation steps, the second one's cost is at least
+
+$$
+d_\ell=\operatorname{dist}(\ell p,L\mathbb Z).
+$$
+
+There are $\ell-1$ ordinary rotations in between; subtracting $y_*=R-p$ from the next input gives $\ell p$ modulo $L$. Reflection steps do not change oriented phase. For a fixed controller path the subset of exceptional translation positions determines the entire physical label word. Multiplicity indices remain part of the controller path. A canonical uncut physical word exists on every such path.
+
+Thus the actual partition sum is a sum over controller paths and all their exceptional subsets, with weight given by that exact whole-word identity. The translation entry with $k$ paired indices is $k e^{\beta\lambda}$, not $2k e^{\beta\lambda}$: the binary physical choices are precisely the inner subset sum. No row-envelope maximization replaces this sum, and Bob's whole-word minimum is taken before exponentiation.
+
+Fix $\gamma>0$ for which
+
+$$
+\mathcal R_\beta(\gamma)=\sum_{\ell\ge1}
+\exp(-\gamma\ell-\beta a d_\ell)<1.
+$$
+
+For one controller path with $m\le n$ translation steps, remove the factor $\exp(\beta r(w_{\mathrm{sk}})+\beta C_0)$. The word with no exception contributes at most one. For a word with exceptions, choose its first exceptional position in at most $m$ ways, drop that first charge, and let its later gaps be $\ell_1,\ldots,\ell_j$. Their sum is at most $m$, so its relative weight is at most $e^{\gamma m}\prod_i e^{-\gamma\ell_i-\beta a d_{\ell_i}}$. Summing all positive gaps, even those that do not fit, gives the upper bound
+
+$$
+1+\frac{m e^{\gamma m}}{1-\mathcal R_\beta(\gamma)}.
+$$
+
+The canonical word gives the lower factor $e^{-\beta C_0}$ per controller path, with no exponential loss in $n$. Finite irreducible Perron–Frobenius theory therefore gives
+
+$$
+0\le\mathcal P(\beta)-\mathcal P_{\mathrm{sk}}(\beta)\le\gamma.
+$$
+
+For every fixed $\gamma>0$, all $d_\ell>0$ by irrationality; domination by $\sum e^{-\gamma\ell}$ implies $\mathcal R_\beta(\gamma)\to0$. This proves convergence without a rate assumption.
+
+For field data $\alpha=p/L$ is quadratic irrational. There is $\kappa>0$ with $d_\ell\ge\kappa/\ell$ for all $\ell\ge1$. Indeed write $\alpha=(u+v\sqrt2)/D$ with integers $u,v,D$, $D>0$, $v\ne0$. For a nearest integer $j$ to $\ell\alpha$, the nonzero algebraic numerator $\ell u+\ell v\sqrt2-Dj$ has nonzero integer norm, and its conjugate has magnitude at most $C\ell$. Thus $|\ell\alpha-j|\ge1/(DC\ell)$; multiply by $L$. Decrease $\kappa$ to be less than $L/2$. The same inequality gives circular separation at least $\kappa/m$ for rotation points in any block of $m$ consecutive indices.
+
+Choose small $\epsilon>0$, let $m=\lfloor\epsilon\beta\rfloor$ and $s=\kappa/m$. In each block the points are $s$-separated on the circle. On either half-circle their distances to zero are $s$-separated linearly. In the first block all distances are at least $s$, giving
+
+$$
+\sum_{\ell=1}^m e^{-\beta a d_\ell}
+\le\frac{2e^{-\beta a s}}{1-e^{-\beta a s}}.
+$$
+
+In every later block the bound is $2/(1-e^{-\beta a s})$. Choose $\epsilon$ so the first bound is less than $1/4$, using $\beta s\ge\kappa/\epsilon$. For $\gamma=A/\beta$, the later blocks, indexed by $j\ge1$, have the additional factor $e^{-\gamma jm}$; for large $\beta$, $m/\beta\ge\epsilon/2$. Their sum is at most
+
+$$
+\frac{2}{1-e^{-a\kappa/\epsilon}}
+\frac{e^{-A\epsilon/2}}{1-e^{-A\epsilon/2}}.
+$$
+
+Take $A$ large so this is less than $1/4$. Then $\mathcal R_\beta(A/\beta)<1$, proving the $O(1/\beta)$ upper bound.
+
+To identify the constant term, take $\psi(v)$ as the greatest path weight from a new zero-weight source to $v$ for edge weights $r(e)-V$. There are no positive cycles, so vertex-simple paths suffice and $\psi$ is finite. Diagonal similarity after factoring out $e^{\beta V}$ gives entries which are sums of exponentiated nonpositive slacks. They converge to $A_H$; a maximizing cycle lies in $H$, so $\operatorname{spr}(A_H)\ge1$. The error in entries decays exponentially. This also gives exponential spectral-radius error even when $A_H$ is reducible: on a bounded eigenvalue disc its characteristic-polynomial coefficients change by $O(\eta)$ when entries change by $O(\eta)$; factoring the limiting polynomial shows each perturbed eigenvalue lies within $O(\eta^{1/n_A})$ of a limiting eigenvalue. Entrywise monotonicity supplies the opposite radius bound. Hence
+
+$$
+\mathcal P_{\mathrm{sk}}(\beta)
+=\beta V+\log\operatorname{spr}(A_H)+O(e^{-c\beta})
+$$
+
+for some $c>0$, or with zero error if there are no negative slacks. All cycles in $H$ are maximizing and all maximizing cycles have zero slack, so different admissible potentials give the same spectral radius. Combining this with the renewal bound proves the expansions.
+
+Finally use the radius-$L/2$ fixture of Proposition 232.1. The skeleton loop has weight zero and the three-cycle has rewards $0,3,3$. Thus $V=2$ and the only cyclic component of $H$ is that single three-cycle, giving $\operatorname{spr}(A_H)=1$. Restrict to physical paths that repeat this three-cycle. A fixed prefix of one circuit with an exceptional translation takes the free starting row to an endpoint at $A$, with a bounded fixed score for each $\beta$.
+
+Let $q_j$ be convergent denominators of $\alpha=p/L$. Then
+
+$$
+d_{q_j}<L/q_{j+1}\le L/q_j,\qquad
+q_{j+1}<(L/\kappa)q_j.
+$$
+
+For any fixed large constant $C$ and every sufficiently large $\beta$, choose two successive denominators $q_j,q_{j+1}$ both at least $C\beta$ and both at most $C'\beta$, for a fixed $C'$. From either physical endpoint, a block of $\ell=q_j$ or $q_{j+1}$ circuits takes canonical translations except for the last one, which is exceptional and returns to an endpoint. Its only charge has overshoot magnitude exactly $d_\ell$ for these large denominators: the circular return lies in a threshold neighborhood of radius less than $\min(p,q)$, which unwraps in the actual interval. Its charge is at most $bL/(C\beta)$.
+
+A tile takes either successive block order $(q_j,q_{j+1})$ or $(q_{j+1},q_j)$, giving two distinct physical words of equal native duration $3(q_j+q_{j+1})$. The first exceptional position distinguishes the orders from either entry endpoint. The exceptional subset is recoverable from the literal phase, so $k$ independent tile choices give $2^k$ distinct physical words of the same duration, following the fixed prefix. Endpoint terms telescope once for the whole word and remain bounded in $k$; each tile pays at most $2bL/(C\beta)$. Choose $C$ so $2bL/C<\log(2)/2$. The pressure limit along these lengths then gives
+
+$$
+\mathcal P(\beta)-2\beta
+\ge\frac{\log(2)/2}{3(q_j+q_{j+1})}\ge\frac c\beta>0.
+$$
+
+The upper bound applies to this same physical game, proving the matching order. This pressure argument is independent of the strictly super-baseline shortening theorem. $\square$
+

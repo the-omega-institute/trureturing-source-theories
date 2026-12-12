@@ -1,0 +1,219 @@
+Q6.1 paired reflection controllers: zero-temperature entropy and reciprocal-temperature correction
+
+Use the physical centered game and paired-reflection sign hypothesis of
+parts 1 and 4 of proof.txt. Use the critical width W=2R=L=p+q, and assume
+|h|<1/2 and p/q irrational. Write r(e)=lambda on translation positions
+and r(e)=rho on J edges. The partition sum Z_n(beta) gives each original
+physical Alice walk of length n the weight exp(beta F(w)), where F is
+the minimum whole-word Bob payoff with both endpoints free. A reflection
+arc keeps its identity. A translation position consolidates the two
+labels on its ordered vertex pair into its contribution in the weighted
+controller adjacency A_beta, with weight exp(beta lambda). Assume one
+physical edge per label on each translation pair. More generally the
+argument works if there are equal nonzero multiplicities of P and N
+at every translation pair: fix a bijection and retain its index as a
+distinct parallel edge in the controller used in A_beta. Reflection
+parallel edges may have arbitrary multiplicities.
+
+The pressure P(beta) = lim_n log Z_n(beta)/n exists for beta>=0 and equals
+the pressure for either independent prescribed start. Let
+P_sk(beta) = log spr(A_beta), and let V be the maximal weighted controller
+cycle mean. For all irrational p/q,
+
+  P(beta)-P_sk(beta) -> 0 as beta -> infinity.
+
+If p,q are in Q(sqrt(2)), this convergence has quantitative upper bound
+O(1/beta). Let H be the graph of edges with zero slack under a potential
+for r(e)-V. Its adjacency A_H counts the above parallel edges. Then
+
+  P(beta) = beta V + log spr(A_H) + o(1).
+
+The O(1/beta) also bounds the error in this last expansion for field data.
+For the three-vertex controller of part 5 of proof.txt, with radius
+changed to (p+q)/2 and the same other parameters, V=2 and spr(A_H)=1.
+On this physical game,
+
+  P(beta)-2 beta = Theta(1/beta).
+
+The explicit sharp example therefore retains both the positive gap above
+the translation baseline and the lack of eventual periodic maximizing
+words. The exact proof of its value and nonperiodicity uses W>=L and
+applies unchanged at W=L.
+
+1. Pressure exists for the literal score.
+
+At fixed Alice start v, a primitive connector of one common length M maps
+every terminal vertex to v. Concatenate any k original words of length
+n starting from v, separated and followed by their prescribed connectors.
+These concatenations are injective as functions of the k words because
+the segment boundaries have fixed lengths. The free-start/free-end Bob
+minimum over a concatenation is at least the sum of the segment minima.
+All connector scores are bounded below by -C M using the finite minimum
+matrix entry. Append any one fixed legal suffix from v of remaining
+length less than n+M. Its contribution is bounded below by -C(n+M).
+Taking log rates at every long horizon, the lower limiting pressure is
+at least (log Z_n^v(beta)-beta C M)/(n+M). Let n tend to infinity along
+a sequence approaching the upper limiting pressure. This proves limit
+existence. Fixed connectors of common length between any two start
+vertices and the same concatenation estimate give equal pressures.
+Free Alice start adds a sum over finitely many starts, so has this limit
+as well. For Bob's given start the free and prescribed scores differ
+by a bounded amount at each word by (219.4). Throughout the proof we
+may use a free Bob row and one fixed Alice start, with free terminals.
+
+2. The exact clipping charge and the clock of exceptional labels.
+
+In the oriented coordinate y=s(v)x a J edge fixes y. Translation edges
+have s=+1. Write z=y+d-C(y+d) for the signed overshoot of one translation.
+Its gain is
+
+  lambda + h (y'-y) - (|z|/2-h z).
+
+Set a=1/2-|h|>0 and b=1/2+|h|. For a complete physical word with
+controller path w_sk, let S be the sum of all |z|. This gives
+
+  r(w_sk) - C0 - b S <= F(w) <= r(w_sk) + C0 - a S,
+  C0=|h|W+R/2.
+
+The endpoint bounded term includes the ordinary Bob free-terminal row
+minimum. The controller path does not discard any Bob scoring edge.
+
+At W=L there is a unique threshold y_*=R-p=q-R. Choose the canonical
+translation label P for y<y_*, and N for y>=y_*. It never clips and on
+the circle of length L adds p. Call a translation exceptional if it
+uses the other label, including use of P at the tie. Its overshoot
+magnitude is |y-y_*| and its output is one of the two endpoints +R,-R.
+At the tie its magnitude is zero and its output is still an endpoint.
+Thus after any exceptional step the circle coordinate of y is the same
+fixed endpoint class. If two consecutive exceptional steps have a gap
+of ell translation steps, then at the second one its cost is at least
+d_ell = dist(ell*p,L Z). Indeed between them there were ell-1 ordinary
+rotations. Subtract y_* = R-p from the input of the second exceptional
+step on the circle. This gives ell*p modulo L. Interspersed reflection
+edges do not change the oriented phase. For a fixed controller path
+and free Bob start the subset of exceptional translation positions
+determines the full physical label word. A canonical word with S=0
+exists for every controller path.
+
+3. Upper bound from the renewal sum.
+
+Fix beta and gamma>0 such that
+  R_beta(gamma)=sum_{ell>=1} exp(-gamma*ell-beta*a*d_ell)<1.
+For any fixed controller path with m<=n translation steps, bound its
+total relative weight, after removing exp(beta r(w_sk)+beta C0).
+The no-exception word contributes at most one. A word with at least
+one exception has a first position i<=m, for which its charge can be
+dropped. If the later gaps are ell_1,...,ell_j, total gap length is
+at most m, so its weight is bounded by e^(gamma*m) times the product
+of exp(-gamma*ell_r-beta*a*d_{ell_r}). Summing all positive gaps
+rather than just those fitting in the remaining length gives upper
+bound
+  1 + m e^(gamma*m)/(1-R_beta(gamma)).
+For the lower bound use the canonical uncut word for every path and
+lose at most the factor e^(-beta*C0). Perron-Frobenius for the irreducible
+finite weighted controller graph now gives
+  0 <= P(beta)-P_sk(beta) <= gamma.
+For each gamma>0, every d_ell>0 by irrationality, so the renewal sum
+tends to zero by domination by sum_ell exp(-gamma ell). This proves the
+first asymptotic statement without any field or rate assumption.
+
+For quadratic field data alpha=p/L is a quadratic irrational. There
+is kappa>0 with d_ell>=kappa/ell for ell>=1. For completeness put
+alpha=(u+v sqrt(2))/D with integers u,v,D and D>0, using v!=0. For a
+nearest integer j to ell*alpha, the nonzero numerator times its Galois
+conjugate is a nonzero integer. The absolute conjugate numerator is
+bounded by C ell because |j|<=ell|alpha|+1. This gives
+|ell*alpha-j|>=1/(D C ell). Multiply by L. It also gives circular
+separation at least kappa/m for any two rotation points in a block
+of m consecutive indices, by applying the same bound to their positive
+index difference <=m. Decrease kappa if needed to ensure kappa<L/2.
+
+Choose a small constant epsilon>0, set m=floor(epsilon beta), and
+consider beta large so m>=1. Let s=kappa/m. In any block of m consecutive
+indices the rotation points are s-separated on the circle. On each
+half-circle their distances from zero are s-separated in ordinary linear
+distance. The first block 1<=ell<=m has all distances at least s, so
+its sum of e^(-beta*a*d_ell) is at most
+  2 exp(-beta*a*s)/(1-exp(-beta*a*s)).
+In every later block the bound is 2/(1-exp(-beta*a*s)). These follow
+by starting each of the two sorted half-circle distance lists at s
+or at zero, respectively, and summing geometric series. Choose epsilon
+with the first bound <1/4, since beta*s>=kappa/epsilon. Next choose A
+large enough that for gamma=A/beta the sum over later blocks is <1/4.
+Indeed block j>=1 gets the factor e^(-gamma*j*m), and m/beta>=epsilon/2
+for large beta, so the resulting series is bounded by
+  [2/(1-exp(-a*kappa/epsilon))] *
+  exp(-A*epsilon/2)/(1-exp(-A*epsilon/2)).
+Thus R_beta(A/beta)<1 and the correction is O(1/beta).
+
+4. Critical graph and an exact lower bound on the same physical fixture.
+
+There is a finite vertex potential psi with r(e)-V+psi(u)-psi(v)<=0
+for every u->v. Take psi(v) to be the greatest path weight to v from a
+new source with zero edges to all vertices, using weights r(e)-V. No
+cycle has positive weight, so vertex-simple paths suffice. Diagonal
+similarity and factoring out e^(beta V) give a matrix of exponentiated
+nonpositive slacks, converging entrywise to A_H. Some maximal cycle has
+zero slack at every edge, so spr(A_H)>=1. Spectral radius is continuous
+in finite dimension and its logarithm here has an exponentially decaying
+error. To see the rate even for a reducible A_H, use its characteristic
+polynomial: on a fixed bounded eigenvalue disc, coefficient changes are
+bounded by a constant times the largest matrix entry change. If lambda
+is any eigenvalue of the perturbed matrix, the modulus of the unperturbed
+characteristic polynomial at lambda is at most that bound. Its product
+over roots implies distance at most the bound to the power 1/n_A from
+an unperturbed eigenvalue. Monotonicity gives the other inequality for
+spectral radii. There are finitely many negative slacks, each with a
+fixed positive separation from zero, so the error decays exponentially.
+All maximizing cycles lie in H and all H cycles are maximizing. Different
+potentials thus give the same spectral radius, with any differences on
+edges outside cycles irrelevant to it.
+
+For the fixture, the controller loop at A has weight zero, and the
+3-cycle A->B->C->A has edge rewards 0,3,3. Its mean V=2 is strictly
+larger. The critical graph has only the single directed 3-cycle as a
+cyclic component, so spr(A_H)=1. Now take the physical controller path
+which repeatedly follows the 3-cycle. From a free Bob start, a fixed
+prefix of one such circuit with the exceptional translation reaches
+an endpoint on return to A. Its fixed score term affects no pressure
+rate for a fixed beta.
+
+Let q_j be the positive denominators of the continued fraction
+convergents of alpha=p/L. They have d_(q_j)<L/q_(j+1)<=L/q_j.
+The lower Diophantine bound above also gives q_(j+1)<(L/kappa)q_j.
+For each large beta choose two successive q_j,q_(j+1) with both
+denominators at least C beta and both at most C' beta, for any fixed C
+and a fixed larger C'. Starting at either physical endpoint, implement
+a block of ell=q_j or q_(j+1) circuits by taking the canonical label
+except at the last translation, at which use the exceptional one.
+Its new endpoint is again +R or -R. Its only charge is that of the last
+exception, and its ordinary overshoot magnitude equals d_ell for
+these large beta: before it, the circle distance to the interior
+threshold is arbitrarily small, and a circle neighborhood of radius
+less than min(p,q) there is unwrapped in the actual interval. The charge
+is at most bL/(C beta).
+
+Two successive blocks can have durations q_j,q_(j+1) circuits or the
+opposite order. This gives two distinct physical words of the same
+duration 3(q_j+q_(j+1)), distinguishable by the time of the first
+exception from that tile's entry. Independent choices of tile orders
+are recoverable by tracking the literal phase, so give 2^k distinct
+words at the common duration of k tiles plus the prefix. By summing
+the exact scoring identity above, the total end correction remains
+bounded uniformly in k and each tile pays at most 2 b L/(C beta).
+Choose C with 2 b L/C < log(2)/2. The pressure after removing 2 beta is
+at least
+  (log(2)/2)/(3(q_j+q_(j+1))) >= c/beta
+for a constant c>0. The O(1/beta) upper bound applies to the same game.
+Thus the exact full-word pressure has the claimed matching correction.
+
+Antecedents. The general pressure existence argument is shared with
+Theory Continuation IV §194. Finite-graph zero-temperature slope and
+other physical ground entropy examples already occur in Continuation I
+§§67–78 and Continuation II §150. Here the new step is the use of the
+actual exceptional-label returns to a single endpoint class to control
+the excess of the full literal pressure over the graph pressure, with a
+matching lower bound on the same dense, nonperiodically optimizing
+Q6.1 fixture. The third and fourth sections are independent of the
+strictly super-baseline duration cutoff. No universal Q6.1 assertion
+follows from this paired, critical-width argument.

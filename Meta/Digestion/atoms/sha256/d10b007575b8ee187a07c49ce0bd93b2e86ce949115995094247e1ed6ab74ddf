@@ -1,0 +1,63 @@
+**theorem 230.1 (Conditional run truncation, including equality).** In Convention 229.1 assume $W\ge L$ and put
+
+$$
+h=\frac{t_P-t_N}{L},\qquad
+\lambda=\frac{qt_P+pt_N}{L},\qquad |h|\le\frac12.
+$$
+
+For every real $z>\lambda$, define
+
+$$
+B=(|h|+1/2)W,\qquad
+F=\left\lfloor\frac B{z-\lambda}\right\rfloor,\qquad
+K=n_A-1+F,\qquad
+\delta=(z-\lambda)-\frac B{F+1}>0.
+$$
+
+Restrict the physical Alice language by requiring every maximal translation run, including its first and last runs, to have length at most $K$. Let $V$ be the original limiting optimized score per physical step. Let $V_K$ be the limsup of the restricted optimized score rates, with the same permitted starts and value $-\infty$ at lengths without an admissible word. Then
+
+$$
+V_K\le V,\qquad V\ge z\ \Longrightarrow\ V_K=V.
+$$
+
+Every comparison $<,\le,=,\ge,>$ against $z$, or against any $u\ge z$, is therefore preserved, including $V=z$. This is a finite controller/alphabet reduction with phase still in $I$: record the run counter, or use macros of lengths $0,\ldots,K$, retaining actual endpoints, count envelopes from Theorem 229.2, and the native durations and intervening physical $J$ edges. No length-cycle hypothesis on Alice is required.
+
+*Proof.* Write $t_P=\lambda+hp$ and $t_N=\lambda-hq$. For a translation run of length $k$ from phase $x$ to $y$, let $D$ be its total displacement before clipping and $S$ its total absolute overshoot. Signed overshoots give $|D-(y-x)|\le S$, so its mean gain obeys
+
+$$
+g=k\lambda+hD-S/2\le k\lambda+h(y-x).
+$$
+
+Delete directed cycles from its translation skeleton to obtain a path between the same Alice endpoints of length $k_0\le n_A-1$, allowing $k_0=0$ when those endpoints coincide. From any $x\in I$, the interval cover permits an uncut label at every step of this shorter path. If its final phase is $y_0$, its gain equals $k_0\lambda+h(y_0-x)$ and $|y_0-y|\le W$.
+
+For a real $u\ge z$, subtract $u$ from every physical matrix entry, thereby subtracting $u$ per native step and leaving phases unchanged. The shorter row exceeds the longer row in each component by at least
+
+$$
+(u-\lambda)(k-k_0)-(|h|+1/2)|y_0-y|
+\ge(u-\lambda)(k-k_0)-B.
+$$
+
+If $k>K$, then $d=k-k_0\ge F+1$, whence this is at least
+
+$$
+(z-\lambda)d-B\ge\delta d.
+$$
+
+The strict positive bonus remains valid when $B/(z-\lambda)$ is an integer. Keep the next actual $J$ edge, with its original endpoints and reward, and proceed run by run. Previously accumulated scalar bonuses propagate through later row operations. This constructs, from every free-Bob-start original word $w$ of length $n$, a legal restricted word $w'$ of length $n'\le n$, with the same initial and final Alice vertices and
+
+$$
+W_u(w')\ge W_u(w)+\delta(n-n'),\qquad
+W_u(w)=F(w)-u|w|.
+$$
+
+The induction also covers words with no $J$, successive $J$ edges, zero-length shortcuts, and the first and last runs. Bob is never restarted between pieces.
+
+Inclusion gives $V_K\le V$. If $V\ge z$, apply the comparison with $u=V$. If $V_K<V$, the definition of limsup gives $\epsilon>0$ and finite $C_0$ such that every restricted word, including the empty word, satisfies $W_V(w')\le C_0-\epsilon n'$. The finitely many remaining short horizons are absorbed in $C_0$. Consequently every original word satisfies
+
+$$
+W_V(w)\le C_0-\epsilon n'-\delta(n-n')
+\le C_0-\min(\epsilon,\delta)n,
+$$
+
+contrary to optimized original rates tending to $V$. Thus $V_K=V$. When $V<z$, inclusion puts $V_K<z$, which proves all the stated threshold comparisons as well. The original primitive connector argument of §221 supplies existence and Alice-start independence of $V$. Shortening itself preserves each prescribed Alice start and assumes no primitivity or limit for the restricted language. A cycle containing $J$ survives after shortening each translation stretch, so arbitrarily long restricted words exist. Finally the uniform same-column first-edge comparison in Convention 229.1 transfers both optimized limsups and the conclusion to each prescribed Bob start. $\square$
+

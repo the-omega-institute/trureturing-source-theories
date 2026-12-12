@@ -3811,3 +3811,328 @@ The supplied `quadratic.txt` was independently audited against `proof.txt`, §§
 The duration assertion concerns maximizing count blocks in the exact theorem, not every block of every ultimately optimal word. The period bound is an existence bound for a chosen period; repeating it gives arbitrarily long period descriptions. The first optimal length assertion does not bound total count evaluations or the search needed by an arbitrary stopping rule. No limiting normalized quadratic coefficient, leading constant, arbitrary-controller lower bound, or unrestricted Q6.1 solution is claimed. Requests #1930 remains the sole formalization supplement target.
 
 ## 追加锚（本行以下为增补区）
+
+## 229. Fixed incoming rows, physical translations and exact count envelopes
+
+This batch follows §228 without changing earlier bytes or claims. Sections 229–230 strengthen the incoming-row quantifier of §§219–220 and give a closed-threshold restriction on physical translation-run lengths without the separate length-cycle hypothesis of §224. Sections 231–232 give explicit exact slices and a dense nonperiodic maximizing fixture outside that hypothesis. Section 233 controls the full literal pressure at critical width, including a matching reciprocal-temperature correction on the same fixture. Section 234 records antecedents, authorship, completed audits and remaining scope.
+
+**convention 229.1 (Native offline game and centered rows).** Alice is a finite primitive directed multigraph with $n_A$ vertices, at least one reflection edge, and two interchangeable translation labels on each directed translation position. Its terminal vertex is free. Bob has the complete two-state directed graph, including both loops, and minimizes over an entire legal response after Alice's whole physical word is fixed; Bob's terminal vertex is free. Each original edge has duration one. Initial Alice and Bob vertices may independently be prescribed or free. Fix $p,q,R>0$, $L=p+q$, $W=2R$, $I=[-R,R]$, and $C=\operatorname{clip}_I$. The literal matrices, in the convention of (219.1), are
+
+$$
+Q(d,t)=\begin{pmatrix}t+d/2&t+d/2+R\\t-d/2+R&t-d/2\end{pmatrix},\qquad
+P=Q(p,t_P),\quad N=Q(-q,t_N),\quad
+J=\begin{pmatrix}\rho+R&\rho\\\rho&\rho+R\end{pmatrix}.
+$$
+
+For a finite row $(m+x/2,m-x/2)$ with $x\in I$, translation by $d$ sends $x$ to $C(x+d)$ and adds $t_d-|x+d-C(x+d)|/2$ to $m$. Reflection sends $x$ to $-x$ and adds $\rho$, with positive reward sign as written. The terminal score is $m-|x|/2$. A free Bob start has row $(0,0)$. A prescribed Bob start is singular before its first edge, but that original first edge produces a finite row in $I$. More directly, replacing only the first Bob edge with the same first destination proves for every nonempty physical word $w$
+
+$$
+0\le F_{\mathrm{fixed}}(w)-F_{\mathrm{free}}(w)
+\le D_0:=R+\max(p,q).
+$$
+
+This is the uniform comparison of (219.4), also valid separately on any restricted Alice language. Finite-row lemmas below are first used from a free Bob start, then transferred by this bound; they are not applied to a singular row. Min-plus multiplication and common scalar shifts preserve componentwise row order. Computing prefix-minimum rows determines a whole Alice word and never asks Bob to reveal an actual edge.
+
+**theorem 229.2 (Attainable count envelope at every fixed incoming row).** Assume $W\ge L$. Fix any legal length-$k$ translation skeleton, any counts $a,b\ge0$ with $a+b=k$, and any finite incoming row with phase $x\in I$. Put $D=ap-bq$ and $T=at_P+bt_N$. Some physical ordering of these counts on that skeleton attains exactly the row obtained by the virtual matrix $Q(D,T)$: its final phase and mean gain are
+
+$$
+y_*=C(x+D),\qquad g_*=T-\frac{\operatorname{dist}(x+D,I)}2.
+$$
+
+That row dominates both columns of every other ordering with those counts. The ordering may depend on the incoming row. Composing these envelopes on successive prescribed skeletons and counts, with the intervening actual $J$ edges, gives an attainable optimal ending row for those data; one original Alice word attains both columns together.
+
+*Proof.* The closed intervals $[-R,R-p]$ and $[q-R,R]$ cover $I$. While both counts remain, choose an available letter that does not clip. Once one count vanishes, the tail is monotone. No earlier clip has occurred, so the unprojected final displacement is still $x+D$; the monotone tail ends at $C(x+D)$ with total absolute overshoot $\operatorname{dist}(x+D,I)$. This includes endpoint contacts and empty counts. Interchangeability makes every chosen label legal on the given skeleton.
+
+For another ordering ending at $y\in I$, let $S$ be its total absolute overshoot. Telescoping signed overshoots gives $S\ge|x+D-y|$, and the one-dimensional projection identity gives
+
+$$
+|x+D-y|=\operatorname{dist}(x+D,I)+|y_*-y|.
+$$
+
+Its mean is consequently smaller by at least $|y_*-y|/2$, precisely the criterion for componentwise dominance of the two rows. Row monotonicity and scalar homogeneity propagate this inequality through every later genuine matrix and envelope. Induction realizes the composed envelope physically. The virtual matrix represents the envelope on incoming phases in $I$; it does not assert that one ordering realizes it simultaneously for all incoming rows. $\square$
+
+## 230. A closed-threshold cutoff on native translation-run lengths
+
+**theorem 230.1 (Conditional run truncation, including equality).** In Convention 229.1 assume $W\ge L$ and put
+
+$$
+h=\frac{t_P-t_N}{L},\qquad
+\lambda=\frac{qt_P+pt_N}{L},\qquad |h|\le\frac12.
+$$
+
+For every real $z>\lambda$, define
+
+$$
+B=(|h|+1/2)W,\qquad
+F=\left\lfloor\frac B{z-\lambda}\right\rfloor,\qquad
+K=n_A-1+F,\qquad
+\delta=(z-\lambda)-\frac B{F+1}>0.
+$$
+
+Restrict the physical Alice language by requiring every maximal translation run, including its first and last runs, to have length at most $K$. Let $V$ be the original limiting optimized score per physical step. Let $V_K$ be the limsup of the restricted optimized score rates, with the same permitted starts and value $-\infty$ at lengths without an admissible word. Then
+
+$$
+V_K\le V,\qquad V\ge z\ \Longrightarrow\ V_K=V.
+$$
+
+Every comparison $<,\le,=,\ge,>$ against $z$, or against any $u\ge z$, is therefore preserved, including $V=z$. This is a finite controller/alphabet reduction with phase still in $I$: record the run counter, or use macros of lengths $0,\ldots,K$, retaining actual endpoints, count envelopes from Theorem 229.2, and the native durations and intervening physical $J$ edges. No length-cycle hypothesis on Alice is required.
+
+*Proof.* Write $t_P=\lambda+hp$ and $t_N=\lambda-hq$. For a translation run of length $k$ from phase $x$ to $y$, let $D$ be its total displacement before clipping and $S$ its total absolute overshoot. Signed overshoots give $|D-(y-x)|\le S$, so its mean gain obeys
+
+$$
+g=k\lambda+hD-S/2\le k\lambda+h(y-x).
+$$
+
+Delete directed cycles from its translation skeleton to obtain a path between the same Alice endpoints of length $k_0\le n_A-1$, allowing $k_0=0$ when those endpoints coincide. From any $x\in I$, the interval cover permits an uncut label at every step of this shorter path. If its final phase is $y_0$, its gain equals $k_0\lambda+h(y_0-x)$ and $|y_0-y|\le W$.
+
+For a real $u\ge z$, subtract $u$ from every physical matrix entry, thereby subtracting $u$ per native step and leaving phases unchanged. The shorter row exceeds the longer row in each component by at least
+
+$$
+(u-\lambda)(k-k_0)-(|h|+1/2)|y_0-y|
+\ge(u-\lambda)(k-k_0)-B.
+$$
+
+If $k>K$, then $d=k-k_0\ge F+1$, whence this is at least
+
+$$
+(z-\lambda)d-B\ge\delta d.
+$$
+
+The strict positive bonus remains valid when $B/(z-\lambda)$ is an integer. Keep the next actual $J$ edge, with its original endpoints and reward, and proceed run by run. Previously accumulated scalar bonuses propagate through later row operations. This constructs, from every free-Bob-start original word $w$ of length $n$, a legal restricted word $w'$ of length $n'\le n$, with the same initial and final Alice vertices and
+
+$$
+W_u(w')\ge W_u(w)+\delta(n-n'),\qquad
+W_u(w)=F(w)-u|w|.
+$$
+
+The induction also covers words with no $J$, successive $J$ edges, zero-length shortcuts, and the first and last runs. Bob is never restarted between pieces.
+
+Inclusion gives $V_K\le V$. If $V\ge z$, apply the comparison with $u=V$. If $V_K<V$, the definition of limsup gives $\epsilon>0$ and finite $C_0$ such that every restricted word, including the empty word, satisfies $W_V(w')\le C_0-\epsilon n'$. The finitely many remaining short horizons are absorbed in $C_0$. Consequently every original word satisfies
+
+$$
+W_V(w)\le C_0-\epsilon n'-\delta(n-n')
+\le C_0-\min(\epsilon,\delta)n,
+$$
+
+contrary to optimized original rates tending to $V$. Thus $V_K=V$. When $V<z$, inclusion puts $V_K<z$, which proves all the stated threshold comparisons as well. The original primitive connector argument of §221 supplies existence and Alice-start independence of $V$. Shortening itself preserves each prescribed Alice start and assumes no primitivity or limit for the restricted language. A cycle containing $J$ survives after shortening each translation stretch, so arbitrarily long restricted words exist. Finally the uniform same-column first-edge comparison in Convention 229.1 transfers both optimized limsups and the conclusion to each prescribed Bob start. $\square$
+
+## 231. Alphabet dominance and a paired-reflection sign certificate
+
+**proposition 231.1 (Closed large-tilt exact slices and zero tilt).** Use Convention 229.1 with represented data in $K=\mathbb Q(\sqrt2)$. If $t_P-t_N\ge L/2$, removing $N$ preserves every optimized finite-horizon score. If $t_N-t_P\ge L/2$, removing $P$ does so. These assertions include equality and do not require $W\ge L$. With surviving translation step $d\ne0$, exact reachable-state exploration and a largest reachable cycle mean compute the value in $K$, decide every closed field threshold, and produce a physical eventually periodic maximizing word. The phase graph has
+
+$$
+O\bigl(n_A(1+W/|d|)\bigr)\text{ vertices},\qquad
+O\bigl(|E_A|(1+W/|d|)\bigr)\text{ edges}.
+$$
+
+Its cycle mean needs $O(\text{vertices}\cdot\text{edges})$ exact operations, with polynomial bit cost per operation in input length and the logarithms of these geometric bounds. This is a pseudopolynomial geometric size bound. If instead $h=0$ and $W\ge L$, the value is the largest cycle mean of the original controller skeleton with translation weight $\lambda$ and reflection weight $\rho$; an eventually periodic physical maximizing word need not exist.
+
+*Proof.* With $\Delta=t_P-t_N$, the literal difference is
+
+$$
+P-N=\begin{pmatrix}\Delta+L/2&\Delta+L/2\\\Delta-L/2&\Delta-L/2\end{pmatrix}.
+$$
+
+The asserted entrywise dominance works even before the first finite row. Replacing dominated labels keeps the controller path and duration. With one translation and $J$, all reachable phases lie in
+
+$$
+\bigl(d\mathbb Z\cup(R+d\mathbb Z)\cup(-R+d\mathbb Z)\bigr)\cap I.
+$$
+
+Free start is zero, a prescribed first step is an endpoint, strict clipping returns an endpoint, translation preserves each coset until clipping, and reflection permutes these cosets. Each contributes at most $\lfloor W/|d|\rfloor+1$ points. Retain actual Alice vertices, physical edges and duration-one gains. The largest reachable cycle mean is the value, and a reachable maximizing cycle gives an eventual physical period. All phases and gains lie in $K$. Represent a phase by $sR+kd$, $s\in\{0,1,-1\}$, with $O(\log(2+W/|d|))$ bits for $k$. Clear input denominators once; finite path sums and division by cycle lengths have polynomial coefficient bit size. Exact signs in $K$ use rational signs and squaring. This gives the stated operation and bit bounds, applying the finite physical-graph method already established in Continuation I §§63–65 and §97.
+
+At $h=0$, every translation has reward $\lambda$ and clipping only loses reward. Every controller skeleton can realize its full mean weight by choosing an uncut label at each translation; reflection adds $\rho$ exactly. If $M_n$ is the largest skeleton weight, free Bob start gives $M_n-R/2\le\max F(w)\le M_n$. Thus the value is its ordinary maximum cycle mean. For one vertex, irrational $p/q$ and $\rho<\lambda$, any period containing $J$ loses positive reward density, and a pure-translation period has nonzero displacement and positive clipping-loss density. This proves the qualification. Fixed starts follow from Convention 229.1 and primitive connectors. $\square$
+
+**theorem 231.2 (Paired-reflection sign class).** In Convention 229.1 assume $W\ge L$, $|h|\le1/2$, and signs $s(v)\in\{+1,-1\}$ on Alice vertices such that each $J$ edge joins opposite signs and both endpoints of every translation edge have sign $+1$. Then $V$ is exactly the ordinary controller maximum cycle mean with translation weight $\lambda$ and reflection weight $\rho$. Sign feasibility is decidable by parity constraints with all translation endpoints pinned $+1$. No condition on separate block-length graphs is needed. For represented field data this gives terminating exact output in $K$ and all closed comparisons, although a physical maximizing label sequence need not eventually repeat.
+
+*Proof.* In the oriented phase $y=s(v)x$, a physical $J$ fixes $y$ and adds $\rho$. Every translation has $s=+1$ at both ends. The estimate in Theorem 230.1 gives gain at most $\lambda+h(y'-y)$, with equality for an uncut step. The interval cover realizes equality on every prescribed skeleton edge, and the potential telescopes through all translations and all reflections. Starting from free Bob row zero, the resulting terminal term is $hy_n-|y_n|/2\le0$; for the uncut construction it is at least $-(|h|+1/2)R$. Hence, with the same $M_n$ as above,
+
+$$
+M_n-(|h|+1/2)R\le\max_{|w|=n}F(w)\le M_n.
+$$
+
+A maximizing skeleton cycle with a fixed connector gives all-horizon rates up to a bounded correction. Physical labels are chosen from literal computed phases. The same start comparisons finish the proof. This is an elementary explicit certificate in the oriented-potential framework of Continuation III §§180–182, not a new general potential method. $\square$
+
+## 232. A positive-gap optimizer with dense phases and no eventual physical period
+
+**proposition 232.1 (A centered fixture outside the length-cycle hypothesis).** Set
+
+$$
+p=\sqrt2,\quad q=1,\quad R=5/4,\quad
+t_P=p/4,\quad t_N=-1/4,\quad\rho=3.
+$$
+
+Alice has a translation loop at $A$, a translation edge $A\to B$ (both labels on each), and exactly the reflection edges $B\to C$, $C\to A$. This controller is primitive and satisfies Theorem 231.2 with signs $(+,+,-)$. Its exact native value is $V=2>\lambda=0$, with $h=1/4$. It has a physical maximizing word whose phases at $A$ are dense in the centered half-open band of width $L$, but every eventually periodic physical Alice word is suboptimal. The separate post-$J$ graphs of §224 are all acyclic. Theorem 230.1 at the closed threshold $z=2$ gives $B=15/8$, $K=2$, $\delta=1/8$; the dense optimizer already has every translation run of length one. The value, density and nonattainment assertions also hold when only the radius is changed to $R=L/2$.
+
+*Proof.* Strong connectivity and the loop give primitivity. On post-$J$ vertices $\{A,C\}$, $G_0$ has just $C\to A$, and each $G_k$, $k\ge1$, has just $A\to C$. Neither has a cycle. A complete $A$-circuit has $k\ge1$ translations of skeleton weight zero followed by two reflections of total weight $6$, with duration $k+2$. The skeleton loop has weight zero, so Theorem 231.2 gives $V=2$.
+
+For an explicit optimizer use $A\to B\to C\to A$ always. At $A$, with $x\in[-L/2,L/2)$, choose $P$ when $x<L/2-p$ and $N$ otherwise. This is addition of $p$ modulo $L$ in that band, hence gives a dense nonperiodic orbit from zero. Both reflections restore its phase. After $j$ circuits,
+
+$$
+m_{3j}=6j+x_j/4,\qquad
+F(w_{[1,3j]})=6j+x_j/4-|x_j|/2.
+$$
+
+The correction is bounded at every intervening native horizon, yielding rate $2$. The band lies in $I$ at either stated radius. Primitive connectors and the uniform row bounds transfer this rate to the prescribed starts.
+
+For a tail period containing $J$, rotate the period to start at $A$. It has $c\ge1$ complete circuits and $k\ge c$ translations. If $k>c$, its upper rate is $6c/(k+2c)<2$. If $k=c$, write $D=ap-bq$ for its total pre-clipping displacement. Irrationality implies $D\ne0$. Over $j$ periods the oriented phase change is bounded by $W$, so total absolute overshoot is at least $j|D|-W$. The exact gain identity bounds the total mean gain by
+
+$$
+6jc+h(y_{\mathrm{final}}-y_{\mathrm{initial}})
+-(1/2-|h|)(j|D|-W).
+$$
+
+Dividing by duration $3jc$ gives rate at most $2-|D|/(12c)<2$. A period without $J$ stays on the translation loop and has upper rate zero. Finite prefixes do not affect these bounds, by row nonexpansiveness and bounded terminal corrections. Finally $W=5/2$ gives $B=15/8$, $\lfloor B/2\rfloor=0$, $n_A=3$, $K=2$, and $\delta=1/8$. Thus the run cutoff cannot in general be followed by a periodic-attainment assumption, even strictly above the translation baseline. $\square$
+
+## 233. Full physical pressure and a matching zero-temperature correction
+
+**theorem 233.1 (Critical-width paired pressure).** Use Convention 229.1 and the sign class of Theorem 231.2, now with $W=L$, $|h|<1/2$ and irrational $p/q$. On every translation ordered pair assume one physical edge per label. More generally allow equal nonzero multiplicities of $P,N$: fix a bijection and retain its index as a distinct parallel translation position. Reflection parallel edges retain their physical identities with arbitrary multiplicities. The collapsed controller used below keeps each such position once, not twice. Give it reward $r(e)=\lambda$ on translation positions and $r(e)=\rho$ on reflection edges, and weighted adjacency $A_\beta(u,v)=\sum_{e:u\to v}\exp(\beta r(e))$.
+
+For $\beta\ge0$, let $Z_n(\beta)$ sum $\exp(\beta F(w))$ over all original physical Alice walks of length $n$, where $F(w)$ is the minimum whole-word Bob payoff with both Bob endpoints free. Alice's initial vertex may be fixed or free, and both terminal vertices remain free. Then
+
+$$
+\mathcal P(\beta)=\lim_{n\to\infty}\frac{\log Z_n(\beta)}n
+$$
+
+exists and is the same for either independently prescribed start. Put $\mathcal P_{\mathrm{sk}}(\beta)=\log\operatorname{spr}(A_\beta)$ and let $V$ be the maximum weighted controller cycle mean. For every irrational $p/q$,
+
+$$
+\mathcal P(\beta)-\mathcal P_{\mathrm{sk}}(\beta)\longrightarrow0
+\quad(\beta\to\infty).
+$$
+
+Choose any vertex potential $\psi$ with $r(e)-V+\psi(u)-\psi(v)\le0$ on every edge $u\to v$. Let $H$ be the graph of zero-slack edges and let $A_H$ count its parallel edges as just specified. Then
+
+$$
+\mathcal P(\beta)=\beta V+\log\operatorname{spr}(A_H)+o(1).
+$$
+
+If $p,q\in\mathbb Q(\sqrt2)$, both displayed errors are $O(1/\beta)$. For the physical fixture of Proposition 232.1 at radius $R=L/2$, $V=2$, $\operatorname{spr}(A_H)=1$, and the correction has matching order:
+
+$$
+\mathcal P(\beta)-2\beta=\Theta(1/\beta).
+$$
+
+The fixture retains a positive gap above $\lambda$ and has no eventually periodic physical maximizing word. Every clock in the partition sum and in this conclusion is the original duration-one clock; a circuit of that fixture lasts three steps.
+
+*Proof.* First establish pressure existence for the literal score. At fixed Alice start $v$, primitivity supplies connectors of a common length $M$ from every terminal vertex back to $v$. Concatenate any $k$ length-$n$ words starting at $v$, each followed by its prescribed connector. Fixed segment boundaries make this injective in the $k$ chosen words. The free-endpoint Bob minimum over a concatenation is at least the sum of segment minima. All entries are finite, so a constant $C$ bounds connector scores below by $-CM$. Append one fixed legal suffix of any required remaining length less than $n+M$, losing at most $C(n+M)$. At every long horizon this gives lower limiting pressure at least
+
+$$
+\frac{\log Z_n^v(\beta)-\beta CM}{n+M}.
+$$
+
+Let $n$ approach the upper limiting pressure to prove the limit. Common-length connectors between starts give equal pressures; summing finitely many starts gives the same free-start pressure. Convention 229.1 changes every word score by a bounded amount for prescribed Bob start, hence leaves this limit unchanged. This is the finite-connector pressure mechanism of Continuation IV §194. We may now use a fixed Alice start and free Bob row.
+
+Next quantify clipping. In oriented coordinate $y=s(v)x$, each $J$ fixes $y$. For a translation write $z=y+d-C(y+d)$ for signed overshoot. Its exact mean gain is
+
+$$
+\lambda+h(y'-y)-(|z|/2-hz).
+$$
+
+Set $Q=\sum(|z|/2-hz)$, $a=1/2-|h|>0$, $b=1/2+|h|$ and $S=\sum|z|$. Starting from the free row, the exact whole-word identity is $F(w)=r(w_{\mathrm{sk}})+hy_{\mathrm{final}}-Q-|y_{\mathrm{final}}|/2$. The endpoint potential and free-terminal correction yield, for every physical word over controller path $w_{\mathrm{sk}}$,
+
+$$
+r(w_{\mathrm{sk}})-C_0-bS\le F(w)
+\le r(w_{\mathrm{sk}})+C_0-aS,\qquad
+C_0=|h|W+R/2.
+$$
+
+At $W=L$, the threshold is $y_*=R-p=q-R$. Declare the canonical label to be $P$ for $y<y_*$ and $N$ for $y\ge y_*$. This is an uncut rotation by $p$ on the circle of length $L$. Call use of the other label exceptional, including $P$ at the tie. Its overshoot magnitude is $|y-y_*|$ and its output is an endpoint, including the zero-cost tie. Thus every exceptional translation returns to the same endpoint class on that circle. If consecutive exceptions have a gap of $\ell$ translation steps, the second one's cost is at least
+
+$$
+d_\ell=\operatorname{dist}(\ell p,L\mathbb Z).
+$$
+
+There are $\ell-1$ ordinary rotations in between; subtracting $y_*=R-p$ from the next input gives $\ell p$ modulo $L$. Reflection steps do not change oriented phase. For a fixed controller path the subset of exceptional translation positions determines the entire physical label word. Multiplicity indices remain part of the controller path. A canonical uncut physical word exists on every such path.
+
+Thus the actual partition sum is a sum over controller paths and all their exceptional subsets, with weight given by that exact whole-word identity. The translation entry with $k$ paired indices is $k e^{\beta\lambda}$, not $2k e^{\beta\lambda}$: the binary physical choices are precisely the inner subset sum. No row-envelope maximization replaces this sum, and Bob's whole-word minimum is taken before exponentiation.
+
+Fix $\gamma>0$ for which
+
+$$
+\mathcal R_\beta(\gamma)=\sum_{\ell\ge1}
+\exp(-\gamma\ell-\beta a d_\ell)<1.
+$$
+
+For one controller path with $m\le n$ translation steps, remove the factor $\exp(\beta r(w_{\mathrm{sk}})+\beta C_0)$. The word with no exception contributes at most one. For a word with exceptions, choose its first exceptional position in at most $m$ ways, drop that first charge, and let its later gaps be $\ell_1,\ldots,\ell_j$. Their sum is at most $m$, so its relative weight is at most $e^{\gamma m}\prod_i e^{-\gamma\ell_i-\beta a d_{\ell_i}}$. Summing all positive gaps, even those that do not fit, gives the upper bound
+
+$$
+1+\frac{m e^{\gamma m}}{1-\mathcal R_\beta(\gamma)}.
+$$
+
+The canonical word gives the lower factor $e^{-\beta C_0}$ per controller path, with no exponential loss in $n$. Finite irreducible Perron–Frobenius theory therefore gives
+
+$$
+0\le\mathcal P(\beta)-\mathcal P_{\mathrm{sk}}(\beta)\le\gamma.
+$$
+
+For every fixed $\gamma>0$, all $d_\ell>0$ by irrationality; domination by $\sum e^{-\gamma\ell}$ implies $\mathcal R_\beta(\gamma)\to0$. This proves convergence without a rate assumption.
+
+For field data $\alpha=p/L$ is quadratic irrational. There is $\kappa>0$ with $d_\ell\ge\kappa/\ell$ for all $\ell\ge1$. Indeed write $\alpha=(u+v\sqrt2)/D$ with integers $u,v,D$, $D>0$, $v\ne0$. For a nearest integer $j$ to $\ell\alpha$, the nonzero algebraic numerator $\ell u+\ell v\sqrt2-Dj$ has nonzero integer norm, and its conjugate has magnitude at most $C\ell$. Thus $|\ell\alpha-j|\ge1/(DC\ell)$; multiply by $L$. Decrease $\kappa$ to be less than $L/2$. The same inequality gives circular separation at least $\kappa/m$ for rotation points in any block of $m$ consecutive indices.
+
+Choose small $\epsilon>0$, let $m=\lfloor\epsilon\beta\rfloor$ and $s=\kappa/m$. In each block the points are $s$-separated on the circle. On either half-circle their distances to zero are $s$-separated linearly. In the first block all distances are at least $s$, giving
+
+$$
+\sum_{\ell=1}^m e^{-\beta a d_\ell}
+\le\frac{2e^{-\beta a s}}{1-e^{-\beta a s}}.
+$$
+
+In every later block the bound is $2/(1-e^{-\beta a s})$. Choose $\epsilon$ so the first bound is less than $1/4$, using $\beta s\ge\kappa/\epsilon$. For $\gamma=A/\beta$, the later blocks, indexed by $j\ge1$, have the additional factor $e^{-\gamma jm}$; for large $\beta$, $m/\beta\ge\epsilon/2$. Their sum is at most
+
+$$
+\frac{2}{1-e^{-a\kappa/\epsilon}}
+\frac{e^{-A\epsilon/2}}{1-e^{-A\epsilon/2}}.
+$$
+
+Take $A$ large so this is less than $1/4$. Then $\mathcal R_\beta(A/\beta)<1$, proving the $O(1/\beta)$ upper bound.
+
+To identify the constant term, take $\psi(v)$ as the greatest path weight from a new zero-weight source to $v$ for edge weights $r(e)-V$. There are no positive cycles, so vertex-simple paths suffice and $\psi$ is finite. Diagonal similarity after factoring out $e^{\beta V}$ gives entries which are sums of exponentiated nonpositive slacks. They converge to $A_H$; a maximizing cycle lies in $H$, so $\operatorname{spr}(A_H)\ge1$. The error in entries decays exponentially. This also gives exponential spectral-radius error even when $A_H$ is reducible: on a bounded eigenvalue disc its characteristic-polynomial coefficients change by $O(\eta)$ when entries change by $O(\eta)$; factoring the limiting polynomial shows each perturbed eigenvalue lies within $O(\eta^{1/n_A})$ of a limiting eigenvalue. Entrywise monotonicity supplies the opposite radius bound. Hence
+
+$$
+\mathcal P_{\mathrm{sk}}(\beta)
+=\beta V+\log\operatorname{spr}(A_H)+O(e^{-c\beta})
+$$
+
+for some $c>0$, or with zero error if there are no negative slacks. All cycles in $H$ are maximizing and all maximizing cycles have zero slack, so different admissible potentials give the same spectral radius. Combining this with the renewal bound proves the expansions.
+
+Finally use the radius-$L/2$ fixture of Proposition 232.1. The skeleton loop has weight zero and the three-cycle has rewards $0,3,3$. Thus $V=2$ and the only cyclic component of $H$ is that single three-cycle, giving $\operatorname{spr}(A_H)=1$. Restrict to physical paths that repeat this three-cycle. A fixed prefix of one circuit with an exceptional translation takes the free starting row to an endpoint at $A$, with a bounded fixed score for each $\beta$.
+
+Let $q_j$ be convergent denominators of $\alpha=p/L$. Then
+
+$$
+d_{q_j}<L/q_{j+1}\le L/q_j,\qquad
+q_{j+1}<(L/\kappa)q_j.
+$$
+
+For any fixed large constant $C$ and every sufficiently large $\beta$, choose two successive denominators $q_j,q_{j+1}$ both at least $C\beta$ and both at most $C'\beta$, for a fixed $C'$. From either physical endpoint, a block of $\ell=q_j$ or $q_{j+1}$ circuits takes canonical translations except for the last one, which is exceptional and returns to an endpoint. Its only charge has overshoot magnitude exactly $d_\ell$ for these large denominators: the circular return lies in a threshold neighborhood of radius less than $\min(p,q)$, which unwraps in the actual interval. Its charge is at most $bL/(C\beta)$.
+
+A tile takes either successive block order $(q_j,q_{j+1})$ or $(q_{j+1},q_j)$, giving two distinct physical words of equal native duration $3(q_j+q_{j+1})$. The first exceptional position distinguishes the orders from either entry endpoint. The exceptional subset is recoverable from the literal phase, so $k$ independent tile choices give $2^k$ distinct physical words of the same duration, following the fixed prefix. Endpoint terms telescope once for the whole word and remain bounded in $k$; each tile pays at most $2bL/(C\beta)$. Choose $C$ so $2bL/C<\log(2)/2$. The pressure limit along these lengths then gives
+
+$$
+\mathcal P(\beta)-2\beta
+\ge\frac{\log(2)/2}{3(q_j+q_{j+1})}\ge\frac c\beta>0.
+$$
+
+The upper bound applies to this same physical game, proving the matching order. This pressure argument is independent of the strictly super-baseline shortening theorem. $\square$
+
+## 234. Antecedents, completed independent audits and limits of this batch
+
+Tom Meyerovitch and Aidan Young, *Rationality and computability of the covering radius for sofic shifts*, [arXiv:2603.21449v1, §4 equation (6) and Question 6.1](https://arxiv.org/abs/2603.21449), supply the original whole-walk offline game and both universal questions: a terminating exact-output algorithm for all finite primitive graph pairs with payoffs in $\mathbb Q(\sqrt2)$, and membership of every such value in that field. Their authorship and CC BY 4.0 attribution are retained. The version used for these proofs is v1; no new live-version check or general Q6.1 solution is asserted. These additions are `repo-derived`, with no external priority claim.
+
+The immediate arithmetic and geometric antecedents are Continuation V §§219–220: the literal row recurrence, start comparison, interval rotation, clipping telescope, and greedy count ordering with a suitably selected entering phase. Theorem 229.2 strengthens that quantifier to every fixed incoming row and proves a simultaneously attainable two-column envelope for that row. Continuation I §63 already gives a positive-witness cutoff between actual strict resets; §§63–65 and §97 give finite one-translation/reflection reachability and exact cycle means. Theorem 230.1 instead shortens translation runs between actual reflections, including runs without any strict clip, with a strict bonus per deleted physical step. It removes the separate length-cycle assumption for this conditional run restriction, not for the full count-block formulas of §§224–228. Proposition 231.1 applies the existing two-matrix theory after the elementary alphabet-dominance observation, adding the explicit three-coset geometric bound.
+
+Continuation III §§180–182 already develops oriented supporting potentials and cap equality. Theorem 231.2 and the zero-tilt slice are elementary controller-weight certificates in that framework. The manuscript *Weighted synchronized quadratic strips*, §§18–20, already has exact field values, aperiodic optimizing paths and failure of eventual periodic attainment, including strict separation from its selected mean. Proposition 232.1 supplies an explicit witness in this centered paired-reflection class, beyond §224's hypothesis, with $V>\lambda$ and a bounded-run optimizer; it does not claim the general nonperiodicity phenomenon as new.
+
+Continuation IV §194 already supplies pressure existence and start invariance. Continuation I §§67–78 has physical ground-entropy and renewal arguments on other fixtures; Continuation II §150 explicitly distinguishes zero-temperature value reductions from finite-temperature pressure and multiplicity equivalence. Finite-graph critical entropy is standard Perron/cycle-mean algebra. The new pressure step here compares the full literal paired-controller pressure to its correctly counted skeleton at critical width using actual endpoint-class returns, and proves a matching $\Theta(1/\beta)$ correction on the same dense nonperiodic fixture. The independent reviews compared the pinned Theory antecedents, including all 13 Meyerovitch–Young manuscripts for the row/run claims, and found no identical statements of these scoped advances. This is a bounded repository comparison, not an exhaustive literature search.
+
+Provenance follows the repository writing and scoped-ingest skills. The supplied author sources are preserved unchanged as `replay/q61-row-pressure/proof.txt` and `pressure.txt`; their SHA-256 values are respectively `385d0de48e56b1d45d295db43d1f8077dd5ea845c2145d3e07fccfd4777b827e` and `af28b811c3fe52fea857f8184a72023493efad01c1453c89d5370a14946e402d`. The research and independent review carriers were separate Codex CLI seats in the `consensus-rnd:sshx` workflow, from the same model family; publication serially integrates their completed reviews. The row/run audit and the separate pressure audit each reached terminal APPROVE against Theory pin `c5a957637755ccb5119337671879ac03efc33e2c` before publication. Their full scope and evidence are preserved as `audit.txt` and `pressure-audit.txt` in that packet. Publication incorporates the valid attribution refinements and the explicit physical counting, tie and clock details; neither review required a blocking mathematical repair.
+
+The coordinating research seat also used Pro for an advisory greedy-block review. That response approved the row envelope and suggested a local bounded-excess estimate. Part of it inconsistently wrote the reflection reward with a minus sign; the literal positive $+\rho$ sign in (219.1) is used throughout this batch. Pro is not credited with the global shortening proof, closed-equality argument or pressure theorem. The complete proofs come from the supplied author sources, independently reviewed as just described. The publication editor checks the integrated proofs, native atom correspondence and portable replays; no extra Oracle call or review seat is asserted.
+
+Run `python3 -B replay/q61-row-pressure/replay.py` and `python3 -B replay/q61-row-pressure/pressure-replay.py` from the Theory checkout. These compact exact standard-library replays reuse the accepted rational-pair arithmetic and literal matrices in `replay/q61-width-cap-219/replay.py`. The first reproduces 1,905 envelope-word comparisons, 4,518 controller words (3,936 shortened), 181 distinct exact optimizer phases, and 9,684 high-tilt fixed/free-start checks. The second checks both endpoint lifts at return denominators $5,12,29,70,169,408$ and 16 distinct four-tile choices, with native single-tile duration 297. Their exact outputs are preserved alongside the programs. The row/run audit independently checked 266,280 componentwise shortcut comparisons and additional recurrence, envelope, tilt and sign cases. The pressure audit independently checked literal complete Bob walks, paired multiplicity coding, endpoint ties, returns and prefix-glued tiles; its counts and methods are in the retained audit. Finite checks corroborate the examples; the proofs establish density, universal quantifiers and asymptotics.
+
+Theorem 230.1 leaves a continuum of possible phases. Its row-dependent envelopes are not a finite universal list of replacement words, and its finite macro language is not a finite phase graph. It does not provide general dense-phase exact evaluation even above $\lambda$; at or below $\lambda$ this cutoff supplies no conclusion. Without a translation cycle, $\lambda$ is only a reference baseline and need not be attainable. The exact subclasses of §231 and earlier Theory retain their stated separate scopes.
+
+The pressure theorem requires paired signs, equal nonzero paired translation multiplicities, critical width $W=L$, irrational $p/q$ and strict $|h|<1/2$. No extension to unequal multiplicities, other widths, unpaired controllers or a universal quantitative rate for arbitrary irrationals is proved. The matching lower bound concerns the specified physical fixture, not every graph. No exact leading reciprocal-temperature coefficient, finite-temperature equality with skeleton pressure, general Q6.1 algorithm or universal field-membership theorem, or Q6.2 paired-shift conclusion follows. These are ordinary mathematical claims; no Lean build, kernel verification, frozen coverage or official acceptance is asserted. Requests [#1930](https://github.com/the-omega-institute/trureturing-requests/issues/1930) remains the sole formalization supplement target, with exact source atoms and revision supplied by native ingestion and protected publication.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,16 @@
+{
+  "threshold": [
+    "2",
+    "0"
+  ],
+  "cutoff": 2,
+  "strict_gain_per_step_saved": [
+    "1/8",
+    "0"
+  ],
+  "literal_envelope_rows": 1905,
+  "threshold_words": 4518,
+  "threshold_shortened_words": 3936,
+  "distinct_exact_optimizer_phases": 181,
+  "tilted_fixed_or_free_start_words": 9684
+}

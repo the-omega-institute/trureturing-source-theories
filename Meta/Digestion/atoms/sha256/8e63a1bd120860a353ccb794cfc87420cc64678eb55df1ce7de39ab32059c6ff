@@ -1,0 +1,25 @@
+**proposition 231.1 (Closed large-tilt exact slices and zero tilt).** Use Convention 229.1 with represented data in $K=\mathbb Q(\sqrt2)$. If $t_P-t_N\ge L/2$, removing $N$ preserves every optimized finite-horizon score. If $t_N-t_P\ge L/2$, removing $P$ does so. These assertions include equality and do not require $W\ge L$. With surviving translation step $d\ne0$, exact reachable-state exploration and a largest reachable cycle mean compute the value in $K$, decide every closed field threshold, and produce a physical eventually periodic maximizing word. The phase graph has
+
+$$
+O\bigl(n_A(1+W/|d|)\bigr)\text{ vertices},\qquad
+O\bigl(|E_A|(1+W/|d|)\bigr)\text{ edges}.
+$$
+
+Its cycle mean needs $O(\text{vertices}\cdot\text{edges})$ exact operations, with polynomial bit cost per operation in input length and the logarithms of these geometric bounds. This is a pseudopolynomial geometric size bound. If instead $h=0$ and $W\ge L$, the value is the largest cycle mean of the original controller skeleton with translation weight $\lambda$ and reflection weight $\rho$; an eventually periodic physical maximizing word need not exist.
+
+*Proof.* With $\Delta=t_P-t_N$, the literal difference is
+
+$$
+P-N=\begin{pmatrix}\Delta+L/2&\Delta+L/2\\\Delta-L/2&\Delta-L/2\end{pmatrix}.
+$$
+
+The asserted entrywise dominance works even before the first finite row. Replacing dominated labels keeps the controller path and duration. With one translation and $J$, all reachable phases lie in
+
+$$
+\bigl(d\mathbb Z\cup(R+d\mathbb Z)\cup(-R+d\mathbb Z)\bigr)\cap I.
+$$
+
+Free start is zero, a prescribed first step is an endpoint, strict clipping returns an endpoint, translation preserves each coset until clipping, and reflection permutes these cosets. Each contributes at most $\lfloor W/|d|\rfloor+1$ points. Retain actual Alice vertices, physical edges and duration-one gains. The largest reachable cycle mean is the value, and a reachable maximizing cycle gives an eventual physical period. All phases and gains lie in $K$. Represent a phase by $sR+kd$, $s\in\{0,1,-1\}$, with $O(\log(2+W/|d|))$ bits for $k$. Clear input denominators once; finite path sums and division by cycle lengths have polynomial coefficient bit size. Exact signs in $K$ use rational signs and squaring. This gives the stated operation and bit bounds, applying the finite physical-graph method already established in Continuation I §§63–65 and §97.
+
+At $h=0$, every translation has reward $\lambda$ and clipping only loses reward. Every controller skeleton can realize its full mean weight by choosing an uncut label at each translation; reflection adds $\rho$ exactly. If $M_n$ is the largest skeleton weight, free Bob start gives $M_n-R/2\le\max F(w)\le M_n$. Thus the value is its ordinary maximum cycle mean. For one vertex, irrational $p/q$ and $\rho<\lambda$, any period containing $J$ loses positive reward density, and a pure-translation period has nonzero displacement and positive clipping-loss density. This proves the qualification. Fixed starts follow from Convention 229.1 and primitive connectors. $\square$
+

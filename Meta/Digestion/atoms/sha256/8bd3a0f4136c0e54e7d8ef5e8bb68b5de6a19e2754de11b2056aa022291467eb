@@ -1,0 +1,17 @@
+**convention 229.1 (Native offline game and centered rows).** Alice is a finite primitive directed multigraph with $n_A$ vertices, at least one reflection edge, and two interchangeable translation labels on each directed translation position. Its terminal vertex is free. Bob has the complete two-state directed graph, including both loops, and minimizes over an entire legal response after Alice's whole physical word is fixed; Bob's terminal vertex is free. Each original edge has duration one. Initial Alice and Bob vertices may independently be prescribed or free. Fix $p,q,R>0$, $L=p+q$, $W=2R$, $I=[-R,R]$, and $C=\operatorname{clip}_I$. The literal matrices, in the convention of (219.1), are
+
+$$
+Q(d,t)=\begin{pmatrix}t+d/2&t+d/2+R\\t-d/2+R&t-d/2\end{pmatrix},\qquad
+P=Q(p,t_P),\quad N=Q(-q,t_N),\quad
+J=\begin{pmatrix}\rho+R&\rho\\\rho&\rho+R\end{pmatrix}.
+$$
+
+For a finite row $(m+x/2,m-x/2)$ with $x\in I$, translation by $d$ sends $x$ to $C(x+d)$ and adds $t_d-|x+d-C(x+d)|/2$ to $m$. Reflection sends $x$ to $-x$ and adds $\rho$, with positive reward sign as written. The terminal score is $m-|x|/2$. A free Bob start has row $(0,0)$. A prescribed Bob start is singular before its first edge, but that original first edge produces a finite row in $I$. More directly, replacing only the first Bob edge with the same first destination proves for every nonempty physical word $w$
+
+$$
+0\le F_{\mathrm{fixed}}(w)-F_{\mathrm{free}}(w)
+\le D_0:=R+\max(p,q).
+$$
+
+This is the uniform comparison of (219.4), also valid separately on any restricted Alice language. Finite-row lemmas below are first used from a free Bob start, then transferred by this bound; they are not applied to a singular row. Min-plus multiplication and common scalar shifts preserve componentwise row order. Computing prefix-minimum rows determines a whole Alice word and never asks Bob to reveal an actual edge.
+
