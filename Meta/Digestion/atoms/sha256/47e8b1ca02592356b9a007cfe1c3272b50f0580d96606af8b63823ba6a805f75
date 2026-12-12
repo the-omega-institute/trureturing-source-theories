@@ -1,0 +1,9 @@
+## 532. Arbitrary spectator occupations over polarized conditional active states
+
+This continuation of §§527–531 keeps the literal native functional $\Phi_s=E-\alpha D_{\rm rel}(\cdot\Vert D)$, its normalization, cap and every physical parity sign. It extends the fixed Gibbs-dephasing fiber of Theorem 530.1 to arbitrary correlated occupation laws, at the price of stronger conditional warm polarization. Set
+
+$$
+I=[25/17,25/8],\quad a=1-1/s,\quad\theta=1/s,\quad K=1/(a\theta),
+\qquad t_B=2^{-16}e^{-2B},\quad\alpha=A_s(B).
+$$
+
