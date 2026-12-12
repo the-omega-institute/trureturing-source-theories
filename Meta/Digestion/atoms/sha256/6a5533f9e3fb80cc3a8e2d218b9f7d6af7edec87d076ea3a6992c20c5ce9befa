@@ -1,0 +1,72 @@
+**theorem 1209.1 (Exact dual, including the target coherence).** The
+preparation minimum is attained, and
+
+$$
+\frac\delta2=\max_{\substack{H_0,H_1\succeq0\\
+\operatorname{Tr}(H_0+H_1)=1}}
+\left\{\operatorname{Tr}(H_0\Pi_P)+\operatorname{Tr}(H_1\Pi_{Q_+})
+-\sum_{k\ge0}\lambda_{\max}
+\bigl(\mathcal E_J(p_kH_0+r_kH_1)\bigr)\right\}.
+\tag{1209.1}
+$$
+
+The maximum is attained. At any optimal primal–dual pair,
+$C_k$ is supported on the top eigenspace of
+$\mathcal E_J(p_kH_0+r_kH_1)$ for every $k$.
+If $\delta>d$, both witnesses are nonzero and rank one. More precisely,
+
+$$
+H_0=a\Pi_\psi,\qquad
+\mathcal E_J(H_1)=b\Pi_w+c\Pi_O,
+\quad a,b,c>0,\quad a+b+c=1,
+\tag{1209.2}
+$$
+
+where $\psi,w\in\operatorname{span}\{E,F\}$ are unit vectors, while
+$H_1$ itself is rank one and has nonzero even–odd coherence.
+For $\nu>0$, put
+
+$$
+\ell_k=p_k/r_k=q^{-1}\left(\frac\nu{\nu+\lambda}\right)^k,
+\quad A=a\Pi_\psi,\quad B=b\Pi_w,\quad
+\Gamma(\ell)=\lambda_{\max}(B+\ell A).
+\tag{1209.3}
+$$
+
+The maximizing preparation spaces are exactly those determined by
+comparing the even eigenvalue $\Gamma(\ell_k)$ with the odd eigenvalue
+$c$; equality retains the full tied eigenspace.
+
+Proof. For any density $C$ and pure $\Pi_z$, the residual is nonpositive
+on $z^\perp$. Thus it has at most one positive eigenvalue and
+$\|\Pi_z-C\|_1=2\lambda_{\max}(\Pi_z-C)$, including zero residual.
+The primal half-value is consequently the minimum $s$ with
+$\Pi_P-\sum p_kC_k\preceq sI$ and
+$\Pi_{Q_+}-\sum r_kC_k\preceq sI$, over parity-invariant densities.
+The third inequality follows by $J$ conjugation.
+
+The product of the preparation state spaces is compact. Both mixtures
+converge uniformly in the preparations because the probability tails
+vanish. The witness domain in (1209.1) is compact convex, and the paired
+payoff is continuous and affine in each variable. Compact convex
+minimax and the density support function give (1209.1), with attainment
+on both sides. Equality forces each nonnegative countwise support
+deficit to vanish, proving the top-eigenspace assertion. Importantly,
+only the decoder-dependent term is pinched: the target pairing uses
+the full $H_1$. Replacing it by $\mathcal E_J(H_1)$ would discard the
+$Q_+$ even–odd term and would not give this dual.
+
+If $H_1=0$, the constant preparation $\Pi_P$ bounds the dual by zero.
+If $H_0=0$, the constant preparation $W$ bounds it by $d/2$.
+Above $d$ neither witness vanishes. Complementary slackness supports
+each $H_i$ on the $s=\delta/2>0$ eigenspace of its corresponding
+pure-state residual. That positive eigenspace is one dimensional,
+so both witnesses have rank one. The source residual's odd block is
+nonpositive, hence its positive eigenvector $\psi$ is even.
+For the recovery residual, an entirely even positive eigenvector
+$\chi$ would have $\langle Q_+,\chi\rangle=0$ by its odd eigen-equation,
+and then nonpositive residual expectation. An entirely odd vector
+is excluded by the even eigen-equation in the same way.
+This proves (1209.2); the block spectrum gives (1209.3).
+$\square$
+

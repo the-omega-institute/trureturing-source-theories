@@ -1,0 +1,6 @@
+## 1213. Four real parameters and a certified positive-opening coarsening loss
+
+Keep exactly the fixed known parameters, full norm, targets and actual
+labels of (1208.1)–(1208.2). The following parametrizes the same dual;
+it does not supply a second proof of Theorem 1209.1.
+

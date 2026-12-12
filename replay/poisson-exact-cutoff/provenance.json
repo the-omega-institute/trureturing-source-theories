@@ -1,0 +1,100 @@
+{
+  "theory_pin": "00bb34842134603e1af7f818fe50d52e4878fc91",
+  "source_id": "ordinary-petz-marginal-noise-and-boundary-testing-continuation-xxiii",
+  "source_path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_XXIII.md",
+  "inputs": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-wu-statistical/poisson-finite-tail-dual-proof.txt",
+      "bytes": 9890,
+      "sha256": "ea8ca439181ba7fe2abde01ed13a52f3cd723b4c2a5814ed65f9a923ad9797e6"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-wu-statistical/poisson-explicit-exact-cutoff.txt",
+      "bytes": 3562,
+      "sha256": "2689dfaed56b0da141a052786d9c3653dfb043cfabe8e4ed7bf8770688de35c6"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-wu-statistical/poisson-tie-tail-constant.txt",
+      "bytes": 2033,
+      "sha256": "2ae1d3f1fee0363b0cb9ced72dba820202264ee31a76021c01517a966f8fdbc9"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-wu-statistical/poisson-constant-trial-simplification.txt",
+      "bytes": 1181,
+      "sha256": "643a7aa641a3d1ef97a596b119f6a3754a8461378bb15fcf9ebbef1f3b909199"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-wu-statistical/poisson-exact-cutoff-prep/append.txt",
+      "bytes": 15641,
+      "sha256": "3be66feaba11319a697ba8de063301ef0d012035807897f0533590f8303e3ebf"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-wu-statistical/poisson-exact-cutoff-prep/verify.py",
+      "bytes": 7413,
+      "sha256": "114a8a5c518c4fe905c46286f5d720d53e8360b7af71fef458e9bb7697c641d5"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-wu-statistical/poisson-exact-cutoff-prep/verification.json",
+      "bytes": 6967,
+      "sha256": "94361359456230688f090efca2994bd196f9114a5bf3576a60da6cb8e8ffb0ea"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-wu-statistical/poisson-exact-cutoff-prep/requests-1285-supplement.txt",
+      "bytes": 5513,
+      "sha256": "0727308c5cca0edb96d626e82dddb50992011e6ceb849b24187838bd5b940bcd"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-wu-statistical/poisson-finite-tail-audit/result.json",
+      "bytes": 6317,
+      "sha256": "78d9de28ab463c0409b0b26d0c4b531fd83a44038a9d4671beb7ae51db3c2cc5"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-wu-statistical/poisson-explicit-cutoff-audit/review.txt",
+      "bytes": 14612,
+      "sha256": "2e17b33f550575b9b1628163075d874b459f6222fe0a6b162a6663f8fa91e50e"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-wu-statistical/poisson-separation-audit/audit.txt",
+      "bytes": 21824,
+      "sha256": "16267ef99b5961d31a5c29d30dd3447e2a17af61fd74284f39426cba2f2a1791"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-wu-statistical/ternary-reverse/exact-poisson-research/proof.txt",
+      "bytes": 18663,
+      "sha256": "f1cadd37cd83700a48a4850251b6d30c83c929920ce12ab9fb06f7e0d632da16"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-wu-statistical/ternary-reverse/exact-poisson-research/certificate.json",
+      "bytes": 4308,
+      "sha256": "8aa7e9003a248e9c1bc22285a04c704524b22cda7a3129231afaeb7d1f173cc0"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-wu-statistical/ternary-reverse/exact-poisson-research/verify_certificate.py",
+      "bytes": 6329,
+      "sha256": "29d7a2124a2bc16451bdd81a7a758b9ed624edf9fb42dcda5ba023076bd7a3d8"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-wu-statistical/ternary-reverse/exact-poisson-research/verification.json",
+      "bytes": 3002,
+      "sha256": "c3f9420fa761aa9fc2d4546590d2f4dc536631e149147654a4daf75c9d17633d"
+    }
+  ],
+  "published_reviews": {
+    "base-audit.json": "base finite-tail theorem; later strengthening reviewed separately",
+    "cutoff-review.txt": "terminal APPROVE, prescribed exact cutoff and tied conditional replacement",
+    "separation-review.txt": "terminal APPROVE, four-parameter formula and exact zero/positive separation"
+  },
+  "exact_poisson_files_unchanged": [
+    "proof.txt",
+    "certificate.json",
+    "verify_certificate.py",
+    "verification.json"
+  ],
+  "cutoff_verifier": "The exact arithmetic block of the supplied verify.py is retained; host-specific Git/source receipts are recorded here, not required to replay arithmetic.",
+  "attribution": "Repo-derived. Shared same-turn dual/rank derivations overlap; no priority assigned. Physical model and two-way limit remain main 28 and I 121–125; II 140–141, IX 757–761 and XXII 1194–1198 retain their distinct scopes.",
+  "replay": [
+    "python3 -B replay/poisson-exact-cutoff/verify_cutoff.py",
+    "python3 -B replay/poisson-exact-cutoff/exact-poisson/verify_certificate.py"
+  ],
+  "scope": "Ordinary mathematics and exact rational certificate; no Lean/kernel or frozen coverage; fixed known finite parameters."
+}

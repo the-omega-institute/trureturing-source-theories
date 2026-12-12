@@ -1,0 +1,115 @@
+**theorem 1213.2 (Exact count-zero/positive separation).** At
+$\lambda=\nu=2\log2$, let $\delta_{\rm full}$ be (1208.2) and
+$\delta_{\rm merge}$ the optimum when the only observed record is
+$K=0$ versus $K>0$. Then
+
+$$
+\begin{aligned}
+0.9683054805&\le\delta_{\rm full}\le0.9683054812,\\
+0.9713016958&\le\delta_{\rm merge}\le0.9713016965,\\
+\delta_{\rm merge}-\delta_{\rm full}
+&\ge\frac{14981073}{5000000000}=0.0029962146,\\
+\delta_{\rm full}-\frac{\sqrt{15}}4&>0.0000596439.
+\tag{1213.2}
+\end{aligned}
+$$
+
+The maximum pairwise deficiency is exactly $d=\sqrt{15}/4$.
+Both value intervals have width $7/10^{10}$. These are exact rational
+enclosures of the original infinite Poisson optimum and of its stated
+two-outcome coarsening, over all common quantum decoders.
+
+Proof. Write $L=\log2$. Here $q=1/2$, $u=5/8$, $v=3/8$, $h=4/5$,
+and the target projectors in the ordered basis $E,F,O$ are
+
+$$
+\Pi_P=\begin{pmatrix}4/5&2/5&0\\2/5&1/5&0\\0&0&0\end{pmatrix},
+\quad
+\Pi_{Q_+}=\begin{pmatrix}5/8&0&\sqrt{15}/8\\0&0&0\\
+\sqrt{15}/8&0&3/8\end{pmatrix},\quad
+\Pi_{Q_-}=J\Pi_{Q_+}J.
+\tag{1213.3}
+$$
+
+The source and recovery means are $L,2L$, respectively, with
+$(p_0,p_1,p_2)=(1/2,L/2,L^2/4)$ and
+$(r_0,r_1,r_2)=(1/4,L/2,L^2/2)$; the tails are their exact
+complements to one. The merged laws are exactly $(1/2,1/2)$ and
+$(1/4,3/4)$, with the latter law on BOTH recovery labels.
+
+The complete finite rational witness is
+`replay/poisson-exact-cutoff/exact-poisson/certificate.json`.
+Its full primal prepares the supplied densities $A_0,A_1,A_2$ and
+$\Pi_O$ at every $k\ge3$; the merged primal uses its two supplied
+densities. Its duals are rational $X,Y\succeq0$ with
+$\operatorname{Tr}(X+Y)=2$, $X$ even, and $B=\mathcal E_J(Y)$.
+The full support caps obey
+
+$$
+c_jI-\ell_jX-B\succeq0\quad(j=0,1,2),\qquad
+c_TI-X/4-B\succeq0,\qquad c_T=B_{OO},
+\tag{1213.4}
+$$
+
+where $(\ell_0,\ell_1,\ell_2)=(2,1,1/2)$ and
+$\ell_k=2^{1-k}\le1/4$ for every $k\ge3$.
+Thus the last cap holds at every tail count by adding
+$(1/4-\ell_k)X\succeq0$, and is attained on $O$. The full
+all-decoder lower bound is consequently
+$\operatorname{Tr}(X\Pi_P)+\operatorname{Tr}(Y\Pi_{Q_+})
+-\sum_{j=0}^2r_jc_j-r_{\ge3}c_T$.
+The merged dual uses the two ratios $2,2/3$. These are feasible
+witnesses in twice (1209.1); neither dual target is parity-pinched.
+The infinite-tail converse does not presume a constant-tail optimizer.
+
+Run `python3 -B replay/poisson-exact-cutoff/exact-poisson/verify_certificate.py`
+from the repository root. The unchanged standard-library verifier
+checks all 140 nonempty principal minors of 20 symmetric matrices,
+exact density and dual normalizations, and all support caps. Its 208
+checks use the positive 80-term series
+$L=2\sum_{n\ge0}3^{-2n-1}/(2n+1)$ with remainder bounded by
+$2\,3^{-161}/(161(1-1/9))$, and an integer-square-root bracket
+for $\sqrt{15}$ at denominator $10^{60}$. It checks the nominal
+primal residuals exactly and bounds their true coefficient/target
+perturbations by $10^{-30}$ in operator norm. Adding this to each
+supplied $s$ gives the rigorous full-norm upper bound $2(s+10^{-30})$.
+Outward rational rounding gives precisely the two intervals in
+(1213.2); subtracting their endpoints gives the displayed gap.
+
+The recovered pair's identical law gives exact deficiency $d$, while
+each source/recovery pair has the constant midpoint upper bound
+$\sqrt{1-q}=1/\sqrt2<d$. The full certified lower endpoint squared
+exceeds $15/16$; subtracting the upper $\sqrt{15}/4$ bracket gives
+the stated strict excess. Independently, the exact floor test has
+boundary count 2 and power $11/16+L/4$, strictly below
+$d(2-d)/(2d-4/5)$; the verifier certifies this inequality too.
+Thus the full observation itself is above its pair floor.
+The source and both actual joint physical returns retain the fixed-
+parameter asymptotic interpretation of Corollary 1211.2. For the
+zero/positive record, convergence of the two physical zero-count
+probabilities gives the same coarsened limiting experiment.
+$\square$
+
+This fixture has $\nu=2\log2$, distinct from the $\nu=4$ example
+of §1211 and from the faithful finite-$N$ certificate in XXII.
+Its full witness uses an odd tail starting at 3; the nonzero-width
+enclosures alone do not assert $\delta_{\rm full}=\delta_3$.
+The prescribed exact finite equality at every parameter remains
+Theorem 1210.1, including its tied branch and $\nu=0$ endpoint.
+
+The supplied `ternary-reverse/exact-poisson-research/proof.txt` owns
+this explicit parametrization and separation certificate;
+`poisson-separation-audit/audit.txt` records terminal independent
+APPROVE, including independent rational replay (259 checks, 161
+principal minors). The shared dual/rank arguments overlap the
+same-turn finite-cutoff derivation; no priority between them is
+assigned. The full research proof, exact certificate, unchanged
+verifier and exact output are preserved in the portable `exact-poisson/`
+packet above. `replay/poisson-exact-cutoff/provenance.json` records
+the exact supplied input hashes and reviews. These are repo-derived
+ordinary mathematical results. All original physical assumptions,
+both phase targets and source attributions remain in force; no
+finite-$N$ equality/rate, unknown-parameter simulator, simultaneous
+unbounded-opening theorem, Lean acceptance or unrestricted ordinary
+$C(2)=6$ claim is added.
+

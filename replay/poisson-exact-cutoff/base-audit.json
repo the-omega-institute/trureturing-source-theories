@@ -1,0 +1,84 @@
+{
+  "conclusion": {
+    "verdict": "approve",
+    "summary": "No substantive mathematical gap found in the fixed-known-parameter limiting theorem. Exact pure-residual LMIs, attained minimax dual, above-floor rank-one witnesses, strict all-even exclusion, degenerate moment/ROC tail replacement, finite-tail existence, quantitative approximation, and the q=1/2, nu=4 above-floor certificate pass independent review.",
+    "theory_pin": "00bb34842134603e1af7f818fe50d52e4878fc91",
+    "reviewed_input": {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/dec12-wu-statistical/poisson-finite-tail-dual-proof.txt",
+      "sha256": "ea8ca439181ba7fe2abde01ed13a52f3cd723b4c2a5814ed65f9a923ad9797e6",
+      "bytes": 9890
+    },
+    "blocking_gaps": [],
+    "verified_components": [
+      {
+        "topic": "Physical experiment and citations",
+        "status": "pass",
+        "detail": "Exact physical source/reference/ordinary-return formulas match main §28 and I §121. Joint targets are the stated pure qutrits and observed laws are Poi(nu/2), Poi((nu+lambda)/2), Poi((nu+lambda)/2). Full trace norm and the single common reverse are preserved. IX §§757–761 and XXII §§1194–1198 are correctly scoped; II §§140–143 are additional relevant finite-copy antecedents."
+      },
+      {
+        "topic": "Two residual LMIs and duality",
+        "status": "pass",
+        "detail": "A pure projector minus a density has at most one positive eigenvalue and trace zero. Product compactness, uniform summability and continuous affine minimax give the exact attained dual with parity-compressed support functions."
+      },
+      {
+        "topic": "Rank-one optimal witnesses",
+        "status": "pass",
+        "detail": "Above d both weights are positive, and complementarity supports each on a simple positive residual eigenspace. H0 is even; H1 has nonzero even and odd components."
+      },
+      {
+        "topic": "Strict all-even bound",
+        "status": "pass",
+        "detail": "Even-only recovered output costs at least 2 sqrt(v). The three constant-decoder constructions prove delta<2 sqrt(v) on all 0<q<1; their radical and rational inequalities check."
+      },
+      {
+        "topic": "Persistent ties and finite tail",
+        "status": "pass",
+        "detail": "Strict c>b forces an odd-state plateau conditional on the optimizer. If c=b, witness directions are orthogonal, and two scalar tail moments are preserved by mixing finite-boundary lower- and upper-count ROC tests; this supplies an exactly optimal constant-tail replacement."
+      },
+      {
+        "topic": "Boundary cases and approximation",
+        "status": "pass",
+        "detail": "The cited floor threshold covers delta=d at nu>0; all positive counts merge exactly at nu=0. The stated factorial tail enclosure is correct; merged optima decrease to delta and are eventually equal to delta."
+      },
+      {
+        "topic": "q=1/2, nu=4 certificate",
+        "status": "pass",
+        "detail": "Affinity bounds give TV<1/4, so the optimal level-5/8 p mass is <7/8. The decreasing floor source error obeys f(7/8)=1/8+sqrt(229/320)>sqrt(15)/4, exactly equivalent to sqrt(15)>19/5. The attained floor criterion yields strict delta>d. The floor-sheet margin is not a computed lower bound on delta-d."
+      }
+    ],
+    "cutoff_scope": {
+      "exact_plateau": "Existence for each fixed parameter pair; no a priori uniform exact cutoff is claimed or proved.",
+      "strict_gap_threshold": "Conditional on an unknown optimizing witness: a ell_m<c-b.",
+      "degenerate_threshold": "Final finite cutoff may depend on the optimal tail moments and the two ROC boundaries.",
+      "accuracy_cutoff": "Explicit factorial tail bounds select an approximation cutoff without identifying an exact plateau."
+    },
+    "stronger_certified_result": {
+      "status": "proved in audit, without editing the submitted proof",
+      "definitions": "P_m=sum_{k>=m}p_k; R_m=sum_{k>=m}r_k.",
+      "bound": "0 <= delta_m-delta <= sum_{k>=m}|R_m p_k-P_m r_k|/(P_m+R_m) <= 2 P_m R_m/(P_m+R_m) <= 2 P_m <= 2 (nu/2)^m/m! for m>=1.",
+      "construction": "For any full decoder use pooled tail density C=(sum_tail p_k A_k+sum_tail r_k A_k)/(P_m+R_m); source and recovery mixtures change by opposite matrices. Trace-norm triangle inequality bounds both error increases simultaneously.",
+      "example": "At nu=4, m=20 gives coarsening error <=8/9280784638125<9e-13. This excludes finite-SDP solver/coefficient errors, which must be separately certified.",
+      "uniformity": "Quantitative approximation only; no uniform exact plateau claim."
+    },
+    "nonblocking_publication_clarifications": [
+      "Express physical transfer as delta_N -> delta and decoder error <= limiting bound+o(1) along the specified fixed-parameter sequences.",
+      "Clarify that the exact plateau cutoff remains existential, including that the strict-gap geometric threshold depends on an unknown maximizing witness.",
+      "When presenting executable numerical certification, specify computably represented parameters and account for finite-SDP arithmetic and feasibility errors.",
+      "If describing the preceding finite-copy frontier, also cite II Proposition 140.1 and Theorem 141.1."
+    ],
+    "evidence": {
+      "audit": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/rh-dec12-poisson-finite-tail-audit-01a1da1d/attempt-1/audit.txt",
+      "source_receipts": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/rh-dec12-poisson-finite-tail-audit-01a1da1d/attempt-1/source-receipts.json",
+      "arithmetic_verification": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/rh-dec12-poisson-finite-tail-audit-01a1da1d/attempt-1/arithmetic-verification.json"
+    },
+    "execution_constraints": {
+      "repository_edits": false,
+      "builds": false,
+      "worktrees_created": false,
+      "remote_posts": false,
+      "delegation": false,
+      "cleanup": "No disposable worktree/build/download tree created. Only requested audit evidence and runner artifacts retained in the designated attempt directory."
+    }
+  },
+  "log_ref": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/rh-dec12-poisson-finite-tail-audit-01a1da1d/attempt-1/audit.txt"
+}

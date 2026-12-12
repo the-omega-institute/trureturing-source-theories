@@ -1,0 +1,41 @@
+**proposition 1213.1 (Compact four-real-parameter value).** Put
+$\beta=2-\alpha$, let $\xi\in S^1\subset\operatorname{span}\{E,F\}$
+and $z=(z_e,z_o)\in S^2\subset\mathbb R^3$, and define
+
+$$
+\begin{gathered}
+e(\ell)=\frac{\alpha\ell+\beta\|z_e\|^2+
+\sqrt{(\alpha\ell-\beta\|z_e\|^2)^2+
+4\alpha\beta\ell(\xi\mathbin{\cdot}z_e)^2}}2,\qquad
+c=\beta z_o^2,\\
+\delta=\max_{\substack{0\le\alpha\le2\\\xi\in S^1,\ z\in S^2}}
+\left\{\alpha|\langle P,\xi\rangle|^2+
+\beta|\langle Q_+,z\rangle|^2-
+\sum_{k\ge0}r_k\max\{c,e(\ell_k)\}\right\},\qquad
+\ell_k=p_k/r_k.
+\tag{1213.1}
+\end{gathered}
+$$
+
+Here the overlaps use the vectors in (1208.1). For $\nu>0$ the
+likelihood ratios are (1209.3); at $\nu=0$ they are
+$\ell_0=q^{-1}$ and $\ell_k=0$ for $k>0$, so the sum has just two
+aggregated terms. The four real parameters are $\alpha$, one circle
+angle and two sphere angles. The maximum is attained.
+
+Proof. Since $\delta\ge d>0$, at every optimal primal–dual pair
+each nonzero witness is supported on the one-dimensional positive
+eigenspace of its pure-target residual, by the same slackness argument
+as in Theorem 1209.1. This argument also holds at $\delta=d$;
+zero witnesses are allowed. The source eigenvector is even. Real
+preparations permit real witnesses by conjugation averaging. Thus an
+optimal pair has $2H_0=\alpha\Pi_\xi$,
+$2H_1=\beta\Pi_z$, with an arbitrary unit vector assigned to a zero
+multiplier. Every such pair is dual feasible. The even top eigenvalue
+of $\alpha\ell\Pi_\xi+\beta|z_e\rangle\langle z_e|$ is the
+displayed $e(\ell)$; its odd competitor is $c$. Substitution in
+(1209.1), retaining the full target pairing with $z$, proves (1213.1).
+Compactness and uniform probability-tail convergence give attainment.
+This is an exact value reduction, with no elementary closed-form or
+unique-optimizer assertion. $\square$
+

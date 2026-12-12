@@ -1,0 +1,80 @@
+**theorem 1210.1 (A priori exact cutoff for all fixed parameters).**
+If $\nu>0$, every integer $m\ge1$ satisfying
+
+$$
+R_m<\min\{\eta,v\}
+\tag{1210.2}
+$$
+
+obeys $\delta_m=\delta$. In particular one may prescribe, before
+optimizing any preparation or dual witness,
+
+$$
+m=\min\left\{n\ge1:
+\frac{((\nu+\lambda)/2)^n}{n!}<\min\{\eta,v\}\right\}.
+\tag{1210.3}
+$$
+
+The set is nonempty. At $\nu=0$ take $m=1$, with no tail condition.
+Thus the entire limiting optimum, including the above-floor region,
+equals a finite SDP with a parameter-prescribed exact cutoff.
+
+Proof. Composition with count coarsening always gives $\delta_m\ge\delta$.
+First suppose $\nu>0$ and $\delta=d$. By I Proposition 122.2 an
+optimal floor decoder is a randomized lower-tail test at $r$-level $u$,
+preparing $f_k\Pi_E+(1-f_k)\Pi_O$. Since
+$\sum_{k<m}r_k=1-R_m>1-v=u$, its boundary lies below $m$.
+Its entire tail already prepares $\Pi_O$.
+
+Suppose instead $\delta>d$, and choose an optimal pair from Theorem
+1209.1. Proposition 1208.1 and $R_m<\eta$ imply that some $k_0<m$
+has a positive odd preparation weight. Complementarity gives
+$\Gamma(\ell_{k_0})\le c$, and hence $c\ge b$.
+If $c>b$, then $\Gamma(\ell_k)<c$ for every $k\ge m$.
+Indeed, otherwise a top even vector $x$ at $\ell_k<\ell_{k_0}$
+would have $\langle x,Ax\rangle>0$, since its $B$ expectation is at
+most $b<c$. Its Rayleigh quotient at $\ell_{k_0}$ would exceed $c$,
+a contradiction. Thus every such $C_k$ is exactly $\Pi_O$.
+
+If $c=b$, the Rayleigh quotient at $w$ gives
+$b+\ell_{k_0}a|\langle w,\psi\rangle|^2\le b$.
+Therefore $w\perp\psi$, and $a\ell_{k_0}\le b$.
+Strict likelihood ordering implies $a\ell_k<b$ for $k\ge m$,
+so every tail preparation has the form
+$f_k\Pi_w+(1-f_k)\Pi_O$.
+Replace the whole tail by
+
+$$
+C_\infty=\bar f\Pi_w+(1-\bar f)\Pi_O,
+\qquad \bar f=R_m^{-1}\sum_{k\ge m}r_kf_k.
+\tag{1210.4}
+$$
+
+This preserves the recovery mixture exactly. The change in the source
+mixture is a scalar multiple of $\Pi_w-\Pi_O$, which annihilates
+$\psi$. Its positive residual eigenpair $(\psi,\delta/2)$ is therefore
+preserved. The new residual is still a pure projector minus a density;
+it has at most one positive eigenvalue and trace zero, so its full
+error is still exactly $\delta$. This treats persistent ties without
+requiring preservation of a second tail moment. All earlier ties were
+retained in the finite optimization. For this dual, the infinite tail
+support sum also equals $cR_m$: each tail matrix is bounded by
+$cr_kI$ and has that odd eigenvalue, and the same holds after summing.
+
+For $\nu=0$, the source count is zero almost surely. Replacing all
+positive-count preparations by their conditional $r$ average preserves
+both decoded mixtures, for every decoder. Equivalently the two-outcome
+laws are $(1,0)$ and $(q,1-q)$, the endpoint of IX §§757–761.
+Finally, for $K\sim\operatorname{Poi}(\mu)$, $\mu=(\nu+\lambda)/2$,
+$\Pr(K\ge m)\le\mathbb E(K)_m/m!=\mu^m/m!$.
+The latter tends to zero, proving (1210.3) and termination.
+$\square$
+
+For a smaller exploratory cutoff $n\ge1$, a concise certified enclosure
+is $0\le\delta_n-\delta\le2R_n\le2\mu^n/n!$:
+replace any optimal tail by a fixed density and use the triangle
+inequality; $P_n\le R_n$ by independent Poisson addition.
+This bound controls coarsening only. Numerical SDP certificates must
+also enclose coefficient and feasibility errors; computable parameter
+representations and outward bounds can certify a strict cutoff test.
+

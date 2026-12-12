@@ -1,0 +1,23 @@
+## 1210. A prescribed exact finite SDP, including every tail tie
+
+For $m\ge1$, set $P_m=\sum_{k\ge m}p_k$, $R_m=\sum_{k\ge m}r_k$.
+Let $\bar p=(p_0,\ldots,p_{m-1},P_m)$ and
+$\bar r=(r_0,\ldots,r_{m-1},R_m)$, with final index $\infty$.
+With real symmetric $3\times3$ preparation variables and $s\in\mathbb R$,
+define the attained finite SDP
+
+$$
+\begin{aligned}
+\delta_m=\min\ &2s,\\
+C_j&\succeq0,\quad\operatorname{Tr}C_j=1,\quad JC_jJ=C_j
+\quad(j=0,\ldots,m-1,\infty),\\
+\Pi_P-\sum_j\bar p_jC_j&\preceq sI_3,\qquad
+\Pi_{Q_+}-\sum_j\bar r_jC_j\preceq sI_3.
+\tag{1210.1}
+\end{aligned}
+$$
+
+This is the exact restriction to a single preparation at every count
+$k\ge m$, with unrestricted density outputs within the displayed
+symmetry reduction.
+

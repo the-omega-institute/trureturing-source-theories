@@ -1,0 +1,23 @@
+**corollary 1211.2 (Asymptotically optimal common physical reverse).**
+In the faithful experiment (121.1), with actual encoder
+$T=\operatorname{Tr}_E$, actual ordinary-Petz targets
+$A_{N,0}=\rho^{\otimes N}$, $A_{N,\pm}=(Y^{(\pm)})^{\otimes N}$,
+and sequences $N\Delta\to\lambda$, $N(1-b)\to\nu$,
+the physical full-norm reverse deficiency satisfies
+$\delta_N\to\delta=\delta_m$. An optimizer of (1210.1) gives one
+label-independent joint-output CPTP inverse with maximum error
+$\delta+o(1)$.
+
+Proof. Compose the retained-to-Poisson channel of I Theorem 121.1,
+the finite count coarsening, the optimal qutrit preparation, and that
+theorem's qutrit-to-physical-joint inverse channel. The latter restores
+the joint spin blocks, multiplicities and flags; it is the joint inverse,
+not a preparation of retained marginals alone. Contractivity bounds the
+physical error by $\delta$ plus the two vanishing comparison errors.
+Conversely, compose any physical inverse with the Poisson-to-retained
+and physical-joint-to-qutrit channels of §121. This gives
+$\delta\le\delta_N+o(1)$, proving convergence and optimality.
+All maps may depend on the fixed known parameters and sequence, never
+on the label. The two returned labels still share one retained law.
+$\square$
+
