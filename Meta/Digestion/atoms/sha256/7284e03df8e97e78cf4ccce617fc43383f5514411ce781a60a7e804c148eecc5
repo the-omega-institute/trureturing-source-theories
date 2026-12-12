@@ -1,0 +1,130 @@
+**theorem 1282.1 (noncontained environmental support).** Fix the two Gibbs sectors of §1280 with $v_0>v_1$. Perturb the cross block by $sC$, $s\downarrow0$. If the winning environmental support is not contained in the other sector, then the optimum increases by $s^2\langle C,M^{-1}C\rangle/(2\log(1/s))+o(s^2/\log(1/s))$, with $M$ the explicit positive quadratic form below. The retained output is the actual partial trace on arbitrary overlapping environmental supports.
+
+Proof. The joint and retained coherence entropies give the same logarithmic scale. Their difference has the positive metric below, and a physical joint rotation attains its optimized coefficient.
+
+```text
+Sharp logarithmic response when the winning environmental support
+has a component outside the other sector
+
+In the supported split of petz/proof.txt fix the two sector fields
+K_0,K_1 with Gibbs states g_0,g_1 and v_0>v_1. The ambient retained
+partial trace sends an off-diagonal block Z:E_1 -> E_0 to
+ell(Z)=Tr_E Z, with the block extended by zero to the ambient E.
+For a fixed matrix C:E_1 -> E_0, perturb the diagonal field by
+off-diagonal blocks sC and sC*, s>0, and let V(s) maximize
+    Tr x K(s)+S(x)-S(Tx)
+over physical supported densities. Let R:E_1 -> E_0 be the
+compression of the ambient identity so ell(Z)=Tr R*Z. Assume
+a=Tr_E g_0 Pi_(E_1)<1, equivalently E_0 is not contained in E_1.
+Define the positive definite quadratic form and its operator
+    M[Z]=Tr Z* g_0^(-1) Z-|ell(Z)|^2 = <Z,M Z>_HS.
+Then
+    V(s)=v_0 + s^2/(2 log(1/s)) <C,M^(-1) C>_HS
+                  + o(s^2/log(1/s)).                              (1)
+The coefficient is explicitly
+    <C,M^(-1) C>_HS =
+      Tr g_0 C C* + |Tr R* g_0 C|^2/(1-a).                         (2)
+This is a fixed-field asymptotic on the full supported state space.
+For orthogonal E_0,E_1 its coefficient is Tr g_0 CC*.
+
+Proof. At s=0, the minimizing relative entropy within each sector
+and the positive pressure gap show that the unique maximizing
+source is g_0 direct sum 0. This follows by dephasing as in the
+exact reducing case of Theory XXIV §1278. For a maximizing
+source x_s at s>0, write A and B for its diagonal blocks,
+Z for its cross block and p=Tr A, q=Tr B=1-p. The crude block
+bound used in petz/proof.txt gives
+    V(s)<=v_0-q(v_0-v_1)+2s||C|| sqrt(pq).
+Since V(s)>=v_0, every maximizing source has q<=C_0 s^2.
+Also A converges to g_0 along all such maximizers, by compactness,
+uniform convergence of the objectives, and uniqueness at s=0.
+In particular the eigenvalues of A are bounded below eventually.
+If q=0 there is no increase, so consider only q>0.
+
+Let x_d=A direct sum B and P=Tx. The exact dephasing decomposition is
+    F_s(x)= F_0(x_d)+2s Re Tr C*Z
+               -[D(x||x_d)-D(P||P_d)],
+where P_d=diag(p,q). We bound the bracket as q tends to zero:
+    D(x||x_d)-D(P||P_d)
+          >= log(1/q) [M[Z]-o(1)||Z||_2^2]                         (3)
+uniformly for these maximizing states. To verify the joint term,
+write J_Z for the Hermitian off-diagonal matrix with entries Z,Z*.
+For faithful x, the relative entropy D(x||x_d) is the second-order
+integral of the entropy Hessian along x_theta=x_d+theta J_Z,
+0<=theta<=1, since the first derivative of Tr x log x at x_d
+vanishes on J_Z. For positive alpha, positivity of x and
+Cauchy–Schwarz on the blocks give
+    x_theta <= diag((1+alpha)A,(1+1/alpha)B)
+             <= diag((1+alpha)A,b_q I),    b_q=(1+1/alpha)q.
+The Hessian in a Hermitian direction X is
+    H_L(X)=int_0^infinity Tr X(L+rI)^(-1)X(L+rI)^(-1) dr.
+It decreases when positive L increases in operator order:
+for 0<U<=V, the difference Tr XVXV-Tr XUXU equals
+Tr X(V-U)XV+Tr XUX(V-U), both nonnegative. Use inverse
+order for each resolvent. In an eigenbasis of A, the Hessian
+of the displayed block bound in direction J_Z is
+    2 sum_(i,j) [(log((1+alpha)a_i)-log b_q)
+                       /((1+alpha)a_i-b_q)] |Z_ij|^2.
+Choose alpha=1/sqrt(log(1/q)). Uniformly for A near g_0 this is
+at least 2 log(1/q) [Tr Z*A^(-1)Z-o(1)||Z||_2^2].
+Integrating with weight 1-theta yields the bound with no factor
+two. Singular x follows by replacing it by a positive mixture
+with A direct sum qg_1, then taking the weight to zero at fixed
+p,q,A. The entropy D(x||x_d)=S(x_d)-S(x) is continuous here.
+
+For the retained term put z=ell(Z) and j=q-lambda_min(P).
+Since q<1/2 eventually, 0<=j<=min(q,|z|^2/(p-q)) by the
+2x2 eigenvalue formula. The binary entropy difference is
+    D(P||P_d)=H(q)-H(q-j) <= j[log(1/q)+1].
+Indeed H'(u)=log((1-u)/u)<=-log u, and
+int_(q-j)^q -log u du <= j log(1/q)+j, even for j=q.
+Since (p-q)^(-1)=1+O(q), this gives the stated subtraction
+|ell(Z)|^2 log(1/q) up to o(log(1/q))||Z||_2^2. The joint
+estimate and A->g_0 prove (3).
+
+Weighted Hilbert–Schmidt Cauchy–Schwarz gives
+    |ell(Z)|^2 <= a Tr Z* g_0^(-1) Z,   a=Tr R*g_0 R<1.
+Thus M is positive definite. Equation (2) follows by inverting
+the rank-one subtraction from the left multiplication operator
+Z -> g_0^(-1)Z. In (3) the lower bound can consequently be
+written as (1-o(1)) log(1/q) M[Z]. Also F_0(x_d)<=v_0 and
+log(1/q)>=2 log(1/s)-O(1). Completing the square in Z gives
+    V(s)-v_0 <= s^2 <C,M^(-1)C>_HS/(2 log(1/s)) (1+o(1)).
+This remains true when q=0.
+
+For a matching trial let Z_*=M^(-1)C, B_*=g_0^(-1)Z_*, and
+h=s/(2 log(1/s)). For C!=0 rotate the winning sector state by
+    U_h=exp h [ 0     -B_*
+                B_*^*   0 ],
+    x_h=U_h (g_0 direct sum 0) U_h*.
+Its cross block is hZ_*+O(h^3), its lower population is
+h^2 Tr Z_*^*g_0^(-1)Z_*+O(h^4), and its diagonal expected
+field changes by O(h^2). Joint entropy is preserved. The actual
+retained small eigenvalue equals h^2 M[Z_*]+O(h^4) by its two
+entries and the determinant, and M[Z_*]>0. Thus retained entropy
+is 2 log(1/s) h^2 M[Z_*]+o(s^2/log(1/s)). The exact expected
+cross field is 2sh Re Tr C*Z_*+O(sh^3). Substituting h and
+M[Z_*]=Re Tr C*Z_* gives the matching coefficient in (1).
+When C=0 the original block maximum is unchanged.
+
+Physical example. Take orthogonal E_0,E_1, faithful densities tau_i
+on those sectors, sigma=q_0 tau_0 direct sum q_1 tau_1, positive
+q_i, and fixed 0<t<=2/3. In a two-dimensional E_0 take tau_0=I/2
+and D=diag(d,-d) with 0<d<1. Take W_s=diag(D,0)+(s/t)J_C, with
+J_C the Hermitian cross-block field of C. This is a Hermitian
+contraction for small s. T kills cross blocks and R_sigma* W_s=0
+by the zero sector means. The original ordinary-Petz tilted
+generator has K_0=log tau_0+tD, K_1=log tau_1 and cross sC.
+Its v_0=log cosh(td)>v_1=0, and every asymptotic uses actual
+joint states on the physical support.
+
+Consequence and remaining case. The response can have the sharp
+scale s^2/log(1/s) when the winning Gibbs state has mass outside
+the opposing sector. If E_0 is contained in E_1, the quadratic
+form in (3) has a null direction Z=g_0 R. Formula (1) is asserted
+only for the strictly positive form. The general faithful
+coefficient-six bound and same-input compression remain open.
+```
+
+$\square$
+

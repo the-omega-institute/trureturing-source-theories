@@ -1456,3 +1456,349 @@ Author proof SHA-256 `988e91fcdb4e38f1df9c6229225b4bba58142d3272fbb4d1d1234aa551
 Independent audit SHA-256 `d8d841e7ba9ea3abfd608fa6a323f4a5774df1fd4cb6d419997440d74bf10596`.
 
 ## 追加锚（本行以下为增补区）
+
+## 1282. Logarithmic pressure response across an imperfect environmental overlap
+
+**theorem 1282.1 (noncontained environmental support).** Fix the two Gibbs sectors of §1280 with $v_0>v_1$. Perturb the cross block by $sC$, $s\downarrow0$. If the winning environmental support is not contained in the other sector, then the optimum increases by $s^2\langle C,M^{-1}C\rangle/(2\log(1/s))+o(s^2/\log(1/s))$, with $M$ the explicit positive quadratic form below. The retained output is the actual partial trace on arbitrary overlapping environmental supports.
+
+Proof. The joint and retained coherence entropies give the same logarithmic scale. Their difference has the positive metric below, and a physical joint rotation attains its optimized coefficient.
+
+```text
+Sharp logarithmic response when the winning environmental support
+has a component outside the other sector
+
+In the supported split of petz/proof.txt fix the two sector fields
+K_0,K_1 with Gibbs states g_0,g_1 and v_0>v_1. The ambient retained
+partial trace sends an off-diagonal block Z:E_1 -> E_0 to
+ell(Z)=Tr_E Z, with the block extended by zero to the ambient E.
+For a fixed matrix C:E_1 -> E_0, perturb the diagonal field by
+off-diagonal blocks sC and sC*, s>0, and let V(s) maximize
+    Tr x K(s)+S(x)-S(Tx)
+over physical supported densities. Let R:E_1 -> E_0 be the
+compression of the ambient identity so ell(Z)=Tr R*Z. Assume
+a=Tr_E g_0 Pi_(E_1)<1, equivalently E_0 is not contained in E_1.
+Define the positive definite quadratic form and its operator
+    M[Z]=Tr Z* g_0^(-1) Z-|ell(Z)|^2 = <Z,M Z>_HS.
+Then
+    V(s)=v_0 + s^2/(2 log(1/s)) <C,M^(-1) C>_HS
+                  + o(s^2/log(1/s)).                              (1)
+The coefficient is explicitly
+    <C,M^(-1) C>_HS =
+      Tr g_0 C C* + |Tr R* g_0 C|^2/(1-a).                         (2)
+This is a fixed-field asymptotic on the full supported state space.
+For orthogonal E_0,E_1 its coefficient is Tr g_0 CC*.
+
+Proof. At s=0, the minimizing relative entropy within each sector
+and the positive pressure gap show that the unique maximizing
+source is g_0 direct sum 0. This follows by dephasing as in the
+exact reducing case of Theory XXIV §1278. For a maximizing
+source x_s at s>0, write A and B for its diagonal blocks,
+Z for its cross block and p=Tr A, q=Tr B=1-p. The crude block
+bound used in petz/proof.txt gives
+    V(s)<=v_0-q(v_0-v_1)+2s||C|| sqrt(pq).
+Since V(s)>=v_0, every maximizing source has q<=C_0 s^2.
+Also A converges to g_0 along all such maximizers, by compactness,
+uniform convergence of the objectives, and uniqueness at s=0.
+In particular the eigenvalues of A are bounded below eventually.
+If q=0 there is no increase, so consider only q>0.
+
+Let x_d=A direct sum B and P=Tx. The exact dephasing decomposition is
+    F_s(x)= F_0(x_d)+2s Re Tr C*Z
+               -[D(x||x_d)-D(P||P_d)],
+where P_d=diag(p,q). We bound the bracket as q tends to zero:
+    D(x||x_d)-D(P||P_d)
+          >= log(1/q) [M[Z]-o(1)||Z||_2^2]                         (3)
+uniformly for these maximizing states. To verify the joint term,
+write J_Z for the Hermitian off-diagonal matrix with entries Z,Z*.
+For faithful x, the relative entropy D(x||x_d) is the second-order
+integral of the entropy Hessian along x_theta=x_d+theta J_Z,
+0<=theta<=1, since the first derivative of Tr x log x at x_d
+vanishes on J_Z. For positive alpha, positivity of x and
+Cauchy–Schwarz on the blocks give
+    x_theta <= diag((1+alpha)A,(1+1/alpha)B)
+             <= diag((1+alpha)A,b_q I),    b_q=(1+1/alpha)q.
+The Hessian in a Hermitian direction X is
+    H_L(X)=int_0^infinity Tr X(L+rI)^(-1)X(L+rI)^(-1) dr.
+It decreases when positive L increases in operator order:
+for 0<U<=V, the difference Tr XVXV-Tr XUXU equals
+Tr X(V-U)XV+Tr XUX(V-U), both nonnegative. Use inverse
+order for each resolvent. In an eigenbasis of A, the Hessian
+of the displayed block bound in direction J_Z is
+    2 sum_(i,j) [(log((1+alpha)a_i)-log b_q)
+                       /((1+alpha)a_i-b_q)] |Z_ij|^2.
+Choose alpha=1/sqrt(log(1/q)). Uniformly for A near g_0 this is
+at least 2 log(1/q) [Tr Z*A^(-1)Z-o(1)||Z||_2^2].
+Integrating with weight 1-theta yields the bound with no factor
+two. Singular x follows by replacing it by a positive mixture
+with A direct sum qg_1, then taking the weight to zero at fixed
+p,q,A. The entropy D(x||x_d)=S(x_d)-S(x) is continuous here.
+
+For the retained term put z=ell(Z) and j=q-lambda_min(P).
+Since q<1/2 eventually, 0<=j<=min(q,|z|^2/(p-q)) by the
+2x2 eigenvalue formula. The binary entropy difference is
+    D(P||P_d)=H(q)-H(q-j) <= j[log(1/q)+1].
+Indeed H'(u)=log((1-u)/u)<=-log u, and
+int_(q-j)^q -log u du <= j log(1/q)+j, even for j=q.
+Since (p-q)^(-1)=1+O(q), this gives the stated subtraction
+|ell(Z)|^2 log(1/q) up to o(log(1/q))||Z||_2^2. The joint
+estimate and A->g_0 prove (3).
+
+Weighted Hilbert–Schmidt Cauchy–Schwarz gives
+    |ell(Z)|^2 <= a Tr Z* g_0^(-1) Z,   a=Tr R*g_0 R<1.
+Thus M is positive definite. Equation (2) follows by inverting
+the rank-one subtraction from the left multiplication operator
+Z -> g_0^(-1)Z. In (3) the lower bound can consequently be
+written as (1-o(1)) log(1/q) M[Z]. Also F_0(x_d)<=v_0 and
+log(1/q)>=2 log(1/s)-O(1). Completing the square in Z gives
+    V(s)-v_0 <= s^2 <C,M^(-1)C>_HS/(2 log(1/s)) (1+o(1)).
+This remains true when q=0.
+
+For a matching trial let Z_*=M^(-1)C, B_*=g_0^(-1)Z_*, and
+h=s/(2 log(1/s)). For C!=0 rotate the winning sector state by
+    U_h=exp h [ 0     -B_*
+                B_*^*   0 ],
+    x_h=U_h (g_0 direct sum 0) U_h*.
+Its cross block is hZ_*+O(h^3), its lower population is
+h^2 Tr Z_*^*g_0^(-1)Z_*+O(h^4), and its diagonal expected
+field changes by O(h^2). Joint entropy is preserved. The actual
+retained small eigenvalue equals h^2 M[Z_*]+O(h^4) by its two
+entries and the determinant, and M[Z_*]>0. Thus retained entropy
+is 2 log(1/s) h^2 M[Z_*]+o(s^2/log(1/s)). The exact expected
+cross field is 2sh Re Tr C*Z_*+O(sh^3). Substituting h and
+M[Z_*]=Re Tr C*Z_* gives the matching coefficient in (1).
+When C=0 the original block maximum is unchanged.
+
+Physical example. Take orthogonal E_0,E_1, faithful densities tau_i
+on those sectors, sigma=q_0 tau_0 direct sum q_1 tau_1, positive
+q_i, and fixed 0<t<=2/3. In a two-dimensional E_0 take tau_0=I/2
+and D=diag(d,-d) with 0<d<1. Take W_s=diag(D,0)+(s/t)J_C, with
+J_C the Hermitian cross-block field of C. This is a Hermitian
+contraction for small s. T kills cross blocks and R_sigma* W_s=0
+by the zero sector means. The original ordinary-Petz tilted
+generator has K_0=log tau_0+tD, K_1=log tau_1 and cross sC.
+Its v_0=log cosh(td)>v_1=0, and every asymptotic uses actual
+joint states on the physical support.
+
+Consequence and remaining case. The response can have the sharp
+scale s^2/log(1/s) when the winning Gibbs state has mass outside
+the opposing sector. If E_0 is contained in E_1, the quadratic
+form in (3) has a null direction Z=g_0 R. Formula (1) is asserted
+only for the strictly positive form. The general faithful
+coefficient-six bound and same-input compression remain open.
+```
+
+$\square$
+
+## 1283. Quadratic pressure response with a shared environmental support
+
+**theorem 1283.1 (contained environmental support).** In the setting of §1282 suppose the winning environmental support is contained in the other sector. The pressure increases by $s^2|c|^2/g+o(s^2)$ with the stated coherent pairing $c$ and entropy-corrected gap $g>0$. If $c=0$, the logarithmic response holds with $\langle C,M^\dagger C\rangle$ in place of the strictly positive inverse coefficient. The asymptotics optimize over the full actual supported source space, and the quadratic rate is attained for a supported ordinary Petz pressure.
+
+Proof. Keep the coherent null direction of the entropy metric. The finite correction yields the exact denominator. When the linear field vanishes on this direction the remaining positive form gives the logarithmic coefficient. In that case $M(g_0 C)=C$ because $\operatorname{Tr}(R^*g_0C)=0$. Any two solutions differ by a multiple of $g_0R$, which is orthogonal to $C$. Thus $\langle C,M^\dagger C\rangle=\operatorname{Tr}(g_0CC^*)$. In the physical example below, the choice $u=e^{4td}/(1+e^{4td})$ realizes this case with $C\ne0$.
+
+```text
+Quadratic response when the winning environmental support is contained
+
+Keep the field K(s), the split, the two fixed Gibbs sectors and the
+strict gap v_0>v_1 of petz/logarithmic-pressure.txt. Now suppose
+E_0 is contained in E_1. Let R:E_1->E_0 be the overlap compression
+and use g_0 also for its zero extension to E_1 when applying entropy
+on E_1. Put
+    c=Tr C* g_0 R,       g=v_0-v_1+D(g_0||g_1)>0.
+The entire supported maximum has the expansion
+    V(s)=v_0+s^2 |c|^2/g+o(s^2),      s down to zero.                (1)
+This gives its leading quadratic response, allowing a zero coefficient.
+In contrast to the noncontainment regime, there is a coherent direction
+that changes the retained line without changing its conditional entropy.
+
+For lower attainment take the product of g_0 with the retained pure
+state on (|0>+s conjugate(z)|1>)/sqrt(1+s^2 |z|^2).
+The environmental support lies in both sectors, so this is physical
+on the actual joint support and its conditional entropy is S(g_0).
+The two diagonal conditional expectations have gap g because
+v_1+log g_1=K_1. Its cross block is s z g_0 R+O(s^3).
+Thus F_s is v_0+s^2[2 Re(z c)-g |z|^2]+O(s^4).
+Choosing z=conjugate(c)/g proves the lower bound.
+
+For the upper bound let x_s be any maximizing source, written as
+    [ A       s Z_s
+      s Z_s*  s^2 B_s ].
+As in the noncontainment argument, the elementary cross-block bound
+forces m_s=Tr B_s to stay bounded, and A converges to g_0. Positive
+block Cauchy–Schwarz controls Z_s uniformly. Restrict to an arbitrary
+convergent subsequence in the bounded pair (B_s,Z_s) with limit (B,Z).
+This subsequence method will bound the limsup. Put
+    p_s=Tr A=1-s^2 m_s,     z_s=Tr R* Z_s,
+    k_s=Tr Z_s* A^(-1) Z_s, D_s=B_s-Z_s* A^(-1) Z_s,
+    H_s=(A^(-1) Z_s Z_s* + Z_s Z_s* A^(-1))/2.
+The Schur complement gives D_s>=0. The two-by-two retained state has
+off-diagonal s z_s and lower population s^2 m_s. Its smaller
+eigenvalue is s^2(m_s-|z_s|^2)+O(s^4), uniformly on this subsequence.
+The quantity m_s-|z_s|^2 is nonnegative by retained positivity.
+
+Write L=log(1/s). The joint entropy has the expansion
+    S(x_s)=S(A)+s^2[-Tr (log A+I)H_s
+                   +2 L Tr D_s-Tr D_s log D_s]+o(s^2).              (2)
+To see this, take the unitary exp(s U_s) with U_s the
+skew-Hermitian off-diagonal generator
+    [ 0              -A^(-1) Z_s
+      Z_s* A^(-1)    0           ].
+Conjugating x_s by its adjoint on the left cancels its order-s
+off-diagonal block. The order-s^2 diagonal blocks are A+s^2 H_s
+and s^2 D_s. Specifically the first commutator with diag(A,0)
+is minus the off-diagonal block of order s divided by s, and one
+half of the next cross commutator gives diag(H_s,-Z_s* A^(-1) Z_s).
+All matrix remainders in norm are O(s^3). These candidate diagonal
+blocks are positive and sum to trace one. Fixed-dimensional entropy
+continuity then changes the entropy by O(s^3 log(1/s))=o(s^2).
+Expand the first block using the uniform positive lower bound on A,
+and use the scaling identity on the second block. This proves (2)
+even when D_s degenerates. Throughout, S denotes -Tr X log X also
+for subnormalized positive X.
+
+With r_s=m_s-|z_s|^2, the retained entropy is
+    S(Tx_s)=s^2[(2 L+1) r_s-r_s log r_s]+o(s^2).                    (3)
+It follows from the exact smaller eigenvalue and the binary entropy
+expansion, with uniform error by fixed-dimensional entropy continuity
+at a perturbation of order s^4. As usual 0 log 0=0.
+
+Use the block Gibbs identity
+    Tr A K_0+S(A)=p_s v_0-p_s D(A/p_s||g_0)-p_s log p_s.
+Substitution of (2) and (3) shows that the coefficient of s^2
+in F_s(x_s)-v_0, apart from the nonpositive term
+-p_s D(A/p_s||g_0)/s^2, is
+    -m_s v_0 + Tr B_s K_1 + 2 Re Tr C* Z_s
+    -Tr (log A+I)H_s + m_s - r_s
+    -Tr D_s log D_s + r_s log r_s
+    -2 L (k_s-|z_s|^2) + o(1).                                    (4)
+In obtaining +m_s use -p_s log p_s=s^2 m_s+O(s^4).
+All displayed terms except the logarithmic multiplier are bounded.
+Hilbert–Schmidt Cauchy–Schwarz gives
+    |z_s|^2<= (Tr A RR*) k_s = p_s k_s,
+since here R is a coisometry. The logarithmic term therefore has
+nonpositive sign and V(s)>=v_0 implies k_s-|z_s|^2=O(1/L).
+At the limit, equality of the weighted Cauchy–Schwarz condition
+forces Z=z g_0 R for z=Tr R*Z. Thus k_s converges to |z|^2,
+D_s converges to D=B-|z|^2 R* g_0 R and r_s to r=Tr D.
+All the bounded terms in (4) converge along this subsequence,
+including the entropy at a singular D. Drop the nonpositive
+terms, and cancel the scalar first-order entropy components
+using m-r=|z|^2 and Tr H=|z|^2. The result is
+    limsup [V(s)-v_0]/s^2 <=
+      2 Re(z c)-|z|^2 g-r(v_0-v_1)-r D(D/r||g_1),
+where the last term is zero at r=0. This is at most |c|^2/g.
+The subsequence could realize any limit superior, so this
+establishes the upper bound and (1).
+
+Physical realization with nonzero response. Take E_0=E_1=C^2,
+sigma=diag(q_0 tau_0,q_1 tau_1), positive retained weights, with
+tau_0=I/2 and tau_1=diag(u,1-u), 0<u<1 and u!=1/2. Fix
+0<t<=2/3 and put W_s=diag(D_0,0)+(s/t)J_B, where
+D_0=diag(d,-d), 0<d<1, and J_B has retained cross block B=B*.
+This is a Hermitian contraction for all small s. Choose nonzero real
+diagonal B orthogonal to sqrt(tau_1) in trace pairing, for instance
+B=diag(sqrt(1-u),-sqrt(u)). Then R_sigma*(W_s)=0, because its
+sector means vanish and the cross ordinary return weight has trace
+proportional to Tr B sqrt(tau_1). Consequently the actual K_s has
+diagonal log tau_0+tD_0 and log tau_1 and cross sB.
+Here v_0=log cosh(td)>0=v_1. The coefficient c is nonzero for
+any d in (0,1) except possibly the value solving
+exp(2td)=sqrt(u/(1-u)). Choosing a different d gives a physical
+example attaining the positive quadratic response.
+
+When the quadratic coefficient vanishes
+
+Assume c=0. Define the nonnegative operator M on Hilbert–Schmidt
+cross matrices by <Z,MZ>=Tr Z* g_0^(-1)Z-|Tr R*Z|^2.
+Its nullspace is the complex line spanned by g_0 R. Let M^dagger
+be its inverse on the Hilbert–Schmidt perpendicular complement
+and zero on that line. Then
+    V(s)=v_0+s^2/(2 log(1/s)) <C,M^dagger C>_HS
+                     +o(s^2/log(1/s)).                            (5)
+In particular the logarithmic scale is sharp unless C=0.
+
+Proof. For the upper bound we use a rearrangement of the uniform
+matrix expansions (2) and (3) at the scale h=sqrt(q), where q
+is the actual lower weight of a maximizing source. If q=0 its
+value is at most v_0. Otherwise let A be its upper block and
+write its other blocks as sqrt(q) U and q B with Tr B=1. Write
+p=1-q, z=Tr R* U, k=Tr U* A^(-1) U and
+M_A[U]=k-|z|^2 >=0. The matrices U and B stay bounded by
+positivity, and A->g_0 along all maximizing sources. Substituting
+(2) and (3) with h in place of s into the UNPERTURBED objective
+gives
+    F_0(x)-v_0 = -p D(A/p||g_0)
+                    -q log(1/q) M_A[U] + q B_0(A,B,U)+o(q).
+Here B_0 is the sum of the bounded terms in (4) with m_s=1,
+the cross field term deleted, and with
+D_s=B-U* A^(-1)U, r_s=1-|z|^2.
+It is continuous on the relevant compact parameter region,
+including singular D_s and r_s=0, since A stays positive.
+The remainder o(q) is uniform by the same matrix and
+entropy error bounds. Along any sequence with A->g_0 and
+M_A[U]->0, the limit has U=z g_0 R. The simplification of (4)
+then gives
+    lim B_0 = -|z|^2 g-(1-|z|^2)(v_0-v_1)
+                -(1-|z|^2) D(D/(1-|z|^2)||g_1)
+             <= -(v_0-v_1),
+with the final term zero when its prefactor vanishes. Here
+D is the limiting lower Schur complement, so Tr D=1-|z|^2.
+
+Put d=v_0-v_1>0 and fix any 0<eta<1. By compactness there
+is a positive threshold on M_A[U] below which B_0+o(1)<=-d/2
+for all sufficiently small s on the maximizing states. Above
+that threshold the term eta log(1/q) M_A[U] dominates the
+uniform bounded terms and d/2. Thus for those states
+    F_0(x)-v_0 <= -p D(A/p||g_0) -(d/2)q
+                   -(1-eta) log(1/q) M_A[Z],
+where Z=sqrt(q) U is now the actual cross block.
+
+Decompose this block as
+    Z=(Tr R*Z) A R/p + Z_perp,     Tr R*Z_perp=0.
+The weighted trace pairing makes these terms orthogonal for
+Tr Z* A^(-1)Z. Hence
+    M_A[Z] = Tr Z_perp* A^(-1) Z_perp
+                  + (1/p-1)|Tr R*Z|^2
+             >= Tr Z_perp* A^(-1) Z_perp.
+The cross objective at the null component is bounded in
+absolute value by
+    2s |Tr R*Z| |Tr C* (A/p-g_0)R|
+        <= K s sqrt(q) ||A/p-g_0||_1.
+This uses c=0 and |Tr R*Z|<=sqrt(pq). By Pinsker and
+completion of the square the first entropy term
+-p D(A/p||g_0) absorbs this bound at cost O(s^2 q),
+which the term -(d/2)q absorbs for small s. As A->g_0,
+the metric on Z_perp is (1+o(1)) times the fixed metric
+Tr Z_perp* g_0^(-1)Z_perp = <Z_perp,M Z_perp>.
+Also log(1/q)>=2 log(1/s)-O(1). It follows that
+    V(s)-v_0 <= s^2 <C,M^dagger C>_HS/
+                  [(1-eta-o(1)) 2 log(1/s)].
+In this last completion of the square one may maximize over
+all cross matrices modulo the null line. Every class has a
+representative with Tr R*Z_perp=0, obtained by subtracting
+a multiple of g_0 R. Both the quadratic form M and the
+linear functional against C are invariant under the subtraction.
+Let eta decrease to zero for the upper asymptotic.
+
+For the lower bound use the unitary trial of the noncontainment
+proof with Z_*=M^dagger C, B_*=g_0^(-1)Z_*, and rotation angle
+s/(2 log(1/s)). When C!=0, M[Z_*]>0. The Taylor expansion there
+uses only this positivity on the given trial, and remains
+valid when M has a null line. It gives the matching coefficient.
+For C=0 the objective never changes.
+```
+
+$\square$
+
+## 1284. Provenance and scope
+
+The fixed-field pressure and reducing support use §§1276–1280. The new rates use the exact leading coherence loss, retaining the true marginal in both upper and attaining lower arguments. Their constants concern fixed sectors and a fixed strictly positive diagonal pressure gap. The unrestricted faithful coefficient-six inequality and same-input environmental localization remain open. [Requests #1751](https://github.com/the-omega-institute/trureturing-requests/issues/1751)
+
+petz/logarithmic-pressure.txt SHA-256 `56efcda7420ccd13907b916f79c47e41226add5e940f83844f038bdf826ad1f2`.
+
+petz/contained-pressure.txt SHA-256 `d9f57f2e0d7e8964a81e4f610886f02dfa4b1c385192e89d13f071669762bbfe`.
+
+pressure-asymptotic-audit/audit.txt SHA-256 `d8a294707f18ea2a83b2dfc9f608d96b6f0248028095d805e4d5a73e8ea3289f`.
+
+contained-audit/audit.txt SHA-256 `9fdcbd2c3d6f9fd17ce03b07f056fd480ef9525f17d027f2cea42018fbaf600f`.
+
+## 追加锚（本行以下为增补区）
