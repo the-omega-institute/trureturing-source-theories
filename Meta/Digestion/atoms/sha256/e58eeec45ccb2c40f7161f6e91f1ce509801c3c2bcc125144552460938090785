@@ -1,0 +1,4 @@
+## 246. An exact family requiring an even hub change
+
+The controller topology is the triangular example of VI Proposition 241.3; the weights and global exact-value family below are the new specialization. Let $G_T$ be $u\to v\to z\to u$, every position permitting $P,N$. Let $G_J$ have exactly $u\to x\to v$, $v\to y\to u$ and $v\to v$, with $x,y$ outside $G_T$. There are five vertices and $S=\{u,v\}$. Both subgraphs are strongly connected and the union primitive. Its reflection first returns are exactly the two length-two cross-hub even paths and the odd length-one loop at $v$. Every completed block ends at $v$; after the first, every block starts there.
+

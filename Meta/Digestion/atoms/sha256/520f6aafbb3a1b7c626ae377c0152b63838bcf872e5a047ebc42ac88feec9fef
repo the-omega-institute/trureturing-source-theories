@@ -1,0 +1,27 @@
+## 243. Physical endpoint blocks and a finite envelope cap
+
+The original offline objective is that of Tom Meyerovitch and Aidan Young, *Rationality and computability of the covering radius for sofic shifts*, [arXiv:2603.21449v1](https://arxiv.org/html/2603.21449v1), §4 equation (6), Question 6.1 (CC BY 4.0). Alice fixes a whole legal walk before Bob minimizes over whole responding walks, with free terminal vertices. The source displayed formula determines graph ownership. This append uses V §§229–232, 239–240, VI §§241–242 and III Theorem 182.1 at Theory `78bdcf5b00ffd914a49cd967eeb58b8adf86266c`. The new inference is a finite endpoint-envelope cap, an exact closed phase-viability criterion for equality, and a computable strict gap otherwise, retaining all actual clocks and even hub changes.
+
+Keep precisely the supplied decomposition of §241: $G_T,G_J$ are strongly connected, cover the controller vertices and partition its edges; their union is primitive; $S=V_T\cap V_J\ne\varnothing$. Every translation position permits interchangeable $P,N$ labels; every reflection edge carries $J$. Bob has two vertices and all four transitions. Every physical edge has duration one. Use source-row/destination-column matrices
+
+$$
+Q(d,t)=\begin{pmatrix}t+d/2&t+d/2+R\\t-d/2+R&t-d/2\end{pmatrix},\quad
+P=Q(p,t_P),\quad N=Q(-q,t_N),\quad J=\begin{pmatrix}\rho+R&\rho\\\rho&\rho+R\end{pmatrix}.
+$$
+
+Assume all parameters represented in $K=\mathbb Q(\sqrt2)$, $p,q,R>0$, $W=2R\ge p+q$, $p/q$ irrational, $t_P=\lambda+hp$, $t_N=\lambda-hq$, $0<|h|\le1/2$. Put $A=|h|W>0$, $\beta=\max(\lambda,\rho)$, $m=|S|$. In this range the translation baseline is $\lambda$.
+
+A completed block is exactly the §239/241 sequence of translations and even reflection first returns in their legal order, followed by one odd first return. A first return ends at its first hub, possibly a different hub. For endpoints $u,w$, translation count $k=a+b$, total positive odd reflection count $j$, displacement $D=ap-bq$, translation reward $T=k\lambda+hD$ and actual duration $\tau=k+j$, write
+
+$$
+H(a,b)=T-\tfrac12(|D|-W)_+,\qquad r_e=H(a,b)+j\rho,\qquad r_e-\beta\tau\le A.
+$$
+
+Supply a feasible hub self-loop block, its skeleton and counts, with $r_e/\tau=\beta+\eta$, $\eta\in K$, $\eta>0$. This is a finite witness. It is physically repeatable: take phase $x=-D/2$ if $|D|\le W$, otherwise $x=-\operatorname{sign}(D)R$, use the sharp ordering of V §229.2, and then the odd excursion. Even excursions preserve phase, including hub-changing ones. The block fixes this phase and realizes its envelope reward.
+
+Choose an integer $B\ge1$ with $B\eta\ge2mA$. Form the finite multigraph $\Gamma_B$ on $S$, retaining every feasible tuple $(u,w,k,j)$ with $k+j\le B$, every $a=0,\ldots,k$, and one physical skeleton per tuple. Each arc has duration $\tau$ and reward $r_e$. Enumerating physical unlabelled skeletons, or the §239 parity first-return automaton with bounded counters, constructs it exactly. Full even-excursion costs and endpoints remain. Define
+
+$$
+U=\max\left(\beta,\max_{C\text{ directed simple cycle in }\Gamma_B}\frac{\sum_{e\in C}r_e}{\sum_{e\in C}\tau_e}\right).
+$$
+
