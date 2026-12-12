@@ -4587,3 +4587,388 @@ This is a repo-derived application of the attributed §§77, 82–85 heat, Abel 
 The exact additive formalization targets for existing [Requests #1943](https://github.com/the-omega-institute/trureturing-requests/issues/1943) are Lemma 86.1, Theorem 86.2 including (86.5)–(86.11), Corollary 86.3, Theorem 86.4 including the nonnegative-$F_n$ restriction and pre-seed quantifiers, and Proposition 86.5 with its finite-family exact-probability scope. Preserve the original graph, full class and packet in every target. Earlier request targets remain in force. This serial preparation used no Pro or delegation and performed no ingestion, repository change, Lean/kernel verification, freezing or remote publication; publication and canonical atom references remain the owner's decision. The supplied audits are ordinary mathematical review, not official acceptance.
 
 ## 追加锚（本行以下为增补区）
+
+## 87. Exact minimax DC recovery at prescribed heat ages
+
+Zero-Net Control and Heat Spectral Inversion §§19–20 supply the positive fixed-mass realization and prescribed-offset aliases. Haar-space alternation and shrinking-domain approximation are classical; see Tobias Jawecki, arXiv:2410.04885. The new repo-derived implication is the exact minimax identity and optimized coefficient within this same physical family. The complete derivation below retains the author’s ASCII notation; every sampled age is prescribed in advance and held fixed as the spectral interval shrinks.
+
+**theorem 87.1 (exact minimax dc recovery at prescribed heat ages).** For the physical positive-network family defined below, known masses and the fixed list of $2q-2$ distinct positive sampled ages, the exact normalized DC minimax absolute error is the uniform distance of $1/\lambda$ from the span of the constant and those prescribed heat exponentials. The maximum sample-fibre DC diameter is exactly twice that distance. The optimized coefficient, all exceptional schedules and the matching physical witnesses are retained below.
+
+Proof and full specification, in the author’s notation:
+
+```text
+For any prescribed positive masses, p labelled ports and q hidden vertices, there is a uniformly strictly positive complete-network family whose variable spectral
+law is an arbitrary probability law on at most q points in [a,a+epsilon]. For a fixed list of 2q-2 distinct positive heat ages, the EXACT minimax absolute error in
+its normalized centered DC response is
+  E_epsilon = dist_infinity(1/lambda,
+                span{1, exp(-t_1 lambda),...,exp(-t_(2q-2) lambda)};
+                [a,a+epsilon]).                                      (1)
+This remains exact if the estimator has private randomness. Every lower witness has exactly q strictly positive residues on each side and consists of two physical
+graphs with identical FULL port heat matrices at every sampled age. The largest DC gap in a sample fibre is exactly 2 E_epsilon. An affine estimator attains
+E_epsilon on the entire family, including coalescing and vanishing-residue limits. Here is an exact leading coefficient, including all exceptional schedules. Put
+d=2q-1, t_0=0,
+  P(t)=product_(i=0)^(d-1)(t-t_i),
+  I(b)=integral_0^infinity exp(-bt) P(t) dt,
+  k=ord_(b=a) I(b),
+  e_(d,k)=min_(deg p<d) max_(0<=x<=1) |x^(d+k)-p(x)|.
+Then 0<=k<=d-1 and
+  E_epsilon = |I^(k)(a)| e_(d,k)/(d+k)! * epsilon^(d+k)
+                + O(epsilon^(d+k+1)).                                (2)
+Thus this is an upper bound over ALL unknown positive q-point laws in the spectral interval, with a matching physical pair. It optimizes the offset layout and
+residues, rather than only expanding one prescribed alias pair. For a nonexceptional schedule,
+  e_(d,0)=2^(1-2d),
+  E_epsilon = |I(a)| epsilon^d/(d! 2^(2d-1)) + O(epsilon^(d+1)).          (3)
+At maximal cancellation, the unique unordered age list is the positive zeros of L_(d-1)^(1)(a t), and
+  E_epsilon = [d! (d-1)! e_(d,d-1)/((2d-1)! a^(2d))]
+                   epsilon^(2d-1) + O(epsilon^(2d)).                  (4)
+The coefficient e_(d,k) is an exact algebraic minimax number, with a finite alternation system specified below. In particular, q=2 has a completely explicit
+algebraic answer at the exceptional ages (3-sqrt(3))/a and (3+sqrt(3))/a:
+  E_epsilon = e_(3,2) epsilon^5/(10 a^6) + O(epsilon^6),
+  e_(3,2)=0.0921619073795980116067616803010490870140449... .              (5)
+Section 7 gives every edge conductance of a four-vertex attaining pair. For unit masses and the unit balanced two-port current, (5) is the actual physical DC
+dissipation risk. The static Kron matrix risk has leading coefficient e_(3,2)/(10 a^4), in Frobenius norm. The exact upper and equality in (1) are for the
+explicitly specified physical rank-one family, not for all graphs with p+q vertices. Consequently the lower bounds also hold in any larger physical class containing
+that family. The sample ages in this theorem are fixed in advance and fixed as epsilon tends to zero. No lower against randomized or feedback choices of the ages is
+claimed. This scope is intentional: the pinned Theory already contains substantial causal lower bounds in other physical families.
+2. AN ACTUAL POSITIVE GRAPH FOR EVERY LAW
+Fix p>=1, q>=1, n=p+q, and arbitrary labelled masses m_i>0. Put M=diag(m_i), T=sum_i m_i, z=M^(1/2)1/sqrt(T), P0=I-zz^T. Let J insert the p port coordinates and
+B=M^(-1/2)J. The range of P0B has dimension p: if P0Bc=0, then Bc is proportional to z; its hidden coordinates vanish, whereas those of z are positive, so c=0.
+Choose any unit e in ran(P0B). Let
+  Y = z^perp intersect ran(P0B)^perp.
+It has dimension q-1. Every y in Y has B^T y=0, so all its port coordinates vanish. Fix an n by q orthonormal frame F with first column e and remaining columns a
+basis for Y. Set
+  V=B^T e e^T B !=0,    C=B^T P0 B - V >=0,
+  H_stationary=B^T z z^T B=1_p 1_p^T/T.
+For a probability law mu=sum_(j=1)^q w_j delta_(a+epsilon u_j), where 0<=u_j<=1, pad with zero weights if necessary. Let v=(sqrt(w_j))_j. A real orthogonal
+symmetric Householder matrix U with U e_1=v is given by
+  U=I-2(e_1-v)(e_1-v)^T/||e_1-v||^2,
+with U=I if v=e_1. In particular its first row is v^T. Define
+  L_mu = a P0 + epsilon F U diag(u_j) U^T F^T,
+  S_mu = M^(1/2) L_mu M^(1/2),
+  c_ij = -sqrt(m_i m_j) (L_mu)_ij       (i!=j).                         (6)
+These are actual labelled lumped heat networks: M is their capacity matrix, S_mu their conductance stiffness, and c_ij their edge conductances. Since L_mu z=0, S_mu
+1=0. The perturbation has norm at most epsilon. If
+  0<epsilon< (a/2) min_(i<j) sqrt(m_i m_j)/T,                           (7)
+then for i!=j,
+  (L_mu)_ij <= -a sqrt(m_i m_j)/T + epsilon
+              < -a sqrt(m_i m_j)/(2T),
+  c_ij > a m_i m_j/(2T)>0.                                            (8)
+There is also a uniform finite upper bound on all conductances. All graphs have the same complete topology, labelled masses and total capacity. There are no
+grounds. The active eigenvalues are a+epsilon u_j, the other p-1 centered eigenvalues are a, and the stationary eigenvalue is zero. Thus the spectral gap is at
+least a, with no small-rate escape. The actual port impulse temperature matrix and centered DC response are
+  H_mu(t) = B^T exp(-t L_mu) B
+          = H_stationary + exp(-at) C + V f_mu(t),
+  f_mu(t) = integral exp(-t lambda) dmu(lambda),
+  R_mu = B^T L_mu^dagger B = C/a + V Q_mu,
+  Q_mu = integral lambda^(-1) dmu(lambda).                            (9)
+These follow by spectral compression: only the first row of U is visible from the active block, and every other active frame column has zero port coordinates. Thus
+a full matrix reading contains precisely the scalar f_mu(t), plus known terms: apply the Frobenius functional X -> <V,X>/||V||_F^2 after subtracting the known
+terms. For p>=2 and any prescribed nonzero balanced physical current j, 1^Tj=0, choose e=Bj/beta, beta=||Bj||>0. It belongs to z^perp, as required. Then
+  j^T V j=beta^2,    j^T C j=0,
+  physical centered steady dissipation D_j(mu)=j^T R_mu j=beta^2 Q_mu.   (10)
+The physical current is injected as M^(-1)Jj in temperature coordinates; (9) uses the equivalent mass-normalized coordinates. At a single port, R_mu is the finite
+centered response, not a nonzero ungrounded DC current-to-temperature map for a nonbalanced current. For a fixed schedule, therefore, (1) gives risk ||V||_F
+E_epsilon for the entire centered response matrix and beta^2
+E_epsilon for D_j. The graph and mass quantifiers in (6)-(10) are the original physical ones.
+3. EXACT MINIMAX IDENTITY AND ATTAINING q-ATOM LAWS
+Write m=2q-2, d=m+1, A=[a,a+epsilon],
+  S=span{exp(-t_i lambda): 0<=i<=m},    t_0=0.
+Every nonzero member of the span of r distinct real exponentials has at most r-1 real zeros counting multiplicity on a compact interval. To prove this, divide by
+the first nonvanishing exponential, differentiate, and use Rolle's theorem and induction on r. The assertion for multiplicities is the same Rolle argument with
+repeated zeros counted. Consequently S is a d-dimensional Haar space, and all d by d evaluation matrices on increasing distinct points are nonsingular and have one
+common determinant sign. The sign is common because the increasing-node domain is connected and the determinant is continuous and never zero. Let f(lambda)=1/lambda
+and let s_* minimize ||f-s||_infinity over S. A minimizer exists: bounded errors bound its evaluations at any d fixed distinct points, the invertible evaluation
+matrix bounds its coefficients, and a minimizing sequence has a convergent subsequence. Write its error E. It is positive: equality f=s on A would analytically
+continue along lambda>0, while an exponential sum is finite at zero and 1/lambda is not. For completeness, s_* has d+1 ordered alternation points x_0<...<x_d in A,
+with f(x_i)-s_*(x_i)=sigma(-1)^i E. If it did not, the compact positive and negative extremal sets could be divided into at most d sign blocks. Place one separating
+point between each consecutive pair of opposite blocks, say r<=d-1 such points. In the span of the first r+1 exponentials there is a nonzero function vanishing at
+those r points. The zero count shows these are its only zeros and all are simple. Choose its overall sign to agree with the error on the extremal sets. Subtracting
+a small positive multiple from the error decreases its norm: on neighborhoods of the extremal sets the signs agree uniformly, and on the compact complement the
+original error is bounded strictly below E. This contradicts minimality. Conversely d+1 alternating errors of magnitude E preclude a strictly better approximation,
+since its difference from s_* would have d sign changes. This also proves the alternation assertion used below. At the alternation points form the d by d+1 matrix
+A_(ij)=exp(-t_i x_j). Its alternating cofactor null vector has alternating nonzero signs, by the common minor sign. The constant row ensures its sum is zero.
+Rescale and orient it to obtain signed weights nu_j whose positive and negative sums are both one and whose signs agree with the alternating error. Since d+1=2q,
+there are exactly q of each sign. The two probability laws
+  mu_+ = sum_(nu_j>0) nu_j delta_(x_j),
+  mu_- = sum_(nu_j<0) (-nu_j) delta_(x_j)                              (11)
+have q distinct nodes with strictly positive weights each. They satisfy
+  integral s d(mu_+-mu_-)=0  for all s in S,
+  Q_(mu_+) - Q_(mu_-)=2E.                                             (12)
+They give identical whole port heat matrices at every prescribed age by (9). Both are physical by (6). The affine estimate integral s_* dmu is computable from the
+known mass and the m scalar heat readings and has error at most E for every probability law, in particular every q-atom law. For any estimator Z with the common
+data in (12), even with private coins,
+  |Z-Q_+|+|Z-Q_-| >= 2E.
+Taking expectations proves worst expected absolute loss at least E. The same pair and the parallelogram identity give worst squared loss at least E^2, attained by
+the same affine estimator. This proves (1), and also proves that the maximum sample-fibre DC diameter equals 2E. Applied to C/a+VQ, the same triangle and
+parallelogram arguments prove the matrix risk claims following (10). This argument also proves uniqueness of s_*: if another minimizer s has error at most E,
+pairing its residual with the signed weights in (12) forces equality at every alternation point, since the weights are nonzero. Then s-s_* has d+1 zeros and is
+identically zero.
+4. THE SHARP COALESCENCE COEFFICIENT, WITHOUT SEPARATION ASSUMPTIONS
+Let D denote differentiation in lambda and define the constant-coefficient operator
+  L = product_(i=0)^(d-1) (D+t_i).
+Its kernel is S. Differentiating the Laplace integral for 1/lambda gives
+  L f(lambda) = integral_0^infinity exp(-lambda t)
+                          product_i(t_i-t) dt
+              = (-1)^d I(lambda).                                   (13)
+All differentiations are justified by exponential integrability on every compact positive lambda interval. There is a unique h in S with h^(j)(a)=f^(j)(a), 0<=j<d:
+its jet matrix is a nonsingular Vandermonde matrix in the distinct -t_i, times nonzero column factors. Put r=f-h. It solves Lr=(-1)^d I and has zero initial jets
+through order d-1. If k is the order of I at a, successively differentiating this monic order-d equation proves
+  r^(j)(a)=0                       for j<d+k,
+  r^(d+k)(a)=(-1)^d I^(k)(a).                                        (14)
+Indeed at each step every lower derivative of r has already vanished. Therefore, uniformly for x in [0,1],
+  r(a+epsilon x) = c epsilon^(d+k) x^(d+k)
+                    + O(epsilon^(d+k+1)),
+  c=(-1)^d I^(k)(a)/(d+k)! !=0.                                      (15)
+It remains to check that the approximating spaces also converge, so that (15) really gives the minimax constant, even for node collisions in the unknown law. For
+0<=j<d choose psi_j in S having initial jets psi_j^(l)(a)=j! if l=j and zero otherwise, for 0<=l<d. Then
+  b_(j,epsilon)(x)=epsilon^(-j) psi_j(a+epsilon x)
+                 =x^j+O(epsilon)                                    (16)
+uniformly on [0,1]. They form a basis of the rescaled exponential space S_epsilon. Their evaluation matrix at any d fixed distinct points tends to the invertible
+polynomial Vandermonde matrix. Consequently a uniformly bounded function in S_epsilon has uniformly bounded coefficients in this basis. Here is the needed
+quantitative distance argument. Suppose g_epsilon=g+O(epsilon) in uniform norm. A fixed polynomial approximant to g, with x^j replaced by b_(j,epsilon), proves
+  dist(g_epsilon,S_epsilon) <= dist(g,polynomials_<d)+O(epsilon).
+For the reverse inequality choose a best approximant in S_epsilon. Its norm is uniformly bounded (the zero approximant already gives a uniform error bound), so the
+preceding fixed evaluation matrix bounds all its coefficients. Replace its basis functions by x^j; the norm changes by O(epsilon), proving the reverse inequality.
+All constants here depend only on a and the fixed schedule. No assumption on separation or positive lower residue of the unknown law was made. Subtract h from f,
+use homogeneity of distance to a linear subspace, and apply this argument to (15). This proves exactly (2). Writing P(t)=sum_(l=1)^d p_l t^l, with p_d=1, yields
+  b^(d+1) I(b)=sum_(l=1)^d l! p_l b^(d-l).                            (17)
+This is a nonzero polynomial of degree at most d-1 whose constant term is d!. Hence k<=d-1, with exact, nonvanishing coefficient in (2). For k=0 the monic error
+polynomial of least norm on [0,1] is 2^(1-2d) T_d(2x-1). Its d+1 alternating extrema and its leading coefficient prove both extremality and the value e_(d,0), using
+the already proved alternation criterion for polynomials. This proves (3).
+5. EXACT ALGEBRAIC COEFFICIENTS AND PHYSICAL PAIRS AT THE LIMIT
+For every k in the stated range, e_(d,k) is strictly positive and can be specified exactly by a polynomial system: find p of degree less than d, e>0 and
+0=u_0<u_1<...<u_(d-1)<u_d=1 such that
+  u_i^(d+k)-p(u_i)=(-1)^(d-i) e,        0<=i<=d,
+  (d+k)u_i^(d+k-1)-p'(u_i)=0,          1<=i<d.                        (18)
+There is a unique ordered solution. To see this, the best polynomial approximant exists, is unique and has d+1 alternation points by the proof in section 3. For
+R=x^(d+k)-p, R^(d)>0 in (0,1). Thus R' has at most d-1 zeros there counting multiplicities, by Rolle. Alternation therefore forces both endpoints and exactly d-1
+simple interior critical points. The alternation orientation in (18) follows from positivity of the dth divided difference of x^(d+k). Conversely any ordered
+solution of (18) has no other interior critical point, has uniform error e, and is optimal by alternation; uniqueness follows as above. Thus (18) is also an exact
+finite algebraic specification, not a numerical optimization convention. These algebraic offsets give asymptotically attaining physical pairs without solving a
+finite-epsilon minimax problem. Fix the nodes u_i from (18). Form A_epsilon=(exp(-t_i epsilon u_j)) with 0<=i<d, 0<=j<=d and let D_j=|det A_(epsilon,omit j)|>0.
+Because d is odd, the signed weights
+  nu_j(epsilon)=(-1)^(j+1) D_j / sum_(j odd) D_j                       (19)
+have positive and negative sums one and annihilate all the heat tests and mass. Their positive and negative laws each have q nodes. They are exact aliases at every
+epsilon>0. Under the invertible row change to the basis (16), these null weights converge to the normalized alternating polynomial barycentric weights at
+u_0,...,u_d: their evaluation matrices converge to the monomial matrix, whose maximal minors are all nonzero. Let the limiting signed measure be nu_0, oriented
+positive on odd indices. It annihilates polynomials of degree less than d. By (18),
+  integral x^(d+k) dnu_0=2 e_(d,k).                                  (20)
+Since h in section 4 is in the EXACT finite-epsilon sample span, (15) and (20) give for the pair (19)
+  Q_+(epsilon)-Q_-(epsilon)
+       =2 c e_(d,k) epsilon^(d+k)+O(epsilon^(d+k+1)).                  (21)
+The convergence of the weights is analytic with O(epsilon) error after using (16), since the fixed-node limiting minors do not vanish. This justifies the displayed
+error term. The gap in (21) has absolute leading coefficient twice (2); hence the upper coefficient is attained on actual positive graphs with fixed masses and
+strictly bounded conductances. In particular, the generic optimal limiting offsets are u_i=(1-cos(i*pi/d))/2. For exceptional schedules the optimal offsets are
+instead the alternation nodes of x^(d+k) modulo polynomials of degree less than d. Using generic Chebyshev offsets at an exceptional schedule need not maximize its
+coefficient.
+6. MAXIMAL CANCELLATION AND THE UNIQUE LAGUERRE SCHEDULE
+Let m=d-1=2q-2. The monic polynomial
+  P(t)=(-1)^m m! a^(-m) t L_m^(1)(a t)
+has precisely the required zero at zero and m distinct positive zeros. For completeness, the Rodrigues formula for L_m^(1), followed by m integrations by parts,
+makes it orthogonal to degrees less than m under x exp(-x) dx on (0,infinity). If it had fewer than m positive sign-changing roots, multiplying it by their linear
+factors would give a polynomial of degree less than m with a nonzero fixed-sign weighted product, contradicting orthogonality. It therefore has m simple positive
+roots. The finite expansion
+  L_m^(1)(x)=sum_(j=0)^m (-1)^j binom(m+1,j+1) x^j/j!
+and (j+1)binom(m+1,j+1)=(m+1)binom(m,j) give
+  I(b)=(-1)^m d! a^(-(d-1)) (b-a)^(d-1)/b^(d+1).                    (22)
+Here m is even, so the sign is positive. In particular
+  I^((d-1))(a)=d! (d-1)!/a^(2d).
+Equation (4) follows from (2). Conversely, if k=d-1, the polynomial (17), having degree at most d-1 and constant term d!, must be (-1)^(d-1)d!
+a^(-(d-1))(b-a)^(d-1). Its inverse coefficient relation in (17) is unique, so P is precisely the monic polynomial in (22). Thus this is the unique unordered
+fixed-age schedule with maximal exponent. The case q=1 is included with no positive ages and d=1.
+7. FULLY EXPLICIT FOUR-VERTEX EXCEPTIONAL PAIR
+Take q=2, p=2, four unit vertex masses, ports 1 and 2, and any a>0. The two positive ages are
+  t_1=(3-sqrt(3))/a,   t_2=(3+sqrt(3))/a.
+Then d=3 and
+  P(t)=t(t^2-6t/a+6/a^2),
+  I(b)=6(b-a)^2/(a^2 b^4),   k=2,   I''(a)=12/a^6.                  (23)
+An exact algebraic description of e_(3,2) is as follows. Let alpha be the unique root in (0,1) of
+  5 alpha^3+5 alpha^2+5 alpha-3=0.
+Set A=alpha^5-4alpha^2+3alpha>0. Let s be the unique root in (0,1) of
+  1-4s^3+3s^4-A s^5=0,
+and put r=alpha s and e=A s^5/2. Uniqueness of s follows because the left side is 1 at zero, -A at one, and has strictly negative derivative -12s^2(1-s)-5A s^4 on
+(0,1). Positivity of A also follows from the following polynomial certificate, or directly from 0<alpha<2/5. The polynomial
+  R(x)=x^5-4s^3 x^2+3s^4 x-e                                       (24)
+satisfies R(0)=-e, R(r)=e, R(s)=-e and R(1)=e. Its derivative factors as
+  R'(x)=s^4 (x/s-1)
+           [5(x/s)^3+5(x/s)^2+5(x/s)-3].                            (25)
+The bracket is strictly increasing for nonnegative x/s, has sole positive zero alpha, and (25) has exactly the positive zeros r,s. Thus R increases, then decreases,
+then increases on [0,1], with no unaccounted extrema. Consequently ||R||_[0,1]=e, and four-point alternation proves
+  e=e_(3,2).
+For explicit finite-epsilon graphs set u=(0,r,s,1). Form the three by four matrix exp(-epsilon t_i u_j), with t_0=0, and its positive absolute minors D_0,...,D_3 as
+in (19). Put Z=D_1+D_3=D_0+D_2. The plus law has
+  nodes (r,1), weights (D_1/Z,D_3/Z),
+and the minus law has
+  nodes (0,s), weights (D_0/Z,D_2/Z).
+A node u means the physical rate a+epsilon u. These are positive weights summing to one, and both laws exactly match the two scalar heat samples. Here are ALL SIX
+edge conductances for either law with nodes (u,v) and weights (w,1-w). Define
+  A0=w u+(1-w)v,
+  B0=(1-w)u+w v,
+  G0=sqrt(w(1-w))(u-v).
+Then the complete graph on labelled vertices 1,2,3,4 has
+  c_12=a/4+epsilon A0/2,
+  c_34=a/4+epsilon B0/2,
+  c_13=c_24=a/4-epsilon G0/2,
+  c_14=c_23=a/4+epsilon G0/2.                                        (26)
+Every edge is strictly positive for 0<epsilon<a: A0,B0>=0 and |G0|<=1/2. Its normalized Laplacian is exactly
+  L=a(I-zz^T)+epsilon [e,y] U diag(u,v) U^T [e,y]^T,
+  z=(1,1,1,1)/2,
+  e=(1,-1,0,0)/sqrt(2),  y=(0,0,1,-1)/sqrt(2),
+  U=[[sqrt(w),sqrt(1-w)],[sqrt(1-w),-sqrt(w)]].
+All masses are one and all eigenvalues are 0,a,a+epsilon u,a+epsilon v. The actual full two-port heat and centered response are
+  H_mu(t)=O/4+exp(-at)O/4+f_mu(t)V,
+  R_mu=O/(4a)+Q_mu V,
+  O=[[1,1],[1,1]],     V=[[1,-1],[-1,1]]/2.                           (27)
+Both graphs therefore match every entry at t_1,t_2. For the physical unit balanced current (1,-1)/sqrt(2), the steady dissipation is exactly Q_mu. Equations (15),
+(20) and (23) give the signed sharp gap
+  Q_plus-Q_minus = -e_(3,2) epsilon^5/(5a^6)+O(epsilon^6).             (28)
+This is a pair on the SAME four labelled vertices, with the SAME positive masses and complete topology, and conductances uniformly close to a/4. The separation
+cannot be attributed to small edges or a disappearing gap. The minimax risk over the whole family is half its leading magnitude, by (1)-(5), proving the matching
+coefficient claimed in (5). The physical static Kron matrix in this unit-mass two-port family is K_mu=V/Q_mu: it kills constants, and its inverse on the balanced
+line is Q_mu. Since 1/(a+epsilon)<=Q_mu<=1/a, clipping the Q estimator to this interval and inverting gives norm risk at most (a+epsilon)^2 E_epsilon. The exact
+extremal pair in (12) has Kron gap 2 E_epsilon/(Q_+ Q_-), so the triangle inequality, also for private randomness, gives risk at least a^2 E_epsilon. Hence its
+leading minimax Frobenius coefficient is a^2 times (2). In particular it is
+  e_(3,2)/(10a^4) * epsilon^5                                      (29)
+in (5), with relative error O(epsilon). This Kron statement is a leading coefficient assertion, not an additional exact finite-epsilon equality.
+```
+
+The result concerns the displayed rank-one spectral family, with known masses and the exact fixed age list, rather than all graphs. Private estimator randomness is covered; random or reactive choices of sampling ages are outside this statement. The Kron assertion is a leading coefficient assertion.
+
+
+## 88. Leading minimax over all deterministic coalescence-dependent ages
+
+**theorem 88.1 (optimized deterministic ages).** In the same positive complete-network family, let $m=2q-2$ and $D=2m+1$. Allow every deterministic list of distinct positive ages to depend on $\epsilon$, including escape, collision and approach to zero. The exact leading normalized DC minimax risk, with arbitrary private estimator randomness, is
+
+$$
+E_{\mathrm{opt}}(\epsilon)=\frac{(m+1)!m!}{D!a^{2m+2}}2^{1-2D}\epsilon^D+O(\epsilon^{D+1}).
+$$
+
+Smooth perturbations of the positive zeros of $L_m^{(1)}(at)$ attain this coefficient. Every age sequence with error $O(\epsilon^D)$ converges after sorting to that Laguerre list with deviations $O(\epsilon)$. This differs from holding the ages fixed: the fixed-age coefficient in §87 remains exactly as stated. Sampling ages are deterministic and nonreactive; a random seed selecting ages is outside this statement.
+
+Continuation I §§67–68 already use Radau quadrature, its factorial defect, the same moment Jacobian and perturbation of ages on a known fixed-pole Euclidean weight ball. Those methods are inherited here. The present claim is the continuum sup-norm coefficient for unknown nodes in a shrinking interval and uniform exclusion/localization of arbitrary signed-coefficient collision or escape. Section 68 already resolves its earlier private-causal constant. No new quadrature method or worldwide priority is claimed.
+
+For $q=2$, the optimized normalized DC coefficient is $1/(5120a^6)$, strictly below the fixed Laguerre coefficient $e_{(3,2)}/(10a^6)$. In the unit-mass two-port balanced family the optimized Kron coefficient is $1/(5120a^4)$. The common power is $4q-3$; this improvement concerns the leading constant.
+
+Complete analytical derivation in the author’s notation:
+
+```text
+Exact leading minimax over all coalescence-dependent sampling ages
+Continue the physical positive complete-network family and known masses of proof.txt. Fix a>0, q>=1, let m=2q-2, d=m+1 and D=2m+1. For each epsilon>0 the designer may
+choose ANY deterministic list of m distinct positive ages before any measurement. The ages may depend on epsilon with no bound, may approach zero or each other, and may
+escape to infinity. Let E_opt(epsilon) be the infimum of the worst expected absolute error for the normalized centered DC quantity among these age lists and all
+estimators, with arbitrary private estimator randomness. Then
+  E_opt(epsilon)
+    = [(m+1)! m!/(D! a^(2m+2))] 2^(1-2D) epsilon^D
+       + O(epsilon^(D+1)).                                      (A)
+Centered-response risk scales by ||V||_F and balanced-current risk by beta^2. The Kron factor a^2 applies only to the unit-mass two-port family of Section 87, not arbitrary masses or ports. There are explicit smooth perturbations of the positive roots
+of L_m^(1)(a t) that attain (A). Conversely any schedule sequence with error O(epsilon^D) converges, after sorting, to those roots, with age deviations O(epsilon). The
+claim concerns deterministic nonreactive sampling ages and arbitrary estimation, potentially randomized. It imposes no sign constraint on linear approximation
+coefficients. It does not apply to reactive ages or a private random seed selecting the ages.
+1. Reduction to approximation and the Radau jet.
+By proof.txt, for each age list T its exact minimax error is the distance from f(lambda)=1/lambda to S_T=span(1,exp(-t_i lambda)), uniformly on [a,a+epsilon]. Thus it
+suffices to optimize these distances, and the prior physical aliases supply the lower risks without relaxing positivity.
+Let tau_0=0, and let tau_1,...,tau_m be the simple positive Laguerre nodes. The polynomial U(t)=prod_(i=1)^m(t-tau_i) is orthogonal to all polynomials of degree <m for
+weight t exp(-a t), by the same Rodrigues argument as proof.txt. Choose weights b_i giving exact quadrature for all degrees <=m against exp(-a t)dt, by interpolation at
+the nodes. For a polynomial W of degree <=2m divide by t U(t). The remainder has degree <=m and the quotient degree <=m-1. The divided part integrates to zero by
+orthogonality and evaluates to zero at every node. Thus quadrature is exact through degree 2m. Every weight is positive by applying exactness to the square of its
+Lagrange polynomial. This includes m=0 with b_0=1/a and the empty list.
+For the corresponding g_0(lambda)=sum_i b_i exp(-tau_i(lambda-a)),
+the residual jet at a vanishes through order 2m. Its Dth derivative
+equals (-1)^D times the deficit of quadrature for t^D. Subtracting the
+monic t U(t)^2 from t^D leaves degree <=2m and does not affect the
+quadrature evaluations. Therefore the Dth coefficient of the residual is
+  c = (-1)^D /D! * integral_0^infinity t U(t)^2 exp(-a t)dt
+    = (-1)^D (m+1)! m!/(D! a^(2m+2)).                            (B)
+The Laguerre norm in the second identity also follows by Rodrigues and
+integration by parts m times against the same monic polynomial.
+2. A constructive schedule with the asserted leading error.
+The map from b_0,...,b_m and t_1,...,t_m to their moments of orders 0,...,2m has nonsingular derivative at the Radau data. A linear functional annihilating the derivative
+would be a polynomial of degree <=2m which vanishes at zero and to second order at every tau_i>0, since each b_i>0. Such a polynomial is zero by its counted zeros. Thus
+the inverse function theorem allows independent prescribed perturbations of all these jets for small epsilon.
+Let C_D(x)=2^(1-2D) T_D(2x-1)=x^D+sum_(j<D)c_j x^j be the monic
+Chebyshev polynomial on [0,1]. Pick b_i(epsilon),t_i(epsilon) so that
+  (f-g_epsilon)^(j)(a)=c j! c_j epsilon^(D-j),   0<=j<D,
+where g_epsilon(lambda)=sum_i b_i(epsilon) exp(-t_i(epsilon)(lambda-a)).
+These jet targets differ by O(epsilon) from the Radau data, and the
+chosen parameters differ by O(epsilon). They retain distinct positive
+ages and positive weights. The Dth coefficient is c+O(epsilon)
+and the derivatives in a fixed neighborhood are uniformly bounded.
+Taylor gives the uniform residual
+  c epsilon^D C_D(x)+O(epsilon^(D+1)),  lambda=a+epsilon x.
+Alternation yields its leading norm and proves the upper bound in (A).
+For m=0 this chooses the midpoint approximant at leading order.
+3. No age escape or collision for a schedule with this order.
+Consider any sequence epsilon down to zero and any approximants
+g in S_T with uniform error O(epsilon^D). Sorting delays, write
+u_i=t_i/(1+t_i), u_0=0, and use the normalized annihilator
+  L_T=prod_(i=0)^m[(1-u_i) partial_lambda + u_i].
+All coefficients are uniformly bounded, including if some ages
+escape. Its constant coefficient is exactly zero.
+Put r=f-g and r_epsilon(x)=r(a+epsilon x). As distributions on
+(0,1),
+  sum_(j=1)^d A_j(T) epsilon^(d-j) partial_x^j r_epsilon(x)
+      = epsilon^d (L_T f)(a+epsilon x).
+Here A_j are the coefficients of L_T. Test against any fixed smooth
+compactly supported test function, integrating its derivatives in the
+left expression. The uniform error bound implies
+  integral test(x) (L_T f)(a+epsilon x) dx = O(epsilon^(D-d)) = O(epsilon^m).
+For m>=1 expand L_T f in a Taylor polynomial of order m-1, whose
+uniform remainder is O(epsilon^m) because the coefficient vector is
+bounded. Using m test functions with an invertible monomial moment
+matrix gives
+  (L_T f)^(k)(a)=O(epsilon^(m-k)),  0<=k<m.
+For example the tests x^j times a nonnegative smooth bump positive on
+an open interval have a positive definite Gram matrix. For m=0 the
+derivative conclusion is empty.
+Along every subsequence choose a convergent subsubsequence of the
+compact u vector. In its limit each u_i=1 drops a factor to the identity.
+The limit L_infty has order r>=1, still has zero constant coefficient,
+and its highest coefficient is positive. The numerator of
+  lambda^(r+1) L_infty f(lambda)=sum_(j=1)^r A_j(-1)^j j! lambda^(r-j)
+has degree <=r-1 with nonzero constant term. It cannot have a zero
+of order m unless r>=m+1=d. The displayed derivative bounds therefore
+rule out ANY escaping age. With all ages finite, use the same exact
+moment-polynomial argument as proof.txt for maximal cancellation:
+a monic degree-d P(t)=prod_(i=0)^m(t-t_i) whose Laplace integral has
+order m at a is unique, since its constant-normalized numerator is
+proportional to (b-a)^m. Thus its nonzero roots are precisely the
+Laguerre roots. Coinciding and zero limits are ruled out by their
+simplicity and positivity. Every subsequence limit is that ordered list,
+so the whole age sequence tends to it.
+4. Uniform lower coefficient and rate of approach.
+Once the ages are near the Radau ages, the exponential jet Vandermonde through order m is uniformly invertible. Let h_T be the corresponding unique first-d-jet matching
+exponential approximant to f at a. Its coefficients are bounded and f-h_T=O(epsilon^d) on the interval. The difference g-h_T has the same uniform order. In the rescaled
+exponential basis whose initial derivatives agree with monomials, the evaluation matrix at d fixed distinct points is uniformly invertible for all these nearby age lists.
+Its coefficients in that rescaled basis are O(epsilon^d). Passing back to the unscaled exponentials multiplies those coefficients by at most epsilon^(-m) and a bounded
+jet basis change. Hence the original coefficients of g are bounded, and all its derivatives near a are bounded. This step places no sign assumption on the coefficients.
+Now Taylor-expand r to degree D on the rescaled interval with
+uniform remainder O(epsilon^(D+1)). Evaluate at D+1 distinct fixed
+points. Invertibility of the monomial evaluation matrix gives
+  r^(j)(a)=O(epsilon^(D-j)),  0<=j<D.
+Taking limits in these moments, with ages already near their distinct
+Radau values, identifies the weights uniquely as b_i by the first
+m+1 of the moments. The nonsingular full-jet map in part 2 then gives
+all parameter errors O(epsilon). In particular r^(D)(a)/D!=c+O(epsilon).
+Write the Taylor expansion as epsilon^D times a degree-D polynomial
+with top coefficient c+O(epsilon), plus an O(epsilon^(D+1)) remainder.
+The norm of that polynomial is at least |c+O(epsilon)| 2^(1-2D)
+by the monic Chebyshev extremal property, giving the lower bound.
+All constants for this step are locally uniform. For sequences with
+a common error bound M epsilon^D, the compactness argument in part 3
+implies uniformly that their parameters enter a fixed small Radau
+neighborhood for all sufficiently small epsilon. Thus the lower
+bound is uniform over near-minimizers, and schedules with larger
+error cannot reduce the infimum. This gives (A), including its
+O(epsilon^(D+1)) remainder.
+For comparison, at the fixed Laguerre list the coefficient from proof.txt is |c| dist_infinity(x^D,polynomials_<d). Except m=0 this is strictly larger than |c| 2^(1-2D):
+the unique monic extremizer has nonzero x^(D-1) coefficient, which cannot be supplied by a polynomial of degree <d. Thus tuning the ages genuinely changes the leading
+physical minimax constant while keeping the same maximal power. At each tuned schedule, the exact extremal physical pair exists by the original alternation/cofactor
+argument, with positive weights and fixed graph, masses and spectral gap. The private estimator risk has the same constant because the pair has identical full measurement
+matrices.
+```
+
+## 89. Provenance and verification boundary
+
+Research author: the independently assigned heat research seat, 12 December 2026. Theory comparisons use immutable `8d87be68f9f2ed17b8799411fafba68c58151c61`. The full supplied proof is retained in the persistent research workspace at `dec12-marginal-and-exact/heat/proof.txt`, SHA-256 `72d5344abf5e5c6adada788aa555c2e5fc658131447be1f1a895ffb53868cb8f`. This is an ordinary analytical Theory result; no Lean/kernel, frozen or full-conjecture acceptance is claimed.  Independently APPROVED in `heat/coordinator-audit.txt` (SHA-256 `b81e2e99258f678c2488f154651c64b33d532ecd6c0a13797300760898d3addf`). The optimized-age author proof is retained at `dec12-marginal-and-exact/heat/optimized-age-proof.txt`, SHA-256 `82e7a18baa3bf027cc8078aa868526803f4fbd8a50e91b61f1f3de1115099553`, independently approved by `heat-design-audit/audit.txt`, SHA-256 `d2c2429b22b0edec88c89b64927c45a1e1d9fdfc2c1d9f34731a069272976895`. Existing manuscript and atom bytes are preserved.
+
+## 追加锚（本行以下为增补区）
