@@ -1,0 +1,35 @@
+**theorem 1204.2 (sharp retained-diagonal constant).** If the normalized
+tail labels are both retained block diagonal,
+$U=\tfrac12\operatorname{diag}(u_0,u_1)$ and
+$S=\tfrac12\operatorname{diag}(s_0,s_1)$, where the four conditional
+operators are environmental densities, then
+
+$$
+(v-z)_+\le K_{\rm diag}D(U\Vert S),\qquad
+K_{\rm diag}=\max\{\kappa(1-\alpha),\kappa(1+\beta)\}.
+\tag{1204.2}
+$$
+
+This constant is sharp uniformly over finite tail dimensions, already at
+$n=2$; the $n=1$ sector is trivial. Conditional operators within a
+retained block need not commute. In particular
+$\ell_+\le K_{\rm diag}\delta$ and
+$F_{c,T}-F_c\ge(c-4K_{\rm diag})\delta$ for $c\ge0$.
+
+Proof. In this class $GLG=\tfrac12\operatorname{diag}((1-\alpha)s_0,
+(1+\beta)s_1)$. Thus $v-z$ is half the sum of the two nonnegative
+excesses in (1204.1), while $D(U\Vert S)$ is half the sum of the two
+conditional entropies. Apply the lemma. Vary only a maximizing retained
+conditional along its faithful binary sharpness family and keep the
+other conditional identical to attain the supremum. Attach the tails
+to any compatible fixed head, which leaves its actual $L$ unchanged.
+For every $\alpha,\beta$ such a head exists: XXII §1193 gives
+$q=\operatorname{diag}(\beta/g,\alpha/g)$,
+$p=\operatorname{diag}((1-\alpha)\beta/g,(1+\beta)\alpha/g)$ and
+heads $p-\theta I/2$, $q-\theta I/2$ for sufficiently small positive
+$\theta$. Use (1199.3) for the physical conclusions. $\square$
+
+This exact constant concerns the class where both labels are retained
+block diagonal. The broader Theorem 1200.1 permits source coherence
+and supplies a sufficient exponential bound rather than this sharp constant.
+

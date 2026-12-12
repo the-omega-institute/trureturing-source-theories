@@ -1,0 +1,33 @@
+Full-coherence environmental erasure at small actual global residual
+
+Use the same physical equal-weight reducing tail setup as petz-nonperturbative-commuting-reference.txt. Now S is arbitrary, with no commutation, faithfulness floor or amplitude constraint. The source U and reference S are normalized densities with retained marginals I_R/2, and D(U||S)<infinity. Use actual qubit likelihood L=(1-alpha)P+(1+beta)Q, with alpha in (0,1) and beta>0. Write b(t)=(exp(t)-1-t)/t for t>0. Take any t satisfying
+  2 b(t) <= min(alpha,beta).
+With the true entropy debit delta and actual unhalved residuals e,e_T before and after erasure, respectively,
+  (e-e_T)_+ <= 2 delta/t.                                         (1)
+Hence erasure improves the coefficient-six surplus at least by
+  [6 - 2(e+e_T)/t] delta
+if e>e_T, and by at least 6 delta if e<=e_T. In particular e<=3t/2 suffices for nondecrease. This applies to strict-seed compression to environmental dimension dim(head)+1 with the additional indicated bound on the true global residual. The scalar t is strictly positive for every pair of positive likelihood gaps. For alpha=3/4, beta=3/2 the choice t=3/5 is valid and gives e<=9/10 as a sufficient global window. The argument applies with collapsing environmental eigenvalues and arbitrary tail rank.
+
+Proof of the projection inequality that controls exactly the recomputed benchmark. Let T,P be orthogonal projections, G>=0, X=T-P and Y=T+P-I. Write
+  C0=||(I-T)GP||_2^2+||TG(I-P)||_2^2=||TG-GP||_2^2.
+Indeed TG-GP is the difference of those two disjoint blocks. Then
+  2(TG-GP)=[Y,G]+XG+GX.
+The commutator term is anti-Hermitian, while XG+GX is Hermitian. Hence their real Hilbert–Schmidt inner product vanishes. Expanding,
+  C0=(1/4)||[Y,G]||_2^2+(1/2)Tr G² X²+(1/2)Tr XG XG
+     >= (1/2)Tr G² X².                                           (2)
+The last trace is the squared Hilbert–Schmidt norm of G^(1/2) X G^(1/2). The constant 2 in Tr G² X² <= 2 C0 is sharp: take a two-dimensional space, G=|s><s| for the equal positive superposition of the two coordinate vectors, P onto the first coordinate and T=I-P. Then Tr G² X²=1 and C0=1/2. The same equality is possible with the required retained density I_R/2 by taking |s> maximally entangled across two qubits, with P the first retained sector and T=I-P. Positive definite approximants preserve that marginal and have ratio tending to 2.
+
+For tail G=sqrt(S), choose T to be a positive spectral projection of H=U-G L G. Since Tr P(U-S)=0, the exact trace witness says
+  ||H||_1-(alpha+beta)/2 = 2Tr (U-S)X-2 C,
+  C=alpha||(I-T)GP||_2^2+beta||TGQ||_2^2.                         (3)
+This uses Tr S|I-L|=(alpha+beta)/2. It keeps the two square-root transition terms even if G does not commute with either projection. From (2), Tr S X² <=2C/min(alpha,beta). Also -I<=X<=I. The scalar integral Taylor remainder gives for -1<=x<=1
+  exp(tx)-1-tx <= (exp(t)-1-t) x²,
+because the ratio of its left side to x² equals t² integral_0^1 (1-v) exp(t v x) dv and increases with x. Functional calculus and the Gibbs variational inequality followed by Golden–Thompson now give
+  Tr (U-S)X
+    <= D(U||S)/t + Tr S(exp(tX)-I-tX)/t
+    <= D(U||S)/t + (2b(t)/min(alpha,beta)) C.
+Equations (3) and the condition on t prove the normalized tail bound. For singular S mix with the maximally mixed state, preserving its qubit marginal, and take the limit at finite loss. The convergence of the entropy on supported U follows in the original eigenbasis of S.
+
+For physical tail weight theta the erased tail is I_R/2, the returned tail is actually recomputed as L/2, and the reducing head is unchanged. Entropy direct sum gives delta=theta D(U||S) since the two retained marginals are preserved. Multiplying the tail bound by theta proves (1). Subtract the squared residuals exactly using e_T²-e²=(e+e_T)(e_T-e). At positive tail weight the new gap is positive by the positive recomputed tail residual and the exact DPI equality characterization. In the numerical example t=3/5, exp(t)<1+t+t²/2+(t³/6)/(1-t/4) = 1549/850 <73/40=1+t+(3/8)t, by the factorial series. Hence the displayed t condition holds.
+
+The projection inequality (2) concerns the square-root benchmark geometry rather than the source reconstruction norm. It complements the finite-amplitude commuting-reference bound, which has a larger sufficient physical window. The universal all-residual coefficient-six erasure claim for arbitrary coherent references, the existence of a cap for unrestricted above-six seeds, and the full coefficient problem remain open.

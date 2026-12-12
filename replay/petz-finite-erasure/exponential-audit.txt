@@ -1,0 +1,372 @@
+INDEPENDENT AUDIT AND A FULL-AMPLITUDE COHERENT ADDITION
+12 December 2026
+
+Verdict: APPROVE the supplied restricted ordinary-mathematical theorem.
+No mathematical correction is needed. The strict-gain example can be made
+more explicit: at alpha=3/4, beta=3/2, take t=3/2, obtaining gain >=2delta/3.
+The coherent addition below has gain >=2delta at the same likelihood.
+Neither statement constructs a strict seed or resolves C(2).
+
+Audited input:
+  ../petz-nonperturbative-commuting-reference.txt
+Exact antecedent repository:
+  the-omega-institute/trureturing-source-theories
+Fixed commit:
+  a96cb6b2dda5d2195d0cfbc398ed4807e2d0c2e1
+All 23 Ordinary Petz volumes at this commit were read for a targeted
+antecedent search, with special examination of Base Definition 2.1 and
+Open Problem 8.1, VI §§521–526, and XXII §§1190–1193. source-pins.json
+records their byte hashes. This is a local fixed-source overlap check,
+not an exhaustive external-literature or priority certification.
+
+1. Exact target and scope
+
+Use natural logarithms, unnormalized traces and the full, unhalved trace
+norm. To avoid the input's collision between a retained density and a
+spectral projection, write p=Tr_E rho, q=Tr_E sigma for the global retained
+states, and retain P,Q for the complementary spectral projections of
+L=q^(-1/2)pq^(-1/2). All retained operators below are lifted by I_E.
+
+The actual ordinary return and true Umegaki gap are
+  Y=sqrt(sigma)Lsqrt(sigma),
+  e=||rho-Y||_1,
+  Delta=D(rho||sigma)-D(p||q).
+For an environmental CPTP map M=id_R tensor E, recompute
+  Y_out=sqrt(Msigma)Lsqrt(Msigma),
+  Delta_out=D(Mrho||Msigma)-D(p||q),
+  delta=Delta-Delta_out.
+The finite supported head hypothesis is inherited from XXII §1190.
+In particular, the head is a reducing environmental summand for BOTH
+labels, with equal head masses 1-theta and source support contained in
+reference support. There is no coherence across head and tail.
+
+Base Open Problem 8.1, line 217 at the pin, defines C(2) by the supremum
+of e^2/Delta over all supported retained-qubit pairs with Delta>0 and every
+finite nonzero environment dimension; equivalently all finite CPTP maps
+whose output reference has rank two, using the supported inverse and the
+ordinary return. The assertion C(2)=6 remains open. Nothing here replaces
+ordinary recovery by a rotated/averaged recovery or bounds the retained
+dimension in place of the environment.
+
+The result applies only to a supplied reducing split, equal centered tail
+marginals, its specified actual likelihood, and a supplied head dimension
+r. Its output cap is r+1. It gives no r-independent k(eta), no decomposition
+of every strict seed, and no existence of an above-six pair. A strict seed
+means an actual supported pair with Delta>0 and e^2/Delta>6, or a specified
+stronger threshold 6+eta. Those quantifiers must be kept.
+
+2. Physical head, normalization and exact debit
+
+Write the full labels, with unnormalized head blocks, as
+  rho=A_h direct-sum theta U,
+  sigma=B_h direct-sum theta S,
+where Tr A_h=Tr B_h=1-theta and Tr_E U=Tr_E S=I_R/2. Thus
+  p=Tr A_h+theta I_R/2,
+  q=Tr B_h+theta I_R/2.
+Both are faithful for theta>0. The erasure retains E_h and maps every tail
+basis vector to one common orthogonal flag. Its Kraus operators are the
+kept inclusion and |flag><u| for a tail orthonormal basis. This is CPTP on
+all environmental matrices and preserves both global retained states.
+
+For L=(1-alpha)P+(1+beta)Q, 0<alpha<1 and beta>0, put g=alpha+beta.
+The exact input and output returns are
+  Y=Y_h direct-sum theta sqrt(S)Lsqrt(S),
+  Y_out=Y_h direct-sum theta L/2,
+  Y_h=sqrt(B_h)Lsqrt(B_h).
+Consequently, with a_h=||A_h-Y_h||_1 and r_tail=||U-sqrt(S)Lsqrt(S)||_1,
+  e=a_h+theta r_tail,
+  e_out=a_h+theta g/2.
+One must NOT normalize the return tail to mass theta: its mass is
+theta Tr(L)/2=theta[1+(beta-alpha)/2]. The head return supplies the
+remaining mass, since Tr Y=Tr qL=Tr p=1. The same holds for Y_out.
+In the audited block-diagonal class, [S,L]=0 implies
+Tr_E(sqrt(S)Lsqrt(S))=L/2, so benchmark transport happens to hold.
+The actual output formula above does not assume transport.
+
+Direct-sum logarithms, with equal weights, give EXACTLY
+  Delta=D(A_h||B_h)+theta D(U||S)-D(p||q),
+  Delta_out=D(A_h||B_h)-D(p||q),
+  delta=theta D(U||S).
+The head entropy uses its equal-trace, unnormalized trace formula. No
+isolated-head DPI with the wrong marginals has been applied. Positivity
+of Delta_out follows from DPI for the full normalized output pair.
+Furthermore e_out>=theta g/2>0; supported ordinary Petz equality then
+implies Delta_out>0. All losses are finite under the stated support
+hypotheses. This argument does not claim a uniform lower bound on Delta_out.
+
+An exact physical realization of the highlighted likelihood is
+  q=diag(2/3,1/3), p=diag(1/6,5/6), 0<theta<1/3,
+  A_h=(p-theta I/2) tensor tau_h,
+  B_h=(q-theta I/2) tensor tau_h,
+for any normalized head density tau_h. Both head blocks have trace
+1-theta and are positive on the same head support. The first source
+entry 1/6-theta/2 explains the strict upper bound theta<1/3.
+Their normalized head marginals are (p-theta I/2)/(1-theta) and the
+analogous q expression. Appending any centered tail restores exactly p,q,
+and q^(-1/2)pq^(-1/2)=diag(1/4,5/2) exactly.
+This physical family proves nonemptiness of the hypotheses, not of the
+strict-seed class. In fact its erased pair is classical on the retained
+register and its flag, and e_out^2<=2Delta_out by classical conditional
+Pinsker plus Cauchy–Schwarz: condition on retained i, so Delta_out is
+sum_i p_i D(r(.|i)||s(.|i)) and e_out is sum_i p_i
+||r(.|i)-s(.|i)||_1. Diagonalizing the common tau_h gives the same
+calculation for a multidimensional product head. Thus these examples
+cannot witness an above-six seed in the approved parameter region.
+
+3. Signed trace identity
+
+In this paragraph S commutes with P,Q. Let G=sqrt(S), J=I-L=alpha P-beta Q,
+D_0=U-S, H=U-GLG=D_0+SJ, T=1_(0,infinity)(H), X=T-P,
+A=P(I-T)P, B=QTQ, as operators on their corresponding ranges.
+Both block traces of D_0 vanish: Tr PD_0=Tr QD_0=0.
+The witness 2T-I attains ||H||_1, including when H has a kernel.
+Subtract the witness 2P-I for SJ. Exact cyclic trace expansion gives
+  ||H||_1-g/2
+   =2[Tr X(U-S)-alpha Tr SA-beta Tr SB].                 (A1)
+Both losses have a MINUS sign. The Q-block loss is also -beta, since
+the original J-block there is negative. The input's signs are correct.
+Since partial trace sends H to J/2 in this class, r_tail>=g/2 as well.
+
+4. Powers, exponential order, Gibbs and singular limits
+
+Projection multiplication gives the exact identity
+  X^2=A direct-sum B.
+It follows that the diagonal blocks of X^(2j) are A^j,B^j, while those
+of X^(2j+1) are -A^(j+1),B^(j+1), j>=1; also PXP=-A and QXQ=B.
+Here X^2 commutes with P and Q, which is the relevant block statement;
+the fact that a power commutes with X alone would not suffice.
+These are powers of A and B, not powers of their scalar traces.
+All series converge in operator norm in every finite dimension.
+
+The P compression of exp(tX)-I-tX is
+  (t^2/2)A + sum_(j>=2)
+   [t^(2j)/(2j)!-t^(2j-1)/(2j-1)!] A^j.
+Every bracket is nonpositive for 0<t<=4. The Q compression is bounded
+above by (exp(t)-1-t)B, using 0<=B<=I and B^j<=B. These are valid
+operator inequalities, independent of commutation with the diagonal
+blocks of S. Block diagonality of S then suffices for
+  Tr S(exp(tX)-I-tX)
+   <=(t^2/2)Tr SA+(exp(t)-1-t)Tr SB.                    (A2)
+No off-diagonal trace contribution has been silently discarded outside
+the hypothesis [S,P]=0.
+
+For faithful S and any density U, including a singular or noncommuting U,
+the actual log-entropy Gibbs inequality and Golden–Thompson give
+  t Tr UX <=D(U||S)+log Tr exp(log S+tX)
+           <=D(U||S)+log Tr S exp(tX).
+This is log S+tX, not log(S exp(tX)) and not a collision/Renyi cost.
+Apply log z<=z-1, use Tr S=1 and subtract t Tr SX. Equation (A2) yields
+  Tr X(U-S)<=D(U||S)/t+(t/2)Tr SA+b(t)Tr SB,
+  b(t)=(exp(t)-1-t)/t.
+Putting this into (A1) proves
+  r_tail-g/2<=2D(U||S)/t
+when alpha>=t/2 and beta>=b(t), 0<t<=4.
+
+There is no norm bound on U-S relative to S, no positive uniform
+eigenvalue floor, and no dimension constant. S may be arbitrarily
+ill-conditioned, and U may have deficient rank or coherence. The
+conditions alpha<1 and alpha>=t/2 force t<2 for physical nonemptiness;
+they are likelihood restrictions, not small-amplitude hypotheses.
+
+For singular S with finite entropy, take
+  S_epsilon=(1-epsilon)S+epsilon I/(2n).
+This preserves its marginal and commutation. Keep U fixed, with
+supp U subset supp S. Since S_epsilon commutes with S, its logarithm
+converges on supp S; Tr U log S_epsilon converges there, even if U does
+not commute with S. Thus D(U||S_epsilon)->D(U||S), square roots and
+trace norms converge, and the physical likelihood and output stay fixed.
+This justifies the claimed supported extension. Infinite debit is not
+silently used as a finite surplus parameter.
+
+5. Surplus and its strict parameter
+
+Let ell=e-e_out. Exact algebra, inherited from VI Lemma 521.1, gives
+  F_c,out-F_c=c delta-(e+e_out)ell,
+  F_c=e^2-cDelta.
+The tail estimate proves ell_+<=2delta/t; both full returns are densities,
+so e+e_out<=4. Consequently
+  F_c,out-F_c>=(c-8/t)delta.                            (A3)
+For c=6 and t=4/3 this is NONDECREASE. Strictness at positive debit
+requires t>4/3 in this estimate; it must not be inferred at equality.
+
+At alpha=3/4,beta=3/2 choose t=3/2. It satisfies alpha=t/2, and
+exp(3/2)<9/2 gives b(3/2)<4/3<3/2. An exact series certificate is
+  exp(3/2)
+   <=sum_(k=0)^5 (3/2)^k/k! + ((3/2)^6/6!)/(1-3/14)
+   =126209/28160 < 9/2.
+Hence F_6,out-F_6>=2delta/3, strictly positive for delta>0.
+The original t=4/3 certificate exp(2/3)<2 is correct too: its stated
+majorant is 1+2/3+2/7=41/21<2, since k!>=2*3^(k-2) for k>=2.
+
+Since (A3) holds for every c>=6, take c equal to the supplied actual score
+s=e^2/Delta>=6. As Delta_out>0,
+  s_out>=s+(s-8/t)delta/Delta_out.
+In particular every supplied strict seed in this class retains its
+threshold, with strict numerical score improvement at t>4/3 and delta>0.
+If delta=0, U=S and ell=0 in the audited block-diagonal class.
+
+6. Fixed-SHA overlap and attribution
+
+The following are antecedents, not new contributions of the audited note:
+
+* Base Definition 2.1 and Open Problem 8.1: actual ordinary return, support,
+  true entropy, full norm, C(2), and all finite environment quantifiers.
+* VI §521, lines 3739–3792: exact signed surplus identity and the global
+  bound e+e_out<=4. The Gibbs variational/Golden–Thompson methods also occur
+  earlier in the Base §§35–36 and VI §§467–481, among other places.
+* VI §522, lines 3794–3906: common-flag tracial erasure, exact debit and
+  high-amplitude gain for the involution family, with the specific amplitude
+  999/1000. VI §523, lines 3907–3932: compensated conditional strict twins.
+  Thus high-amplitude conditional erasure itself is already accepted.
+* VI §525, lines 3939–3980: the exact correlated-tail debit at unequal
+  weights, a sufficient source-decoder budget, and the criterion for actual
+  benchmark transport. VI §526, lines 3982–3988: score can increase even at
+  zero debit when the reference does not commute with the likelihood.
+* XXII §1190, lines 3960–4058: reducing physical head and balanced tail,
+  actual likelihood, common-flag CPTP map, positive output gap and signed
+  block comparison. The entire physical setup of the note is inherited.
+* XXII §1191, lines 4060–4163: low-amplitude tracial quadratic score payment.
+* XXII §1192, lines 4165–4282: arbitrary noncommuting low-amplitude centered
+  perturbations, coherent reference, exact signed negative trace correction,
+  actual Umegaki debit, the C_* sufficient criterion and exactly the same
+  alpha=3/4,beta=3/2 physical head example.
+* XXII §1193, lines 4283–4404: the sharp LOCAL loss/debit constant
+  (alpha+beta)/(2alpha beta), exact aligned coherent-block formulas,
+  general compensating physical heads, and the cap/strict-seed limitations.
+
+The specific result I did not locate in those antecedents or the targeted
+23-volume search is the difference-of-projections exponential compression
+(A2), giving the displayed finite-amplitude sufficient likelihood region
+for arbitrary block-diagonal S and arbitrary centered U. In particular,
+it removes the near-tracial small-amplitude restriction in that separate
+reference class. It does not supersede §1192 for general coherent S.
+Elementary Gibbs and projection tools are standard; no outside-priority
+claim is made. The full-amplitude addition that follows is a deduction
+from the exact §1193 algebra and binary Pinsker, not new local sharpness
+or a newly discovered physical head.
+
+7. Proved addition: all amplitudes on an aligned coherent involution tail
+
+Fix 0<alpha<1,beta>0, let g=alpha+beta, c=alpha-beta and k=alpha beta.
+Let n>=2 and W be a traceless n by n unitary, and define
+  F=[[0,W],[W*,0]],  Z=P-Q.
+Then F=F*, F^2=I, FZ=-ZF and Tr_E F=0. Thus for every
+  -1<=a<=1, -1<b<1,
+the normalized densities
+  U=(I+aF)/(2n), S=(I+bF)/(2n)                         (B1)
+have retained marginal I/2. S is faithful with NO uniform floor as b
+approaches either endpoint. U may be singular at a=+/-1. If b!=0, S does
+not commute with L: this extends outside the audited reference class.
+U and S do commute with each other; arbitrary pairs of coherent tails
+are not claimed. These are full allowed amplitudes, not a perturbation
+interval around zero. For example W=diag(1,-1) gives n=2.
+In two-projection language, K_F=(I+F)/2 is a projection satisfying
+P K_F P=P/2 and Q K_F Q=Q/2. The pair (P,K_F) decomposes into
+two-dimensional principal-angle blocks of angle pi/4; (B4) below is its
+exact two-dimensional spectral calculation. A controlled change of
+basis used to read these blocks is only an algebraic norm calculation,
+not an additional operation by the environmental encoder.
+
+Attach (B1) to any supported equal-weight reducing head with this actual
+likelihood. With the same physical common-flag erasure,
+  ell_+ <= K delta,    K=g/(2alpha beta),               (B2)
+for all amplitudes in (B1). This constant is optimal over this family,
+even if genuine reference coherence b!=0 is required. Therefore
+  F_6,out-F_6 >= [6-2/alpha-2/beta]delta.               (B3)
+If 1/alpha+1/beta<3 and delta>0, (B3) is strictly positive.
+At alpha=3/4,beta=3/2 it is >=2delta.
+
+Proof. Put d=a-b, h=sqrt(1-b^2), and take the UNNORMALIZED root
+  G=sqrt(I+bF)=uI+vF,
+where u^2+v^2=1, 2uv=b and u^2-v^2=h. Because F anticommutes with Z,
+  GZG=hZ.
+As J=cI/2+gZ/2, the unnormalized residual is exactly
+  H=(I+aF)-G L G
+   =cI/2+(d+cb/2)F+(gh/2)Z.                          (B4)
+The two anticommuting involutions show directly that its eigenvalues are
+  (c+R)/2, (c-R)/2, each of multiplicity n,
+  R=sqrt(g^2+4q_0),
+  q_0=d^2+cbd-kb^2.
+The radical is real, since also R^2=4(d+cb/2)^2+g^2(1-b^2).
+Hence the normalized tail norm is
+  r_tail=(1/2)max(|c|,R).                              (B5)
+The maximum is essential: the residual need not have opposite-sign
+eigenvalues at every amplitude. Formula (B5) handles that boundary exactly.
+
+Since g>|c|, the positive excess above g/2 is zero if q_0<=0. If q_0>0,
+  r_tail-g/2=2q_0/(sqrt(g^2+4q_0)+g)<=q_0/g.
+Complete the square without an amplitude approximation:
+  q_0=(g^2/(4k))d^2-k(b-cd/(2k))^2
+      <=(g^2/(4k))d^2.
+Thus in all cases
+  (r_tail-g/2)_+ <= g d^2/(4k).                        (B6)
+
+The +/- eigenspaces of F have equal multiplicity n, so the actual
+normalized Umegaki divergence is exactly the BINARY divergence
+  D(U||S)=((1+a)/2)log((1+a)/(1+b))
+          +((1-a)/2)log((1-a)/(1-b)) >= d^2/2.         (B7)
+The endpoint convention is 0log0=0. The last inequality is binary
+Pinsker with full L1 distance |a-b|. Alternatively, differentiate this
+binary divergence twice in a: its second derivative is 1/(1-a^2)>=1,
+and its value and first derivative at a=b vanish. This proves (B7)
+for all a in the closed allowed interval by continuity.
+
+Equations (B6)–(B7), exact ell=theta(r_tail-g/2) and exact
+delta=theta D(U||S) prove (B2). The full physical surplus identity and
+e+e_out<=4 prove (B3), including negative signed ell. No claim that erasure
+transports the old benchmark was used. In fact (B4)'s h factor generally
+changes the erased old return, while the recomputed return stays L/2.
+
+Sharpness and its attribution. Let d tend to zero, choose
+  b=cd/(2k), a=b+d.
+These are valid amplitudes for sufficiently small nonzero d. Then
+  q_0=g^2d^2/(4k),
+  r_tail-g/2=(g/2)(sqrt(1+d^2/k)-1)
+           =g d^2/(4k)+O(d^4),
+  D(U||S)=d^2/2+O(d^4).
+The ratio tends to g/(2k). If c=0, choose b=d^2 and a=b+d instead;
+the same limit holds and b!=0. This is the local optimizer already
+present in XXII Proposition 1193.1. The addition is the GLOBAL upper
+bound (B2) on this aligned family, at every amplitude, together with
+its all-amplitude coherent surplus consequence; local sharpness is
+credited to that proposition. There is no spectral-floor or small-norm
+hypothesis on the amplitudes, and the proof is uniform in n and W.
+
+For arbitrary alpha,beta a compatible physical head can be realized with
+  q=diag(beta/g,alpha/g),
+  p=diag((1-alpha)beta/g,(1+beta)alpha/g),
+  0<theta<min(1,2lambda_min(p),2lambda_min(q)),
+  A_h=p-theta I/2, B_h=q-theta I/2.
+This realization and its provenance are exactly those of §1193. It is
+not a strict seed, and cap r+1 still depends on the supplied head.
+
+8. Validation and delivery boundary
+
+The proofs above are ordinary finite-dimensional mathematics. The local
+replay.py independently forms normalized joint matrices and recomputes
+their retained states, physical Petz returns, true entropy gaps and the
+common-flag output. It also checks noncommuting/singular sources in the
+audited reference class, coherent references in (B1), complex traceless
+unitaries, the exact norm formula across its inertia boundary, and the
+rational exponential certificate. The completed replay passed 598 matrix
+fixtures: 108 in the audited block-diagonal-reference class and 490 in
+the aligned coherent class, including four with same-sign residual
+eigenvalues. The latter fixtures also exhibit benchmark drift (largest
+observed full norm about 0.114635), so they test recomputation explicitly.
+
+An initial double-precision log evaluation produced a 4.28e-9 entropy
+cancellation discrepancy in an ill-conditioned fixture. This numerical
+boundary was addressed by computing 83 ill-conditioned reference matrix
+logs at 70 decimal digits with mpmath, while independently forming the
+physical matrices. The final largest debit-identity discrepancy was
+7.95e-10 at tolerance 2e-9; the other displayed matrix identities were
+within 1.83e-14. replay-result.json contains the full execution summary.
+These finite numerical checks supplement the proofs; they do not
+establish universal inequalities, spectral-floor uniformity, or a seed.
+
+No Lean, repository edits, worktree, remote write, Oracle, additional
+reviewer or delegation was used. No temporary source copies, downloads,
+or build products were created. Only the requested persistent local
+audit/proof, reproducible replay and compact source/result evidence are
+retained. The runner result and sentinel are published separately in the
+specified attempt directory; no runner-owned logs are modified.

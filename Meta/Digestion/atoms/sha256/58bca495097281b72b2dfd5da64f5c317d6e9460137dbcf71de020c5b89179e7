@@ -1,0 +1,147 @@
+**proposition 1205.1 (finite failure of a prescribed-erasure comparator).**
+Removing the quantitative small-amplitude hypotheses of XXII §1192
+invalidates both proposed universal extensions
+
+$$
+(v-z)_+\le\frac{g}{2\alpha\beta}D(U\Vert S),\qquad
+\left(\frac1\alpha+\frac1\beta<3\right)\Longrightarrow F_{6,T}\ge F_6.
+\tag{1205.1}
+$$
+
+They fail for a faithful coherent pair with retained dimension two,
+input environmental dimension four and output dimension three, with
+both actual entropy gaps positive and both scores below one.
+
+Proof. Use $r=n=2$, $\theta=1/100$, $h=\eta=1/1000$ and
+
+$$
+\begin{gathered}
+p=\operatorname{diag}(1/19,18/19),\quad
+q=\operatorname{diag}(10/19,9/19),\quad L=\operatorname{diag}(1/10,2),\\
+A_R=p-I/200=\operatorname{diag}(181/3800,3581/3800),\\
+B_R=q-I/200=\operatorname{diag}(1981/3800,1781/3800),\\
+A_h=A_R\otimes\operatorname{diag}(1-h,h),\qquad
+B_h=B_R\otimes\operatorname{diag}(h,1-h).
+\tag{1205.2}
+\end{gathered}
+$$
+
+In retained-first tail order $(R0E0,R0E1,R1E0,R1E1)$ put
+
+$$
+\widehat U=\operatorname{diag}(1,1,7/100,193/100),\qquad
+\widehat S=\begin{pmatrix}
+1&0&\eta&0\\0&1&0&-\eta\\
+\eta&0&1/50&0\\0&-\eta&0&99/50
+\end{pmatrix},\qquad U=\widehat U/4,\quad S=\widehat S/4.
+\tag{1205.3}
+$$
+
+The head traces are $99/100$, and the unnormalized tail partial traces
+are $2I_R$. Thus $\rho=A_h\oplus\theta U$ and
+$\sigma=B_h\oplus\theta S$ are full densities with exactly the $p,q$
+in (1205.2), and $q^{-1/2}pq^{-1/2}=L$ exactly.
+The environmental sector blocks of $\widehat S$ are
+$S(w,t)=\left(\begin{smallmatrix}1&t\\t&w\end{smallmatrix}\right)$
+at $(w,t)=(1/50,\eta),(99/50,-\eta)$. Their determinants
+$w-\eta^2>0$ prove faithfulness. The same two-by-two minor test gives
+
+$$
+\tfrac1{100}I<\widehat U,\widehat S<\tfrac{199}{100}I.
+\tag{1205.4}
+$$
+
+For $\widehat S$, the shifted minors have diagonal entries
+$99/100,w-1/100$ and $99/100,199/100-w$, respectively;
+their products exceed $\eta^2$. Hence these are centered norm-bounded
+perturbations $I+(99/100)A$, $I+(99/100)B$, with norms less than one,
+at finite amplitude. Both $[\widehat S,L]$ and
+$[\widehat U,\widehat S]$ are nonzero. The prior amplitude/floor
+hypotheses are not satisfied; no accepted theorem is contradicted.
+
+Here is an exact evaluation prescription. Cayley–Hamilton gives the positive root
+
+$$
+G(w,t)=\frac{S(w,t)+\sqrt{w-t^2}I}{\sqrt{1+w+2\sqrt{w-t^2}}}.
+\tag{1205.5}
+$$
+
+For $(w,u,t)=(1/50,7/100,\eta),(99/50,193/100,-\eta)$ form
+$H(w,u,t)=\operatorname{diag}(1,u)-G(w,t)L G(w,t)$.
+The rare block is positive definite and has trace $93/100$;
+the common block has one eigenvalue of each sign, with norm
+$\sqrt{(H_{00}-H_{11})^2+4H_{01}^2}$. The normalized $v$ is one
+fourth of the sum of these two norms.
+
+For each reference block set
+
+$$
+s_\pm=\frac{1+w\pm\sqrt{(1-w)^2+4t^2}}2,\quad
+q_w=\frac{\log s_+-\log s_-}{s_+-s_-},\quad
+p_w=\frac{s_+\log s_--s_-\log s_+}{s_+-s_-}.
+$$
+
+Since $\log S(w,t)=p_wI+q_w S(w,t)$, its unnormalized entropy
+contribution is $u\log u-(p_w+q_w)-u(p_w+q_ww)$.
+One fourth the sum of the two contributions is exactly $d=D(U\Vert S)$.
+Head residual signs, positive on its environmental zero sector and
+negative on its one sector for both retained coordinates, give
+
+$$
+\begin{gathered}
+a_h=(1-2h)[2-\theta(1+\operatorname{Tr}L/2)]
+=1975541/1000000,\qquad e_T=1985041/1000000,\\
+\Delta_T=\sum_i(A_R)_i\log\frac{(A_R)_i}{(B_R)_i}
++(1-\theta)(1-2h)\log\frac{1-h}{h}
+-\sum_i p_i\log\frac{p_i}{q_i},\\
+e=a_h+\theta v,\quad\Delta=\Delta_T+\theta d,\quad
+\delta=\theta d,\quad\ell=\theta(v-19/20).
+\tag{1205.6}
+\end{gathered}
+$$
+
+The exact standard-library replay, using only outward rational
+intervals, proves the strict enclosures
+
+$$
+\begin{aligned}
+v&\in(0.96500008617022,0.96500008617024),\\
+d&\in(0.00958428243124,0.00958428243125),\\
+v-19/20-(19/18)d&\in(0.00488334360391,0.00488334360392),\\
+\ell/\delta&\in(1.56507138409535,1.56507138409536),\\
+e&\in(1.98519100086170,1.98519100086171),\\
+\Delta_T&\in(6.83277242042502,6.83277242042504),\\
+\Delta&\in(6.83286826324933,6.83286826324935),\\
+F_{6,T}-F_6&\in(-0.000020482,-0.000020480),\\
+e^2/\Delta&\in(0.57676851917355,0.57676851917356),\\
+e_T^2/\Delta_T&\in(0.57668945037626,0.57668945037627).
+\tag{1205.7}
+\end{aligned}
+$$
+
+All interval endpoints are finite rationals. Here $\alpha=9/10$,
+$\beta=1$, so $g/(2\alpha\beta)=19/18$ and
+$1/\alpha+1/\beta=19/9<3$. The inequalities in (1205.7) refute
+both extensions (1205.1) at one fixed finite point.
+
+The return tail mass is $21/2000$, whereas its source mass is $1/100$.
+There is genuine benchmark drift: the flag-block matrix element
+$\langle0,f|M(Y)-Y_T|1,f\rangle$ lies in
+$(-0.000002188179235323,-0.000002188179235321)$.
+The calculation uses the actual root returns, not transported substitutes.
+The Kraus map of §1199 keeps this two-dimensional head and maps both
+tail basis vectors to one flag, giving the stated $4\to3$ environmental
+compression while preserving both marginals. $\square$
+
+At $\eta=0$ the rare environmental conditional ratio is $7/2>2$,
+crossing the high-likelihood residual sign. This explains why the local
+signed-floor argument cannot simply be integrated through arbitrary
+positive tails. The nonzero rational $\eta$ certifies a coherent failure
+without an unspecified continuity tolerance. Tensoring both hatted
+tail operators with $I_m$ and normalizing by $4m$ preserves all listed
+norms and entropies for every even tail dimension $n=2m$.
+This is a failure of the specified erasure's universal surplus mechanism.
+It does not refute strict-only compression, all-encoder localization,
+or the weaker implication from an output bound six to an input bound six:
+both fixture surpluses are negative and both scores are below one.
+

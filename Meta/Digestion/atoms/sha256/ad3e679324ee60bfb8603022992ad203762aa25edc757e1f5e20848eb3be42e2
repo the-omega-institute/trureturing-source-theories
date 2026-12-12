@@ -1,0 +1,50 @@
+**theorem 1206.1 (exact family threshold).** Fix any compatible head,
+$\theta$ and actual $\alpha,\beta$ in §1199. For the entire aligned
+family (1202.1), the assertion $F_{c,T}\ge F_c$ for every amplitude
+holds exactly when
+
+$$
+c\ge c_*:=\frac{e_Tg}{\alpha\beta},\qquad
+e_T=a_h+\theta g/2.
+\tag{1206.1}
+$$
+
+The threshold is unchanged if $|a|<1$ or genuine reference coherence
+$b\ne0$ is required. It concerns this fixed head, not a universal
+sharp coefficient for arbitrary coherent tails.
+
+Proof. Use the single spectral law already proved in §1202; no second
+aligned-family theorem is needed. If $v>z$, its (1202.4) and linear
+bound give
+
+$$
+\begin{aligned}
+e^2-e_T^2
+&=2a_h\theta(v-z)+\theta^2(v^2-z^2)\\
+&\le\left[\frac{a_hg}{\alpha\beta}
+          +\frac{\theta g^2}{2\alpha\beta}\right]\theta D(U\Vert S)
+=c_*\delta.
+\end{aligned}
+$$
+
+If $v\le z$, then $e\le e_T$ and every $c\ge c_*>0$ suffices
+directly. For necessity take the local attaining direction from
+XXII §1193 and §1202: $d_0\to0$, $b=c_0d_0/(2\alpha\beta)$,
+$a=b+d_0$. Its exact spectral formula gives
+
+$$
+\frac{e^2-e_T^2}{\theta D(U\Vert S)}
+\longrightarrow\frac{e_Tg}{\alpha\beta}=c_*.
+$$
+
+Every $c<c_*$ therefore fails at sufficiently small nonzero amplitude.
+At $c_0=0$ use $b=d_0^2$ for the same limit with $b\ne0$.
+The amplitudes can be strictly interior. This proves both directions,
+including the endpoint $c=c_*$. $\square$
+
+The threshold improves the sufficient head-free value $2g/(\alpha\beta)$
+obtained from $e+e_T\le4$, because $e_T\le2$. At coefficient six it
+reads $e_Tg/(\alpha\beta)\le6$ for this fixed-head family. It must not
+be extended to all centered tails: §1205 gives a physical counterexample
+to the local-constant globalization outside this spectral law.
+

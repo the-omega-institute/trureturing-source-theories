@@ -1,0 +1,81 @@
+**theorem 1200.1 (reference-block exponential payment).** Under §1199
+assume only $[S,L]=0$, with no commutation imposed on $U$. Define
+$b(t)=(e^t-1-t)/t$. If $0<t\le4$, $\alpha\ge t/2$ and $\beta\ge b(t)$, then
+
+$$
+v-z\le\frac{2}{t}D(U\Vert S),\qquad
+\ell_+\le\frac{2}{t}\delta,\qquad
+F_{c,T}-F_c\ge(c-8/t)\delta\quad(c\ge0).
+\tag{1200.1}
+$$
+
+There is no relative-amplitude bound, spectral floor or dimension constant;
+the source may have arbitrary coherence within the tail. Physical
+nonemptiness forces $t<2$ because $\alpha<1$. For $t\ge4/3$ this
+preserves coefficient-six surplus. At $\alpha=3/4$, $\beta=3/2$ one
+may take $t=3/2$, giving gain at least $2\delta/3$.
+
+Proof. Put $J=I-L=\alpha P-\beta Q$, $H=U-GLG$,
+$T=1_{(0,\infty)}(H)$, $X=T-P$, $A=P(I-T)P$ and $B=QTQ$.
+The witness $2T-I$ attains the trace norm. Since both block traces of
+$U-S$ vanish and $G$ commutes with $P,Q$, direct cyclic trace expansion gives
+
+$$
+v-z=2\{\operatorname{Tr}X(U-S)-\alpha\operatorname{Tr}SA
+                                      -\beta\operatorname{Tr}SB\}.
+\tag{1200.2}
+$$
+
+Projection multiplication gives $X^2=A\oplus B$. Its even diagonal
+powers are $A^j,B^j$ and its odd diagonal powers are
+$-A^{j+1},B^{j+1}$ for $j\ge1$, with $PXP=-A$, $QXQ=B$.
+Consequently the $P$ compression of $e^{tX}-I-tX$ is
+
+$$
+\frac{t^2}{2}A+\sum_{j\ge2}
+\left[\frac{t^{2j}}{(2j)!}-\frac{t^{2j-1}}{(2j-1)!}\right]A^j
+\le\frac{t^2}{2}A \quad(0<t\le4).
+$$
+
+The $Q$ compression is at most $(e^t-1-t)B$, using $0\le B\le I$.
+Block diagonality of $S$ therefore implies
+
+$$
+\operatorname{Tr}S(e^{tX}-I-tX)
+\le(t^2/2)\operatorname{Tr}SA+(e^t-1-t)\operatorname{Tr}SB.
+\tag{1200.3}
+$$
+
+For faithful $S$, Gibbs variational, Golden–Thompson and $\log x\le x-1$ give
+
+$$
+\begin{aligned}
+t\operatorname{Tr}UX
+&\le D(U\Vert S)+\log\operatorname{Tr}\exp(\log S+tX)\\
+&\le D(U\Vert S)+\log\operatorname{Tr}Se^{tX},\\
+\operatorname{Tr}X(U-S)
+&\le D(U\Vert S)/t+(t/2)\operatorname{Tr}SA+b(t)\operatorname{Tr}SB.
+\end{aligned}
+$$
+
+Insert this into (1200.2); both penalty coefficients are nonpositive.
+Use (1199.3) and $e+e_T\le4$, treating $\ell\le0$ directly, to obtain
+(1200.1). The supported limit was proved in §1199. An exact parameter
+certificate is
+
+$$
+e^{3/2}\le\sum_{k=0}^{5}\frac{(3/2)^k}{k!}
++\frac{(3/2)^6/6!}{1-3/14}
+=\frac{126209}{28160}<\frac92,
+$$
+
+so $b(3/2)<4/3<3/2$. $\square$
+
+The physical family $q=\operatorname{diag}(2/3,1/3)$,
+$p=\operatorname{diag}(1/6,5/6)$,
+$A_h=(p-\theta I/2)\otimes\tau_h$,
+$B_h=(q-\theta I/2)\otimes\tau_h$, $0<\theta<1/3$, realizes this
+likelihood for every centered tail. This is the family already used
+in XXII §1192. It establishes nonemptiness, not an above-six seed;
+its erased pair satisfies the classical conditional Pinsker bound two.
+

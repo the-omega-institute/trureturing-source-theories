@@ -1,0 +1,72 @@
+**theorem 1202.1 (aligned-family global payment).** In §1199 take
+$n\ge2$, a traceless unitary $V$ on $\mathbb C^n$, and
+
+$$
+F=\begin{pmatrix}0&V\\V^*&0\end{pmatrix},\qquad
+U=\frac{I+aF}{2n},\quad S=\frac{I+bF}{2n},\qquad
+-1\le a\le1,\quad -1<b<1.
+\tag{1202.1}
+$$
+
+Then the tail marginals are $I_R/2$, and, with $k=\alpha\beta$,
+$c_0=\alpha-\beta$, $d_0=a-b$ and $q_0=d_0^2+c_0bd_0-kb^2$,
+
+$$
+\begin{gathered}
+v=\max\{|c_0|/2,\sqrt{z^2+q_0}\},\qquad
+D(U\Vert S)=d_{\rm Ber}((1+a)/2\Vert(1+b)/2),\\
+(v-z)_+\le\frac{g}{2k}D(U\Vert S),\qquad
+\ell_+\le\frac{g}{2k}\delta,\\
+F_{c,T}-F_c\ge\left[c-\frac2\alpha-\frac2\beta\right]\delta
+\quad(c\ge0).
+\tag{1202.2}
+\end{gathered}
+$$
+
+The linear loss/debit constant $g/(2k)$ is sharp within this family,
+even requiring $b\ne0$. The sufficient likelihood condition
+$1/\alpha+1/\beta\le3$ preserves $F_6$ at every amplitude in this
+family; at $\alpha=3/4$, $\beta=3/2$ its gain is at least $2\delta$.
+The labels $U,S$ commute with each other, but $S$ is coherent with $L$
+when $b\ne0$. This is a special family, not arbitrary coherent references.
+
+Proof. Set $Z=P-Q$. Then $F^2=I$, $FZ=-ZF$ and
+$\operatorname{Tr}_E F=0$. Write $G_0=\sqrt{I+bF}=uI+wF$, where
+$u^2+w^2=1$, $2uw=b$, $u^2-w^2=\sqrt{1-b^2}$. Thus
+$G_0ZG_0=\sqrt{1-b^2}Z$. The unnormalized residual is exactly
+
+$$
+H_0=\frac{c_0}{2}I+(d_0+c_0b/2)F
+                      +\frac g2\sqrt{1-b^2}Z.
+\tag{1202.3}
+$$
+
+Its eigenvalues are $(c_0\pm\sqrt{g^2+4q_0})/2$, each with
+multiplicity $n$, proving the norm formula, including same-sign inertia.
+The radical is real by (1202.3). Since $g>|c_0|$, if $v>z$ the square-root
+branch is active and
+
+$$
+v^2-z^2=q_0
+=\frac{g^2}{4k}d_0^2-k\left(b-\frac{c_0d_0}{2k}\right)^2
+\le\frac{g^2}{4k}d_0^2\le\frac{g^2}{2k}D(U\Vert S).
+\tag{1202.4}
+$$
+
+The binary entropy formula follows from the two equal-multiplicity
+eigenspaces of $F$. Its second derivative in $a$ is $1/(1-a^2)\ge1$,
+so $D(U\Vert S)\ge d_0^2/2$, also at $a=\pm1$ by continuity.
+Divide (1202.4) by $v+z\ge g$ for the linear bound and use (1199.3).
+If $v\le z$, the signed surplus bound follows directly.
+For sharpness take $d_0\to0$, $b=c_0d_0/(2k)$ and $a=b+d_0$.
+Then $v-z=gd_0^2/(4k)+O(d_0^4)$ and
+$D(U\Vert S)=d_0^2/2+O(d_0^4)$. At $c_0=0$ use $b=d_0^2$
+to retain coherence with the same limit. This attaining direction
+is inherited from XXII Proposition 1193.1. $\square$
+
+An algebraic decomposition used to calculate these eigenvalues is not
+an environmental operation on the retained qubit. The encoder remains
+the one flag map, its cap remains $r+1$, and its benchmark is recomputed.
+This single statement includes the aligned special case from the supplied
+exponential audit; no second copy is asserted as an additional result.
+
