@@ -1,0 +1,97 @@
+**corollary 94.1 (same-family Gaussian heat minimax order).** Fix $a>0$, $q\ge2$, $m=2q-2$, and $D=2m+1=4q-3$. Each causal query at a positive physical age observes the complete matrix $H_\mu(t)+\sigma Z$, where $Z$ is a fresh standard Gaussian in the real symmetric port-matrix space with its Frobenius inner product, all noises and the private seed are independent, and $\sigma\ge0$ is known. The worst expected absolute error for normalized centered DC, minimized over all measurable privately randomized adaptive strategies of at most $m$ queries, is uniformly
+
+$$
+\operatorname{Risk}(\epsilon,\sigma)=\Theta\bigl(\epsilon^D+\min(\epsilon,\sigma)\bigr)
+$$
+
+as $\epsilon\downarrow0$, either for $q=2$ at arbitrary positive finite ages, or for any fixed $q\ge2$ with each normalized age $\epsilon t\le S$, where $S$ is the sufficiently small fixed cutoff in §91. Precisely, $\operatorname{Risk}=\inf_A\sup_\mu\mathbb E_{\xi,Z}|\widehat Q_A-Q_\mu|$, where $A$ ranges over the stated causal policies and each input is fixed before seed and noises. Constants depend on the fixed physical data, $q$ and the fixed cutoff and are uniform in $\sigma$. This conclusion uses the separately proved exact-data lower bound in §91 or §92 in its respective age class. The upper bound is attained by the specified designs; it is not an upper bound for every policy. The corresponding balanced-port scalar and nonzero centered matrix direction inherit the fixed physical scalings of II §87. No sharp unknown-node adaptive Gaussian constant is asserted.
+
+Proof. The complete concise author proof follows. Its `proof.txt` and `two-atom-all-ages.txt` antecedents are the exact-data proofs already retained in §§91–92.
+
+```text
+Actual Gaussian measurement noise in the same positive-network experiment
+
+Continue the physical rank-one visible family of Theory II §§87–88 and the
+adaptive exact-data lower bounds in proof.txt and two-atom-all-ages.txt.
+Use m=2q-2, q>=2, D=2m+1 and fixed a, masses and port frame. At each
+chosen physical age t>0 observe the complete matrix
+  Y=H_mu(t)+sigma Z,
+where Z is a fresh standard Gaussian in the finite real symmetric
+port matrix space with its Frobenius inner product and sigma>=0
+is the known noise standard deviation. All noises and the private seed
+are independent and the strategy is causal. Measure worst expected
+absolute error for the normalized centered DC quantity Q_mu.
+
+Theorem. For an arbitrary privately randomized adaptive strategy of
+at most m queries, the minimax risk satisfies
+  Risk(epsilon,sigma) = Theta(epsilon^D + min(epsilon,sigma)),
+uniformly in sigma>=0 as epsilon goes to zero, in either of these
+two actual classes:
+  (i) q=2 and ages arbitrary positive;
+  (ii) any fixed q>=2 and ages satisfying epsilon*t<=S,
+where S is the fixed small positive constant from proof.txt.
+The constants depend on the fixed physical parameters and on q.
+The balanced-port scalar and nonzero centered matrix direction
+inherit the order by the fixed scalings of §87.
+
+First, the exact-data risk is a lower bound on the noisy risk.
+From any exact read one can add a fresh independent private
+Gaussian to simulate the noisy policy. All future choices
+including stopping have precisely their stipulated law and the
+same age constraints. The independent noises can be included in
+the private seed of an exact-read policy. Therefore proof.txt
+or two-atom-all-ages.txt gives the structural epsilon^D term.
+
+For the noise term choose one fixed q-node law in the interior
+of [0,1] with mutually distinct nodes and strictly positive weights.
+In the physical scale [a,a+epsilon] translate every node by the
+same positive delta, with delta<=c_0 epsilon, so both laws remain
+in the actual interval. Take delta=c_1 min(epsilon,sigma) for
+sigma>0, with the constant c_1 sufficiently small as stated
+below. These two actual laws and graphs are fixed before the
+strategy's private seed. The DC separation is
+  |Q_mu-Q_mu'|=sum_j w_j delta/(lambda_j(lambda_j+delta))
+              >= delta/(a+epsilon)^2.
+Their physical full-heat difference has Frobenius norm bounded
+by ||V||_F delta/(ea), uniformly over ALL ages, by the scalar mean
+value bound
+  |exp(-t lambda)-exp(-t(lambda+delta))|<=delta t exp(-at)
+                                        <=delta/(ea).
+Here V is the physical nonzero rank-one visibility matrix of §87.
+For a fixed seed and past data the two conditional Gaussian laws have
+equal covariance; their KL is at most ||V||_F^2 delta^2/(2 e^2 a^2
+sigma^2), uniformly in the causal age choice. The KL chain rule,
+including the common independent seed and any padded ignored reads,
+gives this bound times m for the entire data transcript. Taking c_1
+small enough fixes that KL below 1/8, uniformly. Pinsker gives total
+variation at most 1/4. Any absolute-error estimator has maximum risk
+at least separation times (1-TV)/4, by thresholding at the midpoint
+to form a test. This proves a positive multiple of min(epsilon,sigma)
+for the same physical family. For sigma=0 the term is zero.
+
+For the upper bound, use the deterministic tuned Radau design of
+§88. Its ages converge to a fixed finite positive list and its
+coefficients, in the form of a constant plus a linear combination
+of the actual unnormalized heat readings, are uniformly bounded.
+Indeed the Radau moment construction gives coefficients b_j in
+exp(-t_j(lambda-a)) converging to finite weights at bounded ages.
+The coefficients for the actual readings are b_j exp(a t_j).
+Project each observed matrix onto V after subtracting the known
+fixed terms; that scalar observation has exact mean f_mu(t_j)
+and Gaussian noise standard deviation sigma/||V||_F. The error
+of the affine estimator is bounded in expectation by its uniform
+bias O(epsilon^D) plus C sigma. The ages fit the small normalized
+age requirement for sufficiently small epsilon. Alternatively, the
+no-query interval midpoint has error O(epsilon) uniformly
+because Q_mu is between 1/(a+epsilon) and 1/a. Use the first
+estimator when sigma<=epsilon and the second otherwise. This proves
+the stated upper, and the two lower bounds combine by max>=sum/2.
+
+This establishes the order, including the transition at noise
+scale epsilon^D for the actual same unknown-node network family.
+It uses fresh Gaussian matrix observations and absolute error.
+The known-node Euclidean weight-ball Gaussian constant in Theory I
+§69 is an antecedent with different physical parameter set. No
+leading constant for unknown-node adaptive Gaussian risk is asserted.
+```
+

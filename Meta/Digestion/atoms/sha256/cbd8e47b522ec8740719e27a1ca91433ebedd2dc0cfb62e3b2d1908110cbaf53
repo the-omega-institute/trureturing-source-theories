@@ -1,0 +1,10 @@
+## 95. Gaussian attribution and verification boundary
+
+The root heat research author supplied this noise corollary after the exact-data results. The structural lower bound uses independent Gaussian simulation from exact data. The noise lower bound uses two actual translated interior node laws chosen before the private seed and a KL chain bound uniform over all causal ages. The upper bound uses the bounded physical Radau coefficients and the no-query midpoint when noise exceeds the interval width. General $q$ retains the small normalized-age cutoff; unrestricted ages are proved only at $q=2$. The crossover at $\sigmasymp\epsilon^D$ is an order statement, and no sharp leading constant, external priority, Lean/kernel or frozen acceptance is claimed. This supplements the same-family targets in [Requests #1943](https://github.com/the-omega-institute/trureturing-requests/issues/1943), retaining the earlier exact-data, cable and Hodge distinctions.
+
+Author/replay input `gaussian-risk.txt`: SHA-256 `988dddb28b79820fe8aadae27e19d72cafb25bdfb24c048e296eff41874f52f0`.
+
+Independent ordinary-mathematical audit `other-audit/gaussian-audit.txt`: SHA-256 `396a07fcfef33bc774b023ecac4e11ed14cf70e7347287e440da707ca908c44e`. The audit approves its stated conditional scope and requires preservation of the displayed hypotheses.
+
+The Gaussian audit is conditional on the separately audited exact-data bounds. Its two requested clarifications are applied in the formal statement and attribution above: the infimum-over-policies risk quantifier and the I §70 methodological antecedent. The exact-data publication receipt separately verifies delivery and approval of §§91–92.
+
