@@ -2006,3 +2006,110 @@ Intersect the probability-one cap events over the 54810 worlds. For almost every
 The geometry, coefficient map, and four-input construction are from §§74–75 at [Theory edff1d53e830](https://github.com/the-omega-institute/trureturing-source-theories/blob/edff1d53e830ae00a4143ec25628b0df0301b84a/docs/develop/theory/SHARED_EDGE_THETA_SMITH_READOUTS_CONTINUATION_II.md#74-original-coordinate-recovery-after-an-untrusted-zero-prefix). The new part is the weighted decision-tree calculation on the static family and its quantitative transfer to all the original targets. The full-fibre adaptive cap and its positive-error minimax risk remain open. The prefix hypothesis here is that the 65 reported coordinates are zero.
 
 ## 追加锚（本行以下为增补区）
+
+## 78. Fifteen reads for current and the entire ambient response
+
+**theorem 78.1 (nineteen-state physical obstruction).** Keep Theorem 74.1's original simplicial complex, integer boundaries, gain, connection, unit conductances, and untrusted reported-zero prefix of 65 mask edges. For either complementary circuit and every $k\ge3$, a private adaptive policy with additional cap fourteen almost surely on each fixed legal world has worst-fixed-world error at least $1/1497328$ for the full residue current and for the entire ambient response $(I+2\Delta_1)i(z)$. This holds with exactly four substitutions and with at most four. Their uniform pointwise-zero-error adaptive caps for the full experiment therefore lie in $[15,18]$, or $[80,83]$ including the prefix. The finite static family defined below has exact cap fifteen for these two targets and exact cap thirteen for each $\beta_{2^j}$, $2\le j\le k$, and the gain modulo $2^k$. A thirteen-read policy on that family even recovers its integer gain. For the full experiment the latter targets retain the interval $[13,18]$ and §76's cap-twelve error bound $1/27405$.
+
+**Proof.** Use the actual integral circulations $c,d_a,d_b$ from §74. On $C_1$, the oriented 29-edge traversal is
+$$
+ U_{ad},-V_d,Q_{db},-L_{ab},Q_{ac},V_c,U_{cb},-P_{ab},
+$$
+with lengths $4,1,5,4,5,1,4,5$. Normalize each queried original coordinate by its known traversal sign. The first fourteen edges run from upper $a$ to lower $a$. Closing with $V_a$ gives $d_a$. The reversed arc from position ten to position twenty-four closes with $V_b$ and gives $d_b$. Thus their integer boundaries vanish, their only retained coefficients are respectively $V_a=1$ and $V_b=1$, and their gains are $4,2,-2$ for $c,d_a,d_b$. Gain counts one distinguished segment on each $U,Q$ path. The verticals $V_a,V_b$ are the shared original edges. Interchanging source vertices $c,d$ gives the literal construction on $C_2$.
+
+Let
+$$
+ T=\{(u,v,w,x)\in\{0,1,2\}^4:u+w=v+x\text{ as integers}\},\qquad
+ z_t=xc+(u-x)d_a+(x-w)d_b.
+$$
+There are $1^2+2^2+3^2+2^2+1^2=19$ inputs. Their normalized letters on the four regions $[0,10),[10,14),[14,24),[24,29)$ are $u,v,w,x$, with physical capacities $(10,4,10,5)$. Their only possibly nonzero retained coefficients and their gains are
+$$
+ V_a=u-x,\qquad V_b=x-w,\qquad H(z_t)=2(u+w).
+$$
+Put $s_t=\mathbf1_{u\ne x}+\mathbf1_{w\ne x}$ and $r_t=4-s_t$. For each input fix every complete received word that reports zero on the retained prefix and off the mask, and replaces exactly $r_t$ circuit letters by either of the other two ternary letters. These are all fixed worlds before any policy or private seed. Nonzero differences have absolute value one or two, so each word has exactly four actual residue discrepancies for every $k\ge3$. Distinct inputs remain distinct modulo $2^k$. The residual budgets occur with multiplicities $(3,12,4)$ for $r=4,3,2$, giving
+$$
+ N=3\binom{29}{4}2^4+12\binom{29}{3}2^3+4\binom{29}{2}2^2=1497328.
+$$
+The world is the pair consisting of its input and complete received word; within each input the discrepancy support and alternative letters are unique. Hence this count has no duplication.
+
+For a particular adaptive history of $m\le15$ fresh circuit reads, let $e_t$ be its observed discrepancies from input $t$. Exactly
+$$
+ \binom{29-m}{r_t-e_t}2^{r_t-e_t}
+$$
+worlds of that input realize the history, taking an invalid binomial as zero. Indeed the observed disagreements are forced and the remaining discrepancies can occupy any unread coordinates. Since $29-m\ge14>4$, feasibility is exactly $e_t\le r_t$. This counts members of the already fixed family. Matching a deterministic policy's replies at its recorded physical coordinates forces the same choices inductively, including choices that depend on identities or order. Consequently the sufficient state consists of the remaining capacities and residual candidate budgets; every fresh coordinate in a given region has the same successor problem. Queries outside the circuit give constant zero on this family and can be simulated internally. Early stopping can be padded with ignored fresh circuit reads.
+
+At a monochromatic candidate state the target is known. Otherwise, with no remaining reads it is unknown. At any other state, recovery is possible precisely when some region with positive remaining capacity has all three reply successors recoverable. The short replay below evaluates this exact recurrence, without an external certificate: current loses at fourteen and wins at fifteen; parity of $u+w$ loses at twelve, while the integer sum wins at thirteen. It explicitly decrements each physical capacity. Its sole additional losing rule is the following pair bound. For two surviving inputs with distinct target labels and residual budgets $a,b$, let $d$ be the total remaining capacity in regions where their predictions differ. If $\min(h,d)\le a+b$, both can survive any future policy: answer their common prediction on equal regions, and on a differing region choose one prediction, charging one error to the other while it has budget. At most $\min(h,d)$ such charges occur. Exact-four completion remains available at the audited depths. Hence this pair bound is valid, and induction on $h$ proves the replay's Boolean answers. Choosing a successful region at each winning state and the first unread physical edge of that region constructs the attaining policy.
+
+For a private cap-fourteen policy, intersect its probability-one cap events over the finite $N$ worlds. For almost every seed its deterministic restriction fails on at least one world, since the current root loses. Thus $\sum_w\Pr(\mathrm{error}\mid w)\ge1$, and one single fixed world has risk at least $1/N$. Its choice can depend on the policy's law, never on its realized seed. This proves the full-experiment lower bound in either substitution convention. The winning strategy proves the restricted upper bound; the global upper bound eighteen remains Theorem 74.1.
+
+Use the original entire ambient matrices $\Delta_1=B_1^{\mathsf T}B_1+B_2B_2^{\mathsf T}$. For every $k$,
+$$
+ G_k=\sum_{m=0}^{k-1}(-2\Delta_1)^m,\qquad
+ (I+2\Delta_1)G_k=G_k(I+2\Delta_1)=I-(-2\Delta_1)^k=I\pmod{2^k}.
+$$
+The last power has every entry divisible by $2^k$. Applying $G_k$ to a correct entire response and restricting recovers the current; conversely the current gives the response by zero extension and $I+2\Delta_1$. These deterministic output maps preserve the static word, seed, and read count, including all off-mask output entries. They prove both Hodge conclusions on the original complex, without assuming a numerical surrogate for its triangles or treating outputs as input observations.
+
+Finally the original triangle chain $F$ satisfies $B_2F=2^k u_0$, with $[u_0]$ of exact order $2^k$. The original coefficient connecting map gives
+$$
+ \beta_{2^j}(H[F\bmod2^j])=2^{k-j}H[u_0].
+$$
+Thus the coefficient target determines exactly $H\bmod2^j$. On this family its partition is $(u+w)\bmod2$ for $j=2$, $(u+w)\bmod4$ for $j=3$, and the five integer sums for $j\ge4$. Gain modulo $2^k$ has the second partition when $k=3$ and the five-sum partition when $k\ge4$. Each target determines parity; each is determined by the integer sum. The replay therefore proves exact restricted cap thirteen for all of them. They do not inherit the nineteen-current obstruction at fourteen. §76 supplies their already merged quantitative cap-twelve bound, which is preserved. $\square$
+
+## 79. Pinned sources and standalone replay
+
+The geometric and ambient antecedents retain The Omega Institute and prior authors' attribution and CC-BY-4.0 notice. The exact source pins are Theory `edff1d53e830ae00a4143ec25628b0df0301b84a` for original-volume Physical model and Theorem 39.1 and this volume §74; and `5f79bb0ada49b380cba8bf52a776aef9911a21c2` for the merged §§76–77. At the former pin, the original-volume SHA256 is `474937a9343222180168a826ffcc479e86db0c1050de3de7e0723675a7a30717` and this volume's is `e381e11443a029e36c67fe0f5caef9662588fb538987e66872fc9d30bccce927`; at the latter pin this volume's is `c4e5580b959b370b471430c69eadfcd21a99528cc6079c42b5a625bb64f875df`. The nineteen-state extension and its finite capacity analysis are the new scope. The full-fibre exact optimum and positive-error minimax curve remain open.
+
+Save the following as a Python file and run `python3 -I -B` on it. It uses only the standard library and writes nothing. Output is `PASS 1497328 current caps 14/15: False/True; parity cap12: False; sum cap13: True`. The proof above justifies its finite states and pair bound; it needs no author program or certificate file.
+
+```python
+from functools import cache
+from itertools import product
+from math import comb
+
+T = tuple(t for t in product(range(3), repeat=4) if t[0]+t[2] == t[1]+t[3])
+C = (10, 4, 10, 5)
+R = tuple(4-(u != x)-(w != x) for u, v, w, x in T)
+assert len(T) == 19
+N = sum(comb(29, r)*2**r for r in R)
+assert N == 1497328
+
+def recoverable(H, label):
+    @cache
+    def W(c, live):
+        if len({label[i] for i, r in live}) <= 1:
+            return True
+        h = H-29+sum(c)
+        if h == 0:
+            return False
+        if h <= 8 or len(live) <= 4:
+            for p, (i, a) in enumerate(live):
+                for j, b in live[:p]:
+                    d = sum(c[q] for q in range(4) if T[i][q] != T[j][q])
+                    if label[i] != label[j] and min(h, d) <= a+b:
+                        return False
+        queries = sorted((q for q in range(4) if c[q]), key=lambda q: (
+            max(sum(T[i][q] == a for i, r in live) for a in range(3)),
+            -c[q], -q))
+        for q in queries:
+            nc = tuple(n-(p == q) for p, n in enumerate(c))
+            children = [tuple((i, r-(T[i][q] != a)) for i, r in live
+                              if r >= (T[i][q] != a)) for a in (2, 1, 0)]
+            children.sort(key=lambda x: -len(x))
+            if all(W(nc, child) for child in children):
+                return True
+        return False
+    answer = W(C, tuple(enumerate(R)))
+    W.cache_clear()
+    return answer
+
+identity = tuple(range(19))
+parity = tuple((u+w) % 2 for u, v, w, x in T)
+integer_sum = tuple(u+w for u, v, w, x in T)
+assert recoverable(14, identity) is False
+assert recoverable(15, identity) is True
+assert recoverable(12, parity) is False
+assert recoverable(13, integer_sum) is True
+print('PASS', N, 'current caps 14/15: False/True; parity cap12: False; sum cap13: True')
+```
+
+## 追加锚（本行以下为增补区）
