@@ -2167,3 +2167,49 @@ Production used the existing `consensus-rnd:sshx` research seat, supplied compan
 The control here is not generally the actual $L$ eigenbasis and $P\ne Q$, so §§1226–1230's equal aggregate retained tail hypothesis does not cover these irreducible heads. Yet these examples have vanishing ordinary score: the diagonal model has $e_0^2/\Delta=O_b(1/n)$ by XIX §1093.3, and the one-copy comparisons above bound the new score by $O_b(1/n+\varepsilon_n+\delta_n^2/\Delta'_n)\to0$ (omit the split term for §1233). Thus they obstruct uniform sublinear-width critical **experiment** simulation for all coherent heads, while strict $e^2/\Delta>6+\eta$ score localization of XXII Open hypothesis 1183.1 remains open. No above-six seed, universal coefficient-six theorem, or first solution of the full original problem is claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 1236. Gaussian experiments and prior-uniform risks for the fixed-coherence head
+
+This continuation of §§1231–1235 uses the actual fixed-coherence family of Theorem 1234.1, with $0<b,c<1$, $\varepsilon_n\to0$, and $N_n\Delta'_n\to\lambda\in(0,\infty)$. Write $d=\|\cdot\|_1/2$, $a=\sqrt{\lambda/2}$, and $\mathcal G_a=(N(+a,1),N(-a,1))$. Deficiency always uses a common channel for the two labels and maximum per-label error. The new conclusions concern the whole binary experiment and all priors, extending the equal-prior distance conclusions already published in #1294.
+
+**theorem 1236.1 (two-way Gaussian limit and all-prior testing).** The actual coherent experiment $\mathcal E'_n=((\rho'_n)^{\otimes N_n},(Y'_n)^{\otimes N_n})$, with its ordinary return genuinely recomputed from the actual reference and marginals, converges in both directions of deficiency to $\mathcal G_a$. With prior $\pi$ on its source label, the optimal Bayes error converges uniformly for $\pi\in[0,1]$ to
+
+$$
+R_a(\pi)=\pi\Phi(u-a)+(1-\pi)\Phi(-u-a),\qquad
+u=\frac{\log((1-\pi)/\pi)}{2a}.
+$$
+
+The endpoints are continuous limits. Uniformly over all copywise environmental CPTP encoders of total output dimension $k_n=o(n)$, the Bayes error of the encoded source and its recomputed return converges uniformly in $\pi$ to $\min(\pi,1-\pi)$. Encoders may depend on the full pair and on $n,N_n$, quantum outputs are allowed, and collective decoders are unrestricted; every retained classical record counts in $k_n$.
+
+Proof. The physical channels $M,J$ of Theorem 1232.1 compare the coherent source–return experiment and its phase-dephased counterpart in both directions at error $O_b(\sqrt{N_nq'_n})$. The split-phase comparison in Theorem 1234.1 then compares the dephased pair with the old diagonal experiment augmented by an independent uniform duplicate flag, in both directions at error $O_b(\sqrt{N_n}\delta_n)$. Both errors vanish. These comparisons concern actual return labels, including the change from $L$ to $L'$, and $\Delta'_n/\Delta_n^0\to1$ preserves the critical parameter. Appending and discarding the independent flag is an exact equivalence.
+
+The proof of XIX Theorem 1094.2 establishes convergence of the old experiment itself. Its commuting phase-block eigenbasis is an exact classical representation; the binary likelihood is sufficient. Under source-law quantile coupling the likelihoods satisfy $L_n\to L$ almost surely and $\mathbb E L_n=\mathbb E L=1$, so
+
+$$
+\mathbb E|L_n-L|=2-2\mathbb E\min(L_n,L)\longrightarrow0.
+$$
+
+The conditional coupling kernels carry the source laws exactly in both directions and carry the return laws with error at most $\mathbb E|L_n-L|/2$. Composition gives the asserted two-way convergence for the coherent experiment. Maximum per-label simulation error bounds the change of every prior-weighted testing risk by that same error, independently of $\pi$. The Gaussian likelihood threshold is $u$, yielding the displayed risk. For the encoded pair, Theorem 1234.1 gives uniform coalescence of its two labels. Preparing their midpoint and discarding the observation compare it with a constant experiment at maximum error half their distance; its risk is $\min(\pi,1-\pi)$. $\square$
+
+**theorem 1236.2 (physical linear-width interpolation).** For each $\gamma\in[0,1]$ there are explicit copywise environmental channels on the same coherent family whose encoded actual source–return experiment $\mathcal F'_{n,\gamma}$ converges in both directions to $\mathcal G_{a_\gamma}$, where $a_\gamma=\sqrt{\gamma\lambda/2}$. Their reverse deficiency to the original coherent experiment obeys
+
+$$
+\delta(\mathcal F'_{n,\gamma}\to\mathcal E'_n)
+\longrightarrow\Phi(-a_\gamma)-\Phi(-a).
+$$
+
+Their Bayes risks converge uniformly in the prior to $R_{a_\gamma}$, interpreted as $\min(\pi,1-\pi)$ when $\gamma=0$. Choose $m_n$ retained scales with $m_n/n\to\gamma$: the encoder records both signs at those scales and pools the rest, using at most $2m_n+1$ environmental records, or $2n$ when all scales are retained.
+
+Proof. First dephase the actual environment in its split phase basis, discard its duplicate index, and apply XIX Theorem 1094.2's sign-paired scale encoder. This composition is a physical environment-only channel. Dephasing sends the actual source and reference exactly to their split diagonal counterparts. Recomputing the return after this channel with the actual new retained likelihood $L'$ is therefore exactly the physical encoded return; no identity $M(Y')=Y'_{\rm deph}$ is used. The uniform split-phase source/reference and recomputed-return comparison of Theorem 1234.1 bounds both output labels against the old sign-paired experiment by $O_b(\sqrt{N_n}\delta_n)=o(1)$. The duplicate index has been discarded, not retained as a free output register.
+
+XIX Theorem 1094.2 gives two-way convergence of the old sign-paired experiment to $\mathcal G_{a_\gamma}$ and the exact Gaussian reverse deficiency $\Phi(-a_\gamma)-\Phi(-a)$. Theorem 1236.1 gives the corresponding two-way comparison for the target coherent experiment. Composing the common simulations in the two directions bounds the difference of the physical and Gaussian deficiencies by the sum of the vanishing endpoint errors. The same comparisons transfer every prior-weighted risk. At $\gamma=0$ the deficiency is $d_\lambda/2$; at $\gamma=1$ it is zero. $\square$
+
+## 1237. Attribution and scope of the Gaussian continuation
+
+The diagonal Gaussian-experiment limit, likelihood-coupling argument and sign-paired Gaussian reverse formula are inherited from XIX §1094.2. The new repo-derived deductions are their transfer through the actual physical maps to the fixed-coherence irreducible head, the resulting prior-uniform risks, and the explicit recomputed-return interpolation. Standard statistical ingredients are binary likelihood sufficiency, coupling and contraction; no new general Gaussian comparison theorem or worldwide priority is claimed.
+
+The supplied research continuation `gaussian-experiment.txt` was independently approved without mathematical repair in the kernel-free downstream audit of 12 December 2026. Production used the existing `consensus-rnd:sshx` research seat, that independent audit (model identity not recorded in its artifact), and this serial publication editor following the repository writing and scoped-intake skills. The audit reuses the previously approved dependencies. Existing source authorship and license remain intact. The [already-published proof and finite replay](../../../replay/petz-coherent-critical-1231/) from #1294 support those dependencies; they are linked rather than copied or rerun as evidence of these new asymptotic quantifiers. The proofs above supply the new implications.
+
+These are critical-scaling limits for the stated copywise encoders. Joint environment encoders, arbitrary coherent heads and strict ordinary-score localization above six remain outside these conclusions. They do not resolve the full coefficient problem on Requests #1751 or assert Lean/kernel or frozen acceptance. Earlier sections retain their original scope and bytes.
+
+## 追加锚（本行以下为增补区）
