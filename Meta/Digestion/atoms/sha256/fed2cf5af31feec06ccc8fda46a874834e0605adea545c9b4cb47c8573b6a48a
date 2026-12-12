@@ -1,0 +1,14 @@
+## 541. Original Wu normalization on a balanced occupation fibre
+
+This append concerns the original unassisted inequality (3.54) in Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1](https://arxiv.org/html/2610.33686v1), Theorem 3.1, Conjecture 3.14 and Remark 3.15. Antecedents are read at Theory `78bdcf5b00ffd914a49cd967eeb58b8adf86266c`: X §§491–500, XI §§501, 511–540, the all-real repeated-middle/four-root thickening, and Global marginal sectors, Theorem 39.1 in §39.2. The directed-cell normalization and physical clock are inherited. The new deduction is a strict full-complex arbitrary-spectrum occupation box over an entire real exponent interval at explicit finite unequal fields.
+
+Use occupation order $00,01,10,11$, ordinary trace and natural logarithms. Put $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$, $N=e^*e$, $J_w=e\otimes I$, and either $J_c=Z\otimes e$ (CAR) or $J_c=I\otimes e$ (positive exchange). Thus the CAR jump is $E_{01}-E_{23}$ and the warm jump is $E_{02}+E_{13}$. Fix
+
+$$
+z_w=8,\quad z_c=4096,\quad B=12\log2,\quad D=\frac{\operatorname{diag}(1,4096,8,32768)}{36873},\qquad
+L=\sum_{j=w,c}\frac{2(K_{J_j}+z_jK_{J_j^*})}{1+z_j},\quad
+K_V(X)=\tfrac12\{V^*V,X\}-V^*XV.
+$$
+
+At the CAR sign, $C=\operatorname{diag}(1,1,1,-1)$ transfers this forward gauge to Wu's backward signed-Wick gauge: conjugate both input and jumps by $C$. Since $CD=DC$, occupations, functionals and time are preserved. One never removes the minus sign at fixed input.
+

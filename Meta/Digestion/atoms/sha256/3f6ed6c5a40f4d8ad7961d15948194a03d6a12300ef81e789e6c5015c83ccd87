@@ -1,0 +1,20 @@
+**proposition 541.1 (literal homogeneous original deficit).** For real $s>1$, let $\theta=1/s$, $a=1-\theta$, $K=1/(a\theta)=ss'$, $G=D^{\theta/2}$, $M=GXG$, $T=\operatorname{Tr}M^s$ and $\rho=M^s/T$. With
+
+$$
+\alpha=\alpha_s^*(B)=\frac{ss'\sinh(B/(2s))\sinh(B/(2s'))}{B\sinh(B/2)},
+$$
+
+the original deficit is
+
+$$
+\begin{aligned}
+\Delta_s(X)&=\frac K4\operatorname{Tr}(M^{s-1}GL(X)G)
+-\alpha\{\operatorname{Tr}(M^s\log M^s)-T\log T-\operatorname{Tr}(M^s\log D)\}\\
+&=T\Phi_s(\rho),\qquad \Phi_s(\rho)=E_w(\rho)+E_c(\rho)-\alpha D(\rho\Vert D),\\
+E_j(\rho)&=\frac K{2(1+z_j)}\{z_j\operatorname{Tr}(\rho J_jJ_j^*)+\operatorname{Tr}(\rho J_j^*J_j)
+-z_j^a\operatorname{Tr}(\rho^aJ_j\rho^\theta J_j^*)-z_j^\theta\operatorname{Tr}(\rho^\theta J_j\rho^aJ_j^*)\}.
+\end{aligned}
+$$
+
+Proof. The identity $GJ_jG^{-1}=z_j^{-\theta/2}J_j$ gives the two gain terms $-2z_j^\theta J_j^*MJ_j/(1+z_j)$ and $-2z_j^aJ_jMJ_j^*/(1+z_j)$ after sandwiching $L$. The anticommutators give the displayed pure terms. Trace against $(K/4)M^{s-1}$, and use $M^s=T\rho$ for the entropy. Both mass-normalization and Gibbs subtractions are retained. Every faithful density is realized by the positive invertible original input $X_s=D^{-\theta/2}\rho^\theta D^{-\theta/2}$ with $T=1$. Powers and $t\log t$ extend continuously to zero. The actual empty occupation is $q_j=\operatorname{Tr}(\rho J_jJ_j^*)$; for either sign $J_jJ_j^*=I-N_j$, $J_j^*J_j=N_j$, so the other occupation is $1-q_j$. $\square$
+

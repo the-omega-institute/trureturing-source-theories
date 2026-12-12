@@ -1,0 +1,53 @@
+**theorem 543.1 (strict original balanced-occupation sector).** For every real $s\in[5/4,5]$ and every complex $4\times4$ density $\rho$ satisfying $q_w,q_c\in[499/1000,501/1000]$, for either literal exchange sign,
+
+$$
+\Phi_s(\rho)>\frac{413}{50000}>\frac1{125}.
+$$
+
+There is no assumption on eigenvectors, spectrum, multiplicities, rank, marginal coherence, parity or classical decomposition. Equivalently, for every nonzero positive $X$ whose weighted density lies in this box, $\Delta_s(X)>(413/50000)\operatorname{Tr}((GXG)^s)$; faithful densities give the original positive invertible inputs. Singular densities use the continuous extension of the same functionals. Around any faithful density with both occupations strictly inside the box, the sector contains an open set in the full 15-dimensional trace-one Hermitian space.
+
+Proof. Now $\theta,a\in[1/5,4/5]$. Set $\ell=\log2$, $x=8^\theta+8^a$, $P(x)=x^4-32x^2+128$, and
+
+$$
+A_0=\frac{4097[\log36873-(15/2)\ell]}{4095\cdot12\ell}.
+$$
+
+Since $8^\theta8^a=8$, $4096^\theta+4096^a=P(x)$, and exactly
+
+$$
+F_s(1/2,1/2)=F(A_0,x),\qquad F(A,x)=1-A-\frac{x}{18}+\frac{(2A-1)P(x)}{8194}.
+$$
+
+Here $1/2<A_0<16/25$. For a rational upper certificate put $u=4105/32768$, so $36873=32768(1+u)$. The positive atanh series gives $\log2>56/81$, and the alternating logarithm series gives $\log(1+u)<u-u^2/2+u^3/3$. Hence
+
+$$
+A_0<\frac{4097}{4095}\left(\frac58+\frac{u-u^2/2+u^3/3}{12(56/81)}\right)
+=\frac{4128127755915940333}{6454784165928763392}<\frac{16}{25}.
+$$
+
+The lower bound follows from $\log36873>15\log2$. Convexity and symmetry give $4\sqrt2\le x\le2^{3/5}+2^{12/5}<3397/500<7$: for $r_+=1148699/10^6$, exact integer arithmetic gives $r_+^5>2$ and $r_+^3+4r_+^2<3397/500$. On $4\sqrt2\le x\le7$, $P(x)\le P(7)=961<4097$ and $0<P'(x)=4x^3-64x\le924$. For $1/2\le A\le2/3$,
+
+$$
+\partial_AF=-1+P(x)/4097<0,\qquad \partial_xF\le-1/18+924/(3\cdot8194)<0.
+$$
+
+Consequently the entire real exponent interval, including both endpoints, satisfies
+
+$$
+F_s(1/2,1/2)>F(16/25,3397/500)=\frac{1067188718991503}{115228125000000000}>\frac9{1000}.
+$$
+
+For $q\in[499/1000,501/1000]$ and $h(q)=q^a(1-q)^\theta$, weighted AM–GM gives $h(q)\le501/1000$, while
+
+$$
+|h'(q)|=h(q)\left|\frac aq-\frac\theta{1-q}\right|\le\frac{501}{1000}\frac{800}{499}=\frac{2004}{2495}.
+$$
+
+Use $|v-w|\le\max(v,w)$ for nonnegative $v,w$; the exchanged exponents have the same bound. Since $z^a+z^\theta\le z+1$, $|f_z'(q)|\le1+2004/2495<181/100$. Also $r_s(3\ell+12\ell)<5/4$. Moving both occupations from $1/2$ along a segment in the box gives
+
+$$
+F_s(q_w,q_c)>\frac9{1000}-\left(2\frac{181}{100}+\frac54\right)\frac1{1000}=\frac{413}{100000}.
+$$
+
+Finally $K\ge4$, so $C_s\ge2$. Apply §542. $\square$
+
