@@ -121,3 +121,179 @@ In the complete tripartite case this is the primal integral boundary picture ass
 The arbitrary-dimensional arbitrary-menu Smith form and signed lift are mathematical source statements. The related native module is limited to the complete tripartite case and actual separate observations. Neither formal coverage of the general theorem, positive marginal-polytope feasibility, arbitrary sparse-family exactness, sample minimax rates nor an implemented collector is claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 7. Minimal signed ambiguity for arbitrary readout menus
+
+The previous sections give the integral kernel basis. This addition classifies
+the *smallest-support actual ambiguities*, rather than merely computing
+the dimension of the kernel. Omit singleton alphabet coordinates (their
+values are fixed), and take the downward closure $D$ of the observed
+faces after the omission. Assume $\varnothing\in D$. For a normalized
+probability law the empty marginal is automatically fixed even when not
+explicitly observed. If $D=2^{[d]}$, the kernel vanishes; otherwise set
+
+$$
+m=\min\{|S|:S\subseteq[d],\ S\notin D\}.
+$$
+
+Thus $1\le m\le d$. Write $z_F$ for the literal marginal of a real
+signed array $z$ on $F$. The actual observation attachment is Section 4:
+for nonnegative laws on the product, each singleton-valued channel
+$x\mapsto\{x|_F\}$ and positive horizon $k$ has equal meet observations
+exactly when its pushforward marginal agrees. This follows from
+[ControlledMeetObservation](https://github.com/the-omega-institute/trureturing/blob/306dd86e0b881625c52b583fc6afe581bdde4c8d/D5/S3/Combinatorics/Probability/ControlledMeetObservation.lean)
+and the actual bridge proved in
+[FacetMarginal](https://github.com/the-omega-institute/trureturing/blob/21f66da965c35f18cd53008dcb3282937224ae2c/D5/S3/Combinatorics/Probability/FacetMarginal.lean).
+No artificial joint observation of all channels is assumed.
+
+**Proposition 7.1 (sharp sparse ambiguity).** If $z\ne0$ and $z_F=0$
+for every $F\in D$, the positive and negative supports each have
+cardinality at least $2^{m-1}$. Both bounds are simultaneously attainable.
+Consequently, every law supported on at most $s$ points is individually
+identified among *all* probability laws by the menu, for every such law,
+if and only if $s<2^{m-1}$. The conclusion is a uniform class guarantee,
+not a statement that each law with larger support is ambiguous.
+
+**Proof.** Choose a smallest-cardinality set $J$ with $z_J\ne0$;
+write $j=|J|$. Such $J$ exists by taking all coordinates, and $j\ge m$.
+Every single-coordinate deletion of $z_J$ vanishes. For a nonzero
+$j$-dimensional array with all singleton-deletion marginals zero, both
+sign supports have at least $2^{j-1}$ points: for $j=1$ this is the
+zero-sum condition. For $j>1$, slicing along any coordinate gives at
+least two nonzero slices because the sum of slices vanishes, and each
+nonzero slice has all singleton-deletion marginals zero in dimension
+$j-1$. Induction proves the assertion. Each positive (negative)
+projected entry requires at least one positive (negative) entry above
+it, so the same lower bound holds for $z$.
+
+Take an omitted set $S$ of size $m$, choose two different values in
+each coordinate of $S$, fix all other coordinates and put the alternating
+sign tensor on that binary box. No observed face contains $S$, so each
+marginal cancels. This attains both bounds. If $p-q=z$ for distinct
+probability laws, the positive support of $z$ is contained in the support
+of $p$; below the threshold this is impossible. At the threshold the
+uniform laws on opposite parity classes of the constructed box have
+identical observations. $\square$
+
+The sign-support lower bound itself is known in hierarchical statistical
+models: see Thomas Kahle, *On Boundaries of Statistical Models* (2010),
+Propositions 2.2.7 and 2.2.11,
+[dissertation](https://d-nb.info/1006748466/34), and *Neighborliness of
+Marginal Polytopes*, [arXiv:0809.0786](https://arxiv.org/abs/0809.0786).
+The uniform binary trade analogue is also classical; see Ghorbani,
+Kamali, Khosrovshahi and Krotov, *On the Volumes and Affine Types of
+Trades*, [arXiv:1810.02296](https://arxiv.org/abs/1810.02296).
+The direct argument here is included to support the following complete
+equality characterization for the actual readout setting; no discovery
+claim is made for the known bound.
+
+**Theorem 7.2 (classification of minimum-support kernel lines).**
+Under the hypotheses of Proposition 7.1, a nonzero $z$ has support
+cardinality $2^m$ if and only if it has the following form, up to a
+nonzero real scalar. Choose unordered disjoint nonempty coordinate blocks
+$B_1,\ldots,B_m$; choose a constant value for each unused coordinate;
+for each coordinate $i\in B_j$, choose an ordered pair of distinct
+alphabet values. Write $x(\epsilon)$, $\epsilon\in\{0,1\}^m$, for the
+point assigning its selected $\epsilon_j$-th value to $i\in B_j$.
+The kernel element is
+
+$$
+z=\sum_{\epsilon\in\{0,1\}^m}(-1)^{\sum_j\epsilon_j}\delta_{x(\epsilon)}.
+$$
+
+Every observed face must miss at least one whole block: for every
+$F\in D$ there is $j$ with $F\cap B_j=\varnothing$.
+Equivalently the observed faces contain no transversal meeting all
+blocks. Each such support has a one-dimensional space of kernel arrays
+supported on it.
+
+**Proof.** In the proof of Proposition 7.1, support cardinality $2^m$
+forces $j=m$ and equality at every step: $z_J$ has exactly $2^m$
+nonzero entries, projection to $J$ is injective on the support of $z$,
+and it preserves each nonzero coefficient. A $j$-dimensional
+singleton-deletion kernel of total support $2^j$ must be an alternating
+binary box. Indeed, slicing along any axis gives exactly two nonzero
+slices, each of minimal support; the two slices cancel pointwise by the
+marginal on the deleted axis. By induction their common support is a
+binary box in $j-1$ coordinates and their weights are opposite,
+establishing the claim, including the base $j=1$.
+
+Consequently the support of $z$ is indexed bijectively by the $m$
+binary pivot coordinates in $J$, and has alternating weights. For an
+outer coordinate $i\notin J$, let $f_i:\{0,1\}^m\to X_i$ give its
+value. If $m=1$, any function on two points either is constant or
+assigns two distinct values. If $m\ge2$, take any two distinct pivot
+coordinates $a,b$, fix all others, and project onto the outer coordinate
+together with the $m-2$ fixed pivot coordinates. That face has size
+$m-1$, hence its marginal vanishes. For every label $v$, the indicator
+$u(\epsilon)=1_{\{f_i(\epsilon)=v\}}$ therefore has zero mixed second
+difference on every two-dimensional face. In the multilinear expansion
+of a function on the Boolean cube this kills every coefficient of degree
+at least two; equivalently its first difference along a coordinate is
+independent of every other coordinate. Thus $u$ is affine. An affine
+function with values in $\{0,1\}$ is constant or one bit or the
+complement of one bit: if two nonzero coefficients occur, one can choose
+the independent bits to obtain a range of length at least two. Nonconstant
+indicators for different bits cannot have disjoint support, since the
+prescribed bit values can occur together. The indicators partition the
+cube, so the categorical function itself is constant or depends on
+one bit with two distinct labels.
+
+Assign each variable coordinate to its unique bit; the pivot coordinates
+ensure that each block is nonempty. If an observed face hits every block,
+projection to that face is injective on the support, so its signed
+marginal does not vanish. If it misses a block, flipping that absent bit
+partners equal projected labels with opposite coefficients, proving
+cancellation. Finally any nonzero kernel array contained in the same
+support also has support size at least $2^m$; projecting to one chosen
+coordinate per block identifies it with the same binary box whose
+single-coordinate deletions have zero sum. The alternating weights are
+forced by these deletions, establishing one-dimensionality. $\square$
+
+**Corollary 7.3 (exact number of minimum-support ambiguity lines).**
+For each admissible unordered family of disjoint nonempty blocks
+$\mathcal B=\{B_1,\ldots,B_m\}$, with union $U$, let
+$n_i=|X_i|$. The number of distinct minimum-support kernel lines is
+
+$$
+\sum_{\mathcal B\ \mathrm{admissible}}
+2^{|U|-m}\prod_{i\in U}\binom{n_i}{2}\prod_{i\notin U}n_i .
+$$
+
+**Proof.** The complementary coordinates have $n_i$ constant choices.
+The variable coordinates have $\binom{n_i}{2}$ unordered pairs;
+a simultaneous flip of all coordinate orders in any one block gives
+the identical support, leaving $2^{|B_j|-1}$ relative orders in that
+block. Different choices are distinguished by the support itself:
+nonconstant coordinates determine their two values, the equivalence of
+their two induced partitions determines the blocks, and the permutations
+between those partitions determine the relative orders. Theorem 7.2
+makes each support exactly one kernel line. $\square$
+
+For example if every singleton marginal of a binary three-coordinate
+law is observed, $m=2$; the formula gives twelve minimum ambiguity
+lines: three choices of two singleton blocks, each with either constant
+value for the unused coordinate, and three choices of a two-coordinate
+block and singleton block, each with two relative orders. This exhibits
+ambiguity trades not confined to literal two-coordinate faces. The
+same classification applies to heterogeneous alphabets and arbitrary
+downward menus under the stated hypotheses. The complete-product premise
+is essential. An unnormalized empty menu has no mass constraint and its
+kernel contains one-point arrays; the full menu has zero kernel.
+
+Exact author controls enumerated 31 alphabet/strength panels, 861,273
+balanced-sign candidates, 4,271 disjoint minimal pairs and 87,896
+literal face marginal equality tests, all passing; independent controls
+used 50 nonfull downward menus across seven heterogeneous grids,
+12,439 integer marginal-matrix rank tests, and all 521 minimal dependent
+supports, plus 3,264,850 Boolean mixed-difference checks. An additional
+25 count panels matched 1,310 literal minimal pairs and 68 menu panels
+had a nonempty admissible family. These are checks of the proof, not
+substitutes for it. The equality characterization and enumeration are
+written mathematical results with independent review. The prior merged
+native `FacetMarginal` provides the actual tripartite observation
+and signed-lift interface; arbitrary-menu support classification and
+counting are not claimed as newly kernel-verified Lean declarations,
+and worldwide novelty of the equality classification is not asserted.
+
+## 追加锚（本行以下为增补区）
