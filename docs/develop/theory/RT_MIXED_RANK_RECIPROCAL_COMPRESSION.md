@@ -113,3 +113,75 @@ The general compressed problem with more than two types, arbitrary heterogeneous
 The author performed rational-integer checks on 9,196 far-separated mixed-rank panels, including 1,867 positive-semidefinite cases (8 singular), 2,532 pairwise-positive-semidefinite but globally failing cases, and 3,443 cases where the unit comparison succeeds but the mixed comparison fails. A total of 23,997 assertions were checked. The independently reviewed exact homogeneous-type controls covered 15,552 physical two-type panels and 248,848 assertions, including 2,970 flat minimizer intervals, exact weighted-cost and compression/refund checks, and a rational bracket for the physical fan-in threshold. These finite controls corroborate but do not prove the universal results. The analytic proof above is the primary evidence. The statements are repo-derived rather than asserted as literature-attested or world-first.
 
 ## 追加锚（本行以下为增补区）
+
+## 9. Constructive one-cross escape from the canonical Perron route
+
+This append extends the preceding manuscript's exact mixed-rank local results to a many-row, many-label global construction. It builds on [PerronReferenceSaturation](https://github.com/the-omega-institute/trureturing/blob/dev/D5/S3/Quantum/Recovery/Projection/PerronReferenceSaturation.lean) (inspected blob `c77a91507bae8de2188eba71cea27f03b7b23ba9`), which already formalizes the positive Perron own-route and actual dual crossing certificate. The qualitative necessity of the crossing condition is previously established written mathematics, not a result newly claimed here. [ReferenceExceptionPattern](https://github.com/the-omega-institute/trureturing/blob/dev/D5/S3/Quantum/Recovery/Projection/ReferenceExceptionPattern.lean) (blob `a9fa5aa58836c3ac0f20cfb1ecba97d9180b1277`) separately treats two-label exceptional-reference patterns. The new result is a constructive, quantitative one-cross improvement for arbitrary connected physical incidence whenever a crossing comparison fails. It supplies actual source-conserving effective coefficients and a uniform lower bound on the full row-probability-pair gate, rather than relying on an existential minimax argument.
+
+**Theorem 9.1 (Quantitative constructive Perron escape).** Take arbitrary connected finite nonempty physical incidence with positive active branch n_hi and ranks r_hi=min(n_hi,k), N_hi=sqrt(n_hi r_hi). Assume a positive Perron source vector x satisfying N^T N x=rho x, rho>1, and set s0=1/rho, t0=1-s0, S_h=sum_i N_hi x_i>0, W=sum_h S_h². The canonical physical own mass is m_hi=N_hi S_h/(rho x_i), effective diagonal a_hi=m_hi/N_hi², with row active probability P_hi=N_hi x_i/S_h. Source budgets exactly one by protected PerronReferenceSaturation. Suppose a failed ordered crossing at row h0 from source j to destination i:
+$
+G=\frac{N_{h_0i}N_{h_0j}x_ix_j}{kn_{h_0i}}-x_j^2>0.
+$
+
+There is an explicit real physical direction and epsilon>0 whose perturbed allocation has every source budget exactly one, nonnegative physical entries, all supported row probability-pair gates satisfied at loss t=t0-epsilon*G/(2W). In fact the gate slack is strictly positive in every row, uniformly bounded below as given below. The direction uses just one cross edge and own-route redistributions over a finite row tree; all other cross entries remain zero. Thus any failed Perron comparison has a realizable one-cross improvement, regardless of the number of shared rows/types; it is not necessary to coordinate a cycle of new offdiagonal entries to beat the own-only threshold.
+
+**Proof.**
+
+First shift one unit of physical route mass from source j's own at h0 to the indicated destination i at that same row. Direction entries need not themselves be nonnegative; the base own masses are positive, and a small multiplier will preserve positivity. This conserves each source total. The derivative of the effective probability-pair gate (at fixed t0) at P_h0,P_h0 equals G/S_h0² at h0 and zero elsewhere, since the own coefficient's derivative per physical unit is P_hj²/N_hj²=x_j²/S_h², while the cross coefficient is P_hi P_hj/(k n_hi).
+
+The row adjacency graph joins distinct rows that share at least one source. It is connected (by the bipartite incidence assumption); choose any spanning tree rooted at h0. For each tree edge parent a, child b choose a shared source l(a,b). Transfer physical own mass in the direction from (a,l) to (b,l), of amount
+$
+T_{ab}=\frac{G}{Wx_l^2}\sum_{h\in\mathrm{subtree}(b)} S_h^2.
+$
+This conserves that same source's total, and changes weighted derivatives S_a² d_a and S_b² d_b by precisely -x_l² T_ab and +x_l² T_ab, respectively. Summing tree flows telescopes: root initial gain G distributes at each row h the amount G S_h²/W; at every non-root, incoming weighted transfer minus outgoing equals this amount, and at the root the initial G minus outgoing does too. Thus every gate gains the SAME derivative G/W at its tight probability pair. Only the original selected crossing is introduced, and all remaining movements are within own routes at existing incidences.
+
+Convert all direction physical entries to effective coefficient changes Delta B_h using the exact own/cross denominators; write M_h=max_{i,j}|Delta B_hij|, finite. Let beta=G/(2W)>0. Decrease loss by epsilon beta, and apply epsilon times the physical direction. At each row the probability-pair derivative D_h(p,q)=-beta+sum Delta B_hij q_i p_j has D_h(P_h,P_h)=beta.
+
+For completeness, exact uniform gate bound at each row: Z=sum sqrt(p_i q_i), z_i=sqrt(p_iq_i), baseline residual
+F_h=t0(1-Z²)+sum_i a_hi(z_i-ZP_hi)²,
+using a_hi P_hi=s0 and sum P_hi=1. Put g_h=number of active row labels and a_min,h=min active a_hi>0. By Cauchy:
+||p-z||_1<=sqrt(2(1-Z))<=sqrt(2/t0)*sqrt(F_h),
+||z-ZP_h||_1<=sqrt(g_h/a_min,h)*sqrt(F_h),
+||ZP_h-P_h||_1=1-Z<=sqrt(1/t0)*sqrt(F_h).
+Hence ||p-P_h||_1 and ||q-P_h||_1 are at most C_h sqrt(F_h), where C_h=sqrt(2/t0)+sqrt(g_h/a_min,h)+sqrt(1/t0).
+Bilinear difference is bounded by M_h times the sum of these two L1 distances (each probability sums one), so
+D_h(p,q)>=beta-2 M_h C_h sqrt(F_h).
+Completing the square proves perturbed gate residual
+$
+F_h+\varepsilon D_h\ge\varepsilon\beta-\varepsilon^2 M_h^2C_h^2.
+$
+for all probability pairs, including all boundaries.
+
+Choose explicit epsilon>0, e.g.
+epsilon = min( t0/(2 beta), min_{h,i with Delta B_hii<0} a_hi/(2 |Delta B_hii|), min_{h:M_h>0} beta/(2 M_h² C_h²), 1),
+with empty minima omitted. Then t>=t0/2>0, all old diagonals stay positive, new cross entry positive, all other crosses zero; every physical source total remains exactly one. Every gate slack is at least epsilon beta/2>0, since the bound also holds at M_h=0. The original row gates are exactly equivalent to these probability-pair gates by the protected scalar incidence cone. This completes the explicit construction, which does not require solving any optimizer or knowing the unrestricted rank of the dual.
+
+
+## 10. Explicit three-distinct-branch physical improvement
+
+**Proposition 10.1 (Literal three-type witness with uniform positive gate margin).** Take k=2, shared row branching (1,2,3) with ranks (1,2,2), plus respectively (2,2,0) private unit singleton rows. The weighted incidence K is diag(2,2,0)+N^T N, N=(1,2,sqrt6). Positive eigenvector x=(1/10,1/5,sqrt6/12) satisfies N x=1 and Kx=12x; hence rho=12. Own-only loss 11/12, unique shared diagonal (5/6,5/24,1/6), private masses 1/12. At shared row p*=(1/10,2/5,1/2). Condition (G) fails on destination2 source3: k n_2 x_3²=1/6 < N_2 N_3 x_2 x_3=1/5. Three branching numbers distinct, so this is not two-homogeneous-type compression.
+
+Set epsilon=1/10000000, t=11/12-epsilon. Private masses 1/12+epsilon. Shared effective coefficients:
+B11=5/6-2epsilon; B22=5/24-epsilon/2; B33=1/6-40epsilon; B23=60epsilon; all other crosses zero.
+All nonnegative; physical source budgets exactly 1 since shared diag physical factors (1,4,6), B23 cost 4 per unit, and precisely two private rows on sources1,2. Singleton gates exact. For shared pair p,q set Z=sum sqrt(p_i q_i), z_i=sqrt(p_i q_i), F0=11/12+sum_i a_i p_i q_i-Z², a=(5/6,5/24,1/6). Exact expansion
+F0=(11/12)(1-Z²)+sum_i a_i (z_i-Z p_i*)² >=0.
+The perturbation is F_epsilon=F0+epsilon D(p,q),
+D=-1-2 q1 p1-(1/2)q2 p2-40 q3 p3+60 q2 p3.
+At p=q=p*, D=9/10.
+
+Uniform gap estimate: Cauchy gives ||p-z||_1 <= sqrt(2(1-Z)) <= sqrt(2/(11/12)) sqrt(F0). Also ||z-Zp*||_1<=sqrt(18) sqrt(F0), since min a=1/6. Finally ||Zp*-p*||_1=1-Z<=sqrt(1-Z²)<=sqrt(12/11) sqrt(F0). Sum constants sqrt(24/11)+sqrt18+sqrt(12/11)<7 via bounds 3/2+17/4+5/4=7, each strict. Therefore both ||p-p*||_1,||q-p*||_1 <=7 sqrt(F0). Every coefficient in D's bilinear part has magnitude<=60, so |D(p,q)-D(p*,p*)|<=60(||p-p*||_1+||q-p*||_1)<=840 sqrt(F0). Thus
+$
+F_\varepsilon\ge F_0+\varepsilon\left(\frac9{10}-840\sqrt{F_0}\right)\ge\frac9{10}\varepsilon-176400\varepsilon^2>0.
+$
+The final step completes the square. This is a strict full-gate improvement over the exact own-only minimum, with exact rational physical resource budgets, for all p,q. The witness neither asserts the exact unrestricted optimum nor general multi-type optimizer. Its importance is that an arbitrary incidence spectral criterion predicts failure arising from globally enforced prices, and the explicit physical example passes every probability-pair test.
+
+
+## 11. Provenance, finite controls and scope of this append
+
+The new arguments were developed on 27 December 2026 by a research agent building on the protected suppliers above, and independently inspected by another mathematical-review agent of the same model family. The reviewer returned PASS on the complete tree redistribution, gate and budget derivations, exact epsilon bound, and three-type rational witness. The coordinating agent separately integrated the result. These internal reviews are not external refereeing.
+
+The arbitrary-tree replay exercised 80 connected three/four-label incidence examples with 8,514 actual shared and private rows, 8,434 tree edges, 9,006 physical conservation/positivity checks and 8,514 positive gate-bound checks, totaling 35,738 exact rational assertions. The independently checked witness replay passed 116,566 assertions, with exact witness gate margin $22059/250000000000$. The broader replay includes controls for the earlier spectral criterion (8,325 panels) but these are not counted as new research. Finite checks corroborate rather than replace the universal proof above. The new statements are repo-derived; no priority or external-literature claim is made.
+
+Theorem 9.1 converts a previously qualitative failed-Perron-edge result into a finite guaranteed loss reduction. It does not calculate the unrestricted optimum, and the quantitative lower bound need not be sharp. The original arbitrary-CPTP realization is a separately established written supplier, not new kernel-native assembly in this append. The case $\rho=1$ has zero baseline loss and cannot improve; disconnected worst components can be handled independently where their comparisons fail. No unrestricted RT solution or new formalization status is asserted. The main repository's frozen declaration ledger remains authoritative.
+
+## 追加锚（本行以下为增补区）
