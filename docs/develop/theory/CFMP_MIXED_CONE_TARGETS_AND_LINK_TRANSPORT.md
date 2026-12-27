@@ -173,3 +173,115 @@ For the transport theorem, independent of the general max-flow proof, finite exa
 Outstanding: ordinary or degenerate realizability of the residual 31 mixed high-owner classes is not classified. Neither theorem provides ordinary nonsingular realization at the simultaneous full-turn target on this carrier. The degree-six quantitative box is a generalized realization result and does not rule out flat tetrahedra. These questions remain distinct from the general minimum-degree-six ordinary CFMP assertion, which is refuted by the cited Feng–Lin work. No new Lean coverage is asserted for the assembled statements in this volume.
 
 ## 追加锚（本行以下为增补区）
+
+## 7. Completion of the two-high ordinary realization theorem by punctured co-volume
+
+This addition closes exactly the residual 31 support classes left open in Theorem 3.3 and Section 6. The previous text is retained unchanged as a historical statement of the earlier proof boundary. The argument also gives a general sufficient condition for ordinary realization by removing hypothetical flat cells from the co-volume functional. It is a mathematical proof using the existing protected local angle formulas and the classical extended co-volume theory; no new Lean proof of the assembled variational argument is asserted.
+
+**Definition 7.1 (Small cube and exact endpoint angle).** Let $b=\operatorname{arcosh}(2)$ and $\theta=\arccos(7/9)$. In the actual selected-edge frame, write the six hyperbolic cosine coordinates as $(r,y,z,o,v,w)$, with $o$ opposite $r$. The raw selected cosine is
+
+$$
+\begin{aligned}
+N&=yz+vw+r(yv+zw)-(r^2-1)o,\\
+R&=2ryw+r^2+y^2+w^2-1,\\
+S&=2rzv+r^2+z^2+v^2-1,\\
+c&=\frac{N}{\sqrt{R}\sqrt{S}}.
+\end{aligned}
+$$
+
+The extended angle is arccosine of $c$ clipped into $[-1,1]$.
+
+**Lemma 7.2 (Positive cube and boundary angle barrier).** If all six local cosine coordinates belong to $[1,2]$, the selected extended angle is zero at $r=1$ and is at least $\theta>\pi/5$ at $r=2$. If all six coordinates belong to $(1,2]$ then the tetrahedron is genuine (ordinary).
+
+**Proof.** Both radicands are positive on this closed cube. At $r=1$, direct substitution gives
+
+$$
+N=(y+w)(z+v),\qquad R=(y+w)^2,\qquad S=(z+v)^2.
+$$
+
+It follows that $c=1$ and the angle is zero. At $r=2$, use the existing mixed-coordinate comparison theorem: holding the selected coordinate fixed, on $[1,2]^6$ the raw cosine is nondecreasing in the four adjacent coordinates $y,z,v,w$ and nonincreasing in the opposite coordinate $o$. The upper endpoint is therefore
+
+$$
+c(2,y,z,o,v,w)\le c(2,2,2,1,2,2)=\frac{21}{27}=\frac79.
+$$
+
+Clipping and monotonicity of arccosine give the required lower angle. The strict comparison with $\pi/5$ is exact:
+
+$$
+\cos(\pi/5)=\frac{1+\sqrt5}{4}>\frac79,
+$$
+
+because $5\cdot81>19^2$. No numerical approximation to $\pi$ is required.
+
+To prove genuineness inside the positive cube, use the original numerator and the coordinate bounds:
+
+$$
+N\ge2+2r-2(r^2-1)=2(2-r)(r+1)\ge0.
+$$
+
+This inequality holds for every selected-edge frame. Thus all six raw cosines are nonnegative. The positive-length classification into genuine tetrahedra and flat sectors excludes the latter, as every flat sector has two opposite raw cosines at most $-1$.
+
+**Theorem 7.3 (Exact small-box inverse on any finite incidence family).** Let $A$ be a finite nonempty set of owners, and let $\mathcal S$ be a finite family of six-slot tetrahedral incidence lists in $A$. Repeated owners within a list are permitted. Denote by $m_e\ge1$ the number of occurrences of each owner $e$ in the family. For every target vector $t$ satisfying
+
+$$
+0<t_e<m_e\theta\qquad(e\in A),
+$$
+
+there exists exactly one positive critical point of
+
+$$
+E_{\mathcal S,t}(L)=\sum_{\sigma\in\mathcal S}
+\operatorname{cov}(R_\sigma L)-\sum_{e\in A}t_eL_e,
+$$
+
+where $R_\sigma$ is the literal local restriction and $\operatorname{cov}$ the extended hyperideal co-volume. This critical point lies in $(0,b)^A$. At that vector every tetrahedral list drawn from these owners is genuine, whether or not the list belonged to $\mathcal S$.
+
+**Proof.** The extended co-volume is convex and continuously differentiable, with gradient given by the extended angles on the nonnegative orthant and positive definite Hessian at every ordinary tetrahedron. These are the known local results of Luo–Yang, as recalled in Feng–Lin, Section 3.1 (L2)–(L4). They apply separately to every summand, without requiring that the collection $\mathcal S$ form a topological manifold.
+
+The function $E_{\mathcal S,t}$ is continuous on the compact box $[0,b]^A$, so a minimum exists there. If a coordinate $L_e$ is at its lower face, all $m_e$ incident angles are zero (Lemma 7.2) and the derivative in the increasing coordinate direction equals $-t_e<0$. Thus a small feasible inward change lowers the energy. If $L_e=b$, each incident angle is at least $\theta$ and the derivative in the increasing coordinate direction is at least $m_e\theta-t_e>0$; again the inward change lowers the energy. This covers boundary corners too, by varying just the chosen coordinate. The minimum is therefore interior, and its gradient vanishes.
+
+Every local restriction of this length vector has cosine coordinates in $(1,2)$ and is genuine. The Hessian of the summed co-volume at this point is positive definite: for any nonzero length variation, some owner has a nonzero variation and appears in a cell, so at least one local quadratic form is strictly positive and all others are nonnegative. A second positive critical point would be a second global minimum of the convex function. The function would then be constant along their segment, contradicting strict positivity of the Hessian near the genuine point. Hence the critical point is unique. Lemma 7.2 also proves genuineness of any six-slot list from the same owner lengths, including a list not used in the energy.
+
+**Corollary 7.4 (Punctured-flat exclusion).** Let a finite tetrahedral face-pairing carrier have a positive generalized critical configuration with prescribed owner sums $\tau_e$. Let $\mathcal C$ be its set of flat tetrahedra. Remove every cell of $\mathcal C$, and write $m_e$ for remaining multiplicity and $f_e$ for the number of flat $\pi$ slots owned by $e$. If every $m_e\ge1$ and
+
+$$
+0<\tau_e-\pi f_e<m_e\theta\qquad\text{for every owner }e,
+$$
+
+then $\mathcal C$ is empty. In particular these sufficient conditions hold if every remaining multiplicity is at least five and every residual target belongs to $(0,\pi]$.
+
+**Proof.** All removed angles are either zero or $\pi$, so the original shared-length vector is a positive critical point of the remaining-cell energy with residual targets $t_e=\tau_e-\pi f_e$. Theorem 7.3 places the unique critical point in $(0,b)^A$. But then every six-slot list from the same owners is genuine by that theorem, contradicting any removed flat cell. The particular condition follows from $5\theta>\pi$.
+
+This test removes cells only from the analytic sum of co-volumes. It neither assumes a new topological triangulation of the puncture nor applies a global geometric existence theorem to the puncture.
+
+**Theorem 7.5 (All two-high mixed cone targets on the actual carrier).** On the 160-tetrahedron, 25-owner actual carrier of Definition 2.2, let $H$ be any owner subset of size at most two. For every real target satisfying
+
+$$
+0<\tau_e\le\pi\quad(e\notin H),\qquad
+\pi<\tau_e\le2\pi\quad(e\in H),
+$$
+
+there exists a unique positive shared-length generalized critical point, and every tetrahedron at that point is ordinary. It realizes the prescribed hyperideal cone metric. In particular all 300 two-owner supports, including the formerly residual 31 opposite pairs, have ordinary realization for their entire listed continuum of targets.
+
+**Proof.** By Theorem 3.3 the positive generalized critical point exists. The empty and singleton cases and the 269 nonopposite two-owner cases are already ordinary. In each of the remaining 31 cases, Theorem 3.3 implies that any nonordinary positive critical point has exactly one flat tetrahedron. It has six distinct owner labels, and its two opposite wide slots belong precisely to the two high owners. Remove that cell. Each owner's remaining multiplicity is at least $d_e-1\ge5$. Subtract $\pi$ from each high owner's target; leave the other targets unchanged. The residual target vector is positive, with every coordinate at most $\pi$. Corollary 7.4 excludes the flat tetrahedron. Thus every positive generalized critical point for every two-high support is ordinary. The uniqueness argument of Theorem 3.3, applied now to every support, proves uniqueness of shared lengths.
+
+This is a complete ordinary realization result for the specified mixed-target family on the actual carrier, not a nonsingular simultaneous full-turn realization for all 25 owners.
+
+## 8. Sources and exact checking of the puncture argument
+
+| Source | Use in this addition |
+| --- | --- |
+| [FourCycleEnvelopes.lean](https://github.com/the-omega-institute/trureturing/blob/306dd86e0b881625c52b583fc6afe581bdde4c8d/D5/S3/Geometry/Hyperideal/FourCycleEnvelopes.lean), blob 98c98db471e738b6e797ba7490d7c3d77b43336e | repo-derived local theorem cosine_mixed_comparison on the entire closed real cube, reused in Lemma 7.2. |
+| [TwoLengthAngleSum.lean](https://github.com/the-omega-institute/trureturing/blob/306dd86e0b881625c52b583fc6afe581bdde4c8d/D5/S3/Geometry/Hyperideal/TwoLengthAngleSum.lean), blob f7f2c391886e3b93450e5d718c3a3edea9cdaf8d | repo-derived actual six-slot frame and rawNum/rawCos/extendedAngle. |
+| [PositiveFlatClassification.lean](https://github.com/the-omega-institute/trureturing/blob/306dd86e0b881625c52b583fc6afe581bdde4c8d/D5/S3/Geometry/Hyperideal/PositiveFlatClassification.lean), blob 7440640cc8c7dd5dbc3d07fb03e4ed7389dcef2e | repo-derived positive_classification of genuine and unique closed flat sectors. |
+| [IndependentEndpointBarrier.lean](https://github.com/the-omega-institute/trureturing/blob/306dd86e0b881625c52b583fc6afe581bdde4c8d/D5/S3/Geometry/Hyperideal/IndependentEndpointBarrier.lean), blob 7f5b72483cef26f07cde87e8d4855eb5b314f976 | repo-derived endpoint ratio $7/9$ as a barrier for full-turn degree-eight and degree-nine arguments. The present use of the endpoint for smaller residual targets is different. |
+| Feng–Lin, [arXiv:2610.25217v1](https://arxiv.org/html/2610.25217v1), §3.1 (L2)–(L4), Lemma 3.2, Theorem 3.6; Luo–Yang, [arXiv:1404.5365](https://arxiv.org/abs/1404.5365), Proposition 4.10, Corollary 4.12, §4.1 after (4.2) | literature-attested: local extended co-volume convexity, differentiability, strict ordinary Hessian, positive original generalized solution. Theorem 7.3 uses the local analytic sum, not a global existence theorem on the reduced family. |
+| Theorem 3.3 and Proposition 5.1 of this volume | repo-derived: exact topological cut classification and at-most-one-flat restriction before the new variational exclusion. |
+
+The explicit small-box inverse, punctured-flat exclusion, and closing of the actual carrier's 31 residual classes are derived in the present addition. No world-priority assertion is made. This proof was independently mathematically reviewed.
+
+As finite supporting checks, reconstructing the pinned actual occurrence lists and deleting each of the 160 cells in turn gives 4,000 remaining-owner count comparisons, minimum remaining multiplicity exactly five, and 480 opposite pair punctures across 31 distinct supports. In addition, the integer-scaled cosine formula on the grid $\{1,9/8,\ldots,2\}^6$ passes 531,441 exact numerator/radicand checks, including 59,049 upper-face comparisons $81N^2\le49RS$, 59,049 lower-face equalities $N^2=RS$, 262,144 strict-cube comparisons, the exact endpoint $N=21$, $R=S=27$, and the radical ordering $5\cdot81>19^2$. These arithmetic tests supplement the full cube comparison and variational proof; they do not establish the continuum result by sampling.
+
+The remaining unrestricted full-turn ordinary target, targets with more than two high owners, and the full Lean encoding of the co-volume variational inverse are not settled by this addition.
+
+## 追加锚（本行以下为增补区）
