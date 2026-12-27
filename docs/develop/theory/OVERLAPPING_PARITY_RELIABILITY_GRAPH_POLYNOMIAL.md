@@ -201,3 +201,229 @@ The proof is corroborated by independent finite integer controls, not establishe
 The present volume is ordinary mathematical proof. Native formalization of the new reliability spectrum, general quantitative overlap and graph reduction is not claimed. Its conclusions are confined to uniform parity laws and the actual linked flat-block observation model; they do not extend by assumption to arbitrary nonlinear feature maps, unknown parity mixtures, adaptive channels or generic observation architectures, and do not settle P versus NP.
 
 ## 追加锚（本行以下为增补区）
+
+
+## 7. Pairwise affine erasure and an exact arity-two/arity-three counting boundary
+
+We now settle an unresolved arity restriction of Sections 2–5: the general
+overlap experiment need not be erasure, and arity three already realizes
+counting-hard graph partition functions. Can two-row readouts alone exhibit
+the same obstacles? The answer depends on the touched face, and for two
+binary blocks there is a complete exact polynomial-time result. This section
+uses the same literal panel law and token as Definition 1.1, not an
+aggregation that drops the empty-output indicators. The earlier protected
+`SynchronousParityErasure` module (blob
+`7e63a8787d84d47e399570a41f63a124fe14e8fb`, main PR 47635)
+supplies that linked finite law and the qualitative covered-row criterion.
+No hardware sampler or new physical law is presumed.
+
+**Theorem 7.1 (affine erasure for pairwise singleton readouts).**
+Fix any positive number of binary blocks $b$ and raw rows $N$. Every
+channel has one or two distinct raw rows and touches at most one block.
+The complete experiment is Blackwell equivalent to a binary erasure channel.
+For every attainable token, there is an explicit binary linear rank test
+deciding whether it reveals parity with certainty; if it does not, its
+two input-conditioned probabilities are exactly equal.
+
+**Proof.** Discard the constant empty-face channels, whose outputs are
+deterministic and convey no information. Write $x_{r,i}$ for each raw bit
+and retain the unknown hidden parity $e$ in the equations
+$\sum_i x_{r,i}=e$ for every row $r$ over $\mathbf F_2$.
+A singleton-row observation on bit $i$ always returns a bit $a$, pinning
+$x_{r,i}=a$. A two-row singleton-bit channel that returns $a$ pins both
+$x_{r,i}=x_{s,i}=a$; one that is empty imposes exactly
+$x_{r,i}+x_{s,i}=1$. Thus the full fibre of a feasible output token, with
+$e$ included as a coordinate, is a nonempty affine binary solution space.
+Every raw array of a given input parity has the same probability
+$2^{-(b-1)N}$. If the fibre admits both parities then its slices have equal
+cardinality, by translation by any kernel vector with parity coordinate one.
+If it admits only one parity then its token is exclusive to that input.
+
+More explicitly, for each bit $i$ form the graph on all raw rows with an
+edge for each two-row channel touching that bit. Singleton-row channels
+may be recorded as loops that pin their vertices. Keep isolated vertices.
+A homogeneous variation preserving the token is constant on each connected
+component of this graph: the two-row failure and success equations both
+force equality of the variations. Mark a component pinned if any token
+on that bit in it is nonempty (including a singleton-row pin); its
+constant variation is zero. Every other component contributes one binary
+free variation. Let $A$ be the matrix whose columns are the indicator
+vectors, on the $N$ raw rows, of all unpinned bit-components (one column per
+bit and component, with repetitions allowed). The condition for toggling
+the common parity is precisely
+$$ A v=\boldsymbol 1_N\quad\text{over }\mathbf F_2. $$
+Consequently the token is nondiagnostic exactly when
+$\boldsymbol 1_N\in\operatorname{im} A$, or equivalently when
+$\operatorname{rank}[A\mid\boldsymbol 1_N]=\operatorname{rank}A$.
+This criterion depends only on the success/failure pattern and the menu,
+not on the actual successful bit values, among attainable tokens. A
+successful rank witness gives the explicit all-row parity-toggle involution.
+For an exclusive token, ordinary linear elimination in the original affine
+system recovers its parity.
+
+For all exclusive tokens either input can infer its own parity with zero
+error. On the common-support tokens the pointwise probabilities coincide.
+Their total mass is therefore the same under both input parities. Return
+the parity on exclusive tokens and erasure on the rest; the reverse
+kernel samples the matching conditional exclusive-token distribution on
+reveal, and the common conditional distribution on erase. Unused
+zero-probability conditionals may be set arbitrarily. This proves Blackwell
+equivalence and establishes that the reveal probability equals TV.
+The rank test is polynomial-time for an individual token; this theorem
+does not assert polynomial-time exact summation over all token patterns
+when $b$ varies. $\square$
+
+**Dual witness.** If the token is exclusive, elementary row/column duality over $\\mathbf F_2$ gives a row vector $w$ with $A^T w=0$ and $w^T\\boldsymbol 1_N=1$. Equivalently there is an odd-cardinality subset of raw rows that meets every unpinned bit-component in an even number of rows. Conversely such a witness proves exclusivity by dual incompatibility. The witness is extractable by binary elimination and does not depend on successful label values. This identifies a combinatorial certificate, not merely a numerical rank decision.
+
+The linear-algebra criterion is a strict generalization of a common
+diagnostic row. Pairwise disagreement is itself an exact relative bit
+measurement. It can transport known phases along a connected raw-row
+component, so an observation need not recover a row solely from that
+row's nonempty direct labels. The following result evaluates the
+entire two-bit law without enumerating output patterns.
+
+**Theorem 7.2 (two-bit colored-graph formula, allowing arbitrary faces).**
+Set $b=2$. Allow empty, singleton or full touched faces; every sample
+uses one or two distinct rows. Write the raw word of row $r$ as
+$(u_r,u_r+e)$ with $u_r$ independently uniform in $\mathbf F_2$.
+Discard empty-face channels. For each bit color $c\in\{0,1\}$, form an
+undirected graph $G_c$ on the $N$ rows, with an edge for each pair channel
+touching $c$ and a loop for each single-row channel touching $c$. A full
+face contributes the same edge or loop to both colors. Repeated edges
+do not change the constraint; all isolated vertices are included.
+Let $G=G_0\cup G_1$ and let $K$ range over its connected components.
+For a graph $H$ on exactly the vertices of $K$, define
+$$
+C(H)=\#\{u\in\mathbf F_2^{K}:u_r+u_s=1\text{ for every edge }rs\in H\}.
+$$
+A loop makes this count zero. Otherwise, if $H$ is nonbipartite it is zero,
+and if $H$ is bipartite it is $2^{k(H)}$, with $k(H)$ the number of
+connected components including isolated vertices. Then the exact failure
+probability of the entire literal experiment is
+$$
+1-\mathrm{TV}=
+2^{-N}\prod_{K}
+\big[C(G_0[K])+C(G_1[K])-C((G_0\cup G_1)[K])\big].
+$$
+Moreover, the experiment is Blackwell equivalent to erasure and the
+exact rational TV is computable in polynomial time in the explicit
+menu size. No sampling, enumeration of all readout tokens, or approximation
+is required.
+
+**Proof.** A full face on one row always gives both labels. For two rows,
+equality of their first bits is equivalent to equality of their second
+bits since their parity is common. Thus a full-face output is losslessly
+equivalent to the two simultaneous singleton tokens; on disagreement both
+are empty. After this exact expansion all observations have singleton
+faces and Theorem 7.1 applies.
+
+Within a component $K$ of $G$, every pair channel supplies the relative
+first-bit difference between its endpoints: zero if nonempty, one if
+empty, regardless of its color. A path determines the relative bit of
+each row from a chosen component anchor. The relative bits are coherent
+on every attainable token. A nonempty color-zero channel fixes the
+first-bit phase of the component, while a nonempty color-one channel
+fixes that phase plus $e$. If both kinds occur anywhere in the same
+component, combining them through these path differences yields $e$
+exactly. The two channels need not have a common row. If only color zero
+occurs, hold the component phase fixed when toggling $e$; if only color
+one occurs, flip every first bit of the component; if neither occurs,
+choose either of these common phase transforms. All relative differences
+are preserved and all nonempty labels remain unchanged. Therefore a
+component reveals parity iff it has at least one nonempty channel of
+each color, and the full experiment reveals iff at least one component
+does.
+
+For fixed $K$, failure means no nonempty color-zero channel **or** no
+nonempty color-one channel. In terms of fair independent first bits,
+no nonempty color-$c$ channel means precisely every edge of $G_c[K]$
+has unequal endpoints. A singleton loop never fails, as the unsatisfiable
+constraint $u_r+u_r=1$ correctly encodes. The intersection of the two
+failure events requires the union graph's constraints. Inclusion-exclusion
+gives the stated factor after dividing by $2^{|K|}$. Components use
+disjoint iid raw rows conditional on parity, and these failure events
+depend only on the first bits, whose law is independent of parity.
+Their probabilities multiply. Finally, a proper binary coloring is
+possible iff the graph is bipartite without loops, and such a coloring
+has exactly two choices per connected component, by fixing one root
+color and propagating along edges. This proves the counting formula.
+
+All graph construction, connected-component labeling, bipartiteness
+and loop tests require only linear graph traversal in the explicit
+representation. The resulting powers of two, sums and products have
+$O(N)$-bit integer representations, yielding deterministic polynomial-time
+exact rational computation. $\square$
+
+**Example 7.3 (revealing via a failed edge).** Use four raw rows in a
+path and singleton faces with a color-zero successful edge $01$,
+a color-zero **failed** edge $12$, and a color-one successful edge
+$23$. The two successful channels do not meet at a row. Nevertheless
+the first label $a$ satisfies $u_0=u_1=a$, the failed middle edge gives
+$u_2=a+1$, and the last second-bit label is $d=u_2+e$. Hence
+$e=a+1+d$ exactly. In this menu the color-zero graph is a path on
+three vertices plus isolate and the color-one graph one edge plus
+two isolates; the union is a path on four vertices. The failure
+numerator is $4+8-2=10$, so TV equals $6/16=3/8$.
+
+In fact a failed path alone can transport between two separately pinned rows without any directly diagnostic row: use three raw rows, singleton color-zero pin on row 0, singleton color-one pin on row 1, and color-zero pair channels $02$ and $12$. Token $(0,1,\\varnothing,\\varnothing)$ forces the first bits of rows 0 and 1 equal to zero, so it occurs only for odd parity. No row has nonempty labels of both colors in this token. The union graph is connected and its singleton pins always succeed, so the complete experiment has TV one.
+
+**Corollary 7.4 (sharp raw-arity boundary in the two-bit model).**
+Every two-bit literal fixed-menu experiment of maximum raw-panel arity
+two, with arbitrary touched faces, is an erasure and its exact TV lies
+in deterministic polynomial time. In contrast Section 5 constructs
+maximum arity three, singleton-face erasure experiments whose exact TV
+is #P-hard under polynomial-time counting reductions. Thus even within
+the erasure family, increasing the maximum raw-panel arity by one
+crosses from an explicit graph-coloring formula to exact counting
+hardness. This is a complexity classification of the concrete finite
+observation model, not a separation of complexity classes. In higher
+bit dimension, singleton touched faces remain essential to the affine
+proof: Section 4 of the earlier
+[Synchronous overlapping parity erasure](SYNCHRONOUS_OVERLAPPING_PARITY_ERASURE.md)
+already gives a three-bit, two-row counterexample with a multibit
+failed face. That failure is a disjunction of nonzero differences,
+not a single binary affine equation, and its shared-support fibre
+counts are unequal.
+
+**Proposition 7.5 (component-level finite rank formula).** For arbitrary
+$b$ under Theorem 7.1, index the tagged bit-components of the fixed menu by
+a set $\mathcal D$; its column for component $D$ is the indicator $1_D$.
+For a raw panel let $U\subseteq\mathcal D$ be the set of unpinned components.
+For any $T\subseteq\mathcal D$ define $H(T)$ as the number of parity-zero
+raw panels satisfying every failure equation of every component in $T$:
+each selected pair channel contributes $x_{r,i}+x_{s,i}=1$, and a selected
+singleton-row channel makes the system inconsistent. Include all row
+parity-zero equations. If consistent this affine system has
+$H(T)=2^{bN-r_T}$, where $r_T$ is its coefficient rank; otherwise $H(T)=0$.
+Then
+$
+\mathrm{TV}=2^{-(b-1)N}
+\sum_{U_0:,\boldsymbol 1_N\notin\operatorname{span}\{1_D:D\in U_0\}}
+\sum_{T\supseteq U_0}(-1)^{|T\setminus U_0|}H(T).
+$
+
+Proof. The event that $U$ contains $T$ means exactly that all channels
+in those components fail. Its probability is the stated count divided by
+the total number of parity-zero panels. It is also the same under odd
+input, because globally flipping one bit in every row leaves all
+agreement and failure indicators invariant. Möbius inversion on subsets
+gives the exact mass of $U=U_0$. The component-span criterion of Theorem 7.1
+reveals precisely on the displayed outer summands. This is a specialization
+of the general rank/inclusion-exclusion approach of Section 3 to the
+component partition, avoiding all reference-label syndromes; it does not
+claim polynomial-time summation for arbitrary $b$. $\square$
+
+**Verification boundary.** The analytic proof is independent of finite
+tests. The coordinator's exact integer control exhausted 4,164
+colored singleton-edge menus on up to three rows, then checked 1,120
+mixed-face two-bit panels up to seven rows (including isolates, loops,
+duplicate channels and empty faces), and 1,100 further singleton-face
+panels with one to five bits and up to four rows against the affine
+rank criterion. Across all 6,384 panels it enumerated 8,392,724
+parity-conditioned raw arrays, 236,889 attainable token comparisons
+and 148,527 token-wise rank tests; 1,282 two-bit panels had nontrivial
+reveal probabilities. An independent reviewer separately proved the component and dual-witness formulas, and reran 5,964 menus (1,093,080 raw panels, 120,127 feasible-token span checks; 4,965 exact two-bit graph-formula checks over 6,521 graph components), obtaining the same conclusions. This includes exhaustive colored loop/pair subsets for $N\\le3$ and additional duplicate, empty and full-face examples. A supplemental independent test of Proposition 7.5 used 540 menus, 36,552 binary affine counts across both parities, and 12,120 literal raw panels; exact unpinned-state distributions and rank TV agreed. Independent analytical review confirms the component formula and the arbitrary-block affine criterion. This is
+written mathematics; the complete native Lean proof and its library
+registration remain separate deliverables.
+
+## 追加锚（本行以下为增补区）
