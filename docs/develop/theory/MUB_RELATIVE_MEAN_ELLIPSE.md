@@ -145,3 +145,51 @@ Independent mathematical review passed. Supplemental exact rational and multiqua
 The full fixed-shape phase-free criterion is written mathematics. Native formalization of the new full-mode reduction, gate equivalence, rank tests and reconstruction remains outstanding here. The remaining shape-variable elimination, physical frame attachment, distinctness filters and unrestricted dimension-six MUB existence are not claimed solved.
 
 ## 追加锚（本行以下为增补区）
+
+## Dec 28 continuation: a single scalar eliminant and generic infeasibility
+
+Author contribution: Alexa, MUB research line, 28 December 2026.
+
+The preceding complete fixed-shape affine gate criterion admits an additional rank-independent scalar form. This gives a precise analytic restriction on every strict incident shape branch, without assuming that all shapes fail. It uses the earlier [near-maximal incident mean disk obstruction](MUB_NEAR_MAXIMAL_MEAN_PLANE.md), natively proved in [KramersNearMaximalMean](https://github.com/the-omega-institute/trureturing/blob/46dc40ad508c3e9e71428575b993d728dc8e009f/D5/S3/Quantum/FourierCircuit/KramersNearMaximalMean.lean).
+
+## 11. One explicit scalar eliminant
+**Theorem 11.1 (Scalar phase eliminant).** For given strict physical mean/intercept/covariance shape, let unit κ be the determined relative phase cubic and five real affine gates
+g_i(h)=c_i+G_i h+conj(G_i) conj h
+on the unit circle. Exactly the three roots h³=κ are admissible relative physical comparison phases, each unit and pairwise distinct (κ≠0). The previous complete literal phase theorem says full relative flatPair exists for that shape iff some of these roots annihilates all five gates.
+
+On h³=κ, conj h=h²/κ. Define the reduced norm-square sum polynomial F(h)=Σ_i (c_i+G_i h+(conj G_i/κ)h²)^2 modulo h³−κ. At each actual root, the five gate values are real; hence F(h)≥0 and F(h)=0 iff all gates zero.
+
+Set
+ u=Σ_i (c_i²+2|G_i|²) ∈R,
+ v=Σ_i (2c_i G_i+conj(G_i)^2/κ) ∈C.
+Expanding all squares and folding h³=κ, h⁴=κ h gives
+F(h)=u+v h+(conj v/κ)h².
+Here |κ|=1 is used in the second coefficient identity. The determinant of multiplication by F in C[h]/(h³−κ), in basis (1,h,h²), is the determinant with columns (u,v,w), (κw,u,v), (κv,κw,u), w=conj v/κ. Exact expansion gives
+Δ=u³+κ v³+κ² w³−3κ u v w
+ =u³+2 Re(κ v³)−3u|v|².
+Since h³−κ has three distinct roots, evaluation at them is a vector-space isomorphism (invertible Vandermonde); multiplication by F is diagonal on evaluations with entries F(h_j). Thus Δ=∏_{j=0}² F(h_j)≥0. Equality holds iff some gate-complete phase exists. This is a single explicit REAL scalar exact polynomial/rational criterion with no rank cases, h variable, angular sampling or relative-mean square roots. Strict shape denominators are nonzero (C,E, mixed mean coefficients and κ); clearing their squared moduli with sufficient positive powers yields an equivalent polynomial equality in the real shape coordinates. No full frame distinctness/normal-rank claim.
+
+## 12. Every strict sign branch is generically infeasible
+**Theorem 12.1 (Proper analytic relative-gate locus).** Take strict interior incident mean coordinates (a,b) with (a,b)≠(0,0), |a|,|b|<1. Fix four signs: real covariance branch σ=±1, handedness sign τ=±1, physical intercept signs independently. The actual mean/covariance identity uniquely gives
+C_σ(a,b)=ab+σ√(a²+b²+a²b²),
+S=τ√(1−C²),
+t=sgn_t √(1−a²), s=sgn_s √(1−b²).
+Require |C|<1 (therefore S≠0). C has sign σ and is nonzero. Each branch is an open real-analytic parameter domain Ω_σ in R², and all shape coefficients are real analytic there. These domains are path-connected: let (a,b) be any point, m²=a²+b²>0,P=ab. Along scaling (ra,rb), 0<r≤1,
+|C_σ(ra,rb)|=r√(m²+r²P²)+σ r²P,
+whose derivative is at least
+(√(m²+r²P²)−r|P|)^2/√(m²+r²P²)>0.
+Thus radial contraction remains legal and preserves all signs. For 0<m≤1/4 every direction lies in Ω_σ: |P|≤m²/2 implies |C|≤m²/2+m√(1+m²/4)≤1/32+5/16<1. The punctured small disk is path-connected, so all branch points connect through it. For a pair of incidents, the product of their sign domains is path-connected and open in R⁴.
+
+The scalar Δ above is a real analytic function on every such product domain (all square-root arguments strictly positive, rational denominators nonzero). It is NOT identically zero: take both nonzero incident means sufficiently small, e.g. norm≤1/4, on either covariance and handedness branch and either intercept signs. Native 3/8 mean-disk no-go rules out both relative mean gates at EVERY physical comparison phase. Every cubic root reconstructs literal Incident rows by the previous strict full phase theorem; hence at each root at least one mean residual is nonzero, so F(h_j)>0 and Δ>0. This works in every sign branch.
+
+Therefore every full physical relative gate-complete shape lies in the zero set of a non-identically-zero real analytic function on its connected branch. In particular this set has empty interior and four-dimensional Lebesgue measure zero. For completeness, analyticity on a connected domain implies if all derivatives vanish at a zero then the analytic function vanishes identically by continuation. At every zero of nonzero Δ choose a nonzero derivative of minimal order m≥1. A derivative of order m−1 is then zero there and has nonzero gradient. Its regular zero set is locally a hypersurface by the real implicit-function theorem, hence measure zero. Countably many multiindices and countably many local charts cover the zero set, establishing the measure-zero assertion without a generic numerical argument.
+
+Restricting to unequal/noncritical offsets and strict frame-to-chart filters cannot enlarge the zero set. If intercept-zero boundary points |a|=1 or |b|=1 are permitted, those are already lower-dimensional coordinate hyperplanes in mean space. Thus even including them does not create a positive-volume feasible locus in the four mean coordinates. The theorem does not assert that the zero set is empty. It identifies one exact algebraic eliminant for all strict normalized physical gate feasibility and proves universal generic infeasibility in every sign branch.
+
+## 13. Exact arithmetic and outstanding claims
+
+Supplemental exact rational arithmetic in Q(√3,i) checked 84 phase panels, including 42 constructed complete affine phases, with 798 checks of coefficient folding, determinant reduction, exact product over the three distinct cubic roots and zero iff a complete phase exists. The analytic nonidentity argument is independent of this finite replay and uses the established near-maximal disk exclusion.
+
+The scalar eliminant and proper analytic locus theorem are written mathematics. No additional native formalization is claimed here. Neither the zero locus itself, the unrestricted exactly-two normal-rank frame chart nor general MUB6 existence is asserted empty.
+
+## 追加锚（本行以下为增补区）
