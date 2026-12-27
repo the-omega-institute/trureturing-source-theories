@@ -545,3 +545,103 @@ General high supports containing at least two critical owners and more than thre
 Independent review reproduced all 14 cap patterns and 1,134 Bernstein coefficients using separate exact tensor interpolation, all positive with minimum scaled coefficient 50,470,160,695,296. Independently reconstructed endpoints gave exactly the 125 owner bounds and all 2,400 opposite-cap checks, minimum owner margin 234. This independently verifies the strictly inward cube boundary proof.
 
 ## 追加锚（本行以下为增补区）
+
+## 14. An unequal small-coordinate box realizing every full-turn-bounded target
+
+The previous additions classified positive target families by their high owner supports. The actual carrier already had a protected ordinary full-turn physical angle and face-transport theorem, as explained in Section 15; its strict-face proof also extends to all positive targets at most a full turn. This addition is not a first existence proof of those targets. Instead it gives a sharpened, quantified direct certificate on the complete carrier: a single box of unequal positive coordinate caps, all strictly less than two, with strict upper-face angle barriers above 6.512 radians at every owner. Unlike the puncture proofs, this certificate does not remove cells or reason about hypothetical flat components.
+
+**Definition 14.1 (Exact owner-specific caps).** On the actual carrier of Definition 2.2, in its original owner order, use the cosine caps $B_e=b_e/10^6$, with the integer values in the following table. The columns $S_e$ and $M_e$ are the certified angle-floor sums and full-turn slack, respectively, from the next lemma.
+
+| Owner $e$ | $b_e$ | $S_e$ | $M_e=7S_e-44000$ |
+| ---: | ---: | ---: | ---: |
+| 0 | 1903323 | 6595 | 2165 |
+| 1 | 1001000 | 6512 | 1584 |
+| 2 | 1001436 | 6532 | 1724 |
+| 3 | 1238750 | 6594 | 2158 |
+| 4 | 1257310 | 6590 | 2130 |
+| 5 | 1238530 | 6594 | 2158 |
+| 6 | 1994746 | 6595 | 2165 |
+| 7 | 1001644 | 6562 | 1934 |
+| 8 | 1120672 | 6591 | 2137 |
+| 9 | 1896172 | 6594 | 2158 |
+| 10 | 1119207 | 6591 | 2137 |
+| 11 | 1205306 | 6592 | 2144 |
+| 12 | 1005107 | 6560 | 1920 |
+| 13 | 1184676 | 6592 | 2144 |
+| 14 | 1004974 | 6572 | 2004 |
+| 15 | 1014046 | 6570 | 1990 |
+| 16 | 1062864 | 6588 | 2116 |
+| 17 | 1075226 | 6586 | 2102 |
+| 18 | 1006546 | 6549 | 1843 |
+| 19 | 1059193 | 6585 | 2095 |
+| 20 | 1934998 | 6594 | 2158 |
+| 21 | 1005774 | 6559 | 1913 |
+| 22 | 1249980 | 6591 | 2137 |
+| 23 | 1906713 | 6594 | 2158 |
+| 24 | 1004320 | 6556 | 1892 |
+
+Every $b_e$ is strictly between $10^6$ and $2\cdot10^6$. The corresponding length box is $\prod_e[0,\operatorname{arcosh}(B_e)]$, which lies entirely within the closed cosine cube $[1,2]$; its positive interior is genuine by Lemma 7.2.
+
+**Lemma 14.2 (Exact owner-wise full-turn angle barriers).** On the upper length face of owner $e$ in the box of Definition 14.1, its extended angle sum over all actual occurrences is strictly greater than $S_e/1000$ radians. Every $S_e$ is at least 6512, and every $M_e$ is positive, so each upper-face angle sum strictly exceeds $2\pi$.
+
+**Proof.** At any selected occurrence of owner $e$, fix $r=B_e$ in the formula of Definition 7.1. All five other coordinates vary in intervals contained in $[1,2]$. By the original protected theorem cosine_mixed_comparison, the cosine is bounded above by the endpoint having the four adjacent coordinates at their respective owner caps and the opposite coordinate equal to one. This is a continuous inequality on the full Cartesian product, including its boundary. All such endpoint values are nonnegative by Lemma 7.2's numerator bound.
+
+The verification of the exact endpoint angle floors uses only the actual owner lists, cap integers and arithmetic. Put $D=10^6$, and let $(r',y',z',D,v',w')$ be the scaled endpoint coordinates in the actual selected-edge frame. Use integer polynomials
+
+$$
+\begin{aligned}
+N'&=D(y'z'+v'w')+r'(y'v'+z'w')-D((r')^2-D^2),\\
+R'&=2r'y'w'+D((r')^2+(y')^2+(w')^2-D^2),\\
+S'&=2r'z'v'+D((r')^2+(z')^2+(v')^2-D^2).
+\end{aligned}
+$$
+
+They are $D^3$ times the original numerator and radicands. For an integer $h\in[1,1499]$, set $x=h/1000$ and write the degree-six Taylor lower bound on its cosine as $P(h)/Q$ with
+
+$$
+\begin{aligned}
+Q&=720\cdot1000^6,\\
+P(h)&=Q-360h^2\,1000^4+30h^4\,1000^2-h^6 .
+\end{aligned}
+$$
+
+The exact checks at each of the 960 occurrences produce a positive integer $h$ such that
+
+$$
+N'>0,\quad R',S'>0,\quad P(h)>0,\quad
+(N')^2Q^2<R'S'P(h)^2.
+$$
+
+Thus the endpoint cosine is strictly less than $P(h)/Q\le\cos(h/1000)$ by the alternating Taylor bound. The actual cosine before the endpoint comparison and after clipping is also strictly less than this rational cosine bound, and its dihedral angle is strictly greater than $h/1000$. This argument does not require a floating point angle or cosine evaluation.
+
+The $h$ values can be reproduced deterministically by starting with integer interval $[0,1500]$, repeatedly testing its integer midpoint with the displayed exact strict inequality and positive $P(h)$, keeping a feasible lower endpoint and returning that endpoint when the interval width is one. Test its feasibility again. Summing these integers over each actual owner list gives the $S_e$ table above; the operation is independent for each occurrence even when several share the same endpoint word. There are 960 occurrence checks, 231 distinct endpoint patterns, and 12108 exact inequality evaluations including the binary searches and final checks. The returned floors range from 30 to 1223. The minimum $S_e$ is 6512, and the minimum slack $M_e$ is 1584. Since $\pi<22/7$, a positive $M_e$ proves $S_e/1000>2\pi$.
+
+**Theorem 14.3 (Ordinary realization of every target in the explicit owner box).** On the actual 160-tetrahedron, 25-owner carrier of Definition 2.2, every prescribed target vector satisfying
+
+$$
+0<\tau_e\le\frac{S_e}{1000}\qquad(e=0,\ldots,24)
+$$
+
+has a unique positive shared-length critical configuration with every tetrahedron ordinary, realizing the prescribed hyperideal cone geometry. In particular the uniform target box $0<\tau_e\le 6.512$ radians is entirely ordinary-realizable on the carrier. The simultaneous ordinary full-turn target $\tau_e=2\pi$ for all 25 owners is realized.
+
+**Proof.** The original extended co-volume energy is the finite sum of the local extended co-volumes, minus the target linear function. Minimize it over the compact length box of Definition 14.1. If any owner coordinate is zero, its entire extended angle sum is zero by Lemma 7.2's lower-face identity, and the increasing-direction derivative of the energy is $-\tau_e<0$. This prohibits a boundary minimum on that face. On any upper face, Lemma 14.2 gives angle sum strictly greater than $S_e/1000\ge\tau_e$, so its decreasing-direction derivative is negative; that face is also impossible at a minimum. Thus the minimum is interior and is an ordinary critical point by Lemma 7.2.
+
+Every owner occurs, and each local ordinary co-volume Hessian is positive definite. As in Theorem 7.3, the global Hessian at the critical point is positive definite and the energy is convex throughout the positive orthant, so any second positive critical point would contradict strict convexity along their segment. This proves uniqueness of the shared positive lengths. All actual ordinary truncated faces glue by their common three edge lengths. At full-turn targets the circular links around all actual edges have total angle $2\pi$, so there is no interior cone-angle singularity. The actual compact hyperideal manifold carrier therefore admits an ordinary geometric triangulation with the prescribed positive lengths, including nonsingular geodesic-boundary hyperbolic geometry at the simultaneous full-turn target.
+
+**Corollary 14.4 (Every high support on the fixed carrier).** For any owner subset $H\subseteq\{0,\ldots,24\}$, every vector with $0<\tau_e\le\pi$ for $e\notin H$ and $\pi<\tau_e\le2\pi$ for $e\in H$ admits a unique ordinary realization on the actual carrier.
+
+**Proof.** All 25 target bounds belong to the explicit uniform box of Theorem 14.3. None of the earlier restrictions on the number or incidence of high owners is needed. There are $2^{25}$ support classes in this fixed carrier, counted combinatorially rather than as different mathematical conjectures.
+
+## 15. Provenance and precise novelty boundary of the full-turn certificate
+
+The exact actual carrier is the same pinned CFMPConnectedMixedCapObstruction source of Definition 2.2, Git blob 131f1d035e49f42c714f49a240193784d2c10c29. Its original mixed-cap score scheme uses cap three for degree-six owners, with finite mixed-cap tests and uniform-cap obstruction results; the new certificate is a distinct unequal cap vector lying entirely in the protected comparison cube. The existing protected FourCycleEnvelopes.cosine_mixed_comparison (blob 98c98db471e738b6e797ba7490d7c3d77b43336e) supplies the continuous endpoint inequality for the original six-coordinate formula, while PositiveFlatClassification.positive_classification (blob 7440640cc8c7dd5dbc3d07fb03e4ed7389dcef2e) supplies the underlying genuine/flat dichotomy. Classical extended co-volume facts of Luo–Yang and Feng–Lin are used exactly as in Sections 2, 7 and 8.
+
+**Prior protected result and exact distinction.** The prior main-repository [CFMPPhysicalCarrierTransport.lean](https://github.com/the-omega-institute/trureturing/blob/dev/D5/S3/Geometry/Hyperideal/PhysicalCap/CFMPPhysicalCarrierTransport.lean), blob 5ebfdae7bc742879c10938c0b4d4f59be1517fa7b, theorem physical_corrected_zero_with_face_transport, already proves an ordinary full-turn physical angle configuration on the same literal 160-cell carrier: $1+1/16384<x_e<\operatorname{capR}(e)$, true owner sums $2\pi$, every physical angle in $(0,\pi)$, and exact paired-face cut and radial cosh-metric transport. It explicitly does not construct the topological quotient. Its private proofs Total_upper, Total_lower, sector_strict and actual_physical_mixed_cap_zero_curvature use strict-face Brouwer in the corrected physical formula. Substituting an arbitrary target $\tau_e$ with $0<\tau_e\le2\pi$ into $2\pi-\operatorname{Total}$ preserves their strict-face signs, so that earlier method also gives ordinary configurations for the entire full-turn-bounded positive target family. This overlap is explicit: the earlier mixed-support existence and full-turn existence conclusions in this volume are not claims to first resolution of an open carrier problem. The exposed-wide cut classifications, punctured inverse and exact target-box estimates remain distinct results and alternative proofs.
+
+The old cap vector uses cap three on the five degree-six owners, cap $34/20=1.7$ on owner 4, and cap $29/20=1.45$ on the other nineteen noncritical owners. Its physical winding supplier, [CFMPPhysicalWinding.lean](https://github.com/the-omega-institute/trureturing/blob/dev/D5/S3/Geometry/Hyperideal/PhysicalCap/CFMPPhysicalWinding.lean), blob 1203fdace2e2a9cfcfd08393e627671fa0d113e4, theorem physical_owner_full_turn, proves a strict full-turn upper-face bound via prefixes. For example, owner 3's ten equal prefix rational directions are $3271/10000$, giving the bound $20\arctan(3271/10000)$. This certified floor is strictly less than 6.512 by the rational inequality $\arctan z\le z-z^3/3+z^5/5$ for $z=3271/10000\in(0,1)$. Thus the new guaranteed uniform 6.512-radian box improves even the smallest explicit prior prefix-floor guarantee. This is a comparison of proved lower barriers, not an upper bound on the true attainable angles of the old box. The new certificate uses all actual occurrences and lies strictly below cosine two (maximum cap $1.994746$ instead of three), with owner 3's new cap $1.238750$ and certified floor $6.594$. It also supplies the variational uniqueness argument of Theorem 14.3 with an explicit coordinatewise target range. The old theorem's lower separation bounds and exact metric transport remain valid contributions and are not replaced or weakened.
+
+The new result is an independently checkable sharpened coordinate and ordinary target-box certificate on the specific actual carrier, not the first ordinary full-turn existence theorem there and not a proof of the general CFMP conjecture, which has a known counterexample in the cited Feng–Lin paper. All earlier narrower support theorems remain in the volume as historical alternative arguments with the priority qualification given here. No new assembled Lean certification is claimed.
+
+Independent nonauthor audit rebuilt the literal incidences and exact endpoint frames and reproduced all 960 slots, 231 cap patterns, 25 owner sums, and the minimum 6512 milli-radian strict floor; the unchanged replay also verifies 12,108 integer inequalities. The prior #41215 exact common vector and #41785 written conditional fixed-carrier atlas are explicitly credited. The contribution here is the substantially smaller certified cap and the larger quantitative ordinary target box, not first full-turn existence or first assembled atlas. The current exact original source blob of `CFMPPhysicalCarrierTransport.lean` is `5ebfdae7bc742879c10938c0b4d4f59be1517fa7b`.
+
+## 追加锚（本行以下为增补区）
