@@ -484,7 +484,7 @@ Append following the closed-cube stiffness source (protected source-theories dev
 Write the six original true cosh edge coordinates in order (12,13,14,34,24,23). Let G have diagonal 1 and off-diagonal minus these coordinates. Denote Δ=−det G. Fix six independently chosen finite ceilings B_e≥1 and consider the closed rectangle 1≤x_e≤B_e. For each of three opposite pairs define its endpoint excesses u_i=B_e−1 and v_i=B_op(e)−1. The following equivalence and exact minimum hold:
 
 * The whole rectangle has Δ>0 if and only if u_i v_i<4 for each i.
-* If all u_i v_i≤4, the attained exact minimum is
+* For arbitrary nonnegative ceilings, including invalid boxes, the attained exact minimum is
   min(16, (u_1+2)(v_1+2)(4−u_1v_1), (u_2+2)(v_2+2)(4−u_2v_2), (u_3+2)(v_3+2)(4−u_3v_3)).
 * If any product exceeds 4, the rectangle contains a strictly negative determinant reading Δ<0. If all B_e>1, this strict obstruction also occurs at an all-positive-length point of the rectangle by continuity. Equality cases concern the closed rectangle: when products equal 4, a zero determinant corner is attained; this statement alone does not assert a negative all-positive point.
 
@@ -496,11 +496,10 @@ This is a classification of boxes, not a pointwise necessary condition for arbit
 
 This is the same original six-coordinate determinant expansion as the private radial algebra in protected trureturing D5/S3/Geometry/Hyperideal/GramDomainContraction.lean (blob 556c9e05214b097c2165c6d36eac20d87f5e9d19); here it is regrouped by opposite pairs rather than powers on a single radial direction. The earlier contraction theorem proves a radial lower bound and contractibility; it is not the present anisotropic rectangle classification. Actual gram supplier OriginalCosineDeterminantInterface.lean blob 5313a9497d36d1cd06d045384b201594656a0f55 uses the same slot order.
 
-Assume p_i≤4 for all i; choose i with maximal p_i. For any nonnegative opposite excesses a,d with product p≤4, S²=(a+d)²≥4p≥p²; since S,p≥0, S≥p. For each j≠i,
-4 S_i S_j ≥4p_i p_j≥p_j².
-Also (8−2p_j)S_j≥0. In the displayed exact expansion use these two adjacent-pair cross terms to cancel the other two negative squares, retaining the other nonnegative terms. It follows that
-Δ≥16+(8−2p_i)S_i−p_i²=(a_i+2)(d_i+2)(4−a_id_i)
-for the chosen opposite pair.
+Choose i with maximal p_i, without restricting any product. For each j≠i, the mixed cubic and quartic terms in the displayed expansion supply 2p_i S_j+2p_i p_j. Absorb the entire other pair contribution into them:
+(8−2p_j)S_j−p_j²+2p_i S_j+2p_i p_j
+=8S_j+2(p_i−p_j)S_j+p_j²+2(p_i−p_j)p_j≥0.
+All remaining mixed terms are nonnegative. Hence Δ≥16+(8−2p_i)S_i−p_i²=(a_i+2)(d_i+2)(4−a_id_i) for the chosen opposite pair. This comparison is valid regardless of the size of the pair products, including in the nonordinary portion of raw-coordinate space.
 
 For each isolated pair, the final polynomial D(u,v)=(u+2)(v+2)(4−uv) is separately concave on u,v≥0: the coefficients of u² and v² are respectively −v(v+2), −u(u+2). Thus on 0≤u≤U,0≤v≤V its minimum is attained at one of four endpoints. Values at (0,0),(U,0),(0,V) are 16,16+8U,16+8V; hence its minimum is min(16,D(U,V)). The previous inequality proves the asserted lower bound. The all-ones point attains16; each isolated opposite pair of upper endpoints (other four coordinates 1) attains its claimed D. Necessity in the strict or negative case follows from the same isolated pair corner. All formulas are real polynomial identities and the endpoint minimization is continuous, not a sample-based argument. □
 
@@ -563,7 +562,7 @@ The midpoint in actual true lengths raises both selected owners to (ell_0+ell_1)
 
 ## 16. Reproducibility and limits
 
-The companion exact replay reconstructs the four face permutation arrays and orbit row list of blob131f1d0… using the actual ownerFiber rule, checks all 960 slots and 480 oppositions, verifies the 31 weighted constraints, exact degree counts, the size-ten matching and size-fifteen independent set. It enumerates 117649 six-edge excess panels on the rational grid {0,1/4,1/2,1,2,4,8} and compares the grouped determinant polynomial to the direct signed 24-term Leibniz expansion (all integers scaled by denominator to the fourth power). For every such six-ceiling profile, it compares the minimum over all 64 corners; all 59319 profiles satisfying nonstrict opposite constraints match the exact formula, and all 58330 violating profiles have negative obstruction corners. The actual true-length midpoint witness is checked directly and symbolically by its block determinant. This finite replay corroborates supporting exact algebra, while the preceding continuous proof, not the grid, establishes the arbitrary-real theorem.
+The companion exact replay reconstructs the four face permutation arrays and orbit row list of blob131f1d0… using the actual ownerFiber rule, checks all 960 slots and 480 oppositions, verifies the 31 weighted constraints, exact degree counts, the size-ten matching and size-fifteen independent set. It enumerates 117649 six-edge excess panels on the rational grid {0,1/4,1/2,1,2,4,8} and compares the grouped determinant polynomial to the direct signed 24-term Leibniz expansion (all integers scaled by denominator to the fourth power). For every such six-ceiling profile, it compares the minimum over all 64 corners; all 117649 profiles match the exact four-candidate minimum formula, including the 59319 profiles satisfying nonstrict opposite constraints and the 58330 violating profiles with negative obstruction corners. The actual true-length midpoint witness is checked directly and symbolically by its block determinant. This finite replay corroborates supporting exact algebra, while the preceding continuous proof, not the grid, establishes the arbitrary-real theorem.
 
 No unrestricted CFMP claim, novel first full-turn existence claim, or fully native assembled Lean analytic theorem is made here. The numerical angle bounds in Section13 are conservative and not sharp. The primary geometric literature and prior repository theorem attribution from Sections1–11 remain applicable.
 
