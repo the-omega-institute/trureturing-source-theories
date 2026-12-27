@@ -285,3 +285,188 @@ As finite supporting checks, reconstructing the pinned actual occurrence lists a
 The remaining unrestricted full-turn ordinary target, targets with more than two high owners, and the full Lean encoding of the co-volume variational inverse are not settled by this addition.
 
 ## 追加锚（本行以下为增补区）
+
+## 9. Ordinary realization of all critical triple-high supports
+
+Theorem 7.5 settled every mixed target with at most two high owners. This addition raises the number of permitted high owners to three for the 210 supports containing at least two of the five degree-six owners of the actual carrier. The argument first uses the exposed-wide cut certificate and the uniform small-box inverse, then uses a rational anisotropic box to eliminate the last 30 cases. The proof derives exact inequalities on complete Cartesian boxes; it does not sample possible target angles.
+
+**Definition 9.1 (Critical triple-high support).** In the carrier of Definition 2.2, put $D_6=\{0,6,9,20,23\}$. These are exactly the five owners of degree six. Every other owner has degree at least ten. A critical triple-high support is a set $H$ with $|H|=3$ and $|H\cap D_6|\ge2$. There are $\binom53+20\binom52=210$ such supports.
+
+**Lemma 9.2 (Generalized feasibility and triple cut restriction).** On this actual carrier every set of owner targets with $0<\tau_e\le2\pi$ has a strict angle assignment. When exactly three owners are high, belonging to a critical triple-high support $H$, and all remaining targets are at most $\pi$, every positive generalized critical point has at most one flat tetrahedron. Every such flat tetrahedron must belong to the singleton cut catalog described below, with its opposite wide owners both in $H$.
+
+**Proof.** Inspecting the actual 640 local corners using the face-color pairs of Definition 2.2 shows that no corner has three degree-six owner labels. Assign to every occurrence the corresponding target divided by its owner degree. Every positive corner sum is at most
+
+$$
+\frac{2\pi}{3}+\frac{\pi}{5}=\frac{13\pi}{15}<\pi,
+$$
+
+giving strict feasibility. Feng–Lin's positive generalized realization theorem (Theorem 3.6) therefore provides a positive critical point.
+
+As in Lemma 3.1, every flat component is proper and each exposed high owner supplies at most one actual wide occurrence, covering its two incident faces. Thus every component has at most six boundary faces. There are at most $22+3\cdot2=28$ wide occurrences in the entire field because all targets are at most $2\pi$ and all low targets at most $\pi$. Consequently every flat component has at most fourteen tetrahedra.
+
+Choose one occurrence of each of the three high owners, arbitrarily if that owner is not exposed, and delete their six paired-face indices from the dual graph. Every possible component is a union of connected deletion components with total size at most fourteen, connected in the original graph. Exhaustive exact enumeration, by the algorithm of Proposition 5.1 with three chosen occurrences and size bound fourteen, gives 336960 occurrence choices across all 210 supports. There are 141 distinct connected candidates counted per support, all singletons. Of these, 135 contain an opposite pair of high owners and the other six lack the necessary matching, so cannot be flat. There are 159 supports without any cut candidates.
+
+Since every singleton flat tetrahedron exposes both of its wide occurrences, each of the corresponding two distinct high owners has at most one wide occurrence in the entire carrier. Two different singleton components would need four wide occurrences among only three high owners, contradicting this exposed-owner bound. Hence at most one tetrahedron is flat.
+
+For any one candidate flat tetrahedron, puncture it as in Corollary 7.4, subtracting $\pi$ from its two wide-owner targets. The remaining multiplicity of every owner is at least five. All residual targets are in $(0,\pi]$ except the unused third high owner $u$, whose target remains in $(\pi,2\pi]$. If the remaining multiplicity of $u$ is at least ten, Corollary 7.4 excludes this candidate for every prescribed target. Together with the absent-cut supports, this settles the entirety of 180 of the 210 supports. The other 30 supports have 115 candidate puncture/unused-owner configurations with remaining degree five or six (the unused owner is necessarily in $D_6$). This is a proof step only; the following anisotropic inverse closes all those configurations as well.
+
+## 10. Anisotropic inverse and final triple-high exclusion
+
+**Lemma 10.1 (General nonflat rectangular box).** Suppose all six cosine coordinates of a tetrahedron are strictly greater than one, and for each opposite local pair $r,o$,
+
+$$
+(r-1)(o-1)<4.
+$$
+
+Then the tetrahedron is genuine.
+
+**Proof.** In every selected-edge frame of Definition 7.1, all four adjacent coordinates are at least one. Thus
+
+$$
+N\ge2+2r-(r^2-1)o>-(r+1)^2,\qquad
+R,S\ge(r+1)^2.
+$$
+
+The strict inequality follows by factoring the difference:
+$2+2r-(r^2-1)o+(r+1)^2=(r+1)(4-(r-1)(o-1))>0$.
+If $N\ge0$ the raw cosine is nonnegative, and if $N<0$ the denominator bound gives $N/(\sqrt R\sqrt S)>-1$. This excludes every flat sector of the positive-length classification and proves the claim.
+
+**Definition 10.2 (Punctured anisotropic box).** For any of the remaining 115 candidate puncture/unused-owner configurations from Lemma 9.2, let $\sigma$ be the candidate tetrahedron, and $u\in D_6$ the unused third high owner. Give each actual owner the cosine cap
+
+$$
+B_e=\begin{cases}
+9/2 & e=u,\\
+2 & e\in D_6\setminus\{u\},\\
+3/2 & e\notin D_6 .
+\end{cases}
+$$
+
+Its length box is $\prod_e[0,\operatorname{arcosh}(B_e)]$. Every tetrahedron has six distinct owner labels, so at most one slot has cap $9/2$ and every other cap is at most two. Every opposite pair therefore has $(r-1)(o-1)\le7/2<4$ throughout the positive interior. Lemma 10.1 gives genuineness of every tetrahedron there, including the omitted $\sigma$.
+
+**Lemma 10.3 (Certified anisotropic upper-face angle sums).** For each of the 115 configurations of Definition 10.2, with the cell $\sigma$ omitted, on the upper length face of any owner $e$ its sum of extended angles in the remaining cells is strictly greater than $\pi$ if $e\ne u$, and strictly greater than $2\pi$ if $e=u$.
+
+**Proof.** Set the selected cosine coordinate $r=B_e$. For the upper bound on its cosine, decrease the opposite coordinate to one: the denominator is independent of this coordinate while its numerator decreases with it. The four adjacent coordinates vary independently in their closed cap intervals. In the actual carrier, after omitting the indicated cell and doing this reduction, exactly 50 ordered cap patterns occur. We give the fixed certificate data below; coordinates in the first column are multiplied by two, in order $(r,y,z,o,v,w)$. The bound on raw cosine is $k/1000$ and the ensuing strict radian angle floor is $h/100$.
+
+| Scaled cap pattern | $k$ | $h$ |
+| --- | ---: | ---: |
+| 9,3,3,2,3,3 | 273 | 129 |
+| 3,3,3,2,9,3 | 914 | 41 |
+| 3,3,3,2,3,3 | 801 | 64 |
+| 3,3,4,2,3,3 | 828 | 59 |
+| 4,3,3,2,3,3 | 638 | 87 |
+| 3,3,3,2,3,4 | 828 | 59 |
+| 3,4,3,2,3,3 | 828 | 59 |
+| 3,4,4,2,3,3 | 850 | 55 |
+| 4,4,3,2,3,3 | 682 | 82 |
+| 3,4,3,2,3,4 | 845 | 56 |
+| 4,3,3,2,3,4 | 682 | 82 |
+| 9,3,4,2,3,3 | 273 | 129 |
+| 3,3,4,2,9,3 | 914 | 41 |
+| 4,3,3,2,9,3 | 824 | 60 |
+| 3,3,3,2,9,4 | 919 | 40 |
+| 3,4,4,2,9,3 | 965 | 26 |
+| 4,4,3,2,9,3 | 904 | 44 |
+| 3,4,3,2,9,3 | 965 | 26 |
+| 3,4,3,2,9,4 | 965 | 26 |
+| 4,3,9,2,3,3 | 824 | 60 |
+| 3,4,9,2,4,3 | 919 | 40 |
+| 9,4,3,2,4,3 | 285 | 128 |
+| 3,4,3,2,4,3 | 858 | 53 |
+| 3,4,3,2,4,9 | 919 | 40 |
+| 4,3,3,2,3,9 | 824 | 60 |
+| 3,3,3,2,4,3 | 828 | 59 |
+| 3,3,9,2,3,3 | 914 | 41 |
+| 3,3,3,2,3,9 | 914 | 41 |
+| 3,3,9,2,4,3 | 914 | 41 |
+| 9,3,3,2,4,3 | 273 | 129 |
+| 3,3,3,2,4,9 | 919 | 40 |
+| 3,4,9,2,3,3 | 919 | 40 |
+| 9,4,3,2,3,3 | 273 | 129 |
+| 3,4,3,2,3,9 | 914 | 41 |
+| 4,3,4,2,3,3 | 682 | 82 |
+| 3,4,4,2,4,3 | 869 | 51 |
+| 4,4,3,2,4,3 | 731 | 75 |
+| 3,4,3,2,4,4 | 869 | 51 |
+| 3,3,4,2,4,3 | 845 | 56 |
+| 4,3,3,2,4,3 | 682 | 82 |
+| 3,3,3,2,4,4 | 850 | 55 |
+| 3,9,4,2,4,3 | 965 | 26 |
+| 4,9,3,2,4,3 | 904 | 44 |
+| 3,9,3,2,4,3 | 965 | 26 |
+| 3,9,3,2,4,4 | 965 | 26 |
+| 9,3,3,2,3,4 | 273 | 129 |
+| 3,9,3,2,3,3 | 914 | 41 |
+| 3,9,4,2,3,3 | 919 | 40 |
+| 4,9,3,2,3,3 | 824 | 60 |
+| 3,9,3,2,3,4 | 914 | 41 |
+
+For precision, the verification of every row is as follows. Let $r',y',z',o',v',w'$ be coordinates multiplied by two, so $o'=2$. Use integer polynomials
+
+$$
+\begin{aligned}
+\widehat N&=2(y'z'+v'w')+r'(y'v'+z'w')-2((r')^2-4),\\
+\widehat R&=2r'y'w'+2((r')^2+(y')^2+(w')^2-4),\\
+\widehat S&=2r'z'v'+2((r')^2+(z')^2+(v')^2-4).
+\end{aligned}
+$$
+
+These are eight times the unscaled $N,R,S$ respectively, and thus preserve the raw cosine. Substitute each adjacent coordinate $x'=2+(C'-2)s_i$ with its integer cap $C'$ and $s_i\in[0,1]$, for $i=1,2,3,4$ in the order $y',z',v',w'$. The resulting polynomial
+
+$$
+p=k^2\widehat R\widehat S-10^6\widehat N^2
+$$
+
+has degree at most two separately in each of the four variables. If $p=\sum_i a_i s^i$ is its monomial expansion, its degree-two tensor Bernstein coefficients (each $i,j\in\{0,1,2\}^4$) are
+
+$$
+16b_j=\sum_{i\le j}a_i\prod_{d=1}^4
+\frac{2\binom{j_d}{i_d}}{\binom{2}{i_d}}.
+$$
+
+Every right-hand side is an integer: the one-coordinate factor is $2$ for exponent zero, $j_d$ for exponent one, and $2$ for exponent two when $j_d=2$. The exact check of all 81 coefficients per row yields $16b_j\ge0$ in every case. Since the tensor Bernstein basis functions are nonnegative on $[0,1]^4$, this proves $p\ge0$ throughout each four-dimensional box, not merely at a finite collection of points. Radicands are positive. Hence the raw cosine is at most $k/1000$ (indeed its absolute value is bounded there after decreasing the opposite coordinate). Before decreasing the opposite coordinate it can only be smaller. Since $0<k/1000<1$, clipping also respects the upper bound.
+
+Each row additionally satisfies the rational comparison
+
+$$
+1-\frac{x^2}{2}+\frac{x^4}{24}-\frac{x^6}{720}
+>\frac{k}{1000},
+\qquad x=h/100\in(0,1.6].
+$$
+
+The degree-six alternating Taylor lower bound on cosine applies on this interval. Therefore $\cos(x)>k/1000$ and the selected extended angle is strictly greater than $x$. The integer checks are exact, and all subsequent sums use these rational lower floors. Using the same literal local frame and owner lists as Definition 2.2, sum the table's $h$ over each remaining occurrence of an owner in each configuration. In all 2875 owner comparisons the following holds:
+
+$$
+7\sum h>\begin{cases}
+4400 & e=u,\\
+2200 & e\ne u.
+\end{cases}
+$$
+
+The minimum positive integer slack is 108. Since $\pi<22/7$, dividing by 700 proves that the corresponding angle sums are greater than the required $2\pi$ or $\pi$. This is the stated global upper-face bound.
+
+**Theorem 10.4 (Complete ordinary realization for critical triple-high supports).** For every one of the 210 critical triple-high owner sets of Definition 9.1, and all targets satisfying
+
+$$
+0<\tau_e\le\pi\quad(e\notin H),\qquad
+\pi<\tau_e\le2\pi\quad(e\in H),
+$$
+
+there exists a unique positive shared-length critical point on the actual 160-tetrahedron carrier, and every tetrahedron at that point is genuine. Thus all 210 support classes realize ordinary hyperideal cone metrics for their entire indicated continuum of angle targets.
+
+**Proof.** By Lemma 9.2 the original positive critical point exists and any flat component must be a singleton of the stated catalog. The ordinary cube inverse already excludes every possible flat candidate on 180 supports. It remains to consider the punctures with unused third high owner of remaining degree five or six, exactly the 115 configurations of Definition 10.2.
+
+Remove the hypothesized flat tetrahedron and subtract $\pi$ from each of its two wide owners' targets. Every residual target is positive, and all except the unused third high owner $u$ are at most $\pi$, while its target is at most $2\pi$. On the compact anisotropic length box, minimize the sum of remaining-cell extended co-volumes minus the residual linear target function. A minimizer cannot lie on any lower coordinate face, as the corresponding angle sum is zero and target positive (Lemma 7.2's lower-face identity remains valid without the upper cap two). Nor can it lie on any upper face, by Lemma 10.3. Every minimizing vector is therefore interior. All cells with this vector are genuine, including the removed cell, by Lemma 10.1. The Hessian of the reduced energy is positive definite there, because every owner still occurs and each local ordinary Hessian is positive definite. Global convexity then forces uniqueness of its positive critical point, as in Theorem 7.3.
+
+The original hypothetical degenerate critical vector also solves this same reduced target equation. It must equal the interior ordinary vector just constructed, which is impossible because the removed cell is genuine at that vector. Hence none of the remaining candidate flats is realized. Ordinary uniqueness for the original full cell family follows again from convexity and the positive Hessian at an ordinary point.
+
+## 11. Exact certificate coverage and remaining boundary
+
+The source geometry, local formula frames and co-volume results used here are the same pinned suppliers and external literature as Sections 5 and 8. All new finite checks are based on the actual owner partition, the original paired face graph and the exact rational polynomial formula; no independent geometric label assignment replaces the actual carrier. Lemma 10.1 uses only elementary inequalities and the existing positive flat-sector classification. Lemma 10.3 is a full-box polynomial positivity certificate using classical Bernstein basis identities. Theorem 10.4 is a new derived scoped result; no external publication priority is claimed.
+
+The supporting replay has the following exact coverage: 210 supports, 336960 marked-occurrence choices, 640 corner-incidence tests, 141 singleton cut candidates (135 with the necessary opposite pairing); 180 supports settled by uniform inversion and 30 more by the anisotropic inversion. The latter stage checks all 115 candidate puncture/unused-owner configurations, 55200 opposite-cap comparisons, 2875 owner upper-face sums, 4050 integer-scaled Bernstein coefficients and 50 Taylor lower-angle comparisons. The rational table has a distinct entry for each actual upper-face cap pattern used. The positive minimum owner-sum slack is 108 in the displayed integer scale. Such finite checks establish the algebraic inequalities required by the proof; the continuum target quantifiers follow analytically.
+
+The theorem remains restricted to critical triple-high supports, rather than all $\binom{25}{3}$ triples. It says nothing affirmative about the full-turn ordinary CFMP conjecture, the simultaneous full-turn target, or the general unrestricted high-support realization problem. No new assembled Lean certification is claimed.
+
+Independent nonauthor audit verified the original enumeration and replay, and independently regenerated the connected cuts by a different union-find algorithm. For the anisotropic certificate, it reconstructed all 4,050 exact Bernstein coefficients by tensor interpolation at 0, 1/2 and 1, not by pointwise testing for positivity. The minimum scaled coefficient was 8,925,548,544; all 115 puncture configurations, 55,200 opposite-cap checks, 2,875 strict owner bounds (minimum scaled slack 108) and 50 exact Taylor comparisons were independently reproduced. The primary convexity and boundary argument was independently reviewed. These controls supplement the analytic proof rather than replace it.
+
+## 追加锚（本行以下为增补区）
