@@ -269,3 +269,84 @@ This append was authored by the RT research worker on 27 December 2026 after ins
 The exact author replay checked 5,400 heterogeneous physical panels (1,443 with all branching numbers distinct), 16,200 compression inequality checks, 30,426 expansion/physical-cost checks, and 3,313 rank-uniform-target directional branch controls. The literal four-branch case was evaluated with exact rational arithmetic in $\mathbb Q(\sqrt{247265})$: root, binary cone equality, physical payments, tight probability, direct quartic certificate, and 1,819 actual simplex tests passed. Total 68,337 assertions. Finite controls corroborate but do not replace the universal proof. The arbitrary multi-group optimizer when incoming destinations themselves have varying ranks remains open. This settles the unrestricted effective incidence optimizer for the particular four-branch family, with the previously established written arbitrary-CPTP realization as a supplier; it does not settle unrestricted RT or newly kernel-formalize the full physical channel correspondence.
 
 ## 追加锚（本行以下为增补区）
+
+## 16. Quantitative obstruction for a genuinely mixed-rank receiving group
+
+The preceding rank-weighted compression has distinct lower and upper physical costs when the receiving group is heterogeneous in rank. Here the relaxed lower threshold is proved strictly unattainable in the tight pure directed branch, even for completely unrestricted original effective matrices. This is a new quantitative obstruction, not a repetition of the rank-uniform four-branch optimum. The full probability-pair/homogeneous quartic equivalence in [IncidenceRecoveryCone](https://github.com/the-omega-institute/trureturing/blob/dev/D5/S3/Quantum/Recovery/Projection/IncidenceRecoveryCone.lean) (inspected blob `f3fdd5832553773cfcb2c706204994a12571ebd5`) is the actual supplier. The preceding [FourTypeRankedFanIn](https://github.com/the-omega-institute/trureturing/blob/dev/D5/S3/Quantum/Recovery/Projection/FourTypeRankedFanIn.lean) (inspected blob `8d5044746286a1792663efb78bcb4c3d17373338`) proves the exact rank-uniform receiver case; the present theorem shows why the same relaxation cannot be exact for a mixed-rank sink.
+
+**Theorem 16.1 (Quantitative mixed-rank sink gap).** Let one physical shared row contain finite nonempty groups A and B of distinct labels, each label i with positive integer branching n_i, reference k>=1, r_i=min(n_i,k), c_i=n_i r_i, physical denominator C_ii=c_i, C_ij=n_i k for i!=j (destination i, source j). Effective matrix B_ij>=0 (we write M below instead of B to avoid confusing group B). Source cap γ_g(t) is common within each group g. Let C_g=Σ_i∈g c_i, R_g=max r_i, E_g=k C_g/R_g, y_i=c_i/C_g. Assume at a candidate relaxed threshold $0<t_0<1$ every cap is nonnegative, and the caps are monotone nondecreasing on the full loss interval under consideration (including every actual candidate below the threshold), and for t∈[t0,1] we have γ_g(t)−γ_g(t0)<=L_g(t−t0), L_g>=0, and γ_g(t)<=Mmax for a common finite Mmax. Literal private singleton commitments satisfy these with affine caps γ_g(t)=1−D_g(1−t), D_g=sum of private physical own factors, L_g=D_g, Mmax=1. For t<t0 monotonicity suffices below.
+
+Write U=E_B/C_A>0,V=E_A/C_B>0. At t0 let s0=1−t0, X=γ_A(t0)/C_A−s0, Y=γ_B(t0)/C_B−s0. Assume X,Y>0, X>U²Y, UV>1, and the relaxed binary bound is tight:
+P=X+U t0>0, Q=Y+t0/U>0, P Q=1.
+These are precisely the strict pure A→B relaxed branch, with c*=t0(P²/U²−1)>0, b*=0 reverse, a*=γ_A(t0)/C_A−U c*, d*=γ_B(t0)/C_B. By the prior exact binary calculation the relaxed compressed full gate is satisfied and its source budgets saturated. Since X−U²Y=P−U²/P>0, P>U, so c*>0. We assume group B genuinely mixed rank, pick any l∈B with r_l<R_B. All quantities below are explicit from the finite incidence and relaxed certificate.
+
+Define W=P²+U, group probabilities
+p_A=U/W, p_B=P²/W; q_A=1/(1+U), q_B=U/(1+U),
+and individual probabilities p_i=p_g y_i, q_i=q_g y_i. All strictly positive, both sums one. Define α_A=q_A/C_A=q_B/E_B, α_B=q_B/C_B. Set
+η=p_A c*>0,
+Δ_l=q_B(R_B−r_l)/(k C_B)>0,
+K=1+p_A α_A L_A+p_B α_B L_B,
+Dmax=1+Mmax,
+C1=1+p_B L_B/C_B+K/(Δ_l n_l k),
+C2²=K Dmax/q_l.
+Every actual nonnegative effective matrix M satisfying every source budget and the full probability-pair row gate at t∈[0,1] must have t>=t0, and with δ=t−t0 it satisfies
+$
+\eta\le C_1\delta+\sqrt{C_2^2\delta}.
+$
+In particular actual optimum has strictly positive gap
+$
+\delta\ge\left(\frac{\sqrt{C_2^2+4C_1\eta}-\sqrt{C_2^2}}{2C_1}\right)^2>0.
+$
+A simpler entirely rational lower bound whenever inputs are rational is min(η/(2C1), η²/(4C2²)). The result holds for any low-rank l, so one may maximize these lower bounds. This is a necessary bound for the unrestricted full original effective cone (arbitrary support, reverse edges and internal edges allowed), not merely for the restricted one-direction class. It establishes that the relaxed lower threshold from rank-weighted compression strictly underestimates the actual loss when the pure receiver is mixed rank. No assumptions about equality at an actual optimum.
+
+
+**Proof.** At the relaxed root, the compressed full gate is tight at the group p,q above. Verify denominators explicitly:
+t0+a* p_A = U(1+P)/W,
+t0+c* p_A+d* p_B = P(1+P)/W.
+Indeed X−U c*=P²Y, and P(Y+t0/U)=1, so these follow by direct expansion. Let z=Σ_i sqrt(p_i q_i)=sqrt(U/(W(1+U)))*(1+P). The preceding denominators equal z sqrt(p_A/q_A), z sqrt(p_B/q_B), respectively. Hence exact equality in the relaxed probability-pair gate. Because q_A/C_A=q_B/E_B=α_A, and d* source B own only, its weighted physical cost equality is
+z² = t0+p_A α_A γ_A(t0)+p_B α_B γ_B(t0).
+
+Now arbitrary actual M with physical m_ij=C_ij M_ij. For each source j∈A, q_i/C_ij ≤ α_A: own equality since q_j/c_j=q_A/C_A; incoming into any A other than self gives q_A r_i/(k C_A)≤α_A; incoming into B gives q_B r_i/(k C_B)≤q_B R_B/(k C_B)=q_B/E_B=α_A. Similarly j∈B has q_i/C_ij≤α_B since own equality, internal cross ≤α_B, reverse into A ≤q_A/E_A<α_B (strict UV>1). In particular every off-diagonal cross into the chosen low-rank l has deficiency at least Δ_l, regardless of source group, because α_B>=α_A (E_B>=C_B) and q_l/C_lj=q_B r_l/(k C_B). This uses exact destination-dependent physical weights, not same-rank approximations.
+
+Define nonnegative source weighted slack
+S=Σ_j p_j [α_{g(j)} γ_{g(j)}(t)−Σ_i q_i M_ij].
+Its nonnegativity follows term by term from cap and coefficient domination. More explicitly S is sum of nonnegative unused-cap terms p_j α_g(γ_g−Σ_i m_ij) and nonnegative route deficiency terms p_j(α_g−q_i/C_ij)m_ij. Thus S>=Δ_l Σ_{j≠l} p_j m_lj.
+The actual full probability-pair gate at fixed p,q says
+f=t+Σ_ij q_i M_ij p_j−z²>=0.
+By exact root equality above,
+f+S=D(t):=(t−t0)+p_A α_A(γ_A(t)−γ_A(t0))+p_B α_B(γ_B(t)−γ_B(t0)).
+If t<t0, monotonicity yields D(t)<0, impossible. For δ>=0, 0<=f,S<=D(t)<=Kδ. This is the key quantitative certificate, not an appeal to compactness.
+
+
+The remaining step is stability of the full homogeneous quartic at this fixed row test. Define actual local denominators D_i=t+Σ_j M_ij p_j. All nonnegative for t>=t0>0. Since physical denominators C_ij>=1 and caps<=Mmax, M_ij<=Mmax; with t<=1 and Σ p=1, D_i<=Dmax. At fixed x_i=sqrt(p_i), the full probability-pair gate gives nonnegativity of the quadratic form on all real vectors v,
+Q(v)=Σ_i D_i v_i²−(Σ_i x_i v_i)²>=0.
+This is exactly the protected homogeneous quartic equivalence with fixed x (Σ x²=1), not only nonnegative-coordinate variation. At y_i'=sqrt(q_i), Q(y')=f. Evaluate Q(y'+u e_l)=f+2u (D_l y'_l−x_l z)+u²(D_l−p_l)>=0 for every real u. The ordinary quadratic discriminant inequality yields (D_l y'_l−x_l z)²<=f(D_l−p_l)<=f Dmax (also if quadratic coefficient zero, linear coefficient must vanish). Consequently
+|D_l − z sqrt(p_l/q_l)| <= sqrt(f Dmax/q_l) <= sqrt(Kδ Dmax/q_l).
+Here p_l/q_l=p_B/q_B; so z sqrt(p_l/q_l)=exact relaxed receiving denominator t0+d* p_B+c* p_A.
+
+On the other hand the actual low-rank receiving denominator has own term
+p_l M_ll=(p_B/C_B)m_ll<=p_B γ_B(t)/C_B;
+and total offdiag incoming contribution
+Σ_{j≠l} p_j M_lj = (1/(n_l k)) Σ_{j≠l} p_j m_lj <= S/(Δ_l n_l k) <=Kδ/(Δ_l n_l k).
+Thus
+D_l <= t+p_B γ_B(t)/C_B+Kδ/(Δ_l n_l k).
+Combine lower PSD stability and this upper budget bound; subtract root background t0+p_Bγ_B(t0)/C_B. We obtain
+p_A c*<=δ+p_B[γ_B(t)−γ_B(t0)]/C_B+Kδ/(Δ_l n_l k)+sqrt(Kδ Dmax/q_l)
+<=C1 δ+sqrt(C2² δ).
+Solving monotone quadratic in sqrtδ gives claimed exact lower gap. In particular if δ<min(η/(2 C1),η²/(4 C2²)), both summands <η/2, contradiction. Even δ=0 is impossible, proving sharp nonattainment without continuity/compactness; compactness of actual bounded matrices plus continuous t>0 gives separated minima, but quantitative theorem stronger. If group B rank uniform, low l does not exist and this particular obstruction disappears exactly where prior expansion was tight.
+
+
+## 17. An exact three-distinct-rank physical gap
+
+**Proposition 17.1 (Literal three-branch mixed-receiver obstruction with a rational gap).** Take k=3, shared branches (2,1,3), groups A={branch2}, B={branch1,branch3}. Private singleton counts 0 on A and 5 on each B label (unit private branching). Hence caps γ_A(t)=1, γ_B(t)=5t−4, L_A=0,L_B=5,Mmax=1. C_A=4,C_B=10,R_A=2,R_B=3,E_A=6,E_B=10,U=5/2,V=3/5, UV=3/2>1.
+Relaxed branch X=t−3/4,Y=(15t−14)/10,P=(14t−3)/4,Q=(19t−14)/10. Root polynomial 266t²−253t+2=0, larger root t0=(253+sqrt61881)/532, with exact bracket 943/1000<t0<944/1000 (polynomial values −38766/10^6,+210176/10^6). Y>0 and X−U²Y=(64−67t0)/8>0, so strict branch hypotheses.
+The chosen low-rank label l has n_l=r_l=1, q_B=5/7, q_l=1/14, Δ_l=1/21, Δ_l n_l k=1/7. K=1+p_B*5/14<2. Thus C1<16 and C2²<56. From P>(14*(943/1000)−3)/4>51/20 and P²<15/2, p_A=(5/2)/(P²+5/2)>1/4, c*=t0(P²/(25/4)−1)>3/100. Hence η>3/400. The simple bound gives δ>min(3/12800,9/35840000)>1/5000000. This is a rigorously positive algebraic relaxed-to-actual gap, no rounded root. The actual full cone must have loss at least t0+1/5000000 regardless of internal, reverse or multiple incoming routes. This example is not the exact optimizer; it isolates the obstruction in the truly different mixed receiving group. Prior four-type rank-uniform fan-in does not imply it.
+
+
+## 18. Provenance, verification and scope
+
+The new proof was developed on 28 December 2026 (SGT) after the research worker inspected the actual protected suppliers, preceding source manuscript and relevant project library. The coordinating agent and a separate same-family mathematical reviewer independently inspected the argument and returned PASS, including the rank-deficiency bound, full-quartic discriminant and the literal low-rank example. This is repo-derived work, not a claim of external peer review or world priority. Any native declaration coverage is governed by the main repository's frozen ledger; this source append is mathematical prose.
+
+Exact rational replay passed 1,882 genuinely mixed-rank receiving configurations with constructed feasible original full-gate matrices, 2,939 low-rank-destination rank-slack checks and 2,939 full-quartic coordinate stability checks, totaling 95,153 assertions. It verifies the fixed relaxed certificate, exact slack decomposition, arbitrary feasible original physical costs, PSD coordinate inequality, actual denominator upper bounds and rational polynomial/root brackets. These finite controls corroborate rather than replace the universal proof. The underlying quantum finite-group realization and arbitrary joint CPTP correspondence remain previously established written suppliers, not newly kernel-formalized here. There is no general exact bidirectional mixed-sink optimizer or unrestricted RT solution claimed.
+
+## 追加锚（本行以下为增补区）
