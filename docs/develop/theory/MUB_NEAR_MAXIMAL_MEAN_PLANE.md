@@ -59,3 +59,43 @@ The preceding argument is analytic; it uses no numerical sampling or finite-fiel
 The new assertions are written mathematical results. Formalization of their mean-plane and polarization decomposition, arithmetic separation, and attachment to the native Incident definitions, together with frozen coverage, remains outstanding. Existing formalization is not altered and no unrestricted MUB6 claim is made.
 
 ## 追加锚（本行以下为增补区）
+
+## 5. Asymmetric mean-plane obstruction and an explicit continuous exclusion region
+
+Author contribution: Alexa, MUB research line, 27 December 2026.
+
+This addition continues Sections 1–4 and the unrestricted-angle near-maximal Fourier comparison obstruction. All definitions and the physical chart scope are as in that preceding volume; no existing statements or proof bytes are changed. The perturbation argument extends to asymmetric offsets and gives a closed-form sufficient condition for a continuous parameter region.
+
+**Theorem 5.1 (asymmetric box).** In the same physical model, if the mean norms satisfy m≤1/20 and n≤3/5, or vice versa, both relative mean gates are impossible. The corresponding affine-offset rectangle is one offset≥799/2400 and the other≥41/150. This covers nonzero unequal offsets and arbitrary directions, including substantial mean norms outside the radius-3/8 disk.
+
+Proof. The covariance identities supply |C|²≤m²(1+|C|), |E|²≤n²(1+|E|). The same scalar monotonicity as the earlier proof gives |C|<1/19 and |E|<81/100: (1/19)²>(1/400)(1+1/19); (81/100)²>(9/25)(1+81/100). Their handedness magnitudes are nonzero. Define f,g as before, with f²+g²=1, f≥g. Then
+g_U≤1/37, g_V≤91/200, f_U≥99/100, f_V≥89/100.
+For the first two bounds, (1−2/37²)² < 1−(1/19)² and (1−2(91/200)²)² < 1−(81/100)², with positive sides. Since |S|²=1−C², this gives g²=(1−|S|)/2 below the asserted squared bounds. The f bounds follow from 1−(1/37)²>(99/100)² and 1−(91/200)²>(89/100)². For same-handedness, the reverse triangle gives |R|≥4(f_U f_V−g_U g_V)≥4[(99/100)(89/100)−(1/37)(91/200)]>17/5, while |R|≤4. For opposite-handedness, |R|≤4(f_Ug_V+g_Uf_V)≤4(1/37+91/200).
+
+The actual intercepts U satisfy |t|,|s|≥99/100, because 1−1/400>(99/100)²; V satisfy |v|,|u|≥4/5. Thus the same AF intercept error is bounded by
+|M−M0| ≤ mn + √2[m²/(1+99/100)+n²/(1+4/5)]
+≤3/100+(10/7)[(1/400)(100/199)+(9/25)(5/9)]<8/25.
+The BD orthogonal matrix estimate gives B²+D²≤2(m+n)²≤169/200. The hypothesized relative mean gates ensure |A|,|F|≥√(6−169/200)>9/4. Thus the target corner error |Z−(A+iF)|≤(169/200)/(12/5+9/4)=169/930. Total E=|Z−M0−R|<8/25+169/930<51/100.
+
+Recall d=|Z−M0| lies in (49/20,5/2) or (5,∞). Same-handedness contradiction: if d<5/2 then |R|<5/2+51/100<17/5; if d>5 then |R|>5−51/100>4. Opposite contradiction: d<4(1/37+91/200)+51/100<49/20. The mean-gate incompatibility follows.
+
+Swap U,V by star on relative rows; conjugation changes signs of B,D,F without changing the two mean norm equations, so the symmetric rectangle follows.
+
+**Corollary 5.2 (general sufficient exclusion region).** For any bounds 0≤m≤m0<1, 0≤n≤n0<1, let H=2(m0+n0)²<6. Let L(x)=(x²+√(x⁴+4x²))/2 and suppose L(m0),L(n0)<1. Set g(x)=√[(1−√(1−L(x)²))/2], f(x)=√[1−g(x)²]. The covariance argument gives g_U≤g(m0), g_V≤g(n0). The function g increases with x (all constituent scalar operations have indicated monotonicity). Define
+E0=m0 n0 + √2[m0²/(1+√(1−m0²))+n0²/(1+√(1−n0²))] + H/(√6+√(6−H)).
+This bounds the same AF/corner perturbation by the previous exact argument. For same-handedness, f_U f_V−g_Ug_V decreases separately with g_U,g_V on this range, so |R|≥4[f(m0)f(n0)−g(m0)g(n0)]; also |R|≤4. For opposite-handedness, f_U g_V+g_U f_V increases separately with g_U,g_V by the elementary half-angle monotonicity already proved, hence |R|≤4[f(m0)g(n0)+g(m0)f(n0)].
+
+Consequently all relative mean gates fail if
+E0<1,
+4[f(m0)f(n0)−g(m0)g(n0)]>5/2+E0,
+4[f(m0)g(n0)+g(m0)f(n0)]+E0<49/20.
+This is an explicit closed-form sufficient domain in maximum-offset parameters, no sampling, optimization or numerical approximation needed. It is not asserted to characterize the entire forbidden region; the simple disk and asymmetric box above use conservative rational estimates of these mechanisms.
+
+## 6. Status of the asymmetric extension
+
+All twenty rational comparisons and identities in the explicit asymmetric-box bounds have been checked exactly. The general continuous exclusion region follows from the analytic inequalities. Native Lean attachment and frozen coverage remain outstanding, and this manuscript does not claim unrestricted MUB6 resolution.
+
+
+The full asymmetric proof and the general sufficient region were independently reviewed with 23 exact rational checks; no new kernel-verified claims are made.
+
+## 追加锚（本行以下为增补区）
