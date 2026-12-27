@@ -185,3 +185,87 @@ The arbitrary-tree replay exercised 80 connected three/four-label incidence exam
 Theorem 9.1 converts a previously qualitative failed-Perron-edge result into a finite guaranteed loss reduction. It does not calculate the unrestricted optimum, and the quantitative lower bound need not be sharp. The original arbitrary-CPTP realization is a separately established written supplier, not new kernel-native assembly in this append. The case $\rho=1$ has zero baseline loss and cannot improve; disconnected worst components can be handled independently where their comparisons fail. No unrestricted RT solution or new formalization status is asserted. The main repository's frozen declaration ledger remains authoritative.
 
 ## 追加锚（本行以下为增补区）
+
+## 12. Heterogeneous rank-weighted compression sandwich
+
+The preceding homogeneous-type compression assumed equal physical branching and rank inside each type. The new construction below drops that assumption. It uses the actual physical coefficients of [IncidenceRecoveryCone](https://github.com/the-omega-institute/trureturing/blob/dev/D5/S3/Quantum/Recovery/Projection/IncidenceRecoveryCone.lean) and the exact binary cone from [BinaryWeightedIncidenceOptimum](https://github.com/the-omega-institute/trureturing/blob/dev/D5/S3/Quantum/Recovery/Projection/BinaryWeightedIncidenceOptimum.lean). The earlier [mixed-rank three-label native result](https://github.com/the-omega-institute/trureturing/pull/47609) and [three-type Perron escape](https://github.com/the-omega-institute/trureturing/pull/47620) are not repeated as new claims. The former relies on homogeneous senders and the latter gives a strict improvement but not the unrestricted optimum.
+
+**Theorem 12.1 (Rank-weighted compression for arbitrary heterogeneous partitions).** Finite row with positive integer n_i, reference k>=1, r_i=min(n_i,k), c_i=n_i r_i. Effective B_ij>=0 (destination i, source j). Literal physical mass m_ii=c_i B_ii, m_ij=n_i k B_ij i!=j, source budget Σ_i m_ij<=γ_j. Loss 0<t<1. Full gate Σ_i p_i/(t+(Bp)_i)<=1 for every normalized probability p; equivalent to protected probability-pair gate.
+
+Partition physical labels arbitrarily into nonempty groups H. No within-group equality of n_i or r_i assumed. For each h put
+C_h=Σ_{i∈h} c_i, y_i=c_i/C_h, R_h=max_{i∈h} r_i, E_h^-=k C_h/R_h, E_h^+=k Σ_{i∈h} n_i.
+Weighted group cap γbar_h=Σ_{i∈h} y_i γ_i. Define compressed Bbar_hg=Σ_{i∈h,j∈g} y_i y_j B_ij.
+The compressed gate is necessary, and each compressed source group g obeys
+C_g Bbar_gg + Σ_{h≠g} E_h^- Bbar_hg <= γbar_g.
+Proof: choose p_i=P_h y_i for arbitrary normalized group probabilities P_h. For group h, weighted reciprocal convexity yields
+Σ_{i∈h} P_h y_i/(t+(Bp)_i) >= P_h/(t+Σ_g Bbar_hg P_g).
+Sum over h, so the compressed full gate is necessary (not just the symmetric p family asserted sufficient).
+For source j∈g and destination h=g, Σ_i c_i B_ij <= Σ_i m_ij over i∈g, since c_i<=n_i k for i≠j, and equality at own. Strict loss for any positive internal route whose destination rank is deficient (r_i<k).
+For h≠g, E_h^- Σ_i y_i B_ij=(k/R_h)Σ_i c_i B_ij=Σ_i n_i k(r_i/R_h)B_ij <= Σ_i m_ij; equality iff every positive such route lands at max-rank destinations. Multiply by source y_j and sum j to prove bound.
+
+Conversely take any nonnegative compressed matrix satisfying the compressed full gate and
+C_g Bbar_gg + Σ_{h≠g} E_h^+ Bbar_hg <= min_{j∈g} γ_j.
+Expand B_ii=C_h Bbar_hh/c_i (i∈h), B_ij=0 for distinct i,j in same h, and B_ij=Bbar_hg for i∈h,j∈g,h≠g. Every source in group g then has exact common physical mass equal to the left-hand budget expression with E^+. For arbitrary original p with group totals P_h, put u_i=p_i/y_i. Group denominator is K_h+Bbar_hh u_i, K_h=t+Σ_{g≠h}Bbar_hg P_g>0. The function u/(K_h+Bbar_hh u) concave on u>=0 (negative second derivative or tangent identity, including affine zero diagonal); thus contribution Σ_i y_i u_i/(K_h+Bbar_hh u_i) <= P_h/(K_h+Bbar_hh P_h). Sum proves full original gate. This provides an exact sandwich without symmetrizing or altering unequal physical branching labels.
+
+If each group has a common per-original-label cap γ_g (but arbitrary n_i,r_i), the compression lower caps use γbar_g=γ_g. If every destination group receiving positive cross coefficients in the selected compressed matrix has uniform rank, E_h^-=E_h^+ for those groups; for the remaining groups no incoming mass occurs. Thus every such feasible relaxed compressed solution expands exactly at the lower budget, obtaining original full gate with exact caps. In particular an arbitrary heterogeneous sender group with no incoming cross is completely compressible, not merely a lower-bound relaxation. The condition is on the direction of cross support, not on identical branching types. If all groups have uniform rank, the sandwich is exact for every direction even if n_i differ among saturated ranks. If incoming target is mixed rank, E^- may strictly underestimate E^+; exactness is not claimed.
+
+
+## 13. Exact directed branch for heterogeneous senders
+
+**Theorem 13.1 (Exact binary-directed branch with a rank-uniform receiving group).** Suppose groups A,B have common caps γ_A,γ_B separately, B has uniform rank (A may contain arbitrarily many different n_i,r_i). Let X=γ_A/C_A-(1-t), Y=γ_B/C_B-(1-t), U=E_B^-/C_A, V=E_A^-/C_B; UV=k²/(R_A R_B)>=1. If X<0 or Y<0, impossible by a singleton test of compressed gate. Assume X,Y>=0. Let compressed c=Bbar_BA, e=Bbar_AB. The binary cone and relaxed source budgets imply
+1 <= sqrt((t+c)(t+e))+sqrt((X-Uc)(Y-Ve))
+<= sqrt((X+Ut)(Y+t/U+e(1/U-V)))
+<= sqrt((X+Ut)(Y+t/U)).
+The first inequality uses nonnegative compressed diagonal reserves bounded by X-Uc, Y-Ve, and exact binary cone; the middle uses ordinary two-term Cauchy with vectors [sqrt(U(t+c)),sqrt(X-Uc)] and [sqrt((t+e)/U),sqrt(Y-Ve)]. Last since UV>=1. Thus if X>=U²Y, this necessary bound is attained by e=0 and
+c*=t(X-U²Y)/(U(t+UY)), own compressed Bbar_AA=1-t+X-Uc*, Bbar_BB=1-t+Y.
+Indeed c*>=0, X-Uc*>=0 (if Y=0 it is zero), and Cauchy equality by direct algebra U²(t+c*)Y=t(X-Uc*). The binary gate holds iff the bound>=1, source budgets saturated. Since all incoming crosses target rank-uniform B, expansion proves exact original feasibility in this entire direction branch, for any heterogeneous A. In strict branch X>U²Y, c*>0. With UV>1 and positive score product, equality forces e=0, and if Y>0 forces the two diagonal reserves and c to attain the displayed values uniquely (Cauchy equality formula). Separate opposite branch when A uniform analogous; no exact general mixed-rank receiving-group claim.
+
+
+## 14. Exact four-distinct-branch global effective incidence optimizer
+
+**Theorem 14.1 (Exact literal four-branch optimum and mandatory unequal-rank fan-in).** Choose reference k=4, one shared row branching (1,2,3,4), ranks (1,2,3,4), group A first three labels (all strictly rank deficient), group B last (saturated singleton). One private unit singleton row for each A label, five for B. These are literal nonnegative integer incidence data, in the setting of prior written finite-group realization/arbitrary-CPTP reduction. Each original source total 1. A private singleton requires mass at least s=1-t, so shared caps t,t,t,5t−4. The group constants:
+C_A=1+4+9=14, C_B=16, E_B^-=16, E_A^-=56/3, U=8/7,V=7/6, UV=4/3>1.
+X=(15t−14)/14, Y=(21t−20)/16.
+The compressed singleton condition gives t>=20/21. In t∈[20/21,97/100], X>U²Y since X−U²Y=(62−63t)/98>0. Binary-directed branch feasibility exactly
+(X+Ut)(Y+t/U)=(31t−14)(35t−20)/224>=1
+iff F(t)=1085t²−1110t+56>=0.
+F is strictly increasing on [20/21,97/100] since F(t2)-F(t1)=(t2−t1)(1085(t1+t2)−1110)>0. F(969/1000)<0, F(970/1000)>0, with both in this interval. Hence exact unrestricted global effective incidence minimum
+$
+t_* = \frac{555+\sqrt{247265}}{1085}\in\left(\frac{969}{1000},\frac{970}{1000}\right).
+$
+Explicit c*>0 as above; compressed own A=1−t*+X−Uc*, own B=1−t*+Y. Expand original A own coefficients (14/n_i²)*compressed own A, all three A→B effective crosses c*, no other crosses. Every original physical source budget exact, all private masses s, and full gate for every p by Section 1. Unlike prior #47609 this has four genuinely distinct branch sizes, with three distinct rank-deficient senders; no physical within-group symmetry can be assumed.
+
+All optimum effective allocations have exactly this configuration. At t*, compressed maximal score=1, UV>1, X,Y>0, so equality in the two inequalities forces e=0, both relaxed source budgets exactly saturated, and c=c*. Since all source weights y_j>0 and caps common within groups, no original column can have slack or inequality loss in the compression mass bounds. Every internal offdiagonal into A loses strictly (all r_i<k), hence all internal A crosses vanish; B singleton. e=0 forces all B→A coefficients vanish by strictly positive aggregation weights and nonnegativity. At tight compressed interior probability P,1−P (exact binary cone equality with positive diagonal reserves), evaluate original p_i=P y_i on A and p_B=1−P. The B term matches compressed, and strict reciprocal convexity of denominators within A forces all those original denominators equal. With no incoming/internal crosses these are t*+P y_i B_ii, hence all original own physical masses c_i B_ii equal (since y_i=c_i/C_A). Exact source caps then force equal outgoing c_i=c*. Thus every actual optimal effective row is the explicit directed fan-in, not just an averaged representative. All private masses fixed to s since shared budgets fully used.
+
+For own-only at t>=20/21, the same weighted Jensen lower and exact own expansion imply feasibility iff t+sqrt(XY)>=1, equivalently 91t²−146t+56>=0. The positive root (73+sqrt(233))/91 is the exact own-only minimum (strictly greater than t*). This follows from strict monotonicity on this interval and positive branch. In particular at t*, the own-only score is strictly below the full optimal score because
+(X+Ut)(Y+t/U)−(t+sqrt(XY))²=t*(sqrt(X/U)−sqrt(UY))²>0.
+Thus this solves the exact global scalar optimizer and mandatory support in a genuinely heterogeneous four-label family, not merely a strict perturbation.
+
+
+**Proposition 14.2 (A direct full-gate lower certificate with no compression assumption).** For the same four-branch incidence, set $P_*=(31t_*-14)/14$ and take the unnormalized quartic test vectors
+
+$$
+x=(4,8,12,14P_*),\qquad y=(1,2,3,4).
+$$
+
+For every allowed effective matrix $B$ with source caps $t,t,t,5t-4$, the physical cost factors dominate $y_i^2$ on every route, with strict inequality on all off-diagonal routes into the three deficient destinations. The source inequalities therefore give
+
+$$
+\sum_j x_j^2\sum_i y_i^2 B_{ij}\le 224t+196P_*^2(5t-4).
+$$
+
+The full probability-pair gate, equivalently the homogeneous quartic gate, implies
+
+$$
+\bigl(56(1+P_*)\bigr)^2\le 30t(224+196P_*^2)+224t+196P_*^2(5t-4).
+$$
+
+At $t=t_*$ this is equality: use $31t_*=14(P_*+1)$ and $P_*(35t_*-20)=16$ to expand both sides. The right side is strictly increasing in $t$, immediately forcing $t\ge t_*$. At equality the strictly deficient off-diagonal destinations receive no cross, and all four actual source caps are saturated, since every test $x_j^2$ is positive. This gives an alternative global lower certificate without assuming any within-group arrangement.
+
+## 15. Provenance, controls and remaining scope
+
+This append was authored by the RT research worker on 27 December 2026 after inspecting the protected supplier modules, the preceding source proofs and the current project library; the coordinating agent independently checked the heterogeneous Jensen step, physical rank-discount budget, directed Cauchy equality condition and exact polynomial/root algebra. The statements are repo-derived, and do not claim external peer review or world priority. Native formalization and formal source coverage remain governed by the main-repository frozen ledger.
+
+The exact author replay checked 5,400 heterogeneous physical panels (1,443 with all branching numbers distinct), 16,200 compression inequality checks, 30,426 expansion/physical-cost checks, and 3,313 rank-uniform-target directional branch controls. The literal four-branch case was evaluated with exact rational arithmetic in $\mathbb Q(\sqrt{247265})$: root, binary cone equality, physical payments, tight probability, direct quartic certificate, and 1,819 actual simplex tests passed. Total 68,337 assertions. Finite controls corroborate but do not replace the universal proof. The arbitrary multi-group optimizer when incoming destinations themselves have varying ranks remains open. This settles the unrestricted effective incidence optimizer for the particular four-branch family, with the previously established written arbitrary-CPTP realization as a supplier; it does not settle unrestricted RT or newly kernel-formalize the full physical channel correspondence.
+
+## 追加锚（本行以下为增补区）
