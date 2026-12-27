@@ -339,3 +339,98 @@ The fixed-golden exact controls used literal modular power multiplication and an
 The proposed companion Lean module `D5/S3/Arith/CyclotomicFields/GoldenTraceHistogram` initially has five static target names: `trace_collision_factor`, `regular_trace_injective`, `critical_trace_square`, `pow_prime_dvd_scaled_square`, and `critical_zero_card`. They address regular-branch injectivity, the critical square identity, all-prime scaled-square divisibility and the critical zero count. They are not asserted here as compiled, admitted, frozen, or covering the full actual-orbit proof. In particular the group lifting, complete residue-coset decomposition, nonzero critical multiplicity and combined histogram theorem remain written-level results unless separately matched to exact frozen declarations. No ledger coverage is presumed.
 
 ## 追加锚（本行以下为增补区）
+
+## 9. Completion of the fixed-golden histogram: dyadic and ramified prime five
+
+### 9.1. Scope and protected-library anchor
+
+The protected fixed-golden native module [GoldenTraceHistogram](https://github.com/the-omega-institute/trureturing/blob/afee1321c4c5415fa44a665f3a1976a7adf68b25/D5/S3/Arith/CyclotomicFields/GoldenTraceHistogram.lean) ([PR #47618](https://github.com/the-omega-institute/trureturing/pull/47618), exact blob c4288b4b9cd7d3c800dbfaffe978ce3fb2ec602b) proves the generic regular-trace collision, critical trace-square identity, and all-prime scaled-square zero-fibre ingredients; this volume §8 ([PR #1374](https://github.com/the-omega-institute/trureturing-source-theories/pull/1374), exact previous manuscript blob 65a0985996e1c5a586b2f3142ecf8b2efedaac8d) supplies the actual orbit law for odd p not equal to five. The present theorem settles the two excluded primes, including every precision and actual subsampling by powers of the residue prime. At p=2 the sqrt(5) basis is not a valid residue-algebra basis, so we use the integral golden basis. At p=5 the residue algebra is ramified and the generator has nontrivial nilpotent part, not an étale tame order. These are the missing arithmetic cases, not a reapplication of the old odd-unramified proof. No physical marked carrier, global WSS prime existence or RH statement follows.
+
+**Definition 9.1 (Actual golden prime-power subgroup).** Let O=Z[phi] with phi^2=phi+1, conjugate phibar=1−phi; set g=phi^4=2+3phi, of norm one, and g_(p,a)=g^(p^a), a≥0. In A_s=O/p^s O, s≥1, consider H_s=<g_(p,a) mod p^s> and actual trace gap T(u)=Tr(u)−2. The law counts each point once in one least period, and T(g_(p,a)^k)=5 F_(2 p^a k)^2 by the Binet identity in O (the equality follows integrally, no division by five). Precise all-prime completion follows.
+
+### 9.2. Dyadic actual orbit and complete histogram
+
+**Theorem 9.2 (Dyadic golden subgroup histogram).**
+
+Let p=2, d=3+a, D=min(d,s), h=s−D, M=2^h. The actual order is 3M. There is one regular inversion pair of residue branches (the two elements of order three in F_4), whose combined trace-gap histogram gives exactly two preimages per scalar t congruent to −3 modulo 2^D, zero elsewhere.
+
+The remaining branch lies over identity residue and has M elements. For s=1 or 2 all of its elements give t=0. For s≥3 define a common relabelling on t divisible by 8 at precision 2^s: let tau=t/4 modulo 2^(s−2), and
+
+  Y(t)=4 tau/(5(1+tau)) modulo 2^s,
+
+where the bracketed quotient is evaluated modulo 2^(s−2) before multiplying by four. This is a bijection of the multiples of eight onto themselves. Set n=max(0,s−2D). The central value t=0 has multiplicity 2^(h−ceil(n/2)). A noncentral value t divisible by eight has positive multiplicity exactly when v_2(Y(t))=2D+2b<s for some b≥0 and the leading unit is a square at precision q=n−2b≥1. More explicitly:
+- q=1: every odd unit is allowed, and C(q)=1;
+- q=2: units congruent to one modulo four are allowed, and C(q)=2;
+- q≥3: units congruent to one modulo eight are allowed, and C(q)=4.
+
+Its multiplicity is C(q)·2^(h−b−q). No other values have critical-branch preimages. In particular the critical branch is constant through s=2d, and first spreads at s=2d+1, while the regular pair first spreads at s=d+1.
+
+Proof.
+
+The reduction A_1=F_4, because X²−X−1 reduces to X²+X+1. The residue of g is phi, of order three, so g_(2,a) also has residue order three. Direct multiplication from phi²=phi+1 gives g³=phi^12=89+144phi; hence g³−1=88+144phi=8(11+18phi), with the factor in parentheses nonzero modulo two. Its coefficientwise 2-adic depth is exactly three. For any e≥2 and C nonzero modulo two,
+
+  (1+2^e C)^2 ≡ 1+2^(e+1) C mod 2^(e+2).
+
+For any positive odd m, binomial expansion similarly gives (1+2^e C)^m≡1+m2^e C mod 2^(e+1). Inducting on powers and odd parts proves that (g_(2,a)^3)^j−1 has depth d+v_2(j) for every positive j. An identity exponent must be divisible by three already at residue precision, so the order at precision s is three times 2^max(0,s−d)=3M.
+
+Let K_D be the norm-one elements of A_s congruent to 1 mod 2^D. Write u=A+Bphi; its norm equation is A²+AB−B²=1. For every A≡1 mod 2^D, fix A and solve that polynomial for B, beginning with B≡0 mod 2. Its derivative A−2B is odd, so each next binary digit is uniquely determined and the root exists at every precision. At precision 2^D the root B=0 works, so the unique lifted B is congruent to zero mod 2^D. There are exactly M choices of A, hence |K_D|=M. The actual subgroup generated by g_(2,a)^3 is contained in K_D and also of order M, so equality holds.
+
+The two nonidentity residue classes are inverse to each other and are cosets of K_D in the actual H_s. Choose an exponent j divisible by M and congruent to one modulo three. Its power of g_(2,a) is a lift of one residue element, with cube one. If a given residue element is the other, use its square. These lifts zeta have zeta²+zeta+1=0: factor zeta³−1 and cancel the unit zeta−1. Thus zeta+zeta^-1=−1, i.e., T(zeta)=−3 at every precision. On each regular branch,
+ T(u)−T(v)=(u−v)(1−(uv)^−1)
+has a unit second factor since the residue element z is not its own inverse. Hence trace is injective on that M-element branch, and lands in the scalar coset centered at −3 modulo 2^D, also of size M. It is surjective. Inversion gives the second preimage. The critical branch has even trace gap, regular branches odd, so their supports are disjoint.
+
+For the critical branch we now establish actual finite chart surjectivity. For s=1 the branch is a singleton. For s≥2 put w=2phi−1, so w²=5 and w is a unit. For x divisible by 2^(D−1) in the finite parameter ring Z/2^(s−1), choose any lift to A_s and map
+
+  u(x)=(1+xw)/(1−xw).
+
+Here D≥2, so x is even and the denominator is a unit; u has norm one and u−1=2xw/(1−xw) is divisible by 2^D. The map is well-defined on x modulo 2^(s−1), because exact subtraction gives
+
+  u(x)−u(y) = 2w(x−y)/[(1−xw)(1−yw)].
+
+As all displayed factors except two and x−y are units, equality mod 2^s is exactly x=y mod 2^(s−1). Thus the chart gives M distinct elements in K_D, the exact size already proved; it equals the actual critical branch. This uses w only as a unit inside the integral golden algebra, not as a ring basis at p=2.
+
+The trace gap on the literal chart is T=20x²/(1−5x²). In particular t is divisible by 8 (indeed 16) whenever s≥3. With tau=t/4 mod 2^(s−2), the equality tau=5x²/(1−5x²) in that ring gives tau/[5(1+tau)]=x² mod 2^(s−2), hence Y(t)=4x². For arbitrary t divisible by eight, tau is even, so all denominators are units. The inverse relabelling is tau=5X/(1−5X) for X even, proving Y bijective on that sign neighborhood. Writing x=2^(D−1) z, z mod 2^h, yields exactly Y(t)=2^(2D) z². For s=2 the chart is one point and the count is one, so no division by four at trivial precision is needed.
+
+If n=0 all points give zero; otherwise Y=0 iff 2^ceil(n/2) divides z, giving 2^(h−ceil(n/2)). Nonzero Y requires valuation 2D+2b<s, and after z=2^b v and cancellation the required unit v solves the prescribed square equation modulo 2^q, q=n−2b. At q=1 there is one unit root, at q=2 two roots exactly for residues 1 mod4. At q=3 all four odd residues square to one mod8. Induct from q≥3: adding 2^(q−1) pairs the four roots modulo 2^q, and changes the square by 2^q modulo 2^(q+1), since the root is odd and 2^(2q−2) is divisible by 2^(q+1). Exactly two of the four satisfy the next desired bit, each lifting in two ways by addition of 2^q. Thus every 1 mod8 target has exactly four roots at all q≥3, and there are no other unit squares. Each unit root has 2^(h−b−q) free lifts to the actual input precision; this exponent is nonnegative because h≥n. This proves every asserted multiplicity. Finally, for s=2d+1 the parameter z=1 produces nonzero Y, unlike all smaller precisions; regular support grows precisely at d+1 by its already proved cardinality. QED.
+
+### 9.3. Ramified prime-five actual orbit and complete histogram
+
+**Theorem 9.3 (Ramified golden subgroup histogram).**
+
+Let p=5, D=min(a,s), h=s−D, M=5^h, e=1+2D and n=max(0,s−e). The actual order at precision s is M. Every actual orbit element lies in the norm-one branch with real coordinate congruent to one modulo five, and its trace gap t is divisible by five. On that scalar neighborhood use the common bijection
+
+  Y(t)=t(t+4)/4 mod 5^s.
+
+Then t=0 has multiplicity 5^(h−ceil(n/2)). Each noncentral t in that neighborhood has positive multiplicity exactly when v_5(Y(t))=e+2b<s, 0≤2b<n, with nonzero quadratic residue leading unit modulo five. In this case the multiplicity is 2·5^(h−n+b). All other scalar values are absent. The critical branch is constant through s=2a+1 and first varies at s=2a+2.
+
+Proof.
+
+Since two is a unit at five the equivalent basis w=2phi−1 is valid and w²=5. Here g=(7+3w)/2 and its real coordinate is one modulo five, with unit imaginary-coordinate coefficient. Products of such real-normalized norm-one elements preserve the condition U≡1 mod5, since w²=5. For an integral/local element U+Vw with U≡1 mod5, the odd coefficient of its fifth power is
+
+  5V(U^4+10 U²V²+5V^4).
+
+The second factor in parentheses is one modulo five, so this step increases the valuation of V by one, starting from v_5(3/2)=0. A positive exponent m prime to five has odd coefficient congruent to m U^(m−1)V modulo 5^(v_5(V)+1), by expanding and noting that every higher odd power contains another factor of five. Therefore the coefficient V in g_(5,a)^k has valuation precisely a+v_5(k) for positive k. In the sign branch U≡1 mod5, V=0 modulo 5^s forces U²=1 and hence U=1 since U+1 is a unit. Thus an actual power is identity precisely at exponent divisible by 5^max(0,s−a), the asserted order.
+
+All actual elements are contained in the set of norm-one elements U+Vw with U≡1 mod5 and V in 5^D(Z/5^s). Each V determines a unique U: lift the positive sign root of U²=1+5V² by one five-adic digit at a time, using the unit derivative 2U. Consequently that set has exactly M elements. Actual subgroup cardinality M proves it equals the entire stated sign branch.
+
+The trace gap is t=2U−2, so t(t+4)/4=U²−1=5V², and this scalar relabelling maps the multiples of five into themselves. Its difference between t,t' equals (t−t')(t+t'+4)/4 with a unit second factor, hence is injective and therefore bijective on that finite neighborhood. Write V=5^D z, z mod 5^h: the literal readout becomes Y=5^e z². Thus Y=0 precisely when 5^ceil(n/2)|z, giving the stated zero multiplicity. For nonzero Y we must have valuation e+2b<s, and writing z=5^b v reduces the equation to a unit square at precision 5^(n−2b). The two roots modulo five lift uniquely at every precision, by the unit derivative 2v, and each has 5^(h−b−(n−2b)) free lifts in the input. This is exactly the claimed multiplicity; no other values occur. When s≤2a+1 every value is zero, and at s=2a+2 we have a valid z=1 with Y≠0. QED.
+
+### 9.4. All-prime consequence and scope
+
+**Corollary 9.4 (All-prime fixed-golden histogram).**
+
+For a=0, Theorems 9.2 and 9.3 complement this volume §8: every rational prime and every positive precision now has an actual full fixed-golden doubled-trace histogram, not a presumed square chart. At two its residue order is three and depth is three, producing regular first expansion at s=4 and critical first expansion at s=7; at five the orbit order is 5^s and first trace expansion at s=2. The complete tame/noncritical/critical law across split, inert, dyadic and ramified places is exact. For a>0 the theorem is an actual powered-subgroup law at these omitted primes; it constructs controlled additional depth but is not proof of WSS exception at other primes. No theorem here settles any unproved prime-existence claim or the physical marked-carrier or Chebotarev attachment.
+
+### 9.5. Source anchors, exact controls and formalization boundary
+
+| Source | Exact supplier and scope |
+| --- | --- |
+| [GoldenTraceHistogram.lean](https://github.com/the-omega-institute/trureturing/blob/afee1321c4c5415fa44a665f3a1976a7adf68b25/D5/S3/Arith/CyclotomicFields/GoldenTraceHistogram.lean) | Blob c4288b4b9cd7d3c800dbfaffe978ce3fb2ec602b; trace_collision_factor, regular_trace_injective, critical_trace_square, pow_prime_dvd_scaled_square, critical_zero_card. Theorems for the exact local ingredients, not the dyadic or ramified actual-group identification. |
+| [GoldenPrimeSplitting.lean](https://github.com/the-omega-institute/trureturing/blob/afee1321c4c5415fa44a665f3a1976a7adf68b25/D5/S3/Arith/GoldenPrimeSplitting.lean) | Blob ac4b48de23ef60c618ffc8a1fca3934c05f3b9c9; golden_five_eq_ramified_square and golden_prime_two, among other prime norm and splitting identities. Existing arithmetic of the golden ring. |
+| [CayleyGapSpectrum.lean](https://github.com/the-omega-institute/trureturing/blob/afee1321c4c5415fa44a665f3a1976a7adf68b25/D5/S3/Arith/CyclotomicFields/CayleyGapSpectrum.lean) | Blob c3c821b5d0442b9d1ba2304616a10ad4ff24c7d8; uniform_normalized_threshold. Prior odd-prime, ramified-coefficient chart, not the fixed-golden integral-basis dyadic law. |
+| This volume §8 | The actual fixed-golden odd-unramified order, complete regular and critical histograms, Fibonacci identification and first-expansion dichotomy. |
+| Carlo Sanna, [The p-Adic Valuation of Lucas Sequences](https://doi.org/10.1080/00150517.2016.12427821) (2016); Nadir Murru and Carlo Sanna, [On the k-regularity of the k-adic valuation of Lucas sequences](https://doi.org/10.5802/jtnb.1025) (2018) | Existing valuation literature identified in prior Cayley discussion. The special dyadic integral-basis chart, literal subgroup exhaustion and ramified histogram are derived directly here. This is not a worldwide-priority claim. |
+
+Exact controls used literal multiplication in the integral golden basis together with an independently advanced Fibonacci recurrence. In the dyadic case each computed critical subgroup was also compared as a set with the chart obtained from the explicit Cayley rational formula, not just with a histogram. In the prime-five case its imaginary-coordinate set was compared with the exact full interval of multiples of 5^D, with each norm relation verified. The 126 dyadic panels use a=0 through 6 and s=1 through 18, and 40 prime-five panels use a=0 through 4 and s=1 through 8. Together, 166 panels, 1,000,388 actual powers (390,228 dyadic and 610,160 ramified), 740,236 exact chart points and 4,360,963 assertions pass. The formulas are obtained by the universal proofs above, not by extrapolating these finite tests.
+
+Theorem 9.2, Theorem 9.3 and Corollary 9.4 are written arithmetic results. The existing native GoldenTraceHistogram module covers exact scalar collision and zero-fibre ingredients only. No native dyadic or ramified orbit identification, nonzero fibre count or all-prime assembly is presumed by this append; future ledger coverage must use exact matching frozen declarations. The author contribution is AI-assisted arithmetic research under the Omega Institute project on the preceding golden Cayley work.
