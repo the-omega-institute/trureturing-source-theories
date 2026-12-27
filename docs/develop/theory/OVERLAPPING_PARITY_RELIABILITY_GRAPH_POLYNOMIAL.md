@@ -427,3 +427,154 @@ written mathematics; the complete native Lean proof and its library
 registration remain separate deliverables.
 
 ## 追加锚（本行以下为增补区）
+
+
+## 8. Exact parity transport along failed and flagged paths
+
+This extends the literal pairwise block experiment of Section 7 and the
+protected module PairwiseParityErasure (main PR 47676, source blob
+f492c2d3635c7d593c86bdab43bf02ce76749fe6) beyond singleton touched faces.
+We retain agreement flags on the interior edges and exact labels at two
+endpoints. When all interior edges fail, this is also a literal token
+of the original experiment with the endpoint singleton-row channels.
+The result identifies a finite Fourier transport law rather than just
+a rank test, and resolves the full likelihood and total variation
+for this coarsened path family. No general complexity separation is claimed.
+
+**Theorem 8.1 (complementary endpoint parity transport).** Let $b\ge2$,
+let $A,B$ be nonempty disjoint coordinate sets partitioning $[b]$, and
+let $x_0,\ldots,x_m$ be independent uniform $b$-bit words of common parity
+$e$. At the endpoints return $a=x_0|_A$ and $c=x_m|_B$. At edge $j$ retain
+only the agreement flag $z_j=1$ iff the two endpoint words agree on
+$F_j\subseteq[b]$. Write $q_j=2^{-\min(|F_j|,b-1)}$, and call an edge
+informative iff $A\subseteq F_j$ or $B\subseteq F_j$. Put
+
+$$
+P_z=\prod_j\begin{cases}q_j&z_j=1\\1-q_j&z_j=0,\end{cases}
+\qquad
+D_z=\prod_j\begin{cases}
+q_j&z_j=1,\ \text{informative}\\
+-q_j&z_j=0,\ \text{informative}\\
+0&\text{otherwise}.
+\end{cases}
+$$
+
+Then the exact likelihood is
+
+$$
+\Pr_e(a,c,z)=2^{-b}\big(P_z+(-1)^{e+|a|+|c|}D_z\big).
+$$
+
+Here $|a|$ denotes Hamming weight. The TV between the two full
+flag-and-endpoint laws is exactly zero if any edge is not informative,
+and otherwise is $\prod_j 2q_j$. Empty products are one.
+Conditional on any positive-probability flag vector, the experiment is
+equivalent to a binary symmetric channel with crossover
+$(1-|D_z|/P_z)/2$: compute the concatenated label parity and correct
+the sign of $D_z$. No assertion is made that discarding the interior
+nonempty labels preserves all information in the original experiment.
+
+Proof. Let $V$ be the even-parity subspace of $\mathbf F_2^b$.
+The change of variables from the panel to the first word and increments
+$d_j=x_{j-1}+x_j$ is a bijection from the homogeneous parity-$e$ panel
+space onto $H_e\times V^m$, with independent uniform coordinates.
+The successful difference set $K_j$ is the subspace of $V$ vanishing
+on $F_j$, of codimension $\min(|F_j|,b-1)$. A character
+$\chi_S(d)=(-1)^{\sum_{i\in S}d_i}$ is trivial on $K_j$ iff
+$S\subseteq F_j$ or $S^c\subseteq F_j$: its coefficient vector belongs
+to the span of the coordinate vectors indexed by $F_j$ and the all-ones
+parity vector. The mean of any nontrivial character of a finite binary
+vector space is zero by translation with a sign-changing element.
+Thus for the nontrivial character $\chi_B$ on $V$, the unnormalized
+success character mass is $q_j$ on informative edges and zero otherwise;
+the failure character mass is its negative. Ordinary flag masses are
+$q_j$ and $1-q_j$. Under independence their products are respectively
+$D_z$ and $P_z$ for the sum $d=\sum_j d_j$.
+
+Given $d$, the endpoint labels uniquely specify the first word:
+its restriction to $A$ is $a$, and to $B$ it is $c+d|_B$. Its parity
+is $e$ iff $\chi_B(d)=(-1)^{e+|a|+|c|}$. Its conditional probability
+is $2^{-(b-1)}$ if feasible, zero otherwise. Splitting that indicator
+into its constant and character halves gives the displayed likelihood,
+including impossible flag patterns without a division by $P_z$.
+For each fixed $z$, all $2^b$ label pairs contribute the same absolute
+difference $2^{1-b}|D_z|$; TV is $\sum_z |D_z|$, the product
+stated above. For fixed flags and each of the two concatenated label
+parities there are equally many labels, all equiprobable conditional
+on that parity; this proves binary symmetric channel equivalence
+including the zero-information and perfect endpoints. $\square$
+
+**Theorem 8.2 (arbitrary possibly overlapping endpoint masks).**
+Use the same path and flags, but allow arbitrary $A,B$. If
+$A\cup B\ne[b]$, TV is zero. Otherwise put $K=A\cap B$, $T=B\setminus A$,
+$t=(a+c)|_K$ and define for every coordinate set $S$ the exact
+unnormalized character factor
+$C_j(S)=\mathbf E[\mathbf1_{z_j}\chi_S(d_j)]$, where the indicator
+selects the given flag and the expectation is uniform on $V$.
+For $S=\varnothing$ or $[b]$, the factor is $q_j$ on success and
+$1-q_j$ on failure. Otherwise it is $q_j$ on success, $-q_j$ on
+failure if $S\subseteq F_j$ or $S^c\subseteq F_j$, and zero otherwise.
+Set
+
+$$
+U_z(t)=2^{-|K|}\sum_{S\subseteq K}(-1)^{t\cdot S}\prod_j C_j(S),
+$$
+
+$$
+W_z(t)=2^{-|K|}\sum_{S\subseteq K}(-1)^{t\cdot S}
+                    \prod_j C_j(T\triangle S).
+$$
+
+Then the exact likelihood is
+$2^{-b}(U_z(t)+(-1)^{e+|a|+|c|_T}W_z(t))$ and total variation is
+$\sum_z\sum_{t\in\mathbf F_2^K}|W_z(t)|$.
+Here $|c|_T$ is the weight restricted to $T$.
+This is an exact finite Walsh spectrum of the path, without enumerating
+all raw panels; for fixed flags it requires only finite subset character
+products and a Walsh transform.
+
+Proof. A common flip of any missing coordinate exchanges the parity
+laws, preserves every flag, and leaves both endpoint labels unchanged.
+In the covering case the endpoint conditions force $d|_K=t$, and
+uniquely specify $x_0|_A=a$, $x_0|_T=c|_T+d|_T$. Their parity
+condition is the character equation for $T$. The indicator for
+$d|_K=t$ is its finite Walsh expansion. Multiplying this by the
+parity indicator and using the independent-increment product proves
+the displayed expressions. For each fixed $t$ exactly $2^b$ pairs
+of endpoint labels agree with that difference on the overlap, and
+each has absolute likelihood difference $2^{1-b}|W_z(t)|$.
+Summing proves the TV formula. $\square$
+
+**Corollary 8.3 (literal partial information, not erasure).**
+In Theorem 8.1 take all interior flags zero. With actual endpoint
+singleton-row readouts this is a full literal token, not an
+aggregation of several nonempty labels. If all edges are informative
+and $0<\prod_j q_j/(1-q_j)<1$, both input laws have strictly positive
+but unequal likelihood at every choice of endpoint labels. If the
+endpoints are instead read by successful pendant edges touching
+$A$ and $B$, respectively, each such token probability is additionally
+multiplied by $2^{-|A|-|B|}=2^{-b}$, since the new leaves are
+independent homogeneous parity words and each proper mask is uniform.
+For instance $b=3$, $A=\{2\}$, $B=\{1,3\}$, and a single interior
+failed edge with $F=\{2,3\}$ give $q=1/4$, and the two zero successful
+pendant labels have even and odd raw-fibre sizes 2 and 4 among
+$4^4$ panels per parity. This gives an entire arbitrary-length
+partial-information family with an exact signed attenuation along
+the path, not merely a new counterexample to erasure (which the
+earlier volume already establishes).
+
+**Verification boundary.** Author exact enumeration checked 3,980
+complementary-mask menus, 2,721,912 homogeneous raw panels, and
+479,728 token counts, including total TV on every menu. Additional
+600 general overlapping-mask configurations checked 811,820 raw panels
+and 65,000 exact covering-case token counts, as well as literal equal
+laws in the missing-coordinate case. Independent analytical review
+proved both extensions; independent exact replay checked 396
+complementary configurations (675,936 panels, 42,048 token counts,
+all total TV checks) and 432 covering overlapping configurations
+(483,456 panels and 93,584 token counts). These are paper-level
+finite probability and Fourier proofs, not native Lean proofs
+nor claims about arbitrary graphs, full interior-label TV,
+or a world-first theorem.
+
+## 追加锚（本行以下为增补区）
