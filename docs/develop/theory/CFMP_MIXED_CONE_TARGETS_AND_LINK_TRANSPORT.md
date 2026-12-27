@@ -470,3 +470,78 @@ The theorem remains restricted to critical triple-high supports, rather than all
 Independent nonauthor audit verified the original enumeration and replay, and independently regenerated the connected cuts by a different union-find algorithm. For the anisotropic certificate, it reconstructed all 4,050 exact Bernstein coefficients by tensor interpolation at 0, 1/2 and 1, not by pointwise testing for positivity. The minimum scaled coefficient was 8,925,548,544; all 115 puncture configurations, 55,200 opposite-cap checks, 2,875 strict owner bounds (minimum scaled slack 108) and 50 exact Taylor comparisons were independently reproduced. The primary convexity and boundary argument was independently reviewed. These controls supplement the analytic proof rather than replace it.
 
 ## 追加锚（本行以下为增补区）
+
+## 12. Arbitrary support with at most one critical high owner
+
+This addition uses a direct anisotropic box on the original complete carrier, without hypothetical cell removal. Its range includes arbitrarily many high owners from the 20 owner classes of degree at least ten. Combined with Theorem 10.4, it finishes the case of every triple-high support.
+
+**Definition 12.1 (One-critical target class).** Choose any critical owner $u\in D_6$ of Definition 9.1. Prescribe target sums $0<\tau_e\le2\pi$ on owner $u$ and every owner outside $D_6$, and $0<\tau_e\le\pi$ on the other four critical owners. It is not required that $u$ or the noncritical owners actually be high. Thus the union of these classes covers all high supports containing at most one critical owner.
+
+Define the cosine cap $\widehat B_e$ by $\widehat B_u=9/2$ and $\widehat B_e=2$ for every other owner, with one exception: when $u=9$, give owner $4$ the cap $17/8$. This is a noncritical degree-ten owner. Every cell has six distinct owners. Each opposite cap product satisfies
+
+$$
+(\widehat B_e-1)(\widehat B_f-1)\le\frac72\cdot\frac98=\frac{63}{16}<4.
+$$
+
+Consequently every strictly positive shared-length vector in the resulting cap box has genuine tetrahedra, by Lemma 10.1.
+
+**Lemma 12.2 (Upper faces of the one-critical box).** On the upper length face for any owner $e$ in the box of Definition 12.1, its sum of extended angles over all original cells is strictly greater than $2\pi$ for $e=u$ or $e\notin D_6$, and strictly greater than $\pi$ for $e\in D_6\setminus\{u\}$.
+
+**Proof.** Apply the same exact four-adjacent-coordinate Bernstein and rational-angle certificate method as in Lemma 10.3. The full ordered cap patterns for the five boxes are now indexed by coordinates multiplied by eight, putting the opposite coordinate equal to eight for its lower endpoint. Here is the complete certificate data.
+
+| Scaled cap pattern | Cosine bound numerator $k$ | Radian floor numerator $h$ |
+| --- | ---: | ---: |
+| 36,16,16,8,16,16 | 393 | 116 |
+| 16,16,16,8,16,16 | 779 | 67 |
+| 16,36,16,8,16,16 | 904 | 44 |
+| 16,16,36,8,16,16 | 904 | 44 |
+| 16,16,16,8,36,16 | 904 | 44 |
+| 16,16,16,8,16,36 | 904 | 44 |
+| 16,16,16,8,17,16 | 785 | 66 |
+| 17,16,16,8,16,16 | 755 | 71 |
+| 16,16,17,8,16,16 | 785 | 66 |
+| 16,16,16,8,16,17 | 785 | 66 |
+| 16,16,36,8,17,16 | 904 | 44 |
+| 17,16,36,8,16,16 | 887 | 47 |
+| 36,16,17,8,16,16 | 406 | 115 |
+| 16,16,16,8,17,36 | 904 | 44 |
+
+For scale $D=8$, the explicit integer cosine polynomials are
+
+$$
+\begin{aligned}
+\widehat N&=D(y'z'+v'w')+r'(y'v'+z'w')-( (r')^2-D^2 )D,\\
+\widehat R&=2r'y'w'+D((r')^2+(y')^2+(w')^2-D^2),\\
+\widehat S&=2r'z'v'+D((r')^2+(z')^2+(v')^2-D^2).
+\end{aligned}
+$$
+
+These are the original $N,R,S$ multiplied by $D^3$. In each row set $x'=D+(C'-D)s_i$ for the four adjacent coordinates independently, with $s_i\in[0,1]$. As in Lemma 10.3, the polynomial $k^2\widehat R\widehat S-10^6\widehat N^2$ has degree at most two per variable. Its 81 tensor Bernstein coefficients, multiplied by 16 and evaluated by the exact integer formula of that lemma, are all nonnegative. Hence the raw cosine, including before lowering the opposite coordinate, is at most $k/1000$ throughout the actual box. The same degree-six Taylor rational inequality at $h/100$ proves the selected extended angle strictly exceeds that radian floor. All 14 rows pass those exact tests.
+
+For each of the five choices of $u$, sum the relevant integer floors over all original occurrences of every owner, not just some reduced cells. Set $B_e=4400$ for owner $u$ and every noncritical owner, and $B_e=2200$ for the other four critical owners. Direct evaluation of the actual owner lists yields
+
+$$
+7\sum h-B_e>0.
+$$
+
+The minimum over the 25 owners, separately for $u=0,6,9,20,23$, is respectively $290,290,234,290,290$. Dividing by 700 and using $\pi<22/7$ gives the claimed strict upper-face angle bounds.
+
+**Theorem 12.3 (Ordinary realization for every one-critical target class).** Every target vector in Definition 12.1 has a unique positive shared-length critical point on the actual carrier. All tetrahedra at that point are ordinary, so the target is attained by ordinary hyperideal cone geometry.
+
+**Proof.** Minimize the original extended co-volume energy on the compact length box of Definition 12.1. On a lower coordinate face every selected angle is zero by the formula in Lemma 7.2, which does not require an upper adjacent bound. The target is strictly positive, so the negative partial derivative prohibits a minimum there. On an upper coordinate face the strict bounds in Lemma 12.2 exceed the prescribed target, so the positive partial derivative prohibits a minimum there. The minimizer is interior and is an ordinary critical point by Lemma 10.1 and the strict opposite cap products. Every owner occurs, so the Hessian of the global energy is positive definite at this ordinary point. Convexity and the strict Hessian argument of Theorem 7.3 imply uniqueness of the positive critical point.
+
+**Corollary 12.4 (All triple-high supports).** On the specified 160-tetrahedron carrier, for every high owner subset $H$ of size three and every target with $0<\tau_e\le\pi$ for $e\notin H$, $\pi<\tau_e\le2\pi$ for $e\in H$, there exists a unique ordinary positive shared-length realization. In particular all $\binom{25}{3}=2300$ triple-high supports are settled.
+
+**Proof.** If $|H\cap D_6|\ge2$, apply Theorem 10.4 to one of its 210 support classes. Otherwise apply Theorem 12.3, choosing $u$ as the critical owner in $H$ if present, and any critical owner if absent. There are $\binom{20}{3}=1140$ triples with no critical owner and $5\binom{20}{2}=950$ with precisely one. These and the 210 critical triples partition the full 2300 support classes.
+
+Theorem 12.3 also holds for all support cardinalities provided at most one of the five critical owners is high. In owner-subset counting this is $6\cdot2^{20}$ distinct supports (including the empty support), with the continuum of corresponding targets as stated. This is a count of covered support classes on this fixed carrier, not a count of separately solved general conjectures.
+
+## 13. Exact certificate and remaining scope for the one-critical result
+
+The actual source suppliers, incidence geometry, local cosine polynomial and Luo–Yang/Feng–Lin variational inputs remain those cited in Sections 5 and 8, and the full-box rational certificate mechanism is that proved in Section 10. No new external priority is asserted. The exact supporting computation for this addition checks 14 cap patterns, 1134 integer-scaled Bernstein coefficients, 14 rational Taylor lower-angle comparisons, 2400 actual opposite-cap products and 125 owner upper-face sums. The overall minimum positive integer slack in the comparison with the target bound is 234. These finite inequalities prove the required uniform analytic box barrier; they do not sample target realizations.
+
+General high supports containing at least two critical owners and more than three highs are not classified by Corollary 12.4. The simultaneous full-turn ordinary problem and the unrestricted CFMP conjecture remain outside the asserted conclusions. The mathematical proof is ordinary source prose with exact certificates; it is not a new assembled Lean theorem.
+
+Independent review reproduced all 14 cap patterns and 1,134 Bernstein coefficients using separate exact tensor interpolation, all positive with minimum scaled coefficient 50,470,160,695,296. Independently reconstructed endpoints gave exactly the 125 owner bounds and all 2,400 opposite-cap checks, minimum owner margin 234. This independently verifies the strictly inward cube boundary proof.
+
+## 追加锚（本行以下为增补区）
