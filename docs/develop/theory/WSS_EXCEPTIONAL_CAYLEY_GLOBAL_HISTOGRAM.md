@@ -199,3 +199,143 @@ The corresponding projected-chart Lean candidate, under the main-repository modu
 These targets address the equality and zero count for a projected chart. The full literal orbit indexing, primitive and all nonzero deep multiplicities, same-valuation total variation, and equal-law classification are written proofs here; they are not asserted as native consequences of that four-target module. No ledger coverage is presumed. Frozen declaration identities, their exact hypotheses and their proof terms, rather than the presence of this manuscript or a candidate name, determine coverage.
 
 ## 追加锚（本行以下为增补区）
+
+## 8. The actual fixed-golden orbit at odd unramified primes
+
+### 8.1. Scope and definitions
+
+The previous sections treat a family of ramified quadratic coefficients at the exceptional prime three. Here the quadratic coefficient is fixed at five and the norm-one doubled-trace readout is taken on the actual golden-unit orbit at each odd unramified prime. This is a distinct arithmetic extension, not an identification of the physical marked carrier with either model. The earlier [CayleyGapSpectrum Blueprint](https://github.com/the-omega-institute/trureturing/blob/a19dc22631d953728ef2cd947812183a2bf960cc/Blueprint/D5/S3/Arith/CyclotomicFields/CayleyGapSpectrum.md) leaves actual orbit indexing, surjectivity and multiplicity assembly as obligations rather than deriving them from its conditional square chart. We now supply these arguments for the fixed-golden orbit. This section was derived by AI-assisted research under the Omega Institute project; the universal proofs below are written proofs, not a worldwide-priority claim or a claim that the Wall–Sun–Sun existence question is settled.
+
+**Definition 8.1 (Fixed-golden norm-one orbit).** Let $p$ be any odd prime except five and $s\ge1$. In the quadratic algebra
+
+$$
+A_s=(\mathbb Z/p^s)[w]/(w^2-5),\qquad
+\overline w=-w,\qquad \phi=\frac{1+w}{2},
+$$
+
+let $g=\phi^4$ and $H_s=\langle g\bmod p^s\rangle\subset A_s^\times$. Write $\operatorname{Tr}(u)=u+\bar u$ and $T(u)=\operatorname{Tr}(u)-2$ for its scalar trace gap. Let $r$ be the order of $g\bmod p$ and let $d=v_p(g^r-1)$, the coefficientwise valuation in the quadratic algebra over $\mathbb Z_p$. Thus $d\ge1$ and $d$ is finite: the coefficients of $g^r-1$ belong to $\mathbb Z[1/2]$, and are not both zero by evaluation at the positive real root $w=\sqrt5$. Put
+
+$$
+D=\min(d,s),\qquad h=s-D,\qquad M=p^h,\qquad n=\max(0,s-2D).
+$$
+
+Write the (unnormalized) fibre count of a scalar $t\in\mathbb Z/p^s$ as
+
+$$
+N_s(t)=\#\{u\in H_s:T(u)=t\}.
+$$
+
+Equivalently this counts exponents in one least positive period of the actual power sequence, not a presumed surrogate index chart. For a nonzero residue $x\in\mathbb Z/p^s$ the valuation is the unique integer $b<s$ such that $x=p^b x_0$ with $x_0$ a unit at precision $p^{s-b}$. Its leading unit means $x_0\bmod p$.
+
+### 8.2. Exact order and complete residue-class decomposition
+
+**Proposition 8.2 (Actual golden kernel and its residue cosets).** The order $r$ divides $p-\left(\frac5p\right)$, where the symbol is the Legendre symbol. The order of $g$ in $A_s^\times$ is exactly $rM$. In particular, the branch above the identity residue is exactly the norm-one kernel
+
+$$
+K_D=\{u\in A_s^\times:u\bar u=1,\ u\equiv1\pmod {p^D}\}.
+$$
+
+For every $z\in H_1$, there is a unique norm-one lift $\zeta_z\in A_s^\times$ of order dividing $r$, and the entire branch above $z$ is $\zeta_zK_D$, with exactly $M$ elements.
+
+Proof. Since $\phi\bar\phi=-1$, the element $g$ has norm one. The residue algebra is $\mathbb F_p\times\mathbb F_p$ when five is a square, with norm-one elements $(x,x^{-1})$, and $\mathbb F_{p^2}$ when five is a nonsquare, with norm-one elements satisfying $x^{p+1}=1$. Thus $r$ divides the stated prime-to-$p$ number.
+
+Write $g^r=1+p^d B$ with $B$ nonzero modulo $p$. In the integral quadratic algebra, for $e\ge1$ and $p$ odd, the binomial expansion gives
+
+$$
+(1+p^e C)^p\equiv 1+p^{e+1}C\pmod {p^{e+2}}.
+$$
+
+Indeed, each term with index strictly between one and $p$ contains an additional factor $p$, and the final term has exponent $pe\ge e+2$. For a positive exponent $m$ prime to $p$, $(1+p^e C)^m\equiv1+mp^e C\pmod{p^{e+1}}$. Consequently $v_p(g^{rj}-1)=d+v_p(j)$ for every positive integer $j$. An exponent producing an identity at precision $p^s$ must already be a multiple of $r$ at precision $p$, so the precise order is $rp^{\max(0,s-d)}=rM$.
+
+The group $K_D$ has precisely $M$ elements. In coordinates $u=U+Vw$, its norm equation is $U^2-5V^2=1$. The coordinate $V$ ranges over $p^D(\mathbb Z/p^s)$. For every such $V$ there is a unique $U$ with $U\equiv1\pmod p$ and $U^2=1+5V^2$: one lifts the root modulo $p$ one digit at a time, since its derivative $2U$ is a unit. The resulting norm relation modulo $p^D$ also forces $U\equiv1\pmod{p^D}$, since $U+1$ is a unit. Therefore this is a bijection with the $M$ possible values of $V$. The actual subgroup generated by $g^r$ has order $M$ and is contained in $K_D$, so the two coincide.
+
+Choose an integer $j$ divisible by $M$ and satisfying $j\equiv1\pmod r$, which is possible by coprimality. For $z=g^k\bmod p$ set $\zeta_z=g^{jk}\bmod p^s$. It reduces to $z$, has norm one and satisfies $\zeta_z^r=1$, and is independent of the choice of $k\bmod r$. Any two such lifts differ by an element in the principal norm-one kernel modulo $p$, which is a $p$-group (the same coordinate count with $D=1$). As their ratio also has order dividing $r$, it must be the identity. Multiplication by $\zeta_z$ now identifies the branch above $z$ in $H_s$ with $K_D$. $\square$
+
+### 8.3. The complete trace histogram
+
+The inversion classes in $H_1$ consist of $c=1+[2\mid r]$ singleton critical classes represented by $1$ and, when present, $-1$, together with $(r-c)/2$ unordered pairs $\{z,z^{-1}\}$ with $z\ne z^{-1}$. These are all the critical residue classes: a norm-one element squaring to the identity in the inert residue field is $\pm1$, and in the split algebra its two coordinates are reciprocal, so again only $\pm1$ occur.
+
+**Proposition 8.3 (Regular branches).** For each unordered pair $\{z,z^{-1}\}$ with $z\ne\pm1$, its two branches together contribute exactly two preimages to every scalar satisfying
+
+$$
+t\equiv T(\zeta_z)\pmod{p^D},
+$$
+
+and none to other scalars. The support of this branch pair consists of exactly $M$ scalars. Distinct inversion classes have disjoint trace supports even after reduction modulo $p$.
+
+Proof. On the norm-one group, $T(u)=u+u^{-1}-2$. If $u,v$ belong to the branch above $z$, then
+
+$$
+T(u)-T(v)=(u-v)(1-(uv)^{-1}).
+$$
+
+When $z\ne\pm1$, the second factor is a unit: in the inert residue field its residue is nonzero; in the split residue algebra both coordinates are nonzero, since the two coordinates of a norm-one residue are reciprocal. Unit cancellation proves trace injectivity on the $M$-element branch. Every image lies in the indicated centred scalar coset because the elements of the branch are congruent to $\zeta_z\pmod{p^D}$. This coset has exactly $M$ elements, so injection is also surjection. Inversion is a bijection to the other branch and preserves $T$, giving the second preimage. Over the residue field, equality of traces implies $(u-v)(uv-1)=0$ by multiplying the displayed identity by the unit $uv$, and hence the two elements are equal or reciprocal. In the split norm-one algebra the same argument is applied to the first scalar coordinate, which determines the second. Thus distinct inversion classes cannot have coincident trace residues, proving disjointness also from the critical classes. $\square$
+
+**Proposition 8.4 (Critical branches).** For each critical residue $\varepsilon\in\{1,-1\}\cap H_1$, consider its scalar sign neighbourhood $t\equiv2\varepsilon-2\pmod p$ and put
+
+$$
+W(t)=\frac{(t+2)^2-4}{20}\quad\text{in }\mathbb Z/p^s.
+$$
+
+Its central value $t=2\varepsilon-2$ has multiplicity $p^{h-\lceil n/2\rceil}$. A noncentral value in the sign neighbourhood has a nonzero multiplicity exactly when
+
+$$
+v_p(W(t))=2D+2b<s,\qquad 0\le2b<n,
+$$
+
+and the leading unit of $W(t)$ is a nonzero quadratic residue modulo $p$. In this case the multiplicity is $2p^{h-n+b}$. All other scalars have zero contribution from this critical branch. In particular the contribution collapses to its center for $s\le2d$.
+
+Proof. The lift $\zeta_\varepsilon$ of Proposition 8.2 equals $\varepsilon$ by uniqueness. The branch consists exactly of elements $U+Vw$ with $V$ ranging over $p^D(\mathbb Z/p^s)$ and $U$ chosen as the root of $U^2=1+5V^2$ satisfying $U\equiv\varepsilon\pmod p$. Its trace gap is $t=2U-2$. Thus the norm relation gives $W(t)=V^2$. The map $W$ is a bijection from the indicated scalar sign neighbourhood to $p(\mathbb Z/p^s)$: it takes values there, and for any two inputs in the neighbourhood
+
+$$
+W(t)-W(t')=(t-t')\frac{t+t'+4}{20}.
+$$
+
+The quotient factor is a unit since its numerator reduces to $4\varepsilon$ and $p\ne2,5$. This gives injectivity, and both finite sets have size $p^{s-1}$.
+
+Writing $V=p^D x$ identifies the branch with $x\bmod p^h$. If $2D\ge s$, then all $M$ values give $W=0$, hence the center, and $n=0$ as required. Otherwise $V^2=0\bmod p^s$ is precisely the condition $p^{\lceil n/2\rceil}\mid x$. There are $p^{h-\lceil n/2\rceil}$ such inputs. For a nonzero $W(t)$, the necessary valuation is $2D+2b<s$ with $x=p^b y$ and $y$ a unit modulo $p^{h-b}$. Cancellation gives a prescribed unit square equation modulo $p^{n-2b}$, where $n-2b\ge1$. This has two roots if the leading unit is a nonzero square in $\mathbb F_p$, and no roots otherwise: both residue roots lift uniquely digit by digit since $2y$ is a unit. Each root has $p^{(h-b)-(n-2b)}$ free lifts to the input precision, giving the claimed count. The bijectivity of $W$ on the sign neighbourhood completes the proof. $\square$
+
+**Theorem 8.5 (Complete actual golden histogram).** The contributions in Propositions 8.3 and 8.4 have pairwise disjoint supports. They give precisely $N_s(t)$ for every scalar $t\in\mathbb Z/p^s$, with zero at any scalar not in their union. The total count is $rM$.
+
+Proof. Proposition 8.2 exhausts the actual $H_s$ by residue branches. Each noncritical inversion class accounts for $2M$ elements and each critical class for $M$ elements, and disjointness is proved in Proposition 8.3. Summation gives $(r-c)M+cM=rM$, including the critical-only cases $r=1,2$ and all saturated precisions $s\le d$. $\square$
+
+### 8.4. Fibonacci identification, observability and critical delay
+
+**Proposition 8.6 (Actual Fibonacci gap and rank depth).** Let $F_j$ be the ordinary Fibonacci sequence, and let $\alpha$ be its least positive index with $p\mid F_\alpha$. Then
+
+$$
+T(g^k)=5F_{2k}^2,\qquad
+r=\frac{\alpha}{\gcd(\alpha,2)},\qquad d=v_p(F_\alpha).
+$$
+
+Proof. Both $\phi$ and $\bar\phi$ satisfy $x^2=x+1$, so the initial values and recurrence imply $\phi^j-\bar\phi^j=wF_j$. Since $\bar\phi^{2k}=\phi^{-2k}$, one obtains
+
+$$
+T(g^k)=\phi^{4k}+\phi^{-4k}-2
+=(\phi^{2k}-\phi^{-2k})^2=5F_{2k}^2.
+$$
+
+Also $g^k-1=\phi^{2k}wF_{2k}$. Both factors preceding $F_{2k}$ are units at $p$, so $r$ is the least positive $k$ for which $p\mid F_{2k}$. More generally $p\mid F_j$ is equivalent to $(\phi/\bar\phi)^j=1$ in the residue algebra, so it is precisely the condition $\alpha\mid j$, and $r=\alpha/\gcd(\alpha,2)$. Now $\phi/\bar\phi$ is a unit, $(\phi/\bar\phi)^\alpha-1=wF_\alpha/\bar\phi^\alpha$, and $2r/\alpha$ is either one or two, prime to $p$. The prime-to-$p$ binomial step in Proposition 8.2 then gives the same coefficientwise valuation at exponent $2r$ as at exponent $\alpha$. This equals $v_p(F_{2r})=d$, establishing the last identity. $\square$
+
+**Corollary 8.7 (Exact recovery of tame order and the critical-delay distinction).** Let $m$ be the number of distinct support scalars in the reduced histogram modulo $p$. Then $r=2m-c$, with $c$ determined by whether the residue $-4$ occurs: occurrence means $c=2$, absence means $c=1$. Whenever $r\ge3$, the first precision at which the support above any regular residue expands from its single centre is $s=d+1$, and the support size at every precision is $p^{s-\min(d,s)}$. For each critical residue, the corresponding first expansion is instead at $s=2d+1$.
+
+Proof. Theorem 8.5 gives $m=c+(r-c)/2$ at precision one. The scalar $-4$ is the trace gap of the critical residue $-1$ and is distinct from all other inversion classes. The regular support count is Proposition 8.3. For the critical branches Proposition 8.4 gives a single centre through $s=2d$; at precision $2d+1$, the choice $V=p^d$ yields a nonzero square, and the trace gap is distinct from the centre by the injectivity of $W$. Thus the expansion thresholds are exact. $\square$
+
+For the actual golden generator and $p\ge7$, a regular residue always exists: $r=1$ would imply $p\mid F_2=1$, and $r=2$ would imply $p\mid F_4=3$. At $p=3$ the order is two and $d=v_3(F_4)=1$, so both branches are critical. Thus for every $p\ge7$ the full trace-gap law at precision $p^2$ detects whether $d=1$ or $d\ge2$ by inspecting its support above a regular residue. A readout restricted to the critical residues cannot detect this first change at precision $p^2$. This is an exact arithmetic projection distinction for the actual fixed golden orbit; it does not produce any prime with an exceptional lift, nor prove that such a prime cannot occur. The ramified prime five, physical marked-carrier identification, and the paired-ideal Chebotarev bridge are outside this section.
+
+### 8.5. Prior anchors, exact replay and formalization boundary
+
+| Source | Exact supplier and scope |
+| --- | --- |
+| [GoldenApparition.lean](https://github.com/the-omega-institute/trureturing/blob/a19dc22631d953728ef2cd947812183a2bf960cc/D5/S3/Arith/GoldenApparition.lean) | Blob `db1b13b8fd7aaea2d9a40ff79c15d2996c6d3e01`; `GoldenMod.phi`, `GoldenMod.scalar`, `GoldenMod.reduce`, `fibonacci_apparition_entry_point`. Existing modular golden objects and entry-point theory. |
+| [FibonacciRank.lean](https://github.com/the-omega-institute/trureturing/blob/a19dc22631d953728ef2cd947812183a2bf960cc/D5/S3/Arith/FibonacciRank.lean) | Blob `37f1591d8d919dd2575894382381623524e25956`; `fibonacci_entry_point`, `fibonacci_rank_dvd_prime_bound`. Existing rank/divisibility and residue-prime bounds. |
+| [GoldenPrimeSplitting.lean](https://github.com/the-omega-institute/trureturing/blob/a19dc22631d953728ef2cd947812183a2bf960cc/D5/S3/Arith/GoldenPrimeSplitting.lean) | Blob `ac4b48de23ef60c618ffc8a1fca3934c05f3b9c9`; `golden_prime_of_mod_five_eq_two_or_three`, `golden_five_eq_ramified_square`, and other prime-norm arithmetic. |
+| [CayleyGapSpectrum.lean](https://github.com/the-omega-institute/trureturing/blob/a19dc22631d953728ef2cd947812183a2bf960cc/D5/S3/Arith/CyclotomicFields/CayleyGapSpectrum.lean) | Blob `c3c821b5d0442b9d1ba2304616a10ad4ff24c7d8`; `uniform_normalized_threshold`. The ramified-coordinate threshold, not the actual fixed-golden histogram. |
+| This volume, §§2–5 | Prior full exceptional ternary histogram, for a distinct family of coefficients and reduced orbit. |
+| Carlo Sanna, [The $p$-Adic Valuation of Lucas Sequences](https://doi.org/10.1080/00150517.2016.12427821) (2016); Nadir Murru and Carlo Sanna, [On the $k$-regularity of the $k$-adic valuation of Lucas sequences](https://doi.org/10.5802/jtnb.1025) (2018) | Prior Lucas valuation theory, cited in the original CayleyGapSpectrum discussion. It is not cited as proving the complete regular/critical histogram here. Propositions 8.2–8.6 include their own elementary derivations. |
+
+The fixed-golden exact controls used literal modular power multiplication and an independently advanced Fibonacci recurrence, then compared the resulting trace histogram with the closed residue-coset and square-fibre formulas. Over 65 panels of odd primes below 70 and precisions at most six, 1,328,105 literal powers and 2,656,907 exact assertions passed (93 critical classes and 344 regular pairs). Further controls of the actual golden subsampled generator $g^{p^a}$, for $a=1,2$, preserve $r$ but increase the lift depth to $d+a$ by the binomial step. These 66 panels passed 237,352 literal powers and 475,204 exact assertions (90 critical classes and 146 regular pairs). The latter controls deliberately construct higher-depth power subgroups; they are not examples of exceptional golden primes. These exact finite checks test the formulas; their universal proofs are Propositions 8.2–8.6 and Corollary 8.7.
+
+The proposed companion Lean module `D5/S3/Arith/CyclotomicFields/GoldenTraceHistogram` initially has five static target names: `trace_collision_factor`, `regular_trace_injective`, `critical_trace_square`, `pow_prime_dvd_scaled_square`, and `critical_zero_card`. They address regular-branch injectivity, the critical square identity, all-prime scaled-square divisibility and the critical zero count. They are not asserted here as compiled, admitted, frozen, or covering the full actual-orbit proof. In particular the group lifting, complete residue-coset decomposition, nonzero critical multiplicity and combined histogram theorem remain written-level results unless separately matched to exact frozen declarations. No ledger coverage is presumed.
+
+## 追加锚（本行以下为增补区）
