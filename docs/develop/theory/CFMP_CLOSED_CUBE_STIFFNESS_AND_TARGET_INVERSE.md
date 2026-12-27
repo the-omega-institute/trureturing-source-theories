@@ -312,3 +312,166 @@ An exact rational replay corroborates the six symbolic determinant identities in
 The theorem does not assert ordinary realization on arbitrary carriers merely because their degrees satisfy a given bound, nor does it imply existence of an invariant cap box in an unsupported case. It provides explicit local stiffness and induced global conditioning wherever such a box exists. The general minimum-degree-six CFMP assertion remains distinct and is refuted by the cited Feng–Lin work. A new native integration of the analytic Hessian and flow theorem is outside the certified scope of this source volume.
 
 ## 追加锚（本行以下为增补区）
+
+## 8. Exact minimum of the length Gram determinant on the closed cube
+
+This refinement improves the conservative stiffness constants in Theorem 4.2 to their sharp orders as the upper cosine cap approaches three. It uses an exact closed-cube determinant minimum and a cancellation-safe expression for the inverse length-angle Hessian. The previously published proof and statements remain unchanged.
+
+**Theorem 8.1 (Exact cube minimum).** For $1\le B\le3$ and the six independent cosine coordinates of Definition 2.1,
+
+$$
+\min_{x\in[1,B]^6}\Delta(x)
+ =\min\{16,(B+1)^3(3-B)\},\qquad \Delta=-\det G.
+$$
+
+Thus for $1<B<3$, with $\eta=\min(1,3-B)$, one has $\Delta\ge16\eta$. In particular, the entire cap-two cube has $\Delta\ge16$.
+
+**Proof.** In the original selected-edge frame, the coefficient of $r^2$ in $\Delta$ is exactly $1-o^2$, where $o$ is the opposite cosine coordinate. Indeed, the determinant terms containing both symmetric entries $-r$ must occupy the two associated rows and columns. The remaining two indices are either fixed or transposed, giving the coefficients $+1$ and $-o^2$ in the negative determinant. No higher power of $r$ occurs. The same argument holds for every selected edge. Hence $\Delta$ is separately concave in each of its six variables on the closed cube, since every opposite coordinate is at least one. Successively replacing each coordinate by one of its two endpoints without increasing $\Delta$ shows its minimum equals the minimum over the 64 vertices.
+
+Write $t=B-1\in[0,2]$. Exact polynomial expansion at the vertices gives the following exhaustive table. Each coordinate is independently $1$ or $1+t$; multiplicities count the resulting six-bit patterns in the original edge order.
+
+| Determinant polynomial in $t$ | Multiplicity |
+| --- | ---: |
+| $16$ | 1 |
+| $16+8t$ | 6 |
+| $16+16t+4t^2$ | 12 |
+| $16+24t+12t^2$ | 4 |
+| $16+16t-4t^3-t^4$ | 3 |
+| $16+24t+8t^2-2t^3-t^4$ | 12 |
+| $16+24t+12t^2+2t^3$ | 4 |
+| $16+32t+20t^2+2t^3-t^4$ | 12 |
+| $16+32t+16t^2$ | 3 |
+| $16+40t+32t^2+8t^3$ | 6 |
+| $16+48t+48t^2+20t^3+3t^4$ | 1 |
+
+The fifth row consists precisely of the three choices of opposite high-coordinate pair, all remaining coordinates being one. Its polynomial is $(t+2)^3(2-t)=(B+1)^3(3-B)$. All other rows are at least 16 on $0\le t\le2$: for the sixth use $2t^3\le4t^2$ and $t^4\le4t^2$, and for the eighth use $t^4\le4t^2$. Every remaining row has nonnegative nonconstant coefficients. The all-one corner and an opposite-high corner attain the two candidate minima, respectively. This proves the exact minimum.
+
+When $B\le2$ the fifth row is at least 16 because $t\le1$ gives $4t^3+t^4\le5t$. When $2\le B<3$ its value is at least $27(3-B)$, and $\min(16,27\eta)\ge16\eta$. These yield the stated uniform determinant bounds.
+
+The finite table is a census of exact polynomials, not a sampling of continuous coordinate values. Separate concavity and the polynomial inequalities prove the entire cube statement.
+
+## 9. Exact inverse length-angle Hessian
+
+Length-angle Jacobians and their duals have a substantial prior literature. In particular, Ren Guo, [Calculus of generalized hyperbolic tetrahedron](https://arxiv.org/abs/1007.0453), Theorem 1, computes the angle-length Jacobian, while Alexander Kolpakov and Jun Murakami, [The dual Jacobian of a generalised hyperbolic tetrahedron, and volumes of prisms](https://arxiv.org/abs/1409.3355v5), Theorem 6, derives a Jacobian formula for generalized tetrahedra. We use the existing original hyperideal angle formula and produce an independent normalized-inverse derivation specialized to all-hyperideal tetrahedra. We do not claim first discovery of the length-angle derivative. The new quantitative contribution is its cancellation-safe use on the entire closed cosine cube together with Theorem 8.1.
+
+**Theorem 9.1 (Exact inverse entries continued to zero lengths).** Let $H=D_\ell\alpha$ be the actual length-angle derivative in Lemma 3.2 and put $t_{ij}=\sinh \ell_{ij}$. On the entire closed cube with $1<B<3$, the symmetric inverse matrix satisfies the following exact formulas. For a row edge $ab$ and complementary vertices $c,d$,
+
+$$
+\begin{aligned}
+\sqrt{\Delta}(H^{-1})_{ab,ab}
+ &=
+ x_{ac}x_{bd}+x_{ad}x_{bc}
+ +x_{ab}(x_{ac}x_{ad}+x_{bc}x_{bd}),\\
+\sqrt{\Delta}(H^{-1})_{ab,cd}
+ &=-t_{ab}t_{cd},\\
+\sqrt{\Delta}(H^{-1})_{ab,bd}
+ &=t_{ab}t_{bd}x_{bc}.
+\end{aligned}
+$$
+
+The final formula represents any adjacent pair: the cosine factor joins their common physical vertex to the unique vertex outside their union. All six diagonal, six ordered opposite and 24 ordered adjacent positions are determined by the displayed formulas and actual vertex relabeling. They remain valid at zero edge lengths without division by those lengths or their hyperbolic sines.
+
+**Proof.** First take all lengths positive. Retain the normalized inverse Gram pair of Lemma 4.1, $A=G^{-1}$, $V=\operatorname{diag}\sqrt{A_{ii}}$, $J=V^{-1}AV^{-1}$. For a length variation $v$ write $w=Hv$ for its angle variation. At complementary matrix position $kl$ for physical edge $j$,
+
+$$
+(dJ)_{kl}=\sin(\alpha_j)w_j.
+$$
+
+The two diagonal cofactors of $G$ in this position give $A_{kk}=R_j/\Delta$, $A_{ll}=S_j/\Delta$, in either order. Using the actual sine identity of Definition 3.1 gives
+
+$$
+(V(dJ)V)_{kl}=
+ \frac{\sqrt{R_jS_j}}{\Delta}\,
+ \frac{t_j\sqrt{\Delta}}{\sqrt{R_jS_j}}\,w_j
+ =\frac{t_jw_j}{\sqrt{\Delta}}.
+$$
+
+Hence if $Z$ is the symmetric matrix with zero diagonal and complementary entries $Z_{kl}=t_jw_j$, the matrix denoted $Q$ in Lemma 4.1 is $GZG/\sqrt{\Delta}$. That differential identity gives
+
+$$
+dG=\frac1{\sqrt{\Delta}}\left(
+ -GZG+\frac{\operatorname{diag}(GZG)G+G\operatorname{diag}(GZG)}2
+ \right).
+$$
+
+Fix a row physical edge $i=ab$ and consider the coefficient of one symmetric variable $Z_{kl}=Z_{lk}$ in the numerator of the $ab$ entry. It is exactly
+
+$$
+L_{ab,kl}=
+ -(G_{ak}G_{lb}+G_{al}G_{kb})
+ +G_{ab}(G_{ak}G_{al}+G_{bk}G_{bl}).
+$$
+
+Since $dG_{ab}=-t_i v_i$, and the ordinary Hessian is invertible, the coefficient of $w_j$ in $v_i$ is $-L_{ab,kl}t_j/(t_i\sqrt{\Delta})$. There are three cases.
+
+- If $kl=cd$ is disjoint from $ab$, its complementary physical edge is $j=i$. The ratio cancels and substitution of the off-diagonal entries $G_{uv}=-x_{uv}$ gives the diagonal formula.
+- If $kl=ab$, its complementary physical edge is the opposite $cd$. The unit diagonal gives $L_{ab,ab}=G_{ab}^2-1=t_i^2$, with one factor canceling the $t_i$ denominator.
+- If $kl=ac$ shares one endpoint, its complementary physical edge is $j=bd$. The unit diagonal gives $L_{ab,ac}=(G_{ab}^2-1)G_{bc}=t_i^2G_{bc}$. Again one sine factor cancels and $G_{bc}=-x_{bc}$ gives the stated adjacent formula.
+
+This proves the original inverse Hessian formulas for all positive lengths. Their right-hand sides are continuous on the entire closed cube, as $\Delta$ remains positive by Theorem 8.1 and no denominator $t_i$ remains. Lemma 3.2 gives a continuous boundary extension of the length-angle derivative itself. Taking limits of the matrix inverse identity from ordinary positive length vectors gives the identity at every zero-length boundary point as well. Its symmetric positive semidefiniteness, also proved in Lemma 3.2, and invertibility now give positive definiteness throughout the closed cube. This is an alternative direct proof of that part of Theorem 4.2.
+
+## 10. Sharp-order two-sided stiffness
+
+**Theorem 10.1 (Improved uniform stiffness with optimal degeneration orders).** For every $1<B<3$ and $\eta=\min(1,3-B)$, the local length-angle derivative throughout the closed true-length cube satisfies
+
+$$
+\frac{\sqrt{\eta}}{44}I\preceq H
+ \preceq\frac{9500}{\sqrt{\eta}}I.
+$$
+
+For $B=2$ the sharper explicit bounds are
+
+$$
+\frac{4}{51}I\preceq H\preceq440I.
+$$
+
+The orders $\sqrt{3-B}$ for a uniform lower bound and $(3-B)^{-1/2}$ for a uniform upper bound are optimal as $B$ approaches three. The numerical constants are conservative.
+
+**Proof.** Theorem 9.1 bounds each row of the symmetric matrix $\sqrt{\Delta}H^{-1}$. Its diagonal is at most $2B^2+2B^3\le72$, the absolute value of its opposite entry is at most $B^2-1\le8$, and those of the four adjacent entries are at most $B(B^2-1)\le24$. Thus its operator norm is at most its maximum absolute row sum, bounded by 176. Theorem 8.1 gives $\Delta\ge16\eta$, so
+
+$$
+\lambda_{\min}(H)\ge\frac{\sqrt{\Delta}}{176}
+ \ge\frac{\sqrt{\eta}}{44}.
+$$
+
+For cap two the same row sum is at most $2\cdot4+2\cdot8+3+4\cdot2\cdot3=51$, and $\Delta\ge16$, yielding $4/51$.
+
+For the upper bound retain the actual factorization $H=\operatorname{diag}(d_i)+TKT$ of Lemma 3.2. The numerator and determinant derivative estimates in the proof of Theorem 4.2 give
+
+$$
+|d_i|\le378,\qquad
+|K_{ij}|\le\frac{72\cdot281}{32\sqrt{\Delta}}
++\frac{28\cdot18}{16}
+=\frac{632.25}{\sqrt{\Delta}}+31.5.
+$$
+
+Since there are six entries in a row and $\|T\|_{\mathrm{op}}^2\le8$,
+
+$$
+\|H\|_{\mathrm{op}}\le1890+\frac{30348}{\sqrt{\Delta}}
+\le\frac{9477}{\sqrt{\eta}}<\frac{9500}{\sqrt{\eta}}.
+$$
+
+For cap two use $\sqrt{\Delta}\ge4$ in the sharper numerator and cofactor estimates of Theorem 4.2, giving $|K_{ij}|\le(24\cdot84/8+13\cdot8)/16=22.25$. Thus $\|H\|_{\mathrm{op}}\le39+3\cdot6\cdot22.25=439.5<440$.
+
+Finally, at the exact closed analytic ray of Theorem 5.1 choose opposite-pair cosine coordinate $s=B$, with the other four coordinates equal to one. The extreme eigenvalues there are $\sqrt{(3-B)/(B+1)}$ and $\sqrt{(B+1)/(3-B)}$. They realize the asserted asymptotic orders as $B$ tends to three. Continuity allows approximation by ordinary strictly positive lengths on the same cube, so the orders are sharp also for the ordinary part of the cube.
+
+**Corollary 10.2 (Improved actual target conditioning and flow rate).** The actual-incidence, closed-target and cover-independent flow conclusions of Theorem 6.2 and Corollaries 6.3–6.4 hold with the improved constants of Theorem 10.1. In particular the positive and analytic zero-boundary target vectors in the actual cap-two box of the linked mixed-cone-target volume have weighted inverse-angle Lipschitz constant at most $51/4$, and the degree-normalized curvature flow in that invariant box has contraction rate at least $4/51$ in the same degree norm.
+
+**Proof.** Substitute the new explicit local matrix inequalities into the actual occurrence sum $\sum_\sigma R_\sigma^{\mathsf T}H_\sigma R_\sigma$. The elementary weighted segment and flow estimates proved in Section 6 require nothing else about the local constants. The analytic zero-coordinate boundary is not an ordinary positive-length geometry. No ordinary existence for an arbitrary unsupported triangulation is asserted.
+
+## 11. Exact supporting checks and contribution boundary
+
+The owner-independent determinant expansion and cosine identity use the same protected OriginalCosineDeterminantInterface and OriginalCosineAllEdges suppliers as Section 7. The normalized inverse identities use the actual LengthGramBody expression, with the prior length-angle Jacobian literature credited in Section 9. The exact cap determinant minimum, closed-cube inverse cancellation, improved sharp-order two-sided estimates and their quantitative target consequences are the derived content of this addition. Earlier weaker constants remain unchanged in the published volume.
+
+An exact rational author replay verifies all six separate concavity coefficients, all 64 symbolic corner polynomials grouped into the 11 listed types, and 4103 rational coordinate panels by direct matrix multiplication of the two scaled expressions:
+
+$$
+ (H\sqrt{\Delta})(H^{-1}\sqrt{\Delta})=\Delta I.
+$$
+
+All 147708 entry comparisons pass, including panels with zero coordinates. It also repeats the 147708 symmetry comparisons, 24618 positive exact LDL pivots, 6172 exact zero-row checks, 1536 normalization cancellation comparisons, 17 rational intermediate constant checks and seven exact ray spectra of the earlier proof. An independent nonauthor review derived the determinant polynomials separately and independently verified 36000 inverse-product entries over 1000 rational panels. The finite computation establishes exact supporting algebra; the continuous separate-concavity, inverse and spectral arguments are the proof of the universal result.
+
+The sharp scaling exponent and the conservative numerical constants have different meanings: the former is optimal by the explicit degenerating ray, while the latter are merely stated valid constants. The manuscript does not claim an optimal numerical condition bound for a particular cap below three. It also does not claim new general CFMP ordinary existence or first discovery of the dual Jacobian. No assembled Lean proof of these new full analytic inequalities is asserted by this source addition.
+
+## 追加锚（本行以下为增补区）
