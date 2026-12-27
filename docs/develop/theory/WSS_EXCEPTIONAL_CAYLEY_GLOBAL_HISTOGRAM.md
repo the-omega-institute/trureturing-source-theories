@@ -434,3 +434,118 @@ For a=0, Theorems 9.2 and 9.3 complement this volume §8: every rational prime a
 Exact controls used literal multiplication in the integral golden basis together with an independently advanced Fibonacci recurrence. In the dyadic case each computed critical subgroup was also compared as a set with the chart obtained from the explicit Cayley rational formula, not just with a histogram. In the prime-five case its imaginary-coordinate set was compared with the exact full interval of multiples of 5^D, with each norm relation verified. The 126 dyadic panels use a=0 through 6 and s=1 through 18, and 40 prime-five panels use a=0 through 4 and s=1 through 8. Together, 166 panels, 1,000,388 actual powers (390,228 dyadic and 610,160 ramified), 740,236 exact chart points and 4,360,963 assertions pass. The formulas are obtained by the universal proofs above, not by extrapolating these finite tests.
 
 Theorem 9.2, Theorem 9.3 and Corollary 9.4 are written arithmetic results. The existing native GoldenTraceHistogram module covers exact scalar collision and zero-fibre ingredients only. No native dyadic or ramified orbit identification, nonzero fibre count or all-prime assembly is presumed by this append; future ledger coverage must use exact matching frozen declarations. The author contribution is AI-assisted arithmetic research under the Omega Institute project on the preceding golden Cayley work.
+
+## 10. The all-prime fixed-golden trace-fibre tower and exact two-point depth law
+
+### 10.1. Scope and actual library
+
+This volume, previous dev blob 6c44aea9104e423ce60b1b69ccef9be2c09df033, §§8–9, proves the complete single-precision histogram for the fixed golden unit at every prime, including actual prime-powered subgroups at 2 and 5. We now solve the cross-precision refinement and two-point collision-depth problem on those actual subgroups and on all odd unramified prime-powered subgroups. This is neither a claim of novelty worldwide nor a claim that the global Wall–Sun–Sun conjecture is settled.
+
+Protected dev supplier [GoldenTraceHistogram.lean](https://github.com/the-omega-institute/trureturing/blob/5919e07a5f97d5ad25eddd8d325a1570d1e117a2/D5/S3/Arith/CyclotomicFields/GoldenTraceHistogram.lean) (blob c4288b4b9cd7d3c800dbfaffe978ce3fb2ec602b) supplies trace_collision_factor, regular_trace_injective, critical_trace_square, pow_prime_dvd_scaled_square and critical_zero_card. [GoldenSmallPrimeTrace.lean](https://github.com/the-omega-institute/trureturing/blob/5919e07a5f97d5ad25eddd8d325a1570d1e117a2/D5/S3/Arith/CyclotomicFields/GoldenSmallPrimeTrace.lean) (blob 962b06e53c584695537e8cd7b55338b80df5ee9d) supplies dyadic_odd_square_collision, dyadic_next_bit_toggle/preserve, ramified_fifth_odd_threshold and dyadic_trace_cross_congruence. [GoldenCubicBlockLagValuation.lean](https://github.com/the-omega-institute/trureturing/blob/5919e07a5f97d5ad25eddd8d325a1570d1e117a2/D5/S3/Arith/Primes/GoldenCubicBlockLagValuation.lean) (blob 72377e7f7987c6fbc0163658d3ac54044079b38f) already proves the generic trace_even_sub factorization; we use that identity here instead of treating it as a new result. The present new claims are its all-prime fixed-golden valuation consequence, exact two-point law, and compatible actual fibre-refinement tree.
+
+**Definition 10.1 (Actual trace-fibre tower).** Let O=Z[phi], phi²=phi+1, bar(phi)=1−phi, w=2phi−1 with w²=5. Put g=phi^4, p any rational prime, a≥0 and g_a=g^(p^a). At precision p^s, s≥1, let H_s=<g_a mod p^s O> and T_s(u)=Tr(u)−2. Use the uniform law on its actual least period, i.e. on all points of H_s. For integer j let v_p(j) be the usual integer valuation with v_p(0)=infinity. Fibonacci indices may be negative via F_(-j)=(-1)^(j+1)F_j. All expressions with infinity below are interpreted as truncated divisibility criteria at finite precision, not as finite integer sums.
+
+### 10.2. Exact pair depth for every prime and every actual powered subgroup
+
+**Theorem 10.2 (Exact pair depth).** Define L_p,a(j)=v_p(F_(2p^a j)) for integers j. The following descriptions hold.
+
+- For odd p≠5, let α be the rank of apparition modulo p, r=α/gcd(α,2), d=v_p(F_α)+a. Then L_p,a(j)=0 if r does not divide j, and d+v_p(j/r) otherwise.
+- For p=2 the same formula holds with r=3 and d=3+a.
+- For p=5, L_5,a(j)=a+v_5(j) for every j≠0, and L_5,a(0)=infinity.
+
+For all integer exponents k,l, the actual integer trace gaps satisfy
+
+  Tr(g_a^k)−Tr(g_a^l)=5 F_(2p^a(k−l)) F_(2p^a(k+l)).
+
+Consequently their finite trace gaps agree at precision p^s if and only if
+
+  L_p,a(k−l)+L_p,a(k+l)+[p=5] ≥ s.
+
+In particular the trace-fibre relation is explicit at every level and compatible under reduction, rather than only a count of values in a presumed chart.
+
+Proof. The prior source trace_even_sub gives, by direct multiplication of invertible powers, the factorization
+
+  Tr(g_a^k)−Tr(g_a^l)=(g_a^(k−l)−1)(g_a^(k+l)−1)g_a^(-k).
+
+This holds for signed exponents because g is a unit and norm one. Binet in O gives phi^m−bar(phi)^m=w F_m for every integer m, by recurrence and the unit inverse. Since m=2p^a j is even, bar(phi)^m=phi^(-m). Thus g_a^j−1=phi^(2p^a j) w F_(2p^a j). Substitution in the trace factorization cancels the golden powers exactly and leaves w²=5. This is an equality of rational integers even when p=2 or 5; no division by w or five is used in the trace identity.
+
+For odd p≠5, w is a unit in O/p^s and phi is a unit at every precision. Therefore the coordinatewise valuation of g^j−1 equals v_p(F_(2j)). The residue order and first lift depth in §8 are r=α/gcd(α,2) and v_p(F_α); powers by p^a leave r unchanged and add a to depth by the existing unit binomial lifting step. If r divides j, applying the same step to the p-power part of j/r and then its prime-to-p factor gives d+v_p(j/r); if not, the residue is not identity. Negative exponents cause no change of valuation because u^(-j)−1=−u^(-j)(u^j−1). At p=2, §9 proves the identical raw integral-basis depth with r=3,d=3+a. Here w²=5 is an odd unit, so again coordinatewise valuation equals the scalar Fibonacci valuation.
+
+For p=5, §9 proves that the coefficient V of w in g_a^j has valuation a+v_5(j) when j>0; negative exponents merely negate V because g has norm one. Since g_a^j=phi^(4p^a j) and its conjugate is phi^(-4p^a j), Binet gives 2V=F_(4p^a j). The even-index doubling identity F_(2m)=F_m Lucas_m and Lucas_m²−5F_m²=4 for even m follow by multiplying the two conjugate-power expressions (or the Fibonacci recurrence). The latter identity shows Lucas_m is a unit at five. Apply this to m=2p^a j to get v_5(F_(2p^a j))=a+v_5(j). Finally integer product valuations add, with the extra v_p(5)=[p=5]. This proves the theorem.
+
+### 10.3. Compatible all-prime one-point law and exact refinement tree
+
+For odd p≠5 and any a≥0, the actual order at precision s is r p^h, h=max(0,s−d), with d=v_p(F_α)+a. The proof of §8 applies verbatim to g_a after replacing its first lift depth by d: the residue order is unchanged, the subgroup generated by g_a^r has exactly p^h elements, and the norm-one kernel modulo p^D, D=min(s,d), has that same cardinality by the unit-derivative real-coordinate equation. Thus the actual residual branch is precisely the appropriate tame lift times this kernel; no new group-generation assumption is made. The unique tame lift of each residue is independent of a, by the prime-to-p torsion argument of §8. In particular its center is fixed through the tower. Repeating the regular-branch injection and critical scaled-square calculation gives the whole §8 one-point law for every a, with powered depth d=v_p(F_α)+a and with the same tame residue branches. We state the joint refinement rather than rewriting every one-point count.
+
+The reduction H_(s+1)→H_s is the actual surjective group homomorphism (powers of the same generator). Every fibre then has equal cardinality, and the uniform law reduces to the uniform law. For each output t at precision p^s, a child is a supported output t' at precision p^(s+1) with t' mod p^s=t; its conditional child mass is the proportion of the higher-level orbit points above that parent which give t'. Thus the following rules describe exact normalized transitions, not a heuristic independence of successive digits.
+
+**Theorem 10.3 (Complete fibre tree).** For odd p≠5 the singleton critical residues are 1 and, when r even, −1. All remaining inversion pairs are regular. At p=2 there is one critical residue 1 and one regular inversion pair. At p=5 the sole branch is critical. Distinct residue inversion classes have disjoint trace residues and cannot mix in the lift tree (at 2 the critical residue is even and the regular one odd; at 5 all are in the sign-one branch). Define the critical depth e by:
+
+  odd p≠5: e=2d; p=2: e=2(3+a); p=5: e=1+2a.
+
+Regular branches have constant support until precision d. For each regular parent at precision s<d there is a single child of conditional mass one; at s≥d there are p children of equal mass 1/p. Here d=3+a at p=2. There are no regular branches at five.
+
+Let t0 be the exact central scalar of a critical residue (0 for +1, −4 for −1). The central node t=t0 mod p^s obeys:
+
+- If s<e, it has one child at the center, of conditional mass one.
+- If s≥e and s−e is odd, it again has only the central child of mass one.
+- If s≥e and s−e is even, it has the central child of mass 1/p, and for odd p it has (p−1)/2 noncentral children each of mass 2/p; at p=2 it has one noncentral child of mass 1/2.
+
+A noncentral critical node has a stable valuation v=v_p(t−t0)<s. It has v=e+2b, b≥0; put q=s−v≥1. For odd p each such parent has p children of equal conditional mass 1/p. For p=2 it has one deterministic child at q=1 or q=2, then two equally likely children at every q≥3. In particular the actual dyadic nonzero square branch carries a two-extra-digit delay after its first nonzero digit.
+
+Proof. The regular proof from §8 (and §9 at two) gives a scalar coset centered at a fixed tame value, with exactly two points at each supported value. At s<d the order and coset support are unchanged so each residue lift has only one child; at s≥d the coset grows by p, all children carry equal multiplicity. The regular order-dividing-r lift is fixed across s, including center −3 at 2.
+
+For critical residue branches, the previous explicit bijections relabel their scalar support as the scaled square of an actual uniform finite chart variable z. For odd p≠5, W(t)=((t+2)²−4)/20 is a compatible bijection from each sign neighborhood onto p Z/p^s; W=V², V∈p^D. For p=5, use Y(t)=t(t+4)/4, equal to 5V² where V∈5^D and D=min(a,s). For p=2 at s≥3, use Y(t)=4[(t/4)/(5(1+t/4))] on multiples of eight, giving 2^(2D) z² with D=min(3+a,s). In the latter expression all division after t/4 is by units in Z/2^(s−2), so reduction to any smaller precision at least three commutes with it; the earlier s=1,2 nodes are simply deterministic. The odd-prime maps commute with all reductions because their denominators are units. Moreover each relabelling preserves the valuation relative to its center: in the odd cases its difference from the central value is (t−t0) times a unit (because t+ t0+4 reduces to 4ε), and in the dyadic case taking t/4 and then multiplying back by four preserves valuation since every intervening factor is odd. Hence the supported noncentral valuation is exactly e+2b, not just a lower bound.
+
+At all precisions before e+1 the critical value is central. For s≥e, the chart variable z is uniform mod p^h, with h=s−d in the unramified cases or h=s−a at five. Its compatible lift is uniform at the next precision. The observation is just the residue of p^e z² followed by the inverse compatible relabelling. (At s<d, or s<a at five, the actual chart is saturated, already deterministic. For s≥e its scale is fixed, not varying with s.)
+
+Write n=s−e≥0. The central condition is p^ceil(n/2)|z. When n odd, ceil((n+1)/2)=ceil(n/2), so its event is unchanged at s+1. When n even, write z=p^(n/2)u. Conditional on the central event, u mod p is uniform, because the full chart is a finite interval of residues with at least one unused digit at the next precision. Its square mod p is zero with mass 1/p, and each nonzero quadratic residue has mass 2/p for odd p; at two the two residues of the square are equally likely. This proves every central transition.
+
+For a noncentral node of valuation e+2b, write z=p^b u with u unit. The node fixes the unit-square residue mod p^q. At the next precision the unit-square residue is taken mod p^(q+1). The power chart has enough digits: at the upper precision h+1−b≥q+1 since h−b−q=e−(s−h)+b≥0. Each possible root residue has the same number of free lifts in this uniform chart. For odd p both residue roots of every unit square lift uniquely to a root for each of the p next scalar digits, by derivative 2u unit. Therefore there are p equally weighted children. At p=2 every odd square is 1 mod8; for q=1,2 only one next digit is possible. At q≥3 each admissible unit-square residue has exactly four roots by §9; both next bits are possible with equal counts by the exact toggling argument there. This gives the two equal children. All claims about the actual scalar outputs follow from the compatible bijective relabellings. QED.
+
+### 10.4. Exact two-point trace agreement and its full precision spectrum
+
+Define the normalized two-point agreement number C_p,a(s)=Pr[T_s(U)=T_s(V)], where U,V are independent uniform points of H_s. This is also exactly the normalized sum of squared fibre sizes, and multiplication by |H_s|² gives its integer pair count. Define, for n≥0,
+
+  P_p(n)=p^(-n)(1+n(1−1/p)) for odd p;
+  P_2(0)=1, P_2(n)=n·2^(-n) for n≥1.
+
+**Theorem 10.4 (All-prime exact pair law).** For odd p≠5 use r,d as above, h=max(0,s−d), n=max(0,s−2d), and c=1+[r even]. Then
+
+  C_p,a(s) = [2(r−c)p^(-h)+c P_p(n)]/r².
+
+For p=2 put d=3+a, h=max(0,s−d), n=max(0,s−2d). Then
+
+  C_2,a(s) = [4·2^(-h)+P_2(n)]/9.
+
+For p=5 put n=max(0,s−1−2a). Then
+
+  C_5,a(s) = P_5(n).
+
+Proof. At unramified primes exponents in a complete period are uniform modulo r p^h, with r prime to p. The tame residue classes modulo r are uniform; conditionally on each, its residual exponent variable is uniform mod p^h. Theorem 10.2 shows that equality at any positive precision forces k≡l or k≡−l modulo r. For a regular class z, these are two distinct partner classes. In either, exactly one of k−l,k+l is divisible by r, so the valuation condition reduces to one linear congruence at precision p^h. Its conditional probability is p^(-h). Thus the regular contribution is 2(r−c)p^(-h)/r² at odd p, or 4·2^(-h)/9 at two.
+
+For a critical class, both tame divisibilities hold. Write k=j+r X,l=j+r Y with independent uniform X,Y mod p^h and j=0 or r/2. Then (k−l)/r=X−Y and (k+l)/r=X+Y+2j/r. At odd p the linear change has invertible determinant two, so these variables are independent uniform residues mod p^h, including the translated case j=r/2. The required sum of their truncated valuations is at least n, and n≤h. For independent uniform A,B mod p^h and 0≤n≤h, split according to j=v_p(A) for j<n, or v_p(A)≥n. The former event has probability (1−1/p)p^(-j), and conditionally B must have valuation at least n−j with probability p^(-(n−j)). The latter event has probability p^(-n), with no further restriction. Thus the exact probability is p^(-n)+n(1−1/p)p^(-n)=P_p(n). The critical contribution is c P_p(n)/r².
+
+For p=2, r=3 and the only critical tame residue is j=0. If n=0 the sum condition is automatic. For n≥1 we have h≥1 and n≤h. The map (X,Y)↦(X−Y,X+Y) on (Z/2^h)² has image exactly the pairs (A,B) of the same parity; indeed A+B divisible by two is exactly the condition for solving 2X=A+B and Y=X−A. Every such pair has two preimages, so the image is uniform. Half its pairs are both odd and half both even. Odd pairs have valuation sum zero; even pairs have valuation sum at least two, and after dividing each by two the resulting pair is independent uniform mod 2^(h−1). Hence the equality probability is 1/2 for n=1,2, and for n≥3 is
+
+  (1/2)·2^(-(n−2))·(1+(n−2)/2)=n·2^(-n).
+
+The last formula also agrees for n=1,2. This is the precise deviation from the independent odd-prime sum-of-valuations law due to same-parity coupling. There is one critical residue among the nine ordered tame pairs, giving the stated dyadic formula.
+
+At five the order is 5^max(0,s−a), and all exponent pairs are in the sole ramified branch. The extra factor five in Theorem 10.2 gives the required sum of v_5(k−l)+v_5(k+l) at least n. The same determinant-two change is invertible over the finite five-power exponent ring; n≤max(0,s−a), so the independent geometric computation applies. This proves all formulas.
+
+Finally these are the exact finite precision tail laws of the two-point valuation. Set C_p,a(0)=1 for the trivial scalar modulus. For any S≥s+1, draw two independent uniform points of H_S; their reductions to H_s and H_(s+1) are uniform and independent by the surjective power-map reduction. Hence the proportion whose trace difference has exact valuation s (i.e. vanishes mod p^s but not mod p^(s+1)) is C_p,a(s)−C_p,a(s+1). Conditional on agreement at precision s, the probability it survives one more digit is C_p,a(s+1)/C_p,a(s), whose denominator is positive because diagonal pairs always agree. These are statements about compatible finite quotient measures and do not require introducing infinite probability measures.
+
+### 10.5. Scope, exact controls and formalization boundary
+
+Theorem 10.2 gives the exact actual trace-equivalence relation through all lifts; Theorem 10.3 resolves the full normalized refinement tree of the actual output fibres; Theorem 10.4 yields all two-point depth probabilities, including the qualitatively different dyadic correlation. At a=0 these extend every prime in §§8–9, and for arbitrary a they cover the powered subgroups at all primes. The result does not identify the separate physical marked carrier, nor establish any paired-ideal Chebotarev bridge, existence of exceptional primes, RH, or claims about unrelated computations.
+
+The valuation and rank facts used in the unramified proof are the self-contained binomial and actual golden group derivations in §8 and the small-prime calculations in §9. Their literature background remains Carlo Sanna's [The p-Adic Valuation of Lucas Sequences](https://doi.org/10.1080/00150517.2016.12427821) (2016) and Nadir Murru and Carlo Sanna's [On the k-regularity of the k-adic valuation of Lucas sequences](https://doi.org/10.5802/jtnb.1025) (2018), as identified in the earlier sections. We do not assert that the complete refinement or collision law appears as such in those works, nor that it is new to all literature.
+
+The exact controls used the actual integral-golden pair multiplication, independently checked every trace against a Fibonacci recurrence stepped by 2p^a, and formed all literal high-precision output fibres. All 261 precision panels over p in {2,3,5,7,11,13,17,19,23,29,31}, a=0,1,2,3, with upper orbit lengths bounded by 120,000, passed: 1,913,152 literal powers; 783 exact normalized two-point law checks; 54,381 actual parent-fibre conditional transitions, including 328 central transitions and 24 dyadic noncentral deterministic delay cases. Across the 197 moderate-size panels, all 1,242,568 ordered exponent pairs passed comparison of their literal trace-difference valuation truncated at the modulus precision with the exact formula in Theorem 10.2. These computations check the universal proofs; they do not replace them.
+
+Theorems 10.2–10.4 are written arithmetic results. The prior native modules supply the explicit trace factorization and arithmetic threshold ingredients, not the full actual powered-group assembly, whole refinement tower or exact pair law. Any future formalization coverage requires matching exact frozen statements; no existing ledger coverage is presumed. This is AI-assisted arithmetic research within the Omega Institute project, extending the preceding fixed-golden development.
+
+Independent review reproduced the full author replay and checked a separate exact matrix representation of the golden unit, with 504 panels across 17 primes and powers through a=100, 863,315 actual orbit points, 19,036 parent-mass checks and 25,200 signed-exponent Fibonacci identity controls. All passed; the independent analytical proof confirms the collision-depth and conditional refinement laws. The scope remains benign arithmetic of fixed norm-one units and no global WSS existence claim is made.
+
+## 追加锚（本行以下为增补区）
