@@ -350,3 +350,64 @@ The new proof was developed on 28 December 2026 (SGT) after the research worker 
 Exact rational replay passed 1,882 genuinely mixed-rank receiving configurations with constructed feasible original full-gate matrices, 2,939 low-rank-destination rank-slack checks and 2,939 full-quartic coordinate stability checks, totaling 95,153 assertions. It verifies the fixed relaxed certificate, exact slack decomposition, arbitrary feasible original physical costs, PSD coordinate inequality, actual denominator upper bounds and rational polynomial/root brackets. These finite controls corroborate rather than replace the universal proof. The underlying quantum finite-group realization and arbitrary joint CPTP correspondence remain previously established written suppliers, not newly kernel-formalized here. There is no general exact bidirectional mixed-sink optimizer or unrestricted RT solution claimed.
 
 ## 追加锚（本行以下为增补区）
+
+
+## 19. Reversible Markov dual root and exact three-cap quantum incidence thresholds
+
+Provenance: protected main dev 7f357757d7987b1173f22e9afef69a82a4b2db90; IncidenceRecoveryCone.lean blob f3fdd5832553773cfcb2c706204994a12571ebd5 and MixedRankSinkGap.lean prior #47673 blob 2d582c67c03cdd45aa813ac7158e02a30a8e5390. Read latest source manuscript docs/develop/theory/RT_MIXED_RANK_RECIPROCAL_COMPRESSION.md blob 137210f2bb537acdce3e92c03d20c54d20d4ed62 at source dev (#1390 merge 4396ad96…). Its existing arbitrary heterogeneous partition compression is exact when destination ranks are uniform and caps within each group common, with closed binary formula for two groups. Its Section 2 clips reciprocal pairs for a weighted total cost, not our capped-root Markov condition. The new family has three distinct actual cap groups, not compressible to two cap-homogeneous groups. Active main PR search recovery + rank inspected; unrelated mixed-reference cycle elimination exists. No world-priority claim; new project-scoped theorem.
+
+**Theorem 19.1 (Exact reversible Markov root feasibility).**
+
+Assume finite nonempty label set, positive branching n_i≥k>0, all reference ranks saturated. Let N=Σn_i, S=kN, q_i=n_i/N, t>0, cap_i≥0, h_i=t+cap_i/S. An actual effective row B_ij≥0 has destination i, source j, physical cost k n_i B_ij for every pair, and source cap Σ_i k n_i B_ij≤cap_j. Put M=t1 1ᵀ+B. The native IncidenceRecoveryCone rowProbability condition is equivalent to Σ_i p_i/(Mp)_i≤1 for every probability p by weighted Cauchy, since all M entries≥t. Homogeneity extends to any nonzero nonnegative p.
+
+1. Universal lower bound. At fixed q, column budget gives Σ_i q_i M_ij≤h_j. Full pair gate gives (Σ√(q_i p_i))² ≤Σ h_j p_j. Taking unnormalized p_i=q_i/h_i² (or normalizing) yields F=Σq_i/h_i≤1, since LHS F² and RHS F. If h_i(t) strictly increases, there is at most one root F=1; this is a global necessary bound for the shared row, regardless of support.
+
+2. At F=1 set r_i=q_i/h_i and R=Σ q_i/h_i². Then r positive probability. At equality all source budgets must saturate because the tight p*=q_i/(R h_i²) is strictly positive; pairing with q forces equality in the full gate. Equality of weighted Cauchy in the resolvent implies (Mp*)_i = sqrt(p_i*/q_i)*Σ√(p*_j q_j) = 1/(R h_i). Let K_ij=M_ij (h_i/h_j) r_j. Then Σ_j K_ij=1 by the row equality, and Σ_i r_i K_ij=r_j by column equality. Thus K is a nonnegative stochastic matrix with stationary measure r. Conversely any such K gives M_ij=(h_j/h_i)K_ij/r_j with exact weighted column sums h_j. Actual nonnegativity of B is exactly K_ij≥t (h_i/h_j)r_j. Substitute p_i=r_i x_i/h_i (arbitrary x_i≥0, nonzero) into resolvent; numerator/denominator becomes r_i x_i/(Kx)_i, and the gate reduces exactly to Σ_i r_i x_i/(Kx)_i ≤ 1. In fact M is automatically positive when actual floor holds, so no zero denominator on the full nonzero cone.
+
+3. Exact reversible SDP: impose r_i K_ij=r_j K_ji, so K self-adjoint under <u,v>_r=Σ r_i u_i v_i. Then, with positive K from floor, full gate iff K is positive semidefinite in L²(r) (equivalently diag(r)K symmetric PSD).
+Necessity: take x=1+εu with ε sufficiently small; expand weighted ratio through second order. Linear term Σ r_i(u_i−(Ku)_i)=0 by stationarity. Quadratic coefficient Σ r_i[(Ku)_i²−u_i(Ku)_i]≤0 by gate at ε=0 equality. For eigenvectors with real eigenvalue λ this is λ²−λ≤0, hence λ∈[0,1]. 
+Sufficiency: K≥J where J acts as Jx=1Σr_i x_i, the orthogonal projection to constants; because constant eigenvector eigenvalue 1 and remaining eigenvalues nonnegative. For x>0 let D_i=x_i/(Kx)_i and T=D^{1/2}KD^{1/2}. It is self-adjoint in L²(r), positive semidefinite, entrywise nonnegative, and has positive eigenvector v_i=√(x_i(Kx)_i) with Tv=v. For any eigenpair choose a coordinate maximizing |w_i|/v_i; the nonnegative matrix and Tv=v give |λ|≤1, so T≤I. Since T≥D^{1/2}JD^{1/2}, this rank-one operator's nonzero eigenvalue is Σr_i D_i≤1. Boundary x≥0 follows continuity (actual floor). Therefore root feasibility restricted to reversible K is exactly the finite SDP defined by stationary, stochastic, floor and reversible PSD, with no approximation or continuum tests. Outside reversible K the same SDP is sufficient, not asserted necessary; general directed feasibility remains open.
+
+4. Partition certificate inside SDP. For any partition P, define K^P_ij=r_j/r(P_i) if i,j in same block, else 0. Each is orthogonal projection in L²(r) onto block-constant space, nonnegative stochastic and stationary/reversible. Convex mixtures remain PSD and stochastic. Equivalent M^P_ij=(h_j/h_i)/r(P_i) for same block, else 0. Each has Σ_i q_i M^P_ij=h_j. Directly, for a block A with positive p mass, Σ_{i∈A} p_i/(M^Pp)_i=r(A). Sum≤1; for strictly positive p sum=1. By convexity of reciprocal and boundary by continuity any convex mixture whose entries≥t has full gate. Thus finite partition-mixture linear program suffices (arbitrary finite arity, not restricted to binary). The global partition alone gives rank-one M_ij=h_j/h_i; floor iff min h≥t max h. Explicit partition mixtures reach strictly past that failure.
+
+**Theorem 19.2 (Exact literal three-cap global threshold).** Use reference k=1, one common incidence row with branch sizes n=(1,1,3), all saturated, and private unit singleton row counts m=(0,6,3) for sources 1,2,3. This is a literal integer incidence instance in earlier written finite-group/arbitrary joint CPTP reduction used explicitly by §6 theorem 6.1 of this volume (full channel assembly is written prior supplier, not native here). Total physical cap per source 1; each private unit singleton requires physical mass≥1−t by its scalar gate. Thus shared caps C_j(t)=1−m_j(1−t). With S=5, q=(1,1,3)/5, h_1=t+1/5, h_2=(11t−5)/5, h_3=(8t−2)/5. Root t* exactly solves
+1/(5t+1)+1/(11t−5)+3/(8t−2)=1.
+The domain of feasible t requires t≥5/6, and F strictly decreases. Exact interval lo=8763/10000, hi=8764/10000 gives F(lo)=3127684879250/3127290380917>1 and F(hi)=402353875/402369084<1. Root unique by continuity, positive residual caps. Every actual feasible incidence allocation obeys t≥t* by item 1 and the private cap requirements; all support allowed. 
+At t* use 31/32 weight global partition plus 1/32 partition {1,2}|{3}. Let R12=r1+r2; M_ij=(h_j/h_i)(31/32+1/(32 R12)) for i,j∈{1,2}; for one endpoint 3 and other not, M_ij=(31/32)h_j/h_i; M_33=31/32+1/(32r3). To verify floor rigorously, use h_i(lo)≤h_i(t*)≤h_i(hi), R12≤Rmax=200416000/499327859, hence all diagonals≥1>hi. Offdiagonal M_ij lower bounds, in row-major order:
+M12≥34600022387843/38351605760000,
+M13≥194153/215280,
+M21≥8027073932713/6613407334400,
+M23≥194153/185616,
+M31≥1668265/1603584,
+M32≥1438183/1603584.
+Every lower bound strictly exceeds hi by exact integer cross multiplication. Therefore M−t*≥0, each shared column physical sum equals C_j(t*) and each private singleton uses 1−t*. Full gate via item 4, so all source caps and all shared/private gates hold at t*. The exact global incidence loss is t*, not merely a relaxation lower bound. The reciprocal candidate alone fails at this t* since h2/h1≤46404/53815<lo. Thus the new partition-nonbinary solution actually expands beyond reciprocal criterion in a genuine integer global instance. Three distinct cap groups, source caps are functions of t; no two homogeneous cap-type compression asserted. Does not solve arbitrary global RT.
+
+**Example 19.3 (Strict local partition extension).** k=1, n=(1,1,1), q_i=1/3; h=(9/10,11/10,99/97), t=41/50, r=(10/27,10/33,97/297), caps=(6/25,21/25,2919/4850) all in [0,1]. Mix 99/100 global plus 1/100 partition {1,2}|{3}. Exact M =
+[[20097/20000,24563/20000,1089/970],
+ [16443/20000,20097/20000,891/970],
+ [873/1000,1067/1000,99/97]].
+Minimum 16443/20000>41/50; reciprocal ratio 9/11<41/50. Exact BigInt replay checked root, all three physical columns, floor, and all 861 denominator/gate points on p-grid with denominator 40. Integer global instance tested exact root bracket and six interval row bounds, not numerical evidence. Independent review of the exact root, physical column and rational gate calculations passed.
+
+**Theorem 19.4 (Nontrivial entangled-reference instance k=2).**
+
+Strengthen literal global theorem to reference dimension two and heterogeneous actual saturated ranks: shared branches n=(2,2,3), private unit singleton counts m=(0,15,8). All shared branch ranks min(n_i,k)=2; each private rank1 gate still requires mass 1−t. Here S=14, q=(2,2,3)/7, h=(t+1/14,(29t−14)/14,(22t−7)/14). The exact optimal loss is the unique root
+4/(14t+1)+4/(29t−14)+6/(22t−7)=1
+on t≥14/15 (required by 15 private rows); strict monotonicity, root bracket lo=95416/100000, hi=95417/100000. Exact BigInt:
+F(lo)=49666965437500/49666234681557>1,
+F(hi)=98088204248500000/98088297686371447<1.
+Choose 99/100 global plus 1/100 partition {1,2}|{3}; use R12≤973225000/1703874393 and h endpoint bounds to obtain offdiagonal M_ij lower bounds:
+M12≥16755616327724019/17467417969375000,
+M13≥17314506/17947975,
+M21≥676860890259879/639658213906250,
+M23≥34629012/34177325,
+M31≥17768322/17489675,
+M32≥16917417/17489675.
+All strictly exceed hi by exact integer cross products; diagonals≥1. Reciprocal h2/h1≤105161/110448<lo, so reciprocal alone fails. Full private+shared physical incidence optimum and attainment as Theorem 19.2. This is a bona-fide dimension-two quantum reference with heterogeneous branching and three distinct cap classes; no global unrestricted claim, scalar proof written only pending native verification.
+
+**Proposition 19.5 (Directed root Hessian obstruction).**
+
+One might try dropping reversibility and using the second-order condition K* K≤(K+K*)/2 as a full SDP gate; this is FALSE even with positive physical matrix, bounded source caps and three active labels. Set k=1, n=(1,1,1), t=7/10, each cap=9/10; h_i=1, q_i=r_i=1/3, F=1. Let K be the circulant matrix with first row (35,24,41)/100 and subsequent rows (41,35,24)/100 and (24,41,35)/100. K positive doubly stochastic; M=3K has min 18/25>t, B=M−t nonnegative; every column sum B=9/10 exactly. Thus actual local source caps ≤1. At x=1 gate tight. On orthogonal-to-constant vectors K's conjugate eigenvalues have real part 1/40 and squared modulus 223/10000<1/40, so by circulant normality the entire quadratic Hessian condition is PSD and strictly positive on this nonconstant space. But at x=(0,22,28), full gate Σr_i x_i/(Kx)_i=681500/678461>1 (excess 3039/678461); by positivity, nearby interior x also fails. This exact three-label counterexample separates local tight-dual/Hessian feasibility from globally directed gate, showing the reversible qualification cannot merely be deleted. It is a counterexample to this particular natural relaxation, not to the existence of some other exact directed SDP.
+
+Independent proof review passed the full reversible PSD necessity and sufficiency, both literal global incidence instances, 861 independent denominator-40 tests for the rational row, both sets of exact interval lower bounds, and the exact nonreversible circulant counterexample. The quantum realization and arbitrary joint CPTP correspondence are inherited written results, not new native formalization here. Neither the directed general gate nor unrestricted RT is settled.
+
+## 追加锚（本行以下为增补区）
