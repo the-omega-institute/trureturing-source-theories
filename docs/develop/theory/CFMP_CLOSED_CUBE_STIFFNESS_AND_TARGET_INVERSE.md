@@ -475,3 +475,96 @@ All 147708 entry comparisons pass, including panels with zero coordinates. It al
 The sharp scaling exponent and the conservative numerical constants have different meanings: the former is optimal by the explicit degenerating ray, while the latter are merely stated valid constants. The manuscript does not claim an optimal numerical condition bound for a particular cap below three. It also does not claim new general CFMP ordinary existence or first discovery of the dual Jacobian. No assembled Lean proof of these new full analytic inequalities is asserted by this source addition.
 
 ## 追加锚（本行以下为增补区）
+# Exact anisotropic ordinary Gram boxes, opposition budgets and a true-length nonconvexity witness
+
+Append following the closed-cube stiffness source (protected source-theories dev blob c5064d2c5617726e4b9b974455dc51c1fe185768). Scope preregistered to parent before exact enumeration: classify all coordinatewise downward six-cosh boxes starting at 1, then transfer the criterion to literal owner incidence, not claim arbitrary ordinary realization.
+
+## 12. Exact anisotropic box classification
+
+Write the six original true cosh edge coordinates in order (12,13,14,34,24,23). Let G have diagonal 1 and off-diagonal minus these coordinates. Denote Δ=−det G. Fix six independently chosen finite ceilings B_e≥1 and consider the closed rectangle 1≤x_e≤B_e. For each of three opposite pairs define its endpoint excesses u_i=B_e−1 and v_i=B_op(e)−1. The following equivalence and exact minimum hold:
+
+* The whole rectangle has Δ>0 if and only if u_i v_i<4 for each i.
+* If all u_i v_i≤4, the attained exact minimum is
+  min(16, (u_1+2)(v_1+2)(4−u_1v_1), (u_2+2)(v_2+2)(4−u_2v_2), (u_3+2)(v_3+2)(4−u_3v_3)).
+* If any product exceeds 4, the rectangle contains a strictly negative determinant reading Δ<0. If all B_e>1, this strict obstruction also occurs at an all-positive-length point of the rectangle by continuity. Equality cases concern the closed rectangle: when products equal 4, a zero determinant corner is attained; this statement alone does not assert a negative all-positive point.
+
+This is a classification of boxes, not a pointwise necessary condition for arbitrary ordinary tetrahedra.
+
+**Proof.** Put x=(1+a,1+b,1+c,1+d,1+e,1+f) with nonnegative excesses. Let p=(ad,be,cf), S=(a+d,b+e,c+f), and T=abf+ace+bcd+def. Direct expansion of the actual four-by-four determinant gives
+
+Δ = 16 + Σ_i[(8−2p_i)S_i−p_i²] + 4Σ_{i<j} S_iS_j + 2Σ_{i<j}(p_iS_j+p_jS_i+p_ip_j) + 2T.
+
+This is the same original six-coordinate determinant expansion as the private radial algebra in protected trureturing D5/S3/Geometry/Hyperideal/GramDomainContraction.lean (blob 556c9e05214b097c2165c6d36eac20d87f5e9d19); here it is regrouped by opposite pairs rather than powers on a single radial direction. The earlier contraction theorem proves a radial lower bound and contractibility; it is not the present anisotropic rectangle classification. Actual gram supplier OriginalCosineDeterminantInterface.lean blob 5313a9497d36d1cd06d045384b201594656a0f55 uses the same slot order.
+
+Assume p_i≤4 for all i; choose i with maximal p_i. For any nonnegative opposite excesses a,d with product p≤4, S²=(a+d)²≥4p≥p²; since S,p≥0, S≥p. For each j≠i,
+4 S_i S_j ≥4p_i p_j≥p_j².
+Also (8−2p_j)S_j≥0. In the displayed exact expansion use these two adjacent-pair cross terms to cancel the other two negative squares, retaining the other nonnegative terms. It follows that
+Δ≥16+(8−2p_i)S_i−p_i²=(a_i+2)(d_i+2)(4−a_id_i)
+for the chosen opposite pair.
+
+For each isolated pair, the final polynomial D(u,v)=(u+2)(v+2)(4−uv) is separately concave on u,v≥0: the coefficients of u² and v² are respectively −v(v+2), −u(u+2). Thus on 0≤u≤U,0≤v≤V its minimum is attained at one of four endpoints. Values at (0,0),(U,0),(0,V) are 16,16+8U,16+8V; hence its minimum is min(16,D(U,V)). The previous inequality proves the asserted lower bound. The all-ones point attains16; each isolated opposite pair of upper endpoints (other four coordinates 1) attains its claimed D. Necessity in the strict or negative case follows from the same isolated pair corner. All formulas are real polynomial identities and the endpoint minimization is continuous, not a sample-based argument. □
+
+By Luo–Yang arXiv:1404.5365v2 Proposition 4.4 and the original cofactor identities in the preceding sections, when all six lengths are strictly positive this determinant-positive region gives ordinary nondegenerate hyperideal tetrahedra. Indeed all principal 3×3 minors are ≤−4; Δ>0 gives invertibility and the required Lorentzian Gram signature (a principal 3×3 submatrix has inertia (2,1), since it has negative determinant and positive trace, and interlacing plus negative full determinant gives full (3,1)). The normalized complementary cosine identity RS−N²=(x_e²−1)Δ gives strict dihedral angles in (0,π). At zero length the closed analytic continuation of the previous theorem applies instead; zero edges themselves are not ordinary tetrahedra.
+
+The box theorem includes exactly the previous uniform B<3 condition and recovers the previous uniform exact minimum, but permits arbitrary finite large coordinate ceilings when their opposites are correspondingly small. It does not assert first discovery of the length-angle Jacobian or global CFMP existence.
+
+## 13. Quantitative inverse on all strict anisotropic boxes
+
+Let B=max_e B_e and δ be the positive exact minimum in Section 12. The preceding inverse Hessian formula is local at every ordinary point and its continuation through zero works on the new box as well (the actual radicands R,S≥4 and Δ≥δ). The closed length rectangle is convex because the coordinate transformation is increasing: 0≤ell_e≤arcosh B_e. Its interior is dense if all B_e>1; even a zero ceiling face extends by nearby strict-product ceilings. Thus H is symmetric positive semidefinite by continuity from ordinary points; the explicit inverse identity extends continuously there, making H symmetric positive definite.
+
+Each row of sqrt(Δ) H^{-1} satisfies the absolute row sum bound
+C(B)=2B²+2B³+4B(B²−1)+(B²−1)=6B³+3B²−4B−1.
+Therefore the smallest H eigenvalue is at least sqrt(δ)/C(B).
+
+For a companion upper bound use the exact H=diag(d)+diag(t)Kdiag(t) formula from Section 3 with t=sinh ell. By the four-by-four row Hadamard bound sqrt(Δ)≤1+3B²≤4B²; each determinant derivative is a signed sum of two three-by-three cofactors, each ≤6B³ by six Leibniz terms, so absolute derivative ≤12B³. The original selected numerator has absolute value ≤2B²+3B³≤5B³, each selected derivative ≤4B² (selected r derivative is yv+zw−2ro; adjacent derivatives are at most B+B², opposite at most B²−1). Since RS≥16,
+|d_i|≤(5/4)B^6, |K_ij|≤(15/8)B^6/sqrt(δ)+B^4.
+With six coordinates and t_i²≤B² this gives ||H||≤(29/4)B^6+(45/4)B^8/sqrt(δ), and in particular ≤8B^6+12B^8/sqrt(δ). These conservative constants are not claimed optimal.
+
+For a glued finite carrier, apply one local bound per tetrahedron and take minima/maxima; with incidence degree matrix D the pulled-back derivative obeys μD≤DF≤MD. Integrate along the ordinary convex length box to obtain (F(l)−F(m))·(l−m)≥μ||l−m||_D² and ||l−m||_D≤μ^{-1}||F(l)−F(m)||_{D^{-1}}. The same constants transfer to finite covers preserving the local cap recipes. This controls an inverse wherever the box image is reached; it does not establish a proposed cone target lies in that image unless separate inward conditions are proved.
+
+## 14. Literal owner geometry: exact opposition graph constraints
+
+The protected actual 160-tetrahedron carrier uses CFMPMixedSplice.orbitRows, perm, and pairs in D5/S3/Geometry/Hyperideal/CFMPConnectedMixedCapObstruction.lean (blob 131f1d035e49f42c714f49a240193784d2c10c29). In D5/S3/Geometry/Hyperideal/ProjectiveVolume/CFMPSharedLengthImbalance.lean (blob 806ab72106a4a325176625bf3e9087476da23206), ownerFiber reconstructs 960 literal slots: a row (a,b,r) contributes slots 6t+k and 6(80+perm a t)+k for each t in r, where k is the index of (a,b) in [(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)]. OppositeSlot is 5−k. The protected actual_owner_color_types and literal_opposition_spanning_edges certify the corresponding owner colors and spanning trees. This order is the complementary face-pair order, not the fixed order of Section 12; taking local opposites is invariant under that relabeling.
+
+The exact reconstruction has 25 owner fibers, 960 distinct covered slots, and exactly six distinct owner indices per tetrahedron (each owner belongs to a unique face pair). Form an undirected graph on owners, with one weighted edge for each distinct unordered opposition: its weight m_ij counts the literal occurrence in one of 160×3 opposite pairs. The 31 edges and weights are:
+
+| Owner pair | Multiplicity | Owner pair | Multiplicity |
+|---|---:|---|---:|
+|0,20|1|0,21|5|
+|1,20|5|1,21|59|
+|1,22|10|1,23|6|
+|1,24|74|2,15|35|
+|2,16|18|2,17|17|
+|2,18|44|2,19|16|
+|3,15|7|3,16|2|
+|3,17|1|4,18|8|
+|4,19|2|5,18|8|
+|5,19|2|6,11|1|
+|6,12|5|7,11|10|
+|7,12|50|7,13|10|
+|7,14|50|8,11|1|
+|8,12|13|9,13|1|
+|9,14|5|10,13|1|
+|10,14|13|||
+
+The three connected bipartite components have opposite sides {0,1}/{20,…,24}, {2,…,5}/{15,…,19}, {6,…,10}/{11,…,14}, in agreement with the actual supplied spanning trees. Let B_i≥1 be the owner cap and b_i=B_i−1. The global shared-owner downward box is determinant-positive in every cell if and only if the 31 inequalities b_i b_j<4 hold. Sufficiency is Section 12 cellwise. Necessity uses the actual six distinct owners in a cell: select the two offending opposite owner ceilings, set all remaining owners to 1, and the chosen local cell has the isolated-pair value D. When all owner ceilings exceed 1, strict violations yield all-positive nearby failures. When all inequalities hold and all owner lengths are positive, local ordinary tetrahedra have one common true length per owner, so the prescribed paired faces have identical three corresponding lengths and are isometric; the actual face metric transport argument of CFMPPhysicalCarrierTransport.lean (blob 5ebfdae7bc742879c10938c0b4d4f59be1517fa7b) applies. This does not assert an independently new topological quotient assembly or first existence of all-full-turn metrics.
+
+**Sharp number of large owner ceilings.** An independent set in the opposition graph can be given arbitrarily large common ceiling L>3, the other owners any positive excess below min(2,4/(L−1)). Conversely owners with B_i>3 are necessarily independent because their excesses exceed2. The displayed graph admits independent set {6,7,8,9,10,15,16,17,18,19,20,21,22,23,24} of size15. It also has ten disjoint graph edges (0,20),(1,24),(2,17),(3,15),(4,18),(5,19),(6,11),(7,12),(9,13),(10,14), so an independent set has size at most 25−10=15. Thus precisely 15 is the maximum number of simultaneous owner ceilings beyond cosh 3 for these robust downward ordinary boxes, and the largest admissible ceiling itself has no uniform finite bound. This is not a bound on the number of large coordinates in an individual ordinary assignment outside such a box.
+
+**Exact log-cap budget.** When all b_i>0 put z_i=log(b_i/2). The 31 strict constraints are exactly z_i+z_j<0. Sum with multiplicity m_ij; each owner appears in exactly d_i opposite slots, its actual incidence degree, so
+Σ_i d_i z_i = Σ_{ij} m_ij(z_i+z_j)<0
+and ∏_i b_i^{d_i}<2^{960}. This invariant is independent of how anisotropic the original box is. With nonstrict constraints, equality occurs precisely when all edge sums vanish (all multiplicities positive), equivalently z is constant on one side and its negative on the other side of each of the three connected components. Thus the exact closed budget-maximizing boundary family has three real parameters. It is a boundary of the closed Gram-box test; its equality boxes have zero-determinant corners and are not the strictly ordinary analytic boxes.
+
+## 15. Actual nonconvexity in the true length coordinate space
+
+The new robust box region does not exhaust the ordinary pointwise region (for example the ordinary all-equal large regular assignment lies outside it). Moreover even the actual positive shared-owner ordinary domain is not convex in lengths. Consider opposite owners 0 and 20, which co-occur opposite in one cell by Section14. Put low length ell_0=log(9/8), high length ell_1=log(512/9). Let two global assignments respectively raise only owner0 or only owner20 to ell_1, all other owners fixed at ell_0. Their exact raw cosh values are c=145/144 and h=262225/9216. Since (h−1)(c−1)<1<4, and (c−1)²<4, both downward rectangles satisfy the strict criterion; the assignments themselves are strictly positive and ordinary in every cell.
+
+The midpoint in actual true lengths raises both selected owners to (ell_0+ell_1)/2=log8, whose cosh is s=65/16. In their common opposite cell it gives two opposite cosh coordinates s, four adjacent c. On the symmetric/antisymmetric subspaces of the two vertex pairs the Gram decomposes into eigenvalues s+1, s+1, and the two-by-two matrix with diagonal 1−s and offdiagonal −2c. Thus Δ=(s+1)²(4c²−(s−1)²)<0 because s−1=49/16>290/144=2c. This exact rational witness uses only two varying actual owner lengths and does not rely on the nonlinearity of arcosh to infer length nonconvexity from a raw-cosh midpoint. It is compatible with radial contraction of the local raw domain already proved in GramDomainContraction. The global ordinary angle map may still be injective by convex extension theory; the result only obstructs unrestricted straight-segment ordinary inverse arguments.
+
+## 16. Reproducibility and limits
+
+The companion exact replay reconstructs the four face permutation arrays and orbit row list of blob131f1d0… using the actual ownerFiber rule, checks all 960 slots and 480 oppositions, verifies the 31 weighted constraints, exact degree counts, the size-ten matching and size-fifteen independent set. It enumerates 117649 six-edge excess panels on the rational grid {0,1/4,1/2,1,2,4,8} and compares the grouped determinant polynomial to the direct signed 24-term Leibniz expansion (all integers scaled by denominator to the fourth power). For every such six-ceiling profile, it compares the minimum over all 64 corners; all 59319 profiles satisfying nonstrict opposite constraints match the exact formula, and all 58330 violating profiles have negative obstruction corners. The actual true-length midpoint witness is checked directly and symbolically by its block determinant. This finite replay corroborates supporting exact algebra, while the preceding continuous proof, not the grid, establishes the arbitrary-real theorem.
+
+No unrestricted CFMP claim, novel first full-turn existence claim, or fully native assembled Lean analytic theorem is made here. The numerical angle bounds in Section13 are conservative and not sharp. The primary geometric literature and prior repository theorem attribution from Sections1–11 remain applicable.
+
+## 追加锚（本行以下为增补区）
