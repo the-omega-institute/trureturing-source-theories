@@ -1888,4 +1888,82 @@ The middle map is (Norm,ρ), and its kernel equals K∩kerρ=I. Both correction 
 
 Independent nonauthor mathematical audit PASS: balanced actual norm kernels and transfer cokernels, exact cyclic truncated intersection, fixed-presentation perfect balanced linking form, norm and upper evaluation adjoints, inverse different upper perfect form, isotropic gluing and CRT snake sequence. Independent full author replay EXIT0 with identical 6/6/6/24/6/183/549/732/183/183/785 counts. Portable replay available in [experiments PR #4093](https://github.com/the-omega-institute/trureturing-experiments/pull/4093). No presentation-independent ideal-class pairing or actual exceptional WSS prime asserted.
 
+## 32. Exact class-linking Gauss phase and the Jordan defect p-height energy
+
+**Repository-first scope and attribution.** Actual protected source-theories dev inspected e004562877b3db16faf18d18a7b40533c9f3f790, WSS_EXCEPTIONAL_CAYLEY_GLOBAL_HISTOGRAM.md blob 094d27366456ac0c0e389a1e7d7e62349ab0cf32 contains merged §§17–31. Use the fixed actual monogenic class presentation, compatible balanced perfect linking forms and orthogonal norm–transfer gluing of §31, and the exact cumulative Smith loss of §30. The classical quadratic Gauss sum evaluation is due to Gauss, *Summatio quarundarum serierum singularium* (1811); see J. H. Loxton, [On the determination of Gauss sums](https://www.numdam.org/item/SDPP_1976-1977__18_2_A8_0/) (1976–77) for the classical sign and its historical attribution. The evaluation itself is not claimed new. The new project result is the exact upper linking-phase coefficient and parity, the phase recursion under actual class gluing, and a canonical defect-module p-height interpretation of Smith spread. No presentation-independent ideal-class pairing, physical application, or actual WSS-prime existence claim.
+
+### 32.1 Exact quadratic phase reduction of the actual norm–transfer gluing
+
+For an odd-p finite group A with a perfect symmetric bilinear linking form B:A×A→Q_p/Z_p, define q(x)=B(x,x)/2 (division by two is the unique p-primary one), and normalized quadratic Gauss phase
+   Γ(A,B)=|A|^(-1/2) Σ_(x∈A) e(q(x)).
+Here e:Q_p/Z_p→complex p-power roots of unity sends the coset of c/p^k to exp(2π i c/p^k); every p-adic coset has such a rational representative, and this is well defined. The phase is an exact algebraic root-of-unity expression, not a rounded decimal estimate. The bicharacter identity q(x+y)=q(x)+q(y)+B(x,y) and character orthogonality give |Σ e(q(x))|²=|A|: set x=y+z and sum over y, whose character sum vanishes except z=0. Hence Γ has modulus one.
+
+For an isotropic subgroup I (B identically zero on I), p odd ensures q vanishes on I. Summing e(q(x)) over additive cosets of I, only x∈I^⊥ survive by the character sum against I, and each surviving coset contributes |I| times the phase of its quotient representative. Since |A|=|I|²|I^⊥/I|, this proves exactly
+   Γ(A,B)=Γ(I^⊥/I,B_red).
+The induced quotient form is perfect because B is perfect. For an orthogonal direct sum the normalized sums multiply by separating variables.
+
+Use now the actual §31 class linking forms B_n with fixed monogenic presentation. Let p odd, n≥2, h=p^(n−2), N=ph, H=N−h, α=ζ_N−1, O=Z_p[α], ω(T)=(1+T)^h−1, Q(T)=Φ_N(1+T), and actual monic P. The upper class module K≅O/(P(α)) has M=v_α(P(α)), r=min(M,h)=min(λ,h). Here the intersection I between the actual norm kernel and transfer image is isotropic, and §31 proves the exact orthogonal reduction
+ I^⊥/I ≅ (K/I) ⊥ (A_(n−1)/A_(n−1)[p]),
+with respective induced forms B_{K,red} and pB_(n−1) on its quotient. Consequently
+  **Γ(A_n,B_n)=Γ(A_(n−1)/A_(n−1)[p],pB_(n−1)) · Γ(K/I,B_{K,red}).**
+No physical interpretation or independence from the chosen monogenic presentation is assumed. The second factor admits a fully explicit phase coefficient in terms of the actual cyclotomic leading unit, as follows.
+
+### 32.2 Exact cyclotomic upper phase from parity and one leading coefficient
+
+Put m=M−r≥0. If m=0, the reduced upper group is zero and its factor is 1. If m>0, necessarily M>h and r=h, and the upper quotient K/I is O/α^m O. By §31 its reduced pairing is
+  B_{K,red}(u,v)=Tr(c uv) mod Z_p, c=ω(α)^2/(N P(α)).
+The different exponent of O is δ=(n−1)H−h, with v_α(ω(α))=h and v_α(N)=(n−1)H. Hence v_α(c)=−δ−m exactly. The trace dual lattice of O is α^(−δ)O. Consequently for 0≤s≤m, the orthogonal complement of α^s O/α^m O under this form is α^(m−s)O/α^m O: trace integrality against α^sO holds precisely when v_α(cu)+s≥−δ. Therefore α^ceil(m/2)O/α^m is isotropic. If m even, it is its own orthogonal complement, and by isotropic reduction the upper phase is 1.
+
+If m=2s+1 is odd, the reduced quotient of this isotropic subgroup is α^s O/α^(s+1)O≅F_p, with one-dimensional pairing
+ B_red(x,y)=κ xy/p mod Z_p, κ≡p Tr(c α^(m−1)) mod p.
+The value p Tr(c α^(m−1)) is p-integral by the trace ideal and represents a unit modulo p by perfection of the reduced form (the explicit evaluation below also proves it). We use the classical Gauss evaluation for the chosen standard e: putting ε_p=1 when p≡1 mod4 and ε_p=i when p≡3 mod4,
+   **Γ(K/I,B_{K,red})=ε_p ( (κ/2)/p )** in this odd case,
+where the last notation is the Legendre symbol of the F_p unit κ/2. No sign ambiguity is left when using Gauss's normalized root exp(2πi/p).
+
+The new local coefficient identity is
+   **κ≡−α^M/P(α) mod α.**
+Here α^M/P(α) is an actual unit of O; take its residue in F_p. To prove, differentiate ω(T)Q(T)=(1+T)^N−1 at α:
+  ω(α)Q'(α)=N ζ_N^(-1).
+Since m=M−h, this gives
+  c α^(m−1)=ω(α) ζ_N^(-1) α^(m−1)/(P(α)Q'(α))
+           =u/(α Q'(α)),
+  where u=ω(α) ζ_N^(-1) α^m/P(α)∈O^×.
+The derivative Q'(α) generates the different, so Tr(v/Q'(α)) is integral for every v∈O. Write u=u_0+α v for u_0∈Z_p lifting its residue. The partial fraction identity for the monic separable Q yields
+  Tr(1/(α Q'(α)))=−1/Q(0)=−1/p:
+indeed evaluate 1/Q(T)=Σ_(roots β) 1/[Q'(β)(T−β)] at T=0. Therefore p Tr(c α^(m−1))≡−u_0 mod p. Finally ω(α)/α^h≡1 mod α: at each of the n−2 steps from α to (1+α)^h−1 the highest p-th power term is uniquely lowest grade, since all current grades are strictly below h, giving surviving leading coefficient one. Also ζ_N≡1 mod α. Thus the residue of u is exactly α^M/P(α), proving the stated coefficient and its nonzero residue. This is an exact leading arithmetic unit, not a complex analytic L-value evaluation.
+
+Combining, the upper normalized quadratic phase is exactly
+  **1 for M−r even; ε_p·Legendre[−α^M/(2P(α)) mod α] for M−r odd.**
+The formula includes m=0 and the odd case automatically has M>h. It links the parity of the surviving actual norm-kernel length and its local cyclotomic leading coefficient to a finite Gauss phase.
+
+For completeness the lower phase factor is also explicitly computable from the finite linking form. Over an odd-p finite group, a perfect symmetric form can be orthogonally diagonalized into cyclic forms with exponents s_i≥1 and pairing units u_i/p^(s_i). An elementary proof picks an element x of maximal order and a y whose pairing with x has full denominator by perfection. If both self-pairings have smaller denominator, x+y has full self-pairing denominator because 2 is a unit. Thus one obtains a cyclic perfect summand, splits its orthogonal complement, and iterates. This does not depend on a fixed diagonalization for the resulting phase. On A/A[p] with pB, each exponent s_i reduces to s_i−1 with the same unit; omit zero. By the same isotropic parity reduction, its phase is the product of ε_p Legendre(u_i/2) over even s_i≥2. Therefore the class phase recursion requires only the previous finite form's even-exponent discriminant phases and the one explicit upper unit above. We do not claim that Smith exponents alone determine the previous linking units or the full class phase.
+
+### 32.3 Canonical Jordan-defect filtration and exact Smith energy increment
+
+Let A=A_n and D=A_(n−1)⊕U, U=O/(P(α)), with the fixed perfect forms of §31 (use B_U on U). Let F:A→D be the map (Norm,ρ), and G:D→A the map (transfer ι_T, upper-kernel insertion ι_U). They are adjoints by §31. Write I_A=ker F, I_D=ker G, both single F_p[t] truncated Jordan blocks of length r=min(λ,h), with G kernel the anti-diagonal of the intersection I_A: (x,y) in I_D iff ι_T(x)=−ι_U(y). Thus θ:I_D→I_A, (x,y)↦ι_T(x), is an isomorphism of these cyclic F_p[t]-modules. Put C_0=im F⊂D; by perfection and adjointness C_0^⊥=I_D, so D/C_0≅I_D^∨ and is killed by p.
+
+For k≥1 define
+   u_k=dim_Fp(I_A∩p^k A),     v_k=dim_Fp(I_D∩p^k D).
+Then the cumulative min-size gluing loss δ_k of §30 has the exact intrinsic interpretation
+   **δ_k=u_k−v_k.**
+Proof: the exact quotient A→C_0 gives log_p|A/p^k A|=log_p|C_0/p^k C_0|+r−u_k. On the other hand D/C_0 is elementary of rank r, so p^k D⊂C_0 and
+ log_p|D/p^k D|=log_p|C_0/p^k C_0|+r−dim_Fp(p^kD/p^kC_0).
+Multiplication by p^k gives a surjection D/C_0→p^kD/p^kC_0 whose kernel is the image of D[p^k] in D/C_0: if p^k x=p^k c with c∈C_0 then x−c is killed by p^k, and conversely. Under the perfect form D/C_0≅I_D^∨, the annihilator in I_D of the image of D[p^k] is I_D∩(D[p^k])^⊥=I_D∩p^k D. The last equality follows from perfection (p^kD annihilates D[p^k] and the two have the complementary order). Thus the kernel image has dimension r−v_k and p^kD/p^kC_0 dimension v_k. Subtracting the cumulative sizes gives the displayed δ_k. This independently explains the nonnegative integral gluing loss: θ sends I_D∩p^kD into I_A∩p^k A because transfer is linear and sends a p^k-divisible lower coordinate to a p^k-divisible actual element. No claim of the reverse inclusion or of a one-unit pointwise height bound is made.
+
+Moreover v_k is explicitly numerical. Under the anti-diagonal identification, I_D is composed of the p-torsion in A_(n−1) and the annihilator of ω in U. These are each a single cyclic F_p[t] module of length r by §31. In the lower group, the p-torsion lying in p^kA_(n−1) has dimension #{i:s_i>k}, where s_i are its padded Smith exponents. In the upper group I_U=α^(M−r)O/α^M, whose intersection with p^k U has dimension min(r,max(0,M−kH)). Both intersections are submodules over F_p[t]; after identifying the two copies with I_D≅F_p[t]/t^r they are ideals of one truncated polynomial ring, hence linearly nested. Thus
+   **v_k=min(#{i:s_i>k}, max(0,min(r,M−kH))).**
+The other dimension u_k is the intrinsic class-side p-height filtration of the same truncated defect, and the exact residue rank of §30 computes it through δ_k. More explicitly in the notation of §30, the image of Γ_L(k)+Γ_U(k) on the first axis is exactly the kernel residue representing I_A∩p^k A: a snake representative P b of c=ℓ(b) lies in p^k A iff some b' of the same residue has P b'∈p^k R. Splitting the kernel equation P b'+p^k v=0 with v∈R says that the second-coordinate residues match across components, i.e. the difference of component graphs has form (c,0). This gives u_k=dim((Γ_L+Γ_U)∩(C×0)) and agrees with the canonical filtration formula.
+
+Let g be a chosen generator of I_A≅F_p[t]/t^r, and let g_D=θ^(-1)(g). For 0≤j<r define e_A(j)=max{k:t^j g∈p^k A}, e_D(j)=max{k:t^j g_D∈p^kD}. These finite heights exist for nonzero cyclic block elements. The filtrations are F_p[t]-submodules, hence terminal powers of t, so
+ #{j:e_A(j)≥k}=u_k, #{j:e_D(j)≥k}=v_k.
+Each e_A(j)≥e_D(j) by the transfer inclusion above. If y_i are actual padded Smith exponents and x_i the direct-product padded exponents as in §30, their sums agree. The elementary identity for sufficiently large K,
+ Σ_(k=1)^K min(s,k) = K s−s(s−1)/2,
+then proves the exact squared-exponent energy identity
+   **(Σ_i y_i²−Σ_i x_i²)/2 = Σ_(k≥1) δ_k = Σ_(j=0)^(r−1) [e_A(j)−e_D(j)].**
+Thus the precise additional Smith spread is the total additional p-height of a single truncated Jordan defect module under actual norm–transfer gluing. It is an exact nonnegative integer, not a numerical spectral statistic or a claim about prime existence. This strengthens the interpretation of the unit-transfer and one-residue-rank results of §30 without assuming prior homogeneity.
+
+**Exact controls.** Upper quadratic phase replay uses five fixed cyclotomic rings p=3,7,11; 72 synthetic unit/length profiles, 26,262 explicit α-adic quadratic evaluations and exact integer cyclotomic coefficient reductions (33 even, 39 odd), 72 leading-residue and trace-grade comparisons. It verifies the unnormalized exact phase identities without numerical complex exponentials. Separate finite Smith-height replay uses six rings and 456 synthetic nonsingular multiplier profiles with full modular Smith bases, 2,621 actual defect element membership checks in p^k classes and 2,621 direct-side checks, 2,621 gap identities, 456 squared-energy identities, 413 strict height profiles, 1,944 explicit Jordan defect generators/powers, all PASS. This second replay includes the prior §30 controls as a baseline and adds the actual/direct p-height membership and energy checks; prior counts are not a separate new theorem. These are fixed arithmetic models, not actual WSS primes, and no presentation-independent ideal-class linking form or new native theorem is asserted.
+
+Independent nonauthor mathematical audit PASS: isotropic quadratic phase reduction, exact upper inverse-different and partial-fraction leading coefficient/sign, lower even-exponent cyclic phase, adjoint anti-diagonal defect, exact actual/direct height gap and squared Smith energy. Both full exact author replays independently rerun EXIT0 with the stated identical counts. Portable replays available in [experiments PR #4096](https://github.com/the-omega-institute/trureturing-experiments/pull/4096). Classical Gauss attribution retained. No presentation-independent ideal-class pairing or actual exceptional WSS prime asserted.
+
 ## 追加锚（本行以下为增补区）
