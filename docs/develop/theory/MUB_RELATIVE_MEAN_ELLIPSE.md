@@ -211,3 +211,59 @@ Thus S0>=26/3 and ST>=−11/24. BS follows by swapping L,K and coordinates. Sinc
 Exact integer replay: 37,249 scaled axis panels, including 25,808 satisfying the quadratic inequality, passed the completed-square identity and bound. Independent mathematical review against the actual ellipse and full relative mode suppliers passed the proof and relaxed equality. Written proof only; no native validation or unrestricted MUB6 settlement.
 
 ## 追加锚（本行以下为增补区）
+
+## 15. Exact third-phase gap and physical exclusion of simultaneous flips
+
+Library first: this extends §14 of docs/develop/theory/MUB_RELATIVE_MEAN_ELLIPSE.md, source-theories dev blob 4d7caf7fc4e7d966b49087ed8ba9544c3e155e75, merged #1397 at a24aaa1b5c6ef187d3aad8b81ce316e259948b7a. Actual trureturing dev suppliers in D5/S3/Quantum/FourierCircuit/: KramersTwoPhaseGap.lean (92a8e7da82604164f4df81418a96a65bd3a1d27a; merged #47706, one_same, both_flip, ellipse_frame, mean_alpha_eval_any, mean_beta_eval_any, actual_two_mean_phase_gap), KramersPhaseRankCriterion.lean (aaef9d53aa938da5f0456ed816b78500c2c826e7; third_unit_cubic_root), KramersRelativeMeanEllipse.lean (35a96434bd87a3a012604b7d034b262760099e4d; axisL_formula, axisK_formula, axisL_le_sixteen, axisK_le_sixteen, ellipse_orthogonal, covMode_unit, actual_intercept_mean_norm, rawM), KramersFullRelativeModes.lean (38f190ab39b201b4bb1a2c2928d7a7f7195e21f5; gateMeanAlpha, gateMeanBeta, relativeKappa), KramersAffineYObstruction.lean (24700059ea508438b1bb013ebc6c14dee6b2acf5; covariance, actual_mean_covariance, Incident), KramersNearMaximalMean.lean (449e9e57ff61359e87af8d87d78d258f0eeb8cdf; actual_mean_gates). Current source dev and main dev exact blobs checked. Prior §§13–14, main #47706, active Kramers PRs and search for three mean phases contain rank-zero, two-phase handedness and registration results, not the simultaneous-flip or quantitative third residual theorem below. No global priority claim.
+
+### Theorem 15.1 (actual third-phase separation)
+
+For any actual Incident U,V and any distinct unit complex h1,h2 with h1³=h2³=k (not necessarily the designated relativeKappa), assume both actual gateMeanAlpha/Beta evaluate to zero at h1,h2. Put h3=−(h1+h2); this is the unique other unit root of the same cubic. Then precisely the one-axis repeat and complementary one-axis flip geometry survives (at least one of the two alternatives below, never simultaneous repeats or simultaneous flips). In particular, with Rα=gateMeanAlpha.eval h3 and Rβ=gateMeanBeta.eval h3, 
+`max(|Rα|,|Rβ|) ≥ 3(9−√33)/4 > 39/16`.
+Thus at most two unit cubic phases satisfy both mean gates; a third phase cannot satisfy them, even approximately within a two-sided residual tolerance 39/16. This includes the strict chart and does not require either handedness coordinate to be nonzero. The constant is sharp in the freely chosen ellipse/intercept relaxation with physical axis caps. No actual Incident attainment, sufficiency of two mean gates for full Fourier compatibility, or unrestricted MUB6 resolution is asserted.
+
+**Setup.** Let d=covMode U, f=covMode V, X=1+conj(d)f, Y=f−conj(d), L=4|X|², K=4|Y|²; actual axis bounds 0≤L,K≤16. Let a=rawM.re, b=mean(relB), c=rawM.im, e=mean(relD). Actual intercept norm a²+b²+c²+e²=4. Let x_i=2Re(X h_i), y_i=2Re(Y h_i). Exact arbitrary unit phase residuals (means, not squared row norm gates) are (a+x_i)²+b²−6 and (c+y_i)²+e²−6 by the protected previous module. L,K>0 because a zero axis together with a zero gate would force a²+b²=6 or c²+e²=6, contradicting intercept norm. The orthogonal coefficient directions give an invertible map diag(√L,√K) times an orthogonal transformation. The two unit frame directions h3 and (h1−h2)/√3 are real-orthonormal: h3=−(h1+h2), norm h3=1, norm h1−h2=√3, and dot product zero. Consequently
+x1+x2+x3=y1+y2+y3=0;
+3x3²+(x1−x2)²=3L, 3y3²+(y1−y2)²=3K;
+3x3 y3+(x1−x2)(y1−y2)=0;
+x3²/L+y3²/K=1.
+These identities are direct from ellipse_frame and unit phase conic (or the orthonormal frame); the last also follows by squaring the cross equation and substituting the first two squared norms.
+
+Since the first two gates coincide, (x1−x2)(2a−x3)=0, (y1−y2)(2c−y3)=0. For each coordinate, classify as S (repeat) or B (flip). Both S impossible by invertibility and h1≠h2. If a coordinate satisfies both algebraic alternatives, the conclusions of any applicable case remain valid.
+
+**Both flip (BB): exact scalar classification.** Here x3=2a and y3=2c. The first two means yield a+x1=(x1−x2)/2 and c+y1=(y1−y2)/2. Let p=x3²/L, q=y3²/K. Then p+q=1; b²=6−3L(1−p)/4, e²=6−3K(1−q)/4. In particular L(1−p)≤8, K(1−q)≤8. Substitution of a²=Lp/4, c²=Kq/4 into the intercept norm gives
+L(3−4p)+K(3−4q)=32.
+If p≤1/4, then q≥3/4 and K(3−4q)≤0, whereas L(3−4p)=4L(1−p)−L≤32−L<32, contradiction. Similarly q>1/4. Therefore 3−4p and 3−4q are strictly positive (because p,q each less than 3/4) and sum to 2. Since L,K≤16, their weighted sum equals 32 only if L=K=16. Now 16(1−p)≤8 and 16(1−q)≤8 imply p=q=1/2. Hence a²=c²=2 and b=e=0. The third residuals are both precisely 12: in general the BB residuals are Rα=3x3²−3L/4, Rβ=3y3²−3K/4; with x3²=y3²=8 the claim follows. This proves the exact classification of the BB scalar relaxation, not merely the previous bound L+K≥32/3.
+
+**BB actual impossibility, including critical covariance.** From L=K=16 and exact formulas L=8(1+d.re f.re+d.im f.im), K=8(1−d.re f.re+d.im f.im), infer d.im*f.im=1. Both d,f have unit norm, so their imaginary squares are at most 1 and their product squared is 1. Thus each imaginary square is 1 and both real coordinates vanish. Actual covariance U=d.re=0 and covariance V=f.re=0. By actual_mean_covariance, writing m_x=mean incident x and m_y=mean incident y, m_x²+m_y²+2C m_x m_y=C², hence both means of each incident are zero. Protected actual_mean_gates then gives U.t²=U.s²=V.t²=V.s²=1. The actual intercept is rawM=(U.t−iU.s)(V.t+iV.s) plus the product of the conjugated horizontal/vertical incident means, which vanishes. So a=U.t V.t+U.s V.s, a sum of two real numbers each with square 1. Thus a∈{−2,0,2} and a²∈{0,4}, contradicting BB scalar equality a²=2. No noncritical restriction was used. This rules out simultaneous flips in any actual mean-compatible comparison, even for arbitrary common cubic k.
+
+**One repeat and one flip (SB).** Take x1=x2, 2c=y3; by the cross identity and L>0, x3²=L and y3=0, so c=0. Set P=a²+b²=3K/4−2, from e²=6−3K/4 and intercept norm. Also x1²=L/4, x3=−2x1, y1²=3K/4. Hence 8/3≤K≤8. Expanding the first exact zero gate (a+x1)²+b²=6 gives
+Rα=(a+x3)²+b²−6=3L/2+9K/4−24;
+Rβ=e²−6=−3K/4.
+The same case with coordinates swapped is BS.
+
+Define K0=9−√33, L0=16−K0, P0=3K0/4−2, r0=3K0/4. Here 8/3<K0<4, 0<P0<1, 12<L0<16, r0>39/16 because K0>13/4, equivalent to √33<23/4 (square both sides: 33<529/16).
+The exact quadratic identity K0²−18K0+48=0 gives
+(32−3K0−L0)²=4L0(3K0−8).
+Since the left base 32−3K0−L0=16−2K0 is positive, this is equivalent to 2√(P0L0/4)=6−P0−L0/4; the latter right side (8−3K0/4−L0/4) is positive. Thus (√P0+√L0/2)²=6. Set t0=√(L0/(4P0)), then t0>1/2 (indeed L0>12 and P0<1). Suppose r=max(|Rα|,|Rβ|)<r0. From Rβ formula K<K0 and Rα≤r<r0 gives L<16+K0/2−3K/2. Weighted Young yields
+6=P+2a x1+x1² ≤ (1+t0)P+(1+1/t0)L/4
+< (1+t0)(3K/4−2)+(1+1/t0)(16+K0/2−3K/2)/4.
+The last affine expression has positive slope (3/8)(1+2t0−1/t0)>0 since t0>1/2. At K=K0 its value is (1+t0)P0+(1+1/t0)L0/4=(√P0+√L0/2)²=6. Since K<K0, this contradicts 6≤(strictly smaller than 6). Thus r≥r0. The BS argument is identical after interchange of axes.
+
+### Proposition 15.2 (sharpness in the scalar relaxation)
+
+At L0,K0 take x1=x2=√L0/2, x3=−√L0; y1=√(3K0)/2, y2=−y1, y3=0. After division by the ellipse axes these are the equilateral unit triple, so the frame identities hold. Take a=√P0, b=c=0, e=√(6−3K0/4). Their squared norm is P0+6−3K0/4=4. The two alpha mean gates vanish by (√P0+√L0/2)²=6 and the beta gates by construction. Third residuals Rα=3K0/4 and Rβ=−3K0/4, by L0+K0=16. The relaxation axes are themselves admissible from unit modes: d.im*f.im=0, d.re*f.re=(L0−K0)/16∈(0,1), e.g. d=1 and f.re=(L0−K0)/16 with f.im the positive unit-circle completion. However, the intercept was freely chosen and this is **not** an actual physical Incident pair or compatibility claim.
+
+### Exact rational native-friendly lower bound
+
+For direct formalization no radicals are needed. In SB assume both |Rα|, |Rβ|≤39/16; then K≤13/4 and L≤141/8−3K/2. Young with t=8/3 gives
+6 ≤ (11/3)P+(11/32)L
+≤ (11/3)(3K/4−2)+(11/32)(141/8−3K/2)
+≤ (11/3)(7/16)+(11/32)(51/4)=2299/384<6.
+The penultimate bound uses positive K coefficient 143/64. BB gives Rα=Rβ=12 as proved above. Thus the rational strict lower bound follows already in the relaxation, and is native-friendly. (With actual exclusion, BB is absent.)
+
+### Replay and evidence boundary
+
+Exact integer replay over L,K hundredth grid, 1≤100L≤1600 and 267≤100K≤800, checked all 547,970 SB feasible panels against their exact Cauchy inequality (32−3K−L)²≤4L(3K−8), strict rational residual threshold 39/16 by integer comparisons; minimum grid residual 2.445 at L=12.71, K=3.26. Exact BB rational p and K hundredth panels with L calculated by normalized linear identity and b²,e² checked nonnegative, plus the p=3/4 singular case, gave precisely one feasible lattice point p=q=1/2, L=K=16, third residuals 12. Proof is analytic and does not depend on finite replay. Exact theorem and sharpness above are written mathematics (no native claim for sharp radicals). Lean candidate is separately provided for independent compilation. No unrestricted MUB6 settlement.
+
+## 追加锚（本行以下为增补区）
