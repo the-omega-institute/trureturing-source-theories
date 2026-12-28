@@ -1,4 +1,4 @@
-# RT: arbitrary diagonal-scaled signed rank-one geometric mean excludes four-label CP-rank gaps
+# RT: arbitrary diagonal-scaled signed rank-one geometric mean excludes four-label CP-rank gaps (corrected route conversion)
 
 Dec 29, 2026. Follow-up of uniform signed physical-lock theorem #1516, common-gauge/Horn theorem #1514, and physical low-rank tests #1502/#1508. This time the signed magnitudes are arbitrary positive reals, not uniform. In any actual finite integer incidence optimum whose four-label geometric-mean gate slack is rank-one signed PSD, the ordinary completely-positive Gram moment L has unrestricted CP-rank equal to ordinary rank. No common contact gauge or symmetry of M assumed. This does not bound the physical tight-contact count by rank, nor cover higher arity or arbitrary copositive slack.
 
@@ -13,7 +13,7 @@ There are no omitted offdiagonal conditions. The removed rank-one vector F_{:,i}
 
 An entirely intrinsic sufficient condition is ab≥cd: if all four pivot inequalities fail strictly, their product gives
  e² f² c² d² > a² b² F11 F22 F33 F44 ≥ a² b² e² f²,
-where the last inequality is PSD Cauchy on pairs 12,34. Strict failures imply e,f,c,d>0, so cancellation gives cd>ab. Thus ab≥cd ensures a pivot. The physical theorem below does not rely on this sufficient condition (indeed generic upper routed moments can have ab<cd).
+where the last inequality is PSD Cauchy on pairs 12,34. Strict failures imply e,f,c,d>0, so cancellation gives cd>ab. Thus ab≥cd ensures a pivot. The corrected physical theorem in §4 uses this sufficient condition directly, with strict ab>cd.
 
 For completeness, an entrywise nonnegative PSD matrix of order≤3 has cp-rank=rank. If any diagonal vanishes delete its zero row/column. At order3 and positive diagonals, at least one Schur pivot has nonnegative residual offdiagonal: all three strict failures would give F12 F13 F23>F11 F22 F33 after multiplication and cancellation, contradicting the product of the three PSD Cauchy inequalities. Then apply the rank-two Gram argument. Nonnegative row duplication and positive diagonal scaling preserve both ordinary rank and CP-rank (principal restriction and nonnegative factor lift), as does deleting a row known to be a fixed nonnegative linear combination of retained Gram rows.
 
@@ -37,48 +37,29 @@ Apply this to each of the two same-sign pairs. Each must have an opposite label 
  t C13=C12 C23,   t C24=C23 C34.
 The cross pair 14 may be active upper or inactive (in which case C14=t); it cannot point backward because of strict W. There is no assumption that all six pairs are active. The compatibility also implies 1/p1+p3=1/p4+p2 by equating the two formulas for t and cancelling C23>0, expanding and dividing by p1 p4>0. No need to solve this relation.
 
-## 4. Physical pivot test and exact deficient-middle cap obstruction
+## 4. Corrected physical pivot proof: exact moment conversion
 
-Let F=diag(p_i) L diag(p_i), so F has the square kernel in §1. Set U_i=p_i n_i, V_i=p_i π_i, W_i=V_i/U_i, d_i=q_i/k. Then
+**Erratum to the initial #1519 version.** The conversion from an active upper route to its symmetric Gram moment was printed inverted in this section and in the original parameter replay. In fact the mismatch identity in §2 gives N_ij=(Cij/Mij)Lij, so on active i<j, Mij=Cij²/t implies Lij=(Cij/t)N_ij. The earlier t/Cij conversion and the deficient-middle cap derivation based on it are withdrawn, as are the corresponding original parameter-control counts. The theorem follows from the corrected, simpler proof below; §§1–3 and §7 do not depend on the inverted formula.
+
+Let F=diag(p_i) L diag(p_i), with square kernel from §1, and U_i=p_i n_i, V_i=p_i π_i, d_i=q_i/k. Then
  Fii=k d_i U_i V_i;
- Fij=k t U_i V_j/Cij on active upper i<j;
- F14≤k t U1 V4/C14 (valid also if both floor).
-The five active moments are strictly positive. The middle pivot ratios are exactly
- (F13 F22)/(F12 F23)=d2 C12 C23/(t C13)=d2,
- (F24 F33)/(F23 F34)=d3 C23 C34/(t C24)=d3.
-If either middle label is full reference rank, d2=1 or d3=1, its pivot works. Suppose BOTH are deficient, n2,n3<k; hence integer k≥2 and 1≤n2,n3≤k−1.
+ Fij=k (Cij/t) U_i V_j on active upper i<j.
+On the optional cross 14, F14≤k(C14/t)U1 V4: if active, this is equality; if both floor, C14=t, L14=N14 and the route domination is precisely the stated upper bound. This case includes a possibly zero F14.
 
-Assume for contradiction that the endpoint pivots 1 and 4 also fail. Using upper bound F14 (which need not be active), the failures imply
- d1 W1/W2 < t C24/(C12 C14),
- d4 W3/W4 < t C13/(C34 C14).
-PSD Cauchy on active pairs 12,34 gives
- d1 d2 W1/W2 ≥ t²/C12²,
- d3 d4 W3/W4 ≥ t²/C34².
-Combine to force d2>t C14/(C12 C24), d3>t C14/(C34 C13). Write α=C13 C24/(C14 C23). Multiplying and substituting the two triple equations gives strict
- d2 d3 > (C14 C23/(C13 C24))² = α^(−2),
- i.e. d2 d3 α²>1.
-
-But same-sign active route i→j has B_ij=Cij²/t−t>1/t−t. Its actual cost k n_i≥1 and cap γ_j≤1 imply t>1/2 (for t≤1/2 the indicated route alone exceeds 1). For Aij=Cij/t we have A14≥1 and A23>1, so α=A13 A24/(A14 A23), and
- α²<A13² A24².
-Actual caps on active 1→3 and 2→4 separately give
- k n1 t(A13²−1)≤γ3≤1,    k n2 t(A24²−1)≤γ4≤1.
-Thus α² < (1+2/(k n1))(1+2/(k n2)) ≤(1+2/k)(1+2/(k n2)).
-Since d2d3=n2 n3/k², multiplication yields
- d2d3 α² < (n3/k²)(1+2/k)(n2+2/k)
- ≤ ((k−1)²/k²)(1+2/k)(1+2/[k(k−1)]) ≤1.
-The last inequality is exact for every integer k≥2 (including equality in the relaxed scalar bound at k=2); subtracting the product from 1 gives (k−2)²/k⁴. All preceding strict inequalities remain strict at k=2. This contradicts d2d3 α²>1. Therefore at least one endpoint pivot works whenever both middle labels deficient. This completes the arbitrary nonuniform signed rank-one four-label CP-rank equality proof.
+The five active moments are strictly positive. With a=F13,b=F24,c=F14,d=F23,e=F12,f=F34 from §1,
+ ab=k² U1 U2 V3 V4 (C13 C24/t²),
+ cd≤k² U1 U2 V3 V4 (C14 C23/t²).
+As 13 and 24 are same-sign pairs, C13,C24>1; 14 and 23 are opposite-sign pairs, C14,C23<1 and both positive. Therefore ab>cd (even when c=0). This is the exact intrinsic sufficient condition already proved in §1, so at least one Schur pivot is nonnegative and cp-rank(F)=rank(F). Positive diagonal scaling transfers to L. No assumptions on which Schmidt ranks are deficient and no deficient-middle cap inequality is needed. For completeness the two middle-pivot ratios remain d2 and d3 by the compulsory triple identities, but the intrinsic product argument covers all rank cases at once. This corrects the route orientation error while preserving the theorem with a shorter argument, independently reviewed before reissue.
 
 ## 5. Scope and meaning
 
-This settles the minimal K2,2 square-kernel CP-gap candidate for arbitrary diagonal scaling *within actual physical integer incidence constraints*. It is stronger than the uniform no-lock impossibility: for nonuniform scales, we do not assert a lock exists, only a CP factorization using ordinary rank many columns. It neither implies those replacement columns are true tight contacts nor rules out constrained contact counts greater than rank. No result is claimed for rank-zero C−J, ambient arity≥5, other geometric-mean slacks or unrestricted RT. Existing uniform locked and partial-price examples in #1516 remain valid; any nonuniform locked example must likewise be handled separately, not inferred from the theorem. Exact replay and independent proof audit requested.
+This settles the minimal K2,2 square-kernel CP-gap candidate for arbitrary diagonal scaling *within actual physical active-route and price calibration constraints*. It is stronger than the uniform no-lock impossibility: for nonuniform scales, we do not assert a lock exists, only a CP factorization using ordinary rank many columns. It neither implies those replacement columns are true tight contacts nor rules out constrained contact counts greater than rank. No result is claimed for rank-zero C−J, ambient arity≥5, other geometric-mean slacks or unrestricted RT. Existing uniform locked and partial-price examples in #1516 remain valid; any nonuniform locked example must likewise be handled separately, not inferred from the theorem. Exact replay and independent proof audit requested.
 
 ## 6. Exact replay and source audit
 
 Library-first inspection used protected trureturing dev 0a212d453763a5fb10767403967367fe35e8e9ec, Blueprint/D5/S3/Quantum/Recovery/Projection/IncidenceRecoveryCone.md (blob 851b37255ec4860dd8e345f4ea947db6a25d9854) and PPTIncidenceDual.md (blob 693012ae6e3f7c64035eb86751634c4aeae5734c), including the actual row quartic/physical allocation dual interfaces. Prior #1516 source blob 4a59039a564b4c535812a8deeae2eea6e5a0569c is present on source-theories dev; #1514 blob e4c5236f5c5d7eebcba1b0dde0a57bec7228eea0 likewise. The new complete CP factor theorem is mathematical, not yet Lean-certified.
 
-Author exact replay confirms 3,962 square-kernel matrices, 15,848 pivot equivalences and rank drops, 259 intrinsic sufficient-condition instances, and 82 no-pivot bare mathematical matrices. In particular the four cross-pair indicator columns give rank3 and CP-rank4 in the uncalibrated square moment: both same-side entries vanish, so each nonnegative factor covers at most one cross edge, requiring at least four, and four given factors suffice. This verifies that the physical result is not merely an abstract rank3 CP fact.
-
-The deficient-cap bound was replayed on 374,250 integer controls, and the physical algebra on 10,601 compatible parameter panels (2,400 explicitly separate formal-floor algebra controls, not asserted geometric or actual optima). All 10,601 passed the two necessary pair-Cauchy inequalities by construction; 5,240 passed the two selected route cap tests, 6,053 were both-middle-deficient. Sixteen candidate parameter panels with failed endpoint pivots necessarily failed the cap tests, confirming nonvacuity of that implication. No candidate parameter matrix was asserted to be a whole actual PSD optimization law. Separate exact actual examples: 96 full-positive nonuniform locked and 40 partial-support rank-one optima, 2,176 routes, 544 caps, all exact dual equalities and square mismatch checks. For instance w=(1,−2,4,−3)/1000, n_i=k=π_i=1, t=1−32/10^6, M=C, x=y=ones gives a full-positive exact locked optimum, every route active, cap 4(1−t)=128/10^6 per source. All tests PASS. Independent mathematical proof audit and final full exact replay PASS, including the literal nonuniform locked example and the distinction between formal-floor panels and actual physical networks.
+The square-kernel controls and bare square without physical calibration remain valid. The original parameter panel using inverted route moment factors is withdrawn and replaced by the corrected replay: exact Fij=k(Cij/t)U_iV_j, and N reconstruction via Cij/Mij. It verifies active route equality, optional-floor domination, strict ab>cd for both cases, middle ratios, and actual nonuniform locked/partial-price examples. These parameter matrices are algebraic controls, not claimed actual optimized laws. Refreshed author and independent complete replay PASS: 3,962 square kernels and 15,848 pivot/rank checks; 10,973 corrected parameter panels (8,573 literal geometric, 2,400 separate formal-floor controls, 32 zero optional moments), 131,676 exact route conversion/price checks and 10,973 strict product inequalities; 90 actual full-positive nonuniform locked and 40 partial-support optima, 2,080 route checks, 520 caps. The separate literal nonuniform locked example w=(1,−2,4,−3)/1000, n_i=k=π_i=1, t=1−32/10^6, M=C and x=y=ones remains valid: its common support balance is exact and each cap is 128/10^6. The six-label controls use only compatibility of gains and remain valid.
 
 ## 7. Arbitrary-arity no-lock obstruction for at least six positive prices
 
@@ -90,4 +71,4 @@ All products of opposite-sign magnitudes are strictly below 1 since Cij=1−p_i 
 
 In the cases (e=c,f=d), (e=c,b=d), and (a=c,b=d), respectively the third, second, or first displayed equations give x+1/x=y+1/y for consecutive opposite magnitudes x,y (c,d or b,c). Since xy<1, the factorization (x−y)(1−1/(xy))=0 forces x=y. Substitution in the other two equations then makes all six equal. In the remaining case a=c,f=d, the first and third equations give b=1/c+c−1/d and e=1/d+d−1/c. The middle gives (e−b)/(be)=c−d, while direct subtraction gives e−b=(c−d)(2/(cd)−1). If c≠d, cancellation implies be=2/(cd)−1>1, impossible because positions 2,5 have opposite signs and be<1. If c=d, again b=e=c and all six equal. Thus every six-consecutive block has one common magnitude. For m≥6, sliding the block and using its five-label overlap makes all m magnitudes equal. For this uniform slack the actual integer-cap no-lock impossibility is already proved in #1516 (the two-sign same-magnitude uniform a=p², necessarily 0<a<1 by opposite C≥t). This contradicts our no-lock hypothesis. Consequently any such actual row with at least six positively priced nonzero-magnitude labels (and no other positive-priced zero-magnitude label) MUST have a bidirectionally active pair. In fact the six-block equality is an algebraic consequence of gain/contact/price compatibility alone before integer caps are applied. Larger-arity locks compress a pair but do not force CP-rank equality when the reduced order exceeds four. The five-label no-lock case remains open here, as do positive-priced zero-magnitude extensions.
 
-Independent §7 mathematics and final full exact replay PASS: 21,127 positive six-label consecutive-compatible panels, 29 long-pair-compatible panels all uniform (29 instances of each of the four branch implications), and 3,192 exact remaining-corner identities. The previous proof and replay receipts remain unchanged.
+Independent §7 mathematics and final full exact replay PASS: 21,127 positive six-label consecutive-compatible panels, 29 long-pair-compatible panels all uniform (29 instances of each of the four branch implications), and 3,192 exact remaining-corner identities. The §1 square-kernel and §7 compatibility receipts remain valid; the superseded route-dependent §4 proof and its parameter receipts are explicitly withdrawn.
