@@ -667,3 +667,83 @@ An earlier, slower checker without the direct cubic inverse independently closed
 
 
 Independent nonauthor audit PASS: actual Incident sign and quaternion symmetry reduction, principal cubic inversion with integer monotonic comparisons, the E=0 fallback and all necessary gate bounds. Independently rebuilt and replayed the complete (+,+,-) branch, 1,332,107 nodes exactly matching the author, zero unresolved; 100,000 exact rational principal cubic controls and seven endpoint checks pass. The other seven complete branch results are author-checked exact certificates, not independently rerun in full. Scope is the actual literal Incident comparison chart, not an upstream completeness theorem for all MUB6 quartets.
+## 追加锚（本行以下为增补区）
+
+## 20. Shared normal implies literal Incident: complete upstream chart attachment
+
+Author contribution: Alexa, MUB research line, 29 December 2026.
+
+This append continues the full literal chart exclusion merged in [source #1433](https://github.com/the-omega-institute/trureturing-source-theories/pull/1433) and its exact [experiment certificate #4034](https://github.com/the-omega-institute/trureturing-experiments/blob/3e85963efcf2383adfc36bbdbef5b43e707ada41/experiments/mub-incident-chart-interval/README.md). The prior native chart normalization is tracked separately in [trureturing #47832](https://github.com/the-omega-institute/trureturing/pull/47832). The new shared-normal analytic attachment has a separate native candidate; the computer-assisted contradiction itself is not claimed as a single kernel theorem.
+
+**Theorem 20.1 (shared-normal bridge).** Take any three literal unit-quaternion row arrays U,V,W with W_i=star(U_i)V_i, expressed in the actual complex physical ray splitting at each vertex. Assume all three arrays satisfy the actual two separate complex Fourier flatness conditions (each normalized Fourier magnitude squared =1/6). For each incident edge let a and b be unit complex directions of its alpha and beta affine profile lines. If the two left direction products a_U b_U and a_V b_V determine the same unoriented real line in C, the pair is impossible by the full literal Incident comparison exclusion, §19. In particular, whenever incident row triples have affine span dimension two, this is exactly the coincidence of their left affine normal axes. Rebase at any common vertex (conjugating reversed relative edges), so every common-Fourier quaternionic relative triangle with even one shared-normal vertex is excluded, regardless of the ranks at the other two vertices, affine offsets, criticality, same phase multiset, or any equality of means. No additional all-distinct Born-profile assumption is needed for the direction-product formulation itself. It does not assert that arbitrary dimension-six MUB quartets descend to the common-Fourier quaternionic packet chart, and does not settle the remaining all-three-independent-normal branch.
+
+This strengthens and composes the earlier protected #47277 comment 8090214672 (exactly-two strict intermediate chart gauge) with the just-completed §19 literal Incident certificate. It also explains why the shared-normal attachment does not need the older special affine-circle offsets or pole-case assumptions. Latest protected dev inspected 2267af177a939fb774776d9d1fcd1ada95055320; no competing MUB shared-normal open PR found. Actual library objects KramersAffineYObstruction.flatPair/Incident/relative, KramersFullRelativeModes.flatPair_gate_iff, and KramersIntervalChartNormalization.Compatible are the native interfaces.
+
+**Proof.** In physical quaternion notation q=α+βJ for α,β∈C, Jz=conj(z)J. Actual full Fourier flatness of the physical pair means for each component z_i=x_i+i y_i that both nonzero Fourier magnitudes agree and all three normalized magnitudes squared equal 1/6. Equality of the two nonzero magnitudes is equivalent to zero oriented area of the centered real coordinate sequences (actual flatPair_line); hence the three complex points are on an affine real line. The centered energy is strictly positive by actual flatPair_gate_iff, so the points are not all equal. Choose a unit complex direction a for alpha and b for beta; each is unique up to sign. Thus every alpha difference has form a times real, every beta difference b times real.
+
+If the three quaternion rows are distinct, their affine difference plane is two-dimensional, because an affine real line meets a sphere in at most two points. This plane is exactly span_R(a,bJ), where a and bJ are orthogonal unit quaternions. The left affine normal axis is the real line through bJ star(a)=baJ: this unit imaginary quaternion sends a to bJ and bJ to −a by left multiplication. The right affine normal is the line through star(a)bJ=conj(a)bJ. Therefore shared left normal precisely says a_U b_U=±a_V b_V. If quaternion rows repeat, the product direction still has a well-defined unoriented line from the two nonconstant component lines even if the affine plane is one-dimensional; the subsequent proof uses only this common-product condition.
+
+For any unit complex phases l,r, replace quaternion rows by l q r. Their two physical components transform as α→l α r and β→l β conj r, each just a constant unit complex phase. Thus all their literal physical Fourier magnitudes are unchanged, and row unit norm remains unchanged. Apply the same left l to U,V and separate right phases r_U,r_V; then W transforms as star(r_U) W r_V, again preserving its two physical Fourier-flat components and the exact product relation. No artificial independent incident phase change or hidden constraint is introduced.
+
+Now choose unit l with l² a_U b_U=i (every unit complex number has a unit square root), and take r_U=conj(l a_U), r_V=conj(l a_V). The transformed alpha directions are exactly 1 for both arrays; the transformed beta directions are l² a_U b_U=i and l² a_V b_V=±i. Consequently each alpha profile has constant imaginary component, each beta profile has constant real component, simultaneously for both incidents. Their rows therefore admit the literal form (x_i,-t,s,y_i) without any offset or noncritical assumption.
+
+Scale each normalized physical incident row by sqrt(6): unit rows become squared row norm six and each physical normalized Fourier magnitude squared becomes one. Their exact relative product scales by six, so its two component Fourier magnitude squares become 36/6=6. Hence these arrays are exactly two actual KramersAffineYObstruction.Incident objects satisfying KramersIntervalChartNormalization.Compatible, contrary to §19. This last step uses the full exact computer-assisted chart exclusion, not only the prior phase-multiplicity theorem. ∎
+
+Rebasing to a different vertex reverses some edges by quaternion star; star(α+βJ)=conj α−βJ, so both full physical Fourier amplitudes are preserved (complex conjugation exchanges characters), and the row relation is retained. Thus, after rebase, all cases with a rank-one shared pair of normal axes at any vertex descend to this contradiction. In the all-distinct nondegenerate normal-axis classification, the only remaining relative shape stratum is all three vertices rank two. This scope conclusion is internal to the actual common-Fourier quaternionic chart and does not claim unrestricted MUB6. Cárdenes Wuttig and Tindall arXiv:2611.06917 and Jaming et al. arXiv:0902.0882 are separate prior literature; no global priority claim.
+
+## 20.2. Remaining independent-normal chart has one exact linear twist
+
+The shared-normal bridge has an exact converse normal form for arbitrary physical relative row triples, without assuming common left normals. This gives a finite phase elimination criterion for each shape, not a claim that the remaining all-three-independent-normal shape locus is empty.
+
+Let U,V,W=star(U)V be the scaled actual physical row arrays as in §20.1. Full incident flatness gives unit alpha and beta line directions a,b for U and c,d for V. Choose common left phase l with l²ab=i and independent right phases r_U=conj(l a), r_V=conj(l c). Now U is a literal Incident, and V has alpha direction real and beta direction iη, where
+η=(cd)/(ab)=(cd)conj(ab), |η|=1.
+Signs of direction representatives may change η to −η, harmless. Multiplying the transformed V beta component by conj η (without changing its alpha) gives an independent literal Incident V0 with the same row norms and physical incident flatness. This independent beta dephasing is only a parameterization of V, not a relative-compatibility symmetry: the original relative product must retain η. Write literal U components α_i=x_i−it, β_i=s+i y_i, and literal V0 components γ_i=z_i−iv, δ_i=u+i w_i. Then V=(γ,ηδ). The decomposed relative quaternion product is
+Wα_i=P_i+conj(η)Q_i,
+Wβ_i=ηR_i+S_i,
+P_i=conj(α_i)γ_i, Q_i=β_i conj(δ_i),
+R_i=conj(α_i)δ_i, S_i=−β_i conj(γ_i).
+These are actual pointwise row products, not arbitrary comparison amplitudes.
+
+Take normalized complex Fourier coefficient at each of the three characters j of length 3; denote the results P_j,Q_j,R_j,S_j. Actual full relative Fourier mass requires the six squares
+|P_j+conjη Q_j|²=6, |ηR_j+S_j|²=6.
+Writing η=X+iY, these are SIX REAL AFFINE equations
+c_i+A_i X+B_i Y=0, i=1,...,6,
+where for alpha rows c=|P|²+|Q|²−6, A=2Re(P conj Q), B=−2Im(P conj Q); beta rows use c=|R|²+|S|²−6, A=2Re(R conj S), B=−2Im(R conj S). Thus no continuous twist search or twist radical is necessary.
+
+**Theorem (exact twist elimination at fixed actual incident row shapes).** For the six-by-two real coefficient matrix N, a full comparison twist exists iff:
+- If rank N=2, take any pair of rows i,j with Δ=A_i B_j−A_j B_i≠0. Set X*=B_i c_j−B_j c_i, Y*=A_j c_i−A_i c_j. Require X*²+Y*²=Δ² and every c_kΔ+A_k X*+B_kY*=0. These are exact polynomial equalities; η=(X*+iY*)/Δ is the unique candidate.
+- If rank N=1, take a nonzero row. Require the three-column augmented matrix to have rank one (all its 2-by-2 minors vanish) and c_i²≤A_i²+B_i². These conditions are necessary and sufficient for the unique affine line to intersect the unit circle; there are at most two candidate twists.
+- If rank N=0, all c_i must vanish. This cannot occur for actual Incidents: if all coefficients and constants vanished, η=1 would satisfy all six full relative Fourier gates, contrary to §19. Thus rank zero is impossible for a compatible pair.
+
+In particular every fixed actual ordered pair of Incident arrays admits at most two full twists, and generically at most one. Neither η=1 nor η=−1 is compatible (both give a literal Incident on each side). This yields a completely exact finite test for the remaining specified relative chart. At any fixed shape, no need to search the continuous physical twist. It is not yet an existence obstruction on all shapes.
+
+### 20.3. Literal coefficient formulas in the physical Fourier shape variables
+
+Use the actual normalized real modes p,q=p d,r=p h,l=p h f and λ=conj(p)^3 as in §6, with covariance modes d=C+iS, f=E+iT, physical comparison h=conj p r. The letters a,b,c,e denote actual means of x,y,z,w. For each product pair the zero-frequency coefficients are exactly
+P0=(ac+tv+2Re h)+i(tc−va),
+Q0=(be+su+2Re(conj d h f))+i(ub−se),
+R0=ua−te+i(ae+tu+2Re(hf)),
+S0=−sc+vb−i(bc+sv+2Re(conj d h)).
+For the nonzero character, divide both real-coordinate profiles by the common unit first mode p. Their normalized coefficients are
+P_r=c+a h+λ conj h, P_i=t h−v,
+Q_r=e d+b h f+λ conj h conj d conj f, Q_i=u d−s h f,
+R_r=u−t h f, R_i=e+a h f+λ conj h conj f,
+S_r=−s h+v d, S_i=−c d−b h−λ conj h conj d.
+Then P_+=P_r+i P_i and P_−=conj(P_r)+i conj(P_i), and analogously Q,R,S. The negative character is divided by conj p, again a common unit, so all mass and cross coefficients in the twist equations are unchanged. These identities follow directly by expanding
+P=(xz+tv)+i(tz−vx), Q=(yw+su)+i(uy−sw),
+R=(ux−tw)+i(xw+tu), S=(−sz+vy)−i(yz+sv),
+using the actual cyclic length-three product Fourier harmonic mode(xz)=a r+c p+conj(p r). No phase orientation or sign approximation is used. If C≠0, λ=−d(a+b d)/C as protected supplier; if both C,E≠0, h³=λ conj(λ_V) supplies the three actual comparison choices. At C=0 retain literal p and λ instead of dividing by zero.
+
+These formulas give a four-mean-phase shape chart plus at most two exact twist completions at each ordered physical pair; nonzero covariance determines the relative cubic. For an interval solver, every pair of affine rows i,j necessarily satisfies X*²+Y*²=Δ² and every augmented determinant c_kΔ+A_kX*+B_kY*=0 even when Δ=0, so these can reject intervals without any singular division.
+
+### 20.4. Uniform separation from every shared-normal boundary
+
+Actual Incident row arrays form a compact set: they are a closed finite-dimensional subset of bounded row coordinates (each row squared norm six, exact polynomial Fourier equalities). The unit twist circle is compact. The six full relative Fourier residuals above are continuous in all row coordinates and η. By §19, the simultaneous zero set on η=±1 is empty. Consequently there exists a uniform positive separation: no full compatible configuration can have η arbitrarily close to either +1 or −1, even allowing all Incident shapes, zero covariance and offset endpoints to vary. Otherwise a convergent subsequence would give a literal Incident-compatible pair at the forbidden shared-normal endpoint. Equivalently one may minimize the continuous sum of squares of the six gate residuals over the compact actual Incident pair domain at each endpoint, obtaining a strictly positive minimum, and use uniform continuity in η.
+
+Rebase at each of the three vertices to conclude every putative full common-Fourier quaternionic relative triangle has its two nonconstant projected-normal lines uniformly separated at all three vertices, not merely algebraically distinct. In the distinct-row normal-plane stratum this is uniform positive unoriented angular separation from rank-one normal spans. We do not give a numerical radius here because the prior certificate tests exact equalities only. The arbitrary-twist extension needs a separate proof for the both-small-covariance regime; the covariance floor used by the shared-normal §19 checker does not automatically apply at η≠±1.
+
+### 20.5. Exact controls and independent review
+
+Independent mathematical review of §20.1 passed: nonconstant projected affine directions, left normal product characterization, common left and independent right physical rephasings, preserved relative quaternion row product, exact scaling and reversed-edge rebase. A separate nonauthor review of §20.2–20.4 also passed: literal quaternion product and Fourier coefficient signs, affine mass equations, Cramer/rank-one line-circle test and rank-zero boundary contradiction, and compact uniform separation. Author exact replay in the rational multiquadratic field Q(sqrt(3),i) passed 900 panels, including 400 actual literal Incident pairs, 10,800 Fourier product coefficient identities, 10,800 twisted direct Fourier and norm identities, and 2,700 quaternion relative rephasing identities. These are controls of the analytic identities, not a numerical feasibility scan. No arbitrary-twist covering result is claimed. The actual native shared-normal attachment supplies the gauge reduction to two Compatible Incidents; the external interval certificate settles that literal chart. The independent cyclic-convolution replay also passed 1,000 exact rational unit-mode panels and 18,000 literal harmonic and affine mass equalities. The remaining all-three-independent-normal shapes and arbitrary-quartet physical lift are separate outstanding problems.
+
+## 追加锚（本行以下为增补区）
