@@ -425,3 +425,148 @@ Exact native supplier KramersCriticalPhaseUniqueness.lean latest protected dev b
 Independent proof audit PASS, actual supplier blobs verified: physical cubic half-angle, common harmonic, both strict sign cases, exact axis-cap factor, and right-unit K rotation. For each supplied unit h, the transformed X'h'=-Yh and Y'h'=Xh identically; the raw intercepts transform as (-F0,D0,-B0,A0), so gates swap for every physical root, not just a sampled one. 39,204 rational tangent identities and 38,102 reciprocal simplifications independently passed. No unrestricted MUB6 statement.
 
 ## 追加锚（本行以下为增补区）
+
+
+## 18. Full nonconstant gates eliminate the strict non-diagonal two-phase chart
+
+Library-first source dev: MUB_RELATIVE_MEAN_ELLIPSE.md blob 8e56259776f1baf0de7990a0f1ea8aca5e8f7bda (includes §17.2 and independent review). Current protected native KramersTwoPhysicalPhaseRigidity.lean blob 9b101a54b02fc75a708cf899562a2798569b6aac (#47774), KramersFullRelativeModes.lean blob 38f190ab39b201b4bb1a2c2928d7a7f7195e21f5 (literal ampD, ampF, gateAreaBeta, actual_five_gates_iff), KramersThirdPhaseGap and KramersCriticalPhaseUniqueness as previously linked. Organization MUB Fourier open PR search empty; trureturing-books search returned no additional Kramers MUB Fourier supplier.
+
+### Theorem 18.1
+In the strict physical chart (0<|C|,|E|<1), suppose neither incident mean is diagonal. At most one physical relative cubic phase can satisfy **all** relative Fourier flatness gates. In fact, if a pair of distinct physical phases passes both mean gates, neither can satisfy the pair consisting of beta nonconstant area and beta amplitude conditions in the repeated-alpha orientation; in the repeated-beta orientation exchange the alpha and beta planes. The exact covariance-mode matching branch is excluded even for diagonal incident means provided two distinct phases pass both mean gates. No conclusion on existence of a single full phase, diagonal nonmatching chart, or unrestricted MUB6.
+
+**Horizontal nonmatching branch.** Apply §17.1 after the one-repeat/one-flip reduction; notation exactly as there. Then F0=D0=0, W=1/2, G=(p0+iq0)A, H=(p0−iq0)B. The actual complex product formulas show A0=2p0, B0=2q0 (because conj A G=p0+iq0 and conj B H=p0−iq0). Thus A0²+B0²=4, and the repeated horizontal gate is
+−8 p0 cosΔ=2−4Z.
+But §17.1 gave p0=cosΔ(1−ST)/(CE), CE=ST=Z−1/2, so
+Z(3/2−Z)/(Z−1/2)=(2Z−1)/4.
+Multiply the nonzero Z−1/2 and rearrange to 12Z²−16Z+1=0. Since 0<Z<1, the unique solution is
+Z=(4−√13)/6.
+This collapses the entire remaining short-axis interval to a single algebraic value, not an approximation. Both p0 and q0² now fixed by half-angle signs, and q0²>0.
+
+The following finite exact elimination uses the literal D1,F1 from §6, not the reduced mean-only system. Every possible angle is captured by independent signs of cosΣ,sinΣ=±1/√2, cosΔ=±√Z, sinΔ=±√(1−Z). Compute
+C=cosΣ cosΔ+sinΣ sinΔ, S=sinΣ cosΔ−cosΣ sinΔ,
+E=cosΣ cosΔ−sinΣ sinΔ, T=sinΣ cosΔ+cosΣ sinΔ.
+Simultaneous half-mode negation z↦−z,w↦−w preserves the physical h3 and replaces Q by −Q, already included among its signs. Hence choose cosθ=√((1+C)/2)>0 and sinθ=sign(S)√((1−C)/2); cosφ=cosθ cosΔ−sinθ sinΔ, sinφ=sinθ cosΔ+cosθ sinΔ. Define
+A*=C/cosθ, B*=C/sinθ, X*=E/cosφ−p0 A*, Y*=p0 B*−E/sinφ,
+U*=X*²/q0²+A*², V*=Y*²/q0²+B*².
+The common harmonic and the unmixed offset rotated means of §17.1 imply
+a+b=P A*, b−a=R B*, t−s=P X*/q0, t+s=R Y*/q0.
+Since t²+s²+a²+b²=2, P²+R²=1, we obtain P² U*+R² V*=4. The exact certificate below checks U*−V* bounded away from zero on all sign panels. Thus
+P²=(4−V*)/(U*−V*), R²=1−P².
+Each is strictly positive by exact interval computation. Enumerate q0=±√(1−p0²), P=±√(P²), R=±√(1−P²). Reconstruct
+a=(P A*−R B*)/2, b=(P A*+R B*)/2,
+t=(P X*+R Y*)/(2q0), s=(R Y*−P X*)/(2q0),
+c=p0 a+q0 t, e=p0 b−q0 s, v=p0 t−q0 a, u=p0 s+q0 b.
+The two accepted physical roots are necessarily h=exp(−iΔ)·(−1±i√3)/2. Set d=C+iS,f=E+iT and λ=−d(a+b d)/C. Their actual nonconstant beta modes are
+D1=u+v d−h(s+t f),
+F1=e−c d+h(a f−b)+λ conj(h)(conj f−conj d).
+For each of the 16 half-angle sign panels and 8 remaining offset/mean sign panels (128 total), both phase choices are directly checked by exact rational directed intervals for the quantity Im(D1 conj F1). Every one of 256 intervals is either strictly above 2 or strictly below −2. The computation uses Python Fraction only and integer isqrt directed endpoints at grid 10^24, with no floating-point arithmetic used in any assertion. Complex arithmetic is componentwise real interval arithmetic; zero divisors are rejected. The minimum lower bound across all panel intervals is greater than 2.06. Therefore the beta area gate cannot vanish for either accepted physical phase. The finite enumeration does not assume the reconstructed candidates actually obey all original Incident identities: it contains all possible actual candidates, and even the larger set fails the area gate.
+
+**Horizontal exact matching branch.** Now d=f. Then horizontal missing root h3 is ±1, because X=2. Multiply V by −1 if necessary (all quaternion row norm and flatness gates unchanged), so h3=1. Take the same half mode z=w; the actual physical cubic and common harmonic force c=a,e=b, regardless of whether P or R vanishes. Since v²=t²,u²=s² and F0=t u−s v=0, offsets are (v,u)=(t,s) or (−t,−s). This includes a zero coordinate: the nonzero coordinate fixes the overall sign; if both vanish both signs coincide. In the first case A0=2,B0=0 and the repeated horizontal gate is 0=6, impossible. In the second let m=a²+b² and k=S²>0. Then A0=2m−2, D0=−2(sa+tb), B0=2(ta−sb), and K=16k. As F0=0, norm identity A0²+B0²+D0²=4 and repeated gate (A0−2)²+B0²=6 give 4A0+D0²=2. The flipped gate gives D0²=6−12k. Therefore m=(1+3k)/2. The actual incident covariance identity m+2Cab=C²=1−k implies |b−a d|²=2m−C²=4k.
+
+For either accepted root h=(-1±i√3)/2, the literal full-mode profiles simplify to
+D1=−(1+h)(s+t d), F1=(1−h)(b−a d).
+Since (1+h)(1−conj(h))=h−conj(h), beta area zero forces Re Q0=0 for Q0=(s+t d)(b−a conj(d)), because Im(h)≠0. Its imaginary part is S(tb+sa), hence 
+|s+t d|²·4k = |Q0|²=k(tb+sa)²=k D0²/4.
+Divide k>0: |s+t d|²=D0²/16.
+Also |1+h|²=1, |1−h|²=3. Beta nonconstant amplitude six now demands D0²/16+12k=6, which with D0²=6−12k yields k=1/2 and |s+t d|²=0. Since S≠0, this forces t=s=0, hence m=2 by the two unit offset circles. But m=(1+3k)/2=5/4. Contradiction. This uses beta area and amplitude jointly, so neither accepted phase can satisfy both.
+
+**Vertical repeat.** As in §17.1, right multiplication of V rows by unit K swaps the relative mean and nonconstant planes by (A,B,D,F)↦(−F,D,−B,A); signs do not affect flatPair. The physical root transforms h↦−h f, bijectively. Thus the horizontal exclusions apply with f replaced by −conj f. This also covers reflected exact matching.
+
+**Evidence and status.** Full written reduction of the strict non-diagonal two-phase chart to impossibility, including exact matching/reflection; nonmatching diagonal means retained. The finite algebraic sign replay is independently checkable and can be reviewed separately. It is a proof by exhaustive exact rational interval enclosures of an explicitly derived finite algebraic set, not a search over discretized continuous parameters. It is not yet a complete native Lean proof; native matching-profile and scalar endpoints, if deposited separately, are partial components. The original full MUB6 conjecture concerns a single compatible configuration and remains open.
+
+
+## 18.2. Diagonal means: polynomial elimination completes the strict two-full-phase chart
+
+**Theorem.** In the entire strict actual physical Fourier chart 0<|C|,|E|<1, at most one physical relative cubic phase satisfies all relative Fourier flatness gates. This includes matching, reflected matching, diagonal incident means, and their intersections. This is a full chart phase-multiplicity obstruction, not an assertion that a single full phase is impossible. The endpoint branches |C|=1 or |E|=1 are not claimed here; earlier near-critical uniqueness §16 covers |C| or |E|≤1/1000 separately.
+
+It remains to treat diagonal means in §18.1. Suppose two distinct phases pass both mean gates and at least one also satisfies the full nonconstant requirements. By §15, one axis repeats and the other flips. Reduce to horizontal repeat by the right-unit K transformation in §17.1. Let θ,φ denote actual half-mode angles with missing third root h3=exp(i(θ−φ)); write Δ=φ−θ, Σ=θ+φ as before. The shared actual harmonic
+a+b=C P/cosθ, b−a=C R/sinθ,
+c+e=E P/cosφ, e−c=E R/sinφ,
+P²+R²=1
+holds without assuming P,R nonzero. All four half-angle denominators are nonzero in the strict chart. If one incident is diagonal, both are, since either P=0 or R=0. In the P=0 case simultaneously conjugate U,V rows by unit quaternion I: (x,−t,s,y)↦(x,−t,−s,−y); relative product (A,B,D,F)↦(A,B,−D,−F). This preserves both flatPair gates and horizontal repetition, changes b,e to their negatives and changes d,f to −d,−f; h3 and physical root comparisons are unchanged. Consequently we may assume a=b,c=e (R=0). Signed global negation of either incident preserves all flatness gates. Choose cosθ,cosφ>0 by simultaneous half-mode sign change, or by negating the corresponding incident while negating its half mode. The latter sends h3 to −h3 and both accepted roots to their negatives, preserving repeated-axis status. Choose P=1 by simultaneously negating both incident row collections if necessary; this changes neither relative root nor covariance mode. Therefore
+a=C/(2cosθ), c=E/(2cosφ).
+No zero mean is possible here because C,E≠0.
+
+The flip gives F0=0=t u−s v. The actual offset gates imply t²=s²=1−a² and v²=u²=1−c². Hence there is ε∈{−1,1} such that s=ε t and u=ε v simultaneously. If t and v are nonzero this follows from F0=0; if one is zero then both of its own offsets vanish and the other selects ε; if both zero either ε works. Thus no zero offsets have been divided out. Define p0=tv+ac; the raw means are A0=2p0, B0=(1−ε)(tc−va), D0=(1+ε)(va−tc). Since (tv+ac)²+(va−tc)²=(t²+a²)(v²+c²)=1, the two accepted mean gates yield:
+- ε=−1: D0=0, sin²Σ=1/2, and −8p0 cosΔ=2−4cos²Δ.
+- ε=+1: B0=0, p0²=3 sin²Σ−1/2, and (p0−cosΔ)²=3/2.
+
+Now tan coordinates x=tanθ,y=tanφ are finite; put z=xy,q=x²+y²,H=1+z,D=(1+x²)(1+y²)=1+q+z²,B=(1−x²)(1−y²)=1−q+z². Both half-mode cosines positive, cosΔ=H/√D, and sinΣ=(x+y)/√D. By the positive horizontal-axis constraint H≠0; no other polynomial saturation needed. Define scaled offsets t*=t√(1+x²), v*=v√(1+y²), J=t*v*. Then
+T=(t*)²=(3+6x²−x⁴)/4, V=(v*)²=(3+6y²−y⁴)/4,
+J²=TV, p0=(J+B/4)/√D.
+
+For either accepted root h=exp(−iΔ)ω with ω=(-1±i√3)/2, let ζ=exp(iθ). The actual §6 beta profiles simplify to
+D1=2ζ(v cosθ−ω t cosφ) if ε=+1,
+D1=2iζ(v sinθ−ω t sinφ) if ε=−1,
+F1=2iζ(−c sinθ+ω a sinφ+conj(ω) sinΔ).
+Indeed 1+d=2cosθ ζ, d−1=2i sinθ ζ and the common harmonic gives λ=−ζ³. Thus their squared norms are independent of the sign of Im ω. Write
+f0=−(1−y²)x/2, f1=(1−x²)y/2, f2=y−x,
+F=f0²+f1²+f2²−f0 f1−f0 f2−f1 f2.
+The actual beta amplitude six is
+4(V+T+J+F)=6D for ε=+1,
+4(V x²+T y²+J z+F)=6D for ε=−1.
+Only amplitude is needed in this branch, not nonconstant area. These are exact polynomial consequences of the full Fourier gates, even if some scaled offset is zero.
+
+### Certificate for ε=−1
+
+The mean conditions give q−z²+4z−1=0 and
+J=−z(z²−q−3)/(4H).
+Multiply J²−TV by 16H² and the beta amplitude residual by H. Direct expansion gives the following two polynomials, both zero:
+A_m=4q²z²+6q²z+3q²+4qz⁴+12qz³−6qz²−36qz−18q−2z⁵−49z⁴−84z³−42z²−18z−9,
+B_m=−2qz²−3qz+7z³+6z²−9z−6.
+Substituting q=z²−4z+1 yields A_m=8a(z), B_m=−2b(z), where
+a=z⁶−4z⁵−9z⁴−4z³+11z²−3,
+b=z⁴−6z³−8z²+6z+3.
+The explicit Bézout identity
+(−8z³+55z²+22z−101)a
++(8z⁵−39z⁴−44z³+28z²+128z−53)b=144
+proves these two univariate polynomials have no common root. Contradiction.
+
+### Certificate for ε=+1
+
+Subtract the two mean equations after multiplying by D. Since H≠0, the difference gives
+J=−(z³−zq+3z²−3q−15z+3)/(4H).
+Multiply J²−TV by 4H², the beta amplitude residual by H, and (J+B/4)²−3(q+2z)+D/2 by 4H². These yield polynomials P,Q,R respectively, all zero:
+P=q²z²+3q²z+3q²+qz⁴+12qz−9q+z⁵−16z⁴−42z³+48z²−27z,
+Q=−q²z−q²+qz³−2qz²+qz+6q+z⁴−4z³−10z²+12z−3,
+R=q²−12qz²−4qz−12q+3z⁴−36z³+22z²−36z+3.
+Here R is monic in q; write R=q²+c(z)q+d(z). The remainders of P,Q on division by R are respectively
+rP=H[(13z³+27z²+33z+27)q−(3z⁵−31z⁴−30z³−6z²−81z+9)],
+rQ=(−11z³−18z²−15z−6)q+3z⁵−32z⁴−18z³−24z²−21z.
+For either linear remainder r=αq+β, direct multiplication gives
+r(β−αc−αq)+α²R=β²−αβc+α²d.
+For rP this right side equals 24H⁴ A(z), and for rQ it equals −12H² B(z), where
+A=2z⁸−23z⁷−25z⁶−267z⁵−3z⁴−153z³+45z²+27z−27,
+B=2z⁸−11z⁷−49z⁶−135z⁵−165z⁴−81z³−75z²−45z−9.
+As H≠0, both A and B must vanish. But another fixed integer Bézout identity U A+V B=97370727416820432 holds, where
+U=−360034380817708 z⁷+2208907863498694 z⁶+7455463628568032 z⁵+19352931842801058 z⁴+16520023725368643 z³+1567615941501957 z²+9462538852349721 z+439636087989855,
+V=360034380817708 z⁷−4369114148404942 z⁶−1762738444747736 z⁵−46504379036537370 z⁴+29407590832645269 z³−41071475644602993 z²+33620681591668467 z−12137877976949613.
+Contradiction.
+
+All polynomial identities including normalization factors, quadratic remainders, resultant norm identities, and the two explicit integer Bézout identities have been checked by exact symbolic rational arithmetic (25 checks). This is a polynomial-combination certificate rather than a reliance on a black-box Gröbner solver; initial independent Gröbner calculations yielded [1] in both saturated ideals. The strict diagonal locus was not discretized. This proof even rules out either mean-compatible phase attaining beta amplitude six in the repeated-horizontal orientation, and relative plane exchange handles the repeated-vertical orientation. Together with §18.1 it proves strict full phase uniqueness. The whole result does not yet have a native Lean proof (native actual matching beta obstruction and nonmatching quadratic are separate checked components), and is not a solution of the existence problem for a single MUB6 configuration.
+
+
+## 18.3. Real covariance endpoints complete the nonzero physical-cubic chart
+
+The strict result of §18.2 extends to |C|=1 or |E|=1 as long as both covariance real coordinates are nonzero, and in fact the stronger statement persists: two distinct physical mean-compatible phases imply neither is fully compatible. If exactly zero covariance occurs, §16 already supplies uniqueness of both mean gates for any fixed supplied cubic; there the shape alone does not prescribe a unique physical cubic. Thus no claim of a global shape classification when the physical cubic is undefined, or of impossibility of one full compatible phase.
+
+By swapping Incidents and conjugating phases if needed, assume |C|=1. If |E|=1 too, both imaginary components vanish and one ellipse semiaxis is zero (L=0 or K=0); even one full pair of mean gates is impossible by §2. Otherwise 0<|E|<1. Reduce vertical repetition by right multiplying V by K as before; U remains unchanged. Simultaneously conjugate both quaternion row collections by I if C=−1, so d=1. This preserves the horizontal-repeated gate and swaps d,f to −d,−f. By the exact covariance identity C=1 implies (a+b)²=1; negate U if necessary to normalize a+b=1. This preserves all mean and nonconstant gates and changes physical phase by sign as appropriate.
+
+Choose U half mode 1 and V half mode exp(iφ) so the missing horizontal root is h3=exp(−iφ). The common physical harmonic remains valid with θ=0: the U equation is simply a+b=Q, hence Q=1. For V the imaginary equation forces c=e, and the real equation gives c+e=E/cosφ. Here cosφ≠0 because f strict. Define Z=cos²φ and W=sin²φ=1−Z, so E=2Z−1≠0. The raw imaginary intercept F0=0 by §15.
+
+If a=b, then a=b=1/2 and c=e; the diagonal proof in §18.2 applies directly with tanθ=x=0. Its subsequent normalization, squared offset formulas, actual profile expressions and two polynomial certificates never divide by x or y, only H≠0, so the endpoint is included. The initial strict step in §18.2 was only to establish common diagonality; this has now been established at the endpoint directly.
+
+Otherwise k=a−b≠0. If flipped constant mean D0=0, its mean gate gives K=8 or W=1/2, implying E=2Z−1=0, impossible. Hence D0≠0. As in §17.1, F0=0 and D0≠0 yield a common swapped-offset rotation p+iq (p²+q²=1, q≠0):
+G=(p+iq)B, H=(p+iq)A, A0=2p dot, B0=2p Im(conj A B), D0=−2q,
+where dot=ts+ab and A=t+ia,B=s+ib,G=v+ic,H=u+ie. Its imaginary parts give c=p b+q s, e=p a+q t. Since c=e and a+b=1,
+q(t−s)=−p k, c+e=p+q(t+s).
+Also (t−s)(t+s)=t²−s²=b²−a²=−k. If p=0 the first equation forces t=s and hence k=0, impossible. Multiply q(t−s)=−p k by t+s and cancel k≠0 to obtain p(t+s)=q. Therefore c+e=p+q²/p=1/p. Combining this with c+e=E/cosφ yields p E=cosφ.
+
+Since (t+s)²+(a+b)²=2+2dot and a+b=1, multiplying by p² gives p²(2+2dot)=p²+q²=1, so 2p² dot=1−2p². The flipped mean gate again gives p²=3W−1/2=5/2−3Z. The repeated mean gate is
+−8p cosφ dot=6−4p²−4Z=8Z−4=4E.
+Substitution cosφ=p E and 2p² dot=1−2p² now yields −4E(1−2p²)=4E. Cancel E≠0 to obtain p²=1, contradicting q≠0. This is a pure exact algebraic obstruction for the entire off-diagonal endpoint.
+
+Conclusion: for all nonzero C,E (including real covariance endpoints), at most one physical relative cubic root can meet the full Fourier compatibility gates; indeed whenever two distinct physical mean-compatible roots exist, neither is fully compatible. With zero covariance the earlier fixed-cubic near-critical theorem excludes even two mean-compatible roots. This is not the unrestricted dimension-six MUB conjecture: the single compatible physical relative phase problem and global basis-completion constraints remain.
+
+
+**Independent nonauthor review.** Literal #47774, actual relative modes and exact phase gates checked. Recomputed 256 strict nonmatching panels via independent directed Fraction intervals at 10^35 grid; 128 positive and 128 negative beta areas, every absolute value >206/100. Matching branch algebra verified, both diagonal polynomial reductions and explicit resultant/Bezout identities independently checked without solver, real covariance endpoint arguments audited. PASS. Entire nonzero physical covariance chart: two distinct mean-compatible phases imply neither is fully compatible; still no claim of one-phase impossibility or unrestricted dimension-six MUB.
