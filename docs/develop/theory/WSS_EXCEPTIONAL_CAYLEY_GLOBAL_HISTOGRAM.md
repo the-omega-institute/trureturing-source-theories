@@ -1477,4 +1477,71 @@ Independent nonauthor mathematical audit PASS for the E/2 norm factor, tame/wild
 
 The reviewed portable replays and separately identified gcd robustness improvement are available in [experiments PR #4068](https://github.com/the-omega-institute/trureturing-experiments/pull/4068).
 
+## 26. General golden depth: integer resonance budget, class-growth descents, and residue-degree obstruction
+
+**Repository-first and scope.** Actual protected source-theories dev inspected at 5dbc2df230649d7d409913e6f74a272fe94e8309, WSS_EXCEPTIONAL_CAYLEY_GLOBAL_HISTOGRAM.md blob f3e9491ee4f53910597ec123a47af71c41733063 contains §§17–25. We use the exact actual ψ=χ5ω class tower and no-finite-error control of §§18–19, the actual analytic depth D=d−1 of §17, and the cyclotomic root contact profile of §23. Unlike the depth-one refinements §§20–25, the new result applies to every actual golden depth D, with no assumption that the distinguished polynomial is irreducible or Eisenstein. The finite synthetic examples test the formulas, not actual exceptional primes. No global WSS existence claim.
+
+### 26.1 Exact factorwise baseline and a finite depth budget
+
+Take the actual characteristic series f(T)=U(T)P(T), where U is a unit, P monic distinguished of degree λ. If λ=0 all class components vanish by §18, and the statements below are trivial. For λ>0 factor P over Q_p into monic irreducible factors P_i, listing repeated factors with multiplicity. Write d_i=deg P_i, β_i a root, and x_i=v_p(β_i)>0. All conjugates of β_i have the same positive valuation because the p-adic valuation extends uniquely from Q_p to its algebraic closure. The roots of the actual analytic A(T) in §17 corresponding to these roots are α_i=(p−β_i)/(1+β_i). The exact depth identity becomes
+  D=Σ_i d_i v_p(α_i)=Σ_i d_i v_p(p−β_i).
+Here we regard each irreducible factor once per occurrence, and its d_i conjugates are represented by the common valuation. Both β_i and α_i are nonzero by actual class control and L_p(1)≠0. Since v_p(p−β_i)≥min(1,x_i), with equality if x_i≠1,
+  **D≥Σ_i d_i min(1,x_i).**
+For each i, d_i x_i=v_p(P_i(0)) is a positive integer, from the product of conjugate roots.
+
+Put b_n=v_p(|A_n|), H_j=(p−1)p^(j−1), Q_j(T)=Φ_(p^j)(1+T), for j≥1. By §18's exact order formula and factorization of (1+T)^(p^j)−1,
+  a_j:=b_(j+1)−b_j=Σ_i d_i v_p(Q_j(β_i)).
+The Q_j are monic Eisenstein of degree H_j: constant p, reduction mod p equal to T^H_j. If x_i≠1/H_j, the unique lowest grade in Q_j(β_i) is either its constant term p or its leading term β_i^H_j, since all intermediate coefficients are p-divisible. If x_i=1/H_j the two extreme terms tie and cancellation can only increase the valuation. No Q_j(β_i) is zero, by actual finite class control. Therefore define
+  C_j=Σ_i d_i min(1,H_j x_i),
+  e_j=Σ_(i:x_i=1/H_j) d_i [v_p(Q_j(β_i))−1].
+Then
+  **a_j=C_j+e_j, C_j∈Z≥0, e_j∈Z≥0.**
+Indeed each term of C_j is min(d_i,H_j d_i x_i), an integer. Each d_i v_p(Q_j(β_i)) is also an integer, equal to the valuation of the nonzero resultant Res(P_i,Q_j), so e_j is integral term by term. C_j is nondecreasing and eventually equal to λ; if C_j<λ it increases strictly at the next j because at least one positive slope is strictly below the present threshold, so its term increases. The baseline is constrained by
+  **C_j≤min(λ,H_j D)**,
+since min(1,H_j x_i)≤H_j min(1,x_i) and the depth inequality above.
+
+For each j put
+   ρ_j=Σ_(i:x_i=1/H_j) d_i/H_j.
+Each d_i/H_j is a positive integer since d_i x_i is an integer. Moreover H_j≥2, so these slopes satisfy x_i<1 and v_p(p−β_i)=x_i. Each resonant block consumes exactly ρ_j units of the actual golden depth. The blocks are disjoint across j because H_j strictly increases. Hence
+  **ρ_j∈Z≥0, Σ_(j≥1)ρ_j≤D.**
+The exact e_j may be zero even if ρ_j>0; e_j>0 implies ρ_j≥1. It follows that the support of the nonnegative exceptional class-jump excess e_j has cardinality at most D, and its weighted layer indices obey Σ_(j:e_j>0) H_j≤λ. More generally Σ_j H_jρ_j≤λ. These are actual finite integer constraints on the whole tower, not only eventual stabilization. The depth budget follows directly from actual golden analytic normalization, not from an assumed artificial model.
+
+### 26.2 Observable depth/degree lower bounds from finite class growth
+
+Because the baseline C_j is nondecreasing, each strict descent a_(j+1)<a_j implies e_j>0; likewise a_j>min(λ,H_jD) implies e_j>0. Let S be any set of distinct indices detected by either test. Then the same budget yields
+  **|S|≤D and Σ_(j∈S)(p−1)p^(j−1)≤λ.**
+In particular the number of descents of successive class-growth increments is at most the true Fibonacci excess depth D, and the number of increments above the eventual rate λ is at most D. This provides lower bounds on the actual WSS depth and analytic degree from ordinary class orders alone. It is strictly stronger than the eventual growth-onset result of §18, which does not bound the number of exceptional layers by golden depth.
+
+One can also falsify a proposed upper bound D_0 from a finite prefix of ordinary class numbers without assuming actual D equals D_0: if D≤D_0, then C_j≤min(λ,H_jD_0). Thus for S_0 the indices in the observed prefix for which a_j>min(λ,H_jD_0) or a_(j+1)<a_j,
+  **|S_0|≤D_0 and Σ_(j∈S_0)H_j≤λ.**
+Failure excludes the proposed upper bound (or the proposed λ if that is the tested input). If λ is not known, the weaker detection rule a_j>H_jD_0 or a_(j+1)<a_j gives the same necessary bounds when D≤D_0. The use of a_(j+1) requires that increment to be observed; no claim about missing future values. These tests are necessary, not sufficient for arbitrary sequences or for actual WSS existence.
+
+### 26.3 Exact general resonant factor contact and residue-degree cost at a boundary
+
+Fix a single actual irreducible factor P_i with slope x_i=1/H_j for some j. Let L_i=Q_p(β_i); unlike §20, its ramification index e_i may exceed H_j and its residue degree f_i may exceed one. Since v_p(β_i)=1/H_j, e_i is divisible by H_j and d_i=e_i f_i. Work in an algebraic closure with normalized valuation w=H_j v_p. Put h=p^(j−1), let ζ be primitive p^j-th root, and let Q_j roots be ξ_a=ζ^a−1, p∤a. Define t_i=max_a w(β_i−ξ_a), finite and at least one. The root-root distance/count argument of §23.1 uses only cyclotomic roots and ultrametric maximality, not the field degree or residue degree of β_i. It therefore gives the identical contact function
+  F_j(t)=t+Σ_(u=0)^(j−1)c_u min(t,p^u),
+  c_0=(p−2)h, c_u=(p−1)p^(j−1−u) for u≥1,
+  F_j(p^(r−1))=rH_j for 1≤r≤j.
+In particular
+  **d_i v_p(Q_j(β_i))=(d_i/H_j)F_j(t_i)**.
+The factor's exact excess is (d_i/H_j)(F_j(t_i)−H_j), an integer because the factor resultant is integral. The normalized factor contribution v_p(Q_j(β_i)) determines t_i by the piecewise inverse of §23, even if not integral.
+
+For 1≤r≤j, if t_i>p^(r−1), raising γ_i=1+β_i and its closest upper root ζ^a to p^(j−r) gives lower-root difference grade >h. Indeed from a positive grade x the p-th power difference has grade min(px,x+H_j), equal except at x=h where both terms tie and the next grade is ≥ph>h. The same recurrence as §23.2a proves the strict threshold. Distinct conjugates of the primitive lower root of order p^r have distance grade at most h; Krasner implies Q_p(ζ_(p^r))⊂L_i. Equivalently,
+  **v_p(Q_j(β_i))>r implies Q_p(ζ_(p^r))⊂L_i.**
+This holds without any restriction on f_i.
+
+At equality t_i=p^(r−1), the powered difference grade to the nearest primitive p^r root is exactly h. Suppose L_i contains that lower cyclotomic field. When r≥2, multiply this nearest lower root by the p roots of unity: their differences have leading residues running through the F_p line at grade h. If f_i=1, divide the difference γ_i^(p^(j−r))−ζ_r by a nonzero reference root difference of grade h. Its residue lies in F_p (although the integral-normalized value group of L_i may be finer than w). Choose the lower root whose leading residue matches, giving a difference of grade >h. When r=1, use atomic shift by 1 instead: γ_i^(p^(j−1))−1 has grade h by starting at w(β_i)=1 and multiplying by p until h. Primitive p roots' shifts exhaust the nonzero F_p leading residues at this grade; if f_i=1 a closer primitive root follows. The same argument also shows for arbitrary f_i that a closer root would follow if the relevant leading residue lies in F_p (in the r=1 case use the relative leading residue of γ_i^(p^(j−1))−1).
+
+In either case a closer lower root ζ_r' of grade >h is impossible at the specified boundary: all p^(j−r) roots of X^(p^(j−r))−ζ_r' are primitive upper p^j roots and by definition each has distance at most t_i from γ_i. The product gives powered difference grade at most p^(j−r)t_i=h, contradiction. Thus
+  **v_p(Q_j(β_i))=r and Q_p(ζ_(p^r))⊂L_i imply f_i≥2.**
+More precisely the relevant leading residue must be outside F_p. Such a factor consumes d_i/H_j=(e_i/H_j)f_i≥2 units of the actual golden depth budget. In particular in total depth one the prior equality exclusion of §23 necessarily holds, and it still holds for any totally ramified resonant factor at arbitrary D. For general D it is not valid to conclude equality always excludes the lower cyclotomic field; a residue extension is a genuine alternative.
+
+**Sharp synthetic illustration.** Fix C=Q_p(ζ_(p^j)), α=ζ−1, and an unramified quadratic extension E=Q_p(c), c² a nonsquare unit modulo p, so c is a unit with residue outside F_p and its other conjugate is −c. Let L=CE, e(L/Q_p)=H_j, f(L/Q_p)=2. For any t=p^(r−1), 1≤r≤j, set β=α+c α^t. It has w(β)=1, including t=1 because 1+c is a unit. The nearest upper-root distance is exactly t: the distance to α is t; if a different root α' differs from α at a grade unequal to t, strict ultrametric inequality gives at most t; if equal and t>1 the quotient (α'−α)/α^t has residue in F_p whereas c does not, so cancellation is impossible. At t=1 use α'/α with nonzero residue in F_p and 1+c outside F_p.
+
+Furthermore β generates L. The Galois group of L is the product of the cyclotomic group and the unramified quadratic group. For t>1 the map α'↦α'+cα'^t is injective because the difference factors as (α'−α) times a unit (the remaining sum of monomials has positive grade). If c is conjugated to −c, an equality would require a difference of two α-roots to cancel c(α^t+α'^t). If the root difference grade is <t, no cancellation; if >t, the latter term has grade t and nonzero leading residue 2c; if =t, its leading coefficient lies outside F_p whereas the root difference's coefficient lies in F_p. In these latter cases α'/α≡1 because t>1, and p odd ensures 2c is nonzero outside F_p. Thus equality is impossible. For t=1 the fixed-c map is an injective scalar; changing c would require α'/α=(1+c)/(1−c), whose residue is not in F_p (otherwise (u+1)c=u−1 with u∈F_p, impossible since c outside F_p and p odd). Hence β has degree 2H_j. Its monic minimal polynomial is distinguished because all conjugates have positive valuation, and v_p(P(0))=2. The corresponding α-analytic depth is also 2 since v_pβ=1/H_j<1. No 1+β is a p-power root of unity: its shift valuation forces order p^j, but all primitive upper-root distances are finite. Thus the exact finite ordinary class quotient conditions hold for this synthetic model, F_j(t)=rH_j, and L contains the full C_j even at the boundary. This demonstrates why the residue-degree alternative cannot be removed from the depth-generalized theorem. It is not an actual WSS prime example.
+
+**Exact controls.** Portable Node BigInt replay: 105 synthetic irreducible factors (coprime Newton slopes T^d+p^a, rational slopes and Eisenstein cyclotomic perturbations), 358 literal multiplication-determinant root-grade checks, 33 resonant contacts, 1,938 mixed towers with 6,760 increment/baseline checks and 1,938 depth and degree certificates each. Seven synthetic unramified-quadratic boundary models in exact tensor rings, 74 literal cyclotomic root distances and seven full power-basis determinant checks. All PASS. Every factor in the control family is either linear, Eisenstein, or a single Newton slope with coprime numerator and denominator forcing irreducibility by denominator and degree. These controls demonstrate the algebraic statements, not actual higher WSS depth. No new native claim here.
+
+Independent nonauthor mathematical audit PASS: exact integral factorwise resultant baselines, Newton slope multiplicity and golden depth/degree budgets, observed descent certificate, strict lower-root Krasner threshold, exact residue-leading coefficient obstruction at equality, and the unramified quadratic generation/sharpness example. Independent full exact rerun of the author replay EXIT0 with the identical 105/358/33/1938/6760/1938/1938/7/74/7 counts reported above. Portable replay is available in [experiments PR #4078](https://github.com/the-omega-institute/trureturing-experiments/pull/4078). No actual exceptional WSS prime asserted.
+
 ## 追加锚（本行以下为增补区）
