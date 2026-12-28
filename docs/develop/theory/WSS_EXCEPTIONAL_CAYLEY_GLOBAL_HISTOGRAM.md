@@ -1544,4 +1544,72 @@ Furthermore β generates L. The Galois group of L is the product of the cyclotom
 
 Independent nonauthor mathematical audit PASS: exact integral factorwise resultant baselines, Newton slope multiplicity and golden depth/degree budgets, observed descent certificate, strict lower-root Krasner threshold, exact residue-leading coefficient obstruction at equality, and the unramified quadratic generation/sharpness example. Independent full exact rerun of the author replay EXIT0 with the identical 105/358/33/1938/6760/1938/1938/7/74/7 counts reported above. Portable replay is available in [experiments PR #4078](https://github.com/the-omega-institute/trureturing-experiments/pull/4078). No actual exceptional WSS prime asserted.
 
+## 27. First-layer budget and the exact higher-depth two-unit Smith classification
+
+**Repository-first and scope.** Actual protected source-theories dev at 3274635ffb266eade0acd243933be182a1d0810d contains merged §25 (WSS_EXCEPTIONAL_CAYLEY_GLOBAL_HISTOGRAM.md blob f3e9491ee4f53910597ec123a47af71c41733063). The reviewed §26 general golden depth result has subsequently merged from source #1478, with exact replay #4078. We use its factorwise baseline and budget (also rederived directly below), the actual monogenic class module and exact finite control of §§18–19, balanced Eisenstein low factor arithmetic of §20. The result is a new exact class-group invariant-factor classification at higher golden depth, not merely a formula for class cardinality. No actual exceptional WSS prime, unconstrained depth branch, or new global existence claim.
+
+### 27.1 A sharper ordinary first-layer bound on resonant depth
+
+Use the actual monic distinguished P, irreducible factors P_i (with repetitions), degree d_i, positive root valuation x_i and α_i=(p−β_i)/(1+β_i), as in §26. Write b_1=v_p|A_1|=Σ d_i x_i and D=Σ d_i v_p(p−β_i), the actual golden excess depth. Let
+ L_0=Σ_(x_i<1) d_i x_i, N=Σ_(x_i≥1)d_i.
+These are nonnegative integers because each complete irreducible block contributes d_i x_i=v_p(P_i(0))∈Z. The low contribution to D and b_1 is the same, exactly L_0. Every high root contributes at least one to each of these totals. Hence
+  **L_0+N≤min(D,b_1).**
+All §26 resonant slopes x_i=1/H_j, H_j=(p−1)p^(j−1)≥2, are low; their weighted depth budget Σ ρ_j is at most L_0. If D≠b_1 then N≥1, because otherwise every root is low and D=b_1. Consequently
+  **Σ ρ_j≤min(D,b_1)**, and **Σ ρ_j≤min(D,b_1)−1 if D≠b_1.**
+In particular all §26 detected exceptional class-growth increments or descents satisfy the sharper number bound, not only D, together with the same weighted degree bound. This is a direct actual first-layer arithmetic restriction; it does not require an upper bound on the unknown Iwasawa degree.
+
+### 27.2 Actual classification when b_1=2, D≥3 and λ≥3
+
+Assume now the actual golden branch b_1=2, D>b_1 and distinguished degree λ≥3. Then N≥1 by the preceding argument. Some low factor must exist: otherwise N=λ≥3 would contradict b_1=2. Thus L_0≥1, so L_0=N=1 exactly and the high-root contribution to b_1 is one. There is a unique high root b of P, rational over Q_p since its factor has degree one, with v_p(b)=1 and v_p(p−b)=D−1≥2. There is exactly one low irreducible factor P_l: every low irreducible factor consumes a positive integer in L_0, which is one. It has degree d=λ−1≥2 and root β with v_p(β)=1/d. Its coefficients are integral and distinguished, and v_p(P_l(0))=1, so it is Eisenstein. We have proved the actual factorization
+  **P(T)=(T−b)P_l(T),  b/p≡1 mod p, P_l Eisenstein of degree d=λ−1.**
+The full golden higher depth D−1 is concentrated in the one rational high root via p−b. The low class tower is precisely the abstract low Eisenstein branch analyzed in §20 (no need to impose its separate depth-one actual model).
+
+Let O=Z_p[β], the ring of integers of the totally ramified field Q_p(β), with uniformizer β and residue field F_p. The ordinary monogenic lattice R=Z_p[T]/P embeds into S=Z_p×O by evaluation at b and β. The kernel consists precisely of polynomials divisible by P: vanish at each root implies divisibility by the corresponding coprime irreducibles in Q_p[T], and division by their monic product preserves Z_p[T]. The image is
+  **R={(a,c)∈Z_p×O: a mod p=c mod β}.**
+Indeed every polynomial evaluation pair has equal residue (its constant term). Conversely, represent c by its integral polynomial in β of degree <d. Calling that polynomial F, the quantity a−F(b) is p-divisible. Since b∈pZ_p and P_l is Eisenstein of degree d≥2, P_l(b) has p-adic valuation exactly one: constant term valuation one and all remaining terms valuation at least two. Hence a−F(b)=q P_l(b) for some q∈Z_p; the polynomial F+qP_l has evaluations a,c. This proves the full integral fiber product, not merely a rational factorization or an invalid Chinese remainder splitting. It has index p in S.
+
+### 27.3 Exact cumulative Smith sizes
+
+At ordinary level n≥1 write ω_n(T)=(1+T)^(p^(n−1))−1 and w=(w_H,w_L)=(ω_n(b),ω_n(β))∈R⊂S. The exact actual class control and monogenicity give A_n=R/wR as a finite additive Z_p-module. Since v_p(b)=1>1/(p−1), the linear binomial term is uniquely minimal in each p-th power step; therefore
+   v_p(w_H)=n, w_H/p^n≡b/p≡1 mod p.
+The congruence follows by the same unit binomial quotient at each step. Put B_n=v_β(w_L)=d v_p(w_L), a positive finite integer. Its exact formulas are those of §20 with degree d: low nonresonant and single-resonance class lengths. Both w_H and w_L are nonzero by exact control.
+
+For k≥1 let H=wS+p^k S. Both summands lie in R because w_H,p^k are divisible by p and w_L,p^k by β. Since H is componentwise the sum of two principal ideals, [S:H]=p^(min(n,k)+min(B_n,dk)); [S:R]=p. Thus
+  [R:H]=p^(min(n,k)+min(B_n,dk)−1).
+The remaining quotient H/(wR+p^kR) is determined by a two-dimensional residue calculation. Let φ:S⊕S→H send (u,v)↦w u+p^k v, surjective by definition. Write ℓ:S→F_p for the difference of high and low residues, so R=ker ℓ. Since φ(R⊕R)=wR+p^kR, we have an exact isomorphism
+  H/(wR+p^kR) ≅ F_p² / (ℓ⊕ℓ)(ker φ).
+The high and low kernel equations are independent in S. In each component the residue image of solutions w_i u_i+p^k v_i=0 is a line in F_p²:
+- if v(w_i)<v(p^k), the first coordinate is zero and second arbitrary;
+- if v(w_i)>v(p^k), the first coordinate arbitrary and second zero;
+- if valuations equal, the line is (a,−u_i a), with u_i the residue of the unit w_i/p^k.
+These descriptions follow by solving the equation after division by the lower of the two principal ideal powers; every stated residue is attained. For the high component use normalized p-valuation and compare n with k; for low use normalized β-valuation and compare B_n with dk. The sign in ℓ does not change either line as a subspace. The image is the span of the two lines. Its dimension is one precisely when they coincide and otherwise two. Let ε_(n,k)=1 if the lines coincide, otherwise 0. Thus
+  **log_p |A_n/p^k A_n| = min(n,k)+min(B_n,dk)−1+ε_(n,k).**
+Here ε=1 if both comparisons are strictly <, both strictly >, or both equal and w_H/p^k≡w_L/p^k in the common residue field; all other cases ε=0. This determines each Smith exponent exactly by successive differences of the min-sums. No hidden extension between components is ignored.
+
+### 27.4 Explicit invariant-factor vectors and the sole coefficient tie
+
+Write B_n=da+r, 0≤r<d. The balanced low vector consists of d−r exponents a and r exponents a+1, with exponent-zero summands omitted when interpreting finite groups. Adjoin the high exponent n to this vector. The actual A_n is obtained from that direct-product vector as follows:
+- **B_n<dn:** replace one largest low exponent ceil(B_n/d) by that exponent minus one, and replace high n by n+1.
+- **B_n>dn:** replace high n by n−1, and replace one smallest low exponent floor(B_n/d) by that exponent plus one.
+- **B_n=dn:** if the two normalized residues w_H/p^n and w_L/p^n coincide, all λ=d+1 exponents are n. Otherwise replace two exponents n by n−1 and n+1, the remaining λ−2 exponents stay n.
+Sort the list if desired and omit zeros. To verify the first case directly from the cumulative size formula, the deficit from a direct product is exactly one for integer k ranging from ceil(B_n/d) through n, and zero outside. Shortening a largest low exponent by one decreases its min contribution at all k≥ceil(B_n/d); increasing high n by one restores it for k≥n+1, precisely matching. In the second case the deficit is one for k from n through floor(B_n/d), inclusive, and the symmetric transfer matches. At equality the only possible deficit is at k=n, matched by the displayed ±1 transfer. This proves exact Smith classification, not only the group size. In particular at n=1 the low length B_1=1 and the high length is one, giving A_1≅Z/p² as required.
+
+The equality case admits an exact finite coefficient criterion and can only arise in the low resonance. If d is nonresonant, the normalized low valuation B_n/d starts at 1/d<1. With no binomial tie, each successive increment is at most one, strictly less before reaching the threshold, so B_n/d<n for all n. If d=(p−1)p^s, h=p^s, the unique possible tie is at r=s in §20. Before crossing, B_n=p^(n−1) for n≤s+1, so B_n<dn. At n≥s+2 the exact formula is
+  B_n=h+m+d(n−s−2),
+where Q(T)=Φ_(p^(s+1))(1+T)=Σ q_i T^i, P_l=Σ a_i T^i and m=min_i[d v_p(q_i−a_i)+i]. Therefore B_n−dn is constant after crossing, and equality occurs there exactly when
+  **m=d(s+2)−h.**
+At this m the unique minimizing index is i=d−h, because m≡−h mod d, and v_p(q_i−a_i)=s+1. Put c=(q_i−a_i)/p^(s+1) modulo p, a unit. Since m>d and q_0=p, a_0/p≡1 modulo p. Let y_s=(1+β)^(p^s)−1. At all steps before the tie the highest p-th power term is uniquely minimal; induction gives y_s/β^h≡1 mod β (s=0 immediate). Then at the actual tie
+ w_L= y_s Q(β),
+and its grade is h+m=d(s+2). The unique minimizing term of Q(β)=Σ(q_i−a_i)β^i is p^(s+1)c β^(d−h) to leading grade. Dividing the leading product by p^(s+2) gives
+  w_L/p^(s+2)≡c β^d/p≡−c(a_0/p)≡−c mod β.
+The identity β^d/p≡−a_0/p follows from the Eisenstein equation and all higher lower coefficients divisible by p. At each later step the normalized ratio w_L/p^n keeps the same residue: v_p(w_L)=n>1/(p−1), so (1+w_L)^p−1=p w_L times a unit with residue one. High ratio has residue one as shown above. Thus, at the equality case, the actual invariant-factor vector is determined by one exact coefficient digit:
+  **all λ exponents n iff c≡−1 mod p; otherwise the ±1 transfer occurs.**
+The same choice applies at every n≥s+2 of that equality branch. This is a finite algebraic criterion on the exact low distinguished factor, not a claim about raw analytic coefficients without factorization.
+
+**Synthetic sharp controls.** All three comparisons and both equality residue outcomes are realizable by abstract monogenic presentations with the stated depth and first-layer order, without asserting actual golden exceptions. Take high b=p+p^(D−1), D≥3. For any low Eisenstein P_l the product P=(T−b)P_l has b_1=2 and v_p P(p)=D, since v_p(p−b)=D−1 and v_p P_l(p)=1. Nonresonant P_l=T^d+p gives the first branch. In resonant d=(p−1)p^s, take P_l=Q−c p^(s+1)T^(d−h) with c∈Z_p^×. Its unique minimum is m=d(s+2)−h; c=−1 and c=1 realize the two equality outcomes (p odd). Increasing the perturbation coefficient valuation by one yields an above branch. The low polynomials are irreducible Eisenstein and differ from Q when degrees match; their ordinary cyclotomic quotients are finite since no other shifted p-power cyclotomic polynomial has their degree, and the rational high b is not a shifted root of unity. Every model here is synthetic only.
+
+**Exact controls.** Portable Node BigInt replay independently builds the full companion multiplication matrix of P=(T−b)P_l and computes all p-adic Smith exponents by integral modular pivot elimination. It verifies 92 synthetic profiles at p=3,7,11 and high D=3 or 4, 460 full Smith vectors and 2,760 cumulative quotient identities, including 350 below, 34 above, 34 equal-residue tie, 42 unequal-residue tie vectors, 76 finite tie coefficient comparisons and 92 exact first-layer/depth checks. All PASS. The controls include multiple low nonresonant and resonant polynomials and literal exact high/low norm grades, not actual exceptional primes. Complete theorem written; no new native claim.
+
+Independent nonauthor mathematical audit PASS: exact high/low factor classification, integral evaluation fiber product via v_p(P_l(b))=1, exact residue-line quotient and cumulative Smith formula, explicit transfer vectors, normalized finite coefficient tie criterion and synthetic sharp examples. Independent full replay EXIT0 identical 92 profiles, 460 Smith vectors, 2,760 cumulative comparisons, 350 below/34 above/34 equal/42 unequal, 76 finite tie checks and 92 depth checks. Portable replay is available in [experiments PR #4084](https://github.com/the-omega-institute/trureturing-experiments/pull/4084). No actual exceptional WSS prime asserted.
+
 ## 追加锚（本行以下为增补区）
