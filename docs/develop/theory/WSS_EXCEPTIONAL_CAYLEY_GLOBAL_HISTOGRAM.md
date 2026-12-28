@@ -1309,4 +1309,97 @@ The equality uses λ even and the definition of P as minimal polynomial of β. F
 
 Independent nonauthor mathematical audit PASS for original §23 and added §23.2a: exact root-contact function and inversion, sharp forbidden contact/compatibility classification, derivative pattern, strong trace/norm congruences, strict lower-root Krasner threshold and exact cyclotomic intersection at the boundary. Independent polynomial-basis replay: 2,180 ordered root distances, 42 product and nearest grades, 204 exact inversion checks, 230 strong trace congruences, all PASS. Both portable exact replays are available in [experiments PR #4052](https://github.com/the-omega-institute/trureturing-experiments/pull/4052).
 
+## 24. Exact finite cyclotomic signed measure, field-intersection tests without Weierstrass factorization, and a global class-jump cap
+
+**Repository-first and scope.** Actual protected source-theories dev a6caee63745560da9fc79ea00d96d6f8163c5657, WSS_EXCEPTIONAL_CAYLEY_GLOBAL_HISTOGRAM.md blob 21a6c8714dc8c61c4e3b05e3897f1eeda220d39c, contains merged §§17–23: actual regularized signed measure, analytic moment, monogenic class tower, exact depth-one Eisenstein resonance, coefficient eigenfield, and cyclotomic intersection thresholds. This section connects the finite measure directly to the exceptional class jump, *without* first computing the Weierstrass factor P or the finite class group. It also rules out arbitrarily large actual resonant class jumps for a fixed p and resonant degree, contrasting the unbounded synthetic models of §20. The proof uses the actual §17 measure and f(T)=A_p((1+p)/(1+T)−1) orientation of §§18–20, elementary resultant/norm identities, cyclotomic Eisenstein and finite Fourier orthogonality. No new actual WSS prime, no global existence claim.
+
+### 24.1 The actual resonant jump is a finite cyclotomic integer valuation
+
+Put u=1+p, h=p^s, k=s+1, n=p^k=ph, λ=(p−1)h. As in §20 assume actual golden depth D=d−1=1 and distinguished degree λ resonant, s≥0, p odd ≠5. Write P for the actual monic Eisenstein distinguished polynomial, f=UP for the characteristic series, β for a root and L=Q_p(β). The exceptional class jump b_(s+2)=h+m uses m=v_β(Q(β)), Q(T)=Φ_{p^k}(1+T). By §20, P and Q are distinct and m finite. Let ζ be a primitive p^k-th root and C=Q_p(ζ), α=ζ−1. Since L and C are both totally ramified of degree λ, with residue degree one,
+ v_β(Q(β))=v_p(N_(L/Qp)(Q(β)))=v_p(Res(P,Q))
+ =v_p(Res(Q,P))=v_α(P(α)).
+The resultant sign does not affect valuation; either norm equality follows immediately from the product over all embeddings. The unit U(α) is a unit by topological nilpotence of α and U(0)∈Z_p^×. Thus
+   **m=v_α(f(ζ−1))=λ v_p(f(ζ−1)).**
+Here the normalized v_α is λ times the extension of v_p. This is an exact symmetry of the actual class jump, not an approximation by polynomial truncation.
+
+Use the actual §17.3 integral with ℓ(b)=log_p⟨b⟩/log_p(u) and Teichmüller unit ω(b). The coordinate substitution for f gives, at any topologically nilpotent argument T,
+  f(T)=∫ b^(-1) [u/(1+T)]^ℓ(b) dν(b)
+      =∫ ω(b)^(-1) (1+T)^(-ℓ(b)) dν(b).
+The p-adic binomial identities and u^ℓ(b)=⟨b⟩ give the equality; in particular when 1+T=ζ, the continuous exponent depends only on ℓ(b) mod p^k. Indeed equality with the finite group power follows by continuity from integer exponents. Define the cylinder masses for a=0,...,n−1,
+  **B_a=∫_(ℓ(b)≡a mod p^k) ω(b)^(-1) dν(b).**
+Both the cylinder indicator and the Teichmüller integrand are exactly constant on unit residue classes mod M=p^(k+1), not merely congruent to limited precision: the ω-coordinate depends only on reduction mod p, and the principal-unit exponent mod p^k is equivalent to the residue of the principal unit mod p^(k+1). There is a unique residue b=[τu^a]_M in 1,...,M−1 for each τ∈μ_(p−1)(Q_p) and each a. The actual measure ν assigns the exact integer weight w_(M mod5)(b mod5) from its four-row table in §17.2. Therefore
+  **B_a=Σ_(τ∈μ_(p−1)(Q_p)) w_(M mod5)([τu^a]_M mod5) τ^(-1)**
+as an exact finite algebraic expression. In particular the B_a belong to the image of the ring of integers of K_0=Q(μ_(p−1)) under the chosen p-adic embedding; they are not merely finite approximations. Writing E=f(ζ−1), we have
+  **E=Σ_(a=0)^(n−1) B_a ζ^(−a), m=λ v_p(E).**
+Thus E is an algebraic integer in K=Q(μ_(p−1),μ_(p^k)). It is nonzero by P≠Q and U a unit. Since ζ^(-1) is also primitive, the same formula may be read using X=ζ^(-1) as the root. Relative field norm identity:
+  **m=v_p(N_(K/K0)(E))**
+at the chosen embedding K_0→Q_p. Indeed all λ embeddings over K_0 restrict on the p-adic cyclotomic local field to its λ conjugates; the selected p-adic norm has residue degree 1. This alternative computes the exact jump via a finite cyclotomic character sum and determinant; it does not require P or a local root of P.
+
+### 24.2 Exact signed sibling criteria and intermediate intersection
+
+For 0≤a<h, 0≤j<p−1, define
+ D_(a+jh)=B_(a+jh)−B_(a+(p−1)h).
+Cyclotomic relation Σ_(j=0)^(p−1) X^(jh)=0 at X=ζ^(-1) yields
+ E=Σ_(i=0)^(λ−1) D_i X^i
+  =Σ_(i=0)^(λ−1) C_i (X−1)^i,
+ where C_i=Σ_(b=i)^(λ−1) binom(b,i)D_b.
+This binomial transform is integer triangular with diagonal ones and integer inverse (substitute X=1+Y, then Y=X−1). The coefficients lie in K_0⊂Q_p under the chosen embedding. Since X−1 is a uniformizer, summands in the last expansion have distinct grades modulo λ:
+  **m=min_(0≤i<λ) [λ v_p(C_i)+i].**
+For any integer r≥1 this gives the exact tests
+  m≥rλ iff all D_i∈p^r Z_p;
+  m>rλ iff all D_i∈p^r Z_p and C_0=Σ_i D_i∈p^(r+1) Z_p.
+Equivalently, m=rλ iff all sibling differences vanish mod p^r but their total C_0 does not vanish mod p^(r+1). More generally if m≥rλ and 0≤j<λ, m≥rλ+j iff C_0,...,C_(j−1)∈p^(r+1) Z_p; for j=0 this is vacuous. This is an exact finite coefficient hierarchy, not an inference solely from a residue root criterion.
+
+These are literal finite signed-moment tests: for precision p^R evaluate τ by τ_t≡t^(p^(R−1)) mod p^R for representatives t=1,...,p−1, since t=ω(t)⟨t⟩ and ⟨t⟩^(p^(R−1))≡1 mod p^R, while the Teichmüller part is fixed by raising to p^(R−1). To obtain the residue b in the finite formula use τ mod p^(k+1), independent of R. The exact algebraic weight formula works at arbitrary R; no cell refinement beyond M is needed. In particular for all intermediate levels 1≤r≤k, computing modulo p^(r+1) uses only Teichmüller arithmetic mod M=p^(k+1) and the same finite weight table.
+
+Combining with §23.2a, for 1≤r≤k, the vanishing of all sibling differences modulo p^r plus C_0 modulo p^(r+1) **certifies C_r(field)=Q_p(ζ_(p^r))⊂L**. If all sibling differences vanish mod p^r and C_0 has exact valuation r, the field C_r is excluded. If r≥2 the exact intersection L∩Q_p(ζ_(p^k))=Q_p(ζ_(p^(r−1))) follows in this boundary case. C_0 here denotes the scalar total difference, distinct from the field notation. These are direct signed-measure criteria for §23's exact class-field alternatives. They are conditional on the actual resonant D=1 branch, not a claim for arbitrary primes and arbitrary λ.
+
+### 24.3 Direct normalized Fibonacci quotient congruence at a resonant jump
+
+Let x∈pZ_p and v=1+x. On a cylinder ℓ(b)≡a mod p^k the power v^(-ℓ(b)) is congruent to v^(-a) modulo p^(k+1). This follows from v∈1+pZ_p and exponent difference divisible p^k, by elementary p-adic binomial valuation. Hence
+ f(x)≡Σ_a B_a v^(-a) mod p^(k+1).
+Suppose m≥rλ for 1≤r≤k. All D_i are divisible p^r; v^(-i)≡1 mod p, so the weighted difference sum Σ_i D_i v^(-i)≡C_0 mod p^(r+1). For each fixed a<h, decompose B_(a+jh)=B_(a+(p−1)h)+D_(a+jh) for j<p−1. Also
+ Σ_(j=0)^(p−1) v^(-jh)≡p mod p^(k+1).
+Indeed v^(-h)=1+z, v_p(z)≥k; the linear sum coefficient Σ j=p(p−1)/2 is divisible p since p is odd, and every term of order at least two is divisible p^(2k)⊂p^(k+1). Combining proves
+  **f(x)/p ≡ Σ_(a=0)^(h−1) B_(a+(p−1)h) v^(-a) + C_0/p mod p^r.**
+Division is legitimate because this congruence before division is modulo p^(r+1), each term on the right before division is p-integral and divisible by p, and f(x) has valuation one in the actual Eisenstein branch (x∈pZ_p and λ≥2). At strict m>rλ the correction C_0/p vanishes mod p^r; at the exact boundary m=rλ it has exact valuation r−1 and cannot be omitted.
+
+At x=p, f(p)=A_p(0)=L_p(1,χ_5) is the exact golden asinh identity of §17.1. With q=p−χ_5(p), d=2 and F_q the actual Fibonacci integer, this yields the exact congruence
+ [χ_5(p) F_q/p²] · Σ_(j≥0)(−1)^j binom(2j,j)5^j F_q^(2j)/(16^j(2j+1))
+  ≡ Σ_(a<h) B_(a+(p−1)h) u^(-a) + C_0/p  mod p^r.
+The infinite series is the actual p-adic convergent correction; to any r use finite truncation justified by §17.1 (truncation j≥r+1 certainly sufficient after dividing by p once more). At r≤3 for p≥7, and r≤3 for p=3, the correction beyond the first term is zero modulo p^r since d=2 and its first valuation after division by p is 3d−2−v_p(3)≥3; for larger r keep the exact correction. At x=0 the same formula gives f(0)/p, and subtracting cancels the boundary term:
+  [f(p)−f(0)]/p ≡ Σ_(a<h) B_(a+(p−1)h)(u^(-a)−1) mod p^r.
+Thus the exact class-jump alternatives impose explicit normalized Fibonacci and characteristic-series congruences with the *actual finite signed reciprocal measure*. No approximated golden constant is used.
+
+### 24.4 A finite global ceiling for the actual resonant class jump
+
+The exact algebraic integer E in §24.1 imposes a bound that does not exist for abstract monogenic Eisenstein models. Write d_0=φ(p−1); since the conductors p−1 and p^k are coprime, [K:Q]=d_0 λ. At p the tame cyclotomic polynomial splits completely into distinct roots in Q_p: its roots in F_p are primitive (p−1)-th roots, and Hensel lifts them uniquely. Over each of these d_0 embeddings, the p-power cyclotomic factor is totally ramified of degree λ by its shifted Eisenstein polynomial. Thus each completion at p has residue degree one and e=λ. Because E is an algebraic integer, all its local valuations at primes above p are nonnegative. At the chosen prime its normalized valuation is m. Therefore the nonzero rational integer N=N_(K/Q)(E) satisfies
+  **p^m divides N, hence p^m≤|N|.**
+This can also be seen by taking the product of the d_0 relative norm conjugates; their p-adic valuations sum and the selected one equals m.
+
+For each a define n_a to be the number of nonzero signed weights in the exact expression for B_a, so n_a≤p−1. Under every complex embedding of K_0, |B_a|≤n_a because each Teichmüller root maps to a root of unity and each weight is −1,0,+1. For a complex embedding σ of K_0, let E_b^σ=Σ_a σ(B_a) exp(−2πiab/n), 0≤b<n. Orthogonality of the n roots of unity gives the exact finite Parseval identity
+ Σ_(b=0)^(n−1)|E_b^σ|²=n Σ_a |σ(B_a)|²≤n Σ_a n_a².
+Only the b prime to p occur among the λ embeddings of K over that σ. Since N is nonzero, all such primitive values are nonzero. By arithmetic-geometric mean for their λ squared absolute values,
+ Π_(p∤b)|E_b^σ| ≤ [(n/λ)Σ_a n_a²]^(λ/2).
+Multiplying over all d_0 tame embeddings proves the sharper bound
+  **p^(2m) λ^(λ d_0) ≤ |N|² λ^(λ d_0) ≤ [n Σ_a n_a²]^(λ d_0).**
+In particular Σ n_a² ≤ n(p−1)² and n²(p−1)²/λ=p^(k+1)(p−1)<p^(k+2). Thus a simple integer ceiling is
+  **2m < λ φ(p−1)(k+2).**
+Equivalently for the actual class length, 2[b_(s+2)−p^s] < λ φ(p−1)(s+3). The sharper certificate is an integer comparison using the actual literal signed-cell nonzero counts n_a; one may also compute N directly as an exact integer determinant. These formulas give a finite global constraint on the actual high resonant class jump for every fixed p and resonant degree. They do not require an upper bound on λ itself and are not a bound on the existence of WSS primes. They are distinct from §20's abstract construction: those synthetic Eisenstein polynomials can realize arbitrarily large m at fixed p,λ because they need not come from this particular bounded finite cyclotomic integer E.
+
+**A strictly data-dependent integer energy certificate.** The primitive-root restriction can be incorporated exactly, rather than bounding by total Fourier energy. Choose a primitive tame root τ and express B_a=Σ_(t=0)^(p−2) w_(a,t) τ^(−t), with the literal integer w_(a,t)=w_(M mod5)([τ^t u^a]_M mod5). Let W_(a,j,l,t)=w_(a+jh,t)−w_(a+lh,t), for 0≤a<h and 0≤j<l<p. Put R_d(z)=Σ_(ξ primitive d-th root) ξ^z, the integer Ramanujan sum, here d=p−1; its elementary divisor formula is R_d(z)=Σ_(c|gcd(d,z)) c μ(d/c).
+
+For a fixed tame embedding σ, the Fourier modes with b divisible p span exactly the vectors constant on each sibling set {a+jh:0≤j<p}: all such modes are constant on those sets, orthogonal, and number h. Thus removing the within-sibling mean projects onto the primitive modes. Parseval and the elementary squared-difference formula give
+ Σ_(p∤b)|E_b^σ|² = n Σ_(a,j)|σ(B_(a+jh))−mean_a^σ|²
+   = h Σ_(a<h)Σ_(j<l)|σ(B_(a+jh)−B_(a+lh))|².
+Sum over the d_0 tame embeddings, expanding each absolute square and using the integer Ramanujan traces. Hence the exact total squared complex energy of all λd_0 conjugates of E is the nonnegative integer
+  **S=h Σ_(a<h) Σ_(0≤j<l<p) Σ_(t,z=0)^(p−2) W_(a,j,l,t)W_(a,j,l,z) R_(p−1)(t−z).**
+It is positive because E≠0. Applying AMGM to *all* λd_0 squared conjugates gives the sharper purely integer certificate
+  **p^(2m)(λd_0)^(λd_0) ≤ |N|²(λd_0)^(λd_0) ≤ S^(λd_0).**
+No complex roots need to be numerically approximated to compute S. Since S≤d_0 n Σ n_a², this bound is no weaker than the previous per-tame energy cap. It exploits the actual signed sibling differences and primitive Fourier observations, making the class-size restriction a literal finite combinatorial integer certificate linked to the §23 intersection alternatives.
+
+**Exact controls.** Portable Node BigInt replay uses fixed p=3,7,11, k≤3, never a prime search. It enumerates 524 actual signed Teichmüller cells (all distinct and exhaustive in six panels), checks 24 exact substitution/grouping and harmonic identities, independently constructs six full tensor multiplication determinants for global cyclotomic norms and checks all eleven selected tame local valuations against their total p-adic norm valuation, six sharp integer norm bounds, and six exact primitive-energy integer bounds. Also 80 deliberately synthetic cylinder threshold/boundary cases and 240 exact substitution/Fibonacci-side formal congruence controls PASS. Actual selected small primes test arithmetic construction only; the conditional D=1 resonant theorem is proved independently and no actual exceptional prime or native formalization is asserted here.
+
+Independent nonauthor mathematical audit PASS, including exact finite cylinder constancy (not merely residue approximation), resultant/local norm equality, nonzero cyclotomic integer, all tame embeddings, global norm bound, exact normalized Fibonacci correction, and final primitive Fourier orthogonality/Ramanujan energy refinement. Independent Python replay: 1,714 signed Teichmüller cells on six fixed panels, 11 exact local determinants, 24 grouped/refined substitutions with 15,184 refinement rows, six normalized Fibonacci congruences, all EXIT0. Both portable replays are available in [experiments PR #4058](https://github.com/the-omega-institute/trureturing-experiments/pull/4058). The author's exact determinant replay additionally checks six sharpened primitive energy integer inequalities; the independent script does not separately replay that refinement.
+
 ## 追加锚（本行以下为增补区）
