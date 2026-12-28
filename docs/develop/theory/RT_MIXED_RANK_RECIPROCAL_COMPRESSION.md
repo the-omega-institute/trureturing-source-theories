@@ -518,3 +518,38 @@ Thus the canonical reversible PSD certificate fails and §20 proves every revers
 Independent review: outward rounded integer interval arithmetic at 10^40 grid independently verifies root signs, positive entries, six radical witnesses, determinant bounds, and all floors. The stationary shift identity and boundary necessity/sufficiency re-derived, prior reversible Loewner argument rechecked; PASS. Native scope does not imply the full quantum channel assembly.
 
 ## 追加锚（本行以下为增补区）
+
+## Arbitrary-size sharp robust stationary common-flux threshold
+2026-12-28 16:08 SGT. New written theorem, distinct from protected dev three-label exact gate and literal #47753/#47759, source #1407 and #1384 mixed-rank compression. Live protected dev supplier DirectedThreeRoot.lean blob a50d2170dd868609a179c83171619d49284b6099, ReversibleMarkovIncidenceRoot.lean blob 1042e3051126d3633a4a64928177d3d75a57c6ac. Active source title RT search showed #1407, #1403, #1384, #1367 closed; this is a distinct arbitrary-cardinality robust classifier. The uniform directed cycle special case is classical D-type map positivity, e.g. Hou, Li, Poon, Sze, "A new criterion and a special class of k-positive maps" (LAA 2015), Proposition 6.2; no world priority claimed for weighted extension without fuller literature review.
+
+### General sufficient criterion
+
+Let I be a finite nonempty set, r_i>0 with sum r_i=1, K nonnegative row stochastic with stationary r, a_i=K_ii>0, w_i=r_i/a_i. Define G_K(x)=sum_i r_i x_i/(Kx)_i for x_i>0. The claim is
+
+    sum_i w_i - min_i w_i <= 1  ==>  G_K(x)<=1 for all positive x.
+
+Proof. Write x_i=exp(z_i), D_i(z)=sum_j K_ij exp(z_j-z_i)>0, P(z)=prod_i D_i(z)*(1-sum_i r_i/D_i(z)). Expand by all row-choice functions f:I→I. Let E_f(z)=sum_i(z_f(i)-z_i), A_f=prod_i K_i,f(i), and W_f=sum_{i:f(i)=i} w_i. Then exactly
+    P(z)=sum_f A_f (1-W_f) exp(E_f(z)).
+Indeed the first product gives each row-choice term; the i-th subtraction cancels the i-th row factor, and can be represented by f(i)=i, dividing by a_i>0. This remains valid even when an off-diagonal entry vanishes: the formula uses no division by such entries. For f≠id the fixed set omits at least one index, so W_f≤sum w−min w≤1. Thus all nonidentity coefficients are nonnegative. The identity term is constant E_id=0, regardless of its sign. Since exp(u)≥1+u, P(z)≥P(0)+Σ_f A_f(1-W_f)E_f(z)=P(0)+directional derivative dP(0)[z].
+Row stochasticity yields D_i(0)=1 and P(0)=1−Σr=0. Differentiating finite products in any direction z gives D'_i(0)=Σ_j K_ij z_j−z_i. Therefore dP(0)[z]=Σ_i r_i D'_i(0)=0 by stationarity. Hence P(z)≥0. The full nonnegative orthant quartic follows by continuity (see physical attachment below); no denominator defined at zero is needed.
+
+### Exact arbitrary-size robust common-flux classification
+
+Now n=|I|≥2, and fix 0<q<min_i r_i, prescribe a_i=1−q/r_i. K may be arbitrary stationary row-stochastic with this diagonal. Then all such K, even restricted to strictly positive K, have full gate iff
+    F_r(q):=Σ_i r_i²/(r_i−q) − min_i r_i²/(r_i−q) ≤1.
+Sufficiency is the previous theorem. For necessity, take the directed Hamilton cycle C with diagonal a_i and offdiagonal C_i,i+1=q/r_i; every row totals 1 and weighted incoming offdiagonal flux q balances the outgoing q. Choose k attaining min w. Positive ratios t_i=x_{i+1}/x_i may have any positive values with product 1. Set t_i=ε for i≠k, t_k=ε^{−(n−1)}; reconstruct positive x. Then G_C(x) is Σ r_i/(a_i+(q/r_i)t_i), tending to Σ_{i≠k} w_i>1 as ε↓0. Thus some finite positive x violates the gate. To require strict positivity even for n>2, perturb C towards U, where U_ii=a_i and U_ij=q/((n−1)r_i) for j≠i. U is positive, row stochastic and stationary with r: weighted incoming/outgoing q. For sufficiently small δ>0, K=(1−δ)C+δU is strictly positive and still violates at the same x by continuity. This proves necessity for the universal dense class, and also gives exact iff for the single weighted directed cycle C. No fixed K general iff claimed: many positive K pass outside the robust range.
+
+The threshold q_*(r) is unique: F_r(q)=max_k Σ_{i≠k} r_i²/(r_i−q), continuous and strictly increasing on [0,min r), starts at 1−min r<1 and tends to ∞ (choose excluded k distinct from one with minimal r). Thus universal positivity holds precisely for q≤q_*(r); uniform r=1/n gives q*=1/n². Asymmetric example r=(1,2,3,4)/10, exact bracket 29719825/10^9<q*<29719826/10^9; rational comparison replay sealed. No approximate decimal is a proof.
+
+### Actual physical row gate attachment
+
+Given any finite I and positive h_i,r_i, set M_ij=(h_j/h_i)K_ij/r_j and B=M−t, 0≤t≤min M for physical nonnegative B (strictly positive K ensures such positive t exists). Assume K positive. The weighted form Q(u,v)=Σ_i r_i(Ku²)_i v_i²−(Σ_i r_i u_i v_i)^2 is nonnegative for all real u,v iff G_K(p)≤1 for all positive p. Forward: for p>0 set u_i=√p_i, v_i=u_i/(Kp)_i; Q=G−G²≥0 implies G≤1. Reverse: for p=u² nonnegative, extend G bound to p≥0, p≠0 by continuity since K positive. Weighted Cauchy with α_i=√r_i u_i/√(Kp)_i and β_i=√r_i√(Kp)_i v_i gives (Σ r_i u_i v_i)^2≤G_K(p)Σ r_i(Kp)_i v_i². For u=0 trivial. Sparse K may instead obtain Q by approximating all u coordinates away from zero and continuity of Q itself.
+Exactly substitute u_i=x_i√(h_i/r_i), v_i=y_i/√(h_i r_i) into Q to get Σ_i,j M_ij x_j² y_i²−(Σ_i x_i y_i)^2, i.e. the actual IncidenceRecoveryCone.rowQuartic t B. Invertible scaling, and actual library quartic_all_iff_probability proves equivalence with rowProbability for all prob p,q. This is the same exact transformation already native for Fin 3, now valid for arbitrary finite cardinality. It is not a claim that arbitrary integer branching/source caps induce common flux, or that every positive K within physical floor set fails above q*. A robust stationary gate classification, not full global optimizer or channel-level proof.
+
+### Exact replay
+
+Independent exact Fraction calculations in dec28e-rt-common-flux-replay.py: Python EXIT0, 720 heterogeneous profiles n=2..7, 231 robust passes, 489 failures each with explicit rational x and strictly positive rational K; 5,109 cycle gate checks, 4,620 dense passing gate checks, 34,440 row-choice coefficient maps and 720 exact value/gradient identities. Asymmetric threshold bracket checked exactly. Controls supplement proof; no numerical inference about global validity.
+
+Independent mathematical and rational review PASS: 600 heterogeneous profiles n=2..7, 198 universal-range passes, 402 sparse and strictly positive perturbation violations; 996 cycle and 996 dense gate replay checks; 7,175 row-choice monomials and 75 polynomial value/gradient identities. Scope remains the universal stationary common-diagonal-flux local gate, not the unrestricted RT problem.
+
+## 追加锚（本行以下为增补区）
