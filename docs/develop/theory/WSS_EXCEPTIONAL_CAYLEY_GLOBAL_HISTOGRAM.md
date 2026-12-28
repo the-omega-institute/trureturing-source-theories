@@ -823,3 +823,52 @@ The above gives not merely order but actual canonical exponent subgroups (up to 
 Independent primary-source and mathematical review PASS, including original Sharifi §3 Theorem 5 (page 5), all global descent and split anti-S-unit coordinates. Independent exact 456 profiles, 3,144 threshold counts, 14,831,208 exponent/threshold comparisons, all PASS. No WSS prime existence claim.
 
 ## 追加锚（本行以下为增补区）
+
+## 16. Split-place primary golden filtration over the actual false-Tate tower
+
+**Separate continuation of §§13–15 (not a replacement of the sealed global character result).** Section 14 gave the exact inert result but only two-place noncancellation at split primes: the intrinsic split relative ramification was not computed. Section 15 derives the precise Coleman local-conductor ladder for the actual split completion and its global application. Using the same classical Coleman formula (Sharifi §3 Theorem 5, p.5), we now determine all the missing split-relative primary jumps over the actual uniformizer tower. This is an application of known local conductor theory and a new precise connection between the golden depth d and false-Tate base change; it is not a result on WSS existence or the secondary class.
+
+Let p odd, p≠5 split in K=Q(sqrt(5)), F=K_v=Q_p at one split place, B_n=F(mu_{p^n}), P_n=B_n(p^(1/p^n)), L_n=B_n(phi^(1/p^n)), E_n=P_n L_n. Set D=v_p(F_{p−1})−1 and m=max(0,n−D). The local golden principal exponent c_phi in the basis (1−p) has v_p(c_phi)=D. As proved in §14, cyclotomic restriction of F×/F×^(p^n) is injective (explicit tame root correction), and the p-valuation and golden unit classes have orders p^n and p^m with no relation. Kummer duality gives H=Gal(E_n/B_n)=H_p×H_g with H_p cyclic p^n and H_g cyclic p^m, and H_g=Gal(E_n/P_n). This decomposition is of groups, NOT of ramification groups at a split place. The dual characters are parametrized by (a,e)∈Z/p^n×Z/p^m, with Kummer radical p^a phi^e. Its local coordinates in the Coleman formula are b=a,c=c_phi e. These are the actual local coordinates, not a surrogate pair of unrelated cyclic representations.
+
+### 16.1. Exact intersection filtration from projected character annihilators
+
+For integer C≥0 let F_C be the subgroup of dual characters with conductor exponent at most C. Every nontrivial local character here has positive conductor by Coleman (zero would force b,c divisible by p^n, trivial in these exponent coordinates); hence E_n/B_n is totally ramified. By local reciprocity and upper numbering (or the conductor identity for abelian characters), for integer C≥1, F_C is the annihilator of H^C: a character is trivial on H^C iff its last upper break is at most C−1. For the cyclic subgroup H_g we have the exact finite abelian dual identity
+  Ann_{H_g}(H^C∩H_g)=res_{H_g} F_C.
+Proof. Restrictions of F_C vanish on the intersection. Conversely a character on H_g trivial there factors through the image of H_g in H/H^C, and any character on that image extends to H/H^C because Q/Z is divisible (for finite groups this follows directly by adjoining one cyclic coset generator at a time and choosing a root of its value). Thus it is a restriction of a character trivial on H^C. We use Q/Z-valued characters; all have exponent dividing p^n, so this is precisely the available Kummer dual after choosing a compatible root system.
+
+By the explicit Coleman threshold divisibilities in §15, put A_i=2p^{i−1}, B_i=(p+1)p^{i−1}. In the coordinates b=a,c=c_phi e:
+- At A_i≤C<B_i, the constraints are p^{n−i+1}|a and p^{n−i}|c_phi e, so the projection to e is exactly p^max(0,m−i)·Z/p^m. If m=0 this is trivial; when D≥n it is trivial as well.
+- At B_i≤C<A_(i+1), i<n, the constraints are p^{n−i}|a and p^{n−i+1}|a−p c_phi e. Such an a exists precisely when p^{n−i}|p c_phi e, i.e. p^max(0,m−i−1)|e; one can choose a≡p c_phi e in Z/p^n. Thus the projection equals p^max(0,m−i−1)·Z/p^m.
+- For C<2 the projection is trivial, and at C≥B_n it is full.
+These facts, together with exact annihilator restriction, imply that the intersection H^u∩H_g drops one cyclic level at B_n-upper break values
+  T_1=1,
+  T_j=B_(j−1)−1=(p+1)p^{j−2}−1 for 2≤j≤m.
+Indeed the first projected character of golden order p appears at conductor A_1=2. The order p^j projection for j≥2 first appears at B_(j−1); previous A_(j−1) has only order p^(j−1). Because m≤n, index j−1 is always <n. These give every drop, with no hidden assumption of product ramification. In particular the first higher split-relative intersection break differs from the pure golden B_n break because of actual mixed-conductor cancellation.
+
+### 16.2. Relative upper jumps over P_n
+
+For the uniformizer tower P_n/B_n, §14 computed its upper breaks U_i=2p^i−1 for 1≤i<n and U_n=(p+1)p^{n−1}−1. Let ψ=ψ_{P_n/B_n} be its inverse Herbrand function. Lower intersection and tower composition give the intrinsic upper groups of H_g over P_n by reparametrizing H^u∩H_g at ψ(u). Therefore its j-th relative upper break is V_j=ψ(T_j).
+
+Since T_1=1<U_1, V_1=1. For j≥2, T_j lies strictly between U_(j−2) and U_(j−1), with U_0=1 used as a harmless reference point before the first actual break. All involved indices are <n. At U_(j−2), §14's ordinary upper-index sum gives
+  ψ(U_(j−2))=1+2(p^{2j−4}−1)/(p+1)
+(including j=2 with ψ(1)=1). Between U_(j−2) and U_(j−1), ψ has slope p^{j−2} (for j=2 it has slope one). The distance T_j−U_(j−2) is (p−1)p^{j−2}. Hence the complete split relative upper sequence is
+  V_1=1,
+  V_j=1+2(p^{2j−4}−1)/(p+1)+(p−1)p^{2j−4}, 2≤j≤m.
+The faithful character of exact golden order p^j over P_n has conductor V_j+1. The first higher break, if m≥2, is p, strictly smaller than the inert first higher break 2p−1 of §14. In general the exact inert-minus-split gap for j≥2 is
+  [1+2(p^{2j−2}−1)/(p+1)]−V_j=(p−1)p^{2j−4}>0.
+This quantitative separation is structural and universal for each active layer; it is not a numerical observation or a statement that the original WSS depth differs between split and inert (d controls the number of layers).
+
+For m≥1 the relative discriminant exponent is
+  D(E_n/P_n) = 2(p−1)+sum_{j=2}^m (p^j−p^{j−1}) (V_j+1).
+Since V_j+1=[(p²+1)p^{2j−4}+2p]/(p+1) for j≥2, summing gives
+  D_split(E_n/P_n) = 2(p−1)
+       + [p(p²+1)(p^{3m−3}−1)/(p²+p+1)+2p²(p^{m−1}−1)]/(p+1).
+For m=0 the extension is trivial and the discriminant exponent is zero. The sum form exhibits integrality; the closed form follows from geometric series. Discriminant transitivity yields D(E_n/B_n)=p^m D(P_n/B_n)+D(E_n/P_n), with the ordinary P_n formula of §14. Thus the entire primary relative filtration previously known only in the inert reflection-separated setting is now also exact at split primes, with a distinct and explicit staircase. No reflection argument at a single split place or assertion of worldwide novelty is used.
+
+**Boundary.** All field attachment here is written. The classical Coleman exact rank-two local formula is the cited input, not proved anew. The theorem closes the relative primary golden false-Tate split-profile gap left in §14.4; its arithmetic depends only on p,n,d because c_phi divided by p^D is a local unit, and arbitrary such a unit changes labels but not projection sizes. It does not evaluate a secondary Kummer cocycle or prove WSS existence; no new actual exceptional prime is claimed.
+
+Exact arithmetic replay dec28-16-wss-split-false-tate-replay.js: 378 (p,n,m) profiles, 6,700,310 literal Coleman dual-character actions, 718 exact projected subgroup tests, 1,155 relative Herbrand rows, 840 strict inert-minus-split gaps, 378 direct conductor sums/discriminant transitivity checks, all PASS. They check character arithmetic, not actual local field computation. Separate native dec28-16-wss-GoldenSplitFalseTate.lean: genuine prior import GoldenFalseTateProduct.mixed_herbrand_closed, exact projected-lattice existence, split-break closed form, inert-split gap, first higher split jump, discriminant sum. Actual Lean4.35 stdin EXIT0 no warnings, five theorem endpoints standard3 subsets. Complete field/Kummer/Artin attachment remains written level independently reviewed, not native. Prior sealed §15 files unchanged; this is a distinct follow-up.
+
+Independent mathematical review PASS: projected dual annihilator, strict Coleman steps, actual uniformizer tower Herbrand function and discriminant transitivity. Independent 132 profiles, 286,788 Coleman computations, 2,628 minimum-lift projections, 128 piecewise Herbrand rows, 132 mixed conductor sums; all PASS. The intrinsic local primary split-relative profile gap is closed, not the WSS prime existence problem.
+
+## 追加锚（本行以下为增补区）
