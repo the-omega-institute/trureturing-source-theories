@@ -743,3 +743,83 @@ Exact controls: the separate evidence artifact tests 585 (p,n,m) integral profil
 Independent review checked actual Kummer independence, involutive reflection and both relative Herbrand formulas, including 900 exact profiles, 7,280 pure and 8,060 mixed intervals, 3,640 transformed jumps, 2,860 coincident breaks and 45,490 character sums. All PASS; classical pure uniformizer formula explicitly credited, no actual valued-field Lean claim.
 
 ## 追加锚（本行以下为增补区）
+
+## 15. Exact full-twist golden ray-character filtration at inert and split primes
+
+**Scope and library-first record.** Section 14 treated the *local* mixed uniformizer and primary golden radical, and deliberately left the individual split-place cancellation uncomputed. Here the target is the full *global* prescribed-character ray quotient over the actual golden field, including its split anti-S-unit direction. The inspected protected dev is ae6a2bbe37909bac75d1c82ccdffcad52fb8d66d. [PrimaryGoldenRamification](https://github.com/the-omega-institute/trureturing/blob/ae6a2bbe37909bac75d1c82ccdffcad52fb8d66d/D5/S3/Arith/CyclotomicFields/PrimaryGoldenRamification.lean) blob 74cbed4ffa6c7c86cda54fa4462623d05dd9dcc8 (#47752) and [GoldenFalseTateProduct](https://github.com/the-omega-institute/trureturing/blob/ae6a2bbe37909bac75d1c82ccdffcad52fb8d66d/D5/S3/Arith/CyclotomicFields/GoldenFalseTateProduct.lean) blob a8503b40e09df71eb2c0715a816bbd94df3a6ba0 (#47756) furnish the native arithmetic and the preceding written primary/mixed filtration. [GoldenCyclotomicDescent](https://github.com/the-omega-institute/trureturing/blob/ae6a2bbe37909bac75d1c82ccdffcad52fb8d66d/D5/S3/Arith/CyclotomicFields/GoldenCyclotomicDescent.lean) blob c585af025d4a2ab76cf7f18bbe0600130226533d (#46914) furnishes tame torsion correction/invariant-class descent and the paper-level full-twist unramified quotient. The present theorem determines that character group at every symmetric ray conductor, not the full (untwisted) ray class group. Exact source volume WSS_EXCEPTIONAL_CAYLEY_GLOBAL_HISTOGRAM.md inspected blob c93a112aa3d380d413369af0f37a9ce4aec3f0c1. Book example-primer/en/ch02-lucas.md inspected main blob e4f61e257a32e430fdd2d5f33c9e4005daf77ea5 supplies literal golden arithmetic; RH archive README main blob f752bd2ee55cd6e4a992dc2ab3d85a4584656cef is relevant to analytic class-field context but no RH implication is needed for this exact calculation. Org PR/issue searches for split golden conductor, ray Kummer conductor, golden ray filtration found earlier secondary norm and descent work (not the full symmetric conductor ladder). Classical split-local conductor law is due to Coleman, not this project; see [R. T. Sharifi, Ramification Groups of Nonabelian Kummer Extensions](https://www.math.ucla.edu/~sharifi/publ/ramgps.pdf), §3 Theorem 5 (directly inspected p.5). We explicitly use this result (Coleman–McCallum reciprocity) for the Q_p completion. The new application is the actual golden global S-unit lattice and its exact ray filtration, not a priority claim for the local formula or a WSS solution.
+
+### 15.1. Global descent and the literal anti-S-unit parameters
+
+Let K=Q(sqrt(5)), phi=(1+sqrt(5))/2, p odd p≠5, E_n=K(mu_{p^n}), 1≤k≤n, M=p^k, d=v_p(F_{p−(5/p)}), D=d−1. Use arithmetic Artin Frobenius and the left Galois conjugation action as in #46914. Write t(g)=±1 for the action of g∈Gal(E_n/Q) on K, and c_k(g) for the action exponent on mu_M. For integer C≥0 put m_C=∏_{wp|p} wp^C in E_n (all primes above p, same exponent, normalized in each local E_n completion). Define
+  H_{n,k}(C)={f:Cl_{m_C}(E_n)→Z/M additive | f(gA)=t(g)c_k(g)f(A)}.
+For C=0 the ray modulus is the trivial modulus. There are no real places in E_n. A global Kummer class x∈E_n×/(E_n×)^M gives a character to Z/M after choosing a primitive M-th root: adjoining alpha=x^(1/M) makes f_x(Artin A) the exponent of Artin(A)(alpha)/alpha. The character belongs to the above Hom group precisely if the Kummer extension is unramified away from p and its local Artin conductor exponent at every wp|p is at most C. This is the usual Kummer/class-field duality for the specified ray modulus. The conductor of the cyclic extension equals its faithful Kummer-character conductor, with conductor zero for the trivial/unramified case.
+
+As in #46914, naturality gives f_{g[x]}(gA)=c_k(g)f_x(A); hence the full twist is equivalent to g[x]=[x]^{t(g)}. Since K is disjoint from the p-power cyclotomic extension (quadratic conductor 5, p≠5), this means invariant under Gal(E_n/K) and odd under quadratic reflection. The tame torsion correction and cyclic Hilbert 90 of #46914 descend the invariant class uniquely to K×/(K×)^M. Explicitly a generator of Gal(E_n/K) has exponent a with a−1 invertible mod M; if sigma x/x=y^M, telescoping gives N(y)^M=1 with N(y) a fixed M-torsion element, hence N(y)=1; Hilbert 90 supplies the descent. If a K element becomes an M-th power in E_n, its root is corrected by tame torsion and descends to K, proving injectivity. No division by wild degree occurs.
+
+At every prime of K away from p the cyclotomic extension is unramified, so the descended Kummer class is unramified there exactly when valuations are multiples of M: necessity follows from taking a root in an unramified extension without increasing ramification index, and sufficiency follows by removing an M-th power of a local uniformizer and using Hensel on a unit (residue characteristic prime to p). K has class number one (Minkowski bound sqrt(5)/2<2); its unit group is generated by sign and phi, as in #46914. Thus every such descended class is represented by a p-S-unit, with independent exponent coordinates modulo M, sign trivial since M odd.
+
+At inert p there is one fixed prime, generated by p. Oddness of the class under reflection forces its p valuation to satisfy a=−a mod M, hence a=0 because p odd. Thus every possible character is uniquely represented by phi^e, e∈Z/M.
+
+At split p choose one prime P above p, its integral principal generator pi, and the conjugate generator pibar at the other prime. Then sigma=pi/pibar has valuation +1 at P and −1 at Pbar. Oddness forces the pair of valuations to be (a,−a) mod M. The full anti-S-unit class is therefore uniquely
+  x=sigma^a phi^e,  (a,e)∈(Z/M)^2.
+Indeed multiplying by sigma^(−a) removes residual valuations and leaves a global unit. Conversely these classes are odd because sigma conjugates to sigma^(-1), phi to −phi^(-1), and the sign is an M-th power. Uniqueness follows first from valuations then from unit exponents. The choice of generator pi can shear the exponent labels (multiplying by a golden unit), but does not alter the ray character group or its sizes. The anti-valuation direction is essential at split primes; retaining only the global unit would lose characters.
+
+### 15.2. Inert conductor ladder
+
+At the inert completion B_n=K_v(mu_{p^n}), §13 (also valid with radical exponent p^k≤p^n) gives the exact conductor of phi^e. Let v_p(0)=∞ for the exponent residue, and set r=max(0,k−D−v_p(e)). The local cyclic degree is p^r. If r=0 the extension is split and conductor zero; if r>0 its faithful character has conductor 2p^{r−1}. Thus H_{n,k}(C) is the cyclic exponent subgroup
+  e∈p^max(0,k−D−q(C)) (Z/M),
+where q(C)=0 for C<2 and otherwise q(C)=max{j≥1 : 2p^{j−1}≤C}. Its order is p^min(k,D+q(C)). This includes the unramified result of #46914 exactly at C=0,1. Growth can occur only at the exact conductor thresholds 2,2p,2p²,…, and saturation means the full golden unit exponent module. The conductor criterion is independent of n≥k.
+
+### 15.3. Split conductor law and individual cancellation
+
+Identify K_P≅Q_p via the selected split place P. The local multiplicative decomposition Q_p×=p^Z × mu_(p−1) × (1+pZ_p), with logarithm, gives unique coordinates
+  sigma = xi_sigma p (1−p)^c_sigma,
+  phi = xi_phi (1−p)^c_phi,
+where c_sigma,c_phi∈Z_p and v_p(c_phi)=D, using the Binet principal depth and v_p(log(1−p))=1. Let lambda=1−p c_sigma, a p-adic unit, and
+  R=p c_phi / lambda,  v_p(R)=D+1.
+For x=sigma^a phi^e, its non-torsion local coordinates are b=a and c=c_sigma a+c_phi e. The other split place, identified by conjugation with the same Q_p, negates both coordinates (the sign of phi is prime-to-p torsion), so the conductor at the two places is EXACTLY the same for this anti-S-unit class. This differs from §14.4's mixed rational p plus golden unit, where only the second sign reverses.
+
+We use the classical explicit Coleman conductor formula for the cyclic extension Q_p(mu_{p^n},y^(1/p^n))/Q_p(mu_{p^n}), with y=xi p^B(1−p)^A, B∈Z,A∈Z_p. Put u=min(v_p(B),v_p(A)+1), delta=B−pA. Its conductor exponent is:
+- (p+1)p^(n−u−1) if u=0, or u<n and v_p(delta)>u;
+- otherwise 2p^(n−u) if 1≤u<n, or u=n=v_p(A)+1;
+- zero otherwise.
+This is [Sharifi §3 Theorem 5](https://www.math.ucla.edu/~sharifi/publ/ramgps.pdf#page=5), attributed to Coleman, including the strict cancellation condition. For radical exponent M=p^k over B_n=Q_p(mu_{p^n}), apply it to y=x^(p^(n−k)); the extension fields coincide since all p^n-th roots of unity lie in B_n. Thus use B=p^(n−k)a, A=p^(n−k)(c_sigma a+c_phi e). The torsion coordinates play no role.
+
+Define ordered integer thresholds A_i=2p^(i−1), B_i=(p+1)p^(i−1), 1≤i≤n. They strictly interleave A_i<B_i<A_(i+1). Even when not every threshold is attained by the restricted global module, this full list brackets every possible local conductor. From Coleman:
+- C<2: conductor zero iff B,A are divisible by p^n.
+- C∈[A_i,B_i): conductors at most C are exactly v_p(B)≥n−i+1 and v_p(A)≥n−i.
+- C∈[B_i,A_(i+1)), i<n: exactly v_p(B)≥n−i and v_p(B−pA)≥n−i+1.
+- C≥B_n: every local class is allowed.
+To justify the middle two equivalences explicitly, put s=n−i. At A_i a value with u≤s cannot pass: if u=s its cancellation conductor is B_i>A_i (when s>0) and its generic conductor still exceeds A_i; s=0 is the exceptional top nonunit formula, also B_n. Every u≥s+1 passes. At B_i with i<n, s≥1; one may also allow u=s with v_p(delta)>s. This union is exactly the stated pair of divisibilities: v(B)≥s,v(delta)≥s+1 imply v(A)≥s−1 and u≥s; if u=s it is the cancellation alternative, while u≥s+1 automatically has both divisibilities. No approximation to the p-adic digits is used.
+
+Dividing the common factor p^(n−k) yields the actual global exponent subgroup in split case:
+
+**(0) C<2.** a=0 in Z/M and e∈p^max(0,k−D) (Z/M). Order p^min(k,D).
+
+**(A) A_i≤C<B_i.** Let s=k−i (may be negative). The exact subgroup is
+  a∈p^max(0,s+1)(Z/M),   e∈p^max(0,s−D)(Z/M).
+Indeed c_sigma a is automatically divisible by p^s once a is divisible by p^(s+1) when s≥0; c_phi has exact valuation D. If s<0 no c constraint is present and the asserted exponents truncate to zero. Its cyclic factors have exponents min(k,i−1), min(k,D+i); in particular the order is p^[min(k,i−1)+min(k,D+i)].
+
+**(B) B_i≤C<A_(i+1), i<n.** If s=k−i≥0, the exact constraints are
+  a∈p^s(Z/M),  lambda a−p c_phi e∈p^(s+1)(Z/M).
+Equivalently, applying the shear (a,e)↦(a−R e,e), the subgroup is rectilinear:
+  a−R e ∈p^(s+1)(Z/M),   e∈p^max(0,s−D−1)(Z/M).
+Proof: lambda is a unit. Once a−R e is in p^(s+1), the condition a∈p^s is equivalent to R e∈p^s, precisely the e condition by v_p(R)=D+1. Conversely these conditions imply both required divisibilities. When s<0 the constraints are vacuous. Thus uniformly the cyclic factors have exponents min(k,i−1), min(k,D+i+1), and order p^[min(k,i−1)+min(k,D+i+1)]. Although the order and abstract group do not depend on the other p-adic coefficients, the embedded subgroup's mixed cancellation direction uses the exact R. This is the missing individual split cancellation arithmetic: the two local directions may cancel at Coleman levels if and only if the mixed congruence holds, not by a false product of their pure conductors.
+
+**(top) C≥B_n.** Full (Z/M)^2. In particular, if n>k both pure directions have saturated already by A_(k+1)=2p^k; if n=k the last anti-valuation digit requires B_n=(p+1)p^(n−1). These cases use the true top uniformizer conductor, not an extrapolation of the generic formula.
+
+The above gives not merely order but actual canonical exponent subgroups (up to the declared choice of split generator). Every member is the radical of the explicit anti-S-unit and every prescribed-character ray class element is recovered by global descent. Every transition for increasing C is literal inclusion of these exponent subgroups, with fixed root choices. We make no assertion of naive norm maps of whole ray groups at fixed C across n, since those need a modulus-contraction check.
+
+### 15.4. Consequences and limitations
+
+(a) At C=0 and 1 either splitting type gives *exactly* the previously proved unramified prescribed twist Z/p^min(k,D), so WSS is detected by presence of this unramified layer, not by existence of ramified characters. (b) At the rational ideal modulus p O_{E_n}, C=(p−1)p^(n−1). At inert primes this already saturates the unit exponent module (p odd implies p−1≥2). At split primes, if n>k this C≥A_(k+1) also saturates both directions. If n=k, then A_n≤C<B_n and precisely the final valuation digit is missing: abstract group Z/p^(k−1) × Z/p^k. The rational modulus p² saturates both split directions for every n≥k (2(p−1)≥p+1). Thus the ordinary rational modulus p largely erases the WSS distinction in this prescribed twist; the actual local conductor ladder identifies where it lies.
+
+(c) At A_i→B_i for i<n the split character group can grow by at most one p-factor, precisely when D+i<k (the unit exponent in the shear chart gains one digit). At B_i→A_(i+1), it can grow by at most one p-factor, precisely when i≤k (the valuation exponent gains one digit); at the exceptional top B_n for n=k, the final valuation digit grows. Inert groups never gain at B_i. These counts follow directly from the displayed cyclic factors; no multiplicity of local conductor grades is inferred from pure cyclic towers alone.
+
+(d) The exact nonzero ray quotients are ordinary class-field consequences of local ramification and global S-unit descent, not a WSS prime existence theorem. This is the prescribed quadratic×cyclotomic character component, not a classification of the complete ray class group or the secondary compact-support WSS class of #39202. The Coleman formula is explicitly prior classical local theory; native Lean below covers only the actual finite exponent shears/cardinality and arithmetic, not the global/local field or class-field theorems.
+
+**Exact controls.** Portable companion dec28-16-wss-ray-character-replay.js: 636 profiles, 3,312,636 exact exponent pairs, 29,525,134 Coleman-vs-lattice membership checks, 5,326 subgroup-cardinality checks, including 578,922 actual split golden exponent pairs and 84 literal p-adic principal-coordinate lifts at 20 split primes (actual pi with norm ±p, both conjugate local coordinates checked, golden Binet depth checked). Synthetic higher D panels do not assert actual WSS primes. These replay local conductor arithmetic and exact lattice intersections; they are not class-field or ray-class numerical computations. Native candidate dec28-16-wss-GoldenRayFiltration.lean compiled actual Lean 4.35 via stdin in the existing pinned Mathlib project, EXIT0 no warnings, nine checked declarations with standard3-subset axioms: cancellation_congruence_shear, mixed_grade_shear, shearEquiv, sheared_rectangle_card, divisibleFinEquiv, divisible_fin_card, power_digit_card, ray_rectangle_count, scaled_unit_dvd. This gives literal finite integer congruence shear and finite cardinalities. The global class-field and local Coleman-theory attachment remains written, independently reviewed; no native-valued-field claim.
+
+Independent primary-source and mathematical review PASS, including original Sharifi §3 Theorem 5 (page 5), all global descent and split anti-S-unit coordinates. Independent exact 456 profiles, 3,144 threshold counts, 14,831,208 exponent/threshold comparisons, all PASS. No WSS prime existence claim.
+
+## 追加锚（本行以下为增补区）
