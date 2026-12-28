@@ -747,3 +747,59 @@ Rebase at each of the three vertices to conclude every putative full common-Four
 Independent mathematical review of §20.1 passed: nonconstant projected affine directions, left normal product characterization, common left and independent right physical rephasings, preserved relative quaternion row product, exact scaling and reversed-edge rebase. A separate nonauthor review of §20.2–20.4 also passed: literal quaternion product and Fourier coefficient signs, affine mass equations, Cramer/rank-one line-circle test and rank-zero boundary contradiction, and compact uniform separation. Author exact replay in the rational multiquadratic field Q(sqrt(3),i) passed 900 panels, including 400 actual literal Incident pairs, 10,800 Fourier product coefficient identities, 10,800 twisted direct Fourier and norm identities, and 2,700 quaternion relative rephasing identities. These are controls of the analytic identities, not a numerical feasibility scan. No arbitrary-twist covering result is claimed. The actual native shared-normal attachment supplies the gauge reduction to two Compatible Incidents; the external interval certificate settles that literal chart. The independent cyclic-convolution replay also passed 1,000 exact rational unit-mode panels and 18,000 literal harmonic and affine mass equalities. The remaining all-three-independent-normal shapes and arbitrary-quartet physical lift are separate outstanding problems.
 
 ## 追加锚（本行以下为增补区）
+
+## 21. Both zero covariance: exact arbitrary-twist exclusion
+
+Author contribution: Alexa, MUB research line, 29 December 2026. Continuation of [§20 source #1436](https://github.com/the-omega-institute/trureturing-source-theories/pull/1436), with separate [exact author and independent replay #4041](https://github.com/the-omega-institute/trureturing-experiments/pull/4041). No unsettled shape-cover result is included.
+
+**Theorem 21.1.** In the full actual twisted relative Fourier chart of §20.2, no compatible pair has both covariance real coordinates C=E=0, for any unit twist η, including arbitrary actual incident cubic phases. This closes the joint critical point without using the shared-normal-only covariance floor. By compactness it also excludes some uniform neighborhood of the both-zero locus; no numerical radius and no claim of exclusion of all 0<max(|C|,|E|)<1/4.
+
+### Normalization and exact mean equations
+
+At C=E=0 the native mean covariance identity gives a=b=c=e=0. Both offset circles then are signs ±1. Normalize t=s=v=u=1 as follows: negate U if needed so t=1; if s=−1 simultaneously conjugate U and actual twisted V by I, which negates their beta components and preserves relative flatness. Negate actual V if needed to make v=1. If its canonical beta offset u is −1, replace the canonical beta array δ by −δ and η by −η, leaving actual V unchanged. This preserves its separate Incident gates. Finally simultaneously reverse cyclic row labels i↦−i if necessary; this conjugates covariance modes and exchanges the two nonzero Fourier characters, preserving every full flatness condition. Thus d=i, f=ε i with ε∈{−1,1}. The literal unit phases h and λ=conj(p)^3 remain arbitrary; there is no division by C,E.
+
+Write h=x+i y and η=z+i w, x²+y²=z²+w²=1. Section 20.3 gives zero-mode profiles
+P0=1+2x, Q0=1+2ε x, R0=i(1−2ε y), S0=−i(1+2y).
+In the remainder v and u denote the two coordinates of h, not the earlier constant offsets. When ε=+1 put v=x, u=y and μ=1+z. The alpha mean gate is μ(1+2v)²=3. The beta mean gate expands to μ(4u²−1)=1. When ε=−1 put v=y, u=x and μ=1−z. The beta mean gate is μ(1+2v)²=3 and the alpha mean gate is μ(4u²−1)=1. In both orientations, u²+v²=1 and μ≠0, so eliminating μ gives
+4v²+v−2=0,
+μ(3−4v²)=1.
+Using 4v²=2−v, obtain μ(1+v)=1. Since (4v−2)(1+v)=v, we have z=−(4v−2) for ε=+1 and z=+(4v−2) for ε=−1. Thus
+4u²=v+2,   w²=20v−11.
+These are exact consequences of both mean gates without choosing a root sign or dividing by a vanishing expression. In particular u≠0 (otherwise v²=1 contradicts 4v²+v−2=0).
+
+### Nonconstant masses force a nonzero augmented determinant to vanish
+
+Use §20.3 with means zero and offsets one. Write Q=η, H=h and L=λ (all unit). For α+,β+,α−,β− respectively, the complex nonconstant profiles (divided by their common unit Fourier mode p or conj p) are
+A_0 L+B_0, A_1 L+B_1, A_2 conj L+B_2, A_3 conj L+B_3,
+where
+A_0=conj H(1−ε conj Q), B_0=i(H−1)+conj Q(−1+ε H),
+A_1=conj H(ε Q−1), B_1=Q(1−ε i H)−H+i,
+A_2=H(1−ε conj Q), B_2=i(conj H−1)+conj Q(1−ε conj H),
+A_3=H(1−ε Q), B_3=Q(1+ε i conj H)−conj H−i.
+Each squared modulus must be six. Writing L=l+i m, each is an affine scalar equation a_j l+b_j m+c_j=0 with c_j=|A_j|²+|B_j|²−6, a_j=2Re(A_j conj B_j), and b_j=−2Im(A_j conj B_j) for j=0,1 or the opposite sign for j=2,3. These follow by ordinary expansion using |L|=1.
+
+Use the first three rows j=0,1,2. A solution requires their augmented 3×3 determinant det[a_j,b_j,c_j] to vanish. Set T_j=(a_j+b_j)/2, D_j=(a_j−b_j)/2; that determinant equals −2 det[T_j,D_j,c_j]. Substitution of the exact mean relations yields the following explicitly reduced rows (T,D,c). In the same-handed case ε=+1:
+- (u[(4v−2)w+16v−10], −3vw−6v+6, 4(v−1)(w+1));
+- (u[(2−4v)w+6], 3vw−2v+2, 4(1−v));
+- (u[(4v−2)w−16v+10], −3vw+6v−6, 4(v−1)(1−w)).
+In the opposite-handed case ε=−1:
+- (u[(2−4v)w−6], −3vw−2v+2, 4(1−v));
+- (u[(4v−2)w−16v+10], 3vw−6v+6, 4(v−1)(1−w));
+- (u[(2−4v)w+6], −3vw+2v−2, 4(1−v)).
+
+Direct expansion of the original augmented determinant det[a_j,b_j,c_j]=−2 det[T_j,D_j,c_j] gives respectively a negative or positive sign times
+32u(v−1)[4v²w²−16v²−15vw²+44v+2w²−28].
+Now substitute w²=20v−11. The bracket equals
+80v³−360v²+249v−50
+=(20v−95)(4v²+v−2)+384v−240.
+On the exact mean quadratic, the determinant thus equals ±32u(v−1)(384v−240). None of these factors is zero: u≠0 as above; v≠1 by direct substitution in the quadratic; v=5/8 would give 4v²+v−2=3/16≠0. Contradiction. This uses only the first three nonconstant mass equations, without dividing by any determinant or choosing numerical roots. The fourth mass equation is not needed.
+
+All reductions are exact polynomial identities. The companion symbolic replay checks the coefficient reductions directly by polynomial division against 4v²+v−2, 4u²−v−2, w²−20v+11, the explicit determinant factor and final quotient. As an independent algebraic route, the six literal Laurent mass residuals in H,L,Q over Q(i) (replace conjugates by reciprocal on unit circles) give saturated ideals with exact Gröbner basis [1] in both handedness cases. The displayed real determinant proof does not depend on this solver result. The exact native candidate supplies the mean-quadratic reduction, both determinant factor identities and the two scalar impossibility theorems. The native scalar candidate is separate and awaits normal admission; the physical-to-polynomial attachment is written mathematics, not native all at once. The replay checks 33 exact polynomial identities.
+
+### Scope and compactness
+
+Since the full actual twisted chart has compact Incident row coordinates and unit η, a sequence of compatible triples with C,E→0 would have a convergent subsequence giving a forbidden jointly critical configuration. Thus some positive uniform neighborhood of the both-zero covariance locus is excluded even for arbitrary twist. This is stronger than the shared-normal-only critical bound and handles both-zero covariance without defining a shape-determined cubic. It does not supply a numerical radius or settle every small but nonzero covariance shape, the all-three-independent-normal chart, or arbitrary MUB6.
+
+Independent nonauthor mathematical review PASS, including zero covariance signs, physical relative Fourier normalization, both mean equations, all reduced coefficient rows and the original augmented determinant factor. Independently reconstructed the literal harmonic-to-determinant identities in exact symbolic arithmetic for both handedness signs; replay EXIT0. The factor of 32 belongs to the original augmented determinant, while the transformed T,D,c determinant has the opposite sign and factor 16. The compact neighborhood is nonquantitative. No full small-nonzero or unrestricted MUB6 claim.
+
+## 追加锚（本行以下为增补区）
