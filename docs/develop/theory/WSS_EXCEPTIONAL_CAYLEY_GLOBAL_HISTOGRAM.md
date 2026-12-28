@@ -1675,4 +1675,83 @@ Thus the augmentation threshold cannot in general be improved to the weaker suff
 
 Independent nonauthor mathematical audit PASS: exact weighted leading reduction and classical congruence attribution, cyclic group ring content/minimum Smith, local augmentation unit criterion, monotone homogeneous horizon, Newton slope and sharp binomial threshold. Independent full author replay EXIT0 with identical counts above. Portable replay is available in [experiments PR #4087](https://github.com/the-omega-institute/trureturing-experiments/pull/4087). No actual WSS prime asserted.
 
+## 29. Integral and graded cyclotomic fiber products: exact first departure from homogeneous class Smith vectors
+
+**Repository-first scope.** Actual protected source-theories dev inspected 9eea1e4f95dd805010c6fcc4fbddb80a8c9cc0b6, WSS_EXCEPTIONAL_CAYLEY_GLOBAL_HISTOGRAM.md blob ead4d71d99d83d6aff479e7f274926ee50313238 contains merged §§17–28. Use the actual finite signed cyclic class module of §§18–19, the precise residue-line integral fiber-product method of §27, and the actual homogeneous Smith horizon plus classical weighted augmentation filtration of §28. The new mathematical result gives a full explicit invariant-factor formula for the *first departure from homogeneous class growth*, at any actual golden depth and any degree for which the preceding level is homogeneous. It also identifies a graded algebra degeneration mirroring the integral gluing, and an exact associated-graded near-homogeneous Smith split. No actual WSS-prime existence assertion or new native claim.
+
+### 29.1 The exact integral cyclotomic gluing and its graded degeneration
+
+Fix p odd, a level n≥2, N=p^(n−1), h=N/p and H=N−h. Put ω(T)=(1+T)^h−1 and Q(T)=Φ_N(1+T), so (1+T)^N−1=ω(T)Q(T). Let
+ S_n=Z_p[T]/(ω Q), S_(n−1)=Z_p[T]/ω, O=Z_p[α] where α=ζ_N−1, and C=F_p[t]/t^h.
+The polynomial Q is monic Eisenstein of degree H, so O≅Z_p[T]/Q, the totally ramified ring of integers with uniformizer α. In S_(n−1), (1+T)^h=1, so Q(T)=Σ_(j=0)^(p−1)(1+T)^(jh) maps exactly to p. Consequently Z_p[T]/(ω,Q)=S_(n−1)/p≅C. In O, ω(α)=ζ_N^h−1 has uniformizer grade h (the shift of a primitive p-th root). Hence O/(ω(α))=O/(α^h)≅C, as p∈α^H O and H≥h, with the common map T↦t.
+
+Since ω and Q are monic and coprime over Q_p, the natural evaluation map from S_n to S_(n−1)×O is injective: the product of the two monic polynomials divides any integral polynomial divisible by both over Q_p. Its image is exactly the fiber product
+  **S_n ≅ {(x,y)∈S_(n−1)×O : x mod p=y mod α^h in C}.**
+For surjectivity onto this image, a compatible pair of polynomial representatives F,G differs by an element of the ideal (ω,Q); writing F−G=ω A+Q B, the polynomial F−ω A represents both residues. Thus the integral gluing is exact, and the index of S_n in S_(n−1)×O is |C|=p^h. This is not a rational Chinese remainder splitting.
+
+Weight p as H and T as one: on each quotient with its monic reduced basis define the descending filtration by the minimum H v_p(coefficient)+exponent. By §28's reduction argument the initial relation for S_n is t^N+π t^h, where π is the p-symbol of degree H. Indeed v_p binom(N,h)=1 and binom(N,h)/p≡binom(N−1,h−1)≡(−1)^(h−1)=1 modulo p; h is odd. All other terms of the relation have strictly larger weight. The lower relation ω has initial t^h: every other positive-degree coefficient is p-divisible, and H>h for p odd. The upper relation Q has initial t^H+π, by Eisenstein. In each case the associated graded vector space is free over F_p[π] with the respective reduced monomial basis. The initial monic relation gives a graded surjection from the corresponding polynomial quotient, and the free bases show it is an isomorphism. Thus
+  **gr S_n=F_p[π,t]/(t^h(t^H+π)),**
+  gr S_(n−1)=F_p[π,t]/t^h,
+  gr O=F_p[t] with π=−t^H.
+The ring gr S_n is itself the fiber product of the latter two graded rings over F_p[t]/t^h, because the principal ideals (t^h) and (t^H+π) in F_p[π,t] have intersection equal to their product (their generators are relatively prime in this UFD), and common quotient F_p[t]/t^h with π=0. The natural integral maps are filtered and induce exactly these graded quotient maps. This identifies the same lift-and-overlap structure integrally and in its weighted associated graded algebra, not an unrelated abstract graded analogy.
+
+### 29.2 Exact Smith recursion when the previous class level is homogeneous
+
+Use the actual §19 monogenic presentation at level n and prior homogeneous criterion §28. Let a=b_1>0 be the actual first ordinary class length. Assume the preceding level is homogeneous:
+  A_(n−1)≅(Z/p^a)^h.
+Then by §28 the actual multiplier P evaluated in S_(n−1) is p^a U for a unit U of S_(n−1). Denote w_L=p^a U, w_U=P(α)∈O. The latter is nonzero by actual finite class control; let M=v_α(w_U)=H v_p(w_U)≥h, because the common residue of w_L in C is zero. By factorization of ωQ and the exact resultants in §18, M is also the actual class increment b_n−b_(n−1). The notation M is an integer normalized upper valuation, not the modulus from prior sections.
+
+Let S'=S_(n−1)×O and R=S_n embedded as the fiber product above. Let w=(w_L,w_U)∈R. Exact monogenicity gives A_n=R/wR. For every integer k≥1 put J=wS'+p^k S'⊂R; both multipliers have zero common residue, so the inclusion holds. The componentwise ideals give
+ [S':J]=p^[h min(a,k)+min(M,kH)]
+because lower w_L is p^a times a unit and upper O is a DVR. As [S':R]=p^h,
+ [R:J]=p^[h min(a,k)+min(M,kH)−h].
+The remaining index is computed by the common residue map ℓ:S'→C given by the difference of the two components. The map φ:S'⊕S'→J, (u,v)↦w u+p^k v, is surjective, and R⊕R is the kernel of ℓ⊕ℓ. Thus
+ J/(wR+p^k R) ≅ C²/(ℓ⊕ℓ)(ker φ).
+The componentwise kernel equations are independent. Their residue images are each rank-one free C graphs inside C², with the following descriptions.
+
+For lower component S_(n−1), w_L=p^a U, p-torsion freeness permits division by the smaller p-power. If k<a, the graph is all (x,0); if k>a, all (0,y); if k=a, all (x,−U_bar x), where U_bar∈C^×. All indicated residues are attained because S_(n−1)→C is onto. For upper O, compare M with kH. If M≥kH, the graph is all (x,−r_k x), with r_k=(w_U/p^k) mod α^h; this is integral and has truncated T-order min(h,M−kH). If M<kH, the graph is all (−s_k y,y), s_k=(p^k/w_U) mod α^h with truncated order min(h,kH−M). Both graphs have F_p dimension h because the displayed free coordinate ranges over C. The sign from ℓ does not affect the graph subspace. Thus their span has dimension 2h−d_k where d_k is the dimension of their intersection; the quotient C² by this span has dimension d_k. Consequently
+   **log_p|A_n/p^k A_n|=h min(a,k)+min(M,kH)−h+d_k.**
+These are exact cumulative Smith sizes, not an order-only product.
+
+Compute d_k as follows. In C=F_p[t]/t^h, kernel dimension of multiplication by an element of truncated order v is exactly v (including zero element assigned order h).
+- If k<a, lower graph is the first axis. For M≥kH, intersection with upper graph (x,−r_k x) has dimension min(h,M−kH); for M<kH the intersection with the other graph is only zero.
+- If k>a, lower graph is the second axis. For M≤kH the dimension is min(h,kH−M) (at equality the unit graph has zero intersection); for M>kH the dimension is zero.
+- If k=a and M≠aH, the intersection is zero: either the upper graph differs from the unit lower slope by a nilpotent element (M>aH), or the equation between the lower unit graph and upper reverse nilpotent graph forces its free coordinate zero because one minus a nilpotent is a unit (M<aH).
+- If k=a and M=aH, both graphs are of the first form with slopes units; then d_a=ord_t(U_bar−V_bar), truncated at h, V_bar=(w_U/p^a) mod α^h.
+This determines every d_k from the single grade M and, only at equality, one finite residue difference in C.
+
+### 29.3 Full explicit early Smith transfer theorem, including singular upper growth
+
+Write M=H q+r, 0≤r<H. Start with the direct-product exponent vector consisting of h copies of a (the lower homogeneous group), and the balanced upper vector of H−r copies of q and r copies of q+1. The actual finite class A_n is obtained as follows, with zero exponents omitted and the list sorted if desired:
+- **M<aH:** shorten the h largest upper exponents by one, and lengthen every lower exponent a to a+1.
+- **M>aH:** shorten every lower exponent a to a−1, and lengthen the h smallest upper exponents by one.
+- **M=aH:** let R_0=h−ord_t(U_bar−V_bar). The actual exponents are R_0 copies of a−1, N−2R_0 copies of a, and R_0 copies of a+1.
+
+Proof from the cumulative min formula: the deficit relative to the direct product is exactly h−d_k. For M<aH, q≤a−1. This deficit is zero for k<q, equals max(0,h−r) at k=q if q≥1, equals h for q+1≤k≤a, and zero for k>a. Shortening the h largest upper exponents gives precisely these accumulated deficits until lengthening the h lower exponents restores h for k≥a+1. When q=0, M≥h implies r≥h, so all shortened upper exponents are one, never negative. For M>aH, q≥a. The deficit is zero for k<a, h for a≤k≤q, equals max(0,r+h−H) at k=q+1, and zero thereafter. This is exactly shortening the h lower a's and lengthening the h smallest upper exponents: first H−r copies of q if needed, followed by q+1 copies for the remaining transfers. At equality all direct-product exponents are a and the only nonzero possible deficit is R_0 at k=a. Replacing R_0 exponents each by a−1 and a+1 produces precisely that deficit. In all cases the cumulative sums determine Smith invariant factors uniquely.
+
+In particular the next level remains homogeneous iff M=aH and the two normalized residues agree in C. The theorem computes the complete finite class group at the first nonhomogeneous level whenever it follows a homogeneous level (the initial level is always homogeneous). It does so at every golden depth D, regardless of the magnitude of singular upper class growth. This is stronger than merely knowing the first failure index, rate or minimum exponent in §28. It is conditional on the stated actual prior homogeneity, not a claim of universal cyclic factor splitting at later arbitrary levels.
+
+### 29.4 Associated-graded regular/singular test and exact near-homogeneous Smith split
+
+A direct sufficient condition for prior homogeneous level, and precise graded cross-link, is that the reduced representative of P in S_n has all weights ≥aH. Equivalently its coefficients of degree i<H have valuation ≥a, and those of degree H≤i<N have valuation ≥a−1 (because N=H+h<2H). Write its exact reduced polynomial
+   P_bar=p^(a−1)[p A(T)+T^H B(T)], deg A<H, deg B<h,
+with A(0) a unit, since augmentation P(0) has exact valuation a. In the lower ring S_(n−1), T^h is divisible by p, so T^H=(T^h)^(p−1) is divisible by p^(p−1). Therefore the lower multiplier is p^a times a unit with reduction U_bar=A mod(p,T^h) (the remaining term contains p^(p−2)). This proves previous level homogeneous. In upper O,
+ w_U/p^a=A(α)+(α^H/p) B(α) is integral, with α^H/p≡−1 mod α from the Eisenstein Q constant and coefficients. Consequently
+  **M=aH iff A(0)−B(0)≠0 mod p; otherwise M>aH.**
+If M=aH, comparison with the lower normalized residue in C gives U_bar−V_bar=−(α^H/p)B mod α^h. Since the factor is a unit, its truncated t-order is exactly ord_t(B mod p). Hence in the regular case the actual Smith vector is
+   R_0=h−ord_t(B mod p), with R_0 copies a−1, N−2R_0 copies a, R_0 copies a+1.
+In the singular case M>aH, the explicit transfer formula of §29.3 applies, with M computed by the exact signed cyclotomic evaluation from §18/§24 (degree-general resultant at each level). The excess cannot be inferred from just the initial symbol.
+
+The same regular criterion is intrinsic to the graded degeneration. The initial symbol of P_bar at weight aH is
+   σ=π^(a−1)(A(0)π+B(0)t^H) in gr S_n (residue coefficients).
+Its lower component is A(0)π^a, nonzero divisor in the free F_p[π]-module F_p[π,t]/t^h, and its upper component is (A(0)−B(0))π^a in the domain gr O. Thus σ is a nonzero divisor in gr S_n iff A(0)−B(0)≠0; when this difference is zero, its upper component vanishes and it kills the nonzero element represented by t^h, whose lower component is zero. In the regular case multiplication by P is strictly weight-increasing by exactly aH on every nonzero element: the product of initial symbols is nonzero, so the weight of the product is the sum. The initial ideal of (P) is exactly the principal graded ideal (σ), yielding
+   gr A_n ≅ (gr S_n)/(σ).
+Since gr S_n is free over F_p[π] on t^0,...,t^(N−1), the Hilbert series of the graded class quotient in this case is exactly
+   **(Σ_(i=0)^(N−1) z^i)(Σ_(j=0)^(a−1) z^(jH)).**
+Its dimension is aN, as independently follows from the full Smith vector. In the singular case the initial-symbol quotient has surviving upper-component classes and does not give the actual finite quotient without higher-weight information; the integral fiber-product formula nevertheless still determines the Smith vector once M is known. This explicitly distinguishes graded initial data from the actual integral arithmetic.
+
+**Exact controls.** Portable Node BigInt replay on six fixed cyclic rings (p=3,7,11, n up to four), 18 literal graded relation checks, 66 integral CRT residue compatibility profiles, 293 exact full companion multiplication Smith vectors and 1,487 cumulative quotient checks, including 59 below, 96 above and 138 equal-grade vectors (36 homogeneous). 138 finite equal-residue ranks, 54 weighted regular and 18 weighted singular profiles with 72 graded shape checks PASS. Synthetic multipliers were constructed to realize arbitrary tested upper grade M≥h while the lower multiplier is p^a times a unit, and every truncated equal-residue order, including both weighted regular and singular cases. They are finite-level nonsingular arithmetic examples, not assertions of actual golden exceptions or unrestricted global tower realizability. Complete proof written; no native or new WSS-prime existence claim.
+
+Independent nonauthor mathematical audit PASS: integral CRT and exact graded fiber product, prior homogeneous lower multiplier, C-residue graph intersections, exact below/above/equal grade elementary transfers and boundary q=0, weighted initial regularity and singularity, and graded Hilbert series. Independent full author replay EXIT0 with identical 6/18/66/293/1487/59/96/138/138/36/54/18/72 exact counts. Portable replay available in [experiments PR #4089](https://github.com/the-omega-institute/trureturing-experiments/pull/4089). No actual exceptional WSS prime asserted.
+
 ## 追加锚（本行以下为增补区）
