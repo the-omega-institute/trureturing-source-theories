@@ -2115,4 +2115,91 @@ More generally the same normalized golden quotient sign applies in every actual 
 
 Independent nonauthor mathematical audit PASS: fixed cyclic balanced-unit square classes, ordinary all-scale layer determinant profile and exact parity blind criterion, explicit synthetic minimal order-81 example with exact Gram and ordinary conjugacy, actual depth-one resonance parity and signed Fibonacci leading-unit condition, compatible tower adjunction and global square-root classification. Reviewer independently fetched protected actual native suppliers and exact source blob, checked primary Murray/Wall/Kawauchi attribution and reran full exact script EXIT0 with identical counts stated above. Portable replay available in [experiments PR #4104](https://github.com/the-omega-institute/trureturing-experiments/pull/4104). Actual p=3 is not exceptional; no presentation-independent ideal-class pairing or actual WSS-prime existence claim.
 
+## 35. Involution norm obstruction and the actual affine coordinate linking equivalence
+
+**Repository-first and prior art.** Actual protected trureturing/dev inspected 8de756b28e264e39296645a1ca63fe83113acdfb: GoldenMonogenicTower.lean blob 72a4392971c90b7405ecc3e2765083b12eabf2f1, GoldenAnalyticMoment.lean blob 40ca02dbfbbbb94d4f31b105acfa91a4f6ae9eb8, WSS owner Problems/wall-sun-sun-golden-unit-lift.md blob 42988bfe969dacdca1dc15320efcb065ceb22c1f. The relevant finite-field golden tower reference Library/Tower/first2017separablegenerators.md blob 1a04612bdd8d4a8af9192e0c51318b9a5e6a1c08 concerns separable generator counts and is not a supplier of this linking equivalence. Actual source-theories dev 84d0167fe5c5af151fec333f413b3f5a2b11a4, WSS_EXCEPTIONAL_CAYLEY_GLOBAL_HISTOGRAM.md blob a28a5304ba990293134cec92407a3bdd6b0c1823 contains merged §§17–34, including exact affine coordinate f=A∘ι_u, fixed monogenic class linking forms and two coherent residue-sign classes. Organization searches for semilinear involution linking, reciprocal GoldenMonogenic and affine involution found the prior WSS and other unrelated golden entries, not this exact comparison. Related classical background: Murray, *Bilinear Forms on Frobenius Algebras*, J. Algebra 293 (2005), [arXiv:1401.6486](https://arxiv.org/abs/1401.6486), unit and norm considerations for associative forms; Cruickshank–Quinlan–Szechtman, *Hermitian and skew hermitian forms over local rings*, LAA 551 (2018), [arXiv:1705.01562](https://arxiv.org/abs/1705.01562), involutive local rings and classical local form classification. The present symmetric balanced form with an **external** semilinear involution is not asserted to be their sesquilinear Hermitian setting. The elementary local norm and lifting facts are proved below; no claim of general priority for classical square lifting. The new project contribution is the exact actual affine shifted-fibre equivalence, unit normalization sign and coherent transfer comparison, with an explicit obstruction and a precise limit on what involution can force. Pure number theory, no actual WSS-prime existence claim or presentation-independent class pairing.
+
+### 35.1 Complete semilinear involution lifting and unit norm criterion
+
+Let R be a nonzero finite commutative local p-ring with residue F_p, p odd, or a complete commutative local ring with residue F_p and topologically nilpotent maximal ideal for the unit statements below. Let σ be a ring automorphism with σ²=id (possibly the identity) inducing the identity on F_p. For a fixed finite cyclic module R carrying a perfect symmetric balanced form B as in §34, define the pullback B^σ(x,y)=B(σx,σy). This is again balanced and perfect, so by the unit theorem of §34 there is a unique c∈R^× such that
+  **B^σ(x,y)=B(c x,y).**
+This specifies the ratio direction. More generally (B_w)^σ=B_(c σ(w)). Applying twice to B gives exactly
+  **c σ(c)=1.**
+In particular the residue c_bar is ±1.
+
+Any σ-semilinear bijection of the rank-one module is L_v(x)=v σ(x) with v a unit (because L_v(1)=v). Its pullback on the form is
+  B(L_v x,L_v y)=B_(c σ(v)²)(x,y).
+Hence L_v preserves B iff c σ(v)²=1, equivalently v²=c by the cocycle identity. The elementary square class theorem for odd-p local rings (§34) therefore gives existence iff c_bar is a square in F_p^×. The order of any such lift is also determined exactly:
+  L_v²=m_(v σ(v)), (v σ(v))²=c σ(c)=1.
+In a local odd-p ring the only square roots of 1 are ±1: in (x−1)(x+1)=0 one of the two factors is a unit since 2 is a unit. The residue of vσ(v) is v_bar²=c_bar, so L_v² is multiplication by the scalar c_bar∈{±1} lifted as ±1. Thus
+- c_bar=+1: a semilinear involutive isometry exists, and every preserving lift squares to the identity;
+- c_bar=−1: if p≡1 mod4 such preserving lifts exist but all square to −id and have order four; if p≡3 mod4 no preserving lift exists.
+These exhaust possibilities; in the first case the lift may be identity when σ is identity. If one replaces B by a unit-twist B_w, the ratio becomes c_w=c σ(w)/w. Since σ acts trivially on the residue, c_w_bar=c_bar. Thus **existence of an involutive preserving lift cannot distinguish the two balanced unit-square isometry classes** of §34.
+
+The exact unit norm image of σ is
+  **{vσ(v):v∈R^×} = {w∈(R^×)^σ : w_bar is a square in F_p^×}.**
+The forward inclusion follows by taking residue. Conversely, for a fixed w with square residue choose one of its two residue square roots and lift the root uniquely by odd-p Hensel (in finite ring by nilpotent-ideal induction, or in complete ring by the usual Newton iteration). σ of this root is another root with the same residue, hence equals it. Then w=v²=vσ(v). Uniqueness with chosen residue also follows directly: two roots lifting the same residue differ by a factor whose square is one and residue is one. This covers involutions on a local ring without any field-normality hypothesis. In particular if a proposed fixed twisting unit is an involution norm, its residue sign must be positive, and conversely. An arbitrary invariant module or preserving involution alone does not imply the twisting unit is a norm.
+
+A minimal pure algebra obstruction is the finite cyclic module F_p[t]/t² with B(x,y)=[t](xy)/p and σ(t)=−t, where [t] is its coefficient. Here c=−1 exactly. Thus no preserving σ-semilinear map for p≡3 mod4; when p≡1 mod4 the preserving lifts have order four, not two. Multiplying B by any residue sign preserves this obstruction. The order p² example is minimal among finite p-groups of this type: on the only order-p local ring F_p a residue-trivial involution is identity. These are abstract finite arithmetic examples, not actual golden exceptions.
+
+### 35.2 Actual affine coordinate involution exchanges ordinary and shifted fibres
+
+Use the actual §17–20 coordinate u=1+p, A(T) the analytic series and f(T)=A(u/(1+T)−1) the actual characteristic series of the ordinary golden tame component. Let
+   ι_u(T)=u/(1+T)−1,
+an involution of Λ=Z_p[[T]] because its constant lies in pΛ, so substitution is continuous for the (p,T)-adic topology and applying it twice gives T. It exactly exchanges A and f by their established definition. **This is a coordinate identity, not an assumption or proof of an analytic functional equation A=f.**
+
+For n≥1 set N=p^(n−1), write Y=1+T on the ordinary cyclotomic ring
+   S_n=Z_p[Y]/(Y^N−1),
+and Z=1+T on the shifted ring
+   S_n^u=Z_p[Z]/(Z^N−u^N).
+Both are finite free Z_p of degree N and local, since reduction modulo p is F_p[T]/T^N; the shifted divisor is monic distinguished in T because u^N≡1 mod p. Their exact ring isomorphism is
+   **ρ_n:S_n→S_n^u, Y↦u/Z, with inverse Z↦u/Y.**
+Indeed these unit substitutions respect the respective defining powers. For N=1 both rings are Z_p and the map sends the corresponding Y=1 to u/Z=1. In the cyclic bases 1,Y,...,Y^(N−1) and 1,Z,...,Z^(N−1), let ℓ and ℓ^u denote coefficient at the identity basis vector 1. Then ℓ^u∘ρ_n=ℓ, because Y^0 maps to one and each Y^i, 0<i<N, maps to u^(i−N)Z^(N−i), with zero constant coefficient. The shifted product pairing ℓ^u(xy) is unimodular (the anti-diagonal pairs with exponents summing N have unit u^N; exponent zero pairs with itself). Thus it defines the same type of finite linking form after division by any nonsingular multiplier.
+
+The ordinary actual class presentation is A_n^ord=S_n/(f)≅S_n/(P_f) by §19. Applying ρ_n sends f to A exactly: the equality f=ι_u(A) holds in Λ and descends continuously, and ι_u²=id. Hence
+  **A_n^ord ≅ S_n^u/(A) ≅ S_n^u/(P_A)** semilinearly with respect to ι_u.
+This is an isomorphism to the **shifted** analytic fibre; it is not a same ordinary-level T-linear map or an involution of the original A_n in general, since ι_u sends (1+T)^N−1 to a unit times (1+T)^N−u^N, and u^N≠1. The shifted multiplier is nonsingular because its ordinary counterpart is. If λ>0 the nonzero actual A_n ensures each such comparison is between nonzero modules; if λ=0 they vanish and any pairing comparison is trivial.
+
+Let B_(f,n) and B_(A,n)^u be the coefficient linking forms with the full analytic series f and A in their respective rings. Because ρ_n preserves coefficient functional and extends to the rational rings, it transports the inverse multiplier:
+  **B_(f,n)(x,y)=B_(A,n)^u(ρ_n x,ρ_n y).**
+This is exact semilinear equality on the paired fibres with no unit correction, and the inverse limit gives the coordinate-related rings X_f=Λ/(P_f) and X_A=Λ/(P_A).
+
+The tower projection maps commute across these two families; on the shifted tower the fibres are defined by Z^h=u^h at the previous level, h=N/p. For n≥2 the ordinary transfer multiplier Q=Σ_(j=0)^(p−1)Y^(jh) is carried to
+  **ρ_n(Q)=Z^(-(p−1)h) Q^u(Z), Q^u(Z)=(Z^N−u^N)/(Z^h−u^h).**
+This is the finite difference-of-powers identity: write Σ u^(jh) Z^(-jh) in a common monomial denominator. Consequently the shifted transfer is multiplication by this exact multiplier on a lift (well defined because Q^u annihilates the lower divisor), not by Q^u alone. After projection to Z^h=u^h the multiplier is p. Ordinary coefficient adjunction transports to shifted projection and this shifted transfer, and the full-series semilinear pairings are compatible at every level. We make no claim that the shifted transfer is another ideal-class operation in a different number field; it is the transported finite algebra of the actual tower.
+
+### 35.3 Exact monic normalization sign and golden branch consequence
+
+Let A=V P_A and f=U P_f be their actual Weierstrass factorizations with monic distinguished polynomial factors of common degree λ, and units V,U. The Möbius coordinate involution sends roots by β=u/(1+α)−1, with multiplicities preserved. Thus
+  **P_f(T)=[(1+T)^λ/P_A(−1)] P_A(ι_u(T)).**
+The numerator is a polynomial of degree λ, whose leading coefficient is P_A(−1): as Y=1+T tends formally to infinity, u/Y−1 tends to −1, or expand the polynomial after multiplying by Y^λ. This coefficient is a p-adic unit congruent to (−1)^λ because P_A is distinguished. After division the polynomial is monic distinguished (mod p the transformation gives (−T)^λ divided by (−1)^λ), and has exactly the correct roots; uniqueness gives the identity. Evaluating the polynomial identity at T=−1 (the polynomial numerator has removable denominator there) gives
+  **P_f(−1) P_A(−1)=u^λ.**
+Equivalently, each paired root has (1+α)(1+β)=u, and the product over all roots gives the same exact norm identity. This is an identity of p-adic units, not a decimal estimate.
+
+Under ρ_n, the monic multiplier satisfies
+  ρ_n(P_f)=P_A(−1)^(-1) u^λ Z^(−λ) P_A.
+Hence transporting the monic ordinary linking form gives the shifted monic form twisted by
+  **R_u=P_A(−1) u^(−λ) Z^λ**
+because the inverse multiplier reverses the unit factor. Its residue is (−1)^λ, since u,Z≡1 mod the maximal ideal and P_A(−1)≡(−1)^λ. By §34 the possible semilinear isometries with this specified coordinate map differ by a unit multiplication on the shifted cyclic module, so the two monic ordinary/shifted forms are coherently semilinearly isometric iff
+  **Legendre_p((-1)^λ)=+1.**
+Sufficiency: the compatible unit R_u has a square root v in the complete local analytic X_A by the odd-p square theorem, whose restrictions give the semilinear corrections m_v ρ_n preserving the shifted monic form (v²=R_u), and commute with projection and transported transfer. Necessity follows already at any nonzero level by the square-class obstruction. If p≡3 mod4 and λ odd, no such semilinear monic isometry exists, although full-series forms remain exactly transported by ρ_n. In particular λ even (including the depth-one resonant degrees) gives no monic semilinear obstruction.
+
+The units themselves obey the exact identity
+  **U(T)=V(ι_u(T)) P_A(−1)(1+T)^(−λ)**,
+by f=A∘ι_u and the polynomial factor formula. At residue level this is
+   U(0)≡(−1)^λ V(0) mod p.
+Equivalently for the leading analytic and characteristic coefficients (§34), f_λ≡(−1)^λ A_λ mod p. Consequently if p≡3 mod4 and λ odd, exactly one of the two full-vs-monic coherent sign comparisons (ordinary f vs P_f, shifted A vs P_A) has negative Legendre sign. They cannot both be normalized by the respective equivariant unit roots. If λ even, their residue signs agree, with no constraint that the common sign be positive. In the actual depth-one resonant m>λ branch §20/§34 the ordinary sign is Legendre_p(χ_5(p)F_q/p²), and the affine identity simply transports that same sign (λ even). Thus this actual involutive coordinate relation does **not** force the golden normalized Fibonacci sign to be a square; no unproved norm property of that specific analytic unit is inferred. The theorem supplies an exact source of monic normalization obstruction in the odd-degree case and its absence in resonant even degree, not an actual exceptional prime.
+
+### 35.4 Conditional same-ring reciprocal involution, and sharp synthetic controls for non-forcing
+
+One may separately consider the *untwisted* inversion σ_1:Y↦Y^-1 on ordinary S_n, which preserves every ordinary fibre. Suppose the actual distinguished ideal (P) is invariant under this inversion (an additional hypothesis, not known or inferred from the affine identity). Its monic reciprocal polynomial is Y^λ P(Y^-1−1)/P(−1), by the preceding root/leading argument with u=1; invariance and Weierstrass uniqueness force equality to P. The roots occur in inversion pairs; fixed root shifts would be β=0 or β=−2, neither possible (P(0)≠0 by finite class control, and −2 a unit for odd p). Hence λ is even and P(−1)^2=1 by the norm identity, so P(−1)=1 exactly (residue +1). Thus σ_1(P)=Y^(−λ)P.
+
+The ordinary coefficient functional is invariant under inversion. Hence for B_P in §31 its pullback by σ_1 is B_c with c=Y^λ, as in §35.1, and the explicit map m_(Y^(λ/2)) σ_1 is an involutive isometry: the square-root condition v²=c holds and vσ_1(v)=1. It commutes with ordinary projections; ordinary transfer Q is itself invariant by inversion since Y^(-h) permutes the p powers in the finite ring, so it also commutes with transfer after projection of v. Both constant scalar twist classes admit the same involutive isometry; by §34 every balanced class is equivariantly isometric to one of them. More generally the local norm theorem of §35.1 says that even under such σ, a fixed twisting unit belongs to the involution norm image iff its residue is square. Mere existence of a preserving involution does not select that sign.
+
+For explicit synthetic controls take P(T)=T²+2pT+2p (p odd), which in Y is Y²+(2p−2)Y+1 and is monic reciprocal. It is Eisenstein and all ordinary cyclotomic quotients are finite: its degree two can match a shifted p-power cyclotomic polynomial only at p=3, first layer, where P differs from T²+3T+3. Its depth at p is one, and both scalar twist classes have the explicit involutive isometry just proved. For the affine coordinate take P(T)=T²+p; it is Eisenstein with finite ordinary quotients by the same degree check, and in this ring ι_u(T)=−T exactly, because p=−T² and (p−T)/(1+T)=−T. Thus the affine ideal is invariant, P(−1)=u and the exact norm identity holds. This provides a synthetic depth-one model of full affine reciprocal coordinate symmetry with either scalar unit sign; multiplying the synthetic analytic series by a scalar nonsquare flips its leading sign without changing the invariant ideal or norm identity. It is not an actual golden analytic measure model, and demonstrates only that the coordinate/involution identities by themselves do not enforce the desired golden residue sign.
+
+**Exact controls.** Portable Node BigInt arithmetic replay: seven finite truncated local rings with 21 residue-trivial involutions, 1,602 unit twists/cocycles and exact norm image comparisons, 2,796 preserving lift roots (2,716 involutive,80 order-four), 204 obstructed twists. Six ordinary/shifted cyclic ring pairs, 2,566 exact coordinate multiplication checks,74 coefficient checks,73 projections,18 exact transported multipliers,385 coefficient adjunctions;144 monic double transforms and norm identities,432 leading unit sign checks and144 monic multiplier transport identities; three reciprocal and three affine synthetic quadratic models. All PASS. These are pure finite algebra controls, not actual WSS prime examples, external applications or a presentation-independent class pairing. Written theorem only; no new native claim.
+
+**Independent audit.** Mathematical proof and full exact replay PASS; see [experiment certificate #4111](https://github.com/the-omega-institute/trureturing-experiments/pull/4111). The replay tests finite local ring involutions and ordinary/shifted coordinate identities; it does not establish an exceptional prime or provide a kernel-checked Lean theorem.
+
 ## 追加锚（本行以下为增补区）
