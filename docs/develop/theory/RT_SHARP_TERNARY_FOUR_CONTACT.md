@@ -120,3 +120,20 @@ Scope: prior generalized Choi positivity supplied by identified primary theorem;
 Author exact Fraction replay EXIT0: all four homogeneous amplitude product moment energies, gauge transform, exact rational physical caps, all active/reverse price conditions, total dual equality, all three linear witness equations, and determinant −121981289560731909/1000000000000000000<0. Also 2r³>1, all four weights positive. Author sharp witness replay in companion experiments. Prior Choi gate positivity is analytically cited, not inferred by sampled tests.
 
 Independent exact quadrature replay PASS: 24 positive rational measures with 5–9 support points, 96 orthogonality identities, 192 degree≤7 exact integration/remainder identities, 24 exact Sturm four-simple-interior-root checks; 35 arbitrary positive affine ray panels, 630 degree≤6 moment numerator controls, 1,890 exact L,N entry comparisons. Independent literal sharp witness replay PASS: constructs squared amplitudes independently, solves 3×4 active-price nullspace, verifies exact positive weights, caps, reverse-price gaps and dual equality. All four replay files in [experiments #4061](https://github.com/the-omega-institute/trureturing-experiments/pull/4061), exact head 9414d3e6204df77d4f79c7979a030ed2d6b94833. Full independent mathematical proof PASS, with prior Cho–Kye–Lee positivity attributed precisely above.
+
+
+## Self-contained elementary positivity and complete zero classification (supplement)
+
+Prior Cho–Kye–Lee positivity remains credited; the following direct cyclic polynomial identity independently verifies our exact parameter family and avoids relying on external theorem for gate validity or the zero-set classification.
+
+For parameter 0<r<1, D=r²−r+1, d=2r²−3r+2 and arbitrary nonnegative source coordinates x,y,z, let
+ R_0=d x+y+r²z, R_1=r²x+d y+z, R_2=x+r²y+d z.
+These equal D times base row matrix M^0 times p. All R_i strictly positive for nonzero p because d,r²,1>0. Cleared numerator of 1−f(p) is
+ P(x,y,z)=R_0 R_1 R_2−D(x R_1 R_2+y R_2 R_0+z R_0 R_1),
+since f=Σ p_i/(M^0 p)_i=D Σ p_i/R_i. P cyclically invariant. Rotate cyclic labels so minimum coordinate is z=w≥0, x=w+u,y=w+v with u,v≥0. Exact polynomial expansion yields the particularly short identity
+ P(w+u,w+v,w)=(r−1)²[(r u−v)²(r²v+u)+w D²(u²−u v+v²)].
+This is verified by formal expansion or exact symbolic ring manipulation. Every factor on right nonnegative (u²−uv+v²=(u−v)²/2+(u²+v²)/2), proving P≥0 and hence full actual row gate by the homogeneous Cauchy reduction. Moreover 0<r<1 implies strict vanishing classification: if w>0, P=0 iff u=v=0, so unique full-support source p proportional (1,1,1); if w=0 and p nonzero, then r²v+u>0 and P=0 iff v=r u with u,v>0, giving the three cyclic pair supports proportional (1,r,0). No singleton. q uniquely proportional p_i/(M^0 p)_i²; on these rays they are exactly the homogeneous amplitude contacts already given. Gauge transform bijects ray contacts. Thus the witness full gate and its exact four-type classification now follow solely from elementary exact polynomial identity plus Cauchy, and no use of the stronger affine-line symmetrizability theorem is needed for its lower certificate (the general theorem remains independently valid). Prior generalized Choi map positivity is still cited for historical attribution, not a new claim of resolving that prior result.
+
+Independent mathematical and exact replay PASS for original sharp witness; this elementary supplement independent mathematical audit PASS.
+
+Elementary polynomial author replay EXIT0: symbolic SymPy exact expansion of identity and cyclic invariance, 4,800 exact Fraction nonnegativity/equality comparisons and 160 exact intended zero rays, including literal r=99/100. Independent separate exact symbolic replay PASS: 2,912 rational inputs,192 literal zero rays and formal cyclic/coefficient expansion. Both exact polynomial replays in updated [experiments #4061](https://github.com/the-omega-institute/trureturing-experiments/pull/4061), head 28b665687665d6f2021a46d06dec214b76826d26.
