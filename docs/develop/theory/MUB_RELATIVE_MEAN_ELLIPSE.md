@@ -267,3 +267,48 @@ The penultimate bound uses positive K coefficient 143/64. BB gives Rα=Rβ=12 as
 Exact integer replay over L,K hundredth grid, 1≤100L≤1600 and 267≤100K≤800, checked all 547,970 SB feasible panels against their exact Cauchy inequality (32−3K−L)²≤4L(3K−8), strict rational residual threshold 39/16 by integer comparisons; minimum grid residual 2.445 at L=12.71, K=3.26. Exact BB rational p and K hundredth panels with L calculated by normalized linear identity and b²,e² checked nonnegative, plus the p=3/4 singular case, gave precisely one feasible lattice point p=q=1/2, L=K=16, third residuals 12. Proof is analytic and does not depend on finite replay. Exact theorem and sharpness above are written mathematics (no native claim for sharp radicals). Lean candidate is separately provided for independent compilation. No unrestricted MUB6 settlement.
 
 ## 追加锚（本行以下为增补区）
+
+## 16. A uniform one-cubic-phase uniqueness neighborhood around either zero covariance
+
+Library-first exact suppliers queried latest protected trureturing dev: D5/S3/Quantum/FourierCircuit/KramersThirdPhaseGap.lean (1e38da7c490b446cfe8515366e585973477abda5; actual_distinct_phase_axis_repeat, protected #47734), KramersTwoPhaseGap.lean (92a8e7da82604164f4df81418a96a65bd3a1d27a; ellipse_frame, mean_alpha_eval_any, mean_beta_eval_any), KramersRelativeMeanEllipse.lean (35a96434bd87a3a012604b7d034b262760099e4d; axisL_formula, axisK_formula, ellipse_orthogonal, actual_intercept_mean_norm, covMode_unit, rawM), KramersNearMaximalMean.lean (449e9e57ff61359e87af8d87d78d258f0eeb8cdf; actual_mean_gates, relative_mean_imI, relative_mean_imJ), KramersAffineYObstruction.lean (24700059ea508438b1bb013ebc6c14dee6b2acf5; Incident, covariance, actual_mean_covariance), KramersFullRelativeModes.lean (38f190ab39b201b4bb1a2c2928d7a7f7195e21f5; gateMeanAlpha/Beta), KramersPhaseRankCriterion.lean (third_unit_cubic_root). This strengthens §15 (source #1404) with a complete neighborhood theorem. Search organization "MUB critical covariance" returned only #1404 and #47734, no open PR. No priority claim.
+
+### Theorem (actual critical-neighborhood phase uniqueness)
+
+If U,V are actual normalized Incident data and min(|covariance U|,|covariance V|) ≤ 1/1000, then for any supplied cubic k, at most one unit h with h³=k satisfies both literal gateMeanAlpha U V and gateMeanBeta U V. This includes exact zero covariance (where relativeKappa need not be defined as a genuine physical cubic) and a uniform closed noncritical neighborhood. Full compatibility implies the two means, so no two fully compatible cubic phases can occur there. We do not prove a compatible phase exists, rule out a single compatible phase or unrestricted MUB6.
+
+**Proof.** Write r=(covMode U).re, I=(covMode U).im, E=(covMode V).re, J=(covMode V).im, with r²+I²=E²+J²=1. By swapping U,V at the end assume |r|≤1/1000. Write a=mean U.x, b=mean U.y, t=U.t,s=U.s, x=mean V.x,y=mean V.y,T=V.t,S=V.s. Actual covariance and mean gates give
+a²+b²+2r ab=r², t²+a²=s²+b²=1;
+x²+y²+2Exy=E², T²+x²=S²+y²=1.
+Thus (1−|r|)(a²+b²)≤r² and |a|,|b|≤1/500. Because t²,s²≥1−(1/500)²>0, both t and s are nonzero. Choose t0,s0∈{−1,1} of same sign as t,s; then |t−t0|≤ a²≤1/250000 and |s−s0|≤b²≤1/250000.
+
+The actual raw alpha and beta intercepts and two constant means are respectively
+Aα=tT+sS+ax+by, Bα=−Ta+Sb+tx−sy,
+Aβ=tS−sT+ay−bx, Bβ=Sa+Tb−sx−ty.
+Their squared sum is 4. Define criticalized quantities
+Aα0=t0T+s0S, Aβ0=t0S−s0T, Bα0=t0x−s0y, Bβ0=−s0x−t0y.
+Each actual intercept differs from its corresponding criticalized quantity by at most 2/500+2/250000<1/200. All eight quantities have absolute value at most 2. Their squares therefore differ by at most 1/50. The ideal quantities satisfy
+Aα0²+Aβ0²=2(T²+S²)=4−2(x²+y²),
+Bα0²+Bβ0²=2(x²+y²),
+|Aα0 Aβ0|=|Bα0 Bβ0|=|x²−y²|.
+These are immediate from t0²=s0²=1.
+
+Suppose two distinct unit roots h1,h2 on one cubic pass both mean gates. Both semiaxis squares are strictly positive: if one were zero, the corresponding mean gate would use only the associated intercept components, whose squares sum to at most 4, not 6. For each coordinate the difference of the two zero gates factors as (x1−x2)(2a−x3)=0, and analogously for the beta coordinate. The protected §15 physical simultaneous-flip exclusion rules out both flipped branches. If both repeated, ellipse_frame gives x3²=L>0 and y3²=K>0 but 3x3 y3=0, a contradiction. Thus exactly one repeated axis and one flipped axis remain. Rename the repeated raw intercept and constant mean (A,B), flipped raw intercept and constant mean (C,D), and their semiaxis squares (L,K), respectively. The same definitions for A0,B0,C0,D0 mean the corresponding criticalized terms. This is merely a pair swap, so all ideal identities hold with A,B,C,D order. For the repeated coordinate, first two centered values coincide; the frame forces their third value squared L and their individual squares L/4. For the flipped coordinate, orthogonality forces its third value zero, raw intercept C=0, and the other two centered squares 3K/4. Thus defining v=D² and u=(K−L)/4,
+A²+B²+v=4, 0≤v≤4,
+K=8−4v/3, 0<K≤8,
+A² L=(4v/3+u)².
+The last identity follows by writing the repeated zero gate as (A+w)²+B²=6 with w²=L/4 and rearranging to 2Aw=4v/3+u, then squaring.
+Moreover K=8(1±r E+I J) (depending on which axis flips), |L−K|=16|rE|≤16/1000<1/50, |u|≤1/200, |I|≥99/100 and |I J|≤v/6+1/1000. Because C=0, |C0|≤1/200, so
+|A0 C0|=|B0 D0|=|x²−y²|≤1/100.
+Consequently at least one of B0²,D0² is at most 1/100, and its corresponding actual squared intercept is at most 3/100<1/20. Therefore either v≤1/20 or B²≤1/20.
+
+**Case v≤1/20.** Here L>7 and |4v/3+u|≤3/40, so A²<(3/40)²/7<1/1000 and |A|<1/25. Hence |A0|≤1/20 and |C0|≤1/200, giving T²+S²=(A0²+C0²)/2<1/100. Thus x²,y²>99/100. Also |I J|≤1/120+1/1000<1/100, so |J|<1/50 and E²>99/100. Writing z=Exy, the exact covariance equality E²=x²+y²+2z and x²+y²≤2 imply |z|≤3/5 (indeed z lies between −0.505 and −0.49). However z²=E² x² y²>(99/100)³>9/25, a contradiction.
+
+**Case B²≤1/20.** Let w(v)=(4−v)(8−4v/3)−16v²/9 =32−40v/3−4v²/9. The exact repeated identity gives
+w(v)= B² K + A²(K−L) + (8/3)vu+u².
+The absolute value is at most 8/20+4/50+ (8/3)4/200+1/200² <1. Since w decreases for v≥0 and w(2)>1, w(12/5)<−1, one must have 2<v<12/5. Writing m=x²+y², the ideal identity B0²+D0²=2m and the square differences give |2m−(B²+v)|≤1/25. Consequently 49/50<m<5/4. Since |x²−y²|≤1/100, both x²,y²>12/25. The axis bound |I J|≤2/5+1/1000 and |I|≥99/100 imply |J|<5/12, so E²>4/5. Again z=Exy satisfies E²=m+2z, hence |z|≤2/5 (indeed z lies between −9/40 and 1/100), yet z²=E² x² y²>(4/5)(12/25)²>4/25, a contradiction.
+
+For the other orientation V near-critical, exchange U,V. The relative quaternion swaps to its conjugate, so each mean norm gate is invariant under swapping arguments and complex conjugating its phase. Directly rawM(V,U)=conj rawM(U,V), the constants mean relB and mean relD change sign, ellipseX(f,d)=conj ellipseX(d,f), and ellipseY(f,d)=−conj ellipseY(d,f). Therefore using h↦conj h and k↦conj k preserves gate zeros and phase distinctness. Apply the same proof. ∎
+
+Independent WSS mathematical reviewer checked all inequalities and the case split, including the exact offset identities, and reported PASS. The constant 1/1000 is a conservative exact rational uniform radius, not claimed optimal. This is stronger than excluding the exact critical point and closes the entire phase-multiplicity gap in this near-critical region. Independent mathematical verification and native kernel checks (where actually reported) are still distinct from global MUB6 settlement.
+
+## 追加锚（本行以下为增补区）
