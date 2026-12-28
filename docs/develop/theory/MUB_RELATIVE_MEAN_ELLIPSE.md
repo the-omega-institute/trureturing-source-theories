@@ -1148,3 +1148,53 @@ After complete all-bulk exclusion, any remaining actual compatible triangle has 
 Independent analytic review PASS: exact perpendicular projection, signed product, zero offset weak sign, cyclic edge orientation and transitive/cyclic cap partition. Exact author Python Fraction controls 8192 rational phases/means/offsets including zero offsets all PASS, [signed-third-edge-prune-replay.py](https://github.com/the-omega-institute/trureturing-experiments/blob/72e38a3dae40d8e67b3bae02dde9b73a3710353c/experiments/mub-incident-chart-interval/signed-third-edge-prune-replay.py). No cap checker completion claimed here.
 
 ## 追加锚（本行以下为增补区）
+
+## 27. First complete cyclic hybrid cap representative and marked Gram rigidity
+
+Author contribution: Alexa, MUB research line, 29 December 2026. Continuation of merged [entire all-bulk exclusion #1462](https://github.com/the-omega-institute/trureturing-source-theories/pull/1462), actual protected source commit 0b5d9b3bcaaa3eb9767aaf60472a38332fdac217, companion exact [experiments #4071](https://github.com/the-omega-institute/trureturing-experiments/pull/4071).
+
+**Theorem 27.1.** The actual cyclic largest-two representative with first covariance C positive cap, second E negative bulk, both normalized handednesses nonnegative and Re h≤0, described precisely below, is excluded by exact interval coverage. Remaining cap signs and transitive cases are not implied.
+
+Scope: actual compatible arbitrary-twist triangle in cyclic signed tournament, choose largest-two vertex and order |C|≥|E|≥|C_W|. First covariance C positive in [63/65,1−1/2,000,000), second E negative with |E|∈(1/200,63/65], S,T≥0 after actual handedness normalization; all offsets nonnegative; h=r conj p has Re h≤0. Directed W must have positive signed covariance (weak signed offset inequality valid at zero offsets). This is a representative branch only, not unconditional arbitrary-base mixed comparison or all cap.
+
+### Exact cap/bulk hybrid coverage
+
+Use prior actual covariance endpoint margins. Normalize first signed mean sum a+σb≥0 by simultaneous physical K conjugation and negation (both scalar profiles and modes negate, covariance modes retained, twist conjugates and h unchanged); σ=sign C. Let k=|C|, S=√(1−k²) and use direct sine coordinate S in [1/1001,16/65]. Actual cap lower k≥63/65 yields S≤16/65; actual strict upper k<1999999/2000000 yields S²>1−(1999999/2000000)²>(1/1001)². Both domain bounds are rounded outward. Compute k=√(1−S²), intersect conservatively with cap bounds. Choose mean a=A(j), offset t=B(j), j∈[-1,1] as usual nonnegative offset circle. Actual covariance equation forces b=σ(−ka+R), R=√(k²−(1−k²)a²) by normalized positive mean-sum; R≥sqrt(2k²−1)>937/1000. Clip b to [-1,1] and s=√(1−b²). Actual λ=conj(p³)=−d(a+b d)/C, d=C+iS. Exact expansion:
+Re λ=−2(1−k²)a−(2k²−1)R/k,
+Im λ=−σ S/k[(1−2k²)a+2kR].
+For k≥63/65, λ.re<−18/25 because 2(1−k0²)−(2k0−1/k0)(937/1000)<−18/25; bracket positive since 2kR>2k²−1; Im λ sign −σ. The checker uses closed outward clips [-1,−18/25] and signed imaginary semicircle. These exact formulas and cap radical have a separately prepared native candidate, locally checked Lean4.35 standard axioms only on actual Incident suppliers.
+
+Second covariance E sign− and T nonnegative, use E=−B(l), T=A(l), l∈[1/8,1], downward floor |E|≥1/200. Comparison h=−B(w)+iA(w), w∈[-1,1], covers the negative real semicircle including endpoints. Recover λV=λ conj(h)³ from r=p h, n=−E conj(f) λV with f=E+iT, e=Im n/T, c=Re n−E e, and nonnegative offsets v,u by circle radicals. No division by first S. Four compact real coordinates. No separate p root needed because all literal Fourier profiles use λ,h and common unit factors which cancel in masses and cross-spectrum. Actual handedness normalization retains real signs; h branch stated AFTER this normalization.
+
+### Exact affine row recombination and additional necessary gates
+
+Use §20.3 physical Fourier profiles. Instead of the original plus/minus two affine equations per component, evaluate their half-sum and quarter-difference algebraically: for profile parts Pr,Pi,Qr,Qi let A=Pr conj Qr+Pi conj Qi, B=Pi conj Qr−Pr conj Qi, D=Im(Pr conj Pi+Qr conj Qi). Half-sum coefficients (2Re A,−2Re B,|Pr|²+|Pi|²+|Qr|²+|Qi|²−6), quarter-difference (−Im B,−Im A,D). Original rows are avg±2 diff, hence exact equivalence, no rank assumption. Beta analogous. Prior two mean rows and interval η propagation retained. These algebraic cancellations tighten interval dependency; exact 8192 rational coefficient controls PASS.
+
+After necessary affine checks, form actual normalized Fourier-mode enclosures za,wa,zb,wb with unit phase p/conj p removed jointly, check each actual mass6, compute L=za conj zb+wa conj wb and apply strict global third-edge covariance strip outward; largest-two additionally norm²(L)≤144 E². Signed cyclic W positive means Re(L conj BA BB)≥0 with BA=6 zα0−za wa conj zα0, BB analogous; exact cap signed-edge identity applies even zero offsets. Common unit phases cancel in both same-frequency cross-products and opposite-frequency products. All these are necessary conditions, not additional sufficiency assumptions.
+
+Fixed-point integer intervals 2^26, signed 128-bit checked operations, exact floor/ceil and integer root checks, closed dyadic bisection. New split chooses widest exact interval coordinate rather than cycling; either choice covers each entire parent. Depth64 and node cap100M only determine failure; no rejected unresolved boxes.
+
+### Complete author replay
+
+Checker [cyclic-hybrid-cap-sine-pm-check.cpp](https://github.com/the-omega-institute/trureturing-experiments/blob/cbdc41b9b051befdb8cc0e9e7b50d8ffcbe59f/experiments/mub-incident-chart-interval/cyclic-hybrid-cap-sine-pm-check.cpp). Compile g++ -O3 -ftrapv -std=c++17 with assertions; run arguments 1 -1 1 -1 64 100000000. Author EXIT0, 4,402,703 nodes, maximum depth34, zero unresolved and stack0. Leaves 2,201,352 =126,948 physical mode/mean +2,074,404 affine/cross; all other reason bins zero. This is a first complete hybrid cap cyclic representative branch. Independent nonauthor analytic and code audit PASS for sine/radical and cubic clip bounds, actual row recombination, exact widest-axis splitting, signed W/order and count arithmetic. Author full 4.4M replay only; no independent duplicate full replay claimed. Other h sign, other covariance sign order, double cap and transitive source not implied.
+
+### 27.2. Cap quaternion Gram marked-pair rigidity
+
+For any actual normalized physical unit edge u_i (obtained from scaled Incident rows by dividing sqrt6 and transporting allowed gauges), define three real unit Gram dots a01,a02,a12. Actual equal mean mass gives sum zero, and the independently derived actual Gram covariance identity (native local Lean theorem) gives sum squares D=3|C|²/2. The 3×3 real Gram is PSD, so its determinant is nonnegative: 1+2a01 a02 a12−D≥0.
+
+If |C|≥k0=63/65, D>1, hence abc>0. Together with sum zero this forces exactly one positive dot m and two strictly negative −u,−v, u,v>0; all magnitudes ≤1. Then u+v=m, uv=m²−3|C|²/4, and 2m uv≥3|C|²/2−1. This uniquely marks one row pair per cap edge.
+
+Exact uniform estimates:
+1. m>m0=479/500. Otherwise 2m uv≤2m0(m0²−3k0²/4), because uv≥0 and |C|≥k0; but (3k0²/2−1)−2m0(m0²−3k0²/4)=6404109/10562500000>0, contradiction.
+2. Each u,v>u0=717/2500. Indeed uv≥(3k0²/2−1)/2 as m≤1. If u≤u0, then v≤1−u, uv≤u(1−u)≤u0(1−u0), since u0<1/2. Yet (3k0²/2−1)/2−u0(1−u0)=11041/1056250000>0. Similarly v.
+3. m0²+u0²−1=57/3125000>0.
+
+For two actual unit quaternion physical edges u_i, v_i and third w_i=star(u_i)v_i, fix any row pair (i,j). Let a=Re(u_i star u_j), b=Re(v_i star v_j), c=Re(w_i star w_j). The unit quaternions A=u_i star u_j and B=v_i star v_j have scalar parts a,b; c=Re(A star B), by cyclic invariance of real quaternion product trace and w_i=star u_i v_i. Therefore (a,b,c) are pairwise real dots of three unit quaternions 1,A,B. Their real Gram determinant gives a²+b²+c²−2abc≤1. Equivalently |c−ab|²≤(1−a²)(1−b²).
+
+If two cap edges at a base mark different row pairs, at either marked pair one dot is >m0 positive and the other <−u0 negative. Their squared sum exceeds one. The third edge dot cannot be nonnegative, since abc≤0 would violate the determinant inequality. Thus its two respective dots are strictly negative, and the third edge's remaining dot strictly positive by sum zero, even if the third edge itself is not cap. If the cap edges mark the same pair, both dots at that pair exceed m0; third edge dot must be positive similarly, since 2m0²>1. Therefore for a triangle of three cap edges, the three unique marked row pairs are either all identical or all distinct (never exactly two equal).
+
+These statements are intrinsic to the literal quaternion row Gram and require no choice of affine-line phase, no approximate computation. They apply to the actual cap chart and can add exact sign pruning to two-cap comparisons; they do not by themselves exclude any entire cap region. The threshold values are rational certificates, not decimal approximations. These marked Gram constraints are separate necessary structure and were NOT used as additional assumptions in the completed hybrid branch.
+
+Independent analytic review PASS, all exact gaps matched and quaternion trace/PSD signs reviewed. Exact author [replay](https://github.com/the-omega-institute/trureturing-experiments/blob/cbdc41b9b051befdb8cc0e9e7b50d8ffcbe59f/experiments/mub-incident-chart-interval/cap-marked-gram-replay.py) PASS: grid of nonnegative rational m,u,v (grid2/1000), 1284 cap/PSD feasible panels checked exact thresholds; 8192 independent rational unit quaternion row-pair panels verify actual relative real dot identity and three-dot Gram determinant inequality. Local native Lean actual Incident Gram identity and unit quaternion relative Gram/threshold theorems EXIT0 standard axioms only; integration separate. No full cap region claimed.
+
+## 追加锚（本行以下为增补区）
