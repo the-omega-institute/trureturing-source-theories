@@ -1,0 +1,41 @@
+# Four-round exact-check capacity and non-product optimal families
+
+## Setting and existing results
+
+We use the actual fixed-action model in [ExactCheckProtocol](https://github.com/the-omega-institute/trureturing/blob/8df69a38eddcba9d628f3e52c0ba5ca3f742c619/D5/S0/Computability/ExactCheckProtocol.lean) and [ExactCheckCapacity](https://github.com/the-omega-institute/trureturing/blob/8df69a38eddcba9d628f3e52c0ba5ca3f742c619/D5/S0/Computability/ExactCheckCapacity.lean), respective blobs e7493e6a508f8707741843d8e716bc8b3c2d33fc and eed3c8e4492de02cfdcbf7bb6492cea4ef84f00d. The merged three-round capacity theorem (#47686) is the prior result of Wenlin Zhang's account, not a result of the present contribution. Dektiarev, [Fooling Sets in Half-Duplex Communication with an Adversary](https://arxiv.org/html/2612.14026v1#S2), section 2, supplies the repeated five-label two-round construction. Its general adaptive protocol question is not addressed here.
+
+Let C_d denote the largest family of d-coordinate rows satisfying the actual pairwise Compatible condition: a directed cross possessing a silent coordinate must possess a deterministic mismatch somewhere, in each direction, and distinct rows must have a mismatch in at least one direction. The associated protocol uses d fixed-action data rounds followed by two directed pass-bit rounds. Row symbols are 0,1,2,3 = S00,S01,S10,S11 (both send); 4,5 = A0,A1 (Alice sends, Bob receives matching bit); 6,7 = B0,B1 (Bob sends, Alice receives matching bit). Validity and injective row encoding are connected by the existing valid_iff_compatible_rows. We use C_1=2, C_2=5 and C_3=10 from the existing capacity arguments.
+
+## Exact four-round capacity and equality
+
+For one fixed coordinate, each symbol belongs to exactly two of five patterns:
+S={0,1,2,3} and D_ab={2a+b,4+a,6+b}, a,b in {0,1}.
+For each pattern P the subfamily whose coordinate symbol belongs to P projects injectively to a compatible family after deleting that coordinate: two letters in P cannot supply a directed deterministic mismatch; every required mismatch still has a witness in the other coordinates, and no new silence is introduced. Thus each pattern fibre has at most C_(d-1) rows. Double counting gives 2 C_d <= 5 C_(d-1).
+
+With d=4 and C_3=10, the upper bound is 25. The two-round block
+F={(0,4),(2,5),(4,2),(5,0),(7,7)}
+is compatible. For the product F×F, a silent cross within a block necessarily has a mismatch in that block, and two distinct product labels differ in a block supplying separation. Consequently C_4=25. This proves the sharp four-data-round threshold, not an adaptive protocol capacity theorem.
+
+Every optimal four-round family has exactly ten rows in each of its five pattern fibres in every coordinate, since their total incidence is 50. Write n_s for a coordinate's symbol multiplicities. Then sum_{s=0}^3 n_s=10, sum_{s=4}^7 n_s=15, and adding complementary D-pattern equations yields n_0+n_3=n_1+n_2=5. Each projected fibre is a three-round optimum.
+
+## A non-product family at the exact threshold
+
+Put T={(0,5),(2,4),(4,0),(5,2),(7,7)}. F and T are each compatible, and every ordered cross between F and T satisfies the silence-implies-mismatch condition (separation is not required for all cross pairs). This is verified by the 50 directed crosses in the exact replay. In fact, the table can be checked by the rule: an Alice event and Bob event are both receive events iff the cross is silent; a send and a receive requiring unequal bits supply a mismatch; two sends supply neither.
+
+For each u in F independently choose sigma(u) in {F,T}. The 25 rows (u,v), v in sigma(u), are compatible. If the first labels differ, they supply a separating direction, and every block handles its own silent crosses. Otherwise both suffixes belong to the same compatible block, and the suffix supplies separation. There are 2^5=32 distinct such families. Two are constant choices; each of the other 30 is not a Cartesian product across any nontrivial coordinate partition. In the original 2+2 split the projection cardinalities are 5 and 9, since |F cap T|=1; the other two splits have 25 and 25 because each coordinate of F and T is injective and has the same five-element range. More generally no original pair can be split in any factorization: its one-coordinate projections would force 25 possible pairs, rather than the actual 5 or 9. A nonconstant choice then forbids the only partition keeping both original pairs together.
+
+An exact finite orbit refinement holds with the first block F fixed. Generate its second-block orbit by independent bit flips in each round, a global exchange of players, and exchange of the two data coordinates. There are exactly 16 distinct five-row copies. Enumerating the ten first-block pairs and all 16² ordered suffix choices gives: the two pairs of first labels indexed (0,1) and (2,3) admit all 256 combinations; the other eight each admit precisely 32, equality or one fixed perfect matching of the 16 copies. These eight matchings coincide. The constrained first-label graph is connected; hence every valid assignment selects its suffixes from one of eight matched pairs. Conversely all such assignments are valid. Exactly 8·2^5=256 are valid, including 16 constant and 240 genuinely non-product families. This is a classification inside this specific twisted orbit construction, not a classification of all four-round optimizers. Each matched pair has one common row, the same five-element coordinate projections, and union size nine. All counts here are exact finite certificates, without floating-point optimization.
+
+## Indecomposable families of all even lengths
+
+The same F/T cross determinism gives a more general construction without asserting unknown capacities. For integer m>=2 and any map sigma:F^(m-1)->{F,T}, form the rows consisting of the m-1 prefix blocks followed by one row in the selected suffix. The compatibility proof is the same blockwise argument as above. This gives 2^(5^(m-1)) distinct valid families of size 5^m, all with 2m fixed data rounds and the same two closing rounds. It includes the previously known product lower bound but does not require product structure.
+
+Choose sigma from the parity of the sum of the prefix labels' indices 0,...,4. The resulting family cannot factor as a Cartesian product across any nontrivial partition of all 2m coordinates. As above, a split of an original pair is impossible: every one-coordinate support has five symbols, while every original two-coordinate support has five or nine rows, not 25. Any possible split must keep original blocks intact and put the last block on one side. The other side contains some prefix block j. With all other prefix labels fixed, change index j from 0 to 1, changing the selected suffix. A row in F but not T would then have to combine with the altered prefix if the split were Cartesian, but it is absent. This disproves the factorization. These are indecomposable families achieving the known lower size, with certified optimality only for m=2.
+
+## A necessary five-round structure near the upper bound
+
+Concatenation implies C_(d+e) >= C_d C_e. The exact C_4 gives 50 <= C_5 <= 62. If a 62-row family exists, each coordinate has four fibres of size 25 and one of size 24: the total pattern incidence is 124 and every individual fibre is at most 25. For two distinct coordinates form the 5×5 intersection table of their pattern fibres. Every cell projects injectively to a three-round compatible family, hence is at most ten. For each nondeficient row or column, its total incidence is 50, so all five entries equal ten. The remaining cell has size eight because its row and column sums are 48. This is a necessary design certificate for a hypothetical 62-row family, not an exclusion of that case. C_5 and general capacity remain open.
+
+## Evidence and boundaries
+
+The four-round upper bound uses the actual three-round theorem and private pattern projection lemma. The witness, orbit classification and non-product example are finite integral combinatorial checks in the accompanying replay. The indefinite twist theorem and five-round near-saturation certificate have complete written proofs. No claim of worldwide priority, resolution of Dektiarev's general question, or capacity for adaptive actions is made.
