@@ -426,3 +426,95 @@ No partition mixture at t*. For three labels five partitions: global weight g, p
 
 Exact replay pseudocode: rational interval [a,b] with +[c,d]=[a+c,b+d], −=[a−d,b−c], × min/max of four endpoint products, / positive interval via reciprocal [1/d,1/c]. H_i intervals evaluate affine h_i at endpoints; R_i=[q_i,q_i]/H_i; P_ij=T*H_i/H_j; E_ij=R_i*R_j*(1−P_ij); assert E12 within [2980,2981]/1e6, E13 within [−1288,−1287]/1e6, E23 within [2314,2315]/1e6. For partition excess compute (1−R2)*P13+R2*P23−1, lower >6/1000. Root exact signs as above. All checks performed BigInt rational V8 in this agent; exact coarse witnesses are reproducible.
 ## 追加锚（本行以下为增补区）
+
+## 21. Exact three-label directed root test and a necessarily nonreversible physical optimum
+
+Repository-first: protected supplier D5/S3/Quantum/Recovery/Projection/IncidenceRecoveryCone.lean blob f3fdd5832553773cfcb2c706204994a12571ebd5, protected ReversibleMarkovIncidenceRoot.lean blob 1042e3051126d3633a4a64928177d3d75a57c6ac (theorem finite_root_lower and prior directed Hessian counterexample), NestedStarReferenceOptimum.lean blob 8350b935a52922a9489511e2e9fbd871705c9677 (quadratic_test). Source actual dev docs/develop/theory/RT_MIXED_RANK_RECIPROCAL_COMPRESSION.md at §20, PR #1403; main #47733. Source §19 Markov transformation and §20 canonical reversible PSD test are inherited. Current organization active PR search for incidence/recovery displayed only unrelated zeta-zero support, not this proof. No world-priority claim. The prior §19.5 counterexample excludes the Hessian-only test; we give the missing exact directed continuum gate and an instance for which every reversible optimizer fails.
+
+**Theorem 21.1 (Exact arbitrary directed three-label Markov gate).** Let \(r_i>0\), \(\sum_{i=1}^3 r_i=1\), and \(K>0\) be an entrywise strictly positive \(3\times3\) matrix with row sums 1 and weighted stationary columns \(\sum_i r_iK_{ij}=r_j\). No reversibility hypothesis. For \(x\ge0\), \(x\ne0\), the directed gate is
+\[
+ \sum_i\frac{r_i x_i}{(Kx)_i}\le1.
+\]
+It holds for every such \(x\) **if and only if** the following finite tests hold:
+1. \(H=(A+A^\mathsf T)/2-A^\mathsf T\operatorname{diag}(1/r)A\succeq0\), where \(A=\operatorname{diag}(r)K\). Since \(H\mathbf1=0\), equivalently \(H_{11}\ge0,H_{22}\ge0,H_{11}H_{22}-H_{12}^2\ge0\).
+2. \(D_i=A_{ii}-r_i^2\ge0\) for each \(i\).
+3. For each of the three distinct unordered pairs \(ij\),
+\[
+  \sqrt{D_i D_j}+\sqrt{A_{ij}A_{ji}}\ge r_i r_j .
+\]
+This is an exact finite test for every positive directed three-label row (not just the circulant subclass, not just local Hessian).
+
+**Proof.** Put \(y=Kx\) and
+\[
+ P(x)=y_1y_2y_3-\sum_i r_i x_i\prod_{j\ne i}y_j,\quad
+ Q(x)=\sum_i r_i(x_i y_i-y_i^2).
+\]
+Strict positivity of all denominators for nonzero nonnegative \(x\) makes \(P(x)\ge0\) equivalent to the gate; \(P(0)=0\). The crucial exact polynomial identity, valid for every real \(x\) and every real \(a\), is
+\[
+ P(a\mathbf1+x)=P(x)+aQ(x).
+\]
+Indeed \(K(a\mathbf1+x)=a\mathbf1+y\). The cubic coefficient cancels since \(\sum r_i=1\). The quadratic coefficient is \(\sum r_i(y_i-x_i)=0\) by stationarity. The linear coefficient is
+\(\sum_i r_i(y_i-x_i)(\sum_j y_j-y_i)=Q(x)\), again by stationarity. The constant term is \(P(x)\). If the full gate holds, for each arbitrary real \(u\), all sufficiently large \(a\) yield \(a\mathbf1+u\ge0\), so \(P(u)+aQ(u)\ge0\) forces \(Q(u)\ge0\). Conversely, if \(Q\ge0\) on the full real space and \(P\ge0\) on the nonnegative boundary, then every nonnegative \(x\) has the decomposition \(x=a\mathbf1+u\), \(a=\min x_i\ge0\), \(u\ge0\) with a zero coordinate, hence \(P(x)\ge0\). Thus the Hessian condition plus all boundary gates is exact, rather than merely necessary. Since \(Q=x^\mathsf T H x\) and \(H\mathbf1=0\), the PSD test reduces to the stated 2x2 principal minor test by subtracting \(x_3\) from all coordinates. The singleton gate gives precisely \(D_i\ge0\). On the boundary \(x_i=u,x_j=v,x_\ell=0\), the two-term gate is
+\[
+ \frac{r_i^2 u}{A_{ii}u+A_{ij}v}+\frac{r_j^2 v}{A_{ji}u+A_{jj}v}\le1.
+\]
+After multiplying the two positive denominators, the quadratic is
+\[
+ A_{ji}D_i u^2+(D_iD_j+A_{ij}A_{ji}-r_i^2r_j^2)uv+A_{ij}D_jv^2\ge0.
+\]
+With nonnegative leading and constant coefficients, the exact nonnegative quadrant test is middle coefficient at least minus twice the square root of their product (including zero coefficients; prior native quadratic_test). This is exactly statement 3 after completing the square and using monotonicity of the square root. All faces accounted for. No restriction to a simplex grid.
+
+At the saturated physical lower-bound root of §19, \(q_i=n_i/\sum n_i\), \(h_i=t+\gamma_i/(k\sum n_i)\), \(r_i=q_i/h_i\), and \(\sum r_i=1\). Its exact correspondence gives \(A\mathbf1=A^\mathsf T\mathbf1=r\), and physical nonnegativity iff
+\[
+ A_{ij}\ge tr_i r_jh_i/h_j .
+\]
+These inequalities imply strict positivity because \(t>0\). Thus Theorem 21.1 is a finite semialgebraic description of the entire directed feasible set at the saturated three-label root, with no continuum probability constraint or assumed support. Writing \(A_{ij}=s_{ij}\pm d\) in cyclic orientation parameterizes all offdiagonal stationary matrices (one circulation \(d\), three symmetric coefficients), with diagonals forced by row sums. One may use the finite semialgebraic test in these four variables. The theorem does not assert that an explicit least-edge point always optimizes arbitrary directed matrices or that a three-label test controls larger arity; the cubic shift identity specifically uses degree three.
+
+**Theorem 21.2 (Literal optimal threshold strictly beyond the entire reversible cone).** Take \(k=1\), one shared row with branchings \(n=(5,7,2)\), and private unit singleton multiplicities \(m=(21,6,18)\). Every source total physical budget is 1. Private singletons force each mass at least \(1-t\), hence shared caps \(C_j(t)=1-m_j(1-t)\), and feasible loss requires \(t\ge20/21\). Here \(S=14\), \(q=(5,7,2)/14\),
+\[
+h=((35t-20)/14,(20t-5)/14,(32t-17)/14).
+\]
+The exact unrestricted scalar incidence minimum is the unique root \(t_*\) of
+\[
+ 5/(35t-20)+7/(20t-5)+2/(32t-17)=1
+\]
+on \(t\ge20/21\). This is a global lower bound for all effective matrices, by §19's native finite_root_lower and private singleton caps. The function is continuous and strictly decreasing there. Exact bracket
+\[
+  l=96324233818079/10^{14}<t_*<u=96324233818080/10^{14}.
+\]
+The signs of \(F(l)-1\), \(F(u)-1\) are respectively
+\(11461314273050521223859650727/845066509294766611519370480667526140349273>0\) and
+\(-1232139788536541264029/206315065745805563939211653728764029<0\).
+All caps positive, and \(h_2>h_3>h_1\). At the root put \(r_i=q_i/h_i\),
+\[
+ L_{12}=tr_1r_2 h_2/h_1,\qquad L_{23}=tr_2r_3 h_2/h_3,\qquad L_{13}=tr_1r_3 h_3/h_1,\quad s=3/2500 .
+\]
+Choose actual stationary directed matrix
+\[
+ A=\begin{pmatrix}
+ r_1-L_{12}-L_{13}&L_{12}-s&L_{13}+s\\
+ L_{12}&r_2-L_{12}-L_{23}&L_{23}\\
+ L_{13}&L_{23}+s&r_3-L_{13}-L_{23}-s
+ \end{pmatrix}.
+\]
+Its row and column sums are exactly \(r\), and its nonzero circulation makes it genuinely nonreversible. All offdiagonal floors hold directly except the reduced \(A_{12}=L_{12}-s\); its positive excess over the literal physical floor \(tr_1r_2 h_1/h_2\) is rigorously greater than \(12/1000\). The diagonal residuals \(D_i=A_{ii}-r_i^2\) are all positive by exact interval evaluation, so diagonal floors hold since \(t<1\).
+
+Theorem 21.1 applies. Exact rational interval evaluation with the displayed root bracket gives
+\[
+ 1157/10^6<H_{11}<1158/10^6,\quad
+ 68/10^6<H_{22}<69/10^6,\quad
+ -237/10^6<H_{12}<-236/10^6.
+\]
+Hence determinant \(>(1157\cdot68-237^2)/10^{12}=22507/10^{12}>0\). The three two-coordinate boundary tests have the following entirely rational lower witnesses, in units \(10^{-6}\): for pairs \(12,23,31\) respectively, \(\sqrt{D_iD_j}>(297,238,944)\) and \(\sqrt{A_{ij}A_{ji}}>(178669,71166,51816)\), while \(r_i r_j<(178918,70997,52751)\). Squaring the nonnegative witnesses verifies every bound by exact rational interval operations; the sums are strictly larger than the corresponding upper bound. Thus the complete directed gate holds. Set \(K_{ij}=A_{ij}/r_i\), \(M_{ij}=(h_j/h_i)A_{ij}/(r_i r_j)\), and \(B=M-t_*\). All entries of \(B\) are nonnegative by floors. Because \(A\) has column sums \(r_j\), \(\sum_i q_i M_{ij}=h_j\) and physical column masses equal \(C_j(t_*)\). Under the exact Markov transformation in §19 the row gate is the original effective full probability-pair condition. All private singleton gates are attained with mass \(1-t_*\). Therefore the global lower bound is attained without support relaxation.
+
+But no reversible optimum exists. In the canonical reversible minimum-edge test (§20), the offdiagonal symmetric entries are \(L_{12},L_{23},L_{13}\) and the diagonal entries are forced by row sums, giving \(A^{\rm rev}\). Write \(C=A^{\rm rev}-rr^\mathsf T\). An exact rational interval gives the principal determinant
+\[
+ C_{11}C_{22}-C_{12}^2<-35/10^9<0.
+\]
+Thus the canonical reversible PSD certificate fails and §20 proves every reversible candidate at this root impossible. This is not merely failure of a partition mixture or reciprocal route: **all reversible effective matrices at the global optimum are excluded**, while an explicit directed optimum attains the same universal lower bound. It is a genuine integer physical incidence instance (all shared ranks saturated and private material actual). The underlying finite-group construction and arbitrary joint CPTP reduction are inherited written results, not re-formalized here. Does not settle the general mixed-rank, multiple shared-row, or unrestricted RT optimizer.
+
+**Replay and scope.** Exact BigInt rational intervals use endpoint min/max for products and reciprocal positive intervals; root signs, ordering, floor, residual signs, Hessian entries/determinant, all six squared boundary witnesses, all three sum comparisons, and reversible determinant tested with exact fractions. No floating point in proof. Separate exact 3,741 stationary positive rational panels, 29,928 signed translation identities, 769 full finite certificates checked against 69,979 explicit simplex grid tests, all 2,972 failed certificates independently generate exact violating x (including 60 passing Hessian but failing a boundary), all PASS. These controls corroborate but do not replace the universal proof. Native proof scope is reported separately.
+
+Independent review: outward rounded integer interval arithmetic at 10^40 grid independently verifies root signs, positive entries, six radical witnesses, determinant bounds, and all floors. The stationary shift identity and boundary necessity/sufficiency re-derived, prior reversible Loewner argument rechecked; PASS. Native scope does not imply the full quantum channel assembly.
+
+## 追加锚（本行以下为增补区）
