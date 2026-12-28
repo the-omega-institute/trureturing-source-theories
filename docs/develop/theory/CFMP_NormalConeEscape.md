@@ -20,9 +20,9 @@ D is compact, convex, full-dimensional and coordinatewise downward closed in the
 
 1. There exist positive generalized metrics l_n with owner angle sums k_n→k and ||l_n||→∞ if and only if k∈∂D.
 2. For k∈D, the set of all possible limiting unit directions l_n/||l_n|| of such unbounded sequences is precisely N_D(k)∩{||w||=1}. Every w in that set is nonnegative and attainable, with an explicit quantitative proximal construction:
-   
+
        ||l_t−t w|| ≤ sqrt(2 C(0) t),  ||k_t−k||≤sqrt(2 C(0)/t)
-   
+
    for t sufficiently large, where C is the actual extended global co-volume. In particular l_t/t→w, with l_t positive and generalized.
 3. The positive generalized exact-target fiber S(k)={l>0: ∇C(l)=k}, if nonempty, is a closed convex set in R^E. Its recession cone is exactly N_D(k). Every nonzero normal direction gives the **same-target affine length ray** l+t w from every point of that fiber. Thus at an interior target every existing fiber is bounded; at every positive boundary target a finite root, if it exists, already implies exact-target unbounded generalized rays. A boundary target need not have a finite root.
 4. A bounded convergent sequence of positive generalized metrics with a strictly positive limiting target necessarily has a positive generalized root there. This latter statement distinguishes bounded approaches to finite flat metrics from length divergence, but does not assert that either all positive boundary targets or all generalized normal directions have ordinary escaping sequences.
