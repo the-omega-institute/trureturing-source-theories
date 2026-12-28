@@ -905,3 +905,79 @@ Independent mathematical review PASS for the analytic radius 10⁻⁸: exact phy
 Independent full exact checker audit PASS for the stronger 1/250 radius: both physical mean profiles, all four nonconstant affine profiles, residual strips including rank-deficient Cramer identities, directed integer arithmetic, closed square coverage and 360ε physical perturbation. Independently compiled with g++ -O3 -ftrapv and reran all eight sign branches, all EXIT0; every node/depth/rejection count matched, total 3514 nodes, zero unresolved, all stacks empty. The stronger radius is a computer-assisted exact finite margin certificate, not a whole-shape interval cover or a Lean-kernel theorem. Neither proof establishes the rest of the small-nonzero covariance chart, upstream arbitrary MUB6 quartets, or a new unrestricted MUB6 solution.
 
 ## 追加锚（本行以下为增补区）
+
+## 22. Both covariance magnitudes bounded away from zero: exact single-critical margin
+
+Author contribution: Alexa, MUB research line, 29 December 2026. Continuation of the merged [quantitative joint-critical margin #1440](https://github.com/the-omega-institute/trureturing-source-theories/pull/1440) and its [independent exact experiment #4042](https://github.com/the-omega-institute/trureturing-experiments/pull/4042). Companion standalone single-critical reference checker [experiments #4047](https://github.com/the-omega-institute/trureturing-experiments/pull/4047).
+
+**Theorem 22.1 (single-zero and quantitative small-coordinate exclusion).** In the entire normalized physical arbitrary-twist relative Fourier chart of §20.2, all full compatible pairs satisfy min(|C|,|E|)>1/200. In particular neither one of the actual covariance real coordinates can vanish, including the case where the other equals ±1. This strengthens §21.3 (max(|C|,|E|)>1/250) and removes both physical-cubic denominator singularities for the remaining all-independent-normal relative chart. It is a computer-assisted exact finite certificate for the single-critical reference chart plus a physical perturbation argument. It does not claim exclusion of all remaining shapes, whole Lean-kernel proof, or upstream arbitrary-quartet completeness.
+
+### 22.1. Physical normalization for arbitrary twist and smaller-link perturbation
+
+Use §20.2: canonical U=(α,β) and V0=(γ,δ) are actual normalized scaled Incident rows, while actual V=(γ,ηδ), |η|=1. Each original unscaled unit row has been multiplied by sqrt6, so scaled incident physical Fourier mass one and actual relative Fourier mass six. Arrange |C|≥|E| by swapping actual incident arrays if necessary (relative array becomes its star, preserving physical masses). In this swap, both canonical covariance magnitudes are preserved: more explicitly, if the previously twisted V becomes first, choose common unit l with l²=conj η and right phases r_U=r_V=conj l. Alpha profiles then stay unchanged and each beta phase is multiplied by l², so the previously twisted first link becomes its literal V0, and the other becomes its previous literal U with twist conjη. This introduces no new restriction.
+
+Normalize the four offset signs t,s,v,u nonnegative. Negate U if needed to make t≥0. If s<0, simultaneously conjugate actual U,V by quaternion I to negate their beta components and preserve all relative Fourier masses. Negate actual V if needed to make v≥0. If its canonical beta offset u<0, reparameterize δ→−δ and η→−η, leaving the actual V exactly unchanged. Zeros are included. Simultaneously reverse cyclic row labels i↦−i if necessary so S≥0: normalized complex Fourier modes conjugate, covariance modes conjugate, and all three physical frequency magnitudes are preserved on each edge. T can have either sign. These transformations preserve covariance real magnitudes, the exact comparison relation, and unit-offset circles.
+
+Suppose a putative fully compatible pair has min(|C|,|E|)≤ε with ε=1/200. By ordering, |E|≤ε. By the independently audited §21.3 max(|C|,|E|)>1/250, the other |C|>1/250. Construct a single-critical reference V0' from V0 by retaining its actual first Fourier mode r, making its mean coordinates c=e=0, both offsets one, and covariance f0=sign(T)i. This does not change the arbitrary physical twist η, and U is held entirely unchanged. T is nonzero here since |E|≤1/200. The reference is an actual Incident, by the quadrature unit Fourier modes and row norm six. Exactly as in §21.2, the native covariance inequality (1−|E|)(c²+e²)≤E² gives |c|,|e|≤2ε, offset deviations≤4ε²≤ε, and |f−f0|≤ε+ε²≤3ε/2. Inverse Fourier then bounds the two real profile deviations by 2ε and 5ε; each scaled row of V differs from its twisted reference by norm <6ε. Since U is unchanged with norm sqrt6, their relative row product difference is <6 sqrt6 ε<15ε. Each normalized relative Fourier complex coefficient difference has magnitude ≤15ε, and each coefficient in either actual relative array has magnitude ≤6. Thus the absolute squared mass deviation is ≤180ε=9/10<1.
+
+It suffices to prove the following exact margin statement: for any normalized actual U with |C|≥1/250, and any literal critical V0 with E=0, no actual twist η can have ALL SIX relative Fourier squared magnitudes in [5,7] (unit residual tolerance). The reference chart retains its arbitrary physical comparison mode h=conj(p)r. At E=0 the incident means c=e=0 and nonnegative offsets v=u=1; f=±i and the first mode r is arbitrary unit. No division by E is made.
+
+### 22.2. Two complementary compact parameterizations of the single-critical chart
+
+The checker uses precisely two three-real-coordinate compact charts covering all U with |C|≥1/250. Unit semicircles and nonnegative offset circles are represented exactly by the rational functions
+A(k)=2k/(1+k²), B(k)=(1−k²)/(1+k²), -1≤k≤1.
+A is nondecreasing on [-1,1]; B depends only on |k| and decreases with it. A signed semicircle σ B(k)+i A(k), σ∈{−1,1}, covers every unit complex point (imaginary coordinate sign via k); both real-axis and imaginary-axis boundaries are included. Its interval endpoint values are evaluated directly as exact rational quotients with outward grid rounding, using monotonicity rather than a dependency-prone interval quotient.
+
+**Mode 0 (direct physical-mode bulk).** For covariance d of U take
+d=σ_C B(k)+i A(k), k∈[1/8,1], σ_C=±1,
+and require |C|≥1/250. Since S≥0, this covers exactly the portion |C|≤63/65 with that floor (allowing conservative endpoint rounding). S>0, so the mean coordinates can be reconstructed without singular division by S. The V covariance f is σ_T i, σ_T=±1.
+
+The two literal first modes p,r may be simultaneously multiplied by a third root of unity by a cyclic row relabel, leaving h=conj p r unchanged and preserving physical Fourier masses. In addition, simultaneous conjugation by quaternion K followed by negation of both row arrays sends their literal canonical real profile means and modes to negatives, preserves positive offsets and covariance modes, and replaces the physical twist by its conjugate. Hence the first mode p can be rotated by a sixth root of unity into the closed principal 60-degree arc arg(p)∈[−π/6,π/6], without changing physical compatibility or any covariance magnitude. Represent this p as B(j)+i A(j), j∈[−27/100,27/100], a slightly larger rational domain since tan(π/12)=2−sqrt3<27/100. The actual h is arbitrary unit, represented h=σ_h B(l)+i A(l) with l∈[−1,1] and σ_h=±1. Put r=p h, λ=conj(p)^3. The actual incident harmonic gives m=a+b d=−C conj(d)λ. Recover b=Im(m)/S and a=Re(m)−C b. Reject if either mean interval misses [-1,1]; otherwise reconstruct t=sqrt(1−a²), s=sqrt(1−b²). Both covariance modes and unit phases have exact shape-dependent bounds. The compact parameter box is (k,j,l), with eight sign branches (σ_C,σ_T,σ_h). Every actual U/V0 comparison in this bulk has a representative here; the box can include extra nonphysical shapes, making rejection conservative.
+
+**Mode 1 (real-covariance endpoint cap).** This covers the complementary |C|≥63/65 including S=0 and both real covariance endpoints. Retain the positive-offset and S≥0 normalization and use simultaneous K conjugation and negation of both arrays, if needed, to arrange a≥0. Parameterize freely
+a=A(k_a), t=B(k_a), k_a∈[0,1];
+b=A(k_b), s=B(k_b), k_b∈[-1,1].
+For sign σ_C, solve the exact covariance radical C=ab+σ_C sqrt(a²+b²+(ab)²), with |C|≥63/65. There is no division by S. Use S=sqrt(1−C²), d=C+iS and the native incident cube identity λ=−d(a+b d)/C. Again f=σ_T i and h=σ_h B(l)+i A(l). The cap compact box is (k_a,k_b,l) with eight sign branches. Its |C| bound overlaps the bulk at 63/65 because B(1/8)=63/65. No actual near-real or endpoint shape is omitted.
+
+For the cap interval evaluator, the absolute covariance radical F=|C|=sqrt((1+b²)a²+b²)+σ_C ab is separately convex in a and b (a convex Euclidean norm plus affine function when the other coordinate is fixed). Thus its maximum on a real rectangle is attained at a corner. The checker safely intersects its direct interval enclosure with the exact outward corner maximum. Also F²=a²+b²+2σ_C F ab gives F²(1+a²)≥a² and F²(1+b²)≥b² by completing squares, hence F≥|a|/sqrt(1+a²), F≥|b|/sqrt(1+b²). The minima of these lower expressions on a box follow by monotonicity in absolute coordinate. These are only necessary enclosures, so no actual root is lost. The dyadic comparison floors for 1/250 and 63/65 are rounded DOWN, and the p interval ±27/100 rounded OUTWARD.
+
+### 22.3. Exact six affine strips and complete interval coverage
+
+For either compact chart use the literal P,Q,R,S mean and nonzero Fourier coefficient formulas of §20.3 with c=e=0,v=u=1, f=σ_T i. The six physical relative Fourier coefficients are P+conjη Q and ηR+S at each of three characters; for nonzero characters divide all relevant profiles by the common unit p or conj p, preserving norms and cross terms. At each frequency the product coefficient moduli |P|,|Q|,|R|,|S|≤6: every pointwise product's modulus is at most six because each scaled incident component modulus≤sqrt6, and normalized Fourier averaging preserves that bound. Thus clip individual real/imag parts into [-6,6], squared magnitudes into [0,36], and cross coefficients' real/imag parts into [-36,36]. These are conservative analytical bounds on actual shapes, not artificial constraints.
+
+Write η=X+iY unit. The six masses as in §20.2 are affine c_j+A_jX+B_jY. For margin one, enlarge each c_j interval by [-1,1] before any test, so actual residual tolerance permits some c'_j in that interval with exact equality. These are six independent interval affine strips, conservative even when the actual residual shifts are correlated.
+
+For any candidate, c'_j²≤A_j²+B_j². For rows i,j let D=A_iB_j−A_jB_i, X*=B_i c'_j−B_j c'_i, Y*=A_j c'_i−A_i c'_j. Every unit solution implies X*²+Y*²=D² and c'_k D+A_kX*+B_kY*=0 even for D=0. The checker first tests the two mean rows for individual bounds and this pair identity, optionally dividing by D only when its interval guaranteed absolute lower bound exceeds 1/1024. The resulting η intervals are intersected with the unit component box, and all full rows checked against them. Choose a pair with largest guaranteed determinant magnitude for stable interval Cramer; if none is bounded away from zero, test all pair identities and triple consistency without any division. This is an exhaustive necessary-condition check for each box: any rejected box cannot contain a true residual-feasible actual comparison. It never rejects simply because rank may be deficient.
+
+The standalone C++17 checker uses exact fixed-point endpoints (integer/2^26), signed 128-bit products, exact directed floor/ceil division (sign cases), exact integer square-root comparison and checked narrowing with -ftrapv, assertions enabled. Floating square-root estimates only propose integer roots checked by square comparisons. Signed semicircle/offset endpoint rational functions use integer formulas. The three compact coordinates are split cyclically into two closed boxes at exact grid midpoints; each split covers its entire parent. The checker reports failure if depth cap, node cap or any unresolved box remains. Completed branches verify 2*leaves=nodes+1. No floating-point tolerance or numerical optimizer enters any acceptance assertion.
+
+### 22.4. Complete executed margin tolerance one
+
+Compiled with g++ -O3 -ftrapv -std=c++17, assertions enabled. Command for each mode 0/1 and sign C, sign T, sign h (real part) in {-1,1}: executable mode C T h 48 100000000 1000. Last argument is exact millimass tolerance; 1000 means one. Both parameterizations include imaginary-coordinate endpoints automatically through the signed semicircle.
+
+| mode | sign C | sign T | sign h.real | visited nodes | rejected leaves | max depth |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | -1 | -1 | -1 | 136673 | 68337 | 24 |
+| 0 | -1 | -1 | 1 | 194321 | 97161 | 24 |
+| 0 | -1 | 1 | -1 | 120073 | 60037 | 24 |
+| 0 | -1 | 1 | 1 | 201603 | 100802 | 24 |
+| 0 | 1 | -1 | -1 | 117357 | 58679 | 26 |
+| 0 | 1 | -1 | 1 | 148057 | 74029 | 27 |
+| 0 | 1 | 1 | -1 | 110023 | 55012 | 27 |
+| 0 | 1 | 1 | 1 | 159061 | 79531 | 26 |
+| 1 | -1 | -1 | -1 | 51541 | 25771 | 28 |
+| 1 | -1 | -1 | 1 | 50189 | 25095 | 28 |
+| 1 | -1 | 1 | -1 | 54813 | 27407 | 28 |
+| 1 | -1 | 1 | 1 | 49325 | 24663 | 28 |
+| 1 | 1 | -1 | -1 | 387523 | 193762 | 38 |
+| 1 | 1 | -1 | 1 | 418863 | 209432 | 38 |
+| 1 | 1 | 1 | -1 | 363953 | 181977 | 38 |
+| 1 | 1 | 1 | 1 | 464177 | 232089 | 38 |
+
+Total 3,027,552 nodes, 1,513,784 rejected leaves, maximum depth 38, ZERO unresolved and all stacks empty. Thus the single-critical comparison cannot satisfy all six residual strips of tolerance one, even with arbitrary η. The physical perturbation of §22.1 gives residuals at most 9/10 for any putative fully compatible pair at min covariance bound 1/200: contradiction. The exact zero-tolerance and half-tolerance covers also completed, but are nested and not counted as separate settlements. The exploratory larger tolerance 1.5 did not complete all branches and is NOT claimed.
+
+### Scope
+
+All actual full twisted relative comparisons now have both real covariance magnitudes strictly greater than 1/200, giving a uniform nonzero denominator on both actual incident cubes. This is not a proof that no twisted comparison exists elsewhere; the full four-parameter nonzero-covariance domain remains outstanding. It builds on the audited both-zero physical margin §21.3 and the literal twist equations §20.3. No new global dimension-six MUB claim. Independent nonauthor mathematical proof and code audit PASS, including full physical swap and beta twist normalization, common first-mode 60-degree sector, exact complementary Cayley chart domains, covariance range bounds, all literal product/coefficient clips and residual-strip Cramer identities, and the one-link perturbation. Independently compiled with g++ -O3 -ftrapv and reran all 16 complete branches at exact tolerance one, matching every node/depth/leaf reason count and EXIT0. No claim beyond the strict both-covariance floor.
+
+## 追加锚（本行以下为增补区）
