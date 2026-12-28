@@ -1070,3 +1070,33 @@ Same direct four-real-coordinate bulk parameterization as §23.2: signed covaria
 Exact checker [third-edge-negative-h-bulk-check.cpp](https://github.com/the-omega-institute/trureturing-experiments/blob/6c938ac24b63fa95b8ec7b976e71c5eb4a6898ee/experiments/mub-incident-chart-interval/third-edge-negative-h-bulk-check.cpp). Compile g++ -O3 -ftrapv -std=c++17 with assertions. Run arguments 1 1 1 -1 56 100000000. Author complete EXIT0, 13,310,689 nodes, max depth36, zero unresolved, stack0, leaves 6,655,345 = 60,167 ordered domain +471,032 physical mean/mode +6,124,146 affine/cross-spectrum. No other sign branch implied. Together with positive-h §23.2 covers both h signs in the normalized positive same-handed bulk without using largest-two selection. Independent nonauthor analytic and code audit PASS, including all new affine propagation, unit strip and cross-spectrum calculations. Full 13M branch author replay only; no independent duplicate run claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 25. Independent handedness normalization and largest-two mixed-sign bulk
+
+Author contribution: Alexa, MUB research line, 29 December 2026. Continuation of merged [third-edge covariance #1455](https://github.com/the-omega-institute/trureturing-source-theories/pull/1455), actual protected commit 0139b920cc41307fe30c75c5bfd500f40093685f, with exact companion [experiments #4059](https://github.com/the-omega-institute/trureturing-experiments/pull/4059).
+
+**Theorem 25.1.** In any actual arbitrary-twist compatible pair with nonnegative offsets, the second covariance handedness can be reversed independently without changing the first Incident or the second real covariance. In consequence the positive-positive bulk exclusion of §23 and §24 holds for both original handednesses.
+
+Take actual canonical U=(α,β) and actual V=(γ,ηδ) with γ=c−iv, δ=u+ie, offsets v,u≥0 and |η|=1. Quaternion multiplication in pair notation (A,B) represents A+B J. Right multiplication by K=iJ maps (A,B)→(iB,iA). Right multiplication by a complex unit z maps (A,B)→(Az,B conj z). Thus, keeping U fixed, apply to V in order right K, right conjη, then negation (right −1). The transformed physical rows are exactly
+[
+V'=(e−iu, −η(v+ic)).
+]
+Write canonical V0'=(e−iu,v+ic), actual twist η'=-η. This exchanges means c,e and offsets v,u, retaining nonnegative offsets and actual unit row norm. The scalar first/second centered real Fourier modes are exchanged, so r'=r f and f'=conj f, hence real E is unchanged while T changes sign.
+
+Each of the three right multiplications preserves actual compatibility with U: the literal relative row star(U_i)V_i undergoes the same right multiplication; right K exchanges the two complex components and multiplies each by i, right complex unit multiplies components by unit phases, and negation does likewise. All actual three normalized Fourier magnitudes of each complex component are preserved. The physical incident gates are preserved by the same operations. No assumption that a common normal exists is used. Zero offsets and T=0 included.
+
+Therefore after the usual common cyclic reversal arranging S≥0, choose independently T≥0 (apply this exact transformation iff T<0). The standard common cyclic shift and simultaneous K conjugation+negation arrange p in the principal 60-degree sector while retaining both real covariance signs and chosen handedness. The latter negates both real profiles and scalar Fourier modes, leaving covariance d,f unchanged and conjugating η. The comparison h remains arbitrary; its two real-part signs are already fully covered.
+
+Consequently §23.2 and §24.2 together exclude every actual normalized arbitrary-twist pair with positive C,E and both magnitudes ≤63/65, regardless of original handedness. The original executed checker branches had S,T≥0, but the exact physical symmetry removes that restriction, without rerunning a checker. No claim for negative covariance signs, cap, or unrestricted MUB6. The new proof is exact physical reduction, not a new computational region.
+
+Independent analytic nonauthor review PASS. Exact author controls: Python standard-library Fraction, 8192 rational unit phases and arbitrary literal quaternion row pairs, right K/conjugate phase/negation factor, actual relative-product association, component magnitude swap and mode handedness reversal all PASS. Native candidate actual `normalize_second_handedness` theorem locally compiled Lean4.35 std3, keeps U literal and E exactly, preserving nonnegative offsets and choosing second imaginary covariance ≥0. Native integration separate from the external interval exclusions.
+
+### 25.2. Largest-two representative mixed-sign bulk exclusion
+
+Scope: actual arbitrary-twist Incidents with normalized C≥0, E≤0, S,T≥0, |C|≥|E|, both covariance magnitudes in [1/200,63/65], p principal 60-degree sector, Re h≥0, plus the exact extra condition |C_W|≤|E|. This extra condition is ensured when choosing the actual triangle vertex incident to the two largest intrinsic covariance magnitudes (§24.1). It is NOT true automatically at an arbitrary base and is not an unconditional mixed-sign branch theorem.
+
+Use precisely the previous unconditional negative-h direct checker, with sign arguments C+ E− T+ H+, and one additional necessary interval condition: cross-spectrum squared norm L2 must satisfy L2 ≤144 E². Thus its directed interval lower bound cannot exceed the outward upper bound of 144 E². No extra approximation or clipping is introduced. The same direct Cayley coordinate domain, exact harmonic mean reconstruction, six affine mass tests and gauge-free third-edge strict margin apply. The new bound is mathematically necessary in the largest-two representative, including ties.
+
+Checker [largest-two-mixed-bulk-check.cpp](https://github.com/the-omega-institute/trureturing-experiments/blob/7f8bd32e94c941c1ae145879429d5caabd81c20d/experiments/mub-incident-chart-interval/largest-two-mixed-bulk-check.cpp). Compile g++ -O3 -ftrapv -std=c++17. Run 1 -1 1 1 56 100000000. Author complete EXIT0: 27,702,955 nodes, 13,851,478 rejected leaves =117,066 ordered-domain +560,428 physical mean/mode +13,173,984 affine/cross-spectrum, maximum depth36, zero unresolved/stack. Independent analytic/code review PASS including exact source comparison of the new ordering inequality, previous propagation and cross-spectrum retained. Full 27M branch author replay only; no independent full rerun claimed. Do not claim other h signs, other real signs, cap, unrestricted MUB6 or arbitrary-base mixed-sign comparison.
+
+## 追加锚（本行以下为增补区）
