@@ -1105,3 +1105,67 @@ The tie excess cannot be bounded using D=1 and λ alone. For every integer δ≥
 
 
 Independent nonauthor mathematical review PASS: exact Eisenstein reduction and integral uniformizer basis, balanced Smith factors, nonresonant crossing, a single cyclotomic resonant coefficient minimum, normalized leading moment congruence and synthetic sharpness. Exact synthetic 463 multiplication-matrix Smith vectors and 60 prescribed resonant excesses checked; these are not actual golden WSS prime examples.
+## 21. All Tate weights and finite nilpotent twist probes of the actual golden tame class tower
+
+**Repository-first and scope.** Protected dev e1a8006df8673baae214e7c1bdf840a7630c8495 at inspection; merged source-theories WSS_EXCEPTIONAL_CAYLEY_GLOBAL_HISTOGRAM.md blob bcde9f7cad9f9fe5722bb3782dd5491d652d2ffc, §§18–19 #1431 (actual tame class control and monogenic module), §20 #1434 (exact conditional depth-one Eisenstein classification), prior #47801 GoldenAnalyticMoment and #46914 full-cyclotomic twist. Active searches WSS+Jordan and WSS+Tate twist found no duplicate. The specific gap addressed is the restriction of the existing #46914 quotient to a single rank-one full-cyclotomic coefficient: what do *all* cyclotomic weights and finite nilpotent deformations recover of the actual ordinary χ5ω tower? Classical input is the already proved source-level attachment to Mazur–Wiles and Ferrero–Washington; no assertion of world priority, new actual exceptional prime, or WSS existence.
+
+Notation as §§18–20: p odd ≠5, E_n=Q(√5,μ_(p^n)), ψ=χ5ω fixed tame character, A_n=Cl(E_n)(p)^ψ, X≅Λ/(f) with Λ=Z_p[[T]], γ acts by 1+T, cyclotomic generator u=1+p; f(T)=A(u/(1+T)−1), f(u^w−1)=L_p(w,χ5) for every w∈Z_p. Put ω_n(T)=(1+T)^(p^(n−1))−1, so exact control gives A_n≅Λ/(f,ω_n). Let D=v_p(F_(p−χ5(p)))−1 and λ the analytic distinguished degree. As usual v_p(0)=∞; powers p^0 indicate the trivial group.
+
+### 21.1 Exact finite higher probes and their dual interpretation, all depths
+
+For coefficient precision k≥1, nilpotent length r≥1, and arbitrary p-adic wild weight w∈Z_p, write a=u^w−1∈p Z_p and let
+  R=R_(k,r,w)=(Z/p^k)[S]/(S^r),  with T acting by a+S and γ by u^w+S.
+Since (a+S)^(k+r−1)=0 (each term has either ≥k factors a or ≥r factors S), this defines a continuous finite Λ-module. Equivalently γ acts by a single triangular Jordan block with eigenvalue u^w, with the tame action separately fixed to ψ; no ambiguous p-adic exponent is taken on the tame factor. The probe R need not itself factor through Γ/Γ_n; every Λ-hom from the actual finite A_n has image killed by ω_n, so automatically satisfies the finite cyclotomic relation. Define
+  H_(n,k,r,w)=Hom_Λ(A_n,R).
+This is a finite abelian p-group (the equivariant map is additive and Z_p-linear). It is an actual class-component character probe, not an assumption about a local-field Galois extension with a nilpotent Jordan Galois action on all of R.
+
+By the actual cyclic presentation, a map is uniquely determined by the image z of 1, and the exact allowable images are
+  J=Ann_R( f(a+S), ω_n(a+S) )
+    ={z∈R: f(a+S)z=ω_n(a+S)z=0}.
+(Changing the cyclic generator changes the parametrization but not the group.) There is an explicit perfect coefficient pairing
+  ⟨z,y⟩ = [S^(r−1)] z y ∈Z/p^k.
+Its basis matrix is anti-diagonal identity: on S^i,S^j it is 1 exactly when i+j=r−1, zero otherwise. Thus R≅Hom_(Z/p^k)(R,Z/p^k), and multiplication is self-adjoint for this pairing, since ⟨hz,y⟩=⟨z,hy⟩. In particular this is the transpose with respect to the antidiagonal pairing, not an assertion that ordinary Jordan matrices equal their Euclidean transpose. For any ideal I⊂R, Ann_R I equals I^⊥: if z annihilates I, every coefficient pairing with I is zero; conversely if ⟨z,i⟩=0 for all i∈I, then for every y also ⟨iz,y⟩=⟨z,iy⟩=0 because iy∈I, hence iz=0 by perfection. Therefore
+  **H_(n,k,r,w)≅Hom_(Z/p^k)(R/I,Z/p^k), I=(f(a+S),ω_n(a+S)).**
+This is the finite Pontryagin dual after identifying Z/p^k with its usual subgroup of Q/Z; an additive finite p-group of exponent≤p^k and its dual have identical invariant factors.
+
+The substitution T↔a+S induces the exact ring isomorphism
+  Λ/(p^k,(T−a)^r) ≅ R.
+Indeed shifting by a∈pZ_p is a continuous invertible power-series coordinate change, and reduction modulo (p^k,S^r) truncates uniquely. Hence the actual probe invariant factors are precisely those of the finite quotient
+  **R/I≅Λ/(f,ω_n,p^k,(T−a)^r)≅X/(ω_n X+p^kX+(T−a)^r X).**
+This removes any ambiguity about higher Tate-weight observations or the extra finite-level condition. It is valid for every D and every p-adic weight including w=0, a=0.
+
+At r=1 the ring is Z/p^k, and the formula simplifies completely:
+  **H_(n,k,1,w)≅Z/p^min(k, v_p(L_p(w,χ5)), n+v_p(w)).**
+For w=0, interpret n+v_p(w)=∞, since ω_n(a)=0. For w≠0, log and exp on 1+p Z_p give v_p(u^(w p^(n−1))−1)=n+v_p(w). The other scalar is exactly f(a)=L_p(w,χ5). Formula uses the minimum of three ideal valuations, not division by a potentially zero scalar. Setting w=1 and k≤n recovers the exact #46914 full-twist character order p^min(k,D), while w=0 measures the ordinary first coinvariant (with valuation v_p f(0)). For n≥k the finite-level truncation is automatically inactive at all weights, and the scalar probe is governed by that p-adic L-value to precision k.
+
+### 21.2 Explicit arithmetic from the same signed measure at every nilpotent order
+
+The actual coefficients of f(a+S) needed in §21.1 are also finite signed moment sums, with no new analytic unknown. From §17, f(T)=∫ ω(b)^(-1)(1+T)^(-ℓ_p(b)) dν(b), where the finite residue mass is the integer w_(p^R mod5)(b mod5) (use W for this weight row below, to distinguish from the exponent w), and ℓ_p(b)=log_p⟨b⟩/log_p u. Since 1+a=u^w, expanding in the nilpotent variable gives
+  [S^j]f(a+S)=u^(−wj)∫ ω(b)^(-1)⟨b⟩^(−w) binom(−ℓ_p(b),j) dν(b),   0≤j<r.
+This follows from (u^w+S)^(-ℓ)=u^(−wℓ)(1+u^(-w)S)^(-ℓ); all binomial coefficients are p-integral by interpolation. For j=0 take R=k. For j≥1 take R=k+floor(log_p j)+1. Then modulo p^k the displayed coefficient equals the literal finite sum
+  u^(−wj) Σ_{1≤b<p^R,p∤b} W_(p^R mod5)(b mod5) ω(b)^(-1)⟨b⟩^(−w) binom(−ℓ̄_p(b),j).
+Here ℓ̄ is a representative of ℓ_p(b) modulo p^(R−1). Its binomial value is independent to the required precision by §17's Vandermonde bound, which works for negative p-adic arguments as well. If b,b' agree modulo p^R, their Teichmüller factors agree exactly, their principal-unit ratio is in 1+p^R and raising to −w preserves this congruence by log/exp. Their ℓ difference is divisible by p^(R−1), as before. This proves exact integrand constancy on cells. The finite-level polynomial ω_n(a+S) is equally literal: constant u^(wN)−1, higher coefficient binom(N,j)u^(w(N−j)) for j≤N, zero above, N=p^(n−1). Therefore all probe invariant factors can be recovered by finite linear algebra over Z/p^k: take the quotient of the free rank-r residue basis by the column spans of multiplication by these two truncated polynomials, and dualize. This is the actual signed measure of the project, not an arbitrary family of surrogate moments.
+
+### 21.3 Complete conditional depth-one probe classification
+
+Assume D=1. If λ≥2, §20 gives X≅O_L with T acting by a totally ramified degree-λ uniformizer β. For every w, a∈pZ_p has v_β(a)≥λ (or ∞), so v_β(β−a)=1 (unequal valuations). Thus the three constraints in §21.1 generate precisely the ideal β^m O_L, with
+  **m=min(kλ,r,b_n),**
+where b_n is the exact finite class-order exponent from §20, including its one possible cyclotomic resonance. By §20's balanced Smith shape, writing m=λ q+s, 0≤s<λ, the actual probe group (dual has same factors) is
+  **H_(n,k,r,w) ≅ (Z/p^(q+1))^s ⊕ (Z/p^q)^(λ−s).**
+Omit trivial summands. This is completely independent of w, including p-adic irrational weights, and no formal scalar estimate is substituted for the actual finite module.
+
+In particular r=1 gives exactly Z/p for every n,k,w. Thus the ENTIRE family of rank-one cyclotomic-weight tests, not just the w=1 original full-twist test, cannot distinguish λ=2 from arbitrarily higher λ within this conditional Eisenstein branch; the actual ordinary class groups do distinguish them by their ranks and Smith factors. This is a precise loss-of-information theorem for the actual class component, not a claim that each λ arises at a golden prime. On the other hand for n large enough that b_n≥λ, the rank-r nilpotent probe at k=1 has order p^min(r,λ), so its saturation index recovers λ exactly. At larger k it recovers min(kλ,b_n), and at any n, taking r≥b_n and kλ≥b_n recovers the entire class group invariant factors. The scalar obstruction and its higher-dimensional resolution are therefore exact.
+
+If λ=1, X≅Z_p and T acts by β∈pZ_p (the unique root of f). As f(β)=0 and f(0)≠0,f(p)≠0 by previous actual finite class control and finite WSS depth, β is neither 0 nor p. There is a unique p-adic weight w0=log_p(1+β)/log_p u, with w0 neither 0 nor 1; log convergence and the principal-unit isomorphism make this exact. For every w set ν=1+v_p(w−w0), or ∞ if w=w0. Then v_p(β−a)=ν by the principal-unit logarithm and unit ratio. Consequently
+  **H_(n,k,r,w)≅Z/p^min(k,rν,b_n)**,
+with r∞=∞. This is a cyclic probe for every r; even higher ranks cannot produce a noncyclic group when λ=1. Since D=1, 1+v_p(w0−1)=v_p(β−p)=1, so w0≠1 mod p. Also b_1=v_p(β)=1+v_p(w0). The ordinary class tower is as in §18, b_n=b_1+n−1.
+
+The exact finite histogram over all p-adic weights follows: choose N≥k−1 and count w mod p^N (each exponent is constant on these cells). For each integer 1≤h≤min(k,b_n), H_(n,k,r,w) has exponent at least p^h iff w≡w0 mod p^(ceil(h/r)−1), hence exactly p^(N−ceil(h/r)+1) such weight classes. For h>min(k,b_n) there are none. Subtract successive counts to get each exact exponent histogram. In particular, in the conditional D=1 branch and n≥2,k=2, scalar order p² occurs for some weight iff λ=1 (if b_n≥2, true at n≥2); precisely one residue class mod p, namely w0 mod p≠1, supports it. If λ≥2 no scalar weight gives order p². Thus a finite extra-weight family distinguishes λ=1 from λ≥2, while further identification of λ above one requires higher-order probes.
+
+**Scope.** The full tame monogenic module and conditional Eisenstein attachment are the actual prior source theorems, not assumptions about sampled primes. The probe pairing, finite moment substitution and explicit quotients are exact algebra. Synthetic examples below test the formulas, with no actual WSS prime asserted. No claim arbitrary λ or D occurs in golden primes, no conflation of a Jordan probe with an existing unramified extension of E_n, and no cryptographic application.
+
+**Exact controls and native scope.** Independent-path Python exact replay dec29c-wss-nilpotent-twist-replay.py EXIT0: 144 direct shifted signed-measure coefficient panels against independent truncated substitution into A(T), 1,396,784 finite signed moment rows. For synthetic degree-one and higher Eisenstein cyclic presentations, 750 literal finite probes, 114,210 annihilator rows and the same number of orthogonal-pairing rows, 750 ideal-size duality checks, 1,905 invariant-factor counts, 270 scalar-min controls and 180 exact weight-histogram controls. Actual moment comparisons use selected small primes; the probe matrices are synthetic and do not assert a golden WSS example. Native GoldenNilpotentTwist compiled pinned Lean4.35 EXIT0 no warnings, seven standard-three-subset endpoints: pairing_coordinate, pairing_separates, annihilator_orthogonal, nilpotent_shift, clipped_scalar, jordan_saturation, clipped_balanced_layer. The last endpoint uses the actual staged previous GoldenEisensteinTower.balanced_layer supplier (the protected merge of that native module is a separate prior pipeline prerequisite). The complete true class-tower, Frobenius ring attachment and analytic moment integration remain written. Typed Scribe seven truthful finite algebra anchors.
+
+Independent nonauthor mathematical review PASS against actual merged source §§17–20: the cyclic presentation, anti-diagonal finite ring pairing and annihilator/orthogonal equivalence, signed measure coefficient precision, scalar and nilpotent Tate weight formulas and both conditional depth-one cases. Separate exact direct ideal and quotient-coset enumeration checked 504 synthetic p=3 twist panels, 3,540 quotient cosets and 3,540 annihilator elements, and 1,260 torsion-layer comparisons, all PASS. No actual exceptional prime; native scope remains finite arithmetic. The portable exact replay is available in [experiments PR #4044](https://github.com/the-omega-institute/trureturing-experiments/pull/4044).
+
+## 追加锚（本行以下为增补区）
