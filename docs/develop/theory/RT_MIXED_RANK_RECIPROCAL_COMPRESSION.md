@@ -553,4 +553,3 @@ Independent exact Fraction calculations in dec28e-rt-common-flux-replay.py: Pyth
 Independent mathematical and rational review PASS: 600 heterogeneous profiles n=2..7, 198 universal-range passes, 402 sparse and strictly positive perturbation violations; 996 cycle and 996 dense gate replay checks; 7,175 row-choice monomials and 75 polynomial value/gradient identities. Scope remains the universal stationary common-diagonal-flux local gate, not the unrestricted RT problem.
 
 ## 追加锚（本行以下为增补区）
-
