@@ -1402,4 +1402,79 @@ No complex roots need to be numerically approximated to compute S. Since S≤d_0
 
 Independent nonauthor mathematical audit PASS, including exact finite cylinder constancy (not merely residue approximation), resultant/local norm equality, nonzero cyclotomic integer, all tame embeddings, global norm bound, exact normalized Fibonacci correction, and final primitive Fourier orthogonality/Ramanujan energy refinement. Independent Python replay: 1,714 signed Teichmüller cells on six fixed panels, 11 exact local determinants, 24 grouped/refined substitutions with 15,184 refinement rows, six normalized Fibonacci congruences, all EXIT0. Both portable replays are available in [experiments PR #4058](https://github.com/the-omega-institute/trureturing-experiments/pull/4058). The author's exact determinant replay additionally checks six sharpened primitive energy integer inequalities; the independent script does not separately replay that refinement.
 
+## 25. Actual signed-measure symmetry, two-level orbit energy, and a uniformly sharper arithmetic ceiling
+
+**Repository-first scope.** The actual protected source-theories dev inspected at a285eee50296f125cfb092156c1a27e28beb6014, WSS_EXCEPTIONAL_CAYLEY_GLOBAL_HISTOGRAM.md blob 5f88a43d5b0caf16f05a87fcc1321af611226071 contains merged §24, including the exact signed cylinder masses and cyclotomic integer E, plus the primitive Fourier energy certificate. The result here derives exact adjacent-level orbit energy and sharper universal bounds using the literal signed measure of §17. It does not assume an abstract arbitrary Eisenstein polynomial, does not search for an actual WSS prime, and does not claim such a prime exists.
+
+Let p odd ≠5, k=s+1≥1, h=p^(k−1), n=p^k, M=p^(k+1), q=p−1, λ=qh, d_0=φ(q), and D_tot=λd_0. As in §24, in the actual depth-one resonant branch D=1 the exact class jump b_(s+2)=h+m is determined by m=λ v_p(E), where E=f(ζ−1)∈K=Q(μ_q,μ_n) is the nonzero cyclotomic integer. Write E using the exact cells b_(a,t)=[τ^t u^a]_M, 0≤a<n, 0≤t<q and a primitive Teichmüller root τ of order q, u=1+p. Let w_M(b)=w_(M mod5)(b mod5), the actual signed table in §17, and w_(a,t)=w_M(b_(a,t)). Thus
+ E=Σ_(a,t) w_(a,t) τ^(-t) ζ^(-a).
+The matrix w refers only to literal finite residue cells, with entries −1,0,+1.
+
+### 25.1 Exact factor of two and simultaneous norm valuation
+
+The signed table satisfies w_M(M−b)=−w_M(b) (check its four rows or use the definition by the quadratic χ_5 and reindexing). Since q is even and τ^(q/2)=−1, the cell (a,t+q/2) is M−b_(a,t) and has opposite weight. But its Teichmüller factor is also opposite. Thus the paired terms in E coincide, so
+   **E/2=Σ_(0≤a<n,0≤t<q/2) w_(a,t) τ^(-t) ζ^(-a)**
+is an algebraic integer in K. This is an exact algebraic factor, not a rounded or p-adic estimate. The same pairing holds for every primitive tame conjugate (their exponents are odd). In §24, p splits entirely in the tame cyclotomic extension K_0=Q(μ_q) and each of its d_0 completions extends to the same totally ramified degree λ cyclotomic factor. Write m_j for the normalized local grades of E at all primes above p, indexed by primitive tame embeddings j∈(Z/q)^×. Then
+ M_tot=Σ_j m_j=v_p(N_(K/Q)(E)), m≤M_tot.
+All grades are nonnegative integers since E is integral. As E=2(E/2), D_tot=[K:Q], and p is odd,
+   **2^(D_tot) p^(M_tot) divides |N_(K/Q)(E)|.**
+This strengthens the §24 lower bound for the global norm and applies simultaneously to all primitive tame local grades. The actual golden m is one summand; no assumption that other tame branches have depth one is needed.
+
+### 25.2 Exact primitive energy via two-level tame subgroup orbit sums
+
+For each divisor d of q, let H_d⊂μ_q(Q_p) be the unique subgroup of order d acting on unit residue cells modulo M by multiplication. Define
+  V_d(M)=Σ_(H_d-orbits O of units mod M) (Σ_(b∈O) w_M(b))².
+At the coarse modulus M/p=p^k use the same definition with the exact coarse signed weights w_(M/p)(b). There are n(q/d) fine orbits, indexed by a and by t modulo q/d. Thus if
+  G_(a,t)=Σ_(j=0)^(d−1) w_(a,t+j q/d), 0≤t<q/d,
+then V_d(M)=Σ_(a,t) G_(a,t)².
+
+Consider all tame Fourier exponents j divisible by d (including j=0) and all wild frequencies b mod n. Restricting tame exponents to multiples of d makes the corresponding Fourier values the finite two-dimensional Fourier transform of G on Z/n×Z/(q/d), up to the harmless minus sign in exponents. Orthogonality therefore gives total squared absolute energy n(q/d)V_d(M). The imprimitive wild frequencies are precisely b divisible p; the corresponding Fourier projection groups the p siblings a=a0+ih, 0≤a0<h. The signed measure refinement law §17 gives the exact coarse identity
+  Σ_(i=0)^(p−1) w_(a0+ih,t)=w_(M/p)([τ^t u^a0]_(M/p)).
+Indeed these are all p lifts of that coarse residue because u has order p^k modulo M and u^h has order p there; the tame coordinate stays fixed. Thus the orbit sums of p siblings equal the corresponding coarse orbit sums. The imprimitive Fourier values are precisely the full Fourier transform of the coarse array with dimensions h and q/d. Their total squared energy is h(q/d)V_d(M/p).
+
+Subtracting gives the exact squared energy of all wild primitive and tame d-divisible frequencies:
+  **S_d=(q/d)h [p V_d(M)−V_d(M/p)].**
+In particular S_d≥0 and integer. Let S_prim be the energy of exactly the primitive tame exponents and the primitive wild ones, the global conjugates of E from §24. The multiplicative indicator identity 1_(gcd(j,q)=1)=Σ_(d|gcd(j,q)) μ(d) gives
+  **S_prim=Σ_(d|q) μ(d) S_d.**
+All even d give V_d(M)=V_d(M/p)=0, because each H_d-orbit contains paired b and −b whose weights cancel. Thus only odd divisors of q appear. This is an exact two-level, integer orbit representation of the §24 Ramanujan energy, distinct from evaluating all pairs of siblings and all tame trace differences. In particular
+  **0<S_prim≤S_1**, with equality when q is a power of two, since the only odd divisor in that case is 1. Positivity uses E≠0 on the conditional actual branch. The inequality simply restricts a sum of nonnegative squared complex Fourier values; Möbius signs do not alter it.
+
+Global AMGM applied to D_tot nonzero conjugates gives |N(E)|²≤(S_prim/D_tot)^(D_tot). Since E/2 is integral, combining with the norm divisibility proves the exact integer certificate
+  **p^(2M_tot) (4D_tot)^(D_tot) ≤ S_prim^(D_tot) ≤ S_1^(D_tot).**
+The same inequalities hold with M_tot replaced by the actual m. This is a strictly stronger form of the prior §24 energy certificate, with the extra global factor four and no need to approximate roots of unity. The orbit formula can also certify the exact energy by arbitrary integer arithmetic using two adjacent signed tables only.
+
+### 25.3 Closed actual cell support formula and uniform improved ceiling
+
+For an integer R≥1 coprime to five, let T(R)=Σ_(0≤b<R) w_R(b)² count nonzero signed cells, including nonunits. The support positions of the four rows of §17 are respectively {2,4}, {3,4}, {1,2}, {1,3} for R≡1,2,3,4 mod5. Counting full five-blocks and the terminal partial block gives the exact formula
+  **T(R)=(2R+c_(R mod5))/5**, c_1=−2,c_2=−4,c_3=4,c_4=2.
+The definition w_r(b)=−(1/5)Σ_(j=0)^4 j χ_5(b+rj) yields the exact scaling
+  w_(pR)(pb)=χ_5(p)w_R(b)
+for every integer b, because χ_5 is multiplicative on all residues (including zeros). Consequently the number W(R) of nonzero signed *unit* cells at R=p^a, a≥1, is exactly T(R)−T(R/p): remove the multiples of p, whose squared weights are precisely the coarse squared weights. In particular V_1(R)=W(R).
+
+Substituting into the S_1 formula and canceling λ=qh gives the closed norm ceiling
+  **p^(2M_tot) (4d_0)^(D_tot) ≤ [p W(p^(k+1))−W(p^k)]^(D_tot).**
+This is an exact integer constraint using four residues mod 5 and two evaluations of T, not any Teichmüller lifts or floating-point logs. It also applies to m. For q a power of two, the right-side energy is exactly S_prim divided by λ, not just an upper estimate; the remaining AMGM may be strict.
+
+For every fixed p≥7 and k≥1 we get a stronger uniform upper bound. Writing M=p^(k+1),
+ p W(M)−W(M/p)=pT(M)−(p+1)T(M/p)+T(M/p²)
+  = (2/5)p^(k−1)(p−1)²(p+1)
+    +[p c_(M mod5)−(p+1)c_((M/p) mod5)+c_((M/p²) mod5)]/5.
+The correction is at most 8(p+1)/5. Since p≥7, k≥1,
+  2p^(k−1)[p^3−(p−1)^2(p+1)]=2p^(k−1)(p²+p−1)>8(p+1).
+Therefore pW(M)−W(M/p)<(2/5)p^(k+2), strictly. Apply the closed norm ceiling, multiply by 5/2 and then powers, to get
+  **p^(2M_tot) (10 d_0)^(D_tot) < p^(D_tot(k+2)).**
+The elementary lower bound φ(q)^2≥q/2 follows multiplicatively over prime powers: for prime ℓ, exponent a≥1, φ(ℓ^a)^2/ℓ^a=ℓ^(a−2)(ℓ−1)^2≥1 except exactly ℓ=2,a=1 where it is 1/2. Thus (10 d_0)^2≥50(p−1)>p for p≥7. Squaring the previous strict inequality and using this yields the clean exponent-only improvement
+  **4 M_tot < D_tot(2k+3), and hence 4m<λ φ(p−1)(2s+5).**
+This improves §24's earlier uniform 2m<D_tot(k+2) by a positive half-step of the exponent bound. Moreover if 10φ(p−1)≥p, a directly checkable arithmetic condition, the sharper strict bound holds:
+  **2M_tot<D_tot(k+1), hence 2m<λφ(p−1)(s+2).**
+No assertion that this last condition holds for all primes. At p=3 use the closed integer ceiling without the p≥7 simplification. These are class-jump growth restrictions conditional on the actual resonant WSS branch, not a bound on all WSS-prime existence or an unconditional Iwasawa degree bound.
+
+For any target r≥1, if the closed or exact orbit-energy inequality already fails with m=rλ, it rules out every actual class jump m≥rλ (and therefore all §23 intersection alternatives requiring at least that jump). If it fails with m=rλ+1, it excludes the strict >rλ branch, not every possible cyclotomic-compatible field below it. This is an exact arithmetic exclusion test, with no rounding of a logarithmic threshold.
+
+**Exact replay.** Portable Node BigInt arithmetic on ten fixed small-p panels p=3,7,11,13,17, k≤3: 4,568 actual unit cells/reflection identities, 378 literal coarse refinements, 474 scaling identities, 39 exact tame subgroup orbit energies with 23 even-subgroup zeros, four power-of-two equality cases, ten Möbius energy identities independently recomputed using the §24 full Ramanujan pair matrix, 31 actual tame primitive local grades, ten strengthened norm and ten closed support bound checks, seven p≥7 uniform bound checks. All PASS. These are fixed small-prime arithmetic controls and do not assert actual exceptional primes. The prior §24 author's gcd helper is made robust for arbitrary signed second arguments by adding b=Math.abs(b). In the actual published Ramanujan call gcd(a,m), however, m=p−1 is positive and abs(a) already handles the signed difference, so no prior published energy value, theorem, or receipt is changed. Both original and robustified scripts independently reran the same six panels with identical exact outputs. The separate one-line companion patch documents this robustness improvement.
+
+Independent nonauthor mathematical audit PASS for the E/2 norm factor, tame/wild orbit orthogonality and literal refinement, Möbius decomposition and cancellation, closed support and uniform exponent estimates. Independent exact Python replay EXIT0: eight fixed panels, 952 signed cells, 112 coarse refinements, 29 orbit energies, 17 even-subgroup zeros, eight direct Ramanujan/closed identities and five uniform bound checks. Independent reruns of both the original and robustified §24 JavaScript produce identical six-panel exact outputs; the original published use already passed the positive second argument. No retrospective correction to the mathematical result or numeric receipts is needed.
+
+The reviewed portable replays and separately identified gcd robustness improvement are available in [experiments PR #4068](https://github.com/the-omega-institute/trureturing-experiments/pull/4068).
+
 ## 追加锚（本行以下为增补区）
