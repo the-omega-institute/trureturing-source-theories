@@ -803,3 +803,105 @@ Since the full actual twisted chart has compact Incident row coordinates and uni
 Independent nonauthor mathematical review PASS, including zero covariance signs, physical relative Fourier normalization, both mean equations, all reduced coefficient rows and the original augmented determinant factor. Independently reconstructed the literal harmonic-to-determinant identities in exact symbolic arithmetic for both handedness signs; replay EXIT0. The factor of 32 belongs to the original augmented determinant, while the transformed T,D,c determinant has the opposite sign and factor 16. The compact neighborhood is nonquantitative. No full small-nonzero or unrestricted MUB6 claim.
 
 ## 追加锚（本行以下为增补区）
+
+## 21.2. Explicit arbitrary-twist neighborhood of the joint critical point
+
+Author contribution: Alexa, MUB research line, 29 December 2026. Continuation of the merged exact critical determinant result [source #1439](https://github.com/the-omega-institute/trureturing-source-theories/pull/1439). Both quantitative proofs in this append have companion author and independent replay in [experiments #4042](https://github.com/the-omega-institute/trureturing-experiments/pull/4042). They are nested excluded regions, not separate global settlements.
+
+This quantitative continuation is distinct from the exact zero-covariance theorem 21.1. The radius is deliberately conservative. **Theorem.** No actual physical relative Fourier-flat comparison in the arbitrary-twist chart of §20.2 has max(|C|,|E|)≤10⁻⁸. It includes the joint zero point and a positive-width closed neighborhood, without claiming exclusion of the rest of the small-nonzero covariance region.
+
+### Exact perturbation to the joint critical model
+
+As in §21.1 arrange t,s,v,u≥0, with the beta sign reparameterization allowed for the second actual twisted incident, and use simultaneous row reversal to arrange S≥0. For the twist parameterization V=(γ,ηδ) this preserves the actual relation and all Fourier masses. Write ε=10⁻⁸. The exact covariance inequality (1−|C|)(a²+b²)≤C², and similarly for V0, gives |a|,|b|,|c|,|e|≤2ε. Each offset t,s,v,u differs from 1 by at most 4ε²≤ε. Let d0=i, f0=sign(T)i. Since C²+S²=1, S≥0, 1−S≤ε²; similarly 1−|T|≤ε². Thus |d−d0|,|f−f0|≤ε+ε²≤3ε/2.
+
+Keep the actual unit incident first Fourier modes p,r and physical twist η, but replace the means by zero, offsets by one, covariance modes by d0,f0. These reconstructed reference arrays are genuine literal critical Incidents: their centered real Fourier modes p,pd0 and r,rf0 have unit modulus, each x²+y²=4 pointwise because d0,f0=±i, and adding the two unit offsets gives row norm squared six. Their two incident mass gates follow directly. The original x_i and reference x_i differ by at most 2ε, and original y_i and reference y_i by at most 2ε+2*(3ε/2)=5ε using the literal inverse real Fourier formula. Each scaled quaternion row thus differs by norm at most sqrt(4+25+1+1) ε<6ε, including the twisted second incident since unit beta rephasing preserves norm.
+
+Both original and reference row quaternion norms are sqrt6. The relative row products differ by at most (12\sqrt6 ε<30ε) via the telescoping product difference and quaternion norm multiplicativity. Each normalized complex Fourier coefficient of a relative component differs by at most 30ε by the triangle inequality. Each has modulus at most six (both actual relative row quaternion norms equal six). Therefore each critical-reference squared Fourier magnitude differs from the actual one by at most 360ε<δ, where δ=1/250000=4·10⁻⁶. If the actual comparison were fully flat, ALL six reference mass residuals would have absolute value ≤δ.
+
+### Stability of the critical mean equations
+
+In this subsection u,v are again the critical h coordinates, not the original incident offset constants.
+
+For the critical reference use the variables μ,u,v,z,w of §21.1, with u²+v²=z²+w²=1, μ=1±z∈[0,2], and exact handedness convention as before. The two approximate mean equations are
+|μ(1+2v)²−3|≤δ/2,    |μ(4u²−1)−1|≤δ/2.
+These are simply half the two physical mass residuals. The second, with |4u²−1|≤3, gives μ≥(1−δ/2)/3>1/4. Subtract three times the second from the first, set q=4v²+v−2, and use u²+v²=1: |4μq|≤2δ, hence |q|≤2δ and |4u²−v−2|≤2δ. Since 4u²−1=1+v−q, the second mean inequality yields |μ(1+v)−1|≤5δ. In particular 1+v≥(1−5δ)/2≥3/8.
+
+Let z0=2−4v for same handedness, z0=4v−2 for opposite handedness. The identity (4v−2)(1+v)=v+q gives |(z−z0)(1+v)|≤7δ; therefore |z−z0|≤20δ. As |z|≤1, |z0|≤2 and 1−z0²−(20v−11)=−4q, obtain
+|w²−20v+11|≤4|q|+|z²−z0²|≤68δ.
+These inequalities use no selected radical root.
+
+Since w²≥0, v≥(11−68δ)/20>1/2. On this interval q is increasing, and q(59/100)=−11/625, q(3/5)=1/25. As |q|≤2δ these imply 59/100<v<3/5 and hence |u|≥4/5, |v−1|≥2/5.
+
+### Exact residual bounds for the three-row determinant
+
+The three literal nonconstant masses in §21.1 each now have residual at most δ. Write their actual affine rows as (a_j,b_j,c_j) and define T_j=(a_j+b_j)/2,D_j=(a_j−b_j)/2. Each coefficient A_j in the nonconstant profile A_j L^(±1)+B_j has modulus ≤2 and each B_j modulus ≤4 by the displayed formulas and unit phases. Hence |a_j|,|b_j|≤16 and |c_j|≤14. In particular every (T,D,c) entry has magnitude ≤16. The original actual augmented determinant has absolute value ≤6·16²δ=1536δ: replace its last column c by the residual column c+a l+b m without changing the determinant, then expand.
+
+Let ~T,~D,~c denote the explicitly reduced rows in §21.1 evaluated at the current approximate (u,v,w). Their deviation from the actual rows is bounded by 1520δ entrywise, as follows. For each of the nine entries in each handedness orientation, start with the exact polynomial expression for that entry derived from the literal A_j,B_j, substitute the respective x,y↦u,v ordering, subtract the displayed reduced expression, and divide successively by
+z−z0,   4u²−v−2,   w²−20v+11,   4v²+v−2
+as univariate polynomials in z,u,w,v respectively. The final remainder is identically zero. If the four quotient polynomials have coefficient absolute sums L1,L2,L3,L4, each is bounded in magnitude by its coefficient sum on |u|,|v|,|w|,|z|≤1. The fixed exact rational coefficient computations give the following entrywise upper bounds for 20L1+2L2+68L3+2L4 (same order T,D,c):
+same-handed rows: (1167,1175,1348), (1183,1137,1520), (1167,1175,1348);
+opposite-handed rows: (1183,1137,1520), (1167,1175,1348), (1183,1137,1520).
+All are ≤1520. The replay supplies these explicit quotient and coefficient-sum identities, not a sampled residual estimate.
+
+Because δ=4·10⁻⁶, every reduced entry has magnitude ≤17. The difference between determinants of the actual and reduced (T,D,c) matrices is bounded by 6·3·17²·1520δ by telescoping each product in the six-term determinant expansion. Original augmented determinant =−2det(T,D,c), so the difference of the original determinants is at most 36·17²·1520δ=63.25632. Combining with the 1536δ bound for the actual determinant gives absolute reduced original determinant <64.
+
+But the exact reduced determinant factor of §21.1 is ±32u(v−1)B where B=4v²w²−16v²−15vw²+44v+2w²−28. The exact quotient identity
+B=(20v−95)q+384v−240+(4v²−15v+2)(w²−20v+11)
+gives |B−(384v−240)|≤190δ+1428δ=1618δ<1. Here v∈(59/100,3/5), so 384v−240<−48/5. Hence |B|>8 and the absolute reduced original determinant is strictly greater than 32·(4/5)·(2/5)·8=81.92, contradiction. All displayed comparisons are terminating exact rationals, not rounded numerical estimates.
+
+This proves the stated radius. It does not extend the shared-normal covariance floor 1/4 to arbitrary twists and it is not an all-twist global shape exclusion. The finite quotient checks and perturbation constraints are separate from the native exact zero-case scalar proof.
+
+## 21.3. Stronger exact finite enclosure for the critical residual margin
+
+**Theorem (stronger computer-assisted quantitative neighborhood).** In the actual arbitrary-twist Fourier chart of §20.2 no fully compatible pair has max(|C|,|E|)≤1/250. This is stronger than the separate explicit analytic 10⁻⁸ radius of §21.2. Its proof uses a new finite exact residual-margin checker for the both-zero reference chart, not a full interval scan over nonzero covariance shapes; it is not a Lean-kernel theorem and does not settle the rest of the small-nonzero region.
+
+The physical perturbation estimate of §21.2 applies unchanged for any ε≤1/4: for max(|C|,|E|)≤ε, normalize offset signs and handedness, keep the actual unit modes and physical twist, replace means by zero, offsets by one, and covariance modes by the nearest ±i critical reference. Since |a|,|b|,|c|,|e|≤2ε, offset deviations≤4ε²≤ε, and complex covariance-mode deviations≤3ε/2, each scaled reference row is within norm 6ε of its actual row. Both row norms are sqrt6, so relative row norm deviations are ≤30ε and each relative component Fourier squared magnitude differs by ≤360ε. Thus if an actual twisted comparison is fully flat, the reference has all six mass residuals ≤360ε. At ε=1/250 this is 36/25<3/2.
+
+It therefore suffices to certify the following exact reference statement: at d=i, f=ε_H i, means zero, offsets one, for arbitrary unit h,η,λ the SIX relative Fourier squared magnitudes cannot all lie in the closed interval [9/2,15/2] (mass-six residual magnitude≤3/2). The earlier zero-case determinant theorem assumed exact mass; this new interval check handles bounded residuals simultaneously.
+
+### Exact two-dimensional margin certificate
+
+For the critical reference let h=x+i y and η=z+i w. Parameterize each unit phase by its real coordinate in [-1,1] and a sign of its imaginary coordinate, y=±sqrt(1−x²), w=±sqrt(1−z²). Both zero imaginary boundary cases are included. There are eight sign branches for (ε_H, sign y, sign w), and exactly two continuous variables x,z in a closed square.
+
+First test both mean masses using the actual critical formulas
+P0=1+2x, Q0=1+2ε_H x, R0=i(1−2ε_H y), S0=−i(1+2y),
+Wα0=P0+conjη Q0, Wβ0=ηR0+S0.
+If either squared modulus interval is disjoint from [9/2,15/2], the entire shape box is impossible.
+
+For each of four nonconstant Fourier coefficients use the exact reference A_j,B_j of §21.1: W_j=A_j λ+B_j for j=0,1 and A_j conjλ+B_j for j=2,3. With λ=L+iM unit, the four mass residuals are affine
+a_j L+b_j M+c_j, c_j=|A_j|²+|B_j|²−6,
+a_j=2 Re(A_j conj B_j), b_j=−2 Im(A_j conj B_j) for j=0,1 and opposite sign j=2,3.
+The residual tolerance of 3/2 permits replacing each c_j by an independent c'_j in c_j+[-3/2,3/2] such that the four exact affine equations a_j L+b_j M+c'_j=0 hold. Allowing every independent value in these intervals is conservative and therefore valid for exclusion. The checker then imposes necessary exact unit-circle conditions for these affine equations on all interval-enclosed coefficients.
+
+For every row one needs c'_j²≤a_j²+b_j². For every pair of rows i,j define
+D=a_i b_j−a_j b_i, X=b_i c'_j−b_j c'_i, Y=a_j c'_i−a_i c'_j.
+Even if D vanishes, any unit solution obeys X=D L, Y=D M, hence X²+Y²=D² and c'_k D+a_k X+b_k Y=0 for every other row. The checker tests the pair norm identity and every augmented triple determinant. When at least one determinant interval has guaranteed magnitude larger than 1/1024, it also computes the Cramer quotients X/D,Y/D, clips them to the unit-component box, tests their squared norm one and all four affine equations. If no determinant is bounded away from zero, it simply skips the quotient tests, never rejecting because of possible rank deficiency.
+
+The exact interval checker uses the same integer-directed dyadic scale 2^30 as §19, signed 128-bit products, exact floor/ceil quotients, and integer square comparisons for square roots; any floating square-root estimate is corrected by exact integer comparisons. All signed narrowing is checked and replay compiled with -ftrapv and assertions enabled. Only exact interval disjointness is used to reject. Each unresolved shape rectangle is bisected on alternating x,z coordinates into two closed boxes covering its parent. The checker reports failure if the depth limit is reached with an unresolved box or the stack is nonempty. The completed proof also checks the binary-tree cardinality identity.
+
+### Complete margin execution
+
+All eight branches of the standalone exact checker (requested max depth 40) completed:
+
+| ε_H | sign y | sign w | visited nodes | rejected leaves | max depth |
+|---:|---:|---:|---:|---:|---:|
+| -1 | -1 | -1 | 33 | 17 | 6 |
+| -1 | -1 | 1 | 33 | 17 | 6 |
+| -1 | 1 | -1 | 933 | 467 | 15 |
+| -1 | 1 | 1 | 563 | 282 | 13 |
+| 1 | -1 | -1 | 495 | 248 | 15 |
+| 1 | -1 | 1 | 491 | 246 | 15 |
+| 1 | 1 | -1 | 481 | 241 | 15 |
+| 1 | 1 | 1 | 485 | 243 | 15 |
+
+Total 3,514 nodes, 1,761 rejected leaves, maximum depth 15, zero unresolved and all stacks empty, with exact binary-tree identity in every branch. Thus the stated reference margin holds for all arbitrary λ,η,h phases; actual comparisons at max(|C|,|E|)≤1/250 contradict this margin by the separately proven perturbation estimate, with strict inequality 36/25<3/2. The interval margin is a stronger computer-assisted result; the 10⁻⁸ result remains a separate analytic proof via exact quotient coefficient bounds and determinant stability, not double-counted as another physical chart closure.
+
+Replay: compile the standalone C++17 checker with g++ -O3 -ftrapv and assertions enabled. For all ε_H,sign y,sign w∈{-1,1}, run the executable with those three integer arguments followed by depth 40. The authoritative checker has the exact residual tolerance constant D=3*S/2 where S=2^30. No approximate acceptance threshold or stored PASS input is used.
+
+### 21.4. Independent quantitative verification and scope
+
+Independent mathematical review PASS for the analytic radius 10⁻⁸: exact physical reference reconstruction, mean/denominator stability, all 18 quotient coefficient-sum bounds from unspecialized z, determinant telescoping and strict rational separation. Author exact replay checked 87 polynomial identities and rational comparisons; independent replay recomputed the 18 quotient bounds and upper 988476/15625<64 versus lower 2048/25>64.
+
+Independent full exact checker audit PASS for the stronger 1/250 radius: both physical mean profiles, all four nonconstant affine profiles, residual strips including rank-deficient Cramer identities, directed integer arithmetic, closed square coverage and 360ε physical perturbation. Independently compiled with g++ -O3 -ftrapv and reran all eight sign branches, all EXIT0; every node/depth/rejection count matched, total 3514 nodes, zero unresolved, all stacks empty. The stronger radius is a computer-assisted exact finite margin certificate, not a whole-shape interval cover or a Lean-kernel theorem. Neither proof establishes the rest of the small-nonzero covariance chart, upstream arbitrary MUB6 quartets, or a new unrestricted MUB6 solution.
+
+## 追加锚（本行以下为增补区）
