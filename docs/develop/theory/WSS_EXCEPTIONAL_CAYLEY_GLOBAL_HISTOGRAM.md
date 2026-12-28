@@ -872,3 +872,83 @@ Exact arithmetic replay dec28-16-wss-split-false-tate-replay.js: 378 (p,n,m) pro
 Independent mathematical review PASS: projected dual annihilator, strict Coleman steps, actual uniformizer tower Herbrand function and discriminant transitivity. Independent 132 profiles, 286,788 Coleman computations, 2,628 minimum-lift projections, 128 piecewise Herbrand rows, 132 mixed conductor sums; all PASS. The intrinsic local primary split-relative profile gap is closed, not the WSS prime existence problem.
 
 ## 追加锚（本行以下为增补区）
+
+
+## 17. A single signed reciprocal measure controls every golden WSS depth and its p-adic L-series
+
+**Repository-first attachment and scope.** This is a distinct continuation of the sealed §§13–16, on actual protected trureturing dev c27107f33f45fef3d47a3b3b76b623fb7a3422d4, source-theories dev WSS_EXCEPTIONAL_CAYLEY_GLOBAL_HISTOGRAM.md blob 1c3537732b6f35d51fe0317aaa05390f2a438d66. Native #47773 GoldenRayFiltration and #47775 GoldenSplitFalseTate and written #1417 §16 checked; #46914 GoldenCyclotomicDescent gives exact unramified full-twist subgroup, its transition maps and anti-ray torsion. The actual golden fixed-unit histogram in the source volume opened by #1368 and prior §§13–16 use d=v_p(F_{p−(5/p)}). Searches for WSS + Bernoulli, p-adic L, L-function and Kummer congruence found no corresponding open native/source PR; #46914 includes regulators and class theory but no analytic moment or zero relation below. This new bridge attaches all depth-dependent class/ramification structures to one exact signed measure, not to digit fitting, numerical prime search, or an asserted consequence of RH.
+
+Let p be any odd prime other than 5, χ_5(a)=(a/5) the primitive even quadratic Dirichlet character, χ=χ_5(p), q=p−χ, d=v_p(F_q)≥1, D=d−1. Let L_p(s,χ_5) denote the Kubota–Leopoldt normalization with L_p(1−n,χ_5)=(1−χ_5(p)p^{n−1}) L(1−n,χ_5) for positive multiples n of p−1. This is a p-adic analytic function, not the complex Dirichlet L-function.
+
+### 17.1 Exact normalized analytic identity, with sharp first correction
+
+Choose a primitive fifth root ζ and choose the embedding √5=ζ+ζ^(-1)−ζ²−ζ^(-2), i.e. its quadratic Gauss sum. The classical p-adic L-value formula (Claus Fieker and Yinan Zhang, *An application of the p-adic analytic class number formula*, LMS J. Comput. Math. 19 (2016), Theorem 2.2, DOI: 10.1112/S1461157016000097, [publisher PDF p.2](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/5AF6C8AA639096F737C10056CA814DB9/S1461157016000097a.pdf#page=2)) gives
+  L_p(1,χ_5)=−(1−χ/p)(√5/5) Σ_{i=1}^4 χ_5(i) log_p(1−ζ^(−i)).
+Here the product of the four signed factors is exactly
+  ((1−ζ)(1−ζ^(-1)))/((1−ζ²)(1−ζ^(-2)))=(5−√5)/(5+√5)=φ^(-2).
+Consequently
+  L_p(1,χ_5) = (1−χ/p)·2 log_p(φ)/√5.
+Both embeddings change signs of log and √5 together. The residue/principal splitting in #46914 gives φ^q≡χ mod p, q prime to p, and v_p(log_p φ)=d. Since q is even, Binet gives φ^q−φ^(−q)=√5 F_q. Put y=χφ^q∈1+pO_{K_v}. Then (y−y^-1)/2=χ√5 F_q/2, and local log and exp give
+  log y = asinh(χ√5 F_q/2).
+The inverse hyperbolic sine on pO_{K_v} is the convergent power series Σ_{j≥0} (-1)^j binom(2j,j) x^(2j+1)/(4^j(2j+1)); it is the inverse of sinh there because exp/log converge and the formal compositional identities specialize. As log y=q log φ, and (1−χ/p)/q=1/p, we obtain the exact rational-coefficient arithmetic identity
+  **L_p(1,χ_5) = 2/(p√5) asinh(χ√5 F_q/2)
+      = (χ F_q/p) Σ_{j≥0} (-1)^j binom(2j,j) 5^j F_q^(2j)/(16^j(2j+1)).**
+In particular its valuation is D, and the first correction is sharp:
+  v_p(L_p(1,χ_5)−χF_q/p)=3d−1−v_p(3)
+  (3d−1 if p≥7, 3d−2 if p=3).
+Indeed the j=1 term is exactly −5χ F_q³/(24p), whose valuation is the stated value. For j≥2, the valuation of the j-th term is at least (2j+1)d−1−v_p(2j+1); this is strictly above the j=1 valuation. Explicitly j=2 has 2j+1=5, excluded; for j≥3 use 3^j≥2j+1 and v_p(2j+1)≤j<2j−2. The same bound proves any j≥k has valuation ≥k, since d≥1. So finite truncation j=0,...,k−1 gives the *exact residue* modulo p^k for all allowed primes including p=3. This is not a rounded numerical expansion.
+
+### 17.2 Exact signed four-residue measure; finite expression at every depth
+
+Use the integral regularized Bernoulli distribution in [Sharifi, Iwasawa Theory Chapter 5, Definition 5.3.4, Proposition 5.3.5, Definition 5.3.13 and Eq. (5.3.1)](https://www.math.ucla.edu/~sharifi/notes/iwasawa-ch05.html). We use its tame parameter c=(2 mod 5, 1 in Z_p), an element of Z_{p,5}^×; χ_5(c)=−1 and c_p=1 EXACTLY, not only approximately. At N=5M, M=p^R, the regularized first Bernoulli measure on the residue a∈[0,N) is
+  E_{N,c}^{(1)}(a)=(a−[c^-1 a]_N)/N.
+This is in Z_p and compatible under refinement. The standard integral formula becomes
+  L_p(s,χ_5)=−(1/2) ∫_{Z_{p,5}^×} χ_5(x) x_p^(-1) ⟨x_p⟩^(1−s) dE_c^(1)(x)
+because the regularization factor is the constant 2. All sums are restricted to p-adic units; residue multiples of 5 have χ=0 so may be included without effect.
+
+For 1≤b<M, p∤b, the five CRT lifts a=b+Mj, 0≤j≤4, have paired residues a'=b+Mj', where j'∈{0,...,4} uniquely solves b+Mj'≡3(b+Mj) mod 5. Indeed c^-1 mod 5 is 3 and its p-adic coordinate is 1. Since χ_5(3a)=−χ_5(a), reindexing j↦j' gives
+  Σ_j χ_5(b+Mj) (j−j')=2 Σ_j χ_5(b+Mj) j.
+Thus after projection to Z_p^×, pushforward of −(1/2)χ_5 E_c^(1) is exactly the integer-valued signed measure ν satisfying
+  ν(b+p^R Z_p)=w_{p^R mod 5}(b mod 5),
+  w_m(b)=−(1/5) Σ_{j=0}^4 j χ_5(b+mj).
+Here m=1,2,3,4 and b=0,...,4. The five columns of its four rows are:
+  m=1: (0,0,−1,0,+1)
+  m=2: (0,0,0,−1,+1)
+  m=3: (0,+1,−1,0,0)
+  m=4: (0,+1,0,−1,0).
+Each row sums to zero. For r,m nonzero mod5 the identity Σ_{t=0}^{r−1} w_{rm}(b+mt)=w_m(b), with r represented in {1,..,4}, is the literal finite table, while any full five-period sums to zero. Hence for arbitrary positive integer r prime to5 the same identity with r terms holds, proving directly the compatibility of this projected signed measure under p-fold refinement. This does not hide a division by 5 or by p in the final weights.
+
+In particular for every k≥1, M=p^k, the exact finite harmonic moment
+  H_{p,k}=Σ_{1≤b<M, p∤b} w_{M mod 5}(b mod5)·b^(-1) ∈ Z/M
+satisfies **H_{p,k}=L_p(1,χ_5) mod p^k**, where b^(-1) is the residue inverse. Because b→M−b negates w and residue inversion negates as well, the half-interval expression is exactly double the half sum. Distinct levels reduce compatibly. This is a finite signed reciprocal residue sum, not a search over primes; all identities follow from the actual measure and CRT decomposition.
+
+Combining §§17.1–2:
+  H_{p,k} ≡ (χ F_q/p) Σ_{j=0}^{k−1}(-1)^j binom(2j,j)5^j F_q^(2j)/(16^j(2j+1)) (mod p^k),
+where terms are reduced as p-integral rational numbers.
+Thus d≥k+1 iff H_{p,k}=0. More precisely the additive annihilator of H_{p,k} inside Z/p^k is p^max(0,k−D) Z/p^k, so by #46914 it is *identical* to the actual golden exponent subgroup for unramified full-twist characters (at every n≥k), not merely equal in size. The principal annihilator map to the unramified twist sends e↦f_{φ^e}; with compatible roots this is the #46914 natural class-field parameterization. Its order is p^min(k,D). Let k be chosen at or beyond the first nonzero residue to recover D exactly, since L_p(1)≠0; substitution into §§13–16 gives all depth-dependent pure/mixed discriminants, relative ramification staircases and abstract ray subgroup factors/cardinalities. The embedded split B-grade shear additionally needs the chosen prime generator coordinate c_sigma (and c_phi, recoverable from the exact L_p value); it cannot be inferred from D alone. No p-adic L-function or class-group computation is inferred from finite random testing.
+
+### 17.3 The entire normalized p-adic analytic series, not just its constant term
+
+Fix the usual unit u=1+p and coordinate T=u^(1−s)−1. Define ℓ_p(b)=log_p⟨b⟩/log_p(u) ∈ Z_p for b∈Z_p^×. The same integral now gives the actual integral Iwasawa series
+  A_p(T)=∫_{Z_p^×} b^(-1) (1+T)^(ℓ_p(b)) dν(b)
+        =Σ_{j≥0} a_j T^j ∈ Z_p[[T]],   a_j=∫ b^(-1) binom(ℓ_p(b),j) dν(b).
+It specializes to L_p(s,χ_5) for T=u^(1−s)−1, s∈Z_p, and a_0=L_p(1,χ_5). For j≥1 and precision k≥1 put R=k+floor(log_p j)+1. For j=0 take R=k. Then every coefficient is determined by the single exact finite formula
+  a_j ≡ Σ_{1≤b<p^R,p∤b} w_{p^R mod5}(b mod5) b^(-1) binom(ℓ̄_p(b),j) mod p^k,
+where ℓ̄ is any nonnegative integer representative of ℓ_p(b) modulo p^(R−1). For j=0 the binomial is 1, requiring no ℓ̄ precision. To prove the precision bound, if b,b' agree mod p^R, then log_p⟨b⟩−log_p⟨b'⟩∈p^R Z_p (because their ratio is in 1+p^R Z_p); hence ℓ_p differences are in p^(R−1). For h∈p^(R−1) Z_p, Vandermonde and binom(h,i)=(h/i) binom(h−1,i−1) give binom(x+h,j)−binom(x,j)∈p^(R−1−floor(log_p j)) Z_p; each binomial factor is p-integral by interpolation from integers. Inversion b↦b^-1 preserves the residue to p^k. Therefore the integrand is constant mod p^k on each R-cell and ν is bounded, proving the exact formula. The exponent ℓ̄ can be defined without logarithmic evaluation by the unique congruence (1+p)^((p−1)ℓ̄) ≡ b^(p−1) mod p^R, using the cyclic principal unit group. This is only a finite principal-unit coordinate in the analytic coefficient formula.
+
+A second finite algebraic criterion follows from the same measure: take n=(p−1)p^(k−1), so ⟨b⟩^n≡1 mod p^k. Classical interpolation [Sharifi Proposition 5.3.15] then gives
+  H_{p,k}≡−(1−χ p^(n−1)) B_{n,χ_5}/n  mod p^k.
+Here B_{n,χ_5}=5^(n−1) Σ_{a=1}^5 χ_5(a) B_n(a/5) is the ordinary generalized Bernoulli number, not a p-adic number defined to force the equality. Since n−1≥k for odd p and k≥1, the Euler factor is a unit congruent to 1 mod p^k, so also H_{p,k}≡−B_{n,χ_5}/n. Integrality follows from the measure and the unit factor. Therefore d≥k+1 iff v_p(B_{n,χ_5})≥v_p(n)+k = 2k−1. If k>D, the valuation is exactly v_p(B_{n,χ_5})=k−1+D by the nonzero residue. For k=1 (ordinary WSS), this is the exact classical generalized Bernoulli criterion p|numerator(B_{p−1,χ_5}). It is an analytic arithmetic special-value bridge, not an estimate on complex zeros of ζ or Dirichlet L.
+
+### 17.4 The exact analytic zero budget and the WSS filtration
+
+Use Ferrero–Washington's classical theorem [*The Iwasawa invariant μ_p vanishes for abelian number fields*, Ann. Math. 109 (1979), 377–395](https://annals.math.princeton.edu/1979/190-2/p05) in its p-adic Dirichlet series form: A_p(T) has μ-invariant zero. This ordinary nontrivial even tame character is in its scope; translating standard T=u^s−1 to u^(1−s)−1 is the invertible substitution T_old=u/(1+T)−1, preserving μ and distinguished degree. By Weierstrass preparation write A_p=U(T)P(T), U a unit of Z_p[[T]], P a monic distinguished polynomial, deg P=λ_p^an for this character. Every root α_i of P has positive valuation (reduction P mod p=T^λ), lies in an algebraic extension of Q_p, and is not zero because A_p(0)≠0. From the exact constant term identity:
+  **Σ_{i=1}^{λ_p^an} v_p(α_i)=v_p(P(0))=D=d−1.**
+Hence ordinary WSS is equivalent to λ_p^an>0, equivalently a zero of the analytic T-series inside the open p-adic unit disk; at general depth, the sum of zero valuations exactly equals D. These are p-adic zeros of an integral power series (no claim that they all correspond to s∈Z_p or to zeros of a complex L-function). If λ_p^an=1, the unique zero is rational p-adic α∈pZ_p, and then s=1−log_p(1+α)/log_p u lies in Z_p and v_p(s−1)=D−1. The exact coefficient formula above computes all finite coefficient residues; in particular modulo p, λ_p^an is the first nonzero finite binomial moment. The unit and zero budget are meaningful nontrivial constraints beyond the valuation histogram: a non-WSS prime gives a unit analytic branch, and any exceptional prime must create a distinguished positive-degree factor with this exact total depth. Ferrero–Washington guarantees μ=0, not λ=0; it cannot settle WSS by itself. No main conjecture identification with a full class-group Iwasawa module is assumed.
+
+### 17.5 Verification and strict boundaries
+
+Exact independent-path controls in dec28-20-wss-analytic-moment-replay.js: 20 finite CRT blocks, 1,040 distribution identities, 45 precision panels comprising 303,746 signed reciprocal residue rows and 303,746 literal paired CRT measure rows; 45 half-sum checks and 33 precision reductions; 2,860 exact rational asinh terms and 225 synthetic higher-depth correction checks; 17 generalized Bernoulli exact rational interpolation comparisons; 64 coefficient-precision coherence controls covering 410,688 finite binomial moment rows. All PASS. Selected small primes verify arithmetic controls only, not a WSS prime search; synthetic principal depths do not assert actual higher golden depths. The complete valued-field, Bernoulli measure and analytic Weierstrass results are written, with classical inputs explicitly attributed. Native GoldenAnalyticMoment candidate compiled in actual pinned Lean4.35 with prior protected GoldenRayFiltration import: EXIT0 no warnings, fifteen theorem endpoints standard-three subset. It formalizes literal character flip, exact five-lift CRT pairing, both signed block sums, row reflection, period zero, arbitrary refinement law, finite arithmetic tail bound/correction, and actual moment annihilator/cardinality using the imported GoldenRayFiltration.scaled_unit_dvd and power_digit_card suppliers. Not a native p-adic L-function or class field formalization. No new exceptional prime, unrestricted WSS existence/nonexistence, or RH implication claimed.
+
+
+**Independent field-level review.** Final Fieker–Zhang theorem 2.2, Sharifi signed measure and interpolation normalizations, Ferrero–Washington unit coefficient and Weierstrass coordinate change checked. Direct quadratic-ring log series against literal CRT harmonic moment: 20 panels, 7,302 CRT rows. Independently 12 exact rational Bernoulli checks, 22 coefficient precision panels over 104,496 rows and 9,680 binomial perturbations PASS. No new exceptional-prime claim, no main-conjecture identification, and no literal split shear inference solely from D.
