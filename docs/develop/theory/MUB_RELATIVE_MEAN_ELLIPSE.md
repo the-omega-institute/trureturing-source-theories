@@ -570,3 +570,100 @@ Conclusion: for all nonzero C,E (including real covariance endpoints), at most o
 
 
 **Independent nonauthor review.** Literal #47774, actual relative modes and exact phase gates checked. Recomputed 256 strict nonmatching panels via independent directed Fraction intervals at 10^35 grid; 128 positive and 128 negative beta areas, every absolute value >206/100. Matching branch algebra verified, both diagonal polynomial reductions and explicit resultant/Bezout identities independently checked without solver, real covariance endpoint arguments audited. PASS. Entire nonzero physical covariance chart: two distinct mean-compatible phases imply neither is fully compatible; still no claim of one-phase impossibility or unrestricted dimension-six MUB.
+
+
+## 19. Complete exact interval exclusion of the literal Incident comparison chart
+
+**Research scope.** This extends §18 from phase multiplicity to one-phase compatibility itself. **Theorem 19.1 (full literal Incident comparison exclusion).** There do not exist literal normalized physical Incident objects U,V (actual three quaternion rows as in KramersAffineYObstruction.lean), with both full relative flatPair gates of mass six, including all covariance endpoints and all mean/offset sign cases. The proof is an exact computer-assisted finite enclosure, with analytic reduction native in Lean and the interval covering checker independently executable. It is not a standalone proof that every possible dimension-six MUB quartet admits this upstream rank/gauge chart. Prior literature: Jaming et al., arXiv:0902.0882 (Fourier-family nonextension); Cárdenes Wuttig and Tindall, arXiv:2611.06917v1 (4 Nov 2026), whose abstract reports a topological classification and interval proof of nonexistence of four MUBs in C^6, also noting an earlier OpenAI proof. We make no global novelty claim or claim independent validation of their topology. The present work is the separate literal Incident-chart certificate internal to this project.
+
+Library-first: current protected dev KramersRelativeMeanEllipse.lean blob 35a96434bd87a3a012604b7d034b262760099e4d (actual_axes_strict_lower, actual_relative_phase_inverse, actual_relative_phase_cube, actual_intercept_mean_norm); KramersNearMaximalMean.lean blob 449e9e57ff61359e87af8d87d78d258f0eeb8cdf (actual_mean_disk_not_flat); KramersFullRelativeModes.lean blob 38f190ab39b201b4bb1a2c2928d7a7f7195e21f5 (actual_incident_lambda, actual_ampA/B/D/F, flatPair_gate_iff); KramersFullPhaseUniqueness.lean blob 7ba6eec6b4ec1c09e861b3cfbd2e7fcf42ce2547 (#47807). Source-theories dev this manuscript pre-§19 blob 7eb2ea5d3382707c1e03873deda3d331caaabb78. Organization search found no competing open MUB Fourier PR.
+
+### 19.1. Exact symmetry normalization and a uniform covariance floor
+
+Write U actual rows (x_i,-t,s,y_i), V actual rows (z_i,-v,u,w_i), with means a,b,c,e and four unit offset circles t²+a²=s²+b²=v²+c²=u²+e²=1. Define d=C+iS, f=E+iT as actual covariance modes and h as actual relative unit mode. Assume both full relative flatPair gates.
+
+The following coordinate transformations preserve the actual Incident conditions and preserve full relative flatPair compatibility; their action on the two relative complex planes is a sign, exchange, or multiplication by a fixed unit phase with possible conjugation. Conjugation only exchanges the two equal nonzero Fourier magnitudes.
+1. Swap U,V: relative quaternion W_i becomes its star, (A,-B,-D,-F); swaps d,f.
+2. Negate either incident collection of rows: relative W is negated, covariance unchanged.
+3. Simultaneously conjugate both row collections by quaternion I: each (x,-t,s,y) maps to (x,-t,-s,-y), d becomes -d, relative W maps to (A,B,-D,-F).
+4. Right-multiply all V rows by quaternion K: (x,-t,s,y) maps to (-y,s,t,x), new t'=-s,s'=t, d'=-conj(d). Relative W maps to (-F,D,-B,A), so its two physical pairs exchange with signs.
+5. Right-multiply both U,V by K: relative W maps to (-K)W K=(A,-B,-D,F), preserving both planes. Simultaneous conjugation by K also gives (A,-B,-D,F) on W, with each incident x,y unchanged and both offsets negated.
+
+First the actual covariance identity m²+2Cab=C², m²=a²+b², yields (1-|C|)m²≤C². If |C|≤1/4 then m²≤1/12<9/64. If both |C| and |E| are ≤1/4 the protected actual_mean_disk_not_flat theorem gives contradiction. Swap U,V so |C|≥|E| and |C|>1/4. All subsequent transformations preserve these absolute covariance inequalities. Negate U if necessary to make t≥0. If s<0, simultaneously conjugate both by I so s≥0. Negate V if necessary so v≥0, then if u<0 right-multiply by K so both V offsets become nonnegative. This works with zero offsets, including both zero. All four offsets now nonnegative. If S<0, apply simultaneous conjugation by I followed by simultaneous right multiplication by K. This exchanges each incident's x,y and t,s, hence d→conj(d), f→conj(f) and preserves nonnegative offsets; now S≥0. Finally if a<0, simultaneously conjugate both by K and negate both rows: all means change sign, offsets stay nonnegative and d,f unchanged. Thus we may require
+0≤a≤1, -1≤b,c,e≤1; t,s,v,u≥0; |C|≥|E|, |C|>1/4; S≥0.
+This is a complete normalization, not an additional simplifying hypothesis. For each normalized shape all offsets equal their nonnegative square roots.
+
+### 19.2. Finite interval certificate without relative phase sampling
+
+Let m²=a²+b²,n²=c²+e². The exact covariance identity solves
+C=ab+σ sqrt(m²+(ab)²), E=ce+τ sqrt(n²+(ce)²), σ,τ∈{−1,1}.
+For any actual nonzero C the branch σ is its sign, since the square root dominates |ab|. Zero E is included in both closed branches (actual mean covariance forces c=e=0 there). Let S=+sqrt(1−C²), T=η sqrt(1−E²), η∈{−1,1}; zero handedness is included. Hence eight closed sign branches (σ,τ,η) cover the entire normalized domain, including |C|=1, |E|=1 and E=0. The interval search uses C≥1/4 or C≤−1/4, a slightly larger closed set, and |E|≤|C|.
+
+Use literal raw intercept M as §1 and real constant means B,D:
+Mre=tv+su+ac+be, Mim=tu−sv+ae−bc,
+B=−va+ub+tc−se, D=ua+vb−sc−te.
+Their squared sum is four; all four can be intersected with [−2,2].
+The mean gates require actual A=ε_A sqrt(6−B²), F=ε_F sqrt(6−D²), ε_A,ε_F∈{−1,1}. Put RA=A−Mre, RF=F−Mim; X=1+conj(d)f, Y=f−conj(d); sx=|X|²=2(1+CE+ST), sy=|Y|²=2(1−CE+ST). The protected actual_axes_strict_lower theorem gives sx,sy>3/40; the unit modes imply sx,sy≤4 and 0≤Re X≤2. Every full candidate must satisfy the exact ellipse equation and unique inverse
+RA²/(4sx)+RF²/(4sy)=1,
+h=RA conj X/(2sx)+ RF conj Y/(2sy), |h|²=1.
+Thus all physical phase possibilities are covered by four sign choices for each shape box, without discretizing the relative phase.
+
+Write m=a+b d, n=c+e f. The original actual_phase_cube relation is
+C n h³=E d conj f m.
+This relation is valid even when E=0 (then both sides vanish); no division by E is performed. The prior covariance floor gives C≠0, so λ=−d m/C is actual conj(p)^3 of unit norm. Check the above cubic equality using complex interval arithmetic. Next check the literal nonconstant profiles of §6:
+A1=c+e d+h(a+b f)+λ conj h(1+conj d conj f),
+B1=−v+u d+h(t−s f),
+D1=u+v d−h(s+t f),
+F1=e−c d+h(a f−b)+λ conj h(conj f−conj d).
+A candidate needs Im(A1 conj B1)=Im(D1 conj F1)=0 and both |A1|²+|B1|²=|D1|²+|F1|²=6. These are consequences of the actual full flatPair equivalence. Some are redundant, but retaining them improves pruning.
+
+### 19.3. Exact outward arithmetic and covering algorithm
+
+The standalone C++ certificate checker uses signed integer interval endpoints representing exact dyadics with common denominator 2^30. Addition, subtraction and integral scaling are exact; multiplication uses the extremal four signed 128-bit products and integer floor/ceil after division by 2^30. Division rejects any denominator interval containing zero and evaluates all endpoint quotients, taking exact integer floor/ceil; negative denominator handling reverses signs before floor division. Squaring uses zero as lower endpoint when the interval crosses zero, otherwise extrema of endpoint squares. The square-root enclosure for nonnegative actual argument uses floor sqrt of scaled lower endpoint (clipped at zero) and ceil sqrt of scaled upper endpoint, both verified by integer square comparisons. The initial floating square root estimate merely proposes an integer; it is corrected by exact integer inequalities, so floating-point accuracy cannot affect pruning. All integer result narrowing is checked; replay compiled with -ftrapv and asserts enabled. No tolerance, rounding-to-nearest equality, angular approximation or floating assertion is used.
+
+Each sign branch starts at exactly [0,1] × [-1,1]^3. Its interval program computes all shape quantities above, intersecting only with analytically proven necessary intervals; notably |E|≤|C|, known offset and intercept bounds, sx,sy>3/40 and unit component bounds. It first rejects boxes violating the covariance or disk condition, then tests all four mean sign choices. A sign candidate is rejected only if a necessary interval equality cannot hold (disjoint exact enclosures) or contains no permitted unit component. An entire box is rejected only if all four sign choices fail, or an earlier necessary test fails. Otherwise subdivide its depth mod 4 coordinate into two closed dyadic subintervals at its integer midpoint. The two children cover the parent exactly, including the common boundary; there is no gap at irrational points. At maximum depth any remaining box is reported unresolved rather than discarded. A branch is certified only if the stack is empty and unresolved count zero; the full binary-tree identity 2*leaves=nodes+1 is also checked. Thus completed branches are rigorous finite covers by exact impossibility certificates, not statistical optimizations.
+
+### 19.4. Exact principal-arc cube inversion (accelerated checker)
+
+The earlier inverse ellipse test remains in the checker for all candidates, particularly when E=0. On tighter boxes where E excludes zero and both absolute covariance interval widths are below 1/8, a separate necessary-condition test uses the physical cube directly. Let λ_V=−f n/E, also unit; actual h³=κ=λ conj(λ_V). Intersect the enclosures for λ_V and κ with the known unit component box. On the principal unit-circle arc x=Re h≥1/2, the identities
+Re(h³)=4x³−3x, Im(h³)=(4x²−1) Im(h)
+hold. The real cubic is monotone on [1/2,1]: for y≥x≥1/2, the difference factors as (y−x)(4(y²+xy+x²)−3)≥0. A unit h always has one of its rotations h, hω, hω² (ω=(-1+i sqrt3)/2) with real part≥1/2. Indeed otherwise x<1/2 and -x±sqrt3 y<1, implying 0<(1+x)²−3y²=2(1+x)(2x−1)≤0, contradiction by x²+y²=1. Hence all roots of κ are enclosed by first inverting its real coordinate on that arc and then multiplying the principal enclosure by the two exact outward primitive-root intervals.
+
+For each κ.real endpoint, the checker determines the directed grid endpoint of x by evaluating the integer cubic 4j³−3j·2^60 compared with the κ.real grid integer times 2^60; all quantities fit signed 128-bit. It chooses a trigonometric estimate only as a starting integer and then corrects by exact monotone comparisons until the neighboring grid inequalities hold. This is equivalent to exact integer bisection, not an angle approximation; the proposal cannot alter the certified endpoint. The imaginary coordinate is enclosed by ±sqrt(1−x²). Its sign agrees with Im κ except at x=1/2 where Im κ=0, so both signs are retained whenever the κ.imag interval contains zero. At κ=-1 both principal boundary roots are included. Multiplication by ω and ω² then covers all three roots, regardless of shape sign or repeated boundary. For each of these root boxes, check both literal mean gates directly, then both nonconstant areas and both amplitudes. A box fails this direct test only if all root enclosures fail at least one gate. Otherwise it proceeds to the independent four-mean-sign ellipse inverse test of §19.2. No direct cubic inverse is used if E could vanish.
+
+The native module KramersIntervalChartNormalization.lean supplies the actual complete symmetry transformation and normalization theorem, actual mean coordinate box and covariance radical, the actual relative-cube product of the two conjugate incident cubics, and the exact coordinate identities, monotonicity and principal-arc covering argument. These were compiled with Lean4.35 and standard axioms. The finite interval execution and real interval program correctness as a whole remain paper-and-checker evidence rather than a single Lean theorem.
+
+### 19.5. Complete certificate execution
+
+Executed the accelerated checker with scale 2^30, max depth 56, node cap 200,000,000 per branch, signed arithmetic range checks and -ftrapv. Every branch finished below depth 35, no unresolved boxes, stack empty, and the full binary-tree leaf identity checked:
+
+| sign C | sign E | sign T | visited nodes | rejected leaves | maximum depth |
+|---:|---:|---:|---:|---:|---:|
+| -1 | -1 | -1 | 2483413 | 1241707 | 34 |
+| -1 | -1 | 1 | 3053595 | 1526798 | 33 |
+| -1 | 1 | -1 | 3428329 | 1714165 | 31 |
+| -1 | 1 | 1 | 2810925 | 1405463 | 32 |
+| 1 | -1 | -1 | 3378847 | 1689424 | 31 |
+| 1 | -1 | 1 | 2297107 | 1148554 | 31 |
+| 1 | 1 | -1 | 1332107 | 666054 | 30 |
+| 1 | 1 | 1 | 2872483 | 1436242 | 30 |
+
+Total: 21,656,806 nodes, 10,828,407 rejected leaves, max depth 34, zero unresolved and empty stacks for all eight branches. In every leaf one of the exact necessary tests excludes every possible actual candidate. Consequently the entire normalized shape box is excluded, and the symmetry normalization establishes the theorem for all literal Incidents.
+
+Replay (assertions enabled, no -DNDEBUG):
+```sh
+g++ -O3 -ftrapv -std=c++17 mub-full-chart-interval.cpp -o mub-full-chart-interval
+for C in -1 1; do
+  for E in -1 1; do
+    for T in -1 1; do
+      ./mub-full-chart-interval "$C" "$E" "$T" 56 200000000 || exit 1
+    done
+  done
+done
+```
+
+An earlier, slower checker without the direct cubic inverse independently closed six branches, including the difficult (+,+,-) with 77,007,451 nodes; one other branch hit its original node cap and the last base branch was voluntarily stopped after the accelerated proof finished; neither is counted as a completed base-checker proof. The faster checked certificate closes every branch and is the authoritative replay. The nonauthor audit and independent replay are recorded separately. No global dimension-six MUB claim is made.
+
+
+
+Independent nonauthor audit PASS: actual Incident sign and quaternion symmetry reduction, principal cubic inversion with integer monotonic comparisons, the E=0 fallback and all necessary gate bounds. Independently rebuilt and replayed the complete (+,+,-) branch, 1,332,107 nodes exactly matching the author, zero unresolved; 100,000 exact rational principal cubic controls and seven endpoint checks pass. The other seven complete branch results are author-checked exact certificates, not independently rerun in full. Scope is the actual literal Incident comparison chart, not an upstream completeness theorem for all MUB6 quartets.
