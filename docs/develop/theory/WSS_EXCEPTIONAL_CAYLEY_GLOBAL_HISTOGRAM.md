@@ -1966,4 +1966,91 @@ Thus the precise additional Smith spread is the total additional p-height of a s
 
 Independent nonauthor mathematical audit PASS: isotropic quadratic phase reduction, exact upper inverse-different and partial-fraction leading coefficient/sign, lower even-exponent cyclic phase, adjoint anti-diagonal defect, exact actual/direct height gap and squared Smith energy. Both full exact author replays independently rerun EXIT0 with the stated identical counts. Portable replays available in [experiments PR #4096](https://github.com/the-omega-institute/trureturing-experiments/pull/4096). Classical Gauss attribution retained. No presentation-independent ideal-class pairing or actual exceptional WSS prime asserted.
 
+## 33. All scaled class-linking Gauss phases: one truncated defect form and a single residue window
+
+**Repository-first scope and attribution.** Actual protected source-theories dev inspected 777aae423aa6ebfbd3bf0494997504a4d0d9c4fb, WSS_EXCEPTIONAL_CAYLEY_GLOBAL_HISTOGRAM.md blob 2611bd6251188fea3ccef0db3ef5016be47fe2be contains merged §§17–32. Use the actual fixed monogenic norm-transfer linking presentation of §31, exact Smith recursion §30 and isotropic Gauss phase/p-height interpretation §32. The standard quadratic Gauss evaluation is Gauss's classical 1811 result (historical sign discussed by J. H. Loxton, [On the determination of Gauss sums](https://www.numdam.org/item/SDPP_1976-1977__18_2_A8_0/)); the Fourier orthogonality and scalar Gauss identities used below are elementary classical inputs, not claimed new. The new project theorem computes all p-scaled linking phases recursively, and hence every exponent-level residue discriminant, with only the same single finite residue window that appeared in the actual Smith recursion. This is pure finite/global class arithmetic on the fixed presentation, no external application, presentation-independent pairing or actual WSS-prime existence claim.
+
+### 33.1 General finite isotropic scaled-surgery identity
+
+Let A be a finite abelian p-group, p odd, with perfect symmetric bilinear form B:A×A→Q_p/Z_p, q(x)=B(x,x)/2 and the standard additive root-of-unity character e of §32. For k≥0 define the scaled normalized phase
+  Γ_k(A,B)=Γ(A/A[p^k], p^k B)
+where A[p^0]=0. The induced form is perfect: the radical of p^kB on A is A[p^k] by perfection. Put the unnormalized sum S_k(A)=Σ_(x∈A)e(p^k q(x)). Since q scaled vanishes on the radical, S_k is the quotient sum times |A[p^k]|; by §32 character orthogonality,
+   **S_k(A)=sqrt(|A||A[p^k]|) Γ_k(A,B).**
+All square roots here denote positive real normalizations of exact finite sums.
+
+Let I⊂A[p] be isotropic and D=I^⊥/I with its perfect reduced form. Write r=dim_Fp I. For every k≥0 set I_k=I∩p^k A, u_k=dim I_k. For i∈I_k choose y_i∈A with p^k y_i=i and define the defect quadratic form and polarization
+   q_k(i)=p^k q(y_i)=B(i,y_i)/2,
+   b_k(i,j)=p^k B(y_i,y_j)=B(i,y_j).
+These are well defined independent of lifts: changing a lift by an element killed by p^k does not change the scaled quadratic or bilinear form. They are F_p-valued after identifying p-torsion in Q_p/Z_p with F_p via c/p↦c, because i,j are killed by p. The form b_k is symmetric because B(i,y_j)=B(y_i,j); q_k is its quadratic divided by two. At k=0 it is the zero form on I since I is isotropic.
+
+For the quotient D, sum over representatives from I^⊥ and average over I. Using 1_(I^⊥)(x)=|I|^-1 Σ_(i∈I)e(B(i,x)), one obtains
+  S_k(D)= |I|^-2 Σ_(i∈I) Σ_(x∈A) e(p^k q(x)+B(i,x)).
+If i∉p^k A, there is a z∈A[p^k] with B(i,z)≠0, by perfection and (A[p^k])^⊥=p^k A. Translation by z leaves p^k q(x) unchanged but multiplies the sum by a nontrivial character value, so this inner sum is zero. If i∈I_k, completing the square with y_i gives p^k q(x)+B(i,x)=p^k q(x+y_i)−q_k(i). Therefore the exact surgery identity is
+   **S_k(D)=|I|^-2 S_k(A) Σ_(i∈I_k)e(−q_k(i)).**
+No claim that I_k is isotropic for the defect form: even though I is isotropic for B, its lifts may yield a nondegenerate defect.
+
+Let e_k=dim rad(b_k), d_k=u_k−e_k the nondegenerate quotient rank. Since p odd, q_k vanishes on the radical, and its unnormalized Gauss sum has magnitude p^(e_k+d_k/2)=p^((u_k+e_k)/2). With c_A(k)=log_p|A[p^k]|=log_p|A/p^k A|, similarly c_D(k), use |D|=|A|/|I|² and the magnitude identity above to obtain
+   c_D(k)=c_A(k)−2r+u_k+e_k,
+   **d_k=c_A(k)−c_D(k)−2r+2u_k.**
+Taking phases in the surgery identity, complex conjugation changes sign of q, so
+   **Γ_k(A,B)=Γ_k(D,B_red) · Γ(I_k/rad b_k,b_k).**
+The final factor is the normalized phase of the positive defect form, not the negative one. At k=0 the defect is zero and the formula reduces to ordinary isotropic surgery of §32.
+
+### 33.2 Actual cyclic Jordan defect is one residue scalar
+
+Apply this to actual A=A_n, I the norm–transfer intersection of §31 with r=min(λ,h), previous level A_L=A_(n−1), upper length M=v_α(P(α)), h=p^(n−2), N=ph, H=N−h. Let m=M−r. The actual I is a single cyclic truncated module F_p[t]/t^r with t induced by T. Each I_k is a submodule, hence itself a cyclic truncated block of dimension u_k. The linking form is balanced, so b_k(ti,j)=b_k(i,tj): choose t y_j as a lift of tj. The radical is a submodule; the nondegenerate quotient is consequently a single cyclic truncated module of dimension d_k.
+
+Fix a generator g of I_k if nonzero, and assume d_k>0. On the quotient use the basis g,tg,...,t^(d_k−1)g. Balance implies b_k(t^i g,t^j g)=ℓ(t^(i+j)) for a linear functional ℓ, vanishing if i+j≥d_k. The top scalar
+   κ_def=bar b_k(g,t^(d_k−1)g)∈F_p,
+where bar b_k denotes the F_p coordinate of the p-torsion class b_k (multiply a representative by p and reduce mod p), is nonzero: otherwise the last nonzero basis vector is orthogonal to all, contradicting nondegeneracy. The Gram matrix has constant anti-diagonal κ_def and zeros strictly beyond it, so its determinant is (−1)^[d_k(d_k−1)/2] κ_def^d_k. For a nondegenerate symmetric F_p form of dimension d with Gram determinant Δ, diagonalization and the classical one-dimensional Gauss sum give normalized quadratic phase ε_p^d Legendre(Δ/2^d), with ε_p=1 or i according as p≡1 or 3 mod4. Since ε_p²=Legendre(−1), parity cancels exactly for this Hankel block. Thus
+   **Γ(I_k/rad b_k,b_k)=1 if d_k even (including zero);**
+   **Γ(I_k/rad b_k,b_k)=ε_p Legendre(κ_def/2) if d_k odd.**
+This is an exact determinant-square-class result for a cyclic balanced defect, not a generic arbitrary symmetric form approximation. Changing its module generator multiplies the top scalar by a nonzero square, so the phase is independent of that choice within the fixed linking presentation.
+
+The scalar may be obtained by finite residue lifts, without inverting class characters or estimating complex phases. In the integral fiber product R⊂S'=S_(n−1)×O, a snake representative of i∈I_A=ker(Norm,ρ) is P z_i mod P R, z_i∈S' lifting the common-residue kernel. If i∈p^k A choose z_i in its residue class so P z_i∈p^k R (subtract a representative from R), i.e. y_i=P z_i/p^k∈R represents a lift. Then
+   b_k(i,j)=ℓ_n(P z_i z_j/p^k) mod Z_p.
+This follows by evaluating B_n(P z_i,y_j); its expression uses only the finite rational group-ring product and coefficient functional of §31. For any such choices it is well defined by §33.1. Reducing p times that expression modulo p computes κ_def. The exact finite graph construction of §§30,32 supplies the relevant residue kernel and lifts.
+
+### 33.3 Exact scaled upper factor and recursion for every lower exponent
+
+In actual A=A_n, D=I^⊥/I is by §31 the orthogonal direct sum
+   (A_L/A_L[p], pB_L) ⊥ (O/α^m, upper reduced form).
+Consequently its scaled k-phase is the product of Γ_(k+1)(A_L,B_L) and the upper reduced k-phase. If m=0 the latter is trivial. For m>0, r=h and the upper reduced form is Tr(c uv), c=ω(α)^2/(N P(α)), v_α(c)=−δ−m where δ is the cyclotomic different exponent. After scaling by p^k and quotienting by the radical, its length becomes
+   m_k=max(m−kH,0),
+with the same coefficient multiplied by p^k. If m_k=0 or even, its phase Φ_k is 1 by §32 isotropic half-filtration. If m_k is odd, the leading one-dimensional scalar is κ_k≡p Tr(p^k c α^(m_k−1)) mod p. Compared with §32's κ=−α^M/P(α) mod α, the multiplier is (p/α^H)^k, whose residue is (−1)^k by Eisenstein Q. The partial-fraction/inverse-different evaluation of §32 applies to the resulting unit leading term, hence
+   **Φ_k=ε_p Legendre[ (−1)^k κ/2 ] if m_k is odd.**
+Because H is even, any positive m_k has the same parity as m. This is an exact upper phase at every p-scale, not only k=0. No root of unity is numerically approximated.
+
+Combining all three factors gives the full actual recursion
+   **Γ_k(A_n,B_n)=Γ_(k+1)(A_L,B_L) · Φ_k · Γ(I_k/rad b_k,b_k), k≥0.**
+At k=0 the defect factor is one and we recover §32. For an odd-p perfect linking form, orthogonal cyclic decomposition gives each exponent-s Jordan form over F_p with determinant square class and dimension m_s. Its phase contribution is present precisely when s>k and s−k odd. Thus if J_s denotes the normalized phase of the F_p form at exact exponent s then
+   **J_s=Γ_(s−1)/Γ_(s+1), s≥1.**
+Given m_s from §30, J_s=ε_p^m_s Legendre(det_s/2^m_s) recovers the determinant square class of that Jordan form. This is the standard finite odd-p diagonalization relation: eliminate a maximal denominator self-pairing (or sum of two vectors with such mutual pairing, since 2 is a unit), split the resulting cyclic nondegenerate summand, and iterate. In particular the recursion provides residue discriminants at *every* exponent layer, not just the total unscaled Gauss phase. It concerns the fixed actual monogenic linking form; no presentation-independent isometry claim for ideal classes is made.
+
+### 33.4 Only the same single near-window can need a new defect residue
+
+The exact rank d_k has a simple expression from §30 and §32. Let s_i be the prior padded Smith exponents, put L_k=#{i:s_i>k}, U_k=min(r,max(0,M−kH)). The direct-defect p-height dimension of §32 is v_k=min(L_k,U_k), actual u_k=δ_k+v_k. Also from the orthogonal reduction D,
+ c_D(k)=c_L(k+1)−c_L(1)+min(M−r,kH),
+where c_L(1)=r and c_L(k+1)−c_L(k)=L_k. From §30, c_A(k)=c_L(k)+min(M,kH)−δ_k. Substituting in the rank identity §33.1, and noting min(M,kH)−min(M−r,kH)=r−U_k, yields
+   **d_k=δ_k−|L_k−U_k|≥0.**
+This is an additional exact rank interpretation of the actual gluing loss, not a separate assumed inequality. At k=0 the form is zero; for k≥1 the two numerical axis regimes have the following stronger phase recursions.
+
+**Deep upper grade M≥kH+h.** Since k≥1, M>H, so λ≥H (if λ<H the monic leading grade gives M=λ by §30); hence r=h. Here U_k=r=h and δ_k=h−L_k by the first axis formula of §30. Thus d_k=0 and the defect phase is one:
+   **Γ_k(A_n)=Γ_(k+1)(A_L) · Φ_k.**
+
+**Shallow upper grade M≤kH−h.** Here U_k=0 and δ_k=#{i:s_i≥k}, by the second axis formula. The rank is d_k=#{i:s_i=k}. In fact the defect form agrees with the prior exponent-k Jordan form, not only its rank. To prove this let i=τ(x)∈I_k, x∈A_L[p], and choose y∈A_n with p^k y=τ(x). Lift to the integral fiber product, so
+   p^k y−Q x=P z
+for some z∈S_n. In the upper component Q=0, so z_U=p^k y_U/P(α) has grade≥kH−M≥h. The fiber-product condition implies z_L mod p=0. In the lower component Q=p, divide the equation by p:
+   p^(k−1) y_L−x=P_L(z_L/p).
+Thus **p^(k−1) Norm(y)=x in A_L**, and Norm(y)∈A_L[p^k] by norm after transfer. This proves inclusion I_k⊂τ(p^(k−1)A_L[p^k]); both have dimension #{s_i≥k}, since u_k=δ_k+v_k=δ_k and the direct side upper height v_k=0. Hence equality. For two such elements, adjunction yields
+ b_k(τ x,τ x')=B_L(x,Norm(y'))=p^(k−1)B_L(Norm(y),Norm(y')).
+This is exactly the F_p exponent-k Jordan layer form (higher-exponent and lower-torsion components are its radical). Changing a lower lift by an element killed by p^(k−1) does not change it. Thus defect phase equals J_k=Γ_(k−1)(A_L)/Γ_(k+1)(A_L). Here m_k=0, so Φ_k=1. Combining in the full recursion gives the simple exact identity
+   **Γ_k(A_n)=Γ_(k−1)(A_L)** in the shallow upper regime.
+
+Therefore for all k≥1 outside the open interval |M−kH|<h, the complete scaled phase needs only known lower phases and explicit upper leading-unit factors, with exact closed deep and shallow formulas. Since H≥2h, this open interval contains at most one integer k, the same possible residue window as the general Smith recursion §30. At that single k the nondegenerate defect rank is numerical from the exact Smith gluing rank and the displayed d_k formula, and only if it is odd is the one scalar κ_def needed. Even if the window k=1 has Smith rank fixed by the p-rank, a phase scalar may still be required when the defect rank is odd. No claim that ranks alone determine signs. This gives a structure-sensitive finite recursive determination of all scaled phases and Jordan discriminants, with one possible new sign-type residual calculation per class-tower step.
+
+**Exact controls.** Defect replay uses three fixed small cyclotomic levels with 26 synthetic nonsingular monogenic multipliers, enumerates 73,424 finite class elements, and checks 116 exact scaled surgery identities and radical-size formulas by integer cyclotomic coefficient reduction, 116 numerical defect rank formulas, one nonzero even and 22 odd defect blocks (93 zero), 56 literal cyclic Hankel entries, 116 exact defect cyclotomic sums, six deep zero-rank and 73 shallow prior-layer exact phase identities, 26 one-near-window certificates. Separate scaled upper replay uses five fixed cyclotomic rings and 78 synthetic local unit/length profiles, 195 scales (78 trivial), 56,187 explicit quadratic elements, 117 exact nontrivial cyclotomic sum and leading-sign checks, 54 even/63 odd phases. All PASS; no numerical complex exponential evaluation. Synthetic examples test finite arithmetic only, not actual exceptional primes, presentation-independent pairings or new native theorem.
+
+Independent nonauthor mathematical audit PASS: scaled isotropic surgery and phase sign, cyclic balanced Hankel determinant, scaled upper leading unit, exact defect rank formula, shallow prior Jordan-layer identification via lower divisibility, deep zero defect and unique near-window. Both independent full author replays EXIT0 with identical exact counts stated above. Portable replays available in [experiments PR #4098](https://github.com/the-omega-institute/trureturing-experiments/pull/4098). Fixed monogenic presentation and classical Gauss attribution retained; no actual exceptional WSS prime asserted.
+
 ## 追加锚（本行以下为增补区）
