@@ -981,3 +981,56 @@ Total 3,027,552 nodes, 1,513,784 rejected leaves, maximum depth 38, ZERO unresol
 All actual full twisted relative comparisons now have both real covariance magnitudes strictly greater than 1/200, giving a uniform nonzero denominator on both actual incident cubes. This is not a proof that no twisted comparison exists elsewhere; the full four-parameter nonzero-covariance domain remains outstanding. It builds on the audited both-zero physical margin §21.3 and the literal twist equations §20.3. No new global dimension-six MUB claim. Independent nonauthor mathematical proof and code audit PASS, including full physical swap and beta twist normalization, common first-mode 60-degree sector, exact complementary Cayley chart domains, covariance range bounds, all literal product/coefficient clips and residual-strip Cramer identities, and the one-link perturbation. Independently compiled with g++ -O3 -ftrapv and reran all 16 complete branches at exact tolerance one, matching every node/depth/leaf reason count and EXIT0. No claim beyond the strict both-covariance floor.
 
 ## 追加锚（本行以下为增补区）
+
+## 23. Real covariance endpoint margin, arbitrary physical twist
+
+Author contribution: Alexa, MUB research line, 29 December 2026. Continuation of the merged [single-zero margin #1445](https://github.com/the-omega-institute/trureturing-source-theories/pull/1445), actual source commit e118a06a480ded8bff694a7ef4b52961bae835e7, with exact companion [experiments #4051](https://github.com/the-omega-institute/trureturing-experiments/pull/4051).
+
+**Theorem 23.1.** All full compatible pairs in the normalized physical arbitrary-twist Incident chart of §20–22 satisfy 1/200 < min(|C|,|E|) ≤ max(|C|,|E|) < 1−1/2,000,000. This strengthens the strict both-zero bound. It is a written analytic argument plus completed exact reference interval cover, not whole Lean-kernel proof or arbitrary MUB quartets.
+
+### Normalization and endpoint coordinates
+
+Swap the two links if necessary, using the common phase normalization from §22 to restore the first to an Incident and replace the unit twist by its conjugate. Thus U is the link whose covariance is near the real endpoint. The same §22 sign/conjugation operations normalize all offsets to nonnegative values; row permutations act simultaneously on U,V. Denote actual means a,b; offsets t,s; unit modes p,q=pd; d=C+iS; a²+t²=b²+s²=1. The exact Incident equations are |a+b d|²=C², C conj(p³)=-d(a+b d), and likewise on V. If needed use simultaneous K-conjugation plus negation on both arrays to normalize a+σb≥0, where σ=sign C. This preserves actual compatibility and reverses both means while retaining nonnegative offsets (this negates both real profiles and their modes p,q, hence leaves d=q/p unchanged, and conjugates η, as already audited).
+
+At C=σ=±1, the covariance equality gives a+σb=1, necessarily a∈[0,1], b=σ(1−a). The cubic relation gives p³=−1. Simultaneous cyclic row relabeling fixes p=−1. Then d=σ, λ=conj p³=−1, offsets are t=√(1−a²), s=√(1−b²). V's covariance E is nonzero with |E|>1/200 by §22 for actual compatible pairs in the neighborhood; the reference checker only assumes |E|≥1/200, independently of whether the reference pair is exactly compatible.
+
+### Two compact reference charts
+
+Let A(k)=2k/(1+k²), B(k)=(1−k²)/(1+k²). Mode 0: any |E|≤63/65 has k∈[1/8,1], E=sign(E)B(k), T=sign(T)A(k), f=E+iT, and an arbitrary unit h=r conj p is represented as sign(h.real) B(j)+i A(j), j∈[-1,1]. Here p=-1 ⇒ r=-h. Recover λ_V=conj(r³), n=−E conj f λ_V, e=Im n/T, c=Re n−E e, v=√(1−c²), u=√(1−e²). This covers all actual means and modes, no inverse singularity T=0. Mode 1: |E|≥63/65, use c=A(k),v=B(k), e=A(j),u=B(j), k,j∈[-1,1]; |E|=sqrt(c²+e²+c²e²)+sign(E)ce; T=sign(T)√(1−E²), f=E+iT; λ_V=−f(c+e f)/E. Then h³=−conj λ_V; use exact principal cube inverse and three rotations, sign(h.imag) inherited from sign(Im h³) on principal arc, retain both on zero endpoints. This includes real E endpoints. The exact integer sqrt and monotone cubic tested in §19 and §22 apply without change.
+
+Both charts have just 3 real variables, including U's a∈[0,1]. For each box use the same six Fourier profiles and interval affine stripe necessity as §22; the reference permits residuals of magnitude ≤1/2, and row c is enlarged by ±1/2. The complete branch list is mode0 all signs C,E,T,h.real ±1, mode1 signs C,E,T ±1 (dummy h.real=1). Exact checker path [real-endpoint-margin-check.cpp](https://github.com/the-omega-institute/trureturing-experiments/blob/a60ab63bcba642cabf00a76c0075b1d634cdc4bd/experiments/mub-incident-chart-interval/real-endpoint-margin-check.cpp). Compile g++ -O3 -ftrapv -std=c++17. Run each branch with arguments 'mode signC signE signT signH 48 100000000 500'. The complete author command across all 24 branches exited 0; each branch enforces no unresolved boxes, empty stack and the leaf identity 2*leaves=nodes+1. Maximum observed depth 35. Independent nonauthor analytic/code audit PASS; three selected count lines were independently executed using the existing compiled artifact.
+
+### Quantitative perturbation from near-real actual link
+
+Suppose |C|≥1−ε, ε≤1/4, set σ=sign C and normalize a+σb≥0 as above. Since a²+b²+2Cab=C², exact
+(a+σb)²=C²+2(σ−C)ab,
+hence |(a+σb)²−1|≤4ε and |a+σb−1|≤4ε (denominator a+σb+1≥1). Set a0=clamp(a,0,1), b0=σ(1−a0). Since |b|≤1 and a+σb≥1−4ε, a≥−4ε and a≤1; |a−a0|≤4ε, |b−b0|≤8ε. Put t0=√(1−a0²), s0=√(1−b0²), d0=σ. Then |t−t0|≤sqrt(8ε)<3 sqrt ε, |s−s0|≤sqrt(16ε)=4sqrt ε, |d−σ|≤sqrt(2ε). With m=a+b d, |m−1|≤4ε+sqrt(2ε), and |C conj d−1|=|S|≤sqrt(2ε). The covariance cubic identity gives
+|p³+1|=|m−C conj d|/|C|≤(4ε+2sqrt(2ε))/(1−ε)<7sqrt ε.
+Choose nearest cube root p0³=−1; angular difference ≤π/3, so |p³−p0³|=|p−p0| |p²+p p0+p0²|≥2|p−p0|. Thus |p−p0|<3.5sqrt ε. The corresponding q0=p0d0 differs from q=pd by <5sqrt ε.
+
+Exact inverse Fourier x_i=a+2Re(p ω^i), y_i=b+2Re(q ω^i) shows |x−x0|<9sqrt ε and |y−y0|<14sqrt ε: use 4ε≤2sqrt ε and 8ε≤4sqrt ε, respectively. Together with offset bounds quaternion row distance <sqrt(9²+14²+3²+4²)sqrt ε<18sqrt ε (302<324). The endpoint U0 has exact literal flatness and exact pointwise squared norm 6: means/offsets obey circles, and the covariance harmonic cubic constraint is exact. Both U and U0 therefore have rows norm sqrt6; V rows unchanged. Relative row distance <18sqrt6 sqrt ε<45sqrt ε. Normalized complex Fourier coefficients therefore differ by <45sqrt ε, both arrays have coefficients of magnitude ≤6. Squared masses differ by <540sqrt ε. For ε=1/2,000,000, 540²/2,000,000 < 1/4, hence all six reference residuals would be strictly below 1/2, contradicting the complete exact reference certificate. This proves max(|C|,|E|)<1−1/2,000,000 on the entire physical arbitrary-twist chart. The prior result supplies |E|>1/200 after swapping. The author replay has completed, and independent nonauthor proof/code audit passed; three representative branch counts independently reran and matched. 
+
+### Author complete replay receipt
+
+All 24 exact branches ran together with xargs -P 4 -n 8 using the command parameters above, final process EXIT0. Three representative count lines were independently rerun by a nonauthor using the compiled artifact SHA256 340668060b080a7c94449e3e9dd58a37fd6aa45d0554671058b302b12a32cafc. Grouping uses sign order C,E,T,H. Lambda=−1 and all Fourier expressions source §20.3, no approximate residual tolerance.
+
+- mode0 C− E− all four T,H: 514121 nodes depth27 each.
+- mode0 C− E+ T+ both H, and T− both H: 647391 depth27 each.
+- mode0 C+ E− H+ both T: 2889307 depth32 each; H− both T: 1419127 depth30 each.
+- mode0 C+ E+ H+ both T: 3830903 depth30 each; H− both T: 2488763 depth35 each.
+- mode1 C− E− both T: 2693 depth18 each.
+- mode1 C− E+ both T: 36807 depth29 each.
+- mode1 C+ E− both T: 118915 depth28 each.
+- mode1 C+ E+ both T: 899231 depth35 each.
+
+All reported branch summaries show zero unresolved, stack0. By design the executable returns nonzero if any unresolved or leftover stack occurs; xargs exits nonzero if any branch fails. Thus full coverage is verified even where individual count lines were truncated. Total 28,017,540 nodes, 14,008,782 rejected leaves, maximum depth 35, all 24 branches completed with zero unresolved and empty stacks. Independent review covered analytic proof and checker source and replayed the three selected lines (647391,1419127,118915 nodes); the other 21 branches are author replay only, no independent all-24 rerun claimed.
+
+### 23.2. A complete four-dimensional actual bulk branch
+
+In the normalized arbitrary-twist actual physical chart of §20–22, arrange |C|≥|E|; all offsets nonnegative; S≥0. The common cyclic shift and simultaneous K-conjugation+negation from §22 place p in principal 60° sector; the latter negates both real profiles and therefore both Fourier modes, retaining d=q/p and f, while conjugating the physical unit twist; cyclic row reversal conjugates the covariance modes. The following statement is about resulting normalized coordinates only: the branch C,E≥0, T≥0, Re h≥0, 1/250≤C≤63/65, 0≤E≤C is impossible at exact six physical relative masses. No other sign branch claimed. By §22, retrospectively E>1/200 for full compatibility, but no such extra bound used.
+
+Proof: write d=B(k)+i A(k), f=B(l)+i A(l), k,l∈[1/8,1], p=B(j)+i A(j), j∈[-27/100,27/100], h=B(v)+i A(v), v∈[-1,1]. A(x)=2x/(1+x²), B(x)=(1−x²)/(1+x²). This closed four-real-coordinate product covers exactly the indicated bulk branch (with a slight overcover in p), including E=0. S,T>0. The exact harmonic equations reconstruct m=−C conj(d) conj(p³), n=−E conj(f) conj((ph)³), b=Im m/S, a=Re m−Cb, e=Im n/T,c=Re n−Ee, with nonnegative offsets given by circle radicals. These formulas are valid even E=0 because T is nonzero and no E division is used. The exact six affine Fourier profiles and necessary unit/Cramer/triple identities are identical to §22; no residual enlargement. All bound/clipping and fixed grid interval arithmetic derive from the audited §22 approach.
+
+Checker in [positive-bulk-check.cpp](https://github.com/the-omega-institute/trureturing-experiments/blob/a60ab63bcba642cabf00a76c0075b1d634cdc4bd/experiments/mub-incident-chart-interval/positive-bulk-check.cpp). Compile g++ -O3 -ftrapv -std=c++17, assertions enabled. Run 1 1 1 1 56 200000000. EXIT0, nodes 58,305,207, depth40, zero unresolved, stack0, leaves 29,152,604 (=226477 domain + 873127 physical mean/mode/offset + 28053000 affine). This is one closed positive bulk branch, not all arbitrary-twist comparisons. Independent nonauthor analytic and checker source audit PASS, comparing the actual library Fourier profiles and exact compact parameterization. Full 58M branch is author replay only; no independent full rerun claimed due resource constraints. No proof of unrestricted MUB6.
+
+## 追加锚（本行以下为增补区）
