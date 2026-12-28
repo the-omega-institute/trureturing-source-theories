@@ -1198,3 +1198,73 @@ These statements are intrinsic to the literal quaternion row Gram and require no
 Independent analytic review PASS, all exact gaps matched and quaternion trace/PSD signs reviewed. Exact author [replay](https://github.com/the-omega-institute/trureturing-experiments/blob/cbdc41b9b051befdb8cc0e9e7b50d8ffcbe59f/experiments/mub-incident-chart-interval/cap-marked-gram-replay.py) PASS: grid of nonnegative rational m,u,v (grid2/1000), 1284 cap/PSD feasible panels checked exact thresholds; 8192 independent rational unit quaternion row-pair panels verify actual relative real dot identity and three-dot Gram determinant inequality. Local native Lean actual Incident Gram identity and unit quaternion relative Gram/threshold theorems EXIT0 standard axioms only; integration separate. No full cap region claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 28. Actual ScaledRows RowCompatible nonexistence: complete literal physical quaternionic chart
+
+Author contribution: Alexa, MUB research line, 29 December 2026. Continuation of merged [first optimized cap branch #1470](https://github.com/the-omega-institute/trureturing-source-theories/pull/1470), actual protected commit aaec79bd038f135e2bad4e8c83dc2cd16066a025, with definitive [exact experiments #4074](https://github.com/the-omega-institute/trureturing-experiments/pull/4074).
+
+### Exact statement and scope
+
+Let U,V be the actual protected-library KramersSharedNormalIncidentBridge.ScaledRows objects: three quaternion rows each of squared norm six and both physical complex component flatPair gates with normalized Fourier squared mass one. RowCompatible(U,V) is the actual four-component literal relative quaternion row star(U_i)*V_i whose alpha and beta flatPair gates each have normalized squared mass six. **Theorem 28.1 (complete actual chart exclusion):** no such U,V are RowCompatible. This completely excludes the literal actual arbitrary-twist physical quaternionic Fourier-row comparison chart, under precisely these gates, with no restriction on common normals, covariance signs/values, handedness, zero offsets, repeated rows, or selected base vertex. It is a written exact reduction + completed integer interval certificates; individual native supplier identities are locally/officially checked separately, not a single Lean-kernel contradiction. It is NOT an unrestricted dimension-six MUB nonexistence theorem.
+
+### Exhaustive argument
+
+Assume a compatible actual pair. Set W'=star(U)V/√6. Exact actual rebase §24 turns the original pair into compatible pairs with W' at both other vertices, preserving physical row norm six and each incident mass one. Star reversals preserve both Fourier masses; each new literal product is √6 times the remaining scaled edge, so the actual relative mass remains six. This is actual library ScaledRows/RowCompatible, not an abstract proxy.
+
+By previously settled analytic+exact margins (§22–23, source #1445 and #1450) applied at every vertex, each of the three intrinsic covariance magnitudes lies strictly in (1/200,1−1/2,000,000). Magnitudes are gauge-invariant (centered cross-spectrum or actual real quaternion Gram); hence in all rebase representatives no covariance is zero or real endpoint.
+
+Choose oriented scalar directions for every undirected edge as in §26: each actual projected nonconstant affine line has unique closest perpendicular offset b, choose scalar direction i b/|b| if b≠0, either sign if b=0; transport chosen signs through actual phase gauges. Star α conjugation reverses its scalar profile, star β negation retains its scalar profile after transported direction, so signed covariance flips on reversal. The oriented canonical attachment realizes arbitrary chosen signs of both incident arrays simultaneously by common left unit l and independent right complex phases plus one relative twist, preserving actual compatibility and nonnegative literal offsets. This attachment now has actual native locally checked oriented_compatible_attachment; it is not a hypothesis of global prior shared-normal axes. Each edge magnitude nonzero, so signs define a triangle tournament.
+
+Choose either:
+(1) If transitive, choose its source vertex. Both outgoing signed covariances C,E positive. Order their magnitudes, swapping incidences if needed. No condition that third magnitude is lower and no fixed third sign.
+(2) If cyclic, choose vertex of the two largest intrinsic magnitudes; it exists including ties because every two edges in a triangle share a vertex. The two outgoing signs are mixed. Order so |C|≥|E|≥|C_W|. Its directed relative W=U→V sign equals sign C; the weak gauge-free sign condition Re(L conj BA BB)*sign C≥0 is valid even at zero offsets.
+
+In both cases independently normalize S,T≥0: common row reversal conjugates both covariance modes, retaining real signs, and exact right quaternion factor qOf(0,-iη) exchanges only second scalar profiles and offsets while conjugating its covariance mode and retaining second real sign and first Incident literally. This preserves actual component Fourier masses, third edge intrinsic magnitudes and transported signed orientation. For direct bulk chart common row cyclic shift and simultaneous K conjugation/negation normalize first mode p to principal 60° sector; latter negates both scalar profiles/modes, retaining covariance signs and handedness and conjugating twist. For cap chart simultaneous same operation normalizes first signed mean sum a+σb≥0, retaining both covariance modes, h and signed third orientation. Both h real-part signs retained when h directly parameterized. For selected double cap, second signed mean sum remains δ∈± and all cubic h roots retained. All rephasings and exchanges are actual physical row operations or canonical parameterizations of the same relative arrays, not independent arbitrary shifts of Fourier phases.
+
+If both selected outgoing covariance magnitudes ≤63/65:
+- transitive positive-positive pair is forbidden unconditionally ([source #1450](https://github.com/the-omega-institute/trureturing-source-theories/pull/1450) h+, [#1455](https://github.com/the-omega-institute/trureturing-source-theories/pull/1455) h−, [#1458](https://github.com/the-omega-institute/trureturing-source-theories/pull/1458) exact independent handedness normalization). This exclusion does not need any ordering on W, even if third edge cap.
+- cyclic largest-two then all three bulk, forbidden by §26 complete all-bulk theorem [#1462](https://github.com/the-omega-institute/trureturing-source-theories/pull/1462) (all four mixed largest-two branches and tournament proof).
+
+Otherwise the first selected magnitude is ≥63/65. There are precisely two exhaustive closed chart types, overlap boundary harmless:
+(A) first cap, second bulk ≤63/65. Direct sine first cap coordinate, exact positive first mean radical, second direct covariance sine chart, arbitrary h represented by either signed semicircle. Cyclic representative mixed real signs C+,E− or C−,E+ and h±: all four complete. Transitive representative C+,E+ and h±: both complete without imposing third order/sign. Each optimized branch checks exact six physical Fourier relative affine masses, using invertible algebraic ± avg/difference, plus universal third-edge margins; cyclic also signed W and third order. All endpoints outward and interval split exhaustive.
+(B) both selected cap ≥63/65. Direct sine coordinates and exact mean radicals, first positive sum normalized, second δ=± exhaustive; all h³=λ_U conj λ_V cubic roots covered by principal arc plus both rotations/sign endpoints. Cyclic mixed signs and δ±: four branches complete. Transitive positive signs and δ±: two branches complete, no third sign/order. Thus every remaining actual representative excluded.
+
+All cases contradict. Hence no actual ScaledRows RowCompatible pair exists. The entire original literal physical quaternionic Fourier-row chart is now closed, not only the bulk region. There is no remaining covariance/h/handedness/normal representative in this chart. ∎
+
+### Exact final cap certificate receipts
+
+Four cyclic hybrid cap branches, same audited optimized [cyclic checker](https://github.com/the-omega-institute/trureturing-experiments/blob/cbdc41b9b051befdb8cc0e9e7b50d8ffcbe59f/experiments/mub-incident-chart-interval/cyclic-hybrid-cap-sine-pm-check.cpp) (first branch prior source #1470/expt #4071, exact blob cfa4901ca11f950c1bdd594dbc9d4088c2db9011). [Transitive checker](https://github.com/the-omega-institute/trureturing-experiments/blob/73304c43aaabca3c524387ddfe101741a2bad0da/experiments/mub-incident-chart-interval/transitive-hybrid-cap-sine-pm-check.cpp) same exact source except deletes five weak signed-W lines and third≤E inequality. Compile g++ -O3 -ftrapv -std=c++17, run signC signE 1 signH 64 100000000. Author all completed:
+| type | C sign | E sign | h sign | nodes | leaves | physical | affine/cross | depth |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|cyclic|1|-1|-1|4402703|2201352|126948|2074404|34|
+|cyclic|1|-1|1|8863985|4431993|166017|4265976|35|
+|cyclic|-1|1|-1|5635043|2817522|150020|2667502|34|
+|cyclic|-1|1|1|5463791|2731896|135235|2596661|34|
+|transitive|1|1|1|16041427|8020714|166794|7853920|35|
+|transitive|1|1|-1|2589257|1294629|125008|1169621|31|
+
+Total 42,996,206 nodes /21,498,106 leaves =870,022 physical +20,628,084 affine/cross. All author EXIT0 and zero unresolved/stack. Independent code, algebra and final receipt audit PASS; no full independent hybrid duplicate run.
+
+Both-cap [cyclic](https://github.com/the-omega-institute/trureturing-experiments/blob/73304c43aaabca3c524387ddfe101741a2bad0da/experiments/mub-incident-chart-interval/both-cap-cyclic-sine-pm-check.cpp) and [transitive](https://github.com/the-omega-institute/trureturing-experiments/blob/73304c43aaabca3c524387ddfe101741a2bad0da/experiments/mub-incident-chart-interval/both-cap-transitive-sine-pm-check.cpp) checkers with complete six-branch all-cubic-root coverage:
+| type | C sign | E sign | δ | nodes | leaves | depth |
+|---|---:|---:|---:|---:|---:|---:|
+|cyclic|1|-1|1|19321|9661|19|
+|cyclic|1|-1|-1|4265|2133|17|
+|cyclic|-1|1|-1|4025|2013|18|
+|cyclic|-1|1|1|10721|5361|18|
+|transitive|1|1|-1|18201|9101|20|
+|transitive|1|1|1|319|160|14|
+
+Total 56,852 nodes /28,429 leaves (26 domain,883 physical,27,520 affine). All author EXIT0, maxdepth20, zero unresolved/stack. Independent nonauthor proof/code/count PASS AND independently reran all six branches using the existing exact compiled binaries: cyclic SHA256 3cc4a889b4c174c87fb23bbf6fba1f85bc3ff3f6a39272bdc4dc63c059e37223, transitive SHA256 93e055db4d9c86a6c8d707399b3eeeaa90776466877e7908e0a366aa4bd6f627, all exact receipt lines and EXIT0 matched.
+
+Grand final cap 43,053,058 nodes /21,526,535 leaves. Together with prior unconditional positive-positive bulk 58,305,207+13,310,689 nodes and cyclic representative all-bulk 79,170,556 nodes, core final 18-branch partition 193,839,510 exact nodes /96,919,764 leaves (margins supporting it are separate earlier certificates, not double-counted). All final core branches exact author complete; independent code/proof/receipt across branches, small all-six doublecap duplicate execution only plus earlier partial independent checks, do not imply every 193M node independently duplicated. No whole Lean kernel proof claimed.
+
+### Upstream physical packet consequence and missing arbitrary quartet bridge
+
+Actual supplier SharedNormalIncidentBridge defines ScaledRows and RowCompatible exactly (independently verified actual protected dev blob f98bad5c18380dbf7945ec75e8dd1d614cebc904; actual arbitrary-twist native supplier protected blob b7448e4e804f16e622ba098492a4d305483a6e2f). The prior source §20 calls these literal unit-quaternion row arrays in the actual physical complex ray splitting, with both separate normalized complex Fourier magnitudes squared 1/6. Scaling each row by sqrt6 yields these objects, product scales by6. Thus this theorem excludes any literal common-Fourier quaternionic *physical relative triangle* with these gates; three remaining bases of a quartet that admit this exact physical representation cannot be mutually unbiased. This is the previously open full literal physical rank-two comparison chart, without the prior shared-normal restriction, not arbitrary MUB6.
+
+For the known common-Fourier packet form, [actual prior comment #47277/8088975533](https://github.com/the-omega-institute/trureturing/pull/47277#issuecomment-8088975533) gives B=D_U F,C=D_V F, F_{r,b}=ω^{rb}/√3. A literal physical relative entry (1/3)Σ ω^{-rb}q_r ω^{rc} with q_r=α_r+β_r J has α component (1/3)Σα_r ω^{r(c−b)} and β component (1/3)Σβ_r ω^{−r(c+b)}, using Jω^k=ω^{-k}J. Each frequency ranges all three characters. If these are the actual physical Kramers ray overlaps (as specified there), complex MU forces exactly 1/6 for all six normalized masses, hence the actual RowCompatible chart after scale. So no quartet with literal common Fourier-diagonal quaternionic physical packet representation A=I, B=F, C=D_U F, D=D_V F and those literal gates exists.
+
+Missing bridge, not established: arbitrary complex C6 MUB quartets need not have a common antiunitary Kramers pairing or an admissible common-Fourier quaternionic packet representation whose actual physical rays have precisely these component Fourier overlaps. Arbitrary quaternionic column gauges may rotate/mix the two physical Kramers ray components; an abstract common-Fourier equivalence that fails to preserve the literal physical overlap gates is insufficient. Existing source §20 explicitly says arbitrary dimension-six quartets need not descend to common-Fourier quaternionic packet chart (no blanket theorem established). Earlier [mixed-root gauge #47277/8090214672](https://github.com/the-omega-institute/trureturing/pull/47277#issuecomment-8090214672) assumes exactly-two strict intermediate common-root chart; broader [common-Fourier template notes #47277/8084463105](https://github.com/the-omega-institute/trureturing/pull/47277#issuecomment-8084463105) track external packet/profile and physical complex spin-axis lift separately. Native KramersAffineYObstruction header itself states full frame gauge reduction separate; KramersSharedVertexObstruction native comment explicitly limits its alignment to common-antiunitary rank-two chart. Accordingly the current result settles actual row comparison chart, not arbitrary MUB6. External arXiv:2611.06917 claim is separate prior literature, not independently validated here or used as proof. No claim of global or publication priority.
+
+## 追加锚（本行以下为增补区）
