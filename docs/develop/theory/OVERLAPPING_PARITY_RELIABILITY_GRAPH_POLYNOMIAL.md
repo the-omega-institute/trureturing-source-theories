@@ -646,3 +646,69 @@ The new connection is between actual random-embedding branch parity, determinist
 Independent integer replay: 6,176 exhaustive mask families at $b=3,4$, 2,100 random families at $b=3,\ldots,9$, 35 all-pair optimum cases, 129 remove-one necessity tests, and 600 actual two-edge path/star raw-root likelihood panels covering 1,868,800 raw words; plus 238 optimal arity profiles and 2,380 random higher-arity upper-bound controls. All PASS. Separate exact integer replay: 6,176 exhaustive panels, 4,760 random families, 238 arity profiles, 15 perfect cross-pair families and 129 removal witnesses, all PASS. Native scope: exact zero-set flag equivalence, all-arity record classification and simulated larger flags, perfect cross-pair criterion plus actual literal even-cube transport connection; scalar probability optimum and full multiple-edge factorization remain written unless separately formalized. No world-priority claim.
 
 ## 追加锚（本行以下为增补区）
+
+## 11. Residual independence complexes, conditional Fourier trace and exact flag shattering
+
+**Status:** complete written finite proof with independent exact replay. Native core connects actual even binary cube flags to a residual-hypergraph fibre and gives the complete private-coordinate shattering criterion. The signed polynomial and Fourier trace formulas below are paper-level.
+
+Use Section 10's actual zero-set observation for an arbitrary finite family `M` of distinct coordinate masks on `I`, `n=|I|≥1`. Empty and singleton masks are allowed unless stated otherwise. Let `Z⊆I` be the zero coordinates of an even increment, so `|Z|≡p=n mod 2`. Write the positive record as `S(Z)={F∈M:F⊆Z}`, and its core `U(Z)=⋃S(Z)`. No probability assumption is needed for the next structural statements.
+
+### 11.1 The exact residual complex of every record
+
+A queried mask is contained in Z iff it is contained in U(Z): the forward implication follows from the definition of the union, and the reverse from U(Z)⊆Z. Thus two records agree iff their cores agree. The possible unrestricted cores are precisely the union-closure of M (including the empty union). Indeed a union of masks contained in itself generates itself.
+
+Fix such a generated core U. On I\U form the residual hypergraph H_U with edges `F\U` for masks F not contained in U (all residual edges are nonempty). Its independence complex consists of T⊆I\U containing no residual edge. Exactly
+
+    U(Z)=U  iff  Z=U∪T,  T∈Ind(H_U).
+
+Necessity follows since any additional successful mask would have a residual edge inside T. Sufficiency follows because every originally positive mask lies inside U and no additional mask is made positive. This gives the full fibres, not only the all-failed record. A generated core is attained at prescribed parity p iff |U|≡p or at least one outside vertex v is not a one-point residual edge. For if the parity differs, any compatible nonempty T contains a vertex v whose singleton is independent; conversely adjoining that singleton repairs parity. Therefore the number of parity-feasible records is exactly the number of generated cores passing this singleton test. The test decides record existence without enumerating independent sets of higher cardinality.
+
+### 11.2 Exact signed independence-polynomial formula for every cut
+
+For a residual hypergraph define the multivariate independence polynomial
+
+    P_U(x)= Σ_{T∈Ind(H_U)} ∏_{i∈T} x_i.
+
+For cut A let x^A_i=-1 for i∈A and +1 otherwise, restricted to the outside coordinates. Write g(U) for the parity-compatible fibre cardinality, and s_A(U) for the sum of (-1)^|Z∩A| on that fibre. Filtering cardinality modulo two by the projector (1+(-1)^{p+|U|+|T|})/2 gives
+
+    g(U) = [P_U(1)+(-1)^{p+|U|} P_U(-1)]/2,
+    s_A(U) = (-1)^|U∩A| [P_U(x^A)+(-1)^{p+|U|} P_U(-x^A)]/2.
+
+Here -1 and 1 denote the constant vector of vertex weights and -x^A negates each entry. For the actual increment character χ_A(d)=(-1)^|A\Z| the sign sum is (-1)^|A| s_A(U). The Section 10 normalized absolute conditional-mean score is therefore
+
+    T_A(M) = 2^(1-n) Σ_U |s_A(U)|.
+
+This formula also returns 1 for the trivial cuts; on proper nonempty cuts it is the root parity-discrimination TV contribution. Under the actual independent tree model the product of these edge-local scores is exact by Section 9's already established finite likelihood factorization. Residual complexes may decompose on disjoint vertex blocks; their P_U factors multiply, giving exact signed and ordinary evaluation by components. At all weights -1 the polynomial is minus the reduced Euler characteristic of the independence complex, since the empty face is included. Thus alternating face counts from combinatorial topology directly determine the parity-filtered record multiplicity and participate in the exact observation likelihood. This statement is about the actual flag family with both outcomes retained, not just the overlap-free graph case.
+
+### 11.3 A Fourier trace identity for information across every cut
+
+Use the uniform law on the even increment subspace E⊂F_2^I, |E|=2^(n-1). Its dual characters are all coordinate cut characters χ_A with complementary A,A^c identified (they are equal on E). Fix one representative per complementary pair, including the empty cut. These form an orthonormal basis of real functions on E under the uniform inner product: nontrivial differences cancel by translation in E, and there are exactly |E| representatives.
+
+Let Q be conditional expectation onto the record, i.e. average independently on each nonempty fibre. It is an orthogonal projection: its image is the functions constant on each fibre, its square is itself, and the inner product of f-Qf with any fibre-constant function vanishes by summing per fibre. Hence its trace and rank are both exactly the number R of attained records. Evaluating trace in the character basis gives the exact simultaneous spectral conservation identity
+
+    Σ_{A modulo complement} E[(E(χ_A | record))²] = R.
+
+Equivalently each contribution is 2^(1-n) Σ_{U:g(U)>0} s_A(U)^2/g(U). It follows that the mean explained squared parity correlation of a uniformly selected character is R/2^(n-1). This holds for arbitrary masks, not just a single target cut. Since absolute conditional means lie between squared conditional means and their square roots (pointwise |b|≥b² and Cauchy-Schwarz), the mean TV-score across all character representatives lies between R/2^(n-1) and sqrt(R/2^(n-1)); no equality of these two objectives is assumed. With q masks R≤2^q, and the exact criterion for equality follows next. This is an exact relation between a combinatorial partition, the spectrum of the observation operator and total recoverable squared parity information; it does not claim a computational-complexity separation.
+
+### 11.4 Full shattering: private-coordinate criterion and optimal nonsingleton budget
+
+For each F∈M let `P_F=F\⋃(M\{F})` be its private coordinates and let V=⋃M. All 2^q flag patterns are realizable on the actual parity fibre p=n mod2 iff precisely one of the following applies:
+
+* V≠I and every P_F is nonempty;
+* V=I and every P_F has at least two coordinates.
+
+Necessity of a private coordinate follows by taking the pattern where all masks but F succeed: their union lies in Z, and F must omit a point. In the covered case this same pattern forces every coordinate except those in P_F to lie in Z. A sole private point must be omitted, and then |Z|=n-1 has wrong parity. Hence at least two private points are necessary when covered.
+
+For sufficiency choose the union U of all successful masks, so any failed mask has an entirely outside private point and is not inadvertently made positive. If |U| already has parity n, use it. If not and V≠I, add an unused coordinate; no mask changes status. In the covered case, a wrong-parity pattern cannot be the all-success pattern. Choose any failed mask and add one of its two private points, leaving the second omitted. No other failed mask contains the repair coordinate. This proves the iff in all cases, including the empty mask family and empty positive record.
+
+Consequently for n≥3 and masks of size at least two the maximum q for simultaneous shattering is exactly
+
+    max(n-2, floor(n/2)) = n-2.
+
+In an uncovered family, q≥1 private coordinates are distinct, at least one coordinate is unused, and a nonsingleton mask requires an additional coordinate beyond the chosen q private witnesses (it cannot contain another mask's private witness). Thus q≤n-2. In a covered family disjoint private sets each have size≥2, so 2q≤n. A star of q=n-2 pair masks using one common hub, q leaves and one unused vertex attains n-2. For the covered branch disjoint pairs attain floor(n/2), with a remaining odd vertex adjoined to one pair. The empty family is trivial; at n=2 the single two-point mask shatters. All q≤n-2 are attained by subfamilies of the star, so the Fourier trace ceiling 2^q is sharp throughout that budget range. It cannot be attained at q>n-2. The statement concerns shattering and aggregate squared correlation, not optimization of each cut or arbitrary adaptive histories.
+
+### 11.5 Evidence and provenance
+
+Actual protected dev ae6a2bbe37909bac75d1c82ccdffcad52fb8d66d, supplier NonSingletonMaskParity blob 75f0fe85a3d58434fec6201c5e0a7801efeb5804, provides zero_cube_roundtrip, zero_set_flag, zero_cube_even_iff, actual cube cut-sum and the earlier minimum-arity criterion. New work extends that supplier, not replaces it with independent toy flags. Section 10 is at source blob 0479e605cfc1612a790f441d95519c65a6bfd441. Independent mathematical audit and exact exhaustive controls: 65,812 arbitrary families for n=1..4, 1,408 deterministic random or attaining families for n=5..8; total 67,220 families, 489,619 fibres, 7,069,952 signed polynomial checks, 489,619 exact per-fibre Parseval identities and 542,608 balanced-cut TV comparisons; all passed. Separate root Python replay: 2,067 exhaustive nonsingleton families, 840 random families, 27 attaining profiles, exact Fraction trace. No asymptotic machine-time or global arbitrary correlated chord claim, no world-priority claim. The full hypergraph fibre classification and private-coordinate shattering theorem are native literal finite Lean; the multivariate polynomial and trace proof, and maximum budget count, remain written.
+
+## 追加锚（本行以下为增补区）
