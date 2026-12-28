@@ -1050,3 +1050,58 @@ The full-wild quotient cyclicity is the actual prior #46914 written theorem. Maz
 
 
 Independent nonauthor review checked tame inertia control, CM-unit capitulation obstruction, characteristic-series coordinate normalization, finite group-ring determinant, cyclicity from the prior finite full-twist result, exact Smith presentation and all-generator growth. These field-level steps are written proofs; native modules establish the specific arithmetic/polynomial statements listed above.
+
+
+## 20. Exact depth-one Eisenstein branch: all finite Smith factors and the cyclotomic tie coefficient
+
+**Repository-first and scope.** Actual protected dev observed 2267af177a939fb774776d9d1fcd1ada95055320; protected GoldenAnalyticMoment.lean #47801 blob 40ca02dbfbbbb94d4f31b105acfa91a4f6ae9eb8; source-theories merged #1431, WSS_EXCEPTIONAL_CAYLEY_GLOBAL_HISTOGRAM.md blob e9692e0d933e4c3cab1e88cda7c8b0e37866acc8, Sections 18–19 actual ordinary tame control, monogenic module and finite signed circulant presentation. Previous #46914 full-wild twist remains the input to monogenicity. Searches for WSS+Eisenstein / monogenic found no duplicate ordinary class-tower tie refinement. The inherited inputs are classical Mazur–Wiles, Ferrero–Washington, and ordinary local Eisenstein theory (e.g. Andrew Sutherland, MIT Number Theory I 2016, [Lecture 11, Lemma 11.2 and Theorem 11.5](https://math.mit.edu/classes/18.785/2016fa/LectureNotes11.pdf), and Sharifi [Iwasawa Theory Ch.2](https://www.math.ucla.edu/~sharifi/notes/iwasawa-ch02.html) for module structure); the new project result is the explicit entire low-depth Smith vector and a unique possible exceptional cyclotomic lift determined by the actual signed moment and normalized Fibonacci quotient. This is a theorem conditional on the exact golden WSS depth D=1 (d=2); it does not exhibit such a prime.
+
+Use p odd ≠5, q=p−χ_5(p), d=v_p(F_q), D=d−1, ordinary tame ψ=χ5ω class components A_n and norm limit X as §§18–19. Write A(T) for the analytic signed moment power series from §17, f(T)=A((1+p)/(1+T)−1) for the actual characteristic series, λ its distinguished degree and P(T)=Σ_{i=0}^λ a_i T^i its exact monic distinguished factor (f=U·P with U a unit). Let b_n=v_p |A_n|. The entire theorem below assumes D=1 and λ≥2. The λ=1 branch was already exact in §18.3 (cyclic of order p^(b_1+n−1), with b_1≥1).
+
+### 20.1 Eisenstein branch and exact finite Smith shape
+
+By §17 v_p(f(p))=D=1. Since λ≥2, P(p)−P(0)∈p² Z_p: every lower coefficient a_1,...,a_(λ−1) is divisible by p, and p^λ divisible by p². Therefore P(0) has valuation exactly one (as U(p) is a unit). Consequently P is Eisenstein. In particular it is irreducible over Q_p, and a root β is a uniformizer in a totally ramified degree-λ extension L=Q_p(β). Its ring of integers O_L is Z_p[β]: the powers β^0,...,β^(λ−1) form a Q_p-basis with valuations i/λ, whose fractional parts are distinct. For any sum Σ c_i β^i, c_i∈Q_p, its valuation is the minimum of v_p(c_i)+i/λ; integrality is thus equivalent to each c_i integral. This also proves the needed integral-basis claim directly, not just the Eisenstein irreducibility.
+
+By actual monogenicity §19, X≅Λ/(f)≅Z_p[β] as Λ-module, with T acting by β; hence
+  **A_n ≅ O_L / ((1+β)^(p^(n−1))−1)O_L ≅ O_L/(β^b_n).**
+Here b_n equals the normalized uniformizer valuation v_β((1+β)^(p^(n−1))−1) with v_β=λ v_p: the field has residue order p, so the quotient by β^b has order p^b. The element is nonzero by exact class control.
+
+Write b_n=λ a+r with 0≤r<λ. Then the actual finite abelian p-group is
+  **A_n ≅ (Z/p^(a+1))^r ⊕ (Z/p^a)^(λ−r),**
+omitting exponent-zero summands. Proof: pO_L=β^λ O_L. Thus the dimension over F_p of p^j A_n / p^(j+1) A_n is min(λ,max(b_n−jλ,0)), from the chain of uniformizer powers and residue field F_p. Those successive dimensions determine the finite p-group exponents uniquely. This is an exact full invariant-factor formula, not merely the size or p-rank from §§18–19. In particular the λ≥2, D=1 branch forces an Eisenstein local algebra, so no arbitrary uneven initial Smith vector is possible.
+
+### 20.2 Nonresonant λ: full closed class growth
+
+Put y_r=(1+β)^(p^r)−1; x_r=v_p(y_r)>0. x_0=1/λ. As in §18, binomial expansion gives x_(r+1)=min(px_r,x_r+1) with equality except when x_r=1/(p−1), where it is at least p/(p−1). This follows because v_p binom(p,j)=1 for 1≤j<p; the terms j=2,...,p−1 are strictly above the linear term, and only the linear and final term can share the minimum. Above threshold x increments by one thereafter.
+
+Let R be the least integer with (p−1)p^R>λ. If λ is NOT equal to (p−1)p^s for any integer s≥0, the recursion never hits the threshold: before the first crossing at R, x_r=p^r/λ. At R the formula still holds, and afterwards x_r=p^R/λ+(r−R). Thus
+  **b_n=p^(n−1) for n−1≤R; b_n=p^R+λ(n−1−R) for n−1≥R.**
+In combination with §20.1, every invariant factor at every finite stage is now determined by p,n,λ alone, not auxiliary p-adic coefficients. This is strictly stronger than the general eventual order and individual-factor growth onsets in §§18–19. For example if 2≤λ<p−1, R=0, hence b_n=1+λ(n−1), and A_n≅Z/p^n ⊕ (Z/p^(n−1))^(λ−1) at all levels. No actual exceptional prime assumption beyond the stated conditional depth.
+
+### 20.3 A single resonant lift, with exact tie excess from coefficients
+
+Suppose λ=(p−1)p^s. At r=s one has x_s=1/(p−1), hence b_(s+1)=p^s. This is the only possible threshold equality, since the next valuation is at least p/(p−1)>1/(p−1). Define Q(T)=Φ_{p^(s+1)}(1+T)=Σ_{i=0}^λ q_i T^i. This polynomial is monic Eisenstein of degree λ: its constant is p and modulo p, Q(T)=T^λ (use [(1+T)^(p^(s+1))−1]/[(1+T)^(p^s)−1] over F_p, or the finite p-term sum), so every lower coefficient is p-divisible. Factorization gives
+  y_(s+1)= y_s Q(β).
+P and Q are distinct, because otherwise (1+β) is a p-power root of unity and the corresponding finite quotient is infinite, contradicting actual class control. Since P(β)=0, the exact v_β valuation of Q(β)=Σ_{i<λ}(q_i−a_i) β^i is the minimum
+  **m = min_{0≤i<λ} [λ v_p(q_i−a_i)+i],**
+with v_p(0)=∞. Distinct residue classes modulo λ ensure that no two finite valuations coincide, so no cancellation is possible; m is finite and at least λ. Hence at every n
+  b_n=p^(n−1)  for n≤s+1;
+  **b_n=p^s+m+λ(n−s−2) for n≥s+2.**
+The unique extra lift above the minimal threshold crossing is m−λ≥0. Its absence is equivalent to v_p(q_0−a_0)=1, since all other terms have value ≥λ+1, and q_0=p. Thus the tie is genuinely exceptional (m>λ) iff a_0/p≡1 mod p.
+
+This gives a direct nontrivial link to the actual signed analytic measure and golden depth. Since f=U P, mod p the coefficient f_λ=U(0) is a unit. Also f(p)≡U(0) a_0 mod p² (as P(p)≡a_0 and U(p)≡U(0) mod p). By §17's exact normalized asinh identity at d=2, f(p)/p≡χ_5(p) F_q/p² mod p, because the correction after division by p has valuation at least 3. Therefore
+  **m>λ iff f_λ≡χ_5(p) F_q/p² mod p.**
+Here f_λ denotes the coefficient of T^λ in f. Under the signed-measure coordinate A, f_λ≡(−1)^λ [T^λ]A mod p by the invertible change T↦(1+p)/(1+T)−1. The resonant λ is even since p is odd, so the sign is +. Therefore the condition is exactly a leading coefficient binomial moment of §17 compared with the normalized Fibonacci quotient's first nonzero depth digit; it is not an opaque WSS subgroup-size parameter. If equality holds, further coefficient data of the exact distinguished P determine the complete tie excess by the preceding explicit min formula, and no other lift can be exceptional.
+
+### 20.4 Sharpness of needing the leading moment in the resonant case
+
+The tie excess cannot be bounded using D=1 and λ alone. For every integer δ≥0, write δ=λ k+i, 0≤i<λ. Consider the synthetic polynomial P=Q−c p^(k+1)T^i with c a p-adic unit chosen so that the constant term remains valuation one. This is automatic for i>0 or k>0; when i=k=0 take c=2 (p odd). P is monic Eisenstein, differs from Q, and P(p) valuation one because λ≥2. Hence the abstract monogenic module Λ/(P) satisfies exact depth-one specialization and all ordinary cyclotomic quotients finite: P is irreducible and the only possible p-power cyclotomic shift of matching degree is Q, which it differs from. The sole coefficient difference gives m=λ(k+1)+i=λ+δ. Thus every nonnegative tie excess occurs within the abstract class of depth-one Eisenstein presentations. These are synthetic algebraic controls, not actual golden WSS examples or a claim that every δ arises for actual χ5ω. They prove precisely why the extra signed-moment data are indispensable in this resonant branch.
+
+**Second-layer corollary.** In this depth-one branch with λ≥2, A_1=Z/p always. If 2≤λ<p−1, A_2=(Z/p²)⊕(Z/p)^(λ−1). If λ>p−1, then λ≥p and b_2=p, so A_2=(Z/p)^p: even when very large λ, the second-layer p-rank stops at exactly p. If λ=p−1, the second layer is the single resonant jump: b_2=1+m, with the minimal m=λ case again (Z/p²)⊕(Z/p)^(λ−1), and every possible additional depth exactly classified by the coefficient criterion and balanced Smith formula above. This provides a sharp and visibly different first-to-second-layer structure as λ crosses p−1.
+
+**Scope.** The conditional D=1 reduction uses the actual §19 monogenic module and characteristic series; finite integer and valuation arithmetic is exact. The field identification and class-group attachment remain written; the prior main conjecture is not reproved or assumed to yield a new exceptional prime. No result on D>1 beyond previous §§18–19, no unrestricted WSS existence, no cryptographic application.
+
+**Exact controls and native scope.** Independent-path exact Python replay dec29b-wss-depth-one-eisenstein-replay.py EXIT0: 63 nonresonant and 76 resonant synthetic Eisenstein profiles, 463 exact reduced-polynomial uniformizer grades, 463 full p-adic Smith vectors of literal multiplication matrices, 60 prescribed resonant excesses, 76 coefficient-threshold checks and 1,954 filtration layers. Native GoldenEisensteinTower compiled actual pinned Lean4.35 EXIT0 no warnings, eight theorem endpoints using standard-three subsets: grade_mod, grade_separation, grade_floor, grade_floor_eq, balanced_layer, balanced_exponent_sum, below_lift_prefix, above_lift_tail. Typed Scribe eight truthful finite arithmetic anchors. The complete Eisenstein valued-field and actual class-group correspondence remain written proof.
+
+
+Independent nonauthor mathematical review PASS: exact Eisenstein reduction and integral uniformizer basis, balanced Smith factors, nonresonant crossing, a single cyclotomic resonant coefficient minimum, normalized leading moment congruence and synthetic sharpness. Exact synthetic 463 multiplication-matrix Smith vectors and 60 prescribed resonant excesses checked; these are not actual golden WSS prime examples.
