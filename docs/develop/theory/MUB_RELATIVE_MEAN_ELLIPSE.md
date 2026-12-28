@@ -312,3 +312,116 @@ For the other orientation V near-critical, exchange U,V. The relative quaternion
 Independent WSS mathematical reviewer checked all inequalities and the case split, including the exact offset identities, and reported PASS. The constant 1/1000 is a conservative exact rational uniform radius, not claimed optimal. This is stronger than excluding the exact critical point and closes the entire phase-multiplicity gap in this near-critical region. Independent mathematical verification and native kernel checks (where actually reported) are still distinct from global MUB6 settlement.
 
 ## 追加锚（本行以下为增补区）
+
+## 17. A global structural reduction of the two-physical-phase locus
+
+This substantially extends §16 (near-critical uniqueness) to the generic strict physical Fourier chart away from all four critical covariance endpoints. Latest source-theories dev exact manuscript blob 59bf5d30cfa3f5cf881c0dffd650dfea491b5405; prior native suppliers D5/S3/Quantum/FourierCircuit/KramersRelativeMeanEllipse.lean (35a96434bd87a3a012604b7d034b262760099e4d: actual_incident_phase_cube, actual_relative_phase_cube, axis formulas, rawM and centered ellipse), KramersFullRelativeModes.lean (38f190ab39b201b4bb1a2c2928d7a7f7195e21f5: actual_relative_kappa, actual_incident_lambda, mean gates), KramersTwoPhaseGap.lean (92a8e7da82604164f4df81418a96a65bd3a1d27a: ellipse_frame, mean evaluations), KramersThirdPhaseGap.lean (1e38da7c490b446cfe8515366e585973477abda5, #47734: actual_distinct_phase_axis_repeat), KramersNearMaximalMean.lean (449e9e57ff61359e87af8d87d78d258f0eeb8cdf: actual mean gates and four relative mean formulas), KramersAffineYObstruction.lean (24700059ea508438b1bb013ebc6c14dee6b2acf5: Incident, actual_mean_covariance), and KramersCriticalPhaseUniqueness.lean (previous §16). No competing MUB Fourier open PR returned from organization search. Scope is actual physical cubic, not arbitrary supplied k; no global priority or unrestricted MUB6 claim.
+
+### Theorem 17.1 (strict non-diagonal two-phase rigidity)
+
+Take strict literal Incidents U,V, with covariance modes d=C+iS and f=E+iT, so 0<|C|,|E|<1. Suppose two distinct unit phases on the *physical cubic* h³=relativeKappa(U,V) satisfy both exact relative mean gates. Assume neither incident mean lies on a diagonal, i.e. |mean U.x|≠|mean U.y| and |mean V.x|≠|mean V.y|. Then:
+
+- If the horizontal centered coordinate repeats, either d=f, or the flipped vertical constant mean B_beta=mean(relD U V) vanishes, the vertical semiaxis square K is exactly 8, and the repeated horizontal semiaxis square satisfies
+  0<L≤24−16√2.
+  In the latter case C E=S T=L/16−1/2<0, so both covariances and handedness have opposite signs.
+- If the vertical centered coordinate repeats, either d=−conj(f), or the flipped horizontal constant mean B_alpha=mean(relB U V) vanishes, L=8 exactly, and 0<K≤24−16√2. Here C E=1/2−K/16>0, S T=K/16−1/2<0.
+
+In particular, except for exact covariance mode matching/reflection or diagonal incident means, all same-handedness double-phase configurations are impossible. Even in the opposite-handed chart, the surviving necessary locus is a specific equality submanifold with a short repeated-axis cap. This is a necessary obstruction for two actual full compatible phases as well as the mean-only pair; it is not sufficient and does not establish that any surviving phase exists.
+
+### Proof, horizontal repeat
+
+Write U means a,b and constants t,s; V means c,e and constants v,u (as §1, so v²+c²=u²+e²=t²+a²=s²+b²=1). For this proof let
+A=t+ia, B=s+ib, G=v+ic, H=u+ie,
+all four unit complex offset circles. Denote the actual raw real and imaginary intercepts by A0,F0 and the phase-independent imaginary I,J means by B0,D0. Then
+A0=Re(conj A G+conj B H), B0=Im(conj A G−conj B H),
+F0=Re(conj A H−conj B G), D0=−Im(conj A H+conj B G).
+The four squared intercepts sum to 4 by the protected quaternion norm theorem.
+
+By §15, precisely one centered axis repeats; for horizontal repeat the missing third root h3=−(h1+h2) lies at a horizontal ellipse endpoint. Both axes are positive, F0=0, and the two accepted phases have centered horizontal mean −2 cos Δ and centered vertical mean of squares 3K/4, with the Δ convention established below. Consequently D0²=6−3K/4.
+
+Choose half-covariance unit modes z=exp(iθ), w=exp(iφ) with z²=d,w²=f and h3=z conj(w). Such a choice is possible because X=1+conj d f≠0 and X h3 is real, so h3²=conj X/X=d conj f. Set Σ=θ+φ, Δ=φ−θ, Z=cos²Δ and W=sin²Σ. Then L=16Z, K=16W, Z>0, W>0; E C=Z−W, S T=Z+W−1. The third horizontal mean is 4 cos Δ, so its repeated values are −2 cos Δ. The physical cubic is essential: if p is U's literal unit first mode, then the V mode p h3 at the missing root obeys the same shape-determined V cubic as its actual mode. Thus p z=(p h3)w=:j. The two actual incident harmonics give
+a conj z+b z=C Q, c conj w+e w=E Q,
+where Q=−conj(j)^3=P+iR is unit. In particular,
+a+b=C P/cosθ, b−a=C R/sinθ;
+c+e=E P/cosφ, e−c=E R/sinφ.
+All sine and cosine denominators here are nonzero in the strict chart. The non-diagonal assumption makes P,R nonzero. Our aim is to show the claimed conclusions when d≠f, equivalently sinΔ≠0.
+
+**Case I: D0≠0.** Since F0=0, the two unit numbers conj A H and conj B G have equal real parts. Their imaginary parts are equal or opposite; the nonzero D0 excludes the opposite choice. Hence for a common unit complex number p0+iq0 (p0²+q0²=1),
+G=(p0+iq0)B, H=(p0+iq0)A, D0=−2q0,
+A0=2p0 Re(conj A B), B0=2p0 Im(conj A B).
+In particular q0≠0. The flipped mean gate gives 4q0²=6−12W, or p0²=3W−1/2; since q0≠0, W<1/2.
+
+Adding and subtracting the transformed means and using the common harmonic gives
+q0(t+s)=P(E/cosφ−p0 C/cosθ),
+q0(t−s)=R(E/sinφ+p0 C/sinθ).
+Multiply and use (t+s)(t−s)=t²−s²=b²−a²=(a+b)(b−a). Cancel nonzero PR to get
+(E/cosφ−p0 C/cosθ)(E/sinφ+p0 C/sinθ)=(1−p0²)C²/(cosθ sinθ).
+Expand, cancel p0², and multiply by the nonzero half-angle denominators:
+p0 CE sinΔ = C² cosφ sinφ−E² cosθ sinθ = (T−S)(1+ST)/2.
+Since T−S=2cosΣ sinΔ and sinΔ≠0,
+p0=cosΣ(1+ST)/(CE).                                    (17.1)
+Thus p0²(CE)²=(1−W)(CE+2W)².
+
+We also need the sign of A0 cosΔ, not merely its magnitude. Set Δ0=Re(conj A B)=ts+ab. The previous sum/difference equations show
+(t+s)²+(a+b)²=P² U_+, (t−s)²+(b−a)²=R² U_-,
+where
+U_+=[C²/cos²θ+E²/cos²φ−2p0 CE/(cosθ cosφ)]/q0²,
+U_-=[C²/sin²θ+E²/sin²φ+2p0 CE/(sinθ sinφ)]/q0².
+Both coefficients are strictly positive, as P,R,C are nonzero. The two equations are 2+2Δ0=P² U_+, 2−2Δ0=R² U_-; with P²+R²=1 this gives
+Δ0=(2/U_+ +2/U_-−1)/(2(1/U_-−1/U_+)).
+To check the denominator and simplify exactly, take x=tanθ,y=tanφ, z0=xy, D=(1+x²)(1+y²), B*=(1−x²)(1−y²), all strict denominators nonzero. Using (17.1) one directly expands
+q0²=(x+y)²(D−4)(D−4z0²)/(B*²D),
+q0² U_+=(x+y)²(D−4)/D,
+q0² U_-=(x+y)²(D−4z0²)/(z0²D).
+As q0²,U_±>0, neither D−4 nor D−4z0² is zero. Therefore
+1/U_+=(D−4z0²)/B*², 1/U_-=z0²(D−4)/B*².
+Their difference is D(z0²−1)/B*². Since C+E=2cosΣ cosΔ≠0 (W<1/2,Z>0), and C+E=2(1−z0²)/D, this difference is nonzero. Substitution into Δ0 gives
+Δ0=[2D(1+z0²)−16z0²−B*²]/[2D(z0²−1)].
+Use CE=B*/D, ST=4z0/D, D+B*=2(1+z0²) to obtain
+Δ0=−N/(C+E), N=1+CE−(CE)²−(ST)².
+Combining with (17.1) and cosΣ cosΔ=(C+E)/2 proves
+2 CE p0 cosΔ Δ0=−(1+ST)N.                             (17.2)
+
+Now all signs follow rigorously without radicals. If CE≥0, then CE=Z−W≤1−W and 1+ST=CE+2W. The difference
+(1−W)(CE+2W)²−(CE)²
+=W[CE(4(1−W)−CE)+4(1−W)W]>0,
+contrary to (17.1), p0²≤1. Hence −W<CE<0. With α=−CE∈(0,W), (17.1) gives p0²>1−W because 2W−α>α, and p0²=3W−1/2 consequently gives W>3/8. Also ST=2W−α−1<0 and |ST|<1−W. Therefore
+N=1−α−α²−(ST)²>1−W−W²−(1−W)²=W(1−2W)>0.
+Since 1+ST=Z+W>0 and CE<0, (17.2) implies p0 cosΔ Δ0>0.
+
+But horizontal compatibility demands
+(A0−2cosΔ)²+B0²=6,
+A0²+B0²=4p0².
+So −8p0 cosΔ Δ0=6−4p0²−4Z=2+4q0²−4Z>0 because Z<W<1/2. This contradicts the positive sign just proved. Thus D0≠0 is impossible in the stated nonmatching, non-diagonal strict chart.
+
+**Case II: D0=0.** Then F0=0 gives conj A H=conj(conj B G), hence G H=A B. Choose a unit offset rotation p0+iq0=conj A G so
+G=(p0+iq0) A, H=(p0−iq0) B.
+If q0=0, then c=p0 a,e=p0 b. The common harmonic equations with P,R nonzero imply E/cosφ=p0 C/cosθ and E/sinφ=p0 C/sinθ. Division yields tanφ=tanθ, hence f=d, excluded. Thus q0≠0.
+
+The flipped mean gate now gives K=8 or W=1/2. The transformed means give
+q0(t−s)=P(E/cosφ−p0 C/cosθ),
+q0(t+s)=R(p0 C/sinθ−E/sinφ).
+Multiply, cancel PR, and use (t−s)(t+s)=(a+b)(b−a):
+(E/cosφ−p0 C/cosθ)(p0 C/sinθ−E/sinφ)=(1−p0²)C²/(cosθ sinθ).
+Expanding and cancelling p0² now gives
+p0 CE sinΣ = C² cosφ sinφ+E² cosθ sinθ = (T+S)(1−ST)/2.
+Here sinΣ≠0 and T+S=2sinΣ cosΔ, so p0=cosΔ(1−ST)/(CE).
+Since W=1/2, CE=ST=Z−1/2. The unit bound p0²≤1 yields
+Z(3/2−Z)²≤(Z−1/2)².
+Equivalently (Z−1)(4Z²−12Z+1)≤0. As d≠f gives Z<1, the quadratic must be nonnegative. For 0<Z<1 this is precisely Z≤3/2−√2. Thus L=16Z≤24−16√2 and both CE=ST=Z−1/2<0.
+
+### Vertical repeat reduction
+
+Right-multiply every V scaled quaternion row by the unit K quaternion. In coordinates this maps (x,−t,s,y) to (−y,s,t,x), i.e. V' has x'=−y, y'=x, t'=−s, s'=t. It preserves squared row norms and exchanges the two literal incident flatPair gates up to harmless coordinate signs. Its covariance mode is −conj(f); its first mode is −mode(V.y), so supplied relative phases transform by h'=−h f. Its actual physical cubic transforms accordingly (or by reconstructing the same cyclic row shifts), thus two physical roots remain two physical roots. The relative quaternion coordinates become (−F,D,−B,A), so the two relative mean gates swap, and the formerly repeated beta axis becomes the repeated alpha axis. The diagonal-magnitude condition is invariant. Apply the horizontal theorem to U,V'; replacing f' by −conj f yields the second claimed alternative, with axis squares exchanged. ∎
+
+### Evidence and boundary
+
+This is a complete written obstruction for the specified strict physical two-phase locus, and a necessary reduction for full Fourier compatibility. It includes all non-diagonal means and all nonmatching strict covariance modes, not just a small perturbation radius. The exact matching/reflection and diagonal branches are retained, and the surviving K=8 or L=8 equality branch has not been shown infeasible. No claim of a full MUB6 result, full rank-two chart exclusion, or sufficiency of the remaining branches is made. The half-angle/harmonic elimination is analytic; exact rational symbolic controls separately validate the factorizations and scalar sign steps, and native scalar components are identified separately.
+
+Exact native supplier KramersCriticalPhaseUniqueness.lean latest protected dev blob daee5508c1941b936088cac3d65efabe2c805607 (#47754); preceding suppliers unchanged. Author exact symbolic/replay PASS: 8 symbolic rational identities, 49,972 strict rational half-angle pairs, 12,872 offset-dot controls, 49,972 same-product controls, 8,526 sign panels. Native Lean4.35 compiled without warnings, EXIT0 standard axiom set [propext, Classical.choice, Quot.sound] for sign obstruction, cap and actual_horizontal_half_mode_exists. The native module supplies the literal actual common harmonic attachment and scalar contradiction endpoints, not yet the entire intermediate tangent/offset elimination or vertical symmetry of the written theorem.
+
+**17.2. Lower edge of the surviving axis window.** In the retained D0=0 branch, F0=0 also holds, so A0²+B0²=4. The repeated mean gate (A0−2cosΔ)²+B0²=6 gives −4 A0 cosΔ=2−4Z. Squaring and using A0²≤4 yields (2−4Z)²≤64Z, equivalently Z²−5Z+1/4≤0. Since 0<Z<1, necessarily Z≥5/2−√6. Hence the actual surviving generic branch has the closed window 40−16√6≤L≤24−16√2, with K=8, or the symmetric switched window for K with L=8. This lower bound is an additional necessary restriction; neither endpoint is claimed attained in the actual chart.
+
+Independent proof audit PASS, actual supplier blobs verified: physical cubic half-angle, common harmonic, both strict sign cases, exact axis-cap factor, and right-unit K rotation. For each supplied unit h, the transformed X'h'=-Yh and Y'h'=Xh identically; the raw intercepts transform as (-F0,D0,-B0,A0), so gates swap for every physical root, not just a sampled one. 39,204 rational tangent identities and 38,102 reciprocal simplifications independently passed. No unrestricted MUB6 statement.
+
+## 追加锚（本行以下为增补区）
