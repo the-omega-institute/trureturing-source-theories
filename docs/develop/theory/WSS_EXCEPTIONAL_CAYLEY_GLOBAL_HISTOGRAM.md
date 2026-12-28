@@ -1237,4 +1237,76 @@ This is an additional exact relation between ordinary and shifted characteristic
 
 Independent nonauthor mathematical review PASS: actual conditional depth-one monogenic field, scalar/min criterion and tame histogram, synthetic wild different counterexample, nearest-root Krasner cutoff, trace-dual ideal and deep logarithmic norm all independently checked. Separate exact replay 108 synthetic Eisenstein profiles, 108 Bareiss derivative determinants, 2,052 Newton-sum trace ideal equalities and 1,820 literal deep norm valuations including 1,353 equality witnesses PASS. No new actual WSS prime.
 
+## 23. Resonant class jump as exact cyclotomic contact, sharp noncyclotomic cutoff, and trace congruences
+
+**Repository-first and scope.** The source-theories actual protected dev inspected at 9cebd6815451332a78b557f1c4320d2b5f04a893, WSS_EXCEPTIONAL_CAYLEY_GLOBAL_HISTOGRAM.md blob f6acecc5c37528088d84010cc3a5e5a87890be9a (§§18–21, including the exact §20 balanced Smith and resonance formula). The already peer-reviewed §22 coefficient-eigenfield trace and norm ladder is in source PR #1449, subsequently verified merged in actual dev. The ordinary tame class tower and actual characteristic factor come from §§18–20. Classical Krasner and monogenic Eisenstein inputs: Andrew Sutherland, MIT 18.785 [Lecture 11, 2021](https://math.mit.edu/classes/18.785/2021fa/LectureNotes11.pdf); local different and inverse-different trace duality as in §22. The result below is a new exact project constraint on the conditional golden WSS resonant class tower. No actual exceptional WSS prime or global existence claim.
+
+### 23.1 The class jump determines the nearest cyclotomic root distance
+
+Assume the actual §20 depth-one branch D=1 and resonant distinguished degree λ=(p−1)p^s, p odd ≠5, s≥0. Put h=p^s, k=s+1 and C=Q_p(ζ) for a primitive p^k-th root ζ. Let P be the actual monic Eisenstein distinguished factor, β its root, L=Q_p(β), and γ=1+β. Work in a common algebraic closure with normalized valuation w=λ v_p. For roots α_a=ζ^a−1 of Q(T)=Φ_{p^k}(1+T), 1≤a<p^k with p∤a, w(α_a)=1. The actual class jump is b_(s+2)=h+m, where m=w(Q(β)) is finite by §20 and m≥λ. Equivalently m is the exact coefficient minimum of §20. No actual root α_a equals β, since P≠Q.
+
+Let t=max_a w(β−α_a), so t≥1 finite. Choose a nearest α_a. For b≠a, the root-root distances are w(α_a−α_b)=p^j when j=v_p(a−b), 0≤j≤s. Indeed ζ^(a−b) has order p^(k−j), and its shift by 1 has valuation 1/φ(p^(k−j)); this follows from the monic Eisenstein Φ_{p^(k−j)}(1+T). Relative to a fixed primitive a, there are c_0=(p−2)h roots b with j=0 and c_j=(p−1)p^(s−j) for 1≤j≤s. These counts are by the allowed nonzero residues mod p in the first case and the prescribed exact divisibility by p^j in the others. For any b≠a,
+   w(β−α_b)=min(t,w(α_a−α_b)).
+If the two arguments differ it is the strict ultrametric equality; if equal, ultrametric gives ≥t and maximality of t gives ≤t. Factoring Q therefore gives the exact function
+   **m=F(t)=t+Σ_{j=0}^s c_j min(t,p^j).**
+It is strictly increasing and F(p^j)=(j+1)λ. On [p^j,p^(j+1)] for 0≤j<s its slope is 1+Σ_{i>j} c_i=p^(s−j). Above h it has slope one and intercept δ_C=(s+1)λ−h. Consequently the actual class jump recovers the exact algebraic root distance by
+   t=p^j+[m−(j+1)λ]/p^(s−j)   when (j+1)λ≤m≤(j+2)λ, 0≤j<s;
+   t=m−[(s+1)λ−h]             when m≥(s+1)λ.
+The boundary formulas agree. When s=0 only the second range is needed. This uses no rounded distances; fractional t is a rational exact invariant. Also δ_C is the different exponent: Q'(α_a) is the product of the other-root differences, yielding Σ c_j p^j=(s+1)λ−h.
+
+### 23.2 Sharp high-jump cyclotomic containment, and forbidden integral contact levels
+
+Every distinct root of Q is at distance w≤h from a given root. If m>(s+1)λ, then t>h, so Krasner's lemma applied to a closest α_a gives C⊂L. Both extensions have degree λ; hence **L=C**. In class length form:
+   **b_(s+2)>h+(s+1)λ implies L=Q_p(ζ_(p^(s+1))).**
+In particular noncyclotomic L forces the sharp upper bound b_(s+2)≤h+(s+1)λ.
+
+The endpoint is genuinely noncyclotomic, and there are additional obstructions strictly below it. Suppose L=C. Necessarily t is an integer because w=v_C has value group Z. In fact **t cannot equal any p^j for 0≤j≤s**. For j=0, a uniformizer β and all primitive α_a have nonzero leading residues in the one-dimensional residue quotient of the maximal ideal modulo its square. The primitive α_a exhaust the nonzero leading residues: α_a/α_1≡a mod α_1. Therefore some α_a is closer than grade one. For 1≤j≤s, let α_a be a closest root and suppose t=p^j. The p primitive roots α_(a+u p^j), 0≤u<p (indices modulo p^k), are all allowed, and their differences from α_a have residues running through the entire F_p at grade p^j. Explicitly,
+ α_(a+u p^j)−α_a = ζ^a[(ζ^(p^j))^u−1]
+  ≡u ζ^a (ζ^(p^j)−1) mod the next uniformizer-ideal grade,
+because ζ^(p^j)−1 has grade p^j. The leading coefficient of β−α_a can be cancelled by a choice of u. This gives distance >p^j, contradicting maximality. All of these leading-residue operations are within C, whose residue field is F_p.
+
+Thus **m=(j+1)λ, 0≤j≤s, implies L≠C**; so does any m whose inverse t above is noninteger. This shows in particular that the upper bound for noncyclotomic L cannot be improved merely by one at the top endpoint. Indeed the abstract §20 synthetic model P=Q−p^(s+1) for s≥1 (and P=Q−2p when s=0) is monic Eisenstein with m=(s+1)λ, all ordinary cyclotomic quotients finite, and hence necessarily defines a noncyclotomic L. These examples do not assert any actual golden WSS prime.
+
+The obstruction is exact as a compatibility classification of finite jump values attainable by an abstract cyclotomic Eisenstein presentation. For each integer t≥2 not equal to any p^j, 0≤j≤s, set α=ζ−1 and β=α+α^t in C. It is a uniformizer. Its degree must be λ: v_p(β)=1/λ, so the ramification index of Q_p(β) is a multiple of λ and is at most λ. Therefore its monic minimal polynomial P is Eisenstein. As the distances from α to other roots α_a have grades precisely p^j, none equals t. The strict ultrametric equality implies the nearest-root distance for β is precisely t, attained at α. In particular β is not any primitive p^k shifted root. Nor can 1+β be any other p-power root of unity: 1+β has shift valuation 1/λ, determining the order to be p^k. Thus every ordinary cyclotomic quotient for this abstract P is finite, and m=F(t).
+
+Combining necessity and synthetic sufficiency, the exact possible m within cyclotomic model presentations are those whose inverse t is an integer ≥2 distinct from p^0,...,p^s. This is compatible with the earlier §20 construction showing every integer m≥λ can appear in abstract Eisenstein presentations without requiring the eigenfield to be cyclotomic. Below the high-jump cutoff, meeting the compatibility test alone does not prove that a particular actual P is cyclotomic; it states exact absence of the jump-only obstruction.
+
+### 23.2a Exact intermediate cyclotomic intersection at each jump boundary
+
+The same contact function also detects intermediate cyclotomic fields, not only the full degree-λ one. Set C_r=Q_p(ζ_(p^r)), 1≤r≤k=s+1, as nested subfields of C=C_k. Then
+  **m>rλ implies C_r⊂L; m=rλ implies C_r⊄L.**
+For the first statement, t>p^(r−1). Let j=k−r=s+1−r and let ζ_a be a closest primitive p^k-th root. Write η=γ/ζ_a, so w(η−1)=t. Under p-th powering of η the grade x evolves by min(px,x+λ), with equality unless x=h; at x=h the next grade is at least ph>h. This follows from binomial valuations just as in §20, and applies in the algebraic closure with the same normalized w. Thus w(η^(p^j)−1)>h exactly when p^j t>h: before crossing h it multiplies by p, at or after crossing the grade stays above h for all subsequent steps. In the present strict case γ^(p^j) is closer than grade h to ζ_a^(p^j), a primitive p^r root. All distinct conjugates of the latter over Q_p have difference grade at most h, irrespective of r (the largest difference grade comes from a primitive p root shift). Krasner gives C_r⊂Q_p(γ^(p^j))⊂L.
+
+Now m=rλ, so t=p^(r−1) and w(γ^(p^j)−ζ_a^(p^j))=h precisely; before the final grade h each of the j powering steps is strictly below h and multiplies the grade by p. Suppose C_r⊂L. For r≥2, the p roots ζ_a^(p^j) times all p-th roots of unity have differences from ζ_a^(p^j) whose leading coefficients exhaust F_p at grade h. They are all primitive p^r roots, and the argument holds in L because L is totally ramified with residue field F_p and w normalized to integers. Thus one of them, say ζ_r', is strictly closer than h to γ^(p^j). For r=1, use instead all p−1 primitive p roots: γ^(p^j)−1 has grade h (by the same sub-threshold binomial recursion starting at w(γ−1)=1); the shifts of primitive p roots have nonzero leading coefficients exhausting all nonzero residues at grade h. Hence again some primitive ζ_r' is closer than h.
+
+Every root χ of X^(p^j)−ζ_r' is a primitive p^k-th root; for j=0 the factor is linear. Distinct such roots (if j≥1) have pairwise difference grade ≥p^r, since their ratio has order dividing p^j and the smallest normalized shift grade is p^(s−j+1)=p^r. By the definition of t, every w(γ−χ)≤t=p^(r−1)<p^r. Factoring the polynomial therefore gives
+ w(γ^(p^j)−ζ_r')=Σ_χ w(γ−χ)≤p^j p^(r−1)=h,
+contradicting the closer lower root just constructed. This rules out C_r⊂L at the exact boundary.
+
+In particular for **2≤r≤k and m=rλ, L∩C=C_(r−1)** exactly: the strict first result for r−1 supplies C_(r−1)⊂L, the second excludes C_r, and the cyclic group Gal(C/Q_p) has only one subextension of each degree. Any extension inside C strictly containing C_(r−1), whose degree is (p−1)p^(r−2), necessarily contains C_r, since the remaining degree is a power of p. At r=1 the full C_1 is excluded but proper tame subfields may lie in the intersection. This exact intersection identifies the number of complete p-power cyclotomic layers at every integer threshold class jump. In particular the synthetic top endpoint of §23.2 has precisely C_(k−1) as intersection when k≥2, not merely a noncyclotomic eigenfield. No statement about the actual WSS prime existence follows.
+
+### 23.3 Arithmetic constraints on characteristic coefficients and power traces
+
+A strong actual jump has further independently checkable consequences for the actual distinguished P=Σ a_i T^i. If L=C, the different grade is δ_C. For an Eisenstein uniformizer β, the unique minimal derivative grade of §22 is
+  δ_L=min_(1≤i≤λ) [λ v_p(i a_i)+i−1].
+Indeed nonzero summands in P'(β) have distinct grades modulo λ. Since δ_C=(s+1)λ−h, its residue mod λ determines the unique minimizing index i*=λ−h+1. Thus if L=C:
+  v_p(i* a_(i*))=s;
+  v_p(i a_i)≥s+1 for 1≤i<i*;
+  v_p(i a_i)≥s for i*<i≤λ.
+At s≥1, i*=(p−2)p^s+1 is prime to p, so v_p(a_(i*))=s exactly. At s=0, i*=λ is the leading coefficient derivative index and the condition is automatic for tame Eisenstein. All inequalities use v_p(0)=∞. By contraposition any violation of this finite coefficient pattern forces a noncyclotomic L and b_(s+2)≤h+(s+1)λ. These constraints concern the exact distinguished factor, not the raw signed measure without Weierstrass factorization.
+
+For m>(s+1)λ, let ζ' be a closest primitive root of unity with α'=ζ'−1, and write γ=ζ'(1+ε), w(ε)=t>h. For every positive integer j,
+  w(γ^j−ζ'^j)=t+λ v_p(j).
+For j prime to p, the first binomial term is the unique minimum since the linear coefficient is a unit; for each p-power step w>h=λ/(p−1), the linear term is uniquely minimal and increases grade by λ. Multiplying by ζ'^j does not change valuation. By §22 inverse-different trace ideal, Tr_C/Qp of an element of grade ≥g lies in p^floor((g+δ_C)/λ) Z_p. Substituting g=t+λv_p(j), δ_C+t=m, proves
+  **Tr_L/Qp(γ^j) ≡ c_(p^k)(j) mod p^(floor(m/λ)+v_p(j))**
+where the cyclotomic Ramanujan trace c_(p^k)(j) equals λ if p^k|j, equals −h if p^(k−1)|j but p^k∤j, and zero otherwise. This elementary trace formula follows by subtracting the sum over p-divisible indices from the sum over all p^k-th roots, or by finite geometric sums. The left side can be computed from the companion matrix of P plus identity by Newton sums; thus this is a finite coefficient congruence family, not merely an abstract local field identification.
+
+Also N_C/Qp(ζ')=1 (the constant of Φ_(p^k) is 1 and λ is even), and §22 logarithmic deep-unit norm ladder applies since t>λ/(p−1). It gives
+  **P(−1)=N_L/Qp(γ) ≡1 mod p^floor(m/λ).**
+The equality uses λ even and the definition of P as minimal polynomial of β. Failure of either required congruence rules out the proposed strong jump. These are honest conditional class/Fibonacci-depth constraints; no claim that the coefficient eigenfield is the original golden Kummer field or that any actual WSS prime exists.
+
+**Exact controls.** Portable Node BigInt arithmetic replay (synthetic p=3,7,11, s up to 3, exact coefficient reduction modulo p^24; all decisive grades below the truncation threshold) passed 5,042 literal cyclotomic root-pair distances, 529 prescribed abstract perturbation values and inverse contact comparisons, 70 explicitly constructed cyclotomic uniformizers and exact product grades, 191 additional no-tie-contact samples, 175 trace congruences and 25 independently computed multiplication-determinant norm congruences, 192 literal lower-root power contact threshold comparisons, and 7 exact top-endpoint noncyclotomic classifications. The field identification, impossibility and compatibility proofs above stand independently of finite controls. No native claim in this tranche until a separately checked candidate exists.
+
+Independent nonauthor mathematical audit PASS for original §23 and added §23.2a: exact root-contact function and inversion, sharp forbidden contact/compatibility classification, derivative pattern, strong trace/norm congruences, strict lower-root Krasner threshold and exact cyclotomic intersection at the boundary. Independent polynomial-basis replay: 2,180 ordered root distances, 42 product and nearest grades, 204 exact inversion checks, 230 strong trace congruences, all PASS. Both portable exact replays are available in [experiments PR #4052](https://github.com/the-omega-institute/trureturing-experiments/pull/4052).
+
 ## 追加锚（本行以下为增补区）
