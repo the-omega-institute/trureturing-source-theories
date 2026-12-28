@@ -103,4 +103,3 @@ Independent literal encoder enumeration deduplicated complete tables and compare
 The theorem covers a missing Cartesian box, not arbitrary missing patterns. If a box component is empty, everything is observed and the ordinary full-slice characterization applies. If the index set is empty the full product contains a single empty tuple, so the empty product of class counts is one; all output labels are possible when that tuple is missing. A unit output alphabet yields exactly one table. Independent proof review and replay were completed in the project research team; the joint-box and counting conclusions are ordinary mathematical proofs. Any native Lean evidence is separately tracked against the precise supplier, never inferred from this text or replay.
 
 ## Further append-only developments
-
