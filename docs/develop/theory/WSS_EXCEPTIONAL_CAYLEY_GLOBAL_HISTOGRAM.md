@@ -1612,4 +1612,67 @@ The same choice applies at every n≥s+2 of that equality branch. This is a fini
 
 Independent nonauthor mathematical audit PASS: exact high/low factor classification, integral evaluation fiber product via v_p(P_l(b))=1, exact residue-line quotient and cumulative Smith formula, explicit transfer vectors, normalized finite coefficient tie criterion and synthetic sharp examples. Independent full replay EXIT0 identical 92 profiles, 460 Smith vectors, 2,760 cumulative comparisons, 350 below/34 above/34 equal/42 unequal, 76 finite tie checks and 92 depth checks. Portable replay is available in [experiments PR #4084](https://github.com/the-omega-institute/trureturing-experiments/pull/4084). No actual exceptional WSS prime asserted.
 
+## 28. Exact cyclic augmentation divisibility and the homogeneous Smith horizon
+
+**Repository-first and attribution.** Actual protected source-theories dev inspected c7d946b3ff0b5de90468947ac27b990063db0a06, WSS_EXCEPTIONAL_CAYLEY_GLOBAL_HISTOGRAM.md blob cb80a418083b23ba1e29ed8573e1c3e1c496a2c3 contains §§17–26; §27 higher-depth fiber-product Smith proof is reviewed and subsequently merged from #1484. This result uses only the actual §18 signed cyclic group-ring determinant and exact §19 monogenic Smith presentation, plus elementary binomial identities. The classical augmentation divisibility bound is the Fleck–Weisman congruence (Carl S. Weisman, *Some congruences for binomial coefficients*, Michigan Math. J. 24 (1977), 141–151, DOI [10.1307/mmj/1029001876](https://doi.org/10.1307/mmj/1029001876); see also Sun–Davis, *Combinatorial congruences modulo prime powers*, [arXiv:math/0508087](https://arxiv.org/abs/math/0508087)). We do not claim new priority for that classical congruence or its sharpness. A self-contained weighted proof supplies exact divisibility and leading term here. The new project result is its exact attachment to the actual finite class invariant-factor content, homogeneous early levels, and sharp coefficient thresholds across arbitrary golden depth. No actual exceptional prime or global existence claim.
+
+### 28.1 Exact p-divisibility of cyclic augmentation powers
+
+Let p odd, r≥1, N=p^r, h=N/p, H=N−h=φ(N), and S=Z_p[T]/((1+T)^N−1). Define content v_S(x)=max{a≥0:x∈p^a S} for x≠0, with v_S(0)=∞. The quotient is free over Z_p on 1,T,...,T^(N−1), so v_S is the minimum p-adic valuation of the basis coefficients. It is unchanged by the integral change of basis Y=1+T; thus in the Y basis the coefficients of T^m=(Y−1)^m are exactly alternating binomial residue sums (classical Fleck–Weisman setting).
+
+We show the precise formula
+  **v_S(T^m)=g(m):=max(0,floor((m−h)/H)), m≥0.**
+More precisely, in the reduced T basis, weight p as H and T as 1. For 1≤j<N,
+ v_p binom(N,j)=r−v_p(j):
+ use binom(N,j)=N/j·binom(N−1,j−1) and binom(N−1,j−1) is a unit because (1+X)^(N−1) mod p has coefficients (−1)^j for 0≤j<N (multiply by 1+X to obtain 1+X^N in characteristic p). Consequently
+ H v_p binom(N,j)+j ≥ N,
+with equality exactly for j=h. For valuation one, j is a positive multiple of h so the least is h; for valuation at least two, 2H+j>N since p≥3. In the monic reduction relation
+ T^N=−Σ_(j=1)^(N−1) binom(N,j)T^j
+every term preserves or increases weight, and there is exactly one equal-weight term p u T^h with u=−binom(N,h)/p a unit. Reduction lowers exponent and therefore terminates; a strictly higher-weight term can never return to the minimal weight under any subsequent reduction. Starting from T^m, the sole minimal-weight reduction path repeatedly replaces T^N by p u T^h, decreasing the exponent by H and increasing valuation by one. For m≥h the path ends at j=m−g(m)H in [h,N−1]; for m<h it ends at j=m with g=0. Its coefficient at minimal weight is p^g u^g to leading order, and every other term has strictly higher weight. Terms of higher weight at that same exponent have strictly higher p-valuation, so no cancellation of the surviving coefficient is possible. Also every basis coefficient at exponent i≤N−1 has weight ≥m, and hence valuation ≥max(0,ceil((m−(N−1))/H))=g(m). This proves exact content and the unique leading-weight coefficient. In particular in S/p^a S, a≥1, the augmentation generator T first vanishes at exponent
+  **m=h+aH.**
+The same formula includes every m below threshold, not merely an upper nilpotence bound.
+
+### 28.2 Exact minimum actual Smith exponent and homogeneous horizon
+
+Return to the actual golden ordinary tame class tower of §§18–19, with nonzero degree λ and b_1=a=v_p|A_1|=v_p P(0)=v_p f(0)>0. For n≥2 take N=p^(n−1), h=N/p, H=N−h and S_n=S above. Exact monogenicity gives A_n≅S_n/(f)≅S_n/(P); both statements are exact integral, because the unit factor of f remains a unit in S_n. At n=1, A_1≅Z/p^a already.
+
+In the cyclic group-ring basis Y=1+T, let c_j be the actual signed finite coefficient of f from §18.2:
+ c_j=Σ_(b mod p^n, p∤b, ℓ_p(b)≡−j mod N) w_(p^n mod5)(b mod5) ω(b)^(-1).
+The (p-adic) Smith exponents of multiplication by f in S_n, including zero exponents, are the actual invariant factors padded to N. Their minimum is exactly
+  **s_min(n)=v_(S_n)(f)=v_(S_n)(P)=min_j v_p(c_j).**
+Indeed the matrix is cyclic multiplication, so its entries are precisely the c_j in some cyclic order. The minimal valuation among entries is the first Smith valuation (equivalently the determinantal ideal of 1×1 minors). Multiplication by the unit factor preserves Smith and ring content. Augmentation Σ c_j=f(0) has exact valuation a, so always 0≤s_min(n)≤a.
+
+The following conditions are equivalent:
+  (i) **A_n≅(Z/p^a)^N**;
+  (ii) s_min(n)=a;
+  (iii) all the actual signed cyclic coefficients c_j are divisible by p^a;
+  (iv) the image of P in S_n is divisible by p^a.
+For sufficiency, if P=p^a V in S_n then the augmentation V(0)=P(0)/p^a is a unit. The ring S_n is local with maximal ideal (p,T): modulo p it is F_p[T]/T^N, whose units have nonzero constant term. Equivalently multiplication by V is invertible mod p and its finite free determinant is a unit. Hence (P)=p^a S_n and the quotient is the displayed homogeneous group. Conversely if A_n≅(Z/p^a)^N, then p^aS_n⊂(P) by annihilation, and their indices in S_n coincide, so equality. Condition (ii) is equivalent via content, and the remaining equivalence is immediate.
+
+The quotient projection S_(n+1)→S_n sends f to f and maps p^k S_(n+1) into p^k S_n. Consequently s_min(n) is nonincreasing (starting at s_min(1)=a). Thus the homogeneous levels in (i) form an initial consecutive prefix, called the homogeneous Smith horizon here. Once an ordinary class vector fails the homogeneous exponent-a property, it never returns to it. For N>λ, the first Smith exponent is zero, since f mod p is a unit times T^λ in F_p[T]/T^N and is nonzero. Hence the horizon is finite and ends no later than the first level with N>λ. This is an exact actual invariant of the analytic signed measure (separate from D and λ alone), certified at every level by the finite coefficient test rather than a class-number estimate.
+
+### 28.3 Newton slope and coefficient thresholds for the early class Smith vector
+
+Write P(T)=Σ_(i=0)^λ a_i T^i, a_λ=1, a=v_p(a_0)=b_1. The augmentation-power theorem yields the explicit general lower bound
+  **s_min(n)≥min_(0≤i≤λ)[v_p(a_i)+g(i)].**
+This follows from termwise p-divisibility in S_n; possible cancellations can only increase the resulting content. Thus a sufficient sharp coefficient threshold for homogeneous class at level n is
+  **v_p(a_i)+g(i)≥a for every i.**
+For coefficients with v_p(a_i)<a, this is the equivalent exponent threshold i≥h+(a−v_p(a_i))H. This criterion can be stronger than using T^N∈pS_n alone. It is sufficient, not necessary for a general multi-term P where reductions may cancel. The exact necessary/sufficient test is the reduced finite signed content of §28.2.
+
+A convenient Newton-polygon implication is obtained directly from the largest root valuation x_max. The coefficient a_i, as an elementary symmetric sum of λ−i roots, satisfies
+  v_p(a_i)≥a−floor(i x_max),
+because removing i roots from the full product loses at most i x_max and coefficient valuations are integral. If N x_max≤1 then floor(i x_max)≤floor(i/N)≤g(i) for every i≥0 (when i≥N, g(i)=floor((i−h)/H) and each multiple kN is at least h+kH; for smaller i the floor is zero). Hence **N x_max≤1 implies A_n≅(Z/p^a)^N**. This applies to any actual root pattern, not only uniform slopes. Also if H x_max≤1, then floor(i x_max)≤floor(i/H) and g(i)≥floor(i/H)−1, yielding the general near-homogeneous lower bound
+  **H x_max≤1 implies every padded Smith exponent is at least a−1.**
+These are finite arithmetic conditions on the actual characteristic polynomial. They complement the eventual per-generator stabilization of §19, which concerns the later fully saturated rank and does not determine these early homogeneous vectors.
+
+### 28.4 Sharp synthetic binomial transition (not actual WSS-prime examples)
+
+For abstract monogenic distinguished P(T)=T^λ+c p^a with c a p-adic unit, finite ordinary quotients and a≥1, the homogeneous criterion is exact solely in terms of the augmentation exponent. Indeed P is p^a-divisible in S_n if and only if T^λ is, since its other term is already p^a-divisible. By §28.1,
+  **A_n≅(Z/p^a)^N iff λ≥h+aH, for n≥2.**
+Thus the augmentation threshold cannot in general be improved to the weaker sufficient slope condition N x_max≤1, where x_max=a/λ for this binomial. For example p=3, N=3, h=1,H=2, λ=5,a=2 yields a homogeneous vector (2,2,2) although N x_max=6/5>1. A synthetic binomial with constant c=2 (p odd) has finite ordinary quotients at every level: if a root β were ζ_(p^j)−1, the equality β^λ=−2p^a in its cyclotomic number field would contradict the absolute global norm, because N_(Q(ζ)/Q)(ζ−1)=p whereas the rational right-hand value has a factor 2 in its norm. The zero root is excluded by the nonzero constant. Products of these binomials give further finite mixed-slope synthetic models. No assertion that any such binomial is the actual golden characteristic polynomial.
+
+**Exact controls.** Portable Node BigInt replay with six fixed cyclic ring panels p=3,7,11, r≤3: 466 exact power-divisibility checks, 466 surviving weighted leading terms, 466 independent T/Y basis expansions, 24 first-vanishing boundaries mod p^a. 120 finite binomial profiles and exact flat iff checks, 100 full companion/circulant Smith vectors by modular elimination, 108 near-flat slope bounds, 27 simple slope-flat bounds, and 45 actual synthetic flat profiles beyond the simple slope sufficient test. 360 mixed binomial-product profiles, 15 mixed slope checks and 720 homogeneous-horizon monotonicity checks. All PASS. Fixed small-prime arithmetic controls only; no new native claim and no actual WSS prime.
+
+Independent nonauthor mathematical audit PASS: exact weighted leading reduction and classical congruence attribution, cyclic group ring content/minimum Smith, local augmentation unit criterion, monotone homogeneous horizon, Newton slope and sharp binomial threshold. Independent full author replay EXIT0 with identical counts above. Portable replay is available in [experiments PR #4087](https://github.com/the-omega-institute/trureturing-experiments/pull/4087). No actual WSS prime asserted.
+
 ## 追加锚（本行以下为增补区）
